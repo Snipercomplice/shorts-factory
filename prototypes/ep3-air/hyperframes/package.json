@@ -1,0 +1,14 @@
+{
+  "name": "proto-ep3-air",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "render": "npm run setup && hyperframes render --fps 60 --crf 17 --output ../air_hyperframes.mp4"
+  },
+  "dependencies": {
+    "hyperframes": "0.8.176",
+    "@hyperframes/shader-transitions": "0.8.176",
+    "gsap": "3.14.2"
+  }
+}

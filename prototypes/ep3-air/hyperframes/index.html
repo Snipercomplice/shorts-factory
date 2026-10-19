@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/index.global.js"></script>
+    <script src="data.js"></script>
+    <style>
+      @font-face { font-family: "Inter Display"; font-weight: 700; src: url("assets/fonts/InterDisplay-Bold.otf"); }
+      @font-face { font-family: "Inter Display"; font-weight: 800; src: url("assets/fonts/InterDisplay-ExtraBold.otf"); }
+      @font-face { font-family: "Inter Display"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07090f; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #07090f;
+              font-family: "Inter Display", sans-serif; color: #f7f7fc; }
+
+      .scene { position: absolute; inset: 0; overflow: hidden; background-color: #07090f; }
+      #scene-b { opacity: 0; }
+      .glowbg { position: absolute; inset: 0;
+                background: radial-gradient(ellipse 70% 45% at 50% 48%, rgba(26,36,64,1) 0%, rgba(7,9,15,1) 100%); }
+
+      /* décor commun, au-dessus des scènes (non capturé par le shader) */
+      #grid { position: absolute; inset: -60px 0 0 0; pointer-events: none; opacity: 1;
+              background-image:
+                repeating-linear-gradient(90deg, rgba(128,179,255,0.05) 0 1.2px, rgba(128,179,255,0) 1.2px 60px),
+                repeating-linear-gradient(0deg, rgba(128,179,255,0.05) 0 1.2px, rgba(128,179,255,0) 1.2px 60px); }
+      #dust { position: absolute; inset: 0; pointer-events: none; }
+      .dot { position: absolute; border-radius: 50%; background: #d0e6ff; }
+      #vignette { position: absolute; inset: 0; pointer-events: none;
+                  background: radial-gradient(ellipse 75% 62% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%); }
+      #grain { position: absolute; inset: -40px; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay; }
+
+      /* en-tête chapitre (y 300-438) */
+      .chapter { position: absolute; left: 110px; top: 330px; display: flex; align-items: center; gap: 26px; }
+      .chapter .num { font-weight: 900; font-size: 30px; color: #07090f; background: #38d6ff;
+                      border-radius: 14px; padding: 10px 18px; }
+      .chapter .title { font-weight: 900; font-size: 76px; letter-spacing: -0.01em; }
+      .progress { position: absolute; left: 110px; top: 300px; width: 860px; height: 8px; border-radius: 4px; background: #1b2232; }
+      .progress .fill { width: 0; height: 100%; border-radius: 4px; background: #38d6ff; }
+
+      .pop { position: absolute; left: 0; right: 0; top: 540px; text-align: center; font-weight: 900; font-size: 150px;
+             color: #ffd23f; -webkit-text-stroke: 10px rgba(0,0,0,0.75); paint-order: stroke fill;
+             text-shadow: 0 0 40px rgba(255,210,63,0.55), 0 0 90px rgba(255,138,31,0.35); }
+
+      .group-title { position: absolute; left: 110px; top: 770px; font-weight: 800; font-size: 44px; color: #b3bdcc; letter-spacing: 0.02em; }
+      .row { position: absolute; left: 110px; width: 860px; height: 76px; }
+      .row .label { position: absolute; left: 0; top: 14px; font-weight: 800; font-size: 42px; }
+      .row .track { position: absolute; left: 250px; top: 8px; width: 610px; height: 60px; border-radius: 16px; background: rgba(255,255,255,0.08); }
+      .row .bar { position: absolute; left: 0; top: 0; height: 60px; width: 32px; border-radius: 16px; overflow: hidden; }
+      .row .bar span { position: absolute; left: 20px; top: 9px; font-weight: 900; font-size: 38px; color: #07090f; white-space: nowrap; }
+
+      .formula { position: absolute; left: 0; right: 0; top: 1080px; text-align: center; }
+      .formula .l1 { font-weight: 800; font-size: 40px; color: #f7f7fc; }
+      .formula .l1 b { color: #ffd23f; font-weight: 900; }
+      .formula .l2 { margin-top: 18px; font-weight: 900; font-size: 54px; color: #38d6ff; }
+
+      .b-title { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-weight: 900; font-size: 80px; letter-spacing: -0.01em; }
+      .trow { position: absolute; left: 110px; width: 860px; }
+      .trow .label { font-weight: 800; font-size: 42px; color: #b3bdcc; }
+      .trow .clock { position: absolute; right: 0; top: -14px; font-weight: 900; font-size: 64px; font-variant-numeric: tabular-nums; }
+      .trow .line { margin-top: 26px; height: 22px; border-radius: 11px; width: 0; }
+      .punch { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; }
+      .punch .l1 { font-weight: 900; font-size: 96px; color: #ffd23f; -webkit-text-stroke: 8px rgba(0,0,0,0.75); paint-order: stroke fill;
+                   text-shadow: 0 0 40px rgba(255,210,63,0.5); }
+      .punch .l2 { margin-top: 10px; font-weight: 800; font-size: 42px; color: #f7f7fc; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-fps="60" data-width="1080" data-height="1920">
+      <section id="scene-a" class="scene clip" data-start="0" data-duration="9" data-track-index="0">
+        <div class="glowbg"></div>
+        <div class="progress"><div class="fill" id="pfill"></div></div>
+        <div class="chapter" id="chap"><div class="num" id="chapnum"></div><div class="title" id="chaptitle"></div></div>
+        <div class="pop" id="pop"></div>
+        <div class="group-title" id="gtitle"></div>
+        <div id="rows"></div>
+        <div class="formula" id="formula"><div class="l1" id="f1"></div><div class="l2" id="f2"></div></div>
+      </section>
+      <section id="scene-b" class="scene clip" data-start="0" data-duration="9" data-track-index="1">
+        <div class="glowbg"></div>
+        <div class="b-title" id="btitle"></div>
+        <div id="trows"></div>
+        <div class="punch" id="punch"><div class="l1" id="p1"></div><div class="l2" id="p2"></div></div>
+      </section>
+      <div id="grid" class="clip" data-start="0" data-duration="9" data-track-index="2"></div>
+      <div id="dust" class="clip" data-start="0" data-duration="9" data-track-index="3"></div>
+      <div id="vignette" class="clip" data-start="0" data-duration="9" data-track-index="4"></div>
+      <svg id="grain" class="clip" data-start="0" data-duration="9" data-track-index="5" width="1160" height="2000">
+        <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" /></filter>
+        <rect width="100%" height="100%" filter="url(#n)" />
+      </svg>
+    </div>
+    <script>
+      const S = window.SCENE, C = S.colors, A = S.a, B = S.b;
+      const $ = (id) => document.getElementById(id);
+
+      // ---- contenu tiré du JSON
+      $("chapnum").textContent = A.chapter.num;
+      $("chaptitle").textContent = A.chapter.title;
+      $("pop").textContent = A.pop.text;
+      $("gtitle").textContent = A.group_title.text;
+      $("f1").innerHTML = A.formula.line1.replace(/CARRÉ/, "<b>CARRÉ</b>");
+      $("f2").textContent = A.formula.line2;
+      A.bars.forEach((r, i) => {
+        const el = document.createElement("div");
+        el.className = "row"; el.style.top = 830 + i * 110 + "px";
+        el.innerHTML = `<div class="label">${r.label}</div><div class="track"><div class="bar" id="bar${i}" style="background:${C[r.color]};box-shadow:0 0 34px ${C[r.color]}88"><span id="bt${i}">${r.text}</span></div></div>`;
+        $("rows").appendChild(el);
+      });
+      $("btitle").textContent = B.title.text;
+      B.rows.forEach((r, i) => {
+        const el = document.createElement("div");
+        el.className = "trow"; el.style.top = 760 + i * 150 + "px";
+        el.innerHTML = `<div class="label">${r.label}</div><div class="clock" id="clk${i}">0 min 00 s</div><div class="line" id="ln${i}" style="background:${C[r.color]};box-shadow:0 0 26px ${C[r.color]}99"></div>`;
+        $("trows").appendChild(el);
+      });
+      $("p1").textContent = B.punch.line1;
+      $("p2").textContent = B.punch.line2;
+
+      // poussières : positions fixes (graine), mouvement = fonction du temps
+      let seed = 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const DUST = [];
+      for (let i = 0; i < 70; i++) {
+        const d = document.createElement("div"); d.className = "dot";
+        const r = rnd() * 2 + 0.6; d.style.width = d.style.height = 2 * r + "px";
+        const p = rnd(); d.style.opacity = 0.10 + 0.12 * p;
+        $("dust").appendChild(d); DUST.push({ d, x: rnd() * 1080, y: rnd() * 1920, p });
+      }
+
+      // ---- timeline
+      const tl = HyperShader.init({
+        bgColor: C.bg, accentColor: C.yellow,
+        scenes: ["scene-a", "scene-b"],
+        transitions: [{ time: S.transition.t, shader: S.transition.shader, duration: S.transition.duration }],
+        compositionId: "main",
+      });
+
+      // décor vivant : une seule fonction du temps
+      tl.to({}, { duration: S.duration, ease: "none", onUpdate() {
+        const t = tl.time();
+        $("grid").style.transform = `translate(${(t * 12 % 60) * 0.2}px, ${t * 12 % 60}px)`;
+        DUST.forEach(({ d, x, y, p }) => {
+          const yy = ((y - t * 18 * (0.5 + p)) % 1920 + 1920) % 1920;
+          d.style.transform = `translate(${x + 8 * Math.sin(t * 0.6 + p * 9)}px, ${yy}px)`;
+        });
+        const k = Math.floor(t * 30) % 6;
+        $("grain").style.transform = `translate(${-(k * 7) % 40}px, ${-(k * 13) % 40}px)`;
+      } }, 0);
+
+      // scène A
+      tl.fromTo("#chap", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, A.chapter.t + 0.05);
+      tl.fromTo("#pfill", { width: 0 }, { width: "25%", duration: 0.8, ease: "expo.out" }, A.chapter.t);
+      tl.fromTo("#gtitle", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, A.group_title.t);
+      A.bars.forEach((r, i) => {
+        const w = Math.max(32, 610 * r.value / A.vmax);
+        tl.fromTo(`#bar${i}`, { width: 32 }, { width: w, duration: 0.8, ease: "back.out(1.2)" }, r.t);
+        tl.fromTo(`#bt${i}`, { opacity: 0 }, { opacity: 1, duration: 0.25 }, r.t + 0.45);
+      });
+      tl.fromTo("#pop", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.2)" }, A.pop.t);
+      tl.to("#pop", { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, A.pop.t + 0.5);
+      tl.fromTo("#formula", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, A.formula.t);
+
+      // scène B
+      tl.fromTo("#btitle", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, B.title.t);
+      const maxMin = Math.max(...B.rows.map((r) => r.minutes));
+      B.rows.forEach((r, i) => {
+        tl.fromTo(`#ln${i}`, { width: 0 }, { width: 860 * r.minutes / maxMin, duration: 0.9, ease: "power3.out" }, r.t);
+        const o = { v: 0 };
+        tl.to(o, { v: r.minutes * 60, duration: 0.9, ease: "power3.out", onUpdate() {
+          const s = Math.round(o.v);
+          $(`clk${i}`).textContent = `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
+        } }, r.t);
+      });
+      tl.fromTo("#punch .l1", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.2)" }, B.punch.t);
+      tl.fromTo("#punch .l2", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, B.punch.t + 0.3);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

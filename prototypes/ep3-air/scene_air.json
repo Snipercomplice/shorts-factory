@@ -1,0 +1,25 @@
+{
+  "duration": 9.0,
+  "fps": 60,
+  "colors": {"bg": "#07090f", "cyan": "#38d6ff", "hot": "#ff4a2a", "yellow": "#ffd23f", "white": "#f7f7fc", "text2": "#b3bdcc"},
+  "a": {
+    "chapter": {"num": "03", "title": "L'AIR FREINE", "t": 0.0},
+    "group_title": {"text": "RÉSISTANCE DE L'AIR", "t": 0.5},
+    "bars": [
+      {"label": "110 km/h", "value": 1.0,   "text": "100 %", "color": "cyan", "t": 0.8},
+      {"label": "130 km/h", "value": 1.397, "text": "140 %", "color": "hot",  "t": 1.6}
+    ],
+    "vmax": 1.5,
+    "pop": {"text": "+40 %", "t": 2.6},
+    "formula": {"line1": "Elle grimpe avec le CARRÉ de la vitesse", "line2": "(130 ÷ 110)² = 1,40", "t": 3.4}
+  },
+  "transition": {"t": 4.8, "duration": 0.7, "shader": "whip-pan"},
+  "b": {
+    "title": {"text": "100 KM D'AUTOROUTE", "t": 5.5},
+    "rows": [
+      {"label": "110 km/h", "minutes": 54.545, "color": "cyan", "t": 5.8},
+      {"label": "130 km/h", "minutes": 46.154, "color": "hot",  "t": 6.6}
+    ],
+    "punch": {"line1": "8 MIN GAGNÉES", "line2": "pour 40 % de résistance en plus", "t": 7.6}
+  }
+}
