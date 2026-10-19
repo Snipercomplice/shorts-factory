@@ -1,7 +1,13 @@
 # shorts-factory : état au 19/10/2026
 
 Voici le code qui a produit les 16 vidéos du 19 octobre : 2 épisodes, en FR et en EN, pour 4 plateformes.
-C'est une version de travail. Chaque épisode a encore son propre `engine.py`, retouché à la main. L'étape suivante est d'en faire une bibliothèque de scènes pilotée par un fichier JSON.
+Les épisodes 1 et 2 ont chacun leur propre `engine.py` (pycairo), retouché à la main.
+
+À partir de l'épisode 3, un épisode se décrit dans un seul fichier, `episode.json`, rendu par la bibliothèque de scènes `studio/` (HyperFrames). Il n'y a plus de code par épisode. Voir [studio/README.md](studio/README.md).
+
+```
+bash studio/produce.sh episodes/fr_ep03_vitesse     # → exports/fr_ep03_vitesse/
+```
 
 ## Ce qu'il y a dedans
 
