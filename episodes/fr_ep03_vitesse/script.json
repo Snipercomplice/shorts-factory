@@ -1,21 +1,50 @@
 {
   "lang": "fr",
-  "voice": {"name": "Kevin", "id": "zVrWtLr70jn6SeaARX0i", "model": "eleven_multilingual_v2"},
+  "voice": {
+    "name": "Kevin",
+    "id": "zVrWtLr70jn6SeaARX0i",
+    "model": "eleven_multilingual_v2"
+  },
   "lines": [
-    {"key": "hook",  "text": "À cent trente, ta voiture consomme environ un quart de plus qu'à cent dix. Pour seulement vingt kilomètres heure de plus. Pourquoi ? Réponse à la fin."},
-    {"key": "air",   "text": "Sur l'autoroute, ton moteur lutte surtout contre une chose : l'air. Ta voiture doit pousser tout l'air devant elle."},
-    {"key": "carre", "text": "Et cette résistance grimpe avec le CARRÉ de la vitesse. Passe de cent dix à cent trente, et l'air pousse quarante pour cent plus fort."},
-    {"key": "pneus", "text": "Les pneus, eux, freinent à peu près pareil à cent dix et à cent trente."},
-    {"key": "bilan", "text": "Résultat : rouler à cent dix fait économiser environ vingt pour cent de carburant. Par exemple, six litres aux cent au lieu de sept et demi."},
-    {"key": "temps", "text": "Et le temps gagné à cent trente ? Sur cent kilomètres, à peine huit minutes."},
-    {"key": "math",  "text": "Alors, pourquoi tu consommes plus ? Parce que l'air est un mur invisible. Et plus tu vas vite, plus il est dur."},
-    {"key": "next",  "text": "Abonne-toi. La suite arrive très vite."}
+    {
+      "key": "hook",
+      "text": "À cent trente, ta voiture consomme environ un quart de plus qu'à cent dix. Pour seulement vingt kilomètres heure de plus. Pourquoi ? Réponse à la fin."
+    },
+    {
+      "key": "air",
+      "text": "Sur l'autoroute, ton moteur lutte surtout contre une chose : l'air. Ta voiture doit pousser tout l'air devant elle."
+    },
+    {
+      "key": "carre",
+      "text": "Et cette résistance grimpe avec le CARRÉ de la vitesse. Passe de cent dix à cent trente, et l'air pousse quarante pour cent plus fort."
+    },
+    {
+      "key": "pneus",
+      "text": "Les pneus, eux, freinent à peu près pareil à cent dix et à cent trente."
+    },
+    {
+      "key": "bilan",
+      "text": "Résultat : rouler à cent dix fait économiser environ vingt pour cent de carburant. Par exemple, six litres aux cent au lieu de sept et demi."
+    },
+    {
+      "key": "temps",
+      "text": "Et le temps gagné à cent trente ? Sur cent kilomètres, à peine huit minutes."
+    },
+    {
+      "key": "math",
+      "text": "Alors, pourquoi tu consommes plus ? Parce que l'air est un mur invisible. Et plus tu vas vite, plus il est dur."
+    },
+    {
+      "key": "next",
+      "text": "Abonne-toi. La prochaine fois : pourquoi, deux fois plus vite, il te faut quatre fois plus de distance pour freiner."
+    }
   ],
   "facts": [
     "Résistance aérodynamique F = ½·ρ·Cx·S·v² : (130/110)² = 1,397, soit +40 %.",
     "Résistance au roulement ≈ Crr·m·g, quasi indépendante de la vitesse sur autoroute.",
     "ADEME (citée par prix-carburant.eu) : rouler à 110 au lieu de 130 km/h ≈ 20 % d'économie de carburant ; donc 130 consomme ≈ 1/0,8 = +25 % (« un quart de plus »).",
     "Exemple illustratif cohérent : 6,0 L/100 km à 110 contre 7,5 L/100 km à 130 (−20 %).",
-    "100 km : 54 min 33 s à 110, 46 min 09 s à 130, soit 8 min 24 s de différence."
+    "100 km : 54 min 33 s à 110, 46 min 09 s à 130, soit 8 min 24 s de différence.",
+    "Épisode 4 annoncé : distance de freinage = v²/(2a), donc ×4 quand la vitesse double. La distance d'arrêt totale (réaction + freinage) augmente moins que ×4, d'où « distance pour freiner »."
   ]
 }
