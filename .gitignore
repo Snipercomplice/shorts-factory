@@ -1,0 +1,26 @@
+# Sorties de rendu et intermédiaires (régénérables)
+exports/
+ctl/
+*.mp4
+*.wav
+*.mov
+# Garder les voix ElevenLabs : les régénérer coûte des crédits
+!episodes/*/voix.mp3
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Modèles whisper, caches
+.cache/
+models/
+
+# Secrets
+.env
+*.key
+
+# Système
+.DS_Store
+Thumbs.db
