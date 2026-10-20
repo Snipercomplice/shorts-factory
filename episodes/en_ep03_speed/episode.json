@@ -20,6 +20,24 @@
         },
         {
           "type": "pop",
+          "text": "WHY?",
+          "color": "white",
+          "y": 590,
+          "size": 130,
+          "at": {
+            "word": "fuel",
+            "line": "hook",
+            "nth": 0,
+            "offset": -0.1
+          },
+          "out": {
+            "word": "hundred",
+            "line": "hook",
+            "offset": -0.15
+          }
+        },
+        {
+          "type": "pop",
           "text": "+25 % FUEL",
           "at": {
             "word": "quarter",
@@ -47,6 +65,22 @@
             }
           ],
           "x": 430
+        },
+        {
+          "type": "text",
+          "y": 760,
+          "lines": [
+            {
+              "text": "to save **8 min**",
+              "size": 56,
+              "weight": 900,
+              "at": {
+                "word": "save",
+                "line": "hook",
+                "offset": -0.1
+              }
+            }
+          ]
         }
       ]
     },
@@ -100,6 +134,22 @@
             }
           ],
           "x": 430
+        },
+        {
+          "type": "text",
+          "y": 690,
+          "lines": [
+            {
+              "text": "the **#1 force** on the highway",
+              "size": 50,
+              "weight": 900,
+              "at": {
+                "word": "main",
+                "line": "air",
+                "offset": -0.1
+              }
+            }
+          ]
         }
       ]
     },
@@ -494,6 +544,23 @@
             "word": "next",
             "line": "next"
           }
+        },
+        {
+          "type": "text",
+          "y": 800,
+          "lines": [
+            {
+              "text": "×2 speed = ×4 braking distance",
+              "size": 38,
+              "color": "fire",
+              "weight": 900,
+              "at": {
+                "word": "four",
+                "line": "next",
+                "offset": -0.1
+              }
+            }
+          ]
         }
       ]
     }
