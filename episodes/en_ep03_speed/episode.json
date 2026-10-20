@@ -1,6 +1,6 @@
 {
   "id": "en_ep03_speed",
-  "title": "130 vs 110 km/h: why you burn more fuel",
+  "title": "Why does driving faster burn so much fuel?",
   "fps": 60,
   "shots": [
     {
@@ -32,7 +32,7 @@
         {
           "type": "car",
           "y": 1040,
-          "scale": 0.95,
+          "scale": 0.84,
           "speed": 2600,
           "air": 0.35,
           "changes": [
@@ -45,7 +45,8 @@
               "speed": 3200,
               "duration": 0.8
             }
-          ]
+          ],
+          "x": 430
         }
       ]
     },
@@ -85,7 +86,7 @@
         {
           "type": "car",
           "y": 1030,
-          "scale": 1.0,
+          "scale": 0.88,
           "speed": 2600,
           "air": 0.4,
           "changes": [
@@ -97,7 +98,8 @@
               "air": 1.0,
               "duration": 1.2
             }
-          ]
+          ],
+          "x": 430
         }
       ]
     },
@@ -162,7 +164,8 @@
                 "line": "carre"
               }
             }
-          ]
+          ],
+          "width": 680
         },
         {
           "type": "pop",
@@ -220,7 +223,8 @@
                 "line": "pneus"
               }
             }
-          ]
+          ],
+          "track": 480
         },
         {
           "type": "text",
@@ -319,7 +323,8 @@
                 "line": "bilan"
               }
             }
-          ]
+          ],
+          "track": 480
         }
       ]
     },
@@ -364,7 +369,8 @@
               "text": "46 min 09 s",
               "color": "hot"
             }
-          ]
+          ],
+          "track": 480
         },
         {
           "type": "counter",
@@ -423,7 +429,7 @@
         {
           "type": "car",
           "y": 1060,
-          "scale": 0.9,
+          "scale": 0.79,
           "speed": 3000,
           "air": 0.6,
           "changes": [
@@ -443,7 +449,8 @@
               "speed": 4200,
               "duration": 1.0
             }
-          ]
+          ],
+          "x": 430
         }
       ]
     },
@@ -516,5 +523,9 @@
         "gain": 0.55
       }
     ]
+  },
+  "captions": {
+    "max_width": 620,
+    "max_chars": 14
   }
 }

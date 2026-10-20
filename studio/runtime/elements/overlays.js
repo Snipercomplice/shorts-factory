@@ -58,7 +58,14 @@ HF.el.safezone = {
     // pas le bloc, qui fait souvent toute la largeur de l'image
     const TEXT = ".pop, .textblock > *, .chapter, .endbtn, .endnext, .counter-value, .counter-label, .counter .gauge, .row .label, .row .bar, .group-title, .curve, .captions .pill";
     const rect = (e) => {
-      if (e.matches(".curve, .row .bar, .counter .gauge, .endbtn, .captions .pill")) return e.getBoundingClientRect();
+      if (e.matches(".curve")) {  // le <svg> fait toute la largeur : on prend l'union de ce qui est dessiné
+        const rs = [...e.querySelectorAll("path, line, text, circle")].map((c) => c.getBoundingClientRect()).filter((r) => r.width || r.height);
+        if (!rs.length) return e.getBoundingClientRect();
+        const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top));
+        const r = Math.max(...rs.map((r) => r.right)), b = Math.max(...rs.map((r) => r.bottom));
+        return { left: l, top: t, right: r, bottom: b, width: r - l, height: b - t };
+      }
+      if (e.matches(".row .bar, .counter .gauge, .endbtn, .captions .pill")) return e.getBoundingClientRect();
       const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect();
     };
     const visible = (e) => { for (let x = e; x && x !== document.body; x = x.parentElement) if (+getComputedStyle(x).opacity < 0.3 || getComputedStyle(x).display === "none") return false; return true; };

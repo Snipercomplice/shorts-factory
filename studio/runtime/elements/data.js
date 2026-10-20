@@ -3,13 +3,13 @@
 // { title, y, at, vmax, rows: [{ label, value, text, color, at }] }
 HF.el.bars = {
   mount(sec, p) {
-    const y0 = p.y ?? 770, track = 610;
+    const y0 = p.y ?? 770, track = p.track ?? 610;
     const title = p.title ? HF.h("div", { class: "group-title", text: p.title, style: { top: y0 + "px" } }, sec) : null;
     const bars = p.rows.map((r, i) => {
       const color = HF.col(r.color, "cyan");
       const row = HF.h("div", { class: "row", style: { top: y0 + 60 + i * 110 + "px" } }, sec);
       HF.h("div", { class: "label", text: r.label }, row);
-      const tr = HF.h("div", { class: "track" }, row);
+      const tr = HF.h("div", { class: "track", style: { width: track + "px" } }, row);
       const bar = HF.h("div", { class: "bar", style: { background: color, boxShadow: `0 0 34px ${color}88` } }, tr);
       const txt = HF.h("span", { text: r.text ?? "" }, bar);
       return { row, bar, txt, w: Math.max(32, (track * r.value) / p.vmax), at: r.at ?? p.at + 0.3 + i * 0.6 };
@@ -80,7 +80,7 @@ HF.el.counter = {
 HF.el.curve = {
   mount(sec, p) {
     const color = HF.col(p.color, "cyan");
-    const top = p.y ?? 700, Hh = p.height ?? 460, left = 150, Wd = 820;
+    const top = p.y ?? 700, Hh = p.height ?? 460, left = 150, Wd = p.width ?? 820;
     const f = new Function("x", `return ${p.expr};`);
     const [x0, x1] = p.x, [y0, y1] = p.yrange;
     const X = (x) => left + ((x - x0) / (x1 - x0)) * Wd, Y = (y) => Hh - ((y - y0) / (y1 - y0)) * Hh + 20;

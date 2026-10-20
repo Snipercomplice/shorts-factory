@@ -2,10 +2,13 @@
 // ponctuation, le mot prononcé en jaune, taille 62, ligne de base à y=1270.
 HF.el.captions = {
   mount(layer, p) {
-    const words = HF.ep.words, y = p.y ?? 1270, size = p.size ?? 62;
+    // max_width : largeur maximale en px (mise à l'échelle au-delà) ; max_chars : coupe un groupe
+    // avant qu'il dépasse ce nombre de caractères, pour garder les sous-titres hors de la zone des boutons
+    const words = HF.ep.words, y = p.y ?? 1270, size = p.size ?? 62, maxW = p.max_width ?? 980, maxC = p.max_chars ?? Infinity;
     const groups = [];
     let cur = [];
     for (const w of words) {
+      if (cur.length && [...cur, w].map((x) => x.w).join(" ").length > maxC) { groups.push(cur); cur = []; }
       cur.push(w);
       const last = w.w.slice(-1);
       if (cur.length >= 3 || ".?!".includes(last) || (",:".includes(last) && cur.length >= 2)) { groups.push(cur); cur = []; }
@@ -24,7 +27,7 @@ HF.el.captions = {
       if (i !== shown) {
         shown = i;
         box.innerHTML = i < 0 ? "" : `<span class="pill">${spans[i].g.map((w, k) => `<span data-k="${k}">${w.w.toUpperCase()}</span>`).join(" ")}</span>`;
-        fit = i < 0 ? 1 : Math.min(1, 980 / box.firstChild.offsetWidth);
+        fit = i < 0 ? 1 : Math.min(1, maxW / box.firstChild.offsetWidth);
       }
       if (i < 0) return;
       const s = spans[i], u = HF.clamp((t - s.t0) / 0.18);

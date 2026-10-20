@@ -3,12 +3,12 @@
   "voice": {
     "name": "Chatterbox Turbo, voix féminine par défaut, réglages posés + EQ chaude",
     "model": "chatterbox-turbo (Resemble AI, MIT)",
-    "note": "générée sur le Mac de l'utilisateur, phrase par phrase avec contrôle Whisper"
+    "note": "générée sur le Mac de l'utilisateur, phrase par phrase avec contrôle Whisper ; v5 (20/10) : seules hook, carre et bilan régénérées, mêmes réglages"
   },
   "lines": [
     {
       "key": "hook",
-      "text": "A hundred and thirty instead of a hundred and ten: a quarter more fuel, to save eight minutes. Where does it go?"
+      "text": "Why does driving faster burn so much fuel? A hundred and thirty instead of a hundred and ten: a quarter more fuel. To save eight minutes. Where does it go?"
     },
     {
       "key": "air",
@@ -16,7 +16,7 @@
     },
     {
       "key": "carre",
-      "text": "That push grows with the square of your speed. From a hundred and ten to a hundred and thirty, the air pushes forty percent harder."
+      "text": "That push grows with the square of your speed. From a hundred and ten to a hundred and thirty? The air pushes forty percent harder."
     },
     {
       "key": "pneus",
@@ -24,7 +24,7 @@
     },
     {
       "key": "bilan",
-      "text": "So at a hundred and ten, you burn about twenty percent less: six liters instead of seven and a half."
+      "text": "So at a hundred and ten, you burn about twenty percent less. Six liters instead of seven and a half."
     },
     {
       "key": "temps",
@@ -46,5 +46,11 @@
     "Exemple illustratif cohérent : 6,0 L/100 km à 110 contre 7,5 L/100 km à 130 (−20 %).",
     "100 km : 54 min 33 s à 110, 46 min 09 s à 130, soit 8 min 24 s de différence.",
     "Épisode 4 annoncé : distance de freinage = v²/(2a), donc ×4 quand la vitesse double. La distance d'arrêt totale (réaction + freinage) augmente moins que ×4, d'où « distance pour freiner »."
+  ],
+  "title": "Why does driving faster burn so much fuel?",
+  "hooks": [
+    "Why does driving faster burn so much fuel?",
+    "A hundred and thirty instead of a hundred and ten: a quarter more fuel.",
+    "A quarter more fuel, to save eight minutes."
   ]
 }
