@@ -12,8 +12,9 @@ chaines.txt : une chaîne par ligne (`@handle` ou URL), suivie si on veut d'une 
 
 Méthode (Melvynx/video-agent-skills, MIT, et instagram-agent-skill, MIT) :
   - 30 derniers Shorts par chaîne, en gardant ceux publiés il y a 7 à 180 jours (les plus récents
-    montent encore, les plus vieux datent d'une autre époque de la chaîne) ; si yt-dlp ne donne pas
-    les dates, on ignore simplement les 3 plus récents ;
+    montent encore, les plus vieux datent d'une autre époque de la chaîne), fenêtre élargie à 365 jours
+    pour une chaîne qui publie trop peu ; les dates sont lues Short par Short (l'onglet Shorts n'en
+    donne pas) ; si elles manquent malgré tout, on ignore simplement les 3 plus récents ;
   - sponsorisés exclus (#ad, sponsored, paid partnership dans le titre) : leurs vues sont achetées ;
   - référence = médiane des vues des 12 Shorts retenus les plus récents (au moins 6, sinon la
     chaîne est ignorée) ;
@@ -30,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOOKS = os.path.join(ROOT, "third_party", "instagram-agent-skill", "hooks.json")
 N_LAST, SKIP, BASE, MIN_BASE = 30, 3, 12, 6
 DAYS = (7, 180)
+DAYS_WIDE = 365   # si moins de MIN_BASE Shorts sur 7-180 jours (chaîne qui publie peu)
 SPONSORED = re.compile(r"#ad\b|#sponsored|sponsor|paid partnership|partenariat|#pub\b", re.I)
 
 
@@ -50,29 +52,64 @@ def channel_url(c):
 def shorts(channel):
     data = json.loads(ytdlp("--flat-playlist", "--playlist-end", str(N_LAST), "--extractor-args",
                             "youtubetab:approximate_date", "-J", channel_url(channel)))
-    return data.get("channel") or data.get("uploader") or channel, [
-        {"id": e["id"], "title": e.get("title") or "", "views": e.get("view_count"), "ts": e.get("timestamp")}
-        for e in data.get("entries") or [] if e.get("id")]
+    vids = [{"id": e["id"], "title": e.get("title") or "", "views": e.get("view_count"), "ts": e.get("timestamp")}
+            for e in data.get("entries") or [] if e.get("id")]
+    if vids and not any(v["ts"] for v in vids):
+        add_dates(vids)
+    return data.get("channel") or data.get("uploader") or channel, vids
+
+
+def add_dates(vids):
+    """L'onglet Shorts ne donne aucune date (même avec approximate_date) : on lit la page de chaque
+    Short, en un seul appel yt-dlp (~1 s par vidéo). Les vues lues là sont exactes, pas arrondies."""
+    r = subprocess.run(["yt-dlp", "--no-warnings", "--ignore-errors", "--skip-download",
+                        "-O", "%(id)s %(timestamp)s %(view_count)s",
+                        *("https://www.youtube.com/shorts/" + v["id"] for v in vids)],
+                       capture_output=True, text=True)
+    got = {}
+    for line in r.stdout.splitlines():
+        vid, ts, views = (line.split() + ["NA", "NA"])[:3]
+        got[vid] = (int(ts) if ts.isdigit() else None, int(views) if views.isdigit() else None)
+    for v in vids:
+        ts, views = got.get(v["id"], (None, None))
+        v["ts"], v["views"] = ts, views or v["views"]
 
 
 def keep(vids):
-    """Shorts comparables : non sponsorisés, publiés il y a 7 à 180 jours (ou sans les 3 plus récents)."""
+    """Shorts comparables : non sponsorisés, publiés il y a 7 à 180 jours (365 si trop peu), ou sans les
+    3 plus récents si aucune date. Renvoie aussi la borne de la fenêtre utilisée (None sans dates)."""
     vids = [v for v in vids if v["views"] and not SPONSORED.search(v["title"])]
-    if vids and all(v["ts"] for v in vids):
+    if vids and any(v["ts"] for v in vids):   # un Short dont la date n'a pas pu être lue est écarté
         now = time.time()
-        return [v for v in vids if DAYS[0] <= (now - v["ts"]) / 86400 <= DAYS[1]]
-    return vids[SKIP:]
+        age = lambda v: (now - v["ts"]) / 86400
+        kept = [v for v in vids if v["ts"] and DAYS[0] <= age(v) <= DAYS[1]]
+        if len(kept) < MIN_BASE:
+            return [v for v in vids if v["ts"] and DAYS[0] <= age(v) <= DAYS_WIDE], DAYS_WIDE
+        return kept, DAYS[1]
+    return vids[SKIP:], None
 
 
 def first_seconds(video_id, secs=3.0):
     """Texte des sous-titres auto qui commencent avant `secs` secondes."""
     with tempfile.TemporaryDirectory() as d:
-        try:
-            ytdlp("--skip-download", "--write-auto-subs", "--sub-langs", "en.*,fr.*", "--sub-format", "vtt",
-                  "-o", os.path.join(d, "%(id)s.%(ext)s"), "https://www.youtube.com/shorts/" + video_id)
-        except RuntimeError:
-            return ""
-        files = sorted(glob.glob(os.path.join(d, "*.vtt")))
+        # Langue d'origine d'abord : demander « fr.* » sur une vidéo anglaise réclame la traduction
+        # automatique, que YouTube refuse souvent (HTTP 429) ; yt-dlp sort alors en erreur alors que
+        # les sous-titres anglais sont déjà écrits. On lit donc ce qui est sur le disque, erreur ou pas.
+        # Après les ~360 pages lues pour les dates, YouTube limite souvent (429) : on réessaie après pause.
+        for langs in ("en-orig,en", "fr-orig,fr"):
+            for attempt in range(3):
+                try:
+                    ytdlp("--skip-download", "--write-auto-subs", "--sub-langs", langs, "--sub-format", "vtt",
+                          "-o", os.path.join(d, "%(id)s.%(ext)s"), "https://www.youtube.com/shorts/" + video_id)
+                    err = ""
+                except RuntimeError as e:
+                    err = str(e)
+                files = sorted(glob.glob(os.path.join(d, "*.vtt")), key=lambda f: "-orig." not in f)
+                if files or "429" not in err:
+                    break
+                time.sleep(15 * (attempt + 1))
+            if files:
+                break
         if not files:
             return ""
         out, seen = [], set()
@@ -108,7 +145,7 @@ def main():
     ap.add_argument("--out", help="écrire aussi le tableau en Markdown ici")
     args = ap.parse_args()
 
-    rows = []
+    rows, summary = [], []
     for raw in open(args.channels, encoding="utf-8"):
         raw = raw.split("#", 1)[0].strip()
         if not raw:
@@ -119,13 +156,15 @@ def main():
         except RuntimeError as e:
             print(f"{handle} : ignorée ({e})", file=sys.stderr)
             continue
-        kept = keep(vids)
+        kept, window = keep(vids)
         base = [v["views"] for v in kept[:BASE]]
         if len(base) < MIN_BASE:
             print(f"{handle} : ignorée (seulement {len(base)} Shorts comparables)", file=sys.stderr)
             continue
         med = statistics.median(base)
-        print(f"{handle} : {len(kept)} Shorts comparables sur {len(vids)}, médiane {med:,.0f} vues", file=sys.stderr)
+        span = f"7-{window} j" if window else "dates inconnues, 3 plus récents exclus"
+        print(f"{handle} : {len(kept)} Shorts comparables sur {len(vids)} ({span}), médiane {med:,.0f} vues", file=sys.stderr)
+        summary.append(f"| {name} | {tag[0] if tag else ''} | {len(kept)} / {len(vids)} | {span} | {med:,.0f} |")
         for v in kept:
             if med:
                 rows.append({**v, "channel": name, "tag": tag[0] if tag else "", "median": med, "x": v["views"] / med})
@@ -153,7 +192,9 @@ def main():
     print(table if rows else f"Aucun Short à {args.min}x ou plus.")
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
-            f.write(f"# Outliers (≥ {args.min}x la médiane de la chaîne)\n\n{table}\n")
+            f.write(f"# Outliers (≥ {args.min}x la médiane de la chaîne)\n\n"
+                    "| chaîne | étiquette | Shorts retenus / lus | fenêtre | médiane (vues) |\n|---|---|---|---|---|\n"
+                    + "\n".join(summary) + f"\n\n{table}\n")
 
 
 if __name__ == "__main__":
