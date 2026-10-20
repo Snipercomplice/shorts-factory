@@ -1,0 +1,50 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Chatterbox Turbo, voix féminine par défaut, réglages posés + EQ chaude",
+    "model": "chatterbox-turbo (Resemble AI, MIT)",
+    "note": "générée sur le Mac de l'utilisateur, phrase par phrase avec contrôle Whisper"
+  },
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Quick guess before I tell you: drive at a hundred and thirty instead of a hundred and ten, and how much more fuel does your car burn? About a quarter more. That's a lot for just twenty kilometers an hour. So where does it all go?"
+    },
+    {
+      "key": "air",
+      "text": "Mostly into the air. On the highway, your car is basically shoving a wall of air out of the way, the whole time."
+    },
+    {
+      "key": "carre",
+      "text": "And here's the thing: that push grows with the square of your speed. Go from a hundred and ten to a hundred and thirty, and the air pushes back forty percent harder."
+    },
+    {
+      "key": "pneus",
+      "text": "Your tires? They barely care. They drag about the same at both speeds."
+    },
+    {
+      "key": "bilan",
+      "text": "So slowing down to a hundred and ten saves you around twenty percent on fuel. Think six liters per hundred kilometers instead of seven and a half."
+    },
+    {
+      "key": "temps",
+      "text": "And the time you gain at a hundred and thirty? Over a hundred kilometers, about eight minutes."
+    },
+    {
+      "key": "math",
+      "text": "Eight minutes, for a quarter more fuel. Because air is an invisible wall, and the faster you go, the harder it pushes back."
+    },
+    {
+      "key": "next",
+      "text": "So, are you a hundred and ten or a hundred and thirty driver? Tell me in the comments. Next up: why going twice as fast means four times the braking distance."
+    }
+  ],
+  "facts": [
+    "Résistance aérodynamique F = ½·ρ·Cx·S·v² : (130/110)² = 1,397, soit +40 %.",
+    "Résistance au roulement ≈ Crr·m·g, quasi indépendante de la vitesse sur autoroute.",
+    "ADEME (citée par prix-carburant.eu) : rouler à 110 au lieu de 130 km/h ≈ 20 % d'économie de carburant ; donc 130 consomme ≈ 1/0,8 = +25 % (« un quart de plus »).",
+    "Exemple illustratif cohérent : 6,0 L/100 km à 110 contre 7,5 L/100 km à 130 (−20 %).",
+    "100 km : 54 min 33 s à 110, 46 min 09 s à 130, soit 8 min 24 s de différence.",
+    "Épisode 4 annoncé : distance de freinage = v²/(2a), donc ×4 quand la vitesse double. La distance d'arrêt totale (réaction + freinage) augmente moins que ×4, d'où « distance pour freiner »."
+  ]
+}
