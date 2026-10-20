@@ -3,7 +3,7 @@
 #   bash studio/render.sh episodes/fr_ep03_vitesse muet.mp4 [--quality draft]
 set -euo pipefail
 STUDIO="$(cd "$(dirname "$0")" && pwd)"
-EP="$(cd "$1" && pwd)"; OUT="$(realpath -m "$2")"; shift 2
+EP="$(cd "$1" && pwd)"; OUT="$(mkdir -p "$(dirname "$2")" && cd "$(dirname "$2")" && pwd)/$(basename "$2")"; shift 2  # sans realpath -m (absent de macOS)
 ID="$(node -p "require('$EP/episode.json').id")"
 BUILD="$STUDIO/../build/$ID"
 [ -d "$STUDIO/node_modules" ] || (cd "$STUDIO" && npm install --silent)
