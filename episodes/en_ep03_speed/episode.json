@@ -20,37 +20,14 @@
         },
         {
           "type": "pop",
-          "text": "+25 %",
+          "text": "+25 % FUEL",
           "at": {
             "word": "quarter",
             "line": "hook",
             "offset": -0.1
           },
-          "y": 530,
-          "size": 150
-        },
-        {
-          "type": "text",
-          "y": 690,
-          "lines": [
-            {
-              "text": "more fuel",
-              "size": 52,
-              "at": {
-                "word": "quarter",
-                "line": "hook",
-                "offset": 0.25
-              }
-            },
-            {
-              "text": "for just **20 km/h** (12 mph) more",
-              "size": 52,
-              "at": {
-                "word": "twenty",
-                "line": "hook"
-              }
-            }
-          ]
+          "y": 590,
+          "size": 120
         },
         {
           "type": "car",
@@ -101,13 +78,13 @@
             "nth": 0,
             "offset": -0.05
           },
-          "y": 560,
+          "y": 520,
           "size": 140,
           "color": "cyan"
         },
         {
           "type": "car",
-          "y": 1000,
+          "y": 1030,
           "scale": 1.0,
           "speed": 2600,
           "air": 0.4,
@@ -412,29 +389,20 @@
       "elements": [
         {
           "type": "pop",
-          "text": "A WALL",
+          "text": "AN INVISIBLE WALL",
           "at": {
-            "word": "wall",
-            "line": "math"
+            "word": "invisible",
+            "line": "math",
+            "offset": -0.1
           },
           "y": 420,
-          "size": 140,
+          "size": 100,
           "color": "cyan"
         },
         {
           "type": "text",
-          "y": 570,
+          "y": 560,
           "lines": [
-            {
-              "text": "INVISIBLE",
-              "size": 64,
-              "weight": 900,
-              "color": "cyan",
-              "at": {
-                "word": "invisible",
-                "line": "math"
-              }
-            },
             {
               "text": "the faster you go, the **harder** it pushes",
               "size": 46,
@@ -447,7 +415,7 @@
         },
         {
           "type": "car",
-          "y": 1070,
+          "y": 1060,
           "scale": 0.9,
           "speed": 3000,
           "air": 0.6,
