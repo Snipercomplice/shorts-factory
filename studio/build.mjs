@@ -63,6 +63,8 @@ const THEME = { bg: "#07090f", bg2: "#1a2440", cyan: "#38d6ff", blue: "#2f7bff",
   yellow: "#ffd23f", red: "#ff3b3b", white: "#f7f7fc", text2: "#b3bdcc", smoke: "#8b93a3" };
 const data = { id: ep.id, total, fps: ep.fps ?? 60, theme: { ...THEME, ...(ep.theme || {}) }, words, shots,
   captions: ep.captions || {}, overlays: ep.overlays };
+// SAFE_ZONE=1 : ajoute le calque de contrôle de la zone sûre (rendu brouillon seulement)
+if (process.env.SAFE_ZONE) data.overlays = [...(ep.overlays || ["grid", "dust", "captions", "vignette", "grain"]), "safezone"];
 
 // ---- fichiers
 fs.rmSync(out, { recursive: true, force: true });
@@ -87,7 +89,15 @@ fs.writeFileSync(path.join(out, "hyperframes.json"), JSON.stringify({ paths: { a
 // ---- bruitages : repères automatiques (transitions, chapitres, mots qui surgissent) + ceux de l'épisode
 const snd = ep.sound || {};
 const cues = [];
-if (snd.auto !== false) {
+// "auto": "sobre" suit les leçons de Melvynx/video-agent-skills : pas de son sur chaque entrée,
+// pas de montée avant un moment fort ; seulement l'impact des mots qui surgissent et le souffle
+// des transitions par shader (2 à 4 sons par short).
+if (snd.auto === "sobre") {
+  shots.forEach((s, i) => {
+    if (i > 0 && s.transition && s.transition.shader) cues.push({ sfx: "whoosh", at: s.start - 0.35, gain: 0.5, dur: 0.7 });
+    for (const e of s.elements) if (e.type === "pop") cues.push({ sfx: "impact", at: e.at, gain: 0.45, dur: 1.0 });
+  });
+} else if (snd.auto !== false) {
   shots.forEach((s, i) => {
     if (i > 0) cues.push(s.transition && s.transition.shader
       ? { sfx: "whoosh", at: s.start - 0.35, gain: 0.6, dur: 0.7 }
@@ -101,8 +111,8 @@ if (snd.auto !== false) {
 }
 for (const [k, c] of (snd.cues || []).entries()) cues.push(resolve(c, 0, `bruitage ${k}`));
 const pulseFrom = snd.pulse_from != null ? resolve({ at: snd.pulse_from }, 0, "pulse_from").at : (shots[1]?.start ?? 0);
-fs.writeFileSync(path.join(out, "sound.json"), JSON.stringify({ total, pulse_from: pulseFrom, cues: cues.sort((a, b) => a.at - b.at) }, null, 1));
+fs.writeFileSync(path.join(out, "sound.json"), JSON.stringify({ total, pulse_from: pulseFrom, music: snd.music || {}, cues: cues.sort((a, b) => a.at - b.at) }, null, 1));
 
-console.log(`${ep.id} : ${shots.length} plans, ${total} s → ${out}`);
+console.log(`${ep.id} : ${shots.length} plans, ${total} s, ${cues.length} bruitages → ${out}`);
 for (const s of shots) console.log(`  ${s.start.toFixed(2).padStart(6)}  ${s.id}  (${s.elements.map((e) => e.type).join(", ")})`);
 if (timeline.estimated) console.log("  minutage ESTIMÉ (pas encore de voix) : relancer après align_voice.py");

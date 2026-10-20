@@ -42,3 +42,38 @@ HF.el.grain = {
     HF.onTick((t) => { const k = Math.floor(t * 30) % 6; layer.style.transform = `translate(${-(k * 7) % 40}px, ${-(k * 13) % 40}px)`; });
   },
 };
+
+// Zone sûre, seulement pour contrôler un rendu brouillon (SAFE_ZONE=1, voir studio/README.md).
+// Rouge : bandes que l'interface couvre sur au moins une plateforme (gabarit le plus strict de
+// Melvynx/video-agent-skills et instagram-agent-skill). Cadre jaune : texte visible qui y déborde.
+HF.SAFE = { top: 230, bottom: 1440, right: 850, rightFrom: 900 };
+HF.el.safezone = {
+  mount(layer) {
+    const S = HF.SAFE, band = (style) => HF.h("div", { style: { position: "absolute", background: "rgba(255,40,40,0.28)", ...style } }, layer);
+    band({ left: "0", top: "0", width: "1080px", height: S.top + "px" });
+    band({ left: "0", top: S.bottom + "px", width: "1080px", height: 1920 - S.bottom + "px" });
+    band({ left: S.right + "px", top: S.rightFrom + "px", width: 1080 - S.right + "px", height: S.bottom - S.rightFrom + "px" });
+    const boxes = [];
+    // feuilles qui portent du texte ou un dessin ; pour le texte, on mesure les lettres (Range),
+    // pas le bloc, qui fait souvent toute la largeur de l'image
+    const TEXT = ".pop, .textblock > *, .chapter, .endbtn, .endnext, .counter-value, .counter-label, .counter .gauge, .row .label, .row .bar, .group-title, .curve, .captions .pill";
+    const rect = (e) => {
+      if (e.matches(".curve, .row .bar, .counter .gauge, .endbtn, .captions .pill")) return e.getBoundingClientRect();
+      const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect();
+    };
+    const visible = (e) => { for (let x = e; x && x !== document.body; x = x.parentElement) if (+getComputedStyle(x).opacity < 0.3 || getComputedStyle(x).display === "none") return false; return true; };
+    HF.onTick(() => {
+      let k = 0;
+      for (const e of document.querySelectorAll(TEXT)) {
+        const r = rect(e);
+        if (!r.width || !r.height) continue;
+        const out = r.top < S.top || r.bottom > S.bottom || (r.right > S.right && r.bottom > S.rightFrom && r.top < S.bottom);
+        if (!out || !visible(e)) continue;
+        const b = boxes[k] || (boxes[k] = HF.h("div", { style: { position: "absolute", border: "6px solid #ffd23f", boxSizing: "border-box" } }, layer));
+        Object.assign(b.style, { display: "block", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+        k++;
+      }
+      for (; k < boxes.length; k++) boxes[k].style.display = "none";
+    });
+  },
+};

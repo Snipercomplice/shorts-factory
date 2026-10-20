@@ -10,7 +10,10 @@ DUR = SND["total"]
 SR = 44100
 N = int(DUR * SR)
 t = np.arange(N) / SR
-rng = np.random.default_rng(11)
+# variantes de la nappe (« sound.music » dans episode.json) : à changer d'un épisode à l'autre pour
+# ne jamais reprendre le fond du short précédent (Melvynx/video-agent-skills, music.md).
+MUS = SND.get("music") or {}
+rng = np.random.default_rng(MUS.get("seed", 11))
 
 def midi(n): return 440 * 2 ** ((n - 69) / 12)
 
@@ -25,8 +28,15 @@ def bandnoise(n, lo, hi):
     y = np.fft.irfft(X, n); return y / (np.max(np.abs(y)) + 1e-9)
 
 # ---------------- musique : nappe en ré mineur, basse tenue, pulsation sourde, réverbe
-CH = [(50, 53, 57, 62), (46, 50, 53, 58), (41, 45, 48, 53), (48, 52, 55, 60)]   # Dm Bb F C
-BAR = 60 / 76 * 4
+PROGRESSIONS = [
+    [(50, 53, 57, 62), (46, 50, 53, 58), (41, 45, 48, 53), (48, 52, 55, 60)],   # 0 : Dm Bb F C (épisodes 1 à 3)
+    [(45, 48, 52, 57), (41, 45, 48, 53), (48, 52, 55, 60), (43, 47, 50, 55)],   # 1 : Am F C G
+    [(52, 55, 59, 64), (48, 52, 55, 60), (43, 47, 50, 55), (50, 54, 57, 62)],   # 2 : Em C G D
+    [(50, 53, 57, 62), (45, 48, 52, 57), (46, 50, 53, 58), (48, 52, 55, 60)],   # 3 : Dm Am Bb C
+]
+CH = [tuple(n + MUS.get("transpose", 0) for n in c) for c in PROGRESSIONS[MUS.get("progression", 0)]]
+BPM = MUS.get("bpm", 76)
+BAR = 60 / BPM * 4
 music = np.zeros(N)
 for b in range(int(DUR / BAR) + 2):
     c = CH[b % 4]; s0 = int(b * BAR * SR); n = int(BAR * 1.6 * SR)
@@ -43,7 +53,7 @@ for b in range(int(DUR / BAR) + 2):
     fb = midi(c[0] - 12)
     music[s0:s0 + n] += np.sin(2 * np.pi * fb * tt) * env * 0.10
 music = lowpass(music, 1800)
-beat = 60 / 76
+beat = 60 / BPM
 pulse = np.zeros(N)
 for k in range(int(DUR / beat)):
     s = int(k * beat * SR); m = int(0.35 * SR)

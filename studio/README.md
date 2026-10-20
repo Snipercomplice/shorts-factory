@@ -26,6 +26,10 @@ Sans `voix.mp3`, le son ne contient que la musique et les bruitages : la vidéo 
 
 Pour contrôler l'image plus vite, faire un rendu brouillon : `bash studio/render.sh episodes/<id> apercu.mp4 --fps 10 --quality draft` (environ 1 min pour 40 s de vidéo).
 
+Pour vérifier la **zone sûre**, ajouter `SAFE_ZONE=1` devant la commande de rendu brouillon. Les bandes rouges sont couvertes par l'interface d'au moins une plateforme (gabarit le plus strict : 230 px en haut, tout sous y=1440, et 230 px à droite entre y=900 et y=1440). Un cadre jaune entoure tout texte visible qui y déborde. Ne jamais utiliser `SAFE_ZONE` pour un rendu final.
+
+Avant la voix, `python3 tools/check_script.py episodes/<id>` contrôle l'accroche, le rythme et l'image (voir `.claude/skills/script-short`).
+
 ## Fichiers d'un épisode
 
 | Fichier | Rôle |
@@ -77,7 +81,9 @@ Si un mot est introuvable, `build.mjs` s'arrête et dit lequel.
 
 Sous-titres, grille, poussières, vignette et grain sont des calques communs, posés au-dessus de tous les plans. Les transitions ne les déforment donc pas. Les sous-titres reprennent le style des épisodes 1 et 2 : mot prononcé en jaune, taille 62, y=1270.
 
-**Bruitages.** Ils sont placés automatiquement : un souffle à chaque changement de plan, un tic à chaque chapitre, un impact à chaque `pop` et une montée avant le carton de fin. `sound.cues` en ajoute d'autres. Les sons disponibles sont `whoosh`, `impact`, `tick`, `riser`, `hiss`, `hum` et `wind`, chacun réglable avec `at`, `gain` et `dur`. `"auto": false` coupe les repères automatiques.
+**Bruitages.** Ils sont placés automatiquement : un souffle à chaque changement de plan, un tic à chaque chapitre, un impact à chaque `pop` et une montée avant le carton de fin. `sound.cues` en ajoute d'autres. Les sons disponibles sont `whoosh`, `impact`, `tick`, `riser`, `hiss`, `hum` et `wind`, chacun réglable avec `at`, `gain` et `dur`. `"auto": false` coupe les repères automatiques. `"auto": "sobre"` ne garde que l'impact des `pop` et le souffle des transitions par shader : ni tic de chapitre, ni montée avant la fin, ni souffle sur les simples fondus (leçon de Melvynx/video-agent-skills : un son à chaque entrée lasse, 2 à 4 sons par short suffisent).
+
+**Musique.** `sound.music` change la nappe : `progression` (0 : ré m–si♭–fa–do, celle des épisodes 1 à 3 ; 1 : la m–fa–do–sol ; 2 : mi m–do–sol–ré ; 3 : ré m–la m–si♭–do), `transpose` (en demi-tons), `bpm` (76 par défaut) et `seed`. Sans `music`, rien ne change. À 10 shorts par jour, ne jamais reprendre les réglages du short précédent.
 
 ## Ajouter un élément
 

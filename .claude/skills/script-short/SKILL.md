@@ -30,6 +30,8 @@ Chaque accroche doit passer ce contrôle :
 - elle ouvre une question que la vidéo referme explicitement ;
 - les trois couches disent la même chose : l'image du premier plan, la voix et le texte à l'écran (3 à 7 mots, qui précisent la voix sans la répéter).
 
+Trois autres types utiles (Melvynx/video-agent-skills, MIT) : **coût caché** (ce qu'une habitude coûte sans qu'on le voie), **A contre B** (deux choix que le spectateur départage), **la question qu'on nous pose** (tirée des commentaires). Ne jamais reprendre la formule de l'épisode précédent.
+
 Interdits en ouverture : présentation de la chaîne, « today we're going to talk about », teaser vague (« you won't believe… »), appel à s'abonner, ordre du type « stop scrolling », mise en place de plus d'une phrase avant l'enjeu.
 
 ## 3. La structure
@@ -37,6 +39,7 @@ Interdits en ouverture : présentation de la chaîne, « today we're going to ta
 1. **Accroche** (0 à 2 s).
 2. **Rétention** : une idée par phrase, chaque phrase associée à un plan qui montre quelque chose (`episode.json`). Une relance toutes les 8 à 10 s (un chiffre, une question, un changement de plan).
 3. **Récompense** : la réponse promise par l'accroche, dite clairement.
+   Une relance obligatoire entre 40 et 60 % de la vidéo (nouvelle question, chiffre ou retournement).
 4. **Une seule demande à la fin** : une question d'avis à laquelle on répond en un mot (« 110 or 130? Tell me in the comments. »), puis l'annonce de l'épisode suivant. Jamais d'appel à s'abonner avant la récompense.
 
 Durée visée : 45 à 60 s. Avec la voix posée actuelle, compter environ 2,2 mots par seconde en anglais, soit 100 à 130 mots.
@@ -47,14 +50,29 @@ Relire le script à voix haute et supprimer :
 - les contrastes artificiels « ce n'est pas X, c'est Y » (garder seulement si X est une croyance que le public a vraiment) ;
 - les phrases de conclusion qui répètent la phrase d'avant (« That's the real reason. ») ;
 - les listes de trois par réflexe ;
-- les mots gonflés (« crucial », « game-changer », « incredible »).
+- les mots gonflés (« crucial », « game-changer », « incredible ») ;
+- la question-révélation (« The result? »), les fragments en rafale (« No fluff. Just facts. »), les rappels de fin (« In short… »), les exemples inventés (« imagine a driver who… »).
+
+La dernière phrase reprend un mot fort de l'accroche (souvent le chiffre) : la boucle pousse au revisionnage.
 
 Préférer les phrases courtes, à la deuxième personne, avec des mots de tous les jours, en variant leur longueur. Les nombres s'écrivent en toutes lettres (« a hundred and thirty ») pour que la voix les lise correctement.
 
 Voix Chatterbox Turbo : au plus une balise d'émotion par vidéo, parmi celles confirmées sur la fiche du modèle (`[chuckle]`, `[laugh]`, `[cough]`), et seulement sur une phrase légère.
 
-## 5. Ce qu'on rend
+## 5. Contrôle automatique, avant de générer la voix
 
-- Les accroches candidates, avec leur type, et celle qu'on recommande.
+```
+python3 tools/estimate_words.py episodes/<id>/script.json
+python3 tools/check_script.py episodes/<id>
+```
+
+Ajouter les accroches candidates dans `script.json` sous `"hooks": [...]` pour qu'elles soient toutes notées. Le script signale : accroche dite en plus de 3 s, phrase de plus de 4 s, image figée plus de 4 s, pas de relance entre 40 et 60 %, pas de boucle, tics IA. Les notes d'accroche et d'écriture ne marchent qu'en anglais ; ce sont des aides, pas des juges : la règle 1 (exactitude) passe avant.
+
+Pour le titre et la description de chaque plateforme : `python3 third_party/instagram-agent-skill/humanize.py texte.txt --report` (retire les caractères invisibles et les tirets longs), puis, pour Instagram, `caption.py` (les ~125 premiers caractères visibles avant « … plus » doivent porter l'accroche ; 5 hashtags au plus).
+
+## 6. Ce qu'on rend
+
+- Les accroches candidates, avec leur type, et celle qu'on recommande (aussi dans `"hooks"` de `script.json`).
+- La sortie de `check_script.py`, et ce qu'on a corrigé ou gardé exprès.
 - Le `script.json` complet (clés de phrases inchangées si un `episode.json` existe déjà), le nombre de mots et la durée estimée.
 - La liste des ancres de `episode.json` à mettre à jour si des mots ont changé.
