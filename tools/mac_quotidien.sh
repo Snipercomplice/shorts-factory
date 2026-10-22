@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Moitié Mac de la production quotidienne : voix, rendu final, puis envoi programmé des vidéos validées.
-#   VOIX_CMD="python3 ~/shorts-voix-test/gen_voix.py" bash tools/mac_quotidien.sh
-# VOIX_CMD reçoit le dossier de l'épisode et doit y écrire voix.mp3 (Chatterbox, phrase par phrase,
-# avec son propre contrôle Whisper). Le script de voix vit encore hors du dépôt, dans ~/shorts-voix-test.
+#   bash tools/mac_quotidien.sh
+# VOIX_CMD reçoit le dossier de l'épisode et y écrit voix.mp3. Par défaut : tools/voix_chatterbox.py
+# (Chatterbox Turbo, réglages de l'ép. 3, contrôle Whisper phrase par phrase) avec le venv qui contient chatterbox.
 #
 # Ne traite que ce que l'utilisateur a validé :
 #   texte_valide  → voix + alignement + rendu final + exports → étape "rendu" (attend « ok vidéo ép. N »)
@@ -12,7 +12,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 [ -z "${CAFFEINATED:-}" ] && exec env CAFFEINATED=1 caffeinate -i "$0" "$@"
-: "${VOIX_CMD:?VOIX_CMD manque : la commande qui génère voix.mp3 pour un dossier episodes/<id>}"
+VOIX_CMD="${VOIX_CMD:-$HOME/shorts-voix-test/.venv-chatterbox/bin/python tools/voix_chatterbox.py}"
 
 git pull --ff-only
 etape() { python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['etape'])" "$1/statut.json"; }
