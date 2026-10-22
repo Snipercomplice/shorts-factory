@@ -10,6 +10,10 @@ Règles tirées de trois dépôts MIT, lus le 20/10/2026 et adaptés au projet :
 [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) (structure de script),
 [blader/humanizer](https://github.com/blader/humanizer) (tics d'écriture IA).
 
+## 0. Partir de l'exemple validé
+
+Avant d'écrire, lire [exemple_ep03_en.md](exemple_ep03_en.md) : le dernier script validé par l'utilisateur, ligne par ligne, avec ce qui le fait marcher. Le ton voulu (« posé, humain, subtil ») s'imite mieux qu'il ne se décrit. On reprend la méthode (longueur des phrases, chiffre précis, une seule demande, annonce exacte), jamais les phrases ni la formule d'accroche. Quand un nouvel épisode est validé, l'ajouter comme exemple et garder les deux plus récents.
+
 ## 1. L'exactitude passe avant l'accroche
 
 - Chaque chiffre dit à voix haute figure dans `facts` de `script.json`, avec son calcul ou sa source.
