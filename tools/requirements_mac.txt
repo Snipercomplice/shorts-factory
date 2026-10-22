@@ -1,0 +1,17 @@
+# Environnement Mac de la voix (tools/voix_chatterbox.py) et de l'envoi YouTube.
+# Versions relevées dans ~/shorts-voix-test/.venv-chatterbox (Python 3.11.14, Homebrew) le 22/10/2026.
+# ffmpeg doit aussi être installé (brew install ffmpeg).
+chatterbox-tts==0.1.7
+torch==2.6.0
+torchaudio==2.6.0
+transformers==5.2.0
+diffusers==0.29.0
+safetensors==0.5.3
+faster-whisper==1.2.1
+ctranslate2==4.8.3
+librosa==0.11.0
+soundfile==0.14.0
+pyloudnorm==0.2.0
+numpy==1.26.4
+google-api-python-client
+google-auth-oauthlib
