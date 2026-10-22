@@ -1,0 +1,26 @@
+{
+  "chaine": "@Underthehoodcars",
+  "langue": "en",
+  "fuseau_audience": "America/New_York",
+  "fuseau_utilisateur": "Europe/Paris",
+  "shorts_par_jour": 2,
+  "creneaux": [
+    { "id": "A", "heure": "12:00", "pourquoi": "pause de midi sur la côte Est, 9 h sur la côte Ouest : le short a l'après-midi américain pour trouver son premier public" },
+    { "id": "B", "heure": "19:00", "pourquoi": "début de soirée sur la côte Est (pic d'usage mobile), 16 h côte Ouest, 0 h-1 h à Paris : rien ne se télescope avec A" }
+  ],
+  "ecart_minimum_heures": 6,
+  "debut": "2026-10-23",
+  "palier": {
+    "actuel": "2 par jour, une seule chaîne (EN voitures)",
+    "suivant": "3 par jour, seulement si le bilan à 2 semaines est au vert (strategie/bilan_2_semaines.md, au plus tôt le 06/11/2026)",
+    "plafond_sans_revue": 4
+  },
+  "youtube": {
+    "categoryId": "2",
+    "privacy_avant_publication": "private",
+    "containsSyntheticMedia": true,
+    "selfDeclaredMadeForKids": false,
+    "defaultLanguage": "en",
+    "defaultAudioLanguage": "en"
+  }
+}

@@ -46,7 +46,7 @@ Interdits en ouverture : présentation de la chaîne, « today we're going to ta
    Une relance obligatoire entre 40 et 60 % de la vidéo (nouvelle question, chiffre ou retournement).
 4. **Une seule demande à la fin** : une question d'avis à laquelle on répond en un mot (« 110 or 130? Tell me in the comments. »), puis l'annonce de l'épisode suivant. Jamais d'appel à s'abonner avant la récompense.
 
-Durée visée : 45 à 60 s. Avec la voix posée actuelle, compter environ 2,2 mots par seconde en anglais, soit 100 à 130 mots.
+Durée visée : 35 à 50 s (révisé le 22/10, voir section 7). Avec la voix posée actuelle, compter environ 2,2 mots par seconde en anglais, soit 75 à 110 mots. L'épisode 3 (58 s) reste l'exemple de ton, pas de longueur.
 
 ## 4. Sonner humain à l'oral
 
@@ -80,3 +80,32 @@ Pour le titre et la description de chaque plateforme : `python3 third_party/inst
 - La sortie de `check_script.py`, et ce qu'on a corrigé ou gardé exprès.
 - Le `script.json` complet (clés de phrases inchangées si un `episode.json` existe déjà), le nombre de mots et la durée estimée.
 - La liste des ancres de `episode.json` à mettre à jour si des mots ont changé.
+
+## 7. Viralité : les trois signaux qui décident de la diffusion
+
+Un short est d'abord montré à un petit échantillon ; il est poussé plus loin si ces trois signaux sont bons. Chaque règle ci-dessous sert l'un d'eux. Tout passe après la règle 1 (exactitude) : une erreur relevée en commentaire coûte plus qu'une accroche faible.
+
+**Regardé plutôt que balayé (la première seconde)**
+- La première image parle seule, sans le son : la question écrite en gros (3 à 7 mots) et un objet déjà en mouvement à 0,1 s. Pas de fondu d'ouverture, pas de logo.
+- La voix commence avant 0,3 s.
+- Titre = question de l'accroche mot pour mot, avec un chiffre précis juste après (seule recette mesurée sur les outliers de la niche, 20/10).
+
+**Pourcentage regardé et revisionnage**
+- 35 à 50 s. Plus court remonte le pourcentage regardé ; ne pas descendre sous 30 s, la réponse doit rester complète.
+- Une relance toutes les 6 à 8 s (chiffre qui surgit, changement de plan, question).
+- Donner la réponse promise après 60 % de la durée, pas avant : la promesse tient le spectateur.
+- Dernière phrase qui retombe sur l'accroche (le même chiffre ou le même objet), pour que la reprise du début paraisse naturelle.
+
+**Commentaires et partages**
+- Une seule demande : une question d'avis à un mot, choix binaire (« 50 or 100? »), dite à la fin, écrite dans la description et postée en commentaire épinglé.
+- Un fait que le spectateur a envie d'envoyer à quelqu'un : utile au volant, ou qui contredit une croyance répandue. Le choix du sujet compte plus que l'écriture.
+- Pas d'appel à liker, ni de « comment X for part 2 » : YouTube et TikTok les traitent comme de l'appât à interactions.
+
+**Ce qui protège la chaîne (survie du compte)**
+- Chaque short apporte une explication propre, avec ses chiffres sourcés : c'est ce qui sépare une série d'un « contenu produit en masse » au sens des règles de monétisation de YouTube.
+- Varier la forme d'un short à l'autre (accroche, premier visuel, musique), garder la même voix et la même identité.
+- Mention « contenu modifié ou synthétique » toujours cochée.
+- Ne jamais republier une vidéo déjà en ligne, même retouchée, ni supprimer puis renvoyer un short qui marche mal.
+- Cadence régulière (mêmes créneaux chaque jour, `config/publication.json`), sans rafale.
+
+Confiance : moyenne (environ 70 %) sur la durée cible et le placement de la réponse, déduits du fonctionnement connu du fil Shorts et pas encore mesurés sur nos chiffres. Le bilan à 2 semaines tranche : si « pourcentage regardé » est bas, raccourcir encore ; si « choisi de regarder » est bas, retravailler seulement la première seconde.

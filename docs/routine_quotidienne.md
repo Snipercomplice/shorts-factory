@@ -1,25 +1,37 @@
-# Routine quotidienne (étape 8) : ce qui se planifie, et où
+# Routine quotidienne : 2 shorts par jour
 
-Plan rédigé le 22/10/2026. **Pas encore activé** : il faut d'abord fusionner les PR #2 à #4 et produire l'épisode 4 de bout en bout une fois à la main. La planification se crée ensuite (tâche planifiée Claude dans le cloud), sur accord de l'utilisateur.
+Plan du 22/10/2026, mis à jour le même jour au soir (demande : « un skill qui crée 2 vidéos chaque jour, à des publications calculées »).
 
-## Contrainte qui décide de tout
-- Le cloud ne peut ni télécharger depuis Hugging Face (Chatterbox, Whisper) ni joindre YouTube. La **voix** et l'**alignement Whisper** tournent donc sur le Mac.
-- Le Mac (MacBook Air sans ventilateur) se met en veille et coupe les longues tâches : toute génération de voix se lance avec `caffeinate -i`, sans jeu ouvert à côté.
+## Ce qui tourne où
 
-## Découpage
-
-| Quand | Où | Quoi | Sortie |
+| Quand | Où | Quoi | Outil |
 |---|---|---|---|
-| Chaque matin, planifié | Cloud | Prendre le sujet suivant de `liste_30_sujets.md` ; écrire le script avec le skill `script-short` (exemple validé à l'appui) ; `check_script.py` ; brouillon vidéo **sans voix** avec la voix estimée | `script.json`, `episode.json`, aperçu muet, rapport de contrôle |
-| Quand l'utilisateur valide le texte | Mac | Voix Chatterbox phrase par phrase + contrôle Whisper (`caffeinate -i`) | `voix.mp3`, `words.json` |
-| Ensuite | Mac ou cloud | Rendu HyperFrames final + `tools/export.sh` | 4 exports |
-| Ensuite | Cloud | Skill `metadonnees-short` | `publication.md` |
-| Après validation des exports | Utilisateur | Publication (YouTube par API une fois l'étape 4 faite ; TikTok, Instagram, Snapchat à la main) | — |
+| Chaque matin, 7 h 40 Paris | Cloud, tâche planifiée | 2 scripts vérifiés + brouillons sans voix + métadonnées, dans une PR en brouillon | skill `production-quotidienne` |
+| Quand l'utilisateur écrit « ok ép. N » | — | `statut.json` → `texte_valide`, créneau attribué | `tools/planning.py --assigner` |
+| Chaque jour sur le Mac | Mac | voix Chatterbox, alignement, rendu final, exports | `tools/mac_quotidien.sh` |
+| Quand l'utilisateur écrit « ok vidéo ép. N » | — | `statut.json` → `video_validee` | — |
+| Chaque jour sur le Mac | Mac | envoi YouTube en privé avec date de publication, puis question en commentaire | `tools/youtube_upload.py` |
+| À la main | Utilisateur | épingler le commentaire ; TikTok, Instagram, Snapchat | — |
 
-Deux validations humaines restent obligatoires : le texte avant la voix, la vidéo avant la publication.
+Le cloud ne peut ni télécharger depuis Hugging Face ni joindre YouTube : la voix et l'envoi restent sur le Mac. Toute génération se lance sous `caffeinate -i` (déjà dans `mac_quotidien.sh`), sans jeu ouvert à côté.
 
-## Effort et modèle par tâche
-Effort élevé pour ce qui engage l'exactitude : script, vérification des `facts`, accroches. Effort bas pour le répétitif : métadonnées, renommage, rapports. Un modèle plus cher seulement si le résultat d'un niveau inférieur a été refusé.
+## Horaires de publication (config/publication.json)
 
-## Extension Chrome de Claude
-Utilisable pour préparer un envoi TikTok/Snapchat (remplir la légende, joindre le fichier) ou relever les indicateurs de YouTube Studio pour le bilan. Jamais de clic sur « Publier » sans accord explicite de l'utilisateur pour cette vidéo. La veille concurrente reste faite par `tools/outliers.py`.
+- **A : 12 h 00 heure de New York** (18 h Paris, 17 h entre le 25/10 et le 1/11, quand une seule des deux villes a changé d'heure).
+- **B : 19 h 00 heure de New York** (1 h Paris).
+- Pourquoi : la chaîne est en anglais, donc l'audience à viser est surtout nord-américaine ; 12 h et 19 h couvrent la pause de midi et le début de soirée côte Est, et l'après-midi côte Ouest. Sept heures d'écart : les deux shorts du jour ne se disputent pas le même premier public.
+- Confiance : faible à moyenne (environ 40 %). Sur Shorts, l'heure compte moins que l'accroche, parce que le fil redistribue un short pendant des jours. Les créneaux restent fixes pendant 2 semaines pour qu'on puisse comparer A et B au bilan (colonne « créneau » du suivi) ; ensuite, YouTube Studio > Analytics > Audience > « Quand vos spectateurs sont sur YouTube » décide.
+
+## Paliers (risque « contenu produit en masse »)
+
+YouTube refuse ou retire la monétisation d'une chaîne dont les vidéos se ressemblent toutes et semblent produites en série. Le nombre de vidéos par jour ne suffit pas à le déclencher ; la ressemblance, si. D'où :
+- 2 par jour jusqu'au bilan (au plus tôt le 06/11/2026) ; 3 par jour seulement si le bilan est au vert ; jamais plus de 4 sans revue ;
+- chaque short varie l'accroche, le premier visuel et la musique (skill `script-short`, section 7) ;
+- les deux validations humaines restent : le texte avant la voix, la vidéo avant la publication.
+
+## Ce qui bloque encore l'automatique complet
+
+1. **Fusion des PR #2 à #5** (et de celle-ci) dans `main` : la tâche planifiée part d'un clone neuf du dépôt.
+2. **Le script de voix** vit dans `~/shorts-voix-test` sur le Mac, hors du dépôt : à rapatrier dans `tools/`, puis à passer à `VOIX_CMD`.
+3. **L'API YouTube** : créer un projet Google Cloud, activer « YouTube Data API v3 », créer un identifiant OAuth « Application de bureau », placer le fichier dans `~/.config/shorts-factory/client_secret.json`. Un projet non audité ne peut publier qu'en privé : demander l'audit « YouTube API Services » tout de suite (gratuit, quelques semaines). En attendant, l'envoi programmé par l'API restera bloqué en privé ; la programmation se fait alors dans Studio (2 minutes par jour).
+4. **TikTok, Instagram, Snapchat** : à la main. Leurs API de publication demandent aussi une revue d'application (TikTok publie en privé tant qu'elle n'est pas faite).

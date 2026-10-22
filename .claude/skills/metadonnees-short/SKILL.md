@@ -34,5 +34,13 @@ python3 third_party/instagram-agent-skill/humanize.py episodes/<id>/publication.
 python3 third_party/instagram-agent-skill/caption.py legende_instagram.txt --truncate 125
 ```
 
+## Fichier lu par l'envoi automatique
+En plus de `publication.md`, écrire `episodes/<id>/publication.json`, avec exactement les textes YouTube de `publication.md` :
+```json
+{ "youtube": { "title": "…", "description": "…", "tags": ["cars", "how cars work"] },
+  "commentaire": "50 or 100? Which one surprised you?" }
+```
+`commentaire` = la question de fin de la vidéo, postée sous le short par `tools/youtube_upload.py --commenter` une fois en ligne, puis épinglée à la main (l'API ne sait pas épingler).
+
 ## Ce qu'on rend
 `episodes/<id>/publication.md` avec un bloc par plateforme (titre, description, hashtags, réglages à cocher), prêt à copier-coller, et la liste des chiffres utilisés avec leur ligne de `facts`.

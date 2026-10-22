@@ -4,7 +4,7 @@ Lit script.json, timeline.json, words.json et episode.json dans le dossier de l'
   python3 tools/check_script.py episodes/en_ep03_speed
 
 Ce qu'il vérifie :
-  - durée totale (45-60 s visés) et débit ;
+  - durée totale (35-50 s visés) et débit ;
   - accroche : temps jusqu'à la fin de sa première phrase (au plus 3 s) ;
   - accroches candidates (script.json "hooks", sinon la première phrase) notées par
     third_party/instagram-agent-skill/hookscore.py (anglais seulement) ;
@@ -18,7 +18,7 @@ import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VENDOR = os.path.join(ROOT, "third_party", "instagram-agent-skill")
-HOOK_MAX, SENT_MAX, STILL_MAX, FIRST_CHANGE, DUR = 3.0, 4.0, 4.0, 5.0, (45.0, 60.0)
+HOOK_MAX, SENT_MAX, STILL_MAX, FIRST_CHANGE, DUR = 3.0, 4.0, 4.0, 5.0, (35.0, 50.0)
 STOP = set("""a an the and or but of to in on at for with from by is are was were be it its it's this that
 these those you your we our they their i my me so if then than as into out up down over about what why how
 where when who which do does did not no yes more less most very just one le la les un une des et ou de du
