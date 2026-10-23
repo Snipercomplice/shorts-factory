@@ -46,6 +46,10 @@ fi
 if [ -f "$HOME/.config/shorts-factory/instagram_token.json" ]; then
   python3 tools/instagram_publish.py || echo "ALERTE : publication Instagram en échec, voir le message ci-dessus"
 fi
+# Facebook : la Page sait programmer, on envoie dès la validation (docs/instagram_api.md, section Facebook).
+if [ -f "$HOME/.config/shorts-factory/facebook_token.json" ]; then
+  python3 tools/facebook_publish.py || echo "ALERTE : programmation Facebook en échec, voir le message ci-dessus"
+fi
 git add episodes && git commit -m "Publication : statuts mis à jour" || true
 git push
 python3 tools/planning.py

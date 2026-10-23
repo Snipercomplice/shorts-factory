@@ -16,6 +16,7 @@ Textes : `episodes/<id>/publication.md`, à copier tels quels. Fichiers : `expor
 | YouTube | studio.youtube.com > Créer > Importer | `*_YouTube_60fps.mp4` | titre, description, pas pour enfants, catégorie Autos & Vehicles, langue anglais, « contenu modifié ou synthétique » = Oui, Visibilité > **Programmer** au créneau |
 | TikTok | tiktok.com/tiktokstudio/upload (planificateur web) | `*_TikTok.mp4` | légende, « contenu généré par IA » activé, Programmer (le planificateur web accepte jusqu'à 10 jours d'avance) |
 | Instagram | **plus par Chrome** : API, `tools/instagram_publish.py` publie seul au créneau (docs/instagram_api.md) | `*_Instagram.mp4` | rien, sauf épingler le commentaire dans l'appli |
+| Facebook | **pas par Chrome** : API, `tools/facebook_publish.py` programme la Page dès la validation | `*_Instagram.mp4` | rien |
 | Snapchat | à la main par l'utilisateur pour l'instant | `*_Snapchat.mp4` | — |
 
 ## Garde-fous
