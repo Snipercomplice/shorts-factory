@@ -5,6 +5,8 @@ description: Écrire ou relire le script d'un short (FR ou EN) pour qu'il accroc
 
 # script-short
 
+Lire d'abord `production/chaine.md` (profil de la chaîne, voix, règles, interdits).
+
 Règles tirées de trois dépôts MIT, lus le 20/10/2026 et adaptés au projet :
 [vyralcontent/content-skills](https://github.com/vyralcontent/content-skills) (accroches, rétention),
 [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) (structure de script),

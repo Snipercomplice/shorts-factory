@@ -36,6 +36,7 @@ for st in episodes/*/statut.json; do
 done
 
 python3 tools/youtube_upload.py --tout
-git add episodes && git commit -m "Publication : statuts mis à jour" || true
+python3 tools/youtube_upload.py --lire-commentaires   # lecture seule, pour le skill commentaires-short
+git add episodes production/commentaires && git commit -m "Publication : statuts et commentaires mis à jour" || true
 git push
 python3 tools/planning.py

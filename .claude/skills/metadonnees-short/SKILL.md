@@ -5,6 +5,8 @@ description: Préparer le titre, la description, les hashtags et les réglages d
 
 # metadonnees-short
 
+Lire d'abord `production/chaine.md` (profil de la chaîne, voix, règles, interdits).
+
 Ne publie rien : ce skill produit un fichier `episodes/<id>/publication.md` que l'utilisateur relit, puis publie lui-même (ou valide explicitement un envoi).
 
 ## Entrées
