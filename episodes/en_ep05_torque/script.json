@@ -1,0 +1,57 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Chatterbox Turbo, voix féminine par défaut, réglages posés + EQ chaude",
+    "model": "chatterbox-turbo (Resemble AI, MIT)",
+    "note": "pas encore générée : à faire sur le Mac après « ok ép. 5 » (tools/mac_quotidien.sh)"
+  },
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Why do electric cars launch so hard?"
+    },
+    {
+      "key": "chiffre",
+      "text": "Tesla's family SUV: sixty in three point three seconds. Tesla's own number."
+    },
+    {
+      "key": "essence",
+      "text": "A gas engine has to rev up before it pulls its hardest. Even with a turbo, that's above sixteen hundred rpm."
+    },
+    {
+      "key": "vitesses",
+      "text": "Then each gear change cuts the push for a moment."
+    },
+    {
+      "key": "moteur",
+      "text": "An electric motor? Full torque at zero rpm."
+    },
+    {
+      "key": "rapport",
+      "text": "And most have one gear. Nothing to shift, nothing to wait for."
+    },
+    {
+      "key": "retenir",
+      "text": "Zero rpm, full torque. That's the launch you feel in your back."
+    },
+    {
+      "key": "next",
+      "text": "Gas or electric: which launch do you prefer? Tell me in the comments. Next: why crashing at thirty is like falling thirty feet."
+    }
+  ],
+  "facts": [
+    "Tesla Model Y Performance (2026, États-Unis) : 0-60 mph en 3,3 s, chiffre constructeur ; SUV 5 places, 59 130 $. Source : https://insideevs.com/news/774304/2026-tesla-model-y-performance-us-specs-price/ ; https://www.techradar.com/vehicle-tech/hybrid-electric-vehicles/tesla-takes-the-wraps-off-its-model-y-performance-a-family-suv-thats-faster-than-a-porsche-911 . Dit « Tesla's own number » : c'est une donnée constructeur, pas une mesure. 60 mph = 97 km/h (écran : 0-100 km/h non affirmé).",
+    "Moteur électrique : couple maximal dès 0 tr/min, sauf limitation volontaire ; un moteur thermique doit monter en régime, couple maximal « typically above 1,600 RPM for turbocharged engines », plus haut sans turbo. Source : Mazda USA, https://www.mazdausa.com/resource-center/instant-torque",
+    "Exemple thermique (non dit) : Porsche 911 Carrera 992.2, couple max 331 lb-ft à partir de 2 000 tr/min. Source : https://www.stuttcars.com/porsche-911-carrera-coupe-9922/",
+    "Boîte : la plupart des électriques ont un seul rapport (réducteur) ; exceptions à deux rapports : Porsche Taycan (≈15:1 puis 8:1), Tesla Roadster 2008. Source : https://jalopnik.com/1938058/ev-no-transmission-explained/ . D'où « most have a single gear ».",
+    "Changement de rapport : la transmission du couple aux roues est interrompue ou réduite pendant le passage (manuelle, automatique classique) ; double embrayage très court mais non nul. Formulation prudente « cuts the push for a moment ».",
+    "Ne PAS dire que le Model Y bat une 911 : Porsche annonce 3,9 s (3,7 s Sport Chrono) mais Car and Driver a mesuré 3,1 s pour la 911 Carrera 992.2 (stuttcars, même page). Comparaison écartée pour éviter une erreur relevée en commentaire.",
+    "Épisode suivant annoncé (n° 2 de la liste) : 30 mph = 13,41 m/s ; hauteur de chute équivalente h = v²/(2g) = 13,41²/19,62 = 9,17 m = 30,1 ft (« crashing at thirty is like falling thirty feet », 30 = mph, à afficher)."
+  ],
+  "title": "Why do electric cars launch so hard?",
+  "hooks": [
+    "Why do electric cars launch so hard?",
+    "A family SUV that hits sixty in 3.3 seconds.",
+    "Gas or electric: which one pulls harder from zero?"
+  ]
+}
