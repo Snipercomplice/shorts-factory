@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Publication des Reels sur Instagram par l'API officielle (Instagram API with Instagram Login), à lancer sur le Mac.
+  python3 tools/instagram_publish.py --jeton        # enregistre le jeton généré dans le tableau de bord Meta (saisie masquée)
+  python3 tools/instagram_publish.py --test         # vérifie le jeton : compte, quota de publication ; ne publie rien
+  python3 tools/instagram_publish.py                # publie les Reels dont le créneau est passé (au plus RETARD_MAX_H)
+  python3 tools/instagram_publish.py episodes/en_ep04_braking   # idem, pour cet épisode seulement
+  python3 tools/instagram_publish.py --maintenant episodes/en_ep03_speed   # rattrapage : tout de suite, hors créneau
+
+Garde-fous :
+  - ne publie que si statut.json a dépassé "video_validee" (validation écrite de l'utilisateur) et que publish_at est passé :
+    l'API Instagram ne sait pas programmer, c'est ce script lancé à l'heure (launchd, voir docs/instagram_api.md) qui publie ;
+  - un créneau raté de plus de RETARD_MAX_H heures n'est pas rattrapé en silence : le script le signale et s'arrête ;
+  - étiquette IA (is_ai_generated) toujours envoyée, et la question du public postée en commentaire (à épingler à la main).
+
+Pourquoi un tunnel : l'API va chercher la vidéo à une URL publique (pas d'envoi direct de fichier avec Instagram Login).
+Le script sert le seul fichier *_Instagram.mp4 en local et l'expose quelques minutes par un tunnel Cloudflare gratuit
+(cloudflared, sans compte : brew install cloudflared), puis coupe tout.
+
+Accès : appli Meta en accès standard, compte @underthehoodcars ajouté comme testeur Instagram : pas d'App Review
+pour ses propres comptes. Le jeton dure 60 jours ; le script le renouvelle tout seul s'il a plus de 7 jours.
+Il est gardé dans ~/.config/shorts-factory/instagram_token.json, jamais dans git ni dans le chat. Aucune dépendance
+hors bibliothèque standard."""
+import argparse, getpass, glob, json, os, re, shutil, subprocess, sys, tempfile, threading, time
+import urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONF = os.path.expanduser("~/.config/shorts-factory")
+TOKEN = os.path.join(CONF, "instagram_token.json")
+API = "https://graph.instagram.com/v24.0"
+RETARD_MAX_H = 6
+ETAPES_VALIDEES = ("video_validee", "programme", "publie")
+
+def appel(methode, chemin, **params):
+    url = chemin if chemin.startswith("https://") else f"{API}/{chemin}"
+    data = urllib.parse.urlencode(params).encode()
+    req = urllib.request.Request(url + ("?" + data.decode() if methode == "GET" else ""),
+                                 data=None if methode == "GET" else data, method=methode)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        # Le message d'erreur Meta ne contient pas le jeton ; l'URL si, d'où ce message sans l'URL.
+        sys.exit(f"Instagram API {methode} {chemin.split('?')[0]} : {e.code} {e.read().decode()[:500]}")
+
+def jeton():
+    if not os.path.exists(TOKEN):
+        sys.exit("Pas de jeton : lancer d'abord  python3 tools/instagram_publish.py --jeton")
+    t = json.load(open(TOKEN))
+    age = datetime.now(timezone.utc) - datetime.fromisoformat(t["renouvele"])
+    if age > timedelta(days=7):
+        r = appel("GET", "https://graph.instagram.com/refresh_access_token",
+                  grant_type="ig_refresh_token", access_token=t["access_token"])
+        ecrire_jeton(r["access_token"])
+        return r["access_token"]
+    return t["access_token"]
+
+def ecrire_jeton(valeur):
+    os.makedirs(CONF, exist_ok=True)
+    json.dump({"access_token": valeur, "renouvele": datetime.now(timezone.utc).isoformat()}, open(TOKEN, "w"))
+    os.chmod(TOKEN, 0o600)
+
+def load(ep, f):
+    return json.load(open(os.path.join(ep, f), encoding="utf-8"))
+
+def save_statut(ep, s):
+    json.dump(s, open(os.path.join(ep, "statut.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+class Tunnel:
+    """Sert un seul fichier en local et l'expose par un tunnel Cloudflare éphémère."""
+    def __init__(self, fichier):
+        if not shutil.which("cloudflared"):
+            sys.exit("cloudflared manquant : brew install cloudflared")
+        self.dir = tempfile.mkdtemp()
+        self.nom = "reel.mp4"
+        os.symlink(os.path.abspath(fichier), os.path.join(self.dir, self.nom))
+        self.http = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=self.dir))
+        threading.Thread(target=self.http.serve_forever, daemon=True).start()
+        port = self.http.server_address[1]
+        self.proc = subprocess.Popen(["cloudflared", "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{port}"],
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        self.base, self.connecte = None, threading.Event()
+        # Lit la sortie de cloudflared en continu (sinon le tuyau plein bloquerait le tunnel) : adresse, puis connexion.
+        threading.Thread(target=self._lire, daemon=True).start()
+        fin = time.time() + 60
+        while time.time() < fin and not (self.base and self.connecte.is_set()):
+            time.sleep(0.5)
+        if not self.base:
+            self.fermer()
+            sys.exit("Le tunnel Cloudflare n'a pas donné d'adresse en 60 s")
+        self.url = f"{self.base}/{self.nom}"
+        # Vérification hors du DNS du Mac : interroger le nom trop tôt y met en cache un « nom inconnu »
+        # pendant plusieurs minutes (cause de l'échec du 23/10), alors que les serveurs de Meta le voient bien.
+        hote = self.base.split("//")[1]
+        for _ in range(45):
+            if self._repond(hote):
+                return
+            time.sleep(2)
+        print(f"  le tunnel ne répond pas encore à la vérification ({self.url}) : on tente quand même")
+
+    def _lire(self):
+        for ligne in self.proc.stderr:
+            m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", ligne)
+            if m and not self.base:
+                self.base = m.group(0)
+            if re.search(r"[Rr]egistered tunnel connection|Connection [0-9a-f-]+ registered", ligne):
+                self.connecte.set()
+
+    def _repond(self, hote):
+        try:
+            req = urllib.request.Request(f"https://cloudflare-dns.com/dns-query?name={hote}&type=A",
+                                         headers={"accept": "application/dns-json"})
+            ips = [r["data"] for r in json.load(urllib.request.urlopen(req, timeout=10)).get("Answer", [])
+                   if r.get("type") == 1]
+            if not ips:
+                return False
+            r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-I", "--max-time", "10",
+                                "--resolve", f"{hote}:443:{ips[0]}", self.url], capture_output=True, text=True)
+            return r.stdout.strip() == "200"
+        except Exception:
+            return False
+
+    def fermer(self):
+        self.proc.terminate()
+        self.http.shutdown()
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+def publier(tok, uid, ep, maintenant=False):
+    s, pub = load(ep, "statut.json"), load(ep, "publication.json")
+    eid = os.path.basename(os.path.abspath(ep))
+    if s.get("instagram_id") or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
+        return
+    retard = datetime.now(timezone.utc) - datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
+    if retard < timedelta(0) and not maintenant:
+        return
+    if retard > timedelta(hours=RETARD_MAX_H) and not maintenant:
+        print(f"{eid} : créneau {s['publish_at']} raté de {retard}, non publié. Réassigner un créneau puis relancer.")
+        return
+    video = glob.glob(os.path.join(ROOT, "exports", eid, "*Instagram*.mp4"))
+    if not video:
+        sys.exit(f"{eid} : pas d'export Instagram dans exports/{eid}/")
+    t = Tunnel(video[0])
+    try:
+        c = appel("POST", f"{uid}/media", media_type="REELS", video_url=t.url, caption=pub["instagram"]["caption"],
+                  share_to_feed="true", is_ai_generated="true", access_token=tok)
+        for _ in range(60):  # traitement de la vidéo par Instagram : souvent 30 s à 2 min
+            st = appel("GET", c["id"], fields="status_code,status", access_token=tok)
+            if st["status_code"] == "FINISHED":
+                break
+            if st["status_code"] in ("ERROR", "EXPIRED"):
+                sys.exit(f"{eid} : Instagram a refusé la vidéo : {st.get('status')}")
+            time.sleep(10)
+        else:
+            sys.exit(f"{eid} : vidéo toujours en traitement après 10 min, rien publié")
+    finally:
+        t.fermer()
+    m = appel("POST", f"{uid}/media_publish", creation_id=c["id"], access_token=tok)
+    lien = appel("GET", m["id"], fields="permalink", access_token=tok).get("permalink")
+    s.setdefault("plateformes", {})["instagram"] = f"publié {datetime.now(timezone.utc).isoformat(timespec='minutes')}"
+    s.update(instagram_id=m["id"])
+    save_statut(ep, s)
+    print(f"{eid} : Reel publié → {lien}")
+    q = pub.get("commentaire")
+    if q:
+        try:
+            appel("POST", f"{m['id']}/comments", message=q, access_token=tok)
+            print(f"  question postée, à épingler dans l'appli Instagram : « {q} »")
+        except SystemExit as e:
+            print(f"  question non postée ({e}) : la poster et l'épingler à la main : « {q} »")
+
+ap = argparse.ArgumentParser()
+ap.add_argument("episodes", nargs="*")
+ap.add_argument("--jeton", action="store_true", help="enregistrer le jeton (saisie masquée)")
+ap.add_argument("--test", action="store_true", help="vérifier le jeton sans rien publier")
+ap.add_argument("--maintenant", action="store_true",
+                help="publier tout de suite les épisodes nommés, sans attendre ni vérifier le créneau (rattrapage)")
+a = ap.parse_args()
+if a.jeton:
+    ecrire_jeton(getpass.getpass("Coller le jeton Instagram (rien ne s'affiche) puis Entrée : ").strip())
+    print(f"Jeton enregistré dans {TOKEN}")
+    a.test = True
+tok = jeton()
+me = appel("GET", "me", fields="user_id,username,account_type", access_token=tok)
+if a.test:
+    lim = appel("GET", "me/content_publishing_limit", fields="quota_usage,config", access_token=tok)
+    print(f"Compte @{me['username']} ({me.get('account_type')}), publications API sur 24 h : {lim['data'][0]}")
+    sys.exit()
+eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
+for ep in eps:
+    publier(tok, me["user_id"], ep, a.maintenant and bool(a.episodes))

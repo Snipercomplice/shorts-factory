@@ -38,9 +38,11 @@ python3 third_party/instagram-agent-skill/caption.py legende_instagram.txt --tru
 En plus de `publication.md`, écrire `episodes/<id>/publication.json`, avec exactement les textes YouTube de `publication.md` :
 ```json
 { "youtube": { "title": "…", "description": "…", "tags": ["cars", "how cars work"] },
+  "instagram": { "caption": "… (légende Instagram complète, hashtags compris, ≤ 2 200 caractères)" },
+  "tiktok": { "caption": "… (légende TikTok ; collée à la main sur le brouillon, l'API ne la transmet pas)" },
   "commentaire": "50 or 100? Which one surprised you?" }
 ```
-`commentaire` = la question de fin de la vidéo, postée sous le short par `tools/youtube_upload.py --commenter` une fois en ligne, puis épinglée à la main (l'API ne sait pas épingler).
+`commentaire` = la question de fin de la vidéo, postée sous le short par `tools/youtube_upload.py --commenter` une fois en ligne, et sous le Reel par `tools/instagram_publish.py`, puis épinglée à la main (aucune des deux API ne sait épingler).
 
 ## Ce qu'on rend
 `episodes/<id>/publication.md` avec un bloc par plateforme (titre, description, hashtags, réglages à cocher), prêt à copier-coller, et la liste des chiffres utilisés avec leur ligne de `facts`.
