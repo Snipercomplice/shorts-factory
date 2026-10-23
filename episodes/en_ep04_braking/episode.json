@@ -1,6 +1,6 @@
 {
   "id": "en_ep04_braking",
-  "title": "Why does twice the speed quadruple your braking?",
+  "title": "Double your speed, and how far do you need to brake?",
   "fps": 60,
   "shots": [
     {
@@ -8,22 +8,22 @@
       "elements": [
         {
           "type": "text",
-          "y": 240,
+          "y": 300,
           "lines": [
             {
-              "text": "TWICE THE SPEED",
-              "size": 80,
+              "text": "DOUBLE THE SPEED",
+              "size": 84,
               "weight": 900,
               "at": 0.0
             },
             {
-              "text": "**×4** THE BRAKING?",
-              "size": 80,
+              "text": "how far to **brake**?",
+              "size": 60,
               "weight": 900,
               "at": {
-                "word": "quadruple",
+                "word": "far",
                 "line": "hook",
-                "offset": -0.05
+                "offset": -0.1
               }
             }
           ]
@@ -31,25 +31,25 @@
         {
           "type": "counter",
           "at": 0.0,
-          "y": 480,
+          "y": 520,
           "from": 0,
           "to": 60,
           "unit": "mph",
           "size": 110,
           "duration": 1.6,
           "color": "red",
+          "label": "≈ 100 KM/H",
           "gauge": {
             "max": 80,
             "ticks": 8
-          },
-          "label": "≈ 100 KM/H"
+          }
         }
       ]
     },
     {
       "id": "chiffres",
       "from": {
-        "line": "chiffres"
+        "line": "chiffre"
       },
       "transition": {
         "shader": "whip-pan",
@@ -57,22 +57,13 @@
       },
       "elements": [
         {
-          "type": "chapter",
-          "num": "01",
-          "title": "THE NUMBERS",
-          "color": "fire",
-          "progress": [
-            0,
-            4
-          ]
-        },
-        {
           "type": "bars",
           "title": "BRAKING DISTANCE",
-          "y": 560,
+          "y": 480,
           "at": 0.1,
           "vmax": 60,
           "track": 460,
+          "labelw": 400,
           "rows": [
             {
               "label": "30 mph · 50 km/h",
@@ -81,7 +72,7 @@
               "color": "cyan",
               "at": {
                 "word": "fourteen",
-                "line": "chiffres"
+                "line": "chiffre"
               }
             },
             {
@@ -91,78 +82,37 @@
               "color": "red",
               "at": {
                 "word": "fifty",
-                "line": "chiffres"
+                "line": "surprise"
               }
             }
-          ],
-          "labelw": 400
+          ]
+        },
+        {
+          "type": "text",
+          "y": 820,
+          "lines": [
+            {
+              "text": "most people guess **×2**",
+              "size": 54,
+              "color": "text2",
+              "at": {
+                "word": "guess",
+                "line": "surprise"
+              }
+            }
+          ]
         },
         {
           "type": "pop",
           "text": "×4",
           "color": "red",
-          "y": 1060,
-          "size": 150,
+          "y": 1000,
+          "size": 170,
           "at": {
-            "word": "fifty",
-            "line": "chiffres",
-            "offset": 0.4
+            "word": "four",
+            "line": "surprise",
+            "offset": -0.1
           }
-        }
-      ]
-    },
-    {
-      "id": "question",
-      "from": {
-        "line": "question"
-      },
-      "elements": [
-        {
-          "type": "text",
-          "y": 400,
-          "lines": [
-            {
-              "text": "SAME BRAKES,",
-              "size": 80,
-              "weight": 900,
-              "at": 0.05
-            },
-            {
-              "text": "so where do the extra",
-              "size": 54,
-              "at": {
-                "word": "where",
-                "line": "question"
-              }
-            },
-            {
-              "text": "**41 meters** come from?",
-              "size": 64,
-              "weight": 900,
-              "at": {
-                "word": "extra",
-                "line": "question"
-              }
-            }
-          ]
-        },
-        {
-          "type": "car",
-          "x": 430,
-          "y": 1010,
-          "scale": 0.84,
-          "speed": 3000,
-          "air": 0.2,
-          "changes": [
-            {
-              "at": {
-                "word": "extra",
-                "line": "question"
-              },
-              "speed": 0,
-              "duration": 1.6
-            }
-          ]
         }
       ]
     },
@@ -177,154 +127,28 @@
       },
       "elements": [
         {
-          "type": "chapter",
-          "num": "02",
-          "title": "THE ENERGY",
-          "color": "yellow",
-          "progress": [
-            1,
-            4
-          ]
-        },
-        {
-          "type": "text",
-          "y": 470,
-          "lines": [
-            {
-              "text": "energy of **motion**",
-              "size": 66,
-              "weight": 900,
-              "at": {
-                "word": "energy",
-                "line": "energie"
-              }
-            }
-          ]
-        },
-        {
-          "type": "curve",
-          "expr": "x*x",
-          "x": [
-            0,
-            70
-          ],
-          "yrange": [
-            0,
-            4900
-          ],
-          "y": 590,
-          "height": 400,
-          "width": 680,
-          "x_label": "speed (mph · km/h)",
-          "y_label": "energy",
-          "color": "yellow",
-          "at": {
-            "word": "energy",
-            "line": "energie",
-            "offset": 0.2
-          },
-          "duration": 1.6,
-          "markers": [
-            {
-              "x": 30,
-              "label": "30 · 50",
-              "color": "cyan",
-              "at": {
-                "word": "your",
-                "line": "energie",
-                "nth": 1
-              }
-            },
-            {
-              "x": 60,
-              "label": "60 · 100",
-              "color": "red",
-              "at": {
-                "word": "speed",
-                "line": "energie"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "carre",
-      "from": {
-        "line": "carre"
-      },
-      "elements": [
-        {
-          "type": "text",
-          "y": 430,
-          "lines": [
-            {
-              "text": "×2 SPEED",
-              "size": 90,
-              "weight": 900,
-              "color": "cyan",
-              "at": 0.05
-            }
-          ]
-        },
-        {
           "type": "pop",
           "text": "×4 ENERGY",
           "color": "yellow",
-          "y": 720,
-          "size": 140,
+          "y": 480,
+          "size": 130,
           "at": {
             "word": "four",
-            "line": "carre",
+            "line": "energie",
             "offset": -0.1
           }
-        }
-      ]
-    },
-    {
-      "id": "chaleur",
-      "from": {
-        "line": "chaleur"
-      },
-      "transition": {
-        "shader": "thermal-distortion",
-        "duration": 0.6
-      },
-      "elements": [
-        {
-          "type": "chapter",
-          "num": "03",
-          "title": "THE HEAT",
-          "color": "red",
-          "progress": [
-            2,
-            4
-          ]
         },
         {
-          "type": "text",
-          "y": 470,
-          "lines": [
-            {
-              "text": "brakes turn it into **heat**",
-              "size": 58,
-              "weight": 900,
-              "at": {
-                "word": "heat",
-                "line": "chaleur",
-                "offset": -0.3
-              }
-            },
-            {
-              "text": "the same amount per meter",
-              "size": 46,
-              "color": "text2",
-              "at": {
-                "word": "per",
-                "line": "chaleur"
-              }
-            }
-          ]
+          "type": "pop",
+          "text": "×4 ROAD",
+          "color": "red",
+          "y": 700,
+          "size": 130,
+          "at": {
+            "word": "road",
+            "line": "energie",
+            "offset": -0.15
+          }
         },
         {
           "type": "car",
@@ -336,101 +160,52 @@
           "changes": [
             {
               "at": {
-                "word": "four",
-                "line": "chaleur",
-                "nth": 1
+                "word": "road",
+                "line": "energie",
+                "offset": -0.3
               },
               "speed": 0,
-              "duration": 2.2
+              "duration": 2.0
             }
           ]
-        },
-        {
-          "type": "pop",
-          "text": "×4 ROAD",
-          "color": "red",
-          "y": 720,
-          "size": 120,
-          "at": {
-            "word": "road",
-            "line": "chaleur",
-            "offset": -0.15
-          }
         }
       ]
     },
     {
-      "id": "reaction",
+      "id": "conseil",
       "from": {
-        "line": "reaction"
-      },
-      "transition": {
-        "shader": "whip-pan",
-        "duration": 0.6
+        "line": "conseil"
       },
       "elements": [
         {
-          "type": "chapter",
-          "num": "04",
-          "title": "THE FULL STOP",
-          "color": "cyan",
-          "progress": [
-            3,
-            4
-          ]
-        },
-        {
           "type": "text",
-          "y": 470,
+          "y": 440,
           "lines": [
             {
-              "text": "reaction distance: **×2**",
-              "size": 56,
+              "text": "faster = leave",
+              "size": 60,
+              "weight": 900,
+              "at": 0.1
+            },
+            {
+              "text": "**MORE ROOM**",
+              "size": 110,
               "weight": 900,
               "at": {
-                "word": "doubles",
-                "line": "reaction",
+                "word": "room",
+                "line": "conseil",
                 "offset": -0.2
               }
             }
           ]
         },
         {
-          "type": "bars",
-          "title": "FULL STOP",
-          "y": 580,
-          "at": {
-            "word": "doubles",
-            "line": "reaction",
-            "offset": 0.2
-          },
-          "vmax": 250,
-          "track": 460,
-          "rows": [
-            {
-              "label": "30 mph · 50 km/h",
-              "value": 75,
-              "text": "×1",
-              "color": "cyan",
-              "at": {
-                "word": "doubles",
-                "line": "reaction",
-                "offset": 0.3
-              }
-            },
-            {
-              "label": "60 mph · 100 km/h",
-              "value": 240,
-              "text": "≈ ×3",
-              "color": "red",
-              "at": {
-                "word": "three",
-                "line": "reaction",
-                "offset": -0.1
-              }
-            }
-          ],
-          "labelw": 400
+          "type": "car",
+          "x": 430,
+          "y": 1010,
+          "scale": 0.84,
+          "speed": 2600,
+          "air": 0.1
         }
       ]
     },
@@ -442,19 +217,29 @@
       "elements": [
         {
           "type": "text",
-          "y": 520,
+          "y": 440,
           "lines": [
             {
-              "text": "**×2** or **×4**?",
-              "size": 110,
+              "text": "enough room on the highway?",
+              "size": 56,
               "weight": 900,
-              "at": 0.15
+              "at": 0.0
+            },
+            {
+              "text": "**YES** or **NO**?",
+              "size": 120,
+              "weight": 900,
+              "at": {
+                "word": "yes",
+                "line": "next",
+                "offset": -0.1
+              }
             },
             {
               "text": "TELL ME IN THE COMMENTS",
-              "size": 52,
+              "size": 50,
               "at": {
-                "word": "guess",
+                "word": "no",
                 "line": "next"
               }
             }
@@ -483,20 +268,10 @@
       {
         "sfx": "hiss",
         "at": {
-          "word": "extra",
-          "line": "question"
+          "word": "road",
+          "line": "energie"
         },
-        "dur": 1.6,
-        "gain": 0.35
-      },
-      {
-        "sfx": "hiss",
-        "at": {
-          "word": "four",
-          "line": "chaleur",
-          "nth": 1
-        },
-        "dur": 2.2,
+        "dur": 2.0,
         "gain": 0.4
       }
     ]
