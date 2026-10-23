@@ -1,0 +1,442 @@
+{
+  "id": "en_ep06_ac_windows",
+  "title": "What burns more gas, the A/C or open windows?",
+  "fps": 60,
+  "theme": {
+    "bg": "#0b111b",
+    "bg2": "#16233a",
+    "yellow": "#FF6B1A"
+  },
+  "overlays": [
+    "dust",
+    "captions",
+    "vignette",
+    "grain"
+  ],
+  "sound": {
+    "auto": "sobre",
+    "music": {
+      "progression": 2,
+      "transpose": 0,
+      "seed": 11
+    },
+    "cues": [
+      {
+        "sfx": "wind",
+        "at": {
+          "line": "autoroute"
+        },
+        "dur": 3.5,
+        "gain": 0.45
+      }
+    ]
+  },
+  "captions": {
+    "max_width": 560,
+    "max_chars": 14
+  },
+  "shots": [
+    {
+      "id": "accroche",
+      "elements": [
+        {
+          "type": "text",
+          "y": 280,
+          "lines": [
+            {
+              "text": "A/C OR",
+              "size": 96,
+              "weight": 900,
+              "at": 0,
+              "instant": true
+            },
+            {
+              "text": "**OPEN WINDOWS?**",
+              "size": 96,
+              "weight": 900,
+              "at": 0,
+              "instant": true
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 800,
+          "cam": {
+            "yaw": -30,
+            "pitch": 15,
+            "dist": 8.8
+          },
+          "spin": 14,
+          "air": 0.5,
+          "wheels": 6,
+          "highlight": [
+            {
+              "part": "ac",
+              "at": {
+                "word": "ac",
+                "line": "hook",
+                "offset": -0.1
+              },
+              "out": {
+                "word": "open",
+                "line": "hook",
+                "offset": -0.1
+              }
+            },
+            {
+              "part": "windows",
+              "at": {
+                "word": "open",
+                "line": "hook",
+                "offset": -0.1
+              }
+            }
+          ],
+          "fade": 0,
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "id": "chiffre",
+      "from": {
+        "line": "chiffre"
+      },
+      "transition": {
+        "shader": "cinematic-zoom",
+        "duration": 0.5
+      },
+      "elements": [
+        {
+          "type": "holo",
+          "y": 800,
+          "cam": {
+            "yaw": -70,
+            "pitch": 15,
+            "dist": 7.6
+          },
+          "spin": 4,
+          "air": 0.9,
+          "swirl": 0,
+          "wheels": 10,
+          "changes": [
+            {
+              "at": {
+                "word": "rolling",
+                "line": "chiffre",
+                "offset": 0.0
+              },
+              "swirl": 1,
+              "duration": 0.8
+            }
+          ],
+          "highlight": [
+            {
+              "part": "windows",
+              "at": {
+                "word": "rolling",
+                "line": "chiffre",
+                "offset": 0.0
+              },
+              "label": "WINDOWS DOWN",
+              "ly": 1110
+            }
+          ],
+          "scale": 1.15
+        },
+        {
+          "type": "pop",
+          "text": "+20% DRAG",
+          "color": "yellow",
+          "y": 420,
+          "size": 130,
+          "at": {
+            "word": "twenty",
+            "line": "chiffre",
+            "offset": -0.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "ville",
+      "from": {
+        "line": "ville"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 330,
+          "lines": [
+            {
+              "text": "IN TOWN",
+              "size": 90,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 800,
+          "cam": {
+            "yaw": -20,
+            "pitch": 18,
+            "dist": 8.2
+          },
+          "spin": 6,
+          "air": 0.15,
+          "swirl": 0.25,
+          "wheels": 3,
+          "highlight": [
+            {
+              "part": "windows",
+              "at": 0
+            }
+          ],
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "id": "autoroute",
+      "from": {
+        "line": "autoroute"
+      },
+      "transition": {
+        "shader": "whip-pan",
+        "duration": 0.5
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 330,
+          "lines": [
+            {
+              "text": "ON THE HIGHWAY",
+              "size": 84,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 800,
+          "cam": {
+            "yaw": -55,
+            "pitch": 15,
+            "dist": 7.4
+          },
+          "spin": 3,
+          "air": 1,
+          "swirl": 1,
+          "wheels": 16,
+          "highlight": [
+            {
+              "part": "windows",
+              "at": {
+                "word": "rushes",
+                "line": "autoroute",
+                "offset": -0.1
+              }
+            }
+          ],
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "id": "clim",
+      "from": {
+        "line": "clim"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 330,
+          "lines": [
+            {
+              "text": "WINDOWS UP, **A/C ON**",
+              "size": 72,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 800,
+          "cam": {
+            "yaw": 40,
+            "pitch": 18,
+            "dist": 7.4
+          },
+          "spin": -5,
+          "air": 1,
+          "cold": 0,
+          "wheels": 16,
+          "changes": [
+            {
+              "at": 0.3,
+              "cold": 1,
+              "duration": 0.8
+            }
+          ],
+          "highlight": [
+            {
+              "part": "ac",
+              "at": 0,
+              "label": "A/C COMPRESSOR",
+              "ly": 1110
+            }
+          ],
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "id": "retenir",
+      "from": {
+        "line": "retenir"
+      },
+      "transition": {
+        "shader": "light-leak",
+        "duration": 0.5
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 330,
+          "lines": [
+            {
+              "text": "TOWN",
+              "size": 80,
+              "weight": 900,
+              "at": {
+                "word": "town",
+                "line": "retenir",
+                "offset": -0.4
+              },
+              "color": "text2"
+            },
+            {
+              "text": "**WINDOWS DOWN**",
+              "size": 92,
+              "weight": 900,
+              "at": {
+                "word": "windows",
+                "line": "retenir",
+                "offset": -0.1
+              }
+            },
+            {
+              "text": "HIGHWAY",
+              "size": 80,
+              "weight": 900,
+              "at": {
+                "word": "highway",
+                "line": "retenir",
+                "offset": -0.6
+              },
+              "color": "text2"
+            },
+            {
+              "text": "**A/C ON**",
+              "size": 92,
+              "weight": 900,
+              "at": {
+                "word": "highway",
+                "line": "retenir",
+                "offset": -0.3
+              }
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 1000,
+          "scale": 0.85,
+          "cam": {
+            "yaw": -40,
+            "pitch": 15,
+            "dist": 9
+          },
+          "spin": 4,
+          "air": 0.4,
+          "wheels": 6
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "from": {
+        "line": "question"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 330,
+          "lines": [
+            {
+              "text": "A/C DRIVER",
+              "size": 90,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "OR",
+              "size": 60,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**WINDOWS DRIVER?**",
+              "size": 90,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 1000,
+          "scale": 0.85,
+          "cam": {
+            "yaw": -40,
+            "pitch": 15,
+            "dist": 9
+          },
+          "spin": 4,
+          "air": 0.3,
+          "wheels": 4,
+          "highlight": [
+            {
+              "part": "ac",
+              "at": {
+                "word": "ac",
+                "line": "question",
+                "offset": -0.1
+              },
+              "out": {
+                "word": "or",
+                "line": "question",
+                "offset": -0.1
+              }
+            },
+            {
+              "part": "windows",
+              "at": {
+                "word": "windows",
+                "line": "question",
+                "offset": -0.1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

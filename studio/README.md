@@ -77,6 +77,7 @@ Si un mot est introuvable, `build.mjs` s'arrête et dit lequel.
 | `counter` | `from`, `to`, `decimals`, `unit`, `label`, `size`, `duration`, `steps: [{ to, at }]`, `gauge: { max, ticks }` | Nombre qui défile ; avec `gauge`, un compteur à aiguille. |
 | `curve` | `expr` (en x), `x: [min, max]`, `yrange`, `y`, `height`, `x_label`, `y_label`, `markers: [{ x, label, color, at }]` | Courbe qui se trace, avec des repères. |
 | `car` | `x`, `y`, `scale`, `speed`, `air`, `changes: [{ at, speed, air, duration }]` | Voiture de profil sur l'autoroute, flux d'air sur le toit et pression à l'avant. |
+| `holo` | `y`, `scale`, `cam: { yaw, pitch, dist }`, `spin`, `wheels`, `air`, `swirl`, `cold`, `changes: [{ at, yaw, pitch, dist, air, swirl, cold, duration }]`, `highlight: [{ part, at, out, label, lx, ly }]`, `fade` | Voiture « hologramme » filaire en 3D (sans bibliothèque), aux couleurs de la marque. `part` : `body`, `windows`, `wheels`, `engine`, `ac`. Une pièce allumée efface les autres ; `label` la nomme avec un trait. `air` : air sur la caisse, `swirl` : remous par les vitres, `cold` : souffle de la clim. Règle : un objet par plan, une pièce allumée, un fait. |
 | `endcard` | `button`, `next`, `color` | Bouton « ABONNE-TOI » (y=1000) et annonce de la suite (y=1110). |
 
 Sous-titres, grille, poussières, vignette et grain sont des calques communs, posés au-dessus de tous les plans. Les transitions ne les déforment donc pas. Les sous-titres reprennent le style des épisodes 1 et 2 : mot prononcé en jaune, taille 62, y=1270.
