@@ -46,7 +46,7 @@ Interdits en ouverture : présentation de la chaîne, « today we're going to ta
    Une relance obligatoire entre 40 et 60 % de la vidéo (nouvelle question, chiffre ou retournement).
 4. **Une seule demande à la fin** : une question d'avis à laquelle on répond en un mot (« 110 or 130? Tell me in the comments. »), puis l'annonce de l'épisode suivant. Jamais d'appel à s'abonner avant la récompense.
 
-Durée visée : 35 à 50 s (révisé le 22/10, voir section 7). Avec la voix posée actuelle, compter environ 2,2 mots par seconde en anglais, soit 75 à 110 mots. L'épisode 3 (58 s) reste l'exemple de ton, pas de longueur.
+Durée visée : 30 à 45 s (révisé le 23/10 d'après la rétention Instagram de l'ép. 3, voir section 7). Avec la voix posée actuelle, compter environ 2,2 mots par seconde en anglais, soit 65 à 100 mots. L'épisode 3 (58 s) reste l'exemple de ton, pas de longueur.
 
 ## 4. Sonner humain à l'oral
 
@@ -91,8 +91,12 @@ Un short est d'abord montré à un petit échantillon ; il est poussé plus loin
 - Titre = question de l'accroche mot pour mot, avec un chiffre précis juste après (seule recette mesurée sur les outliers de la niche, 20/10).
 
 **Pourcentage regardé et revisionnage**
-- 35 à 50 s. Plus court remonte le pourcentage regardé ; ne pas descendre sous 30 s, la réponse doit rester complète.
-- Une relance toutes les 6 à 8 s (chiffre qui surgit, changement de plan, question).
+- 30 à 45 s. Plus court remonte le pourcentage regardé ; ne pas descendre sous 30 s, la réponse doit rester complète.
+- Premier changement visible avant 3 s, puis une relance toutes les 5 à 8 s (chiffre qui surgit, changement de plan, question).
+- L'accroche tient en une phrase, suivie tout de suite d'une image nouvelle : pas trois phrases de mise en place.
+- Un chiffre « à retenir », utile au volant, affiché en gros vers la fin : c'est ce qu'on enregistre.
+
+Mesure qui fonde ces règles (ép. 3 EN, Instagram, 1 h après publication, 23/10) : 8,7 % d'abandon dans les 3 premières secondes, donc l'accroche retient ; mais la rétention tombe à 50 % vers 12 s et 25 % vers 25 s, pendant une accroche de trois phrases (environ 10 s) avant la première explication. Durée de vue moyenne 16 s sur 58 s, 0 enregistrement. Un seul short et une heure de recul : à confirmer au bilan.
 - Donner la réponse promise après 60 % de la durée, pas avant : la promesse tient le spectateur.
 - Dernière phrase qui retombe sur l'accroche (le même chiffre ou le même objet), pour que la reprise du début paraisse naturelle.
 
