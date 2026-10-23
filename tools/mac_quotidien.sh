@@ -6,7 +6,8 @@
 #
 # Ne traite que ce que l'utilisateur a validé :
 #   texte_valide  → voix + alignement + rendu final + exports → étape "rendu" (attend « ok vidéo ép. N »)
-#   video_validee → envoi YouTube en privé, publication programmée au créneau (tools/youtube_upload.py)
+#   video_validee → programmation : par Chrome (docs/programmation_chrome.md) en attendant l'audit,
+#                   puis par tools/youtube_upload.py une fois l'identifiant OAuth en place
 # caffeinate empêche la veille du MacBook Air pendant la génération (elle coupe les tâches longues).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -35,7 +36,11 @@ for st in episodes/*/statut.json; do
   esac
 done
 
-python3 tools/youtube_upload.py --tout
+# Tant que le projet API YouTube n'est pas audité, la programmation se fait par Chrome
+# (docs/programmation_chrome.md) : on n'appelle l'API que si son identifiant existe.
+if [ -f "${YT_CLIENT_SECRET:-$HOME/.config/shorts-factory/client_secret.json}" ]; then
+  python3 tools/youtube_upload.py --tout
+fi
 git add episodes && git commit -m "Publication : statuts mis à jour" || true
 git push
 python3 tools/planning.py

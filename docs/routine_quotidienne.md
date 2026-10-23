@@ -10,8 +10,8 @@ Plan du 22/10/2026, mis à jour le même jour au soir (demande : « un skill qui
 | Quand l'utilisateur écrit « ok ép. N » | — | `statut.json` → `texte_valide`, créneau attribué | `tools/planning.py --assigner` |
 | Chaque jour sur le Mac | Mac | voix Chatterbox, alignement, rendu final, exports | `tools/mac_quotidien.sh` |
 | Quand l'utilisateur écrit « ok vidéo ép. N » | — | `statut.json` → `video_validee` | — |
-| Chaque jour sur le Mac | Mac | envoi YouTube en privé avec date de publication, puis question en commentaire | `tools/youtube_upload.py` |
-| À la main | Utilisateur | épingler le commentaire ; TikTok, Instagram, Snapchat | — |
+| Après « ok vidéo ép. N » | Mac, Chrome piloté par Claude | programmation YouTube Studio, TikTok (planificateur web), Instagram (Meta Business Suite) | `docs/programmation_chrome.md` ; plus tard `tools/youtube_upload.py` |
+| À la main | Utilisateur | épingler le commentaire ; Snapchat | — |
 
 Le cloud ne peut ni télécharger depuis Hugging Face ni joindre YouTube : la voix et l'envoi restent sur le Mac. Toute génération se lance sous `caffeinate -i` (déjà dans `mac_quotidien.sh`), sans jeu ouvert à côté.
 
@@ -33,5 +33,5 @@ YouTube refuse ou retire la monétisation d'une chaîne dont les vidéos se ress
 
 1. **Fusion des PR #2 à #5** (et de celle-ci) dans `main` : la tâche planifiée part d'un clone neuf du dépôt.
 2. ~~Le script de voix~~ : rapatrié le 22/10 dans `tools/voix_chatterbox.py` (commit 5933bc2), utilisé par défaut par `mac_quotidien.sh`. Pas encore lancé depuis le dépôt : le premier passage donnera la durée réelle.
-3. **L'API YouTube** : créer un projet Google Cloud, activer « YouTube Data API v3 », créer un identifiant OAuth « Application de bureau », placer le fichier dans `~/.config/shorts-factory/client_secret.json`. Un projet non audité ne peut publier qu'en privé : demander l'audit « YouTube API Services » tout de suite (gratuit, quelques semaines). En attendant, l'envoi programmé par l'API restera bloqué en privé ; la programmation se fait alors dans Studio (2 minutes par jour).
-4. **TikTok, Instagram, Snapchat** : à la main. Leurs API de publication demandent aussi une revue d'application (TikTok publie en privé tant qu'elle n'est pas faite).
+3. **L'API YouTube** : créer un projet Google Cloud, activer « YouTube Data API v3 », créer un identifiant OAuth « Application de bureau », placer le fichier dans `~/.config/shorts-factory/client_secret.json`. Un projet non audité ne peut publier qu'en privé : demander l'audit « YouTube API Services » tout de suite (gratuit, quelques semaines). En attendant, Claude programme par le Chrome du Mac (décision du 23/10, `docs/programmation_chrome.md`).
+4. **TikTok, Instagram** : par le Chrome du Mac (l'audit API TikTok n'est pas accordé pour ce cas d'usage). **Snapchat** : à la main.
