@@ -41,7 +41,8 @@
           "gauge": {
             "max": 80,
             "ticks": 8
-          }
+          },
+          "label": "≈ 100 KM/H"
         }
       ]
     },
@@ -70,26 +71,26 @@
           "title": "BRAKING DISTANCE",
           "y": 560,
           "at": 0.1,
-          "vmax": 190,
+          "vmax": 60,
           "track": 480,
           "rows": [
             {
-              "label": "30 mph",
-              "value": 45,
-              "text": "45 ft",
+              "label": "30 mph · 50 km/h",
+              "value": 14,
+              "text": "14 m",
               "color": "cyan",
               "at": {
-                "word": "forty",
+                "word": "fourteen",
                 "line": "chiffres"
               }
             },
             {
-              "label": "60 mph",
-              "value": 180,
-              "text": "180 ft",
+              "label": "60 mph · 100 km/h",
+              "value": 55,
+              "text": "55 m",
               "color": "red",
               "at": {
-                "word": "hundred",
+                "word": "fifty",
                 "line": "chiffres"
               }
             }
@@ -102,9 +103,9 @@
           "y": 1060,
           "size": 150,
           "at": {
-            "word": "eighty",
+            "word": "fifty",
             "line": "chiffres",
-            "offset": 0.1
+            "offset": 0.4
           }
         }
       ]
@@ -134,7 +135,7 @@
               }
             },
             {
-              "text": "**135 feet** come from?",
+              "text": "**41 meters** come from?",
               "size": 64,
               "weight": 900,
               "at": {
@@ -314,7 +315,7 @@
               }
             },
             {
-              "text": "the same amount per foot",
+              "text": "the same amount per meter",
               "size": 46,
               "color": "text2",
               "at": {
@@ -406,7 +407,7 @@
           "track": 480,
           "rows": [
             {
-              "label": "30 mph",
+              "label": "30 mph · 50 km/h",
               "value": 75,
               "text": "×1",
               "color": "cyan",
@@ -417,7 +418,7 @@
               }
             },
             {
-              "label": "60 mph",
+              "label": "60 mph · 100 km/h",
               "value": 240,
               "text": "≈ ×3",
               "color": "red",
