@@ -1,6 +1,6 @@
 {
   "id": "en_ep04_braking",
-  "title": "Why does double speed quadruple braking distance?",
+  "title": "Why does twice the speed quadruple your braking?",
   "fps": 60,
   "shots": [
     {
@@ -11,45 +11,36 @@
           "y": 240,
           "lines": [
             {
-              "text": "DOUBLE THE SPEED",
-              "size": 74,
+              "text": "TWICE THE SPEED",
+              "size": 80,
               "weight": 900,
               "at": 0.0
             },
             {
-              "text": "= **?×** THE BRAKING",
-              "size": 74,
+              "text": "**×4** THE BRAKING?",
+              "size": 80,
               "weight": 900,
-              "at": 0.0
+              "at": {
+                "word": "quadruple",
+                "line": "hook",
+                "offset": -0.05
+              }
             }
           ]
         },
         {
           "type": "counter",
-          "at": 0.1,
-          "y": 400,
+          "at": 0.0,
+          "y": 480,
           "from": 0,
           "to": 60,
           "unit": "mph",
           "size": 110,
           "duration": 1.6,
           "color": "red",
-          "label": "≈ 100 KM/H",
           "gauge": {
             "max": 80,
             "ticks": 8
-          }
-        },
-        {
-          "type": "pop",
-          "text": "×4",
-          "color": "red",
-          "y": 980,
-          "size": 170,
-          "at": {
-            "word": "quadruple",
-            "line": "hook",
-            "offset": -0.05
           }
         }
       ]
@@ -108,31 +99,13 @@
           "type": "pop",
           "text": "×4",
           "color": "red",
-          "y": 960,
+          "y": 1060,
           "size": 150,
           "at": {
             "word": "eighty",
             "line": "chiffres",
             "offset": 0.1
           }
-        },
-        {
-          "type": "text",
-          "y": 1080,
-          "lines": [
-            {
-              "text": "14 m vs 55 m",
-              "size": 32,
-              "color": "text2",
-              "at": 0.4
-            },
-            {
-              "text": "UK Highway Code, typical car",
-              "size": 28,
-              "color": "text2",
-              "at": 0.4
-            }
-          ]
         }
       ]
     },
@@ -147,7 +120,7 @@
           "y": 400,
           "lines": [
             {
-              "text": "SAME BRAKES.",
+              "text": "SAME BRAKES,",
               "size": 80,
               "weight": 900,
               "at": 0.05
@@ -244,11 +217,11 @@
           "y_label": "energy",
           "color": "yellow",
           "at": {
-            "word": "grows",
+            "word": "energy",
             "line": "energie",
-            "offset": -0.1
+            "offset": 0.2
           },
-          "duration": 1.2,
+          "duration": 1.6,
           "markers": [
             {
               "x": 30,
@@ -293,20 +266,16 @@
           ]
         },
         {
-          "type": "counter",
+          "type": "pop",
+          "text": "×4 ENERGY",
+          "color": "yellow",
+          "y": 720,
+          "size": 140,
           "at": {
             "word": "four",
             "line": "carre",
-            "offset": -0.2
-          },
-          "y": 620,
-          "from": 1,
-          "to": 4,
-          "unit": "×",
-          "size": 220,
-          "duration": 0.7,
-          "label": "THE ENERGY",
-          "color": "yellow"
+            "offset": -0.1
+          }
         }
       ]
     },
@@ -426,12 +395,12 @@
         },
         {
           "type": "bars",
-          "title": "TOTAL STOPPING DISTANCE",
+          "title": "FULL STOP",
           "y": 580,
           "at": {
-            "word": "full",
+            "word": "doubles",
             "line": "reaction",
-            "offset": -0.3
+            "offset": 0.2
           },
           "vmax": 250,
           "track": 480,
@@ -439,48 +408,23 @@
             {
               "label": "30 mph",
               "value": 75,
-              "text": "75 ft",
+              "text": "×1",
               "color": "cyan",
               "at": {
-                "word": "full",
-                "line": "reaction"
+                "word": "doubles",
+                "line": "reaction",
+                "offset": 0.3
               }
             },
             {
               "label": "60 mph",
               "value": 240,
-              "text": "240 ft",
+              "text": "≈ ×3",
               "color": "red",
               "at": {
-                "word": "stop",
-                "line": "reaction"
-              }
-            }
-          ]
-        },
-        {
-          "type": "pop",
-          "text": "≈ ×3",
-          "color": "cyan",
-          "y": 980,
-          "size": 130,
-          "at": {
-            "word": "three",
-            "line": "reaction",
-            "offset": -0.1
-          }
-        },
-        {
-          "type": "text",
-          "y": 1120,
-          "lines": [
-            {
-              "text": "23 m vs 73 m",
-              "size": 30,
-              "color": "text2",
-              "at": {
-                "word": "stop",
-                "line": "reaction"
+                "word": "three",
+                "line": "reaction",
+                "offset": -0.1
               }
             }
           ]
@@ -493,19 +437,6 @@
         "line": "next"
       },
       "elements": [
-        {
-          "type": "text",
-          "y": 330,
-          "lines": [
-            {
-              "text": "×2 SPEED = ×4 BRAKING",
-              "size": 72,
-              "weight": 900,
-              "color": "yellow",
-              "at": 0.05
-            }
-          ]
-        },
         {
           "type": "text",
           "y": 520,
