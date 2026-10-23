@@ -70,7 +70,8 @@ HF.el.counter = {
       tl.fromTo(box, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, p.at);
       tl.fromTo(o, { v: p.from ?? 0 }, { v: p.to, duration: p.duration ?? 1.2, ease: "power2.out", onUpdate: draw }, p.at + 0.15);
       for (const s of p.steps || []) tl.to(o, { v: s.to, duration: s.duration ?? 0.8, ease: "power2.inOut", onUpdate: draw }, s.at);
-      if (lab) tl.fromTo(lab, { opacity: 0 }, { opacity: 1, duration: 0.3 }, p.at + 0.3);
+      // l'équivalence (« ≈ 100 KM/H ») n'apparaît qu'une fois le nombre arrivé : sinon « 24 mph ≈ 100 KM/H » pendant le défilement
+      if (lab) tl.fromTo(lab, { opacity: 0 }, { opacity: 1, duration: 0.3 }, p.at + 0.15 + (p.duration ?? 1.2) * 0.85);
     };
   },
 };

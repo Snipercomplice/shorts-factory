@@ -14,6 +14,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 [ -z "${CAFFEINATED:-}" ] && exec env CAFFEINATED=1 caffeinate -i "$0" "$@"
 VOIX_CMD="${VOIX_CMD:-$HOME/shorts-voix-test/.venv-chatterbox/bin/python tools/voix_chatterbox.py}"
+# Réglages propres à ce Mac (23/10) : polices Inter hors du chemin Linux, et numpy seulement dans le venv.
+export INTER_DIR="${INTER_DIR:-$HOME/shorts-voix-test/fonts/inter}"
+export PYTHON="${PYTHON:-$HOME/shorts-voix-test/.venv-chatterbox/bin/python}"
 
 git pull --ff-only
 etape() { python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['etape'])" "$1/statut.json"; }

@@ -8,11 +8,12 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 EP="$(cd "$1" && pwd)"
 ID="$(node -p "require('$EP/episode.json').id")"
 BUILD="$ROOT/build/$ID"; OUT="$ROOT/exports/$ID"
+PY="${PYTHON:-python3}"   # sound.py et mix.py ont besoin de numpy : sur le Mac, le Python du venv chatterbox
 mkdir -p "$OUT"
 bash "$ROOT/studio/render.sh" "$EP" "$BUILD/muet.mp4"
-python3 "$ROOT/studio/sound.py" "$BUILD/sound.json" "$BUILD/musique.wav" "$BUILD/sfx.wav"
+"$PY" "$ROOT/studio/sound.py" "$BUILD/sound.json" "$BUILD/musique.wav" "$BUILD/sfx.wav"
 if [ -f "$EP/voix.mp3" ]; then
-  (cd "$BUILD" && python3 "$ROOT/tools/mix.py" "$EP/voix.mp3" musique.wav sfx.wav mix.wav)
+  (cd "$BUILD" && "$PY" "$ROOT/tools/mix.py" "$EP/voix.mp3" musique.wav sfx.wav mix.wav)
 else
   echo "pas de voix.mp3 : aperçu avec musique et bruitages seulement"
   ffmpeg -v error -y -i "$BUILD/musique.wav" -i "$BUILD/sfx.wav" \
