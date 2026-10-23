@@ -4,6 +4,7 @@
   python3 tools/tiktok_upload.py --test           # vérifie le jeton : nom du compte ; n'envoie rien
   python3 tools/tiktok_upload.py                  # envoie les brouillons dont le créneau est passé (au plus RETARD_MAX_H)
   python3 tools/tiktok_upload.py --maintenant episodes/en_ep03_speed   # tout de suite, hors créneau
+  python3 tools/tiktok_upload.py --statut episodes/en_ep03_speed        # état du brouillon déjà envoyé, côté TikTok
 
 Pourquoi un brouillon : TikTok refuse d'auditer un outil qui publie sur ses propres comptes, et sans audit la
 publication directe reste privée. Le brouillon arrive en notification dans l'appli : l'utilisateur colle la légende
@@ -144,6 +145,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("episodes", nargs="*")
 ap.add_argument("--connexion", action="store_true", help="relier le compte TikTok (une fois)")
 ap.add_argument("--test", action="store_true", help="vérifier le jeton sans rien envoyer")
+ap.add_argument("--statut", action="store_true", help="afficher l'état côté TikTok des brouillons envoyés")
 ap.add_argument("--maintenant", action="store_true", help="envoyer tout de suite les épisodes nommés, hors créneau")
 a = ap.parse_args()
 if a.connexion:
@@ -156,5 +158,13 @@ if a.test:
     print(f"Compte TikTok « {u.get('display_name')} » : jeton valide")
     sys.exit()
 eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
+if a.statut:
+    for ep in eps:
+        pid = load(ep, "statut.json").get("tiktok_id")
+        if pid:
+            st = requete("POST", f"{API}/post/publish/status/fetch/", json.dumps({"publish_id": pid}).encode(),
+                         {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8"})
+            print(f"{os.path.basename(os.path.abspath(ep))} : {json.dumps(st, ensure_ascii=False)}")
+    sys.exit()
 for ep in eps:
     envoyer(tok, ep, a.maintenant and bool(a.episodes))
