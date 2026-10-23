@@ -14,7 +14,7 @@ Durée typique sur le MacBook Air (MPS) : ~1 min 40 de génération pour ~60 s d
 (100.7 s au test 4, sans contrôle Whisper) ; quelques dizaines de secondes quand des phrases sont en cache.
 
 Variantes (VOIX_VARIANTE), d'après recherche/voix_elocution_pauses.md (23/10) :
-  A  réglages de l'ép. 3 décrits ci-dessus (défaut) ;
+  A  réglages de l'ép. 3 décrits ci-dessus ;
   B  pauses selon le sens (250 ms entre phrases d'une ligne, 350 ms entre lignes, 400-450 ms après
      une question) et plus de ralentissement (atempo 1.0) ;
   C  B + chaque ligne générée d'un seul tenant (intonation continue), silences internes ramenés à
