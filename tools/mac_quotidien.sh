@@ -31,7 +31,7 @@ for st in episodes/*/statut.json; do
         $VOIX_CMD "$ep"
       fi
       poser "$ep" voix
-      python3 tools/align_voice.py "$ep/script.json" "$ep/voix.mp3"
+      "$PYTHON" tools/align_voice.py "$ep/script.json" "$ep/voix.mp3"
       python3 tools/check_script.py "$ep" || echo "ALERTE dans $ep : à relire avant de valider la vidéo"
       bash studio/produce.sh "$ep"
       poser "$ep" rendu
