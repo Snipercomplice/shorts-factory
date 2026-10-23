@@ -177,52 +177,13 @@
           ]
         },
         {
-          "type": "curve",
-          "expr": "x < 800 ? 0 : Math.min(1, 0.3 + 0.7 * (x - 800) / 1800) - (x > 5000 ? (x - 5000) / 4000 : 0)",
-          "x": [
-            0,
-            7000
-          ],
-          "yrange": [
-            0,
-            1.15
-          ],
-          "y": 580,
-          "height": 380,
-          "width": 680,
-          "x_label": "rpm",
-          "y_label": "pull (illustration)",
-          "color": "fire",
+          "type": "counter",
           "at": {
-            "word": "pulls",
+            "word": "rev",
             "line": "essence",
             "offset": -0.2
           },
-          "duration": 1.2,
-          "markers": [
-            {
-              "x": 1600,
-              "label": "1,600 rpm",
-              "color": "yellow",
-              "at": {
-                "word": "sixteen",
-                "line": "essence"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "vitesses",
-      "from": {
-        "line": "vitesses"
-      },
-      "elements": [
-        {
-          "type": "counter",
-          "at": 0.05,
-          "y": 380,
+          "y": 560,
           "from": 2,
           "to": 6,
           "decimals": 1,
@@ -239,19 +200,11 @@
             {
               "to": 3.2,
               "at": {
-                "word": "change",
-                "line": "vitesses",
+                "word": "shifts",
+                "line": "essence",
                 "offset": -0.1
               },
               "duration": 0.3
-            },
-            {
-              "to": 5.5,
-              "at": {
-                "word": "push",
-                "line": "vitesses"
-              },
-              "duration": 1.0
             }
           ]
         },
@@ -259,11 +212,11 @@
           "type": "pop",
           "text": "SHIFT",
           "color": "fire",
-          "y": 960,
+          "y": 1180,
           "size": 120,
           "at": {
-            "word": "change",
-            "line": "vitesses"
+            "word": "shifts",
+            "line": "essence"
           }
         }
       ]
@@ -302,7 +255,7 @@
           "y": 600,
           "height": 380,
           "width": 680,
-          "x_label": "rpm · pull, illustration",
+          "x_label": "speed · push, illustration",
           "y_label": "",
           "color": "cyan",
           "at": 0.1,
@@ -310,10 +263,10 @@
           "markers": [
             {
               "x": 300,
-              "label": "0 rpm",
+              "label": "from 0",
               "color": "yellow",
               "at": {
-                "word": "zero",
+                "word": "moment",
                 "line": "moteur"
               }
             }
@@ -321,7 +274,7 @@
         },
         {
           "type": "pop",
-          "text": "FULL TORQUE",
+          "text": "FULL PUSH",
           "color": "cyan",
           "y": 500,
           "size": 96,
@@ -360,22 +313,12 @@
           "y": 820,
           "lines": [
             {
-              "text": "nothing to **shift**",
-              "size": 60,
-              "weight": 900,
-              "at": {
-                "word": "nothing",
-                "line": "rapport"
-              }
-            },
-            {
               "text": "nothing to **wait for**",
               "size": 60,
               "weight": 900,
               "at": {
                 "word": "nothing",
-                "line": "rapport",
-                "nth": 1
+                "line": "rapport"
               }
             }
           ]
@@ -404,7 +347,7 @@
         },
         {
           "type": "pop",
-          "text": "0 RPM = FULL TORQUE",
+          "text": "INSTANT PUSH",
           "color": "yellow",
           "y": 500,
           "size": 80,
@@ -452,7 +395,7 @@
               "text": "TELL ME IN THE COMMENTS",
               "size": 52,
               "at": {
-                "word": "prefer",
+                "word": "pick",
                 "line": "next"
               }
             }
