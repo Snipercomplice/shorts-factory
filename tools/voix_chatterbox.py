@@ -104,6 +104,14 @@ def gen_sentence(m, W, lang, s, tries=4):
             print(f"  candidats : variation de hauteur {', '.join(f'{x:.3f}' for x in lv)}", flush=True)
             return good[int(np.argmax(lv))]
         return good[0]
+    if VAR == "C" and len(sentences(s)) > 1:
+        # Une ligne entière qui ne passe jamais Whisper perd parfois une phrase (ép. 4, 23/10) :
+        # on la refait phrase par phrase plutôt que de garder une version incomplète.
+        print(f"  ligne refusée, repli phrase par phrase : {s[:60]}", flush=True)
+        parts = []
+        for x in sentences(s):
+            parts += [gen_sentence(m, W, lang, x, tries), np.zeros(int(0.25 * m.sr), dtype=np.float32)]
+        return np.concatenate(parts[:-1])
     print(f"  WARNING: meilleure version imparfaite pour: {s[:60]}", flush=True)
     return best[2]
 
