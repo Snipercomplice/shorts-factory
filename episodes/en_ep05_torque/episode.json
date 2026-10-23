@@ -101,9 +101,9 @@
               "size": 66,
               "weight": 900,
               "at": {
-                "word": "family",
+                "word": "Tesla",
                 "line": "chiffre",
-                "offset": -0.1
+                "offset": 0.0
               }
             }
           ]
@@ -111,9 +111,9 @@
         {
           "type": "counter",
           "at": {
-            "word": "sixty",
+            "word": "Tesla",
             "line": "chiffre",
-            "offset": -0.1
+            "offset": 0.1
           },
           "y": 600,
           "from": 0,
@@ -121,7 +121,7 @@
           "decimals": 1,
           "unit": "s",
           "size": 210,
-          "duration": 1.0,
+          "duration": 3.3,
           "label": "0-60 MPH · 0-97 KM/H",
           "color": "cyan"
         },
@@ -171,9 +171,9 @@
               "size": 58,
               "weight": 900,
               "at": {
-                "word": "rev",
+                "word": "gas",
                 "line": "essence",
-                "offset": -0.2
+                "offset": -0.1
               }
             }
           ]
@@ -181,9 +181,9 @@
         {
           "type": "counter",
           "at": {
-            "word": "rev",
+            "word": "gas",
             "line": "essence",
-            "offset": -0.2
+            "offset": -0.1
           },
           "y": 560,
           "from": 2,
@@ -400,6 +400,26 @@
                 "word": "pick",
                 "line": "next"
               }
+            }
+          ]
+        },
+        {
+          "type": "car",
+          "x": 370,
+          "y": 830,
+          "scale": 0.6,
+          "speed": 800,
+          "air": 0.2,
+          "changes": [
+            {
+              "at": {
+                "word": "pick",
+                "line": "next",
+                "offset": -0.1
+              },
+              "speed": 4500,
+              "air": 0.7,
+              "duration": 1.0
             }
           ]
         },
