@@ -59,7 +59,9 @@ Relire le script à voix haute et supprimer :
 
 La dernière phrase reprend un mot fort de l'accroche (souvent le chiffre) : la boucle pousse au revisionnage.
 
-Préférer les phrases courtes, à la deuxième personne, avec des mots de tous les jours, en variant leur longueur. Les nombres s'écrivent en toutes lettres (« a hundred and thirty ») pour que la voix les lise correctement.
+**Langage parlé, jamais écrit** (règle impérative de h, 23/10) : chaque ligne doit pouvoir se dire telle quelle à un ami. Donc des phrases complètes avec sujet et verbe, des contractions (« that's », « there's »), des mots de liaison parlés (« so », « and », « then »), et pas de style télégraphique. Pas de bout de phrase sans verbe (« Tesla's family SUV. », « Same brakes. »), pas de « ? » sur un fragment (« An electric motor? »), pas de « Next: » ni de deux-points de titre. Une phrase fait au moins 5-6 mots, sauf une vraie question courte. Les fragments passent à l'écrit et sonnent faux à la voix.
+
+Préférer des phrases assez courtes pour tenir en un souffle, à la deuxième personne, avec des mots de tous les jours, en variant leur longueur. Les nombres s'écrivent en toutes lettres (« a hundred and thirty ») pour que la voix les lise correctement.
 
 Voix Chatterbox Turbo : au plus une balise d'émotion par vidéo, parmi celles confirmées sur la fiche du modèle (`[chuckle]`, `[laugh]`, `[cough]`), et seulement sur une phrase légère.
 
