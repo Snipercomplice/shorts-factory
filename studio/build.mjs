@@ -61,7 +61,9 @@ const shots = ep.shots.map((s, i) => {
 
 const THEME = { bg: "#07090f", bg2: "#1a2440", cyan: "#38d6ff", blue: "#2f7bff", hot: "#ff4a2a", fire: "#ff8a1f",
   yellow: "#ffd23f", red: "#ff3b3b", white: "#f7f7fc", text2: "#b3bdcc", smoke: "#8b93a3" };
-const data = { id: ep.id, total, fps: ep.fps ?? 60, theme: { ...THEME, ...(ep.theme || {}) }, words, shots,
+// langue : séparateurs des nombres (« 3,3 » en français, « 3.3 » en anglais)
+const lang = ep.lang || (fs.existsSync(path.join(epDir, "script.json")) && read("script.json").lang) || "fr";
+const data = { id: ep.id, lang, total, fps: ep.fps ?? 60, theme: { ...THEME, ...(ep.theme || {}) }, words, shots,
   captions: ep.captions || {}, overlays: ep.overlays };
 // SAFE_ZONE=1 : ajoute le calque de contrôle de la zone sûre (rendu brouillon seulement)
 if (process.env.SAFE_ZONE) data.overlays = [...(ep.overlays || ["grid", "dust", "captions", "vignette", "grain"]), "safezone"];

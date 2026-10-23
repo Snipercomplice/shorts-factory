@@ -29,11 +29,12 @@ HF.svg = (tag, attrs = {}, parent = null) => {
 HF.col = (c, fallback = "white") => HF.theme[c] || c || HF.theme[fallback];
 // « **mot** » → mot en couleur d'accent
 HF.marked = (s, accent) => s.replace(/\*\*(.+?)\*\*/g, `<b style="color:${accent};font-weight:900">$1</b>`);
-// nombre à la française : 6,0 ; 54 545
+// nombre selon la langue de l'épisode : 6,0 ; 54 545 en français, 6.0 ; 54,545 en anglais
 HF.num = (v, decimals = 0) => {
+  const en = HF.ep && HF.ep.lang === "en";
   const s = v.toFixed(decimals).split(".");
-  s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return s.join(",");
+  s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, en ? "," : " ");
+  return s.join(en ? "." : ",");
 };
 // petit générateur pseudo-aléatoire à graine, pour que chaque rendu soit identique
 HF.rng = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
