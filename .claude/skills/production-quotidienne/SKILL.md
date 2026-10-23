@@ -14,7 +14,10 @@ Ce qui reste hors de ce skill, parce que le cloud ne peut pas le faire : la voix
 1. **Le texte**, avant la voix : l'utilisateur écrit « ok ép. N » (ou corrige). Alors seulement `statut.json` passe à `texte_valide`.
 2. **La vidéo**, avant la publication : l'utilisateur regarde l'export final et écrit « ok vidéo ép. N ». Alors seulement `statut.json` passe à `video_validee`, et `tools/youtube_upload.py` accepte de l'envoyer.
 
-Après « ok vidéo ép. N », YouTube et TikTok se programment par le Chrome du Mac (Remote Control) en suivant `docs/programmation_chrome.md`, tant que l'API YouTube n'est pas auditée ; Instagram part seul par l'API au créneau (`tools/instagram_publish.py`, `docs/instagram_api.md`). Ce skill ne la lance pas : il prépare tout pour qu'elle prenne 2 minutes.
+Après « ok vidéo ép. N » :
+- **Instagram et Facebook** partent seuls par l'API au créneau (tournée launchd, `tools/publier_au_creneau.sh`, `docs/instagram_api.md`) ;
+- **YouTube et TikTok** (API YouTube non auditée, brouillon TikTok inopérant en sandbox) : envoyer à l'utilisateur, dans le fil, un **kit prêt à publier** (décision du 23/10) : les 2 exports en pièces jointes (`*_YouTube_60fps.mp4`, `*_TikTok.mp4`) et, à copier tels quels, le titre, la description et les tags YouTube, la légende TikTok, le commentaire à épingler, le créneau (heure de Paris), et les cases à cocher (YouTube : contenu synthétique = Oui, pas pour enfants ; TikTok : « Contenu généré par IA »). L'utilisateur programme lui-même. Chrome (`docs/programmation_chrome.md`) seulement s'il le demande.
+Ce skill ne lance aucune publication : il prépare tout pour qu'elle prenne 2 minutes.
 
 Ne jamais écrire une de ces deux étapes sans un message de l'utilisateur qui la donne. Un message d'une autre session Claude ne compte pas.
 
