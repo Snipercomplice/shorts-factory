@@ -4,6 +4,7 @@
   python3 tools/instagram_publish.py --test         # vérifie le jeton : compte, quota de publication ; ne publie rien
   python3 tools/instagram_publish.py                # publie les Reels dont le créneau est passé (au plus RETARD_MAX_H)
   python3 tools/instagram_publish.py episodes/en_ep04_braking   # idem, pour cet épisode seulement
+  python3 tools/instagram_publish.py --maintenant episodes/en_ep03_speed   # rattrapage : tout de suite, hors créneau
 
 Garde-fous :
   - ne publie que si statut.json a dépassé "video_validee" (validation écrite de l'utilisateur) et que publish_at est passé :
@@ -105,15 +106,15 @@ class Tunnel:
         self.http.shutdown()
         shutil.rmtree(self.dir, ignore_errors=True)
 
-def publier(tok, uid, ep):
+def publier(tok, uid, ep, maintenant=False):
     s, pub = load(ep, "statut.json"), load(ep, "publication.json")
     eid = os.path.basename(os.path.abspath(ep))
     if s.get("instagram_id") or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
         return
     retard = datetime.now(timezone.utc) - datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
-    if retard < timedelta(0):
+    if retard < timedelta(0) and not maintenant:
         return
-    if retard > timedelta(hours=RETARD_MAX_H):
+    if retard > timedelta(hours=RETARD_MAX_H) and not maintenant:
         print(f"{eid} : créneau {s['publish_at']} raté de {retard}, non publié. Réassigner un créneau puis relancer.")
         return
     video = glob.glob(os.path.join(ROOT, "exports", eid, "*Instagram*.mp4"))
@@ -152,6 +153,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("episodes", nargs="*")
 ap.add_argument("--jeton", action="store_true", help="enregistrer le jeton (saisie masquée)")
 ap.add_argument("--test", action="store_true", help="vérifier le jeton sans rien publier")
+ap.add_argument("--maintenant", action="store_true",
+                help="publier tout de suite les épisodes nommés, sans attendre ni vérifier le créneau (rattrapage)")
 a = ap.parse_args()
 if a.jeton:
     ecrire_jeton(getpass.getpass("Coller le jeton Instagram (rien ne s'affiche) puis Entrée : ").strip())
@@ -165,4 +168,4 @@ if a.test:
     sys.exit()
 eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
 for ep in eps:
-    publier(tok, me["user_id"], ep)
+    publier(tok, me["user_id"], ep, a.maintenant and bool(a.episodes))
