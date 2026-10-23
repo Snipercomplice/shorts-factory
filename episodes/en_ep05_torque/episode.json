@@ -42,7 +42,7 @@
         },
         {
           "type": "pop",
-          "text": "0 → 60",
+          "text": "0 → 60 mph",
           "color": "cyan",
           "y": 560,
           "size": 120,
@@ -51,6 +51,22 @@
             "line": "hook",
             "offset": -0.05
           }
+        },
+        {
+          "type": "text",
+          "y": 720,
+          "lines": [
+            {
+              "text": "0 → 97 km/h",
+              "size": 46,
+              "color": "text2",
+              "at": {
+                "word": "launch",
+                "line": "hook",
+                "offset": 0.25
+              }
+            }
+          ]
         }
       ]
     },

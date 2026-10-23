@@ -1,6 +1,7 @@
 // Données chiffrées : barres comparées, compteur (avec cadran facultatif), courbe.
 
-// { title, y, at, vmax, rows: [{ label, value, text, color, at }] }
+// { title, y, at, vmax, track, labelw, rows: [{ label, value, text, color, at }] }
+// labelw : largeur réservée aux étiquettes (250 px par défaut, dans base.css) quand elles sont longues (« 30 mph · 50 km/h »)
 HF.el.bars = {
   mount(sec, p) {
     const y0 = p.y ?? 770, track = p.track ?? 610;
@@ -9,7 +10,7 @@ HF.el.bars = {
       const color = HF.col(r.color, "cyan");
       const row = HF.h("div", { class: "row", style: { top: y0 + 60 + i * 110 + "px" } }, sec);
       HF.h("div", { class: "label", text: r.label }, row);
-      const tr = HF.h("div", { class: "track", style: { width: track + "px" } }, row);
+      const tr = HF.h("div", { class: "track", style: { width: track + "px", ...(p.labelw ? { left: p.labelw + "px" } : {}) } }, row);
       const bar = HF.h("div", { class: "bar", style: { background: color, boxShadow: `0 0 34px ${color}88` } }, tr);
       const txt = HF.h("span", { text: r.text ?? "" }, bar);
       return { row, bar, txt, w: Math.max(32, (track * r.value) / p.vmax), at: r.at ?? p.at + 0.3 + i * 0.6 };
@@ -54,7 +55,7 @@ HF.el.counter = {
       HF.svg("circle", { cx, cy, r: 18, fill: HF.theme.white }, s);
       box.dataset.a0 = a0; box.dataset.a1 = a1;
     }
-    const val = HF.h("div", { class: "counter-value", style: { fontSize: size + "px", color: HF.theme.white, marginTop: p.gauge ? "-150px" : "0" } }, box);
+    const val = HF.h("div", { class: "counter-value", style: { fontSize: size + "px", color: HF.theme.white, marginTop: p.gauge ? "-40px" : "0" } }, box);
     const lab = p.label ? HF.h("div", { class: "counter-label", text: p.label, style: { color } }, box) : null;
     const o = { v: p.from ?? 0 };
     const draw = () => {

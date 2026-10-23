@@ -72,7 +72,7 @@
           "y": 560,
           "at": 0.1,
           "vmax": 60,
-          "track": 480,
+          "track": 460,
           "rows": [
             {
               "label": "30 mph · 50 km/h",
@@ -94,7 +94,8 @@
                 "line": "chiffres"
               }
             }
-          ]
+          ],
+          "labelw": 400
         },
         {
           "type": "pop",
@@ -214,7 +215,7 @@
           "y": 590,
           "height": 400,
           "width": 680,
-          "x_label": "speed (mph)",
+          "x_label": "speed (mph · km/h)",
           "y_label": "energy",
           "color": "yellow",
           "at": {
@@ -226,7 +227,7 @@
           "markers": [
             {
               "x": 30,
-              "label": "30",
+              "label": "30 · 50",
               "color": "cyan",
               "at": {
                 "word": "your",
@@ -236,7 +237,7 @@
             },
             {
               "x": 60,
-              "label": "60",
+              "label": "60 · 100",
               "color": "red",
               "at": {
                 "word": "speed",
@@ -404,7 +405,7 @@
             "offset": 0.2
           },
           "vmax": 250,
-          "track": 480,
+          "track": 460,
           "rows": [
             {
               "label": "30 mph · 50 km/h",
@@ -428,7 +429,8 @@
                 "offset": -0.1
               }
             }
-          ]
+          ],
+          "labelw": 400
         }
       ]
     },
