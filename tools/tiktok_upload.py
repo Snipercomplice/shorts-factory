@@ -131,6 +131,8 @@ def envoyer(tok, ep, maintenant=False):
         if st.get("status") == "FAILED":
             sys.exit(f"{eid} : TikTok a refusé la vidéo : {st.get('fail_reason')}")
         time.sleep(10)
+    else:
+        sys.exit(f"{eid} : TikTok traite encore la vidéo après 10 min (publish_id {d['publish_id']}), rien noté")
     s.setdefault("plateformes", {})["tiktok"] = f"brouillon envoyé {datetime.now(timezone.utc).isoformat(timespec='minutes')}"
     s.update(tiktok_id=d["publish_id"])
     save_statut(ep, s)
