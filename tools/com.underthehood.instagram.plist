@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Lance tools/instagram_publish.py toutes les 15 min : il ne publie que les Reels validés dont le créneau est passé.
+     Installation (une fois) : voir docs/instagram_api.md, étape 6. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.underthehood.instagram</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/caffeinate</string><string>-i</string>
+    <string>/usr/bin/python3</string><string>tools/instagram_publish.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>__REPO__</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
+  <key>StartInterval</key><integer>900</integer>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/underthehood-instagram.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/underthehood-instagram.log</string>
+</dict>
+</plist>

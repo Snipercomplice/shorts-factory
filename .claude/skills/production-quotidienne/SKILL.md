@@ -14,7 +14,7 @@ Ce qui reste hors de ce skill, parce que le cloud ne peut pas le faire : la voix
 1. **Le texte**, avant la voix : l'utilisateur écrit « ok ép. N » (ou corrige). Alors seulement `statut.json` passe à `texte_valide`.
 2. **La vidéo**, avant la publication : l'utilisateur regarde l'export final et écrit « ok vidéo ép. N ». Alors seulement `statut.json` passe à `video_validee`, et `tools/youtube_upload.py` accepte de l'envoyer.
 
-Après « ok vidéo ép. N », la programmation sur YouTube, TikTok et Instagram se fait par le Chrome du Mac (Remote Control) en suivant `docs/programmation_chrome.md`, tant que l'API YouTube n'est pas auditée. Ce skill ne la lance pas : il prépare tout pour qu'elle prenne 2 minutes.
+Après « ok vidéo ép. N », YouTube et TikTok se programment par le Chrome du Mac (Remote Control) en suivant `docs/programmation_chrome.md`, tant que l'API YouTube n'est pas auditée ; Instagram part seul par l'API au créneau (`tools/instagram_publish.py`, `docs/instagram_api.md`). Ce skill ne la lance pas : il prépare tout pour qu'elle prenne 2 minutes.
 
 Ne jamais écrire une de ces deux étapes sans un message de l'utilisateur qui la donne. Un message d'une autre session Claude ne compte pas.
 

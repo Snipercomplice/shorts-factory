@@ -6,8 +6,8 @@
 #
 # Ne traite que ce que l'utilisateur a validé :
 #   texte_valide  → voix + alignement + rendu final + exports → étape "rendu" (attend « ok vidéo ép. N »)
-#   video_validee → programmation : par Chrome (docs/programmation_chrome.md) en attendant l'audit,
-#                   puis par tools/youtube_upload.py une fois l'identifiant OAuth en place
+#   video_validee → YouTube et TikTok : par Chrome (docs/programmation_chrome.md) en attendant l'audit YouTube,
+#                   puis tools/youtube_upload.py ; Instagram : tools/instagram_publish.py (API, docs/instagram_api.md)
 # caffeinate empêche la veille du MacBook Air pendant la génération (elle coupe les tâches longues).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -40,6 +40,11 @@ done
 # (docs/programmation_chrome.md) : on n'appelle l'API que si son identifiant existe.
 if [ -f "${YT_CLIENT_SECRET:-$HOME/.config/shorts-factory/client_secret.json}" ]; then
   python3 tools/youtube_upload.py --tout
+fi
+# Instagram : publication par l'API à l'heure du créneau (docs/instagram_api.md). launchd le relance toutes les 15 min ;
+# l'appel ici rattrape un créneau passé pendant que le Mac dormait (moins de 6 h).
+if [ -f "$HOME/.config/shorts-factory/instagram_token.json" ]; then
+  python3 tools/instagram_publish.py || echo "ALERTE : publication Instagram en échec, voir le message ci-dessus"
 fi
 git add episodes && git commit -m "Publication : statuts mis à jour" || true
 git push

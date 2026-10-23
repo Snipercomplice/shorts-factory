@@ -14,7 +14,8 @@ Limites connues (à vérifier au premier envoi) :
   - Un projet Google Cloud non audité ne publie qu'en privé : les vidéos envoyées par l'API restent verrouillées en
     privé tant que le projet n'a pas passé l'audit « YouTube API Services » (formulaire gratuit, quelques semaines).
   - L'API ne sait pas épingler un commentaire : l'épinglage reste à la main dans Studio (10 s par short).
-  - Quota par défaut : 10 000 unités/jour, un envoi en coûte environ 1 600, soit 6 envois par jour au plus.
+  - Quota : depuis le 01/06/2026, videos.insert a son propre compteur (100 envois/jour par défaut) ; le reste
+    (commentaire 50 unités) puise dans les 10 000 unités/jour.
 
 Installation : pip install google-api-python-client google-auth-oauthlib
 Identifiants : client OAuth « Application de bureau » téléchargé dans ~/.config/shorts-factory/client_secret.json

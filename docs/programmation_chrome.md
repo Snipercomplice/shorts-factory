@@ -15,7 +15,7 @@ Textes : `episodes/<id>/publication.md`, à copier tels quels. Fichiers : `expor
 |---|---|---|---|
 | YouTube | studio.youtube.com > Créer > Importer | `*_YouTube_60fps.mp4` | titre, description, pas pour enfants, catégorie Autos & Vehicles, langue anglais, « contenu modifié ou synthétique » = Oui, Visibilité > **Programmer** au créneau |
 | TikTok | tiktok.com/tiktokstudio/upload (planificateur web) | `*_TikTok.mp4` | légende, « contenu généré par IA » activé, Programmer (le planificateur web accepte jusqu'à 10 jours d'avance) |
-| Instagram | business.facebook.com (Meta Business Suite) > Créer un reel | `*_Instagram.mp4` | légende, étiquette IA, Programmer |
+| Instagram | **plus par Chrome** : API, `tools/instagram_publish.py` publie seul au créneau (docs/instagram_api.md) | `*_Instagram.mp4` | rien, sauf épingler le commentaire dans l'appli |
 | Snapchat | à la main par l'utilisateur pour l'instant | `*_Snapchat.mp4` | — |
 
 ## Garde-fous
@@ -23,4 +23,4 @@ Textes : `episodes/<id>/publication.md`, à copier tels quels. Fichiers : `expor
 - Si un fichier dépasse la limite d'import du navigateur piloté (10 Mo vue le 22/10), passer par le serveur local autorisé utilisé ce jour-là, jamais par un service tiers.
 - Aucun mot de passe saisi par Claude : si une plateforme demande une connexion, s'arrêter et le dire à l'utilisateur.
 - Le commentaire épinglé reste à l'utilisateur : après publication, lui rappeler le texte de `publication.json` > `commentaire`.
-- Une fois l'audit YouTube obtenu, `tools/youtube_upload.py` reprend YouTube ; TikTok et Instagram restent par Chrome.
+- Une fois l'audit YouTube obtenu, `tools/youtube_upload.py` reprend YouTube ; TikTok reste par Chrome ; Instagram est déjà par l'API depuis le 23/10.
