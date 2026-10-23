@@ -4,6 +4,7 @@
   python3 tools/facebook_publish.py --test         # vérifie le jeton : nom de la Page ; ne publie rien
   python3 tools/facebook_publish.py                # programme les Reels validés à leur créneau
   python3 tools/facebook_publish.py episodes/en_ep04_braking
+  python3 tools/facebook_publish.py --maintenant episodes/en_ep03_speed   # rattrapage : tout de suite, hors créneau
 
 Contrairement à Instagram, Facebook sait programmer (scheduled_publish_time, entre 10 min et 29 jours) et accepte
 l'envoi direct du fichier : pas de tunnel, et le script peut tourner juste après « ok vidéo ».
@@ -68,20 +69,28 @@ def load(ep, f):
 def save_statut(ep, s):
     json.dump(s, open(os.path.join(ep, "statut.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-def programmer(t, ep):
+def programmer(t, ep, rattrapage=False):
     s, pub = load(ep, "statut.json"), load(ep, "publication.json")
     eid = os.path.basename(os.path.abspath(ep))
-    if s.get("facebook_id") or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
+    raison = ("déjà envoyé (facebook_id dans statut.json)" if s.get("facebook_id") else
+              f"étape « {s['etape']} », vidéo pas encore validée" if s["etape"] not in ETAPES_VALIDEES else
+              "pas de publish_at dans statut.json" if not s.get("publish_at") else None)
+    if raison:
+        if rattrapage:
+            print(f"{eid} : rien envoyé, {raison}.")
         return
     quand = datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
     maintenant = datetime.now(timezone.utc)
-    if maintenant - quand > timedelta(hours=RETARD_MAX_H):
+    if rattrapage:
+        quand = maintenant
+    elif maintenant - quand > timedelta(hours=RETARD_MAX_H):
         print(f"{eid} : créneau {s['publish_at']} raté depuis plus de {RETARD_MAX_H} h, non publié sur Facebook.")
         return
     video = glob.glob(os.path.join(ROOT, "exports", eid, "*Instagram*.mp4"))  # même export 9:16 30 i/s qu'Instagram
     if not video:
         sys.exit(f"{eid} : pas d'export Instagram dans exports/{eid}/")
     tok, page = t["access_token"], t["page_id"]
+    print(f"{eid} : envoi de {os.path.basename(video[0])} sur la Page…", flush=True)
     v = appel("POST", f"{page}/video_reels", upload_phase="start", access_token=tok)
     data = open(video[0], "rb").read()
     appel("POST", f"{RUPLOAD}/{v['video_id']}", data=data, headers={
@@ -103,7 +112,7 @@ def programmer(t, ep):
             sys.exit(f"{eid} : Facebook a refusé la vidéo : {st}")
         time.sleep(10)
     etat = fin["video_state"].lower()
-    s.setdefault("plateformes", {})["facebook"] = f"{'programmé' if etat == 'scheduled' else 'publié'} {s['publish_at']}"
+    s.setdefault("plateformes", {})["facebook"] = f"{'programmé' if etat == 'scheduled' else 'publié'} {quand.isoformat(timespec='minutes')}"
     s.update(facebook_id=v["video_id"])
     save_statut(ep, s)
     print(f"{eid} : Reel Facebook {'programmé pour ' + s['publish_at'] if etat == 'scheduled' else 'publié'}"
@@ -113,6 +122,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("episodes", nargs="*")
 ap.add_argument("--jeton", action="store_true", help="créer le jeton de Page (saisie masquée)")
 ap.add_argument("--test", action="store_true", help="vérifier le jeton sans rien publier")
+ap.add_argument("--maintenant", action="store_true", help="publier tout de suite les épisodes nommés, hors créneau")
 a = ap.parse_args()
 if a.jeton:
     creer_jeton()
@@ -126,4 +136,4 @@ if a.test:
     sys.exit()
 eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
 for ep in eps:
-    programmer(t, ep)
+    programmer(t, ep, a.maintenant and bool(a.episodes))
