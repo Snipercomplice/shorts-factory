@@ -46,7 +46,8 @@ HF.el.text = {
     const rows = p.lines.map((l) => HF.h("div", { html: HF.marked(l.text, HF.theme.yellow), style: {
       fontSize: (l.size ?? 44) + "px", color: HF.col(l.color, "white"), fontWeight: l.weight ?? 800, marginTop: (l.gap ?? 14) + "px",
     } }, box));
-    return (tl) => rows.forEach((r, k) =>
+    // instant : la ligne est déjà là à l'image 0 (miniature et accroche, jamais d'image vide)
+    return (tl) => rows.forEach((r, k) => p.lines[k].instant ? null :
       tl.fromTo(r, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, (p.lines[k].at ?? p.at + k * (p.stagger ?? 0.35))));
   },
 };

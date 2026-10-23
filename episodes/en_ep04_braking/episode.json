@@ -14,7 +14,8 @@
               "text": "DOUBLE THE SPEED",
               "size": 84,
               "weight": 900,
-              "at": 0.0
+              "at": 0.0,
+              "instant": true
             },
             {
               "text": "how far to **brake**?",
@@ -42,7 +43,8 @@
           "gauge": {
             "max": 80,
             "ticks": 8
-          }
+          },
+          "instant": true
         }
       ]
     },
@@ -182,19 +184,19 @@
           "y": 440,
           "lines": [
             {
-              "text": "faster = leave",
+              "text": "going faster?",
               "size": 60,
               "weight": 900,
               "at": 0.1
             },
             {
-              "text": "**MORE ROOM**",
-              "size": 110,
+              "text": "LEAVE **MORE ROOM**",
+              "size": 96,
               "weight": 900,
               "at": {
                 "word": "room",
                 "line": "conseil",
-                "offset": -0.2
+                "offset": -0.3
               }
             }
           ]
