@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Lancé toutes les 15 min par launchd (tools/com.underthehood.instagram.plist) : publie ce qui arrive à son créneau,
+# sur les plateformes qui ne savent pas programmer elles-mêmes. Chaque script ne touche qu'aux épisodes validés.
+cd "$(dirname "$0")/.."
+C="$HOME/.config/shorts-factory"
+[ -f "$C/instagram_token.json" ] && python3 tools/instagram_publish.py
+[ -f "$C/tiktok_token.json" ] && python3 tools/tiktok_upload.py
+exit 0
