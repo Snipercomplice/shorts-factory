@@ -94,9 +94,11 @@ def envoyer(tok, ep, maintenant=False):
     if retard > timedelta(hours=RETARD_MAX_H) and not maintenant:
         print(f"{eid} : créneau {s['publish_at']} raté de {retard}, brouillon TikTok non envoyé.")
         return
-    video = glob.glob(os.path.join(ROOT, "exports", eid, "*TikTok*.mp4"))
+    # L'export TikTok et l'export Instagram sont le même fichier 9:16 30 i/s : l'un remplace l'autre.
+    video = (glob.glob(os.path.join(ROOT, "exports", eid, "*TikTok*.mp4"))
+             or glob.glob(os.path.join(ROOT, "exports", eid, "*Instagram*.mp4")))
     if not video:
-        sys.exit(f"{eid} : pas d'export TikTok dans exports/{eid}/")
+        sys.exit(f"{eid} : pas d'export TikTok ni Instagram dans exports/{eid}/")
     taille = os.path.getsize(video[0])
     # Un seul morceau sous 64 Mo ; au-delà, morceaux de 10 Mo, le dernier absorbant le reste (règle TikTok).
     morceau, nb = (taille, 1) if taille <= 64 << 20 else (CHUNK, taille // CHUNK)
