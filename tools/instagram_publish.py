@@ -81,25 +81,46 @@ class Tunnel:
         port = self.http.server_address[1]
         self.proc = subprocess.Popen(["cloudflared", "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{port}"],
                                      stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        self.base, self.connecte = None, threading.Event()
+        # Lit la sortie de cloudflared en continu (sinon le tuyau plein bloquerait le tunnel) : adresse, puis connexion.
+        threading.Thread(target=self._lire, daemon=True).start()
         fin = time.time() + 60
-        self.base = None
-        while time.time() < fin and not self.base:
-            m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", self.proc.stderr.readline())
-            self.base = m and m.group(0)
-        # Vider la sortie de cloudflared en continu, sinon le tuyau plein bloquerait le tunnel.
-        threading.Thread(target=lambda: [None for _ in self.proc.stderr], daemon=True).start()
+        while time.time() < fin and not (self.base and self.connecte.is_set()):
+            time.sleep(0.5)
         if not self.base:
             self.fermer()
             sys.exit("Le tunnel Cloudflare n'a pas donné d'adresse en 60 s")
         self.url = f"{self.base}/{self.nom}"
-        for _ in range(30):  # le nom DNS du tunnel met parfois quelques secondes à répondre
-            try:
-                urllib.request.urlopen(urllib.request.Request(self.url, method="HEAD"), timeout=10)
+        # Vérification hors du DNS du Mac : interroger le nom trop tôt y met en cache un « nom inconnu »
+        # pendant plusieurs minutes (cause de l'échec du 23/10), alors que les serveurs de Meta le voient bien.
+        hote = self.base.split("//")[1]
+        for _ in range(45):
+            if self._repond(hote):
                 return
-            except Exception:
-                time.sleep(2)
-        self.fermer()
-        sys.exit(f"Le tunnel ne répond pas : {self.url}")
+            time.sleep(2)
+        print(f"  le tunnel ne répond pas encore à la vérification ({self.url}) : on tente quand même")
+
+    def _lire(self):
+        for ligne in self.proc.stderr:
+            m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", ligne)
+            if m and not self.base:
+                self.base = m.group(0)
+            if re.search(r"[Rr]egistered tunnel connection|Connection [0-9a-f-]+ registered", ligne):
+                self.connecte.set()
+
+    def _repond(self, hote):
+        try:
+            req = urllib.request.Request(f"https://cloudflare-dns.com/dns-query?name={hote}&type=A",
+                                         headers={"accept": "application/dns-json"})
+            ips = [r["data"] for r in json.load(urllib.request.urlopen(req, timeout=10)).get("Answer", [])
+                   if r.get("type") == 1]
+            if not ips:
+                return False
+            r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-I", "--max-time", "10",
+                                "--resolve", f"{hote}:443:{ips[0]}", self.url], capture_output=True, text=True)
+            return r.stdout.strip() == "200"
+        except Exception:
+            return False
 
     def fermer(self):
         self.proc.terminate()
