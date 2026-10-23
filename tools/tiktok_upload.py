@@ -86,7 +86,13 @@ def save_statut(ep, s):
 def envoyer(tok, ep, maintenant=False):
     s, pub = load(ep, "statut.json"), load(ep, "publication.json")
     eid = os.path.basename(os.path.abspath(ep))
-    if s.get("tiktok_id") or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
+    # Raison affichée seulement pour un épisode nommé : la tournée launchd resterait sinon très bavarde.
+    raison = ("déjà envoyé (tiktok_id dans statut.json)" if s.get("tiktok_id") else
+              f"étape « {s['etape']} », vidéo pas encore validée" if s["etape"] not in ETAPES_VALIDEES else
+              "pas de publish_at dans statut.json" if not s.get("publish_at") else None)
+    if raison:
+        if maintenant:
+            print(f"{eid} : rien envoyé, {raison}.")
         return
     retard = datetime.now(timezone.utc) - datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
     if retard < timedelta(0) and not maintenant:
@@ -108,6 +114,7 @@ def envoyer(tok, ep, maintenant=False):
     if init.get("error", {}).get("code", "ok") != "ok":
         sys.exit(f"{eid} : TikTok refuse l'envoi : {init['error']}")
     d = init["data"]
+    print(f"{eid} : envoi de {os.path.basename(video[0])} ({taille >> 20} Mo)…", flush=True)
     with open(video[0], "rb") as f:
         for i in range(nb):
             debut = i * morceau
@@ -120,6 +127,7 @@ def envoyer(tok, ep, maintenant=False):
                      auth).get("data", {})
         if st.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
             break
+        print(f"  traitement TikTok : {st.get('status')}", flush=True)
         if st.get("status") == "FAILED":
             sys.exit(f"{eid} : TikTok a refusé la vidéo : {st.get('fail_reason')}")
         time.sleep(10)
