@@ -23,7 +23,7 @@ Variantes (VOIX_VARIANTE), d'après recherche/voix_elocution_pauses.md (23/10) :
 Usage : python3 tools/voix_chatterbox.py episodes/<id>
 Si le fichier de sortie existe déjà, le script s'arrête sans rien faire (une voix validée n'est jamais écrasée).
 Variables d'environnement :
-  VOIX_VARIANTE       A (défaut), B ou C
+  VOIX_VARIANTE       A, B (défaut, choisie à l'aveugle par h le 23/10) ou C
   VOIX_SORTIE         fichier de sortie (défaut : episodes/<id>/voix.mp3), pour les tests à l'aveugle
   CHATTERBOX_DEVICE   mps (défaut), cpu ou cuda
   CHATTERBOX_CKPT     dossier local du modèle Turbo (défaut : téléchargé/caché par Hugging Face)
@@ -37,7 +37,7 @@ from faster_whisper import WhisperModel
 from chatterbox.tts_turbo import ChatterboxTurboTTS
 
 T, P, PS, PP, TEMPO, SEED = 0.5, 0.85, 0.40, 0.55, 0.92, 7
-VAR = os.environ.get("VOIX_VARIANTE", "A").upper()
+VAR = os.environ.get("VOIX_VARIANTE", "B").upper()
 if VAR not in ("A", "B", "C"): sys.exit("VOIX_VARIANTE : A, B ou C")
 if VAR != "A": TEMPO = 1.0
 MAX_CHARS, MAX_SIL, CANDS = 300, 0.30, (2 if VAR == "C" else 1)
