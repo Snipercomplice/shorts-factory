@@ -1,0 +1,57 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Chatterbox Turbo, voix féminine par défaut, variante B",
+    "model": "chatterbox-turbo (Resemble AI, MIT)",
+    "note": "variante B (pauses selon le sens, sans ralentissement), à générer sur le Mac après « ok ép. 8 »"
+  },
+  "style": "compte-tours (counter + gauge) et barres : pas d'hologramme, pour varier après les ép. 6 et 7",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "A gas truck can have ten gears, but a Tesla has one."
+    },
+    {
+      "key": "titre",
+      "text": "So how can an electric car get by with one gear?"
+    },
+    {
+      "key": "essence",
+      "text": "A gas engine only feels good in a narrow band of revs."
+    },
+    {
+      "key": "souffle",
+      "text": "Push it past six thousand, and it just runs out of breath."
+    },
+    {
+      "key": "rapports",
+      "text": "So it needs all those gears to keep it in that sweet spot."
+    },
+    {
+      "key": "moteur",
+      "text": "An electric motor can spin up to twenty thousand, that's three times higher."
+    },
+    {
+      "key": "retenir",
+      "text": "So one gear covers everything, from the parking lot to the highway."
+    },
+    {
+      "key": "question",
+      "text": "So be honest, would you miss shifting gears, yes or no?"
+    }
+  ],
+  "facts": [
+    "Dix rapports : boîte automatique 10 vitesses Ford/GM (10R80 / 10L80), montée sur le Ford F-150 depuis 2017. Sources : https://www.hardworkingtrucks.com/2017-f-150-available-with-10-speed-transmission-gear-display/ ; https://carmagazine.co.uk/car-news/industry-news/ford/ford-gets-into-the-tens-new-10-speed-automatic-transmission-revealed . D'où « A gas TRUCK CAN have ten gears » (le F-150 est le pick-up le plus vendu aux US).",
+    "Tesla = un seul rapport (réducteur fixe). Source : Recurrent, https://recurrentauto.com/research/what-does-it-mean-that-electric-cars-are-single-speed (Tesla cité comme « one-speed / direct drive »). Exception connue : Porsche Taycan / Audi e-tron GT, boîte 2 rapports sur l'essieu arrière (https://newsroom.porsche.com/en/products/taycan/powertrain-18555.html) : d'où « an electric car CAN get by » et aucun « all electric cars » à l'oral.",
+    "Moteur essence : conduite normale ≈ 1 200 à 4 500 tr/min, zone rouge ≈ 5 000-6 000 tr/min (Recurrent, même page). Dit « push it past six thousand » (zone rouge) et « a narrow band of revs ». À l'écran : 6,000 RPM.",
+    "Moteur électrique : « can rotate up to a maximum of around 20,000 RPMs » (Recurrent, même page) ; Ioniq 5 calculé > 14 000 tr/min. Dit « can spin up to twenty thousand » (maximum, pas la valeur de toutes les électriques). 20 000 / 6 000 = 3,3 → « more than three times higher ».",
+    "Un seul chiffre-clé : 6 000 contre 20 000 tours. Le couple dès 0 tr/min n'est pas repris (déjà le sujet de l'ép. 5).",
+    "Question de fin = avis du spectateur (manquerait-il les changements de rapport), réponse absente de la vidéo. Boucle : « gears » du début."
+  ],
+  "title": "How can an electric car get by with one gear?",
+  "hooks": [
+    "A gas truck can have ten gears, but a Tesla has one.",
+    "Some gas cars have ten gears, and a Tesla has one.",
+    "How can an electric car get by with one gear?"
+  ]
+}
