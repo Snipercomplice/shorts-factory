@@ -1,0 +1,485 @@
+{
+  "id": "en_ep07_crash",
+  "title": "Why does a 30 mph crash hit that hard?",
+  "fps": 60,
+  "theme": {
+    "bg": "#0d0f16",
+    "bg2": "#2a1a17",
+    "yellow": "#FF6B1A"
+  },
+  "overlays": [
+    "dust",
+    "captions",
+    "vignette",
+    "grain"
+  ],
+  "sound": {
+    "auto": "sobre",
+    "music": {
+      "progression": 3,
+      "transpose": -2,
+      "seed": 23
+    },
+    "cues": [
+      {
+        "sfx": "impact",
+        "at": {
+          "word": "stops",
+          "line": "corps",
+          "offset": -0.05
+        },
+        "gain": 0.5
+      }
+    ]
+  },
+  "captions": {
+    "max_width": 560,
+    "max_chars": 14
+  },
+  "shots": [
+    {
+      "id": "choc",
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "30 MPH · 48 KM/H =",
+              "size": 64,
+              "weight": 900,
+              "at": 0,
+              "instant": true
+            }
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "3-STORY FALL",
+          "color": "yellow",
+          "y": 370,
+          "size": 120,
+          "at": {
+            "word": "three",
+            "line": "hook",
+            "offset": -0.05
+          }
+        },
+        {
+          "type": "holo",
+          "y": 730,
+          "scale": 0.88,
+          "cam": {
+            "yaw": -15,
+            "pitch": 10,
+            "dist": 8.6
+          },
+          "spin": 3,
+          "wheels": 14,
+          "fade": 0,
+          "changes": [
+            {
+              "at": 0.1,
+              "dist": 7.0,
+              "duration": 2.3
+            }
+          ],
+          "highlight": [
+            {
+              "part": "body",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "titre",
+      "from": {
+        "line": "titre"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 300,
+          "lines": [
+            {
+              "text": "WHY DOES **30 MPH**",
+              "size": 88,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "HIT SO HARD?",
+              "size": 88,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 730,
+          "scale": 0.88,
+          "cam": {
+            "yaw": -60,
+            "pitch": 14,
+            "dist": 8.2
+          },
+          "spin": 10,
+          "wheels": 14,
+          "fade": 0
+        }
+      ]
+    },
+    {
+      "id": "chute",
+      "from": {
+        "line": "chute"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 260,
+          "lines": [
+            {
+              "text": "FALL FROM",
+              "size": 72,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 380,
+          "from": 0,
+          "to": 9,
+          "unit": "m",
+          "size": 260,
+          "color": "yellow",
+          "label": "≈ 3 STORIES",
+          "at": 0.1,
+          "duration": 1.6
+        },
+        {
+          "type": "text",
+          "y": 780,
+          "lines": [
+            {
+              "text": "YOU HIT THE GROUND",
+              "size": 70,
+              "weight": 900,
+              "at": {
+                "word": "land",
+                "line": "chute",
+                "offset": -0.2
+              }
+            },
+            {
+              "text": "AT **30 MPH**",
+              "size": 96,
+              "weight": 900,
+              "at": {
+                "word": "same",
+                "line": "chute",
+                "offset": -0.2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corps",
+      "from": {
+        "line": "corps"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 300,
+          "lines": [
+            {
+              "text": "THE CAR STOPS",
+              "size": 92,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 730,
+          "scale": 0.88,
+          "cam": {
+            "yaw": 25,
+            "pitch": 16,
+            "dist": 7.4
+          },
+          "spin": 0,
+          "wheels": 12,
+          "fade": 0,
+          "changes": [
+            {
+              "at": {
+                "word": "stops",
+                "line": "corps",
+                "offset": -0.1
+              },
+              "wheels": 0,
+              "dist": 7.0,
+              "duration": 0.25
+            }
+          ],
+          "highlight": [
+            {
+              "part": "body",
+              "at": {
+                "word": "stops",
+                "line": "corps",
+                "offset": -0.1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corps_suite",
+      "from": {
+        "word": "body",
+        "line": "corps",
+        "offset": -0.3
+      },
+      "elements": [
+        {
+          "type": "pop",
+          "text": "YOU KEEP GOING",
+          "color": "yellow",
+          "y": 300,
+          "size": 110,
+          "at": 0
+        },
+        {
+          "type": "holo",
+          "y": 730,
+          "scale": 0.88,
+          "cam": {
+            "yaw": 0,
+            "pitch": 8,
+            "dist": 7.4
+          },
+          "spin": 0,
+          "wheels": 0,
+          "fade": 0,
+          "highlight": [
+            {
+              "part": "windows",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ceinture",
+      "from": {
+        "line": "ceinture"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 300,
+          "lines": [
+            {
+              "text": "SEAT BELT",
+              "size": 100,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**STOPS YOU FIRST**",
+              "size": 84,
+              "weight": 900,
+              "at": {
+                "word": "stops",
+                "line": "ceinture",
+                "offset": -0.2
+              }
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 730,
+          "scale": 0.88,
+          "cam": {
+            "yaw": -25,
+            "pitch": 24,
+            "dist": 7.4
+          },
+          "spin": 3,
+          "wheels": 0,
+          "fade": 0,
+          "highlight": [
+            {
+              "part": "windows",
+              "at": {
+                "word": "windshield",
+                "line": "ceinture",
+                "offset": -0.15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arriere",
+      "from": {
+        "line": "arriere"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 300,
+          "lines": [
+            {
+              "text": "BACK SEAT, NO BELT",
+              "size": 80,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**YOU HIT THE FRONT**",
+              "size": 84,
+              "weight": 900,
+              "at": {
+                "word": "fly",
+                "line": "arriere",
+                "offset": -0.2
+              }
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 730,
+          "scale": 0.88,
+          "cam": {
+            "yaw": 160,
+            "pitch": 22,
+            "dist": 7.4
+          },
+          "spin": -4,
+          "wheels": 0,
+          "fade": 0,
+          "highlight": [
+            {
+              "part": "windows",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retenir",
+      "from": {
+        "line": "retenir"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 300,
+          "lines": [
+            {
+              "text": "NO BELT AT 30 MPH",
+              "size": 76,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**= 3-STORY FALL**",
+              "size": 104,
+              "weight": 900,
+              "at": {
+                "word": "thirty",
+                "line": "retenir",
+                "offset": -0.2
+              }
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 780,
+          "scale": 0.8,
+          "cam": {
+            "yaw": -40,
+            "pitch": 15,
+            "dist": 9
+          },
+          "spin": 5,
+          "wheels": 6,
+          "fade": 0,
+          "highlight": [
+            {
+              "part": "body",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "from": {
+        "line": "question"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 300,
+          "lines": [
+            {
+              "text": "BACK SEAT:",
+              "size": 90,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**DO YOU BUCKLE UP?**",
+              "size": 84,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 780,
+          "scale": 0.8,
+          "cam": {
+            "yaw": 150,
+            "pitch": 18,
+            "dist": 9
+          },
+          "spin": 5,
+          "wheels": 4,
+          "fade": 0,
+          "highlight": [
+            {
+              "part": "windows",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
