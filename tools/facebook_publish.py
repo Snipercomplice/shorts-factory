@@ -5,6 +5,7 @@
   python3 tools/facebook_publish.py                # programme les Reels validés à leur créneau
   python3 tools/facebook_publish.py episodes/en_ep04_braking
   python3 tools/facebook_publish.py --maintenant episodes/en_ep03_speed   # rattrapage : tout de suite, hors créneau
+  python3 tools/facebook_publish.py --commenter episodes/en_ep06_ac_windows # poste la question sous un Reel déjà en ligne
 
 Contrairement à Instagram, Facebook sait programmer (scheduled_publish_time, entre 10 min et 29 jours) et accepte
 l'envoi direct du fichier : pas de tunnel, et le script peut tourner juste après « ok vidéo ».
@@ -12,8 +13,9 @@ l'envoi direct du fichier : pas de tunnel, et le script peut tourner juste aprè
 Garde-fous :
   - ne programme que si statut.json a dépassé "video_validee" (validation écrite de l'utilisateur) et a un publish_at ;
   - créneau dans moins de 10 min : publication immédiate ; créneau passé depuis plus de RETARD_MAX_H heures : rien ;
-  - étiquette IA (is_ai_generated) toujours envoyée ; la question du public est dans la description
-    (un commentaire de Page demanderait une autorisation de plus, pages_manage_engagement).
+  - étiquette IA (is_ai_generated) toujours envoyée ; la question du public est dans la description et postée en
+    commentaire par la Page dès la publication immédiate (pages_manage_engagement, présente dans le jeton au 28/10) ;
+    pour un Reel programmé, la poster après le créneau avec --commenter. L'épinglage reste à la main (pas d'API).
 
 Accès : appli Meta en mode développement, cas d'usage « Gérer tout sur votre Page », l'utilisateur est admin de
 l'appli et de la Page : pas d'App Review. --jeton échange un jeton utilisateur court (Explorateur de l'API Graph)
@@ -119,12 +121,30 @@ def programmer(t, ep, rattrapage=False):
     save_statut(ep, s)
     print(f"{eid} : Reel Facebook {'programmé pour ' + s['publish_at'] if etat == 'scheduled' else 'publié'}"
           f" → https://www.facebook.com/reel/{v['video_id']}")
+    if etat != "scheduled":
+        commenter(t, ep)
+
+def commenter(t, ep):
+    s, pub = load(ep, "statut.json"), load(ep, "publication.json")
+    eid, q = os.path.basename(os.path.abspath(ep)), pub.get("commentaire")
+    if not q or not s.get("facebook_id") or s.get("facebook_commentaire"):
+        print(f"{eid} : pas de question à poster (absente, Reel pas encore envoyé, ou déjà postée).")
+        return
+    try:
+        c = appel("POST", f"{s['facebook_id']}/comments", message=q, access_token=t["access_token"])
+    except SystemExit as e:
+        print(f"  question non postée sur Facebook ({e}) : la poster et l'épingler à la main : « {q} »")
+        return
+    s.update(facebook_commentaire=c.get("id", True))
+    save_statut(ep, s)
+    print(f"  question postée sous le Reel Facebook, à épingler à la main : « {q} »")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("episodes", nargs="*")
 ap.add_argument("--jeton", action="store_true", help="créer le jeton de Page (saisie masquée)")
 ap.add_argument("--test", action="store_true", help="vérifier le jeton sans rien publier")
 ap.add_argument("--maintenant", action="store_true", help="publier tout de suite les épisodes nommés, hors créneau")
+ap.add_argument("--commenter", action="store_true", help="poster la question sous les Reels déjà en ligne des épisodes nommés")
 a = ap.parse_args()
 if a.jeton:
     creer_jeton()
@@ -135,6 +155,10 @@ t = json.load(open(TOKEN))
 if a.test:
     p = appel("GET", t["page_id"], fields="name,link", access_token=t["access_token"])
     print(f"Page « {p['name']} » ({p.get('link')}) : jeton valide")
+    sys.exit()
+if a.commenter:
+    for ep in a.episodes:
+        commenter(t, ep)
     sys.exit()
 eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
 for ep in eps:
