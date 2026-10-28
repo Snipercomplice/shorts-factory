@@ -87,6 +87,12 @@ const html = fs.readFileSync(path.join(STUDIO, "runtime", "index.html"), "utf8")
   .replace("<!--ELEMENTS-->", elements.map((f) => `<script src="runtime/elements/${f}"></script>`).join("\n    "));
 fs.writeFileSync(path.join(out, "index.html"), html);
 fs.writeFileSync(path.join(out, "episode.js"), "window.EPISODE = " + JSON.stringify(data) + ";\n");
+// images de l'épisode (storyboard FLUX) : episodes/<id>/images/ → assets/images/
+const imgDir = path.join(epDir, "images");
+if (fs.existsSync(imgDir)) {
+  fs.mkdirSync(path.join(out, "assets", "images"), { recursive: true });
+  for (const f of fs.readdirSync(imgDir)) fs.copyFileSync(path.join(imgDir, f), path.join(out, "assets", "images", f));
+}
 fs.writeFileSync(path.join(out, "hyperframes.json"), JSON.stringify({ paths: { assets: "assets" } }, null, 2));
 // ---- bruitages : repères automatiques (transitions, chapitres, mots qui surgissent) + ceux de l'épisode
 const snd = ep.sound || {};
