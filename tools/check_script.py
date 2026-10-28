@@ -10,7 +10,7 @@ Ce qu'il vérifie :
     third_party/instagram-agent-skill/hookscore.py (anglais seulement) ;
   - boucle : la dernière phrase reprend-elle un mot fort de l'accroche (revisionnage) ;
   - phrases de plus de 4 s à l'oral (rythme) ;
-  - image figée : plus de 4 s sans changement de plan ni nouvel élément, premier changement
+  - image figée : plus de 3 s sans changement de plan ni nouvel élément, premier changement
     après 3 s, pas de relance (question, chiffre qui surgit) entre 40 et 60 % de la vidéo ;
   - tics d'écriture IA sur le texte entier, via detect.py (anglais seulement).
 Code de sortie 1 s'il y a au moins une ALERTE. Les avertissements (ATTENTION) ne bloquent pas."""
@@ -18,7 +18,7 @@ import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VENDOR = os.path.join(ROOT, "third_party", "instagram-agent-skill")
-HOOK_MAX, SENT_MAX, STILL_MAX, FIRST_CHANGE, DUR = 3.0, 4.0, 4.0, 3.0, (30.0, 45.0)
+HOOK_MAX, SENT_MAX, STILL_MAX, FIRST_CHANGE, DUR = 3.0, 4.0, 3.0, 3.0, (30.0, 45.0)  # image figée : 3 s depuis le 28/10 (chute de rétention entre 3 et 5 s)
 STOP = set("""a an the and or but of to in on at for with from by is are was were be it its it's this that
 these those you your we our they their i my me so if then than as into out up down over about what why how
 where when who which do does did not no yes more less most very just one le la les un une des et ou de du

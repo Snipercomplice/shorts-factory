@@ -25,6 +25,21 @@ HF.svg = (tag, attrs = {}, parent = null) => {
   if (parent) parent.appendChild(e);
   return e;
 };
+// halo lumineux en filtre SVG (équivalent de « filter: drop-shadow(0 0 <px> <couleur>) ») : un drop-shadow CSS
+// fait passer HyperFrames de la capture rapide drawElement à la capture d'écran, plus lente (log du Mac, 28/10).
+// Renvoie la valeur à mettre dans l'attribut filter d'un élément de ce svg.
+let glowN = 0;
+HF.glow = (svg, px, color, opacity = 1) => {
+  const id = `hf-glow-${++glowN}`;
+  const f = HF.svg("filter", { id, filterUnits: "userSpaceOnUse", x: -3000, y: -3000, width: 7000, height: 7000 }, svg);
+  HF.svg("feGaussianBlur", { in: "SourceAlpha", stdDeviation: px / 2, result: "b" }, f);
+  HF.svg("feFlood", { "flood-color": color, "flood-opacity": opacity }, f);
+  HF.svg("feComposite", { in2: "b", operator: "in", result: "g" }, f);
+  const m = HF.svg("feMerge", {}, f);
+  HF.svg("feMergeNode", { in: "g" }, m);
+  HF.svg("feMergeNode", { in: "SourceGraphic" }, m);
+  return `url(#${id})`;
+};
 // couleur : nom du thème (« cyan ») ou valeur directe (« #ff0000 »)
 HF.col = (c, fallback = "white") => HF.theme[c] || c || HF.theme[fallback];
 // « **mot** » → mot en couleur d'accent
