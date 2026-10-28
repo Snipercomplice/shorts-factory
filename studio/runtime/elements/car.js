@@ -61,18 +61,18 @@ HF.el.car = {
     const g = HF.svg("g", { transform: `translate(${cx} ${cy}) scale(${sc})` }, s);
     HF.svg("ellipse", { cx: 0, cy: 72, rx: 470, ry: 40, fill: "rgba(0,0,0,0.55)" }, g);
     const press = HF.svg("ellipse", { cx: 520, cy: -40, rx: 190, ry: 230, fill: "url(#car-press)", opacity: 0 }, g);
-    const flows = [];
+    const flows = [], flowGlow = HF.glow(s, 8, C.cyan);
     for (let k = 0; k < 7; k++) {
       const yk = -40 - k * 55, gap = 22 + k * 30;   // la ligne du bas part à mi-hauteur de la caisse et passe sur le toit
       flows.push(HF.svg("path", { d: streamline(yk, gap), fill: "none", stroke: C.cyan, "stroke-width": 7 - k * 0.5, "stroke-linecap": "round",
-        "stroke-dasharray": `${90 + k * 10} ${150 + k * 20}`, opacity: 0, style: `filter: drop-shadow(0 0 8px ${C.cyan})` }, g));
+        "stroke-dasharray": `${90 + k * 10} ${150 + k * 20}`, opacity: 0, filter: flowGlow }, g));
     }
     // filets d'air qui butent sur l'avant
     const hits = [];
     for (let k = 0; k < 5; k++) hits.push(HF.svg("path", { d: `M 760 ${-30 + k * 22 - 40} L 470 ${-30 + k * 22 - 40}`, fill: "none", stroke: C.cyan, "stroke-width": 4, "stroke-linecap": "round", "stroke-dasharray": "70 130", opacity: 0 }, g));
-    HF.svg("path", { d: carPath(), fill: "url(#car-body)", stroke: C.cyan, "stroke-opacity": 0.85, "stroke-width": 4, style: `filter: drop-shadow(0 0 10px ${C.cyan}66)` }, g);
+    HF.svg("path", { d: carPath(), fill: "url(#car-body)", stroke: C.cyan, "stroke-opacity": 0.85, "stroke-width": 4, filter: HF.glow(s, 10, C.cyan, 0.4) }, g);
     HF.svg("path", { d: "M -130 -140 L 30 -148 L 125 -92 L -200 -80 Z", fill: "url(#car-glass)" }, g);
-    HF.svg("circle", { cx: 420, cy: -30, r: 22, fill: "#bfe6ff", style: "filter: drop-shadow(0 0 18px #bfe6ff)" }, g);
+    HF.svg("circle", { cx: 420, cy: -30, r: 22, fill: "#bfe6ff", filter: HF.glow(s, 18, "#bfe6ff") }, g);
     const wheels = [-270, 270].map((wx) => {
       HF.svg("circle", { cx: wx, cy: 40, r: 78, fill: "#080a0d" }, g);
       HF.svg("circle", { cx: wx, cy: 40, r: 50, fill: "#566173" }, g);

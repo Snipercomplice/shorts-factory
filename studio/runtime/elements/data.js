@@ -40,7 +40,7 @@ HF.el.counter = {
       const pt = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
       const d = `M ${pt(a0, R)} A ${R} ${R} 0 1 1 ${pt(a1, R)}`;
       HF.svg("path", { d, fill: "none", stroke: "#1b2232", "stroke-width": 22, "stroke-linecap": "round" }, s);
-      arc = HF.svg("path", { d, fill: "none", stroke: color, "stroke-width": 22, "stroke-linecap": "round", style: `filter: drop-shadow(0 0 14px ${color})` }, s);
+      arc = HF.svg("path", { d, fill: "none", stroke: color, "stroke-width": 22, "stroke-linecap": "round", filter: HF.glow(s, 14, color) }, s);
       L = R * (a1 - a0);
       arc.setAttribute("stroke-dasharray", `${L} ${L}`);
       const n = p.gauge.ticks ?? 7;
@@ -93,7 +93,7 @@ HF.el.curve = {
     const t2 = HF.svg("text", { x: left + 20, y: 40, fill: "#b3bdcc", "font-size": 36, "font-weight": 800 }, s); t2.textContent = p.y_label || "";
     let d = "";
     for (let k = 0; k <= 80; k++) { const x = x0 + ((x1 - x0) * k) / 80; d += `${k ? "L" : "M"} ${X(x).toFixed(1)} ${Y(f(x)).toFixed(1)} `; }
-    const path = HF.svg("path", { d, fill: "none", stroke: color, "stroke-width": 10, "stroke-linecap": "round", style: `filter: drop-shadow(0 0 12px ${color})` }, s);
+    const path = HF.svg("path", { d, fill: "none", stroke: color, "stroke-width": 10, "stroke-linecap": "round", filter: HF.glow(s, 12, color) }, s);
     const L = path.getTotalLength();
     path.setAttribute("stroke-dasharray", `${L} ${L}`);
     path.setAttribute("stroke-dashoffset", L);
