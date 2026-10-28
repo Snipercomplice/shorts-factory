@@ -9,19 +9,15 @@
   "lines": [
     {
       "key": "hook",
-      "text": "Out of ten dollars of gas, seven never move you."
-    },
-    {
-      "key": "titre",
-      "text": "So where does most of your gas money go?"
+      "text": "Seven of every ten gas dollars never reach your wheels."
     },
     {
       "key": "chaleur",
-      "text": "Most of it turns into heat right inside the engine."
+      "text": "Most of it turns into heat."
     },
     {
       "key": "sorties",
-      "text": "Then it leaves through the tailpipe and the radiator, not the wheels."
+      "text": "It's burned inside the engine, then it escapes through the radiator and the tailpipe."
     },
     {
       "key": "capot",
@@ -29,19 +25,15 @@
     },
     {
       "key": "bouchon",
-      "text": "And in traffic, it keeps on burning while you sit still."
-    },
-    {
-      "key": "restes",
-      "text": "And your wheels only get the leftovers."
+      "text": "And in traffic, the engine keeps burning gas while you sit still."
     },
     {
       "key": "roues",
-      "text": "Only two or three dollars out of every ten actually push you down the road."
+      "text": "But only two or three dollars actually push your car down the road."
     },
     {
       "key": "question",
-      "text": "So be honest, would you have guessed seven out of ten, yes or no?"
+      "text": "And next time, how does an airbag beat a blink?"
     }
   ],
   "facts": [
@@ -51,12 +43,26 @@
     "« in traffic, it keeps on burning while you sit still » : fueleconomy.gov, cycle ville : pertes au ralenti 6 % (« Idle Losses »), énergie aux roues 14-20 % contre 22-30 % sur autoroute. Aucun chiffre dit (une idée, un chiffre).",
     "Dollars au lieu de litres/gallons : la part d'énergie perdue est la même part du prix payé (carburant payé au volume, énergie proportionnelle). Pas d'unité de volume à l'oral. Voitures essence classiques seulement : la comparaison avec l'électrique (DOE FOTW #1360, 87-91 %) a été retirée à la fusion (deuxième chiffre, règle « une idée, un chiffre »).",
     "Capot chaud : conséquence directe des pertes thermiques ; aucun chiffre dit.",
-    "Question de fin = avis du spectateur (« would you have guessed »), oui/non, réponse absente de la vidéo. Boucle : « seven out of ten » reprend l'accroche."
+    "Question de fin = avis du spectateur (« would you have guessed »), oui/non, réponse absente de la vidéo. Boucle : « seven out of ten » reprend l'accroche.",
+    "v3 (28/10) : accroche « chiffre / coût caché » ; « seven never reach your wheels » = 70-88 % non transmis aux roues (fueleconomy.gov 12-30 % aux roues), « seven » prudent ; fin = titre de l'ép. 10. TikTok : DOE Fact #709 thermique 60-62 % ; ville 14-20 % contre autoroute 22-30 % (fueleconomy.gov)."
   ],
   "title": "Where does most of your gas money go?",
   "hooks": [
-    "Out of ten dollars of gas, seven never move you.",
-    "Your engine wastes seven of every ten gas dollars.",
-    "About seven of your ten gas dollars turn into heat."
-  ]
+    "Seven of every ten gas dollars never reach your wheels.",
+    "Put your hand near the hood, that heat is your gas money.",
+    "Watch where your gas money goes the second you hit the pedal."
+  ],
+  "lines_tiktok": [
+    {
+      "after": "sorties",
+      "key": "preuve_doe",
+      "text": "Government tests put the heat loss at about six dollars in every ten."
+    },
+    {
+      "after": "bouchon",
+      "key": "preuve_ville",
+      "text": "That's why city driving wastes even more than the highway."
+    }
+  ],
+  "notes_montage": "YouTube = lines (25-30 s). TikTok/Reels = lines + lines_tiktok insérées après la clé « after » (35-45 s). Titre-question géant à l'écran dès 0 s, sujet concret plein cadre (étude virales 28/10)."
 }

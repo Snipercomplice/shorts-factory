@@ -9,35 +9,31 @@
   "lines": [
     {
       "key": "hook",
-      "text": "A gas truck can have ten gears, but a Tesla has one."
-    },
-    {
-      "key": "titre",
-      "text": "So how can an electric car get by with one gear?"
+      "text": "This truck has ten gears, and a Tesla has one."
     },
     {
       "key": "essence",
-      "text": "A gas engine only feels good in a narrow band of revs."
+      "text": "A gas engine's only happy in a narrow band of revs."
     },
     {
       "key": "souffle",
-      "text": "Push it past six thousand, and it just runs out of breath."
+      "text": "Push it past six thousand, and it simply runs out of breath."
     },
     {
       "key": "rapports",
-      "text": "So it needs all those gears to keep it in that sweet spot."
+      "text": "So it needs all those gears to stay in its sweet spot."
     },
     {
       "key": "moteur",
-      "text": "An electric motor can spin up to twenty thousand, that's three times higher."
+      "text": "But an electric motor can spin to twenty thousand."
     },
     {
       "key": "retenir",
-      "text": "So one gear covers everything, from the parking lot to the highway."
+      "text": "So one gear's enough for everything, from the parking lot to the highway."
     },
     {
       "key": "question",
-      "text": "So be honest, would you miss shifting gears, yes or no?"
+      "text": "And next time, where does most of your gas money go?"
     }
   ],
   "facts": [
@@ -46,12 +42,26 @@
     "Moteur essence : conduite normale ≈ 1 200 à 4 500 tr/min, zone rouge ≈ 5 000-6 000 tr/min (Recurrent, même page). Dit « push it past six thousand » (zone rouge) et « a narrow band of revs ». À l'écran : 6,000 RPM.",
     "Moteur électrique : « can rotate up to a maximum of around 20,000 RPMs » (Recurrent, même page) ; Ioniq 5 calculé > 14 000 tr/min. Dit « can spin up to twenty thousand » (maximum, pas la valeur de toutes les électriques). 20 000 / 6 000 = 3,3 → « more than three times higher ».",
     "Un seul chiffre-clé : 6 000 contre 20 000 tours. Le couple dès 0 tr/min n'est pas repris (déjà le sujet de l'ép. 5).",
-    "Question de fin = avis du spectateur (manquerait-il les changements de rapport), réponse absente de la vidéo. Boucle : « gears » du début."
+    "Question de fin = avis du spectateur (manquerait-il les changements de rapport), réponse absente de la vidéo. Boucle : « gears » du début.",
+    "v3 (28/10) : accroche « objet montré » (plan 0 = pick-up type F-150 plein cadre, pas de logo) ; fin = titre de l'ép. 9. « you never feel … change gears » : vrai pour les EV à un rapport (Tesla) ; Taycan/e-tron GT à 2 rapports exclus par « a Tesla » à l'écran."
   ],
   "title": "How can an electric car get by with one gear?",
   "hooks": [
-    "A gas truck can have ten gears, but a Tesla has one.",
-    "Some gas cars have ten gears, and a Tesla has one.",
-    "How can an electric car get by with one gear?"
-  ]
+    "This truck has ten gears, and a Tesla has one.",
+    "Push a gas engine past six thousand revs, and it runs out of breath.",
+    "If you've ever driven a stick, you know engines hate high revs."
+  ],
+  "lines_tiktok": [
+    {
+      "after": "moteur",
+      "key": "preuve_x3",
+      "text": "That's more than three times as high as the gas engine."
+    },
+    {
+      "after": "retenir",
+      "key": "preuve_ressenti",
+      "text": "And that's why you never feel an electric car change gears."
+    }
+  ],
+  "notes_montage": "YouTube = lines (25-30 s). TikTok/Reels = lines + lines_tiktok insérées après la clé « after » (35-45 s). Titre-question géant à l'écran dès 0 s, sujet concret plein cadre (étude virales 28/10)."
 }
