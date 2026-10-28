@@ -3,7 +3,7 @@
   "voice": {
     "name": "Chatterbox Turbo, voix féminine par défaut, variante B",
     "model": "chatterbox-turbo (Resemble AI, MIT)",
-    "note": "variante B (pauses selon le sens, sans ralentissement), à générer sur le Mac après « ok ép. 9 »"
+    "note": "variante B (pauses selon le sens, sans ralentissement), à générer sur le Mac après « ok ép. 10 »"
   },
   "style": "chronomètre (counter en millisecondes) + barres + voiture holo en fin : bleu froid, pour varier après l'ép. 8 (compte-tours orange)",
   "lines": [
@@ -16,24 +16,20 @@
       "text": "So how does an airbag beat a blink?"
     },
     {
-      "key": "capteur",
-      "text": "When you crash, a sensor feels the car stop way too fast."
-    },
-    {
-      "key": "charge",
-      "text": "It fires a tiny igniter, and a chemical reaction makes gas."
-    },
-    {
       "key": "chiffre",
-      "text": "That gas fills the bag in less than a twentieth of a second."
+      "text": "It fills up in less than a twentieth of a second."
     },
     {
       "key": "clignement",
       "text": "A blink takes at least a tenth of a second."
     },
     {
-      "key": "gagne",
-      "text": "The airbag wins that race easily."
+      "key": "capteur",
+      "text": "When you crash, a sensor feels the car stop way too fast."
+    },
+    {
+      "key": "charge",
+      "text": "It fires a tiny igniter, and a chemical reaction makes gas."
     },
     {
       "key": "danger",
@@ -51,10 +47,11 @@
   "facts": [
     "Gonflage en moins de 1/20 s (< 50 ms) après le signal : NHTSA, https://www.nhtsa.gov/vehicle-safety/air-bags (« less than 1/20th of a second ») ; ancienne page safercar.gov : « within the blink of an eye - or less than 1/20th of a second » (https://webarchive.library.unt.edu/web/20120915093035/http://www.safercar.gov/Vehicle+Shoppers/Air+Bags/Air+Bag+Deployment).",
     "Fonctionnement : le calculateur envoie un signal à l'allumeur du générateur, qui « starts a chemical reaction that produces a harmless gas » (NHTSA, même page). D'où « a tiny igniter » et « a chemical reaction makes gas » ; aucun produit chimique nommé (ils varient selon les fabricants).",
-    "Clignement : 100 à 150 ms de pupille masquée (BioNumbers BNID 113196, Volkmann 1986, Vision Res. 26:1401). D'où « at least a tenth » (0,1 s) ; < 50 ms contre ≥ 100 ms = au moins deux fois plus rapide, dit « the bag wins easily » (pas de multiplication à suivre).",
+    "Clignement : 100 à 150 ms de pupille masquée (BioNumbers BNID 113196, Volkmann 1986, Vision Res. 26:1401). D'où « at least a tenth » (0,1 s) ; < 50 ms contre ≥ 100 ms = au moins deux fois plus rapide, montré par les barres, sans calcul dit.",
     "Distance : NHTSA conseille « a 10-inch minimum between the air bag cover » et le sternum du conducteur (même page). 10 in = 25,4 cm → dit « twenty-five centimeters » (règle de h : unités métriques à l'oral, pas de pieds) ; affiché « 25 CM · 10 IN ».",
     "Un seul chiffre-clé : moins de 1/20 s contre un clignement. Le 25 cm est le chiffre « à retenir » utile au volant (section 7 de script-short).",
-    "Question de fin = vécu du spectateur (s'assoit-il plus près que 25 cm), réponse absente de la vidéo."
+    "Question de fin = vécu du spectateur (s'assoit-il plus près que 25 cm), réponse absente de la vidéo.",
+    "Ordre revu à la fusion (28/10) : le chiffre (< 1/20 s) est dit vers 5 s et le clignement vers 8 s, pour une révélation avant 6-7 s (règle du fil Astuces)."
   ],
   "title": "How does an airbag beat a blink?",
   "hooks": [

@@ -1,5 +1,5 @@
 {
-  "id": "en_ep10_heat",
+  "id": "en_ep09_heat",
   "title": "Where does most of your gas money go?",
   "fps": 60,
   "theme": {
@@ -65,59 +65,6 @@
           }
         },
         {
-          "type": "holo",
-          "y": 780,
-          "scale": 0.78,
-          "cam": {
-            "yaw": -30,
-            "pitch": 14,
-            "dist": 8.2
-          },
-          "spin": 3,
-          "wheels": 14,
-          "fade": 0,
-          "changes": [
-            {
-              "at": 0.1,
-              "dist": 7.2,
-              "duration": 2.2
-            }
-          ],
-          "highlight": [
-            {
-              "part": "engine",
-              "at": 0
-            }
-          ],
-          "accent": "#ff3b2f"
-        }
-      ]
-    },
-    {
-      "id": "titre",
-      "from": {
-        "line": "titre"
-      },
-      "elements": [
-        {
-          "type": "text",
-          "y": 260,
-          "lines": [
-            {
-              "text": "WHERE DOES",
-              "size": 84,
-              "weight": 900,
-              "at": 0
-            },
-            {
-              "text": "**YOUR GAS MONEY** GO?",
-              "size": 74,
-              "weight": 900,
-              "at": 0
-            }
-          ]
-        },
-        {
           "type": "bars",
           "y": 560,
           "at": 0,
@@ -136,9 +83,67 @@
               "value": 3,
               "text": "$2-3",
               "color": "yellow",
-              "at": 0.2
+              "at": {
+                "word": "never",
+                "line": "hook",
+                "offset": -0.1
+              }
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "titre",
+      "from": {
+        "line": "titre"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "WHERE DOES",
+              "size": 84,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**YOUR GAS MONEY** GO?",
+              "size": 74,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 760,
+          "scale": 0.8,
+          "cam": {
+            "yaw": -30,
+            "pitch": 14,
+            "dist": 8.4
+          },
+          "spin": 3,
+          "wheels": 10,
+          "fade": 0,
+          "changes": [
+            {
+              "at": 0.1,
+              "dist": 6.6,
+              "yaw": 10,
+              "duration": 2.0
+            }
+          ],
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0
+            }
+          ],
+          "accent": "#ff3b2f"
         }
       ]
     },
@@ -157,18 +162,41 @@
           "at": 0
         },
         {
+          "type": "text",
+          "y": 1000,
+          "lines": [
+            {
+              "text": "INSIDE THE ENGINE",
+              "size": 64,
+              "weight": 900,
+              "at": {
+                "word": "engine",
+                "line": "chaleur",
+                "offset": -0.2
+              },
+              "color": "text2"
+            }
+          ]
+        },
+        {
           "type": "holo",
           "y": 760,
-          "scale": 0.84,
+          "scale": 0.8,
           "cam": {
-            "yaw": 35,
+            "yaw": 20,
             "pitch": 18,
-            "dist": 6.4
+            "dist": 7.0
           },
           "spin": 0,
           "wheels": 0,
           "fade": 0,
-          "changes": [],
+          "changes": [
+            {
+              "at": 0.1,
+              "dist": 6.3,
+              "duration": 2.4
+            }
+          ],
           "highlight": [
             {
               "part": "engine",
@@ -299,6 +327,66 @@
       ]
     },
     {
+      "id": "bouchon",
+      "from": {
+        "line": "bouchon"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "STUCK IN TRAFFIC?",
+              "size": 84,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            }
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "STILL BURNING",
+          "color": "red",
+          "y": 400,
+          "size": 110,
+          "at": {
+            "word": "burning",
+            "line": "bouchon",
+            "offset": -0.15
+          }
+        },
+        {
+          "type": "holo",
+          "y": 800,
+          "scale": 0.8,
+          "cam": {
+            "yaw": -35,
+            "pitch": 12,
+            "dist": 7.2
+          },
+          "spin": 0,
+          "wheels": 0,
+          "fade": 0,
+          "changes": [
+            {
+              "at": 0.2,
+              "dist": 6.2,
+              "duration": 2.6
+            }
+          ],
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0
+            }
+          ],
+          "accent": "#ff3b2f"
+        }
+      ]
+    },
+    {
       "id": "restes",
       "from": {
         "line": "restes"
@@ -389,63 +477,6 @@
       ]
     },
     {
-      "id": "electrique",
-      "from": {
-        "line": "electrique"
-      },
-      "elements": [
-        {
-          "type": "text",
-          "y": 250,
-          "lines": [
-            {
-              "text": "ELECTRIC CAR",
-              "size": 90,
-              "weight": 900,
-              "at": 0
-            },
-            {
-              "text": "**ABOUT $9 OF $10**",
-              "size": 92,
-              "weight": 900,
-              "at": {
-                "word": "nine",
-                "line": "electrique",
-                "offset": -0.15
-              }
-            }
-          ]
-        },
-        {
-          "type": "bars",
-          "y": 560,
-          "at": 0,
-          "vmax": 10,
-          "labelw": 300,
-          "rows": [
-            {
-              "label": "GAS CAR",
-              "value": 3,
-              "text": "$2-3",
-              "color": "text2",
-              "at": 0
-            },
-            {
-              "label": "ELECTRIC",
-              "value": 9,
-              "text": "~$9",
-              "color": "yellow",
-              "at": {
-                "word": "nine",
-                "line": "electrique",
-                "offset": -0.15
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "question",
       "from": {
         "line": "question"
@@ -456,24 +487,18 @@
           "y": 260,
           "lines": [
             {
-              "text": "DID YOU THINK",
-              "size": 84,
+              "text": "WOULD YOU HAVE GUESSED",
+              "size": 72,
               "weight": 900,
               "at": 0,
               "color": "text2"
             },
             {
-              "text": "**MORE OF YOUR $10**",
-              "size": 92,
-              "weight": 900,
-              "at": 0
-            },
-            {
-              "text": "MOVED YOU?",
-              "size": 84,
+              "text": "**$7 OUT OF $10?**",
+              "size": 100,
               "weight": 900,
               "at": {
-                "word": "moved",
+                "word": "seven",
                 "line": "question",
                 "offset": -0.15
               }
@@ -482,7 +507,7 @@
         },
         {
           "type": "bars",
-          "y": 700,
+          "y": 620,
           "at": 0,
           "vmax": 10,
           "labelw": 300,
@@ -495,10 +520,10 @@
               "at": 0
             },
             {
-              "label": "MOVES YOU",
-              "value": 3,
-              "text": "$2-3",
-              "color": "yellow",
+              "label": "LOST",
+              "value": 7,
+              "text": "$7",
+              "color": "red",
               "at": 0.2
             }
           ]

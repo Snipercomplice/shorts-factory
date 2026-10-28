@@ -1,6 +1,6 @@
-# Publication : épisode 9 EN (l'airbag plus rapide qu'un clignement), texte à valider
+# Publication : épisode 10 EN (l'airbag plus rapide qu'un clignement), texte à valider
 
-Durée estimée : ~33 s (à remplir après la voix). Chiffres utilisés, tous dans `facts` de script.json : gonflage en moins de 1/20 s (NHTSA) ; clignement 100-150 ms (BioNumbers, Volkmann 1986) ; 25 cm / 10 in entre la poitrine et le volant (NHTSA).
+Durée estimée : ~30 s (à remplir après la voix). Chiffres utilisés, tous dans `facts` de script.json : gonflage en moins de 1/20 s (NHTSA) ; clignement 100-150 ms (BioNumbers, Volkmann 1986) ; 25 cm / 10 in entre la poitrine et le volant (NHTSA).
 
 ## YouTube Shorts
 **Titre** : How does an airbag beat a blink?

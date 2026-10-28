@@ -1,5 +1,5 @@
 {
-  "id": "en_ep09_airbag",
+  "id": "en_ep10_airbag",
   "title": "How does an airbag beat a blink?",
   "fps": 60,
   "theme": {
@@ -147,7 +147,7 @@
           "changes": [
             {
               "at": 0.1,
-              "dist": 7.2,
+              "dist": 6.6,
               "duration": 1.8
             }
           ],
@@ -155,6 +155,103 @@
             {
               "part": "body",
               "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chiffre",
+      "from": {
+        "line": "chiffre"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "LESS THAN",
+              "size": 84,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**1/20 SEC**",
+              "size": 110,
+              "weight": 900,
+              "at": {
+                "word": "twentieth",
+                "line": "chiffre",
+                "offset": -0.15
+              }
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 560,
+          "from": 0,
+          "to": 50,
+          "unit": "ms",
+          "size": 260,
+          "color": "yellow",
+          "at": 0.1,
+          "duration": 2.2,
+          "label": "BAG FULL"
+        }
+      ]
+    },
+    {
+      "id": "clignement",
+      "from": {
+        "line": "clignement"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "A BLINK TAKES",
+              "size": 84,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**100+ ms**",
+              "size": 110,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 560,
+          "at": 0,
+          "vmax": 150,
+          "labelw": 300,
+          "rows": [
+            {
+              "label": "BLINK",
+              "value": 150,
+              "text": "100-150 ms",
+              "color": "text2",
+              "at": 0
+            },
+            {
+              "label": "AIRBAG",
+              "value": 50,
+              "text": "< 50 ms",
+              "color": "yellow",
+              "at": {
+                "word": "tenth",
+                "line": "clignement",
+                "offset": -0.1
+              }
             }
           ]
         }
@@ -289,134 +386,6 @@
       ]
     },
     {
-      "id": "chiffre",
-      "from": {
-        "line": "chiffre"
-      },
-      "elements": [
-        {
-          "type": "text",
-          "y": 250,
-          "lines": [
-            {
-              "text": "LESS THAN",
-              "size": 84,
-              "weight": 900,
-              "at": 0,
-              "color": "text2"
-            },
-            {
-              "text": "**1/20 SEC**",
-              "size": 110,
-              "weight": 900,
-              "at": 0
-            }
-          ]
-        },
-        {
-          "type": "counter",
-          "y": 560,
-          "from": 0,
-          "to": 50,
-          "unit": "ms",
-          "size": 260,
-          "color": "yellow",
-          "at": 0.1,
-          "duration": 2.2,
-          "label": "BAG FULL"
-        }
-      ]
-    },
-    {
-      "id": "clignement",
-      "from": {
-        "line": "clignement"
-      },
-      "elements": [
-        {
-          "type": "text",
-          "y": 250,
-          "lines": [
-            {
-              "text": "A BLINK TAKES",
-              "size": 84,
-              "weight": 900,
-              "at": 0,
-              "color": "text2"
-            },
-            {
-              "text": "**100+ ms**",
-              "size": 110,
-              "weight": 900,
-              "at": 0
-            }
-          ]
-        },
-        {
-          "type": "bars",
-          "y": 560,
-          "at": 0,
-          "vmax": 150,
-          "labelw": 300,
-          "rows": [
-            {
-              "label": "BLINK",
-              "value": 150,
-              "text": "100-150 ms",
-              "color": "text2",
-              "at": 0
-            },
-            {
-              "label": "AIRBAG",
-              "value": 50,
-              "text": "< 50 ms",
-              "color": "yellow",
-              "at": 0.3
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "gagne",
-      "from": {
-        "line": "gagne"
-      },
-      "elements": [
-        {
-          "type": "pop",
-          "text": "AIRBAG WINS",
-          "color": "yellow",
-          "y": 270,
-          "size": 130,
-          "at": 0
-        },
-        {
-          "type": "bars",
-          "y": 560,
-          "at": 0,
-          "vmax": 150,
-          "labelw": 300,
-          "rows": [
-            {
-              "label": "BLINK",
-              "value": 150,
-              "text": "100-150 ms",
-              "color": "text2",
-              "at": 0
-            },
-            {
-              "label": "AIRBAG",
-              "value": 50,
-              "text": "< 50 ms",
-              "color": "yellow",
-              "at": 0
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "danger",
       "from": {
         "line": "danger"
@@ -459,7 +428,13 @@
           "spin": 0,
           "wheels": 0,
           "fade": 0,
-          "changes": [],
+          "changes": [
+            {
+              "at": 0.2,
+              "dist": 5.6,
+              "duration": 2.6
+            }
+          ],
           "highlight": [
             {
               "part": "body",
@@ -490,7 +465,11 @@
               "text": "**AT LEAST**",
               "size": 100,
               "weight": 900,
-              "at": 0
+              "at": {
+                "word": "least",
+                "line": "retenir",
+                "offset": -0.15
+              }
             }
           ]
         },
@@ -529,7 +508,11 @@
               "text": "**CLOSER THAN 25 CM?**",
               "size": 70,
               "weight": 900,
-              "at": 0
+              "at": {
+                "word": "closer",
+                "line": "question",
+                "offset": -0.15
+              }
             }
           ]
         },
