@@ -67,6 +67,22 @@ Préférer des phrases assez courtes pour tenir en un souffle, à la deuxième p
 
 Voix Chatterbox Turbo : au plus une balise d'émotion par vidéo, parmi celles confirmées sur la fiche du modèle (`[chuckle]`, `[laugh]`, `[cough]`), et seulement sur une phrase légère.
 
+## 4 bis. Écrire pour l'oreille (28/10, après « les textes sont catastrophiques », h)
+
+L'oreille ne relit pas : ce qui compte, c'est l'ordre des mots dans la phrase et le fil entre les phrases. Sources et fiabilité : `/mnt/project-files/recherche/ecriture_orale_2026-10-28.md`. Les règles marquées (auto) sont contrôlées par `check_script.py` (section « oral »).
+
+1. **Le neuf à la fin** (auto) : le chiffre ou le mot clé est dans les 3 derniers mots de la phrase. En anglais, l'accent tombe par défaut sur le dernier mot plein, et la voix de synthèse suit cette règle. Jamais de fin sur it, them, there, you, more, much, around…
+2. **Une chose neuve par phrase** : au plus un nom nouveau ; la phrase commence par ce qu'on connaît déjà (« That air… », « So your engine… »). Débit vif = moins d'idées par phrase, pas plus.
+3. **Pas de réponse avant la question, pas de répétition** (auto pour la répétition) : aucune suite de 3 mots reprise de la phrase d'avant ; si l'accroche ouvre une question, la réponse arrive après 60 % de la durée.
+4. **Un fil And-But-Therefore** (auto pour le « but ») : une situation, une seule bascule « but », une conséquence « so » qui découle vraiment de la phrase d'avant. Un « So » de remplissage est retiré.
+5. **Aucune inversion mentale** (auto, ALERTE) : pas de « the other way around », « the opposite », « vice versa », « the former/latter », ni de phrase clivée (« X is what costs you », « it's the A/C that… »). On nomme la chose.
+6. **Chaque grandeur traduite pour « you »** : un pourcentage de traînée, de couple ou de pression est suivi, dans la même phrase ou la suivante, de ce qu'il change pour le spectateur (essence, argent, mètres, secondes).
+7. **Une image par mécanisme** : « like a parachute », « like your hand out the window » ; jamais un verbe qu'on ne voit pas (« pulls back on the car »).
+8. **Longueur au souffle** (auto) : 6 à 16 mots par phrase, moyenne 10-13, varier.
+9. **L'accroche n'a pas à résumer** (h, 28/10) : anticipation visuelle (« Watch what happens when… »), situation vécue (« You're on the highway and… »), contre-pied, en plus des types du §2. Garde-fou : la promesse est tenue à l'image avant 8 s, et le titre écrit à l'écran porte la question.
+10. **Test de l'ami** : lire d'une traite au débit de la voix ; si on reprend son souffle au milieu, couper. Une écoute à froid doit suffire pour redire la conclusion en une phrase.
+11. **Voix de synthèse** : diriger l'intention dans les notes du profil (Gemini TTS : Style, Pacing) et laisser le texte porter l'accent (règle 1) ; au plus une balise en ligne, sur la bascule ; ni « : » ni « — », une virgule ou un point.
+
 ## 5. Contrôle automatique, avant de générer la voix
 
 ```

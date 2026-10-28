@@ -12,6 +12,8 @@ Ce qu'il vérifie :
   - phrases de plus de 4 s à l'oral (rythme) ;
   - image figée : plus de 3 s sans changement de plan ni nouvel élément, premier changement
     après 3 s, pas de relance (question, chiffre qui surgit) entre 40 et 60 % de la vidéo ;
+  - écriture pour l'oreille (anglais) : fin de phrase sur un mot vide, 3 mots répétés d'une phrase
+    à l'autre, inversion mentale ou phrase clivée (ALERTE), 6-16 mots, une bascule « but » ;
   - tics d'écriture IA sur le texte entier, via detect.py (anglais seulement).
 Code de sortie 1 s'il y a au moins une ALERTE. Les avertissements (ATTENTION) ne bloquent pas."""
 import json, os, re, subprocess, sys
@@ -181,6 +183,32 @@ if episode and timeline and words:
         say("" if kicks else "ATTENTION", f"relance entre {lo:.0f} et {hi:.0f} s : " + (", ".join(kicks[:4]) if kicks else "aucune (question, chiffre ou retournement)"))
     except (StopIteration, IndexError, KeyError) as e:
         say("ATTENTION", f"image : episode.json illisible pour ce contrôle ({e!r}) ; build.mjs dira lequel")
+
+# ---- écriture pour l'oreille (script-short §4 bis, recherche/ecriture_orale_2026-10-28.md)
+if lang == "en":
+    sents = [s.strip() for l in lines[:-1] for s in re.findall(r"[^.?!]+[.?!]?", l["text"]) if s.strip()]
+    toks = lambda s: re.findall(r"[a-z0-9/']+", s.lower())
+    WEAK_END = set("it them there you more much too around inside either thing things way one".split())
+    INVERT = re.compile(r"\b(the other way around|the opposite|vice versa|the former|the latter|respectively)\b"
+                        r"|\b(is|are|was) what\b|\bit'?s (the )?[a-z/]+ that\b", re.I)
+    issues = 0
+    for i, s in enumerate(sents):
+        t = toks(s)
+        if INVERT.search(s):
+            issues += 1; say("ALERTE", f"oral : inversion mentale ou phrase clivée, nommer la chose : « {s} »")
+        if t and t[-1] in WEAK_END:
+            issues += 1; say("ATTENTION", f"oral : finit sur « {t[-1]} », mettre le mot neuf à la fin : « {s} »")
+        if len(t) > 16 or (len(t) < 6 and not s.endswith("?")):
+            issues += 1; say("ATTENTION", f"oral : {len(t)} mots (6-16 visés) : « {s} »")
+        if i:
+            prev = toks(sents[i - 1])
+            tri = {tuple(prev[k:k + 3]) for k in range(len(prev) - 2)} & {tuple(t[k:k + 3]) for k in range(len(t) - 2)}
+            if tri:
+                issues += 1; say("ATTENTION", f"oral : répète « {' '.join(next(iter(tri)))} » de la phrase d'avant : « {s} »")
+    if not any(re.search(r"\bbut\b", s, re.I) for s in sents):
+        issues += 1; say("ATTENTION", "oral : aucune bascule « but » (fil And-But-Therefore)")
+    if not issues:
+        say("", f"oral : {len(sents)} phrases, aucun défaut détecté (relire quand même : neuf à la fin, une image par mécanisme)")
 
 # ---- tics d'écriture IA
 if lang == "en":
