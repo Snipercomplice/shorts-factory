@@ -13,7 +13,8 @@ Garde-fous :
   - n'envoie que si statut.json a dépassé "video_validee" (validation écrite de l'utilisateur) et a un publish_at ;
   - jamais deux fois le même épisode (youtube_url ou youtube_request dans statut.json) ;
   - contenu synthétique déclaré, « conçu pour les enfants » = non, catégorie Autos & Vehicles ;
-  - le commentaire à épingler reste à la main dans Studio.
+  - la question du public part en premier commentaire (first_comment) ; l'épingler reste à la main dans Studio,
+    aucune API YouTube ne sait épingler.
 
 Clé : Upload-Post > API Keys, à mettre dans ~/.config/shorts-factory/uploadpost_key.txt (ou UPLOADPOST_API_KEY),
 jamais dans git ni dans le chat. Le profil Upload-Post utilisé est celui où la chaîne YouTube est connectée."""
@@ -91,6 +92,8 @@ def publier(ep, rattrapage, video=None):
               ("privacyStatus", "public"), ("categoryId", "2"), ("containsSyntheticMedia", "true"),
               ("selfDeclaredMadeForKids", "false"), ("async_upload", "true"), ("request_id", rid)]
     champs += [("tags[]", t) for t in yt.get("tags", [])]
+    if pub.get("commentaire"):  # question du public postée en 1er commentaire ; l'épinglage reste à la main (pas d'API)
+        champs.append(("first_comment", pub["commentaire"]))
     programme = not rattrapage and quand - maintenant > timedelta(minutes=10)
     if programme:
         champs.append(("scheduled_date", quand.isoformat()))
