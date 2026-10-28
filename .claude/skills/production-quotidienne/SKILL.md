@@ -9,6 +9,8 @@ Une exécution produit **2 épisodes prêts pour la voix**, jamais plus. Ce skil
 
 Ce qui reste hors de ce skill, parce que le cloud ne peut pas le faire : la voix Chatterbox et l'alignement Whisper (Hugging Face injoignable depuis le cloud), puis l'envoi YouTube. Ces étapes tournent sur le Mac (`tools/mac_quotidien.sh`).
 
+Lire d'abord `production/chaine.md` (profil de la chaîne, règles, interdits) : c'est la référence commune à tous les skills.
+
 ## Deux validations humaines, toujours
 
 1. **Le texte**, avant la voix : l'utilisateur écrit « ok ép. N » (ou corrige). Alors seulement `statut.json` passe à `texte_valide`.
@@ -91,3 +93,13 @@ Terminer par un résumé de 5 lignes au plus : ce qui est prêt, ce qui attend l
 - Écrire `texte_valide` ou `video_validee` sans message de l'utilisateur.
 - Publier, ou passer une vidéo en public.
 - Monter au-delà de `shorts_par_jour` (`config/publication.json`) : le palier suivant se décide au bilan à 2 semaines.
+
+## 7. Après publication (à chaque passage, avant de produire)
+
+Pour chaque épisode `publie` (`statut.json`), selon le temps écoulé depuis `publish_at` :
+- **J+1 et J+3** : si un fichier `production/commentaires/<id>_<date>.json` récent existe, suivre `.claude/skills/commentaires-short/SKILL.md`. Sinon, le signaler dans le rapport (le relevé se fait sur le Mac).
+- **J+2 et J+7** : rappeler à l'utilisateur, dans le rapport, les chiffres de YouTube Studio à envoyer pour `production/suivi_shorts.csv` (liste des shorts concernés).
+- **J+7** pour un short en retrait (≤ 0,5 × la médiane d'après `tools/analyse_suivi.py`) : diagnostic, partie B de `.claude/skills/analyse-shorts/SKILL.md`.
+- **J+14 et au moins 10 shorts publiés** : bilan, partie A de `analyse-shorts`, puis chaque semaine.
+
+Ces étapes ne bloquent jamais la production du jour ; elles ajoutent une section « Après publication » au rapport et à la PR.

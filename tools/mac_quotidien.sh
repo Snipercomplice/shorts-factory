@@ -43,6 +43,7 @@ done
 # (docs/programmation_chrome.md) : on n'appelle l'API que si son identifiant existe.
 if [ -f "${YT_CLIENT_SECRET:-$HOME/.config/shorts-factory/client_secret.json}" ]; then
   python3 tools/youtube_upload.py --tout
+  python3 tools/youtube_upload.py --lire-commentaires   # lecture seule, pour le skill commentaires-short
 fi
 # Instagram : publication par l'API à l'heure du créneau (docs/instagram_api.md). launchd le relance toutes les 15 min ;
 # l'appel ici rattrape un créneau passé pendant que le Mac dormait (moins de 6 h).
@@ -53,6 +54,6 @@ fi
 if [ -f "$HOME/.config/shorts-factory/facebook_token.json" ]; then
   python3 tools/facebook_publish.py || echo "ALERTE : programmation Facebook en échec, voir le message ci-dessus"
 fi
-git add episodes && git commit -m "Publication : statuts mis à jour" || true
+git add episodes production/commentaires && git commit -m "Publication : statuts et commentaires mis à jour" || true
 git push
 python3 tools/planning.py

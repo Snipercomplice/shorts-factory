@@ -12,6 +12,10 @@ Plan du 22/10/2026, mis à jour le même jour au soir (demande : « un skill qui
 | Quand l'utilisateur écrit « ok vidéo ép. N » | — | `statut.json` → `video_validee` | — |
 | Après « ok vidéo ép. N » | Mac, Chrome piloté par Claude | programmation YouTube Studio, TikTok (planificateur web), Instagram (Meta Business Suite) | `docs/programmation_chrome.md` ; plus tard `tools/youtube_upload.py` |
 | À la main | Utilisateur | épingler le commentaire ; Snapchat | — |
+| Chaque jour sur le Mac | Mac | copie des commentaires des shorts publiés (lecture seule) | `tools/youtube_upload.py --lire-commentaires` |
+| J+1 et J+3 | Cloud, même tâche | tri des commentaires, réponses à relire, sujets proposés | skill `commentaires-short` |
+| J+2 et J+7 | Utilisateur puis cloud | chiffres Studio envoyés, recopiés dans `production/suivi_shorts.csv` | skill `analyse-shorts`, `tools/analyse_suivi.py` |
+| J+14 (≥ 10 shorts), puis chaque semaine | Cloud | bilan ; diagnostic de chaque short en retrait | skill `analyse-shorts` |
 
 Le cloud ne peut ni télécharger depuis Hugging Face ni joindre YouTube : la voix et l'envoi restent sur le Mac. Toute génération se lance sous `caffeinate -i` (déjà dans `mac_quotidien.sh`), sans jeu ouvert à côté.
 

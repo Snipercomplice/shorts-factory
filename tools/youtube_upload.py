@@ -3,6 +3,8 @@
   python3 tools/youtube_upload.py episodes/en_ep04_braking             # envoie en privé, publication à publish_at
   python3 tools/youtube_upload.py --commenter                           # poste la question sous les shorts déjà en ligne
   python3 tools/youtube_upload.py --tout                                # les deux, pour tous les épisodes prêts
+  python3 tools/youtube_upload.py --lire-commentaires                   # copie les commentaires des shorts publiés
+                                                                        # dans production/commentaires/ (lecture seule)
 
 Garde-fous :
   - n'envoie que si statut.json est à "video_validee" (validation écrite de l'utilisateur) et a un publish_at ;
@@ -98,16 +100,43 @@ def commenter(yt, ep):
     save_statut(ep, s)
     print(f"{os.path.basename(ep)} : question postée, à épingler dans Studio : « {q} »")
 
+def lire_commentaires(yt, ep):
+    """Lecture seule : aucune réponse n'est postée. Le skill commentaires-short prépare les réponses à relire."""
+    s = load(ep, "statut.json")
+    if s["etape"] != "publie" or not s.get("youtube_id"):
+        return
+    out, page = [], None
+    while True:
+        r = yt.commentThreads().list(part="snippet", videoId=s["youtube_id"], maxResults=100, textFormat="plainText",
+                                     order="time", pageToken=page).execute()
+        for it in r.get("items", []):
+            c = it["snippet"]["topLevelComment"]["snippet"]
+            out.append({"id": it["id"], "auteur": c.get("authorDisplayName"), "texte": c.get("textDisplay"),
+                        "likes": c.get("likeCount", 0), "date": c.get("publishedAt"),
+                        "reponses": it["snippet"].get("totalReplyCount", 0)})
+        page = r.get("nextPageToken")
+        if not page:
+            break
+    dossier = os.path.join(ROOT, "production", "commentaires")
+    os.makedirs(dossier, exist_ok=True)
+    f = os.path.join(dossier, f"{os.path.basename(ep)}_{datetime.now(timezone.utc):%Y-%m-%d}.json")
+    json.dump({"episode": os.path.basename(ep), "youtube_id": s["youtube_id"], "publish_at": s.get("publish_at"),
+               "commentaires": out}, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{os.path.basename(ep)} : {len(out)} commentaires -> {os.path.relpath(f, ROOT)}")
+
 ap = argparse.ArgumentParser()
 ap.add_argument("episodes", nargs="*")
 ap.add_argument("--commenter", action="store_true")
 ap.add_argument("--tout", action="store_true")
+ap.add_argument("--lire-commentaires", action="store_true")
 a = ap.parse_args()
 eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
 yt = service()
 for ep in eps:
     s = load(ep, "statut.json")
-    if (a.tout or a.episodes) and not a.commenter and s["etape"] == "video_validee":
+    if (a.tout or a.episodes) and not (a.commenter or a.lire_commentaires) and s["etape"] == "video_validee":
         envoyer(yt, ep)
     if a.commenter or a.tout:
         commenter(yt, ep)
+    if a.lire_commentaires:
+        lire_commentaires(yt, ep)
