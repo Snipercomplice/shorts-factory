@@ -1,0 +1,62 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Chatterbox Turbo, voix féminine par défaut, variante B",
+    "model": "chatterbox-turbo (Resemble AI, MIT)",
+    "note": "variante B (pauses selon le sens, sans ralentissement), à générer sur le Mac après « ok ép. 9 »"
+  },
+  "style": "hologramme (moteur allumé) + barres : dix dollars d'essence, sept perdus",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Your engine wastes seven of every ten gas dollars."
+    },
+    {
+      "key": "titre",
+      "text": "So where do seven of your ten gas dollars actually go?"
+    },
+    {
+      "key": "chaleur",
+      "text": "Your engine burns the gas to push the pistons down."
+    },
+    {
+      "key": "chaleur2",
+      "text": "But most of that energy just turns into heat."
+    },
+    {
+      "key": "sortie",
+      "text": "It goes out the tailpipe and the radiator, and then it's gone."
+    },
+    {
+      "key": "plein",
+      "text": "Think about that, it's most of every tank you buy."
+    },
+    {
+      "key": "bouchon",
+      "text": "And in traffic, it keeps on burning while you sit still."
+    },
+    {
+      "key": "retenir",
+      "text": "In the end, only about two of your ten dollars actually move the car."
+    },
+    {
+      "key": "question",
+      "text": "So would you have guessed seven out of ten, yes or no?"
+    }
+  ],
+  "facts": [
+    "« seven of every ten » = pertes du moteur, cycle combiné EPA (55 % ville, 45 % autoroute) : « Engine Losses (68% to 72%) », essentiellement de la chaleur, plus frottements, pompage et combustion incomplète. Source : US DOE / EPA, fueleconomy.gov, « Where the Energy Goes: Gasoline Vehicles », https://fueleconomy.gov/Feg/atv.shtml . Proportion d'énergie = proportion d'argent payé à la pompe (le prix est au litre/gallon, donc à l'énergie).",
+    "« most of it just turns into heat » : DOE Fact #709 (09/01/2012), ligne « Thermal - radiator, exhaust heat, etc. » = 60-62 % en combiné, https://www.energy.gov/eere/vehicles/fact-709-january-9-2012-engine-energy-use-where-does-energy-go . 60 % > la moitié : « most » exact. Les 8-10 % restants des pertes moteur (frottements, pompage) finissent aussi en chaleur, mais on ne le dit pas.",
+    "« tailpipe and the radiator » : même ligne DOE Fact #709 (radiator, exhaust heat). Aucun chiffre dit.",
+    "« traffic makes it worse » : fueleconomy.gov, cycle ville : pertes moteur 71-75 % + ralenti 6 % ; énergie aux roues 14-20 % en ville contre 22-30 % sur autoroute. Aucun chiffre dit à l'oral (une idée, un chiffre).",
+    "« only about two of those ten dollars actually move your car » : fueleconomy.gov, combiné « Energy to Wheels (18% to 25%) » → « about two » sur dix. Le titre de la page dit « Only about 12%–30% of the energy from the fuel you put in a conventional vehicle is used to move it down the road ». Les ~1 $ restants : accessoires (4-6 %), transmission (3-5 %), ralenti (3 %) : non dits.",
+    "Pas d'unité de volume à l'oral : le ratio vaut en litres comme en gallons ; le dollar rend le chiffre concret pour une chaîne EN. Voitures essence classiques seulement (le sujet ne dit rien des hybrides/électriques).",
+    "Question de fin (avis/vécu du spectateur, pas un fait donné) : « would you have guessed », réponse oui/non. Boucle : « seven out of ten » reprend l'accroche."
+  ],
+  "title": "Where do 7 of your 10 gas dollars go?",
+  "hooks": [
+    "Your engine wastes seven of every ten gas dollars.",
+    "Only two of your ten gas dollars move your car.",
+    "Where do seven of your ten gas dollars go?"
+  ]
+}

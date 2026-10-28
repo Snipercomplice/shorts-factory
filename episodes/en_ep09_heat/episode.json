@@ -1,0 +1,506 @@
+{
+  "id": "en_ep09_heat",
+  "title": "Where do 7 of your 10 gas dollars go?",
+  "fps": 60,
+  "theme": {
+    "bg": "#130c0a",
+    "bg2": "#3a1a10",
+    "yellow": "#FF6B1A"
+  },
+  "overlays": [
+    "dust",
+    "captions",
+    "vignette",
+    "grain"
+  ],
+  "sound": {
+    "auto": "sobre",
+    "music": {
+      "progression": 0,
+      "transpose": -3,
+      "seed": 51
+    },
+    "cues": [
+      {
+        "sfx": "hiss",
+        "at": {
+          "word": "heat",
+          "line": "chaleur2",
+          "offset": -0.1
+        },
+        "dur": 2.0,
+        "gain": 0.4
+      }
+    ]
+  },
+  "captions": {
+    "max_width": 560,
+    "max_chars": 14
+  },
+  "shots": [
+    {
+      "id": "choc",
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "**$7 OF EVERY $10**",
+              "size": 92,
+              "weight": 900,
+              "at": 0,
+              "instant": true
+            }
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "WASTED",
+          "color": "red",
+          "y": 380,
+          "size": 130,
+          "at": {
+            "word": "wastes",
+            "line": "hook",
+            "offset": -0.05
+          }
+        },
+        {
+          "type": "holo",
+          "y": 760,
+          "scale": 0.85,
+          "cam": {
+            "yaw": -20,
+            "pitch": 12,
+            "dist": 8.6
+          },
+          "spin": 4,
+          "wheels": 8,
+          "fade": 0,
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0
+            }
+          ],
+          "changes": [
+            {
+              "at": 0.1,
+              "dist": 7.2,
+              "duration": 2.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "titre",
+      "from": {
+        "line": "titre"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 270,
+          "lines": [
+            {
+              "text": "WHERE DO",
+              "size": 90,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**7 OF YOUR $10** GO?",
+              "size": 90,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 600,
+          "at": 0,
+          "vmax": 10,
+          "labelw": 400,
+          "rows": [
+            {
+              "label": "ENGINE HEAT",
+              "value": 7,
+              "text": "?",
+              "color": "red",
+              "at": 0.3
+            },
+            {
+              "label": "MOVES THE CAR",
+              "value": 2,
+              "text": "?",
+              "color": "yellow",
+              "at": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chaleur",
+      "from": {
+        "line": "chaleur"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 260,
+          "lines": [
+            {
+              "text": "IT BURNS GAS",
+              "size": 84,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**TO PUSH THE PISTONS**",
+              "size": 80,
+              "weight": 900,
+              "at": 0.3
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 760,
+          "scale": 0.85,
+          "cam": {
+            "yaw": 35,
+            "pitch": 18,
+            "dist": 6.8
+          },
+          "spin": -3,
+          "wheels": 8,
+          "fade": 0,
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0,
+              "label": "ENGINE",
+              "ly": 560
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chaleur_pop",
+      "from": {
+        "line": "chaleur2"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "MOST OF THE ENERGY",
+              "size": 76,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            }
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "→ HEAT",
+          "color": "red",
+          "y": 380,
+          "size": 140,
+          "at": {
+            "word": "heat",
+            "line": "chaleur2",
+            "offset": -0.15
+          }
+        },
+        {
+          "type": "holo",
+          "y": 760,
+          "scale": 0.85,
+          "cam": {
+            "yaw": 50,
+            "pitch": 18,
+            "dist": 6.4
+          },
+          "spin": -3,
+          "wheels": 8,
+          "fade": 0,
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sortie",
+      "from": {
+        "line": "sortie"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "OUT THE TAILPIPE",
+              "size": 80,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**+ THE RADIATOR**",
+              "size": 88,
+              "weight": 900,
+              "at": {
+                "word": "radiator",
+                "line": "sortie",
+                "offset": -0.2
+              }
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 600,
+          "at": 0,
+          "vmax": 10,
+          "labelw": 400,
+          "rows": [
+            {
+              "label": "ENGINE HEAT",
+              "value": 7,
+              "text": "$7 GONE",
+              "color": "red",
+              "at": 0.2
+            },
+            {
+              "label": "MOVES THE CAR",
+              "value": 2,
+              "text": "",
+              "color": "yellow",
+              "at": 99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plein",
+      "from": {
+        "line": "plein"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 260,
+          "lines": [
+            {
+              "text": "THAT'S MOST OF",
+              "size": 80,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**EVERY TANK**",
+              "size": 110,
+              "weight": 900,
+              "at": {
+                "word": "tank",
+                "line": "plein",
+                "offset": -0.2
+              }
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 560,
+          "from": 0,
+          "to": 7,
+          "unit": "OUT OF 10",
+          "size": 150,
+          "color": "red",
+          "label": "LOST IN THE ENGINE",
+          "at": 0.1,
+          "duration": 1.8
+        }
+      ]
+    },
+    {
+      "id": "bouchon",
+      "from": {
+        "line": "bouchon"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "IN TRAFFIC",
+              "size": 88,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**STILL BURNING**",
+              "size": 92,
+              "weight": 900,
+              "at": {
+                "word": "burning",
+                "line": "bouchon",
+                "offset": -0.2
+              },
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 480,
+          "from": 0,
+          "to": 0,
+          "unit": "mph",
+          "size": 110,
+          "color": "text2",
+          "label": "0 KM/H",
+          "at": 0,
+          "duration": 0.1,
+          "instant": true,
+          "gauge": {
+            "max": 80,
+            "ticks": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "retenir",
+      "from": {
+        "line": "retenir"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 240,
+          "lines": [
+            {
+              "text": "ONLY ABOUT",
+              "size": 80,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**$2 OF $10**",
+              "size": 120,
+              "weight": 900,
+              "at": {
+                "word": "two",
+                "line": "retenir",
+                "offset": -0.1
+              }
+            },
+            {
+              "text": "MOVES YOUR CAR",
+              "size": 64,
+              "weight": 900,
+              "at": {
+                "word": "move",
+                "line": "retenir",
+                "offset": -0.2
+              },
+              "color": "text2"
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 640,
+          "at": 0,
+          "vmax": 10,
+          "labelw": 400,
+          "rows": [
+            {
+              "label": "ENGINE HEAT",
+              "value": 7,
+              "text": "$7",
+              "color": "red",
+              "at": 0
+            },
+            {
+              "label": "MOVES THE CAR",
+              "value": 2,
+              "text": "$2",
+              "color": "yellow",
+              "at": {
+                "word": "two",
+                "line": "retenir",
+                "offset": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "from": {
+        "line": "question"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 280,
+          "lines": [
+            {
+              "text": "WOULD YOU HAVE GUESSED",
+              "size": 72,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**7 OUT OF 10?**",
+              "size": 110,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 760,
+          "scale": 0.8,
+          "cam": {
+            "yaw": 160,
+            "pitch": 16,
+            "dist": 8.6
+          },
+          "spin": 5,
+          "wheels": 8,
+          "fade": 0,
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
