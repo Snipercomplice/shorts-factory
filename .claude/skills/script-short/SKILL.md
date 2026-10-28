@@ -44,7 +44,7 @@ Interdits en ouverture : présentation de la chaîne, « today we're going to ta
 2. **Rétention** : une idée par phrase, chaque phrase associée à un plan qui montre quelque chose (`episode.json`). Une relance toutes les 8 à 10 s (un chiffre, une question, un changement de plan).
 3. **Récompense** : la réponse promise par l'accroche, dite clairement.
    Une relance obligatoire entre 40 et 60 % de la vidéo (nouvelle question, chiffre ou retournement).
-4. **Une seule demande à la fin** : une question d'avis à laquelle on répond en un mot (« 110 or 130? Tell me in the comments. »), puis l'annonce de l'épisode suivant. Jamais d'appel à s'abonner avant la récompense.
+4. **Fin = question-titre exacte de l'épisode suivant** (décidé par h le 28/10, carte « Comment finir chaque short ? ») : la dernière phrase dite pose, mot pour mot, la question-titre du prochain épisode (« And next time, why does… »). La question d'avis oui/non sort de la vidéo : elle va dans le commentaire épinglé et la description (`publication.md/json`). Jamais d'appel à s'abonner avant la récompense.
 
 Durée visée : 30 à 45 s (révisé le 23/10 d'après la rétention Instagram de l'ép. 3, voir section 7). Avec la voix posée actuelle, compter environ 2,2 mots par seconde en anglais, soit 65 à 100 mots. L'épisode 3 (58 s) reste l'exemple de ton, pas de longueur.
 
