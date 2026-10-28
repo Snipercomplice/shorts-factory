@@ -9,27 +9,19 @@
   "lines": [
     {
       "key": "hook",
-      "text": "Your airbag fills up faster than you can blink."
-    },
-    {
-      "key": "titre",
-      "text": "So how does an airbag beat a blink?"
+      "text": "Watch this airbag fill up faster than you can blink."
     },
     {
       "key": "chiffre",
-      "text": "It fills up in less than a twentieth of a second."
-    },
-    {
-      "key": "clignement",
-      "text": "A blink takes at least a tenth of a second."
+      "text": "It's full in under a twentieth of a second, twice as fast as a blink."
     },
     {
       "key": "capteur",
-      "text": "When you crash, a sensor feels the car stop way too fast."
+      "text": "First, a sensor feels the car stop too fast."
     },
     {
       "key": "charge",
-      "text": "It fires a tiny igniter, and a chemical reaction makes gas."
+      "text": "It fires a tiny igniter, and a chemical reaction fills the bag with gas."
     },
     {
       "key": "danger",
@@ -37,11 +29,11 @@
     },
     {
       "key": "retenir",
-      "text": "Keep your chest at least twenty-five centimeters from the wheel."
+      "text": "So keep your chest at least twenty-five centimeters from the wheel."
     },
     {
       "key": "question",
-      "text": "So be honest, is your airbag closer than that, yes or no?"
+      "text": "And next time, why is there an explosive in your seat belt?"
     }
   ],
   "facts": [
@@ -51,12 +43,26 @@
     "Distance : NHTSA conseille « a 10-inch minimum between the air bag cover » et le sternum du conducteur (même page). 10 in = 25,4 cm → dit « twenty-five centimeters » (règle de h : unités métriques à l'oral, pas de pieds) ; affiché « 25 CM · 10 IN ».",
     "Un seul chiffre-clé : moins de 1/20 s contre un clignement. Le 25 cm est le chiffre « à retenir » utile au volant (section 7 de script-short).",
     "Question de fin = vécu du spectateur (s'assoit-il plus près que 25 cm), réponse absente de la vidéo.",
-    "Ordre revu à la fusion (28/10) : le chiffre (< 1/20 s) est dit vers 5 s et le clignement vers 8 s, pour une révélation avant 6-7 s (règle du fil Astuces)."
+    "Ordre revu à la fusion (28/10) : le chiffre (< 1/20 s) est dit vers 5 s et le clignement vers 8 s, pour une révélation avant 6-7 s (règle du fil Astuces).",
+    "v3 (28/10) : accroche d'anticipation, tenue seulement si le plan 0-3 s montre le sac plié puis gonflé (2 images FLUX même graine) ; sinon la 2e accroche (mise en garde). « twice as fast » = < 50 ms contre ≥ 100 ms (borne basse). Fin = titre du prochain sujet « a_faire » : n° 3 « Ta ceinture contient une charge explosive » (prétensionneur pyrotechnique), à vérifier et sourcer à l'écriture de l'ép. 11."
   ],
   "title": "How does an airbag beat a blink?",
   "hooks": [
-    "Your airbag fills up faster than you can blink.",
-    "An airbag needs less than a twentieth of a second.",
-    "How does an airbag beat a blink?"
-  ]
+    "Watch this airbag fill up faster than you can blink.",
+    "If you sit close to the wheel, your airbag can hit you hard.",
+    "There's a small explosion in your steering wheel, waiting for a crash."
+  ],
+  "lines_tiktok": [
+    {
+      "after": "chiffre",
+      "key": "preuve_clignement",
+      "text": "Your eyes need at least a hundred milliseconds just to blink."
+    },
+    {
+      "after": "retenir",
+      "key": "preuve_nhtsa",
+      "text": "That's the minimum distance the US safety agency recommends."
+    }
+  ],
+  "notes_montage": "YouTube = lines (25-30 s). TikTok/Reels = lines + lines_tiktok insérées après la clé « after » (35-45 s). Titre-question géant à l'écran dès 0 s, sujet concret plein cadre (étude virales 28/10)."
 }

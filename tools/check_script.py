@@ -188,7 +188,7 @@ if episode and timeline and words:
 if lang == "en":
     sents = [s.strip() for l in lines[:-1] for s in re.findall(r"[^.?!]+[.?!]?", l["text"]) if s.strip()]
     toks = lambda s: re.findall(r"[a-z0-9/']+", s.lower())
-    WEAK_END = set("it them there you more much too around inside either thing things way one".split())
+    WEAK_END = set("it them there you more much too around inside either thing things way".split())
     INVERT = re.compile(r"\b(the other way around|the opposite|vice versa|the former|the latter|respectively)\b"
                         r"|\b(is|are|was) what\b|\bit'?s (the )?[a-z/]+ that\b", re.I)
     issues = 0
