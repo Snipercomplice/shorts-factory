@@ -85,13 +85,15 @@ caffeinate -i bash studio/render.sh episodes/<id>/tiktok build/<id>_tiktok/muet.
 Contrôle sur place : `ffprobe build/<id>/muet.mp4` (durée = `timeline.total`, 1080×1920), 3 images extraites
 (`ffmpeg -ss 1 -i muet.mp4 -frames:v 1 a.png`) identiques aux images clés. Rapatrier les deux `muet.mp4` dans le
 cloud (outils de dossier Cowork : `device_stage_files` ; sinon branche git temporaire `tmp/muet-<id>` supprimée
-après). Puis, dans le cloud, où est le pack son :
+après). Puis, dans le cloud, où est le pack son. Attention : `build.mjs` vide `build/<id>` → construire D'ABORD,
+copier le `muet.mp4` rapatrié ENSUITE (sinon le rendu du Mac est effacé).
 
 ```bash
 node studio/build.mjs episodes/<id> build/<id>
+cp <muet.mp4 rapatrié> build/<id>/muet.mp4        # ou : git show origin/tmp/muet-<id>:build/<id>/muet.mp4 > build/<id>/muet.mp4
 python3 studio/sound.py build/<id>/sound.json build/<id>/musique.wav build/<id>/sfx.wav   # écrit aussi credits.txt
 (cd build/<id> && python3 ../../tools/mix.py ../../episodes/<id>/voix.mp3 musique.wav sfx.wav mix.wav)
-bash tools/export.sh build/<id>/muet.mp4 build/<id>/mix.wav <id> exports/<id>
+bash tools/export.sh build/<id>/muet.mp4 build/<id>/mix.wav <id> exports/<id>   # YouTube 60 i/s, Instagram/Snapchat 30 i/s, TikTok ≤ 9,8 Mo (2 passes, ≈ 5 min)
 ```
 
 Même chose pour `_tiktok` (voix `episodes/<id>/tiktok/voix.mp3`).

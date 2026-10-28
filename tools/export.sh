@@ -1,5 +1,8 @@
 #!/bin/bash
 # usage : export.sh muet.mp4 mix.wav Nom_de_sortie dossier
+# Sorties : Nom_YouTube_60fps.mp4 (12 Mbit/s), Nom_Instagram.mp4 = Nom_Snapchat.mp4 (30 i/s, 8 Mbit/s),
+#           Nom_TikTok.mp4 (30 i/s, 2 passes, ≤ 9,8 Mo : l'import web TikTok depuis le Mac bloque au-delà de 10 Mo,
+#           leçon du 23/10 ; TikTok recompresse de toute façon vers ~2 Mbit/s).
 set -e
 V="$1"; A="$2"; N="$3"; OUT="$4"
 mkdir -p "$OUT"
@@ -13,8 +16,27 @@ enc() {  # $1 = fps, $2 = suffixe, $3 = débit vidéo
     -g $(( $1 * 2 )) -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT/${N}_$2.mp4"
 }
 enc 60 YouTube_60fps 12M
-enc 30 TikTok 8M
-cp "$OUT/${N}_TikTok.mp4" "$OUT/${N}_Instagram.mp4"
-cp "$OUT/${N}_TikTok.mp4" "$OUT/${N}_Snapchat.mp4"
-rm "$OUT/_a.wav"
+enc 30 Instagram 8M
+cp "$OUT/${N}_Instagram.mp4" "$OUT/${N}_Snapchat.mp4"
+
+# TikTok ≤ 9,8 Mo : débit vidéo calculé sur la durée (9,4 Mo moins l'audio à 128 kbit/s), 2 passes ;
+# si la taille dépasse quand même, on resserre le débit et on recommence (3 essais max)
+TK_MAX=9800000
+DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
+KB=$(python3 -c "print(max(600, int(9.4e6 * 8 / 1000 / $DUR) - 128))")
+tk_pass() {  # $1 = numéro de passe
+  ffmpeg -v error -y -i "$V" -i "$OUT/_a.wav" -map 0:v -map 1:a -vf "fps=30,hqdn3d=3:3:4:4" \
+    -c:v libx264 -profile:v high -pix_fmt yuv420p -preset slow \
+    -b:v "${KB}k" -maxrate "$(( KB * 13 / 10 ))k" -bufsize "$(( KB * 2 ))k" -g 60 \
+    -pass "$1" -passlogfile "$OUT/_tk" -shortest "${@:2}"
+}
+for essai in 1 2 3; do
+  tk_pass 1 -an -f null /dev/null
+  tk_pass 2 -c:a aac -b:a 128k -movflags +faststart "$OUT/${N}_TikTok.mp4"
+  SZ=$(( $(wc -c < "$OUT/${N}_TikTok.mp4") ))
+  echo "TikTok essai $essai : ${KB} kbit/s -> $SZ octets"
+  [ "$SZ" -le "$TK_MAX" ] && break
+  KB=$(( KB * TK_MAX / SZ * 95 / 100 ))
+done
+rm -f "$OUT/_a.wav" "$OUT"/_tk*
 ls -la "$OUT"
