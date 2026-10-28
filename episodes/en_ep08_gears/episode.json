@@ -1,0 +1,443 @@
+{
+  "id": "en_ep08_gears",
+  "title": "How can an electric car get by with one gear?",
+  "fps": 60,
+  "theme": {
+    "bg": "#0a1218",
+    "bg2": "#10293a",
+    "yellow": "#FF6B1A"
+  },
+  "overlays": [
+    "dust",
+    "captions",
+    "vignette",
+    "grain"
+  ],
+  "sound": {
+    "auto": "sobre",
+    "music": {
+      "progression": 1,
+      "transpose": 3,
+      "seed": 37
+    },
+    "cues": [
+      {
+        "sfx": "hum",
+        "at": {
+          "line": "moteur"
+        },
+        "dur": 3.5,
+        "gain": 0.35
+      }
+    ]
+  },
+  "captions": {
+    "max_width": 560,
+    "max_chars": 14
+  },
+  "shots": [
+    {
+      "id": "choc",
+      "elements": [
+        {
+          "type": "text",
+          "y": 260,
+          "lines": [
+            {
+              "text": "10 GEARS VS **1 GEAR**",
+              "size": 84,
+              "weight": 900,
+              "at": 0,
+              "instant": true
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 520,
+          "at": 0,
+          "vmax": 10,
+          "labelw": 300,
+          "rows": [
+            {
+              "label": "GAS TRUCK",
+              "value": 10,
+              "text": "10",
+              "color": "text2",
+              "at": 0
+            },
+            {
+              "label": "TESLA",
+              "value": 1,
+              "text": "1",
+              "color": "yellow",
+              "at": {
+                "word": "tesla",
+                "line": "hook",
+                "offset": -0.1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "titre",
+      "from": {
+        "line": "titre"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 280,
+          "lines": [
+            {
+              "text": "HOW DOES",
+              "size": 90,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**ONE GEAR** DO IT ALL?",
+              "size": 90,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 560,
+          "from": 1,
+          "to": 1,
+          "unit": "",
+          "label": "GEAR",
+          "size": 300,
+          "color": "yellow",
+          "at": 0,
+          "duration": 0.1,
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": "essence",
+      "from": {
+        "line": "essence"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 240,
+          "lines": [
+            {
+              "text": "GAS ENGINE",
+              "size": 84,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 360,
+          "from": 0,
+          "to": 6000,
+          "unit": "RPM",
+          "size": 110,
+          "color": "text2",
+          "at": 0.1,
+          "duration": 2.2,
+          "gauge": {
+            "max": 20000,
+            "ticks": 4
+          },
+          "label": "NARROW BAND"
+        }
+      ]
+    },
+    {
+      "id": "souffle",
+      "from": {
+        "line": "souffle"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 240,
+          "lines": [
+            {
+              "text": "PUSH IT **PAST 6,000**",
+              "size": 84,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 360,
+          "from": 6000,
+          "to": 6500,
+          "unit": "RPM",
+          "size": 110,
+          "color": "red",
+          "at": 0,
+          "duration": 1.5,
+          "instant": true,
+          "gauge": {
+            "max": 20000,
+            "ticks": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "souffle_fin",
+      "from": {
+        "word": "runs",
+        "line": "souffle",
+        "offset": -0.2
+      },
+      "elements": [
+        {
+          "type": "pop",
+          "text": "OUT OF BREATH",
+          "color": "red",
+          "y": 250,
+          "size": 100,
+          "at": 0
+        },
+        {
+          "type": "counter",
+          "y": 360,
+          "from": 6500,
+          "to": 5800,
+          "unit": "RPM",
+          "size": 110,
+          "color": "red",
+          "at": 0,
+          "duration": 0.8,
+          "instant": true,
+          "gauge": {
+            "max": 20000,
+            "ticks": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapports",
+      "from": {
+        "line": "rapports"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 260,
+          "lines": [
+            {
+              "text": "SO IT SHIFTS",
+              "size": 84,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**AND SHIFTS**",
+              "size": 96,
+              "weight": 900,
+              "at": 0.4
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 560,
+          "from": 1,
+          "to": 10,
+          "unit": "",
+          "label": "GEARS",
+          "size": 300,
+          "color": "text2",
+          "at": 0,
+          "duration": 2.4
+        }
+      ]
+    },
+    {
+      "id": "moteur",
+      "from": {
+        "line": "moteur"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 240,
+          "lines": [
+            {
+              "text": "ELECTRIC MOTOR",
+              "size": 88,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 360,
+          "from": 0,
+          "to": 20000,
+          "unit": "RPM",
+          "size": 110,
+          "color": "yellow",
+          "label": "UP TO",
+          "at": 0.1,
+          "duration": 2.4,
+          "gauge": {
+            "max": 20000,
+            "ticks": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "moteur_x3",
+      "from": {
+        "word": "thats",
+        "line": "moteur",
+        "offset": -0.2
+      },
+      "elements": [
+        {
+          "type": "pop",
+          "text": "×3 HIGHER",
+          "color": "yellow",
+          "y": 280,
+          "size": 130,
+          "at": 0
+        },
+        {
+          "type": "bars",
+          "y": 600,
+          "at": 0,
+          "vmax": 20000,
+          "labelw": 300,
+          "rows": [
+            {
+              "label": "GAS",
+              "value": 6000,
+              "text": "6,000",
+              "color": "text2",
+              "at": 0
+            },
+            {
+              "label": "ELECTRIC",
+              "value": 20000,
+              "text": "20,000",
+              "color": "yellow",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retenir",
+      "from": {
+        "line": "retenir"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 240,
+          "lines": [
+            {
+              "text": "**ONE GEAR**",
+              "size": 110,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "PARKING LOT TO HIGHWAY",
+              "size": 60,
+              "weight": 900,
+              "at": {
+                "word": "parking",
+                "line": "retenir",
+                "offset": -0.2
+              },
+              "color": "text2"
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "y": 480,
+          "from": 0,
+          "to": 75,
+          "unit": "mph",
+          "size": 100,
+          "color": "yellow",
+          "label": "STILL GEAR 1",
+          "at": 0.2,
+          "duration": 2.4,
+          "gauge": {
+            "max": 100,
+            "ticks": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "from": {
+        "line": "question"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 280,
+          "lines": [
+            {
+              "text": "WOULD YOU MISS",
+              "size": 84,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**SHIFTING GEARS?**",
+              "size": 100,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 620,
+          "at": 0,
+          "vmax": 10,
+          "labelw": 300,
+          "rows": [
+            {
+              "label": "GAS TRUCK",
+              "value": 10,
+              "text": "10",
+              "color": "text2",
+              "at": 0
+            },
+            {
+              "label": "TESLA",
+              "value": 1,
+              "text": "1",
+              "color": "yellow",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

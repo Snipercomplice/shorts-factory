@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "Inter Display"; font-weight: 700; src: url("assets/fonts/InterDisplay-Bold.otf"); }
+      @font-face { font-family: "Inter Display"; font-weight: 800; src: url("assets/fonts/InterDisplay-ExtraBold.otf"); }
+      @font-face { font-family: "Inter Display"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    </style>
+    <link rel="stylesheet" href="runtime/base.css" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/index.global.js"></script>
+    <script src="episode.js"></script>
+    <script src="runtime/core.js"></script>
+    <!--ELEMENTS-->
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-fps="{{FPS}}" data-width="1080" data-height="1920"></div>
+    <script>
+      const tl = HF.boot();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

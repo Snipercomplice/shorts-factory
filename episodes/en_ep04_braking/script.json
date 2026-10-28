@@ -1,0 +1,50 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Chatterbox Turbo, voix féminine par défaut, variante B",
+    "model": "chatterbox-turbo (Resemble AI, MIT)",
+    "note": "variante B (pauses selon le sens, sans ralentissement), générée sur le Mac"
+  },
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Double your speed, and how far do you need to brake?"
+    },
+    {
+      "key": "chiffre",
+      "text": "At thirty miles an hour, a car needs about fourteen meters to brake."
+    },
+    {
+      "key": "surprise",
+      "text": "At sixty, most people guess twice that, but it's fifty-five meters, four times more."
+    },
+    {
+      "key": "energie",
+      "text": "That's because your brakes have to get rid of four times the energy, and that takes four times the road."
+    },
+    {
+      "key": "conseil",
+      "text": "So when you speed up, leave a lot more room in front of you."
+    },
+    {
+      "key": "next",
+      "text": "Do you leave enough room on the highway, yes or no? Next time, we'll see why electric cars launch so hard."
+    }
+  ],
+  "facts": [
+    "Highway Code (Royaume-Uni), distances d'arrêt types, voiture familiale, conditions normales : 30 mph = réflexion 9 m + freinage 14 m = 23 m (75 ft) ; 60 mph = réflexion 18 m + freinage 55 m = 73 m (240 ft). Source : https://www.rac.co.uk/drive/advice/learning-to-drive/stopping-distances/",
+    "Freinage en pieds : 14 m = 45,9 ft (« about forty-five feet ») ; 55 m = 180,4 ft (« a hundred and eighty »). 55/14 = 3,9, arrondi du ×4 théorique.",
+    "Physique : énergie cinétique E = ½·m·v² ; à v ×2, E ×4. Force de freinage ≈ constante (frottement μ·m·g), donc distance de freinage d = v²/(2·μ·g) : ×4 quand la vitesse double.",
+    "Réflexion : distance = vitesse × temps de réaction, donc ×2 (9 → 18 m). Distance d'arrêt totale 23 → 73 m = ×3,2 (« about three times longer »). On ne dit jamais « quatre fois plus pour s'arrêter » (leçon du 20/10).",
+    "Équivalences écran : 30 mph = 48 km/h (≈ 50), 60 mph = 97 km/h (≈ 100). Calcul à 50 et 100 km/h avec μ = 0,8 : 12,3 m et 49,2 m, même rapport ×4.",
+    "Le Highway Code précise que sur route mouillée la distance de freinage double environ (non dit dans la vidéo).",
+    "Épisode suivant annoncé : en_ep05_torque (« why electric cars launch so hard »), écrit le même jour.",
+    "23/10 : unités demandées par h = vitesses en mph + km/h, distances en MÈTRES (pas de pieds). Voix : « about fourteen meters », « fifty-five » (Highway Code : 14 m et 55 m). Écart affiché 55 − 14 = 41 m."
+  ],
+  "title": "Why does double speed quadruple braking distance?",
+  "hooks": [
+    "Double your speed, and how far do you need to brake?",
+    "At sixty, your car needs 55 meters just to brake.",
+    "Twice the speed. How much more road to stop?"
+  ]
+}

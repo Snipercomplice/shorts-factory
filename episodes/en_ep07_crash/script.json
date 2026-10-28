@@ -1,0 +1,67 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Chatterbox Turbo, voix féminine par défaut, variante B",
+    "model": "chatterbox-turbo (Resemble AI, MIT)",
+    "note": "variante B (pauses selon le sens, sans ralentissement), à générer sur le Mac après « ok ép. 7 »"
+  },
+  "style": "hologramme (élément holo) + compteur : la vitesse devient une hauteur",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Skip your belt in the back, and you're risking this."
+    },
+    {
+      "key": "chute",
+      "text": "At thirty miles an hour, a crash hits like a fall off a three-story roof."
+    },
+    {
+      "key": "corps",
+      "text": "The car stops in a blink, but your body keeps going."
+    },
+    {
+      "key": "arriere",
+      "text": "Without a belt, nothing holds you back."
+    },
+    {
+      "key": "devant",
+      "text": "So your whole body slams into the person sitting in front."
+    },
+    {
+      "key": "retenir",
+      "text": "So buckle up in the back, on every single ride."
+    },
+    {
+      "key": "question",
+      "text": "And next time, how can an electric car get by with one gear?"
+    }
+  ],
+  "facts": [
+    "30 mph = 13,4 m/s (48 km/h). Hauteur de chute qui donne cette vitesse à l'impact : h = v²/2g = 13,41² / 19,62 = 9,2 m. Dit « about nine meters ». À l'écran : 30 mph · 48 km/h (arrondi à l'unité, leçon du 23/10).",
+    "Équivalence officielle : « At just 30 mph, a person not wearing a seat belt in a crash has the same experience as falling from a 3-story building. » Montana DOT, Vision Zero, https://www.mdt.mt.gov/visionzero/people/buckleup/deadly-equation.shtml . Dit « three-story fall » (toit d'un immeuble de 3 niveaux ≈ 9-10 m, hauteur d'étage 3-3,3 m) : cohérent avec 9,2 m. Ne PAS dire « third floor » (en anglais US, le 3e niveau = notre 2e étage, ~6 m).",
+    "« A city crash » = 30 mph, vitesse courante en ville aux US (25-35 mph) et 50 km/h en Europe (48 km/h ici). « city » reste une image, pas une limite légale.",
+    "« the car stops in a blink » : image ; l'arrêt de l'habitacle dans un choc frontal dure de l'ordre de 0,1 s (≈ durée d'un clignement, 0,1-0,15 s). Aucun chiffre dit à l'oral.",
+    "Passager arrière non attaché : « anyone in the front seat can be killed or more seriously hurt as a result of being struck by an unbelted rear passenger » ; étude Université de Virginie 2013 : risque mortel du conducteur plus que doublé si le passager derrière lui n'est pas attaché. Sondage IIHS : 91 % s'attachent toujours devant, 72 % derrière. Source : Kelley Blue Book, https://www.kbb.com/car-news/iihs-study-rear-seat-riders-buckle-up-less . Aucun chiffre dit à l'oral (une idée, un chiffre).",
+    "Question de fin (avis/vécu, pas un fait donné dans la vidéo) : ceinture à l'arrière. Boucle : « three-story fall » repris dans la dernière phrase d'explication.",
+    "v3 (28/10, écriture pour l'oreille) : accroche de type « si tu… / mise en garde » ; titre = dernière phrase de l'ép. 6 mot pour mot (écran : 30 mph · 48 km/h) ; fin = titre de l'ép. 8. TikTok : 1re preuve = h = v²/2g = 9,2 m ; 2e = Université de Virginie 2013 (risque mortel du conducteur plus que doublé, facts)."
+  ],
+  "title": "Why does a 30 mph crash hit like a three-story fall?",
+  "hooks": [
+    "Skip your belt in the back, and you're risking this.",
+    "Your seat belt is fighting a fall off a three-story roof.",
+    "Watch what happens to this passenger when the car stops dead."
+  ],
+  "lines_tiktok": [
+    {
+      "after": "chute",
+      "key": "preuve_chute",
+      "text": "That's the exact speed you'd reach after falling about nine meters."
+    },
+    {
+      "after": "devant",
+      "key": "preuve_etude",
+      "text": "In one study, an unbelted rear passenger more than doubled the driver's risk of dying."
+    }
+  ],
+  "notes_montage": "YouTube = lines (25-30 s). TikTok/Reels = lines + lines_tiktok insérées après la clé « after » (35-45 s). Titre-question géant à l'écran dès 0 s, sujet concret plein cadre (étude virales 28/10)."
+}

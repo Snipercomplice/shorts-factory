@@ -1,0 +1,468 @@
+{
+  "id": "en_ep05_torque",
+  "title": "Why do electric cars launch so hard?",
+  "fps": 60,
+  "shots": [
+    {
+      "id": "accroche",
+      "elements": [
+        {
+          "type": "text",
+          "y": 260,
+          "lines": [
+            {
+              "text": "WHY DO ELECTRIC CARS",
+              "size": 70,
+              "weight": 900,
+              "at": 0.0,
+              "instant": true
+            },
+            {
+              "text": "**LAUNCH** SO HARD?",
+              "size": 96,
+              "weight": 900,
+              "at": 0.0,
+              "instant": true
+            }
+          ]
+        },
+        {
+          "type": "car",
+          "x": 370,
+          "y": 900,
+          "scale": 0.8,
+          "speed": 0,
+          "air": 0.1,
+          "changes": [
+            {
+              "at": 0.1,
+              "speed": 4200,
+              "air": 0.6,
+              "duration": 1.2
+            }
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "0 → 60 mph",
+          "color": "cyan",
+          "y": 560,
+          "size": 120,
+          "at": {
+            "word": "launch",
+            "line": "hook",
+            "offset": -0.05
+          }
+        },
+        {
+          "type": "text",
+          "y": 720,
+          "lines": [
+            {
+              "text": "0 → 97 km/h",
+              "size": 46,
+              "color": "text2",
+              "at": {
+                "word": "launch",
+                "line": "hook",
+                "offset": 0.25
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chiffre",
+      "from": {
+        "line": "chiffre"
+      },
+      "transition": {
+        "shader": "whip-pan",
+        "duration": 0.6
+      },
+      "elements": [
+        {
+          "type": "chapter",
+          "num": "01",
+          "title": "THE NUMBER",
+          "color": "cyan",
+          "progress": [
+            0,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "y": 470,
+          "lines": [
+            {
+              "text": "a **family SUV**",
+              "size": 66,
+              "weight": 900,
+              "at": {
+                "word": "Tesla",
+                "line": "chiffre",
+                "offset": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "at": {
+            "word": "Tesla",
+            "line": "chiffre",
+            "offset": 0.1
+          },
+          "y": 600,
+          "from": 0,
+          "to": 3.3,
+          "decimals": 1,
+          "unit": "s",
+          "size": 210,
+          "duration": 3.3,
+          "label": "0-60 MPH · 0-97 KM/H",
+          "color": "cyan"
+        },
+        {
+          "type": "text",
+          "y": 1000,
+          "lines": [
+            {
+              "text": "Tesla Model Y Performance · Tesla's figure",
+              "size": 30,
+              "color": "text2",
+              "at": {
+                "word": "seconds",
+                "line": "chiffre"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essence",
+      "from": {
+        "line": "essence"
+      },
+      "transition": {
+        "shader": "cinematic-zoom",
+        "duration": 0.6
+      },
+      "elements": [
+        {
+          "type": "chapter",
+          "num": "02",
+          "title": "THE GAS ENGINE",
+          "color": "fire",
+          "progress": [
+            1,
+            4
+          ]
+        },
+        {
+          "type": "text",
+          "y": 460,
+          "lines": [
+            {
+              "text": "it has to **rev up** first",
+              "size": 58,
+              "weight": 900,
+              "at": {
+                "word": "gas",
+                "line": "essence",
+                "offset": -0.1
+              }
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "at": {
+            "word": "gas",
+            "line": "essence",
+            "offset": -0.1
+          },
+          "y": 560,
+          "from": 2,
+          "to": 6,
+          "decimals": 1,
+          "unit": "",
+          "size": 90,
+          "duration": 1.0,
+          "label": "RPM × 1000",
+          "color": "fire",
+          "gauge": {
+            "max": 7,
+            "ticks": 7
+          },
+          "steps": [
+            {
+              "to": 3.2,
+              "at": {
+                "word": "shifts",
+                "line": "essence",
+                "offset": -0.1
+              },
+              "duration": 0.3
+            }
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "SHIFT",
+          "color": "fire",
+          "y": 1180,
+          "size": 120,
+          "at": {
+            "word": "shifts",
+            "line": "essence"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moteur",
+      "from": {
+        "line": "moteur"
+      },
+      "transition": {
+        "shader": "flash-through-white",
+        "duration": 0.5
+      },
+      "elements": [
+        {
+          "type": "chapter",
+          "num": "03",
+          "title": "THE ELECTRIC MOTOR",
+          "color": "cyan",
+          "progress": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "curve",
+          "expr": "x < 6000 ? 1 : 6000 / x",
+          "x": [
+            0,
+            14000
+          ],
+          "yrange": [
+            0,
+            1.15
+          ],
+          "y": 600,
+          "height": 380,
+          "width": 680,
+          "x_label": "speed · push, illustration",
+          "y_label": "",
+          "color": "cyan",
+          "at": 0.1,
+          "duration": 1.0,
+          "markers": [
+            {
+              "x": 300,
+              "label": "from 0",
+              "color": "yellow",
+              "at": {
+                "word": "moment",
+                "line": "moteur"
+              }
+            }
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "FULL PUSH",
+          "color": "cyan",
+          "y": 500,
+          "size": 96,
+          "at": {
+            "word": "full",
+            "line": "moteur",
+            "offset": -0.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapport",
+      "from": {
+        "line": "rapport"
+      },
+      "elements": [
+        {
+          "type": "counter",
+          "at": {
+            "word": "one",
+            "line": "rapport",
+            "offset": -0.2
+          },
+          "y": 420,
+          "from": 6,
+          "to": 1,
+          "unit": "",
+          "size": 260,
+          "duration": 0.6,
+          "label": "GEAR",
+          "color": "cyan"
+        },
+        {
+          "type": "text",
+          "y": 820,
+          "lines": [
+            {
+              "text": "nothing to **wait for**",
+              "size": 60,
+              "weight": 900,
+              "at": {
+                "word": "nothing",
+                "line": "rapport"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retenir",
+      "from": {
+        "line": "retenir"
+      },
+      "transition": {
+        "shader": "whip-pan",
+        "duration": 0.6
+      },
+      "elements": [
+        {
+          "type": "chapter",
+          "num": "04",
+          "title": "THE LAUNCH",
+          "color": "yellow",
+          "progress": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "INSTANT PUSH",
+          "color": "yellow",
+          "y": 500,
+          "size": 80,
+          "at": 0.1
+        },
+        {
+          "type": "car",
+          "x": 370,
+          "y": 900,
+          "scale": 0.8,
+          "speed": 0,
+          "air": 0.1,
+          "changes": [
+            {
+              "at": {
+                "word": "launch",
+                "line": "retenir",
+                "offset": -0.1
+              },
+              "speed": 4500,
+              "air": 0.7,
+              "duration": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "from": {
+        "line": "next"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 470,
+          "lines": [
+            {
+              "text": "**GAS** or **ELECTRIC**?",
+              "size": 96,
+              "weight": 900,
+              "at": 0.1
+            },
+            {
+              "text": "TELL ME IN THE COMMENTS",
+              "size": 52,
+              "at": {
+                "word": "pick",
+                "line": "next"
+              }
+            }
+          ]
+        },
+        {
+          "type": "car",
+          "x": 370,
+          "y": 830,
+          "scale": 0.6,
+          "speed": 800,
+          "air": 0.2,
+          "changes": [
+            {
+              "at": {
+                "word": "pick",
+                "line": "next",
+                "offset": -0.1
+              },
+              "speed": 4500,
+              "air": 0.7,
+              "duration": 1.0
+            }
+          ]
+        },
+        {
+          "type": "endcard",
+          "button": "FOLLOW",
+          "next": "EPISODE 6: A/C OR WINDOWS?",
+          "at": {
+            "word": "next",
+            "line": "next"
+          }
+        }
+      ]
+    }
+  ],
+  "sound": {
+    "auto": "sobre",
+    "music": {
+      "progression": 3,
+      "transpose": -2,
+      "seed": 9
+    },
+    "cues": [
+      {
+        "sfx": "hum",
+        "at": {
+          "line": "moteur"
+        },
+        "dur": 3.0,
+        "gain": 0.35
+      },
+      {
+        "sfx": "whoosh",
+        "at": {
+          "word": "launch",
+          "line": "retenir"
+        },
+        "gain": 0.5
+      }
+    ]
+  },
+  "captions": {
+    "max_width": 620,
+    "max_chars": 14
+  }
+}

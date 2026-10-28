@@ -1,0 +1,48 @@
+/* Mise en page commune, 1080×1920. Pas de var() ni de « transparent » dans les dégradés :
+   les transitions par shader capturent les plans avec html2canvas, qui les rend mal. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Display", sans-serif; color: #f7f7fc; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.glowbg, .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.dot { position: absolute; left: 0; top: 0; border-radius: 50%; background: #d0e6ff; }
+
+/* chapitre : barre de progression à y=300, titre de y=330 à 438 */
+.progress { position: absolute; left: 110px; top: 300px; width: 860px; height: 8px; display: flex; gap: 10px; }
+.progress .seg { flex: 1; height: 8px; border-radius: 4px; background: #1b2232; overflow: hidden; }
+.progress .fill { width: 0; height: 100%; border-radius: 4px; }
+.chapter { position: absolute; left: 110px; top: 340px; display: flex; align-items: center; gap: 26px; }
+.chapter .num { font-weight: 900; font-size: 30px; color: #07090f; border-radius: 14px; padding: 10px 18px; }
+.chapter .title { font-weight: 900; font-size: 72px; letter-spacing: -0.01em; white-space: nowrap; }
+
+/* mots qui surgissent, vers y=560-700 */
+.pop { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; line-height: 1;
+       -webkit-text-stroke: 10px rgba(0,0,0,0.75); paint-order: stroke fill; }
+.textblock { position: absolute; left: 60px; right: 60px; text-align: center; line-height: 1.15; }
+
+/* barres comparées */
+.group-title { position: absolute; left: 110px; font-weight: 800; font-size: 44px; color: #b3bdcc; letter-spacing: 0.02em; }
+.row { position: absolute; left: 110px; width: 860px; height: 76px; }
+.row .label { position: absolute; left: 0; top: 14px; font-weight: 800; font-size: 42px; white-space: nowrap; }
+.row .track { position: absolute; left: 250px; top: 8px; width: 610px; height: 60px; border-radius: 16px; background: rgba(255,255,255,0.08); }
+.row .bar { position: absolute; left: 0; top: 0; height: 60px; width: 32px; border-radius: 16px; overflow: hidden; }
+.row .bar span { position: absolute; left: 20px; top: 9px; font-weight: 900; font-size: 38px; color: #07090f; white-space: nowrap; }
+
+/* compteur */
+.counter { position: absolute; left: 0; right: 0; text-align: center; }
+.counter .gauge { display: block; margin: 0 auto; }
+.counter-value { font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; -webkit-text-stroke: 8px rgba(0,0,0,0.6); paint-order: stroke fill; }
+.counter-label { margin-top: 12px; font-weight: 800; font-size: 46px; letter-spacing: 0.04em; }
+
+.curve { position: absolute; left: 0; overflow: visible; }
+
+/* fin : bouton à y=1000, annonce à y=1110 */
+.endbtn { position: absolute; left: 280px; top: 944px; width: 520px; height: 112px; border-radius: 56px; text-align: center;
+          line-height: 112px; font-weight: 900; font-size: 58px; color: #f7f7fc; }
+.endnext { position: absolute; left: 0; right: 0; top: 1080px; text-align: center; font-weight: 800; font-size: 50px; }
+
+/* sous-titres : ligne de base à y=1270, fond presque transparent, contour noir */
+.captions { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; line-height: 1.3; white-space: nowrap; transform-origin: 50% 60%; }
+.captions .pill { display: inline-block; padding: 0 22px; border-radius: 24px; background: rgba(5,8,13,0.22);
+                  -webkit-text-stroke: 11px rgba(0,0,0,0.95); paint-order: stroke fill; }

@@ -1,0 +1,126 @@
+// Construit le projet HyperFrames d'un épisode, sans rien modifier dans studio/.
+//   node studio/build.mjs episodes/fr_ep03_vitesse [build/fr_ep03_vitesse]
+// Lit episode.json, words.json et timeline.json dans le dossier de l'épisode, résout les heures
+// (renvois aux mots de la voix) et écrit index.html, episode.js, le moteur, GSAP et les polices.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const STUDIO = path.dirname(fileURLToPath(import.meta.url));
+const epDir = path.resolve(process.argv[2] || ".");
+const read = (f) => JSON.parse(fs.readFileSync(path.join(epDir, f), "utf8"));
+const ep = read("episode.json");
+const words = read("words.json");
+const timeline = read("timeline.json");
+const out = path.resolve(process.argv[3] || path.join(STUDIO, "..", "build", ep.id));
+
+// ---- heures
+// Une heure s'écrit :
+//   2.5                                  → 2,5 s après le début du plan
+//   { "line": "carre" }                  → début de la phrase « carre » (« end »: true pour sa fin)
+//   { "word": "quarante", "line": "carre", "nth": 0, "end": false, "offset": -0.1 }
+//                                        → début du 1er mot de cette phrase qui commence par « quarante »
+const norm = (x) => x.toLowerCase().replace(/[^a-zàâäéèêëîïôöùûüç0-9]/g, "");
+const lines = Object.fromEntries(timeline.lines.map((l) => [l.key, l]));
+function absolute(ref, where) {
+  let t;
+  if (ref.word != null) {
+    const pre = norm(ref.word);
+    const c = words.filter((w) => (ref.line == null || w.key === ref.line) && norm(w.w).startsWith(pre));
+    const w = c.at(ref.nth ?? 0);
+    if (!w) throw new Error(`${where} : mot introuvable « ${ref.word} »${ref.line ? ` dans « ${ref.line} »` : ""}`);
+    t = ref.end ? w.end : w.start;
+  } else if (ref.line != null) {
+    const l = lines[ref.line];
+    if (!l) throw new Error(`${where} : phrase introuvable « ${ref.line} »`);
+    t = ref.end ? l.end : l.start;
+  } else throw new Error(`${where} : heure illisible ${JSON.stringify(ref)}`);
+  return +(t + (ref.offset ?? 0)).toFixed(3);
+}
+const TIME_KEYS = /^(at|out|.*_at)$/;
+function resolve(v, base, where, key = "") {
+  if (Array.isArray(v)) return v.map((x, i) => resolve(x, base, `${where}[${i}]`, key));
+  if (v && typeof v === "object") {
+    if (TIME_KEYS.test(key)) return absolute(v, where);
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, resolve(x, base, `${where}.${k}`, k)]));
+  }
+  if (typeof v === "number" && TIME_KEYS.test(key)) return +(base + v).toFixed(3);
+  return v;
+}
+
+const total = ep.total ?? timeline.total;
+const starts = ep.shots.map((s, i) => (i === 0 ? 0 : s.from != null ? (typeof s.from === "number" ? s.from : absolute(s.from, `plan ${s.id}`)) : null));
+const shots = ep.shots.map((s, i) => {
+  const start = starts[i], end = i + 1 < starts.length ? starts[i + 1] : total;
+  if (start == null) throw new Error(`plan ${s.id} : « from » manquant`);
+  if (end <= start) throw new Error(`plan ${s.id} : il finit avant de commencer (${start} → ${end})`);
+  const elements = (s.elements || []).map((e, k) => ({ at: 0, ...resolve(e, start, `plan ${s.id}, élément ${k} (${e.type})`) }));
+  for (const e of elements) if (typeof e.at !== "number") e.at = resolve({ at: e.at }, start, s.id).at;
+  return { id: s.id, start, end, transition: s.transition || null, elements };
+});
+
+const THEME = { bg: "#07090f", bg2: "#1a2440", cyan: "#38d6ff", blue: "#2f7bff", hot: "#ff4a2a", fire: "#ff8a1f",
+  yellow: "#ffd23f", red: "#ff3b3b", white: "#f7f7fc", text2: "#b3bdcc", smoke: "#8b93a3" };
+// langue : séparateurs des nombres (« 3,3 » en français, « 3.3 » en anglais)
+const lang = ep.lang || (fs.existsSync(path.join(epDir, "script.json")) && read("script.json").lang) || "fr";
+const data = { id: ep.id, lang, total, fps: ep.fps ?? 60, theme: { ...THEME, ...(ep.theme || {}) }, words, shots,
+  captions: ep.captions || {}, overlays: ep.overlays };
+// SAFE_ZONE=1 : ajoute le calque de contrôle de la zone sûre (rendu brouillon seulement)
+if (process.env.SAFE_ZONE) data.overlays = [...(ep.overlays || ["grid", "dust", "captions", "vignette", "grain"]), "safezone"];
+
+// ---- fichiers
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(path.join(out, "runtime", "elements"), { recursive: true });
+fs.mkdirSync(path.join(out, "vendor"), { recursive: true });
+fs.mkdirSync(path.join(out, "assets", "fonts"), { recursive: true });
+const nm = path.join(STUDIO, "node_modules");
+fs.copyFileSync(path.join(nm, "gsap/dist/gsap.min.js"), path.join(out, "vendor/gsap.min.js"));
+fs.copyFileSync(path.join(nm, "@hyperframes/shader-transitions/dist/index.global.js"), path.join(out, "vendor/index.global.js"));
+const FONTS = process.env.INTER_DIR || "/usr/share/fonts/opentype/inter";
+for (const f of ["InterDisplay-Bold.otf", "InterDisplay-ExtraBold.otf", "InterDisplay-Black.otf"])
+  fs.copyFileSync(path.join(FONTS, f), path.join(out, "assets/fonts", f));
+for (const f of ["core.js", "base.css"]) fs.copyFileSync(path.join(STUDIO, "runtime", f), path.join(out, "runtime", f));
+const elements = fs.readdirSync(path.join(STUDIO, "runtime", "elements")).filter((f) => f.endsWith(".js")).sort();
+for (const f of elements) fs.copyFileSync(path.join(STUDIO, "runtime", "elements", f), path.join(out, "runtime", "elements", f));
+const html = fs.readFileSync(path.join(STUDIO, "runtime", "index.html"), "utf8")
+  .replace("{{TOTAL}}", total).replace("{{FPS}}", data.fps)
+  .replace("<!--ELEMENTS-->", elements.map((f) => `<script src="runtime/elements/${f}"></script>`).join("\n    "));
+fs.writeFileSync(path.join(out, "index.html"), html);
+fs.writeFileSync(path.join(out, "episode.js"), "window.EPISODE = " + JSON.stringify(data) + ";\n");
+// images de l'épisode (storyboard FLUX) : episodes/<id>/images/ → assets/images/
+const imgDir = path.join(epDir, "images");
+if (fs.existsSync(imgDir)) {
+  fs.mkdirSync(path.join(out, "assets", "images"), { recursive: true });
+  for (const f of fs.readdirSync(imgDir)) fs.copyFileSync(path.join(imgDir, f), path.join(out, "assets", "images", f));
+}
+fs.writeFileSync(path.join(out, "hyperframes.json"), JSON.stringify({ paths: { assets: "assets" } }, null, 2));
+// ---- bruitages : repères automatiques (transitions, chapitres, mots qui surgissent) + ceux de l'épisode
+const snd = ep.sound || {};
+const cues = [];
+// "auto": "sobre" suit les leçons de Melvynx/video-agent-skills : pas de son sur chaque entrée,
+// pas de montée avant un moment fort ; seulement l'impact des mots qui surgissent et le souffle
+// des transitions par shader (2 à 4 sons par short).
+if (snd.auto === "sobre") {
+  shots.forEach((s, i) => {
+    if (i > 0 && s.transition && s.transition.shader) cues.push({ sfx: "whoosh", at: s.start - 0.35, gain: 0.5, dur: 0.7 });
+    for (const e of s.elements) if (e.type === "pop") cues.push({ sfx: "impact", at: e.at, gain: 0.45, dur: 1.0 });
+  });
+} else if (snd.auto !== false) {
+  shots.forEach((s, i) => {
+    if (i > 0) cues.push(s.transition && s.transition.shader
+      ? { sfx: "whoosh", at: s.start - 0.35, gain: 0.6, dur: 0.7 }
+      : { sfx: "whoosh", at: s.start - 0.25, gain: 0.3, dur: 0.5 });
+    for (const e of s.elements) {
+      if (e.type === "chapter") cues.push({ sfx: "tick", at: e.at, gain: 0.5 });
+      if (e.type === "pop") cues.push({ sfx: "impact", at: e.at, gain: 0.45, dur: 1.0 });
+      if (e.type === "endcard") cues.push({ sfx: "riser", at: e.at - 0.8, gain: 0.25, dur: 0.8 });
+    }
+  });
+}
+for (const [k, c] of (snd.cues || []).entries()) cues.push(resolve(c, 0, `bruitage ${k}`));
+const pulseFrom = snd.pulse_from != null ? resolve({ at: snd.pulse_from }, 0, "pulse_from").at : (shots[1]?.start ?? 0);
+fs.writeFileSync(path.join(out, "sound.json"), JSON.stringify({ total, pulse_from: pulseFrom, music: snd.music || {}, cues: cues.sort((a, b) => a.at - b.at) }, null, 1));
+
+console.log(`${ep.id} : ${shots.length} plans, ${total} s, ${cues.length} bruitages → ${out}`);
+for (const s of shots) console.log(`  ${s.start.toFixed(2).padStart(6)}  ${s.id}  (${s.elements.map((e) => e.type).join(", ")})`);
+if (timeline.estimated) console.log("  minutage ESTIMÉ (pas encore de voix) : relancer après align_voice.py");

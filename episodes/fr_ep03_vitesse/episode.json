@@ -1,0 +1,524 @@
+{
+  "id": "fr_ep03_vitesse",
+  "title": "130 ou 110 km/h : pourquoi on consomme plus",
+  "fps": 60,
+  "shots": [
+    {
+      "id": "accroche",
+      "elements": [
+        {
+          "type": "counter",
+          "at": 0.1,
+          "y": 360,
+          "from": 0,
+          "to": 130,
+          "unit": "km/h",
+          "size": 140,
+          "duration": 1.3,
+          "color": "hot"
+        },
+        {
+          "type": "pop",
+          "text": "+25 %",
+          "at": {
+            "word": "quart",
+            "line": "hook",
+            "offset": -0.1
+          },
+          "y": 530,
+          "size": 150
+        },
+        {
+          "type": "text",
+          "y": 690,
+          "lines": [
+            {
+              "text": "de carburant",
+              "size": 52,
+              "at": {
+                "word": "quart",
+                "line": "hook",
+                "offset": 0.25
+              }
+            },
+            {
+              "text": "pour **20 km/h** de plus",
+              "size": 52,
+              "at": {
+                "word": "seulement",
+                "line": "hook"
+              }
+            }
+          ]
+        },
+        {
+          "type": "car",
+          "y": 1040,
+          "scale": 0.95,
+          "speed": 2600,
+          "air": 0.35,
+          "changes": [
+            {
+              "at": {
+                "word": "quart",
+                "line": "hook"
+              },
+              "air": 0.8,
+              "speed": 3200,
+              "duration": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "from": {
+        "line": "air"
+      },
+      "transition": {
+        "shader": "whip-pan",
+        "duration": 0.6
+      },
+      "elements": [
+        {
+          "type": "chapter",
+          "num": "01",
+          "title": "L'AIR",
+          "color": "cyan",
+          "progress": [
+            0,
+            4
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "L'AIR",
+          "at": {
+            "word": "lair",
+            "line": "air",
+            "nth": 0,
+            "offset": -0.05
+          },
+          "y": 560,
+          "size": 140,
+          "color": "cyan"
+        },
+        {
+          "type": "car",
+          "y": 1000,
+          "scale": 1.0,
+          "speed": 2600,
+          "air": 0.4,
+          "changes": [
+            {
+              "at": {
+                "word": "pousser",
+                "line": "air"
+              },
+              "air": 1.0,
+              "duration": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carre",
+      "from": {
+        "line": "carre"
+      },
+      "transition": {
+        "shader": "cinematic-zoom",
+        "duration": 0.6
+      },
+      "elements": [
+        {
+          "type": "chapter",
+          "num": "02",
+          "title": "LE CARRÉ",
+          "color": "hot",
+          "progress": [
+            1,
+            4
+          ]
+        },
+        {
+          "type": "curve",
+          "expr": "x*x",
+          "x": [
+            0,
+            150
+          ],
+          "yrange": [
+            0,
+            23000
+          ],
+          "y": 610,
+          "height": 430,
+          "x_label": "vitesse",
+          "y_label": "résistance de l'air",
+          "color": "cyan",
+          "at": {
+            "word": "carré",
+            "line": "carre",
+            "offset": -0.3
+          },
+          "duration": 1.3,
+          "markers": [
+            {
+              "x": 110,
+              "label": "110",
+              "color": "cyan",
+              "at": {
+                "word": "cent",
+                "line": "carre",
+                "nth": 0
+              }
+            },
+            {
+              "x": 130,
+              "label": "130",
+              "color": "hot",
+              "at": {
+                "word": "trente",
+                "line": "carre"
+              }
+            }
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "+40 %",
+          "at": {
+            "word": "quarante",
+            "line": "carre",
+            "offset": -0.05
+          },
+          "y": 470,
+          "size": 120
+        }
+      ]
+    },
+    {
+      "id": "pneus",
+      "from": {
+        "line": "pneus"
+      },
+      "elements": [
+        {
+          "type": "chapter",
+          "num": "03",
+          "title": "LES PNEUS",
+          "color": "fire",
+          "progress": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "bars",
+          "title": "FROTTEMENT DES PNEUS",
+          "y": 700,
+          "at": 0.2,
+          "vmax": 1.5,
+          "rows": [
+            {
+              "label": "110 km/h",
+              "value": 1.0,
+              "text": "100 %",
+              "color": "cyan",
+              "at": {
+                "word": "cent",
+                "line": "pneus",
+                "nth": 0
+              }
+            },
+            {
+              "label": "130 km/h",
+              "value": 1.03,
+              "text": "≈ 100 %",
+              "color": "fire",
+              "at": {
+                "word": "trente",
+                "line": "pneus"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "y": 1010,
+          "lines": [
+            {
+              "text": "à peu près **pareil**",
+              "size": 60,
+              "weight": 900,
+              "at": {
+                "word": "pareil",
+                "line": "pneus"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bilan",
+      "from": {
+        "line": "bilan"
+      },
+      "transition": {
+        "shader": "whip-pan",
+        "duration": 0.6
+      },
+      "elements": [
+        {
+          "type": "chapter",
+          "num": "04",
+          "title": "LE BILAN",
+          "color": "yellow",
+          "progress": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "−20 %",
+          "at": {
+            "word": "vingt",
+            "line": "bilan",
+            "offset": -0.05
+          },
+          "y": 500,
+          "size": 150
+        },
+        {
+          "type": "text",
+          "y": 670,
+          "lines": [
+            {
+              "text": "de carburant à 110 km/h",
+              "size": 48,
+              "at": {
+                "word": "carburant",
+                "line": "bilan"
+              }
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "title": "EXEMPLE, EN L/100 KM",
+          "y": 820,
+          "at": {
+            "word": "exemple",
+            "line": "bilan"
+          },
+          "vmax": 9,
+          "rows": [
+            {
+              "label": "110 km/h",
+              "value": 6.0,
+              "text": "6,0",
+              "color": "cyan",
+              "at": {
+                "word": "six",
+                "line": "bilan"
+              }
+            },
+            {
+              "label": "130 km/h",
+              "value": 7.5,
+              "text": "7,5",
+              "color": "hot",
+              "at": {
+                "word": "sept",
+                "line": "bilan"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temps",
+      "from": {
+        "line": "temps"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 400,
+          "lines": [
+            {
+              "text": "ET LE TEMPS GAGNÉ ?",
+              "size": 70,
+              "weight": 900,
+              "at": 0.1
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "title": "100 KM D'AUTOROUTE",
+          "y": 560,
+          "at": {
+            "word": "kilomètres",
+            "line": "temps",
+            "offset": -0.3
+          },
+          "vmax": 60,
+          "rows": [
+            {
+              "label": "110 km/h",
+              "value": 54.55,
+              "text": "54 min 33 s",
+              "color": "cyan"
+            },
+            {
+              "label": "130 km/h",
+              "value": 46.15,
+              "text": "46 min 09 s",
+              "color": "hot"
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "at": {
+            "word": "huit",
+            "line": "temps",
+            "offset": -0.15
+          },
+          "y": 860,
+          "from": 0,
+          "to": 8,
+          "unit": "min",
+          "size": 190,
+          "duration": 0.7,
+          "label": "À PEINE",
+          "color": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "pourquoi",
+      "from": {
+        "line": "math"
+      },
+      "transition": {
+        "shader": "whip-pan",
+        "duration": 0.6
+      },
+      "elements": [
+        {
+          "type": "pop",
+          "text": "UN MUR",
+          "at": {
+            "word": "mur",
+            "line": "math",
+            "offset": -0.05
+          },
+          "y": 420,
+          "size": 140,
+          "color": "cyan"
+        },
+        {
+          "type": "text",
+          "y": 570,
+          "lines": [
+            {
+              "text": "INVISIBLE",
+              "size": 64,
+              "weight": 900,
+              "color": "cyan",
+              "at": {
+                "word": "invisible",
+                "line": "math"
+              }
+            },
+            {
+              "text": "plus tu vas vite, plus il est **dur**",
+              "size": 46,
+              "at": {
+                "word": "plus",
+                "line": "math",
+                "nth": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "car",
+          "y": 1070,
+          "scale": 0.9,
+          "speed": 3000,
+          "air": 0.6,
+          "changes": [
+            {
+              "at": {
+                "word": "mur",
+                "line": "math"
+              },
+              "air": 1.0,
+              "duration": 0.6
+            },
+            {
+              "at": {
+                "word": "vite",
+                "line": "math"
+              },
+              "speed": 4200,
+              "duration": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "from": {
+        "line": "next"
+      },
+      "elements": [
+        {
+          "type": "endcard",
+          "button": "ABONNE-TOI",
+          "next": "ÉPISODE 4 : LE FREINAGE",
+          "at": {
+            "word": "abonne",
+            "line": "next"
+          }
+        }
+      ]
+    }
+  ],
+  "sound": {
+    "cues": [
+      {
+        "sfx": "wind",
+        "at": 0.0,
+        "dur": 6.6,
+        "gain": 0.35
+      },
+      {
+        "sfx": "wind",
+        "at": {
+          "line": "air"
+        },
+        "dur": 5.0,
+        "gain": 0.5
+      },
+      {
+        "sfx": "wind",
+        "at": {
+          "line": "math"
+        },
+        "dur": 5.0,
+        "gain": 0.55
+      }
+    ]
+  }
+}

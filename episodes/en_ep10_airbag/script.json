@@ -1,0 +1,68 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Chatterbox Turbo, voix féminine par défaut, variante B",
+    "model": "chatterbox-turbo (Resemble AI, MIT)",
+    "note": "variante B (pauses selon le sens, sans ralentissement), à générer sur le Mac après « ok ép. 10 »"
+  },
+  "style": "chronomètre (counter en millisecondes) + barres + voiture holo en fin : bleu froid, pour varier après l'ép. 8 (compte-tours orange)",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Watch this airbag fill up faster than you can blink."
+    },
+    {
+      "key": "chiffre",
+      "text": "It's full in under a twentieth of a second, twice as fast as a blink."
+    },
+    {
+      "key": "capteur",
+      "text": "First, a sensor feels the car stop too fast."
+    },
+    {
+      "key": "charge",
+      "text": "It fires a tiny igniter, and a chemical reaction fills the bag with gas."
+    },
+    {
+      "key": "danger",
+      "text": "But something that fast can hurt you if you sit too close."
+    },
+    {
+      "key": "retenir",
+      "text": "So keep your chest at least twenty-five centimeters from the wheel."
+    },
+    {
+      "key": "question",
+      "text": "And next time, why is there an explosive in your seat belt?"
+    }
+  ],
+  "facts": [
+    "Gonflage en moins de 1/20 s (< 50 ms) après le signal : NHTSA, https://www.nhtsa.gov/vehicle-safety/air-bags (« less than 1/20th of a second ») ; ancienne page safercar.gov : « within the blink of an eye - or less than 1/20th of a second » (https://webarchive.library.unt.edu/web/20120915093035/http://www.safercar.gov/Vehicle+Shoppers/Air+Bags/Air+Bag+Deployment).",
+    "Fonctionnement : le calculateur envoie un signal à l'allumeur du générateur, qui « starts a chemical reaction that produces a harmless gas » (NHTSA, même page). D'où « a tiny igniter » et « a chemical reaction makes gas » ; aucun produit chimique nommé (ils varient selon les fabricants).",
+    "Clignement : 100 à 150 ms de pupille masquée (BioNumbers BNID 113196, Volkmann 1986, Vision Res. 26:1401). D'où « at least a tenth » (0,1 s) ; < 50 ms contre ≥ 100 ms = au moins deux fois plus rapide, montré par les barres, sans calcul dit.",
+    "Distance : NHTSA conseille « a 10-inch minimum between the air bag cover » et le sternum du conducteur (même page). 10 in = 25,4 cm → dit « twenty-five centimeters » (règle de h : unités métriques à l'oral, pas de pieds) ; affiché « 25 CM · 10 IN ».",
+    "Un seul chiffre-clé : moins de 1/20 s contre un clignement. Le 25 cm est le chiffre « à retenir » utile au volant (section 7 de script-short).",
+    "Question de fin = vécu du spectateur (s'assoit-il plus près que 25 cm), réponse absente de la vidéo.",
+    "Ordre revu à la fusion (28/10) : le chiffre (< 1/20 s) est dit vers 5 s et le clignement vers 8 s, pour une révélation avant 6-7 s (règle du fil Astuces).",
+    "v3 (28/10) : accroche d'anticipation, tenue seulement si le plan 0-3 s montre le sac plié puis gonflé (2 images FLUX même graine) ; sinon la 2e accroche (mise en garde). « twice as fast » = < 50 ms contre ≥ 100 ms (borne basse). Fin = titre du prochain sujet « a_faire » : n° 3 « Ta ceinture contient une charge explosive » (prétensionneur pyrotechnique), à vérifier et sourcer à l'écriture de l'ép. 11."
+  ],
+  "title": "How does an airbag beat a blink?",
+  "hooks": [
+    "Watch this airbag fill up faster than you can blink.",
+    "If you sit close to the wheel, your airbag can hit you hard.",
+    "There's a small explosion in your steering wheel, waiting for a crash."
+  ],
+  "lines_tiktok": [
+    {
+      "after": "chiffre",
+      "key": "preuve_clignement",
+      "text": "Your eyes need at least a hundred milliseconds just to blink."
+    },
+    {
+      "after": "retenir",
+      "key": "preuve_nhtsa",
+      "text": "That's the minimum distance the US safety agency recommends."
+    }
+  ],
+  "notes_montage": "YouTube = lines (25-30 s). TikTok/Reels = lines + lines_tiktok insérées après la clé « after » (35-45 s). Titre-question géant à l'écran dès 0 s, sujet concret plein cadre (étude virales 28/10)."
+}
