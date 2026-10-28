@@ -19,8 +19,8 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 | 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py` | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
 | 4. Calage mot à mot | `tools/align_voice.py` | Mac (Hugging Face inaccessible depuis le cloud) | — |
-| 5. Images | FLUX.1 schnell 4 bits (mflux), ~3 min/image | Mac | planche validée |
-| 6. Montage et son | `studio/` : `episode.json` → `produce.sh` | cloud ou Mac | **« ok vidéo ép. N »** |
+| 5. Images | scène 3D `holo3d` (three.js + vraie voiture glTF, `studio/holo3d/`) : 6 images clés dans le cloud, rendu sur le Mac ; FLUX.1 schnell en repli pour des plans photo | cloud (images clés) / Mac (rendu) | planche validée |
+| 6. Montage et son | `studio/` : `episode.json` → `produce.sh` ; pack son libre de droits (`/mnt/project-files/son/pack_v1`, crédits générés) | cloud (son, mixage) ou Mac | **« ok vidéo ép. N »** |
 | 7. Exports | `tools/export.sh` (60 i/s YouTube, 30 i/s autres, TikTok ≤ 9,8 Mo) | cloud ou Mac | — |
 | 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube par Upload-Post (`youtube_uploadpost.py`, en attendant l'audit de notre API) ; TikTok : kit prêt à publier | Mac | jamais sans accord |
 | 9. Analyse | skills `analyse-shorts`, `commentaires-short`, `production/suivi_shorts.csv` | cloud | — |
@@ -66,6 +66,11 @@ Détail du format `episode.json` : [studio/README.md](studio/README.md). Routine
 |---|---|---|
 | HyperFrames (montage) | Apache 2.0 | oui |
 | FLUX.1 schnell (images) | Apache 2.0 | oui |
+| three.js r171 + esbuild + puppeteer-core (scène 3D `holo3d`) | MIT / MIT / Apache 2.0 | oui |
+| Modèle CarConcept (Khronos glTF Sample Assets, Eric Chadwick / DGG) | CC-BY 4.0 | oui, crédit en description ; plaque et emblème (logos Khronos) retirés |
+| Pack son v1 : musiques Kevin MacLeod (incompetech) | CC BY 4.0 | oui, crédit en description (`build/<id>/credits.txt`) |
+| Pack son v1 : bruitages et 2 musiques Mixkit | Mixkit Sound Effects / Stock Music Free License | oui (vidéos en ligne) ; pas de revente du pack, hors git |
+| Pack son v1 : alternatives OpenGameArt | CC0 | oui, sans crédit |
 | faster-whisper (calage) | MIT | oui |
 | Chatterbox (voix de repli) | MIT | oui |
 | Gemini TTS (voix) | conditions de l'API Google | à vérifier avant revente |
