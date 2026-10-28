@@ -107,9 +107,11 @@ def publier(ep, rattrapage, video=None):
         return
     for _ in range(90):  # traitement : souvent 1 à 3 min
         st = appel("GET", f"uploadposts/status?request_id={s['youtube_request']}")
-        res = (st.get("results") or {}).get("youtube") or {}
-        if isinstance(st.get("results"), list):
-            res = next((x for x in st["results"] if x.get("platform") == "youtube"), {})
+        r_ = st.get("results") or {}
+        if isinstance(r_, list):  # l'API renvoie une liste ; .get() sur une liste plantait après l'envoi
+            res = next((x for x in r_ if x.get("platform") == "youtube"), {})
+        else:
+            res = r_.get("youtube") or {}
         if st.get("status") in ("completed", "failed") or res.get("status") in ("completed", "failed"):
             break
         time.sleep(10)
