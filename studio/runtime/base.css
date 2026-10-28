@@ -18,8 +18,10 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; }
 
 /* mots qui surgissent, vers y=560-700 */
 .pop { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; line-height: 1;
-       -webkit-text-stroke: 10px rgba(0,0,0,0.75); paint-order: stroke fill; }
-.textblock { position: absolute; left: 60px; right: 60px; text-align: center; line-height: 1.15; }
+       -webkit-text-stroke: 12px rgba(0,0,0,0.9); paint-order: stroke fill; text-shadow: 0 6px 28px rgba(0,0,0,0.85); }
+/* contour + ombre : lisible aussi sur une photo claire (ciel orange FLUX) */
+.textblock { position: absolute; left: 60px; right: 60px; text-align: center; line-height: 1.15;
+             -webkit-text-stroke: 12px rgba(0,0,0,0.9); paint-order: stroke fill; text-shadow: 0 6px 28px rgba(0,0,0,0.85); }
 
 /* barres comparées */
 .group-title { position: absolute; left: 110px; font-weight: 800; font-size: 44px; color: #b3bdcc; letter-spacing: 0.02em; }
