@@ -3,6 +3,8 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 ## 2026-10-28
+- Ép. 6 publié : YouTube (https://www.youtube.com/watch?v=5i2_H-60F78, par Upload-Post), Instagram et Facebook (par API). TikTok à la main.
+- Publication YouTube automatique en public par Upload-Post (`tools/youtube_uploadpost.py`, formule gratuite 10 envois/mois) : notre propre API YouTube reste bloquée en privé tant que l'audit Google n'est pas passé.
 - Ép. 6 (clim ou vitres) fini et validé : 9 images FLUX, voix Kore calée mot à mot, montage YouTube 29,9 s + TikTok 39,7 s (`episodes/en_ep06_ac_windows/`, `tiktok/`). Textes lisibles sur photo claire (contour + ombre dans `studio/runtime/base.css`).
 - Dépôt regroupé : toutes les branches de travail fusionnées dans une seule branche, puis dans `main`. Nouveau README (chaîne complète, installation, licences), CLAUDE.md (règles de tenue du dépôt).
 - Voix de la série : Gemini TTS, voix Kore (`tools/voix_gemini.py`), choisie à l'aveugle. Chatterbox devient le repli.
