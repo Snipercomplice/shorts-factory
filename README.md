@@ -22,7 +22,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 | 5. Images | FLUX.1 schnell 4 bits (mflux), ~3 min/image | Mac | planche validée |
 | 6. Montage et son | `studio/` : `episode.json` → `produce.sh` | cloud ou Mac | **« ok vidéo ép. N »** |
 | 7. Exports | `tools/export.sh` (60 i/s YouTube, 30 i/s autres, TikTok ≤ 9,8 Mo) | cloud ou Mac | — |
-| 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube et TikTok : kit prêt à publier (audit API en attente) | Mac | jamais sans accord |
+| 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube par Upload-Post (`youtube_uploadpost.py`, en attendant l'audit de notre API) ; TikTok : kit prêt à publier | Mac | jamais sans accord |
 | 9. Analyse | skills `analyse-shorts`, `commentaires-short`, `production/suivi_shorts.csv` | cloud | — |
 
 ## Arborescence
@@ -38,7 +38,7 @@ site/             pages publiques exigées par les API (confidentialité, condit
 studio/           moteur de montage : bibliothèque de scènes HyperFrames, son, rendu (voir studio/README.md)
 sujets/           réserve de sujets
 third_party/      code tiers repris, avec sa licence
-tools/            scripts : contrôle des textes, voix, calage, mixage, export, planning, publication
+tools/            scripts : contrôle des textes, voix, calage, mixage, export, planning, publication (Instagram, Facebook, YouTube)
 ```
 
 ## Produire un épisode
@@ -69,6 +69,7 @@ Détail du format `episode.json` : [studio/README.md](studio/README.md). Routine
 | faster-whisper (calage) | MIT | oui |
 | Chatterbox (voix de repli) | MIT | oui |
 | Gemini TTS (voix) | conditions de l'API Google | à vérifier avant revente |
+| Upload-Post (envoi YouTube) | service payant à l'usage, formule gratuite 10 envois/mois | oui |
 | Musique et bruitages | synthétisés par `studio/sound.py` | oui |
 
 Exclus : Remotion (licence entreprise), XTTS, F5-TTS, Fish Audio, MiniMax H3 (non commerciaux ou interdits en UE/US).
