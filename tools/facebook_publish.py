@@ -112,7 +112,9 @@ def programmer(t, ep, rattrapage=False):
             sys.exit(f"{eid} : Facebook a refusé la vidéo : {st}")
         time.sleep(10)
     etat = fin["video_state"].lower()
-    s.setdefault("plateformes", {})["facebook"] = f"{'programmé' if etat == 'scheduled' else 'publié'} {quand.isoformat(timespec='minutes')}"
+    # publié tout de suite (créneau proche ou passé) : on note l'heure réelle, pas le créneau prévu
+    s.setdefault("plateformes", {})["facebook"] = (f"programmé {quand.isoformat(timespec='minutes')}" if etat == "scheduled"
+                                                  else f"publié {maintenant.isoformat(timespec='minutes')}")
     s.update(facebook_id=v["video_id"])
     save_statut(ep, s)
     print(f"{eid} : Reel Facebook {'programmé pour ' + s['publish_at'] if etat == 'scheduled' else 'publié'}"
