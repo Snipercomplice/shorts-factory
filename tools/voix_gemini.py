@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Voix de la série par Gemini TTS (voix Kore, choisie par h le 28/10/2026 au test à l'aveugle n° 5).
+
+Usage :
+  python3 tools/voix_gemini.py episodes/<id>             # → episodes/<id>/voix.mp3 (montage YouTube)
+  python3 tools/voix_gemini.py episodes/<id> --tiktok    # → episodes/<id>/voix_tiktok.mp3 (lignes TikTok insérées)
+
+La clé n'est jamais dans le code : depuis le cloud, le proxy injecte l'en-tête x-goog-api-key.
+Ailleurs, définir GEMINI_API_KEY. Pas de graine : chaque appel varie un peu, ne relancer que si la prise
+est mauvaise (contrôle : tools/qa_voice.py puis écoute). Quota gratuit capricieux (429/502).
+"""
+import base64, json, os, subprocess, sys, tempfile, urllib.request, wave
+
+VOICE, MODEL = "Kore", "gemini-3.8-flash-tts"
+PROFILE = """# AUDIO PROFILE
+A warm, confident American narrator for a viral car-explainer YouTube Short.
+## THE SCENE
+Talking straight to one curious viewer, like a friend sharing a surprising fact.
+### DIRECTOR'S NOTES
+Style: natural, conversational, genuine curiosity, emphasis on the numbers, slight smile. Never robotic, never announcer-like.
+Pace: brisk and energetic, short natural pauses between sentences.
+#### TRANSCRIPT
+"""
+
+
+def lignes(script, tiktok):
+    # Lignes TikTok : [{"after": key, "text": …}] (ép. 7-10) ou "lines_tiktok_apres_<key>": [texte, …] (ép. 6)
+    ajouts = {}
+    for k, v in script.items():
+        if k == "lines_tiktok":
+            for x in v:
+                ajouts.setdefault(x["after"], []).append(x["text"])
+        elif k.startswith("lines_tiktok_apres_"):
+            ajouts.setdefault(k.removeprefix("lines_tiktok_apres_"), []).extend(v)
+    out = []
+    for l in script["lines"]:
+        out.append(l["text"])
+        if tiktok:
+            out += ajouts.get(l["key"], [])
+    return out
+
+
+def main():
+    ep = sys.argv[1].rstrip("/")
+    tiktok = "--tiktok" in sys.argv
+    script = json.load(open(f"{ep}/script.json"))
+    body = {"contents": [{"parts": [{"text": PROFILE + "\n".join(lignes(script, tiktok))}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
+    r = json.load(urllib.request.urlopen(req, timeout=180))
+    pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
+        w = wave.open(tmp.name, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm); w.close()
+        out = f"{ep}/voix_tiktok.mp3" if tiktok else f"{ep}/voix.mp3"
+        subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", tmp.name,
+                        "-af", "loudnorm=I=-14:TP=-1.5", "-b:a", "160k", out], check=True)
+    print(out, round(len(pcm) / 48000, 1), "s")
+
+
+if __name__ == "__main__":
+    main()

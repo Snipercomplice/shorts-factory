@@ -1,52 +1,81 @@
-# shorts-factory : état au 19/10/2026
+# shorts-factory
 
-Voici le code qui a produit les 16 vidéos du 19 octobre : 2 épisodes, en FR et en EN, pour 4 plateformes.
-Les épisodes 1 et 2 ont chacun leur propre `engine.py` (pycairo), retouché à la main.
+Usine à Shorts verticaux (1080x1920) : on lui donne un sujet, elle sort une vidéo prête à publier sur YouTube Shorts, TikTok, Instagram Reels, Facebook et Snapchat. Chaîne pilote : **Under the Hood** (@Underthehoodcars), une explication par vidéo sur le fonctionnement d'une voiture, en anglais.
 
-À partir de l'épisode 3, un épisode se décrit dans un seul fichier, `episode.json`, rendu par la bibliothèque de scènes `studio/` (HyperFrames). Il n'y a plus de code par épisode. Voir [studio/README.md](studio/README.md).
+Le dépôt contient toute la chaîne : règles d'écriture, textes, voix, images, montage, son, exports et publication. La branche `main` est la version de référence. Elle est mise à jour à chaque avancée validée (voir [CHANGELOG.md](CHANGELOG.md)).
 
-```
-bash studio/produce.sh episodes/fr_ep03_vitesse     # → exports/fr_ep03_vitesse/
-```
-
-## Ce qu'il y a dedans
+## Comment ça marche
 
 ```
-episodes/<épisode>/
-  engine.py        rendu image par image (pycairo), 1080x1920, 60 i/s, envoyé à ffmpeg/libx264
-  align_voice.py   horodatage mot à mot de la voix (faster-whisper "small") calé sur le texte du script → words.json, timeline.json
-  sound_v3.py      musique et bruitages synthétisés en numpy, calés sur les mots-clés
-  mix_v3.py        voix + musique baissée sous la voix + bruitages
-  voix.mp3         voix finale (ElevenLabs, eleven_multilingual_v2)
-  timeline.json / words.json   minutage produit par align_voice.py
-  render.log       journal du rendu
-tools/
-  export.sh        loudnorm -14 LUFS, encodage H.264/AAC, versions 60 i/s (YouTube) et 30 i/s (TikTok, Instagram, Snapchat)
-  qa_voice.py      contrôle d'une prise : pauses et micro-coupures de 10 à 60 ms
-  shorten_pauses.py  raccourcit les silences de plus de 0,32 s, sans toucher la parole
-  patch_*.py, en_translate.py  modifications appliquées aux moteurs (diesel, lumières, version anglaise)
+sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► montage + son ─► exports ─► publication ─► analyse
+         │        │       │                   │         │                │           │              │
+   script-short  Gemini  align_voice.py     FLUX     studio/           export.sh   *_publish.py  analyse-shorts
+   check_script  TTS     (faster-whisper)   schnell  (HyperFrames)                youtube_upload commentaires-short
 ```
 
-## Refaire un épisode de bout en bout
+| Étape | Outil | Où ça tourne | Validation humaine |
+|---|---|---|---|
+| 1. Choisir un sujet | `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` | cloud | — |
+| 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py` | cloud | **« ok ép. N »** |
+| 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
+| 4. Calage mot à mot | `tools/align_voice.py` | Mac (Hugging Face inaccessible depuis le cloud) | — |
+| 5. Images | FLUX.1 schnell 4 bits (mflux), ~3 min/image | Mac | planche validée |
+| 6. Montage et son | `studio/` : `episode.json` → `produce.sh` | cloud ou Mac | **« ok vidéo ép. N »** |
+| 7. Exports | `tools/export.sh` (60 i/s YouTube, 30 i/s autres, TikTok ≤ 9,8 Mo) | cloud ou Mac | — |
+| 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube et TikTok : kit prêt à publier (audit API en attente) | Mac | jamais sans accord |
+| 9. Analyse | skills `analyse-shorts`, `commentaires-short`, `production/suivi_shorts.csv` | cloud | — |
 
-Il faut Python 3.11 ou plus, ffmpeg, la police Inter Display, et les paquets
-`pip install pycairo numpy soundfile pyloudnorm faster-whisper pillow`.
+## Arborescence
 
 ```
-cd episodes/fr_ep02_diesel
-ffmpeg -i voix.mp3 -ar 44100 -ac 1 voix.wav
-python3 align_voice.py voix.wav                      # → words.json, timeline.json
-python3 sound_v3.py timeline.json musique.wav sfx.wav
-python3 mix_v3.py voix.wav musique.wav sfx.wav mix.wav
-python3 engine.py timeline.json words.json muet.mp4  # environ 15 min sur 2 cœurs
-bash ../../tools/export.sh muet.mp4 mix.wav Ep02_diesel ../../exports/ep02
+.claude/skills/   méthodes réutilisables (écriture, métadonnées, production quotidienne, analyse, commentaires)
+config/           créneaux et cadence de publication (publication.json)
+docs/             modes d'emploi : routine quotidienne, API Instagram/Facebook/TikTok, programmation Chrome
+episodes/<id>/    un dossier par épisode : script.json, episode.json, words.json, timeline.json, statut.json, voix.mp3
+marque/           identité visuelle (photo de profil, bannière, réglages YouTube Studio)
+production/       profil de la chaîne (chaine.md), suivi des chiffres, analyses, commentaires
+site/             pages publiques exigées par les API (confidentialité, conditions)
+studio/           moteur de montage : bibliothèque de scènes HyperFrames, son, rendu (voir studio/README.md)
+sujets/           réserve de sujets
+third_party/      code tiers repris, avec sa licence
+tools/            scripts : contrôle des textes, voix, calage, mixage, export, planning, publication
 ```
 
-Pour contrôler quelques images sans tout rendre :
-`python3 engine.py timeline.json words.json ctl/f --frames 1.0,15.6,17.6`
+## Produire un épisode
 
-## Limites connues
+```bash
+python3 tools/check_script.py episodes/<id>             # 0 ALERTE avant la voix
+python3 tools/voix_gemini.py episodes/<id>              # voix.mp3 (YouTube)
+python3 tools/voix_gemini.py episodes/<id> --tiktok     # voix_tiktok.mp3
+python3 tools/align_voice.py episodes/<id>/script.json episodes/<id>/voix.mp3   # sur le Mac
+bash studio/render.sh episodes/<id> apercu.mp4 --fps 10 --quality draft          # brouillon, ~1 min
+bash studio/produce.sh episodes/<id>                    # → exports/<id>/
+```
 
-- Il y a un moteur par épisode, encore modifié à la main. C'est le chantier n°1.
-- Les voix ElevenLabs viennent du compte gratuit. Ce compte est bloqué en partie et ne donne pas le droit à un usage commercial.
-- Il n'y a pas encore de publication automatique.
+Détail du format `episode.json` : [studio/README.md](studio/README.md). Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
+
+## Installation
+
+- **Cloud (Claude Code)** : Node 22+, Python 3.11+, ffmpeg, police Inter Display. `cd studio && npm ci`.
+- **Mac (Apple Silicon, 16 Go)** : `pip install -r tools/requirements_mac.txt` ; mflux pour FLUX ; tâches longues sous `caffeinate -i`, une seule tâche lourde à la fois (FLUX prend 15 Go).
+- **Secrets** : jamais dans le dépôt. Jetons dans `~/.config/shorts-factory/` sur le Mac ; clé Gemini injectée par le proxy du cloud (sinon `GEMINI_API_KEY`).
+
+## Licences des briques
+
+| Brique | Licence | Usage commercial |
+|---|---|---|
+| HyperFrames (montage) | Apache 2.0 | oui |
+| FLUX.1 schnell (images) | Apache 2.0 | oui |
+| faster-whisper (calage) | MIT | oui |
+| Chatterbox (voix de repli) | MIT | oui |
+| Gemini TTS (voix) | conditions de l'API Google | à vérifier avant revente |
+| Musique et bruitages | synthétisés par `studio/sound.py` | oui |
+
+Exclus : Remotion (licence entreprise), XTTS, F5-TTS, Fish Audio, MiniMax H3 (non commerciaux ou interdits en UE/US).
+
+## Règles qui ne bougent pas
+
+- Un short = une idée, un chiffre, aucun calcul. Écrit pour l'oreille (skill `script-short`, §4 bis).
+- Accroche < 3 s avec une image forte. Fin = question-titre de l'épisode suivant.
+- Jamais d'écran vide, zone sûre respectée (`SAFE_ZONE=1` en brouillon).
+- Mention « contenu synthétique » = Oui. Rien n'est publié sans « ok vidéo ép. N ».

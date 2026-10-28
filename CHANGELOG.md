@@ -1,0 +1,28 @@
+# Historique
+
+Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
+
+## 2026-10-28
+- Dépôt regroupé : toutes les branches de travail fusionnées dans une seule branche, puis dans `main`. Nouveau README (chaîne complète, installation, licences), CLAUDE.md (règles de tenue du dépôt).
+- Voix de la série : Gemini TTS, voix Kore (`tools/voix_gemini.py`), choisie à l'aveugle. Chatterbox devient le repli.
+- Images : direction photoréaliste FLUX.1 schnell validée ; élément `photo` dans le studio (zoom lent, à-coup, chaleur).
+- Écriture pour l'oreille : 11 règles (script-short §4 bis) et contrôles « oral » dans `check_script.py`.
+- Fin de chaque short = question-titre de l'épisode suivant. Deux montages : YouTube ≤ 30 s, TikTok 35-45 s.
+- Ép. 6 (clim ou vitres) v3 validé, ép. 7 à 10 réécrits (v3).
+
+## 2026-10-24
+- Ép. 7 (choc à 30 mph) et ép. 8 (vitesses) en brouillon.
+
+## 2026-10-23
+- Ép. 4 (freinage) et ép. 5 (couple) publiés. Publication Instagram et Facebook par API, kit prêt à publier pour YouTube et TikTok.
+- Profil de chaîne centralisé (`production/chaine.md`), skills `commentaires-short` et `analyse-shorts`.
+
+## 2026-10-22
+- Ép. 3 (vitesse) publié sur YouTube, puis Instagram, TikTok, Facebook. Identité visuelle Under the Hood (`marque/`).
+- Production quotidienne planifiée, double validation texte + vidéo.
+
+## 2026-10-20
+- Bibliothèque de scènes HyperFrames (`studio/`) : un épisode = un `episode.json`, plus de code par épisode.
+
+## 2026-10-19
+- Import initial : ép. 1 et 2 (FR/EN), moteurs pycairo par épisode.

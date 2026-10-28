@@ -1,0 +1,11 @@
+# Tenir ce dépôt
+
+Ce dépôt doit pouvoir être repris (ou vendu) tel quel : `main` = état réel de la chaîne, à jour.
+
+- Travailler sur une branche, puis fusionner dans `main` dès qu'une avancée est validée par h (texte, vidéo, outil qui marche). Pas de branche qui traîne plus d'une journée.
+- À chaque fusion : une ligne en haut de `CHANGELOG.md` ; mettre à jour `README.md` si une étape, un outil ou une licence change.
+- Un outil nouveau = un script dans `tools/` avec son usage en tête de fichier, et sa ligne dans le tableau du README. Pas de script qui ne vit que sur le Mac ou dans un fil.
+- Jamais de secret dans le dépôt (jetons, clés, mots de passe) : `~/.config/shorts-factory/` sur le Mac, proxy dans le cloud.
+- Vérifier la licence d'usage commercial avant d'ajouter une brique ; la noter dans le tableau du README.
+- Gros fichiers (vidéos, images de travail) hors du dépôt, sauf `voix.mp3` et les images retenues d'un épisode (`episodes/<id>/images/`).
+- Avant de travailler : lire `/mnt/project-files/lecons.md` en entier et la fin de `/mnt/project-files/journal.md`.
