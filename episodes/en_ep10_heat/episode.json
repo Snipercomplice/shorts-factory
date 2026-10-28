@@ -1,0 +1,509 @@
+{
+  "id": "en_ep10_heat",
+  "title": "Where does most of your gas money go?",
+  "fps": 60,
+  "theme": {
+    "bg": "#140b08",
+    "bg2": "#3a1608",
+    "yellow": "#FF6B1A"
+  },
+  "overlays": [
+    "dust",
+    "captions",
+    "vignette",
+    "grain"
+  ],
+  "sound": {
+    "auto": "sobre",
+    "music": {
+      "progression": 4,
+      "transpose": -4,
+      "seed": 64
+    },
+    "cues": [
+      {
+        "sfx": "hum",
+        "at": {
+          "line": "chaleur"
+        },
+        "dur": 3.0,
+        "gain": 0.3
+      }
+    ]
+  },
+  "captions": {
+    "max_width": 560,
+    "max_chars": 14
+  },
+  "shots": [
+    {
+      "id": "choc",
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "$10 OF GAS",
+              "size": 96,
+              "weight": 900,
+              "at": 0,
+              "instant": true
+            }
+          ]
+        },
+        {
+          "type": "pop",
+          "text": "$7 NEVER MOVE YOU",
+          "color": "red",
+          "y": 390,
+          "size": 96,
+          "at": {
+            "word": "seven",
+            "line": "hook",
+            "offset": -0.05
+          }
+        },
+        {
+          "type": "holo",
+          "y": 780,
+          "scale": 0.78,
+          "cam": {
+            "yaw": -30,
+            "pitch": 14,
+            "dist": 8.2
+          },
+          "spin": 3,
+          "wheels": 14,
+          "fade": 0,
+          "changes": [
+            {
+              "at": 0.1,
+              "dist": 7.2,
+              "duration": 2.2
+            }
+          ],
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0
+            }
+          ],
+          "accent": "#ff3b2f"
+        }
+      ]
+    },
+    {
+      "id": "titre",
+      "from": {
+        "line": "titre"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 260,
+          "lines": [
+            {
+              "text": "WHERE DOES",
+              "size": 84,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**YOUR GAS MONEY** GO?",
+              "size": 74,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 560,
+          "at": 0,
+          "vmax": 10,
+          "labelw": 300,
+          "rows": [
+            {
+              "label": "YOU PAY",
+              "value": 10,
+              "text": "$10",
+              "color": "text2",
+              "at": 0
+            },
+            {
+              "label": "MOVES YOU",
+              "value": 3,
+              "text": "$2-3",
+              "color": "yellow",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chaleur",
+      "from": {
+        "line": "chaleur"
+      },
+      "elements": [
+        {
+          "type": "pop",
+          "text": "HEAT",
+          "color": "red",
+          "y": 270,
+          "size": 150,
+          "at": 0
+        },
+        {
+          "type": "holo",
+          "y": 760,
+          "scale": 0.84,
+          "cam": {
+            "yaw": 35,
+            "pitch": 18,
+            "dist": 6.4
+          },
+          "spin": 0,
+          "wheels": 0,
+          "fade": 0,
+          "changes": [],
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0
+            }
+          ],
+          "accent": "#ff3b2f"
+        }
+      ]
+    },
+    {
+      "id": "sorties",
+      "from": {
+        "line": "sorties"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 240,
+          "lines": [
+            {
+              "text": "TAILPIPE",
+              "size": 84,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "+ RADIATOR",
+              "size": 84,
+              "weight": 900,
+              "at": {
+                "word": "radiator",
+                "line": "sorties",
+                "offset": -0.1
+              }
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 760,
+          "scale": 0.84,
+          "cam": {
+            "yaw": 150,
+            "pitch": 14,
+            "dist": 7.0
+          },
+          "spin": -4,
+          "wheels": 0,
+          "fade": 0,
+          "changes": [],
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0
+            }
+          ],
+          "accent": "#ff3b2f"
+        },
+        {
+          "type": "text",
+          "y": 1000,
+          "lines": [
+            {
+              "text": "NOT THE WHEELS",
+              "size": 64,
+              "weight": 900,
+              "at": {
+                "word": "wheels",
+                "line": "sorties",
+                "offset": -0.2
+              },
+              "color": "text2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capot",
+      "from": {
+        "line": "capot"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "THAT HOT HOOD?",
+              "size": 90,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**YOU PAID FOR IT**",
+              "size": 96,
+              "weight": 900,
+              "at": {
+                "word": "paid",
+                "line": "capot",
+                "offset": -0.15
+              }
+            }
+          ]
+        },
+        {
+          "type": "holo",
+          "y": 780,
+          "scale": 0.8,
+          "cam": {
+            "yaw": -10,
+            "pitch": 30,
+            "dist": 7.0
+          },
+          "spin": 2,
+          "wheels": 0,
+          "fade": 0,
+          "changes": [],
+          "highlight": [
+            {
+              "part": "engine",
+              "at": 0
+            }
+          ],
+          "accent": "#ff3b2f"
+        }
+      ]
+    },
+    {
+      "id": "restes",
+      "from": {
+        "line": "restes"
+      },
+      "elements": [
+        {
+          "type": "pop",
+          "text": "LEFTOVERS",
+          "color": "text2",
+          "y": 270,
+          "size": 130,
+          "at": 0
+        },
+        {
+          "type": "holo",
+          "y": 760,
+          "scale": 0.84,
+          "cam": {
+            "yaw": -25,
+            "pitch": 12,
+            "dist": 7.2
+          },
+          "spin": 0,
+          "wheels": 6,
+          "fade": 0,
+          "changes": [],
+          "highlight": [
+            {
+              "part": "wheels",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roues",
+      "from": {
+        "line": "roues"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "ONLY",
+              "size": 84,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**$2-3 OUT OF $10**",
+              "size": 100,
+              "weight": 900,
+              "at": 0
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 560,
+          "at": 0,
+          "vmax": 10,
+          "labelw": 300,
+          "rows": [
+            {
+              "label": "LOST",
+              "value": 10,
+              "text": "$7+",
+              "color": "red",
+              "at": 0
+            },
+            {
+              "label": "MOVES YOU",
+              "value": 3,
+              "text": "$2-3",
+              "color": "yellow",
+              "at": {
+                "word": "push",
+                "line": "roues",
+                "offset": -0.15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrique",
+      "from": {
+        "line": "electrique"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 250,
+          "lines": [
+            {
+              "text": "ELECTRIC CAR",
+              "size": 90,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "**ABOUT $9 OF $10**",
+              "size": 92,
+              "weight": 900,
+              "at": {
+                "word": "nine",
+                "line": "electrique",
+                "offset": -0.15
+              }
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 560,
+          "at": 0,
+          "vmax": 10,
+          "labelw": 300,
+          "rows": [
+            {
+              "label": "GAS CAR",
+              "value": 3,
+              "text": "$2-3",
+              "color": "text2",
+              "at": 0
+            },
+            {
+              "label": "ELECTRIC",
+              "value": 9,
+              "text": "~$9",
+              "color": "yellow",
+              "at": {
+                "word": "nine",
+                "line": "electrique",
+                "offset": -0.15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "from": {
+        "line": "question"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "y": 260,
+          "lines": [
+            {
+              "text": "DID YOU THINK",
+              "size": 84,
+              "weight": 900,
+              "at": 0,
+              "color": "text2"
+            },
+            {
+              "text": "**MORE OF YOUR $10**",
+              "size": 92,
+              "weight": 900,
+              "at": 0
+            },
+            {
+              "text": "MOVED YOU?",
+              "size": 84,
+              "weight": 900,
+              "at": {
+                "word": "moved",
+                "line": "question",
+                "offset": -0.15
+              }
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "y": 700,
+          "at": 0,
+          "vmax": 10,
+          "labelw": 300,
+          "rows": [
+            {
+              "label": "YOU PAY",
+              "value": 10,
+              "text": "$10",
+              "color": "text2",
+              "at": 0
+            },
+            {
+              "label": "MOVES YOU",
+              "value": 3,
+              "text": "$2-3",
+              "color": "yellow",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
