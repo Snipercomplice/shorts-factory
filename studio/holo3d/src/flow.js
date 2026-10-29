@@ -64,7 +64,7 @@ export class Flow {
       pts.push([0.3, y0, 1.0], [0.0, y0 - 0.02, 0.75]);
       for (let k = 0; k <= 26; k++) {   // tourbillon dans l'habitacle
         const a = ph + k * 0.42, r = 0.18 + 0.12 * Math.sin(k * 0.35 + i);
-        pts.push([-0.35 + 0.28 * Math.cos(a) - k * 0.012, 0.95 + r * Math.sin(a) * 0.9, 0.2 + 0.28 * Math.sin(a * 0.5 + i)]);
+        pts.push([-0.35 + 0.42 * Math.cos(a) - k * 0.012, 1.05 + r * Math.sin(a) * 0.6, 0.15 + 0.4 * Math.sin(a * 0.5 + i)]);
       }
       pts.push([-1.0, 1.15, 0.8], [-1.4, 1.2, 1.15]);
       for (let x = -1.8; x >= -9; x -= 0.3) {   // sillage : volutes qui s'élargissent

@@ -244,7 +244,7 @@
     "grid": 0,
     "pool": 0.35,
     "lights": 1,
-    "flow": 1,
+    "flow": 0.5,
     "flow_speed": 2.2,
     "exposure": 1.0,
     "id": "parachute",
@@ -252,23 +252,30 @@
      "line": "parachute"
     },
     "cam": {
-     "preset": "door",
-     "yaw": 68,
-     "pitch": 24,
-     "dist": 6.6
+     "preset": "top",
+     "yaw": 80,
+     "pitch": 55,
+     "dist": 9.6,
+     "ty": 0.5,
+     "tx": -0.3
     },
     "cam_to": {
-     "preset": "door",
-     "yaw": 74,
-     "pitch": 20,
-     "dist": 5.8
+     "preset": "top",
+     "yaw": 86,
+     "pitch": 52,
+     "dist": 8.6,
+     "ty": 0.5,
+     "tx": -0.3
     },
     "move_dur": 3.4,
     "window": 1,
     "window_from": 1,
     "flow_open": 1,
     "flow_open_from": 1,
-    "reflect": 0.1
+    "reflect": 0.1,
+    "hide": [
+     "roof"
+    ]
    },
    {
     "look": "solid",
@@ -323,7 +330,7 @@
     "grid": 0,
     "pool": 0.35,
     "lights": 1,
-    "flow": 0.6,
+    "flow": 0.5,
     "flow_speed": 2.2,
     "exposure": 1.0,
     "id": "moteur",
@@ -332,22 +339,27 @@
     },
     "cam": {
      "preset": "hood",
-     "dist": 7.0,
-     "pitch": 18
+     "dist": 6.0,
+     "pitch": 34,
+     "yaw": 34
     },
     "cam_to": {
      "preset": "hood",
-     "dist": 6.2,
-     "pitch": 16
+     "dist": 5.2,
+     "pitch": 30,
+     "yaw": 28
     },
     "move_dur": 2.8,
     "window": 1,
     "window_from": 1,
     "flow_open": 0,
     "flow_open_from": 0,
-    "heat": 0.8,
+    "heat": 1,
     "fx_in": 0.4,
-    "reflect": 0.1
+    "reflect": 0.1,
+    "hide": [
+     "hood_all"
+    ]
    },
    {
     "look": "solid",
@@ -424,7 +436,7 @@
     "city": 1,
     "reflect": 0.1,
     "hide": [
-     "hood"
+     "hood_all"
     ]
    },
    {
