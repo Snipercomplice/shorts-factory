@@ -55,6 +55,18 @@
       "line": "partage",
       "offset": -0.1
      }
+    },
+    {
+     "at": {
+      "word": "Turning",
+      "line": "pomper_appris",
+      "offset": -0.1
+     },
+     "out": {
+      "word": "nothing",
+      "line": "pomper_appris",
+      "offset": -0.25
+     }
     }
    ],
    "keys": [
@@ -133,7 +145,8 @@
       "s": 0.8,
       "dur": 1.9
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -171,7 +184,8 @@
       "s": 1.1,
       "dur": 1.2
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -201,7 +215,8 @@
       "s": 1.4,
       "dur": 1.0
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -253,7 +268,101 @@
       "s": 1.0,
       "dur": 1.2
      }
+    ],
+    "day": true,
+    "t0_at": {
+     "word": "and",
+     "line": "bloque",
+     "offset": -0.1
+    }
+   },
+   {
+    "at": {
+     "word": "Turning",
+     "line": "pomper_appris",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "day": true,
+    "turn": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "word": "Turning",
+       "line": "pomper_appris",
+       "offset": 0.1
+      },
+      "v": -120,
+      "dur": 0.6
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "wheel",
+       "line": "pomper_appris"
+      },
+      "s": 1.1,
+      "dur": 1.0
+     }
     ]
+   },
+   {
+    "at": {
+     "word": "nothing",
+     "line": "pomper_appris",
+     "offset": -0.25
+    },
+    "kind": "top",
+    "speed": 500,
+    "dec_lock": 108,
+    "y_obs": 420,
+    "y_start": 1750,
+    "brake_at": {
+     "word": "and",
+     "line": "bloque",
+     "offset": -0.1
+    },
+    "steer_at": {
+     "word": "Turning",
+     "line": "pomper_appris"
+    },
+    "label_at": {
+     "word": "nothing",
+     "line": "pomper_appris"
+    },
+    "lanes": [
+     {
+      "x": 540,
+      "w": 560,
+      "mode": "lock",
+      "label": "WHEELS LOCKED"
+     }
+    ],
+    "label_y": 250,
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 900,
+      "s": 1.15
+     }
+    ],
+    "day": true,
+    "t0_at": {
+     "word": "and",
+     "line": "bloque",
+     "offset": -0.1
+    }
    },
    {
     "at": {
@@ -288,7 +397,8 @@
       "s": 1.2,
       "dur": 1.2
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -322,7 +432,8 @@
       "s": 1.6,
       "dur": 1.0
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -546,7 +657,8 @@
       "y": 860,
       "s": 1.0
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -583,7 +695,8 @@
       "s": 1.18,
       "dur": 1.0
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -645,7 +758,8 @@
       "y": 1000,
       "s": 1.05
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -716,7 +830,8 @@
       "y": 960,
       "s": 1.0
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -762,7 +877,8 @@
       "s": 1.25,
       "dur": 1.4
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -781,7 +897,8 @@
       "y": 860,
       "s": 1.0
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
@@ -814,7 +931,8 @@
       "s": 0.8,
       "dur": 2.2
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {

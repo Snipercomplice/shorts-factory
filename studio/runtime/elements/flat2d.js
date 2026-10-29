@@ -9,6 +9,16 @@
     cream: "#F4F1EA", cream2: "#D9D3C4", orange: "#FF6B1A", orange2: "#C9480B", cold: "#6FD3F7", cold2: "#2E8DB8",
     glass: "#1A2638", snow: "#DDE5EE", snow2: "#B9C7D6", road: "#1B2638" };
   const S = (tag, attrs, parent) => HF.svg(tag, attrs, parent);
+  // palette « jour » (ép. 10, recette des shorts explicatifs viraux : décor clair, ciel bleu) ; `day: true` sur un plan
+  const DAY = { sky0: "#3F8FD8", sky1: "#9FD3F5", far: "#7FB0D6", walk: "#C4CCD8", road: "#545D6D", verge: "#78A65A",
+    floor: "#2B5E96", inset: "#3A86D0", inset2: "#2C6CB0" };
+  const backdrop = (g, sh) => {
+    if (!sh.day) return S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
+    const defs = S("defs", {}, g);
+    const id = "f2rad" + (++gid), rg = S("radialGradient", { id, cx: 0.5, cy: 0.42, r: 0.75 }, defs);
+    S("stop", { offset: 0, "stop-color": "#8CCBF5" }, rg); S("stop", { offset: 1, "stop-color": DAY.inset2 }, rg);
+    return S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: `url(#${id})` }, g);
+  };
   const clamp = HF.clamp, lerp = (a, b, u) => a + (b - a) * u;
   const ease = { out: (u) => 1 - (1 - u) ** 3, io: (u) => (u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2),
     back: (u) => 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2, in: (u) => u ** 3 };
@@ -252,13 +262,13 @@
 
   // ---------------------------------------------------------------- graphe : température du moteur selon le temps
   function graph(g, sh) {
-    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
+    backdrop(g, sh);
     const X0 = 150, Y0 = 1180, W = 800, H = 570;   // origine en bas à gauche
     const axes = S("path", { d: `M${X0} ${Y0 - H - 30} L${X0} ${Y0} L${X0 + W + 20} ${Y0}`, fill: "none", stroke: C.cream, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
     const axLen = H + 30 + W + 20;
     axes.setAttribute("stroke-dasharray", `${axLen} ${axLen}`);
-    const xl = S("text", { x: X0 + W + 20, y: Y0 - 24, "text-anchor": "end", fill: C.fog, ...font(38, 800), "letter-spacing": 3 }, g); xl.textContent = sh.x_label || "TIME";
-    const yl = S("text", { x: X0 - 40, y: Y0 - H - 50, fill: C.fog, ...font(38, 800), "letter-spacing": 3 }, g); yl.textContent = sh.y_label || "ENGINE TEMP";
+    const xl = S("text", { x: X0 + W + 20, y: Y0 - 24, "text-anchor": "end", fill: sh.day ? C.cream : C.fog, ...font(38, 800), "letter-spacing": 3 }, g); xl.textContent = sh.x_label || "TIME";
+    const yl = S("text", { x: X0 - 40, y: Y0 - H - 50, fill: sh.day ? C.cream : C.fog, ...font(38, 800), "letter-spacing": 3 }, g); yl.textContent = sh.y_label || "ENGINE TEMP";
     const icons = S("g", {}, g);   // flocon en bas, flamme en haut de l'axe vertical
     S("path", { d: `M${X0 - 60} ${Y0 - 40}l24 0m-12 -12l0 24m-8.5 -20.5l17 17m0 -17l-17 17`, stroke: C.cold, "stroke-width": 4, "stroke-linecap": "round" }, icons);
     const band = S("rect", { x: X0 + 6, y: Y0 - H, width: W, height: 110, fill: C.cream, opacity: 0 }, g);
@@ -270,7 +280,7 @@
         const p0 = pts[i - 2] || pts[i - 1], p1 = pts[i - 1], p2 = pts[i], p3 = pts[i + 1] || p2;
         d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
       }
-      const col = c.color === "orange" ? C.orange : c.color === "fog" ? C.fog : C.cream;
+      const col = c.color === "orange" ? C.orange : c.color === "fog" ? (sh.day ? "#1E4A80" : C.fog) : C.cream;
       const path = S("path", { d, fill: "none", stroke: col, "stroke-width": c.width || 12, "stroke-linecap": "round" }, g);
       const len = path.getTotalLength();
       const head = S("circle", { r: (c.width || 12) * 1.2, fill: col }, g);
@@ -376,7 +386,7 @@
 
   // ---------------------------------------------------------------- téléphone : envoyer la vidéo
   function phone(g, sh) {
-    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
+    backdrop(g, sh);
     const ph = S("g", {}, g);
     S("rect", { x: 300, y: 330, width: 480, height: 940, rx: 64, fill: C.slate }, ph);
     S("rect", { x: 324, y: 354, width: 432, height: 892, rx: 46, fill: C.night2 }, ph);
@@ -474,8 +484,8 @@
   function road(g, sh) {
     const defs = S("defs", {}, g);
     const world = S("g", {}, g);
-    S("rect", { x: -400, y: -600, width: 1880, height: 2400, fill: grad(defs, [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]]) }, world);
-    const stars = S("g", {}, world);
+    S("rect", { x: -400, y: -600, width: 1880, height: 2400, fill: sh.day ? grad(defs, [[0, DAY.sky0], [1, DAY.sky1]]) : grad(defs, [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]]) }, world);
+    const stars = S("g", { opacity: sh.day ? 0 : 1 }, world);
     const sr = HF.rng(13);
     for (let i = 0; i < 34; i++) S("circle", { cx: sr() * 1080, cy: 260 + sr() * 560, r: 1.2 + sr() * 2, fill: C.cream, opacity: 0.2 + sr() * 0.45 }, stars);
     const far = S("g", {}, world);
@@ -484,14 +494,14 @@
       let x = k * 1080;
       while (x < (k + 1) * 1080) {
         const w = 80 + fr() * 120, h = 160 + fr() * 300;
-        S("rect", { x, y: 1180 - h, width: w - 10, height: h + 60, fill: "#16223A" }, far);
+        S("rect", { x, y: 1180 - h, width: w - 10, height: h + 60, fill: sh.day ? DAY.far : "#16223A" }, far);
         for (let wy = 1200 - h; wy < 1150; wy += 46) for (let wx = x + 14; wx < x + w - 34; wx += 36)
-          if (fr() < 0.28) S("rect", { x: wx, y: wy, width: 16, height: 22, rx: 3, fill: "#F2D9A6", opacity: 0.25 + fr() * 0.5 }, far);
+          if (fr() < 0.28) S("rect", { x: wx, y: wy, width: 16, height: 22, rx: 3, fill: sh.day ? "#E6F2FB" : "#F2D9A6", opacity: (sh.day ? 0.35 : 0.25) + fr() * 0.5 }, far);
         x += w;
       }
     }
     // réverbères (parallaxe 1)
-    const lamps = S("g", {}, world);
+    const lamps = S("g", { opacity: sh.day ? 0 : 1 }, world);
     for (let i = -4; i < 16; i++) {
       const x = i * 520;
       S("rect", { x, y: 900, width: 12, height: 340, fill: C.slate2 }, lamps);
@@ -499,11 +509,11 @@
       S("ellipse", { cx: x + 74, cy: 880, rx: 22, ry: 8, fill: "#F2D9A6" }, lamps);
       S("path", { d: `M${x + 54} 884 L${x - 40} 1236 L${x + 190} 1236 L${x + 94} 884 Z`, fill: "#F2D9A6", opacity: 0.05 }, lamps);
     }
-    S("rect", { x: -400, y: 1232, width: 1880, height: 40, fill: C.slate2 }, world);
-    S("rect", { x: -400, y: 1272, width: 1880, height: 700, fill: C.road }, world);
+    S("rect", { x: -400, y: 1232, width: 1880, height: 40, fill: sh.day ? DAY.walk : C.slate2 }, world);
+    S("rect", { x: -400, y: 1272, width: 1880, height: 700, fill: sh.day ? DAY.road : C.road }, world);
     const dashes = S("g", {}, world);
     for (let i = -6; i < 30; i++) S("rect", { x: i * 180, y: 1470, width: 96, height: 12, rx: 6, fill: C.cream, opacity: 0.5 }, dashes);
-    S("rect", { x: -400, y: 1660, width: 1880, height: 1400, fill: "#1F2D45" }, world);
+    S("rect", { x: -400, y: 1660, width: 1880, height: 1400, fill: sh.day ? DAY.verge : "#1F2D45" }, world);
     const skid = S("path", { d: "", stroke: "#05080D", "stroke-width": 18, "stroke-linecap": "round", fill: "none", opacity: 0.85 }, world);
     const leadG = S("g", {}, world);
     const lead = car(leadG, { color: C.mist, shade: C.slate2 });
@@ -512,8 +522,8 @@
     const glowL = S("ellipse", { rx: 70, ry: 40, fill: "#E0475B", opacity: 0 }, world);
     return (t) => {
       const sc = sh.car_scale ?? 0.62;
-      const meD = travel(t - (sh.t0 ?? sh.at), { speed: sh.speed || 900, brake_at: sh.brake_at != null ? sh.brake_at - (sh.t0 ?? sh.at) : null, dec: sh.dec || 700 });
-      const leadD = (sh.gap ?? 900) + travel(t - (sh.t0 ?? sh.at), { speed: sh.speed || 900, brake_at: sh.lead_stop_at != null ? sh.lead_stop_at - (sh.t0 ?? sh.at) : null, dec: sh.lead_dec || 2600 });
+      const meD = travel(t - (sh.t0_at ?? sh.t0 ?? sh.at), { speed: sh.speed || 900, brake_at: sh.brake_at != null ? sh.brake_at - (sh.t0_at ?? sh.t0 ?? sh.at) : null, dec: sh.dec || 700 });
+      const leadD = (sh.gap ?? 900) + travel(t - (sh.t0_at ?? sh.t0 ?? sh.at), { speed: sh.speed || 900, brake_at: sh.lead_stop_at != null ? sh.lead_stop_at - (sh.t0_at ?? sh.t0 ?? sh.at) : null, dec: sh.lead_dec || 2600 });
       const camX = meD;   // caméra qui suit la voiture crème
       const baseX = sh.car_x ?? 60;
       far.setAttribute("transform", `translate(${-((camX * 0.2) % 1080)} 0)`);
@@ -525,11 +535,11 @@
       leadG.setAttribute("transform", `translate(${lx} ${y}) scale(${sc})`);
       const leadBrake = sh.lead_stop_at != null && t >= sh.lead_stop_at ? 1 : 0;
       const meBrake = sh.brake_at != null && t >= sh.brake_at ? 1 : 0;
-      lead.set(t, { lights: 1, brake: leadBrake, roll: leadD / sc, run: 0 });
-      me.set(t, { lights: 1, brake: meBrake, roll: (sh.lock_at != null && t > sh.lock_at ? travel(sh.lock_at - (sh.t0 ?? sh.at), { speed: sh.speed || 900 }) : meD) / sc, run: 0 });
+      lead.set(t, { lights: sh.day ? 0 : 1, brake: leadBrake, roll: leadD / sc, run: 0 });
+      me.set(t, { lights: sh.day ? 0 : 1, brake: meBrake, roll: (sh.lock_at != null && t > sh.lock_at ? travel(sh.lock_at - (sh.t0_at ?? sh.t0 ?? sh.at), { speed: sh.speed || 900 }) : meD) / sc, run: 0 });
       glowL.setAttribute("cx", lx + 20 * sc); glowL.setAttribute("cy", y + 182 * sc);
       glowL.setAttribute("opacity", 0.45 * leadBrake * (0.85 + 0.15 * Math.sin(t * 9)));
-      skid.setAttribute("d", sh.lock_at != null && t > sh.lock_at ? `M${baseX + (170 * sc) - (meD - travel(sh.lock_at - (sh.t0 ?? sh.at), { speed: sh.speed || 900, brake_at: sh.brake_at - (sh.t0 ?? sh.at), dec: sh.dec || 700 }))} ${y + 304 * sc} L${baseX + 170 * sc} ${y + 304 * sc}` : "");
+      skid.setAttribute("d", sh.lock_at != null && t > sh.lock_at ? `M${baseX + (170 * sc) - (meD - travel(sh.lock_at - (sh.t0_at ?? sh.t0 ?? sh.at), { speed: sh.speed || 900, brake_at: sh.brake_at - (sh.t0_at ?? sh.t0 ?? sh.at), dec: sh.dec || 700 }))} ${y + 304 * sc} L${baseX + 170 * sc} ${y + 304 * sc}` : "");
     };
   }
 
@@ -537,8 +547,8 @@
   // press : images clés [{at, v}] (0 = pédale haute, 1 = enfoncée) ; ghost_at : pied fantôme en pointillé qui pompe
   // (ce qu'on croit) ; buzz_at : la pédale vibre (l'ABS travaille) ; lift_at : [t…] le pied se lève (orange = perdu)
   function pedal(g, sh) {
-    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
-    S("path", { d: "M-400 1260 L1480 1180 L1480 2000 L-400 2000 Z", fill: "#121C2E" }, g);   // plancher
+    backdrop(g, sh);
+    S("path", { d: "M-400 1260 L1480 1180 L1480 2000 L-400 2000 Z", fill: sh.day ? DAY.floor : "#121C2E" }, g);   // plancher
     S("path", { d: "M-400 1260 L1480 1180", stroke: C.slate2, "stroke-width": 8 }, g);
     // tablier + axe de la pédale
     S("rect", { x: 560, y: 300, width: 520, height: 70, rx: 18, fill: C.slate }, g);
@@ -588,12 +598,12 @@
 
   // ---------------------------------------------------------------- gros plan : roue, disque, étrier qui pulse
   function wheel(g, sh) {
-    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
-    const grid = S("g", { opacity: 0.06 }, g);
+    backdrop(g, sh);
+    const grid = S("g", { opacity: sh.day ? 0 : 0.06 }, g);
     for (let x = 0; x <= 1080; x += 60) S("rect", { x, y: 0, width: 2, height: 1920, fill: C.cream }, grid);
     for (let y = 0; y <= 1920; y += 60) S("rect", { x: 0, y, width: 1080, height: 2, fill: C.cream }, grid);
     const CX = 540, CY = 860, R = 330;
-    S("rect", { x: -400, y: CY + R, width: 1880, height: 1200, fill: C.road }, g);
+    S("rect", { x: -400, y: CY + R, width: 1880, height: 1200, fill: sh.day ? DAY.road : C.road }, g);
     const dashes = S("g", {}, g);
     for (let i = -8; i < 16; i++) S("rect", { x: i * 220, y: CY + R + 90, width: 110, height: 14, rx: 7, fill: C.cream, opacity: 0.45 }, dashes);
     const rot = S("g", {}, g);
@@ -657,11 +667,11 @@
     return { g, wheels, lightsR };
   }
   function top(g, sh) {
-    S("rect", { x: -600, y: -900, width: 2280, height: 3600, fill: "#152033" }, g);   // bas-côtés
+    S("rect", { x: -600, y: -900, width: 2280, height: 3600, fill: sh.day ? DAY.verge : "#152033" }, g);   // bas-côtés
     const L = (sh.lanes || [{ x: 540, mode: "abs" }]).map((ln, i) => {
       const W = ln.w || 460, X = ln.x;
       const lg = S("g", {}, g);
-      S("rect", { x: X - W / 2, y: -900, width: W, height: 3600, fill: C.road }, lg);
+      S("rect", { x: X - W / 2, y: -900, width: W, height: 3600, fill: sh.day ? DAY.road : C.road }, lg);
       S("rect", { x: X - W / 2 - 10, y: -900, width: 10, height: 3600, fill: C.slate2 }, lg);
       S("rect", { x: X + W / 2, y: -900, width: 10, height: 3600, fill: C.slate2 }, lg);
       const dash = S("g", {}, lg);
@@ -680,7 +690,7 @@
     });
     const y0 = sh.y_start ?? 1500;
     return (t) => {
-      const t0 = sh.t0 ?? sh.at;
+      const t0 = sh.t0_at ?? sh.t0 ?? sh.at;
       for (const l of L) {
         const mode = l.ln.mode;
         const dec = mode === "lock" ? (sh.dec_lock || 520) : (sh.dec || 900);
@@ -726,7 +736,7 @@
     S("rect", { x: -26, y: -120, width: 52, height: 220, rx: 18, fill: C.slate }, g);
     const fill = S("rect", { x: -26, y: 100, width: 52, height: 0, rx: 18, fill: C.cream }, g);
     const tx = S("text", { y: 200, "text-anchor": "middle", fill: C.cream, ...font(44, 900), "letter-spacing": 2 }, g);
-    const ic = S("text", { y: -170, "text-anchor": "middle", fill: C.fog, ...font(34, 800), "letter-spacing": 4 }, g); ic.textContent = "BRAKE";
+    const ic = S("text", { y: -170, "text-anchor": "middle", fill: C.cream, ...font(34, 800), "letter-spacing": 4 }, g); ic.textContent = "BRAKE";
     HF.onTick((t) => {
       let vis = prog(t, p.at, 0.35, ease.back) * (p.out != null ? 1 - prog(t, p.out, 0.25) : 1);
       for (const h of p.hide || []) if (t >= h.at && t < h.out) vis = 0;
@@ -758,7 +768,33 @@
     };
   }
 
-  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard };
+  // ---------------------------------------------------------------- volant tenu par deux mains : `turn` [{at, v}] en degrés
+  function steering(g, sh) {
+    backdrop(g, sh);
+    S("rect", { x: -400, y: 1250, width: 1880, height: 900, fill: sh.day ? DAY.floor : "#121C2E" }, g);   // tableau de bord
+    S("rect", { x: 440, y: 1000, width: 200, height: 320, rx: 30, fill: C.slate }, g);   // colonne
+    const wh = S("g", {}, g);
+    S("circle", { cx: 540, cy: 860, r: 330, fill: "none", stroke: C.slate, "stroke-width": 64 }, wh);
+    S("circle", { cx: 540, cy: 860, r: 330, fill: "none", stroke: C.slate2, "stroke-width": 16, opacity: 0.6 }, wh);
+    for (const a of [90, 210, 330]) S("rect", { x: 520, y: 860, width: 40, height: 300, rx: 18, fill: C.slate, transform: `rotate(${a - 90} 540 860)` }, wh);
+    S("circle", { cx: 540, cy: 860, r: 96, fill: C.slate2 }, wh);
+    S("rect", { x: 524, y: 520, width: 32, height: 26, rx: 8, fill: C.cream }, wh);   // repère du haut
+    const hand = (x) => {
+      const h = S("g", {}, wh);
+      S("rect", { x: x - 70, y: 800, width: 140, height: 160, rx: 60, fill: "#E7B892" }, h);
+      for (let k = 0; k < 4; k++) S("rect", { x: x - 66 + k * 34, y: 786, width: 30, height: 70, rx: 15, fill: "#D9A37C" }, h);
+      S("rect", { x: x - 80, y: 940, width: 160, height: 260, rx: 50, fill: C.cream }, h);   // manche
+      return h;
+    };
+    hand(220); hand(860);
+    const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.orange, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
+    return (t) => {
+      wh.setAttribute("transform", `rotate(${kf(sh.turn, t, "v", 0)} 540 860)`);
+      lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
+    };
+  }
+
+  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
