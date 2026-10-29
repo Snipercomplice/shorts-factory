@@ -19,7 +19,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 | 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py` | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
 | 4. Calage mot à mot | `tools/align_voice.py` | Mac (Hugging Face inaccessible depuis le cloud) | — |
-| 5. Images | scène 3D `holo3d` (three.js + vraie voiture glTF, `studio/holo3d/`) : 6 images clés dans le cloud, rendu sur le Mac ; FLUX.1 schnell en repli pour des plans photo | cloud (images clés) / Mac (rendu) | planche validée |
+| 5. Images | scène 3D `holo3d` (three.js + vraie voiture glTF, `studio/holo3d/`) , selon le brief unique `studio/holo3d/BRIEF.md` : 6-8 images clés dans le cloud, rendu sur le Mac ; FLUX.1 schnell en repli pour des plans photo | cloud (images clés) / Mac (rendu) | planche validée |
 | 6. Montage et son | `studio/` : `episode.json` → `produce.sh` ; pack son libre de droits (`/mnt/project-files/son/pack_v1`, crédits générés) | cloud (son, mixage) ou Mac | **« ok vidéo ép. N »** |
 | 7. Exports | `tools/export.sh` (60 i/s YouTube, 30 i/s autres, TikTok ≤ 9,8 Mo) | cloud ou Mac | — |
 | 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube par Upload-Post (`youtube_uploadpost.py`, en attendant l'audit de notre API) ; TikTok : kit prêt à publier | Mac | jamais sans accord |

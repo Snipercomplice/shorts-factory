@@ -1,5 +1,8 @@
 # Nouvel épisode hologramme en 5 étapes (procédure pour Opus 5.5, sans recherche)
 
+> **Archivé le 29/10/2026** : remplacé par [BRIEF.md](BRIEF.md) (brief unique, arbitrages dans [BRIEF_annexe.md](BRIEF_annexe.md)). Gardé pour référence ; en cas de conflit, le brief gagne.
+
+
 Objectif : partir d'un texte validé et sortir les deux montages (YouTube ≤ 30 s, TikTok 35-45 s) avec la scène
 `holo3d`, en suivant [STYLE.md](STYLE.md), sans rien inventer de nouveau. Référence à copier :
 `episodes/en_ep06_holo/episode.json` (+ `tiktok/episode.json`). Budget visé : ≤ 150 k tokens et ≤ 2 h d'horloge

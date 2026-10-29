@@ -8,7 +8,7 @@ une image vide.
 
 Exemple complet : [`episodes/en_ep06_holo/episode.json`](../../episodes/en_ep06_holo/episode.json)
 (YouTube, 29,9 s) et [`episodes/en_ep06_holo/tiktok/episode.json`](../../episodes/en_ep06_holo/tiktok/episode.json)
-(TikTok, 39,7 s). Règles de style : [STYLE.md](STYLE.md). Procédure pas à pas : [PROCEDURE.md](PROCEDURE.md).
+(TikTok, 39,7 s). **Brief de production (tout nouvel épisode) : [BRIEF.md](BRIEF.md).** Anciennes règles archivées : [STYLE.md](STYLE.md), [PROCEDURE.md](PROCEDURE.md).
 
 ## Fichiers
 

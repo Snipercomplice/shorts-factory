@@ -1,5 +1,8 @@
 # Règles de style « hologramme » (série Under the Hood)
 
+> **Archivé le 29/10/2026** : remplacé par [BRIEF.md](BRIEF.md) (brief unique, arbitrages dans [BRIEF_annexe.md](BRIEF_annexe.md)). Gardé pour référence ; en cas de conflit, le brief gagne.
+
+
 Ce que doit respecter chaque épisode rendu avec `holo3d`. Source : recherche HUD/hologramme du 28/10/2026
 (`/mnt/project-files/recherche/hud_hologramme_references_2026-10-28.md`), étude de 16 shorts viraux, leçons des
 épisodes 3 à 6. Chaque règle est vérifiable sur les images clés avant tout rendu complet.

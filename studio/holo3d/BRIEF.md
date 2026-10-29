@@ -1,0 +1,162 @@
+# Brief unique : produire un épisode « Under the Hood » de bout en bout
+
+Version 1 · 29/10/2026 · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de mise en
+scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
+exception : une nouvelle consigne écrite de h dans le fil.
+
+Tu es le fil de production. Tu exécutes ce brief seul, dans l'ordre, sans recherche ni nouvelle idée de style.
+Tu ne lis que le dépôt (branche ci-dessous), `/mnt/project-files/lecons.md` (règle du projet) et la fin de
+`journal.md`. Tout ce qui est utile du reste est déjà ici.
+
+## 1. Le but, le public, le critère
+
+- **But** : un short vertical en anglais qui fait comprendre UN mécanisme de voiture à quelqu'un qui scrolle, et
+  qui le retient jusqu'au bout. Expliquer passe avant montrer ce qu'on sait faire (h, 29/10).
+- **Public** : conducteurs anglophones, téléphone, souvent sans le son, 2-3 s d'attention par plan.
+- **Réussi si** : (1) un inconnu qui voit les images clés **texte caché** raconte le mécanisme ; (2) aucune image
+  vide, floue ou buggée à 10 i/s ; (3) h dit « ok vidéo ép. N ». Les stats jugent ensuite.
+
+## 2. Structure de l'épisode (texte = `episodes/<id>/script.json`, déjà validé ou à faire valider)
+
+| Temps | Rôle | Ce que dit la voix | Ce que montre l'écran |
+|---|---|---|---|
+| 0-3 s | Accroche | Une phrase parlée, concrète, avec l'enjeu pour « you » | Le sujet concret plein cadre dès l'image 1 + la **question-titre** écrite (seule chose affichée avant d'être dite) |
+| 3-8 s | Le chiffre | Le chiffre surprenant, traduit pour « you » | L'indicateur (§4.3) prend sa valeur sur le mot ; révélation avant 8 s |
+| 8-20 s | Les étapes | Le mécanisme, une étape par phrase, une seule bascule « but » | Une étape = un plan = un verbe visible ; barre d'étapes |
+| 20-25 s | Verdict | La règle à retenir, en une phrase | Image fixe ≥ 2 s, A et B côte à côte si « A ou B ? » (l'image qu'on enregistre) |
+| fin | Suite | « And next time, <question-titre exacte de l'épisode suivant>? » | « NEXT: » + la question, plan le plus spectaculaire |
+
+Deux montages : **YouTube ≤ 30 s** (on fait celui-là d'abord) ; **TikTok/Reels 35-45 s** = mêmes plans + les
+phrases `lines_tiktok` (une preuve chiffrée en plus), fait **après** le verdict de h sur le YouTube, pour ne pas
+rendre deux fois une direction refusée. La question oui/non (vécu du spectateur) va en description et en
+commentaire épinglé, jamais dans la vidéo.
+
+## 3. Écriture orale (vérifier avant la voix ; `tools/check_script.py` doit sortir 0 ALERTE)
+
+Langage parlé : phrases complètes de 8 à 15 mots (jamais de fragment de 2 mots, aucune au-delà de 16),
+contractions, liaisons « so / and / but ». Le mot neuf ou le chiffre en fin de phrase. Une chose neuve par phrase.
+Aucune réponse avant la question, aucune répétition de 3 mots entre phrases voisines. Une seule bascule « but »,
+des « so » qui découlent vraiment. Interdits : *the other way around, the opposite, vice versa*, phrases clivées,
+« : » et « — ». Chaque grandeur suivie de sa conséquence pour « you ». Une image par mécanisme (« like a
+parachute »). **Une idée, un chiffre, aucun calcul.** Tout chiffre dit figure dans `facts` avec sa source. Écran et
+description : mph + km/h arrondis à l'unité (30 mph = 48 km/h), distances en mètres.
+
+## 4. L'image : scène `holo3d` en direction « v3 clarté » (validée par h le 29/10 01:37Z)
+
+Référence à copier : `episodes/en_ep06_v3/episode.json`. DSL complet : `studio/holo3d/README.md` +
+en-têtes de `studio/runtime/elements/hud.js` (`hud`, `callout`, `steps`, `arrow`, `versus`).
+
+### 4.1 Réglages fixes (ne pas toucher sans raison écrite)
+- Fond : `"variant": "Torched Graphite", "bloom": 0.5, "bloom_threshold": 1.4, "exposure": 1.45, "env": 1.1,
+  "fog": 0.006, "fill": 1.1, "vignette": 0.12, "scanlines": 0, "aberration": 0, "bg_glow": 0, "rim_color": "#8fb4ff"`.
+  Thème `bg #1d2a3d`, `bg2 #2a3c56`, accent `#FF6B1A`, froid `#38d6ff`. Image **claire**, objet entier et éclairé.
+- Chaque plan 3D : `look: "solid"`, `air: 0`, `swirl: 0`, `grid: 0`, `pool: 0`, `platform: 0`, `reflect: 0.1`,
+  `drift: 0.35`, `exposure: 1.0`, `lights: 1`.
+- **Interdits** : flash blanc (`flash_at`), balayage (`scan_at`), rayons X Fresnel en bloc, particules `air`,
+  EdgesGeometry sur tout le modèle, carrosserie en primitives, macro sur le maillage « Engine » (c'est une boîte),
+  rotation autour de la voiture « pour faire joli », lettres qui défilent, chiffre inventé.
+
+### 4.2 Montrer le mécanisme (boîte à outils)
+| Pour montrer… | Recette |
+|---|---|
+| L'air qui glisse / entre | `flow` 0-1 (lignes à tirets blanches), `flow_open` 0-1 (lignes orange qui entrent par la vitre et font le sillage), `flow_speed` |
+| L'intérieur | `hide: ["roof"]` (toit + vitres ôtés, vue `top` ou `side`) ; `hide: ["hood_all"]` (capot ôté) |
+| Une pièce qui travaille | `ac: 1` (compresseur + courroie animée), `heat: 1` + `fx_in`, `cold` |
+| Une force, un trajet | élément `arrow` qui se trace (`anchor` 3D + `pts`, `dur` 0,6-0,7, `width` 14-26) |
+| Un mouvement | `drive` (m/s) + `drive_at` + `stop_at` ; le plan suivant repose la voiture avec `x` |
+| Le moment clé | `slow` (0,2-0,25, 1,5-2 s) dès le mot d'avant + `shake_at` (0,05-0,08) + `hud` (`hit_at`) + riser/impact |
+| Nommer une pièce | `callout` posé sur la pièce au mot qui la nomme |
+| Décor qui raconte | `tunnel` 0,35 (soufflerie), `city` 1 (en ville), `wall` 1 (mur + immeuble de 3 étages) |
+
+Cadrages (`cam` → `cam_to`, un seul mouvement par plan, figé pendant une révélation) : `hero`, `hero_tight`,
+`side`, `door`, `rear34`, `top`, `hood`, `wall`… (table du README). Sens fixe : la voiture regarde vers la droite.
+Une pièce absente du modèle se code seulement si c'est une pièce simple (siège, courroie, mannequin articulé en
+segments) ; vérifier sa licence si c'est un fichier (CC0/CC-BY seulement, crédit en description).
+
+### 4.3 Mise en scène : les 12 règles (elles priment sur la beauté)
+1. Un plan = une phrase = **un verbe visible** qui arrive à un objet.
+2. Un seul point focal, ≥ 1/3 de l'image ; le reste plus sombre.
+3. Cause et effet dans le même cadre, reliés par un mouvement (ligne d'air, flèche, courroie).
+4. **Un indicateur persistant** choisi avant le découpage (balance A/B, jauge, flèche de force) : même place,
+   change quand la voix le dit, porte le verdict. Pas de chiffre sans source dessus.
+5. **Orange = ce qui coûte, une seule chose orange par plan.** Blanc = neutre, cyan = froid, gris = décor.
+6. Rien n'apparaît avant d'être dit (sauf la question-titre). Révéler sur la 2e moitié du plan.
+7. Une **phrase-clé de 2 à 5 mots** par plan, en haut (y 230, Inter 900, ≤ 6 mots/ligne), qui dit la conséquence ;
+   sous-titres petits et discrets (`captions` : `max_chars` 30, `group` 5, `size` 40).
+8. Une grandeur se compare à une référence visible (flèche à côté de son fantôme, barre à côté d'une autre).
+9. **Rythme : une coupe toutes les 2 à 3 s, jamais < 2 s (sauf accroche 0-3 s), jamais > 3 s.** Chaque coupe
+   change le cadrage ET reprend un objet du plan d'avant (raccord). Jamais deux plans de suite au même cadrage.
+10. Barre d'étapes `steps` (points seuls, `labels: false`) : le spectateur sait où il en est.
+11. Abstraire quand le mécanisme est caché (toit/capot ôtés, schéma simple) ; la 3D n'est pas un but.
+12. Un effet = une information ; sinon il saute.
+
+Zone sûre (vérifiée sur chaque image) : rien d'important dans les 230 px du haut, sous y = 1440, ni dans les 230 px
+de droite entre y 900 et 1440. Sous-titres vers y 1300-1400, barre d'étapes ≤ y 1420 (la v3 les avait à 1500 et
+1700 : à corriger).
+
+## 5. Son et voix
+- **Voix : Gemini TTS « Kore »** (`python3 tools/voix_gemini.py episodes/<id>`, cloud, clé injectée par le proxy ;
+  `--tiktok` pour la version longue). Ne jamais relancer une génération pour « réessayer » ; si une phrase est
+  fautive, régénérer cette phrase seulement. Repli : Chatterbox variante B. Puis calage mot à mot
+  `tools/align_voice.py` **sur le Mac** ; vérifier dans `words.json` : aucun silence > 0,5 s, aucun mot interpolé.
+- **Charte** (`sound` de la v3 à copier) : musique sombre qui monte, pic calé sur le dernier moment fort
+  (`music_1_steel_and_seething`, `peak_in_file` 27,0), fondu 1,6 s ; souffle automatique sur chaque coupe ;
+  `riser` qui finit sur le chiffre et sur le choc + `impact` ; `zap` + `hum` à 0 s ; son lié au sujet (vent,
+  sifflement, tic sur une étiquette). Export −14 LUFS, musique −18 dB sous la voix. Pack : `/mnt/project-files/son/pack_v1`.
+
+## 6. Déroulé et validations (ne sauter aucune porte)
+
+| # | Étape | Où | Porte |
+|---|---|---|---|
+| 0 | Branche `claude/<fil>` depuis `origin/claude/project-thread-3l8wsd` (code v3 ; PR #21 pas encore fusionnée) | cloud | — |
+| 1 | Relire le texte (§3), `check_script.py` | cloud | **« ok ép. N »** de h si pas encore donné |
+| 2 | **Fiche de plan** : une ligne par plan : temps, phrase, verbe visible, point focal, cause → effet, indicateur, orange sur, phrase-clé, raccord, caméra | cloud | toutes les cases remplies |
+| 3 | `episode.json` (copie de `en_ep06_v3`), `node studio/build.mjs episodes/<id> build/<id>` sans erreur | cloud | — |
+| 4 | **Planche de 6-8 images clés** (`node studio/holo3d/shoot.mjs build/<id> <dossier> t1,t2,… --scale 0.5`), passée à la grille §7, ≤ 2 tours de correction ; envoyée à h en pleine résolution dans `/mnt/project-files/videos/<id>/` | cloud | **ok planche de h** ; jamais de rendu avant |
+| 5 | Voix Kore + calage (si pas fait), reconstruire avec le minutage réel, re-tirer les images qui bougent | cloud + Mac | — |
+| 6 | Rendu muet sur le Mac par **Remote Control** (une seule tâche lourde) : `~/shorts-voix-test/repo`, worktree séparé de la branche, `export INTER_DIR=$HOME/shorts-voix-test/fonts/inter`, `caffeinate -i bash studio/render.sh episodes/<id> build/<id>/muet.mp4`, ffprobe 1080×1920 + durée ; si > 95 Mo, CRF 20 ; retour par branche `tmp/muet-<id>` | Mac | — |
+| 7 | Cloud : installer `soundfile pyloudnorm` ; **build d'abord, copier le muet ensuite** (build vide `build/<id>`) ; `sound.py`, `tools/mix.py`, `tools/export.sh` (TikTok ≤ 9,8 Mo en 2 passes) | cloud | −14 LUFS ± 1 |
+| 8 | **Vérification à 10 i/s** (planches de 4 s sur toute la vidéo) : roues, coupes, textes, zone sûre, impacts sur les mots | cloud | 0 défaut P0 |
+| 9 | Envoi à h : exports + planche ; rien n'est publié | — | **« ok vidéo ép. N »** |
+| 10 | Seulement après ce ok : publication (`youtube_uploadpost.py`, Instagram/Facebook par la ligne à coller par h, TikTok à la main), crédits (`credits.txt` + « 3D car model: Eric Chadwick / DGG, Khronos glTF Sample Assets, CC-BY 4.0 »), synthétique = Oui ; CHANGELOG, journal, fusion dans main | — | **jamais publier sans ce ok** |
+
+## 7. Grille de contrôle de chaque image clé (P0 = corriger avant le rendu)
+A. **Texte caché**, je décris l'image en une phrase : c'est le verbe de la voix (P0). B. Les images seules, dans
+l'ordre, racontent l'histoire ; deux voisines ne se ressemblent pas (P0). C. En 0,5 s l'œil va au point focal (P0).
+D. Une seule chose orange, et c'est ce qui coûte (P1). E. L'indicateur est là, dans l'état que la voix vient de
+dire (P0). F. Rien d'affiché que la voix n'a pas dit (P0). G. Phrase-clé lisible sur une vignette **360 px** (P0).
+H. Zone sûre respectée (P0). I. Aucun défaut « fait par IA » : voiture qui flotte, objet coupé au bord, titre qui
+bouge après s'être posé, lueur partout, même cadrage répété (P1).
+
+## 8. Pièges connus (tous déjà vécus)
+Mot introuvable → vérifier `words.json` (et la ligne). Changer une ligne de texte → chercher les `at: {word}` de
+l'ancien texte. Voiture grise ou laiteuse → baisser `key`. Blob blanc → `pulse: 0`, reculer. Étiquette hors image →
+`dx` opposé. Rendu cloud = SwiftShader (4 s/image) : le cloud ne fait que les images clés. Le Mac ne peut pas
+publier en mode auto : donner à h la ligne à coller. Vérifier écran vs description (mph/km/h) avant l'envoi.
+
+## 9. Budget et compte rendu
+Cible ≤ 300 k tokens pour le montage YouTube complet, ≤ 2 tours de planche. À la fin, noter dans le journal :
+tokens et heures réels par étape, et ce qui a manqué au brief (une ligne par manque). C'est le résultat du test.
+
+## 10. Épisode test : ép. 7 « Why does a 30 mph crash hit like a three-story fall? »
+
+Texte : `episodes/en_ep07_crash/script.json` (réécrit le 28/10, PR #17, **pas encore validé par h** : demander
+« ok ép. 7 » ; corriger le champ `voice` qui dit encore Chatterbox → Kore). L'ancien `episode.json` 2D est
+renommé `episode_2d.json` (rien n'est supprimé). Fin = titre de l'ép. 8 « How can an electric car get by with one gear? ».
+
+Indicateur persistant : **une jauge verticale de hauteur à gauche, graduée en 3 étages**, qui monte avec le
+compteur de vitesse (la vitesse devient une hauteur), puis reste visible. Orange = le corps non attaché (ce qui
+coûte). À coder : un mannequin de crash-test articulé en segments (look crash-test réel, pièce simple autorisée),
+assis à l'arrière, et une ceinture blanche (présente/absente). Si le modèle n'a pas de place arrière, cadrer de
+profil toit ôté et ajouter une assise simple.
+
+| # | Phrase | Verbe visible | Phrase-clé | Recette |
+|---|---|---|---|---|
+| 1 | Skip your belt in the back… | mannequin arrière sans ceinture, voiture qui roule | NO BELT IN THE BACK? (titre-question au-dessus) | `side`, `hide: ["roof"]`, `drive` |
+| 2a | At thirty miles an hour… | le compteur monte à 30 | 30 MPH · 48 KM/H | `hud` + jauge qui monte |
+| 2b | …a fall off a three-story roof. | la jauge atteint le 3e étage à côté de l'immeuble | = A 3-STORY FALL | `wall` 1, immeuble, caméra figée |
+| 3 | The car stops in a blink, but your body keeps going. | la voiture s'arrête au mur, le corps continue (flèche orange) | THE CAR STOPS. YOU DON'T. | `drive` + `stop_at`, `slow`, `shake_at`, `arrow` |
+| 4 | Without a belt, nothing holds you back. | place vide de la ceinture (fantôme blanc) | NOTHING HOLDS YOU | serré sur la place arrière, `callout` NO BELT |
+| 5 | So your whole body slams into the person sitting in front. | le mannequin arrière percute le siège avant | YOU HIT THEM | ralenti, impact, aucune violence graphique |
+| 6 | So buckle up in the back, on every single ride. | même choc rejoué, ceinture blanche : le corps reste | BUCKLE UP IN THE BACK | image fixe ≥ 2 s, A/B (`versus` NO BELT / BELT) |
+| 7 | And next time, how can an electric car get by with one gear? | la voiture repart, plan neuf | NEXT: 1 GEAR? | `hero`, `drive` |
