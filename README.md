@@ -15,7 +15,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 
 | Étape | Outil | Où ça tourne | Validation humaine |
 |---|---|---|---|
-| 1. Choisir un sujet | `episodes/CATALOGUE.md` d'abord (ce qui est déjà dit), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` | cloud | choix de h |
+| 1. Choisir un sujet | `episodes/CATALOGUE.md` d'abord (ce qui est déjà dit, classement par la grille de partage du brief §0, ≥ 9/12), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` | cloud | choix de h |
 | 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py` | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
 | 4. Calage mot à mot | `tools/align_voice.py` | Mac (Hugging Face inaccessible depuis le cloud) | — |

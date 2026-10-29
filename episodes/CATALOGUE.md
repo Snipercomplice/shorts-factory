@@ -25,13 +25,34 @@ Source des idées : `/mnt/project-files/sujets/liste_30_sujets.md` (n° entre pa
 |---|---|---|---|
 | 7 | Choc à 30 mph = chute de 3 étages (n°2) | Message de prévention, aucun mécanisme ; animation refusée (29/10) | Remplacé par n°3 (ci-dessous) |
 | 8 | Une seule vitesse (n°18) | **Doublon** : déjà dit dans l'ép. 5 | Remplacé par n°10 différentiel (ci-dessus) |
-| 9 | 7 € sur 10 partent en chaleur (n°7) | Proche de l'ép. 3 (où va l'énergie) mais mécanisme différent (rendement thermique) | À juger |
-| 10 | Airbag plus rapide qu'un clignement (n°4) | Pyrotechnie : ne pas l'enchaîner avec n°3 (ceinture à charge explosive) | À juger |
+| 9 | 7 € sur 10 partent en chaleur (n°7) | Proche de l'ép. 3 (où va l'énergie) mais mécanisme différent (rendement thermique) ; 6/12 seul (aucun geste à changer) | Fusion proposée avec n°14 (rang 2 ci-dessous), attend h |
+| 10 | Airbag plus rapide qu'un clignement (n°4) | Pyrotechnie : ne pas l'enchaîner avec n°3 (ceinture à charge explosive) | Recadré « pieds sur le tableau de bord » (rang 1), ép. 11 proposé |
 
-## Sujets encore libres (liste des 30, mécanisme non expliqué)
+## Sujets encore libres, classés par la grille de partage (brief §0, 29/10)
 
-n°5 F1 au plafond (appui aéro) · n°6 2 000 °C dans le moteur vs alu à 660 · n°8 plein le matin (vrai/faux) ·
-n°9 couper au feu rouge · n°11 pneus F1 lisses · n°12 aquaplaning · n°13 freins qui chauffent (énergie → chaleur ; proche de l'ép. 4) ·
-n°14 chauffer à l'arrêt · n°15 ABS · n°16 turbo à 200 000 tr/min · n°19 charge lente après 80 % · n°20 freinage régénératif · n°22 film d'huile ·
-n°23 métaux précieux du catalyseur · n°24 chiffres du pneu · n°25 batterie 12 V d'une électrique · n°26 autonomie en hiver · n°27 hybride ·
-n°28 amortisseurs · n°29 embrayage · n°30 silencieux · n°31 coffre de toit (même thème que l'ép. 6 : espacer).
+S surprise · E enjeu pour « you » · D destinataire évident · I une image. 0-3 chacun, **produire à ≥ 9/12**.
+Exclus : n°2 (prévention, refusé), n°18 (doublon ép. 5). Notes à recaler au bilan du 06/11 sur les partages réels.
+
+| Rang | Sujet (n°) | S | E | D | I | /12 | Phrase à partager (D) / remarque |
+|---|---|---|---|---|---|---|---|
+| 1 | **Airbag et pieds sur le tableau de bord** (n°4 recadré) | 2 | 3 | 3 | 3 | 11 | « Your airbag comes out faster than a blink, so never ride with feet on the dash. » Vitesse de sortie à sourcer ; ≥ 3 épisodes après l'ép. 7 (pyrotechnie) |
+| 2 | **Chaleur + chauffer à l'arrêt** (n°7 + n°14), ép. 9 annoncé | 2 | 3 | 3 | 2 | 10 | Garde la question annoncée « where does most of your gas money go? » ; verdict : à l'arrêt, 100 % du carburant devient chaleur, rouler doucement chauffe plus vite. Saison (froid) |
+| 3 | ABS : bloquer freine moins (n°15) | 2 | 3 | 2 | 3 | 10 | « With ABS, don't pump the brake: press hard and hold. » |
+| 4 | Aquaplaning (n°12) | 2 | 3 | 2 | 3 | 10 | Litres/s à sourcer (fabricant) |
+| 5 | Chauffer à l'arrêt seul (n°14) | 3 | 2 | 3 | 2 | 10 | Utilisé par le rang 2 si h le valide |
+| 6 | Couper au feu rouge / start-stop (n°9) | 2 | 2 | 3 | 2 | 9 | Règle des ~10 s à sourcer |
+| 7 | Plein le matin (n°8) | 2 | 2 | 3 | 2 | 9 | Mythe : règle un débat |
+| 8 | Coffre de toit (n°31) | 2 | 2 | 2 | 3 | 9 | Espacer de l'ép. 6 |
+| 9 | Métaux précieux / vol du catalyseur (n°23) | 3 | 1 | 2 | 2 | 8 | Cours du jour à vérifier |
+| 10 | F1 au plafond (n°5) | 3 | 0 | 2 | 3 | 8 | Émerveillement, aucun enjeu pour « you » |
+| 11 | Film d'huile (n°22) | 3 | 2 | 1 | 2 | 8 | |
+| 12 | 2 000 °C vs alu 660 (n°6) | 3 | 1 | 1 | 2 | 7 | |
+| 13 | Turbo 200 000 tr/min (n°16) | 3 | 0 | 1 | 3 | 7 | |
+| 14 | Freins qui chauffent (n°13) | 2 | 1 | 1 | 3 | 7 | Proche de l'ép. 4 |
+| 15 | 7 € sur 10 en chaleur seul (n°7) | 2 | 1 | 1 | 2 | 6 | Aucun geste à changer : d'où la fusion (rang 2) |
+| 16 | F1 pneus lisses (n°11), 12 V (n°25), hybride (n°27), régénératif (n°20), chiffres du pneu (n°24), électrique en hiver (n°26) | | | | | 6 | |
+| 17 | Charge après 80 % (n°19), amortisseurs (n°28), embrayage (n°29) | | | | | 5 | |
+| 18 | Silencieux (n°30) | 2 | 0 | 0 | 2 | 4 | Recoupe l'ép. 1 |
+
+Prochains épisodes recommandés (29/10) : **ép. 9 = rang 2** (tient la promesse de l'ép. 8), **ép. 10 = rang 3 (ABS)**,
+**ép. 11 = rang 1 (airbag)**. Détail et sources : `/mnt/project-files/recherche/sujets_partage_2026-10-29.md`.
