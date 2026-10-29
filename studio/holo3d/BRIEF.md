@@ -15,6 +15,23 @@ autre sujet du catalogue à h. Un sujet n'est jamais gardé parce que son texte 
 Il faut aussi une **fausse intuition** répandue à contredire (ce que le spectateur croit sur ce mécanisme) ; si on n'en
 trouve pas, le sujet est faible (ajouté le 29/10, « ok intuition » de h).
 
+**Grille de partage** (29/10, h : « choix des sujets… qui permet aux spectateurs d'envoyer aux autres ») : chaque sujet
+est noté avant le texte, 0 à 3 par critère, total sur 12. On ne produit qu'à **≥ 9** ; le classement tenu à jour est
+dans `episodes/CATALOGUE.md`.
+
+| Critère | 0 | 3 | Question de contrôle |
+|---|---|---|---|
+| **S** Surprise | rien à contredire | la plupart des gens croient l'inverse | Quelle phrase « You'd think… » la majorité dirait-elle ? |
+| **E** Enjeu pour « you » | curiosité pure | argent, sécurité ou usure, avec un geste à changer demain | Que fait le spectateur autrement après ? |
+| **D** Destinataire | personne | une personne précise vient en tête (le père qui laisse chauffer, l'ami qui pompe le frein) | « Je l'envoie à … parce que … » se complète-t-il tout de suite ? |
+| **I** Une image | il faut une coupe abstraite | le mécanisme se voit en une image, texte caché | Quelle image unique raconte tout ? |
+
+Calage sur nos deux seules données : ép. 7 ceinture S3 E2 D1 I3 = 9 (rétention en plateau 50 %) ; ép. 8 différentiel
+S1 E0 D0 I3 = 4 (chute continue). 0 partage sur les deux : D n'était pas travaillé. La phrase à partager vient de D
+(« Raison de partager », §2). Pourquoi ces critères : surprise et utilité pratique augmentent le partage d'un contenu
+(Berger et Milkman 2012), on partage ce qui fait bien paraître ou règle un débat (Berger, *Contagious*, STEPPS).
+Confiance moyenne : deux épisodes seulement ; recaler les notes au bilan du 06/11 avec les partages réels.
+
 ## 1. Le but, le public, le critère
 
 - **But** : un short vertical en anglais qui fait comprendre UN mécanisme de voiture à quelqu'un qui scrolle, et
