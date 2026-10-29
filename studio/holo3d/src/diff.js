@@ -106,8 +106,9 @@ export function setDiff(D, s) {
   D.pinion.rotation.x = -thC * 3.6;
   // tremblement du pneu intérieur (annonce du ripage, hypothèse « essieu rigide ») à partir de tremble_at
   const tr = s.tremble_at != null && s.t_abs >= s.tremble_at ? 1 : 0;
-  D.wIn.position.y = RW + tr * 0.008 * Math.sin(s.t_abs * 95);
-  D.wIn.position.x = tr * 0.006 * Math.sin(s.t_abs * 71 + 1);
+  const ta = tr * Math.min(1, 0.4 + 0.6 * (s.t_abs - s.tremble_at));   // le tremblement monte en 1 s
+  D.wIn.position.y = RW + ta * 0.012 * Math.sin(s.t_abs * 95);
+  D.wIn.position.x = ta * 0.009 * Math.sin(s.t_abs * 71 + 1);
   // une seule pièce orange
   const f = s.diff_focus, gray = 0x8a939e;
   D.mats.box.color.set(f === "box" ? D.accent : gray); D.mats.box.emissive.set(f === "box" ? D.accent : 0); D.mats.box.emissiveIntensity = f === "box" ? 0.2 : 0;

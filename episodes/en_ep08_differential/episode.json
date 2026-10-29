@@ -343,7 +343,15 @@
      "tz": 0.0,
      "fov": 45
     },
-    "diff_focus": null
+    "tremble_at": {
+     "word": "solid",
+     "line": "intuition"
+    },
+    "diff_focus": "inner",
+    "diff_focus_at": {
+     "word": "solid",
+     "line": "intuition"
+    }
    },
    {
     "look": "solid",
@@ -369,10 +377,11 @@
     },
     "diff_solid": 1,
     "tremble_at": {
-     "word": "together",
+     "word": "and",
      "line": "intuition",
-     "offset": 0.25
+     "offset": -0.1
     },
+    "diff_focus": "inner",
     "cam": {
      "yaw": 66,
      "pitch": 14,

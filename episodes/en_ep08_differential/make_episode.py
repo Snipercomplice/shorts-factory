@@ -20,9 +20,10 @@ bg_shots = [
   # 1b : même virage, plus bas : la trace extérieure (orange) est plus longue
   ut(id="traces", at=T["p1b"], turn_deg=120, turn_v=2.7, turn_at=0, cam={"yaw": 150, "pitch": 42, "dist": 9.5, "tx": 1.5, "ty": 0.2, "tz": -1.5, "fov": 50}, drift=0.2),
   # 2a : l'intuition : un seul essieu rigide, deux roues qui tournent ensemble
-  diff(id="rigide", at=T["p2a"], diff_solid=1, cam=dict(DFR, dist=7.4), cam_to=dict(DFR, dist=6.6), diff_focus=None),
+  diff(id="rigide", at=T["p2a"], diff_solid=1, cam=dict(DFR, dist=7.4), cam_to=dict(DFR, dist=6.6),
+       tremble_at=W("solid", "intuition"), diff_focus="inner", diff_focus_at=W("solid", "intuition")),   # h 10:57Z : la tension se voit dès « solid »
   # 2b : les repères des deux roues tournent ensemble (vue dans l'axe)
-  diff(id="ensemble", at=T["p2b"], diff_solid=1, tremble_at=W("together", "intuition", 0.25), cam={"yaw": 66, "pitch": 14, "dist": 5.6, "tx": 0.0, "ty": 0.42, "tz": 0.0, "fov": 45}, drift=0.1),
+  diff(id="ensemble", at=T["p2b"], diff_solid=1, tremble_at=T["p2b"], diff_focus="inner", cam={"yaw": 66, "pitch": 14, "dist": 5.6, "tx": 0.0, "ty": 0.42, "tz": 0.0, "fov": 45}, drift=0.1),
   # 3a : le demi-tour complet, très haut ; les demi-cercles se ferment
   ut(id="demitour", at=T["p3a"], turn_v=5.2, turn_s0=2.0, turn_at=T["p3a"], cam=TOP, drift=0.05),
   # 3b : les deux traces déroulées côte à côte ; une voiture tient dans l'écart
