@@ -3,6 +3,7 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 ## 2026-10-29
+- Brief : « raison de partager » (avant-dernière phrase = un fait à envoyer, puis la fin dit « Send this to someone who… » au lieu d'annoncer l'épisode suivant ; contrôle M, cible ≥ 0,5 % de partages) et « clarté pour non-natifs » (mots courants, un seul mot technique, ≤ 2,7 mots/s donc ≤ 80 mots, plus d'accélération ×1,1, sous-titres collés au mot).
 - Brief §0 « grille de partage » : chaque sujet noté surprise / enjeu pour « you » / destinataire / une image (0-3, produire à ≥ 9/12) ; catalogue classé, prochains épisodes recommandés (ép. 9 chaleur + chauffer à l'arrêt, ép. 10 ABS, ép. 11 airbag).
 - Ép. 8 différentiel publié à 17:00 Paris sur YouTube, Facebook et Instagram, entièrement par la tournée Mac (premier épisode sans commande collée par h).
 - Tournée de publication du Mac (`tools/publier_au_creneau.sh`, launchd 15 min, clone dédié sur main) : se met à jour depuis main, récupère les exports de `tmp/export-<id>` (les branches tmp/*-<id> sont supprimées une fois l’épisode publié partout), publie YouTube + Facebook + Instagram au créneau et renvoie les identifiants sur main. Claude ne lance plus de publication (le mode auto du Mac le refuse).

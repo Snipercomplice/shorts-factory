@@ -48,16 +48,27 @@ Confiance moyenne : deux épisodes seulement ; recaler les notes au bilan du 06/
 | 3-5 s | Fausse intuition | Ce que « you » croit, dit comme une évidence partagée (« You'd think… », « Most drivers… ») : le spectateur prend parti dans sa tête | L'indicateur (§4.3) montre l'état attendu en blanc : c'est le pari du spectateur |
 | 5-8 s | Le chiffre | Le chiffre surprenant qui contredit l'intuition, traduit pour « you » | L'indicateur bascule sur le mot ; révélation avant 8 s |
 | 8-20 s | Les étapes | Le mécanisme, une étape par phrase, une seule bascule « but » | Une étape = un plan = un verbe visible ; barre d'étapes |
-| 20-25 s | Verdict | La règle à retenir, en une phrase | Image fixe ≥ 2 s, A et B côte à côte si « A ou B ? » (l'image qu'on enregistre) |
-| fin | Suite | « And next time, <question-titre exacte de l'épisode suivant>? » | « NEXT: » + la question, plan le plus spectaculaire |
+| 20-27 s | Verdict = **phrase à partager** | Le fait à envoyer à quelqu'un, dit juste avant l'appel au partage (voir « Raison de partager ») | Image fixe ≥ 2 s, la phrase écrite en entier, A et B côte à côte si « A ou B ? » (l'image qu'on enregistre et qu'on envoie) |
+| fin (2-3 s) | **Appel au partage** (h, 29/10 19:52Z) | « Send this to someone who <le geste à changer> » (D de la grille de partage), à défaut « Send it to someone who needs it. » L'épisode suivant n'est plus annoncé | « SEND THIS TO » + la personne visée, sur l'image du verdict qui reste |
 
 **Interaction subtile** (h, 29/10 : « ok intuition », « faut les faire interagir subtilement ») : on ne donne aucun
 ordre au spectateur ; il parie en silence (intuition), découvre qu'il avait tort (chiffre), vérifie au verdict. Moyens :
 « you » + une situation qu'il a vécue ; une question à laquelle il répond dans sa tête en 1 s ; l'indicateur montre son
-pari avant de basculer. Interdits : « comment below », « pause the video », « guess what », sondage ou compte à rebours
+pari avant de basculer. Seule exception : l'appel au partage de la fin (§2, choix de h). Interdits : « comment below », « pause the video », « guess what », sondage ou compte à rebours
 à l'écran. La question oui/non de la description reprend le pari (« Did you think the A/C cost more? »). Source :
 thèse de D. Muller (2008, vidéos de physique : partir de l'idée reçue fait mieux apprendre qu'une explication claire
 seule). Non mesuré sur des shorts : à juger sur nos stats au bilan.
+
+**Raison de partager** (h, 29/10 « oui » ; ép. 7 et 8 : 0 partage sur Instagram) : la phrase juste avant l'appel au
+partage est un fait que le spectateur a envie d'envoyer à quelqu'un. Elle :
+- contredit la fausse intuition du début (on l'envoie à celui qui y croit encore, ou pour avoir raison) ;
+- se comprend **seule**, sans la vidéo : sujet concret + le chiffre (ou le fait surprenant) traduit pour « you », 8-12 mots, mots simples ;
+- vise quelqu'un que le spectateur connaît (celui qui conduit, qui ouvre les vitres, qui a eu un accrochage) ;
+- reste un fait vrai et sourcé dans `facts`, jamais une exagération pour faire réagir.
+Exemple ép. 7 : « It grabs you hard first, then gives a little, like a catcher's glove. » (image, rien à envoyer) →
+« The seat belt you wear every day hides a tiny explosive. » Puis l'appel : « Send this to someone who never buckles
+up in the back. » (une personne qu'on voit, pas « everyone »). Contrôle **M** (texte) : la phrase, envoyée seule par SMS à un ami, se comprend et le fait
+réagir ; sinon réécrire. Cible : partages ≥ 0,5 % des vues Instagram à 24 h, à partir de l'ép. 9.
 
 Deux montages : **YouTube ≤ 30 s** (on fait celui-là d'abord) ; **TikTok/Reels 35-45 s** = mêmes plans + les
 phrases `lines_tiktok` (une preuve chiffrée en plus), fait **après** le verdict de h sur le YouTube, pour ne pas
@@ -73,6 +84,24 @@ des « so » qui découlent vraiment. Interdits : *the other way around, the opp
 « : » et « — ». Chaque grandeur suivie de sa conséquence pour « you ». Une image par mécanisme (« like a
 parachute »). **Une idée, un chiffre, aucun calcul.** Tout chiffre dit figure dans `facts` avec sa source. Écran et
 description : mph + km/h arrondis à l'unité (30 mph = 48 km/h), distances en mètres.
+
+**Clarté pour non-natifs** (h, 29/10 : « des fois on a du mal à suivre si on n'est pas natif à 100 % ») : une
+bonne part du public parle anglais en 2e langue. Compatible avec le langage parlé ci-dessus (phrases complètes,
+contractions) :
+- **Mots courants** : ceux d'un manuel d'anglais de lycée. Pas d'idiome, d'argot ni de référence américaine
+  (ép. 7 : *yanks*, *rock-hard*, *catcher's glove* ; ép. 8 : *hop*). Verbes à particule seulement les plus courants
+  (*slow down*, *speed up*). Comparaisons tirées de la vie de partout (porte, ballon, coureurs).
+- **Un seul mot technique** par épisode (le nom du mécanisme) : décrit d'abord en mots simples, puis nommé, écrit
+  à l'écran au même moment, et ensuite toujours le même mot (pas de synonyme : *reel* puis *retractor*, non).
+- **Phrases simples** : sujet concret en tête, une seule proposition principale, au plus une subordonnée, pas de
+  relative emboîtée. Toujours 8-15 mots. **Un seul concept par phrase** : un mot nouveau OU un chiffre, pas les deux.
+- **Débit** : ≤ 2,7 mots/s mesurés sur `words.json` (≈ 160 mots/min). Ép. 7 et 8 étaient à 3,3 mots/s (Kore
+  ≈ 3 mots/s + accélération ×1,1) : on n'accélère plus la voix. Donc **≤ 80 mots** pour le YouTube ≤ 30 s (ép. 7-8 :
+  100). Texte trop long → couper une étape, jamais accélérer. Compter les mots avant le « ok ép. N ».
+- **Sous-titres collés au mot dit** : chaque groupe apparaît sur le `start` de son premier mot (écart ≤ 0,1 s), le mot
+  dit en surbrillance, jamais un groupe à cheval sur deux phrases. Vérifié à 10 i/s (§6 étape 8).
+Non mesuré sur nos shorts (règles d'enseignement de l'anglais langue étrangère) : à juger sur la rétention 8-20 s,
+là où l'ép. 8 perdait des spectateurs.
 
 ## 4. L'image : scène `holo3d` en direction « v3 clarté » (validée par h le 29/10 01:37Z)
 
@@ -172,7 +201,7 @@ Le casting, les repérages et la gestion des rushes RAW du cinéma n'ont pas d'�
 | # | Étape | Où | Porte |
 |---|---|---|---|
 | 0 | Branche `claude/<fil>` depuis `origin/claude/project-thread-3l8wsd` (code v3 ; PR #21 pas encore fusionnée) | cloud | — |
-| 1 | Relire le texte (§3), `check_script.py` | cloud | **« ok ép. N »** de h si pas encore donné |
+| 1 | Relire le texte (§3, dont non-natifs : ≤ 80 mots, mots courants ; contrôle M de la phrase à partager), `check_script.py` | cloud | **« ok ép. N »** de h si pas encore donné |
 | 2 | **Fiche de plan** : une ligne par plan : temps, phrase, verbe visible, point focal, cause → effet, indicateur, orange sur, phrase-clé, raccord, caméra, **lien (donc/mais), fil rouge (état), transformation (de → vers), échelle (vécu/mécanisme), tension 1-5 + planté/payé** (§4.4) | cloud | toutes les cases remplies, contrôles T1-T7 passés |
 | 3 | `episode.json` (copie de `en_ep06_v3`), `node studio/build.mjs episodes/<id> build/<id>` sans erreur | cloud | — |
 | 4 | **Planche de 6-8 images clés** (`node studio/holo3d/shoot.mjs build/<id> <dossier> t1,t2,… --scale 0.5`), passée à la grille §7, ≤ 2 tours de correction ; envoyée à h en pleine résolution dans `/mnt/project-files/videos/<id>/` | cloud | **ok planche de h** ; jamais de rendu avant |
