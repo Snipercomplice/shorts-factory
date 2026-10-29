@@ -17,12 +17,12 @@ bg_shots = [
   # 2a/2b : l'enrouleur seul ; la charge se nomme sur « explosive »
   reel(id="enrouleur", at=T["p2a"], cam={"yaw": 90, "pitch": 6, "dist": 3.4, "tx": 0.05, "ty": 1.1, "fov": 45}, cam_to={"yaw": 90, "pitch": 6, "dist": 2.6, "tx": 0.05, "ty": 1.0, "fov": 45},
        reel_focus=None),
-  reel(id="charge", at=T["p2b"], cam={"yaw": 84, "pitch": 8, "dist": 1.35, "tx": 0.22, "ty": 0.72, "fov": 45}, drift=0.15, reel_focus="charge"),
+  reel(id="charge", at=T["p2b"], cam={"yaw": 84, "pitch": 8, "dist": 1.75, "tx": 0.15, "ty": 0.82, "fov": 45}, drift=0.15, reel_focus="charge"),
   # 3a : le choc (voiture entière contre le mur)
   shot(id="choc", at=T["p3a"], reflect=0.0, cam={"preset": "wall", "yaw": 62, "pitch": 10, "dist": 11.5, "tx": 3.0, "ty": 1.1}, wall=1, x=0.6, drive=9.0, drive_at=T["p3a"],
        stop_at=W("crash", "quand", 0.05), shake_at=[W("crash", "quand", 0.05)], shake=0.08, slow=[{"at": W("crash", "quand"), "dur": 1.2, "factor": 0.25}]),
   # 3b : la charge s'allume (« fires »), le gaz part
-  reel(id="allumage", at=T["p3b"], cam={"yaw": 84, "pitch": 8, "dist": 1.35, "tx": 0.22, "ty": 0.72, "fov": 45}, drift=0.1, reel_focus="charge",
+  reel(id="allumage", at=T["p3b"], cam={"yaw": 84, "pitch": 8, "dist": 1.75, "tx": 0.15, "ty": 0.82, "fov": 45}, drift=0.1, reel_focus="charge",
        fire=1, fire_from=0, fire_at=W("fires", "quand"), fire_dur=0.9, shake_at=[W("fires", "quand")], shake=0.03),
   # 4 : le gaz fait tourner la bobine à l'envers, la sangle rentre
   reel(id="tire", at=T["p4"], cam={"yaw": 90, "pitch": 5, "dist": 2.3, "tx": 0.0, "ty": 1.05, "fov": 45}, drift=0.15, reel_focus="strap",
@@ -50,7 +50,7 @@ shots2d = [
     key([L("A CHARGE INSIDE", W("explosive", "charge", -0.05), 96)])]},
   {"id": "charge", "from": T["p2b"], "elements": [
     key([L("A CHARGE INSIDE", 0, 96)]),
-    {"type": "callout", "anchor": "reel_charge", "text": "EXPLOSIVE CHARGE", "at": W("hidden", "charge"), "dx": -260, "dy": -360, "color": "white"}]},
+    {"type": "callout", "anchor": "reel_charge", "text": "EXPLOSIVE CHARGE", "at": W("hidden", "charge"), "out": T["p3a"] - 0.3, "dx": -260, "dy": -360, "color": "white"}]},
   {"id": "choc", "from": T["p3a"], "elements": [
     key([L("IN A CRASH", W("crash", "quand", -0.05), 104)])]},
   {"id": "allumage", "from": T["p3b"], "elements": [
@@ -58,21 +58,21 @@ shots2d = [
     {"type": "hud", "from": 0, "to": 30, "label": "MILLISECONDS", "color": "white", "y": 380, "size": 200, "at": W("thirty", "quand"), "hit_at": W("milliseconds", "quand", -0.02)}]},
   {"id": "tire", "from": T["p4"], "elements": [
     key([L("PULLED TIGHT", W("yanks", "gaz", -0.05), 104)]),
-    {"type": "callout", "anchor": "reel_spool", "text": "SPINS BACKWARD", "at": W("spins", "gaz"), "dx": 230, "dy": -330, "color": "white"}]},
+    {"type": "callout", "anchor": "reel_spool", "text": "SPINS BACKWARD", "at": W("spins", "gaz"), "out": T["p5a"] - 0.3, "dx": 230, "dy": -330, "color": "white"}]},
   {"id": "plaque", "from": T["p5a"], "elements": [
     key([L("TIGHTER = SAFER?", W("tighter", "but", -0.05), 96)])]},
   {"id": "ecrase", "from": T["p5b"], "elements": [
     key([L("TOO HARD HURTS", W("rock-hard", "but", -0.05), 100)]),
-    {"type": "callout", "anchor": "dummy_chest", "text": "YOUR CHEST", "at": W("crush", "but"), "dx": 220, "dy": -300, "color": "white"}]},
+    {"type": "callout", "anchor": "dummy_chest", "text": "YOUR CHEST", "at": W("crush", "but"), "out": T["p6"] - 0.3, "dx": 220, "dy": -300, "color": "white"}]},
   {"id": "barre", "from": T["p6"], "elements": [
     key([L("THE BAR GIVES", W("twists", "barre", -0.05), 104)]),
-    {"type": "callout", "anchor": "reel_bar", "text": "STEEL BAR", "at": W("bar", "barre"), "dx": 240, "dy": -330, "color": "white"}]},
+    {"type": "callout", "anchor": "reel_bar", "text": "STEEL BAR", "at": W("bar", "barre"), "out": T["p7"] - 0.3, "dx": 240, "dy": -330, "color": "white"}]},
   {"id": "verdict", "from": T["p7"], "elements": [
     key([L("GRAB, THEN GIVE", W("grabs", "verdict", -0.05), 100)]),
-    {"type": "callout", "anchor": "reel_spool", "text": "GRAB", "at": W("grabs", "verdict"), "dx": 240, "dy": -300, "color": "white"},
-    {"type": "callout", "anchor": "reel_bar", "text": "GIVE", "at": W("gives", "verdict"), "dx": 240, "dy": 260, "color": "yellow"}]},
+    {"type": "callout", "anchor": "reel_spool", "text": "GRAB", "at": W("grabs", "verdict"), "out": T["p8"] - 0.3, "dx": 240, "dy": -300, "color": "white"},
+    {"type": "callout", "anchor": "reel_bar", "text": "GIVE", "at": W("gives", "verdict"), "out": T["p8"] - 0.3, "dx": 240, "dy": 260, "color": "yellow"}]},
   {"id": "suivant", "from": T["p8"], "elements": [
-    key([L("NEXT:", W("next", "question"), 64, "text2"), L("WHY DON'T YOUR WHEELS", W("wheels", "question", -0.05), 72), L("SPIN THE SAME?", W("same", "question", -0.05), 88)]),
+    key([L("NEXT:", {"line": "question"}, 64, "text2"), L("WHY DON'T YOUR WHEELS", W("wheels", "question", -0.05), 72), L("SPIN THE SAME?", W("same", "question", -0.05), 88)]),
     {"type": "arrow", "pts": [[260, 840], [600, 790], [800, 620]], "at": W("wheels", "question"), "dur": 0.7, "width": 16, "color": "white"},
     {"type": "arrow", "pts": [[260, 1150], [760, 1080], [960, 700]], "at": W("speed", "question"), "dur": 0.8, "width": 22, "color": "yellow"}]},
 ]

@@ -208,7 +208,7 @@ HF.el.meter = {
     const x = p.x ?? 46, top = p.top ?? 560, bot = p.bottom ?? 1200, w = p.width ?? 70, H = bot - top;
     const zones = p.zones || [], keys = (p.keys || []).slice().sort((a, b) => a.at - b.at);
     const svg = HF.svg("svg", { width: 1080, height: 1920, viewBox: "0 0 1080 1920", style: "position:absolute;left:0;top:0;overflow:visible" }, layer);
-    HF.svg("rect", { x: x - 10, y: top - 10, width: w + 20, height: H + 20, rx: 14, fill: "rgba(10,16,26,0.6)" }, svg);
+    HF.svg("rect", { x: x - 10, y: top - 10, width: w + (p.label_w ?? 190), height: H + 20, rx: 14, fill: "rgba(10,16,26,0.72)" }, svg);   // la plaque couvre aussi les noms de zones (lisibles sur tout fond)
     let from = 0;
     const zoneEls = zones.map((z) => {
       const y0 = bot - z.to * H, y1 = bot - from * H; from = z.to;
@@ -238,7 +238,7 @@ HF.el.meter = {
       svg.style.opacity = vis; title.style.opacity = vis;
       const v = valAt(t), zi = zoneOf(v);
       needle.setAttribute("transform", `translate(0 ${bot - v * H})`);
-      zoneEls.forEach((z, i) => { z.r.setAttribute("opacity", i === zi ? 0.95 : 0.22); z.t.setAttribute("opacity", i === zi ? 1 : 0.45); });
+      zoneEls.forEach((z, i) => { z.r.setAttribute("opacity", i === zi ? 0.95 : 0.22); z.t.setAttribute("opacity", i === zi ? 1 : 0.7); });
     });
   },
 };
