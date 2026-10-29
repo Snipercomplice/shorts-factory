@@ -6,3 +6,5 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Épingler la question en commentaire sur YouTube et Instagram, ép. 7, 8 et 9
 - Répondre « ok #30 » (partage + fin « send it to someone »), fil « Rendre les épisodes partageables »
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
+- « ok vidéo ép. 10 » (ABS), fil « créer des vidéos… » : vidéo envoyée le 30/10 00:36 Paris
+- Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
