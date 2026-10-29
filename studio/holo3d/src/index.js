@@ -4,6 +4,8 @@
 // Le rendu attend le modèle (événement hf-seek + waitUntil) : HyperFrames ne capture jamais une image vide.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
+import { GroundedSkybox } from "three/examples/jsm/objects/GroundedSkybox.js";
 import { loadCar, setCar } from "./car.js";
 import { Air } from "./air.js";
 import { Flow } from "./flow.js";
@@ -52,7 +54,7 @@ HF.el.holo3d = {
     let car = null, reel = null, diff = null, turn = null, lastT = -1;
     const anchors = {}; HF.holo3d = { anchors, after: [], draw: null, ready: null, scene, renderer, camera, env, air, post, dbg: {} };
 
-    const ready = loadCar("assets/models/" + (p.model || "CarConcept.glb"), theme, { variant: p.variant, length: p.length }).then((c) => {
+    const carReady = loadCar("assets/models/" + (p.model || "CarConcept.glb"), theme, { variant: p.variant, length: p.length }).then((c) => {
       car = c; scene.add(c.group, c.xray, c.scan);
       if (p.dummies) makeDummies(c, theme, p.dummies);
       if (p.reel) { reel = makeReel(theme); scene.add(reel.group); Object.assign(c.parts, reel.parts); }
@@ -60,6 +62,24 @@ HF.el.holo3d = {
       if (p.turn) turn = makeTurn(c, scene, theme);
       env.key.target.position.set(0, 0.5, 0); env.rim1.target.position.set(0, 0.8, 0); env.rim2.target.position.set(0, 0.8, 0);
     });
+    // décor photo (ép. 9) : HDRI Poly Haven (CC0) en ciel posé au sol + éclairage d'environnement ; remplace le cyclorama
+    let backdrop = Promise.resolve();
+    if (p.backdrop) backdrop = new RGBELoader().loadAsync("assets/models/" + p.backdrop).then((tex) => {
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      const rot = (p.backdrop_rot ?? 0) * Math.PI / 180, hgt = p.backdrop_height ?? 2.2;
+      scene.environment = pmrem.fromEquirectangular(tex).texture; scene.environmentRotation.y = rot;
+      scene.environmentIntensity = p.backdrop_env ?? 0.9;
+      const sky = new GroundedSkybox(tex, hgt, p.backdrop_radius ?? 70); sky.position.y = hgt - 0.01; sky.rotation.y = -rot;
+      sky.material.toneMapped = true; scene.add(sky);
+      env.floor.visible = false; scene.fog = null;
+      // ombre de contact sous la voiture (dégradé radial sombre qui suit la voiture)
+      const cv = document.createElement("canvas"); cv.width = cv.height = 256; const g = cv.getContext("2d");
+      const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, "rgba(0,0,0,0.78)"); gr.addColorStop(0.55, "rgba(0,0,0,0.45)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const st = new THREE.CanvasTexture(cv);
+      env.blob = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.6), new THREE.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false }));
+      env.blob.rotation.x = -Math.PI / 2; env.blob.position.y = 0.01; scene.add(env.blob);
+    });
+    const ready = Promise.all([carReady, backdrop]);
     HF.holo3d.ready = ready;
 
     // état d'un plan 3D à l'instant t (héritage des valeurs par défaut, transitions internes au plan)
@@ -124,7 +144,7 @@ HF.el.holo3d = {
       flow.set(s.tp, { flow: s.flow, flow_open: s.flow_open, speed: s.shot.flow_speed, x: s.x });
       air.set(s.tp, { air: s.air, air_speed: s.air_speed, swirl: s.swirl, cold: s.cold, heat: s.heat, exhaust: s.exhaust, exhaust_hot: s.exhaust_hot, car_x: s.x });
       env.set({ tunnel: s.tunnel, city: s.city, wall: s.wall, grid: s.grid, pool: s.pool, rim: s.rim, t, platform: s.shot.platform ?? 1, lights_k: s.shot.key, reflect: s.shot.reflect });
-      env.pool.position.x = s.x;
+      env.pool.position.x = s.x; if (env.blob) env.blob.position.x = s.x;
       placeCamera(camera, s.shot, t, s.end);
       renderer.toneMappingExposure = (p.exposure ?? 1.1) * s.exposure;
       if (HF.holo3d.dbg.nopost) { renderer.render(scene, camera); } else post.render(s.flash, s.fade, s.bloom ?? p.bloom ?? 0.35);

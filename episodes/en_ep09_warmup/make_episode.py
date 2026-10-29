@@ -2,7 +2,7 @@
 # Ép. 9 « chauffer sa voiture le matin » : montage YouTube, direction v3 clarté, découpage du 29/10 (decoupage.md).
 import json
 W = lambda w, line, off=0.0, nth=None: {k: v for k, v in {"word": w, "line": line, "offset": off or None, "nth": nth}.items() if v is not None}
-BASE = {"look": "solid", "air": 0, "swirl": 0, "grid": 0, "pool": 0, "platform": 0, "reflect": 0.1, "drift": 0.35, "exposure": 1.0, "lights": 1, "flow": 0, "window": 0, "window_from": 0}
+BASE = {"look": "solid", "air": 0, "swirl": 0, "grid": 0, "pool": 0, "platform": 0, "reflect": 0.0, "drift": 0.35, "exposure": 1.0, "lights": 1, "flow": 0, "window": 0, "window_from": 0}
 def shot(**k): d = dict(BASE); d.update(k); return d
 L = lambda k: {"line": k}
 HOOD = {"preset": "hood", "dist": 6.0}
@@ -12,12 +12,12 @@ T = dict(p1=0, p2a=W("You'd", "intuition", -0.2), p2b=W("needs", "intuition", -0
          p6=W("Your", "partage", -0.2), p7a=W("And", "question", -0.15), p7b=W("pump", "question", -0.1))
 bg_shots = [
   # 1 : le matin, la voiture garée ; les phares s'allument sur « start » (contact), petite secousse
-  shot(id="matin", at=T["p1"], cam={"preset": "hero", "dist": 10.4}, cam_to={"preset": "hero", "dist": 9.4}, lights=1, lights_at=W("start", "hook"), city=0.6, exhaust=1,
+  shot(id="matin", at=T["p1"], cam={"preset": "hero", "dist": 10.4}, cam_to={"preset": "hero", "dist": 9.4}, lights=1, lights_at=W("start", "hook"), exhaust=1,
        shake_at=[W("start", "hook", 0.1)], shake=0.03),
   # 2a : le pari : on laisse tourner, la fumée blanche du pot (matin froid) ; fil rouge
   shot(id="froid", at=T["p2a"], cam={"yaw": 205, "pitch": 12, "dist": 7.6, "tx": -1.6, "ty": 0.7, "tz": 0.0}, cam_to={"yaw": 200, "pitch": 12, "dist": 6.8, "tx": -1.6, "ty": 0.7, "tz": 0.0}, exhaust=1, drift=0.2),
   # 2b : on attend devant la voiture, les minutes passent (la barre PARKED monte lentement)
-  shot(id="attente", at=T["p2b"], cam={"preset": "front_low", "dist": 7.4}, drift=0.15, city=0.6, exhaust=1),
+  shot(id="attente", at=T["p2b"], cam={"preset": "front_low", "dist": 7.4}, drift=0.15, exhaust=1),
   # 3a : le chiffre arrive : profil figé, compteur de secondes en haut
   shot(id="pret", at=T["p3a"], cam="side", drift=0.0, exhaust=1),
   # 3b : le compteur tombe sur 30 ; moteur moderne 3/4 avant serré
@@ -31,7 +31,7 @@ bg_shots = [
   # 5b : on suit la voiture qui roule (3/4 arrière), la barre DRIVING monte vite
   shot(id="roule", at=T["p5b"], x=0.5, drive=2.4, cam={"preset": "rear34", "tx": 0.5}, cam_to={"preset": "rear34", "tx": 5.3}, move="linear", heat=0.1),
   # 6 : verdict, image fixe : même cadrage que le plan 1 (la fin répond au début)
-  shot(id="verdict", at=T["p6"], cam="hero", drift=0.0, city=0.6, exhaust=0.5),
+  shot(id="verdict", at=T["p6"], cam="hero", drift=0.0, exhaust=0.5),
   # 7a : la suite : la voiture file (profil large)
   shot(id="file", at=T["p7a"], x=-4.5, drive=5.0, cam={"preset": "side", "dist": 14.0}, drift=0.0),
   # 7b : freinage d'urgence, de face au ras du sol, secousse
@@ -68,21 +68,21 @@ ep = {
     "keys": [{"at": W("minutes", "intuition"), "v": [0.35, 0.05], "dur": 1.4},          # le pari : à l'arrêt, ça chauffe
              {"at": W("becomes", "chaleur"), "v": [0.42, 0.05], "dur": 1.0},            # l'argent part en chaleur, le moteur chauffe à peine
              {"at": W("warm", "rouler"), "v": [0.42, 0.95], "dur": 0.8}]},              # en roulant, il chauffe bien plus vite
-  "sound": {"auto": "sobre",
+  "sound": {"auto": "sobre", "ui": True,
+    "bank": {"whoosh": ["trans_fast_swoosh", "trans_small_sweep", "trans_short_sweep", "whoosh_1"]},
     "music": {"file": "music_1_steel_and_seething", "peak_in_file": 27.0, "peak_at": W("thirty", "chiffre"), "fade_in": 0.4, "fade_out": 1.6},
     "cues": [
-      {"sfx": "zap", "at": W("start", "hook"), "gain": 0.45},
-      {"sfx": "hum", "at": W("start", "hook"), "dur": 4.0, "gain": 0.3},
-      {"sfx": "tick", "at": W("minutes", "intuition"), "gain": 0.5},
+      {"sfx": "hum", "file": "amb_city_light_traffic", "at": 0.0, "dur": 26.0, "gain": 0.12},      # rue : circulation au loin
+      {"sfx": "impact", "file": "car_keys", "at": W("start", "hook", -0.9), "gain": 0.3},
+      {"sfx": "impact", "file": "car_start_ignition", "at": W("start", "hook", -0.2), "gain": 0.55}, # contact, le moteur démarre
       {"sfx": "riser", "at": W("thirty", "chiffre", -1.0), "dur": 1.0, "gain": 0.45},
       {"sfx": "impact", "at": W("thirty", "chiffre", 0.15), "gain": 0.8},
-      {"sfx": "wind", "at": W("all", "chaleur"), "dur": 2.0, "gain": 0.3},
-      {"sfx": "whoosh", "at": W("drive", "rouler"), "dur": 0.6, "gain": 0.4},
-      {"sfx": "tick", "at": W("thirty", "partage"), "gain": 0.5},
-      {"sfx": "whoosh", "at": W("next", "question", -0.15), "dur": 0.6, "gain": 0.4},
+      {"sfx": "whoosh", "file": "trans_tech_slide", "at": W("becomes", "chaleur", -0.1), "gain": 0.35},
+      {"sfx": "impact", "file": "car_fast_drive_by", "at": W("drive", "rouler", -0.2), "dur": 2.0, "gain": 0.35},
+      {"sfx": "impact", "file": "car_fast_drive_by", "at": W("And", "question", -0.1), "gain": 0.5},
       {"sfx": "impact", "at": W("brakes", "question", 0.1), "gain": 0.6, "dur": 0.5}]},
-  "background": {"type": "holo3d", "variant": "Torched Graphite", "bloom": 0.5, "bloom_threshold": 1.4, "exposure": 1.45, "env": 1.1, "fog": 0.006, "fill": 1.1,
-    "vignette": 0.12, "scanlines": 0, "aberration": 0, "bg_glow": 0, "rim_color": "#8fb4ff", "shots": bg_shots},
+  "background": {"type": "holo3d", "variant": "Torched Graphite", "bloom": 0.2, "bloom_threshold": 3.0, "exposure": 1.0, "env": 1.1, "fog": 0.006, "fill": 1.1,
+    "vignette": 0.12, "scanlines": 0, "aberration": 0, "bg_glow": 0, "rim_color": "#8fb4ff", "backdrop": "german_town_street_4k.hdr", "backdrop_rot": -55, "backdrop_height": 2.2, "backdrop_env": 0.9, "shots": bg_shots},
   "shots": shots2d,
 }
 s = json.dumps(ep, ensure_ascii=False)

@@ -95,6 +95,10 @@ if (background && background.type === "holo3d") {
   if (!fs.existsSync(path.join(mdl, background.model || "CarConcept.glb"))) throw new Error("modèle 3D absent : lancer bash studio/holo3d/get_models.sh");
   fs.mkdirSync(path.join(out, "assets", "models"), { recursive: true });
   fs.copyFileSync(path.join(mdl, background.model || "CarConcept.glb"), path.join(out, "assets", "models", background.model || "CarConcept.glb"));
+  if (background.backdrop) {   // décor HDRI (Poly Haven, CC0), téléchargé par get_models.sh
+    if (!fs.existsSync(path.join(mdl, background.backdrop))) throw new Error(`décor ${background.backdrop} absent : lancer bash studio/holo3d/get_models.sh`);
+    fs.copyFileSync(path.join(mdl, background.backdrop), path.join(out, "assets", "models", background.backdrop));
+  }
 }
 const html = fs.readFileSync(path.join(STUDIO, "runtime", "index.html"), "utf8")
   .replace("{{TOTAL}}", total).replace("{{FPS}}", data.fps)
@@ -137,6 +141,22 @@ if (background?.type === "holo3d" && snd.auto !== false) {
   for (const sh of background.shots.slice(1)) {
     if (!cues.some((c) => c.sfx === "whoosh" && Math.abs(c.at - sh.at) < 0.4)) cues.push({ sfx: "whoosh", at: sh.at - 0.12, gain: 0.35, dur: 0.6 });
   }
+}
+// sons de montage (h, 29/10 : « transitions, énumérations… satisfaisant ») : "ui": true dans sound.
+// pop à chaque ligne de texte qui surgit et à chaque étiquette, tic à chaque étape franchie, cliquetis qui accélère
+// pendant qu'un compteur défile, carillon quand l'indicateur change. Fichiers : banque pop / click / chime (pack_v2).
+if (snd.ui) {
+  const num = (v) => (typeof v === "number" ? v : resolve({ at: v }, 0, "ui").at);
+  for (const s of shots) for (const e of s.elements) {
+    if (e.type === "text") for (const l of e.lines || []) { const a = num(l.at ?? 0); if (a > s.start + 0.05) cues.push({ sfx: "pop", at: a, gain: 0.35 }); }
+    if (e.type === "callout") cues.push({ sfx: "pop", at: num(e.at), gain: 0.35 });
+    if (e.type === "hud") {
+      const a = num(e.at), h = num(e.hit_at ?? a + 2), n = 9;
+      for (let k = 0; k < n; k++) cues.push({ sfx: "click", at: a + (h - a) * Math.sqrt(k / n), gain: 0.28 });
+    }
+  }
+  for (const it of (ep.steps?.items || []).slice(1)) cues.push({ sfx: "tick", at: num(it.at), gain: 0.4 });
+  for (const k of ep.duo?.keys || []) cues.push({ sfx: "chime", at: num(k.at), gain: 0.3 });
 }
 const pulseFrom = snd.pulse_from != null ? resolve({ at: snd.pulse_from }, 0, "pulse_from").at : (shots[1]?.start ?? 0);
 const music = resolve(snd.music || {}, 0, "music");   // peak_at peut être un mot

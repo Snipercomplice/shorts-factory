@@ -16,7 +16,7 @@ export class Env {
     // sol : cyclorama brillant, s'assombrit au loin (brouillard)
     const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshPhysicalMaterial({
       color: 0x04060a, roughness: 0.5, metalness: 0.0, clearcoat: 0.3, clearcoatRoughness: 0.35, envMapIntensity: 0.04, specularIntensity: 0.3 }));
-    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor); this.floor = floor;
     // reflet réel de la voiture dans le sol (rendu miroir, additif, atténué et qui s'éteint au loin)
     const refl = new Reflector(new THREE.PlaneGeometry(60, 60), { clipBias: 0.003, textureWidth: opts.w || 540, textureHeight: opts.h || 960, color: 0xffffff });
     refl.rotation.x = -Math.PI / 2; refl.position.y = 0.002;

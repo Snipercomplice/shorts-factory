@@ -8,4 +8,6 @@ D="$(cd "$(dirname "$0")" && pwd)/models"
 mkdir -p "$D"
 [ -s "$D/CarConcept.glb" ] || curl -fsSL -o "$D/CarConcept.glb" https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb
 [ -s "$D/CarConcept.LICENSE.md" ] || curl -fsSL -o "$D/CarConcept.LICENSE.md" https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/README.md
+# Décors HDRI Poly Haven (CC0, https://polyhaven.com/license) : rue au petit matin (ép. 9)
+[ -s "$D/konigsallee_4k.hdr" ] || curl -fsSL -o "$D/konigsallee_4k.hdr" https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/konigsallee_4k.hdr
 ls -la "$D"

@@ -79,11 +79,14 @@ def synth_music():
 
 # ---- pack son (fichiers libres) ----------------------------------------------------------------
 PACK = os.environ.get("SOUND_PACK") or ("/mnt/project-files/son/pack_v1/norm" if os.path.isdir("/mnt/project-files/son/pack_v1/norm") else "")
+# pack_v2 (29/10) : sons de voiture, d'ambiance et de montage (Mixkit), à côté de pack_v1 ; SOUND_PACK2=… ailleurs
+PACK2 = os.environ.get("SOUND_PACK2") or os.path.join(os.path.dirname(os.path.dirname(PACK.rstrip("/"))), "pack_v2", "norm") if PACK else ""
 USED = []   # fichiers du pack utilisés (pour credits.txt)
 def load(name, dur=None, tail=False):
     """Fichier du pack (nom sans .wav), mono 44,1 kHz, crête à 1. dur : coupe à dur s (la tête ; la queue si tail,
     pour un riser dont l'énergie est à la fin) avec fondu de sortie de 0,25 s."""
     f = os.path.join(PACK, name if name.endswith(".wav") else name + ".wav")
+    if not os.path.isfile(f) and PACK2: f = os.path.join(PACK2, os.path.basename(f))
     x, sr = sf.read(f, dtype="float32"); x = x.mean(1) if x.ndim > 1 else x
     if sr != SR: x = np.interp(np.arange(int(len(x) * SR / sr)) / SR, np.arange(len(x)) / sr, x).astype(np.float32)
     if dur:
@@ -148,12 +151,13 @@ def wind(dur=2.0):   # souffle d'air continu, pour les plans d'aérodynamique
     env = np.minimum(1, tt / 0.4) * np.minimum(1, (dur - tt) / 0.5)
     return lowpass(bandnoise(n, 150, 2500), 1200) * env * (0.7 + 0.3 * np.sin(2 * np.pi * tt * 0.8))
 
-SFX = {"whoosh": whoosh, "impact": impact, "tick": tick, "riser": riser, "hiss": hiss, "hum": hum, "wind": wind}
+SFX = {"whoosh": whoosh, "impact": impact, "tick": tick, "riser": riser, "hiss": hiss, "hum": hum, "wind": wind, "pop": tick, "click": tick, "chime": tick}
 # banque par défaut : nom de bruitage → fichiers du pack, en alternance (deux souffles de suite ne sont jamais identiques)
 BANK = {"whoosh": ["whoosh_1", "whoosh_3", "whoosh_2"], "impact": ["impact_1_big_cinematic", "impact_3_trailer_synth", "impact_2_movie_sub"],
         "riser": ["riser_1_court_2s", "riser_2_swell_12s"], "hum": ["hum_hologram_1_machine_40s", "hum_hologram_2_reactor_12s"],
         "wind": ["wind_1_tunnel_30s", "wind_2_swell_10s"], "zap": ["zap_2_machine_on", "zap_1_power_up"],
-        "glitch": ["glitch_1_cinematic", "glitch_2_buzz"], "tick": ["tick_2_tech", "tick_1_scifi", "tick_3_select"]}
+        "glitch": ["glitch_1_cinematic", "glitch_2_buzz"], "tick": ["tick_2_tech", "tick_1_scifi", "tick_3_select"],
+        "pop": ["list_dry_pop", "list_bubble_pop", "list_hard_pop_click"], "click": ["ui_type_soft_click", "ui_check_box"], "chime": ["ui_positive_beep", "ui_click_tone"]}
 BANK.update(SND.get("bank") or {})
 TAIL = {"riser"}   # l'énergie est à la fin : la fin du fichier tombe sur at + dur
 counts = {}
@@ -175,9 +179,12 @@ sfx /= np.max(np.abs(sfx)) + 1e-9
 sf.write(sys.argv[2], np.stack([music, music], 1).astype(np.float32), SR)
 sf.write(sys.argv[3], np.stack([sfx, sfx], 1).astype(np.float32), SR)
 # crédits à coller dans la description (CC BY) : credits.json à côté de norm/
-cred = os.path.join(os.path.dirname(PACK.rstrip("/")), "credits.json") if PACK else ""
-if cred and os.path.isfile(cred) and USED:
-    cj = json.load(open(cred)); lines = []
+creds = [os.path.join(os.path.dirname(d.rstrip("/")), "credits.json") for d in (PACK, PACK2) if d]
+creds = [c for c in creds if os.path.isfile(c)]
+if creds and USED:
+    cj = {"files": {}}
+    for c in creds: cj["files"].update(json.load(open(c)).get("files", {}))
+    lines = []
     for f in dict.fromkeys(USED):
         e = cj.get("files", {}).get(f)
         if e and e.get("credit"): lines.append(e["credit"])

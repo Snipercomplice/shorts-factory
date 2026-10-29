@@ -131,6 +131,15 @@
  },
  "sound": {
   "auto": "sobre",
+  "ui": true,
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
   "music": {
    "file": "music_1_steel_and_seething",
    "peak_in_file": 27.0,
@@ -143,29 +152,31 @@
   },
   "cues": [
    {
-    "sfx": "zap",
-    "at": {
-     "word": "start",
-     "line": "hook"
-    },
-    "gain": 0.45
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.0,
+    "gain": 0.12
    },
    {
-    "sfx": "hum",
+    "sfx": "impact",
+    "file": "car_keys",
     "at": {
      "word": "start",
-     "line": "hook"
+     "line": "hook",
+     "offset": -0.9
     },
-    "dur": 4.0,
     "gain": 0.3
    },
    {
-    "sfx": "tick",
+    "sfx": "impact",
+    "file": "car_start_ignition",
     "at": {
-     "word": "minutes",
-     "line": "intuition"
+     "word": "start",
+     "line": "hook",
+     "offset": -0.2
     },
-    "gain": 0.5
+    "gain": 0.55
    },
    {
     "sfx": "riser",
@@ -187,40 +198,35 @@
     "gain": 0.8
    },
    {
-    "sfx": "wind",
+    "sfx": "whoosh",
+    "file": "trans_tech_slide",
     "at": {
-     "word": "all",
-     "line": "chaleur"
+     "word": "becomes",
+     "line": "chaleur",
+     "offset": -0.1
     },
-    "dur": 2.0,
-    "gain": 0.3
+    "gain": 0.35
    },
    {
-    "sfx": "whoosh",
+    "sfx": "impact",
+    "file": "car_fast_drive_by",
     "at": {
      "word": "drive",
-     "line": "rouler"
+     "line": "rouler",
+     "offset": -0.2
     },
-    "dur": 0.6,
-    "gain": 0.4
+    "dur": 2.0,
+    "gain": 0.35
    },
    {
-    "sfx": "tick",
+    "sfx": "impact",
+    "file": "car_fast_drive_by",
     "at": {
-     "word": "thirty",
-     "line": "partage"
+     "word": "And",
+     "line": "question",
+     "offset": -0.1
     },
     "gain": 0.5
-   },
-   {
-    "sfx": "whoosh",
-    "at": {
-     "word": "next",
-     "line": "question",
-     "offset": -0.15
-    },
-    "dur": 0.6,
-    "gain": 0.4
    },
    {
     "sfx": "impact",
@@ -237,9 +243,9 @@
  "background": {
   "type": "holo3d",
   "variant": "Torched Graphite",
-  "bloom": 0.5,
-  "bloom_threshold": 1.4,
-  "exposure": 1.45,
+  "bloom": 0.2,
+  "bloom_threshold": 3.0,
+  "exposure": 1.0,
   "env": 1.1,
   "fog": 0.006,
   "fill": 1.1,
@@ -248,6 +254,10 @@
   "aberration": 0,
   "bg_glow": 0,
   "rim_color": "#8fb4ff",
+  "backdrop": "german_town_street_4k.hdr",
+  "backdrop_rot": -55,
+  "backdrop_height": 2.2,
+  "backdrop_env": 0.9,
   "shots": [
    {
     "look": "solid",
@@ -256,7 +266,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.35,
     "exposure": 1.0,
     "lights": 1,
@@ -277,7 +287,6 @@
      "word": "start",
      "line": "hook"
     },
-    "city": 0.6,
     "exhaust": 1,
     "shake_at": [
      {
@@ -295,7 +304,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.2,
     "exposure": 1.0,
     "lights": 1,
@@ -333,7 +342,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.15,
     "exposure": 1.0,
     "lights": 1,
@@ -350,7 +359,6 @@
      "preset": "front_low",
      "dist": 7.4
     },
-    "city": 0.6,
     "exhaust": 1
    },
    {
@@ -360,7 +368,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.0,
     "exposure": 1.0,
     "lights": 1,
@@ -383,7 +391,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.0,
     "exposure": 1.0,
     "lights": 1,
@@ -424,7 +432,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.2,
     "exposure": 1.0,
     "lights": 1,
@@ -457,7 +465,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.35,
     "exposure": 1.0,
     "lights": 1,
@@ -492,7 +500,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.35,
     "exposure": 1.0,
     "lights": 1,
@@ -524,7 +532,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.35,
     "exposure": 1.0,
     "lights": 1,
@@ -558,7 +566,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.0,
     "exposure": 1.0,
     "lights": 1,
@@ -572,7 +580,6 @@
      "offset": -0.2
     },
     "cam": "hero",
-    "city": 0.6,
     "exhaust": 0.5
    },
    {
@@ -582,7 +589,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.0,
     "exposure": 1.0,
     "lights": 1,
@@ -609,7 +616,7 @@
     "grid": 0,
     "pool": 0,
     "platform": 0,
-    "reflect": 0.1,
+    "reflect": 0.0,
     "drift": 0.0,
     "exposure": 1.0,
     "lights": 1,
