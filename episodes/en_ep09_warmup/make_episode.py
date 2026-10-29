@@ -43,7 +43,7 @@ TITLE = [Lk("SHOULD YOU STILL", 0, 62, "text2"), Lk("WARM UP YOUR CAR", 0, 80), 
 # h 29/10 19:50Z : « trop d'écritures, pourquoi 2 fois les sous-titres » → sous-titres seuls (plus gros), plus de phrases-clés
 # ni de barre d'étapes ; restent la question-titre à 0 s, les deux compteurs (pari / révélation) et les barres.
 shots2d = [
-  {"id": "matin", "elements": [key(TITLE)]},
+  {"id": "matin", "elements": []},   # h 29/10 20:02Z : « retire le titre au début, on en a pas besoin »
   {"id": "froid", "from": T["p2a"], "elements": []},
   {"id": "attente", "from": T["p2b"], "elements": [
     {"type": "hud", "from": 0, "to": 5, "label": "MINUTES?", "at": W("few", "intuition"), "hit_at": W("drive", "intuition", 0.2), "color": "white", "y": 330, "size": 210}]},
