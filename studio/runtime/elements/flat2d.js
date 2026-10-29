@@ -561,7 +561,7 @@
     for (const [dx, dy] of [[-150, 0], [150, -40], [-130, 70]]) S("path", { d: `M${610 + dx} ${966 + dy} l14 -14 l14 14 l14 -14 l14 14`, stroke: C.cream, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, buzz);
     // chaussure (vue de profil, pointe vers la pédale)
     const SHOE = "M-300 -40 C-220 -90 -60 -96 40 -70 C110 -52 150 -20 150 18 C150 46 120 60 80 60 L-300 60 C-330 60 -340 40 -330 10 Z";
-    const ghost = S("path", { d: SHOE, fill: "none", stroke: C.fog, "stroke-width": 7, "stroke-dasharray": "18 14", opacity: 0 }, g);
+    const ghost = S("path", { d: SHOE, fill: sh.day ? "#FFFFFF" : "none", "fill-opacity": 0.18, stroke: sh.day ? "#FFFFFF" : C.fog, "stroke-width": 9, "stroke-dasharray": "18 14", opacity: 0 }, g);
     const shoe = S("g", {}, g);
     S("path", { d: SHOE, fill: C.slate2 }, shoe);
     S("path", { d: "M-300 40 L120 40 C140 40 150 48 150 30 C150 50 120 62 80 62 L-300 62 C-322 62 -334 52 -330 30 Z", fill: "#0B111C" }, shoe);
