@@ -3,6 +3,7 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 ## 2026-10-29
+- Publication 100 % automatique sur le Mac (« ok tournée » de h) : la tournée launchd tourne dans `~/shorts-voix-test/tournee`, récupère les épisodes validés des branches `tmp/export-*` (`tools/tournee_sync.py`, un refus de main l'emporte toujours), programme Facebook et YouTube (Upload-Post) et publie Instagram au créneau, puis pousse les identifiants sur `tournee-statut`. Plus aucune commande de publication ne passe par Claude. `youtube_uploadpost.py` sans argument = tous les épisodes validés, et `youtube_id` compte comme déjà envoyé.
 - Scénario visuel : brief §4.4 (7 techniques qui relient les plans : donc/mais, fil rouge, transformations, contre-exemple, zoom vécu → mécanisme, planter/payer, tension), fiche de plan à 5 colonnes de plus, contrôle L.
 - Scénario : temps « fausse intuition » (2-5 s) et interaction subtile ajoutés au brief (§0, §2, grille K) et à script-short ; aucun skill externe retenu (recherche du 29/10).
 - Brief unique de production `studio/holo3d/BRIEF.md` (= `/mnt/project-files/plans/brief_episode_complet.md`) + annexe des arbitrages ; STYLE.md et PROCEDURE.md archivés.

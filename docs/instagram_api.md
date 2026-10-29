@@ -2,7 +2,7 @@
 
 Décision du 23/10/2026 : Instagram passe par l'API (« Instagram API with Instagram Login ») plutôt que par Chrome, pour économiser des jetons. Pas de Page Facebook nécessaire, pas d'App Review : l'appli reste en accès standard et ne sert qu'à nos propres comptes (rôle « testeur »). Source : developers.facebook.com/docs/instagram-platform (aperçu + Content Publishing).
 
-L'API ne programme pas : `tools/instagram_publish.py` publie lui-même à l'heure du créneau, lancé toutes les 15 min par launchd sur le Mac. Il ne touche qu'aux épisodes validés (« ok vidéo ép. N ») dont `publish_at` est passé depuis moins de 6 h.
+L'API ne programme pas : `tools/instagram_publish.py` publie lui-même à l'heure du créneau, lancé toutes les 15 min par launchd sur le Mac (`tools/publier_au_creneau.sh`, voir l'étape 7). Il ne touche qu'aux épisodes validés (« ok vidéo ép. N ») dont `publish_at` est passé depuis moins de 6 h.
 
 ## Mise en place (une fois, ~10 min, par l'utilisateur)
 Les intitulés du tableau de bord Meta changent souvent : si un bouton a un autre nom, prendre le plus proche et le signaler.
@@ -22,6 +22,18 @@ Les intitulés du tableau de bord Meta changent souvent : si un bouton a un autr
    launchctl load ~/Library/LaunchAgents/com.underthehood.instagram.plist
    ```
    Journal : `~/Library/Logs/underthehood-instagram.log`.
+7. **Tournée 100 % automatique (29/10)** : la tournée tourne dans un dossier à elle, où personne ne travaille à la main,
+   et publie aussi YouTube (Upload-Post). Plus aucune commande de publication ne passe par Claude.
+   ```
+   cd ~/shorts-voix-test/repo && git fetch origin main && git worktree add -b tournee ~/shorts-voix-test/tournee origin/main
+   launchctl unload ~/Library/LaunchAgents/com.underthehood.instagram.plist
+   sed -e "s#__REPO__#$HOME/shorts-voix-test/tournee#" -e "s#__HOME__#$HOME#" ~/shorts-voix-test/tournee/tools/com.underthehood.instagram.plist > ~/Library/LaunchAgents/com.underthehood.instagram.plist
+   launchctl load ~/Library/LaunchAgents/com.underthehood.instagram.plist
+   ```
+   Chemin d'un épisode : « ok vidéo » → le cloud pousse `statut.json` (étape `video_validee`, `publish_at`),
+   `publication.json` et `exports/<id>/` sur une branche `tmp/export-<…>` → à chaque passage, `tools/tournee_sync.py`
+   copie l'épisode dans la tournée tant que rien n'est parti, Facebook et YouTube sont programmés tout de suite,
+   Instagram part au créneau → les identifiants sont poussés sur `origin/tournee-statut` (à reporter dans main).
 
 ## Ce que fait chaque publication
 1. Sert `exports/<id>/*_Instagram.mp4` en local et l'expose quelques minutes par un tunnel Cloudflare éphémère (adresse aléatoire, coupée juste après) : l'API exige une URL publique.

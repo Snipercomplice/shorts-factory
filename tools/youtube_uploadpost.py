@@ -2,6 +2,7 @@
 """Publication YouTube par Upload-Post (application déjà auditée par Google), à lancer sur le Mac.
   python3 tools/youtube_uploadpost.py --test                                   # vérifie la clé et la chaîne reliée ; ne publie rien
   python3 tools/youtube_uploadpost.py episodes/en_ep07_crash                   # programme au créneau publish_at
+  python3 tools/youtube_uploadpost.py                                          # idem pour tous les épisodes validés (tournée)
   python3 tools/youtube_uploadpost.py --maintenant episodes/en_ep06_ac_windows # tout de suite, hors créneau
   python3 tools/youtube_uploadpost.py --maintenant --video chemin.mp4 episodes/<id>   # autre fichier que exports/<id>/*YouTube*
 
@@ -11,7 +12,7 @@ Formule gratuite : 10 envois par mois, sans carte (https://docs.upload-post.com/
 
 Garde-fous :
   - n'envoie que si statut.json a dépassé "video_validee" (validation écrite de l'utilisateur) et a un publish_at ;
-  - jamais deux fois le même épisode (youtube_url ou youtube_request dans statut.json) ;
+  - jamais deux fois le même épisode (youtube_id, youtube_url ou youtube_request dans statut.json) ;
   - contenu synthétique déclaré, « conçu pour les enfants » = non, catégorie Autos & Vehicles ;
   - le commentaire à épingler reste à la main dans Studio.
 
@@ -68,23 +69,27 @@ def load(ep, f):
 def save_statut(ep, s):
     json.dump(s, open(os.path.join(ep, "statut.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-def publier(ep, rattrapage, video=None):
+def publier(ep, rattrapage, video=None, bavard=True):
     s, pub = load(ep, "statut.json"), load(ep, "publication.json")
     eid = os.path.basename(os.path.abspath(ep))
-    raison = ("déjà envoyé (youtube_url ou youtube_request dans statut.json)" if s.get("youtube_url") or s.get("youtube_request") else
+    raison = ("déjà envoyé (youtube_id, youtube_url ou youtube_request dans statut.json)"
+              if s.get("youtube_id") or s.get("youtube_url") or s.get("youtube_request") else
               f"étape « {s['etape']} », vidéo pas encore validée" if s["etape"] not in ETAPES_VALIDEES else
               "pas de publish_at dans statut.json" if not s.get("publish_at") else None)
     if raison:
-        print(f"{eid} : rien envoyé, {raison}.")
+        if bavard:
+            print(f"{eid} : rien envoyé, {raison}.")
         return
     quand = datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
     maintenant = datetime.now(timezone.utc)
     if not rattrapage and maintenant - quand > timedelta(hours=RETARD_MAX_H):
-        print(f"{eid} : créneau {s['publish_at']} raté depuis plus de {RETARD_MAX_H} h, non publié sur YouTube.")
+        if bavard:
+            print(f"{eid} : créneau {s['publish_at']} raté depuis plus de {RETARD_MAX_H} h, non publié sur YouTube.")
         return
     video = video or next(iter(sorted(glob.glob(os.path.join(ROOT, "exports", eid, "*YouTube*.mp4")))), None)
     if not video or not os.path.exists(video):
-        sys.exit(f"{eid} : pas d'export YouTube dans exports/{eid}/ (ou passer --video)")
+        print(f"{eid} : pas d'export YouTube dans exports/{eid}/ (ou passer --video)")
+        return
     user, _ = profil_youtube()
     yt, rid = pub["youtube"], f"{eid}-{uuid.uuid4().hex[:8]}"
     champs = [("user", user), ("platform[]", "youtube"), ("title", yt["title"]), ("description", yt["description"]),
@@ -135,7 +140,9 @@ if a.test:
     nom = yt.get("display_name", yt) if isinstance(yt, dict) else yt
     print(f"Clé valide ({me.get('email')}, formule {me.get('plan')}) ; profil « {user} » → chaîne YouTube « {nom} »")
     sys.exit()
-if not a.episodes:
-    sys.exit("Nommer au moins un épisode : python3 tools/youtube_uploadpost.py episodes/<id>")
-for ep in a.episodes:
-    publier(ep.rstrip("/"), a.maintenant, a.video)
+if not a.episodes and (a.maintenant or a.video):
+    sys.exit("--maintenant et --video demandent un épisode nommé : python3 tools/youtube_uploadpost.py --maintenant episodes/<id>")
+# sans épisode nommé (tournée) : tous les épisodes, en silence sauf pour ce qui part
+eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
+for ep in eps:
+    publier(ep.rstrip("/"), a.maintenant, a.video, bavard=bool(a.episodes))
