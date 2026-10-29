@@ -113,6 +113,25 @@ export async function loadCar(url, theme, opts = {}) {
   const eng = car.parts.engine?.[0];
   if (eng) { const eb = new THREE.Box3().setFromObject(eng); ac.position.set(eb.max.x + 0.02, (eb.min.y + eb.max.y) / 2 + 0.05, eb.min.z + 0.25); }
   else ac.position.set(1.7, 0.7, 0.3);
+  // courroie moteur → compresseur (v3) : poulie de vilebrequin + boucle orange à tirets qui défilent
+  {
+    const cz = eng ? new THREE.Box3().setFromObject(eng).getCenter(new THREE.Vector3()).z : 0;
+    const dz = cz - ac.position.z, dy = -0.2, rA = 0.125, rB = 0.16;
+    const crank = new THREE.Mesh(new THREE.CylinderGeometry(rB - 0.01, rB - 0.01, 0.06, 32), acMat); crank.rotation.z = Math.PI / 2; crank.position.set(0, dy, dz); ac.add(crank);
+    const pts = [];
+    const ang = Math.atan2(dy, dz), n = 18;
+    for (let k = 0; k <= n; k++) { const a = ang + Math.PI / 2 + (k / n) * Math.PI; pts.push(new THREE.Vector3(0.0, rA * Math.sin(a), rA * Math.cos(a))); }
+    for (let k = 0; k <= n; k++) { const a = ang - Math.PI / 2 + (k / n) * Math.PI; pts.push(new THREE.Vector3(0.0, dy + rB * Math.sin(a), dz + rB * Math.cos(a))); }
+    const curve = new THREE.CatmullRomCurve3(pts, true);
+    const len = curve.getLength();
+    const beltMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+      uniforms: { uT: { value: 0 }, uLen: { value: len }, uC: { value: new THREE.Color(theme.accent || "#FF6B1A").multiplyScalar(2.2) }, uOn: { value: 0 } },
+      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform float uT, uLen, uOn; uniform vec3 uC; varying vec2 vUv;
+        void main(){ float f = fract(vUv.x * uLen / 0.08 - uT); vec3 c = mix(vec3(0.12), uC, uOn * (0.55 + 0.45 * step(0.5, f))); gl_FragColor = vec4(c, 1.0); }` });
+    const beltMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, 0.014, 6, true), beltMat);
+    ac.add(beltMesh); car.beltMat = beltMat; belt.visible = false;
+  }
   car.parts.ac = [ac];
 
   // ---- rayons X : copie fantôme (arêtes + voile) de chaque maillage
@@ -218,6 +237,7 @@ export function setCar(car, s) {
   // clim
   car.acGroup.visible = (s.ac ?? 0) > 0.001 && (showXray || hidden.has("hood") || hidden.has("hood_all"));
   car.acPulley.rotation.x = s.pulley_angle ?? 0;
+  if (car.beltMat) { car.beltMat.uniforms.uT.value = (s.pulley_angle ?? 0) * 0.6; car.beltMat.uniforms.uOn.value = Math.min(1, s.ac ?? 0); }
   // déplacement (le décor reste fixe, la voiture avance)
   car.group.position.x = s.x ?? 0;
   car.group.updateMatrixWorld(true);

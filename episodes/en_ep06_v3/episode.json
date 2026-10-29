@@ -571,12 +571,14 @@
     "cam": {
      "preset": "hero_tight",
      "yaw": 40,
-     "dist": 8.6
+     "dist": 8.6,
+     "ty": 1.6
     },
     "cam_to": {
      "preset": "hero_tight",
      "yaw": 34,
-     "dist": 7.8
+     "dist": 7.8,
+     "ty": 1.6
     },
     "move_dur": 3.2,
     "window": 1,
@@ -611,12 +613,14 @@
     "cam": {
      "preset": "side",
      "yaw": 94,
-     "dist": 10.8
+     "dist": 10.8,
+     "ty": 1.6
     },
     "cam_to": {
      "preset": "side",
      "yaw": 88,
-     "dist": 10.0
+     "dist": 10.0,
+     "ty": 1.6
     },
     "move_dur": 1.6,
     "window": 0,
@@ -927,25 +931,41 @@
    },
    "elements": [
     {
-     "type": "text",
-     "y": 230,
-     "lines": [
+     "type": "versus",
+     "y": 200,
+     "rows": [
       {
-       "text": "TOWN → **WINDOWS**",
-       "size": 92,
-       "weight": 900,
+       "title": "IN TOWN",
        "at": 0,
-       "color": "white"
+       "bars": [
+        {
+         "label": "WINDOWS",
+         "v": 0.25,
+         "win": true
+        },
+        {
+         "label": "A/C",
+         "v": 0.7
+        }
+       ]
       },
       {
-       "text": "HIGHWAY → **A/C**",
-       "size": 92,
-       "weight": 900,
+       "title": "ON THE HIGHWAY",
        "at": {
         "word": "use",
         "line": "retenir"
        },
-       "color": "white"
+       "bars": [
+        {
+         "label": "WINDOWS",
+         "v": 0.8
+        },
+        {
+         "label": "A/C",
+         "v": 0.45,
+         "win": true
+        }
+       ]
       }
      ]
     }

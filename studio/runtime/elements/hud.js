@@ -130,3 +130,32 @@ HF.el.arrow = {
     };
   },
 };
+
+// { rows: [{ title, at, bars: [{ label, v (0..1), win }] }], y, label_cost } : verdict visuel en mini-balances.
+// Chaque ligne = une situation (TOWN, HIGHWAY) ; barres = coût en essence (sans chiffre), la gagnante cochée.
+HF.el.versus = {
+  mount(sec, p) {
+    const acc = HF.col(p.color, "yellow"), y0 = p.y ?? 420;
+    const box = HF.h("div", { style: { position: "absolute", left: "90px", width: "900px", top: y0 + "px", fontWeight: 900, color: "#f7f7fc" } }, sec);
+    const rows = (p.rows || []).map((r, i) => {
+      const row = HF.h("div", { style: { marginBottom: "34px", opacity: 0 } }, box);
+      HF.h("div", { text: r.title, style: { fontSize: "54px", marginBottom: "10px", letterSpacing: "1px" } }, row);
+      const bars = r.bars.map((b) => {
+        const line = HF.h("div", { style: { display: "flex", alignItems: "center", gap: "18px", margin: "8px 0" } }, row);
+        HF.h("div", { text: b.label, style: { width: "220px", fontSize: "40px", color: b.win ? "#f7f7fc" : "#b3bdcc" } }, line);
+        const track = HF.h("div", { style: { flex: 1, height: "34px", borderRadius: "17px", background: "rgba(255,255,255,0.14)", overflow: "hidden" } }, line);
+        const fill = HF.h("div", { style: { width: "0%", height: "100%", borderRadius: "17px", background: b.win ? "#f7f7fc" : acc } }, track);
+        const tick = HF.h("div", { text: b.win ? "✓" : "", style: { width: "50px", fontSize: "46px", color: "#5ef08a" } }, line);
+        return { fill, b, tick };
+      });
+      return { row, bars, r };
+    });
+    HF.onTick((t) => {
+      for (const { row, bars, r } of rows) {
+        const u = HF.clamp((t - r.at) / 0.6), k = 1 - Math.pow(1 - u, 3);
+        row.style.opacity = HF.clamp((t - r.at) / 0.2);
+        for (const { fill, b, tick } of bars) { fill.style.width = (100 * b.v * k).toFixed(1) + "%"; tick.style.opacity = u >= 1 ? 1 : 0; }
+      }
+    });
+  },
+};
