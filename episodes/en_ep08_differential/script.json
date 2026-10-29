@@ -1,0 +1,65 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Gemini TTS, voix Kore",
+    "model": "gemini TTS (tools/voix_gemini.py)",
+    "note": "voix de la série depuis le 28/10 ; repli Chatterbox variante B"
+  },
+  "style": "holo3d direction v3 clarté (brief 29/10) : vue de dessus avec deux arcs, différentiel en coupe ; indicateur = deux compteurs de tours (roue intérieure / extérieure)",
+  "title": "Why don't your wheels spin at the same speed in a turn?",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Every corner you take, one of your wheels has to cover more ground."
+    },
+    {
+      "key": "intuition",
+      "text": "You'd think both sit on one solid axle and always turn together."
+    },
+    {
+      "key": "chiffre",
+      "text": "In a U-turn, the outside wheel rolls five meters farther, a whole car length."
+    },
+    {
+      "key": "bloque",
+      "text": "But a solid axle would make one tire skid, and the car would hop."
+    },
+    {
+      "key": "boite",
+      "text": "So between them sits a little box of gears, the differential."
+    },
+    {
+      "key": "engrenages",
+      "text": "When the inside wheel slows down, it lets the outside one speed up."
+    },
+    {
+      "key": "verdict",
+      "text": "Each wheel gets its own pace, like runners in separate lanes."
+    },
+    {
+      "key": "question",
+      "text": "And next time, where does most of your gas money go?"
+    }
+  ],
+  "facts": [
+    "Chiffre dit : « five meters more » en demi-tour. Géométrie : sur un virage d'angle θ, la roue extérieure parcourt θ × voie de plus que la roue intérieure, quel que soit le rayon. Demi-tour (θ = π) avec une voie de 1,55 m (VW Golf 8, voie avant 1 543 mm) : π × 1,55 ≈ 4,9 m ≈ 5 m. « about a whole car length » : Golf 8 = 4,28 m, berline moyenne ≈ 4,5-4,9 m.",
+    "Différentiel ouvert : les satellites (spider gears) laissent une roue accélérer d'autant que l'autre ralentit ; la couronne tourne à la moyenne des deux roues (ω_g + ω_d = 2 ω_couronne). Source : HowStuffWorks, « How Differentials Work », https://auto.howstuffworks.com/differential.htm .",
+    "« one tire would skid and the car would hop » : avec un essieu rigide, l'écart de chemin est absorbé par le glissement d'un pneu (ripage) ; sur adhérence forte, la voiture « saute » et tire tout droit (comportement d'un kart, qui soulage la roue intérieure arrière pour tourner). Même source.",
+    "« like runners in the outside lane of a track » : image ; en athlétisme, le couloir extérieur part décalé parce que son virage est plus long (décalage du 400 m ≈ 7 m par couloir).",
+    "Fausse intuition (règle 29/10) : « les deux roues sont sur un seul axe et tournent ensemble », contredite par le chiffre (5 m) et par la seule bascule « but ».",
+    "Fin : question-titre de l'ép. 9 proposée, n°7 « Where does most of your gas money go? » (episodes/en_ep09_heat), à confirmer par h avec « ok ép. 8 »."
+  ],
+  "hooks": [
+    "Every corner you take, one of your wheels has to cover more ground.",
+    "In every turn, one of your wheels has to roll farther than the other.",
+    "Your car has a secret box of gears just so it can turn a corner."
+  ],
+  "lines_tiktok": [
+    {
+      "after": "engrenages",
+      "key": "preuve_kart",
+      "text": "That's why a go-kart, with its solid axle, lifts a wheel to get around a corner."
+    }
+  ],
+  "notes_montage": "YouTube = lines (≤ 30 s). TikTok/Reels = lines + lines_tiktok, après le verdict de h. Indicateur persistant : deux compteurs de tours côte à côte, roue intérieure (blanc) / extérieure (orange), qui divergent dans le virage."
+}
