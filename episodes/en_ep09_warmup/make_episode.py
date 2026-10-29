@@ -9,7 +9,7 @@ HOOD = {"preset": "hood", "dist": 6.0}
 # coupes : chaque plan dure 2 à 3 s (règle 9) ; verdict = image fixe
 T = dict(p1=0, p2a=W("You'd", "intuition", -0.2), p2b=W("needs", "intuition", -0.1), p3a=W("But", "chiffre", -0.15), p3b=W("ready", "chiffre", -0.1),
          p4a=W("While", "chaleur", -0.2), p4b=W("all", "chaleur", -0.15), p5a=W("If", "rouler", -0.2), p5b=W("the", "rouler", -0.1, 0),
-         p6=W("Your", "partage", -0.2), p7a=W("And", "question", -0.15), p7b=W("pump", "question", -0.1))
+         p6=W("Your", "partage", -0.2), p7a=W("Now", "question", -0.15), p7b=W("someone", "question", -0.1))
 bg_shots = [
   # 1 : le matin, la voiture garée ; les phares s'allument sur « start » (contact), petite secousse
   shot(id="matin", at=T["p1"], cam={"preset": "hero", "dist": 10.4}, cam_to={"preset": "hero", "dist": 9.4}, lights=1, lights_at=W("start", "hook"), exhaust=1,
@@ -32,38 +32,35 @@ bg_shots = [
   shot(id="roule", at=T["p5b"], x=0.5, drive=2.4, cam={"preset": "rear34", "tx": 0.5}, cam_to={"preset": "rear34", "tx": 5.3}, move="linear", heat=0.1),
   # 6 : verdict, image fixe : même cadrage que le plan 1 (la fin répond au début)
   shot(id="verdict", at=T["p6"], cam="hero", drift=0.0, exhaust=0.5),
-  # 7a : la suite : la voiture file (profil large)
-  shot(id="file", at=T["p7a"], x=-4.5, drive=5.0, cam={"preset": "side", "dist": 14.0}, drift=0.0),
-  # 7b : freinage d'urgence, de face au ras du sol, secousse
-  shot(id="freine", at=T["p7b"], x=-3.6, drive=7.0, stop_at=W("brakes", "question", 0.1), cam="front_low", shake_at=[W("brakes", "question", 0.1)], shake=0.07, drift=0.0),
+  # 7a : fin = appel au partage (h 29/10 19:52Z) : la voiture part (profil large), fumée faible
+  shot(id="file", at=T["p7a"], x=-3.0, drive=3.0, cam={"preset": "side", "dist": 14.0}, drift=0.0, exhaust=0.3),
+  # 7b : on la regarde s'éloigner sur la route (3/4 arrière, caméra fixe)
+  shot(id="sen_va", at=T["p7b"], x=1.0, drive=3.0, cam={"preset": "rear34", "dist": 11.0, "tx": 1.0}, drift=0.0, exhaust=0.3),
 ]
 key = lambda lines: {"type": "text", "y": 230, "lines": lines}
 Lk = lambda text, at=0, size=88, color="white": {"text": text, "size": size, "weight": 900, "at": at, "color": color}
 TITLE = [Lk("SHOULD YOU STILL", 0, 62, "text2"), Lk("WARM UP YOUR CAR", 0, 80), Lk("IN THE MORNING?", 0, 80)]
+# h 29/10 19:50Z : « trop d'écritures, pourquoi 2 fois les sous-titres » → sous-titres seuls (plus gros), plus de phrases-clés
+# ni de barre d'étapes ; restent la question-titre à 0 s, les deux compteurs (pari / révélation) et les barres.
 shots2d = [
   {"id": "matin", "elements": [key(TITLE)]},
-  {"id": "froid", "from": T["p2a"], "elements": [key([Lk("COLD ENGINE", W("cold", "intuition", -0.05), 104)])]},
-  {"id": "attente", "from": T["p2b"], "elements": [key([Lk("A FEW MINUTES?", W("few", "intuition", -0.05), 100)]),
-    {"type": "hud", "from": 0, "to": 5, "label": "MINUTES?", "at": W("few", "intuition"), "hit_at": W("drive", "intuition", 0.2), "color": "white", "y": 450, "size": 210}]},
+  {"id": "froid", "from": T["p2a"], "elements": []},
+  {"id": "attente", "from": T["p2b"], "elements": [
+    {"type": "hud", "from": 0, "to": 5, "label": "MINUTES?", "at": W("few", "intuition"), "hit_at": W("drive", "intuition", 0.2), "color": "white", "y": 330, "size": 210}]},
   {"id": "chiffre", "from": T["p3a"], "elements": [
-    key([Lk("MODERN ENGINE", W("modern", "chiffre", -0.05), 100)]),
-    {"type": "hud", "from": 0, "to": 30, "label": "SECONDS", "at": W("ready", "chiffre"), "hit_at": W("thirty", "chiffre", 0.15), "color": "white", "y": 450, "size": 210}]},
-  {"id": "arret", "from": T["p4a"], "elements": [key([Lk("PARKED", W("still", "chaleur", -0.05), 110)])]},
-  {"id": "chaleur", "from": T["p4b"], "elements": [key([Lk("GAS MONEY", W("gas", "chaleur", -0.05), 96), Lk("= HEAT", W("heat", "chaleur", -0.05), 110, "yellow")]),
-    {"type": "callout", "anchor": "engine", "text": "HEAT", "at": W("heat", "chaleur"), "out": "{p5a}", "dx": 220, "dy": -300, "color": "yellow"}]},
-  {"id": "depart", "from": T["p5a"], "elements": [key([Lk("DRIVE GENTLY", W("gently", "rouler", -0.05), 104)])]},
-  {"id": "roule", "from": T["p5b"], "elements": [key([Lk("WARM MUCH SOONER", W("warm", "rouler", -0.05), 92)])]},
-  {"id": "verdict", "from": T["p6"], "elements": [key([Lk("30 SECONDS,", W("thirty", "partage", -0.05), 104), Lk("THEN DRIVE", W("then", "partage", -0.05), 104)])]},
-  {"id": "suite", "from": T["p7a"], "elements": [key([Lk("NEXT:", L("question"), 64, "text2"), Lk("SHOULD YOU PUMP", W("should", "question", -0.05), 80), Lk("THE BRAKES?", W("pump", "question", -0.05), 92)])]},
+    {"type": "hud", "from": 0, "to": 30, "label": "SECONDS", "at": W("ready", "chiffre"), "hit_at": W("thirty", "chiffre", 0.15), "color": "white", "y": 330, "size": 210}]},
+  {"id": "arret", "from": T["p4a"], "elements": []},
+  {"id": "verdict", "from": T["p6"], "elements": []},
+  {"id": "suite", "from": T["p7a"], "elements": []},
 ]
 ep = {
   "id": "en_ep09_warmup", "title": "Should you still warm up your car in the morning?", "fps": 60,
   "theme": {"bg": "#1d2a3d", "bg2": "#2a3c56", "yellow": "#FF6B1A", "cyan": "#38d6ff"},
-  "overlays": ["duo", "steps", "captions"],
-  "captions": {"max_width": 900, "max_chars": 30, "group": 5, "size": 40, "y": 1330, "active": "white", "base": "text2"},
+  "overlays": ["duo", "captions"],
+  "captions": {"max_width": 760, "max_chars": 18, "group": 3, "size": 66, "y": 1370, "active": "white", "base": "text2"},
   "steps": {"y": 1415, "labels": False, "items": [{"label": "MORNING", "at": 0}, {"label": "WAIT", "at": T["p2a"]}, {"label": "HEAT", "at": T["p4a"]}, {"label": "DRIVE", "at": T["p5a"]}, {"label": "VERDICT", "at": T["p6"]}]},
   # indicateur persistant : réchauffement du moteur, à l'arrêt / en roulant (sans chiffre)
-  "duo": {"at": W("cold", "intuition", -0.1), "out": T["p7a"], "title": "ENGINE WARM-UP", "x": 46, "y": 1190, "w": 420, "start": [0.05, 0.05],
+  "duo": {"at": W("cold", "intuition", -0.1), "out": T["p7a"], "title": "ENGINE WARM-UP", "x": 46, "y": 1130, "w": 420, "start": [0.05, 0.05],
     "rows": [{"label": "PARKED", "color": "white"}, {"label": "DRIVING", "color": "white"}],
     "keys": [{"at": W("minutes", "intuition"), "v": [0.35, 0.05], "dur": 1.4},          # le pari : à l'arrêt, ça chauffe
              {"at": W("becomes", "chaleur"), "v": [0.42, 0.05], "dur": 1.0},            # l'argent part en chaleur, le moteur chauffe à peine
@@ -76,11 +73,11 @@ ep = {
       {"sfx": "impact", "file": "car_keys", "at": W("start", "hook", -0.9), "gain": 0.3},
       {"sfx": "impact", "file": "car_start_ignition", "at": W("start", "hook", -0.2), "gain": 0.55}, # contact, le moteur démarre
       {"sfx": "riser", "at": W("thirty", "chiffre", -1.0), "dur": 1.0, "gain": 0.45},
-      {"sfx": "impact", "at": W("thirty", "chiffre", 0.15), "gain": 0.8},
+      {"sfx": "impact", "at": W("thirty", "chiffre", 0.15), "gain": 0.45},
+      {"sfx": "chime", "file": "ui_page_chime", "at": W("thirty", "chiffre", 0.05), "gain": 0.75},   # h : « un petit tiiin de dopamine » sur 30 secondes
       {"sfx": "whoosh", "file": "trans_tech_slide", "at": W("becomes", "chaleur", -0.1), "gain": 0.35},
       {"sfx": "impact", "file": "car_fast_drive_by", "at": W("drive", "rouler", -0.2), "dur": 2.0, "gain": 0.35},
-      {"sfx": "impact", "file": "car_fast_drive_by", "at": W("And", "question", -0.1), "gain": 0.5},
-      {"sfx": "impact", "at": W("brakes", "question", 0.1), "gain": 0.6, "dur": 0.5}]},
+      {"sfx": "impact", "file": "car_fast_drive_by", "at": W("Now", "question", -0.1), "gain": 0.4}]},
   "background": {"type": "holo3d", "variant": "Torched Graphite", "bloom": 0.2, "bloom_threshold": 3.0, "exposure": 1.0, "env": 1.1, "fog": 0.006, "fill": 1.1,
     "vignette": 0.12, "scanlines": 0, "aberration": 0, "bg_glow": 0, "rim_color": "#8fb4ff", "backdrop": "german_town_street_4k.hdr", "backdrop_rot": -55, "backdrop_height": 2.2, "backdrop_env": 0.9, "shots": bg_shots},
   "shots": shots2d,

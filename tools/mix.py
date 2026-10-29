@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """voix + musique (baissée sous la voix) + bruitages -> mix normalisé ensuite par loudnorm.
 Usage : python3 mix.py voix.wav musique.wav sfx.wav sortie.wav"""
-import sys, subprocess, numpy as np, soundfile as sf, pyloudnorm as pyln
+import os, sys, subprocess, numpy as np, soundfile as sf, pyloudnorm as pyln
 
 vp, mp, sp, outp = sys.argv[1:5]
 SR = 44100
@@ -22,7 +22,8 @@ for i in range(fr):
     p = env[i - 1] if i else 0
     env[i] = p + (0.4 if act[i] > p else 0.05) * (act[i] - p)
 env = np.pad(np.repeat(env, hop), (0, n - fr * hop), mode="edge")
-mg = 10 ** ((-12.0 - 6.0 * env) / 20)          # -12 dB dans les pauses, -18 dB sous la voix
+# MUSIC_DB : décalage de la musique en dB (h, 29/10 sur l'ép. 9 : « musique de suspense un peu moins fort » → -6)
+mg = 10 ** ((-12.0 - 6.0 * env + float(os.environ.get("MUSIC_DB", "0"))) / 20)   # -12 dB dans les pauses, -18 dB sous la voix
 sg = 10 ** (-9.0 / 20) * (s / (np.max(np.abs(s)) + 1e-9)) * (np.max(np.abs(v)))
 mix = v + m * mg + sg
 mix = mix / np.max(np.abs(mix)) * 0.9
