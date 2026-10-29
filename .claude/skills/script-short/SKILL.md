@@ -43,6 +43,7 @@ Interdits en ouverture : présentation de la chaîne, « today we're going to ta
 ## 3. La structure
 
 1. **Accroche** (0 à 2 s).
+1 bis. **Fausse intuition** (2 à 5 s, ajouté le 29/10, « ok intuition » de h) : une phrase qui dit ce que « you » croit, comme une évidence partagée (« You'd think… », « Most drivers… »). Le spectateur prend parti en silence, puis le chiffre le contredit avant 8 s. Interaction subtile : aucun ordre (« comment below », « pause », « guess what » interdits), seulement « you », une situation vécue et une question à laquelle on répond dans sa tête en 1 s. La question oui/non de la description reprend ce pari. Sans fausse intuition réelle, le sujet est faible (brief §0). Source : thèse de D. Muller (2008) ; non mesuré sur des shorts.
 2. **Rétention** : une idée par phrase, chaque phrase associée à un plan qui montre quelque chose (`episode.json`). Une relance toutes les 8 à 10 s (un chiffre, une question, un changement de plan).
 3. **Récompense** : la réponse promise par l'accroche, dite clairement.
    Une relance obligatoire entre 40 et 60 % de la vidéo (nouvelle question, chiffre ou retournement).
