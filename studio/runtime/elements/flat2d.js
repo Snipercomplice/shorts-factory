@@ -1,0 +1,483 @@
+// Fond « motion design 2D » (style flat2d, essai du 29/10 sur l'ép. 9) : une seule image SVG 1080×1920 pour tout
+// l'épisode, découpée en plans (`shots`, coupes franches) qui piochent dans une petite bibliothèque dessinée ici :
+// décor de rue au petit matin, voiture dessinée (signature, dessin original), vue en coupe du moteur, graphe,
+// schéma de flux, téléphone. Le chrono (`watch`) est l'indicateur persistant, au-dessus des plans.
+// Charte : studio/flat2d/CHARTE.md. Heures absolues (résolues par build.mjs) ; tout se recalcule à chaque image
+// depuis t, rien ne dépend de l'image d'avant (rendu image par image dans n'importe quel ordre).
+(() => {
+  const C = { night: "#0E1621", night2: "#16223A", slate: "#24324A", slate2: "#33445F", mist: "#5B6B82", fog: "#8FA0B8",
+    cream: "#F4F1EA", cream2: "#D9D3C4", orange: "#FF6B1A", orange2: "#C9480B", cold: "#6FD3F7", cold2: "#2E8DB8",
+    glass: "#1A2638", snow: "#DDE5EE", snow2: "#B9C7D6", road: "#1B2638" };
+  const S = (tag, attrs, parent) => HF.svg(tag, attrs, parent);
+  const clamp = HF.clamp, lerp = (a, b, u) => a + (b - a) * u;
+  const ease = { out: (u) => 1 - (1 - u) ** 3, io: (u) => (u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2),
+    back: (u) => 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2, in: (u) => u ** 3 };
+  const prog = (t, at, dur = 0.4, f = ease.out) => (at == null ? 1 : f(clamp((t - at) / dur)));
+  // images clés [{at, ...valeurs}] : valeur interpolée (io) entre deux clés, `dur` = durée de la transition vers la clé
+  const kf = (keys, t, prop, def) => {
+    if (!keys || !keys.length) return def;
+    let v = keys[0][prop] ?? def;
+    for (const k of keys) {
+      if (k[prop] == null) continue;
+      if (t < k.at) break;
+      const u = ease.io(clamp((t - k.at) / (k.dur ?? 0.6)));
+      v = lerp(v, k[prop], u);
+    }
+    return v;
+  };
+  const mix = (a, b, u) => {
+    const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const A = p(a), B = p(b);
+    return "#" + A.map((x, i) => Math.round(lerp(x, B[i], clamp(u))).toString(16).padStart(2, "0")).join("");
+  };
+  const font = (size, weight = 900) => ({ "font-family": "Inter Display", "font-weight": weight, "font-size": size });
+  let gid = 0;
+  const grad = (defs, stops, x2 = 0, y2 = 1) => {
+    const id = `f2g${++gid}`;
+    const g = S("linearGradient", { id, x1: 0, y1: 0, x2, y2 }, defs);
+    for (const [o, c, a = 1] of stops) S("stop", { offset: o, "stop-color": c, "stop-opacity": a }, g);
+    return `url(#${id})`;
+  };
+
+  // ---------------------------------------------------------------- voiture dessinée (regarde vers la droite)
+  // Repère local : 0..800 × 0..300, sol à y = 300, roues en (170, 250) et (630, 250), r 54.
+  const BODY = "M24 262 C14 250 12 214 18 190 C22 168 34 156 56 150 L150 140 C190 134 214 108 248 84 C276 66 300 60 340 58 " +
+    "L500 58 C536 58 556 66 580 84 L632 124 C664 134 718 140 752 150 C778 158 790 174 792 200 L794 236 C794 252 788 262 772 262 " +
+    "L700 262 A72 72 0 0 0 560 262 L240 262 A72 72 0 0 0 100 262 Z";
+  const ROOF_SHADE = "M24 262 C14 250 12 214 18 190 L794 214 L794 236 C794 252 788 262 772 262 L700 262 A72 72 0 0 0 560 262 L240 262 A72 72 0 0 0 100 262 Z";
+  const WIN_R = "M232 136 C252 112 276 88 306 78 C320 74 336 72 352 72 L430 72 L430 136 Z";
+  const WIN_F = "M446 72 L498 72 C530 72 548 80 566 94 L606 128 L600 136 L446 136 Z";
+  function car(parent, o = {}) {
+    const root = S("g", {}, parent);
+    const shadow = S("ellipse", { cx: 400, cy: 304, rx: 400, ry: 16, fill: "#000", opacity: 0.35 }, root);
+    const beam = S("path", { d: "M780 176 L1500 110 L1500 330 Z", fill: grad(root, [[0, C.cream, 0.55], [1, C.cream, 0]], 1, 0), opacity: 0 }, root);
+    const body = S("g", {}, root);
+    S("path", { d: BODY, fill: o.color || C.cream }, body);
+    S("path", { d: ROOF_SHADE, fill: o.shade || C.cream2, "clip-path": "none" }, body);
+    S("path", { d: BODY, fill: "none", stroke: "#000", "stroke-opacity": 0.08, "stroke-width": 2 }, body);
+    // vitres + reflet
+    const glass = S("g", {}, body);
+    S("path", { d: WIN_R, fill: C.glass }, glass);
+    S("path", { d: WIN_F, fill: C.glass }, glass);
+    S("path", { d: "M300 136 L360 72 L392 72 L332 136 Z M470 136 L530 72 L548 72 L488 136 Z", fill: C.cream, opacity: 0.12 }, glass);
+    const frost = S("g", { opacity: 0 }, glass);
+    S("path", { d: WIN_F, fill: C.snow, opacity: 0.75 }, frost);
+    S("path", { d: WIN_R, fill: C.snow, opacity: 0.75 }, frost);
+    const fr = HF.rng(7);
+    for (let i = 0; i < 26; i++) {
+      const x = 250 + fr() * 350, y = 80 + fr() * 50, r = 4 + fr() * 7;
+      S("path", { d: `M${x - r} ${y}L${x + r} ${y}M${x} ${y - r}L${x} ${y + r}M${x - r * 0.7} ${y - r * 0.7}L${x + r * 0.7} ${y + r * 0.7}M${x - r * 0.7} ${y + r * 0.7}L${x + r * 0.7} ${y - r * 0.7}`, stroke: "#fff", "stroke-width": 1.6, opacity: 0.7 }, frost);
+    }
+    // portières, poignées, ligne de caisse
+    S("path", { d: "M438 140 L438 252 M240 150 C236 190 238 230 244 256 M632 140 C636 180 634 220 628 256", stroke: "#000", "stroke-opacity": 0.12, "stroke-width": 3, fill: "none" }, body);
+    S("rect", { x: 380, y: 160, width: 34, height: 8, rx: 4, fill: "#000", opacity: 0.18 }, body);
+    S("rect", { x: 578, y: 160, width: 34, height: 8, rx: 4, fill: "#000", opacity: 0.18 }, body);
+    S("path", { d: "M30 206 L790 214", stroke: C.cream, "stroke-width": 3, opacity: 0.5 }, body);
+    // feux
+    const tail = S("rect", { x: 14, y: 168, width: 14, height: 30, rx: 5, fill: "#9C2F3E" }, body);
+    const head = S("path", { d: "M752 160 C770 162 784 168 788 180 L760 182 C752 176 750 168 752 160 Z", fill: C.slate2 }, body);
+    const headGlow = S("circle", { cx: 776, cy: 174, r: 26, fill: C.cream, opacity: 0 }, body);
+    // pot d'échappement
+    S("rect", { x: 26, y: 258, width: 30, height: 10, rx: 4, fill: C.slate2 }, body);
+    // capot en coupe (vue moteur) : se superpose quand `cut` > 0
+    const cut = S("g", { opacity: 0 }, root);
+    S("path", { d: "M632 124 C664 134 718 140 752 150 C778 158 790 174 792 200 L794 236 C794 252 788 262 772 262 L700 262 A72 72 0 0 0 600 230 L600 128 Z", fill: C.night2 }, cut);
+    S("path", { d: "M632 124 C664 134 718 140 752 150 C778 158 790 174 792 200 L794 236", fill: "none", stroke: C.cream, "stroke-width": 4, "stroke-dasharray": "14 10", opacity: 0.7 }, cut);
+    const engine = S("g", {}, cut);
+    const block = S("rect", { x: 628, y: 150, width: 128, height: 92, rx: 12, fill: C.cold }, engine);
+    const blockShade = S("rect", { x: 628, y: 214, width: 128, height: 28, rx: 10, fill: "#000", opacity: 0.18 }, engine);
+    const pistons = [0, 1, 2, 3].map((k) => S("rect", { x: 638 + k * 29, y: 136, width: 22, height: 26, rx: 4, fill: C.slate2 }, engine));
+    const oil = S("path", { d: "M640 232 L744 232 L744 160 L640 160 Z", fill: "none", stroke: C.cream, "stroke-width": 5, "stroke-linecap": "round", "stroke-dasharray": "10 22", opacity: 0 }, engine);
+    const crystals = S("g", {}, engine);
+    const cr = HF.rng(11);
+    for (let i = 0; i < 9; i++) {
+      const x = 640 + cr() * 104, y = 168 + cr() * 60, r = 6 + cr() * 6;
+      S("path", { d: `M${x - r} ${y}L${x + r} ${y}M${x} ${y - r}L${x} ${y + r}M${x - r * 0.7} ${y - r * 0.7}L${x + r * 0.7} ${y + r * 0.7}M${x - r * 0.7} ${y + r * 0.7}L${x + r * 0.7} ${y - r * 0.7}`, stroke: "#fff", "stroke-width": 2.4, "stroke-linecap": "round" }, crystals);
+    }
+    const waves = S("g", {}, engine);
+    const waveEls = [0, 1, 2].map((k) => S("path", { d: "", fill: "none", stroke: C.orange, "stroke-width": 7, "stroke-linecap": "round" }, waves));
+    // roues
+    const wheels = [170, 630].map((cx) => {
+      const g = S("g", {}, root);
+      S("circle", { cx, cy: 250, r: 54, fill: "#121A28" }, g);
+      S("circle", { cx, cy: 250, r: 32, fill: C.mist }, g);
+      const spokes = S("g", {}, g);
+      for (let k = 0; k < 5; k++) S("rect", { x: cx - 5, y: 222, width: 10, height: 26, rx: 4, fill: C.slate, transform: `rotate(${k * 72} ${cx} 250)` }, spokes);
+      S("circle", { cx, cy: 250, r: 9, fill: C.cream2 }, g);
+      return { spokes, cx };
+    });
+    return {
+      root, body,
+      // état complet à l'instant t : lights 0-1, frost 0-1, cut 0-1, temp 0 (froid) → 1 (neutre) → 2 (chaud), oil 0-1,
+      // run (moteur qui tourne, vibration), roll = distance parcourue (px locaux) pour tourner les roues
+      set(t, s) {
+        beam.setAttribute("opacity", 0.9 * (s.lights || 0));
+        headGlow.setAttribute("opacity", 0.9 * (s.lights || 0));
+        head.setAttribute("fill", mix(C.slate2, C.cream, s.lights || 0));
+        tail.setAttribute("fill", mix("#5E2430", "#E0475B", s.lights || 0));
+        frost.setAttribute("opacity", s.frost || 0);
+        cut.setAttribute("opacity", s.cut || 0);
+        const T = s.temp ?? 1;
+        block.setAttribute("fill", T <= 1 ? mix(C.cold, C.cream2, T) : mix(C.cream2, C.orange, T - 1));
+        crystals.setAttribute("opacity", clamp(1 - T * 2.2));
+        crystals.setAttribute("transform", "");
+        const vib = s.run ? Math.sin(t * 90) * 1.2 * s.run : 0;
+        body.setAttribute("transform", `translate(0 ${vib})`);
+        pistons.forEach((p, k) => p.setAttribute("y", 132 + (s.run ? Math.sin(t * 28 + k * Math.PI * (k % 2 ? 1 : 0.5)) * 8 * s.run : 0)));
+        oil.setAttribute("opacity", s.oil || 0);
+        oil.setAttribute("stroke-dashoffset", -t * 160);
+        const heat = clamp(T - 1.3) / 0.7;
+        waveEls.forEach((w, k) => {
+          const x = 656 + k * 34, ph = (t * 1.6 + k * 0.33) % 1;
+          let d = `M${x} ${140 - ph * 70}`;
+          for (let j = 1; j <= 6; j++) d += ` L${x + Math.sin(j * 1.4 + t * 6 + k) * 7} ${140 - ph * 70 - j * 12}`;
+          w.setAttribute("d", d);
+          w.setAttribute("opacity", heat * (1 - ph) * 0.9);
+        });
+        for (const w of wheels) w.spokes.setAttribute("transform", `rotate(${((s.roll || 0) / 54) * 57.3} ${w.cx} 250)`);
+      },
+    };
+  }
+
+  // ---------------------------------------------------------------- fumée du pot (fil rouge : blanche → orange)
+  function smoke(parent, seed = 1) {
+    const g = S("g", {}, parent);
+    const N = 26, L = 2.0, dt = L / N;
+    const puffs = Array.from({ length: N }, () => S("circle", { r: 0, fill: C.cream }, g));
+    return (t, x, y, s) => {   // s : { on (0-1), hot (0-1), drift (vitesse du vent vers la gauche) }
+      puffs.forEach((p, i) => {
+        const phase = (((t - i * dt) % L) + L) % L, cycle = Math.floor((t - i * dt) / L);
+        const r = HF.rng((i + 1) * 7919 + (cycle + 99) * 104729 + seed)();
+        const a = phase / L;
+        p.setAttribute("cx", x - phase * (70 + (s.drift || 0)) - r * 30);
+        p.setAttribute("cy", y - phase * (34 + r * 30) - a * a * 30);
+        p.setAttribute("r", 10 + phase * 42 + r * 10);
+        p.setAttribute("fill", mix(C.cream, C.orange, s.hot || 0));
+        p.setAttribute("opacity", (s.on || 0) * 0.55 * (1 - a) ** 1.4);
+      });
+    };
+  }
+
+  // ---------------------------------------------------------------- décor de rue (petit matin, neige)
+  function street(g, sh) {
+    const defs = S("defs", {}, g);
+    const world = S("g", {}, g);
+    const sky = S("rect", { x: -400, y: -600, width: 1880, height: 2400, fill: grad(defs, [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]]) }, world);
+    const rg = S("radialGradient", { id: "f2dawn" + (++gid) }, defs);
+    S("stop", { offset: 0, "stop-color": "#F7D9B0", "stop-opacity": 1 }, rg); S("stop", { offset: 1, "stop-color": "#F7D9B0", "stop-opacity": 0 }, rg);
+    const dawn = S("ellipse", { cx: 540, cy: 1150, rx: 1000, ry: 560, fill: `url(#f2dawn${gid})`, opacity: 0 }, world);
+    const stars = S("g", {}, world);
+    const sr = HF.rng(5);
+    for (let i = 0; i < 40; i++) S("circle", { cx: sr() * 1080, cy: 240 + sr() * 600, r: 1.2 + sr() * 2.2, fill: C.cream, opacity: 0.25 + sr() * 0.5 }, stars);
+    S("circle", { cx: 820, cy: 420, r: 46, fill: C.cream, opacity: 0.9 }, stars);
+    S("circle", { cx: 840, cy: 408, r: 42, fill: "#0F1828" }, stars);
+    // lointain : collines + maisons (parallaxe 0,25)
+    const far = S("g", {}, world);
+    const farTile = (dx) => {
+      const t = S("g", { transform: `translate(${dx} 0)` }, far);
+      S("path", { d: "M-20 1120 C160 1040 300 1060 460 1080 C640 1100 760 1020 1100 1060 L1100 1300 L-20 1300 Z", fill: "#14203A" }, t);
+      for (const [x, w, h] of [[60, 170, 150], [300, 210, 190], [610, 160, 140], [840, 200, 170]]) {
+        S("rect", { x, y: 1150 - h, width: w, height: h + 60, fill: "#1A2742" }, t);
+        S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} Z`, fill: "#1A2742" }, t);
+        S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} L${x + w} ${1162 - h} L${x + w / 2} ${1094 - h} L${x} ${1162 - h} Z`, fill: C.snow2, opacity: 0.85 }, t);
+        S("rect", { x: x + w * 0.22, y: 1180 - h, width: 34, height: 40, rx: 4, fill: "#F2D9A6", opacity: 0.85 }, t);
+        S("rect", { x: x + w * 0.6, y: 1180 - h, width: 34, height: 40, rx: 4, fill: "#F2D9A6", opacity: 0.35 }, t);
+      }
+    };
+    farTile(0); farTile(1080); farTile(-1080);
+    // arbres (parallaxe 0,55)
+    const mid = S("g", {}, world);
+    const tr = HF.rng(3);
+    for (let i = -6; i < 14; i++) {
+      const x = i * 190 + tr() * 80, h = 150 + tr() * 90;
+      S("path", { d: `M${x} 1240 L${x + 48} ${1240 - h} L${x + 96} 1240 Z`, fill: "#101A2E" }, mid);
+      S("path", { d: `M${x + 22} ${1240 - h * 0.55} L${x + 48} ${1240 - h} L${x + 74} ${1240 - h * 0.55} L${x + 60} ${1240 - h * 0.5} L${x + 48} ${1240 - h * 0.62} L${x + 36} ${1240 - h * 0.5} Z`, fill: C.snow2, opacity: 0.8 }, mid);
+    }
+    // sol : trottoir enneigé + route + tirets (parallaxe 1)
+    S("rect", { x: -400, y: 1232, width: 1880, height: 40, fill: C.snow }, world);
+    S("rect", { x: -400, y: 1268, width: 1880, height: 14, fill: C.snow2 }, world);
+    S("rect", { x: -400, y: 1282, width: 1880, height: 700, fill: C.road }, world);
+    const dashes = S("g", {}, world);
+    for (let i = -6; i < 14; i++) S("rect", { x: i * 180, y: 1470, width: 96, height: 12, rx: 6, fill: C.cream, opacity: 0.55 }, dashes);
+    S("rect", { x: -400, y: 1660, width: 1880, height: 400, fill: "#1F2D45" }, world);
+    S("rect", { x: -400, y: 1660, width: 1880, height: 10, fill: C.snow2, opacity: 0.5 }, world);
+    const carG = S("g", {}, world);
+    const smk = smoke(carG, sh.seed || 1);
+    const auto = car(carG, {});
+    // flocons au-dessus de tout
+    const snow = S("g", {}, g);
+    const fl = HF.rng(9), flakes = [];
+    for (let i = 0; i < 70; i++) flakes.push({ el: S("circle", { r: 2 + fl() * 4, fill: "#fff", opacity: 0.35 + fl() * 0.5 }, snow), x: fl() * 1180 - 50, y: fl() * 1920, v: 50 + fl() * 70, w: fl() * 6 });
+    return (t) => {
+      const lights = sh.lights_at == null ? 0 : prog(t, sh.lights_at, 0.25);
+      // départ : distance parcourue (accélération douce puis vitesse constante)
+      const v = sh.speed || 900, a = sh.accel || 0.9;
+      const tt = sh.drive_at == null ? 0 : Math.max(0, t - sh.drive_at);
+      const dist = tt < a ? (v * tt * tt) / (2 * a) : v * (tt - a / 2);
+      const follow = sh.follow ? dist : 0;   // caméra qui suit : le décor défile, la voiture reste
+      const carX = (sh.car_x ?? 140) + (dist - follow) * (sh.car_scale ?? 1);
+      const sc = sh.car_scale ?? 1;
+      far.setAttribute("transform", `translate(${-((follow * 0.25) % 1080)} 0)`);
+      mid.setAttribute("transform", `translate(${-((follow * 0.55) % 1140)} 0)`);
+      dashes.setAttribute("transform", `translate(${-((follow * sc) % 180)} 0)`);
+      dawn.setAttribute("opacity", kf(sh.dawn, t, "v", 0) * 0.45);
+      stars.setAttribute("opacity", 1 - kf(sh.dawn, t, "v", 0) * 0.8);
+      carG.setAttribute("transform", `translate(${carX} ${1430 - 300 * sc}) scale(${sc})`);
+      const on = sh.smoke_at == null ? 0 : prog(t, sh.smoke_at, 0.3) * (sh.drive_at != null && t > sh.drive_at ? 1 - 0.75 * prog(t, sh.drive_at, 1.2) : 1);
+      smk(t, 36, 262, { on, hot: sh.hot_at == null ? 0 : prog(t, sh.hot_at, 0.8, ease.io), drift: dist > 0 ? 160 : 0 });
+      auto.set(t, { lights, frost: sh.frost ? 1 - 0.3 * prog(t, sh.lights_at, 3) : 0, run: sh.lights_at != null && t > sh.lights_at ? 1 : 0, roll: dist });
+      flakes.forEach((f) => {
+        const y = (f.y + t * f.v) % 1960 - 20;
+        f.el.setAttribute("cx", ((((f.x + 50 + Math.sin(t * 0.8 + f.w) * 18 - follow * 0.9) % 1180) + 1180) % 1180) - 50);
+        f.el.setAttribute("cy", y);
+      });
+    };
+  }
+
+  // ---------------------------------------------------------------- vue en coupe : la voiture, capot ôté, le moteur
+  function cutaway(g, sh) {
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
+    // fond de blueprint discret
+    const grid = S("g", { opacity: 0.07 }, g);
+    for (let x = 0; x <= 1080; x += 60) S("rect", { x, y: 0, width: 2, height: 1920, fill: C.cream }, grid);
+    for (let y = 0; y <= 1920; y += 60) S("rect", { x: 0, y, width: 1080, height: 2, fill: C.cream }, grid);
+    S("rect", { x: -400, y: 1236, width: 1880, height: 8, rx: 4, fill: C.slate2 }, g);
+    const carG = S("g", { transform: "translate(140 936)" }, g);
+    const auto = car(carG, {});
+    return (t) => {
+      auto.set(t, { cut: prog(t, sh.cut_at, 0.5), temp: kf(sh.temp, t, "v", 0), oil: prog(t, sh.oil_at, 0.4), run: 1, lights: 1 });
+    };
+  }
+
+  // ---------------------------------------------------------------- graphe : température du moteur selon le temps
+  function graph(g, sh) {
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
+    const X0 = 150, Y0 = 1180, W = 800, H = 570;   // origine en bas à gauche
+    const axes = S("path", { d: `M${X0} ${Y0 - H - 30} L${X0} ${Y0} L${X0 + W + 20} ${Y0}`, fill: "none", stroke: C.cream, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    const axLen = H + 30 + W + 20;
+    axes.setAttribute("stroke-dasharray", `${axLen} ${axLen}`);
+    const xl = S("text", { x: X0 + W + 20, y: Y0 - 24, "text-anchor": "end", fill: C.fog, ...font(38, 800), "letter-spacing": 3 }, g); xl.textContent = sh.x_label || "TIME";
+    const yl = S("text", { x: X0 - 40, y: Y0 - H - 50, fill: C.fog, ...font(38, 800), "letter-spacing": 3 }, g); yl.textContent = sh.y_label || "ENGINE TEMP";
+    const icons = S("g", {}, g);   // flocon en bas, flamme en haut de l'axe vertical
+    S("path", { d: `M${X0 - 60} ${Y0 - 40}l24 0m-12 -12l0 24m-8.5 -20.5l17 17m0 -17l-17 17`, stroke: C.cold, "stroke-width": 4, "stroke-linecap": "round" }, icons);
+    const band = S("rect", { x: X0 + 6, y: Y0 - H, width: W, height: 110, fill: C.cream, opacity: 0 }, g);
+    const bandT = S("text", { x: sh.band?.right ? X0 + W - 20 : X0 + 30, y: Y0 - H + 72, "text-anchor": sh.band?.right ? "end" : "start", fill: C.night, ...font(44, 900), "letter-spacing": 3, opacity: 0 }, g); bandT.textContent = sh.band?.label || "WARM";
+    const curves = (sh.curves || []).map((c) => {
+      const pts = c.pts.map(([x, y]) => [X0 + x * W, Y0 - y * H]);
+      let d = `M${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) {   // courbe lissée (Catmull-Rom → Bézier)
+        const p0 = pts[i - 2] || pts[i - 1], p1 = pts[i - 1], p2 = pts[i], p3 = pts[i + 1] || p2;
+        d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+      }
+      const col = c.color === "orange" ? C.orange : c.color === "fog" ? C.fog : C.cream;
+      const path = S("path", { d, fill: "none", stroke: col, "stroke-width": c.width || 12, "stroke-linecap": "round" }, g);
+      const len = path.getTotalLength();
+      const head = S("circle", { r: (c.width || 12) * 1.2, fill: col }, g);
+      const lab = S("text", { fill: col, ...font(46, 900), "letter-spacing": 2 }, g); lab.textContent = c.label || "";
+      return { c, path, len, head, lab, dash: c.dash };
+    });
+    const marks = (sh.marks || []).map((m) => {
+      const x = X0 + m.x * W;
+      const ln = S("path", { d: `M${x} ${Y0} L${x} ${Y0 - H}`, stroke: C.cream, "stroke-width": 4, "stroke-dasharray": "4 14", "stroke-linecap": "round" }, g);
+      const tx = S("text", { x, y: Y0 + 60, "text-anchor": "middle", fill: C.cream, ...font(44, 900) }, g); tx.textContent = m.label;
+      return { m, ln, tx };
+    });
+    return (t) => {
+      const a = prog(t, sh.axes_at ?? sh.at, 0.5, ease.io);
+      axes.setAttribute("stroke-dashoffset", axLen * (1 - a));
+      xl.setAttribute("opacity", a); yl.setAttribute("opacity", a); icons.setAttribute("opacity", a);
+      const b = prog(t, sh.band?.at, 0.4);
+      band.setAttribute("opacity", 0.14 * b); bandT.setAttribute("opacity", b);
+      bandT.setAttribute("fill", C.cream);
+      for (const k of curves) {
+        const u = prog(t, k.c.draw_at, k.c.dur ?? 1.2, k.c.ease === "in" ? ease.in : ease.io);
+        const L = k.len * u;
+        if (k.dash) { k.path.setAttribute("stroke-dasharray", dashTrace(k.len, L)); k.path.setAttribute("stroke-dashoffset", 0); }
+        else { k.path.setAttribute("stroke-dasharray", `${k.len} ${k.len}`); k.path.setAttribute("stroke-dashoffset", k.len - L); }
+        const p = k.path.getPointAtLength(Math.max(0.01, L));
+        k.head.setAttribute("cx", p.x); k.head.setAttribute("cy", p.y);
+        k.lab.setAttribute("x", p.x + (k.c.lx ?? 26)); k.lab.setAttribute("y", p.y + (k.c.ly ?? 14));
+        const la = k.c.label_end ? clamp((u - 0.85) / 0.15) : prog(t, k.c.label_at ?? k.c.draw_at, 0.3);
+        k.lab.setAttribute("opacity", u > 0 ? la : 0);
+        k.lab.setAttribute("text-anchor", k.c.label_end ? "end" : "start");
+        const fade = k.c.fade_at != null ? 1 - 0.75 * prog(t, k.c.fade_at, 0.5) : 1;
+        k.path.setAttribute("opacity", (u > 0 ? 1 : 0) * fade); k.head.setAttribute("opacity", (u > 0 ? 1 : 0) * fade); k.lab.setAttribute("opacity", (u > 0 ? la : 0) * fade);
+      }
+      for (const m of marks) {
+        const u = prog(t, m.m.at, 0.35, ease.back);
+        m.ln.setAttribute("opacity", clamp(u)); m.tx.setAttribute("opacity", clamp(u));
+        m.tx.setAttribute("transform", `translate(0 ${(1 - u) * 20})`);
+      }
+    };
+  }
+  // pointillé « 22 vide 20 » limité aux L premiers px du tracé
+  function dashTrace(len, L) {
+    const out = [];
+    let s = 0;
+    while (s + 42 < L) { out.push(22, 20); s += 42; }
+    const rest = L - s;
+    out.push(Math.min(22, rest), len + 100);
+    return out.join(" ");
+  }
+
+  // ---------------------------------------------------------------- schéma de flux : l'essence payée → chaleur
+  function flow(g, sh) {
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
+    // bidon d'essence (orange = ce qui coûte) avec pièces
+    const can = S("g", { transform: "translate(540 470)" }, g);
+    S("path", { d: "M-80 -90 L50 -90 L90 -50 L90 110 C90 120 82 128 72 128 L-72 128 C-82 128 -90 120 -90 110 L-90 -80 C-90 -86 -86 -90 -80 -90 Z", fill: C.orange }, can);
+    S("path", { d: "M-40 -90 L-40 -124 L10 -124 L10 -90", fill: "none", stroke: C.orange, "stroke-width": 16, "stroke-linejoin": "round" }, can);
+    const dol = S("text", { x: 0, y: 70, "text-anchor": "middle", fill: C.night, ...font(150, 900) }, can); dol.textContent = "$";
+    // moteur au centre
+    const eng = S("g", { transform: "translate(540 860)" }, g);
+    S("rect", { x: -120, y: -80, width: 240, height: 160, rx: 22, fill: C.cream2 }, eng);
+    for (let k = 0; k < 4; k++) S("rect", { x: -100 + k * 52, y: -112, width: 40, height: 44, rx: 6, fill: C.mist }, eng);
+    const pipe1 = S("path", { d: "M540 610 L540 760", stroke: C.orange, "stroke-width": 30, "stroke-linecap": "round", fill: "none" }, g);
+    // sortie 1 : les roues (rien)
+    const toWheels = S("path", { d: "M440 940 C380 1020 300 1050 250 1120", stroke: C.mist, "stroke-width": 10, "stroke-dasharray": "4 18", "stroke-linecap": "round", fill: "none" }, g);
+    const wheel = S("g", { transform: "translate(230 1230)" }, g);
+    S("circle", { r: 90, fill: "#121A28" }, wheel);
+    S("circle", { r: 52, fill: C.mist }, wheel);
+    S("circle", { r: 14, fill: C.cream2 }, wheel);
+    const zero = S("text", { x: 230, y: 1400, "text-anchor": "middle", fill: C.fog, ...font(84, 900) }, g); zero.textContent = "0 %";
+    const zeroSub = S("text", { x: 230, y: 1440, "text-anchor": "middle", fill: C.fog, ...font(32, 800), "letter-spacing": 3 }, g); zeroSub.textContent = "WHEELS";
+    // sortie 2 : la chaleur (tout)
+    const toHeat = S("path", { d: "M640 940 C700 1020 760 1060 800 1120", stroke: C.orange, "stroke-width": 44, "stroke-linecap": "round", fill: "none" }, g);
+    const heat = S("g", { transform: "translate(810 1240)" }, g);
+    const hw = [0, 1, 2].map((k) => S("path", { d: "", fill: "none", stroke: C.orange, "stroke-width": 16, "stroke-linecap": "round" }, heat));
+    const heatT = S("text", { x: 810, y: 1420, "text-anchor": "middle", fill: C.orange, ...font(64, 900), "letter-spacing": 3 }, g); heatT.textContent = "HEAT";
+    const len1 = 150, lenH = toHeat.getTotalLength(), lenW = toWheels.getTotalLength();
+    return (t) => {
+      const a = prog(t, sh.gas_at, 0.4, ease.back);
+      can.setAttribute("transform", `translate(540 ${470 + (1 - a) * 40}) scale(${0.6 + 0.4 * a})`);
+      can.setAttribute("opacity", clamp(a * 2));
+      const p1 = prog(t, sh.gas_at + 0.2, 0.5, ease.io);
+      pipe1.setAttribute("stroke-dasharray", `${len1} ${len1}`); pipe1.setAttribute("stroke-dashoffset", len1 * (1 - p1));
+      eng.setAttribute("opacity", prog(t, sh.gas_at, 0.3));
+      const w = prog(t, sh.wheels_at, 0.4);
+      toWheels.setAttribute("opacity", w); wheel.setAttribute("opacity", 0.35 + 0 * w); wheel.setAttribute("opacity", w * 0.7);
+      zero.setAttribute("opacity", w); zeroSub.setAttribute("opacity", w);
+      const h = prog(t, sh.heat_at, 0.6, ease.io);
+      toHeat.setAttribute("stroke-dasharray", `${lenH} ${lenH}`); toHeat.setAttribute("stroke-dashoffset", lenH * (1 - h));
+      const hh = prog(t, sh.heat_at + 0.35, 0.4, ease.back);
+      heatT.setAttribute("opacity", clamp(hh)); heatT.setAttribute("transform", `translate(810 1420) scale(${0.7 + 0.3 * hh}) translate(-810 -1420)`);
+      hw.forEach((p, k) => {
+        const x = -60 + k * 60, ph = (t * 1.3 + k * 0.33) % 1;
+        let d = `M${x} ${60 - ph * 40}`;
+        for (let j = 1; j <= 7; j++) d += ` L${x + Math.sin(j * 1.3 + t * 5 + k) * 14} ${60 - ph * 40 - j * 20}`;
+        p.setAttribute("d", d);
+        p.setAttribute("opacity", clamp(hh) * (0.35 + 0.65 * Math.sin(Math.PI * ph)));
+      });
+      // pièces qui tombent du bidon dans le moteur
+      void lenW;
+    };
+  }
+
+  // ---------------------------------------------------------------- téléphone : envoyer la vidéo
+  function phone(g, sh) {
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
+    const ph = S("g", {}, g);
+    S("rect", { x: 300, y: 330, width: 480, height: 940, rx: 64, fill: C.slate }, ph);
+    S("rect", { x: 324, y: 354, width: 432, height: 892, rx: 46, fill: C.night2 }, ph);
+    S("rect", { x: 480, y: 372, width: 120, height: 26, rx: 13, fill: C.slate }, ph);
+    // bulle de message : la voiture qui part + chrono 30 s
+    const bub = S("g", {}, ph);
+    S("rect", { x: 380, y: 700, width: 340, height: 220, rx: 36, fill: C.cream }, bub);
+    S("path", { d: "M680 900 L730 950 L700 900 Z", fill: C.cream }, bub);
+    const mini = S("g", { transform: "translate(410 760) scale(0.34)" }, bub);
+    S("path", { d: BODY, fill: C.mist }, mini);
+    for (const cx of [170, 630]) S("circle", { cx, cy: 250, r: 54, fill: C.night }, mini);
+    const plane = S("g", {}, g);
+    S("path", { d: "M0 0 L120 -46 L56 40 L48 6 Z M48 6 L120 -46", fill: C.orange, stroke: C.orange, "stroke-width": 6, "stroke-linejoin": "round" }, plane);
+    const btn = S("circle", { cx: 540, cy: 1140, r: 56, fill: C.orange }, ph);
+    const arrow = S("path", { d: "M518 1162 L562 1118 M532 1118 L562 1118 L562 1148", stroke: C.night, "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, ph);
+    return (t) => {
+      const a = prog(t, sh.at, 0.45, ease.back);
+      ph.setAttribute("transform", `translate(0 ${(1 - a) * 400})`);
+      const press = prog(t, sh.send_at, 0.12) * (1 - prog(t, sh.send_at + 0.15, 0.2));
+      btn.setAttribute("r", 56 - 8 * press);
+      const fly = prog(t, sh.send_at + 0.1, 1.0, ease.in);
+      bub.setAttribute("transform", `translate(${fly * 700} ${-fly * 900}) rotate(${fly * 20} 550 810)`);
+      bub.setAttribute("opacity", 1 - fly);
+      const f2 = prog(t, sh.send_at + 0.1, 1.6, ease.io);
+      plane.setAttribute("transform", `translate(${560 + f2 * 520} ${1100 - f2 * 1000}) rotate(-20)`);
+      plane.setAttribute("opacity", t > sh.send_at ? 1 - prog(t, sh.send_at + 1.4, 0.3) : 0);
+      void arrow;
+    };
+  }
+
+  // ---------------------------------------------------------------- chrono (indicateur persistant)
+  function watch(parent, p) {
+    const g = S("g", { opacity: 0 }, parent);
+    S("rect", { x: -16, y: -132, width: 32, height: 26, rx: 6, fill: C.cream2 }, g);
+    S("rect", { x: 62, y: -106, width: 22, height: 18, rx: 5, fill: C.cream2, transform: "rotate(40)" }, g);
+    S("circle", { r: 104, fill: C.cream }, g);
+    S("circle", { r: 88, fill: C.night }, g);
+    const arc = S("path", { d: "", fill: "none", stroke: C.cream, "stroke-width": 14, "stroke-linecap": "round" }, g);
+    for (let k = 0; k < 12; k++) S("rect", { x: -3, y: -84, width: 6, height: k % 3 ? 10 : 18, rx: 3, fill: C.mist, transform: `rotate(${k * 30})` }, g);
+    const hand = S("rect", { x: -4, y: -74, width: 8, height: 78, rx: 4, fill: C.cream }, g);
+    S("circle", { r: 9, fill: C.cream }, g);
+    const txt = S("text", { y: 168, "text-anchor": "middle", fill: C.cream, ...font(64, 900) }, g);
+    const sweep = (u) => {
+      if (u <= 0.0001) return "";
+      const a = Math.min(u, 0.9999) * 2 * Math.PI, r = 66;
+      return `M0 ${-r} A${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${r * Math.sin(a)} ${-r * Math.cos(a)}`;
+    };
+    // p.keys : [{at, x, y, s, dur}] place ; p.runs : [{at, from, to, dur, label, q, ok, color}] valeur (s)
+    HF.onTick((t) => {
+      let vis = prog(t, p.at, 0.35, ease.back) * (p.out != null ? 1 - prog(t, p.out, 0.25) : 1);
+      for (const h of p.hide || []) if (t >= h.at && t < h.out) vis = 0;
+      const x = kf(p.keys, t, "x", 880), y = kf(p.keys, t, "y", 420), s = kf(p.keys, t, "s", 1);
+      g.setAttribute("opacity", clamp(vis * 1.5));
+      g.setAttribute("transform", `translate(${x} ${y}) scale(${s * (0.6 + 0.4 * vis)})`);
+      let val = 0, run = null;
+      for (const r of p.runs || []) if (t >= r.at) run = r;
+      if (run) {
+        const u = clamp((t - run.at) / (run.dur || 1));
+        val = lerp(run.from || 0, run.to, run.ease === "lin" ? u : run.ease === "out" ? ease.out(u) : ease.io(u));
+      }
+      const hot = run && run.color === "orange";
+      const col = hot ? C.orange : C.cream;
+      arc.setAttribute("d", sweep((val % 60) / 60 + (val >= 60 && val % 60 < 0.01 ? 1 : 0)));
+      arc.setAttribute("stroke", col);
+      hand.setAttribute("transform", `rotate(${(val / 60) * 360})`);
+      const m = Math.floor(val / 60), sec = Math.floor(val % 60);
+      const done = run && t >= run.at + (run.dur || 1);
+      txt.textContent = run ? (run.label && done ? run.label : `${m}:${String(sec).padStart(2, "0")}`) + (run.q && done ? "?" : "") : "0:00";
+      txt.setAttribute("fill", col);
+      // petit sursaut quand la valeur se pose
+      const pop = run && run.ok ? Math.sin(Math.PI * clamp((t - run.at - (run.dur || 1)) / 0.3)) : 0;
+      txt.setAttribute("transform", `scale(${1 + 0.18 * pop})`);
+    });
+  }
+
+  const KINDS = { street, cutaway, graph, flow, phone };
+  HF.el.flat2d = {
+    mount(layer, p) {
+      layer.style.background = C.night;
+      const svg = S("svg", { width: 1080, height: 1920, viewBox: "0 0 1080 1920" }, layer);
+      const shots = p.shots.map((sh, i) => {
+        const end = i + 1 < p.shots.length ? p.shots[i + 1].at : HF.ep.total + 1;
+        const g = S("g", { display: "none" }, svg);
+        const cam = S("g", {}, g);
+        const draw = KINDS[sh.kind](cam, sh);
+        return { sh, g, cam, draw, end };
+      });
+      const over = S("g", {}, svg);
+      if (p.watch) watch(over, p.watch);
+      HF.onTick((t) => {
+        for (const s of shots) {
+          const on = t >= s.sh.at && t < s.end;
+          s.g.setAttribute("display", on ? "inline" : "none");
+          if (!on) continue;
+          // caméra : point visé (fx, fy) au centre, zoom s ; petit coup de zoom à l'entrée du plan (énergie de coupe)
+          const fx = kf(s.sh.cam, t, "x", 540), fy = kf(s.sh.cam, t, "y", 960), z = kf(s.sh.cam, t, "s", 1);
+          const punch = 1 + 0.035 * (1 - ease.out(clamp((t - s.sh.at) / 0.35)));
+          s.cam.setAttribute("transform", `translate(540 960) scale(${z * punch}) translate(${-fx} ${-fy})`);
+          s.draw(t);
+        }
+      });
+      return null;
+    },
+  };
+})();

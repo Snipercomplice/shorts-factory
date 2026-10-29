@@ -137,7 +137,7 @@ if (snd.auto === "sobre") {
 }
 for (const [k, c] of (snd.cues || []).entries()) cues.push(resolve(c, 0, `bruitage ${k}`));
 // fond 3D : un souffle sur chaque coupe de caméra (charte son), sauf si l'épisode en met déjà un à cet instant
-if (background?.type === "holo3d" && snd.auto !== false) {
+if (["holo3d", "flat2d"].includes(background?.type) && snd.auto !== false) {
   for (const sh of background.shots.slice(1)) {
     if (!cues.some((c) => c.sfx === "whoosh" && Math.abs(c.at - sh.at) < 0.4)) cues.push({ sfx: "whoosh", at: sh.at - 0.12, gain: 0.35, dur: 0.6 });
   }
