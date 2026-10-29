@@ -242,3 +242,53 @@ HF.el.meter = {
     });
   },
 };
+
+// Deux barres horizontales comparées (ép. 8 « DISTANCE ROLLED ») : INSIDE / OUTSIDE, sans chiffre, qui avancent
+// ensemble puis se séparent sur un mot ; l'écart peut porter une étiquette (« +5 M ») posée à son heure.
+// episode.json → "duo": { "at": {word…}, "out": …, "x": 46, "y": 1110, "w": 470, "title": "DISTANCE ROLLED",
+//   "rows": [{ "label": "INSIDE", "color": "white" }, { "label": "OUTSIDE", "color": "yellow" }],
+//   "keys": [{ "at": {word…}, "v": [0.3, 0.3], "dur": 0.6 }, …], "gap": { "at": {word…}, "text": "+5 M" } }, et "duo" dans "overlays".
+HF.el.duo = {
+  mount(layer, p) {
+    if (p.at == null) return;
+    const x = p.x ?? 46, y = p.y ?? 1110, w = p.w ?? 470, lw = p.label_w ?? 190, bh = p.bar_h ?? 34, gapY = p.row_gap ?? 58;
+    const rows = p.rows || [], keys = (p.keys || []).slice().sort((a, b) => a.at - b.at);
+    const svg = HF.svg("svg", { width: 1080, height: 1920, viewBox: "0 0 1080 1920", style: "position:absolute;left:0;top:0;overflow:visible" }, layer);
+    HF.svg("rect", { x: x - 12, y: y - 14, width: lw + w + 30, height: rows.length * gapY + 10, rx: 14, fill: "rgba(10,16,26,0.72)" }, svg);
+    const els = rows.map((r, i) => {
+      const col = HF.col(r.color, "white"), yy = y + i * gapY;
+      const t = HF.svg("text", { x, y: yy + bh - 4, "font-size": 34, "font-weight": 900, fill: col, style: "font-family:inherit" }, svg); t.textContent = r.label;
+      HF.svg("rect", { x: x + lw, y: yy, width: w, height: bh, rx: 8, fill: col, opacity: 0.16 }, svg);
+      const bar = HF.svg("rect", { x: x + lw, y: yy, width: 0, height: bh, rx: 8, fill: col }, svg);
+      return { bar, yy, t, col, hot: r.hot_at };   // hot_at : la ligne reste blanche avant (même pari pour les deux)
+    });
+    const gapT = p.gap ? HF.svg("text", { x: 0, y, "font-size": 34, "font-weight": 900, fill: HF.col(p.gap.color || "yellow", "yellow"), style: "font-family:inherit" }, svg) : null;
+    if (gapT) gapT.textContent = p.gap.text;
+    const title = HF.h("div", { text: p.title || "", style: { position: "absolute", left: x - 10 + "px", top: y - 74 + "px", fontSize: "40px", fontWeight: 900, color: "#f7f7fc", whiteSpace: "nowrap", lineHeight: 1, textShadow: "0 3px 12px rgba(0,0,0,0.6)" } }, layer);
+    const valAt = (t, i) => {
+      let v = (p.start || [0, 0])[i] ?? 0, prev = v;
+      for (const k of keys) {
+        if (t < k.at) break;
+        const u = HF.clamp((t - k.at) / (k.dur ?? 0.6)), e = 1 - Math.pow(1 - u, 3);
+        v = prev + (k.v[i] - prev) * e; prev = k.v[i];
+        if (u < 1) return v;
+      }
+      return v;
+    };
+    HF.onTick((t) => {
+      const vis = HF.clamp((t - p.at) / 0.3) * (p.out != null ? 1 - HF.clamp((t - p.out) / 0.3) : 1);
+      svg.style.opacity = vis; title.style.opacity = vis;
+      const vs = els.map((e, i) => {
+        const v = HF.clamp(valAt(t, i)); e.bar.setAttribute("width", Math.max(0, v * w));
+        if (e.hot != null) { const c = t >= e.hot ? e.col : HF.theme.white; e.bar.setAttribute("fill", c); e.t.setAttribute("fill", c); }
+        return v;
+      });
+      if (gapT) {
+        const on = t >= p.gap.at ? HF.clamp((t - p.gap.at) / 0.25) : 0;
+        gapT.setAttribute("opacity", on);
+        gapT.setAttribute("x", x + lw + (vs[0] ?? 0) * w + 14);   // dans le manque de la barre du haut
+        gapT.setAttribute("y", y + bh - 4);
+      }
+    });
+  },
+};

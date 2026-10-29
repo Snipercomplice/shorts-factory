@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Lance tools/publier_au_creneau.sh toutes les 15 min (Instagram, brouillons TikTok) : seulement les épisodes validés dont le créneau est passé.
+<!-- Lance tools/publier_au_creneau.sh toutes les 15 min (synchro main, puis YouTube, Facebook, Instagram) : seulement les
+     épisodes validés dont le créneau arrive. __REPO__ = clone dédié sur main (~/shorts-voix-test/tournee).
      Installation (une fois) : voir docs/instagram_api.md, étape 6. -->
 <plist version="1.0">
 <dict>
