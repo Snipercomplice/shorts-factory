@@ -744,7 +744,19 @@
     });
   }
 
-  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top };
+  // ---------------------------------------------------------------- carton final : fond noir + « FOLLOW FOR MORE! » (h, 30/10)
+  function endcard(g, sh) {
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: "#000" }, g);
+    const tx = S("text", { x: 540, y: 990, "text-anchor": "middle", fill: C.cream, ...font(88, 900), "letter-spacing": 2 }, g);
+    tx.textContent = sh.text || "FOLLOW FOR MORE!";
+    return (t) => {
+      const u = prog(t, sh.at + 0.1, 0.4, ease.back);
+      tx.setAttribute("opacity", clamp(u * 1.5));
+      tx.setAttribute("transform", `translate(540 960) scale(${0.8 + 0.2 * u}) translate(-540 -960)`);
+    };
+  }
+
+  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
