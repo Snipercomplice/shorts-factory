@@ -15,6 +15,23 @@ autre sujet du catalogue à h. Un sujet n'est jamais gardé parce que son texte 
 Il faut aussi une **fausse intuition** répandue à contredire (ce que le spectateur croit sur ce mécanisme) ; si on n'en
 trouve pas, le sujet est faible (ajouté le 29/10, « ok intuition » de h).
 
+**Grille de partage** (29/10, h : « choix des sujets… qui permet aux spectateurs d'envoyer aux autres ») : chaque sujet
+est noté avant le texte, 0 à 3 par critère, total sur 12. On ne produit qu'à **≥ 9** ; le classement tenu à jour est
+dans `episodes/CATALOGUE.md`.
+
+| Critère | 0 | 3 | Question de contrôle |
+|---|---|---|---|
+| **S** Surprise | rien à contredire | la plupart des gens croient l'inverse | Quelle phrase « You'd think… » la majorité dirait-elle ? |
+| **E** Enjeu pour « you » | curiosité pure | argent, sécurité ou usure, avec un geste à changer demain | Que fait le spectateur autrement après ? |
+| **D** Destinataire | personne | une personne précise vient en tête (le père qui laisse chauffer, l'ami qui pompe le frein) | « Je l'envoie à … parce que … » se complète-t-il tout de suite ? |
+| **I** Une image | il faut une coupe abstraite | le mécanisme se voit en une image, texte caché | Quelle image unique raconte tout ? |
+
+Calage sur nos deux seules données : ép. 7 ceinture S3 E2 D1 I3 = 9 (rétention en plateau 50 %) ; ép. 8 différentiel
+S1 E0 D0 I3 = 4 (chute continue). 0 partage sur les deux : D n'était pas travaillé. La phrase à partager vient de D
+(« Raison de partager », §2). Pourquoi ces critères : surprise et utilité pratique augmentent le partage d'un contenu
+(Berger et Milkman 2012), on partage ce qui fait bien paraître ou règle un débat (Berger, *Contagious*, STEPPS).
+Confiance moyenne : deux épisodes seulement ; recaler les notes au bilan du 06/11 avec les partages réels.
+
 ## 1. Le but, le public, le critère
 
 - **But** : un short vertical en anglais qui fait comprendre UN mécanisme de voiture à quelqu'un qui scrolle, et
@@ -31,26 +48,26 @@ trouve pas, le sujet est faible (ajouté le 29/10, « ok intuition » de h).
 | 3-5 s | Fausse intuition | Ce que « you » croit, dit comme une évidence partagée (« You'd think… », « Most drivers… ») : le spectateur prend parti dans sa tête | L'indicateur (§4.3) montre l'état attendu en blanc : c'est le pari du spectateur |
 | 5-8 s | Le chiffre | Le chiffre surprenant qui contredit l'intuition, traduit pour « you » | L'indicateur bascule sur le mot ; révélation avant 8 s |
 | 8-20 s | Les étapes | Le mécanisme, une étape par phrase, une seule bascule « but » | Une étape = un plan = un verbe visible ; barre d'étapes |
-| 20-27 s | Verdict = **phrase à partager** | Le fait à envoyer à quelqu'un, dit dans les 3 s qui précèdent la question de fin (voir « Raison de partager ») | Image fixe ≥ 2 s, la phrase écrite en entier, A et B côte à côte si « A ou B ? » (l'image qu'on enregistre et qu'on envoie) |
-| fin | Suite | « And next time, <question-titre exacte de l'épisode suivant>? » | « NEXT: » + la question, plan le plus spectaculaire |
+| 20-27 s | Verdict = **phrase à partager** | Le fait à envoyer à quelqu'un, dit juste avant l'appel au partage (voir « Raison de partager ») | Image fixe ≥ 2 s, la phrase écrite en entier, A et B côte à côte si « A ou B ? » (l'image qu'on enregistre et qu'on envoie) |
+| fin (2-3 s) | **Appel au partage** (h, 29/10 19:52Z) | « Send this to someone who <le geste à changer> » (D de la grille de partage), à défaut « Send it to someone who needs it. » L'épisode suivant n'est plus annoncé | « SEND THIS TO » + la personne visée, sur l'image du verdict qui reste |
 
 **Interaction subtile** (h, 29/10 : « ok intuition », « faut les faire interagir subtilement ») : on ne donne aucun
 ordre au spectateur ; il parie en silence (intuition), découvre qu'il avait tort (chiffre), vérifie au verdict. Moyens :
 « you » + une situation qu'il a vécue ; une question à laquelle il répond dans sa tête en 1 s ; l'indicateur montre son
-pari avant de basculer. Interdits : « comment below », « pause the video », « guess what », sondage ou compte à rebours
+pari avant de basculer. Seule exception : l'appel au partage de la fin (§2, choix de h). Interdits : « comment below », « pause the video », « guess what », sondage ou compte à rebours
 à l'écran. La question oui/non de la description reprend le pari (« Did you think the A/C cost more? »). Source :
 thèse de D. Muller (2008, vidéos de physique : partir de l'idée reçue fait mieux apprendre qu'une explication claire
 seule). Non mesuré sur des shorts : à juger sur nos stats au bilan.
 
-**Raison de partager** (h, 29/10 « oui » ; ép. 7 et 8 : 0 partage sur Instagram) : la dernière phrase avant « And
-next time » est un fait que le spectateur a envie d'envoyer à quelqu'un. Elle :
+**Raison de partager** (h, 29/10 « oui » ; ép. 7 et 8 : 0 partage sur Instagram) : la phrase juste avant l'appel au
+partage est un fait que le spectateur a envie d'envoyer à quelqu'un. Elle :
 - contredit la fausse intuition du début (on l'envoie à celui qui y croit encore, ou pour avoir raison) ;
 - se comprend **seule**, sans la vidéo : sujet concret + le chiffre (ou le fait surprenant) traduit pour « you », 8-12 mots, mots simples ;
 - vise quelqu'un que le spectateur connaît (celui qui conduit, qui ouvre les vitres, qui a eu un accrochage) ;
 - reste un fait vrai et sourcé dans `facts`, jamais une exagération pour faire réagir.
 Exemple ép. 7 : « It grabs you hard first, then gives a little, like a catcher's glove. » (image, rien à envoyer) →
-« The seat belt you wear every day hides a tiny explosive. » Aucun ordre (« send this to… » est interdit comme
-« comment below »). Contrôle **M** (texte) : la phrase, envoyée seule par SMS à un ami, se comprend et le fait
+« The seat belt you wear every day hides a tiny explosive. » Puis l'appel : « Send this to someone who never buckles
+up in the back. » (une personne qu'on voit, pas « everyone »). Contrôle **M** (texte) : la phrase, envoyée seule par SMS à un ami, se comprend et le fait
 réagir ; sinon réécrire. Cible : partages ≥ 0,5 % des vues Instagram à 24 h, à partir de l'ép. 9.
 
 Deux montages : **YouTube ≤ 30 s** (on fait celui-là d'abord) ; **TikTok/Reels 35-45 s** = mêmes plans + les

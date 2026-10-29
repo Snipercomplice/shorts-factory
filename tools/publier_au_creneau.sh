@@ -11,6 +11,7 @@
 #      (avance rapide seulement ; refusé = réessai à la tournée suivante) ;
 #   2. exports : pour chaque épisode validé sans exports/<id>/ ici, récupère la branche tmp/export-<id>
 #      (git archive : rien n'entre dans l'index, exports/ reste hors git) ;
+#      puis supprime les branches tmp/*-<id> des épisodes publiés sur les trois plateformes ;
 #   3. YouTube (Upload-Post, programme lui-même), Facebook (programme lui-même), Instagram (publie à l'heure).
 # Garde-fous dans chaque script : épisode au-delà de « video_validee » avec publish_at, jamais deux fois
 # (identifiant noté dans statut.json), créneau raté de plus de 6 h = rien.
@@ -49,6 +50,16 @@ if [ -z "$SANS_SYNC" ]; then
     else
       echo "$eid : validé mais pas d'exports (branche tmp/export-$eid absente)"
     fi
+  done
+  # nettoyage : les branches temporaires d'un épisode publié partout (YouTube, Facebook, Instagram) sont supprimées :
+  # tmp/<étape>-<id> ou tmp/<étape>-<id court> (ex. tmp/muet-en_ep08, tmp/export-en_ep08_differential, suffixe -v2…)
+  tmps=$(git ls-remote origin 'refs/heads/tmp/*' 2>/dev/null | sed 's#.*refs/heads/##')
+  for st in episodes/*/statut.json; do
+    eid=$(basename "$(dirname "$st")"); court=$(echo "$eid" | cut -d_ -f1-2)
+    grep -q '"instagram_id"' "$st" && grep -q '"facebook_id"' "$st" && grep -Eq '"youtube_(url|request)"' "$st" || continue
+    for b in $(echo "$tmps" | grep -E -- "^tmp/[a-z]+-($eid|$court)(-v[0-9]+)?$"); do
+      git push -q origin --delete "$b" && echo "$eid : publié partout, branche $b supprimée"
+    done
   done
 fi
 
