@@ -14,8 +14,8 @@ bg_shots = [
        hide=CUT, reflect=RC, cut_z=0.68, dummy=1, wall=1, drive=1.0, drive_at=1.80),
   shot(id="vitesse", at=3.62, cam={"preset": "hero_tight", "yaw": 38, "pitch": 6, "dist": 7.8, "tx": 1.8}, cam_to={"preset": "hero_tight", "yaw": 32, "pitch": 6, "dist": 7.0, "tx": 1.8},
        x=1.8, wheels=13, flow=1, flow_speed=3.2),
-  shot(id="hauteur", at=5.76, cam={"preset": "wall", "yaw": 80, "pitch": 8, "dist": 19.0, "tx": 4.0, "ty": 4.4}, drift=0,
-       x=1.8, dummy=1, hide=CUT, reflect=RC, cut_z=0.68, wall=1),
+  shot(id="hauteur", at=5.76, cam={"preset": "wall", "yaw": 80, "pitch": 5, "dist": 16.0, "tx": 4.4, "ty": 3.7}, drift=0,
+       x=2.6, dummy=1, hide=CUT, reflect=RC, cut_z=0.68, wall=1),
   shot(id="choc", at=7.76, cam={"preset": "side", "yaw": 90, "pitch": 16, "dist": 9.8, "tx": 3.5, "ty": 0.85}, cam_to={"preset": "side", "yaw": 90, "pitch": 16, "dist": 9.2, "tx": 3.5, "ty": 0.85},
        x=0.3, drive=8.0, drive_at=7.76, stop_at=W("stops", "corps"), hide=CUT, reflect=RC, cut_z=0.68, dummy=1, wall=1,
        slow=[{"at": W("stops", "corps", -0.05), "dur": 2.0, "factor": 0.25}], shake_at=[W("stops", "corps")], shake=0.07,
@@ -59,7 +59,7 @@ shots2d = [
     {"type": "callout", "anchor": "dummy_front", "text": "PERSON IN FRONT", "at": W("person", "devant"), "dx": 160, "dy": -330, "color": "white"}]},
   {"id": "verdict", "from": 17.56, "elements": [
     key([L("BUCKLE UP", W("buckle", "retenir", -0.05), 104), L("IN THE BACK", W("back", "retenir", -0.05), 104)]),
-    {"type": "versus", "y": 1050, "panel": True, "rows": [{"title": "IN A CRASH", "at": W("buckle", "retenir"), "bars": [{"label": "NO BELT", "v": 0.9}, {"label": "BELT", "v": 0.15, "win": True}]}]}]},
+    {"type": "versus", "y": 1050, "panel": True, "width": 740, "rows": [{"title": "IN A CRASH", "at": W("buckle", "retenir"), "bars": [{"label": "NO BELT", "v": 0.9}, {"label": "BELT", "v": 0.15, "win": True}]}]}]},
   {"id": "suivant", "from": 20.30, "elements": [
     key([L("NEXT:", W("next", "question"), 64, "text2"), L("ELECTRIC CAR", W("electric", "question", -0.05), 96), L("1 GEAR?", W("one", "question", -0.05), 120)])]},
 ]

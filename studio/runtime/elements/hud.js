@@ -136,7 +136,7 @@ HF.el.arrow = {
 HF.el.versus = {
   mount(sec, p) {
     const acc = HF.col(p.color, "yellow"), y0 = p.y ?? 420;
-    const box = HF.h("div", { style: { position: "absolute", left: "90px", width: "900px", top: y0 + "px", fontWeight: 900, color: "#f7f7fc" } }, sec);
+    const box = HF.h("div", { style: { position: "absolute", left: "90px", width: (p.width ?? 900) + "px", top: y0 + "px", fontWeight: 900, color: "#f7f7fc" } }, sec);   // width : 740 garde la coche hors de la bande droite (zone sûre)
     // panel : fond sombre derrière les barres quand elles passent sur la scène 3D (ép. 7)
     if (p.panel) Object.assign(box.style, { background: "rgba(14,22,33,0.82)", borderRadius: "28px", padding: "18px 30px 0", boxSizing: "border-box" });
     const rows = (p.rows || []).map((r, i) => {
@@ -153,6 +153,7 @@ HF.el.versus = {
       return { row, bars, r };
     });
     HF.onTick((t) => {
+      if (p.panel && rows.length) box.style.opacity = HF.clamp((t - rows[0].r.at) / 0.2);   // le fond n'arrive qu'avec la 1re ligne
       for (const { row, bars, r } of rows) {
         const u = HF.clamp((t - r.at) / 0.6), k = 1 - Math.pow(1 - u, 3);
         row.style.opacity = HF.clamp((t - r.at) / 0.2);
