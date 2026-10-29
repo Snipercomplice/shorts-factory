@@ -11,8 +11,9 @@ def diff(**k): return shot(**{"diff": 1, "reflect": 0.0, "exposure": 0.6, "rim":
 TOP = {"yaw": 90, "pitch": 88, "dist": 30.0, "tx": 0.0, "ty": 0.0, "tz": -0.6, "fov": 50}   # demi-tour entier entre la phrase-clé et les barres
 DFR = {"yaw": 38, "pitch": 24, "dist": 5.2, "tx": 0.0, "ty": 0.42, "tz": 0.0, "fov": 45}   # différentiel, 3/4 avant
 L = lambda k: {"line": k}
-T = dict(p1a=0, p1b=W("has", "hook", -0.1), p2a=L("intuition"), p2b=W("always", "intuition", -0.15), p3a=L("chiffre"), p3b=W("whole", "chiffre", -0.2),
-         p4a=L("bloque"), p4b=W("and", "bloque", -0.15), p5=L("boite"), p6a=L("engrenages"), p6b=W("lets", "engrenages", -0.25), p7=L("verdict"), p8=L("question"))
+# coupes calées sur words.json (voix calée le 29/10) : chaque plan dure 2 à 3 s (règle 9)
+T = dict(p1a=0, p1b=W("one", "hook", -0.1, 0), p2a=W("You'd", "intuition", -0.26), p2b=W("and", "intuition", -0.1), p3a=W("U-turn", "chiffre", -0.1), p3b=W("farther", "chiffre", 0.3),
+         p4a=W("axle", "bloque", -0.16), p4b=W("the", "bloque", -0.2), p5=W("sits", "boite", -0.38), p6a=W("differential", "boite", -0.13), p6b=W("lets", "engrenages", -0.25), p7=L("verdict"), p8=L("question"))
 bg_shots = [
   # 1a : la voiture entre dans le virage, vue de dessus ; les deux traces se dessinent
   ut(id="virage", at=T["p1a"], turn_deg=120, turn_v=2.7, turn_at=0, cam=dict(TOP, dist=13.5, tx=1.8, tz=-2.2), drift=0.15),
@@ -66,10 +67,10 @@ shots2d = [
   {"id": "saute", "from": T["p4b"], "elements": [
     key([Lk("THE CAR HOPS", W("hop", "bloque", -0.05), 104)])]},
   {"id": "boite", "from": T["p5"], "elements": [
-    key([Lk("A BOX OF GEARS", W("box", "boite", -0.05), 100)]),
-    {"type": "callout", "anchor": "diff_box", "text": "DIFFERENTIAL", "at": W("differential", "boite"), "out": "{p6a}", "dx": 200, "dy": -330, "color": "white"}]},
+    key([Lk("A BOX OF GEARS", W("box", "boite", -0.05), 100)])]},
   {"id": "ralentit", "from": T["p6a"], "elements": [
     key([Lk("INSIDE SLOWS", W("slows", "engrenages", -0.05), 104)]),
+    {"type": "callout", "anchor": "diff_box", "text": "DIFFERENTIAL", "at": W("differential", "boite"), "out": W("inside", "engrenages", -0.1), "dx": 200, "dy": -330, "color": "white"},
     {"type": "callout", "anchor": "diff_inner", "text": "INSIDE", "at": W("inside", "engrenages"), "out": "{p6b}", "dx": -200, "dy": -330, "color": "white"}]},
   {"id": "accelere", "from": T["p6b"], "elements": [
     key([Lk("OUTSIDE SPEEDS UP", W("outside", "engrenages", -0.05), 92)]),
