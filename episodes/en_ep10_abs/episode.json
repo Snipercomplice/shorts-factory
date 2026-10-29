@@ -36,35 +36,12 @@
    "hide": [
     {
      "at": {
-      "word": "like",
-      "line": "intuition",
-      "offset": -0.1
-     },
-     "out": {
-      "word": "ABS",
-      "line": "chiffre",
-      "offset": -0.1
-     }
-    },
-    {
-     "at": {
-      "line": "grip",
-      "offset": -0.1
-     },
-     "out": {
-      "word": "and",
-      "line": "grip",
-      "offset": -0.1
-     }
-    },
-    {
-     "at": {
       "word": "fifteen",
       "line": "chiffre",
       "offset": -0.15
      },
      "out": {
-      "line": "grip",
+      "line": "pomper",
       "offset": -0.1
      }
     },
@@ -74,7 +51,7 @@
       "offset": -0.1
      },
      "out": {
-      "word": "and",
+      "word": "can",
       "line": "partage",
       "offset": -0.1
      }
@@ -108,11 +85,7 @@
    },
    "lift_at": [
     {
-     "word": "lift",
-     "line": "pomper"
-    },
-    {
-     "word": "stop",
+     "word": "pump",
      "line": "pomper"
     }
    ],
@@ -123,12 +96,13 @@
     },
     {
      "at": {
-      "word": "hard",
+      "word": "hold",
       "line": "partage"
      },
      "text": "HOLD"
     }
-   ]
+   ],
+   "lift_dur": 0.8
   },
   "shots": [
    {
@@ -157,16 +131,15 @@
       "at": 0.05,
       "x": 800,
       "s": 0.8,
-      "dur": 2.2,
-      "y": 1330
+      "dur": 1.9
      }
     ]
    },
    {
     "at": {
-     "word": "so",
+     "word": "slam",
      "line": "hook",
-     "offset": -0.1
+     "offset": -0.15
     },
     "kind": "pedal",
     "press": [
@@ -195,14 +168,97 @@
        "word": "slam",
        "line": "hook"
       },
-      "s": 1.08,
+      "s": 1.1,
       "dur": 1.2
      }
     ]
    },
    {
     "at": {
-     "line": "intuition",
+     "line": "bloque",
+     "offset": -0.1
+    },
+    "kind": "wheel",
+    "lock_at": {
+     "word": "lock",
+     "line": "bloque",
+     "offset": -0.05
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 880,
+      "s": 0.9
+     },
+     {
+      "at": {
+       "word": "wheels",
+       "line": "bloque"
+      },
+      "x": 470,
+      "y": 800,
+      "s": 1.4,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "and",
+     "line": "bloque",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 500,
+    "dec_lock": 108,
+    "y_obs": 420,
+    "y_start": 1750,
+    "brake_at": {
+     "word": "and",
+     "line": "bloque",
+     "offset": -0.1
+    },
+    "steer_at": {
+     "word": "Turning",
+     "line": "pomper_appris"
+    },
+    "label_at": {
+     "word": "nothing",
+     "line": "pomper_appris"
+    },
+    "lanes": [
+     {
+      "x": 540,
+      "w": 560,
+      "mode": "lock",
+      "label": "WHEELS LOCKED"
+     }
+    ],
+    "label_y": 250,
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 1300,
+      "s": 1.1
+     },
+     {
+      "at": {
+       "word": "and",
+       "line": "bloque"
+      },
+      "x": 560,
+      "y": 1000,
+      "s": 1.0,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "so",
+     "line": "pomper_appris",
      "offset": -0.1
     },
     "kind": "pedal",
@@ -213,8 +269,8 @@
      }
     ],
     "ghost_at": {
-     "word": "pump",
-     "line": "intuition"
+     "word": "drivers",
+     "line": "pomper_appris"
     },
     "cam": [
      {
@@ -226,97 +282,16 @@
      {
       "at": {
        "word": "pump",
-       "line": "intuition"
+       "line": "pomper_appris"
       },
       "x": 500,
-      "s": 1.25,
+      "s": 1.2,
       "dur": 1.2
      }
     ]
    },
    {
     "at": {
-     "word": "like",
-     "line": "intuition",
-     "offset": -0.1
-    },
-    "kind": "graph",
-    "axes_at": {
-     "word": "like",
-     "line": "intuition",
-     "offset": -0.1
-    },
-    "x_label": "TIME",
-    "y_label": "BRAKING",
-    "curves": [
-     {
-      "pts": [
-       [
-        0,
-        0.05
-       ],
-       [
-        0.08,
-        0.85
-       ],
-       [
-        0.18,
-        0.1
-       ],
-       [
-        0.3,
-        0.85
-       ],
-       [
-        0.4,
-        0.1
-       ],
-       [
-        0.52,
-        0.85
-       ],
-       [
-        0.62,
-        0.1
-       ],
-       [
-        0.74,
-        0.85
-       ],
-       [
-        0.84,
-        0.1
-       ],
-       [
-        0.96,
-        0.85
-       ]
-      ],
-      "dash": true,
-      "color": "fog",
-      "draw_at": {
-       "word": "drivers",
-       "line": "intuition"
-      },
-      "dur": 1.2,
-      "label": "YOU?",
-      "label_end": true,
-      "lx": 0,
-      "ly": -40
-     }
-    ],
-    "cam": [
-     {
-      "at": 0,
-      "x": 540,
-      "y": 860,
-      "s": 1.0
-     }
-    ]
-   },
-   {
-    "at": {
-     "word": "ABS",
      "line": "chiffre",
      "offset": -0.1
     },
@@ -414,6 +389,10 @@
       "color": "fog",
       "draw_at": 0,
       "dur": 0.01,
+      "label": "YOU",
+      "label_end": true,
+      "lx": -20,
+      "ly": 70,
       "fade_at": {
        "word": "fifteen",
        "line": "chiffre"
@@ -430,7 +409,7 @@
         0.78
        ],
        [
-        0.066,
+        0.067,
         0.62
        ],
        [
@@ -442,7 +421,7 @@
         0.62
        ],
        [
-        0.166,
+        0.167,
         0.78
        ],
        [
@@ -454,7 +433,7 @@
         0.78
        ],
        [
-        0.266,
+        0.267,
         0.62
        ],
        [
@@ -466,7 +445,7 @@
         0.62
        ],
        [
-        0.366,
+        0.367,
         0.78
        ],
        [
@@ -478,7 +457,7 @@
         0.78
        ],
        [
-        0.466,
+        0.467,
         0.62
        ],
        [
@@ -490,7 +469,7 @@
         0.62
        ],
        [
-        0.566,
+        0.567,
         0.78
        ],
        [
@@ -502,7 +481,7 @@
         0.78
        ],
        [
-        0.666,
+        0.667,
         0.62
        ],
        [
@@ -514,7 +493,7 @@
         0.62
        ],
        [
-        0.766,
+        0.767,
         0.78
        ],
        [
@@ -526,7 +505,7 @@
         0.78
        ],
        [
-        0.866,
+        0.867,
         0.62
        ],
        [
@@ -538,11 +517,11 @@
         0.62
        ],
        [
-        0.966,
+        0.967,
         0.78
        ],
        [
-        1,
+        1.0,
         0.62
        ]
       ],
@@ -571,97 +550,6 @@
    },
    {
     "at": {
-     "line": "grip",
-     "offset": -0.1
-    },
-    "kind": "top",
-    "speed": 1000,
-    "dec": 900,
-    "dec_lock": 520,
-    "y_obs": 560,
-    "label_y": 330,
-    "brake_at": {
-     "line": "grip",
-     "offset": -0.05
-    },
-    "steer_at": {
-     "word": "lock",
-     "line": "grip"
-    },
-    "label_at": {
-     "word": "never",
-     "line": "grip"
-    },
-    "lanes": [
-     {
-      "x": 280,
-      "w": 440,
-      "mode": "lock",
-      "label": "LOCKED"
-     },
-     {
-      "x": 800,
-      "w": 440,
-      "mode": "abs",
-      "label": "ABS"
-     }
-    ],
-    "cam": [
-     {
-      "at": 0,
-      "x": 540,
-      "y": 960,
-      "s": 1.0
-     }
-    ]
-   },
-   {
-    "at": {
-     "word": "and",
-     "line": "grip",
-     "offset": -0.1
-    },
-    "kind": "top",
-    "speed": 1000,
-    "dec": 600,
-    "y_obs": 620,
-    "y_start": 1700,
-    "brake_at": {
-     "word": "and",
-     "line": "grip",
-     "offset": -0.1
-    },
-    "steer_at": {
-     "word": "full",
-     "line": "grip"
-    },
-    "lanes": [
-     {
-      "x": 540,
-      "w": 560,
-      "mode": "abs"
-     }
-    ],
-    "cam": [
-     {
-      "at": 0,
-      "x": 540,
-      "y": 1100,
-      "s": 1.15
-     },
-     {
-      "at": {
-       "word": "full",
-       "line": "grip"
-      },
-      "y": 960,
-      "s": 1.05,
-      "dur": 1.2
-     }
-    ]
-   },
-   {
-    "at": {
      "line": "pomper",
      "offset": -0.1
     },
@@ -675,11 +563,11 @@
     "buzz_at": 0,
     "lift_at": [
      {
-      "word": "lift",
+      "word": "pump",
       "line": "pomper"
      }
     ],
-    "lift_dur": 0.6,
+    "lift_dur": 0.8,
     "cam": [
      {
       "at": 0,
@@ -689,7 +577,7 @@
      },
      {
       "at": {
-       "word": "lift",
+       "word": "pump",
        "line": "pomper"
       },
       "s": 1.18,
@@ -699,9 +587,9 @@
    },
    {
     "at": {
-     "word": "just",
+     "word": "you're",
      "line": "pomper",
-     "offset": -0.35
+     "offset": -0.1
     },
     "kind": "top",
     "speed": 1000,
@@ -710,32 +598,31 @@
     "y_start": 1600,
     "label_y": 330,
     "brake_at": {
-     "word": "just",
+     "word": "you're",
      "line": "pomper",
-     "offset": -0.35
+     "offset": -0.1
     },
     "gaps_at": [
      [
       {
-       "word": "just",
+       "word": "only",
        "line": "pomper"
       },
       {
-       "word": "stop",
+       "word": "taking",
        "line": "pomper",
        "offset": 0.1
       }
      ],
      [
       {
-       "word": "braking",
-       "line": "pomper",
-       "offset": 0.1
+       "word": "away",
+       "line": "pomper"
       },
       {
        "word": "braking",
        "line": "pomper",
-       "offset": 0.5
+       "offset": 0.2
       }
      ]
     ],
@@ -779,26 +666,26 @@
      "line": "partage"
     },
     "label_at": {
-     "word": "ABS",
+     "word": "Press",
      "line": "partage"
     },
     "gaps_at": [
      [
       {
-       "word": "press",
-       "line": "partage"
+       "word": "Press",
+       "line": "partage",
+       "offset": 0.1
       },
       {
-       "word": "press",
-       "line": "partage",
-       "offset": 0.3
+       "word": "hard",
+       "line": "partage"
       }
      ],
      [
       {
        "word": "hard",
        "line": "partage",
-       "offset": 0.1
+       "offset": 0.3
       },
       {
        "word": "hold",
@@ -833,7 +720,7 @@
    },
    {
     "at": {
-     "word": "and",
+     "word": "can",
      "line": "partage",
      "offset": -0.1
     },
@@ -843,7 +730,7 @@
     "y_obs": 700,
     "y_start": 1750,
     "brake_at": {
-     "word": "and",
+     "word": "can",
      "line": "partage",
      "offset": -0.1
     },
@@ -925,8 +812,7 @@
       },
       "x": 800,
       "s": 0.8,
-      "dur": 2.2,
-      "y": 1330
+      "dur": 2.2
      }
     ]
    },
@@ -992,10 +878,38 @@
     "gain": 0.45
    },
    {
+    "sfx": "pop",
+    "at": {
+     "word": "lock",
+     "line": "bloque"
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "impact",
+    "file": "car_fast_drive_by",
+    "at": {
+     "word": "slide",
+     "line": "bloque",
+     "offset": -0.2
+    },
+    "dur": 2.0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "nothing",
+     "line": "pomper_appris",
+     "offset": 0.2
+    },
+    "gain": 0.4
+   },
+   {
     "sfx": "click",
     "at": {
      "word": "pump",
-     "line": "intuition"
+     "line": "pomper_appris"
     },
     "gain": 0.3
    },
@@ -1003,7 +917,7 @@
     "sfx": "click",
     "at": {
      "word": "pedal",
-     "line": "intuition"
+     "line": "pomper_appris"
     },
     "gain": 0.3
    },
@@ -1038,25 +952,7 @@
    {
     "sfx": "pop",
     "at": {
-     "word": "lock",
-     "line": "grip"
-    },
-    "gain": 0.35
-   },
-   {
-    "sfx": "whoosh",
-    "file": "trans_tech_slide",
-    "at": {
-     "word": "control",
-     "line": "grip",
-     "offset": -0.1
-    },
-    "gain": 0.35
-   },
-   {
-    "sfx": "pop",
-    "at": {
-     "word": "lift",
+     "word": "pump",
      "line": "pomper"
     },
     "gain": 0.35
@@ -1080,6 +976,16 @@
    },
    {
     "sfx": "whoosh",
+    "file": "trans_tech_slide",
+    "at": {
+     "word": "steer",
+     "line": "partage",
+     "offset": -0.1
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
     "file": "list_pops_whoosh_light_pop",
     "at": {
      "word": "send",
@@ -1090,6 +996,6 @@
    }
   ]
  },
- "total": 27.07,
+ "total": 27.68,
  "notes_fin": "Carton noir « FOLLOW FOR MORE! » 1,6 s après la dernière phrase (h, 30/10 00:00 Paris) ; total = fin de « question » + 1,9 s, à recaler après la voix."
 }

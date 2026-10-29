@@ -616,13 +616,15 @@
     const cntSub = S("text", { x: 540, y: 490, "text-anchor": "middle", fill: C.fog, ...font(46, 800), "letter-spacing": 6 }, g); cntSub.textContent = "PER SECOND";
     return (t) => {
       const v = sh.locked ? 0 : (sh.spin ?? 1);
-      const ang = ((t * 260 * v) % 360);
+      // lock_at : la roue se bloque (elle ne tourne plus) pendant que la route continue de défiler dessous (glissade)
+      const tl = sh.lock_at != null ? Math.min(t, sh.lock_at) : t;
+      const ang = ((tl * 260 * v) % 360);
       rot.setAttribute("transform", `rotate(${ang} ${CX} ${CY})`);
-      dashes.setAttribute("transform", `translate(${-((t * 900 * v) % 220)} 0)`);
+      dashes.setAttribute("transform", `translate(${-((t * 900 * (sh.locked ? 0 : 1)) % 220)} 0)`);
       const on = sh.pulse_at != null && t >= sh.pulse_at;
       // 15 serrages par seconde : un cycle = 1/15 s (4 images à 60 i/s)
       const ph = on ? ((t - sh.pulse_at) * 15) % 1 : 0;
-      const squeeze = on ? (ph < 0.5 ? 1 : 0) : prog(t, sh.squeeze_at, 0.15);
+      const squeeze = on ? (ph < 0.5 ? 1 : 0) : prog(t, sh.squeeze_at ?? sh.lock_at, 0.15);
       padA.setAttribute("y", CY - 214 + 14 * squeeze);
       calBody.setAttribute("fill", C.orange);
       ringEls.forEach((el, k) => {
@@ -655,15 +657,15 @@
     return { g, wheels, lightsR };
   }
   function top(g, sh) {
-    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: "#152033" }, g);   // bas-côtés
+    S("rect", { x: -600, y: -900, width: 2280, height: 3600, fill: "#152033" }, g);   // bas-côtés
     const L = (sh.lanes || [{ x: 540, mode: "abs" }]).map((ln, i) => {
       const W = ln.w || 460, X = ln.x;
       const lg = S("g", {}, g);
-      S("rect", { x: X - W / 2, y: -600, width: W, height: 2600, fill: C.road }, lg);
-      S("rect", { x: X - W / 2 - 10, y: -600, width: 10, height: 2600, fill: C.slate2 }, lg);
-      S("rect", { x: X + W / 2, y: -600, width: 10, height: 2600, fill: C.slate2 }, lg);
+      S("rect", { x: X - W / 2, y: -900, width: W, height: 3600, fill: C.road }, lg);
+      S("rect", { x: X - W / 2 - 10, y: -900, width: 10, height: 3600, fill: C.slate2 }, lg);
+      S("rect", { x: X + W / 2, y: -900, width: 10, height: 3600, fill: C.slate2 }, lg);
       const dash = S("g", {}, lg);
-      for (let k = -4; k < 20; k++) S("rect", { x: X - 6, y: k * 150, width: 12, height: 80, rx: 6, fill: C.cream, opacity: 0.45 }, dash);
+      for (let k = -6; k < 20; k++) S("rect", { x: X - 6, y: k * 150, width: 12, height: 80, rx: 6, fill: C.cream, opacity: 0.45 }, dash);
       const trail = S("g", {}, lg);
       const obs = carTop(lg, C.mist, C.slate2);
       const obsX = X + W / 4, obsY = sh.y_obs ?? 520;

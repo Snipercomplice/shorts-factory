@@ -1,0 +1,1095 @@
+{
+ "id": "en_ep10_abs",
+ "title": "Should you pump the brake in an emergency?",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 760,
+  "max_chars": 18,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "brake": {
+   "at": {
+    "word": "slam",
+    "line": "hook"
+   },
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "hide": [
+    {
+     "at": {
+      "word": "like",
+      "line": "intuition",
+      "offset": -0.1
+     },
+     "out": {
+      "word": "ABS",
+      "line": "chiffre",
+      "offset": -0.1
+     }
+    },
+    {
+     "at": {
+      "line": "grip",
+      "offset": -0.1
+     },
+     "out": {
+      "word": "and",
+      "line": "grip",
+      "offset": -0.1
+     }
+    },
+    {
+     "at": {
+      "word": "fifteen",
+      "line": "chiffre",
+      "offset": -0.15
+     },
+     "out": {
+      "line": "grip",
+      "offset": -0.1
+     }
+    },
+    {
+     "at": {
+      "line": "partage",
+      "offset": -0.1
+     },
+     "out": {
+      "word": "and",
+      "line": "partage",
+      "offset": -0.1
+     }
+    }
+   ],
+   "keys": [
+    {
+     "at": 0,
+     "x": 150,
+     "y": 470,
+     "s": 0.8
+    }
+   ],
+   "press": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": {
+      "word": "slam",
+      "line": "hook"
+     },
+     "v": 1,
+     "dur": 0.15
+    }
+   ],
+   "buzz_at": {
+    "word": "pumps",
+    "line": "chiffre"
+   },
+   "lift_at": [
+    {
+     "word": "lift",
+     "line": "pomper"
+    },
+    {
+     "word": "stop",
+     "line": "pomper"
+    }
+   ],
+   "label": [
+    {
+     "at": 0,
+     "text": "ON"
+    },
+    {
+     "at": {
+      "word": "hard",
+      "line": "partage"
+     },
+     "text": "HOLD"
+    }
+   ]
+  },
+  "shots": [
+   {
+    "at": 0,
+    "kind": "road",
+    "speed": 220,
+    "car_scale": 0.6,
+    "gap": 980,
+    "lead_stop_at": {
+     "word": "stops",
+     "line": "hook"
+    },
+    "brake_at": {
+     "word": "slam",
+     "line": "hook"
+    },
+    "dec": 800,
+    "cam": [
+     {
+      "at": 0,
+      "x": 780,
+      "y": 1330,
+      "s": 0.72
+     },
+     {
+      "at": 0.05,
+      "x": 800,
+      "s": 0.8,
+      "dur": 2.2,
+      "y": 1330
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "so",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "word": "slam",
+       "line": "hook"
+      },
+      "v": 1,
+      "dur": 0.15
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "slam",
+       "line": "hook"
+      },
+      "s": 1.08,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "ghost_at": {
+     "word": "pump",
+     "line": "intuition"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 980,
+      "s": 1.35
+     },
+     {
+      "at": {
+       "word": "pump",
+       "line": "intuition"
+      },
+      "x": 500,
+      "s": 1.25,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "like",
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "axes_at": {
+     "word": "like",
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "x_label": "TIME",
+    "y_label": "BRAKING",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.08,
+        0.85
+       ],
+       [
+        0.18,
+        0.1
+       ],
+       [
+        0.3,
+        0.85
+       ],
+       [
+        0.4,
+        0.1
+       ],
+       [
+        0.52,
+        0.85
+       ],
+       [
+        0.62,
+        0.1
+       ],
+       [
+        0.74,
+        0.85
+       ],
+       [
+        0.84,
+        0.1
+       ],
+       [
+        0.96,
+        0.85
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": {
+       "word": "drivers",
+       "line": "intuition"
+      },
+      "dur": 1.2,
+      "label": "YOU?",
+      "label_end": true,
+      "lx": 0,
+      "ly": -40
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "ABS",
+     "line": "chiffre",
+     "offset": -0.1
+    },
+    "kind": "wheel",
+    "squeeze_at": {
+     "word": "ABS",
+     "line": "chiffre"
+    },
+    "pulse_at": {
+     "word": "pumps",
+     "line": "chiffre"
+    },
+    "spin": 1,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 880,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "pumps",
+       "line": "chiffre"
+      },
+      "x": 470,
+      "y": 760,
+      "s": 1.6,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "fifteen",
+     "line": "chiffre",
+     "offset": -0.15
+    },
+    "kind": "graph",
+    "axes_at": 0,
+    "x_label": "1 SECOND",
+    "y_label": "BRAKING",
+    "band": {
+     "at": {
+      "word": "times",
+      "line": "chiffre"
+     },
+     "label": "15× PER SECOND"
+    },
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.08,
+        0.85
+       ],
+       [
+        0.18,
+        0.1
+       ],
+       [
+        0.3,
+        0.85
+       ],
+       [
+        0.4,
+        0.1
+       ],
+       [
+        0.52,
+        0.85
+       ],
+       [
+        0.62,
+        0.1
+       ],
+       [
+        0.74,
+        0.85
+       ],
+       [
+        0.84,
+        0.1
+       ],
+       [
+        0.96,
+        0.85
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": 0,
+      "dur": 0.01,
+      "fade_at": {
+       "word": "fifteen",
+       "line": "chiffre"
+      }
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.033,
+        0.78
+       ],
+       [
+        0.066,
+        0.62
+       ],
+       [
+        0.1,
+        0.78
+       ],
+       [
+        0.133,
+        0.62
+       ],
+       [
+        0.166,
+        0.78
+       ],
+       [
+        0.2,
+        0.62
+       ],
+       [
+        0.233,
+        0.78
+       ],
+       [
+        0.266,
+        0.62
+       ],
+       [
+        0.3,
+        0.78
+       ],
+       [
+        0.333,
+        0.62
+       ],
+       [
+        0.366,
+        0.78
+       ],
+       [
+        0.4,
+        0.62
+       ],
+       [
+        0.433,
+        0.78
+       ],
+       [
+        0.466,
+        0.62
+       ],
+       [
+        0.5,
+        0.78
+       ],
+       [
+        0.533,
+        0.62
+       ],
+       [
+        0.566,
+        0.78
+       ],
+       [
+        0.6,
+        0.62
+       ],
+       [
+        0.633,
+        0.78
+       ],
+       [
+        0.666,
+        0.62
+       ],
+       [
+        0.7,
+        0.78
+       ],
+       [
+        0.733,
+        0.62
+       ],
+       [
+        0.766,
+        0.78
+       ],
+       [
+        0.8,
+        0.62
+       ],
+       [
+        0.833,
+        0.78
+       ],
+       [
+        0.866,
+        0.62
+       ],
+       [
+        0.9,
+        0.78
+       ],
+       [
+        0.933,
+        0.62
+       ],
+       [
+        0.966,
+        0.78
+       ],
+       [
+        1,
+        0.62
+       ]
+      ],
+      "color": "cream",
+      "width": 9,
+      "draw_at": {
+       "word": "fifteen",
+       "line": "chiffre"
+      },
+      "dur": 1.0,
+      "ease": "lin",
+      "label": "ABS",
+      "label_end": true,
+      "lx": 0,
+      "ly": 80
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "grip",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 1000,
+    "dec": 900,
+    "dec_lock": 520,
+    "y_obs": 560,
+    "label_y": 330,
+    "brake_at": {
+     "line": "grip",
+     "offset": -0.05
+    },
+    "steer_at": {
+     "word": "lock",
+     "line": "grip"
+    },
+    "label_at": {
+     "word": "never",
+     "line": "grip"
+    },
+    "lanes": [
+     {
+      "x": 280,
+      "w": 440,
+      "mode": "lock",
+      "label": "LOCKED"
+     },
+     {
+      "x": 800,
+      "w": 440,
+      "mode": "abs",
+      "label": "ABS"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "and",
+     "line": "grip",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 1000,
+    "dec": 600,
+    "y_obs": 620,
+    "y_start": 1700,
+    "brake_at": {
+     "word": "and",
+     "line": "grip",
+     "offset": -0.1
+    },
+    "steer_at": {
+     "word": "full",
+     "line": "grip"
+    },
+    "lanes": [
+     {
+      "x": 540,
+      "w": 560,
+      "mode": "abs"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1100,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "full",
+       "line": "grip"
+      },
+      "y": 960,
+      "s": 1.05,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "pomper",
+     "offset": -0.1
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "buzz_at": 0,
+    "lift_at": [
+     {
+      "word": "lift",
+      "line": "pomper"
+     }
+    ],
+    "lift_dur": 0.6,
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 930,
+      "s": 1.1
+     },
+     {
+      "at": {
+       "word": "lift",
+       "line": "pomper"
+      },
+      "s": 1.18,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "just",
+     "line": "pomper",
+     "offset": -0.35
+    },
+    "kind": "top",
+    "speed": 1000,
+    "dec": 900,
+    "y_obs": 520,
+    "y_start": 1600,
+    "label_y": 330,
+    "brake_at": {
+     "word": "just",
+     "line": "pomper",
+     "offset": -0.35
+    },
+    "gaps_at": [
+     [
+      {
+       "word": "just",
+       "line": "pomper"
+      },
+      {
+       "word": "stop",
+       "line": "pomper",
+       "offset": 0.1
+      }
+     ],
+     [
+      {
+       "word": "braking",
+       "line": "pomper",
+       "offset": 0.1
+      },
+      {
+       "word": "braking",
+       "line": "pomper",
+       "offset": 0.5
+      }
+     ]
+    ],
+    "label_at": {
+     "word": "braking",
+     "line": "pomper"
+    },
+    "lanes": [
+     {
+      "x": 540,
+      "w": 560,
+      "mode": "pump",
+      "label": "NO BRAKING"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1000,
+      "s": 1.05
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 1000,
+    "dec": 900,
+    "y_obs": 560,
+    "label_y": 330,
+    "brake_at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "steer_at": {
+     "word": "hold",
+     "line": "partage"
+    },
+    "label_at": {
+     "word": "ABS",
+     "line": "partage"
+    },
+    "gaps_at": [
+     [
+      {
+       "word": "press",
+       "line": "partage"
+      },
+      {
+       "word": "press",
+       "line": "partage",
+       "offset": 0.3
+      }
+     ],
+     [
+      {
+       "word": "hard",
+       "line": "partage",
+       "offset": 0.1
+      },
+      {
+       "word": "hold",
+       "line": "partage"
+      }
+     ]
+    ],
+    "lanes": [
+     {
+      "x": 280,
+      "w": 440,
+      "mode": "pump",
+      "label": "PUMP",
+      "size": 50
+     },
+     {
+      "x": 800,
+      "w": 440,
+      "mode": "abs",
+      "label": "PRESS & HOLD",
+      "size": 50
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "and",
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 900,
+    "dec": 500,
+    "y_obs": 700,
+    "y_start": 1750,
+    "brake_at": {
+     "word": "and",
+     "line": "partage",
+     "offset": -0.1
+    },
+    "steer_at": {
+     "word": "steer",
+     "line": "partage"
+    },
+    "lanes": [
+     {
+      "x": 540,
+      "w": 600,
+      "mode": "abs"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1250,
+      "s": 1.35
+     },
+     {
+      "at": {
+       "word": "steer",
+       "line": "partage"
+      },
+      "x": 470,
+      "y": 1000,
+      "s": 1.25,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.15
+    },
+    "kind": "phone",
+    "send_at": {
+     "word": "send",
+     "line": "question"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "who",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "speed": 220,
+    "car_scale": 0.6,
+    "gap": 980,
+    "t0": 0,
+    "cam": [
+     {
+      "at": {
+       "word": "who",
+       "line": "question",
+       "offset": -0.1
+      },
+      "x": 780,
+      "y": 1330,
+      "s": 0.72
+     },
+     {
+      "at": {
+       "word": "who",
+       "line": "question"
+      },
+      "x": 800,
+      "s": 0.8,
+      "dur": 2.2,
+      "y": 1330
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "FOLLOW FOR MORE!",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_1_steel_and_seething",
+   "peak_in_file": 27.0,
+   "peak_at": {
+    "word": "fifteen",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.0,
+    "gain": 0.12
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "slam",
+     "line": "hook"
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "click",
+    "at": {
+     "word": "pump",
+     "line": "intuition"
+    },
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": {
+     "word": "pedal",
+     "line": "intuition"
+    },
+    "gain": 0.3
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "fifteen",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "dur": 1.0,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "fifteen",
+     "line": "chiffre",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "chime",
+    "file": "ui_page_chime",
+    "at": {
+     "word": "times",
+     "line": "chiffre"
+    },
+    "gain": 0.7
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "word": "lock",
+     "line": "grip"
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_tech_slide",
+    "at": {
+     "word": "control",
+     "line": "grip",
+     "offset": -0.1
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "word": "lift",
+     "line": "pomper"
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "braking",
+     "line": "pomper",
+     "offset": 0.3
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "chime",
+    "at": {
+     "word": "hold",
+     "line": "partage"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45
+   }
+  ]
+ },
+ "total": 27.07,
+ "notes_fin": "Carton noir « FOLLOW FOR MORE! » 1,6 s après la dernière phrase (h, 30/10 00:00 Paris) ; total = fin de « question » + 1,9 s, à recaler après la voix."
+}

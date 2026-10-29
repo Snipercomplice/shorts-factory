@@ -1,0 +1,66 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Gemini TTS, voix Kore",
+    "model": "gemini TTS (tools/voix_gemini.py)",
+    "note": "voix de la série depuis le 28/10 ; repli Chatterbox variante B ; pas d'accélération"
+  },
+  "style": "flat2d (motion design 2D, brief §4, charte studio/flat2d/CHARTE.md) : route de nuit, voiture crème qui pile derrière une voiture arrêtée ; indicateur = la pédale de frein (enfoncée / relâchée) ; fil rouge = les traces de pneus (longue trace noire roue bloquée, aucune trace avec l'ABS)",
+  "title": "Should you pump the brake in an emergency?",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "A car stops dead in front of you, so you slam the brake."
+    },
+    {
+      "key": "intuition",
+      "text": "You'd think you should pump the pedal, like drivers were taught."
+    },
+    {
+      "key": "chiffre",
+      "text": "But your ABS already pumps the brakes fifteen times a second."
+    },
+    {
+      "key": "grip",
+      "text": "So your wheels never lock, and you keep full control of the steering."
+    },
+    {
+      "key": "pomper",
+      "text": "Every time you lift your foot, you just stop braking."
+    },
+    {
+      "key": "partage",
+      "text": "With ABS, press hard, hold it, and steer around the danger."
+    },
+    {
+      "key": "question",
+      "text": "Now send it to someone who still pumps the brake."
+    }
+  ],
+  "facts": [
+    "« about fifteen times a second » : Oregon DOT, Tailgate Talks « Anti-Lock Brakes », https://www.oregon.gov/odot/Programs/T2/TailgateTalks/AntiLockBrakes.PDF : au-dessus de ~8 mph, le système peut pomper les freins jusqu'à 15 fois par seconde. Écran : « 15× / SECOND ».",
+    "« don't pump, hold firmly, you can still steer » : NHTSA, Q&A « Antilock Brake Systems » (copie govdocs : https://corpora.tika.apache.org/base/docs/govdocs1/144/144791.html) : ne pas pomper même si la pédale vibre, garder le pied ferme sur la pédale et se rappeler qu'on peut toujours braquer. AARP, « Antilock brakes: know how they work » (https://www.aarp.org/auto/driver-safety/antilock-brakes-know-how-they-work/) : « Stomp, Stay, Steer ». Manuel Jeep Wrangler : pomper diminue l'efficacité de l'ABS.",
+    "« your wheels never lock, and you keep full control of the steering » : physique du pneu ; un pneu qui glisse (roue bloquée) n'a presque plus d'adhérence latérale, la voiture file tout droit même en braquant ; l'ABS relâche la roue qui va se bloquer puis resserre (Mazda USA, « What is ABS », https://www.mazdausa.com/resource-center/what-is-abs).",
+    "« lift your foot, you stop braking » : physique ; pédale relâchée = pression hydraulique relâchée = pas de freinage pendant ce temps. Les anciens conseils de pompage (« like drivers were taught ») datent des voitures sans ABS.",
+    "Limite connue, non dite (commentaires) : sur gravier ou neige fraîche, l'ABS peut rallonger la distance ; l'ABS ne raccourcit pas toujours le freinage, il garde la direction.",
+    "Fausse intuition (§0) : « en urgence, il faut pomper la pédale », contredite par le chiffre (l'ABS pompe déjà ~15 fois/s) avec la seule bascule « but ».",
+    "Phrase à partager (contrôle D) : « With ABS, press hard, hold it, and steer around the danger. » : se comprend seule par SMS, vise celui qui pompe encore (souvent appris avec une voiture sans ABS).",
+    "Fin : appel au partage adapté au destinataire (celui qui pompe encore le frein) ; question oui/non en description seulement.",
+    "Grille de partage : S2 E3 D2 I3 = 10/12 (catalogue, rang 3). Mécanisme absent du catalogue (ép. 4 = distance de freinage ∝ v², pas l'ABS).",
+    "Comptage : 77 mots, 7 phrases de 10 à 13 mots, une seule bascule « but », aucun mot technique hors « ABS »."
+  ],
+  "hooks": [
+    "A car stops dead in front of you, so you slam the brake.",
+    "In an emergency stop, pumping the brake can cost you the steering.",
+    "Most drivers still pump the brake, but their car already does it."
+  ],
+  "lines_tiktok": [
+    {
+      "after": "grip",
+      "key": "preuve_vibre",
+      "text": "If the pedal buzzes under your foot, that's the ABS working, so keep pressing."
+    }
+  ],
+  "description_question": "Did you think you should pump the brake in an emergency?",
+  "notes_montage": "YouTube = lines (≤ 30 s). TikTok/Reels = lines + lines_tiktok, après le verdict de h. Indicateur persistant : pédale de frein en haut à droite (crème = enfoncée, orange = relâchée = freinage perdu), avec le compteur de pulsations ABS. Fil rouge : traces de pneus. Verdict A/B : PUMP (pédale qui remonte, voiture qui va plus loin) / PRESS & HOLD (voiture qui contourne)."
+}

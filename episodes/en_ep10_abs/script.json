@@ -10,27 +10,27 @@
   "lines": [
     {
       "key": "hook",
-      "text": "A car stops dead in front of you, so you slam the brake."
+      "text": "The car ahead stops dead, so you slam the brake."
     },
     {
-      "key": "intuition",
-      "text": "You'd think you should pump the pedal, like drivers were taught."
+      "key": "bloque",
+      "text": "In an old car, the wheels lock, and the tires just slide straight."
+    },
+    {
+      "key": "pomper_appris",
+      "text": "Turning the wheel does nothing, so drivers learned to pump the pedal."
     },
     {
       "key": "chiffre",
-      "text": "But your ABS already pumps the brakes fifteen times a second."
-    },
-    {
-      "key": "grip",
-      "text": "So your wheels never lock, and you keep full control of the steering."
+      "text": "But your ABS already pumps the brakes about fifteen times a second."
     },
     {
       "key": "pomper",
-      "text": "Every time you lift your foot, you just stop braking."
+      "text": "So when you pump it yourself, you're only taking away braking."
     },
     {
       "key": "partage",
-      "text": "With ABS, press hard, hold it, and steer around the danger."
+      "text": "Press hard, hold it, and you can still steer around the danger."
     },
     {
       "key": "question",
@@ -47,7 +47,8 @@
     "Phrase à partager (contrôle D) : « With ABS, press hard, hold it, and steer around the danger. » : se comprend seule par SMS, vise celui qui pompe encore (souvent appris avec une voiture sans ABS).",
     "Fin : appel au partage adapté au destinataire (celui qui pompe encore le frein) ; question oui/non en description seulement.",
     "Grille de partage : S2 E3 D2 I3 = 10/12 (catalogue, rang 3). Mécanisme absent du catalogue (ép. 4 = distance de freinage ∝ v², pas l'ABS).",
-    "Comptage : 77 mots, 7 phrases de 10 à 13 mots, une seule bascule « but », aucun mot technique hors « ABS »."
+    "Comptage : 77 mots, 7 phrases de 10 à 13 mots, une seule bascule « but », aucun mot technique hors « ABS ».",
+    "v2 (30/10, recette Zack D Films) : scène vécue en « you », mécanisme raconté comme une invention (roues bloquées → on pompait → l'ABS le fait 15×/s → pomper enlève du freinage). « old car » = voiture sans ABS ; ABS obligatoire sur les voitures neuves aux États-Unis depuis le modèle 2012 (FMVSS 126, ESC qui l'inclut) : à sourcer si on le dit, non dit ici."
   ],
   "hooks": [
     "A car stops dead in front of you, so you slam the brake.",
@@ -56,7 +57,7 @@
   ],
   "lines_tiktok": [
     {
-      "after": "grip",
+      "after": "chiffre",
       "key": "preuve_vibre",
       "text": "If the pedal buzzes under your foot, that's the ABS working, so keep pressing."
     }
