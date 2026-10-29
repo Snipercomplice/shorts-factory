@@ -17,7 +17,7 @@ Source des idées : `/mnt/project-files/sujets/liste_30_sujets.md` (n° entre pa
 | 5 | Démarrage d'une électrique (n°17) | Couple maximal dès 0 tr/min, pas de montée en régime | **Une seule vitesse sur la plupart des électriques** (→ n°18 grillé) | Publié |
 | 6 | Clim ou vitres ouvertes (n°21) | Traînée +20 % vitres ouvertes ; compresseur de clim entraîné par le moteur | Ville vitres / autoroute clim | Publié 28/10 (FLUX) ; v3 holo en attente |
 | 7 | Ceinture à charge explosive (n°3), `en_ep07_pretensioner` | Prétensionneur pyrotechnique (30 ms, la bobine tourne à l'envers) puis limiteur d'effort (barre de torsion qui cède) | « Plus serré = plus sûr » est faux ; image du gant de receveur | Publié 29/10 (YT, IG, FB ; TikTok à la main) |
-| 8 | Différentiel en virage (n°10), `en_ep08_differential` | Roue extérieure +5 m en demi-tour (π × voie) ; essieu rigide = ripage ; satellites : l'intérieure ralentit d'autant que l'extérieure accélère | Image des coureurs dans leurs couloirs ; kart à essieu rigide (version TikTok seulement) | Vidéo validée 29/10 11:18Z, créneau 16:00Z (YT, IG, FB ; pas TikTok) |
+| 8 | Différentiel en virage (n°10), `en_ep08_differential` | Roue extérieure +5 m en demi-tour (π × voie) ; essieu rigide = ripage ; satellites : l'intérieure ralentit d'autant que l'extérieure accélère | Image des coureurs dans leurs couloirs ; kart à essieu rigide (version TikTok seulement) | Publié 29/10 16:00Z par la tournée Mac : FB reel 2026632441534273, IG 18130976647699267, YT (Upload-Post en_ep08_differential-a377ca77) ; pas TikTok |
 
 ## Brouillons (pas publiés)
 
