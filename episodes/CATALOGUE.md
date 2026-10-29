@@ -25,7 +25,7 @@ Source des idées : `/mnt/project-files/sujets/liste_30_sujets.md` (n° entre pa
 |---|---|---|---|
 | 7 | Choc à 30 mph = chute de 3 étages (n°2) | Message de prévention, aucun mécanisme ; animation refusée (29/10) | Remplacé par n°3 (ci-dessous) |
 | 8 | Une seule vitesse (n°18) | **Doublon** : déjà dit dans l'ép. 5 | Remplacé par n°10 différentiel (ci-dessus) |
-| 9 | 7 € sur 10 partent en chaleur (n°7) | Proche de l'ép. 3 (où va l'énergie) mais mécanisme différent (rendement thermique) ; 6/12 seul (aucun geste à changer) | Fusion proposée avec n°14 (rang 2 ci-dessous), attend h |
+| 9 | 7 € sur 10 partent en chaleur (n°7) | Proche de l'ép. 3 (où va l'énergie) mais mécanisme différent (rendement thermique) ; 6/12 seul (aucun geste à changer) | Fusionné avec n°14 (rang 2), validé par h 29/10 18:54Z |
 | 10 | Airbag plus rapide qu'un clignement (n°4) | Pyrotechnie : ne pas l'enchaîner avec n°3 (ceinture à charge explosive) | Recadré « pieds sur le tableau de bord » (rang 1), ép. 11 proposé |
 
 ## Sujets encore libres, classés par la grille de partage (brief §0, 29/10)
@@ -54,5 +54,5 @@ Exclus : n°2 (prévention, refusé), n°18 (doublon ép. 5). Notes à recaler a
 | 17 | Charge après 80 % (n°19), amortisseurs (n°28), embrayage (n°29) | | | | | 5 | |
 | 18 | Silencieux (n°30) | 2 | 0 | 0 | 2 | 4 | Recoupe l'ép. 1 |
 
-Prochains épisodes recommandés (29/10) : **ép. 9 = rang 2** (tient la promesse de l'ép. 8), **ép. 10 = rang 3 (ABS)**,
+Prochains épisodes (29/10) : **ép. 9 = rang 2, VALIDÉ par h** (18:54Z : « chauffer la voiture le matin, vrai ou pas, est nickel, ça fait débat dans la vraie vie ») ; angle = le débat vrai/faux, la chaleur (question annoncée par l'ép. 8) sert de chiffre, **ép. 10 = rang 3 (ABS)**,
 **ép. 11 = rang 1 (airbag)**. Détail et sources : `/mnt/project-files/recherche/sujets_partage_2026-10-29.md`.
