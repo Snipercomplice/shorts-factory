@@ -1,0 +1,64 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Gemini TTS, voix Kore",
+    "model": "gemini TTS (tools/voix_gemini.py)",
+    "note": "voix de la série depuis le 28/10 ; repli Chatterbox variante B ; pas d'accélération (règle non-natifs, PR #30)"
+  },
+  "style": "holo3d direction v3 clarté (brief 29/10) : voiture garée au petit matin (givre), capot ôté ; indicateur = jauge de température moteur (froid → chaud) ; fil rouge = la fumée blanche du pot, qui part en chaleur à l'arrêt",
+  "title": "Should you still warm up your car in the morning?",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "On freezing mornings, you start the car and wait."
+    },
+    {
+      "key": "intuition",
+      "text": "You'd think a cold engine needs a few minutes before you drive."
+    },
+    {
+      "key": "chiffre",
+      "text": "But a modern engine is ready after about thirty seconds."
+    },
+    {
+      "key": "chaleur",
+      "text": "While the car sits still, all your gas money just becomes heat."
+    },
+    {
+      "key": "rouler",
+      "text": "If you drive off gently, the engine gets warm much sooner."
+    },
+    {
+      "key": "partage",
+      "text": "Your car only needs thirty seconds, then the best warm-up is driving."
+    },
+    {
+      "key": "question",
+      "text": "And next time, should you pump the brakes in an emergency stop?"
+    }
+  ],
+  "facts": [
+    "« ready after about thirty seconds » : U.S. Department of Energy, Consumer Guide « Vehicle Idling » (déc. 2021), https://www.energy.gov/sites/default/files/2021-12/ES-ConsumerGuide-Vehicle-Idling-508.pdf : « Even on the coldest days, most manufacturers recommend avoiding idling and driving off gently after running the vehicle for about 30 seconds. »",
+    "« drive off gently, the engine gets warm much sooner » : même source DOE : « In today's vehicles, driving helps the engine reach its ideal operating temperature faster than idling it. » ; Argonne National Laboratory (DOE), fiche idling, https://afdc.energy.gov/files/pdfs/argonne_idling_handout.pdf : « You don't need to idle to warm up your car », le catalyseur chauffe bien plus vite en roulant.",
+    "« all your gas money just becomes heat » : physique. À l'arrêt, le moteur ne fournit aucun travail aux roues ; toute l'énergie du carburant brûlé finit en chaleur (échappement, radiateur, frottements ; l'alternateur et la clim aussi in fine). fueleconomy.gov (DOE/EPA), « Where the Energy Goes », https://fueleconomy.gov/feg/atv.shtml , compte le ralenti comme perte pure (« Idle Losses »). Ordre de grandeur, non dit : ≈ 0,3 gal/h (≈ 1,1 L/h) au ralenti pour une voiture (Argonne, même fiche). Tient la promesse de fin de l'ép. 8 (« where does most of your gas money go? »).",
+    "« modern engine » : injection électronique (généralisée sur les voitures neuves aux États-Unis vers 1990) : les capteurs dosent le mélange à froid ; l'attente de plusieurs minutes date des moteurs à carburateur. Aucun chiffre dit. Limite connue : diesel par grand froid (≈ −18 °C) qui ne chauffe parfois jamais au ralenti (Argonne) ; dégivrer le pare-brise reste nécessaire pour voir (sujet de commentaires, pas de la vidéo).",
+    "Fausse intuition (§0) : « un moteur froid a besoin de quelques minutes avant de rouler », contredite par le chiffre (30 s) et par la seule bascule « but ».",
+    "Phrase à partager (PR #30, contrôle M) : « Your car only needs thirty seconds, then the best warm-up is driving. » : se comprend seule par SMS, vise celui qui laisse chauffer (le père, le voisin), vraie et sourcée (DOE).",
+    "Fin : question-titre de l'ép. 10 proposée, rang 3 du catalogue (ABS, n°15) « Should you pump the brakes in an emergency stop? », à confirmer avec « ok ép. 9 ».",
+    "Comptage (PR #30) : 79 mots, phrases de 9 à 13 mots, une seule bascule « but », aucun mot technique, mots courants. Accroche de 9 mots pour tenir ≤ 3 s sans accélérer la voix."
+  ],
+  "hooks": [
+    "On freezing mornings, you start the car and wait.",
+    "You let your car warm up every morning, but it doesn't need it.",
+    "Your morning warm-up only burns gas while you stand there."
+  ],
+  "lines_tiktok": [
+    {
+      "after": "rouler",
+      "key": "preuve_carbu",
+      "text": "That long wait made sense for old cars, before electronic fuel injection."
+    }
+  ],
+  "description_question": "Do you still let your car warm up before you drive?",
+  "notes_montage": "YouTube = lines (≤ 30 s, 79 mots, pas d'accélération). TikTok/Reels = lines + lines_tiktok, après le verdict de h. Indicateur persistant : jauge de température moteur (C → H) à gauche, aiguille blanche ; au ralenti elle monte à peine pendant que la fumée orange (= l'argent) sort du pot ; en roulant elle monte vite. Verdict A/B : IDLING (aiguille basse, fumée) / DRIVING (aiguille au milieu)."
+}
