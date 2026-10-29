@@ -97,7 +97,7 @@ export async function loadCar(url, theme, opts = {}) {
   const part = (key, names) => { const objs = names.map((n) => root.getObjectByName(n)).filter(Boolean); if (objs.length) car.parts[key] = objs; };
   part("engine", ["Engine"]); part("window_r", ["BodyDoorRWindow"]); part("window_l", ["BodyDoorLWindow"]);
   part("seats", ["InteriorSeatsColor1", "InteriorSeatsColor2"]); part("dash", ["InteriorDashMid", "InteriorDashSides"]);
-  part("wheels", ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]); part("hood", ["BodyHood"]); part("roof", ["BodyRoofPanel", "BodyWindshield", "BodyRearwindow", "BodyWindowsRearSides"]); part("hood_all", ["BodyHood", "BodyHoodInterior01", "BodyHoodInterior02", "BodyHoodTopgrill", "BodyHoodUnder"]);
+  part("wheels", ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]); part("hood", ["BodyHood"]); part("rear", ["BodyTaillights"]); part("roof", ["BodyRoofPanel", "BodyWindshield", "BodyRearwindow", "BodyWindowsRearSides"]); part("hood_all", ["BodyHood", "BodyHoodInterior01", "BodyHoodInterior02", "BodyHoodTopgrill", "BodyHoodUnder"]);
   part("steering", ["InteriorSteeringWheel01", "InteriorSteeringWheel02", "InteriorSteeringWheel03", "InteriorSteeringWheel04"]);
 
   // compresseur de clim : pièce mécanique simple, procédurale (poulie + courroie), posée devant le moteur

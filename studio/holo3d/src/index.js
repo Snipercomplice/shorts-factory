@@ -40,7 +40,7 @@ HF.el.holo3d = {
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = p.env ?? 0.55;
     const camera = new THREE.PerspectiveCamera(48, W / H, 0.1, 200);
-    const env = new Env(scene, theme, { w: Math.round(W * scale / 2), h: Math.round(H * scale / 2), fill: p.fill }), air = new Air(scene, theme), flow = new Flow(scene, theme);
+    const env = new Env(scene, theme, { w: Math.round(W * scale / 2), h: Math.round(H * scale / 2), fill: p.fill, rim_color: p.rim_color }), air = new Air(scene, theme), flow = new Flow(scene, theme);
     const post = new Post(renderer, scene, camera, Math.round(W * scale), Math.round(H * scale), p);
     const shots = (p.shots || []).slice().sort((a, b) => a.at - b.at);
     if (!shots.length || shots[0].at > 0) shots.unshift({ id: "_debut", at: 0, cam: "hero" });

@@ -16,11 +16,11 @@
   "max_width": 900,
   "max_chars": 30,
   "group": 5,
-  "size": 46,
-  "y": 1460
+  "size": 40,
+  "y": 1500
  },
  "steps": {
-  "y": 1640,
+  "y": 1700,
   "items": [
    {
     "label": "WINDOWS",
@@ -56,7 +56,8 @@
      "line": "retenir"
     }
    }
-  ]
+  ],
+  "labels": false
  },
  "sound": {
   "auto": "sobre",
@@ -192,7 +193,7 @@
   "vignette": 0.12,
   "scanlines": 0,
   "aberration": 0,
-  "bg_glow": 0.3,
+  "bg_glow": 0,
   "shots": [
    {
     "look": "solid",
@@ -200,7 +201,7 @@
     "swirl": 0,
     "drift": 0.35,
     "grid": 0,
-    "pool": 0.35,
+    "pool": 0,
     "lights": 1,
     "flow": 1,
     "flow_speed": 2.2,
@@ -220,6 +221,41 @@
      "dist": 9.6
     },
     "move_dur": 3.0,
+    "window": 0,
+    "window_from": 0,
+    "window_dur": 0.5,
+    "flow_open": 0,
+    "reflect": 0.1,
+    "platform": 0
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "drift": 0.35,
+    "grid": 0,
+    "pool": 0,
+    "lights": 1,
+    "flow": 1,
+    "flow_speed": 2.2,
+    "exposure": 1.0,
+    "reflect": 0.1,
+    "id": "vitre",
+    "at": {
+     "word": "windows",
+     "line": "hook",
+     "offset": -0.12
+    },
+    "cam": {
+     "preset": "door",
+     "dist": 5.6,
+     "yaw": 66
+    },
+    "cam_to": {
+     "preset": "door",
+     "dist": 4.8,
+     "yaw": 70
+    },
     "window": 1,
     "window_from": 0,
     "window_at": {
@@ -234,7 +270,7 @@
      "line": "hook",
      "offset": -0.05
     },
-    "reflect": 0.1
+    "platform": 0
    },
    {
     "look": "solid",
@@ -242,7 +278,7 @@
     "swirl": 0,
     "drift": 0.35,
     "grid": 0,
-    "pool": 0.35,
+    "pool": 0,
     "lights": 1,
     "flow": 0.5,
     "flow_speed": 2.2,
@@ -275,7 +311,8 @@
     "reflect": 0.1,
     "hide": [
      "roof"
-    ]
+    ],
+    "platform": 0
    },
    {
     "look": "solid",
@@ -283,7 +320,43 @@
     "swirl": 0,
     "drift": 0.35,
     "grid": 0,
-    "pool": 0.35,
+    "pool": 0,
+    "lights": 1,
+    "flow": 0.6,
+    "flow_speed": 2.2,
+    "exposure": 1.0,
+    "reflect": 0.1,
+    "id": "sillage",
+    "at": {
+     "word": "like",
+     "line": "parachute",
+     "offset": -0.1
+    },
+    "cam": {
+     "preset": "rear34",
+     "yaw": 150,
+     "pitch": 16,
+     "dist": 10.5
+    },
+    "cam_to": {
+     "preset": "rear34",
+     "yaw": 144,
+     "pitch": 14,
+     "dist": 9.5
+    },
+    "window": 1,
+    "window_from": 1,
+    "flow_open": 1,
+    "flow_open_from": 1,
+    "platform": 0
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "drift": 0.35,
+    "grid": 0,
+    "pool": 0,
     "lights": 1,
     "flow": 1,
     "flow_speed": 2.6,
@@ -310,6 +383,44 @@
     "flow_open": 1,
     "flow_open_from": 1,
     "tunnel": 0.35,
+    "reflect": 0.1,
+    "platform": 0
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "drift": 0.35,
+    "grid": 0,
+    "pool": 0,
+    "lights": 1,
+    "flow": 1,
+    "flow_speed": 2.6,
+    "exposure": 1.0,
+    "reflect": 0.1,
+    "id": "trainee",
+    "at": {
+     "word": "drag",
+     "line": "soufflerie",
+     "offset": -0.15
+    },
+    "cam": {
+     "preset": "side",
+     "yaw": 120,
+     "pitch": 10,
+     "dist": 11.0
+    },
+    "cam_to": {
+     "preset": "side",
+     "yaw": 112,
+     "pitch": 9,
+     "dist": 10.2
+    },
+    "window": 1,
+    "window_from": 1,
+    "flow_open": 1,
+    "flow_open_from": 1,
+    "tunnel": 0.35,
     "slow": [
      {
       "at": {
@@ -320,7 +431,7 @@
       "factor": 0.25
      }
     ],
-    "reflect": 0.1
+    "platform": 0
    },
    {
     "look": "solid",
@@ -328,7 +439,7 @@
     "swirl": 0,
     "drift": 0.35,
     "grid": 0,
-    "pool": 0.35,
+    "pool": 0,
     "lights": 1,
     "flow": 0.5,
     "flow_speed": 2.2,
@@ -359,7 +470,8 @@
     "reflect": 0.1,
     "hide": [
      "hood_all"
-    ]
+    ],
+    "platform": 0
    },
    {
     "look": "solid",
@@ -367,7 +479,7 @@
     "swirl": 0,
     "drift": 0.35,
     "grid": 0,
-    "pool": 0.35,
+    "pool": 0,
     "lights": 1,
     "flow": 0.35,
     "flow_speed": 0.5,
@@ -390,7 +502,8 @@
     "city": 1,
     "flow_open": 0.25,
     "flow_open_from": 0.25,
-    "reflect": 0.1
+    "reflect": 0.1,
+    "platform": 0
    },
    {
     "look": "solid",
@@ -398,7 +511,7 @@
     "swirl": 0,
     "drift": 0.35,
     "grid": 0,
-    "pool": 0.35,
+    "pool": 0,
     "lights": 1,
     "flow": 0,
     "flow_speed": 2.2,
@@ -437,7 +550,8 @@
     "reflect": 0.1,
     "hide": [
      "hood_all"
-    ]
+    ],
+    "platform": 0
    },
    {
     "look": "solid",
@@ -445,7 +559,7 @@
     "swirl": 0,
     "drift": 0.35,
     "grid": 0,
-    "pool": 0.35,
+    "pool": 0,
     "lights": 1,
     "flow": 0.3,
     "flow_speed": 0.5,
@@ -474,7 +588,8 @@
     },
     "window_dur": 0.5,
     "city": 1,
-    "reflect": 0.1
+    "reflect": 0.1,
+    "platform": 0
    },
    {
     "look": "solid",
@@ -482,7 +597,7 @@
     "swirl": 0,
     "drift": 0.35,
     "grid": 0,
-    "pool": 0.35,
+    "pool": 0,
     "lights": 1,
     "flow": 1,
     "flow_speed": 2.6,
@@ -511,7 +626,8 @@
      "line": "retenir"
     },
     "window_dur": 0.5,
-    "reflect": 0.1
+    "reflect": 0.1,
+    "platform": 0
    },
    {
     "look": "solid",
@@ -519,7 +635,7 @@
     "swirl": 0,
     "drift": 0.35,
     "grid": 0,
-    "pool": 0.35,
+    "pool": 0,
     "lights": 1,
     "flow": 0.6,
     "flow_speed": 2.2,
@@ -542,9 +658,11 @@
     "window": 0,
     "wall": 1,
     "city": 0.3,
-    "reflect": 0.1
+    "reflect": 0.1,
+    "platform": 0
    }
-  ]
+  ],
+  "rim_color": "#8fb4ff"
  },
  "shots": [
   {
@@ -555,21 +673,18 @@
      "y": 230,
      "lines": [
       {
-       "text": "WINDOWS: **+20% DRAG**",
-       "size": 72,
+       "text": "A/C OR WINDOWS?",
+       "size": 100,
        "weight": 900,
        "at": 0,
        "color": "white"
       },
       {
-       "text": "A/C: **?**",
-       "size": 72,
+       "text": "WHICH BURNS **MORE GAS?**",
+       "size": 64,
        "weight": 900,
-       "at": {
-        "word": "car",
-        "line": "hook"
-       },
-       "color": "white"
+       "at": 0,
+       "color": "text2"
       }
      ]
     }
@@ -604,6 +719,38 @@
       "word": "parachute",
       "line": "parachute",
       "offset": -0.05
+     }
+    },
+    {
+     "type": "arrow",
+     "anchor": "window_r",
+     "pts": [
+      [
+       -420,
+       -260
+      ],
+      [
+       -260,
+       -140
+      ],
+      [
+       -60,
+       -30
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "at": {
+      "word": "open",
+      "line": "parachute"
+     },
+     "dur": 0.7,
+     "out": {
+      "word": "like",
+      "line": "parachute",
+      "offset": -0.15
      }
     }
    ]
@@ -645,6 +792,30 @@
       "line": "soufflerie",
       "offset": -0.02
      }
+    },
+    {
+     "type": "arrow",
+     "pts": [
+      [
+       800,
+       1250
+      ],
+      [
+       520,
+       1262
+      ],
+      [
+       220,
+       1250
+      ]
+     ],
+     "at": {
+      "word": "twenty",
+      "line": "soufflerie",
+      "offset": -0.1
+     },
+     "dur": 0.6,
+     "width": 26
     }
    ]
   },
@@ -692,8 +863,8 @@
      "y": 230,
      "lines": [
       {
-       "text": "IN TOWN: AIR ≈ **0**",
-       "size": 96,
+       "text": "IN TOWN: **LITTLE DRAG**",
+       "size": 80,
        "weight": 900,
        "at": 0,
        "color": "white"

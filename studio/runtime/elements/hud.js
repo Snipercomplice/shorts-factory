@@ -80,7 +80,7 @@ HF.el.steps = {
     HF.svg("rect", { x: x0, y: 37, width: x1 - x0, height: 6, rx: 3, fill: "rgba(255,255,255,0.18)" }, svg);
     const bar = HF.svg("rect", { x: x0, y: 37, width: 0, height: 6, rx: 3, fill: acc }, svg);
     const dots = xs.map((x) => HF.svg("circle", { cx: x, cy: 40, r: 13, fill: "#1b2232", stroke: "rgba(255,255,255,0.35)", "stroke-width": 3 }, svg));
-    const labs = items.map((it, i) => { const tx = HF.svg("text", { x: xs[i], y: 92, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "rgba(255,255,255,0.4)", style: "font-family:inherit;letter-spacing:1px" }, svg); tx.textContent = it.label; return tx; });
+    const labs = p.labels === false ? items.map(() => HF.svg("text", {}, svg)) : items.map((it, i) => { const tx = HF.svg("text", { x: xs[i], y: 92, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "rgba(255,255,255,0.4)", style: "font-family:inherit;letter-spacing:1px" }, svg); tx.textContent = it.label; return tx; });
     const t0 = items[0].at ?? 0;
     HF.onTick((t) => {
       svg.style.opacity = HF.clamp((t - t0 + 0.3) / 0.3);
@@ -95,5 +95,38 @@ HF.el.steps = {
         labs[i].setAttribute("fill", on ? acc : done ? "#f7f7fc" : "rgba(255,255,255,0.4)");
       }
     });
+  },
+};
+
+// { anchor, pts: [[dx,dy],…], at, dur, out, color, width } : flèche épaisse qui se TRACE (0 → 100 % en dur s),
+// points en px relatifs à une ancre 3D (window_r, rear, hood…), donc elle suit la caméra. Sans ancre : px absolus.
+// Sert à montrer le mécanisme (l'air entre par la vitre, la traînée tire la voiture en arrière).
+HF.el.arrow = {
+  mount(sec, p) {
+    const color = HF.col(p.color, "yellow"), wdt = p.width ?? 14, dur = p.dur ?? 0.6;
+    const svg = HF.svg("svg", { width: 1080, height: 1920, viewBox: "0 0 1080 1920", style: "position:absolute;left:0;top:0;overflow:visible" }, sec);
+    const path = HF.svg("path", { fill: "none", stroke: color, "stroke-width": wdt, "stroke-linecap": "round", "stroke-linejoin": "round", filter: HF.glow(svg, 12, color) }, svg);
+    const head = HF.svg("polygon", { fill: color, filter: HF.glow(svg, 12, color) }, svg);
+    const place = (t, anchors) => {
+      const a = p.anchor ? anchors[p.anchor] : { x: 0, y: 0 }; if (!a) return;
+      const P = p.pts.map(([x, y]) => [a.x + x, a.y + y]);
+      // courbe lissée (quadratiques par les milieux)
+      let d = `M${P[0][0]},${P[0][1]}`;
+      for (let i = 1; i < P.length - 1; i++) { const m = [(P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2]; d += ` Q${P[i][0]},${P[i][1]} ${m[0]},${m[1]}`; }
+      d += ` L${P.at(-1)[0]},${P.at(-1)[1]}`;
+      path.setAttribute("d", d);
+      const L = path.getTotalLength(), u = HF.clamp((t - p.at) / dur), k = 1 - Math.pow(1 - u, 3);
+      path.style.strokeDasharray = `${L}`; path.style.strokeDashoffset = `${L * (1 - k)}`;
+      const e = path.getPointAtLength(L * k), b = path.getPointAtLength(Math.max(0, L * k - 4));
+      const ang = Math.atan2(e.y - b.y, e.x - b.x), hs = wdt * 2.6;
+      const pt = (r, th) => `${e.x + r * Math.cos(ang + th)},${e.y + r * Math.sin(ang + th)}`;
+      head.setAttribute("points", `${pt(hs, 0)} ${pt(hs * 0.9, 2.4)} ${pt(hs * 0.9, -2.4)}`);
+      head.style.opacity = k > 0.02 ? 1 : 0;
+    };
+    if (HF.holo3d) HF.holo3d.after.push(place); else HF.onTick((t) => place(t, {}));
+    return (tl) => {
+      tl.fromTo(svg, { opacity: 0 }, { opacity: 1, duration: 0.15 }, p.at);
+      if (p.out != null) tl.to(svg, { opacity: 0, duration: 0.25 }, p.out);
+    };
   },
 };

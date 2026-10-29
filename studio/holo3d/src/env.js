@@ -42,11 +42,11 @@ export class Env {
     this.key = new THREE.SpotLight(0xfff0dc, 300, 60, 0.7, 0.5, 2); this.key.position.set(6, 9, 7);
     this.key.castShadow = true; this.key.shadow.mapSize.set(2048, 2048); this.key.shadow.bias = -0.0004; this.key.shadow.radius = 3;
     scene.add(this.key, this.key.target);
-    this.rim1 = new THREE.SpotLight(orange.getHex(), 260, 60, 0.8, 0.6, 2); this.rim1.position.set(-9, 3.0, -7); scene.add(this.rim1, this.rim1.target);
+    this.rim1 = new THREE.SpotLight(opts.rim_color ? new THREE.Color(opts.rim_color).getHex() : orange.getHex(), 260, 60, 0.8, 0.6, 2); this.rim1.position.set(-9, 3.0, -7); scene.add(this.rim1, this.rim1.target);
     this.rim2 = new THREE.SpotLight(0xffb070, 180, 60, 0.8, 0.6, 2); this.rim2.position.set(-7, 4, 8); scene.add(this.rim2, this.rim2.target);
     this.fill = new THREE.HemisphereLight(0x9fb8d8, 0x1a1f28, opts.fill ?? 0.22); scene.add(this.fill);
     RectAreaLightUniformsLib.init();
-    this.panelL = new THREE.RectAreaLight(orange.getHex(), 7, 7, 2.2); this.panelL.position.set(-5.5, 2.4, -4.5); this.panelL.lookAt(0, 0.6, 0); scene.add(this.panelL);
+    this.panelL = new THREE.RectAreaLight(opts.rim_color ? new THREE.Color(opts.rim_color).getHex() : orange.getHex(), 7, 7, 2.2); this.panelL.position.set(-5.5, 2.4, -4.5); this.panelL.lookAt(0, 0.6, 0); scene.add(this.panelL);
     this.panelR = new THREE.RectAreaLight(0xffb070, 4.5, 7, 2.2); this.panelR.position.set(-5.5, 2.8, 4.8); this.panelR.lookAt(0, 0.6, 0); scene.add(this.panelR);
     this.panelTop = new THREE.RectAreaLight(0xfff4e6, 2.5, 3, 8); this.panelTop.position.set(0.5, 5.5, 0); this.panelTop.lookAt(0, 0, 0); scene.add(this.panelTop);
 
