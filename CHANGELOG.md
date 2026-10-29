@@ -2,6 +2,9 @@
 
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
+## 2026-10-29
+- Scénario : temps « fausse intuition » (2-5 s) et interaction subtile ajoutés au brief (§0, §2, grille K) et à script-short ; aucun skill externe retenu (recherche du 29/10).
+
 ## 2026-10-28
 - Scène 3D « hologramme » de référence (`studio/holo3d/`, fond `background: holo3d` dans `episode.json`) : vraie voiture glTF (Khronos CarConcept, CC-BY), sol miroir, rayons X en coque Fresnel, air, clim, soufflerie, ville, mur ; éléments `hud` et `callout` ; images clés sans rendu complet (`shoot.mjs`). Ép. 6 remonté en deux versions (`episodes/en_ep06_holo/`, `tiktok/`), brouillon ép. 7 selon la procédure. Règles de style et procédure « nouvel épisode en 5 étapes » (`studio/holo3d/STYLE.md`, `PROCEDURE.md`).
 - `tools/export.sh` : version TikTok en 2 passes, ≤ 9,8 Mo (import web TikTok depuis le Mac bloqué au-delà de 10 Mo) ; Instagram/Snapchat gardent 30 i/s à 8 Mbit/s.
