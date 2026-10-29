@@ -3,6 +3,9 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 ## 2026-10-29
+- Scénario visuel : brief §4.4 (7 techniques qui relient les plans : donc/mais, fil rouge, transformations, contre-exemple, zoom vécu → mécanisme, planter/payer, tension), fiche de plan à 5 colonnes de plus, contrôle L.
+- Scénario : temps « fausse intuition » (2-5 s) et interaction subtile ajoutés au brief (§0, §2, grille K) et à script-short ; aucun skill externe retenu (recherche du 29/10).
+- Brief unique de production `studio/holo3d/BRIEF.md` (= `/mnt/project-files/plans/brief_episode_complet.md`) + annexe des arbitrages ; STYLE.md et PROCEDURE.md archivés.
 - Ép. 7 « Why is there an explosive inside your seat belt? » (`episodes/en_ep07_pretensioner/`) publié sur YouTube, Instagram et Facebook : premier épisode fait avec le brief unique et la chaîne pré-production → production → post-production (catalogue, texte, découpage, storyboard, 3 rendus contrôlés à 10 i/s). L'ancien ép. 7 « choc à 30 mph » (`en_ep07_crash/`) est refusé et gardé comme archive.
 - `episodes/CATALOGUE.md` : registre de ce que chaque épisode a déjà dit, à lire avant tout sujet (ép. 8 « une seule vitesse » rayé, doublon de l'ép. 5).
 - `holo3d` : enrouleur de ceinture en coupe (`src/reel.js` : charge, gaz, bobine, barre de torsion), mannequins articulés (`src/dummy.js`, mode passager seul), coupe `cut_z`, pièces masquables `cage`/`door_r`, mur plein ; runtime : jauge à zones `meter`, jauge d'étages `gauge`, `versus` en panneau, couleurs des sous-titres. Contient aussi la direction v3 « clarté » de l'ép. 6 (PR #21, non publiée).
