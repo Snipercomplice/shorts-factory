@@ -15,13 +15,21 @@ Les intitulés du tableau de bord Meta changent souvent : si un bouton a un autr
    cd ~/shorts-voix-test/repo && python3 tools/instagram_publish.py --jeton
    ```
    (coller, Entrée : rien ne s'affiche, c'est normal). Le script affiche le compte et le quota : c'est le test.
-6. **Tunnel et lancement automatique** :
+6. **Tunnel et tournée automatique** (refait le 29/10 : la tournée publie aussi YouTube et se met à jour depuis main) :
    ```
    brew install cloudflared
-   sed -e "s#__REPO__#$HOME/shorts-voix-test/repo#" -e "s#__HOME__#$HOME#" tools/com.underthehood.instagram.plist > ~/Library/LaunchAgents/com.underthehood.instagram.plist
+   cd ~/shorts-voix-test && git clone -b main "$(git -C repo remote get-url origin)" tournee && cd tournee
+   git config user.name "Tournée Mac" && git config user.email "tournee@mac.local"
+   launchctl unload ~/Library/LaunchAgents/com.underthehood.instagram.plist 2>/dev/null
+   sed -e "s#__REPO__#$HOME/shorts-voix-test/tournee#" -e "s#__HOME__#$HOME#" tools/com.underthehood.instagram.plist > ~/Library/LaunchAgents/com.underthehood.instagram.plist
    launchctl load ~/Library/LaunchAgents/com.underthehood.instagram.plist
    ```
-   Journal : `~/Library/Logs/underthehood-instagram.log`.
+   Journal : `~/Library/Logs/underthehood-instagram.log` (une ligne « == tournée » toutes les 15 min).
+   Ce dossier `tournee` ne sert qu'à la tournée : n'y rien modifier à la main. Les exports d'un épisode arrivent par
+   la branche `tmp/export-<id>` (fichiers `exports/<id>/*.mp4`), les identifiants de publication repartent sur main.
+   Claude ne lance plus aucune publication : il écrit `video_validee` et `publish_at` dans `statut.json` sur main
+   après « ok vidéo ép. N », la tournée fait le reste (YouTube et Facebook programmés dès la première tournée,
+   Instagram publié à l'heure).
 
 ## Ce que fait chaque publication
 1. Sert `exports/<id>/*_Instagram.mp4` en local et l'expose quelques minutes par un tunnel Cloudflare éphémère (adresse aléatoire, coupée juste après) : l'API exige une URL publique.
