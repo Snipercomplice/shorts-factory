@@ -21,6 +21,20 @@ Style: natural, conversational, genuine curiosity, emphasis on the numbers, slig
 Pace: brisk and energetic, short natural pauses between sentences.
 #### TRANSCRIPT
 """
+# « conteur » (h, 30/10 : « une intonation comme les vidéos » virales, recette Zack D Films) : on raconte une scène
+# que vit le spectateur, avec du suspense ; choisi par "voice_style": "conteur" dans script.json
+PROFILES = {"conteur": """# AUDIO PROFILE
+A captivating American storyteller narrating a viral animated explainer Short, in the style of the most popular
+"what would happen if you…" animation channels.
+## THE SCENE
+Telling one viewer a tense little story that happens to THEM, as if it were unfolding right now.
+### DIRECTOR'S NOTES
+Style: immersive storytelling. Start gripping and slightly urgent, build tension on the problem, let a tiny pause
+land before the twist that starts with "But", then deliver the reveal with a confident, satisfied tone. Emphasise the
+key word at the end of each sentence. Warm, expressive, varied pitch, never flat, never robotic, never a sales voice.
+Pace: lively, quick on the set-up, a touch slower on the reveal and the advice, short natural pauses between sentences.
+#### TRANSCRIPT
+"""}
 
 
 def lignes(script, tiktok):
@@ -44,7 +58,8 @@ def main():
     ep = sys.argv[1].rstrip("/")
     tiktok = "--tiktok" in sys.argv
     script = json.load(open(f"{ep}/script.json"))
-    body = {"contents": [{"parts": [{"text": PROFILE + "\n".join(lignes(script, tiktok))}]}],
+    profil = PROFILES.get(script.get("voice_style"), PROFILE)
+    body = {"contents": [{"parts": [{"text": profil + "\n".join(lignes(script, tiktok))}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
     req = urllib.request.Request(
