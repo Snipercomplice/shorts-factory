@@ -70,7 +70,7 @@
    "offset": -0.1
   },
   "out": {
-   "word": "And",
+   "word": "Now",
    "line": "question",
    "offset": -0.15
   },
@@ -194,7 +194,17 @@
      "line": "chiffre",
      "offset": 0.15
     },
-    "gain": 0.8
+    "gain": 0.45
+   },
+   {
+    "sfx": "chime",
+    "file": "ui_page_chime",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre",
+     "offset": 0.05
+    },
+    "gain": 0.75
    },
    {
     "sfx": "whoosh",
@@ -221,21 +231,11 @@
     "sfx": "impact",
     "file": "car_fast_drive_by",
     "at": {
-     "word": "And",
+     "word": "Now",
      "line": "question",
      "offset": -0.1
     },
-    "gain": 0.5
-   },
-   {
-    "sfx": "impact",
-    "at": {
-     "word": "brakes",
-     "line": "question",
-     "offset": 0.1
-    },
-    "gain": 0.6,
-    "dur": 0.5
+    "gain": 0.4
    }
   ]
  },
@@ -597,16 +597,17 @@
     "window_from": 0,
     "id": "file",
     "at": {
-     "word": "And",
+     "word": "Now",
      "line": "question",
      "offset": -0.15
     },
-    "x": -4.5,
-    "drive": 5.0,
+    "x": -3.0,
+    "drive": 3.0,
     "cam": {
      "preset": "side",
      "dist": 14.0
-    }
+    },
+    "exhaust": 0.3
    },
    {
     "look": "solid",
@@ -622,28 +623,20 @@
     "flow": 0,
     "window": 0,
     "window_from": 0,
-    "id": "freine",
+    "id": "sen_va",
     "at": {
-     "word": "pump",
+     "word": "someone",
      "line": "question",
      "offset": -0.1
     },
-    "x": -3.6,
-    "drive": 7.0,
-    "stop_at": {
-     "word": "brakes",
-     "line": "question",
-     "offset": 0.1
+    "x": 1.0,
+    "drive": 3.0,
+    "cam": {
+     "preset": "rear34",
+     "dist": 11.0,
+     "tx": 1.0
     },
-    "cam": "front_low",
-    "shake_at": [
-     {
-      "word": "brakes",
-      "line": "question",
-      "offset": 0.1
-     }
-    ],
-    "shake": 0.07
+    "exhaust": 0.3
    }
   ]
  },
@@ -766,51 +759,11 @@
   {
    "id": "suite",
    "from": {
-    "word": "And",
+    "word": "Now",
     "line": "question",
     "offset": -0.15
    },
-   "elements": [
-    {
-     "type": "text",
-     "y": 230,
-     "lines": [
-      {
-       "text": "NEXT:",
-       "size": 64,
-       "weight": 900,
-       "at": {
-        "word": "pump",
-        "line": "question",
-        "offset": -0.05
-       },
-       "color": "text2"
-      },
-      {
-       "text": "SHOULD YOU PUMP",
-       "size": 80,
-       "weight": 900,
-       "at": {
-        "word": "pump",
-        "line": "question",
-        "offset": -0.05
-       },
-       "color": "white"
-      },
-      {
-       "text": "THE BRAKES?",
-       "size": 92,
-       "weight": 900,
-       "at": {
-        "word": "pump",
-        "line": "question",
-        "offset": -0.05
-       },
-       "color": "white"
-      }
-     ]
-    }
-   ]
+   "elements": []
   }
  ]
 }
