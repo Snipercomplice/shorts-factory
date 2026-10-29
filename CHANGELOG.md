@@ -3,6 +3,7 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 ## 2026-10-29
+- Ép. 9 « Should you still warm up your car in the morning? » validé (programmé 30/10 12:00Z) : décor de rue réel (HDRI Poly Haven CC0, `backdrop` holo3d), fumée du pot, pack son v2 (Mixkit : voiture, transitions, pops) et sons de montage automatiques (`"ui": true`), sous-titres seuls, fin « send it to someone », `MUSIC_DB` dans mix.py.
 - Brief §0 « grille de partage » : chaque sujet noté surprise / enjeu pour « you » / destinataire / une image (0-3, produire à ≥ 9/12) ; catalogue classé, prochains épisodes recommandés (ép. 9 chaleur + chauffer à l'arrêt, ép. 10 ABS, ép. 11 airbag).
 - Ép. 8 différentiel publié à 17:00 Paris sur YouTube, Facebook et Instagram, entièrement par la tournée Mac (premier épisode sans commande collée par h).
 - Tournée de publication du Mac (`tools/publier_au_creneau.sh`, launchd 15 min, clone dédié sur main) : se met à jour depuis main, récupère les exports de `tmp/export-<id>` (les branches tmp/*-<id> sont supprimées une fois l’épisode publié partout), publie YouTube + Facebook + Instagram au créneau et renvoie les identifiants sur main. Claude ne lance plus de publication (le mode auto du Mac le refuse).
