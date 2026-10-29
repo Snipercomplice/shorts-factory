@@ -97,7 +97,7 @@ export async function loadCar(url, theme, opts = {}) {
   const part = (key, names) => { const objs = names.map((n) => root.getObjectByName(n)).filter(Boolean); if (objs.length) car.parts[key] = objs; };
   part("engine", ["Engine"]); part("window_r", ["BodyDoorRWindow"]); part("window_l", ["BodyDoorLWindow"]);
   part("seats", ["InteriorSeatsColor1", "InteriorSeatsColor2"]); part("dash", ["InteriorDashMid", "InteriorDashSides"]);
-  part("wheels", ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]); part("hood", ["BodyHood"]);
+  part("wheels", ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]); part("hood", ["BodyHood"]); part("roof", ["BodyRoofPanel", "BodyWindshield", "BodyRearwindow", "BodyWindowsRearSides"]); part("hood_all", ["BodyHood", "BodyHoodInterior01", "BodyHoodInterior02", "BodyHoodTopgrill", "BodyHoodUnder"]);
   part("steering", ["InteriorSteeringWheel01", "InteriorSteeringWheel02", "InteriorSteeringWheel03", "InteriorSteeringWheel04"]);
 
   // compresseur de clim : pièce mécanique simple, procédurale (poulie + courroie), posée devant le moteur
@@ -197,6 +197,9 @@ export function setCar(car, s) {
   const showXray = look === "xray" || scanning;
   for (const m of car.solidMeshes) m.visible = showSolid || !!m.userData.wheel;
   car.xray.visible = showXray;
+  // pièces masquées (ex. capot ôté pour montrer la clim) : hide = ["hood", …] (clés de car.parts)
+  const hidden = new Set(s.hide || []);
+  for (const k of hidden) for (const ob of car.parts[k] || []) ob.traverse((m) => { if (m.isMesh) m.visible = false; });
   // en rayons X pur, le fantôme garde un voile et des arêtes ; la pièce clé est pleine
   const focus = new Set(s.focus || []);
   for (const f of car.focusMeshes) { f.visible = showXray && focus.has(f.userData.key); f.matrix.copy(f.userData.src.matrixWorld); }
@@ -213,7 +216,7 @@ export function setCar(car, s) {
   // roues
   for (const wh of car.wheels) wh.quaternion.copy(wh.userData.q0).multiply(_qw.setFromAxisAngle(wh.userData.axle, s.wheel_angle ?? 0));
   // clim
-  car.acGroup.visible = (s.ac ?? 0) > 0.001 && showXray;
+  car.acGroup.visible = (s.ac ?? 0) > 0.001 && (showXray || hidden.has("hood") || hidden.has("hood_all"));
   car.acPulley.rotation.x = s.pulley_angle ?? 0;
   // déplacement (le décor reste fixe, la voiture avance)
   car.group.position.x = s.x ?? 0;

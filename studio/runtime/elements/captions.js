@@ -11,7 +11,7 @@ HF.el.captions = {
       if (cur.length && [...cur, w].map((x) => x.w).join(" ").length > maxC) { groups.push(cur); cur = []; }
       cur.push(w);
       const last = w.w.slice(-1);
-      if (cur.length >= 3 || ".?!".includes(last) || (",:".includes(last) && cur.length >= 2)) { groups.push(cur); cur = []; }
+      if (cur.length >= (p.group ?? 3) || ".?!".includes(last) || (",:".includes(last) && cur.length >= 2)) { groups.push(cur); cur = []; }
     }
     if (cur.length) groups.push(cur);
     const spans = groups.map((g, i) => {
