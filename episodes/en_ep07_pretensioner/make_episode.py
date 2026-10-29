@@ -30,7 +30,7 @@ bg_shots = [
   # 5a : plaqué au siège ; « tighter is always safer? »
   car_cut(id="plaque", at=T["p5a"], cam=dict(SEAT, yaw=88, dist=2.9), cam_to=dict(SEAT, yaw=90, dist=2.7), lunge=0, lunge_from=0),
   # 5b : sans rien qui cède, le buste écrase la sangle (hypothèse « would »)
-  car_cut(id="ecrase", at=T["p5b"], cam=dict(SEAT, yaw=96, pitch=10, dist=2.0, ty=1.05), drift=0.15, dummy_focus="chest",
+  car_cut(id="ecrase", at=T["p5b"], cam=dict(SEAT, yaw=96, pitch=10, dist=2.0, ty=1.05), drift=0.15, dummy_focus="chest", dummy_focus_at=W("crush", "but"),
           lunge=0.45, lunge_from=0, lunge_at=W("rock-hard", "but"), lunge_dur=0.5, shake_at=[W("crush", "but")], shake=0.04),
   # 6 : la barre se tord et lâche un peu de sangle
   reel(id="barre", at=T["p6"], cam={"yaw": 66, "pitch": 12, "dist": 1.7, "tx": 0.0, "ty": 1.0, "fov": 45}, drift=0.12, reel_focus="bar",
@@ -86,7 +86,7 @@ ep = {
     "zones": [{"label": "LOOSE", "to": 0.33, "color": "text2"}, {"label": "SAFE", "to": 0.7, "color": "white"}, {"label": "CRUSH", "to": 1.0, "color": "yellow"}],
     "keys": [{"at": W("yanks", "gaz"), "v": 0.5, "dur": 0.4}, {"at": W("crush", "but", -0.1), "v": 0.94, "dur": 0.5}, {"at": W("lets", "barre"), "v": 0.6, "dur": 0.6}]},
   "sound": {"auto": "sobre",
-    "music": {"file": "music_1_steel_and_seething", "peak_in_file": 27.0, "peak_at": W("crash", "quand"), "fade_in": 0.4, "fade_out": 1.6},
+    "music": {"file": "music_1_steel_and_seething", "peak_in_file": 27.0, "peak_at": W("crush", "but"), "fade_in": 0.4, "fade_out": 1.6},
     "cues": [
       {"sfx": "hum", "at": 0.0, "dur": 3.2, "gain": 0.3},
       {"sfx": "tick", "at": W("locks", "hook"), "gain": 0.5},

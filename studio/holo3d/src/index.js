@@ -111,7 +111,7 @@ HF.el.holo3d = {
       if (!car) return;
       const s = stateAt(t);
       setCar(car, { cut_z: s.shot.cut_z, hide: s.shot.hide, look: s.look, focus: s.focus, window: s.window, lights: s.lights, scan: s.scan, wheel_angle: s.wheel_angle, x: s.x, ac: s.ac, pulley_angle: s.pulley_angle, pulse: s.pulse, cabin: Math.max(s.window, s.cold, s.swirl), t });
-      setDummies(car, { ...s, dummy_focus: s.shot.dummy_focus });
+      setDummies(car, { ...s, dummy_focus: s.shot.dummy_focus_at == null || t >= s.shot.dummy_focus_at ? s.shot.dummy_focus : null });   // la pièce devient orange quand la voix la nomme
       if (reel) setReel(reel, { reel: s.reel, fire: s.fire, wind: s.wind, give: s.give, reel_focus: s.shot.reel_focus });
       car.group.visible = !(s.reel > 0.5);   // plans « enrouleur » : la pièce seule, comme un schéma
       flow.set(s.tp, { flow: s.flow, flow_open: s.flow_open, speed: s.shot.flow_speed, x: s.x });

@@ -109,8 +109,8 @@ export function setReel(R, s) {
   const flash = F > 0 && F < 1 ? Math.sin(Math.PI * F) : 0;
   const focus = s.reel_focus;
   R.chargeMat.color.set(focus === "charge" ? R.accent : (F >= 1 ? 0x2a2420 : 0x5b4636));
-  R.chargeMat.emissiveIntensity = focus === "charge" ? 0.35 + 2.2 * flash : 0;
-  R.glow.intensity = 6 * flash;
+  R.chargeMat.emissiveIntensity = focus === "charge" ? 0.35 + 1.2 * flash : 0;
+  R.glow.intensity = 1.5 * flash;   // lueur contenue dans la coque (pas de halo sur toute l'image)
   R.gas.visible = F > 0.02;
   R.gasGeo.setDrawRange(0, Math.floor(R.gasCount * clamp(F * 1.6)) - (Math.floor(R.gasCount * clamp(F * 1.6)) % 3));
   R.gasMat.opacity = 0.9 * (1 - 0.6 * clamp((F - 0.7) / 0.3));
