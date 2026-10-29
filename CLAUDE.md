@@ -9,3 +9,4 @@ Ce dépôt doit pouvoir être repris (ou vendu) tel quel : `main` = état réel 
 - Vérifier la licence d'usage commercial avant d'ajouter une brique ; la noter dans le tableau du README.
 - Gros fichiers (vidéos, images de travail) hors du dépôt, sauf `voix.mp3` et les images retenues d'un épisode (`episodes/<id>/images/`).
 - Avant de travailler : lire `/mnt/project-files/lecons.md` en entier et la fin de `/mnt/project-files/journal.md`.
+- Quand un fil attend h (validation, geste à la main), il l'écrit en une puce dans `episodes/A_FAIRE_H.md` sur main et l'enlève une fois fait : c'est ce que lit le panneau `mods/vue-ensemble`.

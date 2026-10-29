@@ -3,6 +3,8 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 ## 2026-10-29
+- Radar des tendances (`tools/radar.py`) : Shorts qui explosent sur 12 chaînes suivies, questions qui montent (saisie YouTube), actu auto, saison ; rapport `recherche/radar/<date>.md` chaque lundi par la tournée du Mac, lu avant de noter un sujet (brief §0).
+- Panneau « vue d'ensemble » (`mods/vue-ensemble`, installable depuis ce dépôt) : attente de h (`episodes/A_FAIRE_H.md`, nouveau), épisodes en cours, publications à venir en heure de Paris, stats ; ép. 8 vitesses et ép. 9 chaleur passés `abandonne` ; `planning.py` ignore les étapes hors liste.
 - Ép. 9 « Should you still warm up your car in the morning? » validé (programmé 30/10 12:00Z) : décor de rue réel (HDRI Poly Haven CC0, `backdrop` holo3d), fumée du pot, pack son v2 (Mixkit : voiture, transitions, pops) et sons de montage automatiques (`"ui": true`), sous-titres seuls, fin « send it to someone », `MUSIC_DB` dans mix.py.
 - Brief §0 « grille de partage » : chaque sujet noté surprise / enjeu pour « you » / destinataire / une image (0-3, produire à ≥ 9/12) ; catalogue classé, prochains épisodes recommandés (ép. 9 chaleur + chauffer à l'arrêt, ép. 10 ABS, ép. 11 airbag).
 - Ép. 8 différentiel publié à 17:00 Paris sur YouTube, Facebook et Instagram, entièrement par la tournée Mac (premier épisode sans commande collée par h).

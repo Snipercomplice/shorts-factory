@@ -13,6 +13,7 @@
 #      (git archive : rien n'entre dans l'index, exports/ reste hors git) ;
 #      puis supprime les branches tmp/*-<id> des épisodes publiés sur les trois plateformes ;
 #   3. YouTube (Upload-Post, programme lui-même), Facebook (programme lui-même), Instagram (publie à l'heure).
+#   4. le lundi (ou 7 jours après le dernier rapport) : tools/radar.py écrit recherche/radar/<date>.md et le pousse sur main.
 # Garde-fous dans chaque script : épisode au-delà de « video_validee » avec publish_at, jamais deux fois
 # (identifiant noté dans statut.json), créneau raté de plus de 6 h = rien.
 cd "$(dirname "$0")/.."
@@ -73,4 +74,16 @@ fi
 [ -f "$C/instagram_token.json" ] && python3 tools/instagram_publish.py
 # TikTok désactivé : en sandbox, les brouillons ne s'affichent jamais dans l'appli (23/10). TikTok = tiktok.com/upload.
 # [ -f "$C/tiktok_token.json" ] && python3 tools/tiktok_upload.py
+
+# Radar des tendances (tools/radar.py, ~4 min) : le lundi dès 7 h, ou 7 jours après le dernier rapport si le Mac
+# était éteint ce lundi-là. Le rapport part sur main ; un push refusé repart avec la synchro de la tournée suivante.
+if [ -z "$SANS_SYNC" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = main ] && command -v yt-dlp >/dev/null \
+   && [ "$(date +%H)" -ge 7 ] && [ ! -f "recherche/radar/$(date +%F).md" ]; then
+  last=$(ls recherche/radar/20*.md 2>/dev/null | tail -1 | xargs basename 2>/dev/null | cut -c1-10)
+  age=$(( ($(date +%s) - $(date -j -f %F "${last:-2000-01-01}" +%s 2>/dev/null || echo 0)) / 86400 ))
+  if [ "$(date +%u)" = 1 ] || [ "$age" -ge 7 ]; then
+    python3 tools/radar.py && git add recherche/radar && git commit -q -m "Radar des tendances $(date +%F)" \
+      && { git pull -q --rebase origin main && git push -q origin HEAD:main || echo "radar : push refusé, réessai à la tournée suivante"; }
+  fi
+fi
 exit 0

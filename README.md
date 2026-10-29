@@ -15,7 +15,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 
 | Étape | Outil | Où ça tourne | Validation humaine |
 |---|---|---|---|
-| 1. Choisir un sujet | `episodes/CATALOGUE.md` d'abord (ce qui est déjà dit, classement par la grille de partage du brief §0, ≥ 9/12), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` | cloud | choix de h |
+| 1. Choisir un sujet | `episodes/CATALOGUE.md` d'abord (ce qui est déjà dit, classement par la grille de partage du brief §0, ≥ 9/12), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` ; tendances de la semaine : dernier `recherche/radar/<date>.md` (`tools/radar.py`, chaque lundi par la tournée du Mac ; chaînes suivies dans `config/radar_chaines.txt`) | cloud (radar : Mac) | choix de h |
 | 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py` | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
 | 4. Calage mot à mot | `tools/align_voice.py` | Mac (Hugging Face inaccessible depuis le cloud) | — |
@@ -32,6 +32,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 config/           créneaux et cadence de publication (publication.json)
 docs/             modes d'emploi : routine quotidienne, API Instagram/Facebook/TikTok, programmation Chrome
 episodes/<id>/    un dossier par épisode : script.json, episode.json, words.json, timeline.json, statut.json, voix.mp3
+mods/             panneau « vue d'ensemble » pour Claude (mods/vue-ensemble), listé par .claude-plugin/marketplace.json
 marque/           identité visuelle (photo de profil, bannière, réglages YouTube Studio)
 production/       profil de la chaîne (chaine.md), suivi des chiffres, analyses, commentaires
 site/             pages publiques exigées par les API (confidentialité, conditions)
@@ -60,6 +61,11 @@ Détail du format `episode.json` : [studio/README.md](studio/README.md). Routine
 - **Mac (Apple Silicon, 16 Go)** : `pip install -r tools/requirements_mac.txt` ; mflux pour FLUX ; tâches longues sous `caffeinate -i`, une seule tâche lourde à la fois (FLUX prend 15 Go).
 - **Secrets** : jamais dans le dépôt. Jetons dans `~/.config/shorts-factory/` sur le Mac ; clé Gemini injectée par le proxy du cloud (sinon `GEMINI_API_KEY`).
 
+## Vue d'ensemble (panneau à côté du chat)
+
+`mods/vue-ensemble` : un panneau Claude qui relit `origin/main` toutes les 5 min et affiche ce qui attend h (`episodes/A_FAIRE_H.md`), les épisodes en cours et leur étape (`statut.json`), les prochaines publications en heure de Paris, les stats de `production/suivi_shorts.csv` et la fin du journal. Commande `/vue` pour le rouvrir.
+Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie → Plugins → Add marketplace `Snipercomplice/shorts-factory` → Add plugin `vue-ensemble`. En terminal : `claude plugin install vue-ensemble --marketplace Snipercomplice/shorts-factory`. Réglage `depot` : clone lu (par défaut le dossier de la session, sinon `~/shorts-voix-test/tournee`) ; le panneau ne fait jamais de `git fetch`, la tournée s'en charge.
+
 ## Licences des briques
 
 | Brique | Licence | Usage commercial |
@@ -76,6 +82,8 @@ Détail du format `episode.json` : [studio/README.md](studio/README.md). Routine
 | faster-whisper (calage) | MIT | oui |
 | Chatterbox (voix de repli) | MIT | oui |
 | Gemini TTS (voix) | conditions de l'API Google | à vérifier avant revente |
+| yt-dlp (radar, outliers) | Unlicense | oui ; on ne lit que des titres et des vues, aucune vidéo copiée |
+| Flux publics Google (saisie semi-automatique YouTube, Google Actualités RSS, Google Trends RSS) pour le radar | conditions Google, sans clé | lecture interne seulement ; rien n'est republié |
 | Upload-Post (envoi YouTube) | service payant à l'usage, formule gratuite 10 envois/mois | oui |
 | Musique et bruitages | synthétisés par `studio/sound.py` | oui |
 
