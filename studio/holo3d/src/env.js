@@ -84,7 +84,7 @@ export class Env {
 
     // mur hologramme (devant, à x = +wallX) + immeuble de 3 étages à côté
     this.wall = new THREE.Group();
-    const wallMat = additive(orange, 0.5), bldMat = additive(cyan, 0.45);
+    const wallMat = additive(opts.wall_color ? new THREE.Color(opts.wall_color) : orange, 0.5), bldMat = additive(opts.building_color ? new THREE.Color(opts.building_color) : cyan, opts.building_color ? 0.9 : 0.45);
     const wpts = [];
     for (let i = 0; i <= 12; i++) { wpts.push(new THREE.Vector3(0, 0, -3 + i * 0.5), new THREE.Vector3(0, 3.2, -3 + i * 0.5)); }
     for (let j = 0; j <= 8; j++) { wpts.push(new THREE.Vector3(0, j * 0.4, -3), new THREE.Vector3(0, j * 0.4, 3)); }
@@ -92,6 +92,11 @@ export class Env {
     const bld = new THREE.Group();
     for (let f = 0; f < 3; f++) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4, 3, 4)), bldMat); e.position.set(0, 1.5 + f * 3, 0); bld.add(e); }
     bld.position.set(1.0, 0, -5.0); this.wall.add(bld);
+    // mur plein (ép. 7) : bloc de béton mat devant la grille, face avant à x = 5,8 (la voiture s'y arrête à x ≈ 3,5)
+    if (opts.wall_solid) {
+      const blk = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.6, 4.4), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: 0.85, metalness: 0.0 }));
+      blk.position.set(0, 0.8, 0); blk.castShadow = blk.receiveShadow = true; this.wall.add(blk); this.wallBlock = blk;
+    }
     this.wall.position.x = 6; scene.add(this.wall);
     this.wallMats = [wallMat, bldMat];
     // plateforme hologramme sous la voiture : deux cercles gradués, rotation lente

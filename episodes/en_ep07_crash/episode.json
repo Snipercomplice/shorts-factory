@@ -3,489 +3,72 @@
  "title": "Why does a 30 mph crash hit like a three-story fall?",
  "fps": 60,
  "theme": {
-  "bg": "#0b111b",
-  "bg2": "#16233a",
+  "bg": "#1d2a3d",
+  "bg2": "#2a3c56",
   "yellow": "#FF6B1A",
   "cyan": "#38d6ff"
  },
  "overlays": [
-  "captions",
-  "vignette",
-  "grain"
+  "gauge",
+  "steps",
+  "captions"
  ],
  "captions": {
-  "max_width": 560,
-  "max_chars": 14
+  "max_width": 900,
+  "max_chars": 30,
+  "group": 5,
+  "size": 40,
+  "y": 1330,
+  "active": "white",
+  "base": "text2"
  },
- "background": {
-  "type": "holo3d",
-  "variant": "Torched Graphite",
-  "bloom": 0.4,
-  "shots": [
+ "steps": {
+  "y": 1415,
+  "labels": false,
+  "items": [
    {
-    "id": "choc",
-    "at": 0,
-    "cam": {
-     "preset": "wall",
-     "dist": 13.0,
-     "tx": 0.6
-    },
-    "cam_to": {
-     "preset": "wall",
-     "dist": 11.5,
-     "tx": 3.4
-    },
-    "move_dur": 2.0,
-    "look": "solid",
-    "scan_at": 0.0,
-    "scan_dur": 0.8,
-    "scan_from": "xray",
-    "lights": 1,
-    "wall": 1,
-    "grid": 0.6,
-    "air": 0.6,
-    "air_speed": 9,
-    "drive": 1.7,
-    "drive_at": 0.3,
-    "stop_at": {
-     "word": "risking",
-     "line": "hook",
-     "offset": -0.05
-    },
-    "flash_at": [
-     {
-      "word": "risking",
-      "line": "hook",
-      "offset": -0.05
-     }
-    ],
-    "flash": 0.95,
-    "shake_at": [
-     {
-      "word": "risking",
-      "line": "hook",
-      "offset": -0.05
-     }
-    ],
-    "shake": 0.09,
-    "slow": [
-     {
-      "at": {
-       "word": "risking",
-       "line": "hook",
-       "offset": -0.05
-      },
-      "dur": 1.2,
-      "factor": 0.12
-     }
-    ],
-    "move": "linear"
+    "label": "BELT",
+    "at": 0
    },
    {
-    "id": "chute",
-    "at": {
-     "line": "chute"
-    },
-    "cam": {
-     "yaw": 95,
-     "pitch": 22,
-     "dist": 14.0,
-     "tx": 3.0,
-     "ty": 0.7,
-     "tz": 0.0,
-     "fov": 60
-    },
-    "cam_to": {
-     "yaw": 90,
-     "pitch": 24,
-     "dist": 12.5,
-     "tx": 3.5,
-     "ty": 0.9,
-     "tz": -0.5,
-     "fov": 60
-    },
-    "move_dur": 3.4,
-    "look": "solid",
-    "wall": 1,
-    "city": 0.4,
-    "grid": 0.6,
-    "lights": 1,
-    "drive": 0,
-    "flash_at": [
-     {
-      "word": "hits",
-      "line": "chute",
-      "offset": -0.04
-     }
-    ],
-    "flash": 0.6,
-    "shake_at": [
-     {
-      "word": "hits",
-      "line": "chute",
-      "offset": -0.04
-     }
-    ],
-    "shake": 0.05,
-    "x": 3.0
+    "label": "SPEED",
+    "at": 3.62
    },
    {
-    "id": "corps",
-    "at": {
-     "line": "corps"
-    },
-    "cam": "rear34_high",
-    "cam_to": {
-     "preset": "rear34",
-     "dist": 8.6
-    },
-    "move_dur": 3.0,
-    "look": "xray",
-    "focus": [
-     "seats"
-    ],
-    "pulse": 0,
-    "lights": 0.4,
-    "grid": 0.5,
-    "slow": [
-     {
-      "at": {
-       "word": "stops",
-       "line": "corps",
-       "offset": -0.1
-      },
-      "dur": 1.3,
-      "factor": 0.2
-     }
-    ],
-    "flash_at": [
-     {
-      "word": "blink",
-      "line": "corps",
-      "offset": -0.04
-     }
-    ],
-    "flash": 0.5
+    "label": "CRASH",
+    "at": 7.76
    },
    {
-    "id": "arriere",
-    "at": {
-     "line": "arriere"
-    },
-    "cam": {
-     "preset": "cabin",
-     "dist": 5.2
-    },
-    "cam_to": {
-     "preset": "cabin",
-     "dist": 4.4
-    },
-    "move_dur": 2.4,
-    "look": "xray",
-    "focus": [
-     "seats"
-    ],
-    "pulse": 1,
-    "lights": 0.3,
-    "grid": 0.5
+    "label": "IMPACT",
+    "at": 13.1
    },
    {
-    "id": "devant",
-    "at": {
-     "line": "devant"
-    },
-    "cam": {
-     "preset": "rear34",
-     "dist": 9.0,
-     "pitch": 17
-    },
-    "cam_to": {
-     "preset": "rear34",
-     "dist": 7.8,
-     "pitch": 15
-    },
-    "move_dur": 2.6,
-    "look": "xray",
-    "focus": [
-     "seats"
-    ],
-    "pulse": 0,
-    "lights": 0.3,
-    "grid": 0.5,
-    "flash_at": [
-     {
-      "word": "slams",
-      "line": "devant",
-      "offset": -0.04
-     }
-    ],
-    "flash": 0.8,
-    "shake_at": [
-     {
-      "word": "slams",
-      "line": "devant",
-      "offset": -0.04
-     }
-    ],
-    "shake": 0.07
-   },
-   {
-    "id": "retenir",
-    "at": {
-     "line": "retenir"
-    },
-    "cam": {
-     "preset": "hero_tight",
-     "yaw": 40,
-     "dist": 8.4
-    },
-    "cam_to": {
-     "preset": "hero_tight",
-     "yaw": 32,
-     "dist": 7.6
-    },
-    "move_dur": 2.6,
-    "look": "solid",
-    "scan_at": {
-     "line": "retenir"
-    },
-    "scan_dur": 0.7,
-    "scan_from": "xray",
-    "lights": 1,
-    "city": 1,
-    "grid": 0.4,
-    "air": 0.3,
-    "air_speed": 4
-   },
-   {
-    "id": "question",
-    "at": {
-     "line": "question"
-    },
-    "cam": {
-     "preset": "side",
-     "dist": 10.6,
-     "yaw": 96
-    },
-    "cam_to": {
-     "preset": "side",
-     "dist": 9.4,
-     "yaw": 86
-    },
-    "move_dur": 3.2,
-    "look": "solid",
-    "lights": 1,
-    "air": 1,
-    "air_speed": 16,
-    "tunnel": 0.7,
-    "grid": 0.8
+    "label": "VERDICT",
+    "at": 17.56
    }
   ]
  },
- "shots": [
-  {
-   "id": "choc",
-   "elements": [
-    {
-     "type": "text",
-     "y": 280,
-     "lines": [
-      {
-       "text": "30 MPH CRASH",
-       "size": 96,
-       "weight": 900,
-       "at": 0,
-       "instant": true,
-       "color": "white"
-      },
-      {
-       "text": "= **3-STORY FALL?**",
-       "size": 80,
-       "weight": 900,
-       "at": 0,
-       "instant": true,
-       "color": "text2"
-      }
-     ]
-    },
-    {
-     "type": "hud",
-     "from": 0,
-     "to": 30,
-     "unit": " MPH",
-     "label": "SPEED",
-     "y": 540,
-     "size": 180,
-     "at": 0.3,
-     "hit_at": {
-      "word": "risking",
-      "line": "hook",
-      "offset": -0.1
-     },
-     "out": {
-      "word": "this",
-      "line": "hook",
-      "offset": 0.4
-     }
-    }
-   ]
+ "gauge": {
+  "at": {
+   "word": "thirty",
+   "line": "chute"
   },
-  {
-   "id": "chute",
-   "from": {
-    "line": "chute"
-   },
-   "elements": [
-    {
-     "type": "pop",
-     "text": "3-STORY FALL",
-     "color": "yellow",
-     "y": 330,
-     "size": 104,
-     "at": {
-      "word": "three",
-      "line": "chute",
-      "offset": -0.05
-     }
-    }
-   ]
+  "rise_at": {
+   "word": "hour",
+   "line": "chute"
   },
-  {
-   "id": "corps",
-   "from": {
-    "line": "corps"
-   },
-   "elements": [
-    {
-     "type": "callout",
-     "anchor": "seats",
-     "text": "BODY KEEPS GOING",
-     "at": {
-      "word": "body",
-      "line": "corps",
-      "offset": -0.1
-     },
-     "dx": -240,
-     "dy": -240
-    }
-   ]
+  "hit_at": {
+   "word": "three-story",
+   "line": "chute",
+   "offset": -0.05
   },
-  {
-   "id": "arriere",
-   "from": {
-    "line": "arriere"
-   },
-   "elements": [
-    {
-     "type": "pop",
-     "text": "NO BELT",
-     "color": "yellow",
-     "y": 330,
-     "size": 120,
-     "at": {
-      "word": "belt",
-      "line": "arriere",
-      "offset": -0.05
-     }
-    }
-   ]
-  },
-  {
-   "id": "devant",
-   "from": {
-    "line": "devant"
-   },
-   "elements": [
-    {
-     "type": "pop",
-     "text": "SLAMS",
-     "color": "yellow",
-     "y": 330,
-     "size": 130,
-     "at": {
-      "word": "slams",
-      "line": "devant",
-      "offset": -0.05
-     }
-    }
-   ]
-  },
-  {
-   "id": "retenir",
-   "from": {
-    "line": "retenir"
-   },
-   "elements": [
-    {
-     "type": "text",
-     "y": 280,
-     "lines": [
-      {
-       "text": "BUCKLE UP",
-       "size": 96,
-       "weight": 900,
-       "at": {
-        "word": "buckle",
-        "line": "retenir",
-        "offset": -0.05
-       }
-      },
-      {
-       "text": "**IN THE BACK**",
-       "size": 84,
-       "weight": 900,
-       "at": {
-        "word": "back",
-        "line": "retenir",
-        "offset": -0.05
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "question",
-   "from": {
-    "line": "question"
-   },
-   "elements": [
-    {
-     "type": "text",
-     "y": 300,
-     "lines": [
-      {
-       "text": "NEXT:",
-       "size": 64,
-       "weight": 900,
-       "at": 0,
-       "color": "text2"
-      },
-      {
-       "text": "ELECTRIC CAR:",
-       "size": 90,
-       "weight": 900,
-       "at": {
-        "word": "electric",
-        "line": "question",
-        "offset": -0.05
-       }
-      },
-      {
-       "text": "ONLY **ONE GEAR?**",
-       "size": 90,
-       "weight": 900,
-       "at": {
-        "word": "one",
-        "line": "question",
-        "offset": -0.05
-       }
-      }
-     ]
-    }
-   ]
-  }
- ],
+  "out": 17.5,
+  "floors": 3,
+  "x": 46,
+  "top": 560,
+  "bottom": 1200,
+  "width": 116
+ },
  "sound": {
   "auto": "sobre",
   "music": {
@@ -502,51 +85,96 @@
    {
     "sfx": "zap",
     "at": 0.0,
-    "dur": 1.4,
+    "dur": 1.6,
     "gain": 0.5
    },
    {
     "sfx": "hum",
     "at": 0.0,
-    "dur": 3.0,
+    "dur": 3.4,
     "gain": 0.3
    },
    {
-    "sfx": "riser",
-    "at": {
-     "word": "risking",
-     "line": "hook",
-     "offset": -1.4
-    },
-    "dur": 1.4,
-    "gain": 0.5
-   },
-   {
-    "sfx": "impact",
-    "at": {
-     "word": "risking",
-     "line": "hook",
-     "offset": -0.08
-    },
-    "gain": 0.95
-   },
-   {
-    "sfx": "impact",
-    "at": {
-     "word": "hits",
-     "line": "chute",
-     "offset": -0.05
-    },
-    "gain": 0.6
+    "sfx": "wind",
+    "at": 0.0,
+    "dur": 7.6,
+    "gain": 0.35
    },
    {
     "sfx": "tick",
     "at": {
-     "word": "body",
+     "word": "belt",
+     "line": "hook",
+     "offset": 0.05
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "and",
+     "line": "hook",
+     "offset": -0.15
+    },
+    "dur": 0.7,
+    "gain": 0.5
+   },
+   {
+    "sfx": "tick",
+    "at": {
+     "word": "hour",
+     "line": "chute",
+     "offset": -0.02
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "three-story",
+     "line": "chute",
+     "offset": -1.3
+    },
+    "dur": 1.3,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "three-story",
+     "line": "chute",
+     "offset": -0.04
+    },
+    "gain": 0.7
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "stops",
+     "line": "corps",
+     "offset": -0.9
+    },
+    "dur": 0.9,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "stops",
+     "line": "corps",
+     "offset": -0.03
+    },
+    "gain": 0.95
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "keeps",
      "line": "corps",
      "offset": -0.1
     },
-    "gain": 0.35
+    "dur": 0.7,
+    "gain": 0.4
    },
    {
     "sfx": "riser",
@@ -563,18 +191,882 @@
     "at": {
      "word": "slams",
      "line": "devant",
-     "offset": -0.06
+     "offset": -0.03
     },
     "gain": 0.95
    },
    {
-    "sfx": "wind",
+    "sfx": "tick",
     "at": {
-     "line": "question"
+     "word": "buckle",
+     "line": "retenir",
+     "offset": 0.25
     },
-    "dur": 5.0,
+    "gain": 0.6
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "next",
+     "line": "question",
+     "offset": -0.15
+    },
+    "dur": 0.6,
     "gain": 0.4
    }
   ]
- }
+ },
+ "background": {
+  "type": "holo3d",
+  "variant": "Torched Graphite",
+  "bloom": 0.5,
+  "bloom_threshold": 1.4,
+  "exposure": 1.45,
+  "env": 1.1,
+  "fog": 0.006,
+  "fill": 1.1,
+  "vignette": 0.12,
+  "scanlines": 0,
+  "aberration": 0,
+  "bg_glow": 0,
+  "rim_color": "#8fb4ff",
+  "dummies": true,
+  "wall_solid": true,
+  "wall_color": "#c9d3df",
+  "building_color": "#c9d3df",
+  "shots": [
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0.6,
+    "window": 0,
+    "window_from": 0,
+    "id": "accroche",
+    "at": 0,
+    "cam": {
+     "preset": "side",
+     "yaw": 84,
+     "pitch": 17,
+     "dist": 7.6,
+     "tx": -0.5,
+     "ty": 0.8
+    },
+    "cam_to": {
+     "preset": "side",
+     "yaw": 88,
+     "pitch": 15,
+     "dist": 7.0,
+     "tx": -0.5,
+     "ty": 0.8
+    },
+    "hide": [
+     "roof",
+     "cage",
+     "door_r"
+    ],
+    "cut_z": 0.68,
+    "dummy": 1,
+    "wheels": 6,
+    "flow_speed": 2.6
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "risque",
+    "at": 1.8,
+    "cam": {
+     "preset": "wall",
+     "yaw": 58,
+     "pitch": 10,
+     "dist": 12.5,
+     "tx": 3.0,
+     "ty": 1.2
+    },
+    "cam_to": {
+     "preset": "wall",
+     "yaw": 62,
+     "pitch": 10,
+     "dist": 11.5,
+     "tx": 3.0,
+     "ty": 1.2
+    },
+    "hide": [
+     "roof",
+     "cage",
+     "door_r"
+    ],
+    "cut_z": 0.68,
+    "dummy": 1,
+    "wall": 1,
+    "drive": 1.0,
+    "drive_at": 1.8
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 1,
+    "window": 0,
+    "window_from": 0,
+    "id": "vitesse",
+    "at": 3.62,
+    "cam": {
+     "preset": "hero_tight",
+     "yaw": 38,
+     "pitch": 6,
+     "dist": 7.8,
+     "tx": 1.8
+    },
+    "cam_to": {
+     "preset": "hero_tight",
+     "yaw": 32,
+     "pitch": 6,
+     "dist": 7.0,
+     "tx": 1.8
+    },
+    "x": 1.8,
+    "wheels": 13,
+    "flow_speed": 3.2
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "hauteur",
+    "at": 5.76,
+    "cam": {
+     "preset": "wall",
+     "yaw": 80,
+     "pitch": 8,
+     "dist": 19.0,
+     "tx": 4.0,
+     "ty": 4.4
+    },
+    "x": 1.8,
+    "dummy": 1,
+    "hide": [
+     "roof",
+     "cage",
+     "door_r"
+    ],
+    "cut_z": 0.68,
+    "wall": 1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "choc",
+    "at": 7.76,
+    "cam": {
+     "preset": "side",
+     "yaw": 90,
+     "pitch": 16,
+     "dist": 9.8,
+     "tx": 3.5,
+     "ty": 0.85
+    },
+    "cam_to": {
+     "preset": "side",
+     "yaw": 90,
+     "pitch": 16,
+     "dist": 9.2,
+     "tx": 3.5,
+     "ty": 0.85
+    },
+    "x": 0.3,
+    "drive": 8.0,
+    "drive_at": 7.76,
+    "stop_at": {
+     "word": "stops",
+     "line": "corps"
+    },
+    "hide": [
+     "roof",
+     "cage",
+     "door_r"
+    ],
+    "cut_z": 0.68,
+    "dummy": 1,
+    "wall": 1,
+    "slow": [
+     {
+      "at": {
+       "word": "stops",
+       "line": "corps",
+       "offset": -0.05
+      },
+      "dur": 2.0,
+      "factor": 0.25
+     }
+    ],
+    "shake_at": [
+     {
+      "word": "stops",
+      "line": "corps"
+     }
+    ],
+    "shake": 0.07,
+    "lunge": 0.55,
+    "lunge_from": 0,
+    "lunge_at": {
+     "word": "stops",
+     "line": "corps"
+    },
+    "lunge_dur": 2.2
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "sans_ceinture",
+    "at": 10.5,
+    "cam": {
+     "preset": "cabin",
+     "yaw": 74,
+     "pitch": 20,
+     "dist": 3.6,
+     "tx": 2.75,
+     "ty": 0.95,
+     "tz": 0.4
+    },
+    "cam_to": {
+     "preset": "cabin",
+     "yaw": 78,
+     "pitch": 18,
+     "dist": 3.3,
+     "tx": 2.75,
+     "ty": 0.95,
+     "tz": 0.4
+    },
+    "x": 3.5,
+    "hide": [
+     "roof",
+     "cage",
+     "door_r"
+    ],
+    "cut_z": 0.68,
+    "dummy": 1,
+    "wall": 1,
+    "lunge": 0.7,
+    "lunge_from": 0.55,
+    "lunge_dur": 2.6
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "percute",
+    "at": 13.1,
+    "cam": {
+     "preset": "cabin",
+     "yaw": 52,
+     "pitch": 30,
+     "dist": 4.4,
+     "tx": 3.1,
+     "ty": 0.85,
+     "tz": 0.35
+    },
+    "cam_to": {
+     "preset": "cabin",
+     "yaw": 56,
+     "pitch": 28,
+     "dist": 4.0,
+     "tx": 3.1,
+     "ty": 0.85,
+     "tz": 0.35
+    },
+    "x": 3.5,
+    "hide": [
+     "roof",
+     "cage",
+     "door_r"
+    ],
+    "cut_z": 0.68,
+    "dummy": 1,
+    "wall": 1,
+    "lunge": 1.0,
+    "lunge_from": 0.7,
+    "lunge_at": {
+     "word": "slams",
+     "line": "devant",
+     "offset": -0.3
+    },
+    "lunge_dur": 0.3,
+    "push": 1.0,
+    "push_from": 0,
+    "push_at": {
+     "word": "slams",
+     "line": "devant",
+     "offset": -0.05
+    },
+    "push_dur": 0.3,
+    "shake_at": [
+     {
+      "word": "slams",
+      "line": "devant"
+     }
+    ],
+    "shake": 0.06
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "devant",
+    "at": 15.4,
+    "cam": {
+     "preset": "side",
+     "yaw": 96,
+     "pitch": 8,
+     "dist": 5.6,
+     "tx": 3.15,
+     "ty": 0.95
+    },
+    "cam_to": {
+     "preset": "side",
+     "yaw": 98,
+     "pitch": 8,
+     "dist": 5.2,
+     "tx": 3.15,
+     "ty": 0.95
+    },
+    "x": 3.5,
+    "hide": [
+     "roof",
+     "cage",
+     "door_r"
+    ],
+    "cut_z": 0.68,
+    "dummy": 1,
+    "wall": 1,
+    "lunge": 1.0,
+    "lunge_from": 1.0,
+    "push": 1.0,
+    "push_from": 1.0
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "verdict",
+    "at": 17.56,
+    "cam": {
+     "preset": "side",
+     "yaw": 84,
+     "pitch": 28,
+     "dist": 4.8,
+     "tx": 2.6,
+     "ty": 0.45
+    },
+    "x": 3.5,
+    "hide": [
+     "roof",
+     "cage",
+     "door_r"
+    ],
+    "cut_z": 0.68,
+    "dummy": 1,
+    "wall": 1,
+    "lunge": 0,
+    "lunge_from": 0,
+    "push": 0,
+    "push_from": 0,
+    "belt": 1,
+    "belt_from": 0,
+    "belt_at": {
+     "word": "buckle",
+     "line": "retenir"
+    },
+    "belt_dur": 0.25
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 1,
+    "window": 0,
+    "window_from": 0,
+    "id": "suivant",
+    "at": 20.3,
+    "cam": {
+     "preset": "hero",
+     "yaw": 30,
+     "pitch": 9,
+     "dist": 10.0
+    },
+    "cam_to": {
+     "preset": "hero",
+     "yaw": 24,
+     "pitch": 9,
+     "dist": 9.2
+    },
+    "wheels": 8,
+    "flow_speed": 2.6
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 1,
+    "window": 0,
+    "window_from": 0,
+    "id": "suivant2",
+    "at": 23.1,
+    "cam": {
+     "preset": "side",
+     "yaw": 88,
+     "pitch": 5,
+     "dist": 10.6
+    },
+    "cam_to": {
+     "preset": "side",
+     "yaw": 86,
+     "pitch": 5,
+     "dist": 9.8
+    },
+    "wheels": 8,
+    "flow_speed": 2.6
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "accroche",
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "WHY DOES A 30 MPH CRASH",
+       "size": 64,
+       "weight": 900,
+       "at": 0,
+       "color": "text2"
+      },
+      {
+       "text": "HIT LIKE A 3-STORY FALL?",
+       "size": 72,
+       "weight": 900,
+       "at": 0,
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "anchor": "dummy",
+     "text": "NO BELT",
+     "at": {
+      "word": "belt",
+      "line": "hook"
+     },
+     "dx": 200,
+     "dy": -260,
+     "color": "white",
+     "out": 1.75
+    }
+   ]
+  },
+  {
+   "id": "vitesse",
+   "from": {
+    "line": "chute"
+   },
+   "elements": [
+    {
+     "type": "hud",
+     "from": 0,
+     "to": 30,
+     "label": "MPH · 48 KM/H",
+     "color": "white",
+     "y": 330,
+     "size": 220,
+     "at": {
+      "word": "thirty",
+      "line": "chute"
+     },
+     "hit_at": {
+      "word": "hour",
+      "line": "chute",
+      "offset": -0.02
+     }
+    }
+   ]
+  },
+  {
+   "id": "hauteur",
+   "from": 5.76,
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "= A 3-STORY FALL",
+       "size": 96,
+       "weight": 900,
+       "at": {
+        "word": "three-story",
+        "line": "chute",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choc",
+   "from": 7.76,
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "THE CAR STOPS.",
+       "size": 92,
+       "weight": 900,
+       "at": {
+        "word": "stops",
+        "line": "corps",
+        "offset": -0.05
+       },
+       "color": "white"
+      },
+      {
+       "text": "YOU DON'T.",
+       "size": 92,
+       "weight": 900,
+       "at": {
+        "word": "body",
+        "line": "corps",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "arrow",
+     "anchor": "dummy",
+     "pts": [
+      [
+       -40,
+       -30
+      ],
+      [
+       120,
+       -40
+      ],
+      [
+       260,
+       -20
+      ]
+     ],
+     "at": {
+      "word": "keeps",
+      "line": "corps"
+     },
+     "dur": 0.6,
+     "width": 22
+    }
+   ]
+  },
+  {
+   "id": "sans_ceinture",
+   "from": 10.5,
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "NOTHING HOLDS YOU",
+       "size": 90,
+       "weight": 900,
+       "at": {
+        "word": "nothing",
+        "line": "arriere",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "anchor": "dummy",
+     "text": "NO BELT",
+     "at": {
+      "word": "belt",
+      "line": "arriere"
+     },
+     "dx": 240,
+     "dy": -300,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "id": "percute",
+   "from": 13.1,
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "YOU HIT THEM",
+       "size": 100,
+       "weight": 900,
+       "at": {
+        "word": "slams",
+        "line": "devant",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "devant",
+   "from": 15.4,
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "YOU HIT THEM",
+       "size": 100,
+       "weight": 900,
+       "at": 0,
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "anchor": "dummy_front",
+     "text": "PERSON IN FRONT",
+     "at": {
+      "word": "person",
+      "line": "devant"
+     },
+     "dx": 160,
+     "dy": -330,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "id": "verdict",
+   "from": 17.56,
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "BUCKLE UP",
+       "size": 104,
+       "weight": 900,
+       "at": {
+        "word": "buckle",
+        "line": "retenir",
+        "offset": -0.05
+       },
+       "color": "white"
+      },
+      {
+       "text": "IN THE BACK",
+       "size": 104,
+       "weight": 900,
+       "at": {
+        "word": "back",
+        "line": "retenir",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "versus",
+     "y": 1050,
+     "panel": true,
+     "rows": [
+      {
+       "title": "IN A CRASH",
+       "at": {
+        "word": "buckle",
+        "line": "retenir"
+       },
+       "bars": [
+        {
+         "label": "NO BELT",
+         "v": 0.9
+        },
+        {
+         "label": "BELT",
+         "v": 0.15,
+         "win": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suivant",
+   "from": 20.3,
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "NEXT:",
+       "size": 64,
+       "weight": 900,
+       "at": {
+        "word": "next",
+        "line": "question"
+       },
+       "color": "text2"
+      },
+      {
+       "text": "ELECTRIC CAR",
+       "size": 96,
+       "weight": 900,
+       "at": {
+        "word": "electric",
+        "line": "question",
+        "offset": -0.05
+       },
+       "color": "white"
+      },
+      {
+       "text": "1 GEAR?",
+       "size": 120,
+       "weight": 900,
+       "at": {
+        "word": "one",
+        "line": "question",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

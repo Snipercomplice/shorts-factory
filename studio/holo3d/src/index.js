@@ -10,6 +10,7 @@ import { Flow } from "./flow.js";
 import { Env } from "./env.js";
 import { Post } from "./post.js";
 import { placeCamera } from "./camera.js";
+import { makeDummies, setDummies, animParam } from "./dummy.js";
 import { clamp, ease, remap, speedAt, decay, lerp } from "./util.js";
 
 const DEFAULTS = { flow: 0, flow_open: 0, flow_speed: 2.2, look: "solid", focus: [], window: 0, window_dur: 0.7, lights: 0.35, air: 0, air_speed: 11, swirl: 0, cold: 0, heat: 0,
@@ -40,7 +41,7 @@ HF.el.holo3d = {
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = p.env ?? 0.55;
     const camera = new THREE.PerspectiveCamera(48, W / H, 0.1, 200);
-    const env = new Env(scene, theme, { w: Math.round(W * scale / 2), h: Math.round(H * scale / 2), fill: p.fill, rim_color: p.rim_color }), air = new Air(scene, theme), flow = new Flow(scene, theme);
+    const env = new Env(scene, theme, { w: Math.round(W * scale / 2), h: Math.round(H * scale / 2), fill: p.fill, rim_color: p.rim_color, wall_color: p.wall_color, building_color: p.building_color, wall_solid: p.wall_solid }), air = new Air(scene, theme), flow = new Flow(scene, theme);
     const post = new Post(renderer, scene, camera, Math.round(W * scale), Math.round(H * scale), p);
     const shots = (p.shots || []).slice().sort((a, b) => a.at - b.at);
     if (!shots.length || shots[0].at > 0) shots.unshift({ id: "_debut", at: 0, cam: "hero" });
@@ -50,6 +51,7 @@ HF.el.holo3d = {
 
     const ready = loadCar("assets/models/" + (p.model || "CarConcept.glb"), theme, { variant: p.variant, length: p.length }).then((c) => {
       car = c; scene.add(c.group, c.xray, c.scan);
+      if (p.dummies) makeDummies(c, theme);
       env.key.target.position.set(0, 0.5, 0); env.rim1.target.position.set(0, 0.8, 0); env.rim2.target.position.set(0, 0.8, 0);
     });
     HF.holo3d.ready = ready;
@@ -96,13 +98,17 @@ HF.el.holo3d = {
       s.fade = sh.fade_in ? 1 - ease.out3(u / sh.fade_in) : 0;
       if (sh.fade_out) s.fade = Math.max(s.fade, ease.out3((t - (end - sh.fade_out)) / sh.fade_out));
       s.exposure = sh.exposure; s.bloom = sh.bloom;
+      // mannequins (ép. 7) : lunge / push / belt vont vers la cible du plan depuis celle du plan précédent
+      s.dummy = sh.dummy ?? 0;
+      for (const k of ["lunge", "push", "belt"]) s[k] = animParam(sh, k, i > 0 ? shots[i - 1][k] : 0, t);
       return s;
     }
 
     function draw(t) {
       if (!car) return;
       const s = stateAt(t);
-      setCar(car, { hide: s.shot.hide, look: s.look, focus: s.focus, window: s.window, lights: s.lights, scan: s.scan, wheel_angle: s.wheel_angle, x: s.x, ac: s.ac, pulley_angle: s.pulley_angle, pulse: s.pulse, cabin: Math.max(s.window, s.cold, s.swirl), t });
+      setCar(car, { cut_z: s.shot.cut_z, hide: s.shot.hide, look: s.look, focus: s.focus, window: s.window, lights: s.lights, scan: s.scan, wheel_angle: s.wheel_angle, x: s.x, ac: s.ac, pulley_angle: s.pulley_angle, pulse: s.pulse, cabin: Math.max(s.window, s.cold, s.swirl), t });
+      setDummies(car, s);
       flow.set(s.tp, { flow: s.flow, flow_open: s.flow_open, speed: s.shot.flow_speed, x: s.x });
       air.set(s.tp, { air: s.air, air_speed: s.air_speed, swirl: s.swirl, cold: s.cold, heat: s.heat, car_x: s.x });
       env.set({ tunnel: s.tunnel, city: s.city, wall: s.wall, grid: s.grid, pool: s.pool, rim: s.rim, t, platform: s.shot.platform ?? 1, lights_k: s.shot.key, reflect: s.shot.reflect });

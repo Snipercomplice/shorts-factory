@@ -137,6 +137,8 @@ HF.el.versus = {
   mount(sec, p) {
     const acc = HF.col(p.color, "yellow"), y0 = p.y ?? 420;
     const box = HF.h("div", { style: { position: "absolute", left: "90px", width: "900px", top: y0 + "px", fontWeight: 900, color: "#f7f7fc" } }, sec);
+    // panel : fond sombre derrière les barres quand elles passent sur la scène 3D (ép. 7)
+    if (p.panel) Object.assign(box.style, { background: "rgba(14,22,33,0.82)", borderRadius: "28px", padding: "18px 30px 0", boxSizing: "border-box" });
     const rows = (p.rows || []).map((r, i) => {
       const row = HF.h("div", { style: { marginBottom: "34px", opacity: 0 } }, box);
       HF.h("div", { text: r.title, style: { fontSize: "54px", marginBottom: "10px", letterSpacing: "1px" } }, row);
@@ -156,6 +158,40 @@ HF.el.versus = {
         row.style.opacity = HF.clamp((t - r.at) / 0.2);
         for (const { fill, b, tick } of bars) { fill.style.width = (100 * b.v * k).toFixed(1) + "%"; tick.style.opacity = u >= 1 ? 1 : 0; }
       }
+    });
+  },
+};
+
+// Jauge de hauteur (calque global, ép. 7) : un immeuble de N étages à gauche, qui se remplit du bas vers le haut
+// (la vitesse devient une hauteur), puis reste visible. Indicateur persistant du brief (§4.3 règle 4).
+// episode.json → "gauge": { "at", "rise_at", "hit_at", "out", "floors": 3, "x": 50, "top": 600, "bottom": 1180,
+//   "width": 120, "label": "3 FLOORS" } et "gauge" dans "overlays". Le libellé s'affiche à hit_at (quand la voix le dit).
+HF.el.gauge = {
+  mount(layer, p) {
+    if (p.at == null) return;
+    const n = p.floors ?? 3, x = p.x ?? 50, top = p.top ?? 600, bot = p.bottom ?? 1180, w = p.width ?? 120, fh = (bot - top) / n;
+    const col = HF.col(p.color, "white");
+    const svg = HF.svg("svg", { width: 1080, height: 1920, viewBox: "0 0 1080 1920", style: "position:absolute;left:0;top:0;overflow:visible" }, layer);
+    HF.svg("rect", { x, y: top, width: w, height: bot - top, fill: "rgba(10,16,26,0.55)" }, svg);
+    const fill = HF.svg("rect", { x, y: bot, width: w, height: 0, fill: col, opacity: 0.88, filter: HF.glow(svg, 14, col, 0.6) }, svg);
+    for (let i = 0; i < n; i++) {
+      const y = bot - (i + 1) * fh;
+      HF.svg("rect", { x, y, width: w, height: fh, fill: "none", stroke: "rgba(255,255,255,0.75)", "stroke-width": 5 }, svg);
+      for (const dx of [0.22, 0.58]) HF.svg("rect", { x: x + w * dx, y: y + fh * 0.22, width: w * 0.2, height: fh * 0.3, fill: "none", stroke: "rgba(255,255,255,0.45)", "stroke-width": 3 }, svg);
+      const num = HF.svg("text", { x: x + w / 2, y: y + fh * 0.85, "text-anchor": "middle", "font-size": 40, "font-weight": 900, fill: "rgba(255,255,255,0.6)", style: "font-family:inherit" }, svg);
+      num.textContent = String(i + 1);
+    }
+    HF.svg("rect", { x: x - 16, y: bot, width: w + 32, height: 8, rx: 4, fill: "rgba(255,255,255,0.8)" }, svg);
+    const lab = HF.h("div", { text: p.label || "", style: { position: "absolute", left: x - 10 + "px", top: top - 110 + "px", fontSize: "52px", fontWeight: 900, color: "#f7f7fc", whiteSpace: "nowrap", lineHeight: 1, textShadow: "0 3px 12px rgba(0,0,0,0.6)" } }, layer);
+    const rise = p.rise_at ?? p.at, hit = p.hit_at ?? rise + 2;
+    HF.onTick((t) => {
+      const vis = HF.clamp((t - p.at) / 0.3) * (p.out != null ? 1 - HF.clamp((t - p.out) / 0.3) : 1);
+      svg.style.opacity = vis;
+      const u = HF.clamp((t - rise) / Math.max(0.05, hit - rise)), k = 1 - Math.pow(1 - u, 3);
+      const hh = (bot - top) * k;
+      fill.setAttribute("y", bot - hh); fill.setAttribute("height", hh);
+      lab.style.opacity = HF.clamp((t - hit) / 0.2) * vis;
+      lab.style.transform = `scale(${1 + 0.15 * Math.max(0, 1 - (t - hit) / 0.25) * (t >= hit ? 1 : 0)})`;
     });
   },
 };
