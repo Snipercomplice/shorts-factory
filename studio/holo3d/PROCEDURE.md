@@ -16,6 +16,8 @@ par épisode, dont 2 × 15 min de rendu sur le Mac. Si une étape dépasse son b
 
 ## 1. Découpage (≈ 10 min, ≈ 15 k tokens)
 
+D'abord la **fiche de plan** de [STYLE.md §0.2](STYLE.md) (verbe visible, point focal, indicateur, phrase-clé,
+raccord), sur le modèle de l'exemple §0.4 ; puis passer chaque image clé au contrôle §0.3 avant le contrôle §4.
 Faire un tableau, une ligne par phrase du script : **phrase → plan 3D → élément 2D → son**. Choisir dans ce menu,
 sans en sortir (toutes les recettes existent dans l'épisode 6) :
 
