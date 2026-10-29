@@ -16,9 +16,9 @@ T = dict(p1a=0, p1b=W("one", "hook", -0.1, 0), p2a=W("You'd", "intuition", -0.26
          p4a=W("axle", "bloque", -0.16), p4b=W("the", "bloque", -0.2), p5=W("sits", "boite", -0.38), p6a=W("differential", "boite", -0.13), p6b=W("lets", "engrenages", -0.25), p7=L("verdict"), p8=L("question"))
 bg_shots = [
   # 1a : la voiture entre dans le virage, vue de dessus ; les deux traces se dessinent
-  ut(id="virage", at=T["p1a"], turn_deg=120, turn_v=2.7, turn_at=0, cam=dict(TOP, dist=13.5, tx=1.8, tz=-2.2), drift=0.15),
+  ut(id="virage", at=T["p1a"], turn_deg=120, turn_v=2.7, turn_at=0, cam=dict(TOP, dist=15.0, tx=1.4, tz=-1.0), drift=0.15),
   # 1b : même virage, plus bas : la trace extérieure (orange) est plus longue
-  ut(id="traces", at=T["p1b"], turn_deg=120, turn_v=2.7, turn_at=0, cam={"yaw": 150, "pitch": 42, "dist": 9.5, "tx": 1.5, "ty": 0.2, "tz": -1.5, "fov": 50}, drift=0.2),
+  ut(id="traces", at=T["p1b"], turn_deg=120, turn_v=2.7, turn_at=0, cam={"yaw": 150, "pitch": 42, "dist": 10.5, "tx": 2.6, "ty": 0.2, "tz": -2.6, "fov": 50}, drift=0.2),
   # 2a : l'intuition : un seul essieu rigide, deux roues qui tournent ensemble
   diff(id="rigide", at=T["p2a"], diff_solid=1, cam=dict(DFR, dist=7.4), cam_to=dict(DFR, dist=6.6),
        tremble_at=W("solid", "intuition"), diff_focus="inner", diff_focus_at=W("solid", "intuition")),   # h 10:57Z : la tension se voit dès « solid »
@@ -30,7 +30,7 @@ bg_shots = [
   shot(id="deroule", at=T["p3b"], unroll=1, unroll_x0=0, unroll_z0=0, unroll_lane=2.6, reflect=0.0,
        cam={"yaw": 90, "pitch": 88, "dist": 16.0, "tx": 0.0, "ty": 0.0, "tz": -10.5, "fov": 50}, drift=0.05),
   # 4a : essieu rigide en virage : la roue intérieure ripe (trace orange en zigzag)
-  ut(id="ripe", at=T["p4a"], skid=1, turn_v=2.6, turn_s0=2.2, turn_at=T["p4a"], cam={"yaw": 200, "pitch": 22, "dist": 8.5, "tx": 1.2, "ty": 0.4, "tz": -2.2, "fov": 50},
+  ut(id="ripe", at=T["p4a"], skid=1, turn_v=1.3, turn_s0=2.2, turn_at=T["p4a"], cam={"yaw": 200, "pitch": 22, "dist": 9.5, "tx": 2.8, "ty": 0.4, "tz": -1.4, "fov": 50},
      shake_at=[W("skid", "bloque")], shake=0.03),
   # 4b : la voiture sautille dans le virage
   ut(id="saute", at=T["p4b"], skid=1, hop=1, turn_v=2.6, turn_s0=4.4, turn_at=T["p4b"], cam={"yaw": 150, "pitch": 14, "dist": 9.0, "tx": 3.0, "ty": 0.6, "tz": -3.0, "fov": 50},
@@ -72,7 +72,7 @@ shots2d = [
   {"id": "ralentit", "from": T["p6a"], "elements": [
     key([Lk("INSIDE SLOWS", W("slows", "engrenages", -0.05), 104)]),
     {"type": "callout", "anchor": "diff_box", "text": "DIFFERENTIAL", "at": W("differential", "boite"), "out": W("inside", "engrenages", -0.1), "dx": 200, "dy": -330, "color": "white"},
-    {"type": "callout", "anchor": "diff_inner", "text": "INSIDE", "at": W("inside", "engrenages"), "out": "{p6b}", "dx": -200, "dy": -330, "color": "white"}]},
+    {"type": "callout", "anchor": "diff_inner", "text": "INSIDE", "at": W("inside", "engrenages"), "out": W("lets", "engrenages", -0.6), "dx": -200, "dy": -330, "color": "white"}]},
   {"id": "accelere", "from": T["p6b"], "elements": [
     key([Lk("OUTSIDE SPEEDS UP", W("outside", "engrenages", -0.05), 92)]),
     {"type": "callout", "anchor": "diff_outer", "text": "OUTSIDE", "at": W("outside", "engrenages"), "out": "{p7}", "dx": 200, "dy": -330, "color": "white"}]},
