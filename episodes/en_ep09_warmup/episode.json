@@ -1,0 +1,741 @@
+{
+ "id": "en_ep09_warmup",
+ "title": "Should you still warm up your car in the morning?",
+ "fps": 60,
+ "theme": {
+  "bg": "#1d2a3d",
+  "bg2": "#2a3c56",
+  "yellow": "#FF6B1A",
+  "cyan": "#38d6ff"
+ },
+ "overlays": [
+  "duo",
+  "captions"
+ ],
+ "captions": {
+  "max_width": 760,
+  "max_chars": 18,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "steps": {
+  "y": 1415,
+  "labels": false,
+  "items": [
+   {
+    "label": "MORNING",
+    "at": 0
+   },
+   {
+    "label": "WAIT",
+    "at": {
+     "word": "You'd",
+     "line": "intuition",
+     "offset": -0.2
+    }
+   },
+   {
+    "label": "HEAT",
+    "at": {
+     "word": "While",
+     "line": "chaleur",
+     "offset": -0.2
+    }
+   },
+   {
+    "label": "DRIVE",
+    "at": {
+     "word": "If",
+     "line": "rouler",
+     "offset": -0.2
+    }
+   },
+   {
+    "label": "VERDICT",
+    "at": {
+     "word": "Your",
+     "line": "partage",
+     "offset": -0.2
+    }
+   }
+  ]
+ },
+ "duo": {
+  "at": {
+   "word": "cold",
+   "line": "intuition",
+   "offset": -0.1
+  },
+  "out": {
+   "word": "Now",
+   "line": "question",
+   "offset": -0.15
+  },
+  "title": "ENGINE WARM-UP",
+  "x": 46,
+  "y": 1130,
+  "w": 420,
+  "start": [
+   0.05,
+   0.05
+  ],
+  "rows": [
+   {
+    "label": "PARKED",
+    "color": "white"
+   },
+   {
+    "label": "DRIVING",
+    "color": "white"
+   }
+  ],
+  "keys": [
+   {
+    "at": {
+     "word": "minutes",
+     "line": "intuition"
+    },
+    "v": [
+     0.35,
+     0.05
+    ],
+    "dur": 1.4
+   },
+   {
+    "at": {
+     "word": "becomes",
+     "line": "chaleur"
+    },
+    "v": [
+     0.42,
+     0.05
+    ],
+    "dur": 1.0
+   },
+   {
+    "at": {
+     "word": "warm",
+     "line": "rouler"
+    },
+    "v": [
+     0.42,
+     0.95
+    ],
+    "dur": 0.8
+   }
+  ]
+ },
+ "sound": {
+  "auto": "sobre",
+  "ui": true,
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_1_steel_and_seething",
+   "peak_in_file": 27.0,
+   "peak_at": {
+    "word": "thirty",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.0,
+    "gain": 0.12
+   },
+   {
+    "sfx": "impact",
+    "file": "car_keys",
+    "at": {
+     "word": "start",
+     "line": "hook",
+     "offset": -0.9
+    },
+    "gain": 0.3
+   },
+   {
+    "sfx": "impact",
+    "file": "car_start_ignition",
+    "at": {
+     "word": "start",
+     "line": "hook",
+     "offset": -0.2
+    },
+    "gain": 0.55
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "dur": 1.0,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre",
+     "offset": 0.15
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "chime",
+    "file": "ui_page_chime",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre",
+     "offset": 0.05
+    },
+    "gain": 0.75
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_tech_slide",
+    "at": {
+     "word": "becomes",
+     "line": "chaleur",
+     "offset": -0.1
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "impact",
+    "file": "car_fast_drive_by",
+    "at": {
+     "word": "drive",
+     "line": "rouler",
+     "offset": -0.2
+    },
+    "dur": 2.0,
+    "gain": 0.35
+   },
+   {
+    "sfx": "impact",
+    "file": "car_fast_drive_by",
+    "at": {
+     "word": "Now",
+     "line": "question",
+     "offset": -0.1
+    },
+    "gain": 0.4
+   }
+  ]
+ },
+ "background": {
+  "type": "holo3d",
+  "variant": "Torched Graphite",
+  "bloom": 0.2,
+  "bloom_threshold": 3.0,
+  "exposure": 1.0,
+  "env": 1.1,
+  "fog": 0.006,
+  "fill": 1.1,
+  "vignette": 0.12,
+  "scanlines": 0,
+  "aberration": 0,
+  "bg_glow": 0,
+  "rim_color": "#8fb4ff",
+  "backdrop": "german_town_street_4k.hdr",
+  "backdrop_rot": -55,
+  "backdrop_height": 2.2,
+  "backdrop_env": 0.9,
+  "shots": [
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "matin",
+    "at": 0,
+    "cam": {
+     "preset": "hero",
+     "dist": 10.4
+    },
+    "cam_to": {
+     "preset": "hero",
+     "dist": 9.4
+    },
+    "lights_at": {
+     "word": "start",
+     "line": "hook"
+    },
+    "exhaust": 1,
+    "shake_at": [
+     {
+      "word": "start",
+      "line": "hook",
+      "offset": 0.1
+     }
+    ],
+    "shake": 0.03
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.2,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "froid",
+    "at": {
+     "word": "You'd",
+     "line": "intuition",
+     "offset": -0.2
+    },
+    "cam": {
+     "yaw": 205,
+     "pitch": 12,
+     "dist": 7.6,
+     "tx": -1.6,
+     "ty": 0.7,
+     "tz": 0.0
+    },
+    "cam_to": {
+     "yaw": 200,
+     "pitch": 12,
+     "dist": 6.8,
+     "tx": -1.6,
+     "ty": 0.7,
+     "tz": 0.0
+    },
+    "exhaust": 1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.15,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "attente",
+    "at": {
+     "word": "needs",
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "cam": {
+     "preset": "front_low",
+     "dist": 7.4
+    },
+    "exhaust": 1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "pret",
+    "at": {
+     "word": "But",
+     "line": "chiffre",
+     "offset": -0.15
+    },
+    "cam": "side",
+    "exhaust": 1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "trente",
+    "at": {
+     "word": "ready",
+     "line": "chiffre",
+     "offset": -0.1
+    },
+    "cam": "hero_tight",
+    "exhaust": 1,
+    "slow": [
+     {
+      "at": {
+       "word": "thirty",
+       "line": "chiffre",
+       "offset": -0.3
+      },
+      "dur": 0.8,
+      "factor": 0.25
+     }
+    ],
+    "shake_at": [
+     {
+      "word": "thirty",
+      "line": "chiffre"
+     }
+    ],
+    "shake": 0.04
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.2,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "arret",
+    "at": {
+     "word": "While",
+     "line": "chaleur",
+     "offset": -0.2
+    },
+    "cam": {
+     "yaw": 118,
+     "pitch": 10,
+     "dist": 9.6,
+     "tx": -0.8,
+     "ty": 0.9,
+     "tz": 0.0
+    },
+    "heat": 1.0,
+    "fx_in": 0.6,
+    "exhaust": 1,
+    "exhaust_hot": 1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "chaleur",
+    "at": {
+     "word": "all",
+     "line": "chaleur",
+     "offset": -0.15
+    },
+    "cam": {
+     "preset": "hood",
+     "dist": 6.6
+    },
+    "cam_to": {
+     "preset": "hood",
+     "dist": 5.8
+    },
+    "hide": [
+     "hood_all"
+    ],
+    "heat": 1.0,
+    "fx_in": 0.4,
+    "key": 0.8
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "depart",
+    "at": {
+     "word": "If",
+     "line": "rouler",
+     "offset": -0.2
+    },
+    "x": -1.5,
+    "cam": {
+     "preset": "side",
+     "dist": 12.5
+    },
+    "drive": 2.4,
+    "drive_at": {
+     "word": "drive",
+     "line": "rouler"
+    },
+    "heat": 0.2
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "roule",
+    "at": {
+     "word": "the",
+     "line": "rouler",
+     "offset": -0.1,
+     "nth": 0
+    },
+    "x": 0.5,
+    "drive": 2.4,
+    "cam": {
+     "preset": "rear34",
+     "tx": 0.5
+    },
+    "cam_to": {
+     "preset": "rear34",
+     "tx": 5.3
+    },
+    "move": "linear",
+    "heat": 0.1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "verdict",
+    "at": {
+     "word": "Your",
+     "line": "partage",
+     "offset": -0.2
+    },
+    "cam": "hero",
+    "exhaust": 0.5
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "file",
+    "at": {
+     "word": "Now",
+     "line": "question",
+     "offset": -0.15
+    },
+    "x": -3.0,
+    "drive": 3.0,
+    "cam": {
+     "preset": "side",
+     "dist": 14.0
+    },
+    "exhaust": 0.3
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "sen_va",
+    "at": {
+     "word": "someone",
+     "line": "question",
+     "offset": -0.1
+    },
+    "x": 1.0,
+    "drive": 3.0,
+    "cam": {
+     "preset": "rear34",
+     "dist": 11.0,
+     "tx": 1.0
+    },
+    "exhaust": 0.3
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "matin",
+   "elements": []
+  },
+  {
+   "id": "froid",
+   "from": {
+    "word": "You'd",
+    "line": "intuition",
+    "offset": -0.2
+   },
+   "elements": []
+  },
+  {
+   "id": "attente",
+   "from": {
+    "word": "needs",
+    "line": "intuition",
+    "offset": -0.1
+   },
+   "elements": [
+    {
+     "type": "hud",
+     "from": 0,
+     "to": 5,
+     "label": "MINUTES?",
+     "at": {
+      "word": "few",
+      "line": "intuition"
+     },
+     "hit_at": {
+      "word": "drive",
+      "line": "intuition",
+      "offset": 0.2
+     },
+     "color": "white",
+     "y": 330,
+     "size": 210
+    }
+   ]
+  },
+  {
+   "id": "chiffre",
+   "from": {
+    "word": "But",
+    "line": "chiffre",
+    "offset": -0.15
+   },
+   "elements": [
+    {
+     "type": "hud",
+     "from": 0,
+     "to": 30,
+     "label": "SECONDS",
+     "at": {
+      "word": "ready",
+      "line": "chiffre"
+     },
+     "hit_at": {
+      "word": "thirty",
+      "line": "chiffre",
+      "offset": 0.15
+     },
+     "color": "white",
+     "y": 330,
+     "size": 210
+    }
+   ]
+  },
+  {
+   "id": "arret",
+   "from": {
+    "word": "While",
+    "line": "chaleur",
+    "offset": -0.2
+   },
+   "elements": []
+  },
+  {
+   "id": "verdict",
+   "from": {
+    "word": "Your",
+    "line": "partage",
+    "offset": -0.2
+   },
+   "elements": []
+  },
+  {
+   "id": "suite",
+   "from": {
+    "word": "Now",
+    "line": "question",
+    "offset": -0.15
+   },
+   "elements": []
+  }
+ ]
+}

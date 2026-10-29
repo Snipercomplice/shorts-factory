@@ -70,6 +70,8 @@ Détail du format `episode.json` : [studio/README.md](studio/README.md). Routine
 | Modèle CarConcept (Khronos glTF Sample Assets, Eric Chadwick / DGG) | CC-BY 4.0 | oui, crédit en description ; plaque et emblème (logos Khronos) retirés |
 | Pack son v1 : musiques Kevin MacLeod (incompetech) | CC BY 4.0 | oui, crédit en description (`build/<id>/credits.txt`) |
 | Pack son v1 : bruitages et 2 musiques Mixkit | Mixkit Sound Effects / Stock Music Free License | oui (vidéos en ligne) ; pas de revente du pack, hors git |
+| Pack son v2 (29/10) : voiture, rue, transitions, pops, clics Mixkit (`/mnt/project-files/son/pack_v2`) | Mixkit Sound Effects Free License | oui, sans crédit ; pas de revente du pack, hors git |
+| Décors HDRI Poly Haven (rue, `backdrop` de holo3d, téléchargés par `get_models.sh`) | CC0 (polyhaven.com/license) | oui, sans crédit ; hors git |
 | Pack son v1 : alternatives OpenGameArt | CC0 | oui, sans crédit |
 | faster-whisper (calage) | MIT | oui |
 | Chatterbox (voix de repli) | MIT | oui |
