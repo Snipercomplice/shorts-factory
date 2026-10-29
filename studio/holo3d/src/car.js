@@ -76,11 +76,19 @@ export async function loadCar(url, theme, opts = {}) {
   // roues : nœuds parents (axe de rotation = l'axe local le plus court)
   for (const name of ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]) { const w = root.getObjectByName(name); if (w) { car.wheels.push(w); w.traverse((o) => { if (o.isMesh) o.userData.wheel = true; }); } }
   if (car.wheels.length) {
-    const w = car.wheels[0], bb = new THREE.Box3();
-    w.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); bb.union(o.geometry.boundingBox); } });
-    const sz = bb.getSize(new THREE.Vector3());
-    car.wheelAxis = sz.x <= sz.y && sz.x <= sz.z ? "x" : sz.y <= sz.z ? "y" : "z";
-    car.wheelR = Math.max(sz.x, sz.y, sz.z) / 2 * k;
+    // axe de l'essieu mesuré en repère MONDE (la plus petite dimension de la roue), puis exprimé dans le repère
+    // du parent de chaque roue : on tourne autour de cet axe en partant de l'orientation d'origine (q0).
+    // (avant : axe deviné sur la géométrie locale et rotation[axe] écrasée → roue qui tournait comme une pièce lancée)
+    root.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(car.wheels[0]), sz = bb.getSize(new THREE.Vector3());
+    const ax = sz.x <= sz.y && sz.x <= sz.z ? new THREE.Vector3(1, 0, 0) : sz.y <= sz.z ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+    for (const w of car.wheels) {
+      const pq = w.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+      w.userData.q0 = w.quaternion.clone();
+      w.userData.axle = ax.clone().applyQuaternion(pq).normalize();
+    }
+    car.wheelAxis = ax.x ? "x" : ax.y ? "y" : "z";
+    car.wheelR = Math.max(sz.x, sz.y, sz.z) / 2;
   }
   // pièces nommées (ancres pour les étiquettes HUD + pièce mise en avant en rayons X)
   const part = (key, names) => { const objs = names.map((n) => root.getObjectByName(n)).filter(Boolean); if (objs.length) car.parts[key] = objs; };
@@ -199,7 +207,7 @@ export function setCar(car, s) {
   for (const m of car.lightMats.head) m.emissiveIntensity = m.userData.emis0 * (0.2 + 3.2 * L);
   for (const m of car.lightMats.tail) { m.emissive.set(0xff2a10); m.emissiveIntensity = 0.3 + 5 * L; }
   // roues
-  for (const wh of car.wheels) wh.rotation[car.wheelAxis] = s.wheel_angle ?? 0;
+  for (const wh of car.wheels) wh.quaternion.setFromAxisAngle(wh.userData.axle, s.wheel_angle ?? 0).multiply(wh.userData.q0);
   // clim
   car.acGroup.visible = (s.ac ?? 0) > 0.001 && showXray;
   car.acPulley.rotation.x = s.pulley_angle ?? 0;

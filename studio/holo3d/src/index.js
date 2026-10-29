@@ -84,7 +84,8 @@ HF.el.holo3d = {
       const dv = sh.drive ?? 0, da = sh.drive_at ?? sh.at;
       s.x = (sh.x ?? 0) + (dv ? dv * Math.max(0, Math.min(t, sh.stop_at ?? Infinity) - da) : 0);   // x : décalage fixe ; stop_at : la voiture s'arrête (mur)
       const roll = (sh.wheels ?? (sh.air ? sh.air_speed : 0)) + dv;
-      s.wheel_angle = car ? (roll * s.tp) / Math.max(0.2, car.wheelR) : 0;
+      // vitesse de rotation plafonnée à 8 rad/s : au-delà, effet stroboscopique (jantes à 5 branches qui semblent tourner à l'envers)
+      s.wheel_angle = car ? Math.min(8, roll / Math.max(0.2, car.wheelR)) * s.tp : 0;
       s.pulley_angle = s.tp * 30 * (sh.ac || 0);
       s.flash = decay(t, sh.flash_at, 0.06) * (sh.flash ?? 0.9);
       s.fade = sh.fade_in ? 1 - ease.out3(u / sh.fade_in) : 0;
