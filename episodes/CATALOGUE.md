@@ -22,7 +22,7 @@ Source des idées : `/mnt/project-files/sujets/liste_30_sujets.md` (n° entre pa
 | Ép. | Sujet (n°) | Problème | Décision |
 |---|---|---|---|
 | 7 | Choc à 30 mph = chute de 3 étages (n°2) | Message de prévention, aucun mécanisme ; animation refusée (29/10) | Remplacé par n°3 (ci-dessous) |
-| 7 bis | Ceinture à charge explosive (n°3), `en_ep07_pretensioner` | Texte écrit 29/10, attend « ok ép. 7 » ; fin = n°10 différentiel proposé | En cours |
+| 7 bis | Ceinture à charge explosive (n°3), `en_ep07_pretensioner` | Texte, découpage, storyboard validés 29/10 ; vidéo prête, attend « ok vidéo ép. 7 » ; fin = n°10 différentiel (ép. 8) | En cours |
 | 8 | Une seule vitesse (n°18) | **Doublon** : déjà dit dans l'ép. 5 | À remplacer |
 | 9 | 7 € sur 10 partent en chaleur (n°7) | Proche de l'ép. 3 (où va l'énergie) mais mécanisme différent (rendement thermique) | À juger |
 | 10 | Airbag plus rapide qu'un clignement (n°4) | Pyrotechnie : ne pas l'enchaîner avec n°3 (ceinture à charge explosive) | À juger |
