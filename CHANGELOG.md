@@ -3,6 +3,7 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 ## 2026-10-29
+- Scénario visuel : brief §4.4 (7 techniques qui relient les plans : donc/mais, fil rouge, transformations, contre-exemple, zoom vécu → mécanisme, planter/payer, tension), fiche de plan à 5 colonnes de plus, contrôle L.
 - Scénario : temps « fausse intuition » (2-5 s) et interaction subtile ajoutés au brief (§0, §2, grille K) et à script-short ; aucun skill externe retenu (recherche du 29/10).
 
 ## 2026-10-28

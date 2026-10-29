@@ -106,6 +106,25 @@ segments) ; vérifier sa licence si c'est un fichier (CC0/CC-BY seulement, créd
 11. Abstraire quand le mécanisme est caché (toit/capot ôtés, schéma simple) ; la 3D n'est pas un but.
 12. Un effet = une information ; sinon il saute.
 
+### 4.4 Relier les plans : le scénario visuel (ajouté le 29/10, « ok » de h ; détail et sources :
+`/mnt/project-files/recherche/scenarisation_modeles_2026-10-29.md`)
+Les 12 règles règlent chaque plan ; celles-ci règlent ce qui les relie. Non mesuré sur des shorts : à juger sur la
+rétention 8-20 s.
+- **T1. Donc / mais** : chaque phrase découle de la précédente (donc) ou la contredit (mais), jamais « et puis ».
+  Contrôle : entre deux lignes, « donc » ou « mais » s'insère ; sinon réécrire ou couper.
+- **T2. Fil rouge visuel** : un OBJET (pas l'indicateur, qui porte une valeur) présent du plan 1 au verdict et qui
+  change d'état (traces de pneus, goutte d'essence, flèche de force). Contrôle : visible sur ≥ 4 images de la planche.
+- **T3. Transformer au lieu de remplacer** : l'objet d'un plan devient celui du suivant (arc → barre, barre → boîte).
+  Au moins 2 transformations par short ; toute autre coupe garde un raccord de forme ou d'objet.
+- **T4. Montrer le contre-exemple** : la fausse intuition a son plan où l'on VOIT ce qui casserait sans le mécanisme
+  (ripage, choc, surchauffe), avant la solution. C'est le pic de tension.
+- **T5. Vécu → mécanisme → vécu** : on entre dans la pièce par un zoom continu (sans coupe) et on ressort sur la
+  voiture entière pour le verdict.
+- **T6. Planter / payer** : l'image du verdict est plantée dès le plan 1 ; le verdict reprend la forme et le cadrage du
+  plan 1 (la fin répond au début, boucle).
+- **T7. Courbe de tension** : chaque plan noté 1-5 ; profil 3 accroche, 4 chiffre, 5 contre-exemple, 2 explication,
+  4 verdict ; jamais deux plans de suite à 2 ou moins ; plans plus courts avant un pic.
+
 Zone sûre (vérifiée sur chaque image) : rien d'important dans les 230 px du haut, sous y = 1440, ni dans les 230 px
 de droite entre y 900 et 1440. Sous-titres vers y 1300-1400, barre d'étapes ≤ y 1420 (la v3 les avait à 1500 et
 1700 : à corriger).
@@ -137,7 +156,7 @@ Le casting, les repérages et la gestion des rushes RAW du cinéma n'ont pas d'�
 |---|---|---|---|
 | 0 | Branche `claude/<fil>` depuis `origin/claude/project-thread-3l8wsd` (code v3 ; PR #21 pas encore fusionnée) | cloud | — |
 | 1 | Relire le texte (§3), `check_script.py` | cloud | **« ok ép. N »** de h si pas encore donné |
-| 2 | **Fiche de plan** : une ligne par plan : temps, phrase, verbe visible, point focal, cause → effet, indicateur, orange sur, phrase-clé, raccord, caméra | cloud | toutes les cases remplies |
+| 2 | **Fiche de plan** : une ligne par plan : temps, phrase, verbe visible, point focal, cause → effet, indicateur, orange sur, phrase-clé, raccord, caméra, **lien (donc/mais), fil rouge (état), transformation (de → vers), échelle (vécu/mécanisme), tension 1-5 + planté/payé** (§4.4) | cloud | toutes les cases remplies, contrôles T1-T7 passés |
 | 3 | `episode.json` (copie de `en_ep06_v3`), `node studio/build.mjs episodes/<id> build/<id>` sans erreur | cloud | — |
 | 4 | **Planche de 6-8 images clés** (`node studio/holo3d/shoot.mjs build/<id> <dossier> t1,t2,… --scale 0.5`), passée à la grille §7, ≤ 2 tours de correction ; envoyée à h en pleine résolution dans `/mnt/project-files/videos/<id>/` | cloud | **ok planche de h** ; jamais de rendu avant |
 | 5 | Voix Kore + calage (si pas fait), reconstruire avec le minutage réel, re-tirer les images qui bougent | cloud + Mac | — |
@@ -151,7 +170,7 @@ Le casting, les repérages et la gestion des rushes RAW du cinéma n'ont pas d'�
 A. **Texte caché**, je décris l'image en une phrase : c'est le verbe de la voix (P0). B. Les images seules, dans
 l'ordre, racontent l'histoire ; deux voisines ne se ressemblent pas (P0). C. En 0,5 s l'œil va au point focal (P0). J. Tout objet qui bouge vérifié en pleine résolution sur ses contacts : rien ne traverse un siège, un plancher, une carrosserie (P0).
 D. Une seule chose orange, et c'est ce qui coûte (P1). E. L'indicateur est là, dans l'état que la voix vient de
-dire (P0). K. Le plan de la fausse intuition montre le pari (état attendu) et le plan du chiffre le fait basculer (P1).
+dire (P0). L. Planche texte caché : le fil rouge se suit, au moins 2 transformations, une image montre l'échec, la dernière image rime avec la première (P1). K. Le plan de la fausse intuition montre le pari (état attendu) et le plan du chiffre le fait basculer (P1).
 F. Rien d'affiché que la voix n'a pas dit (P0). G. Phrase-clé lisible sur une vignette **360 px** (P0).
 H. Zone sûre respectée (P0). I. Aucun défaut « fait par IA » : voiture qui flotte, objet coupé au bord, titre qui
 bouge après s'être posé, lueur partout, même cadrage répété (P1).
