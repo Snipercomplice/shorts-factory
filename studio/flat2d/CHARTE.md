@@ -21,8 +21,10 @@ Rendu 2D = SVG capturé par HyperFrames : **26,6 s rendues en ~4 min dans le clo
   (pas de phrase-clé, h 29/10).
 - **Voiture signature** : berline crème de profil, regarde à droite, dessin original (aucune licence tierce) ; états :
   phares, givre, capot en coupe (moteur froid cyan → neutre → chaud orange), huile qui circule, roues qui tournent.
-- **Rythme** : coupe franche toutes les 1,5-2,5 s avec petit coup de zoom (3,5 %) ; caméra qui glisse lentement dans
-  le plan ; plans « vécu » (rue) et « mécanisme » (coupe, graphe, schéma) en alternance ; le dernier plan reprend le
+- ~~**Rythme** : coupe franche toutes les 1,5-2,5 s avec petit coup de zoom (3,5 %) ; caméra qui glisse lentement dans
+  le plan ;~~ **30/10 (h, carte « mouvement continu ») : la caméra ne s'arrête jamais (travelling, zoom vers la pièce,
+  montée en vue de dessus) ; un changement de décor passe par un mouvement, pas par une coupe ; coupe franche seulement
+  sur un pic (le chiffre, l'échec) et au plus 2-3 par short ; un changement visuel calé sur un mot au moins toutes les 4 s ;** plans « vécu » (rue) et « mécanisme » (coupe, graphe, schéma) en alternance ; le dernier plan reprend le
   cadrage du premier (boucle).
 - **Indicateur persistant** : le chrono en haut à droite (crème = normal, orange = temps payé pour rien).
 - Zone sûre du brief inchangée (rien sous y 1440, ni dans les 230 px du haut).

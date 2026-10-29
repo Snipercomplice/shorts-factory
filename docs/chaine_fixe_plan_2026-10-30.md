@@ -1,5 +1,6 @@
 # Plan « chaîne fixe » : un épisode 2D presque automatique, 5 à 10 fois moins de tokens (30/10/2026)
 
+Validé par h le 30/10 00:47Z (carte : « Oui, mouvement continu »).
 But (h, 29/10) : une chaîne de production de shorts quasi automatique, peu coûteuse en tokens, au niveau « viral », pas « démo ».
 Recherche qui fonde ce plan : `/mnt/project-files/recherche/chaine_automatique_modeles_2026-10-30.md`.
 Point de départ mesuré : ép. 7 avec le brief = 240 k tokens, 45 min, 5 tours d'images, 1 session Mac ; l'ép. 9 en 2D se rend dans le cloud en 4 min.
@@ -67,7 +68,7 @@ Si un épisode sort du budget tokens, on cherche la cause (scène manquante, voi
 ## 5. Ce qui reste à h
 
 - Porte 1 : « ok planche ép. N » (ou une phrase à changer) ; porte 2 : « ok vidéo ép. N ». Rien d'autre en routine.
-- Un arbitrage avant l'étape 5 : **coupes toutes les 2 s (charte actuelle) ou mouvement continu avec peu de coupes (recette Zack D Films)**. Recommandation : mouvement continu par défaut, coupe franche seulement sur un pic (chiffre, échec), parce que les explicatifs à millions de vues sont continus et que notre 2D glisse déjà la caméra.
+- Arbitrage **tranché par h le 30/10 (carte) : mouvement continu**, coupe franche seulement sur un pic (chiffre, échec) ; charte flat2d et brief règle 9 mis à jour.
 - Épinglages et réponses aux commentaires restent manuels (limites des API).
 
 ## 6. Risques et ce qui ferait changer le plan
