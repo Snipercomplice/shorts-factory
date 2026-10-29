@@ -17,6 +17,17 @@
 cd "$(dirname "$0")/.."
 C="$HOME/.config/shorts-factory"
 echo "== tournée $(date -u +%FT%TZ)"
+# épisodes validés dont le créneau n'est pas passé depuis plus de 6 h (les autres ne sont jamais publiés)
+a_traiter() { python3 - <<'PY'
+import glob, json, os
+from datetime import datetime, timedelta, timezone
+for f in sorted(glob.glob("episodes/*/statut.json")):
+    s = json.load(open(f, encoding="utf-8"))
+    if s.get("etape") in ("video_validee", "programme") and s.get("publish_at"):
+        if datetime.now(timezone.utc) - datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00")) < timedelta(hours=6):
+            print(os.path.dirname(f))
+PY
+}
 
 if [ -z "$SANS_SYNC" ]; then
   if [ "$(git rev-parse --abbrev-ref HEAD)" != main ]; then
@@ -30,9 +41,8 @@ if [ -z "$SANS_SYNC" ]; then
       git rebase --abort 2>/dev/null; echo "synchro impossible (conflit ?), on publie avec l'état local"
     fi
   fi
-  for st in episodes/*/statut.json; do
-    eid=$(basename "$(dirname "$st")")
-    grep -Eq '"etape": *"(video_validee|programme)"' "$st" || continue
+  for ep in $(a_traiter); do
+    eid=$(basename "$ep")
     ls exports/"$eid"/*.mp4 >/dev/null 2>&1 && continue
     if git fetch -q origin "tmp/export-$eid" 2>/dev/null; then
       git archive FETCH_HEAD "exports/$eid" | tar -x && echo "$eid : exports récupérés de tmp/export-$eid"
@@ -43,9 +53,8 @@ if [ -z "$SANS_SYNC" ]; then
 fi
 
 if [ -f "$C/uploadpost_key.txt" ] || [ -n "$UPLOADPOST_API_KEY" ]; then
-  for st in episodes/*/statut.json; do
-    grep -Eq '"etape": *"(video_validee|programme)"' "$st" || continue
-    python3 tools/youtube_uploadpost.py "$(dirname "$st")"   # un épisode à la fois : un échec n'arrête pas les autres
+  for ep in $(a_traiter); do
+    python3 tools/youtube_uploadpost.py "$ep"   # un épisode à la fois : un échec n'arrête pas les autres
   done
 fi
 # Facebook programme lui-même ; Instagram publie quand le créneau est passé.
