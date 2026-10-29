@@ -35,7 +35,7 @@ HF.el.captions = {
       box.style.transform = `scale(${fit * (0.82 + 0.18 * back)})`;
       box.querySelectorAll("[data-k]").forEach((el) => {
         const w = s.g[+el.dataset.k];
-        el.style.color = w.start - 0.03 <= t && t < Math.max(w.end, w.start + 0.12) ? HF.theme.yellow : HF.theme.white;
+        el.style.color = w.start - 0.03 <= t && t < Math.max(w.end, w.start + 0.12) ? HF.col(p.active, "yellow") : HF.col(p.base, "white");   // active/base : couleurs du mot dit / des autres (ép. 7 : blanc / gris, l'orange reste au sujet)
       });
     });
   },

@@ -136,7 +136,9 @@ HF.el.arrow = {
 HF.el.versus = {
   mount(sec, p) {
     const acc = HF.col(p.color, "yellow"), y0 = p.y ?? 420;
-    const box = HF.h("div", { style: { position: "absolute", left: "90px", width: "900px", top: y0 + "px", fontWeight: 900, color: "#f7f7fc" } }, sec);
+    const box = HF.h("div", { style: { position: "absolute", left: "90px", width: (p.width ?? 900) + "px", top: y0 + "px", fontWeight: 900, color: "#f7f7fc" } }, sec);   // width : 740 garde la coche hors de la bande droite (zone sûre)
+    // panel : fond sombre derrière les barres quand elles passent sur la scène 3D (ép. 7)
+    if (p.panel) Object.assign(box.style, { background: "rgba(14,22,33,0.82)", borderRadius: "28px", padding: "18px 30px 0", boxSizing: "border-box" });
     const rows = (p.rows || []).map((r, i) => {
       const row = HF.h("div", { style: { marginBottom: "34px", opacity: 0 } }, box);
       HF.h("div", { text: r.title, style: { fontSize: "54px", marginBottom: "10px", letterSpacing: "1px" } }, row);
@@ -151,11 +153,92 @@ HF.el.versus = {
       return { row, bars, r };
     });
     HF.onTick((t) => {
+      if (p.panel && rows.length) box.style.opacity = HF.clamp((t - rows[0].r.at) / 0.2);   // le fond n'arrive qu'avec la 1re ligne
       for (const { row, bars, r } of rows) {
         const u = HF.clamp((t - r.at) / 0.6), k = 1 - Math.pow(1 - u, 3);
         row.style.opacity = HF.clamp((t - r.at) / 0.2);
         for (const { fill, b, tick } of bars) { fill.style.width = (100 * b.v * k).toFixed(1) + "%"; tick.style.opacity = u >= 1 ? 1 : 0; }
       }
+    });
+  },
+};
+
+// Jauge de hauteur (calque global, ép. 7) : un immeuble de N étages à gauche, qui se remplit du bas vers le haut
+// (la vitesse devient une hauteur), puis reste visible. Indicateur persistant du brief (§4.3 règle 4).
+// episode.json → "gauge": { "at", "rise_at", "hit_at", "out", "floors": 3, "x": 50, "top": 600, "bottom": 1180,
+//   "width": 120, "label": "3 FLOORS" } et "gauge" dans "overlays". Le libellé s'affiche à hit_at (quand la voix le dit).
+HF.el.gauge = {
+  mount(layer, p) {
+    if (p.at == null) return;
+    const n = p.floors ?? 3, x = p.x ?? 50, top = p.top ?? 600, bot = p.bottom ?? 1180, w = p.width ?? 120, fh = (bot - top) / n;
+    const col = HF.col(p.color, "white");
+    const svg = HF.svg("svg", { width: 1080, height: 1920, viewBox: "0 0 1080 1920", style: "position:absolute;left:0;top:0;overflow:visible" }, layer);
+    HF.svg("rect", { x, y: top, width: w, height: bot - top, fill: "rgba(10,16,26,0.55)" }, svg);
+    const fill = HF.svg("rect", { x, y: bot, width: w, height: 0, fill: col, opacity: 0.88, filter: HF.glow(svg, 14, col, 0.6) }, svg);
+    for (let i = 0; i < n; i++) {
+      const y = bot - (i + 1) * fh;
+      HF.svg("rect", { x, y, width: w, height: fh, fill: "none", stroke: "rgba(255,255,255,0.75)", "stroke-width": 5 }, svg);
+      for (const dx of [0.22, 0.58]) HF.svg("rect", { x: x + w * dx, y: y + fh * 0.22, width: w * 0.2, height: fh * 0.3, fill: "none", stroke: "rgba(255,255,255,0.45)", "stroke-width": 3 }, svg);
+      const num = HF.svg("text", { x: x + w / 2, y: y + fh * 0.85, "text-anchor": "middle", "font-size": 40, "font-weight": 900, fill: "rgba(255,255,255,0.6)", style: "font-family:inherit" }, svg);
+      num.textContent = String(i + 1);
+    }
+    HF.svg("rect", { x: x - 16, y: bot, width: w + 32, height: 8, rx: 4, fill: "rgba(255,255,255,0.8)" }, svg);
+    const lab = HF.h("div", { text: p.label || "", style: { position: "absolute", left: x - 10 + "px", top: top - 110 + "px", fontSize: "52px", fontWeight: 900, color: "#f7f7fc", whiteSpace: "nowrap", lineHeight: 1, textShadow: "0 3px 12px rgba(0,0,0,0.6)" } }, layer);
+    const rise = p.rise_at ?? p.at, hit = p.hit_at ?? rise + 2;
+    HF.onTick((t) => {
+      const vis = HF.clamp((t - p.at) / 0.3) * (p.out != null ? 1 - HF.clamp((t - p.out) / 0.3) : 1);
+      svg.style.opacity = vis;
+      const u = HF.clamp((t - rise) / Math.max(0.05, hit - rise)), k = 1 - Math.pow(1 - u, 3);
+      const hh = (bot - top) * k;
+      fill.setAttribute("y", bot - hh); fill.setAttribute("height", hh);
+      lab.style.opacity = HF.clamp((t - hit) / 0.2) * vis;
+      lab.style.transform = `scale(${1 + 0.15 * Math.max(0, 1 - (t - hit) / 0.25) * (t >= hit ? 1 : 0)})`;
+    });
+  },
+};
+
+// Jauge à zones (ép. 7 « ON YOUR CHEST ») : barre verticale à 3 zones sans chiffre (bas → haut), aiguille qui suit des
+// valeurs clés 0..1 posées sur des mots. Indicateur persistant : même place, change quand la voix le dit.
+// episode.json → "meter": { "at": {word…}, "out": …, "x": 46, "top": 560, "bottom": 1200, "title": "ON YOUR CHEST",
+//   "zones": [{ "label": "LOOSE", "to": 0.33, "color": "text2" }, { "label": "SAFE", "to": 0.7, "color": "white" }, { "label": "CRUSH", "to": 1, "color": "yellow" }],
+//   "keys": [{ "at": {word…}, "v": 0.5, "dur": 0.5 }, …] }, et "meter" dans "overlays".
+HF.el.meter = {
+  mount(layer, p) {
+    if (p.at == null) return;
+    const x = p.x ?? 46, top = p.top ?? 560, bot = p.bottom ?? 1200, w = p.width ?? 70, H = bot - top;
+    const zones = p.zones || [], keys = (p.keys || []).slice().sort((a, b) => a.at - b.at);
+    const svg = HF.svg("svg", { width: 1080, height: 1920, viewBox: "0 0 1080 1920", style: "position:absolute;left:0;top:0;overflow:visible" }, layer);
+    HF.svg("rect", { x: x - 10, y: top - 10, width: w + (p.label_w ?? 190), height: H + 20, rx: 14, fill: "rgba(10,16,26,0.72)" }, svg);   // la plaque couvre aussi les noms de zones (lisibles sur tout fond)
+    let from = 0;
+    const zoneEls = zones.map((z) => {
+      const y0 = bot - z.to * H, y1 = bot - from * H; from = z.to;
+      const col = HF.col(z.color, "white");
+      const r = HF.svg("rect", { x, y: y0 + 3, width: w, height: y1 - y0 - 6, rx: 8, fill: col, opacity: 0.28 }, svg);
+      const t = HF.svg("text", { x: x + w + 22, y: (y0 + y1) / 2 + 14, "font-size": 38, "font-weight": 900, fill: col, opacity: 0.7, style: "font-family:inherit" }, svg);
+      t.textContent = z.label; return { r, t };
+    });
+    // zone de chaque niveau v
+    const zoneOf = (v) => { for (let i = 0; i < zones.length; i++) if (v <= zones[i].to + 1e-6) return i; return zones.length - 1; };
+    const needle = HF.svg("g", {}, svg);
+    HF.svg("rect", { x: x - 22, y: -5, width: w + 44, height: 10, rx: 5, fill: "#f7f7fc" }, needle);
+    HF.svg("path", { d: `M ${x - 34} -16 L ${x - 14} 0 L ${x - 34} 16 Z`, fill: "#f7f7fc" }, needle);
+    const title = HF.h("div", { text: p.title || "", style: { position: "absolute", left: x - 10 + "px", top: top - 84 + "px", fontSize: "44px", fontWeight: 900, color: "#f7f7fc", whiteSpace: "nowrap", lineHeight: 1, textShadow: "0 3px 12px rgba(0,0,0,0.6)" } }, layer);
+    const valAt = (t) => {
+      let v = p.start ?? 0, prev = v;
+      for (const k of keys) {
+        if (t < k.at) break;
+        const u = HF.clamp((t - k.at) / (k.dur ?? 0.5)), e = 1 - Math.pow(1 - u, 3);
+        v = prev + (k.v - prev) * e; prev = k.v;
+        if (u < 1) return v;
+      }
+      return v;
+    };
+    HF.onTick((t) => {
+      const vis = HF.clamp((t - p.at) / 0.3) * (p.out != null ? 1 - HF.clamp((t - p.out) / 0.3) : 1);
+      svg.style.opacity = vis; title.style.opacity = vis;
+      const v = valAt(t), zi = zoneOf(v);
+      needle.setAttribute("transform", `translate(0 ${bot - v * H})`);
+      zoneEls.forEach((z, i) => { z.r.setAttribute("opacity", i === zi ? 0.95 : 0.22); z.t.setAttribute("opacity", i === zi ? 1 : 0.7); });
     });
   },
 };

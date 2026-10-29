@@ -67,8 +67,12 @@ export async function loadCar(url, theme, opts = {}) {
     w.material.clippingPlanes = [w.userData.beltPlane, car.scanPlane];
     car.windowMeshes.push(w);
   }
+  // coupe longitudinale (ép. 7) : retire tout ce qui dépasse z = cut_z côté caméra, pour voir les places arrière
+  car.cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1000);
+  const wheelMats = new Set(); for (const n of ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]) root.getObjectByName(n)?.traverse((o) => { if (o.isMesh) wheelMats.add(o.material); });
   for (const m of car.mats) {
     if (!m.clippingPlanes) m.clippingPlanes = [car.scanPlane];
+    if (!wheelMats.has(m)) m.clippingPlanes = [...m.clippingPlanes, car.cutPlane];
     if (m.transmission > 0) { m.transmission = 0; m.transparent = true; m.opacity = 0.35; m.roughness = Math.min(m.roughness, 0.15); m.depthWrite = false; }
   }
   // lumière d'habitacle (s'allume quand une vitre descend ou que la clim souffle)
@@ -98,6 +102,9 @@ export async function loadCar(url, theme, opts = {}) {
   part("engine", ["Engine"]); part("window_r", ["BodyDoorRWindow"]); part("window_l", ["BodyDoorLWindow"]);
   part("seats", ["InteriorSeatsColor1", "InteriorSeatsColor2"]); part("dash", ["InteriorDashMid", "InteriorDashSides"]);
   part("wheels", ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]); part("hood", ["BodyHood"]); part("rear", ["BodyTaillights"]); part("roof", ["BodyRoofPanel", "BodyWindshield", "BodyRearwindow", "BodyWindowsRearSides"]); part("hood_all", ["BodyHood", "BodyHoodInterior01", "BodyHoodInterior02", "BodyHoodTopgrill", "BodyHoodUnder"]);
+  part("cage", ["InteriorCage", "InteriorRearHatch", "InteriorPillar", "BodyPillars"]);
+  // portière droite (côté caméra des cadrages side/door) : à ôter pour voir les places de profil (coupe)
+  part("door_r", ["BodyDoorRColor1", "BodyDoorRColor2", "BodyDoorRHandle01", "BodyDoorRHandle02", "BodyDoorRMirror", "BodyDoorRMirrorColor1", "BodyDoorRMirrorColor2", "BodyDoorRWindow", "BodyDoorRWindowGasket", "InteriorDoorR01", "InteriorDoorR02", "InteriorDoorR03", "InteriorDoorR04", "InteriorDoorR05", "InteriorDoorR06", "BodyWindowsRearSides"]);   // arceaux + vitre de hayon : à ôter avec le toit pour voir les places arrière
   part("steering", ["InteriorSteeringWheel01", "InteriorSteeringWheel02", "InteriorSteeringWheel03", "InteriorSteeringWheel04"]);
 
   // compresseur de clim : pièce mécanique simple, procédurale (poulie + courroie), posée devant le moteur
@@ -238,6 +245,7 @@ export function setCar(car, s) {
   car.acGroup.visible = (s.ac ?? 0) > 0.001 && (showXray || hidden.has("hood") || hidden.has("hood_all"));
   car.acPulley.rotation.x = s.pulley_angle ?? 0;
   if (car.beltMat) { car.beltMat.uniforms.uT.value = (s.pulley_angle ?? 0) * 0.6; car.beltMat.uniforms.uOn.value = Math.min(1, s.ac ?? 0); }
+  car.cutPlane.constant = s.cut_z ?? 1000;
   // déplacement (le décor reste fixe, la voiture avance)
   car.group.position.x = s.x ?? 0;
   car.group.updateMatrixWorld(true);

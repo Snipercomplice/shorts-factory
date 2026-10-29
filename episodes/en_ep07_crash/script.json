@@ -1,11 +1,11 @@
 {
   "lang": "en",
   "voice": {
-    "name": "Chatterbox Turbo, voix féminine par défaut, variante B",
-    "model": "chatterbox-turbo (Resemble AI, MIT)",
-    "note": "variante B (pauses selon le sens, sans ralentissement), à générer sur le Mac après « ok ép. 7 »"
+    "name": "Gemini TTS, voix Kore",
+    "model": "gemini TTS (tools/voix_gemini.py)",
+    "note": "voix de la série depuis le 28/10 ; repli Chatterbox variante B"
   },
-  "style": "hologramme (élément holo) + compteur : la vitesse devient une hauteur",
+  "style": "holo3d direction v3 clarté (brief 29/10) : la vitesse devient une hauteur (jauge 3 étages)",
   "lines": [
     {
       "key": "hook",
@@ -13,7 +13,7 @@
     },
     {
       "key": "chute",
-      "text": "At thirty miles an hour, a crash hits like a fall off a three-story roof."
+      "text": "At thirty miles an hour, a crash hits you like a three-story fall."
     },
     {
       "key": "corps",
@@ -21,7 +21,7 @@
     },
     {
       "key": "arriere",
-      "text": "Without a belt, nothing holds you back."
+      "text": "Without a belt, nothing in the car holds you back."
     },
     {
       "key": "devant",

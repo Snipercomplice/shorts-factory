@@ -66,7 +66,8 @@ const lang = ep.lang || (fs.existsSync(path.join(epDir, "script.json")) && read(
 // fond 3D (hologramme) : ses plans ont leurs propres heures (« at », « *_at »), résolues depuis 0
 const background = ep.background ? resolve(ep.background, 0, "background") : null;
 const data = { id: ep.id, lang, total, fps: ep.fps ?? 60, theme: { ...THEME, ...(ep.theme || {}) }, words, shots,
-  captions: ep.captions || {}, overlays: ep.overlays, background, steps: ep.steps ? resolve(ep.steps, 0, "steps") : undefined };
+  captions: ep.captions || {}, overlays: ep.overlays, background, steps: ep.steps ? resolve(ep.steps, 0, "steps") : undefined,
+  gauge: ep.gauge ? resolve(ep.gauge, 0, "gauge") : undefined, meter: ep.meter ? resolve(ep.meter, 0, "meter") : undefined };
 // SAFE_ZONE=1 : ajoute le calque de contrôle de la zone sûre (rendu brouillon seulement)
 if (process.env.SAFE_ZONE) data.overlays = [...(ep.overlays || ["grid", "dust", "captions", "vignette", "grain"]), "safezone"];
 

@@ -1,0 +1,72 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Gemini TTS, voix Kore",
+    "model": "gemini TTS (tools/voix_gemini.py)",
+    "note": "voix de la série depuis le 28/10 ; repli Chatterbox variante B"
+  },
+  "style": "holo3d direction v3 clarté (brief 29/10) : enrouleur en coupe, indicateur = tension de la ceinture (SLACK → TIGHT → GIVE)",
+  "title": "Why is there an explosive inside your seat belt?",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "You probably think your seat belt is just a strap that locks."
+    },
+    {
+      "key": "charge",
+      "text": "There's actually a tiny explosive charge hidden inside the reel."
+    },
+    {
+      "key": "quand",
+      "text": "In a crash, the airbag computer fires it in thirty milliseconds."
+    },
+    {
+      "key": "gaz",
+      "text": "The gas spins the reel backward and yanks the strap tight."
+    },
+    {
+      "key": "but",
+      "text": "You'd think tighter is always safer, but a rock-hard belt would crush your chest."
+    },
+    {
+      "key": "barre",
+      "text": "So a steel bar inside the reel twists and lets a little strap out."
+    },
+    {
+      "key": "verdict",
+      "text": "It grabs you hard first, then gives a little, like a catcher's glove."
+    },
+    {
+      "key": "question",
+      "text": "And next time, why don't your wheels spin at the same speed in a turn?"
+    }
+  ],
+  "facts": [
+    "Prétensionneur pyrotechnique : petite charge (« small explosive charge ») dont le gaz entraîne l'enrouleur ; déclenché par le calculateur d'airbag sur un choc frontal ou latéral jusqu'à 30° de l'axe ; tend la ceinture « within 30 milliseconds », d'environ 80 mm. Source : MVW Automotive, https://www.mvwautomotive.com/seatbelt-tensioner/ . Confirmé : « deploy within 15-30 milliseconds of crash detection » ; « small pyrotechnic charges similar to those found in airbag modules » ; « generate gas pressure that drives a piston » ; usage unique, à remplacer après déclenchement. Source : https://blog.myairbags.com/what-is-a-seat-belt-pretensioner-complete-guide-and-repair . Dit : « thirty milliseconds » (le seul chiffre de l'épisode).",
+    "Limiteur d'effort : « a torsion bar incorporated into the belt retractor » ; au-delà d'un seuil « the torsion bar begins to twist, allowing the spool to rotate slightly » et laisse filer « a few centimetres of webbing », ce qui plafonne l'effort sur le thorax. Source : cars-data.com, https://cars-data.com/en/car-glossary/belt-force-limiters/ . Aucun chiffre dit.",
+    "« yanks the strap tight » / « the loose slack is gone » : le prétensionneur supprime le mou de la sangle (≈ 8 cm, MVW). Non dit à l'oral : un seul chiffre.",
+    "« like a catcher's glove » : image (le gant du receveur au baseball cède un peu pour amortir la balle) ; public américain.",
+    "Comparaison écartée : « plus vite qu'un clignement » (100-150 ms, Volkmann 1986, BioNumbers 113196) réservée à l'ép. airbag (n°4) ; ne pas l'utiliser ici pour ne pas griller ce sujet.",
+    "Lien avec la fin de l'ép. 6 publiée (« why does a thirty mile an hour crash hit like a three-story fall? ») : l'ép. 7 reste sur le choc mais ne répond pas à cette question ; écart accepté par h le 29/10 (sujet refusé). Fin = titre proposé pour l'ép. 8, n°10 différentiel (à valider par h).",
+    "Structure « fausse intuition » (règle validée par h 29/10 09:07Z) : intuition 1 « juste une sangle qui se bloque » contredite par la charge ; intuition 2 « plus serré = plus sûr » contredite par le limiteur d'effort (la seule bascule « but »).",
+    "29/10 09:12Z, choix de h : phrase « slack » coupée (redondante avec « yanks the strap tight »), voix accélérée ×1,1 (atempo) pour tenir ≤ 30 s."
+  ],
+  "hooks": [
+    "You probably think your seat belt is just a strap that locks.",
+    "There's a tiny explosive charge hidden inside your seat belt.",
+    "In a crash, your seat belt blows up before you even move."
+  ],
+  "lines_tiktok": [
+    {
+      "after": "gaz",
+      "key": "preuve_mou",
+      "text": "That pulls up to eight centimeters of loose strap back into the reel."
+    },
+    {
+      "after": "barre",
+      "key": "preuve_usage",
+      "text": "And once it fires, that belt's done, so it has to be replaced."
+    }
+  ],
+  "notes_montage": "YouTube = lines (≤ 30 s). TikTok/Reels = lines + lines_tiktok après la clé « after » (35-45 s), après le verdict de h sur le YouTube. Indicateur persistant : jauge de tension de la sangle (mou → serré → cède un peu). Orange = la charge puis la sangle tendue, une chose par plan."
+}
