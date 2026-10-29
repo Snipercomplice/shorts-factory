@@ -67,13 +67,22 @@ HF.boot = () => {
   root.style.background = E.theme.bg;
   document.body.style.background = E.theme.bg;
 
-  // 1. plans : une <section class="scene"> par plan, avec ses éléments
   const animators = [];
+  // 0. fond 3D commun à tout l'épisode (hologramme) : sous les plans, qui deviennent transparents
+  if (E.background) {
+    const kind = HF.el[E.background.type];
+    if (!kind) throw new Error(`fond inconnu : ${E.background.type}`);
+    const layer = HF.h("div", { id: "background", class: "layer clip", "data-start": 0, "data-duration": E.total, "data-track-index": 0 }, root);
+    animators.push(kind.mount(layer, E.background, { background: true }));
+  }
+  // 1. plans : une <section class="scene"> par plan, avec ses éléments
   E.shots.forEach((shot, i) => {
     const sec = HF.h("section", { id: `shot-${i}`, class: "scene clip", "data-start": 0, "data-duration": E.total, "data-track-index": i }, root);
-    sec.style.backgroundColor = E.theme.bg;
     if (i > 0) sec.style.opacity = 0;
-    HF.h("div", { class: "glowbg", style: { background: `radial-gradient(ellipse 70% 45% at 50% 52%, ${E.theme.bg2} 0%, ${E.theme.bg} 100%)` } }, sec);
+    if (!E.background) {
+      sec.style.backgroundColor = E.theme.bg;
+      HF.h("div", { class: "glowbg", style: { background: `radial-gradient(ellipse 70% 45% at 50% 52%, ${E.theme.bg2} 0%, ${E.theme.bg} 100%)` } }, sec);
+    }
     for (const el of shot.elements) {
       const kind = HF.el[el.type];
       if (!kind) throw new Error(`élément inconnu : ${el.type} (plan ${shot.id})`);

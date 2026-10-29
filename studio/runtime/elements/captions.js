@@ -11,7 +11,7 @@ HF.el.captions = {
       if (cur.length && [...cur, w].map((x) => x.w).join(" ").length > maxC) { groups.push(cur); cur = []; }
       cur.push(w);
       const last = w.w.slice(-1);
-      if (cur.length >= 3 || ".?!".includes(last) || (",:".includes(last) && cur.length >= 2)) { groups.push(cur); cur = []; }
+      if (cur.length >= (p.group ?? 3) || ".?!".includes(last) || (",:".includes(last) && cur.length >= 2)) { groups.push(cur); cur = []; }
     }
     if (cur.length) groups.push(cur);
     const spans = groups.map((g, i) => {
@@ -35,7 +35,7 @@ HF.el.captions = {
       box.style.transform = `scale(${fit * (0.82 + 0.18 * back)})`;
       box.querySelectorAll("[data-k]").forEach((el) => {
         const w = s.g[+el.dataset.k];
-        el.style.color = w.start - 0.03 <= t && t < Math.max(w.end, w.start + 0.12) ? HF.theme.yellow : HF.theme.white;
+        el.style.color = w.start - 0.03 <= t && t < Math.max(w.end, w.start + 0.12) ? HF.col(p.active, "yellow") : HF.col(p.base, "white");   // active/base : couleurs du mot dit / des autres (ép. 7 : blanc / gris, l'orange reste au sujet)
       });
     });
   },

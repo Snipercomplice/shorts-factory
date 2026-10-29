@@ -1,0 +1,786 @@
+{
+ "id": "en_ep06_holo",
+ "title": "What burns more gas, the A/C or open windows?",
+ "fps": 60,
+ "theme": {
+  "bg": "#0b111b",
+  "bg2": "#16233a",
+  "yellow": "#FF6B1A",
+  "cyan": "#38d6ff"
+ },
+ "overlays": [
+  "captions",
+  "vignette",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 560,
+  "max_chars": 14
+ },
+ "sound": {
+  "auto": "sobre",
+  "music": {
+   "file": "music_1_steel_and_seething",
+   "peak_in_file": 27.0,
+   "peak_at": {
+    "word": "hit",
+    "line": "suivant"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6
+  },
+  "cues": [
+   {
+    "sfx": "zap",
+    "at": 0.0,
+    "dur": 1.6,
+    "gain": 0.5
+   },
+   {
+    "sfx": "hum",
+    "at": 0.0,
+    "dur": 3.4,
+    "gain": 0.3
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "down",
+     "line": "hook",
+     "offset": -0.15
+    },
+    "dur": 0.8,
+    "gain": 0.6
+   },
+   {
+    "sfx": "wind",
+    "at": {
+     "line": "parachute"
+    },
+    "dur": 8.6,
+    "gain": 0.5
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "twenty",
+     "line": "soufflerie",
+     "offset": -1.3
+    },
+    "dur": 1.3,
+    "gain": 0.5
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "twenty",
+     "line": "soufflerie",
+     "offset": -0.04
+    },
+    "gain": 0.85
+   },
+   {
+    "sfx": "hiss",
+    "at": {
+     "line": "essence"
+    },
+    "dur": 2.5,
+    "gain": 0.25
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "your",
+     "line": "ville",
+     "nth": 0,
+     "offset": -0.15
+    },
+    "dur": 0.6,
+    "gain": 0.4
+   },
+   {
+    "sfx": "tick",
+    "at": {
+     "word": "your",
+     "line": "ville",
+     "nth": 0,
+     "offset": 0.1
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "use",
+     "line": "retenir",
+     "offset": -0.15
+    },
+    "dur": 0.6,
+    "gain": 0.4
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "hit",
+     "line": "suivant",
+     "offset": -1.8
+    },
+    "dur": 1.8,
+    "gain": 0.5
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "hit",
+     "line": "suivant",
+     "offset": -0.04
+    },
+    "gain": 0.95
+   }
+  ]
+ },
+ "background": {
+  "type": "holo3d",
+  "variant": "Torched Graphite",
+  "bloom": 0.4,
+  "shots": [
+   {
+    "id": "accroche",
+    "at": 0,
+    "cam": {
+     "preset": "hero",
+     "dist": 10.2
+    },
+    "cam_to": {
+     "preset": "hero",
+     "dist": 8.4
+    },
+    "move_dur": 3.0,
+    "lights": 1,
+    "lights_at": 0.8,
+    "flash_at": [
+     0.9
+    ],
+    "flash": 0.55,
+    "pool": 1,
+    "grid": 0.5,
+    "window": 0,
+    "look": "solid",
+    "scan_at": 0.0,
+    "scan_dur": 0.9,
+    "scan_from": "xray",
+    "air": 0.45,
+    "air_speed": 7,
+    "key": 0.9
+   },
+   {
+    "id": "vitre",
+    "at": {
+     "word": "windows",
+     "line": "hook",
+     "offset": -0.12
+    },
+    "cam": {
+     "preset": "door",
+     "dist": 5.2
+    },
+    "cam_to": {
+     "preset": "door",
+     "dist": 4.4
+    },
+    "lights": 1,
+    "window": 1,
+    "window_at": {
+     "word": "down",
+     "line": "hook",
+     "offset": -0.05
+    },
+    "window_dur": 0.55,
+    "flash_at": [
+     {
+      "word": "down",
+      "line": "hook"
+     }
+    ],
+    "flash": 0.35,
+    "air": 0.6,
+    "air_speed": 9,
+    "swirl": 1,
+    "fx_in": 0.5,
+    "swirl_at": {
+     "word": "down",
+     "line": "hook",
+     "offset": -0.05
+    }
+   },
+   {
+    "id": "parachute",
+    "at": {
+     "line": "parachute"
+    },
+    "cam": "rear34_high",
+    "cam_to": "rear34",
+    "move_dur": 3.4,
+    "look": "xray",
+    "scan_at": {
+     "line": "parachute"
+    },
+    "scan_dur": 0.8,
+    "scan_from": "solid",
+    "window": 1,
+    "air": 1,
+    "air_speed": 14,
+    "swirl": 1,
+    "fx_in": 0.8,
+    "lights": 0.4
+   },
+   {
+    "id": "soufflerie",
+    "at": {
+     "line": "soufflerie"
+    },
+    "cam": {
+     "preset": "side",
+     "dist": 11.0
+    },
+    "cam_to": {
+     "preset": "side",
+     "dist": 9.8,
+     "yaw": 80
+    },
+    "move_dur": 2.4,
+    "look": "solid",
+    "window": 1,
+    "air": 1,
+    "air_speed": 16,
+    "swirl": 0.6,
+    "tunnel": 1,
+    "grid": 1,
+    "lights": 0.8
+   },
+   {
+    "id": "chiffre",
+    "at": {
+     "word": "drag",
+     "line": "soufflerie",
+     "offset": -0.15
+    },
+    "cam": {
+     "preset": "rear34",
+     "dist": 9.6,
+     "pitch": 12
+    },
+    "cam_to": {
+     "preset": "rear34",
+     "dist": 8.4,
+     "pitch": 10
+    },
+    "move_dur": 2.0,
+    "look": "solid",
+    "window": 1,
+    "air": 1,
+    "air_speed": 16,
+    "swirl": 0.8,
+    "tunnel": 1,
+    "grid": 1,
+    "lights": 0.8,
+    "slow": [
+     {
+      "at": {
+       "word": "went",
+       "line": "soufflerie"
+      },
+      "dur": 1.9,
+      "factor": 0.18
+     }
+    ],
+    "flash_at": [
+     {
+      "word": "twenty",
+      "line": "soufflerie"
+     }
+    ],
+    "flash": 0.8,
+    "shake_at": [
+     {
+      "word": "twenty",
+      "line": "soufflerie"
+     }
+    ],
+    "shake": 0.05
+   },
+   {
+    "id": "moteur",
+    "at": {
+     "line": "essence"
+    },
+    "cam": {
+     "preset": "hood",
+     "dist": 6.6,
+     "pitch": 16
+    },
+    "cam_to": {
+     "preset": "hood",
+     "dist": 5.6,
+     "pitch": 14
+    },
+    "move_dur": 2.8,
+    "look": "solid",
+    "window": 1,
+    "heat": 1,
+    "fx_in": 0.4,
+    "air": 0.6,
+    "air_speed": 14,
+    "tunnel": 0.3,
+    "grid": 0.5,
+    "lights": 1,
+    "key": 0.8
+   },
+   {
+    "id": "ville",
+    "at": {
+     "line": "ville"
+    },
+    "cam": {
+     "preset": "hero",
+     "dist": 10.4
+    },
+    "cam_to": {
+     "preset": "hero",
+     "dist": 9.2
+    },
+    "move_dur": 2.5,
+    "look": "solid",
+    "window": 1,
+    "air": 0.35,
+    "air_speed": 3.5,
+    "city": 1,
+    "grid": 0.4,
+    "lights": 1,
+    "fade_in": 0
+   },
+   {
+    "id": "clim",
+    "at": {
+     "word": "your",
+     "line": "ville",
+     "nth": 0,
+     "offset": -0.12
+    },
+    "cam": {
+     "preset": "door",
+     "pitch": 22,
+     "dist": 5.6,
+     "yaw": 60
+    },
+    "cam_to": {
+     "preset": "door",
+     "pitch": 18,
+     "dist": 5.0,
+     "yaw": 66
+    },
+    "move_dur": 1.4,
+    "look": "xray",
+    "focus": [
+     "dash"
+    ],
+    "pulse": 1,
+    "window": 0,
+    "window_at": {
+     "word": "your",
+     "line": "ville",
+     "nth": 0
+    },
+    "window_dur": 0.5,
+    "cold": 1,
+    "heat": 0.5,
+    "fx_in": 0.4,
+    "city": 1,
+    "grid": 0.4
+   },
+   {
+    "id": "regle_ville",
+    "at": {
+     "line": "retenir"
+    },
+    "cam": {
+     "preset": "hero_tight",
+     "yaw": 40,
+     "dist": 8.2
+    },
+    "cam_to": {
+     "preset": "hero_tight",
+     "yaw": 32,
+     "dist": 7.4
+    },
+    "move_dur": 2.0,
+    "look": "solid",
+    "window": 1,
+    "window_at": {
+     "word": "down",
+     "line": "retenir",
+     "offset": -0.1
+    },
+    "window_dur": 0.5,
+    "window_from": 0,
+    "city": 1,
+    "grid": 0.4,
+    "lights": 1,
+    "air": 0.3,
+    "air_speed": 3.5
+   },
+   {
+    "id": "regle_autoroute",
+    "at": {
+     "word": "use",
+     "line": "retenir",
+     "offset": -0.12
+    },
+    "cam": {
+     "preset": "side",
+     "dist": 10.6,
+     "yaw": 96
+    },
+    "cam_to": {
+     "preset": "side",
+     "dist": 9.6,
+     "yaw": 88
+    },
+    "move_dur": 1.1,
+    "look": "solid",
+    "window": 0,
+    "window_from": 1,
+    "window_at": {
+     "word": "use",
+     "line": "retenir"
+    },
+    "window_dur": 0.5,
+    "air": 1,
+    "air_speed": 16,
+    "tunnel": 0.7,
+    "grid": 0.8,
+    "lights": 0.8
+   },
+   {
+    "id": "choc",
+    "at": {
+     "line": "suivant"
+    },
+    "cam": {
+     "preset": "wall",
+     "dist": 13.0,
+     "tx": 2.0
+    },
+    "cam_to": {
+     "preset": "wall",
+     "dist": 11.0,
+     "tx": 4.0
+    },
+    "move_dur": 4.0,
+    "look": "solid",
+    "window": 0,
+    "wall": 1,
+    "city": 0.5,
+    "grid": 0.6,
+    "lights": 1,
+    "air": 0.6,
+    "air_speed": 8,
+    "drive": 1.9,
+    "drive_at": {
+     "word": "why",
+     "line": "suivant"
+    },
+    "flash_at": [
+     {
+      "word": "hit",
+      "line": "suivant"
+     }
+    ],
+    "flash": 0.95,
+    "shake_at": [
+     {
+      "word": "hit",
+      "line": "suivant"
+     }
+    ],
+    "shake": 0.08,
+    "stop_at": {
+     "word": "hit",
+     "line": "suivant",
+     "offset": -0.02
+    }
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "accroche",
+   "elements": [
+    {
+     "type": "text",
+     "y": 300,
+     "lines": [
+      {
+       "text": "A/C OR WINDOWS?",
+       "size": 100,
+       "weight": 900,
+       "at": 0,
+       "instant": true,
+       "color": "white"
+      },
+      {
+       "text": "WHICH WASTES **MORE GAS?**",
+       "size": 64,
+       "weight": 900,
+       "at": 0,
+       "instant": true,
+       "color": "text2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitre",
+   "from": {
+    "word": "windows",
+    "line": "hook",
+    "offset": -0.12
+   },
+   "elements": [
+    {
+     "type": "callout",
+     "anchor": "window_r",
+     "text": "WINDOWS DOWN",
+     "at": {
+      "word": "down",
+      "line": "hook"
+     },
+     "dx": 250,
+     "dy": -230
+    }
+   ]
+  },
+  {
+   "id": "parachute",
+   "from": {
+    "line": "parachute"
+   },
+   "elements": [
+    {
+     "type": "pop",
+     "text": "PARACHUTE",
+     "color": "yellow",
+     "y": 330,
+     "size": 110,
+     "at": {
+      "word": "parachute",
+      "line": "parachute",
+      "offset": -0.05
+     }
+    }
+   ]
+  },
+  {
+   "id": "soufflerie",
+   "from": {
+    "line": "soufflerie"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 300,
+     "lines": [
+      {
+       "text": "WIND TUNNEL",
+       "size": 96,
+       "weight": 900,
+       "at": {
+        "word": "wind",
+        "line": "soufflerie",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chiffre",
+   "from": {
+    "word": "drag",
+    "line": "soufflerie",
+    "offset": -0.15
+   },
+   "elements": [
+    {
+     "type": "hud",
+     "from": 0,
+     "to": 20,
+     "prefix": "+",
+     "unit": "%",
+     "label": "DRAG",
+     "y": 330,
+     "size": 250,
+     "at": {
+      "word": "drag",
+      "line": "soufflerie"
+     },
+     "hit_at": {
+      "word": "twenty",
+      "line": "soufflerie",
+      "offset": -0.02
+     }
+    }
+   ]
+  },
+  {
+   "id": "moteur",
+   "from": {
+    "line": "essence"
+   },
+   "elements": [
+    {
+     "type": "callout",
+     "anchor": "hood",
+     "text": "ENGINE",
+     "at": {
+      "word": "engine",
+      "line": "essence"
+     },
+     "out": {
+      "word": "gas",
+      "line": "essence",
+      "offset": -0.1
+     },
+     "dx": 260,
+     "dy": -220
+    },
+    {
+     "type": "pop",
+     "text": "MORE GAS",
+     "color": "yellow",
+     "y": 330,
+     "size": 120,
+     "at": {
+      "word": "gas",
+      "line": "essence",
+      "offset": -0.05
+     }
+    }
+   ]
+  },
+  {
+   "id": "ville",
+   "from": {
+    "line": "ville"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 300,
+     "lines": [
+      {
+       "text": "IN TOWN",
+       "size": 100,
+       "weight": 900,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clim",
+   "from": {
+    "word": "your",
+    "line": "ville",
+    "nth": 0,
+    "offset": -0.12
+   },
+   "elements": [
+    {
+     "type": "pop",
+     "text": "A/C = MORE FUEL",
+     "color": "cyan",
+     "y": 330,
+     "size": 96,
+     "at": {
+      "word": "wastes",
+      "line": "ville",
+      "offset": -0.05
+     }
+    }
+   ]
+  },
+  {
+   "id": "retenir",
+   "from": {
+    "line": "retenir"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 280,
+     "lines": [
+      {
+       "text": "TOWN → **WINDOWS**",
+       "size": 84,
+       "weight": 900,
+       "at": 0
+      },
+      {
+       "text": "HIGHWAY → **A/C**",
+       "size": 84,
+       "weight": 900,
+       "at": {
+        "word": "use",
+        "line": "retenir"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suivant",
+   "from": {
+    "line": "suivant"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 300,
+     "lines": [
+      {
+       "text": "NEXT:",
+       "size": 64,
+       "weight": 900,
+       "at": 0,
+       "color": "text2"
+      },
+      {
+       "text": "30 MPH CRASH",
+       "size": 96,
+       "weight": 900,
+       "at": {
+        "word": "thirty",
+        "line": "suivant"
+       }
+      },
+      {
+       "text": "= **3-STORY FALL?**",
+       "size": 96,
+       "weight": 900,
+       "at": {
+        "word": "three",
+        "line": "suivant"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

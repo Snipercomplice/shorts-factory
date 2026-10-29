@@ -79,12 +79,26 @@ Si un mot est introuvable, `build.mjs` s'arrête et dit lequel.
 | `car` | `x`, `y`, `scale`, `speed`, `air`, `changes: [{ at, speed, air, duration }]` | Voiture de profil sur l'autoroute, flux d'air sur le toit et pression à l'avant. |
 | `holo` | `y`, `scale`, `cam: { yaw, pitch, dist }`, `spin`, `wheels`, `air`, `swirl`, `cold`, `changes: [{ at, yaw, pitch, dist, air, swirl, cold, duration }]`, `highlight: [{ part, at, out, label, lx, ly }]`, `fade` | Voiture « hologramme » filaire en 3D (sans bibliothèque), aux couleurs de la marque. `part` : `body`, `windows`, `wheels`, `engine`, `ac`. Une pièce allumée efface les autres ; `label` la nomme avec un trait. `air` : air sur la caisse, `swirl` : remous par les vitres, `cold` : souffle de la clim. Règle : un objet par plan, une pièce allumée, un fait. |
 | `endcard` | `button`, `next`, `color` | Bouton « ABONNE-TOI » (y=1000) et annonce de la suite (y=1110). |
+| `hud` | `from`, `to`, `prefix`, `unit`, `label`, `at`, `hit_at`, `out`, `y`, `size` | Compteur qui file puis freine pour tomber sur `to` exactement à `hit_at` (impact, pulsation, barre). Pensé pour la scène 3D. |
+| `callout` | `anchor`, `text`, `at`, `out`, `dx`, `dy`, `color` | Étiquette reliée par un trait à une pièce de la voiture 3D (`engine`, `hood`, `window_r`, `dash`, `seats`, `ac`…), qui suit la caméra. |
+
+**Fond 3D (`background`).** `"background": { "type": "holo3d", "shots": [...] }` pose une scène three.js (vraie voiture
+glTF, sol miroir, rayons X, air, décor) sous tous les plans 2D, découpée en plans 3D indépendants. C'est la direction
+visuelle de la série depuis l'épisode 6 : format, cadrages, règles de style et procédure dans
+[holo3d/README.md](holo3d/README.md), [holo3d/STYLE.md](holo3d/STYLE.md), [holo3d/PROCEDURE.md](holo3d/PROCEDURE.md).
+Le rendu complet se fait sur le Mac (GPU) ; le cloud sert aux images clés (`holo3d/shoot.mjs`).
 
 Sous-titres, grille, poussières, vignette et grain sont des calques communs, posés au-dessus de tous les plans. Les transitions ne les déforment donc pas. Les sous-titres reprennent le style des épisodes 1 et 2 : mot prononcé en jaune, taille 62, y=1270.
 
 **Bruitages.** Ils sont placés automatiquement : un souffle à chaque changement de plan, un tic à chaque chapitre, un impact à chaque `pop` et une montée avant le carton de fin. `sound.cues` en ajoute d'autres. Les sons disponibles sont `whoosh`, `impact`, `tick`, `riser`, `hiss`, `hum` et `wind`, chacun réglable avec `at`, `gain` et `dur`. `"auto": false` coupe les repères automatiques. `"auto": "sobre"` ne garde que l'impact des `pop` et le souffle des transitions par shader : ni tic de chapitre, ni montée avant la fin, ni souffle sur les simples fondus (leçon de Melvynx/video-agent-skills : un son à chaque entrée lasse, 2 à 4 sons par short suffisent).
 
-**Musique.** `sound.music` change la nappe : `progression` (0 : ré m–si♭–fa–do, celle des épisodes 1 à 3 ; 1 : la m–fa–do–sol ; 2 : mi m–do–sol–ré ; 3 : ré m–la m–si♭–do), `transpose` (en demi-tons), `bpm` (76 par défaut) et `seed`. Sans `music`, rien ne change. À 10 shorts par jour, ne jamais reprendre les réglages du short précédent.
+**Pack son.** Avec le pack de fichiers libres (`/mnt/project-files/son/pack_v1/norm`, ou `SOUND_PACK=…`),
+`sound.music` prend un morceau calé sur un mot : `{ "file": "music_1_steel_and_seething", "peak_in_file": 27.0, "peak_at": { "word": "hit", "line": "suivant" } }` ;
+chaque repère prend un fichier du pack par type (`whoosh`, `impact`, `riser`, `hum`, `wind`, `zap`, `glitch`, `tick`, en
+alternance) ou un `file` explicite ; `sound.py` écrit `build/<id>/credits.txt` (crédits CC BY pour la description).
+Sans pack, tout est synthétisé comme avant.
+
+**Musique synthétisée.** `sound.music` change la nappe : `progression` (0 : ré m–si♭–fa–do, celle des épisodes 1 à 3 ; 1 : la m–fa–do–sol ; 2 : mi m–do–sol–ré ; 3 : ré m–la m–si♭–do), `transpose` (en demi-tons), `bpm` (76 par défaut) et `seed`. Sans `music`, rien ne change. À 10 shorts par jour, ne jamais reprendre les réglages du short précédent.
 
 ## Ajouter un élément
 

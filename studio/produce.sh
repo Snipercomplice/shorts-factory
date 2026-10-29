@@ -9,6 +9,7 @@ EP="$(cd "$1" && pwd)"
 ID="$(node -p "require('$EP/episode.json').id")"
 BUILD="$ROOT/build/$ID"; OUT="$ROOT/exports/$ID"
 PY="${PYTHON:-python3}"   # sound.py et mix.py ont besoin de numpy : sur le Mac, le Python du venv chatterbox
+export SOUND_PACK="${SOUND_PACK:-}"   # pack son libre (défaut : /mnt/project-files/son/pack_v1/norm s'il existe, sinon synthèse)
 mkdir -p "$OUT"
 bash "$ROOT/studio/render.sh" "$EP" "$BUILD/muet.mp4"
 "$PY" "$ROOT/studio/sound.py" "$BUILD/sound.json" "$BUILD/musique.wav" "$BUILD/sfx.wav"
@@ -20,3 +21,4 @@ else
     -filter_complex "[0:a]volume=-12dB[m];[1:a]volume=-9dB[s];[m][s]amix=inputs=2:normalize=0" "$BUILD/mix.wav"
 fi
 bash "$ROOT/tools/export.sh" "$BUILD/muet.mp4" "$BUILD/mix.wav" "$ID" "$OUT"
+[ -f "$BUILD/credits.txt" ] && { cp "$BUILD/credits.txt" "$OUT/credits.txt"; echo "crédits à mettre en description : $OUT/credits.txt"; } || true

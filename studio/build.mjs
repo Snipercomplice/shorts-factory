@@ -63,8 +63,11 @@ const THEME = { bg: "#07090f", bg2: "#1a2440", cyan: "#38d6ff", blue: "#2f7bff",
   yellow: "#ffd23f", red: "#ff3b3b", white: "#f7f7fc", text2: "#b3bdcc", smoke: "#8b93a3" };
 // langue : séparateurs des nombres (« 3,3 » en français, « 3.3 » en anglais)
 const lang = ep.lang || (fs.existsSync(path.join(epDir, "script.json")) && read("script.json").lang) || "fr";
+// fond 3D (hologramme) : ses plans ont leurs propres heures (« at », « *_at »), résolues depuis 0
+const background = ep.background ? resolve(ep.background, 0, "background") : null;
 const data = { id: ep.id, lang, total, fps: ep.fps ?? 60, theme: { ...THEME, ...(ep.theme || {}) }, words, shots,
-  captions: ep.captions || {}, overlays: ep.overlays };
+  captions: ep.captions || {}, overlays: ep.overlays, background, steps: ep.steps ? resolve(ep.steps, 0, "steps") : undefined,
+  gauge: ep.gauge ? resolve(ep.gauge, 0, "gauge") : undefined, meter: ep.meter ? resolve(ep.meter, 0, "meter") : undefined };
 // SAFE_ZONE=1 : ajoute le calque de contrôle de la zone sûre (rendu brouillon seulement)
 if (process.env.SAFE_ZONE) data.overlays = [...(ep.overlays || ["grid", "dust", "captions", "vignette", "grain"]), "safezone"];
 
@@ -82,6 +85,16 @@ for (const f of ["InterDisplay-Bold.otf", "InterDisplay-ExtraBold.otf", "InterDi
 for (const f of ["core.js", "base.css"]) fs.copyFileSync(path.join(STUDIO, "runtime", f), path.join(out, "runtime", f));
 const elements = fs.readdirSync(path.join(STUDIO, "runtime", "elements")).filter((f) => f.endsWith(".js")).sort();
 for (const f of elements) fs.copyFileSync(path.join(STUDIO, "runtime", "elements", f), path.join(out, "runtime", "elements", f));
+// scène hologramme : three.js regroupé par esbuild + modèle 3D (téléchargé par studio/holo3d/get_models.sh)
+if (background && background.type === "holo3d") {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, [path.join(STUDIO, "holo3d", "bundle.mjs"), path.join(out, "runtime", "elements", "zz_holo3d.js")], { stdio: "inherit" });
+  elements.push("zz_holo3d.js");
+  const mdl = path.join(STUDIO, "holo3d", "models");
+  if (!fs.existsSync(path.join(mdl, background.model || "CarConcept.glb"))) throw new Error("modèle 3D absent : lancer bash studio/holo3d/get_models.sh");
+  fs.mkdirSync(path.join(out, "assets", "models"), { recursive: true });
+  fs.copyFileSync(path.join(mdl, background.model || "CarConcept.glb"), path.join(out, "assets", "models", background.model || "CarConcept.glb"));
+}
 const html = fs.readFileSync(path.join(STUDIO, "runtime", "index.html"), "utf8")
   .replace("{{TOTAL}}", total).replace("{{FPS}}", data.fps)
   .replace("<!--ELEMENTS-->", elements.map((f) => `<script src="runtime/elements/${f}"></script>`).join("\n    "));
@@ -118,8 +131,15 @@ if (snd.auto === "sobre") {
   });
 }
 for (const [k, c] of (snd.cues || []).entries()) cues.push(resolve(c, 0, `bruitage ${k}`));
+// fond 3D : un souffle sur chaque coupe de caméra (charte son), sauf si l'épisode en met déjà un à cet instant
+if (background?.type === "holo3d" && snd.auto !== false) {
+  for (const sh of background.shots.slice(1)) {
+    if (!cues.some((c) => c.sfx === "whoosh" && Math.abs(c.at - sh.at) < 0.4)) cues.push({ sfx: "whoosh", at: sh.at - 0.12, gain: 0.35, dur: 0.6 });
+  }
+}
 const pulseFrom = snd.pulse_from != null ? resolve({ at: snd.pulse_from }, 0, "pulse_from").at : (shots[1]?.start ?? 0);
-fs.writeFileSync(path.join(out, "sound.json"), JSON.stringify({ total, pulse_from: pulseFrom, music: snd.music || {}, cues: cues.sort((a, b) => a.at - b.at) }, null, 1));
+const music = resolve(snd.music || {}, 0, "music");   // peak_at peut être un mot
+fs.writeFileSync(path.join(out, "sound.json"), JSON.stringify({ total, pulse_from: pulseFrom, music, bank: snd.bank, cues: cues.sort((a, b) => a.at - b.at) }, null, 1));
 
 console.log(`${ep.id} : ${shots.length} plans, ${total} s, ${cues.length} bruitages → ${out}`);
 for (const s of shots) console.log(`  ${s.start.toFixed(2).padStart(6)}  ${s.id}  (${s.elements.map((e) => e.type).join(", ")})`);
