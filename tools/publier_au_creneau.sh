@@ -11,6 +11,7 @@
 #      (avance rapide seulement ; refusé = réessai à la tournée suivante) ;
 #   2. exports : pour chaque épisode validé sans exports/<id>/ ici, récupère la branche tmp/export-<id>
 #      (git archive : rien n'entre dans l'index, exports/ reste hors git) ;
+#      puis supprime tmp/export-<id> des épisodes publiés sur les trois plateformes ;
 #   3. YouTube (Upload-Post, programme lui-même), Facebook (programme lui-même), Instagram (publie à l'heure).
 # Garde-fous dans chaque script : épisode au-delà de « video_validee » avec publish_at, jamais deux fois
 # (identifiant noté dans statut.json), créneau raté de plus de 6 h = rien.
@@ -49,6 +50,13 @@ if [ -z "$SANS_SYNC" ]; then
     else
       echo "$eid : validé mais pas d'exports (branche tmp/export-$eid absente)"
     fi
+  done
+  # nettoyage : la branche d'exports d'un épisode publié partout (YouTube, Facebook, Instagram) est supprimée
+  for st in episodes/*/statut.json; do
+    eid=$(basename "$(dirname "$st")")
+    grep -q '"instagram_id"' "$st" && grep -q '"facebook_id"' "$st" && grep -Eq '"youtube_(url|request)"' "$st" || continue
+    git ls-remote --exit-code -q origin "refs/heads/tmp/export-$eid" >/dev/null 2>&1 || continue
+    git push -q origin --delete "tmp/export-$eid" && echo "$eid : publié partout, branche tmp/export-$eid supprimée"
   done
 fi
 
