@@ -67,3 +67,33 @@ HF.el.callout = {
     };
   },
 };
+
+// Barre d'étapes (calque global, v3 29/10) : le spectateur sait où il en est dans l'explication.
+// episode.json → "steps": { "y": 1640, "items": [{ "label": "WINDOWS DOWN", "at": {word…} }, …] }, et "steps" dans "overlays".
+// Étape en cours = accent + pastille pleine ; étapes passées = blanches ; à venir = grises. La ligne se remplit.
+HF.el.steps = {
+  mount(layer, p) {
+    const items = p.items || [], y = p.y ?? 1640, n = items.length, x0 = 120, x1 = 960, acc = HF.col(p.color, "yellow");
+    if (!n) return;
+    const xs = items.map((_, i) => (n === 1 ? (x0 + x1) / 2 : x0 + (i * (x1 - x0)) / (n - 1)));
+    const svg = HF.svg("svg", { width: 1080, height: 160, viewBox: "0 0 1080 160", style: `position:absolute;left:0;top:${y - 40}px;overflow:visible` }, layer);
+    HF.svg("rect", { x: x0, y: 37, width: x1 - x0, height: 6, rx: 3, fill: "rgba(255,255,255,0.18)" }, svg);
+    const bar = HF.svg("rect", { x: x0, y: 37, width: 0, height: 6, rx: 3, fill: acc }, svg);
+    const dots = xs.map((x) => HF.svg("circle", { cx: x, cy: 40, r: 13, fill: "#1b2232", stroke: "rgba(255,255,255,0.35)", "stroke-width": 3 }, svg));
+    const labs = items.map((it, i) => { const tx = HF.svg("text", { x: xs[i], y: 92, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "rgba(255,255,255,0.4)", style: "font-family:inherit;letter-spacing:1px" }, svg); tx.textContent = it.label; return tx; });
+    const t0 = items[0].at ?? 0;
+    HF.onTick((t) => {
+      svg.style.opacity = HF.clamp((t - t0 + 0.3) / 0.3);
+      let cur = -1; for (let i = 0; i < n; i++) if (t >= items[i].at) cur = i;
+      // remplissage de la ligne jusqu'à l'étape en cours, glissé sur 0,4 s
+      const xi = cur < 0 ? x0 : xs[cur], xp = cur <= 0 ? x0 : xs[cur - 1], u = cur < 0 ? 0 : HF.clamp((t - items[cur].at) / 0.4);
+      bar.setAttribute("width", Math.max(0, xp + (xi - xp) * (1 - Math.pow(1 - u, 3)) - x0));
+      for (let i = 0; i < n; i++) {
+        const on = i === cur, done = i < cur;
+        dots[i].setAttribute("fill", on ? acc : done ? "#f7f7fc" : "#1b2232");
+        dots[i].setAttribute("r", on ? 13 + 5 * (1 - u) + 2 : 13);
+        labs[i].setAttribute("fill", on ? acc : done ? "#f7f7fc" : "rgba(255,255,255,0.4)");
+      }
+    });
+  },
+};

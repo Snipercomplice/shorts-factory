@@ -6,12 +6,13 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { loadCar, setCar } from "./car.js";
 import { Air } from "./air.js";
+import { Flow } from "./flow.js";
 import { Env } from "./env.js";
 import { Post } from "./post.js";
 import { placeCamera } from "./camera.js";
 import { clamp, ease, remap, speedAt, decay, lerp } from "./util.js";
 
-const DEFAULTS = { look: "solid", focus: [], window: 0, window_dur: 0.7, lights: 0.35, air: 0, air_speed: 11, swirl: 0, cold: 0, heat: 0,
+const DEFAULTS = { flow: 0, flow_open: 0, flow_speed: 2.2, look: "solid", focus: [], window: 0, window_dur: 0.7, lights: 0.35, air: 0, air_speed: 11, swirl: 0, cold: 0, heat: 0,
   tunnel: 0, city: 0, wall: 0, grid: 0.5, pool: 0.7, drift: 0.6, move: "soft", exposure: 1, bloom: null, scan_dur: 0.9, ac: 0, pulse: 0, rim: 1, key: 1, reflect: 0.32 };
 
 HF.el.holo3d = {
@@ -30,7 +31,7 @@ HF.el.holo3d = {
     const bgc = document.createElement("canvas"); bgc.width = 270; bgc.height = 480;
     const g2 = bgc.getContext("2d"); g2.fillStyle = theme.bg; g2.fillRect(0, 0, 270, 480);
     const rg = g2.createRadialGradient(135, 250, 10, 135, 250, 300);
-    rg.addColorStop(0, "rgba(255,120,50,0.22)"); rg.addColorStop(0.35, "rgba(60,40,30,0.18)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+    const gl = p.bg_glow ?? 1; rg.addColorStop(0, `rgba(255,120,50,${0.22 * gl})`); rg.addColorStop(0.35, `rgba(60,40,30,${0.18 * gl})`); rg.addColorStop(1, "rgba(0,0,0,0)");
     g2.fillStyle = rg; g2.fillRect(0, 0, 270, 480);
     const bgTex = new THREE.CanvasTexture(bgc); bgTex.colorSpace = THREE.SRGBColorSpace;
     scene.background = bgTex;
@@ -39,7 +40,7 @@ HF.el.holo3d = {
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = p.env ?? 0.55;
     const camera = new THREE.PerspectiveCamera(48, W / H, 0.1, 200);
-    const env = new Env(scene, theme, { w: Math.round(W * scale / 2), h: Math.round(H * scale / 2) }), air = new Air(scene, theme);
+    const env = new Env(scene, theme, { w: Math.round(W * scale / 2), h: Math.round(H * scale / 2), fill: p.fill }), air = new Air(scene, theme), flow = new Flow(scene, theme);
     const post = new Post(renderer, scene, camera, Math.round(W * scale), Math.round(H * scale), p);
     const shots = (p.shots || []).slice().sort((a, b) => a.at - b.at);
     if (!shots.length || shots[0].at > 0) shots.unshift({ id: "_debut", at: 0, cam: "hero" });
@@ -77,6 +78,10 @@ HF.el.holo3d = {
       s.air_speed = sh.air_speed; s.lights = sh.lights * (sh.lights_at != null ? ease.soft((t - sh.lights_at) / 0.3) : 1); s.tunnel = sh.tunnel; s.city = sh.city; s.wall = sh.wall; s.grid = sh.grid; s.pool = sh.pool; s.rim = sh.rim;
       s.pulse = sh.pulse ? 0.5 + 0.5 * Math.sin(t * 9) : 0;
       s.ac = sh.ac;
+      // lignes d'air (v3) : flow monte avec fx_in ; flow_open monte à flow_open_at (sinon début du plan) en 0,8 s
+      s.flow = sh.flow * fin;
+      const fo0 = sh.flow_open_from ?? 0, foa = sh.flow_open_at ?? sh.at;
+      s.flow_open = lerp(fo0, sh.flow_open, ease.inout((t - foa) / 0.8));
       // ralentis : temps particules + facteur instantané
       const slows = (sh.slow || []).map((x) => ({ at: x.at ?? sh.at, dur: x.dur ?? 1, factor: x.factor ?? 0.15 }));
       s.tp = remap(t, slows); s.speedK = speedAt(t, slows);
@@ -97,7 +102,8 @@ HF.el.holo3d = {
     function draw(t) {
       if (!car) return;
       const s = stateAt(t);
-      setCar(car, { look: s.look, focus: s.focus, window: s.window, lights: s.lights, scan: s.scan, wheel_angle: s.wheel_angle, x: s.x, ac: s.ac, pulley_angle: s.pulley_angle, pulse: s.pulse, cabin: Math.max(s.window, s.cold, s.swirl), t });
+      setCar(car, { hide: s.shot.hide, look: s.look, focus: s.focus, window: s.window, lights: s.lights, scan: s.scan, wheel_angle: s.wheel_angle, x: s.x, ac: s.ac, pulley_angle: s.pulley_angle, pulse: s.pulse, cabin: Math.max(s.window, s.cold, s.swirl), t });
+      flow.set(s.tp, { flow: s.flow, flow_open: s.flow_open, speed: s.shot.flow_speed, x: s.x });
       air.set(s.tp, { air: s.air, air_speed: s.air_speed, swirl: s.swirl, cold: s.cold, heat: s.heat, car_x: s.x });
       env.set({ tunnel: s.tunnel, city: s.city, wall: s.wall, grid: s.grid, pool: s.pool, rim: s.rim, t, platform: s.shot.platform ?? 1, lights_k: s.shot.key, reflect: s.shot.reflect });
       env.pool.position.x = s.x;

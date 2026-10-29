@@ -197,6 +197,9 @@ export function setCar(car, s) {
   const showXray = look === "xray" || scanning;
   for (const m of car.solidMeshes) m.visible = showSolid || !!m.userData.wheel;
   car.xray.visible = showXray;
+  // pièces masquées (ex. capot ôté pour montrer la clim) : hide = ["hood", …] (clés de car.parts)
+  const hidden = new Set(s.hide || []);
+  for (const k of hidden) for (const ob of car.parts[k] || []) ob.traverse((m) => { if (m.isMesh) m.visible = false; });
   // en rayons X pur, le fantôme garde un voile et des arêtes ; la pièce clé est pleine
   const focus = new Set(s.focus || []);
   for (const f of car.focusMeshes) { f.visible = showXray && focus.has(f.userData.key); f.matrix.copy(f.userData.src.matrixWorld); }
@@ -213,7 +216,7 @@ export function setCar(car, s) {
   // roues
   for (const wh of car.wheels) wh.quaternion.copy(wh.userData.q0).multiply(_qw.setFromAxisAngle(wh.userData.axle, s.wheel_angle ?? 0));
   // clim
-  car.acGroup.visible = (s.ac ?? 0) > 0.001 && showXray;
+  car.acGroup.visible = (s.ac ?? 0) > 0.001 && (showXray || hidden.has("hood"));
   car.acPulley.rotation.x = s.pulley_angle ?? 0;
   // déplacement (le décor reste fixe, la voiture avance)
   car.group.position.x = s.x ?? 0;
