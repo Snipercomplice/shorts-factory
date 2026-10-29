@@ -70,6 +70,15 @@ Toute clé `at`, `*_at`, `from` accepte les mêmes heures que le reste du studio
 - `tunnel` (0) : soufflerie (anneaux, lignes, grille). `city` (0) : ville en fil de fer au loin. `wall` (0) : mur hologramme devant la voiture (x = 6 m) + immeuble de trois étages. `grid` (0,5) : grille au sol. `platform` (1) : plateforme graduée. `pool` (0,7) : flaque de lumière orange sous la voiture. `reflect` (0,32) : force du reflet dans le sol.
 - `key` (1) : lumière clé (baisser à 0,6-0,8 quand la caméra est près du capot). `rim` (1) : contre-jours orange. `exposure` (1), `bloom` (valeur du fond).
 
+**Coupe et mannequins (ép. 7, 29/10)**
+- `hide` : pièces masquées (`roof`, `hood_all`, `cage` = arceaux + hayon + montants, `door_r` = portière droite).
+- `cut_z` : coupe longitudinale, retire tout ce qui dépasse z = cut_z côté caméra (roues gardées). 0,68 montre les places droites de profil.
+- Fond `"dummies": true` : deux mannequins de crash-test articulés (pièce simple, `src/dummy.js`), places droites avant (gris) et arrière (accent).
+  Par plan : `dummy` (1 = visibles), `lunge` 0..1 (le corps arrière part vers le dossier avant), `push` 0..1 (le passager avant est poussé),
+  `belt` 0..1 (ceinture blanche du mannequin arrière : 0 absente, 0,3 fantôme, 1 bouclée et le corps reste à sa place).
+  Chacun va vers sa cible depuis `<clé>_from` (sinon la valeur du plan précédent) à `<clé>_at` en `<clé>_dur` s. Ancres : `dummy`, `dummy_head`, `dummy_front`.
+- Fond `wall_solid` (bloc de béton devant la grille, face à x = 5,8 : voiture arrêtée à `x` ≈ 3,5), `wall_color`, `building_color`.
+
 ### Cadrages (`cam`)
 
 Repère : voiture centrée, avant vers +x, sol y = 0. `yaw` = angle autour de la verticale depuis l'avant (0 face à la
@@ -99,6 +108,8 @@ Largeur visible ≈ 0,585 × dist (fov 55) : pour une voiture à 70 % de l'image
 |---|---|---|
 | `hud` | `from`, `to`, `prefix`, `unit`, `decimals`, `label`, `at`, `hit_at`, `out`, `y` (400), `size` (230), `color` | Compteur qui file puis freine fort pour tomber sur `to` à `hit_at` (impact + pulsation), barre de progression dessous. Le caler avec un `slow` dans le plan 3D et un `impact` dans le son. |
 | `callout` | `anchor`, `text`, `at`, `out`, `dx` (220), `dy` (−160), `color` | Étiquette reliée par un trait à une pièce de la voiture ; l'ancre suit la caméra. Ancres : `engine`, `window_r`, `window_l`, `seats`, `dash`, `wheels`, `hood`, `steering`, `ac`. L'étiquette reste dans l'image et au-dessus des sous-titres. |
+
+Calque global `gauge` (ép. 7) : jauge de hauteur en N étages à gauche, `"gauge": { at, rise_at, hit_at, out, floors, x, top, bottom, width, label }` + `"gauge"` dans `overlays`. `versus` accepte `panel: true` (fond sombre). `captions` accepte `active` / `base` (couleurs du mot dit / des autres).
 
 Les autres éléments du studio (`text`, `pop`, `counter`, `chapter`…) fonctionnent inchangés par-dessus la scène.
 
