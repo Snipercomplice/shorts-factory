@@ -2,6 +2,11 @@
 
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
+## 2026-10-29
+- Ép. 7 « Why is there an explosive inside your seat belt? » (`episodes/en_ep07_pretensioner/`) publié sur YouTube, Instagram et Facebook : premier épisode fait avec le brief unique et la chaîne pré-production → production → post-production (catalogue, texte, découpage, storyboard, 3 rendus contrôlés à 10 i/s). L'ancien ép. 7 « choc à 30 mph » (`en_ep07_crash/`) est refusé et gardé comme archive.
+- `episodes/CATALOGUE.md` : registre de ce que chaque épisode a déjà dit, à lire avant tout sujet (ép. 8 « une seule vitesse » rayé, doublon de l'ép. 5).
+- `holo3d` : enrouleur de ceinture en coupe (`src/reel.js` : charge, gaz, bobine, barre de torsion), mannequins articulés (`src/dummy.js`, mode passager seul), coupe `cut_z`, pièces masquables `cage`/`door_r`, mur plein ; runtime : jauge à zones `meter`, jauge d'étages `gauge`, `versus` en panneau, couleurs des sous-titres. Contient aussi la direction v3 « clarté » de l'ép. 6 (PR #21, non publiée).
+
 ## 2026-10-28
 - Scène 3D « hologramme » de référence (`studio/holo3d/`, fond `background: holo3d` dans `episode.json`) : vraie voiture glTF (Khronos CarConcept, CC-BY), sol miroir, rayons X en coque Fresnel, air, clim, soufflerie, ville, mur ; éléments `hud` et `callout` ; images clés sans rendu complet (`shoot.mjs`). Ép. 6 remonté en deux versions (`episodes/en_ep06_holo/`, `tiktok/`), brouillon ép. 7 selon la procédure. Règles de style et procédure « nouvel épisode en 5 étapes » (`studio/holo3d/STYLE.md`, `PROCEDURE.md`).
 - `tools/export.sh` : version TikTok en 2 passes, ≤ 9,8 Mo (import web TikTok depuis le Mac bloqué au-delà de 10 Mo) ; Instagram/Snapchat gardent 30 i/s à 8 Mbit/s.
