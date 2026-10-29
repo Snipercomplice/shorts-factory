@@ -8,6 +8,13 @@ Tu es le fil de production. Tu exécutes ce brief seul, dans l'ordre, sans reche
 Tu ne lis que le dépôt (branche ci-dessous), `/mnt/project-files/lecons.md` (règle du projet) et la fin de
 `journal.md`. Tout ce qui est utile du reste est déjà ici.
 
+## 0. Avant tout : le sujet (ajouté le 29/10 après le verdict de h sur l'ép. 7)
+Vérifier dans `episodes/CATALOGUE.md` du dépôt que le mécanisme n'a pas déjà été expliqué ni cité en passant, et que le
+sujet explique un mécanisme que le spectateur ignore (pas un conseil connu de tous). Sinon, ne pas produire : proposer un
+autre sujet du catalogue à h. Un sujet n'est jamais gardé parce que son texte ou son décor existent déjà.
+Il faut aussi une **fausse intuition** répandue à contredire (ce que le spectateur croit sur ce mécanisme) ; si on n'en
+trouve pas, le sujet est faible (ajouté le 29/10, « ok intuition » de h).
+
 ## 1. Le but, le public, le critère
 
 - **But** : un short vertical en anglais qui fait comprendre UN mécanisme de voiture à quelqu'un qui scrolle, et
@@ -21,10 +28,19 @@ Tu ne lis que le dépôt (branche ci-dessous), `/mnt/project-files/lecons.md` (r
 | Temps | Rôle | Ce que dit la voix | Ce que montre l'écran |
 |---|---|---|---|
 | 0-3 s | Accroche | Une phrase parlée, concrète, avec l'enjeu pour « you » | Le sujet concret plein cadre dès l'image 1 + la **question-titre** écrite (seule chose affichée avant d'être dite) |
-| 3-8 s | Le chiffre | Le chiffre surprenant, traduit pour « you » | L'indicateur (§4.3) prend sa valeur sur le mot ; révélation avant 8 s |
+| 3-5 s | Fausse intuition | Ce que « you » croit, dit comme une évidence partagée (« You'd think… », « Most drivers… ») : le spectateur prend parti dans sa tête | L'indicateur (§4.3) montre l'état attendu en blanc : c'est le pari du spectateur |
+| 5-8 s | Le chiffre | Le chiffre surprenant qui contredit l'intuition, traduit pour « you » | L'indicateur bascule sur le mot ; révélation avant 8 s |
 | 8-20 s | Les étapes | Le mécanisme, une étape par phrase, une seule bascule « but » | Une étape = un plan = un verbe visible ; barre d'étapes |
 | 20-25 s | Verdict | La règle à retenir, en une phrase | Image fixe ≥ 2 s, A et B côte à côte si « A ou B ? » (l'image qu'on enregistre) |
 | fin | Suite | « And next time, <question-titre exacte de l'épisode suivant>? » | « NEXT: » + la question, plan le plus spectaculaire |
+
+**Interaction subtile** (h, 29/10 : « ok intuition », « faut les faire interagir subtilement ») : on ne donne aucun
+ordre au spectateur ; il parie en silence (intuition), découvre qu'il avait tort (chiffre), vérifie au verdict. Moyens :
+« you » + une situation qu'il a vécue ; une question à laquelle il répond dans sa tête en 1 s ; l'indicateur montre son
+pari avant de basculer. Interdits : « comment below », « pause the video », « guess what », sondage ou compte à rebours
+à l'écran. La question oui/non de la description reprend le pari (« Did you think the A/C cost more? »). Source :
+thèse de D. Muller (2008, vidéos de physique : partir de l'idée reçue fait mieux apprendre qu'une explication claire
+seule). Non mesuré sur des shorts : à juger sur nos stats au bilan.
 
 Deux montages : **YouTube ≤ 30 s** (on fait celui-là d'abord) ; **TikTok/Reels 35-45 s** = mêmes plans + les
 phrases `lines_tiktok` (une preuve chiffrée en plus), fait **après** le verdict de h sur le YouTube, pour ne pas
@@ -106,6 +122,17 @@ de droite entre y 900 et 1440. Sous-titres vers y 1300-1400, barre d'étapes ≤
 
 ## 6. Déroulé et validations (ne sauter aucune porte)
 
+**Exigence de h (29/10 09:03Z)** : impactant, intelligent, facile à comprendre, **bien scénarisé** (plans, texte), workflow sans
+faille, organisé comme une chaîne de production de cinéma. Correspondance :
+- **Pré-production** = étapes 0-4 : sujet (§0, catalogue) → scénario (texte, « ok ép. N ») → découpage technique (fiche
+  de plan, étape 2) → storyboard (planche en pleine résolution, étape 4). C'est là que se joue la qualité : rien n'est
+  rendu tant que le storyboard n'est pas validé. **La porte « ok planche » ne se saute plus**, même pour gagner du
+  temps (l'ép. 7 « choc » a été refusée après qu'on l'a sautée le 29/10).
+- **Production** = étapes 5-6 : voix (la « prise de son »), rendu Mac (le « tournage »).
+- **Post-production** = étapes 7-10 : son et mixage, vérification à 10 i/s (l'« étalonnage » de contrôle), export par
+  plateforme, diffusion.
+Le casting, les repérages et la gestion des rushes RAW du cinéma n'ont pas d'équivalent ici : ne pas les inventer.
+
 | # | Étape | Où | Porte |
 |---|---|---|---|
 | 0 | Branche `claude/<fil>` depuis `origin/claude/project-thread-3l8wsd` (code v3 ; PR #21 pas encore fusionnée) | cloud | — |
@@ -122,9 +149,10 @@ de droite entre y 900 et 1440. Sous-titres vers y 1300-1400, barre d'étapes ≤
 
 ## 7. Grille de contrôle de chaque image clé (P0 = corriger avant le rendu)
 A. **Texte caché**, je décris l'image en une phrase : c'est le verbe de la voix (P0). B. Les images seules, dans
-l'ordre, racontent l'histoire ; deux voisines ne se ressemblent pas (P0). C. En 0,5 s l'œil va au point focal (P0).
+l'ordre, racontent l'histoire ; deux voisines ne se ressemblent pas (P0). C. En 0,5 s l'œil va au point focal (P0). J. Tout objet qui bouge vérifié en pleine résolution sur ses contacts : rien ne traverse un siège, un plancher, une carrosserie (P0).
 D. Une seule chose orange, et c'est ce qui coûte (P1). E. L'indicateur est là, dans l'état que la voix vient de
-dire (P0). F. Rien d'affiché que la voix n'a pas dit (P0). G. Phrase-clé lisible sur une vignette **360 px** (P0).
+dire (P0). K. Le plan de la fausse intuition montre le pari (état attendu) et le plan du chiffre le fait basculer (P1).
+F. Rien d'affiché que la voix n'a pas dit (P0). G. Phrase-clé lisible sur une vignette **360 px** (P0).
 H. Zone sûre respectée (P0). I. Aucun défaut « fait par IA » : voiture qui flotte, objet coupé au bord, titre qui
 bouge après s'être posé, lueur partout, même cadrage répété (P1).
 
