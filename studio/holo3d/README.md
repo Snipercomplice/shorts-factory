@@ -62,7 +62,7 @@ Toute clé `at`, `*_at`, `from` accepte les mêmes heures que le reste du studio
 - `lights` (0,35) : phares et feux, montée en 0,3 s à `lights_at`. `ac` (0) : compresseur de clim visible et en rotation (rayons X). `drive` (m/s) à partir de `drive_at` : la voiture avance vers +x, le décor reste fixe. `wheels` : rotation des roues (sinon suit `air_speed` ou `drive`).
 
 **Air et effets**
-- `air` (0), `air_speed` (11) : filets d'air sur la caisse, intensité et vitesse. `swirl` (0) à partir de `swirl_at` : remous dans l'habitacle par les vitres. `cold` (0) : air froid cyan depuis le tableau de bord. `heat` (0) : chaleur qui monte du capot. `fx_in` : montée progressive de ces effets au début du plan (s).
+- `air` (0), `air_speed` (11) : filets d'air sur la caisse, intensité et vitesse. `swirl` (0) à partir de `swirl_at` : remous dans l'habitacle par les vitres. `cold` (0) : air froid cyan depuis le tableau de bord. `heat` (0) : chaleur qui monte du capot. `exhaust` (0) : fumée du pot d'échappement ; `exhaust_hot` (0) la fait passer du blanc à l'orange (ép. 9). `fx_in` : montée progressive de ces effets au début du plan (s).
 - `slow` : ralentis `[{ "at": …, "dur": 1.9, "factor": 0.18 }]` (particules et roues ; la caméra et le texte continuent).
 - `flash_at` : liste d'instants de flash blanc, intensité `flash` (0,9), décroissance 60 ms. `fade_in`, `fade_out` (s) : fondu au noir.
 

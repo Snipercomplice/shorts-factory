@@ -16,7 +16,7 @@ import { makeDiff, setDiff } from "./diff.js";
 import { makeTurn, setTurn } from "./turn.js";
 import { clamp, ease, remap, speedAt, decay, lerp } from "./util.js";
 
-const DEFAULTS = { flow: 0, flow_open: 0, flow_speed: 2.2, look: "solid", focus: [], window: 0, window_dur: 0.7, lights: 0.35, air: 0, air_speed: 11, swirl: 0, cold: 0, heat: 0,
+const DEFAULTS = { flow: 0, flow_open: 0, flow_speed: 2.2, look: "solid", focus: [], window: 0, window_dur: 0.7, lights: 0.35, air: 0, air_speed: 11, swirl: 0, cold: 0, heat: 0, exhaust: 0, exhaust_hot: 0,
   tunnel: 0, city: 0, wall: 0, grid: 0.5, pool: 0.7, drift: 0.6, move: "soft", exposure: 1, bloom: null, scan_dur: 0.9, ac: 0, pulse: 0, rim: 1, key: 1, reflect: 0.32 };
 
 HF.el.holo3d = {
@@ -82,7 +82,7 @@ HF.el.holo3d = {
       s.focus = sh.focus;
       // montée progressive de l'air / des effets au début du plan (fx_in secondes)
       const fin = sh.fx_in != null ? ease.soft(u / sh.fx_in) : 1;
-      s.air = sh.air * fin; s.swirl = sh.swirl * (sh.swirl_at != null ? ease.soft((t - sh.swirl_at) / (sh.fx_in || 0.5)) : fin); s.cold = sh.cold * fin; s.heat = sh.heat * fin;
+      s.air = sh.air * fin; s.swirl = sh.swirl * (sh.swirl_at != null ? ease.soft((t - sh.swirl_at) / (sh.fx_in || 0.5)) : fin); s.cold = sh.cold * fin; s.heat = sh.heat * fin; s.exhaust = sh.exhaust; s.exhaust_hot = sh.exhaust_hot;
       s.air_speed = sh.air_speed; s.lights = sh.lights * (sh.lights_at != null ? ease.soft((t - sh.lights_at) / 0.3) : 1); s.tunnel = sh.tunnel; s.city = sh.city; s.wall = sh.wall; s.grid = sh.grid; s.pool = sh.pool; s.rim = sh.rim;
       s.pulse = sh.pulse ? 0.5 + 0.5 * Math.sin(t * 9) : 0;
       s.ac = sh.ac;
@@ -122,7 +122,7 @@ HF.el.holo3d = {
       car.group.visible = !(s.reel > 0.5 || s.diff > 0.5);   // plans « enrouleur » / « différentiel » : la pièce seule, comme un schéma
       if (turn) setTurn(turn, s.shot, s.tp, car.group.visible);
       flow.set(s.tp, { flow: s.flow, flow_open: s.flow_open, speed: s.shot.flow_speed, x: s.x });
-      air.set(s.tp, { air: s.air, air_speed: s.air_speed, swirl: s.swirl, cold: s.cold, heat: s.heat, car_x: s.x });
+      air.set(s.tp, { air: s.air, air_speed: s.air_speed, swirl: s.swirl, cold: s.cold, heat: s.heat, exhaust: s.exhaust, exhaust_hot: s.exhaust_hot, car_x: s.x });
       env.set({ tunnel: s.tunnel, city: s.city, wall: s.wall, grid: s.grid, pool: s.pool, rim: s.rim, t, platform: s.shot.platform ?? 1, lights_k: s.shot.key, reflect: s.shot.reflect });
       env.pool.position.x = s.x;
       placeCamera(camera, s.shot, t, s.end);

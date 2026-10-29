@@ -97,6 +97,10 @@ export class Air {
               float life = 2.2; float u = mod(uT * 0.8 + aSeed.x * life, life) / life;
               p = vec3(0.55 - u * 2.0, 1.05 + 0.1 * sin(aSeed.y * 6.28) - u * u * 0.45, (aSeed.z - 0.5) * 0.9 + sin(u * 5.0 + aSeed.w * 6.28) * 0.08);
               a = sin(3.14159 * u);
+            } else if (uMode > 2.5) { // fumée du pot (ép. 9) : sort à l'arrière, recule, monte et s'élargit
+              float life = 2.6; float u = mod(uT * 0.75 + aSeed.x * life, life) / life;
+              p = vec3(-2.3 - u * 1.6 - aSeed.y * 0.25, 0.32 + u * 0.35 + u * u * 1.1, 0.42 + (aSeed.z - 0.5) * (0.12 + u * 0.9));
+              a = (1.0 - u) * min(1.0, u * 8.0) * 0.6;
             } else { // chaleur moteur : monte du capot, ondule
               float life = 1.6; float u = mod(uT * 0.9 + aSeed.x * life, life) / life;
               p = vec3(1.0 + aSeed.y * 1.1 + 0.08 * sin(u * 9.0 + aSeed.w * 6.28), 0.55 + u * 1.3, (aSeed.z - 0.5) * 1.3);
@@ -116,7 +120,9 @@ export class Air {
     };
     this.swirl = mk(420, orange, 4.0, 0);
     this.cold = mk(360, cyan, 4.5, 1);
-    this.heat = mk(260, new THREE.Color("#ff7a2a"), 4.2, 2);
+    this.heat = mk(520, new THREE.Color("#ff7a2a"), 4.2, 2);
+    this.exhaust = mk(360, new THREE.Color("#e8eef6"), 11.0, 3);
+    this.white = new THREE.Color("#e8eef6"); this.hot = new THREE.Color("#ff7a2a");
   }
   // tp : temps particules ; s : { air, air_speed, swirl, cold, heat, car_x }
   set(tp, s) {
@@ -128,5 +134,8 @@ export class Air {
       pts.material.uniforms.uT.value = tp; pts.material.uniforms.uK.value = k ?? 0; pts.visible = (k ?? 0) > 0.001;
       pts.position.x = s.car_x || 0;
     }
+    // fumée du pot : blanche (matin froid), orange quand elle porte l'essence perdue (exhaust_hot 0..1)
+    const ex = this.exhaust.material.uniforms; ex.uT.value = tp; ex.uK.value = s.exhaust ?? 0; this.exhaust.visible = (s.exhaust ?? 0) > 0.001;
+    ex.uColor.value.copy(this.white).lerp(this.hot, s.exhaust_hot ?? 0); this.exhaust.position.x = s.car_x || 0;
   }
 }

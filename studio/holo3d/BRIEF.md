@@ -94,7 +94,7 @@ en-têtes de `studio/runtime/elements/hud.js` (`hud`, `callout`, `steps`, `arrow
 |---|---|
 | L'air qui glisse / entre | `flow` 0-1 (lignes à tirets blanches), `flow_open` 0-1 (lignes orange qui entrent par la vitre et font le sillage), `flow_speed` |
 | L'intérieur | `hide: ["roof"]` (toit + vitres ôtés, vue `top` ou `side`) ; `hide: ["hood_all"]` (capot ôté) |
-| Une pièce qui travaille | `ac: 1` (compresseur + courroie animée), `heat: 1` + `fx_in`, `cold` |
+| Une pièce qui travaille | `ac: 1` (compresseur + courroie animée), `heat: 1` + `fx_in`, `cold`, `exhaust` (fumée du pot, `exhaust_hot` 0-1 blanc→orange) |
 | Une force, un trajet | élément `arrow` qui se trace (`anchor` 3D + `pts`, `dur` 0,6-0,7, `width` 14-26) |
 | Un mouvement | `drive` (m/s) + `drive_at` + `stop_at` ; le plan suivant repose la voiture avec `x` |
 | Le moment clé | `slow` (0,2-0,25, 1,5-2 s) dès le mot d'avant + `shake_at` (0,05-0,08) + `hud` (`hit_at`) + riser/impact |

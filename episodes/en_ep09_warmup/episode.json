@@ -1,0 +1,1017 @@
+{
+ "id": "en_ep09_warmup",
+ "title": "Should you still warm up your car in the morning?",
+ "fps": 60,
+ "theme": {
+  "bg": "#1d2a3d",
+  "bg2": "#2a3c56",
+  "yellow": "#FF6B1A",
+  "cyan": "#38d6ff"
+ },
+ "overlays": [
+  "duo",
+  "steps",
+  "captions"
+ ],
+ "captions": {
+  "max_width": 900,
+  "max_chars": 30,
+  "group": 5,
+  "size": 40,
+  "y": 1330,
+  "active": "white",
+  "base": "text2"
+ },
+ "steps": {
+  "y": 1415,
+  "labels": false,
+  "items": [
+   {
+    "label": "MORNING",
+    "at": 0
+   },
+   {
+    "label": "WAIT",
+    "at": {
+     "word": "You'd",
+     "line": "intuition",
+     "offset": -0.2
+    }
+   },
+   {
+    "label": "HEAT",
+    "at": {
+     "word": "While",
+     "line": "chaleur",
+     "offset": -0.2
+    }
+   },
+   {
+    "label": "DRIVE",
+    "at": {
+     "word": "If",
+     "line": "rouler",
+     "offset": -0.2
+    }
+   },
+   {
+    "label": "VERDICT",
+    "at": {
+     "word": "Your",
+     "line": "partage",
+     "offset": -0.2
+    }
+   }
+  ]
+ },
+ "duo": {
+  "at": {
+   "word": "cold",
+   "line": "intuition",
+   "offset": -0.1
+  },
+  "out": {
+   "word": "And",
+   "line": "question",
+   "offset": -0.15
+  },
+  "title": "ENGINE WARM-UP",
+  "x": 46,
+  "y": 1190,
+  "w": 420,
+  "start": [
+   0.05,
+   0.05
+  ],
+  "rows": [
+   {
+    "label": "PARKED",
+    "color": "white"
+   },
+   {
+    "label": "DRIVING",
+    "color": "white"
+   }
+  ],
+  "keys": [
+   {
+    "at": {
+     "word": "minutes",
+     "line": "intuition"
+    },
+    "v": [
+     0.35,
+     0.05
+    ],
+    "dur": 1.4
+   },
+   {
+    "at": {
+     "word": "becomes",
+     "line": "chaleur"
+    },
+    "v": [
+     0.42,
+     0.05
+    ],
+    "dur": 1.0
+   },
+   {
+    "at": {
+     "word": "warm",
+     "line": "rouler"
+    },
+    "v": [
+     0.42,
+     0.95
+    ],
+    "dur": 0.8
+   }
+  ]
+ },
+ "sound": {
+  "auto": "sobre",
+  "music": {
+   "file": "music_1_steel_and_seething",
+   "peak_in_file": 27.0,
+   "peak_at": {
+    "word": "thirty",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6
+  },
+  "cues": [
+   {
+    "sfx": "zap",
+    "at": {
+     "word": "start",
+     "line": "hook"
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "hum",
+    "at": {
+     "word": "start",
+     "line": "hook"
+    },
+    "dur": 4.0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "tick",
+    "at": {
+     "word": "minutes",
+     "line": "intuition"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "dur": 1.0,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre",
+     "offset": 0.15
+    },
+    "gain": 0.8
+   },
+   {
+    "sfx": "wind",
+    "at": {
+     "word": "all",
+     "line": "chaleur"
+    },
+    "dur": 2.0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "drive",
+     "line": "rouler"
+    },
+    "dur": 0.6,
+    "gain": 0.4
+   },
+   {
+    "sfx": "tick",
+    "at": {
+     "word": "thirty",
+     "line": "partage"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "next",
+     "line": "question",
+     "offset": -0.15
+    },
+    "dur": 0.6,
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "brakes",
+     "line": "question",
+     "offset": 0.1
+    },
+    "gain": 0.6,
+    "dur": 0.5
+   }
+  ]
+ },
+ "background": {
+  "type": "holo3d",
+  "variant": "Torched Graphite",
+  "bloom": 0.5,
+  "bloom_threshold": 1.4,
+  "exposure": 1.45,
+  "env": 1.1,
+  "fog": 0.006,
+  "fill": 1.1,
+  "vignette": 0.12,
+  "scanlines": 0,
+  "aberration": 0,
+  "bg_glow": 0,
+  "rim_color": "#8fb4ff",
+  "shots": [
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "matin",
+    "at": 0,
+    "cam": {
+     "preset": "hero",
+     "dist": 10.4
+    },
+    "cam_to": {
+     "preset": "hero",
+     "dist": 9.4
+    },
+    "lights_at": {
+     "word": "start",
+     "line": "hook"
+    },
+    "city": 0.6,
+    "exhaust": 1,
+    "shake_at": [
+     {
+      "word": "start",
+      "line": "hook",
+      "offset": 0.1
+     }
+    ],
+    "shake": 0.03
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.2,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "froid",
+    "at": {
+     "word": "You'd",
+     "line": "intuition",
+     "offset": -0.2
+    },
+    "cam": {
+     "yaw": 205,
+     "pitch": 12,
+     "dist": 7.6,
+     "tx": -1.6,
+     "ty": 0.7,
+     "tz": 0.0
+    },
+    "cam_to": {
+     "yaw": 200,
+     "pitch": 12,
+     "dist": 6.8,
+     "tx": -1.6,
+     "ty": 0.7,
+     "tz": 0.0
+    },
+    "exhaust": 1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.15,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "attente",
+    "at": {
+     "word": "needs",
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "cam": {
+     "preset": "front_low",
+     "dist": 7.4
+    },
+    "city": 0.6,
+    "exhaust": 1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "pret",
+    "at": {
+     "word": "But",
+     "line": "chiffre",
+     "offset": -0.15
+    },
+    "cam": "side",
+    "exhaust": 1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "trente",
+    "at": {
+     "word": "ready",
+     "line": "chiffre",
+     "offset": -0.1
+    },
+    "cam": "hero_tight",
+    "exhaust": 1,
+    "slow": [
+     {
+      "at": {
+       "word": "thirty",
+       "line": "chiffre",
+       "offset": -0.3
+      },
+      "dur": 0.8,
+      "factor": 0.25
+     }
+    ],
+    "shake_at": [
+     {
+      "word": "thirty",
+      "line": "chiffre"
+     }
+    ],
+    "shake": 0.04
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.2,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "arret",
+    "at": {
+     "word": "While",
+     "line": "chaleur",
+     "offset": -0.2
+    },
+    "cam": {
+     "yaw": 118,
+     "pitch": 10,
+     "dist": 9.6,
+     "tx": -0.8,
+     "ty": 0.9,
+     "tz": 0.0
+    },
+    "heat": 1.0,
+    "fx_in": 0.6,
+    "exhaust": 1,
+    "exhaust_hot": 1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "chaleur",
+    "at": {
+     "word": "all",
+     "line": "chaleur",
+     "offset": -0.15
+    },
+    "cam": {
+     "preset": "hood",
+     "dist": 6.6
+    },
+    "cam_to": {
+     "preset": "hood",
+     "dist": 5.8
+    },
+    "hide": [
+     "hood_all"
+    ],
+    "heat": 1.0,
+    "fx_in": 0.4,
+    "key": 0.8
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "depart",
+    "at": {
+     "word": "If",
+     "line": "rouler",
+     "offset": -0.2
+    },
+    "x": -1.5,
+    "cam": {
+     "preset": "side",
+     "dist": 12.5
+    },
+    "drive": 2.4,
+    "drive_at": {
+     "word": "drive",
+     "line": "rouler"
+    },
+    "heat": 0.2
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "roule",
+    "at": {
+     "word": "the",
+     "line": "rouler",
+     "offset": -0.1,
+     "nth": 0
+    },
+    "x": 0.5,
+    "drive": 2.4,
+    "cam": {
+     "preset": "rear34",
+     "tx": 0.5
+    },
+    "cam_to": {
+     "preset": "rear34",
+     "tx": 5.3
+    },
+    "move": "linear",
+    "heat": 0.1
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "verdict",
+    "at": {
+     "word": "Your",
+     "line": "partage",
+     "offset": -0.2
+    },
+    "cam": "hero",
+    "city": 0.6,
+    "exhaust": 0.5
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "file",
+    "at": {
+     "word": "And",
+     "line": "question",
+     "offset": -0.15
+    },
+    "x": -4.5,
+    "drive": 5.0,
+    "cam": {
+     "preset": "side",
+     "dist": 14.0
+    }
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "freine",
+    "at": {
+     "word": "pump",
+     "line": "question",
+     "offset": -0.1
+    },
+    "x": -3.6,
+    "drive": 7.0,
+    "stop_at": {
+     "word": "brakes",
+     "line": "question",
+     "offset": 0.1
+    },
+    "cam": "front_low",
+    "shake_at": [
+     {
+      "word": "brakes",
+      "line": "question",
+      "offset": 0.1
+     }
+    ],
+    "shake": 0.07
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "matin",
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "SHOULD YOU STILL",
+       "size": 62,
+       "weight": 900,
+       "at": 0,
+       "color": "text2"
+      },
+      {
+       "text": "WARM UP YOUR CAR",
+       "size": 80,
+       "weight": 900,
+       "at": 0,
+       "color": "white"
+      },
+      {
+       "text": "IN THE MORNING?",
+       "size": 80,
+       "weight": 900,
+       "at": 0,
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "froid",
+   "from": {
+    "word": "You'd",
+    "line": "intuition",
+    "offset": -0.2
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "COLD ENGINE",
+       "size": 104,
+       "weight": 900,
+       "at": {
+        "word": "cold",
+        "line": "intuition",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "attente",
+   "from": {
+    "word": "needs",
+    "line": "intuition",
+    "offset": -0.1
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "A FEW MINUTES?",
+       "size": 100,
+       "weight": 900,
+       "at": {
+        "word": "few",
+        "line": "intuition",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "hud",
+     "from": 0,
+     "to": 5,
+     "label": "MINUTES?",
+     "at": {
+      "word": "few",
+      "line": "intuition"
+     },
+     "hit_at": {
+      "word": "drive",
+      "line": "intuition",
+      "offset": 0.2
+     },
+     "color": "white",
+     "y": 450,
+     "size": 210
+    }
+   ]
+  },
+  {
+   "id": "chiffre",
+   "from": {
+    "word": "But",
+    "line": "chiffre",
+    "offset": -0.15
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "MODERN ENGINE",
+       "size": 100,
+       "weight": 900,
+       "at": {
+        "word": "modern",
+        "line": "chiffre",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "hud",
+     "from": 0,
+     "to": 30,
+     "label": "SECONDS",
+     "at": {
+      "word": "ready",
+      "line": "chiffre"
+     },
+     "hit_at": {
+      "word": "thirty",
+      "line": "chiffre",
+      "offset": 0.15
+     },
+     "color": "white",
+     "y": 450,
+     "size": 210
+    }
+   ]
+  },
+  {
+   "id": "arret",
+   "from": {
+    "word": "While",
+    "line": "chaleur",
+    "offset": -0.2
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "PARKED",
+       "size": 110,
+       "weight": 900,
+       "at": {
+        "word": "still",
+        "line": "chaleur",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chaleur",
+   "from": {
+    "word": "all",
+    "line": "chaleur",
+    "offset": -0.15
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "GAS MONEY",
+       "size": 96,
+       "weight": 900,
+       "at": {
+        "word": "gas",
+        "line": "chaleur",
+        "offset": -0.05
+       },
+       "color": "white"
+      },
+      {
+       "text": "= HEAT",
+       "size": 110,
+       "weight": 900,
+       "at": {
+        "word": "heat",
+        "line": "chaleur",
+        "offset": -0.05
+       },
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "anchor": "engine",
+     "text": "HEAT",
+     "at": {
+      "word": "heat",
+      "line": "chaleur"
+     },
+     "out": {
+      "word": "If",
+      "line": "rouler",
+      "offset": -0.2
+     },
+     "dx": 220,
+     "dy": -300,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "id": "depart",
+   "from": {
+    "word": "If",
+    "line": "rouler",
+    "offset": -0.2
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "DRIVE GENTLY",
+       "size": 104,
+       "weight": 900,
+       "at": {
+        "word": "gently",
+        "line": "rouler",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roule",
+   "from": {
+    "word": "the",
+    "line": "rouler",
+    "offset": -0.1,
+    "nth": 0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "WARM MUCH SOONER",
+       "size": 92,
+       "weight": 900,
+       "at": {
+        "word": "warm",
+        "line": "rouler",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verdict",
+   "from": {
+    "word": "Your",
+    "line": "partage",
+    "offset": -0.2
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "30 SECONDS,",
+       "size": 104,
+       "weight": 900,
+       "at": {
+        "word": "thirty",
+        "line": "partage",
+        "offset": -0.05
+       },
+       "color": "white"
+      },
+      {
+       "text": "THEN DRIVE",
+       "size": 104,
+       "weight": 900,
+       "at": {
+        "word": "then",
+        "line": "partage",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suite",
+   "from": {
+    "word": "And",
+    "line": "question",
+    "offset": -0.15
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "NEXT:",
+       "size": 64,
+       "weight": 900,
+       "at": {
+        "line": "question"
+       },
+       "color": "text2"
+      },
+      {
+       "text": "SHOULD YOU PUMP",
+       "size": 80,
+       "weight": 900,
+       "at": {
+        "word": "should",
+        "line": "question",
+        "offset": -0.05
+       },
+       "color": "white"
+      },
+      {
+       "text": "THE BRAKES?",
+       "size": 92,
+       "weight": 900,
+       "at": {
+        "word": "pump",
+        "line": "question",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
