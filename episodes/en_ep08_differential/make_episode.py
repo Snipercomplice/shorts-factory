@@ -39,7 +39,7 @@ bg_shots = [
   diff(id="boite", at=T["p5"], cam=dict(DFR, dist=6.4, yaw=30, ty=0.2), cam_to=dict(DFR, dist=5.0, yaw=34, ty=0.2), diff_focus="box", diff_focus_at=W("box", "boite")),
   # 6a : la roue intérieure ralentit
   diff(id="ralentit", at=T["p6a"], split=0.38, split_from=0, split_at=W("slows", "engrenages", -0.1), split_dur=0.7,
-       cam={"yaw": 140, "pitch": 12, "dist": 2.9, "tx": 0.0, "ty": 0.42, "tz": -0.6, "fov": 45}, drift=0.1),
+       cam={"yaw": 140, "pitch": 14, "dist": 3.9, "tx": 0.0, "ty": 0.42, "tz": -0.45, "fov": 45}, drift=0.1),
   # 6b : les satellites tournent, la roue extérieure accélère
   diff(id="accelere", at=T["p6b"], split=0.38, split_from=0.38, cam={"yaw": 52, "pitch": 26, "dist": 4.4, "tx": 0.0, "ty": 0.25, "tz": 0.2, "fov": 45}, drift=0.1,
        diff_focus="spiders"),
