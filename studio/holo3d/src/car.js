@@ -76,19 +76,22 @@ export async function loadCar(url, theme, opts = {}) {
   // roues : nœuds parents (axe de rotation = l'axe local le plus court)
   for (const name of ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]) { const w = root.getObjectByName(name); if (w) { car.wheels.push(w); w.traverse((o) => { if (o.isMesh) o.userData.wheel = true; }); } }
   if (car.wheels.length) {
-    // axe de l'essieu mesuré en repère MONDE (la plus petite dimension de la roue), puis exprimé dans le repère
-    // du parent de chaque roue : on tourne autour de cet axe en partant de l'orientation d'origine (q0).
-    // (avant : axe deviné sur la géométrie locale et rotation[axe] écrasée → roue qui tournait comme une pièce lancée)
+    // axe de rotation = la plus petite dimension de la roue DANS SON PROPRE REPÈRE (les roues avant du modèle sont
+    // braquées : leur essieu n'est pas parallèle à celui de la voiture). On tourne en partant de l'orientation
+    // d'origine q0 : q = q0 · R(axe local, angle). Avant le 29/10 : rotation autour d'un axe faux → roue qui battait.
     root.updateMatrixWorld(true);
-    const bb = new THREE.Box3().setFromObject(car.wheels[0]), sz = bb.getSize(new THREE.Vector3());
-    const ax = sz.x <= sz.y && sz.x <= sz.z ? new THREE.Vector3(1, 0, 0) : sz.y <= sz.z ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+    let sz = null;
     for (const w of car.wheels) {
-      const pq = w.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+      const inv = w.matrixWorld.clone().invert(), bb = new THREE.Box3();
+      w.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); bb.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld).applyMatrix4(inv)); } });
+      const z = bb.getSize(new THREE.Vector3());
+      w.userData.axle = z.x <= z.y && z.x <= z.z ? new THREE.Vector3(1, 0, 0) : z.y <= z.z ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
       w.userData.q0 = w.quaternion.clone();
-      w.userData.axle = ax.clone().applyQuaternion(pq).normalize();
+      if (!sz) sz = new THREE.Box3().setFromObject(w).getSize(new THREE.Vector3());
     }
-    car.wheelAxis = ax.x ? "x" : ax.y ? "y" : "z";
+    car.wheelAxis = "local";
     car.wheelR = Math.max(sz.x, sz.y, sz.z) / 2;
+    console.log("[holo3d] essieux " + car.wheels.map((w) => w.name + ":" + w.userData.axle.toArray().join("")).join(" "));
   }
   // pièces nommées (ancres pour les étiquettes HUD + pièce mise en avant en rayons X)
   const part = (key, names) => { const objs = names.map((n) => root.getObjectByName(n)).filter(Boolean); if (objs.length) car.parts[key] = objs; };
@@ -177,6 +180,7 @@ export async function loadCar(url, theme, opts = {}) {
 
 // état par image : { look: 'solid'|'xray', focus: [keys], window: 0..1, lights: 0..1, scan: {y, from},
 //   wheel_angle, x (déplacement), ac: 0..1, pulley_angle, xray_mix }
+const _qw = new THREE.Quaternion();
 export function setCar(car, s) {
   const look = s.look || "solid";
   const scanning = s.scan != null;
@@ -207,7 +211,7 @@ export function setCar(car, s) {
   for (const m of car.lightMats.head) m.emissiveIntensity = m.userData.emis0 * (0.2 + 3.2 * L);
   for (const m of car.lightMats.tail) { m.emissive.set(0xff2a10); m.emissiveIntensity = 0.3 + 5 * L; }
   // roues
-  for (const wh of car.wheels) wh.quaternion.setFromAxisAngle(wh.userData.axle, s.wheel_angle ?? 0).multiply(wh.userData.q0);
+  for (const wh of car.wheels) wh.quaternion.copy(wh.userData.q0).multiply(_qw.setFromAxisAngle(wh.userData.axle, s.wheel_angle ?? 0));
   // clim
   car.acGroup.visible = (s.ac ?? 0) > 0.001 && showXray;
   car.acPulley.rotation.x = s.pulley_angle ?? 0;
