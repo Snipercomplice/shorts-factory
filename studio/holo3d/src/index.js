@@ -12,6 +12,8 @@ import { Post } from "./post.js";
 import { placeCamera } from "./camera.js";
 import { makeDummies, setDummies, animParam } from "./dummy.js";
 import { makeReel, setReel } from "./reel.js";
+import { makeDiff, setDiff } from "./diff.js";
+import { makeTurn, setTurn } from "./turn.js";
 import { clamp, ease, remap, speedAt, decay, lerp } from "./util.js";
 
 const DEFAULTS = { flow: 0, flow_open: 0, flow_speed: 2.2, look: "solid", focus: [], window: 0, window_dur: 0.7, lights: 0.35, air: 0, air_speed: 11, swirl: 0, cold: 0, heat: 0,
@@ -47,13 +49,15 @@ HF.el.holo3d = {
     const shots = (p.shots || []).slice().sort((a, b) => a.at - b.at);
     if (!shots.length || shots[0].at > 0) shots.unshift({ id: "_debut", at: 0, cam: "hero" });
     const total = HF.ep.total;
-    let car = null, reel = null, lastT = -1;
+    let car = null, reel = null, diff = null, turn = null, lastT = -1;
     const anchors = {}; HF.holo3d = { anchors, after: [], draw: null, ready: null, scene, renderer, camera, env, air, post, dbg: {} };
 
     const ready = loadCar("assets/models/" + (p.model || "CarConcept.glb"), theme, { variant: p.variant, length: p.length }).then((c) => {
       car = c; scene.add(c.group, c.xray, c.scan);
       if (p.dummies) makeDummies(c, theme, p.dummies);
       if (p.reel) { reel = makeReel(theme); scene.add(reel.group); Object.assign(c.parts, reel.parts); }
+      if (p.diff) { diff = makeDiff(theme); scene.add(diff.group); Object.assign(c.parts, diff.parts); }
+      if (p.turn) turn = makeTurn(c, scene, theme);
       env.key.target.position.set(0, 0.5, 0); env.rim1.target.position.set(0, 0.8, 0); env.rim2.target.position.set(0, 0.8, 0);
     });
     HF.holo3d.ready = ready;
@@ -104,6 +108,7 @@ HF.el.holo3d = {
       s.dummy = sh.dummy ?? 0;
       for (const k of ["lunge", "push", "belt", "fire", "wind", "give"]) s[k] = animParam(sh, k, i > 0 ? shots[i - 1][k] : 0, t);
       s.reel = sh.reel ?? 0;
+      s.diff = sh.diff ?? 0;
       return s;
     }
 
@@ -113,7 +118,9 @@ HF.el.holo3d = {
       setCar(car, { cut_z: s.shot.cut_z, hide: s.shot.hide, look: s.look, focus: s.focus, window: s.window, lights: s.lights, scan: s.scan, wheel_angle: s.wheel_angle, x: s.x, ac: s.ac, pulley_angle: s.pulley_angle, pulse: s.pulse, cabin: Math.max(s.window, s.cold, s.swirl), t });
       setDummies(car, { ...s, dummy_focus: s.shot.dummy_focus_at == null || t >= s.shot.dummy_focus_at ? s.shot.dummy_focus : null });   // la pièce devient orange quand la voix la nomme
       if (reel) setReel(reel, { reel: s.reel, fire: s.fire, wind: s.wind, give: s.give, reel_focus: s.shot.reel_focus });
-      car.group.visible = !(s.reel > 0.5);   // plans « enrouleur » : la pièce seule, comme un schéma
+      if (diff) setDiff(diff, { ...s.shot, t: s.tp, t_abs: t, at: s.shot.at, diff_focus: s.shot.diff_focus_at == null || t >= s.shot.diff_focus_at ? s.shot.diff_focus : null });
+      car.group.visible = !(s.reel > 0.5 || s.diff > 0.5);   // plans « enrouleur » / « différentiel » : la pièce seule, comme un schéma
+      if (turn) setTurn(turn, s.shot, s.tp, car.group.visible);
       flow.set(s.tp, { flow: s.flow, flow_open: s.flow_open, speed: s.shot.flow_speed, x: s.x });
       air.set(s.tp, { air: s.air, air_speed: s.air_speed, swirl: s.swirl, cold: s.cold, heat: s.heat, car_x: s.x });
       env.set({ tunnel: s.tunnel, city: s.city, wall: s.wall, grid: s.grid, pool: s.pool, rim: s.rim, t, platform: s.shot.platform ?? 1, lights_k: s.shot.key, reflect: s.shot.reflect });

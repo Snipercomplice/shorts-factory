@@ -1,0 +1,1155 @@
+{
+ "id": "en_ep08_differential",
+ "title": "Why don't your wheels spin at the same speed in a turn?",
+ "fps": 60,
+ "theme": {
+  "bg": "#1d2a3d",
+  "bg2": "#2a3c56",
+  "yellow": "#FF6B1A",
+  "cyan": "#38d6ff"
+ },
+ "overlays": [
+  "duo",
+  "steps",
+  "captions"
+ ],
+ "captions": {
+  "max_width": 900,
+  "max_chars": 30,
+  "group": 5,
+  "size": 40,
+  "y": 1330,
+  "active": "white",
+  "base": "text2"
+ },
+ "steps": {
+  "y": 1415,
+  "labels": false,
+  "items": [
+   {
+    "label": "TURN",
+    "at": 0
+   },
+   {
+    "label": "AXLE",
+    "at": {
+     "line": "intuition"
+    }
+   },
+   {
+    "label": "GEARS",
+    "at": {
+     "line": "boite"
+    }
+   },
+   {
+    "label": "VERDICT",
+    "at": {
+     "line": "verdict"
+    }
+   }
+  ]
+ },
+ "duo": {
+  "at": {
+   "word": "both",
+   "line": "intuition",
+   "offset": -0.1
+  },
+  "out": {
+   "line": "question"
+  },
+  "title": "DISTANCE ROLLED",
+  "x": 46,
+  "y": 1190,
+  "w": 420,
+  "start": [
+   0.6,
+   0.6
+  ],
+  "rows": [
+   {
+    "label": "INSIDE",
+    "color": "white"
+   },
+   {
+    "label": "OUTSIDE",
+    "color": "yellow",
+    "hot_at": {
+     "word": "five",
+     "line": "chiffre"
+    }
+   }
+  ],
+  "keys": [
+   {
+    "at": {
+     "word": "five",
+     "line": "chiffre"
+    },
+    "v": [
+     0.62,
+     1.0
+    ],
+    "dur": 0.6
+   }
+  ],
+  "gap": {
+   "at": {
+    "word": "meters",
+    "line": "chiffre"
+   },
+   "text": "+5 M"
+  }
+ },
+ "sound": {
+  "auto": "sobre",
+  "music": {
+   "file": "music_1_steel_and_seething",
+   "peak_in_file": 27.0,
+   "peak_at": {
+    "word": "five",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "at": 0.0,
+    "dur": 3.2,
+    "gain": 0.3
+   },
+   {
+    "sfx": "tick",
+    "at": {
+     "word": "solid",
+     "line": "intuition"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "five",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "dur": 1.0,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "meters",
+     "line": "chiffre"
+    },
+    "gain": 0.8
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "skid",
+     "line": "bloque",
+     "offset": -0.1
+    },
+    "dur": 0.6,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "hop",
+     "line": "bloque"
+    },
+    "gain": 0.45,
+    "dur": 0.5
+   },
+   {
+    "sfx": "tick",
+    "at": {
+     "word": "gears",
+     "line": "boite"
+    },
+    "gain": 0.55
+   },
+   {
+    "sfx": "tick",
+    "at": {
+     "word": "slows",
+     "line": "engrenages"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "tick",
+    "at": {
+     "word": "speed",
+     "line": "engrenages"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "tick",
+    "at": {
+     "word": "own",
+     "line": "verdict"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "next",
+     "line": "question",
+     "offset": -0.15
+    },
+    "dur": 0.6,
+    "gain": 0.4
+   }
+  ]
+ },
+ "background": {
+  "type": "holo3d",
+  "variant": "Torched Graphite",
+  "bloom": 0.5,
+  "bloom_threshold": 1.4,
+  "exposure": 1.45,
+  "env": 1.1,
+  "fog": 0.006,
+  "fill": 1.1,
+  "vignette": 0.12,
+  "scanlines": 0,
+  "aberration": 0,
+  "bg_glow": 0,
+  "rim_color": "#8fb4ff",
+  "diff": true,
+  "turn": true,
+  "shots": [
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.15,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "turn": 1,
+    "turn_r": 4.0,
+    "turn_lead": 1.5,
+    "turn_deg": 120,
+    "tracks": 1,
+    "id": "virage",
+    "at": 0,
+    "turn_v": 2.7,
+    "turn_at": 0,
+    "cam": {
+     "yaw": 90,
+     "pitch": 88,
+     "dist": 13.5,
+     "tx": 1.8,
+     "ty": 0.0,
+     "tz": -2.2,
+     "fov": 50
+    }
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.2,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "turn": 1,
+    "turn_r": 4.0,
+    "turn_lead": 1.5,
+    "turn_deg": 120,
+    "tracks": 1,
+    "id": "traces",
+    "at": {
+     "word": "has",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "turn_v": 2.7,
+    "turn_at": 0,
+    "cam": {
+     "yaw": 150,
+     "pitch": 42,
+     "dist": 9.5,
+     "tx": 1.5,
+     "ty": 0.2,
+     "tz": -1.5,
+     "fov": 50
+    }
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 0.6,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "diff": 1,
+    "rim": 0.2,
+    "id": "rigide",
+    "at": {
+     "line": "intuition"
+    },
+    "diff_solid": 1,
+    "cam": {
+     "yaw": 38,
+     "pitch": 24,
+     "dist": 7.4,
+     "tx": 0.0,
+     "ty": 0.42,
+     "tz": 0.0,
+     "fov": 45
+    },
+    "cam_to": {
+     "yaw": 38,
+     "pitch": 24,
+     "dist": 6.6,
+     "tx": 0.0,
+     "ty": 0.42,
+     "tz": 0.0,
+     "fov": 45
+    },
+    "diff_focus": null
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.1,
+    "exposure": 0.6,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "diff": 1,
+    "rim": 0.2,
+    "id": "ensemble",
+    "at": {
+     "word": "always",
+     "line": "intuition",
+     "offset": -0.15
+    },
+    "diff_solid": 1,
+    "tremble_at": {
+     "word": "together",
+     "line": "intuition",
+     "offset": 0.25
+    },
+    "cam": {
+     "yaw": 66,
+     "pitch": 14,
+     "dist": 5.6,
+     "tx": 0.0,
+     "ty": 0.42,
+     "tz": 0.0,
+     "fov": 45
+    }
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.05,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "turn": 1,
+    "turn_r": 4.0,
+    "turn_lead": 1.5,
+    "turn_deg": 180,
+    "tracks": 1,
+    "id": "demitour",
+    "at": {
+     "line": "chiffre"
+    },
+    "turn_v": 5.2,
+    "turn_s0": 2.0,
+    "turn_at": {
+     "line": "chiffre"
+    },
+    "cam": {
+     "yaw": 90,
+     "pitch": 88,
+     "dist": 30.0,
+     "tx": 0.0,
+     "ty": 0.0,
+     "tz": -0.6,
+     "fov": 50
+    }
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.05,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "deroule",
+    "at": {
+     "word": "whole",
+     "line": "chiffre",
+     "offset": -0.2
+    },
+    "unroll": 1,
+    "unroll_x0": 0,
+    "unroll_z0": 0,
+    "unroll_lane": 2.6,
+    "cam": {
+     "yaw": 90,
+     "pitch": 88,
+     "dist": 16.0,
+     "tx": 0.0,
+     "ty": 0.0,
+     "tz": -10.5,
+     "fov": 50
+    }
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "turn": 1,
+    "turn_r": 4.0,
+    "turn_lead": 1.5,
+    "turn_deg": 180,
+    "tracks": 1,
+    "id": "ripe",
+    "at": {
+     "line": "bloque"
+    },
+    "skid": 1,
+    "turn_v": 2.6,
+    "turn_s0": 2.2,
+    "turn_at": {
+     "line": "bloque"
+    },
+    "cam": {
+     "yaw": 200,
+     "pitch": 22,
+     "dist": 8.5,
+     "tx": 1.2,
+     "ty": 0.4,
+     "tz": -2.2,
+     "fov": 50
+    },
+    "shake_at": [
+     {
+      "word": "skid",
+      "line": "bloque"
+     }
+    ],
+    "shake": 0.03
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "turn": 1,
+    "turn_r": 4.0,
+    "turn_lead": 1.5,
+    "turn_deg": 180,
+    "tracks": 1,
+    "id": "saute",
+    "at": {
+     "word": "and",
+     "line": "bloque",
+     "offset": -0.15
+    },
+    "skid": 1,
+    "hop": 1,
+    "turn_v": 2.6,
+    "turn_s0": 4.4,
+    "turn_at": {
+     "word": "and",
+     "line": "bloque",
+     "offset": -0.15
+    },
+    "cam": {
+     "yaw": 150,
+     "pitch": 14,
+     "dist": 9.0,
+     "tx": 3.0,
+     "ty": 0.6,
+     "tz": -3.0,
+     "fov": 50
+    },
+    "shake_at": [
+     {
+      "word": "hop",
+      "line": "bloque"
+     }
+    ],
+    "shake": 0.05
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.35,
+    "exposure": 0.6,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "diff": 1,
+    "rim": 0.2,
+    "id": "boite",
+    "at": {
+     "line": "boite"
+    },
+    "cam": {
+     "yaw": 30,
+     "pitch": 24,
+     "dist": 6.4,
+     "tx": 0.0,
+     "ty": 0.2,
+     "tz": 0.0,
+     "fov": 45
+    },
+    "cam_to": {
+     "yaw": 34,
+     "pitch": 24,
+     "dist": 5.0,
+     "tx": 0.0,
+     "ty": 0.2,
+     "tz": 0.0,
+     "fov": 45
+    },
+    "diff_focus": "box",
+    "diff_focus_at": {
+     "word": "box",
+     "line": "boite"
+    }
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.1,
+    "exposure": 0.6,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "diff": 1,
+    "rim": 0.2,
+    "id": "ralentit",
+    "at": {
+     "line": "engrenages"
+    },
+    "split": 0.38,
+    "split_from": 0,
+    "split_at": {
+     "word": "slows",
+     "line": "engrenages",
+     "offset": -0.1
+    },
+    "split_dur": 0.7,
+    "cam": {
+     "yaw": 140,
+     "pitch": 12,
+     "dist": 2.9,
+     "tx": 0.0,
+     "ty": 0.42,
+     "tz": -0.6,
+     "fov": 45
+    }
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0.1,
+    "exposure": 0.6,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "diff": 1,
+    "rim": 0.2,
+    "id": "accelere",
+    "at": {
+     "word": "lets",
+     "line": "engrenages",
+     "offset": -0.25
+    },
+    "split": 0.38,
+    "split_from": 0.38,
+    "cam": {
+     "yaw": 52,
+     "pitch": 26,
+     "dist": 4.4,
+     "tx": 0.0,
+     "ty": 0.25,
+     "tz": 0.2,
+     "fov": 45
+    },
+    "diff_focus": "spiders"
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.0,
+    "drift": 0,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "turn": 1,
+    "turn_r": 4.0,
+    "turn_lead": 1.5,
+    "turn_deg": 180,
+    "tracks": 1,
+    "id": "verdict",
+    "at": {
+     "line": "verdict"
+    },
+    "turn_s0": 99,
+    "turn_v": 0,
+    "cam": {
+     "yaw": 90,
+     "pitch": 88,
+     "dist": 30.0,
+     "tx": 0.0,
+     "ty": 0.0,
+     "tz": -0.6,
+     "fov": 50
+    }
+   },
+   {
+    "look": "solid",
+    "air": 0,
+    "swirl": 0,
+    "grid": 0,
+    "pool": 0,
+    "platform": 0,
+    "reflect": 0.1,
+    "drift": 0.35,
+    "exposure": 1.0,
+    "lights": 1,
+    "flow": 0,
+    "window": 0,
+    "window_from": 0,
+    "id": "suivant",
+    "at": {
+     "line": "question"
+    },
+    "cam": {
+     "preset": "hood",
+     "dist": 6.4
+    },
+    "cam_to": {
+     "preset": "hood",
+     "dist": 5.6
+    },
+    "hide": [
+     "hood_all"
+    ],
+    "heat": 1,
+    "fx_in": 0.6
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "virage",
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "WHY DON'T YOUR WHEELS",
+       "size": 62,
+       "weight": 900,
+       "at": 0,
+       "color": "text2"
+      },
+      {
+       "text": "SPIN THE SAME",
+       "size": 80,
+       "weight": 900,
+       "at": 0,
+       "color": "white"
+      },
+      {
+       "text": "IN A TURN?",
+       "size": 80,
+       "weight": 900,
+       "at": 0,
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "traces",
+   "from": {
+    "word": "has",
+    "line": "hook",
+    "offset": -0.1
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "WHY DON'T YOUR WHEELS",
+       "size": 62,
+       "weight": 900,
+       "at": 0,
+       "color": "text2"
+      },
+      {
+       "text": "SPIN THE SAME",
+       "size": 80,
+       "weight": 900,
+       "at": 0,
+       "color": "white"
+      },
+      {
+       "text": "IN A TURN?",
+       "size": 80,
+       "weight": 900,
+       "at": 0,
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rigide",
+   "from": {
+    "line": "intuition"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "ONE SOLID AXLE?",
+       "size": 92,
+       "weight": 900,
+       "at": {
+        "word": "solid",
+        "line": "intuition",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ensemble",
+   "from": {
+    "word": "always",
+    "line": "intuition",
+    "offset": -0.15
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "SAME SPEED?",
+       "size": 100,
+       "weight": 900,
+       "at": {
+        "word": "together",
+        "line": "intuition",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demitour",
+   "from": {
+    "line": "chiffre"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "5 METERS FARTHER",
+       "size": 92,
+       "weight": 900,
+       "at": {
+        "word": "five",
+        "line": "chiffre",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deroule",
+   "from": {
+    "word": "whole",
+    "line": "chiffre",
+    "offset": -0.2
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "= A WHOLE CAR",
+       "size": 100,
+       "weight": 900,
+       "at": {
+        "word": "whole",
+        "line": "chiffre",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ripe",
+   "from": {
+    "line": "bloque"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "ONE TIRE SKIDS",
+       "size": 100,
+       "weight": 900,
+       "at": {
+        "word": "skid",
+        "line": "bloque",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saute",
+   "from": {
+    "word": "and",
+    "line": "bloque",
+    "offset": -0.15
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "THE CAR HOPS",
+       "size": 104,
+       "weight": 900,
+       "at": {
+        "word": "hop",
+        "line": "bloque",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boite",
+   "from": {
+    "line": "boite"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "A BOX OF GEARS",
+       "size": 100,
+       "weight": 900,
+       "at": {
+        "word": "box",
+        "line": "boite",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "anchor": "diff_box",
+     "text": "DIFFERENTIAL",
+     "at": {
+      "word": "differential",
+      "line": "boite"
+     },
+     "out": {
+      "line": "engrenages"
+     },
+     "dx": 200,
+     "dy": -330,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "id": "ralentit",
+   "from": {
+    "line": "engrenages"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "INSIDE SLOWS",
+       "size": 104,
+       "weight": 900,
+       "at": {
+        "word": "slows",
+        "line": "engrenages",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "anchor": "diff_inner",
+     "text": "INSIDE",
+     "at": {
+      "word": "inside",
+      "line": "engrenages"
+     },
+     "out": {
+      "word": "lets",
+      "line": "engrenages",
+      "offset": -0.25
+     },
+     "dx": -200,
+     "dy": -330,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "id": "accelere",
+   "from": {
+    "word": "lets",
+    "line": "engrenages",
+    "offset": -0.25
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "OUTSIDE SPEEDS UP",
+       "size": 92,
+       "weight": 900,
+       "at": {
+        "word": "outside",
+        "line": "engrenages",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "anchor": "diff_outer",
+     "text": "OUTSIDE",
+     "at": {
+      "word": "outside",
+      "line": "engrenages"
+     },
+     "out": {
+      "line": "verdict"
+     },
+     "dx": 200,
+     "dy": -330,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "id": "verdict",
+   "from": {
+    "line": "verdict"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "EACH ITS OWN PACE",
+       "size": 92,
+       "weight": 900,
+       "at": {
+        "word": "own",
+        "line": "verdict",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suivant",
+   "from": {
+    "line": "question"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "y": 230,
+     "lines": [
+      {
+       "text": "NEXT:",
+       "size": 64,
+       "weight": 900,
+       "at": {
+        "line": "question"
+       },
+       "color": "text2"
+      },
+      {
+       "text": "WHERE DOES YOUR",
+       "size": 76,
+       "weight": 900,
+       "at": {
+        "word": "where",
+        "line": "question",
+        "offset": -0.05
+       },
+       "color": "white"
+      },
+      {
+       "text": "GAS MONEY GO?",
+       "size": 88,
+       "weight": 900,
+       "at": {
+        "word": "gas",
+        "line": "question",
+        "offset": -0.05
+       },
+       "color": "white"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
