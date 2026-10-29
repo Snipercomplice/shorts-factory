@@ -15,7 +15,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 
 | Étape | Outil | Où ça tourne | Validation humaine |
 |---|---|---|---|
-| 1. Choisir un sujet | `episodes/CATALOGUE.md` d'abord (ce qui est déjà dit, classement par la grille de partage du brief §0, ≥ 9/12), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` | cloud | choix de h |
+| 1. Choisir un sujet | `episodes/CATALOGUE.md` d'abord (ce qui est déjà dit, classement par la grille de partage du brief §0, ≥ 9/12), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` ; tendances de la semaine : dernier `recherche/radar/<date>.md` (`tools/radar.py`, chaque lundi par la tournée du Mac ; chaînes suivies dans `config/radar_chaines.txt`) | cloud (radar : Mac) | choix de h |
 | 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py` | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
 | 4. Calage mot à mot | `tools/align_voice.py` | Mac (Hugging Face inaccessible depuis le cloud) | — |
@@ -82,6 +82,8 @@ Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie �
 | faster-whisper (calage) | MIT | oui |
 | Chatterbox (voix de repli) | MIT | oui |
 | Gemini TTS (voix) | conditions de l'API Google | à vérifier avant revente |
+| yt-dlp (radar, outliers) | Unlicense | oui ; on ne lit que des titres et des vues, aucune vidéo copiée |
+| Flux publics Google (saisie semi-automatique YouTube, Google Actualités RSS, Google Trends RSS) pour le radar | conditions Google, sans clé | lecture interne seulement ; rien n'est republié |
 | Upload-Post (envoi YouTube) | service payant à l'usage, formule gratuite 10 envois/mois | oui |
 | Musique et bruitages | synthétisés par `studio/sound.py` | oui |
 

@@ -12,6 +12,8 @@ Tu ne lis que le dépôt (branche ci-dessous), `/mnt/project-files/lecons.md` (r
 Vérifier dans `episodes/CATALOGUE.md` du dépôt que le mécanisme n'a pas déjà été expliqué ni cité en passant, et que le
 sujet explique un mécanisme que le spectateur ignore (pas un conseil connu de tous). Sinon, ne pas produire : proposer un
 autre sujet du catalogue à h. Un sujet n'est jamais gardé parce que son texte ou son décor existent déjà.
+Lire aussi le dernier radar des tendances (`recherche/radar/<date>.md`, chaque lundi) : à note égale, le sujet qui
+répond à une question qui monte, à une actu ou à la saison passe devant (ajouté le 29/10, h : « s'ouvrir aux tendances »).
 Il faut aussi une **fausse intuition** répandue à contredire (ce que le spectateur croit sur ce mécanisme) ; si on n'en
 trouve pas, le sujet est faible (ajouté le 29/10, « ok intuition » de h).
 
