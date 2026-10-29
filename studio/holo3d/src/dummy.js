@@ -44,6 +44,7 @@ function makeDummy(color, tex) {
     sh.rotation.z = 0.25;
   }
   // jambes : cuisse vers l'avant, tibia vers le bas
+  const legs = [];
   for (const z of [0.1, -0.1]) {
     const hip = new THREE.Group(); hip.position.set(0.04, 0.05, z); root.add(hip);
     hip.add(ball(0.06));
@@ -54,9 +55,11 @@ function makeDummy(color, tex) {
     const sh = cap(0.05, 0.3); sh.position.y = -0.2; knee.add(sh);
     const foot = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.09), joint); foot.position.set(0.06, -0.4, 0); knee.add(foot);
     knee.rotation.z = -0.25;
+    legs.push({ hip, knee });
   }
   root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  return { root, torso, head, skin };
+  chest.material = skin.clone();
+  return { root, torso, head, skin, chest, legs };
 }
 
 // ceinture 3 points (dans le repère du tronc + bassin) : baudrier épaule → hanche opposée, ventrale sur le bassin
@@ -69,8 +72,24 @@ function makeBelt(d) {
   return mat;
 }
 
-export function makeDummies(car, theme) {
+export function makeDummies(car, theme, mode) {
   const tex = targetTex();
+  if (mode === "front") {
+    // ép. 7 ceinture : un seul mannequin (« you »), place passager avant côté caméra, ceinture bouclée
+    const front = makeDummy(0x76808c, tex);
+    front.base = new THREE.Vector3(0.12, 0.47, 0.43); front.root.position.copy(front.base); front.root.visible = false; car.group.add(front.root);
+    // posture passager : cuisses un peu relevées, genoux pliés, pieds posés sur le plancher (y ≈ 0,27), jamais dessous
+    for (const l of front.legs) { l.hip.rotation.z = 0.18; l.knee.rotation.z = -1.05; }
+    const beltMat = makeBelt(front);
+    // brin haut de la ceinture : de l'épaule au renvoi fixé au montant (derrière et au-dessus de l'épaule)
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(1, 0.012, 0.05), beltMat); car.group.add(upper);
+    const dring = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.09, 0.03), new THREE.MeshStandardMaterial({ color: 0x2b2f36, metalness: 0.6, roughness: 0.5 }));
+    const anchor = new THREE.Vector3(front.base.x - 0.2, 1.34, front.base.z + 0.17); dring.position.copy(anchor); car.group.add(dring);
+    front.upper = upper; front.anchor = anchor; front.dring = dring;
+    car.dummies = { mode, front, beltMat, accent: new THREE.Color(theme.accent || "#FF6B1A") };
+    car.parts.dummy_chest = [front.chest]; car.parts.dummy_head = [front.head];
+    return;
+  }
   const rear = makeDummy(new THREE.Color(theme.accent || "#FF6B1A"), tex);
   const front = makeDummy(0x9ea8b5, tex);   // gris clair : blanc pur fait une boule de bloom
   // places côté caméra (z > 0) ; hauteurs mesurées sur le modèle (plancher 0,27, assise ≈ 0,5)
@@ -86,6 +105,26 @@ export function makeDummies(car, theme) {
 export function setDummies(car, s) {
   const D = car.dummies; if (!D) return;
   const on = (s.dummy ?? 0) > 0.5;
+  if (D.mode === "front") {
+    // lunge 0..1 = le buste part vers l'avant contre la ceinture (retenu : petite course) ; focus = pièce orange
+    D.front.root.visible = on; D.front.upper.visible = D.front.dring.visible = on; if (!on) return;
+    const L = clamp(s.lunge ?? 0), f = s.dummy_focus;
+    D.front.root.position.set(D.front.base.x + 0.05 * L, D.front.base.y, D.front.base.z);
+    D.front.torso.rotation.z = 0.32 - 0.42 * L;
+    D.front.head.rotation.z = -0.55 * L;
+    D.front.chest.material.color.copy(f === "chest" ? D.accent : D.front.skin.color);
+    D.beltMat.visible = true; D.beltMat.opacity = 1;
+    // brin haut : suit l'épaule (point du baudrier dans le repère du tronc) jusqu'au renvoi
+    const fr = D.front; fr.root.updateMatrixWorld(true);
+    const sh = fr.torso.localToWorld(new THREE.Vector3(-0.05, 0.6, 0.2)); car.group.worldToLocal(sh);
+    const mid = sh.clone().add(fr.anchor).multiplyScalar(0.5), dir = fr.anchor.clone().sub(sh);
+    fr.upper.position.copy(mid); fr.upper.scale.set(dir.length(), 1, 1);
+    fr.upper.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir.normalize());
+    fr.upper.visible = fr.dring.visible = true;
+    D.beltMat.color.set(f === "belt" ? D.accent : 0xf4f1ea); D.beltMat.emissive.set(f === "belt" ? D.accent : 0xf4f1ea);
+    D.beltMat.emissiveIntensity = f === "belt" ? 0.4 : 0.08;
+    return;
+  }
   D.rear.root.visible = D.front.root.visible = on;
   if (!on) return;
   const L = clamp(s.lunge ?? 0), P = clamp(s.push ?? 0), B = clamp(s.belt ?? 0);

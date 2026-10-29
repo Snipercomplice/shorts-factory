@@ -196,3 +196,49 @@ HF.el.gauge = {
     });
   },
 };
+
+// Jauge à zones (ép. 7 « ON YOUR CHEST ») : barre verticale à 3 zones sans chiffre (bas → haut), aiguille qui suit des
+// valeurs clés 0..1 posées sur des mots. Indicateur persistant : même place, change quand la voix le dit.
+// episode.json → "meter": { "at": {word…}, "out": …, "x": 46, "top": 560, "bottom": 1200, "title": "ON YOUR CHEST",
+//   "zones": [{ "label": "LOOSE", "to": 0.33, "color": "text2" }, { "label": "SAFE", "to": 0.7, "color": "white" }, { "label": "CRUSH", "to": 1, "color": "yellow" }],
+//   "keys": [{ "at": {word…}, "v": 0.5, "dur": 0.5 }, …] }, et "meter" dans "overlays".
+HF.el.meter = {
+  mount(layer, p) {
+    if (p.at == null) return;
+    const x = p.x ?? 46, top = p.top ?? 560, bot = p.bottom ?? 1200, w = p.width ?? 70, H = bot - top;
+    const zones = p.zones || [], keys = (p.keys || []).slice().sort((a, b) => a.at - b.at);
+    const svg = HF.svg("svg", { width: 1080, height: 1920, viewBox: "0 0 1080 1920", style: "position:absolute;left:0;top:0;overflow:visible" }, layer);
+    HF.svg("rect", { x: x - 10, y: top - 10, width: w + 20, height: H + 20, rx: 14, fill: "rgba(10,16,26,0.6)" }, svg);
+    let from = 0;
+    const zoneEls = zones.map((z) => {
+      const y0 = bot - z.to * H, y1 = bot - from * H; from = z.to;
+      const col = HF.col(z.color, "white");
+      const r = HF.svg("rect", { x, y: y0 + 3, width: w, height: y1 - y0 - 6, rx: 8, fill: col, opacity: 0.28 }, svg);
+      const t = HF.svg("text", { x: x + w + 22, y: (y0 + y1) / 2 + 14, "font-size": 38, "font-weight": 900, fill: col, opacity: 0.7, style: "font-family:inherit" }, svg);
+      t.textContent = z.label; return { r, t };
+    });
+    // zone de chaque niveau v
+    const zoneOf = (v) => { for (let i = 0; i < zones.length; i++) if (v <= zones[i].to + 1e-6) return i; return zones.length - 1; };
+    const needle = HF.svg("g", {}, svg);
+    HF.svg("rect", { x: x - 22, y: -5, width: w + 44, height: 10, rx: 5, fill: "#f7f7fc" }, needle);
+    HF.svg("path", { d: `M ${x - 34} -16 L ${x - 14} 0 L ${x - 34} 16 Z`, fill: "#f7f7fc" }, needle);
+    const title = HF.h("div", { text: p.title || "", style: { position: "absolute", left: x - 10 + "px", top: top - 84 + "px", fontSize: "44px", fontWeight: 900, color: "#f7f7fc", whiteSpace: "nowrap", lineHeight: 1, textShadow: "0 3px 12px rgba(0,0,0,0.6)" } }, layer);
+    const valAt = (t) => {
+      let v = p.start ?? 0, prev = v;
+      for (const k of keys) {
+        if (t < k.at) break;
+        const u = HF.clamp((t - k.at) / (k.dur ?? 0.5)), e = 1 - Math.pow(1 - u, 3);
+        v = prev + (k.v - prev) * e; prev = k.v;
+        if (u < 1) return v;
+      }
+      return v;
+    };
+    HF.onTick((t) => {
+      const vis = HF.clamp((t - p.at) / 0.3) * (p.out != null ? 1 - HF.clamp((t - p.out) / 0.3) : 1);
+      svg.style.opacity = vis; title.style.opacity = vis;
+      const v = valAt(t), zi = zoneOf(v);
+      needle.setAttribute("transform", `translate(0 ${bot - v * H})`);
+      zoneEls.forEach((z, i) => { z.r.setAttribute("opacity", i === zi ? 0.95 : 0.22); z.t.setAttribute("opacity", i === zi ? 1 : 0.45); });
+    });
+  },
+};
