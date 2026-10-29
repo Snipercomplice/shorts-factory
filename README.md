@@ -32,6 +32,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 config/           créneaux et cadence de publication (publication.json)
 docs/             modes d'emploi : routine quotidienne, API Instagram/Facebook/TikTok, programmation Chrome
 episodes/<id>/    un dossier par épisode : script.json, episode.json, words.json, timeline.json, statut.json, voix.mp3
+mods/             panneau « vue d'ensemble » pour Claude (mods/vue-ensemble), listé par .claude-plugin/marketplace.json
 marque/           identité visuelle (photo de profil, bannière, réglages YouTube Studio)
 production/       profil de la chaîne (chaine.md), suivi des chiffres, analyses, commentaires
 site/             pages publiques exigées par les API (confidentialité, conditions)
@@ -59,6 +60,11 @@ Détail du format `episode.json` : [studio/README.md](studio/README.md). Routine
 - **Cloud (Claude Code)** : Node 22+, Python 3.11+, ffmpeg, police Inter Display. `cd studio && npm ci`.
 - **Mac (Apple Silicon, 16 Go)** : `pip install -r tools/requirements_mac.txt` ; mflux pour FLUX ; tâches longues sous `caffeinate -i`, une seule tâche lourde à la fois (FLUX prend 15 Go).
 - **Secrets** : jamais dans le dépôt. Jetons dans `~/.config/shorts-factory/` sur le Mac ; clé Gemini injectée par le proxy du cloud (sinon `GEMINI_API_KEY`).
+
+## Vue d'ensemble (panneau à côté du chat)
+
+`mods/vue-ensemble` : un panneau Claude qui relit `origin/main` toutes les 5 min et affiche ce qui attend h (`episodes/A_FAIRE_H.md`), les épisodes en cours et leur étape (`statut.json`), les prochaines publications en heure de Paris, les stats de `production/suivi_shorts.csv` et la fin du journal. Commande `/vue` pour le rouvrir.
+Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie → Plugins → Add marketplace `Snipercomplice/shorts-factory` → Add plugin `vue-ensemble`. En terminal : `claude plugin install vue-ensemble --marketplace Snipercomplice/shorts-factory`. Réglage `depot` : clone lu (par défaut le dossier de la session, sinon `~/shorts-voix-test/tournee`) ; le panneau ne fait jamais de `git fetch`, la tournée s'en charge.
 
 ## Licences des briques
 
