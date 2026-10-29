@@ -8,3 +8,4 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Épingler la question en commentaire, ép. 10 (YouTube, Instagram)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
+- Dire « ok plan » (ou corriger) sur le plan « chaîne fixe » (PR #37) et trancher : coupes toutes les 2 s ou mouvement continu
