@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORDRE = ["script", "texte_valide", "voix", "rendu", "video_validee", "programme", "publie"]
+ORDRE = ["script", "texte_valide", "voix", "rendu", "video_validee", "programme", "publie"]  # hors liste (abandonne, video_refusee) : jamais programmé
 cfg = json.load(open(os.path.join(ROOT, "config", "publication.json"), encoding="utf-8"))
 AUD, USR = ZoneInfo(cfg["fuseau_audience"]), ZoneInfo(cfg["fuseau_utilisateur"])
 
@@ -57,7 +57,7 @@ pris = {iso(s["publish_at"]) for _, _, s in eps if s.get("publish_at")}
 
 if a.assigner:
     for ep, f, s in eps:
-        if s.get("publish_at") or ORDRE.index(s["etape"]) < ORDRE.index("texte_valide"):
+        if s.get("publish_at") or s["etape"] not in ORDRE or ORDRE.index(s["etape"]) < ORDRE.index("texte_valide"):
             continue
         cid, t = libres(1, pris, now)[0]
         s["publish_at"], s["creneau"] = t.strftime("%Y-%m-%dT%H:%M:%SZ"), cid

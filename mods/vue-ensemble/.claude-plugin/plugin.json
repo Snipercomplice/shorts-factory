@@ -1,0 +1,22 @@
+{
+  "name": "vue-ensemble",
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "author": { "name": "Snipercomplice" },
+  "description": "Panneau Under the Hood : épisodes et étapes, ce qui attend h, prochaines publications, stats, lu sur main de shorts-factory.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "depot": {
+      "type": "string",
+      "title": "Dossier du dépôt shorts-factory",
+      "description": "Clone local de shorts-factory (lu sur origin/main). Vide = dossier de la session s'il contient episodes/CATALOGUE.md, sinon ~/shorts-voix-test/tournee.",
+      "default": ""
+    },
+    "journal": {
+      "type": "string",
+      "title": "Journal du projet",
+      "description": "Chemin de journal.md (dernières entrées affichées si le fichier existe).",
+      "default": "/mnt/project-files/journal.md"
+    }
+  }
+}
