@@ -3,6 +3,7 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 ## 2026-10-29
+- Style de la série = motion design 2D (`flat2d`, validé par h 21:19Z) : voiture crème dessinée, rue au petit matin, coupe moteur, graphes, schéma de flux, chrono persistant ; rendu complet dans le cloud en ~4 min ; charte `studio/flat2d/CHARTE.md`, ép. 9 refait en 2D (`episodes/en_ep09_warmup_2d/`) ; brief §4 mis à jour, holo3d en archive.
 - Radar des tendances (`tools/radar.py`) : Shorts qui explosent sur 12 chaînes suivies, questions qui montent (saisie YouTube), actu auto, saison ; rapport `recherche/radar/<date>.md` chaque lundi par la tournée du Mac, lu avant de noter un sujet (brief §0).
 - Panneau « vue d'ensemble » (`mods/vue-ensemble`, installable depuis ce dépôt) : attente de h (`episodes/A_FAIRE_H.md`, nouveau), épisodes en cours, publications à venir en heure de Paris, stats ; ép. 8 vitesses et ép. 9 chaleur passés `abandonne` ; `planning.py` ignore les étapes hors liste.
 - Ép. 9 « Should you still warm up your car in the morning? » validé (programmé 30/10 12:00Z) : décor de rue réel (HDRI Poly Haven CC0, `backdrop` holo3d), fumée du pot, pack son v2 (Mixkit : voiture, transitions, pops) et sons de montage automatiques (`"ui": true`), sous-titres seuls, fin « send it to someone », `MUSIC_DB` dans mix.py.

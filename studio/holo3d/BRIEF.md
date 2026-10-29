@@ -76,7 +76,16 @@ des « so » qui découlent vraiment. Interdits : *the other way around, the opp
 parachute »). **Une idée, un chiffre, aucun calcul.** Tout chiffre dit figure dans `facts` avec sa source. Écran et
 description : mph + km/h arrondis à l'unité (30 mph = 48 km/h), distances en mètres.
 
-## 4. L'image : scène `holo3d` en direction « v3 clarté » (validée par h le 29/10 01:37Z)
+## 4. L'image : motion design 2D `flat2d` (h, 29/10 21:19Z : « PERFECT »), la 3D `holo3d` passe en archive
+
+**Depuis le 29/10, le style de la série est le motion design 2D** : fond `"type": "flat2d"`, charte
+`studio/flat2d/CHARTE.md` (palette marque, voiture crème dessinée, graphes qui se tracent, schémas de flux, chrono
+persistant, coupes franches de 1,5-2,5 s, boucle fin = début), référence à copier : `episodes/en_ep09_warmup_2d/`.
+Rendu complet DANS LE CLOUD (~4 min pour 27 s) : l'étape 6 (rendu Mac) ne sert plus pour un épisode 2D, la planche
+puis le rendu se font dans le fil. Les règles de mise en scène §4.3-4.4, le contrôle §7, le son §5 et les portes §6
+restent valables ; ce qui suit sur `holo3d` (§4 ci-dessous, réglages 3D) ne sert que pour reprendre un ancien épisode.
+
+### Archive : scène `holo3d` en direction « v3 clarté » (validée par h le 29/10 01:37Z)
 
 Référence à copier : `episodes/en_ep06_v3/episode.json`. DSL complet : `studio/holo3d/README.md` +
 en-têtes de `studio/runtime/elements/hud.js` (`hud`, `callout`, `steps`, `arrow`, `versus`).
