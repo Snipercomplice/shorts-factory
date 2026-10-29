@@ -53,7 +53,7 @@ bash studio/render.sh episodes/<id> apercu.mp4 --fps 10 --quality draft         
 bash studio/produce.sh episodes/<id>                    # → exports/<id>/
 ```
 
-Détail du format `episode.json` : [studio/README.md](studio/README.md). Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
+Détail du format `episode.json` : [studio/README.md](studio/README.md). Chantier en cours : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (chaîne presque automatique, IA sur le texte et le découpage seulement). Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
 
 ## Installation
 
