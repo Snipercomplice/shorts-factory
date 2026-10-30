@@ -1,0 +1,31 @@
+{
+  "lang": "en",
+  "voice": {"name": "Gemini TTS, voix Kore", "model": "gemini TTS (tools/voix_gemini.py)", "note": "profil conteur ; repli Chatterbox variante B"},
+  "style": "flat2d recette duvetnomade : vécu à l'aube givrée sur fond nuit (street), mécanisme sur papier (graph pression / nuit / matin / trajet) ; indicateur = jauge « ? % » dès 0 s, remplie « 25 % » sur le chiffre ; fil rouge = la ligne d'alerte orange (bande 25 % sous la pression conseillée)",
+  "title": "Why your tire light comes on when it's cold",
+  "lines": [
+    {"key": "hook", "text": "Your tire light can wait until a tire is twenty-five percent low."},
+    {"key": "intuition", "text": "So when it comes on one cold morning, you blame the weather."},
+    {"key": "mecanisme", "text": "Cold air shrinks overnight, and a tire that was already low crosses the line."},
+    {"key": "bascule", "text": "But a few miles later the air warms up, and the light goes off."},
+    {"key": "consequence", "text": "Your tire is still soft, so it takes you longer to stop."},
+    {"key": "partage", "text": "Check your pressure in the morning, before you drive."},
+    {"key": "question", "text": "Send this to someone whose tire light came on this week."}
+  ],
+  "facts": [
+    "« can wait until a tire is twenty-five percent low » : FMVSS n° 138, 49 CFR 571.138 S4.2(a) : le témoin doit s'allumer au plus tard 20 min après que la pression atteint « 25 percent below the vehicle manufacturer's recommended cold inflation pressure » (ou le minimum du tableau 1, 20 psi pour un pneu P-metric standard, si plus haut). https://www.law.cornell.edu/cfr/text/49/571.138 , vérifié à la source le 30/10 14:05Z. Pour une pression conseillée de 30-36 psi, la règle des 25 % s'applique (22,5-27 psi > 20).",
+    "« Cold air shrinks overnight » / « the air warms up, and the light goes off » : loi des gaz (pression ∝ température absolue) ; règle d'usage ~1 psi par 10 °F (non dite, chiffre de fabricants) ; le témoin s'éteint quand la pression remonte au-dessus du seuil en roulant (Motor1, « Why Your Tire Pressure Light Comes On When It Gets Cold »).",
+    "« so it takes you longer to stop » : GAO, rapport sur les pneus sous-gonflés : « underinflation influences skidding, hydroplaning, increased stopping distance, flat tires, and blowouts » (https://gao.gov/assets/a94628.html).",
+    "« Check your pressure in the morning, before you drive » : la pression conseillée est une pression À FROID (FMVSS 138 « recommended cold inflation pressure » ; GAO : vérifier « when tires are cold »).",
+    "Limite connue (description) : certaines voitures préviennent avant 25 % ; les TPMS indirects (ABS) fonctionnent autrement ; une alerte qui revient chaque matin = fuite lente ou pneu à regonfler.",
+    "Fausse intuition (§0) : « le témoin du matin, c'est juste le froid, il s'éteint tout seul » ; une seule bascule « but ».",
+    "Grille de partage : S2 E3 D3 I2 = 10/12 (saison : premières gelées de fin octobre ; destinataire = celui dont le témoin s'est allumé). Sujet neuf, absent du catalogue."
+  ],
+  "hooks": [
+    "Your tire light can wait until a tire is twenty-five percent low.",
+    "That tire light on a cold morning isn't lying to you."
+  ],
+  "description_question": "Did your tire light come on this week?",
+  "notes_montage": "Ouverture : aube givrée, jauge « ? % » ; sur « twenty-five » le graphe papier montre la ligne d'alerte à 25 % sous la pression conseillée. Mécanisme : la courbe orange descend la nuit sous la ligne (entourée), remonte en roulant (« LIGHT OFF » barré à la conséquence). Carte REMEMBER : « LIGHT OFF ≠ TIRE OK / CHECK IT COLD ».",
+  "voice_style": "conteur"
+}

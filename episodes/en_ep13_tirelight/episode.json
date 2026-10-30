@@ -1,0 +1,709 @@
+{
+ "id": "en_ep13_tirelight",
+ "title": "Why your tire light comes on when it's cold",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 190,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "label": "? %"
+    },
+    {
+     "at": {
+      "word": "twenty",
+      "line": "hook"
+     },
+     "from": 0,
+     "to": 15,
+     "dur": 0.7,
+     "ok": true,
+     "label": "25 %"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "consequence",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "partage",
+      "offset": -0.1
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": {
+     "word": "blame",
+     "line": "intuition"
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "JUST THE COLD?",
+    "ink": "cream",
+    "x": 640,
+    "y": 470,
+    "size": 50
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "out": {
+     "line": "bascule",
+     "offset": -0.1
+    },
+    "text": "JUST THE COLD?",
+    "ink": "night",
+    "x": 640,
+    "y": 470,
+    "size": 50,
+    "strike_at": {
+     "word": "already",
+     "line": "mecanisme"
+    },
+    "strike_ink": "orange"
+   },
+   {
+    "at": {
+     "word": "crosses",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "bascule",
+     "offset": -0.1
+    },
+    "x": 446,
+    "y": 775,
+    "w": 80,
+    "h": 80,
+    "circle_at": {
+     "word": "crosses",
+     "line": "mecanisme"
+    }
+   },
+   {
+    "at": {
+     "word": "crosses",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "bascule",
+     "offset": -0.1
+    },
+    "text": "LIGHT ON",
+    "ink": "night",
+    "x": 446,
+    "y": 680,
+    "size": 44
+   },
+   {
+    "at": {
+     "word": "off",
+     "line": "bascule"
+    },
+    "out": {
+     "line": "consequence",
+     "offset": -0.15
+    },
+    "text": "LIGHT OFF",
+    "ink": "night",
+    "x": 760,
+    "y": 680,
+    "size": 44
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.5
+     }
+    ],
+    "lights_at": {
+     "word": "light",
+     "line": "hook"
+    },
+    "car_x": 140,
+    "car_scale": 1,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1200,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "light",
+       "line": "hook"
+      },
+      "x": 520,
+      "y": 1260,
+      "s": 1.6,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "twenty",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "TIME",
+    "y_label": "TIRE PRESSURE",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.95
+       ],
+       [
+        1,
+        0.95
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": 0,
+      "dur": 0.4,
+      "label": "RECOMMENDED",
+      "lx": -760,
+      "ly": -26
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.71
+       ],
+       [
+        1,
+        0.71
+       ]
+      ],
+      "color": "orange",
+      "width": 12,
+      "draw_at": {
+       "word": "percent",
+       "line": "hook"
+      },
+      "dur": 0.6,
+      "label": "LIGHT COMES ON",
+      "lx": -760,
+      "ly": -26,
+      "label_at": {
+       "word": "low",
+       "line": "hook"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.6
+     }
+    ],
+    "lights_at": {
+     "word": "comes",
+     "line": "intuition"
+    },
+    "smoke_at": {
+     "word": "comes",
+     "line": "intuition"
+    },
+    "car_x": 140,
+    "car_scale": 1,
+    "seed": 2,
+    "cam": [
+     {
+      "at": 0,
+      "x": 360,
+      "y": 1240,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "cold",
+       "line": "intuition"
+      },
+      "x": 300,
+      "y": 1200,
+      "s": 1.5,
+      "dur": 1.5
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "TIME",
+    "y_label": "TIRE PRESSURE",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.95
+       ],
+       [
+        1,
+        0.95
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": 0,
+      "dur": 0.01,
+      "label": "RECOMMENDED",
+      "lx": -760,
+      "ly": -26
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.71
+       ],
+       [
+        1,
+        0.71
+       ]
+      ],
+      "color": "orange",
+      "width": 12,
+      "draw_at": 0,
+      "dur": 0.01
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.84
+       ],
+       [
+        0.37,
+        0.71
+       ],
+       [
+        0.5,
+        0.58
+       ],
+       [
+        0.8,
+        0.58
+       ],
+       [
+        0.94,
+        0.71
+       ],
+       [
+        1,
+        0.76
+       ]
+      ],
+      "color": "cream",
+      "width": 14,
+      "draw_at": {
+       "word": "cold",
+       "line": "mecanisme"
+      },
+      "dur": 8.45,
+      "ease": "lin",
+      "label": "YOUR TIRE",
+      "lx": -520,
+      "ly": 90,
+      "label_at": {
+       "word": "but",
+       "line": "bascule"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.12,
+      "label": "NIGHT",
+      "at": {
+       "word": "overnight",
+       "line": "mecanisme"
+      }
+     },
+     {
+      "x": 0.68,
+      "label": "DRIVING",
+      "at": {
+       "word": "miles",
+       "line": "bascule"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "consequence",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 900,
+    "dec": 900,
+    "dec_lock": 560,
+    "y_obs": 760,
+    "y_start": 1850,
+    "label_y": 600,
+    "brake_at": {
+     "word": "so",
+     "line": "consequence"
+    },
+    "label_at": {
+     "word": "soft",
+     "line": "consequence"
+    },
+    "lanes": [
+     {
+      "x": 280,
+      "w": 440,
+      "mode": "abs",
+      "label": "FULL",
+      "size": 50
+     },
+     {
+      "x": 800,
+      "w": 440,
+      "mode": "lock",
+      "label": "LOW",
+      "size": 50
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1040,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "longer",
+       "line": "consequence"
+      },
+      "x": 560,
+      "y": 1000,
+      "s": 1.05,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "wheel",
+    "spin": 0,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 880,
+      "s": 0.95
+     },
+     {
+      "at": {
+       "word": "morning",
+       "line": "partage"
+      },
+      "x": 520,
+      "y": 860,
+      "s": 1.25,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.15
+    },
+    "kind": "phone",
+    "paper": true,
+    "send_at": {
+     "word": "send",
+     "line": "question"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "question"
+      },
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "came",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.5
+     }
+    ],
+    "lights_at": 0,
+    "car_x": 140,
+    "car_scale": 1,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1200,
+      "s": 1.25
+     },
+     {
+      "at": 0.05,
+      "x": 460,
+      "y": 1220,
+      "s": 1.35,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "LIGHT OFF ≠ TIRE OK\nCHECK IT COLD.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk671_piano_horror_4-49s",
+   "peak_in_file": 16,
+   "peak_at": {
+    "word": "twenty",
+    "line": "hook"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.3,
+    "gain": 0.08
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "light",
+     "line": "hook",
+     "offset": -0.2
+    },
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "comes",
+     "line": "intuition",
+     "offset": -0.2
+    },
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "soft",
+     "line": "consequence",
+     "offset": 0.2
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "twenty",
+     "line": "hook",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "twenty",
+     "line": "hook",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "word": "but",
+     "line": "bascule",
+     "offset": -0.05
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 30.64,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
