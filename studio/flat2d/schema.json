@@ -145,7 +145,7 @@
         "steer_dir": { "type": "number", "default": 1 },
         "gaps_at": { "type": "pairs", "doc": "[[t0, t1]…] pied levé (mode pump) : traces orange, pas de freinage" },
         "label_at": { "type": "time" },
-        "label_y": { "type": "number", "default": 1360 },
+        "label_y": { "type": "number", "default": 1360, "doc": "y de l'étiquette ; jamais < 330 ni > 1400 en espace écran (bandes couvertes par l'interface) : avec une caméra qui monte, 1250" },
         "t0": { "type": "number" },
         "t0_at": { "type": "time", "doc": "origine du mouvement (pour continuer un plan précédent)" }
       },

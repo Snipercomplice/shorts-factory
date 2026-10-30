@@ -267,7 +267,8 @@
     const axes = S("path", { d: `M${X0} ${Y0 - H - 30} L${X0} ${Y0} L${X0 + W + 20} ${Y0}`, fill: "none", stroke: C.cream, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
     const axLen = H + 30 + W + 20;
     axes.setAttribute("stroke-dasharray", `${axLen} ${axLen}`);
-    const xl = S("text", { x: X0 + W + 20, y: Y0 - 24, "text-anchor": "end", fill: sh.day ? C.cream : C.fog, ...font(38, 800), "letter-spacing": 3 }, g); xl.textContent = sh.x_label || "TIME";
+    // étiquette de l'axe x à x 820 (pas 970) : à y ≈ 1150 elle entrait dans la bande droite des boutons (qa_video, 30/10)
+    const xl = S("text", { x: X0 + W - 130, y: Y0 - 24, "text-anchor": "end", fill: sh.day ? C.cream : C.fog, ...font(38, 800), "letter-spacing": 3 }, g); xl.textContent = sh.x_label || "TIME";
     const yl = S("text", { x: X0 - 40, y: Y0 - H - 50, fill: sh.day ? C.cream : C.fog, ...font(38, 800), "letter-spacing": 3 }, g); yl.textContent = sh.y_label || "ENGINE TEMP";
     const icons = S("g", {}, g);   // flocon en bas, flamme en haut de l'axe vertical
     S("path", { d: `M${X0 - 60} ${Y0 - 40}l24 0m-12 -12l0 24m-8.5 -20.5l17 17m0 -17l-17 17`, stroke: C.cold, "stroke-width": 4, "stroke-linecap": "round" }, icons);
@@ -307,7 +308,9 @@
         else { k.path.setAttribute("stroke-dasharray", `${k.len} ${k.len}`); k.path.setAttribute("stroke-dashoffset", k.len - L); }
         const p = k.path.getPointAtLength(Math.max(0.01, L));
         k.head.setAttribute("cx", p.x); k.head.setAttribute("cy", p.y);
-        k.lab.setAttribute("x", p.x + (k.c.lx ?? 26)); k.lab.setAttribute("y", p.y + (k.c.ly ?? 14));
+        // étiquette hors de la bande droite des boutons (x > 850 entre y 900 et 1440) : bornée à 840 (qa_video, 30/10)
+        const ly = p.y + (k.c.ly ?? 14), lx = p.x + (k.c.lx ?? 26);
+        k.lab.setAttribute("x", ly > 860 && ly < 1480 ? Math.min(lx, k.c.label_end ? 840 : 700) : lx); k.lab.setAttribute("y", ly);
         const la = k.c.label_end ? clamp((u - 0.85) / 0.15) : prog(t, k.c.label_at ?? k.c.draw_at, 0.3);
         k.lab.setAttribute("opacity", u > 0 ? la : 0);
         k.lab.setAttribute("text-anchor", k.c.label_end ? "end" : "start");
@@ -566,7 +569,7 @@
     S("path", { d: SHOE, fill: C.slate2 }, shoe);
     S("path", { d: "M-300 40 L120 40 C140 40 150 48 150 30 C150 50 120 62 80 62 L-300 62 C-322 62 -334 52 -330 30 Z", fill: "#0B111C" }, shoe);
     S("rect", { x: -300, y: -150, width: 150, height: 120, rx: 30, fill: C.slate }, shoe);   // cheville / jean
-    const lift = S("text", { x: 640, y: 1150, "text-anchor": "middle", fill: C.orange, ...font(72, 900), "letter-spacing": 4, opacity: 0 }, g); lift.textContent = sh.lift_label || "NO BRAKING";
+    const lift = S("text", { x: 540, y: 1150, "text-anchor": "middle", fill: C.orange, ...font(72, 900), "letter-spacing": 4, opacity: 0 }, g); lift.textContent = sh.lift_label || "NO BRAKING";   // centrée à 540 (640 débordait à droite, qa_video 30/10)
     const place = (el, v, dy = 0) => {
       const ang = -v * 16;   // la pédale pivote autour de l'axe (640, 340)
       return { ang, x: 610 + Math.sin((-ang * Math.PI) / 180) * 0, y: 966 + dy };
@@ -592,7 +595,7 @@
       ghost.setAttribute("opacity", gp * 0.9);
       ghost.setAttribute("transform", `translate(${px - 190 - (gph + 1) * 90} ${py + 10 - (gph + 1) * 30}) rotate(-12)`);
       lift.setAttribute("opacity", lifted);
-      lift.setAttribute("transform", `translate(640 1150) scale(${0.85 + 0.15 * lifted}) translate(-640 -1150)`);
+      lift.setAttribute("transform", `translate(540 1150) scale(${0.85 + 0.15 * lifted}) translate(-540 -1150)`);
     };
   }
 
@@ -759,12 +762,12 @@
   // ---------------------------------------------------------------- carton final : fond noir + « FOLLOW FOR MORE! » (h, 30/10)
   function endcard(g, sh) {
     S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: "#000" }, g);
-    const tx = S("text", { x: 540, y: 990, "text-anchor": "middle", fill: C.cream, ...font(88, 900), "letter-spacing": 2 }, g);
+    const tx = S("text", { x: 540, y: 850, "text-anchor": "middle", fill: C.cream, ...font(88, 900), "letter-spacing": 2 }, g);   // y 850 : au-dessus de la bande droite des boutons (y ≥ 900), qa_video 30/10
     tx.textContent = sh.text || "FOLLOW FOR MORE!";
     return (t) => {
       const u = prog(t, sh.at + 0.1, 0.4, ease.back);
       tx.setAttribute("opacity", clamp(u * 1.5));
-      tx.setAttribute("transform", `translate(540 960) scale(${0.8 + 0.2 * u}) translate(-540 -960)`);
+      tx.setAttribute("transform", `translate(540 820) scale(${0.8 + 0.2 * u}) translate(-540 -820)`);
     };
   }
 

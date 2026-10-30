@@ -17,9 +17,9 @@ FIXED = {
     "fps": 60,
     "theme": {"bg": "#0E1621", "bg2": "#16223A", "yellow": "#FF6B1A", "white": "#F4F1EA", "text2": "#8FA0B8"},
     "overlays": ["captions", "grain"],
-    # max_width 620 / max_chars 16 depuis le 30/10 : à y 1370, un groupe plus large que 620 px entre dans la bande droite
+    # max_width 600 / max_chars 16 depuis le 30/10 : à y 1370, un groupe plus large que ~620 px entre dans la bande droite
     # des boutons (x > 850 entre y 900 et 1440) ; les ép. 9-2D et 10 (760 / 18) gardent leur réglage via options.captions
-    "captions": {"max_width": 620, "max_chars": 16, "group": 3, "size": 66, "y": 1370, "active": "white", "base": "text2"},
+    "captions": {"max_width": 600, "max_chars": 16, "group": 3, "size": 66, "y": 1370, "active": "white", "base": "text2"},
     "bank": {"whoosh": ["trans_fast_swoosh", "trans_small_sweep", "trans_short_sweep", "whoosh_1"]},
     "music_fades": {"fade_in": 0.4, "fade_out": 1.6},
     "ambiance": {"file": "amb_city_light_traffic", "gain": 0.12},
