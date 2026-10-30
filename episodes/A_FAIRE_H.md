@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Réveiller le Mac (ouvrir le capot, secteur branché) : la tournée ne tourne plus depuis 30/10 01:09 Paris, l'ép. 11 attend d'être publiée
+- Relancer la tournée du Mac (`launchctl kickstart -k gui/$(id -u)/com.underthehood.instagram`) : arrêtée depuis 30/10 01:09 Paris, l'ép. 11 attend d'être publiée
 - Épingler la question en commentaire, ép. 11 (YouTube, Instagram)
 
 - Épingler la question en commentaire sur YouTube et Instagram, ép. 7, 8 et 9
