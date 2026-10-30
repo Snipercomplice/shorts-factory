@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "note_sur_10": 9,
+ "p0": [],
+ "p1": [
+  {
+   "plan": 6,
+   "probleme": "Les plans 5, 6 et 7 réutilisent exactement le même cadrage de profil de l'habitacle, ce qui crée une légère répétitivité visuelle.",
+   "correction": "Resserrer le cadrage au plan 6 (gros plan dynamique) sur le choc genoux-visage pour renforcer l'impact visuel de la conséquence.",
+   "cible": "scene"
+  },
+  {
+   "plan": 8,
+   "probleme": "L'aperçu vidéo sur le téléphone montre une voiture vue du dessus au lieu de rappeler la scène initiale de l'habitacle avec les pieds sur le tableau de bord.",
+   "correction": "Afficher la silhouette des pieds sur le tableau de bord dans la vignette du téléphone pour assurer une boucle narrative parfaite avec le plan 1.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Un léger effet visuel de secousse ou de lignes d'impact lors de la collision au plan 2 pour accentuer la soudaineté du choc."
+ ],
+ "points_forts": [
+  "Le message de prévention est immédiatement compréhensible en moins d'une seconde sans lire les sous-titres.",
+  "La comparaison visuelle directe entre l'impact pieds relevés (plan 6) et pieds au sol (plan 7) est percutante et pédagogique.",
+  "Le graphique du temps d'explosion (0,05 s) matérialise parfaitement le chiffre annoncé par la voix off.",
+  "Excellente renouvellement visuel par rapport à l'épisode précédent grâce à l'introduction du décor d'habitacle de profil."
+ ],
+ "_meta": {
+  "modele": "gemini-3.5-flash",
+  "media": "/mnt/project-files/videos/en_ep11_airbag/planche.png",
+  "secondes": 253.8,
+  "tokens_gemini": 7885,
+  "date": "2026-10-30T01:46:36Z"
+ }
+}
