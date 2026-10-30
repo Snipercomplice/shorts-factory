@@ -162,7 +162,7 @@ cadrer `x 540-560 y 900-1300 s 1,0-1,35`. Bouge seul.
 ralenti), `fold_at` (pieds en haut : le sac renvoie genoux et tibias vers le visage, zone genou/visage orange, rien de
 gore), `catch_at` (pieds au sol : le sac reçoit torse et tête proprement), `label` + `label_at` (« FEET UP » / « FEET
 DOWN », crème), `slowmo_label_at` (« SLOW MOTION »). Une seule chose orange : l'étincelle (0,16 s) puis la zone de
-contact. Repères : hanche (320, 1100), trappe (965, 1030), sac gonflé (780, 820) ; cadrer `x 560-620 y 950-1000
+contact. Repères : hanche (400, 1100), trappe (965, 1030), sac gonflé (780, 820) ; cadrer `x 560-620 y 950-1000
 s 1,0-1,15` (zoom lent vers le sac). Deux plans types : pieds en haut (`feet` 1, crash → fire → fold) et pieds au sol
 (`feet` 0, crash → fire → catch). Sons automatiques : choc sur `crash_at`, « pouf » sur `fire_at`.
 
