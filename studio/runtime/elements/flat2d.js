@@ -834,16 +834,8 @@
     const spark = S("g", { opacity: 0 }, g);
     for (let k = 0; k < 6; k++) S("path", { d: `M965 1030 l${Math.cos(k * 1.05 + 0.4) * 60} ${-Math.abs(Math.sin(k * 1.05 + 0.4)) * 60 - 20}`, stroke: C.orange, "stroke-width": 10, "stroke-linecap": "round" }, spark);
     S("circle", { cx: 965, cy: 1030, r: 22, fill: C.orange }, spark);
-    // zone de contact genou/visage (orange, une seule chose orange du plan)
-    const zone = S("circle", { cx: 0, cy: 0, r: 150, fill: C.orange, opacity: 0 }, g);
-    const zoneRing = S("circle", { cx: 0, cy: 0, r: 150, fill: "none", stroke: C.orange, "stroke-width": 10, opacity: 0 }, g);
-    // passager : traits épais arrondis, 2 valeurs. Jambes derrière le torse (ordre de dessin), tête devant.
-    const legs = S("g", {}, g);
-    const thighB = S("path", { stroke: C.cream2, "stroke-width": 96, "stroke-linecap": "round", fill: "none" }, legs);
-    const shinB = S("path", { stroke: C.cream2, "stroke-width": 80, "stroke-linecap": "round", fill: "none" }, legs);
-    const thigh = S("path", { stroke: C.cream, "stroke-width": 84, "stroke-linecap": "round", fill: "none" }, legs);
-    const shin = S("path", { stroke: C.cream, "stroke-width": 68, "stroke-linecap": "round", fill: "none" }, legs);
-    const foot = S("path", { stroke: C.cream2, "stroke-width": 44, "stroke-linecap": "round", fill: "none" }, legs);
+    // passager : traits épais arrondis, 2 valeurs : torse crème, jambes crème 2 (plus sombres) liserées crème, dessinées
+    // DEVANT le torse (jambe proche) pour rester lisibles quand les genoux montent au visage (fold).
     const torso = S("g", {}, g);
     S("path", { d: "M0 0 L-20 -380", stroke: C.cream, "stroke-width": 150, "stroke-linecap": "round", fill: "none" }, torso);
     S("path", { d: "M-40 -60 L-55 -340", stroke: C.cream2, "stroke-width": 60, "stroke-linecap": "round", fill: "none", opacity: 0.6 }, torso);   // ombre côté dossier
@@ -851,6 +843,15 @@
     S("circle", { cx: -10, cy: -510, r: 78, fill: C.cream }, torso);   // tête
     S("circle", { cx: -36, cy: -520, r: 60, fill: C.cream2, opacity: 0.35 }, torso);
     S("circle", { cx: 30, cy: -520, r: 9, fill: C.night }, torso);   // œil (regarde devant)
+    const legs = S("g", {}, g);
+    const thighB = S("path", { stroke: C.cream, "stroke-width": 100, "stroke-linecap": "round", fill: "none" }, legs);
+    const shinB = S("path", { stroke: C.cream, "stroke-width": 84, "stroke-linecap": "round", fill: "none" }, legs);
+    const thigh = S("path", { stroke: C.cream2, "stroke-width": 84, "stroke-linecap": "round", fill: "none" }, legs);
+    const shin = S("path", { stroke: C.cream2, "stroke-width": 68, "stroke-linecap": "round", fill: "none" }, legs);
+    const foot = S("path", { stroke: C.cream, "stroke-width": 44, "stroke-linecap": "round", fill: "none" }, legs);
+    // zone de contact genou/visage (orange, une seule chose orange du plan)
+    const zone = S("circle", { cx: 0, cy: 0, r: 120, fill: C.orange, opacity: 0 }, g);
+    const zoneRing = S("circle", { cx: 0, cy: 0, r: 150, fill: "none", stroke: C.orange, "stroke-width": 10, opacity: 0 }, g);
     // étiquettes (crème : l'orange est réservé à l'étincelle et à la zone de contact)
     const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.cream, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
     const slow = S("text", { x: 540, y: 300, "text-anchor": "middle", fill: C.cream2, ...font(34, 800), "letter-spacing": 8, opacity: 0 }, g); slow.textContent = "SLOW MOTION";
@@ -877,8 +878,9 @@
       spark.setAttribute("opacity", sparkOn);
       spark.setAttribute("transform", `translate(965 1030) scale(${0.6 + 0.9 * (1 - sparkOn)}) translate(-965 -1030)`);
       // torse : penche vers l'avant au choc ; le sac le reçoit (catch) → s'arrête contre le sac
-      const lean = crash * 14 + catchP * 16 + fold * 6;   // au catch le buste bascule jusqu'au sac, qui reçoit la tête
-      const push = crash * 90 - catchP * 20;
+      // au catch le buste bascule jusqu'au sac, qui reçoit la tête ; au fold le sac le replaque contre le dossier
+      const lean = lerp(crash * 14 + catchP * 16, -6, fold);
+      const push = lerp(crash * 90 - catchP * 20, 0, fold);
       torso.setAttribute("transform", `translate(${HIP[0] + push} ${HIP[1]}) rotate(${lean})`);
       // jambes : pieds au sol (hanche → genou (640, 1070) → pied (690, 1410)) ou en haut (genou (600, 790) → pied (900, 1040)) ;
       // au choc, les jambes glissent vers l'avant ; au fold, le sac renvoie genou et pied vers le visage
@@ -886,17 +888,17 @@
       knee = L(knee, [knee[0] + 40, knee[1] + 10 * (1 - up)], crash);
       ft = L(ft, [ft[0] + 30 * (1 - up), ft[1]], crash);
       if (fold > 0) {   // pieds en haut : le sac soulève les tibias, les genoux montent au visage
-        knee = L(knee, [440, 640], fold); ft = L(ft, [700, 560], fold); toe = L(toe, [740, 470], fold);
+        knee = L(knee, [430, 650], fold); ft = L(ft, [740, 540], fold); toe = L(toe, [800, 520], fold);
       }
       thighB.setAttribute("d", P(HIP, knee)); thigh.setAttribute("d", P(HIP, knee));
       shinB.setAttribute("d", P(knee, ft)); shin.setAttribute("d", P(knee, ft));
       foot.setAttribute("d", P(ft, toe));
       const headX = HIP[0] + push - 10 + Math.sin((lean * Math.PI) / 180) * 510, headY = HIP[1] - Math.cos((lean * Math.PI) / 180) * 510;
-      const zx = lerp(knee[0], headX, 0.5), zy = lerp(knee[1], headY, 0.5);
+      const zx = lerp(knee[0], headX, 0.45), zy = lerp(knee[1], headY, 0.45);   // point de contact genou/visage
       zone.setAttribute("cx", zx); zone.setAttribute("cy", zy); zoneRing.setAttribute("cx", zx); zoneRing.setAttribute("cy", zy);
       const zo = fold > 0.6 ? (fold - 0.6) / 0.4 : 0;
       zone.setAttribute("opacity", zo * 0.35); zoneRing.setAttribute("opacity", zo * (0.7 + 0.3 * Math.sin(t * 18)));
-      zoneRing.setAttribute("r", 150 + 20 * Math.sin(t * 18));
+      zoneRing.setAttribute("r", 120 + 16 * Math.sin(t * 18));
       lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
       slow.setAttribute("opacity", sh.slowmo_label_at != null ? prog(t, sh.slowmo_label_at, 0.3) * (0.7 + 0.3 * Math.sin(t * 6)) : 0);
     };
