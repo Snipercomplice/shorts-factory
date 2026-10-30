@@ -1,4 +1,5 @@
 # Historique
+- 30/10 · Bilan de la rafale (4 Reels, 1 toutes les 2 h) dans `mesures/rafale_2026-10-30.md` : pas de cannibalisation visible sur Instagram, YouTube ép. 14 à 1 vue à vérifier, juge Gemini indisponible 3 fois sur 4.
 - 30/10 · Ép. 15 batterie au froid (AAA : un tiers de puissance en moins au gel), rafale 22 h Paris ; deux courbes qui se croisent (puissance disponible / demandée), aucune scène neuve.
 - 30/10 · `tools/stats_reels.py` (h : « on oublie Metricool et on crée le nôtre ») : la tournée relève toutes les heures vues, portée, durée moyenne regardée, partages, enregistrements de chaque Reel (1 h à 8 jours) dans `mesures/stats_reels.csv` ; l'erreur d'accès éventuelle est écrite dans le fichier.
 - 30/10 · Ép. 14 point mort en descente (coupure d'injection en prise), rafale 20 h Paris. Scène `road` : `slope` (descente, la ville reste droite) et `no_lead` (pas de voiture grise).
