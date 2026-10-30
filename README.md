@@ -23,7 +23,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 | 6. Montage, son, contrôle | `studio/produce.sh` (rendu + pack son Mixkit + mixage), puis `tools/qa_video.py` (format, durée, −14 LUFS, écran noir, image figée, zone sûre par pixels ; planche 10 i/s seulement si un test échoue) | cloud | **« ok vidéo ép. N »** |
 | 7. Exports | `tools/export.sh` (60 i/s YouTube, 30 i/s autres, TikTok ≤ 9,8 Mo) | cloud ou Mac | — |
 | 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube par Upload-Post (`youtube_uploadpost.py`, en attendant l'audit de notre API) ; TikTok : kit prêt à publier ; les trois partent seuls par la tournée launchd `publier_au_creneau.sh` (synchro main, toutes les 15 min) ; changer `publish_at` sur main suffit à déplacer un créneau déjà programmé (`reprogrammer.py` : PATCH Upload-Post, Reel Facebook refait) | Mac | **« ok vidéo ép. N »** écrit dans `statut.json` |
-| 9. Analyse | skills `analyse-shorts`, `commentaires-short`, `production/suivi_shorts.csv` | cloud | — |
+| 9. Analyse | relevé automatique `tools/stats_reels.py` (tournée Mac, toutes les heures, 1 h à 8 jours après la sortie : API Instagram insights, API Graph video_insights, yt-dlp pour YouTube → `mesures/stats_reels.csv`) ; skills `analyse-shorts`, `commentaires-short`, `production/suivi_shorts.csv` | Mac / cloud | — |
 
 ## Arborescence
 

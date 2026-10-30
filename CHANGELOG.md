@@ -1,4 +1,5 @@
 # Historique
+- 30/10 · `tools/stats_reels.py` (h : « on oublie Metricool et on crée le nôtre ») : la tournée relève toutes les heures vues, portée, durée moyenne regardée, partages, enregistrements de chaque Reel (1 h à 8 jours) dans `mesures/stats_reels.csv` ; l'erreur d'accès éventuelle est écrite dans le fichier.
 - 30/10 · Ép. 14 point mort en descente (coupure d'injection en prise), rafale 20 h Paris. Scène `road` : `slope` (descente, la ville reste droite) et `no_lead` (pas de voiture grise).
 - 30/10 · Ép. 13 témoin de pneu par temps froid (FMVSS 138 : le témoin peut attendre 25 % sous la pression conseillée), rafale 18 h Paris ; aucune scène neuve (street givré, graph une courbe nuit → trajet, top 2 voies) ; `mesures/rafale_2026-10-30.md` (bilan de la rafale).
 - 30/10 · Rafale du 30/10 (1 Reel toutes les 2 h, demande de h) : `tools/reprogrammer.py`, lancé par la tournée, suit un `publish_at` modifié après programmation (YouTube déplacé par Upload-Post, Reel Facebook programmé supprimé puis refait) ; ép. 12 avancée au 30/10 16 h Paris.
