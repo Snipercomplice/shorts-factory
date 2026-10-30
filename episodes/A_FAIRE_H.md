@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Stats Facebook : refaire le jeton de Page avec read_insights en plus (Explorateur de l'API Graph), puis `python3 tools/facebook_publish.py --jeton` dans ~/shorts-voix-test/tournee
 - Épingler la question en commentaire, ép. 11 (YouTube, Instagram)
 - Veto possible sur l'ép. 12 start-stop avant aujourd'hui 16 h Paris (rafale, vidéo dans videos/en_ep12_startstop/) ; sinon rien à faire
 - Veto possible sur l'ép. 15 batterie avant 22 h Paris (videos/en_ep15_battery/) ; sinon rien à faire
