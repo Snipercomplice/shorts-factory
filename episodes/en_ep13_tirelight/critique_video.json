@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "note_sur_10": 6,
+ "p0": [],
+ "p1": [
+  {
+   "plan": 2,
+   "probleme": "Légendes du graphique légèrement petites pour un format mobile 360 px.",
+   "correction": "Agrandir le texte des axes et épaissir la ligne d'alerte orange.",
+   "cible": "scene"
+  },
+  {
+   "plan": 5,
+   "probleme": "La différence de distance d'arrêt manque de contraste visuel immédiat.",
+   "correction": "Ajouter des marques de freinage au sol plus visibles.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Affichage explicite de la température négative sur le décor du plan 3."
+ ],
+ "points_forts": [
+  "Fil rouge de la courbe orange parfaitement lisible.",
+  "Boucle fluide entre le dernier plan et la scène initiale."
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "/tmp/tmp8shrxknm/contact.jpg",
+  "secondes": 20.4,
+  "tokens_gemini": 3806,
+  "date": "2026-10-30T16:21:43Z"
+ }
+}
