@@ -1,5 +1,7 @@
 # studio : la bibliothèque de scènes
 
+**Chaîne fixe (depuis le 30/10)** : pour un épisode flat2d, on n'écrit plus `episode.json` à la main mais `decoupage.json` (format et scènes : [flat2d/SCENES.md](flat2d/SCENES.md)), que `tools/make_episode.py` traduit ; contrôles `tools/lint_episode.py` avant rendu, `tools/qa_video.py` après. Le reste de ce fichier décrit le format de `episode.json` que ces outils produisent.
+
 Un épisode se décrit dans un seul fichier, `episodes/<id>/episode.json`. Pas de code par épisode : on ne touche ni à `studio/` ni aux outils pour produire un nouvel épisode.
 Le rendu passe par [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0) : chaque image est une page HTML capturée par Chromium, puis encodée par ffmpeg.
 

@@ -1,0 +1,778 @@
+{
+ "id": "en_ep10_abs",
+ "title": "Should you pump the brake in an emergency?",
+ "day": true,
+ "fil_rouge": "traces de pneus (noires roues bloquées, orange pied levé, aucune avec l'ABS)",
+ "indicateur": {
+  "type": "brake",
+  "at": "hook:slam",
+  "out": "question-0.2",
+  "hide": [
+   [
+    "chiffre:fifteen-0.15",
+    "pomper-0.1"
+   ],
+   [
+    "partage-0.1",
+    "partage:can-0.1"
+   ],
+   [
+    "pomper_appris:Turning-0.1",
+    "pomper_appris:nothing-0.25"
+   ]
+  ],
+  "keys": [
+   {
+    "at": 0,
+    "x": 150,
+    "y": 470,
+    "s": 0.8
+   }
+  ],
+  "press": [
+   {
+    "at": 0,
+    "v": 0
+   },
+   {
+    "at": "hook:slam",
+    "v": 1,
+    "dur": 0.15
+   }
+  ],
+  "buzz_at": "chiffre:pumps",
+  "lift_at": [
+   "pomper:pump"
+  ],
+  "label": [
+   {
+    "at": 0,
+    "text": "ON"
+   },
+   {
+    "at": "partage:hold",
+    "text": "HOLD"
+   }
+  ],
+  "lift_dur": 0.8
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "road",
+   "phrase": "hook",
+   "speed": 220,
+   "car_scale": 0.6,
+   "gap": 980,
+   "lead_stop_at": "hook:stops",
+   "brake_at": "hook:slam",
+   "dec": 800,
+   "cam": [
+    {
+     "at": 0,
+     "x": 780,
+     "y": 1330,
+     "s": 0.72
+    },
+    {
+     "at": 0.05,
+     "x": 800,
+     "s": 0.8,
+     "dur": 1.9
+    }
+   ]
+  },
+  {
+   "at": "hook:slam-0.15",
+   "scene": "pedal",
+   "phrase": "hook",
+   "press": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": "hook:slam",
+     "v": 1,
+     "dur": 0.15
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.0
+    },
+    {
+     "at": "hook:slam",
+     "s": 1.1,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "bloque-0.1",
+   "scene": "wheel",
+   "phrase": "bloque",
+   "lock_at": "bloque:lock-0.05",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 880,
+     "s": 0.9
+    },
+    {
+     "at": "bloque:wheels",
+     "x": 470,
+     "y": 800,
+     "s": 1.4,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "bloque:and-0.1",
+   "scene": "top",
+   "phrase": "bloque",
+   "speed": 501,
+   "dec_lock": 111,
+   "y_obs": 420,
+   "y_start": 1750,
+   "brake_at": "bloque:and-0.1",
+   "steer_at": "pomper_appris:Turning",
+   "label_at": "pomper_appris:nothing",
+   "lanes": [
+    {
+     "x": 540,
+     "w": 560,
+     "mode": "lock",
+     "label": "WHEELS LOCKED"
+    }
+   ],
+   "label_y": 250,
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 1300,
+     "s": 1.1
+    },
+    {
+     "at": "bloque:and",
+     "x": 560,
+     "y": 1000,
+     "s": 1.0,
+     "dur": 1.2
+    }
+   ],
+   "t0_at": "bloque:and-0.1",
+   "fil": true
+  },
+  {
+   "at": "pomper_appris:Turning-0.1",
+   "scene": "steering",
+   "phrase": "pomper_appris",
+   "turn": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": "pomper_appris:Turning+0.1",
+     "v": -120,
+     "dur": 0.6
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.0
+    },
+    {
+     "at": "pomper_appris:wheel",
+     "s": 1.1,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "pomper_appris:nothing-0.25",
+   "scene": "top",
+   "phrase": "pomper_appris",
+   "speed": 501,
+   "dec_lock": 111,
+   "y_obs": 420,
+   "y_start": 1750,
+   "brake_at": "bloque:and-0.1",
+   "steer_at": "pomper_appris:Turning",
+   "label_at": "pomper_appris:nothing",
+   "lanes": [
+    {
+     "x": 540,
+     "w": 560,
+     "mode": "lock",
+     "label": "WHEELS LOCKED"
+    }
+   ],
+   "label_y": 250,
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 900,
+     "s": 1.15
+    }
+   ],
+   "t0_at": "bloque:and-0.1",
+   "fil": true
+  },
+  {
+   "at": "pomper_appris:so-0.1",
+   "scene": "pedal",
+   "phrase": "pomper_appris",
+   "press": [
+    {
+     "at": 0,
+     "v": 1
+    }
+   ],
+   "ghost_at": "pomper_appris:drivers",
+   "cam": [
+    {
+     "at": 0,
+     "x": 470,
+     "y": 980,
+     "s": 1.35
+    },
+    {
+     "at": "pomper_appris:pump",
+     "x": 500,
+     "s": 1.2,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "chiffre-0.1",
+   "scene": "wheel",
+   "phrase": "chiffre",
+   "squeeze_at": "chiffre:ABS",
+   "pulse_at": "chiffre:pumps",
+   "spin": 1,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 880,
+     "s": 1.25
+    },
+    {
+     "at": "chiffre:pumps",
+     "x": 470,
+     "y": 760,
+     "s": 1.6,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "chiffre:fifteen-0.15",
+   "scene": "graph",
+   "phrase": "chiffre",
+   "axes_at": 0,
+   "x_label": "1 SECOND",
+   "y_label": "BRAKING",
+   "band": {
+    "at": "chiffre:times",
+    "label": "15× PER SECOND"
+   },
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.05
+      ],
+      [
+       0.08,
+       0.85
+      ],
+      [
+       0.18,
+       0.1
+      ],
+      [
+       0.3,
+       0.85
+      ],
+      [
+       0.4,
+       0.1
+      ],
+      [
+       0.52,
+       0.85
+      ],
+      [
+       0.62,
+       0.1
+      ],
+      [
+       0.74,
+       0.85
+      ],
+      [
+       0.84,
+       0.1
+      ],
+      [
+       0.96,
+       0.85
+      ]
+     ],
+     "dash": true,
+     "color": "fog",
+     "draw_at": 0,
+     "dur": 0.01,
+     "label": "YOU",
+     "label_end": true,
+     "lx": -20,
+     "ly": 70,
+     "fade_at": "chiffre:fifteen"
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.05
+      ],
+      [
+       0.033,
+       0.78
+      ],
+      [
+       0.067,
+       0.62
+      ],
+      [
+       0.1,
+       0.78
+      ],
+      [
+       0.133,
+       0.62
+      ],
+      [
+       0.167,
+       0.78
+      ],
+      [
+       0.2,
+       0.62
+      ],
+      [
+       0.233,
+       0.78
+      ],
+      [
+       0.267,
+       0.62
+      ],
+      [
+       0.3,
+       0.78
+      ],
+      [
+       0.333,
+       0.62
+      ],
+      [
+       0.367,
+       0.78
+      ],
+      [
+       0.4,
+       0.62
+      ],
+      [
+       0.433,
+       0.78
+      ],
+      [
+       0.467,
+       0.62
+      ],
+      [
+       0.5,
+       0.78
+      ],
+      [
+       0.533,
+       0.62
+      ],
+      [
+       0.567,
+       0.78
+      ],
+      [
+       0.6,
+       0.62
+      ],
+      [
+       0.633,
+       0.78
+      ],
+      [
+       0.667,
+       0.62
+      ],
+      [
+       0.7,
+       0.78
+      ],
+      [
+       0.733,
+       0.62
+      ],
+      [
+       0.767,
+       0.78
+      ],
+      [
+       0.8,
+       0.62
+      ],
+      [
+       0.833,
+       0.78
+      ],
+      [
+       0.867,
+       0.62
+      ],
+      [
+       0.9,
+       0.78
+      ],
+      [
+       0.933,
+       0.62
+      ],
+      [
+       0.967,
+       0.78
+      ],
+      [
+       1.0,
+       0.62
+      ]
+     ],
+     "color": "cream",
+     "width": 9,
+     "draw_at": "chiffre:fifteen",
+     "dur": 1.0,
+     "ease": "lin",
+     "label": "ABS",
+     "label_end": true,
+     "lx": 0,
+     "ly": 80
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "pomper-0.1",
+   "scene": "pedal",
+   "phrase": "pomper",
+   "press": [
+    {
+     "at": 0,
+     "v": 1
+    }
+   ],
+   "buzz_at": 0,
+   "lift_at": [
+    "pomper:pump"
+   ],
+   "lift_dur": 0.8,
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 930,
+     "s": 1.1
+    },
+    {
+     "at": "pomper:pump",
+     "s": 1.18,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "pomper:you're-0.1",
+   "scene": "top",
+   "phrase": "pomper",
+   "speed": 1000,
+   "dec": 900,
+   "y_obs": 520,
+   "y_start": 1600,
+   "label_y": 330,
+   "brake_at": "pomper:you're-0.1",
+   "gaps_at": [
+    [
+     "pomper:only",
+     "pomper:taking+0.1"
+    ],
+    [
+     "pomper:away",
+     "pomper:braking+0.2"
+    ]
+   ],
+   "label_at": "pomper:braking",
+   "lanes": [
+    {
+     "x": 540,
+     "w": 560,
+     "mode": "pump",
+     "label": "NO BRAKING"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1000,
+     "s": 1.05
+    }
+   ],
+   "fil": true
+  },
+  {
+   "at": "partage-0.1",
+   "scene": "top",
+   "phrase": "partage",
+   "speed": 1000,
+   "dec": 900,
+   "y_obs": 560,
+   "label_y": 330,
+   "brake_at": "partage-0.1",
+   "steer_at": "partage:hold",
+   "label_at": "partage:Press",
+   "gaps_at": [
+    [
+     "partage:Press+0.1",
+     "partage:hard"
+    ],
+    [
+     "partage:hard+0.3",
+     "partage:hold"
+    ]
+   ],
+   "lanes": [
+    {
+     "x": 280,
+     "w": 440,
+     "mode": "pump",
+     "label": "PUMP",
+     "size": 50
+    },
+    {
+     "x": 800,
+     "w": 440,
+     "mode": "abs",
+     "label": "PRESS & HOLD",
+     "size": 50
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ],
+   "fil": true
+  },
+  {
+   "at": "partage:can-0.1",
+   "scene": "top",
+   "phrase": "partage",
+   "speed": 900,
+   "dec": 500,
+   "y_obs": 700,
+   "y_start": 1750,
+   "brake_at": "partage:can-0.1",
+   "steer_at": "partage:steer",
+   "lanes": [
+    {
+     "x": 540,
+     "w": 600,
+     "mode": "abs"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1250,
+     "s": 1.35
+    },
+    {
+     "at": "partage:steer",
+     "x": 470,
+     "y": 1000,
+     "s": 1.25,
+     "dur": 1.4
+    }
+   ],
+   "fil": true
+  },
+  {
+   "at": "question-0.15",
+   "scene": "phone",
+   "phrase": "question",
+   "send_at": "question:send",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "question:who-0.1",
+   "scene": "road",
+   "phrase": "question",
+   "speed": 220,
+   "car_scale": 0.6,
+   "gap": 980,
+   "t0": 0,
+   "cam": [
+    {
+     "at": "question:who-0.1",
+     "x": 780,
+     "y": 1330,
+     "s": 0.72
+    },
+    {
+     "at": "question:who",
+     "x": 800,
+     "s": 0.8,
+     "dur": 2.2
+    }
+   ]
+  }
+ ],
+ "fin": {
+  "text": "FOLLOW FOR MORE!",
+  "after": 0.3,
+  "dur": 1.6
+ },
+ "son": {
+  "music": {
+   "file": "music_2_masking_the_masters_0-45s",
+   "peak_in_file": 27.4
+  },
+  "pic": "chiffre:fifteen",
+  "ambiance": {
+   "file": "amb_city_light_traffic",
+   "gain": 0.12,
+   "dur": 26.0
+  },
+  "auto_scenes": false,
+  "cues": [
+   {
+    "sfx": "impact",
+    "at": "hook:slam",
+    "gain": 0.45
+   },
+   {
+    "sfx": "pop",
+    "at": "bloque:lock",
+    "gain": 0.35
+   },
+   {
+    "sfx": "impact",
+    "file": "car_fast_drive_by",
+    "at": "bloque:slide-0.2",
+    "dur": 2.0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "impact",
+    "at": "pomper_appris:nothing+0.2",
+    "gain": 0.4
+   },
+   {
+    "sfx": "click",
+    "at": "pomper_appris:pump",
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": "pomper_appris:pedal",
+    "gain": 0.3
+   },
+   {
+    "sfx": "chime",
+    "file": "ui_page_chime",
+    "at": "chiffre:times",
+    "gain": 0.7
+   },
+   {
+    "sfx": "pop",
+    "at": "pomper:pump",
+    "gain": 0.35
+   },
+   {
+    "sfx": "impact",
+    "at": "pomper:braking+0.3",
+    "gain": 0.35
+   },
+   {
+    "sfx": "chime",
+    "at": "partage:hold",
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_tech_slide",
+    "at": "partage:steer-0.1",
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": "question:send+0.05",
+    "gain": 0.45
+   }
+  ]
+ },
+ "options": {
+  "captions": {
+   "max_width": 760,
+   "max_chars": 18,
+   "group": 3,
+   "size": 66,
+   "y": 1370,
+   "active": "white",
+   "base": "text2"
+  },
+  "note": "sous-titres de la version publiée (760 px) ; défaut de la chaîne fixe depuis le 30/10 : 620 px / 16 caractères (zone sûre)"
+ }
+}

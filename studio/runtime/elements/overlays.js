@@ -56,8 +56,10 @@ HF.el.safezone = {
     const boxes = [];
     // feuilles qui portent du texte ou un dessin ; pour le texte, on mesure les lettres (Range),
     // pas le bloc, qui fait souvent toute la largeur de l'image
-    const TEXT = ".pop, .textblock > *, .chapter, .endbtn, .endnext, .counter-value, .counter-label, .counter .gauge, .row .label, .row .bar, .group-title, .curve, .captions .pill";
+    // #background svg text : étiquettes des scènes flat2d (chaîne fixe, 30/10) ; mesurées par getBoundingClientRect (tient compte de la caméra)
+    const TEXT = ".pop, .textblock > *, .chapter, .endbtn, .endnext, .counter-value, .counter-label, .counter .gauge, .row .label, .row .bar, .group-title, .curve, .captions .pill, #background svg text";
     const rect = (e) => {
+      if (e instanceof SVGElement) { if (!(e.textContent || "").trim()) return { width: 0, height: 0 }; return e.getBoundingClientRect(); }
       if (e.matches(".curve")) {  // le <svg> fait toute la largeur : on prend l'union de ce qui est dessiné
         const rs = [...e.querySelectorAll("path, line, text, circle")].map((c) => c.getBoundingClientRect()).filter((r) => r.width || r.height);
         if (!rs.length) return e.getBoundingClientRect();

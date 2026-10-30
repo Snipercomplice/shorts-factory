@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Tests de régression de la chaîne fixe : chaque contrôle doit rattraper un défaut déjà vécu.
+  python3 tools/test_chaine_fixe.py [--qa]        (--qa : aussi les tests vidéo de qa_video.py, ~2 min, ffmpeg)
+
+Partie lint (sans rendu, ~10 s) : à partir de episodes/en_ep10_abs, on casse volontairement le découpage ou la voix
+et on vérifie que make_episode/lint_episode refusent avec la bonne catégorie :
+  mot absent · trou de 6 s sans changement · deux courbes orange · paramètre inconnu (faute de frappe) · scène inconnue
+  · blanc de 2 s dans la voix (ép. 4) · musique CC BY (crédit interdit) · indicateur absent · carton trop long.
+Et le cas sain : l'ép. 10 passe (0 alerte) et make_episode redonne exactement le même rendu (episode.js identique).
+Partie qa (--qa) : clips synthétiques tirés de l'export de l'ép. 10 : écran noir de 0,5 s au milieu (écran vide des
+shaders, 24/10), image figée 2,5 s, son à −20 LUFS, vidéo plus courte que la voix, mauvais format ; chacun doit être
+refusé par qa_video.py, et l'export réel de l'ép. 10 accepté."""
+import copy, json, os, shutil, subprocess, sys, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.join(ROOT, "tools")
+REF = os.path.join(ROOT, "episodes", "en_ep10_abs")
+PY = sys.executable
+fails = 0
+
+
+def run(args, **kw):
+    return subprocess.run(args, capture_output=True, text=True, cwd=ROOT, **kw)
+
+
+def expect(name, ok, detail=""):
+    global fails
+    print(("  ok      " if ok else "  ÉCHEC   ") + name + (f"  ({detail})" if detail and not ok else ""))
+    if not ok:
+        fails += 1
+
+
+def lint_case(name, mutate, category, want_alert=True):
+    """Copie l'ép. 10 dans un dossier temporaire, applique mutate(dossier), lance make + lint, cherche la catégorie."""
+    d = tempfile.mkdtemp(prefix="lint_")
+    ep = os.path.join(d, "en_ep10_abs")
+    shutil.copytree(REF, ep, ignore=shutil.ignore_patterns("*.mp3"))
+    mutate(ep)
+    r = run([PY, os.path.join(TOOLS, "make_episode.py"), ep])
+    out = r.stdout + r.stderr
+    if r.returncode == 0:
+        r = run([PY, os.path.join(TOOLS, "lint_episode.py"), ep, "--no-script"])
+        out += r.stdout + r.stderr
+    hit = any(("ALERTE" in l and category in l) for l in out.splitlines()) or (r.returncode != 0 and category in out)
+    expect(name, hit == want_alert, out.strip().splitlines()[-1] if out.strip() else "pas de sortie")
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def edit_dec(fn):
+    def m(ep):
+        p = os.path.join(ep, "decoupage.json"); d = json.load(open(p, encoding="utf-8")); fn(d)
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return m
+
+
+def test_lint():
+    print("lint_episode : cas cassés")
+    lint_case("mot absent (« hook:slammm »)", edit_dec(lambda d: d["plans"][1].__setitem__("at", "hook:slammm")), "mot")
+
+    def hole(d):   # plans 3 à 7 (5,8 → 12,7 s) remplacés par une vue de dessus sans aucun geste : 6,9 s sans changement
+        d["plans"] = d["plans"][:3] + [{"at": "bloque:and-0.1", "scene": "top", "phrase": "bloque", "lanes": [{"x": 540, "mode": "abs"}],
+                                        "cam": [{"at": 0, "x": 540, "y": 1000, "s": 1.0}]}] + d["plans"][8:]
+    lint_case("trou de 6 s sans changement visuel", edit_dec(hole), "écran")
+
+    def two_orange(d):
+        g = next(p for p in d["plans"] if p["scene"] == "graph")
+        g["curves"][0]["color"] = "orange"; g["curves"][1]["color"] = "orange"
+    lint_case("deux courbes orange dans le graphe", edit_dec(two_orange), "orange")
+    lint_case("paramètre inconnu (« brake_a »)", edit_dec(lambda d: d["plans"][0].__setitem__("brake_a", "hook:slam")), "schéma")
+    lint_case("scène inconnue (« rue »)", edit_dec(lambda d: d["plans"][0].__setitem__("scene", "rue")), "inconnue")
+
+    def blank(ep):   # blanc de 2 s au milieu de « bloque » (ép. 4)
+        p = os.path.join(ep, "words.json"); w = json.load(open(p))
+        i = next(k for k, x in enumerate(w) if x["w"].startswith("lock"))
+        for x in w[i + 1:]:
+            x["start"] = round(x["start"] + 2.0, 3); x["end"] = round(x["end"] + 2.0, 3)
+        json.dump(w, open(p, "w"))
+        t = os.path.join(ep, "timeline.json"); tl = json.load(open(t))
+        for l in tl["lines"]:
+            if l["key"] != "hook":
+                l["start"] += 2.0; l["end"] += 2.0
+        tl["total"] += 2.0; json.dump(tl, open(t, "w"))
+    lint_case("blanc de 2 s dans la voix", blank, "silence")
+    lint_case("musique CC BY (Kevin MacLeod)", edit_dec(lambda d: d["son"]["music"].__setitem__("file", "music_1_steel_and_seething")), "musique")
+    lint_case("indicateur absent", edit_dec(lambda d: d.pop("indicateur")), "indicateur")
+    lint_case("carton final de 3 s", edit_dec(lambda d: d["fin"].__setitem__("dur", 3.0)), "carton")
+    lint_case("heure illisible (« hook slam »)", edit_dec(lambda d: d["plans"][1].__setitem__("at", "hook slam")), "heure")
+
+    print("lint_episode : cas sain")
+    r = run([PY, os.path.join(TOOLS, "lint_episode.py"), REF, "--no-script"])
+    expect("ép. 10 : 0 alerte", r.returncode == 0, r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr)
+    # make_episode redonne le même rendu : on compare le build (episode.js) avant/après
+    d = tempfile.mkdtemp(prefix="same_")
+    ep = os.path.join(d, "en_ep10_abs"); shutil.copytree(REF, ep, ignore=shutil.ignore_patterns("*.mp3"))
+    b1, b2 = os.path.join(d, "b1"), os.path.join(d, "b2")
+    run(["node", os.path.join(ROOT, "studio", "build.mjs"), ep, b1])
+    run([PY, os.path.join(TOOLS, "make_episode.py"), ep])
+    run(["node", os.path.join(ROOT, "studio", "build.mjs"), ep, b2])
+    same = os.path.exists(os.path.join(b1, "episode.js")) and open(os.path.join(b1, "episode.js")).read() == open(os.path.join(b2, "episode.js")).read()
+    expect("ép. 10 : make_episode → episode.js identique au build de référence", same)
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def test_qa():
+    print("qa_video : clips synthétiques (ffmpeg)")
+    src = os.path.join("/mnt/project-files/videos/en_ep10_abs", "en_ep10_abs_YouTube_60fps.mp4")
+    if not os.path.exists(src):
+        print("  (export de l'ép. 10 introuvable : tests qa sautés)"); return
+    d = tempfile.mkdtemp(prefix="qa_")
+    qa = os.path.join(TOOLS, "qa_video.py")
+
+    def ff(*args):
+        return subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *args], capture_output=True, text=True)
+
+    def case(name, path, category, want=True, extra=()):
+        r = run([PY, qa, REF, path, "--no-safezone", *extra])
+        out = r.stdout + r.stderr
+        hit = any(("ALERTE" in l and category in l) for l in out.splitlines())
+        expect(name, hit == want, out.strip().splitlines()[-1] if out.strip() else "pas de sortie")
+
+    # 1. écran noir de 0,5 s à 10 s (écran vide des transitions shader, leçon du 24/10)
+    p = os.path.join(d, "noir.mp4")
+    ff("-i", src, "-vf", "drawbox=enable='between(t,10,10.5)':x=0:y=0:w=iw:h=ih:color=black:t=fill", "-c:a", "copy", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", p)
+    case("écran noir de 0,5 s au milieu", p, "noir")
+    # 2. image figée 2,5 s à 8 s
+    p = os.path.join(d, "fige.mp4")
+    ff("-i", src, "-vf", "loop=loop=150:size=1:start=480", "-c:a", "copy", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", p)
+    case("image figée de 2,5 s", p, "figée")
+    # 3. son à −20 LUFS
+    p = os.path.join(d, "faible.mp4")
+    ff("-i", src, "-c:v", "copy", "-af", "volume=-6dB", p)
+    case("son à −20 LUFS", p, "son")
+    # 4. vidéo coupée à 20 s (plus courte que la voix : bug Trilogy « narration plus longue que la timeline »)
+    p = os.path.join(d, "court.mp4")
+    ff("-i", src, "-t", "20", "-c", "copy", p)
+    case("vidéo plus courte que la voix", p, "durée")
+    # 5. mauvais format (720p, 30 i/s)
+    p = os.path.join(d, "petit.mp4")
+    ff("-i", src, "-t", "5", "-vf", "scale=720:1280,fps=30", "-c:a", "copy", p)
+    case("mauvais format (720×1280)", p, "format")
+    # 6. l'export réel passe
+    case("export réel de l'ép. 10 accepté", src, "ALERTE", want=False)
+    shutil.rmtree(d, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    test_lint()
+    if "--qa" in sys.argv:
+        test_qa()
+    print(f"{fails} échec(s)" if fails else "tous les tests passent")
+    sys.exit(1 if fails else 0)
