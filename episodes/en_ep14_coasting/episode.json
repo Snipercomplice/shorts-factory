@@ -1,0 +1,654 @@
+{
+ "id": "en_ep14_coasting",
+ "title": "Why coasting in neutral wastes gas",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 190,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "label": "GAS ?"
+    },
+    {
+     "at": {
+      "word": "fuel",
+      "line": "mecanisme"
+     },
+     "from": 0,
+     "to": 20,
+     "dur": 1.4,
+     "label": "IDLE"
+    },
+    {
+     "at": {
+      "word": "zero",
+      "line": "chiffre"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.3,
+     "ok": true,
+     "label": "ZERO"
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": {
+     "word": "neutral",
+     "line": "hook"
+    },
+    "out": {
+     "word": "burns",
+     "line": "hook",
+     "offset": -0.15
+    },
+    "text": "NEUTRAL",
+    "ink": "night",
+    "x": 600,
+    "y": 520,
+    "size": 64
+   },
+   {
+    "at": {
+     "word": "free",
+     "line": "intuition"
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "FREE?",
+    "ink": "night",
+    "x": 620,
+    "y": 520,
+    "size": 64
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "out": {
+     "word": "engine",
+     "line": "mecanisme"
+    },
+    "text": "FREE?",
+    "ink": "night",
+    "x": 620,
+    "y": 520,
+    "size": 64,
+    "strike_at": {
+     "word": "but",
+     "line": "mecanisme",
+     "offset": 0.1
+    },
+    "strike_ink": "orange"
+   },
+   {
+    "at": {
+     "word": "zero",
+     "line": "chiffre"
+    },
+    "out": {
+     "line": "consequence",
+     "offset": -0.15
+    },
+    "text": "ZERO",
+    "ink": "orange",
+    "x": 730,
+    "y": 1080,
+    "size": 64
+   },
+   {
+    "at": {
+     "word": "gear",
+     "line": "partage"
+    },
+    "out": {
+     "line": "question",
+     "offset": -0.15
+    },
+    "text": "STAY IN GEAR",
+    "ink": "night",
+    "x": 560,
+    "y": 520,
+    "size": 60
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "road",
+    "slope": 8,
+    "no_lead": true,
+    "speed": 520,
+    "car_scale": 0.7,
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1190,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 500,
+      "y": 1210,
+      "s": 1.12,
+      "dur": 1.8
+     }
+    ],
+    "car_x": 300,
+    "day": true
+   },
+   {
+    "at": {
+     "word": "burns",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "flow",
+    "gas_at": {
+     "word": "burns",
+     "line": "hook"
+    },
+    "wheels_at": {
+     "word": "more",
+     "line": "hook"
+    },
+    "heat_at": {
+     "word": "gas",
+     "line": "hook"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 1080,
+      "s": 0.92
+     },
+     {
+      "at": {
+       "word": "gas",
+       "line": "hook"
+      },
+      "x": 580,
+      "y": 1080,
+      "s": 0.95,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "slope": 8,
+    "no_lead": true,
+    "speed": 640,
+    "car_scale": 0.7,
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1190,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 500,
+      "y": 1210,
+      "s": 1.12,
+      "dur": 1.8
+     }
+    ],
+    "car_x": 300,
+    "day": true
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "TIME",
+    "y_label": "GAS FLOW",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.55
+       ],
+       [
+        1,
+        0.55
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "engine",
+       "line": "mecanisme"
+      },
+      "dur": 2.0,
+      "ease": "lin",
+      "label": "NEUTRAL: IDLING",
+      "lx": -760,
+      "ly": -30,
+      "label_at": {
+       "word": "idling",
+       "line": "mecanisme"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "chiffre",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "TIME",
+    "y_label": "GAS FLOW",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.55
+       ],
+       [
+        1,
+        0.55
+       ]
+      ],
+      "color": "fog",
+      "dash": true,
+      "draw_at": 0,
+      "dur": 0.01,
+      "label": "NEUTRAL",
+      "lx": -760,
+      "ly": -30
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.55
+       ],
+       [
+        0.42,
+        0.55
+       ],
+       [
+        0.48,
+        0.3
+       ],
+       [
+        0.54,
+        0.04
+       ],
+       [
+        1,
+        0.04
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "wheels",
+       "line": "chiffre"
+      },
+      "dur": 3.55,
+      "ease": "lin",
+      "label": "IN GEAR",
+      "lx": -470,
+      "ly": -50,
+      "label_at": {
+       "word": "zero",
+       "line": "chiffre"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "consequence",
+     "offset": -0.1
+    },
+    "kind": "flow",
+    "gas_at": {
+     "word": "every",
+     "line": "consequence"
+    },
+    "wheels_at": {
+     "word": "pop",
+     "line": "consequence"
+    },
+    "heat_at": {
+     "word": "neutral",
+     "line": "consequence"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 1080,
+      "s": 0.92
+     },
+     {
+      "at": {
+       "word": "neutral",
+       "line": "consequence"
+      },
+      "x": 580,
+      "y": 1080,
+      "s": 0.95,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "slope": 8,
+    "no_lead": true,
+    "speed": 520,
+    "car_scale": 0.7,
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1190,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 500,
+      "y": 1210,
+      "s": 1.12,
+      "dur": 1.8
+     }
+    ],
+    "car_x": 300,
+    "day": true
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.15
+    },
+    "kind": "phone",
+    "paper": true,
+    "send_at": {
+     "word": "send",
+     "line": "question"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "question"
+      },
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "neutral",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "slope": 8,
+    "no_lead": true,
+    "speed": 520,
+    "car_scale": 0.7,
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1190,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 500,
+      "y": 1210,
+      "s": 1.12,
+      "dur": 1.8
+     }
+    ],
+    "car_x": 300,
+    "day": true
+   },
+   {
+    "at": {
+     "line": "question",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "DOWNHILL?\nSTAY IN GEAR.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk625_fragments_of_bangkok_112-157s",
+   "peak_in_file": 22,
+   "peak_at": {
+    "word": "zero",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "zero",
+    "line": "chiffre",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 27.4,
+    "gain": 0.1
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "word": "burns",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "gas",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "gain": 0.35,
+    "file": "trans_tech_slide"
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "word": "every",
+     "line": "consequence",
+     "offset": -0.1
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "neutral",
+     "line": "consequence",
+     "offset": -0.1
+    },
+    "gain": 0.35,
+    "file": "trans_tech_slide"
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "zero",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "zero",
+     "line": "chiffre",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "word": "but",
+     "line": "mecanisme",
+     "offset": -0.05
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 31.74,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

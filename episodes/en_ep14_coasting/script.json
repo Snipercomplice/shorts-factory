@@ -1,0 +1,29 @@
+{
+  "lang": "en",
+  "voice": {"name": "Gemini TTS, voix Kore", "model": "gemini TTS (tools/voix_gemini.py)", "note": "profil conteur ; repli Chatterbox variante B"},
+  "style": "flat2d : descente de jour (road slope), mécanisme sur papier (graph débit d'essence) et fond nuit (flow : l'essence part en chaleur au ralenti) ; indicateur = jauge « ? » dès 0 s, « 0 » sur le chiffre ; fil rouge = la jauge d'essence (le débit orange qui coule ou s'arrête)",
+  "title": "Why coasting in neutral wastes gas",
+  "lines": [
+    {"key": "hook", "text": "Coasting downhill in neutral burns more gas than staying in gear."},
+    {"key": "intuition", "text": "It feels free, since your foot is off the gas and you're just rolling."},
+    {"key": "mecanisme", "text": "But in neutral, the engine still needs fuel just to keep idling."},
+    {"key": "chiffre", "text": "In gear, the wheels turn the engine for you, so the car cuts the fuel to zero."},
+    {"key": "consequence", "text": "Every time you pop it into neutral, you're paying to idle."},
+    {"key": "partage", "text": "So leave it in gear and let the hill do the work."},
+    {"key": "question", "text": "Send this to someone who coasts in neutral to save gas."}
+  ],
+  "facts": [
+    "« the car cuts the fuel to zero » / « the wheels turn the engine for you » : coupure d'injection en décélération (overrun / DFCO). Notice constructeur Opel (GM), « Save energy », p. 111 : « The fuel supply is automatically shut off during overrun. To enable the overrun cut-off to take effect, do not accelerate during overrun and do not declutch. » (https://www.manualslib.com/manual/504806/Opel-Gt.html?page=111), lu le 30/10 14:35Z. Source secondaire concordante : The Drive, « Here's Why It's Not Efficient to Coast in Neutral ».",
+    "« in neutral, the engine still needs fuel just to keep idling » : au point mort le moteur n'est plus entraîné par les roues et doit tenir son ralenti seul (Argonne, ép. 12 : ralenti 0,2-0,5 gal/h).",
+    "Cadre honnête = DESCENTE : on freinerait de toute façon, le frein moteur ne coûte donc rien et l'injection reste coupée. Limite (description) : la coupure s'arrête sous un certain régime (près du ralenti) ; sur le plat, rouler plus loin au point mort peut compenser ; certaines voitures récentes ont un mode roue libre géré par l'ordinateur ; et le point mort retire le frein moteur (moins de contrôle).",
+    "Fausse intuition (§0) : « pied levé, point mort = ça ne consomme rien » ; une seule bascule « but ».",
+    "Grille de partage : S3 E2 D3 I2 = 10/12 (destinataire : celui qui passe au point mort dans les descentes). Absent du catalogue."
+  ],
+  "hooks": [
+    "Coasting downhill in neutral burns more gas than staying in gear.",
+    "Your car uses zero gas going downhill, unless you shift to neutral."
+  ],
+  "description_question": "Do you shift to neutral going downhill?",
+  "notes_montage": "Ouverture : la voiture dans la descente, levier N, jauge « ? ». Chiffre : la courbe « IN GEAR » tombe à 0, jauge « 0 ». Carte REMEMBER : « DOWNHILL? / STAY IN GEAR. »",
+  "voice_style": "conteur"
+}

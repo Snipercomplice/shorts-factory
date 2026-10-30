@@ -1,0 +1,421 @@
+{
+ "id": "en_ep14_coasting",
+ "title": "Why coasting in neutral wastes gas",
+ "day": true,
+ "fil_rouge": "le débit d'essence : il coule au point mort (flow, courbe orange au ralenti), il tombe à zéro en prise",
+ "nouveaute": "descente (road slope, première fois) : la route et la voiture penchent, la ville reste droite",
+ "indicateur": {
+  "type": "watch",
+  "at": 0,
+  "out": "question-0.2",
+  "keys": [
+   {
+    "at": 0,
+    "x": 190,
+    "y": 360,
+    "s": 0.8
+   }
+  ],
+  "runs": [
+   {
+    "at": 0,
+    "from": 0,
+    "to": 0,
+    "dur": 0.05,
+    "label": "GAS ?"
+   },
+   {
+    "at": "mecanisme:fuel",
+    "from": 0,
+    "to": 20,
+    "dur": 1.4,
+    "label": "IDLE"
+   },
+   {
+    "at": "chiffre:zero",
+    "from": 0,
+    "to": 0,
+    "dur": 0.3,
+    "ok": true,
+    "label": "ZERO"
+   }
+  ]
+ },
+ "notes": [
+  {
+   "at": "hook:neutral",
+   "out": "hook:burns-0.15",
+   "text": "NEUTRAL",
+   "ink": "night",
+   "x": 600,
+   "y": 520,
+   "size": 64
+  },
+  {
+   "at": "intuition:free",
+   "out": "mecanisme-0.15",
+   "text": "FREE?",
+   "ink": "night",
+   "x": 620,
+   "y": 520,
+   "size": 64
+  },
+  {
+   "at": "mecanisme-0.1",
+   "out": "mecanisme:engine",
+   "text": "FREE?",
+   "ink": "night",
+   "x": 620,
+   "y": 520,
+   "size": 64,
+   "strike_at": "mecanisme:but+0.1",
+   "strike_ink": "orange"
+  },
+  {
+   "at": "chiffre:zero",
+   "out": "consequence-0.15",
+   "text": "ZERO",
+   "ink": "orange",
+   "x": 730,
+   "y": 1080,
+   "size": 64
+  },
+  {
+   "at": "partage:gear",
+   "out": "question-0.15",
+   "text": "STAY IN GEAR",
+   "ink": "night",
+   "x": 560,
+   "y": 520,
+   "size": 60
+  }
+ ],
+ "plans": [
+  {
+   "at": 0,
+   "scene": "road",
+   "phrase": "hook",
+   "fil": false,
+   "verbe": "la voiture descend une pente, levier au point mort",
+   "slope": 8,
+   "no_lead": true,
+   "speed": 520,
+   "car_scale": 0.7,
+   "cam": [
+    {
+     "at": 0,
+     "x": 470,
+     "y": 1190,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 500,
+     "y": 1210,
+     "s": 1.12,
+     "dur": 1.8
+    }
+   ],
+   "car_x": 300
+  },
+  {
+   "at": "hook:burns-0.1",
+   "scene": "flow",
+   "phrase": "hook",
+   "fil": true,
+   "verbe": "l'essence brûle pour rien",
+   "gas_at": "hook:burns",
+   "wheels_at": "hook:more",
+   "heat_at": "hook:gas",
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 1080,
+     "s": 0.92
+    },
+    {
+     "at": "hook:gas",
+     "x": 580,
+     "y": 1080,
+     "s": 0.95,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "intuition-0.1",
+   "scene": "road",
+   "phrase": "intuition",
+   "fil": false,
+   "verbe": "pied levé, on se laisse rouler dans la descente",
+   "slope": 8,
+   "no_lead": true,
+   "speed": 640,
+   "car_scale": 0.7,
+   "cam": [
+    {
+     "at": 0,
+     "x": 470,
+     "y": 1190,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 500,
+     "y": 1210,
+     "s": 1.12,
+     "dur": 1.8
+    }
+   ],
+   "car_x": 300
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "graph",
+   "phrase": "mecanisme",
+   "paper": true,
+   "fil": true,
+   "verbe": "au point mort, le moteur consomme pour tenir son ralenti",
+   "axes_at": 0,
+   "x_label": "TIME",
+   "y_label": "GAS FLOW",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.55
+      ],
+      [
+       1,
+       0.55
+      ]
+     ],
+     "color": "orange",
+     "width": 14,
+     "draw_at": "mecanisme:engine",
+     "dur": 2.0,
+     "ease": "lin",
+     "label": "NEUTRAL: IDLING",
+     "lx": -760,
+     "ly": -30,
+     "label_at": "mecanisme:idling"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "chiffre-0.1",
+   "scene": "graph",
+   "phrase": "chiffre",
+   "paper": true,
+   "fil": true,
+   "verbe": "en prise, les roues font tourner le moteur : l'injection tombe à zéro",
+   "axes_at": 0,
+   "x_label": "TIME",
+   "y_label": "GAS FLOW",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.55
+      ],
+      [
+       1,
+       0.55
+      ]
+     ],
+     "color": "fog",
+     "dash": true,
+     "draw_at": 0,
+     "dur": 0.01,
+     "label": "NEUTRAL",
+     "lx": -760,
+     "ly": -30
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.55
+      ],
+      [
+       0.42,
+       0.55
+      ],
+      [
+       0.48,
+       0.3
+      ],
+      [
+       0.54,
+       0.04
+      ],
+      [
+       1,
+       0.04
+      ]
+     ],
+     "color": "orange",
+     "width": 14,
+     "draw_at": "chiffre:wheels",
+     "dur": 3.55,
+     "ease": "lin",
+     "label": "IN GEAR",
+     "lx": -470,
+     "ly": -50,
+     "label_at": "chiffre:zero"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "consequence-0.1",
+   "scene": "flow",
+   "phrase": "consequence",
+   "fil": true,
+   "verbe": "chaque passage au point mort = payer le ralenti",
+   "gas_at": "consequence:every",
+   "wheels_at": "consequence:pop",
+   "heat_at": "consequence:neutral",
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 1080,
+     "s": 0.92
+    },
+    {
+     "at": "consequence:neutral",
+     "x": 580,
+     "y": 1080,
+     "s": 0.95,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "partage-0.1",
+   "scene": "road",
+   "phrase": "partage",
+   "fil": false,
+   "verbe": "en prise, la pente fait le travail",
+   "slope": 8,
+   "no_lead": true,
+   "speed": 520,
+   "car_scale": 0.7,
+   "cam": [
+    {
+     "at": 0,
+     "x": 470,
+     "y": 1190,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 500,
+     "y": 1210,
+     "s": 1.12,
+     "dur": 1.8
+    }
+   ],
+   "car_x": 300
+  },
+  {
+   "at": "question-0.15",
+   "scene": "phone",
+   "phrase": "question",
+   "paper": true,
+   "send_at": "question:send",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "at": "question:someone",
+     "s": 1.1,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "question:neutral-0.1",
+   "scene": "road",
+   "phrase": "question",
+   "fil": false,
+   "verbe": "retour à la descente (boucle)",
+   "slope": 8,
+   "no_lead": true,
+   "speed": 520,
+   "car_scale": 0.7,
+   "cam": [
+    {
+     "at": 0,
+     "x": 470,
+     "y": 1190,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 500,
+     "y": 1210,
+     "s": 1.12,
+     "dur": 1.8
+    }
+   ],
+   "car_x": 300
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "DOWNHILL?\nSTAY IN GEAR.",
+  "after": 0.3,
+  "dur": 2.0
+ },
+ "son": {
+  "music": {
+   "file": "music_mk625_fragments_of_bangkok_112-157s",
+   "peak_in_file": 22
+  },
+  "pic": "chiffre:zero",
+  "silence_before_pic": true,
+  "ambiance": {
+   "file": "amb_city_light_traffic",
+   "gain": 0.1
+  },
+  "cues": [
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": "mecanisme:but-0.05",
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": "question:send+0.05",
+    "gain": 0.45
+   }
+  ]
+ }
+}

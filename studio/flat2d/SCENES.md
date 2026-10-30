@@ -112,7 +112,8 @@ Toutes les heures ci-dessous sont des `time` (§2). `keys` = `[{at, v, dur}]` in
 ### `road` : profil, route, voiture crème qui suit une voiture grise
 `speed` (px/s, 220 calme, 900 vite), `car_scale` (0,62), `car_x` (60), `gap` (distance à la voiture grise, 900),
 `lead_stop_at` (la grise pile), `brake_at` (la crème freine, feux stop), `dec` (700), `lock_at` (roues bloquées : roues
-figées + trace noire = fil rouge), `t0` / `t0_at` (origine du mouvement). Repères : sol y 1430 ; cadrer `x 780 y 1330 s 0,72 → 0,8`.
+figées + trace noire = fil rouge), `t0` / `t0_at` (origine du mouvement), `slope` (degrés : descente vers la droite, ép. 14),
+`no_lead` (pas de voiture grise). Repères : sol y 1430 ; cadrer `x 780 y 1330 s 0,72 → 0,8`.
 Bouge seul (défilement).
 
 ### `street` : rue de nuit / petit matin, neige

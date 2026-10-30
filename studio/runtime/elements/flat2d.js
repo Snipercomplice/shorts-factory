@@ -530,14 +530,14 @@
       let x = k * 1080;
       while (x < (k + 1) * 1080) {
         const w = 80 + fr() * 120, h = 160 + fr() * 300;
-        S("rect", { x, y: 1180 - h, width: w - 10, height: h + 60, fill: sh.day ? DAY.far : "#16223A" }, far);
+        S("rect", { x, y: 1180 - h, width: w - 10, height: h + 260, fill: sh.day ? DAY.far : "#16223A" }, far);   // pied prolongé : caché par la route, même en pente
         for (let wy = 1200 - h; wy < 1150; wy += 46) for (let wx = x + 14; wx < x + w - 34; wx += 36)
           if (fr() < 0.28) S("rect", { x: wx, y: wy, width: 16, height: 22, rx: 3, fill: sh.day ? "#E6F2FB" : "#F2D9A6", opacity: (sh.day ? 0.35 : 0.25) + fr() * 0.5 }, far);
         x += w;
       }
     }
     // réverbères (parallaxe 1)
-    const lamps = S("g", { opacity: sh.day ? 0 : 1 }, world);
+    const lamps = S("g", { opacity: sh.day || sh.slope ? 0 : 1 }, world);
     for (let i = -4; i < 16; i++) {
       const x = i * 520;
       S("rect", { x, y: 900, width: 12, height: 340, fill: C.slate2 }, lamps);
@@ -545,17 +545,19 @@
       S("ellipse", { cx: x + 74, cy: 880, rx: 22, ry: 8, fill: "#F2D9A6" }, lamps);
       S("path", { d: `M${x + 54} 884 L${x - 40} 1236 L${x + 190} 1236 L${x + 94} 884 Z`, fill: "#F2D9A6", opacity: 0.05 }, lamps);
     }
-    S("rect", { x: -400, y: 1232, width: 1880, height: 40, fill: sh.day ? DAY.walk : C.slate2 }, world);
-    S("rect", { x: -400, y: 1272, width: 1880, height: 700, fill: sh.day ? DAY.road : C.road }, world);
-    const dashes = S("g", {}, world);
+    // slope (degrés, ép. 14) : le sol et les voitures penchent autour de (540, 1300), la ville reste droite = une descente
+    const ground = S("g", sh.slope ? { transform: `rotate(${sh.slope} 540 1300)` } : {}, world);
+    S("rect", { x: -900, y: 1232, width: 2880, height: 40, fill: sh.day ? DAY.walk : C.slate2 }, ground);
+    S("rect", { x: -900, y: 1272, width: 2880, height: 700, fill: sh.day ? DAY.road : C.road }, ground);
+    const dashes = S("g", {}, ground);
     for (let i = -6; i < 30; i++) S("rect", { x: i * 180, y: 1470, width: 96, height: 12, rx: 6, fill: C.cream, opacity: 0.5 }, dashes);
-    S("rect", { x: -400, y: 1660, width: 1880, height: 1400, fill: sh.day ? DAY.verge : "#1F2D45" }, world);
-    const skid = S("path", { d: "", stroke: "#05080D", "stroke-width": 18, "stroke-linecap": "round", fill: "none", opacity: 0.85 }, world);
-    const leadG = S("g", {}, world);
+    S("rect", { x: -900, y: 1660, width: 2880, height: 1400, fill: sh.day ? DAY.verge : "#1F2D45" }, ground);
+    const skid = S("path", { d: "", stroke: "#05080D", "stroke-width": 18, "stroke-linecap": "round", fill: "none", opacity: 0.85 }, ground);
+    const leadG = S("g", { opacity: sh.no_lead ? 0 : 1 }, ground);
     const lead = car(leadG, { color: C.mist, shade: C.slate2 });
-    const meG = S("g", {}, world);
+    const meG = S("g", {}, ground);
     const me = car(meG, {});
-    const glowL = S("ellipse", { rx: 70, ry: 40, fill: "#E0475B", opacity: 0 }, world);
+    const glowL = S("ellipse", { rx: 70, ry: 40, fill: "#E0475B", opacity: 0 }, ground);
     return (t) => {
       const sc = sh.car_scale ?? 0.62;
       const meD = travel(t - (sh.t0_at ?? sh.t0 ?? sh.at), { speed: sh.speed || 900, brake_at: sh.brake_at != null ? sh.brake_at - (sh.t0_at ?? sh.t0 ?? sh.at) : null, dec: sh.dec || 700 });
