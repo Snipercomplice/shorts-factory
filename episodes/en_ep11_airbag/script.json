@@ -3,18 +3,39 @@
   "voice": {
     "name": "Gemini TTS, voix Kore",
     "model": "gemini TTS (tools/voix_gemini.py)",
-    "note": "profil conteur ; repli Chatterbox variante B ; pas d'accélération"
+    "note": "profil conteur ; 3e prise (les 2 premières à 3,2-3,4 mots/s), ralentie atempo 0,95 pour tenir ≤ 3,0 mots/s ; repli Chatterbox variante B"
   },
   "style": "flat2d, jour : habitacle vu de profil (scène neuve cabin), passager pieds sur le tableau de bord ; indicateur = chrono (watch) qui compte en secondes ; fil rouge = les pieds du passager (sur le tableau de bord → genoux renvoyés au visage → posés au sol)",
   "title": "Why you should never ride with your feet on the dash",
   "lines": [
-    {"key": "hook", "text": "Your feet are up on the dash when the car hits something."},
-    {"key": "intuition", "text": "You'd think an airbag opens gently, like a soft pillow."},
-    {"key": "chiffre", "text": "But it fills up in under a twentieth of a second, faster than a blink."},
-    {"key": "mecanisme", "text": "A tiny charge fires, and it bursts out right under your feet."},
-    {"key": "consequence", "text": "It throws your knees straight back into your face."},
-    {"key": "partage", "text": "Keep them on the floor, and it catches your chest instead."},
-    {"key": "question", "text": "Now send this to someone who rides with their feet on the dash."}
+    {
+      "key": "hook",
+      "text": "Your feet are up on the dash when the car hits something."
+    },
+    {
+      "key": "intuition",
+      "text": "You'd think an airbag opens gently, like a pillow."
+    },
+    {
+      "key": "chiffre",
+      "text": "But it fills up in under a twentieth of a second, faster than a blink."
+    },
+    {
+      "key": "mecanisme",
+      "text": "A small charge fires, and it bursts out under your feet."
+    },
+    {
+      "key": "consequence",
+      "text": "It throws your knees straight back into your face."
+    },
+    {
+      "key": "partage",
+      "text": "Keep them on the floor, and it catches your chest instead."
+    },
+    {
+      "key": "question",
+      "text": "Send this to someone who puts their feet on the dash."
+    }
   ],
   "facts": [
     "« under a twentieth of a second, faster than a blink » : NHTSA, Air Bags, https://www.nhtsa.gov/vehicle-safety/air-bags (« less than 1/20th of a second ») ; ancienne page safercar.gov : « within the blink of an eye - or less than 1/20th of a second ». Clignement 100-150 ms (BioNumbers BNID 113196). Écran : « 0.05 s » contre « BLINK 0.1 s ».",
@@ -25,7 +46,7 @@
     "Fausse intuition (§0) : « l'airbag est un coussin mou qui s'ouvre doucement », contredite par le chiffre avec la seule bascule « but ».",
     "Phrase à partager (contrôle D) : « An airbag fills in a twentieth of a second, so never ride with your feet on the dash. »",
     "Grille de partage : S2 E3 D3 I3 = 11/12 (catalogue, rang 1). Pyrotechnie déjà vue à l'ép. 7 (ceinture) : 3 épisodes d'écart (8, 9, 10).",
-    "Comptage : 81 mots, 7 phrases de 9 à 15 mots, une seule bascule « but »."
+    "Comptage : 77 mots, 7 phrases de 9 à 14 mots, une seule bascule « but »."
   ],
   "hooks": [
     "Your feet are up on the dash when the car hits something.",
