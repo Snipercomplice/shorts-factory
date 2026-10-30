@@ -10,14 +10,15 @@ Coût Claude ≈ 0 (seul le verdict est lu, ~300 tokens) ; coût Gemini : une re
 Usage :
   python3 tools/critique_planche.py episodes/<id>                       # planche /mnt/project-files/videos/<id>/planche.png
   python3 tools/critique_planche.py episodes/<id> --image autre.png [--precedente planche_ep_N-1.png]
-  python3 tools/critique_planche.py episodes/<id> --video export.mp4    # après le rendu (≤ 18 Mo, TikTok de préférence)
+  python3 tools/critique_planche.py episodes/<id> --video export.mp4    # après le rendu : planche contact 2 i/s (60 vues)
+  python3 tools/critique_planche.py episodes/<id> --video export.mp4 --brut   # la vidéo elle-même (≤ 18 Mo, quota)
 Sortie : episodes/<id>/critique_planche.json (ou critique_video.json) ; code 0 = ok, 1 = à corriger, 2 = erreur.
 Boucle prévue (brief §6) : corriger le découpage et relancer, 2 tours au plus, puis h ne voit que la version jugée
 ok, verdict joint. Clé : en-tête x-goog-api-key injecté par le proxy dans le cloud (GEMINI_API_KEY ailleurs).
 """
 import base64, json, os, re, sys, time, urllib.error, urllib.request
 
-MODELS = ["gemini-3.8-flash", "gemini-pro-latest", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest"]  # 3.8 souvent en 503 (leçon 28/10)
+MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-pro-latest", "gemini-flash-latest"]  # 3.6 la plus fiable le 30/10 ; 429 = quota par minute : attendre
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -35,7 +36,8 @@ def consigne(ep, kind):
     lignes = "\n".join(f"- [{l['key']}] {l['text']}" for l in s["lines"])
     plans = "\n".join(f"- plan {i+1} : scène {p['scene']}, phrase {p.get('phrase')}" for i, p in enumerate(d.get("plans", [])))
     quoi = ("a STORYBOARD SHEET: 8 key frames of a vertical 1080x1920 YouTube Short, each labelled with its time and the "
-            "spoken sentence" if kind == "planche" else "the FINAL EXPORT of a vertical YouTube Short, with sound")
+            "spoken sentence" if kind == "planche" else "a CONTACT SHEET of the FINAL EXPORT of a vertical YouTube "
+            "Short: 2 frames per second, read left to right then top to bottom, timestamp in yellow (sound not included)")
     return f"""You are the strict final reviewer of an animated 2D car-explainer YouTube Short (series "Under the Hood").
 You receive {quoi}. Judge it like a demanding viral-shorts editor AND like an ordinary viewer with common sense.
 
@@ -76,7 +78,7 @@ def appel(parts):
                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}).encode()
     err = None
     for model in MODELS:
-        for essai in range(2):
+        for essai in range(3):
             req = urllib.request.Request(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body,
                 headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
@@ -86,7 +88,8 @@ def appel(parts):
                 return model, json.loads(txt), r.get("usageMetadata", {})
             except (urllib.error.HTTPError, urllib.error.URLError, KeyError, json.JSONDecodeError) as e:
                 err = f"{model}: {e}"
-                time.sleep(4 * (essai + 1))
+                print(f"  (essai {err[:160]})", file=sys.stderr)
+                time.sleep(45 * (essai + 1) if getattr(e, 'code', 0) == 429 else 5)
     raise SystemExit(f"Gemini indisponible ({err})")
 
 
@@ -99,6 +102,14 @@ def main():
     kind = "video" if "--video" in opt else "planche"
     media = opt.get("--video") or opt.get("--image") or f"/mnt/project-files/videos/{eid}/planche.png"
     mime = "video/mp4" if kind == "video" else "image/png"
+    if kind == "video" and "--brut" not in a:
+        # par défaut, planche contact 2 i/s (≈ 15 fois moins de jetons qu'une vidéo, quota gratuit 429 le 30/10)
+        import subprocess, tempfile
+        sheet = os.path.join(tempfile.mkdtemp(), "contact.jpg")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", media, "-vf",
+                        "fps=2,scale=180:-1,drawtext=text='%{pts\\:hms}':x=4:y=4:fontsize=14:fontcolor=yellow,tile=10x6",
+                        "-frames:v", "1", "-q:v", "4", sheet], check=True)
+        media, mime = sheet, "image/jpeg"
     parts = [{"text": consigne(ep, kind)},
              {"inline_data": {"mime_type": mime, "data": base64.b64encode(open(media, "rb").read()).decode()}}]
     if opt.get("--precedente"):
