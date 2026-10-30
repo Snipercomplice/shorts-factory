@@ -17,7 +17,7 @@ ok, verdict joint. Clé : en-tête x-goog-api-key injecté par le proxy dans le 
 """
 import base64, json, os, re, sys, time, urllib.error, urllib.request
 
-MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash"]  # 3.8 souvent en 503 (leçon 28/10)
+MODELS = ["gemini-3.8-flash", "gemini-pro-latest", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-2.5-pro"]  # 3.8 souvent en 503 (leçon 28/10)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 

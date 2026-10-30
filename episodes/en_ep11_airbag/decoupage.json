@@ -138,7 +138,7 @@
    "phrase": "intuition",
    "axes_at": 0,
    "x_label": "TIME",
-   "y_label": "AIRBAG",
+   "y_label": "BAG FILLED",
    "curves": [
     {
      "pts": [
@@ -182,7 +182,7 @@
    "phrase": "chiffre",
    "axes_at": 0,
    "x_label": "TIME",
-   "y_label": "AIRBAG",
+   "y_label": "BAG FILLED",
    "curves": [
     {
      "pts": [
@@ -273,9 +273,9 @@
     }
    ],
    "crash_at": "mecanisme-0.1",
-   "fire_at": "mecanisme:fires",
+   "fire_at": "mecanisme:small",
    "fill_dur": 0.6,
-   "slowmo_label_at": "mecanisme:fires",
+   "slowmo_label_at": "mecanisme:small",
    "cam": [
     {
      "at": 0,
@@ -333,20 +333,15 @@
    "feet": [
     {
      "at": 0,
-     "v": 1
-    },
-    {
-     "at": "partage:floor",
-     "v": 0,
-     "dur": 0.5
+     "v": 0
     }
    ],
-   "crash_at": "partage:catches-0.3",
-   "fire_at": "partage:catches-0.2",
-   "fill_dur": 0.3,
-   "catch_at": "partage:catches",
+   "crash_at": "partage:floor",
+   "fire_at": "partage:floor+0.15",
+   "fill_dur": 0.4,
+   "catch_at": "partage:and",
    "label": "FEET DOWN",
-   "label_at": "partage:catches",
+   "label_at": "partage:and",
    "cam": [
     {
      "at": 0,
