@@ -48,7 +48,7 @@ La Page reçoit ses propres Reels par la Reels Publishing API (`tools/facebook_p
 
 Mise en place (une fois, par l'utilisateur) :
 1. Une **Page** Facebook « Under the Hood » (pas un profil perso), dont tu es admin.
-2. Dans l'appli : Cas d'utilisation > Ajouter > « Gérer tout sur votre Page » > autorisations `pages_show_list`, `pages_manage_posts`, `pages_read_engagement`, `pages_read_user_content` et `pages_manage_engagement` (commentaires : lire, répondre, poster la question) (+ `business_management` si la Page est dans un portefeuille business).
+2. Dans l'appli : Cas d'utilisation > Ajouter > « Gérer tout sur votre Page » > autorisations `pages_show_list`, `pages_manage_posts`, `pages_read_engagement`, `read_insights` (stats des Reels, tools/stats_reels.py), `pages_read_user_content` et `pages_manage_engagement` (commentaires : lire, répondre, poster la question) (+ `business_management` si la Page est dans un portefeuille business).
 3. Outils > **Explorateur de l'API Graph** : choisir l'appli, cocher ces autorisations, « Generate Access Token », accepter pour la Page.
 4. Terminal du Mac : `python3 tools/facebook_publish.py --jeton` → coller l'ID de l'appli, sa clé secrète (Paramètres > Général) et le jeton de l'Explorateur (rien ne s'affiche). Le script fabrique un jeton de Page sans expiration et n'enregistre ni l'ID ni la clé. Il doit afficher « Page « Under the Hood » … jeton valide ».
 

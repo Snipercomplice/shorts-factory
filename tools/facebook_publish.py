@@ -48,7 +48,7 @@ def appel(methode, chemin, data=None, headers=None, **params):
 
 def creer_jeton():
     print("Explorateur de l'API Graph : choisir l'appli, autorisations pages_show_list, pages_manage_posts,")
-    print("pages_read_engagement (+ business_management), « Generate Access Token ». Rien ne s'affiche à la saisie.")
+    print("pages_read_engagement, read_insights (+ business_management), « Generate Access Token ». Rien ne s'affiche à la saisie.")
     app_id = input("ID de l'appli : ").strip()
     secret = getpass.getpass("Clé secrète de l'appli : ").strip()
     court = getpass.getpass("Jeton utilisateur de l'Explorateur : ").strip()
