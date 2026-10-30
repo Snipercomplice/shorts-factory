@@ -1,0 +1,480 @@
+{
+ "id": "en_ep13_tirelight",
+ "title": "Why your tire light comes on when it's cold",
+ "day": false,
+ "fil_rouge": "la ligne d'alerte orange (25 % sous la pression conseillée) : la pression la franchit la nuit, la repasse en roulant",
+ "nouveaute": "aube givrée voiture garée (street frost + dawn) et une seule courbe qui raconte nuit → matin → trajet, franchissement de la ligne entouré deux fois",
+ "indicateur": {
+  "type": "watch",
+  "at": 0,
+  "out": "question-0.2",
+  "keys": [
+   {
+    "at": 0,
+    "x": 190,
+    "y": 360,
+    "s": 0.8
+   }
+  ],
+  "runs": [
+   {
+    "at": 0,
+    "from": 0,
+    "to": 0,
+    "dur": 0.05,
+    "label": "? %"
+   },
+   {
+    "at": "hook:twenty",
+    "from": 0,
+    "to": 15,
+    "dur": 0.7,
+    "ok": true,
+    "label": "25 %"
+   }
+  ],
+  "hide": [
+   [
+    "consequence-0.1",
+    "partage-0.1"
+   ]
+  ]
+ },
+ "notes": [
+  {
+   "at": "intuition:blame",
+   "out": "mecanisme-0.15",
+   "text": "JUST THE COLD?",
+   "ink": "cream",
+   "x": 640,
+   "y": 470,
+   "size": 50
+  },
+  {
+   "at": "mecanisme-0.1",
+   "out": "bascule-0.1",
+   "text": "JUST THE COLD?",
+   "ink": "night",
+   "x": 640,
+   "y": 470,
+   "size": 50,
+   "strike_at": "mecanisme:already",
+   "strike_ink": "orange"
+  },
+  {
+   "at": "mecanisme:crosses",
+   "out": "bascule-0.1",
+   "x": 446,
+   "y": 775,
+   "w": 80,
+   "h": 80,
+   "circle_at": "mecanisme:crosses"
+  },
+  {
+   "at": "mecanisme:crosses",
+   "out": "bascule-0.1",
+   "text": "LIGHT ON",
+   "ink": "night",
+   "x": 446,
+   "y": 680,
+   "size": 44
+  },
+  {
+   "at": "bascule:off",
+   "out": "consequence-0.15",
+   "text": "LIGHT OFF",
+   "ink": "night",
+   "x": 760,
+   "y": 680,
+   "size": 44
+  }
+ ],
+ "plans": [
+  {
+   "at": 0,
+   "scene": "street",
+   "phrase": "hook",
+   "fil": false,
+   "verbe": "aube givrée, la voiture garée, le témoin va mentir",
+   "frost": true,
+   "dawn": [
+    {
+     "at": 0,
+     "v": 0.5
+    }
+   ],
+   "lights_at": "hook:light",
+   "car_x": 140,
+   "car_scale": 1,
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1200,
+     "s": 1.25
+    },
+    {
+     "at": "hook:light",
+     "x": 520,
+     "y": 1260,
+     "s": 1.6,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "hook:twenty-0.1",
+   "scene": "graph",
+   "phrase": "hook",
+   "paper": true,
+   "fil": true,
+   "verbe": "la ligne d'alerte tombe 25 % sous la pression conseillée",
+   "axes_at": 0,
+   "x_label": "TIME",
+   "y_label": "TIRE PRESSURE",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.95
+      ],
+      [
+       1,
+       0.95
+      ]
+     ],
+     "dash": true,
+     "color": "fog",
+     "draw_at": 0,
+     "dur": 0.4,
+     "label": "RECOMMENDED",
+     "lx": -760,
+     "ly": -26
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.71
+      ],
+      [
+       1,
+       0.71
+      ]
+     ],
+     "color": "orange",
+     "width": 12,
+     "draw_at": "hook:percent",
+     "dur": 0.6,
+     "label": "LIGHT COMES ON",
+     "lx": -760,
+     "ly": -26,
+     "label_at": "hook:low"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "intuition-0.1",
+   "scene": "street",
+   "phrase": "intuition",
+   "fil": false,
+   "verbe": "matin froid, on démarre, on accuse la météo",
+   "frost": true,
+   "dawn": [
+    {
+     "at": 0,
+     "v": 0.6
+    }
+   ],
+   "lights_at": "intuition:comes",
+   "smoke_at": "intuition:comes",
+   "car_x": 140,
+   "car_scale": 1,
+   "seed": 2,
+   "cam": [
+    {
+     "at": 0,
+     "x": 360,
+     "y": 1240,
+     "s": 1.3
+    },
+    {
+     "at": "intuition:cold",
+     "x": 300,
+     "y": 1200,
+     "s": 1.5,
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "graph",
+   "phrase": "mecanisme",
+   "paper": true,
+   "fil": true,
+   "verbe": "la nuit la pression baisse et franchit la ligne ; en roulant elle remonte au-dessus",
+   "note": "caméra identité : notes en coordonnées écran ; courbe tracée en temps réel de « Cold » à « off »",
+   "axes_at": 0,
+   "x_label": "TIME",
+   "y_label": "TIRE PRESSURE",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.95
+      ],
+      [
+       1,
+       0.95
+      ]
+     ],
+     "dash": true,
+     "color": "fog",
+     "draw_at": 0,
+     "dur": 0.01,
+     "label": "RECOMMENDED",
+     "lx": -760,
+     "ly": -26
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.71
+      ],
+      [
+       1,
+       0.71
+      ]
+     ],
+     "color": "orange",
+     "width": 12,
+     "draw_at": 0,
+     "dur": 0.01
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.84
+      ],
+      [
+       0.37,
+       0.71
+      ],
+      [
+       0.5,
+       0.58
+      ],
+      [
+       0.8,
+       0.58
+      ],
+      [
+       0.94,
+       0.71
+      ],
+      [
+       1,
+       0.76
+      ]
+     ],
+     "color": "cream",
+     "width": 14,
+     "draw_at": "mecanisme:cold",
+     "dur": 8.45,
+     "ease": "lin",
+     "label": "YOUR TIRE",
+     "lx": -520,
+     "ly": 90,
+     "label_at": "bascule:but"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0.12,
+     "label": "NIGHT",
+     "at": "mecanisme:overnight"
+    },
+    {
+     "x": 0.68,
+     "label": "DRIVING",
+     "at": "bascule:miles"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "consequence-0.1",
+   "scene": "top",
+   "phrase": "consequence",
+   "fil": true,
+   "verbe": "pneu mou : on s'arrête plus loin",
+   "speed": 900,
+   "dec": 900,
+   "dec_lock": 560,
+   "y_obs": 760,
+   "y_start": 1850,
+   "label_y": 600,
+   "brake_at": "consequence:so",
+   "label_at": "consequence:soft",
+   "lanes": [
+    {
+     "x": 280,
+     "w": 440,
+     "mode": "abs",
+     "label": "FULL",
+     "size": 50
+    },
+    {
+     "x": 800,
+     "w": 440,
+     "mode": "lock",
+     "label": "LOW",
+     "size": 50
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1040,
+     "s": 1.0
+    },
+    {
+     "at": "consequence:longer",
+     "x": 560,
+     "y": 1000,
+     "s": 1.05,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "partage-0.1",
+   "scene": "wheel",
+   "phrase": "partage",
+   "fil": false,
+   "verbe": "le pneu à froid, avant de rouler",
+   "spin": 0,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 880,
+     "s": 0.95
+    },
+    {
+     "at": "partage:morning",
+     "x": 520,
+     "y": 860,
+     "s": 1.25,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "question-0.15",
+   "scene": "phone",
+   "phrase": "question",
+   "paper": true,
+   "send_at": "question:send",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "at": "question:someone",
+     "s": 1.1,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "question:came-0.1",
+   "scene": "street",
+   "phrase": "question",
+   "fil": false,
+   "verbe": "retour à l'aube givrée (boucle)",
+   "frost": true,
+   "dawn": [
+    {
+     "at": 0,
+     "v": 0.5
+    }
+   ],
+   "lights_at": 0,
+   "car_x": 140,
+   "car_scale": 1,
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1200,
+     "s": 1.25
+    },
+    {
+     "at": 0.05,
+     "x": 460,
+     "y": 1220,
+     "s": 1.35,
+     "dur": 1.2
+    }
+   ]
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "LIGHT OFF ≠ TIRE OK\nCHECK IT COLD.",
+  "after": 0.3,
+  "dur": 2.0
+ },
+ "son": {
+  "music": {
+   "file": "music_mk671_piano_horror_4-49s",
+   "peak_in_file": 16
+  },
+  "pic": "hook:twenty",
+  "silence_before_pic": false,
+  "ambiance": {
+   "file": "amb_city_light_traffic",
+   "gain": 0.08
+  },
+  "cues": [
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": "bascule:but-0.05",
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": "question:send+0.05",
+    "gain": 0.45
+   }
+  ]
+ }
+}
