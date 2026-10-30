@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Horodate une voix off déjà montée (aucune coupe) et écrit words.json + timeline.json.
 Version générique des align_voice.py des épisodes 1 et 2 : le texte vient de script.json.
-Usage : python3 align_voice.py script.json voix.wav [dossier_sortie]"""
-import sys, json, re, os, difflib, subprocess
+Usage : python3 align_voice.py script.json voix.wav [dossier_sortie]
+Sur le Mac en routine, c'est la tournée (tools/publier_au_creneau.sh, étape « calage ») qui le lance sur les branches
+tmp/align-<id> poussées par le cloud : voir tools/calage.sh. WHISPER_MODEL (défaut small) choisit le modèle."""
+import sys, json, re, os, difflib, subprocess, tempfile
 import soundfile as sf
 from faster_whisper import WhisperModel
 
@@ -12,11 +14,12 @@ OUT = sys.argv[3] if len(sys.argv) > 3 else os.path.dirname(os.path.abspath(sys.
 LINES = [(l["key"], l["text"]) for l in script["lines"]]
 LANG = script.get("lang", "fr")
 SR = 44100
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-ar", str(SR), "-ac", "1", "_src.wav"], check=True)
-audio, _ = sf.read("_src.wav", dtype="float32")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-ar", "16000", "-ac", "1", "_s16.wav"], check=True)
-a16, _ = sf.read("_s16.wav", dtype="float32")
-hw = [w for s in WhisperModel("small", device="cpu", compute_type="int8").transcribe(a16, language=LANG, word_timestamps=True)[0] for w in s.words]
+TMP = tempfile.mkdtemp(prefix="align_")   # fichiers de travail hors du dépôt (la tournée tourne dans un clone propre)
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", SRC, "-ar", str(SR), "-ac", "1", f"{TMP}/src.wav"], check=True)
+audio, _ = sf.read(f"{TMP}/src.wav", dtype="float32")
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", SRC, "-ar", "16000", "-ac", "1", f"{TMP}/s16.wav"], check=True)
+a16, _ = sf.read(f"{TMP}/s16.wav", dtype="float32")
+hw = [w for s in WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8").transcribe(a16, language=LANG, word_timestamps=True)[0] for w in s.words]
 
 def norm(x): return re.sub(r"[^a-zàâäéèêëîïôöùûüç0-9']", "", x.lower())
 ref = [(w, k) for k, txt in LINES for w in txt.split()]

@@ -1,8 +1,16 @@
 # Brief unique : produire un épisode « Under the Hood » de bout en bout
 
-Version 1 · 29/10/2026 · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de mise en
-scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
+Version 2 · 30/10/2026 (v1 : 29/10) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
+mise en scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
 exception : une nouvelle consigne écrite de h dans le fil.
+
+**Ce qui change en v2** (chaîne fixe, plan `docs/chaine_fixe_plan_2026-10-30.md` validé par h ; recherche
+`recherche/chaine_automatique_modeles_2026-10-30.md` §3, règles 1, 5, 8, 12) : l'IA n'écrit que `script.json` et
+`decoupage.json`, le code fixe fait le reste (§6) ; deux portes pour h au lieu de quatre ; premier cadre lisible sans le son
+(§2) ; rythme « le meilleur de chaque approche » (§4.3 règle 9) ; son : un son par changement, coupe J, silence avant le
+chiffre (§5) ; variété obligatoire d'un épisode à l'autre (§4.5) ; **aucun crédit** nulle part (h, 29/10) ; budget ≤ 60 k
+tokens (§9). h, 30/10 : « nous voulons le meilleur de chaque parti, garde l'esprit ouvert » : aucune règle de forme ici
+n'est un dogme ; quand un plan demande autre chose, on le fait et on l'écrit dans `decoupage.json` (`note`).
 
 Tu es le fil de production. Tu exécutes ce brief seul, dans l'ordre, sans recherche ni nouvelle idée de style.
 Tu ne lis que le dépôt (branche ci-dessous), `/mnt/project-files/lecons.md` (règle du projet) et la fin de
@@ -46,7 +54,7 @@ Confiance moyenne : deux épisodes seulement ; recaler les notes au bilan du 06/
 
 | Temps | Rôle | Ce que dit la voix | Ce que montre l'écran |
 |---|---|---|---|
-| 0-3 s | Accroche | Une phrase parlée, concrète, avec l'enjeu pour « you » | Le sujet concret plein cadre dès l'image 1 + la **question-titre** écrite (seule chose affichée avant d'être dite) |
+| 0-3 s | Accroche | Une phrase parlée, concrète, avec l'enjeu pour « you » | **Le premier cadre se comprend SANS le son** (règle 1) : le sujet ET la tension visibles à 0 s (la voiture qui pile, la roue qui bloque, la jauge qui monte), un texte court en gros ; plus de la moitié des lectures démarrent sans son, la décision de balayer se prend en 1,4-2,3 s. Contrôle planche : l'image 0 s est jugée sous-titre caché (§7 A0). Rien d'autre d'écrit avant d'être dit |
 | 3-5 s | Fausse intuition | Ce que « you » croit, dit comme une évidence partagée (« You'd think… », « Most drivers… ») : le spectateur prend parti dans sa tête | L'indicateur (§4.3) montre l'état attendu en blanc : c'est le pari du spectateur |
 | 5-8 s | Le chiffre | Le chiffre surprenant qui contredit l'intuition, traduit pour « you » | L'indicateur bascule sur le mot ; révélation avant 8 s |
 | 8-20 s | Les étapes | Le mécanisme, une étape par phrase, une seule bascule « but » | Une étape = un plan = un verbe visible ; barre d'étapes |
@@ -115,7 +123,7 @@ en-têtes de `studio/runtime/elements/hud.js` (`hud`, `callout`, `steps`, `arrow
 Cadrages (`cam` → `cam_to`, un seul mouvement par plan, figé pendant une révélation) : `hero`, `hero_tight`,
 `side`, `door`, `rear34`, `top`, `hood`, `wall`… (table du README). Sens fixe : la voiture regarde vers la droite.
 Une pièce absente du modèle se code seulement si c'est une pièce simple (siège, courroie, mannequin articulé en
-segments) ; vérifier sa licence si c'est un fichier (CC0/CC-BY seulement, crédit en description).
+segments) ; vérifier sa licence si c'est un fichier (CC0 ou dessin maison seulement : h refuse tout crédit, donc plus de CC-BY).
 
 ### 4.3 Mise en scène : les 12 règles (elles priment sur la beauté)
 1. Un plan = une phrase = **un verbe visible** qui arrive à un objet.
@@ -128,10 +136,14 @@ segments) ; vérifier sa licence si c'est un fichier (CC0/CC-BY seulement, créd
 7. Une **phrase-clé de 2 à 5 mots** par plan, en haut (y 230, Inter 900, ≤ 6 mots/ligne), qui dit la conséquence ;
    sous-titres petits et discrets (`captions` : `max_chars` 30, `group` 5, `size` 40).
 8. Une grandeur se compare à une référence visible (flèche à côté de son fantôme, barre à côté d'une autre).
-9. ~~**Rythme : une coupe toutes les 2 à 3 s, jamais < 2 s (sauf accroche 0-3 s), jamais > 3 s.**~~ **30/10 (h) : mouvement
-   continu** : la caméra ne s'arrête jamais, les changements de décor passent par un mouvement, coupe franche seulement sur
-   un pic (chiffre, échec), au plus 2-3 par short, et un changement visuel sur un mot au moins toutes les 4 s (les
-   explicatifs à millions de vues ont 0-2 coupes en 30-50 s : recherche/chaine_automatique_modeles_2026-10-30.md §3).
+9. ~~**Rythme : une coupe toutes les 2 à 3 s, jamais < 2 s (sauf accroche 0-3 s), jamais > 3 s.**~~ **Rythme = le meilleur
+   des deux approches** (h, 30/10 : mouvement continu par défaut, puis « le meilleur de chaque parti, garde l'esprit
+   ouvert ») : (a) par défaut la caméra ne s'arrête jamais, chaque changement de décor passe par un mouvement (`cam`,
+   scènes qui bougent d'elles-mêmes) et un changement visuel tombe sur un mot au moins toutes les 4 s (lint) ; (b) une
+   **coupe franche** quand le plan la demande : un pic (chiffre, échec), un changement d'échelle (vécu → mécanisme), ou
+   un contraste à faire claquer (avant/après). Pas de quota : 0 coupe si rien ne l'appelle, 4 si l'épisode est une suite
+   de chocs ; ce qui est interdit, c'est la coupe sans raison et le plan figé (les explicatifs à millions de vues ont 0-2
+   coupes en 30-50 s ; MrBeast coupe toutes les 2 s : les deux marchent parce que chaque choix sert le plan).
    Chaque coupe change le cadrage ET reprend un objet du plan d'avant (raccord). Jamais deux plans de suite au même cadrage.
 10. Barre d'étapes `steps` (points seuls, `labels: false`) : le spectateur sait où il en est.
 11. Abstraire quand le mécanisme est caché (toit/capot ôtés, schéma simple) ; la 3D n'est pas un but.
@@ -156,65 +168,91 @@ rétention 8-20 s.
 - **T7. Courbe de tension** : chaque plan noté 1-5 ; profil 3 accroche, 4 chiffre, 5 contre-exemple, 2 explication,
   4 verdict ; jamais deux plans de suite à 2 ou moins ; plans plus courts avant un pic.
 
-Zone sûre (vérifiée sur chaque image) : rien d'important dans les 230 px du haut, sous y = 1440, ni dans les 230 px
-de droite entre y 900 et 1440. Sous-titres vers y 1300-1400, barre d'étapes ≤ y 1420 (la v3 les avait à 1500 et
-1700 : à corriger).
+Zone sûre (vérifiée par `tools/qa_video.py` sur un rendu SAFE_ZONE, plus sur chaque image de la planche) : rien
+d'important dans les 230 px du haut, sous y = 1440, ni dans les 230 px de droite entre y 900 et 1440. Sous-titres
+y 1370, largeur ≤ 600 px / 16 caractères (défaut de `make_episode.py`), étiquettes de scène bornées à x 840, carton final
+à y 850 (corrections du 30/10 : l'ép. 10 publié avait 4 textes sous les bandes de l'interface).
+
+### 4.5 Variété : chaque épisode a une chose qu'aucun autre n'a (règle 12, ajoutée en v2)
+YouTube démonétise une chaîne entière pour « contenu inauthentique » (15/07/2025) quand les vidéos sont « produites en
+série avec des différences superficielles » ; l'IA est autorisée, la bibliothèque figée est le risque. Donc, par épisode :
+- **une chose neuve** : une scène de la bibliothèque jamais utilisée, une scène neuve (codée par Fable, ≈ 30 k tokens,
+  versée à `SCENES.md`, au plus une par épisode), un décor ou une métaphore qu'aucun épisode n'a (noté dans
+  `decoupage.json` → `nouveaute`, contrôlé par le lint quand le champ existe, sinon sur la planche) ;
+- **accroche, premier visuel et musique différents** des 3 derniers épisodes (musique : lint ; premier visuel : la
+  planche de l'épisode précédent est regardée à côté, deux images 1 qui se ressemblent = refaire) ;
+- si deux épisodes de suite se ressemblent sur la planche, la scène neuve passe de « au plus une » à « obligatoire ».
 
 ## 5. Son et voix
-- **Voix : Gemini TTS « Kore »** (`python3 tools/voix_gemini.py episodes/<id>`, cloud, clé injectée par le proxy ;
-  `--tiktok` pour la version longue). Ne jamais relancer une génération pour « réessayer » ; si une phrase est
-  fautive, régénérer cette phrase seulement. Repli : Chatterbox variante B. Puis calage mot à mot
-  `tools/align_voice.py` **sur le Mac** ; vérifier dans `words.json` : aucun silence > 0,5 s, aucun mot interpolé.
-- **Charte** (`sound` de la v3 à copier) : musique sombre qui monte, pic calé sur le dernier moment fort
-  (`music_1_steel_and_seething`, `peak_in_file` 27,0), fondu 1,6 s ; souffle automatique sur chaque coupe ;
-  `riser` qui finit sur le chiffre et sur le choc + `impact` ; `zap` + `hum` à 0 s ; son lié au sujet (vent,
-  sifflement, tic sur une étiquette). Export −14 LUFS, musique −18 dB sous la voix. Pack : `/mnt/project-files/son/pack_v1`.
+- **Voix : Gemini TTS « Kore », profil « conteur »** (`python3 tools/voix_gemini.py episodes/<id>`, cloud, clé injectée
+  par le proxy ; `voice_style` dans `script.json` ; `--tiktok` pour la version longue). Ne jamais relancer une génération
+  pour « réessayer » ; si une phrase est fautive, régénérer cette phrase seulement (avec la phrase d'avant, puis couper
+  au silence). Repli : Chatterbox variante B. Puis **calage mot à mot par la tournée du Mac, sans session Claude** :
+  commiter `voix.mp3` + `script.json`, `bash tools/calage.sh demander episodes/<id>` (branche `tmp/align-<id>`), la
+  tournée launchd cale en ≤ 30 min (faster-whisper), `bash tools/calage.sh recuperer episodes/<id>` ramène
+  `words.json` + `timeline.json`. En attendant : `estimate_words.py` pour une planche provisoire, jamais pour le rendu.
+  Le lint vérifie ensuite : aucun silence > 0,5 s dans une phrase, aucun mot interpolé.
+- **Charte (règle 8)** : (1) musique **Mixkit seulement** (h : aucun crédit ; `lint_episode.py` refuse le reste ; 10
+  pistes listées dans `studio/flat2d/SCENES.md` §3 avec leur `peak_in_file`), différente des 3 derniers épisodes, qui
+  **monte** et dont le pic tombe sur le chiffre (`son.pic`), fondu 1,6 s ; (2) **un son par changement visuel**, posé
+  par le code fixe : souffle sur chaque changement de décor, pop sur chaque texte, tic sur chaque étape, impact + riser
+  sur le pic, sons de geste par scène (`schema.json` → `sound.auto_scenes`) ; (3) **coupe J** : le son du changement
+  commence 0,12-0,35 s AVANT l'image (c'est ce que `build.mjs` fait pour les souffles ; un `cues` explicite se place
+  avec `offset` négatif) ; (4) **silence soudain** comme interrupteur : `son.silence_before_pic: true` tait la musique
+  0,4 s avant le chiffre (une fois par short, sur le chiffre le plus fort) ; (5) son lié au sujet (vent, sifflement,
+  crissement) via `cues`. Export −14 LUFS, musique −18 dB sous la voix. Pack : `/mnt/project-files/son/pack_v1`
+  (MANIFEST.md : licences prouvées, aucune piste CC BY ne sert plus).
 
-## 6. Déroulé et validations (ne sauter aucune porte)
+## 6. Déroulé et validations : la chaîne fixe (v2 ; ne sauter aucune porte)
 
 **Exigence de h (29/10 09:03Z)** : impactant, intelligent, facile à comprendre, **bien scénarisé** (plans, texte), workflow sans
-faille, organisé comme une chaîne de production de cinéma. Correspondance :
-- **Pré-production** = étapes 0-4 : sujet (§0, catalogue) → scénario (texte, « ok ép. N ») → découpage technique (fiche
-  de plan, étape 2) → storyboard (planche en pleine résolution, étape 4). C'est là que se joue la qualité : rien n'est
-  rendu tant que le storyboard n'est pas validé. **La porte « ok planche » ne se saute plus**, même pour gagner du
-  temps (l'ép. 7 « choc » a été refusée après qu'on l'a sautée le 29/10).
-- **Production** = étapes 5-6 : voix (la « prise de son »), rendu Mac (le « tournage »).
-- **Post-production** = étapes 7-10 : son et mixage, vérification à 10 i/s (l'« étalonnage » de contrôle), export par
-  plateforme, diffusion.
-Le casting, les repérages et la gestion des rushes RAW du cinéma n'ont pas d'équivalent ici : ne pas les inventer.
+faille, organisé comme une chaîne de production de cinéma. En v2 l'IA (Opus 5.5 en routine) écrit **deux fichiers** :
+`script.json` (texte, faits, grille de partage) et `decoupage.json` (une ligne par plan : phrase, scène de la bibliothèque,
+paramètres, heures « ligne:mot±s » ; format `studio/flat2d/SCENES.md`). Elle ne touche ni au code, ni à `episode.json`,
+ni aux images en routine ; les contrôles sont des scripts, pas des inspections d'images. Pré-production = étapes 0-4
+(c'est là que se joue la qualité), production = 5-6, post-production = 7-9. La porte texte seule disparaît : h lit le
+texte sur la planche.
 
 | # | Étape | Où | Porte |
 |---|---|---|---|
-| 0 | Branche `claude/<fil>` depuis `origin/claude/project-thread-3l8wsd` (code v3 ; PR #21 pas encore fusionnée) | cloud | — |
-| 1 | Relire le texte (§3), `check_script.py` | cloud | **« ok ép. N »** de h si pas encore donné |
-| 2 | **Fiche de plan** : une ligne par plan : temps, phrase, verbe visible, point focal, cause → effet, indicateur, orange sur, phrase-clé, raccord, caméra, **lien (donc/mais), fil rouge (état), transformation (de → vers), échelle (vécu/mécanisme), tension 1-5 + planté/payé** (§4.4) | cloud | toutes les cases remplies, contrôles T1-T7 passés |
-| 3 | `episode.json` (copie de `en_ep06_v3`), `node studio/build.mjs episodes/<id> build/<id>` sans erreur | cloud | — |
-| 4 | **Planche de 6-8 images clés** (`node studio/holo3d/shoot.mjs build/<id> <dossier> t1,t2,… --scale 0.5`), passée à la grille §7, ≤ 2 tours de correction ; envoyée à h en pleine résolution dans `/mnt/project-files/videos/<id>/` | cloud | **ok planche de h** ; jamais de rendu avant |
-| 5 | Voix Kore + calage (si pas fait), reconstruire avec le minutage réel, re-tirer les images qui bougent | cloud + Mac | — |
-| 6 | Rendu muet sur le Mac par **Remote Control** (une seule tâche lourde) : `~/shorts-voix-test/repo`, worktree séparé de la branche, `export INTER_DIR=$HOME/shorts-voix-test/fonts/inter`, `caffeinate -i bash studio/render.sh episodes/<id> build/<id>/muet.mp4`, ffprobe 1080×1920 + durée ; si > 95 Mo, CRF 20 ; retour par branche `tmp/muet-<id>` | Mac | — |
-| 7 | Cloud : installer `soundfile pyloudnorm` ; **build d'abord, copier le muet ensuite** (build vide `build/<id>`) ; `sound.py`, `tools/mix.py`, `tools/export.sh` (TikTok ≤ 9,8 Mo en 2 passes) | cloud | −14 LUFS ± 1 |
-| 8 | **Vérification à 10 i/s** (planches de 4 s sur toute la vidéo) : roues, coupes, textes, zone sûre, impacts sur les mots | cloud | 0 défaut P0 |
-| 9 | Envoi à h : exports + planche ; rien n'est publié | — | **« ok vidéo ép. N »** |
-| 10 | Seulement après ce ok : publication (`youtube_uploadpost.py`, Instagram/Facebook par la ligne à coller par h, TikTok à la main), crédits (`credits.txt` + « 3D car model: Eric Chadwick / DGG, Khronos glTF Sample Assets, CC-BY 4.0 »), synthétique = Oui ; CHANGELOG, journal, fusion dans main | — | **jamais publier sans ce ok** |
+| 0 | Sujet (§0 : catalogue, radar, fausse intuition, grille ≥ 9/12) ; branche `claude/<fil>` depuis `main` | cloud | — |
+| 1 | `script.json` (§2-3), `python3 tools/check_script.py episodes/<id>` → 0 ALERTE | cloud | — |
+| 2 | Voix Kore (`tools/voix_gemini.py`), écoute de contrôle phrase par phrase, commit de `voix.mp3` ; `bash tools/calage.sh demander episodes/<id>` → la tournée Mac cale ; `bash tools/calage.sh recuperer episodes/<id>` | cloud + tournée Mac (0 session) | — |
+| 3 | `decoupage.json` : 8-16 plans, un verbe par plan (§4.3), fil rouge, indicateur, pic, musique Mixkit, une chose neuve (§4.5), rythme (règle 9), `silence_before_pic` si le chiffre le mérite ; fiche de plan = les champs `phrase`, `verbe`, `fil`, `note` de chaque ligne | cloud | — |
+| 4 | `python3 tools/make_episode.py episodes/<id>` → `episode.json` ; `python3 tools/lint_episode.py episodes/<id>` → 0 ALERTE ; `bash tools/planche.sh episodes/<id>` → une image (8 vues + texte + minutage) dans `/mnt/project-files/videos/<id>/planche.png`, passée à la grille §7 par Claude (≤ 1 tour de correction), puis envoyée à h | cloud | **« ok planche ép. N »** (ou une phrase à changer → retour à 1 ou 3) ; jamais de rendu avant |
+| 5 | `bash studio/produce.sh episodes/<id>` : rendu 60 i/s, son (`sound.py`, `mix.py`), 4 exports (YouTube, Reels, Facebook, TikTok ≤ 9,8 Mo) ; ~6 min dans le cloud, 0 Mac | cloud | — |
+| 6 | `python3 tools/qa_video.py episodes/<id>` → 0 ALERTE (format, durée = voix ± 0,3 s, −14 LUFS ± 1, aucune image noire ou figée, zone sûre par pixels) ; en cas d'alerte seulement, planche à 10 i/s et correction du découpage, puis retour à 4 | cloud | — |
+| 7 | Envoi à h : exports dans `/mnt/project-files/videos/<id>/` + lien ; rien n'est publié | — | **« ok vidéo ép. N »** |
+| 8 | Après ce ok seulement : `statut.json` → `video_validee` + `publish_at`, exports poussés sur `tmp/export-<id>`, description avec question oui/non + limite connue du sujet, **aucun crédit** (musique, modèle, décor), synthétique = Oui ; CATALOGUE, CHANGELOG, journal, fusion dans main ; la tournée du Mac publie YouTube + Facebook + Instagram au créneau et supprime les branches `tmp/*-<id>` | cloud, puis tournée Mac | **jamais publier sans ce ok** |
+| 9 | Compte rendu : une ligne dans `mesures/chaine.csv` (tokens, minutes, tours, sessions Mac, secondes validées) ; ce qui a manqué au brief ou à la bibliothèque, une ligne par manque, dans le journal | cloud | — |
+
+Une scène qui manque à la bibliothèque (§4.5) se demande à Fable dans un fil à part (≈ 30 k tokens) avant l'étape 3 ;
+en routine, Opus 5.5 ne code pas. Les anciens épisodes 3D (`holo3d`) se reprennent avec le déroulé v1 (annexe A).
 
 ## 7. Grille de contrôle de chaque image clé (P0 = corriger avant le rendu)
+A0. **Image 0 s, sous-titre caché** : on voit le sujet ET la tension, et un texte court lisible sur 360 px (P0, règle 1).
 A. **Texte caché**, je décris l'image en une phrase : c'est le verbe de la voix (P0). B. Les images seules, dans
 l'ordre, racontent l'histoire ; deux voisines ne se ressemblent pas (P0). C. En 0,5 s l'œil va au point focal (P0). J. Tout objet qui bouge vérifié en pleine résolution sur ses contacts : rien ne traverse un siège, un plancher, une carrosserie (P0).
 D. Une seule chose orange, et c'est ce qui coûte (P1). E. L'indicateur est là, dans l'état que la voix vient de
-dire (P0). L. Planche texte caché : le fil rouge se suit, au moins 2 transformations, une image montre l'échec, la dernière image rime avec la première (P1). K. Le plan de la fausse intuition montre le pari (état attendu) et le plan du chiffre le fait basculer (P1).
+dire (P0). L. Planche texte caché : le fil rouge se suit, au moins 2 transformations, une image montre l'échec, la dernière image rime avec la première (boucle : image 1 ≈ image 8, P1). M. Variété : une chose que l'épisode précédent n'a pas ; image 1 et musique différentes des 3 derniers (P1, §4.5). K. Le plan de la fausse intuition montre le pari (état attendu) et le plan du chiffre le fait basculer (P1).
 F. Rien d'affiché que la voix n'a pas dit (P0). G. Phrase-clé lisible sur une vignette **360 px** (P0).
 H. Zone sûre respectée (P0). I. Aucun défaut « fait par IA » : voiture qui flotte, objet coupé au bord, titre qui
 bouge après s'être posé, lueur partout, même cadrage répété (P1).
 
 ## 8. Pièges connus (tous déjà vécus)
-Mot introuvable → vérifier `words.json` (et la ligne). Changer une ligne de texte → chercher les `at: {word}` de
-l'ancien texte. Voiture grise ou laiteuse → baisser `key`. Blob blanc → `pulse: 0`, reculer. Étiquette hors image →
-`dx` opposé. Rendu cloud = SwiftShader (4 s/image) : le cloud ne fait que les images clés. Le Mac ne peut pas
-publier en mode auto : donner à h la ligne à coller. Vérifier écran vs description (mph/km/h) avant l'envoi.
+Mot introuvable → vérifier `words.json` (et la ligne) ; une référence `{word: "you"}` prend aussi « your » : viser un
+mot sans ambiguïté. Changer une ligne de texte → nouvelle voix, nouveau calage (`calage.sh demander` : le md5 change),
+et chercher les heures « ligne:mot » de l'ancien texte dans `decoupage.json`. Clés d'heure = `at`, `out`, `*_at`
+seulement (« t0 » ou « gaps » restent des objets → NaN). Le Mac ne publie et ne cale que par la tournée launchd,
+jamais par une session Claude. Vérifier écran vs description (mph/km/h) avant l'envoi. La 2D se rend dans le cloud ;
+seul un ancien épisode 3D passe par le Mac (annexe A). Mixkit coupe au-delà de ~60 requêtes rapides (429) : espacer.
 
 ## 9. Budget et compte rendu
-Cible ≤ 300 k tokens pour le montage YouTube complet, ≤ 2 tours de planche. À la fin, noter dans le journal :
-tokens et heures réels par étape, et ce qui a manqué au brief (une ligne par manque). C'est le résultat du test.
+~~Cible ≤ 300 k tokens pour le montage YouTube complet, ≤ 2 tours de planche.~~ v2 : **≤ 60 k tokens** par épisode en
+routine (≤ 2 k par seconde publiée), ≤ 45 min d'horloge, 0 session Mac, ≤ 1 tour de planche (ép. 7 en v1 : 240 k
+tokens, 5 tours). À la fin : une ligne dans `mesures/chaine.csv` et, dans le journal, ce qui a manqué au brief ou à
+la bibliothèque (une ligne par manque). Si un épisode sort du budget, on en cherche la cause (scène manquante, voix
+refaite, planche refusée) avant d'en produire un autre.
 
 ## 10. Épisode test : ép. 7 « Why does a 30 mph crash hit like a three-story fall? »
 

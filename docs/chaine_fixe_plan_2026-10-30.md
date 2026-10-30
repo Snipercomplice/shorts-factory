@@ -47,7 +47,7 @@ Chaque contrôle est un test de régression : il doit rattraper un défaut déj�
 | 2 | `tools/make_episode.py` générique + `tools/lint_episode.py` | Fable, même fil | `make_episode` régénère l'ép. 10 et le rendu est identique ; un découpage volontairement cassé (mot absent, trou de 6 s, deux oranges) est refusé avec un message clair |
 | 3 | `tools/planche.sh` : build + 8 images clés à l'échelle 0,5 + texte + minutage → une image dans `/mnt/project-files/videos/<id>/planche.png` | Fable | ≤ 2 k tokens pour que Claude la lise ; h la juge seule |
 | 4 | `tools/qa_video.py` + tests sur les anciens défauts | Fable | les 4 défauts connus sont rattrapés sur les anciens fichiers |
-| 5 | Calage dans la tournée Mac (`publier_au_creneau.sh` étape « align ») ; brief v2 (règles 1, 5, 8, 12 de la recherche ; §6 réécrit avec 2 portes) | Fable | un `voix.mp3` poussé sur `tmp/align-<id>` revient aligné en ≤ 30 min, 0 Remote Control |
+| 5 | **LIVRÉ 30/10** : calage dans la tournée Mac (`tools/calage.sh` + `publier_au_creneau.sh` étape 5, protocole testé sur un dépôt local ; le vrai premier calage se mesure à l'ép. 11) ; brief v2 (`studio/holo3d/BRIEF.md`, règles 1, 5, 8, 12 ; §6 à 2 portes) ; pack : 10 musiques Mixkit ; `silence_before_pic` ; champ `nouveaute` | Fable | un `voix.mp3` poussé sur `tmp/align-<id>` revient aligné en ≤ 30 min, 0 Remote Control |
 | 6 | Skill `episode-2d` (la procédure pour Opus 5.5) + ép. 11 produit par **Opus 5.5** avec Fable en relecture seulement | Opus 5.5 | ≤ 60 k tokens, ≤ 45 min, ≤ 1 tour de planche, « ok vidéo » de h |
 | 7 | Routine 7h40 remise sur le skill (1/jour), 2/jour après le bilan du 06/11 si les stats tiennent | coordinateur | 5 épisodes de suite dans le budget, sans scène neuve codée par Fable plus d'une fois sur deux |
 

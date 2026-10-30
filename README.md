@@ -18,7 +18,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 | 1. Choisir un sujet | `episodes/CATALOGUE.md` d'abord (ce qui est déjà dit, classement par la grille de partage du brief §0, ≥ 9/12), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` ; tendances de la semaine : dernier `recherche/radar/<date>.md` (`tools/radar.py`, chaque lundi par la tournée du Mac ; chaînes suivies dans `config/radar_chaines.txt`) | cloud (radar : Mac) | choix de h |
 | 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py` | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
-| 4. Calage mot à mot | `tools/align_voice.py` | Mac (Hugging Face inaccessible depuis le cloud) | — |
+| 4. Calage mot à mot | `tools/calage.sh demander` (cloud → branche `tmp/align-<id>`) ; la tournée launchd du Mac lance `tools/align_voice.py` (faster-whisper) et repousse `words.json` ; `tools/calage.sh recuperer` | Mac, par la tournée, **0 session Claude** (Hugging Face inaccessible depuis le cloud) | — |
 | 5. Découpage et planche | **chaîne fixe** (`docs/chaine_fixe_plan_2026-10-30.md`) : l'IA écrit `episodes/<id>/decoupage.json` (une ligne par plan, scènes de `studio/flat2d/SCENES.md`) ; `tools/make_episode.py` → `episode.json`, `tools/lint_episode.py` (0 ALERTE : mots, silences, trous > 4 s, indicateur, orange, musique Mixkit, texte), `tools/planche.sh` → `/mnt/project-files/videos/<id>/planche.png` (8 images + texte + minutage, 25 s). Style = motion design 2D `flat2d` (charte `studio/flat2d/CHARTE.md`, rendu dans le cloud ~4 min). Archive : `holo3d` (3D, Mac), FLUX | cloud | **« ok planche »** (jamais de rendu avant) |
 | 6. Montage, son, contrôle | `studio/produce.sh` (rendu + pack son Mixkit + mixage), puis `tools/qa_video.py` (format, durée, −14 LUFS, écran noir, image figée, zone sûre par pixels ; planche 10 i/s seulement si un test échoue) | cloud | **« ok vidéo ép. N »** |
 | 7. Exports | `tools/export.sh` (60 i/s YouTube, 30 i/s autres, TikTok ≤ 9,8 Mo) | cloud ou Mac | — |
@@ -49,7 +49,9 @@ mesures/          métriques d'usine (tokens, temps, reprises par épisode)
 python3 tools/check_script.py episodes/<id>             # 0 ALERTE avant la voix
 python3 tools/voix_gemini.py episodes/<id>              # voix.mp3 (YouTube)
 python3 tools/voix_gemini.py episodes/<id> --tiktok     # voix_tiktok.mp3
-python3 tools/align_voice.py episodes/<id>/script.json episodes/<id>/voix.mp3   # sur le Mac
+git add episodes/<id>/voix.mp3 episodes/<id>/script.json && git commit -m "<id> : voix"
+bash tools/calage.sh demander episodes/<id>             # → tmp/align-<id> ; la tournée Mac cale (≤ 30 min)
+bash tools/calage.sh recuperer episodes/<id>            # words.json + timeline.json (code 2 = pas encore)
 #   puis l'IA écrit episodes/<id>/decoupage.json (studio/flat2d/SCENES.md)
 python3 tools/make_episode.py episodes/<id>             # decoupage.json → episode.json
 python3 tools/lint_episode.py episodes/<id>             # 0 ALERTE avant la planche
@@ -59,7 +61,7 @@ python3 tools/qa_video.py episodes/<id>                 # 0 ALERTE avant « ok v
 python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
 ```
 
-Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-4 livrées le 30/10 ; reste : calage dans la tournée Mac, brief v2, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
+Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-5 livrées le 30/10 : outils + calage par la tournée Mac + brief v2 `studio/holo3d/BRIEF.md` ; reste : étape 6, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
 
 ## Installation
 
@@ -81,8 +83,8 @@ Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie �
 | Fond 2D `flat2d` (voiture, décor, graphes : dessins originaux du dépôt) | propriété du projet | oui |
 | three.js r171 + esbuild + puppeteer-core (scène 3D `holo3d`) | MIT / MIT / Apache 2.0 | oui |
 | Modèle CarConcept (Khronos glTF Sample Assets, Eric Chadwick / DGG) | CC-BY 4.0 | oui, crédit en description ; plaque et emblème (logos Khronos) retirés |
-| Pack son v1 : musiques Kevin MacLeod (incompetech) | CC BY 4.0 | oui, crédit en description (`build/<id>/credits.txt`) |
-| Pack son v1 : bruitages et 2 musiques Mixkit | Mixkit Sound Effects / Stock Music Free License | oui (vidéos en ligne) ; pas de revente du pack, hors git |
+| ~~Pack son v1 : musiques Kevin MacLeod (incompetech)~~ | CC BY 4.0 | plus utilisées depuis le 30/10 (h : aucun crédit) ; `lint_episode.py` les refuse |
+| Pack son v1 : bruitages et 10 musiques Mixkit (2 le 28/10, 8 le 30/10 ; liste et `peak_in_file` dans `studio/flat2d/SCENES.md` §3, preuves dans `MANIFEST.md`) | Mixkit Sound Effects / Stock Music Free License | oui (vidéos en ligne, réseaux sociaux), sans crédit ; interdit : CD/DVD, TV/radio, jeux ; pas de revente du pack, hors git |
 | Pack son v2 (29/10) : voiture, rue, transitions, pops, clics Mixkit (`/mnt/project-files/son/pack_v2`) | Mixkit Sound Effects Free License | oui, sans crédit ; pas de revente du pack, hors git |
 | Décors HDRI Poly Haven (rue, `backdrop` de holo3d, téléchargés par `get_models.sh`) | CC0 (polyhaven.com/license) | oui, sans crédit ; hors git |
 | Pack son v1 : alternatives OpenGameArt | CC0 | oui, sans crédit |

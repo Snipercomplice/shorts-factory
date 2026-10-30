@@ -291,6 +291,11 @@ def main():
     elif rbg:
         R.warn("fond", f"fond « {rbg.get('type')} » : contrôles de plans flat2d sautés")
     check_music(ep, a.episode, R)
+    if d.get("decoupage") is not None:
+        if (d["decoupage"].get("nouveaute") or "").strip():
+            R.ok("variété", f"nouveauté déclarée : {d['decoupage']['nouveaute']}")
+        else:
+            R.warn("variété", "aucune « nouveaute » déclarée dans decoupage.json (brief §4.5 : une chose qu'aucun autre épisode n'a)")
     check_text(d["script"], d["words"], voice_end, a.episode, R, not a.no_script)
     check_captions(ep, d["words"], R)
     n = len(R.alerts)

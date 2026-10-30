@@ -9,10 +9,11 @@
     "title": { "type": "string", "doc": "titre YouTube ; par défaut script.json.title" },
     "day": { "type": "bool", "default": true, "doc": "palette jour (ciel bleu) sur tous les plans sauf endcard ; un plan peut dire day:false" },
     "fil_rouge": { "type": "string", "doc": "l'objet qui traverse l'épisode (traces de pneus, fumée du pot) ; les plans qui le montrent portent fil:true (≥ 4)" },
+    "nouveaute": { "type": "string", "doc": "la chose que cet épisode a et qu'aucun autre n'a (scène jamais utilisée, décor, métaphore) ; brief §4.5, règle YouTube « contenu inauthentique » ; le lint met une ATTENTION si le champ manque" },
     "indicateur": { "type": "object", "doc": "indicateur persistant : type brake ou watch + ses paramètres (voir indicators)" },
     "plans": { "type": "array", "required": true, "doc": "un objet par plan, dans l'ordre ; chaque plan : at (heure de début), scene (nom), phrase (clé de la ligne illustrée), fil, note, puis les paramètres de la scène" },
     "fin": { "type": "object|null", "default": { "text": "FOLLOW FOR MORE!", "after": 0.3, "dur": 1.6 }, "doc": "carton noir final ajouté après la dernière phrase ; null = pas de carton (total = fin de la voix)" },
-    "son": { "type": "object", "doc": "music {file, peak_in_file, peak_at}, pic (heure du chiffre : montée + impact), ambiance {file, gain} ou false, auto_scenes (bool, défaut true : sons déduits des scènes), cues [{sfx, file, at, gain, dur}]" },
+    "son": { "type": "object", "doc": "music {file, peak_in_file, peak_at}, pic (heure du chiffre : montée + impact), silence_before_pic (bool : la musique se tait 0,4 s avant le pic), ambiance {file, gain} ou false, auto_scenes (bool, défaut true : sons déduits des scènes), cues [{sfx, file, at, gain, dur}]" },
     "options": { "type": "object", "doc": "surcharges rares de la partie fixe : captions, overlays, theme, bank, credit_note, note" }
   },
   "plan_common": {
