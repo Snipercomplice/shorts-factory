@@ -12,7 +12,8 @@
 #   2. exports : pour chaque épisode validé sans exports/<id>/ ici, récupère la branche tmp/export-<id>
 #      (git archive : rien n'entre dans l'index, exports/ reste hors git) ;
 #      puis supprime les branches tmp/*-<id> des épisodes publiés sur les trois plateformes ;
-#   3. YouTube (Upload-Post, programme lui-même), Facebook (programme lui-même), Instagram (publie à l'heure).
+#   3. reprogrammer.py (publish_at changé sur main → déplace YouTube, refait Facebook), puis
+#      YouTube (Upload-Post, programme lui-même), Facebook (programme lui-même), Instagram (publie à l'heure).
 #   4. le lundi (ou 7 jours après le dernier rapport) : tools/radar.py écrit recherche/radar/<date>.md et le pousse sur main.
 #   5. calage : chaque branche tmp/align-<id> poussée par le cloud (voix.mp3 + script.json + calage.json sans « fait »)
 #      est calée par faster-whisper (tools/calage.sh executer, dans un worktree) et repoussée avec words.json/timeline.json.
@@ -68,6 +69,9 @@ fi
 
 # Calage mot à mot demandé par le cloud (plan chaîne fixe, étape 5) : 0 session Claude sur le Mac.
 [ -z "$SANS_SYNC" ] && bash tools/calage.sh executer
+
+# Créneau avancé ou reculé sur main après programmation : déplacer YouTube, refaire Facebook (Instagram suit seul).
+python3 tools/reprogrammer.py
 
 if [ -f "$C/uploadpost_key.txt" ] || [ -n "$UPLOADPOST_API_KEY" ]; then
   for ep in $(a_traiter); do
