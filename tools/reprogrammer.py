@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Suit un changement de créneau : quand publish_at d'un statut.json ne correspond plus à l'heure déjà programmée
+sur YouTube ou Facebook, déplace la programmation. Lancé par la tournée du Mac (tools/publier_au_creneau.sh) avant
+youtube_uploadpost.py et facebook_publish.py ; le cloud n'a qu'à modifier publish_at sur main.
+  python3 tools/reprogrammer.py                 # tous les épisodes
+  python3 tools/reprogrammer.py episodes/<id>   # un épisode
+  python3 tools/reprogrammer.py --essai         # dit ce qu'il ferait, sans appeler les API
+
+YouTube (Upload-Post) : PATCH /api/uploadposts/schedule/<youtube_job> avec le nouveau scheduled_date
+  (https://docs.upload-post.com/api/schedule-posts/ ; 409 = déjà en cours de publication, on ne touche à rien).
+Facebook : l'API ne change pas l'heure d'un Reel programmé ; on supprime le Reel programmé (DELETE /<facebook_id>)
+  puis on retire facebook_id du statut : facebook_publish.py, lancé juste après, le reprogramme au nouveau créneau.
+Instagram n'a rien à faire : instagram_publish.py lit publish_at à chaque tournée.
+
+Garde-fous : seulement une plateforme marquée « programmé <heure> » (jamais « publié ») ; nouveau créneau à plus
+de 2 min ; facebook_id retiré seulement si la suppression a réussi (sinon le Reel pourrait sortir deux fois)."""
+import argparse, glob, json, os, sys
+import urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONF = os.path.expanduser("~/.config/shorts-factory")
+UP = "https://api.upload-post.com/api"
+FB = "https://graph.facebook.com/v24.0"
+
+def heure(txt):
+    return datetime.fromisoformat(txt.replace("Z", "+00:00"))
+
+def requete(methode, url, headers=None, body=None):
+    req = urllib.request.Request(url, data=body, method=methode, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return r.status, r.read().decode()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()[:400]
+
+def cle_uploadpost():
+    f = os.path.join(CONF, "uploadpost_key.txt")
+    return os.environ.get("UPLOADPOST_API_KEY") or (open(f).read().strip() if os.path.exists(f) else "")
+
+def traiter(ep, essai):
+    f = os.path.join(ep, "statut.json")
+    s = json.load(open(f, encoding="utf-8"))
+    eid, cible = os.path.basename(ep), s.get("publish_at")
+    if not cible or s.get("etape") not in ("video_validee", "programme"):
+        return
+    neuf = heure(cible)
+    if neuf - datetime.now(timezone.utc) < timedelta(minutes=2):
+        return
+    pl, change = s.get("plateformes", {}), False
+    for plat in ("youtube", "facebook"):
+        etat = pl.get(plat, "")
+        if not etat.startswith("programmé "):
+            continue
+        if heure(etat.split(" ", 1)[1]) == neuf:
+            continue
+        print(f"{eid} : {plat} programmé {etat.split(' ', 1)[1]} → nouveau créneau {cible}", flush=True)
+        if essai:
+            continue
+        if plat == "youtube":
+            k = cle_uploadpost()
+            if not (k and s.get("youtube_job")):
+                print(f"{eid} : pas de clé Upload-Post ou de youtube_job, YouTube laissé tel quel"); continue
+            code, txt = requete("PATCH", f"{UP}/uploadposts/schedule/{s['youtube_job']}",
+                                {"Authorization": f"Apikey {k}", "Content-Type": "application/json"},
+                                json.dumps({"scheduled_date": neuf.isoformat()}).encode())
+            if code != 200:
+                print(f"{eid} : YouTube non reprogrammé ({code} {txt})"); continue
+            pl["youtube"] = f"programmé {neuf.isoformat(timespec='minutes')}"
+        else:
+            tf = os.path.join(CONF, "facebook_token.json")
+            if not (os.path.exists(tf) and s.get("facebook_id")):
+                print(f"{eid} : pas de jeton Facebook ou de facebook_id, Facebook laissé tel quel"); continue
+            tok = json.load(open(tf))["access_token"]
+            code, txt = requete("DELETE", f"{FB}/{s['facebook_id']}?" + urllib.parse.urlencode({"access_token": tok}))
+            if code != 200:
+                print(f"{eid} : Reel Facebook programmé non supprimé ({code} {txt}), laissé tel quel"); continue
+            s.setdefault("facebook_ancien", []).append(s.pop("facebook_id"))
+            pl.pop("facebook")
+        change = True
+    if change:
+        s["plateformes"] = pl
+        json.dump(s, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+ap = argparse.ArgumentParser()
+ap.add_argument("episodes", nargs="*")
+ap.add_argument("--essai", action="store_true", help="afficher sans appeler les API")
+a = ap.parse_args()
+for ep in a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json"))):
+    traiter(os.path.abspath(ep), a.essai)
