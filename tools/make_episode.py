@@ -110,8 +110,11 @@ def make(ep_dir):
     total = None
     if fin:
         after, dur = fin.get("after", 0.3), fin.get("dur", 1.6)
-        plans.append({"at": {"line": last["key"], "end": True, "offset": after}, "kind": "endcard",
-                      "text": fin.get("text", "FOLLOW FOR MORE!"), "cam": [{"at": 0, "x": 540, "y": 960, "s": 1.0}]})
+        card = {"at": {"line": last["key"], "end": True, "offset": after}, "kind": "endcard",
+                "text": fin.get("text", "FOLLOW FOR MORE!"), "cam": [{"at": 0, "x": 540, "y": 960, "s": 1.0}]}
+        if fin.get("type") == "carte":   # carte « À retenir » sur papier (ép. 12) au lieu du carton noir
+            card.update({"carte": True, **{k: fin[k] for k in ("kicker", "brand") if k in fin}})
+        plans.append(card)
         total = round(last["end"] + after + dur, 2)
 
     background = {"type": "flat2d"}
@@ -120,6 +123,8 @@ def make(ep_dir):
         if ind.get("type") not in schema["indicators"]:
             raise SystemExit(f"indicateur inconnu « {ind.get('type')} » (connus : {', '.join(schema['indicators'])})")
         background[ind["type"]] = convert_times({k: v for k, v in ind.items() if k != "type"})
+    if dec.get("notes"):   # annotations au feutre : faux barré, vrai entouré (ép. 12)
+        background["notes"] = convert_times(dec["notes"])
     background["shots"] = plans
 
     # ---- son

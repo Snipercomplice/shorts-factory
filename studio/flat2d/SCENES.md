@@ -24,7 +24,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | braquer | `steering` | volant tenu à deux mains |
 | s'asseoir pieds sur le tableau de bord, le choc, le sac qui sort, le sac qui renvoie les genoux au visage / reçoit la tête | `cabin` | habitacle de profil côté passager (siège, passager crème, tableau de bord, pare-brise) ; le sac sort du DESSUS du tableau de bord |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
-| (fin) | `endcard` | carton noir « FOLLOW FOR MORE! », ajouté par `fin`, jamais écrit à la main |
+| (fin) | `endcard` | carton noir « FOLLOW FOR MORE! » ou carte « REMEMBER » (`fin.type: "carte"`, ép. 12), ajouté par `fin`, jamais écrit à la main |
 
 Une scène qui manque = **une scène neuve par épisode, pas plus**, codée par Fable dans `flat2d.js`, ajoutée ici et
 dans `schema.json` (nom, verbe, paramètres, repères). C'est la règle anti-uniformité (recherche du 30/10).
@@ -165,6 +165,19 @@ DOWN », crème), `slowmo_label_at` (« SLOW MOTION »). Une seule chose orange 
 contact. Repères : hanche (400, 1100), trappe (965, 1030), sac gonflé (780, 820) ; cadrer `x 560-620 y 950-1000
 s 1,0-1,15` (zoom lent vers le sac). Deux plans types : pieds en haut (`feet` 1, crash → fire → fold) et pieds au sol
 (`feet` 0, crash → fire → catch). Sons automatiques : choc sur `crash_at`, « pouf » sur `fire_at`.
+
+### Recette « duvetnomade » (ép. 12, fiche `recherche/2026-10-30_reference_motion2d_duvetnomade.md`)
+- **Trou dessiné à 0 s** : chrono `watch` avec un premier run `{at: 0, from: 0, to: 0, dur: 0.05, label: "? s"}`, rempli
+  par un run `ok` sur le chiffre (`label: "10 s"`).
+- **Faux barré, vrai entouré** : `notes` au premier niveau du découpage, `[{at, out, text, x, y, size, ink cream|night|orange,
+  strike_at, strike_ink, circle_at, w, h}]`, en coordonnées ÉCRAN (au-dessus de la caméra : donner au plan une caméra fixe
+  `{x: 540, y: 960, s: 1}` si la note vise un point du décor, ex. le croisement de deux courbes).
+- **Deux fonds qui alternent** : `paper: true` sur un plan (`graph`, `phone`…) = papier crème à grain, encre nuit ;
+  vécu sur fond nuit, mécanisme/règle sur papier.
+- **Carte « À retenir »** : `"fin": {"type": "carte", "kicker": "REMEMBER", "text": "LIGNE 1\nLIGNE 2 (orange)", "dur": 2.0}`
+  au lieu du carton noir.
+- `street` sait aussi : `light` (feu rouge, `light_x`, `green_at`), `off_at` (le moteur se coupe : vibration et fumée
+  s'arrêtent), `on_at` (il repart).
 
 ### Indicateurs (au-dessus de tous les plans)
 - `watch` : `at`, `out`, `hide [[at, out]…]`, `keys [{at, x, y, s}]`, `runs [{at, from, to, dur, label, q, ok, color, ease}]`.

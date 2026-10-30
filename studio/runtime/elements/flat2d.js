@@ -12,7 +12,19 @@
   // palette « jour » (ép. 10, recette des shorts explicatifs viraux : décor clair, ciel bleu) ; `day: true` sur un plan
   const DAY = { sky0: "#3F8FD8", sky1: "#9FD3F5", far: "#7FB0D6", walk: "#C4CCD8", road: "#545D6D", verge: "#78A65A",
     floor: "#2B5E96", inset: "#3A86D0", inset2: "#2C6CB0" };
+  // `paper: true` (ép. 12, recette duvetnomade 30/10) : papier crème à grain pour les plans « mécanisme / règle », qui
+  // alternent avec les plans « vécu » sur fond nuit ; le changement de fond signale le changement d'idée
+  const PAPER = { bg: "#F4F1EA", ink: "#0E1621", ink2: "#5B6B82", line: "#D9D3C4" };
+  const paper = (g) => {
+    const r = S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: PAPER.bg }, g);
+    const gr = S("g", { opacity: 0.5 }, g);
+    for (let y = 60; y < 1920; y += 60) S("rect", { x: -400, y, width: 1880, height: 2, fill: PAPER.line }, gr);
+    const pr = HF.rng(17);
+    for (let i = 0; i < 260; i++) S("circle", { cx: pr() * 1080, cy: pr() * 1920, r: 1 + pr() * 1.6, fill: PAPER.ink2, opacity: 0.12 + pr() * 0.12 }, g);
+    return r;
+  };
   const backdrop = (g, sh) => {
+    if (sh.paper) return paper(g);
     if (!sh.day) return S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
     const defs = S("defs", {}, g);
     const id = "f2rad" + (++gid), rg = S("radialGradient", { id, cx: 0.5, cy: 0.42, r: 0.75 }, defs);
@@ -212,6 +224,18 @@
     for (let i = -6; i < 14; i++) S("rect", { x: i * 180, y: 1470, width: 96, height: 12, rx: 6, fill: C.cream, opacity: 0.55 }, dashes);
     S("rect", { x: -400, y: 1660, width: 1880, height: 400, fill: "#1F2D45" }, world);
     S("rect", { x: -400, y: 1660, width: 1880, height: 10, fill: C.snow2, opacity: 0.5 }, world);
+    // feu tricolore (ép. 12) : `light` "red" (défaut si le paramètre est là), `green_at` = passe au vert
+    let tl = null;
+    if (sh.light) {
+      const lx = sh.light_x ?? 880;
+      tl = S("g", {}, world);
+      S("rect", { x: lx - 9, y: 760, width: 18, height: 480, fill: C.slate2 }, tl);
+      S("rect", { x: lx - 46, y: 560, width: 92, height: 230, rx: 22, fill: "#0A0F18", stroke: C.slate2, "stroke-width": 6 }, tl);
+      tl.red = S("circle", { cx: lx, cy: 610, r: 30, fill: "#FF3B30" }, tl);
+      tl.amb = S("circle", { cx: lx, cy: 675, r: 30, fill: "#3A2A10" }, tl);
+      tl.grn = S("circle", { cx: lx, cy: 740, r: 30, fill: "#10301C" }, tl);
+      tl.halo = S("circle", { cx: lx, cy: 610, r: 80, fill: "#FF3B30", opacity: 0.18 }, tl);
+    }
     const carG = S("g", {}, world);
     const smk = smoke(carG, sh.seed || 1);
     const auto = car(carG, {});
@@ -234,9 +258,17 @@
       dawn.setAttribute("opacity", kf(sh.dawn, t, "v", 0) * 0.45);
       stars.setAttribute("opacity", 1 - kf(sh.dawn, t, "v", 0) * 0.8);
       carG.setAttribute("transform", `translate(${carX} ${1430 - 300 * sc}) scale(${sc})`);
-      const on = sh.smoke_at == null ? 0 : prog(t, sh.smoke_at, 0.3) * (sh.drive_at != null && t > sh.drive_at ? 1 - 0.75 * prog(t, sh.drive_at, 1.2) : 1);
+      // `off_at` : le moteur se coupe (vibration et fumée s'arrêtent) ; `on_at` : il repart (petite secousse, fumée)
+      const eng = sh.off_at == null || t < sh.off_at ? 1 : sh.on_at != null && t >= sh.on_at ? 1 : 1 - prog(t, sh.off_at, 0.25);
+      const on = (sh.smoke_at == null ? 0 : prog(t, sh.smoke_at, 0.3) * (sh.drive_at != null && t > sh.drive_at ? 1 - 0.75 * prog(t, sh.drive_at, 1.2) : 1)) * eng;
+      if (sh.on_at != null && t >= sh.on_at) carG.setAttribute("transform", carG.getAttribute("transform") + ` translate(0 ${-6 * Math.sin(Math.PI * clamp((t - sh.on_at) / 0.25))})`);
+      if (tl) {
+        const gr = sh.green_at != null && t >= sh.green_at;
+        tl.red.setAttribute("fill", gr ? "#3A1410" : "#FF3B30"); tl.grn.setAttribute("fill", gr ? "#34C759" : "#10301C");
+        tl.halo.setAttribute("cy", gr ? 740 : 610); tl.halo.setAttribute("fill", gr ? "#34C759" : "#FF3B30");
+      }
       smk(t, 36, 262, { on, hot: sh.hot_at == null ? 0 : prog(t, sh.hot_at, 0.8, ease.io), drift: dist > 0 ? 160 : 0 });
-      auto.set(t, { lights, frost: sh.frost ? 1 - 0.3 * prog(t, sh.lights_at, 3) : 0, run: sh.lights_at != null && t > sh.lights_at ? 1 : 0, roll: dist });
+      auto.set(t, { lights, frost: sh.frost ? 1 - 0.3 * prog(t, sh.lights_at, 3) : 0, run: sh.lights_at != null && t > sh.lights_at ? eng : 0, roll: dist });
       flakes.forEach((f) => {
         const y = (f.y + t * f.v) % 1960 - 20;
         f.el.setAttribute("cx", ((((f.x + 50 + Math.sin(t * 0.8 + f.w) * 18 - follow * 0.9) % 1180) + 1180) % 1180) - 50);
@@ -263,16 +295,17 @@
   // ---------------------------------------------------------------- graphe : température du moteur selon le temps
   function graph(g, sh) {
     backdrop(g, sh);
+    const ink = sh.paper ? PAPER.ink : C.cream;   // encre : nuit sur papier, crème sur fond sombre
     const X0 = 150, Y0 = 1180, W = 800, H = 570;   // origine en bas à gauche
-    const axes = S("path", { d: `M${X0} ${Y0 - H - 30} L${X0} ${Y0} L${X0 + W + 20} ${Y0}`, fill: "none", stroke: C.cream, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    const axes = S("path", { d: `M${X0} ${Y0 - H - 30} L${X0} ${Y0} L${X0 + W + 20} ${Y0}`, fill: "none", stroke: ink, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
     const axLen = H + 30 + W + 20;
     axes.setAttribute("stroke-dasharray", `${axLen} ${axLen}`);
     // étiquette de l'axe x à x 820 (pas 970) : à y ≈ 1150 elle entrait dans la bande droite des boutons (qa_video, 30/10)
-    const xl = S("text", { x: X0 + W - 130, y: Y0 - 24, "text-anchor": "end", fill: sh.day ? C.cream : C.fog, ...font(38, 800), "letter-spacing": 3 }, g); xl.textContent = sh.x_label || "TIME";
-    const yl = S("text", { x: X0 - 40, y: Y0 - H - 50, fill: sh.day ? C.cream : C.fog, ...font(38, 800), "letter-spacing": 3 }, g); yl.textContent = sh.y_label || "ENGINE TEMP";
+    const xl = S("text", { x: X0 + W - 130, y: Y0 - 24, "text-anchor": "end", fill: sh.paper ? PAPER.ink2 : sh.day ? C.cream : C.fog, ...font(38, 800), "letter-spacing": 3 }, g); xl.textContent = sh.x_label || "TIME";
+    const yl = S("text", { x: X0 - 40, y: Y0 - H - 50, fill: sh.paper ? PAPER.ink2 : sh.day ? C.cream : C.fog, ...font(38, 800), "letter-spacing": 3 }, g); yl.textContent = sh.y_label || "ENGINE TEMP";
     const icons = S("g", {}, g);   // flocon en bas, flamme en haut de l'axe vertical
     S("path", { d: `M${X0 - 60} ${Y0 - 40}l24 0m-12 -12l0 24m-8.5 -20.5l17 17m0 -17l-17 17`, stroke: C.cold, "stroke-width": 4, "stroke-linecap": "round" }, icons);
-    const band = S("rect", { x: X0 + 6, y: Y0 - H, width: W, height: 110, fill: C.cream, opacity: 0 }, g);
+    const band = S("rect", { x: X0 + 6, y: Y0 - H, width: W, height: 110, fill: ink, opacity: 0 }, g);
     const bandT = S("text", { x: sh.band?.right ? X0 + W - 20 : X0 + 30, y: Y0 - H + 72, "text-anchor": sh.band?.right ? "end" : "start", fill: C.night, ...font(44, 900), "letter-spacing": 3, opacity: 0 }, g); bandT.textContent = sh.band?.label || "WARM";
     const curves = (sh.curves || []).map((c) => {
       const pts = c.pts.map(([x, y]) => [X0 + x * W, Y0 - y * H]);
@@ -281,7 +314,7 @@
         const p0 = pts[i - 2] || pts[i - 1], p1 = pts[i - 1], p2 = pts[i], p3 = pts[i + 1] || p2;
         d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
       }
-      const col = c.color === "orange" ? C.orange : c.color === "fog" ? (sh.day ? "#1E4A80" : C.fog) : C.cream;
+      const col = c.color === "orange" ? C.orange : c.color === "fog" ? (sh.paper ? C.mist : sh.day ? "#1E4A80" : C.fog) : ink;
       const path = S("path", { d, fill: "none", stroke: col, "stroke-width": c.width || 12, "stroke-linecap": "round" }, g);
       const len = path.getTotalLength();
       const head = S("circle", { r: (c.width || 12) * 1.2, fill: col }, g);
@@ -290,8 +323,8 @@
     });
     const marks = (sh.marks || []).map((m) => {
       const x = X0 + m.x * W;
-      const ln = S("path", { d: `M${x} ${Y0} L${x} ${Y0 - H}`, stroke: C.cream, "stroke-width": 4, "stroke-dasharray": "4 14", "stroke-linecap": "round" }, g);
-      const tx = S("text", { x, y: Y0 + 60, "text-anchor": "middle", fill: C.cream, ...font(44, 900) }, g); tx.textContent = m.label;
+      const ln = S("path", { d: `M${x} ${Y0} L${x} ${Y0 - H}`, stroke: ink, "stroke-width": 4, "stroke-dasharray": "4 14", "stroke-linecap": "round" }, g);
+      const tx = S("text", { x, y: Y0 + 60, "text-anchor": "middle", fill: ink, ...font(44, 900) }, g); tx.textContent = m.label;
       return { m, ln, tx };
     });
     return (t) => {
@@ -300,7 +333,7 @@
       xl.setAttribute("opacity", a); yl.setAttribute("opacity", a); icons.setAttribute("opacity", a);
       const b = sh.band ? prog(t, sh.band.at, 0.4) : 0;
       band.setAttribute("opacity", 0.14 * b); bandT.setAttribute("opacity", b);
-      bandT.setAttribute("fill", C.cream);
+      bandT.setAttribute("fill", ink);
       for (const k of curves) {
         const u = prog(t, k.c.draw_at, k.c.dur ?? 1.2, k.c.ease === "in" ? ease.in : ease.io);
         const L = k.len * u;
@@ -761,6 +794,7 @@
 
   // ---------------------------------------------------------------- carton final : fond noir + « FOLLOW FOR MORE! » (h, 30/10)
   function endcard(g, sh) {
+    if (sh.carte) return carte(g, sh);
     S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: "#000" }, g);
     const tx = S("text", { x: 540, y: 850, "text-anchor": "middle", fill: C.cream, ...font(88, 900), "letter-spacing": 2 }, g);   // y 850 : au-dessus de la bande droite des boutons (y ≥ 900), qa_video 30/10
     tx.textContent = sh.text || "FOLLOW FOR MORE!";
@@ -769,6 +803,72 @@
       tx.setAttribute("opacity", clamp(u * 1.5));
       tx.setAttribute("transform", `translate(540 820) scale(${0.8 + 0.2 * u}) translate(-540 -820)`);
     };
+  }
+
+  // ---------------------------------------------------------------- carte « À retenir » (ép. 12, recette duvetnomade) : remplace le
+  // carton noir ; une règle en une ou deux lignes sur papier, à garder en capture d'écran. `kicker` (petites capitales),
+  // `text` (lignes séparées par \n, la 1re ligne en nuit, la 2e en orange = la valeur qui compte), `brand`.
+  function carte(g, sh) {
+    paper(g);
+    const box = S("g", {}, g);
+    S("rect", { x: 110, y: 470, width: 860, height: 520, rx: 36, fill: "#FFFFFF", stroke: PAPER.line, "stroke-width": 4 }, box);
+    const k = S("text", { x: 170, y: 570, fill: PAPER.ink2, ...font(40, 800), "letter-spacing": 8 }, box); k.textContent = sh.kicker || "REMEMBER";
+    const lines = String(sh.text || "").split("\n");
+    const fs = Math.min(lines.length > 2 ? 72 : 88, Math.floor(740 / (0.62 * Math.max(...lines.map((l) => l.length)))));   // tient dans la carte
+    const tx = lines.map((l, i) => {
+      const e = S("text", { x: 170, y: 700 + i * 120, fill: i === 1 ? C.orange : PAPER.ink, ...font(fs, 900) }, box);
+      e.textContent = l; return e;
+    });
+    const ul = S("path", { d: "M170 880 C 360 868 560 892 760 874", fill: "none", stroke: C.orange, "stroke-width": 10, "stroke-linecap": "round" }, box);
+    const ulL = 600; ul.setAttribute("stroke-dasharray", `${ulL} ${ulL}`);
+    const br = S("text", { x: 540, y: 1120, "text-anchor": "middle", fill: PAPER.ink2, ...font(40, 900), "letter-spacing": 10 }, g); br.textContent = sh.brand || "UNDER THE HOOD";
+    return (t) => {
+      const u = prog(t, sh.at, 0.4, ease.back);
+      box.setAttribute("transform", `translate(540 730) scale(${0.85 + 0.15 * u}) translate(-540 -730)`);
+      box.setAttribute("opacity", clamp(u * 1.5));
+      tx.forEach((e, i) => e.setAttribute("opacity", prog(t, sh.at + 0.15 + i * 0.2, 0.3)));
+      ul.setAttribute("stroke-dashoffset", ulL * (1 - prog(t, sh.at + 0.55, 0.45, ease.io)));
+      br.setAttribute("opacity", prog(t, sh.at + 0.6, 0.4));
+    };
+  }
+
+  // ---------------------------------------------------------------- annotations au feutre (ép. 12, recette duvetnomade) :
+  // le faux est barré, le vrai est entouré. `notes` [{at, out, text, x, y, size, ink cream|night|orange, strike_at,
+  // circle_at, w, h}] au-dessus des plans ; sans `text`, `circle_at` entoure un point (x, y) de taille w × h (le chrono).
+  function notes(parent, list) {
+    const items = list.map((n, i) => {
+      const g = S("g", { opacity: 0 }, parent);
+      const col = n.ink === "night" ? PAPER.ink : n.ink === "orange" ? C.orange : C.cream;
+      const size = n.size || 64;
+      let w = n.w || 0, h = n.h || size * 1.6;
+      if (n.text) {
+        const e = S("text", { x: n.x, y: n.y, "text-anchor": "middle", fill: col, ...font(size, 900) }, g); e.textContent = n.text;
+        w = n.w || Math.min(900, n.text.length * size * 0.62);
+      }
+      // trait de feutre : légèrement penché, un peu plus long que le texte
+      const st = S("path", { d: `M${n.x - w / 2 - 20} ${n.y - size * 0.28} C ${n.x - w / 6} ${n.y - size * 0.40} ${n.x + w / 6} ${n.y - size * 0.30} ${n.x + w / 2 + 20} ${n.y - size * 0.44}`, fill: "none", stroke: n.strike_ink === "orange" ? C.orange : col, "stroke-width": Math.max(8, size * 0.14), "stroke-linecap": "round" }, g);
+      const stL = w + 80; st.setAttribute("stroke-dasharray", `${stL} ${stL}`); st.setAttribute("stroke-dashoffset", stL);
+      // cercle à main levée : un tour et quart, rayon qui varie un peu (graine = rang de la note)
+      const rx = w / 2 + 50, ry = h / 2 + 30, cy = n.text ? n.y - size * 0.34 : n.y, r = HF.rng(31 + i);
+      let d = "";
+      for (let k = 0; k <= 48; k++) {
+        const a = -2.2 + (k / 48) * Math.PI * 2.35, j = 1 + (r() - 0.5) * 0.05;
+        d += `${k ? "L" : "M"}${(n.x + Math.cos(a) * rx * j).toFixed(1)} ${(cy + Math.sin(a) * ry * j).toFixed(1)} `;
+      }
+      const ci = S("path", { d, fill: "none", stroke: C.orange, "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+      const ciL = ci.getTotalLength(); ci.setAttribute("stroke-dasharray", `${ciL} ${ciL}`); ci.setAttribute("stroke-dashoffset", ciL);
+      return { n, g, st, stL, ci, ciL };
+    });
+    HF.onTick((t) => {
+      for (const it of items) {
+        const n = it.n;
+        const vis = prog(t, n.at, 0.3, ease.back) * (n.out != null ? 1 - prog(t, n.out, 0.25) : 1);
+        it.g.setAttribute("opacity", clamp(vis * 1.5));
+        it.g.setAttribute("transform", `translate(0 ${(1 - clamp(vis)) * 24})`);
+        it.st.setAttribute("stroke-dashoffset", n.strike_at == null ? it.stL : it.stL * (1 - prog(t, n.strike_at, 0.3, ease.io)));
+        it.ci.setAttribute("stroke-dashoffset", n.circle_at == null ? it.ciL : it.ciL * (1 - prog(t, n.circle_at, 0.45, ease.io)));
+      }
+    });
   }
 
   // ---------------------------------------------------------------- volant tenu par deux mains : `turn` [{at, v}] en degrés
@@ -941,6 +1041,7 @@
       const over = S("g", {}, svg);
       if (p.watch) watch(over, p.watch);
       if (p.brake) brakeMeter(over, p.brake);
+      if (p.notes) notes(over, p.notes);
       HF.onTick((t) => {
         for (const s of shots) {
           const on = t >= s.sh.at && t < s.end;

@@ -1,0 +1,58 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Gemini TTS, voix Kore",
+    "model": "gemini TTS (tools/voix_gemini.py)",
+    "note": "profil conteur ; repli Chatterbox variante B"
+  },
+  "style": "flat2d, deux univers qui alternent (recette duvetnomade 30/10) : vécu au feu rouge sur fond nuit (scène street), mécanisme sur papier crème (graphe) ; indicateur = chrono « ? s » dès 0 s, rempli à 10 s sur le chiffre ; fil rouge = la fumée du pot (elle sort au ralenti, s'arrête quand le moteur se coupe, repart au redémarrage)",
+  "title": "Why your car shuts off at red lights",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Your engine just died at a red light, and your car did it on purpose."
+    },
+    {
+      "key": "intuition",
+      "text": "You'd think restarting burns more gas than letting it idle."
+    },
+    {
+      "key": "chiffre",
+      "text": "But after only ten seconds, idling has already used more than a restart."
+    },
+    {
+      "key": "mecanisme",
+      "text": "A warm engine fires back up on a tiny squirt of fuel."
+    },
+    {
+      "key": "consequence",
+      "text": "So every second after that is money out the tailpipe."
+    },
+    {
+      "key": "partage",
+      "text": "If you're stopped longer than ten seconds, let it shut off."
+    },
+    {
+      "key": "question",
+      "text": "Send this to someone who turns off start-stop at every red light."
+    }
+  ],
+  "facts": [
+    "« after only ten seconds, idling has already used more than a restart » : Argonne National Laboratory, L. Gaines, E. Rask, G. Keller, « Which Is Greener: Idle, or Stop and Restart? » (DOE Clean Cities), https://afdc.energy.gov/files/u/publication/which_is_greener.pdf : « Fuel use and carbon dioxide emissions are always greater for idling over 10 seconds » ; figure 3 : point d'équilibre à 10,1 s ; essai sur Ford Fusion 2011 2,5 L moteur chaud. Vérifié à la source primaire le 30/10 11:55Z.",
+    "« A warm engine fires back up on a tiny squirt of fuel » : même étude, le surplus de carburant au redémarrage d'un moteur chaud égale environ 10 s de ralenti ; ralenti 0,2 à 0,5 gal/h (Argonne, conclusions), donc ≈ 2-5 mL par redémarrage (calcul, non dit à l'écran).",
+    "« money out the tailpipe » : à l'arrêt, le carburant du ralenti ne fait avancer la voiture d'aucun mètre (Argonne : « they haven't gotten anywhere! », 3 milliards de gallons/an si chaque voiture des États-Unis tourne 6 min/jour au ralenti).",
+    "Limite connue, à mettre en description : étude sur une essence moderne chaude ; Argonne précise que voitures anciennes, diesels, grand froid ou clim à fond peuvent différer ; dans la circulation, on ne coupe pas soi-même un moteur sans start-stop si l'on doit repartir vite (sécurité).",
+    "Fausse intuition (§0) : « redémarrer consomme plus que laisser tourner » (répandue, d'où le geste de désactiver le start-stop) ; contredite par le chiffre, seule bascule « but ».",
+    "Phrase à partager (contrôle D) : « Idling more than 10 seconds burns more gas than restarting, so stop turning off your start-stop. »",
+    "Grille de partage : S2 E2 D3 I2 = 9/12 (catalogue rang 6, n°9) ; radar 29/10 : saisie « why do new cars turn off when stopped » (à note égale, la tendance passe devant).",
+    "Recette duvetnomade (fiche 30/10) appliquée : 1 trou dessiné (chrono « ? s » à 0 s), 3 faux barré / vrai entouré, 4 fonds nuit/papier qui alternent, 5 carte « REMEMBER » à la place du carton noir ; pas de titre de scène (n° 2 non tranché par h)."
+  ],
+  "hooks": [
+    "Your engine just died at a red light, and your car did it on purpose.",
+    "Turning off start-stop is costing you more than you think.",
+    "Idling for ten seconds already costs more than restarting your car."
+  ],
+  "description_question": "Do you turn off your start-stop button?",
+  "notes_montage": "YouTube = lines (≤ 30 s). Ouverture choc d'abord : la voiture au feu rouge, le moteur se coupe à 0 s (vibration et fumée s'arrêtent), chrono « ? s ». Chiffre : le chrono court 0 → 10 s, « RESTART = MORE GAS » barré, « 10 s » entouré. Carte finale REMEMBER : « STOPPED > 10 s → LET IT SHUT OFF ».",
+  "voice_style": "conteur"
+}

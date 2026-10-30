@@ -221,6 +221,10 @@ On corrige et on relance, 2 tours au plus ; P0 de cible « scène » → le fil 
 dès que prête (statut `video_validee`, fusion, la tournée publie) ; vidéo et verdicts sont postés à h, qui peut l'arrêter
 d'un mot. Juge encore bloquant après 2 tours → on demande à h (le juge varie d'un passage à l'autre : ép. 11, défaut
 « fond vide » signalé alors que le décor était là ; on vérifie soi-même l'image avant de lui donner raison).
+**Garder/jeter (30/10, boucle « autoresearch » de Karpathy) : on garde la meilleure version notée, pas la dernière.** Chaque
+passage du juge est journalisé avec sa note et son découpage (`critique_<planche|video>_essais.jsonl`) ; un essai qui fait
+moins bien (pas ok, plus de P0, ou note plus basse) est jeté : l'outil écrit `decoupage_meilleur.json`, qu'on remet en
+`decoupage.json` avant le rendu ou l'envoi.
 
 | # | Étape | Où | Porte |
 |---|---|---|---|
