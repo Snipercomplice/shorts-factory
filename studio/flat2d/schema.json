@@ -162,6 +162,22 @@
       },
       "reperes": "volant (540, 860) r 330, étiquette y 380 ; cadrer x 540 y 900 s 1,0-1,1"
     },
+    "cabin": {
+      "verbe": "s'asseoir pieds sur le tableau de bord, le choc, le sac qui sort, le sac qui renvoie les genoux au visage ou reçoit la tête (habitacle de profil, côté passager, vue en coupe)",
+      "bouge_seul": false,
+      "params": {
+        "feet": { "type": "keys", "doc": "[{at, v, dur}] 0 pieds au plancher, 1 pieds sur le tableau de bord" },
+        "crash_at": { "type": "time", "doc": "secousse décroissante + corps projeté vers l'avant" },
+        "fire_at": { "type": "time", "doc": "étincelle orange 0,16 s puis le sac sort du DESSUS du tableau de bord (trappe (965, 1030))" },
+        "fill_dur": { "type": "number", "default": 0.6, "doc": "durée du gonflage (ralenti)" },
+        "fold_at": { "type": "time", "doc": "pieds en haut : le sac renvoie tibias et genoux vers le visage, zone genou/visage orange (pas de gore)" },
+        "catch_at": { "type": "time", "doc": "pieds au sol : le sac reçoit torse et tête, se creuse un peu" },
+        "label": { "type": "string", "doc": "FEET UP / FEET DOWN (crème, x 540 y 380)" },
+        "label_at": { "type": "time" },
+        "slowmo_label_at": { "type": "time", "doc": "petit « SLOW MOTION » crème qui respire (y 300)" }
+      },
+      "reperes": "hanche (320, 1100), genou au sol (640, 1070) / en haut (600, 790), trappe du sac (965, 1030), sac gonflé centre (780, 820) r 235×205, étiquette y 380 ; cadrer x 560-620 y 950-1000 s 1,0-1,15 (zoom lent vers le sac)"
+    },
     "endcard": {
       "verbe": "carton noir final (ajouté par make_episode via fin, ne pas l'écrire dans plans)",
       "bouge_seul": false,
@@ -209,6 +225,8 @@
       "street.drive_at": { "sfx": "impact", "file": "car_fast_drive_by", "gain": 0.35, "dur": 2.0, "offset": -0.2 },
       "street.lights_at": { "sfx": "impact", "file": "car_start_ignition", "gain": 0.55, "offset": -0.2 },
       "phone.send_at": { "sfx": "whoosh", "file": "list_pops_whoosh_light_pop", "gain": 0.45, "offset": 0.05 },
+      "cabin.crash_at": { "sfx": "impact", "gain": 0.5 },
+      "cabin.fire_at": { "sfx": "pop", "gain": 0.45, "offset": 0.05 },
       "pic": [{ "sfx": "riser", "offset": -1.0, "dur": 1.0, "gain": 0.45 }, { "sfx": "impact", "offset": 0.1, "gain": 0.45 }]
     }
   },
