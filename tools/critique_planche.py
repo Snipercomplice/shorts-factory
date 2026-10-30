@@ -58,6 +58,10 @@ Also: is the mechanism SHOWN (hide the subtitle: does the image show the verb of
 where to look? Would the first frame stop a scroller with the sound off? Is anything drawn physically wrong
 (object through a seat, body parts in impossible places, floating car)?
 
+House decisions that are NOT defects (never report them): the final black card "FOLLOW FOR MORE!" (1-2 s, the
+owner's explicit choice; the loop is judged between the last shot BEFORE it and the first shot); burned-in subtitles of
+2-3 words; the bottom dark band below the subtitles (platform UI area).
+
 Answer ONLY with JSON, in French, no markdown:
 {{"ok": true|false, "note_sur_10": n,
   "p0": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte"}}],

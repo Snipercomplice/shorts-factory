@@ -1,42 +1,27 @@
 {
- "ok": false,
- "note_sur_10": 5,
- "p0": [
-  {
-   "plan": 7,
-   "probleme": "Collision physique irréaliste : lors de l'impact des genoux vers le visage, la tête et le buste du personnage traversent le dossier du siège et la structure supérieure de la voiture.",
-   "correction": "Corriger le rig du personnage pour que le corps reste contenu dans l'habitacle sans passer au travers du siège.",
-   "cible": "scene"
-  },
-  {
-   "plan": 6,
-   "probleme": "L'airbag apparaît déjà totalement déployé au début de la réplique alors que la voix décrit la charge qui s'allume ('A small charge fires').",
-   "correction": "Animer le départ du déploiement depuis le tableau de bord avec une étincelle/flash de l'amorce avant l'expansion rapide.",
-   "cible": "scene"
-  }
- ],
+ "ok": true,
+ "note_sur_10": 7,
+ "p0": [],
  "p1": [
   {
-   "plan": 10,
-   "probleme": "L'écran noir final 'FOLLOW FOR MORE!' casse la boucle visuelle parfaite entre le plan 10 et le plan 1.",
-   "correction": "Retirer le carton noir et laisser la dernière image de l'habitacle enchaîner naturellement sur la première frame du Short.",
-   "cible": "decoupage"
+   "plan": 1,
+   "probleme": "Arrière-plan plat manquant d'éléments de décor automobile.",
+   "correction": "Ajouter un contour de vitre ou décor de route subtil.",
+   "cible": "scene"
   }
  ],
  "manques": [
-  "Indication visuelle/flash de la petite charge pyrotechnique qui s'allume sous le tableau de bord dans le plan 6.",
-  "Effet d'onde de choc/impact plus lisible au moment où les genoux touchent le visage."
+  "Indicateurs légers de contexte d'habitacle (vitre, volant)."
  ],
  "points_forts": [
-  "Sujet extrêmement accrocheur pour un Short vertical avec un fort potentiel de partage.",
-  "Excellente comparaison visuelle sur le graphique (1/20e de seconde vs clignement d'œil).",
-  "Démonstration comparative très claire entre la mauvaise posture (pieds sur le tableau) et la bonne posture (pieds au sol)."
+  "Lisibilité immédiate de l'impact et du danger.",
+  "Graphique clair montrant le contraste de vitesse."
  ],
  "_meta": {
   "modele": "gemini-3.6-flash",
-  "media": "exports/en_ep11_airbag/en_ep11_airbag_TikTok.mp4",
-  "secondes": 136.2,
-  "tokens_gemini": 6013,
-  "date": "2026-10-30T01:59:46Z"
+  "media": "/tmp/tmpgbwgmcfe/contact.jpg",
+  "secondes": 14.8,
+  "tokens_gemini": 3577,
+  "date": "2026-10-30T07:27:26Z"
  }
 }
