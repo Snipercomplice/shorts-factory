@@ -1,0 +1,157 @@
+# Bibliothèque de scènes flat2d : ce que chaque scène MONTRE, et comment écrire `decoupage.json`
+
+Chaîne fixe (plan `docs/chaine_fixe_plan_2026-10-30.md`) : l'IA n'écrit que `script.json` et **`decoupage.json`** ;
+`tools/make_episode.py` en fait `episode.json`, `tools/lint_episode.py` le contrôle avant tout rendu.
+Code des scènes : `studio/runtime/elements/flat2d.js`. Schéma lisible par machine (paramètres, types, seuils) :
+`studio/flat2d/schema.json`. Charte visuelle : `CHARTE.md`. Exemples complets : `episodes/en_ep10_abs/decoupage.json`
+(ABS, jour, indicateur pédale) et `episodes/en_ep09_warmup_2d/decoupage.json` (chauffer, nuit, indicateur chrono).
+
+## 1. Règle d'or : une scène par VERBE de la voix
+
+Le découpage se fait phrase par phrase : quel est le verbe que le spectateur doit voir pendant cette phrase ?
+On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans sous-titre montre-t-elle le verbe ?).
+
+| Verbe de la voix | Scène | Ce qu'on voit |
+|---|---|---|
+| rouler, suivre, piler, s'arrêter derrière, glisser | `road` | profil, voiture crème derrière une voiture grise, ville au loin ; traces noires si roues bloquées |
+| démarrer, attendre, chauffer, partir de chez soi | `street` | rue de nuit ou d'aube, neige, maisons ; fumée du pot blanche → orange |
+| regarder sous le capot, chauffer le moteur, l'huile circule | `cutaway` | capot ouvert en coupe, bloc cyan (froid) → crème → orange (chaud) |
+| comparer, croire puis découvrir, le chiffre tombe | `graph` | courbe pointillée (ce qu'on croit) contre courbe pleine (le vrai), bande cible |
+| payer pour rien, où va l'énergie | `flow` | bidon $ orange → moteur → 0 % roues / 100 % chaleur |
+| appuyer, lâcher, pomper, sentir vibrer | `pedal` | pied sur la pédale de frein ; pied fantôme qui pompe ; vibration 15 Hz |
+| tourner, se bloquer, serrer | `wheel` | roue + disque + étrier orange ; compteur « 15× PER SECOND » |
+| freiner devant un obstacle, s'écraser, contourner, comparer deux conduites | `top` | vue de dessus, 1 à 3 voies (lock / pump / abs), traces, impact |
+| braquer | `steering` | volant tenu à deux mains |
+| envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
+| (fin) | `endcard` | carton noir « FOLLOW FOR MORE! », ajouté par `fin`, jamais écrit à la main |
+
+Une scène qui manque = **une scène neuve par épisode, pas plus**, codée par Fable dans `flat2d.js`, ajoutée ici et
+dans `schema.json` (nom, verbe, paramètres, repères). C'est la règle anti-uniformité (recherche du 30/10).
+
+## 2. Écrire les heures
+
+Toute clé `at`, `out`, `from` ou `*_at` (et les listes `lift_at`, `gaps_at`, `hide`) accepte :
+
+| Écriture | Sens |
+|---|---|
+| `2.5` | 2,5 s absolues depuis le début de la voix (0 = depuis le début du plan, pour `axes_at`, `press`) |
+| `"hook"` | début de la phrase `hook` |
+| `"hook$"` | fin de la phrase |
+| `"hook:slam"` | début du mot qui commence par `slam` dans `hook` (casse et ponctuation ignorées) |
+| `"hook:slam$"` | fin de ce mot |
+| `"intuition:a#1"` | 2e mot qui commence par `a` |
+| `"chiffre:fifteen-0.15"`, `"question$+0.3"` | décalage en secondes |
+
+`make_episode.py` traduit ces chaînes en renvois `{word, line, nth, end, offset}` ; `build.mjs` les résout sur
+`words.json`. **Un mot introuvable arrête tout** (lint d'abord, puis build).
+
+## 3. Forme de `decoupage.json`
+
+```json
+{
+  "id": "en_ep10_abs",
+  "day": true,
+  "fil_rouge": "traces de pneus",
+  "indicateur": { "type": "brake", "at": "hook:slam", "out": "question-0.2", "keys": [{ "at": 0, "x": 150, "y": 470, "s": 0.8 }],
+                  "press": [{ "at": 0, "v": 0 }, { "at": "hook:slam", "v": 1, "dur": 0.15 }], "label": [{ "at": 0, "text": "ON" }] },
+  "plans": [
+    { "at": 0, "scene": "road", "phrase": "hook", "fil": true, "speed": 220, "gap": 980, "lead_stop_at": "hook:stops", "brake_at": "hook:slam",
+      "cam": [{ "at": 0, "x": 780, "y": 1330, "s": 0.72 }, { "at": 0.05, "x": 800, "s": 0.8, "dur": 1.9 }] },
+    { "at": "hook:slam-0.15", "scene": "pedal", "phrase": "hook", "press": [{ "at": 0, "v": 0 }, { "at": "hook:slam", "v": 1, "dur": 0.15 }],
+      "cam": [{ "at": 0, "x": 540, "y": 900, "s": 1.0 }, { "at": "hook:slam", "s": 1.1, "dur": 1.2 }] }
+  ],
+  "fin": { "text": "FOLLOW FOR MORE!", "after": 0.3, "dur": 1.6 },
+  "son": { "music": { "file": "music_2_masking_the_masters_0-45s", "peak_in_file": 27.4 }, "pic": "chiffre:fifteen",
+           "ambiance": { "file": "amb_city_light_traffic", "gain": 0.12 } }
+}
+```
+
+- **`plans`** : dans l'ordre, le premier à `at: 0`. Chaque plan = `at`, `scene`, `phrase` (clé de la ligne illustrée),
+  `fil` (le fil rouge y est visible), `cam`, puis les paramètres de la scène (tableau §4). `phrase`, `fil`, `note`
+  ne vont pas dans `episode.json`.
+- **`cam`** : images clés `[{at, x, y, s, dur}]` ; le point `(x, y)` est au centre de l'image, `s` le zoom, `dur` la durée
+  du glissement vers la clé (0,6 s par défaut). **Mouvement continu** (h, 30/10) : chaque plan de plus de 2 s a au
+  moins deux clés (travelling, zoom vers la pièce), sauf si la scène bouge d'elle-même (`road`, `street` qui roule,
+  `wheel`, `top`). Coupe franche seulement sur un pic ; au plus 2-3 coupes « dures » par short, le reste passe par
+  un mouvement (zoom qui finit sur la pièce, puis le plan suivant commence cadré pareil).
+- **`day`** : `true` (défaut) = palette jour sur tous les plans ; `street`, `cutaway`, `flow` restent nuit.
+- **`indicateur`** : `brake` (jauge de pédale) ou `watch` (chrono) ; visible avant 5 s et pendant au moins la moitié de
+  la vidéo (`hide` pour les plans où il gênerait : graphe plein cadre, comparaison à deux voies).
+- **`fin`** : carton ajouté `after` s après la fin de la dernière phrase, durée `dur` (1,0-2,0 s). `null` = pas de carton.
+- **`son`** : `music` (fichier du pack, **licence Mixkit seulement**, différent du dernier épisode), `pic` = l'heure du
+  chiffre (le pic de la musique y tombe, montée 1 s avant, impact dessus), `ambiance` (fond continu, `false` pour rien),
+  `auto_scenes` (défaut `true` : un son par geste de scène, liste dans `schema.json` → `sound.auto_scenes`), `cues`
+  explicites `[{sfx, file, at, gain, dur}]`. La partie fixe (sobre, banque de souffles, fondus) vient de `make_episode.py`.
+
+## 4. Les scènes et leurs paramètres (valeurs par défaut dans `schema.json`)
+
+Toutes les heures ci-dessous sont des `time` (§2). `keys` = `[{at, v, dur}]` interpolés.
+
+### `road` : profil, route, voiture crème qui suit une voiture grise
+`speed` (px/s, 220 calme, 900 vite), `car_scale` (0,62), `car_x` (60), `gap` (distance à la voiture grise, 900),
+`lead_stop_at` (la grise pile), `brake_at` (la crème freine, feux stop), `dec` (700), `lock_at` (roues bloquées : roues
+figées + trace noire = fil rouge), `t0` / `t0_at` (origine du mouvement). Repères : sol y 1430 ; cadrer `x 780 y 1330 s 0,72 → 0,8`.
+Bouge seul (défilement).
+
+### `street` : rue de nuit / petit matin, neige
+`lights_at` (phares + vibration), `smoke_at` (fumée), `hot_at` (fumée orange = chaleur perdue), `frost` (givre),
+`drive_at` (départ), `follow` (caméra qui suit), `speed`, `accel`, `car_x` (140), `car_scale` (1), `dawn` keys 0-1,
+`seed` (variante). Repères : pot à gauche de la voiture ; cadrer `x 330-540 y 1240 s 1,2-1,9`. Fond nuit.
+
+### `cutaway` : sous le capot
+`cut_at` (le capot s'ouvre), `temp` keys (0 froid cyan, 1 neutre, 2 chaud orange), `oil_at` (huile). Repères : moteur vers
+`x 790-880 y 1100-1180` ; cadrer `s 1,35-2,3`. Fond nuit, statique : donner 2 clés caméra.
+
+### `graph` : courbes
+`axes_at` (0 = déjà tracés), `x_label`, `y_label`, `band` `{at, label, right}`, `curves` `[{pts [[0-1, 0-1]…], color
+cream|orange|fog, dash (ce qu'on croit), width, draw_at, dur, ease lin|in, label, label_end, label_at, lx, ly, fade_at}]`,
+`marks` `[{x, label, at}]`. **Une seule courbe orange par plan.** Repères : origine (150, 1180), 800 × 570 ; cadrer
+`x 540 y 860 s 1,0`. Statique une fois tracé : courbe qui se trace pendant la phrase.
+
+### `flow` : bidon → moteur → roues 0 % / chaleur 100 %
+`gas_at`, `wheels_at`, `heat_at` (obligatoires). Fond nuit, cadrer `x 540 y 900 s 1,0`.
+
+### `phone` : envoyer
+`send_at` (obligatoire). Cadrer `x 540 y 860 s 1,0`. Toujours le plan de la phrase « send it to someone… ».
+
+### `pedal` : pied sur la pédale de frein
+`press` keys (0 haute, 1 enfoncée), `ghost_at` / `ghost_out` (pied fantôme qui pompe = ce qu'on croit), `buzz_at`
+(vibration ABS), `lift_at` `[t…]` (le pied se lève : patin orange + `lift_label`, défaut « NO BRAKING »), `lift_dur` (0,45).
+Repères : axe (640, 340), patin (610, 966), étiquette y 1150 ; cadrer `x 470-560 y 900-980 s 1,0-1,35`.
+
+### `wheel` : roue, disque, étrier
+`spin` (1), `locked`, `lock_at` (la roue s'arrête, la route continue), `squeeze_at` (l'étrier serre), `pulse_at` (15
+serrages/s + ondes), `count_at` (compteur 0 → 15× PER SECOND). Repères : centre (540, 860) r 330, compteur y 420 ;
+cadrer `x 470-540 y 760-880 s 0,9-1,6`. Bouge seul.
+
+### `top` : vue de dessus, obstacle devant
+`lanes` `[{x, w (460), mode lock|abs|pump, label, size, ghost, label_at}]` (1 voie = une conduite, 2 voies = la
+comparaison PUMP / PRESS & HOLD), `speed` (800), `dec` (900), `dec_lock` (520), `y_obs` (520), `y_start` (1500),
+`brake_at`, `steer_at` (esquive si abs ; roues braquées en vain si lock), `steer_dir`, `gaps_at` `[[t0, t1]…]` (pied
+levé en mode pump : traces orange), `label_at`, `label_y` (1360), `t0` / `t0_at`. L'obstacle est à `(x + w/4, y_obs)` ;
+cadrer `x 540-560 y 900-1300 s 1,0-1,35`. Bouge seul.
+
+### `steering` : volant
+`turn` keys (degrés), `label`, `label_at`. Cadrer `x 540 y 900 s 1,0-1,1`. Statique : 2 clés caméra.
+
+### Indicateurs (au-dessus de tous les plans)
+- `watch` : `at`, `out`, `hide [[at, out]…]`, `keys [{at, x, y, s}]`, `runs [{at, from, to, dur, label, q, ok, color, ease}]`.
+- `brake` : `at`, `out`, `hide`, `keys`, `press` keys, `lift_at [t…]`, `lift_dur`, `buzz_at`, `label [{at, text}]`.
+
+## 5. Ce que le lint refuse (seuils dans `schema.json` → `lint`)
+
+Mot ou phrase introuvable ; scène ou paramètre inconnu (faute de frappe) ; plans dans le désordre ou premier plan ≠ 0 ;
+voix > 30 s ; silence > 0,5 s dans une phrase ou > 1,0 s entre deux phrases ; plus de 4 s sans changement visuel calé sur
+un mot ; indicateur absent, apparu après 5 s ou visible moins de la moitié du temps ; deux courbes orange dans un graphe ;
+musique hors licence Mixkit ou identique au dernier épisode ; carton final hors 1-2 s ; dernière phrase sans « send … to
+someone » ; texte hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; `check_script.py` en alerte sur le texte.
+Avertissements (ne bloquent pas) : fil rouge sur moins de 4 plans, plan statique > 2 s avec une seule clé caméra,
+première et dernière scène de famille différente (boucle), débit > 2,7 mots/s, musique déjà prise dans les 3 derniers.
+
+## 6. Procédure (routine, Opus 5.5)
+
+1. `script.json` validé par `check_script.py` → voix Gemini → calage (`words.json`, par la tournée Mac).
+2. Écrire `decoupage.json` : une ligne par verbe, 8 à 16 plans, indicateur, fil rouge, pic, musique Mixkit.
+3. `python3 tools/make_episode.py episodes/<id>` → `episode.json` ; `python3 tools/lint_episode.py episodes/<id>` → 0 ALERTE.
+4. `bash tools/planche.sh episodes/<id>` → `/mnt/project-files/videos/<id>/planche.png` → **« ok planche »** de h.
+5. `bash studio/produce.sh episodes/<id>` → `python3 tools/qa_video.py episodes/<id>` → 0 ALERTE → **« ok vidéo »**.

@@ -19,8 +19,8 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 | 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py` | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
 | 4. Calage mot à mot | `tools/align_voice.py` | Mac (Hugging Face inaccessible depuis le cloud) | — |
-| 5. Images | découpage plan par plan (`episodes/<id>/decoupage.md`), puis **motion design 2D `flat2d`** (SVG, charte `studio/flat2d/CHARTE.md`, rendu complet dans le cloud en ~4 min ; style de la série depuis le 29/10) ; archive : scène 3D `holo3d` (three.js + vraie voiture glTF, pièces en coupe comme l'enrouleur `src/reel.js`, mannequin `src/dummy.js`, différentiel `src/diff.js`, virage vu de dessus `src/turn.js`, `studio/holo3d/`) : storyboard pleine résolution dans le cloud, rendu sur le Mac ; FLUX.1 schnell en repli ; tout selon le brief unique `studio/holo3d/BRIEF.md` | cloud (storyboard) / Mac (rendu) | **« ok planche »** (jamais de rendu avant) |
-| 6. Montage et son | `studio/` : `episode.json` → `produce.sh` ; pack son libre de droits (`/mnt/project-files/son/pack_v1`, crédits générés) | cloud (son, mixage) ou Mac | **« ok vidéo ép. N »** |
+| 5. Découpage et planche | **chaîne fixe** (`docs/chaine_fixe_plan_2026-10-30.md`) : l'IA écrit `episodes/<id>/decoupage.json` (une ligne par plan, scènes de `studio/flat2d/SCENES.md`) ; `tools/make_episode.py` → `episode.json`, `tools/lint_episode.py` (0 ALERTE : mots, silences, trous > 4 s, indicateur, orange, musique Mixkit, texte), `tools/planche.sh` → `/mnt/project-files/videos/<id>/planche.png` (8 images + texte + minutage, 25 s). Style = motion design 2D `flat2d` (charte `studio/flat2d/CHARTE.md`, rendu dans le cloud ~4 min). Archive : `holo3d` (3D, Mac), FLUX | cloud | **« ok planche »** (jamais de rendu avant) |
+| 6. Montage, son, contrôle | `studio/produce.sh` (rendu + pack son Mixkit + mixage), puis `tools/qa_video.py` (format, durée, −14 LUFS, écran noir, image figée, zone sûre par pixels ; planche 10 i/s seulement si un test échoue) | cloud | **« ok vidéo ép. N »** |
 | 7. Exports | `tools/export.sh` (60 i/s YouTube, 30 i/s autres, TikTok ≤ 9,8 Mo) | cloud ou Mac | — |
 | 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube par Upload-Post (`youtube_uploadpost.py`, en attendant l'audit de notre API) ; TikTok : kit prêt à publier ; les trois partent seuls par la tournée launchd `publier_au_creneau.sh` (synchro main, toutes les 15 min) | Mac | **« ok vidéo ép. N »** écrit dans `statut.json` |
 | 9. Analyse | skills `analyse-shorts`, `commentaires-short`, `production/suivi_shorts.csv` | cloud | — |
@@ -39,7 +39,8 @@ site/             pages publiques exigées par les API (confidentialité, condit
 studio/           moteur de montage : bibliothèque de scènes HyperFrames, son, rendu (voir studio/README.md)
 sujets/           réserve de sujets
 third_party/      code tiers repris, avec sa licence
-tools/            scripts : contrôle des textes, voix, calage, mixage, export, planning, publication (Instagram, Facebook, YouTube)
+tools/            scripts : contrôle des textes, voix, calage, chaîne fixe (make_episode, lint_episode, planche, qa_video, test_chaine_fixe), mixage, export, planning, publication
+mesures/          métriques d'usine (tokens, temps, reprises par épisode)
 ```
 
 ## Produire un épisode
@@ -49,11 +50,16 @@ python3 tools/check_script.py episodes/<id>             # 0 ALERTE avant la voix
 python3 tools/voix_gemini.py episodes/<id>              # voix.mp3 (YouTube)
 python3 tools/voix_gemini.py episodes/<id> --tiktok     # voix_tiktok.mp3
 python3 tools/align_voice.py episodes/<id>/script.json episodes/<id>/voix.mp3   # sur le Mac
-bash studio/render.sh episodes/<id> apercu.mp4 --fps 10 --quality draft          # brouillon, ~1 min
-bash studio/produce.sh episodes/<id>                    # → exports/<id>/
+#   puis l'IA écrit episodes/<id>/decoupage.json (studio/flat2d/SCENES.md)
+python3 tools/make_episode.py episodes/<id>             # decoupage.json → episode.json
+python3 tools/lint_episode.py episodes/<id>             # 0 ALERTE avant la planche
+bash tools/planche.sh episodes/<id>                     # planche.png pour « ok planche »
+bash studio/produce.sh episodes/<id>                    # → exports/<id>/ (~4 min dans le cloud)
+python3 tools/qa_video.py episodes/<id>                 # 0 ALERTE avant « ok vidéo »
+python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
 ```
 
-Détail du format `episode.json` : [studio/README.md](studio/README.md). Chantier en cours : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (chaîne presque automatique, IA sur le texte et le découpage seulement). Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
+Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-4 livrées le 30/10 ; reste : calage dans la tournée Mac, brief v2, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
 
 ## Installation
 

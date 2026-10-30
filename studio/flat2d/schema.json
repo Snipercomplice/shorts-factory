@@ -1,0 +1,228 @@
+{
+  "$comment": "Schéma du découpage d'un épisode flat2d (decoupage.json), lu par tools/make_episode.py et tools/lint_episode.py. Mode d'emploi : studio/flat2d/SCENES.md. Une heure s'écrit : nombre = secondes absolues depuis le début de la voix ; \"ligne\" = début de la phrase ; \"ligne$\" = fin ; \"ligne:mot\" = début du mot (préfixe, sans ponctuation) ; \"ligne:mot#2\" = 3e mot qui commence ainsi ; suffixe +0.2 / -0.15 = décalage en secondes ; \"ligne:mot$\" = fin du mot.",
+  "version": 1,
+  "time_keys": "^(at|out|from|.*_at)$",
+  "time_grammar": "^(?P<num>-?\\d+(\\.\\d+)?)$|^(?P<line>[a-z0-9_]+)(:(?P<word>[^\\s:#$+-]+)(#(?P<nth>\\d+))?)?(?P<end>\\$)?(?P<off>[+-]\\d+(\\.\\d+)?)?$",
+  "top": {
+    "id": { "type": "string", "required": true, "doc": "= dossier de l'épisode" },
+    "style": { "type": "string", "enum": ["flat2d"], "default": "flat2d" },
+    "title": { "type": "string", "doc": "titre YouTube ; par défaut script.json.title" },
+    "day": { "type": "bool", "default": true, "doc": "palette jour (ciel bleu) sur tous les plans sauf endcard ; un plan peut dire day:false" },
+    "fil_rouge": { "type": "string", "doc": "l'objet qui traverse l'épisode (traces de pneus, fumée du pot) ; les plans qui le montrent portent fil:true (≥ 4)" },
+    "indicateur": { "type": "object", "doc": "indicateur persistant : type brake ou watch + ses paramètres (voir indicators)" },
+    "plans": { "type": "array", "required": true, "doc": "un objet par plan, dans l'ordre ; chaque plan : at (heure de début), scene (nom), phrase (clé de la ligne illustrée), fil, note, puis les paramètres de la scène" },
+    "fin": { "type": "object|null", "default": { "text": "FOLLOW FOR MORE!", "after": 0.3, "dur": 1.6 }, "doc": "carton noir final ajouté après la dernière phrase ; null = pas de carton (total = fin de la voix)" },
+    "son": { "type": "object", "doc": "music {file, peak_in_file, peak_at}, pic (heure du chiffre : montée + impact), ambiance {file, gain} ou false, auto_scenes (bool, défaut true : sons déduits des scènes), cues [{sfx, file, at, gain, dur}]" },
+    "options": { "type": "object", "doc": "surcharges rares de la partie fixe : captions, overlays, theme, bank, credit_note, note" }
+  },
+  "plan_common": {
+    "at": { "type": "time", "required": true, "doc": "début du plan (le premier à 0)" },
+    "scene": { "type": "string", "required": true, "doc": "nom de la scène (voir scenes)" },
+    "phrase": { "type": "string", "doc": "clé de la ligne du script que le plan illustre (documentation, contrôle)" },
+    "fil": { "type": "bool", "doc": "le fil rouge est visible dans ce plan" },
+    "note": { "type": "string", "doc": "libre, retiré de episode.json" },
+    "day": { "type": "bool" },
+    "cam": { "type": "array", "doc": "images clés caméra [{at, x, y, s, dur}] : point visé (x, y) au centre, zoom s, dur = durée du mouvement vers la clé (0,6 s par défaut). Mouvement continu : au moins 2 clés par plan de plus de 2 s, ou une scène qui bouge d'elle-même." },
+    "seed": { "type": "int", "doc": "graine du décor (variantes de fumée, flocons)" }
+  },
+  "scenes": {
+    "road": {
+      "verbe": "rouler, piler, s'arrêter derrière, glisser roues bloquées (profil, ville au loin, voiture crème qui suit une voiture grise)",
+      "bouge_seul": true,
+      "params": {
+        "speed": { "type": "number", "default": 900, "doc": "vitesse en px/s (220 = route calme, 900 = vite)" },
+        "car_scale": { "type": "number", "default": 0.62 },
+        "car_x": { "type": "number", "default": 60, "doc": "x de la voiture crème (la caméra la suit)" },
+        "gap": { "type": "number", "default": 900, "doc": "distance de départ jusqu'à la voiture grise devant" },
+        "lead_stop_at": { "type": "time", "doc": "la voiture devant pile (feux stop, halo rouge)" },
+        "lead_dec": { "type": "number", "default": 2600 },
+        "brake_at": { "type": "time", "doc": "la voiture crème freine (feux stop)" },
+        "dec": { "type": "number", "default": 700, "doc": "décélération px/s²" },
+        "lock_at": { "type": "time", "doc": "roues bloquées : les roues cessent de tourner, trace noire au sol (fil rouge ép. 10)" },
+        "t0": { "type": "number", "doc": "origine du mouvement (défaut : at du plan) ; 0 pour repartir du début" },
+        "t0_at": { "type": "time" }
+      },
+      "reperes": "sol y≈1430 à l'échelle 1 ; voiture à x 60-800 ; horizon 1180 ; cadrer x≈780 y≈1330 s 0,72-0,8"
+    },
+    "street": {
+      "verbe": "démarrer, attendre, chauffer, partir (rue de nuit ou petit matin, neige, maisons ; fumée du pot en fil rouge)",
+      "bouge_seul": true,
+      "params": {
+        "lights_at": { "type": "time", "doc": "phares + moteur qui vibre" },
+        "smoke_at": { "type": "time", "doc": "fumée du pot (blanche)" },
+        "hot_at": { "type": "time", "doc": "la fumée passe à l'orange (chaleur payée pour rien)" },
+        "frost": { "type": "bool", "default": false, "doc": "givre sur les vitres, fond au démarrage" },
+        "drive_at": { "type": "time", "doc": "la voiture part" },
+        "follow": { "type": "bool", "default": false, "doc": "la caméra suit : le décor défile, la voiture reste" },
+        "speed": { "type": "number", "default": 900 },
+        "accel": { "type": "number", "default": 0.9, "doc": "durée de la montée en vitesse (s)" },
+        "car_x": { "type": "number", "default": 140 },
+        "car_scale": { "type": "number", "default": 1 },
+        "dawn": { "type": "keys", "doc": "[{at, v}] lever du jour 0-1" }
+      },
+      "reperes": "voiture au sol y 1430, pot à gauche ; cadrer x 330-540 y 1240 s 1,2-1,9"
+    },
+    "cutaway": {
+      "verbe": "regarder sous le capot : moteur froid (cyan) → neutre → chaud (orange), huile qui circule",
+      "bouge_seul": false,
+      "params": {
+        "cut_at": { "type": "time", "doc": "le capot s'ouvre en coupe" },
+        "temp": { "type": "keys", "doc": "[{at, v, dur}] température 0 froid, 1 neutre, 2 chaud" },
+        "oil_at": { "type": "time", "doc": "l'huile se met à circuler" }
+      },
+      "reperes": "voiture à translate(140 936) : moteur vers x 790-880, y 1100-1180 ; cadrer x 700-860 y 1120-1150 s 1,35-2,3"
+    },
+    "graph": {
+      "verbe": "comparer deux courbes, montrer ce qu'on croit (pointillé) contre le vrai (plein), un chiffre qui tombe",
+      "bouge_seul": false,
+      "params": {
+        "axes_at": { "type": "time", "doc": "tracé des axes (0 = déjà là)" },
+        "x_label": { "type": "string", "default": "TIME" },
+        "y_label": { "type": "string", "default": "ENGINE TEMP" },
+        "band": { "type": "object", "doc": "{at, label, right} bande cible en haut du graphe" },
+        "curves": { "type": "array", "doc": "[{pts [[x,y]…] en 0-1, color cream|orange|fog, dash, width, draw_at, dur, ease lin|in, label, label_end, label_at, lx, ly, fade_at}] ; une seule courbe orange par plan" },
+        "marks": { "type": "array", "doc": "[{x (0-1), label, at}] repères verticaux" }
+      },
+      "reperes": "origine (150, 1180), largeur 800, hauteur 570 ; cadrer x 540 y 860 s 1,0"
+    },
+    "flow": {
+      "verbe": "montrer où va ce qu'on paie : bidon $ (orange) → moteur → 0 % roues / 100 % chaleur",
+      "bouge_seul": false,
+      "params": {
+        "gas_at": { "type": "time", "required": true },
+        "wheels_at": { "type": "time", "required": true },
+        "heat_at": { "type": "time", "required": true }
+      },
+      "reperes": "bidon (540, 470), moteur (540, 860), roue (230, 1230), chaleur (810, 1240) ; cadrer x 540 y 900 s 1,0 ; fond nuit uniquement"
+    },
+    "phone": {
+      "verbe": "envoyer (téléphone, bulle avec la voiture, avion en papier orange)",
+      "bouge_seul": false,
+      "params": {
+        "send_at": { "type": "time", "required": true, "doc": "appui sur le bouton, la bulle s'envole" }
+      },
+      "reperes": "téléphone x 300-780 y 330-1270 ; cadrer x 540 y 860 s 1,0"
+    },
+    "pedal": {
+      "verbe": "appuyer, lâcher, pomper, sentir vibrer (pied sur la pédale de frein, vue de profil)",
+      "bouge_seul": false,
+      "params": {
+        "press": { "type": "keys", "doc": "[{at, v, dur}] 0 pédale haute, 1 enfoncée" },
+        "ghost_at": { "type": "time", "doc": "pied fantôme en pointillé qui pompe (ce qu'on croit)" },
+        "ghost_out": { "type": "time" },
+        "buzz_at": { "type": "time", "doc": "la pédale vibre à 15 Hz (l'ABS travaille)" },
+        "lift_at": { "type": "times", "doc": "[t…] le pied se lève : patin orange + étiquette NO BRAKING" },
+        "lift_dur": { "type": "number", "default": 0.45 },
+        "lift_label": { "type": "string", "default": "NO BRAKING" }
+      },
+      "reperes": "axe (640, 340), patin (610, 966), étiquette y 1150 ; cadrer x 470-560 y 900-980 s 1,0-1,35"
+    },
+    "wheel": {
+      "verbe": "tourner, se bloquer, être serrée par l'étrier (roue + disque en gros plan, route qui défile)",
+      "bouge_seul": true,
+      "params": {
+        "spin": { "type": "number", "default": 1, "doc": "vitesse de rotation (0 = immobile)" },
+        "locked": { "type": "bool", "default": false },
+        "lock_at": { "type": "time", "doc": "la roue s'arrête de tourner pendant que la route continue (glissade)" },
+        "squeeze_at": { "type": "time", "doc": "l'étrier (orange) serre" },
+        "pulse_at": { "type": "time", "doc": "serrage 15 fois par seconde + ondes" },
+        "count_at": { "type": "time", "doc": "compteur 0 → 15× PER SECOND en 1 s" }
+      },
+      "reperes": "centre (540, 860) r 330, étrier en haut à gauche, compteur y 420 ; cadrer x 470-540 y 760-880 s 0,9-1,6"
+    },
+    "top": {
+      "verbe": "freiner devant un obstacle vu de dessus, s'écraser, contourner ; comparer 1 à 3 voies (lock / pump / abs)",
+      "bouge_seul": true,
+      "params": {
+        "lanes": { "type": "array", "default": [{ "x": 540, "mode": "abs" }], "doc": "[{x, w, mode lock|abs|pump, label, size, ghost, label_at}] ; label orange sauf abs" },
+        "speed": { "type": "number", "default": 800 },
+        "dec": { "type": "number", "default": 900 },
+        "dec_lock": { "type": "number", "default": 520, "doc": "décélération roues bloquées (plus faible)" },
+        "y_obs": { "type": "number", "default": 520, "doc": "y de l'obstacle" },
+        "y_start": { "type": "number", "default": 1500 },
+        "brake_at": { "type": "time" },
+        "steer_at": { "type": "time", "doc": "esquive (abs) ou roues braquées en vain (lock)" },
+        "steer_dir": { "type": "number", "default": 1 },
+        "gaps_at": { "type": "pairs", "doc": "[[t0, t1]…] pied levé (mode pump) : traces orange, pas de freinage" },
+        "label_at": { "type": "time" },
+        "label_y": { "type": "number", "default": 1360, "doc": "y de l'étiquette ; jamais < 330 ni > 1400 en espace écran (bandes couvertes par l'interface) : avec une caméra qui monte, 1250" },
+        "t0": { "type": "number" },
+        "t0_at": { "type": "time", "doc": "origine du mouvement (pour continuer un plan précédent)" }
+      },
+      "reperes": "route verticale centrée sur lanes[].x ; obstacle à (x + w/4, y_obs) ; cadrer x 540-560 y 900-1300 s 1,0-1,35"
+    },
+    "steering": {
+      "verbe": "braquer (volant tenu à deux mains)",
+      "bouge_seul": false,
+      "params": {
+        "turn": { "type": "keys", "doc": "[{at, v (degrés), dur}]" },
+        "label": { "type": "string" },
+        "label_at": { "type": "time" }
+      },
+      "reperes": "volant (540, 860) r 330, étiquette y 380 ; cadrer x 540 y 900 s 1,0-1,1"
+    },
+    "endcard": {
+      "verbe": "carton noir final (ajouté par make_episode via fin, ne pas l'écrire dans plans)",
+      "bouge_seul": false,
+      "params": { "text": { "type": "string", "default": "FOLLOW FOR MORE!" } }
+    }
+  },
+  "indicators": {
+    "watch": {
+      "doc": "chrono en haut à droite (ép. 9) : crème = normal, orange = temps payé pour rien",
+      "params": {
+        "at": { "type": "time", "required": true }, "out": { "type": "time" },
+        "hide": { "type": "pairs", "doc": "[[at, out]…] fenêtres où il disparaît" },
+        "keys": { "type": "keys", "doc": "[{at, x, y, s, dur}] place" },
+        "runs": { "type": "array", "doc": "[{at, from, to, dur, label, q, ok, color, ease}] valeurs (s)" }
+      }
+    },
+    "brake": {
+      "doc": "jauge de pédale de frein (ép. 10) : crème = enfoncée, orange = pied levé (OFF)",
+      "params": {
+        "at": { "type": "time", "required": true }, "out": { "type": "time" },
+        "hide": { "type": "pairs" },
+        "keys": { "type": "keys" },
+        "press": { "type": "keys", "doc": "[{at, v, dur}]" },
+        "lift_at": { "type": "times" }, "lift_dur": { "type": "number", "default": 0.45 },
+        "buzz_at": { "type": "time" },
+        "label": { "type": "array", "doc": "[{at, text}] ON / HOLD" }
+      }
+    }
+  },
+  "sound": {
+    "music_license_ok": ["Mixkit"],
+    "sfx": ["whoosh", "impact", "tick", "riser", "hiss", "hum", "wind", "zap", "glitch", "pop", "click", "chime"],
+    "auto_scenes": {
+      "road.brake_at": { "sfx": "impact", "gain": 0.45 },
+      "road.lock_at": { "sfx": "pop", "gain": 0.35 },
+      "wheel.lock_at": { "sfx": "pop", "gain": 0.35 },
+      "wheel.pulse_at": { "sfx": "chime", "file": "ui_page_chime", "gain": 0.7 },
+      "pedal.lift_at": { "sfx": "pop", "gain": 0.35 },
+      "pedal.ghost_at": { "sfx": "click", "gain": 0.3 },
+      "top.label_at": { "sfx": "impact", "gain": 0.4, "offset": 0.2 },
+      "top.steer_at": { "sfx": "whoosh", "file": "trans_tech_slide", "gain": 0.35, "offset": -0.1 },
+      "graph.band.at": { "sfx": "chime", "file": "ui_page_chime", "gain": 0.7 },
+      "flow.gas_at": { "sfx": "pop", "gain": 0.35, "offset": -0.1 },
+      "flow.heat_at": { "sfx": "whoosh", "file": "trans_tech_slide", "gain": 0.35, "offset": -0.1 },
+      "street.drive_at": { "sfx": "impact", "file": "car_fast_drive_by", "gain": 0.35, "dur": 2.0, "offset": -0.2 },
+      "street.lights_at": { "sfx": "impact", "file": "car_start_ignition", "gain": 0.55, "offset": -0.2 },
+      "phone.send_at": { "sfx": "whoosh", "file": "list_pops_whoosh_light_pop", "gain": 0.45, "offset": 0.05 },
+      "pic": [{ "sfx": "riser", "offset": -1.0, "dur": 1.0, "gain": 0.45 }, { "sfx": "impact", "offset": 0.1, "gain": 0.45 }]
+    }
+  },
+  "lint": {
+    "voice_max_s": 30.0,
+    "silence_in_line_max_s": 0.5,
+    "silence_between_lines_max_s": 1.0,
+    "visual_gap_max_s": 4.0,
+    "indicator_first_s": 5.0,
+    "indicator_visible_min": 0.5,
+    "fil_rouge_min_plans": 4,
+    "words_min": 65, "words_max": 95,
+    "rate_warn": 2.7, "rate_max": 3.0,
+    "endcard_min_s": 1.0, "endcard_max_s": 2.0,
+    "music_distinct_last": 3,
+    "captions_max_chars": 18
+  }
+}

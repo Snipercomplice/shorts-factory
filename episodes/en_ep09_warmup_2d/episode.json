@@ -1,101 +1,883 @@
 {
-  "id": "en_ep09_warmup_2d",
-  "title": "Should you still warm up your car in the morning?",
-  "fps": 60,
-  "theme": { "bg": "#0E1621", "bg2": "#16223A", "yellow": "#FF6B1A", "white": "#F4F1EA", "text2": "#8FA0B8" },
-  "overlays": ["captions", "grain"],
-  "captions": { "max_width": 760, "max_chars": 18, "group": 3, "size": 66, "y": 1370, "active": "white", "base": "text2" },
-  "background": {
-    "type": "flat2d",
-    "watch": {
-      "at": { "word": "wait", "line": "hook" },
-      "out": { "line": "question", "offset": -0.2 },
-      "hide": [{ "at": { "word": "all", "line": "chaleur", "offset": -0.15 }, "out": { "word": "only", "line": "partage", "offset": -0.1 } }],
-      "keys": [{ "at": 0, "x": 870, "y": 400, "s": 0.85 }],
-      "runs": [
-        { "at": { "word": "wait", "line": "hook" }, "from": 0, "to": 4, "dur": 4.0, "ease": "lin" },
-        { "at": { "word": "few", "line": "intuition" }, "from": 4, "to": 300, "dur": 0.9, "label": "MIN", "q": true },
-        { "at": { "word": "But", "line": "chiffre" }, "from": 0, "to": 0, "dur": 0.1 },
-        { "at": { "word": "is", "line": "chiffre" }, "from": 0, "to": 30, "dur": 1.32, "ok": true, "label": "30 s" },
-        { "at": { "word": "sits", "line": "chaleur" }, "from": 30, "to": 200, "dur": 3.0, "color": "orange", "ease": "lin" },
-        { "at": { "word": "only", "line": "partage" }, "from": 0, "to": 30, "dur": 0.66, "ok": true, "label": "30 s" }
-      ]
+ "id": "en_ep09_warmup_2d",
+ "title": "Should you still warm up your car in the morning?",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 760,
+  "max_chars": 18,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": {
+    "word": "wait",
+    "line": "hook"
+   },
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "hide": [
+    {
+     "at": {
+      "word": "all",
+      "line": "chaleur",
+      "offset": -0.15
+     },
+     "out": {
+      "word": "only",
+      "line": "partage",
+      "offset": -0.1
+     }
+    }
+   ],
+   "keys": [
+    {
+     "at": 0,
+     "x": 870,
+     "y": 400,
+     "s": 0.85
+    }
+   ],
+   "runs": [
+    {
+     "at": {
+      "word": "wait",
+      "line": "hook"
+     },
+     "from": 0,
+     "to": 4,
+     "dur": 4.0,
+     "ease": "lin"
     },
-    "shots": [
-      { "at": 0, "kind": "street", "lights_at": { "word": "start", "line": "hook" }, "smoke_at": { "word": "start", "line": "hook", "offset": 0.15 }, "frost": true,
-        "cam": [{ "at": 0, "x": 540, "y": 1240, "s": 1.18 }, { "at": 0.05, "s": 1.28, "dur": 1.9 }] },
-      { "at": 1.9, "kind": "street", "lights_at": 0.0, "smoke_at": 0.0, "frost": true, "seed": 2,
-        "cam": [{ "at": 1.9, "x": 330, "y": 1260, "s": 1.8 }, { "at": 1.95, "x": 300, "s": 1.95, "dur": 1.8 }] },
-      { "at": { "line": "intuition", "offset": -0.1 }, "kind": "cutaway", "cut_at": { "line": "intuition", "offset": -0.1 },
-        "temp": [{ "at": 0, "v": 0 }],
-        "cam": [{ "at": 0, "x": 700, "y": 1120, "s": 1.35 }, { "at": { "word": "cold", "line": "intuition" }, "x": 790, "y": 1130, "s": 1.75, "dur": 1.0 }] },
-      { "at": { "word": "a", "line": "intuition", "nth": 1, "offset": -0.15 }, "kind": "graph", "axes_at": { "word": "a", "line": "intuition", "nth": 1, "offset": -0.15 },
-        "band": { "at": { "word": "few", "line": "intuition" }, "label": "READY" },
-        "curves": [{ "pts": [[0, 0.05], [0.3, 0.32], [0.62, 0.62], [0.95, 0.88]], "dash": true, "color": "fog", "draw_at": { "word": "few", "line": "intuition" }, "dur": 1.0, "label": "?", "ly": -20 }],
-        "cam": [{ "at": 0, "x": 540, "y": 860, "s": 1.0 }] },
-      { "at": { "line": "chiffre", "offset": -0.05 }, "kind": "cutaway", "cut_at": 0,
-        "temp": [{ "at": 0, "v": 0 }, { "at": { "word": "engine", "line": "chiffre" }, "v": 1, "dur": 1.4 }],
-        "oil_at": { "word": "modern", "line": "chiffre" },
-        "cam": [{ "at": 0, "x": 860, "y": 1150, "s": 2.3 }, { "at": { "word": "But", "line": "chiffre" }, "x": 830, "s": 2.1, "dur": 1.8 }] },
-      { "at": { "word": "ready", "line": "chiffre", "offset": 0.3 }, "kind": "graph", "axes_at": 0,
-        "band": { "at": 0, "label": "READY", "right": true },
-        "curves": [
-          { "pts": [[0, 0.05], [0.3, 0.32], [0.62, 0.62], [0.95, 0.88]], "dash": true, "color": "fog", "draw_at": 0, "dur": 0.01, "label": "?", "ly": -20, "fade_at": { "word": "thirty", "line": "chiffre" } },
-          { "pts": [[0, 0.05], [0.05, 0.5], [0.1, 0.9]], "color": "cream", "draw_at": { "word": "about", "line": "chiffre" }, "dur": 0.4, "ease": "in" }
-        ],
-        "marks": [{ "x": 0.1, "label": "30 s", "at": { "word": "thirty", "line": "chiffre" } }],
-        "cam": [{ "at": 0, "x": 540, "y": 860, "s": 1.0 }] },
-      { "at": { "line": "chaleur", "offset": -0.1 }, "kind": "street", "lights_at": 0.0, "smoke_at": 0.0, "hot_at": { "word": "still", "line": "chaleur", "offset": -0.3 }, "seed": 3,
-        "dawn": [{ "at": 0, "v": 0.25 }],
-        "cam": [{ "at": 0, "x": 330, "y": 1250, "s": 1.5 }, { "at": { "line": "chaleur" }, "x": 360, "s": 1.6, "dur": 1.5 }] },
-      { "at": { "word": "all", "line": "chaleur", "offset": -0.15 }, "kind": "flow", "gas_at": { "word": "gas", "line": "chaleur", "offset": -0.1 },
-        "wheels_at": { "word": "just", "line": "chaleur" }, "heat_at": { "word": "becomes", "line": "chaleur" },
-        "cam": [{ "at": 0, "x": 540, "y": 900, "s": 1.0 }] },
-      { "at": { "line": "rouler", "offset": -0.1 }, "kind": "street", "lights_at": 0.0, "smoke_at": 0.0, "drive_at": { "word": "drive", "line": "rouler" }, "follow": true, "speed": 1100, "accel": 0.5, "seed": 4,
-        "dawn": [{ "at": 0, "v": 0.45 }],
-        "cam": [{ "at": 0, "x": 470, "y": 1200, "s": 1.3 }] },
-      { "at": { "word": "the", "line": "rouler", "offset": -0.1 }, "kind": "graph", "axes_at": { "word": "the", "line": "rouler", "offset": -0.1 },
-        "band": { "at": { "word": "the", "line": "rouler" }, "label": "WARM" },
-        "curves": [
-          { "pts": [[0, 0.05], [0.35, 0.25], [0.7, 0.42], [1, 0.55]], "color": "orange", "draw_at": { "word": "engine", "line": "rouler" }, "dur": 1.2, "label": "PARKED", "label_end": true, "lx": -10, "ly": -36 },
-          { "pts": [[0, 0.05], [0.14, 0.42], [0.3, 0.78], [0.42, 0.9], [1, 0.93]], "color": "cream", "draw_at": { "word": "warm", "line": "rouler" }, "dur": 0.75, "label": "DRIVING", "label_end": true, "lx": 0, "ly": 70 }
-        ],
-        "cam": [{ "at": 0, "x": 540, "y": 860, "s": 1.0 }] },
-      { "at": { "line": "partage", "offset": -0.1 }, "kind": "street", "lights_at": 0.0, "smoke_at": 0.0, "frost": false, "seed": 5,
-        "dawn": [{ "at": 0, "v": 0.6 }],
-        "cam": [{ "at": 0, "x": 540, "y": 1240, "s": 1.28 }] },
-      { "at": { "word": "then", "line": "partage", "offset": -0.1 }, "kind": "street", "lights_at": 0.0, "smoke_at": 0.0, "drive_at": { "word": "then", "line": "partage", "offset": 0.1 }, "speed": 1000, "accel": 1.4, "seed": 6,
-        "dawn": [{ "at": 0, "v": 0.8 }],
-        "cam": [{ "at": 0, "x": 540, "y": 1180, "s": 0.95 }] },
-      { "at": { "line": "question", "offset": -0.15 }, "kind": "phone", "send_at": { "word": "send", "line": "question" },
-        "cam": [{ "at": 0, "x": 540, "y": 860, "s": 1.0 }] },
-      { "at": { "word": "who", "line": "question", "offset": -0.1 }, "kind": "street", "lights_at": 0.0, "smoke_at": 0.0, "hot_at": 0.0, "frost": true, "seed": 7,
-        "dawn": [{ "at": 0, "v": 0.3 }],
-        "cam": [{ "at": 0, "x": 470, "y": 1240, "s": 1.18 }, { "at": { "word": "who", "line": "question" }, "s": 1.3, "dur": 2.5 }] }
-    ]
+    {
+     "at": {
+      "word": "few",
+      "line": "intuition"
+     },
+     "from": 4,
+     "to": 300,
+     "dur": 0.9,
+     "label": "MIN",
+     "q": true
+    },
+    {
+     "at": {
+      "word": "But",
+      "line": "chiffre"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.1
+    },
+    {
+     "at": {
+      "word": "is",
+      "line": "chiffre"
+     },
+     "from": 0,
+     "to": 30,
+     "dur": 1.32,
+     "ok": true,
+     "label": "30 s"
+    },
+    {
+     "at": {
+      "word": "sits",
+      "line": "chaleur"
+     },
+     "from": 30,
+     "to": 200,
+     "dur": 3.0,
+     "color": "orange",
+     "ease": "lin"
+    },
+    {
+     "at": {
+      "word": "only",
+      "line": "partage"
+     },
+     "from": 0,
+     "to": 30,
+     "dur": 0.66,
+     "ok": true,
+     "label": "30 s"
+    }
+   ]
   },
-  "shots": [{ "id": "tout", "elements": [] }],
-  "sound": {
-    "auto": "sobre",
-    "bank": { "whoosh": ["trans_fast_swoosh", "trans_small_sweep", "trans_short_sweep", "whoosh_1"] },
-    "music": { "file": "music_1_steel_and_seething", "peak_in_file": 27.0, "peak_at": { "word": "thirty", "line": "chiffre" }, "fade_in": 0.4, "fade_out": 1.6 },
-    "cues": [
-      { "sfx": "hum", "file": "amb_city_light_traffic", "at": 0.0, "dur": 26.0, "gain": 0.12 },
-      { "sfx": "impact", "file": "car_keys", "at": { "word": "start", "line": "hook", "offset": -0.9 }, "gain": 0.3 },
-      { "sfx": "impact", "file": "car_start_ignition", "at": { "word": "start", "line": "hook", "offset": -0.2 }, "gain": 0.55 },
-      { "sfx": "pop", "at": { "word": "wait", "line": "hook" }, "gain": 0.35 },
-      { "sfx": "click", "at": { "word": "few", "line": "intuition" }, "gain": 0.3 },
-      { "sfx": "click", "at": { "word": "minutes", "line": "intuition" }, "gain": 0.3 },
-      { "sfx": "riser", "at": { "word": "thirty", "line": "chiffre", "offset": -1.0 }, "dur": 1.0, "gain": 0.45 },
-      { "sfx": "impact", "at": { "word": "thirty", "line": "chiffre", "offset": 0.15 }, "gain": 0.45 },
-      { "sfx": "chime", "file": "ui_page_chime", "at": { "word": "thirty", "line": "chiffre", "offset": 0.05 }, "gain": 0.75 },
-      { "sfx": "pop", "at": { "word": "gas", "line": "chaleur", "offset": -0.1 }, "gain": 0.35 },
-      { "sfx": "whoosh", "file": "trans_tech_slide", "at": { "word": "becomes", "line": "chaleur", "offset": -0.1 }, "gain": 0.35 },
-      { "sfx": "impact", "file": "car_fast_drive_by", "at": { "word": "drive", "line": "rouler", "offset": -0.2 }, "dur": 2.0, "gain": 0.35 },
-      { "sfx": "pop", "at": { "word": "much", "line": "rouler" }, "gain": 0.35 },
-      { "sfx": "chime", "at": { "word": "thirty", "line": "partage", "offset": 0.4 }, "gain": 0.4 },
-      { "sfx": "impact", "file": "car_fast_drive_by", "at": { "word": "then", "line": "partage" }, "dur": 2.0, "gain": 0.35 },
-      { "sfx": "whoosh", "file": "list_pops_whoosh_light_pop", "at": { "word": "send", "line": "question", "offset": 0.05 }, "gain": 0.45 }
+  "shots": [
+   {
+    "at": 0,
+    "kind": "street",
+    "lights_at": {
+     "word": "start",
+     "line": "hook"
+    },
+    "smoke_at": {
+     "word": "start",
+     "line": "hook",
+     "offset": 0.15
+    },
+    "frost": true,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1240,
+      "s": 1.18
+     },
+     {
+      "at": 0.05,
+      "s": 1.28,
+      "dur": 1.9
+     }
     ]
+   },
+   {
+    "at": 1.9,
+    "kind": "street",
+    "lights_at": 0.0,
+    "smoke_at": 0.0,
+    "frost": true,
+    "seed": 2,
+    "cam": [
+     {
+      "at": 1.9,
+      "x": 330,
+      "y": 1260,
+      "s": 1.8
+     },
+     {
+      "at": 1.95,
+      "x": 300,
+      "s": 1.95,
+      "dur": 1.8
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "cut_at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "temp": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 700,
+      "y": 1120,
+      "s": 1.35
+     },
+     {
+      "at": {
+       "word": "cold",
+       "line": "intuition"
+      },
+      "x": 790,
+      "y": 1130,
+      "s": 1.75,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "a",
+     "line": "intuition",
+     "nth": 1,
+     "offset": -0.15
+    },
+    "kind": "graph",
+    "axes_at": {
+     "word": "a",
+     "line": "intuition",
+     "nth": 1,
+     "offset": -0.15
+    },
+    "band": {
+     "at": {
+      "word": "few",
+      "line": "intuition"
+     },
+     "label": "READY"
+    },
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.3,
+        0.32
+       ],
+       [
+        0.62,
+        0.62
+       ],
+       [
+        0.95,
+        0.88
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": {
+       "word": "few",
+       "line": "intuition"
+      },
+      "dur": 1.0,
+      "label": "?",
+      "ly": -20
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "chiffre",
+     "offset": -0.05
+    },
+    "kind": "cutaway",
+    "cut_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "word": "engine",
+       "line": "chiffre"
+      },
+      "v": 1,
+      "dur": 1.4
+     }
+    ],
+    "oil_at": {
+     "word": "modern",
+     "line": "chiffre"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 860,
+      "y": 1150,
+      "s": 2.3
+     },
+     {
+      "at": {
+       "word": "But",
+       "line": "chiffre"
+      },
+      "x": 830,
+      "s": 2.1,
+      "dur": 1.8
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "ready",
+     "line": "chiffre",
+     "offset": 0.3
+    },
+    "kind": "graph",
+    "axes_at": 0,
+    "band": {
+     "at": 0,
+     "label": "READY",
+     "right": true
+    },
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.3,
+        0.32
+       ],
+       [
+        0.62,
+        0.62
+       ],
+       [
+        0.95,
+        0.88
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": 0,
+      "dur": 0.01,
+      "label": "?",
+      "ly": -20,
+      "fade_at": {
+       "word": "thirty",
+       "line": "chiffre"
+      }
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.05,
+        0.5
+       ],
+       [
+        0.1,
+        0.9
+       ]
+      ],
+      "color": "cream",
+      "draw_at": {
+       "word": "about",
+       "line": "chiffre"
+      },
+      "dur": 0.4,
+      "ease": "in"
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.1,
+      "label": "30 s",
+      "at": {
+       "word": "thirty",
+       "line": "chiffre"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "chaleur",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "lights_at": 0.0,
+    "smoke_at": 0.0,
+    "hot_at": {
+     "word": "still",
+     "line": "chaleur",
+     "offset": -0.3
+    },
+    "seed": 3,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.25
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 330,
+      "y": 1250,
+      "s": 1.5
+     },
+     {
+      "at": {
+       "line": "chaleur"
+      },
+      "x": 360,
+      "s": 1.6,
+      "dur": 1.5
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "all",
+     "line": "chaleur",
+     "offset": -0.15
+    },
+    "kind": "flow",
+    "gas_at": {
+     "word": "gas",
+     "line": "chaleur",
+     "offset": -0.1
+    },
+    "wheels_at": {
+     "word": "just",
+     "line": "chaleur"
+    },
+    "heat_at": {
+     "word": "becomes",
+     "line": "chaleur"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "rouler",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "lights_at": 0.0,
+    "smoke_at": 0.0,
+    "drive_at": {
+     "word": "drive",
+     "line": "rouler"
+    },
+    "follow": true,
+    "speed": 1100,
+    "accel": 0.5,
+    "seed": 4,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.45
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1200,
+      "s": 1.3
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "the",
+     "line": "rouler",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "axes_at": {
+     "word": "the",
+     "line": "rouler",
+     "offset": -0.1
+    },
+    "band": {
+     "at": {
+      "word": "the",
+      "line": "rouler"
+     },
+     "label": "WARM"
+    },
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.35,
+        0.25
+       ],
+       [
+        0.7,
+        0.42
+       ],
+       [
+        1,
+        0.55
+       ]
+      ],
+      "color": "orange",
+      "draw_at": {
+       "word": "engine",
+       "line": "rouler"
+      },
+      "dur": 1.2,
+      "label": "PARKED",
+      "label_end": true,
+      "lx": -10,
+      "ly": -36
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.14,
+        0.42
+       ],
+       [
+        0.3,
+        0.78
+       ],
+       [
+        0.42,
+        0.9
+       ],
+       [
+        1,
+        0.93
+       ]
+      ],
+      "color": "cream",
+      "draw_at": {
+       "word": "warm",
+       "line": "rouler"
+      },
+      "dur": 0.75,
+      "label": "DRIVING",
+      "label_end": true,
+      "lx": 0,
+      "ly": 70
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "lights_at": 0.0,
+    "smoke_at": 0.0,
+    "frost": false,
+    "seed": 5,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.6
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1240,
+      "s": 1.28
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "then",
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "lights_at": 0.0,
+    "smoke_at": 0.0,
+    "drive_at": {
+     "word": "then",
+     "line": "partage",
+     "offset": 0.1
+    },
+    "speed": 1000,
+    "accel": 1.4,
+    "seed": 6,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.8
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1180,
+      "s": 0.95
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.15
+    },
+    "kind": "phone",
+    "send_at": {
+     "word": "send",
+     "line": "question"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "who",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "lights_at": 0.0,
+    "smoke_at": 0.0,
+    "hot_at": 0.0,
+    "frost": true,
+    "seed": 7,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.3
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1240,
+      "s": 1.18
+     },
+     {
+      "at": {
+       "word": "who",
+       "line": "question"
+      },
+      "s": 1.3,
+      "dur": 2.5
+     }
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
   }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_1_steel_and_seething",
+   "peak_in_file": 27.0,
+   "peak_at": {
+    "word": "thirty",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.0,
+    "gain": 0.12
+   },
+   {
+    "sfx": "impact",
+    "file": "car_keys",
+    "at": {
+     "word": "start",
+     "line": "hook",
+     "offset": -0.9
+    },
+    "gain": 0.3
+   },
+   {
+    "sfx": "impact",
+    "file": "car_start_ignition",
+    "at": {
+     "word": "start",
+     "line": "hook",
+     "offset": -0.2
+    },
+    "gain": 0.55
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "word": "wait",
+     "line": "hook"
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "click",
+    "at": {
+     "word": "few",
+     "line": "intuition"
+    },
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": {
+     "word": "minutes",
+     "line": "intuition"
+    },
+    "gain": 0.3
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "dur": 1.0,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre",
+     "offset": 0.15
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "chime",
+    "file": "ui_page_chime",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre",
+     "offset": 0.05
+    },
+    "gain": 0.75
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "word": "gas",
+     "line": "chaleur",
+     "offset": -0.1
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_tech_slide",
+    "at": {
+     "word": "becomes",
+     "line": "chaleur",
+     "offset": -0.1
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "impact",
+    "file": "car_fast_drive_by",
+    "at": {
+     "word": "drive",
+     "line": "rouler",
+     "offset": -0.2
+    },
+    "dur": 2.0,
+    "gain": 0.35
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "word": "much",
+     "line": "rouler"
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "chime",
+    "at": {
+     "word": "thirty",
+     "line": "partage",
+     "offset": 0.4
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "file": "car_fast_drive_by",
+    "at": {
+     "word": "then",
+     "line": "partage"
+    },
+    "dur": 2.0,
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
 }

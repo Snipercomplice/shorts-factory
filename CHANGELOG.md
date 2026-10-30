@@ -3,6 +3,7 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 ## 2026-10-30
+- Chaîne fixe, étapes 1 à 4 : bibliothèque de scènes 2D documentée par verbe (`studio/flat2d/SCENES.md`, `schema.json`), `decoupage.json` écrit par l'IA → `tools/make_episode.py` (l'ép. 10 se régénère à l'identique), `tools/lint_episode.py` (mots, silences, trous > 4 s, indicateur, une chose orange, musique Mixkit, texte ; 10 découpages cassés refusés), `tools/planche.sh` (8 images + texte en une image, 25 s), `tools/qa_video.py` (format, durée, LUFS, noir, figé, zone sûre par pixels), `tools/test_chaine_fixe.py` ; sous-titres 600 px / 16 caractères par défaut et étiquettes des scènes (graphe, pédale, carton) sorties des bandes couvertes par les boutons (défauts trouvés par qa_video sur l'ép. 10) ; `mesures/chaine.csv`.
 - Plan « chaîne fixe » (`docs/chaine_fixe_plan_2026-10-30.md`) : IA seulement sur texte + découpage, bibliothèque de scènes 2D paramétrées + 1 scène neuve par épisode, contrôles par scripts (lint avant rendu, qa après), calage dans la tournée Mac, 2 portes pour h (planche, vidéo), cible ≤ 60 k tokens par épisode ; recherche `recherche/chaine_automatique_modeles_2026-10-30.md` (projet).
 
 ## 2026-10-29
