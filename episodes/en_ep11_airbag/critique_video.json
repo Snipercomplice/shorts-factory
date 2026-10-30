@@ -1,27 +1,42 @@
 {
- "ok": true,
- "note_sur_10": 7,
- "p0": [],
- "p1": [
+ "ok": false,
+ "note_sur_10": 6,
+ "p0": [
   {
    "plan": 1,
-   "probleme": "Arrière-plan plat manquant d'éléments de décor automobile.",
-   "correction": "Ajouter un contour de vitre ou décor de route subtil.",
+   "probleme": "Fond bleu uni sans route ni décor extérieur, donnant un effet de voiture flottante.",
+   "correction": "Ajouter un défilement de route et un décor minimaliste en arrière-plan.",
+   "cible": "scene"
+  },
+  {
+   "plan": 8,
+   "probleme": "Superposition irréaliste du personnage avec le siège lors de l'impact du genou.",
+   "correction": "Ajuster les points de contact pour éviter les chevauchements de géométrie.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 5,
+   "probleme": "Graphique de vitesse un peu abstrait pour une lecture en 0,5 seconde.",
+   "correction": "Accentuer le repère visuel du clignement d'œil.",
    "cible": "scene"
   }
  ],
  "manques": [
-  "Indicateurs légers de contexte d'habitacle (vitre, volant)."
+  "Décor extérieur dynamique (route, arbres)",
+  "Indicateur visuel de vitesse sur la scène top"
  ],
  "points_forts": [
-  "Lisibilité immédiate de l'impact et du danger.",
-  "Graphique clair montrant le contraste de vitesse."
+  "Accroche visuelle forte dès la première seconde",
+  "Boucle parfaite entre la fin et le début",
+  "Fil rouge clair et bien respecté"
  ],
  "_meta": {
   "modele": "gemini-3.6-flash",
-  "media": "/tmp/tmpgbwgmcfe/contact.jpg",
-  "secondes": 14.8,
-  "tokens_gemini": 3577,
-  "date": "2026-10-30T07:27:26Z"
+  "media": "/tmp/tmpndbvc9g7/contact.jpg",
+  "secondes": 24.2,
+  "tokens_gemini": 3804,
+  "date": "2026-10-30T10:53:32Z"
  }
 }
