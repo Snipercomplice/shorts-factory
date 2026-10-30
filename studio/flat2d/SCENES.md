@@ -52,6 +52,7 @@ Toute clé `at`, `out`, `from` ou `*_at` (et les listes `lift_at`, `gaps_at`, `h
   "id": "en_ep10_abs",
   "day": true,
   "fil_rouge": "traces de pneus",
+  "nouveaute": "volant et mains vues du conducteur (scène steering, première fois)",
   "indicateur": { "type": "brake", "at": "hook:slam", "out": "question-0.2", "keys": [{ "at": 0, "x": 150, "y": 470, "s": 0.8 }],
                   "press": [{ "at": 0, "v": 0 }, { "at": "hook:slam", "v": 1, "dur": 0.15 }], "label": [{ "at": 0, "text": "ON" }] },
   "plans": [
@@ -81,7 +82,27 @@ Toute clé `at`, `out`, `from` ou `*_at` (et les listes `lift_at`, `gaps_at`, `h
 - **`son`** : `music` (fichier du pack, **licence Mixkit seulement**, différent du dernier épisode), `pic` = l'heure du
   chiffre (le pic de la musique y tombe, montée 1 s avant, impact dessus), `ambiance` (fond continu, `false` pour rien),
   `auto_scenes` (défaut `true` : un son par geste de scène, liste dans `schema.json` → `sound.auto_scenes`), `cues`
-  explicites `[{sfx, file, at, gain, dur}]`. La partie fixe (sobre, banque de souffles, fondus) vient de `make_episode.py`.
+  explicites `[{sfx, file, at, gain, dur}]`, `silence_before_pic` (`true` : la musique se tait 0,4 s juste avant le
+  pic, « interrupteur » de la recherche §3 règle 8 ; à réserver au chiffre le plus fort). La partie fixe (sobre, banque
+  de souffles, fondus) vient de `make_episode.py`.
+
+  Musiques autorisées (pack `/mnt/project-files/son/pack_v1`, licence Mixkit, aucun crédit) ; `peak_in_file` = seconde
+  du fichier où la montée atteint son plateau, à recopier tel quel. Choisir selon la place du chiffre : pic tôt (16-18 s)
+  pour une révélation avant 8 s avec `peak_at` = chiffre, pic tard (26-30 s) pour un chiffre vers 20-27 s. Jamais la
+  même que les 3 derniers épisodes (lint).
+
+| Fichier (`son.music.file`) | `peak_in_file` | Caractère |
+|---|---|---|
+| `music_mk168_staring_at_the_night_sky_4-49s` | 5 | film score doux et large, pic à 32 s (sujet calme) |
+| `music_mk671_piano_horror_4-49s` | 16 | piano tendu + drone, pic tôt (18 s) : révélation avant 8-10 s |
+| `music_mk188_echoes_0-45s` | 18 | nappe sombre qui s'installe puis monte (montée la plus nette du pack) |
+| `music_mk270_shark_thank_44-89s` | 18 | orchestral hybride court, pic tôt (18 s) |
+| `music_mk625_fragments_of_bangkok_112-157s` | 22 | film score sombre, montée 21 dB jusqu'au pic à 30 s |
+| `music_mk678_epical_drums_03_85-130s` | 26 | tambours orchestraux, monte vers 30 s |
+| `music_mk597_vertigo_30-75s` | 27 | film score, tension lente, pic à 28 s |
+| `music_2_masking_the_masters_0-45s` | 27 | 45 premières secondes, fondu 43-45 s |
+| `music_alt_vampires_in_the_city_0-45s` | 28 | 45 premières secondes, fondu 43-45 s |
+| `music_mk871_fright_night_19-64s` | 30 | film score sombre, montée régulière jusqu'à 32 s |
 
 ## 4. Les scènes et leurs paramètres (valeurs par défaut dans `schema.json`)
 
@@ -150,8 +171,11 @@ première et dernière scène de famille différente (boucle), débit > 2,7 mots
 
 ## 6. Procédure (routine, Opus 5.5)
 
-1. `script.json` validé par `check_script.py` → voix Gemini → calage (`words.json`, par la tournée Mac).
-2. Écrire `decoupage.json` : une ligne par verbe, 8 à 16 plans, indicateur, fil rouge, pic, musique Mixkit.
+1. `script.json` validé par `check_script.py` → voix Gemini (commit de `voix.mp3`) → `bash tools/calage.sh demander
+   episodes/<id>` → la tournée Mac cale en ≤ 30 min → `bash tools/calage.sh recuperer episodes/<id>` (`words.json`).
+2. Écrire `decoupage.json` : une ligne par verbe, 8 à 16 plans, indicateur, fil rouge, pic, musique Mixkit (liste §3),
+   `nouveaute` (la chose que cet épisode a et qu'aucun autre n'a : brief §4.5), rythme « le meilleur des deux » (brief
+   §4.3 règle 9 : mouvement continu par défaut, coupe franche quand le plan la demande).
 3. `python3 tools/make_episode.py episodes/<id>` → `episode.json` ; `python3 tools/lint_episode.py episodes/<id>` → 0 ALERTE.
 4. `bash tools/planche.sh episodes/<id>` → `/mnt/project-files/videos/<id>/planche.png` → **« ok planche »** de h.
 5. `bash studio/produce.sh episodes/<id>` → `python3 tools/qa_video.py episodes/<id>` → 0 ALERTE → **« ok vidéo »**.

@@ -131,6 +131,10 @@ def make(ep_dir):
             m["peak_at"] = son["pic"]
         for k, v in FIXED["music_fades"].items():
             m.setdefault(k, v)
+        if son.get("silence_before_pic") and son.get("pic") is not None:
+            # « interrupteur » (recherche chaîne automatique §3, règle 8) : la musique se tait 0,4 s juste avant le chiffre
+            m["duck_at"] = shift(convert_times({"at": son["pic"]})["at"], -0.45)
+            m["duck_dur"] = 0.4
         sound["music"] = convert_times(m)
     cues = []
     amb = son.get("ambiance", True)

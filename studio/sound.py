@@ -106,6 +106,12 @@ if PACK and MUS.get("file"):
     if i0 + N > len(y): print(f"attention : la musique {MUS['file']} finit {(i0 + N - len(y)) / SR:.1f} s avant la vidéo")
     fi = int(MUS.get("fade_in", 0.5) * SR); music[:fi] *= np.linspace(0, 1, fi)
     fo = int(MUS.get("fade_out", 2.0) * SR); music[-fo:] *= np.linspace(1, 0, fo)
+    if MUS.get("duck_at") is not None:   # silence soudain avant le pic (duck_at, duck_dur) : rampes de 30 ms
+        d0 = int(float(MUS["duck_at"]) * SR); d1 = min(N, d0 + int(float(MUS.get("duck_dur", 0.4)) * SR)); r = int(0.03 * SR)
+        if 0 <= d0 < d1:
+            music[d0:d1] = 0.0
+            if d0 - r >= 0: music[d0 - r:d0] *= np.linspace(1, 0, r)
+            if d1 + r <= N: music[d1:d1 + r] *= np.linspace(0, 1, r)
     music /= np.max(np.abs(music)) + 1e-9
 else:
     music = synth_music()

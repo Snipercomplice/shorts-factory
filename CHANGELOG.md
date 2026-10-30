@@ -1,4 +1,5 @@
 # Historique
+- 30/10 · Chaîne fixe, étape 5 : calage faster-whisper par la tournée launchd du Mac (`tools/calage.sh`, branches `tmp/align-<id>`, 0 session Claude) ; brief v2 (`studio/holo3d/BRIEF.md` : premier cadre sans le son, rythme « le meilleur des deux », son règle 8 avec coupe J et `silence_before_pic`, variété §4.5 + champ `nouveaute` du découpage, déroulé à 2 portes, aucun crédit, ≤ 60 k tokens) ; pack son : +8 musiques Mixkit sans crédit (10 au total, licences dans MANIFEST.md) ; `sound.py` : silence soudain avant le chiffre ; tests de régression +2.
 
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 

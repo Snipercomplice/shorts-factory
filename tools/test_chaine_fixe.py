@@ -86,6 +86,19 @@ def test_lint():
     lint_case("carton final de 3 s", edit_dec(lambda d: d["fin"].__setitem__("dur", 3.0)), "carton")
     lint_case("heure illisible (« hook slam »)", edit_dec(lambda d: d["plans"][1].__setitem__("at", "hook slam")), "heure")
 
+    # 30/10 : une musique Mixkit ajoutée le 30/10 passe ; silence_before_pic donne duck_at dans episode.json
+    lint_case("musique Mixkit du 30/10 (Echoes)", edit_dec(lambda d: d["son"]["music"].update({"file": "music_mk188_echoes_0-45s", "peak_in_file": 18})), "musique", want_alert=False)
+
+    def duck_case():
+        d = tempfile.mkdtemp(prefix="duck_"); ep = os.path.join(d, "en_ep10_abs")
+        shutil.copytree(REF, ep, ignore=shutil.ignore_patterns("*.mp3"))
+        edit_dec(lambda x: x["son"].__setitem__("silence_before_pic", True))(ep)
+        r = run([PY, os.path.join(TOOLS, "make_episode.py"), ep])
+        m = json.load(open(os.path.join(ep, "episode.json"), encoding="utf-8"))["sound"]["music"] if r.returncode == 0 else {}
+        expect("silence_before_pic → music.duck_at 0,45 s avant le pic", m.get("duck_at", {}).get("offset") == -0.45 and m.get("duck_dur") == 0.4, r.stderr.strip()[-200:])
+        shutil.rmtree(d, ignore_errors=True)
+    duck_case()
+
     print("lint_episode : cas sain")
     r = run([PY, os.path.join(TOOLS, "lint_episode.py"), REF, "--no-script"])
     expect("ép. 10 : 0 alerte", r.returncode == 0, r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr)
