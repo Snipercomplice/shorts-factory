@@ -21,6 +21,7 @@ Source des idées : `/mnt/project-files/sujets/liste_30_sujets.md` (n° entre pa
 | 9 | Chauffer sa voiture le matin (n°7 + n°14), `en_ep09_warmup` | Moteur moderne prêt en ~30 s (DOE) ; à l'arrêt tout le carburant devient chaleur ; rouler doucement chauffe plus vite | Ralenti ≈ 0,3 gal/h (non dit) ; diesel par grand froid = exception (non dit) | Validé par h 29/10 20:02Z, programmé 30/10 12:00Z (tournée Mac) |
 | 10 | ABS : faut-il pomper la pédale ? (n°15), `en_ep10_abs` | Roues bloquées = pneus qui glissent, direction perdue ; on pompait pour cela ; l'ABS relâche et resserre ~15 fois/s (Oregon DOT), donc pomper n'enlève que du freinage ; appuyer fort, tenir, braquer (NHTSA) | Limite gravier/neige fraîche (description seulement) ; « buzz » de la pédale (version TikTok seulement) | Validé texte v2 + planche v3 par h 29/10 ; sortie prévue 30/10 10:00 Paris |
 | 11 | Pieds sur le tableau de bord et airbag (n°4 recadré), `en_ep11_airbag` | Le sac sort en moins d'1/20 s, plus vite qu'un clignement (NHTSA), du dessus du tableau de bord sous les pieds ; il peut casser les jambes et projeter les genoux au visage (AAFS 2014, Full Fact) ; pieds au sol, il reçoit le torse | Ne se déclenche que sur un vrai choc ; 25 cm (10 in) minimum même pieds au sol (description) ; vitesse ~160 mph (non dite) | Publication immédiate demandée par h 30/10 11:13Z (juge automatique + veto) |
+| 12 | Start-stop au feu rouge (n°9), `en_ep12_startstop` | Au ralenti, après 10 s on a déjà brûlé plus d'essence qu'un redémarrage de moteur chaud (Argonne, Gaines et al., point d'équilibre 10,1 s) ; un moteur chaud repart avec une giclée de carburant ; arrêté plus de 10 s, laisser couper | Ralenti 0,2-0,5 gal/h (non dit) ; anciennes voitures, diesels, grand froid = limite (description) ; usure du démarreur (non dit) | Programmé 31/10 18:00Z (19 h Paris) par la tournée Mac, veto de h possible (recette duvetnomade : trou « ? s », barré/entouré, fonds nuit/papier, carte REMEMBER) |
 
 ## Brouillons (pas publiés)
 
@@ -43,7 +44,7 @@ Exclus : n°2 (prévention, refusé), n°18 (doublon ép. 5). Notes à recaler a
 | 3 | ~~ABS : bloquer freine moins (n°15)~~ fait (ép. 10) | 2 | 3 | 2 | 3 | 10 | « With ABS, don't pump the brake: press hard and hold. » |
 | 4 | Aquaplaning (n°12) | 2 | 3 | 2 | 3 | 10 | Litres/s à sourcer (fabricant) |
 | 5 | Chauffer à l'arrêt seul (n°14) | 3 | 2 | 3 | 2 | 10 | Utilisé par le rang 2 si h le valide |
-| 6 | Couper au feu rouge / start-stop (n°9) | 2 | 2 | 3 | 2 | 9 | Règle des ~10 s à sourcer |
+| 6 | ~~Couper au feu rouge / start-stop (n°9)~~ fait (ép. 12) | 2 | 2 | 3 | 2 | 9 | 10 s sourcé (Argonne) ; radar 29/10 « why do new cars turn off when stopped » |
 | 7 | Plein le matin (n°8) | 2 | 2 | 3 | 2 | 9 | Mythe : règle un débat |
 | 8 | Coffre de toit (n°31) | 2 | 2 | 2 | 3 | 9 | Espacer de l'ép. 6 |
 | 9 | Métaux précieux / vol du catalyseur (n°23) | 3 | 1 | 2 | 2 | 8 | Cours du jour à vérifier |

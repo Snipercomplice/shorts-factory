@@ -13,6 +13,8 @@ Usage :
   python3 tools/critique_planche.py episodes/<id> --video export.mp4    # après le rendu : planche contact 2 i/s (60 vues)
   python3 tools/critique_planche.py episodes/<id> --video export.mp4 --brut   # la vidéo elle-même (≤ 18 Mo, quota)
 Sortie : episodes/<id>/critique_planche.json (ou critique_video.json) ; code 0 = ok, 1 = à corriger, 2 = erreur.
+Garder/jeter : chaque essai est ajouté à critique_<planche|video>_essais.jsonl (note + découpage) ; on garde la meilleure
+version notée, pas la dernière (decoupage_meilleur.json écrit si l'essai courant fait moins bien).
 Boucle prévue (brief §6) : corriger le découpage et relancer, 2 tours au plus, puis h ne voit que la version jugée
 ok, verdict joint. Clé : en-tête x-goog-api-key injecté par le proxy dans le cloud (GEMINI_API_KEY ailleurs).
 """
@@ -135,7 +137,31 @@ def main():
     for x in v.get("manques", []):
         print(f"  MANQUE : {x}")
     print(f"→ {out}")
+    garder_jeter(ep, kind, v)
     sys.exit(0 if v.get("ok") else 1)
+
+
+def garder_jeter(ep, kind, v):
+    """Règle garder/jeter (30/10, boucle autoresearch de Karpathy) : chaque essai jugé est journalisé avec sa note et une
+    copie du découpage ; on garde la MEILLEURE version notée, pas la dernière. Si l'essai courant fait moins bien qu'un
+    essai précédent, l'outil le dit et écrit le découpage gagnant à côté (decoupage_meilleur.json) pour y revenir."""
+    log = os.path.join(ep, f"critique_{kind}_essais.jsonl")
+    dec_p = os.path.join(ep, "decoupage.json")
+    dec = json.load(open(dec_p, encoding="utf-8")) if os.path.exists(dec_p) else None
+    essais = [json.loads(l) for l in open(log, encoding="utf-8")] if os.path.exists(log) else []
+    essais.append({"n": len(essais) + 1, "date": v["_meta"]["date"], "ok": bool(v.get("ok")), "note": v.get("note_sur_10"),
+                   "p0": len(v.get("p0", [])), "decoupage": dec})
+    with open(log, "w", encoding="utf-8") as f:
+        for e in essais:
+            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+    rang = lambda e: (e["ok"], -e["p0"], e["note"] or 0, e["n"])   # ok d'abord, puis moins de P0, puis la note
+    best = max(essais, key=rang)
+    if best["n"] == essais[-1]["n"]:
+        print(f"GARDER : essai {best['n']} = meilleur jugé ({best['note']}/10)")
+    else:
+        json.dump(best["decoupage"], open(os.path.join(ep, "decoupage_meilleur.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"JETER : essai {essais[-1]['n']} ({essais[-1]['note']}/10) moins bon que l'essai {best['n']} ({best['note']}/10) ; "
+              f"découpage gagnant → {ep}/decoupage_meilleur.json (le remettre en decoupage.json avant le rendu)")
 
 
 if __name__ == "__main__":

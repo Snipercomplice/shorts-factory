@@ -1,0 +1,431 @@
+{
+ "id": "en_ep12_startstop",
+ "title": "Why your car shuts off at red lights",
+ "day": false,
+ "fil_rouge": "la fumée du pot (elle sort au ralenti, s'arrête quand le moteur se coupe, repart au redémarrage, vire à l'orange quand le ralenti coûte)",
+ "nouveaute": "recette duvetnomade (première fois) : chrono « ? s » dessiné dès 0 s, faux barré / vrai entouré au feutre, fonds nuit (vécu) et papier crème (mécanisme) qui alternent, carte REMEMBER à la place du carton noir ; feu tricolore et moteur qui se coupe (street off_at)",
+ "indicateur": {
+  "type": "watch",
+  "at": 0,
+  "out": "question-0.2",
+  "keys": [
+   {
+    "at": 0,
+    "x": 190,
+    "y": 360,
+    "s": 0.8
+   }
+  ],
+  "runs": [
+   {
+    "at": 0,
+    "from": 0,
+    "to": 0,
+    "dur": 0.05,
+    "label": "? s"
+   },
+   {
+    "at": "chiffre:after",
+    "from": 0,
+    "to": 10,
+    "dur": 0.75,
+    "ok": true,
+    "label": "10 s"
+   },
+   {
+    "at": "partage:longer",
+    "from": 0,
+    "to": 10,
+    "dur": 0.7,
+    "ok": true,
+    "label": "10 s"
+   }
+  ]
+ },
+ "notes": [
+  {
+   "at": "intuition:restarting",
+   "out": "mecanisme-0.15",
+   "text": "RESTART = MORE GAS",
+   "ink": "night",
+   "x": 600,
+   "y": 480,
+   "size": 52,
+   "strike_at": "chiffre:but",
+   "strike_ink": "orange"
+  },
+  {
+   "at": "chiffre:restart-0.1",
+   "out": "mecanisme-0.15",
+   "x": 417,
+   "y": 990,
+   "w": 70,
+   "h": 70,
+   "circle_at": "chiffre:restart-0.1"
+  },
+  {
+   "at": "chiffre:ten",
+   "out": "mecanisme-0.15",
+   "text": "10 s",
+   "ink": "night",
+   "x": 417,
+   "y": 915,
+   "size": 56
+  }
+ ],
+ "plans": [
+  {
+   "at": 0,
+   "scene": "street",
+   "phrase": "hook",
+   "fil": true,
+   "verbe": "le moteur se coupe au feu rouge",
+   "note": "ouverture choc d'abord : la voiture au feu rouge, le moteur meurt sur « died » (vibration et fumée s'arrêtent), chrono « ? s » = trou dessiné",
+   "light": true,
+   "light_x": 760,
+   "lights_at": 0,
+   "smoke_at": 0,
+   "off_at": "hook:died",
+   "car_x": 0,
+   "car_scale": 0.85,
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1180,
+     "s": 1.25
+    },
+    {
+     "at": "hook:died",
+     "x": 360,
+     "y": 1260,
+     "s": 1.4,
+     "dur": 1.0
+    },
+    {
+     "at": "hook:purpose-0.3",
+     "x": 470,
+     "y": 1120,
+     "s": 1.15,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "intuition-0.1",
+   "scene": "graph",
+   "phrase": "intuition",
+   "paper": true,
+   "verbe": "ce qu'on croit : redémarrer coûte une montagne",
+   "note": "coupe franche nuit → papier (changement d'échelle vécu → mécanisme) ; caméra fixe (identité) : les annotations sont en coordonnées écran",
+   "axes_at": 0,
+   "x_label": "SECONDS",
+   "y_label": "GAS USED",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.88
+      ],
+      [
+       1,
+       0.88
+      ]
+     ],
+     "dash": true,
+     "color": "fog",
+     "draw_at": "intuition:restarting",
+     "dur": 0.8,
+     "label": "RESTART?",
+     "lx": -760,
+     "ly": -26
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "chiffre-0.05",
+   "scene": "graph",
+   "phrase": "chiffre",
+   "paper": true,
+   "verbe": "la ligne du ralenti dépasse celle du redémarrage à 10 s",
+   "axes_at": 0,
+   "x_label": "SECONDS",
+   "y_label": "GAS USED",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.88
+      ],
+      [
+       1,
+       0.88
+      ]
+     ],
+     "dash": true,
+     "color": "fog",
+     "draw_at": 0,
+     "dur": 0.01,
+     "fade_at": "chiffre:but",
+     "label": "RESTART?",
+     "lx": -760,
+     "ly": -26
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.333
+      ],
+      [
+       1,
+       0.333
+      ]
+     ],
+     "color": "cream",
+     "width": 12,
+     "draw_at": "chiffre:but",
+     "dur": 0.5,
+     "label": "RESTART",
+     "lx": -400,
+     "ly": 60,
+     "label_at": "chiffre:restart"
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       1,
+       1.0
+      ]
+     ],
+     "color": "orange",
+     "width": 14,
+     "draw_at": "chiffre:idling",
+     "dur": 1.6,
+     "ease": "lin",
+     "label": "IDLING",
+     "lx": -320,
+     "ly": -10,
+     "label_at": "chiffre:already"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0.333,
+     "label": "",
+     "at": "chiffre:ten"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ],
+   "note": "caméra fixe (identité) : les annotations sont en coordonnées écran"
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "street",
+   "phrase": "mecanisme",
+   "fil": true,
+   "verbe": "le moteur repart d'un coup",
+   "light": true,
+   "light_x": 760,
+   "lights_at": 0,
+   "smoke_at": 0,
+   "off_at": 0,
+   "on_at": "mecanisme:fires",
+   "car_x": 0,
+   "car_scale": 0.85,
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1120,
+     "s": 1.15
+    },
+    {
+     "at": "mecanisme:fires",
+     "x": 240,
+     "y": 1250,
+     "s": 1.5,
+     "dur": 1.2
+    },
+    {
+     "at": "mecanisme:squirt",
+     "x": 170,
+     "y": 1280,
+     "s": 1.8,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "consequence-0.1",
+   "scene": "street",
+   "phrase": "consequence",
+   "fil": true,
+   "verbe": "la fumée du ralenti vire à l'orange : l'argent sort du pot",
+   "lights_at": 0,
+   "smoke_at": 0,
+   "hot_at": "consequence:money",
+   "car_x": 0,
+   "car_scale": 0.85,
+   "seed": 3,
+   "cam": [
+    {
+     "at": 0,
+     "x": 120,
+     "y": 1300,
+     "s": 2.0
+    },
+    {
+     "at": "consequence:money",
+     "x": 60,
+     "y": 1260,
+     "s": 2.3,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "partage-0.1",
+   "scene": "street",
+   "phrase": "partage",
+   "fil": true,
+   "verbe": "au feu rouge, le moteur se coupe et la fumée s'arrête",
+   "note": "la règle : le chrono refait 10 s puis le moteur se coupe sur « shut »",
+   "light": true,
+   "light_x": 760,
+   "lights_at": 0,
+   "smoke_at": 0,
+   "off_at": "partage:shut",
+   "car_x": 0,
+   "car_scale": 0.85,
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1160,
+     "s": 1.1
+    },
+    {
+     "at": "partage:let",
+     "x": 400,
+     "y": 1200,
+     "s": 1.25,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "question-0.15",
+   "scene": "phone",
+   "phrase": "question",
+   "paper": true,
+   "send_at": "question:send",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "at": "question:someone",
+     "s": 1.1,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "question:every-0.1",
+   "scene": "street",
+   "phrase": "question",
+   "fil": true,
+   "verbe": "retour au feu rouge, moteur coupé (boucle)",
+   "light": true,
+   "light_x": 760,
+   "lights_at": 0,
+   "smoke_at": 0,
+   "off_at": 0,
+   "car_x": 0,
+   "car_scale": 0.85,
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1180,
+     "s": 1.25
+    },
+    {
+     "at": 0.05,
+     "x": 400,
+     "y": 1200,
+     "s": 1.35,
+     "dur": 1.2
+    }
+   ]
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "STOPPED OVER 10 s?\nLET IT SHUT OFF.",
+  "after": 0.3,
+  "dur": 2.0
+ },
+ "son": {
+  "music": {
+   "file": "music_mk270_shark_thank_44-89s",
+   "peak_in_file": 18
+  },
+  "pic": "chiffre:ten",
+  "silence_before_pic": true,
+  "ambiance": {
+   "file": "amb_city_light_traffic",
+   "gain": 0.12
+  },
+  "cues": [
+   {
+    "sfx": "impact",
+    "file": "impact_2_movie_sub",
+    "at": "hook:died",
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": "chiffre:but-0.05",
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": "question:send+0.05",
+    "gain": 0.45
+   }
+  ]
+ }
+}

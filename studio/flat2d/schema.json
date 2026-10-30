@@ -12,7 +12,8 @@
     "nouveaute": { "type": "string", "doc": "la chose que cet épisode a et qu'aucun autre n'a (scène jamais utilisée, décor, métaphore) ; brief §4.5, règle YouTube « contenu inauthentique » ; le lint met une ATTENTION si le champ manque" },
     "indicateur": { "type": "object", "doc": "indicateur persistant : type brake ou watch + ses paramètres (voir indicators)" },
     "plans": { "type": "array", "required": true, "doc": "un objet par plan, dans l'ordre ; chaque plan : at (heure de début), scene (nom), phrase (clé de la ligne illustrée), fil, note, puis les paramètres de la scène" },
-    "fin": { "type": "object|null", "default": { "text": "FOLLOW FOR MORE!", "after": 0.3, "dur": 1.6 }, "doc": "carton noir final ajouté après la dernière phrase ; null = pas de carton (total = fin de la voix)" },
+    "fin": { "type": "object|null", "default": { "text": "FOLLOW FOR MORE!", "after": 0.3, "dur": 1.6 }, "doc": "carton noir final ajouté après la dernière phrase ; null = pas de carton (total = fin de la voix) ; type \"carte\" = carte « À retenir » sur papier (kicker, text avec \\n, 2e ligne orange, brand) au lieu du carton noir (ép. 12)" },
+    "notes": { "type": "array", "doc": "annotations au feutre au-dessus des plans (ép. 12, recette duvetnomade) : [{at, out, text, x, y, size, ink cream|night|orange, strike_at (le faux barré), strike_ink, circle_at (le vrai entouré en orange), w, h}] ; sans text, circle_at entoure le point (x, y) sur w × h (le chrono)" },
     "son": { "type": "object", "doc": "music {file, peak_in_file, peak_at}, pic (heure du chiffre : montée + impact), silence_before_pic (bool : la musique se tait 0,4 s avant le pic), ambiance {file, gain} ou false, auto_scenes (bool, défaut true : sons déduits des scènes), cues [{sfx, file, at, gain, dur}]" },
     "options": { "type": "object", "doc": "surcharges rares de la partie fixe : captions, overlays, theme, bank, credit_note, note" }
   },
@@ -22,9 +23,11 @@
     "phrase": { "type": "string", "doc": "clé de la ligne du script que le plan illustre (documentation, contrôle)" },
     "fil": { "type": "bool", "doc": "le fil rouge est visible dans ce plan" },
     "note": { "type": "string", "doc": "libre, retiré de episode.json" },
+    "verbe": { "type": "string", "doc": "le verbe visible du plan (fiche de plan, brief §6 étape 3), retiré de episode.json" },
     "day": { "type": "bool" },
     "cam": { "type": "array", "doc": "images clés caméra [{at, x, y, s, dur}] : point visé (x, y) au centre, zoom s, dur = durée du mouvement vers la clé (0,6 s par défaut). Mouvement continu : au moins 2 clés par plan de plus de 2 s, ou une scène qui bouge d'elle-même." },
-    "seed": { "type": "int", "doc": "graine du décor (variantes de fumée, flocons)" }
+    "seed": { "type": "int", "doc": "graine du décor (variantes de fumée, flocons)" },
+    "paper": { "type": "bool", "doc": "fond papier crème à grain (plans mécanisme / règle) qui alterne avec le fond nuit des plans vécu (ép. 12) ; encre nuit sur le graphe" }
   },
   "scenes": {
     "road": {
@@ -59,7 +62,12 @@
         "accel": { "type": "number", "default": 0.9, "doc": "durée de la montée en vitesse (s)" },
         "car_x": { "type": "number", "default": 140 },
         "car_scale": { "type": "number", "default": 1 },
-        "dawn": { "type": "keys", "doc": "[{at, v}] lever du jour 0-1" }
+        "dawn": { "type": "keys", "doc": "[{at, v}] lever du jour 0-1" },
+        "off_at": { "type": "time", "doc": "le moteur se coupe : vibration et fumée s'arrêtent (start-stop, ép. 12)" },
+        "on_at": { "type": "time", "doc": "le moteur repart : petite secousse, la fumée revient" },
+        "light": { "type": "bool", "default": false, "doc": "feu tricolore rouge devant la voiture" },
+        "light_x": { "type": "number", "default": 880 },
+        "green_at": { "type": "time", "doc": "le feu passe au vert" }
       },
       "reperes": "voiture au sol y 1430, pot à gauche ; cadrer x 330-540 y 1240 s 1,2-1,9"
     },

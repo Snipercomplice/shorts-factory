@@ -1,0 +1,656 @@
+{
+ "id": "en_ep12_startstop",
+ "title": "Why your car shuts off at red lights",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 190,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "label": "? s"
+    },
+    {
+     "at": {
+      "word": "after",
+      "line": "chiffre"
+     },
+     "from": 0,
+     "to": 10,
+     "dur": 0.75,
+     "ok": true,
+     "label": "10 s"
+    },
+    {
+     "at": {
+      "word": "longer",
+      "line": "partage"
+     },
+     "from": 0,
+     "to": 10,
+     "dur": 0.7,
+     "ok": true,
+     "label": "10 s"
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": {
+     "word": "restarting",
+     "line": "intuition"
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "RESTART = MORE GAS",
+    "ink": "night",
+    "x": 600,
+    "y": 480,
+    "size": 52,
+    "strike_at": {
+     "word": "but",
+     "line": "chiffre"
+    },
+    "strike_ink": "orange"
+   },
+   {
+    "at": {
+     "word": "restart",
+     "line": "chiffre",
+     "offset": -0.1
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "x": 417,
+    "y": 990,
+    "w": 70,
+    "h": 70,
+    "circle_at": {
+     "word": "restart",
+     "line": "chiffre",
+     "offset": -0.1
+    }
+   },
+   {
+    "at": {
+     "word": "ten",
+     "line": "chiffre"
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "10 s",
+    "ink": "night",
+    "x": 417,
+    "y": 915,
+    "size": 56
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "street",
+    "light": true,
+    "light_x": 760,
+    "lights_at": 0,
+    "smoke_at": 0,
+    "off_at": {
+     "word": "died",
+     "line": "hook"
+    },
+    "car_x": 0,
+    "car_scale": 0.85,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1180,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "died",
+       "line": "hook"
+      },
+      "x": 360,
+      "y": 1260,
+      "s": 1.4,
+      "dur": 1.0
+     },
+     {
+      "at": {
+       "word": "purpose",
+       "line": "hook",
+       "offset": -0.3
+      },
+      "x": 470,
+      "y": 1120,
+      "s": 1.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "SECONDS",
+    "y_label": "GAS USED",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.88
+       ],
+       [
+        1,
+        0.88
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": {
+       "word": "restarting",
+       "line": "intuition"
+      },
+      "dur": 0.8,
+      "label": "RESTART?",
+      "lx": -760,
+      "ly": -26
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "chiffre",
+     "offset": -0.05
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "SECONDS",
+    "y_label": "GAS USED",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.88
+       ],
+       [
+        1,
+        0.88
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": 0,
+      "dur": 0.01,
+      "fade_at": {
+       "word": "but",
+       "line": "chiffre"
+      },
+      "label": "RESTART?",
+      "lx": -760,
+      "ly": -26
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.333
+       ],
+       [
+        1,
+        0.333
+       ]
+      ],
+      "color": "cream",
+      "width": 12,
+      "draw_at": {
+       "word": "but",
+       "line": "chiffre"
+      },
+      "dur": 0.5,
+      "label": "RESTART",
+      "lx": -400,
+      "ly": 60,
+      "label_at": {
+       "word": "restart",
+       "line": "chiffre"
+      }
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.0
+       ],
+       [
+        0.5,
+        0.5
+       ],
+       [
+        1,
+        1.0
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "idling",
+       "line": "chiffre"
+      },
+      "dur": 1.6,
+      "ease": "lin",
+      "label": "IDLING",
+      "lx": -320,
+      "ly": -10,
+      "label_at": {
+       "word": "already",
+       "line": "chiffre"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.333,
+      "label": "",
+      "at": {
+       "word": "ten",
+       "line": "chiffre"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "light": true,
+    "light_x": 760,
+    "lights_at": 0,
+    "smoke_at": 0,
+    "off_at": 0,
+    "on_at": {
+     "word": "fires",
+     "line": "mecanisme"
+    },
+    "car_x": 0,
+    "car_scale": 0.85,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1120,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "fires",
+       "line": "mecanisme"
+      },
+      "x": 240,
+      "y": 1250,
+      "s": 1.5,
+      "dur": 1.2
+     },
+     {
+      "at": {
+       "word": "squirt",
+       "line": "mecanisme"
+      },
+      "x": 170,
+      "y": 1280,
+      "s": 1.8,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "consequence",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "lights_at": 0,
+    "smoke_at": 0,
+    "hot_at": {
+     "word": "money",
+     "line": "consequence"
+    },
+    "car_x": 0,
+    "car_scale": 0.85,
+    "seed": 3,
+    "cam": [
+     {
+      "at": 0,
+      "x": 120,
+      "y": 1300,
+      "s": 2.0
+     },
+     {
+      "at": {
+       "word": "money",
+       "line": "consequence"
+      },
+      "x": 60,
+      "y": 1260,
+      "s": 2.3,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "light": true,
+    "light_x": 760,
+    "lights_at": 0,
+    "smoke_at": 0,
+    "off_at": {
+     "word": "shut",
+     "line": "partage"
+    },
+    "car_x": 0,
+    "car_scale": 0.85,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1160,
+      "s": 1.1
+     },
+     {
+      "at": {
+       "word": "let",
+       "line": "partage"
+      },
+      "x": 400,
+      "y": 1200,
+      "s": 1.25,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.15
+    },
+    "kind": "phone",
+    "paper": true,
+    "send_at": {
+     "word": "send",
+     "line": "question"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "question"
+      },
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "every",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "light": true,
+    "light_x": 760,
+    "lights_at": 0,
+    "smoke_at": 0,
+    "off_at": 0,
+    "car_x": 0,
+    "car_scale": 0.85,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1180,
+      "s": 1.25
+     },
+     {
+      "at": 0.05,
+      "x": 400,
+      "y": 1200,
+      "s": 1.35,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "STOPPED OVER 10 s?\nLET IT SHUT OFF.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk270_shark_thank_44-89s",
+   "peak_in_file": 18,
+   "peak_at": {
+    "word": "ten",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "ten",
+    "line": "chiffre",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.4,
+    "gain": 0.12
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "ten",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "ten",
+     "line": "chiffre",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "file": "impact_2_movie_sub",
+    "at": {
+     "word": "died",
+     "line": "hook"
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "word": "but",
+     "line": "chiffre",
+     "offset": -0.05
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 30.68,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
