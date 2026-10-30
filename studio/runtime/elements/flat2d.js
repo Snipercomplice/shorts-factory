@@ -800,18 +800,38 @@
   // ---------------------------------------------------------------- habitacle de profil, côté passager (ép. 11, airbag)
   // On regarde vers la droite : siège à gauche, passager crème, tableau de bord à droite (dessus plat d'où sort le sac),
   // pare-brise incliné, ciel au-dessus du capot. `feet` keys [{at, v}] : 0 pieds au plancher, 1 pieds sur le tableau
-  // de bord. `crash_at` : secousse + corps projeté vers l'avant. `fire_at` : étincelle orange puis le sac sort du DESSUS
+  // de bord. Extérieur de jour qui défile derrière le pare-brise et la vitre, arrêté net au choc. `crash_at` : secousse + corps projeté vers l'avant. `fire_at` : étincelle orange puis le sac sort du DESSUS
   // du tableau de bord et gonfle en `fill_dur` (0,6 s = ralenti). `fold_at` (pieds en haut) : le sac renvoie genoux et
   // tibias vers le visage, zone genou/visage en orange (rien de gore). `catch_at` (pieds au sol) : le sac reçoit torse et
   // tête proprement. `label` + `label_at` (FEET UP / FEET DOWN, crème), `slowmo_label_at` (SLOW MOTION).
   function cabin(g, sh) {
     backdrop(g, sh);
     const dark = sh.day ? DAY.floor : "#121C2E", body = sh.day ? "#1F3F66" : C.slate, body2 = sh.day ? "#2B5E96" : C.slate2;
+    // extérieur de jour qui défile (monde réel, 30/10) : collines, bas-côté, route, poteaux et arbres ; s'arrête net au choc
+    const far = S("g", {}, g);
+    S("rect", { x: -400, y: 820, width: 1880, height: 70, fill: sh.day ? DAY.far : C.slate }, far);
+    S("rect", { x: -400, y: 880, width: 1880, height: 50, fill: sh.day ? DAY.verge : C.slate2 }, far);
+    S("rect", { x: -400, y: 920, width: 1880, height: 400, fill: sh.day ? DAY.road : C.road }, far);
+    const scroll = S("g", {}, far);
+    const PERIOD = 1600;
+    for (let k = 0; k < 2; k++) {   // deux copies pour un défilement sans couture
+      const o = k * PERIOD;
+      for (let i = 0; i < 8; i++) S("rect", { x: o + i * 200, y: 968, width: 100, height: 10, rx: 5, fill: C.cream, opacity: 0.5 }, scroll);   // pointillés de la route
+      for (const [x, h] of [[120, 300], [640, 260], [1180, 320]]) {   // arbres : tronc + boule
+        S("rect", { x: o + x - 12, y: 900 - h * 0.35, width: 24, height: h * 0.35, fill: sh.day ? "#4E6A3E" : C.slate }, scroll);
+        S("circle", { cx: o + x, cy: 900 - h * 0.35 - h * 0.3, r: h * 0.34, fill: sh.day ? "#5F9B48" : C.slate2 }, scroll);
+      }
+      for (const x of [380, 900, 1420]) S("rect", { x: o + x - 8, y: 560, width: 16, height: 340, fill: sh.day ? "#9AA6B8" : C.mist }, scroll);   // poteaux
+    }
     // extérieur : capot à droite, sous le pare-brise
     S("path", { d: "M1060 1040 L1480 1090 L1480 1200 L1060 1140 Z", fill: body2 }, g);
     // pare-brise : bande de verre inclinée, du haut du tableau de bord au toit
     S("path", { d: "M1060 1040 L690 480 L640 480 L1010 1040 Z", fill: sh.day ? "#D8EEFC" : "#9FC9E8", opacity: 0.85 }, g);
     S("path", { d: "M1075 1040 L705 480", stroke: body, "stroke-width": 26, "stroke-linecap": "round" }, g);   // montant A
+    // portière opposée vue de l'intérieur : vitre ouverte sur l'extérieur, panneau de porte en bas
+    S("rect", { x: -400, y: 760, width: 1120, height: 700, fill: body }, g);
+    S("rect", { x: -400, y: 760, width: 1120, height: 22, fill: body2 }, g);   // ceinture de caisse
+    S("rect", { x: -400, y: 1040, width: 1120, height: 80, rx: 20, fill: body2 }, g);   // accoudoir
     // toit et plancher (coupe de l'habitacle)
     S("rect", { x: -400, y: 420, width: 1110, height: 72, rx: 10, fill: body }, g);
     S("rect", { x: -400, y: 1440, width: 1480, height: 700, fill: dark }, g);
@@ -823,8 +843,8 @@
     const hatch = S("rect", { x: 900, y: 1022, width: 130, height: 16, rx: 6, fill: C.cream2, opacity: 0.55 }, g);   // trappe du sac
     // siège : assise, dossier incliné, appui-tête
     S("path", { d: "M120 1090 L470 1090 C520 1090 530 1120 520 1150 L500 1210 L110 1210 C70 1210 60 1180 70 1150 Z", fill: body2 }, g);
-    S("path", { d: "M150 600 L250 600 L280 1100 L150 1100 C110 1000 110 800 150 600 Z", fill: body2 }, g);
-    S("rect", { x: 150, y: 500, width: 130, height: 110, rx: 40, fill: body2 }, g);
+    S("path", { d: "M200 600 L300 600 L330 1100 L200 1100 C160 1000 160 800 200 600 Z", fill: body2 }, g);
+    S("rect", { x: 190, y: 500, width: 120, height: 110, rx: 40, fill: body2 }, g);
     S("rect", { x: 170, y: 1210, width: 300, height: 60, rx: 14, fill: body }, g);   // rail
     // sac : sort de la trappe, gonfle vers le haut et vers le passager ; deux valeurs (crème + ombre)
     const bag = S("g", { opacity: 0 }, g);
@@ -855,7 +875,7 @@
     // étiquettes (crème : l'orange est réservé à l'étincelle et à la zone de contact)
     const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.cream, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
     const slow = S("text", { x: 540, y: 300, "text-anchor": "middle", fill: C.cream2, ...font(34, 800), "letter-spacing": 8, opacity: 0 }, g); slow.textContent = "SLOW MOTION";
-    const HIP = [320, 1100];
+    const HIP = [400, 1100];   // bassin sur l'assise, dos (x 325) contre le dossier (x 300-330), tête devant l'appui-tête
     const P = (a, b) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
     const L = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
     return (t) => {
@@ -867,6 +887,8 @@
       const fold = sh.fold_at != null ? prog(t, sh.fold_at, 0.45, ease.out) : 0;
       const catchP = sh.catch_at != null ? prog(t, sh.catch_at, 0.35, ease.out) : 0;
       g.setAttribute("transform", `translate(${shake} ${shake * 0.5})`);
+      const tt = sh.crash_at != null ? Math.min(t, sh.crash_at) : t;   // l'extérieur défile puis s'arrête net au choc
+      scroll.setAttribute("transform", `translate(${-((tt * 520) % PERIOD)} 0)`);
       // sac : centre de la trappe (965, 1030) → (780, 820), rayons 0 → (235, 205)
       const bx = lerp(965, 780, fire), by = lerp(1030, 820, fire), rx = 235 * fire + 1, ry = 205 * fire + 1;
       const dent = 1 - 0.1 * catchP;   // le sac s'écrase un peu quand il reçoit la tête
@@ -879,16 +901,16 @@
       spark.setAttribute("transform", `translate(965 1030) scale(${0.6 + 0.9 * (1 - sparkOn)}) translate(-965 -1030)`);
       // torse : penche vers l'avant au choc ; le sac le reçoit (catch) → s'arrête contre le sac
       // au catch le buste bascule jusqu'au sac, qui reçoit la tête ; au fold le sac le replaque contre le dossier
-      const lean = lerp(crash * 14 + catchP * 16, -6, fold);
-      const push = lerp(crash * 90 - catchP * 20, 0, fold);
+      const lean = lerp(crash * 14 + catchP * 16, 0, fold);   // fold : dos droit contre le dossier, tête devant l'appui-tête
+      const push = lerp(crash * 90 - catchP * 50, 0, fold);
       torso.setAttribute("transform", `translate(${HIP[0] + push} ${HIP[1]}) rotate(${lean})`);
       // jambes : pieds au sol (hanche → genou (640, 1070) → pied (690, 1410)) ou en haut (genou (600, 790) → pied (900, 1040)) ;
       // au choc, les jambes glissent vers l'avant ; au fold, le sac renvoie genou et pied vers le visage
-      let knee = L([640, 1070], [600, 790], up), ft = L([690, 1410], [900, 1040], up), toe = L([780, 1410], [960, 980], up);
+      let knee = L([700, 1070], [660, 790], up), ft = L([750, 1410], [940, 1040], up), toe = L([840, 1410], [1000, 980], up);
       knee = L(knee, [knee[0] + 40, knee[1] + 10 * (1 - up)], crash);
       ft = L(ft, [ft[0] + 30 * (1 - up), ft[1]], crash);
       if (fold > 0) {   // pieds en haut : le sac soulève les tibias, les genoux montent au visage
-        knee = L(knee, [430, 650], fold); ft = L(ft, [740, 540], fold); toe = L(toe, [800, 520], fold);
+        knee = L(knee, [500, 650], fold); ft = L(ft, [800, 540], fold); toe = L(toe, [860, 520], fold);
       }
       thighB.setAttribute("d", P(HIP, knee)); thigh.setAttribute("d", P(HIP, knee));
       shinB.setAttribute("d", P(knee, ft)); shin.setAttribute("d", P(knee, ft));
