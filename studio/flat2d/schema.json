@@ -43,6 +43,8 @@
         "brake_at": { "type": "time", "doc": "la voiture crème freine (feux stop)" },
         "dec": { "type": "number", "default": 700, "doc": "décélération px/s²" },
         "lock_at": { "type": "time", "doc": "roues bloquées : les roues cessent de tourner, trace noire au sol (fil rouge ép. 10)" },
+        "slope": { "type": "number", "default": 0, "doc": "pente en degrés (ép. 14) : sol, route et voitures penchent autour de (540, 1300), la ville reste droite ; 6-9 = descente vers la droite" },
+        "no_lead": { "type": "bool", "default": false, "doc": "pas de voiture grise devant" },
         "t0": { "type": "number", "doc": "origine du mouvement (défaut : at du plan) ; 0 pour repartir du début" },
         "t0_at": { "type": "time" }
       },

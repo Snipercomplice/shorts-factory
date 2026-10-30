@@ -5,6 +5,7 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 
 - Épingler la question en commentaire, ép. 11 (YouTube, Instagram)
 - Veto possible sur l'ép. 12 start-stop avant aujourd'hui 16 h Paris (rafale, vidéo dans videos/en_ep12_startstop/) ; sinon rien à faire
+- Veto possible sur l'ép. 14 point mort avant 20 h Paris (videos/en_ep14_coasting/) ; sinon rien à faire
 - Veto possible sur l'ép. 13 témoin de pneu avant 18 h Paris (videos/en_ep13_tirelight/) ; sinon rien à faire
 
 - Épingler la question en commentaire sur YouTube et Instagram, ép. 7, 8 et 9
