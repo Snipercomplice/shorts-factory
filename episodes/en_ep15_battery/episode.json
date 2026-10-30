@@ -1,0 +1,705 @@
+{
+ "id": "en_ep15_battery",
+ "title": "Why car batteries die on cold mornings",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 190,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "label": "? %"
+    },
+    {
+     "at": {
+      "word": "third",
+      "line": "hook"
+     },
+     "from": 0,
+     "to": 21,
+     "dur": 0.7,
+     "ok": true,
+     "label": "−35 %"
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": {
+     "word": "old",
+     "line": "intuition"
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "TOO OLD?",
+    "ink": "cream",
+    "x": 620,
+    "y": 520,
+    "size": 60
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "out": {
+     "line": "huile",
+     "offset": -0.15
+    },
+    "text": "TOO OLD?",
+    "ink": "night",
+    "x": 620,
+    "y": 520,
+    "size": 60,
+    "strike_at": {
+     "word": "cold",
+     "line": "mecanisme"
+    },
+    "strike_ink": "orange"
+   },
+   {
+    "at": {
+     "word": "clicks",
+     "line": "consequence"
+    },
+    "out": {
+     "line": "partage",
+     "offset": -0.15
+    },
+    "x": 665,
+    "y": 790,
+    "w": 110,
+    "h": 110,
+    "circle_at": {
+     "word": "clicks",
+     "line": "consequence"
+    }
+   },
+   {
+    "at": {
+     "word": "clicks",
+     "line": "consequence"
+    },
+    "out": {
+     "line": "partage",
+     "offset": -0.15
+    },
+    "text": "CLICK.",
+    "ink": "night",
+    "x": 600,
+    "y": 520,
+    "size": 72
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.3
+     }
+    ],
+    "lights_at": {
+     "word": "freezing",
+     "line": "hook"
+    },
+    "car_x": 140,
+    "car_scale": 1,
+    "seed": 4,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1200,
+      "s": 1.2
+     },
+     {
+      "at": {
+       "word": "freezing",
+       "line": "hook"
+      },
+      "x": 520,
+      "y": 1240,
+      "s": 1.5,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "third",
+     "line": "hook",
+     "offset": -0.15
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "COLDER",
+    "y_label": "BATTERY POWER",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.9
+       ],
+       [
+        1,
+        0.9
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": 0,
+      "dur": 0.3,
+      "label": "WARM",
+      "lx": -760,
+      "ly": -26
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.9
+       ],
+       [
+        0.6,
+        0.6
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "third",
+       "line": "hook"
+      },
+      "dur": 0.6,
+      "label": "−35 %",
+      "lx": -60,
+      "ly": 60,
+      "label_at": {
+       "word": "power",
+       "line": "hook"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.6,
+      "label": "FREEZING",
+      "at": {
+       "word": "third",
+       "line": "hook"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.35
+     }
+    ],
+    "lights_at": 0,
+    "car_x": 140,
+    "car_scale": 1,
+    "seed": 4,
+    "cam": [
+     {
+      "at": 0,
+      "x": 520,
+      "y": 1220,
+      "s": 1.4
+     },
+     {
+      "at": {
+       "word": "old",
+       "line": "intuition"
+      },
+      "x": 600,
+      "y": 1200,
+      "s": 1.6,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "COLDER",
+    "y_label": "POWER",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.9
+       ],
+       [
+        1,
+        0.4
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "cold",
+       "line": "mecanisme"
+      },
+      "dur": 3.4,
+      "ease": "lin",
+      "label": "BATTERY",
+      "lx": -470,
+      "ly": -50,
+      "label_at": {
+       "word": "less",
+       "line": "mecanisme"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.6,
+      "label": "FREEZING",
+      "at": {
+       "word": "chemistry",
+       "line": "mecanisme"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "huile",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "cut_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "oil_at": {
+     "word": "oil",
+     "line": "huile"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 700,
+      "y": 1130,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "thick",
+       "line": "huile"
+      },
+      "x": 760,
+      "y": 1150,
+      "s": 1.6,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "engine",
+     "line": "huile",
+     "offset": -0.15
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "COLDER",
+    "y_label": "POWER",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.9
+       ],
+       [
+        1,
+        0.4
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": 0,
+      "dur": 0.01,
+      "label": "BATTERY",
+      "lx": -380,
+      "ly": 70
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.3
+       ],
+       [
+        1,
+        0.65
+       ]
+      ],
+      "color": "cream",
+      "width": 12,
+      "draw_at": {
+       "word": "engine",
+       "line": "huile"
+      },
+      "dur": 2.6,
+      "ease": "lin",
+      "label": "NEEDED TO START",
+      "lx": -740,
+      "ly": 70,
+      "label_at": {
+       "word": "work",
+       "line": "consequence"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.6,
+      "label": "FREEZING",
+      "at": 0
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.6
+     }
+    ],
+    "lights_at": {
+     "word": "get",
+     "line": "partage"
+    },
+    "smoke_at": {
+     "word": "tested",
+     "line": "partage"
+    },
+    "car_x": 140,
+    "car_scale": 1,
+    "seed": 4,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1220,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "tested",
+       "line": "partage"
+      },
+      "x": 330,
+      "y": 1260,
+      "s": 1.5,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "phone",
+    "paper": true,
+    "send_at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.6
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "question"
+      },
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "cold",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.3
+     }
+    ],
+    "lights_at": 0,
+    "car_x": 140,
+    "car_scale": 1,
+    "seed": 4,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1200,
+      "s": 1.2
+     },
+     {
+      "at": 0.05,
+      "x": 460,
+      "y": 1220,
+      "s": 1.3,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "BATTERY 3+ YEARS OLD?\nTEST IT BEFORE WINTER.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk678_epical_drums_03_85-130s",
+   "peak_in_file": 26,
+   "peak_at": {
+    "word": "clicks",
+    "line": "consequence"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "clicks",
+    "line": "consequence",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.5,
+    "gain": 0.06
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "freezing",
+     "line": "hook",
+     "offset": -0.2
+    },
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "get",
+     "line": "partage",
+     "offset": -0.2
+    },
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.65
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "clicks",
+     "line": "consequence",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "clicks",
+     "line": "consequence",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "word": "but",
+     "line": "mecanisme",
+     "offset": -0.05
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.65
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 30.76,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

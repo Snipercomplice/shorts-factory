@@ -1,0 +1,479 @@
+{
+ "id": "en_ep15_battery",
+ "title": "Why car batteries die on cold mornings",
+ "day": false,
+ "fil_rouge": "la courbe orange de la batterie : elle descend avec le froid jusqu'à croiser ce qu'il faut pour démarrer",
+ "nouveaute": "deux courbes qui se croisent (puissance disponible contre puissance demandée) et le clic du démarreur sur le croisement",
+ "indicateur": {
+  "type": "watch",
+  "at": 0,
+  "out": "question-0.2",
+  "keys": [
+   {
+    "at": 0,
+    "x": 190,
+    "y": 360,
+    "s": 0.8
+   }
+  ],
+  "runs": [
+   {
+    "at": 0,
+    "from": 0,
+    "to": 0,
+    "dur": 0.05,
+    "label": "? %"
+   },
+   {
+    "at": "hook:third",
+    "from": 0,
+    "to": 21,
+    "dur": 0.7,
+    "ok": true,
+    "label": "−35 %"
+   }
+  ]
+ },
+ "notes": [
+  {
+   "at": "intuition:old",
+   "out": "mecanisme-0.15",
+   "text": "TOO OLD?",
+   "ink": "cream",
+   "x": 620,
+   "y": 520,
+   "size": 60
+  },
+  {
+   "at": "mecanisme-0.1",
+   "out": "huile-0.15",
+   "text": "TOO OLD?",
+   "ink": "night",
+   "x": 620,
+   "y": 520,
+   "size": 60,
+   "strike_at": "mecanisme:cold",
+   "strike_ink": "orange"
+  },
+  {
+   "at": "consequence:clicks",
+   "out": "partage-0.15",
+   "x": 665,
+   "y": 790,
+   "w": 110,
+   "h": 110,
+   "circle_at": "consequence:clicks"
+  },
+  {
+   "at": "consequence:clicks",
+   "out": "partage-0.15",
+   "text": "CLICK.",
+   "ink": "night",
+   "x": 600,
+   "y": 520,
+   "size": 72
+  }
+ ],
+ "plans": [
+  {
+   "at": 0,
+   "scene": "street",
+   "phrase": "hook",
+   "fil": false,
+   "verbe": "matin glacé : les phares s'allument, le moteur ne part pas",
+   "frost": true,
+   "dawn": [
+    {
+     "at": 0,
+     "v": 0.3
+    }
+   ],
+   "lights_at": "hook:freezing",
+   "car_x": 140,
+   "car_scale": 1,
+   "seed": 4,
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1200,
+     "s": 1.2
+    },
+    {
+     "at": "hook:freezing",
+     "x": 520,
+     "y": 1240,
+     "s": 1.5,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "hook:third-0.15",
+   "scene": "graph",
+   "phrase": "hook",
+   "paper": true,
+   "fil": true,
+   "verbe": "au gel, la batterie a perdu un tiers",
+   "axes_at": 0,
+   "x_label": "COLDER",
+   "y_label": "BATTERY POWER",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.9
+      ],
+      [
+       1,
+       0.9
+      ]
+     ],
+     "dash": true,
+     "color": "fog",
+     "draw_at": 0,
+     "dur": 0.3,
+     "label": "WARM",
+     "lx": -760,
+     "ly": -26
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.9
+      ],
+      [
+       0.6,
+       0.6
+      ]
+     ],
+     "color": "orange",
+     "width": 14,
+     "draw_at": "hook:third",
+     "dur": 0.6,
+     "label": "−35 %",
+     "lx": -60,
+     "ly": 60,
+     "label_at": "hook:power"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0.6,
+     "label": "FREEZING",
+     "at": "hook:third"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "intuition-0.1",
+   "scene": "street",
+   "phrase": "intuition",
+   "fil": false,
+   "verbe": "on accuse l'âge de la batterie",
+   "frost": true,
+   "dawn": [
+    {
+     "at": 0,
+     "v": 0.35
+    }
+   ],
+   "lights_at": 0,
+   "car_x": 140,
+   "car_scale": 1,
+   "seed": 4,
+   "cam": [
+    {
+     "at": 0,
+     "x": 520,
+     "y": 1220,
+     "s": 1.4
+    },
+    {
+     "at": "intuition:old",
+     "x": 600,
+     "y": 1200,
+     "s": 1.6,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "graph",
+   "phrase": "mecanisme",
+   "paper": true,
+   "fil": true,
+   "verbe": "plus il fait froid, moins la batterie donne",
+   "axes_at": 0,
+   "x_label": "COLDER",
+   "y_label": "POWER",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.9
+      ],
+      [
+       1,
+       0.4
+      ]
+     ],
+     "color": "orange",
+     "width": 14,
+     "draw_at": "mecanisme:cold",
+     "dur": 3.4,
+     "ease": "lin",
+     "label": "BATTERY",
+     "lx": -470,
+     "ly": -50,
+     "label_at": "mecanisme:less"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0.6,
+     "label": "FREEZING",
+     "at": "mecanisme:chemistry"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "huile-0.1",
+   "scene": "cutaway",
+   "phrase": "huile",
+   "fil": false,
+   "verbe": "sous le capot, l'huile froide épaissit",
+   "cut_at": 0,
+   "temp": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "oil_at": "huile:oil",
+   "cam": [
+    {
+     "at": 0,
+     "x": 700,
+     "y": 1130,
+     "s": 1.3
+    },
+    {
+     "at": "huile:thick",
+     "x": 760,
+     "y": 1150,
+     "s": 1.6,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "huile:engine-0.15",
+   "scene": "graph",
+   "phrase": "huile",
+   "paper": true,
+   "fil": true,
+   "verbe": "ce qu'il faut pour démarrer monte et croise la batterie",
+   "axes_at": 0,
+   "x_label": "COLDER",
+   "y_label": "POWER",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.9
+      ],
+      [
+       1,
+       0.4
+      ]
+     ],
+     "color": "orange",
+     "width": 14,
+     "draw_at": 0,
+     "dur": 0.01,
+     "label": "BATTERY",
+     "lx": -380,
+     "ly": 70
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       0.65
+      ]
+     ],
+     "color": "cream",
+     "width": 12,
+     "draw_at": "huile:engine",
+     "dur": 2.6,
+     "ease": "lin",
+     "label": "NEEDED TO START",
+     "lx": -740,
+     "ly": 70,
+     "label_at": "consequence:work"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0.6,
+     "label": "FREEZING",
+     "at": 0
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "partage-0.1",
+   "scene": "street",
+   "phrase": "partage",
+   "fil": false,
+   "verbe": "batterie testée : le moteur part, la fumée sort",
+   "frost": true,
+   "dawn": [
+    {
+     "at": 0,
+     "v": 0.6
+    }
+   ],
+   "lights_at": "partage:get",
+   "smoke_at": "partage:tested",
+   "car_x": 140,
+   "car_scale": 1,
+   "seed": 4,
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1220,
+     "s": 1.25
+    },
+    {
+     "at": "partage:tested",
+     "x": 330,
+     "y": 1260,
+     "s": 1.5,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": "question-0.1",
+   "scene": "phone",
+   "phrase": "question",
+   "paper": true,
+   "send_at": "question:send+0.6",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "at": "question:someone",
+     "s": 1.1,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "question:cold-0.1",
+   "scene": "street",
+   "phrase": "question",
+   "fil": false,
+   "verbe": "retour au matin glacé (boucle)",
+   "frost": true,
+   "dawn": [
+    {
+     "at": 0,
+     "v": 0.3
+    }
+   ],
+   "lights_at": 0,
+   "car_x": 140,
+   "car_scale": 1,
+   "seed": 4,
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1200,
+     "s": 1.2
+    },
+    {
+     "at": 0.05,
+     "x": 460,
+     "y": 1220,
+     "s": 1.3,
+     "dur": 1.0
+    }
+   ]
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "BATTERY 3+ YEARS OLD?\nTEST IT BEFORE WINTER.",
+  "after": 0.3,
+  "dur": 2.0
+ },
+ "son": {
+  "music": {
+   "file": "music_mk678_epical_drums_03_85-130s",
+   "peak_in_file": 26
+  },
+  "pic": "consequence:clicks",
+  "silence_before_pic": true,
+  "ambiance": {
+   "file": "amb_city_light_traffic",
+   "gain": 0.06
+  },
+  "cues": [
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": "mecanisme:but-0.05",
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": "question:send+0.65",
+    "gain": 0.45
+   }
+  ]
+ }
+}

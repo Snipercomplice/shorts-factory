@@ -1,0 +1,31 @@
+{
+  "lang": "en",
+  "voice": {"name": "Gemini TTS, voix Kore", "model": "gemini TTS (tools/voix_gemini.py)", "note": "profil conteur ; repli Chatterbox variante B"},
+  "style": "flat2d : matin glacé sur fond nuit (street frost, la voiture ne démarre pas), mécanisme sur papier (graph : la puissance de la batterie baisse avec le froid, celle qu'il faut pour démarrer monte) et sous le capot (cutaway froid, huile) ; indicateur = jauge « ? % » dès 0 s, « −35 % » sur le chiffre ; fil rouge = la courbe orange de la batterie",
+  "title": "Why car batteries die on cold mornings",
+  "lines": [
+    {"key": "hook", "text": "At freezing, your car battery loses a third of its power."},
+    {"key": "intuition", "text": "You'd think a dead battery just means it's old and worn out."},
+    {"key": "mecanisme", "text": "But cold slows the chemistry inside, so it pushes out less current."},
+    {"key": "huile", "text": "And at the same time, cold oil turns thick, so the engine is harder to crank."},
+    {"key": "consequence", "text": "Less power, more work, and one morning it just clicks."},
+    {"key": "partage", "text": "If your battery is three years old, get it tested before winter."},
+    {"key": "question", "text": "Send this to someone whose car struggles to start on cold mornings."}
+  ],
+  "facts": [
+    "« At freezing, your car battery loses a third of its power » : AAA (Dan Cave, AAA Mid-Atlantic, CBS Philadelphia) : « At 32 degrees you lose about 35 percent of your battery life… about 0 degrees you lose about 60 percent ». https://www.cbsnews.com/philadelphia/news/cold-weather-crippling-car-batteries-what-you-can-do-to-avoid-trouble ; chiffre AAA repris par AAA Carolinas, 6abc, Fox29. 35 % ≈ « a third ». Lu le 30/10 14:50Z.",
+    "« cold slows the chemistry inside, so it pushes out less current » : la réaction plomb-acide ralentit au froid (résistance interne en hausse), d'où la norme CCA (Cold Cranking Amps, mesurée à 0 °F / −18 °C).",
+    "« cold oil turns thick, so the engine is harder to crank » : viscosité de l'huile qui monte au froid (grades « W » = winter) ; le démarreur demande plus de courant.",
+    "« If your battery is three years old, get it tested » : même source AAA (« If you haven't had your battery replaced in three years… »).",
+    "Limite (description) : chiffres AAA pour une batterie plomb-acide classique ; une batterie neuve et chargée démarre quand même ; les électriques ont aussi une petite batterie 12 V.",
+    "Fausse intuition (§0) : « batterie à plat = batterie vieille » ; une seule bascule « but ».",
+    "Grille de partage : S2 E3 D3 I2 = 10/12 (saison, suite logique de l'ép. 13 sur le froid). Absent du catalogue."
+  ],
+  "hooks": [
+    "At freezing, your car battery loses a third of its power.",
+    "Your battery didn't die because it's old. The cold did it."
+  ],
+  "description_question": "Has your car ever refused to start on a cold morning?",
+  "notes_montage": "Ouverture : matin glacé, la voiture ne démarre pas, jauge « ? % » → « −35 % ». Graphe papier : la batterie (orange) descend avec le froid, le besoin pour démarrer (crème) monte ; croisement entouré sur « clicks ». Carte REMEMBER : « 3+ YEARS OLD? / TEST IT BEFORE WINTER. »",
+  "voice_style": "conteur"
+}
