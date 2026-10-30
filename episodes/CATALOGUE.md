@@ -20,6 +20,7 @@ Source des idées : `/mnt/project-files/sujets/liste_30_sujets.md` (n° entre pa
 | 8 | Différentiel en virage (n°10), `en_ep08_differential` | Roue extérieure +5 m en demi-tour (π × voie) ; essieu rigide = ripage ; satellites : l'intérieure ralentit d'autant que l'extérieure accélère | Image des coureurs dans leurs couloirs ; kart à essieu rigide (version TikTok seulement) | Publié 29/10 16:00Z par la tournée Mac : FB reel 2026632441534273, IG 18130976647699267, YT (Upload-Post en_ep08_differential-a377ca77) ; pas TikTok |
 | 9 | Chauffer sa voiture le matin (n°7 + n°14), `en_ep09_warmup` | Moteur moderne prêt en ~30 s (DOE) ; à l'arrêt tout le carburant devient chaleur ; rouler doucement chauffe plus vite | Ralenti ≈ 0,3 gal/h (non dit) ; diesel par grand froid = exception (non dit) | Validé par h 29/10 20:02Z, programmé 30/10 12:00Z (tournée Mac) |
 | 10 | ABS : faut-il pomper la pédale ? (n°15), `en_ep10_abs` | Roues bloquées = pneus qui glissent, direction perdue ; on pompait pour cela ; l'ABS relâche et resserre ~15 fois/s (Oregon DOT), donc pomper n'enlève que du freinage ; appuyer fort, tenir, braquer (NHTSA) | Limite gravier/neige fraîche (description seulement) ; « buzz » de la pédale (version TikTok seulement) | Validé texte v2 + planche v3 par h 29/10 ; sortie prévue 30/10 10:00 Paris |
+| 11 | Pieds sur le tableau de bord et airbag (n°4 recadré), `en_ep11_airbag` | Le sac sort en moins d'1/20 s, plus vite qu'un clignement (NHTSA), du dessus du tableau de bord sous les pieds ; il peut casser les jambes et projeter les genoux au visage (AAFS 2014, Full Fact) ; pieds au sol, il reçoit le torse | Ne se déclenche que sur un vrai choc ; 25 cm (10 in) minimum même pieds au sol (description) ; vitesse ~160 mph (non dite) | Publication immédiate demandée par h 30/10 11:13Z (juge automatique + veto) |
 
 ## Brouillons (pas publiés)
 
@@ -37,7 +38,7 @@ Exclus : n°2 (prévention, refusé), n°18 (doublon ép. 5). Notes à recaler a
 
 | Rang | Sujet (n°) | S | E | D | I | /12 | Phrase à partager (D) / remarque |
 |---|---|---|---|---|---|---|---|
-| 1 | **Airbag et pieds sur le tableau de bord** (n°4 recadré) | 2 | 3 | 3 | 3 | 11 | « Your airbag comes out faster than a blink, so never ride with feet on the dash. » Vitesse de sortie à sourcer ; ≥ 3 épisodes après l'ép. 7 (pyrotechnie) |
+| 1 | ~~**Airbag et pieds sur le tableau de bord** (n°4 recadré)~~ fait (ép. 11) | 2 | 3 | 3 | 3 | 11 | « Your airbag comes out faster than a blink, so never ride with feet on the dash. » Vitesse de sortie à sourcer ; ≥ 3 épisodes après l'ép. 7 (pyrotechnie) |
 | 2 | **Chaleur + chauffer à l'arrêt** (n°7 + n°14), ép. 9 annoncé | 2 | 3 | 3 | 2 | 10 | Garde la question annoncée « where does most of your gas money go? » ; verdict : à l'arrêt, 100 % du carburant devient chaleur, rouler doucement chauffe plus vite. Saison (froid) |
 | 3 | ~~ABS : bloquer freine moins (n°15)~~ fait (ép. 10) | 2 | 3 | 2 | 3 | 10 | « With ABS, don't pump the brake: press hard and hold. » |
 | 4 | Aquaplaning (n°12) | 2 | 3 | 2 | 3 | 10 | Litres/s à sourcer (fabricant) |

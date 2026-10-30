@@ -1,0 +1,794 @@
+{
+ "id": "en_ep11_airbag",
+ "title": "Why you should never ride with your feet on the dash",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": {
+    "word": "hits",
+    "line": "hook"
+   },
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "hide": [
+    {
+     "at": {
+      "word": "think",
+      "line": "intuition",
+      "offset": -0.1
+     },
+     "out": {
+      "word": "faster",
+      "line": "chiffre",
+      "offset": 0.6
+     }
+    }
+   ],
+   "keys": [
+    {
+     "at": 0,
+     "x": 870,
+     "y": 400,
+     "s": 0.85
+    }
+   ],
+   "runs": [
+    {
+     "at": {
+      "word": "hits",
+      "line": "hook"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.1
+    },
+    {
+     "at": {
+      "word": "fires",
+      "line": "mecanisme"
+     },
+     "from": 0,
+     "to": 0.05,
+     "dur": 0.6,
+     "ok": true,
+     "label": "0.05 s"
+    },
+    {
+     "at": {
+      "line": "partage"
+     },
+     "from": 0,
+     "to": 0.05,
+     "dur": 0.6,
+     "ok": true,
+     "label": "0.05 s"
+    }
+   ]
+  },
+  "shots": [
+   {
+    "at": 0,
+    "kind": "cabin",
+    "feet": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "crash_at": 0.35,
+    "fire_at": 0.45,
+    "fill_dur": 0.45,
+    "fold_at": 0.85,
+    "slowmo_label_at": 0.45,
+    "cam": [
+     {
+      "at": 0,
+      "x": 600,
+      "y": 960,
+      "s": 1.15
+     },
+     {
+      "at": 0.7,
+      "x": 560,
+      "y": 880,
+      "s": 1.5,
+      "dur": 0.9
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "when",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "feet": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 580,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 620,
+      "y": 960,
+      "s": 1.2,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "hits",
+     "line": "hook",
+     "offset": -0.15
+    },
+    "kind": "top",
+    "speed": 900,
+    "dec_lock": 520,
+    "y_obs": 700,
+    "y_start": 1500,
+    "lanes": [
+     {
+      "x": 310,
+      "w": 460,
+      "mode": "lock"
+     }
+    ],
+    "brake_at": {
+     "word": "hits",
+     "line": "hook",
+     "offset": -0.4
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1000,
+      "s": 1.1
+     },
+     {
+      "at": {
+       "word": "hits",
+       "line": "hook"
+      },
+      "s": 1.25,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "feet": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 580,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "gently",
+       "line": "intuition"
+      },
+      "x": 600,
+      "y": 970,
+      "s": 1.15,
+      "dur": 1.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "like",
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "axes_at": 0,
+    "x_label": "TIME",
+    "y_label": "BAG FILLED",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.02
+       ],
+       [
+        0.3,
+        0.26
+       ],
+       [
+        0.55,
+        0.52
+       ],
+       [
+        0.78,
+        0.74
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": {
+       "word": "like",
+       "line": "intuition"
+      },
+      "dur": 1.2,
+      "label": "PILLOW?",
+      "ly": -20
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "chiffre",
+     "offset": -0.05
+    },
+    "kind": "graph",
+    "axes_at": 0,
+    "x_label": "TIME",
+    "y_label": "BAG FILLED",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.02
+       ],
+       [
+        0.3,
+        0.26
+       ],
+       [
+        0.55,
+        0.52
+       ],
+       [
+        0.78,
+        0.74
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": 0,
+      "dur": 0.01,
+      "label": "PILLOW?",
+      "ly": -20
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.02
+       ],
+       [
+        0.03,
+        0.4
+       ],
+       [
+        0.055,
+        0.78
+       ],
+       [
+        0.08,
+        0.92
+       ],
+       [
+        0.13,
+        0.95
+       ],
+       [
+        0.78,
+        0.95
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "twentieth",
+       "line": "chiffre"
+      },
+      "dur": 0.5,
+      "ease": "in",
+      "label": "0.05 s",
+      "label_at": {
+       "word": "twentieth",
+       "line": "chiffre"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.2,
+      "label": "BLINK",
+      "at": {
+       "word": "blink",
+       "line": "chiffre",
+       "offset": -0.2
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "faster",
+       "line": "chiffre"
+      },
+      "x": 540,
+      "y": 840,
+      "s": 1.08,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "feet": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "crash_at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "fire_at": {
+     "word": "fires",
+     "line": "mecanisme"
+    },
+    "fill_dur": 0.7,
+    "slowmo_label_at": {
+     "word": "fires",
+     "line": "mecanisme"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 580,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "bursts",
+       "line": "mecanisme"
+      },
+      "x": 600,
+      "y": 970,
+      "s": 1.15,
+      "dur": 1.4
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "consequence",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "feet": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "crash_at": 0,
+    "fire_at": 0,
+    "fill_dur": 0.01,
+    "fold_at": {
+     "word": "drive",
+     "line": "consequence"
+    },
+    "label": "FEET UP",
+    "label_at": {
+     "word": "knees",
+     "line": "consequence"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 600,
+      "y": 950,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "knees",
+       "line": "consequence"
+      },
+      "x": 560,
+      "y": 880,
+      "s": 1.45,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "crash_at": {
+     "word": "floor",
+     "line": "partage"
+    },
+    "fire_at": {
+     "word": "floor",
+     "line": "partage",
+     "offset": 0.15
+    },
+    "fill_dur": 0.4,
+    "catch_at": {
+     "word": "and",
+     "line": "partage"
+    },
+    "label": "FEET DOWN",
+    "label_at": {
+     "word": "and",
+     "line": "partage"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 580,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "catches",
+       "line": "partage"
+      },
+      "x": 600,
+      "y": 970,
+      "s": 1.15,
+      "dur": 1.2
+     },
+     {
+      "at": {
+       "word": "chest",
+       "line": "partage"
+      },
+      "x": 640,
+      "y": 930,
+      "s": 1.3,
+      "dur": 1.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.15
+    },
+    "kind": "phone",
+    "send_at": {
+     "word": "send",
+     "line": "question"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "question"
+      },
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "feet",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "feet": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 580,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 600,
+      "y": 970,
+      "s": 1.15,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "question",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "FOLLOW FOR MORE!",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk188_echoes_0-45s",
+   "peak_in_file": 18,
+   "peak_at": {
+    "word": "twentieth",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "twentieth",
+    "line": "chiffre",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_passing_car_urban",
+    "at": 0.0,
+    "dur": 25.4,
+    "gain": 0.1
+   },
+   {
+    "sfx": "impact",
+    "at": 0.35,
+    "gain": 0.5
+   },
+   {
+    "sfx": "pop",
+    "at": 0.5,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "word": "fires",
+     "line": "mecanisme",
+     "offset": 0.05
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": 0,
+    "gain": 0.5
+   },
+   {
+    "sfx": "pop",
+    "at": 0.05,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "floor",
+     "line": "partage"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "word": "floor",
+     "line": "partage",
+     "offset": 0.2
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "twentieth",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "twentieth",
+     "line": "chiffre",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "file": "impact_2_movie_sub",
+    "at": 0.85,
+    "gain": 0.55
+   },
+   {
+    "sfx": "impact",
+    "file": "impact_1_big_cinematic",
+    "at": {
+     "word": "hits",
+     "line": "hook"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "word": "bursts",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "face",
+     "line": "consequence"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "chime",
+    "file": "ui_positive_beep",
+    "at": {
+     "word": "catches",
+     "line": "partage"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.05
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 29.3,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

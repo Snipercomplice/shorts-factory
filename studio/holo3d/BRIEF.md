@@ -213,6 +213,15 @@ ni aux images en routine ; les contrôles sont des scripts, pas des inspections 
 (c'est là que se joue la qualité), production = 5-6, post-production = 7-9. La porte texte seule disparaît : h lit le
 texte sur la planche.
 
+**Portes automatiques (v2.1, choix de h sur carte le 30/10 10:25Z : « Oui, avec veto » ; « on la sort dès qu'elle est
+prête »).** Les portes « ok planche » et « ok vidéo » sont tenues par un juge : `python3 tools/critique_planche.py
+episodes/<id> --times …` (planche) puis `--video <export>` (après qa_video ; planche contact 2 i/s), Gemini vision avec la
+grille §7 + contrôle « monde réel », verdict JSON P0/P1 (cible découpage | scène | texte) dans `episodes/<id>/critique_*.json`.
+On corrige et on relance, 2 tours au plus ; P0 de cible « scène » → le fil qui a codé la scène. Verdicts ok → publication
+dès que prête (statut `video_validee`, fusion, la tournée publie) ; vidéo et verdicts sont postés à h, qui peut l'arrêter
+d'un mot. Juge encore bloquant après 2 tours → on demande à h (le juge varie d'un passage à l'autre : ép. 11, défaut
+« fond vide » signalé alors que le décor était là ; on vérifie soi-même l'image avant de lui donner raison).
+
 | # | Étape | Où | Porte |
 |---|---|---|---|
 | 0 | Sujet (§0 : catalogue, radar, fausse intuition, grille ≥ 9/12) ; branche `claude/<fil>` depuis `main` | cloud | — |

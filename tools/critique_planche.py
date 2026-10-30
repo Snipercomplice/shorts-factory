@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Critique automatique d'une planche (avant h) ou d'un export vidéo (après qa_video), par Gemini vision.
+
+h (30/10) : « le workflow doit pouvoir voir si la planche est ok ou s'il doit y avoir d'autres choses ».
+Le juge reçoit l'image (ou la vidéo), le texte (script.json), le découpage (fil rouge, nouveauté) et la grille
+§7 du brief (studio/holo3d/BRIEF.md), plus le contrôle « monde réel » (où, quand, sol, sons). Il rend un verdict
+JSON : ok, P0 (bloquants), P1, manques (ce qu'un spectateur attendrait et qui n'y est pas), avec le plan visé.
+Coût Claude ≈ 0 (seul le verdict est lu, ~300 tokens) ; coût Gemini : une requête.
+
+Usage :
+  python3 tools/critique_planche.py episodes/<id>                       # planche /mnt/project-files/videos/<id>/planche.png
+  python3 tools/critique_planche.py episodes/<id> --image autre.png [--precedente planche_ep_N-1.png]
+  python3 tools/critique_planche.py episodes/<id> --video export.mp4    # après le rendu : planche contact 2 i/s (60 vues)
+  python3 tools/critique_planche.py episodes/<id> --video export.mp4 --brut   # la vidéo elle-même (≤ 18 Mo, quota)
+Sortie : episodes/<id>/critique_planche.json (ou critique_video.json) ; code 0 = ok, 1 = à corriger, 2 = erreur.
+Boucle prévue (brief §6) : corriger le découpage et relancer, 2 tours au plus, puis h ne voit que la version jugée
+ok, verdict joint. Clé : en-tête x-goog-api-key injecté par le proxy dans le cloud (GEMINI_API_KEY ailleurs).
+"""
+import base64, json, os, re, sys, time, urllib.error, urllib.request
+
+MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-pro-latest", "gemini-flash-latest"]  # 3.6 la plus fiable le 30/10 ; 429 = quota par minute : attendre
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def grille():
+    txt = open(os.path.join(ROOT, "studio/holo3d/BRIEF.md"), encoding="utf-8").read()
+    m = re.search(r"## 7\..*?(?=\n## 8\.)", txt, re.S)
+    return m.group(0) if m else ""
+
+
+def consigne(ep, kind):
+    s = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
+    d = {}
+    if os.path.exists(os.path.join(ep, "decoupage.json")):
+        d = json.load(open(os.path.join(ep, "decoupage.json"), encoding="utf-8"))
+    lignes = "\n".join(f"- [{l['key']}] {l['text']}" for l in s["lines"])
+    plans = "\n".join(f"- plan {i+1} : scène {p['scene']}, phrase {p.get('phrase')}" for i, p in enumerate(d.get("plans", [])))
+    quoi = ("a STORYBOARD SHEET: 8 key frames of a vertical 1080x1920 YouTube Short, each labelled with its time and the "
+            "spoken sentence" if kind == "planche" else "a CONTACT SHEET of the FINAL EXPORT of a vertical YouTube "
+            "Short: 2 frames per second, read left to right then top to bottom, timestamp in yellow (sound not included)")
+    return f"""You are the strict final reviewer of an animated 2D car-explainer YouTube Short (series "Under the Hood").
+You receive {quoi}. Judge it like a demanding viral-shorts editor AND like an ordinary viewer with common sense.
+
+Spoken script (English, Kore voice):
+{lines_or(lignes)}
+Title: {s.get('title', '')}
+Visual thread (fil rouge): {d.get('fil_rouge', '')}
+What is new in this episode (must be visible): {d.get('nouveaute', '')}
+Shot list:
+{plans}
+
+House review grid (French, P0 = must fix before render, P1 = should fix):
+{grille()}
+
+Also check the REAL-WORLD test: where are we, what time of day, on what ground, does it look like real life,
+is anything obvious missing that a viewer would expect (a background, a road, a seat, a sound, a person, a scale cue)?
+Also: is the mechanism SHOWN (hide the subtitle: does the image show the verb of the voice)? Is it clear in 0.5 s
+where to look? Would the first frame stop a scroller with the sound off? Is anything drawn physically wrong
+(object through a seat, body parts in impossible places, floating car)?
+
+House decisions that are NOT defects (never report them): the final black card "FOLLOW FOR MORE!" (1-2 s, the
+owner's explicit choice; the loop is judged between the last shot BEFORE it and the first shot); burned-in subtitles of
+2-3 words; the bottom dark band below the subtitles (platform UI area).
+
+Answer ONLY with JSON, in French, no markdown:
+{{"ok": true|false, "note_sur_10": n,
+  "p0": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte"}}],
+  "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte"}}],
+  "manques": ["ce qu'il faudrait ajouter, concret"],
+  "points_forts": ["..."]}}
+"cible": decoupage = fixable by changing the shot list (timing, camera, which scene, labels); scene = the drawing
+itself must change (code of the 2D scene); texte = the spoken script must change.
+ok = true only if there is no P0 at all."""
+
+
+def lines_or(x):
+    return x or "(no lines)"
+
+
+def appel(parts):
+    body = json.dumps({"contents": [{"parts": parts}],
+                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}).encode()
+    err = None
+    for model in MODELS:
+        for essai in range(3):
+            req = urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body,
+                headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
+            try:
+                r = json.load(urllib.request.urlopen(req, timeout=300))
+                txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
+                return model, json.loads(txt), r.get("usageMetadata", {})
+            except (urllib.error.HTTPError, urllib.error.URLError, KeyError, json.JSONDecodeError) as e:
+                err = f"{model}: {e}"
+                print(f"  (essai {err[:160]})", file=sys.stderr)
+                time.sleep(45 * (essai + 1) if getattr(e, 'code', 0) == 429 else 5)
+    raise SystemExit(f"Gemini indisponible ({err})")
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0].startswith("-"):
+        print(__doc__); sys.exit(2)
+    ep = a[0].rstrip("/"); eid = os.path.basename(ep)
+    opt = {a[i]: a[i + 1] for i in range(1, len(a) - 1) if a[i].startswith("--")}
+    kind = "video" if "--video" in opt else "planche"
+    media = opt.get("--video") or opt.get("--image") or f"/mnt/project-files/videos/{eid}/planche.png"
+    mime = "video/mp4" if kind == "video" else "image/png"
+    if kind == "video" and "--brut" not in a:
+        # par défaut, planche contact 2 i/s (≈ 15 fois moins de jetons qu'une vidéo, quota gratuit 429 le 30/10)
+        import subprocess, tempfile
+        sheet = os.path.join(tempfile.mkdtemp(), "contact.jpg")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", media, "-vf",
+                        "fps=2,scale=180:-1,drawtext=text='%{pts\\:hms}':x=4:y=4:fontsize=14:fontcolor=yellow,tile=10x6",
+                        "-frames:v", "1", "-q:v", "4", sheet], check=True)
+        media, mime = sheet, "image/jpeg"
+    parts = [{"text": consigne(ep, kind)},
+             {"inline_data": {"mime_type": mime, "data": base64.b64encode(open(media, "rb").read()).decode()}}]
+    if opt.get("--precedente"):
+        parts += [{"text": "For the variety check (grid M), here is the PREVIOUS episode's storyboard: frame 1 and music "
+                           "must differ, and two consecutive episodes must not look alike."},
+                  {"inline_data": {"mime_type": "image/png",
+                                   "data": base64.b64encode(open(opt["--precedente"], "rb").read()).decode()}}]
+    t0 = time.time()
+    model, v, usage = appel(parts)
+    v["_meta"] = {"modele": model, "media": media, "secondes": round(time.time() - t0, 1),
+                  "tokens_gemini": usage.get("totalTokenCount"), "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    out = os.path.join(ep, f"critique_{kind}.json")
+    json.dump(v, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{eid} · critique {kind} ({model}, {v['_meta']['secondes']} s) : {'OK' if v.get('ok') else 'À CORRIGER'}"
+          f" · note {v.get('note_sur_10')}/10")
+    for niv in ("p0", "p1"):
+        for x in v.get(niv, []):
+            print(f"  {niv.upper()} plan {x.get('plan')} [{x.get('cible')}] : {x.get('probleme')} → {x.get('correction')}")
+    for x in v.get("manques", []):
+        print(f"  MANQUE : {x}")
+    print(f"→ {out}")
+    sys.exit(0 if v.get("ok") else 1)
+
+
+if __name__ == "__main__":
+    main()
