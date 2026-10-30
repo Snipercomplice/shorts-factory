@@ -22,6 +22,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | tourner, se bloquer, serrer | `wheel` | roue + disque + étrier orange ; compteur « 15× PER SECOND » |
 | freiner devant un obstacle, s'écraser, contourner, comparer deux conduites | `top` | vue de dessus, 1 à 3 voies (lock / pump / abs), traces, impact |
 | braquer | `steering` | volant tenu à deux mains |
+| s'asseoir pieds sur le tableau de bord, le choc, le sac qui sort, le sac qui renvoie les genoux au visage / reçoit la tête | `cabin` | habitacle de profil côté passager (siège, passager crème, tableau de bord, pare-brise) ; le sac sort du DESSUS du tableau de bord |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
 | (fin) | `endcard` | carton noir « FOLLOW FOR MORE! », ajouté par `fin`, jamais écrit à la main |
 
@@ -154,6 +155,16 @@ cadrer `x 540-560 y 900-1300 s 1,0-1,35`. Bouge seul.
 
 ### `steering` : volant
 `turn` keys (degrés), `label`, `label_at`. Cadrer `x 540 y 900 s 1,0-1,1`. Statique : 2 clés caméra.
+
+### `cabin` : habitacle de profil, côté passager (ép. 11, airbag)
+`feet` keys (0 pieds au plancher, 1 pieds sur le tableau de bord), `crash_at` (secousse + corps projeté vers l'avant),
+`fire_at` (étincelle orange puis le sac sort du DESSUS du tableau de bord, sous les pieds), `fill_dur` (gonflage, 0,6 s =
+ralenti), `fold_at` (pieds en haut : le sac renvoie genoux et tibias vers le visage, zone genou/visage orange, rien de
+gore), `catch_at` (pieds au sol : le sac reçoit torse et tête proprement), `label` + `label_at` (« FEET UP » / « FEET
+DOWN », crème), `slowmo_label_at` (« SLOW MOTION »). Une seule chose orange : l'étincelle (0,16 s) puis la zone de
+contact. Repères : hanche (320, 1100), trappe (965, 1030), sac gonflé (780, 820) ; cadrer `x 560-620 y 950-1000
+s 1,0-1,15` (zoom lent vers le sac). Deux plans types : pieds en haut (`feet` 1, crash → fire → fold) et pieds au sol
+(`feet` 0, crash → fire → catch). Sons automatiques : choc sur `crash_at`, « pouf » sur `fire_at`.
 
 ### Indicateurs (au-dessus de tous les plans)
 - `watch` : `at`, `out`, `hide [[at, out]…]`, `keys [{at, x, y, s}]`, `runs [{at, from, to, dur, label, q, ok, color, ease}]`.

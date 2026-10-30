@@ -1,7 +1,7 @@
 // Fond « motion design 2D » (style flat2d, essai du 29/10 sur l'ép. 9) : une seule image SVG 1080×1920 pour tout
 // l'épisode, découpée en plans (`shots`, coupes franches) qui piochent dans une petite bibliothèque dessinée ici :
 // décor de rue au petit matin, voiture dessinée (signature, dessin original), vue en coupe du moteur, graphe,
-// schéma de flux, téléphone. Le chrono (`watch`) est l'indicateur persistant, au-dessus des plans.
+// schéma de flux, téléphone, habitacle/airbag (ép. 11). Le chrono (`watch`) est l'indicateur persistant, au-dessus des plans.
 // Charte : studio/flat2d/CHARTE.md. Heures absolues (résolues par build.mjs) ; tout se recalcule à chaque image
 // depuis t, rien ne dépend de l'image d'avant (rendu image par image dans n'importe quel ordre).
 (() => {
@@ -797,7 +797,112 @@
     };
   }
 
-  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering };
+  // ---------------------------------------------------------------- habitacle de profil, côté passager (ép. 11, airbag)
+  // On regarde vers la droite : siège à gauche, passager crème, tableau de bord à droite (dessus plat d'où sort le sac),
+  // pare-brise incliné, ciel au-dessus du capot. `feet` keys [{at, v}] : 0 pieds au plancher, 1 pieds sur le tableau
+  // de bord. `crash_at` : secousse + corps projeté vers l'avant. `fire_at` : étincelle orange puis le sac sort du DESSUS
+  // du tableau de bord et gonfle en `fill_dur` (0,6 s = ralenti). `fold_at` (pieds en haut) : le sac renvoie genoux et
+  // tibias vers le visage, zone genou/visage en orange (rien de gore). `catch_at` (pieds au sol) : le sac reçoit torse et
+  // tête proprement. `label` + `label_at` (FEET UP / FEET DOWN, crème), `slowmo_label_at` (SLOW MOTION).
+  function cabin(g, sh) {
+    backdrop(g, sh);
+    const dark = sh.day ? DAY.floor : "#121C2E", body = sh.day ? "#1F3F66" : C.slate, body2 = sh.day ? "#2B5E96" : C.slate2;
+    // extérieur : capot à droite, sous le pare-brise
+    S("path", { d: "M1060 1040 L1480 1090 L1480 1200 L1060 1140 Z", fill: body2 }, g);
+    // pare-brise : bande de verre inclinée, du haut du tableau de bord au toit
+    S("path", { d: "M1060 1040 L690 480 L640 480 L1010 1040 Z", fill: sh.day ? "#D8EEFC" : "#9FC9E8", opacity: 0.85 }, g);
+    S("path", { d: "M1075 1040 L705 480", stroke: body, "stroke-width": 26, "stroke-linecap": "round" }, g);   // montant A
+    // toit et plancher (coupe de l'habitacle)
+    S("rect", { x: -400, y: 420, width: 1110, height: 72, rx: 10, fill: body }, g);
+    S("rect", { x: -400, y: 1440, width: 1480, height: 700, fill: dark }, g);
+    S("path", { d: "M-400 1440 L1080 1440", stroke: body2, "stroke-width": 10 }, g);
+    // tableau de bord : dessus plat (y 1040), face vers le passager, boîte à gants
+    S("path", { d: "M760 1040 L1080 1040 L1080 1440 L820 1440 C790 1300 740 1200 760 1040 Z", fill: body }, g);
+    S("rect", { x: 760, y: 1026, width: 320, height: 28, rx: 12, fill: body2 }, g);   // dessus plat
+    S("rect", { x: 830, y: 1150, width: 200, height: 110, rx: 22, fill: body2 }, g);   // boîte à gants
+    const hatch = S("rect", { x: 900, y: 1022, width: 130, height: 16, rx: 6, fill: C.cream2, opacity: 0.55 }, g);   // trappe du sac
+    // siège : assise, dossier incliné, appui-tête
+    S("path", { d: "M120 1090 L470 1090 C520 1090 530 1120 520 1150 L500 1210 L110 1210 C70 1210 60 1180 70 1150 Z", fill: body2 }, g);
+    S("path", { d: "M150 600 L250 600 L280 1100 L150 1100 C110 1000 110 800 150 600 Z", fill: body2 }, g);
+    S("rect", { x: 150, y: 500, width: 130, height: 110, rx: 40, fill: body2 }, g);
+    S("rect", { x: 170, y: 1210, width: 300, height: 60, rx: 14, fill: body }, g);   // rail
+    // sac : sort de la trappe, gonfle vers le haut et vers le passager ; deux valeurs (crème + ombre)
+    const bag = S("g", { opacity: 0 }, g);
+    const bagShadow = S("ellipse", { cx: 0, cy: 0, rx: 1, ry: 1, fill: C.cream2 }, bag);
+    const bagBody = S("ellipse", { cx: 0, cy: 0, rx: 1, ry: 1, fill: C.cream }, bag);
+    const bagHi = S("ellipse", { cx: 0, cy: 0, rx: 1, ry: 1, fill: "#FFFFFF", opacity: 0.55 }, bag);
+    const spark = S("g", { opacity: 0 }, g);
+    for (let k = 0; k < 6; k++) S("path", { d: `M965 1030 l${Math.cos(k * 1.05 + 0.4) * 60} ${-Math.abs(Math.sin(k * 1.05 + 0.4)) * 60 - 20}`, stroke: C.orange, "stroke-width": 10, "stroke-linecap": "round" }, spark);
+    S("circle", { cx: 965, cy: 1030, r: 22, fill: C.orange }, spark);
+    // zone de contact genou/visage (orange, une seule chose orange du plan)
+    const zone = S("circle", { cx: 0, cy: 0, r: 150, fill: C.orange, opacity: 0 }, g);
+    const zoneRing = S("circle", { cx: 0, cy: 0, r: 150, fill: "none", stroke: C.orange, "stroke-width": 10, opacity: 0 }, g);
+    // passager : traits épais arrondis, 2 valeurs. Jambes derrière le torse (ordre de dessin), tête devant.
+    const legs = S("g", {}, g);
+    const thighB = S("path", { stroke: C.cream2, "stroke-width": 96, "stroke-linecap": "round", fill: "none" }, legs);
+    const shinB = S("path", { stroke: C.cream2, "stroke-width": 80, "stroke-linecap": "round", fill: "none" }, legs);
+    const thigh = S("path", { stroke: C.cream, "stroke-width": 84, "stroke-linecap": "round", fill: "none" }, legs);
+    const shin = S("path", { stroke: C.cream, "stroke-width": 68, "stroke-linecap": "round", fill: "none" }, legs);
+    const foot = S("path", { stroke: C.cream2, "stroke-width": 44, "stroke-linecap": "round", fill: "none" }, legs);
+    const torso = S("g", {}, g);
+    S("path", { d: "M0 0 L-20 -380", stroke: C.cream, "stroke-width": 150, "stroke-linecap": "round", fill: "none" }, torso);
+    S("path", { d: "M-40 -60 L-55 -340", stroke: C.cream2, "stroke-width": 60, "stroke-linecap": "round", fill: "none", opacity: 0.6 }, torso);   // ombre côté dossier
+    S("path", { d: "M0 -300 L170 -140", stroke: C.cream, "stroke-width": 56, "stroke-linecap": "round", fill: "none" }, torso);   // bras
+    S("circle", { cx: -10, cy: -510, r: 78, fill: C.cream }, torso);   // tête
+    S("circle", { cx: -36, cy: -520, r: 60, fill: C.cream2, opacity: 0.35 }, torso);
+    S("circle", { cx: 30, cy: -520, r: 9, fill: C.night }, torso);   // œil (regarde devant)
+    // étiquettes (crème : l'orange est réservé à l'étincelle et à la zone de contact)
+    const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.cream, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
+    const slow = S("text", { x: 540, y: 300, "text-anchor": "middle", fill: C.cream2, ...font(34, 800), "letter-spacing": 8, opacity: 0 }, g); slow.textContent = "SLOW MOTION";
+    const HIP = [320, 1100];
+    const P = (a, b) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+    const L = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+    return (t) => {
+      const up = kf(sh.feet, t, "v", 0);                                            // 0 au sol, 1 sur le tableau de bord
+      const crash = sh.crash_at != null ? prog(t, sh.crash_at, 0.28, ease.out) : 0;  // corps projeté vers l'avant
+      const shake = sh.crash_at != null && t >= sh.crash_at ? Math.exp(-(t - sh.crash_at) * 6) * Math.sin((t - sh.crash_at) * 60) * 22 : 0;
+      const fire = sh.fire_at != null ? prog(t, sh.fire_at, sh.fill_dur || 0.6, ease.out) : 0;
+      const sparkOn = sh.fire_at != null ? (1 - prog(t, sh.fire_at, 0.16, ease.in)) * (t >= sh.fire_at ? 1 : 0) : 0;
+      const fold = sh.fold_at != null ? prog(t, sh.fold_at, 0.45, ease.out) : 0;
+      const catchP = sh.catch_at != null ? prog(t, sh.catch_at, 0.35, ease.out) : 0;
+      g.setAttribute("transform", `translate(${shake} ${shake * 0.5})`);
+      // sac : centre de la trappe (965, 1030) → (780, 820), rayons 0 → (235, 205)
+      const bx = lerp(965, 780, fire), by = lerp(1030, 820, fire), rx = 235 * fire + 1, ry = 205 * fire + 1;
+      const dent = 1 - 0.1 * catchP;   // le sac s'écrase un peu quand il reçoit la tête
+      bag.setAttribute("opacity", fire > 0 ? 1 : 0);
+      for (const [el, dx, dy, k] of [[bagShadow, 14, 18, 1], [bagBody, 0, 0, 1], [bagHi, -50, -60, 0.45]]) {
+        el.setAttribute("cx", bx + dx); el.setAttribute("cy", by + dy); el.setAttribute("rx", rx * k * dent); el.setAttribute("ry", ry * k);
+      }
+      hatch.setAttribute("opacity", fire > 0 ? 0 : 0.55);
+      spark.setAttribute("opacity", sparkOn);
+      spark.setAttribute("transform", `translate(965 1030) scale(${0.6 + 0.9 * (1 - sparkOn)}) translate(-965 -1030)`);
+      // torse : penche vers l'avant au choc ; le sac le reçoit (catch) → s'arrête contre le sac
+      const lean = crash * 14 + catchP * 16 + fold * 6;   // au catch le buste bascule jusqu'au sac, qui reçoit la tête
+      const push = crash * 90 - catchP * 20;
+      torso.setAttribute("transform", `translate(${HIP[0] + push} ${HIP[1]}) rotate(${lean})`);
+      // jambes : pieds au sol (hanche → genou (640, 1070) → pied (690, 1410)) ou en haut (genou (600, 790) → pied (900, 1040)) ;
+      // au choc, les jambes glissent vers l'avant ; au fold, le sac renvoie genou et pied vers le visage
+      let knee = L([640, 1070], [600, 790], up), ft = L([690, 1410], [900, 1040], up), toe = L([780, 1410], [960, 980], up);
+      knee = L(knee, [knee[0] + 40, knee[1] + 10 * (1 - up)], crash);
+      ft = L(ft, [ft[0] + 30 * (1 - up), ft[1]], crash);
+      if (fold > 0) {   // pieds en haut : le sac soulève les tibias, les genoux montent au visage
+        knee = L(knee, [440, 640], fold); ft = L(ft, [700, 560], fold); toe = L(toe, [740, 470], fold);
+      }
+      thighB.setAttribute("d", P(HIP, knee)); thigh.setAttribute("d", P(HIP, knee));
+      shinB.setAttribute("d", P(knee, ft)); shin.setAttribute("d", P(knee, ft));
+      foot.setAttribute("d", P(ft, toe));
+      const headX = HIP[0] + push - 10 + Math.sin((lean * Math.PI) / 180) * 510, headY = HIP[1] - Math.cos((lean * Math.PI) / 180) * 510;
+      const zx = lerp(knee[0], headX, 0.5), zy = lerp(knee[1], headY, 0.5);
+      zone.setAttribute("cx", zx); zone.setAttribute("cy", zy); zoneRing.setAttribute("cx", zx); zoneRing.setAttribute("cy", zy);
+      const zo = fold > 0.6 ? (fold - 0.6) / 0.4 : 0;
+      zone.setAttribute("opacity", zo * 0.35); zoneRing.setAttribute("opacity", zo * (0.7 + 0.3 * Math.sin(t * 18)));
+      zoneRing.setAttribute("r", 150 + 20 * Math.sin(t * 18));
+      lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
+      slow.setAttribute("opacity", sh.slowmo_label_at != null ? prog(t, sh.slowmo_label_at, 0.3) * (0.7 + 0.3 * Math.sin(t * 6)) : 0);
+    };
+  }
+
+  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
