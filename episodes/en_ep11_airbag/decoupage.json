@@ -1,64 +1,461 @@
 {
-  "id": "en_ep11_airbag",
-  "title": "Why you should never ride with your feet on the dash",
-  "day": true,
-  "fil_rouge": "les pieds du passager (sur le tableau de bord → genoux renvoyés au visage → posés au sol)",
-  "nouveaute": "habitacle vu de profil avec passager et airbag qui sort du tableau de bord (scène cabin, première fois)",
-  "indicateur": {
-    "type": "watch",
-    "at": "hook:hits",
-    "out": "question-0.2",
-    "hide": [["intuition:think-0.1", "chiffre:faster+0.6"]],
-    "keys": [{"at": 0, "x": 870, "y": 400, "s": 0.85}],
-    "runs": [
-      {"at": "hook:hits", "from": 0, "to": 0, "dur": 0.1},
-      {"at": "mecanisme:fires", "from": 0, "to": 0.05, "dur": 0.6, "ok": true, "label": "0.05 s"},
-      {"at": "partage", "from": 0, "to": 0.05, "dur": 0.6, "ok": true, "label": "0.05 s"}
-    ]
-  },
-  "plans": [
-    {"at": 0, "scene": "cabin", "phrase": "hook", "fil": true, "feet": [{"at": 0, "v": 1}],
-     "cam": [{"at": 0, "x": 600, "y": 900, "s": 1.0}, {"at": 0.05, "x": 680, "y": 820, "s": 1.25, "dur": 2.0}]},
-    {"at": "hook:hits-0.15", "scene": "top", "phrase": "hook", "speed": 900, "dec_lock": 520, "y_obs": 700, "y_start": 1500,
-     "lanes": [{"x": 310, "w": 460, "mode": "lock"}], "brake_at": "hook:hits-0.4",
-     "cam": [{"at": 0, "x": 540, "y": 1000, "s": 1.1}, {"at": "hook:hits", "s": 1.25, "dur": 1.0}]},
-    {"at": "intuition-0.1", "scene": "cabin", "phrase": "intuition", "fil": true, "feet": [{"at": 0, "v": 1}],
-     "cam": [{"at": 0, "x": 640, "y": 860, "s": 1.3}, {"at": "intuition:gently", "x": 700, "y": 820, "s": 1.5, "dur": 1.6}]},
-    {"at": "intuition:like-0.1", "scene": "graph", "phrase": "intuition", "axes_at": 0, "x_label": "TIME", "y_label": "AIRBAG",
-     "curves": [{"pts": [[0, 0.02], [0.35, 0.3], [0.7, 0.68], [0.98, 0.9]], "dash": true, "color": "fog", "draw_at": "intuition:like", "dur": 1.2, "label": "PILLOW?", "ly": -20}],
-     "cam": [{"at": 0, "x": 540, "y": 860, "s": 1.0}]},
-    {"at": "chiffre-0.05", "scene": "graph", "phrase": "chiffre", "axes_at": 0, "x_label": "TIME", "y_label": "AIRBAG",
-     "curves": [
-       {"pts": [[0, 0.02], [0.35, 0.3], [0.7, 0.68], [0.98, 0.9]], "dash": true, "color": "fog", "draw_at": 0, "dur": 0.01, "label": "PILLOW?", "ly": -20},
-       {"pts": [[0, 0.02], [0.06, 0.6], [0.1, 0.95], [0.98, 0.95]], "color": "orange", "width": 14, "draw_at": "chiffre:twentieth", "dur": 0.5, "ease": "in", "label": "0.05 s", "label_at": "chiffre:twentieth"}],
-     "marks": [{"x": 0.2, "label": "BLINK", "at": "chiffre:blink-0.2"}],
-     "cam": [{"at": 0, "x": 540, "y": 860, "s": 1.0}, {"at": "chiffre:faster", "x": 420, "y": 820, "s": 1.25, "dur": 1.2}]},
-    {"at": "mecanisme-0.1", "scene": "cabin", "phrase": "mecanisme", "fil": true, "feet": [{"at": 0, "v": 1}],
-     "crash_at": "mecanisme-0.1", "fire_at": "mecanisme:fires", "fill_dur": 0.6, "slowmo_label_at": "mecanisme:fires",
-     "cam": [{"at": 0, "x": 640, "y": 860, "s": 1.2}, {"at": "mecanisme:bursts", "x": 700, "y": 760, "s": 1.5, "dur": 1.4}]},
-    {"at": "consequence-0.1", "scene": "cabin", "phrase": "consequence", "fil": true, "feet": [{"at": 0, "v": 1}],
-     "crash_at": 0, "fire_at": 0, "fill_dur": 0.01, "fold_at": "consequence:throws", "label": "FEET UP", "label_at": "consequence:knees",
-     "cam": [{"at": 0, "x": 680, "y": 800, "s": 1.5}, {"at": "consequence:knees", "x": 640, "y": 760, "s": 1.75, "dur": 1.2}]},
-    {"at": "partage-0.1", "scene": "cabin", "phrase": "partage", "fil": true, "feet": [{"at": 0, "v": 1}, {"at": "partage:floor", "v": 0, "dur": 0.5}],
-     "crash_at": "partage:catches-0.3", "fire_at": "partage:catches-0.2", "fill_dur": 0.3, "catch_at": "partage:catches", "label": "FEET DOWN", "label_at": "partage:catches",
-     "cam": [{"at": 0, "x": 640, "y": 900, "s": 1.2}, {"at": "partage:catches", "x": 620, "y": 820, "s": 1.35, "dur": 1.2}]},
-    {"at": "question-0.15", "scene": "phone", "phrase": "question", "send_at": "question:send",
-     "cam": [{"at": 0, "x": 540, "y": 860, "s": 1.0}, {"at": "question:someone", "s": 1.1, "dur": 1.2}]},
-    {"at": "question:feet-0.1", "scene": "cabin", "phrase": "question", "fil": true, "feet": [{"at": 0, "v": 1}],
-     "cam": [{"at": 0, "x": 600, "y": 900, "s": 1.0}, {"at": 0.05, "x": 680, "y": 820, "s": 1.2, "dur": 1.2}]}
+ "id": "en_ep11_airbag",
+ "title": "Why you should never ride with your feet on the dash",
+ "day": true,
+ "fil_rouge": "les pieds du passager (sur le tableau de bord → genoux renvoyés au visage → posés au sol)",
+ "nouveaute": "habitacle vu de profil avec passager et airbag qui sort du tableau de bord (scène cabin, première fois)",
+ "indicateur": {
+  "type": "watch",
+  "at": "hook:hits",
+  "out": "question-0.2",
+  "hide": [
+   [
+    "intuition:think-0.1",
+    "chiffre:faster+0.6"
+   ]
   ],
-  "fin": {"text": "FOLLOW FOR MORE!", "after": 0.3, "dur": 1.6},
-  "son": {
-    "music": {"file": "music_mk188_echoes_0-45s", "peak_in_file": 18},
-    "pic": "chiffre:twentieth",
-    "silence_before_pic": true,
-    "ambiance": {"file": "amb_passing_car_urban", "gain": 0.1},
-    "cues": [
-      {"sfx": "impact", "file": "impact_1_big_cinematic", "at": "hook:hits", "gain": 0.5},
-      {"sfx": "whoosh", "file": "trans_fast_whoosh", "at": "mecanisme:bursts-0.1", "gain": 0.45},
-      {"sfx": "impact", "at": "consequence:face", "gain": 0.4},
-      {"sfx": "chime", "file": "ui_positive_beep", "at": "partage:catches", "gain": 0.4},
-      {"sfx": "whoosh", "file": "list_pops_whoosh_light_pop", "at": "question:send+0.05", "gain": 0.45}
-    ]
+  "keys": [
+   {
+    "at": 0,
+    "x": 870,
+    "y": 400,
+    "s": 0.85
+   }
+  ],
+  "runs": [
+   {
+    "at": "hook:hits",
+    "from": 0,
+    "to": 0,
+    "dur": 0.1
+   },
+   {
+    "at": "mecanisme:fires",
+    "from": 0,
+    "to": 0.05,
+    "dur": 0.6,
+    "ok": true,
+    "label": "0.05 s"
+   },
+   {
+    "at": "partage",
+    "from": 0,
+    "to": 0.05,
+    "dur": 0.6,
+    "ok": true,
+    "label": "0.05 s"
+   }
+  ]
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "cabin",
+   "phrase": "hook",
+   "fil": true,
+   "feet": [
+    {
+     "at": 0,
+     "v": 1
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 580,
+     "y": 1000,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 600,
+     "y": 970,
+     "s": 1.15,
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "at": "hook:hits-0.15",
+   "scene": "top",
+   "phrase": "hook",
+   "speed": 900,
+   "dec_lock": 520,
+   "y_obs": 700,
+   "y_start": 1500,
+   "lanes": [
+    {
+     "x": 310,
+     "w": 460,
+     "mode": "lock"
+    }
+   ],
+   "brake_at": "hook:hits-0.4",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1000,
+     "s": 1.1
+    },
+    {
+     "at": "hook:hits",
+     "s": 1.25,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "intuition-0.1",
+   "scene": "cabin",
+   "phrase": "intuition",
+   "fil": true,
+   "feet": [
+    {
+     "at": 0,
+     "v": 1
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 580,
+     "y": 1000,
+     "s": 1.0
+    },
+    {
+     "at": "intuition:gently",
+     "x": 600,
+     "y": 970,
+     "s": 1.15,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "intuition:like-0.1",
+   "scene": "graph",
+   "phrase": "intuition",
+   "axes_at": 0,
+   "x_label": "TIME",
+   "y_label": "AIRBAG",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.02
+      ],
+      [
+       0.35,
+       0.3
+      ],
+      [
+       0.7,
+       0.68
+      ],
+      [
+       0.98,
+       0.9
+      ]
+     ],
+     "dash": true,
+     "color": "fog",
+     "draw_at": "intuition:like",
+     "dur": 1.2,
+     "label": "PILLOW?",
+     "ly": -20
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "chiffre-0.05",
+   "scene": "graph",
+   "phrase": "chiffre",
+   "axes_at": 0,
+   "x_label": "TIME",
+   "y_label": "AIRBAG",
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.02
+      ],
+      [
+       0.35,
+       0.3
+      ],
+      [
+       0.7,
+       0.68
+      ],
+      [
+       0.98,
+       0.9
+      ]
+     ],
+     "dash": true,
+     "color": "fog",
+     "draw_at": 0,
+     "dur": 0.01,
+     "label": "PILLOW?",
+     "ly": -20
+    },
+    {
+     "pts": [
+      [
+       0,
+       0.02
+      ],
+      [
+       0.06,
+       0.6
+      ],
+      [
+       0.1,
+       0.95
+      ],
+      [
+       0.98,
+       0.95
+      ]
+     ],
+     "color": "orange",
+     "width": 14,
+     "draw_at": "chiffre:twentieth",
+     "dur": 0.5,
+     "ease": "in",
+     "label": "0.05 s",
+     "label_at": "chiffre:twentieth"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0.2,
+     "label": "BLINK",
+     "at": "chiffre:blink-0.2"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "at": "chiffre:faster",
+     "x": 420,
+     "y": 820,
+     "s": 1.25,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "cabin",
+   "phrase": "mecanisme",
+   "fil": true,
+   "feet": [
+    {
+     "at": 0,
+     "v": 1
+    }
+   ],
+   "crash_at": "mecanisme-0.1",
+   "fire_at": "mecanisme:fires",
+   "fill_dur": 0.6,
+   "slowmo_label_at": "mecanisme:fires",
+   "cam": [
+    {
+     "at": 0,
+     "x": 580,
+     "y": 1000,
+     "s": 1.0
+    },
+    {
+     "at": "mecanisme:bursts",
+     "x": 600,
+     "y": 970,
+     "s": 1.15,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": "consequence-0.1",
+   "scene": "cabin",
+   "phrase": "consequence",
+   "fil": true,
+   "feet": [
+    {
+     "at": 0,
+     "v": 1
+    }
+   ],
+   "crash_at": 0,
+   "fire_at": 0,
+   "fill_dur": 0.01,
+   "fold_at": "consequence:throws",
+   "label": "FEET UP",
+   "label_at": "consequence:knees",
+   "cam": [
+    {
+     "at": 0,
+     "x": 580,
+     "y": 1000,
+     "s": 1.0
+    },
+    {
+     "at": "consequence:knees",
+     "x": 600,
+     "y": 970,
+     "s": 1.15,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "partage-0.1",
+   "scene": "cabin",
+   "phrase": "partage",
+   "fil": true,
+   "feet": [
+    {
+     "at": 0,
+     "v": 1
+    },
+    {
+     "at": "partage:floor",
+     "v": 0,
+     "dur": 0.5
+    }
+   ],
+   "crash_at": "partage:catches-0.3",
+   "fire_at": "partage:catches-0.2",
+   "fill_dur": 0.3,
+   "catch_at": "partage:catches",
+   "label": "FEET DOWN",
+   "label_at": "partage:catches",
+   "cam": [
+    {
+     "at": 0,
+     "x": 580,
+     "y": 1000,
+     "s": 1.0
+    },
+    {
+     "at": "partage:catches",
+     "x": 600,
+     "y": 970,
+     "s": 1.15,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "question-0.15",
+   "scene": "phone",
+   "phrase": "question",
+   "send_at": "question:send",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "at": "question:someone",
+     "s": 1.1,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "question:feet-0.1",
+   "scene": "cabin",
+   "phrase": "question",
+   "fil": true,
+   "feet": [
+    {
+     "at": 0,
+     "v": 1
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 580,
+     "y": 1000,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 600,
+     "y": 970,
+     "s": 1.15,
+     "dur": 1.2
+    }
+   ]
   }
+ ],
+ "fin": {
+  "text": "FOLLOW FOR MORE!",
+  "after": 0.3,
+  "dur": 1.6
+ },
+ "son": {
+  "music": {
+   "file": "music_mk188_echoes_0-45s",
+   "peak_in_file": 18
+  },
+  "pic": "chiffre:twentieth",
+  "silence_before_pic": true,
+  "ambiance": {
+   "file": "amb_passing_car_urban",
+   "gain": 0.1
+  },
+  "cues": [
+   {
+    "sfx": "impact",
+    "file": "impact_1_big_cinematic",
+    "at": "hook:hits",
+    "gain": 0.5
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": "mecanisme:bursts-0.1",
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": "consequence:face",
+    "gain": 0.4
+   },
+   {
+    "sfx": "chime",
+    "file": "ui_positive_beep",
+    "at": "partage:catches",
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": "question:send+0.05",
+    "gain": 0.45
+   }
+  ]
+ }
 }
