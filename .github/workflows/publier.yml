@@ -10,6 +10,11 @@ on:
     branches: [main]
     paths: ["episodes/*/statut.json"]   # validation ou créneau déplacé : YouTube et Facebook programmés tout de suite
   workflow_dispatch:
+    inputs:
+      test:
+        description: "Vérifier seulement les jetons (--test), ne rien publier"
+        type: boolean
+        default: true
 permissions:
   contents: write   # pousser les statut.json sur main, créer/supprimer les verrous verrou/<id>/<plateforme>
 concurrency:
@@ -40,6 +45,16 @@ jobs:
         run: |
           curl -fsSL -o /tmp/cloudflared.deb https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
           sudo dpkg -i /tmp/cloudflared.deb >/dev/null && cloudflared --version
+      - name: Vérification des jetons, sans publier
+        if: steps.jetons.outputs.ok == '1' && github.event_name == 'workflow_dispatch' && inputs.test
+        run: |
+          C="$HOME/.config/shorts-factory"; mkdir -p "$C"; umask 077
+          [ -n "$FACEBOOK_TOKEN_JSON" ] && printf '%s' "$FACEBOOK_TOKEN_JSON" > "$C/facebook_token.json"
+          [ -n "$INSTAGRAM_TOKEN_JSON" ] && printf '%s' "$INSTAGRAM_TOKEN_JSON" > "$C/instagram_token.json"
+          export INSTAGRAM_SANS_RENOUVELLEMENT=1
+          [ -n "$UPLOADPOST_API_KEY" ] && { python3 tools/youtube_uploadpost.py --test || true; }
+          [ -f "$C/facebook_token.json" ] && { python3 tools/facebook_publish.py --test || true; }
+          [ -f "$C/instagram_token.json" ] && { python3 tools/instagram_publish.py --test || true; }
       - name: Tournée
-        if: steps.jetons.outputs.ok == '1'
+        if: steps.jetons.outputs.ok == '1' && !(github.event_name == 'workflow_dispatch' && inputs.test)
         run: bash tools/publier_cloud.sh
