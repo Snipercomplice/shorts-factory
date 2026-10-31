@@ -10,7 +10,9 @@ Garde-fous :
   - ne publie que si statut.json a dépassé "video_validee" (validation écrite de l'utilisateur) et que publish_at est passé :
     l'API Instagram ne sait pas programmer, c'est ce script lancé à l'heure (launchd, voir docs/instagram_api.md) qui publie ;
   - un créneau raté de plus de RETARD_MAX_H heures n'est pas rattrapé en silence : le script le signale et s'arrête ;
-  - étiquette IA (is_ai_generated) toujours envoyée, et la question du public postée en commentaire (à épingler à la main).
+  - étiquette IA (is_ai_generated) toujours envoyée, et la question du public postée en commentaire.
+    L'API Instagram ne sait pas épingler (IG Comment : seul `hide` est modifiable, vérifié 31/10) : on n'épingle
+    plus ; la question est aussi la dernière ligne de la légende.
 
 Pourquoi un tunnel : l'API va chercher la vidéo à une URL publique (pas d'envoi direct de fichier avec Instagram Login).
 Le script sert le seul fichier *_Instagram.mp4 en local et l'expose quelques minutes par un tunnel Cloudflare gratuit
@@ -166,9 +168,9 @@ def publier(tok, uid, ep, maintenant=False):
     if q:
         try:
             appel("POST", f"{m['id']}/comments", message=q, access_token=tok)
-            print(f"  question postée, à épingler dans l'appli Instagram : « {q} »")
+            print(f"  question postée en commentaire : « {q} »")
         except SystemExit as e:
-            print(f"  question non postée ({e}) : la poster et l'épingler à la main : « {q} »")
+            print(f"  question non postée ({e}) ; elle reste dans la légende : « {q} »")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("episodes", nargs="*")
