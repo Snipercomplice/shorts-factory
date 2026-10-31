@@ -14,15 +14,18 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | Verbe de la voix | Scène | Ce qu'on voit |
 |---|---|---|
 | rouler, suivre, piler, s'arrêter derrière, glisser | `road` | profil, voiture crème derrière une voiture grise, ville au loin ; traces noires si roues bloquées |
-| démarrer, attendre, chauffer, partir de chez soi | `street` | rue de nuit ou d'aube, neige, maisons ; fumée du pot blanche → orange |
+| démarrer, attendre, chauffer, partir de chez soi | `street` | rue de nuit, d'aube ou de plein jour (`daylight`, `snow: false`), maisons ; fumée du pot blanche → orange |
 | regarder sous le capot, chauffer le moteur, l'huile circule | `cutaway` | capot ouvert en coupe, bloc cyan (froid) → crème → orange (chaud) |
 | comparer, croire puis découvrir, le chiffre tombe | `graph` | courbe pointillée (ce qu'on croit) contre courbe pleine (le vrai), bande cible |
 | payer pour rien, où va l'énergie | `flow` | bidon $ orange → moteur → 0 % roues / 100 % chaleur |
-| appuyer, lâcher, pomper, sentir vibrer | `pedal` | pied sur la pédale de frein ; pied fantôme qui pompe ; vibration 15 Hz |
+| appuyer, lâcher, pomper, sentir vibrer, la pédale qui s'enfonce jusqu'au plancher | `pedal` | bas d'habitacle (tableau de bord, tablier, tapis, accélérateur), jambe en jean, chaussure talon au sol sur la pédale de frein ; pied fantôme qui pompe ; vibration 15 Hz ; `sink_at` = au plancher |
 | tourner, se bloquer, serrer | `wheel` | roue + disque + étrier orange ; compteur « 15× PER SECOND » |
 | freiner devant un obstacle, s'écraser, contourner, comparer deux conduites | `top` | vue de dessus, 1 à 3 voies (lock / pump / abs), traces, impact |
 | braquer | `steering` | volant tenu à deux mains |
 | s'asseoir pieds sur le tableau de bord, le choc, le sac qui sort, le sac qui renvoie les genoux au visage / reçoit la tête | `cabin` | habitacle de profil côté passager (siège, passager crème, tableau de bord, pare-brise) ; le sac sort du DESSUS du tableau de bord |
+| faire le plein, payer au compteur, le carburant qui vient de la cuve enterrée, la chaleur de l'après-midi | `station` | station-service en coupe : auvent, pompe à gauche, voiture crème, cuve orange sous le sol, pistolet et compteur $ |
+| rouler sous la pluie, évacuer l'eau, glisser sur l'eau (aquaplaning), reprendre le contact | `rain` | gros plan de profil du pneu avant sur route mouillée, pluie penchée, jets dans les rainures, coin d'eau qui soulève le pneu |
+| suivre une voiture de nuit, ne pas la voir (feux arrière éteints, feux de jour à l'avant), la découvrir trop tard, freiner | `rear` | vue arrière de nuit, route en perspective, silhouette noire, feux arrière on/off, lueur des DRL devant, feux stop |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
 | (fin) | `endcard` | carton noir « FOLLOW FOR MORE! » ou carte « REMEMBER » (`fin.type: "carte"`, ép. 12), ajouté par `fin`, jamais écrit à la main |
 
@@ -137,10 +140,40 @@ cream|orange|fog, dash (ce qu'on croit), width, draw_at, dur, ease lin|in, label
 ### `phone` : envoyer
 `send_at` (obligatoire). Cadrer `x 540 y 860 s 1,0`. Toujours le plan de la phrase « send it to someone… ».
 
-### `pedal` : pied sur la pédale de frein
-`press` keys (0 haute, 1 enfoncée), `ghost_at` / `ghost_out` (pied fantôme qui pompe = ce qu'on croit), `buzz_at`
-(vibration ABS), `lift_at` `[t…]` (le pied se lève : patin orange + `lift_label`, défaut « NO BRAKING »), `lift_dur` (0,45).
-Repères : axe (640, 340), patin (610, 966), étiquette y 1150 ; cadrer `x 470-560 y 900-980 s 1,0-1,35`.
+### `pedal` : pied sur la pédale de frein (refonte 31/10 : bas d'habitacle complet)
+Le juge voyait « une pédale qui flotte dans le bleu, sans plancher ni pied » (ép. 17, mode jour). Désormais la scène
+dessine le dessous du tableau de bord (y 220-370), le tablier incliné à droite, le plancher (y 1090) avec un tapis nervuré,
+le seuil de porte éclairé à gauche, un accélérateur à droite, une jambe en jean qui vient de la gauche et une chaussure dont
+le talon reste au sol pendant que la pointe suit le patin. `press` keys (0 haute, 1 enfoncée), `max_angle` (16°),
+`ghost_at` / `ghost_out` (pied fantôme qui pompe = ce qu'on croit), `buzz_at` (vibration ABS), `lift_at` `[t…]` (le pied se
+lève : patin orange + `lift_label`, défaut « NO BRAKING »), `lift_dur` (0,45), **`sink_at`** (la pédale cède mollement
+jusqu'au tablier en `sink_dur` 0,7 s, angle `sink_angle` 34°, patin orange + `sink_label` « TO THE FLOOR » : freins qui
+lâchent, ép. 17). Repères : axe (640, 340), patin (610, 966), étiquettes y 1150 ; cadrer `x 470-560 y 900-980 s 1,0-1,35`.
+
+### `station` : station-service en coupe (31/10)
+En haut l'auvent et le ciel, au milieu la pompe (x 90-270) et la voiture crème (`car_x` 330, trappe tournée vers la pompe),
+en bas le sol ouvert : la cuve enterrée (centre (540, 1430), 680 × 220) remplie de carburant orange, le tuyau qui remonte
+vers la pompe. `nozzle_at` (le pistolet entre dans la trappe, 0,9 s), `flow_at` (tirets orange dans le tuyau et le flexible,
+compteur `$` qui défile à `price_rate` $/s, niveau qui baisse), `level` keys 0-1 (0,7), `hour` keys (0 matin frais, soleil bas
+→ 1 après-midi, soleil haut), `heat_at` (l'air tremble au-dessus du bitume), `tank_label` + `tank_label_at` (crème, au-dessus
+de la cuve, « 55°F ALL DAY »), `label` + `label_at` (y 380), `cut: false` (sol plein). Jour par défaut, `day: false` = nuit.
+Cadrer `x 540 y 960-1000 s 1,0` (tout), `x 540 y 1380 s 1,3` (la cuve), `x 260 y 1000 s 1,5` (pistolet et compteur). Statique :
+2 clés caméra.
+
+### `rain` : pneu sur route mouillée, aquaplaning (31/10)
+Gros plan de profil de la roue avant (centre (540, 820), r 300) qui roule vers la droite sur une pellicule d'eau (`depth` 14 px) ;
+pluie penchée par `speed` (700 px/s), jets cyan de chaque côté du contact (l'eau évacuée par les rainures, plus forts si `tread`
+1 = neuf, faibles si 0 = lisse), coin d'eau devant le pneu qui grossit avec la vitesse. `plane_at` : le coin passe sous le pneu,
+qui se soulève (film cyan entre gomme et route), tourne dans le vide, cercle orange au contact + `label` (« NO GRIP ») ;
+`grip_at` : il retombe. `rain` 0-1. Cadrer `x 540 y 900 s 1,0` (roue), `x 600 y 1080 s 1,6-1,8` (le contact). Bouge seul.
+
+### `rear` : vue arrière de nuit, feux arrière (31/10)
+On suit une voiture de nuit, route en perspective (point de fuite (540, 760)), voiture centrée en (540, 1120). `tail` keys
+0 (feux éteints : la voiture se confond avec la nuit) → 1 (deux feux rouges, halo, reflet au sol), défaut 1 ; `drl: true`
+(défaut) : les feux de jour AVANT éclairent la route au-delà du toit (lueur crème), c'est le piège : l'avant éclaire,
+l'arrière est noir ; `reveal_at` : nos phares atteignent la voiture, la silhouette sort du noir en 0,8 s ; `brake_at` +
+`brake_dur` : feux stop ; `label` + `label_at` (orange, « NO TAIL LIGHTS », y 380) ; `speed` (tirets, 0,5 cycle/s).
+Nuit uniquement ; cadrer `x 540 y 960 s 1,0-1,2`. Bouge seul.
 
 ### `wheel` : roue, disque, étrier
 `spin` (1), `locked`, `lock_at` (la roue s'arrête, la route continue), `squeeze_at` (l'étrier serre), `pulse_at` (15
@@ -178,7 +211,9 @@ s 1,0-1,15` (zoom lent vers le sac). Deux plans types : pieds en haut (`feet` 1,
 - **Carte « À retenir »** : `"fin": {"type": "carte", "kicker": "REMEMBER", "text": "LIGNE 1\nLIGNE 2 (orange)", "dur": 2.0}`
   au lieu du carton noir.
 - `street` sait aussi : `light` (feu rouge, `light_x`, `green_at`), `off_at` (le moteur se coupe : vibration et fumée
-  s'arrêtent), `on_at` (il repart).
+  s'arrêtent), `on_at` (il repart) ; et depuis le 31/10 le **plein jour** : `daylight` keys 0 → 1 (ciel bleu, soleil, façades
+  claires, fenêtres éteintes, combinable avec `dawn` pour une journée qui avance) et `snow: false` (trottoir gris, toits
+  et sapins nus, pelouse, pas de flocons).
 
 ### Indicateurs (au-dessus de tous les plans)
 - `watch` : `at`, `out`, `hide [[at, out]…]`, `keys [{at, x, y, s}]`, `runs [{at, from, to, dur, label, q, ok, color, ease}]`.

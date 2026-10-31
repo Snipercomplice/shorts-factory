@@ -69,9 +69,11 @@
         "on_at": { "type": "time", "doc": "le moteur repart : petite secousse, la fumée revient" },
         "light": { "type": "bool", "default": false, "doc": "feu tricolore rouge devant la voiture" },
         "light_x": { "type": "number", "default": 880 },
-        "green_at": { "type": "time", "doc": "le feu passe au vert" }
+        "green_at": { "type": "time", "doc": "le feu passe au vert" },
+        "daylight": { "type": "keys", "doc": "[{at, v, dur}] 0 nuit (défaut) → 1 plein jour : ciel bleu, soleil, façades claires, fenêtres éteintes (31/10) ; combinable avec dawn" },
+        "snow": { "type": "bool", "default": true, "doc": "false = pas de neige : trottoir gris, toits et sapins nus, pelouse, pas de flocons" }
       },
-      "reperes": "voiture au sol y 1430, pot à gauche ; cadrer x 330-540 y 1240 s 1,2-1,9"
+      "reperes": "voiture au sol y 1430, pot à gauche ; cadrer x 330-540 y 1240 s 1,2-1,9 ; plein jour = daylight [{at: 0, v: 1}] + snow false"
     },
     "cutaway": {
       "verbe": "regarder sous le capot : moteur froid (cyan) → neutre → chaud (orange), huile qui circule",
@@ -124,9 +126,14 @@
         "buzz_at": { "type": "time", "doc": "la pédale vibre à 15 Hz (l'ABS travaille)" },
         "lift_at": { "type": "times", "doc": "[t…] le pied se lève : patin orange + étiquette NO BRAKING" },
         "lift_dur": { "type": "number", "default": 0.45 },
-        "lift_label": { "type": "string", "default": "NO BRAKING" }
+        "lift_label": { "type": "string", "default": "NO BRAKING" },
+        "max_angle": { "type": "number", "default": 16, "doc": "course normale de la pédale en degrés (press 1)" },
+        "sink_at": { "type": "time", "doc": "la pédale cède mollement jusqu'au tablier (freins qui lâchent, ép. 17) : patin orange + étiquette sink_label" },
+        "sink_dur": { "type": "number", "default": 0.7 },
+        "sink_angle": { "type": "number", "default": 34, "doc": "angle atteint au fond de la course (le patin touche le tablier)" },
+        "sink_label": { "type": "string", "default": "TO THE FLOOR" }
       },
-      "reperes": "axe (640, 340), patin (610, 966), étiquette y 1150 ; cadrer x 470-560 y 900-980 s 1,0-1,35"
+      "reperes": "refonte 31/10 : bas d'habitacle complet (dessous du tableau de bord y 220-370, tablier incliné à droite, plancher y 1090, accélérateur x 900), jambe en jean depuis la gauche, chaussure talon au sol. Axe (640, 340), patin (610, 966), étiquettes y 1150 ; cadrer x 470-560 y 900-980 s 1,0-1,35"
     },
     "wheel": {
       "verbe": "tourner, se bloquer, être serrée par l'étrier (roue + disque en gros plan, route qui défile)",
@@ -188,6 +195,56 @@
       },
       "reperes": "hanche (400, 1100), genou au sol (700, 1070) / en haut (660, 790), trappe du sac (965, 1030), sac gonflé centre (780, 820) r 235×205, étiquette y 380 ; cadrer x 560-620 y 950-1000 s 1,0-1,15 (zoom lent vers le sac)"
     },
+    "station": {
+      "verbe": "faire le plein, le carburant qui monte de la cuve enterrée, le compteur qui tourne, la chaleur de l'après-midi (station-service en coupe : auvent, pompe à gauche, voiture crème à droite, cuve sous le sol)",
+      "bouge_seul": false,
+      "params": {
+        "nozzle_at": { "type": "time", "doc": "le pistolet quitte la pompe et entre dans la trappe de la voiture (0,9 s)" },
+        "flow_at": { "type": "time", "doc": "le carburant circule : tirets orange dans le tuyau de la cuve et le flexible, compteur $ qui défile, niveau de cuve qui baisse" },
+        "price_rate": { "type": "number", "default": 1.1, "doc": "$ par seconde au compteur" },
+        "level": { "type": "keys", "doc": "[{at, v, dur}] niveau de la cuve 0-1 (0,7)" },
+        "hour": { "type": "keys", "doc": "[{at, v, dur}] 0 matin frais (soleil bas à gauche) → 1 après-midi (soleil haut, plus gros)" },
+        "heat_at": { "type": "time", "doc": "l'air tremble au-dessus du bitume (ondes orange)" },
+        "tank_label": { "type": "string", "doc": "étiquette crème juste au-dessus de la cuve (y 1284) (« 55°F ALL DAY »)" },
+        "tank_label_at": { "type": "time" },
+        "label": { "type": "string", "doc": "étiquette haute crème (x 540 y 380)" },
+        "label_at": { "type": "time" },
+        "cut": { "type": "bool", "default": true, "doc": "false = sol plein, pas de coupe" },
+        "car_x": { "type": "number", "default": 330 },
+        "car_scale": { "type": "number", "default": 0.62 }
+      },
+      "reperes": "sol de la station y 1200 ; pompe x 90-270 y 820-1200 (écran (180, 940)) ; voiture x 330-826, trappe (384, 1120) ; cuve centre (540, 1430) 680 × 220 ; cadrer x 540 y 960-1000 s 1,0 (tout), x 540 y 1380 s 1,3 (la cuve), x 260 y 1000 s 1,5 (pistolet et compteur). Fond jour par défaut, day:false = nuit"
+    },
+    "rain": {
+      "verbe": "rouler sous la pluie, évacuer l'eau par les rainures, glisser sur l'eau (aquaplaning), reprendre le contact (gros plan de profil du pneu avant, route mouillée)",
+      "bouge_seul": true,
+      "params": {
+        "speed": { "type": "number", "default": 700, "doc": "px/s : route qui défile, pluie penchée, coin d'eau devant le pneu plus gros" },
+        "depth": { "type": "number", "default": 14, "doc": "épaisseur de la pellicule d'eau (px)" },
+        "tread": { "type": "number", "default": 1, "doc": "profondeur des sculptures 0 (lisse, usé) → 1 (neuf) : jets d'évacuation plus ou moins forts" },
+        "rain": { "type": "number", "default": 1, "doc": "intensité de la pluie 0-1" },
+        "plane_at": { "type": "time", "doc": "aquaplaning : le coin d'eau passe sous le pneu, qui se soulève (film cyan entre gomme et route), tourne dans le vide ; cercle orange au contact + label" },
+        "grip_at": { "type": "time", "doc": "le pneu retombe sur la route" },
+        "label": { "type": "string", "default": "NO GRIP", "doc": "orange, y 380 ; apparaît seul à l'aquaplaning si label_at absent" },
+        "label_at": { "type": "time" }
+      },
+      "reperes": "roue centre (540, 820) r 300, contact (540, 1120), coin d'eau devant à droite ; cadrer x 540 y 900 s 1,0 (roue entière), x 600 y 1080 s 1,8 (le contact). Fond gris pluie, day:false = nuit"
+    },
+    "rear": {
+      "verbe": "suivre une voiture de nuit, ne pas la voir (feux arrière éteints), la découvrir trop tard, freiner (vue arrière, route en perspective)",
+      "bouge_seul": true,
+      "params": {
+        "tail": { "type": "keys", "doc": "[{at, v, dur}] feux arrière 0 éteints → 1 allumés (défaut 1)" },
+        "drl": { "type": "bool", "default": true, "doc": "les feux de jour AVANT éclairent la route au-delà de la voiture (lueur crème) : l'avant éclaire, l'arrière est noir" },
+        "reveal_at": { "type": "time", "doc": "nos phares atteignent la voiture : la silhouette noire sort de la nuit en 0,8 s" },
+        "brake_at": { "type": "time", "doc": "feux stop (plus forts, halo)" },
+        "brake_dur": { "type": "number", "doc": "durée des feux stop (défaut : jusqu'à la fin du plan)" },
+        "speed": { "type": "number", "default": 0.5, "doc": "défilement des tirets (cycles/s)" },
+        "label": { "type": "string", "default": "NO TAIL LIGHTS" },
+        "label_at": { "type": "time" }
+      },
+      "reperes": "point de fuite (540, 760), voiture centre (540, 1120) largeur 540, feux (340/740, 1075), étiquette y 380 ; cadrer x 540 y 960 s 1,0-1,2. Nuit uniquement"
+    },
     "endcard": {
       "verbe": "carton noir final (ajouté par make_episode via fin, ne pas l'écrire dans plans)",
       "bouge_seul": false,
@@ -237,6 +294,12 @@
       "phone.send_at": { "sfx": "whoosh", "file": "list_pops_whoosh_light_pop", "gain": 0.45, "offset": 0.05 },
       "cabin.crash_at": { "sfx": "impact", "gain": 0.5 },
       "cabin.fire_at": { "sfx": "pop", "gain": 0.45, "offset": 0.05 },
+      "pedal.sink_at": { "sfx": "pop", "gain": 0.35, "offset": 0.3 },
+      "station.nozzle_at": { "sfx": "click", "gain": 0.35, "offset": 0.8 },
+      "station.flow_at": { "sfx": "tick", "gain": 0.3 },
+      "rain.plane_at": { "sfx": "whoosh", "gain": 0.4, "offset": -0.1 },
+      "rear.reveal_at": { "sfx": "riser", "gain": 0.35, "dur": 0.8 },
+      "rear.brake_at": { "sfx": "impact", "gain": 0.4 },
       "pic": [{ "sfx": "riser", "offset": -1.0, "dur": 1.0, "gain": 0.45 }, { "sfx": "impact", "offset": 0.1, "gain": 0.45 }]
     }
   },
