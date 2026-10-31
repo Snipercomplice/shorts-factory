@@ -253,8 +253,10 @@ def check_text(script, words, voice_end, ep_dir, R, run_script=True):
     if buts > 1:
         R.alert("texte", f"{buts} « but » (une seule bascule)")
     last = script["lines"][-1]["text"]
-    if not re.search(r"\bsend (it|this)\b.*\bto (someone|anyone|a friend|your)\b", last, re.I):
-        R.alert("texte", f"dernière phrase sans appel au partage « send it to someone who… » : « {last} »")
+    if script.get("fin") == "implicite":
+        R.ok("texte", "fin implicite (brief §2 bis, test A/B 31/10) : la dernière phrase donne un rôle au spectateur ou retombe sur la personne")
+    elif not re.search(r"\bsend (it|this)\b.*\bto (someone|anyone|a friend|your)\b", last, re.I):
+        R.alert("texte", f"dernière phrase sans appel au partage « send it to someone who… » (ou script.json fin: \"implicite\") : « {last} »")
     if run_script:
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "check_script.py"), ep_dir], capture_output=True, text=True)
         for line in r.stdout.splitlines():
