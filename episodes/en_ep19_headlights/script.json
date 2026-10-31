@@ -1,0 +1,70 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur"
+ },
+ "voice_style": "conteur",
+ "style": "flat2d nuit : rue de nuit phares allumés (street), vue arrière de nuit avec la voiture en panne qui sort du noir trop tard (rear), graphe papier « où finit la lumière / où finit le freinage », vue de dessus qui freine trop tard (top)",
+ "title": "Why your headlights can't save you at 60",
+ "emotion": "inquiétude",
+ "moteur": "protéger",
+ "fin": "implicite",
+ "objection": "« I've driven at night for thirty years and never hit a thing. » Réponse dans la vidéo : la plupart des nuits il n'y a rien ; la nuit où il y a quelque chose, on s'arrête cent pieds trop loin.",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Clocks just went back."
+  },
+  {
+   "key": "scene",
+   "text": "Dark back road, sixty, low beams on."
+  },
+  {
+   "key": "preuve",
+   "text": "AAA tested it: halogen low beams quit at forty."
+  },
+  {
+   "key": "lumiere",
+   "text": "Your light ends a hundred and sixty feet out, and at sixty that's two seconds."
+  },
+  {
+   "key": "freinage",
+   "text": "Stopping takes three hundred feet, so you brake for a car you haven't seen yet."
+  },
+  {
+   "key": "ligne",
+   "text": "Low beams, low speed."
+  },
+  {
+   "key": "objection",
+   "text": "Most nights the road's empty. The night it isn't, you meet that car brakes still on."
+  },
+  {
+   "key": "cadeau",
+   "text": "Empty road? High beams, a quarter farther."
+  },
+  {
+   "key": "personne",
+   "text": "The one doing sixty every night? You're already picturing them."
+  }
+ ],
+ "facts": [
+  "« halogen low beams stop being safe at forty miles an hour » : AAA (2015, test AAA/ACE) : « halogen headlights, found in over 80 percent of vehicles on the road, may fail to safely illuminate unlit roadways at speeds as low as 40 mph » ; HID/LED +25 % mais insuffisants au-delà de 45 mph. https://www.autoguide.com/auto-news/2015/05/halogen-headlight-safety-degrades-past-40-mph.html et AAA Western & Central NY (1/11/2023) https://westerncentralnyaaa.com/blog/daylight-saving-ends-are-your-headlights-bright-enough (lus le 31/10).",
+  "« about a hundred and sixty feet » : portée utile des feux de croisement citée par les manuels du conducteur américains (160 ft, ex. AAA driver education ; Officer.com 180 ft https://officer.com/home/article/10233975/over-driving-your-headlights) ; AAA NY cite 300 ft pour la portée maximale d'un halogène : on prend la valeur basse des manuels, celle à laquelle on VOIT un obstacle sombre. Limite à dire en description.",
+  "« at sixty you eat that in under two seconds » : 60 mph = 88 ft/s ; 160 ft / 88 = 1,8 s.",
+  "« Stopping from sixty takes almost three hundred feet » : réaction 1,5 s × 88 ft/s = 132 ft + freinage mesuré 143 ft (Michigan State Police 2008, cité par Officer.com) = 275 ft ; manuels : ~300 ft à 60 mph.",
+  "« you meet it with the brakes still on » / « a hundred feet » (objection) : 275 − 160 ≈ 115 ft : on s'arrête ~100 ft au-delà de l'endroit où l'obstacle est apparu.",
+  "« High beams, a quarter farther » : AAA : les feux de route halogènes améliorent la distance de vision de 28 % en moyenne sans éclairage public.",
+  "« Clocks just went back » : fin de l'heure d'été aux États-Unis le dimanche 1er novembre 2026 à 2 h (premier dimanche de novembre) ; l'épisode sort le 1/11 à 7 h New York. Diffusion le dimanche 1/11 à 7 h New York, quelques heures après le changement d'heure : « just went back » reste vrai toute la semaine.",
+  "Grille de partage : S3 (personne ne sait que ses feux de croisement sont trop courts à 40 mph) E3 (geste : vitesse et feux de route) D3 (celui qui roule vite la nuit) I3 (la voiture qui sort du noir) = 12/12. Catalogue : scène rear faite pour l'ép. feux arrière éteints (non produit) ; mécanisme non traité. Émotion : inquiétude ; moteur : protéger.",
+  "Limite (description) : chiffres pour des halogènes (80 % du parc) sur route sans éclairage ; LED/HID portent ~25 % plus loin ; 160 ft = portée utile des manuels, la portée maximale mesurée va jusqu'à 300 ft."
+ ],
+ "hooks": [
+  "Clocks just went back.",
+  "Your low beams quit at forty miles an hour, and you're doing sixty."
+ ],
+ "description_question": "Do you drive faster than 40 mph on unlit roads with low beams?",
+ "notes_montage": "Rue de nuit, phares qui s'allument, départ. Vue arrière : route noire, voiture en panne invisible, nos phares la révèlent trop tard, feux stop. Graphe papier : bande « LIGHT ENDS 160 FT », courbe distance d'arrêt qui passe la bande à 40 mph, repère 60 mph. Vue de dessus : freinage trop tard, impact (pic, silence avant). Vue arrière : révélation précoce (feux de route). Rue de nuit : la voiture part (la personne). Carte REMEMBER."
+}

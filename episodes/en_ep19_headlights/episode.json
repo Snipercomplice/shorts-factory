@@ -1,0 +1,748 @@
+{
+ "id": "en_ep19_headlights",
+ "title": "Why your headlights can't save you at 60",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "personne",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 190,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "label": "FT OF LIGHT"
+    },
+    {
+     "at": {
+      "word": "hundred",
+      "line": "lumiere"
+     },
+     "from": 0,
+     "to": 160,
+     "dur": 1.0,
+     "ok": true,
+     "label": "160 FT LIT"
+    },
+    {
+     "at": {
+      "word": "three",
+      "line": "freinage"
+     },
+     "from": 160,
+     "to": 300,
+     "dur": 1.2,
+     "ok": false,
+     "label": "STOP: 300 FT"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "preuve",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "lumiere",
+      "offset": -0.1
+     }
+    },
+    {
+     "at": {
+      "word": "so",
+      "line": "freinage",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "objection",
+      "offset": -0.1
+     }
+    },
+    {
+     "at": {
+      "line": "cadeau",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "personne",
+      "offset": -0.2
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": {
+     "word": "dark",
+     "line": "scene"
+    },
+    "out": {
+     "line": "preuve",
+     "offset": -0.15
+    },
+    "text": "DARK ROAD · 60 MPH",
+    "ink": "orange",
+    "x": 540,
+    "y": 470,
+    "size": 62
+   },
+   {
+    "at": {
+     "word": "Low",
+     "line": "ligne"
+    },
+    "out": {
+     "line": "objection",
+     "offset": -0.15
+    },
+    "text": "LOW BEAMS, LOW SPEED",
+    "ink": "cream",
+    "x": 540,
+    "y": 470,
+    "size": 62
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "street",
+    "lights_at": {
+     "word": "low",
+     "line": "scene"
+    },
+    "drive_at": {
+     "word": "on",
+     "line": "scene",
+     "end": true
+    },
+    "follow": true,
+    "speed": 260,
+    "accel": 1.2,
+    "car_x": 140,
+    "car_scale": 1,
+    "snow": false,
+    "seed": 7,
+    "cam": [
+     {
+      "at": 0,
+      "x": 440,
+      "y": 1240,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "sixty",
+       "line": "scene"
+      },
+      "x": 500,
+      "y": 1240,
+      "s": 1.55,
+      "dur": 2.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "preuve",
+     "offset": -0.1
+    },
+    "kind": "rear",
+    "tail": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "drl": false,
+    "speed": 1.0,
+    "label": "AAA TEST · 40 MPH",
+    "label_at": {
+     "word": "forty",
+     "line": "preuve"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "halogen",
+       "line": "preuve"
+      },
+      "x": 540,
+      "y": 940,
+      "s": 1.12,
+      "dur": 2.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "lumiere",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "SPEED →",
+    "y_label": "FEET",
+    "band": {
+     "at": {
+      "word": "hundred",
+      "line": "lumiere"
+     },
+     "label": "LIGHT ENDS · 160 FT",
+     "right": true
+    },
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.33,
+        0.2
+       ],
+       [
+        0.5,
+        0.33
+       ],
+       [
+        0.66,
+        0.5
+       ],
+       [
+        1.0,
+        0.9
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "Stopping",
+       "line": "freinage"
+      },
+      "dur": 2.6,
+      "ease": "in",
+      "label": "TO STOP · 300 FT",
+      "lx": -460,
+      "ly": -30,
+      "label_at": {
+       "word": "so",
+       "line": "freinage"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.5,
+      "label": "40 MPH",
+      "at": {
+       "word": "forty",
+       "line": "preuve",
+       "end": true
+      }
+     },
+     {
+      "x": 0.75,
+      "label": "60 MPH",
+      "at": {
+       "word": "two",
+       "line": "lumiere"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "Stopping",
+       "line": "freinage"
+      },
+      "x": 560,
+      "y": 900,
+      "s": 1.06,
+      "dur": 2.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "so",
+     "line": "freinage",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 900,
+    "dec": 560,
+    "y_obs": 520,
+    "y_start": 1900,
+    "label_y": 330,
+    "brake_at": {
+     "word": "brake",
+     "line": "freinage"
+    },
+    "label_at": {
+     "word": "haven",
+     "line": "freinage"
+    },
+    "lanes": [
+     {
+      "x": 540,
+      "w": 460,
+      "mode": "abs",
+      "label": "TOO LATE",
+      "size": 56
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "seen",
+       "line": "freinage"
+      },
+      "x": 540,
+      "y": 900,
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "word": "speed",
+       "line": "ligne"
+      },
+      "v": 0.45,
+      "dur": 0.8
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 980,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "speed",
+       "line": "ligne"
+      },
+      "x": 560,
+      "y": 1000,
+      "s": 1.18,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "objection",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "lights_at": 0,
+    "drive_at": 0,
+    "follow": true,
+    "speed": 520,
+    "accel": 3.0,
+    "car_x": 140,
+    "car_scale": 1,
+    "snow": false,
+    "seed": 11,
+    "tint": "dim",
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1240,
+      "s": 1.2
+     },
+     {
+      "at": {
+       "word": "empty",
+       "line": "objection"
+      },
+      "x": 520,
+      "y": 1240,
+      "s": 1.45,
+      "dur": 1.8
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "it",
+     "line": "objection",
+     "offset": -0.15
+    },
+    "kind": "rear",
+    "tail": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "drl": false,
+    "speed": 1.6,
+    "reveal_at": {
+     "word": "isn't",
+     "line": "objection"
+    },
+    "brake_at": {
+     "word": "meet",
+     "line": "objection"
+    },
+    "brake_dur": 2.0,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "meet",
+       "line": "objection"
+      },
+      "x": 540,
+      "y": 920,
+      "s": 1.25,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "cadeau",
+     "offset": -0.1
+    },
+    "kind": "rear",
+    "tail": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "drl": false,
+    "speed": 0.8,
+    "reveal_at": {
+     "word": "High",
+     "line": "cadeau"
+    },
+    "label": "HIGH BEAMS · +28 %",
+    "label_at": {
+     "word": "quarter",
+     "line": "cadeau"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 800,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "quarter",
+       "line": "cadeau"
+      },
+      "x": 540,
+      "y": 870,
+      "s": 1.05,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "personne",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "lights_at": 0,
+    "drive_at": {
+     "word": "sixty",
+     "line": "personne"
+    },
+    "follow": false,
+    "speed": 820,
+    "accel": 2.0,
+    "car_x": 140,
+    "car_scale": 1,
+    "snow": false,
+    "seed": 3,
+    "flip": true,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "quarter",
+       "line": "cadeau"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 0.92,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "personne",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "LOW BEAMS, LOW SPEED.\nEMPTY ROAD: HIGH BEAMS ON.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk270_shark_thank_44-89s",
+   "peak_in_file": 18,
+   "peak_at": {
+    "word": "seen",
+    "line": "freinage"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "seen",
+    "line": "freinage",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 27.1,
+    "gain": 0.12
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "on",
+     "line": "scene",
+     "end": true,
+     "offset": -0.2
+    },
+    "gain": 0.35,
+    "file": "car_fast_drive_by",
+    "dur": 2.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "low",
+     "line": "scene",
+     "offset": -0.2
+    },
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "chime",
+    "at": {
+     "word": "hundred",
+     "line": "lumiere"
+    },
+    "gain": 0.7,
+    "file": "ui_page_chime"
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "haven",
+     "line": "freinage",
+     "offset": 0.2
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.35,
+    "file": "car_fast_drive_by",
+    "dur": 2.0
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "isn't",
+     "line": "objection"
+    },
+    "gain": 0.35,
+    "dur": 0.8
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "meet",
+     "line": "objection"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "High",
+     "line": "cadeau"
+    },
+    "gain": 0.35,
+    "dur": 0.8
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "sixty",
+     "line": "personne",
+     "offset": -0.2
+    },
+    "gain": 0.35,
+    "file": "car_fast_drive_by",
+    "dur": 2.0
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "seen",
+     "line": "freinage",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "seen",
+     "line": "freinage",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "line": "lumiere",
+     "offset": -0.15
+    },
+    "gain": 0.4
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 31.16,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
