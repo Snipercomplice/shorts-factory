@@ -1,6 +1,6 @@
 # Brief unique : produire un épisode « Under the Hood » de bout en bout
 
-Version 2.3 · 31/10/2026 (v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description, h 31/10 ; v2.3 = 4 plans nouveaux par épisode, h 31/10) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
+Version 2.4 · 31/10/2026 (v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
 mise en scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
 exception : une nouvelle consigne écrite de h dans le fil.
 
@@ -55,11 +55,11 @@ Confiance moyenne : deux épisodes seulement ; recaler les notes au bilan du 06/
 | Temps | Rôle | Ce que dit la voix | Ce que montre l'écran |
 |---|---|---|---|
 | 0-3 s | Accroche | Une phrase parlée, concrète, avec l'enjeu pour « you » | **Le premier cadre se comprend SANS le son** (règle 1) : le sujet ET la tension visibles à 0 s (la voiture qui pile, la roue qui bloque, la jauge qui monte), un texte court en gros ; plus de la moitié des lectures démarrent sans son, la décision de balayer se prend en 1,4-2,3 s. Contrôle planche : l'image 0 s est jugée sous-titre caché (§7 A0). Rien d'autre d'écrit avant d'être dit |
-| 3-5 s | Fausse intuition | Ce que « you » croit, dit comme une évidence partagée (« You'd think… », « Most drivers… ») : le spectateur prend parti dans sa tête | L'indicateur (§4.3) montre l'état attendu en blanc : c'est le pari du spectateur |
+| 3-5 s | Fausse intuition JOUÉE | Une personne fait le geste dans la scène (« your foot resting on the brake the whole way down ») : le spectateur se reconnaît et parie en silence. Jamais « You'd think » deux épisodes de suite (§2 bis, règle 7) | L'indicateur (§4.3) montre l'état attendu en blanc : c'est le pari du spectateur |
 | 5-8 s | Le chiffre | Le chiffre surprenant qui contredit l'intuition, traduit pour « you » | L'indicateur bascule sur le mot ; révélation avant 8 s |
 | 8-20 s | Les étapes | Le mécanisme, une étape par phrase, une seule bascule « but » | Une étape = un plan = un verbe visible ; barre d'étapes |
 | 20-25 s | Verdict | La règle à retenir, en une phrase | Image fixe ≥ 2 s, A et B côte à côte si « A ou B ? » (l'image qu'on enregistre) |
-| fin | Suite | « And next time, <question-titre exacte de l'épisode suivant>? » | « NEXT: » + la question, plan le plus spectaculaire |
+| fin | Rôle | La fin donne un rôle au spectateur (« you've got one sentence to fix it ») ou retombe sur la personne de la règle 2 ; en alternance un épisode sur deux : « Send this to someone who <geste> » (test A/B, 31/10) | La personne visée ou le geste, plan le plus parlant |
 
 **Interaction subtile** (h, 29/10 : « ok intuition », « faut les faire interagir subtilement ») : on ne donne aucun
 ordre au spectateur ; il parie en silence (intuition), découvre qu'il avait tort (chiffre), vérifie au verdict. Moyens :
@@ -74,6 +74,34 @@ phrases `lines_tiktok` (une preuve chiffrée en plus), fait **après** le verdic
 rendre deux fois une direction refusée. La question oui/non (vécu du spectateur) va en description (dernière
 ligne) et en 1er commentaire posté par la tournée (YouTube et Instagram), jamais dans la vidéo. Pas d'épinglage :
 aucune API ne le permet et h ne fait plus ce geste (31/10).
+
+## 2 bis. Écriture qui donne envie d'écouter, de comprendre et de partager (h, 31/10 : « drastiquement », « subliminal », « plus profond, plus factuel, plus charismatique »)
+
+Diagnostic du 31/10 : % regardé Instagram 71 % (ép. 7) → 31 % (ép. 16) pendant que l'image s'améliorait ; neuf textes de
+suite avec le même moule (« You'd think », « But + chiffre », « Send this to someone who »). Recherche :
+`recherche/viralite_psychologie_exemples_2026-10-31.md` (moteurs du partage : paraître, émotion activante, utilité,
+clin d'œil à un proche, protéger ; Berger 2014, Berger & Milkman 2012, Brady 2017, Muller 2008, Mosseri 2024) et
+`recherche/ecriture_envie_partager_2026-10-31.md` (réécritures). Contrôle : `tools/check_script.py` section « envie ».
+
+Avant d'écrire, deux mots en tête de `script.json` (`emotion`, `moteur`) : l'émotion activante visée (étonnement,
+inquiétude, amusement ; jamais tristesse ni calme) et le moteur de partage (paraître malin, protéger un proche, clin d'œil).
+
+Les onze règles (elles s'ajoutent au §3, qui reste en vigueur) :
+1. **Une scène, pas un sujet.** La 1re phrase met « you » quelque part, en train de faire le geste, au présent. Le mécanisme arrive dans la scène, jamais avant.
+2. **Une personne dans le texte.** Le proche qui fait le geste existe dans les mots (« the one who rides the brake every ski trip », « whoever kicks their feet up on the dash »).
+3. **Une ligne à répéter**, 7 mots ou moins, vraie, qu'on redit au dîner (« Hot brakes are soft brakes. »).
+4. **Un sourire par épisode** : une exagération juste, une pique tendre, une image familière. Jamais un gag.
+5. **Le cadeau** : le geste à changer dit comme un copain mécano, avec son bénéfice immédiat.
+6. **Rythme de parole** : une longue puis deux courtes ; respiration avant le chiffre ; un mot refrain.
+7. **Zéro moule visible** : les deux premiers mots des phrases 1-2 et la dernière phrase ne reprennent aucun des 5 derniers épisodes (ALERTE) ; trois formes tournent (vécu, pari, enquête).
+8. **La fin donne un rôle** (voir tableau §2) ; « Send this to someone who » un épisode sur deux, pour mesurer.
+9. **La preuve dans la phrase** : le chiffre clé vient avec sa source dite en trois mots (« in NHTSA's tests », « trauma surgeons call it »).
+10. **Répondre à l'objection sarcastique avant qu'on l'écrive** : `objection` dans `script.json` = le commentaire moqueur le plus probable ; une phrase de la vidéo y répond.
+11. **Une voix qui sait** : pas de « can », « might », « some say », « maybe » ; le conteur affirme, chiffre à l'appui, et dit ce qu'il ferait lui.
+
+Mesure : partages pour 1 000 vues Instagram à J+2 (base 31/10 : médiane 1,3 ‰, meilleur 3,3 ‰), % regardé,
+enregistrements. Cible sur 6 épisodes : médiane ≥ 3 ‰ et % regardé ≥ 50 %. Sous 2 ‰ après 6 épisodes, on revient
+au tableau §2 seul et on cherche ailleurs. Le juge planche/vidéo note aussi les règles 1, 2, 3, 9, 10 (0/1).
 
 ## 3. Écriture orale (vérifier avant la voix ; `tools/check_script.py` doit sortir 0 ALERTE)
 
@@ -175,6 +203,8 @@ y 1370, largeur ≤ 600 px / 16 caractères (défaut de `make_episode.py`), éti
 à y 850 (corrections du 30/10 : l'ép. 10 publié avait 4 textes sous les bandes de l'interface).
 
 ### 4.5 Variété : chaque épisode a une chose qu'aucun autre n'a (règle 12, ajoutée en v2)
+
+**31/10 soir (h : « beaucoup de plans se ressemblent » malgré les 4 plans « nouveaux ») :** un miroir, une teinte ou la pluie sur la même scène restent la même image pour l'œil. En plus des 4 plans nouveaux au sens de `plans_vus.py`, chaque épisode a **au moins 2 plans vraiment nouveaux** : scène ou action jamais vue dans les 10 derniers épisodes (coupe du mécanisme de l'épisode, scène vécue de la règle 1 du §2 bis). `plans_vus.py` les compte à part (« vraiment nouveaux ») ; sous 2, la routine dessine la scène manquante (consigne point 1 bis, 40 k tokens) avant de rendre.
 YouTube démonétise une chaîne entière pour « contenu inauthentique » (15/07/2025) quand les vidéos sont « produites en
 série avec des différences superficielles » ; l'IA est autorisée, la bibliothèque figée est le risque. Donc, par épisode :
 - **une chose neuve** : une scène de la bibliothèque jamais utilisée, une scène neuve (codée par Fable, ≈ 30 k tokens,

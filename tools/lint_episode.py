@@ -324,6 +324,13 @@ def check_variete(dec, ep_dir, R):
                 f". Idées : python3 tools/plans_vus.py {ep_dir} --idees ; leviers SCENES.md §4 bis")
     else:
         R.ok("variété", msg)
+    vn = plans_vus.vraiment_nouveaux(dec, ep_dir)
+    need2 = L.get("plans_vraiment_nouveaux_min", 2)
+    if len(vn) < need2:
+        R.warn("variété", f"{len(vn)} plan(s) vraiment nouveau(x) (scène ou action jamais vue dans les 10 derniers) ; brief §4.5 en veut {need2} : "
+               "dessiner la scène du mécanisme ou de la scène vécue (consigne point 1 bis) avant de rendre")
+    else:
+        R.ok("variété", f"{len(vn)} plan(s) vraiment nouveau(x) : " + "; ".join(plans_vus.label(q) for q in vn))
     for s, n in plans_vus.repeats(dec):
         R.warn("variété", f"même plan ×{n} dans l'épisode : {plans_vus.label(s)}")
 
