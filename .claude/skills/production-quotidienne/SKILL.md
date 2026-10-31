@@ -74,7 +74,7 @@ Extraire 4 images (0,3 s, l'accroche, la relance du milieu, la fin) avec ffmpeg 
 - Suivre `.claude/skills/metadonnees-short/SKILL.md` : `publication.md` (à relire) **et** `publication.json` (lu par l'envoi automatique).
 - Écrire `episodes/<id>/statut.json` : `{ "etape": "script" }`.
 - Mettre le sujet à `"statut": "script", "episode": "<id>"` dans `production/sujets.json`.
-- Les créneaux sont attribués plus tard, à la validation du texte (`python3 tools/planning.py --assigner`), pour qu'un texte refusé ne laisse pas de trou dans le calendrier. Indiquer dans le rapport les 2 prochains créneaux libres (`python3 tools/planning.py --libres 2`).
+- Les créneaux sont attribués plus tard, à la validation du texte (`python3 tools/planning.py --assigner`), pour qu'un texte refusé ne laisse pas de trou dans le calendrier. Indiquer dans le rapport les 3 prochains créneaux libres (`python3 tools/planning.py --libres 3`).
 
 ## 6. Livrer
 
@@ -92,7 +92,7 @@ Terminer par un résumé de 5 lignes au plus : ce qui est prêt, ce qui attend l
 - Générer une voix ElevenLabs (facturé) ou relancer une génération pour réessayer.
 - Écrire `texte_valide` ou `video_validee` sans message de l'utilisateur.
 - Publier, ou passer une vidéo en public.
-- Monter au-delà de `shorts_par_jour` (`config/publication.json`) : le palier suivant se décide au bilan à 2 semaines.
+- Monter au-delà de `shorts_par_jour` (`config/publication.json`, 3 depuis le 31/10) : YouTube ne pousse pas un 4e Short dans la même journée américaine (rafale du 30/10).
 
 ## 7. Après publication (à chaque passage, avant de produire)
 

@@ -3,30 +3,31 @@
   "langue": "en",
   "fuseau_audience": "America/New_York",
   "fuseau_utilisateur": "Europe/Paris",
-  "shorts_par_jour": 1,
+  "shorts_par_jour": 3,
   "creneaux": [
     {
       "id": "A",
-      "heure": "12:00",
-      "pourquoi": "pause de midi sur la côte Est, 9 h sur la côte Ouest : le short a l'après-midi américain pour trouver son premier public"
+      "heure": "07:00",
+      "pourquoi": "trajet du matin côte Est (13 h Paris, 12 h jusqu'au 1/11) ; l'ép. 11 sortie à 7 h 29 NY a fait le meilleur départ IG (2 658 vues en 4 h) et ~1 100 vues YT"
     },
     {
       "id": "B",
-      "heure": "19:00",
-      "pourquoi": "début de soirée sur la côte Est (pic d'usage mobile), 16 h côte Ouest, 0 h-1 h à Paris : rien ne se télescope avec A"
+      "heure": "12:00",
+      "pourquoi": "pause de midi côte Est, 9 h côte Ouest (18 h Paris, 17 h jusqu'au 1/11) ; ép. 12 (11 h NY) et 13 (13 h NY) ~1 000-1 100 vues YT"
+    },
+    {
+      "id": "C",
+      "heure": "17:00",
+      "pourquoi": "sortie du travail côte Est, 14 h côte Ouest (23 h Paris, 22 h jusqu'au 1/11) ; reste dans la même journée américaine que A et B, la tournée Mac publie encore IG (ép. 15 sortie à 22 h 03)"
     }
   ],
-  "ecart_minimum_heures": 6,
-  "debut": "2026-10-23",
+  "ecart_minimum_heures": 5,
+  "debut": "2026-10-31",
   "palier": {
-    "actuel": "1 par jour (créneau A) du 23/10 au 30/10, décision de h le 23/10 16h42Z (fil /watch)",
-    "suivant": "2 par jour (créneaux A et B) à partir du 31/10, seulement si « regardé (vs balayé) » ≥ 70 % dans YouTube Studio ; puis 3 par jour seulement si le bilan à 2 semaines est au vert (strategie/bilan_2_semaines.md)",
-    "condition_suivant": {
-      "indicateur": "regardé vs balayé (YouTube Studio)",
-      "seuil": 0.7,
-      "au_plus_tot": "2026-10-31"
-    },
-    "plafond_sans_revue": 4
+    "actuel": "3 par jour (A, B, C) sur YouTube, Instagram et Facebook depuis le 31/10, décision de h le 31/10 01:40 Paris (« 3 shorts/jour partout »)",
+    "pourquoi": "rafale du 30/10 : sur YouTube, seuls les 3 premiers Shorts de la journée américaine ont été poussés (ép. 11-13 ≈ 1 100 vues ; ép. 14-15 ≈ 4 ; ép. 10, 4e du 29/10 NY, 15) ; Instagram sans cannibalisation visible. Donc 3 créneaux dans la même journée de New York, jamais un 4e",
+    "redescendre": "si sur 7 jours la médiane des vues par vidéo (IG J+2, YT) baisse de plus de 30 % par rapport aux 7 épisodes précédents, ou la durée moyenne regardée de plus de 15 % (recherche/rythme_publication_2026-10-30.md)",
+    "plafond_sans_revue": 3
   },
   "youtube": {
     "categoryId": "2",
