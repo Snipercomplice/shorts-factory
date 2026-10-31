@@ -28,6 +28,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 ## Arborescence
 
 ```
+bibliotheque/     toute la documentation (dépôt + dossier projet) triée par catégorie : INDEX.md ; contrôle tools/bibliotheque.py
 .github/workflows publication sans le Mac (publier.yml, GitHub Actions)
 .claude/skills/   méthodes réutilisables (écriture, métadonnées, production quotidienne, analyse, commentaires)
 config/           créneaux et cadence de publication (publication.json)
@@ -43,6 +44,10 @@ third_party/      code tiers repris, avec sa licence
 tools/            scripts : contrôle des textes, voix, calage, chaîne fixe (make_episode, lint_episode, planche, qa_video, test_chaine_fixe), mixage, export, planning, publication
 mesures/          métriques d'usine (tokens, temps, reprises par épisode)
 ```
+
+## Documentation
+
+[bibliotheque/INDEX.md](bibliotheque/INDEX.md) : chaque document du projet (brief, recherches, plans, modes d'emploi, son, marque) rangé par catégorie (sujets, écriture et accroches, viralité, montage, son, voix, automatisation, publication, analyse, outils évalués, marque, archives), sans déplacer les fichiers. `python3 tools/bibliotheque.py` liste les documents non classés et les liens morts (code 1) ; `--publier` recopie la bibliothèque dans `/mnt/project-files/bibliotheque/` pour la lire dans l'app.
 
 ## Produire un épisode
 

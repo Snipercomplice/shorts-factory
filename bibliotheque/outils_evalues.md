@@ -1,0 +1,21 @@
+# Outils évalués
+
+Outils, dépôts et guides tiers déjà jugés : ne pas refaire l'évaluation. Licence d'usage commercial vérifiée avant toute adoption (tableau du [README](../README.md#licences-des-briques)). [← index](INDEX.md)
+
+| Document | Verdict |
+|---|---|
+| [8 outils de motion design pour Claude Code](/mnt/project-files/recherche/outils_motion_design.md) | HyperFrames retenu, Remotion écarté (licence) (19/10) |
+| [OpenMontage, Muse, 5 plugins](/mnt/project-files/recherche/openmontage_muse_plugins.md) | écartés (23/10) |
+| [video-agent-skills (Melvynx)](/mnt/project-files/recherche/video_agent_skills_melvyn.md) | MIT, idées reprises (20/10) |
+| [claude-video /watch, skill-creator](/mnt/project-files/recherche/claude_video_gemini_skill_creator.md) | /watch retenu pour analyser des vidéos (22/10) |
+| [instagram-agent-skill](/mnt/project-files/recherche/instagram_agent_skill.md) | MIT, extrait copié dans [third_party](../third_party/instagram-agent-skill/README.md) (20/10) |
+| [Ruflo](/mnt/project-files/recherche/ruflo.md) | écarté (19/10) |
+| [MiniMax H3](/mnt/project-files/recherche/minimax_h3.md) | écarté : licence interdit UE/US (21/10) |
+| [Graphify](/mnt/project-files/recherche/graphify.md) | ne pas installer (28/10) |
+| [Karpathy sur GitHub](/mnt/project-files/recherche/karpathy_github.md) | rien à installer, idée garder/jeter reprise (30/10) |
+| [Higgsfield / 2e chaîne IA](/mnt/project-files/recherche/higgsfield_2e_chaine_2026-10-31.md) | pas de 2e chaîne ; test de plans IA après le bilan (31/10) |
+| [La Fabrik](/mnt/project-files/recherche/lafabrik_ai.md) | peu de trésors (23/10) |
+| [Metricool](/mnt/project-files/recherche/metricool_publication.md) | Upload-Post préféré (22/10) |
+| [Yomi Denzel, Claude de zéro](/mnt/project-files/recherche/watch_kYNwdRnb4ks.md) | astuces d'usage de Claude (22/10) |
+| [Montage auto avec Claude Code (tm_QZ7iIGeg)](/mnt/project-files/recherche/watch_tm_QZ7iIGeg.md) | résumé Gemini non vérifié (22/10) |
+| [Réserve d'astuces](/mnt/project-files/recherche/reserve_astuces.md) | astuces utiles pour d'autres projets |

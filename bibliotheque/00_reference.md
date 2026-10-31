@@ -1,0 +1,19 @@
+# Ce qui fait foi
+
+À lire avant de travailler, dans cet ordre. [← index](INDEX.md)
+
+| Document | Pourquoi le lire |
+|---|---|
+| [lecons.md](/mnt/project-files/lecons.md) | erreurs à ne pas refaire ; **à lire en entier au début de chaque fil** |
+| [journal.md](/mnt/project-files/journal.md) | détail chronologique de tout le projet ; lire la fin (`tail`), `grep` pour un sujet ancien |
+| [Brief unique v2.4](/mnt/project-files/plans/brief_episode_complet.md) (copie dépôt [studio/holo3d/BRIEF.md](../studio/holo3d/BRIEF.md)) | règle de production d'un épisode de bout en bout ; gagne sur tout autre document |
+| [Annexe du brief](/mnt/project-files/plans/brief_episode_complet_annexe.md) (copie [BRIEF_annexe.md](../studio/holo3d/BRIEF_annexe.md)) | arbitrages entre anciennes règles, liste des documents archivés |
+| [Consigne de la routine 7 h 40](/mnt/project-files/plans/routine_consigne.md) | ce que fait la routine quotidienne (3 épisodes/jour, juges, plafond de tokens) |
+| [CLAUDE.md](../CLAUDE.md) | règles de tenue du dépôt (branche, fusion, CHANGELOG, secrets, licences) |
+| [README.md](../README.md) | la chaîne étape par étape, outils, arborescence, **tableau des licences** |
+| [CHANGELOG.md](../CHANGELOG.md) | une ligne par avancée fusionnée |
+| [episodes/CATALOGUE.md](../episodes/CATALOGUE.md) | ce qui a déjà été dit dans chaque épisode ; à lire avant tout sujet |
+| [episodes/A_FAIRE_H.md](../episodes/A_FAIRE_H.md) | ce qui attend un geste ou une validation de h |
+| [production/chaine.md](../production/chaine.md) | profil de la chaîne lu par tous les skills |
+| [Recueil des astuces](/mnt/project-files/strategie/recueil_astuces.md) | ~150 astuces et règles recueillies, dédoublonnées, classées par thème |
+| [Contexte complet du projet](/mnt/project-files/contexte/projet_shorts_contexte.md) | point de départ historique (19/10) ; décisions récentes : brief et mémoire |
