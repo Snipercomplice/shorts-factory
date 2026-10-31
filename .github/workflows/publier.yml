@@ -55,6 +55,7 @@ jobs:
           [ -n "$UPLOADPOST_API_KEY" ] && { python3 tools/youtube_uploadpost.py --test || true; }
           [ -f "$C/facebook_token.json" ] && { python3 tools/facebook_publish.py --test || true; }
           [ -f "$C/instagram_token.json" ] && { python3 tools/instagram_publish.py --test || true; }
+          true
       - name: Tournée
         if: steps.jetons.outputs.ok == '1' && !(github.event_name == 'workflow_dispatch' && inputs.test)
         run: bash tools/publier_cloud.sh
