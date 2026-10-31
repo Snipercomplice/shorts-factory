@@ -21,17 +21,19 @@ Le cloud ne peut ni télécharger depuis Hugging Face ni joindre YouTube : la vo
 
 ## Horaires de publication (config/publication.json)
 
-- **A : 12 h 00 heure de New York** (18 h Paris, 17 h entre le 25/10 et le 1/11, quand une seule des deux villes a changé d'heure).
-- **B : 19 h 00 heure de New York** (1 h Paris).
-- Pourquoi : la chaîne est en anglais, donc l'audience à viser est surtout nord-américaine ; 12 h et 19 h couvrent la pause de midi et le début de soirée côte Est, et l'après-midi côte Ouest. Sept heures d'écart : les deux shorts du jour ne se disputent pas le même premier public.
-- Confiance : faible à moyenne (environ 40 %). Sur Shorts, l'heure compte moins que l'accroche, parce que le fil redistribue un short pendant des jours. Les créneaux restent fixes pendant 2 semaines pour qu'on puisse comparer A et B au bilan (colonne « créneau » du suivi) ; ensuite, YouTube Studio > Analytics > Audience > « Quand vos spectateurs sont sur YouTube » décide.
+Depuis le 31/10 (décision de h : « 3 shorts/jour partout »), 3 créneaux par jour, le même épisode sur YouTube, Instagram et Facebook :
+- **A : 7 h 00 New York** (13 h Paris ; 12 h jusqu'au 1/11, quand une seule des deux villes a changé d'heure).
+- **B : 12 h 00 New York** (18 h Paris ; 17 h jusqu'au 1/11).
+- **C : 17 h 00 New York** (23 h Paris ; 22 h jusqu'au 1/11).
+- Pourquoi : rafale du 30/10, YouTube n'a poussé que les 3 premiers Shorts de la journée américaine (ép. 11-13 ≈ 1 100 vues, ép. 14-15 ≈ 4). Les trois créneaux tombent dans la même journée de New York et de Los Angeles, à 5 h d'écart ; jamais de 4e. Instagram n'a montré aucune cannibalisation. Confiance : moyenne (une seule journée mesurée).
+- `python3 tools/planning.py --assigner` donne le prochain créneau libre ; `tools/reprogrammer.py` (tournée) suit tout changement de `publish_at`.
 
 ## Paliers (risque « contenu produit en masse »)
 
 YouTube refuse ou retire la monétisation d'une chaîne dont les vidéos se ressemblent toutes et semblent produites en série. Le nombre de vidéos par jour ne suffit pas à le déclencher ; la ressemblance, si. D'où :
-- 2 par jour jusqu'au bilan (au plus tôt le 06/11/2026) ; 3 par jour seulement si le bilan est au vert ; jamais plus de 4 sans revue ;
+- 3 par jour depuis le 31/10, jamais plus sans revue ; redescendre si la médiane des vues par vidéo baisse de plus de 30 % sur 7 jours (`recherche/rythme_publication_2026-10-30.md`) ;
 - chaque short varie l'accroche, le premier visuel et la musique (skill `script-short`, section 7) ;
-- les deux validations humaines restent : le texte avant la voix, la vidéo avant la publication.
+- les portes sont automatiques (juges, brief v2.1 §6) ; h garde un veto.
 
 ## Ce qui bloque encore l'automatique complet
 
