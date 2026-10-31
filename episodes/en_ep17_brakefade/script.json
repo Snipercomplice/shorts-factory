@@ -1,0 +1,31 @@
+{
+  "lang": "en",
+  "voice": {"name": "Gemini TTS, voix Kore", "model": "gemini TTS (tools/voix_gemini.py)", "note": "profil conteur ; repli Chatterbox variante B"},
+  "style": "flat2d : longue descente (road slope), feux stop allumés ; mécanisme sur papier (graph : la chaleur des freins monte jusqu'à la bande « 284 °F ») et à la roue (étrier qui serre) ; indicateur = jauge de pédale (brake) qui finit au plancher ; fil rouge = la jauge de pédale",
+  "title": "Can your brakes fail going downhill?",
+  "lines": [
+    {"key": "hook", "text": "Ride your brakes all the way downhill, and the pedal can hit the floor."},
+    {"key": "intuition", "text": "You'd think your brakes work the same however long you press them."},
+    {"key": "chiffre", "text": "But they turn your speed into heat, and old brake fluid boils at 284 degrees."},
+    {"key": "mecanisme", "text": "So the fluid fills with bubbles, and bubbles squash when you push."},
+    {"key": "consequence", "text": "Your foot goes down, and nothing squeezes the wheels anymore."},
+    {"key": "partage", "text": "So shift to a lower gear, and let the engine hold you back."},
+    {"key": "question", "text": "Send this to someone driving to the mountains this winter."}
+  ],
+  "facts": [
+    "« old brake fluid boils at 284 degrees » : FMVSS 116 (49 CFR 571.116) S5.1.2(a), point d'ébullition humide minimal DOT 3 : 140 °C (284 °F) ; fluide neuf (sec) 205 °C (401 °F), S5.1.1(a). https://www.law.cornell.edu/cfr/text/49/571.116 (lu le 31/10). « old » = fluide qui a absorbé de l'eau (valeur « wet »).",
+    "« they turn your speed into heat » : les freins à friction convertissent l'énergie cinétique en chaleur ; en descente longue, frein tenu, la chaleur s'accumule plus vite qu'elle ne se dissipe (NAPA Know How, « Riding brakes: bad idea » https://knowhow.napaonline.com/riding-brakes-bad-idea/).",
+    "« the pedal can hit the floor » / bulles : NAPA : « generating so much heat the brake fluid actually boils… the brake pedal may go all the way to the floor… pushing the pedal won't build pressure » (la vapeur se comprime, le liquide non).",
+    "« shift to a lower gear » : NAPA : « On long downhill descents, back off the gas then downshift… let engine braking do the work » ; panneaux de descente « use lower gear ».",
+    "Limite (description) : 284 °F = minimum légal pour un DOT 3 ancien chargé d'eau ; fluide neuf ≥ 401 °F ; le fading des plaquettes existe aussi ; électriques et hybrides retiennent par la régénération.",
+    "Fausse intuition (§0) : « les freins marchent pareil quelle que soit la durée » ; une seule bascule « but ».",
+    "Grille de partage : S2 E3 D2 I3 = 10/12 (danger, image de la pédale au plancher). Absent du catalogue (ép. 14 parlait du carburant en descente ; frein moteur seulement en description)."
+  ],
+  "hooks": [
+    "Ride your brakes all the way downhill, and the pedal can hit the floor.",
+    "Your brakes can quit halfway down a mountain, and here's why."
+  ],
+  "description_question": "Do you shift to a lower gear on long downhill roads?",
+  "notes_montage": "Descente, feux stop allumés, jauge de pédale. Graphe papier : la chaleur monte jusqu'à la bande « OLD FLUID BOILS 284°F ». Roue : l'étrier serre. Pédale au plancher (pic, silence avant). Descente en rapport inférieur. Carte REMEMBER.",
+  "voice_style": "conteur"
+}

@@ -1,0 +1,49 @@
+{
+ "ok": false,
+ "note_sur_10": 5,
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "La route est parfaitement horizontale au milieu d'immeubles de ville, alors que le hook et le sujet parlent d'une descente de montagne (« downhill »). Le niveau de tension initial est manqué.",
+   "correction": "Incliner la route pour illustrer la pente et remplacer le décor urbain par un environnement de montagne.",
+   "cible": "scene"
+  },
+  {
+   "plan": 4,
+   "probleme": "Superposition de texte défectueuse : l'étiquette « HEAT » chevauche le texte « 284°F », rendant l'annotation « OLD FLUID BOILS H284°F » illisible.",
+   "correction": "Décaler le texte de la jauge ou repositionner la bannière « 284°F » pour supprimer le chevauchement.",
+   "cible": "scene"
+  },
+  {
+   "plan": 7,
+   "probleme": "Les plans 7 et 8 sont visuellement quasi identiques (voiture sur route plate). La scène « phone » mentionnée dans la liste des plans pour l'appel à l'action n'apparaît pas.",
+   "correction": "Intégrer le plan de téléphone prévu dans le découpage ou illustrer visuellement le frein moteur / passage de vitesse.",
+   "cible": "decoupage"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 5,
+   "probleme": "Le mécanisme des bulles de liquide de frein qui s'écrasent (« bubbles squash ») n'est pas clairement matérialisé visuellement sur le disque/étrier de frein.",
+   "correction": "Ajouter un gros plan sur le liquide de frein montrant des bulles qui se compressent sous l'effort de la pédale.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Une route inclinée simulant la descente de montagne.",
+  "Un décor cohérent avec la conduite en montagne l'hiver.",
+  "Visualisation explicite des bulles de gaz dans le liquide de frein au plan 5."
+ ],
+ "points_forts": [
+  "Bonne présence du fil rouge avec la jauge et l'état de la pédale de frein.",
+  "Graphique de montée en température lisible au plan 3.",
+  "Respect global des zones sûres et de la typographie de la série."
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "/mnt/project-files/videos/en_ep17_brakefade/planche.png",
+  "secondes": 23.2,
+  "tokens_gemini": 5274,
+  "date": "2026-10-31T07:19:06Z"
+ }
+}
