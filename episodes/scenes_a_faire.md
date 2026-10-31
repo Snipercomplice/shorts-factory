@@ -1,0 +1,10 @@
+# Scènes à dessiner (file de la bibliothèque flat2d)
+
+Écrite par la routine quand elle publie malgré un P0 « scène absente » (consigne point 5 a) ; lue par la routine du
+lendemain, qui dessine la **première ligne non cochée** avant de produire (consigne point 1 bis), dans la limite de
+tokens. Une ligne = une scène : nom proposé, ce qu'on doit VOIR (le verbe de la voix), épisode qui l'a demandée.
+Une scène faite : cocher `[x]`, ajouter la date et le commit, la décrire dans `studio/flat2d/SCENES.md` §1.
+
+- [ ] `brakefluid` : liquide de frein dans le circuit, bulles de vapeur qui apparaissent quand il chauffe, la pédale qui s'enfonce sans freiner (`boil_at`) · ép. 17 (freins en descente), 31/10
+- [ ] `top` en mode ABS : la voiture vue de dessus s'arrête AVANT l'obstacle sans régler `y_start`/`dec` à la main (`stop_before`) · ép. 18, 31/10
+- [ ] `top` route mouillée : pellicule d'eau et gerbes vues de dessus (`wet`) · ép. 18 (pneus usés sous la pluie), 31/10

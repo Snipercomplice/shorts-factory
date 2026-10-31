@@ -71,8 +71,9 @@ seule). Non mesuré sur des shorts : à juger sur nos stats au bilan.
 
 Deux montages : **YouTube ≤ 30 s** (on fait celui-là d'abord) ; **TikTok/Reels 35-45 s** = mêmes plans + les
 phrases `lines_tiktok` (une preuve chiffrée en plus), fait **après** le verdict de h sur le YouTube, pour ne pas
-rendre deux fois une direction refusée. La question oui/non (vécu du spectateur) va en description et en
-commentaire épinglé, jamais dans la vidéo.
+rendre deux fois une direction refusée. La question oui/non (vécu du spectateur) va en description (dernière
+ligne) et en 1er commentaire posté par la tournée (YouTube et Instagram), jamais dans la vidéo. Pas d'épinglage :
+aucune API ne le permet et h ne fait plus ce geste (31/10).
 
 ## 3. Écriture orale (vérifier avant la voix ; `tools/check_script.py` doit sortir 0 ALERTE)
 
