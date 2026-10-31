@@ -1,0 +1,17 @@
+# Automatisation
+
+La chaîne qui produit sans h : outils, juges, routine, coûts. [← index](INDEX.md)
+
+| Document | Contenu |
+|---|---|
+| [README : la chaîne étape par étape](../README.md#comment-ça-marche) | chaque étape, son outil, où elle tourne |
+| [Plan « chaîne fixe »](../docs/chaine_fixe_plan_2026-10-30.md) (copie [projet](/mnt/project-files/plans/chaine_fixe_plan_2026-10-30.md)) | épisode 2D presque automatique, 5 à 10 fois moins de tokens (30/10) |
+| [Consigne de la routine 7 h 40](/mnt/project-files/plans/routine_consigne.md) | la routine qui produit les 3 épisodes du jour |
+| [docs/routine_quotidienne.md](../docs/routine_quotidienne.md) | ancien plan de routine (22/10, 2 shorts/jour) |
+| [Skill production-quotidienne](../.claude/skills/production-quotidienne/SKILL.md) | produire les shorts du jour |
+| [Comment font les chaînes automatisées qui marchent](/mnt/project-files/recherche/chaine_automatique_modeles_2026-10-30.md) | optimisation des tokens, chaîne quasi automatique (30/10) |
+| [Karpathy sur GitHub](/mnt/project-files/recherche/karpathy_github.md) | règle garder/jeter (autoresearch), rien à installer (30/10) |
+| [Mesure tokens/temps holo v2](/mnt/project-files/mesures/holo_v2_tokens_temps_2026-10-28.md) | coût d'un fil de création (28/10) ; suivi courant : `mesures/chaine.csv` |
+| [mods/vue-ensemble](../mods/vue-ensemble/README.md) | panneau « vue d'ensemble » (ce qui attend h, épisodes en cours) |
+
+Outils de la chaîne (usage en tête de chaque fichier) : `make_episode.py`, `lint_episode.py`, `plans_vus.py`, `planche.sh`, `critique_planche.py` (juge Gemini + secours), `qa_video.py`, `test_chaine_fixe.py`, `bibliotheque.py`.
