@@ -1,7 +1,7 @@
 {
   "youtube": {
     "title": "Should you still warm up your car in the morning?",
-    "description": "A modern fuel-injected engine is ready after about 30 seconds. While the car sits still, all the gas you burn just becomes heat, and the engine warms up slowly. Drive off gently and it gets warm much sooner.\nDo you still let your car warm up before you drive? Yes or no?\nSources: U.S. Department of Energy, Vehicle Idling consumer guide (2021): most manufacturers recommend driving off gently after about 30 seconds; Argonne National Laboratory, idling fact sheet.\nMusic: \"Steel and Seething\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/\n3D car model: Eric Chadwick / DGG, Khronos glTF Sample Assets, CC-BY 4.0.\nRoad background: Poly Haven (CC0).\n#cars #howcarswork #carmyths #wintercar #shorts",
+    "description": "A modern fuel-injected engine is ready after about 30 seconds. While the car sits still, all the gas you burn just becomes heat, and the engine warms up slowly. Drive off gently and it gets warm much sooner.\nGood to know: the 30 seconds is for a modern gasoline car. A diesel warms up more slowly, and in deep cold (below about 0°F / -18°C) wait for the glow-plug light to go out before you start. Even then, 2 to 3 minutes of idling is plenty, and a block heater does more than idling. And never drive off before the windshield is clear.\nDo you still let your car warm up before you drive? Yes or no?\nSources: U.S. Department of Energy, Vehicle Idling consumer guide (2021); Argonne National Laboratory, idling fact sheet; Natural Resources Canada, idling facts.\nMusic: \"Steel and Seething\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/\n#cars #howcarswork #carmyths #wintercar #shorts",
     "tags": [
       "cars",
       "how cars work",
@@ -13,7 +13,7 @@
   },
   "commentaire": "Do you still let your car warm up before you drive? Yes or no?",
   "instagram": {
-    "caption": "Your car only needs about 30 seconds. After that, driving warms it up faster than idling, and idling just turns your gas into heat.\nDo you still let your car warm up before you drive? Yes or no?\nMusic: \"Steel and Seething\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/\n3D car model: Eric Chadwick / DGG, Khronos glTF Sample Assets, CC-BY 4.0.\n#cars #howcarswork #carmyths #carfacts #winterdriving"
+    "caption": "Your car only needs about 30 seconds. After that, driving warms it up faster than idling, and idling just turns your gas into heat.\nGood to know: a diesel warms up more slowly. In deep cold, wait for the glow-plug light, and 2-3 minutes of idling is plenty. Never drive off before the windshield is clear.\nDo you still let your car warm up before you drive? Yes or no?\nMusic: \"Steel and Seething\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/\n#cars #howcarswork #carmyths #carfacts #winterdriving"
   },
   "tiktok": {
     "caption": "Your car only needs about 30 seconds, then driving warms it up faster. Do you still let your car warm up before you drive? Yes or no? Music: \"Steel and Seething\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/ 3D car model: Eric Chadwick / DGG, Khronos glTF Sample Assets, CC-BY 4.0. #cars #carsoftiktok #carmyths"
@@ -23,5 +23,23 @@
     "model": "CarConcept, Khronos glTF Sample Assets, CC-BY 4.0",
     "sfx": "Mixkit Sound Effects Free License (credit not required)",
     "backdrop": "german_town_street, Poly Haven, CC0"
-  }
+  },
+  "exceptions": [
+    {
+      "texte": "Moteur moderne essence : ~30 s ; un diesel chauffe plus lentement (rendement plus haut, moins de chaleur perdue).",
+      "source": "U.S. DOE Vehicle Idling (2021) ; principe thermique"
+    },
+    {
+      "texte": "Grand froid (< −18 °C / 0 °F) : diesel, attendre l'extinction du voyant de préchauffage avant de démarrer ; constructeur : éviter quand même le ralenti prolongé.",
+      "source": "Ram 2500/3500 Cummins, manuel : Cold Start (cycle des réchauffeurs sous 0 °F) et « Avoid prolonged engine idling »"
+    },
+    {
+      "texte": "Hiver : 2 à 3 min de ralenti suffisent en général ; le chauffe-bloc fait mieux (jusqu'à −10 % de conso à −20 °C).",
+      "source": "Ressources naturelles Canada, idling facts (oee.nrcan.gc.ca/transportation/idling/facts.cfm)"
+    },
+    {
+      "texte": "Ne jamais partir avant que le pare-brise soit dégagé (visibilité).",
+      "source": "bon sens + Highway Code UK règle 229"
+    }
+  ]
 }

@@ -36,6 +36,14 @@ def consigne(ep, kind):
     if os.path.exists(os.path.join(ep, "decoupage.json")):
         d = json.load(open(os.path.join(ep, "decoupage.json"), encoding="utf-8"))
     lignes = "\n".join(f"- [{l['key']}] {l['text']}" for l in s["lines"])
+    desc = ""
+    if os.path.exists(os.path.join(ep, "publication.json")):  # h 31/10 : l'exception du sujet doit être dans la description
+        pub = json.load(open(os.path.join(ep, "publication.json"), encoding="utf-8"))
+        desc = (f"\nYouTube description:\n{pub.get('youtube', {}).get('description', '')}\n"
+                f"Instagram/Facebook caption:\n{pub.get('instagram', {}).get('caption', '')}\n"
+                "DESCRIPTION CHECK: the claim of this Short has limits. If a well-known exception a viewer would raise in "
+                "the comments (diesel, deep cold, older car without the system, a different car type…) is missing from the "
+                "\"Good to know:\" line, or a stated exception is false, report it as P0 with plan 0 and cible texte.\n")
     plans = "\n".join(f"- plan {i+1} : scène {p['scene']}, phrase {p.get('phrase')}" for i, p in enumerate(d.get("plans", [])))
     quoi = ("a STORYBOARD SHEET: 8 key frames of a vertical 1080x1920 YouTube Short, each labelled with its time and the "
             "spoken sentence" if kind == "planche" else "a CONTACT SHEET of the FINAL EXPORT of a vertical YouTube "
@@ -45,7 +53,7 @@ You receive {quoi}. Judge it like a demanding viral-shorts editor AND like an or
 
 Spoken script (English, Kore voice):
 {lines_or(lignes)}
-Title: {s.get('title', '')}
+Title: {s.get('title', '')}{desc}
 Visual thread (fil rouge): {d.get('fil_rouge', '')}
 What is new in this episode (must be visible): {d.get('nouveaute', '')}
 Shot list:

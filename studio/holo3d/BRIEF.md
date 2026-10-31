@@ -1,6 +1,6 @@
 # Brief unique : produire un épisode « Under the Hood » de bout en bout
 
-Version 2 · 30/10/2026 (v1 : 29/10) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
+Version 2.2 · 31/10/2026 (v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description, h 31/10) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
 mise en scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
 exception : une nouvelle consigne écrite de h dans le fil.
 
@@ -236,7 +236,7 @@ moins bien (pas ok, plus de P0, ou note plus basse) est jeté : l'outil écrit `
 | 5 | `bash studio/produce.sh episodes/<id>` : rendu 60 i/s, son (`sound.py`, `mix.py`), 4 exports (YouTube, Reels, Facebook, TikTok ≤ 9,8 Mo) ; ~6 min dans le cloud, 0 Mac | cloud | — |
 | 6 | `python3 tools/qa_video.py episodes/<id>` → 0 ALERTE (format, durée = voix ± 0,3 s, −14 LUFS ± 1, aucune image noire ou figée, zone sûre par pixels) ; en cas d'alerte seulement, planche à 10 i/s et correction du découpage, puis retour à 4 | cloud | — |
 | 7 | Envoi à h : exports dans `/mnt/project-files/videos/<id>/` + lien ; rien n'est publié | — | **« ok vidéo ép. N »** |
-| 8 | Après ce ok seulement : `statut.json` → `video_validee` + `publish_at`, exports poussés sur `tmp/export-<id>`, description avec question oui/non + limite connue du sujet, **aucun crédit** (musique, modèle, décor), synthétique = Oui ; CATALOGUE, CHANGELOG, journal, fusion dans main ; la tournée du Mac publie YouTube + Facebook + Instagram au créneau et supprime les branches `tmp/*-<id>` | cloud, puis tournée Mac | **jamais publier sans ce ok** |
+| 8 | Après ce ok seulement : `statut.json` → `video_validee` + `publish_at`, exports poussés sur `tmp/export-<id>`, `publication.json` : description avec question oui/non + ligne **« Good to know: »** dans CHAQUE texte (YouTube, Instagram, Facebook) qui nomme les exceptions du sujet (diesel, grand froid, voiture sans le système…), listées dans le champ `exceptions` (`texte` + `source` vérifiée à la source primaire, en même temps que le chiffre) ; `python3 tools/lint_episode.py --publication episodes/<id>` → 0 ALERTE ; **aucun crédit** (musique, modèle, décor), synthétique = Oui ; CATALOGUE, CHANGELOG, journal, fusion dans main ; la tournée du Mac publie YouTube + Facebook + Instagram au créneau et supprime les branches `tmp/*-<id>` | cloud, puis tournée Mac | **jamais publier sans ce ok** |
 | 9 | Compte rendu : une ligne dans `mesures/chaine.csv` (tokens, minutes, tours, sessions Mac, secondes validées) ; ce qui a manqué au brief ou à la bibliothèque, une ligne par manque, dans le journal | cloud | — |
 
 Une scène qui manque à la bibliothèque (§4.5) se demande à Fable dans un fil à part (≈ 30 k tokens) avant l'étape 3 ;

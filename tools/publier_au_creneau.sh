@@ -15,6 +15,7 @@
 #   3. reprogrammer.py (publish_at changé sur main → déplace YouTube, refait Facebook), puis
 #      YouTube (Upload-Post, programme lui-même), Facebook (programme lui-même), Instagram (publie à l'heure).
 #   3 bis. tools/stats_reels.py : vues, portée, durée regardée, partages de chaque Reel → mesures/stats_reels.csv ;
+#   3 ter. tools/maj_descriptions.py : description Facebook / YouTube remise à jour si publication.json a changé ;
 #   4. le lundi (ou 7 jours après le dernier rapport) : tools/radar.py écrit recherche/radar/<date>.md et le pousse sur main.
 #   5. calage : chaque branche tmp/align-<id> poussée par le cloud (voix.mp3 + script.json + calage.json sans « fait »)
 #      est calée par faster-whisper (tools/calage.sh executer, dans un worktree) et repoussée avec words.json/timeline.json.
@@ -83,6 +84,8 @@ fi
 # Facebook programme lui-même ; Instagram publie quand le créneau est passé.
 [ -f "$C/facebook_token.json" ] && python3 tools/facebook_publish.py
 [ -f "$C/instagram_token.json" ] && python3 tools/instagram_publish.py
+# publication.json corrigé sur main après l'envoi (ex. exceptions ajoutées) : description Facebook/YouTube remise à jour.
+python3 tools/maj_descriptions.py || echo "descriptions : échec, réessai à la tournée suivante"
 # Stats de chaque Reel publié (1 h à 8 jours), au plus une fois par heure ; poussées par la synchro suivante.
 python3 tools/stats_reels.py || echo "stats : échec, réessai à la tournée suivante"
 # TikTok désactivé : en sandbox, les brouillons ne s'affichent jamais dans l'appli (23/10). TikTok = tiktok.com/upload.

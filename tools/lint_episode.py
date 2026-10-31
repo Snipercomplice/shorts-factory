@@ -13,7 +13,10 @@ Ce qu'il refuse (ALERTE) :
   - musique hors licence Mixkit (h : aucun crédit) ou identique au dernier épisode publié ;
   - carton final hors 1-2 s ; dernière phrase sans « send … to someone » ;
   - texte : hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; check_script.py en alerte (hors accroche/durée) ;
-  - sous-titres : un groupe plus long que max_chars (18).
+  - sous-titres : un groupe plus long que max_chars (18) ;
+  - descriptions (publication.json, dès qu'il existe ; seul avec --publication à l'étape 8) : champ « exceptions »
+    absent (liste {texte, source}, ou « exceptions_aucune » : raison), exception sans source, ou une description
+    (YouTube, Instagram, Facebook) sans ligne « Good to know: » (h 31/10 : nommer l'exception, ex. diesel par grand froid).
 Ce qu'il signale (ATTENTION) : fil rouge sur < 4 plans, plan statique > 2 s avec une seule clé caméra, boucle absente
 (première et dernière scène différentes), débit > 2,7 mots/s, musique déjà prise dans les 3 derniers épisodes,
 plan < 0,4 s, indicateur visible entre 40 et 50 %."""
@@ -268,12 +271,42 @@ def check_captions(ep, words, R):
             R.alert("sous-titres", f"groupe « {s} » ({len(s)} > {mx} caractères) : un mot trop long, déborde de la zone sûre")
 
 
+def check_publication(ep_dir, R, requis=False):
+    f = os.path.join(ep_dir, "publication.json")
+    if not os.path.exists(f):
+        (R.alert if requis else R.warn)("descriptions", "pas de publication.json (étape 8) : relancer avec --publication une fois écrit")
+        return
+    pub = json.load(open(f, encoding="utf-8"))
+    exc = pub.get("exceptions")
+    if not exc and not (pub.get("exceptions_aucune") or "").strip():
+        R.alert("descriptions", "champ « exceptions » vide : nommer les cas où l'affirmation ne tient pas (diesel, grand froid, "
+                                "vieille voiture…), vérifiés aux sources, ou « exceptions_aucune » avec la raison")
+    for x in exc or []:
+        if not (x.get("texte") or "").strip() or not (x.get("source") or "").strip():
+            R.alert("descriptions", f"exception sans texte ou sans source : {x}")
+    textes = {"youtube": pub.get("youtube", {}).get("description", ""),
+              "instagram": pub.get("instagram", {}).get("caption", ""),
+              "facebook": pub.get("facebook", pub.get("instagram", {})).get("caption", "")}
+    for plat, t in textes.items():
+        if exc and "Good to know:" not in t:
+            R.alert("descriptions", f"{plat} : aucune ligne « Good to know: » (l'exception doit être dans chaque description)")
+    if exc and all("Good to know:" in t for t in textes.values()):
+        R.ok("descriptions", f"{len(exc)} exception(s) sourcée(s), présentes sur YouTube, Instagram et Facebook")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("episode")
     ap.add_argument("--no-script", action="store_true", help="ne pas lancer check_script.py")
+    ap.add_argument("--publication", action="store_true", help="ne contrôler que publication.json (étape 8, descriptions)")
     ap.add_argument("--json", help="écrit le rapport (liste niveau/catégorie/message)")
     a = ap.parse_args()
+    if a.publication:
+        R = Report()
+        print(f"lint descriptions ({a.episode})")
+        check_publication(a.episode, R, requis=True)
+        print(f"{len(R.alerts)} alerte(s)" if R.alerts else "0 alerte : descriptions bonnes à publier")
+        sys.exit(1 if R.alerts else 0)
     d = load_episode_dir(a.episode)
     ep = d["episode"]
     if ep is None:
@@ -298,6 +331,7 @@ def main():
             R.warn("variété", "aucune « nouveaute » déclarée dans decoupage.json (brief §4.5 : une chose qu'aucun autre épisode n'a)")
     check_text(d["script"], d["words"], voice_end, a.episode, R, not a.no_script)
     check_captions(ep, d["words"], R)
+    check_publication(a.episode, R)
     n = len(R.alerts)
     print(f"{n} alerte(s)" if n else "0 alerte : bon pour la planche")
     if a.json:
