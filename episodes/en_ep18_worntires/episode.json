@@ -1,0 +1,560 @@
+{
+ "id": "en_ep18_worntires",
+ "title": "Are your worn tires still safe in the rain?",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 190,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "label": "? FT"
+    },
+    {
+     "at": {
+      "word": "87",
+      "line": "hook"
+     },
+     "from": 0,
+     "to": 20,
+     "dur": 0.8,
+     "ok": true,
+     "label": "+87 FT · 27 M"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "consequence",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "partage",
+      "offset": -0.1
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": {
+     "word": "legal",
+     "line": "intuition"
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "LEGAL = SAFE?",
+    "ink": "night",
+    "x": 600,
+    "y": 470,
+    "size": 60
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "out": {
+     "line": "eau",
+     "offset": -0.15
+    },
+    "text": "LEGAL = SAFE?",
+    "ink": "night",
+    "x": 600,
+    "y": 470,
+    "size": 60,
+    "strike_at": {
+     "word": "grooves",
+     "line": "mecanisme"
+    },
+    "strike_ink": "orange"
+   },
+   {
+    "at": {
+     "word": "quarter",
+     "line": "partage"
+    },
+    "out": {
+     "line": "question",
+     "offset": -0.15
+    },
+    "text": "QUARTER TEST",
+    "ink": "cream",
+    "x": 660,
+    "y": 470,
+    "size": 64
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "road",
+    "speed": 240,
+    "car_scale": 0.6,
+    "gap": 1400,
+    "lead_stop_at": 0.3,
+    "brake_at": {
+     "word": "legal",
+     "line": "hook"
+    },
+    "dec": 420,
+    "cam": [
+     {
+      "at": 0,
+      "x": 780,
+      "y": 1330,
+      "s": 0.72
+     },
+     {
+      "at": 0.05,
+      "x": 800,
+      "y": 1330,
+      "s": 0.8,
+      "dur": 2.5
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "WEAR →",
+    "y_label": "STOPPING DISTANCE",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.66,
+        0.3
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": {
+       "word": "fine",
+       "line": "intuition"
+      },
+      "dur": 1.4,
+      "ease": "lin",
+      "label": "YOU'D THINK",
+      "lx": -420,
+      "ly": -40,
+      "label_at": {
+       "word": "hits",
+       "line": "intuition"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.66,
+      "label": "STILL LEGAL",
+      "at": {
+       "word": "limit",
+       "line": "intuition"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "WEAR →",
+    "y_label": "STOPPING DISTANCE",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.66,
+        0.3
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": 0,
+      "dur": 0.01
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.33,
+        0.38
+       ],
+       [
+        0.66,
+        0.75
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "grooves",
+       "line": "mecanisme"
+      },
+      "dur": 3.5,
+      "ease": "in",
+      "label": "+43 % AT 4/32\"",
+      "lx": -470,
+      "ly": -30,
+      "label_at": {
+       "word": "clear",
+       "line": "eau"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.66,
+      "label": "STILL LEGAL",
+      "at": 0
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "consequence",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 900,
+    "dec": 1600,
+    "dec_lock": 430,
+    "y_obs": 560,
+    "y_start": 1900,
+    "label_y": 330,
+    "brake_at": {
+     "word": "brake",
+     "line": "consequence"
+    },
+    "label_at": {
+     "word": "spot",
+     "line": "consequence"
+    },
+    "lanes": [
+     {
+      "x": 280,
+      "w": 440,
+      "mode": "abs",
+      "label": "NEW",
+      "size": 56
+     },
+     {
+      "x": 800,
+      "w": 440,
+      "mode": "lock",
+      "label": "WORN",
+      "size": 56
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "past",
+       "line": "consequence"
+      },
+      "x": 540,
+      "y": 900,
+      "s": 1.08,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "wheel",
+    "spin": 0.3,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 880,
+      "s": 0.95
+     },
+     {
+      "at": {
+       "word": "head",
+       "line": "partage"
+      },
+      "x": 470,
+      "y": 800,
+      "s": 1.3,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "phone",
+    "paper": true,
+    "send_at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.6
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "question"
+      },
+      "x": 540,
+      "y": 860,
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "tires",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "speed": 240,
+    "car_scale": 0.6,
+    "gap": 1400,
+    "t0": 0,
+    "cam": [
+     {
+      "at": 0,
+      "x": 780,
+      "y": 1330,
+      "s": 0.72
+     },
+     {
+      "at": 0.05,
+      "x": 800,
+      "y": 1330,
+      "s": 0.78,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "LEGAL ISN'T ENOUGH.\nQUARTER TEST YOUR TIRES.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk871_fright_night_19-64s",
+   "peak_in_file": 30,
+   "peak_at": {
+    "word": "past",
+    "line": "consequence"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "past",
+    "line": "consequence",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.0,
+    "gain": 0.12
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "legal",
+     "line": "hook"
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "spot",
+     "line": "consequence",
+     "offset": 0.2
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.65
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "past",
+     "line": "consequence",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "past",
+     "line": "consequence",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "word": "but",
+     "line": "mecanisme",
+     "offset": -0.05
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.65
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 30.08,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

@@ -1,0 +1,56 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Gemini TTS, voix Kore",
+    "model": "gemini TTS (tools/voix_gemini.py)",
+    "note": "profil conteur ; repli Chatterbox variante B"
+  },
+  "style": "flat2d : route de nuit, la voiture freine derrière une voiture arrêtée ; mécanisme sur papier (graph : distance d'arrêt qui monte quand le pneu s'use) ; vue de dessus : deux voies NEW / WORN, la voie WORN glisse plus loin ; indicateur = chrono « ? FT » puis « +87 FT » ; fil rouge = la courbe orange de la distance d'arrêt",
+  "title": "Are your worn tires still safe in the rain?",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Worn tires that are still legal can need 87 extra feet to stop in rain."
+    },
+    {
+      "key": "intuition",
+      "text": "You'd think a tire is fine until it hits the legal limit."
+    },
+    {
+      "key": "mecanisme",
+      "text": "But the grooves push the water out from under your tire."
+    },
+    {
+      "key": "eau",
+      "text": "Worn down, they can't clear it, and the tire rides on water."
+    },
+    {
+      "key": "consequence",
+      "text": "So you brake at the same spot and stop past the car ahead."
+    },
+    {
+      "key": "partage",
+      "text": "If a quarter in the groove shows Washington's whole head, replace them."
+    },
+    {
+      "key": "question",
+      "text": "Send this to someone whose tires look bald."
+    }
+  ],
+  "facts": [
+    "« worn but still legal tires can need 87 extra feet to stop » : AAA (2018), pneus toutes saisons usés à 4/32 in contre neufs, chaussée mouillée, vitesse d'autoroute : distance d'arrêt +43 % en moyenne, soit 87 ft de plus pour une voiture (86 ft pour un pick-up) ; la plupart des États et l'industrie fixent le remplacement à 2/32 in, donc 4/32 est encore légal. Tire Review https://www.tirereview.com/?p=179002 ; AAA Mid-States https://www.midstates.aaa.com/node/10254 (lu le 31/10).",
+    "« the grooves push the water out » / « rides on water » : les rainures évacuent l'eau sous la bande de roulement ; usées, elles n'évacuent plus et le pneu glisse sur un film d'eau (aquaplanage partiel) ; AAA même étude.",
+    "« Stick a quarter… Washington's whole head » : test de la pièce de 25 cents : la tête de Washington est à environ 4/32 in du bord ; si on voit toute la tête, la profondeur est sous 4/32 (seuil recommandé par AAA).",
+    "Écran : 87 ft = 27 m (arrondi au mètre).",
+    "Limite (description) : écart mesuré sur chaussée mouillée à vitesse d'autoroute, beaucoup plus faible sur route sèche ; pneus toutes saisons ; la règle légale varie selon le pays (1,6 mm en Europe).",
+    "Fausse intuition (§0) : « légal = sûr » ; une seule bascule « but ».",
+    "Grille de partage : S3 E3 D2 I2 = 10/12 (danger, geste concret : la pièce). Absent du catalogue (ép. 13 = pression des pneus, pas l'usure)."
+  ],
+  "hooks": [
+    "Worn tires that are still legal can need 87 extra feet to stop in rain.",
+    "Your tires can be legal and still stop a bus length late."
+  ],
+  "description_question": "Have you ever checked your tread with a coin?",
+  "notes_montage": "Route de nuit, freinage derrière une voiture arrêtée, chrono « ? FT » → « +87 FT ». Graphe papier : la distance d'arrêt monte quand le pneu s'use (orange), ce qu'on croit en pointillés. Vue de dessus : NEW s'arrête avant l'obstacle, WORN glisse plus loin. Carte REMEMBER.",
+  "voice_style": "conteur"
+}
