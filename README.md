@@ -53,7 +53,8 @@ python3 tools/voix_gemini.py episodes/<id> --tiktok     # voix_tiktok.mp3
 git add episodes/<id>/voix.mp3 episodes/<id>/script.json && git commit -m "<id> : voix"
 bash tools/calage.sh demander episodes/<id>             # → tmp/align-<id> ; la tournée Mac cale (≤ 30 min)
 bash tools/calage.sh recuperer episodes/<id>            # words.json + timeline.json (code 2 = pas encore)
-#   puis l'IA écrit episodes/<id>/decoupage.json (studio/flat2d/SCENES.md)
+python3 tools/plans_vus.py episodes/<id> --idees        # plans pas vus dans les 5 derniers épisodes (≥ 4 exigés)
+#   puis l'IA écrit episodes/<id>/decoupage.json (studio/flat2d/SCENES.md, leviers de variété §4 bis)
 python3 tools/make_episode.py episodes/<id>             # decoupage.json → episode.json
 python3 tools/lint_episode.py episodes/<id>             # 0 ALERTE avant la planche
 bash tools/planche.sh episodes/<id>                     # planche.png pour « ok planche »
@@ -62,7 +63,7 @@ python3 tools/qa_video.py episodes/<id>                 # 0 ALERTE avant « ok v
 python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
 ```
 
-Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md) (15 scènes au 31/10 : road, street jour/nuit, cutaway, graph, flow, pedal, wheel, top, steering, cabin, station, rain, rear, phone, endcard). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-5 livrées le 30/10 : outils + calage par la tournée Mac + brief v2 `studio/holo3d/BRIEF.md` ; reste : étape 6, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
+Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md) (15 scènes au 31/10 : road, street jour/nuit, cutaway, graph, flow, pedal, wheel, top, steering, cabin, station, rain, rear, phone, endcard ; sur toutes : miroir `flip`, roulis `r`, `tint`, `weather` ; au moins 4 plans nouveaux par épisode, contrôlés par `tools/plans_vus.py` dans le lint). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-5 livrées le 30/10 : outils + calage par la tournée Mac + brief v2 `studio/holo3d/BRIEF.md` ; reste : étape 6, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
 
 ## Installation
 

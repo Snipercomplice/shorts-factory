@@ -87,7 +87,11 @@ def test_lint():
     lint_case("heure illisible (« hook slam »)", edit_dec(lambda d: d["plans"][1].__setitem__("at", "hook slam")), "heure")
 
     # 30/10 : une musique Mixkit ajoutée le 30/10 passe ; silence_before_pic donne duck_at dans episode.json
-    lint_case("musique Mixkit du 30/10 (Vertigo ; Echoes est prise par l'ép. 11)", edit_dec(lambda d: d["son"]["music"].update({"file": "music_mk597_vertigo_30-75s", "peak_in_file": 27})), "musique", want_alert=False)
+    # (31/10 : Vertigo est prise par l'ép. 17, dernier publié → Fright Night, aussi ajoutée le 30/10)
+    lint_case("musique Mixkit du 30/10 (Fright Night)", edit_dec(lambda d: d["son"]["music"].update({"file": "music_mk871_fright_night_19-64s", "peak_in_file": 30})), "musique", want_alert=False)
+    # 31/10 : leviers de variété mal employés (miroir sur un graphe, plan trop penché)
+    lint_case("flip sur un graphe", edit_dec(lambda d: next(p for p in d["plans"] if p["scene"] == "graph").__setitem__("flip", True)), "variété")
+    lint_case("roulis caméra 12°", edit_dec(lambda d: d["plans"][0]["cam"][0].__setitem__("r", 12)), "variété")
 
     def duck_case():
         d = tempfile.mkdtemp(prefix="duck_"); ep = os.path.join(d, "en_ep10_abs")

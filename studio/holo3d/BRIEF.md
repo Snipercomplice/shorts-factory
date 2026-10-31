@@ -1,6 +1,6 @@
 # Brief unique : produire un épisode « Under the Hood » de bout en bout
 
-Version 2.2 · 31/10/2026 (v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description, h 31/10) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
+Version 2.3 · 31/10/2026 (v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description, h 31/10 ; v2.3 = 4 plans nouveaux par épisode, h 31/10) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
 mise en scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
 exception : une nouvelle consigne écrite de h dans le fil.
 
@@ -182,7 +182,12 @@ série avec des différences superficielles » ; l'IA est autorisée, la bibliot
   `decoupage.json` → `nouveaute`, contrôlé par le lint quand le champ existe, sinon sur la planche) ;
 - **accroche, premier visuel et musique différents** des 3 derniers épisodes (musique : lint ; premier visuel : la
   planche de l'épisode précédent est regardée à côté, deux images 1 qui se ressemblent = refaire) ;
-- si deux épisodes de suite se ressemblent sur la planche, la scène neuve passe de « au plus une » à « obligatoire ».
+- si deux épisodes de suite se ressemblent sur la planche, la scène neuve passe de « au plus une » à « obligatoire » ;
+- **au moins 4 plans nouveaux par épisode** (h, 31/10 : « les plans sont souvent les mêmes, il faut au moins 4 nouveaux
+  plans par reel ») : 4 plans que les 5 épisodes précédents n'ont pas montrés (nouvelle scène, nouvelle action, ou deux
+  changements parmi ambiance, cadrage, angle : pluie + gros plan, miroir + crépuscule…). Porte bloquante du lint
+  (`tools/plans_vus.py`) ; leviers sans dessin dans `studio/flat2d/SCENES.md` §4 bis ; le même plan au plus 2 fois
+  dans un épisode (la boucle début = fin compte pour 2). Mesure du 31/10 : ép. 14 = 2, ép. 15 = 2, ép. 16 = 1.
 
 ## 5. Son et voix
 - **Voix : Gemini TTS « Kore », profil « conteur »** (`python3 tools/voix_gemini.py episodes/<id>`, cloud, clé injectée
@@ -232,7 +237,7 @@ moins bien (pas ok, plus de P0, ou note plus basse) est jeté : l'outil écrit `
 | 0 | Sujet (§0 : catalogue, radar, fausse intuition, grille ≥ 9/12) ; branche `claude/<fil>` depuis `main` | cloud | — |
 | 1 | `script.json` (§2-3), `python3 tools/check_script.py episodes/<id>` → 0 ALERTE | cloud | — |
 | 2 | Voix Kore (`tools/voix_gemini.py`), écoute de contrôle phrase par phrase, commit de `voix.mp3` ; `bash tools/calage.sh demander episodes/<id>` → la tournée Mac cale ; `bash tools/calage.sh recuperer episodes/<id>` | cloud + tournée Mac (0 session) | — |
-| 3 | `decoupage.json` : 8-16 plans, un verbe par plan (§4.3), fil rouge, indicateur, pic, musique Mixkit, une chose neuve (§4.5), rythme (règle 9), `silence_before_pic` si le chiffre le mérite ; fiche de plan = les champs `phrase`, `verbe`, `fil`, `note` de chaque ligne | cloud | — |
+| 3 | `decoupage.json` : 8-16 plans, un verbe par plan (§4.3), fil rouge, indicateur, pic, musique Mixkit, une chose neuve et 4 plans nouveaux (§4.5, `tools/plans_vus.py --idees` avant d'écrire), rythme (règle 9), `silence_before_pic` si le chiffre le mérite ; fiche de plan = les champs `phrase`, `verbe`, `fil`, `note` de chaque ligne | cloud | — |
 | 4 | `python3 tools/make_episode.py episodes/<id>` → `episode.json` ; `python3 tools/lint_episode.py episodes/<id>` → 0 ALERTE ; `bash tools/planche.sh episodes/<id>` → une image (8 vues + texte + minutage) dans `/mnt/project-files/videos/<id>/planche.png`, passée à la grille §7 par Claude (≤ 1 tour de correction), puis envoyée à h | cloud | **« ok planche ép. N »** (ou une phrase à changer → retour à 1 ou 3) ; jamais de rendu avant |
 | 5 | `bash studio/produce.sh episodes/<id>` : rendu 60 i/s, son (`sound.py`, `mix.py`), 4 exports (YouTube, Reels, Facebook, TikTok ≤ 9,8 Mo) ; ~6 min dans le cloud, 0 Mac | cloud | — |
 | 6 | `python3 tools/qa_video.py episodes/<id>` → 0 ALERTE (format, durée = voix ± 0,3 s, −14 LUFS ± 1, aucune image noire ou figée, zone sûre par pixels) ; en cas d'alerte seulement, planche à 10 i/s et correction du découpage, puis retour à 4 | cloud | — |

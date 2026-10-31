@@ -1315,6 +1315,50 @@
     };
   }
 
+  // ---------------------------------------------------------------- ambiance d'un plan (31/10, variété des plans)
+  // Variantes « sans dessin neuf » : le même décor change d'heure ou de temps. Dessinées en coordonnées ÉCRAN au-dessus
+  // de la scène (sous les indicateurs et les notes). `tint` : dusk (crépuscule violet-rose), cold (bleu froid), warm
+  // (lumière dorée), dim (plus sombre) ; `weather` : rain (pluie penchée), snow (flocons), fog (brume en bas d'image).
+  // Une teinte reste légère (≤ 0,3) : l'orange de la charte doit rester la seule chose qui ressort.
+  const TINTS = { dusk: [["#3B2A6B", 0.34], ["#FF8A5C", 0.16]], cold: [["#2E8DB8", 0.2], ["#6FD3F7", 0.08]],
+    warm: [["#FFC37A", 0.08], ["#FFB060", 0.18]], dim: [["#05080F", 0.38], ["#05080F", 0.3]] };
+  function ambiance(g, sh) {
+    if (!sh.tint && !sh.weather) return null;
+    const lay = S("g", { "pointer-events": "none" }, g);
+    if (sh.tint) {
+      const tn = TINTS[sh.tint] || TINTS.dim, defs = S("defs", {}, lay), id = "f2tint" + (++gid);
+      const lg = S("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      S("stop", { offset: 0, "stop-color": tn[0][0], "stop-opacity": tn[0][1] }, lg);
+      S("stop", { offset: 1, "stop-color": tn[1][0], "stop-opacity": tn[1][1] }, lg);
+      S("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: `url(#${id})` }, lay);
+    }
+    const rng = HF.rng(sh.seed ?? 11), drops = [];
+    if (sh.weather === "rain") for (let i = 0; i < 90; i++)
+      drops.push({ x: rng() * 1300 - 110, y: rng() * 1920, v: 1500 + rng() * 700, el: S("rect", { width: 4, height: 54 + rng() * 40, rx: 2, fill: C.cold, opacity: 0.25 + rng() * 0.3 }, lay) });
+    if (sh.weather === "snow") for (let i = 0; i < 70; i++)
+      drops.push({ x: rng() * 1080, y: rng() * 1920, v: 70 + rng() * 90, ph: rng() * 6.3, el: S("circle", { r: 3 + rng() * 6, fill: C.snow, opacity: 0.5 + rng() * 0.4 }, lay) });
+    if (sh.weather === "fog") {
+      const defs = S("defs", {}, lay), id = "f2fog" + (++gid);
+      const lg = S("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      S("stop", { offset: 0, "stop-color": C.fog, "stop-opacity": 0 }, lg); S("stop", { offset: 0.45, "stop-color": C.fog, "stop-opacity": 0.12 }, lg);
+      S("stop", { offset: 1, "stop-color": C.cream2, "stop-opacity": 0.42 }, lg);
+      drops.push({ fog: S("rect", { x: -200, y: 0, width: 1480, height: 1920, fill: `url(#${id})` }, lay) });
+    }
+    return (t) => {
+      const tt = t - sh.at;
+      for (const d of drops) {
+        if (d.fog) { d.fog.setAttribute("x", -200 + 60 * Math.sin(tt * 0.4)); continue; }
+        if (sh.weather === "rain") {
+          const y = ((d.y + tt * d.v) % 2100) - 120, x = d.x - (y + 120) * 0.25;
+          d.el.setAttribute("transform", `translate(${x} ${y}) rotate(14)`);
+        } else {
+          const y = ((d.y + tt * d.v) % 1980) - 30, x = d.x + 18 * Math.sin(tt * 1.3 + d.ph);
+          d.el.setAttribute("cx", x); d.el.setAttribute("cy", y);
+        }
+      }
+    };
+  }
+
   const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear };
   HF.el.flat2d = {
     mount(layer, p) {
@@ -1324,8 +1368,17 @@
         const end = i + 1 < p.shots.length ? p.shots[i + 1].at : HF.ep.total + 1;
         const g = S("g", { display: "none" }, svg);
         const cam = S("g", {}, g);
-        const draw = KINDS[sh.kind](cam, sh);
-        return { sh, g, cam, draw, end };
+        // `flip: true` (31/10, variété des plans) : la scène est dessinée en miroir ; les textes sont remis à l'endroit
+        // (chacun retourné autour de son propre centre) ; la caméra garde les coordonnées de la scène non retournée
+        const inner = sh.flip ? S("g", { transform: "translate(1080 0) scale(-1 1)" }, cam) : cam;
+        const draw = KINDS[sh.kind](inner, sh);
+        if (sh.flip) for (const tx of [...inner.querySelectorAll("text")]) {
+          const w = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          tx.parentNode.insertBefore(w, tx); w.appendChild(tx);
+          w.style.transformBox = "fill-box"; w.style.transformOrigin = "center"; w.style.transform = "scaleX(-1)";
+        }
+        const look = ambiance(g, sh);   // `tint` et `weather` : en coordonnées écran, au-dessus de la scène
+        return { sh, g, cam, draw, look, end };
       });
       const over = S("g", {}, svg);
       if (p.watch) watch(over, p.watch);
@@ -1337,10 +1390,13 @@
           s.g.setAttribute("display", on ? "inline" : "none");
           if (!on) continue;
           // caméra : point visé (fx, fy) au centre, zoom s ; petit coup de zoom à l'entrée du plan (énergie de coupe)
-          const fx = kf(s.sh.cam, t, "x", 540), fy = kf(s.sh.cam, t, "y", 960), z = kf(s.sh.cam, t, "s", 1);
+          // `r` = roulis en degrés (plan penché, ±6° au plus : au-delà les bords du décor se voient)
+          const fx0 = kf(s.sh.cam, t, "x", 540), fy = kf(s.sh.cam, t, "y", 960), z = kf(s.sh.cam, t, "s", 1);
+          const r = kf(s.sh.cam, t, "r", 0), fx = s.sh.flip ? 1080 - fx0 : fx0;
           const punch = 1 + 0.035 * (1 - ease.out(clamp((t - s.sh.at) / 0.35)));
-          s.cam.setAttribute("transform", `translate(540 960) scale(${z * punch}) translate(${-fx} ${-fy})`);
+          s.cam.setAttribute("transform", `translate(540 960) rotate(${r}) scale(${z * punch}) translate(${-fx} ${-fy})`);
           s.draw(t);
+          if (s.look) s.look(t);
         }
       });
       return null;

@@ -215,6 +215,28 @@ s 1,0-1,15` (zoom lent vers le sac). Deux plans types : pieds en haut (`feet` 1,
   claires, fenêtres éteintes, combinable avec `dawn` pour une journée qui avance) et `snow: false` (trottoir gris, toits
   et sapins nus, pelouse, pas de flocons).
 
+### §4 bis · Varier les plans sans dessiner (h 31/10 : « au moins 4 nouveaux plans par reel »)
+Porte : `tools/lint_episode.py` met une ALERTE si moins de **4 plans** de l'épisode ne sont pas déjà vus dans les
+**5 épisodes précédents** (`tools/plans_vus.py`, mesure et règle en tête du fichier). Un plan est décrit par scène,
+action (gestes `*_at`, modes), ambiance, cadrage et angle ; il est **nouveau** s'il apporte une scène ou une action
+pas vue, ou **deux** changements de regard parmi ambiance / cadrage / angle (un miroir seul ne suffit pas).
+Avant d'écrire le découpage : `python3 tools/plans_vus.py episodes/<id> --idees` (scènes absentes de la fenêtre,
+scènes les plus vues). Leviers, valables sur toutes les scènes (paramètres communs, `schema.json` → `plan_common`) :
+
+| Levier | Écriture | Effet | Axe |
+|---|---|---|---|
+| miroir | `"flip": true` | scène retournée (la voiture roule vers la gauche, les voies de `top` s'échangent) ; textes remis à l'endroit ; la caméra s'écrit dans les coordonnées de la scène NON retournée. Interdit sur `graph`, `flow`, `phone` | angle |
+| plan penché | `"r": -4` dans une clé `cam` (|r| ≤ 6, interpolé comme x/y/s) | roulis, tension ; à garder pour l'accroche ou le choc | angle |
+| cadrage | `s` < 0,95 (large), 0,95-1,3 (moyen), ≥ 1,3 (serré) ; départ et arrivée comptent | gros plan sur la pièce, ou plan d'ensemble | cadrage |
+| heure / teinte | `"tint": "dusk" \| "cold" \| "warm" \| "dim"` | crépuscule violet-rose, froid bleu, lumière dorée, plus sombre (en écran, ≤ 0,35) | ambiance |
+| temps | `"weather": "rain" \| "snow" \| "fog"` (+ `seed`) | pluie penchée, flocons, brume basse, par-dessus la scène | ambiance |
+| fond | `paper`, `day`, `daylight`/`dawn` (street), `hour` (station) | papier, jour, plein jour, aube | ambiance |
+| action | un geste pas encore montré (`lock_at`, `sink_at`, `plane_at`, `reveal_at`, `steer_at`…) | nouveau verbe sur un décor connu | action |
+
+Garder le sens : la pluie va avec un sujet de pluie ou de nuit, `dusk` avec le soir ; le miroir ne doit pas
+contredire la voix (« à droite »). Vérifié le 31/10 sur des copies des ép. 16, 17 et 18 (planche) : pluie, neige,
+brume, teintes, miroir de `road` et de `top` (étiquettes NEW/WORN lisibles).
+
 ### Indicateurs (au-dessus de tous les plans)
 - `watch` : `at`, `out`, `hide [[at, out]…]`, `keys [{at, x, y, s}]`, `runs [{at, from, to, dur, label, q, ok, color, ease}]`.
 - `brake` : `at`, `out`, `hide`, `keys`, `press` keys, `lift_at [t…]`, `lift_dur`, `buzz_at`, `label [{at, text}]`.
@@ -225,15 +247,17 @@ Mot ou phrase introuvable ; scène ou paramètre inconnu (faute de frappe) ; pla
 voix > 30 s ; silence > 0,5 s dans une phrase ou > 1,0 s entre deux phrases ; plus de 4 s sans changement visuel calé sur
 un mot ; indicateur absent, apparu après 5 s ou visible moins de la moitié du temps ; deux courbes orange dans un graphe ;
 musique hors licence Mixkit ou identique au dernier épisode ; carton final hors 1-2 s ; dernière phrase sans « send … to
-someone » ; texte hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; `check_script.py` en alerte sur le texte.
+someone » ; texte hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; `check_script.py` en alerte sur le texte ; **moins de 4 plans nouveaux** par rapport aux 5 épisodes précédents (§4 bis),
+`flip` sur graph/flow/phone, roulis |r| > 6°.
 Avertissements (ne bloquent pas) : fil rouge sur moins de 4 plans, plan statique > 2 s avec une seule clé caméra,
-première et dernière scène de famille différente (boucle), débit > 2,7 mots/s, musique déjà prise dans les 3 derniers.
+première et dernière scène de famille différente (boucle), même plan 3 fois ou plus dans l'épisode, débit > 2,7 mots/s, musique déjà prise dans les 3 derniers.
 
 ## 6. Procédure (routine, Opus 5.5)
 
 1. `script.json` validé par `check_script.py` → voix Gemini (commit de `voix.mp3`) → `bash tools/calage.sh demander
    episodes/<id>` → la tournée Mac cale en ≤ 30 min → `bash tools/calage.sh recuperer episodes/<id>` (`words.json`).
-2. Écrire `decoupage.json` : une ligne par verbe, 8 à 16 plans, indicateur, fil rouge, pic, musique Mixkit (liste §3),
+2. `python3 tools/plans_vus.py episodes/<id> --idees`, puis écrire `decoupage.json` : une ligne par verbe, 8 à 16 plans, au moins 4 plans
+   nouveaux (§4 bis), indicateur, fil rouge, pic, musique Mixkit (liste §3),
    `nouveaute` (la chose que cet épisode a et qu'aucun autre n'a : brief §4.5), rythme « le meilleur des deux » (brief
    §4.3 règle 9 : mouvement continu par défaut, coupe franche quand le plan la demande).
 3. `python3 tools/make_episode.py episodes/<id>` → `episode.json` ; `python3 tools/lint_episode.py episodes/<id>` → 0 ALERTE.
