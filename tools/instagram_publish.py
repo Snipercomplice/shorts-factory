@@ -27,6 +27,7 @@ import urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import verrou  # tools/verrou.py : un seul publieur (Mac ou GitHub Actions) par épisode
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = os.path.expanduser("~/.config/shorts-factory")
@@ -52,6 +53,10 @@ def jeton():
         sys.exit("Pas de jeton : lancer d'abord  python3 tools/instagram_publish.py --jeton")
     t = json.load(open(TOKEN))
     age = datetime.now(timezone.utc) - datetime.fromisoformat(t["renouvele"])
+    if os.environ.get("INSTAGRAM_SANS_RENOUVELLEMENT"):
+        # GitHub Actions : le jeton vient d'un secret recopié du Mac, on ne peut pas y réécrire un jeton renouvelé.
+        # Il expire 60 jours après « renouvele » : publier_cloud.sh prévient h (A_FAIRE_H.md) 10 jours avant.
+        return t["access_token"]
     if age > timedelta(days=7):
         r = appel("GET", "https://graph.instagram.com/refresh_access_token",
                   grant_type="ig_refresh_token", access_token=t["access_token"])
@@ -143,6 +148,10 @@ def publier(tok, uid, ep, maintenant=False):
     video = glob.glob(os.path.join(ROOT, "exports", eid, "*Instagram*.mp4"))
     if not video:
         sys.exit(f"{eid} : pas d'export Instagram dans exports/{eid}/")
+    v = verrou.prendre(ep, s, "instagram")
+    if v:
+        print(f"{eid} : Instagram, rien publié, {v}.")
+        return
     t = Tunnel(video[0])
     try:
         c = appel("POST", f"{uid}/media", media_type="REELS", video_url=t.url, caption=pub["instagram"]["caption"],
@@ -159,8 +168,10 @@ def publier(tok, uid, ep, maintenant=False):
     finally:
         t.fermer()
     m = appel("POST", f"{uid}/media_publish", creation_id=c["id"], access_token=tok)
+    etat = f"publié {datetime.now(timezone.utc).isoformat(timespec='minutes')}"
+    verrou.fait(ep, "instagram", {"instagram_id": m["id"], "plateformes": {"instagram": etat}})
     lien = appel("GET", m["id"], fields="permalink", access_token=tok).get("permalink")
-    s.setdefault("plateformes", {})["instagram"] = f"publié {datetime.now(timezone.utc).isoformat(timespec='minutes')}"
+    s.setdefault("plateformes", {})["instagram"] = etat
     s.update(instagram_id=m["id"])
     save_statut(ep, s)
     print(f"{eid} : Reel publié → {lien}")

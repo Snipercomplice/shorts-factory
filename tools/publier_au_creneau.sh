@@ -20,9 +20,13 @@
 #   5. calage : chaque branche tmp/align-<id> poussée par le cloud (voix.mp3 + script.json + calage.json sans « fait »)
 #      est calée par faster-whisper (tools/calage.sh executer, dans un worktree) et repoussée avec words.json/timeline.json.
 # Garde-fous dans chaque script : épisode au-delà de « video_validee » avec publish_at, jamais deux fois
-# (identifiant noté dans statut.json), créneau raté de plus de 6 h = rien.
+# (identifiant noté dans statut.json + verrou partagé avec GitHub Actions, tools/verrou.py), créneau raté de plus de 6 h = rien.
+# Depuis le 31/10, GitHub Actions fait la même tournée sans le Mac (tools/publier_cloud.sh, .github/workflows/publier.yml) :
+# le premier des deux qui passe publie, l'autre voit le verrou et s'abstient. Le Mac reste en secours.
 cd "$(dirname "$0")/.."
 C="$HOME/.config/shorts-factory"
+# statut.json modifié des deux côtés (Mac et GitHub Actions) : fusion clé par clé au lieu d'un conflit (tools/fusion_statut.py)
+git config merge.statut.driver "python3 tools/fusion_statut.py %O %A %B"
 echo "== tournée $(date -u +%FT%TZ)"
 # épisodes validés dont le créneau n'est pas passé depuis plus de 6 h (les autres ne sont jamais publiés)
 a_traiter() { python3 - <<'PY'
@@ -58,16 +62,8 @@ if [ -z "$SANS_SYNC" ]; then
       echo "$eid : validé mais pas d'exports (branche tmp/export-$eid absente)"
     fi
   done
-  # nettoyage : les branches temporaires d'un épisode publié partout (YouTube, Facebook, Instagram) sont supprimées :
-  # tmp/<étape>-<id> ou tmp/<étape>-<id court> (ex. tmp/muet-en_ep08, tmp/export-en_ep08_differential, suffixe -v2…)
-  tmps=$(git ls-remote origin 'refs/heads/tmp/*' 2>/dev/null | sed 's#.*refs/heads/##')
-  for st in episodes/*/statut.json; do
-    eid=$(basename "$(dirname "$st")"); court=$(echo "$eid" | cut -d_ -f1-2)
-    grep -q '"instagram_id"' "$st" && grep -q '"facebook_id"' "$st" && grep -Eq '"youtube_(url|request)"' "$st" || continue
-    for b in $(echo "$tmps" | grep -E -- "^tmp/[a-z]+-($eid|$court)(-v[0-9]+)?$"); do
-      git push -q origin --delete "$b" && echo "$eid : publié partout, branche $b supprimée"
-    done
-  done
+  # nettoyage : branches tmp/*-<id> et verrous verrou/<id>/* des épisodes publiés partout
+  bash tools/nettoyer_branches.sh
 fi
 
 # Calage mot à mot demandé par le cloud (plan chaîne fixe, étape 5) : 0 session Claude sur le Mac.
