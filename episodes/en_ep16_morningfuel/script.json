@@ -1,0 +1,56 @@
+{
+  "lang": "en",
+  "voice": {
+    "name": "Gemini TTS, voix Kore",
+    "model": "gemini TTS (tools/voix_gemini.py)",
+    "note": "profil conteur ; repli Chatterbox variante B"
+  },
+  "style": "flat2d : rue à l'aube (givre) puis la journée qui passe (dawn 0,3 → 1) ; mécanisme sur papier (graph : l'air monte de 12 °F, la cuve enterrée reste plate) ; indicateur = chrono « ? ¢ » dès 0 s, « 1-2 ¢ » sur le verdict ; fil rouge = la ligne orange plate de la cuve enterrée",
+  "title": "Should you fill up your gas tank in the morning?",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Setting an alarm to fill up at sunrise buys you almost nothing."
+    },
+    {
+      "key": "intuition",
+      "text": "You'd think cold gas is denser, so you get more per gallon."
+    },
+    {
+      "key": "chiffre",
+      "text": "But in one test, the air swung twelve degrees and the buried tank didn't budge."
+    },
+    {
+      "key": "mecanisme",
+      "text": "So the gas you pump at noon is just as cold as at dawn."
+    },
+    {
+      "key": "verdict",
+      "text": "At best, that early alarm saves you a penny or two a tank."
+    },
+    {
+      "key": "partage",
+      "text": "So fill up whenever it suits you, and compare prices instead."
+    },
+    {
+      "key": "question",
+      "text": "Send this to someone who still fills up at dawn to save."
+    }
+  ],
+  "facts": [
+    "« the air swung twelve degrees and the buried tank didn't budge » : Consumer Reports, test dans une station un jour de soleil, air variant jusqu'à 12 °F (6,6 °C), « the temperature of the fuel in the underground storage tank remained constant » ; cité par Full Fact https://fullfact.org/online/petrol-saving-fuel-tips-money/ (lu le 31/10 07:00Z) ; CR : « Because gas station tanks are stored underground… negligible » (CS Monitor 27/06/2012 https://csmonitor.com/Business/In-Gear/2012/0627/Myth-busters-Consumer-Reports-takes-on-alleged-gas-saving-tips).",
+    "« cold gas is denser » : vrai en soi (Full Fact : un litre froid pèse plus qu'un litre chaud ; CR : +1 % de volume de 60 à 75 °F) ; c'est la prémisse de l'astuce.",
+    "« a penny or two a tank » : Provident Insurance cité par Full Fact : l'économie due au carburant plus froid est « a penny or two » par plein au mieux.",
+    "« compare prices instead » : conseil générique (prix variables d'une station à l'autre), pas de chiffre.",
+    "Limite (description) : une cuve hors sol (rare, petites stations) peut chauffer au soleil ; les pompes délivrent un volume, pas une masse.",
+    "Fausse intuition (§0) : « l'essence froide du matin = plus d'essence par gallon » ; une seule bascule « but ».",
+    "Grille de partage : S3 E1 D3 I2 = 9/12 (catalogue rang 7, « règle un débat » ; astuce virale récurrente). Absent du catalogue."
+  ],
+  "hooks": [
+    "Setting an alarm to fill up at sunrise buys you almost nothing.",
+    "That early-morning fill-up trick is a myth, and here's why."
+  ],
+  "description_question": "Have you ever filled up early in the morning to get more gas?",
+  "notes_montage": "Ouverture : rue à l'aube givrée, chrono « ? ¢ ». Graphe papier : la croyance (pointillés), puis l'air (crème) qui monte de 12° et la cuve enterrée (orange) qui reste plate. La journée passe dans la rue (aube → midi). Verdict « 1-2 ¢ » entouré. Carte REMEMBER.",
+  "voice_style": "conteur"
+}

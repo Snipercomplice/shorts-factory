@@ -1,0 +1,48 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "p0": [
+  {
+   "plan": 7,
+   "probleme": "Incohérence entre la liste des plans et la planche visuelle : le plan 7 devait être une scène 'phone', mais la planche montre à nouveau la scène 'street'. La scène téléphone est totalement absente.",
+   "correction": "Remplacer l'image 7 par l'illustration de la scène 'phone' (interface de smartphone/partage) comme spécifié dans le découpage.",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 7,
+   "probleme": "La nouveauté visuelle promise pour cet épisode ('la journée qui passe dans la rue : aube givrée -> plein jour') n'est pas visible. La rue reste bloquée sur un décor de nuit/aube sombre de l'image 1 à l'image 8.",
+   "correction": "Modifier le décor de la rue pour qu'il passe en plein jour lumineux sur les plans de fin.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Le hook manque de clarté immédiate en 0,5s : on voit seulement une voiture stationnée la nuit avec une minuscule icône d'alarme, sans symbole évident de station-service ou de plein d'essence.",
+   "correction": "Rendre la tension évidente en ajoutant un élément explicite de station-service (pistolet à essence givré, pompe).",
+   "cible": "scene"
+  },
+  {
+   "plan": 5,
+   "probleme": "Texte désordonné et superposé sur le graphique ('ATUI', 'SAME COLD AIR GAS') réduisant la lisibilité.",
+   "correction": "Nettoyer les calques de texte pour éviter le chevauchement avec la courbe de température.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Évolution du décor de la rue vers le plein jour pour marquer l'écoulement du temps",
+  "Illustration visuelle de la scène téléphone (plan 7)"
+ ],
+ "points_forts": [
+  "Fil rouge de la ligne orange plate bien tenu tout au long des graphiques",
+  "Graphiques très lisibles et pédagogiques (plans 2 à 6)",
+  "Bonne boucle visuelle entre la première et la dernière image (plan 1 ≈ plan 8)"
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "/mnt/project-files/videos/en_ep16_morningfuel/planche.png",
+  "secondes": 24.5,
+  "tokens_gemini": 5892,
+  "date": "2026-10-31T06:50:56Z"
+ }
+}

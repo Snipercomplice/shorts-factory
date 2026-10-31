@@ -1,0 +1,712 @@
+{
+ "id": "en_ep16_morningfuel",
+ "title": "Should you fill up your gas tank in the morning?",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 190,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "label": "? ¢"
+    },
+    {
+     "at": {
+      "word": "penny",
+      "line": "verdict"
+     },
+     "from": 0,
+     "to": 3,
+     "dur": 0.6,
+     "ok": true,
+     "label": "1-2 ¢"
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": {
+     "word": "denser",
+     "line": "intuition"
+    },
+    "out": {
+     "line": "chiffre",
+     "offset": -0.15
+    },
+    "text": "DENSER GAS?",
+    "ink": "night",
+    "x": 600,
+    "y": 520,
+    "size": 60
+   },
+   {
+    "at": {
+     "line": "chiffre",
+     "offset": -0.1
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "DENSER GAS?",
+    "ink": "night",
+    "x": 600,
+    "y": 520,
+    "size": 60,
+    "strike_at": {
+     "word": "budge",
+     "line": "chiffre"
+    },
+    "strike_ink": "orange"
+   },
+   {
+    "at": {
+     "word": "noon",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "verdict",
+     "offset": -0.15
+    },
+    "text": "SAME COLD GAS",
+    "ink": "night",
+    "x": 650,
+    "y": 470,
+    "size": 64
+   },
+   {
+    "at": {
+     "word": "penny",
+     "line": "verdict"
+    },
+    "out": {
+     "line": "partage",
+     "offset": -0.15
+    },
+    "text": "1-2 ¢ A TANK",
+    "ink": "cream",
+    "x": 560,
+    "y": 450,
+    "size": 72
+   },
+   {
+    "at": {
+     "word": "penny",
+     "line": "verdict"
+    },
+    "out": {
+     "line": "partage",
+     "offset": -0.15
+    },
+    "x": 560,
+    "y": 430,
+    "w": 420,
+    "h": 130,
+    "circle_at": {
+     "word": "penny",
+     "line": "verdict"
+    }
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.15
+     }
+    ],
+    "car_x": 140,
+    "car_scale": 1,
+    "seed": 7,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1200,
+      "s": 1.2
+     },
+     {
+      "at": {
+       "word": "alarm",
+       "line": "hook"
+      },
+      "x": 520,
+      "y": 1240,
+      "s": 1.5,
+      "dur": 1.6
+     }
+    ],
+    "lights_at": {
+     "word": "alarm",
+     "line": "hook"
+    }
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "DAWN → NOON",
+    "y_label": "GAS PER GALLON",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.85
+       ],
+       [
+        1,
+        0.45
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": {
+       "word": "denser",
+       "line": "intuition"
+      },
+      "dur": 1.6,
+      "ease": "lin",
+      "label": "YOU'D THINK",
+      "lx": -420,
+      "ly": -60,
+      "label_at": {
+       "word": "more",
+       "line": "intuition"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "chiffre",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "DAWN → NOON",
+    "y_label": "TEMPERATURE",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.5,
+        0.55
+       ],
+       [
+        1,
+        0.85
+       ]
+      ],
+      "color": "cream",
+      "width": 12,
+      "draw_at": {
+       "word": "air",
+       "line": "chiffre"
+      },
+      "dur": 1.5,
+      "ease": "lin",
+      "label": "AIR +12°F",
+      "lx": -330,
+      "ly": -50,
+      "label_at": {
+       "word": "twelve",
+       "line": "chiffre"
+      }
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.85,
+        0.3
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "buried",
+       "line": "chiffre"
+      },
+      "dur": 1.2,
+      "ease": "lin",
+      "label": "BURIED TANK",
+      "lx": -500,
+      "ly": 60,
+      "label_at": {
+       "word": "tank",
+       "line": "chiffre"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.05,
+      "label": "DAWN",
+      "at": 0
+     },
+     {
+      "x": 0.78,
+      "label": "NOON",
+      "at": {
+       "word": "swung",
+       "line": "chiffre"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "DAWN → NOON",
+    "y_label": "TEMPERATURE",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.5,
+        0.55
+       ],
+       [
+        1,
+        0.85
+       ]
+      ],
+      "color": "cream",
+      "width": 12,
+      "draw_at": 0,
+      "dur": 0.01
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.85,
+        0.3
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": 0,
+      "dur": 0.01,
+      "label": "TANK AT NOON",
+      "lx": -500,
+      "ly": 60,
+      "label_at": {
+       "word": "noon",
+       "line": "mecanisme"
+      }
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.05,
+      "label": "DAWN",
+      "at": {
+       "word": "dawn",
+       "line": "mecanisme"
+      }
+     },
+     {
+      "x": 0.78,
+      "label": "NOON",
+      "at": 0
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "pump",
+       "line": "mecanisme"
+      },
+      "x": 620,
+      "y": 980,
+      "s": 1.18,
+      "dur": 2.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "verdict",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.25
+     }
+    ],
+    "car_x": 140,
+    "car_scale": 1,
+    "seed": 7,
+    "lights_at": 0,
+    "cam": [
+     {
+      "at": 0,
+      "x": 520,
+      "y": 1240,
+      "s": 1.5
+     },
+     {
+      "at": {
+       "word": "penny",
+       "line": "verdict"
+      },
+      "x": 440,
+      "y": 1220,
+      "s": 1.25,
+      "dur": 1.8
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.9
+     }
+    ],
+    "car_x": 140,
+    "car_scale": 1,
+    "seed": 7,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1220,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "whenever",
+       "line": "partage"
+      },
+      "x": 520,
+      "y": 1240,
+      "s": 1.4,
+      "dur": 1.6
+     }
+    ],
+    "lights_at": 0,
+    "drive_at": {
+     "word": "suits",
+     "line": "partage"
+    },
+    "follow": true
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "phone",
+    "paper": true,
+    "send_at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.6
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "question"
+      },
+      "x": 540,
+      "y": 860,
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "dawn",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "frost": true,
+    "dawn": [
+     {
+      "at": 0,
+      "v": 0.15
+     }
+    ],
+    "car_x": 140,
+    "car_scale": 1,
+    "seed": 7,
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1200,
+      "s": 1.2
+     },
+     {
+      "at": 0.05,
+      "x": 460,
+      "y": 1220,
+      "s": 1.3,
+      "dur": 1.0
+     }
+    ],
+    "lights_at": 0
+   },
+   {
+    "at": {
+     "line": "question",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "THE TANK IS UNDERGROUND.\nFILL UP ANYTIME.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk188_echoes_0-45s",
+   "peak_in_file": 18,
+   "peak_at": {
+    "word": "budge",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "budge",
+    "line": "chiffre",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 27.9,
+    "gain": 0.06
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "alarm",
+     "line": "hook",
+     "offset": -0.2
+    },
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "suits",
+     "line": "partage",
+     "offset": -0.2
+    },
+    "gain": 0.35,
+    "file": "car_fast_drive_by",
+    "dur": 2.0
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.65
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "budge",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "budge",
+     "line": "chiffre",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "word": "but",
+     "line": "chiffre",
+     "offset": -0.05
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.65
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 32.04,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

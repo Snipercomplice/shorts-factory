@@ -1,0 +1,586 @@
+{
+ "id": "en_ep17_brakefade",
+ "title": "Can your brakes fail going downhill?",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "brake": {
+   "at": 0,
+   "out": {
+    "line": "question",
+    "offset": -0.2
+   },
+   "hide": [
+    {
+     "at": {
+      "line": "intuition",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "mecanisme",
+      "offset": -0.1
+     }
+    }
+   ],
+   "keys": [
+    {
+     "at": 0,
+     "x": 150,
+     "y": 470,
+     "s": 0.8
+    }
+   ],
+   "press": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": {
+      "word": "brakes",
+      "line": "hook"
+     },
+     "v": 0.45,
+     "dur": 0.4
+    },
+    {
+     "at": {
+      "word": "heat",
+      "line": "chiffre"
+     },
+     "v": 0.6,
+     "dur": 2.0
+    },
+    {
+     "at": {
+      "word": "squash",
+      "line": "mecanisme"
+     },
+     "v": 0.85,
+     "dur": 1.0
+    },
+    {
+     "at": {
+      "word": "down",
+      "line": "consequence"
+     },
+     "v": 1,
+     "dur": 0.5
+    },
+    {
+     "at": {
+      "word": "gear",
+      "line": "partage"
+     },
+     "v": 0,
+     "dur": 0.4
+    }
+   ],
+   "label": [
+    {
+     "at": 0,
+     "text": "ON"
+    },
+    {
+     "at": {
+      "word": "gear",
+      "line": "partage"
+     },
+     "text": "OFF"
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": {
+     "word": "same",
+     "line": "intuition"
+    },
+    "out": {
+     "line": "chiffre",
+     "offset": -0.15
+    },
+    "text": "SAME EVERY TIME?",
+    "ink": "cream",
+    "x": 560,
+    "y": 520,
+    "size": 60
+   },
+   {
+    "at": {
+     "word": "bubbles",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "consequence",
+     "offset": -0.15
+    },
+    "text": "BUBBLES SQUASH",
+    "ink": "cream",
+    "x": 560,
+    "y": 470,
+    "size": 64
+   },
+   {
+    "at": {
+     "word": "gear",
+     "line": "partage"
+    },
+    "out": {
+     "line": "question",
+     "offset": -0.15
+    },
+    "text": "LOWER GEAR",
+    "ink": "cream",
+    "x": 560,
+    "y": 520,
+    "size": 72
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "road",
+    "slope": 8,
+    "no_lead": true,
+    "speed": 480,
+    "car_scale": 0.7,
+    "car_x": 300,
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1190,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 520,
+      "y": 1220,
+      "s": 1.15,
+      "dur": 2.5
+     }
+    ],
+    "brake_at": {
+     "word": "brakes",
+     "line": "hook"
+    }
+   },
+   {
+    "at": {
+     "line": "intuition",
+     "offset": -0.1
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 0.45
+     }
+    ],
+    "ghost_at": {
+     "word": "however",
+     "line": "intuition"
+    },
+    "ghost_out": "intuition:them$",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "press",
+       "line": "intuition"
+      },
+      "x": 520,
+      "y": 920,
+      "s": 1.15,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "chiffre",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "SECONDS ON THE BRAKE",
+    "y_label": "BRAKE HEAT",
+    "band": {
+     "at": {
+      "word": "boils",
+      "line": "chiffre"
+     },
+     "label": "OLD FLUID BOILS · 284°F"
+    },
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.1
+       ],
+       [
+        0.4,
+        0.45
+       ],
+       [
+        0.8,
+        0.88
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "speed",
+       "line": "chiffre"
+      },
+      "dur": 3.6,
+      "ease": "lin",
+      "label": "HEAT",
+      "lx": -330,
+      "ly": 90,
+      "label_at": {
+       "word": "heat",
+       "line": "chiffre"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "wheel",
+    "spin": 1,
+    "squeeze_at": {
+     "word": "fluid",
+     "line": "mecanisme"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 880,
+      "s": 0.95
+     },
+     {
+      "at": {
+       "word": "bubbles",
+       "line": "mecanisme"
+      },
+      "x": 470,
+      "y": 800,
+      "s": 1.35,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "consequence",
+     "offset": -0.1
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 0.6
+     },
+     {
+      "at": {
+       "word": "down",
+       "line": "consequence"
+      },
+      "v": 1,
+      "dur": 0.5
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "down",
+       "line": "consequence"
+      },
+      "x": 520,
+      "y": 960,
+      "s": 1.25,
+      "dur": 0.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "slope": 8,
+    "no_lead": true,
+    "speed": 480,
+    "car_scale": 0.7,
+    "car_x": 300,
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1190,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 520,
+      "y": 1220,
+      "s": 1.15,
+      "dur": 2.5
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "phone",
+    "paper": true,
+    "send_at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.6
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "question"
+      },
+      "x": 540,
+      "y": 860,
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "mountains",
+     "line": "question",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "slope": 8,
+    "no_lead": true,
+    "speed": 480,
+    "car_scale": 0.7,
+    "car_x": 300,
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 1190,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 500,
+      "y": 1210,
+      "s": 1.1,
+      "dur": 1.0
+     }
+    ],
+    "brake_at": 0
+   },
+   {
+    "at": {
+     "line": "question",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "LONG DOWNHILL?\nLOWER GEAR, NOT BRAKES.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk597_vertigo_30-75s",
+   "peak_in_file": 27,
+   "peak_at": {
+    "word": "down",
+    "line": "consequence"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "down",
+    "line": "consequence",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.8,
+    "gain": 0.12
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "brakes",
+     "line": "hook"
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "click",
+    "at": {
+     "word": "however",
+     "line": "intuition"
+    },
+    "gain": 0.3
+   },
+   {
+    "sfx": "chime",
+    "at": {
+     "word": "boils",
+     "line": "chiffre"
+    },
+    "gain": 0.7,
+    "file": "ui_page_chime"
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.65
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "impact",
+    "at": 0,
+    "gain": 0.45
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "down",
+     "line": "consequence",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "down",
+     "line": "consequence",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "word": "but",
+     "line": "chiffre",
+     "offset": -0.05
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "send",
+     "line": "question",
+     "offset": 0.65
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 30.9,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

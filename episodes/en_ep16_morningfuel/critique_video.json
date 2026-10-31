@@ -1,0 +1,40 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Accroche visuelle statique manque d'élément dynamique fort pour retenir l'attention immédiatement.",
+   "correction": "Ajouter un mouvement de caméra ou une animation d'horloge plus visible dès 0s.",
+   "cible": "scene"
+  },
+  {
+   "plan": 3,
+   "probleme": "Chevauchement textuel entre le titre du graphique et le texte d'annotation à 13,5 s.",
+   "correction": "Ajuster la position verticale des étiquettes pour éviter la collision.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 7,
+   "probleme": "Lisibilité moyenne des éléments de l'écran du téléphone sur petit écran.",
+   "correction": "Augmenter le contraste et la taille de l'icône de partage.",
+   "cible": "decoupage"
+  }
+ ],
+ "manques": [
+  "Animation plus explicite du pistolet d'essence ou du niveau de la cuve."
+ ],
+ "points_forts": [
+  "Fil rouge de la ligne orange bien respecté.",
+  "Structure narrative claire et boucle visuelle cohérente."
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "/tmp/tmpl60z1ilc/contact.jpg",
+  "secondes": 40.6,
+  "tokens_gemini": 3389,
+  "date": "2026-10-31T07:15:00Z"
+ }
+}

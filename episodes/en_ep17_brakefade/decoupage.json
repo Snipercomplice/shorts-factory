@@ -1,0 +1,369 @@
+{
+ "id": "en_ep17_brakefade",
+ "title": "Can your brakes fail going downhill?",
+ "day": false,
+ "fil_rouge": "la jauge de pédale : appuyée pendant toute la descente, elle finit au plancher sur « goes down », puis relâchée en rapport inférieur",
+ "nouveaute": "la pédale qui s'enfonce jusqu'au plancher sans freiner, et la bande « 284 °F » en haut du graphe de chaleur",
+ "indicateur": {
+  "type": "brake",
+  "at": 0,
+  "out": "question-0.2",
+  "hide": [
+   [
+    "intuition-0.1",
+    "mecanisme-0.1"
+   ]
+  ],
+  "keys": [
+   {
+    "at": 0,
+    "x": 150,
+    "y": 470,
+    "s": 0.8
+   }
+  ],
+  "press": [
+   {
+    "at": 0,
+    "v": 0
+   },
+   {
+    "at": "hook:brakes",
+    "v": 0.45,
+    "dur": 0.4
+   },
+   {
+    "at": "chiffre:heat",
+    "v": 0.6,
+    "dur": 2.0
+   },
+   {
+    "at": "mecanisme:squash",
+    "v": 0.85,
+    "dur": 1.0
+   },
+   {
+    "at": "consequence:down",
+    "v": 1,
+    "dur": 0.5
+   },
+   {
+    "at": "partage:gear",
+    "v": 0,
+    "dur": 0.4
+   }
+  ],
+  "label": [
+   {
+    "at": 0,
+    "text": "ON"
+   },
+   {
+    "at": "partage:gear",
+    "text": "OFF"
+   }
+  ]
+ },
+ "notes": [
+  {
+   "at": "intuition:same",
+   "out": "chiffre-0.15",
+   "text": "SAME EVERY TIME?",
+   "ink": "cream",
+   "x": 560,
+   "y": 520,
+   "size": 60
+  },
+  {
+   "at": "mecanisme:bubbles",
+   "out": "consequence-0.15",
+   "text": "BUBBLES SQUASH",
+   "ink": "cream",
+   "x": 560,
+   "y": 470,
+   "size": 64
+  },
+  {
+   "at": "partage:gear",
+   "out": "question-0.15",
+   "text": "LOWER GEAR",
+   "ink": "cream",
+   "x": 560,
+   "y": 520,
+   "size": 72
+  }
+ ],
+ "plans": [
+  {
+   "at": 0,
+   "scene": "road",
+   "phrase": "hook",
+   "fil": false,
+   "verbe": "la voiture descend, feux stop allumés en continu",
+   "slope": 8,
+   "no_lead": true,
+   "speed": 480,
+   "car_scale": 0.7,
+   "car_x": 300,
+   "cam": [
+    {
+     "at": 0,
+     "x": 470,
+     "y": 1190,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 520,
+     "y": 1220,
+     "s": 1.15,
+     "dur": 2.5
+    }
+   ],
+   "brake_at": "hook:brakes"
+  },
+  {
+   "at": "intuition-0.1",
+   "scene": "pedal",
+   "phrase": "intuition",
+   "fil": true,
+   "verbe": "le pied tient la pédale à mi-course, comme toujours",
+   "press": [
+    {
+     "at": 0,
+     "v": 0.45
+    }
+   ],
+   "ghost_at": "intuition:however",
+   "ghost_out": "intuition:them$",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.0
+    },
+    {
+     "at": "intuition:press",
+     "x": 520,
+     "y": 920,
+     "s": 1.15,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": "chiffre-0.1",
+   "scene": "graph",
+   "phrase": "chiffre",
+   "paper": true,
+   "fil": false,
+   "verbe": "la chaleur des freins monte jusqu'à la bande d'ébullition",
+   "axes_at": 0,
+   "x_label": "SECONDS ON THE BRAKE",
+   "y_label": "BRAKE HEAT",
+   "band": {
+    "at": "chiffre:boils",
+    "label": "OLD FLUID BOILS · 284°F"
+   },
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.4,
+       0.45
+      ],
+      [
+       0.8,
+       0.88
+      ]
+     ],
+     "color": "orange",
+     "width": 14,
+     "draw_at": "chiffre:speed",
+     "dur": 3.6,
+     "ease": "lin",
+     "label": "HEAT",
+     "lx": -330,
+     "ly": 90,
+     "label_at": "chiffre:heat"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "wheel",
+   "phrase": "mecanisme",
+   "fil": false,
+   "verbe": "l'étrier serre le disque : la chaleur fait bouillir le liquide",
+   "spin": 1,
+   "squeeze_at": "mecanisme:fluid",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 880,
+     "s": 0.95
+    },
+    {
+     "at": "mecanisme:bubbles",
+     "x": 470,
+     "y": 800,
+     "s": 1.35,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "consequence-0.1",
+   "scene": "pedal",
+   "phrase": "consequence",
+   "fil": true,
+   "verbe": "la pédale s'enfonce jusqu'au plancher",
+   "press": [
+    {
+     "at": 0,
+     "v": 0.6
+    },
+    {
+     "at": "consequence:down",
+     "v": 1,
+     "dur": 0.5
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.0
+    },
+    {
+     "at": "consequence:down",
+     "x": 520,
+     "y": 960,
+     "s": 1.25,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "at": "partage-0.1",
+   "scene": "road",
+   "phrase": "partage",
+   "fil": true,
+   "verbe": "rapport inférieur : la voiture descend, freins relâchés",
+   "slope": 8,
+   "no_lead": true,
+   "speed": 480,
+   "car_scale": 0.7,
+   "car_x": 300,
+   "cam": [
+    {
+     "at": 0,
+     "x": 470,
+     "y": 1190,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 520,
+     "y": 1220,
+     "s": 1.15,
+     "dur": 2.5
+    }
+   ]
+  },
+  {
+   "at": "question-0.1",
+   "scene": "phone",
+   "phrase": "question",
+   "paper": true,
+   "send_at": "question:send+0.6",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "at": "question:someone",
+     "x": 540,
+     "y": 860,
+     "s": 1.1,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "question:mountains-0.1",
+   "scene": "road",
+   "phrase": "question",
+   "fil": false,
+   "verbe": "retour à la descente (boucle)",
+   "slope": 8,
+   "no_lead": true,
+   "speed": 480,
+   "car_scale": 0.7,
+   "car_x": 300,
+   "cam": [
+    {
+     "at": 0,
+     "x": 470,
+     "y": 1190,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 500,
+     "y": 1210,
+     "s": 1.1,
+     "dur": 1.0
+    }
+   ],
+   "brake_at": 0
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "LONG DOWNHILL?\nLOWER GEAR, NOT BRAKES.",
+  "after": 0.3,
+  "dur": 1.8
+ },
+ "son": {
+  "music": {
+   "file": "music_mk597_vertigo_30-75s",
+   "peak_in_file": 27
+  },
+  "pic": "consequence:down",
+  "silence_before_pic": true,
+  "cues": [
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": "chiffre:but-0.05",
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": "question:send+0.65",
+    "gain": 0.45
+   }
+  ]
+ }
+}
