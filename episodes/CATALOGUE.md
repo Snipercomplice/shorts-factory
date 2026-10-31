@@ -27,6 +27,7 @@ Source des idées : `/mnt/project-files/sujets/liste_30_sujets.md` (n° entre pa
 | 15 | Batterie qui lâche au froid (hors liste), `en_ep15_battery` | Au gel la batterie perd ~35 % (AAA ; 60 % vers 0 °F) car la chimie ralentit ; l'huile froide épaissit et le moteur demande plus pour démarrer ; les deux courbes se croisent = clic ; batterie de 3 ans = la faire tester (AAA) | CCA (non dit) ; 12 V des électriques (description) | Rafale 30/10, programmé 21:00Z (22 h Paris) |
 | 16 | Faire le plein le matin (n°8), `en_ep16_morningfuel` | L'essence froide est un peu plus dense, mais les cuves des stations sont enterrées : air +12 °F dans la journée, cuve constante (Consumer Reports) ; 1-2 cents par plein au mieux ; comparer les prix | Cuve hors sol (description) | Validé par h 31/10 12:53Z, créneau 31/10 16:00Z |
 | 17 | Freins en descente (n°13 recadré), `en_ep17_brakefade` | Les freins changent la vitesse en chaleur ; liquide DOT 3 ancien bout à 284 °F (FMVSS 116) ; bulles qui s'écrasent, pédale au plancher ; rapport inférieur | Fluide neuf 401 °F, fading des plaquettes, régénération des hybrides (description) | Validé par h 31/10 12:53Z, créneau 31/10 21:00Z |
+| 18 | Pneus usés sous la pluie (hors liste), `en_ep18_worntires` | Les rainures évacuent l'eau ; usées à 4/32 in (encore légal), +43 % de distance d'arrêt sur mouillé, 87 ft de plus (AAA 2018) ; test de la pièce (tête de Washington) | Route sèche, 1,6 mm en Europe (description) | Validé (règle de h 31/10), créneau 31/10 16:00Z |
 
 ## Brouillons (pas publiés)
 
