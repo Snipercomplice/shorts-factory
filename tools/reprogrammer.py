@@ -9,13 +9,14 @@ youtube_uploadpost.py et facebook_publish.py ; le cloud n'a qu'à modifier publi
 YouTube (Upload-Post) : PATCH /api/uploadposts/schedule/<youtube_job> avec le nouveau scheduled_date
   (https://docs.upload-post.com/api/schedule-posts/ ; 409 = déjà en cours de publication, on ne touche à rien).
 Facebook : l'API ne change pas l'heure d'un Reel programmé ; on supprime le Reel programmé (DELETE /<facebook_id>)
-  puis on retire facebook_id du statut : facebook_publish.py, lancé juste après, le reprogramme au nouveau créneau.
+  puis on retire facebook_id du statut et le verrou facebook (tools/verrou.py) : facebook_publish.py, lancé juste après, le reprogramme au nouveau créneau.
 Instagram n'a rien à faire : instagram_publish.py lit publish_at à chaque tournée.
 
 Garde-fous : seulement une plateforme marquée « programmé <heure> » (jamais « publié ») ; nouveau créneau à plus
 de 2 min ; facebook_id retiré seulement si la suppression a réussi (sinon le Reel pourrait sortir deux fois)."""
 import argparse, glob, json, os, sys
 import urllib.error, urllib.parse, urllib.request
+import verrou
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,6 +78,7 @@ def traiter(ep, essai):
                 print(f"{eid} : Reel Facebook programmé non supprimé ({code} {txt}), laissé tel quel"); continue
             s.setdefault("facebook_ancien", []).append(s.pop("facebook_id"))
             pl.pop("facebook")
+            verrou.liberer(eid, "facebook")  # sinon facebook_publish.py croirait le Reel encore programmé (verrou « fait »)
         change = True
     if change:
         s["plateformes"] = pl

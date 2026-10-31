@@ -21,6 +21,7 @@ Clé : Upload-Post > API Keys, à mettre dans ~/.config/shorts-factory/uploadpos
 jamais dans git ni dans le chat. Le profil Upload-Post utilisé est celui où la chaîne YouTube est connectée."""
 import argparse, glob, json, os, sys, time, uuid
 import urllib.error, urllib.request
+import verrou  # tools/verrou.py : un seul publieur (Mac ou GitHub Actions) par épisode
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -88,6 +89,11 @@ def publier(ep, rattrapage, video=None):
     if not video or not os.path.exists(video):
         sys.exit(f"{eid} : pas d'export YouTube dans exports/{eid}/ (ou passer --video)")
     user, _ = profil_youtube()
+    programme = not rattrapage and quand - maintenant > timedelta(minutes=10)
+    v = verrou.prendre(ep, s, "youtube")
+    if v:
+        print(f"{eid} : YouTube, rien envoyé, {v}.")
+        return
     yt, rid = pub["youtube"], f"{eid}-{uuid.uuid4().hex[:8]}"
     champs = [("user", user), ("platform[]", "youtube"), ("title", yt["title"]), ("description", yt["description"]),
               ("privacyStatus", "public"), ("categoryId", "2"), ("containsSyntheticMedia", "true"),
@@ -95,7 +101,6 @@ def publier(ep, rattrapage, video=None):
     champs += [("tags[]", t) for t in yt.get("tags", [])]
     if pub.get("commentaire"):
         champs.append(("youtube_first_comment", pub["commentaire"]))
-    programme = not rattrapage and quand - maintenant > timedelta(minutes=10)
     if programme:
         champs.append(("scheduled_date", quand.isoformat()))
     print(f"{eid} : envoi de {os.path.basename(video)} vers YouTube (profil {user})…", flush=True)
@@ -104,8 +109,10 @@ def publier(ep, rattrapage, video=None):
     if r.get("job_id"):
         s.update(youtube_job=r["job_id"])
     save_statut(ep, s)  # noté avant d'attendre : un second lancement ne renverra pas la vidéo
+    etat = f"programmé {quand.isoformat(timespec='minutes')}" if programme else f"envoyé {maintenant.isoformat(timespec='minutes')}"
+    verrou.fait(ep, "youtube", {k: s[k] for k in ("youtube_request", "youtube_job") if k in s} | {"plateformes": {"youtube": etat}})
     if programme:
-        s.setdefault("plateformes", {})["youtube"] = f"programmé {quand.isoformat(timespec='minutes')}"
+        s.setdefault("plateformes", {})["youtube"] = etat
         save_statut(ep, s)
         print(f"{eid} : programmé sur YouTube pour {s['publish_at']} (job {r.get('job_id')})")
         return

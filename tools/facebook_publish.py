@@ -21,6 +21,7 @@ contre un jeton de Page sans expiration, gardé dans ~/.config/shorts-factory/fa
 secrète de l'appli ne servent qu'à cet échange et ne sont pas enregistrés."""
 import argparse, getpass, glob, json, os, sys, time
 import urllib.error, urllib.parse, urllib.request
+import verrou  # tools/verrou.py : un seul publieur (Mac ou GitHub Actions) par épisode
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -89,6 +90,10 @@ def programmer(t, ep, rattrapage=False):
     video = glob.glob(os.path.join(ROOT, "exports", eid, "*Instagram*.mp4"))  # même export 9:16 30 i/s qu'Instagram
     if not video:
         sys.exit(f"{eid} : pas d'export Instagram dans exports/{eid}/")
+    v = verrou.prendre(ep, s, "facebook")
+    if v:
+        print(f"{eid} : Facebook, rien envoyé, {v}.")
+        return
     tok, page = t["access_token"], t["page_id"]
     print(f"{eid} : envoi de {os.path.basename(video[0])} sur la Page…", flush=True)
     v = appel("POST", f"{page}/video_reels", upload_phase="start", access_token=tok)
@@ -117,6 +122,7 @@ def programmer(t, ep, rattrapage=False):
                                                   else f"publié {maintenant.isoformat(timespec='minutes')}")
     s.update(facebook_id=v["video_id"])
     save_statut(ep, s)
+    verrou.fait(ep, "facebook", {"facebook_id": v["video_id"], "plateformes": {"facebook": s["plateformes"]["facebook"]}})
     print(f"{eid} : Reel Facebook {'programmé pour ' + s['publish_at'] if etat == 'scheduled' else 'publié'}"
           f" → https://www.facebook.com/reel/{v['video_id']}")
 

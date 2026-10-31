@@ -22,12 +22,13 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 | 5. Découpage et planche | **chaîne fixe** (`docs/chaine_fixe_plan_2026-10-30.md`) : l'IA écrit `episodes/<id>/decoupage.json` (une ligne par plan, scènes de `studio/flat2d/SCENES.md`) ; `tools/make_episode.py` → `episode.json`, `tools/lint_episode.py` (0 ALERTE : mots, silences, trous > 4 s, indicateur, orange, musique Mixkit, texte), `tools/planche.sh` → `/mnt/project-files/videos/<id>/planche.png` (8 images + texte + minutage, 25 s ; `--times` pour viser l'action de chaque plan), puis **juge automatique** `tools/critique_planche.py` (Gemini vision avec bascule sur 8 modèles Google, secours externe optionnel, puis juge Claude en code 3 ; grille §7 du brief + contrôle « monde réel », verdict P0/P1/manques, 2 tours au plus ; même outil `--video` après qa_video). Scène absente de la bibliothèque : la routine publie quand même (qa_video 0 alerte) et l'écrit dans `episodes/scenes_a_faire.md`, la routine du lendemain dessine la 1re de la file. Style = motion design 2D `flat2d` (charte `studio/flat2d/CHARTE.md`, rendu dans le cloud ~4 min). Archive : `holo3d` (3D, Mac), FLUX | cloud | **« ok planche »** (jamais de rendu avant) |
 | 6. Montage, son, contrôle | `studio/produce.sh` (rendu + pack son Mixkit + mixage), puis `tools/qa_video.py` (format, durée, −14 LUFS, écran noir, image figée, zone sûre par pixels ; planche 10 i/s seulement si un test échoue) | cloud | **« ok vidéo ép. N »** |
 | 7. Exports | `tools/export.sh` (60 i/s YouTube, 30 i/s autres, TikTok ≤ 9,8 Mo) | cloud ou Mac | — |
-| 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube par Upload-Post (`youtube_uploadpost.py`, en attendant l'audit de notre API) ; TikTok : kit prêt à publier ; la question du public part seule en 1er commentaire (YouTube : `youtube_first_comment` d'Upload-Post ; Instagram : API), sans épinglage (aucune API ne le permet) ; les trois partent seuls par la tournée launchd `publier_au_creneau.sh` (synchro main, toutes les 15 min) ; changer `publish_at` sur main suffit à déplacer un créneau déjà programmé (`reprogrammer.py` : PATCH Upload-Post, Reel Facebook refait) ; chaque description porte une ligne « Good to know: » avec les exceptions du sujet (`publication.json` → `exceptions`, contrôlé par `lint_episode.py --publication` et le juge) ; corriger `publication.json` sur main suffit à mettre à jour un Reel Facebook ou un Short YouTube déjà envoyé (`maj_descriptions.py` ; YouTube seulement avec le jeton OAuth, légende Instagram non modifiable par l'API) | Mac | **« ok vidéo ép. N »** écrit dans `statut.json` |
+| 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube par Upload-Post (`youtube_uploadpost.py`, en attendant l'audit de notre API) ; TikTok : kit prêt à publier ; la question du public part seule en 1er commentaire (YouTube : `youtube_first_comment` d'Upload-Post ; Instagram : API), sans épinglage (aucune API ne le permet) ; les trois partent seuls, **sans le Mac**, par GitHub Actions (`.github/workflows/publier.yml` → `publier_cloud.sh`, toutes les 30 min, jetons en secrets GitHub : [docs/publication_cloud.md](docs/publication_cloud.md)) et, en secours, par la tournée launchd `publier_au_creneau.sh` (synchro main, toutes les 15 min) ; le premier qui passe publie, l'autre voit le verrou `verrou/<id>/<plateforme>` (`verrou.py`) ; `statut.json` fusionnés clé par clé (`fusion_statut.py`) ; changer `publish_at` sur main suffit à déplacer un créneau déjà programmé (`reprogrammer.py` : PATCH Upload-Post, Reel Facebook refait) ; chaque description porte une ligne « Good to know: » avec les exceptions du sujet (`publication.json` → `exceptions`, contrôlé par `lint_episode.py --publication` et le juge) ; corriger `publication.json` sur main suffit à mettre à jour un Reel Facebook ou un Short YouTube déjà envoyé (`maj_descriptions.py` ; YouTube seulement avec le jeton OAuth, légende Instagram non modifiable par l'API) | GitHub Actions, Mac en secours | **« ok vidéo ép. N »** écrit dans `statut.json` |
 | 9. Analyse | relevé automatique `tools/stats_reels.py` (tournée Mac, toutes les heures, 1 h à 8 jours après la sortie : API Instagram insights, API Graph video_insights, yt-dlp pour YouTube → `mesures/stats_reels.csv`) ; skills `analyse-shorts`, `commentaires-short`, `production/suivi_shorts.csv` | Mac / cloud | — |
 
 ## Arborescence
 
 ```
+.github/workflows publication sans le Mac (publier.yml, GitHub Actions)
 .claude/skills/   méthodes réutilisables (écriture, métadonnées, production quotidienne, analyse, commentaires)
 config/           créneaux et cadence de publication (publication.json)
 docs/             modes d'emploi : routine quotidienne, API Instagram/Facebook/TikTok, programmation Chrome
@@ -67,7 +68,7 @@ Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format
 
 - **Cloud (Claude Code)** : Node 22+, Python 3.11+, ffmpeg, police Inter Display. `cd studio && npm ci`.
 - **Mac (Apple Silicon, 16 Go)** : `pip install -r tools/requirements_mac.txt` ; mflux pour FLUX ; tâches longues sous `caffeinate -i`, une seule tâche lourde à la fois (FLUX prend 15 Go).
-- **Secrets** : jamais dans le dépôt. Jetons dans `~/.config/shorts-factory/` sur le Mac ; clé Gemini injectée par le proxy du cloud (sinon `GEMINI_API_KEY`).
+- **Secrets** : jamais dans le dépôt. Jetons dans `~/.config/shorts-factory/` sur le Mac, recopiés dans les secrets GitHub Actions pour la publication sans le Mac ([docs/publication_cloud.md](docs/publication_cloud.md)) ; clé Gemini injectée par le proxy du cloud (sinon `GEMINI_API_KEY`).
 
 ## Vue d'ensemble (panneau à côté du chat)
 
@@ -96,6 +97,8 @@ Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie �
 | Gemini TTS (voix) | conditions de l'API Google | à vérifier avant revente |
 | yt-dlp (radar, outliers) | Unlicense | oui ; on ne lit que des titres et des vues, aucune vidéo copiée |
 | Flux publics Google (saisie semi-automatique YouTube, Google Actualités RSS, Google Trends RSS) pour le radar | conditions Google, sans clé | lecture interne seulement ; rien n'est republié |
+| GitHub Actions (publication sans le Mac) | service GitHub, 2 000 min/mois gratuites en dépôt privé | oui |
+| cloudflared (tunnel pour Instagram, Mac et GitHub Actions) | Apache 2.0 | oui |
 | Upload-Post (envoi YouTube) | service payant à l'usage, formule gratuite 10 envois/mois | oui |
 | Musique et bruitages | synthétisés par `studio/sound.py` | oui |
 
