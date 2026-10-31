@@ -145,6 +145,8 @@ if a.test:
     user, yt = profil_youtube()
     nom = yt.get("display_name", yt) if isinstance(yt, dict) else yt
     print(f"Clé valide ({me.get('email')}, formule {me.get('plan')}) ; profil « {user} » → chaîne YouTube « {nom} »")
+    quota = {k: v for k, v in me.items() if any(m in k.lower() for m in ("limit", "usage", "used", "count", "quota", "remaining", "plan"))}
+    print(f"Quota Upload-Post : {json.dumps(quota, ensure_ascii=False)}")
     sys.exit()
 if not a.episodes:
     sys.exit("Nommer au moins un épisode : python3 tools/youtube_uploadpost.py episodes/<id>")
