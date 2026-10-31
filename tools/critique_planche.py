@@ -12,7 +12,12 @@ Usage :
   python3 tools/critique_planche.py episodes/<id> --image autre.png [--precedente planche_ep_N-1.png]
   python3 tools/critique_planche.py episodes/<id> --video export.mp4    # après le rendu : planche contact 2 i/s (60 vues)
   python3 tools/critique_planche.py episodes/<id> --video export.mp4 --brut   # la vidéo elle-même (≤ 18 Mo, quota)
-Sortie : episodes/<id>/critique_planche.json (ou critique_video.json) ; code 0 = ok, 1 = à corriger, 2 = erreur.
+  python3 tools/critique_planche.py episodes/<id> [--video export.mp4] --verdict v.json   # enregistrer un verdict Claude
+Sortie : episodes/<id>/critique_planche.json (ou critique_video.json) ; code 0 = ok, 1 = à corriger, 2 = erreur,
+3 = aucun modèle n'a répondu → juge Claude (lire critique_<kind>_a_juger.md, juger, puis --verdict).
+Bascule (31/10) : liste MODELS (quota du jour épuisé ou 404 = modèle sauté tout de suite ; 503 = 1 reprise à 10 s ;
+2 tours), puis secours OpenAI-compatible si JUGE_SECOURS_URL + JUGE_SECOURS_MODELE sont définis (ex. xAI Grok :
+https://api.x.ai/v1/chat/completions, clé injectée par le proxy), puis juge Claude (code 3).
 Garder/jeter : chaque essai est ajouté à critique_<planche|video>_essais.jsonl (note + découpage) ; on garde la meilleure
 version notée, pas la dernière (decoupage_meilleur.json écrit si l'essai courant fait moins bien).
 Boucle prévue (brief §6) : corriger le découpage et relancer, 2 tours au plus, puis h ne voit que la version jugée
@@ -20,7 +25,12 @@ ok, verdict joint. Clé : en-tête x-goog-api-key injecté par le proxy dans le 
 """
 import base64, json, os, re, sys, time, urllib.error, urllib.request
 
-MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-pro-latest", "gemini-flash-latest"]  # 3.6 la plus fiable le 30/10 ; 429 = quota par minute : attendre
+# Ordre de repli (sondé le 31/10 16:20Z, compte gratuit) : 3.6 / 3.5 / 3-flash-preview répondent ; 3.8 / 3.7 / flash-latest
+# souvent 503 « high demand » ; les « pro » = 429 limite 0 sur le gratuit (retirés : ils faisaient perdre 4,5 min) ;
+# gemma-4 écarté (500/502 sur une planche, 2 min perdues). Surcharge possible : JUGE_MODELES="m1,m2".
+MODELS = os.environ.get("JUGE_MODELES", "gemini-3.6-flash,gemini-3.5-flash,gemini-3-flash-preview,gemini-3.8-flash,"
+                        "gemini-3.7-flash,gemini-flash-latest,gemini-3.5-flash-lite,gemini-flash-lite-latest").split(",")
+PASSES = 2          # tours complets de la liste ; entre deux tours, pause de 60 s (les 503 sont des pics courts)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -87,24 +97,114 @@ def lines_or(x):
     return x or "(no lines)"
 
 
+def _json_libre(txt):
+    """Gemma et les modèles OpenAI-compatibles ne garantissent pas le JSON pur : retirer ```json … ``` et prendre {…}."""
+    txt = re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M).strip()
+    return json.loads(txt[txt.find("{"):txt.rfind("}") + 1] if "{" in txt else txt)
+
+
+def _gemini(model, parts):
+    cfg = {"temperature": 0.2}
+    if not model.startswith("gemma"):          # gemma refuse responseMimeType
+        cfg["responseMimeType"] = "application/json"
+    body = json.dumps({"contents": [{"parts": parts}], "generationConfig": cfg}).encode()
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body,
+        headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
+    r = json.load(urllib.request.urlopen(req, timeout=300))
+    txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
+    return _json_libre(txt), r.get("usageMetadata", {})
+
+
+def _secours_openai(parts):
+    """Juge de secours hors Google, format OpenAI chat/completions (xAI Grok, OpenRouter…). Inactif tant que
+    JUGE_SECOURS_URL et JUGE_SECOURS_MODELE ne sont pas définis ; la clé est injectée par le proxy (jamais dans le dépôt)."""
+    url, model = os.environ.get("JUGE_SECOURS_URL"), os.environ.get("JUGE_SECOURS_MODELE")
+    if not (url and model):
+        return None
+    content = []
+    for p in parts:
+        if "text" in p:
+            content.append({"type": "text", "text": p["text"]})
+        else:
+            d = p["inline_data"]
+            content.append({"type": "image_url", "image_url": {"url": f"data:{d['mime_type']};base64,{d['data']}"}})
+    body = json.dumps({"model": model, "temperature": 0.2, "messages": [{"role": "user", "content": content}]}).encode()
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json",
+                                                          "Authorization": "Bearer " + os.environ.get("JUGE_SECOURS_CLE", "x")})
+    r = json.load(urllib.request.urlopen(req, timeout=300))
+    u = r.get("usage", {})
+    return f"secours:{model}", _json_libre(r["choices"][0]["message"]["content"]), {"totalTokenCount": u.get("total_tokens")}
+
+
+def _diagnostic(e):
+    """→ (raison, attente_s). raison : 'mort' (passer au modèle suivant pour tout l'appel), 'pic' (réessayer plus tard)."""
+    code = getattr(e, "code", 0)
+    corps = ""
+    try:
+        corps = e.read().decode("utf-8", "replace") if hasattr(e, "read") else ""
+    except Exception:
+        pass
+    if code in (400, 403, 404):
+        return "mort", 0
+    if code == 429:
+        if "PerDay" in corps or "limit: 0" in corps:
+            return "mort", 0                     # quota du jour épuisé (ou modèle absent du gratuit) : inutile d'attendre
+        m = re.search(r'"retryDelay":\s*"(\d+)', corps)
+        attente = int(m.group(1)) + 2 if m else 30
+        return ("pic", attente) if attente <= 65 else ("mort", 0)
+    return "pic", 10                              # 500/502/503, délai, réponse illisible
+
+
 def appel(parts):
-    body = json.dumps({"contents": [{"parts": parts}],
-                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}).encode()
-    err = None
-    for model in MODELS:
-        for essai in range(3):
-            req = urllib.request.Request(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body,
-                headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
-            try:
-                r = json.load(urllib.request.urlopen(req, timeout=300))
-                txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
-                return model, json.loads(txt), r.get("usageMetadata", {})
-            except (urllib.error.HTTPError, urllib.error.URLError, KeyError, json.JSONDecodeError) as e:
-                err = f"{model}: {e}"
-                print(f"  (essai {err[:160]})", file=sys.stderr)
-                time.sleep(45 * (essai + 1) if getattr(e, 'code', 0) == 429 else 5)
-    raise SystemExit(f"Gemini indisponible ({err})")
+    """Bascule automatique : chaque modèle Gemini (1 essai + 1 reprise si pic court), PASSES tours, puis le secours
+    OpenAI-compatible s'il est configuré. Rien n'a répondu → None (main() passe en mode « juge Claude »)."""
+    morts, err = set(), None
+    for tour in range(PASSES):
+        if tour:
+            print("  (tour suivant de la liste dans 60 s)", file=sys.stderr); time.sleep(60)
+        for model in MODELS:
+            if model in morts:
+                continue
+            for essai in range(2):
+                try:
+                    v, usage = _gemini(model, parts)
+                    return model, v, usage
+                except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, KeyError, IndexError,
+                        json.JSONDecodeError, ValueError) as e:
+                    raison, attente = _diagnostic(e)
+                    err = f"{model}: {getattr(e, 'code', '')} {e}"[:160]
+                    print(f"  ({raison} · {err})", file=sys.stderr)
+                    if raison == "mort":
+                        morts.add(model); break
+                    if essai == 0:
+                        time.sleep(attente)
+        if len(morts) == len(MODELS):
+            break
+    try:
+        r = _secours_openai(parts)
+        if r:
+            return r
+    except Exception as e:
+        print(f"  (secours : {str(e)[:160]})", file=sys.stderr)
+    print(f"Gemini indisponible ({err})", file=sys.stderr)
+    return None
+
+
+def juge_claude(ep, kind, prompt, media):
+    """Dernier recours (31/10) : aucun modèle n'a répondu. On prépare le dossier pour que la session Claude qui produit
+    l'épisode juge elle-même : elle lit l'image UNE fois (≈ 1,5 k tokens), applique la même consigne, écrit le JSON et
+    l'enregistre par --verdict (même journal garder/jeter). Code de sortie 3."""
+    a_juger = os.path.join(ep, f"critique_{kind}_a_juger.md")
+    with open(a_juger, "w", encoding="utf-8") as f:
+        f.write(f"# Juge Claude : Gemini indisponible ({time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())})\n\n"
+                f"Image à lire une seule fois : `{media}`\n\nÉcrire le verdict JSON (format ci-dessous) dans "
+                f"`{ep}/verdict_claude.json` puis lancer :\n`python3 tools/critique_planche.py {ep} "
+                f"{'--video <export> ' if kind == 'video' else ''}--verdict {ep}/verdict_claude.json`\n\n"
+                "Rester aussi sévère que Gemini : juger texte caché, monde réel, physique. Le producteur se relit lui-même, "
+                "donc un doute = P0.\n\n## Consigne (identique à Gemini)\n\n" + prompt + "\n")
+    print(f"JUGE CLAUDE : aucun modèle n'a répondu. Lire {media} une fois, juger selon {a_juger}, puis --verdict.")
+    sys.exit(3)
 
 
 def main():
@@ -124,7 +224,11 @@ def main():
                         "fps=2,scale=180:-1,drawtext=text='%{pts\\:hms}':x=4:y=4:fontsize=14:fontcolor=yellow,tile=10x6",
                         "-frames:v", "1", "-q:v", "4", sheet], check=True)
         media, mime = sheet, "image/jpeg"
-    parts = [{"text": consigne(ep, kind)},
+    prompt = consigne(ep, kind)
+    if opt.get("--verdict"):                    # verdict écrit par la session Claude (mode juge Claude)
+        v = json.load(open(opt["--verdict"], encoding="utf-8"))
+        return rendre(ep, eid, kind, v, "claude-session", media, 0, {})
+    parts = [{"text": prompt},
              {"inline_data": {"mime_type": mime, "data": base64.b64encode(open(media, "rb").read()).decode()}}]
     if opt.get("--precedente"):
         parts += [{"text": "For the variety check (grid M), here is the PREVIOUS episode's storyboard: frame 1 and music "
@@ -132,8 +236,15 @@ def main():
                   {"inline_data": {"mime_type": "image/png",
                                    "data": base64.b64encode(open(opt["--precedente"], "rb").read()).decode()}}]
     t0 = time.time()
-    model, v, usage = appel(parts)
-    v["_meta"] = {"modele": model, "media": media, "secondes": round(time.time() - t0, 1),
+    r = appel(parts)
+    if r is None:
+        juge_claude(ep, kind, prompt, media)
+    model, v, usage = r
+    rendre(ep, eid, kind, v, model, media, time.time() - t0, usage)
+
+
+def rendre(ep, eid, kind, v, model, media, duree, usage):
+    v["_meta"] = {"modele": model, "media": media, "secondes": round(duree, 1),
                   "tokens_gemini": usage.get("totalTokenCount"), "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     out = os.path.join(ep, f"critique_{kind}.json")
     json.dump(v, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
