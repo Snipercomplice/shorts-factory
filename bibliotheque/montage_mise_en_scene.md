@@ -1,0 +1,27 @@
+# Montage et mise en scène
+
+Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : brief §4 et §6. [← index](INDEX.md)
+
+## En production (flat2d, motion design 2D)
+
+| Document | Contenu |
+|---|---|
+| [studio/flat2d/SCENES.md](../studio/flat2d/SCENES.md) | bibliothèque des 15 scènes, format de `decoupage.json`, leviers de variété §4 bis, musiques §3 |
+| [studio/flat2d/CHARTE.md](../studio/flat2d/CHARTE.md) | charte visuelle 2D (couleurs, traits, personnages) |
+| [studio/README.md](../studio/README.md) | moteur de montage : format `episode.json`, rendu |
+| [episodes/scenes_a_faire.md](../episodes/scenes_a_faire.md) | file des scènes à dessiner |
+| [Mise en scène des explicatifs](/mnt/project-files/recherche/mise_en_scene_2026-10-29.md) | une idée par plan montrée littéralement ; planche jugée texte caché (29/10) |
+| [La recette qui nous manque](/mnt/project-files/recette_ep10_2026-10-30.md) | mouvement continu, décor clair, échec montré sur un humain (30/10) |
+| [Référence motion 2D duvetnomade](/mnt/project-files/recherche/2026-10-30_reference_motion2d_duvetnomade.md) | Reel de référence vs notre ép. 11 : notes barrées/entourées, papier, carte de fin (30/10) |
+| [Scénario et plans : modèles](/mnt/project-files/recherche/scenarisation_modeles_2026-10-29.md) | découpage plan par plan inspiré des meilleurs modèles |
+| [Skills HyperFrames : règles de montage](/mnt/project-files/recherche/hyperframes_skills_montage.md) | règles officielles HyperFrames retenues (23/10) |
+| [Prompt « Explainer Motion Studio »](/mnt/project-files/recherche/motion_prompt_0xcarnagee.md) | principes de motion design pour explicatifs (28/10) |
+| [Tri /motion, 11 outils, vidéo DBQ](/mnt/project-files/recherche/tri_motion_11outils_DBQ_2026-10-29.md) | ce qui sert pour retenir et expliquer, pas pour « montrer qu'on sait faire » (29/10) ; brut : [gemini_brut.md](/mnt/project-files/recherche/watch_DBQqB8eqpFI/gemini_brut.md) |
+| [Vidéo Futurepedia Ge1B-Ok1Pfk](/mnt/project-files/recherche/watch_Ge1B-Ok1Pfk.md) | animation en code « signature riche » (28/10) |
+| [Mesures rafale 30/10](../mesures/rafale_2026-10-30.md) | améliorations notées après chaque sortie |
+
+## Découpages d'épisodes (exemples)
+
+- [ép. 7 prétensionneur](../episodes/en_ep07_pretensioner/decoupage.md) (copie [projet](/mnt/project-files/videos/en_ep07_pretensioner/decoupage.md)), [ép. 8 différentiel](../episodes/en_ep08_differential/decoupage.md), [ép. 9 chauffe](../episodes/en_ep09_warmup/decoupage.md). Depuis la chaîne fixe : `episodes/<id>/decoupage.json`.
+
+Contrôles automatiques : `tools/lint_episode.py`, `tools/plans_vus.py`, `tools/planche.sh`, `tools/critique_planche.py`, `tools/qa_video.py` (voir [Automatisation](automatisation.md)). 3D hologramme : [Archives](archives.md).

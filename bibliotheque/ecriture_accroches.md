@@ -1,0 +1,15 @@
+# Écriture et accroches (hooks)
+
+Le texte dit par la voix et les premières secondes. Règles en vigueur : brief §2 et §2 bis. [← index](INDEX.md)
+
+| Document | Contenu |
+|---|---|
+| [Skill script-short](../.claude/skills/script-short/SKILL.md) | méthode d'écriture d'un script (accroche, oral, exactitude, §4 ter envie) ; [exemple ép. 3](../.claude/skills/script-short/exemple_ep03_en.md) |
+| `tools/check_script.py` | contrôle automatique du texte (accroche, oral, « envie », moule répété) ; usage en tête du fichier |
+| [Écrire pour donner envie de partager](/mnt/project-files/recherche/ecriture_envie_partager_2026-10-31.md) | diagnostic des 12 derniers textes, 8 règles, réécritures ép. 17 / 11 (31/10) |
+| [Écrire pour l'oreille](/mnt/project-files/recherche/ecriture_orale_2026-10-28.md) | pourquoi nos textes sonnaient mal : mot neuf en fin de phrase, bascule « but », grandeurs traduites pour « you » (28/10) |
+| [Science des accroches](/mnt/project-files/recherche/science_accroches_2026-10-28.md) | ce qui est prouvé ou non sur les hooks (28/10) |
+| [Accroches visuelles (ép. 6-7)](/mnt/project-files/recherche/accroches_hologramme_2026-10-28.md) | règles d'accroche à l'image, synthèse des recherches du 28/10 |
+| [Scénario et plans : modèles](/mnt/project-files/recherche/scenarisation_modeles_2026-10-29.md) | structures de scénario T1-T7 pour explicatifs viraux (29/10) |
+| [La recette qui nous manque](/mnt/project-files/recette_ep10_2026-10-30.md) | recette des explicatifs qui cartonnent : scène en « you », échec montré d'abord (30/10) |
+| [Viralité : psychologie et exemples](/mnt/project-files/recherche/viralite_psychologie_exemples_2026-10-31.md) | Berger, idée fausse d'abord, mots moraux-émotionnels (voir aussi [Viralité](viralite.md)) |
