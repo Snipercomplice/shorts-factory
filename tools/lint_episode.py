@@ -14,12 +14,14 @@ Ce qu'il refuse (ALERTE) :
   - carton final hors 1-2 s ; dernière phrase sans « send … to someone » ;
   - texte : hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; check_script.py en alerte (hors accroche/durée) ;
   - sous-titres : un groupe plus long que max_chars (18) ;
+  - variété (h 31/10) : moins de 4 plans pas vus dans les 5 épisodes précédents (tools/plans_vus.py) ; `flip` sur
+    graph/flow/phone ; roulis caméra |r| > 6° ; `tint`/`weather` inconnus ;
   - descriptions (publication.json, dès qu'il existe ; seul avec --publication à l'étape 8) : champ « exceptions »
     absent (liste {texte, source}, ou « exceptions_aucune » : raison), exception sans source, ou une description
     (YouTube, Instagram, Facebook) sans ligne « Good to know: » (h 31/10 : nommer l'exception, ex. diesel par grand froid).
 Ce qu'il signale (ATTENTION) : fil rouge sur < 4 plans, plan statique > 2 s avec une seule clé caméra, boucle absente
 (première et dernière scène différentes), débit > 2,7 mots/s, musique déjà prise dans les 3 derniers épisodes,
-plan < 0,4 s, indicateur visible entre 40 et 50 %."""
+plan < 0,4 s, indicateur visible entre 40 et 50 %, même plan 3 fois ou plus dans l'épisode."""
 import argparse, glob, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -294,6 +296,38 @@ def check_publication(ep_dir, R, requis=False):
         R.ok("descriptions", f"{len(exc)} exception(s) sourcée(s), présentes sur YouTube, Instagram et Facebook")
 
 
+def check_variete(dec, ep_dir, R):
+    """h 31/10 : « au moins 4 nouveaux plans par reel ». Plans pas vus dans les 5 épisodes précédents (tools/plans_vus.py),
+    leviers de variété bien écrits (flip, r, tint, weather)."""
+    import plans_vus
+    for i, p in enumerate(dec.get("plans", [])):
+        sc = p.get("scene")
+        if p.get("flip") and sc in L.get("flip_interdit", []):
+            R.alert("variété", f"plan {i} ({sc}) : `flip` interdit sur cette scène (sens de lecture du graphe ou du texte)")
+        for k in ("tint", "weather"):
+            vals = SCHEMA["plan_common"][k]["values"]
+            if p.get(k) is not None and p[k] not in vals:
+                R.alert("schéma", f"plan {i} ({sc}) : {k} « {p[k]} » inconnu ({', '.join(vals)})")
+        for c in p.get("cam") or []:
+            if isinstance(c, dict) and abs(c.get("r", 0) or 0) > L.get("cam_roll_max", 6):
+                R.alert("variété", f"plan {i} ({sc}) : roulis r={c['r']}° > {L.get('cam_roll_max', 6)}° (les bords du décor se voient)")
+    prev = plans_vus.previous(ep_dir)
+    if not prev:
+        R.ok("variété", "aucun épisode précédent : porte des plans nouveaux sautée")
+        return
+    rows, new_sigs = plans_vus.analyse(dec, prev)
+    need = L.get("plans_nouveaux_min", 4)
+    vus = [f"{i} {plans_vus.label(s)} (vu dans {hit})" for i, s, nouveau, hit in rows if not nouveau]
+    msg = f"{len(new_sigs)} plan(s) nouveau(x) sur {len(rows)}, pas vus dans {len(prev)} épisodes précédents"
+    if len(new_sigs) < need:
+        R.alert("variété", f"{msg} ; minimum {need} (h 31/10). Déjà vus : " + " ; ".join(vus) +
+                f". Idées : python3 tools/plans_vus.py {ep_dir} --idees ; leviers SCENES.md §4 bis")
+    else:
+        R.ok("variété", msg)
+    for s, n in plans_vus.repeats(dec):
+        R.warn("variété", f"même plan ×{n} dans l'épisode : {plans_vus.label(s)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("episode")
@@ -325,6 +359,7 @@ def main():
         R.warn("fond", f"fond « {rbg.get('type')} » : contrôles de plans flat2d sautés")
     check_music(ep, a.episode, R)
     if d.get("decoupage") is not None:
+        check_variete(d["decoupage"], a.episode, R)
         if (d["decoupage"].get("nouveaute") or "").strip():
             R.ok("variété", f"nouveauté déclarée : {d['decoupage']['nouveaute']}")
         else:

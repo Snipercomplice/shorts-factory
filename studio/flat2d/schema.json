@@ -25,9 +25,12 @@
     "note": { "type": "string", "doc": "libre, retiré de episode.json" },
     "verbe": { "type": "string", "doc": "le verbe visible du plan (fiche de plan, brief §6 étape 3), retiré de episode.json" },
     "day": { "type": "bool" },
-    "cam": { "type": "array", "doc": "images clés caméra [{at, x, y, s, dur}] : point visé (x, y) au centre, zoom s, dur = durée du mouvement vers la clé (0,6 s par défaut). Mouvement continu : au moins 2 clés par plan de plus de 2 s, ou une scène qui bouge d'elle-même." },
+    "cam": { "type": "array", "doc": "images clés caméra [{at, x, y, s, dur}] : point visé (x, y) au centre, zoom s, dur = durée du mouvement vers la clé (0,6 s par défaut). Mouvement continu : au moins 2 clés par plan de plus de 2 s, ou une scène qui bouge d'elle-même. Clé `r` (31/10) : roulis en degrés, plan penché, |r| ≤ 6." },
     "seed": { "type": "int", "doc": "graine du décor (variantes de fumée, flocons)" },
-    "paper": { "type": "bool", "doc": "fond papier crème à grain (plans mécanisme / règle) qui alterne avec le fond nuit des plans vécu (ép. 12) ; encre nuit sur le graphe" }
+    "paper": { "type": "bool", "doc": "fond papier crème à grain (plans mécanisme / règle) qui alterne avec le fond nuit des plans vécu (ép. 12) ; encre nuit sur le graphe" },
+    "flip": { "type": "bool", "doc": "scène en miroir (31/10, variété des plans) ; textes remis à l'endroit, caméra écrite dans les coordonnées de la scène non retournée. Interdit sur graph, flow, phone (sens de lecture)." },
+    "tint": { "type": "enum", "values": ["dusk", "cold", "warm", "dim"], "doc": "teinte d'ambiance en coordonnées écran (31/10) : dusk crépuscule, cold froid, warm lumière dorée, dim plus sombre" },
+    "weather": { "type": "enum", "values": ["rain", "snow", "fog"], "doc": "temps qu'il fait, par-dessus la scène (31/10) : rain pluie penchée, snow flocons, fog brume basse ; graine = seed" }
   },
   "scenes": {
     "road": {
@@ -315,6 +318,10 @@
     "rate_warn": 2.7, "rate_max": 3.0,
     "endcard_min_s": 1.0, "endcard_max_s": 2.0,
     "music_distinct_last": 3,
-    "captions_max_chars": 18
+    "captions_max_chars": 18,
+    "plans_nouveaux_min": 4,
+    "plans_nouveaux_fenetre": 5,
+    "cam_roll_max": 6,
+    "flip_interdit": ["graph", "flow", "phone", "endcard"]
   }
 }
