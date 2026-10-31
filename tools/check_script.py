@@ -15,7 +15,7 @@ Ce qu'il vérifie :
   - écriture pour l'oreille (anglais) : fin de phrase sur un mot vide, 3 mots répétés d'une phrase
     à l'autre, inversion mentale ou phrase clivée (ALERTE), 6-16 mots, une bascule « but » ;
   - tics d'écriture IA sur le texte entier, via detect.py (anglais seulement).
-Code de sortie 1 s'il y a au moins une ALERTE. Les avertissements (ATTENTION) ne bloquent pas."""
+Section « envie » (31/10) : moule repris d'un des 5 épisodes précédents (ALERTE), ligne à répéter, personne, source, voix qui doute, clés emotion/moteur/objection (ATTENTION). Code de sortie 1 s'il y a au moins une ALERTE. Les avertissements (ATTENTION) ne bloquent pas."""
 import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -198,8 +198,8 @@ if lang == "en":
             issues += 1; say("ALERTE", f"oral : inversion mentale ou phrase clivée, nommer la chose : « {s} »")
         if t and t[-1] in WEAK_END:
             issues += 1; say("ATTENTION", f"oral : finit sur « {t[-1]} », mettre le mot neuf à la fin : « {s} »")
-        if len(t) > 16 or (len(t) < 6 and not s.endswith("?")):
-            issues += 1; say("ATTENTION", f"oral : {len(t)} mots (6-16 visés) : « {s} »")
+        if len(t) > 16 or (len(t) < 3 and not s.endswith("?")):
+            issues += 1; say("ATTENTION", f"oral : {len(t)} mots (6-16 visés, au plus deux lignes courtes de 3-7 mots) : « {s} »")
         if i:
             prev = toks(sents[i - 1])
             tri = {tuple(prev[k:k + 3]) for k in range(len(prev) - 2)} & {tuple(t[k:k + 3]) for k in range(len(t) - 2)}
@@ -209,6 +209,50 @@ if lang == "en":
         issues += 1; say("ATTENTION", "oral : aucune bascule « but » (fil And-But-Therefore)")
     if not issues:
         say("", f"oral : {len(sents)} phrases, aucun défaut détecté (relire quand même : neuf à la fin, une image par mécanisme)")
+
+# ---- envie d'écouter et de partager (brief §2 bis, 31/10 ; recherche/ecriture_envie_partager_2026-10-31.md)
+if lang == "en":
+    import glob as _glob
+    allt = [l["text"] for l in lines]
+    sents_all = [s.strip() for l in lines for s in re.findall(r"[^.?!]+[.?!]?", l["text"]) if s.strip()]
+    toks = lambda s: re.findall(r"[a-z0-9/']+", s.lower())
+    def heads(texts):
+        ss = [s.strip() for t in texts for s in re.findall(r"[^.?!]+[.?!]?", t) if s.strip()]
+        h = [tuple(toks(x)[:2]) for x in ss[:2]]
+        last = tuple(toks(ss[-1])[:3]) if ss else ()
+        return [x for x in h if len(x) == 2], last
+    # moule : 2 premiers mots des phrases 1-2 et 3 premiers mots de la dernière, contre les 5 épisodes précédents (ordre des noms)
+    me = os.path.basename(os.path.abspath(ep))
+    others = sorted(d for d in _glob.glob(os.path.join(ROOT, "episodes", "en_ep*")) if os.path.basename(d) < me and os.path.exists(os.path.join(d, "script.json")))[-5:]
+    my_h, my_last = heads(allt)
+    seen_heads, last_forms = set(), []
+    for d in others:
+        try:
+            oh, olast = heads([l["text"] for l in json.load(open(os.path.join(d, "script.json"), encoding="utf-8"))["lines"]])
+        except Exception:
+            continue
+        for h in my_h:
+            if h in oh and h not in seen_heads and (h[0] not in STOP | {"you", "your"} or " ".join(h) in ("you'd think", "most drivers", "picture the", "here's a")):
+                seen_heads.add(h)
+                say("ALERTE", f"envie : moule « {' '.join(h)}… » déjà dans {os.path.basename(d)} (règle 7 : changer les premiers mots)")
+        last_forms.append((os.path.basename(d), olast))
+    if last_forms and my_last and my_last == last_forms[-1][1]:
+        say("ALERTE", f"envie : dernière phrase « {' '.join(my_last)}… » même forme que l'épisode précédent {last_forms[-1][0]} (règle 8 : alterner)")
+    if not any(3 <= len(toks(x)) <= 7 for x in sents_all[1:-1]):
+        say("ATTENTION", "envie : aucune ligne à répéter (3-7 mots) au milieu (règle 3)")
+    PERSON = re.compile(r"\b(dad|mom|buddy|friend|brother|sister|boss|neighbor|cousin|the one who|whoever|someone who|anyone who|that guy|your uncle|your partner)\b", re.I)
+    if not any(PERSON.search(x) for x in allt):
+        say("ATTENTION", "envie : aucune personne dans le texte (règle 2 : dad, buddy, the one who…)")
+    SOURCE = re.compile(r"\b(test|tests|tested|study|measured|engineers?|doctors?|surgeons?|mechanics? call|NHTSA|DOT|the standard|the manual|lab|data|crash tests?|call it|calls it)\b", re.I)
+    if not any(SOURCE.search(x) for x in allt):
+        say("ATTENTION", "envie : la source du chiffre n'est pas dite (règle 9 : « in NHTSA's tests », « surgeons call it »)")
+    HEDGE = re.compile(r"\b(might|maybe|perhaps|some say|probably|could be|may be|kind of|sort of)\b", re.I)
+    for x in sents_all:
+        if HEDGE.search(x):
+            say("ATTENTION", f"envie : voix qui doute (règle 11) : « {x} »")
+    for k in ("emotion", "moteur", "objection"):
+        if not script.get(k):
+            say("ATTENTION", f"envie : script.json sans « {k} » (brief §2 bis)")
 
 # ---- tics d'écriture IA
 if lang == "en":

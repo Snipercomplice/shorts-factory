@@ -157,6 +157,23 @@ def analyse(dec, prev_dirs):
     return rows, new_sigs
 
 
+def vraiment_nouveaux(dec, ep_dir, n=10):
+    """Plans dont la scène OU l'action n'a jamais été vue dans les n épisodes précédents (miroir, teinte, pluie et
+    cadrage ne comptent pas : pour l'œil c'est la même image ; h 31/10 soir). Brief §4.5 : au moins 2 par épisode."""
+    seen = set()
+    for d in previous(ep_dir, n):
+        pd = load_dec(d) or {}
+        for p in pd.get("plans", []):
+            q = signature(p, pd.get("day", True))
+            seen.add((q["scene"], q["action"]))
+    out = []
+    for p in dec.get("plans", []):
+        q = signature(p, dec.get("day", True))
+        if (q["scene"], q["action"]) not in seen and (q["scene"], q["action"]) not in {(o["scene"], o["action"]) for o in out}:
+            out.append(q)
+    return out
+
+
 def repeats(dec):
     """Signatures présentes 3 fois ou plus dans l'épisode (la boucle début = fin en compte 2, c'est voulu)."""
     sigs = [signature(p, dec.get("day", True)) for p in dec.get("plans", [])]
@@ -197,6 +214,9 @@ def report(ep_dir, show_ideas=False):
         print(f"  répété ×{n} dans l'épisode : {label(s)}")
     need = L.get("plans_nouveaux_min", 4)
     print(f"{len(new_sigs)} plan(s) nouveau(x) distinct(s) ; minimum {need}")
+    vn = vraiment_nouveaux(dec, ep_dir)
+    print(f"{len(vn)} plan(s) VRAIMENT nouveau(x) (scène ou action jamais vue dans les 10 derniers) ; minimum {L.get('plans_vraiment_nouveaux_min', 2)} : "
+          + ("; ".join(label(q) for q in vn) or "aucun"))
     if show_ideas:
         idees(prev)
     return len(new_sigs)
@@ -204,12 +224,12 @@ def report(ep_dir, show_ideas=False):
 
 def historique():
     pub = published()
-    print("épisode                         plans  nouveaux (fenêtre 5)")
+    print("épisode                         plans  nouveaux (fenêtre 5)  vraiment nouveaux (10)")
     for k, (_, d) in enumerate(pub):
         dec = load_dec(d)
         prev = [x for _, x in pub[max(0, k - L.get('plans_nouveaux_fenetre', 5)):k]]
         _, new_sigs = analyse(dec, prev)
-        print(f"  {os.path.basename(d):30s} {len(dec.get('plans', [])):3d}  {len(new_sigs):3d}")
+        print(f"  {os.path.basename(d):30s} {len(dec.get('plans', [])):3d}  {len(new_sigs):3d}  vraiment {len(vraiment_nouveaux(dec, d)):2d}")
 
 
 if __name__ == "__main__":

@@ -86,6 +86,18 @@ L'oreille ne relit pas : ce qui compte, c'est l'ordre des mots dans la phrase et
 10. **Test de l'ami** : lire d'une traite au débit de la voix ; si on reprend son souffle au milieu, couper. Une écoute à froid doit suffire pour redire la conclusion en une phrase.
 11. **Voix de synthèse** : diriger l'intention dans les notes du profil (Gemini TTS : Style, Pacing) et laisser le texte porter l'accent (règle 1) ; au plus une balise en ligne, sur la bascule ; ni « : » ni « — », une virgule ou un point.
 
+## 4 ter. Donner envie d'écouter, de comprendre et de partager (31/10, h : « drastiquement », « les gens ne partagent pas juste parce qu'on dit de partager »)
+Les règles complètes sont au brief §2 bis (`studio/holo3d/BRIEF.md`), contrôlées par `check_script.py` section « envie ». L'essentiel :
+1. Une scène, pas un sujet : « you » fait le geste dans la 1re phrase, au présent ; le mécanisme vient dans la scène.
+2. Une personne nommée dans le texte (dad, buddy, the one who…, whoever…) : le partage naît de « c'est lui tout craché ».
+3. Une ligne à répéter de 7 mots ou moins (« Hot brakes are soft brakes. »).
+4. Un sourire, jamais un gag. 5. Le geste à changer dit comme un copain mécano, avec son bénéfice. 6. Une longue, deux courtes ; respiration avant le chiffre.
+7. Zéro moule : « You'd think », « But + chiffre » en 3e phrase, « Send this to someone who » ne reviennent pas deux épisodes de suite (ALERTE sur les 2 premiers mots des phrases 1-2 et la dernière phrase vs les 5 derniers épisodes).
+8. La fin donne un rôle au spectateur ou retombe sur la personne ; « Send this to someone who » un épisode sur deux (A/B).
+9. La source du chiffre dite en trois mots. 10. `objection` dans script.json = le commentaire sarcastique probable, et une phrase y répond. 11. Pas de « can / might / maybe / some say » : le conteur affirme.
+`script.json` porte `emotion` (étonnement | inquiétude | amusement) et `moteur` (paraître | protéger | clin d'œil) avant le texte.
+Exemple validé par h le 31/10 : réécriture A de l'ép. 17 dans `/mnt/project-files/recherche/ecriture_envie_partager_2026-10-31.md` §3.
+
 ## 5. Contrôle automatique, avant de générer la voix
 
 ```
