@@ -5,6 +5,10 @@
   python3 tools/youtube_upload.py --tout                                # les deux, pour tous les épisodes prêts
   python3 tools/youtube_upload.py --lire-commentaires                   # copie les commentaires des shorts publiés
                                                                         # dans production/commentaires/ (lecture seule)
+  python3 tools/youtube_upload.py --connexion                           # 1re connexion OAuth seule (audit) : ouvre le
+                                                                        # navigateur, garde le jeton, affiche la chaîne
+  python3 tools/youtube_upload.py --demo video.mp4                      # vidéo de démonstration de l'audit : envoi en
+                                                                        # PRIVÉ sans date de publication, puis lien Studio
 
 Garde-fous :
   - n'envoie que si statut.json est à "video_validee" (validation écrite de l'utilisateur) et a un publish_at ;
@@ -47,6 +51,29 @@ def service():
     open(TOKEN, "w").write(creds.to_json())
     os.chmod(TOKEN, 0o600)
     return build("youtube", "v3", credentials=creds)
+
+def chaine(yt):
+    r = yt.channels().list(part="snippet", mine=True).execute()["items"][0]
+    print(f"Connecté à la chaîne « {r['snippet']['title']} » ({r['id']}). Jeton gardé dans {TOKEN}.")
+    return r
+
+def demo(yt, video):
+    """Envoi de démonstration pour l'audit : privé, sans publishAt, rien de public. Supprimer ensuite dans Studio."""
+    chaine(yt)
+    from googleapiclient.http import MediaFileUpload
+    body = {"snippet": {"title": "Under the Hood Uploader - API demo (private)",
+                        "description": "Private test upload made for the YouTube API Services audit.",
+                        "categoryId": cfg["categoryId"]},
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": cfg["selfDeclaredMadeForKids"],
+                       "containsSyntheticMedia": cfg["containsSyntheticMedia"]}}
+    req = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(video, chunksize=8 << 20, resumable=True))
+    resp = None
+    while resp is None:
+        st, resp = req.next_chunk()
+        if st:
+            print(f"  upload {int(st.progress() * 100)} %")
+    print(f"Uploaded (private): https://studio.youtube.com/video/{resp['id']}/edit")
 
 def load(ep, f):
     return json.load(open(os.path.join(ep, f), encoding="utf-8"))
@@ -123,15 +150,25 @@ def lire_commentaires(yt, ep):
     json.dump({"episode": os.path.basename(ep), "youtube_id": s["youtube_id"], "publish_at": s.get("publish_at"),
                "commentaires": out}, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{os.path.basename(ep)} : {len(out)} commentaires -> {os.path.relpath(f, ROOT)}")
+    # Règles YouTube API (et politique de confidentialité du site) : copie locale gardée 30 jours au plus.
+    import time
+    for vieux in glob.glob(os.path.join(dossier, "*.json")):
+        if time.time() - os.path.getmtime(vieux) > 30 * 86400:
+            os.remove(vieux)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("episodes", nargs="*")
 ap.add_argument("--commenter", action="store_true")
 ap.add_argument("--tout", action="store_true")
 ap.add_argument("--lire-commentaires", action="store_true")
+ap.add_argument("--connexion", action="store_true")
+ap.add_argument("--demo", metavar="VIDEO")
 a = ap.parse_args()
-eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
 yt = service()
+if a.connexion or a.demo:
+    demo(yt, a.demo) if a.demo else chaine(yt)
+    sys.exit(0)
+eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
 for ep in eps:
     s = load(ep, "statut.json")
     if (a.tout or a.episodes) and not (a.commenter or a.lire_commentaires) and s["etape"] == "video_validee":
