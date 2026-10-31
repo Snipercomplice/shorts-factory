@@ -61,7 +61,7 @@ python3 tools/qa_video.py episodes/<id>                 # 0 ALERTE avant « ok v
 python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
 ```
 
-Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-5 livrées le 30/10 : outils + calage par la tournée Mac + brief v2 `studio/holo3d/BRIEF.md` ; reste : étape 6, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
+Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md) (15 scènes au 31/10 : road, street jour/nuit, cutaway, graph, flow, pedal, wheel, top, steering, cabin, station, rain, rear, phone, endcard). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-5 livrées le 30/10 : outils + calage par la tournée Mac + brief v2 `studio/holo3d/BRIEF.md` ; reste : étape 6, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
 
 ## Installation
 

@@ -181,11 +181,18 @@
     };
   }
 
-  // ---------------------------------------------------------------- décor de rue (petit matin, neige)
+  // ---------------------------------------------------------------- décor de rue (petit matin, neige ; plein jour depuis le 31/10)
+  // `daylight` [{at, v}] 0 nuit (défaut) → 1 plein jour : ciel bleu, soleil, maisons éclairées par le jour, fenêtres
+  // éteintes ; `snow: false` = pas de neige (trottoir gris, toits nus, pelouse). Combinable avec `dawn` (lueur d'aube).
   function street(g, sh) {
     const defs = S("defs", {}, g);
     const world = S("g", {}, g);
+    const snowy = sh.snow !== false;
     const sky = S("rect", { x: -400, y: -600, width: 1880, height: 2400, fill: grad(defs, [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]]) }, world);
+    const daySky = S("rect", { x: -400, y: -600, width: 1880, height: 2400, fill: grad(defs, [[0, DAY.sky0], [0.75, DAY.sky1], [1, "#CFE8F8"]]), opacity: 0 }, world);
+    const sun = S("circle", { cx: 880, cy: 360, r: 64, fill: "#FFE9A8", opacity: 0 }, world);
+    const dayTint = [];   // [el, couleur nuit, couleur jour] recolorés selon daylight
+    let lastDl = -1;
     const rg = S("radialGradient", { id: "f2dawn" + (++gid) }, defs);
     S("stop", { offset: 0, "stop-color": "#F7D9B0", "stop-opacity": 1 }, rg); S("stop", { offset: 1, "stop-color": "#F7D9B0", "stop-opacity": 0 }, rg);
     const dawn = S("ellipse", { cx: 540, cy: 1150, rx: 1000, ry: 560, fill: `url(#f2dawn${gid})`, opacity: 0 }, world);
@@ -196,15 +203,15 @@
     S("circle", { cx: 840, cy: 408, r: 42, fill: "#0F1828" }, stars);
     // lointain : collines + maisons (parallaxe 0,25)
     const far = S("g", {}, world);
+    const wins = [];
     const farTile = (dx) => {
       const t = S("g", { transform: `translate(${dx} 0)` }, far);
-      S("path", { d: "M-20 1120 C160 1040 300 1060 460 1080 C640 1100 760 1020 1100 1060 L1100 1300 L-20 1300 Z", fill: "#14203A" }, t);
+      dayTint.push([S("path", { d: "M-20 1120 C160 1040 300 1060 460 1080 C640 1100 760 1020 1100 1060 L1100 1300 L-20 1300 Z", fill: "#14203A" }, t), "#14203A", snowy ? "#B9C9D9" : "#6F9D63"]);
       for (const [x, w, h] of [[60, 170, 150], [300, 210, 190], [610, 160, 140], [840, 200, 170]]) {
-        S("rect", { x, y: 1150 - h, width: w, height: h + 60, fill: "#1A2742" }, t);
-        S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} Z`, fill: "#1A2742" }, t);
-        S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} L${x + w} ${1162 - h} L${x + w / 2} ${1094 - h} L${x} ${1162 - h} Z`, fill: C.snow2, opacity: 0.85 }, t);
-        S("rect", { x: x + w * 0.22, y: 1180 - h, width: 34, height: 40, rx: 4, fill: "#F2D9A6", opacity: 0.85 }, t);
-        S("rect", { x: x + w * 0.6, y: 1180 - h, width: 34, height: 40, rx: 4, fill: "#F2D9A6", opacity: 0.35 }, t);
+        dayTint.push([S("rect", { x, y: 1150 - h, width: w, height: h + 60, fill: "#1A2742" }, t), "#1A2742", "#C9B8A2"]);
+        dayTint.push([S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} Z`, fill: "#1A2742" }, t), "#1A2742", "#6B4E3D"]);
+        if (snowy) S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} L${x + w} ${1162 - h} L${x + w / 2} ${1094 - h} L${x} ${1162 - h} Z`, fill: C.snow2, opacity: 0.85 }, t);
+        for (const [fx, o] of [[0.22, 0.85], [0.6, 0.35]]) { const win = S("rect", { x: x + w * fx, y: 1180 - h, width: 34, height: 40, rx: 4, fill: "#F2D9A6", opacity: o }, t); win.dataset.o = o; wins.push(win); }
       }
     };
     farTile(0); farTile(1080); farTile(-1080);
@@ -213,17 +220,17 @@
     const tr = HF.rng(3);
     for (let i = -6; i < 14; i++) {
       const x = i * 190 + tr() * 80, h = 150 + tr() * 90;
-      S("path", { d: `M${x} 1240 L${x + 48} ${1240 - h} L${x + 96} 1240 Z`, fill: "#101A2E" }, mid);
-      S("path", { d: `M${x + 22} ${1240 - h * 0.55} L${x + 48} ${1240 - h} L${x + 74} ${1240 - h * 0.55} L${x + 60} ${1240 - h * 0.5} L${x + 48} ${1240 - h * 0.62} L${x + 36} ${1240 - h * 0.5} Z`, fill: C.snow2, opacity: 0.8 }, mid);
+      dayTint.push([S("path", { d: `M${x} 1240 L${x + 48} ${1240 - h} L${x + 96} 1240 Z`, fill: "#101A2E" }, mid), "#101A2E", "#2F6B3F"]);
+      if (snowy) S("path", { d: `M${x + 22} ${1240 - h * 0.55} L${x + 48} ${1240 - h} L${x + 74} ${1240 - h * 0.55} L${x + 60} ${1240 - h * 0.5} L${x + 48} ${1240 - h * 0.62} L${x + 36} ${1240 - h * 0.5} Z`, fill: C.snow2, opacity: 0.8 }, mid);
     }
     // sol : trottoir enneigé + route + tirets (parallaxe 1)
-    S("rect", { x: -400, y: 1232, width: 1880, height: 40, fill: C.snow }, world);
-    S("rect", { x: -400, y: 1268, width: 1880, height: 14, fill: C.snow2 }, world);
-    S("rect", { x: -400, y: 1282, width: 1880, height: 700, fill: C.road }, world);
+    dayTint.push([S("rect", { x: -400, y: 1232, width: 1880, height: 40, fill: snowy ? C.snow : C.slate2 }, world), snowy ? C.snow : C.slate2, DAY.walk]);
+    dayTint.push([S("rect", { x: -400, y: 1268, width: 1880, height: 14, fill: snowy ? C.snow2 : C.slate }, world), snowy ? C.snow2 : C.slate, "#9AA6B8"]);
+    dayTint.push([S("rect", { x: -400, y: 1282, width: 1880, height: 700, fill: C.road }, world), C.road, DAY.road]);
     const dashes = S("g", {}, world);
     for (let i = -6; i < 14; i++) S("rect", { x: i * 180, y: 1470, width: 96, height: 12, rx: 6, fill: C.cream, opacity: 0.55 }, dashes);
-    S("rect", { x: -400, y: 1660, width: 1880, height: 400, fill: "#1F2D45" }, world);
-    S("rect", { x: -400, y: 1660, width: 1880, height: 10, fill: C.snow2, opacity: 0.5 }, world);
+    dayTint.push([S("rect", { x: -400, y: 1660, width: 1880, height: 400, fill: "#1F2D45" }, world), "#1F2D45", snowy ? DAY.walk : DAY.verge]);
+    S("rect", { x: -400, y: 1660, width: 1880, height: 10, fill: snowy ? C.snow2 : C.slate2, opacity: 0.5 }, world);
     // feu tricolore (ép. 12) : `light` "red" (défaut si le paramètre est là), `green_at` = passe au vert
     let tl = null;
     if (sh.light) {
@@ -242,7 +249,7 @@
     // flocons au-dessus de tout
     const snow = S("g", {}, g);
     const fl = HF.rng(9), flakes = [];
-    for (let i = 0; i < 70; i++) flakes.push({ el: S("circle", { r: 2 + fl() * 4, fill: "#fff", opacity: 0.35 + fl() * 0.5 }, snow), x: fl() * 1180 - 50, y: fl() * 1920, v: 50 + fl() * 70, w: fl() * 6 });
+    for (let i = 0; i < (snowy ? 70 : 0); i++) flakes.push({ el: S("circle", { r: 2 + fl() * 4, fill: "#fff", opacity: 0.35 + fl() * 0.5 }, snow), x: fl() * 1180 - 50, y: fl() * 1920, v: 50 + fl() * 70, w: fl() * 6 });
     return (t) => {
       const lights = sh.lights_at == null ? 0 : prog(t, sh.lights_at, 0.25);
       // départ : distance parcourue (accélération douce puis vitesse constante)
@@ -255,8 +262,11 @@
       far.setAttribute("transform", `translate(${-((follow * 0.25) % 1080)} 0)`);
       mid.setAttribute("transform", `translate(${-((follow * 0.55) % 1140)} 0)`);
       dashes.setAttribute("transform", `translate(${-((follow * sc) % 180)} 0)`);
-      dawn.setAttribute("opacity", kf(sh.dawn, t, "v", 0) * 0.45);
-      stars.setAttribute("opacity", 1 - kf(sh.dawn, t, "v", 0) * 0.8);
+      const dl = clamp(kf(sh.daylight, t, "v", 0));
+      dawn.setAttribute("opacity", kf(sh.dawn, t, "v", 0) * 0.45 * (1 - dl));
+      stars.setAttribute("opacity", (1 - kf(sh.dawn, t, "v", 0) * 0.8) * (1 - dl));
+      daySky.setAttribute("opacity", dl); sun.setAttribute("opacity", dl);
+      if (dl !== lastDl) { for (const [el, a, b] of dayTint) el.setAttribute("fill", mix(a, b, dl)); for (const w of wins) w.setAttribute("opacity", +w.dataset.o * (1 - dl)); lastDl = dl; }
       carG.setAttribute("transform", `translate(${carX} ${1430 - 300 * sc}) scale(${sc})`);
       // `off_at` : le moteur se coupe (vibration et fumée s'arrêtent) ; `on_at` : il repart (petite secousse, fumée)
       const eng = sh.off_at == null || t < sh.off_at ? 1 : sh.on_at != null && t >= sh.on_at ? 1 : 1 - prog(t, sh.off_at, 0.25);
@@ -581,56 +591,98 @@
     };
   }
 
-  // ---------------------------------------------------------------- gros plan : le pied sur la pédale de frein
-  // press : images clés [{at, v}] (0 = pédale haute, 1 = enfoncée) ; ghost_at : pied fantôme en pointillé qui pompe
-  // (ce qu'on croit) ; buzz_at : la pédale vibre (l'ABS travaille) ; lift_at : [t…] le pied se lève (orange = perdu)
+  // ---------------------------------------------------------------- gros plan : le pied sur la pédale de frein (refonte 31/10)
+  // Le juge Gemini voyait « une pédale qui flotte dans un espace bleu, sans plancher ni pied » (ép. 17, mode jour) : le
+  // plancher avait la couleur du ciel et la chaussure était 200 px au-dessus. Désormais : un vrai bas d'habitacle (dessous
+  // du tableau de bord, tablier incliné, tapis nervuré, seuil de porte éclairé), une jambe en jean et une chaussure dont
+  // le talon reste au sol, un accélérateur à droite pour situer le pied gauche/droit. press : images clés [{at, v}]
+  // (0 = pédale haute, 1 = enfoncée) ; ghost_at : pied fantôme en pointillé qui pompe (ce qu'on croit) ; buzz_at : la
+  // pédale vibre (l'ABS travaille) ; lift_at : [t…] le pied se lève (orange = perdu) ; sink_at : la pédale s'enfonce
+  // mollement jusqu'au tablier (freins qui lâchent, ép. 17) + étiquette `sink_label` (« TO THE FLOOR »).
   function pedal(g, sh) {
-    backdrop(g, sh);
-    S("path", { d: "M-400 1260 L1480 1180 L1480 2000 L-400 2000 Z", fill: sh.day ? DAY.floor : "#121C2E" }, g);   // plancher
-    S("path", { d: "M-400 1260 L1480 1180", stroke: C.slate2, "stroke-width": 8 }, g);
-    // tablier + axe de la pédale
-    S("rect", { x: 560, y: 300, width: 520, height: 70, rx: 18, fill: C.slate }, g);
+    const wall = sh.day ? "#3A4C68" : C.night2, floorC = sh.day ? "#232F45" : "#121C2E", rib = sh.day ? "#2F3E58" : "#1A2740";
+    const FLOOR = 1090;
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: wall }, g);
+    // seuil de porte à gauche : la lumière entre par là (lecture du relief)
+    S("rect", { x: -400, y: -600, width: 560, height: 2600, fill: grad(S("defs", {}, g), [[0, C.cream, sh.day ? 0.16 : 0.07], [1, C.cream, 0]], 1, 0) }, g);
+    // tablier (pare-feu) incliné à droite : le fond de la course de la pédale
+    S("path", { d: `M980 370 L1120 ${FLOOR} L1480 ${FLOOR} L1480 370 Z`, fill: sh.day ? "#2E3F5C" : "#101A2B" }, g);
+    S("path", { d: `M980 370 L1120 ${FLOOR}`, stroke: C.slate2, "stroke-width": 6 }, g);
+    // plancher : moquette + tapis nervuré
+    S("rect", { x: -400, y: FLOOR, width: 1880, height: 1000, fill: floorC }, g);
+    S("rect", { x: -400, y: FLOOR - 4, width: 1880, height: 8, fill: C.slate2 }, g);
+    S("rect", { x: 40, y: FLOOR + 30, width: 900, height: 620, rx: 26, fill: rib, opacity: 0.9 }, g);
+    for (let y = FLOOR + 60; y < FLOOR + 640; y += 30) S("rect", { x: 70, y, width: 840, height: 6, rx: 3, fill: C.cream, opacity: 0.07 }, g);
+    // dessous du tableau de bord : lèvre arrondie d'où sortent les pédales
+    S("rect", { x: -400, y: 220, width: 1880, height: 150, rx: 0, fill: C.slate }, g);
+    S("path", { d: "M-400 370 L1480 370", stroke: C.cream, "stroke-width": 4, opacity: 0.25 }, g);
     S("circle", { cx: 640, cy: 340, r: 26, fill: C.mist }, g);
+    // accélérateur (à droite, articulé au sol) : situe la pédale de frein
+    const gas = S("g", {}, g);
+    S("rect", { x: 884, y: 820, width: 32, height: FLOOR - 820, rx: 14, fill: C.mist, transform: `rotate(-10 900 ${FLOOR})` }, gas);
+    S("rect", { x: 870, y: 800, width: 60, height: 150, rx: 16, fill: C.slate2, transform: `rotate(-10 900 ${FLOOR})` }, gas);
+    // pédale de frein : bras depuis l'axe (640, 340), patin (610, 966)
     const arm = S("g", {}, g);
     S("path", { d: "M640 340 C650 560 640 760 600 960", stroke: C.mist, "stroke-width": 34, "stroke-linecap": "round", fill: "none" }, arm);
     const pad = S("rect", { x: 574, y: 866, width: 72, height: 200, rx: 20, fill: C.cream2, transform: "rotate(12 610 966)" }, arm);
     for (let k = 0; k < 4; k++) S("rect", { x: 586, y: 884 + k * 44, width: 48, height: 28, rx: 6, fill: C.mist, opacity: 0.55, transform: "rotate(12 610 966)" }, arm);
     const buzz = S("g", { opacity: 0 }, arm);
     for (const [dx, dy] of [[-150, 0], [150, -40], [-130, 70]]) S("path", { d: `M${610 + dx} ${966 + dy} l14 -14 l14 14 l14 -14 l14 14`, stroke: C.cream, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, buzz);
-    // chaussure (vue de profil, pointe vers la pédale)
-    const SHOE = "M-300 -40 C-220 -90 -60 -96 40 -70 C110 -52 150 -20 150 18 C150 46 120 60 80 60 L-300 60 C-330 60 -340 40 -330 10 Z";
-    const ghost = S("path", { d: SHOE, fill: sh.day ? "#FFFFFF" : "none", "fill-opacity": 0.18, stroke: sh.day ? "#FFFFFF" : C.fog, "stroke-width": 9, "stroke-dasharray": "18 14", opacity: 0 }, g);
+    // chaussure en repère local : talon à (0, 0) posé au sol, pointe vers +x (longueur L), semelle crème, tige sombre
+    const L = 440;
+    const SHOE = `M0 0 C-30 -10 -36 -50 -10 -72 L40 -96 C120 -128 260 -116 340 -78 C396 -52 430 -30 ${L} -12 C${L + 8} 0 ${L - 10} 10 ${L - 30} 10 L10 12 C0 12 -4 6 0 0 Z`;
+    const SOLE = `M-4 6 L${L - 26} 2 C${L - 8} 4 ${L - 6} 20 ${L - 30} 24 L4 28 C-10 28 -12 12 -4 6 Z`;
+    const ghost = S("path", { d: SHOE, fill: "none", stroke: sh.day ? "#FFFFFF" : C.fog, "stroke-width": 9, "stroke-dasharray": "18 14", opacity: 0 }, g);
+    // jambe (jean) : cuisse hors champ à gauche → genou → tibia → cheville ; dessinée avant la chaussure
+    const leg = S("g", {}, g);
+    const thigh = S("path", { stroke: "#2F4A6E", "stroke-width": 170, "stroke-linecap": "round", fill: "none" }, leg);
+    const shin = S("path", { stroke: "#2F4A6E", "stroke-width": 140, "stroke-linecap": "round", fill: "none" }, leg);
+    const seam = S("path", { stroke: C.cream, "stroke-width": 4, "stroke-linecap": "round", fill: "none", opacity: 0.35 }, leg);
     const shoe = S("g", {}, g);
-    S("path", { d: SHOE, fill: C.slate2 }, shoe);
-    S("path", { d: "M-300 40 L120 40 C140 40 150 48 150 30 C150 50 120 62 80 62 L-300 62 C-322 62 -334 52 -330 30 Z", fill: "#0B111C" }, shoe);
-    S("rect", { x: -300, y: -150, width: 150, height: 120, rx: 30, fill: C.slate }, shoe);   // cheville / jean
+    S("path", { d: SOLE, fill: C.cream2 }, shoe);
+    S("path", { d: SHOE, fill: sh.day ? "#1B2433" : "#0B111C" }, shoe);
+    S("path", { d: "M70 -90 L100 -60 M120 -104 L150 -74 M170 -112 L200 -82", stroke: C.cream, "stroke-width": 6, "stroke-linecap": "round", opacity: 0.6 }, shoe);   // lacets
+    S("path", { d: `M300 -84 C340 -70 400 -40 ${L - 30} -18`, stroke: C.cream, "stroke-width": 5, "stroke-linecap": "round", opacity: 0.3 }, shoe);   // reflet de la pointe
     const lift = S("text", { x: 540, y: 1150, "text-anchor": "middle", fill: C.orange, ...font(72, 900), "letter-spacing": 4, opacity: 0 }, g); lift.textContent = sh.lift_label || "NO BRAKING";   // centrée à 540 (640 débordait à droite, qa_video 30/10)
-    const place = (el, v, dy = 0) => {
-      const ang = -v * 16;   // la pédale pivote autour de l'axe (640, 340)
-      return { ang, x: 610 + Math.sin((-ang * Math.PI) / 180) * 0, y: 966 + dy };
-    };
+    const sink = S("text", { x: 540, y: 1150, "text-anchor": "middle", fill: C.orange, ...font(72, 900), "letter-spacing": 4, opacity: 0 }, g); sink.textContent = sh.sink_label || "TO THE FLOOR";
+    const MAX = sh.max_angle ?? 16, SINK = sh.sink_angle ?? 34;
+    const rot = (x, y, a) => { const r = (a * Math.PI) / 180; return [640 + (x - 640) * Math.cos(r) - (y - 340) * Math.sin(r), 340 + (x - 640) * Math.sin(r) + (y - 340) * Math.cos(r)]; };
     return (t) => {
       let v = kf(sh.press, t, "v", 0);
       const lifts = sh.lift_at || [];
       let lifted = 0;
-      for (const L of lifts) lifted = Math.max(lifted, prog(t, L, 0.12) * (1 - prog(t, L + (sh.lift_dur || 0.45), 0.15)));
+      for (const Lt of lifts) lifted = Math.max(lifted, prog(t, Lt, 0.12) * (1 - prog(t, Lt + (sh.lift_dur || 0.45), 0.15)));
       v = v * (1 - lifted);
+      const sk = sh.sink_at != null ? prog(t, sh.sink_at, sh.sink_dur ?? 0.7, ease.in) : 0;   // la pédale cède jusqu'au tablier
       const b = sh.buzz_at != null && t >= sh.buzz_at && lifted < 0.1 ? 1 : 0;
       const jit = b ? Math.sin(t * 2 * Math.PI * 15) * 0.035 : 0;
-      const ang = -(v + jit) * 16;
+      const ang = -lerp((v + jit) * MAX, SINK, sk);
       arm.setAttribute("transform", `rotate(${ang} 640 340)`);
       buzz.setAttribute("opacity", b * (0.55 + 0.45 * Math.sin(t * 40)));
-      pad.setAttribute("fill", lifted > 0.5 ? C.orange : C.cream2);
-      // pied : posé sur la pédale (suit le patin) ou levé
-      const r = (ang * Math.PI) / 180, px = 640 + (610 - 640) * Math.cos(r) - (966 - 340) * Math.sin(r), py = 340 + (610 - 640) * Math.sin(r) + (966 - 340) * Math.cos(r);
-      const up = lifted * 120;
-      shoe.setAttribute("transform", `translate(${px - 190 - up * 0.8} ${py + 10 - up * 0.3}) rotate(${-8 - lifted * 6})`);
+      pad.setAttribute("fill", lifted > 0.5 || sk > 0.6 ? C.orange : C.cream2);
+      // pied : la pointe suit le patin (point de contact un peu à gauche du centre), le talon reste au sol
+      const [px, py] = rot(596, 990, ang);
+      const toeX = px - 10 - lifted * 60, toeY = py + 6 - lifted * 110;
+      const dy = FLOOR - toeY, dx = Math.sqrt(Math.max(L * L - dy * dy, 10000));
+      const heelX = toeX - dx, heelY = FLOOR - lifted * 40;
+      const th = (Math.atan2(toeY - heelY, toeX - heelX) * 180) / Math.PI;
+      shoe.setAttribute("transform", `translate(${heelX} ${heelY}) rotate(${th})`);
+      // jambe : cheville au-dessus du talon, genou en haut à gauche, cuisse vers le siège (hors champ)
+      const ankle = [heelX + 60 + 20 * (1 - lifted), heelY - 70 - lifted * 30];
+      const knee = [ankle[0] - 230 + 70 * v, 520 - 20 * v];
+      shin.setAttribute("d", `M${ankle[0]} ${ankle[1]} L${knee[0]} ${knee[1]}`);
+      thigh.setAttribute("d", `M${knee[0]} ${knee[1]} L${knee[0] - 420} ${knee[1] + 120}`);
+      seam.setAttribute("d", `M${ankle[0] + 30} ${ankle[1] - 10} L${knee[0] + 40} ${knee[1] + 10}`);
+      // fantôme qui pompe (ce qu'on croit) : même chaussure en pointillé, talon au sol, qui bat à 1,6 Hz
       const gp = sh.ghost_at != null && t >= sh.ghost_at ? prog(t, sh.ghost_at, 0.3) * (sh.ghost_out != null ? 1 - prog(t, sh.ghost_out, 0.25) : 1) : 0;
-      const gph = Math.sin((t - (sh.ghost_at || 0)) * Math.PI * 2 * 1.6);
+      const gph = (Math.sin((t - (sh.ghost_at || 0)) * Math.PI * 2 * 1.6) + 1) / 2;
       ghost.setAttribute("opacity", gp * 0.9);
-      ghost.setAttribute("transform", `translate(${px - 190 - (gph + 1) * 90} ${py + 10 - (gph + 1) * 30}) rotate(-12)`);
+      ghost.setAttribute("transform", `translate(${heelX - 40} ${FLOOR}) rotate(${th - 6 - gph * 16})`);
       lift.setAttribute("opacity", lifted);
       lift.setAttribute("transform", `translate(540 1150) scale(${0.85 + 0.15 * lifted}) translate(-540 -1150)`);
+      const so = sk > 0.5 ? clamp((sk - 0.5) / 0.3) : 0;
+      sink.setAttribute("opacity", so);
+      sink.setAttribute("transform", `translate(540 1150) scale(${0.85 + 0.15 * so}) translate(-540 -1150)`);
     };
   }
 
@@ -1028,7 +1080,242 @@
     };
   }
 
-  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin };
+  // ---------------------------------------------------------------- station-service en coupe (31/10, ép. 16 « plein le matin »)
+  // En haut le ciel et l'auvent, au milieu la pompe (à gauche) et la voiture crème (à droite, trappe à carburant vers la
+  // pompe), en bas le sol ouvert en coupe : la cuve enterrée, son niveau de carburant (orange = ce qu'on paie) et le tuyau
+  // qui remonte vers la pompe. `nozzle_at` : le pistolet quitte la pompe et entre dans la trappe ; `flow_at` : le carburant
+  // circule (tirets dans le tuyau et le flexible, compteur $ qui défile sur l'écran) ; `level` keys 0-1 (niveau de la cuve,
+  // 0,7) ; `hour` keys 0 (matin frais, soleil bas) → 1 (après-midi chaud, soleil haut) ; `heat_at` : l'air tremble au-dessus
+  // du bitume (chaleur) ; `tank_label` + `tank_label_at` : étiquette sur la cuve (« 55°F ALL DAY ») ; `label` + `label_at` :
+  // étiquette haute (y 380). `cut: false` cache la coupe (sol plein). Sol de la station y 1200 ; cuve centre (540, 1430).
+  function station(g, sh) {
+    const defs = S("defs", {}, g);
+    const day = sh.day !== false, G = 1200;
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: day ? grad(defs, [[0, DAY.sky0], [0.7, DAY.sky1]]) : grad(defs, [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]]) }, g);
+    const sun = S("circle", { r: 64, fill: "#FFE9A8", opacity: day ? 1 : 0 }, g);
+    // lointain : immeubles bas
+    const fr = HF.rng(23);
+    for (let x = -300; x < 1400; x += 0) { const w = 90 + fr() * 140, h = 90 + fr() * 200; S("rect", { x, y: G - h, width: w - 12, height: h, fill: day ? DAY.far : "#16223A" }, g); x += w; }
+    // auvent + piliers + enseigne (sans marque)
+    S("rect", { x: 100, y: 660, width: 52, height: G - 660, fill: C.slate2 }, g);
+    S("rect", { x: 930, y: 660, width: 52, height: G - 660, fill: C.slate2 }, g);
+    S("rect", { x: -60, y: 560, width: 1200, height: 90, rx: 14, fill: C.cream2 }, g);
+    S("rect", { x: -60, y: 630, width: 1200, height: 24, fill: C.slate }, g);
+    for (const x of [200, 540, 880]) S("rect", { x: x - 60, y: 652, width: 120, height: 10, rx: 5, fill: day ? C.cream : "#F2D9A6" }, g);
+    // sol de la station (dalle) puis la coupe du sous-sol
+    S("rect", { x: -400, y: G, width: 1880, height: 60, fill: day ? DAY.road : C.road }, g);
+    S("rect", { x: -400, y: G - 10, width: 1880, height: 10, fill: day ? DAY.walk : C.slate2 }, g);
+    const under = S("g", { opacity: sh.cut === false ? 0 : 1 }, g);
+    S("rect", { x: -400, y: G + 60, width: 1880, height: 1200, fill: "#2A2320" }, under);
+    const sr = HF.rng(29);
+    for (let i = 0; i < 160; i++) S("circle", { cx: sr() * 1080, cy: G + 80 + sr() * 700, r: 2 + sr() * 5, fill: C.cream, opacity: 0.06 + sr() * 0.08 }, under);
+    S("rect", { x: -400, y: G + 56, width: 1880, height: 8, fill: C.cream2, opacity: 0.7 }, under);
+    // cuve : cylindre couché, carburant orange dedans (clip), tuyau de remontée vers la pompe
+    const TX = 540, TY = 1430, TW = 680, TH = 220;
+    const clipId = "f2tank" + (++gid);
+    const cp = S("clipPath", { id: clipId }, defs);
+    S("rect", { x: TX - TW / 2, y: TY - TH / 2, width: TW, height: TH, rx: TH / 2 }, cp);
+    S("rect", { x: TX - TW / 2, y: TY - TH / 2, width: TW, height: TH, rx: TH / 2, fill: C.slate }, under);
+    const fuel = S("path", { d: "", fill: C.orange, "clip-path": `url(#${clipId})` }, under);
+    S("rect", { x: TX - TW / 2, y: TY - TH / 2, width: TW, height: TH, rx: TH / 2, fill: "none", stroke: C.cream2, "stroke-width": 6 }, under);
+    const riser = S("rect", { x: 160, y: G + 60, width: 26, height: TY - TH / 2 - G - 60, fill: C.mist }, under);
+    S("rect", { x: 140, y: TY - TH / 2 - 10, width: 66, height: 20, rx: 6, fill: C.mist }, under);
+    const riserFlow = S("path", { d: `M173 ${TY - TH / 2} L173 ${G + 60}`, stroke: C.orange, "stroke-width": 10, "stroke-dasharray": "14 18", "stroke-linecap": "round", fill: "none", opacity: 0 }, under);
+    const tankLab = S("text", { x: TX, y: TY - TH / 2 - 36, "text-anchor": "middle", fill: C.cream, ...font(56, 900), "letter-spacing": 3, opacity: 0 }, under); tankLab.textContent = sh.tank_label || "";   // au-dessus de la cuve (y 1284) : loin des sous-titres (y 1370 écran)
+    void riser;
+    // pompe (à gauche) : îlot, corps, écran, flexible, pistolet
+    S("rect", { x: 60, y: G - 30, width: 240, height: 30, rx: 8, fill: C.cream2 }, g);
+    S("rect", { x: 90, y: 820, width: 180, height: G - 30 - 820, rx: 18, fill: C.slate }, g);
+    S("rect", { x: 90, y: 820, width: 180, height: 34, rx: 12, fill: C.slate2 }, g);
+    S("rect", { x: 110, y: 870, width: 140, height: 110, rx: 10, fill: C.night }, g);
+    const price = S("text", { x: 180, y: 942, "text-anchor": "middle", fill: C.cream, ...font(44, 900) }, g); price.textContent = "$0.00";
+    S("rect", { x: 262, y: 1000, width: 30, height: 70, rx: 8, fill: C.slate2 }, g);   // support du pistolet
+    const hose = S("path", { d: "", stroke: "#0B111C", "stroke-width": 22, "stroke-linecap": "round", fill: "none" }, g);
+    const hoseFlow = S("path", { d: "", stroke: C.orange, "stroke-width": 8, "stroke-dasharray": "14 18", "stroke-linecap": "round", fill: "none", opacity: 0 }, g);
+    // voiture crème : trappe à carburant (local (84, 168)) tournée vers la pompe
+    const sc = sh.car_scale ?? 0.62, carX = sh.car_x ?? 330;
+    const carG = S("g", { transform: `translate(${carX} ${G - 300 * sc}) scale(${sc})` }, g);
+    const auto = car(carG, {});
+    S("rect", { x: 70, y: 156, width: 34, height: 30, rx: 6, fill: C.cream2, stroke: "#000", "stroke-opacity": 0.15, "stroke-width": 2 }, carG);   // trappe
+    const flap = [carX + 87 * sc, G - 300 * sc + 171 * sc];
+    const nozzle = S("g", {}, g);
+    S("path", { d: "M0 0 L0 -70 L34 -70 L34 -40 L70 -40 L70 -20 L34 -20 L34 0 Z", fill: C.night, stroke: C.cream2, "stroke-width": 4 }, nozzle);
+    // chaleur au-dessus du bitume (après-midi)
+    const heat = S("g", {}, g);
+    const heatEls = [0, 1, 2, 3, 4].map((k) => S("path", { d: "", fill: "none", stroke: C.orange, "stroke-width": 6, "stroke-linecap": "round" }, heat));
+    const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.cream, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
+    const rest = [292, 1010];   // pistolet au repos sur la pompe
+    return (t) => {
+      const hour = clamp(kf(sh.hour, t, "v", 0));
+      sun.setAttribute("cx", 160 + hour * 620); sun.setAttribute("cy", 560 - hour * 320); sun.setAttribute("r", 64 + hour * 20);
+      const n = sh.nozzle_at != null ? prog(t, sh.nozzle_at, 0.9, ease.io) : 0;
+      const nx = lerp(rest[0], flap[0] - 30, n), ny = lerp(rest[1], flap[1] + 8, n);
+      nozzle.setAttribute("transform", `translate(${nx} ${ny}) rotate(${lerp(-90, 0, n)})`);
+      const d = `M268 1030 C ${lerp(268, 220, n)} ${lerp(1140, 1180, n)} ${lerp(300, nx - 40, n)} ${ny + 120} ${nx} ${ny}`;
+      hose.setAttribute("d", d); hoseFlow.setAttribute("d", d);
+      const f = sh.flow_at != null && t >= sh.flow_at ? 1 : 0;
+      const ft = f ? t - sh.flow_at : 0;
+      hoseFlow.setAttribute("opacity", f * 0.9); hoseFlow.setAttribute("stroke-dashoffset", -ft * 220);
+      riserFlow.setAttribute("opacity", f * 0.9); riserFlow.setAttribute("stroke-dashoffset", -ft * 220);
+      price.textContent = `$${(ft * (sh.price_rate ?? 1.1)).toFixed(2)}`;
+      price.setAttribute("fill", f ? C.orange : C.cream);
+      const lv = clamp(kf(sh.level, t, "v", 0.7)) - f * ft * 0.004;
+      const top = TY + TH / 2 - TH * lv;
+      let fd = `M${TX - TW / 2 - 10} ${top}`;
+      for (let x = TX - TW / 2; x <= TX + TW / 2 + 10; x += 20) fd += ` L${x} ${top + Math.sin(x / 40 + t * 2) * 3}`;
+      fd += ` L${TX + TW / 2 + 10} ${TY + TH} L${TX - TW / 2 - 10} ${TY + TH} Z`;
+      fuel.setAttribute("d", fd);
+      tankLab.setAttribute("opacity", sh.tank_label_at != null ? prog(t, sh.tank_label_at, 0.3) : 0);
+      const hz = sh.heat_at != null ? prog(t, sh.heat_at, 1.0) : 0;
+      heatEls.forEach((p, k) => {
+        const x = 420 + k * 120, ph = (t * 0.9 + k * 0.2) % 1;
+        let dd = `M${x} ${G - 10 - ph * 120}`;
+        for (let j = 1; j <= 6; j++) dd += ` L${x + Math.sin(j * 1.3 + t * 5 + k) * 10} ${G - 10 - ph * 120 - j * 14}`;
+        p.setAttribute("d", dd); p.setAttribute("opacity", hz * (1 - ph) * 0.6);
+      });
+      auto.set(t, { lights: 0, run: 0, roll: 0 });
+      lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
+    };
+  }
+
+  // ---------------------------------------------------------------- pneu sur route mouillée, pluie, aquaplaning (31/10)
+  // Gros plan de profil : la roue avant (centre (540, 820), r 300) roule vers la droite sur une route couverte d'une
+  // pellicule d'eau (`depth` px, 14). Les rainures du pneu (`tread` 0 lisse → 1 neuf) évacuent l'eau : jets cyan de part
+  // et d'autre du contact. `plane_at` : l'eau fait coin devant le pneu et le soulève (aquaplaning) : un film d'eau
+  // apparaît entre la gomme et la route, le pneu tourne dans le vide, cercle orange sur le contact + `label`
+  // (« NO GRIP ») ; `grip_at` : il retombe. `speed` (px/s, 700) fait défiler la route et pencher la pluie ; `rain` 0-1.
+  function rain(g, sh) {
+    const defs = S("defs", {}, g);
+    const day = sh.day !== false;
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: day ? grad(defs, [[0, "#5B6B82"], [1, "#9AA6B8"]]) : grad(defs, [[0, "#0B1220"], [1, "#2B3D5C"]]) }, g);
+    const CX = 540, CY = 820, R = 300, ROAD = CY + R;
+    const far = S("g", {}, g);
+    const fr = HF.rng(37);
+    for (let x = -300; x < 1500; x += 0) { const w = 80 + fr() * 160, h = 120 + fr() * 260; S("rect", { x, y: ROAD - 60 - h, width: w - 10, height: h + 60, fill: day ? "#6F7F96" : "#16223A", opacity: 0.8 }, far); x += w; }
+    const roadG = S("g", {}, g);
+    S("rect", { x: -400, y: ROAD, width: 1880, height: 1200, fill: day ? "#3B4556" : "#141C2B" }, roadG);
+    const dashes = S("g", {}, roadG);
+    for (let i = -8; i < 16; i++) S("rect", { x: i * 220, y: ROAD + 120, width: 110, height: 14, rx: 7, fill: C.cream, opacity: 0.35 }, dashes);
+    // pellicule d'eau sur la route (cyan translucide) + reflets
+    const depth = sh.depth ?? 14;
+    S("rect", { x: -400, y: ROAD - depth, width: 1880, height: depth + 6, fill: C.cold, opacity: 0.55 }, g);
+    const wedge = S("path", { d: "", fill: C.cold, opacity: 0.85 }, g);   // coin d'eau devant le pneu
+    const film = S("rect", { x: CX - 150, y: ROAD - depth, width: 300, height: depth, fill: C.cold, opacity: 0 }, g);   // film sous le pneu (aquaplaning)
+    // roue : pneu, sculptures, jante
+    const wheel = S("g", {}, g);
+    const rot = S("g", {}, wheel);
+    S("circle", { cx: CX, cy: CY, r: R, fill: "#121A28" }, rot);
+    const tread = clamp(sh.tread ?? 1);
+    for (let k = 0; k < 28; k++) S("rect", { x: CX - 14, y: CY - R, width: 28, height: 6 + 34 * tread, rx: 3, fill: "#2A3447", transform: `rotate(${k * (360 / 28)} ${CX} ${CY})` }, rot);
+    S("circle", { cx: CX, cy: CY, r: R - 62, fill: C.slate }, rot);
+    S("circle", { cx: CX, cy: CY, r: 170, fill: C.mist }, rot);
+    for (let k = 0; k < 5; k++) S("path", { d: `M${CX - 26} ${CY - 50} L${CX - 38} ${CY - 150} L${CX + 38} ${CY - 150} L${CX + 26} ${CY - 50} Z`, fill: C.cream2, transform: `rotate(${k * 72} ${CX} ${CY})` }, rot);
+    S("circle", { cx: CX, cy: CY, r: 60, fill: C.cream }, rot);
+    // jets d'eau évacués par les rainures (de chaque côté du contact)
+    const jets = S("g", {}, g);
+    const jetEls = [-1, 1].map((side) => S("path", { d: "", fill: "none", stroke: C.cold, "stroke-width": 10, "stroke-linecap": "round", opacity: 0 }, jets));
+    const spray = S("g", {}, g);
+    const sprayEls = Array.from({ length: 14 }, () => S("circle", { r: 6, fill: C.cold, opacity: 0 }, spray));
+    const ring = S("circle", { cx: CX, cy: ROAD, r: 90, fill: "none", stroke: C.orange, "stroke-width": 10, opacity: 0 }, g);
+    const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.orange, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "NO GRIP";
+    // pluie : traits qui tombent, penchés par la vitesse
+    const rainG = S("g", {}, g);
+    const rr = HF.rng(41), drops = [];
+    for (let i = 0; i < 110; i++) drops.push({ el: S("rect", { width: 4, height: 60 + rr() * 60, rx: 2, fill: C.cold, opacity: 0.25 + rr() * 0.35 }, rainG), x: rr() * 1500 - 200, y: rr() * 1920, v: 1400 + rr() * 800 });
+    return (t) => {
+      const v = sh.speed ?? 700, rn = sh.rain ?? 1;
+      const pl = sh.plane_at != null ? prog(t, sh.plane_at, 0.5, ease.out) * (sh.grip_at != null ? 1 - prog(t, sh.grip_at, 0.4) : 1) : 0;
+      const liftY = pl * depth;
+      rot.setAttribute("transform", `rotate(${(t * v * (1 + 0.6 * pl) / R) * 57.3} ${CX} ${CY})`);
+      wheel.setAttribute("transform", `translate(0 ${-liftY})`);
+      dashes.setAttribute("transform", `translate(${-((t * v) % 220)} 0)`);
+      far.setAttribute("transform", `translate(${-((t * v * 0.25) % 1200)} 0)`);
+      // coin d'eau devant le pneu : grossit avec la vitesse, s'engage sous le pneu à l'aquaplaning
+      const wl = 120 + v * 0.12 + pl * 80, wh = depth + 18 + pl * 40;
+      wedge.setAttribute("d", `M${CX + 40 - pl * 120} ${ROAD} C ${CX + 80} ${ROAD - wh} ${CX + wl * 0.7} ${ROAD - wh * 1.3} ${CX + wl} ${ROAD - wh * 0.4} L${CX + wl} ${ROAD} Z`);
+      film.setAttribute("opacity", pl * 0.95); film.setAttribute("height", Math.max(1, liftY + 2)); film.setAttribute("y", ROAD - liftY - 1);
+      // jets latéraux : forts quand la gomme touche et que les rainures sont profondes, nuls en aquaplaning
+      const jet = (1 - pl) * (0.3 + 0.7 * tread) * Math.min(1, v / 500);
+      jetEls.forEach((p, i) => {
+        const side = i ? 1 : -1, ph = (t * 3) % 1;
+        p.setAttribute("d", `M${CX + side * 90} ${ROAD - 4} C ${CX + side * (160 + ph * 40)} ${ROAD - 60 - ph * 40} ${CX + side * 230} ${ROAD - 50} ${CX + side * (260 + ph * 60)} ${ROAD - 10}`);
+        p.setAttribute("opacity", jet * (0.9 - ph * 0.5));
+      });
+      sprayEls.forEach((c, i) => {
+        const ph = ((t * 1.4 + i / 14) % 1), r = HF.rng(i + 3)();
+        c.setAttribute("cx", CX - 120 - ph * (260 + r * 120) - 0 * v); c.setAttribute("cy", ROAD - 10 - Math.sin(Math.PI * ph) * (120 + r * 100));
+        c.setAttribute("r", 4 + r * 6); c.setAttribute("opacity", (1 - ph) * 0.7 * Math.min(1, v / 500) * (0.4 + 0.6 * pl));
+      });
+      ring.setAttribute("opacity", pl > 0.6 ? (pl - 0.6) / 0.4 * (0.7 + 0.3 * Math.sin(t * 18)) : 0);
+      ring.setAttribute("r", 90 + 14 * Math.sin(t * 18));
+      lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : pl > 0.7 ? (pl - 0.7) / 0.3 : 0);
+      const tilt = Math.min(45, v / 25);
+      drops.forEach((d) => {
+        const y = (d.y + t * d.v) % 1980 - 60, x = d.x - (y / 1920) * tilt * 8 - ((t * v * 0.3) % 1500);
+        d.el.setAttribute("transform", `translate(${((x % 1500) + 1500) % 1500 - 200} ${y}) rotate(${-tilt})`);
+        d.el.setAttribute("opacity", rn * (0.25 + 0.35 * HF.rng(d.v | 0)()));
+      });
+    };
+  }
+
+  // ---------------------------------------------------------------- vue arrière de nuit : feux arrière allumés ou éteints (31/10)
+  // On suit une voiture par l'arrière, de nuit, sur une route qui fuit vers le point (540, 760). `tail` keys 0-1 : feux
+  // arrière éteints (0, la voiture se confond avec la nuit) ou allumés (1, deux feux rouges + reflet sur la route).
+  // `drl: true` (défaut) : les feux de jour AVANT éclairent la route devant la voiture (lueur crème au-delà du toit),
+  // c'est le piège : le tableau de bord est allumé, l'avant éclaire, l'arrière est noir. `reveal_at` : nos propres phares
+  // atteignent la voiture (la silhouette sort du noir, tard) ; `brake_at` : feux stop (plus forts) ; `label` + `label_at`
+  // (orange, « NO TAIL LIGHTS »), `speed` (défilement des tirets). Cadrer x 540 y 960 s 1,0.
+  function rear(g, sh) {
+    const defs = S("defs", {}, g);
+    const VX = 540, VY = 760;
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: grad(defs, [[0, "#070C15"], [0.45, "#0B1220"], [1, "#1A2638"]]) }, g);
+    const stars = S("g", {}, g);
+    const sr = HF.rng(43);
+    for (let i = 0; i < 40; i++) S("circle", { cx: sr() * 1080, cy: 120 + sr() * 560, r: 1 + sr() * 2, fill: C.cream, opacity: 0.2 + sr() * 0.5 }, stars);
+    // route en perspective : chaussée, bords, tirets qui fuient
+    S("path", { d: `M${VX - 30} ${VY} L${VX + 30} ${VY} L1500 2000 L-420 2000 Z`, fill: "#141C2B" }, g);
+    for (const s of [-1, 1]) S("path", { d: `M${VX + s * 30} ${VY} L${VX + s * 960} 2000`, stroke: C.cream, "stroke-width": 6, opacity: 0.35 }, g);
+    const dashes = S("g", {}, g);
+    const dashEls = Array.from({ length: 9 }, () => S("rect", { fill: C.cream, opacity: 0.5 }, dashes));
+    // lueur des feux de jour avant sur la route, au-delà de la voiture
+    const drlGlow = S("ellipse", { cx: VX, cy: 900, rx: 260, ry: 70, fill: C.cream, opacity: 0 }, g);
+    // voiture vue de l'arrière : silhouette (noire d'abord), lunette, feux, plaque, roues, reflet des feux au sol
+    const carG = S("g", { transform: "translate(540 1120)" }, g);
+    const sil = S("g", {}, carG);
+    const bodyR = S("path", { d: "M-270 120 L-270 -40 C-270 -70 -250 -90 -220 -96 L-150 -200 C-130 -230 -100 -240 -60 -240 L60 -240 C100 -240 130 -230 150 -200 L220 -96 C250 -90 270 -70 270 -40 L270 120 C270 140 255 150 240 150 L-240 150 C-255 150 -270 140 -270 120 Z", fill: "#0B111C" }, sil);
+    const winR = S("path", { d: "M-140 -200 C-120 -222 -95 -228 -60 -228 L60 -228 C95 -228 120 -222 140 -200 L190 -110 L-190 -110 Z", fill: "#060A12" }, sil);
+    const trim = S("path", { d: "M-270 0 L270 0", stroke: C.mist, "stroke-width": 4, opacity: 0 }, sil);
+    const plate = S("rect", { x: -70, y: 30, width: 140, height: 50, rx: 6, fill: C.cream2, opacity: 0 }, sil);
+    for (const s of [-1, 1]) S("rect", { x: s * 200 - 36, y: 120, width: 72, height: 70, rx: 10, fill: "#05080D" }, sil);   // roues
+    const tails = [-1, 1].map((s) => S("rect", { x: s * 200 - 60, y: -70, width: 120, height: 50, rx: 14, fill: "#3A1218" }, carG));
+    const halos = [-1, 1].map((s) => S("circle", { cx: s * 200, cy: -45, r: 110, fill: "#FF3B30", opacity: 0 }, carG));
+    const refl = S("ellipse", { cx: 0, cy: 240, rx: 300, ry: 60, fill: "#FF3B30", opacity: 0 }, carG);
+    const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.orange, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "NO TAIL LIGHTS";
+    return (t) => {
+      const tail = clamp(kf(sh.tail, t, "v", 1));
+      const brake = sh.brake_at != null ? prog(t, sh.brake_at, 0.1) * (sh.brake_dur != null ? 1 - prog(t, sh.brake_at + sh.brake_dur, 0.2) : 1) : 0;
+      const rv = sh.reveal_at != null ? prog(t, sh.reveal_at, 0.8, ease.io) : 0;   // nos phares la révèlent
+      const lit = Math.max(tail * 0.5, rv);
+      bodyR.setAttribute("fill", mix("#0B111C", C.slate, lit)); winR.setAttribute("fill", mix("#060A12", C.glass, lit));
+      trim.setAttribute("opacity", lit * 0.8); plate.setAttribute("opacity", lit);
+      const red = Math.max(tail, brake);
+      tails.forEach((e) => { e.setAttribute("fill", mix("#3A1218", brake > 0.5 ? "#FF4D63" : "#FF3B30", red)); e.setAttribute("height", 50 + 10 * brake); });
+      halos.forEach((e) => e.setAttribute("opacity", 0.22 * red + 0.15 * brake));
+      refl.setAttribute("opacity", 0.25 * red);
+      drlGlow.setAttribute("opacity", sh.drl === false ? 0 : 0.35 + 0.05 * Math.sin(t * 7));
+      // tirets qui fuient vers le point de fuite (perspective : plus loin = plus petit, plus près du point)
+      const v = sh.speed ?? 0.5;
+      dashEls.forEach((d, i) => {
+        const u = ((i / 9 + t * v) % 1);   // 0 loin → 1 près
+        const z = u * u, y = VY + z * 1300, w = 8 + z * 60, h = 20 + z * 160;
+        d.setAttribute("x", VX - w / 2); d.setAttribute("y", y); d.setAttribute("width", w); d.setAttribute("height", h);
+        d.setAttribute("opacity", 0.1 + 0.45 * u);
+      });
+      lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
+    };
+  }
+
+  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
