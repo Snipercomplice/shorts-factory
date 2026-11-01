@@ -37,6 +37,24 @@
      "x": 230,
      "y": 360,
      "s": 0.8
+    },
+    {
+     "at": {
+      "line": "mecanisme",
+      "offset": -0.1
+     },
+     "x": 540,
+     "y": 300,
+     "s": 0.6
+    },
+    {
+     "at": {
+      "line": "preuve",
+      "offset": -0.1
+     },
+     "x": 230,
+     "y": 360,
+     "s": 0.8
     }
    ],
    "runs": [
@@ -79,9 +97,8 @@
       "offset": -0.3
      },
      "out": {
-      "word": "tight",
-      "line": "hook",
-      "offset": -0.1
+      "word": "but",
+      "line": "hook"
      }
     },
     {
@@ -108,8 +125,9 @@
     "text": "PUFFY COAT + SEATBELT?",
     "ink": "orange",
     "x": 540,
-    "y": 630,
-    "size": 60
+    "y": 310,
+    "size": 60,
+    "plate": true
    },
    {
     "at": {
@@ -124,7 +142,24 @@
     "ink": "orange",
     "x": 540,
     "y": 630,
-    "size": 70
+    "size": 70,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "over",
+     "line": "personne"
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "OVER THE COAT",
+    "ink": "orange",
+    "x": 540,
+    "y": 630,
+    "size": 66,
+    "plate": true
    },
    {
     "at": {
@@ -139,7 +174,8 @@
     "ink": "orange",
     "x": 540,
     "y": 630,
-    "size": 68
+    "size": 68,
+    "plate": true
    },
    {
     "at": {
@@ -150,11 +186,12 @@
      "line": "ligne",
      "offset": -0.15
     },
-    "text": "THE GAP",
+    "text": "PINCH TEST = TOO LOOSE",
     "ink": "orange",
     "x": 540,
-    "y": 330,
-    "size": 70
+    "y": 480,
+    "size": 58,
+    "plate": true
    }
   ],
   "shots": [
@@ -204,18 +241,18 @@
     "cam": [
      {
       "at": 0,
-      "x": 505,
-      "y": 1030,
-      "s": 2.2
+      "x": 455,
+      "y": 1000,
+      "s": 2.0
      },
      {
       "at": {
        "word": "tight",
        "line": "hook"
       },
-      "x": 500,
-      "y": 1020,
-      "s": 2.35,
+      "x": 455,
+      "y": 995,
+      "s": 2.12,
       "dur": 0.6
      }
     ],
@@ -362,27 +399,38 @@
      "line": "personne",
      "offset": -0.1
     },
-    "kind": "street",
-    "decor": "dawn",
-    "snow": false,
-    "car_x": 520,
-    "tint": "cold",
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
     "perso": {
      "in_scene": true,
      "at": 0,
-     "x": 330,
-     "y": 1430,
-     "s": 0.42,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
      "dir": "right",
      "coat": true,
+     "belt": {
+      "over_coat": true,
+      "click_at": {
+       "word": "buckle",
+       "line": "personne"
+      }
+     },
      "poses": [
       {
        "at": 0,
-       "pose": "hips"
+       "pose": "idle"
       },
       {
        "at": {
-        "word": "puffy",
+        "word": "over",
         "line": "personne"
        },
        "pose": "yes"
@@ -392,50 +440,40 @@
     "cam": [
      {
       "at": 0,
-      "x": 520,
-      "y": 1180,
-      "s": 1.25
+      "x": 420,
+      "y": 880,
+      "s": 1.45
      },
      {
       "at": {
-       "word": "kids",
+       "word": "coat",
        "line": "personne"
       },
-      "x": 470,
-      "y": 1200,
-      "s": 1.45,
-      "dur": 2.0
+      "x": 430,
+      "y": 900,
+      "s": 1.6,
+      "dur": 1.2
      }
-    ]
+    ],
+    "day": true
    },
    {
     "at": {
      "line": "mecanisme",
      "offset": -0.1
     },
-    "kind": "cabin",
-    "passenger": false,
-    "feet": [
-     {
-      "at": 0,
-      "v": 0
-     }
-    ],
+    "kind": "split",
+    "day": true,
     "crash_at": {
      "word": "crash",
      "line": "mecanisme"
     },
-    "perso": {
-     "in_scene": true,
-     "at": 0,
-     "x": 380,
-     "y": 1090,
-     "s": 0.6,
-     "seat": true,
-     "dir": "right",
+    "left": {
+     "label": "COAT ON",
+     "ink": "orange",
      "coat": {
       "flat_at": {
-       "word": "crushed",
+       "word": "crash",
        "line": "mecanisme"
       }
      },
@@ -454,27 +492,71 @@
        },
        "pose": "shock"
       }
-     ]
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "crash",
+        "line": "mecanisme"
+       },
+       "action": "thrown",
+       "dir": "right",
+       "dist": 70
+      }
+     ],
+     "s": 0.72,
+     "y": 1300
+    },
+    "right": {
+     "label": "COAT OFF",
+     "belt": {
+      "over_coat": false
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "flat",
+        "line": "mecanisme"
+       },
+       "pose": "yes"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "crash",
+        "line": "mecanisme"
+       },
+       "action": "thrown",
+       "dir": "right",
+       "dist": 20
+      }
+     ],
+     "s": 0.72,
+     "y": 1300
     },
     "cam": [
      {
       "at": 0,
-      "x": 400,
-      "y": 820,
-      "s": 1.35
+      "x": 540,
+      "y": 960,
+      "s": 1.0
      },
      {
       "at": {
        "word": "crushed",
        "line": "mecanisme"
       },
-      "x": 400,
-      "y": 810,
-      "s": 1.5,
-      "dur": 1.2
+      "x": 540,
+      "y": 940,
+      "s": 1.06,
+      "dur": 1.5
      }
-    ],
-    "day": true
+    ]
    },
    {
     "at": {
@@ -551,58 +633,71 @@
      "line": "test",
      "offset": -0.1
     },
-    "kind": "personnage",
-    "coat": {
-     "off_at": {
-      "word": "off",
-      "line": "test"
-     }
-    },
-    "belt": {
-     "over_coat": true
-    },
-    "poses": [
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
      {
       "at": 0,
-      "pose": "think"
+      "v": 0
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "coat": {
+      "off_at": {
+       "word": "off",
+       "line": "test"
+      }
      },
-     {
-      "at": {
-       "word": "gap",
+     "belt": {
+      "over_coat": true,
+      "pinch_at": {
+       "word": "see",
        "line": "test"
-      },
-      "pose": "shock"
-     }
-    ],
-    "bubble": [
-     {
-      "at": {
-       "word": "gap",
-       "line": "test"
-      },
-      "out": {
-       "line": "ligne",
-       "offset": -0.15
-      },
-      "text": "!"
-     }
-    ],
+      }
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      }
+     ],
+     "bubble": [
+      {
+       "at": {
+        "word": "gap",
+        "line": "test"
+       },
+       "out": {
+        "line": "ligne",
+        "offset": -0.15
+       },
+       "text": "!"
+      }
+     ]
+    },
     "cam": [
      {
       "at": 0,
-      "x": 540,
-      "y": 960,
-      "s": 1.0
+      "x": 420,
+      "y": 860,
+      "s": 1.5
      },
      {
       "at": {
-       "word": "gap",
+       "word": "see",
        "line": "test"
       },
-      "x": 540,
-      "y": 900,
-      "s": 1.08,
-      "dur": 1.0
+      "x": 400,
+      "y": 800,
+      "s": 1.85,
+      "dur": 0.8
      }
     ],
     "day": true
@@ -618,6 +713,10 @@
      "over_coat": true,
      "snug_at": {
       "word": "buckle",
+      "line": "ligne"
+     },
+     "pinch_at": {
+      "word": "up",
       "line": "ligne"
      }
     },
@@ -713,9 +812,9 @@
     "cam": [
      {
       "at": 0,
-      "x": 470,
-      "y": 1030,
-      "s": 2.2
+      "x": 430,
+      "y": 1000,
+      "s": 2.0
      },
      {
       "at": {
@@ -802,14 +901,6 @@
    {
     "sfx": "impact",
     "at": {
-     "word": "crash",
-     "line": "mecanisme"
-    },
-    "gain": 0.5
-   },
-   {
-    "sfx": "impact",
-    "at": {
      "word": "flies",
      "line": "preuve"
     },
@@ -833,6 +924,48 @@
      "offset": 0.1
     },
     "gain": 0.45
+   },
+   {
+    "sfx": "click",
+    "at": {
+     "word": "seatbelt",
+     "line": "hook"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "hiss",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": {
+     "word": "but",
+     "line": "hook"
+    },
+    "gain": 0.6
+   },
+   {
+    "sfx": "click",
+    "at": {
+     "word": "buckle",
+     "line": "personne"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "hiss",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": {
+     "word": "crash",
+     "line": "mecanisme"
+    },
+    "gain": 0.6
+   },
+   {
+    "sfx": "click",
+    "at": {
+     "word": "winter",
+     "line": "fin"
+    },
+    "gain": 0.5
    }
   ],
   "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."

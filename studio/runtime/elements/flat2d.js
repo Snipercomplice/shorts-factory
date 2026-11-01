@@ -960,6 +960,10 @@
       const col = n.ink === "night" ? PAPER.ink : n.ink === "orange" ? C.orange : C.cream;
       const size = n.size || 64;
       let w = n.w || 0, h = n.h || size * 1.6;
+      if (n.text && n.plate) {   // `plate` (1/11, ép. 23 v3) : bandeau nuit derrière le texte, lisible sur un fond clair ou chargé
+        const pw = Math.min(980, n.text.length * size * 0.62) + 60;
+        S("rect", { x: n.x - pw / 2, y: n.y - size * 1.02, width: pw, height: size * 1.32, rx: size * 0.3, fill: C.night, opacity: 0.88 }, g);
+      }
       if (n.text) {
         const e = S("text", { x: n.x, y: n.y, "text-anchor": "middle", fill: col, ...font(size, 900) }, g); e.textContent = n.text;
         w = n.w || Math.min(900, n.text.length * size * 0.62);
@@ -1702,6 +1706,17 @@
       const puff = st.coatOn ? (st.puff ?? 1) : 0;
       st.beltW = lerp(over ? 290 : 196, 196, snug);
       st.slack = over ? clamp((1 - puff) / 0.88) * (1 - snug) : 0;
+      // `pinch_at` (1/11, ép. 23 v3, test du pincement) : la patte droite va pincer la sangle sous l'épaule ; sangle lâche =
+      // un pli se forme entre les doigts (trop lâche) ; sangle plaquée = les doigts glissent, rien à pincer
+      if (b.pinch_at != null && t >= b.pinch_at - 0.4) {
+        const k = prog(t, b.pinch_at - 0.4, 0.4, ease.io), bw = st.beltW, sl = st.slack;
+        const a0 = [-bw + 30, -700], a2 = [bw, -330], a1 = [(a0[0] + a2[0]) / 2 + 120 * sl, (a0[1] + a2[1]) / 2 + 260 * sl], u = 0.3;
+        const q = (i) => (1 - u) * (1 - u) * a0[i] + 2 * u * (1 - u) * a1[i] + u * u * a2[i];
+        const dq = (i) => 2 * (1 - u) * (a1[i] - a0[i]) + 2 * u * (a2[i] - a1[i]);
+        st.pinchP = [q(0), q(1)]; st.pinchT = Math.atan2(dq(1), dq(0)); st.pinchK = k;
+        st.pinchFold = sl * prog(t, b.pinch_at, 0.35, ease.back);
+        st.armL = [lerp(st.armL[0], st.pinchP[0] - 10, k), lerp(st.armL[1], st.pinchP[1] + 10, k)];   // la patte du même côté que l'épaule
+      }
     }
     st.face = (o.dir || "right") === "left" ? -1 : 1;
     return st;
@@ -1758,7 +1773,11 @@
     const beltG = S("g", { opacity: 0 }, body);
     const beltEls = [];
     for (const [w, c] of [[48, C.fog], [34, "#1A1D22"]]) for (let i = 0; i < 2; i++) beltEls.push(S("path", { stroke: c, "stroke-width": w, "stroke-linecap": "round", fill: "none" }, beltG));
+    const receiver = S("rect", { width: 70, height: 96, rx: 14, fill: C.night, stroke: C.slate2, "stroke-width": 6 }, beltG);   // boîtier fixe côté siège (v3)
     const buckle = S("rect", { width: 60, height: 44, rx: 8, fill: C.cream2 }, beltG);
+    const pinchG = S("g", { opacity: 0 }, beltG);                    // pli de sangle pincé + deux doigts (test du pincement)
+    const pinchFold = S("path", { fill: C.orange, stroke: "#1A1D22", "stroke-width": 6 }, pinchG);
+    const pinchF = [0, 1].map(() => S("ellipse", { rx: 40, ry: 24, fill: C.slate, stroke: C.night, "stroke-width": 6 }, pinchG));
     const clickG = S("g", { opacity: 0 }, beltG);                    // éclats du « clic » autour de la boucle
     const clickRays = [0, 1, 2, 3, 4, 5].map(() => S("path", { stroke: C.cream, "stroke-width": 12, "stroke-linecap": "round", fill: "none" }, clickG));
     // bouffée d'air qui sort de la doudoune quand elle s'écrase : nuages + traits de vitesse, de part et d'autre du buste
@@ -1767,6 +1786,7 @@
     const airLines = Array.from({ length: 6 }, () => S("path", { stroke: C.cream, "stroke-width": 10, "stroke-linecap": "round", fill: "none" }, airG));
     // bras DEVANT la ceinture (1/11 soir : le juge lisait la sangle qui passe sur le bras comme un défaut de calque)
     for (const side of ["L", "R"]) for (const el of [arms[side].sleeve, arms[side].a, arms[side].hand]) body.appendChild(el);
+    body.appendChild(pinchG);   // le pincement se voit par-dessus la patte qui pince
     const prop = S("g", {}, body);                                   // outil dans la main droite (clé à molette ou téléphone)
     const wrench = S("g", { opacity: 0 }, prop);
     S("path", { d: "M0 0 L0 -250", stroke: cloth2, "stroke-width": 44, "stroke-linecap": "round", fill: "none" }, wrench);
@@ -1893,11 +1913,20 @@
           beltEls[2].setAttribute("stroke", inkB); beltEls[3].setAttribute("stroke", inkB);
           const bi = st.buckleIn ?? 1, bx = hipR[0] + 90 * (1 - bi), by = hipR[1] - 60 * (1 - bi);
           const cp = st.click ?? -1, bs = cp >= 0 ? 1 + 0.55 * Math.sin(Math.PI * Math.min(1, cp * 2)) : 1;
+          receiver.setAttribute("x", hipR[0] - 20); receiver.setAttribute("y", hipR[1] - 10);
           buckle.setAttribute("x", bx - 30 * bs); buckle.setAttribute("y", by - 22 * bs);
           buckle.setAttribute("width", 60 * bs); buckle.setAttribute("height", 44 * bs);
           clickG.setAttribute("opacity", cp >= 0 ? 1 - cp : 0);
           if (cp >= 0) clickRays.forEach((r, i) => { const a = (i / 6) * 2 * Math.PI + 0.3, r0 = 50 + 40 * cp, r1 = r0 + 46;
             r.setAttribute("d", `M${bx + r0 * Math.cos(a)} ${by + r0 * Math.sin(a)} L${bx + r1 * Math.cos(a)} ${by + r1 * Math.sin(a)}`); });
+        }
+        pinchG.setAttribute("opacity", st.pinchK ? clamp(st.pinchK * 1.5) : 0);
+        if (st.pinchK) {
+          const [px, py] = st.pinchP, th = st.pinchT, nx = Math.sin(th), ny = -Math.cos(th), tx = Math.cos(th), ty = Math.sin(th);
+          const f = st.pinchFold || 0, L = 180 * f, gap = 30 + 16 * (1 - f);
+          pinchFold.setAttribute("d", f > 0.02 ? `M${px - tx * 30} ${py - ty * 30} C${px - tx * 60 + nx * L} ${py - ty * 60 + ny * L} ${px + tx * 60 + nx * L} ${py + ty * 60 + ny * L} ${px + tx * 30} ${py + ty * 30} Z` : "");
+          pinchF.forEach((e, i) => { const sd = i ? 1 : -1, cx = px + tx * sd * gap + nx * (20 + 40 * f), cy = py + ty * sd * gap + ny * (20 + 40 * f);
+            e.setAttribute("cx", cx); e.setAttribute("cy", cy); e.setAttribute("transform", `rotate(${(th * 180) / Math.PI + 90} ${cx} ${cy})`); });
         }
         const ap = st.airOut ?? -1;
         airG.setAttribute("opacity", ap >= 0 ? 1 - ap * ap : 0);
@@ -1998,7 +2027,31 @@
     };
   }
 
-  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, personnage };
+  // écran partagé (1/11, ép. 23 v3) : deux personnages assis côte à côte, une seule variable change (`left`, `right` :
+  // {coat, belt, poses, actions, label, ink}) ; dossier de siège derrière chacun, séparation crème, étiquettes en haut
+  // (y 380, sous la bande haute) ; `crash_at` = secousse commune des deux moitiés
+  function split(g, sh) {
+    backdrop(g, sh);
+    S("rect", { x: -400, y: 1360, width: 1880, height: 900, fill: sh.day ? DAY.walk : C.slate }, g);
+    const halves = [["left", 270], ["right", 790]].map(([k, x]) => {
+      const o = sh[k] || {}, hg = S("g", {}, g);
+      S("rect", { x: x - 190, y: 640, width: 380, height: 560, rx: 70, fill: C.slate2 }, hg);           // dossier
+      S("rect", { x: x - 160, y: 560, width: 320, height: 110, rx: 40, fill: C.slate2 }, hg);           // appui-tête
+      S("rect", { x: x - 230, y: 1150, width: 460, height: 120, rx: 50, fill: C.slate }, hg);           // assise
+      const who = persoDraw(hg);
+      who.root.setAttribute("transform", `translate(${x} ${o.y ?? 1260}) scale(${o.s ?? 0.62})`);
+      const lab = S("text", { x, y: 530, "text-anchor": "middle", fill: o.ink === "orange" ? C.orange : C.cream, ...font(64, 900) }, g);
+      lab.textContent = o.label || "";
+      return { o: Object.assign({ seat: true, dir: "right" }, o), who, hg, x };
+    });
+    S("path", { d: "M540 420 L540 1500", stroke: C.cream, "stroke-width": 10, opacity: 0.85 }, g);
+    return (t) => {
+      const j = sh.crash_at != null && t >= sh.crash_at && t < sh.crash_at + 0.5 ? Math.sin((t - sh.crash_at) * 60) * 14 * (1 - (t - sh.crash_at) / 0.5) : 0;
+      for (const h of halves) { h.hg.setAttribute("transform", `translate(${j} 0)`); h.who.set(t, stateAt(h.o, t), bubbleAt(h.o.bubble, t)); }
+    };
+  }
+
+  const KINDS = { split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, personnage };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;

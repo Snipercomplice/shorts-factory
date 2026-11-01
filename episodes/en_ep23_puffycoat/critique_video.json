@@ -1,36 +1,39 @@
 {
- "ok": false,
- "note_sur_10": 8.0,
+ "ok": true,
+ "note_sur_10": 9,
  "non_examine": [
-  "rendu sonore et mixage audio",
-  "fluidité de l'animation en temps réel"
+  "son",
+  "fluidité de l'animation entre les images clés",
+  "exactitude des forces physiques lors de l'impact"
  ],
- "ecart_reference": "none known",
+ "ecart_reference": "L'utilisation de zooms progressifs (Ken Burns) sur les points de tension comme le font les meilleurs créateurs de 'safety-hacks' pour maintenir l'attention.",
  "prevision": {
-  "pct_regarde": 66,
-  "partages_pm": 11.5
+  "pct_regarde": 65,
+  "partages_pm": 15
  },
- "p0": [
+ "p0": [],
+ "p1": [
   {
-   "plan": 1,
-   "probleme": "Le titre haut 'PUFFY COAT + SEATBELT?' est hors zone sûre et partiellement coupé en haut de l'écran de 00:00 à 00:02.",
-   "correction": "Abaisser le texte du titre vers le bas pour qu'il rentre complètement dans la zone sûre supérieure sans être rogné.",
+   "plan": 22,
+   "probleme": "Le texte 'GAP' et l'illustration du pincement sont un peu petits, risquant d'être illisibles sur un petit écran en 360px.",
+   "correction": "Agrandir l'icône de la main et le texte 'GAP' pour qu'ils occupent plus d'espace dans la bulle.",
    "cible": "scene"
   }
  ],
- "p1": [],
- "manques": [],
+ "manques": [
+  "Une indication visuelle de 'froid' (petites vapeurs de souffle ou flocons dehors) pour renforcer le contexte hivernal dès le début."
+ ],
  "points_forts": [
-  "Fil rouge et expression du raton laveur très engageants",
-  "Démonstration du mécanisme d'écrasement de la doudoune claire et percutante",
-  "Boucle visuelle parfaite entre le premier et le dernier plan"
+  "Explication visuelle de la compression de l'air très intuitive",
+  "Respect parfait de la rime visuelle entre le début et la fin",
+  "Sujet à fort potentiel de sauvegarde/partage pour les parents"
  ],
  "drole": 1,
  "_meta": {
-  "modele": "gemini-3.5-flash",
-  "media": "/tmp/tmpsfn5430v/contact.jpg",
-  "secondes": 19.8,
-  "tokens_gemini": 7280,
-  "date": "2026-11-01T19:04:34Z"
+  "modele": "gemini-3-flash-preview",
+  "media": "/tmp/tmpspx4byvc/contact.jpg",
+  "secondes": 11.4,
+  "tokens_gemini": 6030,
+  "date": "2026-11-01T19:30:30Z"
  }
 }
