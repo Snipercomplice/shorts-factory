@@ -8,6 +8,14 @@ change rien au brief des Shorts (`plans/brief_episode_complet.md`), qui reste la
 Statut : **avant le premier test** (prévu après le bilan du 6/11). Chaque règle porte sa preuve : **M** mesuré par nous,
 **S** source externe, **?** hypothèse à vérifier sur le test. Après le test, corriger ce guide avec les courbes de rétention.
 
+## 0. Chaîne, thème, exigence (décisions de h, 1/11)
+
+- **Nouvelle chaîne YouTube française** (h la crée ; Claude ne crée aucun compte).
+- **Thème** : comment marchent les objets du quotidien, et ce qu'ils te coûtent (argent) ou risquent (danger). Sujets,
+  portes et classement : `sujets/longues_fr.md`.
+- **« Nickel du début à la fin »** : tous les juges de chaque chapitre ok, chaque chiffre sourcé à la source primaire,
+  h regarde la vidéo entière avant toute mise en ligne. Pas d'exception « scène absente ».
+
 ## 1. Le format
 
 | Réglage | Valeur | Preuve |
@@ -61,8 +69,9 @@ Les règles orales des Shorts restent (phrases parlées d'au moins 5-6 mots, mot
 **Voix choisie par h (1/11 21:00Z) : Gemini TTS `Algieba`, homme, voix posée, musique douce derrière** (h : « il faut un
 homme qui parle, voix posée, musique un peu douce derrière » ; « la voix 2 direct »). Profil « documentaire posé » au
 masculin, consigne « lent et posé » : 2,57 mots/s mesurés, Whisper 97,7 %. Modèle `gemini-3.8-flash-tts` seulement (le
-modèle de secours change le timbre). Musique : film score doux Mixkit (`music_mk168_staring_at_the_night_sky`) à
-−26 dB sous la voix. Prises de référence : `/mnt/project-files/voix/voix_homme_fr_2026-11-01/` (duel_voix_2_Algieba.mp3).
+modèle de secours change le timbre). Musique : film score doux Mixkit (`music_mk168_staring_at_the_night_sky`),
+passe-bas 3,5 kHz + compression douce, à **−32 dB** sous la voix normalisée à −16 LUFS (h 21:03Z : « la musique un peu
+moins intense » → version A, `voix2_musique_douce_A_moins32dB.mp3`). Prises de référence : `/mnt/project-files/voix/voix_homme_fr_2026-11-01/` (duel_voix_2_Algieba.mp3).
 Kore reste la voix des Shorts anglais. Mesures ci-dessous faites avec Kore, valables pour la méthode par morceaux :
 
 Mesuré le 1/11 sur 300 mots (3 morceaux de ~35 s et une prise unique de 99 s, profil « documentaire posé ») :
