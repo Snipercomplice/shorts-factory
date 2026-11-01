@@ -4,6 +4,7 @@
 
 | Document | Pourquoi le lire |
 |---|---|
+| [Carte des checkpoints qualité, chaîne FR](../docs/chaine_fr/checkpoints_qualite_2026-11-01.md) | projet « chaîne FR » : chaque contrôle du sujet à l'analyse, seuil, qui vérifie, outil (existant ou à écrire), source ; règles YouTube « inauthentique » et étiquette IA, article 50 UE, normes SRT et son (1/11) |
 | [Kit de démarrage de la chaîne FR](../docs/chaine_fr/DEMARRAGE.md) | projet séparé « chaîne FR » (vidéos longues) : décisions de h, leçons qui se transfèrent, ce qu'il ne faut pas importer, outils (1/11) |
 | [lecons.md](/mnt/project-files/lecons.md) | erreurs à ne pas refaire ; **à lire en entier au début de chaque fil** |
 | [Vue d'ensemble](/mnt/project-files/strategie/vue_ensemble_2026-11-01.md) | ce qui marche, ce qui ne marche pas, ce qu'on ignore, avec le niveau de preuve ; point de départ de toute recherche ou décision (1/11) |

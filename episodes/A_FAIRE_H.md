@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Chaîne FR : lire la carte des checkpoints (`docs/chaine_fr/checkpoints_qualite_2026-11-01.md`, §0 et §12) et donner le feu vert pour le chantier moteur (fil « Lire le guide de démarrage de la chaîne »)
 - Vidéo longue FR : créer la chaîne YouTube française (nom au choix, par ex. « Le Vrai Prix des choses ») puis donner son @ (fil « Préparer une vidéo longue de 15-20 min »)
 - Clé Gemini en payant (fin des 429 du juge) : AI Studio → projet de la clé → Set up billing → Prepay 10 $ → plafond du projet 15 $/mois, puis dire « fait » (fil « Analyser le doc et la chaîne techhacks_ai »)
 - YouTube bloqué jusqu'au 28/11 (quota gratuit Upload-Post épuisé) : choisir Basic 24 $/mois sur app.upload-post.com, ou mettre chaque Short en ligne à la main dans Studio
