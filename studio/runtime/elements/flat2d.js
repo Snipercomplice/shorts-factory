@@ -181,61 +181,148 @@
     };
   }
 
-  // ---------------------------------------------------------------- décor de rue (petit matin, neige ; plein jour depuis le 31/10)
-  // `daylight` [{at, v}] 0 nuit (défaut) → 1 plein jour : ciel bleu, soleil, maisons éclairées par le jour, fenêtres
-  // éteintes ; `snow: false` = pas de neige (trottoir gris, toits nus, pelouse). Combinable avec `dawn` (lueur d'aube).
-  function street(g, sh) {
-    const defs = S("defs", {}, g);
+  // ---------------------------------------------------------------- décors : 12 arrière-plans selon le mood (1/11 soir, h : « changer d'arrière-plan,
+  // on n'est pas encore dans la neige et c'est toujours la même ; au moins 10 plans différents en fonction du mood »)
+  // Un décor = ciel (dégradé), astre, étoiles, lointain (houses | city | hills | pines | mesas | none, 3 tuiles pour la
+  // parallaxe), rangée du milieu (trees | bare | cactus | none), couleurs du sol (walk trottoir, road, verge), réverbères,
+  // fenêtres allumées, particules (leaves | snow | rain | fog). Paramètre commun `decor` sur street, road, station ;
+  // défaut : jour → suburb_day, nuit → night_suburb ; la neige seulement sur `decor: "snow"` (ou `snow: true`).
+  // Table mood → décor : SCENES.md §4 ter. Jamais de brand orange dans un ciel : l'orange reste à ce qui coûte.
+  const DECORS = {
+    night_suburb:  { mood: "calme, nuit ordinaire", day: false, sky: [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]], far: "houses", farFill: "#1A2742", roof: "#1A2742", hill: "#14203A", mid: "trees", tree: "#101A2E", walk: C.slate2, road: C.road, verge: "#1F2D45", lamps: false, stars: true, moon: true, windows: true },
+    suburb_day:    { mood: "neutre, plein jour", day: true, sky: [[0, DAY.sky0], [0.75, DAY.sky1], [1, "#CFE8F8"]], far: "houses", farFill: "#C9B8A2", roof: "#6B4E3D", hill: "#6F9D63", mid: "trees", tree: "#2F6B3F", walk: DAY.walk, road: DAY.road, verge: DAY.verge, sun: "high" },
+    autumn:        { mood: "automne, feuilles, un peu mélancolique", day: true, sky: [[0, "#6E7FA6"], [0.7, "#D9C9B8"], [1, "#EADFD2"]], far: "houses", farFill: "#B59A80", roof: "#6B4E3D", hill: "#8A7A55", mid: "bare", tree: "#6B4A32", walk: "#B9B2A6", road: "#4C5260", verge: "#9A8355", particles: "leaves" },
+    dawn:          { mood: "petit matin, départ au travail", day: true, sky: [[0, "#3B3F6E"], [0.55, "#B98AA8"], [1, "#F0C9B3"]], far: "hills", farFill: "#5A5478", hill: "#4A4668", mid: "trees", tree: "#2E2E4A", walk: "#9A94A8", road: "#3D4254", verge: "#6B6A5A", lamps: true, sun: "low" },
+    sunset:        { mood: "fin de journée, retour", day: false, sky: [[0, "#2A1E4A"], [0.5, "#7A3E6E"], [1, "#D98A7A"]], far: "city", farFill: "#1E1A33", mid: "none", walk: "#4A4458", road: "#2A2638", verge: "#3A2E44", windows: true, sun: "low" },
+    night_city:    { mood: "ville la nuit, tension", day: false, sky: [[0, "#070B14"], [0.7, "#101A2E"], [1, "#1E2C48"]], far: "city", farFill: "#16223A", mid: "none", walk: C.slate2, road: C.road, verge: "#1A2538", lamps: true, stars: true, windows: true },
+    rainy:         { mood: "pluie, gris, danger", day: true, sky: [[0, "#4A5568"], [0.7, "#7D8A9C"], [1, "#9AA6B8"]], far: "city", farFill: "#5E6C82", mid: "none", walk: "#7E8794", road: "#3B4556", verge: "#5A6A5E", particles: "rain", wet: true },
+    fog:           { mood: "brume, on ne voit rien", day: true, sky: [[0, "#9AA6B8"], [0.6, "#C9D1DB"], [1, "#DDE3EA"]], far: "hills", farFill: "#B9C2CE", hill: "#AEB8C6", mid: "trees", tree: "#8E9AAA", walk: "#B9C0CA", road: "#5A6372", verge: "#8E9A8C", particles: "fog" },
+    forest:        { mood: "route de campagne, vacances", day: true, sky: [[0, DAY.sky0], [0.8, "#9FD3F5"], [1, "#D9EEF8"]], far: "pines", farFill: "#2F5E3B", hill: "#4E7A52", mid: "trees", tree: "#245A33", walk: "#A3A58E", road: "#4E5660", verge: "#5F8F4A", sun: "high" },
+    desert:        { mood: "chaleur, long trajet", day: true, sky: [[0, "#5FA7DD"], [0.7, "#C9DFF0"], [1, "#EFE4CF"]], far: "mesas", farFill: "#B07A5A", hill: "#D9B48A", mid: "cactus", tree: "#5E8A5A", walk: "#D8C7A6", road: "#5A5A5E", verge: "#D2B88E", sun: "high" },
+    snow:          { mood: "hiver, neige (à partir de décembre)", day: false, sky: [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]], far: "houses", farFill: "#1A2742", roof: "#1A2742", hill: "#14203A", mid: "trees", tree: "#101A2E", walk: C.snow, road: C.road, verge: "#1F2D45", stars: true, moon: true, windows: true, particles: "snow", snowRoofs: true },
+    highway_night: { mood: "autoroute la nuit, fatigue", day: false, sky: [[0, "#06090F"], [0.7, "#0E1621"], [1, "#18243A"]], far: "none", mid: "none", walk: C.slate2, road: C.road, verge: "#121A28", lamps: true, stars: true },
+  };
+  const decorOf = (sh, dayDefault) => DECORS[sh.decor] || (sh.snow === true ? DECORS.snow : (sh.day ?? dayDefault) ? DECORS.suburb_day : DECORS.night_suburb);
+  // ciel + astre + étoiles + lointain + rangée du milieu + particules ; `tick(t, follow)` fait défiler (parallaxe 0,25 / 0,55)
+  function drawDecor(g, defs, d, seed = 5) {
     const world = S("g", {}, g);
-    const snowy = sh.snow !== false;
-    const sky = S("rect", { x: -400, y: -600, width: 1880, height: 2400, fill: grad(defs, [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]]) }, world);
-    const daySky = S("rect", { x: -400, y: -600, width: 1880, height: 2400, fill: grad(defs, [[0, DAY.sky0], [0.75, DAY.sky1], [1, "#CFE8F8"]]), opacity: 0 }, world);
-    const sun = S("circle", { cx: 880, cy: 360, r: 64, fill: "#FFE9A8", opacity: 0 }, world);
-    const dayTint = [];   // [el, couleur nuit, couleur jour] recolorés selon daylight
-    let lastDl = -1;
-    const rg = S("radialGradient", { id: "f2dawn" + (++gid) }, defs);
-    S("stop", { offset: 0, "stop-color": "#F7D9B0", "stop-opacity": 1 }, rg); S("stop", { offset: 1, "stop-color": "#F7D9B0", "stop-opacity": 0 }, rg);
-    const dawn = S("ellipse", { cx: 540, cy: 1150, rx: 1000, ry: 560, fill: `url(#f2dawn${gid})`, opacity: 0 }, world);
-    const stars = S("g", {}, world);
-    const sr = HF.rng(5);
+    S("rect", { x: -400, y: -600, width: 1880, height: 2400, fill: grad(defs, d.sky) }, world);
+    const sunY = d.sun === "low" ? 1040 : 360, sunX = d.sun === "low" ? 300 : 880;
+    const sun = d.sun ? S("circle", { cx: sunX, cy: sunY, r: d.sun === "low" ? 110 : 64, fill: d.sun === "low" ? "#F7D9B0" : "#FFE9A8", opacity: d.sun === "low" ? 0.85 : 1 }, world) : null;
+    const stars = S("g", { opacity: d.stars ? 1 : 0 }, world);
+    const sr = HF.rng(seed);
     for (let i = 0; i < 40; i++) S("circle", { cx: sr() * 1080, cy: 240 + sr() * 600, r: 1.2 + sr() * 2.2, fill: C.cream, opacity: 0.25 + sr() * 0.5 }, stars);
-    S("circle", { cx: 820, cy: 420, r: 46, fill: C.cream, opacity: 0.9 }, stars);
-    S("circle", { cx: 840, cy: 408, r: 42, fill: "#0F1828" }, stars);
-    // lointain : collines + maisons (parallaxe 0,25)
-    const far = S("g", {}, world);
-    const wins = [];
+    if (d.moon) { S("circle", { cx: 820, cy: 420, r: 46, fill: C.cream, opacity: 0.9 }, stars); S("circle", { cx: 840, cy: 408, r: 42, fill: "#0F1828" }, stars); }
+    const far = S("g", {}, world), wins = [];
+    const fr = HF.rng(seed + 12);
     const farTile = (dx) => {
       const t = S("g", { transform: `translate(${dx} 0)` }, far);
-      dayTint.push([S("path", { d: "M-20 1120 C160 1040 300 1060 460 1080 C640 1100 760 1020 1100 1060 L1100 1300 L-20 1300 Z", fill: "#14203A" }, t), "#14203A", snowy ? "#B9C9D9" : "#6F9D63"]);
-      for (const [x, w, h] of [[60, 170, 150], [300, 210, 190], [610, 160, 140], [840, 200, 170]]) {
-        dayTint.push([S("rect", { x, y: 1150 - h, width: w, height: h + 60, fill: "#1A2742" }, t), "#1A2742", "#C9B8A2"]);
-        dayTint.push([S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} Z`, fill: "#1A2742" }, t), "#1A2742", "#6B4E3D"]);
-        if (snowy) S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} L${x + w} ${1162 - h} L${x + w / 2} ${1094 - h} L${x} ${1162 - h} Z`, fill: C.snow2, opacity: 0.85 }, t);
-        for (const [fx, o] of [[0.22, 0.85], [0.6, 0.35]]) { const win = S("rect", { x: x + w * fx, y: 1180 - h, width: 34, height: 40, rx: 4, fill: "#F2D9A6", opacity: o }, t); win.dataset.o = o; wins.push(win); }
+      if (d.far === "houses") {
+        S("path", { d: "M-20 1120 C160 1040 300 1060 460 1080 C640 1100 760 1020 1100 1060 L1100 1300 L-20 1300 Z", fill: d.hill }, t);
+        for (const [x, w, h] of [[60, 170, 150], [300, 210, 190], [610, 160, 140], [840, 200, 170]]) {
+          S("rect", { x, y: 1150 - h, width: w, height: h + 60, fill: d.farFill }, t);
+          S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} Z`, fill: d.roof || d.farFill }, t);
+          if (d.snowRoofs) S("path", { d: `M${x - 14} ${1152 - h} L${x + w / 2} ${1080 - h} L${x + w + 14} ${1152 - h} L${x + w} ${1162 - h} L${x + w / 2} ${1094 - h} L${x} ${1162 - h} Z`, fill: C.snow2, opacity: 0.85 }, t);
+          for (const [fx, o] of [[0.22, 0.85], [0.6, 0.35]]) wins.push(S("rect", { x: x + w * fx, y: 1180 - h, width: 34, height: 40, rx: 4, fill: "#F2D9A6", opacity: d.windows ? o : 0.08 }, t));
+        }
+      } else if (d.far === "city") {
+        let x = 0;
+        while (x < 1080) {
+          const w = 80 + fr() * 120, h = 160 + fr() * 300;
+          S("rect", { x, y: 1180 - h, width: w - 10, height: h + 260, fill: d.farFill }, t);
+          for (let wy = 1200 - h; wy < 1150; wy += 46) for (let wx = x + 14; wx < x + w - 34; wx += 36)
+            if (fr() < 0.28) wins.push(S("rect", { x: wx, y: wy, width: 16, height: 22, rx: 3, fill: d.day ? "#E6F2FB" : "#F2D9A6", opacity: (d.windows ? 0.25 : 0.1) + fr() * (d.windows ? 0.5 : 0.2) }, t));
+          x += w;
+        }
+      } else if (d.far === "hills" || d.far === "pines") {
+        S("path", { d: "M-20 1100 C140 980 320 1000 520 1060 C700 1110 860 980 1100 1040 L1100 1300 L-20 1300 Z", fill: d.farFill }, t);
+        S("path", { d: "M-20 1180 C200 1100 420 1120 600 1150 C780 1180 920 1120 1100 1140 L1100 1300 L-20 1300 Z", fill: d.hill }, t);
+        if (d.far === "pines") for (let x = -10; x < 1100; x += 70) { const h = 90 + fr() * 70; S("path", { d: `M${x} 1200 L${x + 28} ${1200 - h} L${x + 56} 1200 Z`, fill: d.tree }, t); }
+      } else if (d.far === "mesas") {
+        for (const [x, w, h, top] of [[-40, 260, 160, 140], [330, 180, 110, 90], [600, 320, 200, 150], [1000, 160, 120, 80]]) {
+          S("path", { d: `M${x} 1240 L${x + 40} ${1240 - h} L${x + 40 + top} ${1240 - h} L${x + w} 1240 Z`, fill: d.farFill }, t);
+          S("path", { d: `M${x + 40} ${1240 - h} L${x + 40 + top} ${1240 - h} L${x + 40 + top - 8} ${1240 - h + 18} L${x + 48} ${1240 - h + 18} Z`, fill: d.hill }, t);
+        }
+        S("rect", { x: -20, y: 1236, width: 1120, height: 80, fill: d.hill }, t);
       }
     };
     farTile(0); farTile(1080); farTile(-1080);
-    // arbres (parallaxe 0,55)
     const mid = S("g", {}, world);
-    const tr = HF.rng(3);
+    const tr = HF.rng(seed + 30);
     for (let i = -6; i < 14; i++) {
       const x = i * 190 + tr() * 80, h = 150 + tr() * 90;
-      dayTint.push([S("path", { d: `M${x} 1240 L${x + 48} ${1240 - h} L${x + 96} 1240 Z`, fill: "#101A2E" }, mid), "#101A2E", "#2F6B3F"]);
-      if (snowy) S("path", { d: `M${x + 22} ${1240 - h * 0.55} L${x + 48} ${1240 - h} L${x + 74} ${1240 - h * 0.55} L${x + 60} ${1240 - h * 0.5} L${x + 48} ${1240 - h * 0.62} L${x + 36} ${1240 - h * 0.5} Z`, fill: C.snow2, opacity: 0.8 }, mid);
+      if (d.mid === "trees") {
+        S("path", { d: `M${x} 1240 L${x + 48} ${1240 - h} L${x + 96} 1240 Z`, fill: d.tree }, mid);
+        if (d.snowRoofs) S("path", { d: `M${x + 22} ${1240 - h * 0.55} L${x + 48} ${1240 - h} L${x + 74} ${1240 - h * 0.55} L${x + 60} ${1240 - h * 0.5} L${x + 48} ${1240 - h * 0.62} L${x + 36} ${1240 - h * 0.5} Z`, fill: C.snow2, opacity: 0.8 }, mid);
+      } else if (d.mid === "bare") {
+        S("path", { d: `M${x + 48} 1240 L${x + 48} ${1240 - h * 0.55} M${x + 48} ${1240 - h * 0.45} L${x + 10} ${1240 - h * 0.8} M${x + 48} ${1240 - h * 0.55} L${x + 86} ${1240 - h} M${x + 48} ${1240 - h * 0.5} L${x + 60} ${1240 - h * 0.95}`, stroke: d.tree, "stroke-width": 10, "stroke-linecap": "round", fill: "none" }, mid);
+      } else if (d.mid === "cactus" && i % 3 === 0) {
+        S("rect", { x: x + 38, y: 1240 - h * 0.7, width: 22, height: h * 0.7, rx: 11, fill: d.tree }, mid);
+        S("path", { d: `M${x + 49} ${1240 - h * 0.45} L${x + 20} ${1240 - h * 0.45} L${x + 20} ${1240 - h * 0.6} M${x + 49} ${1240 - h * 0.35} L${x + 80} ${1240 - h * 0.35} L${x + 80} ${1240 - h * 0.55}`, stroke: d.tree, "stroke-width": 14, "stroke-linecap": "round", fill: "none" }, mid);
+      }
     }
-    // sol : trottoir enneigé + route + tirets (parallaxe 1)
-    dayTint.push([S("rect", { x: -400, y: 1232, width: 1880, height: 40, fill: snowy ? C.snow : C.slate2 }, world), snowy ? C.snow : C.slate2, DAY.walk]);
-    dayTint.push([S("rect", { x: -400, y: 1268, width: 1880, height: 14, fill: snowy ? C.snow2 : C.slate }, world), snowy ? C.snow2 : C.slate, "#9AA6B8"]);
-    dayTint.push([S("rect", { x: -400, y: 1282, width: 1880, height: 700, fill: C.road }, world), C.road, DAY.road]);
-    const dashes = S("g", {}, world);
+    // particules au-dessus du monde : feuilles, neige, pluie, brume
+    const px = S("g", {}, g), pr = HF.rng(seed + 9), parts = [];
+    if (d.particles === "leaves") for (let i = 0; i < 34; i++) parts.push({ el: S("rect", { width: 14 + pr() * 10, height: 9 + pr() * 6, rx: 4, fill: ["#B8763A", "#A6552E", "#C9A24A"][i % 3], opacity: 0.85 }, px), x: pr() * 1180 - 50, y: pr() * 1920, v: 90 + pr() * 80, w: pr() * 6, r: pr() * 360 });
+    if (d.particles === "snow") for (let i = 0; i < 70; i++) parts.push({ el: S("circle", { r: 2 + pr() * 4, fill: "#fff", opacity: 0.35 + pr() * 0.5 }, px), x: pr() * 1180 - 50, y: pr() * 1920, v: 50 + pr() * 70, w: pr() * 6 });
+    if (d.particles === "rain") for (let i = 0; i < 80; i++) parts.push({ el: S("rect", { width: 4, height: 54 + pr() * 40, rx: 2, fill: C.cold, opacity: 0.22 + pr() * 0.25 }, px), x: pr() * 1300 - 110, y: pr() * 1920, v: 1500 + pr() * 700, rain: true });
+    let fog = null;
+    if (d.particles === "fog") {
+      const id = "f2dfog" + (++gid), lg = S("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      S("stop", { offset: 0, "stop-color": C.fog, "stop-opacity": 0 }, lg); S("stop", { offset: 0.45, "stop-color": C.fog, "stop-opacity": 0.2 }, lg); S("stop", { offset: 1, "stop-color": "#DDE3EA", "stop-opacity": 0.55 }, lg);
+      fog = S("rect", { x: -200, y: 0, width: 1480, height: 1920, fill: `url(#${id})` }, px);
+    }
+    return {
+      d, world, far, mid, stars, sun, wins,
+      tick(t, follow = 0) {
+        far.setAttribute("transform", `translate(${-((follow * 0.25) % 1080)} 0)`);
+        mid.setAttribute("transform", `translate(${-((follow * 0.55) % 1140)} 0)`);
+        if (fog) fog.setAttribute("x", -200 + 60 * Math.sin(t * 0.4));
+        for (const f of parts) {
+          if (f.rain) { const y = ((f.y + t * f.v) % 2100) - 120; f.el.setAttribute("transform", `translate(${f.x - (y + 120) * 0.25} ${y}) rotate(14)`); continue; }
+          const y = (f.y + t * f.v) % 1960 - 20, x = ((((f.x + 50 + Math.sin(t * 0.8 + f.w) * 18 - follow * 0.9) % 1180) + 1180) % 1180) - 50;
+          if (f.r != null) f.el.setAttribute("transform", `translate(${x} ${y}) rotate(${f.r + t * 90})`);
+          else { f.el.setAttribute("cx", x); f.el.setAttribute("cy", y); }
+        }
+      },
+    };
+  }
+
+  // ---------------------------------------------------------------- décor de rue (ép. 9 ; décors selon le mood depuis le 1/11 soir)
+  // `decor` (DECORS) choisit ciel, lointain, sol, particules ; `daylight` [{at, v}] fond vers le plein jour ; `dawn` lueur d'aube ;
+  // `snow: true` = décor snow. Combinable avec `light`/`green_at` (feu), `follow`, `drive_at`.
+  function street(g, sh) {
+    const defs = S("defs", {}, g);
+    const d0 = decorOf(sh, false);
+    const dec = drawDecor(g, defs, d0, sh.seed || 5);
+    const world = dec.world;
+    // `daylight` [{at, v}] : fondu du décor courant vers suburb_day (31/10, ép. 16) ; `dawn` : lueur d'aube
+    const dayDec = sh.daylight ? drawDecor(g, defs, DECORS.suburb_day, sh.seed || 5) : null;
+    if (dayDec) dayDec.world.setAttribute("opacity", 0);
+    const rg = S("radialGradient", { id: "f2dawn" + (++gid) }, defs);
+    S("stop", { offset: 0, "stop-color": "#F7D9B0", "stop-opacity": 1 }, rg); S("stop", { offset: 1, "stop-color": "#F7D9B0", "stop-opacity": 0 }, rg);
+    const dawn = S("ellipse", { cx: 540, cy: 1150, rx: 1000, ry: 560, fill: `url(#f2dawn${gid})`, opacity: 0 }, g);
+    // sol : trottoir + route + tirets (parallaxe 1), couleurs du décor (fondu vers le jour avec daylight)
+    const gnd = [];
+    gnd.push([S("rect", { x: -400, y: 1232, width: 1880, height: 40, fill: d0.walk }, g), d0.walk, DAY.walk]);
+    gnd.push([S("rect", { x: -400, y: 1268, width: 1880, height: 14, fill: d0.snowRoofs ? C.snow2 : C.slate }, g), d0.snowRoofs ? C.snow2 : C.slate, "#9AA6B8"]);
+    gnd.push([S("rect", { x: -400, y: 1282, width: 1880, height: 700, fill: d0.road }, g), d0.road, DAY.road]);
+    const dashes = S("g", {}, g);
     for (let i = -6; i < 14; i++) S("rect", { x: i * 180, y: 1470, width: 96, height: 12, rx: 6, fill: C.cream, opacity: 0.55 }, dashes);
-    dayTint.push([S("rect", { x: -400, y: 1660, width: 1880, height: 400, fill: "#1F2D45" }, world), "#1F2D45", snowy ? DAY.walk : DAY.verge]);
-    S("rect", { x: -400, y: 1660, width: 1880, height: 10, fill: snowy ? C.snow2 : C.slate2, opacity: 0.5 }, world);
+    gnd.push([S("rect", { x: -400, y: 1660, width: 1880, height: 400, fill: d0.verge }, g), d0.verge, DAY.verge]);
+    S("rect", { x: -400, y: 1660, width: 1880, height: 10, fill: d0.snowRoofs ? C.snow2 : C.slate2, opacity: 0.5 }, g);
+    if (d0.wet) S("rect", { x: -400, y: 1282, width: 1880, height: 700, fill: grad(defs, [[0, "#9AA6B8", 0.22], [1, "#9AA6B8", 0]]) }, g);   // route mouillée : reflet
+    // réverbères du décor (parallaxe 1)
+    if (d0.lamps) { const lamps = S("g", {}, g); for (let i = -2; i < 6; i++) { const x = i * 520 + 60;
+      S("rect", { x, y: 900, width: 12, height: 340, fill: C.slate2 }, lamps);
+      S("path", { d: `M${x + 6} 904 C${x + 6} 880 ${x + 30} 872 ${x + 70} 874`, stroke: C.slate2, "stroke-width": 10, fill: "none" }, lamps);
+      S("ellipse", { cx: x + 74, cy: 880, rx: 22, ry: 8, fill: "#F2D9A6" }, lamps);
+      S("path", { d: `M${x + 54} 884 L${x - 40} 1236 L${x + 190} 1236 L${x + 94} 884 Z`, fill: "#F2D9A6", opacity: 0.05 }, lamps); } }
     // feu tricolore (ép. 12) : `light` "red" (défaut si le paramètre est là), `green_at` = passe au vert
     let tl = null;
     if (sh.light) {
       const lx = sh.light_x ?? 880;
-      tl = S("g", {}, world);
+      tl = S("g", {}, g);
       S("rect", { x: lx - 9, y: 760, width: 18, height: 480, fill: C.slate2 }, tl);
       S("rect", { x: lx - 46, y: 560, width: 92, height: 230, rx: 22, fill: "#0A0F18", stroke: C.slate2, "stroke-width": 6 }, tl);
       tl.red = S("circle", { cx: lx, cy: 610, r: 30, fill: "#FF3B30" }, tl);
@@ -243,13 +330,10 @@
       tl.grn = S("circle", { cx: lx, cy: 740, r: 30, fill: "#10301C" }, tl);
       tl.halo = S("circle", { cx: lx, cy: 610, r: 80, fill: "#FF3B30", opacity: 0.18 }, tl);
     }
-    const carG = S("g", {}, world);
+    const carG = S("g", {}, g);
     const smk = smoke(carG, sh.seed || 1);
     const auto = car(carG, {});
-    // flocons au-dessus de tout
-    const snow = S("g", {}, g);
-    const fl = HF.rng(9), flakes = [];
-    for (let i = 0; i < (snowy ? 70 : 0); i++) flakes.push({ el: S("circle", { r: 2 + fl() * 4, fill: "#fff", opacity: 0.35 + fl() * 0.5 }, snow), x: fl() * 1180 - 50, y: fl() * 1920, v: 50 + fl() * 70, w: fl() * 6 });
+    let lastDl = -1;
     return (t) => {
       const lights = sh.lights_at == null ? 0 : prog(t, sh.lights_at, 0.25);
       // départ : distance parcourue (accélération douce puis vitesse constante)
@@ -259,14 +343,13 @@
       const follow = sh.follow ? dist : 0;   // caméra qui suit : le décor défile, la voiture reste
       const carX = (sh.car_x ?? 140) + (dist - follow) * (sh.car_scale ?? 1);
       const sc = sh.car_scale ?? 1;
-      far.setAttribute("transform", `translate(${-((follow * 0.25) % 1080)} 0)`);
-      mid.setAttribute("transform", `translate(${-((follow * 0.55) % 1140)} 0)`);
+      dec.tick(t, follow);
+      if (dayDec) dayDec.tick(t, follow);
       dashes.setAttribute("transform", `translate(${-((follow * sc) % 180)} 0)`);
       const dl = clamp(kf(sh.daylight, t, "v", 0));
       dawn.setAttribute("opacity", kf(sh.dawn, t, "v", 0) * 0.45 * (1 - dl));
-      stars.setAttribute("opacity", (1 - kf(sh.dawn, t, "v", 0) * 0.8) * (1 - dl));
-      daySky.setAttribute("opacity", dl); sun.setAttribute("opacity", dl);
-      if (dl !== lastDl) { for (const [el, a, b] of dayTint) el.setAttribute("fill", mix(a, b, dl)); for (const w of wins) w.setAttribute("opacity", +w.dataset.o * (1 - dl)); lastDl = dl; }
+      dec.stars.setAttribute("opacity", (d0.stars ? 1 : 0) * (1 - kf(sh.dawn, t, "v", 0) * 0.8) * (1 - dl));
+      if (dl !== lastDl) { if (dayDec) dayDec.world.setAttribute("opacity", dl); for (const [el, a, b] of gnd) el.setAttribute("fill", mix(a, b, dl)); for (const w of dec.wins) { if (w.dataset.o == null) w.dataset.o = w.getAttribute("opacity"); w.setAttribute("opacity", +w.dataset.o * (1 - dl)); } lastDl = dl; }
       carG.setAttribute("transform", `translate(${carX} ${1430 - 300 * sc}) scale(${sc})`);
       // `off_at` : le moteur se coupe (vibration et fumée s'arrêtent) ; `on_at` : il repart (petite secousse, fumée)
       const eng = sh.off_at == null || t < sh.off_at ? 1 : sh.on_at != null && t >= sh.on_at ? 1 : 1 - prog(t, sh.off_at, 0.25);
@@ -278,12 +361,7 @@
         tl.halo.setAttribute("cy", gr ? 740 : 610); tl.halo.setAttribute("fill", gr ? "#34C759" : "#FF3B30");
       }
       smk(t, 36, 262, { on, hot: sh.hot_at == null ? 0 : prog(t, sh.hot_at, 0.8, ease.io), drift: dist > 0 ? 160 : 0 });
-      auto.set(t, { lights, frost: sh.frost ? 1 - 0.3 * prog(t, sh.lights_at, 3) : 0, run: sh.lights_at != null && t > sh.lights_at ? eng : 0, roll: dist });
-      flakes.forEach((f) => {
-        const y = (f.y + t * f.v) % 1960 - 20;
-        f.el.setAttribute("cx", ((((f.x + 50 + Math.sin(t * 0.8 + f.w) * 18 - follow * 0.9) % 1180) + 1180) % 1180) - 50);
-        f.el.setAttribute("cy", y);
-      });
+      auto.set(t, { lights: lights || (d0.day ? 0 : 0), frost: sh.frost ? 1 - 0.3 * prog(t, sh.lights_at, 3) : 0, run: sh.lights_at != null && t > sh.lights_at ? eng : 0, roll: dist });
     };
   }
 
@@ -529,25 +607,11 @@
   // ---------------------------------------------------------------- route de nuit, vue de profil (ville au loin)
   function road(g, sh) {
     const defs = S("defs", {}, g);
-    const world = S("g", {}, g);
-    S("rect", { x: -400, y: -600, width: 1880, height: 2400, fill: sh.day ? grad(defs, [[0, DAY.sky0], [1, DAY.sky1]]) : grad(defs, [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]]) }, world);
-    const stars = S("g", { opacity: sh.day ? 0 : 1 }, world);
-    const sr = HF.rng(13);
-    for (let i = 0; i < 34; i++) S("circle", { cx: sr() * 1080, cy: 260 + sr() * 560, r: 1.2 + sr() * 2, fill: C.cream, opacity: 0.2 + sr() * 0.45 }, stars);
-    const far = S("g", {}, world);
-    const fr = HF.rng(17);
-    for (let k = -1; k < 3; k++) {
-      let x = k * 1080;
-      while (x < (k + 1) * 1080) {
-        const w = 80 + fr() * 120, h = 160 + fr() * 300;
-        S("rect", { x, y: 1180 - h, width: w - 10, height: h + 260, fill: sh.day ? DAY.far : "#16223A" }, far);   // pied prolongé : caché par la route, même en pente
-        for (let wy = 1200 - h; wy < 1150; wy += 46) for (let wx = x + 14; wx < x + w - 34; wx += 36)
-          if (fr() < 0.28) S("rect", { x: wx, y: wy, width: 16, height: 22, rx: 3, fill: sh.day ? "#E6F2FB" : "#F2D9A6", opacity: (sh.day ? 0.35 : 0.25) + fr() * 0.5 }, far);
-        x += w;
-      }
-    }
+    const d0 = decorOf(sh, false);
+    const dec = drawDecor(g, defs, d0, 13);
+    const world = dec.world, far = dec.far;
     // réverbères (parallaxe 1)
-    const lamps = S("g", { opacity: sh.day || sh.slope ? 0 : 1 }, world);
+    const lamps = S("g", { opacity: !d0.lamps || sh.slope ? 0 : 1 }, g);
     for (let i = -4; i < 16; i++) {
       const x = i * 520;
       S("rect", { x, y: 900, width: 12, height: 340, fill: C.slate2 }, lamps);
@@ -556,12 +620,13 @@
       S("path", { d: `M${x + 54} 884 L${x - 40} 1236 L${x + 190} 1236 L${x + 94} 884 Z`, fill: "#F2D9A6", opacity: 0.05 }, lamps);
     }
     // slope (degrés, ép. 14) : le sol et les voitures penchent autour de (540, 1300), la ville reste droite = une descente
-    const ground = S("g", sh.slope ? { transform: `rotate(${sh.slope} 540 1300)` } : {}, world);
-    S("rect", { x: -900, y: 1232, width: 2880, height: 40, fill: sh.day ? DAY.walk : C.slate2 }, ground);
-    S("rect", { x: -900, y: 1272, width: 2880, height: 700, fill: sh.day ? DAY.road : C.road }, ground);
+    const ground = S("g", sh.slope ? { transform: `rotate(${sh.slope} 540 1300)` } : {}, g);
+    S("rect", { x: -900, y: 1232, width: 2880, height: 40, fill: d0.walk }, ground);
+    S("rect", { x: -900, y: 1272, width: 2880, height: 700, fill: d0.road }, ground);
+    if (d0.wet) S("rect", { x: -900, y: 1272, width: 2880, height: 700, fill: grad(defs, [[0, "#9AA6B8", 0.22], [1, "#9AA6B8", 0]]) }, ground);
     const dashes = S("g", {}, ground);
     for (let i = -6; i < 30; i++) S("rect", { x: i * 180, y: 1470, width: 96, height: 12, rx: 6, fill: C.cream, opacity: 0.5 }, dashes);
-    S("rect", { x: -900, y: 1660, width: 2880, height: 1400, fill: sh.day ? DAY.verge : "#1F2D45" }, ground);
+    S("rect", { x: -900, y: 1660, width: 2880, height: 1400, fill: d0.verge }, ground);
     const skid = S("path", { d: "", stroke: "#05080D", "stroke-width": 18, "stroke-linecap": "round", fill: "none", opacity: 0.85 }, ground);
     const leadG = S("g", { opacity: sh.no_lead ? 0 : 1 }, ground);
     const lead = car(leadG, { color: C.mist, shade: C.slate2 });
@@ -574,7 +639,7 @@
       const leadD = (sh.gap ?? 900) + travel(t - (sh.t0_at ?? sh.t0 ?? sh.at), { speed: sh.speed || 900, brake_at: sh.lead_stop_at != null ? sh.lead_stop_at - (sh.t0_at ?? sh.t0 ?? sh.at) : null, dec: sh.lead_dec || 2600 });
       const camX = meD;   // caméra qui suit la voiture crème
       const baseX = sh.car_x ?? 60;
-      far.setAttribute("transform", `translate(${-((camX * 0.2) % 1080)} 0)`);
+      dec.tick(t, camX);
       lamps.setAttribute("transform", `translate(${-(camX % 520)} 0)`);
       dashes.setAttribute("transform", `translate(${-(camX % 180)} 0)`);
       const y = 1430 - 300 * sc;
@@ -583,8 +648,8 @@
       leadG.setAttribute("transform", `translate(${lx} ${y}) scale(${sc})`);
       const leadBrake = sh.lead_stop_at != null && t >= sh.lead_stop_at ? 1 : 0;
       const meBrake = sh.brake_at != null && t >= sh.brake_at ? 1 : 0;
-      lead.set(t, { lights: sh.day ? 0 : 1, brake: leadBrake, roll: leadD / sc, run: 0 });
-      me.set(t, { lights: sh.day ? 0 : 1, brake: meBrake, roll: (sh.lock_at != null && t > sh.lock_at ? travel(sh.lock_at - (sh.t0_at ?? sh.t0 ?? sh.at), { speed: sh.speed || 900 }) : meD) / sc, run: 0 });
+      lead.set(t, { lights: d0.day ? 0 : 1, brake: leadBrake, roll: leadD / sc, run: 0 });
+      me.set(t, { lights: d0.day ? 0 : 1, brake: meBrake, roll: (sh.lock_at != null && t > sh.lock_at ? travel(sh.lock_at - (sh.t0_at ?? sh.t0 ?? sh.at), { speed: sh.speed || 900 }) : meD) / sc, run: 0 });
       glowL.setAttribute("cx", lx + 20 * sc); glowL.setAttribute("cy", y + 182 * sc);
       glowL.setAttribute("opacity", 0.45 * leadBrake * (0.85 + 0.15 * Math.sin(t * 9)));
       skid.setAttribute("d", sh.lock_at != null && t > sh.lock_at ? `M${baseX + (170 * sc) - (meD - travel(sh.lock_at - (sh.t0_at ?? sh.t0 ?? sh.at), { speed: sh.speed || 900, brake_at: sh.brake_at - (sh.t0_at ?? sh.t0 ?? sh.at), dec: sh.dec || 700 }))} ${y + 304 * sc} L${baseX + 170 * sc} ${y + 304 * sc}` : "");
@@ -1092,12 +1157,10 @@
   // étiquette haute (y 380). `cut: false` cache la coupe (sol plein). Sol de la station y 1200 ; cuve centre (540, 1430).
   function station(g, sh) {
     const defs = S("defs", {}, g);
-    const day = sh.day !== false, G = 1200;
-    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: day ? grad(defs, [[0, DAY.sky0], [0.7, DAY.sky1]]) : grad(defs, [[0, "#0B1220"], [0.62, C.night2], [1, "#2B3D5C"]]) }, g);
-    const sun = S("circle", { r: 64, fill: "#FFE9A8", opacity: day ? 1 : 0 }, g);
-    // lointain : immeubles bas
-    const fr = HF.rng(23);
-    for (let x = -300; x < 1400; x += 0) { const w = 90 + fr() * 140, h = 90 + fr() * 200; S("rect", { x, y: G - h, width: w - 12, height: h, fill: day ? DAY.far : "#16223A" }, g); x += w; }
+    const G = 1200;
+    const d0 = decorOf(sh, true), day = d0.day;
+    const dec = drawDecor(g, defs, d0, 23);
+    const sun = dec.sun || S("circle", { r: 64, fill: "#FFE9A8", opacity: 0 }, g);
     // auvent + piliers + enseigne (sans marque)
     S("rect", { x: 100, y: 660, width: 52, height: G - 660, fill: C.slate2 }, g);
     S("rect", { x: 930, y: 660, width: 52, height: G - 660, fill: C.slate2 }, g);
@@ -1105,8 +1168,8 @@
     S("rect", { x: -60, y: 630, width: 1200, height: 24, fill: C.slate }, g);
     for (const x of [200, 540, 880]) S("rect", { x: x - 60, y: 652, width: 120, height: 10, rx: 5, fill: day ? C.cream : "#F2D9A6" }, g);
     // sol de la station (dalle) puis la coupe du sous-sol
-    S("rect", { x: -400, y: G, width: 1880, height: 60, fill: day ? DAY.road : C.road }, g);
-    S("rect", { x: -400, y: G - 10, width: 1880, height: 10, fill: day ? DAY.walk : C.slate2 }, g);
+    S("rect", { x: -400, y: G, width: 1880, height: 60, fill: d0.road }, g);
+    S("rect", { x: -400, y: G - 10, width: 1880, height: 10, fill: d0.walk }, g);
     const under = S("g", { opacity: sh.cut === false ? 0 : 1 }, g);
     S("rect", { x: -400, y: G + 60, width: 1880, height: 1200, fill: "#2A2320" }, under);
     const sr = HF.rng(29);
@@ -1149,7 +1212,8 @@
     const rest = [292, 1010];   // pistolet au repos sur la pompe
     return (t) => {
       const hour = clamp(kf(sh.hour, t, "v", 0));
-      sun.setAttribute("cx", 160 + hour * 620); sun.setAttribute("cy", 560 - hour * 320); sun.setAttribute("r", 64 + hour * 20);
+      if (sh.hour) { sun.setAttribute("cx", 160 + hour * 620); sun.setAttribute("cy", 560 - hour * 320); sun.setAttribute("r", 64 + hour * 20); }
+      dec.tick(t, 0);
       const n = sh.nozzle_at != null ? prog(t, sh.nozzle_at, 0.9, ease.io) : 0;
       const nx = lerp(rest[0], flap[0] - 30, n), ny = lerp(rest[1], flap[1] + 8, n);
       nozzle.setAttribute("transform", `translate(${nx} ${ny}) rotate(${lerp(-90, 0, n)})`);

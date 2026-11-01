@@ -30,6 +30,31 @@ FLAGS = {"frost": "givre", "light": "feu", "follow": "suit", "no_lead": "seule",
 LOOK = ("ambiance", "cadrage", "angle")
 
 
+DECOR_SCENES = {"street", "road", "station"}
+
+
+def decor_of(p, day_default=True):
+    """Nom du décor d'un plan street/road/station (défaut : suburb_day le jour, night_suburb la nuit, snow si snow: true)."""
+    sc = p.get("scene") or p.get("kind")
+    if sc not in DECOR_SCENES:
+        return None
+    if p.get("decor"):
+        return str(p["decor"])
+    if p.get("snow") is True:
+        return "snow"
+    if sc == "street":
+        day = _max(p.get("daylight"), 0) >= 0.5
+    elif sc == "station":
+        day = p.get("day") is not False
+    else:
+        day = bool(p.get("day", day_default))
+    return "suburb_day" if day else "night_suburb"
+
+
+def decors(dec):
+    return {d for d in (decor_of(p) for p in dec.get("plans", [])) if d}
+
+
 def _first(keys, default=None):
     if isinstance(keys, list) and keys and isinstance(keys[0], dict):
         return keys[0].get("v", default)
@@ -86,6 +111,8 @@ def signature(p, day_default=True):
     # ambiance
     if p.get("paper"):
         amb = "papier"
+    elif p.get("decor") and sc in DECOR_SCENES:   # 1/11 soir : 12 décors selon le mood
+        amb = "décor:" + str(p["decor"])
     elif sc == "street":
         amb = "plein jour" if _max(p.get("daylight"), 0) >= 0.5 else ("aube" if _max(p.get("dawn"), 0) >= 0.5 else "nuit")
     elif sc == "station":

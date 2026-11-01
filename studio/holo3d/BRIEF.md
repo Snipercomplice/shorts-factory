@@ -240,7 +240,7 @@ série avec des différences superficielles » ; l'IA est autorisée, la bibliot
 - **au moins 4 plans nouveaux par épisode** (h, 31/10 : « les plans sont souvent les mêmes, il faut au moins 4 nouveaux
   plans par reel ») : 4 plans que les 5 épisodes précédents n'ont pas montrés (nouvelle scène, nouvelle action, ou deux
   changements parmi ambiance, cadrage, angle : pluie + gros plan, miroir + crépuscule…). Porte bloquante du lint
-  (`tools/plans_vus.py`) ; leviers sans dessin dans `studio/flat2d/SCENES.md` §4 bis ; le même plan au plus 2 fois
+  (`tools/plans_vus.py`) ; leviers sans dessin dans `studio/flat2d/SCENES.md` §4 bis ; **un décor par épisode selon le mood** (h 1/11 soir, 12 ambiances `decor` sur street/road/station, SCENES.md §4 ter, plus de neige avant décembre, lint : décor absent des 3 derniers épisodes) ; le même plan au plus 2 fois
   dans un épisode (la boucle début = fin compte pour 2). Mesure du 31/10 : ép. 14 = 2, ép. 15 = 2, ép. 16 = 1.
 
 ### 4.6 Le héros muet : le raton laveur fait l'erreur et la subit (h 1/11 16:13Z, carte « Héros muet, gestes drôles »)

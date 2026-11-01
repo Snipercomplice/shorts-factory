@@ -306,7 +306,7 @@ def check_variete(dec, ep_dir, R):
         sc = p.get("scene")
         if p.get("flip") and sc in L.get("flip_interdit", []):
             R.alert("variété", f"plan {i} ({sc}) : `flip` interdit sur cette scène (sens de lecture du graphe ou du texte)")
-        for k in ("tint", "weather"):
+        for k in ("tint", "weather", "decor"):
             vals = SCHEMA["plan_common"][k]["values"]
             if p.get(k) is not None and p[k] not in vals:
                 R.alert("schéma", f"plan {i} ({sc}) : {k} « {p[k]} » inconnu ({', '.join(vals)})")
@@ -317,6 +317,19 @@ def check_variete(dec, ep_dir, R):
     if not prev:
         R.ok("variété", "aucun épisode précédent : porte des plans nouveaux sautée")
         return
+    # décor (1/11 soir, h : « c'est toujours la même ») : au moins un décor street/road/station pas vu dans les 3 derniers épisodes
+    mine = plans_vus.decors(dec)
+    if mine:
+        seen = set()
+        for pd in prev[-3:]:
+            dd = plans_vus.load_dec(pd)
+            if dd:
+                seen |= plans_vus.decors(dd)
+        if mine <= seen:
+            R.warn("variété", f"décor : {', '.join(sorted(mine))} déjà vu(s) dans les 3 derniers épisodes ({', '.join(sorted(seen))}) ; "
+                   "choisir un `decor` selon le mood (12 ambiances, SCENES.md §4 ter)")
+        else:
+            R.ok("variété", f"décor nouveau : {', '.join(sorted(mine - seen))}")
     rows, new_sigs = plans_vus.analyse(dec, prev)
     need = L.get("plans_nouveaux_min", 4)
     vus = [f"{i} {plans_vus.label(s)} (vu dans {hit})" for i, s, nouveau, hit in rows if not nouveau]
