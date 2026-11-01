@@ -30,7 +30,8 @@
     "paper": { "type": "bool", "doc": "fond papier crème à grain (plans mécanisme / règle) qui alterne avec le fond nuit des plans vécu (ép. 12) ; encre nuit sur le graphe" },
     "flip": { "type": "bool", "doc": "scène en miroir (31/10, variété des plans) ; textes remis à l'endroit, caméra écrite dans les coordonnées de la scène non retournée. Interdit sur graph, flow, phone (sens de lecture)." },
     "tint": { "type": "enum", "values": ["dusk", "cold", "warm", "dim"], "doc": "teinte d'ambiance en coordonnées écran (31/10) : dusk crépuscule, cold froid, warm lumière dorée, dim plus sombre" },
-    "weather": { "type": "enum", "values": ["rain", "snow", "fog"], "doc": "temps qu'il fait, par-dessus la scène (31/10) : rain pluie penchée, snow flocons, fog brume basse ; graine = seed" }
+    "weather": { "type": "enum", "values": ["rain", "snow", "fog"], "doc": "temps qu'il fait, par-dessus la scène (31/10) : rain pluie penchée, snow flocons, fog brume basse ; graine = seed" },
+    "perso": { "type": "object", "doc": "médaillon du personnage récurrent (raton laveur mécano, 1/11, essai radical n° 1) par-dessus le plan, en coordonnées écran : {at (défaut : début du plan), out, poses [{at, pose, dir left|right, dur}], bubble [{at, out, text}], x (200), y (1150), s (0,34), badge (true : rond nuit r 170 ; false : personnage posé sans rond)}. Poses : idle, point, shock, think, no, yes, wrench, facepalm, send, cheer. Il réagit à ce que la voix dit (pose calée sur un mot) ; une pose par phrase au plus." }
   },
   "scenes": {
     "road": {
@@ -264,6 +265,18 @@
         "label_at": { "type": "time" }
       },
       "reperes": "point de fuite (540, 760), voiture centre (540, 1120) largeur 540, feux (340/740, 1075), étiquette y 380 ; cadrer x 540 y 960 s 1,0-1,2. Nuit uniquement"
+    },
+    "personnage": {
+      "verbe": "regarder le spectateur, montrer, s'étonner, douter, refuser, acquiescer, réparer, s'effondrer, envoyer, fêter (le narrateur raton laveur mécano « UH » plein cadre, debout sur un sol ; voix hors champ, bouche qui exprime sans articuler)",
+      "bouge_seul": false,
+      "params": {
+        "poses": { "type": "array", "doc": "[{at, pose, dir, dur}] : pose nommée dès `at`, transition 0,35 s (dur) ; pose ∈ idle (regard caméra, sourire), point (bras tendu vers dir, « o »), shock (saut, bras en l'air, yeux grands), think (main au menton, regard en l'air), no (secoue la tête, sourcils froncés), yes (hoche, rictus), wrench (clé à molette levée, clin d'œil), facepalm (main sur le visage, tête basse), send (téléphone tendu), cheer (bras en l'air, rictus) ; dir left|right (défaut right) retourne la pose" },
+        "bubble": { "type": "array", "doc": "[{at, out, text}] bulle à droite de la tête : « ? », « ! » ou 1-2 mots (≤ 10 caractères), encre nuit sur crème" },
+        "x": { "type": "number", "default": 540, "doc": "x des pieds" },
+        "y": { "type": "number", "default": 1420, "doc": "y des pieds (le sol commence là)" },
+        "s": { "type": "number", "default": 1, "doc": "échelle (tête r 150, hauteur ≈ 950 px à 1)" }
+      },
+      "reperes": "pieds (540, 1420), tête centre (540, 660) r 150, mains levées y ≈ 450, bulle centrée au-dessus de la tête (y 270-430, largeur 200-600) ; cadrer x 540 y 960 s 1,0 (en pied), x 540 y 740 s 1,5 (buste), x 560 y 660 s 2,2 (visage) ; avec une bulle : s ≤ 1,2 et indicateur à gauche (230, 360). Nuit, jour et paper (rond nuit derrière lui) lisibles. Statique : 2 clés caméra ou 2 poses"
     },
     "endcard": {
       "verbe": "carton noir final (ajouté par make_episode via fin, ne pas l'écrire dans plans)",

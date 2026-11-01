@@ -1,7 +1,7 @@
 // Fond « motion design 2D » (style flat2d, essai du 29/10 sur l'ép. 9) : une seule image SVG 1080×1920 pour tout
 // l'épisode, découpée en plans (`shots`, coupes franches) qui piochent dans une petite bibliothèque dessinée ici :
 // décor de rue au petit matin, voiture dessinée (signature, dessin original), vue en coupe du moteur, graphe,
-// schéma de flux, téléphone, habitacle/airbag (ép. 11). Le chrono (`watch`) est l'indicateur persistant, au-dessus des plans.
+// schéma de flux, téléphone, habitacle/airbag (ép. 11), personnage récurrent (raton laveur mécano, 1/11). Le chrono (`watch`) est l'indicateur persistant, au-dessus des plans.
 // Charte : studio/flat2d/CHARTE.md. Heures absolues (résolues par build.mjs) ; tout se recalcule à chaque image
 // depuis t, rien ne dépend de l'image d'avant (rendu image par image dans n'importe quel ordre).
 (() => {
@@ -1476,7 +1476,197 @@
     };
   }
 
-  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid };
+  // ---------------------------------------------------------------- personnage récurrent (1/11, essai radical n° 1, h : « un perso 2D pour créer un lien »)
+  // Raton laveur mécano « UH » : dessin original (aucune licence tierce), deux valeurs par matière (fourrure crème 2 +
+  // ventre crème, masque et pattes ardoise, salopette brume avec monogramme UH), pas de contour, RIEN d'orange (l'orange
+  // reste à ce qui coûte). Il VIT la scène : il réagit, montre, doute, s'effondre ; la voix reste hors champ (Kore), donc la
+  // bouche n'articule pas, elle exprime (sourire, « o », moue, rictus). Repère local : pieds en (0, 0), tête centre
+  // (0, -760) r 150, mains levées jusqu'à y -960 ; hauteur ≈ 950 px à l'échelle 1. Poses nommées (POSES) interpolées
+  // en 0,35 s (bras avec dépassement), gestes dans le temps (saut, secouer, hocher) comptés depuis l'heure de la pose.
+  // Deux usages : la scène `personnage` (plein cadre : accroche regard caméra, verdict, fin) et `perso` sur n'importe
+  // quel plan (médaillon rond en coordonnées écran, par défaut en bas à gauche, hors zone sûre et hors sous-titres).
+  const POSES = {
+    idle:     { lean: 0,  head: 0,  armL: [-250, -430], armR: [250, -430], browL: 0,   browR: 0,   eye: 1,    pupil: [0, 0],     mouth: "smile", hop: 0 },
+    point:    { lean: 4,  head: -6, armL: [-220, -410], armR: [520, -720], browL: -6,  browR: 6,   eye: 1,    pupil: [12, -4],   mouth: "o",     hop: 0 },
+    shock:    { lean: -5, head: 0,  armL: [-440, -950], armR: [440, -950], browL: 16,  browR: -16, eye: 1.45, pupil: [0, 0],     mouth: "o",     hop: 1 },
+    think:    { lean: 0,  head: 8,  armL: [-250, -430], armR: [95, -700],  browL: 12,  browR: -8,  eye: 0.85, pupil: [-10, -12], mouth: "flat",  hop: 0 },
+    no:       { lean: 0,  head: 0,  armL: [-330, -560], armR: [330, -560], browL: -12, browR: 12,  eye: 0.8,  pupil: [0, 0],     mouth: "flat",  hop: 0, shake: 1 },
+    yes:      { lean: 0,  head: 0,  armL: [-250, -430], armR: [250, -430], browL: -4,  browR: -4,  eye: 1,    pupil: [0, 0],     mouth: "grin",  hop: 0, nod: 1 },
+    wrench:   { lean: 2,  head: -4, armL: [-260, -440], armR: [340, -860], browL: -4,  browR: 4,   eye: 1,    pupil: [0, 0],     mouth: "grin",  hop: 0, prop: "wrench", wink: 1 },
+    facepalm: { lean: 6,  head: 18, armL: [-250, -430], armR: [70, -820],  browL: 10,  browR: 10,  eye: 0.35, pupil: [0, 10],    mouth: "frown", hop: 0 },
+    send:     { lean: 0,  head: -4, armL: [-250, -430], armR: [300, -660], browL: -4,  browR: -4,  eye: 1,    pupil: [0, 0],     mouth: "grin",  hop: 0, prop: "phone" },
+    cheer:    { lean: 0,  head: 0,  armL: [-400, -970], armR: [400, -970], browL: -8,  browR: -8,  eye: 1.1,  pupil: [0, 0],     mouth: "grin",  hop: 1 },
+  };
+  const NUMS = ["lean", "head", "browL", "browR", "eye"];
+  const mirrorPose = (p) => ({ ...p, lean: -p.lean, head: -p.head, armL: [-p.armR[0], p.armR[1]], armR: [-p.armL[0], p.armL[1]],
+    browL: p.browR, browR: p.browL, pupil: [-p.pupil[0], p.pupil[1]], mirror: true });
+  const poseOf = (k) => { const p = POSES[k.pose] || POSES.idle; return (k.dir || "right") === "left" ? mirrorPose(p) : p; };
+  // état interpolé à l'instant t depuis la liste de clés [{at, pose, dir, dur}] (avant la 1re clé : la 1re pose, figée)
+  function poseState(keys, t) {
+    const ks = keys && keys.length ? keys : [{ at: 0, pose: "idle" }];
+    let i = 0; while (i + 1 < ks.length && t >= ks[i + 1].at) i++;
+    const cur = ks[i], prev = ks[i - 1] || cur, A = poseOf(prev), B = poseOf(cur);
+    const since = Math.max(0, t - cur.at), u = i > 0 ? clamp(since / (cur.dur || 0.35)) : 1, uo = ease.out(u), ub = ease.back(u);
+    const st = { since, hop: B.hop, shake: B.shake, nod: B.nod, mirror: B.mirror, mouth: u < 0.5 ? A.mouth : B.mouth, prop: u < 0.5 ? A.prop : B.prop,
+      wink: u >= 0.5 ? B.wink : A.wink, pupil: [lerp(A.pupil[0], B.pupil[0], uo), lerp(A.pupil[1], B.pupil[1], uo)],
+      armL: [lerp(A.armL[0], B.armL[0], ub), lerp(A.armL[1], B.armL[1], ub)], armR: [lerp(A.armR[0], B.armR[0], ub), lerp(A.armR[1], B.armR[1], ub)] };
+    for (const k of NUMS) st[k] = lerp(A[k], B[k], uo);
+    return st;
+  }
+  // dessine le personnage dans `parent` (repère local) ; `set(t, st, bubble)` le met à jour
+  function persoDraw(parent, bubbleParent) {
+    const fur = C.cream2, belly = C.cream, dark = C.slate, cloth = C.mist, cloth2 = C.slate2;
+    const root = S("g", {}, parent);
+    S("ellipse", { cx: 0, cy: 8, rx: 230, ry: 24, fill: "#000", opacity: 0.3 }, root);
+    const body = S("g", {}, root);                                   // tout ce qui respire, saute, penche (pivot : les pieds)
+    const tail = S("g", {}, body);                                   // queue rayée derrière : fourrure + anneaux ardoise (pointillé)
+    const TAIL = "M-110 -330 C-340 -330 -430 -540 -320 -720";
+    S("path", { d: TAIL, stroke: fur, "stroke-width": 94, "stroke-linecap": "round", fill: "none" }, tail);
+    S("path", { d: TAIL, stroke: dark, "stroke-width": 94, fill: "none", "stroke-dasharray": "56 60", "stroke-dashoffset": -20 }, tail);
+    for (const sx of [-1, 1]) {                                      // jambes (salopette) et bottes ardoise, talons au sol
+      S("path", { d: `M${sx * 72} -340 L${sx * 86} -70`, stroke: cloth, "stroke-width": 96, "stroke-linecap": "round", fill: "none" }, body);
+      S("rect", { x: sx * 86 - 70 + sx * 14, y: -74, width: 150, height: 74, rx: 32, fill: dark }, body);
+    }
+    S("rect", { x: -178, y: -680, width: 356, height: 420, rx: 130, fill: fur }, body);      // buste et épaules
+    S("ellipse", { cx: 0, cy: -600, rx: 112, ry: 96, fill: belly }, body);                  // ventre clair
+    S("rect", { x: -182, y: -520, width: 364, height: 270, rx: 72, fill: cloth }, body);     // salopette
+    S("rect", { x: -112, y: -628, width: 224, height: 160, rx: 30, fill: cloth }, body);     // bavette
+    S("path", { d: "M-92 -628 L-140 -720 M92 -628 L140 -720", stroke: cloth, "stroke-width": 36, "stroke-linecap": "round", fill: "none" }, body);
+    S("rect", { x: -70, y: -440, width: 140, height: 90, rx: 18, fill: cloth2 }, body);      // poche ventrale
+    S("path", { d: "M-182 -300 L182 -300", stroke: cloth2, "stroke-width": 8 }, body);
+    const mono = S("text", { x: 0, y: -538, "text-anchor": "middle", fill: belly, ...font(60, 900), "letter-spacing": 2 }, body); mono.textContent = "UH";
+    // bras : du haut des épaules (±150, -600) à la main (patte ardoise) ; le bras droit porte l'outil
+    const arms = {};
+    for (const side of ["L", "R"]) {
+      const sx = side === "L" ? -1 : 1;
+      const a = S("path", { stroke: fur, "stroke-width": 68, "stroke-linecap": "round", fill: "none" }, body);
+      const hand = S("circle", { r: 42, fill: dark }, body);
+      arms[side] = { a, hand, sx };
+    }
+    const prop = S("g", {}, body);                                   // outil dans la main droite (clé à molette ou téléphone)
+    const wrench = S("g", { opacity: 0 }, prop);
+    S("path", { d: "M0 0 L0 -250", stroke: cloth2, "stroke-width": 44, "stroke-linecap": "round", fill: "none" }, wrench);
+    S("path", { d: "M-60 -250 A64 64 0 1 1 60 -250 L34 -230 L34 -300 L-34 -300 L-34 -230 Z", fill: cloth2 }, wrench);
+    S("path", { d: "M-8 -30 L-8 -220", stroke: fur, "stroke-width": 8, opacity: 0.5 }, wrench);
+    const phone = S("g", { opacity: 0 }, prop);
+    S("rect", { x: -70, y: -230, width: 140, height: 250, rx: 22, fill: C.night }, phone);
+    S("rect", { x: -56, y: -206, width: 112, height: 196, rx: 10, fill: belly }, phone);
+    S("path", { d: "M-30 -130 L30 -130 L30 -90 L-30 -90 Z M-30 -70 L30 -70 L30 -30 L-30 -30 Z", fill: C.slate2, opacity: 0.6 }, phone);
+    // tête : oreilles, crâne, masque, yeux, sourcils, museau, nez, bouche
+    const head = S("g", {}, body);
+    for (const sx of [-1, 1]) {
+      S("path", { d: `M${sx * 40} -110 L${sx * 118} -225 L${sx * 150} -92 Z`, fill: fur }, head);
+      S("path", { d: `M${sx * 66} -124 L${sx * 112} -192 L${sx * 128} -110 Z`, fill: dark }, head);
+    }
+    S("circle", { r: 150, fill: fur }, head);
+    S("path", { d: "M-148 -14 C-118 -72 -42 -74 0 -40 C42 -74 118 -72 148 -14 C150 44 104 76 62 66 C32 60 10 44 0 32 C-10 44 -32 60 -62 66 C-104 76 -150 44 -148 -14 Z", fill: dark }, head);
+    const eyes = {};
+    for (const side of ["L", "R"]) {
+      const sx = side === "L" ? -1 : 1, g = S("g", {}, head);
+      S("ellipse", { rx: 34, ry: 38, fill: belly }, g);
+      const pupil = S("circle", { r: 15, fill: C.night }, g);
+      const hi = S("circle", { r: 5, fill: belly }, g);
+      const brow = S("path", { d: "M-34 -58 L34 -58", stroke: fur, "stroke-width": 12, "stroke-linecap": "round" }, head);
+      eyes[side] = { g, pupil, hi, brow, sx };
+    }
+    S("ellipse", { cx: 0, cy: 74, rx: 78, ry: 58, fill: belly }, head);
+    S("circle", { cx: 0, cy: 54, r: 18, fill: C.night }, head);
+    S("circle", { cx: -6, cy: 48, r: 5, fill: belly, opacity: 0.7 }, head);
+    const mouths = {
+      smile: S("path", { d: "M-32 96 Q0 126 32 96", stroke: C.night, "stroke-width": 9, "stroke-linecap": "round", fill: "none" }, head),
+      grin: S("path", { d: "M-40 94 Q0 146 40 94 Z", fill: C.night }, head),
+      o: S("ellipse", { cx: 0, cy: 108, rx: 15, ry: 20, fill: C.night }, head),
+      flat: S("path", { d: "M-26 104 L26 104", stroke: C.night, "stroke-width": 9, "stroke-linecap": "round" }, head),
+      frown: S("path", { d: "M-32 114 Q0 88 32 114", stroke: C.night, "stroke-width": 9, "stroke-linecap": "round", fill: "none" }, head),
+    };
+    // bulle (« ? », « ! » ou 1-2 mots) au-dessus de la tête, centrée, encre nuit sur crème ; `bubbleParent` permet de la
+    // dessiner hors du rond du médaillon (elle dépasse du cercle)
+    const bub = S("g", { opacity: 0 }, bubbleParent || root);
+    const bubBox = S("rect", { x: -100, y: -1150, width: 200, height: 160, rx: 44, fill: belly }, bub);
+    S("path", { d: "M-20 -1000 L50 -930 L60 -1000 Z", fill: belly }, bub);
+    const bubTxt = S("text", { x: 0, y: -1032, "text-anchor": "middle", fill: C.night, ...font(104, 900) }, bub);
+    const P = (a, b) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+    return {
+      root,
+      set(t, st, bubble) {
+        const blink = ((t * 1000 + 700) % 3300) < 110 ? 0.08 : 1;                       // clignement toutes les 3,3 s
+        const breath = 1 + 0.012 * Math.sin(t * 2.4);
+        const h = st.hop && st.since < 0.55 ? -120 * Math.sin(Math.PI * clamp(st.since / 0.55)) : 0;   // petit saut à la pose
+        const squash = st.hop && st.since > 0.55 && st.since < 0.75 ? 1 - 0.08 * Math.sin(Math.PI * (st.since - 0.55) / 0.2) : 1;
+        body.setAttribute("transform", `translate(0 ${h}) rotate(${st.lean}) scale(1 ${breath * squash})`);
+        tail.setAttribute("transform", `rotate(${4 * Math.sin(t * 1.7)} -110 -330)`);
+        const shake = st.shake && st.since < 1.3 ? 14 * Math.sin(st.since * 21) * Math.exp(-st.since * 2.2) : 0;
+        const nod = st.nod && st.since < 1.2 ? 26 * Math.abs(Math.sin(st.since * 9)) * Math.exp(-st.since * 2.4) : 0;
+        head.setAttribute("transform", `translate(0 ${-760 + nod + 6 * Math.sin(t * 2.4)}) rotate(${st.head + shake})`);
+        for (const side of ["L", "R"]) {
+          const ar = arms[side], hx = st["arm" + side][0], hy = st["arm" + side][1];
+          ar.a.setAttribute("d", P([ar.sx * 150, -600], [hx, hy]));
+          ar.hand.setAttribute("cx", hx); ar.hand.setAttribute("cy", hy);
+          const e = eyes[side], open = clamp(st.eye * blink * (st.wink && ((side === "R") !== !!st.mirror) ? 0.08 : 1), 0.06, 1.6);
+          e.g.setAttribute("transform", `translate(${e.sx * 58} 0) scale(${Math.min(1.25, Math.max(1, st.eye))} ${open})`);
+          e.pupil.setAttribute("cx", st.pupil[0]); e.pupil.setAttribute("cy", st.pupil[1]);
+          e.hi.setAttribute("cx", st.pupil[0] - 5); e.hi.setAttribute("cy", st.pupil[1] - 6);
+          e.brow.setAttribute("transform", `translate(${e.sx * 58} ${-6 * Math.abs(st["brow" + side]) / 10}) rotate(${e.sx * -st["brow" + side]})`);
+        }
+        const handR = st.mirror ? st.armL : st.armR;                                       // la main qui tient l'outil
+        prop.setAttribute("transform", `translate(${handR[0]} ${handR[1]}) rotate(${st.mirror ? -30 : 30})`);   // l'outil penche vers la tête
+        wrench.setAttribute("opacity", st.prop === "wrench" ? 1 : 0);
+        phone.setAttribute("opacity", st.prop === "phone" ? 1 : 0);
+        for (const k in mouths) mouths[k].setAttribute("opacity", k === st.mouth ? 1 : 0);
+        let bo = 0;
+        if (bubble) {
+          const w = Math.max(200, 60 + 58 * bubble.text.length);
+          bubBox.setAttribute("width", w); bubBox.setAttribute("x", -w / 2); bubTxt.textContent = bubble.text;
+          bubTxt.setAttribute("font-size", bubble.text.length > 2 ? 64 : 104);
+          bo = prog(t, bubble.at, 0.3, ease.back) * (bubble.out != null ? 1 - prog(t, bubble.out, 0.2, ease.in) : 1);
+          bub.setAttribute("transform", `translate(0 -1000) scale(${bo}) translate(0 1000)`);
+        }
+        bub.setAttribute("opacity", bo > 0.02 ? 1 : 0);
+      },
+    };
+  }
+  const bubbleAt = (list, t) => (list || []).find((b) => t >= b.at && (b.out == null || t < b.out + 0.2));
+  // scène plein cadre : le personnage debout au centre (pieds (540, 1420) : tout le corps dans la zone sûre à s 1), sol, regard caméra ; `poses`, `bubble`,
+  // `x`, `y`, `s`. Sur `paper`, un rond nuit derrière lui (sinon la fourrure crème se perd dans le papier).
+  function personnage(g, sh) {
+    backdrop(g, sh);
+    const x = sh.x ?? 540, y = sh.y ?? 1420, s = sh.s ?? 1;
+    if (sh.paper) S("circle", { cx: x, cy: y - 560 * s, r: 640 * s, fill: C.night2 }, g);
+    else S("rect", { x: -400, y, width: 1880, height: 1100, fill: sh.day ? DAY.walk : C.slate }, g);
+    const who = persoDraw(g);
+    who.root.setAttribute("transform", `translate(${x} ${y}) scale(${s})`);
+    return (t) => who.set(t, poseState(sh.poses, t), bubbleAt(sh.bubble, t));
+  }
+  // médaillon sur n'importe quel plan (coordonnées écran) : `perso: {at, out, poses, bubble, x, y, s, badge}` ;
+  // défaut en bas à gauche (200, 1150), rayon 170 : hors bande droite, au-dessus des sous-titres (y 1330+), sous l'indicateur
+  function persoOverlay(g, sh) {
+    const o = sh.perso, x = o.x ?? 200, y = o.y ?? 1150, s = o.s ?? 0.34, badge = o.badge !== false, R = 170;
+    const lay = S("g", {}, g);
+    const pop = S("g", {}, lay);
+    if (badge) {
+      S("circle", { cx: x, cy: y + 10, r: R, fill: "#000", opacity: 0.25 }, pop);
+      S("circle", { cx: x, cy: y, r: R, fill: C.night2 }, pop);
+      const defs = S("defs", {}, pop), id = "f2clip" + (++gid), cp = S("clipPath", { id }, defs);
+      S("circle", { cx: x, cy: y, r: R - 4 }, cp);
+      const inner = S("g", { "clip-path": `url(#${id})` }, pop);
+      const bubG = S("g", { transform: `translate(${x} ${y + 230}) scale(${s})` }, pop);   // la bulle dépasse du rond
+      var who = persoDraw(inner, bubG);
+      who.root.setAttribute("transform", `translate(${x} ${y + 230}) scale(${s})`);   // tête au centre du rond, genoux coupés
+      S("circle", { cx: x, cy: y, r: R - 3, fill: "none", stroke: C.cream2, "stroke-width": 6, opacity: 0.45 }, pop);
+    } else {
+      var who = persoDraw(pop);
+      who.root.setAttribute("transform", `translate(${x} ${y}) scale(${s})`);
+    }
+    const t0 = o.at ?? sh.at, cy = badge ? y : y - 400 * s;
+    return (t) => {
+      const k = prog(t, t0, 0.4, ease.back) * (o.out != null ? 1 - prog(t, o.out, 0.25, ease.in) : 1);
+      lay.setAttribute("display", k > 0.01 ? "inline" : "none");
+      pop.setAttribute("transform", `translate(${x} ${cy}) scale(${k}) translate(${-x} ${-cy})`);
+      who.set(t, poseState(o.poses, t), bubbleAt(o.bubble, t));
+    };
+  }
+
+  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, personnage };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
@@ -1495,7 +1685,8 @@
           w.style.transformBox = "fill-box"; w.style.transformOrigin = "center"; w.style.transform = "scaleX(-1)";
         }
         const look = ambiance(g, sh);   // `tint` et `weather` : en coordonnées écran, au-dessus de la scène
-        return { sh, g, cam, draw, look, end };
+        const who = sh.perso ? persoOverlay(g, sh) : null;   // médaillon du personnage (1/11), au-dessus de tout le plan
+        return { sh, g, cam, draw, look, who, end };
       });
       const over = S("g", {}, svg);
       if (p.watch) watch(over, p.watch);
@@ -1514,6 +1705,7 @@
           s.cam.setAttribute("transform", `translate(540 960) rotate(${r}) scale(${z * punch}) translate(${-fx} ${-fy})`);
           s.draw(t);
           if (s.look) s.look(t);
+          if (s.who) s.who(t);
         }
       });
       return null;

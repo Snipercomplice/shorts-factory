@@ -72,7 +72,7 @@ python3 tools/qa_video.py episodes/<id>                 # 0 ALERTE avant « ok v
 python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
 ```
 
-Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md) (15 scènes au 31/10 : road, street jour/nuit, cutaway, graph, flow, pedal, wheel, top, steering, cabin, station, rain, rear, phone, endcard ; sur toutes : miroir `flip`, roulis `r`, `tint`, `weather` ; au moins 4 plans nouveaux par épisode, contrôlés par `tools/plans_vus.py` dans le lint). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-5 livrées le 30/10 : outils + calage par la tournée Mac + brief v2 `studio/holo3d/BRIEF.md` ; reste : étape 6, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
+Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md) (17 scènes au 1/11 : road, street jour/nuit, cutaway, graph, flow, pedal, wheel, top, steering, cabin, station, rain, rear, brakefluid, phone, endcard, et `personnage` = narrateur récurrent raton laveur mécano, aussi en médaillon `perso` sur tout plan (essai radical n° 1) ; sur toutes : miroir `flip`, roulis `r`, `tint`, `weather` ; au moins 4 plans nouveaux par épisode, contrôlés par `tools/plans_vus.py` dans le lint). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-5 livrées le 30/10 : outils + calage par la tournée Mac + brief v2 `studio/holo3d/BRIEF.md` ; reste : étape 6, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
 
 ## Installation
 
@@ -91,7 +91,7 @@ Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie �
 |---|---|---|
 | HyperFrames (montage) | Apache 2.0 | oui |
 | FLUX.1 schnell (images) | Apache 2.0 | oui |
-| Fond 2D `flat2d` (voiture, décor, graphes : dessins originaux du dépôt) | propriété du projet | oui |
+| Fond 2D `flat2d` (voiture, décor, graphes, personnage raton laveur : dessins originaux du dépôt) | propriété du projet | oui |
 | three.js r171 + esbuild + puppeteer-core (scène 3D `holo3d`) | MIT / MIT / Apache 2.0 | oui |
 | Modèle CarConcept (Khronos glTF Sample Assets, Eric Chadwick / DGG) | CC-BY 4.0 | oui, crédit en description ; plaque et emblème (logos Khronos) retirés |
 | ~~Pack son v1 : musiques Kevin MacLeod (incompetech)~~ | CC BY 4.0 | plus utilisées depuis le 30/10 (h : aucun crédit) ; `lint_episode.py` les refuse |
