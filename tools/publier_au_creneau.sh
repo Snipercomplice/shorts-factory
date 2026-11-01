@@ -39,7 +39,7 @@ for f in sorted(glob.glob("episodes/*/statut.json")):
             # h 1/11 18:39Z « faut pas sortir s'il est pas nickel » : un épisode suivi par les juges (bord.jsonl) ne part
             # que si planche, vidéo et publication sont tous ok
             b = os.path.join(os.path.dirname(f), "bord.jsonl")
-            if os.path.exists(b):
+            if os.path.exists(b) and not s.get("feu_vert_h"):   # feu_vert_h = h a vu la vidéo et dit de publier
                 der = {}
                 for l in open(b, encoding="utf-8"):
                     if l.strip():

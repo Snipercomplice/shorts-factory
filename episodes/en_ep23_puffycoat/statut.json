@@ -1,26 +1,32 @@
 {
- "etape": "retire",
+ "etape": "video_validee",
  "video": "/mnt/project-files/videos/en_ep23_puffycoat/",
  "note": "exports sur tmp/export-en_ep23_puffycoat : la doudoune qui desserre la ceinture (sujet n° 1 de la file classée, coat) ; le raton laveur s'attache fièrement sur une doudoune énorme, au choc elle s'écrase, la sangle pend en orange et il part vers le tableau de bord ; 31,7 s, −14,2 LUFS ; qa_video 0 alerte ; juges : sujet 9/10, clarté 7/10 (2 tours), voix 9/10, planche 6/10 (2 tours), vidéo 5/10, publication 6/10 ; P0 restants vérifiés faux (choc présent à 2,2 s, texte « buckle them » et sangle « pas orange » déjà corrigés : le juge relit les anciens verdicts) ou de découpage (« plans 1-3 trop proches », plan 1 large puis gros plan) ; ESSAI personnage n° 1, créneau 2 (le héros fait l'erreur et la subit) ; fin implicite (A)",
- "validation": "portes automatiques (brief v2.8) ; h 1/11 17:10Z « lesgo! video puis publication » ; consigne 5 a",
+ "validation": "h 1/11 19:06Z, feu vert explicite sur la v2 (règle « pas nickel » : h seul peut passer outre les juges)",
  "tiktok": "abandonné par h le 29/10",
  "ecriture": "v2.8 §2 ter, fin implicite (test A/B : A)",
  "essai": "personnage",
- "creneau": "au plus tôt dès les juges passés (h 1/11 17:10Z) ; FB + IG ; YouTube : quota Upload-Post épuisé jusqu'au 28/11",
- "plateformes": {
-  "facebook": "programmé 2026-11-01T18:20+00:00",
-  "instagram": "publié 2026-11-01T18:31+00:00 (Mac)"
- },
- "facebook_id": "2282009692372124",
- "descriptions_envoyees": {
-  "facebook": "42a2bda347c7",
-  "instagram": "non modifiable par l'API"
- },
+ "creneau": "1/11 20 h 30 Paris, Facebook + Instagram (v1 IG supprimée par h 19:08Z) ; YouTube : quota Upload-Post jusqu'au 28/11",
  "retrait": "h 1/11 18:39Z « ne publie pas supprime on va l'améliorer ! faut pas sortir s'il est pas nickel » : retiré de la publication (Instagram non envoyé ; Facebook déjà publié 18:20Z, à supprimer)",
- "instagram_id": "18109130431962119",
  "suppression": {
   "facebook": "supprimé 2026-11-01T18:41Z",
   "instagram": "ÉCHEC 2026-11-01T18:41Z : HTTP 400 {\"error\":{\"message\":\"Unsupported delete request. Object with ID '18109130431962119' does not exist, cannot be loaded due to missing permissions, or does not support this operation\",\"type\":\"IGApiException\",\"code\":100,\"error_subcode\":33,\"fbtrace_id\":\"AffjEC7N6um-WJAZFzLU5it\"}}"
  },
- "note_v2": "1/11 soir, v2 : 0-5 s en 3 plans, bouffée d'air, fin en miroir ; juge texte ok 8,5 ; juge planche pas ok après 5 tours (6 → 7 → 6,5 → 6,5 → 7,5, P0 différents à chaque tour) → NON publié, attend h (règle « pas nickel = pas de publication »). Instagram : ne rien republier tant que h n'a pas supprimé l'ancien Reel."
+ "note_v2": "1/11 soir, v2 : 0-5 s en 3 plans, bouffée d'air, fin en miroir ; juge texte ok 8,5 ; juge planche pas ok après 5 tours (6 → 7 → 6,5 → 6,5 → 7,5, P0 différents à chaque tour) → NON publié, attend h (règle « pas nickel = pas de publication »). Instagram : ne rien republier tant que h n'a pas supprimé l'ancien Reel.",
+ "version_publication": 2,
+ "publish_at": "2026-11-01T19:30:00Z",
+ "feu_vert_h": "h 1/11 19:06:59Z « top! tu peux publier » après avoir vu la v2 (juges planche 7,5 et vidéo 8 pas ok : h tranche)",
+ "v1": {
+  "facebook_id": "2282009692372124",
+  "plateformes": {
+   "facebook": "programmé 2026-11-01T18:20+00:00",
+   "instagram": "publié 2026-11-01T18:31+00:00 (Mac)"
+  },
+  "descriptions_envoyees": {
+   "facebook": "42a2bda347c7",
+   "instagram": "non modifiable par l'API"
+  },
+  "instagram_id": "18109130431962119"
+ },
+ "plateformes": {}
 }
