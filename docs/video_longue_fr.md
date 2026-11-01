@@ -56,7 +56,14 @@ Les règles orales des Shorts restent (phrases parlées d'au moins 5-6 mots, mot
 - **Nombres en lettres** dans le texte envoyé à la voix (« quatre-vingt-dix » et non « 90 ») ; unités en km/h et °C.
 - **Exactitude** : chaque chiffre a sa source primaire notée à côté du texte, comme pour les Shorts.
 
-## 4. Diction et voix (Kore en français)
+## 4. Diction et voix
+
+**Voix choisie par h (1/11 21:00Z) : Gemini TTS `Algieba`, homme, voix posée, musique douce derrière** (h : « il faut un
+homme qui parle, voix posée, musique un peu douce derrière » ; « la voix 2 direct »). Profil « documentaire posé » au
+masculin, consigne « lent et posé » : 2,57 mots/s mesurés, Whisper 97,7 %. Modèle `gemini-3.8-flash-tts` seulement (le
+modèle de secours change le timbre). Musique : film score doux Mixkit (`music_mk168_staring_at_the_night_sky`) à
+−26 dB sous la voix. Prises de référence : `/mnt/project-files/voix/voix_homme_fr_2026-11-01/` (duel_voix_2_Algieba.mp3).
+Kore reste la voix des Shorts anglais. Mesures ci-dessous faites avec Kore, valables pour la méthode par morceaux :
 
 Mesuré le 1/11 sur 300 mots (3 morceaux de ~35 s et une prise unique de 99 s, profil « documentaire posé ») :
 
