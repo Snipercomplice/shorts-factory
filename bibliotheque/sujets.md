@@ -4,6 +4,7 @@ Choisir quoi raconter. [← index](INDEX.md)
 
 | Document | Contenu |
 |---|---|
+| [Sujets des vidéos longues FR](../sujets/longues_fr.md) | chaîne française « comment marchent les objets, et ce qu'ils te coûtent » : 5 portes, classement (n° 1 monoxyde de carbone), écartés (1/11) |
 | [episodes/CATALOGUE.md](../episodes/CATALOGUE.md) | registre de ce qui est déjà dit + table classée des prochains sujets, générée par `tools/sujets.py --table` |
 | [sujets/file_sujets.json](../sujets/file_sujets.json) | file des prochains sujets (1/11) : preuve de croyance, perte chiffrée, erreur du raton laveur, scènes ; contrôlée et classée par `tools/sujets.py` (brief §0 v2.8) |
 | [Choisir des sujets vraiment forts](/mnt/project-files/recherche/sujets_forts_2026-11-01.md) | 1/11 : stats par type de sujet, portes mesurables, liste classée, critère de réussite |

@@ -8,6 +8,14 @@ change rien au brief des Shorts (`plans/brief_episode_complet.md`), qui reste la
 Statut : **avant le premier test** (prévu après le bilan du 6/11). Chaque règle porte sa preuve : **M** mesuré par nous,
 **S** source externe, **?** hypothèse à vérifier sur le test. Après le test, corriger ce guide avec les courbes de rétention.
 
+## 0. Chaîne, thème, exigence (décisions de h, 1/11)
+
+- **Nouvelle chaîne YouTube française** (h la crée ; Claude ne crée aucun compte).
+- **Thème** : comment marchent les objets du quotidien, et ce qu'ils te coûtent (argent) ou risquent (danger). Sujets,
+  portes et classement : `sujets/longues_fr.md`.
+- **« Nickel du début à la fin »** : tous les juges de chaque chapitre ok, chaque chiffre sourcé à la source primaire,
+  h regarde la vidéo entière avant toute mise en ligne. Pas d'exception « scène absente ».
+
 ## 1. Le format
 
 | Réglage | Valeur | Preuve |
