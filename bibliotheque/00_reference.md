@@ -5,6 +5,7 @@
 | Document | Pourquoi le lire |
 |---|---|
 | [lecons.md](/mnt/project-files/lecons.md) | erreurs à ne pas refaire ; **à lire en entier au début de chaque fil** |
+| [Vue d'ensemble](/mnt/project-files/strategie/vue_ensemble_2026-11-01.md) | ce qui marche, ce qui ne marche pas, ce qu'on ignore, avec le niveau de preuve ; point de départ de toute recherche ou décision (1/11) |
 | [journal.md](/mnt/project-files/journal.md) | détail chronologique de tout le projet ; lire la fin (`tail`), `grep` pour un sujet ancien |
 | [Brief unique v2.4](/mnt/project-files/plans/brief_episode_complet.md) (copie dépôt [studio/holo3d/BRIEF.md](../studio/holo3d/BRIEF.md)) | règle de production d'un épisode de bout en bout ; gagne sur tout autre document |
 | [Annexe du brief](/mnt/project-files/plans/brief_episode_complet_annexe.md) (copie [BRIEF_annexe.md](../studio/holo3d/BRIEF_annexe.md)) | arbitrages entre anciennes règles, liste des documents archivés |
