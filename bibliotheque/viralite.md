@@ -13,3 +13,4 @@ Pourquoi une vidéo est regardée jusqu'au bout et partagée. [← index](INDEX.
 | [Chaîne MANGA DÉCODÉ](/mnt/project-files/recherche/manga_decode_jerryleephillips.md) | une chaîne automatisée : production, monétisation (28/10) |
 | [Compte science25.0](/mnt/project-files/recherche/science25/analyse_science25.md) | analyse d'un compte Instagram de vulgarisation (23/10) |
 | [Comment font les chaînes automatisées qui marchent](/mnt/project-files/recherche/chaine_automatique_modeles_2026-10-30.md) | ce qui fait un reel d'exception (voir aussi [Automatisation](automatisation.md)) |
+| [Écart au viral](/mnt/project-files/strategie/ecart_viral_2026-11-01.md) | pourquoi on plafonne à ~2 000 vues IG (partages 0,7 ‰, les notes des juges ne prédisent rien encore), ce qui manque (humour, personnage qui vit l'erreur) et comment le mesurer (1/11) |
