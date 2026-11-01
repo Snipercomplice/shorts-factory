@@ -71,7 +71,7 @@ PROFILS = {
 
 
 def morceaux_dir(s):
-    base = "/mnt/project-files/voix" if os.path.isdir("/mnt/project-files") else os.path.join(L.ROOT, "build", f"{s['id']}_long", "voix")
+    base = "/mnt/project-files/voix" if os.path.isdir("/mnt/project-files") and not s["id"].startswith("_") else os.path.join(L.ROOT, "build", f"{s['id']}_long", "voix")
     d = os.path.join(base, s["id"], "morceaux") if base.startswith("/mnt") else base
     os.makedirs(d, exist_ok=True)
     return d
@@ -79,7 +79,8 @@ def morceaux_dir(s):
 
 def prononciation(ep_dir):
     rep = {}
-    for p in (os.path.join(os.path.dirname(os.path.abspath(ep_dir)), "prononciation_commune.json"), os.path.join(ep_dir, "prononciation.json")):
+    communs = [os.path.join(L.ROOT, "episodes_fr", "prononciation_commune.json"), os.path.join(os.path.dirname(os.path.abspath(ep_dir)), "prononciation_commune.json")]
+    for p in list(dict.fromkeys(communs)) + [os.path.join(ep_dir, "prononciation.json")]:
         if os.path.exists(p):
             rep.update(json.load(open(p, encoding="utf-8")).get("remplacements", {}))
     return rep

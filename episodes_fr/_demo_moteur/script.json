@@ -4,24 +4,157 @@
  "format": "long",
  "note": "Fixture de démonstration du moteur 16:9 (pas un épisode : jamais publiée). Deux chapitres courts, sans chiffre.",
  "adresse": "tu",
- "duree_cible": [20, 90],
- "ouverture": {"consequence": "c1p1s1", "promesse": "c1p1s2"},
- "boucle": {"question": "Pourquoi le moteur froid fume-t-il autant le matin ?", "ouverte": "c1p1s2", "rappel": "c2p1s1", "fermee": "c2p1s3"},
- "relances": ["c2p1s1"],
- "ligne_cle": "c2p1s3",
- "originalite": ["fixture", "de", "test"],
+ "duree_cible": [
+  20,
+  90
+ ],
+ "ouverture": {
+  "consequence": "c1p1s1",
+  "promesse": "c1p1s2"
+ },
+ "boucle": {
+  "question": "Pourquoi le moteur froid fume-t-il autant le matin ?",
+  "ouverte": "c1p1s2",
+  "rappel": "c2p1s1",
+  "fermee": "c3p1s3"
+ },
+ "relances": [
+  "c2p1s1"
+ ],
+ "ligne_cle": "c3p1s3",
+ "originalite": [
+  "fixture",
+  "de",
+  "test"
+ ],
  "chapitres": [
-  {"id": "c1", "titre": "Pourquoi la voiture fume le matin ?", "image_mecanisme": "rue d'hiver, pot qui fume", "decor": "rue d'hiver à l'aube",
+  {
+   "id": "c1",
+   "titre": "Pourquoi la voiture fume le matin ?",
+   "image_mecanisme": "rue d'hiver, pot qui fume",
+   "decor": "rue d'hiver à l'aube",
    "revelation": "c1p1s3",
-   "paragraphes": [{"id": "c1p1", "profil": "recit", "phrases": [
-     {"key": "c1p1s1", "text": "Un matin d'hiver | la voiture démarre | et le pot fume.", "images": ["rue", "phares", "fumée"]},
-     {"key": "c1p1s2", "text": "Tu vas comprendre pourquoi | ce nuage blanc | sort du moteur froid.", "images": ["rue", "zoom pot", "coupe moteur"]},
-     {"key": "c1p1s3", "text": "Mais ce nuage n'est que de la vapeur d'eau qui se condense dans l'air glacé.", "images": ["coupe moteur"]}]}]},
-  {"id": "c2", "titre": "Le moteur froid s'use-t-il plus vite ?", "image_mecanisme": "coupe du moteur, huile qui circule", "decor": "atelier, nuit",
+   "paragraphes": [
+    {
+     "id": "c1p1",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c1p1s1",
+       "text": "Un matin d'hiver | la voiture démarre | et le pot fume.",
+       "images": [
+        "rue",
+        "phares",
+        "fumée"
+       ]
+      },
+      {
+       "key": "c1p1s2",
+       "text": "Tu vas comprendre pourquoi | ce nuage blanc | sort du moteur froid.",
+       "images": [
+        "rue",
+        "zoom pot",
+        "coupe moteur"
+       ]
+      },
+      {
+       "key": "c1p1s3",
+       "text": "Mais ce nuage n'est que de la vapeur d'eau qui se condense dans l'air glacé.",
+       "images": [
+        "coupe moteur"
+       ]
+      }
+     ]
+    }
+   ],
+   "musique": "calme"
+  },
+  {
+   "id": "c2",
+   "titre": "Le moteur froid s'use-t-il plus vite ?",
+   "image_mecanisme": "coupe du moteur, huile qui circule",
+   "decor": "atelier, nuit",
    "revelation": "c2p1s3",
-   "paragraphes": [{"id": "c2p1", "profil": "revelation", "phrases": [
-     {"key": "c2p1s1", "text": "Alors le moteur froid | s'use-t-il vraiment | plus vite que le chaud ?", "images": ["personnage", "coupe", "huile"]},
-     {"key": "c2p1s2", "text": "L'huile froide coule lentement | et met du temps | à protéger les pièces.", "images": ["coupe", "huile", "pièces"]},
-     {"key": "c2p1s3", "text": "Rouler doucement | réchauffe le moteur | plus vite que l'attendre.", "images": ["route", "chaud", "personnage"]}]}]}
+   "paragraphes": [
+    {
+     "id": "c2p1",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c2p1s1",
+       "text": "Alors le moteur froid | s'use-t-il vraiment | plus vite que le chaud ?",
+       "images": [
+        "personnage",
+        "coupe",
+        "huile"
+       ]
+      },
+      {
+       "key": "c2p1s2",
+       "text": "L'huile froide coule lentement | et met du temps | à protéger les pièces.",
+       "images": [
+        "coupe",
+        "huile",
+        "pièces"
+       ]
+      },
+      {
+       "key": "c2p1s3",
+       "text": "Mais alors | combien de temps | faut-il vraiment attendre ?",
+       "images": [
+        "route",
+        "chrono",
+        "personnage"
+       ],
+       "conseil": false
+      }
+     ]
+    }
+   ],
+   "musique": "doux"
+  },
+  {
+   "id": "c3",
+   "titre": "Attendre ou partir tout de suite ?",
+   "image_mecanisme": "route, moteur qui chauffe en roulant",
+   "decor": "route de campagne, matin",
+   "revelation": "c3p1s2",
+   "musique": "calme",
+   "paragraphes": [
+    {
+     "id": "c3p1",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c3p1s1",
+       "text": "Au ralenti | le moteur chauffe | très lentement.",
+       "images": [
+        "moteur",
+        "thermo",
+        "lent"
+       ]
+      },
+      {
+       "key": "c3p1s2",
+       "text": "En roulant doucement | il chauffe | bien plus vite.",
+       "images": [
+        "route",
+        "thermo",
+        "rapide"
+       ]
+      },
+      {
+       "key": "c3p1s3",
+       "text": "Rouler doucement | réchauffe le moteur | plus vite que l'attendre.",
+       "images": [
+        "route",
+        "chaud",
+        "personnage"
+       ]
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

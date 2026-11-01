@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests de régression des outils de la vidéo longue (chaîne FR) : chaque contrôle doit rattraper le défaut qu'il vise.
-  python3 tools/test_long.py            # texte, sources, nombres, SRT, lint long (~5 s, sans réseau ni rendu)
+  python3 tools/test_long.py            # texte, sources, nombres, SRT, voix (sans appel), qa voix, mixage (~1 min, sans réseau)
   python3 tools/test_long.py --rendu    # + flat2d 16:9 et « Shorts identiques » (build + images, ~1 min)
 
 Le texte de test est synthétique (généré ici, 6 chapitres, ~15 min) : il passe tous les contrôles, puis on le casse
@@ -220,10 +220,126 @@ def golden(eps=("en_ep10_abs", "en_ep17_brakefade", "en_ep23_puffycoat")):
         shutil.rmtree(d, ignore_errors=True)
 
 
+
+SRT_OK = """1
+00:00:00,800 --> 00:00:03,500
+Le radiateur de la chambre
+chauffe doucement.
+
+2
+00:00:03,700 --> 00:00:06,000
+Il reste allumé toute la nuit.
+"""
+
+
+def srt_case(name, text, want, ep=None):
+    d = tempfile.mkdtemp(prefix="srt_")
+    p = os.path.join(d, "s.srt")
+    open(p, "w", encoding="utf-8").write(text)
+    r = subprocess.run([PY, os.path.join(TOOLS, "srt_long.py"), "--lint", p] + ([ep] if ep else []), capture_output=True, text=True)
+    expect(name, (r.returncode == 1) == want, r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-200:])
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def test_srt():
+    print("srt_long.py")
+    srt_case("SRT conforme : 0 alerte", SRT_OK, False)
+    srt_case("ligne de plus de 40 caractères", SRT_OK.replace("Le radiateur de la chambre", "Le radiateur de la chambre du fond du couloir"), True)
+    srt_case("trois lignes", SRT_OK.replace("chauffe doucement.", "chauffe\ndoucement\nla nuit."), True)
+    srt_case("plus de 17 caractères/s", SRT_OK.replace("00:00:03,500", "00:00:02,200"), True)
+    srt_case("moins de 4 images entre deux", SRT_OK.replace("00:00:03,700", "00:00:03,550"), True)
+    srt_case("ligne finie sur un article", SRT_OK.replace("Le radiateur de la chambre\nchauffe doucement.", "Le radiateur de la\nchambre chauffe doucement."), True)
+    s = script_valide()
+    d = write_ep(s)
+    subprocess.run([PY, os.path.join(TOOLS, "chapitres_long.py"), d, "estimer"], capture_output=True)
+    r = subprocess.run([PY, os.path.join(TOOLS, "srt_long.py"), d], capture_output=True, text=True)
+    out = r.stdout
+    expect("SRT d'un texte de 15 min : texte identique au texte validé", "ne dit pas exactement" not in out, out[-300:])
+    n_al = sum(1 for l in out.splitlines() if "ALERTE" in l and "n°" in l)
+    expect("SRT d'un texte de 15 min : au plus 1 % de sous-titres trop denses", n_al <= 3, f"{n_al} alertes")
+    srt = open(os.path.join(d, "sous_titres.srt"), encoding="utf-8").read().replace("chambre", "salle", 1)
+    srt_case("SRT qui ne dit pas le texte validé", srt, True, ep=d)
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def test_voix_sec():
+    print("voix_gemini.py --long (sans appel)")
+    s = script_valide()
+    ph_(s, "c1p1s1")["text"] = "Le CO tue | sans odeur | à quatre-vingt-dix pour cent."
+    d = write_ep(s)
+    r = subprocess.run([PY, os.path.join(TOOLS, "voix_gemini.py"), "--long", d, "--sec"], capture_output=True, text=True)
+    expect("prononciation commune appliquée (« CO » → « cé-o »)", "Le cé-o tue" in r.stdout, r.stdout[-300:] + r.stderr[-300:])
+    expect("rien n'est envoyé avec --sec", "rien n'a été envoyé" in r.stdout)
+    expect("gabarit AUDIO PROFILE / TRANSCRIPT", "# AUDIO PROFILE" in r.stdout and "#### TRANSCRIPT" in r.stdout)
+    s2 = mut(s, lambda x: x["chapitres"][0]["paragraphes"][0]["phrases"].extend(copy.deepcopy(x["chapitres"][0]["paragraphes"][1]["phrases"]) * 2))
+    d2 = write_ep(s2)
+    for ph in s2["chapitres"][0]["paragraphes"][0]["phrases"]:
+        pass
+    r = subprocess.run([PY, os.path.join(TOOLS, "voix_gemini.py"), "--long", d2, "--sec"], capture_output=True, text=True)
+    expect("3.1 paragraphe estimé à plus de 70 s refusé avant de payer", "ALERTE 3.1" in (r.stdout + r.stderr), (r.stdout + r.stderr)[-200:])
+    shutil.rmtree(d, ignore_errors=True)
+    shutil.rmtree(d2, ignore_errors=True)
+
+
+def test_qa_voix():
+    print("qa_voice.py --long (transcription fournie, voix FR réelle de l'ép. fr_ep01)")
+    src = os.path.join(ROOT, "episodes", "fr_ep01_moteur")
+    tl = json.load(open(os.path.join(src, "timeline.json"), encoding="utf-8"))
+    ls = tl["lines"]
+    ch = [{"id": "c1", "titre": "a", "paragraphes": [{"id": "c1p1", "profil": "recit", "phrases": [{"key": l["key"], "text": l["text"], "images": ["x"]} for l in ls[:5]]}]},
+          {"id": "c2", "titre": "b", "paragraphes": [{"id": "c2p1", "profil": "explication", "phrases": [{"key": l["key"], "text": l["text"], "images": ["x"]} for l in ls[5:]]}]}]
+    d = write_ep({"id": "_test_voix", "lang": "fr", "format": "long", "adresse": "tu", "chapitres": ch})
+    shutil.copy(os.path.join(src, "voix.mp3"), d)
+    words = json.load(open(os.path.join(src, "words.json"), encoding="utf-8"))
+    ok = [{"w": w["w"], "start": w["start"], "end": w["end"]} for w in words]
+    bad = copy.deepcopy(ok)
+    next(w for w in bad if w["w"].lower().startswith("cent"))["w"] = "sang"
+    for name, tr, want in (("transcription fidèle : 0 alerte", ok, False), ("nombre mal lu (« cent » → « sang ») : ALERTE", bad, True)):
+        p = os.path.join(d, "tr.json")
+        json.dump(tr, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        r = subprocess.run([PY, os.path.join(TOOLS, "qa_voice.py"), "--long", d], capture_output=True, text=True, env={**os.environ, "QA_TRANSCRIPTION": p})
+        expect(name, (r.returncode == 1) == want and (" 3.4 " in r.stdout) == True, r.stdout[-300:] + r.stderr[-300:])
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def test_mix():
+    print("mix.py --long (voix réelle de l'ép. 10, musiques synthétiques)")
+    import numpy as np
+    import soundfile as sf
+    import audio_lib as A
+    d = write_ep({"id": "_test_mix", "format": "long", "chapitres": [
+        {"id": "c1", "titre": "a", "musique": "m1", "paragraphes": [{"id": "c1p1", "phrases": [{"key": "a", "text": "un mot", "images": ["x"]}]}]},
+        {"id": "c2", "titre": "b", "musique": "m2", "paragraphes": [{"id": "c2p1", "phrases": [{"key": "b", "text": "un mot", "images": ["x"]}]}]}]})
+    v = A.trim(A.read(os.path.join(ROOT, "episodes", "en_ep10_abs", "voix.mp3"), 24000), 24000)
+    gap = np.zeros(int(1.8 * 24000), np.float32)
+    voix = np.concatenate([np.zeros(2400, np.float32), v[:24000 * 14], gap, v[24000 * 5:24000 * 20], np.zeros(21600, np.float32)])
+    sf.write(os.path.join(d, "v.wav"), voix, 24000)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, "v.wav"), os.path.join(d, "voix.mp3")], check=True)
+    e1, s2 = 14.1, 15.9
+    json.dump({"morceaux": [{"paragraphe": "c1p1", "chapitre": "c1", "profil": "recit", "debut": 0.1, "fin": e1, "f0": 120},
+                            {"paragraphe": "c2p1", "chapitre": "c2", "profil": "recit", "debut": s2, "fin": s2 + 15, "f0": 120}]},
+              open(os.path.join(d, "voix_morceaux.json"), "w"))
+    json.dump({"chapitres": [{"id": "c1", "titre": "a", "debut": 0, "fin": e1 + 0.05, "carton": 0},
+                             {"id": "c2", "titre": "b", "debut": e1 + 0.05, "fin": s2 + 16.5, "carton": 1.75}]}, open(os.path.join(d, "chapitres.json"), "w"))
+    os.makedirs(os.path.join(d, "mus"))
+    t = np.arange(48000 * 20) / 48000
+    for name, f in (("m1", 220), ("m2", 330)):
+        sf.write(os.path.join(d, "mus", name + ".wav"), (0.1 * np.sin(2 * np.pi * f * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.2 * t))).astype(np.float32), 48000)
+    r = subprocess.run([PY, os.path.join(TOOLS, "mix.py"), "--long", d, "--musiques", os.path.join(d, "mus"), "--sortie", os.path.join(d, "mix.wav")], capture_output=True, text=True)
+    rap = json.load(open(os.path.join(d, "mix_rapport.json")))
+    expect("−14 LUFS ± 0,5 et crête ≤ −1 dBTP", abs(rap["lufs"] + 14) <= 0.5 and rap["crete_dbtp"] <= -1, r.stdout[-200:])
+    expect("musique à −32 ± 2 dB sous la voix sur toutes les fenêtres", all(abs(x["ecart_db"] + 32) <= 2 for x in rap["rapport_musique_voix"]), str(rap["rapport_musique_voix"])[:200])
+    expect("une montée par blanc assez long (chapitre, queue ; pas en tête : voix à 0,1 s)", rap["montees"] == 2, str(rap["montees"]))
+    shutil.rmtree(d, ignore_errors=True)
+
 if __name__ == "__main__":
     test_nombres()
     test_texte()
     test_sources()
+    test_srt()
+    test_voix_sec()
+    test_qa_voix()
+    test_mix()
     if "--rendu" in sys.argv:
         golden()
     print(f"\n{fails} échec(s)" if fails else "\ntous les tests passent")

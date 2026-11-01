@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Bibliothèque commune des outils « vidéo longue » (chaîne FR, 16:9, 15-20 min). Pas d'usage en ligne de commande
 sauf l'aperçu : python3 tools/long_lib.py episodes_fr/<id>   (chapitres, paragraphes, mots, minutage estimé)
+et le script à plat pour le calage : python3 tools/long_lib.py episodes_fr/<id> --plat build/<id>_long/script_plat.json
+  puis WHISPER_MODEL=small python3 tools/align_voice.py build/<id>_long/script_plat.json episodes_fr/<id>/voix.mp3 episodes_fr/<id>
 
 Format du texte long (`episodes_fr/<id>/script.json`, gabarit : `episodes_fr/_gabarit/script.json`) :
   {
@@ -114,6 +116,10 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     s = load(sys.argv[1])
+    if "--plat" in sys.argv:  # script « lines » pour align_voice.py (calage de la voix entière)
+        out = sys.argv[sys.argv.index("--plat") + 1]
+        json.dump({"id": s["id"], "lang": "fr", "lines": lines(s)}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        sys.exit(print(f"{out} : {len(lines(s))} phrases"))
     tm, est = timing(sys.argv[1], s)
     ph = phrases(s)
     for cid, a, b in chapter_bounds(s, tm):

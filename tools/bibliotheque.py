@@ -25,7 +25,7 @@ GITHUB = "https://github.com/Snipercomplice/shorts-factory/blob/main/"
 # Dossiers du projet à ne pas exiger (preuves de licence, sources brutes, copies de la bibliothèque, envois de h).
 IGNORE_PROJET = ("bibliotheque/", "uploads/", "son/pack_v1/preuves/", "son/pack_v1/src/", "son/pack_v2/preuves/")
 # Dossiers du dépôt à ne pas exiger : la bibliothèque elle-même, épisodes (un dossier par épisode), dépendances.
-IGNORE_DEPOT = ("bibliotheque/", "episodes/en_", "node_modules/", ".git/", "third_party/", "production/commentaires/")
+IGNORE_DEPOT = ("bibliotheque/", "episodes/en_", "episodes_fr/", "node_modules/", ".git/", "third_party/", "production/commentaires/")
 
 LIEN = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 

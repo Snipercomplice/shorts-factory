@@ -184,7 +184,7 @@ def mots_a_risque(ep_dir):
         parts += [seg, np.zeros(int(0.25 * sr), np.float32), bip, np.zeros(int(0.35 * sr), np.float32)]
         lines.append(f"{L.mmss(t)} dans l'extrait = {L.mmss(a)} dans la voix : « {w} »")
         t += (len(seg) + int(0.72 * sr)) / sr
-    base = f"/mnt/project-files/voix/{s['id']}" if os.path.isdir("/mnt/project-files") else ep_dir
+    base = f"/mnt/project-files/voix/{s['id']}" if os.path.isdir("/mnt/project-files") and not s["id"].startswith("_") else ep_dir
     os.makedirs(base, exist_ok=True)
     if not parts:
         print("aucun mot à risque dans le texte")
