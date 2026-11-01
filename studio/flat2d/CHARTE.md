@@ -27,4 +27,5 @@ Rendu 2D = SVG capturé par HyperFrames : **26,6 s rendues en ~4 min dans le clo
   sur un pic (le chiffre, l'échec) et au plus 2-3 par short ; un changement visuel calé sur un mot au moins toutes les 4 s ;** plans « vécu » (rue) et « mécanisme » (coupe, graphe, schéma) en alternance ; le dernier plan reprend le
   cadrage du premier (boucle).
 - **Indicateur persistant** : le chrono en haut à droite (crème = normal, orange = temps payé pour rien).
+- **Personnage récurrent** (1/11, essai radical n° 1, h : « un perso 2D pour créer un lien ») : raton laveur mécano « UH » (`personnage`, `perso` : SCENES.md §4), crème / ardoise / brume, jamais orange, voix hors champ ; il réagit, il ne parle pas.
 - Zone sûre du brief inchangée (rien sous y 1440, ni dans les 230 px du haut).
