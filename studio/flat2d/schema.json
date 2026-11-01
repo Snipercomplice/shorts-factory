@@ -268,6 +268,10 @@
       },
       "reperes": "point de fuite (540, 760), voiture centre (540, 1120) largeur 540, feux (340/740, 1075), étiquette y 380 ; cadrer x 540 y 960 s 1,0-1,2. Nuit uniquement"
     },
+    "split": { "verbe": "comparer deux cas côte à côte au même instant (écran partagé avant/après : avec et sans manteau…), une seule variable change", "bouge_seul": false, "params": {
+        "left": { "type": "object", "doc": "personnage de gauche, assis (x 270) : {coat, belt, poses, actions, label, ink cream|orange, s, y, bubble} ; mêmes clés que la scène personnage ; label = étiquette en haut (y 400) (1/11, ép. 23 v3)" },
+        "right": { "type": "object", "doc": "personnage de droite, assis (x 790) : mêmes clés que left" },
+        "crash_at": { "type": "time", "doc": "secousse commune des deux moitiés (0,5 s)" } } },
     "personnage": {
       "verbe": "regarder le spectateur, montrer, s'étonner, douter, refuser, acquiescer, réparer, s'effondrer, envoyer, fêter (le narrateur raton laveur mécano « UH » plein cadre, debout sur un sol ; voix hors champ, bouche qui exprime sans articuler)",
       "bouge_seul": false,
@@ -277,7 +281,7 @@
         "sit": { "type": "bool", "doc": "assis par terre dès le début (jambes devant, vers dir)" },
         "seat": { "type": "bool", "doc": "assis sur un siège dès le début (jambes qui pendent)" },
         "coat": { "type": "object", "doc": "doudoune (1/11, ép. 23) : true ou {at, flat_at, off_at} ; veste matelassée cyan + manches ; flat_at = elle s'écrase en 0,12 s (choc) et chasse une bouffée d'air (nuages + traits, 0,7 s) ; off_at = il l'enlève (fondu 0,35 s)" },
-        "belt": { "type": "object", "doc": "ceinture de sécurité (1/11, ép. 23) : true ou {at, over_coat, snug_at, click_at} ; baudrier + sangle ventrale ; over_coat (défaut : vrai s'il porte coat) = bouclée à la largeur de la doudoune gonflée : quand elle s'écrase ou qu'il l'enlève, la sangle pend (le jeu se voit) ; snug_at = la sangle se replaque contre le corps ; click_at (1/11 soir) = la boucle arrive et claque (rebond + éclats crème, 0,4 s)" },
+        "belt": { "type": "object", "doc": "ceinture de sécurité (1/11, ép. 23) : true ou {at, over_coat, snug_at, click_at} ; baudrier + sangle ventrale ; over_coat (défaut : vrai s'il porte coat) = bouclée à la largeur de la doudoune gonflée : quand elle s'écrase ou qu'il l'enlève, la sangle pend (le jeu se voit) ; snug_at = la sangle se replaque contre le corps ; pinch_at (v3) = test du pincement : la patte droite pince la sangle sous l'épaule, lâche → pli orange entre les doigts, plaquée → rien à pincer ; click_at (1/11 soir) = la boucle arrive et claque (rebond + éclats crème, 0,4 s)" },
         "dir": { "type": "enum", "values": ["left", "right"], "doc": "côté vers lequel vont les jambes assises et la glissade (défaut right)" },
         "bubble": { "type": "array", "doc": "[{at, out, text}] bulle à droite de la tête : « ? », « ! » ou 1-2 mots (≤ 10 caractères), encre nuit sur crème" },
         "x": { "type": "number", "default": 540, "doc": "x des pieds" },

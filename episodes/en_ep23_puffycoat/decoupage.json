@@ -2,7 +2,7 @@
  "id": "en_ep23_puffycoat",
  "title": "Is your puffy coat loosening your seatbelt?",
  "day": true,
- "fil_rouge": "le raton laveur en doudoune énorme : la boucle claque sur le manteau, au choc la doudoune s'écrase en chassant une bouffée d'air, la sangle pend et il part vers le tableau de bord ; à la fin, même gros plan sans doudoune, la sangle plaquée",
+ "fil_rouge": "la boucle qui claque sur la doudoune : au choc elle s'écrase en chassant de l'air et la sangle pend ; côte à côte avec et sans manteau ; le pincement le prouve ; à la fin la boucle claque sans doudoune",
  "nouveaute": "première doudoune et première ceinture de sécurité dessinées sur le raton laveur (perso.coat, perso.belt) : la doudoune s'aplatit et la sangle se retrouve lâche, littéralement",
  "indicateur": {
   "type": "watch",
@@ -11,6 +11,18 @@
   "keys": [
    {
     "at": 0,
+    "x": 230,
+    "y": 360,
+    "s": 0.8
+   },
+   {
+    "at": "mecanisme-0.1",
+    "x": 540,
+    "y": 300,
+    "s": 0.6
+   },
+   {
+    "at": "preuve-0.1",
     "x": 230,
     "y": 360,
     "s": 0.8
@@ -45,7 +57,7 @@
   "hide": [
    [
     "hook:seatbelt-0.3",
-    "hook:tight-0.1"
+    "hook:but"
    ],
    [
     "test-0.1",
@@ -60,8 +72,9 @@
    "text": "PUFFY COAT + SEATBELT?",
    "ink": "orange",
    "x": 540,
-   "y": 630,
-   "size": 60
+   "y": 310,
+   "size": 60,
+   "plate": true
   },
   {
    "at": "hook:but",
@@ -70,7 +83,18 @@
    "ink": "orange",
    "x": 540,
    "y": 630,
-   "size": 70
+   "size": 70,
+   "plate": true
+  },
+  {
+   "at": "personne:over",
+   "out": "mecanisme-0.15",
+   "text": "OVER THE COAT",
+   "ink": "orange",
+   "x": 540,
+   "y": 630,
+   "size": 66,
+   "plate": true
   },
   {
    "at": "mecanisme:fluff",
@@ -79,16 +103,18 @@
    "ink": "orange",
    "x": 540,
    "y": 630,
-   "size": 68
+   "size": 68,
+   "plate": true
   },
   {
    "at": "test:gap",
    "out": "ligne-0.15",
-   "text": "THE GAP",
+   "text": "PINCH TEST = TOO LOOSE",
    "ink": "orange",
    "x": 540,
-   "y": 330,
-   "size": 70
+   "y": 480,
+   "size": 58,
+   "plate": true
   }
  ],
  "plans": [
@@ -135,15 +161,15 @@
    "cam": [
     {
      "at": 0,
-     "x": 505,
-     "y": 1030,
-     "s": 2.2
+     "x": 455,
+     "y": 1000,
+     "s": 2.0
     },
     {
      "at": "hook:tight",
-     "x": 500,
-     "y": 1020,
-     "s": 2.35,
+     "x": 455,
+     "y": 995,
+     "s": 2.12,
      "dur": 0.6
     }
    ]
@@ -264,55 +290,9 @@
   },
   {
    "at": "personne-0.1",
-   "scene": "street",
+   "scene": "cabin",
    "phrase": "personne",
    "fil": true,
-   "verbe": "petit matin froid d'automne : le raton laveur sort en doudoune énorme vers la voiture, fier",
-   "decor": "dawn",
-   "snow": false,
-   "car_x": 520,
-   "tint": "cold",
-   "perso": {
-    "in_scene": true,
-    "at": 0,
-    "x": 330,
-    "y": 1430,
-    "s": 0.42,
-    "dir": "right",
-    "coat": true,
-    "poses": [
-     {
-      "at": 0,
-      "pose": "hips"
-     },
-     {
-      "at": "personne:puffy",
-      "pose": "yes"
-     }
-    ]
-   },
-   "cam": [
-    {
-     "at": 0,
-     "x": 520,
-     "y": 1180,
-     "s": 1.25
-    },
-    {
-     "at": "personne:kids",
-     "x": 470,
-     "y": 1200,
-     "s": 1.45,
-     "dur": 2.0
-    }
-   ]
-  },
-  {
-   "at": "mecanisme-0.1",
-   "scene": "cabin",
-   "phrase": "mecanisme",
-   "fil": true,
-   "verbe": "ralenti du choc : la doudoune gonflée s'écrase d'un coup sous la sangle et chasse une bouffée d'air",
    "passenger": false,
    "feet": [
     {
@@ -320,7 +300,7 @@
      "v": 0
     }
    ],
-   "crash_at": "mecanisme:crash",
+   "verbe": "il tire la ceinture par-dessus la doudoune énorme et la boucle claque : c'est ce que font les parents l'hiver",
    "perso": {
     "in_scene": true,
     "at": 0,
@@ -329,8 +309,51 @@
     "s": 0.6,
     "seat": true,
     "dir": "right",
+    "coat": true,
+    "belt": {
+     "over_coat": true,
+     "click_at": "personne:buckle"
+    },
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": "personne:over",
+      "pose": "yes"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 880,
+     "s": 1.45
+    },
+    {
+     "at": "personne:coat",
+     "x": 430,
+     "y": 900,
+     "s": 1.6,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "split",
+   "phrase": "mecanisme",
+   "fil": true,
+   "day": true,
+   "verbe": "écran partagé au même choc : à gauche la doudoune s'écrase (bouffée d'air), la sangle pend et il part ; à droite sans manteau la sangle le tient",
+   "crash_at": "mecanisme:crash",
+   "left": {
+    "label": "COAT ON",
+    "ink": "orange",
     "coat": {
-     "flat_at": "mecanisme:crushed"
+     "flat_at": "mecanisme:crash"
     },
     "belt": {
      "over_coat": true
@@ -344,21 +367,57 @@
       "at": "mecanisme:crash",
       "pose": "shock"
      }
-    ]
+    ],
+    "actions": [
+     {
+      "at": "mecanisme:crash",
+      "action": "thrown",
+      "dir": "right",
+      "dist": 70
+     }
+    ],
+    "s": 0.72,
+    "y": 1300
+   },
+   "right": {
+    "label": "COAT OFF",
+    "belt": {
+     "over_coat": false
+    },
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": "mecanisme:flat",
+      "pose": "yes"
+     }
+    ],
+    "actions": [
+     {
+      "at": "mecanisme:crash",
+      "action": "thrown",
+      "dir": "right",
+      "dist": 20
+     }
+    ],
+    "s": 0.72,
+    "y": 1300
    },
    "cam": [
     {
      "at": 0,
-     "x": 400,
-     "y": 820,
-     "s": 1.35
+     "x": 540,
+     "y": 960,
+     "s": 1.0
     },
     {
      "at": "mecanisme:crushed",
-     "x": 400,
-     "y": 810,
-     "s": 1.5,
-     "dur": 1.2
+     "x": 540,
+     "y": 940,
+     "s": 1.06,
+     "dur": 1.5
     }
    ]
   },
@@ -424,46 +483,59 @@
   },
   {
    "at": "test-0.1",
-   "scene": "personnage",
+   "scene": "cabin",
    "phrase": "test",
    "fil": true,
-   "verbe": "le test : bouclé sur la doudoune, il l'enlève, la sangle reste en l'air, le trou se voit",
-   "coat": {
-    "off_at": "test:off"
-   },
-   "belt": {
-    "over_coat": true
-   },
-   "poses": [
+   "passenger": false,
+   "feet": [
     {
      "at": 0,
-     "pose": "think"
+     "v": 0
+    }
+   ],
+   "verbe": "le test du pincement : bouclé sur la doudoune, il l'enlève, puis pince la sangle sous l'épaule : un pli orange se forme entre ses doigts, trop lâche",
+   "perso": {
+    "in_scene": true,
+    "at": 0,
+    "x": 380,
+    "y": 1090,
+    "s": 0.6,
+    "seat": true,
+    "dir": "right",
+    "coat": {
+     "off_at": "test:off"
     },
-    {
-     "at": "test:gap",
-     "pose": "shock"
-    }
-   ],
-   "bubble": [
-    {
-     "at": "test:gap",
-     "out": "ligne-0.15",
-     "text": "!"
-    }
-   ],
+    "belt": {
+     "over_coat": true,
+     "pinch_at": "test:see"
+    },
+    "poses": [
+     {
+      "at": 0,
+      "pose": "think"
+     }
+    ],
+    "bubble": [
+     {
+      "at": "test:gap",
+      "out": "ligne-0.15",
+      "text": "!"
+     }
+    ]
+   },
    "cam": [
     {
      "at": 0,
-     "x": 540,
-     "y": 960,
-     "s": 1.0
+     "x": 420,
+     "y": 860,
+     "s": 1.5
     },
     {
-     "at": "test:gap",
-     "x": 540,
-     "y": 900,
-     "s": 1.08,
-     "dur": 1.0
+     "at": "test:see",
+     "x": 400,
+     "y": 800,
+     "s": 1.85,
+     "dur": 0.8
     }
    ]
   },
@@ -473,10 +545,11 @@
    "phrase": "ligne",
    "fil": true,
    "paper": true,
-   "verbe": "sans manteau, la sangle se plaque contre lui : bien serré",
+   "verbe": "sans manteau, la sangle se plaque ; il pince : rien à pincer, bien serré",
    "belt": {
     "over_coat": true,
-    "snug_at": "ligne:buckle"
+    "snug_at": "ligne:buckle",
+    "pinch_at": "ligne:up"
    },
    "poses": [
     {
@@ -551,9 +624,9 @@
    "cam": [
     {
      "at": 0,
-     "x": 470,
-     "y": 1030,
-     "s": 2.2
+     "x": 430,
+     "y": 1000,
+     "s": 2.0
     },
     {
      "at": "fin:checks",
@@ -582,6 +655,35 @@
   "ambiance": {
    "file": "amb_city_light_traffic",
    "gain": 0.05
-  }
+  },
+  "cues": [
+   {
+    "sfx": "click",
+    "at": "hook:seatbelt",
+    "gain": 0.5
+   },
+   {
+    "sfx": "hiss",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": "hook:but",
+    "gain": 0.6
+   },
+   {
+    "sfx": "click",
+    "at": "personne:buckle",
+    "gain": 0.5
+   },
+   {
+    "sfx": "hiss",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": "mecanisme:crash",
+    "gain": 0.6
+   },
+   {
+    "sfx": "click",
+    "at": "fin:winter",
+    "gain": 0.5
+   }
+  ]
  }
 }

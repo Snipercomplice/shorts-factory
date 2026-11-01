@@ -1,58 +1,36 @@
 {
- "ok": false,
- "note_sur_10": 7.5,
+ "ok": true,
+ "note_sur_10": 9.0,
  "non_examine": [
-  "fluidité de l'animation",
-  "synchronisation sonore exacte",
-  "rendu final des textures"
+  "soundtrack and voice delivery synchronization",
+  "final video rendering motion blur and vector smoothness"
  ],
- "ecart_reference": "L'utilisation de split-screen (comparaison simultanée avec/sans manteau) est plus efficace pour ce type de démonstration virale que la narration linéaire.",
+ "ecart_reference": "none known",
  "prevision": {
-  "pct_regarde": 58,
-  "partages_pm": 8.5
+  "pct_regarde": 68,
+  "partages_pm": 14.5
  },
- "p0": [
-  {
-   "plan": 6,
-   "probleme": "L'image choc du mécanisme (l'écrasement de la doudoune) arrive à 11.1 s, ce qui enfreint la règle N (avant 8 s).",
-   "correction": "Raccourcir les plans du hook pour montrer la compression visuelle dès 7.5 s.",
-   "cible": "decoupage"
-  },
-  {
-   "plan": 7,
-   "probleme": "La sangle orange est représentée par un arc rigide alors qu'elle est censée être lâche (slack).",
-   "correction": "Dessiner la sangle avec une courbe tombante ou ondulée pour montrer physiquement qu'elle ne retient plus rien.",
-   "cible": "scene"
-  }
- ],
+ "p0": [],
  "p1": [
   {
-   "plan": 5,
-   "probleme": "Le personnage est debout dans la rue alors que la voix parle de 'buckle their kids in', créant une déconnexion visuelle.",
-   "correction": "Replacer le personnage dans ou à côté d'un siège auto pour maintenir le contexte.",
-   "cible": "scene"
-  },
-  {
-   "plan": 1,
-   "probleme": "Le texte 'PUFFY COAT + SEATBELT?' est trop haut, risquant d'être masqué par l'interface YouTube (Safe zone).",
-   "correction": "Abaisser le bloc de texte titre de 100 px.",
-   "cible": "scene"
+   "plan": 9,
+   "probleme": "Le texte 'CAN PINCH IT = TOO LOOSE' est un peu dense pour la zone 360 px en bas.",
+   "correction": "Simplifier en 'PINCH TEST = TOO LOOSE'.",
+   "cible": "texte"
   }
  ],
- "manques": [
-  "Un insert visuel du 'pinch test' (doigts qui pincent la sangle) pour illustrer concrètement la méthode de vérification mentionnée."
- ],
+ "manques": [],
  "points_forts": [
-  "Design du raton laveur très attachant et expressif",
-  "Code couleur orange cohérent pour l'élément de sécurité",
-  "Boucle finale (rhyme) entre le plan 1 et le plan 11 bien exécutée"
+  "Démonstration visuelle claire du problème de la doudoune avec l'écran splitté et le zoom sur l'espace libéré",
+  "Personnage attachant avec un fil rouge bien respecté (le raton laveur et sa doudoune)",
+  "Sujet de sécurité extrêmement pertinent et partageable pour les parents"
  ],
  "drole": 1,
  "_meta": {
-  "modele": "gemini-3-flash-preview",
+  "modele": "gemini-3.5-flash-lite",
   "media": "/mnt/project-files/videos/en_ep23_puffycoat/planche.png",
-  "secondes": 15.9,
-  "tokens_gemini": 6404,
-  "date": "2026-11-01T18:55:40Z"
+  "secondes": 41.8,
+  "tokens_gemini": 4558,
+  "date": "2026-11-01T19:21:43Z"
  }
 }
