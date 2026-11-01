@@ -36,6 +36,16 @@ def git(*args, check=True):
 def actif():
     return os.environ.get("VERROU", "1") != "0" and git("remote", "get-url", "origin", check=False).returncode == 0
 
+def cle(ep):
+    """Nom du verrou d'un épisode : <id>, ou <id>-v<n> si statut.json porte version_publication ≥ 2 (épisode retiré puis
+    refait : les verrous « fait » de la 1re version, que le cloud ne peut pas supprimer, ne bloquent pas la nouvelle)."""
+    eid = os.path.basename(os.path.abspath(ep))
+    try:
+        n = json.load(open(os.path.join(ep, "statut.json"), encoding="utf-8")).get("version_publication") or 1
+    except (OSError, ValueError):
+        n = 1
+    return f"{eid}-v{n}" if n > 1 else eid
+
 def ref(eid, plat):
     return f"refs/heads/verrou/{eid}/{plat}"
 
@@ -83,7 +93,7 @@ def prendre(ep, s, plat):
     """None si on peut publier (verrou pris), sinon la raison de ne pas publier."""
     if not actif():
         return None
-    eid = os.path.basename(os.path.abspath(ep))
+    eid = cle(ep)
     try:
         sha, c = lire(eid, plat)
         lease = []
@@ -109,7 +119,7 @@ def prendre(ep, s, plat):
 
 def fait(ep, plat, cles):
     """Marque le verrou « fait » avec les clés écrites dans statut.json (à appeler juste après l'envoi réussi)."""
-    eid = os.path.basename(os.path.abspath(ep))
+    eid = cle(ep)
     parent = _tenus.pop((eid, plat), None)
     if not actif() or not parent:
         return
