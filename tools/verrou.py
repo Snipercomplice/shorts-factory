@@ -98,15 +98,22 @@ def prendre(ep, s, plat):
         sha, c = lire(eid, plat)
         lease = []
         if c:
-            if c.get("etat") == "fait":
+            ancien = (c.get("cles") or {}).get(f"{plat}_id") in (s.get(f"{plat}_ancien") or [])
+            if c.get("etat") == "fait" and ancien:
+                # reprogrammer.py a supprimé ce Reel (identifiant passé dans <plat>_ancien) mais n'a pas pu effacer le
+                # verrou (403 depuis le cloud) : sans ça, le verrou recopiait l'ancien identifiant et rien ne repartait (ép. 23, 1/11).
+                print(f"{eid} : verrou {plat} « fait » pour un envoi supprimé ({c['cles'][f'{plat}_id']}), repris", flush=True)
+                lease = [f"--force-with-lease={ref(eid, plat)}:{sha}"]
+            elif c.get("etat") == "fait":
                 if c.get("cles"):
                     appliquer(ep, s, c["cles"])
                 return f"déjà envoyé par {c.get('qui')} (verrou)"
-            depuis = datetime.fromisoformat(c.get("depuis", "2000-01-01T00:00:00+00:00"))
-            if datetime.now(timezone.utc) - depuis < timedelta(minutes=EXPIRE_MIN):
-                return f"envoi en cours par {c.get('qui')} depuis {c.get('depuis')} (verrou)"
-            print(f"{eid} : verrou {plat} de {c.get('qui')} expiré ({c.get('depuis')}), repris", flush=True)
-            lease = [f"--force-with-lease={ref(eid, plat)}:{sha}"]
+            else:
+                depuis = datetime.fromisoformat(c.get("depuis", "2000-01-01T00:00:00+00:00"))
+                if datetime.now(timezone.utc) - depuis < timedelta(minutes=EXPIRE_MIN):
+                    return f"envoi en cours par {c.get('qui')} depuis {c.get('depuis')} (verrou)"
+                print(f"{eid} : verrou {plat} de {c.get('qui')} expiré ({c.get('depuis')}), repris", flush=True)
+                lease = [f"--force-with-lease={ref(eid, plat)}:{sha}"]
         neuf = commit({"etat": "en_cours", "qui": qui(), "depuis": maintenant()})
         r = git("push", "-q", *lease, "origin", f"{neuf}:{ref(eid, plat)}", check=False)
         if r.returncode:
