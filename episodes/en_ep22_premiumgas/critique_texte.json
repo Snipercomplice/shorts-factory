@@ -1,0 +1,37 @@
+{
+ "ok": false,
+ "note_sur_10": 7,
+ "retenu": "Premium gas does not give your car any extra power.",
+ "non_examine": [
+  "qualité de la voix off et du mixage audio",
+  "mouvement et enchaînement des plans vidéo",
+  "faits techniques spécifiques aux moteurs turbo modernes"
+ ],
+ "ecart_reference": "Les meilleurs créateurs auto montrent un comparatif visuel d'argent gaspillé directement à la pompe dans les 3 premières secondes.",
+ "idees": [
+  "Le carburant premium brûle comme le régulier dans un moteur classique",
+  "L'octane sert uniquement à empêcher le cliquetis, pas à donner de la puissance"
+ ],
+ "p0": [
+  {
+   "plan": 5,
+   "probleme": "C2 : La phrase 5 mentionne une agence externe (AAA) et une donnée macroéconomique au lieu de servir uniquement l'idée centrale.",
+   "correction": "Cut sentence 5 or replace with: 'You are just throwing away extra dollars on every single tank.'",
+   "cible": "texte"
+  }
+ ],
+ "p1": [],
+ "manques": [],
+ "points_forts": [
+  "Accroche rapide centrée sur l'argent gaspillé",
+  "Explication simple du rôle de l'octane",
+  "Appel à l'action très clair à la fin"
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "script.json",
+  "secondes": 27.0,
+  "tokens_gemini": 4244,
+  "date": "2026-11-01T13:53:50Z"
+ }
+}

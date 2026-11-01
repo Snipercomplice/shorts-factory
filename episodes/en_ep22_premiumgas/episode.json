@@ -1,0 +1,735 @@
+{
+ "id": "en_ep22_premiumgas",
+ "title": "Is premium gas wasted in your car?",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "fin",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 230,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "ok": false,
+     "label": "+? HP"
+    },
+    {
+     "at": {
+      "word": "move",
+      "line": "preuve"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.4,
+     "ok": false,
+     "label": "+0 HP"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "preuve",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "ligne",
+      "offset": -0.1
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "line": "personne",
+     "offset": -0.15
+    },
+    "text": "PREMIUM = MORE POWER?",
+    "ink": "orange",
+    "x": 540,
+    "y": 500,
+    "size": 62
+   },
+   {
+    "at": {
+     "word": "octane",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "preuve",
+     "offset": -0.15
+    },
+    "text": "OCTANE = NO EARLY BANG",
+    "ink": "orange",
+    "x": 540,
+    "y": 600,
+    "size": 54
+   },
+   {
+    "at": {
+     "word": "money",
+     "line": "argent"
+    },
+    "out": {
+     "line": "ligne",
+     "offset": -0.15
+    },
+    "text": "FREE MONEY",
+    "ink": "orange",
+    "x": 430,
+    "y": 520,
+    "size": 70
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "station",
+    "nozzle_at": 0,
+    "flow_at": 0.2,
+    "price_rate": 9,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.7
+     }
+    ],
+    "perso": {
+     "at": 0.3,
+     "out": {
+      "word": "engine",
+      "line": "hook",
+      "offset": -0.1
+     },
+     "x": 830,
+     "y": 700,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point",
+       "dir": "left"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 260,
+      "y": 1000,
+      "s": 1.7
+     },
+     {
+      "at": 0.05,
+      "x": 280,
+      "y": 980,
+      "s": 1.85,
+      "dur": 2.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "engine",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "station",
+    "nozzle_at": 0,
+    "flow_at": 0,
+    "price_rate": 9,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.7
+     }
+    ],
+    "perso": {
+     "at": 0,
+     "out": {
+      "line": "personne",
+      "offset": -0.1
+     },
+     "x": 250,
+     "y": 760,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "shock"
+      },
+      {
+       "at": {
+        "word": "regular",
+        "line": "hook"
+       },
+       "pose": "facepalm"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 600,
+      "y": 1100,
+      "s": 0.92
+     },
+     {
+      "at": {
+       "word": "regular",
+       "line": "hook"
+      },
+      "x": 600,
+      "y": 1110,
+      "s": 1.02,
+      "dur": 1.2
+     }
+    ],
+    "flip": true,
+    "day": true
+   },
+   {
+    "at": {
+     "line": "personne",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "daylight": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "snow": false,
+    "perso": {
+     "at": 0,
+     "out": {
+      "line": "mecanisme",
+      "offset": -0.1
+     },
+     "badge": false,
+     "x": 260,
+     "y": 1420,
+     "s": 0.55,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      }
+     ],
+     "bubble": [
+      {
+       "at": {
+        "word": "treat",
+        "line": "personne"
+       },
+       "out": {
+        "line": "mecanisme",
+        "offset": -0.15
+       },
+       "text": "?"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "treat",
+       "line": "personne"
+      },
+      "x": 600,
+      "y": 1020,
+      "s": 1.12,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "cut_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "word": "exploding",
+       "line": "mecanisme"
+      },
+      "v": 2,
+      "dur": 0.5
+     },
+     {
+      "at": {
+       "word": "spark",
+       "line": "mecanisme"
+      },
+      "v": 1,
+      "dur": 0.4
+     }
+    ],
+    "perso": {
+     "at": 0.2,
+     "out": {
+      "line": "preuve",
+      "offset": -0.1
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point",
+       "dir": "right"
+      }
+     ],
+     "x": 200,
+     "y": 700
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 700,
+      "y": 1060,
+      "s": 1.35
+     },
+     {
+      "at": {
+       "word": "spark",
+       "line": "mecanisme"
+      },
+      "x": 830,
+      "y": 1140,
+      "s": 2.0,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "preuve",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "REGULAR → PREMIUM",
+    "y_label": "POWER",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.4
+       ],
+       [
+        1,
+        0.85
+       ]
+      ],
+      "dash": true,
+      "color": "fog",
+      "draw_at": {
+       "word": "premium",
+       "line": "preuve"
+      },
+      "dur": 1.2,
+      "ease": "lin",
+      "label": "YOU'D THINK",
+      "lx": -400,
+      "ly": -60,
+      "label_at": {
+       "word": "regular",
+       "line": "preuve"
+      }
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.4
+       ],
+       [
+        1,
+        0.4
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "power",
+       "line": "preuve"
+      },
+      "dur": 0.9,
+      "ease": "lin",
+      "label": "REAL POWER",
+      "lx": -450,
+      "ly": 60,
+      "label_at": {
+       "word": "move",
+       "line": "preuve"
+      }
+     }
+    ],
+    "perso": {
+     "at": 0.2,
+     "out": {
+      "line": "argent",
+      "offset": -0.1
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      },
+      {
+       "at": {
+        "word": "move",
+        "line": "preuve"
+       },
+       "pose": "no"
+      }
+     ],
+     "x": 860,
+     "y": 430
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "power",
+       "line": "preuve"
+      },
+      "x": 560,
+      "y": 920,
+      "s": 1.1,
+      "dur": 1.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "argent",
+     "offset": -0.1
+    },
+    "kind": "station",
+    "nozzle_at": 0,
+    "flow_at": 0,
+    "price_rate": 3.5,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.6
+     },
+     {
+      "at": {
+       "line": "ligne"
+      },
+      "v": 0.45
+     }
+    ],
+    "hour": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "perso": {
+     "at": 0.2,
+     "out": {
+      "line": "ligne",
+      "offset": -0.1
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "money",
+        "line": "argent"
+       },
+       "pose": "shock"
+      }
+     ],
+     "x": 830,
+     "y": 700
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 980,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "pump",
+       "line": "argent"
+      },
+      "x": 260,
+      "y": 1000,
+      "s": 1.5,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "kind": "personnage",
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": {
+       "word": "not",
+       "line": "ligne"
+      },
+      "pose": "no"
+     }
+    ],
+    "bubble": [
+     {
+      "at": {
+       "word": "not",
+       "line": "ligne"
+      },
+      "out": {
+       "line": "fin",
+       "offset": -0.15
+      },
+      "text": "NOPE"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "power",
+       "line": "ligne"
+      },
+      "x": 540,
+      "y": 900,
+      "s": 1.15,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "offset": -0.1
+    },
+    "kind": "personnage",
+    "poses": [
+     {
+      "at": 0,
+      "pose": "wrench"
+     },
+     {
+      "at": {
+       "word": "Send",
+       "line": "fin"
+      },
+      "pose": "send"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 740,
+      "s": 1.5
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "fin"
+      },
+      "x": 640,
+      "y": 920,
+      "s": 1.0,
+      "dur": 1.4
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "HIGHER OCTANE\nIS NOT MORE POWER.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk625_fragments_of_bangkok_112-157s",
+   "peak_in_file": 22,
+   "peak_at": {
+    "word": "Higher",
+    "line": "ligne"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "Higher",
+    "line": "ligne",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 25.0,
+    "gain": 0.06
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0.2,
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "Higher",
+     "line": "ligne",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "Higher",
+     "line": "ligne",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 29.06,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

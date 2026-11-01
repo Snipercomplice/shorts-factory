@@ -1,0 +1,54 @@
+{
+ "ok": false,
+ "note_sur_10": 7,
+ "non_examine": [
+  "synchronisation labiale du raton laveur",
+  "fluidité des transitions entre les plans",
+  "musique et sound design"
+ ],
+ "ecart_reference": "Les créateurs de Shorts viraux (type Zack D. Films) utilisent souvent un split-screen 'Attente vs Réalité' dès la première seconde pour illustrer l'arnaque visuellement.",
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "L'accroche visuelle ne montre pas le verbe 'brûle' ou le gaspillage ; on ne voit qu'une pompe statique.",
+   "correction": "Ajouter une animation de billets qui sortent du pot d'échappement ou de l'essence dorée qui devient grise instantanément.",
+   "cible": "scene"
+  },
+  {
+   "plan": 4,
+   "probleme": "L'image choc (le mécanisme interne) arrive à 10.6s, ce qui dépasse la limite de rétention critique de 8s.",
+   "correction": "Avancer le plan du moteur ou intégrer l'explosion dès le plan 2 pour maintenir l'intérêt.",
+   "cible": "decoupage"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 2,
+   "probleme": "Trop similaire au plan 1 (simple dézoom), risque de décrochage du spectateur.",
+   "correction": "Changer d'angle ou montrer l'intérieur du réservoir pour créer une variété visuelle immédiate.",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 6,
+   "probleme": "Incohérence d'échelle : le prix affiche 238.80$ pour un plein, ce qui est irréaliste pour la petite voiture blanche montrée.",
+   "correction": "Ajuster le prix à une valeur plus crédible (ex: 80-90$) ou montrer un compteur qui défile trop vite.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Une comparaison visuelle directe entre la goutte 'Premium' et la goutte 'Regular' montrant qu'elles font la même chose dans un moteur standard.",
+  "Un indicateur de 'perte d'argent' (icône de portefeuille qui se vide) cumulatif tout au long de la vidéo."
+ ],
+ "points_forts": [
+  "Le personnage du raton laveur mécano apporte une identité forte et de l'humour (le facepalm).",
+  "Script très clair, sans jargon inutile, respectant la règle d'une seule idée.",
+  "Utilisation efficace de la couleur orange pour souligner les éléments clés (prix, pouvoir, vérité)."
+ ],
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "media": "/mnt/project-files/videos/en_ep22_premiumgas/planche.png",
+  "secondes": 15.1,
+  "tokens_gemini": 5613,
+  "date": "2026-11-01T14:02:40Z"
+ }
+}
