@@ -209,7 +209,7 @@ les poses ; après `dur`, retour à la pose en 0,45 s. C'est là que le héros *
 `flat_at` = elle s'écrase en 0,12 s (le choc) ; `off_at` = il l'enlève. `belt` = `true` ou `{at, over_coat, snug_at}` : baudrier
 + sangle ventrale ; bouclée sur la doudoune (`over_coat`, défaut si `coat`), elle garde la largeur de la doudoune gonflée :
 quand la doudoune s'écrase ou qu'il l'enlève, la sangle pend et vire à l'orange (le jeu se voit, texte caché) ; `snug_at` =
-elle se replaque contre lui. Sur `perso` (dans `cabin` : `seat`, `in_scene`) comme sur la scène `personnage`.
+elle se replaque contre lui. Depuis le 1/11 soir (ép. 23 v2) : `flat_at` chasse aussi une bouffée d'air (nuages crème + traits de vitesse de part et d'autre du buste, 0,7 s) ; `belt.click_at` = la boucle arrive et claque (rebond + éclats, 0,4 s : gros plan d'ouverture) ; les bras sont dessinés DEVANT la sangle (le juge lisait la sangle sur le bras comme un défaut de calque). Sur `perso` (dans `cabin` : `seat`, `in_scene`) comme sur la scène `personnage`.
 
 États assis : `sit: true` (par terre, jambes devant vers `dir`), `seat: true` (sur un siège, jambes qui pendent) ; les
 actions les respectent (il peut être projeté assis, suer assis). Vérifié le 1/11 soir sur une planche de 22 images

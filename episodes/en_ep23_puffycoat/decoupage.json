@@ -2,7 +2,7 @@
  "id": "en_ep23_puffycoat",
  "title": "Is your puffy coat loosening your seatbelt?",
  "day": true,
- "fil_rouge": "le raton laveur en doudoune énorme, bouclé par-dessus : il s'attache fièrement, la doudoune s'écrase au choc, la sangle pend et il part vers le tableau de bord ; puis il enlève le manteau et la sangle reste en l'air",
+ "fil_rouge": "le raton laveur en doudoune énorme : la boucle claque sur le manteau, au choc la doudoune s'écrase en chassant une bouffée d'air, la sangle pend et il part vers le tableau de bord ; à la fin, même gros plan sans doudoune, la sangle plaquée",
  "nouveaute": "première doudoune et première ceinture de sécurité dessinées sur le raton laveur (perso.coat, perso.belt) : la doudoune s'aplatit et la sangle se retrouve lâche, littéralement",
  "indicateur": {
   "type": "watch",
@@ -44,6 +44,10 @@
   ],
   "hide": [
    [
+    "hook:seatbelt-0.3",
+    "hook:tight-0.1"
+   ],
+   [
     "test-0.1",
     "ligne:buckle-0.1"
    ]
@@ -52,12 +56,21 @@
  "notes": [
   {
    "at": 0,
-   "out": "personne-0.15",
+   "out": "hook:but-0.05",
    "text": "PUFFY COAT + SEATBELT?",
    "ink": "orange",
    "x": 540,
    "y": 630,
    "size": 60
+  },
+  {
+   "at": "hook:but",
+   "out": "personne-0.15",
+   "text": "CRUSHED FLAT!",
+   "ink": "orange",
+   "x": 540,
+   "y": 630,
+   "size": 70
   },
   {
    "at": "mecanisme:fluff",
@@ -80,11 +93,9 @@
  ],
  "plans": [
   {
-   "at": 0,
    "scene": "cabin",
    "phrase": "hook",
    "fil": true,
-   "verbe": "le raton laveur bouclé fièrement sur une doudoune énorme ; au choc la doudoune s'écrase et il est projeté vers le tableau de bord",
    "passenger": false,
    "feet": [
     {
@@ -92,6 +103,64 @@
      "v": 0
     }
    ],
+   "at": 0,
+   "verbe": "gros plan : la boucle claque sur la doudoune énorme, il est fier (texte caché : on s'attache par-dessus un manteau gonflé)",
+   "perso": {
+    "in_scene": true,
+    "at": 0,
+    "x": 380,
+    "y": 1090,
+    "s": 0.6,
+    "seat": true,
+    "dir": "right",
+    "coat": true,
+    "belt": {
+     "over_coat": true,
+     "click_at": "hook:seatbelt"
+    },
+    "poses": [
+     {
+      "at": 0,
+      "pose": "hips"
+     }
+    ],
+    "actions": [
+     {
+      "at": 0,
+      "action": "pride",
+      "fail_at": "hook:but"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 505,
+     "y": 1030,
+     "s": 2.2
+    },
+    {
+     "at": "hook:tight",
+     "x": 500,
+     "y": 1020,
+     "s": 2.35,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "scene": "cabin",
+   "phrase": "hook",
+   "fil": true,
+   "passenger": false,
+   "feet": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "at": "hook:tight-0.1",
+   "verbe": "plan large : le choc, la doudoune s'écrase avec une bouffée d'air et il est projeté vers le tableau de bord",
    "crash_at": "hook:but",
    "perso": {
     "in_scene": true,
@@ -130,25 +199,23 @@
    "cam": [
     {
      "at": 0,
-     "x": 560,
-     "y": 1000,
-     "s": 1.0
+     "x": 540,
+     "y": 960,
+     "s": 0.95
     },
     {
      "at": "hook:but",
-     "x": 450,
+     "x": 440,
      "y": 880,
      "s": 1.3,
-     "dur": 0.8
+     "dur": 0.35
     }
    ]
   },
   {
-   "at": "hook:big-0.1",
    "scene": "cabin",
    "phrase": "hook",
    "fil": true,
-   "verbe": "gros plan : la doudoune aplatie, la sangle qui pend dans le vide devant lui, il est sonné",
    "passenger": false,
    "feet": [
     {
@@ -156,6 +223,8 @@
      "v": 0
     }
    ],
+   "at": "hook:strapped-0.1",
+   "verbe": "gros plan : la sangle orange pend dans le vide devant la doudoune aplatie, il est sonné",
    "perso": {
     "in_scene": true,
     "at": 0,
@@ -180,16 +249,16 @@
    "cam": [
     {
      "at": 0,
-     "x": 390,
-     "y": 760,
-     "s": 1.9
+     "x": 440,
+     "y": 800,
+     "s": 2.1
     },
     {
      "at": "hook:air",
-     "x": 395,
-     "y": 780,
-     "s": 2.05,
-     "dur": 1.2
+     "x": 450,
+     "y": 810,
+     "s": 2.3,
+     "dur": 1.0
     }
    ]
   },
@@ -243,7 +312,7 @@
    "scene": "cabin",
    "phrase": "mecanisme",
    "fil": true,
-   "verbe": "ralenti du choc : la doudoune gonflée s'écrase d'un coup sous la sangle",
+   "verbe": "ralenti du choc : la doudoune gonflée s'écrase d'un coup sous la sangle et chasse une bouffée d'air",
    "passenger": false,
    "feet": [
     {
@@ -281,15 +350,15 @@
     {
      "at": 0,
      "x": 400,
-     "y": 800,
-     "s": 1.5
+     "y": 820,
+     "s": 1.35
     },
     {
      "at": "mecanisme:crushed",
-     "x": 395,
-     "y": 790,
-     "s": 1.7,
-     "dur": 1.5
+     "x": 400,
+     "y": 810,
+     "s": 1.5,
+     "dur": 1.2
     }
    ]
   },
@@ -443,11 +512,9 @@
    ]
   },
   {
-   "at": "fin-0.1",
    "scene": "cabin",
    "phrase": "fin",
    "fil": true,
-   "verbe": "dans la voiture, sangle plaquée, le raton laveur montre le spectateur : à toi de vérifier",
    "passenger": false,
    "feet": [
     {
@@ -455,6 +522,8 @@
      "v": 0
     }
    ],
+   "at": "fin-0.1",
+   "verbe": "miroir du 1er plan : même gros plan, sans doudoune, la boucle claque sur la sangle plaquée contre lui ; plan large, il montre le spectateur du doigt",
    "perso": {
     "in_scene": true,
     "at": 0,
@@ -464,17 +533,18 @@
     "seat": true,
     "dir": "right",
     "belt": {
-     "over_coat": false
+     "over_coat": false,
+     "click_at": "fin:winter"
     },
     "poses": [
      {
       "at": 0,
-      "pose": "point",
-      "dir": "right"
+      "pose": "hips"
      },
      {
       "at": "fin:checks",
-      "pose": "send"
+      "pose": "point",
+      "dir": "right"
      }
     ]
    },
@@ -482,15 +552,15 @@
     {
      "at": 0,
      "x": 470,
-     "y": 900,
-     "s": 1.25
+     "y": 1030,
+     "s": 2.2
     },
     {
      "at": "fin:checks",
-     "x": 520,
+     "x": 540,
      "y": 960,
-     "s": 1.05,
-     "dur": 1.4
+     "s": 0.95,
+     "dur": 0.9
     }
    ]
   }

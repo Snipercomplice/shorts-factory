@@ -1689,10 +1689,15 @@
       const c = o.coat === true ? {} : o.coat;
       st.coatOn = (c.at != null ? prog(t, c.at, 0.3) : 1) * (c.off_at != null ? 1 - prog(t, c.off_at, 0.35, ease.in) : 1);
       st.puff = c.flat_at != null ? lerp(1, 0.12, prog(t, c.flat_at, 0.12)) : 1;
+      // bouffée d'air chassée de la doudoune au choc (1/11 soir, ép. 23 v2) : 0 → 1 sur 0,7 s après flat_at
+      st.airOut = c.flat_at != null && t >= c.flat_at && t < c.flat_at + 0.7 ? (t - c.flat_at) / 0.7 : -1;
     }
     if (o.belt) {
       const b = o.belt === true ? {} : o.belt, over = b.over_coat ?? !!o.coat;
       st.beltOn = b.at != null ? prog(t, b.at, 0.25) : 1;
+      // `click_at` : la boucle claque (rebond + éclats), 0 → 1 sur 0,4 s (1/11 soir, ép. 23 v2)
+      st.click = b.click_at != null && t >= b.click_at && t < b.click_at + 0.4 ? (t - b.click_at) / 0.4 : -1;
+      st.buckleIn = b.click_at != null ? prog(t, b.click_at - 0.3, 0.3, ease.in) : 1;
       const snug = b.snug_at != null ? prog(t, b.snug_at, 0.4, ease.io) : 0;
       const puff = st.coatOn ? (st.puff ?? 1) : 0;
       st.beltW = lerp(over ? 290 : 196, 196, snug);
@@ -1754,6 +1759,14 @@
     const beltEls = [];
     for (const [w, c] of [[48, C.fog], [34, "#1A1D22"]]) for (let i = 0; i < 2; i++) beltEls.push(S("path", { stroke: c, "stroke-width": w, "stroke-linecap": "round", fill: "none" }, beltG));
     const buckle = S("rect", { width: 60, height: 44, rx: 8, fill: C.cream2 }, beltG);
+    const clickG = S("g", { opacity: 0 }, beltG);                    // éclats du « clic » autour de la boucle
+    const clickRays = [0, 1, 2, 3, 4, 5].map(() => S("path", { stroke: C.cream, "stroke-width": 12, "stroke-linecap": "round", fill: "none" }, clickG));
+    // bouffée d'air qui sort de la doudoune quand elle s'écrase : nuages + traits de vitesse, de part et d'autre du buste
+    const airG = S("g", { opacity: 0 }, body);
+    const airPuffs = Array.from({ length: 8 }, () => S("circle", { fill: C.cream, opacity: 0.85 }, airG));
+    const airLines = Array.from({ length: 6 }, () => S("path", { stroke: C.cream, "stroke-width": 10, "stroke-linecap": "round", fill: "none" }, airG));
+    // bras DEVANT la ceinture (1/11 soir : le juge lisait la sangle qui passe sur le bras comme un défaut de calque)
+    for (const side of ["L", "R"]) for (const el of [arms[side].sleeve, arms[side].a, arms[side].hand]) body.appendChild(el);
     const prop = S("g", {}, body);                                   // outil dans la main droite (clé à molette ou téléphone)
     const wrench = S("g", { opacity: 0 }, prop);
     S("path", { d: "M0 0 L0 -250", stroke: cloth2, "stroke-width": 44, "stroke-linecap": "round", fill: "none" }, wrench);
@@ -1878,7 +1891,21 @@
           beltEls.forEach((el, i) => el.setAttribute("d", i % 2 ? lap : dia));
           const inkB = mix("#1A1D22", C.orange, clamp(sl * 1.6));   // la sangle lâche vire à l'orange : c'est le danger (une seule chose orange)
           beltEls[2].setAttribute("stroke", inkB); beltEls[3].setAttribute("stroke", inkB);
-          buckle.setAttribute("x", hipR[0] - 30); buckle.setAttribute("y", hipR[1] - 22);
+          const bi = st.buckleIn ?? 1, bx = hipR[0] + 90 * (1 - bi), by = hipR[1] - 60 * (1 - bi);
+          const cp = st.click ?? -1, bs = cp >= 0 ? 1 + 0.55 * Math.sin(Math.PI * Math.min(1, cp * 2)) : 1;
+          buckle.setAttribute("x", bx - 30 * bs); buckle.setAttribute("y", by - 22 * bs);
+          buckle.setAttribute("width", 60 * bs); buckle.setAttribute("height", 44 * bs);
+          clickG.setAttribute("opacity", cp >= 0 ? 1 - cp : 0);
+          if (cp >= 0) clickRays.forEach((r, i) => { const a = (i / 6) * 2 * Math.PI + 0.3, r0 = 50 + 40 * cp, r1 = r0 + 46;
+            r.setAttribute("d", `M${bx + r0 * Math.cos(a)} ${by + r0 * Math.sin(a)} L${bx + r1 * Math.cos(a)} ${by + r1 * Math.sin(a)}`); });
+        }
+        const ap = st.airOut ?? -1;
+        airG.setAttribute("opacity", ap >= 0 ? 1 - ap * ap : 0);
+        if (ap >= 0) {
+          airPuffs.forEach((c, i) => { const sx = i % 2 ? 1 : -1, k = 0.7 + (i >> 1) * 0.18, y = -640 + (i >> 1) * 95;
+            c.setAttribute("cx", sx * (230 + 330 * ap * k)); c.setAttribute("cy", y - 40 * ap * k); c.setAttribute("r", 34 + 70 * ap * k); });
+          airLines.forEach((l, i) => { const sx = i % 2 ? 1 : -1, y = -610 + (i >> 1) * 120, x0 = sx * (300 + 260 * ap);
+            l.setAttribute("d", `M${x0} ${y} L${x0 + sx * 150} ${y - 10}`); });
         }
         const handR = st.mirror ? st.armL : st.armR;                                       // la main qui tient l'outil
         prop.setAttribute("transform", `translate(${handR[0]} ${handR[1]}) rotate(${st.mirror ? -30 : 30})`);   // l'outil penche vers la tête
