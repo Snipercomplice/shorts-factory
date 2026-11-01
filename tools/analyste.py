@@ -63,6 +63,16 @@ def notes_juges(ep):
     return {k: float(v) for k, v in n.items() if isinstance(v, (int, float))}
 
 
+def previsions_juges(ep):
+    """Prévision de chaque juge (dossier de bord, 1/11 soir) : {etape: {"pct": % regardé prévu, "pm": partages ‰ prévus}}."""
+    out = {}
+    for e, v in bord.derniers(ep).items():
+        pv = v.get("prevision")
+        if isinstance(pv, dict) and isinstance(pv.get("pct_regarde"), (int, float)):
+            out[e] = {"pct": float(pv["pct_regarde"]), "pm": float(pv.get("partages_pm") or 0)}
+    return out
+
+
 def spearman(xs, ys):
     def rangs(v):
         o = sorted(range(len(v)), key=lambda i: v[i]); r = [0.0] * len(v); i = 0
@@ -95,7 +105,7 @@ def main():
         rows.append({"eid": eid, "ep": ep, "h": float(r["heures"]), "vues": vues, "pct": pct,
                      "partages_pm": 1000 * int(r["partages"] or 0) / vues if vues else 0,
                      "enr_pm": 1000 * int(r["enregistrements"] or 0) / vues if vues else 0,
-                     "notes": notes_juges(ep)})
+                     "notes": notes_juges(ep), "prev": previsions_juges(ep)})
     if not rows:
         print("aucun relevé Instagram exploitable"); return
     pcts = [x["pct"] for x in rows if x["pct"] is not None]
@@ -120,6 +130,19 @@ def main():
         avis = ("trop peu d'épisodes (n < 6), à confirmer" if len(paires) < 6 else "prédit" if rho >= 0.3 else
                 "NE PRÉDIT PAS : revoir sa grille à la prochaine veille de cette étape")
         L.append(f"- {etape} : ρ = {rho:+.2f} (n = {len(paires)}) → {avis}")
+    # prévisions annoncées par les juges (1/11 soir) contre le mesuré : erreur moyenne et rang
+    L += ["", "**Prévisions des juges** (chaque juge annonce un % regardé et des partages ‰ ; écart moyen au mesuré, et "
+          "corrélation de rang entre prévu et mesuré ; un juge qui se trompe de plus de 15 points ou dont ρ < 0,3 à n ≥ 6 "
+          "est à recaler) :", ""]
+    for etape in bord.ETAPES[:-1]:
+        pr = [(x["prev"][etape], x) for x in rows if etape in x["prev"] and x["pct"] is not None]
+        if not pr:
+            L.append(f"- {etape} : aucune prévision encore"); continue
+        e_pct = statistics.mean(abs(p["pct"] - x["pct"]) for p, x in pr)
+        e_pm = statistics.mean(abs(p["pm"] - x["partages_pm"]) for p, x in pr)
+        rho = spearman([p["pct"] for p, _ in pr], [x["pct"] for _, x in pr]) if len(pr) >= 3 else None
+        L.append(f"- {etape} : n = {len(pr)}, écart moyen {e_pct:.0f} pts de % regardé et {e_pm:.1f} ‰ de partages"
+                 + (f", ρ = {rho:+.2f}" if rho is not None else ""))
     L += ["", FIN]
     bloc = "\n".join(L)
     print(bloc)

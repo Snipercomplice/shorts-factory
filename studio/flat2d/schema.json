@@ -31,7 +31,7 @@
     "flip": { "type": "bool", "doc": "scène en miroir (31/10, variété des plans) ; textes remis à l'endroit, caméra écrite dans les coordonnées de la scène non retournée. Interdit sur graph, flow, phone (sens de lecture)." },
     "tint": { "type": "enum", "values": ["dusk", "cold", "warm", "dim"], "doc": "teinte d'ambiance en coordonnées écran (31/10) : dusk crépuscule, cold froid, warm lumière dorée, dim plus sombre" },
     "weather": { "type": "enum", "values": ["rain", "snow", "fog"], "doc": "temps qu'il fait, par-dessus la scène (31/10) : rain pluie penchée, snow flocons, fog brume basse ; graine = seed" },
-    "perso": { "type": "object", "doc": "médaillon du personnage récurrent (raton laveur mécano, 1/11, essai radical n° 1) par-dessus le plan, en coordonnées écran : {at (défaut : début du plan), out, poses [{at, pose, dir left|right, dur}], bubble [{at, out, text}], x (200), y (1150), s (0,34), badge (true : rond nuit r 170 ; false : personnage posé sans rond)}. Poses : idle, point, shock, think, no, yes, wrench, facepalm, send, cheer. Il réagit à ce que la voix dit (pose calée sur un mot) ; une pose par phrase au plus." }
+    "perso": { "type": "object", "doc": "le personnage récurrent (raton laveur mécano, 1/11) sur n'importe quel plan : {at (défaut : début du plan), out, poses [{at, pose, dir left|right, dur}], actions [{at, action, dur, dir, dist, liquid, fail_at}], bubble [{at, out, text}], x, y, s, badge, in_scene, sit, seat, dir}. Médaillon (défaut, coordonnées écran : x 200, y 1150, s 0,34, rond nuit r 170 ; badge: false = posé sans rond) ou in_scene: true (1/11 soir : dessiné DANS la scène, coordonnées de scène, pieds en (x, y) sur le sol du décor, s à l'échelle du décor, zoomé par la caméra ; repères par scène dans SCENES.md §4). Poses : idle, point, shock, think, no, yes, wrench, facepalm, send, cheer, hips (fier), slump (dégonflé), panic, dazed (sonné), grit (dents serrées). Actions (le héros FAIT l'erreur et la SUBIT, h 1/11) : slip (glisse et tombe sur les fesses, poussière, étoiles, dur 2,2), smoke (bouffée noire au visage, suie, toux, dur 4), splash (gerbe depuis dir, liquid water|fuel|oil|mud|coffee, fourrure mouillée, frisson, dur 4), thrown (projeté de dist px (120) vers dir, arrêt sec, dur 1,6), sweat (sueur, mains aux joues, tremblement, dur 4), pride (fier mains sur les hanches puis choc et affaissement à fail_at (at + 1 s), dur 3). sit: true = assis par terre, seat: true = assis sur un siège (jambes qui pendent), dir = côté des jambes et de la glissade. Une pose ou une action par phrase au plus, calée sur le mot qui la motive." }
   },
   "scenes": {
     "road": {
@@ -195,7 +195,8 @@
         "catch_at": { "type": "time", "doc": "pieds au sol : le sac reçoit torse et tête, se creuse un peu" },
         "label": { "type": "string", "doc": "FEET UP / FEET DOWN (crème, x 540 y 380)" },
         "label_at": { "type": "time" },
-        "slowmo_label_at": { "type": "time", "doc": "petit « SLOW MOTION » crème qui respire (y 300)" }
+        "slowmo_label_at": { "type": "time", "doc": "petit « SLOW MOTION » crème qui respire (y 300)" },
+        "passenger": { "type": "bool", "doc": "false (1/11 soir) : pas de passager dessiné, le siège est libre pour le raton laveur (`perso` in_scene x 380 y 1090 s 0,6 seat: true dir right)" }
       },
       "reperes": "hanche (400, 1100), genou au sol (700, 1070) / en haut (660, 790), trappe du sac (965, 1030), sac gonflé centre (780, 820) r 235×205, étiquette y 380 ; cadrer x 560-620 y 950-1000 s 1,0-1,15 (zoom lent vers le sac)"
     },
@@ -271,6 +272,10 @@
       "bouge_seul": false,
       "params": {
         "poses": { "type": "array", "doc": "[{at, pose, dir, dur}] : pose nommée dès `at`, transition 0,35 s (dur) ; pose ∈ idle (regard caméra, sourire), point (bras tendu vers dir, « o »), shock (saut, bras en l'air, yeux grands), think (main au menton, regard en l'air), no (secoue la tête, sourcils froncés), yes (hoche, rictus), wrench (clé à molette levée, clin d'œil), facepalm (main sur le visage, tête basse), send (téléphone tendu), cheer (bras en l'air, rictus) ; dir left|right (défaut right) retourne la pose" },
+        "actions": { "type": "array", "doc": "[{at, action, dur, dir, dist, liquid, fail_at}] actions comiques dans le temps, par-dessus les poses (1/11 soir, héros muet) : slip, smoke, splash, thrown, sweat, pride (détail : paramètre commun `perso`)" },
+        "sit": { "type": "bool", "doc": "assis par terre dès le début (jambes devant, vers dir)" },
+        "seat": { "type": "bool", "doc": "assis sur un siège dès le début (jambes qui pendent)" },
+        "dir": { "type": "enum", "values": ["left", "right"], "doc": "côté vers lequel vont les jambes assises et la glissade (défaut right)" },
         "bubble": { "type": "array", "doc": "[{at, out, text}] bulle à droite de la tête : « ? », « ! » ou 1-2 mots (≤ 10 caractères), encre nuit sur crème" },
         "x": { "type": "number", "default": 540, "doc": "x des pieds" },
         "y": { "type": "number", "default": 1420, "doc": "y des pieds (le sol commence là)" },

@@ -1,6 +1,6 @@
 # Brief unique : produire un épisode « Under the Hood » de bout en bout
 
-Version 2.6 · 01/11/2026 (v2.6 = un juge par étape, dossier de bord commun, veille hebdomadaire contre les chaînes virales en permanence, §6 bis, h 1/11 ; v2.5 = clarté et impact §2 ter, juge de clarté avant la voix, h 1/11 ; v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
+Version 2.7 · 01/11/2026 (v2.7 = héros muet : le raton laveur fait l'erreur et la subit en comique, critère « drôle ? » §7 O qui remplace le « sourire » du §2 bis, chaque juge annonce un % regardé et des partages ‰ prévus, h 1/11 16:13Z ; v2.6 = un juge par étape, dossier de bord commun, veille hebdomadaire contre les chaînes virales en permanence, §6 bis, h 1/11 ; v2.5 = clarté et impact §2 ter, juge de clarté avant la voix, h 1/11 ; v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
 mise en scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
 exception : une nouvelle consigne écrite de h dans le fil.
 
@@ -90,7 +90,7 @@ Les onze règles (elles s'ajoutent au §3, qui reste en vigueur) :
 1. **Une scène, pas un sujet.** La 1re phrase met « you » quelque part, en train de faire le geste, au présent. Le mécanisme arrive dans la scène, jamais avant.
 2. **Une personne dans le texte.** Le proche qui fait le geste existe dans les mots (« the one who rides the brake every ski trip », « whoever kicks their feet up on the dash »).
 3. **Une ligne à répéter**, 7 mots ou moins, vraie, qu'on redit au dîner (« Hot brakes are soft brakes. »).
-4. **Un sourire par épisode** : une exagération juste, une pique tendre, une image familière. Jamais un gag.
+4. ~~**Un sourire par épisode** : une exagération juste, une pique tendre, une image familière. Jamais un gag.~~ **1/11 (h : « héros muet, gestes drôles ») : un moment DRÔLE VU, pas écrit** : le raton laveur fait l'erreur de l'épisode et la subit à l'image (il glisse, se fait éclabousser, noircir, projeter, sa fierté retombe : `actions`, §4.6). Le texte reste sérieux et factuel ; c'est l'image qui fait sourire. Contrôlé par le juge planche (§7 O), jamais par le texte seul.
 5. **Le cadeau** : le geste à changer dit comme un copain mécano, avec son bénéfice immédiat.
 6. **Rythme de parole** : une longue puis deux courtes ; respiration avant le chiffre ; un mot refrain.
 7. **Zéro moule visible** : les deux premiers mots des phrases 1-2 et la dernière phrase ne reprennent aucun des 5 derniers épisodes (ALERTE) ; trois formes tournent (vécu, pari, enquête).
@@ -243,6 +243,23 @@ série avec des différences superficielles » ; l'IA est autorisée, la bibliot
   (`tools/plans_vus.py`) ; leviers sans dessin dans `studio/flat2d/SCENES.md` §4 bis ; le même plan au plus 2 fois
   dans un épisode (la boucle début = fin compte pour 2). Mesure du 31/10 : ép. 14 = 2, ép. 15 = 2, ép. 16 = 1.
 
+### 4.6 Le héros muet : le raton laveur fait l'erreur et la subit (h 1/11 16:13Z, carte « Héros muet, gestes drôles »)
+
+Pourquoi (écart au viral du 1/11, `strategie/ecart_viral_2026-11-01.md` §2-4) : 0 humour en 22 épisodes, partages 0,7 ‰ ;
+chez Zack D. Films un personnage fait l'erreur et en subit la conséquence à l'écran ; notre raton laveur de l'ép. 22
+regardait la scène (facepalm), il ne faisait rien. h : « soit il fait plus de gestes drôles, soit il parle, pas un
+entre-deux » → **muet, voix Kore hors champ, gestes**. Règles :
+- **Il fait l'erreur du sujet, à l'image, dans la scène** (`perso.in_scene`, à l'échelle du décor : il met le premium
+  avec fierté, il appuie sur la pédale chaude, il roule pieds sur le tableau de bord) ; puis **il la subit en comique**
+  (`actions` : `pride` → `slip` / `splash` / `smoke` / `thrown` / `sweat`, `studio/flat2d/SCENES.md` §4). Un spectateur
+  qui n'est pas lui regarde la scène : c'est lui qui vit.
+- **Une chute par épisode au moins**, calée sur le mot du chiffre ou de la conséquence (la voix dit, l'image montre le
+  corps qui encaisse) ; la conséquence vraie reste à l'image (fumée, compteur $, distance), le gag ne la remplace pas.
+- **Jamais de bouche synchronisée**, jamais de mot dans sa bouche : la bulle porte « ? », « ! » ou la ligne à retenir.
+- **Dosage inchangé** : mécanisme à l'image dès 0 s, `personnage` plein cadre ≤ 2 plans ; le reste `in_scene` ou médaillon.
+- Mesure (6 Reels, `ESSAIS.md` n° 1) : partages médians ≥ 3 ‰, % regardé ≥ 55 %, ≥ 1 Reel > 5 000 vues IG ; sinon retour
+  au narrateur sans personnage.
+
 ## 5. Son et voix
 - **Voix : Gemini TTS « Kore », profil « conteur »** (`python3 tools/voix_gemini.py episodes/<id>`, cloud, clé injectée
   par le proxy ; `voice_style` dans `script.json` ; `--tiktok` pour la version longue). Ne jamais relancer une génération
@@ -345,7 +362,7 @@ l'ordre, racontent l'histoire ; deux voisines ne se ressemblent pas (P0). C. En 
 D. Une seule chose orange, et c'est ce qui coûte (P1). E. L'indicateur est là, dans l'état que la voix vient de
 dire (P0). L. Planche texte caché : le fil rouge se suit, au moins 2 transformations, une image montre l'échec, la dernière image rime avec la première (boucle : image 1 ≈ image 8, P1). M. Variété : une chose que l'épisode précédent n'a pas ; image 1 et musique différentes des 3 derniers (P1, §4.5). K. Le plan de la fausse intuition montre le pari (état attendu) et le plan du chiffre le fait basculer (P1).
 F. Rien d'affiché que la voix n'a pas dit (P0). N. Clarté (§2 ter) : une seule idée suivie d'un bout à l'autre ; l'image choc visible avant 8 s ; la `ligne_cle` lisible en carte à la fin (P0). G. Phrase-clé lisible sur une vignette **360 px** (P0).
-H. Zone sûre respectée (P0). I. Aucun défaut « fait par IA » : voiture qui flotte, objet coupé au bord, titre qui
+O. **Drôle ?** (1/11, remplace le « sourire » du §2 bis) : au moins une image où le personnage FAIT l'erreur du sujet et la SUBIT (chute, éclaboussure, fumée, projection, fierté qui retombe), lisible texte caché, calée sur le mot qui la motive ; aucune = P1, et P0 quand l'épisode a le personnage (`perso` ou `personnage`). Le juge note `drole` 0/1/2. H. Zone sûre respectée (P0). I. Aucun défaut « fait par IA » : voiture qui flotte, objet coupé au bord, titre qui
 bouge après s'être posé, lueur partout, même cadrage répété (P1).
 
 ## 8. Pièges connus (tous déjà vécus)

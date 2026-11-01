@@ -92,6 +92,7 @@ Answer ONLY with JSON, in French, no markdown:
   "p0": [{{"plan": n, "probleme": "...", "correction": "rewrite proposal in English", "cible": "texte"}}],
   "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "texte"}}],
   "manques": [], "points_forts": ["..."]}}
+{bord.PREVISION_DOC}
 ok = true only if there is no P0 at all."""
 
 
@@ -151,7 +152,11 @@ Answer ONLY with JSON, in French, no markdown:
   "p0": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte|voix"}}],
   "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte"}}],
   "manques": ["ce qu'il faudrait ajouter, concret"],
-  "points_forts": ["..."]}}
+  "points_forts": ["..."],
+  "drole": 0|1|2}}
+"drole" (grid O, 1/11): 0 = nothing funny; 1 = one visual beat makes you smile (the character makes the episode's mistake
+and suffers it: slips, gets splashed, blackened by smoke, thrown into the seat, deflates after showing off); 2 = you
+would send it for the gag alone. {bord.PREVISION_DOC}
 "cible": decoupage = fixable by changing the shot list (timing, camera, which scene, labels); scene = the drawing
 itself must change (code of the 2D scene); texte = the spoken script must change.
 ok = true only if there is no P0 at all."""
@@ -339,6 +344,10 @@ def rendre(ep, eid, kind, v, model, media, duree, usage):
         print(f"  NON EXAMINÉ : {x}")
     if v.get("ecart_reference"):
         print(f"  ÉCART À LA RÉFÉRENCE : {v['ecart_reference']}")
+    if v.get("drole") is not None:
+        print(f"  DRÔLE : {v['drole']}/2")
+    if isinstance(v.get("prevision"), dict):
+        print(f"  PRÉVISION : {v['prevision'].get('pct_regarde')} % regardé, {v['prevision'].get('partages_pm')} ‰ partages")
     garder_jeter(ep, kind, v)
     sys.exit(0 if v.get("ok") else 1)
 

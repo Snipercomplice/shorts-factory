@@ -56,7 +56,8 @@ def _format(cibles):
 {{"ok": true|false, "note_sur_10": n, "resume": "one sentence",
 {bord.CHAMPS_COMMUNS}
   "p0": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "{cibles}"}}],
-  "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "{cibles}"}}]"""
+  "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "{cibles}"}}]
+{bord.PREVISION_DOC}"""
 
 
 # ------------------------------------------------------------------ sujet (étape 0)
@@ -290,6 +291,8 @@ def rendre(ep, juge, v, modele, bloquant=True):
         print(f"  NON EXAMINÉ : {x}")
     if v.get("ecart_reference"):
         print(f"  ÉCART À LA RÉFÉRENCE : {v['ecart_reference']}")
+    if isinstance(v.get("prevision"), dict):
+        print(f"  PRÉVISION : {v['prevision'].get('pct_regarde')} % regardé, {v['prevision'].get('partages_pm')} ‰ partages")
     print(f"→ {out}")
     sys.exit(0 if (v.get("ok") or not bloquant) else 1)
 
