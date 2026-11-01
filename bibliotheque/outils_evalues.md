@@ -13,6 +13,7 @@ Outils, dépôts et guides tiers déjà jugés : ne pas refaire l'évaluation. L
 | [MiniMax H3](/mnt/project-files/recherche/minimax_h3.md) | écarté : licence interdit UE/US (21/10) |
 | [Graphify](/mnt/project-files/recherche/graphify.md) | ne pas installer (28/10) |
 | [Karpathy sur GitHub](/mnt/project-files/recherche/karpathy_github.md) | rien à installer, idée garder/jeter reprise (30/10) |
+| [Doc « Google credits » + chaîne @techhacks_ai](/mnt/project-files/recherche/techhacks_ai_credits_google_2026-11-01.md) | 300 $ Cloud ne paie pas Gemini ; Prepay 5 $ = fin des 429 du juge (décision h) ; chaîne sous notre médiane, rien à reprendre (1/11) |
 | [Higgsfield / 2e chaîne IA](/mnt/project-files/recherche/higgsfield_2e_chaine_2026-10-31.md) | pas de 2e chaîne ; test de plans IA après le bilan (31/10) |
 | [La Fabrik](/mnt/project-files/recherche/lafabrik_ai.md) | peu de trésors (23/10) |
 | [Metricool](/mnt/project-files/recherche/metricool_publication.md) | Upload-Post préféré (22/10) |
