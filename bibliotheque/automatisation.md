@@ -13,5 +13,8 @@ La chaîne qui produit sans h : outils, juges, routine, coûts. [← index](INDE
 | [Karpathy sur GitHub](/mnt/project-files/recherche/karpathy_github.md) | règle garder/jeter (autoresearch), rien à installer (30/10) |
 | [Mesure tokens/temps holo v2](/mnt/project-files/mesures/holo_v2_tokens_temps_2026-10-28.md) | coût d'un fil de création (28/10) ; suivi courant : `mesures/chaine.csv` |
 | [mods/vue-ensemble](../mods/vue-ensemble/README.md) | panneau « vue d'ensemble » (ce qui attend h, épisodes en cours) |
+| [Références externes par étape](../recherche/veille/REFERENCES.md) | ce que font les chaînes virales en permanence, étape par étape ; lu par chaque juge (brief §6 bis, `tools/veille.py`) |
+| [Veille 1/11 : voix](../recherche/veille/2026-11-01_voix.md) | 1re veille : recette vocale de Zack D. Films, ChrisFix, Kurzgesagt ; balayage « 10x » des autres étapes |
+| [Essais radicaux](../recherche/veille/ESSAIS.md) | un créneau par semaine (mercredi A) ; n° 1 = personnage 2D narrateur |
 
-Outils de la chaîne (usage en tête de chaque fichier) : `make_episode.py`, `lint_episode.py`, `plans_vus.py`, `planche.sh`, `critique_planche.py` (juge Gemini + secours), `qa_video.py`, `test_chaine_fixe.py`, `bibliotheque.py`.
+Outils de la chaîne (usage en tête de chaque fichier) : juges `bord.py`, `juges.py`, `analyste.py`, `veille.py` (brief §6 bis), `make_episode.py`, `lint_episode.py`, `plans_vus.py`, `planche.sh`, `critique_planche.py` (juge Gemini + secours), `qa_video.py`, `test_chaine_fixe.py`, `bibliotheque.py`.

@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Les juges qui manquaient à la chaîne (h 1/11 : « chaque maille du workflow supervisée par un agent qui va juger »).
+Même moteur que tools/critique_planche.py (Gemini, bascule sur 8 modèles, juge Claude en code 3), même dossier de bord
+(tools/bord.py) : chaque juge lit les verdicts d'avant, la vue d'ensemble et la référence externe de son étape, et
+renvoie chaque défaut à l'étape qui l'a causé.
+
+  python3 tools/juges.py sujet episodes/<id> ["proposition : titre, mécanisme, enjeu"]   # étape 0, AVANT le texte
+  python3 tools/juges.py voix episodes/<id>             # étape 2, après voix_gemini.py : Gemini ÉCOUTE voix.mp3
+  python3 tools/juges.py publication episodes/<id>      # étape 8 : titre, légende, question, exceptions, heure
+  python3 tools/juges.py contradicteur episodes/<id> --video export.mp4 [--ref URL_SHORT]
+                                                        # sans brief : notre Reel contre un Short d'une chaîne
+                                                        # « recette » ; il choisit et dit ce que l'autre fait mieux
+  python3 tools/juges.py <juge> episodes/<id> --verdict v.json   # verdict écrit par la session Claude (code 3)
+
+Indépendance : le juge sujet ne voit ni le texte ni la note de grille de l'auteur (seulement la proposition) ; le
+contradicteur ne voit ni le brief ni nos règles. Sortie : episodes/<id>/critique_<juge>.json + une ligne dans bord.jsonl ;
+code 0 = ok, 1 = à corriger (P0), 2 = erreur, 3 = juge Claude. Le contradicteur ne bloque jamais (code 0) : il nourrit
+la veille. Coût Claude ≈ 0 (lire la sortie, ~300 tokens)."""
+import base64, glob, json, os, re, subprocess, sys, time
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bord
+from critique_planche import appel, juge_claude, grille as grille_images
+
+ROOT = bord.ROOT
+
+
+def _brief(section):
+    """Extrait une section du brief (une seule source de règles)."""
+    txt = open(os.path.join(ROOT, "studio/holo3d/BRIEF.md"), encoding="utf-8").read()
+    m = re.search(rf"^## {re.escape(section)}\..*?(?=^## )", txt, re.S | re.M)
+    return m.group(0) if m else ""
+
+
+def _script(ep):
+    p = os.path.join(ep, "script.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+
+def _commun(ep, etape):
+    return f"""Earlier verdicts in this episode's log (read them first):
+{bord.contexte(ep, etape)}
+
+What our own measured stats say works / does not work (shared by all reviewers, French):
+{bord.vue_ensemble(2000)}
+
+Best current practice OUTSIDE our channel for this step (weekly watch of the channels that are viral all the time):
+{bord.reference(etape)}
+If you know a technique clearly better than what this episode does at this step, say it in ecart_reference even if
+our house rules are respected: respecting our rules is not the goal, being as good as the best Shorts is."""
+
+
+def _format(cibles):
+    return f"""Answer ONLY with JSON, in French, no markdown:
+{{"ok": true|false, "note_sur_10": n, "resume": "one sentence",
+{bord.CHAMPS_COMMUNS}
+  "p0": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "{cibles}"}}],
+  "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "{cibles}"}}]"""
+
+
+# ------------------------------------------------------------------ sujet (étape 0)
+def consigne_sujet(ep, proposition):
+    cat = open(os.path.join(ROOT, "episodes/CATALOGUE.md"), encoding="utf-8").read()
+    n = re.search(r"ep(\d+)", os.path.basename(ep))
+    if n:   # l'épisode jugé ne compte pas comme doublon de lui-même (essai sur l'ép. 21 : faux « déjà traité »)
+        cat = "\n".join(l for l in cat.splitlines() if not re.match(rf"\|\s*{int(n.group(1))}\s*\|", l))
+    cat = cat[-6000:]
+    radar = sorted(glob.glob(os.path.join(ROOT, "recherche/radar/20*.md")))
+    tendances = open(radar[-1], encoding="utf-8").read()[:2500] if radar else "(no trend report)"
+    return f"""You are an INDEPENDENT topic editor for "Under the Hood", 30-second animated 2D car explainers (Reels, Shorts),
+English-speaking drivers. You did not write this proposal and you are paid to kill weak topics before money is spent.
+
+Proposal:
+{proposition}
+
+House topic rules (French):
+{_brief("0")[:3500]}
+
+Episodes already made (catalogue, end of file; a mechanism already explained or mentioned = P0 "déjà traité"):
+{cat}
+
+This week's trend report (what rises now):
+{tendances}
+
+{_commun(ep, "sujet")}
+
+Score the share grid YOURSELF (S surprise, E stake for "you", D a precise person to send it to, I one image), 0-3 each,
+without trusting any score the author may have given. P0 if total < 9, if the topic is already covered, if there is no
+widespread false belief to contradict, or if the stake is not a loss the viewer can SEE (body, car, money).
+{_format("sujet")},
+  "grille": {{"S": n, "E": n, "D": n, "I": n, "total": n}},
+  "fausse_intuition": "what most people wrongly believe", "destinataire": "who the viewer sends it to",
+  "meilleur_angle": "a stronger angle on the same topic if any"}}
+ok = true only if total >= 9 and no P0."""
+
+
+# ------------------------------------------------------------------ voix (étape 2)
+def consigne_voix(ep):
+    s = _script(ep)
+    lignes = "\n".join(f"{i+1}. {l['text']}" for i, l in enumerate(s.get("lines", [])))
+    duree, mps = mesure_voix(ep)
+    return f"""Measured by script (trust these, do not estimate them yourself): duration {duree:.1f} s,
+{mps:.2f} words per second (house target 2.6-3.0).
+
+You are a voice director for viral 30-second explainer Shorts. LISTEN to the attached voice-over (AI voice,
+Gemini TTS "Kore", storyteller profile). You hear it as a viewer scrolling Reels would, then as a director.
+
+Script it must say, word for word:
+{lignes}
+Line the viewer must remember (ligne_cle), must be said word for word and STAND OUT: {s.get('ligne_cle', '(none)')}
+Key number(s) of the episode: see the script.
+
+House voice rules (French):
+{_brief("5")[:1500]}
+
+{_commun(ep, "voix")}
+
+Check, with plan = line number (1-based):
+V1 every word of the script is said, nothing added, nothing garbled, numbers said clearly (P0, cible voix).
+V2 the ligne_cle stands out: slower, stressed, a short pause before it; said flat like the rest = P0 (cible voix).
+V3 the first sentence grabs: energy, no slow start, first word within 0.3 s (P0 if dull).
+V4 rhythm: no sentence rushed, no pause > 0.5 s inside a sentence, no monotone stretch longer than two sentences (P1).
+V5 credibility: mispronounced word, robotic artefact, wrong stress on a key word, tone that contradicts the meaning (P0).
+V6 if a defect comes from the WRITING (sentence too long to breathe, tongue-twister, number hard to say), cible texte.
+{_format("voix|texte")},
+  "mesures": {{"duree_s": n, "mots_par_seconde": n, "ligne_cle_appuyee": true|false}}}}
+ok = true only if no P0."""
+
+
+def mesure_voix(ep):
+    """Durée (ffprobe) et débit réels : Gemini les estimait mal (3,65 mots/s annoncés pour 2,9 mesurés, ép. 21)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                        os.path.join(ep, "voix.mp3")], capture_output=True, text=True)
+    duree = float(r.stdout.strip() or 0)
+    mots = sum(len(l["text"].split()) for l in _script(ep).get("lines", []))
+    return duree, (mots / duree if duree else 0)
+
+
+def regles_voix(ep, v):
+    """P0 posés par le code, pas laissés à l'humeur du juge : ligne_cle non appuyée, débit hors plage."""
+    duree, mps = mesure_voix(ep)
+    v.setdefault("mesures", {}).update({"duree_s": round(duree, 2), "mots_par_seconde": round(mps, 2)})
+    p0 = v.setdefault("p0", [])
+    if _script(ep).get("ligne_cle") and v["mesures"].get("ligne_cle_appuyee") is False:
+        p0.append({"plan": 0, "probleme": "la ligne à retenir est dite aussi plat que le reste",
+                   "correction": "régénérer cette phrase seule (avec la phrase d'avant) en la ralentissant, pause avant",
+                   "cible": "voix"})
+    if mps > 3.1:
+        p0.append({"plan": 0, "probleme": f"débit {mps:.2f} mots/s (> 3,1)", "correction": "atempo 0,95 (brief §5, leçon 30/10)",
+                   "cible": "voix"})
+    if p0:
+        v["ok"] = False
+
+
+# ------------------------------------------------------------------ publication (étape 8)
+def controles_publication(ep):
+    """Contrôles sans IA (P0 directs) : longueurs, question, heure, 4e Short de la journée de New York, lint."""
+    p0, pub, st = [], {}, {}
+    try:
+        pub = json.load(open(os.path.join(ep, "publication.json"), encoding="utf-8"))
+        st = json.load(open(os.path.join(ep, "statut.json"), encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [{"plan": 0, "probleme": f"fichier illisible : {e}", "correction": "écrire publication.json et statut.json",
+                 "cible": "publication"}], pub, st
+    yt, ig = pub.get("youtube", {}), pub.get("instagram", {})
+    def err(m, c):
+        p0.append({"plan": 0, "probleme": m, "correction": c, "cible": "publication"})
+    if not yt.get("title") or len(yt["title"]) > 100:
+        err(f"titre YouTube absent ou > 100 caractères ({len(yt.get('title', ''))})", "titre ≤ 70 caractères, la question du Short")
+    if len(ig.get("caption", "")) > 2200:
+        err("légende Instagram > 2 200 caractères", "raccourcir")
+    q = pub.get("commentaire") or _script(ep).get("description_question", "")
+    for nom, txt in (("description YouTube", yt.get("description", "")), ("légende Instagram", ig.get("caption", ""))):
+        if q and q.split("?")[0][:25] not in txt:
+            err(f"question du public absente de la {nom}", "ajouter la question oui/non")
+        if "Good to know" not in txt:
+            err(f"ligne « Good to know: » absente de la {nom}", "nommer l'exception du sujet (champ exceptions)")
+        if re.search(r"\b(music|musique|credit|crédit)\b.*\b(by|par|mixkit|macleod)\b", txt, re.I):
+            err(f"ligne de crédit dans la {nom}", "aucun crédit (décision de h 29/10)")
+    pa = st.get("publish_at")
+    if not pa:
+        err("statut.json sans publish_at", "python3 tools/planning.py --assigner")
+    else:
+        ny = timezone(timedelta(hours=-5))
+        jour = datetime.fromisoformat(pa.replace("Z", "+00:00")).astimezone(ny).date()
+        meme = []
+        for f in glob.glob(os.path.join(ROOT, "episodes/*/statut.json")):
+            try:
+                o = json.load(open(f, encoding="utf-8"))
+            except ValueError:
+                continue
+            if o.get("publish_at") and o.get("etape") != "abandonne" and \
+                    datetime.fromisoformat(o["publish_at"].replace("Z", "+00:00")).astimezone(ny).date() == jour:
+                meme.append(os.path.basename(os.path.dirname(f)))
+        if len(meme) > 3:
+            err(f"{len(meme)} Shorts le même jour à New York ({jour}) : {', '.join(sorted(meme))}",
+                "jamais de 4e Short dans la même journée américaine (planning.py --assigner)")
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools/lint_episode.py"), "--publication", ep],
+                       capture_output=True, text=True)
+    for l in r.stdout.splitlines():
+        if "ALERTE" in l:
+            err("lint publication : " + l.strip()[:200], "corriger publication.json")
+    return p0, pub, st
+
+
+def consigne_publication(ep, pub, st):
+    s = _script(ep)
+    lignes = " ".join(l["text"] for l in s.get("lines", []))
+    return f"""You are the packaging editor of a viral Shorts channel (title, caption, first comment, posting time).
+
+Spoken script: {lignes}
+Facts and sources the author checked: {json.dumps(s.get('facts', []), ensure_ascii=False)[:2500]}
+Publication texts: {json.dumps(pub, ensure_ascii=False)[:4000]}
+Planned time (UTC): {st.get('publish_at')}
+
+{_commun(ep, "publication")}
+
+Check: P1 the title makes a scroller curious within 2 seconds and promises exactly what the video delivers (no bait);
+P2 every number in the title/caption matches the script (mph AND km/h when both appear, same rounding); P3 the
+"Good to know:" line names the exception a commenter would raise, and it is TRUE; P4 the yes/no question is about the
+viewer's own habit, not a fact given in the video; P5 hashtags 3-5, relevant; P6 nothing a platform would flag
+(misleading medical/legal claim, unsafe advice). A false fact or a broken promise = P0.
+{_format("publication|texte")}}}
+ok = true only if no P0."""
+
+
+# ------------------------------------------------------------------ contradicteur (sans brief)
+def ref_par_defaut():
+    """1er Short des chaînes « recette » du dernier radar (.json), sinon None."""
+    js = sorted(glob.glob(os.path.join(ROOT, "recherche/radar/20*.json")))
+    for f in reversed(js):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except ValueError:
+            continue
+        for c in d.get("recettes", []):
+            if c.get("top"):
+                return f"https://www.youtube.com/shorts/{c['top'][0]['id']}", c["channel"]
+    return None, None
+
+
+def consigne_contradicteur(chaine):
+    return f"""Two vertical short videos. VIDEO A = a contact sheet (2 frames per second, read left to right, sound
+missing) of a car explainer. VIDEO B = a Short from {chaine or 'a channel'} that is viral all the time.
+You have no rules to apply: you are a 22-year-old who scrolls Reels two hours a day, then a brutally honest editor.
+1. Which one do you keep watching to the end, and at which second would you swipe A away? 2. List the 3 techniques B
+uses that A does not (hook, pacing, framing, story, character, sound if you can infer it, ending), most important first.
+For each: can it be done WITHOUT a face, with an AI voice and 2D motion design? (transposable true/false).
+3. One thing A does better than B, if any.
+Answer ONLY with JSON, in French, no markdown:
+{{"ok": true, "note_sur_10": n_for_A, "choix": "A|B", "swipe_s": n, "resume": "one sentence",
+  "techniques": [{{"quoi": "...", "transposable": true|false, "comment": "how we could do it"}}],
+  "a_mieux": "...", "non_examine": ["..."], "ecart_reference": "the single most important technique from the list",
+  "p0": [], "p1": [{{"plan": 0, "probleme": "technique manquante", "correction": "...", "cible": "decoupage|texte|voix|sujet"}}]}}"""
+
+
+def planche_contact(video):
+    import tempfile
+    sheet = os.path.join(tempfile.mkdtemp(), "contact.jpg")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", video, "-vf",
+                    "fps=2,scale=180:-1,drawtext=text='%{pts\\:hms}':x=4:y=4:fontsize=14:fontcolor=yellow,tile=10x6",
+                    "-frames:v", "1", "-q:v", "4", sheet], check=True)
+    return sheet
+
+
+def b64(path):
+    return base64.b64encode(open(path, "rb").read()).decode()
+
+
+# ------------------------------------------------------------------ commun
+def rendre(ep, juge, v, modele, bloquant=True):
+    v["_meta"] = {"modele": modele, "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    out = os.path.join(ep, f"critique_{juge}.json")
+    json.dump(v, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    etape = juge if juge in bord.ETAPES else None
+    if etape:
+        bord.ecrire(ep, etape, v, modele)
+    print(f"{os.path.basename(ep)} · juge {juge} ({modele}) : {'OK' if v.get('ok') else 'À CORRIGER'} · {v.get('note_sur_10')}/10")
+    if v.get("resume"):
+        print(f"  {v['resume']}")
+    if v.get("grille"):
+        print(f"  GRILLE : {v['grille']}")
+    for t in v.get("techniques", []):
+        print(f"  TECHNIQUE {'transposable' if t.get('transposable') else 'non transposable'} : {t.get('quoi')} → {t.get('comment')}")
+    for niv in ("p0", "p1"):
+        for x in v.get(niv, []):
+            print(f"  {niv.upper()} [{x.get('plan')}] → {bord.RENVOI.get(x.get('cible'), x.get('cible'))} : {x.get('probleme')} → {x.get('correction')}")
+    for x in v.get("non_examine", []):
+        print(f"  NON EXAMINÉ : {x}")
+    if v.get("ecart_reference"):
+        print(f"  ÉCART À LA RÉFÉRENCE : {v['ecart_reference']}")
+    print(f"→ {out}")
+    sys.exit(0 if (v.get("ok") or not bloquant) else 1)
+
+
+def main():
+    a = sys.argv[1:]
+    if len(a) < 2 or a[0] not in ("sujet", "voix", "publication", "contradicteur"):
+        print(__doc__); sys.exit(2)
+    juge, ep = a[0], a[1].rstrip("/")
+    opt = {a[i]: a[i + 1] for i in range(2, len(a) - 1) if a[i].startswith("--")}
+    if opt.get("--verdict"):
+        return rendre(ep, juge, json.load(open(opt["--verdict"], encoding="utf-8")), "claude-session", juge != "contradicteur")
+    media, extra_p0 = "texte seul", []
+    if juge == "sujet":
+        prop = a[2] if len(a) > 2 and not a[2].startswith("--") else None
+        if not prop:
+            s = _script(ep)
+            prop = f"Title: {s.get('title')}\nImpact image: {s.get('image_choc')}\nMain fact: {(s.get('facts') or [''])[0][:400]}"
+        parts = [{"text": consigne_sujet(ep, prop)}]
+    elif juge == "voix":
+        media = os.path.join(ep, "voix.mp3")
+        parts = [{"text": consigne_voix(ep)}, {"inline_data": {"mime_type": "audio/mp3", "data": b64(media)}}]
+    elif juge == "publication":
+        extra_p0, pub, st = controles_publication(ep)
+        parts = [{"text": consigne_publication(ep, pub, st)}]
+    else:
+        if "--video" not in opt:
+            print("contradicteur : --video export.mp4 requis"); sys.exit(2)
+        ref, chaine = opt.get("--ref"), None
+        if not ref:
+            ref, chaine = ref_par_defaut()
+        if not ref:
+            print("contradicteur : aucune référence (lancer tools/radar.py sur le Mac, ou --ref URL)"); sys.exit(2)
+        media = planche_contact(opt["--video"])
+        parts = [{"text": consigne_contradicteur(chaine)}, {"text": "VIDEO A:"},
+                 {"inline_data": {"mime_type": "image/jpeg", "data": b64(media)}}, {"text": "VIDEO B:"},
+                 {"file_data": {"file_uri": ref, "mime_type": "video/mp4"}}]
+    r = appel(parts)
+    if r is None:
+        prompt = parts[0]["text"]
+        if juge == "voix":
+            prompt += ("\n\n(Juge Claude : Claude n'entend pas l'audio. Retranscrire voix.mp3 avec "
+                       "tools/whisper_cloud (V1), mesurer la durée et le débit ; V2-V5 → non_examine.)")
+        juge_claude(ep, juge, prompt, media)
+    modele, v, _ = r
+    if juge == "voix":
+        regles_voix(ep, v)
+    if extra_p0:
+        v["p0"] = extra_p0 + (v.get("p0") or [])
+        v["ok"] = False
+    rendre(ep, juge, v, modele, juge != "contradicteur")
+
+
+if __name__ == "__main__":
+    main()

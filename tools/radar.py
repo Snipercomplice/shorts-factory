@@ -6,6 +6,8 @@ lundi dans la tournée du Mac (tools/publier_au_creneau.sh) ; marche aussi dans 
   python3 tools/radar.py                       # écrit recherche/radar/AAAA-MM-JJ.md
   python3 tools/radar.py --out /tmp/r.md --max-chaines 3   # essai rapide
 
+Signal 0 (1/11, h : « il y a des chaînes qui sont tout le temps virales car elles ont la recette ») : les chaînes à
+plus haute médiane et leurs Shorts les plus vus, en .md et en .json (lu par tools/veille.py, références externes).
 Quatre signaux, du plus fort au plus faible :
   1. Shorts qui explosent : publiés il y a 1 à 14 jours sur les chaînes de config/radar_chaines.txt, vues ≥ 2x la
      médiane des 15 derniers Shorts de la chaîne (un Short jeune monte encore : 2x à 3 jours vaut plus que 3x à
@@ -63,7 +65,7 @@ def ytdlp(*args):
 
 def hot_shorts(channels):
     """Shorts récents bien au-dessus de la médiane de leur chaîne ; renvoie aussi le relevé par chaîne."""
-    rows, seen = [], []
+    rows, seen, recettes = [], [], []
     for handle, tag in channels:
         try:
             d = json.loads(ytdlp("--flat-playlist", "--playlist-end", str(N_LAST), "-J",
@@ -75,6 +77,10 @@ def hot_shorts(channels):
             seen.append(f"{handle} : ignorée ({len(vids)} Shorts lus)")
             continue
         med = statistics.median(v["view_count"] for v in vids)
+        # chaînes « qui ont la recette » (h 1/11) : médiane haute = virales tout le temps ; on garde leurs 2 Shorts les plus vus
+        recettes.append({"channel": d.get("channel") or handle, "tag": tag, "median": med,
+                         "top": [{"id": v["id"], "title": v.get("title") or "", "views": v["view_count"]}
+                                 for v in sorted(vids, key=lambda v: -v["view_count"])[:2]]})
         # l'onglet Shorts ne donne pas de date : on lit la page des N_DATED plus récents (vues exactes en prime)
         out = ytdlp("--skip-download", "-O", "%(id)s %(timestamp)s %(view_count)s",
                     *("https://www.youtube.com/shorts/" + v["id"] for v in vids[:N_DATED]))
@@ -93,7 +99,7 @@ def hot_shorts(channels):
                              "title": v.get("title") or "", "channel": d.get("channel") or handle, "tag": tag})
         seen.append(f"{d.get('channel') or handle} ({tag}) : médiane {med:,.0f} vues")
         time.sleep(2)
-    return sorted(rows, key=lambda r: -r["x"]), seen   # tous les récents ; le seuil MIN_X sert à l'affichage
+    return sorted(rows, key=lambda r: -r["x"]), seen, sorted(recettes, key=lambda c: -c["median"])  # tous les récents ; le seuil MIN_X sert à l'affichage
 
 
 def suggestions():
@@ -149,7 +155,10 @@ def main():
         if raw:
             h, *tag = raw.split(None, 1)
             channels.append((h, tag[0] if tag else ""))
-    recent, seen = hot_shorts(channels[:args.max_chaines])
+    recent, seen, recettes = hot_shorts(channels[:args.max_chaines])
+    # pour tools/veille.py (références externes) : même nom, en .json
+    json.dump({"date": today, "recettes": recettes, "explose": [r for r in recent if r["x"] >= MIN_X]},
+              open(os.path.splitext(out)[0] + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     hot = [r for r in recent if r["x"] >= MIN_X]
 
     state_f = os.path.join(DIR, "suggestions.json")
@@ -176,6 +185,11 @@ def main():
              "Résumé (10 lignes max). À passer à la grille de partage (brief §0) avant tout sujet ; "
              "un signal isolé reste un pari, une recette = 2 fois ou plus.", ""]
     lines += (top + qs + nw + [f"- **Saison** : {SEASON[month]}"])[:10]
+    lines += ["", "## 0. Recettes : chaînes virales en permanence (médiane des 15 derniers Shorts, la plus haute d'abord)", "",
+              "| médiane | chaîne | Shorts les plus vus |", "|---|---|---|"]
+    lines += [f"| {c['median']:,.0f} | {c['channel']} ({c['tag']}) | " + " · ".join(
+              f"[{t['title'][:50].replace('|', '/')}](https://www.youtube.com/shorts/{t['id']}) {t['views']:,}" for t in c["top"]) + " |"
+              for c in recettes[:6]] or ["| | | aucune chaîne lue |"]
     lines += ["", f"## 1. Shorts qui explosent (1-{MAX_AGE} jours, ≥ {MIN_X:g}x la médiane de la chaîne)", "",
               "| × | vues | âge | chaîne | titre |", "|---|---|---|---|---|"]
     lines += [f"| {r['x']:.1f} | {r['views']:,} | {r['age']:.0f} j | {r['channel']} ({r['tag']}) | {link(r)} |"
