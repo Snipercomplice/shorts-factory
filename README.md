@@ -15,7 +15,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 
 | Étape | Outil | Où ça tourne | Validation humaine |
 |---|---|---|---|
-| 1. Choisir un sujet | `episodes/CATALOGUE.md` d'abord (ce qui est déjà dit, classement par la grille de partage du brief §0, ≥ 9/12), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` ; tendances de la semaine : dernier `recherche/radar/<date>.md` (`tools/radar.py`, chaque lundi par la tournée du Mac ; chaînes suivies dans `config/radar_chaines.txt`) | cloud (radar : Mac) | choix de h |
+| 1. Choisir un sujet | `python3 tools/sujets.py --prochain` (file `sujets/file_sujets.json`, 6 portes mesurables du brief §0 v2.8 : S+E+D+I ≥ 10, le raton laveur peut faire l'erreur, croyance prouvée, perte visible à 0 s, scènes présentes, espacement), puis juge `tools/juges.py sujet` ; `episodes/CATALOGUE.md` (ce qui est déjà dit, table classée générée), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` ; tendances de la semaine : dernier `recherche/radar/<date>.md` (`tools/radar.py`, chaque lundi par la tournée du Mac ; chaînes suivies dans `config/radar_chaines.txt`) | cloud (radar : Mac) | choix de h |
 | 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py`, juge de clarté `tools/critique_planche.py --texte` | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
 | 4. Calage mot à mot | `tools/calage.sh demander` (cloud → branche `tmp/align-<id>`) ; la tournée launchd du Mac lance `tools/align_voice.py` (faster-whisper) et repousse `words.json` ; `tools/calage.sh recuperer` ; **repli cloud** si la tournée ne répond pas : `PYTHONPATH=tools/whisper_cloud WHISPER_MODEL=small.en python3 tools/align_voice.py …` (openai-whisper, MIT, modèles hors Hugging Face, 37 s) | Mac, par la tournée, **0 session Claude** ; repli cloud | — |
@@ -54,7 +54,8 @@ mesures/          métriques d'usine (tokens, temps, reprises par épisode)
 
 ```bash
 python3 tools/check_script.py episodes/<id>             # 0 ALERTE avant la voix (dont « clarté », brief §2 ter)
-python3 tools/juges.py sujet episodes/<id> "titre, mécanisme, enjeu"  # juge de sujet indépendant, AVANT le texte
+python3 tools/sujets.py --prochain                      # prochain sujet qui passe les portes (file sujets/file_sujets.json)
+python3 tools/juges.py sujet episodes/<id> "$(python3 tools/sujets.py --proposition <id_sujet>)"  # juge indépendant, AVANT le texte
 python3 tools/critique_planche.py episodes/<id> --texte  # juge de clarté, texte seul, ok avant la voix
 python3 tools/voix_gemini.py episodes/<id>              # voix.mp3 (YouTube)
 python3 tools/juges.py voix episodes/<id>               # Gemini écoute : mots, ligne à retenir appuyée, débit

@@ -5,6 +5,7 @@ Même moteur que tools/critique_planche.py (Gemini, bascule sur 8 modèles, juge
 renvoie chaque défaut à l'étape qui l'a causé.
 
   python3 tools/juges.py sujet episodes/<id> ["proposition : titre, mécanisme, enjeu"]   # étape 0, AVANT le texte
+        (proposition : python3 tools/sujets.py --proposition <id_sujet> ; seuils S+E+D+I ≥ 10, E, D, H ≥ 2 vérifiés par le code)
   python3 tools/juges.py voix episodes/<id>             # étape 2, après voix_gemini.py : Gemini ÉCOUTE voix.mp3
   python3 tools/juges.py publication episodes/<id>      # étape 8 : titre, légende, question, exceptions, heure
   python3 tools/juges.py contradicteur episodes/<id> --video export.mp4 [--ref URL_SHORT]
@@ -66,6 +67,8 @@ def consigne_sujet(ep, proposition):
     n = re.search(r"ep(\d+)", os.path.basename(ep))
     if n:   # l'épisode jugé ne compte pas comme doublon de lui-même (essai sur l'ép. 21 : faux « déjà traité »)
         cat = "\n".join(l for l in cat.splitlines() if not re.match(rf"\|\s*{int(n.group(1))}\s*\|", l))
+    # la table classée (sujets.py --table) porte les notes de l'auteur : le juge ne la voit pas (indépendance)
+    cat = re.sub(r"<!-- sujets.py:debut -->.*?<!-- sujets.py:fin -->", "", cat, flags=re.S)
     cat = cat[-6000:]
     radar = sorted(glob.glob(os.path.join(ROOT, "recherche/radar/20*.md")))
     tendances = open(radar[-1], encoding="utf-8").read()[:2500] if radar else "(no trend report)"
@@ -86,14 +89,49 @@ This week's trend report (what rises now):
 
 {_commun(ep, "sujet")}
 
-Score the share grid YOURSELF (S surprise, E stake for "you", D a precise person to send it to, I one image), 0-3 each,
-without trusting any score the author may have given. P0 if total < 9, if the topic is already covered, if there is no
-widespread false belief to contradict, or if the stake is not a loss the viewer can SEE (body, car, money).
+Measured by our own stats, per topic type (computed by code, trust these numbers, French):
+{sujets_bilan()}
+
+Our hero: a silent raccoon mechanic who DOES the viewer's mistake and then SUFFERS it on screen in a comic way
+(actions available: pride = proud then deflated, slip = slips and falls, splash = gets splashed by water/fuel/oil,
+smoke = blackened by smoke, thrown = thrown against the seat, sweat = panics). A topic where he cannot DO a visible
+gesture-mistake is weak for us.
+
+Score the grid YOURSELF, 0-3 each, without trusting any score the author may have given:
+S surprise, E stake for "you", D a precise person to send it to, I one image, H the raccoon can do the mistake and
+suffer a visible consequence (0 = nothing to do, 3 = one clear gesture and a funny, physical payoff).
+P0 if S+E+D+I < 10, if E, D or H < 2, if the topic is already covered, if there is no widespread false belief to
+contradict, if the "evidence the belief is widespread" is missing or not credible, or if the loss is not something the
+viewer can SEE at 0 s (body, car, money with an amount that matters: a few cents is not a stake).
 {_format("sujet")},
-  "grille": {{"S": n, "E": n, "D": n, "I": n, "total": n}},
+  "grille": {{"S": n, "E": n, "D": n, "I": n, "H": n, "total": n}},
   "fausse_intuition": "what most people wrongly believe", "destinataire": "who the viewer sends it to",
   "meilleur_angle": "a stronger angle on the same topic if any"}}
-ok = true only if total >= 9 and no P0."""
+total = S+E+D+I (out of 12). ok = true only if total >= 10, E, D, H >= 2 and no P0."""
+
+
+def sujets_bilan():
+    try:
+        import sujets
+        return sujets.texte_bilan(sujets.charger())
+    except Exception as e:   # la file absente ne doit pas bloquer le juge
+        return f"(stats per type unavailable: {e})"
+
+
+def regles_sujet(v):
+    """Les seuils se vérifient dans le code (leçon du 1/11 : le juge ne compte pas) : un juge qui écrit ok avec une
+    grille sous les seuils est corrigé."""
+    g = v.get("grille") or {}
+    try:
+        total = sum(int(g.get(k, 0)) for k in "SEDI")
+        bas = [k for k in "EDH" if int(g.get(k, 0)) < 2]
+    except (TypeError, ValueError):
+        return
+    g["total"] = total
+    if total < 10 or bas:
+        v["ok"] = False
+        v.setdefault("p0", []).append({"plan": 0, "probleme": f"grille {total}/12" + (f", {'/'.join(bas)} < 2" if bas else ""),
+                                       "correction": "autre sujet (tools/sujets.py --prochain)", "cible": "sujet"})
 
 
 # ------------------------------------------------------------------ voix (étape 2)
@@ -304,7 +342,10 @@ def main():
     juge, ep = a[0], a[1].rstrip("/")
     opt = {a[i]: a[i + 1] for i in range(2, len(a) - 1) if a[i].startswith("--")}
     if opt.get("--verdict"):
-        return rendre(ep, juge, json.load(open(opt["--verdict"], encoding="utf-8")), "claude-session", juge != "contradicteur")
+        v = json.load(open(opt["--verdict"], encoding="utf-8"))
+        if juge == "sujet":
+            regles_sujet(v)
+        return rendre(ep, juge, v, "claude-session", juge != "contradicteur")
     media, extra_p0 = "texte seul", []
     if juge == "sujet":
         prop = a[2] if len(a) > 2 and not a[2].startswith("--") else None
@@ -340,6 +381,8 @@ def main():
     modele, v, _ = r
     if juge == "voix":
         regles_voix(ep, v)
+    if juge == "sujet":
+        regles_sujet(v)
     if extra_p0:
         v["p0"] = extra_p0 + (v.get("p0") or [])
         v["ok"] = False
