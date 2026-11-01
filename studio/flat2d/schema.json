@@ -233,6 +233,23 @@
       },
       "reperes": "roue centre (540, 820) r 300, contact (540, 1120), coin d'eau devant à droite ; cadrer x 540 y 900 s 1,0 (roue entière), x 600 y 1080 s 1,8 (le contact). Fond gris pluie, day:false = nuit"
     },
+    "brakefluid": {
+      "verbe": "le liquide transmet la pression, les freins chauffent, le liquide bout (bulles de vapeur), la pédale s'enfonce sans freiner (schéma pédale → maître-cylindre → conduite → étrier sur disque, 1/11)",
+      "bouge_seul": false,
+      "params": {
+        "press": { "type": "keys", "doc": "0-1 : la pédale pousse, le piston avance, tirets dans la conduite, plaquettes qui serrent" },
+        "heat": { "type": "keys", "doc": "0-1 : disque gris → orange, halo, ondes de chaleur, liquide de l'étrier qui chauffe" },
+        "boil_at": { "type": "time", "doc": "bulles de vapeur nées dans l'étrier, remontent la conduite en 1,2 s" },
+        "sink_at": { "type": "time", "doc": "la pédale part contre le tablier (au plancher), bulles écrasées, plaquettes qui ne serrent plus, sink_label" },
+        "sink_dur": { "type": "number", "default": 0.8 },
+        "sink_label": { "type": "string", "default": "TO THE FLOOR", "doc": "orange, y 380, remplace label" },
+        "label": { "type": "string", "default": "FLUID BOILS", "doc": "orange, y 380" },
+        "label_at": { "type": "time" },
+        "temp_label": { "type": "string", "doc": "orange, à gauche du disque (200, 1150), ex. « 400°F »" },
+        "temp_at": { "type": "time" }
+      },
+      "reperes": "pédale axe (170, 420), tablier incliné (540, 1000)-(314, 600), maître-cylindre x 330-580 y 520-612, conduite jusqu'à x 840, étrier + disque centre (660, 1230) r 210 ; cadrer x 540 y 900 s 1,0 (tout), x 700 y 800 s 1,5 (bulles). paper conseillé ; nuit et jour lisibles"
+    },
     "rear": {
       "verbe": "suivre une voiture de nuit, ne pas la voir (feux arrière éteints), la découvrir trop tard, freiner (vue arrière, route en perspective)",
       "bouge_seul": true,

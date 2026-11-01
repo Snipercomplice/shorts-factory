@@ -25,6 +25,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | s'asseoir pieds sur le tableau de bord, le choc, le sac qui sort, le sac qui renvoie les genoux au visage / reçoit la tête | `cabin` | habitacle de profil côté passager (siège, passager crème, tableau de bord, pare-brise) ; le sac sort du DESSUS du tableau de bord |
 | faire le plein, payer au compteur, le carburant qui vient de la cuve enterrée, la chaleur de l'après-midi | `station` | station-service en coupe : auvent, pompe à gauche, voiture crème, cuve orange sous le sol, pistolet et compteur $ |
 | rouler sous la pluie, évacuer l'eau, glisser sur l'eau (aquaplaning), reprendre le contact | `rain` | gros plan de profil du pneu avant sur route mouillée, pluie penchée, jets dans les rainures, coin d'eau qui soulève le pneu |
+| le liquide transmet la pression, les freins chauffent, le liquide bout, la pédale s'enfonce sans freiner | `brakefluid` | schéma : pédale → maître-cylindre → conduite → étrier orange sur le disque ; disque qui rougit, bulles de vapeur qui remontent la conduite, pédale contre le tablier |
 | suivre une voiture de nuit, ne pas la voir (feux arrière éteints, feux de jour à l'avant), la découvrir trop tard, freiner | `rear` | vue arrière de nuit, route en perspective, silhouette noire, feux arrière on/off, lueur des DRL devant, feux stop |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
 | (fin) | `endcard` | carton noir « FOLLOW FOR MORE! » ou carte « REMEMBER » (`fin.type: "carte"`, ép. 12), ajouté par `fin`, jamais écrit à la main |
@@ -166,6 +167,15 @@ pluie penchée par `speed` (700 px/s), jets cyan de chaque côté du contact (l'
 1 = neuf, faibles si 0 = lisse), coin d'eau devant le pneu qui grossit avec la vitesse. `plane_at` : le coin passe sous le pneu,
 qui se soulève (film cyan entre gomme et route), tourne dans le vide, cercle orange au contact + `label` (« NO GRIP ») ;
 `grip_at` : il retombe. `rain` 0-1. Cadrer `x 540 y 900 s 1,0` (roue), `x 600 y 1080 s 1,6-1,8` (le contact). Bouge seul.
+
+### `brakefluid` : circuit de freinage, liquide qui bout (1/11)
+Schéma de profil : pédale (axe (170, 420)) au-dessus du plancher (y 1000), tablier incliné = butée de la pédale, maître-cylindre
+et bocal (x 330-580, y 520-612), conduite crème jusqu'à l'étrier orange posé sur le disque (centre (660, 1230), r 210).
+`press` keys 0-1 : tirets bleus dans la conduite, plaquettes qui serrent ; `heat` keys 0-1 : disque gris → orange, halo, ondes ;
+`boil_at` : bulles de vapeur qui remontent la conduite (1,2 s) ; `sink_at` : la pédale part contre le tablier, les bulles
+s'écrasent, plus de pression (`sink_label` « TO THE FLOOR », y 380, remplace `label` « FLUID BOILS ») ; `temp_label` + `temp_at`
+(« 400°F », à gauche du disque). `paper: true` conseillé (schéma) ; nuit et jour vérifiés. Cadrer `x 540 y 900 s 1,0` (tout),
+`x 700 y 800 s 1,5` (les bulles). Ne bouge pas seul : deux clés de caméra.
 
 ### `rear` : vue arrière de nuit, feux arrière (31/10)
 On suit une voiture de nuit, route en perspective (point de fuite (540, 760)), voiture centrée en (540, 1120). `tail` keys
