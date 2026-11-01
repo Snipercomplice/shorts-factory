@@ -1,6 +1,6 @@
 # Brief unique : produire un épisode « Under the Hood » de bout en bout
 
-Version 2.5 · 01/11/2026 (v2.5 = clarté et impact §2 ter, juge de clarté avant la voix, h 1/11 ; v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
+Version 2.6 · 01/11/2026 (v2.6 = un juge par étape, dossier de bord commun, veille hebdomadaire contre les chaînes virales en permanence, §6 bis, h 1/11 ; v2.5 = clarté et impact §2 ter, juge de clarté avant la voix, h 1/11 ; v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
 mise en scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
 exception : une nouvelle consigne écrite de h dans le fil.
 
@@ -301,6 +301,42 @@ moins bien (pas ok, plus de P0, ou note plus basse) est jeté : l'outil écrit `
 
 Une scène qui manque à la bibliothèque (§4.5) se demande à Fable dans un fil à part (≈ 30 k tokens) avant l'étape 3 ;
 en routine, Opus 5.5 ne code pas. Les anciens épisodes 3D (`holo3d`) se reprennent avec le déroulé v1 (annexe A).
+
+## 6 bis. Supervision : un juge par étape, un dossier de bord commun (h 1/11 : « chaque maille du workflow supervisée par un agent qui va juger et faire des recherches pour être réellement à la page […] et tous communiquent ensemble pour une harmonie »)
+
+**Remplace** : « le juge de la planche et de la vidéo voit tout » (31/10). Le sujet, la voix et la publication n'avaient
+aucun juge ; chaque juge ne voyait que son étape ; nos juges ne se comparaient qu'à nos propres règles (h : « si une
+technique 10x mieux existe et qu'il ne l'a pas vue, c'est biaisé »).
+
+| Étape | Juge (Gemini, ≈ 0 token Claude) | Bloque si |
+|---|---|---|
+| 0 Sujet | `python3 tools/juges.py sujet episodes/<id> "titre, mécanisme, enjeu"` : indépendant (ne voit ni le texte ni la note de l'auteur), note la grille §0 lui-même, catalogue, radar | grille < 9, déjà traité, pas de fausse intuition, perte invisible |
+| 1 Texte | `critique_planche.py --texte` (§2 ter) | P0 |
+| 2 Voix | `python3 tools/juges.py voix episodes/<id>` : Gemini ÉCOUTE `voix.mp3` (mots, ligne à retenir appuyée, première phrase, artefacts) ; débit et durée mesurés par le code | P0 ; ligne_cle dite à plat ; > 3,1 mots/s |
+| 4 Planche, 6 Vidéo | `critique_planche.py` (grille §7) | P0 |
+| 6 bis | `python3 tools/juges.py contradicteur episodes/<id> --video <export>` : SANS brief, notre Reel contre un Short d'une chaîne « recette » du radar ; dit lequel il regarde jusqu'au bout et les 3 techniques qui nous manquent (transposables ou non) | jamais (nourrit la veille) |
+| 8 Publication | `python3 tools/juges.py publication episodes/<id>` : contrôles par le code (longueurs, question, « Good to know: », crédit, 4e Short du jour NY, lint) + Gemini (promesse du titre = vidéo, chiffres = texte, exception vraie) | P0 |
+| 9 Stats | `python3 tools/analyste.py` (chaque matin, routine) : % regardé et partages par épisode, **calibrage** de chaque juge (sa note prédit-elle le % regardé ?), bloc de la vue d'ensemble | jamais (renvoie au juge mal calibré) |
+
+**Règles communes** (`tools/bord.py`, `episodes/<id>/bord.jsonl`) :
+1. chaque juge lit les verdicts des étapes d'avant (le juge voix connaît la ligne à retenir et ce que le juge texte a retenu) ;
+2. un défaut est **renvoyé à l'étape qui l'a causé** (`renvoi`), pas à celle qui le voit : `python3 tools/bord.py episodes/<id> --renvois` ;
+3. chaque verdict liste ce qu'il **n'a pas examiné** et l'**écart à la référence externe** (la meilleure pratique qu'on n'utilise pas) ;
+4. tous lisent la même vue d'ensemble (mesurée) et la même référence externe de leur étape (`recherche/veille/REFERENCES.md`) ;
+5. avant `video_validee` : `python3 tools/bord.py episodes/<id> --complet` → COMPLET (sujet, texte, voix, planche, vidéo, publication ok).
+Juge indisponible (code 3) : même règle qu'au §6 (juge Claude) ; pour la voix, Claude n'entend pas : retranscription whisper (V1), le reste en `non_examine`.
+
+**Veille hebdomadaire** (`python3 tools/veille.py`, le mardi après le radar du lundi ; une étape par semaine en rotation :
+sujet, texte, voix, planche, son, publication) : Gemini regarde les Shorts les plus vus des chaînes **virales en
+permanence** (plus haute médiane de vues, `recherche/radar/<date>.json`, section 0 du radar) et ceux qui explosent, décompose
+leur recette élément par élément (transposable chez nous : sans visage, voix IA, 2D ?), balaie les autres étapes en une ligne
+(« une technique 10x ? »), et réécrit la section de l'étape dans `REFERENCES.md`. Deux sorties :
+- **correctifs** évidents : appliqués tout de suite dans ce brief (h 1/11 : « il y a des choses qu'on peut changer même sans
+  attendre les résultats »), chacun **remplace** une règle citée (un ajout pur est refusé : le texte grossissait) ;
+- **essai radical** (personnage, format, structure) : file `recherche/veille/ESSAIS.md`, **un créneau par semaine** (le
+  créneau A du mercredi), `script.json` → `"essai": "<nom>"`, jugé sur les stats contre la médiane de `mesures/analyste.md`
+  après 3 créneaux. Le reste de la chaîne ne change pas pendant l'essai, pour savoir ce qui a joué.
+Budget : Gemini seulement pour les juges ; ≤ 30 k tokens Claude par veille (lire le rapport, appliquer).
 
 ## 7. Grille de contrôle de chaque image clé (P0 = corriger avant le rendu)
 A0. **Image 0 s, sous-titre caché** : on voit le sujet ET la tension, et un texte court lisible sur 360 px (P0, règle 1).

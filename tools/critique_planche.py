@@ -15,6 +15,8 @@ Usage :
   python3 tools/critique_planche.py episodes/<id> [--video export.mp4] --verdict v.json   # enregistrer un verdict Claude
   python3 tools/critique_planche.py episodes/<id> --texte               # AVANT la voix : test du spectateur pressé (1/11),
                                                                         # texte seul, sans image (≈ 0 token Claude)
+Chaque verdict est aussi ajouté au dossier de bord (tools/bord.py : contexte des étapes d'avant, renvoi à l'étape fautive,
+non_examine, ecart_reference).
 Sortie : episodes/<id>/critique_planche.json (ou critique_video.json, critique_texte.json) ; code 0 = ok, 1 = à corriger, 2 = erreur,
 3 = aucun modèle n'a répondu → juge Claude (lire critique_<kind>_a_juger.md, juger, puis --verdict).
 Bascule (31/10) : liste MODELS (quota du jour épuisé ou 404 = modèle sauté tout de suite ; 503 = 1 reprise à 10 s ;
@@ -26,6 +28,9 @@ Boucle prévue (brief §6) : corriger le découpage et relancer, 2 tours au plus
 ok, verdict joint. Clé : en-tête x-goog-api-key injecté par le proxy dans le cloud (GEMINI_API_KEY ailleurs).
 """
 import base64, json, os, re, sys, time, urllib.error, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bord  # dossier de bord commun à tous les juges (1/11)
 
 # Ordre de repli (sondé le 31/10 16:20Z, compte gratuit) : 3.6 / 3.5 / 3-flash-preview répondent ; 3.8 / 3.7 / flash-latest
 # souvent 503 « high demand » ; les « pro » = 429 limite 0 sur le gratuit (retirés : ils faisaient perdre 4,5 min) ;
@@ -70,10 +75,19 @@ C5 The impact: before 8 s there is a concrete consequence you can SEE for your b
    efficiency) without that image = P0.
 C6 The ending: the viewer knows exactly what to do or what to tell someone, stated plainly. An ending that asks the
    viewer to infer the point = P1.
-Use plan = the line number (1-based) and cible = "texte" for every item.
+Use plan = the line number (1-based) and cible = "texte" for every item. If the problem comes from the SUBJECT
+itself (nothing surprising, no stake), use cible = "sujet".
+
+Earlier verdicts in this episode's log (read them; do not repeat a fixed issue):
+{bord.contexte(ep, "texte")}
+What our measured stats say works / does not work (shared by all reviewers):
+{bord.vue_ensemble(1800)}
+Best current practice outside our channel for this step (weekly watch, compare against it):
+{bord.reference("texte")}
 
 Answer ONLY with JSON, in French, no markdown:
 {{"ok": true|false, "note_sur_10": n, "retenu": "your Step 1 sentence (English)",
+{bord.CHAMPS_COMMUNS}
   "idees": ["each distinct idea or number the viewer must hold, one per item"],
   "p0": [{{"plan": n, "probleme": "...", "correction": "rewrite proposal in English", "cible": "texte"}}],
   "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "texte"}}],
@@ -123,9 +137,18 @@ House decisions that are NOT defects (never report them): the final black card "
 owner's explicit choice; the loop is judged between the last shot BEFORE it and the first shot); burned-in subtitles of
 2-3 words; the bottom dark band below the subtitles (platform UI area).
 
+Earlier verdicts in this episode's log (subject, text, voice…): read them; a defect caused upstream keeps its cible
+(texte, voix), it is not a shot problem.
+{bord.contexte(ep, kind)}
+What our measured stats say works / does not work (shared by all reviewers):
+{bord.vue_ensemble(1800)}
+Best current practice outside our channel for this step (weekly watch, compare against it):
+{bord.reference(kind)}
+
 Answer ONLY with JSON, in French, no markdown:
 {{"ok": true|false, "note_sur_10": n,
-  "p0": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte"}}],
+{bord.CHAMPS_COMMUNS}
+  "p0": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte|voix"}}],
   "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte"}}],
   "manques": ["ce qu'il faudrait ajouter, concret"],
   "points_forts": ["..."]}}
@@ -311,6 +334,11 @@ def rendre(ep, eid, kind, v, model, media, duree, usage):
     for x in v.get("manques", []):
         print(f"  MANQUE : {x}")
     print(f"→ {out}")
+    bord.ecrire(ep, kind, v, model)
+    for x in v.get("non_examine", []):
+        print(f"  NON EXAMINÉ : {x}")
+    if v.get("ecart_reference"):
+        print(f"  ÉCART À LA RÉFÉRENCE : {v['ecart_reference']}")
     garder_jeter(ep, kind, v)
     sys.exit(0 if v.get("ok") else 1)
 

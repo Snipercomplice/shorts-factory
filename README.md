@@ -23,6 +23,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 | 6. Montage, son, contrôle | `studio/produce.sh` (rendu + pack son Mixkit + mixage), puis `tools/qa_video.py` (format, durée, −14 LUFS, écran noir, image figée, zone sûre par pixels ; planche 10 i/s seulement si un test échoue) | cloud | **« ok vidéo ép. N »** |
 | 7. Exports | `tools/export.sh` (60 i/s YouTube, 30 i/s autres, TikTok ≤ 9,8 Mo) | cloud ou Mac | — |
 | 8. Publication | Instagram et Facebook par API (`instagram_publish.py`, `facebook_publish.py`) ; YouTube par Upload-Post (`youtube_uploadpost.py`, en attendant l'audit de notre API) ; TikTok : kit prêt à publier ; la question du public part seule en 1er commentaire (YouTube : `youtube_first_comment` d'Upload-Post ; Instagram : API), sans épinglage (aucune API ne le permet) ; les trois partent seuls, **sans le Mac**, par GitHub Actions (`.github/workflows/publier.yml` → `publier_cloud.sh`, toutes les 30 min, jetons en secrets GitHub : [docs/publication_cloud.md](docs/publication_cloud.md)) et, en secours, par la tournée launchd `publier_au_creneau.sh` (synchro main, toutes les 15 min) ; le premier qui passe publie, l'autre voit le verrou `verrou/<id>/<plateforme>` (`verrou.py`) ; `statut.json` fusionnés clé par clé (`fusion_statut.py`) ; changer `publish_at` sur main suffit à déplacer un créneau déjà programmé (`reprogrammer.py` : PATCH Upload-Post, Reel Facebook refait) ; chaque description porte une ligne « Good to know: » avec les exceptions du sujet (`publication.json` → `exceptions`, contrôlé par `lint_episode.py --publication` et le juge) ; corriger `publication.json` sur main suffit à mettre à jour un Reel Facebook ou un Short YouTube déjà envoyé (`maj_descriptions.py` ; YouTube seulement avec le jeton OAuth, légende Instagram non modifiable par l'API) | GitHub Actions, Mac en secours | **« ok vidéo ép. N »** écrit dans `statut.json` |
+| Supervision de chaque étape (1/11) | un juge par étape, tous dans le dossier de bord `episodes/<id>/bord.jsonl` (`tools/bord.py` : chaque juge lit les verdicts d'avant, renvoie le défaut à l'étape qui l'a causé, écrit ce qu'il n'a pas examiné et l'écart à la référence externe) : `tools/juges.py sujet\|voix\|publication\|contradicteur`, `tools/critique_planche.py --texte` / planche / `--video` ; `tools/analyste.py` (stats ↔ notes des juges, bloc de la vue d'ensemble) ; `tools/veille.py` (chaque semaine, une étape comparée aux chaînes virales en permanence du radar → `recherche/veille/REFERENCES.md`, correctifs immédiats, `ESSAIS.md`) | cloud (Gemini) | — |
 | 9. Analyse | relevé automatique `tools/stats_reels.py` (tournée Mac, toutes les heures, 1 h à 8 jours après la sortie : API Instagram insights, API Graph video_insights, yt-dlp pour YouTube → `mesures/stats_reels.csv`) ; skills `analyse-shorts`, `commentaires-short`, `production/suivi_shorts.csv` | Mac / cloud | — |
 
 ## Arborescence
@@ -53,8 +54,10 @@ mesures/          métriques d'usine (tokens, temps, reprises par épisode)
 
 ```bash
 python3 tools/check_script.py episodes/<id>             # 0 ALERTE avant la voix (dont « clarté », brief §2 ter)
+python3 tools/juges.py sujet episodes/<id> "titre, mécanisme, enjeu"  # juge de sujet indépendant, AVANT le texte
 python3 tools/critique_planche.py episodes/<id> --texte  # juge de clarté, texte seul, ok avant la voix
 python3 tools/voix_gemini.py episodes/<id>              # voix.mp3 (YouTube)
+python3 tools/juges.py voix episodes/<id>               # Gemini écoute : mots, ligne à retenir appuyée, débit
 python3 tools/voix_gemini.py episodes/<id> --tiktok     # voix_tiktok.mp3
 git add episodes/<id>/voix.mp3 episodes/<id>/script.json && git commit -m "<id> : voix"
 bash tools/calage.sh demander episodes/<id>             # → tmp/align-<id> ; la tournée Mac cale (≤ 30 min)
@@ -98,7 +101,7 @@ Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie �
 | Pack son v1 : alternatives OpenGameArt | CC0 | oui, sans crédit |
 | faster-whisper (calage) | MIT | oui |
 | openai-whisper (calage de repli dans le cloud, `tools/whisper_cloud/`) | MIT (code et poids) | oui |
-| Gemini vision (juge `tools/critique_planche.py`) | API Google, conditions Gemini API | oui (sortie = verdict texte, rien de publié) |
+| Gemini vision et audio (juges `tools/critique_planche.py`, `tools/juges.py`, `tools/veille.py` : Gemini regarde des Shorts publics par leur URL, rien n'est copié) | API Google, conditions Gemini API | oui (sortie = verdict texte, rien de publié) |
 | Juge de secours OpenAI-compatible (ex. xAI Grok), inactif par défaut | conditions de l'API choisie, clé dans le proxy | oui (verdict texte) ; à vérifier avant activation |
 | Chatterbox (voix de repli) | MIT | oui |
 | Gemini TTS (voix) | conditions de l'API Google | à vérifier avant revente |

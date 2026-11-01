@@ -10,5 +10,6 @@ Mesurer ce qui marche. [← index](INDEX.md)
 | [Bilan à 2 semaines](/mnt/project-files/strategie/bilan_2_semaines.md) | critères fixés avant de publier ; bilan prévu le 06/11 |
 | [Skill analyse-shorts](../.claude/skills/analyse-shorts/SKILL.md) | bilan, diagnostic d'un short faible |
 | [Journal des corrections](../production/analyses/journal_corrections.md) | une ligne par diagnostic et son résultat |
+| [Analyste](../mesures/analyste.md) | `tools/analyste.py` : % regardé et partages ‰ par épisode à H+24, calibrage des juges (leur note prédit-elle le % regardé ?) ; même bloc dans la vue d'ensemble |
 | `mesures/chaine.csv` | coût (tokens, temps, reprises) par épisode |
 | `production/suivi_shorts.csv`, `tools/analyse_suivi.py` | suivi des chiffres |
