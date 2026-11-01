@@ -67,11 +67,15 @@ def signature(p, day_default=True):
         act.add("feux éteints")
     if sc == "cabin":
         act.add("pieds en haut" if _first(p.get("feet"), 0) >= 0.5 else "pieds au sol")
-    if sc == "personnage":   # le narrateur plein cadre (1/11) : chaque pose est un geste
+    if sc == "personnage":   # le narrateur plein cadre (1/11) : chaque pose et chaque action comique est un geste
         for k in p.get("poses") or []:
             act.add("pose:" + str(k.get("pose", "idle")))
-    if isinstance(p.get("perso"), dict):   # médaillon du personnage sur un plan : action nouvelle sur un décor connu
+        for k in p.get("actions") or []:
+            act.add("action:" + str(k.get("action")))
+    if isinstance(p.get("perso"), dict):   # personnage sur un plan (médaillon ou dans la scène) : action nouvelle sur un décor connu
         act.add("perso:" + "+".join(sorted({str(k.get("pose", "idle")) for k in p["perso"].get("poses") or []}) or ["idle"]))
+        for k in p["perso"].get("actions") or []:
+            act.add("action:" + str(k.get("action")))
     if sc == "wheel" and _first(p.get("spin"), 1) == 0:
         act.add("immobile")
     if sc == "top" and p.get("lanes"):

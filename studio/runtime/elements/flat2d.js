@@ -1029,6 +1029,8 @@
     // étiquettes (crème : l'orange est réservé à l'étincelle et à la zone de contact)
     const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.cream, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
     const slow = S("text", { x: 540, y: 300, "text-anchor": "middle", fill: C.cream2, ...font(34, 800), "letter-spacing": 8, opacity: 0 }, g); slow.textContent = "SLOW MOTION";
+    const pass = sh.passenger === false ? 0 : 1;   // `passenger: false` (1/11 soir) : personne dessinée, le siège est libre pour `perso` in_scene (seat)
+    if (!pass) { torso.setAttribute("opacity", 0); legs.setAttribute("opacity", 0); }
     const HIP = [400, 1100];   // bassin sur l'assise, dos (x 325) contre le dossier (x 300-330), tête devant l'appui-tête
     const P = (a, b) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
     const L = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
@@ -1073,7 +1075,7 @@
       const zx = lerp(knee[0], headX, 0.45), zy = lerp(knee[1], headY, 0.45);   // point de contact genou/visage
       zone.setAttribute("cx", zx); zone.setAttribute("cy", zy); zoneRing.setAttribute("cx", zx); zoneRing.setAttribute("cy", zy);
       const zo = fold > 0.6 ? (fold - 0.6) / 0.4 : 0;
-      zone.setAttribute("opacity", zo * 0.35); zoneRing.setAttribute("opacity", zo * (0.7 + 0.3 * Math.sin(t * 18)));
+      zone.setAttribute("opacity", zo * 0.35 * pass); zoneRing.setAttribute("opacity", zo * (0.7 + 0.3 * Math.sin(t * 18)) * pass);
       zoneRing.setAttribute("r", 120 + 16 * Math.sin(t * 18));
       lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
       slow.setAttribute("opacity", sh.slowmo_label_at != null ? prog(t, sh.slowmo_label_at, 0.3) * (0.7 + 0.3 * Math.sin(t * 6)) : 0);
@@ -1479,12 +1481,21 @@
   // ---------------------------------------------------------------- personnage récurrent (1/11, essai radical n° 1, h : « un perso 2D pour créer un lien »)
   // Raton laveur mécano « UH » : dessin original (aucune licence tierce), deux valeurs par matière (fourrure crème 2 +
   // ventre crème, masque et pattes ardoise, salopette brume avec monogramme UH), pas de contour, RIEN d'orange (l'orange
-  // reste à ce qui coûte). Il VIT la scène : il réagit, montre, doute, s'effondre ; la voix reste hors champ (Kore), donc la
-  // bouche n'articule pas, elle exprime (sourire, « o », moue, rictus). Repère local : pieds en (0, 0), tête centre
-  // (0, -760) r 150, mains levées jusqu'à y -960 ; hauteur ≈ 950 px à l'échelle 1. Poses nommées (POSES) interpolées
-  // en 0,35 s (bras avec dépassement), gestes dans le temps (saut, secouer, hocher) comptés depuis l'heure de la pose.
-  // Deux usages : la scène `personnage` (plein cadre : accroche regard caméra, verdict, fin) et `perso` sur n'importe
-  // quel plan (médaillon rond en coordonnées écran, par défaut en bas à gauche, hors zone sûre et hors sous-titres).
+  // reste à ce qui coûte). Il VIT la scène : la voix reste hors champ (Kore), donc la bouche n'articule pas, elle exprime
+  // (sourire, « o », moue, rictus, vague de panique). Repère local : pieds en (0, 0), tête centre (0, -760) r 150, mains
+  // levées jusqu'à y -960 ; hauteur ≈ 950 px à l'échelle 1. Poses nommées (POSES) interpolées en 0,35 s (bras avec
+  // dépassement), gestes dans le temps (saut, secouer, hocher) comptés depuis l'heure de la pose.
+  // HÉROS MUET (h 1/11 16:13Z, carte « Héros muet, gestes drôles » ; écart au viral §4 : le personnage FAIT l'erreur de
+  // l'épisode et la SUBIT en comique) : `actions` [{at, action, dur, dir, dist, liquid, fail_at}] (ACTIONS) pilotent le
+  // corps dans le temps et des effets dessinés par-dessus les poses : slip (glisse, chute sur les fesses, poussière,
+  // étoiles), smoke (bouffée noire au visage, suie, poils roussis, toux), splash (gerbe depuis `dir`, fourrure mouillée,
+  // oreilles basses, frisson, gouttes qui coulent), thrown (projeté de `dist` px vers `dir`, arrêt sec, secousse,
+  // étoiles), sweat (sueur qui gicle, tremblement, pupilles minuscules), pride (fier mains sur les hanches + éclats, puis
+  // choc et affaissement à `fail_at`). États assis : `sit` (par terre, jambes devant) et `seat` (sur un siège, jambes
+  // qui pendent) ; `dir` du personnage = côté vers lequel vont les jambes assises et la glissade.
+  // Trois usages : la scène `personnage` (plein cadre), `perso` en médaillon (coordonnées écran) et `perso.in_scene`
+  // (dessiné DANS la scène, en coordonnées de scène : la caméra le zoome, il a l'échelle du décor ; repères par scène
+  // dans SCENES.md §4).
   const POSES = {
     idle:     { lean: 0,  head: 0,  armL: [-250, -430], armR: [250, -430], browL: 0,   browR: 0,   eye: 1,    pupil: [0, 0],     mouth: "smile", hop: 0 },
     point:    { lean: 4,  head: -6, armL: [-220, -410], armR: [520, -720], browL: -6,  browR: 6,   eye: 1,    pupil: [12, -4],   mouth: "o",     hop: 0 },
@@ -1496,6 +1507,14 @@
     facepalm: { lean: 6,  head: 18, armL: [-250, -430], armR: [70, -820],  browL: 10,  browR: 10,  eye: 0.35, pupil: [0, 10],    mouth: "frown", hop: 0 },
     send:     { lean: 0,  head: -4, armL: [-250, -430], armR: [300, -660], browL: -4,  browR: -4,  eye: 1,    pupil: [0, 0],     mouth: "grin",  hop: 0, prop: "phone" },
     cheer:    { lean: 0,  head: 0,  armL: [-400, -970], armR: [400, -970], browL: -8,  browR: -8,  eye: 1.1,  pupil: [0, 0],     mouth: "grin",  hop: 1 },
+    // poses comiques (1/11 soir) : fier, dégonflé, panique, sonné, moulinets, mains au sol
+    hips:     { lean: -4, head: -12, armL: [-225, -400], armR: [225, -400], browL: -8, browR: -8, eye: 0.14, pupil: [0, 0],   mouth: "grin",  hop: 0 },
+    slump:    { lean: 9,  head: 24,  armL: [-235, -290], armR: [235, -290], browL: 14, browR: 14, eye: 0.5,  pupil: [0, 12],  mouth: "frown", hop: 0, ear: 1 },
+    panic:    { lean: -3, head: 0,   armL: [-125, -690], armR: [125, -690], browL: 16, browR: -16, eye: 1.5, pupil: [0, 0],   mouth: "wavy",  hop: 0, pupilS: 0.55, tremble: 1 },
+    dazed:    { lean: 2,  head: 12,  armL: [-250, -430], armR: [250, -430], browL: 8,  browR: -12, eye: 0.7, pupil: [8, 6],   mouth: "wavy",  hop: 0, stars: 1 },
+    windmill: { lean: -16, head: -8, armL: [-460, -930], armR: [460, -930], browL: 16, browR: -16, eye: 1.5, pupil: [0, -6],  mouth: "o",     hop: 0 },
+    brace:    { lean: -6, head: 10,  armL: [-330, -380], armR: [330, -380], browL: 8,  browR: -12, eye: 0.7, pupil: [8, 6],   mouth: "wavy",  hop: 0, stars: 1 },
+    grit:     { lean: 2,  head: 0,   armL: [-300, -520], armR: [300, -520], browL: -14, browR: 14, eye: 0.6, pupil: [0, 0],   mouth: "teeth", hop: 0 },
   };
   const NUMS = ["lean", "head", "browL", "browR", "eye"];
   const mirrorPose = (p) => ({ ...p, lean: -p.lean, head: -p.head, armL: [-p.armR[0], p.armR[1]], armR: [-p.armL[0], p.armL[1]],
@@ -1509,37 +1528,136 @@
     const since = Math.max(0, t - cur.at), u = i > 0 ? clamp(since / (cur.dur || 0.35)) : 1, uo = ease.out(u), ub = ease.back(u);
     const st = { since, hop: B.hop, shake: B.shake, nod: B.nod, mirror: B.mirror, mouth: u < 0.5 ? A.mouth : B.mouth, prop: u < 0.5 ? A.prop : B.prop,
       wink: u >= 0.5 ? B.wink : A.wink, pupil: [lerp(A.pupil[0], B.pupil[0], uo), lerp(A.pupil[1], B.pupil[1], uo)],
-      armL: [lerp(A.armL[0], B.armL[0], ub), lerp(A.armL[1], B.armL[1], ub)], armR: [lerp(A.armR[0], B.armR[0], ub), lerp(A.armR[1], B.armR[1], ub)] };
+      armL: [lerp(A.armL[0], B.armL[0], ub), lerp(A.armL[1], B.armL[1], ub)], armR: [lerp(A.armR[0], B.armR[0], ub), lerp(A.armR[1], B.armR[1], ub)],
+      pupilS: lerp(A.pupilS ?? 1, B.pupilS ?? 1, uo), stars: (B.stars || 0) * uo, ear: lerp(A.ear || 0, B.ear || 0, uo), tremble: (B.tremble || 0) * uo,
+      sit: 0, seat: 0, kick: 0, soot: 0, wet: 0, push: 0, dust: -1, sweat: 0, sparkle: 0, burst: -1, splash: -1, drip: 0, cough: 0, hopY: 0, jolt: 0, liquid: "water", side: 1 };
     for (const k of NUMS) st[k] = lerp(A[k], B[k], uo);
+    return st;
+  }
+  // ACTIONS : durée de maintien par défaut (`dur`) ; après `dur`, retour à la pose courante en 0,45 s
+  const ACTIONS = { slip: { dur: 2.2 }, smoke: { dur: 4 }, splash: { dur: 4 }, thrown: { dur: 1.6 }, sweat: { dur: 4 }, pride: { dur: 3 } };
+  const LIQUIDS = { water: C.cold, fuel: C.orange, oil: C.night, mud: "#6B4E3D", coffee: "#7A4A22" };
+  // mélange une pose d'action dans l'état courant, avec le poids w
+  function blendPose(st, p, w, ds) {
+    if (w <= 0) return;
+    const P = ds < 0 ? mirrorPose(p) : p;
+    for (const k of NUMS) st[k] = lerp(st[k], P[k], w);
+    st.armL = [lerp(st.armL[0], P.armL[0], w), lerp(st.armL[1], P.armL[1], w)];
+    st.armR = [lerp(st.armR[0], P.armR[0], w), lerp(st.armR[1], P.armR[1], w)];
+    st.pupil = [lerp(st.pupil[0], P.pupil[0], w), lerp(st.pupil[1], P.pupil[1], w)];
+    st.pupilS = lerp(st.pupilS, P.pupilS ?? 1, w);
+    if (w >= 0.5) { st.mouth = P.mouth; st.wink = P.wink; st.prop = P.prop; }
+    st.stars = Math.max(st.stars, (P.stars || 0) * w); st.ear = Math.max(st.ear, (P.ear || 0) * w); st.tremble = Math.max(st.tremble, (P.tremble || 0) * w);
+  }
+  // applique les actions en cours à l'état `st` (u = temps depuis `at` ; hold = 1 pendant l'action, puis fond à 0 en 0,45 s)
+  function applyActions(st, list, t) {
+    for (const k of list || []) {
+      const spec = ACTIONS[k.action];
+      if (!spec) continue;
+      const dur = k.dur ?? spec.dur, u = t - k.at;
+      if (u < 0 || u > dur + 0.5) continue;
+      const ds = (k.dir || "right") === "left" ? -1 : 1, hold = u > dur ? 1 - ease.in(clamp((u - dur) / 0.45)) : 1;
+      st.side = ds;
+      switch (k.action) {
+        case "slip": {   // 0-0,3 moulinets et petit saut ; 0,3-0,55 chute sur les fesses, jambes en l'air ; 0,55 impact : poussière, étoiles
+          if (u < 0.3) { const w = ease.out(u / 0.3); blendPose(st, POSES.windmill, w, 1); st.hopY = -70 * Math.sin(Math.PI * u / 0.3); st.kick = 0.4 * w; }
+          else if (u < 0.55) { const f = ease.in((u - 0.3) / 0.25); blendPose(st, POSES.windmill, 1 - f * 0.6, 1); st.sit = f; st.kick = 0.4 + 0.6 * f; st.lean += -16 * (1 - f); }
+          else { blendPose(st, POSES.brace, Math.min(1, (u - 0.55) / 0.3) * hold, 1); st.sit = hold; st.kick = Math.max(0, 1 - (u - 0.55) / 0.45) * hold;
+            st.dust = u < 1.3 ? (u - 0.55) / 0.75 : -1; st.stars = Math.max(st.stars, hold); st.jolt = u < 0.75 ? Math.sin(Math.PI * (u - 0.55) / 0.2) : 0; }
+          break;
+        }
+        case "smoke": {   // bouffée noire au visage, puis suie et poils roussis ; toux à 0,9 et 1,4 s
+          st.burst = u < 0.7 ? u / 0.7 : -1;
+          st.soot = Math.max(st.soot, clamp(u / 0.3) * hold);
+          if (u < 0.7) blendPose(st, POSES.shock, 0.7 * ease.out(u / 0.25), 1);
+          else { blendPose(st, POSES.dazed, 0.6 * hold, 1); st.stars = 0; }
+          for (const c0 of [0.9, 1.4]) if (u > c0 && u < c0 + 0.25) st.cough = Math.sin(Math.PI * (u - c0) / 0.25);
+          if (st.cough > 0) st.mouth = "o";
+          break;
+        }
+        case "splash": {   // gerbe depuis le côté `dir`, fourrure mouillée, oreilles basses, frisson 1,6 s, gouttes qui coulent
+          st.liquid = k.liquid || "water";
+          st.splash = u < 0.6 ? u / 0.6 : -1;
+          const w = ease.out(clamp(u / 0.4)) * hold;
+          st.wet = Math.max(st.wet, w); st.ear = Math.max(st.ear, w);
+          blendPose(st, u < 0.8 ? POSES.grit : POSES.slump, u < 0.8 ? ease.out(clamp((u - 0.15) / 0.2)) : 0.55 * hold, ds);
+          st.tremble = Math.max(st.tremble, u > 0.3 && u < 1.9 ? w : 0);
+          st.drip = u > 0.35 && u < 2.4 ? 1 : 0;
+          break;
+        }
+        case "thrown": {   // projeté de `dist` px vers `dir` en 0,22 s, bras et tête à la traîne, arrêt sec puis secousse
+          const dist = k.dist ?? 120, p = ease.out(clamp(u / 0.22));
+          st.push += ds * dist * p * hold;
+          const lag = Math.max(0, 1 - u / 0.5);
+          st.lean += -ds * 26 * lag * hold; st.head += -ds * 14 * lag * hold;
+          st.armL = [lerp(st.armL[0], -ds * 420 - 60, lag), lerp(st.armL[1], -800, lag)];
+          st.armR = [lerp(st.armR[0], -ds * 420 + 60, lag), lerp(st.armR[1], -860, lag)];
+          if (u < 0.22) { st.eye = 1.5; st.mouth = "o"; }
+          if (u >= 0.22) { st.jolt = Math.max(st.jolt, Math.exp(-(u - 0.22) * 7) * Math.sin((u - 0.22) * 55) * 1.2); if (u > 0.4) blendPose(st, POSES.dazed, 0.7 * hold, 1); }
+          break;
+        }
+        case "sweat": {   // sueur et panique : mains aux joues, gouttes qui giclent, tremblement, pupilles minuscules
+          blendPose(st, POSES.panic, ease.out(clamp(u / 0.3)) * hold, 1);
+          st.sweat = Math.max(st.sweat, hold);
+          break;
+        }
+        case "pride": {   // fierté ratée : mains sur les hanches + éclats jusqu'à fail_at (défaut at + 1 s) ; puis choc 0,3 s et affaissement
+          const fail = k.fail_at ?? k.at + 1.0;
+          if (t < fail) { blendPose(st, POSES.hips, ease.out(clamp(u / 0.35)), 1); st.sparkle = Math.max(st.sparkle, clamp((u - 0.1) / 0.3)); }
+          else { const v = t - fail;
+            if (v < 0.3) blendPose(st, POSES.shock, 1, 1);
+            else blendPose(st, POSES.slump, ease.io(clamp((v - 0.3) / 0.5)) * hold, 1);
+            if (v < 0.3) { st.sparkle = Math.max(st.sparkle, 1 - v / 0.25); st.hopY = -30 * Math.sin(Math.PI * clamp(v / 0.3)); } }
+          break;
+        }
+      }
+    }
+    return st;
+  }
+  // état complet d'un personnage décrit par `o` ({poses, actions, sit, seat, dir}) à l'instant t
+  function stateAt(o, t) {
+    const st = applyActions(poseState(o.poses, t), o.actions, t);
+    if (o.sit) st.sit = Math.max(st.sit, 1);
+    if (o.seat) st.seat = Math.max(st.seat, 1);
+    st.face = (o.dir || "right") === "left" ? -1 : 1;
     return st;
   }
   // dessine le personnage dans `parent` (repère local) ; `set(t, st, bubble)` le met à jour
   function persoDraw(parent, bubbleParent) {
     const fur = C.cream2, belly = C.cream, dark = C.slate, cloth = C.mist, cloth2 = C.slate2;
     const root = S("g", {}, parent);
-    S("ellipse", { cx: 0, cy: 8, rx: 230, ry: 24, fill: "#000", opacity: 0.3 }, root);
+    const shadow = S("ellipse", { cx: 0, cy: 8, rx: 230, ry: 24, fill: "#000", opacity: 0.3 }, root);
     const body = S("g", {}, root);                                   // tout ce qui respire, saute, penche (pivot : les pieds)
+    const furEls = [], bellyEls = [];
     const tail = S("g", {}, body);                                   // queue rayée derrière : fourrure + anneaux ardoise (pointillé)
     const TAIL = "M-110 -330 C-340 -330 -430 -540 -320 -720";
-    S("path", { d: TAIL, stroke: fur, "stroke-width": 94, "stroke-linecap": "round", fill: "none" }, tail);
+    furEls.push(S("path", { d: TAIL, stroke: fur, "stroke-width": 94, "stroke-linecap": "round", fill: "none" }, tail));
     S("path", { d: TAIL, stroke: dark, "stroke-width": 94, fill: "none", "stroke-dasharray": "56 60", "stroke-dashoffset": -20 }, tail);
-    for (const sx of [-1, 1]) {                                      // jambes (salopette) et bottes ardoise, talons au sol
-      S("path", { d: `M${sx * 72} -340 L${sx * 86} -70`, stroke: cloth, "stroke-width": 96, "stroke-linecap": "round", fill: "none" }, body);
-      S("rect", { x: sx * 86 - 70 + sx * 14, y: -74, width: 150, height: 74, rx: 32, fill: dark }, body);
+    // jambes (salopette) en trois points hanche → genou → pied, et bottes ardoise : debout, assis par terre (`sit`),
+    // assis sur un siège (`seat`, jambes qui pendent) ou en l'air (`kick`, pendant la glissade)
+    const legs = {};
+    for (const side of ["L", "R"]) {
+      const sx = side === "L" ? -1 : 1;
+      const p = S("path", { stroke: cloth, "stroke-width": 96, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, body);
+      const boot = S("rect", { width: 150, height: 74, rx: 32, fill: dark }, body);
+      legs[side] = { p, boot, sx };
     }
-    S("rect", { x: -178, y: -680, width: 356, height: 420, rx: 130, fill: fur }, body);      // buste et épaules
-    S("ellipse", { cx: 0, cy: -600, rx: 112, ry: 96, fill: belly }, body);                  // ventre clair
+    furEls.push(S("rect", { x: -178, y: -680, width: 356, height: 420, rx: 130, fill: fur }, body));      // buste et épaules
+    bellyEls.push(S("ellipse", { cx: 0, cy: -600, rx: 112, ry: 96, fill: belly }, body));                  // ventre clair
     S("rect", { x: -182, y: -520, width: 364, height: 270, rx: 72, fill: cloth }, body);     // salopette
     S("rect", { x: -112, y: -628, width: 224, height: 160, rx: 30, fill: cloth }, body);     // bavette
     S("path", { d: "M-92 -628 L-140 -720 M92 -628 L140 -720", stroke: cloth, "stroke-width": 36, "stroke-linecap": "round", fill: "none" }, body);
     S("rect", { x: -70, y: -440, width: 140, height: 90, rx: 18, fill: cloth2 }, body);      // poche ventrale
     S("path", { d: "M-182 -300 L182 -300", stroke: cloth2, "stroke-width": 8 }, body);
     const mono = S("text", { x: 0, y: -538, "text-anchor": "middle", fill: belly, ...font(60, 900), "letter-spacing": 2 }, body); mono.textContent = "UH";
+    const sootBody = S("g", { opacity: 0 }, body);                   // suie sur la bavette et le ventre (smoke)
+    for (const [cx, cy, r] of [[-40, -640, 44], [60, -590, 38], [-10, -540, 30]]) S("circle", { cx, cy, r, fill: C.night, opacity: 0.55 }, sootBody);
     // bras : du haut des épaules (±150, -600) à la main (patte ardoise) ; le bras droit porte l'outil
     const arms = {};
     for (const side of ["L", "R"]) {
       const sx = side === "L" ? -1 : 1;
       const a = S("path", { stroke: fur, "stroke-width": 68, "stroke-linecap": "round", fill: "none" }, body);
+      furEls.push(a);
       const hand = S("circle", { r: 42, fill: dark }, body);
       arms[side] = { a, hand, sx };
     }
@@ -1552,13 +1670,16 @@
     S("rect", { x: -70, y: -230, width: 140, height: 250, rx: 22, fill: C.night }, phone);
     S("rect", { x: -56, y: -206, width: 112, height: 196, rx: 10, fill: belly }, phone);
     S("path", { d: "M-30 -130 L30 -130 L30 -90 L-30 -90 Z M-30 -70 L30 -70 L30 -30 L-30 -30 Z", fill: C.slate2, opacity: 0.6 }, phone);
-    // tête : oreilles, crâne, masque, yeux, sourcils, museau, nez, bouche
+    // tête : oreilles (groupes : elles tombent quand il est mouillé ou dégonflé), crâne, masque, yeux, sourcils, museau, nez, bouche
     const head = S("g", {}, body);
+    const ears = {};
     for (const sx of [-1, 1]) {
-      S("path", { d: `M${sx * 40} -110 L${sx * 118} -225 L${sx * 150} -92 Z`, fill: fur }, head);
-      S("path", { d: `M${sx * 66} -124 L${sx * 112} -192 L${sx * 128} -110 Z`, fill: dark }, head);
+      const e = S("g", {}, head);
+      furEls.push(S("path", { d: `M${sx * 40} -110 L${sx * 118} -225 L${sx * 150} -92 Z`, fill: fur }, e));
+      S("path", { d: `M${sx * 66} -124 L${sx * 112} -192 L${sx * 128} -110 Z`, fill: dark }, e);
+      ears[sx] = e;
     }
-    S("circle", { r: 150, fill: fur }, head);
+    furEls.push(S("circle", { r: 150, fill: fur }, head));
     S("path", { d: "M-148 -14 C-118 -72 -42 -74 0 -40 C42 -74 118 -72 148 -14 C150 44 104 76 62 66 C32 60 10 44 0 32 C-10 44 -32 60 -62 66 C-104 76 -150 44 -148 -14 Z", fill: dark }, head);
     const eyes = {};
     for (const side of ["L", "R"]) {
@@ -1567,9 +1688,10 @@
       const pupil = S("circle", { r: 15, fill: C.night }, g);
       const hi = S("circle", { r: 5, fill: belly }, g);
       const brow = S("path", { d: "M-34 -58 L34 -58", stroke: fur, "stroke-width": 12, "stroke-linecap": "round" }, head);
+      furEls.push(brow);
       eyes[side] = { g, pupil, hi, brow, sx };
     }
-    S("ellipse", { cx: 0, cy: 74, rx: 78, ry: 58, fill: belly }, head);
+    bellyEls.push(S("ellipse", { cx: 0, cy: 74, rx: 78, ry: 58, fill: belly }, head));
     S("circle", { cx: 0, cy: 54, r: 18, fill: C.night }, head);
     S("circle", { cx: -6, cy: 48, r: 5, fill: belly, opacity: 0.7 }, head);
     const mouths = {
@@ -1578,7 +1700,28 @@
       o: S("ellipse", { cx: 0, cy: 108, rx: 15, ry: 20, fill: C.night }, head),
       flat: S("path", { d: "M-26 104 L26 104", stroke: C.night, "stroke-width": 9, "stroke-linecap": "round" }, head),
       frown: S("path", { d: "M-32 114 Q0 88 32 114", stroke: C.night, "stroke-width": 9, "stroke-linecap": "round", fill: "none" }, head),
+      wavy: S("path", { d: "M-36 106 Q-27 92 -18 106 T0 106 T18 106 T36 106", stroke: C.night, "stroke-width": 9, "stroke-linecap": "round", fill: "none" }, head),
+      teeth: S("g", {}, head),
     };
+    S("rect", { x: -38, y: 90, width: 76, height: 30, rx: 9, fill: C.night }, mouths.teeth);
+    S("rect", { x: -30, y: 98, width: 60, height: 12, rx: 3, fill: belly }, mouths.teeth);
+    S("path", { d: "M-15 98 L-15 110 M0 98 L0 110 M15 98 L15 110", stroke: C.night, "stroke-width": 3 }, mouths.teeth);
+    const sootHead = S("g", { opacity: 0 }, head);                   // suie sur le visage + poils roussis dressés
+    for (const [cx, cy, r] of [[-62, -44, 46], [70, 18, 40], [-6, 96, 34], [96, -70, 26]]) S("circle", { cx, cy, r, fill: C.night, opacity: 0.55 }, sootHead);
+    S("path", { d: "M-70 -136 L-96 -214 M-28 -148 L-34 -236 M22 -148 L36 -232 M66 -134 L96 -206", stroke: dark, "stroke-width": 9, "stroke-linecap": "round", fill: "none" }, sootHead);
+    // effets (par-dessus le corps) : poussière aux pieds, étoiles autour de la tête, sueur, éclats, gerbe, bouffée, gouttes, toux
+    const fx = S("g", {}, root);
+    const fxr = HF.rng(41);
+    const dust = Array.from({ length: 7 }, () => S("circle", { fill: C.cream, opacity: 0 }, fx));
+    const STAR = "M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6 Z";
+    const stars = Array.from({ length: 3 }, () => S("path", { d: STAR, fill: "#FFE9A8", opacity: 0 }, fx));
+    const sweat = Array.from({ length: 5 }, () => S("path", { d: "M0 -16 C9 -5 11 4 7 11 C3 18 -3 18 -7 11 C-11 4 -9 -5 0 -16 Z", fill: C.cold, opacity: 0 }, fx));
+    const sparkle = Array.from({ length: 5 }, () => S("path", { d: "M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7 Z", fill: belly, opacity: 0 }, fx));
+    const splashDrops = Array.from({ length: 18 }, () => ({ el: S("circle", { opacity: 0 }, fx), oy: fxr() * 420 - 210, v: 0.8 + fxr() * 0.45, r: 9 + fxr() * 12 }));
+    const splat = S("circle", { fill: "none", "stroke-width": 16, opacity: 0 }, fx);
+    const burst = Array.from({ length: 11 }, () => ({ el: S("circle", { fill: "#1A1D22", opacity: 0 }, fx), a: fxr() * 6.28, d: 120 + fxr() * 220, r: 1 + fxr() * 0.8 }));
+    const drips = Array.from({ length: 6 }, () => ({ el: S("ellipse", { rx: 10, ry: 26, opacity: 0 }, body), x: fxr() * 300 - 150, ph: fxr() }));
+    const cough = Array.from({ length: 3 }, () => S("circle", { fill: "#1A1D22", opacity: 0 }, fx));
     // bulle (« ? », « ! » ou 1-2 mots) au-dessus de la tête, centrée, encre nuit sur crème ; `bubbleParent` permet de la
     // dessiner hors du rond du médaillon (elle dépasse du cercle)
     const bub = S("g", { opacity: 0 }, bubbleParent || root);
@@ -1586,25 +1729,38 @@
     S("path", { d: "M-20 -1000 L50 -930 L60 -1000 Z", fill: belly }, bub);
     const bubTxt = S("text", { x: 0, y: -1032, "text-anchor": "middle", fill: C.night, ...font(104, 900) }, bub);
     const P = (a, b) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+    const L2 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+    let lastTint = "";
     return {
       root,
       set(t, st, bubble) {
         const blink = ((t * 1000 + 700) % 3300) < 110 ? 0.08 : 1;                       // clignement toutes les 3,3 s
         const breath = 1 + 0.012 * Math.sin(t * 2.4);
         const h = st.hop && st.since < 0.55 ? -120 * Math.sin(Math.PI * clamp(st.since / 0.55)) : 0;   // petit saut à la pose
-        const squash = st.hop && st.since > 0.55 && st.since < 0.75 ? 1 - 0.08 * Math.sin(Math.PI * (st.since - 0.55) / 0.2) : 1;
-        body.setAttribute("transform", `translate(0 ${h}) rotate(${st.lean}) scale(1 ${breath * squash})`);
-        tail.setAttribute("transform", `rotate(${4 * Math.sin(t * 1.7)} -110 -330)`);
+        const squash = (st.hop && st.since > 0.55 && st.since < 0.75 ? 1 - 0.08 * Math.sin(Math.PI * (st.since - 0.55) / 0.2) : 1) * (1 - 0.08 * Math.max(0, st.jolt));
+        const dy = 300 * clamp(st.sit) + 270 * clamp(st.seat);                              // assis : le corps descend, les jambes se replient
+        const trem = st.tremble ? 4 * Math.sin(t * 60) * st.tremble : 0;
+        body.setAttribute("transform", `translate(${(st.push || 0) + trem + 10 * st.jolt} ${h + (st.hopY || 0) + dy}) rotate(${st.lean}) scale(1 ${breath * squash})`);
+        shadow.setAttribute("cx", (st.push || 0) * 0.9); shadow.setAttribute("rx", 230 + 90 * st.sit + 40 * st.seat);
+        tail.setAttribute("transform", `rotate(${4 * Math.sin(t * 1.7) - 30 * st.sit - 50 * st.seat} -110 -330)`);
         const shake = st.shake && st.since < 1.3 ? 14 * Math.sin(st.since * 21) * Math.exp(-st.since * 2.2) : 0;
         const nod = st.nod && st.since < 1.2 ? 26 * Math.abs(Math.sin(st.since * 9)) * Math.exp(-st.since * 2.4) : 0;
-        head.setAttribute("transform", `translate(0 ${-760 + nod + 6 * Math.sin(t * 2.4)}) rotate(${st.head + shake})`);
+        head.setAttribute("transform", `translate(0 ${-760 + nod + 6 * Math.sin(t * 2.4) + 18 * st.cough}) rotate(${st.head + shake + 6 * st.jolt + 10 * st.cough})`);
+        for (const sx of [-1, 1]) ears[sx].setAttribute("transform", `rotate(${sx * 38 * clamp(st.ear)} ${sx * 95} -100)`);
+        const f = st.face || 1;
         for (const side of ["L", "R"]) {
+          const lg = legs[side], sx = lg.sx, hip = [sx * 72, -340];
+          let knee = L2([sx * 80, -205], [sx * 40 + f * 150, -330], st.sit), foot = L2([sx * 86, -70], [sx * 40 + f * 300, -372 + sx * 10], st.sit);
+          knee = L2(knee, [sx * 40 + f * 200, -330], st.seat); foot = L2(foot, [sx * 40 + f * 230, -60 + sx * 10], st.seat);
+          knee = L2(knee, [sx * 40 + f * 120, -480], st.kick); foot = L2(foot, [sx * 40 + f * 280, -600 + sx * 30], st.kick);
+          lg.p.setAttribute("d", `M${hip[0]} ${hip[1]} L${knee[0]} ${knee[1]} L${foot[0]} ${foot[1]}`);
+          lg.boot.setAttribute("x", foot[0] - 75 + sx * 10); lg.boot.setAttribute("y", foot[1] - 4);
           const ar = arms[side], hx = st["arm" + side][0], hy = st["arm" + side][1];
           ar.a.setAttribute("d", P([ar.sx * 150, -600], [hx, hy]));
           ar.hand.setAttribute("cx", hx); ar.hand.setAttribute("cy", hy);
           const e = eyes[side], open = clamp(st.eye * blink * (st.wink && ((side === "R") !== !!st.mirror) ? 0.08 : 1), 0.06, 1.6);
           e.g.setAttribute("transform", `translate(${e.sx * 58} 0) scale(${Math.min(1.25, Math.max(1, st.eye))} ${open})`);
-          e.pupil.setAttribute("cx", st.pupil[0]); e.pupil.setAttribute("cy", st.pupil[1]);
+          e.pupil.setAttribute("cx", st.pupil[0]); e.pupil.setAttribute("cy", st.pupil[1]); e.pupil.setAttribute("r", 15 * (st.pupilS ?? 1));
           e.hi.setAttribute("cx", st.pupil[0] - 5); e.hi.setAttribute("cy", st.pupil[1] - 6);
           e.brow.setAttribute("transform", `translate(${e.sx * 58} ${-6 * Math.abs(st["brow" + side]) / 10}) rotate(${e.sx * -st["brow" + side]})`);
         }
@@ -1613,21 +1769,50 @@
         wrench.setAttribute("opacity", st.prop === "wrench" ? 1 : 0);
         phone.setAttribute("opacity", st.prop === "phone" ? 1 : 0);
         for (const k in mouths) mouths[k].setAttribute("opacity", k === st.mouth ? 1 : 0);
+        // suie et fourrure mouillée : recolorer seulement quand ça change
+        const tint = `${st.soot.toFixed(2)}|${st.wet.toFixed(2)}`;
+        if (tint !== lastTint) {
+          lastTint = tint;
+          const f1 = mix(mix(fur, "#3A3C40", 0.6 * st.soot), C.mist, 0.4 * st.wet), b1 = mix(mix(belly, "#5A5C60", 0.5 * st.soot), C.fog, 0.35 * st.wet);
+          for (const el of furEls) el.setAttribute(el.tagName === "path" && el.getAttribute("fill") === "none" ? "stroke" : "fill", f1);
+          for (const el of bellyEls) el.setAttribute("fill", b1);
+          sootHead.setAttribute("opacity", st.soot); sootBody.setAttribute("opacity", st.soot);
+        }
+        // effets
+        dust.forEach((d, i) => { const p = st.dust, on = p >= 0 && p <= 1; d.setAttribute("opacity", on ? 0.85 * (1 - p) : 0);
+          if (on) { const sx = i % 2 ? 1 : -1, k = 0.6 + (i / 7) * 0.8; d.setAttribute("cx", sx * (50 + 240 * p * k)); d.setAttribute("cy", -10 - 90 * p * (1 - p) * k - 20 * (i % 3)); d.setAttribute("r", 14 + 44 * p * k); } });
+        stars.forEach((s, i) => { s.setAttribute("opacity", clamp(st.stars)); if (st.stars > 0) { const a = t * 4.2 + i * 2.094;
+          s.setAttribute("transform", `translate(${(st.push || 0) + 200 * Math.cos(a)} ${-1050 + dy + 60 * Math.sin(a)}) scale(${0.8 + 0.3 * Math.sin(a * 2)})`); } });
+        sweat.forEach((d, i) => { if (!st.sweat) { d.setAttribute("opacity", 0); return; } const sx = i % 2 ? 1 : -1, p = ((t * 1.7 + i * 0.21) % 1);
+          d.setAttribute("opacity", st.sweat * (1 - p)); d.setAttribute("transform", `translate(${(st.push || 0) + sx * (140 + 150 * p)} ${-760 + dy - 60 - 160 * p + 300 * p * p}) scale(${1.2 - 0.4 * p})`); });
+        sparkle.forEach((s, i) => { s.setAttribute("opacity", clamp(st.sparkle) * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.3))); if (st.sparkle > 0) { const a = i * 1.257 + 0.4;
+          s.setAttribute("transform", `translate(${(st.push || 0) + 270 * Math.cos(a)} ${-760 + dy - 60 + 180 * Math.sin(a)}) scale(${1.0 + 0.8 * clamp(st.sparkle) * (0.7 + 0.3 * Math.sin(t * 7 + i))})`); } });
+        const liq = LIQUIDS[st.liquid] || C.cold, ds = st.side || 1;
+        splashDrops.forEach((d) => { const p = st.splash >= 0 ? st.splash * d.v : -1, on = p >= 0 && p <= 1; d.el.setAttribute("opacity", on ? 0.9 * (1 - p * 0.6) : 0);
+          if (on) { d.el.setAttribute("fill", liq); d.el.setAttribute("cx", ds * (560 - 760 * p)); d.el.setAttribute("cy", -700 + d.oy - 180 * p + 420 * p * p + dy); d.el.setAttribute("r", d.r); } });
+        { const p = st.splash >= 0 ? (st.splash - 0.35) / 0.65 : -1, on = p >= 0 && p <= 1; splat.setAttribute("opacity", on ? 0.5 * (1 - p) : 0);
+          if (on) { splat.setAttribute("stroke", liq); splat.setAttribute("cx", (st.push || 0)); splat.setAttribute("cy", -600 + dy); splat.setAttribute("r", 120 + 320 * p); } }
+        burst.forEach((b) => { const p = st.burst, on = p >= 0 && p <= 1; b.el.setAttribute("opacity", on ? 0.8 * (1 - p) : 0);
+          if (on) { b.el.setAttribute("cx", Math.cos(b.a) * b.d * p); b.el.setAttribute("cy", -760 + dy + Math.sin(b.a) * b.d * p - 160 * p); b.el.setAttribute("r", (20 + 80 * p) * b.r); } });
+        drips.forEach((d) => { if (!st.drip) { d.el.setAttribute("opacity", 0); return; } const p = ((t * 0.9 + d.ph) % 1);
+          d.el.setAttribute("fill", liq); d.el.setAttribute("opacity", 0.8 * st.wet * (1 - p)); d.el.setAttribute("cx", d.x); d.el.setAttribute("cy", -720 + 640 * p); });
+        cough.forEach((c, i) => { const k = st.cough; c.setAttribute("opacity", k > 0 ? 0.6 * (1 - k) : 0);
+          if (k > 0) { c.setAttribute("cx", f * (60 + 150 * k + 30 * i)); c.setAttribute("cy", -660 + dy - 40 * k + 20 * i); c.setAttribute("r", 12 + 26 * k); } });
         let bo = 0;
         if (bubble) {
           const w = Math.max(200, 60 + 58 * bubble.text.length);
           bubBox.setAttribute("width", w); bubBox.setAttribute("x", -w / 2); bubTxt.textContent = bubble.text;
           bubTxt.setAttribute("font-size", bubble.text.length > 2 ? 64 : 104);
           bo = prog(t, bubble.at, 0.3, ease.back) * (bubble.out != null ? 1 - prog(t, bubble.out, 0.2, ease.in) : 1);
-          bub.setAttribute("transform", `translate(0 -1000) scale(${bo}) translate(0 1000)`);
+          bub.setAttribute("transform", `translate(${st.push || 0} ${-1000 + dy}) scale(${bo}) translate(0 1000)`);
         }
         bub.setAttribute("opacity", bo > 0.02 ? 1 : 0);
       },
     };
   }
   const bubbleAt = (list, t) => (list || []).find((b) => t >= b.at && (b.out == null || t < b.out + 0.2));
-  // scène plein cadre : le personnage debout au centre (pieds (540, 1420) : tout le corps dans la zone sûre à s 1), sol, regard caméra ; `poses`, `bubble`,
-  // `x`, `y`, `s`. Sur `paper`, un rond nuit derrière lui (sinon la fourrure crème se perd dans le papier).
+  // scène plein cadre : le personnage debout au centre (pieds (540, 1420) : tout le corps dans la zone sûre à s 1), sol, regard caméra ; `poses`, `actions`, `bubble`,
+  // `x`, `y`, `s`, `sit`, `seat`, `dir`. Sur `paper`, un rond nuit derrière lui (sinon la fourrure crème se perd dans le papier).
   function personnage(g, sh) {
     backdrop(g, sh);
     const x = sh.x ?? 540, y = sh.y ?? 1420, s = sh.s ?? 1;
@@ -1635,12 +1820,16 @@
     else S("rect", { x: -400, y, width: 1880, height: 1100, fill: sh.day ? DAY.walk : C.slate }, g);
     const who = persoDraw(g);
     who.root.setAttribute("transform", `translate(${x} ${y}) scale(${s})`);
-    return (t) => who.set(t, poseState(sh.poses, t), bubbleAt(sh.bubble, t));
+    return (t) => who.set(t, stateAt(sh, t), bubbleAt(sh.bubble, t));
   }
-  // médaillon sur n'importe quel plan (coordonnées écran) : `perso: {at, out, poses, bubble, x, y, s, badge}` ;
-  // défaut en bas à gauche (200, 1150), rayon 170 : hors bande droite, au-dessus des sous-titres (y 1330+), sous l'indicateur
-  function persoOverlay(g, sh) {
-    const o = sh.perso, x = o.x ?? 200, y = o.y ?? 1150, s = o.s ?? 0.34, badge = o.badge !== false, R = 170;
+  // `perso` sur n'importe quel plan : `{at, out, poses, actions, bubble, x, y, s, badge, in_scene, sit, seat, dir}` ;
+  // médaillon (défaut en bas à gauche (200, 1150), rayon 170 : hors bande droite, au-dessus des sous-titres, sous
+  // l'indicateur) ; `badge: false` = posé en coordonnées écran ; `in_scene: true` (1/11 soir) = dessiné DANS la scène,
+  // en coordonnées de scène (pieds en (x, y) sur le sol du décor, `s` à l'échelle du décor) : la caméra le cadre et le zoome
+  // comme le reste, `flip` le retourne avec le décor. Repères par scène : SCENES.md §4.
+  function persoOverlay(g, sh, inScene) {
+    const o = sh.perso, badge = !inScene && o.badge !== false, R = 170;
+    const x = o.x ?? (inScene ? 540 : 200), y = o.y ?? (inScene ? 1420 : 1150), s = o.s ?? (inScene ? 0.5 : 0.34);
     const lay = S("g", {}, g);
     const pop = S("g", {}, lay);
     if (badge) {
@@ -1662,7 +1851,7 @@
       const k = prog(t, t0, 0.4, ease.back) * (o.out != null ? 1 - prog(t, o.out, 0.25, ease.in) : 1);
       lay.setAttribute("display", k > 0.01 ? "inline" : "none");
       pop.setAttribute("transform", `translate(${x} ${cy}) scale(${k}) translate(${-x} ${-cy})`);
-      who.set(t, poseState(o.poses, t), bubbleAt(o.bubble, t));
+      who.set(t, stateAt(o, t), bubbleAt(o.bubble, t));
     };
   }
 
@@ -1679,13 +1868,15 @@
         // (chacun retourné autour de son propre centre) ; la caméra garde les coordonnées de la scène non retournée
         const inner = sh.flip ? S("g", { transform: "translate(1080 0) scale(-1 1)" }, cam) : cam;
         const draw = KINDS[sh.kind](inner, sh);
+        // personnage DANS la scène (1/11 soir) : dessiné dans le repère de la caméra, avant le retournement des textes
+        const whoIn = sh.perso && sh.perso.in_scene ? persoOverlay(inner, sh, true) : null;
         if (sh.flip) for (const tx of [...inner.querySelectorAll("text")]) {
           const w = document.createElementNS("http://www.w3.org/2000/svg", "g");
           tx.parentNode.insertBefore(w, tx); w.appendChild(tx);
           w.style.transformBox = "fill-box"; w.style.transformOrigin = "center"; w.style.transform = "scaleX(-1)";
         }
         const look = ambiance(g, sh);   // `tint` et `weather` : en coordonnées écran, au-dessus de la scène
-        const who = sh.perso ? persoOverlay(g, sh) : null;   // médaillon du personnage (1/11), au-dessus de tout le plan
+        const who = whoIn || (sh.perso ? persoOverlay(g, sh, false) : null);   // médaillon du personnage (1/11), au-dessus de tout le plan
         return { sh, g, cam, draw, look, who, end };
       });
       const over = S("g", {}, svg);

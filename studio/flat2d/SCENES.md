@@ -28,7 +28,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | le liquide transmet la pression, les freins chauffent, le liquide bout, la pédale s'enfonce sans freiner | `brakefluid` | schéma : pédale → maître-cylindre → conduite → étrier orange sur le disque ; disque qui rougit, bulles de vapeur qui remontent la conduite, pédale contre le tablier |
 | suivre une voiture de nuit, ne pas la voir (feux arrière éteints, feux de jour à l'avant), la découvrir trop tard, freiner | `rear` | vue arrière de nuit, route en perspective, silhouette noire, feux arrière on/off, lueur des DRL devant, feux stop |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
-| regarder le spectateur, montrer, s'étonner, douter, dire non, acquiescer, réparer, s'effondrer, envoyer, fêter | `personnage` | le narrateur récurrent plein cadre : raton laveur mécano « UH » (1/11, essai radical n° 1), poses nommées, bulle « ? » / « ! » ; sur tout autre plan : `perso` = médaillon rond qui réagit (voir §4) |
+| faire l'erreur et la subir : glisser et tomber, se faire noircir de fumée, éclabousser, projeter contre le siège, suer de panique, frimer puis se dégonfler ; regarder le spectateur, montrer, douter, envoyer | `personnage` | le héros muet plein cadre : raton laveur mécano « UH » (1/11), poses nommées + `actions` comiques, bulle « ? » / « ! » ; sur tout autre plan : `perso` DANS la scène (`in_scene`, à l'échelle du décor) ou en médaillon (voir §4) |
 | (fin) | `endcard` | carton noir « FOLLOW FOR MORE! » ou carte « REMEMBER » (`fin.type: "carte"`, ép. 12), ajouté par `fin`, jamais écrit à la main |
 
 Une scène qui manque = **une scène neuve par épisode, pas plus**, codée par Fable dans `flat2d.js`, ajoutée ici et
@@ -178,32 +178,68 @@ s'écrasent, plus de pression (`sink_label` « TO THE FLOOR », y 380, remplace 
 (« 400°F », à gauche du disque). `paper: true` conseillé (schéma) ; nuit et jour vérifiés. Cadrer `x 540 y 900 s 1,0` (tout),
 `x 700 y 800 s 1,5` (les bulles). Ne bouge pas seul : deux clés de caméra.
 
-### `personnage` : le narrateur récurrent, raton laveur mécano « UH » (1/11, essai radical n° 1)
-h (1/11) : « on ajoutera un perso 2D pour créer un lien » ; contradicteur ép. 21 : Zack D. Films se regarde jusqu'au bout « pour
-son histoire et son personnage ». Dessin original (aucune licence) : fourrure crème 2, ventre crème, masque et pattes ardoise,
-salopette brume avec le monogramme **UH**, queue rayée ; **rien d'orange** (l'orange reste à ce qui coûte). Il VIT la scène :
-il réagit à ce que la voix dit, la **voix reste hors champ** (Kore), la bouche exprime sans articuler. Il cligne, respire, la
-queue bouge : jamais figé. `poses` `[{at, pose, dir, dur}]` (transition 0,35 s, bras avec dépassement) : `idle` (regard caméra,
-sourire), `point` (bras tendu vers `dir` right/left, bouche « o »), `shock` (petit saut, bras en l'air, yeux grands), `think`
-(main au menton, regard en l'air), `no` (secoue la tête, sourcils froncés), `yes` (hoche, rictus), `wrench` (clé à molette
-levée, clin d'œil), `facepalm` (main sur le visage, tête basse), `send` (téléphone tendu), `cheer` (bras en l'air, rictus).
-`bubble` `[{at, out, text}]` : bulle centrée au-dessus de la tête (« ? », « ! » ou 1-2 mots ≤ 10 caractères). `x` (540), `y`
-(1420 = pieds, le sol commence là), `s` (1). Fond nuit ou jour (sol) ; sur `paper`, un rond nuit derrière lui.
-Repères : tête centre (540, 660) r 150, mains levées y ≈ 450, bulle y 270-430 ; cadrer `x 540 y 960 s 1,0` (en pied),
-`x 540 y 740 s 1,5` (buste), `x 560 y 660 s 2,2` (visage) ; **avec une bulle : s ≤ 1,2 et indicateur à gauche** (230, 360).
-Ne bouge pas seul (deux clés caméra ou deux poses). Une pose par phrase au plus, calée sur le mot qui la motive.
+### `personnage` : le héros muet, raton laveur mécano « UH » (1/11 ; actions comiques 1/11 soir)
+h (1/11) : « on ajoutera un perso 2D pour créer un lien » ; puis (16:13Z, carte « Héros muet, gestes drôles ») : « soit il fait
+plus de gestes drôles, soit il parle, pas un entre-deux » → **muet, voix Kore hors champ, gestes**. Écart au viral du 1/11 :
+0 humour en 22 épisodes, partages 0,7 ‰ ; chez Zack D. Films un personnage FAIT l'erreur et la SUBIT à l'écran ; le
+raton laveur de l'ép. 22 regardait (facepalm), il ne faisait rien. Dessin original (aucune licence) : fourrure crème 2,
+ventre crème, masque et pattes ardoise, salopette brume avec le monogramme **UH**, queue rayée ; **rien d'orange** (l'orange
+reste à ce qui coûte). Il cligne, respire, la queue bouge : jamais figé. La bouche exprime sans articuler.
 
-**`perso` sur n'importe quel plan** (paramètre commun, coordonnées écran) : `"perso": {at, out, poses, bubble, x, y, s, badge}` :
-médaillon rond (r 170, nuit 2, liseré crème) par défaut en bas à gauche (200, 1150) à `s` 0,34, hors bande droite et au-dessus
-des sous-titres ; la bulle dépasse du rond. `badge: false` : le personnage posé dans le décor (`street` : `x` 760 `y` 1420
-`s` 0,55, debout sur le trottoir à côté de la voiture ; `rear` : en haut à droite (880, 560) en médaillon). Entrée et sortie
-en « pop » (0,4 s). Règle de l'essai : UNE variable change = le personnage ; le reste du découpage reste celui de la chaîne.
-**Dosage** (juge Gemini sur la planche d'essai, 1/11 : « les Shorts mécaniques viraux montrent tout de suite la pièce ou
-l'action, pas une mascotte sur fond neutre ») : le mécanisme reste à l'image ; `personnage` plein cadre au plus 2 plans par
-épisode (la question ou le verdict en bulle, et la fin `send`), le reste en `perso` posé DANS la scène (`badge: false`) ou en
-médaillon ; à 0 s l'image choc du sujet est là, le personnage y réagit. Une bulle ne couvre jamais le visage : s ≤ 1,2.
-`plans_vus.py` compte chaque pose (`pose:shock`, `perso:no+think`) comme un geste nouveau.
-Vérifié le 1/11 sur une copie de l'ép. 21 (planche 15 images nuit / jour / papier, médaillon, debout dans `street`).
+**Poses** `[{at, pose, dir, dur}]` (transition 0,35 s, bras avec dépassement) : `idle` (regard caméra, sourire), `point`
+(bras tendu vers `dir`, bouche « o »), `shock` (petit saut, bras en l'air, yeux grands), `think` (main au menton), `no`
+(secoue la tête), `yes` (hoche, rictus), `wrench` (clé à molette, clin d'œil), `facepalm`, `send` (téléphone tendu), `cheer`
+(bras en l'air) ; comiques : `hips` (fier, mains sur les hanches, menton levé, yeux fermés), `slump` (dégonflé, bras pendants,
+oreilles basses), `panic` (mains aux joues, pupilles minuscules, bouche en vague, tremble), `dazed` (sonné, étoiles), `grit`
+(dents serrées). `bubble` `[{at, out, text}]` : « ? », « ! » ou 1-2 mots ≤ 10 caractères.
+
+**Actions** `[{at, action, dur, dir, dist, liquid, fail_at}]` : le corps et des effets dessinés dans le temps, par-dessus
+les poses ; après `dur`, retour à la pose en 0,45 s. C'est là que le héros **subit** :
+
+| action | ce qu'on voit | réglages | `dur` |
+|---|---|---|---|
+| `pride` | mains sur les hanches, menton levé, éclats autour de la tête ; à `fail_at` (défaut `at` + 1 s) : sursaut, puis il se dégonfle (bras pendants, oreilles basses, moue) | `fail_at` = le mot qui le contredit | 3 |
+| `slip` | moulinets des bras (0,3 s), chute sur les fesses jambes en l'air (0,25 s), poussière aux pieds, étoiles qui tournent ; reste assis jusqu'à `dur` puis se relève | `dir` = côté où partent les jambes | 2,2 |
+| `splash` | gerbe de gouttes venue du côté `dir`, éclat sur le ventre, fourrure mouillée, oreilles basses, frisson 1,6 s, gouttes qui coulent | `liquid` water (cyan) / fuel (orange = ce qui coûte) / oil (nuit) / mud / coffee | 4 |
+| `smoke` | bouffée noire au visage (0,7 s), suie sur le museau et la bavette, poils roussis dressés, fourrure grise, deux toux (bouffées) | — | 4 |
+| `thrown` | projeté de `dist` px (120, échelle locale) vers `dir` en 0,22 s, bras et tête à la traîne, arrêt sec, secousse, étoiles | `dir`, `dist` ; dans un siège : `dir` right = vers le tableau de bord | 1,6 |
+| `sweat` | mains aux joues, gouttes de sueur qui giclent des deux côtés, tremblement, pupilles minuscules, bouche en vague | — | 4 |
+
+États assis : `sit: true` (par terre, jambes devant vers `dir`), `seat: true` (sur un siège, jambes qui pendent) ; les
+actions les respectent (il peut être projeté assis, suer assis). Vérifié le 1/11 soir sur une planche de 22 images
+(station × 3, street, cabin, rain, cutaway, plein cadre) : les six actions se lisent texte caché.
+
+**Recette comique d'un épisode** (brief §4.6) : (1) il fait l'erreur du sujet avec assurance (`pride`, ou `wrench` / `yes`)
+DANS la scène ; (2) sur le mot du chiffre ou de la conséquence, il la subit (`slip` / `splash` / `smoke` / `thrown`) ; (3)
+`dazed` ou `sweat` le temps que la voix explique ; (4) fin `send` ou `cheer`. Une chute au moins par épisode ; la conséquence
+vraie (fumée, compteur $, distance) reste à l'image, le gag ne la remplace pas ; jamais de mot dans sa bouche.
+
+**Trois usages.** (a) Scène `personnage` plein cadre : `x` (540), `y` (1420 = pieds), `s` (1) ; fond nuit, jour ou `paper`
+(rond nuit derrière lui). Repères : tête centre (540, 660) r 150, mains levées y ≈ 450, bulle y 270-430 ; cadrer `x 540 y 960
+s 1,0` (en pied), `x 540 y 740 s 1,5` (buste), `x 560 y 660 s 2,2` (visage) ; avec une bulle : s ≤ 1,2, indicateur à gauche
+(230, 360). Assis (`sit`) : le corps descend de 300 px × s, cadrer y 1050.
+(b) **`perso.in_scene: true` (1/11 soir) : DANS la scène**, coordonnées de scène, pieds en (`x`, `y`) sur le sol du décor,
+`s` à l'échelle du décor ; la caméra le cadre et le zoome, `flip` le retourne avec le décor (et inverse `dir` à l'écran).
+Repères par scène (vérifiés sur la planche du 1/11 soir) :
+
+| scène | où il tient debout | `s` | notes |
+|---|---|---|---|
+| `station` | devant la voiture `x 600 y 1200` ; ou devant la pompe `x 300` (il cache alors le compteur $ : seulement si le compteur n'est pas le sujet) | 0,36-0,38 | `splash` fuel `dir right` quand il est à gauche de la trappe ; `slip` sur la flaque |
+| `street` | derrière le pot d'échappement `x car_x - 70, y 1430` (la voiture à `car_x`, pot en `car_x + 36`) | 0,42 | `smoke` au `smoke_at` : la fumée lui arrive au visage |
+| `cabin` | sur le siège `x 380 y 1090`, `seat: true`, `dir right`, avec `passenger: false` sur le plan | 0,6 | `thrown dir right dist 90` au `crash_at` ; pieds qui pendent (il est petit dans le siège, c'est voulu) |
+| `rain` | sur la route à gauche du pneu `x 130 y 1120` | 0,6 | `splash dir right` : les jets du pneu l'arrosent ; proportion comique assumée (il est à côté d'un pneu géant) |
+| `cutaway` | derrière la voiture `x 120 y 1236` | 0,45 | `sweat` quand le moteur chauffe ; devant le capot = x > 940, interdit (bande droite) |
+| `road` | seulement voiture ARRÊTÉE (après `brake_at`) : `x car_x - 60, y 1430` | 0,3 | sinon le décor défile sous ses pieds ; en roulant, médaillon |
+| `pedal`, `wheel`, `brakefluid`, `graph`, `flow`, `top`, `rear`, `steering` | pas de sol à sa taille : médaillon (`badge` par défaut) ou `badge: false` en coordonnées écran | 0,34 | la réaction suffit (shock, dazed, sweat en médaillon) |
+
+(c) Médaillon (défaut) : rond nuit r 170, liseré crème, en bas à gauche (200, 1150) à `s` 0,34, hors bande droite et
+au-dessus des sous-titres ; la bulle dépasse du rond ; `badge: false` : posé en coordonnées écran. Entrée et sortie en
+« pop » (0,4 s). Règle de l'essai : UNE variable change = le personnage ; le reste du découpage reste celui de la chaîne.
+**Dosage** (juge Gemini 1/11 : « les Shorts mécaniques viraux montrent tout de suite la pièce ou l'action, pas une mascotte
+sur fond neutre ») : le mécanisme reste à l'image ; `personnage` plein cadre au plus 2 plans par épisode (la ligne à
+retenir en bulle, et la fin), le reste `in_scene` ou en médaillon ; à 0 s l'image choc du sujet est là, le personnage y vit.
+Une bulle ne couvre jamais le visage : s ≤ 1,2. `plans_vus.py` compte chaque pose (`pose:shock`, `perso:no+think`) et
+chaque action (`action:slip`) comme un geste nouveau. Juge planche : grille §7 O « drôle ? » (`drole` 0/1/2).
 
 ### `rear` : vue arrière de nuit, feux arrière (31/10)
 On suit une voiture de nuit, route en perspective (point de fuite (540, 760)), voiture centrée en (540, 1120). `tail` keys
@@ -236,7 +272,7 @@ gore), `catch_at` (pieds au sol : le sac reçoit torse et tête proprement), `la
 DOWN », crème), `slowmo_label_at` (« SLOW MOTION »). Une seule chose orange : l'étincelle (0,16 s) puis la zone de
 contact. Repères : hanche (400, 1100), trappe (965, 1030), sac gonflé (780, 820) ; cadrer `x 560-620 y 950-1000
 s 1,0-1,15` (zoom lent vers le sac). Deux plans types : pieds en haut (`feet` 1, crash → fire → fold) et pieds au sol
-(`feet` 0, crash → fire → catch). Sons automatiques : choc sur `crash_at`, « pouf » sur `fire_at`.
+(`feet` 0, crash → fire → catch). Sons automatiques : choc sur `crash_at`, « pouf » sur `fire_at`. `passenger: false` (1/11 soir) : pas de passager dessiné, le siège est libre pour le raton laveur (`perso` in_scene, §4).
 
 ### Recette « duvetnomade » (ép. 12, fiche `recherche/2026-10-30_reference_motion2d_duvetnomade.md`)
 - **Trou dessiné à 0 s** : chrono `watch` avec un premier run `{at: 0, from: 0, to: 0, dur: 0.05, label: "? s"}`, rempli

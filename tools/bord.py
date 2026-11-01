@@ -56,7 +56,7 @@ def ecrire(ep, etape, v, juge):
              "ok": bool(v.get("ok")), "note": v.get("note_sur_10"), "retenu": v.get("retenu"),
              "defauts": defauts, "non_examine": v.get("non_examine", []),
              "ecart_reference": v.get("ecart_reference", ""), "resume": v.get("resume", "")}
-    for k in ("grille", "mesures", "choix"):
+    for k in ("grille", "mesures", "choix", "prevision", "drole"):
         if k in v:
             ligne[k] = v[k]
     with open(chemin(ep), "a", encoding="utf-8") as f:
@@ -76,6 +76,8 @@ def contexte(ep, avant=None):
         s = f"- {e}: {'OK' if v['ok'] else 'NOT OK'}, {v.get('note')}/10"
         if v.get("retenu"):
             s += f"; what a viewer remembered: \"{v['retenu']}\""
+        if isinstance(v.get("prevision"), dict):
+            s += f"; forecast: {v['prevision'].get('pct_regarde')} % watched, {v['prevision'].get('partages_pm')} ‰ shares"
         for x in v.get("defauts", [])[:4]:
             s += f"\n    {x['niveau'].upper()} (fix at: {x['renvoi']}): {x['probleme']}"
         out.append(s)
@@ -106,7 +108,15 @@ def reference(etape, max_chars=1500):
 
 CHAMPS_COMMUNS = """  "non_examine": ["what you could NOT check with what you received (e.g. sound, motion between frames, facts)"],
   "ecart_reference": "the best current practice you know for THIS step (top viral Shorts, best creators) that this
-     episode does not use, in one sentence; write \\"none known\\" only if you truly know nothing better","""
+     episode does not use, in one sentence; write \\"none known\\" only if you truly know nothing better",
+  "prevision": {"pct_regarde": n, "partages_pm": n},"""
+# Prévision (1/11 soir, écart au viral §4 point 4) : chaque juge annonce le % regardé moyen et les partages pour 1 000 vues
+# qu'il attend sur Instagram à H+24 ; l'analyste les compare aux vrais chiffres (tools/analyste.py, « Prévisions des
+# juges ») pour calibrer chaque juge. Une note ne vaudra une probabilité de viralité qu'une fois ρ ≥ 0,6 sur ~20 épisodes.
+PREVISION_DOC = """"prevision" = your FORECAST for this episode on Instagram at H+24, as it stands now: pct_regarde = average
+share of the video watched, in % (our median so far 46 %, best 72 %, worst 31 %); partages_pm = shares per 1,000 views
+(our median 0.7, best 3.3; Reels that break out of the first batch sit at 10-30). Commit to numbers: they are compared
+with the real stats to calibrate you. Do not hedge them to the median."""
 
 
 def renvois(ep):
