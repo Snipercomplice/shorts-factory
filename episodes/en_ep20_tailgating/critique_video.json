@@ -1,0 +1,35 @@
+{
+ "ok": false,
+ "note_sur_10": 7.5,
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Au plan 1, les feux stop de la voiture de devant ne s'allument/flashent pas en rouge alors que le voiceover dit explicitement 'Brake lights flash ahead at sixty'.",
+   "correction": "Faire clignoter/allumer les feux stop arrières en rouge intense sur la voiture de tête dès 0.5s.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 11,
+   "probleme": "Sur le dernier plan (28.5s-29.5s), la phrase parle de lire les 'bumper stickers at sixty', mais la vue reste en plan large sans aucun détail visible sur le pare-chocs.",
+   "correction": "Ajouter un léger zoom ou un sticker stylisé lisible sur le pare-chocs de la voiture précédente.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Allumage net et clignotant des feux stop au tout premier plan pour capter immédiatement l'attention du scroller."
+ ],
+ "points_forts": [
+  "Le visuel de réaction du pied suspendu au-dessus de la pédale avec le chrono de 1.5 s est très explicite.",
+  "Le comparatif des deux voies côte à côte (trop près vs 3 secondes) au plan 6 illustre parfaitement le propos.",
+  "Excellente boucle visuelle entre le premier et le dernier plan."
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "/tmp/tmpfl_cn9k8/contact.jpg",
+  "secondes": 26.9,
+  "tokens_gemini": 5521,
+  "date": "2026-11-01T07:44:04Z"
+ }
+}

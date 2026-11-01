@@ -1,0 +1,743 @@
+{
+ "id": "en_ep20_tailgating",
+ "title": "How close is too close at 60?",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "brake": {
+   "at": 0,
+   "out": {
+    "line": "partage",
+    "offset": -0.2
+   },
+   "hide": [
+    {
+     "at": {
+      "line": "chiffre",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "mecanisme",
+      "offset": -0.1
+     }
+    },
+    {
+     "at": {
+      "line": "ligne",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "cadeau",
+      "offset": -0.1
+     }
+    }
+   ],
+   "keys": [
+    {
+     "at": 0,
+     "x": 150,
+     "y": 470,
+     "s": 0.8
+    }
+   ],
+   "press": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": {
+      "word": "half",
+      "line": "preuve",
+      "end": true
+     },
+     "v": 1,
+     "dur": 0.3
+    }
+   ],
+   "label": [
+    {
+     "at": 0,
+     "text": "OFF"
+    },
+    {
+     "at": {
+      "word": "half",
+      "line": "preuve",
+      "end": true
+     },
+     "text": "ON"
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "word": "same",
+     "line": "pari",
+     "offset": -0.15
+    },
+    "text": "TOO CLOSE AT 60?",
+    "ink": "orange",
+    "x": 540,
+    "y": 470,
+    "size": 66
+   },
+   {
+    "at": {
+     "word": "same",
+     "line": "pari"
+    },
+    "out": {
+     "line": "preuve",
+     "offset": -0.15
+    },
+    "text": "SAME BRAKES?",
+    "ink": "cream",
+    "x": 560,
+    "y": 720,
+    "size": 64
+   },
+   {
+    "at": {
+     "word": "gap",
+     "line": "ligne"
+    },
+    "out": {
+     "line": "objection",
+     "offset": -0.15
+    },
+    "text": "THE GAP IS FOR YOUR BRAIN",
+    "ink": "cream",
+    "x": 540,
+    "y": 330,
+    "size": 56
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "road",
+    "speed": 700,
+    "gap": 900,
+    "lead_stop_at": {
+     "word": "flash",
+     "line": "hook"
+    },
+    "car_scale": 0.62,
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 1330,
+      "s": 0.62
+     },
+     {
+      "at": 0.05,
+      "x": 600,
+      "s": 0.7,
+      "dur": 2.6
+     }
+    ],
+    "lead_dec": 80,
+    "day": true
+   },
+   {
+    "at": {
+     "line": "pari",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 800,
+    "dec": 900,
+    "y_obs": 520,
+    "y_start": 1500,
+    "brake_at": {
+     "word": "road",
+     "line": "pari"
+    },
+    "label_y": 1250,
+    "label_at": {
+     "word": "stops",
+     "line": "pari"
+    },
+    "lanes": [
+     {
+      "x": 540,
+      "w": 460,
+      "mode": "abs",
+      "label": "YOUR BET",
+      "size": 56
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1100,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "stop",
+       "line": "pari"
+      },
+      "x": 540,
+      "y": 1000,
+      "s": 1.12,
+      "dur": 1.4
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "preuve",
+     "offset": -0.1
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "word": "half",
+       "line": "preuve",
+       "end": true
+      },
+      "v": 1,
+      "dur": 0.2
+     }
+    ],
+    "lift_at": [
+     {
+      "line": "preuve",
+      "offset": -0.1
+     }
+    ],
+    "lift_dur": 2.4,
+    "lift_label": "1.5 SECONDS",
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "second",
+       "line": "preuve"
+      },
+      "x": 600,
+      "y": 980,
+      "s": 1.12,
+      "dur": 1.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "chiffre",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "SECONDS →",
+    "y_label": "FEET",
+    "band": {
+     "at": {
+      "word": "thirty",
+      "line": "chiffre"
+     },
+     "label": "130 FT · ZERO BRAKING",
+     "right": true
+    },
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.02
+       ],
+       [
+        0.5,
+        0.42
+       ],
+       [
+        1.0,
+        0.84
+       ]
+      ],
+      "color": "orange",
+      "width": 14,
+      "draw_at": {
+       "word": "sixty",
+       "line": "chiffre"
+      },
+      "dur": 1.8,
+      "ease": "lin",
+      "label": "NO BRAKES YET",
+      "lx": -560,
+      "ly": 100,
+      "label_at": {
+       "word": "zero",
+       "line": "chiffre"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "hundred",
+       "line": "chiffre"
+      },
+      "x": 560,
+      "y": 920,
+      "s": 1.06,
+      "dur": 1.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "speed": 700,
+    "gap": 900,
+    "lead_stop_at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "brake_at": {
+     "word": "start",
+     "line": "mecanisme"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 1330,
+      "s": 0.66
+     },
+     {
+      "at": {
+       "word": "gone",
+       "line": "mecanisme"
+      },
+      "x": 620,
+      "y": 1340,
+      "s": 0.76,
+      "dur": 1.2
+     }
+    ],
+    "lead_dec": 90,
+    "dec": 900,
+    "day": true
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 800,
+    "dec": 900,
+    "y_obs": 520,
+    "y_start": 1500,
+    "brake_at": {
+     "word": "gap",
+     "line": "ligne"
+    },
+    "label_y": 1250,
+    "label_at": {
+     "word": "brain",
+     "line": "ligne"
+    },
+    "lanes": [
+     {
+      "x": 310,
+      "w": 360,
+      "mode": "lock",
+      "label": "TOO CLOSE",
+      "size": 48
+     },
+     {
+      "x": 690,
+      "w": 360,
+      "mode": "abs",
+      "label": "3 SECONDS",
+      "size": 48
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1000,
+      "s": 0.95
+     },
+     {
+      "at": {
+       "word": "brain",
+       "line": "ligne"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.02,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "objection",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "turn": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "word": "phone",
+       "line": "objection"
+      },
+      "v": -8,
+      "dur": 0.4
+     }
+    ],
+    "label": "BZZZ",
+    "label_at": {
+     "word": "phone",
+     "line": "objection"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "phone",
+       "line": "objection"
+      },
+      "x": 540,
+      "y": 880,
+      "s": 1.12,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "phone",
+     "line": "objection",
+     "offset": -0.1
+    },
+    "kind": "phone",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "buzzes",
+       "line": "objection"
+      },
+      "x": 540,
+      "y": 860,
+      "s": 1.3,
+      "dur": 0.8
+     }
+    ],
+    "send_at": {
+     "line": "cadeau",
+     "offset": 0.5
+    },
+    "day": true
+   },
+   {
+    "at": {
+     "line": "cadeau",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "speed": 500,
+    "gap": 860,
+    "car_scale": 0.42,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1300,
+      "s": 0.6
+     },
+     {
+      "at": {
+       "word": "runway",
+       "line": "cadeau"
+      },
+      "x": 560,
+      "y": 1300,
+      "s": 0.64,
+      "dur": 1.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "phone",
+    "paper": true,
+    "send_at": {
+     "word": "send",
+     "line": "partage",
+     "offset": 0.6
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "partage"
+      },
+      "x": 540,
+      "y": 860,
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "bumper",
+     "line": "partage",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "speed": 700,
+    "gap": 900,
+    "car_scale": 0.62,
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 1330,
+      "s": 0.62
+     },
+     {
+      "at": 0.05,
+      "x": 600,
+      "s": 0.7,
+      "dur": 2.6
+     }
+    ],
+    "lead_dec": 80,
+    "lead_stop_at": {
+     "word": "bumper",
+     "line": "partage"
+    },
+    "day": true
+   },
+   {
+    "at": {
+     "line": "partage",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "THE GAP IS\nFOR YOUR BRAIN.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk188_echoes_0-45s",
+   "peak_in_file": 18,
+   "peak_at": {
+    "word": "hundred",
+    "line": "chiffre"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "hundred",
+    "line": "chiffre",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 28.0,
+    "gain": 0.1
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "stops",
+     "line": "pari",
+     "offset": 0.2
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "pop",
+    "at": {
+     "line": "preuve",
+     "offset": -0.1
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "chime",
+    "at": {
+     "word": "thirty",
+     "line": "chiffre"
+    },
+    "gain": 0.7,
+    "file": "ui_page_chime"
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "start",
+     "line": "mecanisme"
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "brain",
+     "line": "ligne",
+     "offset": 0.2
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "line": "cadeau",
+     "offset": 0.55
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "send",
+     "line": "partage",
+     "offset": 0.65
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "hundred",
+     "line": "chiffre",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "hundred",
+     "line": "chiffre",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 32.06,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
