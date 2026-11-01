@@ -78,7 +78,7 @@ def traiter(ep, essai):
                 print(f"{eid} : Reel Facebook programmé non supprimé ({code} {txt}), laissé tel quel"); continue
             s.setdefault("facebook_ancien", []).append(s.pop("facebook_id"))
             pl.pop("facebook")
-            verrou.liberer(eid, "facebook")  # sinon facebook_publish.py croirait le Reel encore programmé (verrou « fait »)
+            verrou.liberer(verrou.cle(ep), "facebook")  # cle() : avec le suffixe -v<n> de version_publication  # sinon facebook_publish.py croirait le Reel encore programmé (verrou « fait »)
         change = True
     if change:
         s["plateformes"] = pl
