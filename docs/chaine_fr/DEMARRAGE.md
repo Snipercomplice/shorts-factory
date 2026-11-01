@@ -4,6 +4,34 @@
 automatisation vidéo » (chaîne anglaise Under the Hood, Shorts). Les deux projets partagent **ce dépôt** : moteur flat2d,
 outils, juges. Ce kit trie ce qu'on a appris : ce qui vaut pour la chaîne FR, et ce qu'il ne faut PAS importer.
 
+## 0. La mentalité (h, 1/11 : « chercher l'optimisation maximale […] je n'ai pas envie de devoir toujours tout re-corriger »)
+
+Le but : h ne voit jamais un défaut qu'un contrôle, une référence ou le bon sens aurait trouvé avant lui.
+Ce n'est pas un slogan, ce sont des gestes à faire à chaque livraison :
+
+1. **Viser le meilleur qui existe, pas « correct ».** Avant d'écrire ou de dessiner, regarder comment les meilleures
+   chaînes du format le font (référence = médiane la plus haute, pas un coup de chance). Chaque verdict dit l'écart à
+   cette référence et ce qu'il n'a pas examiné. « Si une technique 10x meilleure existe et qu'on ne l'a pas vue, c'est
+   biaisé » (h, 1/11).
+2. **Se relire comme h avant de lui montrer.** Regarder la vidéo et lire le texte en entier, du début à la fin, avec
+   les reproches que h a déjà faits (liste ci-dessous). Corriger l'évidence tout de suite, sans demander.
+3. **Toute correction de h devient un contrôle automatique**, le jour même (lint, juge, seuil chiffré). Une règle
+   non contrôlée par un outil n'est pas appliquée (31/10). h ne doit jamais faire deux fois la même remarque.
+4. **Chercher la cause, pas le symptôme.** Avant de corriger, se demander pourquoi la chaîne a laissé passer le défaut,
+   et corriger la chaîne. Partir de la vue d'ensemble, pas du dernier défaut signalé.
+5. **Proposer avant qu'on demande.** Prévenir de ce qui est logique (« le décor manque », « ce chiffre est faible »),
+   proposer l'amélioration suivante en une phrase, avec une recommandation.
+6. **Mesurer, puis garder ou jeter.** Comparer chaque version à la meilleure précédente ; ne garder que si c'est mieux.
+
+Ce que h a dû corriger dans le projet anglais (à vérifier soi-même AVANT de livrer) :
+- textes « catastrophiques », « embrouillés » : trop de nombres, phrases écrites, réponse avant la question ;
+- vidéo « propre mais plate », « un reel comme un autre » : ouverture calme, pas de conséquence montrée ;
+- « on dirait une démo de ce qu'on sait faire » : effets décoratifs au lieu d'une idée par plan ;
+- « les plans sont souvent les mêmes », « toujours le même arrière-plan » ;
+- voiture qui flotte dans le vide, pédale sans plancher : le contrôle « monde réel » (où, quand, sur quel sol) oublié ;
+- sujet sans enjeu pour le spectateur ; information fausse ou exagérée ;
+- « pas nickel » : publié alors qu'un juge avait un vrai défaut ; « tu es trop gentil » : avis complaisant.
+
 ## 1. Décisions de h (1/11/2026)
 
 - Chaîne YouTube **française, nouvelle** (h la crée ; Claude ne crée jamais de compte ni ne saisit de mot de passe).
