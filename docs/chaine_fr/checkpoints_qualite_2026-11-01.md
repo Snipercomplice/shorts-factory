@@ -220,3 +220,16 @@ qui n'a pas encore son outil est marqué « à écrire » ci-dessus ; la carte e
 - S34 = S12 (critères de crédibilité des 15-18 ans : sources visibles, erreurs relevées en commentaires, indépendance).
 - S35 [vidIQ : descriptions](https://vidiq.com/vi/blog/post/youtube-video-descriptions/).
 - S36 [vidIQ : durée moyenne regardée](https://vidiq.com/blog/post/average-view-duration/) (15-30 min : 30-45 % regardé = bon ; ~60 % à 30 s = bon).
+
+## 14. Ajouts du benchmark (1/11, 22:00Z ; détail et sources : `benchmark_depots_chaines_2026-11-01.md`)
+
+| # | Contrôle | Seuil | Qui | Outil | Preuve |
+|---|---|---|---|---|---|
+| 1.7 | Outlier de référence nommé (vidéo à 3-10 × la médiane de sa chaîne FR) et **un seul** élément changé ; chaîne source monétisée depuis ≥ 1 an | 1 outlier, 1 élément, écrits dans `sujets/longues_fr.md` | code (`outliers.py --long`) + h | B6 | Forbes 9/2026, OutlierKit |
+| 1.8 | Titre et miniature décidés **avant** le texte : 30 titres en 10 min → 4-5 retenus ; 3 concepts de miniature différents ; « sans titre clair, pas de vidéo » | fichiers `titres.md`, `miniatures/` avant `script.json` | h | gabarit | Galloway, Colin et Samir |
+| 2.13 | Texte en deux colonnes voix / image dès l'écriture ; ouverture et relances : ≤ 5 mots sans image nouvelle ; ailleurs ≤ 12 | lint « mots par plan » | code | `check_script.py --long` | Phil Edwards |
+| 2.14 | **Bloquant.** Le narrateur ne se présente jamais comme une personne ni un expert ; tout conseil santé, argent ou droit est attribué à une autorité **dans la même phrase** ; mots interdits « je suis », « en tant que », « mon expérience », « je te conseille » | 0 occurrence ; 100 % des conseils attribués | code + juge | `check_script.py --long` (liste `persona_interdite`) | règle YouTube du 13/7/2026 (persona IA « expert ») |
+| 7.6 | Note prédite /10 avant mise en ligne (clic, % à 30 s, durée regardée), comparée à J+7 | 3 nombres dans `bord.jsonl` | session + h | `bord.py` | Colin et Samir |
+| 8.7 | Titre ou miniature en « trois paliers » ou « contre » quand le sujet s'y prête ; marque discrète (police, couleur), pas de logo | choix noté | h | — | Colin et Samir, Galloway |
+| 9.5 | Lancement avec 3 vidéos prêtes ; ensuite 1 par semaine ; jamais 2 le même jour | calendrier | h | `sujets/longues_fr.md` | Colin et Samir, OutlierKit, règle « inauthentique » |
+| 10.5 | Un format se juge après 20-30 vidéos ; une variable changée par vidéo ; ne jamais supprimer une vidéo signalée pendant un recours | journal | session + h | `journal.md` | OutlierKit, ScaleLab |
