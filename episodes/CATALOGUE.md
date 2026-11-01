@@ -54,18 +54,17 @@ _Généré par `python3 tools/sujets.py --table` depuis `sujets/file_sujets.json
 
 | Rang | Sujet (id) | Type | S | E | D | I | H | Score | État | Raton laveur / remarque |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Your puffy coat is loosening your seatbelt (`coat`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | ÉLIGIBLE | le raton s'attache fièrement en doudoune énorme (pride), au choc la doudoune s'aplatit et il est projeté (thrown) |
-| 2 | Driving school taught you 10 and 2. It can break your face. (`hands1002`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | ÉLIGIBLE | le raton tient le volant à 10 h et 2 h, très droit (pride), le sac sort et ses propres poings le frappent (thrown + dazed) |
-| 3 | Reclining your seat on a road trip is the most dangerous nap (`reclined`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | ÉLIGIBLE | le raton s'allonge siège couché pour dormir, au freinage il glisse sous la ceinture (slip) |
-| 4 | The 3,000-mile oil change is a myth your dad still pays for (`oil3000`) | mythe_argent | 3 | 3 | 3 | 2 | 2 | 14 | ÉLIGIBLE | le raton verse fièrement de l'huile neuve tous les trois jours, l'huile lui gicle dessus et les billets s'envolent (splash oil) |
-| 5 | Your phone won't blow up the gas pump. Your jacket might. (`phonepump`) | danger_corps | 3 | 2 | 2 | 3 | 3 | 14 | À ESPACER | P6 trop proche des ép. [22] |
-| 6 | Hazard lights in the rain make you harder to read (`hazards`) | danger_corps | 2 | 3 | 3 | 3 | 2 | 14 | À ESPACER | P6 trop proche des ép. [21] |
-| 7 | Put gas in a diesel? Don't turn the key (`wrongfuel`) | usure_voiture | 2 | 3 | 2 | 3 | 3 | 13 | À ESPACER | P6 trop proche des ép. [22] |
-| 8 | Hot water on a frozen windshield: the crack you pay for (`windshield`) | usure_voiture | 2 | 3 | 3 | 3 | 3 | 14 | ATTEND SCÈNE | scène : windshield : pare-brise givré vu de face, eau qui fume, fissure qui court depuis un impact (`crack_at`) |
-| 9 | Driving with the tailgate down burns more gas (`tailgate`) | mythe_argent | 3 | 2 | 3 | 3 | 2 | 14 | ATTEND SCÈNE | scène : pickup : pickup de profil, bulle d'air qui tourne dans la benne, filets d'air, hayon qui s'ouvre (`tailgate_at`) |
-| 10 | Driving on empty is cooking your fuel pump (`lowfuel`) | usure_voiture | 2 | 3 | 3 | 2 | 2 | 12 | ATTEND SCÈNE | scène : tank : réservoir de voiture en coupe, pompe immergée qui chauffe quand le niveau baisse (`level_at`) |
-| 11 | You paid for nitrogen. Air is already 78% nitrogen. (`nitrogen`) | mythe_argent | 3 | 2 | 2 | 2 | 2 | 12 | REFUSÉ | P2 grille 9/12 < 10 |
-| 12 | Topping off after the click pays for gas you never get (`topoff`) | mythe_argent | 2 | 1 | 2 | 3 | 3 | 12 | REFUSÉ | P2 grille 8/12 < 10; P2 E = 1 < 2; P3 perte pas visible à 0 s |
+| 1 | The 3,000-mile oil change is a myth your dad still pays for (`oil3000`) | mythe_argent | 3 | 3 | 3 | 2 | 2 | 14 | ÉLIGIBLE | le raton verse fièrement de l'huile neuve tous les trois jours, l'huile lui gicle dessus et les billets s'envolent (splash oil) |
+| 2 | Driving school taught you 10 and 2. It can break your face. (`hands1002`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | À ESPACER | P6 trop proche des ép. ['coat'] |
+| 3 | Reclining your seat on a road trip is the most dangerous nap (`reclined`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | À ESPACER | P6 trop proche des ép. ['coat'] |
+| 4 | Your phone won't blow up the gas pump. Your jacket might. (`phonepump`) | danger_corps | 3 | 2 | 2 | 3 | 3 | 14 | À ESPACER | P6 trop proche des ép. [22] |
+| 5 | Hazard lights in the rain make you harder to read (`hazards`) | danger_corps | 2 | 3 | 3 | 3 | 2 | 14 | À ESPACER | P6 trop proche des ép. [21] |
+| 6 | Put gas in a diesel? Don't turn the key (`wrongfuel`) | usure_voiture | 2 | 3 | 2 | 3 | 3 | 13 | À ESPACER | P6 trop proche des ép. [22] |
+| 7 | Hot water on a frozen windshield: the crack you pay for (`windshield`) | usure_voiture | 2 | 3 | 3 | 3 | 3 | 14 | ATTEND SCÈNE | scène : windshield : pare-brise givré vu de face, eau qui fume, fissure qui court depuis un impact (`crack_at`) |
+| 8 | Driving with the tailgate down burns more gas (`tailgate`) | mythe_argent | 3 | 2 | 3 | 3 | 2 | 14 | ATTEND SCÈNE | scène : pickup : pickup de profil, bulle d'air qui tourne dans la benne, filets d'air, hayon qui s'ouvre (`tailgate_at`) |
+| 9 | Driving on empty is cooking your fuel pump (`lowfuel`) | usure_voiture | 2 | 3 | 3 | 2 | 2 | 12 | ATTEND SCÈNE | scène : tank : réservoir de voiture en coupe, pompe immergée qui chauffe quand le niveau baisse (`level_at`) |
+| 10 | You paid for nitrogen. Air is already 78% nitrogen. (`nitrogen`) | mythe_argent | 3 | 2 | 2 | 2 | 2 | 12 | REFUSÉ | P2 grille 9/12 < 10 |
+| 11 | Topping off after the click pays for gas you never get (`topoff`) | mythe_argent | 2 | 1 | 2 | 3 | 3 | 12 | REFUSÉ | P2 grille 8/12 < 10; P2 E = 1 < 2; P3 perte pas visible à 0 s |
 
 Ce que nos stats disent des types de sujets :
 
