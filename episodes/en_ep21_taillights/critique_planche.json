@@ -1,0 +1,42 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "p0": [
+  {
+   "plan": 6,
+   "probleme": "Les plans 5 et 6 utilisent un cadrage et une illustration identiques (volant et mains), ce qui viole la règle B (deux images voisines ne doivent pas se ressembler).",
+   "correction": "Changer le plan 6 pour un gros plan sur le tableau de bord rétroéclairé afin d'illustrer la phrase « A bright dash proves nothing ».",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 7,
+   "probleme": "La voix dit « check your reflection in a shop window », mais la scène montre une route sombre sans aucune vitrine ni reflet (non-respect du verbe de la voix / test monde réel).",
+   "correction": "Ajouter la vitrine d'un magasin de nuit avec le reflet des feux arrière de la voiture.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 8,
+   "probleme": "Les plans 7 et 8 utilisent la même vue arrière exacte, ce qui crée une répétition de cadrage en fin de vidéo.",
+   "correction": "Modifier le plan 8 vers une vue de trois-quarts arrière s'éloignant pour dynamiser la fin et boucler avec le plan 1.",
+   "cible": "decoupage"
+  }
+ ],
+ "manques": [
+  "Décor de vitrine de magasin avec reflet au plan 7",
+  "Gros plan distinct du tableau de bord au plan 6"
+ ],
+ "points_forts": [
+  "Fil rouge clair et bien respecté (feux arrière éteints au début, allumés après l'évocation de la règle 2021)",
+  "Excellentes notes d'exception dans la description",
+  "Sous-titres bien positionnés dans la zone sûre"
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "/mnt/project-files/videos/en_ep21_taillights/planche.png",
+  "secondes": 17.2,
+  "tokens_gemini": 5545,
+  "date": "2026-11-01T07:19:15Z"
+ }
+}
