@@ -16,7 +16,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 | Étape | Outil | Où ça tourne | Validation humaine |
 |---|---|---|---|
 | 1. Choisir un sujet | `episodes/CATALOGUE.md` d'abord (ce qui est déjà dit, classement par la grille de partage du brief §0, ≥ 9/12), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` ; tendances de la semaine : dernier `recherche/radar/<date>.md` (`tools/radar.py`, chaque lundi par la tournée du Mac ; chaînes suivies dans `config/radar_chaines.txt`) | cloud (radar : Mac) | choix de h |
-| 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py` | cloud | **« ok ép. N »** |
+| 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | skill `script-short`, `tools/check_script.py`, juge de clarté `tools/critique_planche.py --texte` | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
 | 4. Calage mot à mot | `tools/calage.sh demander` (cloud → branche `tmp/align-<id>`) ; la tournée launchd du Mac lance `tools/align_voice.py` (faster-whisper) et repousse `words.json` ; `tools/calage.sh recuperer` ; **repli cloud** si la tournée ne répond pas : `PYTHONPATH=tools/whisper_cloud WHISPER_MODEL=small.en python3 tools/align_voice.py …` (openai-whisper, MIT, modèles hors Hugging Face, 37 s) | Mac, par la tournée, **0 session Claude** ; repli cloud | — |
 | 5. Découpage et planche | **chaîne fixe** (`docs/chaine_fixe_plan_2026-10-30.md`) : l'IA écrit `episodes/<id>/decoupage.json` (une ligne par plan, scènes de `studio/flat2d/SCENES.md`) ; `tools/make_episode.py` → `episode.json`, `tools/lint_episode.py` (0 ALERTE : mots, silences, trous > 4 s, indicateur, orange, musique Mixkit, texte), `tools/planche.sh` → `/mnt/project-files/videos/<id>/planche.png` (8 images + texte + minutage, 25 s ; `--times` pour viser l'action de chaque plan), puis **juge automatique** `tools/critique_planche.py` (Gemini vision avec bascule sur 8 modèles Google, secours externe optionnel, puis juge Claude en code 3 ; grille §7 du brief + contrôle « monde réel », verdict P0/P1/manques, 2 tours au plus ; même outil `--video` après qa_video). Scène absente de la bibliothèque : la routine publie quand même (qa_video 0 alerte) et l'écrit dans `episodes/scenes_a_faire.md`, la routine du lendemain dessine la 1re de la file. Style = motion design 2D `flat2d` (charte `studio/flat2d/CHARTE.md`, rendu dans le cloud ~4 min). Archive : `holo3d` (3D, Mac), FLUX | cloud | **« ok planche »** (jamais de rendu avant) |
@@ -52,7 +52,8 @@ mesures/          métriques d'usine (tokens, temps, reprises par épisode)
 ## Produire un épisode
 
 ```bash
-python3 tools/check_script.py episodes/<id>             # 0 ALERTE avant la voix
+python3 tools/check_script.py episodes/<id>             # 0 ALERTE avant la voix (dont « clarté », brief §2 ter)
+python3 tools/critique_planche.py episodes/<id> --texte  # juge de clarté, texte seul, ok avant la voix
 python3 tools/voix_gemini.py episodes/<id>              # voix.mp3 (YouTube)
 python3 tools/voix_gemini.py episodes/<id> --tiktok     # voix_tiktok.mp3
 git add episodes/<id>/voix.mp3 episodes/<id>/script.json && git commit -m "<id> : voix"

@@ -15,6 +15,7 @@ Ce qu'il vérifie :
   - écriture pour l'oreille (anglais) : fin de phrase sur un mot vide, 3 mots répétés d'une phrase
     à l'autre, inversion mentale ou phrase clivée (ALERTE), 6-16 mots, une bascule « but » ;
   - tics d'écriture IA sur le texte entier, via detect.py (anglais seulement).
+Section « clarté » (1/11, brief §2 ter) : plus de 3 nombres, 9 phrases ou plus, phrase de moins de 5 mots, ligne_cle absente ou non dite (ALERTE), 3 nombres, 8 phrases, image_choc absente (ATTENTION).
 Section « envie » (31/10) : moule repris d'un des 5 épisodes précédents (ALERTE), ligne à répéter, personne, source, voix qui doute, clés emotion/moteur/objection (ATTENTION). Code de sortie 1 s'il y a au moins une ALERTE. Les avertissements (ATTENTION) ne bloquent pas."""
 import json, os, re, subprocess, sys
 
@@ -253,6 +254,34 @@ if lang == "en":
     for k in ("emotion", "moteur", "objection"):
         if not script.get(k):
             say("ATTENTION", f"envie : script.json sans « {k} » (brief §2 bis)")
+
+# ---- clarté (brief §2 ter, 1/11 ; recherche/clarte_impact_ep07-21_2026-11-01.md)
+# Mesuré sur ép. 3-21 : les textes que h a trouvés confus (ép. 3 : 13 nombres, ép. 4 : 7, ép. 19 : 6, ép. 20 : 5) sont
+# ceux qui disent plus de 3 nombres ; les mieux regardés (ép. 7 73 %, ép. 18 65 %, ép. 10 62 %) en disent 1 ou 2.
+if lang == "en":
+    allt = [l["text"] for l in lines]
+    full_d = digits(" ".join(allt))
+    nums = {n for n in re.findall(r"\d+(?:\.\d+)?", full_d) if n != "1"}
+    nums |= {m.lower() for m in re.findall(r"\b(half|third|quarter|twice|double|triple)\b", full_d, re.I)}
+    if len(nums) >= 4:
+        say("ALERTE", f"clarté : {len(nums)} nombres différents dits ({', '.join(sorted(nums))}) ; un chiffre-clé, deux au plus (C1)")
+    elif len(nums) == 3:
+        say("ATTENTION", f"clarté : 3 nombres dits ({', '.join(sorted(nums))}) ; garder le chiffre-clé, traduire les autres en image (C1)")
+    sents_c = [s.strip() for t in allt for s in re.findall(r"[^.?!]+[.?!]?", t) if s.strip()]
+    if len(sents_c) >= 9:
+        say("ALERTE", f"clarté : {len(sents_c)} phrases pour ~30 s ; 7 au plus, une idée par phrase (C2)")
+    elif len(sents_c) == 8:
+        say("ATTENTION", "clarté : 8 phrases ; 7 visées (C2)")
+    for x in sents_c:
+        if len(re.findall(r"[a-z0-9']+", x.lower())) < 5:
+            say("ALERTE", f"clarté : phrase de moins de 5 mots, ça sonne écrit et ça perd l'oreille (h 23/10, C3) : « {x} »")
+    cle = script.get("ligne_cle")
+    if not cle:
+        say("ALERTE", "clarté : script.json sans « ligne_cle » = LA phrase qu'on doit retenir, dite telle quelle dans la voix (C4)")
+    elif cle.strip().lower() not in " ".join(allt).lower():
+        say("ALERTE", f"clarté : ligne_cle « {cle} » n'est pas dite mot pour mot dans la voix (C4)")
+    if not script.get("image_choc"):
+        say("ATTENTION", "clarté : script.json sans « image_choc » = la conséquence visible pour le corps ou le portefeuille (C5)")
 
 # ---- tics d'écriture IA
 if lang == "en":

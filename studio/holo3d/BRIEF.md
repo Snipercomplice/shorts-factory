@@ -1,6 +1,6 @@
 # Brief unique : produire un épisode « Under the Hood » de bout en bout
 
-Version 2.4 · 31/10/2026 (v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
+Version 2.5 · 01/11/2026 (v2.5 = clarté et impact §2 ter, juge de clarté avant la voix, h 1/11 ; v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
 mise en scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
 exception : une nouvelle consigne écrite de h dans le fil.
 
@@ -102,6 +102,30 @@ Les onze règles (elles s'ajoutent au §3, qui reste en vigueur) :
 Mesure : partages pour 1 000 vues Instagram à J+2 (base 31/10 : médiane 1,3 ‰, meilleur 3,3 ‰), % regardé,
 enregistrements. Cible sur 6 épisodes : médiane ≥ 3 ‰ et % regardé ≥ 50 %. Sous 2 ‰ après 6 épisodes, on revient
 au tableau §2 seul et on cherche ailleurs. Le juge planche/vidéo note aussi les règles 1, 2, 3, 9, 10 (0/1).
+
+## 2 ter. Clarté et impact : une écoute suffit (h, 1/11 : « des fois je suis embrouillé devant le reel, ça doit être concis, clair, et que le gars se rappelle via l'impact »)
+
+**Cette section prime sur le §2 bis.** Les règles 2, 4, 9, 10 du §2 bis se glissent DANS les 7 phrases (un mot, une
+incise), jamais en phrase de plus ; si elles n'y tiennent pas, on les laisse tomber. Diagnostic et preuves :
+`recherche/clarte_impact_ep07-21_2026-11-01.md` (ép. 19 = 6 nombres et 12 phrases, ép. 20 = 5 nombres et 9 phrases,
+contre 1-2 nombres et 7 phrases pour les épisodes les mieux regardés : ép. 7 73 %, ép. 18 65 %, ép. 10 62 %).
+
+- **C1 Un chiffre-clé, deux nombres au plus** dans la voix (la vitesse de la scène compte). Les autres grandeurs passent
+  en image (la voiture qui s'arrête après l'obstacle), jamais en mots. `check_script` : ALERTE dès 4 nombres.
+- **C2 Une idée, sept phrases.** Une seule chaîne cause → conséquence ; tout ce qui n'y sert pas sort (loi, année,
+  organisme, cas particulier : en description, ligne « Good to know: »). ALERTE dès 9 phrases.
+- **C3 Chaque phrase se comprend seule** : sujet + verbe, 5 mots au moins, aucun pronom flou, un seul mot pour une même
+  chose d'un bout à l'autre (pas « low beams » puis « your light » puis « halogen »). ALERTE sous 5 mots.
+- **C4 `ligne_cle`** dans `script.json` = la phrase à retenir, dite mot pour mot, placée au verdict (20-25 s) ; c'est
+  aussi la carte finale. Test : un juge qui entend le texte une fois doit la restituer (`critique_planche.py --texte`).
+- **C5 `image_choc`** dans `script.json` = la conséquence qu'on VOIT pour le corps, la voiture ou l'argent, dite et
+  montrée avant 8 s (les jambes, la voiture qui finit dans celle de devant). Un pourcentage, un degré, une densité ne
+  sont pas un impact. Sujet sans image choc = sujet faible (§0, critère I).
+- **C6 La voix appuie une seule phrase** : `voix_gemini.py` lit `ligne_cle` et demande une respiration avant et un débit
+  plus lent sur elle seule (mesuré : 0,00 s de pause avant le mot-clé sur les ép. 7-21). Pas d'`atempo` au-dessus de
+  1,05 : couper un mot plutôt qu'accélérer la voix.
+- **C7 Fin dite en clair** : le geste à faire ou la phrase à dire à quelqu'un. Une fin implicite (test A/B du §2 bis)
+  reste permise si la `ligne_cle` a déjà donné le geste ; jamais une devinette.
 
 ## 3. Écriture orale (vérifier avant la voix ; `tools/check_script.py` doit sortir 0 ALERTE)
 
@@ -265,7 +289,7 @@ moins bien (pas ok, plus de P0, ou note plus basse) est jeté : l'outil écrit `
 | # | Étape | Où | Porte |
 |---|---|---|---|
 | 0 | Sujet (§0 : catalogue, radar, fausse intuition, grille ≥ 9/12) ; branche `claude/<fil>` depuis `main` | cloud | — |
-| 1 | `script.json` (§2-3), `python3 tools/check_script.py episodes/<id>` → 0 ALERTE | cloud | — |
+| 1 | `script.json` (§2-3, §2 ter : `ligne_cle`, `image_choc`), `python3 tools/check_script.py episodes/<id>` → 0 ALERTE, puis `python3 tools/critique_planche.py episodes/<id> --texte` (juge de clarté, texte seul, avant la voix ; 2 tours au plus ; ses réécritures sont des pistes : chaque fait se revérifie à la source) | cloud | — |
 | 2 | Voix Kore (`tools/voix_gemini.py`), écoute de contrôle phrase par phrase, commit de `voix.mp3` ; `bash tools/calage.sh demander episodes/<id>` → la tournée Mac cale ; `bash tools/calage.sh recuperer episodes/<id>` | cloud + tournée Mac (0 session) | — |
 | 3 | `decoupage.json` : 8-16 plans, un verbe par plan (§4.3), fil rouge, indicateur, pic, musique Mixkit, une chose neuve et 4 plans nouveaux (§4.5, `tools/plans_vus.py --idees` avant d'écrire), rythme (règle 9), `silence_before_pic` si le chiffre le mérite ; fiche de plan = les champs `phrase`, `verbe`, `fil`, `note` de chaque ligne | cloud | — |
 | 4 | `python3 tools/make_episode.py episodes/<id>` → `episode.json` ; `python3 tools/lint_episode.py episodes/<id>` → 0 ALERTE ; `bash tools/planche.sh episodes/<id>` → une image (8 vues + texte + minutage) dans `/mnt/project-files/videos/<id>/planche.png`, passée à la grille §7 par Claude (≤ 1 tour de correction), puis envoyée à h | cloud | **« ok planche ép. N »** (ou une phrase à changer → retour à 1 ou 3) ; jamais de rendu avant |
@@ -284,7 +308,7 @@ A. **Texte caché**, je décris l'image en une phrase : c'est le verbe de la voi
 l'ordre, racontent l'histoire ; deux voisines ne se ressemblent pas (P0). C. En 0,5 s l'œil va au point focal (P0). J. Tout objet qui bouge vérifié en pleine résolution sur ses contacts : rien ne traverse un siège, un plancher, une carrosserie (P0).
 D. Une seule chose orange, et c'est ce qui coûte (P1). E. L'indicateur est là, dans l'état que la voix vient de
 dire (P0). L. Planche texte caché : le fil rouge se suit, au moins 2 transformations, une image montre l'échec, la dernière image rime avec la première (boucle : image 1 ≈ image 8, P1). M. Variété : une chose que l'épisode précédent n'a pas ; image 1 et musique différentes des 3 derniers (P1, §4.5). K. Le plan de la fausse intuition montre le pari (état attendu) et le plan du chiffre le fait basculer (P1).
-F. Rien d'affiché que la voix n'a pas dit (P0). G. Phrase-clé lisible sur une vignette **360 px** (P0).
+F. Rien d'affiché que la voix n'a pas dit (P0). N. Clarté (§2 ter) : une seule idée suivie d'un bout à l'autre ; l'image choc visible avant 8 s ; la `ligne_cle` lisible en carte à la fin (P0). G. Phrase-clé lisible sur une vignette **360 px** (P0).
 H. Zone sûre respectée (P0). I. Aucun défaut « fait par IA » : voiture qui flotte, objet coupé au bord, titre qui
 bouge après s'être posé, lueur partout, même cadrage répété (P1).
 
