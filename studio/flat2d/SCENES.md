@@ -121,10 +121,10 @@ figées + trace noire = fil rouge), `t0` / `t0_at` (origine du mouvement), `slop
 `no_lead` (pas de voiture grise). Repères : sol y 1430 ; cadrer `x 780 y 1330 s 0,72 → 0,8`.
 Bouge seul (défilement).
 
-### `street` : rue de nuit / petit matin, neige
+### `street` : rue, 12 décors selon le mood (neige seulement sur `decor: "snow"` depuis le 1/11 soir)
 `lights_at` (phares + vibration), `smoke_at` (fumée), `hot_at` (fumée orange = chaleur perdue), `frost` (givre),
 `drive_at` (départ), `follow` (caméra qui suit), `speed`, `accel`, `car_x` (140), `car_scale` (1), `dawn` keys 0-1,
-`seed` (variante). Repères : pot à gauche de la voiture ; cadrer `x 330-540 y 1240 s 1,2-1,9`. Fond nuit.
+`seed` (variante), `decor` (§4 ter ; défaut night_suburb, `daylight` fond vers suburb_day). Repères : pot à gauche de la voiture ; cadrer `x 330-540 y 1240 s 1,2-1,9`.
 
 ### `cutaway` : sous le capot
 `cut_at` (le capot s'ouvre), `temp` keys (0 froid cyan, 1 neutre, 2 chaud orange), `oil_at` (huile). Repères : moteur vers
@@ -288,6 +288,31 @@ s 1,0-1,15` (zoom lent vers le sac). Deux plans types : pieds en haut (`feet` 1,
   s'arrêtent), `on_at` (il repart) ; et depuis le 31/10 le **plein jour** : `daylight` keys 0 → 1 (ciel bleu, soleil, façades
   claires, fenêtres éteintes, combinable avec `dawn` pour une journée qui avance) et `snow: false` (trottoir gris, toits
   et sapins nus, pelouse, pas de flocons).
+
+### §4 ter · Décors selon le mood (1/11 soir, h : « il faut aussi changer d'arrière-plan, on n'est pas encore dans la neige et c'est toujours la même ; prévois au moins 10 plans différents en fonction du mood »)
+Paramètre commun `decor` sur `street`, `road`, `station` : ciel, astre, lointain, rangée du milieu, sol, réverbères, fenêtres,
+particules. Défaut : jour → `suburb_day`, nuit → `night_suburb` ; **plus de neige par défaut** (`snow` seulement en décembre).
+Le lint met une ATTENTION si aucun décor de l'épisode n'est absent des 3 épisodes précédents ; `plans_vus.py` compte le
+décor comme ambiance (un décor neuf = un plan nouveau). Vérifiés le 1/11 soir sur une planche de 12 images (street, road,
+station en rotation). Choisir d'après `script.json` → `emotion` / `moteur` et l'heure de la scène :
+
+| décor | mood | quand le prendre |
+|---|---|---|
+| `night_suburb` | calme, nuit ordinaire | départ de chez soi, le matin avant l'aube (ép. 9-16 sans neige) |
+| `suburb_day` | neutre, plein jour | conseil du quotidien, trajet école/courses |
+| `autumn` | feuilles qui tombent, un peu mélancolique | sujets « ça use / ça coûte avec le temps » (batterie, pneus, vidange) ; novembre |
+| `dawn` | petit matin, réverbères encore allumés, soleil bas | départ au travail, moteur froid, givre |
+| `sunset` | fin de journée, ville au loin | retour, fatigue, embouteillage |
+| `night_city` | ville la nuit, fenêtres allumées | tension, danger la nuit (feux, visibilité) |
+| `rainy` | gris, route mouillée, pluie | danger (aquaplaning, freinage, visibilité) |
+| `fog` | brume, on ne voit rien | visibilité, feux, distances |
+| `forest` | route de campagne, sapins | vacances, long trajet, coffre de toit |
+| `desert` | chaleur, mesas, cactus | chaleur moteur, clim, pneus en été, autoroute |
+| `snow` | hiver, neige (décembre) | sujets d'hiver seulement, pas avant décembre |
+| `highway_night` | autoroute la nuit, rien autour, réverbères | fatigue, feux de route, régulateur |
+
+Règle : un décor par épisode (le même sur tous les plans street/road/station), choisi par le mood ; deux épisodes de
+suite ne prennent pas le même ; `tint` et `weather` restent combinables (brume + `fog` = double, à éviter).
 
 ### §4 bis · Varier les plans sans dessiner (h 31/10 : « au moins 4 nouveaux plans par reel »)
 Porte : `tools/lint_episode.py` met une ALERTE si moins de **4 plans** de l'épisode ne sont pas déjà vus dans les
