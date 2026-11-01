@@ -110,7 +110,13 @@ def programmer(t, ep, rattrapage=False):
         fin.update(video_state="PUBLISHED")
     appel("POST", f"{page}/video_reels", **fin)
     for _ in range(60):  # traitement côté Facebook : souvent moins de 2 min
-        st = appel("GET", v["video_id"], fields="status", access_token=tok)["status"]
+        try:
+            st = appel("GET", v["video_id"], fields="status", access_token=tok)["status"]
+        except SystemExit as e:
+            # 1/11 : juste après « finish », Meta a répondu 400 (objet introuvable) pour un Reel bien accepté ; sortir ici
+            # laissait le verrou « en cours » sans facebook_id, donc une 2e publication 40 min plus tard. On garde l'ID.
+            print(f"{eid} : état du Reel illisible ({e}), identifiant gardé quand même", flush=True)
+            break
         if st.get("video_status") in ("ready", "upload_complete") and st.get("processing_phase", {}).get("status") == "complete":
             break
         if st.get("video_status") in ("error", "expired", "upload_failed"):
