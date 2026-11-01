@@ -1,0 +1,467 @@
+{
+ "id": "en_ep20_tailgating",
+ "title": "How close is too close at 60?",
+ "day": true,
+ "fil_rouge": "l'écart entre la voiture crème et la voiture grise : court au départ, mangé pendant la réaction, puis 3 secondes à la fin",
+ "nouveaute": "le pied qui reste en l'air 1,5 s pendant que les feux stop brillent devant (pedal lift, jour) ; le téléphone qui vibre au milieu de la phrase sur les réflexes (phone sans envoi) ; deux écarts côte à côte vus de dessus",
+ "indicateur": {
+  "type": "brake",
+  "at": 0,
+  "out": "partage-0.2",
+  "hide": [
+   [
+    "chiffre-0.1",
+    "mecanisme-0.1"
+   ],
+   [
+    "ligne-0.1",
+    "cadeau-0.1"
+   ]
+  ],
+  "keys": [
+   {
+    "at": 0,
+    "x": 150,
+    "y": 470,
+    "s": 0.8
+   }
+  ],
+  "press": [
+   {
+    "at": 0,
+    "v": 0
+   },
+   {
+    "at": "preuve:half$",
+    "v": 1,
+    "dur": 0.3
+   }
+  ],
+  "label": [
+   {
+    "at": 0,
+    "text": "OFF"
+   },
+   {
+    "at": "preuve:half$",
+    "text": "ON"
+   }
+  ]
+ },
+ "notes": [
+  {
+   "at": 0,
+   "out": "pari:same-0.15",
+   "text": "TOO CLOSE AT 60?",
+   "ink": "orange",
+   "x": 540,
+   "y": 470,
+   "size": 66
+  },
+  {
+   "at": "pari:same",
+   "out": "preuve-0.15",
+   "text": "SAME BRAKES?",
+   "ink": "cream",
+   "x": 560,
+   "y": 720,
+   "size": 64
+  },
+  {
+   "at": "ligne:gap",
+   "out": "objection-0.15",
+   "text": "THE GAP IS FOR YOUR BRAIN",
+   "ink": "cream",
+   "x": 540,
+   "y": 330,
+   "size": 56
+  }
+ ],
+ "plans": [
+  {
+   "at": 0,
+   "scene": "road",
+   "phrase": "hook",
+   "fil": true,
+   "verbe": "la voiture grise pile, la nôtre la suit de près et ne freine pas encore",
+   "speed": 700,
+   "gap": 900,
+   "lead_stop_at": "hook:flash",
+   "car_scale": 0.62,
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 1330,
+     "s": 0.62
+    },
+    {
+     "at": 0.05,
+     "x": 600,
+     "s": 0.7,
+     "dur": 2.6
+    }
+   ],
+   "lead_dec": 80,
+   "note": "la grise ralentit doucement après ses feux stop : l'écart fond pendant l'accroche sans que les voitures se touchent (cadrage x 470-610 à s 0,62 : au-delà le décor finit)"
+  },
+  {
+   "at": "pari-0.1",
+   "scene": "top",
+   "phrase": "pari",
+   "fil": true,
+   "verbe": "vue de dessus : on parie qu'on s'arrête juste derrière, comme elle",
+   "speed": 800,
+   "dec": 900,
+   "y_obs": 520,
+   "y_start": 1500,
+   "brake_at": "pari:road",
+   "label_y": 1250,
+   "label_at": "pari:stops",
+   "lanes": [
+    {
+     "x": 540,
+     "w": 460,
+     "mode": "abs",
+     "label": "YOUR BET",
+     "size": 56
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1100,
+     "s": 1.0
+    },
+    {
+     "at": "pari:stop",
+     "x": 540,
+     "y": 1000,
+     "s": 1.12,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "at": "preuve-0.1",
+   "scene": "pedal",
+   "phrase": "preuve",
+   "fil": false,
+   "verbe": "le pied reste en l'air 1,5 s avant de toucher la pédale",
+   "press": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": "preuve:half$",
+     "v": 1,
+     "dur": 0.2
+    }
+   ],
+   "lift_at": [
+    "preuve-0.1"
+   ],
+   "lift_dur": 2.4,
+   "lift_label": "1.5 SECONDS",
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 960,
+     "s": 1.0
+    },
+    {
+     "at": "preuve:second",
+     "x": 600,
+     "y": 980,
+     "s": 1.12,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "chiffre-0.1",
+   "scene": "graph",
+   "phrase": "chiffre",
+   "paper": true,
+   "fil": true,
+   "verbe": "la route parcourue pendant la réaction monte jusqu'à 130 ft sans freiner",
+   "axes_at": 0,
+   "x_label": "SECONDS →",
+   "y_label": "FEET",
+   "band": {
+    "at": "chiffre:thirty",
+    "label": "130 FT · ZERO BRAKING",
+    "right": true
+   },
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.02
+      ],
+      [
+       0.5,
+       0.42
+      ],
+      [
+       1.0,
+       0.84
+      ]
+     ],
+     "color": "orange",
+     "width": 14,
+     "draw_at": "chiffre:sixty",
+     "dur": 1.8,
+     "ease": "lin",
+     "label": "NO BRAKES YET",
+     "lx": -560,
+     "ly": 100,
+     "label_at": "chiffre:zero"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    },
+    {
+     "at": "chiffre:hundred",
+     "x": 560,
+     "y": 920,
+     "s": 1.06,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "road",
+   "phrase": "mecanisme",
+   "fil": true,
+   "verbe": "la grise ralentit déjà, l'écart fond avant même que la nôtre freine",
+   "speed": 700,
+   "gap": 900,
+   "lead_stop_at": "mecanisme-0.1",
+   "brake_at": "mecanisme:start",
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 1330,
+     "s": 0.66
+    },
+    {
+     "at": "mecanisme:gone",
+     "x": 620,
+     "y": 1340,
+     "s": 0.76,
+     "dur": 1.2
+    }
+   ],
+   "lead_dec": 90,
+   "dec": 900
+  },
+  {
+   "at": "ligne-0.1",
+   "scene": "top",
+   "phrase": "ligne",
+   "fil": true,
+   "verbe": "deux écarts côte à côte : collé, on touche ; 3 secondes, on s'arrête",
+   "speed": 800,
+   "dec": 900,
+   "y_obs": 520,
+   "y_start": 1500,
+   "brake_at": "ligne:gap",
+   "label_y": 1250,
+   "label_at": "ligne:brain",
+   "lanes": [
+    {
+     "x": 310,
+     "w": 360,
+     "mode": "lock",
+     "label": "TOO CLOSE",
+     "size": 48
+    },
+    {
+     "x": 690,
+     "w": 360,
+     "mode": "abs",
+     "label": "3 SECONDS",
+     "size": 48
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1000,
+     "s": 0.95
+    },
+    {
+     "at": "ligne:brain",
+     "x": 540,
+     "y": 960,
+     "s": 1.02,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "objection-0.1",
+   "scene": "steering",
+   "phrase": "objection",
+   "fil": false,
+   "verbe": "mains sur le volant, le téléphone vibre, le regard part",
+   "turn": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": "objection:phone",
+     "v": -8,
+     "dur": 0.4
+    }
+   ],
+   "label": "BZZZ",
+   "label_at": "objection:phone",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.0
+    },
+    {
+     "at": "objection:phone",
+     "x": 540,
+     "y": 880,
+     "s": 1.12,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "objection:phone-0.1",
+   "scene": "phone",
+   "phrase": "objection",
+   "fil": false,
+   "verbe": "le téléphone vibre : le regard quitte la route",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.15
+    },
+    {
+     "at": "objection:buzzes",
+     "x": 540,
+     "y": 860,
+     "s": 1.3,
+     "dur": 0.8
+    }
+   ],
+   "send_at": "cadeau+0.5",
+   "note": "pas d'envoi pendant ce plan (send_at après sa fin) : seul le téléphone qui s'allume"
+  },
+  {
+   "at": "cadeau-0.1",
+   "scene": "road",
+   "phrase": "cadeau",
+   "fil": true,
+   "verbe": "on roule loin derrière : 3 secondes d'écart, calme",
+   "speed": 500,
+   "gap": 860,
+   "car_scale": 0.42,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1300,
+     "s": 0.6
+    },
+    {
+     "at": "cadeau:runway",
+     "x": 560,
+     "y": 1300,
+     "s": 0.64,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "partage-0.1",
+   "scene": "phone",
+   "phrase": "partage",
+   "paper": true,
+   "send_at": "partage:send+0.6",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "at": "partage:someone",
+     "x": 540,
+     "y": 860,
+     "s": 1.1,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "partage:bumper-0.1",
+   "scene": "road",
+   "phrase": "partage",
+   "fil": true,
+   "verbe": "retour au début : collé derrière la grise (boucle)",
+   "speed": 700,
+   "gap": 900,
+   "car_scale": 0.62,
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 1330,
+     "s": 0.62
+    },
+    {
+     "at": 0.05,
+     "x": 600,
+     "s": 0.7,
+     "dur": 2.6
+    }
+   ],
+   "lead_dec": 80,
+   "lead_stop_at": "partage:bumper"
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "THE GAP IS\nFOR YOUR BRAIN.",
+  "after": 0.3,
+  "dur": 1.8
+ },
+ "son": {
+  "music": {
+   "file": "music_mk188_echoes_0-45s",
+   "peak_in_file": 18
+  },
+  "pic": "chiffre:hundred",
+  "silence_before_pic": true,
+  "ambiance": {
+   "file": "amb_city_light_traffic",
+   "gain": 0.1
+  }
+ }
+}

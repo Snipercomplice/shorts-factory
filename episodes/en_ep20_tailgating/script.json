@@ -1,0 +1,66 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur"
+ },
+ "voice_style": "conteur",
+ "style": "flat2d jour : route de profil, la voiture devant pile (road), schéma de la distance parcourue sans freiner (graph papier), vue de dessus avec deux distances (top), pied qui tarde sur la pédale (pedal)",
+ "title": "How close is too close at 60?",
+ "emotion": "inquiétude",
+ "moteur": "protéger",
+ "fin": "explicite",
+ "objection": "« My reflexes are fine, I've never rear-ended anyone. » Réponse dans la vidéo : tout le monde a de bons réflexes jusqu'à ce que le téléphone vibre ; le délai d'une seconde et demie est celui d'un conducteur attentif face à l'imprévu.",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Brake lights flash ahead at sixty, and you're tucked in close."
+  },
+  {
+   "key": "pari",
+   "text": "Same brakes, same road, so you'll stop where it stops."
+  },
+  {
+   "key": "preuve",
+   "text": "But braking studies give your foot a second and a half."
+  },
+  {
+   "key": "chiffre",
+   "text": "At sixty, that's a hundred and thirty feet with zero braking."
+  },
+  {
+   "key": "mecanisme",
+   "text": "That car's already slowing, so your gap is gone before you start."
+  },
+  {
+   "key": "ligne",
+   "text": "The gap is for your brain."
+  },
+  {
+   "key": "objection",
+   "text": "Your reflexes are great, until the phone buzzes."
+  },
+  {
+   "key": "cadeau",
+   "text": "Count three seconds back, and your brain gets its runway."
+  },
+  {
+   "key": "partage",
+   "text": "Send this to someone who reads bumper stickers at sixty."
+  }
+ ],
+ "facts": [
+  "« a second and a half before your foot moves » : temps de perception-réaction au freinage face à un événement inattendu ≈ 1,5 s (M. Green, « How long does it take to stop? », Transportation Human Factors 2(3), 2000 : ~1,5 s pour un imprévu, 0,7-0,75 s si attendu) ; valeur de 1,5 s aussi utilisée par la Michigan State Police (ép. 19). AASHTO prend 2,5 s pour le dimensionnement des routes (plus prudent).",
+  "« a hundred and thirty feet » : 60 mph = 88 ft/s ; 88 × 1,5 = 132 ft (40 m) parcourus avant que le pied n'appuie.",
+  "« your gap is gone before you start » : la voiture de devant freine pendant les 1,5 s de réaction ; à même décélération, l'écart perdu est la distance de réaction, donc un écart d'une longueur de voiture (~15 ft) ne couvre qu'une fraction des 132 ft.",
+  "« Count three seconds » : règle des 3 secondes des manuels de conduite américains (California DMV Driver Handbook « three-second rule » ; NY DMV) : choisir un repère fixe, compter 3 s après que la voiture de devant l'a passé.",
+  "Grille de partage : S2 (on croit que l'écart sert au freinage, il sert au temps de réaction) E3 (geste : compter 3 s) D3 (celui qui colle) I3 (la voiture qui pile devant, la nôtre qui avance encore pied levé) = 11/12. Catalogue : distance de freinage ×4 (ép. 4), arrêt total 300 ft (ép. 19) ; le temps de réaction comme cause n'a jamais été traité. Émotion : inquiétude ; moteur : protéger.",
+  "Limite (description) : 1,5 s = conducteur attentif face à un imprévu ; distrait (téléphone), c'est plus ; par pluie ou nuit, doubler l'écart (manuels)."
+ ],
+ "hooks": [
+  "Brake lights flash ahead at sixty, and you're tucked in close."
+ ],
+ "description_question": "Do you keep three seconds behind the car ahead on the highway?",
+ "notes_montage": "Route de jour, la voiture grise devant pile (feux stop), la nôtre continue. Pari : deux voitures identiques. Pédale : le pied tarde 1,5 s (chrono). Graphe papier : 132 ft sans freinage. Vue de dessus : écart d'une longueur = choc, 3 s = arrêt. Carte REMEMBER « THE GAP IS FOR YOUR BRAIN »."
+}

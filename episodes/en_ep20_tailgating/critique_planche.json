@@ -1,0 +1,48 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Dans le plan 1 (hook), la voix énonce 'Brake lights flash ahead', mais la voiture de devant (blanche) n'a pas ses feux stop allumés (le halo rouge est placé sur la voiture grise qui suit).",
+   "correction": "Activer les feux stop rouges sur la voiture blanche située devant pour correspondre précisément à la voix off.",
+   "cible": "scene"
+  },
+  {
+   "plan": 5,
+   "probleme": "De la pluie apparaît soudainement à l'écran au plan 5 alors que le texte audio ne mentionne pas la pluie à ce moment ('That car's already slowing...'). Violation de la règle F (rien d'affiché non dit par la voix).",
+   "correction": "Supprimer les gouttes de pluie de la scène road du plan 5.",
+   "cible": "scene"
+  },
+  {
+   "plan": 7,
+   "probleme": "L'élément de nouveauté obligatoire de l'épisode ('mains sur le volant quand le téléphone vibre (steering)') est absent de la planche storyboard (le plan 7 montre uniquement un téléphone sur fond bleu sans volant ni mains).",
+   "correction": "Intégrer le cadre avec les mains sur le volant et le téléphone qui vibre (plan steering).",
+   "cible": "decoupage"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 4,
+   "probleme": "Le graphique de distance d'arrêt au plan 4 a une ligne orange un peu fine pour une lecture instantanée en 0,5 s sur mobile.",
+   "correction": "Épaissir le trait de la courbe de distance et accentuer le contraste du texte '130 FT'.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Le plan 'steering' (mains sur le volant + téléphone qui vibre) requis dans les nouveautés de l'épisode.",
+  "Les feux stop allumés sur le véhicule de tête au plan 1."
+ ],
+ "points_forts": [
+  "Excellente comparaison côte à côte au plan 6 ('TOO CLOSE' vs '3 SECONDS').",
+  "Indicateur d'état du frein (BRAKE OFF / BRAKE ON) bien visible et cohérent.",
+  "Le sujet et la tension sont immédiatement identifiables au premier plan."
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "/mnt/project-files/videos/en_ep20_tailgating/planche.png",
+  "secondes": 14.8,
+  "tokens_gemini": 5816,
+  "date": "2026-11-01T07:03:51Z"
+ }
+}
