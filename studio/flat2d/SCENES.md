@@ -227,7 +227,7 @@ Repères par scène (vérifiés sur la planche du 1/11 soir) :
 | `station` | devant la voiture `x 600 y 1200` ; ou devant la pompe `x 300` (il cache alors le compteur $ : seulement si le compteur n'est pas le sujet) | 0,36-0,38 | `splash` fuel `dir right` quand il est à gauche de la trappe ; `slip` sur la flaque |
 | `street` | derrière le pot d'échappement `x car_x - 70, y 1430` (la voiture à `car_x`, pot en `car_x + 36`) | 0,42 | `smoke` au `smoke_at` : la fumée lui arrive au visage |
 | `cabin` | sur le siège `x 380 y 1090`, `seat: true`, `dir right`, avec `passenger: false` sur le plan | 0,6 | `thrown dir right dist 90` au `crash_at` ; pieds qui pendent (il est petit dans le siège, c'est voulu) |
-| `rain` | sur la route à gauche du pneu `x 130 y 1120` | 0,6 | `splash dir right` : les jets du pneu l'arrosent ; proportion comique assumée (il est à côté d'un pneu géant) |
+| `rain` | éviter `in_scene` : le juge Gemini (1/11) lit « roue disproportionnée qui flotte » (P1 scène), pas un gag ; `splash dir right` en médaillon, ou `badge: false` en coordonnées écran `x 170 y 1700 s 0,34` sous le pneu | 0,34 | la gerbe cyan se lit quand même en médaillon |
 | `cutaway` | derrière la voiture `x 120 y 1236` | 0,45 | `sweat` quand le moteur chauffe ; devant le capot = x > 940, interdit (bande droite) |
 | `road` | seulement voiture ARRÊTÉE (après `brake_at`) : `x car_x - 60, y 1430` | 0,3 | sinon le décor défile sous ses pieds ; en roulant, médaillon |
 | `pedal`, `wheel`, `brakefluid`, `graph`, `flow`, `top`, `rear`, `steering` | pas de sol à sa taille : médaillon (`badge` par défaut) ou `badge: false` en coordonnées écran | 0,34 | la réaction suffit (shock, dazed, sweat en médaillon) |
