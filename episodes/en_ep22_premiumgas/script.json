@@ -1,0 +1,62 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur"
+ },
+ "voice_style": "conteur",
+ "style": "flat2d jour : station-service en coupe, compteur $ qui s'emballe ; graphe papier puissance regular vs premium ; sous le capot ; raton laveur mécano (essai personnage)",
+ "title": "Is premium gas wasted in your car?",
+ "essai": "personnage",
+ "emotion": "indignation amusée",
+ "moteur": "mythe d'argent",
+ "fin": "explicite",
+ "ligne_cle": "Higher octane does not mean more power.",
+ "image_choc": "le compteur $ de la pompe s'emballe pendant que le raton laveur mécano, posé à côté de la voiture, se prend la tête (facepalm)",
+ "objection": "« My car feels smoother on premium. » Réponse dans la vidéo : sur une voiture faite pour le regular, la puissance ne bouge pas (AAA 2016, banc) ; exception « premium required » en description.",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "You pay extra for premium, and your engine burns it just like regular."
+  },
+  {
+   "key": "personne",
+   "text": "Your dad swears it's a little treat for the car."
+  },
+  {
+   "key": "mecanisme",
+   "text": "But octane only stops the fuel from exploding before the spark."
+  },
+  {
+   "key": "preuve",
+   "text": "Put premium in a car built for regular, and the power doesn't move."
+  },
+  {
+   "key": "argent",
+   "text": "So on every single tank, you're handing the pump free money."
+  },
+  {
+   "key": "ligne",
+   "text": "Higher octane does not mean more power."
+  },
+  {
+   "key": "fin",
+   "text": "Send this to someone who fills up on premium every single week."
+  }
+ ],
+ "facts": [
+  "« octane only stops the fuel from exploding before the spark » : l'indice d'octane mesure la résistance du carburant à l'auto-inflammation (cliquetis, détonation avant l'étincelle), pas son énergie ; un moteur calé pour le regular (87) ne cliquette pas au regular, il n'a rien à gagner. FTC « The Low-Down on High Octane Gasoline » https://consumer.ftc.gov/articles/octane-ratings ; AAA 2016.",
+  "« Put premium in a car built for regular, and the power doesn't move » : AAA Automotive Engineering, sept. 2016, essais sur banc de voitures conçues pour le regular : aucune amélioration de puissance, de consommation ni d'émissions avec du premium. https://www.hoosier.aaa.com/node/9484 ; CBS News « AAA Study Finds No Benefit In Using Premium Gas » https://www.cbsnews.com/chicago/news/aaa-study-finds-no-benefit-in-using-premium-gas",
+  "« on every single tank, you're handing the pump free money » : le premium coûte plus cher au gallon que le regular sans rien apporter à une voiture faite pour le regular ; AAA 2016 : 2,1 milliards de dollars gaspillés en un an aux États-Unis (16,5 millions de conducteurs), chiffre gardé pour la description (juge de clarté 1/11, 2 tours : la phrase AAA + macro sortait de l'idée).",
+  "« Unless your manual says premium required » : les moteurs « premium required » (turbo, forte compression) en ont besoin ; « premium recommended » = le regular est accepté avec un léger recul de puissance possible.",
+  "Grille de partage (juge sujet 1/11) : S3 E3 D3 I2 = 11/12. Catalogue : aucun épisode sur l'octane ; l'ép. 16 (plein le matin) utilisait aussi la scène station, angle différent (température du carburant)."
+ ],
+ "exceptions": "Premium required (turbo, haute compression) : mettre du premium. Premium recommended : regular accepté, léger recul de puissance possible. Vieux moteurs qui cliquettent : voir un mécanicien.",
+ "hooks": [
+  "You pay extra for premium, and your engine burns it just like regular."
+ ],
+ "description_question": "Do you put premium in your car? Yes or no?",
+ "notes_montage": "0 s station en coupe, compteur $ qui défile vite, prix premium ; le raton laveur posé à côté de la pompe fait facepalm sur « just like regular ». Papa / traitement : médaillon perso think. Octane : sous le capot, étincelle ; graphe papier : courbe pointillée « premium = more power » contre pleine plate. AAA : graphe, deux courbes confondues. Two billion : compteur $ station gros plan. Ligne : personnage plein cadre bulle « NOPE ». Fin : personnage send.",
+ "fin_note": "ligne AAA retirée de la voix au 2e tour du juge de clarté (P0 C2 « sujet secondaire »), source en description"
+}

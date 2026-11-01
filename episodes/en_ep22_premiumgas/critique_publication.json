@@ -1,0 +1,38 @@
+{
+ "ok": false,
+ "note_sur_10": 7,
+ "resume": "Le packaging est solide mais la description YouTube ignore les correctifs de clarté demandés sur les données macroéconomiques.",
+ "non_examine": [
+  "rendu visuel final",
+  "zones de sécurité réelles",
+  "synchronisation audio",
+  "fluidité de la boucle"
+ ],
+ "ecart_reference": "Utiliser des titres basés sur la négativité ou l'urgence (ex: « L'arnaque de l'essence Premium ⛽ ») pour augmenter le taux de clic initial.",
+ "p0": [
+  {
+   "plan": 0,
+   "probleme": "fichier illisible : [Errno 2] No such file or directory: 'episodes/en_ep22_premiumgas/statut.json'",
+   "correction": "écrire publication.json et statut.json",
+   "cible": "publication"
+  },
+  {
+   "plan": 0,
+   "probleme": "La description YouTube inclut encore la donnée macroéconomique des 2,1 milliards de dollars et la mention de l'AAA, ce qui a été identifié comme un frein à la clarté (P0 texte dans le log).",
+   "correction": "Supprimer la mention des 2,1 milliards et de l'AAA dans la description pour rester focalisé sur l'économie directe du spectateur.",
+   "cible": "publication"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 0,
+   "probleme": "Aucune heure de publication n'est spécifiée alors que les stats indiquent une limite stricte de 3 Shorts par jour pour l'algorithme.",
+   "correction": "Planifier la publication à 16h00 EST (heure de pointe pour les conseils pratiques aux USA).",
+   "cible": "publication"
+  }
+ ],
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "date": "2026-11-01T14:20:18Z"
+ }
+}

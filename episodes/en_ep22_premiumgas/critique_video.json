@@ -1,0 +1,48 @@
+{
+ "ok": false,
+ "note_sur_10": 8,
+ "non_examine": [
+  "rendu sonore et synchronisation vocale exacte",
+  "fluidité de l'animation entre les images clés (2 fps fourni)",
+  "exactitude scientifique absolue de la mécanique de détonation"
+ ],
+ "ecart_reference": "Les Shorts viraux de vulgarisation automobile utilisent un élément d'accroche physique 3D/FX en mouvement (ex: flamme, billets qui s'envolent) dès 0s plutôt qu'un compteur de prix 2D statique.",
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Le bandeau de titre supérieur « PREMIUM = MORE POWER? » empiète sur la zone de sécurité haute (UI YouTube Shorts / Reels), risquant d'être masqué par les icônes de la plateforme.",
+   "correction": "Descendre le bandeau de titre d'au moins 120 px vers le bas pour respecter la Safe Zone haute.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 6,
+   "probleme": "Le plan 6 réutilise à l'identique le cadrage et le décor de la station du plan 1, créant une baisse de rythme visuel par répétition.",
+   "correction": "Changer d'angle au plan 6 (ex: gros plan sur le pistolet à essence ou des billets qui partent dans la pompe).",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 8,
+   "probleme": "La fin du plan 8 (raton avec téléphone) ne se raccorde pas visuellement avec le plan 1 (station essence) pour former une boucle fluide.",
+   "correction": "Recadrer le plan 8 ou amorcer un geste vers la pompe pour créer un raccord de boucle naturel.",
+   "cible": "decoupage"
+  }
+ ],
+ "manques": [
+  "Une indication visuelle de perte financière directe (ex. symbole $ barré ou billets qui s'envolent) pour renforcer l'accroche argent."
+ ],
+ "points_forts": [
+  "Fil rouge du raton laveur mécano bien intégré (en médaillon puis plein cadre).",
+  "Schéma du graphique (plan 5) très clair et lisible en un coup d'œil.",
+  "Explication visuelle du cliquetis/octane (plan 4) bien positionnée avant 8 secondes.",
+  "Respect global de la palette de couleurs et du style 2D flat."
+ ],
+ "_meta": {
+  "modele": "gemini-3.5-flash",
+  "media": "/tmp/tmpvfh7tf4d/contact.jpg",
+  "secondes": 44.7,
+  "tokens_gemini": 7506,
+  "date": "2026-11-01T14:18:12Z"
+ }
+}
