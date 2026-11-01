@@ -4,6 +4,8 @@ Le texte dit par la voix et les premières secondes. Règles en vigueur : brief 
 
 | Document | Contenu |
 |---|---|
+| [Vidéo longue FR : recherche et chiffrage](/mnt/project-files/recherche/video_longue_fr_2026-11-01.md) | 10 chaînes sans visage mesurées (FR 14-37 min), test Kore FR, état du moteur, coût du 1er essai (0,65-0,95 M jetons, < 5 $) (1/11) |
+| [Guide vidéo longue en français](../docs/video_longue_fr.md) | 15-20 min sans visage : structure (ouverture à froid, boucle, chapitres en « mais », relances 3 et 6 min), écriture pour l'oreille en français, diction Kore par morceaux (1/11) |
 | [Skill script-short](../.claude/skills/script-short/SKILL.md) | méthode d'écriture d'un script (accroche, oral, exactitude, §4 ter envie) ; [exemple ép. 3](../.claude/skills/script-short/exemple_ep03_en.md) |
 | `tools/check_script.py` | contrôle automatique du texte (accroche, oral, « clarté », « envie », moule répété) ; usage en tête du fichier |
 | [Clarté et impact, ép. 7-21](/mnt/project-files/recherche/clarte_impact_ep07-21_2026-11-01.md) | pourquoi on ne perce pas : trop de nombres et de phrases depuis l'ép. 19, image choc absente, voix sans appui ; règles C1-C7, juge de clarté (1/11) |

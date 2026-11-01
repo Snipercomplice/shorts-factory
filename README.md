@@ -33,7 +33,7 @@ bibliotheque/     toute la documentation (dépôt + dossier projet) triée par c
 .github/workflows publication sans le Mac (publier.yml, GitHub Actions)
 .claude/skills/   méthodes réutilisables (écriture, métadonnées, production quotidienne, analyse, commentaires)
 config/           créneaux et cadence de publication (publication.json)
-docs/             modes d'emploi : routine quotidienne, API Instagram/Facebook/TikTok, programmation Chrome
+docs/             modes d'emploi : routine quotidienne, API Instagram/Facebook/TikTok, programmation Chrome, guide de la vidéo longue en français (`docs/video_longue_fr.md`, avant le 1er essai)
 episodes/<id>/    un dossier par épisode : script.json, episode.json, words.json, timeline.json, statut.json, voix.mp3
 mods/             panneau « vue d'ensemble » pour Claude (mods/vue-ensemble), listé par .claude-plugin/marketplace.json
 marque/           identité visuelle (photo de profil, bannière, réglages YouTube Studio)

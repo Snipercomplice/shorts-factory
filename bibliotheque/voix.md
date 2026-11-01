@@ -4,6 +4,7 @@ Voix off : Gemini TTS Kore, profil « conteur ». [← index](INDEX.md)
 
 | Document | Contenu |
 |---|---|
+| [Kore en français, format long](/mnt/project-files/recherche/video_longue_fr_2026-11-01.md) | 1/11 : morceaux d'un paragraphe (2,7-2,8 mots/s, Whisper 97 %) mieux qu'une prise de 99 s (3,0, 95 %) ; prises dans /mnt/project-files/voix/kore_fr_longue_2026-11-01/ ; règles dans [le guide](../docs/video_longue_fr.md) §4 |
 | `tools/voix_gemini.py` | génération Kore (cloud, clé par le proxy) ; repli `tools/voix_chatterbox.py` |
 | `tools/align_voice.py`, `tools/calage.sh` | calage mot à mot (Mac par la tournée, repli cloud `tools/whisper_cloud`) |
 | [Élocution et pauses](/mnt/project-files/recherche/voix_elocution_pauses.md) | débit, pauses, rétention (23/10, époque Chatterbox) |
