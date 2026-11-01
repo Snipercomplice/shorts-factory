@@ -98,6 +98,12 @@ Les règles complètes sont au brief §2 bis (`studio/holo3d/BRIEF.md`), contrô
 `script.json` porte `emotion` (étonnement | inquiétude | amusement) et `moteur` (paraître | protéger | clin d'œil) avant le texte.
 Exemple validé par h le 31/10 : réécriture A de l'ép. 17 dans `/mnt/project-files/recherche/ecriture_envie_partager_2026-10-31.md` §3.
 
+## 4 quater. Clarté d'abord (1/11, h : « des fois je suis embrouillé… concis, clair, que le gars se rappelle via l'impact ») — PRIME sur 4 ter
+Brief §2 ter : un chiffre-clé (2 nombres au plus), une idée, 7 phrases au plus, chaque phrase seule et d'au moins 5 mots,
+un seul mot pour une même chose. `script.json` porte `ligne_cle` (LA phrase à retenir, dite mot pour mot, au verdict) et
+`image_choc` (la conséquence qu'on voit, dite avant 8 s). Les règles 4 ter se glissent dans ces 7 phrases ou tombent.
+Après `check_script.py` : `python3 tools/critique_planche.py episodes/<id> --texte` doit sortir ok avant la voix.
+
 ## 5. Contrôle automatique, avant de générer la voix
 
 ```

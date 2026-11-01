@@ -13,7 +13,9 @@ Usage :
   python3 tools/critique_planche.py episodes/<id> --video export.mp4    # après le rendu : planche contact 2 i/s (60 vues)
   python3 tools/critique_planche.py episodes/<id> --video export.mp4 --brut   # la vidéo elle-même (≤ 18 Mo, quota)
   python3 tools/critique_planche.py episodes/<id> [--video export.mp4] --verdict v.json   # enregistrer un verdict Claude
-Sortie : episodes/<id>/critique_planche.json (ou critique_video.json) ; code 0 = ok, 1 = à corriger, 2 = erreur,
+  python3 tools/critique_planche.py episodes/<id> --texte               # AVANT la voix : test du spectateur pressé (1/11),
+                                                                        # texte seul, sans image (≈ 0 token Claude)
+Sortie : episodes/<id>/critique_planche.json (ou critique_video.json, critique_texte.json) ; code 0 = ok, 1 = à corriger, 2 = erreur,
 3 = aucun modèle n'a répondu → juge Claude (lire critique_<kind>_a_juger.md, juger, puis --verdict).
 Bascule (31/10) : liste MODELS (quota du jour épuisé ou 404 = modèle sauté tout de suite ; 503 = 1 reprise à 10 s ;
 2 tours), puis secours OpenAI-compatible si JUGE_SECOURS_URL + JUGE_SECOURS_MODELE sont définis (ex. xAI Grok :
@@ -38,6 +40,45 @@ def grille():
     txt = open(os.path.join(ROOT, "studio/holo3d/BRIEF.md"), encoding="utf-8").read()
     m = re.search(r"## 7\..*?(?=\n## 8\.)", txt, re.S)
     return m.group(0) if m else ""
+
+
+def consigne_texte(ep):
+    """Juge de CLARTÉ (1/11, h : « des fois je suis embrouillé devant le reel, ça doit être concis, clair, et que le gars
+    se rappelle via l'impact »). Texte seul, avant la voix : simule un spectateur qui entend le Reel UNE fois en
+    scrollant. Grille : brief §2 ter (C1-C6)."""
+    s = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
+    lignes = "\n".join(f"- [{l['key']}] {l['text']}" for l in s["lines"])
+    return f"""You are an ordinary English-speaking driver scrolling Instagram Reels, slightly distracted. You hear this
+30-second car explainer ONCE, at speaking pace, no rewind. Then you are a strict viral-shorts script editor.
+
+Title: {s.get('title', '')}
+Spoken script:
+{lines_or(lignes)}
+Line the author wants remembered (ligne_cle): {s.get('ligne_cle', '(none)')}
+Impact image the author wants (image_choc): {s.get('image_choc', '(none)')}
+
+Step 1, as the viewer: after one listen, write what you remember in ONE sentence of 12 words max.
+Step 2, as the editor, apply this grid (P0 = must fix before recording the voice):
+C1 More than ONE key number the viewer must hold in mind, or any arithmetic to follow (P0).
+C2 More than ONE mechanism or more than one claim to understand; any sentence that brings a second topic (a law, a
+   year, an agency, a side case) instead of serving the single idea (P0). Name the sentence to cut.
+C3 A sentence that only makes sense if you heard the previous one perfectly, a pronoun with an unclear referent, a
+   verbless fragment, a riddle-like line, or two words used for the same thing (P0). Quote it.
+C4 Your Step 1 sentence must match the ligne_cle in meaning; if it does not, or if the ligne_cle is missing, P0.
+C5 The impact: before 8 s there is a concrete consequence you can SEE for your body, your car or your money
+   (legs broken, car stopping past the one ahead, money burning). Abstract quantities (percent, degrees, density,
+   efficiency) without that image = P0.
+C6 The ending: the viewer knows exactly what to do or what to tell someone, stated plainly. An ending that asks the
+   viewer to infer the point = P1.
+Use plan = the line number (1-based) and cible = "texte" for every item.
+
+Answer ONLY with JSON, in French, no markdown:
+{{"ok": true|false, "note_sur_10": n, "retenu": "your Step 1 sentence (English)",
+  "idees": ["each distinct idea or number the viewer must hold, one per item"],
+  "p0": [{{"plan": n, "probleme": "...", "correction": "rewrite proposal in English", "cible": "texte"}}],
+  "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "texte"}}],
+  "manques": [], "points_forts": ["..."]}}
+ok = true only if there is no P0 at all."""
 
 
 def consigne(ep, kind):
@@ -213,7 +254,17 @@ def main():
         print(__doc__); sys.exit(2)
     ep = a[0].rstrip("/"); eid = os.path.basename(ep)
     opt = {a[i]: a[i + 1] for i in range(1, len(a) - 1) if a[i].startswith("--")}
-    kind = "video" if "--video" in opt else "planche"
+    kind = "texte" if "--texte" in a else ("video" if "--video" in opt else "planche")
+    if kind == "texte":                         # avant la voix : texte seul, aucune image
+        prompt = consigne_texte(ep)
+        if opt.get("--verdict"):
+            return rendre(ep, eid, kind, json.load(open(opt["--verdict"], encoding="utf-8")), "claude-session", "script.json", 0, {})
+        t0 = time.time()
+        r = appel([{"text": prompt}])
+        if r is None:
+            juge_claude(ep, kind, prompt, "script.json (texte seul, aucune image)")
+        model, v, usage = r
+        return rendre(ep, eid, kind, v, model, "script.json", time.time() - t0, usage)
     media = opt.get("--video") or opt.get("--image") or f"/mnt/project-files/videos/{eid}/planche.png"
     mime = "video/mp4" if kind == "video" else "image/png"
     if kind == "video" and "--brut" not in a:
@@ -250,6 +301,10 @@ def rendre(ep, eid, kind, v, model, media, duree, usage):
     json.dump(v, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{eid} · critique {kind} ({model}, {v['_meta']['secondes']} s) : {'OK' if v.get('ok') else 'À CORRIGER'}"
           f" · note {v.get('note_sur_10')}/10")
+    if v.get("retenu"):
+        print(f"  RETENU après une écoute : {v['retenu']}")
+        for x in v.get("idees", []):
+            print(f"  IDÉE : {x}")
     for niv in ("p0", "p1"):
         for x in v.get(niv, []):
             print(f"  {niv.upper()} plan {x.get('plan')} [{x.get('cible')}] : {x.get('probleme')} → {x.get('correction')}")

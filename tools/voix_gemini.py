@@ -59,6 +59,11 @@ def main():
     tiktok = "--tiktok" in sys.argv
     script = json.load(open(f"{ep}/script.json"))
     profil = PROFILES.get(script.get("voice_style"), PROFILE)
+    if script.get("ligne_cle"):   # brief §2 ter C6 (1/11) : une seule phrase appuyée, respiration avant, plus lente
+        profil = profil.replace("#### TRANSCRIPT", (
+            f'The ONE sentence the listener must remember is: "{script["ligne_cle"]}". Take a clear half-second breath '
+            "right before it, then say it a little slower and lower, every word distinct, like a verdict. Do not stress "
+            "the end of every other sentence: keep them light, so this one stands out.\n#### TRANSCRIPT"))
     body = {"contents": [{"parts": [{"text": profil + "\n".join(lignes(script, tiktok))}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
