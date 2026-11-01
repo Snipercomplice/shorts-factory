@@ -1,0 +1,14 @@
+{
+ "day": false,
+ "nouveaute": "fixture du moteur 16:9",
+ "plans": [
+  {"at": 0, "scene": "personnage", "phrase": "c2p1s1", "poses": [{"at": 0, "pose": "think"}, {"at": "c2p1s1:vraiment", "pose": "shock"}],
+   "bubble": [{"at": "c2p1s1:vraiment", "out": "c2p1s1$", "text": "?"}],
+   "cam": [{"at": 0, "x": 540, "y": 1060, "s": 0.5}, {"at": 0.1, "x": 540, "y": 1000, "s": 0.56, "dur": 4}]},
+  {"at": "c2p1s2-0.1", "scene": "cutaway", "phrase": "c2p1s2", "cut_at": 0, "oil_at": "c2p1s2:coule",
+   "cam": [{"at": 0, "x": 780, "y": 1140, "s": 1.4}, {"at": 0.1, "x": 820, "y": 1150, "s": 1.8, "dur": 4}]},
+  {"at": "c2p1s3-0.1", "scene": "road", "phrase": "c2p1s3", "speed": 260, "no_lead": true,
+   "perso": {"in_scene": false, "poses": [{"at": 0, "pose": "yes"}]},
+   "cam": [{"at": 0, "x": 520, "y": 1330, "s": 0.9}, {"at": 0.1, "x": 600, "y": 1330, "s": 1.0, "dur": 4}]}
+ ]
+}

@@ -1,0 +1,16 @@
+/* Format 16:9 (1920×1080, vidéos longues de la chaîne FR) : chargé après base.css seulement si episode.json dit
+   "format": "16x9". Zone sûre EBU R95 : titres dans les 5 % du bord (96 × 54 px), action dans 3,5 % (67 × 38 px). */
+html, body { width: 1920px; height: 1080px; }
+#root { width: 1920px; height: 1080px; }
+.glowbg, .full { width: 1920px; height: 1080px; }
+
+/* carton de chapitre (élément chapter_card) : plein écran, numéro + question du chapitre, 1,5-2 s */
+.chcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.chcard .chnum { font-weight: 800; font-size: 40px; letter-spacing: 0.18em; text-transform: uppercase; }
+.chcard .chline { width: 120px; height: 6px; border-radius: 3px; margin: 26px 0 30px; }
+.chcard .chtitle { font-weight: 900; font-size: 84px; line-height: 1.08; text-align: center; max-width: 1500px; letter-spacing: -0.01em; }
+.chcard .chbar { position: absolute; left: 96px; right: 96px; bottom: 80px; height: 8px; display: flex; gap: 12px; }
+.chcard .chbar .seg { flex: 1; border-radius: 4px; }
+
+/* étiquette (élément label) : texte court posé dans l'image, lisible sur téléphone (≥ 22 px de capitale à 1080p) */
+.label16 { position: absolute; font-weight: 800; line-height: 1.1; white-space: nowrap; padding: 10px 22px; border-radius: 14px; }

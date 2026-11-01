@@ -65,3 +65,23 @@ HF.el.endcard = {
     };
   },
 };
+
+// Carton de chapitre 16:9 (vidéo longue, checkpoint 6.7) : { num, total, title, at, dur, color }
+// Plein écran sur le fond du thème, « CHAPITRE 3 », trait d'accent, la question du chapitre, barre de progression
+// en `total` segments ; entre en 0,35 s, tient, sort en 0,35 s ; même gabarit à chaque chapitre (charte 5.9).
+HF.el.chapter_card = {
+  mount(sec, p) {
+    const color = HF.col(p.color, "yellow"), dur = p.dur ?? 1.8;
+    const card = HF.h("div", { class: "chcard", style: { background: HF.theme.bg, opacity: 0 } }, sec);
+    const num = HF.h("div", { class: "chnum", text: `Chapitre ${p.num}`, style: { color: HF.theme.text2 } }, card);
+    const line = HF.h("div", { class: "chline", style: { background: color } }, card);
+    const title = HF.h("div", { class: "chtitle", text: p.title, style: { color: HF.theme.white } }, card);
+    const bar = HF.h("div", { class: "chbar" }, card);
+    for (let k = 0; k < (p.total || 0); k++) HF.h("div", { class: "seg", style: { background: k < p.num ? color : "#2a3448" } }, bar);
+    return (tl) => {
+      tl.fromTo(card, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, p.at);
+      tl.fromTo([num, line, title], { y: 24 }, { y: 0, duration: 0.6, ease: "expo.out", stagger: 0.06 }, p.at);
+      tl.to(card, { opacity: 0, duration: 0.35, ease: "power2.in" }, p.at + dur - 0.35);
+    };
+  },
+};

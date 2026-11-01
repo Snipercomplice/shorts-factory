@@ -2001,7 +2001,8 @@
   // comme le reste, `flip` le retourne avec le décor. Repères par scène : SCENES.md §4.
   function persoOverlay(g, sh, inScene) {
     const o = sh.perso, badge = !inScene && o.badge !== false, R = 170;
-    const x = o.x ?? (inScene ? 540 : 200), y = o.y ?? (inScene ? 1420 : 1150), s = o.s ?? (inScene ? 0.5 : 0.34);
+    const wide = HF.W > HF.H;   // 16:9 : médaillon en bas à gauche du cadre paysage (230, 820), hors zone sûre des titres
+    const x = o.x ?? (inScene ? 540 : wide ? 230 : 200), y = o.y ?? (inScene ? 1420 : wide ? 820 : 1150), s = o.s ?? (inScene ? 0.5 : 0.34);
     const lay = S("g", {}, g);
     const pop = S("g", {}, lay);
     if (badge) {
@@ -2055,7 +2056,13 @@
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
-      const svg = S("svg", { width: 1080, height: 1920, viewBox: "0 0 1080 1920" }, layer);
+      // 16:9 (vidéo longue, 1/11) : les scènes restent dessinées dans leur repère 1080 × 1920 ; la caméra centre le
+      // point visé dans le cadre paysage et `s` = 1 veut dire « la largeur de la scène remplit la largeur du cadre »
+      // (zoom réel × 1920/1080), comme en 9:16. Les calques écran (teinte, météo, indicateurs) sont mis à l'échelle de
+      // la largeur et centrés ; le médaillon du personnage a ses propres coordonnées paysage.
+      const wide = HF.W > HF.H, BASE = wide ? HF.W / 1080 : 1;
+      const svg = S("svg", { width: HF.W, height: HF.H, viewBox: `0 0 ${HF.W} ${HF.H}` }, layer);
+      const screen = (parent) => wide ? S("g", { transform: `translate(0 ${HF.H / 2 - 960 * BASE}) scale(${BASE})` }, parent) : parent;
       const shots = p.shots.map((sh, i) => {
         const end = i + 1 < p.shots.length ? p.shots[i + 1].at : HF.ep.total + 1;
         const g = S("g", { display: "none" }, svg);
@@ -2071,11 +2078,11 @@
           tx.parentNode.insertBefore(w, tx); w.appendChild(tx);
           w.style.transformBox = "fill-box"; w.style.transformOrigin = "center"; w.style.transform = "scaleX(-1)";
         }
-        const look = ambiance(g, sh);   // `tint` et `weather` : en coordonnées écran, au-dessus de la scène
+        const look = ambiance(screen(g), sh);   // `tint` et `weather` : en coordonnées écran, au-dessus de la scène
         const who = whoIn || (sh.perso ? persoOverlay(g, sh, false) : null);   // médaillon du personnage (1/11), au-dessus de tout le plan
         return { sh, g, cam, draw, look, who, end };
       });
-      const over = S("g", {}, svg);
+      const over = screen(S("g", {}, svg));
       if (p.watch) watch(over, p.watch);
       if (p.brake) brakeMeter(over, p.brake);
       if (p.notes) notes(over, p.notes);
@@ -2089,7 +2096,8 @@
           const fx0 = kf(s.sh.cam, t, "x", 540), fy = kf(s.sh.cam, t, "y", 960), z = kf(s.sh.cam, t, "s", 1);
           const r = kf(s.sh.cam, t, "r", 0), fx = s.sh.flip ? 1080 - fx0 : fx0;
           const punch = 1 + 0.035 * (1 - ease.out(clamp((t - s.sh.at) / 0.35)));
-          s.cam.setAttribute("transform", `translate(540 960) rotate(${r}) scale(${z * punch}) translate(${-fx} ${-fy})`);
+          s.cam.setAttribute("transform", wide ? `translate(${HF.W / 2} ${HF.H / 2}) rotate(${r}) scale(${z * punch * BASE}) translate(${-fx} ${-fy})`
+            : `translate(540 960) rotate(${r}) scale(${z * punch}) translate(${-fx} ${-fy})`);
           s.draw(t);
           if (s.look) s.look(t);
           if (s.who) s.who(t);

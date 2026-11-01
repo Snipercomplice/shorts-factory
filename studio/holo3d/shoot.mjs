@@ -35,7 +35,9 @@ const port = srv.address().port;
 const gpu = process.platform === "darwin" ? ["--use-angle=metal"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, args: ["--no-sandbox", "--ignore-gpu-blocklist", "--disable-dev-shm-usage", "--hide-scrollbars", ...gpu] });
 const page = await browser.newPage();
-await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: scale });
+// taille du canevas lue dans index.html (1080×1920 pour les Shorts, 1920×1080 pour le format 16:9 des vidéos longues)
+const dims = fs.readFileSync(path.join(root, "index.html"), "utf8").match(/data-width="(\d+)" data-height="(\d+)"/);
+await page.setViewport({ width: dims ? +dims[1] : 1080, height: dims ? +dims[2] : 1920, deviceScaleFactor: scale });
 page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning" || m.text().startsWith("[holo3d]")) console.log("[page]", m.text().slice(0, 400)); });
 page.on("pageerror", (e) => console.log("[pageerror]", e.message));
 const t0 = Date.now();

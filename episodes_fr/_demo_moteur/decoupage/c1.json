@@ -1,0 +1,12 @@
+{
+ "day": false,
+ "nouveaute": "fixture du moteur 16:9",
+ "plans": [
+  {"at": 0, "scene": "street", "phrase": "c1p1s1", "decor": "dawn", "lights_at": "c1p1s1:voiture", "smoke_at": "c1p1s1:pot",
+   "cam": [{"at": 0, "x": 540, "y": 1180, "s": 0.8}, {"at": 0.1, "x": 470, "y": 1240, "s": 1.0, "dur": 4}]},
+  {"at": "c1p1s2:ce-0.1", "scene": "street", "phrase": "c1p1s2", "decor": "dawn", "smoke_at": 0, "lights_at": 0,
+   "cam": [{"at": 0, "x": 360, "y": 1300, "s": 1.5}, {"at": 0.1, "x": 340, "y": 1320, "s": 1.7, "dur": 3}]},
+  {"at": "c1p1s2:sort-0.1", "scene": "cutaway", "phrase": "c1p1s3", "cut_at": 0.2,
+   "cam": [{"at": 0, "x": 760, "y": 1130, "s": 1.2}, {"at": 0.2, "x": 800, "y": 1140, "s": 1.5, "dur": 5}]}
+ ]
+}

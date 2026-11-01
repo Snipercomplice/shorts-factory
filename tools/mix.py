@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """voix + musique (baissée sous la voix) + bruitages -> mix normalisé ensuite par loudnorm.
-Usage : python3 mix.py voix.wav musique.wav sfx.wav sortie.wav"""
-import os, sys, subprocess, numpy as np, soundfile as sf, pyloudnorm as pyln
+Usage : python3 mix.py voix.wav musique.wav sfx.wav sortie.wav
+        python3 mix.py --long episodes_fr/<id> [--musiques DOSSIER] [--sfx sfx.wav]   # vidéo longue FR : tools/mix_long.py"""
+import os, sys
+if "--long" in sys.argv:   # chaîne FR (1/11) : musique par chapitre à −32 dB, montées aux chapitres, −14 LUFS
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mix_long
+    sys.exit(mix_long.main([a for a in sys.argv[1:] if a != "--long"]))
+import subprocess, numpy as np, soundfile as sf, pyloudnorm as pyln
 
 vp, mp, sp, outp = sys.argv[1:5]
 SR = 44100
