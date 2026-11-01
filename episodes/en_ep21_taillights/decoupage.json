@@ -1,0 +1,357 @@
+{
+ "id": "en_ep21_taillights",
+ "title": "Why people keep flashing their lights at you",
+ "day": false,
+ "fil_rouge": "les deux feux arrière de la voiture fantôme : noirs du plan 1 au verdict (lueur devant, noir derrière), allumés seulement après « banned »",
+ "nouveaute": "la voiture fantôme : feux de jour qui éclairent devant, arrière noir (rear drl), et ses feux arrière qui s'allument d'un coup sur la loi de 2021",
+ "indicateur": {
+  "type": "watch",
+  "at": 0,
+  "out": "fin-0.2",
+  "keys": [
+   {
+    "at": 0,
+    "x": 230,
+    "y": 360,
+    "s": 0.8
+   }
+  ],
+  "runs": [
+   {
+    "at": 0,
+    "from": 0,
+    "to": 0,
+    "dur": 0.05,
+    "ok": false,
+    "label": "TAIL LIGHTS OFF"
+   },
+   {
+    "at": "preuve:banned",
+    "from": 0,
+    "to": 2,
+    "dur": 0.6,
+    "ok": true,
+    "label": "TAIL LIGHTS ON"
+   }
+  ],
+  "hide": [
+   [
+    "mecanisme-0.1",
+    "preuve:banned-0.2"
+   ],
+   [
+    "cadeau-0.1",
+    "cadeau:window"
+   ]
+  ]
+ },
+ "notes": [
+  {
+   "at": 0,
+   "out": "personne-0.15",
+   "text": "LIGHTS ON? LOOK BEHIND",
+   "ink": "orange",
+   "x": 540,
+   "y": 640,
+   "size": 66
+  },
+  {
+   "at": "mecanisme:front",
+   "out": "preuve-0.15",
+   "text": "FRONT ONLY",
+   "ink": "orange",
+   "x": 540,
+   "y": 600,
+   "size": 64
+  },
+  {
+   "at": "objection:switch",
+   "out": "ligne-0.15",
+   "text": "SWITCH ON AUTO",
+   "ink": "orange",
+   "x": 690,
+   "y": 470,
+   "size": 50
+  },
+  {
+   "at": "ligne:bright",
+   "out": "cadeau-0.15",
+   "text": "BRIGHT DASH, NO PROOF",
+   "ink": "cream",
+   "x": 740,
+   "y": 470,
+   "size": 46
+  }
+ ],
+ "plans": [
+  {
+   "at": 0,
+   "scene": "rear",
+   "phrase": "hook",
+   "fil": true,
+   "verbe": "la voiture devant : lueur des feux de jour devant, arrière noir",
+   "tail": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "drl": true,
+   "speed": 0.6,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 980,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 540,
+     "y": 1000,
+     "s": 1.1,
+     "dur": 2.0
+    },
+    {
+     "at": "hook:back",
+     "x": 580,
+     "y": 990,
+     "s": 1.12,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "personne-0.1",
+   "scene": "top",
+   "phrase": "personne",
+   "fil": true,
+   "verbe": "vue de dessus, de nuit : la voiture qui suit arrive sur la voiture noire et freine tard",
+   "speed": 800,
+   "dec": 900,
+   "y_obs": 520,
+   "y_start": 1500,
+   "brake_at": "personne:flashing",
+   "label_y": 1250,
+   "label_at": "personne:rude",
+   "lanes": [
+    {
+     "x": 540,
+     "w": 460,
+     "mode": "abs",
+     "label": "BRIGHTS!",
+     "size": 56
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.05
+    },
+    {
+     "at": "personne:rude",
+     "x": 540,
+     "y": 860,
+     "s": 1.15,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "rear",
+   "phrase": "mecanisme",
+   "fil": true,
+   "verbe": "gros plan sur la lueur des feux de jour, devant la voiture ; l'arrière reste noir",
+   "tail": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "drl": true,
+   "speed": 0.6,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 820,
+     "s": 1.6
+    },
+    {
+     "at": "mecanisme:skip",
+     "x": 540,
+     "y": 1080,
+     "s": 1.5,
+     "dur": 1.4
+    },
+    {
+     "at": "preuve:Canada",
+     "x": 540,
+     "y": 1000,
+     "s": 1.1,
+     "dur": 1.6
+    }
+   ],
+   "note": "la lueur crème au-delà du toit = feux de jour avant ; la caméra descend vers les feux arrière noirs sur « skip the tail lamps »"
+  },
+  {
+   "at": "preuve:banned-0.2",
+   "scene": "street",
+   "phrase": "preuve",
+   "fil": true,
+   "verbe": "après la loi : la voiture part, phares et feux arrière allumés",
+   "lights_at": 0,
+   "drive_at": "preuve:setup",
+   "follow": true,
+   "speed": 260,
+   "accel": 1.2,
+   "snow": false,
+   "seed": 11,
+   "car_x": 140,
+   "car_scale": 1,
+   "cam": [
+    {
+     "at": 0,
+     "x": 440,
+     "y": 1240,
+     "s": 1.3
+    },
+    {
+     "at": "preuve:twenty",
+     "x": 500,
+     "y": 1240,
+     "s": 1.5,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "at": "objection-0.1",
+   "scene": "steering",
+   "phrase": "objection",
+   "fil": false,
+   "verbe": "au volant, de nuit : la commande sur AUTO ; un tableau de bord qui brille ne prouve rien",
+   "turn": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.25,
+     "r": -4
+    },
+    {
+     "at": "objection:auto",
+     "x": 540,
+     "y": 880,
+     "s": 1.35,
+     "r": -4,
+     "dur": 1.0
+    },
+    {
+     "at": "ligne:dash",
+     "x": 540,
+     "y": 960,
+     "s": 1.2,
+     "r": 3,
+     "dur": 1.2
+    }
+   ],
+   "tint": "cold"
+  },
+  {
+   "at": "cadeau-0.1",
+   "scene": "rear",
+   "phrase": "cadeau",
+   "fil": true,
+   "verbe": "on vérifie : la commande sur AUTO, les feux arrière s'allument",
+   "tail": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": "cadeau:window",
+     "v": 1,
+     "dur": 0.3
+    }
+   ],
+   "drl": true,
+   "speed": 0.3,
+   "tint": "warm",
+   "flip": true,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 0.85
+    },
+    {
+     "at": "cadeau:window",
+     "x": 540,
+     "y": 1000,
+     "s": 0.95,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "fin-0.1",
+   "scene": "rear",
+   "phrase": "fin",
+   "fil": true,
+   "verbe": "la même voiture, feux arrière allumés : plus personne ne l'appelle (boucle)",
+   "tail": [
+    {
+     "at": 0,
+     "v": 1
+    }
+   ],
+   "drl": true,
+   "speed": 0.6,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 980,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 540,
+     "y": 1000,
+     "s": 1.15,
+     "dur": 2.6
+    }
+   ]
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "A BRIGHT DASH\nPROVES NOTHING.",
+  "after": 0.3,
+  "dur": 1.8
+ },
+ "son": {
+  "music": {
+   "file": "music_mk671_piano_horror_4-49s",
+   "peak_in_file": 16
+  },
+  "pic": "preuve:banned",
+  "silence_before_pic": true,
+  "ambiance": {
+   "file": "amb_city_light_traffic",
+   "gain": 0.1
+  }
+ }
+}

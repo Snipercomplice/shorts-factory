@@ -1,0 +1,62 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur"
+ },
+ "voice_style": "conteur",
+ "style": "flat2d nuit : vue arrière d'une voiture « fantôme » (feux de jour devant, arrière noir) qui sort du noir trop tard (rear), rue de nuit (street), graphe papier, carte REMEMBER",
+ "title": "Why people keep flashing their lights at you",
+ "emotion": "étonnement",
+ "moteur": "clin d'œil",
+ "fin": "implicite",
+ "objection": "« My car has automatic headlights, this doesn't apply to me. » Réponse dans la vidéo : les phares automatiques ne marchent que si la commande est sur AUTO ; tournée sur OFF, seuls les feux de jour restent.",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Your dash glows, the road looks lit, and your back end is pitch black."
+  },
+  {
+   "key": "personne",
+   "text": "Drivers behind keep flashing their brights, and you figure they're rude."
+  },
+  {
+   "key": "mecanisme",
+   "text": "Those front lights are daytime running lights, and they skip the tail lamps."
+  },
+  {
+   "key": "preuve",
+   "text": "Transport Canada called these phantom cars and banned the setup in twenty twenty-one."
+  },
+  {
+   "key": "objection",
+   "text": "Auto headlights only help when the switch sits on auto."
+  },
+  {
+   "key": "ligne",
+   "text": "A bright dash proves nothing."
+  },
+  {
+   "key": "cadeau",
+   "text": "Tonight, check your reflection in a shop window."
+  },
+  {
+   "key": "fin",
+   "text": "And the friend who gets flashed every night finally gets an answer."
+  }
+ ],
+ "facts": [
+  "« daytime running lights … skip the tail lamps » : sur beaucoup de voitures, les feux de jour (DRL) n'allument que des feux AVANT ; les feux arrière restent éteints. Combinés aux compteurs numériques toujours éclairés, le conducteur croit ses phares allumés la nuit (« phantom vehicles »). Transport Canada, CTV News 21/03/2018 https://www.ctvnews.ca/politics/new-safety-standards-coming-to-rid-roads-of-phantom-vehicles-1.3852200 ; Globe and Mail « Why don't tail lights come on with daytime running lights » https://www.theglobeandmail.com/drive/mobility/article-why-dont-tail-lights-come-on-with-daytime-running-lights",
+  "« banned the setup in twenty twenty-one » : modification de la norme CMVSS 108 publiée en 2018, en vigueur pour les véhicules neufs à partir du 1er septembre 2021 : feux arrière allumés avec les DRL, ou phares automatiques, ou tableau de bord sombre quand les phares sont éteints (Trucknews « New lighting standard comes into force in 2021 » https://www.trucknews.com/transportation/new-lighting-standard-comes-into-force-in-2021/1003095114 ; The Drive https://www.thedrive.com/news/42320/canada-passes-new-regulations-to-stop-people-driving-without-headlights-at-night). Aux États-Unis, la FMVSS 108 n'impose rien de tel.",
+  "« Auto headlights only save you when the switch sits on auto » : les phares automatiques dépendent de la position AUTO de la commande ; en position OFF (ou 0), seuls les DRL restent (ou rien).",
+  "« check your reflection in a shop window » : vérifier ses feux arrière de nuit dans le reflet d'une vitrine ou d'une porte de garage (conseil courant des manuels et clubs auto).",
+  "Grille de partage : S3 (on croit ses feux allumés parce que le tableau de bord brille) E3 (sécurité, geste : commande sur AUTO) D3 (l'ami qui se fait appeler de phares tous les soirs) I3 (la voiture noire à l'arrière, lueur devant) = 12/12. Catalogue : la scène rear a été dessinée pour ce sujet (non produit) ; l'ép. 19 parlait de la portée des feux de croisement, pas des feux arrière.",
+  "Limite (description) : beaucoup de voitures récentes allument déjà les feux arrière avec les DRL ou imposent AUTO ; vrai surtout pour les voitures sans phares automatiques ou avec la commande sur OFF."
+ ],
+ "hooks": [
+  "Your dash glows, the road looks lit, and your back end is pitch black."
+ ],
+ "description_question": "Is your headlight switch set to AUTO right now?",
+ "notes_montage": "Vue arrière de nuit : voiture noire, lueur des DRL devant, feux arrière éteints. Nos phares la révèlent tard (appels de phares). Rue de nuit : la voiture fantôme part. Graphe ou rear : DRL avant / arrière noir. Commande AUTO. Feux arrière allumés à la fin. Carte REMEMBER « A BRIGHT DASH PROVES NOTHING »."
+}

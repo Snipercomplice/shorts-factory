@@ -1,0 +1,541 @@
+{
+ "id": "en_ep21_taillights",
+ "title": "Why people keep flashing their lights at you",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "fin",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 230,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "ok": false,
+     "label": "TAIL LIGHTS OFF"
+    },
+    {
+     "at": {
+      "word": "banned",
+      "line": "preuve"
+     },
+     "from": 0,
+     "to": 2,
+     "dur": 0.6,
+     "ok": true,
+     "label": "TAIL LIGHTS ON"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "mecanisme",
+      "offset": -0.1
+     },
+     "out": {
+      "word": "banned",
+      "line": "preuve",
+      "offset": -0.2
+     }
+    },
+    {
+     "at": {
+      "line": "cadeau",
+      "offset": -0.1
+     },
+     "out": {
+      "word": "window",
+      "line": "cadeau"
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "line": "personne",
+     "offset": -0.15
+    },
+    "text": "LIGHTS ON? LOOK BEHIND",
+    "ink": "orange",
+    "x": 540,
+    "y": 640,
+    "size": 66
+   },
+   {
+    "at": {
+     "word": "front",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "preuve",
+     "offset": -0.15
+    },
+    "text": "FRONT ONLY",
+    "ink": "orange",
+    "x": 540,
+    "y": 600,
+    "size": 64
+   },
+   {
+    "at": {
+     "word": "switch",
+     "line": "objection"
+    },
+    "out": {
+     "line": "ligne",
+     "offset": -0.15
+    },
+    "text": "SWITCH ON AUTO",
+    "ink": "orange",
+    "x": 690,
+    "y": 470,
+    "size": 50
+   },
+   {
+    "at": {
+     "word": "bright",
+     "line": "ligne"
+    },
+    "out": {
+     "line": "cadeau",
+     "offset": -0.15
+    },
+    "text": "BRIGHT DASH, NO PROOF",
+    "ink": "cream",
+    "x": 740,
+    "y": 470,
+    "size": 46
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "rear",
+    "tail": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "drl": true,
+    "speed": 0.6,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 980,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 540,
+      "y": 1000,
+      "s": 1.1,
+      "dur": 2.0
+     },
+     {
+      "at": {
+       "word": "back",
+       "line": "hook"
+      },
+      "x": 580,
+      "y": 990,
+      "s": 1.12,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "personne",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "speed": 800,
+    "dec": 900,
+    "y_obs": 520,
+    "y_start": 1500,
+    "brake_at": {
+     "word": "flashing",
+     "line": "personne"
+    },
+    "label_y": 1250,
+    "label_at": {
+     "word": "rude",
+     "line": "personne"
+    },
+    "lanes": [
+     {
+      "x": 540,
+      "w": 460,
+      "mode": "abs",
+      "label": "BRIGHTS!",
+      "size": 56
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.05
+     },
+     {
+      "at": {
+       "word": "rude",
+       "line": "personne"
+      },
+      "x": 540,
+      "y": 860,
+      "s": 1.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "rear",
+    "tail": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "drl": true,
+    "speed": 0.6,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 820,
+      "s": 1.6
+     },
+     {
+      "at": {
+       "word": "skip",
+       "line": "mecanisme"
+      },
+      "x": 540,
+      "y": 1080,
+      "s": 1.5,
+      "dur": 1.4
+     },
+     {
+      "at": {
+       "word": "Canada",
+       "line": "preuve"
+      },
+      "x": 540,
+      "y": 1000,
+      "s": 1.1,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "banned",
+     "line": "preuve",
+     "offset": -0.2
+    },
+    "kind": "street",
+    "lights_at": 0,
+    "drive_at": {
+     "word": "setup",
+     "line": "preuve"
+    },
+    "follow": true,
+    "speed": 260,
+    "accel": 1.2,
+    "snow": false,
+    "seed": 11,
+    "car_x": 140,
+    "car_scale": 1,
+    "cam": [
+     {
+      "at": 0,
+      "x": 440,
+      "y": 1240,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "twenty",
+       "line": "preuve"
+      },
+      "x": 500,
+      "y": 1240,
+      "s": 1.5,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "objection",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "turn": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.25,
+      "r": -4
+     },
+     {
+      "at": {
+       "word": "auto",
+       "line": "objection"
+      },
+      "x": 540,
+      "y": 880,
+      "s": 1.35,
+      "r": -4,
+      "dur": 1.0
+     },
+     {
+      "at": {
+       "word": "dash",
+       "line": "ligne"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.2,
+      "r": 3,
+      "dur": 1.2
+     }
+    ],
+    "tint": "cold"
+   },
+   {
+    "at": {
+     "line": "cadeau",
+     "offset": -0.1
+    },
+    "kind": "rear",
+    "tail": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "word": "window",
+       "line": "cadeau"
+      },
+      "v": 1,
+      "dur": 0.3
+     }
+    ],
+    "drl": true,
+    "speed": 0.3,
+    "tint": "warm",
+    "flip": true,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 0.85
+     },
+     {
+      "at": {
+       "word": "window",
+       "line": "cadeau"
+      },
+      "x": 540,
+      "y": 1000,
+      "s": 0.95,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "fin",
+     "offset": -0.1
+    },
+    "kind": "rear",
+    "tail": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "drl": true,
+    "speed": 0.6,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 980,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 540,
+      "y": 1000,
+      "s": 1.15,
+      "dur": 2.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "fin",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "A BRIGHT DASH\nPROVES NOTHING.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk671_piano_horror_4-49s",
+   "peak_in_file": 16,
+   "peak_at": {
+    "word": "banned",
+    "line": "preuve"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "banned",
+    "line": "preuve",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 27.2,
+    "gain": 0.1
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "rude",
+     "line": "personne",
+     "offset": 0.2
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "setup",
+     "line": "preuve",
+     "offset": -0.2
+    },
+    "gain": 0.35,
+    "file": "car_fast_drive_by",
+    "dur": 2.0
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "banned",
+     "line": "preuve",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "banned",
+     "line": "preuve",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 31.34,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
