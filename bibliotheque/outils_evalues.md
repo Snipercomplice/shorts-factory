@@ -14,6 +14,7 @@ Outils, dépôts et guides tiers déjà jugés : ne pas refaire l'évaluation. L
 | [Graphify](/mnt/project-files/recherche/graphify.md) | ne pas installer (28/10) |
 | [Karpathy sur GitHub](/mnt/project-files/recherche/karpathy_github.md) | rien à installer, idée garder/jeter reprise (30/10) |
 | [Doc « Google credits » + chaîne @techhacks_ai](/mnt/project-files/recherche/techhacks_ai_credits_google_2026-11-01.md) | 300 $ Cloud ne paie pas Gemini ; Prepay 5 $ = fin des 429 du juge (décision h) ; chaîne sous notre médiane, rien à reprendre (1/11) |
+| [Générateurs IA, niches, monétisation, plan 2e chaîne](/mnt/project-files/recherche/generateurs_ia_monetisation_2026-11-01.md) | 2-6 $/Short par API (Veo Lite, Kling, Hailuo, Seedance), tous commerciaux ; médianes de 24 chaînes IA : 2 > 1 M, 13 < 600 vues ; RPM Shorts 0,02-1,48 $, YPP 10 M→20 M/90 j ; espérance 2e chaîne ≈ −2 400 $/an : pas de 2e chaîne, viser FB CMP + vidéo longue (1/11) |
 | [Higgsfield / 2e chaîne IA](/mnt/project-files/recherche/higgsfield_2e_chaine_2026-10-31.md) | pas de 2e chaîne ; test de plans IA après le bilan (31/10) |
 | [La Fabrik](/mnt/project-files/recherche/lafabrik_ai.md) | peu de trésors (23/10) |
 | [Metricool](/mnt/project-files/recherche/metricool_publication.md) | Upload-Post préféré (22/10) |

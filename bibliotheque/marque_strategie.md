@@ -18,5 +18,6 @@
 | [Croissance et monétisation](/mnt/project-files/strategie/croissance_monetisation.html) | page de stratégie de croissance |
 | [Bilan à 2 semaines](/mnt/project-files/strategie/bilan_2_semaines.md) | critères de jugement fixés d'avance |
 | [Audit du workflow (29/10)](/mnt/project-files/audit/audit_workflow_2026-10-29.md) | dossier autonome pour un auditeur externe : stratégie, pipeline, coûts |
+| [Générateurs IA, niches, monétisation, plan 2e chaîne](/mnt/project-files/recherche/generateurs_ia_monetisation_2026-11-01.md) | 2-6 $/Short par API (Veo Lite, Kling, Hailuo, Seedance), tous commerciaux ; médianes de 24 chaînes IA : 2 > 1 M, 13 < 600 vues ; RPM Shorts 0,02-1,48 $, YPP 10 M→20 M/90 j ; espérance 2e chaîne ≈ −2 400 $/an : pas de 2e chaîne, viser FB CMP + vidéo longue (1/11) |
 | [Higgsfield / 2e chaîne IA](/mnt/project-files/recherche/higgsfield_2e_chaine_2026-10-31.md) | décision : pas de 2e chaîne IA |
 | [Contexte complet](/mnt/project-files/contexte/projet_shorts_contexte.md) | décisions fondatrices (19/10) |
