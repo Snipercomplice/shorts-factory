@@ -42,31 +42,38 @@ Source des idées : `/mnt/project-files/sujets/liste_30_sujets.md` (n° entre pa
 | 9 | 7 € sur 10 partent en chaleur (n°7) | Proche de l'ép. 3 (où va l'énergie) mais mécanisme différent (rendement thermique) ; 6/12 seul (aucun geste à changer) | Fusionné avec n°14 (rang 2), validé par h 29/10 18:54Z |
 | 10 | Airbag plus rapide qu'un clignement (n°4) | Pyrotechnie : ne pas l'enchaîner avec n°3 (ceinture à charge explosive) | Recadré « pieds sur le tableau de bord » (rang 1), ép. 11 proposé |
 
-## Sujets encore libres, classés par la grille de partage (brief §0, 29/10)
+## Prochains sujets, classés (portes mesurables du brief §0 v2.8, 1/11)
 
-S surprise · E enjeu pour « you » · D destinataire évident · I une image. 0-3 chacun, **produire à ≥ 9/12**.
-Exclus : n°2 (prévention, refusé), n°18 (doublon ép. 5). Notes à recaler au bilan du 06/11 sur les partages réels.
+L'ancienne table « au jugé » du 29/10 (seuil ≥ 9/12) est remplacée : l'ép. 16, noté 9, a fait 30 % regardé et 0 partage.
+Ses sujets encore libres ont été repris ou écartés dans `sujets/file_sujets.json` (aquaplaning : déjà couvert par l'ép. 18,
+rainures qui évacuent l'eau ; coffre de toit, F1, turbo, film d'huile : E < 2). Détail :
+`/mnt/project-files/recherche/sujets_forts_2026-11-01.md`.
 
-| Rang | Sujet (n°) | S | E | D | I | /12 | Phrase à partager (D) / remarque |
-|---|---|---|---|---|---|---|---|
-| 1 | ~~**Airbag et pieds sur le tableau de bord** (n°4 recadré)~~ fait (ép. 11) | 2 | 3 | 3 | 3 | 11 | « Your airbag comes out faster than a blink, so never ride with feet on the dash. » Vitesse de sortie à sourcer ; ≥ 3 épisodes après l'ép. 7 (pyrotechnie) |
-| 2 | **Chaleur + chauffer à l'arrêt** (n°7 + n°14), ép. 9 annoncé | 2 | 3 | 3 | 2 | 10 | Garde la question annoncée « where does most of your gas money go? » ; verdict : à l'arrêt, 100 % du carburant devient chaleur, rouler doucement chauffe plus vite. Saison (froid) |
-| 3 | ~~ABS : bloquer freine moins (n°15)~~ fait (ép. 10) | 2 | 3 | 2 | 3 | 10 | « With ABS, don't pump the brake: press hard and hold. » |
-| 4 | Aquaplaning (n°12) | 2 | 3 | 2 | 3 | 10 | Litres/s à sourcer (fabricant) |
-| 5 | Chauffer à l'arrêt seul (n°14) | 3 | 2 | 3 | 2 | 10 | Utilisé par le rang 2 si h le valide |
-| 6 | ~~Couper au feu rouge / start-stop (n°9)~~ fait (ép. 12) | 2 | 2 | 3 | 2 | 9 | 10 s sourcé (Argonne) ; radar 29/10 « why do new cars turn off when stopped » |
-| 7 | Plein le matin (n°8) | 2 | 2 | 3 | 2 | 9 | Mythe : règle un débat |
-| 8 | Coffre de toit (n°31) | 2 | 2 | 2 | 3 | 9 | Espacer de l'ép. 6 |
-| 9 | Métaux précieux / vol du catalyseur (n°23) | 3 | 1 | 2 | 2 | 8 | Cours du jour à vérifier |
-| 10 | F1 au plafond (n°5) | 3 | 0 | 2 | 3 | 8 | Émerveillement, aucun enjeu pour « you » |
-| 11 | Film d'huile (n°22) | 3 | 2 | 1 | 2 | 8 | |
-| 12 | 2 000 °C vs alu 660 (n°6) | 3 | 1 | 1 | 2 | 7 | |
-| 13 | Turbo 200 000 tr/min (n°16) | 3 | 0 | 1 | 3 | 7 | |
-| 14 | Freins qui chauffent (n°13) | 2 | 1 | 1 | 3 | 7 | Proche de l'ép. 4 |
-| 15 | 7 € sur 10 en chaleur seul (n°7) | 2 | 1 | 1 | 2 | 6 | Aucun geste à changer : d'où la fusion (rang 2) |
-| 16 | F1 pneus lisses (n°11), 12 V (n°25), hybride (n°27), régénératif (n°20), chiffres du pneu (n°24), électrique en hiver (n°26) | | | | | 6 | |
-| 17 | Charge après 80 % (n°19), amortisseurs (n°28), embrayage (n°29) | | | | | 5 | |
-| 18 | Silencieux (n°30) | 2 | 0 | 0 | 2 | 4 | Recoupe l'ép. 1 |
+<!-- sujets.py:debut -->
+_Généré par `python3 tools/sujets.py --table` depuis `sujets/file_sujets.json` ; ne pas modifier à la main._
 
-Prochains épisodes (29/10) : **ép. 9 = rang 2, VALIDÉ par h** (18:54Z : « chauffer la voiture le matin, vrai ou pas, est nickel, ça fait débat dans la vraie vie ») ; angle = le débat vrai/faux, la chaleur (question annoncée par l'ép. 8) sert de chiffre, **ép. 10 = rang 3 (ABS)**,
-**ép. 11 = rang 1 (airbag)**. Détail et sources : `/mnt/project-files/recherche/sujets_partage_2026-10-29.md`.
+| Rang | Sujet (id) | Type | S | E | D | I | H | Score | État | Raton laveur / remarque |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Your puffy coat is loosening your seatbelt (`coat`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | ÉLIGIBLE | le raton s'attache fièrement en doudoune énorme (pride), au choc la doudoune s'aplatit et il est projeté (thrown) |
+| 2 | Driving school taught you 10 and 2. It can break your face. (`hands1002`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | ÉLIGIBLE | le raton tient le volant à 10 h et 2 h, très droit (pride), le sac sort et ses propres poings le frappent (thrown + dazed) |
+| 3 | Reclining your seat on a road trip is the most dangerous nap (`reclined`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | ÉLIGIBLE | le raton s'allonge siège couché pour dormir, au freinage il glisse sous la ceinture (slip) |
+| 4 | The 3,000-mile oil change is a myth your dad still pays for (`oil3000`) | mythe_argent | 3 | 3 | 3 | 2 | 2 | 14 | ÉLIGIBLE | le raton verse fièrement de l'huile neuve tous les trois jours, l'huile lui gicle dessus et les billets s'envolent (splash oil) |
+| 5 | Your phone won't blow up the gas pump. Your jacket might. (`phonepump`) | danger_corps | 3 | 2 | 2 | 3 | 3 | 14 | À ESPACER | P6 trop proche des ép. [22] |
+| 6 | Hazard lights in the rain make you harder to read (`hazards`) | danger_corps | 2 | 3 | 3 | 3 | 2 | 14 | À ESPACER | P6 trop proche des ép. [21] |
+| 7 | Put gas in a diesel? Don't turn the key (`wrongfuel`) | usure_voiture | 2 | 3 | 2 | 3 | 3 | 13 | À ESPACER | P6 trop proche des ép. [22] |
+| 8 | Hot water on a frozen windshield: the crack you pay for (`windshield`) | usure_voiture | 2 | 3 | 3 | 3 | 3 | 14 | ATTEND SCÈNE | scène : windshield : pare-brise givré vu de face, eau qui fume, fissure qui court depuis un impact (`crack_at`) |
+| 9 | Driving with the tailgate down burns more gas (`tailgate`) | mythe_argent | 3 | 2 | 3 | 3 | 2 | 14 | ATTEND SCÈNE | scène : pickup : pickup de profil, bulle d'air qui tourne dans la benne, filets d'air, hayon qui s'ouvre (`tailgate_at`) |
+| 10 | Driving on empty is cooking your fuel pump (`lowfuel`) | usure_voiture | 2 | 3 | 3 | 2 | 2 | 12 | ATTEND SCÈNE | scène : tank : réservoir de voiture en coupe, pompe immergée qui chauffe quand le niveau baisse (`level_at`) |
+| 11 | You paid for nitrogen. Air is already 78% nitrogen. (`nitrogen`) | mythe_argent | 3 | 2 | 2 | 2 | 2 | 12 | REFUSÉ | P2 grille 9/12 < 10 |
+| 12 | Topping off after the click pays for gas you never get (`topoff`) | mythe_argent | 2 | 1 | 2 | 3 | 3 | 12 | REFUSÉ | P2 grille 8/12 < 10; P2 E = 1 < 2; P3 perte pas visible à 0 s |
+
+Ce que nos stats disent des types de sujets :
+
+| Type | n | % regardé médian | partages ‰ médian | bonus |
+|---|---|---|---|---|
+| danger_corps | 5 | 61 % | 0.8 | +1 |
+| curiosite | 1 | 46 % | 0.0 | +0 |
+| mythe_argent | 5 | 44 % | 1.3 | +1 |
+| conseil_saison | 2 | 39 % | 0.8 | -1 |
+Instagram, dernier relevé ≥ 20 h, % = durée moyenne ÷ durée de la voix. Confiance faible (n petit, partages à l'unité) : sert à départager, jamais à imposer un sujet.
+<!-- sujets.py:fin -->

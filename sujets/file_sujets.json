@@ -1,0 +1,450 @@
+{
+  "doc": "File des sujets (1/11, h : « il faut que les SUJETS soient vraiment bien »). Lue et classée par tools/sujets.py ; la routine prend `python3 tools/sujets.py --prochain`, puis le juge indépendant `tools/juges.py sujet`. Une ligne = un sujet : grille S/E/D/I (brief §0) + H (le raton laveur peut FAIRE l'erreur et la SUBIR à l'image), preuve que la croyance est répandue, perte chiffrée, action flat2d, scènes de la bibliothèque. Chiffres marqués « à vérifier » : à sourcer avant le texte (lecons.md 19/10).",
+  "types": {
+    "danger_corps": "le corps du spectateur est en jeu (choc, freinage, visibilité)",
+    "mythe_argent": "une croyance répandue fait perdre de l'argent, règle un débat",
+    "usure_voiture": "un geste courant abîme la voiture (facture visible)",
+    "conseil_saison": "conseil lié à la saison sans perte visible à 0 s",
+    "curiosite": "mécanisme intéressant sans enjeu pour « you »"
+  },
+  "faits": {
+    "en_ep04_braking": "danger_corps",
+    "en_ep05_torque": "curiosite",
+    "en_ep06_ac_windows": "mythe_argent",
+    "en_ep07_pretensioner": "danger_corps",
+    "en_ep08_differential": "curiosite",
+    "en_ep09_warmup": "mythe_argent",
+    "en_ep10_abs": "danger_corps",
+    "en_ep11_airbag": "danger_corps",
+    "en_ep12_startstop": "mythe_argent",
+    "en_ep13_tirelight": "conseil_saison",
+    "en_ep14_coasting": "mythe_argent",
+    "en_ep15_battery": "conseil_saison",
+    "en_ep16_morningfuel": "mythe_argent",
+    "en_ep17_brakefade": "danger_corps",
+    "en_ep18_worntires": "danger_corps",
+    "en_ep19_headlights": "danger_corps",
+    "en_ep20_tailgating": "danger_corps",
+    "en_ep21_taillights": "danger_corps",
+    "en_ep22_premiumgas": "mythe_argent"
+  },
+  "candidats": [
+    {
+      "id": "coat",
+      "statut": "libre",
+      "type": "danger_corps",
+      "titre": "Your puffy coat is loosening your seatbelt",
+      "mecanisme": "Le duvet s'écrase dans le choc : la sangle serrée sur la doudoune se retrouve lâche de plusieurs centimètres, le corps part en avant avant d'être retenu",
+      "fausse_intuition": "Bien attaché par-dessus le manteau = bien attaché",
+      "preuve_croyance": "Consumer Reports et NHTSA republient l'alerte chaque hiver (sièges enfants), signe que la pratique reste courante",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "jeu de la sangle de plusieurs cm (à vérifier : test Consumer Reports)",
+        "a_0s": true
+      },
+      "destinataire": "le parent qui attache l'enfant en doudoune",
+      "erreur_raton": "le raton s'attache fièrement en doudoune énorme (pride), au choc la doudoune s'aplatit et il est projeté (thrown)",
+      "action": "thrown",
+      "scenes": [
+        "cabin",
+        "personnage"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "Consumer Reports, coats and car seats",
+        "NHTSA car seat winter tips"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        7,
+        "reclined"
+      ],
+      "saison": "novembre-février"
+    },
+    {
+      "id": "hands1002",
+      "statut": "libre",
+      "type": "danger_corps",
+      "titre": "Driving school taught you 10 and 2. It can break your face.",
+      "mecanisme": "Le sac du volant sort entre les mains : à 10 h et 2 h, il projette les avant-bras vers le visage ; à 9 h et 3 h les bras s'écartent",
+      "fausse_intuition": "10 h et 2 h est la position sûre apprise à l'auto-école",
+      "preuve_croyance": "Position enseignée pendant des décennies ; NHTSA recommande désormais 9 et 3 (presse nationale : NBC, CTV)",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "bras projetés au visage, pouces cassés (à sourcer : NHTSA)",
+        "a_0s": true
+      },
+      "destinataire": "le parent qui conduit toujours à 10 h et 2 h",
+      "erreur_raton": "le raton tient le volant à 10 h et 2 h, très droit (pride), le sac sort et ses propres poings le frappent (thrown + dazed)",
+      "action": "thrown",
+      "scenes": [
+        "steering",
+        "cabin",
+        "personnage"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "NHTSA (via NBC Bay Area, CTV News)",
+        "GEICO, How to hold your steering wheel"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        11,
+        "coat",
+        "reclined"
+      ]
+    },
+    {
+      "id": "reclined",
+      "statut": "libre",
+      "type": "danger_corps",
+      "titre": "Reclining your seat on a road trip is the most dangerous nap",
+      "mecanisme": "Siège couché, la ceinture ventrale glisse au-dessus du bassin ; au choc le corps passe sous la sangle (sous-marinage) et elle serre le ventre",
+      "fausse_intuition": "Tant que la ceinture est mise, la position du siège n'importe pas",
+      "preuve_croyance": "Pratique courante des passagers en long trajet ; recherche dédiée (Chalmers, Frontiers 2025, NHTSA) ; actu radar 1/11 rappel Toyota dossiers mal fixés",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "probabilité de sous-marinage en position couchée (à sourcer : Frontiers 2025)",
+        "a_0s": true
+      },
+      "destinataire": "l'ami qui dort siège couché en passager",
+      "erreur_raton": "le raton s'allonge siège couché pour dormir, au freinage il glisse sous la ceinture (slip)",
+      "action": "slip",
+      "scenes": [
+        "cabin",
+        "personnage"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "Frontiers in Bioengineering 2025 (reclined submarining)",
+        "NHTSA research reclined occupants"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        7,
+        "coat"
+      ],
+      "saison": "Thanksgiving (trajet record)"
+    },
+    {
+      "id": "oil3000",
+      "statut": "libre",
+      "type": "mythe_argent",
+      "titre": "The 3,000-mile oil change is a myth your dad still pays for",
+      "mecanisme": "Les huiles synthétiques et les moteurs modernes tiennent 5 000 à 10 000 miles ; l'autocollant du garage n'est pas la notice",
+      "fausse_intuition": "Il faut vidanger tous les 3 000 miles",
+      "preuve_croyance": "AAA et CalRecycle consacrent une page au « 3,000-mile myth » ; l'autocollant de rappel des centres de vidange",
+      "perte": {
+        "nature": "argent",
+        "chiffre": "1 à 2 vidanges de trop par an, ~50-100 $ chacune (à vérifier)",
+        "a_0s": true
+      },
+      "destinataire": "le père qui vidange tous les 3 000 miles",
+      "erreur_raton": "le raton verse fièrement de l'huile neuve tous les trois jours, l'huile lui gicle dessus et les billets s'envolent (splash oil)",
+      "action": "splash",
+      "scenes": [
+        "cutaway",
+        "flow",
+        "personnage"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "AAA, Debunking maintenance myths",
+        "CalRecycle, 3,000-mile myth"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 3,
+      "I": 2,
+      "H": 2,
+      "proche_de": []
+    },
+    {
+      "id": "phonepump",
+      "statut": "libre",
+      "type": "danger_corps",
+      "titre": "Your phone won't blow up the gas pump. Your jacket might.",
+      "mecanisme": "Aucun incendie à la pompe n'a été prouvé causé par un téléphone ; les feux viennent de l'électricité statique quand on remonte dans la voiture puis qu'on retouche le pistolet",
+      "fausse_intuition": "Le téléphone à la pompe peut tout faire exploser",
+      "preuve_croyance": "Panneaux « no cell phones » sur les pompes ; chaîne de mails « Shell warning » encore relayée",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "nombre de feux d'électricité statique recensés par le PEI (à vérifier)",
+        "a_0s": true
+      },
+      "destinataire": "l'ami qui range son téléphone à la pompe mais remonte dans la voiture pendant le plein",
+      "erreur_raton": "le raton cache son téléphone, fier, remonte s'asseoir, ressort, touche le pistolet : flamme et suie (smoke)",
+      "action": "smoke",
+      "scenes": [
+        "station",
+        "personnage"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "Petroleum Equipment Institute (refueling fires)",
+        "Sinclair Oil, Can you use your cell phone at the pump?"
+      ],
+      "S": 3,
+      "E": 2,
+      "D": 2,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        16,
+        22
+      ]
+    },
+    {
+      "id": "windshield",
+      "statut": "libre",
+      "type": "usure_voiture",
+      "titre": "Hot water on a frozen windshield: the crack you pay for",
+      "mecanisme": "Choc thermique : le verre chauffé d'un coup en surface se dilate pendant que le cœur reste gelé ; un petit impact devient une fissure",
+      "fausse_intuition": "L'eau chaude dégivre plus vite et sans risque",
+      "preuve_croyance": "Astuce partagée chaque hiver ; Safelite et AAA la déconseillent explicitement",
+      "perte": {
+        "nature": "argent",
+        "chiffre": "pare-brise ~300-1 000 $ (à vérifier)",
+        "a_0s": true
+      },
+      "destinataire": "le voisin qui sort la bouilloire les matins de gel",
+      "erreur_raton": "le raton verse la bouilloire, la vapeur l'enveloppe, la fissure court sous ses yeux, l'eau rejaillit (splash water)",
+      "action": "splash",
+      "scenes": [
+        "street",
+        "personnage"
+      ],
+      "scene_manquante": "windshield : pare-brise givré vu de face, eau qui fume, fissure qui court depuis un impact (`crack_at`)",
+      "sources": [
+        "Safelite, how to defrost",
+        "AAA winter driving tips"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        13,
+        15
+      ],
+      "saison": "novembre-février"
+    },
+    {
+      "id": "tailgate",
+      "statut": "libre",
+      "type": "mythe_argent",
+      "titre": "Driving with the tailgate down burns more gas",
+      "mecanisme": "Benne fermée, une bulle d'air tourne dedans et l'air passe par-dessus ; benne ouverte, la bulle disparaît et la traînée augmente",
+      "fausse_intuition": "Abaisser le hayon du pickup réduit la résistance de l'air",
+      "preuve_croyance": "Mythe testé par MythBusters (2007) et démenti par les essais en soufflerie des constructeurs",
+      "perte": {
+        "nature": "argent",
+        "chiffre": "surconsommation en % (à sourcer)",
+        "a_0s": true
+      },
+      "destinataire": "l'ami au pickup qui roule hayon ouvert",
+      "erreur_raton": "le raton ouvre le hayon, fier, la bulle d'air s'échappe et le souffle le projette hors de la benne (thrown)",
+      "action": "thrown",
+      "scenes": [
+        "flow",
+        "personnage"
+      ],
+      "scene_manquante": "pickup : pickup de profil, bulle d'air qui tourne dans la benne, filets d'air, hayon qui s'ouvre (`tailgate_at`)",
+      "sources": [
+        "MythBusters 2007",
+        "essais soufflerie GM/Ford (à sourcer)"
+      ],
+      "S": 3,
+      "E": 2,
+      "D": 3,
+      "I": 3,
+      "H": 2,
+      "proche_de": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "wrongfuel",
+      "statut": "libre",
+      "type": "usure_voiture",
+      "titre": "Put gas in a diesel? Don't turn the key",
+      "mecanisme": "La pompe haute pression du diesel est lubrifiée par le gazole ; l'essence la décape et des copeaux partent dans les injecteurs, surtout si on démarre",
+      "fausse_intuition": "On peut rouler doucement jusqu'au garage",
+      "preuve_croyance": "Saisie YouTube « what happens if you put gas in a diesel » (radar 1/11)",
+      "perte": {
+        "nature": "voiture",
+        "chiffre": "pompe + injecteurs, plusieurs milliers de $ (à vérifier)",
+        "a_0s": true
+      },
+      "destinataire": "le collègue qui vient d'acheter un diesel",
+      "erreur_raton": "le raton se trompe de pistolet, fier, tourne la clé : fumée noire au visage (smoke)",
+      "action": "smoke",
+      "scenes": [
+        "station",
+        "cutaway",
+        "personnage"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "radar 2026-11-01 (saisie YouTube)",
+        "constructeur ou AA (à sourcer)"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 2,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        22
+      ]
+    },
+    {
+      "id": "lowfuel",
+      "statut": "libre",
+      "type": "usure_voiture",
+      "titre": "Driving on empty is cooking your fuel pump",
+      "mecanisme": "La pompe électrique est dans le réservoir et refroidie par l'essence ; sur la réserve elle chauffe et aspire les dépôts du fond",
+      "fausse_intuition": "Tant que le voyant n'est pas allumé longtemps, rouler sur la réserve est sans effet",
+      "preuve_croyance": "Habitude courante quand l'essence est chère (actu radar 1/11 : prix hauts)",
+      "perte": {
+        "nature": "voiture",
+        "chiffre": "pompe à essence ~500-1 000 $ (à vérifier)",
+        "a_0s": true
+      },
+      "destinataire": "l'ami qui roule toujours avec le voyant allumé",
+      "erreur_raton": "le raton roule voyant allumé, fier de l'économie, la pompe fume sous lui (sweat puis smoke)",
+      "action": "sweat",
+      "scenes": [
+        "station",
+        "personnage"
+      ],
+      "scene_manquante": "tank : réservoir de voiture en coupe, pompe immergée qui chauffe quand le niveau baisse (`level_at`)",
+      "sources": [
+        "AAA ou fabricant de pompes (à sourcer)"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 2,
+      "H": 2,
+      "proche_de": [
+        16
+      ]
+    },
+    {
+      "id": "hazards",
+      "statut": "libre",
+      "type": "danger_corps",
+      "titre": "Hazard lights in the rain make you harder to read",
+      "mecanisme": "Les warnings masquent les clignotants : derrière, personne ne sait si on tourne ou si on freine ; plusieurs États l'interdisent en roulant",
+      "fausse_intuition": "Mettre les warnings sous la pluie rend plus visible",
+      "preuve_croyance": "Pratique répandue sous l'orage ; lois qui varient selon les États (à vérifier, chiffres fragiles)",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "à sourcer (règle par État)",
+        "a_0s": true
+      },
+      "destinataire": "le parent qui allume les warnings à la première goutte",
+      "erreur_raton": "le raton allume les warnings, fier, la voiture derrière croit qu'il s'arrête : il panique (sweat)",
+      "action": "sweat",
+      "scenes": [
+        "rain",
+        "rear",
+        "personnage"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "codes de la route des États (à sourcer)"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 2,
+      "proche_de": [
+        18,
+        21
+      ]
+    },
+    {
+      "id": "nitrogen",
+      "statut": "libre",
+      "type": "mythe_argent",
+      "titre": "You paid for nitrogen. Air is already 78% nitrogen.",
+      "mecanisme": "L'air est déjà à 78 % d'azote ; l'azote pur fuit un peu moins vite (Consumer Reports 2007 : 1,3 psi perdus en un an contre 3,5)",
+      "fausse_intuition": "L'azote vaut le supplément",
+      "preuve_croyance": "Bouchons verts vendus en concession ; recommandé par l'écart au viral §4 point 3",
+      "perte": {
+        "nature": "argent",
+        "chiffre": "~5-10 $ par pneu (à vérifier)",
+        "a_0s": true
+      },
+      "destinataire": "l'ami qui a payé les bouchons verts",
+      "erreur_raton": "le raton paie fièrement, puis découvre l'air : dégonflé (pride)",
+      "action": "pride",
+      "scenes": [
+        "wheel",
+        "personnage"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "Consumer Reports 2007 (nitrogen tires)"
+      ],
+      "S": 3,
+      "E": 2,
+      "D": 2,
+      "I": 2,
+      "H": 2,
+      "proche_de": [
+        13
+      ]
+    },
+    {
+      "id": "topoff",
+      "statut": "libre",
+      "type": "mythe_argent",
+      "titre": "Topping off after the click pays for gas you never get",
+      "mecanisme": "Après le déclic, le surplus part dans le système de récupération des vapeurs et retourne à la cuve de la station ; l'EPA déconseille de compléter",
+      "fausse_intuition": "Arrondir au dollar remplit un peu plus",
+      "preuve_croyance": "Habitude courante d'arrondir ; consigne EPA « don't top off »",
+      "perte": {
+        "nature": "argent",
+        "chiffre": "quelques cents par plein (faible)",
+        "a_0s": false
+      },
+      "destinataire": "l'ami qui arrondit toujours au dollar",
+      "erreur_raton": "le raton insiste après le déclic, l'essence lui gicle dessus (splash fuel)",
+      "action": "splash",
+      "scenes": [
+        "station",
+        "personnage"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "EPA, refueling tips"
+      ],
+      "S": 2,
+      "E": 1,
+      "D": 2,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        16
+      ]
+    }
+  ]
+}

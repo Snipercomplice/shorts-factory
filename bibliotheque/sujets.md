@@ -4,7 +4,9 @@ Choisir quoi raconter. [← index](INDEX.md)
 
 | Document | Contenu |
 |---|---|
-| [episodes/CATALOGUE.md](../episodes/CATALOGUE.md) | registre de ce qui est déjà dit + classement par la grille de partage (≥ 9/12) |
+| [episodes/CATALOGUE.md](../episodes/CATALOGUE.md) | registre de ce qui est déjà dit + table classée des prochains sujets, générée par `tools/sujets.py --table` |
+| [sujets/file_sujets.json](../sujets/file_sujets.json) | file des prochains sujets (1/11) : preuve de croyance, perte chiffrée, erreur du raton laveur, scènes ; contrôlée et classée par `tools/sujets.py` (brief §0 v2.8) |
+| [Choisir des sujets vraiment forts](/mnt/project-files/recherche/sujets_forts_2026-11-01.md) | 1/11 : stats par type de sujet, portes mesurables, liste classée, critère de réussite |
 | [sujets/liste_30_sujets.md](../sujets/liste_30_sujets.md) | réserve des 30 sujets « comment marche une voiture » (19/10), chiffres « à vérifier » ; copie [projet](/mnt/project-files/sujets/liste_30_sujets.md) |
 | [Choisir des sujets qu'on a envie de partager](/mnt/project-files/recherche/sujets_partage_2026-10-29.md) | origine de la grille surprise / enjeu / destinataire / une image (29/10) |
 | [Radar des tendances](../recherche/radar/2026-10-29.md) | relevé hebdo des 12 chaînes suivies (`tools/radar.py`, chaque lundi) ; copie [projet](/mnt/project-files/recherche/radar/2026-10-29.md) |

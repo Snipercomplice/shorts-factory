@@ -1,6 +1,6 @@
 # Brief unique : produire un épisode « Under the Hood » de bout en bout
 
-Version 2.7 · 01/11/2026 (v2.7 = héros muet : le raton laveur fait l'erreur et la subit en comique, critère « drôle ? » §7 O qui remplace le « sourire » du §2 bis, chaque juge annonce un % regardé et des partages ‰ prévus, h 1/11 16:13Z ; v2.6 = un juge par étape, dossier de bord commun, veille hebdomadaire contre les chaînes virales en permanence, §6 bis, h 1/11 ; v2.5 = clarté et impact §2 ter, juge de clarté avant la voix, h 1/11 ; v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
+Version 2.8 · 01/11/2026 (v2.8 = portes mesurables du sujet §0, file `sujets/file_sujets.json` contrôlée par `tools/sujets.py`, H = le raton laveur peut faire l'erreur, juge sujet à S+E+D+I ≥ 10, h 1/11 « il faut que les SUJETS soient vraiment bien » ; v2.7 = héros muet : le raton laveur fait l'erreur et la subit en comique, critère « drôle ? » §7 O qui remplace le « sourire » du §2 bis, chaque juge annonce un % regardé et des partages ‰ prévus, h 1/11 16:13Z ; v2.6 = un juge par étape, dossier de bord commun, veille hebdomadaire contre les chaînes virales en permanence, §6 bis, h 1/11 ; v2.5 = clarté et impact §2 ter, juge de clarté avant la voix, h 1/11 ; v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
 mise en scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
 exception : une nouvelle consigne écrite de h dans le fil.
 
@@ -26,8 +26,9 @@ Il faut aussi une **fausse intuition** répandue à contredire (ce que le specta
 trouve pas, le sujet est faible (ajouté le 29/10, « ok intuition » de h).
 
 **Grille de partage** (29/10, h : « choix des sujets… qui permet aux spectateurs d'envoyer aux autres ») : chaque sujet
-est noté avant le texte, 0 à 3 par critère, total sur 12. On ne produit qu'à **≥ 9** ; le classement tenu à jour est
-dans `episodes/CATALOGUE.md`.
+est noté avant le texte, 0 à 3 par critère, total sur 12. ~~On ne produit qu'à **≥ 9**~~ (remplacé le 1/11 par les
+portes ci-dessous : l'ép. 16, noté 9, a fait 30 % regardé et 0 partage) ; le classement tenu à jour est dans
+`episodes/CATALOGUE.md`, généré depuis `sujets/file_sujets.json`.
 
 | Critère | 0 | 3 | Question de contrôle |
 |---|---|---|---|
@@ -41,6 +42,29 @@ S1 E0 D0 I3 = 4 (chute continue). 0 partage sur les deux : D n'était pas travai
 (« Raison de partager », §2). Pourquoi ces critères : surprise et utilité pratique augmentent le partage d'un contenu
 (Berger et Milkman 2012), on partage ce qui fait bien paraître ou règle un débat (Berger, *Contagious*, STEPPS).
 Confiance moyenne : deux épisodes seulement ; recaler les notes au bilan du 06/11 avec les partages réels.
+
+**Portes mesurables** (v2.8, 1/11, h : « il faut que les SUJETS soient vraiment bien » ; remplacent le seuil ≥ 9 et
+la sélection « au jugé » dans le catalogue). Un sujet n'entre en production que s'il est dans `sujets/file_sujets.json`
+et passe `python3 tools/sujets.py --prochain` (portes vérifiées par le CODE), PUIS le juge indépendant
+`tools/juges.py sujet` (jugement ; seuils revérifiés par le code sur sa grille) :
+1. **S+E+D+I ≥ 10 sur 12, E ≥ 2 et D ≥ 2** (un sujet sans enjeu ou sans destinataire ne se partage pas : ép. 8, 16).
+2. **H ≥ 2, le héros** : le raton laveur peut FAIRE l'erreur du spectateur par un geste visible et la SUBIR (action
+   flat2d pride, slip, splash, smoke, thrown, sweat ; §4.6). Pas de geste-erreur = sujet faible pour nous.
+3. **Preuve que la croyance est répandue** (source, saisie YouTube du radar, panneau, enquête) : une fausse intuition
+   que personne ne croit ne règle aucun débat.
+4. **Perte visible à 0 s** : corps, voiture ou argent avec un montant qui compte (« 1-2 cents par plein » = non). Un
+   « conseil de saison » sans perte montrée à 0 s ne passe pas (ép. 13, 15, 16 : 30-44 % regardé).
+5. **Scènes de la bibliothèque** (SCENES.md §1) ; une scène manquante met le sujet « en attente de scène » (ligne dans
+   `episodes/scenes_a_faire.md`) au lieu de le produire mal.
+6. **Espacement** : pas de mécanisme voisin (`proche_de`) dans les 3 derniers épisodes.
+
+Classement = S+E+D+I + H + bonus mesuré par type (`python3 tools/sujets.py --bilan` : au 1/11, « danger pour le corps »
+retient le mieux, 61 % regardé médian ; « mythe d'argent » se partage le mieux, 1,3 ‰ ; « conseil de saison » retient le
+moins, 39 %). Confiance faible (1 Reel par sujet) : le bonus départage, il ne choisit pas. Recalage au bilan du 06/11 :
+si les sujets passés par les portes n'ont pas une médiane ≥ 50 % regardé et ≥ 2 ‰ de partages sur 6 épisodes, revoir
+les portes. Juge refuse → `python3 tools/sujets.py --rejeter <id> "raison"` et sujet suivant, sans discuter.
+Publié → `python3 tools/sujets.py --fait <id> <episode_id>`. La file se remplit par la veille du mardi et le radar du
+lundi : moins de 3 sujets éligibles = en ajouter avant la routine du lendemain.
 
 ## 1. Le but, le public, le critère
 
