@@ -5,6 +5,6 @@ lendemain, qui dessine la **première ligne non cochée** avant de produire (con
 tokens. Une ligne = une scène : nom proposé, ce qu'on doit VOIR (le verbe de la voix), épisode qui l'a demandée.
 Une scène faite : cocher `[x]`, ajouter la date et le commit, la décrire dans `studio/flat2d/SCENES.md` §1.
 
-- [ ] `brakefluid` : liquide de frein dans le circuit, bulles de vapeur qui apparaissent quand il chauffe, la pédale qui s'enfonce sans freiner (`boil_at`) · ép. 17 (freins en descente), 31/10
+- [x] `brakefluid` : liquide de frein dans le circuit, bulles de vapeur qui apparaissent quand il chauffe, la pédale qui s'enfonce sans freiner (`boil_at`) · ép. 17 (freins en descente), 31/10 · FAIT 1/11 (routine, PR « scène brakefluid »)
 - [ ] `top` en mode ABS : la voiture vue de dessus s'arrête AVANT l'obstacle sans régler `y_start`/`dec` à la main (`stop_before`) · ép. 18, 31/10
 - [ ] `top` route mouillée : pellicule d'eau et gerbes vues de dessus (`wet`) · ép. 18 (pneus usés sous la pluie), 31/10

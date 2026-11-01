@@ -1258,6 +1258,123 @@
     };
   }
 
+  // ---------------------------------------------------------------- circuit de freinage : liquide, chaleur, bulles de vapeur (1/11, ép. 17)
+  // Schéma de profil : pédale (axe (170, 420), patin (150, 835)) à gauche au-dessus du plancher (y 1000) ; le tablier incliné
+  // (de (540, 1000) à (314, 600)) est la butée de la pédale ; la tige le traverse et pousse le piston du maître-cylindre
+  // (bocal au-dessus, x 330-580, y 520-612) ; la conduite (liquide crème) descend jusqu'à l'étrier orange posé sur le
+  // disque (centre (660, 1230), r 210). `press` keys 0-1 : la pédale pousse, le
+  // piston avance, des tirets courent dans la conduite et les plaquettes serrent le disque. `heat` keys 0-1 : le disque
+  // passe du gris à l'orange, ondes de chaleur, le liquide près de l'étrier chauffe (crème → orange). `boil_at` : des
+  // bulles de vapeur naissent dans l'étrier et remontent la conduite (1,2 s) ; `sink_at` : la pédale s'enfonce jusqu'au
+  // tablier, les bulles s'écrasent, les plaquettes ne serrent plus (`sink_label`, « TO THE FLOOR », y 380, remplace `label`).
+  // `label` + `label_at` : étiquette haute (y 380, orange). `temp_label` + `temp_at` : valeur près de l'étrier (« 400°F »).
+  // Fond = backdrop (`paper` conseillé : schéma ; nuit et jour lisibles). Cadrer x 540 y 900 s 1,0 ; zoom bulles x 700 y 800 s 1,5.
+  function brakefluid(g, sh) {
+    backdrop(g, sh);
+    const ink = sh.paper ? PAPER.ink : C.cream, ink2 = sh.paper ? PAPER.ink2 : C.fog;
+    const metal = sh.paper ? "#5B6B82" : C.mist, dark = sh.paper ? "#24324A" : "#0B111C";
+    const FLOOR = 1000, CX = 660, CY = 1230, R = 210;
+    // plancher sous la pédale
+    S("rect", { x: -400, y: FLOOR, width: 940, height: 26, rx: 6, fill: metal }, g);
+    S("path", { d: `M540 ${FLOOR + 6} L314 600`, stroke: metal, "stroke-width": 22, "stroke-linecap": "round" }, g);   // tablier = butée
+    for (let k = 0; k < 9; k++) { const u = k / 9, x = 540 - 226 * u, y = FLOOR - 400 * u; S("path", { d: `M${x} ${y} l34 -6`, stroke: metal, "stroke-width": 5, opacity: 0.6 }, g); }
+    for (let x = -380; x < 520; x += 40) S("path", { d: `M${x} ${FLOOR + 26} l-24 30`, stroke: metal, "stroke-width": 5, opacity: 0.6 }, g);
+    // maître-cylindre + bocal de liquide (niveau crème)
+    S("rect", { x: 380, y: 414, width: 140, height: 100, rx: 14, fill: "none", stroke: ink2, "stroke-width": 8 }, g);
+    S("rect", { x: 388, y: 454, width: 124, height: 52, rx: 8, fill: C.cream2, opacity: 0.85 }, g);
+    S("rect", { x: 430, y: 504, width: 40, height: 20, fill: ink2 }, g);
+    S("rect", { x: 330, y: 520, width: 250, height: 92, rx: 20, fill: metal }, g);
+    S("rect", { x: 348, y: 538, width: 214, height: 56, rx: 12, fill: dark }, g);
+    const mcFluid = S("rect", { x: 360, y: 546, width: 196, height: 40, rx: 8, fill: C.cream2 }, g);
+    const piston = S("rect", { x: 348, y: 540, width: 30, height: 52, rx: 6, fill: C.cream }, g);
+    // conduite : du maître-cylindre jusqu'à l'étrier (en haut du disque)
+    const LINE = `M570 566 L800 566 Q840 566 840 606 L840 920 Q840 960 800 960 L${CX + 70} 960`;
+    S("path", { d: LINE, fill: "none", stroke: metal, "stroke-width": 44, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    S("path", { d: LINE, fill: "none", stroke: dark, "stroke-width": 30, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    const fluidG = grad(S("defs", {}, g), [[0, C.cream2], [1, C.cream2]], 1, 0);
+    const fluid = S("path", { d: LINE, fill: "none", stroke: fluidG, "stroke-width": 22, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    const gstops = [...g.querySelectorAll("linearGradient")].pop().querySelectorAll("stop");
+    const flowDash = S("path", { d: LINE, fill: "none", stroke: C.cold2, "stroke-width": 8, "stroke-dasharray": "18 46", "stroke-linecap": "round", opacity: 0 }, g);
+    // disque + moyeu (le disque tourne lentement, chauffe en orange)
+    const discG = S("g", {}, g);
+    const disc = S("circle", { cx: CX, cy: CY, r: R, fill: metal }, discG);
+    for (let k = 0; k < 16; k++) S("circle", { cx: CX + 150 * Math.cos(k / 16 * 6.283), cy: CY + 150 * Math.sin(k / 16 * 6.283), r: 9, fill: dark, opacity: 0.6 }, discG);
+    S("circle", { cx: CX, cy: CY, r: 86, fill: sh.paper ? C.cream2 : C.slate2 }, discG);
+    for (let k = 0; k < 5; k++) S("circle", { cx: CX + 46 * Math.cos(k * 1.2566), cy: CY + 46 * Math.sin(k * 1.2566), r: 11, fill: dark }, discG);
+    const glow = S("circle", { cx: CX, cy: CY, r: R + 18, fill: "none", stroke: C.orange, "stroke-width": 16, opacity: 0 }, g);
+    const waves = S("g", { opacity: 0 }, g);
+    const waveEls = [-1, 0, 1].map((dx) => S("path", { d: "", fill: "none", stroke: C.orange, "stroke-width": 7, "stroke-linecap": "round" }, waves));
+    // étrier (sur le haut du disque) : corps orange, plaquettes crème qui serrent
+    S("rect", { x: CX - 100, y: 950, width: 200, height: 110, rx: 30, fill: C.orange }, g);
+    const caliperFluid = S("rect", { x: CX - 70, y: 968, width: 140, height: 30, rx: 10, fill: C.cream2 }, g);
+    const padL = S("rect", { x: CX - 76, y: 1020, width: 152, height: 18, rx: 6, fill: C.cream }, g);
+    // bulles de vapeur : naissent dans l'étrier, remontent la conduite (abscisse curviligne depuis l'étrier)
+    const lp = S("path", { d: `M${CX + 70} 960 L800 960 Q840 960 840 920 L840 606 Q840 566 800 566 L570 566`, fill: "none", stroke: "none" }, g);
+    const bubG = S("g", {}, g);
+    const bubs = Array.from({ length: 22 }, (_, i) => ({ el: S("circle", { r: 0, fill: sh.paper ? "#FFFFFF" : C.cream, stroke: C.orange, "stroke-width": 4, opacity: 0 }, bubG), s: HF.rng(i + 11)(), k: i / 22 }));
+    // pédale (dessinée au-dessus de la conduite) : bras depuis l'axe, patin, tige vers le piston
+    const rod = S("path", { d: "", stroke: ink2, "stroke-width": 16, "stroke-linecap": "round" }, g);
+    const arm = S("g", {}, g);
+    S("path", { d: "M170 420 C180 560 172 700 150 830", stroke: metal, "stroke-width": 30, "stroke-linecap": "round", fill: "none" }, arm);
+    const pad = S("rect", { x: 120, y: 760, width: 60, height: 150, rx: 16, fill: C.cream2, transform: "rotate(5 150 835)" }, arm);
+    S("circle", { cx: 170, cy: 420, r: 22, fill: ink2 }, g);
+    const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.orange, ...font(70, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "FLUID BOILS";
+    const temp = S("text", { x: 200, y: 1150, "text-anchor": "middle", fill: C.orange, ...font(64, 900), opacity: 0 }, g); temp.textContent = sh.temp_label || "";
+    const sink = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.orange, ...font(72, 900), "letter-spacing": 4, opacity: 0 }, g); sink.textContent = sh.sink_label || "TO THE FLOOR";
+    const L = lp.getTotalLength ? lp.getTotalLength() : 760;
+    const rotP = (x, y, a) => { const r = (a * Math.PI) / 180; return [170 + (x - 170) * Math.cos(r) - (y - 420) * Math.sin(r), 420 + (x - 170) * Math.sin(r) + (y - 420) * Math.cos(r)]; };
+    return (t) => {
+      const v = kf(sh.press, t, "v", 0), h = clamp(kf(sh.heat, t, "v", 0));
+      const sk = sh.sink_at != null ? prog(t, sh.sink_at, sh.sink_dur ?? 0.8, ease.in) : 0;
+      const bo = sh.boil_at != null ? clamp((t - sh.boil_at) / 1.2) : 0;
+      // pédale : -14° pressée, -32° contre le tablier (au plancher)
+      const ang = -lerp(v * 14, 32, sk);
+      arm.setAttribute("transform", `rotate(${ang} 170 420)`);
+      pad.setAttribute("fill", sk > 0.6 ? C.orange : C.cream2);
+      const [rx, ry] = rotP(161, 604, ang);
+      const px = 348 + 40 * v * (1 - sk) + 120 * sk;
+      piston.setAttribute("x", px);
+      rod.setAttribute("d", `M${rx} ${ry} L${px} 566`);
+      mcFluid.setAttribute("x", px + 12); mcFluid.setAttribute("width", Math.max(10, 556 - px - 12));
+      // pression : tirets qui courent vers l'étrier tant qu'on pousse (et que le liquide transmet)
+      const flowOn = Math.max(v, sk) * (1 - 0.7 * bo);
+      flowDash.setAttribute("opacity", flowOn * 0.9);
+      flowDash.setAttribute("stroke-dashoffset", -t * 160);
+      // plaquettes : serrent avec la pression, ne serrent plus quand la vapeur s'écrase
+      const squeeze = v * (1 - sk * bo);
+      padL.setAttribute("y", 1020 + 10 * squeeze);
+      // chaleur : disque orange, halo, ondes, liquide de l'étrier qui chauffe
+      disc.setAttribute("fill", mix(sh.paper ? "#5B6B82" : C.mist, C.orange, h * 0.85));
+      discG.setAttribute("transform", `rotate(${(t * 40 * (1 - squeeze * 0.8)) % 360} ${CX} ${CY})`);
+      glow.setAttribute("opacity", h * (0.45 + 0.25 * Math.sin(t * 6)));
+      waves.setAttribute("opacity", h);
+      waveEls.forEach((p, i) => {
+        const ph = (t * 0.8 + i / 3) % 1, x = CX + (i - 1) * 270, y0 = 1360 - ph * 60 + (i === 1 ? 110 : 0);
+        p.setAttribute("d", `M${x} ${y0} q 22 -30 0 -60 q -22 -30 0 -60`);
+        p.setAttribute("opacity", (1 - ph) * 0.8);
+      });
+      const hot = mix(C.cream2, C.orange, h);
+      caliperFluid.setAttribute("fill", hot);
+      gstops[0].setAttribute("stop-color", C.cream2); gstops[1].setAttribute("stop-color", mix(C.cream2, C.orange, h * 0.8));
+      fluid.setAttribute("stroke", fluidG);
+      // bulles : front qui remonte la conduite pendant 1,2 s, frémissent ; écrasées par la pédale au plancher
+      bubs.forEach((b) => {
+        const s = b.k * 0.92;
+        const on = bo > s * 0.95 ? clamp((bo - s * 0.95) / 0.15) : 0;
+        let r = (7 + b.s * 9) * on * (1 + 0.08 * Math.sin(t * 20 + b.k * 30)) * (1 - 0.55 * sk);
+        if (!on) { b.el.setAttribute("opacity", 0); return; }
+        const pt = lp.getPointAtLength ? lp.getPointAtLength(s * L) : { x: CX + 70 + s * 300, y: 960 };
+        b.el.setAttribute("cx", pt.x + (b.s - 0.5) * 8); b.el.setAttribute("cy", pt.y + (b.s - 0.5) * 8);
+        b.el.setAttribute("r", Math.max(0, r)); b.el.setAttribute("opacity", 0.95);
+      });
+      const so = sk > 0.5 ? clamp((sk - 0.5) / 0.3) : 0;
+      lab.setAttribute("opacity", (sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0) * (1 - so));
+      temp.setAttribute("opacity", sh.temp_at != null ? prog(t, sh.temp_at, 0.3) : 0);
+      sink.setAttribute("opacity", so);
+      sink.setAttribute("transform", `translate(540 360) scale(${0.85 + 0.15 * so}) translate(-540 -360)`);
+    };
+  }
+
   // ---------------------------------------------------------------- vue arrière de nuit : feux arrière allumés ou éteints (31/10)
   // On suit une voiture par l'arrière, de nuit, sur une route qui fuit vers le point (540, 760). `tail` keys 0-1 : feux
   // arrière éteints (0, la voiture se confond avec la nuit) ou allumés (1, deux feux rouges + reflet sur la route).
@@ -1359,7 +1476,7 @@
     };
   }
 
-  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear };
+  const KINDS = { street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
