@@ -8,7 +8,8 @@ JSON : ok, P0 (bloquants), P1, manques (ce qu'un spectateur attendrait et qui n'
 Coût Claude ≈ 0 (seul le verdict est lu, ~300 tokens) ; coût Gemini : une requête.
 
 Usage :
-  python3 tools/critique_planche.py episodes/<id>                       # planche /mnt/project-files/videos/<id>/planche.png
+  python3 tools/critique_planche.py episodes/<id> [--times 0.5,2.4,…]    # REFAIT la planche (planche.sh) puis la juge
+                                                                        # (--sans-refaire : juger l'image existante)
   python3 tools/critique_planche.py episodes/<id> --image autre.png [--precedente planche_ep_N-1.png]
   python3 tools/critique_planche.py episodes/<id> --video export.mp4    # après le rendu : planche contact 2 i/s (60 vues)
   python3 tools/critique_planche.py episodes/<id> --video export.mp4 --brut   # la vidéo elle-même (≤ 18 Mo, quota)
@@ -294,6 +295,12 @@ def main():
         model, v, usage = r
         return rendre(ep, eid, kind, v, model, "script.json", time.time() - t0, usage)
     media = opt.get("--video") or opt.get("--image") or f"/mnt/project-files/videos/{eid}/planche.png"
+    if kind == "planche" and not opt.get("--image") and not opt.get("--verdict") and "--sans-refaire" not in a:
+        # 1/11 soir (ép. 23) : le 2e tour avait jugé l'ANCIENNE image ; la planche est toujours refaite avant le juge
+        import subprocess
+        cmd = ["bash", os.path.join(ROOT, "tools/planche.sh"), ep, media] + (["--times", opt["--times"]] if opt.get("--times") else [])
+        if subprocess.run(cmd).returncode:
+            print("planche non refaite : corriger le lint ou le rendu avant le juge"); sys.exit(2)
     mime = "video/mp4" if kind == "video" else "image/png"
     if kind == "video" and "--brut" not in a:
         # par défaut, planche contact 2 i/s (≈ 15 fois moins de jetons qu'une vidéo, quota gratuit 429 le 30/10)

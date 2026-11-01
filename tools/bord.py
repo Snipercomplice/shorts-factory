@@ -21,6 +21,7 @@ import glob, json, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ETAPES = ["sujet", "texte", "voix", "planche", "video", "publication", "stats"]
 AVANT_PUBLICATION = ETAPES[:-1]
+SANS_DEFAUTS = ("planche", "video", "publication")   # ces juges voient les notes d'avant, pas les défauts (pas de recopie, 1/11 soir)
 # cible déclarée par un juge → étape qui a causé le défaut (là où on le corrige)
 RENVOI = {"texte": "texte", "sujet": "sujet", "voix": "voix", "decoupage": "decoupage", "scene": "scene",
           "son": "son", "publication": "publication", "planche": "decoupage", "video": "decoupage"}
@@ -71,6 +72,11 @@ def contexte(ep, avant=None):
         d = {e: v for e, v in d.items() if ETAPES.index(e) < ETAPES.index(avant)}
     if not d:
         return "(no earlier verdict in the episode log)"
+    if avant in SANS_DEFAUTS:
+        head = ("(Earlier steps, scores only. Their defects may already be FIXED: report only what you see in the material "
+                "you receive now; never repeat a defect from an earlier verdict that you cannot see yourself.)\n")
+    else:
+        head = ""
     out = []
     for e, v in d.items():
         s = f"- {e}: {'OK' if v['ok'] else 'NOT OK'}, {v.get('note')}/10"
@@ -78,10 +84,11 @@ def contexte(ep, avant=None):
             s += f"; what a viewer remembered: \"{v['retenu']}\""
         if isinstance(v.get("prevision"), dict):
             s += f"; forecast: {v['prevision'].get('pct_regarde')} % watched, {v['prevision'].get('partages_pm')} ‰ shares"
-        for x in v.get("defauts", [])[:4]:
-            s += f"\n    {x['niveau'].upper()} (fix at: {x['renvoi']}): {x['probleme']}"
+        if avant not in SANS_DEFAUTS:   # 1/11 soir : les juges vidéo et publication recopiaient des P0 déjà corrigés
+            for x in v.get("defauts", [])[:4]:
+                s += f"\n    {x['niveau'].upper()} (fix at: {x['renvoi']}): {x['probleme']}"
         out.append(s)
-    return "\n".join(out)
+    return head + "\n".join(out)
 
 
 def vue_ensemble(max_chars=3500):

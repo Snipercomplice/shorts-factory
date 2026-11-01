@@ -205,6 +205,15 @@ def controles_publication(ep):
     yt, ig = pub.get("youtube", {}), pub.get("instagram", {})
     def err(m, c):
         p0.append({"plan": 0, "probleme": m, "correction": c, "cible": "publication"})
+    # le juge publication passe EN DERNIER (h 1/11 18:39Z « faut pas sortir s'il est pas nickel ») : planche et vidéo ok,
+    # verdict vidéo plus récent que la planche, sinon P0 (la publication ne rattrape jamais une vidéo pas ok)
+    d = bord.derniers(ep)
+    for e in ("planche", "video"):
+        if e not in d or not d[e]["ok"]:
+            err(f"juge {e} pas ok ({d[e].get('note') if e in d else 'aucun verdict'}/10) : pas de publication",
+                f"corriger puis relancer le juge {e} ; le juge publication passe en dernier")
+    if "planche" in d and "video" in d and d["video"]["date"] < d["planche"]["date"]:
+        err("verdict vidéo plus ancien que la dernière planche", "rendre la vidéo et relancer le juge vidéo")
     if not yt.get("title") or len(yt["title"]) > 100:
         err(f"titre YouTube absent ou > 100 caractères ({len(yt.get('title', ''))})", "titre ≤ 70 caractères, la question du Short")
     if len(ig.get("caption", "")) > 2200:

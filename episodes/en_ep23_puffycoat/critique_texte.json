@@ -1,57 +1,44 @@
 {
- "ok": false,
- "note_sur_10": 7,
- "retenu": "Puffy coats make seatbelts fail; buckle kids first, then add the coat.",
+ "ok": true,
+ "note_sur_10": 8.5,
+ "retenu": "Take off puffy coats before buckling kids because they make seatbelts loose.",
  "non_examine": [
-  "qualité de la voix off",
-  "fluidité de l'animation du raton laveur",
-  "exactitude des données physiques de compression"
+  "Ton de la voix",
+  "Fluidité de l'animation du raton laveur",
+  "Exactitude physique de la compression des fibres"
  ],
- "ecart_reference": "L'utilisation d'une mascotte (raton laveur) pour un avertissement de sécurité vitale peut réduire l'urgence perçue par rapport à des images de crash-test réelles.",
+ "ecart_reference": "L'utilisation d'un split-screen montrant le test réel en bas de l'écran pendant l'explication théorique en haut.",
  "prevision": {
   "pct_regarde": 68,
   "partages_pm": 12.5
  },
  "idees": [
-  "L'air emprisonné dans la doudoune",
-  "Compression instantanée lors d'un choc",
+  "La doudoune est un nuage d'air",
+  "Écrasement instantané lors d'un crash",
   "Relâchement de la sangle",
-  "Test du retrait de manteau",
-  "Ordre correct : ceinture puis manteau"
+  "Test pratique (boucler, retirer, vérifier)",
+  "Action : retirer le manteau avant de boucler"
  ],
- "p0": [
-  {
-   "plan": 5,
-   "probleme": "Pronom au référent trop éloigné (C3) : 'buckle them' renvoie aux 'kids' cités trois phrases plus haut.",
-   "correction": "Try this: buckle your child in the coat, take it off, and see the gap.",
-   "cible": "texte"
-  },
-  {
-   "plan": 6,
-   "probleme": "Fragments de phrases sans verbes (C3) : 'Coat off' et 'coat on top'.",
-   "correction": "Take the coat off, buckle up, then put the coat on top.",
-   "cible": "texte"
-  }
- ],
+ "p0": [],
  "p1": [
   {
    "plan": 7,
-   "probleme": "Conclusion trop abstraite (C6) : 'you're the one who checks' est moins efficace qu'une instruction directe.",
-   "correction": "Always check what's under the seatbelt before you drive.",
+   "probleme": "La conclusion est une métaphore ('checks what's under') au lieu d'un rappel de l'action physique.",
+   "correction": "So remember: coat off, buckle up, and keep them safe.",
    "cible": "texte"
   }
  ],
  "manques": [],
  "points_forts": [
-  "Conséquence visuelle violente dès 0s (C5)",
-  "Sujet à fort enjeu émotionnel (sécurité enfant)",
-  "Ligne clé mémorable et rythmée"
+  "Conséquence visuelle grave (projection) dès le début",
+  "Sujet à fort enjeu émotionnel (sécurité des enfants)",
+  "Démonstration pratique facile à tester chez soi"
  ],
  "_meta": {
   "modele": "gemini-3-flash-preview",
   "media": "script.json",
-  "secondes": 25.8,
-  "tokens_gemini": 7273,
-  "date": "2026-11-01T17:17:45Z"
+  "secondes": 9.1,
+  "tokens_gemini": 3672,
+  "date": "2026-11-01T18:50:49Z"
  }
 }

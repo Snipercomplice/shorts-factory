@@ -37,6 +37,19 @@ for f in sorted(glob.glob("episodes/*/statut.json")):
     s = json.load(open(f, encoding="utf-8"))
     if s.get("etape") in ("video_validee", "programme") and s.get("publish_at"):
         if datetime.now(timezone.utc) - datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00")) < timedelta(hours=6):
+            # h 1/11 18:39Z « faut pas sortir s'il est pas nickel » : un épisode suivi par les juges (bord.jsonl) ne part
+            # que si planche, vidéo et publication sont tous ok
+            b = os.path.join(os.path.dirname(f), "bord.jsonl")
+            if os.path.exists(b):
+                der = {}
+                for l in open(b, encoding="utf-8"):
+                    if l.strip():
+                        v = json.loads(l); der[v["etape"]] = v["ok"]
+                rouges = [e for e in ("planche", "video", "publication") if not der.get(e)]
+                if rouges:
+                    import sys
+                    print(f"{os.path.dirname(f)} : BLOQUÉ, juges pas ok ({', '.join(rouges)})", file=sys.stderr)
+                    continue
             print(os.path.dirname(f))
 PY
 }
