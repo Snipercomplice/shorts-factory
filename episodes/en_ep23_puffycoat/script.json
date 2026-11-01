@@ -1,0 +1,63 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur"
+ },
+ "voice_style": "conteur",
+ "style": "flat2d : habitacle en coupe, le raton laveur s'attache fièrement en doudoune énorme puis est projeté quand la doudoune s'aplatit ; rue d'automne froide au matin",
+ "title": "Is your puffy coat loosening your seatbelt?",
+ "essai": "personnage",
+ "sujet_file": "coat",
+ "emotion": "inquiétude protectrice",
+ "moteur": "danger",
+ "fin": "implicite",
+ "ligne_cle": "Take the coat off, then buckle up.",
+ "image_choc": "dès 0 s, le raton laveur bouclé par-dessus une doudoune énorme est projeté vers l'avant au choc pendant que la sangle se retrouve lâche (action thrown)",
+ "objection": "« But the belt feels tight! » Réponse dans la vidéo : elle serre de l'air ; au choc le duvet s'écrase et la sangle devient lâche.",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "That seatbelt feels tight, but it's strapped around a big cloud of air."
+  },
+  {
+   "key": "personne",
+   "text": "Every winter, parents buckle their kids in right over a thick puffy coat."
+  },
+  {
+   "key": "mecanisme",
+   "text": "In a crash, all that fluff gets crushed flat in a split second."
+  },
+  {
+   "key": "preuve",
+   "text": "Now the strap that felt snug is loose, and the body flies forward."
+  },
+  {
+   "key": "test",
+   "text": "Try this: buckle your kid in the coat, take it off, and see the gap."
+  },
+  {
+   "key": "ligne",
+   "text": "Take the coat off, then buckle up."
+  },
+  {
+   "key": "fin",
+   "text": "So this winter, you're the one who checks what's under that seatbelt."
+  }
+ ],
+ "facts": [
+  "« In a crash, all that fluff gets crushed flat » : Consumer Reports (Emily Thomas, Ph.D.) : « In a crash, the puffiness of their coat will likely compress », ce qui ajoute du jeu dans le harnais (NPR 3/1/2024 « What to know about keeping children safe and warm in the car during the winter » https://www.npr.org/2024/01/03/1222519345/winter-car-safety-harness-children ; Consumer Reports « The Dangers of Winter Coats and Car Seats » https://www.consumerreports.org/car-seats/the-dangers-of-winter-coats-and-car-seats-a5483582251/).",
+  "« the strap that felt snug is loose, and the body flies forward » : NHTSA et AAP : les manteaux épais empêchent de serrer le harnais ; un harnais lâche laisse l'enfant partir en avant, voire être éjecté du siège. Aucun chiffre en centimètres dit (non vérifié à une source primaire).",
+  "« Buckle up in the coat, take it off, and look at that gap » : test conseillé par Consumer Reports : attacher l'enfant avec le manteau sans jeu, l'enlever, rattacher sans resserrer ; si on peut pincer la sangle à l'épaule, le manteau est trop épais (newschannel5 / Consumer Reports).",
+  "« Take the coat off, then buckle up » : conseil NHTSA / AAP / Consumer Reports : manteau retiré, harnais ou ceinture serrés, puis manteau ou couverture posés par-dessus (dit en description).",
+  "Juge sujet 1/11 : OK 9/10, grille S3 E3 D3 I3 H3 = 12 ; file sujets coat 12/12."
+ ],
+ "exceptions": "Les polaires fines et les manteaux minces passent le test du pincement ; ce qui compte : on ne doit pas pouvoir pincer la sangle à l'épaule. Siège enfant : suivre aussi la notice du siège.",
+ "hooks": [
+  "That seatbelt feels tight, but it's strapped around a big cloud of air."
+ ],
+ "description_question": "Do your kids ride buckled in their winter coat? Yes or no?",
+ "notes_montage": "0 s habitacle : le raton laveur en doudoune énorme, sangle sur la doudoune, projeté (thrown) au choc ; question-titre en note at 0. Parents : rue d'automne froide, médaillon. Mécanisme : coupe de la doudoune qui s'aplatit. Preuve : thrown sur « flies ». Test : le raton enlève le manteau, le gap. Ligne : personnage plein cadre. Fin : send.",
+ "texte_juge": "clarté 2 tours (7/10) : P0 C2 « Consumer Reports » retiré de la voix (source en description) ; P0 C3 pronom et fragments corrigés ; P1 fin gardée (fin implicite = rôle au spectateur)"
+}

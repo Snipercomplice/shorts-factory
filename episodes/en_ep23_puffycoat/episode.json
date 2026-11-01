@@ -1,0 +1,743 @@
+{
+ "id": "en_ep23_puffycoat",
+ "title": "Is your puffy coat loosening your seatbelt?",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "fin",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 230,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "ok": true,
+     "label": "TIGHT?"
+    },
+    {
+     "at": {
+      "word": "loose",
+      "line": "preuve"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.3,
+     "ok": false,
+     "label": "LOOSE"
+    },
+    {
+     "at": {
+      "word": "buckle",
+      "line": "ligne"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.3,
+     "ok": true,
+     "label": "SNUG"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "test",
+      "offset": -0.1
+     },
+     "out": {
+      "word": "buckle",
+      "line": "ligne",
+      "offset": -0.1
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "line": "personne",
+     "offset": -0.15
+    },
+    "text": "PUFFY COAT + SEATBELT?",
+    "ink": "orange",
+    "x": 540,
+    "y": 630,
+    "size": 60
+   },
+   {
+    "at": {
+     "word": "fluff",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "preuve",
+     "offset": -0.15
+    },
+    "text": "FLUFF = AIR",
+    "ink": "orange",
+    "x": 540,
+    "y": 630,
+    "size": 68
+   },
+   {
+    "at": {
+     "word": "gap",
+     "line": "test"
+    },
+    "out": {
+     "line": "ligne",
+     "offset": -0.15
+    },
+    "text": "THE GAP",
+    "ink": "orange",
+    "x": 540,
+    "y": 330,
+    "size": 70
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "crash_at": {
+     "word": "but",
+     "line": "hook"
+    },
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "coat": {
+      "flat_at": {
+       "word": "but",
+       "line": "hook"
+      }
+     },
+     "belt": {
+      "over_coat": true
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "action": "pride",
+       "fail_at": {
+        "word": "but",
+        "line": "hook"
+       }
+      },
+      {
+       "at": {
+        "word": "but",
+        "line": "hook"
+       },
+       "action": "thrown",
+       "dir": "right",
+       "dist": 90
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "but",
+       "line": "hook"
+      },
+      "x": 450,
+      "y": 880,
+      "s": 1.3,
+      "dur": 0.8
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "big",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "coat": {
+      "flat_at": 0
+     },
+     "belt": {
+      "over_coat": true
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "dazed"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 390,
+      "y": 760,
+      "s": 1.9
+     },
+     {
+      "at": {
+       "word": "air",
+       "line": "hook"
+      },
+      "x": 395,
+      "y": 780,
+      "s": 2.05,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "personne",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "decor": "dawn",
+    "snow": false,
+    "car_x": 520,
+    "tint": "cold",
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 330,
+     "y": 1430,
+     "s": 0.42,
+     "dir": "right",
+     "coat": true,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      },
+      {
+       "at": {
+        "word": "puffy",
+        "line": "personne"
+       },
+       "pose": "yes"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 520,
+      "y": 1180,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "kids",
+       "line": "personne"
+      },
+      "x": 470,
+      "y": 1200,
+      "s": 1.45,
+      "dur": 2.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "crash_at": {
+     "word": "crash",
+     "line": "mecanisme"
+    },
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "coat": {
+      "flat_at": {
+       "word": "crushed",
+       "line": "mecanisme"
+      }
+     },
+     "belt": {
+      "over_coat": true
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "crash",
+        "line": "mecanisme"
+       },
+       "pose": "shock"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 400,
+      "y": 800,
+      "s": 1.5
+     },
+     {
+      "at": {
+       "word": "crushed",
+       "line": "mecanisme"
+      },
+      "x": 395,
+      "y": 790,
+      "s": 1.7,
+      "dur": 1.5
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "preuve",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "crash_at": {
+     "word": "flies",
+     "line": "preuve"
+    },
+    "tint": "dusk",
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "coat": {
+      "flat_at": 0
+     },
+     "belt": {
+      "over_coat": true
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "panic"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "flies",
+        "line": "preuve"
+       },
+       "action": "thrown",
+       "dir": "right",
+       "dist": 150
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 820,
+      "s": 1.6
+     },
+     {
+      "at": {
+       "word": "flies",
+       "line": "preuve"
+      },
+      "x": 560,
+      "y": 960,
+      "s": 1.05,
+      "dur": 0.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "test",
+     "offset": -0.1
+    },
+    "kind": "personnage",
+    "coat": {
+     "off_at": {
+      "word": "off",
+      "line": "test"
+     }
+    },
+    "belt": {
+     "over_coat": true
+    },
+    "poses": [
+     {
+      "at": 0,
+      "pose": "think"
+     },
+     {
+      "at": {
+       "word": "gap",
+       "line": "test"
+      },
+      "pose": "shock"
+     }
+    ],
+    "bubble": [
+     {
+      "at": {
+       "word": "gap",
+       "line": "test"
+      },
+      "out": {
+       "line": "ligne",
+       "offset": -0.15
+      },
+      "text": "!"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "gap",
+       "line": "test"
+      },
+      "x": 540,
+      "y": 900,
+      "s": 1.08,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "kind": "personnage",
+    "paper": true,
+    "belt": {
+     "over_coat": true,
+     "snug_at": {
+      "word": "buckle",
+      "line": "ligne"
+     }
+    },
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": {
+       "word": "buckle",
+       "line": "ligne"
+      },
+      "pose": "yes"
+     }
+    ],
+    "bubble": [
+     {
+      "at": {
+       "word": "buckle",
+       "line": "ligne"
+      },
+      "out": {
+       "line": "fin",
+       "offset": -0.15
+      },
+      "text": "SNUG"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "up",
+       "line": "ligne"
+      },
+      "x": 540,
+      "y": 920,
+      "s": 1.12,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "belt": {
+      "over_coat": false
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point",
+       "dir": "right"
+      },
+      {
+       "at": {
+        "word": "checks",
+        "line": "fin"
+       },
+       "pose": "send"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 470,
+      "y": 900,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "checks",
+       "line": "fin"
+      },
+      "x": 520,
+      "y": 960,
+      "s": 1.05,
+      "dur": 1.4
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "COAT OFF,\nTHEN BUCKLE UP.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk597_vertigo_30-75s",
+   "peak_in_file": 27,
+   "peak_at": {
+    "word": "Take",
+    "line": "ligne"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "Take",
+    "line": "ligne",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 27.6,
+    "gain": 0.05
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "but",
+     "line": "hook"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "crash",
+     "line": "mecanisme"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "flies",
+     "line": "preuve"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "Take",
+     "line": "ligne",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "Take",
+     "line": "ligne",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 31.7,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

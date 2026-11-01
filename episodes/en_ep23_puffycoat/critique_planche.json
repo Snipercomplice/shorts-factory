@@ -1,0 +1,59 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "non_examine": [
+  "fluidité de l'animation",
+  "qualité de la voix Kore",
+  "synchronisation audio-visuelle exacte"
+ ],
+ "ecart_reference": "Les créateurs de Shorts viraux (type Zack Nelson) utilisent des changements de valeur de plan (zoom/dézoom) toutes les 1.5s pour éviter la stagnation visuelle présente ici sur les 4 premières secondes.",
+ "prevision": {
+  "pct_regarde": 52,
+  "partages_pm": 8.2
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Les plans 1, 2 et 3 sont visuellement quasi identiques (règle B), ce qui va provoquer un décrochage massif avant 4 secondes.",
+   "correction": "Plan 1 : Gros plan sur la boucle de ceinture qui s'enfonce dans le tissu. Plan 2 : Plan large montrant l'énormité de la doudoune. Plan 3 : Zoom sur le visage fier du raton laveur.",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 5,
+   "probleme": "L'image choc (l'accident/l'écrasement) arrive à 11.6s, ce qui est trop tard pour retenir l'audience (règle N : avant 8s).",
+   "correction": "Insérer un flash-forward ou une amorce visuelle du danger (la sangle qui pend) dès le plan 3.",
+   "cible": "decoupage"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 7,
+   "probleme": "L'élément critique (le vide/le gap) n'utilise pas la couleur orange conventionnelle pour souligner le danger (règle D).",
+   "correction": "Mettre la sangle lâche ou l'espace entre le perso et la ceinture en orange vif.",
+   "cible": "scene"
+  },
+  {
+   "plan": 9,
+   "probleme": "La boucle visuelle entre le plan 1 et le plan 9 est faible (règle L).",
+   "correction": "Faire en sorte que la pose du raton laveur au plan 9 soit la même qu'au plan 1, mais sans la doudoune, pour montrer le contraste 'avant/après'.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Un effet visuel de froid (particules de neige, buée) pour renforcer le contexte 'hiver' dès le plan 1.",
+  "Une indication de vitesse ou de mouvement au plan 5 pour justifier le choc."
+ ],
+ "points_forts": [
+  "Le design du personnage 'perso.coat' est très lisible.",
+  "La démonstration du 'gap' au plan 7 est une preuve visuelle imparable.",
+  "Le sujet touche à la sécurité des enfants, fort potentiel de partage parental."
+ ],
+ "drole": 1,
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "media": "/mnt/project-files/videos/en_ep23_puffycoat/planche.png",
+  "secondes": 56.3,
+  "tokens_gemini": 6369,
+  "date": "2026-11-01T17:30:21Z"
+ }
+}

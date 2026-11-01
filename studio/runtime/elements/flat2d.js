@@ -1024,6 +1024,7 @@
   // tibias vers le visage, zone genou/visage en orange (rien de gore). `catch_at` (pieds au sol) : le sac reçoit torse et
   // tête proprement. `label` + `label_at` (FEET UP / FEET DOWN, crème), `slowmo_label_at` (SLOW MOTION).
   function cabin(g, sh) {
+    g = S("g", {}, g);   // 1/11 (ép. 23) : la secousse du choc se pose sur ce groupe, plus sur celui de la caméra (elle écrasait `cam`)
     backdrop(g, sh);
     const dark = sh.day ? DAY.floor : "#121C2E", body = sh.day ? "#1F3F66" : C.slate, body2 = sh.day ? "#2B5E96" : C.slate2;
     // extérieur de jour qui défile (monde réel, 30/10) : collines, bas-côté, route, poteaux et arbres ; s'arrête net au choc
@@ -1683,6 +1684,20 @@
     const st = applyActions(poseState(o.poses, t), o.actions, t);
     if (o.sit) st.sit = Math.max(st.sit, 1);
     if (o.seat) st.seat = Math.max(st.seat, 1);
+    // doudoune `coat` : true ou {at, flat_at, off_at} ; ceinture `belt` : true ou {at, over_coat, snug_at} (1/11, ép. 23)
+    if (o.coat) {
+      const c = o.coat === true ? {} : o.coat;
+      st.coatOn = (c.at != null ? prog(t, c.at, 0.3) : 1) * (c.off_at != null ? 1 - prog(t, c.off_at, 0.35, ease.in) : 1);
+      st.puff = c.flat_at != null ? lerp(1, 0.12, prog(t, c.flat_at, 0.12)) : 1;
+    }
+    if (o.belt) {
+      const b = o.belt === true ? {} : o.belt, over = b.over_coat ?? !!o.coat;
+      st.beltOn = b.at != null ? prog(t, b.at, 0.25) : 1;
+      const snug = b.snug_at != null ? prog(t, b.snug_at, 0.4, ease.io) : 0;
+      const puff = st.coatOn ? (st.puff ?? 1) : 0;
+      st.beltW = lerp(over ? 290 : 196, 196, snug);
+      st.slack = over ? clamp((1 - puff) / 0.88) * (1 - snug) : 0;
+    }
     st.face = (o.dir || "right") === "left" ? -1 : 1;
     return st;
   }
@@ -1716,15 +1731,29 @@
     const mono = S("text", { x: 0, y: -538, "text-anchor": "middle", fill: belly, ...font(60, 900), "letter-spacing": 2 }, body); mono.textContent = "UH";
     const sootBody = S("g", { opacity: 0 }, body);                   // suie sur la bavette et le ventre (smoke)
     for (const [cx, cy, r] of [[-40, -640, 44], [60, -590, 38], [-10, -540, 30]]) S("circle", { cx, cy, r, fill: C.night, opacity: 0.55 }, sootBody);
+    // doudoune (`coat`, 1/11 ép. 23) : veste matelassée cyan par-dessus la salopette ; `puff` 1 = gonflée, ~0,12 = écrasée au choc
+    const coatG = S("g", { opacity: 0 }, body);
+    const coatBox = S("rect", { rx: 150, fill: C.cold2 }, coatG);
+    const coatHi = S("rect", { rx: 120, fill: C.cold, opacity: 0.55 }, coatG);
+    const quilts = [-620, -540, -460, -380].map((y) => S("path", { stroke: C.night2, "stroke-width": 9, "stroke-linecap": "round", opacity: 0.5, fill: "none", "data-y": y }, coatG));
+    const collar = S("ellipse", { cx: 0, cy: -700, ry: 52, fill: C.cold2 }, coatG);
+    const zip = S("path", { d: "M0 -690 L0 -270", stroke: C.night2, "stroke-width": 8, opacity: 0.6 }, coatG);
     // bras : du haut des épaules (±150, -600) à la main (patte ardoise) ; le bras droit porte l'outil
     const arms = {};
     for (const side of ["L", "R"]) {
       const sx = side === "L" ? -1 : 1;
       const a = S("path", { stroke: fur, "stroke-width": 68, "stroke-linecap": "round", fill: "none" }, body);
       furEls.push(a);
+      const sleeve = S("path", { stroke: C.cold2, "stroke-linecap": "round", fill: "none", opacity: 0 }, body);   // manche de doudoune
       const hand = S("circle", { r: 42, fill: dark }, body);
-      arms[side] = { a, hand, sx };
+      arms[side] = { a, hand, sx, sleeve };
     }
+    // ceinture de sécurité (`belt`, 1/11 ép. 23) : baudrier + sangle ventrale ; bouclée sur la doudoune, elle reste à la largeur
+    // de la doudoune gonflée : quand la doudoune s'écrase, la sangle pend dans le vide (le jeu se voit)
+    const beltG = S("g", { opacity: 0 }, body);
+    const beltEls = [];
+    for (const [w, c] of [[48, C.fog], [34, "#1A1D22"]]) for (let i = 0; i < 2; i++) beltEls.push(S("path", { stroke: c, "stroke-width": w, "stroke-linecap": "round", fill: "none" }, beltG));
+    const buckle = S("rect", { width: 60, height: 44, rx: 8, fill: C.cream2 }, beltG);
     const prop = S("g", {}, body);                                   // outil dans la main droite (clé à molette ou téléphone)
     const wrench = S("g", { opacity: 0 }, prop);
     S("path", { d: "M0 0 L0 -250", stroke: cloth2, "stroke-width": 44, "stroke-linecap": "round", fill: "none" }, wrench);
@@ -1827,6 +1856,29 @@
           e.pupil.setAttribute("cx", st.pupil[0]); e.pupil.setAttribute("cy", st.pupil[1]); e.pupil.setAttribute("r", 15 * (st.pupilS ?? 1));
           e.hi.setAttribute("cx", st.pupil[0] - 5); e.hi.setAttribute("cy", st.pupil[1] - 6);
           e.brow.setAttribute("transform", `translate(${e.sx * 58} ${-6 * Math.abs(st["brow" + side]) / 10}) rotate(${e.sx * -st["brow" + side]})`);
+        }
+        // doudoune et ceinture
+        const pf = st.puff ?? 1, cw = 178 + 100 * pf;
+        coatG.setAttribute("opacity", st.coatOn || 0);
+        if (st.coatOn) {
+          coatBox.setAttribute("x", -cw); coatBox.setAttribute("width", 2 * cw); coatBox.setAttribute("y", -700 - 30 * pf); coatBox.setAttribute("height", 450 + 50 * pf);
+          coatHi.setAttribute("x", -cw + 30); coatHi.setAttribute("width", cw); coatHi.setAttribute("y", -680 - 30 * pf); coatHi.setAttribute("height", 200 + 40 * pf);
+          collar.setAttribute("rx", 120 + 60 * pf);
+          quilts.forEach((q) => { const y = +q.getAttribute("data-y"); q.setAttribute("d", `M${-cw + 30} ${y} Q0 ${y + 26 * pf} ${cw - 30} ${y}`); q.setAttribute("opacity", 0.15 + 0.4 * pf); });
+        }
+        for (const side of ["L", "R"]) { const ar = arms[side]; ar.sleeve.setAttribute("opacity", st.coatOn || 0);
+          if (st.coatOn) { const hx = st["arm" + side][0], hy = st["arm" + side][1], sx0 = ar.sx * 150, sy0 = -600;
+            ar.sleeve.setAttribute("d", P([sx0, sy0], [lerp(sx0, hx, 0.82), lerp(sy0, hy, 0.82)])); ar.sleeve.setAttribute("stroke-width", 72 + 70 * pf); } }
+        beltG.setAttribute("opacity", st.beltOn || 0);
+        if (st.beltOn) {
+          const bw = st.beltW || 200, sl = st.slack || 0;
+          const sh0 = [-bw + 30, -700], hipR = [bw, -330], lapL = [-bw, -330];
+          const dia = `M${sh0[0]} ${sh0[1]} Q${(sh0[0] + hipR[0]) / 2 + 120 * sl} ${(sh0[1] + hipR[1]) / 2 + 260 * sl} ${hipR[0]} ${hipR[1]}`;
+          const lap = `M${lapL[0]} ${lapL[1]} Q0 ${-330 + 230 * sl} ${hipR[0]} ${hipR[1]}`;
+          beltEls.forEach((el, i) => el.setAttribute("d", i % 2 ? lap : dia));
+          const inkB = mix("#1A1D22", C.orange, clamp(sl * 1.6));   // la sangle lâche vire à l'orange : c'est le danger (une seule chose orange)
+          beltEls[2].setAttribute("stroke", inkB); beltEls[3].setAttribute("stroke", inkB);
+          buckle.setAttribute("x", hipR[0] - 30); buckle.setAttribute("y", hipR[1] - 22);
         }
         const handR = st.mirror ? st.armL : st.armR;                                       // la main qui tient l'outil
         prop.setAttribute("transform", `translate(${handR[0]} ${handR[1]}) rotate(${st.mirror ? -30 : 30})`);   // l'outil penche vers la tête

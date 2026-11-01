@@ -205,6 +205,12 @@ les poses ; après `dur`, retour à la pose en 0,45 s. C'est là que le héros *
 | `thrown` | projeté de `dist` px (120, échelle locale) vers `dir` en 0,22 s, bras et tête à la traîne, arrêt sec, secousse, étoiles | `dir`, `dist` ; dans un siège : `dir` right = vers le tableau de bord | 1,6 |
 | `sweat` | mains aux joues, gouttes de sueur qui giclent des deux côtés, tremblement, pupilles minuscules, bouche en vague | — | 4 |
 
+**Doudoune et ceinture (1/11, ép. 23)** : `coat` = `true` ou `{at, flat_at, off_at}` : doudoune matelassée cyan + manches ;
+`flat_at` = elle s'écrase en 0,12 s (le choc) ; `off_at` = il l'enlève. `belt` = `true` ou `{at, over_coat, snug_at}` : baudrier
++ sangle ventrale ; bouclée sur la doudoune (`over_coat`, défaut si `coat`), elle garde la largeur de la doudoune gonflée :
+quand la doudoune s'écrase ou qu'il l'enlève, la sangle pend et vire à l'orange (le jeu se voit, texte caché) ; `snug_at` =
+elle se replaque contre lui. Sur `perso` (dans `cabin` : `seat`, `in_scene`) comme sur la scène `personnage`.
+
 États assis : `sit: true` (par terre, jambes devant vers `dir`), `seat: true` (sur un siège, jambes qui pendent) ; les
 actions les respectent (il peut être projeté assis, suer assis). Vérifié le 1/11 soir sur une planche de 22 images
 (station × 3, street, cabin, rain, cutaway, plein cadre) : les six actions se lisent texte caché.
@@ -272,7 +278,7 @@ gore), `catch_at` (pieds au sol : le sac reçoit torse et tête proprement), `la
 DOWN », crème), `slowmo_label_at` (« SLOW MOTION »). Une seule chose orange : l'étincelle (0,16 s) puis la zone de
 contact. Repères : hanche (400, 1100), trappe (965, 1030), sac gonflé (780, 820) ; cadrer `x 560-620 y 950-1000
 s 1,0-1,15` (zoom lent vers le sac). Deux plans types : pieds en haut (`feet` 1, crash → fire → fold) et pieds au sol
-(`feet` 0, crash → fire → catch). Sons automatiques : choc sur `crash_at`, « pouf » sur `fire_at`. `passenger: false` (1/11 soir) : pas de passager dessiné, le siège est libre pour le raton laveur (`perso` in_scene, §4).
+(`feet` 0, crash → fire → catch). Sons automatiques : choc sur `crash_at`, « pouf » sur `fire_at`. `passenger: false` (1/11 soir) : pas de passager dessiné, le siège est libre pour le raton laveur (`perso` in_scene, §4). Depuis le 1/11 (ép. 23) la caméra `cam` agit aussi sur `cabin` (la secousse du choc l'écrasait : ép. 11 et 22 n'avaient pas de zoom réel).
 
 ### Recette « duvetnomade » (ép. 12, fiche `recherche/2026-10-30_reference_motion2d_duvetnomade.md`)
 - **Trou dessiné à 0 s** : chrono `watch` avec un premier run `{at: 0, from: 0, to: 0, dur: 0.05, label: "? s"}`, rempli
