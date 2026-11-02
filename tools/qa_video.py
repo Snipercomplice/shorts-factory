@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Contrôles APRÈS rendu d'un épisode (porte 2) : la vidéo exportée est-elle conforme, sans regarder d'images ?
   python3 tools/qa_video.py episodes/<id> [export.mp4] [--no-safezone] [--json rapport.json]
+  python3 tools/qa_video.py --16x9 episodes_fr/<id> [video.mp4]   # vidéo longue FR 16:9 : tools/qa_video_long.py (B3)
 Export par défaut : exports/<id>/<id>_YouTube_60fps.mp4, sinon /mnt/project-files/videos/<id>/<id>_YouTube_60fps.mp4.
 Code de sortie 1 s'il y a une ALERTE. Ce qu'il vérifie (chaque test rattrape un défaut déjà vécu) :
   - format : 1080×1920, 60 i/s (30 pour les exports Instagram/TikTok) ;
@@ -91,6 +92,9 @@ def check_safezone(ep_dir, ep, total, R, build):
 
 
 def main():
+    if "--16x9" in sys.argv:   # vidéo longue de la chaîne FR (1/11) : contrôles propres dans qa_video_long.py (B3)
+        import qa_video_long
+        sys.exit(qa_video_long.main(sys.argv[1:]))
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("episode"); ap.add_argument("video", nargs="?")
     ap.add_argument("--no-safezone", action="store_true"); ap.add_argument("--json")

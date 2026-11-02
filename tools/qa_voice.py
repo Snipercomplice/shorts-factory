@@ -1,3 +1,14 @@
+"""Contrôle d'une voix (Shorts) : pauses > 150 ms et micro-coupures.
+  python3 tools/qa_voice.py voix.mp3 [autre.mp3 …]
+  python3 tools/qa_voice.py --long episodes_fr/<id>            # vidéo longue FR : Whisper, nombres, silences, coutures
+  python3 tools/qa_voice.py --mots-a-risque episodes_fr/<id>   # extrait d'écoute des sigles, nombres, unités (B4)
+Les deux modes longs sont dans tools/qa_voice_long.py."""
+import os
+import sys
+if "--long" in sys.argv or "--mots-a-risque" in sys.argv:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import qa_voice_long
+    sys.exit(qa_voice_long.main(sys.argv[1:]))
 import sys, subprocess, numpy as np, soundfile as sf
 for p in sys.argv[1:]:
     subprocess.run(["ffmpeg","-v","error","-y","-i",p,"-ar","44100","-ac","1","/tmp/_q.wav"],check=True)

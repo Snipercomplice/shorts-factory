@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Contrôles AVANT rendu d'un épisode flat2d (chaîne fixe) : remplace l'inspection d'images par des règles.
   python3 tools/lint_episode.py episodes/<id> [--no-script] [--json rapport.json]
+  python3 tools/lint_episode.py --long episodes_fr/<id>   # vidéo longue 16:9 : rythme, texte, risque diaporama (lint_long.py)
 
 Lit decoupage.json (si présent), episode.json, words.json, timeline.json, script.json. Code de sortie 1 s'il y a
 au moins une ALERTE (bloquante) ; les ATTENTION ne bloquent pas. Seuils : studio/flat2d/schema.json → "lint".
@@ -351,6 +352,10 @@ def check_variete(dec, ep_dir, R):
 
 
 def main():
+    if "--long" in sys.argv:   # vidéo longue 16:9 de la chaîne FR (1/11) : rythme, texte à l'écran, risque diaporama (B2)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import lint_long
+        sys.exit(lint_long.main(next(a for a in sys.argv[1:] if a != "--long")))
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("episode")
     ap.add_argument("--no-script", action="store_true", help="ne pas lancer check_script.py")

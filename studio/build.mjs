@@ -65,7 +65,9 @@ const THEME = { bg: "#07090f", bg2: "#1a2440", cyan: "#38d6ff", blue: "#2f7bff",
 const lang = ep.lang || (fs.existsSync(path.join(epDir, "script.json")) && read("script.json").lang) || "fr";
 // fond 3D (hologramme) : ses plans ont leurs propres heures (« at », « *_at »), résolues depuis 0
 const background = ep.background ? resolve(ep.background, 0, "background") : null;
-const data = { id: ep.id, lang, total, fps: ep.fps ?? 60, theme: { ...THEME, ...(ep.theme || {}) }, words, shots,
+// format 16:9 (chaîne FR, vidéos longues, 1/11) : "format": "16x9" dans episode.json ; sans lui, rien ne change (Shorts 9:16)
+const wide = ep.format === "16x9";
+const data = { id: ep.id, lang, ...(wide ? { format: "16x9" } : {}), total, fps: ep.fps ?? 60, theme: { ...THEME, ...(ep.theme || {}) }, words, shots,
   captions: ep.captions || {}, overlays: ep.overlays, background, steps: ep.steps ? resolve(ep.steps, 0, "steps") : undefined,
   gauge: ep.gauge ? resolve(ep.gauge, 0, "gauge") : undefined, meter: ep.meter ? resolve(ep.meter, 0, "meter") : undefined,
   duo: ep.duo ? resolve(ep.duo, 0, "duo") : undefined };
@@ -83,7 +85,7 @@ fs.copyFileSync(path.join(nm, "@hyperframes/shader-transitions/dist/index.global
 const FONTS = process.env.INTER_DIR || "/usr/share/fonts/opentype/inter";
 for (const f of ["InterDisplay-Bold.otf", "InterDisplay-ExtraBold.otf", "InterDisplay-Black.otf"])
   fs.copyFileSync(path.join(FONTS, f), path.join(out, "assets/fonts", f));
-for (const f of ["core.js", "base.css"]) fs.copyFileSync(path.join(STUDIO, "runtime", f), path.join(out, "runtime", f));
+for (const f of wide ? ["core.js", "base.css", "base16x9.css"] : ["core.js", "base.css"]) fs.copyFileSync(path.join(STUDIO, "runtime", f), path.join(out, "runtime", f));
 const elements = fs.readdirSync(path.join(STUDIO, "runtime", "elements")).filter((f) => f.endsWith(".js")).sort();
 for (const f of elements) fs.copyFileSync(path.join(STUDIO, "runtime", "elements", f), path.join(out, "runtime", "elements", f));
 // scène hologramme : three.js regroupé par esbuild + modèle 3D (téléchargé par studio/holo3d/get_models.sh)
@@ -100,8 +102,11 @@ if (background && background.type === "holo3d") {
     fs.copyFileSync(path.join(mdl, background.backdrop), path.join(out, "assets", "models", background.backdrop));
   }
 }
-const html = fs.readFileSync(path.join(STUDIO, "runtime", "index.html"), "utf8")
-  .replace("{{TOTAL}}", total).replace("{{FPS}}", data.fps)
+let html = fs.readFileSync(path.join(STUDIO, "runtime", "index.html"), "utf8");
+if (wide) html = html.replace('data-resolution="portrait"', 'data-resolution="landscape"').replace("width=1080, height=1920", "width=1920, height=1080")
+  .replace('data-width="1080" data-height="1920"', 'data-width="1920" data-height="1080"')
+  .replace('<link rel="stylesheet" href="runtime/base.css" />', '<link rel="stylesheet" href="runtime/base.css" />\n    <link rel="stylesheet" href="runtime/base16x9.css" />');
+html = html.replace("{{TOTAL}}", total).replace("{{FPS}}", data.fps)
   .replace("<!--ELEMENTS-->", elements.map((f) => `<script src="runtime/elements/${f}"></script>`).join("\n    "));
 fs.writeFileSync(path.join(out, "index.html"), html);
 fs.writeFileSync(path.join(out, "episode.js"), "window.EPISODE = " + JSON.stringify(data) + ";\n");

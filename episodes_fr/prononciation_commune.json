@@ -1,0 +1,19 @@
+{
+ "note": "Dictionnaire de prononciation commun à la chaîne FR (B4, checkpoint 3.5) : mot entier → forme écrite envoyée à la voix. Le texte affiché et le SRT gardent la forme d'origine. Chaque entrée est une hypothèse jusqu'à l'écoute des mots à risque (qa_voice.py --mots-a-risque) ; noter ici la date de vérification.",
+ "remplacements": {
+  "CO": "cé-o",
+  "CO2": "cé-o-deux",
+  "ARS": "a-erre-esse",
+  "SpF": "Santé publique France",
+  "ADEME": "Adème",
+  "kWh": "kilowattheures",
+  "km/h": "kilomètres à l'heure",
+  "°C": "degrés",
+  "%": "pour cent",
+  "ppm": "parties par million",
+  "€": "euros"
+ },
+ "verifie": {
+  "questions par inversion": "2/11/2026 : « s'use-t-il » entendu « suce-t-il » par h ; inversions refusées par check_script.py --long 2.6"
+ }
+}

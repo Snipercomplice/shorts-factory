@@ -117,6 +117,8 @@ Règles qui en découlent :
 
 ## 6. Ce que le moteur doit gagner (chantier unique, avant le 1er test)
 
+**État au 1/11 : points 1 à 4 écrits et testés sur un banc d'essai de 3 chapitres** (voix de remplacement : la vraie voix attend la clé Gemini dans l'environnement cloud). Rendu mesuré : ≈ 2,6 s de calcul par seconde à 30 i/s, pas 10. Mode d'emploi : `docs/chaine_fr/moteur_long.md`.
+
 1. **flat2d en 16:9** : taille de canevas paramétrable (`format: "16x9"` dans episode.json), scènes recadrées en
    largeur (les décors `street`, `road`, `station` s'y prêtent ; les gros plans `pedal`, `wheel`, `brakefluid` gagnent un
    panneau d'explication à côté), zone sûre 16:9 dans `qa_video.py`.

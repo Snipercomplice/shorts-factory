@@ -50,14 +50,24 @@ HF.SAFE = { top: 230, bottom: 1440, right: 850, rightFrom: 900 };
 HF.el.safezone = {
   mount(layer) {
     const S = HF.SAFE, band = (style) => HF.h("div", { style: { position: "absolute", background: "rgba(255,40,40,0.28)", ...style } }, layer);
+    // 16:9 (vidéo longue, checkpoint 5.4) : zone sûre des titres EBU R95 = 5 % du bord (96 × 54 px), et bas 15 %
+    // (y > 918) réservé aux sous-titres que YouTube affiche par-dessus
+    const W = HF.SAFE16 = HF.W > HF.H ? { left: 96, right: 1824, top: 54, bottom: 918 } : null;
+    if (W) {
+      band({ left: "0", top: "0", width: "1920px", height: W.top + "px" });
+      band({ left: "0", top: W.bottom + "px", width: "1920px", height: 1080 - W.bottom + "px" });
+      band({ left: "0", top: W.top + "px", width: W.left + "px", height: W.bottom - W.top + "px" });
+      band({ left: W.right + "px", top: W.top + "px", width: 1920 - W.right + "px", height: W.bottom - W.top + "px" });
+    } else {
     band({ left: "0", top: "0", width: "1080px", height: S.top + "px" });
     band({ left: "0", top: S.bottom + "px", width: "1080px", height: 1920 - S.bottom + "px" });
     band({ left: S.right + "px", top: S.rightFrom + "px", width: 1080 - S.right + "px", height: S.bottom - S.rightFrom + "px" });
+    }
     const boxes = [];
     // feuilles qui portent du texte ou un dessin ; pour le texte, on mesure les lettres (Range),
     // pas le bloc, qui fait souvent toute la largeur de l'image
     // #background svg text : étiquettes des scènes flat2d (chaîne fixe, 30/10) ; mesurées par getBoundingClientRect (tient compte de la caméra)
-    const TEXT = ".pop, .textblock > *, .chapter, .endbtn, .endnext, .counter-value, .counter-label, .counter .gauge, .row .label, .row .bar, .group-title, .curve, .captions .pill, #background svg text";
+    const TEXT = ".pop, .textblock > *, .chapter, .endbtn, .endnext, .counter-value, .counter-label, .counter .gauge, .row .label, .row .bar, .group-title, .curve, .captions .pill, #background svg text, .chcard .chnum, .chcard .chtitle, .label16";
     const rect = (e) => {
       if (e instanceof SVGElement) { if (!(e.textContent || "").trim()) return { width: 0, height: 0 }; return e.getBoundingClientRect(); }
       if (e.matches(".curve")) {  // le <svg> fait toute la largeur : on prend l'union de ce qui est dessiné
@@ -76,7 +86,8 @@ HF.el.safezone = {
       for (const e of document.querySelectorAll(TEXT)) {
         const r = rect(e);
         if (!r.width || !r.height) continue;
-        const out = r.top < S.top || r.bottom > S.bottom || (r.right > S.right && r.bottom > S.rightFrom && r.top < S.bottom);
+        const out = W ? (r.left < W.left || r.right > W.right || r.top < W.top || r.bottom > W.bottom)
+          : r.top < S.top || r.bottom > S.bottom || (r.right > S.right && r.bottom > S.rightFrom && r.top < S.bottom);
         if (!out || !visible(e)) continue;
         const b = boxes[k] || (boxes[k] = HF.h("div", { style: { position: "absolute", border: "6px solid #ffd23f", boxSizing: "border-box" } }, layer));
         Object.assign(b.style, { display: "block", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });

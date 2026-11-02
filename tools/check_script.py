@@ -2,6 +2,7 @@
 """Contrôle d'un épisode avant de générer la voix (ou après, avec le vrai minutage).
 Lit script.json, timeline.json, words.json et episode.json dans le dossier de l'épisode.
   python3 tools/check_script.py episodes/en_ep03_speed
+  python3 tools/check_script.py --long episodes_fr/<id>     # vidéo longue FR : contrôles de tools/check_long.py
 
 Ce qu'il vérifie :
   - durée totale (30-45 s visés) et débit ;
@@ -28,6 +29,10 @@ where when who which do does did not no yes more less most very just one le la l
 au aux en dans sur pour par avec est sont ce cette ces tu ton ta tes vous votre nous il elle on qui que quoi
 plus moins pourquoi comment quand très""".split())
 
+if "--long" in sys.argv:   # vidéo longue de la chaîne FR (1/11) : contrôles propres dans check_long.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import check_long
+    sys.exit(check_long.main(next((a for a in sys.argv[1:] if a != "--long"), ".")))
 ep = sys.argv[1] if len(sys.argv) > 1 else "."
 load = lambda f: json.load(open(os.path.join(ep, f), encoding="utf-8")) if os.path.exists(os.path.join(ep, f)) else None
 script, timeline, words, episode = load("script.json"), load("timeline.json"), load("words.json"), load("episode.json")

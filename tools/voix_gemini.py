@@ -4,6 +4,7 @@
 Usage :
   python3 tools/voix_gemini.py episodes/<id>             # → episodes/<id>/voix.mp3 (montage YouTube)
   python3 tools/voix_gemini.py episodes/<id> --tiktok    # → episodes/<id>/voix_tiktok.mp3 (lignes TikTok insérées)
+  python3 tools/voix_gemini.py --long episodes_fr/<id>   # vidéo longue FR : voix Algieba par paragraphe (tools/voix_long.py)
 
 La clé n'est jamais dans le code : depuis le cloud, le proxy injecte l'en-tête x-goog-api-key.
 Ailleurs, définir GEMINI_API_KEY. Pas de graine : chaque appel varie un peu, ne relancer que si la prise
@@ -55,6 +56,10 @@ def lignes(script, tiktok):
 
 
 def main():
+    if "--long" in sys.argv:   # chaîne FR, vidéos longues (1/11) : morceaux, mesures, assemblage dans voix_long.py
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import voix_long
+        sys.exit(voix_long.main([a for a in sys.argv[1:] if a != "--long"]))
     ep = sys.argv[1].rstrip("/")
     tiktok = "--tiktok" in sys.argv
     script = json.load(open(f"{ep}/script.json"))

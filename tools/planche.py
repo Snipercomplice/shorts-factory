@@ -10,6 +10,7 @@ import argparse, glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from decoupage_lib import Resolver, load_episode_dir
 from PIL import Image, ImageDraw, ImageFont
+# vidéo longue : python3 tools/planche.py --video episodes_fr/<id> [video.mp4] [--pas 5]  (voir planche_video)
 
 FONT_DIR = os.environ.get("INTER_DIR", "/usr/share/fonts/opentype/inter")
 NIGHT, CREAM, ORANGE, FOG, SLATE = "#0E1621", "#F4F1EA", "#FF6B1A", "#8FA0B8", "#24324A"
@@ -47,7 +48,52 @@ def wrap(draw, text, f, width):
     return lines
 
 
+def planche_video(argv):
+    """Vidéo longue (7.2, « se relire comme h ») : une image toutes les `--pas` s (5 par défaut) de la vidéo rendue,
+    48 par page (8 × 6, 320 × 180, minutage sous chaque image, la phrase dite à cet instant si words.json existe),
+    pages dans /mnt/project-files/videos/<id>/planche_video/ (sinon build/<id>_long/planche_video/). La session lit les
+    pages avec la grille des reproches de h (DEMARRAGE §0) ; ce n'est pas une planche pour h."""
+    import subprocess
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import long_lib as L
+    a = [x for x in argv if x != "--video"]
+    pas = float(a[a.index("--pas") + 1]) if "--pas" in a else 5.0
+    a = [x for i, x in enumerate(a) if x != "--pas" and (i == 0 or a[i - 1] != "--pas")]
+    ep = a[0]
+    s = L.load(ep)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    video = a[1] if len(a) > 1 else os.path.join(root, "exports", s["id"], f"{s['id']}_16x9.mp4")
+    base = f"/mnt/project-files/videos/{s['id']}" if os.path.isdir("/mnt/project-files") and not s["id"].startswith("_") else os.path.join(root, "build", f"{s['id']}_long")
+    out = os.path.join(base, "planche_video")
+    tmp = os.path.join(root, "build", f"{s['id']}_long", "pv")
+    os.makedirs(out, exist_ok=True); os.makedirs(tmp, exist_ok=True)
+    for f in glob.glob(os.path.join(tmp, "*.png")):
+        os.remove(f)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", video, "-vf", f"fps=1/{pas},scale=320:180", os.path.join(tmp, "f_%05d.png")], check=True)
+    frames = sorted(glob.glob(os.path.join(tmp, "f_*.png")))
+    wp = os.path.join(ep, "words.json")
+    words = json.load(open(wp, encoding="utf-8")) if os.path.exists(wp) else []
+    f12 = font(13, "Medium")
+    pages = []
+    for p0 in range(0, len(frames), 48):
+        page = Image.new("RGB", (8 * 330, 6 * 222), NIGHT)
+        d = ImageDraw.Draw(page)
+        for k, f in enumerate(frames[p0:p0 + 48]):
+            t = (p0 + k) * pas + pas / 2
+            x, y = (k % 8) * 330 + 5, (k // 8) * 222 + 4
+            page.paste(Image.open(f), (x, y))
+            near = " ".join(w["w"] for w in words if t - 1.5 <= w["start"] <= t + 1.5)
+            d.text((x, y + 184), f"{L.mmss(t)}  {near[:52]}", fill=CREAM, font=f12)
+        pth = os.path.join(out, f"page_{len(pages) + 1:02d}.png")
+        page.save(pth)
+        pages.append(pth)
+    print(f"{len(frames)} images (1 / {pas:g} s) en {len(pages)} page(s) → {out}")
+    return 0
+
+
 def main():
+    if "--video" in sys.argv:
+        sys.exit(planche_video(sys.argv[1:]))
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("episode"); ap.add_argument("frames"); ap.add_argument("out")
     ap.add_argument("--times", help="instants (s) séparés par des virgules ; sinon choisis automatiquement")

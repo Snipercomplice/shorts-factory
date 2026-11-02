@@ -62,6 +62,7 @@ HF.boot = () => {
   const E = window.EPISODE;
   HF.theme = E.theme;
   HF.ep = E;
+  if (E.format === "16x9") { HF.W = 1920; HF.H = 1080; }   // vidéo longue (chaîne FR) : canevas paysage
   const root = document.getElementById("root");
   root.setAttribute("data-duration", E.total);
   root.style.background = E.theme.bg;
