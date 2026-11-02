@@ -1,0 +1,523 @@
+{
+ "id": "en_ep25_newtires",
+ "title": "Buying Two New Tires? This Mistake Can Make You Spin.",
+ "day": false,
+ "fil_rouge": "les pneus arrière : étiquette WORN orange sur la roue arrière, pneu usé qui n'évacue plus l'eau, arrière qui glisse, puis NEW à l'arrière",
+ "nouveaute": "étiquettes NEW / WORN posées sur les roues avant et arrière d'une voiture de profil sous la pluie, inversées à la solution ; vue de dessus de l'arrière qui glisse (schéma annoté) ; épisode spécial réalisé sous direction de GPT",
+ "indicateur": {
+  "type": "watch",
+  "at": 0,
+  "out": "fin-0.2",
+  "keys": [
+   {
+    "at": 0,
+    "x": 190,
+    "y": 360,
+    "s": 0.8
+   }
+  ],
+  "runs": [
+   {
+    "at": 0,
+    "from": 0,
+    "to": 0,
+    "dur": 0.05,
+    "label": "REAR: WORN",
+    "ok": false
+   },
+   {
+    "at": "ligne:rear",
+    "from": 0,
+    "to": 0,
+    "dur": 0.05,
+    "label": "REAR: NEW",
+    "ok": true
+   }
+  ],
+  "hide": [
+   [
+    "objection-0.1",
+    "mecanisme-0.1"
+   ],
+   [
+    "exception-0.1",
+    "fin-0.1"
+   ]
+  ]
+ },
+ "notes": [
+  {
+   "at": 0,
+   "out": "objection-0.15",
+   "text": "2 NEW TIRES UP FRONT?",
+   "ink": "cream",
+   "x": 670,
+   "y": 620,
+   "size": 54
+  },
+  {
+   "at": 0.25,
+   "out": "objection-0.15",
+   "text": "NEW",
+   "ink": "cream",
+   "x": 724,
+   "y": 900,
+   "size": 56
+  },
+  {
+   "at": 0.45,
+   "out": "objection-0.15",
+   "text": "WORN",
+   "ink": "orange",
+   "x": 356,
+   "y": 900,
+   "size": 56
+  },
+  {
+   "at": "hook:spin",
+   "out": "objection-0.15",
+   "x": 356,
+   "y": 1100,
+   "w": 150,
+   "h": 150,
+   "circle_at": "hook:spin"
+  },
+  {
+   "at": "mecanisme-0.1",
+   "out": "mecanisme:worn-0.15",
+   "text": "NEW TREAD",
+   "ink": "cream",
+   "x": 670,
+   "y": 620,
+   "size": 54
+  },
+  {
+   "at": "mecanisme:worn-0.1",
+   "out": "consequence-0.15",
+   "text": "WORN REAR",
+   "ink": "orange",
+   "x": 670,
+   "y": 620,
+   "size": 54
+  },
+  {
+   "at": "consequence-0.1",
+   "out": "ligne-0.15",
+   "text": "WORN",
+   "ink": "orange",
+   "x": 540,
+   "y": 1235,
+   "size": 50
+  },
+  {
+   "at": "consequence:slides",
+   "out": "ligne-0.15",
+   "text": "REAR SLIDES →",
+   "ink": "orange",
+   "x": 670,
+   "y": 640,
+   "size": 58
+  },
+  {
+   "at": "consequence:sideways",
+   "out": "ligne-0.15",
+   "x": 540,
+   "y": 1078,
+   "w": 330,
+   "h": 150,
+   "circle_at": "consequence:sideways"
+  },
+  {
+   "at": "ligne-0.1",
+   "out": "exception-0.15",
+   "text": "WORN",
+   "ink": "orange",
+   "x": 724,
+   "y": 900,
+   "size": 56
+  },
+  {
+   "at": "ligne-0.05",
+   "out": "exception-0.15",
+   "text": "NEW",
+   "ink": "cream",
+   "x": 356,
+   "y": 900,
+   "size": 56
+  },
+  {
+   "at": "ligne:rear",
+   "out": "exception-0.15",
+   "text": "BETTER TREAD → REAR",
+   "ink": "cream",
+   "x": 670,
+   "y": 620,
+   "size": 54
+  },
+  {
+   "at": "exception:general",
+   "out": "exception:check-0.1",
+   "text": "GENERAL RULE",
+   "ink": "orange",
+   "x": 540,
+   "y": 330,
+   "size": 56
+  },
+  {
+   "at": "exception:check",
+   "out": "fin-0.15",
+   "text": "AWD? CHECK YOUR MANUAL",
+   "ink": "orange",
+   "x": 540,
+   "y": 330,
+   "size": 50
+  },
+  {
+   "at": "mecanisme:grip",
+   "out": "consequence-0.15",
+   "text": "LESS GRIP",
+   "ink": "orange",
+   "x": 600,
+   "y": 1230,
+   "size": 56
+  }
+ ],
+ "plans": [
+  {
+   "at": 0,
+   "scene": "road",
+   "phrase": "hook",
+   "fil": true,
+   "decor": "rainy",
+   "weather": "rain",
+   "verbe": "une traction roule sous la pluie : NEW sur la roue avant, WORN sur la roue arrière, cercle orange sur la roue arrière au mot spin",
+   "no_lead": true,
+   "speed": 420,
+   "car_scale": 0.8,
+   "car_x": 140,
+   "cam": [
+    {
+     "at": 0,
+     "x": 460,
+     "y": 1250,
+     "s": 1.0
+    }
+   ],
+   "perso": {
+    "x": 190,
+    "y": 680,
+    "s": 0.34,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "hips"
+     }
+    ],
+    "actions": [
+     {
+      "at": 0.1,
+      "action": "pride",
+      "fail_at": "hook:spin",
+      "dur": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "at": "objection-0.1",
+   "scene": "personnage",
+   "phrase": "objection",
+   "fil": false,
+   "paper": true,
+   "verbe": "UH croyait que traction = pneus neufs devant : il sursaute, non, même en traction",
+   "poses": [
+    {
+     "at": 0,
+     "pose": "point",
+     "dir": "right"
+    },
+    {
+     "at": "objection:even",
+     "pose": "shock"
+    },
+    {
+     "at": "objection:drive",
+     "pose": "no"
+    }
+   ],
+   "bubble": [
+    {
+     "at": "objection:yes",
+     "out": "objection$+0.2",
+     "text": "FWD?"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.1
+    },
+    {
+     "at": 0.05,
+     "x": 540,
+     "y": 860,
+     "s": 1.18,
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "rain",
+   "phrase": "mecanisme",
+   "fil": false,
+   "verbe": "pneu neuf sur route mouillée : les rainures chassent l'eau, jets forts",
+   "tread": 1,
+   "speed": 700,
+   "rain": 1,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 580,
+     "y": 1000,
+     "s": 1.25,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "mecanisme:worn-0.1",
+   "scene": "rain",
+   "phrase": "mecanisme",
+   "fil": true,
+   "verbe": "pneu arrière usé : presque plus de jets, l'eau reste sous la bande de roulement, il décolle un instant : LESS GRIP",
+   "tread": 0.08,
+   "speed": 700,
+   "rain": 1,
+   "plane_at": "mecanisme:grip",
+   "grip_at": "mecanisme:first+0.35",
+   "label": "LESS GRIP",
+   "cam": [
+    {
+     "at": 0,
+     "x": 600,
+     "y": 1060,
+     "s": 1.6
+    },
+    {
+     "at": 0.05,
+     "x": 600,
+     "y": 1080,
+     "s": 1.75,
+     "dur": 1.6
+    }
+   ],
+   "perso": {
+    "s": 0.34,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "shock"
+     }
+    ]
+   }
+  },
+  {
+   "at": "consequence-0.1",
+   "scene": "top",
+   "phrase": "consequence",
+   "fil": true,
+   "weather": "rain",
+   "verbe": "schéma vu de dessus (pas une simulation) : l'arrière usé glisse, flèche REAR SLIDES, cercle sur l'essieu arrière ; UH panique puis sonné",
+   "lanes": [
+    {
+     "x": 425,
+     "w": 460,
+     "mode": "abs"
+    }
+   ],
+   "speed": 0.01,
+   "y_start": 1100,
+   "y_obs": -2400,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1100,
+     "s": 1.5
+    },
+    {
+     "at": 0.05,
+     "x": 540,
+     "y": 1100,
+     "s": 1.62,
+     "dur": 1.2
+    },
+    {
+     "at": "consequence:sideways",
+     "x": 540,
+     "y": 1100,
+     "s": 1.7,
+     "r": 4,
+     "dur": 0.4
+    }
+   ],
+   "perso": {
+    "x": 190,
+    "y": 680,
+    "s": 0.34,
+    "poses": [
+     {
+      "at": "consequence:car",
+      "pose": "dazed"
+     }
+    ],
+    "actions": [
+     {
+      "at": "consequence:slides",
+      "action": "sweat",
+      "dur": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "at": "ligne-0.1",
+   "scene": "road",
+   "phrase": "ligne",
+   "fil": true,
+   "decor": "rainy",
+   "weather": "rain",
+   "verbe": "même voiture sous la pluie, étiquettes inversées : NEW sur la roue arrière ; elle roule droit, stable",
+   "no_lead": true,
+   "speed": 420,
+   "car_scale": 0.8,
+   "car_x": 140,
+   "t0": 0,
+   "cam": [
+    {
+     "at": 0,
+     "x": 460,
+     "y": 1250,
+     "s": 1.0
+    }
+   ],
+   "perso": {
+    "x": 190,
+    "y": 680,
+    "s": 0.34,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "think"
+     },
+     {
+      "at": "ligne:stable",
+      "pose": "yes"
+     }
+    ]
+   }
+  },
+  {
+   "at": "exception-0.1",
+   "scene": "personnage",
+   "phrase": "exception",
+   "fil": false,
+   "paper": true,
+   "verbe": "règle générale, mais UH vérifie la notice de son véhicule (exceptions AWD, tailles)",
+   "poses": [
+    {
+     "at": 0,
+     "pose": "wrench"
+    },
+    {
+     "at": "exception:check",
+     "pose": "think"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    },
+    {
+     "at": 0.05,
+     "x": 540,
+     "y": 900,
+     "s": 1.1,
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "at": "fin-0.1",
+   "scene": "phone",
+   "phrase": "fin",
+   "paper": true,
+   "send_at": "fin:replacing",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    },
+    {
+     "at": "fin:someone",
+     "x": 540,
+     "y": 860,
+     "s": 1.1,
+     "dur": 1.2
+    }
+   ],
+   "perso": {
+    "s": 0.34,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "send"
+     }
+    ]
+   }
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "BETTER TREAD → REAR.\nCHECK YOUR CAR'S MANUAL.",
+  "after": 0.3,
+  "dur": 1.9
+ },
+ "son": {
+  "music": {
+   "file": "music_mk671_piano_horror_4-49s",
+   "peak_in_file": 16
+  },
+  "pic": "consequence:sideways",
+  "silence_before_pic": true,
+  "cues": [
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": "mecanisme:worn-0.1",
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": "fin:replacing+0.05",
+    "gain": 0.45
+   }
+  ]
+ }
+}

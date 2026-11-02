@@ -1,0 +1,39 @@
+{
+ "lang": "en",
+ "voice": {"name": "Gemini TTS, voix Kore", "model": "gemini TTS (tools/voix_gemini.py)", "note": "profil conteur"},
+ "voice_style": "conteur",
+ "special": "special_gpt",
+ "special_note": "Épisode spécial réalisé sous direction créative de GPT (brief transmis et repris par h le 2/11 23:01Z) : sujet, angle, accroche, script, découpage et description viennent du brief ; Claude exécute, vérifie les faits et signale les retouches. Hors échantillon de l'essai accroche A/S (pas de tirage au sort).",
+ "objectifs_gpt": {"pourcentage_regarde": 55, "partages_pour_mille": 3, "vues_instagram_h72": 5000, "note": "objectifs ambitieux fixés par GPT avant publication, à comparer au bilan sans les réviser"},
+ "style": "flat2d : vue de dessus d'une traction sous la pluie, pneus NEW à l'avant et WORN à l'arrière étiquetés ; gros plan du pneu arrière usé qui n'évacue plus l'eau ; le raton laveur fier puis paniqué puis sonné ; solution : les pneus neufs passent à l'arrière",
+ "title": "Buying Two New Tires? This Mistake Can Make You Spin.",
+ "sujet_file": null,
+ "emotion": "surprise",
+ "moteur": "protéger quelqu'un",
+ "fin": "explicite",
+ "ligne_cle": "More tread at the rear helps keep it stable.",
+ "image_choc": "dès 0 s, vue de dessus d'une traction sur route mouillée : NEW sur les roues avant, WORN sur les roues arrière, le raton laveur fier (pride) ; l'arrière commence à décrocher",
+ "objection": "« Front-wheel drive, so the new tires go up front! » Réponse dans la vidéo : « Yes, even with front-wheel drive. » (Michelin, USTMA).",
+ "lines": [
+  {"key": "hook", "text": "Two new tires up front? You risk a spin."},
+  {"key": "objection", "text": "Yes, even with front-wheel drive."},
+  {"key": "mecanisme", "text": "On wet roads, the worn rear tires can lose grip first."},
+  {"key": "consequence", "text": "When the back slides, the car can turn sideways."},
+  {"key": "ligne", "text": "More tread at the rear helps keep it stable."},
+  {"key": "exception", "text": "That's the general recommendation, but check your vehicle's requirements."},
+  {"key": "fin", "text": "Send this to someone replacing just two tires."}
+ ],
+ "facts": [
+  "« new pair on the rear, even with front-wheel drive » : Michelin, The Tire Digest « If you only change two tires » (https://thetiredigest.michelin.com/every-day-if-you-only-change-two-tires) : « You are recommended to fit the new tires (or the least worn) on the rear axle of your vehicle », « whether it is a front or rear, 2 or 4 wheel drive ». Vérifié le 2/11/2026.",
+  "« the worn rear tires can lose grip first / the back slides » : même page Michelin : sur sol mouillé, la perte d'adhérence arrière « is not easy to be controlled by the driver », « the car oversteers and the rear of the vehicle starts to skid » ; le sous-virage (avant) se corrige plus facilement. USTMA Tire Care and Safety Guide, « Replacing Less Than Four Tires » (https://www.ustires.org/sites/default/files/2024-08/Tire%20Care%20and%20Safety%20Guide.pdf) : « the two newer tires should be installed on the rear axle », les pneus neufs « evacuate water more effectively », risque de « possible oversteer condition ». Vérifié le 2/11/2026.",
+  "« check your vehicle's requirements » : Continental « Mixing tires » (https://www.continental-tires.com/tire-knowledge/mixing-tires/) : « Some car manufacturers will recommend fitting the new tires to the front axle », tailles différentes avant/arrière d'origine = consignes du constructeur ; USTMA : certains constructeurs déconseillent de changer moins de 4 pneus, et sur 4x4/AWD une petite différence de diamètre peut abîmer la transmission. Vérifié le 2/11/2026.",
+  "Michelin USA « change-size-spec » (source citée par GPT) : page injoignable le 2/11 (erreur du site) ; non utilisée, les trois autres sources suffisent.",
+  "Aucun nombre dit dans la voix (seul « two »)."
+ ],
+ "exceptions": "Recommandation générale, pas universelle : certains constructeurs demandent les pneus neufs à l'avant ou interdisent de changer moins de 4 pneus ; tailles différentes avant/arrière d'origine ; sur AWD/4x4 une différence de diamètre peut abîmer la transmission. La notice du véhicule fait foi.",
+ "hooks": [
+  "Two new tires up front? You risk a spin."
+ ],
+ "description_question": "Would you have guessed FRONT or REAR?",
+ "notes_montage": "Découpage de GPT : 0-4 s l'erreur (top, NEW avant / WORN arrière, UH fier, l'arrière commence à décrocher) ; 4-12 s le mécanisme (rain, pneu arrière usé, l'eau reste sous la bande de roulement, coupe roue / voiture) ; 12-19 s la conséquence (montage explicatif : aucune scène ne sait montrer un vrai survirage, gel du moteur) ; 19-27 s la solution (NEW passe à l'arrière, stable, carton BETTER TREAD → REAR, note exceptions) ; fin phone."
+}

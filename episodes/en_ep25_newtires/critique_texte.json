@@ -1,0 +1,42 @@
+{
+ "ok": false,
+ "note_sur_10": 7,
+ "retenu": "Put new tires on the back to keep the car stable.",
+ "question_accroche": "Why would putting new tires on the front cause a spin?",
+ "accroche": "Putting your new tires on the front is a dangerous mistake.",
+ "non_examine": [
+  "le rendu exact du dérapage en animation",
+  "la diction et le rythme de la voix off"
+ ],
+ "ecart_reference": "Les Shorts auto viraux à fort partage montrent un vrai test d'aquaplaning en split-screen dès la première seconde plutôt qu'un graphique 2D.",
+ "prevision": {
+  "pct_regarde": 58,
+  "partages_pm": 3.5
+ },
+ "idees": [
+  "Toujours mettre les pneus neufs à l'arrière",
+  "Des pneus arrière usés provoquent un tête-à-queue sur route mouillée"
+ ],
+ "p0": [
+  {
+   "plan": 6,
+   "probleme": "La phrase introduit une exception/nuance ('check your vehicle's requirements') qui dilue l'idée unique et crée une hesitation (C2).",
+   "correction": "Cut this sentence entirely to stay on the single core message.",
+   "cible": "texte"
+  }
+ ],
+ "p1": [],
+ "manques": [],
+ "points_forts": [
+  "Attaque une croyance très répandue (les pneus neufs vont sur les roues motrices/directrices).",
+  "Danger direct pour la sécurité physique et le véhicule, ce qui favorise les partages.",
+  "Impact visuel clair dès la première seconde avec le décrochage du train arrière."
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "script.json",
+  "secondes": 21.1,
+  "tokens_gemini": 4434,
+  "date": "2026-11-02T23:15:11Z"
+ }
+}
