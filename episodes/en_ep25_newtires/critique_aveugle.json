@@ -1,0 +1,93 @@
+{
+ "ok": true,
+ "note_sur_10": 8,
+ "lecture_sans_son": "When replacing only two tires on a front-wheel drive car, you should put the new ones on the rear to prevent the car from spinning or sliding in the rain.",
+ "meme_message": true,
+ "non_examine": [
+  "Audio delivery and music pacing",
+  "Exact smoothness of animations between frames"
+ ],
+ "ecart_reference": "none known",
+ "prevision": {
+  "pct_regarde": 58,
+  "partages_pm": 3.5
+ },
+ "p0": [],
+ "p1": [],
+ "manques": [],
+ "points_forts": [
+  "Clarté immédiate du message visuel sans le son",
+  "Bonne mise en avant du contre-intuitif (pneus neufs à l'arrière)",
+  "Illustration claire des risques de aquaplaning et de tête-à-queue"
+ ],
+ "lecture_images": {
+  "frames": [
+   {
+    "n": 1,
+    "voit": "A white car in the rain with text asking '2 NEW TIRES UP FRONT?' and a label 'REAR: WORN'.",
+    "affirme": "nothing"
+   },
+   {
+    "n": 2,
+    "voit": "A top-down view of a car spinning on a wet road with the text 'SPIN' and 'REAR: WORN'.",
+    "affirme": "Worn rear tires cause a car to spin in the rain."
+   },
+   {
+    "n": 3,
+    "voit": "An animated raccoon character with a speech bubble saying 'FWD?' and text 'FRONT-WHEEL'.",
+    "affirme": "This advice specifically applies to front-wheel drive vehicles."
+   },
+   {
+    "n": 4,
+    "voit": "A close-up of a tire on a wet road with text 'THE WORN REAR'.",
+    "affirme": "Worn rear tires are the primary cause of the problem shown."
+   },
+   {
+    "n": 5,
+    "voit": "A close-up of a tire in the rain with a circle highlighting the contact patch and text 'LESS GRIP'.",
+    "affirme": "Worn tires have less grip on wet surfaces."
+   },
+   {
+    "n": 6,
+    "voit": "A top-down view of a car sliding on a wet road with text 'SLIDES, THE CAR'.",
+    "affirme": "Worn rear tires cause the car to slide."
+   },
+   {
+    "n": 7,
+    "voit": "A top-down view of a car sliding sideways with an arrow and text 'REAR SLIDES -> SIDEWAYS'.",
+    "affirme": "Worn rear tires cause the back of the car to slide out sideways."
+   },
+   {
+    "n": 8,
+    "voit": "A white car in the rain with text 'REAR: NEW' and 'BETTER TREAD -> REAR' and 'KEEP IT STABLE'.",
+    "affirme": "Putting tires with better tread on the rear makes the vehicle more stable."
+   },
+   {
+    "n": 9,
+    "voit": "The raccoon character with text 'AWD? CHECK YOUR MANUAL'.",
+    "affirme": "Owners of all-wheel drive vehicles should consult their manual for tire replacement rules."
+   },
+   {
+    "n": 10,
+    "voit": "The raccoon character holding a smartphone with text 'REPLACING JUST'.",
+    "affirme": "These rules apply when replacing only two tires."
+   }
+  ],
+  "message_global": "When replacing only two tires on a front-wheel drive car, you should put the new ones on the rear to prevent the car from spinning or sliding in the rain.",
+  "affirmations": [
+   "Worn rear tires cause a car to spin in wet conditions.",
+   "Worn tires have less grip on wet roads.",
+   "If the rear tires are worn, the back of the car will slide sideways.",
+   "Putting new tires on the rear instead of the front provides better stability.",
+   "This rule applies to front-wheel drive cars.",
+   "For all-wheel drive cars, the owner should consult the vehicle manual."
+  ]
+ },
+ "_meta": {
+  "modele": "gemini-3-flash-preview+gemini-3.5-flash-lite",
+  "media": "build/en_ep25_newtires/planche/ (10 images, sans script)",
+  "secondes": 32.2,
+  "tokens_gemini": 16538,
+  "date": "2026-11-02T23:43:32Z"
+ }
+}

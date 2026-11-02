@@ -1,0 +1,867 @@
+{
+ "id": "en_ep25_newtires",
+ "title": "Buying Two New Tires? This Mistake Can Make You Spin.",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "fin",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 190,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "label": "REAR: WORN",
+     "ok": false
+    },
+    {
+     "at": {
+      "word": "rear",
+      "line": "ligne"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "label": "REAR: NEW",
+     "ok": true
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "objection",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "mecanisme",
+      "offset": -0.1
+     }
+    },
+    {
+     "at": {
+      "line": "exception",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "fin",
+      "offset": -0.1
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "line": "objection",
+     "offset": -0.15
+    },
+    "text": "2 NEW TIRES UP FRONT?",
+    "ink": "cream",
+    "x": 670,
+    "y": 620,
+    "size": 54
+   },
+   {
+    "at": 0.25,
+    "out": {
+     "word": "You",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "text": "NEW",
+    "ink": "cream",
+    "x": 724,
+    "y": 900,
+    "size": 70
+   },
+   {
+    "at": 0.45,
+    "out": {
+     "word": "You",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "text": "WORN",
+    "ink": "orange",
+    "x": 356,
+    "y": 900,
+    "size": 70
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "out": {
+     "line": "consequence",
+     "offset": -0.15
+    },
+    "text": "WORN REAR",
+    "ink": "orange",
+    "x": 670,
+    "y": 620,
+    "size": 54
+   },
+   {
+    "at": {
+     "word": "slides",
+     "line": "consequence"
+    },
+    "out": {
+     "line": "ligne",
+     "offset": -0.15
+    },
+    "text": "REAR SLIDES →",
+    "ink": "orange",
+    "x": 640,
+    "y": 640,
+    "size": 58
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "out": {
+     "line": "exception",
+     "offset": -0.15
+    },
+    "text": "WORN",
+    "ink": "cream",
+    "x": 724,
+    "y": 900,
+    "size": 70
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.05
+    },
+    "out": {
+     "line": "exception",
+     "offset": -0.15
+    },
+    "text": "NEW",
+    "ink": "orange",
+    "x": 356,
+    "y": 900,
+    "size": 70
+   },
+   {
+    "at": {
+     "word": "rear",
+     "line": "ligne"
+    },
+    "out": {
+     "line": "exception",
+     "offset": -0.15
+    },
+    "text": "BETTER TREAD → REAR",
+    "ink": "cream",
+    "x": 625,
+    "y": 620,
+    "size": 50
+   },
+   {
+    "at": {
+     "word": "general",
+     "line": "exception"
+    },
+    "out": {
+     "word": "check",
+     "line": "exception",
+     "offset": -0.1
+    },
+    "text": "GENERAL RULE",
+    "ink": "orange",
+    "x": 540,
+    "y": 330,
+    "size": 56
+   },
+   {
+    "at": {
+     "word": "check",
+     "line": "exception"
+    },
+    "out": {
+     "line": "fin",
+     "offset": -0.15
+    },
+    "text": "AWD? CHECK YOUR MANUAL",
+    "ink": "orange",
+    "x": 540,
+    "y": 330,
+    "size": 50
+   },
+   {
+    "at": {
+     "word": "grip",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "consequence",
+     "offset": -0.15
+    },
+    "text": "LESS GRIP",
+    "ink": "orange",
+    "x": 600,
+    "y": 1230,
+    "size": 56
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "road",
+    "decor": "rainy",
+    "weather": "rain",
+    "no_lead": true,
+    "speed": 420,
+    "car_scale": 0.8,
+    "car_x": 140,
+    "cam": [
+     {
+      "at": 0,
+      "x": 460,
+      "y": 1250,
+      "s": 1.0
+     }
+    ],
+    "perso": {
+     "x": 190,
+     "y": 680,
+     "s": 0.34,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ],
+     "actions": [
+      {
+       "at": 0.1,
+       "action": "pride",
+       "fail_at": {
+        "word": "spin",
+        "line": "hook",
+        "offset": -0.3
+       },
+       "dur": 2.6
+      }
+     ]
+    }
+   },
+   {
+    "at": {
+     "word": "You",
+     "line": "hook",
+     "offset": -0.05
+    },
+    "kind": "top",
+    "weather": "rain",
+    "lanes": [
+     {
+      "x": 545,
+      "w": 460,
+      "mode": "abs"
+     }
+    ],
+    "speed": 150,
+    "y_start": 1400,
+    "y_obs": -2400,
+    "cam": [
+     {
+      "at": 1.93,
+      "x": 545,
+      "y": 1338,
+      "s": 1.8
+     },
+     {
+      "at": 1.94,
+      "x": 545,
+      "y": 1278.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 2.34,
+      "x": 545,
+      "y": 1218.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 2.74,
+      "x": 545,
+      "y": 1158.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 3.14,
+      "x": 545,
+      "y": 1098.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 3.54,
+      "x": 545,
+      "y": 1038.0,
+      "s": 1.8,
+      "dur": 0.4
+     }
+    ],
+    "perso": {
+     "x": 190,
+     "y": 680,
+     "s": 0.34,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "shock"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "spin",
+        "line": "hook"
+       },
+       "action": "thrown",
+       "dir": "left",
+       "dist": 120,
+       "dur": 1.0
+      }
+     ]
+    },
+    "steer_at": {
+     "word": "risk",
+     "line": "hook"
+    }
+   },
+   {
+    "at": {
+     "line": "objection",
+     "offset": -0.1
+    },
+    "kind": "personnage",
+    "paper": true,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "point",
+      "dir": "right"
+     },
+     {
+      "at": {
+       "word": "even",
+       "line": "objection"
+      },
+      "pose": "shock"
+     },
+     {
+      "at": {
+       "word": "drive",
+       "line": "objection"
+      },
+      "pose": "no"
+     }
+    ],
+    "bubble": [
+     {
+      "at": {
+       "word": "yes",
+       "line": "objection"
+      },
+      "out": {
+       "line": "objection",
+       "end": true,
+       "offset": 0.2
+      },
+      "text": "FWD?"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.1
+     },
+     {
+      "at": 0.05,
+      "x": 540,
+      "y": 860,
+      "s": 1.18,
+      "dur": 1.5
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "rain",
+    "tread": 0.08,
+    "speed": 700,
+    "rain": 1,
+    "plane_at": {
+     "word": "grip",
+     "line": "mecanisme"
+    },
+    "grip_at": {
+     "word": "first",
+     "line": "mecanisme",
+     "offset": 0.35
+    },
+    "label": "LESS GRIP",
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 960,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "worn",
+       "line": "mecanisme"
+      },
+      "x": 600,
+      "y": 1070,
+      "s": 1.7,
+      "dur": 1.6
+     }
+    ],
+    "perso": {
+     "s": 0.34,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "shock"
+      }
+     ]
+    }
+   },
+   {
+    "at": {
+     "line": "consequence",
+     "offset": -0.1
+    },
+    "kind": "top",
+    "weather": "rain",
+    "lanes": [
+     {
+      "x": 545,
+      "w": 460,
+      "mode": "abs"
+     }
+    ],
+    "speed": 150,
+    "y_start": 1400,
+    "y_obs": -2400,
+    "cam": [
+     {
+      "at": 8.92,
+      "x": 545,
+      "y": 1338,
+      "s": 1.8
+     },
+     {
+      "at": 8.93,
+      "x": 545,
+      "y": 1278.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 9.33,
+      "x": 545,
+      "y": 1218.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 9.73,
+      "x": 545,
+      "y": 1158.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 10.13,
+      "x": 545,
+      "y": 1098.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 10.53,
+      "x": 545,
+      "y": 1038.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 10.93,
+      "x": 545,
+      "y": 978.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 11.33,
+      "x": 545,
+      "y": 918.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 11.73,
+      "x": 545,
+      "y": 858.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 12.13,
+      "x": 545,
+      "y": 798.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 12.53,
+      "x": 545,
+      "y": 738.0,
+      "s": 1.8,
+      "dur": 0.4
+     }
+    ],
+    "perso": {
+     "x": 190,
+     "y": 680,
+     "s": 0.34,
+     "poses": [
+      {
+       "at": {
+        "word": "car",
+        "line": "consequence"
+       },
+       "pose": "dazed"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "slides",
+        "line": "consequence"
+       },
+       "action": "sweat",
+       "dur": 1.2
+      }
+     ]
+    },
+    "steer_at": {
+     "word": "sideways",
+     "line": "consequence",
+     "offset": -0.45
+    }
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "decor": "rainy",
+    "weather": "rain",
+    "no_lead": true,
+    "speed": 420,
+    "car_scale": 0.8,
+    "car_x": 140,
+    "t0": 0,
+    "cam": [
+     {
+      "at": 0,
+      "x": 460,
+      "y": 1250,
+      "s": 1.0
+     }
+    ],
+    "perso": {
+     "x": 190,
+     "y": 680,
+     "s": 0.34,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      },
+      {
+       "at": {
+        "word": "stable",
+        "line": "ligne"
+       },
+       "pose": "yes"
+      }
+     ]
+    }
+   },
+   {
+    "at": {
+     "line": "exception",
+     "offset": -0.1
+    },
+    "kind": "personnage",
+    "paper": true,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "wrench"
+     },
+     {
+      "at": {
+       "word": "check",
+       "line": "exception"
+      },
+      "pose": "think"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": 0.05,
+      "x": 540,
+      "y": 900,
+      "s": 1.1,
+      "dur": 2.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "fin",
+     "offset": -0.1
+    },
+    "kind": "phone",
+    "paper": true,
+    "send_at": {
+     "word": "replacing",
+     "line": "fin"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "fin"
+      },
+      "x": 540,
+      "y": 860,
+      "s": 1.1,
+      "dur": 1.2
+     }
+    ],
+    "perso": {
+     "s": 0.34,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "send"
+      }
+     ]
+    }
+   },
+   {
+    "at": {
+     "line": "fin",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "BETTER TREAD → REAR.\nCHECK YOUR CAR'S MANUAL.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk671_piano_horror_4-49s",
+   "peak_in_file": 16,
+   "peak_at": {
+    "word": "sideways",
+    "line": "consequence"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "sideways",
+    "line": "consequence",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 19.8,
+    "gain": 0.12
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "risk",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "gain": 0.35,
+    "file": "trans_tech_slide"
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "grip",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "sideways",
+     "line": "consequence",
+     "offset": -0.55
+    },
+    "gain": 0.35,
+    "file": "trans_tech_slide"
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "replacing",
+     "line": "fin",
+     "offset": 0.05
+    },
+    "gain": 0.45,
+    "file": "list_pops_whoosh_light_pop"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "sideways",
+     "line": "consequence",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "sideways",
+     "line": "consequence",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_fast_whoosh",
+    "at": {
+     "word": "worn",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "list_pops_whoosh_light_pop",
+    "at": {
+     "word": "replacing",
+     "line": "fin",
+     "offset": 0.05
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 23.96,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
