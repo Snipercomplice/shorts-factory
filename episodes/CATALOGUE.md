@@ -54,12 +54,12 @@ _Généré par `python3 tools/sujets.py --table` depuis `sujets/file_sujets.json
 
 | Rang | Sujet (id) | Type | S | E | D | I | H | Score | État | Raton laveur / remarque |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | The 3,000-mile oil change is a myth your dad still pays for (`oil3000`) | mythe_argent | 3 | 3 | 3 | 2 | 2 | 14 | ÉLIGIBLE | le raton verse fièrement de l'huile neuve tous les trois jours, l'huile lui gicle dessus et les billets s'envolent (splash oil) |
-| 2 | Driving school taught you 10 and 2. It can break your face. (`hands1002`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | À ESPACER | P6 trop proche des ép. ['coat'] |
-| 3 | Reclining your seat on a road trip is the most dangerous nap (`reclined`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | À ESPACER | P6 trop proche des ép. ['coat'] |
-| 4 | Your phone won't blow up the gas pump. Your jacket might. (`phonepump`) | danger_corps | 3 | 2 | 2 | 3 | 3 | 14 | À ESPACER | P6 trop proche des ép. [22] |
-| 5 | Hazard lights in the rain make you harder to read (`hazards`) | danger_corps | 2 | 3 | 3 | 3 | 2 | 14 | À ESPACER | P6 trop proche des ép. [21] |
-| 6 | Put gas in a diesel? Don't turn the key (`wrongfuel`) | usure_voiture | 2 | 3 | 2 | 3 | 3 | 13 | À ESPACER | P6 trop proche des ép. [22] |
+| 1 | Driving school taught you 10 and 2. It can break your face. (`hands1002`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | À ESPACER | P6 trop proche des ép. ['coat'] |
+| 2 | Reclining your seat on a road trip is the most dangerous nap (`reclined`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | À ESPACER | P6 trop proche des ép. ['coat'] |
+| 3 | Your phone won't blow up the gas pump. Your jacket might. (`phonepump`) | danger_corps | 3 | 2 | 2 | 3 | 3 | 14 | À ESPACER | P6 trop proche des ép. [22] |
+| 4 | Hazard lights in the rain make you harder to read (`hazards`) | danger_corps | 2 | 3 | 3 | 3 | 2 | 14 | À ESPACER | P6 trop proche des ép. [21] |
+| 5 | Put gas in a diesel? Don't turn the key (`wrongfuel`) | usure_voiture | 2 | 3 | 2 | 3 | 3 | 13 | À ESPACER | P6 trop proche des ép. [22] |
+| 6 | The 3,000-mile oil change is a myth your dad still pays for (`oil3000`) | mythe_argent | 3 | 3 | 3 | 2 | 2 | 14 | ATTEND SCÈNE | scène : oilchange (2/11) : la routine n'a pas pu montrer la vidange (ni bidon qui verse, ni gerbe d'huile lisible, ni huile propre jetée) ; juge planche 5 puis 6/10 ; épisode en_ep24_oil3000 prêt (texte 8/10, voix calée, découpage) à reprendre dès la scène dessinée |
 | 7 | Hot water on a frozen windshield: the crack you pay for (`windshield`) | usure_voiture | 2 | 3 | 3 | 3 | 3 | 14 | ATTEND SCÈNE | scène : windshield : pare-brise givré vu de face, eau qui fume, fissure qui court depuis un impact (`crack_at`) |
 | 8 | Driving with the tailgate down burns more gas (`tailgate`) | mythe_argent | 3 | 2 | 3 | 3 | 2 | 14 | ATTEND SCÈNE | scène : pickup : pickup de profil, bulle d'air qui tourne dans la benne, filets d'air, hayon qui s'ouvre (`tailgate_at`) |
 | 9 | Driving on empty is cooking your fuel pump (`lowfuel`) | usure_voiture | 2 | 3 | 3 | 2 | 2 | 12 | ATTEND SCÈNE | scène : tank : réservoir de voiture en coupe, pompe immergée qui chauffe quand le niveau baisse (`level_at`) |
@@ -70,7 +70,7 @@ Ce que nos stats disent des types de sujets :
 
 | Type | n | % regardé médian | partages ‰ médian | bonus |
 |---|---|---|---|---|
-| danger_corps | 5 | 61 % | 0.8 | +1 |
+| danger_corps | 6 | 56 % | 0.4 | +1 |
 | curiosite | 1 | 46 % | 0.0 | +0 |
 | mythe_argent | 5 | 44 % | 1.3 | +1 |
 | conseil_saison | 2 | 39 % | 0.8 | -1 |

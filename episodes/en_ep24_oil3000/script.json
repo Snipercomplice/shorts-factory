@@ -1,0 +1,63 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur"
+ },
+ "voice_style": "conteur",
+ "style": "flat2d : moteur en coupe (cutaway), le raton laveur verse fièrement de l'huile neuve et se la prend au visage (splash oil) pendant que les billets s'envolent ; flux de l'huile qui part à la vidange",
+ "title": "Is the 3,000-mile oil change wasting your money?",
+ "essai": "personnage",
+ "sujet_file": "oil3000",
+ "emotion": "étonnement",
+ "moteur": "paraître malin",
+ "fin": "explicite",
+ "ligne_cle": "Trust the manual, not the sticker.",
+ "image_choc": "dès 0 s, le raton laveur verse fièrement de l'huile neuve dans le moteur, l'huile lui gicle au visage (splash oil) et des billets s'envolent du bidon",
+ "objection": "« Changing it early can't hurt the engine! » Réponse dans la vidéo : changer trop tôt n'apporte aucune protection en plus (AAA : mythe, source en description).",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "You change your oil every 3,000 miles, like the sticker says."
+  },
+  {
+   "key": "personne",
+   "text": "The shop selling oil changes printed that little sticker."
+  },
+  {
+   "key": "mecanisme",
+   "text": "But modern oil lasts much longer, and your manual allows far more miles."
+  },
+  {
+   "key": "preuve",
+   "text": "So every extra change pours clean oil and money down the drain."
+  },
+  {
+   "key": "objection",
+   "text": "Changing it early buys your engine no extra protection."
+  },
+  {
+   "key": "ligne",
+   "text": "Trust the manual, not the sticker."
+  },
+  {
+   "key": "fin",
+   "text": "Send this to someone who still trusts that window sticker."
+  }
+ ],
+ "facts": [
+  "« your manual allows far more miles between changes » : AAA « Debunking Maintenance Myths » (https://www.aaa.com/autorepair/articles/debunking-maintenance-myths) : les progrès des moteurs et des huiles ont rendu la règle des 3 000 miles obsolète ; la plupart des constructeurs recommandent des intervalles de 5 000 à 7 500 miles, certains jusqu'à 10 000 et plus avec l'huile synthétique. Scientific American « Three Months, 3,000 Miles or Longer? » (https://www.scientificamerican.com/article/oil-change-truths).",
+  "« Changing it too early buys your engine no extra protection » : AAA « Debunking Maintenance Myths » range la vidange tous les 3 000 miles parmi les mythes (source citée en description, retirée de la voix sur P0 C2 du juge texte).",
+  "« printed by the shop selling the change » : l'autocollant de rappel collé sur le pare-brise est posé par le centre de vidange (Jiffy Lube, Valvoline…), pas par le constructeur ; CalRecycle « 3,000-mile myth » (campagne de Californie contre le gaspillage d'huile).",
+  "Pas de montant en dollars dit (prix d'une vidange variable, non vérifié à une source primaire) : la perte est montrée par les billets à l'image.",
+  "Juge sujet 2/11 : OK 9/10, grille S3 E3 D3 I2 H3 = 11 ; file sujets oil3000 14."
+ ],
+ "exceptions": "Conduite sévère (remorquage, trajets très courts par grand froid, poussière), moteurs anciens ou turbo : la notice peut demander un intervalle plus court ; c'est la notice ou l'indicateur de vie d'huile de la voiture qui fait foi, pas l'autocollant.",
+ "hooks": [
+  "You change your oil every 3,000 miles, like the sticker says."
+ ],
+ "description_question": "Do you still change your oil every 3,000 miles? Yes or no?",
+ "notes_montage": "0 s moteur en coupe : le raton verse fièrement l'huile (pride) puis splash oil, billets ; question-titre en note at 0. Personne : autocollant de pare-brise / station. Mécanisme : flow de l'huile propre qui tourne longtemps. Preuve : huile propre qui part à la vidange avec les billets. Ligne : personnage plein cadre. Fin : send.",
+ "texte_juge": "clarté tour 1 7/10 : P0 C1 7,500 retiré de la voix ; P0 C2 AAA retiré de la voix (en description) ; 2/11 raccourci de 14 mots (voix 32,6 s > 30 s YouTube) ; tour 3 (flash-lite 4/10) : P0 C2 « dad » retiré, la personne reste dans la fin"
+}
