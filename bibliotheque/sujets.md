@@ -10,6 +10,7 @@ Choisir quoi raconter. [← index](INDEX.md)
 | [Choisir des sujets vraiment forts](/mnt/project-files/recherche/sujets_forts_2026-11-01.md) | 1/11 : stats par type de sujet, portes mesurables, liste classée, critère de réussite |
 | [sujets/liste_30_sujets.md](../sujets/liste_30_sujets.md) | réserve des 30 sujets « comment marche une voiture » (19/10), chiffres « à vérifier » ; copie [projet](/mnt/project-files/sujets/liste_30_sujets.md) |
 | [Choisir des sujets qu'on a envie de partager](/mnt/project-files/recherche/sujets_partage_2026-10-29.md) | origine de la grille surprise / enjeu / destinataire / une image (29/10) |
+| [Radar du 2/11](../recherche/radar/2026-11-02.md) | relevé hebdo suivant (`tools/radar.py`) |
 | [Radar des tendances](../recherche/radar/2026-10-29.md) | relevé hebdo des 12 chaînes suivies (`tools/radar.py`, chaque lundi) ; copie [projet](/mnt/project-files/recherche/radar/2026-10-29.md) |
 | [Radar du 1/11](../recherche/radar/2026-11-01.md) | 1er relevé avec la section 0 « recettes » : chaînes virales en permanence (médiane la plus haute) et leurs Shorts les plus vus ; .json lu par `tools/veille.py` |
 | [Outliers YouTube Shorts auto EN](/mnt/project-files/recherche/outliers_auto_2026-10-20.md) | chaînes et formats qui sortent du lot (`tools/outliers.py`, 20/10) |
