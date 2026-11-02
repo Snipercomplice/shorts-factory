@@ -26,6 +26,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | faire le plein, payer au compteur, le carburant qui vient de la cuve enterrée, la chaleur de l'après-midi | `station` | station-service en coupe : auvent, pompe à gauche, voiture crème, cuve orange sous le sol, pistolet et compteur $ |
 | rouler sous la pluie, évacuer l'eau, glisser sur l'eau (aquaplaning), reprendre le contact | `rain` | gros plan de profil du pneu avant sur route mouillée, pluie penchée, jets dans les rainures, coin d'eau qui soulève le pneu |
 | le liquide transmet la pression, les freins chauffent, le liquide bout, la pédale s'enfonce sans freiner | `brakefluid` | schéma : pédale → maître-cylindre → conduite → étrier orange sur le disque ; disque qui rougit, bulles de vapeur qui remontent la conduite, pédale contre le tablier |
+| vidanger : verser l'huile neuve, l'huile qui part au bac par le bouchon de vidange, l'argent qui part avec | `oilchange` | garage, avant de voiture capot levé, moteur en coupe, carter d'huile, bac au sol ; le raton sur un marchepied verse le bidon (pose `pour`), billets $ qui tombent dans le bac |
 | suivre une voiture de nuit, ne pas la voir (feux arrière éteints, feux de jour à l'avant), la découvrir trop tard, freiner | `rear` | vue arrière de nuit, route en perspective, silhouette noire, feux arrière on/off, lueur des DRL devant, feux stop |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
 | faire l'erreur et la subir : glisser et tomber, se faire noircir de fumée, éclabousser, projeter contre le siège, suer de panique, frimer puis se dégonfler ; regarder le spectateur, montrer, douter, envoyer | `personnage` | le héros muet plein cadre : raton laveur mécano « UH » (1/11), poses nommées + `actions` comiques, bulle « ? » / « ! » ; sur tout autre plan : `perso` DANS la scène (`in_scene`, à l'échelle du décor) ou en médaillon (voir §4) |
@@ -178,6 +179,17 @@ s'écrasent, plus de pression (`sink_label` « TO THE FLOOR », y 380, remplace 
 (« 400°F », à gauche du disque). `paper: true` conseillé (schéma) ; nuit et jour vérifiés. Cadrer `x 540 y 900 s 1,0` (tout),
 `x 700 y 800 s 1,5` (les bulles). Ne bouge pas seul : deux clés de caméra.
 
+### `oilchange` : vidange (2/11, ép. 24)
+Garage (mur à panneau perforé, sol y 1300), avant de voiture crème capot levé, baie ouverte : couvre-culasse, bloc, carter en coupe
+(huile visible, niveau `level` keys 0-1, 0,6), bouchon de remplissage orange (570, 790), bouchon de vidange (660, 1132), bac au sol
+x 560-760, roue décorative (880, 1200). `pour_at` : bouchon de remplissage ôté, le niveau du carter monte ; le filet vient du bidon
+du personnage : `perso` `in_scene` x 200, **y 1150** (sur le marchepied orange, `stool` par défaut), s 0,5, pose **`pour`**,
+`pour_len` 150 (unités locales) → le filet tombe dans le goulot. `drain_at` : le bouchon de vidange tombe, filet d'huile dans le
+bac, billets orange `$` qui tombent avec (`money`, défaut true), `bucket_label` (« STILL CLEAN », (560, 1360), 0,6 s après) ;
+`dirty` keys 0 dorée → 1 noire ; `label` + `label_at` (orange, y 380). Gag : `splash` `liquid: "gold"` (huile neuve) dir right.
+Plan de vidange : `stool: false`, personnage au sol x 360 s 0,42, `slip` dir left. Cadrer `x 420 y 840 s 1,35` (versement),
+`x 560 y 1170 s 1,45` (vidange, garde « STILL CLEAN » hors bande droite), `x 540 y 1000 s 1,0` (tout). Jour (`day`) et nuit.
+
 ### `personnage` : le héros muet, raton laveur mécano « UH » (1/11 ; actions comiques 1/11 soir)
 h (1/11) : « on ajoutera un perso 2D pour créer un lien » ; puis (16:13Z, carte « Héros muet, gestes drôles ») : « soit il fait
 plus de gestes drôles, soit il parle, pas un entre-deux » → **muet, voix Kore hors champ, gestes**. Écart au viral du 1/11 :
@@ -191,7 +203,7 @@ reste à ce qui coûte). Il cligne, respire, la queue bouge : jamais figé. La b
 (secoue la tête), `yes` (hoche, rictus), `wrench` (clé à molette, clin d'œil), `facepalm`, `send` (téléphone tendu), `cheer`
 (bras en l'air) ; comiques : `hips` (fier, mains sur les hanches, menton levé, yeux fermés), `slump` (dégonflé, bras pendants,
 oreilles basses), `panic` (mains aux joues, pupilles minuscules, bouche en vague, tremble), `dazed` (sonné, étoiles), `grit`
-(dents serrées). `bubble` `[{at, out, text}]` : « ? », « ! » ou 1-2 mots ≤ 10 caractères.
+(dents serrées), `pour` (2/11 : bidon d'huile tenu haut, penché, filet doré de `pour_len` unités, 430). `bubble` `[{at, out, text}]` : « ? », « ! » ou 1-2 mots ≤ 10 caractères.
 
 **Actions** `[{at, action, dur, dir, dist, liquid, fail_at}]` : le corps et des effets dessinés dans le temps, par-dessus
 les poses ; après `dur`, retour à la pose en 0,45 s. C'est là que le héros **subit** :

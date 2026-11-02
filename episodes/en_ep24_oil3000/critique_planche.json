@@ -1,51 +1,40 @@
 {
- "ok": false,
- "note_sur_10": 6,
+ "ok": true,
+ "note_sur_10": 9,
  "non_examine": [
-  "sound quality and exact timing synchronization",
-  "smoothness of the 2D animations between frames"
+  "synchronisation labiale exacte",
+  "fluidité de l'animation de l'huile",
+  "qualité de la musique de fond",
+  "exactitude des données constructeurs par modèle"
  ],
- "ecart_reference": "Top viral shorts use higher contrast typography and clearer character expressions on the first frame to maximize 0.5s retention.",
+ "ecart_reference": "L'utilisation de zooms dynamiques (push-in) sur le graphique au plan 5 pour accentuer visuellement l'écart entre le mythe et la réalité, comme pratiqué par les meilleurs créateurs de motion design éducatif.",
  "prevision": {
-  "pct_regarde": 52,
-  "partages_pm": 3.5
+  "pct_regarde": 65,
+  "partages_pm": 14
  },
- "p0": [
-  {
-   "plan": 1,
-   "probleme": "Le texte incrusté en bas chevauche la zone sûre et le sous-titre de la plateforme.",
-   "correction": "Remonter le texte principal et le sous-titre pour respecter la zone sûre verticale.",
-   "cible": "texte"
-  }
- ],
+ "p0": [],
  "p1": [
   {
-   "plan": 4,
-   "probleme": "Le graphique montre bien la courbe mais l'élément orange (le coût) manque de visibilité immédiate.",
-   "correction": "Augmenter le contraste de la courbe orange pour indiquer plus clairement la perte financière.",
-   "cible": "scene"
-  },
-  {
-   "plan": 7,
-   "probleme": "La distinction entre le manuel et l'autocollant pourrait être plus percutante visuellement pour appuyer la ligne clé.",
-   "correction": "Mettre en avant un pictogramme de manuel ouvert plus explicite face au sticker barré.",
+   "plan": 8,
+   "probleme": "L'image de la voiture sur la route est un peu générique et perd la tension dramatique de l'argent gaspillé.",
+   "correction": "Ajouter une icône de 'bouclier' ou de 'check' sur le moteur pour illustrer visuellement l'absence de protection supplémentaire mentionnée par la voix.",
    "cible": "scene"
   }
  ],
  "manques": [
-  "Une animation plus marquée du raton laveur subissant l'éclaboussure d'huile dès les premières secondes pour accentuer l'effet comique."
+  "Une transition plus marquée (bruitage de 'ca-ching' ou visuel de billets) au moment où l'huile est versée au plan 1 pour lier immédiatement l'huile à l'argent."
  ],
  "points_forts": [
-  "Sujet universel touchant au portefeuille de chaque conducteur.",
-  "Fil rouge clair avec le raton laveur et l'huile moteur.",
-  "Courbe explicite dans le plan mécanisme facilitant la compréhension rapide."
+  "Le gag de l'éclaboussure au plan 2 arrive très tôt (2.3s), remplissant parfaitement le critère de rétention par l'humour/échec.",
+  "Le graphique du plan 5 est extrêmement lisible, même sur petit écran.",
+  "Le fil rouge de l'argent qui tombe dans le bac de vidange est une métaphore visuelle puissante et claire."
  ],
  "drole": 1,
  "_meta": {
-  "modele": "gemini-3.5-flash-lite",
+  "modele": "gemini-3-flash-preview",
   "media": "/mnt/project-files/videos/en_ep24_oil3000/planche.png",
-  "secondes": 46.9,
-  "tokens_gemini": 4316,
-  "date": "2026-11-02T07:05:10Z"
+  "secondes": 138.9,
+  "tokens_gemini": 7778,
+  "date": "2026-11-02T18:14:50Z"
  }
 }
