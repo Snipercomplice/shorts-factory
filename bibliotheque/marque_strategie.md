@@ -17,6 +17,7 @@
 |---|---|
 | [Croissance et monétisation](/mnt/project-files/strategie/croissance_monetisation.html) | page de stratégie de croissance |
 | [Bilan à 2 semaines](/mnt/project-files/strategie/bilan_2_semaines.md) | critères de jugement fixés d'avance |
+| [Réponse aux objections de l'ami (2/11 soir)](/mnt/project-files/audit/reponse_objections_2026-11-02.md) ([PDF](/mnt/project-files/audit/reponse_objections_2026-11-02.pdf)) | avis contradictoire sur ses 7 arbitrages, puissance des tests à notre volume, plan de 14 jours à une variable, écart 42,6 k / 39,6 k ; rien appliqué sans h |
 | [Audit complet (2/11)](/mnt/project-files/audit/audit_complet_2026-11-02.md) ([PDF](/mnt/project-files/audit/audit_complet_2026-11-02.pdf)) | à envoyer à un regard extérieur (ami de h, après les ép. 22-24) : architecture, stats par épisode, règles, erreurs corrigées, coûts, projets, réponses à ses 3 questions, questions ouvertes ; remplace l'audit du 29/10 pour un lecteur externe |
 | [Audit du workflow (29/10)](/mnt/project-files/audit/audit_workflow_2026-10-29.md) | dossier autonome pour un auditeur externe : stratégie, pipeline, coûts |
 | [Générateurs IA, niches, monétisation, plan 2e chaîne](/mnt/project-files/recherche/generateurs_ia_monetisation_2026-11-01.md) | 2-6 $/Short par API (Veo Lite, Kling, Hailuo, Seedance), tous commerciaux ; médianes de 24 chaînes IA : 2 > 1 M, 13 < 600 vues ; RPM Shorts 0,02-1,48 $, YPP 10 M→20 M/90 j ; espérance 2e chaîne ≈ −2 400 $/an : pas de 2e chaîne, viser FB CMP + vidéo longue (1/11) |
