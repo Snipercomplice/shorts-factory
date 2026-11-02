@@ -21,8 +21,10 @@ mise en ligne. Chaque outil a son usage détaillé en tête de fichier ; les num
 
 ```bash
 cp -r episodes_fr/_gabarit episodes_fr/<id>              # script.json, sources.md, publication.json, prononciation.json, decoupage/c1.json
+python3 tools/texte_long.py episodes_fr/<id>              # texte.txt (une phrase par ligne, « :: » images) → script.json
 python3 tools/check_script.py --long episodes_fr/<id>    # 2.1-2.10, 2.13, 2.14 (persona interdite, conseil attribué)
 python3 tools/lint_sources.py episodes_fr/<id>           # 1.2, 1.3, 5.6 : chaque nombre dit est sourcé, exact = 2 sites
+python3 tools/juge_texte_long.py episodes_fr/<id>        # 2.11 : clarté par chapitre + contradicteur, 2 tours (signaux répétés)
 python3 tools/long_lib.py episodes_fr/<id>               # aperçu : mots et durée estimée par chapitre
 ```
 

@@ -2,25 +2,1558 @@
  "id": "fr_long_01_monoxyde",
  "lang": "fr",
  "format": "long",
- "note": "Gabarit du texte long (tools/long_lib.py). Copier le dossier en episodes_fr/<id>/, remplir, puis : python3 tools/check_script.py --long episodes_fr/<id> et python3 tools/lint_sources.py episodes_fr/<id>. Une phrase = une clé ; `|` coupe l'image (colonne image = `images`, une par segment, \"=\" pour garder l'image d'avant).",
+ "note": "Épisode 1 de la chaîne FR. Source lisible : texte.txt (python3 tools/texte_long.py episodes_fr/fr_long_01_monoxyde). Plan : plan.md ; sources : sources.md.",
  "adresse": "tu",
- "ouverture": {"consequence": "c1p1s1", "promesse": "c1p1s2"},
- "boucle": {"question": "La question dont la réponse n'arrive qu'au dernier chapitre ?", "ouverte": "c1p1s3", "rappel": "<clé vers la moitié>", "fermee": "<clé du dernier chapitre>"},
- "relances": ["<clé vers 3:00>", "<clé vers 6:00>", "<toutes les 2-3 min ensuite>"],
- "ligne_cle": "<clé de la phrase à retenir, dans le dernier chapitre>",
- "originalite": ["exemple daté et sourcé, propre à la France ou à la Belgique", "calcul fait pour le spectateur", "position tranchée sur la croyance"],
- "nombres_libres": {"deux": "« deux gestes » : un compte, pas une statistique"},
- "autorites": [],
+ "ouverture": {
+  "consequence": "c1p1s1",
+  "promesse": "c1p1s6"
+ },
+ "boucle": {
+  "question": "Pourquoi un appareil qui marche bien depuis des années peut devenir dangereux en une seule nuit ?",
+  "ouverte": "c1p3s2",
+  "rappel": "c5p1s2",
+  "fermee": "c7p3s4"
+ },
+ "relances": [
+  "c2p2s6",
+  "c3p2s4",
+  "c4p2s1",
+  "c5p2s2",
+  "c5p3s6",
+  "c6p2s2",
+  "c7p1s3"
+ ],
+ "ligne_cle": "c7p3s7",
+ "originalite": [
+  "La confusion odeur de gaz / monoxyde expliquée par la règle belge : l'odeur ajoutée « doit disparaître à la combustion du gaz » (Synergrid G5/32, arrêté royal du 28/6/1971)",
+  "La croyance chiffrée : environ un quart des personnes interrogées en PACA pensent être alertées par l'odeur (ARS PACA, baromètre 2017)",
+  "Position tranchée : boucher une grille d'aération pour garder la chaleur retire l'air dont la flamme a besoin (SpF : pièce calfeutrée, entrée d'air bouchée)",
+  "France et Belgique côte à côte : numéros d'urgence (15, 18, 112 ; Belgique 100 ou 112)"
+ ],
+ "nombres_libres": {
+  "quatre": "« quatre gestes » : un compte de la liste de Santé publique France, pas une statistique",
+  "quinze": "numéro d'urgence (Samu), pas une statistique (source S16)",
+  "dix-huit": "numéro d'urgence (pompiers), pas une statistique (source S16)",
+  "cent douze": "numéro d'urgence européen, pas une statistique (sources S16, S18)",
+  "cent": "numéro d'urgence belge, pas une statistique (source S18)"
+ },
+ "autorites": [
+  "l'ARS",
+  "Santé publique France",
+  "l'INRS",
+  "Service-Public",
+  "le gouvernement",
+  "le Centre Antipoisons"
+ ],
  "chapitres": [
-  {"id": "c1", "titre": "La question du chapitre ?", "image_mecanisme": "ce qu'on voit du mécanisme", "decor": "lieu, moment, saison", "revelation": "c1p2s1",
-   "musique": "music_mk168_staring_at_the_night_sky",
+  {
+   "id": "c1",
+   "titre": "Pourquoi toute une famille croit avoir la grippe le même soir ?",
+   "image_mecanisme": "maison en coupe, fenêtres fermées, une famille qui se tient la tête, le chien couché",
+   "decor": "salon d'une maison, soir de janvier",
    "paragraphes": [
-    {"id": "c1p1", "profil": "recit", "phrases": [
-     {"key": "c1p1s1", "text": "La conséquence | montrée et dite | dès la première phrase.", "images": ["plan 1", "plan 2", "plan 3"]},
-     {"key": "c1p1s2", "text": "La promesse | en une seule phrase.", "images": ["plan 4", "plan 5"]},
-     {"key": "c1p1s3", "text": "La grande question | ouverte avant quatre-vingt-dix secondes ?", "images": ["plan 6", "plan 7"]}]},
-    {"id": "c1p2", "profil": "revelation", "phrases": [
-     {"key": "c1p2s1", "text": "La mini-révélation du chapitre, avec son image propre.", "images": ["plan 8"]},
-     {"key": "c1p2s2", "text": "Mais un pont vers la question du chapitre suivant.", "images": ["plan 9"], "conseil": false}]}]}
+    {
+     "id": "c1p1",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c1p1s1",
+       "text": "Un soir de janvier, | toute une famille | a mal à la tête.",
+       "images": [
+        "maison en coupe, nuit d'hiver",
+        "famille au salon",
+        "mains sur les tempes"
+       ]
+      },
+      {
+       "key": "c1p1s2",
+       "text": "Et s'ils vont se coucher | sans comprendre, | ils risquent | de ne pas se réveiller.",
+       "images": [
+        "lumières qui s'éteignent",
+        "escalier vers les chambres",
+        "chambre sombre",
+        "réveil qui tourne"
+       ]
+      },
+      {
+       "key": "c1p1s3",
+       "text": "Ce soir-là, | tout le monde croit | à une grippe.",
+       "images": [
+        "canapé, plaid",
+        "thermomètre",
+        "boîte de mouchoirs"
+       ]
+      },
+      {
+       "key": "c1p1s4",
+       "text": "Ils ont la tête | qui serre, | la nausée, | et une grande fatigue.",
+       "images": [
+        "gros plan du père",
+        "mains qui serrent les tempes",
+        "la mère, main sur le ventre",
+        "la fille qui bâille"
+       ]
+      },
+      {
+       "key": "c1p1s5",
+       "text": "Même le chien | reste couché | dans son panier.",
+       "images": [
+        "panier du chien",
+        "le chien ne lève pas la tête",
+        "="
+       ]
+      },
+      {
+       "key": "c1p1s6",
+       "text": "À la fin, | tu sauras reconnaître ce piège, | et comment l'empêcher | chez toi.",
+       "images": [
+        "titre de la vidéo sur la maison",
+        "loupe sur la maison",
+        "grille d'aération",
+        "porte d'entrée"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c1p2",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c1p2s1",
+       "text": "La télé tourne encore, | mais personne | ne la regarde vraiment.",
+       "images": [
+        "télé allumée",
+        "famille affalée",
+        "regards dans le vide"
+       ]
+      },
+      {
+       "key": "c1p2s2",
+       "text": "Dehors, il fait un froid sec, | et toutes les fenêtres sont fermées | depuis le début de l'après-midi.",
+       "images": [
+        "rue gelée",
+        "fenêtres closes, buée",
+        "horloge de l'après-midi"
+       ]
+      },
+      {
+       "key": "c1p2s3",
+       "text": "Dans la cuisine, | la chaudière ronronne comme tous les soirs.",
+       "images": [
+        "cuisine en coupe",
+        "chaudière murale, flamme bleue dans le hublot"
+       ]
+      },
+      {
+       "key": "c1p2s4",
+       "text": "Elle est là depuis des années, | et n'a jamais posé le moindre problème.",
+       "images": [
+        "chaudière neuve dans un carton, image d'archive",
+        "calendrier qui défile"
+       ]
+      },
+      {
+       "key": "c1p2s5",
+       "text": "Au-dessus de la fenêtre, | une petite grille laisse passer l'air froid.",
+       "images": [
+        "fenêtre de la cuisine",
+        "grille d'aération, flocons qui entrent"
+       ]
+      },
+      {
+       "key": "c1p2s6",
+       "text": "Alors quelqu'un l'a bouchée | avec du ruban adhésif, | pour garder la chaleur.",
+       "images": [
+        "main qui colle le ruban",
+        "grille couverte de ruban",
+        "thermostat qui monte"
+       ]
+      },
+      {
+       "key": "c1p2s7",
+       "text": "Personne n'a fait le lien, | et c'est normal, | parce que rien ne se voit, | rien ne s'entend, | et rien ne se sent.",
+       "images": [
+        "famille au salon, chaudière au fond",
+        "haussement d'épaules",
+        "air de la pièce, rien de visible",
+        "oreille, silence",
+        "nez qui renifle, rien"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c1p3",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c1p3s1",
+       "text": "Ce qui rend cette famille malade, | c'est le monoxyde de carbone, | un gaz sans odeur | qui sort des appareils qui brûlent mal.",
+       "images": [
+        "air de la pièce, particules invisibles qui apparaissent en surbrillance",
+        "titre « monoxyde de carbone »",
+        "nez immobile",
+        "chaudière, poêle, chauffe-eau, flamme qui vacille"
+       ]
+      },
+      {
+       "key": "c1p3s2",
+       "text": "Et à la fin, | on verra pourquoi un appareil qui marche bien depuis des années | peut devenir dangereux | en une seule nuit.",
+       "images": [
+        "fondu au noir",
+        "chaudière qui ronronne",
+        "même chaudière, ombre menaçante",
+        "lune à la fenêtre"
+       ]
+      },
+      {
+       "key": "c1p3s3",
+       "text": "Mais d'abord, | une idée que presque tout le monde partage, | et qui mérite qu'on s'y arrête : | s'il y avait du gaz, | on le sentirait forcément.",
+       "images": [
+        "titre du chapitre suivant",
+        "foule de silhouettes",
+        "loupe",
+        "tuyau de gaz",
+        "nez qui renifle"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c1p3s1",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c2",
+   "titre": "Pourquoi ton nez ne peut rien contre ce gaz ?",
+   "image_mecanisme": "tuyau de gaz : l'odorisant entre, le nez réagit ; flamme : le monoxyde sort sans odeur, le nez ne réagit pas",
+   "decor": "réseau de gaz sous la rue, puis cuisine en gros plan",
+   "paragraphes": [
+    {
+     "id": "c2p1",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c2p1s1",
+       "text": "Alors, est-ce que tu le sentirais, | toi, | s'il y avait un problème chez toi ?",
+       "images": [
+        "nez en gros plan",
+        "spectateur face caméra, silhouette",
+        "maison en coupe"
+       ]
+      },
+      {
+       "key": "c2p1s2",
+       "text": "Beaucoup de gens | en sont persuadés.",
+       "images": [
+        "foule de silhouettes",
+        "bulles « je le sentirais »"
+       ]
+      },
+      {
+       "key": "c2p1s3",
+       "text": "Selon l'ARS de Provence-Alpes-Côte d'Azur, | environ un quart des personnes interrogées dans la région | pensent qu'elles seraient alertées par l'odeur.",
+       "images": [
+        "carte de la région",
+        "quatre silhouettes, une qui s'allume",
+        "bulle avec un nez"
+       ]
+      },
+      {
+       "key": "c2p1s4",
+       "text": "C'est-à-dire qu'elles comptent sur leur nez | pour les protéger.",
+       "images": [
+        "silhouette qui montre son nez",
+        "bouclier dessiné autour du nez"
+       ]
+      },
+      {
+       "key": "c2p1s5",
+       "text": "Et on comprend pourquoi, | car l'odeur du gaz, | tout le monde la connaît.",
+       "images": [
+        "cuisine",
+        "plaque de cuisson qui siffle",
+        "grimace devant l'odeur"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c2p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c2p2s1",
+       "text": "Cette odeur d'œuf pourri, | dans une cuisine, | sert de signal d'alarme.",
+       "images": [
+        "œuf",
+        "cuisine",
+        "voyant rouge"
+       ]
+      },
+      {
+       "key": "c2p2s2",
+       "text": "Le gaz qui arrive par les tuyaux, | on lui ajoute cette odeur exprès, | pour qu'une fuite se remarque tout de suite.",
+       "images": [
+        "réseau de gaz sous la rue",
+        "goutte d'odorisant qui tombe dans le tuyau",
+        "fuite, nuage odorant, nez qui réagit"
+       ]
+      },
+      {
+       "key": "c2p2s3",
+       "text": "En Belgique, | c'est même écrit noir sur blanc | dans la réglementation du gaz.",
+       "images": [
+        "drapeau belge",
+        "texte réglementaire",
+        "tuyau jaune du gaz"
+       ]
+      },
+      {
+       "key": "c2p2s4",
+       "text": "Le gaz distribué | doit sentir assez fort | pour qu'on repère les fuites à l'odeur.",
+       "images": [
+        "tuyau",
+        "odeur qui monte",
+        "nez"
+       ]
+      },
+      {
+       "key": "c2p2s5",
+       "text": "Et le même texte ajoute un détail | qui change tout.",
+       "images": [
+        "texte réglementaire",
+        "loupe sur une ligne"
+       ]
+      },
+      {
+       "key": "c2p2s6",
+       "text": "Cette odeur | doit disparaître | quand le gaz brûle.",
+       "images": [
+        "odeur dans le tuyau",
+        "flamme bleue",
+        "l'odeur s'efface"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c2p3",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c2p3s1",
+       "text": "Autrement dit, | l'odeur te protège d'une fuite, | avant que le gaz ne brûle.",
+       "images": [
+        "fuite",
+        "nez qui réagit, coche verte",
+        "flamme"
+       ]
+      },
+      {
+       "key": "c2p3s2",
+       "text": "Mais le monoxyde de carbone, lui, | n'existe pas encore à ce moment-là.",
+       "images": [
+        "molécule de monoxyde en gris",
+        "tuyau sans monoxyde"
+       ]
+      },
+      {
+       "key": "c2p3s3",
+       "text": "Il naît dans la flamme, | pendant que le gaz brûle, | donc au moment où l'odeur disparaît.",
+       "images": [
+        "flamme",
+        "molécule qui sort de la flamme",
+        "nez immobile"
+       ]
+      },
+      {
+       "key": "c2p3s4",
+       "text": "Personne ne peut lui ajouter de parfum, | puisqu'il se fabrique | chez toi, | dans ton appareil.",
+       "images": [
+        "flacon d'odorisant barré",
+        "chaudière",
+        "maison",
+        "flamme dans le hublot"
+       ]
+      },
+      {
+       "key": "c2p3s5",
+       "text": "Santé publique France le décrit ainsi : | un gaz incolore, inodore, | sans saveur et non irritant.",
+       "images": [
+        "logo neutre, citation",
+        "verre d'air transparent",
+        "nez et langue sans réaction"
+       ]
+      },
+      {
+       "key": "c2p3s6",
+       "text": "Il ne pique pas les yeux, | il ne fait pas tousser, | et il ne sent rien du tout.",
+       "images": [
+        "œil calme",
+        "gorge calme",
+        "nez calme"
+       ]
+      },
+      {
+       "key": "c2p3s7",
+       "text": "Avec un feu de bois, | on sent bien la fumée, | mais cette odeur vient d'autres produits de la combustion.",
+       "images": [
+        "cheminée",
+        "fumée",
+        "molécules variées, le monoxyde en gris sans odeur"
+       ]
+      },
+      {
+       "key": "c2p3s8",
+       "text": "D'après l'Institut royal météorologique belge, | cette odeur permet parfois, au mieux, | de soupçonner sa présence.",
+       "images": [
+        "citation",
+        "nez qui hésite",
+        "point d'interrogation"
+       ]
+      },
+      {
+       "key": "c2p3s9",
+       "text": "Ton nez, | face à ce gaz, | ne peut tout simplement rien.",
+       "images": [
+        "nez",
+        "molécules qui passent devant",
+        "nez immobile"
+       ]
+      },
+      {
+       "key": "c2p3s10",
+       "text": "Alors il reste à savoir d'où sort ce gaz | que personne ne sent.",
+       "images": [
+        "flamme",
+        "nez immobile"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c2p3s4",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c3",
+   "titre": "Comment une flamme fabrique un poison ?",
+   "image_mecanisme": "flamme qui respire ; on lui retire l'air, des molécules à un seul oxygène sortent",
+   "decor": "table d'atelier, lumière chaude, bougie et verre",
+   "paragraphes": [
+    {
+     "id": "c3p1",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c3p1s1",
+       "text": "Alors, le monoxyde de carbone, | il sort d'où, | exactement ?",
+       "images": [
+        "chaudière",
+        "poêle",
+        "point d'interrogation"
+       ]
+      },
+      {
+       "key": "c3p1s2",
+       "text": "Pour le comprendre, | il suffit de regarder une simple flamme.",
+       "images": [
+        "atelier",
+        "bougie allumée"
+       ]
+      },
+      {
+       "key": "c3p1s3",
+       "text": "Une flamme, | c'est un feu qui respire.",
+       "images": [
+        "flamme",
+        "flèches d'air qui entrent"
+       ]
+      },
+      {
+       "key": "c3p1s4",
+       "text": "Elle avale l'oxygène de l'air, | et elle l'accroche au carbone | du gaz, du bois ou du fioul.",
+       "images": [
+        "oxygène qui entre",
+        "carbone et oxygène qui s'accrochent",
+        "bûche, bidon, tuyau"
+       ]
+      },
+      {
+       "key": "c3p1s5",
+       "text": "Quand elle a assez d'air, | chaque carbone repart bien chargé en oxygène.",
+       "images": [
+        "flamme bleue",
+        "molécule carbone + deux oxygènes"
+       ]
+      },
+      {
+       "key": "c3p1s6",
+       "text": "Ça donne du dioxyde de carbone, | le gaz qu'on rejette en respirant.",
+       "images": [
+        "molécule étiquetée",
+        "personne qui expire"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c3p2",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c3p2s1",
+       "text": "Mais quand l'air vient à manquer, | la flamme fait les choses à moitié.",
+       "images": [
+        "verre qui descend sur la bougie",
+        "flamme qui faiblit"
+       ]
+      },
+      {
+       "key": "c3p2s2",
+       "text": "Le carbone repart | avec un seul oxygène, au lieu d'une paire : | c'est le monoxyde de carbone.",
+       "images": [
+        "molécule carbone + un oxygène",
+        "=",
+        "étiquette « monoxyde de carbone »"
+       ]
+      },
+      {
+       "key": "c3p2s3",
+       "text": "C'est tout le sens de son nom : | mono, comme un seul, | et oxyde, pour l'oxygène.",
+       "images": [
+        "titre « monoxyde »",
+        "« mono » surligné",
+        "« oxyde » surligné, molécule"
+       ]
+      },
+      {
+       "key": "c3p2s4",
+       "text": "Quand on pose un verre | sur une bougie, | la flamme faiblit, | fume, | puis s'éteint.",
+       "images": [
+        "verre qui descend",
+        "verre posé sur la bougie",
+        "flamme qui faiblit",
+        "fumée",
+        "mèche éteinte"
+       ]
+      },
+      {
+       "key": "c3p2s5",
+       "text": "Juste avant de s'éteindre, | elle brûle mal, | et c'est là qu'elle fabrique du monoxyde.",
+       "images": [
+        "flamme jaune et basse",
+        "fumée",
+        "molécules à un seul oxygène qui sortent"
+       ]
+      },
+      {
+       "key": "c3p2s6",
+       "text": "Dans une maison, | un appareil qui manque d'air | peut faire la même chose, | pendant des heures.",
+       "images": [
+        "maison en coupe",
+        "chaudière",
+        "flamme basse dans le hublot",
+        "horloge qui tourne"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c3p3",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c3p3s1",
+       "text": "Et ça vaut pour tous les combustibles : | gaz naturel, bois, charbon, fioul, | butane, propane, | essence ou pétrole.",
+       "images": [
+        "étagère de combustibles",
+        "tuyau, bûche, charbon, bidon",
+        "bouteille de gaz",
+        "jerrican"
+       ]
+      },
+      {
+       "key": "c3p3s2",
+       "text": "Ça concerne donc la chaudière, | le chauffe-eau, | le poêle et la cheminée.",
+       "images": [
+        "chaudière",
+        "chauffe-eau",
+        "poêle et cheminée"
+       ]
+      },
+      {
+       "key": "c3p3s3",
+       "text": "Et aussi le groupe électrogène, | ou le moteur d'une voiture | qui tourne dans un garage.",
+       "images": [
+        "groupe électrogène",
+        "voiture",
+        "garage fermé"
+       ]
+      },
+      {
+       "key": "c3p3s4",
+       "text": "Tout ce qui brûle | peut en produire, | à condition de manquer d'air.",
+       "images": [
+        "rangée d'appareils",
+        "flamme",
+        "flèche d'air barrée"
+       ]
+      },
+      {
+       "key": "c3p3s5",
+       "text": "Un radiateur électrique, lui, | n'en produit pas, | puisqu'il ne brûle rien.",
+       "images": [
+        "radiateur électrique",
+        "coche verte",
+        "pas de flamme"
+       ]
+      },
+      {
+       "key": "c3p3s6",
+       "text": "Et une fois produit, | il ne monte pas au plafond, | comme on le croit souvent.",
+       "images": [
+        "chaudière",
+        "fumée qui monte, barrée",
+        "plafond"
+       ]
+      },
+      {
+       "key": "c3p3s7",
+       "text": "Il pèse à peu près le même poids que l'air, | et se répand dans tout le logement, | du sol au plafond.",
+       "images": [
+        "balance air et monoxyde à l'équilibre",
+        "maison en coupe qui se remplit d'un voile",
+        "voile du sol au plafond"
+       ]
+      },
+      {
+       "key": "c3p3s8",
+       "text": "Le danger naît donc au moment où ça brûle, | et il dépend d'une seule chose : | l'air qui arrive à la flamme.",
+       "images": [
+        "flamme",
+        "balance",
+        "flèches d'air"
+       ]
+      },
+      {
+       "key": "c3p3s9",
+       "text": "Mais une molécule de plus dans l'air, | on se demande bien ce qu'elle peut faire | à un corps humain.",
+       "images": [
+        "molécule",
+        "silhouette humaine",
+        "cœur qui bat"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c3p2s3",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c4",
+   "titre": "Que fait ce gaz une fois dans ton sang ?",
+   "image_mecanisme": "globule rouge en navette : l'oxygène monte et descend, le monoxyde s'assoit et ne repart plus",
+   "decor": "intérieur du corps stylisé, vaisseaux rouges",
+   "paragraphes": [
+    {
+     "id": "c4p1",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c4p1s1",
+       "text": "Alors, une fois respiré, | ce gaz, | qu'est-ce qu'il fait ?",
+       "images": [
+        "personne qui respire",
+        "poumons",
+        "point d'interrogation"
+       ]
+      },
+      {
+       "key": "c4p1s2",
+       "text": "Il passe des poumons dans le sang, | aussi facilement que l'oxygène.",
+       "images": [
+        "poumons",
+        "vaisseau sanguin"
+       ]
+      },
+      {
+       "key": "c4p1s3",
+       "text": "Dans ton sang, | l'oxygène voyage | à bord des globules rouges.",
+       "images": [
+        "vaisseau",
+        "globules rouges qui défilent",
+        "oxygène assis à bord"
+       ]
+      },
+      {
+       "key": "c4p1s4",
+       "text": "Imagine chaque globule rouge | comme une petite navette, | avec des places pour l'oxygène.",
+       "images": [
+        "globule rouge",
+        "navette",
+        "sièges"
+       ]
+      },
+      {
+       "key": "c4p1s5",
+       "text": "La navette charge l'oxygène dans les poumons, | et le dépose dans les muscles, | le cœur | et le cerveau.",
+       "images": [
+        "poumons, embarquement",
+        "muscle",
+        "cœur",
+        "cerveau"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c4p2",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c4p2s1",
+       "text": "Mais le monoxyde | prend la même place.",
+       "images": [
+        "molécule grise",
+        "elle s'assoit dans la navette"
+       ]
+      },
+      {
+       "key": "c4p2s2",
+       "text": "Et il s'y accroche | plus de deux cents fois plus fort | que l'oxygène.",
+       "images": [
+        "ceinture qui se boucle",
+        "jauge qui monte",
+        "oxygène qui glisse"
+       ]
+      },
+      {
+       "key": "c4p2s3",
+       "text": "Autrement dit, | une fois assis, | il ne lâche presque plus sa place.",
+       "images": [
+        "navette",
+        "monoxyde assis",
+        "oxygène à quai, qui attend"
+       ]
+      },
+      {
+       "key": "c4p2s4",
+       "text": "Résultat, | les navettes circulent toujours, | mais de plus en plus de places sont prises.",
+       "images": [
+        "vaisseau",
+        "navettes qui passent",
+        "sièges gris"
+       ]
+      },
+      {
+       "key": "c4p2s5",
+       "text": "Le sang reste rouge, | le cœur bat, | et pourtant les organes manquent d'oxygène.",
+       "images": [
+        "sang rouge",
+        "cœur qui bat",
+        "cerveau qui pâlit"
+       ]
+      },
+      {
+       "key": "c4p2s6",
+       "text": "Et l'INRS ajoute qu'il se fixe aussi dans les cellules, | sur une protéine qui leur sert | à respirer.",
+       "images": [
+        "citation",
+        "cellule en gros plan",
+        "petite usine dans la cellule qui ralentit"
+       ]
+      },
+      {
+       "key": "c4p2s7",
+       "text": "Autrement dit, | il bloque l'oxygène pendant le trajet, | et encore à l'arrivée.",
+       "images": [
+        "navette bloquée",
+        "cellule qui ne reçoit rien",
+        "="
+       ]
+      },
+      {
+       "key": "c4p2s8",
+       "text": "C'est pour ça que les premiers signes | se sentent souvent dans la tête.",
+       "images": [
+        "cerveau",
+        "personne qui se tient la tête"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c4p3",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c4p3s1",
+       "text": "D'après Santé publique France, | les premiers signes sont des maux de tête, | une grande fatigue, des nausées, | des vomissements ou des vertiges.",
+       "images": [
+        "citation",
+        "tête qui serre",
+        "personne affalée",
+        "pièce qui tourne"
+       ]
+      },
+      {
+       "key": "c4p3s2",
+       "text": "Au tout début, | ça peut même ressembler à une intoxication alimentaire.",
+       "images": [
+        "personne qui se tient le ventre",
+        "assiette suspecte"
+       ]
+      },
+      {
+       "key": "c4p3s3",
+       "text": "Bref, | on croit à une grippe, | ou à une gastro.",
+       "images": [
+        "famille du début",
+        "thermomètre",
+        "bassine"
+       ]
+      },
+      {
+       "key": "c4p3s4",
+       "text": "Alors comment faire la différence ?",
+       "images": [
+        "point d'interrogation"
+       ]
+      },
+      {
+       "key": "c4p3s5",
+       "text": "Santé publique France donne un indice précis : | plusieurs personnes, | ou des animaux, | sont touchés en même temps, | dans le même lieu.",
+       "images": [
+        "citation",
+        "trois silhouettes",
+        "chien",
+        "horloge",
+        "maison"
+       ]
+      },
+      {
+       "key": "c4p3s6",
+       "text": "C'est exactement la famille du début, | avec son chien couché | dans le panier.",
+       "images": [
+        "famille au salon",
+        "chien",
+        "panier"
+       ]
+      },
+      {
+       "key": "c4p3s7",
+       "text": "Un virus passe d'une personne à l'autre, | alors que le monoxyde touche toute la pièce | le même soir.",
+       "images": [
+        "virus qui saute d'une personne à l'autre",
+        "nappe de gaz qui recouvre tout le salon",
+        "lune"
+       ]
+      },
+      {
+       "key": "c4p3s8",
+       "text": "La gravité dépend de la quantité de gaz dans l'air, | du temps passé à le respirer, | et du volume d'air respiré.",
+       "images": [
+        "nappe de gaz plus ou moins dense",
+        "horloge",
+        "poumons qui gonflent"
+       ]
+      },
+      {
+       "key": "c4p3s9",
+       "text": "Et selon l'ARS, | les enfants sont touchés plus vite, | parce qu'ils respirent plus vite que les adultes.",
+       "images": [
+        "citation",
+        "enfant qui respire",
+        "poumons qui battent vite"
+       ]
+      },
+      {
+       "key": "c4p3s10",
+       "text": "D'après Santé publique France, | une intoxication grave peut entraîner un coma | en quelques minutes.",
+       "images": [
+        "citation",
+        "personne au sol",
+        "horloge"
+       ]
+      },
+      {
+       "key": "c4p3s11",
+       "text": "Et la nuit, | quand tout le monde dort, | personne ne sent venir le mal de tête.",
+       "images": [
+        "maison la nuit",
+        "chambres",
+        "personne endormie, nappe de gaz"
+       ]
+      },
+      {
+       "key": "c4p3s12",
+       "text": "Alors il reste un mystère : | pourquoi ça arrive | presque toujours en hiver.",
+       "images": [
+        "fenêtre, neige qui tombe",
+        "calendrier",
+        "thermomètre bas"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c4p2s5",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c5",
+   "titre": "Pourquoi presque toujours l'hiver ?",
+   "image_mecanisme": "grille qu'on bouche ; conduit encrassé ; groupe électrogène qui fume dans un garage fermé",
+   "decor": "rue enneigée, maisons vues de l'extérieur",
+   "paragraphes": [
+    {
+     "id": "c5p1",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c5p1s1",
+       "text": "On sait maintenant d'où sort ce gaz, | et ce qu'il fait au corps.",
+       "images": [
+        "flamme",
+        "navette"
+       ]
+      },
+      {
+       "key": "c5p1s2",
+       "text": "Reste la question du début : | pourquoi un appareil sans histoire | devient dangereux une nuit plutôt qu'une autre.",
+       "images": [
+        "chaudière",
+        "calendrier",
+        "lune"
+       ]
+      },
+      {
+       "key": "c5p1s3",
+       "text": "Et d'abord, | est-ce que l'hiver y est pour quelque chose ?",
+       "images": [
+        "rue enneigée",
+        "cheminées qui fument"
+       ]
+      },
+      {
+       "key": "c5p1s4",
+       "text": "Selon Santé publique France, | plus de trois quarts des intoxications | arrivent pendant la saison de chauffe.",
+       "images": [
+        "citation",
+        "disque aux trois quarts rempli",
+        "thermostat"
+       ]
+      },
+      {
+       "key": "c5p1s5",
+       "text": "Autrement dit, | le danger revient | quand on rallume la chaudière, | le poêle ou la cheminée.",
+       "images": [
+        "calendrier de novembre",
+        "chaudière qui s'allume",
+        "flamme dans le hublot",
+        "poêle et cheminée"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c5p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c5p2s1",
+       "text": "L'hiver, | on fait tout | pour garder la chaleur.",
+       "images": [
+        "maison",
+        "thermomètre extérieur bas",
+        "plaid"
+       ]
+      },
+      {
+       "key": "c5p2s2",
+       "text": "On ferme les fenêtres, | on pose des boudins | sous les portes, | et parfois, | on bouche les grilles d'aération.",
+       "images": [
+        "fenêtres",
+        "boudin de porte",
+        "porte calfeutrée",
+        "main hésitante",
+        "ruban sur la grille"
+       ]
+      },
+      {
+       "key": "c5p2s3",
+       "text": "Ces grilles ont l'air d'un défaut, | parce qu'elles laissent entrer le froid.",
+       "images": [
+        "grille, flocons qui entrent",
+        "personne qui frissonne"
+       ]
+      },
+      {
+       "key": "c5p2s4",
+       "text": "En réalité, | elles apportent l'air | dont les appareils ont besoin pour bien brûler.",
+       "images": [
+        "grille",
+        "flèche d'air vers la chaudière",
+        "flamme bleue qui se redresse"
+       ]
+      },
+      {
+       "key": "c5p2s5",
+       "text": "Une pièce calfeutrée, | ou une entrée d'air bouchée, | font justement partie des causes connues.",
+       "images": [
+        "pièce calfeutrée",
+        "grille bouchée",
+        "liste qui se coche"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c5p3",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c5p3s1",
+       "text": "L'autre moitié du problème, | c'est la sortie des fumées.",
+       "images": [
+        "maison en coupe",
+        "conduit vers le toit"
+       ]
+      },
+      {
+       "key": "c5p3s2",
+       "text": "Les fumées doivent partir | par un conduit, | vers le toit.",
+       "images": [
+        "chaudière",
+        "conduit",
+        "toit"
+       ]
+      },
+      {
+       "key": "c5p3s3",
+       "text": "Si ce conduit est mal raccordé, | encrassé | ou bouché, | elles redescendent dans la pièce.",
+       "images": [
+        "raccord de travers",
+        "suie",
+        "bouchon",
+        "fumée qui redescend"
+       ]
+      },
+      {
+       "key": "c5p3s4",
+       "text": "Il y a aussi les coupures de courant, | après une tempête.",
+       "images": [
+        "maison dans le noir",
+        "arbres qui plient"
+       ]
+      },
+      {
+       "key": "c5p3s5",
+       "text": "Alors on sort le groupe électrogène, | et on le met dans le garage, | pour qu'il soit à l'abri.",
+       "images": [
+        "groupe électrogène",
+        "garage",
+        "porte qui se ferme"
+       ]
+      },
+      {
+       "key": "c5p3s6",
+       "text": "Mais un moteur qui tourne | dans un garage fermé | envoie son monoxyde | dans toute la maison.",
+       "images": [
+        "groupe électrogène qui tourne",
+        "porte du garage fermée",
+        "fumée",
+        "maison qui se remplit"
+       ]
+      },
+      {
+       "key": "c5p3s7",
+       "text": "Et l'ARS insiste sur un point : | ce risque ne touche pas seulement | les logements vétustes.",
+       "images": [
+        "citation",
+        "maison ancienne",
+        "maison neuve"
+       ]
+      },
+      {
+       "key": "c5p3s8",
+       "text": "Tout logement est concerné, | dès qu'un appareil qui brûle | est mal entretenu ou mal adapté à la pièce.",
+       "images": [
+        "rangée de maisons",
+        "chaudière",
+        "petite pièce"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c5p4",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c5p4s1",
+       "text": "Chaque année en France, | une centaine de personnes en meurent, | d'après Santé publique France et l'ARS.",
+       "images": [
+        "carte de France",
+        "silhouettes",
+        "citations"
+       ]
+      },
+      {
+       "key": "c5p4s2",
+       "text": "Autrement dit, | en hiver, | c'est en moyenne plusieurs morts par semaine.",
+       "images": [
+        "calendrier d'hiver",
+        "semaines qui défilent",
+        "chaise vide"
+       ]
+      },
+      {
+       "key": "c5p4s3",
+       "text": "Le danger de l'hiver tient donc en une phrase : | pour garder la chaleur, | on retire de l'air | à des appareils qui en ont besoin.",
+       "images": [
+        "maison en coupe",
+        "ruban sur la grille",
+        "flèche d'air barrée",
+        "flamme qui faiblit"
+       ]
+      },
+      {
+       "key": "c5p4s4",
+       "text": "Alors, concrètement, | il reste à voir ce qu'on peut faire | chez soi.",
+       "images": [
+        "maison",
+        "boîte à outils",
+        "porte d'entrée"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c5p4s3",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c6",
+   "titre": "Que conseillent les autorités, et qu'est-ce qui protège vraiment ?",
+   "image_mecanisme": "technicien qui mesure à la chaudière ; grille ouverte ; détecteur au mur",
+   "decor": "salon de jour, lumière d'hiver",
+   "paragraphes": [
+    {
+     "id": "c6p1",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c6p1s1",
+       "text": "Qu'est-ce qui protège vraiment | une maison du monoxyde ?",
+       "images": [
+        "maison de jour",
+        "bouclier"
+       ]
+      },
+      {
+       "key": "c6p1s2",
+       "text": "Les autorités de santé | répètent les mêmes gestes | à chaque automne.",
+       "images": [
+        "affiches",
+        "feuilles d'automne",
+        "liste"
+       ]
+      },
+      {
+       "key": "c6p1s3",
+       "text": "Et le plus important | se fait une seule fois par an.",
+       "images": [
+        "calendrier",
+        "une case cochée"
+       ]
+      },
+      {
+       "key": "c6p1s4",
+       "text": "Santé publique France demande de faire vérifier la chaudière, | le chauffe-eau | et les conduits | au moins une fois par an, | par un professionnel.",
+       "images": [
+        "technicien qui sonne",
+        "chaudière ouverte",
+        "conduit",
+        "calendrier",
+        "mallette"
+       ]
+      },
+      {
+       "key": "c6p1s5",
+       "text": "Le ministère de la Santé demande aussi cette vérification | avant toute remise en route, | même dans une résidence secondaire.",
+       "images": [
+        "citation",
+        "chaudière qu'on rallume",
+        "maison de vacances sous la neige"
+       ]
+      },
+      {
+       "key": "c6p1s6",
+       "text": "Et pendant la visite, | d'après le site Service-Public du gouvernement, | le technicien doit mesurer le monoxyde.",
+       "images": [
+        "technicien",
+        "écran du site",
+        "appareil de mesure"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c6p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c6p2s1",
+       "text": "Le deuxième geste | ne coûte rien.",
+       "images": [
+        "fenêtre",
+        "pièce de monnaie barrée"
+       ]
+      },
+      {
+       "key": "c6p2s2",
+       "text": "Santé publique France | recommande d'aérer les pièces | au moins dix minutes | par jour, | même quand il fait froid.",
+       "images": [
+        "logo, citation",
+        "fenêtre grande ouverte",
+        "minuteur",
+        "soleil qui se lève",
+        "flocons"
+       ]
+      },
+      {
+       "key": "c6p2s3",
+       "text": "Et le ministère rappelle | de ne jamais boucher une grille d'aération, | ni une bouche de ventilation.",
+       "images": [
+        "citation",
+        "grille propre",
+        "bouche de VMC"
+       ]
+      },
+      {
+       "key": "c6p2s4",
+       "text": "Une grille bouchée | fait gagner un peu de chaleur, | et retire à la flamme l'air dont elle a besoin.",
+       "images": [
+        "ruban sur la grille",
+        "thermomètre qui monte un peu",
+        "flamme qui faiblit"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c6p3",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c6p3s1",
+       "text": "Pour un chauffage d'appoint, | Santé publique France fixe la limite : | jusqu'à deux heures de suite, | soit à peu près le temps d'un film.",
+       "images": [
+        "chauffage d'appoint",
+        "citation",
+        "sablier",
+        "canapé, film à l'écran"
+       ]
+      },
+      {
+       "key": "c6p3s2",
+       "text": "Selon le ministère et l'Anses, | le barbecue, le brasero et le groupe électrogène | ne s'utilisent jamais dans un lieu fermé, | même le garage.",
+       "images": [
+        "citation",
+        "barbecue, brasero, groupe",
+        "pièce fermée barrée",
+        "garage barré"
+       ]
+      },
+      {
+       "key": "c6p3s3",
+       "text": "Et les plaques ou le four | ne servent jamais à se chauffer, | toujours selon le ministère.",
+       "images": [
+        "four ouvert barré",
+        "famille autour d'un four, barrée",
+        "citation"
+       ]
+      },
+      {
+       "key": "c6p3s4",
+       "text": "Même règle pour la voiture : | jamais de moteur qui tourne dans un garage fermé, | rappelle le ministère.",
+       "images": [
+        "voiture",
+        "pot d'échappement qui fume, porte de garage fermée",
+        "citation"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c6p4",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c6p4s1",
+       "text": "Reste le détecteur | de monoxyde.",
+       "images": [
+        "détecteur au mur",
+        "gros plan du détecteur"
+       ]
+      },
+      {
+       "key": "c6p4s2",
+       "text": "En France, | il n'est pas obligatoire, | et une proposition de loi pour l'imposer n'a pas été votée.",
+       "images": [
+        "carte de France",
+        "détecteur",
+        "hémicycle"
+       ]
+      },
+      {
+       "key": "c6p4s3",
+       "text": "Le site Service-Public prévient même | que ces appareils ont souvent | un niveau de sécurité jugé insuffisant.",
+       "images": [
+        "écran du site",
+        "détecteur",
+        "jauge basse"
+       ]
+      },
+      {
+       "key": "c6p4s4",
+       "text": "Si tu en installes un, | le gouvernement demande | que son emballage porte la norme européenne prévue pour ces détecteurs, | rappelée dans la description.",
+       "images": [
+        "détecteur dans sa boîte",
+        "site du gouvernement",
+        "emballage retourné, mention « NF EN 50291 »",
+        "description de la vidéo"
+       ]
+      },
+      {
+       "key": "c6p4s5",
+       "text": "Dans le communiqué du ministère et de Santé publique France, | le détecteur n'apparaît même pas : | les gestes prioritaires restent l'entretien | et l'aération.",
+       "images": [
+        "communiqué",
+        "détecteur absent de la liste",
+        "technicien",
+        "fenêtre ouverte"
+       ]
+      },
+      {
+       "key": "c6p4s6",
+       "text": "Mais il reste le moment le plus important : | celui où l'alarme sonne, | ou celui où toute la famille a mal à la tête.",
+       "images": [
+        "détecteur au mur",
+        "détecteur qui clignote",
+        "famille au salon"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c6p4s5",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c7",
+   "titre": "Que faire si ça arrive, et qu'est-ce qui a changé cette nuit-là ?",
+   "image_mecanisme": "fenêtres ouvertes, famille dehors dans le froid, téléphone ; puis la grille rouverte",
+   "decor": "devant la maison, nuit de neige",
+   "paragraphes": [
+    {
+     "id": "c7p1",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c7p1s1",
+       "text": "Alors, le soir où ça arrive, | qu'est-ce qu'on fait | en premier ?",
+       "images": [
+        "famille au salon",
+        "détecteur qui sonne",
+        "point d'interrogation"
+       ]
+      },
+      {
+       "key": "c7p1s2",
+       "text": "Le premier réflexe, | c'est l'air.",
+       "images": [
+        "famille au salon",
+        "fenêtre"
+       ]
+      },
+      {
+       "key": "c7p1s3",
+       "text": "D'après Santé publique France, | dès qu'on soupçonne le monoxyde, | on n'attend pas : | on ouvre, | et on sort.",
+       "images": [
+        "citation",
+        "détecteur qui sonne",
+        "horloge barrée",
+        "fenêtre qui s'ouvre",
+        "porte ouverte vers la nuit"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c7p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c7p2s1",
+       "text": "Santé publique France donne quatre gestes, dans l'ordre : | aérer, | arrêter les appareils à combustion si possible, | sortir sans attendre, | et appeler les secours.",
+       "images": [
+        "liste de quatre cases",
+        "fenêtre qui s'ouvre",
+        "chaudière qu'on coupe",
+        "famille qui sort dans la neige",
+        "téléphone"
+       ]
+      },
+      {
+       "key": "c7p2s2",
+       "text": "L'ordre a un sens : | l'air frais fait baisser la quantité de gaz dans la pièce, | et chaque minute de moins à le respirer compte.",
+       "images": [
+        "fenêtre ouverte",
+        "nappe de gaz qui s'éclaircit",
+        "horloge"
+       ]
+      },
+      {
+       "key": "c7p2s3",
+       "text": "Pour les secours, | Santé publique France donne le quinze, | le dix-huit, | ou le cent douze.",
+       "images": [
+        "téléphone",
+        "quinze",
+        "dix-huit",
+        "cent douze"
+       ]
+      },
+      {
+       "key": "c7p2s4",
+       "text": "En Belgique, | le Centre Antipoisons indique | le cent ou le cent douze.",
+       "images": [
+        "drapeau belge",
+        "citation",
+        "cent, cent douze"
+       ]
+      },
+      {
+       "key": "c7p2s5",
+       "text": "Même si tout le monde se sent mieux dehors, | le gaz est encore dans le sang, | et dans la maison.",
+       "images": [
+        "famille dehors qui reprend des couleurs",
+        "navette avec monoxyde assis",
+        "maison voilée"
+       ]
+      },
+      {
+       "key": "c7p2s6",
+       "text": "Selon Santé publique France, | l'état de la personne | peut demander une hospitalisation.",
+       "images": [
+        "citation",
+        "ambulance",
+        "hôpital"
+       ]
+      },
+      {
+       "key": "c7p2s7",
+       "text": "D'après l'INRS, | le monoxyde ressort surtout par les poumons, | et il part d'autant plus vite | qu'on respire d'oxygène.",
+       "images": [
+        "citation",
+        "poumons qui expirent",
+        "molécules grises qui sortent",
+        "masque à oxygène"
+       ]
+      },
+      {
+       "key": "c7p2s8",
+       "text": "Et pour l'INRS, | les séquelles dépendent de la gravité | et de la durée de l'intoxication, | d'où l'importance d'un traitement rapide.",
+       "images": [
+        "citation",
+        "jauge de gravité",
+        "horloge",
+        "ambulance"
+       ]
+      },
+      {
+       "key": "c7p2s9",
+       "text": "C'est pour ça que l'appel aux secours | fait partie des gestes, | même quand ça va mieux.",
+       "images": [
+        "téléphone",
+        "liste, case cochée",
+        "famille dehors"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c7p3",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c7p3s1",
+       "text": "Revenons à la famille du début.",
+       "images": [
+        "famille dehors, dans la neige, couverte d'une couverture"
+       ]
+      },
+      {
+       "key": "c7p3s2",
+       "text": "Leur chaudière n'avait pas changé, | elle tournait comme tous les soirs.",
+       "images": [
+        "chaudière",
+        "flamme dans le hublot"
+       ]
+      },
+      {
+       "key": "c7p3s3",
+       "text": "Ce qui avait changé, | c'était l'air autour d'elle.",
+       "images": [
+        "cuisine",
+        "flèches d'air"
+       ]
+      },
+      {
+       "key": "c7p3s4",
+       "text": "La petite grille, | au-dessus de la fenêtre, | était bouchée avec du ruban adhésif | pour garder la chaleur.",
+       "images": [
+        "grille",
+        "fenêtre",
+        "ruban",
+        "thermostat"
+       ]
+      },
+      {
+       "key": "c7p3s5",
+       "text": "Voilà comment un appareil sans histoire | devient dangereux | en une seule nuit.",
+       "images": [
+        "chaudière",
+        "ombre",
+        "lune"
+       ]
+      },
+      {
+       "key": "c7p3s6",
+       "text": "Et voilà pourquoi | personne n'a rien senti.",
+       "images": [
+        "famille",
+        "nez"
+       ]
+      },
+      {
+       "key": "c7p3s7",
+       "text": "Un feu qui manque d'air | finit par prendre le nôtre.",
+       "images": [
+        "flamme qui faiblit",
+        "famille qui respire dehors"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c7p3s3",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  }
  ]
 }

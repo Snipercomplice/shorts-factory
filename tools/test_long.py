@@ -123,6 +123,9 @@ def test_nombres():
     expect("lecture d'un texte (ordre de grandeur, article « une », pour cent)",
            got == [(4000, False, False), (100, True, False), (2, False, False), (75, False, True)], str(got))
     expect("en chiffres pour le SRT", N.en_chiffres("quatre-vingt-dix kilomètres à l'heure") == "90 kilomètres à l'heure")
+    fr = [(x["valeur"], x["pourcent"]) for x in N.trouver("plus des trois quarts des cas, un quart des gens")]
+    expect("fractions dites en pourcentage (« trois quarts » = 75 %)", fr == [(75, True), (25, True)], str(fr))
+    expect("fractions laissées en lettres dans le SRT", N.en_chiffres("les trois quarts") == "les trois quarts")
 
 
 def test_texte():

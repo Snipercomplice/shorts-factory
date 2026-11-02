@@ -10,6 +10,7 @@ les veulent en valeur (90). Ce module sert à check_script.py --long, lint_sourc
 
 Règles : français de France (soixante-dix, quatre-vingt-dix ; pas septante ni nonante, mais on les lit quand même),
 « un » et « une » seuls ne comptent pas comme nombres (articles), « virgule » lit les décimales, « pour cent » donne %.
+Les fractions (« un quart », « trois quarts », « un tiers ») sont rendues en pourcentage (25 %, 75 %, 33 %).
 Les ordres de grandeur (« une centaine », « des milliers », « une dizaine ») sont rendus avec approx=True.
 """
 import re
@@ -24,6 +25,7 @@ MULT = {"mille": 1000, "million": 10**6, "millions": 10**6, "milliard": 10**9, "
 APPROX = {"dizaine": 10, "dizaines": 10, "douzaine": 12, "quinzaine": 15, "vingtaine": 20, "trentaine": 30,
           "quarantaine": 40, "cinquantaine": 50, "soixantaine": 60, "centaine": 100, "centaines": 100,
           "millier": 1000, "milliers": 1000}
+FRACTIONS = {"quart": 25, "quarts": 25, "tiers": 100 / 3}
 NUMWORDS = set(UNITES) | CENT | set(MULT) | {"et"}
 WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]+(?:-[A-Za-zÀ-ÖØ-öø-ÿ]+)*|\d+(?:[  .]\d{3})*(?:,\d+)?|%|[^\sA-Za-zÀ-ÖØ-öø-ÿ\d]")
 
@@ -101,6 +103,16 @@ def trouver(texte):
                     seq += pj; end = toks[j][2]; j += 1
                 else:
                     break
+            # fractions dites : « un quart » → 25 %, « trois quarts » → 75 %, « un tiers » → 33 % (2/11 : « plus des
+            # trois quarts » comptait 3, un nombre faux qui ne pouvait jamais correspondre à la source « 75 % »)
+            if j < len(toks) and toks[j][0].lower() in FRACTIONS:
+                v = _value(seq)
+                if v is not None:
+                    fr = toks[j][0].lower()
+                    out.append({"valeur": round(v * FRACTIONS[fr]), "texte": texte[s:toks[j][2]], "debut": s,
+                                "fin": toks[j][2], "approx": False, "pourcent": True, "chiffres": False, "fraction": True})
+                    i = j + 1
+                    continue
             # « un » / « une » seuls = articles
             if seq in (["un"], ["une"]):
                 i = j
@@ -137,7 +149,7 @@ def en_chiffres(texte):
     """Remplace chaque nombre en lettres par ses chiffres, à la française (« 4 000 », « 2,5 », « 30 % »)."""
     res, pos = [], 0
     for n in trouver(texte):
-        if n["chiffres"] or n["approx"]:
+        if n["chiffres"] or n["approx"] or n.get("fraction"):   # « trois quarts » reste en lettres dans le SRT
             continue
         res.append(texte[pos:n["debut"]])
         res.append(format_fr(n["valeur"]) + (" %" if n["pourcent"] else ""))

@@ -1,0 +1,207 @@
+{
+ "clarte": {
+  "c1": [
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Supprimer les annonces méta de type YouTube (« À la fin, tu sauras... », « Et à la fin, on verra... ») qui cassent l'immersion et la tension dramatique en plein milieu de l'histoire.",
+     "Entrer directement dans l'explication technique dès la révélation du monoxyde de carbone au lieu de rajouter une couche de teasing vers la fin du paragraphe."
+    ],
+    "phrase_faible": "À la fin, tu sauras reconnaître ce piège, et comment l'empêcher chez toi.",
+    "a_retenu": "Boucher une grille d'aération pour garder la chaleur peut causer une intoxication mortelle au monoxyde de carbone que l'on confond facilement avec une simple grippe.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Supprimer les tics de rétention YouTube répétés deux fois ('À la fin, tu sauras...', 'Et à la fin, on verra...') qui alourdissent l'écoute.",
+     "Accélérer la narration pour aller plus vite aux explications concrètes : pour un auditeur pressé, le piège du monoxyde de carbone est deviné dès les premières secondes."
+    ],
+    "phrase_faible": "À la fin, tu sauras reconnaître ce piège, et comment l'empêcher chez toi.",
+    "a_retenu": "Boucher une aération pour garder la chaleur peut provoquer une intoxication mortelle au monoxyde de carbone qu'on prend à tort pour la grippe.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c2": [
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Uniformiser les sources au lieu de sauter sans raison de l'ARS PACA à la réglementation belge, puis à Santé publique France et enfin à la météo belge.",
+     "Rendre plus naturelle à l'oral la citation de Santé publique France qui sonne comme la lecture d'une fiche technique."
+    ],
+    "phrase_faible": "Santé publique France le décrit ainsi : un gaz incolore, inodore, sans saveur et non irritant.",
+    "a_retenu": "L'odeur d'œuf pourri ajoutée au gaz de ville disparaît dès qu'il brûle, donc impossible de sentir le monoxyde de carbone qui se forme justement dans la flamme.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 6,
+    "p0": [],
+    "p1": [
+     "Arrêter de citer quatre institutions différentes en deux minutes (ARS PACA, réglementation belge, Santé publique France, météo belge) : à l'oreille, ça fait copier-coller de fiches techniques et ça alourdit inutilement le propos.",
+     "Expliquer pourquoi on convoque l'Institut royal météorologique pour parler de monoxyde de carbone, car sans contexte à l'oral, ça déroute."
+    ],
+    "phrase_faible": "D'après l'Institut royal météorologique belge, cette odeur permet parfois, au mieux, de soupçonner sa présence.",
+    "a_retenu": "L'odeur artificielle ajoutée au gaz de ville disparaît à la combustion, et comme le monoxyde de carbone se crée justement dans la flamme, il est totalement inodore et indétectable au nez.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c3": [
+   {
+    "note": 8,
+    "p0": [],
+    "p1": [
+     "Supprimer ou raccourcir la double liste d'appareils et de combustibles qui donne un effet catalogue rébarbatif à l'oreille.",
+     "Remplacer 'il suffit de regarder une simple flamme' par une tournure adaptée à l'écoute seule, sans référence visuelle."
+    ],
+    "phrase_faible": "Et ça vaut pour tous les combustibles : gaz naturel, bois, charbon, fioul, butane, propane, essence ou pétrole.",
+    "a_retenu": "Le monoxyde de carbone se forme quand une flamme manque d'air lors de la combustion, et il se diffuse partout dans la pièce car il a la même densité que l'air.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 8,
+    "p0": [],
+    "p1": [
+     "Alléger la double énumération des combustibles et des appareils, qui donne un effet 'catalogue' rébarbatif à l'oreille sans rien apporter de plus que 'tout ce qui brûle'."
+    ],
+    "phrase_faible": "Et ça vaut pour tous les combustibles : gaz naturel, bois, charbon, fioul, butane, propane, essence ou pétrole.",
+    "a_retenu": "Quand une flamme manque d'oxygène pour brûler un combustible, elle produit du monoxyde de carbone qui se diffuse partout car il fait le même poids que l'air.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c4": [
+   {
+    "note": 6,
+    "p0": [
+     "Phrase écrite, pas parlée : 'Santé publique France et l'INRS donnent le même ordre de grandeur' casse net le rythme de l'histoire."
+    ],
+    "p1": [
+     "Arrêter de citer 'Santé publique France' et 'l'INRS' à chaque phrase : à l'oreille, ça ressemble à un rapport administratif plutôt qu'à une vidéo YouTube fluide.",
+     "Fluidifier la transition avec la famille du début pour que l'auditeur qui écoute d'une oreille ne décroche pas."
+    ],
+    "phrase_faible": "Santé publique France et l'INRS donnent le même ordre de grandeur.",
+    "a_retenu": "Le monoxyde de carbone prend la place de l'oxygène dans les globules rouges deux cents fois plus vite et asphyxie tout le monde en même temps dans la pièce.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 6,
+    "p0": [
+     "Le martèlement bureaucratique des sources ('Santé publique France' cité 5 fois, 'l'INRS' 3 fois) rend le texte extrêmement lourd et artificiel à l'oral, comme une note de synthèse lue à haute voix."
+    ],
+    "p1": [
+     "Varier ou fusionner les attributions médicales pour éviter l'effet 'catalogue de citations' insupportable au casque.",
+     "Nommer le monoxyde de carbone dès le titre ou la première ligne au lieu de démarrer sur 'ce gaz'."
+    ],
+    "phrase_faible": "Santé publique France et l'INRS donnent le même ordre de grandeur.",
+    "a_retenu": "Le monoxyde de carbone prend la place de l'oxygène dans les globules rouges 200 fois plus fort, asphyxiant silencieusement tout le foyer avec des symptômes de fausse grippe.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c5": [
+   {
+    "note": 7,
+    "p0": [
+     "Phrase trop écrite et bancale pour de l'audio : « Reste la question du début : pourquoi un appareil sans histoire devient dangereux une nuit plutôt qu'une autre, et l'hiver donne déjà un premier indice. »"
+    ],
+    "p1": [
+     "Alléger les mentions de sources : répéter quatre fois 'Santé publique France' et 'l'ARS' en deux minutes alourdit inutilement l'écoute.",
+     "Nommer explicitement le 'monoxyde de carbone' dès l'ouverture au lieu de parler vaguement de 'ce gaz' puis de lâcher 'son monoxyde' au milieu du texte."
+    ],
+    "phrase_faible": "Reste la question du début : pourquoi un appareil sans histoire devient dangereux une nuit plutôt qu'une autre, et l'hiver donne déjà un premier indice.",
+    "a_retenu": "En voulant garder la chaleur l'hiver, on calfeutre les logements et on prive d'air les appareils de combustion, ce qui provoque des intoxications mortelles.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [
+     "La phrase « Santé publique France les cite parmi les causes : une pièce calfeutrée, ou une entrée d'air bouchée » sonne comme la lecture à haute voix d'une liste à puces écrite."
+    ],
+    "p1": [
+     "Rendre le ton moins scolaire en évitant d'empiler le nom des autorités sanitaires (Santé publique France, ARS) à chaque paragraphe comme un devoir d'école.",
+     "Fluidifier l'attaque qui juxtapose maladroitement plusieurs questions et annonces."
+    ],
+    "phrase_faible": "Reste la question du début : pourquoi un appareil sans histoire devient dangereux une nuit plutôt qu'une autre, et l'hiver donne déjà un premier indice.",
+    "a_retenu": "L'hiver devient mortel parce qu'en calfeutrant nos maisons pour garder la chaleur, on prive d'air les appareils de chauffage qui se mettent alors à refouler du monoxyde de carbone.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c6": [
+   {
+    "note": 6,
+    "p0": [],
+    "p1": [
+     "Varier la structure des phrases : citer systématiquement l'organisme au début de chaque ligne donne une impression de catalogue administratif assommant.",
+     "Donner immédiatement le réflexe d'urgence au lieu de couper le chapitre sur une phrase en suspens sur le mal de tête."
+    ],
+    "phrase_faible": "Si tu en installes un, le gouvernement demande que son emballage porte la norme européenne prévue pour ces détecteurs, rappelée dans la description.",
+    "a_retenu": "La vraie protection repose sur l'entretien annuel des appareils et l'aération quotidienne, le détecteur n'étant même pas jugé prioritaire par les autorités.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 6,
+    "p0": [
+     "Formulation très lourde et écrite qui répète mécaniquement le nom des autorités à chaque début de phrase (catalogue rébarbatif à l'oreille)."
+    ],
+    "p1": [
+     "Varier les tournures pour éviter de répéter 'Santé publique France' et 'le ministère' six fois en dix phrases.",
+     "Dire explicitement 'monoxyde de carbone' dès le début plutôt que juste 'monoxyde'.",
+     "Donner le nom de la norme (NF EN 50291) à l'oral plutôt que de renvoyer à la description."
+    ],
+    "phrase_faible": "Si tu en installes un, le gouvernement demande que son emballage porte la norme européenne prévue pour ces détecteurs, rappelée dans la description.",
+    "a_retenu": "Pour éviter le monoxyde, il faut entretenir sa chaudière une fois par an, aérer dix minutes par jour, ne jamais calfeutrer les aérations et ne pas se reposer uniquement sur un détecteur.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c7": [
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Arrêter de répéter 'Santé publique France' à chaque phrase, à l'oreille ça fait récitation de notice administrative au lieu d'un récit percutant.",
+     "Supprimer l'aparté sur les numéros belges qui casse l'urgence et n'intéresse pas un auditeur français."
+    ],
+    "phrase_faible": "En Belgique, le Centre Antipoisons indique le cent ou le cent douze.",
+    "a_retenu": "Boucher une simple grille d'aération avec du scotch pour garder la chaleur suffit à rendre une chaudière mortelle en une nuit.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Arrêter de répéter « Santé publique France » à chaque phrase : à l'oreille, ça fait récitation de fiche Wikipédia et ça casse l'urgence du propos.",
+     "Alléger la mention de la Belgique qui arrive comme un cheveu sur la soupe en plein milieu d'une procédure d'urgence."
+    ],
+    "phrase_faible": "Pour les secours, Santé publique France donne le quinze, le dix-huit, ou le cent douze.",
+    "a_retenu": "En cas de doute, on aère, on coupe les appareils, on évacue et on appelle les secours car boucher une simple grille d'aération peut transformer une chaudière normale en piège mortel.",
+    "modele": "gemini-3.8-flash"
+   }
+  ]
+ },
+ "contradicteur": [
+  {
+   "note": 8.5,
+   "p0": [],
+   "p1": [
+    "« Il pèse à peu près le même poids que l'air » → Raccourci physique discutable : le gaz a une densité (ou masse molaire de 28 g/mol vs 29 g/mol pour l'air) quasi identique à celle de l'air ambiant, ce qui favorise son mélange homogène par diffusion et convection, et non une question de « poids » en soi.",
+    "« Un virus passe d'une personne à l'autre, alors que le monoxyde touche toute la pièce le même soir » → Raccourci diagnostique excessif : une toxi-infection alimentaire collective (TIAC), également évoquée juste avant comme diagnostic différentiel, peut frapper simultanément tous les membres d'un foyer le même soir sans être d'origine virale.",
+    "« Voilà comment un appareil sans histoire devient dangereux en une seule nuit » → Généralisation technique : l'asphyxie de la pièce par obturation d'une grille d'aération ne concerne que les appareils à circuit de combustion non étanche (tirage naturel / type B) et non les chaudières étanches à ventouse (type C) qui puisent leur comburant à l'extérieur."
+   ],
+   "ecart_reference": "Le propos est rigoureusement aligné sur les consignes institutionnelles, mais le traitement scientifique reste très en retrait par rapport au standard de Science Étonnante : l'explication biochimique est vulgarisée à l'excès (« petites navettes », « protéine pour respirer » sans nommer l'hémoglobine, la carboxyhémoglobine ni l'inhibition du complexe IV mitochondrial / cytochrome c oxydase), la stœchiométrie de la combustion est simplifiée à l'extrême par anthropomorphisme (« un feu qui respire »), et le style use d'artifices oratoires répétitifs (« Alors », « Autrement dit », « Bref ») au lieu de s'appuyer sur une démonstration visuelle et conceptuelle dense.",
+   "modele": "gemini-3.8-flash"
+  },
+  {
+   "note": 8,
+   "p0": [],
+   "p1": [
+    "« une proposition de loi pour l'imposer n'a pas été votée » → Formulation ambiguë qui laisse entendre un rejet par vote parlementaire, alors que le texte a simplement été déposé et renvoyé en commission sans être inscrit à l'ordre du jour ni adopté.",
+    "« Le site Service-Public prévient même que ces appareils ont souvent un niveau de sécurité jugé insuffisant » → Imprécision d'attribution : le constat émane d'un avis de la Commission de la sécurité des consommateurs (CSC), simplement relayé par Service-Public.fr.",
+    "« une fois assis, il ne lâche presque plus sa place » → Vulgarisation un peu trompeuse : la liaison à l'hémoglobine reste réversible (équilibre chimique avec demi-vie sanguine de 4 à 5 heures à l'air ambiant), même si le texte nuance plus loin en précisant que le CO s'élimine par les poumons.",
+    "« Pour les secours, Santé publique France donne le quinze, le dix-huit, ou le cent douze » → Omission du 114 (numéro d'urgence par SMS pour personnes sourdes et malentendantes), pourtant explicitement listé dans les recommandations officielles citées (S16)."
+   ],
+   "ecart_reference": "Le traitement est très rigoureux sur le plan des consignes sanitaires et factuelles, mais le style reste très scolaire et institutionnel (« l'ARS dit », « Santé publique France recommande »), là où des chaînes de référence comme Science Étonnante ou Balade Mentale apporteraient une modélisation plus poussée de la cinétique chimique (pourquoi la réaction s'arrête au CO à l'échelle moléculaire, courbe de dissociation de l'oxyhémoglobine/effet Haldane) et une dramaturgie visuelle plus organique.",
+   "modele": "gemini-3.8-flash"
+  }
+ ]
+}
