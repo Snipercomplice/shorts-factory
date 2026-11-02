@@ -133,8 +133,8 @@ Bouge seul (défilement).
 
 ### `graph` : courbes
 `axes_at` (0 = déjà tracés), `x_label`, `y_label`, `band` `{at, label, right}`, `curves` `[{pts [[0-1, 0-1]…], color
-cream|orange|fog, dash (ce qu'on croit), width, draw_at, dur, ease lin|in, label, label_end, label_at, lx, ly, fade_at}]`,
-`marks` `[{x, label, at}]`. **Une seule courbe orange par plan.** Repères : origine (150, 1180), 800 × 570 ; cadrer
+cream|orange|fog, dash (ce qu'on croit), width, draw_at, dur, ease lin|in, label, label_end, label_at, lx, ly, fade_at, strike_at}]`,
+`marks` `[{x, label, at}]`. **Une seule courbe orange par plan.** **Courbe pointillée = croyance ou repère, jamais muette** (2/11, ép. 22) : son étiquette (« YOU'D THINK », « STICKER ») est lisible dès le premier px tracé (`label_at` absent ou ≤ `draw_at` + 0,4 s, sinon ALERTE du lint) ; quand c'est la croyance que la voix dément, `strike_at` sur le mot qui la dément (étiquette barrée, croix sur la tête, la courbe pâlit) ; sinon une image prise seule montre le mythe comme un fait. Repères : origine (150, 1180), 800 × 570 ; cadrer
 `x 540 y 860 s 1,0`. Statique une fois tracé : courbe qui se trace pendant la phrase.
 
 ### `flow` : bidon → moteur → roues 0 % / chaleur 100 %
@@ -362,7 +362,7 @@ brume, teintes, miroir de `road` et de `top` (étiquettes NEW/WORN lisibles).
 
 Mot ou phrase introuvable ; scène ou paramètre inconnu (faute de frappe) ; plans dans le désordre ou premier plan ≠ 0 ;
 voix > 30 s ; silence > 0,5 s dans une phrase ou > 1,0 s entre deux phrases ; plus de 4 s sans changement visuel calé sur
-un mot ; indicateur absent, apparu après 5 s ou visible moins de la moitié du temps ; deux courbes orange dans un graphe ;
+un mot ; indicateur absent, apparu après 5 s ou visible moins de la moitié du temps ; deux courbes orange dans un graphe ; courbe pointillée muette (sans étiquette, ou tracée > 0,4 s avant elle) ;
 musique hors licence Mixkit ou identique au dernier épisode ; carton final hors 1-2 s ; dernière phrase sans « send … to
 someone » ; texte hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; `check_script.py` en alerte sur le texte ; **moins de 4 plans nouveaux** par rapport aux 5 épisodes précédents (§4 bis),
 `flip` sur graph/flow/phone, roulis |r| > 6°.
