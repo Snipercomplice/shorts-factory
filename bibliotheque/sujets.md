@@ -16,3 +16,6 @@ Choisir quoi raconter. [← index](INDEX.md)
 | [episodes/scenes_a_faire.md](../episodes/scenes_a_faire.md) | scènes manquantes : un sujet se choisit aussi d'après ce que la bibliothèque sait montrer |
 | [Liste d'attente](/mnt/project-files/strategie/liste_attente.md) | vidéos et idées à analyser au prochain tri hebdo |
 | [Annonce ép. 4](/mnt/project-files/sujets/annonce_ep4.md) | phrase d'annonce validée le 19/10 (historique) |
+| [Ép. 1 FR monoxyde : plan](/mnt/project-files/episodes/fr_long_01_monoxyde/plan.md) | angle, 7 chapitres, 30 titres → 5, 3 miniatures (chaîne FR, 2/11) |
+| [Ép. 1 FR monoxyde : sources](/mnt/project-files/episodes/fr_long_01_monoxyde/sources.md) | 30 citations officielles lues mot pour mot (SpF, ARS, INRS, Service-Public, 2/11) |
+| [Ép. 1 FR monoxyde : texte à relire](/mnt/project-files/episodes/fr_long_01_monoxyde/texte_a_relire.md) | texte dit (≈ 14 min 30), contrôles et juges (2/11) |

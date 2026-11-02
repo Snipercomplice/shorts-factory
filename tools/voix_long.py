@@ -17,7 +17,8 @@ Règles (guide docs/video_longue_fr.md §4, mesures du 1/11) :
   ligne à retenir), F0 médiane à ≤ 1 demi-ton de la médiane des morceaux ; hors bornes = nouvelle prise, 3 au plus
   (`--essais`), on garde la meilleure, puis `atempo` dans ±6 % si le débit reste hors bornes ;
 - assemblage : chaque morceau normalisé à −16 LUFS, 0,4 s entre phrases (dans le morceau, laissé à Gemini),
-  1,0 s entre paragraphes, 1,8 s entre chapitres ; sorties `voix.mp3` (dans le dossier de l'épisode, à garder dans
+  1,0 s entre paragraphes, 1,8 s entre chapitres ; chaque morceau y est ralenti à 2,7 mots/s au plus,
+  sauf le 1er chapitre, accéléré jusqu'à 3,0 (atempo total ≤ 6 %, le morceau en cache ne change pas ; h, 2/11) ; sorties `voix.mp3` (dans le dossier de l'épisode, à garder dans
   git : la régénérer coûte) et `voix_morceaux.json` (début, fin, débit, F0, essais de chaque morceau).
 Les morceaux sont gardés dans /mnt/project-files/voix/<id>/morceaux/ (sinon build/<id>_long/voix/), avec l'empreinte du
 texte envoyé : relancer ne repaie jamais un morceau inchangé. Une prise ratée ne se relance pas en boucle : 3 essais,
@@ -42,9 +43,13 @@ import nombres_fr as N
 VOICE, MODEL, SR = "Algieba", "gemini-3.8-flash-tts", 24000
 DEBIT = (2.5, 3.0)
 DEBIT_CLE = (2.2, 3.0)
+DEBIT_C1 = (2.8, 3.3)  # 1er chapitre : prises plus vives acceptées (h, 2/11 : « le début trop lent »)
 F0_TOL = 1.0
 MAX_S = 70
 ATEMPO_MAX = 0.06
+DEBIT_POSE = 2.7       # à l'assemblage, un morceau plus rapide est ralenti jusqu'ici (atempo total ≤ 6 %) ;
+DEBIT_OUVERTURE = 3.0  # … sauf le 1er chapitre, accéléré jusqu'ici. h, 2/11 : « j'aime vraiment bien la manière de
+                       # parler, l'intonation […] juste le début je trouve ça trop lent » (Algieba seul : ~2,8 mots/s)
 PAUSE_PARA, PAUSE_CHAP = L.PAUSE_PARAGRAPHE, L.PAUSE_CHAPITRE
 TARGET_LUFS = -16.0
 
@@ -66,6 +71,7 @@ Pace: slow and posed, about two and a half words per second, natural pauses of a
 PROFILS = {
     "recit": "Passage type: STORY. A little more alive and concrete, as if the scene were happening now; still calm.",
     "explication": "Passage type: EXPLANATION. Even, patient and precise; let each idea land before the next.",
+    "outro": "Passage type: SIGN-OFF. Warm and friendly, a light smile in the voice, like saying goodbye to a regular viewer.",
     "revelation": "Passage type: REVEAL. A touch lower and slower; a short breath before the key point, then say it plainly.",
 }
 
@@ -194,7 +200,7 @@ def main(argv):
             continue
         if only_assemble:
             raise SystemExit(f"{p['id']} : morceau absent ou texte changé, impossible d'assembler sans générer")
-        lo, hi = DEBIT_CLE if p["cle"] else DEBIT
+        lo, hi = DEBIT_CLE if p["cle"] else DEBIT_C1 if p["ci"] == 0 else DEBIT
         ref_f0 = [v["f0"] for k, v in meta.items() if k != p["id"] and v.get("f0") == v.get("f0") and v.get("f0")]
         f0_ref = float(np.median(ref_f0)) if len(ref_f0) >= 2 else None
         best, best_score, tries = None, None, []
@@ -225,16 +231,27 @@ def main(argv):
     parts, out, t = [], [], 0.0
     for i, p in enumerate(paras):
         y, _ = sf.read(os.path.join(md, f"{p['id']}.wav"), dtype="float32")
+        m = meta[p["id"]]
+        fac2 = 1.0
+        if p["ci"] == 0 and m["debit"] < DEBIT_OUVERTURE:
+            fac2 = min((1 + ATEMPO_MAX) / m["atempo"], DEBIT_OUVERTURE / m["debit"])
+        elif p["ci"] > 0 and m["debit"] > DEBIT_POSE:
+            fac2 = max((1 - ATEMPO_MAX) / m["atempo"], DEBIT_POSE / m["debit"])
+        if abs(fac2 - 1) > 0.001:
+            y = atempo(y, fac2)
+        else:
+            fac2 = 1.0
+        debit = round(m["debit"] * fac2, 2)
         y = A.normalize(y, SR, TARGET_LUFS)
         if i:
             gap = PAUSE_CHAP if p["ci"] != paras[i - 1]["ci"] else PAUSE_PARA
             parts.append(np.zeros(int(gap * SR), np.float32))
             t += gap
         parts.append(y)
-        m = meta[p["id"]]
         out.append({"paragraphe": p["id"], "chapitre": p["chapitre"], "profil": p["profil"], "debut": round(t, 3),
-                    "fin": round(t + len(y) / SR, 3), "mots": p["mots"], "debit": m["debit"], "f0": m["f0"],
-                    "plage_dt": m["plage_dt"], "essais": m["essais"], "atempo": m["atempo"], "hors_bornes": m["hors_bornes"],
+                    "fin": round(t + len(y) / SR, 3), "mots": p["mots"], "debit": debit, "f0": m["f0"],
+                    "plage_dt": m["plage_dt"], "essais": m["essais"], "atempo": round(m["atempo"] * fac2, 3),
+                    "hors_bornes": m["hors_bornes"],
                     "bruits": A.bruits(y, SR)})
         t += len(y) / SR
     parts.append(np.zeros(int(0.9 * SR), np.float32))
@@ -248,7 +265,8 @@ def main(argv):
     alerts = 0
     for o in out:
         o["ecart_f0_dt"] = round(A.semitones(o["f0"], med), 2) if o["f0"] == o["f0"] else None
-        lo, hi = DEBIT_CLE if any(p["cle"] for p in paras if p["id"] == o["paragraphe"]) else DEBIT
+        po = next(p for p in paras if p["id"] == o["paragraphe"])
+        lo, hi = DEBIT_CLE if po["cle"] else DEBIT_C1 if po["ci"] == 0 else DEBIT
         flags = []
         if not lo <= o["debit"] <= hi:
             flags.append(f"débit {o['debit']} hors {lo}-{hi}")

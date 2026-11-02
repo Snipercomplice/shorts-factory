@@ -21,8 +21,10 @@ mise en ligne. Chaque outil a son usage détaillé en tête de fichier ; les num
 
 ```bash
 cp -r episodes_fr/_gabarit episodes_fr/<id>              # script.json, sources.md, publication.json, prononciation.json, decoupage/c1.json
+python3 tools/texte_long.py episodes_fr/<id>              # texte.txt (une phrase par ligne, « :: » images) → script.json
 python3 tools/check_script.py --long episodes_fr/<id>    # 2.1-2.10, 2.13, 2.14 (persona interdite, conseil attribué)
 python3 tools/lint_sources.py episodes_fr/<id>           # 1.2, 1.3, 5.6 : chaque nombre dit est sourcé, exact = 2 sites
+python3 tools/juge_texte_long.py episodes_fr/<id>        # 2.11 : clarté par chapitre + contradicteur, 2 tours (signaux répétés)
 python3 tools/long_lib.py episodes_fr/<id>               # aperçu : mots et durée estimée par chapitre
 ```
 
@@ -43,6 +45,14 @@ python3 tools/qa_voice.py --long episodes_fr/<id>                # Whisper : mot
 python3 tools/qa_voice.py --mots-a-risque episodes_fr/<id>       # mots_a_risque.mp3 : 30 s d'écoute pour h (3.5)
 python3 tools/voix_gemini.py --long episodes_fr/<id> --refaire c3p2   # un paragraphe seul, si l'écoute le demande
 ```
+
+Durée : Algieba lit à ~2,8 mots/s, plus vite que l'estimation à 2,6. L'assemblage ralentit le corps à 2,7 mots/s au
+plus et accélère le 1er chapitre jusqu'à 3,0 (h, 2/11 : intonation aimée, « juste le début trop lent »). Pour 14-16 min,
+viser ~2 250 mots de texte (ép. 1 : 2 065 mots → 12:59 sans ralenti).
+
+Accueil et outro (h, 2/11) : `{accueil}` = « Bonjour à tous… » juste après la promesse (l'accroche reste en premier) ;
+`{outro}` = l'appel à s'abonner après la ligne clé, sur l'écran de fin. Rappel « abonne-toi » en bas de l'écran toutes
+les 5 min au rendu (à faire avec les images).
 
 Prononciation : `episodes_fr/prononciation_commune.json` (CO, CO2, ADEME, kWh…) puis `episodes_fr/<id>/prononciation.json`.
 Chaque faute entendue par h = une entrée dans le fichier commun, le jour même.
