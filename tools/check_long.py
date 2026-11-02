@@ -15,7 +15,9 @@ docs/chaine_fr/checkpoints_qualite_2026-11-01.md :
        (« soit », « autrement dit », « c'est… ») dans sa phrase ou la suivante (ATTENTION) ;
   2.5  relances : une à 3 min ± 30 s, une à 6 min ± 30 s, jamais plus de 3 min entre deux ;
   2.6  phrases de 5 à 30 mots (au-delà de 25 : ATTENTION), adresse unique (tu ou vous), aucun chiffre écrit en chiffres,
-       au plus une question toutes les 45 s (ATTENTION) ;
+       au plus une question toutes les 45 s (ATTENTION) ; aucune question par inversion (« s'use-t-il », « faut-il »,
+       « peut-on ») : forme écrite, et la voix de synthèse la lit mal (2/11/2026, h entend « suce-t-il » pour
+       « s'use-t-il ») ; à l'oral : « est-ce que… » ou l'ordre normal avec l'intonation (« il faut attendre combien ? ») ;
   2.7  fin : ligne_cle dans le dernier chapitre, dernière phrase ≤ 15 mots, aucun « pour conclure », « abonne-toi »… ;
   2.8  chaque chapitre a son `image_mecanisme` et son `decor` (décors tous différents, 5.3) ;
   2.9  ≥ 3 éléments d'`originalite` ;
@@ -66,6 +68,10 @@ class R:
         line = f"  {level:<9} {num:<5} {msg}" if level else f"  {'':<9} {num:<5} {msg}"
         print(line)
         (self.alerts if level == "ALERTE" else self.warns if level == "ATTENTION" else []).append(msg)
+
+
+# verbe-pronom inversé : « s'use-t-il », « faut-il », « peut-on », « sait-elle », « dois-je » (pas « peut-être », « là-bas »)
+INVERSION_RE = re.compile(r"\b[\w'’]+(?:-t)?-(?:il|elle|on|ils|elles|je|tu|nous|vous)\b(?!-)", re.I)
 
 
 def hors_citations(text):
@@ -199,6 +205,9 @@ def main(ep_dir):
                 say("ALERTE", "2.6", f"{p['key']} : phrase de {n} mots (au plus 30 ; viser 5-25)")
             elif n > 25:
                 say("ATTENTION", "2.6", f"{p['key']} : phrase de {n} mots (viser 5-25)")
+        inv = INVERSION_RE.search(txt)
+        if inv:
+            say("ALERTE", "2.6", f"{p['key']} : question par inversion « {inv.group(0)} » (écrit, mal lu par la voix) : « est-ce que… » ou ordre normal")
         if re.search(r"\d|%", p["dit"]):
             say("ALERTE", "2.6", f"{p['key']} : chiffres ou % en chiffres dans le texte dit (les écrire en lettres) : {p['dit'][:60]}")
         if adr == "tu" and VOUS_RE.search(txt):

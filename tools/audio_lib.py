@@ -164,7 +164,10 @@ def write(path, x, sr):
         return
     with tempfile.NamedTemporaryFile(suffix=".wav") as t:
         sf.write(t.name, x, sr)
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", t.name, "-b:a", "192k", path], check=True)
+        # 48 kHz 256k : un MP3 à 24 kHz (la fréquence de Gemini) passe en MPEG-2, plafonné à 160k, et ne garde que
+        # ~26 dB de rapport signal/erreur : grésillement sur les voyelles ouvertes et les aigus (h, 2/11/2026).
+        # Rééchantillonné à 48 kHz, l'erreur tombe à 45-64 dB sous le signal (MPEG-1).
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", t.name, "-ar", "48000", "-b:a", "256k", path], check=True)
 
 
 if __name__ == "__main__":

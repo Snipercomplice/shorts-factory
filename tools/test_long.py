@@ -133,6 +133,7 @@ def test_texte():
         print(out)
     c = "check_script.py"
     e = ("--long",)
+    case("2.6 question par inversion (« s'use-t-il », h 2/11)", c, mut(s, lambda x: ph_(x, "c2p2s3").__setitem__("text", "Alors cette vieille chaudière s'use-t-il vraiment plus vite la nuit ?")), "2.6", extra=e)
     case("2.14 « je suis » (persona)", c, mut(s, lambda x: ph_(x, "c2p2s3").__setitem__("text", "Je suis technicien et cette chaudière brûle mal la nuit.")), "2.14", extra=e)
     case("2.14 « mon » hors citation", c, mut(s, lambda x: ph_(x, "c2p2s3").__setitem__("text", "Dans mon salon la vieille chaudière brûle mal la nuit.")), "2.14", extra=e)
     case("2.14 citation « je » admise", c, mut(s, lambda x: ph_(x, "c2p2s3").update(text="Beaucoup pensent « je le sentirais bien » | devant la chaudière.", images=["a", "b"])), "2.14", want=False, extra=e)
