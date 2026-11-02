@@ -9,7 +9,7 @@ La clé n'est jamais dans le code : depuis le cloud, le proxy injecte l'en-tête
 Ailleurs, définir GEMINI_API_KEY. Pas de graine : chaque appel varie un peu, ne relancer que si la prise
 est mauvaise (contrôle : tools/qa_voice.py puis écoute). Quota gratuit capricieux (429/502).
 """
-import base64, json, os, subprocess, sys, tempfile, urllib.request, wave
+import base64, io, json, os, subprocess, sys, tempfile, urllib.request, wave
 
 VOICE, MODEL = "Kore", "gemini-3.8-flash-tts"
 PROFILE = """# AUDIO PROFILE
@@ -73,12 +73,19 @@ def main():
         headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
     r = json.load(urllib.request.urlopen(req, timeout=180))
     pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    if pcm[:4] == b"RIFF":   # gemini-3.8-flash-tts renvoie un WAV + bloc C2PA : lu brut = clic en tête, bruit en fin (2/11/2026)
+        w = wave.open(io.BytesIO(pcm))
+        pcm = w.readframes(w.getnframes())
     with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
         w = wave.open(tmp.name, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm); w.close()
         out = f"{ep}/voix_tiktok.mp3" if tiktok else f"{ep}/voix.mp3"
         subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", tmp.name,
                         "-af", "loudnorm=I=-14:TP=-1.5", "-b:a", "160k", out], check=True)
     print(out, round(len(pcm) / 48000, 1), "s")
+    # contrôle : plus jamais de rafale de bruit en fin ni de clic en tête (tools/reparer_voix.py, 2/11/2026)
+    if subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "reparer_voix.py"),
+                       "verifier", out]).returncode:
+        sys.exit(f"ALERTE {out} : clic ou bruit trouvé, voix à ne pas utiliser")
 
 
 if __name__ == "__main__":
