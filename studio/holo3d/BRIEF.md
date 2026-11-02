@@ -1,6 +1,6 @@
 # Brief unique : produire un épisode « Under the Hood » de bout en bout
 
-Version 2.8 · 01/11/2026 (v2.8 = portes mesurables du sujet §0, file `sujets/file_sujets.json` contrôlée par `tools/sujets.py`, H = le raton laveur peut faire l'erreur, juge sujet à S+E+D+I ≥ 10, h 1/11 « il faut que les SUJETS soient vraiment bien » ; v2.7 = héros muet : le raton laveur fait l'erreur et la subit en comique, critère « drôle ? » §7 O qui remplace le « sourire » du §2 bis, chaque juge annonce un % regardé et des partages ‰ prévus, h 1/11 16:13Z ; v2.6 = un juge par étape, dossier de bord commun, veille hebdomadaire contre les chaînes virales en permanence, §6 bis, h 1/11 ; v2.5 = clarté et impact §2 ter, juge de clarté avant la voix, h 1/11 ; v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
+Version 2.9 · 02/11/2026 (v2.9 = règle A de l'accroche §2 quater : you + perte ou croyance attaquée + manque, 3 accroches candidates, contrôle `tools/accroche.py` dans check_script et critère C0 du juge texte ; retour externe jugé juste par h le 2/11 « ce n'est pas encore bien » ; remplace pour la 1re phrase la règle 1 du §2 bis ; v2.8 = portes mesurables du sujet §0, file `sujets/file_sujets.json` contrôlée par `tools/sujets.py`, H = le raton laveur peut faire l'erreur, juge sujet à S+E+D+I ≥ 10, h 1/11 « il faut que les SUJETS soient vraiment bien » ; v2.7 = héros muet : le raton laveur fait l'erreur et la subit en comique, critère « drôle ? » §7 O qui remplace le « sourire » du §2 bis, chaque juge annonce un % regardé et des partages ‰ prévus, h 1/11 16:13Z ; v2.6 = un juge par étape, dossier de bord commun, veille hebdomadaire contre les chaînes virales en permanence, §6 bis, h 1/11 ; v2.5 = clarté et impact §2 ter, juge de clarté avant la voix, h 1/11 ; v2 : 30/10, v1 : 29/10 ; v2.2 = exceptions en description ; v2.3 = 4 plans nouveaux ; v2.4 = écriture qui donne envie de partager §2 bis + 2 plans vraiment nouveaux, h 31/10 soir) · remplace STYLE.md, PROCEDURE.md, le plan de reprise du 28/10 et les consignes de
 mise en scène dispersées (archivés, voir annexe A). En cas de conflit avec un ancien document, **ce brief gagne**. Seule
 exception : une nouvelle consigne écrite de h dans le fil.
 
@@ -78,7 +78,7 @@ lundi : moins de 3 sujets éligibles = en ajouter avant la routine du lendemain.
 
 | Temps | Rôle | Ce que dit la voix | Ce que montre l'écran |
 |---|---|---|---|
-| 0-3 s | Accroche | Une phrase parlée, concrète, avec l'enjeu pour « you » | **Le premier cadre se comprend SANS le son** (règle 1) : le sujet ET la tension visibles à 0 s (la voiture qui pile, la roue qui bloque, la jauge qui monte), un texte court en gros ; plus de la moitié des lectures démarrent sans son, la décision de balayer se prend en 1,4-2,3 s. Contrôle planche : l'image 0 s est jugée sous-titre caché (§7 A0). Rien d'autre d'écrit avant d'être dit |
+| 0-3 s | Accroche | Une phrase parlée qui ouvre un manque : « you » + une perte (argent chiffré, corps, voiture) ou une croyance attaquée, la cause cachée jusqu'à 5-8 s (règle A, §2 quater) | **Le premier cadre se comprend SANS le son** (règle 1) : le sujet ET la tension visibles à 0 s (la voiture qui pile, la roue qui bloque, la jauge qui monte), un texte court en gros ; plus de la moitié des lectures démarrent sans son, la décision de balayer se prend en 1,4-2,3 s. Contrôle planche : l'image 0 s est jugée sous-titre caché (§7 A0). Rien d'autre d'écrit avant d'être dit |
 | 3-5 s | Fausse intuition JOUÉE | Une personne fait le geste dans la scène (« your foot resting on the brake the whole way down ») : le spectateur se reconnaît et parie en silence. Jamais « You'd think » deux épisodes de suite (§2 bis, règle 7) | L'indicateur (§4.3) montre l'état attendu en blanc : c'est le pari du spectateur |
 | 5-8 s | Le chiffre | Le chiffre surprenant qui contredit l'intuition, traduit pour « you » | L'indicateur bascule sur le mot ; révélation avant 8 s |
 | 8-20 s | Les étapes | Le mécanisme, une étape par phrase, une seule bascule « but » | Une étape = un plan = un verbe visible ; barre d'étapes |
@@ -111,7 +111,7 @@ Avant d'écrire, deux mots en tête de `script.json` (`emotion`, `moteur`) : l'�
 inquiétude, amusement ; jamais tristesse ni calme) et le moteur de partage (paraître malin, protéger un proche, clin d'œil).
 
 Les onze règles (elles s'ajoutent au §3, qui reste en vigueur) :
-1. **Une scène, pas un sujet.** La 1re phrase met « you » quelque part, en train de faire le geste, au présent. Le mécanisme arrive dans la scène, jamais avant.
+1. ~~**Une scène, pas un sujet.** La 1re phrase met « you » quelque part, en train de faire le geste, au présent.~~ **2/11 : la scène passe en 2e phrase** (« fausse intuition JOUÉE », 3-5 s) ; la 1re phrase suit la règle A du §2 quater. Le mécanisme arrive dans la scène, jamais avant.
 2. **Une personne dans le texte.** Le proche qui fait le geste existe dans les mots (« the one who rides the brake every ski trip », « whoever kicks their feet up on the dash »).
 3. **Une ligne à répéter**, 7 mots ou moins, vraie, qu'on redit au dîner (« Hot brakes are soft brakes. »).
 4. ~~**Un sourire par épisode** : une exagération juste, une pique tendre, une image familière. Jamais un gag.~~ **1/11 (h : « héros muet, gestes drôles ») : un moment DRÔLE VU, pas écrit** : le raton laveur fait l'erreur de l'épisode et la subit à l'image (il glisse, se fait éclabousser, noircir, projeter, sa fierté retombe : `actions`, §4.6). Le texte reste sérieux et factuel ; c'est l'image qui fait sourire. Contrôlé par le juge planche (§7 O), jamais par le texte seul.
@@ -150,6 +150,39 @@ contre 1-2 nombres et 7 phrases pour les épisodes les mieux regardés : ép. 7 
   1,05 : couper un mot plutôt qu'accélérer la voix.
 - **C7 Fin dite en clair** : le geste à faire ou la phrase à dire à quelqu'un. Une fin implicite (test A/B du §2 bis)
   reste permise si la `ligne_cle` a déjà donné le geste ; jamais une devinette.
+
+## 2 quater. Règle A : l'accroche ouvre un manque (2/11, retour externe sur les ép. 22-24 jugé juste par h : « ce n'est pas encore bien »)
+
+**Ce qu'elle remplace** : pour la 1re phrase seulement, la règle 1 du §2 bis (« une scène, pas un sujet » : you en train
+de faire le geste). Cette règle produisait des descriptions de la situation sans enjeu ni question (« You change your oil
+every 3,000 miles, like the sticker says. », « On freezing mornings, you start the car and wait. », « Clocks just went
+back. ») ; la scène reste, en 2e phrase. Tout le reste (§2 ter, ≤ 3 s, 5 mots au moins, langage parlé) reste en vigueur.
+
+Mesure de départ (`python3 tools/accroche.py --historique`, 2/11) : 13 accroches publiées sur 19 n'ont ni perte ni
+croyance attaquée ; % regardé IG approché médian 42 % pour elles, contre 50 % (perte sans manque visible, n = 5) et 69 %
+(ép. 7, croyance attaquée, n = 1). Confondu avec le type de sujet (danger retient mieux) : indice, confiance faible.
+`hookscore.py` notait déjà l'accroche de l'ép. 24 « WEAK, point faible STAKES », en ATTENTION que personne ne lisait.
+Référence : outliers auto du 20/10 (« the motor blew up », « don't do this to your customers », question mot pour mot),
+Loewenstein 1994 (curiosité = manque précis, comblable vite).
+
+- **A1 Parler à « you »** : you / your, ou un impératif (« Never… », « Stop… »).
+- **A2 Une perte pour lui** : argent avec un montant qui compte, corps ou voiture ; ou une croyance qu'il a, attaquée
+  (« Premium gas is a waste of your money in most cars. »). Une situation décrite sans perte = refusée.
+- **A3 Un manque précis, pas comblé** : la cause, l'objet ou le pourquoi reste caché jusqu'au chiffre (5-8 s). Ne pas
+  donner la réponse en 1re phrase (ép. 13, 16 : 30-33 %) ; pas de piège à clic que la vidéo ne paie pas avant 8 s ;
+  vraie telle quelle (pas de « might », règle 11 du §2 bis : on affirme ce qui est vrai, « in most cars » si besoin).
+- **A4 Trois candidates** dans `script.json` → `hooks`, une par forme (perte chiffrée et cause cachée ; interdiction et
+  objet caché ; croyance attaquée et pourquoi caché) ; le juge texte choisit et `lines[0]` reprend la retenue. La forme
+  tourne d'un épisode à l'autre (règle 7 du §2 bis).
+- **A5 L'écran dit la même perte à 0 s** : la `note` à `at: 0` (question-titre, A0 du §7) porte le même mot de perte
+  que la voix.
+
+Contrôles : `check_script.py` section « accroche » (A1, A2 en ALERTE ; A3, A4 en ATTENTION) ; juge texte
+`critique_planche.py --texte` critère **C0** (P0 si aucune question précise après la 1re phrase, aucune perte, réponse
+déjà donnée ou promesse non tenue). **Pari mesuré** (seules les accroches changent, le reste de la recette non) : sur les
+6 Reels suivants, médiane des vues IG à 24-48 h ≥ 3 000 (base ép. 18-23 : ~2 050) sans % regardé médian sous 50 %
+(base 55 %), et taux de balayage à 3 s (`mesures/accroche_ig.csv`, si l'API le donne) plus bas que la médiane des ép.
+18-23. Sinon on revient à l'accroche du §2 et on cherche ailleurs. Bilan dans la vue d'ensemble.
 
 ## 3. Écriture orale (vérifier avant la voix ; `tools/check_script.py` doit sortir 0 ALERTE)
 

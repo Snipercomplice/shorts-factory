@@ -24,6 +24,8 @@ Avant d'écrire, lire [exemple_ep03_en.md](exemple_ep03_en.md) : le dernier scri
 
 ## 2. L'accroche (écrite avant le reste du script)
 
+**Règle A du brief §2 quater (2/11, prime sur ce paragraphe)** : you + une perte (argent chiffré, corps, voiture) ou une croyance attaquée + la cause cachée jusqu'au chiffre ; `check_script.py` la bloque, le juge texte (C0) tranche le manque.
+
 Écrire au moins 3 accroches, chacune d'un type différent :
 - **Conséquence chiffrée** : le coût ou le gain concret pour le spectateur (« un quart de carburant en plus pour gagner huit minutes »).
 - **Contre-pied** : une croyance réelle du public, puis ce qui se passe vraiment. Seulement si la vidéo le démontre.
@@ -82,7 +84,7 @@ L'oreille ne relit pas : ce qui compte, c'est l'ordre des mots dans la phrase et
 6. **Chaque grandeur traduite pour « you »** : un pourcentage de traînée, de couple ou de pression est suivi, dans la même phrase ou la suivante, de ce qu'il change pour le spectateur (essence, argent, mètres, secondes).
 7. **Une image par mécanisme** : « like a parachute », « like your hand out the window » ; jamais un verbe qu'on ne voit pas (« pulls back on the car »).
 8. **Longueur au souffle** (auto) : 6 à 16 mots par phrase, moyenne 10-13, varier.
-9. **L'accroche n'a pas à résumer** (h, 28/10) : anticipation visuelle (« Watch what happens when… »), situation vécue (« You're on the highway and… »), contre-pied, en plus des types du §2. Garde-fou : la promesse est tenue à l'image avant 8 s, et le titre écrit à l'écran porte la question.
+9. **L'accroche n'a pas à résumer** (h, 28/10) : anticipation visuelle (« Watch what happens when… »), ~~situation vécue (« You're on the highway and… »)~~ (2/11 : une situation sans perte n'accroche pas, elle passe en 2e phrase ; règle A du brief §2 quater, contrôlée par `tools/accroche.py`), contre-pied, en plus des types du §2. Garde-fou : la promesse est tenue à l'image avant 8 s, et le titre écrit à l'écran porte la question.
 10. **Test de l'ami** : lire d'une traite au débit de la voix ; si on reprend son souffle au milieu, couper. Une écoute à froid doit suffire pour redire la conclusion en une phrase.
 11. **Voix de synthèse** : diriger l'intention dans les notes du profil (Gemini TTS : Style, Pacing) et laisser le texte porter l'accent (règle 1) ; au plus une balise en ligne, sur la bascule ; ni « : » ni « — », une virgule ou un point.
 

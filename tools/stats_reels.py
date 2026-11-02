@@ -6,7 +6,7 @@
 
 Écrit une ligne par épisode et par plateforme dans mesures/stats_reels.csv (poussé sur main par la tournée) :
 heure du relevé, heures depuis la sortie, vues, portée, durée moyenne regardée, partages, enregistrements, j'aime,
-commentaires. Une case vide = non fourni par la plateforme. Une erreur d'accès est écrite dans la colonne erreur
+commentaires. Taux de balayage dans les 3 premières s (accroche), si l'API le donne : mesures/accroche_ig.csv. Une case vide = non fourni par la plateforme. Une erreur d'accès est écrite dans la colonne erreur
 (le message Meta/YouTube, jamais le jeton) : c'est elle qui dit à h quelle autorisation manque.
 
 Sources, sans abonnement payant (h 30/10 : « on oublie Metricool et on crée le nôtre ») :
@@ -61,6 +61,28 @@ def instagram(media):
         return vals, "; ".join(errs)[:300] if not vals else ""
     return {d["name"]: d["values"][0]["value"] for d in r["data"]}, ""
 
+# 2/11 (accroche, brief §2 quater) : la part de spectateurs qui balaient dans les 3 premières secondes est LA mesure
+# de l'accroche (la durée moyenne mélange accroche et corps). Instagram l'affiche dans l'appli ; le nom de la métrique
+# dans l'API n'est pas documenté de façon sûre : on essaie ces noms UNE fois par passage (1er Reel), on garde le premier
+# accepté, sinon rien (3 requêtes en plus par heure au plus). Résultat : mesures/accroche_ig.csv, à part de stats_reels.csv
+# pour ne pas changer ses colonnes.
+SKIP_CANDIDATS = ["reels_skip_rate", "ig_reels_skip_rate", "skip_rate"]
+SKIP_CSV = os.path.join(ROOT, "mesures", "accroche_ig.csv")
+_skip_nom = []          # [] = pas encore essayé ; [None] = aucun nom accepté ce passage ; [nom]
+
+def instagram_skip(media):
+    tok = jeton("instagram_token.json")
+    if not tok or _skip_nom == [None]:
+        return None, None
+    url = f"https://graph.instagram.com/v24.0/{media}/insights"
+    for m in (_skip_nom or SKIP_CANDIDATS):
+        r, e = get(url, metric=m, access_token=tok)
+        if r and r.get("data"):
+            _skip_nom[:] = [m]
+            return m, r["data"][0]["values"][0]["value"]
+    _skip_nom[:] = [None]
+    return None, None
+
 def facebook(video):
     tok = jeton("facebook_token.json")
     if not tok:
@@ -103,6 +125,8 @@ def episodes(maintenant):
             titre = json.load(open(pub, encoding="utf-8"))["youtube"]["title"] if os.path.exists(pub) else ""
             yield os.path.basename(os.path.dirname(f)), s, age.total_seconds() / 3600, titre
 
+skips = []
+
 def releve(maintenant):
     lignes = []
     for eid, s, h, titre in episodes(maintenant):
@@ -118,6 +142,11 @@ def releve(maintenant):
                            "duree_moy_s": f"{avg / 1000:.1f}" if isinstance(avg, (int, float)) else "",
                            "partages": v.get("shares"), "enregistrements": v.get("saved"), "likes": v.get("likes"),
                            "commentaires": v.get("comments"), "erreur": err})
+            if plat == "instagram" and not err:
+                nom, val = instagram_skip(s["instagram_id"])
+                if nom:
+                    skips.append({"releve": maintenant.isoformat(timespec="minutes"), "episode": eid,
+                                  "heures": f"{h:.1f}", "metrique": nom, "valeur": val})
     return lignes
 
 ap = argparse.ArgumentParser()
@@ -128,6 +157,8 @@ now = datetime.now(timezone.utc)
 if a.test:
     for l in releve(now):
         print(l["episode"], l["plateforme"], "OK" if not l["erreur"] else f"ERREUR {l['erreur']}", l["vues"])
+    print("taux de balayage 3 s (accroche) :", f"{skips[0]['metrique']} = {skips[0]['valeur']}" if skips
+          else f"aucun des noms {SKIP_CANDIDATS} accepté par l'API")
     sys.exit()
 if os.path.exists(CSV) and not a.force:
     with open(CSV, encoding="utf-8") as f:
@@ -143,3 +174,11 @@ if lignes:
             w.writeheader()
         w.writerows({k: ("" if v is None else v) for k, v in l.items()} for l in lignes)
     print(f"stats : {len(lignes)} lignes ajoutées à mesures/stats_reels.csv")
+if skips:
+    neuf = not os.path.exists(SKIP_CSV)
+    with open(SKIP_CSV, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["releve", "episode", "heures", "metrique", "valeur"])
+        if neuf:
+            w.writeheader()
+        w.writerows(skips)
+    print(f"accroche : {len(skips)} lignes ajoutées à mesures/accroche_ig.csv ({skips[0]['metrique']})")
