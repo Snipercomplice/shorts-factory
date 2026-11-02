@@ -1,27 +1,19 @@
 {
- "ok": false,
- "note_sur_10": 9,
- "resume": "Packaging optimisé avec une accroche claire, une question engageante et la mention de l'exception technique pour contrer les commentaires.",
+ "ok": true,
+ "note_sur_10": 8,
+ "resume": "Packaging solide avec un titre accrocheur, une exception bien anticipée et des hashtags pertinents.",
  "non_examine": [
-  "sound",
-  "motion between frames"
+  "les performances réelles à 24h sur YouTube vu le quota"
  ],
- "ecart_reference": "none known",
+ "ecart_reference": "Les meilleurs créateurs utilisent parfois une question interactive directe dès la première ligne de la description pour stimuler l'algorithme.",
  "prevision": {
   "pct_regarde": 58,
   "partages_pm": 3.5
  },
- "p0": [
-  {
-   "plan": 0,
-   "probleme": "statut.json sans publish_at",
-   "correction": "python3 tools/planning.py --assigner",
-   "cible": "publication"
-  }
- ],
+ "p0": [],
  "p1": [],
  "_meta": {
   "modele": "gemini-3.5-flash-lite",
-  "date": "2026-11-02T23:32:12Z"
+  "date": "2026-11-02T23:53:57Z"
  }
 }

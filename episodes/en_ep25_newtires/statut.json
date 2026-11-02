@@ -1,5 +1,5 @@
 {
- "etape": "attente_validation_h",
+ "etape": "video_validee",
  "video": "/mnt/project-files/videos/en_ep25_newtires/",
  "special": "special_gpt",
  "essai": "special_gpt",
@@ -10,9 +10,12 @@
   "vues_instagram_h72": 5000,
   "note": "fixés par GPT avant publication ; à comparer au bilan sans les réviser"
  },
- "validation": "rendu final + métadonnées à faire valider par h AVANT publication (feu_vert_h)",
+ "validation": "h 2/11 23:53Z feu vert sur le MP4 v2 ; juges : sans script 8, vidéo 9, qa 0 alerte, planche 8 (v1), publication : voir bord",
  "youtube": "quota Upload-Post épuisé jusqu'au 28/11",
  "juges": "v2 (retour GPT 7/10 : dérapage + hook) : vue de dessus où la voiture roule puis pivote (lacet ~18°, glissement latéral) à 2,5 s et à 11,5 s ; sans script OK 8/10, qa_video 0 alerte, vidéo OK 9/10 ; v1 : planche 8, texte 7 (P0 exception non appliqué)",
  "derogations": "script de GPT gardé mot pour mot malgré 4 ALERTE de check_script (accroche-A, phrase de 4 mots « You risk a spin. », fin « Send this to » comme l'ép. 24) et 60 mots < 65 (lint) : règles maison de style, ni techniques ni scientifiques ; publication seulement avec feu_vert_h",
- "exports": "tmp/export-en_ep25_newtires"
+ "exports": "tmp/export-en_ep25_newtires",
+ "feu_vert_h": "h 2/11 23:53Z : « Feu vert pour la publication » (verdict du directeur GPT relayé par h, 8/10, MP4 v2)",
+ "creneau": "avancé sur demande de h (2/11 23:53Z « non maintenant non? ») : 2e Short de la journée de New York du 2/11 (ép. 24 à 19:58Z), 5 h d'écart minimum respecté (config/publication.json) ; les 3 créneaux du 3/11 restent à la routine",
+ "publish_at": "2026-11-03T00:58:00Z"
 }
