@@ -2,28 +2,38 @@
  "ok": true,
  "note_sur_10": 9,
  "non_examine": [
-  "son",
-  "voix off"
+  "sound quality",
+  "voice tone correctness",
+  "exact loop timing"
  ],
- "ecart_reference": "aucun connu",
+ "ecart_reference": "none known",
  "prevision": {
-  "pct_regarde": 62,
-  "partages_pm": 4.5
+  "pct_regarde": 65,
+  "partages_pm": 3.2
  },
  "p0": [],
- "p1": [],
- "manques": [],
+ "p1": [
+  {
+   "plan": 3,
+   "probleme": "Le personnage exprime l'objection mais ne subit pas une petite chute visuelle comique directe selon la grille O.",
+   "correction": "Ajouter un léger déséquilibre ou une projection sur le mot objection pour gagner en capital sympathie.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Une animation plus marquée du personnage lors de l'exception pour renforcer l'aspect pédagogique."
+ ],
  "points_forts": [
-  "Excellente lisibilité de l'étiquetage NEW / WORN sur les roues",
-  "Fil rouge clair et cohérent montrant le glissement de l'arrière",
-  "Respect total de la zone sûre et des consignes de la grille"
+  "Fil rouge extrêmement clair avec les étiquettes NEW/WORN.",
+  "Explication visuelle de la perte d'adhérence arrière très intuitive en vue du dessus.",
+  "Respect strict des zones sûres et lisibilité parfaite des sous-titres."
  ],
  "drole": 1,
  "_meta": {
   "modele": "gemini-3.5-flash-lite",
-  "media": "/tmp/tmpmi97wbd0/contact.jpg",
-  "secondes": 29.3,
-  "tokens_gemini": 4397,
-  "date": "2026-11-02T23:31:08Z"
+  "media": "/tmp/tmpwqqox42j/contact.jpg",
+  "secondes": 4.4,
+  "tokens_gemini": 4440,
+  "date": "2026-11-02T23:49:19Z"
  }
 }

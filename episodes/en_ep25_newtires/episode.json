@@ -99,9 +99,9 @@
    {
     "at": 0.25,
     "out": {
-     "word": "spin",
+     "word": "You",
      "line": "hook",
-     "offset": -0.05
+     "offset": -0.1
     },
     "text": "NEW",
     "ink": "cream",
@@ -112,9 +112,9 @@
    {
     "at": 0.45,
     "out": {
-     "word": "spin",
+     "word": "You",
      "line": "hook",
-     "offset": -0.05
+     "offset": -0.1
     },
     "text": "WORN",
     "ink": "orange",
@@ -139,21 +139,6 @@
    },
    {
     "at": {
-     "line": "consequence",
-     "offset": -0.1
-    },
-    "out": {
-     "line": "ligne",
-     "offset": -0.15
-    },
-    "text": "WORN",
-    "ink": "orange",
-    "x": 540,
-    "y": 1235,
-    "size": 50
-   },
-   {
-    "at": {
      "word": "slides",
      "line": "consequence"
     },
@@ -166,24 +151,6 @@
     "x": 640,
     "y": 640,
     "size": 58
-   },
-   {
-    "at": {
-     "word": "sideways",
-     "line": "consequence"
-    },
-    "out": {
-     "line": "ligne",
-     "offset": -0.15
-    },
-    "x": 540,
-    "y": 1078,
-    "w": 330,
-    "h": 150,
-    "circle_at": {
-     "word": "sideways",
-     "line": "consequence"
-    }
    },
    {
     "at": {
@@ -275,41 +242,6 @@
     "x": 600,
     "y": 1230,
     "size": 56
-   },
-   {
-    "at": {
-     "word": "spin",
-     "line": "hook",
-     "offset": -0.05
-    },
-    "out": {
-     "line": "objection",
-     "offset": -0.15
-    },
-    "text": "WORN",
-    "ink": "orange",
-    "x": 540,
-    "y": 1235,
-    "size": 56
-   },
-   {
-    "at": {
-     "word": "spin",
-     "line": "hook"
-    },
-    "out": {
-     "line": "objection",
-     "offset": -0.15
-    },
-    "x": 540,
-    "y": 1078,
-    "w": 330,
-    "h": 150,
-    "circle_at": {
-     "word": "spin",
-     "line": "hook",
-     "offset": 0.1
-    }
    }
   ],
   "shots": [
@@ -356,7 +288,7 @@
    },
    {
     "at": {
-     "word": "spin",
+     "word": "You",
      "line": "hook",
      "offset": -0.05
     },
@@ -364,28 +296,55 @@
     "weather": "rain",
     "lanes": [
      {
-      "x": 425,
+      "x": 545,
       "w": 460,
       "mode": "abs"
      }
     ],
-    "speed": 0.01,
-    "y_start": 1100,
+    "speed": 150,
+    "y_start": 1400,
     "y_obs": -2400,
     "cam": [
      {
-      "at": 0,
-      "x": 540,
-      "y": 1100,
-      "s": 1.45
+      "at": 1.93,
+      "x": 545,
+      "y": 1338,
+      "s": 1.8
      },
      {
-      "at": 0.05,
-      "x": 540,
-      "y": 1100,
-      "s": 1.55,
-      "r": -3,
-      "dur": 0.8
+      "at": 1.94,
+      "x": 545,
+      "y": 1278.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 2.34,
+      "x": 545,
+      "y": 1218.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 2.74,
+      "x": 545,
+      "y": 1158.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 3.14,
+      "x": 545,
+      "y": 1098.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 3.54,
+      "x": 545,
+      "y": 1038.0,
+      "s": 1.8,
+      "dur": 0.4
      }
     ],
     "perso": {
@@ -410,6 +369,10 @@
        "dur": 1.0
       }
      ]
+    },
+    "steer_at": {
+     "word": "risk",
+     "line": "hook"
     }
    },
    {
@@ -526,37 +489,89 @@
     "weather": "rain",
     "lanes": [
      {
-      "x": 425,
+      "x": 545,
       "w": 460,
       "mode": "abs"
      }
     ],
-    "speed": 0.01,
-    "y_start": 1100,
+    "speed": 150,
+    "y_start": 1400,
     "y_obs": -2400,
     "cam": [
      {
-      "at": 0,
-      "x": 540,
-      "y": 1100,
-      "s": 1.5
+      "at": 8.92,
+      "x": 545,
+      "y": 1338,
+      "s": 1.8
      },
      {
-      "at": 0.05,
-      "x": 540,
-      "y": 1100,
-      "s": 1.62,
-      "dur": 1.2
+      "at": 8.93,
+      "x": 545,
+      "y": 1278.0,
+      "s": 1.8,
+      "dur": 0.4
      },
      {
-      "at": {
-       "word": "sideways",
-       "line": "consequence"
-      },
-      "x": 540,
-      "y": 1100,
-      "s": 1.7,
-      "r": 4,
+      "at": 9.33,
+      "x": 545,
+      "y": 1218.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 9.73,
+      "x": 545,
+      "y": 1158.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 10.13,
+      "x": 545,
+      "y": 1098.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 10.53,
+      "x": 545,
+      "y": 1038.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 10.93,
+      "x": 545,
+      "y": 978.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 11.33,
+      "x": 545,
+      "y": 918.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 11.73,
+      "x": 545,
+      "y": 858.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 12.13,
+      "x": 545,
+      "y": 798.0,
+      "s": 1.8,
+      "dur": 0.4
+     },
+     {
+      "at": 12.53,
+      "x": 545,
+      "y": 738.0,
+      "s": 1.8,
       "dur": 0.4
      }
     ],
@@ -583,6 +598,11 @@
        "dur": 1.2
       }
      ]
+    },
+    "steer_at": {
+     "word": "sideways",
+     "line": "consequence",
+     "offset": -0.45
     }
    },
    {
@@ -764,11 +784,31 @@
    {
     "sfx": "whoosh",
     "at": {
+     "word": "risk",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "gain": 0.35,
+    "file": "trans_tech_slide"
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
      "word": "grip",
      "line": "mecanisme",
      "offset": -0.1
     },
     "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "at": {
+     "word": "sideways",
+     "line": "consequence",
+     "offset": -0.55
+    },
+    "gain": 0.35,
+    "file": "trans_tech_slide"
    },
    {
     "sfx": "whoosh",

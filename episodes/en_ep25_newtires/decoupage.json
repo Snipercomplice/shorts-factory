@@ -57,7 +57,7 @@
   },
   {
    "at": 0.25,
-   "out": "hook:spin-0.05",
+   "out": "hook:You-0.1",
    "text": "NEW",
    "ink": "cream",
    "x": 724,
@@ -66,7 +66,7 @@
   },
   {
    "at": 0.45,
-   "out": "hook:spin-0.05",
+   "out": "hook:You-0.1",
    "text": "WORN",
    "ink": "orange",
    "x": 356,
@@ -83,15 +83,6 @@
    "size": 54
   },
   {
-   "at": "consequence-0.1",
-   "out": "ligne-0.15",
-   "text": "WORN",
-   "ink": "orange",
-   "x": 540,
-   "y": 1235,
-   "size": 50
-  },
-  {
    "at": "consequence:slides",
    "out": "ligne-0.15",
    "text": "REAR SLIDES →",
@@ -99,15 +90,6 @@
    "x": 640,
    "y": 640,
    "size": 58
-  },
-  {
-   "at": "consequence:sideways",
-   "out": "ligne-0.15",
-   "x": 540,
-   "y": 1078,
-   "w": 330,
-   "h": 150,
-   "circle_at": "consequence:sideways"
   },
   {
    "at": "ligne-0.1",
@@ -162,24 +144,6 @@
    "x": 600,
    "y": 1230,
    "size": 56
-  },
-  {
-   "at": "hook:spin-0.05",
-   "out": "objection-0.15",
-   "text": "WORN",
-   "ink": "orange",
-   "x": 540,
-   "y": 1235,
-   "size": 56
-  },
-  {
-   "at": "hook:spin",
-   "out": "objection-0.15",
-   "x": 540,
-   "y": 1078,
-   "w": 330,
-   "h": 150,
-   "circle_at": "hook:spin+0.1"
   }
  ],
  "plans": [
@@ -224,36 +188,63 @@
    }
   },
   {
-   "at": "hook:spin-0.05",
+   "at": "hook:You-0.05",
    "scene": "top",
    "phrase": "hook",
    "fil": true,
    "weather": "rain",
-   "verbe": "amorce (schéma vu de dessus) : les pneus arrière usés, cercle orange sur l'essieu arrière au mot spin",
+   "verbe": "vue de dessus : l'arrière usé décroche, la voiture pivote d'un coup et part de côté au mot spin",
    "lanes": [
     {
-     "x": 425,
+     "x": 545,
      "w": 460,
      "mode": "abs"
     }
    ],
-   "speed": 0.01,
-   "y_start": 1100,
+   "speed": 150,
+   "y_start": 1400,
    "y_obs": -2400,
    "cam": [
     {
-     "at": 0,
-     "x": 540,
-     "y": 1100,
-     "s": 1.45
+     "at": 1.93,
+     "x": 545,
+     "y": 1338,
+     "s": 1.8
     },
     {
-     "at": 0.05,
-     "x": 540,
-     "y": 1100,
-     "s": 1.55,
-     "r": -3,
-     "dur": 0.8
+     "at": 1.94,
+     "x": 545,
+     "y": 1278.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 2.34,
+     "x": 545,
+     "y": 1218.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 2.74,
+     "x": 545,
+     "y": 1158.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 3.14,
+     "x": 545,
+     "y": 1098.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 3.54,
+     "x": 545,
+     "y": 1038.0,
+     "s": 1.8,
+     "dur": 0.4
     }
    ],
    "perso": {
@@ -275,7 +266,8 @@
       "dur": 1.0
      }
     ]
-   }
+   },
+   "steer_at": "hook:risk"
   },
   {
    "at": "objection-0.1",
@@ -365,37 +357,92 @@
    "phrase": "consequence",
    "fil": true,
    "weather": "rain",
-   "verbe": "schéma vu de dessus (pas une simulation) : l'arrière usé glisse, flèche REAR SLIDES, cercle sur l'essieu arrière ; UH panique puis sonné",
+   "verbe": "vue de dessus : la voiture roule, puis au mot sideways l'arrière part sur le côté et la voiture pivote (lacet ~18°) en glissant de travers ; UH panique puis sonné",
    "lanes": [
     {
-     "x": 425,
+     "x": 545,
      "w": 460,
      "mode": "abs"
     }
    ],
-   "speed": 0.01,
-   "y_start": 1100,
+   "speed": 150,
+   "y_start": 1400,
    "y_obs": -2400,
    "cam": [
     {
-     "at": 0,
-     "x": 540,
-     "y": 1100,
-     "s": 1.5
+     "at": 8.92,
+     "x": 545,
+     "y": 1338,
+     "s": 1.8
     },
     {
-     "at": 0.05,
-     "x": 540,
-     "y": 1100,
-     "s": 1.62,
-     "dur": 1.2
+     "at": 8.93,
+     "x": 545,
+     "y": 1278.0,
+     "s": 1.8,
+     "dur": 0.4
     },
     {
-     "at": "consequence:sideways",
-     "x": 540,
-     "y": 1100,
-     "s": 1.7,
-     "r": 4,
+     "at": 9.33,
+     "x": 545,
+     "y": 1218.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 9.73,
+     "x": 545,
+     "y": 1158.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 10.13,
+     "x": 545,
+     "y": 1098.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 10.53,
+     "x": 545,
+     "y": 1038.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 10.93,
+     "x": 545,
+     "y": 978.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 11.33,
+     "x": 545,
+     "y": 918.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 11.73,
+     "x": 545,
+     "y": 858.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 12.13,
+     "x": 545,
+     "y": 798.0,
+     "s": 1.8,
+     "dur": 0.4
+    },
+    {
+     "at": 12.53,
+     "x": 545,
+     "y": 738.0,
+     "s": 1.8,
      "dur": 0.4
     }
    ],
@@ -416,7 +463,8 @@
       "dur": 1.2
      }
     ]
-   }
+   },
+   "steer_at": "consequence:sideways-0.45"
   },
   {
    "at": "ligne-0.1",
