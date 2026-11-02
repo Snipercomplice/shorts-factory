@@ -6,7 +6,7 @@ tokens. Une ligne = une scène : nom proposé, ce qu'on doit VOIR (le verbe de l
 Une scène faite : cocher `[x]`, ajouter la date et le commit, la décrire dans `studio/flat2d/SCENES.md` §1.
 
 - [x] `brakefluid` : liquide de frein dans le circuit, bulles de vapeur qui apparaissent quand il chauffe, la pédale qui s'enfonce sans freiner (`boil_at`) · ép. 17 (freins en descente), 31/10 · FAIT 1/11 (routine, PR « scène brakefluid »)
-- [ ] `top` en mode ABS : la voiture vue de dessus s'arrête AVANT l'obstacle sans régler `y_start`/`dec` à la main (`stop_before`) · ép. 18, 31/10
+- [x] `top` en mode ABS : la voiture vue de dessus s'arrête AVANT l'obstacle sans régler `y_start`/`dec` à la main (`stop_before`) · ép. 18, 31/10 · FAIT 2/11 (routine) : `stop_before` (px ou true = 70), décélération calculée, vérifié jour/nuit/flip/2 voies
 - [ ] `top` route mouillée : pellicule d'eau et gerbes vues de dessus (`wet`) · ép. 18 (pneus usés sous la pluie), 31/10
 - [ ] `dash` : tableau de bord de nuit vu du conducteur, compteurs numériques allumés, commande des phares OFF / AUTO qui tourne (`switch_at`), lueur des feux de jour sur le capot · ép. 21 (feux arrière éteints), 1/11
 - [ ] `street` vitrine : voiture garée de nuit devant une vitrine, son reflet montre l'arrière noir puis les feux arrière allumés (`window: true`, `tail` keys) · ép. 21, 1/11

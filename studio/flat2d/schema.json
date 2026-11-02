@@ -163,6 +163,7 @@
         "dec_lock": { "type": "number", "default": 520, "doc": "décélération roues bloquées (plus faible)" },
         "y_obs": { "type": "number", "default": 520, "doc": "y de l'obstacle" },
         "y_start": { "type": "number", "default": 1500 },
+        "stop_before": { "type": "number|bool", "doc": "2/11 : la voiture s'arrête seule à N px de l'obstacle (true = 70), décélération calculée depuis brake_at ; au niveau du plan = voies abs ; par voie : lanes[].stop_before (toute voie)" },
         "brake_at": { "type": "time" },
         "steer_at": { "type": "time", "doc": "esquive (abs) ou roues braquées en vain (lock)" },
         "steer_dir": { "type": "number", "default": 1 },
