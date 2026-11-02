@@ -3,7 +3,7 @@
  "title": "Is the 3,000-mile oil change wasting your money?",
  "day": true,
  "fil_rouge": "l'huile neuve : versée fièrement à 0 s et reçue au visage, la courbe d'huile qui reste bonne bien après l'autocollant, l'huile propre qui part à la vidange avec l'argent",
- "nouveaute": "première vidange : le raton laveur verse l'huile neuve dans le moteur en coupe, se la prend au visage, puis glisse dans la flaque d'huile propre qu'on jette",
+ "nouveaute": "première vidange : scène oilchange (garage, capot levé, carter et bac) ; le raton verse le bidon d'huile neuve et se la prend au visage, puis l'huile encore dorée part au bac avec les billets",
  "indicateur": {
   "type": "watch",
   "at": 0,
@@ -56,7 +56,7 @@
    "text": "OIL CHANGE EVERY 3,000 MI?",
    "ink": "orange",
    "x": 540,
-   "y": 700,
+   "y": 650,
    "size": 58,
    "plate": true
   },
@@ -121,57 +121,52 @@
  "plans": [
   {
    "at": 0,
-   "scene": "cutaway",
+   "scene": "oilchange",
    "phrase": "hook",
    "fil": true,
-   "verbe": "moteur en coupe, l'huile circule ; le raton fier derrière la voiture se prend l'huile neuve au visage (texte caché : une vidange qui finit mal)",
-   "cut_at": 0,
-   "oil_at": 0,
-   "temp": [
+   "verbe": "le raton verse fièrement le bidon d'huile neuve dans le moteur ; sur « miles » l'huile lui gicle au visage (texte caché : une vidange qui tourne mal)",
+   "pour_at": 0,
+   "level": [
     {
      "at": 0,
-     "v": 1
+     "v": 0.55
     }
    ],
    "perso": {
     "in_scene": true,
     "at": 0,
-    "x": 120,
-    "y": 1236,
-    "s": 0.45,
+    "x": 200,
+    "y": 1150,
+    "s": 0.5,
     "poses": [
      {
       "at": 0,
-      "pose": "hips"
+      "pose": "pour"
      }
     ],
     "actions": [
      {
-      "at": 0,
-      "action": "pride",
-      "fail_at": "hook:oil"
-     },
-     {
-      "at": "hook:oil",
+      "at": "hook:miles",
       "action": "splash",
-      "liquid": "oil",
+      "liquid": "gold",
       "dir": "right"
      }
-    ]
+    ],
+    "pour_len": 150
    },
    "cam": [
     {
      "at": 0,
-     "x": 480,
-     "y": 1120,
-     "s": 1.25
+     "x": 420,
+     "y": 840,
+     "s": 1.35
     },
     {
      "at": "hook:miles",
-     "x": 420,
-     "y": 1130,
-     "s": 1.5,
-     "dur": 0.8
+     "x": 400,
+     "y": 860,
+     "s": 1.55,
+     "dur": 0.6
     }
    ]
   },
@@ -304,8 +299,8 @@
      "ease": "lin",
      "label": "REAL OIL",
      "label_at": "mecanisme:longer",
-     "lx": -120,
-     "ly": -60
+     "lx": -260,
+     "ly": -150
     }
    ],
    "marks": [
@@ -324,63 +319,70 @@
     {
      "at": 0,
      "x": 540,
-     "y": 860,
+     "y": 960,
      "s": 1.0
     },
     {
      "at": "mecanisme:manual",
-     "x": 600,
-     "y": 860,
-     "s": 1.1,
+     "x": 570,
+     "y": 940,
+     "s": 1.0,
      "dur": 1.5
     }
    ]
   },
   {
    "at": "preuve-0.1",
-   "scene": "cutaway",
+   "scene": "oilchange",
    "phrase": "preuve",
    "fil": true,
-   "flip": true,
-   "tint": "dusk",
-   "verbe": "l'huile propre part à la vidange ; le raton glisse dans la flaque sur « money »",
-   "cut_at": 0,
-   "oil_at": 0,
-   "temp": [
+   "day": true,
+   "verbe": "vidange : le bouchon tombe, l'huile encore dorée coule dans le bac avec des billets ; le raton glisse dans la flaque sur « drain »",
+   "drain_at": "preuve:pours",
+   "level": [
     {
      "at": 0,
-     "v": 1
+     "v": 0.9
     }
    ],
+   "bucket_label": "STILL CLEAN",
    "perso": {
+    "in_scene": true,
+    "at": 0,
+    "x": 360,
+    "y": 1300,
+    "s": 0.42,
     "poses": [
      {
       "at": 0,
-      "pose": "idle"
+      "pose": "point",
+      "dir": "right"
      }
     ],
     "actions": [
      {
-      "at": "preuve:money",
-      "action": "slip"
+      "at": "preuve:drain",
+      "action": "slip",
+      "dir": "left"
      }
     ]
    },
    "cam": [
     {
      "at": 0,
-     "x": 760,
-     "y": 1120,
-     "s": 1.6
+     "x": 560,
+     "y": 1080,
+     "s": 1.25
     },
     {
-     "at": "preuve:money",
-     "x": 700,
-     "y": 1100,
-     "s": 1.4,
-     "dur": 0.4
+     "at": "preuve:pours",
+     "x": 560,
+     "y": 1170,
+     "s": 1.45,
+     "dur": 0.8
     }
-   ]
+   ],
+   "stool": false
   },
   {
    "at": "objection-0.1",
@@ -454,25 +456,22 @@
   },
   {
    "at": "fin-0.1",
-   "scene": "cutaway",
+   "scene": "oilchange",
    "phrase": "fin",
    "fil": true,
-   "tint": "warm",
-   "verbe": "boucle sur le 1er plan : même moteur en coupe, le raton propre tend son téléphone (envoie-le)",
-   "cut_at": 0,
-   "oil_at": 0,
-   "temp": [
+   "verbe": "boucle sur le 1er plan : même garage, le raton propre tend son téléphone (envoie-le)",
+   "level": [
     {
      "at": 0,
-     "v": 1
+     "v": 0.6
     }
    ],
    "perso": {
     "in_scene": true,
     "at": 0,
-    "x": 120,
-    "y": 1236,
-    "s": 0.45,
+    "x": 200,
+    "y": 1150,
+    "s": 0.5,
     "poses": [
      {
       "at": 0,
@@ -487,14 +486,14 @@
    "cam": [
     {
      "at": 0,
-     "x": 480,
-     "y": 1120,
-     "s": 1.25
+     "x": 420,
+     "y": 860,
+     "s": 1.3
     },
     {
      "at": "fin:sticker",
-     "x": 420,
-     "y": 1130,
+     "x": 400,
+     "y": 860,
      "s": 1.45,
      "dur": 1.0
     }
