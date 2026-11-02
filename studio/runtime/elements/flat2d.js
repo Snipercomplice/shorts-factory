@@ -1460,6 +1460,108 @@
     };
   }
 
+  // ---------------------------------------------------------------- vidange (2/11, ép. 24) : avant de voiture capot levé,
+  // moteur en coupe, carter d'huile dessous, bac de vidange au sol. Sol du garage y 1300. Le raton laveur se place
+  // DANS la scène à gauche (`perso.in_scene`, x 200, y 1300, s 0,5) et verse avec la pose `pour` : son filet tombe dans le
+  // bouchon de remplissage (repère (470, 800)). `pour_at` : bouchon ôté, l'huile entre (le niveau du carter monte) ;
+  // `drain_at` : le bouchon de vidange (660, 1132) tombe, un filet d'huile coule dans le bac (niveau qui monte), des billets
+  // orange `$` tombent avec l'huile (`money`, défaut true) ; `dirty` keys 0 (huile neuve dorée) → 1 (noire) ; `level` keys
+  // 0-1 (niveau du carter, 0,6) ; `label` + `label_at` (orange, y 380) ; `bucket_label` (crème, sur le bac : « STILL CLEAN »).
+  function oilchange(g, sh) {
+    const G = 1300, day = !!sh.day;
+    const wall = day ? "#C9D3DF" : C.night2, floor = day ? "#8C96A6" : C.slate, ink = day ? C.night : C.cream;
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: wall }, g);
+    // mur du garage : panneau perforé + outils (silhouettes), néon
+    const peg = S("g", { opacity: day ? 0.35 : 0.5 }, g);
+    S("rect", { x: 60, y: 430, width: 960, height: 300, rx: 14, fill: day ? "#AEB9C8" : C.slate }, peg);
+    for (let x = 90; x < 1010; x += 40) for (let y = 455; y < 720; y += 40) S("circle", { cx: x, cy: y, r: 4, fill: day ? "#8F9BAD" : C.night }, peg);
+    for (const [x, h] of [[180, 170], [260, 120], [340, 190], [760, 150], [840, 110], [920, 170]]) S("rect", { x: x - 12, y: 480, width: 24, height: h, rx: 10, fill: day ? "#6F7C90" : C.mist }, peg);
+    S("rect", { x: 300, y: 300, width: 480, height: 18, rx: 9, fill: day ? C.cream : "#F2E6C2", opacity: 0.9 }, g);
+    S("rect", { x: -400, y: G, width: 1880, height: 800, fill: floor }, g);
+    S("rect", { x: -400, y: G, width: 1880, height: 8, fill: "#000", opacity: 0.18 }, g);
+    for (let x = -380; x < 1460; x += 180) S("path", { d: `M${x} ${G + 8} L${x - 120} ${G + 700}`, stroke: "#000", "stroke-width": 4, opacity: 0.12 }, g);
+    // avant de la voiture (crème), capot levé, baie moteur ouverte en coupe
+    const body = "M300 1150 L300 900 C300 870 320 850 350 850 L820 850 C880 850 930 870 960 900 L1010 960 C1030 990 1040 1030 1040 1070 L1040 1150 Z";
+    S("path", { d: body, fill: C.cream }, g);
+    S("rect", { x: 330, y: 862, width: 500, height: 280, rx: 18, fill: "#0B111C" }, g);                           // baie ouverte
+    S("path", { d: "M330 862 L830 862", stroke: C.cream, "stroke-width": 4, "stroke-dasharray": "14 10", opacity: 0.6 }, g);
+    S("path", { d: "M340 852 L880 600 L905 628 L360 866 Z", fill: C.cream2 }, g);                                   // capot levé
+    S("path", { d: "M612 728 L612 860", stroke: C.mist, "stroke-width": 8 }, g);                                       // béquille
+    S("rect", { x: 990, y: 1000, width: 60, height: 36, rx: 10, fill: "#FFE9A8" }, g);                                  // phare
+    // roue avant
+    S("circle", { cx: 880, cy: 1200, r: 100, fill: "#0B111C" }, g);
+    S("circle", { cx: 880, cy: 1200, r: 52, fill: C.mist }, g);
+    S("circle", { cx: 880, cy: 1200, r: 18, fill: C.slate2 }, g);
+    // moteur : couvre-culasse, bloc, carter d'huile (en coupe : on voit l'huile dedans)
+    S("rect", { x: 400, y: 820, width: 330, height: 56, rx: 16, fill: C.mist }, g);
+    S("rect", { x: 380, y: 870, width: 370, height: 210, rx: 22, fill: C.slate2 }, g);
+    for (let k = 0; k < 4; k++) S("rect", { x: 410 + k * 85, y: 896, width: 60, height: 90, rx: 10, fill: C.slate }, g);
+    S("rect", { x: 535, y: 796, width: 70, height: 30, rx: 6, fill: C.mist }, g);                                     // goulot de remplissage
+    S("rect", { x: 548, y: 798, width: 44, height: 14, rx: 4, fill: "#0B111C" }, g);
+    const capOn = S("rect", { x: 540, y: 776, width: 60, height: 30, rx: 8, fill: C.orange2 }, g);                    // bouchon de remplissage
+    const capOff = S("rect", { x: 640, y: 792, width: 60, height: 30, rx: 8, fill: C.orange2, opacity: 0, transform: "rotate(20 670 807)" }, g);
+    if (sh.stool !== false) {                                                                                          // marchepied du raton
+      S("rect", { x: 110, y: 1150, width: 200, height: 30, rx: 8, fill: C.orange2 }, g);
+      S("path", { d: "M130 1180 L115 1300 M290 1180 L305 1300 M122 1240 L298 1240", stroke: C.mist, "stroke-width": 14, "stroke-linecap": "round" }, g);
+    }
+    const defs = S("defs", {}, g), pid = "f2pan" + (++gid), cp = S("clipPath", { id: pid }, defs);
+    const PAN = "M420 1080 L710 1080 L690 1132 L440 1132 Z";
+    S("path", { d: PAN }, cp);
+    S("path", { d: PAN, fill: C.slate }, g);
+    const panOil = S("rect", { x: 400, width: 330, height: 80, "clip-path": `url(#${pid})` }, g);
+    S("path", { d: PAN, fill: "none", stroke: C.cream2, "stroke-width": 5 }, g);
+    // flèches d'huile qui circulent dans le bloc (crème, discrètes)
+    const circ = S("path", { d: "M420 1060 L420 900 L710 900 L710 1060", stroke: C.cream, "stroke-width": 5, "stroke-dasharray": "10 22", fill: "none", opacity: 0.5 }, g);
+    // bouchon de vidange + bac au sol
+    const plug = S("rect", { x: 646, y: 1130, width: 28, height: 22, rx: 5, fill: C.cream2 }, g);
+    const stream = S("path", { d: "", stroke: "#E8B33A", "stroke-width": 20, "stroke-linecap": "round", fill: "none", opacity: 0 }, g);
+    const bid = "f2bkt" + (++gid), bcp = S("clipPath", { id: bid }, defs);
+    const BKT = "M560 1210 L760 1210 L740 1300 L580 1300 Z";
+    S("path", { d: BKT }, bcp);
+    S("path", { d: BKT, fill: C.slate2 }, g);
+    const bktOil = S("rect", { x: 540, width: 240, height: 100, "clip-path": `url(#${bid})` }, g);
+    const bills = S("g", {}, g);
+    const billEls = Array.from({ length: 6 }, () => {
+      const b = S("g", { opacity: 0 }, bills);
+      S("rect", { x: -34, y: -20, width: 68, height: 40, rx: 6, fill: C.orange, stroke: C.orange2, "stroke-width": 4 }, b);
+      const tx = S("text", { x: 0, y: 12, "text-anchor": "middle", fill: C.night, ...font(32, 900) }, b); tx.textContent = "$";
+      return b;
+    });
+    S("path", { d: BKT, fill: "none", stroke: C.cream2, "stroke-width": 6 }, g);
+    S("path", { d: "M552 1210 L768 1210", stroke: C.cream2, "stroke-width": 10, "stroke-linecap": "round" }, g);
+    const bLab = S("text", { x: 560, y: 1360, "text-anchor": "middle", fill: ink, ...font(40, 900), opacity: 0 }, g); bLab.textContent = sh.bucket_label || "";
+    const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.orange, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
+    return (t) => {
+      const dirty = clamp(kf(sh.dirty, t, "v", 0)), col = mix("#E8B33A", "#2A1E14", dirty);
+      const pour = sh.pour_at != null && t >= sh.pour_at;
+      capOn.setAttribute("opacity", pour ? 0 : 1); capOff.setAttribute("opacity", pour ? 1 : 0);
+      const dr = sh.drain_at != null ? t - sh.drain_at : -1;
+      let lv = clamp(kf(sh.level, t, "v", 0.6));
+      if (pour && (dr < 0)) lv = clamp(lv + Math.min(t - sh.pour_at, 2) * 0.12);
+      if (dr >= 0) lv = clamp(lv - dr * 0.25);
+      const top = 1132 - 52 * lv;
+      panOil.setAttribute("y", top); panOil.setAttribute("fill", col);
+      circ.setAttribute("stroke-dashoffset", -t * 120); circ.setAttribute("opacity", dr >= 0 ? 0.15 : 0.5);
+      // bouchon qui tombe (0,35 s) dans le bac
+      const pf = dr >= 0 ? clamp(dr / 0.35) : 0;
+      plug.setAttribute("y", 1130 + pf * pf * 120); plug.setAttribute("opacity", dr >= 0.35 ? 0 : 1);
+      const on = dr >= 0.05 && lv > 0.02;
+      const wob = Math.sin(t * 17) * 5;
+      stream.setAttribute("opacity", on ? 1 : 0); stream.setAttribute("stroke", col);
+      stream.setAttribute("d", `M660 1134 Q${664 + wob} 1175 ${662} ${1215 + Math.min(dr, 1) * 40}`);
+      const fill = dr >= 0 ? clamp(dr * 0.22) : clamp(kf(sh.bucket, t, "v", 0));
+      bktOil.setAttribute("y", 1300 - 88 * fill); bktOil.setAttribute("fill", col);
+      bLab.setAttribute("opacity", sh.bucket_label && dr >= 0 ? prog(t, sh.drain_at + 0.6, 0.3) : 0);
+      billEls.forEach((b, i) => {
+        const s0 = 0.3 + i * 0.4, u = sh.money !== false && dr >= s0 ? clamp((dr - s0) / 0.6) : -1;
+        if (u < 0) { b.setAttribute("opacity", 0); return; }
+        const x = 660 + Math.sin(i * 2.1 + u * 4) * 40, y = 1140 + u * u * 120, r = (i % 2 ? 1 : -1) * (20 + u * 60);
+        b.setAttribute("opacity", 1); b.setAttribute("transform", `translate(${x} ${y}) rotate(${r}) scale(${1 - 0.25 * u})`);
+      });
+      lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
+    };
+  }
+
   // ---------------------------------------------------------------- vue arrière de nuit : feux arrière allumés ou éteints (31/10)
   // On suit une voiture par l'arrière, de nuit, sur une route qui fuit vers le point (540, 760). `tail` keys 0-1 : feux
   // arrière éteints (0, la voiture se confond avec la nuit) ou allumés (1, deux feux rouges + reflet sur la route).
@@ -1590,6 +1692,8 @@
     facepalm: { lean: 6,  head: 18, armL: [-250, -430], armR: [70, -820],  browL: 10,  browR: 10,  eye: 0.35, pupil: [0, 10],    mouth: "frown", hop: 0 },
     send:     { lean: 0,  head: -4, armL: [-250, -430], armR: [300, -660], browL: -4,  browR: -4,  eye: 1,    pupil: [0, 0],     mouth: "grin",  hop: 0, prop: "phone" },
     cheer:    { lean: 0,  head: 0,  armL: [-400, -970], armR: [400, -970], browL: -8,  browR: -8,  eye: 1.1,  pupil: [0, 0],     mouth: "grin",  hop: 1 },
+    // verser (2/11, scène oilchange) : bidon d'huile tenu haut dans la main droite, penché, filet doré qui tombe droit
+    pour:     { lean: 3,  head: -10, armL: [-240, -430], armR: [380, -900], browL: -8, browR: -8,  eye: 0.2,  pupil: [8, 4],     mouth: "grin",  hop: 0, prop: "jug" },
     // poses comiques (1/11 soir) : fier, dégonflé, panique, sonné, moulinets, mains au sol
     hips:     { lean: -4, head: -12, armL: [-225, -400], armR: [225, -400], browL: -8, browR: -8, eye: 0.14, pupil: [0, 0],   mouth: "grin",  hop: 0 },
     slump:    { lean: 9,  head: 24,  armL: [-235, -290], armR: [235, -290], browL: 14, browR: 14, eye: 0.5,  pupil: [0, 12],  mouth: "frown", hop: 0, ear: 1 },
@@ -1619,7 +1723,7 @@
   }
   // ACTIONS : durée de maintien par défaut (`dur`) ; après `dur`, retour à la pose courante en 0,45 s
   const ACTIONS = { slip: { dur: 2.2 }, smoke: { dur: 4 }, splash: { dur: 4 }, thrown: { dur: 1.6 }, sweat: { dur: 4 }, pride: { dur: 3 } };
-  const LIQUIDS = { water: C.cold, fuel: C.orange, oil: C.night, mud: "#6B4E3D", coffee: "#7A4A22" };
+  const LIQUIDS = { water: C.cold, fuel: C.orange, oil: C.night, gold: "#D98E04", mud: "#6B4E3D", coffee: "#7A4A22" };
   // mélange une pose d'action dans l'état courant, avec le poids w
   function blendPose(st, p, w, ds) {
     if (w <= 0) return;
@@ -1733,6 +1837,7 @@
       }
     }
     st.face = (o.dir || "right") === "left" ? -1 : 1;
+    st.t = t; st.pourLen = o.pour_len;   // filet du bidon (pose pour) : ondule avec t, longueur en unités locales
     return st;
   }
   // dessine le personnage dans `parent` (repère local) ; `set(t, st, bubble)` le met à jour
@@ -1806,6 +1911,16 @@
     S("path", { d: "M0 0 L0 -250", stroke: cloth2, "stroke-width": 44, "stroke-linecap": "round", fill: "none" }, wrench);
     S("path", { d: "M-60 -250 A64 64 0 1 1 60 -250 L34 -230 L34 -300 L-34 -300 L-34 -230 Z", fill: cloth2 }, wrench);
     S("path", { d: "M-8 -30 L-8 -220", stroke: fur, "stroke-width": 8, opacity: 0.5 }, wrench);
+    // bidon d'huile (pose `pour`, 2/11) : poignée dans la main, bec vers +x ; penché de 58°, le filet doré part du bec et
+    // tombe droit (il ne tourne pas avec le bidon) sur `st.pourLen` unités locales (430 par défaut)
+    const jugG = S("g", { opacity: 0 }, body);
+    const jugTilt = S("g", {}, jugG);
+    S("rect", { x: -30, y: -150, width: 230, height: 270, rx: 34, fill: C.cream }, jugTilt);
+    S("rect", { x: -30, y: -40, width: 230, height: 110, fill: C.orange }, jugTilt);
+    const jugTxt = S("text", { x: 85, y: 34, "text-anchor": "middle", fill: C.night, ...font(64, 900) }, jugTilt); jugTxt.textContent = "OIL";
+    S("path", { d: "M10 -150 L10 -210 L120 -210 L120 -150", stroke: C.cream2, "stroke-width": 26, fill: "none", "stroke-linejoin": "round" }, jugTilt);
+    S("rect", { x: 150, y: -230, width: 60, height: 90, rx: 10, fill: C.cream2 }, jugTilt);
+    const jugStream = S("path", { d: "", stroke: "#E8B33A", "stroke-width": 30, "stroke-linecap": "round", fill: "none" }, jugG);
     const phone = S("g", { opacity: 0 }, prop);
     S("rect", { x: -70, y: -230, width: 140, height: 250, rx: 22, fill: C.night }, phone);
     S("rect", { x: -56, y: -206, width: 112, height: 196, rx: 10, fill: belly }, phone);
@@ -1954,6 +2069,15 @@
         prop.setAttribute("transform", `translate(${handR[0]} ${handR[1]}) rotate(${st.mirror ? -30 : 30})`);   // l'outil penche vers la tête
         wrench.setAttribute("opacity", st.prop === "wrench" ? 1 : 0);
         phone.setAttribute("opacity", st.prop === "phone" ? 1 : 0);
+        jugG.setAttribute("opacity", st.prop === "jug" ? 1 : 0);
+        if (st.prop === "jug") {
+          const sg = st.mirror ? -1 : 1, a = (58 * Math.PI) / 180 * sg;
+          jugTilt.setAttribute("transform", `translate(${handR[0]} ${handR[1]}) scale(${sg} 1) rotate(58)`);
+          const bx = 180, by = -230;                                                // bec, repère du bidon
+          const ex = handR[0] + sg * (bx * Math.cos(Math.abs(a)) - by * Math.sin(Math.abs(a))), ey = handR[1] + bx * Math.sin(Math.abs(a)) + by * Math.cos(Math.abs(a));
+          const L = st.pourLen ?? 430, wob = Math.sin(st.t * 19) * 6;
+          jugStream.setAttribute("d", `M${ex} ${ey} Q${ex + sg * 40 + wob} ${ey + L * 0.35} ${ex + sg * 50} ${ey + L}`);
+        }
         for (const k in mouths) mouths[k].setAttribute("opacity", k === st.mouth ? 1 : 0);
         // suie et fourrure mouillée : recolorer seulement quand ça change
         const tint = `${st.soot.toFixed(2)}|${st.wet.toFixed(2)}`;
@@ -2066,7 +2190,7 @@
     };
   }
 
-  const KINDS = { split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, personnage };
+  const KINDS = { split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
