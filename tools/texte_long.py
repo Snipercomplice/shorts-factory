@@ -11,7 +11,9 @@ script, une phrase par ligne. Format de `texte.txt` :
   Segment de voix | segment suivant :: image 1 ; image 2 {etiquette} {etiquette}
 Une phrase par ligne ; `|` coupe l'image ; après `::`, une image par segment (`=` garde l'image d'avant).
 Étiquettes : {consequence} {promesse} (ouverture), {boucle} {rappel} {fermee} (grande boucle), {relance},
-{revelation} (la mini-révélation du chapitre), {cle} (phrase à retenir), {conseil} / {pas_conseil} (force 2.14).
+{revelation} (la mini-révélation du chapitre), {cle} (phrase à retenir), {conseil} / {pas_conseil} (force 2.14),
+{accueil} (« bonjour à tous », juste après la promesse) et {outro} (appel à s'abonner, après la ligne clé) : décision
+de h du 2/11/2026, ces phrases échappent aux interdits d'ouverture et de fin (2.1, 2.7), à l'adresse (2.6) et à 2.14.
 Les champs hors texte de `script.json` (originalite, nombres_libres, autorites, duree_cible, musique par chapitre…)
 sont conservés : seuls les chapitres, l'ouverture, la boucle, les relances et la ligne clé sont réécrits."""
 import json
@@ -60,6 +62,10 @@ def lire_texte(path):
             ph["conseil"] = True
         if "pas_conseil" in etiq:
             ph["conseil"] = False
+        for r in ("accueil", "outro"):
+            if r in etiq:
+                ph["rituel"] = r
+                ph["conseil"] = False
         par["phrases"].append(ph)
         for e in etiq:
             tags.setdefault(e, []).append(key)

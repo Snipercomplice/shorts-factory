@@ -19,6 +19,8 @@ docs/chaine_fr/checkpoints_qualite_2026-11-01.md :
        « peut-on ») : forme écrite, et la voix de synthèse la lit mal (2/11/2026, h entend « suce-t-il » pour
        « s'use-t-il ») ; à l'oral : « est-ce que… » ou l'ordre normal avec l'intonation (« il faut attendre combien ? ») ;
   2.7  fin : ligne_cle dans le dernier chapitre, dernière phrase ≤ 15 mots, aucun « pour conclure », « abonne-toi »… ;
+       exception (h, 2/11/2026) : les phrases {accueil} (≤ 2, après la promesse, avant 60 s) et {outro} (≤ 2, tout à
+       la fin, juste après la ligne clé) disent bonjour et invitent à s'abonner ; elles sont hors 2.1, 2.6 adresse, 2.7, 2.14 ;
   2.8  chaque chapitre a son `image_mecanisme` et son `decor` (décors tous différents, 5.3) ;
   2.9  ≥ 3 éléments d'`originalite` ;
   2.10 durée 840-960 s (15 min ± 1), ou `duree_cible` du script ;
@@ -100,7 +102,7 @@ def main(ep_dir):
     # ---- 2.1 ouverture
     o = s.get("ouverture", {})
     for p in ph:
-        if tm[p["key"]][0] < 30:
+        if tm[p["key"]][0] < 30 and not p.get("rituel"):
             low = p["dit"].lower()
             for w in OUVERTURE_INTERDITS:
                 if re.search(r"(?<![\w])" + re.escape(w) + r"(?![\w])", low):
@@ -210,9 +212,9 @@ def main(ep_dir):
             say("ALERTE", "2.6", f"{p['key']} : question par inversion « {inv.group(0)} » (écrit, mal lu par la voix) : « est-ce que… » ou ordre normal")
         if re.search(r"\d|%", p["dit"]):
             say("ALERTE", "2.6", f"{p['key']} : chiffres ou % en chiffres dans le texte dit (les écrire en lettres) : {p['dit'][:60]}")
-        if adr == "tu" and VOUS_RE.search(txt):
+        if adr == "tu" and VOUS_RE.search(txt) and not p.get("rituel"):
             say("ALERTE", "2.6", f"{p['key']} : « vous » alors que l'adresse est « tu »")
-        if adr == "vous" and TU_RE.search(txt):
+        if adr == "vous" and TU_RE.search(txt) and not p.get("rituel"):
             say("ALERTE", "2.6", f"{p['key']} : « tu » alors que l'adresse est « vous »")
         if p["dit"].rstrip().endswith("?"):
             qtimes.append((tm[p["key"]][0], p["key"]))
@@ -220,14 +222,29 @@ def main(ep_dir):
         if t2 - t1 < 45:
             say("ATTENTION", "2.6", f"deux questions à {t2 - t1:.0f} s d'écart ({k1}, {k2}) : au plus une toutes les 45 s")
 
+    # ---- accueil / outro (décision de h, 2/11/2026)
+    acc = [p for p in ph if p.get("rituel") == "accueil"]
+    outro = [p for p in ph if p.get("rituel") == "outro"]
+    if len(acc) > 2 or len(outro) > 2:
+        say("ALERTE", "2.7", f"{len(acc)} phrase(s) d'accueil et {len(outro)} d'outro (2 au plus chacune)")
+    pr_ = s.get("ouverture", {}).get("promesse")
+    for p in acc:
+        if tm[p["key"]][0] > 60 or (pr_ in tm and tm[p["key"]][0] < tm[pr_][0]):
+            say("ALERTE", "2.1", f"{p['key']} : l'accueil vient juste après la promesse, avant 60 s (l'accroche reste en premier)")
+    if outro and [p["key"] for p in ph[-len(outro):]] != [p["key"] for p in outro]:
+        say("ALERTE", "2.7", "les phrases d'outro doivent être les dernières du texte")
+    corps = [p for p in ph if p.get("rituel") != "outro"]
+
     # ---- 2.7 fin
-    last = ph[-1]
+    last = corps[-1]
     lk = ref("ligne_cle", s.get("ligne_cle"))
     if lk and lk["ci"] != nch - 1:
         say("ALERTE", "2.7", "la ligne « à retenir » n'est pas dans le dernier chapitre")
     if len(L.words(last["dit"])) > 15:
         say("ALERTE", "2.7", f"dernière phrase de {len(L.words(last['dit']))} mots (au plus 15) : arrêt net")
     for p in ph:
+        if p.get("rituel"):
+            continue
         low = p["dit"].lower()
         for w in FIN_INTERDITS:
             if re.search(r"(?<![\w])" + re.escape(w), low):
