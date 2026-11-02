@@ -8,6 +8,8 @@
       assemblée, comparée mot à mot au texte validé, nombres ramenés en chiffres des deux côtés : ≥ 97 % des mots
       retrouvés, et 0 écart sur un nombre, un sigle ou un nom propre (liste des écarts avec l'instant, à écouter) ;
   3.6 aucun silence > 2,2 s hors changement de chapitre ; aucun silence < 1,2 s à un changement de chapitre ;
+  3.3 bruits : aucun passage fort et plat comme un bruit blanc (audio_lib.bruits : clic, bloc de fichier lu comme du
+      son, saturation ; 2/11/2026, gemini-3.8-flash-tts renvoie un WAV avec un bloc C2PA) ;
   3.3 coutures : F0 médiane de chaque morceau à ≤ 1 demi-ton de la médiane de l'épisode (voix_morceaux.json) ;
   3.7 monotonie : plage de hauteur p10-p90 ≥ 3 demi-tons par chapitre ; les 3 profils (récit, explication,
       révélation) présents.
@@ -78,6 +80,13 @@ def check(ep_dir):
     rep = voix_long.prononciation(ep_dir)
     ph = L.phrases(s)
     print(f"\n{s['id']} : contrôle de la voix (Whisper {os.environ.get('WHISPER_MODEL', 'small')}, français)")
+    # ---- 3.3 bis bruits : clic, bloc de fichier lu comme du son (C2PA de Gemini, 2/11/2026), saturation
+    sig = A.read(voice, 24000)
+    br = A.bruits(sig, 24000)
+    if br:
+        say("ALERTE", "3.3", f"{len(br)} bruit(s) dans la voix : " + ", ".join(f"{L.mmss(a)} ({d:.2f} s)" for a, d in br))
+    else:
+        say("ok", "3.3", "aucun clic ni bruit dans la voix")
     hw = transcribe(voice)
     # ---- 3.4 mots
     ref_tok, ref_src = [], []

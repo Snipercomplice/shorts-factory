@@ -19,6 +19,58 @@ def read(path, sr=24000):
     return x
 
 
+def pcm_gemini(data, sr=24000):
+    """Réponse audio de Gemini TTS (octets base64 décodés) → mono float32 à sr Hz, sans ce qui n'est pas du son.
+    gemini-3.8-flash-tts renvoie un fichier WAV complet (en-tête RIFF + bloc `C2PA` de ~6 Ko, le certificat
+    d'origine IA) là où les anciens modèles renvoyaient du PCM brut : lu comme du PCM, l'en-tête donne un clic en tête
+    et le bloc C2PA ~0,13 s de bruit à pleine échelle en fin de prise (2/11/2026, démo FR). On ne garde que `data`."""
+    import struct
+    if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
+        i, pcm, rate = 12, None, sr
+        while i + 8 <= len(data):
+            cid, n = data[i:i + 4], struct.unpack("<I", data[i + 4:i + 8])[0]
+            if cid == b"fmt ":
+                ch, rate, bits = struct.unpack("<H", data[i + 10:i + 12])[0], struct.unpack("<I", data[i + 12:i + 16])[0], struct.unpack("<H", data[i + 22:i + 24])[0]
+                if ch != 1 or bits != 16:
+                    raise ValueError(f"WAV Gemini inattendu : {ch} canaux, {bits} bits")
+            elif cid == b"data":
+                pcm = data[i + 8:i + 8 + n]
+            i += 8 + n + (n & 1)
+        if pcm is None:
+            raise ValueError("WAV Gemini sans bloc data")
+        if rate != sr:
+            raise ValueError(f"WAV Gemini à {rate} Hz, attendu {sr}")
+        data = pcm
+    return np.frombuffer(data[: len(data) // 2 * 2], dtype="<i2").astype(np.float32) / 32768.0
+
+
+def bruits(x, sr, plat_min=0.4, min_s=0.04, hop_s=0.02):
+    """[(instant, durée)] des passages de bruit dans une voix : trames de 20 ms à la fois fortes (au-dessus du p90 de
+    la voix) et plates comme un bruit blanc (planéité spectrale > plat_min ; voix forte ≤ 0,3, même un « s »),
+    pendant au moins min_s. Trouve le bloc C2PA lu comme du son (2/11/2026), un clic long, une saturation."""
+    hop = int(sr * hop_s)
+    n = len(x) // hop
+    if n < 25:
+        return []
+    fr = x[: n * hop].reshape(n, hop)
+    db = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-9)
+    spec = np.abs(np.fft.rfft(fr * np.hanning(hop), axis=1)) + 1e-9
+    plat = np.exp(np.log(spec).mean(1)) / spec.mean(1)
+    fort = db > np.percentile(db[db > db.max() - 40], 90)
+    out, k = [], 0
+    while k < n:
+        if fort[k] and plat[k] > plat_min:
+            j = k
+            while j + 1 < n and fort[j + 1] and plat[j + 1] > plat_min:
+                j += 1
+            if (j - k + 1) * hop_s >= min_s:
+                out.append((round(k * hop_s, 2), round((j - k + 1) * hop_s, 2)))
+            k = j + 1
+        else:
+            k += 1
+    return out
+
+
 def frames_db(x, sr, hop_s=0.005):
     hop = int(sr * hop_s)
     n = len(x) // hop

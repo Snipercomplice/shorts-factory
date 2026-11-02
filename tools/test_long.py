@@ -332,8 +332,29 @@ def test_mix():
     expect("une montée par blanc assez long (chapitre, queue ; pas en tête : voix à 0,1 s)", rap["montees"] == 2, str(rap["montees"]))
     shutil.rmtree(d, ignore_errors=True)
 
+def test_wav_gemini():
+    print("audio_lib : réponse Gemini en WAV + bloc C2PA (2/11/2026), détection de bruit")
+    import struct
+    import numpy as np
+    sys.path.insert(0, TOOLS)
+    import audio_lib as A
+    pcm = (np.sin(np.arange(24000) / 10) * 8000).astype("<i2").tobytes()
+    fmt = b"fmt " + struct.pack("<IHHIIHH", 16, 1, 1, 24000, 48000, 2, 16)
+    body = b"WAVE" + fmt + b"data" + struct.pack("<I", len(pcm)) + pcm + b"C2PA" + struct.pack("<I", 6064) + bytes(range(256)) * 23 + bytes(176)
+    wav = b"RIFF" + struct.pack("<I", len(body)) + body
+    expect("WAV + C2PA : seul le bloc data est gardé", len(A.pcm_gemini(wav)) == 24000)
+    expect("PCM brut (anciens modèles) : inchangé", len(A.pcm_gemini(pcm)) == 24000)
+    v = A.read(os.path.join(ROOT, "episodes", "fr_ep01_moteur", "voix.mp3"), 24000)
+    expect("voix propre (fr_ep01) : aucun bruit", A.bruits(v, 24000) == [], str(A.bruits(v, 24000)))
+    sale = v.copy()
+    i = len(v) // 2
+    sale[i:i + 3000] = np.random.default_rng(0).uniform(-0.9, 0.9, 3000)
+    expect("0,13 s de bruit blanc injecté : trouvé", len(A.bruits(sale, 24000)) == 1, str(A.bruits(sale, 24000)))
+
+
 if __name__ == "__main__":
     test_nombres()
+    test_wav_gemini()
     test_texte()
     test_sources()
     test_srt()

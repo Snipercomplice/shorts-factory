@@ -134,8 +134,7 @@ def appel(text):
     for k in range(4):   # 429/5xx : attendre (lire le corps : « limit: 0 » ou « PerDay » = inutile d'insister)
         try:
             r = json.load(urllib.request.urlopen(req, timeout=300))
-            pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
-            return np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+            return A.pcm_gemini(base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]), SR)
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")[:400]
             if e.code == 429 and ("limit: 0" in msg or "PerDay" in msg):
@@ -235,7 +234,8 @@ def main(argv):
         m = meta[p["id"]]
         out.append({"paragraphe": p["id"], "chapitre": p["chapitre"], "profil": p["profil"], "debut": round(t, 3),
                     "fin": round(t + len(y) / SR, 3), "mots": p["mots"], "debit": m["debit"], "f0": m["f0"],
-                    "plage_dt": m["plage_dt"], "essais": m["essais"], "atempo": m["atempo"], "hors_bornes": m["hors_bornes"]})
+                    "plage_dt": m["plage_dt"], "essais": m["essais"], "atempo": m["atempo"], "hors_bornes": m["hors_bornes"],
+                    "bruits": A.bruits(y, SR)})
         t += len(y) / SR
     parts.append(np.zeros(int(0.9 * SR), np.float32))
     voix = np.concatenate(parts)
@@ -254,6 +254,8 @@ def main(argv):
             flags.append(f"débit {o['debit']} hors {lo}-{hi}")
         if o["ecart_f0_dt"] is not None and abs(o["ecart_f0_dt"]) > F0_TOL:
             flags.append(f"F0 à {o['ecart_f0_dt']:+.2f} demi-ton de la médiane (couture audible)")
+        if o["bruits"]:
+            flags.append(f"bruit dans la prise à {', '.join(f'{a:.1f} s' for a, _ in o['bruits'])} (clic, fin de fichier lue comme du son)")
         if o["fin"] - o["debut"] > MAX_S:
             flags.append(f"{o['fin'] - o['debut']:.0f} s (> {MAX_S})")
         if flags:
