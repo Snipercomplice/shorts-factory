@@ -1,0 +1,51 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "non_examine": [
+  "sound quality and exact timing synchronization",
+  "smoothness of the 2D animations between frames"
+ ],
+ "ecart_reference": "Top viral shorts use higher contrast typography and clearer character expressions on the first frame to maximize 0.5s retention.",
+ "prevision": {
+  "pct_regarde": 52,
+  "partages_pm": 3.5
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Le texte incrusté en bas chevauche la zone sûre et le sous-titre de la plateforme.",
+   "correction": "Remonter le texte principal et le sous-titre pour respecter la zone sûre verticale.",
+   "cible": "texte"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 4,
+   "probleme": "Le graphique montre bien la courbe mais l'élément orange (le coût) manque de visibilité immédiate.",
+   "correction": "Augmenter le contraste de la courbe orange pour indiquer plus clairement la perte financière.",
+   "cible": "scene"
+  },
+  {
+   "plan": 7,
+   "probleme": "La distinction entre le manuel et l'autocollant pourrait être plus percutante visuellement pour appuyer la ligne clé.",
+   "correction": "Mettre en avant un pictogramme de manuel ouvert plus explicite face au sticker barré.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Une animation plus marquée du raton laveur subissant l'éclaboussure d'huile dès les premières secondes pour accentuer l'effet comique."
+ ],
+ "points_forts": [
+  "Sujet universel touchant au portefeuille de chaque conducteur.",
+  "Fil rouge clair avec le raton laveur et l'huile moteur.",
+  "Courbe explicite dans le plan mécanisme facilitant la compréhension rapide."
+ ],
+ "drole": 1,
+ "_meta": {
+  "modele": "gemini-3.5-flash-lite",
+  "media": "/mnt/project-files/videos/en_ep24_oil3000/planche.png",
+  "secondes": 46.9,
+  "tokens_gemini": 4316,
+  "date": "2026-11-02T07:05:10Z"
+ }
+}

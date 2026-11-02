@@ -7,7 +7,8 @@ Code de sortie 1 s'il y a une ALERTE. Ce qu'il vérifie (chaque test rattrape un
   - format : 1080×1920, 60 i/s (30 pour les exports Instagram/TikTok) ;
   - durée : vidéo = total de episode.json ± 0,3 s, et voix (voix.mp3) finie au moins 1 s avant la fin (bug Trilogy :
     narration plus longue que la timeline) ;
-  - son : −14 LUFS ± 1 (ebur128), crête vraie ≤ −1 dBTP ;
+  - son : −14 LUFS ± 1 (ebur128), crête vraie ≤ −1 dBTP ; ni clic au début ni rafale de bruit après le dernier mot
+    (WAV Gemini lu brut, 2/11 : tools/reparer_voix.py) ;
   - écran noir (blackdetect ffmpeg) > 0,4 s hors carton final (écran vide des transitions shader, 24/10) ;
   - image figée (freezedetect) : ATTENTION ≥ 1 s, ALERTE ≥ 2 s (grain et sous-titres bougent normalement) ;
   - zone sûre : rendu de contrôle SAFE_ZONE=1 à 2 images/s (Chromium, pas de vidéo), cadres jaunes détectés par pixels :
@@ -137,6 +138,12 @@ def main():
         vd = duration(voice)
         if vd > vdur - VOICE_MARGIN:
             R.alert("durée", f"voix {vd:.2f} s pour une vidéo de {vdur:.2f} s : la voix finit trop tard (marge {VOICE_MARGIN} s)")
+        # clic en tête / rafale de bruit après le dernier mot (WAV Gemini lu brut, ép. 6 à 24, corrigé le 2/11)
+        import reparer_voix
+        if reparer_voix.verifier(voice) or reparer_voix.verifier(video, voice):
+            R.alert("son", "clic au début ou bruit après le dernier mot → python3 tools/reparer_voix.py (voix ou video)")
+        else:
+            R.ok("son", "ni clic au début ni bruit après le dernier mot")
     # ---- son
     log = ffmpeg_log(["-i", video, "-af", "ebur128=peak=true", "-vn"])
     m = re.search(r"Integrated loudness:\s*I:\s*(-?[\d.]+) LUFS", log); tp = re.search(r"Peak:\s*(-?[\d.]+) dBFS", log)

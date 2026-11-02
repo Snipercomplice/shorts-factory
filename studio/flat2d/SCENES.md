@@ -264,7 +264,7 @@ cadrer `x 470-540 y 760-880 s 0,9-1,6`. Bouge seul.
 `lanes` `[{x, w (460), mode lock|abs|pump, label, size, ghost, label_at}]` (1 voie = une conduite, 2 voies = la
 comparaison PUMP / PRESS & HOLD), `speed` (800), `dec` (900), `dec_lock` (520), `y_obs` (520), `y_start` (1500),
 `brake_at`, `steer_at` (esquive si abs ; roues braquées en vain si lock), `steer_dir`, `gaps_at` `[[t0, t1]…]` (pied
-levé en mode pump : traces orange), `label_at`, `label_y` (1360), `t0` / `t0_at`. L'obstacle est à `(x + w/4, y_obs)` ;
+levé en mode pump : traces orange), `label_at`, `label_y` (1360), `t0` / `t0_at`. `stop_before` (2/11) : la voiture s'arrête d'elle-même à N px du pare-chocs de l'obstacle (`true` = 70), la décélération est calculée depuis `brake_at` (plus de réglage de `y_start` / `dec` à la main) ; au niveau du plan il vise les voies `abs`, `lanes[].stop_before` vise une voie précise ; elle ne traverse jamais l'obstacle. L'obstacle est à `(x + w/4, y_obs)` ;
 cadrer `x 540-560 y 900-1300 s 1,0-1,35`. Bouge seul.
 
 ### `steering` : volant

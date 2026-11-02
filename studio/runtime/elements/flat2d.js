@@ -848,9 +848,22 @@
       const t0 = sh.t0_at ?? sh.t0 ?? sh.at;
       for (const l of L) {
         const mode = l.ln.mode;
-        const dec = mode === "lock" ? (sh.dec_lock || 520) : (sh.dec || 900);
         const gaps = mode === "pump" ? (sh.gaps_at || []).map(([a, b]) => [a - t0, b - t0]) : [];
         const bAt = sh.brake_at != null ? sh.brake_at - t0 : null;
+        // stop_before (2/11) : la voiture s'arrête d'elle-même à `gap` px du pare-chocs de l'obstacle (true = 70) ;
+        // la décélération se calcule (dichotomie sur travel), plus besoin de régler y_start / dec à la main.
+        const sb = l.ln.stop_before ?? (mode === "abs" ? sh.stop_before : null);   // au niveau du plan : voies abs seulement
+        let dec = mode === "lock" ? (sh.dec_lock || 520) : (sh.dec || 900);
+        if (sb != null && sb !== false && bAt != null) {
+          if (l.decSB == null) {
+            const want = y0 - (l.obsY + 236 + (sb === true ? 70 : sb));
+            const far = (dd) => travel(bAt + 30, { speed: sh.speed || 800, brake_at: bAt, dec: dd, gaps });
+            let lo = 50, hi = 20000;
+            if (far(hi) > want) l.decSB = hi;   // freinage trop tardif : arrêt le plus court possible
+            else { for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (far(m) > want) lo = m; else hi = m; } l.decSB = hi; }
+          }
+          dec = l.decSB;
+        }
         let d = travel(t - t0, { speed: sh.speed || 800, brake_at: bAt, dec, gaps });
         const lateral = mode === "abs" && sh.steer_at != null ? -l.W / 2 * ease.io(clamp((t - sh.steer_at) / 0.9)) * (sh.steer_dir ?? 1) * -1 : 0;
         const xStart = l.X + l.W / 4;
@@ -859,6 +872,7 @@
         const stopY = l.obsY + 236 + 6;   // pare-chocs contre pare-chocs
         let crashed = false;
         if (mode !== "abs" && y < stopY) { y = stopY; crashed = true; }
+        if (sb != null && sb !== false && y < stopY) y = stopY;   // jamais à travers l'obstacle
         l.me.g.setAttribute("transform", `translate(${x} ${y}) rotate(${mode === "abs" ? -18 * Math.sin(Math.PI * clamp((t - (sh.steer_at ?? 1e9)) / 0.9)) : 0})`);
         const braking = bAt != null && t - t0 >= bAt && !gaps.some(([a, b]) => t - t0 >= a && t - t0 < b);
         l.me.lightsR.forEach((e) => e.setAttribute("fill", braking ? "#E0475B" : "#5E2430"));

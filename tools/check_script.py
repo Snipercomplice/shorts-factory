@@ -266,7 +266,7 @@ if lang == "en":
 if lang == "en":
     allt = [l["text"] for l in lines]
     full_d = digits(" ".join(allt))
-    nums = {n for n in re.findall(r"\d+(?:\.\d+)?", full_d) if n != "1"}
+    nums = {n for n in re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", full_d)) if n != "1"}
     nums |= {m.lower() for m in re.findall(r"\b(half|third|quarter|twice|double|triple)\b", full_d, re.I)}
     if len(nums) >= 4:
         say("ALERTE", f"clarté : {len(nums)} nombres différents dits ({', '.join(sorted(nums))}) ; un chiffre-clé, deux au plus (C1)")

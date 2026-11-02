@@ -87,6 +87,10 @@ def main():
         subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", tmp.name,
                         "-af", "loudnorm=I=-14:TP=-1.5", "-b:a", "160k", out], check=True)
     print(out, round(len(pcm) / 48000, 1), "s")
+    # contrôle : plus jamais de rafale de bruit en fin ni de clic en tête (tools/reparer_voix.py, 2/11/2026)
+    if subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "reparer_voix.py"),
+                       "verifier", out]).returncode:
+        sys.exit(f"ALERTE {out} : clic ou bruit trouvé, voix à ne pas utiliser")
 
 
 if __name__ == "__main__":
