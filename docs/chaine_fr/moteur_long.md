@@ -46,6 +46,9 @@ python3 tools/qa_voice.py --mots-a-risque episodes_fr/<id>       # mots_a_risque
 python3 tools/voix_gemini.py --long episodes_fr/<id> --refaire c3p2   # un paragraphe seul, si l'écoute le demande
 ```
 
+Durée : Algieba lit à ~2,8 mots/s, plus vite que l'estimation à 2,6 ; l'assemblage ralentit chaque morceau au-delà de
+2,7 mots/s (atempo total ≤ 6 %). Pour 14-16 min, viser ~2 200 mots de texte (ép. 1 : 2 065 mots → 12:59 sans ralenti).
+
 Prononciation : `episodes_fr/prononciation_commune.json` (CO, CO2, ADEME, kWh…) puis `episodes_fr/<id>/prononciation.json`.
 Chaque faute entendue par h = une entrée dans le fichier commun, le jour même.
 

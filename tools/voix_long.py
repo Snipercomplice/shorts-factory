@@ -17,7 +17,8 @@ Règles (guide docs/video_longue_fr.md §4, mesures du 1/11) :
   ligne à retenir), F0 médiane à ≤ 1 demi-ton de la médiane des morceaux ; hors bornes = nouvelle prise, 3 au plus
   (`--essais`), on garde la meilleure, puis `atempo` dans ±6 % si le débit reste hors bornes ;
 - assemblage : chaque morceau normalisé à −16 LUFS, 0,4 s entre phrases (dans le morceau, laissé à Gemini),
-  1,0 s entre paragraphes, 1,8 s entre chapitres ; sorties `voix.mp3` (dans le dossier de l'épisode, à garder dans
+  1,0 s entre paragraphes, 1,8 s entre chapitres ; un morceau à plus de 2,7 mots/s y est ralenti jusqu'à 2,7
+  (`atempo` total ≤ 6 %, le morceau en cache ne change pas) ; sorties `voix.mp3` (dans le dossier de l'épisode, à garder dans
   git : la régénérer coûte) et `voix_morceaux.json` (début, fin, débit, F0, essais de chaque morceau).
 Les morceaux sont gardés dans /mnt/project-files/voix/<id>/morceaux/ (sinon build/<id>_long/voix/), avec l'empreinte du
 texte envoyé : relancer ne repaie jamais un morceau inchangé. Une prise ratée ne se relance pas en boucle : 3 essais,
@@ -45,6 +46,8 @@ DEBIT_CLE = (2.2, 3.0)
 F0_TOL = 1.0
 MAX_S = 70
 ATEMPO_MAX = 0.06
+DEBIT_POSE = 2.7  # à l'assemblage, un morceau plus rapide est ralenti jusqu'ici (atempo total ≤ 6 %) ; mesure du 2/11 :
+                  # Algieba parle à ~2,8 mots/s, la démo validée par h tournait à ~2,6 (ép. 1 : 12:59 au lieu de 14:30)
 PAUSE_PARA, PAUSE_CHAP = L.PAUSE_PARAGRAPHE, L.PAUSE_CHAPITRE
 TARGET_LUFS = -16.0
 
@@ -225,16 +228,25 @@ def main(argv):
     parts, out, t = [], [], 0.0
     for i, p in enumerate(paras):
         y, _ = sf.read(os.path.join(md, f"{p['id']}.wav"), dtype="float32")
+        m = meta[p["id"]]
+        fac2 = 1.0
+        if m["debit"] > DEBIT_POSE:
+            fac2 = max((1 - ATEMPO_MAX) / m["atempo"], DEBIT_POSE / m["debit"])
+            if fac2 < 0.999:
+                y = atempo(y, fac2)
+            else:
+                fac2 = 1.0
+        debit = round(m["debit"] * fac2, 2)
         y = A.normalize(y, SR, TARGET_LUFS)
         if i:
             gap = PAUSE_CHAP if p["ci"] != paras[i - 1]["ci"] else PAUSE_PARA
             parts.append(np.zeros(int(gap * SR), np.float32))
             t += gap
         parts.append(y)
-        m = meta[p["id"]]
         out.append({"paragraphe": p["id"], "chapitre": p["chapitre"], "profil": p["profil"], "debut": round(t, 3),
-                    "fin": round(t + len(y) / SR, 3), "mots": p["mots"], "debit": m["debit"], "f0": m["f0"],
-                    "plage_dt": m["plage_dt"], "essais": m["essais"], "atempo": m["atempo"], "hors_bornes": m["hors_bornes"],
+                    "fin": round(t + len(y) / SR, 3), "mots": p["mots"], "debit": debit, "f0": m["f0"],
+                    "plage_dt": m["plage_dt"], "essais": m["essais"], "atempo": round(m["atempo"] * fac2, 3),
+                    "hors_bornes": m["hors_bornes"],
                     "bruits": A.bruits(y, SR)})
         t += len(y) / SR
     parts.append(np.zeros(int(0.9 * SR), np.float32))
