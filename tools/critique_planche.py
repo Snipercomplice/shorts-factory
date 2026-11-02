@@ -16,6 +16,12 @@ Usage :
   python3 tools/critique_planche.py episodes/<id> [--video export.mp4] --verdict v.json   # enregistrer un verdict Claude
   python3 tools/critique_planche.py episodes/<id> --texte               # AVANT la voix : test du spectateur pressé (1/11),
                                                                         # texte seul, sans image (≈ 0 token Claude)
+  python3 tools/critique_planche.py episodes/<id> --sans-script         # APRÈS le juge planche ok (2/11) : juge visuel
+        # indépendant : 1) lit les 8 images de build/<id>/planche/ SANS le script (ce qu'un spectateur sans le son croit
+        # voir affirmer) ; 2) confronte cette lecture au texte et à la ligne « Good to know ». P0 = contradiction
+        # substantielle (une image prise seule affirme le contraire du message, ou un fait faux : le graphe de l'ép. 22) ;
+        # une ambiguïté mineure = P1, jamais bloquante. Retour arrière : JUGE_AVEUGLE=0 (sort 0 sans rien faire) ;
+        # --avis = ne bloque jamais (code 0 même avec P0). Verdict : critique_aveugle.json, bord étape « aveugle ».
 Chaque verdict est aussi ajouté au dossier de bord (tools/bord.py : contexte des étapes d'avant, renvoi à l'étape fautive,
 non_examine, ecart_reference).
 Sortie : episodes/<id>/critique_planche.json (ou critique_video.json, critique_texte.json) ; code 0 = ok, 1 = à corriger, 2 = erreur,
@@ -55,6 +61,24 @@ def consigne_texte(ep):
     s = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
     lignes = "\n".join(f"- [{l['key']}] {l['text']}" for l in s["lines"])
     hooks = "\n".join(f"   - {h}" for h in (s.get("hooks") or [])) or "   (none: propose three, one per form)"
+    if s.get("accroche_variante") == "S":     # essai tiré au sort (2/11) : bras « scène », C0 (a)(b) ne s'appliquent pas
+        c0 = """C0 RANDOMISED TRIAL, arm S ("scene" hook): this episode's first sentence must put "you" inside a lived scene
+   WITHOUT announcing a loss or attacking a belief (that is the other arm). Do NOT report the absence of a loss or of a
+   question as a defect. Report P0 only if (c) it already gives the answer or the mechanism, or (d) it overstates a fact
+   (the hook must be true as worded), or if it is not a scene at all. Copy lines[0] unchanged into "accroche"."""
+    else:
+        c0 = f"""C0 The hook (first sentence; 2/11, our hooks describe the situation instead of opening a gap). P0 if ANY of:
+   (a) no precise question in your head after it (a neutral scene like "You change your oil every 3,000 miles, like the
+   sticker says." or "On freezing mornings, you start the car and wait." = P0); (b) no loss for "you" (money with an
+   amount that matters, body, car) and no belief of the viewer under attack; (c) it already gives the answer or the
+   mechanism, so nothing is left to wait for; (d) it is vague clickbait the video does not pay off within 8 s, or it
+   overstates the fact (the hook must be true as worded: never stronger than the "Good to know" line of the description
+   allows; "That 3,000-mile sticker doesn't know your engine." is fine, "Your 3,000-mile oil change is throwing money
+   away." overstates for severe-use cars). Strong references: "That 3,000-mile sticker is costing you
+   money every year." (loss + hidden why), "Never wear this while driving in winter." (ban + hidden object), "Premium
+   gas is a waste of your money in most cars." (belief attacked + hidden why). No "might", "maybe", "can" hedging.
+   Hook candidates from the author (pick the strongest that stays TRUE, or write a better one, in "accroche"):
+{hooks}"""
     return f"""You are an ordinary English-speaking driver scrolling Instagram Reels, slightly distracted. You hear this
 30-second car explainer ONCE, at speaking pace, no rewind. Then you are a strict viral-shorts script editor.
 
@@ -68,16 +92,7 @@ Step 0, as the viewer, you hear ONLY the first sentence (about 2.5 s) with the t
 do you stop scrolling? Write the precise question it puts in your head (or "none").
 Step 1, as the viewer: after one listen, write what you remember in ONE sentence of 12 words max.
 Step 2, as the editor, apply this grid (P0 = must fix before recording the voice):
-C0 The hook (first sentence; 2/11, our hooks describe the situation instead of opening a gap). P0 if ANY of:
-   (a) no precise question in your head after it (a neutral scene like "You change your oil every 3,000 miles, like the
-   sticker says." or "On freezing mornings, you start the car and wait." = P0); (b) no loss for "you" (money with an
-   amount that matters, body, car) and no belief of the viewer under attack; (c) it already gives the answer or the
-   mechanism, so nothing is left to wait for; (d) it is vague clickbait the video does not pay off within 8 s, or it
-   overstates the fact (the hook must be true as worded). Strong references: "That 3,000-mile sticker is costing you
-   money every year." (loss + hidden why), "Never wear this while driving in winter." (ban + hidden object), "Premium
-   gas is a waste of your money in most cars." (belief attacked + hidden why). No "might", "maybe", "can" hedging.
-   Hook candidates from the author (pick the strongest that stays TRUE, or write a better one, in "accroche"):
-{hooks}
+{c0}
 C1 More than ONE key number the viewer must hold in mind, or any arithmetic to follow (P0).
 C2 More than ONE mechanism or more than one claim to understand; any sentence that brings a second topic (a law, a
    year, an agency, a side case) instead of serving the single idea (P0). Name the sentence to cut.
@@ -308,6 +323,8 @@ def main():
             juge_claude(ep, kind, prompt, "script.json (texte seul, aucune image)")
         model, v, usage = r
         return rendre(ep, eid, kind, v, model, "script.json", time.time() - t0, usage)
+    if "--sans-script" in a:
+        return juge_aveugle(ep, eid, "--avis" in a)
     media = opt.get("--video") or opt.get("--image") or f"/mnt/project-files/videos/{eid}/planche.png"
     if kind == "planche" and not opt.get("--image") and not opt.get("--verdict") and "--sans-refaire" not in a:
         # 1/11 soir (ép. 23) : le 2e tour avait jugé l'ANCIENNE image ; la planche est toujours refaite avant le juge
@@ -341,6 +358,97 @@ def main():
         juge_claude(ep, kind, prompt, media)
     model, v, usage = r
     rendre(ep, eid, kind, v, model, media, time.time() - t0, usage)
+
+
+def consigne_aveugle_1(n):
+    return f"""You are an ordinary viewer scrolling vertical short videos with the SOUND OFF. You know nothing about this
+video's topic, title or script. You receive {n} frames of one short, in time order (a 2-3 word burned-in subtitle may be
+visible: it is part of what a muted viewer sees). Read them like that viewer.
+For EACH frame, say what you see and what CLAIM a viewer would take from it on its own (a cause and effect, a
+comparison, a "more / less / better / worse", a danger, a rule). Then give the message of the whole video as this
+muted viewer would state it, and list every factual assertion the images make on their own.
+Answer ONLY with JSON, in English, no markdown:
+{{"frames": [{{"n": 1, "voit": "what is shown", "affirme": "what this frame alone asserts, or 'nothing'"}}],
+  "message_global": "one sentence", "affirmations": ["each factual claim the images make, as a viewer would state it"]}}"""
+
+
+def consigne_aveugle_2(ep, lecture):
+    s = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
+    lignes = "\n".join(f"- [{l['key']}] {l['text']}" for l in s["lines"])
+    exc = s.get("exceptions") or ""
+    pub = os.path.join(ep, "publication.json")
+    if os.path.exists(pub):
+        d = json.load(open(pub, encoding="utf-8")).get("youtube", {}).get("description", "")
+        m = re.search(r"Good to know:.*", d)
+        exc = m.group(0) if m else exc
+    return f"""You are the independent scientific reviewer of a 2D car-explainer short. A first reader described the frames
+WITHOUT knowing the script (sound off, no title). Now confront that reading with what the voice actually says.
+
+What the muted reader understood (JSON, written before seeing the script):
+{json.dumps(lecture, ensure_ascii=False, indent=1)}
+
+Spoken script:
+{lignes}
+Title: {s.get('title', '')}
+Key line to remember: {s.get('ligne_cle', '')}
+Known limits of the claim (description): {exc or '(none written)'}
+
+Judge ONLY this: does any frame, taken on its own, assert the OPPOSITE of the video's message, or a fact that is false
+(a curve rising when the voice says it stays flat, a label that states the myth as truth, a quantity shown bigger when
+it is smaller)? That is a SUBSTANTIAL contradiction = P0 (we published a chart whose "premium = more power" dotted curve
+drew alone for 1.3 s without a label: that is the P0 we must catch). A frame that is merely ambiguous, incomplete, or
+shows the belief clearly labelled as a belief before it is struck out = P1 at most, never P0. Do not judge style,
+rhythm, drawing quality or the hook: other judges do. Is the muted reader's "message_global" the same as the script's
+message? If it is the opposite, P0; if it is vaguer, P1.
+cible: decoupage = fixable by timing, labels or camera; scene = the drawing must change; texte = the script contradicts itself.
+{bord.contexte(ep, "aveugle")}
+
+Answer ONLY with JSON, in French, no markdown:
+{{"ok": true|false, "note_sur_10": n, "lecture_sans_son": "the muted reader's message, copied",
+  "meme_message": true|false,
+{bord.CHAMPS_COMMUNS}
+  "p0": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte"}}],
+  "p1": [{{"plan": n, "probleme": "...", "correction": "...", "cible": "decoupage|scene|texte"}}],
+  "manques": [], "points_forts": ["..."]}}
+{bord.PREVISION_DOC}
+ok = true only if there is no P0 at all."""
+
+
+def juge_aveugle(ep, eid, avis):
+    """Juge visuel indépendant (2/11, regard extérieur : « interpréter les images sans connaître le script, puis confronter
+    au message scientifique ; bloquer les contradictions substantielles, pas chaque ambiguïté »). Deux appels Gemini."""
+    import glob
+    if os.environ.get("JUGE_AVEUGLE", "1") == "0":
+        print(f"{eid} · juge sans script désactivé (JUGE_AVEUGLE=0)"); sys.exit(0)
+    frames = sorted(glob.glob(os.path.join(ROOT, "build", eid, "planche", "t*.png")),
+                    key=lambda f: float(re.search(r"t([\d_.]+)\.png$", f).group(1).replace("_", ".")))
+    if not frames:
+        print(f"{eid} · aucune image dans build/{eid}/planche/ : lancer planche.sh (ou le juge planche) d'abord")
+        sys.exit(0 if avis else 2)
+    parts = [{"text": consigne_aveugle_1(len(frames))}]
+    for f in frames[:12]:
+        parts.append({"inline_data": {"mime_type": "image/png", "data": base64.b64encode(open(f, "rb").read()).decode()}})
+    t0 = time.time()
+    r1 = appel(parts)
+    if r1 is None:
+        print(f"{eid} · juge sans script : aucun modèle n'a répondu (étape 1) ; non bloquant, à relancer")
+        sys.exit(0)
+    m1, lecture, u1 = r1
+    r2 = appel([{"text": consigne_aveugle_2(ep, lecture)}])
+    if r2 is None:
+        print(f"{eid} · juge sans script : aucun modèle n'a répondu (étape 2) ; non bloquant, à relancer")
+        sys.exit(0)
+    m2, v, u2 = r2
+    v["lecture_images"] = lecture
+    usage = {"totalTokenCount": (u1.get("totalTokenCount") or 0) + (u2.get("totalTokenCount") or 0)}
+    if avis:
+        v["_avis_seulement"] = True
+    try:
+        rendre(ep, eid, "aveugle", v, f"{m1}+{m2}", f"build/{eid}/planche/ ({len(frames)} images, sans script)", time.time() - t0, usage)
+    except SystemExit as e:
+        if v.get("lecture_sans_son"):
+            print(f"  LU SANS LE SON : {v['lecture_sans_son']} ({'même message' if v.get('meme_message') else 'MESSAGE DIFFÉRENT'})")
+        sys.exit(0 if avis else e.code)
 
 
 def rendre(ep, eid, kind, v, model, media, duree, usage):

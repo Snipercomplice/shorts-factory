@@ -19,9 +19,10 @@ Coût Claude : 0 (fichier lu par les juges Gemini ; la session lit seulement --r
 import glob, json, os, re, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ETAPES = ["sujet", "texte", "voix", "planche", "video", "publication", "stats"]
-AVANT_PUBLICATION = ETAPES[:-1]
-SANS_DEFAUTS = ("planche", "video", "publication")   # ces juges voient les notes d'avant, pas les défauts (pas de recopie, 1/11 soir)
+ETAPES = ["sujet", "texte", "voix", "planche", "aveugle", "video", "publication", "stats"]
+OPTIONNELLES = {"aveugle"}      # juge visuel sans script (2/11) : son absence ne rend pas le dossier incomplet (retour arrière)
+AVANT_PUBLICATION = [e for e in ETAPES[:-1] if e not in OPTIONNELLES]
+SANS_DEFAUTS = ("planche", "aveugle", "video", "publication")   # ces juges voient les notes d'avant, pas les défauts (pas de recopie, 1/11 soir)
 # cible déclarée par un juge → étape qui a causé le défaut (là où on le corrige)
 RENVOI = {"texte": "texte", "sujet": "sujet", "voix": "voix", "decoupage": "decoupage", "scene": "scene",
           "son": "son", "publication": "publication", "planche": "decoupage", "video": "decoupage"}
@@ -143,7 +144,7 @@ def main():
     d = derniers(ep)
     if "--complet" in a:
         manque = [e for e in AVANT_PUBLICATION if e not in d]
-        rouges = [e for e, v in d.items() if e in AVANT_PUBLICATION and not v["ok"]]
+        rouges = [e for e, v in d.items() if (e in AVANT_PUBLICATION or e in OPTIONNELLES) and not v["ok"]]
         for e in manque:
             print(f"MANQUE : aucun verdict « {e} »")
         for e in rouges:

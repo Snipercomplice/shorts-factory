@@ -143,6 +143,38 @@ def main():
         rho = spearman([p["pct"] for p, _ in pr], [x["pct"] for _, x in pr]) if len(pr) >= 3 else None
         L.append(f"- {etape} : n = {len(pr)}, écart moyen {e_pct:.0f} pts de % regardé et {e_pm:.1f} ‰ de partages"
                  + (f", ρ = {rho:+.2f}" if rho is not None else ""))
+    # 2/11 (regard extérieur) : lecture par caractéristique, pas par vidéo ; abonnés par jour, jamais par Reel
+    try:
+        import etiquettes
+        et = etiquettes.lire()
+        L += ["", "**Par étiquette** (Instagram, même relevé ; médianes ; n petit = indice, pas preuve ; `tools/etiquettes.py`) :", "",
+              "| étiquette | n | % regardé médian | partages ‰ (total) | vues médianes |", "|---|---|---|---|---|"]
+        for champ in ("accroche", "mascotte", "type", "fin", "creneau"):
+            groupes = {}
+            for x in rows:
+                k = et.get(x["eid"], {}).get(champ, "?")
+                groupes.setdefault(k, []).append(x)
+            for k in sorted(groupes):
+                g = groupes[k]
+                pc = [y["pct"] for y in g if y["pct"] is not None]
+                vt = sum(y["vues"] for y in g)
+                pt = sum(y["partages_pm"] * y["vues"] / 1000 for y in g)
+                L.append(f"| {champ} = {k} | {len(g)} | {statistics.median(pc):.0f} % | {1000 * pt / vt:.1f} | "
+                         f"{statistics.median(y['vues'] for y in g):,.0f} |" if pc else f"| {champ} = {k} | {len(g)} | | | |")
+    except Exception as e:   # noqa: BLE001 (le bloc mesuré ne dépend pas des étiquettes)
+        L += ["", f"(étiquettes indisponibles : {str(e)[:80]})"]
+    ab = os.path.join(ROOT, "mesures", "abonnes.csv")
+    if os.path.exists(ab):
+        par_jour = {}
+        for r in csv.DictReader(open(ab, encoding="utf-8")):
+            if r["plateforme"] == "instagram" and r["abonnes"]:
+                par_jour[r["releve"][:10]] = int(r["abonnes"])          # dernier relevé du jour
+        jours = sorted(par_jour)
+        if jours:
+            L += ["", f"**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, "
+                      f"jamais attribués à un Reel) : {par_jour[jours[-1]]} le {jours[-1]}."]
+            for a_, b_ in zip(jours, jours[1:]):
+                L.append(f"- {b_} : {par_jour[b_] - par_jour[a_]:+d} (total {par_jour[b_]})")
     L += ["", FIN]
     bloc = "\n".join(L)
     print(bloc)
