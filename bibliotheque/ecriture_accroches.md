@@ -1,6 +1,6 @@
 # Écriture et accroches (hooks)
 
-Le texte dit par la voix et les premières secondes. Règles en vigueur : brief §2, §2 ter (prime) et §2 bis. [← index](INDEX.md)
+Le texte dit par la voix et les premières secondes. Règles en vigueur : brief §2, §2 quater (règle A de l'accroche, 2/11), §2 ter (prime) et §2 bis. [← index](INDEX.md)
 
 | Document | Contenu |
 |---|---|
@@ -8,6 +8,7 @@ Le texte dit par la voix et les premières secondes. Règles en vigueur : brief 
 | [Guide vidéo longue en français](../docs/video_longue_fr.md) | 15-20 min sans visage : structure (ouverture à froid, boucle, chapitres en « mais », relances 3 et 6 min), écriture pour l'oreille en français, diction Kore par morceaux (1/11) |
 | [Skill script-short](../.claude/skills/script-short/SKILL.md) | méthode d'écriture d'un script (accroche, oral, exactitude, §4 ter envie) ; [exemple ép. 3](../.claude/skills/script-short/exemple_ep03_en.md) |
 | `tools/check_script.py` | contrôle automatique du texte (accroche, oral, « clarté », « envie », moule répété) ; usage en tête du fichier |
+| `tools/accroche.py` | règle A de l'accroche (you + perte ou croyance + manque) ; `--historique` = les accroches publiées avec leurs stats IG (2/11) |
 | [Clarté et impact, ép. 7-21](/mnt/project-files/recherche/clarte_impact_ep07-21_2026-11-01.md) | pourquoi on ne perce pas : trop de nombres et de phrases depuis l'ép. 19, image choc absente, voix sans appui ; règles C1-C7, juge de clarté (1/11) |
 | [Écrire pour donner envie de partager](/mnt/project-files/recherche/ecriture_envie_partager_2026-10-31.md) | diagnostic des 12 derniers textes, 8 règles, réécritures ép. 17 / 11 (31/10) |
 | [Écrire pour l'oreille](/mnt/project-files/recherche/ecriture_orale_2026-10-28.md) | pourquoi nos textes sonnaient mal : mot neuf en fin de phrase, bascule « but », grandeurs traduites pour « you » (28/10) |

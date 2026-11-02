@@ -58,6 +58,7 @@ if [ -z "$SANS_SYNC" ]; then
     echo "synchro sautée : ce dossier n'est pas sur main"
   else
     git add episodes/*/statut.json 2>/dev/null
+    [ -f mesures/accroche_ig.csv ] && git add mesures/accroche_ig.csv
     [ -f mesures/stats_reels.csv ] && git add mesures/stats_reels.csv
     git diff --cached --quiet || git commit -q -m "Tournée Mac : identifiants de publication"
     if git fetch -q origin main && git rebase -q origin/main; then

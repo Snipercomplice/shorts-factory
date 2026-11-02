@@ -16,6 +16,7 @@ Ce qu'il vérifie :
   - écriture pour l'oreille (anglais) : fin de phrase sur un mot vide, 3 mots répétés d'une phrase
     à l'autre, inversion mentale ou phrase clivée (ALERTE), 6-16 mots, une bascule « but » ;
   - tics d'écriture IA sur le texte entier, via detect.py (anglais seulement).
+Section « accroche » (2/11, brief §2 quater, tools/accroche.py) : 1re phrase sans you, sans perte ni croyance attaquée ni interdiction (ALERTE), sans manque visible ou moins de 3 accroches candidates (ATTENTION).
 Section « clarté » (1/11, brief §2 ter) : plus de 3 nombres, 9 phrases ou plus, phrase de moins de 5 mots, ligne_cle absente ou non dite (ALERTE), 3 nombres, 8 phrases, image_choc absente (ATTENTION).
 Section « envie » (31/10) : moule repris d'un des 5 épisodes précédents (ALERTE), ligne à répéter, personne, source, voix qui doute, clés emotion/moteur/objection (ATTENTION). Code de sortie 1 s'il y a au moins une ALERTE. Les avertissements (ATTENTION) ne bloquent pas."""
 import json, os, re, subprocess, sys
@@ -98,6 +99,17 @@ if words:
     if hw and n <= len(hw):
         t = hw[n - 1]["end"] - hw[0]["start"]
         say("ALERTE" if t > HOOK_MAX else "", f"accroche : première phrase dite en {t:.1f} s (au plus {HOOK_MAX:.0f} s) : « {hook_first} »")
+
+# ---- accroche : règle A du brief §2 quater (2/11, retour externe « les premières secondes doivent créer une
+# curiosité presque irrésistible ») : you + perte (ou croyance attaquée, ou interdiction) + manque, vérifiés par tools/accroche.py
+if lang == "en":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import accroche
+    for level, msg in accroche.verdict(hook_first):
+        say(level, f"{msg} : « {hook_first} »" if level else msg)
+    if len(script.get("hooks") or []) < 3:
+        say("ATTENTION", "accroche-A : moins de 3 accroches candidates dans script.json « hooks » (une par forme : perte chiffrée, "
+                         "interdiction, croyance attaquée ; le juge texte choisit, règle A4)")
 
 # ---- phrases trop longues à l'oral
 if words:

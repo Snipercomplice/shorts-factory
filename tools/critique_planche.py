@@ -51,9 +51,10 @@ def grille():
 def consigne_texte(ep):
     """Juge de CLARTÉ (1/11, h : « des fois je suis embrouillé devant le reel, ça doit être concis, clair, et que le gars
     se rappelle via l'impact »). Texte seul, avant la voix : simule un spectateur qui entend le Reel UNE fois en
-    scrollant. Grille : brief §2 ter (C1-C6)."""
+    scrollant. Grille : brief §2 ter (C1-C6) et, depuis le 2/11, C0 accroche (brief §2 quater, règle A)."""
     s = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
     lignes = "\n".join(f"- [{l['key']}] {l['text']}" for l in s["lines"])
+    hooks = "\n".join(f"   - {h}" for h in (s.get("hooks") or [])) or "   (none: propose three, one per form)"
     return f"""You are an ordinary English-speaking driver scrolling Instagram Reels, slightly distracted. You hear this
 30-second car explainer ONCE, at speaking pace, no rewind. Then you are a strict viral-shorts script editor.
 
@@ -63,8 +64,20 @@ Spoken script:
 Line the author wants remembered (ligne_cle): {s.get('ligne_cle', '(none)')}
 Impact image the author wants (image_choc): {s.get('image_choc', '(none)')}
 
+Step 0, as the viewer, you hear ONLY the first sentence (about 2.5 s) with the title on screen, thumb on the screen:
+do you stop scrolling? Write the precise question it puts in your head (or "none").
 Step 1, as the viewer: after one listen, write what you remember in ONE sentence of 12 words max.
 Step 2, as the editor, apply this grid (P0 = must fix before recording the voice):
+C0 The hook (first sentence; 2/11, our hooks describe the situation instead of opening a gap). P0 if ANY of:
+   (a) no precise question in your head after it (a neutral scene like "You change your oil every 3,000 miles, like the
+   sticker says." or "On freezing mornings, you start the car and wait." = P0); (b) no loss for "you" (money with an
+   amount that matters, body, car) and no belief of the viewer under attack; (c) it already gives the answer or the
+   mechanism, so nothing is left to wait for; (d) it is vague clickbait the video does not pay off within 8 s, or it
+   overstates the fact (the hook must be true as worded). Strong references: "That 3,000-mile sticker is costing you
+   money every year." (loss + hidden why), "Never wear this while driving in winter." (ban + hidden object), "Premium
+   gas is a waste of your money in most cars." (belief attacked + hidden why). No "might", "maybe", "can" hedging.
+   Hook candidates from the author (pick the strongest that stays TRUE, or write a better one, in "accroche"):
+{hooks}
 C1 More than ONE key number the viewer must hold in mind, or any arithmetic to follow (P0).
 C2 More than ONE mechanism or more than one claim to understand; any sentence that brings a second topic (a law, a
    year, an agency, a side case) instead of serving the single idea (P0). Name the sentence to cut.
@@ -88,6 +101,7 @@ Best current practice outside our channel for this step (weekly watch, compare a
 
 Answer ONLY with JSON, in French, no markdown:
 {{"ok": true|false, "note_sur_10": n, "retenu": "your Step 1 sentence (English)",
+  "question_accroche": "your Step 0 question, or none", "accroche": "the hook to record (English, true as worded)",
 {bord.CHAMPS_COMMUNS}
   "idees": ["each distinct idea or number the viewer must hold, one per item"],
   "p0": [{{"plan": n, "probleme": "...", "correction": "rewrite proposal in English", "cible": "texte"}}],
@@ -336,6 +350,8 @@ def rendre(ep, eid, kind, v, model, media, duree, usage):
     json.dump(v, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{eid} · critique {kind} ({model}, {v['_meta']['secondes']} s) : {'OK' if v.get('ok') else 'À CORRIGER'}"
           f" · note {v.get('note_sur_10')}/10")
+    if v.get("question_accroche"):
+        print(f"  ACCROCHE → question du spectateur : {v['question_accroche']} ; accroche retenue : {v.get('accroche')}")
     if v.get("retenu"):
         print(f"  RETENU après une écoute : {v['retenu']}")
         for x in v.get("idees", []):
