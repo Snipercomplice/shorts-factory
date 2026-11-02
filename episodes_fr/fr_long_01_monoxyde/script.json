@@ -1,0 +1,26 @@
+{
+ "id": "fr_long_01_monoxyde",
+ "lang": "fr",
+ "format": "long",
+ "note": "Gabarit du texte long (tools/long_lib.py). Copier le dossier en episodes_fr/<id>/, remplir, puis : python3 tools/check_script.py --long episodes_fr/<id> et python3 tools/lint_sources.py episodes_fr/<id>. Une phrase = une clé ; `|` coupe l'image (colonne image = `images`, une par segment, \"=\" pour garder l'image d'avant).",
+ "adresse": "tu",
+ "ouverture": {"consequence": "c1p1s1", "promesse": "c1p1s2"},
+ "boucle": {"question": "La question dont la réponse n'arrive qu'au dernier chapitre ?", "ouverte": "c1p1s3", "rappel": "<clé vers la moitié>", "fermee": "<clé du dernier chapitre>"},
+ "relances": ["<clé vers 3:00>", "<clé vers 6:00>", "<toutes les 2-3 min ensuite>"],
+ "ligne_cle": "<clé de la phrase à retenir, dans le dernier chapitre>",
+ "originalite": ["exemple daté et sourcé, propre à la France ou à la Belgique", "calcul fait pour le spectateur", "position tranchée sur la croyance"],
+ "nombres_libres": {"deux": "« deux gestes » : un compte, pas une statistique"},
+ "autorites": [],
+ "chapitres": [
+  {"id": "c1", "titre": "La question du chapitre ?", "image_mecanisme": "ce qu'on voit du mécanisme", "decor": "lieu, moment, saison", "revelation": "c1p2s1",
+   "musique": "music_mk168_staring_at_the_night_sky",
+   "paragraphes": [
+    {"id": "c1p1", "profil": "recit", "phrases": [
+     {"key": "c1p1s1", "text": "La conséquence | montrée et dite | dès la première phrase.", "images": ["plan 1", "plan 2", "plan 3"]},
+     {"key": "c1p1s2", "text": "La promesse | en une seule phrase.", "images": ["plan 4", "plan 5"]},
+     {"key": "c1p1s3", "text": "La grande question | ouverte avant quatre-vingt-dix secondes ?", "images": ["plan 6", "plan 7"]}]},
+    {"id": "c1p2", "profil": "revelation", "phrases": [
+     {"key": "c1p2s1", "text": "La mini-révélation du chapitre, avec son image propre.", "images": ["plan 8"]},
+     {"key": "c1p2s2", "text": "Mais un pont vers la question du chapitre suivant.", "images": ["plan 9"], "conseil": false}]}]}
+ ]
+}
