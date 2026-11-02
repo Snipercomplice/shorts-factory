@@ -407,7 +407,10 @@
       const len = path.getTotalLength();
       const head = S("circle", { r: (c.width || 12) * 1.2, fill: col }, g);
       const lab = S("text", { fill: col, ...font(46, 900), "letter-spacing": 2 }, g); lab.textContent = c.label || "";
-      return { c, path, len, head, lab, dash: c.dash };
+      // `strike_at` (2/11, ép. 22) : la croyance est barrée (trait sur l'étiquette + croix sur la tête) et pâlit,
+      // pour qu'aucune image prise seule ne montre la courbe du mythe comme si c'était le vrai
+      const strike = c.strike_at != null ? S("path", { fill: "none", stroke: ink, "stroke-width": 9, "stroke-linecap": "round", opacity: 0 }, g) : null;
+      return { c, path, len, head, lab, dash: c.dash, strike };
     });
     const marks = (sh.marks || []).map((m) => {
       const x = X0 + m.x * W;
@@ -431,12 +434,24 @@
         k.head.setAttribute("cx", p.x); k.head.setAttribute("cy", p.y);
         // étiquette hors de la bande droite des boutons (x > 850 entre y 900 et 1440) : bornée à 840 (qa_video, 30/10)
         const ly = p.y + (k.c.ly ?? 14), lx = p.x + (k.c.lx ?? 26);
-        k.lab.setAttribute("x", ly > 860 && ly < 1480 ? Math.min(lx, k.c.label_end ? 840 : 700) : lx); k.lab.setAttribute("y", ly);
+        // et jamais hors cadre à gauche quand l'étiquette naît avec un `lx` négatif (ép. 22 : « NK » coupé au 1er px)
+        k.lab.setAttribute("x", Math.max(k.c.label_end ? 0 : 40, ly > 860 && ly < 1480 ? Math.min(lx, k.c.label_end ? 840 : 700) : lx)); k.lab.setAttribute("y", ly);
         const la = k.c.label_end ? clamp((u - 0.85) / 0.15) : prog(t, k.c.label_at ?? k.c.draw_at, 0.3);
         k.lab.setAttribute("opacity", u > 0 ? la : 0);
         k.lab.setAttribute("text-anchor", k.c.label_end ? "end" : "start");
-        const fade = k.c.fade_at != null ? 1 - 0.75 * prog(t, k.c.fade_at, 0.5) : 1;
+        const st = k.strike ? prog(t, k.c.strike_at, 0.3, ease.io) : 0;
+        const fade = (k.c.fade_at != null ? 1 - 0.75 * prog(t, k.c.fade_at, 0.5) : 1) * (1 - 0.55 * st);
         k.path.setAttribute("opacity", (u > 0 ? 1 : 0) * fade); k.head.setAttribute("opacity", (u > 0 ? 1 : 0) * fade); k.lab.setAttribute("opacity", (u > 0 ? la : 0) * fade);
+        if (k.strike) {
+          // trait sur toute la largeur de l'étiquette, puis croix sur la tête de la courbe ; l'encre reste pleine
+          const bx = k.lab.getBBox(), w = bx.width + 24, x0 = bx.x - 12, y = bx.y + bx.height * 0.55;
+          const hx = p.x, hy = p.y, r = 34;
+          const d = `M${x0} ${y} L${x0 + w} ${y} M${hx - r} ${hy - r} L${hx + r} ${hy + r} M${hx + r} ${hy - r} L${hx - r} ${hy + r}`;
+          k.strike.setAttribute("d", d);
+          const tot = w + 4 * r * Math.SQRT2;
+          k.strike.setAttribute("stroke-dasharray", `${tot} ${tot}`); k.strike.setAttribute("stroke-dashoffset", tot * (1 - st));
+          k.strike.setAttribute("opacity", u > 0 && st > 0 ? 1 : 0);
+        }
       }
       for (const m of marks) {
         const u = prog(t, m.m.at, 0.35, ease.back);

@@ -66,6 +66,11 @@ def test_lint():
         g = next(p for p in d["plans"] if p["scene"] == "graph")
         g["curves"][0]["color"] = "orange"; g["curves"][1]["color"] = "orange"
     lint_case("deux courbes orange dans le graphe", edit_dec(two_orange), "orange")
+
+    def mute_dash(d):   # 2/11, ép. 22 : courbe de la croyance tracée sans son étiquette
+        g = next(p for p in d["plans"] if p["scene"] == "graph")
+        c = next(c for c in g["curves"] if c.get("dash")); c.pop("label_end", None); c["label_at"] = "chiffre:times"
+    lint_case("courbe pointillée tracée sans son étiquette", edit_dec(mute_dash), "visuel")
     lint_case("paramètre inconnu (« brake_a »)", edit_dec(lambda d: d["plans"][0].__setitem__("brake_a", "hook:slam")), "schéma")
     lint_case("scène inconnue (« rue »)", edit_dec(lambda d: d["plans"][0].__setitem__("scene", "rue")), "inconnue")
 

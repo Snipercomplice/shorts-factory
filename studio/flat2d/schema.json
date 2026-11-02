@@ -98,7 +98,7 @@
         "x_label": { "type": "string", "default": "TIME" },
         "y_label": { "type": "string", "default": "ENGINE TEMP" },
         "band": { "type": "object", "doc": "{at, label, right} bande cible en haut du graphe" },
-        "curves": { "type": "array", "doc": "[{pts [[x,y]…] en 0-1, color cream|orange|fog, dash, width, draw_at, dur, ease lin|in, label, label_end, label_at, lx, ly, fade_at}] ; une seule courbe orange par plan" },
+        "curves": { "type": "array", "doc": "[{pts [[x,y]…] en 0-1, color cream|orange|fog, dash, width, draw_at, dur, ease lin|in, label, label_end, label_at, lx, ly, fade_at, strike_at}] ; une seule courbe orange par plan ; courbe pointillée : étiquette visible dès le tracé, `strike_at` = croyance barrée" },
         "marks": { "type": "array", "doc": "[{x (0-1), label, at}] repères verticaux" }
       },
       "reperes": "origine (150, 1180), largeur 800, hauteur 570 ; cadrer x 540 y 860 s 1,0"

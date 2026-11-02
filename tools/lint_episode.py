@@ -10,7 +10,7 @@ Ce qu'il refuse (ALERTE) :
   - voix > 30 s ; silence > 0,5 s dans une phrase, > 1,0 s entre deux phrases (ép. 4 : blancs de 2 s) ;
   - plus de 4 s sans changement visuel calé sur une heure (règle 6) ; premier plan ≠ 0 ;
   - indicateur absent, apparu après 5 s ou visible moins de 40 % du temps ;
-  - deux courbes orange dans un graphe, deux voies orange dans une vue de dessus (une chose orange par plan) ;
+  - deux courbes orange dans un graphe ; courbe pointillée sans étiquette ou tracée > 0,4 s avant elle ; deux voies orange dans une vue de dessus (une chose orange par plan) ;
   - musique hors licence Mixkit (h : aucun crédit) ou identique au dernier épisode publié ;
   - carton final hors 1-2 s ; dernière phrase sans « send … to someone » ;
   - texte : hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; check_script.py en alerte (hors accroche/durée) ;
@@ -143,6 +143,21 @@ def check_plans(rbg, voice_end, total, dec, R):
             n = sum(1 for c in s.get("curves", []) if c.get("color") == "orange")
             if n >= 2:
                 R.alert("orange", f"plan {i} (graph) : {n} courbes orange (une seule chose orange par plan)")
+            # 2/11 (ép. 22, retour externe) : la courbe « premium = plus de puissance » est restée 1,2 s seule, sans
+            # étiquette, plus grande que la vraie : une image prise seule disait le contraire du texte.
+            pleines = [c for c in s.get("curves", []) if not c.get("dash")]
+            for c in s.get("curves", []):
+                if not c.get("dash"):
+                    continue
+                d0, la = c.get("draw_at"), c.get("label_at")
+                if not c.get("label"):
+                    R.alert("visuel", f"plan {i} (graph) : courbe pointillée sans étiquette (elle se lit comme un fait)")
+                elif isinstance(d0, (int, float)) and isinstance(la, (int, float)) and la - d0 > 0.4 and not c.get("label_end"):
+                    R.alert("visuel", f"plan {i} (graph) : courbe pointillée « {c['label']} » tracée {la - d0:.1f} s sans son étiquette "
+                                      "(label_at ≤ draw_at + 0,4 s)")
+                if pleines and c.get("strike_at") is None and c.get("fade_at") is None:
+                    R.warn("visuel", f"plan {i} (graph) : courbe pointillée « {c.get('label', '')} » face à la vraie courbe, ni barrée "
+                                     "ni pâlie : si c'est la croyance que la voix dément, `strike_at` sur le mot qui la dément")
         if s["kind"] == "top":
             n = sum(1 for l in s.get("lanes", []) if l.get("mode") != "abs" and l.get("label"))
             if n >= 2:
