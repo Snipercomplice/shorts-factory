@@ -106,6 +106,15 @@ if lang == "en":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import accroche
     variante = script.get("accroche_variante")      # essai tiré au sort (tools/essai_accroche.py, 2/11) : S = scène sans perte
+    try:                                             # journal de l'essai ≠ script : l'épisode sera exclu du bilan tant que ça diffère
+        import essai_accroche
+        eid = os.path.basename(os.path.abspath(ep).rstrip("/"))
+        jv = next((r["variante"] for r in essai_accroche.journal() if r["episode"] == eid), None)
+        if jv and jv != variante:
+            say("ALERTE", f"essai accroche : variante tirée au sort {jv} (mesures/essai_accroche.csv) mais script.json porte "
+                          f"{variante!r} : relancer `tools/essai_accroche.py attribuer` (recopie) ; sinon l'épisode est exclu du bilan")
+    except Exception as e:                           # jamais bloquant par une erreur d'outil
+        say("ATTENTION", f"essai accroche : journal illisible ({e})")
     for level, msg in accroche.verdict(hook_first):
         if variante == "S" and level == "ALERTE":
             level = "ATTENTION"; msg = "variante S de l'essai : " + msg
