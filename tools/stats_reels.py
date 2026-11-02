@@ -9,6 +9,11 @@ heure du relevé, heures depuis la sortie, vues, portée, durée moyenne regard�
 commentaires. Taux de balayage dans les 3 premières s (accroche), si l'API le donne : mesures/accroche_ig.csv. Une case vide = non fourni par la plateforme. Une erreur d'accès est écrite dans la colonne erreur
 (le message Meta/YouTube, jamais le jeton) : c'est elle qui dit à h quelle autorisation manque.
 
+Abonnés (2/11, regard extérieur : 13 abonnés pour 42 600 vues/30 j, jamais mesurés) : à chaque passage, le nombre
+d'abonnés du compte Instagram (et de la Page Facebook si le jeton le permet) → mesures/abonnes.csv. Lecture par jour, pour
+le compte entier : aucun abonné n'est attribué à un Reel (plusieurs sortent par jour). Un échec n'empêche ni le relevé
+des Reels ni la publication.
+
 Sources, sans abonnement payant (h 30/10 : « on oublie Metricool et on crée le nôtre ») :
   - Instagram : API Instagram (graph.instagram.com) /{media}/insights, jeton de instagram_publish.py ;
     demande l'autorisation instagram_business_manage_insights.
@@ -97,6 +102,23 @@ def facebook(video):
             "likes": v.get("post_video_likes_by_reaction_type", {}).get("REACTION_LIKE") if isinstance(v.get("post_video_likes_by_reaction_type"), dict) else None,
             "comments": actions.get("COMMENT") if isinstance(actions, dict) else None}, ""
 
+ABONNES_CSV = os.path.join(ROOT, "mesures", "abonnes.csv")
+
+def abonnes():
+    """[{plateforme, abonnes, erreur}] : compte Instagram (/me?fields=followers_count) et Page Facebook (followers_count)."""
+    out = []
+    tok = jeton("instagram_token.json")
+    if tok:
+        r, err = get("https://graph.instagram.com/v24.0/me", fields="followers_count,media_count", access_token=tok)
+        out.append({"plateforme": "instagram", "abonnes": (r or {}).get("followers_count"), "erreur": err or ""})
+    f = os.path.join(CONF, "facebook_token.json")
+    if os.path.exists(f):
+        t = json.load(open(f))
+        if t.get("page_id"):
+            r, err = get(f"https://graph.facebook.com/v24.0/{t['page_id']}", fields="followers_count,fan_count", access_token=t["access_token"])
+            out.append({"plateforme": "facebook", "abonnes": (r or {}).get("followers_count", (r or {}).get("fan_count")), "erreur": err or ""})
+    return out
+
 _shorts = None
 def youtube(titre, url):
     global _shorts
@@ -157,6 +179,8 @@ now = datetime.now(timezone.utc)
 if a.test:
     for l in releve(now):
         print(l["episode"], l["plateforme"], "OK" if not l["erreur"] else f"ERREUR {l['erreur']}", l["vues"])
+    for x in abonnes():
+        print("abonnés", x["plateforme"], x["abonnes"] if not x["erreur"] else f"ERREUR {x['erreur']}")
     print("taux de balayage 3 s (accroche) :", f"{skips[0]['metrique']} = {skips[0]['valeur']}" if skips
           else f"aucun des noms {SKIP_CANDIDATS} accepté par l'API")
     sys.exit()
@@ -174,6 +198,18 @@ if lignes:
             w.writeheader()
         w.writerows({k: ("" if v is None else v) for k, v in l.items()} for l in lignes)
     print(f"stats : {len(lignes)} lignes ajoutées à mesures/stats_reels.csv")
+try:        # abonnés du compte : jamais bloquant (2/11)
+    ab = abonnes()
+    if ab:
+        neuf = not os.path.exists(ABONNES_CSV)
+        with open(ABONNES_CSV, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["releve", "plateforme", "abonnes", "erreur"])
+            if neuf:
+                w.writeheader()
+            w.writerows({"releve": now.isoformat(timespec="minutes"), **x} for x in ab)
+        print("abonnés : " + ", ".join(f"{x['plateforme']} {x['abonnes'] if not x['erreur'] else 'ERREUR'}" for x in ab))
+except Exception as e:   # noqa: BLE001 (le relevé des Reels et la publication ne dépendent pas de ce compteur)
+    print(f"abonnés : échec ({str(e)[:120]}), réessai à la tournée suivante")
 if skips:
     neuf = not os.path.exists(SKIP_CSV)
     with open(SKIP_CSV, "a", newline="", encoding="utf-8") as f:

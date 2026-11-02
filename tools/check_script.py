@@ -105,8 +105,14 @@ if words:
 if lang == "en":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import accroche
+    variante = script.get("accroche_variante")      # essai tiré au sort (tools/essai_accroche.py, 2/11) : S = scène sans perte
     for level, msg in accroche.verdict(hook_first):
+        if variante == "S" and level == "ALERTE":
+            level = "ATTENTION"; msg = "variante S de l'essai : " + msg
         say(level, f"{msg} : « {hook_first} »" if level else msg)
+    if variante == "S" and not any(n == "ALERTE" for n, _ in accroche.verdict(hook_first)):
+        say("ATTENTION", "variante S de l'essai mais la 1re phrase annonce une perte ou attaque une croyance : c'est une accroche A, "
+                         "l'essai ne compare plus rien (réécrire en scène vécue, règle 1 du §2 bis)")
     if len(script.get("hooks") or []) < 3:
         say("ATTENTION", "accroche-A : moins de 3 accroches candidates dans script.json « hooks » (une par forme : perte chiffrée, "
                          "interdiction, croyance attaquée ; le juge texte choisit, règle A4)")
