@@ -1,0 +1,709 @@
+{
+ "id": "en_ep24_oil3000",
+ "title": "Is the 3,000-mile oil change wasting your money?",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "fin",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 230,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "ok": true,
+     "label": "3,000 MI?"
+    },
+    {
+     "at": {
+      "word": "manual",
+      "line": "mecanisme"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.3,
+     "ok": false,
+     "label": "TOO SOON"
+    },
+    {
+     "at": {
+      "word": "manual",
+      "line": "ligne"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.3,
+     "ok": true,
+     "label": "MANUAL"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "mecanisme",
+      "offset": -0.1
+     },
+     "out": {
+      "word": "manual",
+      "line": "mecanisme",
+      "offset": -0.1
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "word": "miles",
+     "line": "hook"
+    },
+    "text": "OIL CHANGE EVERY 3,000 MI?",
+    "ink": "orange",
+    "x": 540,
+    "y": 700,
+    "size": 58,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "shop",
+     "line": "personne"
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "STICKER = SHOP AD",
+    "ink": "orange",
+    "x": 540,
+    "y": 700,
+    "size": 64,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "money",
+     "line": "preuve"
+    },
+    "out": {
+     "line": "objection",
+     "offset": -0.15
+    },
+    "text": "$ DOWN THE DRAIN",
+    "ink": "orange",
+    "x": 540,
+    "y": 700,
+    "size": 66,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "protection",
+     "line": "objection"
+    },
+    "out": {
+     "line": "ligne",
+     "offset": -0.15
+    },
+    "text": "NO EXTRA PROTECTION",
+    "ink": "orange",
+    "x": 540,
+    "y": 700,
+    "size": 60,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "cutaway",
+    "cut_at": 0,
+    "oil_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 120,
+     "y": 1236,
+     "s": 0.45,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "action": "pride",
+       "fail_at": {
+        "word": "oil",
+        "line": "hook"
+       }
+      },
+      {
+       "at": {
+        "word": "oil",
+        "line": "hook"
+       },
+       "action": "splash",
+       "liquid": "oil",
+       "dir": "right"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 480,
+      "y": 1120,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "miles",
+       "line": "hook"
+      },
+      "x": 420,
+      "y": 1130,
+      "s": 1.5,
+      "dur": 0.8
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "says",
+     "line": "hook"
+    },
+    "kind": "cutaway",
+    "tint": "warm",
+    "cut_at": 0,
+    "oil_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 830,
+      "y": 1140,
+      "s": 2.1
+     },
+     {
+      "at": {
+       "line": "personne",
+       "offset": -0.1
+      },
+      "x": 840,
+      "y": 1130,
+      "s": 2.3,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "personne",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "decor": "autumn",
+    "daylight": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "snow": false,
+    "lights_at": {
+     "word": "shop",
+     "line": "personne"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      },
+      {
+       "at": {
+        "word": "shop",
+        "line": "personne"
+       },
+       "pose": "no"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1100,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "shop",
+       "line": "personne"
+      },
+      "x": 420,
+      "y": 1150,
+      "s": 1.25,
+      "dur": 1.5
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "graph",
+    "paper": true,
+    "axes_at": 0,
+    "x_label": "MILES",
+    "y_label": "OIL STILL GOOD",
+    "curves": [
+     {
+      "pts": [
+       [
+        0,
+        0.9
+       ],
+       [
+        0.28,
+        0.9
+       ],
+       [
+        0.3,
+        0.1
+       ]
+      ],
+      "color": "fog",
+      "dash": true,
+      "draw_at": {
+       "word": "modern",
+       "line": "mecanisme"
+      },
+      "dur": 0.9,
+      "label": "STICKER",
+      "label_at": {
+       "word": "oil",
+       "line": "mecanisme"
+      },
+      "lx": 0,
+      "ly": -60
+     },
+     {
+      "pts": [
+       [
+        0,
+        0.9
+       ],
+       [
+        0.7,
+        0.88
+       ],
+       [
+        0.95,
+        0.3
+       ]
+      ],
+      "color": "orange",
+      "draw_at": {
+       "word": "lasts",
+       "line": "mecanisme"
+      },
+      "dur": 1.6,
+      "ease": "lin",
+      "label": "REAL OIL",
+      "label_at": {
+       "word": "longer",
+       "line": "mecanisme"
+      },
+      "lx": -120,
+      "ly": -60
+     }
+    ],
+    "marks": [
+     {
+      "x": 0.3,
+      "label": "3K",
+      "at": {
+       "word": "oil",
+       "line": "mecanisme"
+      }
+     },
+     {
+      "x": 0.75,
+      "label": "7.5K",
+      "at": {
+       "word": "manual",
+       "line": "mecanisme"
+      }
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "manual",
+       "line": "mecanisme"
+      },
+      "x": 600,
+      "y": 860,
+      "s": 1.1,
+      "dur": 1.5
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "preuve",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "flip": true,
+    "tint": "dusk",
+    "cut_at": 0,
+    "oil_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "money",
+        "line": "preuve"
+       },
+       "action": "slip"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 760,
+      "y": 1120,
+      "s": 1.6
+     },
+     {
+      "at": {
+       "word": "money",
+       "line": "preuve"
+      },
+      "x": 700,
+      "y": 1100,
+      "s": 1.4,
+      "dur": 0.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "objection",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "decor": "autumn",
+    "speed": 600,
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "no"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1050,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "protection",
+       "line": "objection"
+      },
+      "x": 520,
+      "y": 1080,
+      "s": 1.15,
+      "dur": 1.5
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "kind": "personnage",
+    "paper": true,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "wrench"
+     },
+     {
+      "at": {
+       "word": "sticker",
+       "line": "ligne"
+      },
+      "pose": "yes"
+     }
+    ],
+    "bubble": [
+     {
+      "at": {
+       "word": "manual",
+       "line": "ligne"
+      },
+      "out": {
+       "line": "fin",
+       "offset": -0.15
+      },
+      "text": "MANUAL"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "sticker",
+       "line": "ligne"
+      },
+      "x": 540,
+      "y": 920,
+      "s": 1.12,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "tint": "warm",
+    "cut_at": 0,
+    "oil_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 120,
+     "y": 1236,
+     "s": 0.45,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "Send",
+        "line": "fin"
+       },
+       "pose": "send"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 480,
+      "y": 1120,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "sticker",
+       "line": "fin"
+      },
+      "x": 420,
+      "y": 1130,
+      "s": 1.45,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "fin",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "TRUST THE MANUAL,\nNOT THE STICKER.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk188_echoes_0-45s",
+   "peak_in_file": 18,
+   "peak_at": {
+    "word": "money",
+    "line": "preuve"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "money",
+    "line": "preuve",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 23.7,
+    "gain": 0.04
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "shop",
+     "line": "personne",
+     "offset": -0.2
+    },
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "money",
+     "line": "preuve",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "money",
+     "line": "preuve",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "hiss",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": {
+     "word": "miles",
+     "line": "hook"
+    },
+    "gain": 0.5
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 27.84,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
