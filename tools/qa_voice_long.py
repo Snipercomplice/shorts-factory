@@ -49,6 +49,26 @@ def norm_tokens(text):
     return out
 
 
+def phon(t):
+    """Clé phonétique grossière d'un jeton français : deux homophones (pot/peau, il chauffe/ils chauffent,
+    rouler/roulez) ont la même clé. Whisper ne peut pas les distinguer à l'oreille ; sans cette clé, 3 des 4 écarts
+    de la 1re vraie voix (2/11/2026) étaient des fautes d'orthographe de Whisper, pas de la voix. Les nombres et
+    sigles restent tels quels (comparés exactement)."""
+    if re.search(r"\d", t):
+        return t
+    import unicodedata
+    t = "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
+    t = re.sub(r"(eaux|eau|aux|au)", "o", t)
+    t = t.replace("ph", "f").replace("qu", "k")
+    t = re.sub(r"(.)\1+", r"\1", t)
+    t = re.sub(r"(er|ez|ai|ais|ait|aient)$", "E", t)
+    if len(t) > 4:
+        t = re.sub(r"ent$", "", t)
+    t = re.sub(r"[stxzdp]+$", "", t) if len(t) > 1 else t
+    t = re.sub(r"(?<=.)e$", "", t)
+    return t.replace("E", "e") or t
+
+
 def transcribe(path, lang="fr"):
     """Mots horodatés [{w, start, end}]. QA_TRANSCRIPTION=fichier.json réutilise une transcription faite ailleurs
     (Mac : faster-whisper, même format), sans retélécharger de modèle."""
@@ -100,14 +120,14 @@ def check(ep_dir):
         for t in norm_tokens(w["w"]):
             hyp_tok.append(t)
             hyp_idx.append(i)
-    sm = difflib.SequenceMatcher(a=ref_tok, b=hyp_tok, autojunk=False)
+    sm = difflib.SequenceMatcher(a=[phon(t) for t in ref_tok], b=[phon(t) for t in hyp_tok], autojunk=False)
     found = sum(b.size for b in sm.get_matching_blocks())
     cov = found / max(1, len(ref_tok))
     ecarts = []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal":
             continue
-        dit = " ".join(ref_src[k][1] for k in range(i1, i2))
+        dit = " ".join(dict.fromkeys(ref_src[k][1] for k in range(i1, i2)))
         entendu = " ".join(hyp_tok[j1:j2])
         at = hw[hyp_idx[j1]]["start"] if j1 < len(hyp_idx) else (hw[hyp_idx[j1 - 1]]["end"] if j1 else 0)
         key = ref_src[i1][0] if i1 < len(ref_src) else ref_src[-1][0]

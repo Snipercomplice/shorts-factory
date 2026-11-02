@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Vidéo longue FR : choisir un environnement cloud pour le projet « Chaîne FR » avec la clé Gemini en secret réseau (et l'accès à openaipublic.azureedge.net pour Whisper), puis dire « fait » : c'est ce qui manque pour essayer la vraie voix (fil « Construire le moteur 16:9 de la chaîne FR »)
+- Vidéo longue FR : écouter la démo de la vraie voix Algieba (38 s, `voix/_demo_moteur/` dans les fichiers du projet), surtout « s'use-t-il » à 0:15, et répondre « ok » ou ce qui cloche (fil « Tester la vraie voix française »)
 - Vidéo longue FR : créer la chaîne YouTube française (nom au choix, par ex. « Le Vrai Prix des choses ») puis donner son @ (fil « Préparer une vidéo longue de 15-20 min »)
 - Clé Gemini en payant (fin des 429 du juge) : AI Studio → projet de la clé → Set up billing → Prepay 10 $ → plafond du projet 15 $/mois, puis dire « fait » (fil « Analyser le doc et la chaîne techhacks_ai »)
 - YouTube bloqué jusqu'au 28/11 (quota gratuit Upload-Post épuisé) : choisir Basic 24 $/mois sur app.upload-post.com, ou mettre chaque Short en ligne à la main dans Studio

@@ -32,6 +32,10 @@ les relit en chiffres pour les contrôles.
 
 ## 2. Voix (payant : jamais relancé pour rien)
 
+Dans le cloud (environnement « Chaîne FR » : clé Gemini injectée, openaipublic joignable), installer d'abord, ~10 min :
+`pip install soundfile pyloudnorm torch openai-whisper` (depuis PyPI : download.pytorch.org est bloqué). Le modèle
+Whisper `small` (461 Mo) se télécharge au 1er contrôle.
+
 ```bash
 python3 tools/voix_gemini.py --long episodes_fr/<id> --sec       # gratuit : montre ce qui serait envoyé
 python3 tools/voix_gemini.py --long episodes_fr/<id>             # Algieba, un appel par paragraphe, cache par empreinte
@@ -89,9 +93,10 @@ pose une voix de remplacement gratuite (non versionnée), puis les commandes des
 
 ## 7. Ce qui manque encore (1/11)
 
-- Essai avec la vraie voix : la clé Gemini n'est pas injectée tant qu'aucun environnement cloud n'est choisi pour le
-  projet, et le modèle Whisper `small` (multilingue) ne se télécharge pas depuis ce cloud (openaipublic et Hugging Face
-  bloqués). Les deux contrôles voix sont testés sur une transcription fournie (`QA_TRANSCRIPTION`).
+- Vraie voix essayée le 2/11 sur la démo (38 s, 0 alerte après correctif) : gemini-3.8-flash-tts renvoie un WAV
+  avec un bloc C2PA (certificat d'origine IA), à ne pas lire comme du PCM (`audio_lib.pcm_gemini`, contrôle
+  `audio_lib.bruits`). La démo ne contient ni nombre ni sigle : `--mots-a-risque` n'y a rien à extraire ; à refaire
+  sur le 1er vrai texte.
 - `miniature.py` (8.2), `sujets.py --long` (1.1), charte 16:9 (5.9), `retention_long.py` (10.1).
 - Seuil du score B2 : fixé sur la 1re vidéo validée par h (`episodes_fr/seuils.json`).
 - Identité visuelle FR : le raton laveur « UH » est la mascotte de la chaîne anglaise ; le banc d'essai l'utilise
