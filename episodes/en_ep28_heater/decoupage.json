@@ -2,433 +2,106 @@
  "id": "en_ep28_heater",
  "title": "He Turned the Heat On. In the Desert.",
  "day": true,
- "fil_rouge": "une seule voiture dans le désert : UH qui cuit dans l'habitacle pendant que son moteur pâlit un peu, puis la voiture qui s'arrête au bord de la route",
- "nouveaute": "première fois que le personnage subit la solution au lieu de l'erreur : il se fait cuire volontairement pour sauver son moteur ; premier décor désert ; alternance habitacle / moteur d'une même voiture",
+ "fil_rouge": "une seule voiture ouverte en coupe dans le désert : on voit la chaleur passer du moteur au chauffage puis sur UH, jusqu'à l'arrêt au bord de la route",
+ "nouveaute": "première scène où la chaleur se voit voyager d'un organe à l'autre dans la même voiture (moteur → durites → radiateur de chauffage → conducteur) ; le personnage subit la solution au lieu de l'erreur ; premier décor désert",
  "notes": [
-  {
-   "at": "hook:heat",
-   "out": "danger-0.15",
-   "text": "HEAT: MAX",
-   "ink": "orange",
-   "x": 540,
-   "y": 360,
-   "size": 76,
-   "plate": true
-  },
-  {
-   "at": "mecanisme:with-0.1",
-   "out": "mecanisme:onto",
-   "text": "A/C",
-   "ink": "cream",
-   "x": 540,
-   "y": 360,
-   "size": 80,
-   "plate": true,
-   "strike_at": "mecanisme:off"
-  },
-  {
-   "at": "limite:only",
-   "out": "arret-0.15",
-   "text": "ONLY UNTIL YOU CAN STOP",
-   "ink": "orange",
-   "x": 540,
-   "y": 360,
-   "size": 54,
-   "plate": true
-  }
+  {"at": "hook:heat", "out": "danger-0.15", "text": "HEAT: MAX", "ink": "orange", "x": 540, "y": 360, "size": 76, "plate": true},
+  {"at": "mecanisme:with-0.1", "out": "mecanisme:it-0.15", "text": "A/C", "ink": "cream", "x": 540, "y": 360, "size": 80, "plate": true, "strike_at": "mecanisme:off"},
+  {"at": "limite:only", "out": "arret-0.15", "text": "ONLY UNTIL YOU CAN STOP", "ink": "orange", "x": 540, "y": 360, "size": 54, "plate": true}
  ],
  "plans": [
   {
-   "at": 0,
-   "scene": "cabin",
-   "phrase": "hook",
-   "fil": true,
-   "passenger": false,
-   "feet": [
-    {
-     "at": 0,
-     "v": 0
-    }
-   ],
-   "tint": "warm",
-   "verbe": "UH au volant de la situation : assis, fier, sûr de lui, il vient de mettre le chauffage à fond (HEAT: MAX), lumière écrasante",
-   "perso": {
-    "in_scene": true,
-    "at": 0,
-    "x": 380,
-    "y": 1090,
-    "s": 0.6,
-    "seat": true,
-    "dir": "right",
-    "poses": [
-     {
-      "at": 0,
-      "pose": "hips"
-     }
-    ],
-    "actions": [
-     {
-      "at": 0,
-      "action": "pride",
-      "dur": 3,
-      "fail_at": "chute:minutes"
-     }
-    ]
-   },
-   "cam": [
-    {
-     "at": 0,
-     "x": 410,
-     "y": 980,
-     "s": 1.95
-    },
-    {
-     "at": "hook:heat",
-     "x": 410,
-     "y": 970,
-     "s": 2.1,
-     "dur": 1.0
-    }
-   ]
+   "at": 0, "scene": "heater", "phrase": "hook", "fil": true,
+   "verbe": "moment 1 : UH trempé de sueur, fier, tourne le chauffage au rouge ; l'air chaud lui souffle au visage",
+   "temp": [{"at": 0, "v": 1.4}],
+   "dial": [{"at": 0, "v": 0.2}, {"at": "hook:heat", "v": 1, "dur": 0.5}],
+   "blow": [{"at": 0, "v": 0.35}, {"at": "hook:heat+0.2", "v": 1, "dur": 0.5}],
+   "gauge": false,
+   "perso": {"in_scene": true, "at": 0, "x": 425, "y": 1300, "s": 0.3, "seat": true, "dir": "right", "sweaty": 1,
+    "poses": [{"at": 0, "pose": "hips"}],
+    "actions": [{"at": "hook:heat", "action": "pride", "dur": 2.5, "fail_at": "danger:engine"}]},
+   "cam": [{"at": 0, "x": 560, "y": 1180, "s": 2.5}, {"at": "hook:heat", "x": 560, "y": 1180, "s": 2.7, "dur": 0.6}]
   },
   {
-   "at": "hook:desert-0.4",
-   "scene": "street",
-   "phrase": "hook",
-   "fil": true,
-   "decor": "desert",
-   "snow": false,
-   "car_x": 380,
-   "drive_at": 0,
-   "follow": true,
-   "speed": 260,
-   "verbe": "deuxième impact : plan large, la même voiture seule dans le désert sous le soleil",
-   "cam": [
-    {
-     "at": 0,
-     "x": 540,
-     "y": 1100,
-     "s": 0.9
-    },
-    {
-     "at": "danger-0.1",
-     "x": 540,
-     "y": 1120,
-     "s": 0.95,
-     "dur": 1.0
-    }
-   ]
+   "at": "hook:in-0.1", "scene": "heater", "phrase": "hook", "fil": true,
+   "verbe": "même voiture, plan large : seule dans le désert sous le soleil, chauffage à fond",
+   "temp": [{"at": 0, "v": 1.4}],
+   "perso": {"in_scene": true, "at": 0, "x": 425, "y": 1300, "s": 0.3, "seat": true, "dir": "right", "sweaty": 1, "poses": [{"at": 0, "pose": "hips"}]},
+   "flow_at": "hook:in-0.1",
+   "cam": [{"at": 0, "x": 550, "y": 1120, "s": 0.95}, {"at": "danger-0.2", "x": 560, "y": 1170, "s": 1.02, "dur": 1.6}]
   },
   {
-   "at": "danger-0.1",
-   "scene": "cutaway",
-   "phrase": "danger",
-   "fil": true,
-   "cut_at": 0,
-   "temp": [
-    {
-     "at": 0,
-     "v": 1
-    },
-    {
-     "at": "danger:engine",
-     "v": 2,
-     "dur": 1.6
-    }
-   ],
-   "verbe": "révélation du danger : le capot s'ouvre en coupe, le moteur vire à l'orange (il va bouillir)",
-   "cam": [
-    {
-     "at": 0,
-     "x": 760,
-     "y": 1120,
-     "s": 1.4
-    },
-    {
-     "at": "danger:boil",
-     "x": 830,
-     "y": 1140,
-     "s": 2.0,
-     "dur": 1.0
-    }
-   ]
+   "at": "danger-0.1", "scene": "heater", "phrase": "danger", "fil": true,
+   "verbe": "révélation : le moteur vire à l'orange, le thermomètre monte, la vapeur sort (il va bouillir)",
+   "temp": [{"at": 0, "v": 1.4}, {"at": "danger:engine", "v": 2, "dur": 1.4}],
+   "flow_at": "danger-0.1",
+   "perso": {"in_scene": true, "at": 0, "x": 425, "y": 1300, "s": 0.3, "seat": true, "dir": "right", "sweaty": 1, "poses": [{"at": 0, "pose": "hips"}]},
+   "cam": [{"at": 0, "x": 760, "y": 1170, "s": 1.5}, {"at": "danger:boil", "x": 880, "y": 1150, "s": 2.1, "dur": 1.0}]
   },
   {
-   "at": "mecanisme-0.1",
-   "scene": "cabin",
-   "phrase": "mecanisme",
-   "fil": true,
-   "passenger": false,
-   "feet": [
-    {
-     "at": 0,
-     "v": 0
-    }
-   ],
-   "tint": "warm",
-   "verbe": "le petit radiateur, c'est son chauffage : sur « radiator », UH se met à ruisseler (sweat) ; A/C barrée",
-   "perso": {
-    "in_scene": true,
-    "at": 0,
-    "x": 380,
-    "y": 1090,
-    "s": 0.6,
-    "seat": true,
-    "dir": "right",
-    "poses": [
-     {
-      "at": 0,
-      "pose": "hips"
-     }
-    ],
-    "actions": [
-     {
-      "at": "mecanisme:radiator+0.3",
-      "action": "sweat",
-      "dur": 4
-     }
-    ]
-   },
-   "cam": [
-    {
-     "at": 0,
-     "x": 540,
-     "y": 960,
-     "s": 1.05
-    },
-    {
-     "at": "mecanisme:radiator+0.3",
-     "x": 430,
-     "y": 880,
-     "s": 1.6,
-     "dur": 0.4
-    }
-   ]
+   "at": "mecanisme-0.1", "scene": "heater", "phrase": "mecanisme", "fil": true,
+   "verbe": "moment 2a : derrière le tableau de bord, un petit radiateur ; sur « radiator », le liquide chaud du moteur y entre (durites orange)",
+   "temp": [{"at": 0, "v": 2}],
+   "flow_at": "mecanisme:radiator+0.3",
+   "blow": [{"at": 0, "v": 0}],
+   "perso": {"in_scene": true, "at": 0, "x": 425, "y": 1300, "s": 0.3, "seat": true, "dir": "right", "sweaty": 1, "poses": [{"at": 0, "pose": "hips"}]},
+   "cam": [{"at": 0, "x": 790, "y": 1240, "s": 2.2}, {"at": "mecanisme:radiator+0.3", "x": 770, "y": 1240, "s": 2.5, "dur": 0.5}]
   },
   {
-   "at": "mecanisme:drags-0.1",
-   "scene": "cutaway",
-   "phrase": "mecanisme",
-   "fil": true,
-   "cut_at": 0,
-   "temp": [
-    {
-     "at": 0,
-     "v": 2
-    },
-    {
-     "at": "mecanisme:engine",
-     "v": 1.3,
-     "dur": 1.6
-    }
-   ],
-   "verbe": "une partie de la chaleur part : le moteur pâlit un peu, sans redevenir crème",
-   "cam": [
-    {
-     "at": 0,
-     "x": 830,
-     "y": 1140,
-     "s": 1.9
-    },
-    {
-     "at": "limite-0.1",
-     "x": 800,
-     "y": 1130,
-     "s": 1.7,
-     "dur": 1.6
-    }
-   ]
+   "at": "mecanisme:with-0.1", "scene": "heater", "phrase": "mecanisme", "fil": true,
+   "verbe": "gros plan commande : le voyant A/C s'éteint sur « off », bouton au rouge",
+   "temp": [{"at": 0, "v": 2}], "flow_at": 0, "ac_on": true, "ac_off_at": "mecanisme:off",
+   "cam": [{"at": 0, "x": 712, "y": 1296, "s": 4.6}, {"at": "mecanisme:off", "x": 712, "y": 1296, "s": 5.0, "dur": 0.4}]
   },
   {
-   "at": "limite-0.1",
-   "scene": "cutaway",
-   "phrase": "limite",
-   "fil": true,
-   "cut_at": 0,
-   "temp": [
-    {
-     "at": 0,
-     "v": 1.3
-    },
-    {
-     "at": "limite:still",
-     "v": 2,
-     "dur": 1.0
-    }
-   ],
-   "verbe": "le problème reste : le moteur repasse à l'orange franc",
-   "cam": [
-    {
-     "at": 0,
-     "x": 800,
-     "y": 1130,
-     "s": 1.7
-    },
-    {
-     "at": "limite:hot",
-     "x": 760,
-     "y": 1110,
-     "s": 1.35,
-     "dur": 1.2
-    }
-   ]
+   "at": "mecanisme:it-0.1", "scene": "heater", "phrase": "mecanisme", "fil": true,
+   "verbe": "moment 2b : la chaleur quitte le moteur (il pâlit un peu) et souffle sur UH qui cuit ; sur « onto him », on est sur UH",
+   "temp": [{"at": 0, "v": 2}, {"at": "mecanisme:drags", "v": 1.3, "dur": 1.4}], "flow_at": 0,
+   "perso": {"in_scene": true, "at": 0, "x": 425, "y": 1300, "s": 0.3, "seat": true, "dir": "right", "sweaty": 1,
+    "poses": [{"at": 0, "pose": "hips"}], "actions": [{"at": "mecanisme:onto", "action": "sweat", "dur": 3}]},
+   "cam": [{"at": 0, "x": 680, "y": 1200, "s": 1.25}, {"at": "mecanisme:onto-0.2", "x": 480, "y": 1150, "s": 2.2, "dur": 0.5}]
   },
   {
-   "at": "limite:heat-0.1",
-   "scene": "cabin",
-   "phrase": "limite",
-   "fil": true,
-   "passenger": false,
-   "feet": [
-    {
-     "at": 0,
-     "v": 0
-    }
-   ],
-   "tint": "warm",
-   "verbe": "UH panique, il faut s'arrêter",
-   "perso": {
-    "in_scene": true,
-    "at": 0,
-    "x": 380,
-    "y": 1090,
-    "s": 0.6,
-    "seat": true,
-    "dir": "right",
-    "poses": [
-     {
-      "at": 0,
-      "pose": "panic"
-     }
-    ]
-   },
-   "cam": [
-    {
-     "at": 0,
-     "x": 430,
-     "y": 880,
-     "s": 1.6
-    },
-    {
-     "at": "limite:stop",
-     "x": 440,
-     "y": 900,
-     "s": 1.75,
-     "dur": 1.0
-    }
-   ]
+   "at": "limite-0.1", "scene": "heater", "phrase": "limite", "fil": true,
+   "verbe": "le problème reste : le moteur repasse à l'orange, la vapeur revient",
+   "temp": [{"at": 0, "v": 1.3}, {"at": "limite:still", "v": 2, "dur": 0.9}], "flow_at": 0,
+   "cam": [{"at": 0, "x": 880, "y": 1180, "s": 1.9}, {"at": "limite:hot", "x": 860, "y": 1170, "s": 1.6, "dur": 1.0}]
   },
   {
-   "at": "arret-0.1",
-   "scene": "road",
-   "phrase": "arret",
-   "fil": true,
-   "decor": "desert",
-   "no_lead": true,
-   "speed": 420,
-   "car_x": 300,
-   "brake_at": "arret:pulls",
-   "dec": 260,
-   "verbe": "dès que c'est sûr, la voiture se range et s'arrête au bord de la route du désert",
-   "cam": [
-    {
-     "at": 0,
-     "x": 640,
-     "y": 1330,
-     "s": 0.75
-    },
-    {
-     "at": "arret:off",
-     "x": 620,
-     "y": 1320,
-     "s": 0.82,
-     "dur": 1.2
-    }
-   ]
+   "at": "limite:heat-0.1", "scene": "heater", "phrase": "limite", "fil": true,
+   "verbe": "UH cuit, il faut s'arrêter",
+   "temp": [{"at": 0, "v": 2}], "flow_at": 0,
+   "perso": {"in_scene": true, "at": 0, "x": 425, "y": 1300, "s": 0.3, "seat": true, "dir": "right", "sweaty": 1,
+    "poses": [{"at": 0, "pose": "grit"}, {"at": "limite:until", "pose": "panic"}]},
+   "cam": [{"at": 0, "x": 500, "y": 1160, "s": 2.2}, {"at": "limite:stop", "x": 500, "y": 1160, "s": 2.4, "dur": 0.6}]
   },
   {
-   "at": "chute-0.1",
-   "scene": "road",
-   "phrase": "chute",
-   "fil": true,
-   "decor": "desert",
-   "no_lead": true,
-   "speed": 0,
-   "car_x": 300,
-   "verbe": "chute : UH assis par terre à côté de la voiture arrêtée, cuit, sonné ; il a gagné quelques minutes pour son moteur",
-   "perso": {
-    "in_scene": true,
-    "at": 0,
-    "x": 250,
-    "y": 1430,
-    "s": 0.3,
-    "sit": true,
-    "dir": "right",
-    "poses": [
-     {
-      "at": 0,
-      "pose": "dazed"
-     },
-     {
-      "at": "chute:buying",
-      "pose": "yes"
-     }
-    ]
-   },
-   "cam": [
-    {
-     "at": 0,
-     "x": 480,
-     "y": 1290,
-     "s": 1.1
-    },
-    {
-     "at": "chute:buying",
-     "x": 380,
-     "y": 1300,
-     "s": 1.6,
-     "dur": 1.4
-    }
-   ]
+   "at": "arret-0.1", "scene": "heater", "phrase": "arret", "fil": true,
+   "verbe": "la voiture se range et s'arrête ; sur « off », le moteur est coupé (plus de vibration ni de circulation)",
+   "temp": [{"at": 0, "v": 2}], "flow_at": 0, "stop_at": "arret:pulls", "dec": 320, "engine_off_at": "arret:off",
+   "perso": {"in_scene": true, "at": 0, "x": 425, "y": 1300, "s": 0.3, "seat": true, "dir": "right", "sweaty": 1, "poses": [{"at": 0, "pose": "panic"}]},
+   "cam": [{"at": 0, "x": 550, "y": 1160, "s": 0.95}, {"at": "arret:off", "x": 560, "y": 1190, "s": 1.05, "dur": 1.2}]
+  },
+  {
+   "at": "chute-0.1", "scene": "heater", "phrase": "chute", "fil": true,
+   "verbe": "moment 3 : voiture arrêtée, UH sort et s'effondre par terre, trempé ; derrière lui le moteur fume encore",
+   "temp": [{"at": 0, "v": 2}], "moving": false, "engine_off_at": "chute-0.1", "blow": [{"at": 0, "v": 0}],
+   "perso": {"in_scene": true, "at": 0, "x": 330, "y": 1600, "s": 0.4, "dir": "right", "sweaty": 1,
+    "poses": [{"at": 0, "pose": "slump"}, {"at": "chute:buying", "pose": "dazed"}],
+    "actions": [{"at": "chute:trying", "action": "slip", "dur": 5}]},
+   "cam": [{"at": 0, "x": 600, "y": 1330, "s": 1.15}, {"at": "chute:buying", "x": 560, "y": 1340, "s": 1.3, "dur": 1.5}]
   }
  ],
- "fin": {
-  "type": "carte",
-  "kicker": "CAN'T STOP YET?",
-  "text": "A/C OFF.\nHEAT ON.\nTHEN PULL OVER.",
-  "after": 0.3,
-  "dur": 1.8
- },
+ "fin": null,
  "son": {
-  "music": {
-   "file": "music_mk188_echoes_0-45s",
-   "peak_in_file": 18
-  },
+  "music": {"file": "music_mk188_echoes_0-45s", "peak_in_file": 18},
   "pic": "mecanisme:radiator+0.3",
   "silence_before_pic": true,
-  "ambiance": {
-   "file": "alt_wind_cc0_fond_30s",
-   "gain": 0.06
-  },
+  "ambiance": {"file": "alt_wind_cc0_fond_30s", "gain": 0.06},
   "cues": [
-   {
-    "sfx": "impact",
-    "file": "alt_impact_cc0_boom_sourd",
-    "at": "hook:desert-0.3",
-    "gain": 0.55
-   },
-   {
-    "sfx": "hiss",
-    "file": "alt_whoosh_cc0_3_air",
-    "at": "mecanisme:drags",
-    "gain": 0.4
-   },
-   {
-    "sfx": "impact",
-    "file": "alt_impact_cc0_boom_grave",
-    "at": "chute:minutes",
-    "gain": 0.4
-   }
+   {"sfx": "impact", "file": "alt_impact_cc0_boom_sourd", "at": "hook:in-0.1", "gain": 0.55},
+   {"sfx": "hiss", "file": "alt_whoosh_cc0_3_air", "at": "mecanisme:drags", "gain": 0.4},
+   {"sfx": "impact", "file": "alt_impact_cc0_boom_grave", "at": "chute:trying+0.55", "gain": 0.45}
   ]
  }
 }

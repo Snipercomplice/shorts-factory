@@ -32,7 +32,7 @@
     "tint": { "type": "enum", "values": ["dusk", "cold", "warm", "dim"], "doc": "teinte d'ambiance en coordonnées écran (31/10) : dusk crépuscule, cold froid, warm lumière dorée, dim plus sombre" },
     "decor": { "type": "enum", "values": ["night_suburb", "suburb_day", "autumn", "dawn", "sunset", "night_city", "rainy", "fog", "forest", "desert", "snow", "highway_night"], "doc": "arrière-plan selon le mood (1/11 soir, h : « au moins 10 plans différents en fonction du mood ») sur street, road, station : ciel, lointain (maisons, ville, collines, sapins, mesas), sol, réverbères, fenêtres, particules (feuilles, neige, pluie, brume). Défaut : jour → suburb_day, nuit → night_suburb ; la neige seulement avec snow (décembre). Table mood → décor : SCENES.md §4 ter ; le lint veut un décor pas vu dans les 3 derniers épisodes" },
     "weather": { "type": "enum", "values": ["rain", "snow", "fog"], "doc": "temps qu'il fait, par-dessus la scène (31/10) : rain pluie penchée, snow flocons, fog brume basse ; graine = seed" },
-    "perso": { "type": "object", "doc": "le personnage récurrent (raton laveur mécano, 1/11) sur n'importe quel plan : {at (défaut : début du plan), out, poses [{at, pose, dir left|right, dur}], actions [{at, action, dur, dir, dist, liquid, fail_at}], bubble [{at, out, text}], x, y, s, badge, in_scene, sit, seat, dir, coat, belt}. Doudoune `coat` et ceinture `belt` : voir la scène personnage (1/11, ép. 23). Médaillon (défaut, coordonnées écran : x 200, y 1150, s 0,34, rond nuit r 170 ; badge: false = posé sans rond) ou in_scene: true (1/11 soir : dessiné DANS la scène, coordonnées de scène, pieds en (x, y) sur le sol du décor, s à l'échelle du décor, zoomé par la caméra ; repères par scène dans SCENES.md §4). Poses : idle, point, shock, think, no, yes, wrench, facepalm, send, cheer, hips (fier), slump (dégonflé), panic, dazed (sonné), grit (dents serrées), pour (verse un bidon d'huile tenu haut, filet doré de pour_len unités locales, 430 ; 2/11). Actions (le héros FAIT l'erreur et la SUBIT, h 1/11) : slip (glisse et tombe sur les fesses, poussière, étoiles, dur 2,2), smoke (bouffée noire au visage, suie, toux, dur 4), splash (gerbe depuis dir, liquid water|fuel|oil|gold (huile neuve)|mud|coffee, fourrure mouillée, frisson, dur 4), thrown (projeté de dist px (120) vers dir, arrêt sec, dur 1,6), sweat (sueur, mains aux joues, tremblement, dur 4), pride (fier mains sur les hanches puis choc et affaissement à fail_at (at + 1 s), dur 3). sit: true = assis par terre, seat: true = assis sur un siège (jambes qui pendent), dir = côté des jambes et de la glissade. Une pose ou une action par phrase au plus, calée sur le mot qui la motive." }
+    "perso": { "type": "object", "doc": "le personnage récurrent (raton laveur mécano, 1/11) sur n'importe quel plan : {at (défaut : début du plan), out, poses [{at, pose, dir left|right, dur}], actions [{at, action, dur, dir, dist, liquid, fail_at}], bubble [{at, out, text}], x, y, s, badge, in_scene, sit, seat, dir, coat, belt}. Doudoune `coat` et ceinture `belt` : voir la scène personnage (1/11, ép. 23). Médaillon (défaut, coordonnées écran : x 200, y 1150, s 0,34, rond nuit r 170 ; badge: false = posé sans rond) ou in_scene: true (1/11 soir : dessiné DANS la scène, coordonnées de scène, pieds en (x, y) sur le sol du décor, s à l'échelle du décor, zoomé par la caméra ; repères par scène dans SCENES.md §4). Poses : idle, point, shock, think, no, yes, wrench, facepalm, send, cheer, hips (fier), slump (dégonflé), panic, dazed (sonné), grit (dents serrées), pour (verse un bidon d'huile tenu haut, filet doré de pour_len unités locales, 430 ; 2/11). Actions (le héros FAIT l'erreur et la SUBIT, h 1/11) : slip (glisse et tombe sur les fesses, poussière, étoiles, dur 2,2), smoke (bouffée noire au visage, suie, toux, dur 4), splash (gerbe depuis dir, liquid water|fuel|oil|gold (huile neuve)|mud|coffee, fourrure mouillée, frisson, dur 4), thrown (projeté de dist px (120) vers dir, arrêt sec, dur 1,6), sweat (sueur, mains aux joues, tremblement, dur 4), pride (fier mains sur les hanches puis choc et affaissement à fail_at (at + 1 s), dur 3). sweaty (3/11 : trempé de sueur sans changer de pose, nombre 0-1 ou keys [{at, v}]). sit: true = assis par terre, seat: true = assis sur un siège (jambes qui pendent), dir = côté des jambes et de la glissade. Une pose ou une action par phrase au plus, calée sur le mot qui la motive." }
   },
   "scenes": {
     "road": {
@@ -184,6 +184,29 @@
         "label_at": { "type": "time" }
       },
       "reperes": "volant (540, 860) r 330, étiquette y 380 ; cadrer x 540 y 900 s 1,0-1,1"
+    },
+    "heater": {
+      "verbe": "une voiture de profil ouverte en coupe qui roule dans le désert : la chaleur passe du moteur aux durites, au radiateur de chauffage, puis souffle sur le conducteur ; s'arrêter, couper le moteur (ép. 28)",
+      "bouge_seul": true,
+      "params": {
+        "decor": {"type": "string", "default": "desert", "doc": "décor DECORS derrière la voiture"},
+        "temp": {"type": "keys", "doc": "[{at, v, dur}] moteur 0 froid (bleu) → 1 neutre (crème) → 2 chaud (orange) ; défaut 1,6 ; vapeur auto au-dessus de 1,5"},
+        "flow_at": {"type": "time", "doc": "le liquide chaud circule dans les durites (tirets orange) ; le radiateur de chauffage vire à l'orange en 0,9 s"},
+        "blow": {"type": "keys", "doc": "[{at, v}] 0-1 vagues de chaleur de la bouche vers le siège ; défaut = radiateur chaud"},
+        "dial": {"type": "keys", "doc": "[{at, v, dur}] bouton de température 0 bleu → 1 rouge (défaut 1)"},
+        "ac_on": {"type": "bool", "doc": "voyant A/C allumé (vert)"},
+        "ac_off_at": {"type": "time", "doc": "le voyant A/C s'éteint"},
+        "steam": {"type": "keys", "doc": "[{at, v}] vapeur du moteur 0-1 (défaut : selon temp)"},
+        "gauge": {"type": "bool", "default": true, "doc": "thermomètre au-dessus du moteur (remplissage = temp)"},
+        "speed": {"type": "number", "default": 300, "doc": "px/s du décor"},
+        "stop_at": {"type": "time", "doc": "freinage jusqu'à l'arrêt (décélération `dec`)"},
+        "dec": {"type": "number", "default": 260},
+        "moving": {"type": "bool", "doc": "false = voiture arrêtée dès le début du plan"},
+        "engine_off_at": {"type": "time", "doc": "moteur coupé : pistons, vibration et circulation s'arrêtent ; la couleur du moteur reste"},
+        "label": {"type": "string", "doc": "étiquette haute crème (y 380)"},
+        "label_at": {"type": "time"}
+      },
+      "reperes": "siège libre : `perso` in_scene x 425 y 1300 s 0,3 seat ; tête assise ≈ (440, 1110) ; commande de chauffage (704, 1302), voyant A/C (737, 1290) ; radiateur de chauffage (713, 1225) ; durites x 746-822 ; moteur (897, 1276) ; thermomètre (896, 1080) ; voiture entière (550, 1180) s 0,8-0,95 ; perso debout devant la voiture : y 1600 s 0,4"
     },
     "cabin": {
       "verbe": "s'asseoir pieds sur le tableau de bord, le choc, le sac qui sort, le sac qui renvoie les genoux au visage ou reçoit la tête (habitacle de profil, côté passager, vue en coupe)",
