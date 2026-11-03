@@ -1,0 +1,514 @@
+{
+ "id": "en_ep29_thread",
+ "title": "One Turn Too Many on the Drain Plug",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "line": "perte",
+     "offset": -0.15
+    },
+    "text": "ONE TURN TOO MANY",
+    "ink": "orange",
+    "x": 540,
+    "y": 300,
+    "size": 64,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "thread",
+    "start": "intact",
+    "tighten_at": {
+     "word": "turn",
+     "line": "hook",
+     "offset": -0.2
+    },
+    "strip_at": {
+     "word": "nothing",
+     "line": "hook"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      },
+      {
+       "at": {
+        "word": "nothing",
+        "line": "hook"
+       },
+       "pose": "shock"
+      },
+      {
+       "at": {
+        "word": "oil",
+        "line": "perte"
+       },
+       "pose": "panic"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 980,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "nothing",
+       "line": "hook"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.2,
+      "dur": 0.3
+     },
+     {
+      "at": {
+       "word": "drops",
+       "line": "perte"
+      },
+      "x": 540,
+      "y": 1180,
+      "s": 0.82,
+      "dur": 0.9
+     },
+     {
+      "at": {
+       "word": "floor",
+       "line": "perte"
+      },
+      "x": 540,
+      "y": 1250,
+      "s": 0.78,
+      "dur": 0.8
+     }
+    ],
+    "drop_at": {
+     "word": "drops",
+     "line": "perte",
+     "offset": -0.2
+    }
+   },
+   {
+    "at": {
+     "line": "paradoxe",
+     "offset": -0.1
+    },
+    "kind": "thread",
+    "start": "stripped",
+    "drill_at": {
+     "word": "wrong",
+     "line": "paradoxe",
+     "offset": 0.1
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      },
+      {
+       "at": {
+        "word": "drill",
+        "line": "paradoxe"
+       },
+       "pose": "shock"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "wrong",
+       "line": "paradoxe"
+      },
+      "x": 540,
+      "y": 1000,
+      "s": 0.95,
+      "dur": 0.8
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "taraud",
+     "offset": -0.1
+    },
+    "kind": "thread",
+    "start": "drilled",
+    "tap_at": {
+     "word": "cut",
+     "line": "taraud",
+     "offset": -0.1
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "but",
+        "line": "taraud"
+       },
+       "pose": "think"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1000,
+      "s": 0.95
+     },
+     {
+      "at": {
+       "word": "wide",
+       "line": "taraud"
+      },
+      "x": 540,
+      "y": 830,
+      "s": 1.3,
+      "dur": 0.8
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "insert",
+     "offset": -0.1
+    },
+    "kind": "thread",
+    "start": "tapped",
+    "coil_at": {
+     "word": "little",
+     "line": "insert",
+     "offset": -0.1
+    },
+    "screw_at": {
+     "word": "once",
+     "line": "insert"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      },
+      {
+       "at": {
+        "word": "little",
+        "line": "insert"
+       },
+       "pose": "point",
+       "dir": "left"
+      },
+      {
+       "at": {
+        "word": "coils",
+        "line": "insert"
+       },
+       "pose": "yes"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 830,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "little",
+       "line": "insert",
+       "offset": -0.1
+      },
+      "x": 540,
+      "y": 1150,
+      "s": 0.8,
+      "dur": 0.7
+     },
+     {
+      "at": {
+       "word": "once",
+       "line": "insert"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.0,
+      "dur": 2.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "prise",
+     "offset": -0.1
+    },
+    "kind": "thread",
+    "start": "inserted",
+    "tang_at": {
+     "word": "so",
+     "line": "prise",
+     "offset": 0.15
+    },
+    "plug_at": {
+     "word": "same",
+     "line": "prise",
+     "offset": -0.2
+    },
+    "refill_at": {
+     "word": "keeps",
+     "line": "prise"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "bites",
+        "line": "prise"
+       },
+       "pose": "cheer"
+      },
+      {
+       "at": {
+        "word": "gasket",
+        "line": "prise"
+       },
+       "pose": "point",
+       "dir": "left"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "bites",
+       "line": "prise"
+      },
+      "x": 540,
+      "y": 900,
+      "s": 1.15,
+      "dur": 0.6
+     },
+     {
+      "at": {
+       "word": "gasket",
+       "line": "prise"
+      },
+      "x": 520,
+      "y": 1060,
+      "s": 1.45,
+      "dur": 0.8
+     },
+     {
+      "at": {
+       "word": "keeps",
+       "line": "prise"
+      },
+      "x": 540,
+      "y": 820,
+      "s": 1.0,
+      "dur": 0.9
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "test",
+     "offset": -0.3
+    },
+    "kind": "thread",
+    "start": "repaired",
+    "retest_at": {
+     "word": "tighten",
+     "line": "test"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "grit"
+      },
+      {
+       "at": {
+        "word": "holds",
+        "line": "test"
+       },
+       "pose": "hips"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "holds",
+       "line": "test"
+      },
+      "x": 540,
+      "y": 900,
+      "s": 1.2,
+      "dur": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk597_vertigo_30-75s",
+   "peak_in_file": 28,
+   "peak_at": {
+    "word": "holds",
+    "line": "test"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "holds",
+    "line": "test",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "alt_hum_cc0_drone_30s",
+    "at": 0.0,
+    "dur": 30.5,
+    "gain": 0.05
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "holds",
+     "line": "test",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "holds",
+     "line": "test",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_sourd",
+    "at": {
+     "word": "nothing",
+     "line": "hook"
+    },
+    "gain": 0.6
+   },
+   {
+    "sfx": "whoosh",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": {
+     "word": "drill",
+     "line": "paradoxe"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "tick",
+    "file": "alt_tick_cc0_1",
+    "at": {
+     "word": "so",
+     "line": "prise",
+     "offset": 0.15
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_grave",
+    "at": {
+     "word": "holds",
+     "line": "test"
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
