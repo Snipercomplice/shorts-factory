@@ -1,0 +1,71 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur ; respiration avant la ligne clé"
+ },
+ "voice_style": "conteur",
+ "special": "special_concept",
+ "special_note": "2e démonstration de l'ordre éditorial de h (3/11) : procédé choisi pour ce qu'on veut VOIR se produire (fil « Choisir le prochain procédé à montrer », rapport GPT « Viralité et narration »). Épreuve visuelle brute v2 validée par h le 3/11 16:46Z AVANT ce script ; le texte suit les états de l'épreuve. Hors essai accroche A/S (pas de tirage).",
+ "objectifs": {
+  "pourcentage_regarde": 55,
+  "partages_pour_mille": 3,
+  "vues_instagram_h72": 3000,
+  "note": "mêmes cibles que l'ép. 28 ; hypothèse de l'essai (fiche) : une construction obstacle → solution en 4-5 états tient au-delà de la moitié mieux que nos explicatifs à révélation unique (médiane IG ~46 %)"
+ },
+ "style": "flat2d, coupe verticale d'un carter : bouchon de vidange serré trop fort, filet arraché, bouchon qui tombe et huile qui part ; foret, taraud, ressort orange montré à part puis vissé, languette cassée ; même bouchon revissé ; même coup de clé, rien ne bouge. Scène neuve `thread` (à dessiner), ouverture possible sur `oilchange`.",
+ "title": "One Turn Too Many on the Drain Plug",
+ "sujet_file": null,
+ "emotion": "curiosité",
+ "moteur": "réparer soi-même",
+ "fin": "implicite",
+ "ligne_cle": "Give it the same turn as before, and this time, nothing moves.",
+ "image_choc": "dès 0 s : la clé donne un tour de trop, crac, le bouchon tourne dans le vide, tombe, et l'huile se vide par le trou",
+ "objection": "« Just buy an oversized plug » : réponse en description (une solution de secours qui ne rend pas le filet d'origine ; ici le MÊME bouchon ressert).",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "One turn too many, and your oil pan is ruined."
+  },
+  {
+   "key": "perte",
+   "text": "The threads tear out, the plug drops, and the oil follows it onto the floor."
+  },
+  {
+   "key": "paradoxe",
+   "text": "The fix starts with something that feels wrong: you drill the hole even bigger."
+  },
+  {
+   "key": "taraud",
+   "text": "Then you cut fresh threads, but they're way too wide for your plug."
+  },
+  {
+   "key": "insert",
+   "text": "Those wide threads hold a little steel spiral, and once it's in, its coils become the new thread."
+  },
+  {
+   "key": "prise",
+   "text": "So the same plug bites again, and the gasket under its head keeps the oil in."
+  },
+  {
+   "key": "test",
+   "text": "Give it the same turn as before, and this time, nothing moves."
+  }
+ ],
+ "facts": [
+  "Insert à ressort (HELICOIL, Böllhoff) : fil à profil rhombique (« precision-formed, rhombic profile »), « thread reinforcement and thread repair », recommandé « wherever low shear strength materials » comme l'aluminium sont utilisés ; page produit https://www.boellhoff.com/vn-en/products/special-fasteners/helicoil-thread-inserts-for-metals/ (lue le 3/11/2026).",
+  "Pose (Böllhoff, page « installation of HELICOIL thread inserts », https://www.boellhoff.com/us-en/products/assembly-technology/installation-of-helicoil-thread-inserts/, lue le 3/11) : perçage du trou (« standard twist drill »), taraudage du filet pilote avec le taraud HELICOIL du système (« cut the HELICOIL Plus pilot thread »), pose de l'insert (outil manuel ou automatique), languette cassée par un outil dédié (« tang break-off tool »). Le filet pilote est plus large que le filet d'origine : c'est l'insert qui ramène la cote au diamètre de la vis (déduit du principe ; aucune phrase de la page ne dit « même vis réutilisée », à sourcer si on veut le dire tel quel).",
+  "Vis d'origine réutilisée + étanchéité : document Böllhoff cité par h (catalogue HELICOIL 0180 EN, page 23, https://eshop.boellhoff.de/out/media/pdf/helicoil__0180_en.pdf) : l'insert rétablit la tenue du bouchon ; le joint sous la tête assure l'étanchéité. Le PDF répond 403 depuis le cloud (3/11) : h l'a lu, Claude non.",
+  "Kits de réparation de bouchon de vidange vendus pour carters en alu (ex. Cal-Van 38400, https://www.vehicleservicepros.com/directory/equipment/oil-lube-and-fluid-equipment/product/12095611/cal-van-tools-drain-plug-repair-kit-no-38400) : l'application « bouchon de vidange » existe dans le commerce ; aucune procédure ni couple n'est dit dans la vidéo."
+ ],
+ "exceptions": "Not a how-to: kit size, drill size and torque come from the kit maker. An oversized self-tapping plug is the quick fix, but it cuts its own thread and the original plug never fits again. A cracked or badly torn pan gets replaced, not repaired.",
+ "hooks": [
+  "One turn too many, and your oil pan is ruined.",
+  "One turn too many, and your drain plug never tightens again.",
+  "You stripped the drain plug, and now your oil is on the floor."
+ ],
+ "description_question": "Would you fix the threads, or just swap the whole pan?",
+ "derogations": "Hors essai accroche A/S (démonstration). Fin narrative sans « send this » (comme l'ép. 28, validé par h). Scène neuve `thread` demandée : exception au gel accordée par h le 3/11 (« il faut ce qu'il faut »).",
+ "notes_montage": "Le découpage suit l'épreuve brute v2 validée (/mnt/project-files/videos/epreuves/filet/epreuve_filet_v2.mp4) : 0-5 s clé, crac, bouchon qui tombe, huile ; « bigger » = foret ; « fresh threads » = taraud doré ; « spiral » = ressort montré à part sous le carter puis vissé, languette cassée sur « new thread » ; « bites » = bouchon revissé, joint sous la tête visible ; « same turn » = même clé, même à-coups ; mini-silence avant « nothing moves ». UH : serre fièrement à l'ouverture (pride → fail), médaillon ensuite."
+}
