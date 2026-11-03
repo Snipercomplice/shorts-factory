@@ -194,7 +194,8 @@ Plan de vidange : `stool: false`, personnage au sol x 360 s 0,42, `slip` dir lef
 
 ### `thread` : filet arraché et insert à ressort (3/11, ép. 29)
 Coupe verticale du bas du moteur : bloc ardoise, carter en alu crème ouvert en coupe (huile dedans), trou du bouchon de vidange
-centré x 540 entre y 600 et 1050, sol du garage y 1750 et bac (400-680). Tout se lit à la coupe : filets en dents de scie,
+centré x 540 entre y 600 et 1050, sol du garage y 1750 ; l'huile de la panne tombe PAR TERRE (flaque qui reste) ; `bucket_at`
+fait entrer un bac vide (400-680) qui reste sec sous le test (h 3/11 : le bac plein puis vide contredisait « onto the floor »). Tout se lit à la coupe : filets en dents de scie,
 ressort orange dont les spires coupées sont des losanges dans les filets neufs. `start` = état au début du plan (intact,
 stripped, drilled, tapped, inserted, repaired) ; heures : `tighten_at` (clé, 3 à-coups) → `strip_at` (crac, filet déchiré,
 le bouchon tourne dans le vide) → `drop_at` (il tombe, l'huile coule 3 s dans le bac) ; `drill_at` (foret, trou rond plus

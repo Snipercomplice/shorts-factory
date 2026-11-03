@@ -1075,8 +1075,8 @@
         },
         "bucket": {
           "type": "bool",
-          "default": true,
-          "doc": "bac au sol sous le trou (y 1640-1750)"
+          "default": false,
+          "doc": "bac vide présent dès le début du plan (sinon absent) ; l'huile de la panne tombe par terre (flaque)"
         },
         "label": {
           "type": "string",
@@ -1089,6 +1089,10 @@
         "drop_at": {
           "type": "time",
           "doc": "le bouchon qui tournait dans le vide tombe (1 s) ; l'huile coule de drop_at + 0,3 pendant 3 s ; défaut strip_at + 0,8"
+        },
+        "bucket_at": {
+          "type": "time",
+          "doc": "un bac vide entre par la droite et se place sous le trou (0,6 s) ; il reste sec pendant le test : preuve lisible"
         }
       },
       "reperes": "carter : parois x 140-940, trou y 600-1050 centré x 540 (rayon 110-150 d'origine, 175 percé, 165-200 taraudé) ; huile au-dessus y 360-600 ; tête du bouchon vissé (540, 1020-1115), clé à droite jusqu'à x ~1050 (hors bande droite : cadrer la clé seulement si la caméra est ≤ s 1,0 ou décalée à gauche) ; ressort à part centré (540, 1250-1670) ; sol y 1750, bac (400-680, 1640-1750). Cadrages : clé et crac x 520 y 980 s 1,15 ; huile qui coule x 540 y 1150 s 0,85 ; outils x 540 y 1000 s 0,95 ; ressort à part x 540 y 1150 s 0,8 ; tenue retrouvée x 540 y 900 s 1,2. Pas de sol à la taille du raton près du trou : médaillon ; `in_scene` possible debout au sol (x 230 y 1750 s 0,4)."

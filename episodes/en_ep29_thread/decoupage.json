@@ -22,7 +22,7 @@
    "scene": "thread",
    "phrase": "hook",
    "fil": true,
-   "verbe": "la clé donne trois à-coups sur le bouchon ; sur « nothing » crac : flash, le filet du carter se déchire, le bouchon tourne dans le vide ; sur « drops » il tombe et l'huile se vide par le trou dans le bac (texte caché : un bouchon qui lâche)",
+   "verbe": "la clé donne trois à-coups sur le bouchon ; sur « nothing » crac : flash, le filet du carter se déchire, le bouchon tourne dans le vide ; sur « drops » il tombe et l'huile se vide par le trou, par terre (flaque) (texte caché : un bouchon qui lâche)",
    "start": "intact",
    "tighten_at": "hook:turn-0.2",
    "strip_at": "hook:nothing",
@@ -256,7 +256,7 @@
    "scene": "thread",
    "phrase": "test",
    "fil": true,
-   "verbe": "huile pleine, même clé, mêmes trois à-coups ; le bouchon tremble à peine, éclats sur les contacts du ressort, rien ne coule ; image tenue",
+   "verbe": "un bac vide entre et se place sous le bouchon ; huile pleine, même clé, mêmes trois à-coups ; le bouchon tremble à peine, éclats sur les contacts, le bac reste sec ; image tenue",
    "start": "repaired",
    "retest_at": "test:tighten",
    "perso": {
@@ -275,17 +275,18 @@
     {
      "at": 0,
      "x": 560,
-     "y": 960,
-     "s": 1.0
+     "y": 1050,
+     "s": 0.95
     },
     {
      "at": "test:holds",
      "x": 540,
-     "y": 900,
-     "s": 1.2,
+     "y": 1000,
+     "s": 1.1,
      "dur": 1.0
     }
-   ]
+   ],
+   "bucket_at": "test-0.2"
   }
  ],
  "fin": null,

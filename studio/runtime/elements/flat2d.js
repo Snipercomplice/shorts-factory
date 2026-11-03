@@ -2377,7 +2377,8 @@
   // (défaut screw_at + 2,2) la languette casse et tombe ; `plug_at` le même bouchon revient et se visse (2 s) ; `refill_at`
   // l'huile remonte (1,2 s) ; `retest_at` la même clé, les mêmes à-coups (1,2 s) : rien ne bouge, éclats blancs sur les
   // contacts. `start` = état au début du plan : intact | stripped | drilled | tapped | inserted | repaired. `oil` keys 0-1
-  // force le niveau. `bucket` (défaut true). `label` + `label_at` (orange, y 380). Jour (`day`) : mur clair.
+  // force le niveau. L'huile de la panne tombe PAR TERRE (flaque qui reste jusqu'à la réparation) ; `bucket_at` fait entrer un
+  // bac vide par la droite (0,6 s) qui reste sec sous le test (`bucket: true` = présent dès le début). `label` + `label_at` (orange, y 380). Jour (`day`) : mur clair.
   function thread(g, sh) {
     const P = 60, WT = 600, WB = 1050, CX = 540, XL = 140, XR = 940, FLOOR = 1750, PLUG_IN = 620;
     const day = !!sh.day, wall = day ? "#C9D3DF" : C.night2, floor = day ? "#8C96A6" : C.slate;
@@ -2404,10 +2405,13 @@
     // sol du garage et bac sous le trou
     S("rect", { x: -400, y: FLOOR, width: 1880, height: 800, fill: floor }, g);
     S("rect", { x: -400, y: FLOOR, width: 1880, height: 8, fill: "#000", opacity: 0.18 }, g);
-    const bkt = S("g", { opacity: sh.bucket === false ? 0 : 1 }, g);
+    // flaque au sol (la panne : l'huile tombe par terre) ; bac vide qui entre par la droite à `bucket_at` (ou présent dès le
+    // début avec `bucket: true`) : il reste sec, c'est la preuve
+    const puddle = S("ellipse", { cx: CX, cy: FLOOR + 6, rx: 0, ry: 0, fill: OIL, opacity: 0.9 }, g);
+    const bkt = S("g", { opacity: 0 }, g);
     S("path", { d: `M400 ${FLOOR - 110} L680 ${FLOOR - 110} L660 ${FLOOR} L420 ${FLOOR} Z`, fill: C.slate2 }, bkt);
-    const bktOil = S("rect", { x: 420, y: FLOOR, width: 240, height: 0, fill: OIL }, bkt);
     S("path", { d: `M400 ${FLOOR - 110} L680 ${FLOOR - 110} L660 ${FLOOR} L420 ${FLOOR} Z`, fill: "none", stroke: C.cream2, "stroke-width": 6 }, bkt);
+    S("path", { d: `M392 ${FLOOR - 110} L688 ${FLOOR - 110}`, stroke: C.cream2, "stroke-width": 10, "stroke-linecap": "round" }, bkt);
     // outils
     const drillG = S("g", {}, g);
     const drillBody = S("polygon", { fill: DRILL, stroke: INK, "stroke-width": 5 }, drillG);
@@ -2507,12 +2511,15 @@
       const pouring = ST === 0 && P0 != null && t >= P0 && t < P1 + 0.4;
       if (pouring) {
         const a = t < P1 ? 1 : 1 - seg(t, P1, P1 + 0.4), w = lerp(220, 60, seg(t, P0, P1));
-        pour.setAttribute("d", `M${CX - w / 2} ${WB} L${CX + w / 2} ${WB} L${CX + w / 4} ${FLOOR - 100} L${CX - w / 4} ${FLOOR - 100} Z`); pour.setAttribute("opacity", 0.9 * a);
+        pour.setAttribute("d", `M${CX - w / 2} ${WB} L${CX + w / 2} ${WB} L${CX + w / 4} ${FLOOR} L${CX - w / 4} ${FLOOR} Z`); pour.setAttribute("opacity", 0.9 * a);
         drops.forEach((d, i) => { const ts = P0 + 0.1 + i * 0.22; if (t < ts) { d.setAttribute("opacity", 0); return; } const dt = (t - ts) % 1.1;
-          const y = WB + 1300 * dt * dt; d.setAttribute("cx", CX + (hash(i) * 2 - 1) * (w / 2 + 80)); d.setAttribute("cy", y); d.setAttribute("opacity", y < FLOOR - 100 ? a : 0); });
-        bktOil.setAttribute("height", 90 * seg(t, P0 + 0.7, P1 + 0.4)); bktOil.setAttribute("y", FLOOR - 90 * seg(t, P0 + 0.7, P1 + 0.4));
-      } else { pour.setAttribute("opacity", 0); drops.forEach((d) => d.setAttribute("opacity", 0));
-        const full = ST >= 1 && ST <= 4 ? 1 : (ST === 0 && P1 != null && t >= P1 + 0.4 ? 1 : 0); bktOil.setAttribute("height", 90 * full); bktOil.setAttribute("y", FLOOR - 90 * full); }
+          const y = WB + 1300 * dt * dt; d.setAttribute("cx", CX + (hash(i) * 2 - 1) * (w / 2 + 80)); d.setAttribute("cy", y); d.setAttribute("opacity", y < FLOOR ? a : 0); });
+      } else { pour.setAttribute("opacity", 0); drops.forEach((d) => d.setAttribute("opacity", 0)); }
+      // flaque : grandit pendant que ça coule, reste ensuite (états stripped → inserted) ; absente une fois réparé
+      const pud = ST >= 1 && ST <= 4 ? 1 : ST === 0 && P0 != null && t >= P0 + 0.6 ? ease.out(seg(t, P0 + 0.6, P1 + 0.6)) : 0;
+      puddle.setAttribute("rx", 300 * pud); puddle.setAttribute("ry", 26 * pud);
+      const bk = sh.bucket === true ? 1 : sh.bucket_at != null ? ease.out(seg(t, sh.bucket_at, sh.bucket_at + 0.6)) : 0;
+      bkt.setAttribute("opacity", bk > 0 ? 1 : 0); bkt.setAttribute("transform", `translate(${(1 - bk) * 900} 0)`);
       // ---- foret et taraud
       const dTop = sh.drill_at == null ? 2500 : t < sh.drill_at + 1.5 ? lerp(1500, 610, ease.io(seg(t, sh.drill_at, sh.drill_at + 1.5))) : t < sh.drill_at + 2.5 ? lerp(610, 1500, ease.io(seg(t, sh.drill_at + 1.5, sh.drill_at + 2.5))) : 2500;
       drillG.setAttribute("display", dTop > 2400 ? "none" : "inline");
