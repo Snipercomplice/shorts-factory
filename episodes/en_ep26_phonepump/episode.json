@@ -1,0 +1,787 @@
+{
+ "id": "en_ep26_phonepump",
+ "title": "Your phone won't blow up the gas pump. Your jacket might.",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "fin",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 230,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "ok": false,
+     "label": "PHONE?"
+    },
+    {
+     "at": {
+      "word": "phone",
+      "line": "personne"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.3,
+     "ok": true,
+     "label": "0 FIRES"
+    },
+    {
+     "at": {
+      "word": "static",
+      "line": "preuve"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.3,
+     "ok": false,
+     "label": "~200 STATIC"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "scene",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "personne",
+      "offset": -0.1
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "word": "start",
+     "line": "hook"
+    },
+    "text": "PHONE = PUMP FIRE?",
+    "ink": "orange",
+    "x": 540,
+    "y": 560,
+    "size": 62,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "never",
+     "line": "personne"
+    },
+    "out": {
+     "line": "preuve",
+     "offset": -0.15
+    },
+    "text": "0 FIRES FROM PHONES",
+    "ink": "orange",
+    "x": 540,
+    "y": 600,
+    "size": 60,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "hundred",
+     "line": "preuve"
+    },
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "~200 STATIC FIRES",
+    "ink": "orange",
+    "x": 540,
+    "y": 600,
+    "size": 66,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "sparks",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "ligne",
+     "offset": -0.15
+    },
+    "text": "STATIC SPARK",
+    "ink": "orange",
+    "x": 540,
+    "y": 600,
+    "size": 66,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "station",
+    "decor": "dawn",
+    "nozzle_at": 0,
+    "flow_at": 0.1,
+    "price_rate": 1.2,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.7
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 300,
+     "y": 1200,
+     "s": 0.38,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "away",
+        "line": "hook"
+       },
+       "action": "smoke"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 290,
+      "y": 1060,
+      "s": 1.6
+     },
+     {
+      "at": {
+       "word": "away",
+       "line": "hook"
+      },
+      "x": 300,
+      "y": 1080,
+      "s": 1.8,
+      "dur": 0.5
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "start",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "station",
+    "decor": "dawn",
+    "nozzle_at": 0,
+    "flow_at": 0,
+    "price_rate": 1.2,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.7
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 600,
+     "y": 1200,
+     "s": 0.37,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point",
+       "dir": "left"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 980,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "gas",
+       "line": "hook"
+      },
+      "x": 560,
+      "y": 1000,
+      "s": 1.1,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "scene",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "warm",
+        "line": "scene"
+       },
+       "action": "pride",
+       "fail_at": {
+        "word": "But",
+        "line": "personne"
+       }
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 980,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "warm",
+       "line": "scene"
+      },
+      "x": 480,
+      "y": 1000,
+      "s": 1.25,
+      "dur": 1.5
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "personne",
+     "offset": -0.1
+    },
+    "kind": "station",
+    "decor": "dawn",
+    "flip": true,
+    "nozzle_at": 0,
+    "flow_at": 0,
+    "price_rate": 1.2,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.6
+     }
+    ],
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      },
+      {
+       "at": {
+        "word": "never",
+        "line": "personne"
+       },
+       "pose": "no"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 700,
+      "y": 1000,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "phone",
+       "line": "personne"
+      },
+      "x": 720,
+      "y": 980,
+      "s": 1.45,
+      "dur": 1.5
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "preuve",
+     "offset": -0.1
+    },
+    "kind": "station",
+    "decor": "dawn",
+    "cut": true,
+    "nozzle_at": 0,
+    "flow_at": 0,
+    "price_rate": 1.2,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.6
+     }
+    ],
+    "heat_at": {
+     "word": "count",
+     "line": "preuve"
+    },
+    "tank_label": "GAS VAPOR",
+    "tank_label_at": {
+     "word": "almost",
+     "line": "preuve"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "shock"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1000,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "hundred",
+       "line": "preuve"
+      },
+      "x": 540,
+      "y": 1100,
+      "s": 1.15,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "passenger": false,
+    "tint": "warm",
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "grit"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 960,
+      "s": 1.5
+     },
+     {
+      "at": {
+       "word": "seat",
+       "line": "mecanisme"
+      },
+      "x": 400,
+      "y": 940,
+      "s": 1.7,
+      "dur": 0.8
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "then",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "station",
+    "decor": "dawn",
+    "nozzle_at": 0,
+    "flow_at": 0,
+    "price_rate": 1.2,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.55
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 300,
+     "y": 1200,
+     "s": 0.38,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point",
+       "dir": "left"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "sparks",
+        "line": "mecanisme"
+       },
+       "action": "smoke"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 260,
+      "y": 1040,
+      "s": 1.5
+     },
+     {
+      "at": {
+       "word": "sparks",
+       "line": "mecanisme"
+      },
+      "x": 270,
+      "y": 1060,
+      "s": 1.75,
+      "dur": 0.5
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "kind": "personnage",
+    "paper": true,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "no"
+     },
+     {
+      "at": {
+       "word": "pumps",
+       "line": "ligne"
+      },
+      "pose": "yes"
+     }
+    ],
+    "bubble": [
+     {
+      "at": {
+       "word": "out",
+       "line": "ligne"
+      },
+      "out": {
+       "line": "fin",
+       "offset": -0.15
+      },
+      "text": "STAY OUT"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "car",
+       "line": "ligne"
+      },
+      "x": 540,
+      "y": 920,
+      "s": 1.12,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "offset": -0.1
+    },
+    "kind": "station",
+    "decor": "dawn",
+    "nozzle_at": 0,
+    "flow_at": 0,
+    "price_rate": 1.2,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.5
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 600,
+     "y": 1200,
+     "s": 0.37,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "phone",
+        "line": "fin"
+       },
+       "pose": "send"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 520,
+      "y": 1000,
+      "s": 1.2
+     },
+     {
+      "at": {
+       "word": "seat",
+       "line": "fin"
+      },
+      "x": 540,
+      "y": 1020,
+      "s": 1.3,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "STAY OUT OF THE CAR\nWHILE IT PUMPS.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk625_fragments_of_bangkok_112-157s",
+   "peak_in_file": 22,
+   "peak_at": {
+    "word": "hundred",
+    "line": "preuve"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "hundred",
+    "line": "preuve",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 25.8,
+    "gain": 0.04
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0.1,
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "hundred",
+     "line": "preuve",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "hundred",
+     "line": "preuve",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 29.9,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

@@ -1,0 +1,66 @@
+{
+ "ok": false,
+ "note_sur_10": 6.5,
+ "non_examine": [
+  "fluidité de l'animation",
+  "qualité de la voix Kore",
+  "musique de fond"
+ ],
+ "ecart_reference": "L'absence de changement visuel entre le plan 2 et 3 (stagnation de 0.6s sans mouvement) et le manque de signalétique pour 'Delphi' affaiblissent l'autorité technique par rapport à un Kurzgesagt.",
+ "prevision": {
+  "pct_regarde": 54,
+  "partages_pm": 1.8
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Absence de la fumée noire au visage du raton (exigence spécifique du fil rouge et de la nouveauté).",
+   "correction": "Ajouter un nuage de fumée noire opaque qui frappe le personnage dès 0s.",
+   "cible": "scene"
+  },
+  {
+   "plan": 2,
+   "probleme": "Doublon visuel avec le plan 3. L'image ne change pas pendant que la voix continue.",
+   "correction": "Zoomer sur la pompe à injection ou changer l'angle de vue pour montrer le 'coût' (pièces qui tombent).",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 5,
+   "probleme": "L'image montre une station service alors que la voix explique le mécanisme de lubrification ('oils the pump').",
+   "correction": "Remplacer par un schéma technique de la pompe avec une goutte d'huile/diesel bleue.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 6,
+   "probleme": "Mention de 'Delphi' dans le script mais aucun logo ou texte ne valide cette source à l'écran.",
+   "correction": "Ajouter un petit badge 'Source: Delphi' ou leur logo sur la pompe.",
+   "cible": "scene"
+  },
+  {
+   "plan": 9,
+   "probleme": "La boucle n'est pas parfaite (rime visuelle). L'image 1 est en ville, l'image 9 est à la station.",
+   "correction": "Replacer le raton dans le même décor de rue qu'au plan 1 pour fermer la boucle.",
+   "cible": "decoupage"
+  }
+ ],
+ "manques": [
+  "Un indicateur visuel de la clé qui tourne (ou qui est barrée) pour renforcer le fil rouge.",
+  "Le logo Delphi pour la crédibilité de la source.",
+  "La fumée noire promise dans le brief."
+ ],
+ "points_forts": [
+  "L'utilisation de l'orange pour le moteur qui chauffe est excellente (règle D).",
+  "Le hook est fort et le sujet est un 'mythe d'argent' validé.",
+  "L'indicateur 'KEY = $?' est bien présent partout."
+ ],
+ "drole": 0,
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "media": "/mnt/project-files/videos/en_ep27_wrongfuel/planche.png",
+  "secondes": 14.4,
+  "tokens_gemini": 6175,
+  "date": "2026-11-03T07:12:46Z"
+ }
+}

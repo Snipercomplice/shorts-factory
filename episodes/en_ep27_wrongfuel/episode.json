@@ -1,0 +1,663 @@
+{
+ "id": "en_ep27_wrongfuel",
+ "title": "Put gas in a diesel? Don't turn the key",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": 0,
+   "out": {
+    "line": "fin",
+    "offset": -0.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 230,
+     "y": 360,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "ok": false,
+     "label": "KEY = $?"
+    },
+    {
+     "at": {
+      "word": "thousands",
+      "line": "source"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.3,
+     "ok": false,
+     "label": "$ THOUSANDS"
+    },
+    {
+     "at": {
+      "word": "never",
+      "line": "ligne"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.3,
+     "ok": true,
+     "label": "NO KEY"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "line": "scene",
+      "offset": -0.1
+     },
+     "out": {
+      "line": "mecanisme",
+      "offset": -0.1
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "word": "thousands",
+     "line": "hook"
+    },
+    "text": "GAS IN A DIESEL?",
+    "ink": "orange",
+    "x": 540,
+    "y": 560,
+    "size": 64,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "pump",
+     "line": "mecanisme"
+    },
+    "out": {
+     "word": "gas",
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "GAS IN A DIESEL",
+    "ink": "orange",
+    "x": 540,
+    "y": 600,
+    "size": 62,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "washes",
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "source",
+     "offset": -0.15
+    },
+    "text": "NO OIL = METAL ON METAL",
+    "ink": "orange",
+    "x": 540,
+    "y": 600,
+    "size": 56,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "thousands",
+     "line": "source"
+    },
+    "out": {
+     "line": "ligne",
+     "offset": -0.15
+    },
+    "text": "$ THOUSANDS",
+    "ink": "orange",
+    "x": 540,
+    "y": 600,
+    "size": 70,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "street",
+    "decor": "sunset",
+    "car_x": 400,
+    "lights_at": {
+     "word": "key",
+     "line": "hook"
+    },
+    "smoke_at": {
+     "word": "key",
+     "line": "hook"
+    },
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 330,
+     "y": 1430,
+     "s": 0.42,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "key",
+        "line": "hook"
+       },
+       "action": "smoke"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 420,
+      "y": 1240,
+      "s": 1.5
+     },
+     {
+      "at": {
+       "word": "key",
+       "line": "hook"
+      },
+      "x": 400,
+      "y": 1260,
+      "s": 1.75,
+      "dur": 0.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "costs",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "cut_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "word": "thousands",
+       "line": "hook"
+      },
+      "v": 2
+     }
+    ],
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "panic"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 830,
+      "y": 1140,
+      "s": 1.6
+     },
+     {
+      "at": {
+       "word": "thousands",
+       "line": "hook"
+      },
+      "x": 840,
+      "y": 1130,
+      "s": 1.9,
+      "dur": 0.9
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "scene",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "decor": "sunset",
+    "speed": 250,
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "yes"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1050,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "shop",
+       "line": "scene"
+      },
+      "x": 520,
+      "y": 1080,
+      "s": 1.15,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "station",
+    "decor": "sunset",
+    "nozzle_at": 0,
+    "flow_at": 0.1,
+    "price_rate": 1.2,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.7
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 600,
+     "y": 1200,
+     "s": 0.37,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point",
+       "dir": "left"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 980,
+      "s": 1.05
+     },
+     {
+      "at": {
+       "word": "pump",
+       "line": "mecanisme"
+      },
+      "x": 500,
+      "y": 990,
+      "s": 1.1,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "gas",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "tint": "warm",
+    "cut_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "word": "washes",
+       "line": "mecanisme"
+      },
+      "v": 2
+     }
+    ],
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "grit"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 800,
+      "y": 1160,
+      "s": 1.4
+     },
+     {
+      "at": {
+       "word": "away",
+       "line": "mecanisme"
+      },
+      "x": 830,
+      "y": 1140,
+      "s": 1.7,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "source",
+     "offset": -0.1
+    },
+    "kind": "street",
+    "decor": "sunset",
+    "car_x": 400,
+    "hot_at": 0,
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 330,
+     "y": 1430,
+     "s": 0.42,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "thousands",
+        "line": "source"
+       },
+       "action": "sweat"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1150,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "thousands",
+       "line": "source"
+      },
+      "x": 450,
+      "y": 1220,
+      "s": 1.3,
+      "dur": 0.8
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "kind": "personnage",
+    "paper": true,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "no"
+     },
+     {
+      "at": {
+       "word": "key",
+       "line": "ligne"
+      },
+      "pose": "wrench"
+     }
+    ],
+    "bubble": [
+     {
+      "at": {
+       "word": "never",
+       "line": "ligne"
+      },
+      "out": {
+       "line": "fin",
+       "offset": -0.15
+      },
+      "text": "NO KEY!"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "never",
+       "line": "ligne"
+      },
+      "x": 540,
+      "y": 920,
+      "s": 1.12,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "offset": -0.1
+    },
+    "kind": "station",
+    "decor": "sunset",
+    "nozzle_at": 0,
+    "flow_at": 0,
+    "price_rate": 1.2,
+    "level": [
+     {
+      "at": 0,
+      "v": 0.6
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 600,
+     "y": 1200,
+     "s": 0.37,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "Send",
+        "line": "fin"
+       },
+       "pose": "send"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 520,
+      "y": 1000,
+      "s": 1.2
+     },
+     {
+      "at": {
+       "word": "diesel",
+       "line": "fin"
+      },
+      "x": 540,
+      "y": 1020,
+      "s": 1.3,
+      "dur": 0.8
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "WITH WRONG FUEL,\nNEVER TURN THE KEY.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk270_shark_thank_44-89s",
+   "peak_in_file": 18,
+   "peak_at": {
+    "word": "thousands",
+    "line": "source"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "thousands",
+    "line": "source",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 20.2,
+    "gain": 0.04
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "key",
+     "line": "hook",
+     "offset": -0.2
+    },
+    "gain": 0.55,
+    "file": "car_start_ignition"
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0.1,
+    "gain": 0.3
+   },
+   {
+    "sfx": "click",
+    "at": 0.8,
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "at": 0,
+    "gain": 0.3
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "thousands",
+     "line": "source",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "thousands",
+     "line": "source",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 24.33,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

@@ -1,0 +1,66 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur"
+ },
+ "voice_style": "conteur",
+ "style": "flat2d : station-service en coupe (station) ; le raton laveur range fièrement son téléphone, remonte dans la voiture, ressort et touche le pistolet : bouffée noire et suie au visage (smoke)",
+ "title": "Your phone won't blow up the gas pump. Your jacket might.",
+ "essai": "personnage",
+ "accroche_variante": "S",
+ "sujet_file": "phonepump",
+ "type": "danger_corps",
+ "emotion": "étonnement",
+ "moteur": "paraître malin",
+ "fin": "implicite",
+ "ligne_cle": "Stay out of the car while it pumps.",
+ "image_choc": "dès 0 s, le raton laveur touche le pistolet de la pompe et prend une bouffée noire au visage (smoke) : suie, poils roussis",
+ "objection": "« A phone has a battery, of course it can spark! » Réponse dans la vidéo : les spécialistes des pompes (PEI) n'ont jamais relié un seul feu à un téléphone.",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "You tuck your phone away before you start pumping gas."
+  },
+  {
+   "key": "scene",
+   "text": "Then you slide back into the warm car while the tank fills."
+  },
+  {
+   "key": "personne",
+   "text": "But pump fire experts have never traced a single fire to a phone."
+  },
+  {
+   "key": "preuve",
+   "text": "Instead, they count almost two hundred pump fires linked to static."
+  },
+  {
+   "key": "mecanisme",
+   "text": "Your jacket charges up on the seat, then your hand sparks at the nozzle."
+  },
+  {
+   "key": "ligne",
+   "text": "Stay out of the car while it pumps."
+  },
+  {
+   "key": "fin",
+   "text": "Keep your phone out, just stay out of the seat."
+  }
+ ],
+ "facts": [
+  "« never traced a single fire to a phone » : Petroleum Equipment Institute, page Refueling fires (https://pei.org/?p=5605) : « We have not documented a single incident that was caused by a cellular telephone. » Vérifié le 3/11.",
+  "« almost two hundred pump fires linked to static » : même page PEI : « Almost 200 incidents have been reported to PEI that appear to be related to static electrical discharge » ; l'électricité statique « can ignite gasoline vapors at the pump ».",
+  "« Stay out of the car while it pumps » : PEI, règles du plein sûr : « Never re-enter your vehicle while refueling. »",
+  "Mécanisme (remonter dans la voiture charge le corps par frottement sur le siège, la décharge au pistolet enflamme les vapeurs) : explication du PEI (campagne Stop Static) ; formulation simplifiée, sans chiffre.",
+  "Juge sujet 3/11 : OK 9/10, grille S3 E3 D3 I3 H3 = 12 ; file sujets phonepump 14."
+ ],
+ "exceptions": "Feux rares (près de 200 cas recensés par le PEI) ; froid sec augmente l'électricité statique ; le PEI déconseille quand même tout appareil qui distrait pendant le plein.",
+ "hooks": [
+  "You tuck your phone away before you start pumping gas.",
+  "Your phone isn't the thing that sets a gas pump on fire.",
+  "Never do this one thing while your gas tank is filling."
+ ],
+ "description_question": "Do you get back in your car while the gas pumps? Yes or no?",
+ "notes_montage": "0 s station : le raton (in_scene, devant la pompe) touche le pistolet, smoke ; question-titre en note at 0. Scène : il range le téléphone (hips), remonte dans la voiture. Preuve : compteur/étiquette PEI. Mécanisme : retour au pistolet, étincelle = smoke. Ligne : personnage plein cadre, bulle. Fin : send/cheer."
+}
