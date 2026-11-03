@@ -2364,7 +2364,233 @@
     };
   }
 
-  const KINDS = { heater, split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
+
+  // ---------------------------------------------------------------- filet arraché : coupe du carter d'huile, bouchon, insert à ressort (3/11, ép. 29)
+  // Coupe verticale du bas du moteur : bloc (ardoise) → carter en alu (crème) avec l'huile dedans → trou fileté du bouchon
+  // de vidange (acier bleu) → sol du garage et bac. Tout se lit à la coupe : filets en dents de scie, ressort orange dont
+  // les spires coupées sont des losanges dans les filets neufs, brins arrière sombres à l'intérieur du trou.
+  // Déroulement par heures (toutes facultatives) : `tighten_at` la clé donne trois à-coups (0,8 s) ; `strip_at` (défaut
+  // tighten_at + 0,8) crac : filet déchiré, le bouchon tourne dans le vide ; `drop_at` (défaut strip_at + 0,8) il tombe (1 s) et l'huile part par le trou vide (de drop_at + 0,3 pendant 3 s) ;
+  // `drill_at` foret sombre à pointe, le trou devient rond et plus gros (1,5 s + 1 s de remontée) ; `tap_at` taraud doré à
+  // goujures + tourne-à-gauche, filets neufs plus larges (1,5 s + 1 s) ; `coil_at` le ressort se montre à part sous le
+  // carter (monte en 0,5 s, tourne sur place) ; `screw_at` (défaut coil_at + 1,3) il se visse par le bas (2 s) ; `tang_at`
+  // (défaut screw_at + 2,2) la languette casse et tombe ; `plug_at` le même bouchon revient et se visse (2 s) ; `refill_at`
+  // l'huile remonte (1,2 s) ; `retest_at` la même clé, les mêmes à-coups (1,2 s) : rien ne bouge, éclats blancs sur les
+  // contacts. `start` = état au début du plan : intact | stripped | drilled | tapped | inserted | repaired. `oil` keys 0-1
+  // force le niveau. L'huile de la panne tombe PAR TERRE (flaque qui reste jusqu'à la réparation) ; `bucket_at` fait entrer un
+  // bac vide par la droite (0,6 s) qui reste sec sous le test (`bucket: true` = présent dès le début). `label` + `label_at` (orange, y 380). Jour (`day`) : mur clair.
+  function thread(g, sh) {
+    const P = 60, WT = 600, WB = 1050, CX = 540, XL = 140, XR = 940, FLOOR = 1750, PLUG_IN = 620;
+    const day = !!sh.day, wall = day ? "#C9D3DF" : C.night2, floor = day ? "#8C96A6" : C.slate;
+    const ALU = C.cream, ALU2 = "#A9A397", STEEL = "#8FA3B8", STEEL2 = "#5E7287", OIL = "#C8891F", INK = C.night;
+    const DRILL = "#3F4A57", TAP = "#C9B06A", TAP2 = "#8A7538", WRENCH = day ? C.night : C.cream;
+    const ST = ["intact", "stripped", "drilled", "tapped", "inserted", "repaired"].indexOf(sh.start || "intact");
+    const seg = (t, a, b) => clamp((t - a) / (b - a));
+    const tri = (y, ph) => { const u = (((y - WT - ph) % P) + P) % P / P; return 1 - Math.abs(2 * u - 1); };
+    const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+    const crank = (u) => { const k = Math.floor(u * 3), f = u * 3 - k; return (k + ease.io(clamp(f))) * 0.55; };
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: wall }, g);
+    const peg = S("g", { opacity: day ? 0.3 : 0.4 }, g);
+    for (let x = 90; x < 1010; x += 40) for (let y = 1200; y < 1660; y += 40) S("circle", { cx: x, cy: y, r: 4, fill: day ? "#8F9BAD" : C.night }, peg);
+    // bloc moteur au-dessus du carter, puis le carter en alu (crème) ouvert en coupe : parois gauche/droite, fond, trou au centre
+    S("rect", { x: XL - 60, y: 120, width: XR - XL + 120, height: 300, rx: 24, fill: C.slate2 }, g);
+    for (let k = 0; k < 4; k++) { S("rect", { x: 230 + k * 170, y: 150, width: 100, height: 250, rx: 12, fill: C.slate }, g); S("rect", { x: 244 + k * 170, y: 170, width: 72, height: 60, rx: 8, fill: C.slate2 }, g); }
+    S("rect", { x: XL - 40, y: 400, width: XR - XL + 80, height: 60, rx: 10, fill: ALU2 }, g);   // plan de joint
+    S("rect", { x: XL - 20, y: 440, width: 20, height: WB - 440, fill: ALU }, g);
+    S("rect", { x: XR, y: 440, width: 20, height: WB - 440, fill: ALU }, g);
+    const oilPan = S("rect", { x: XL, y: WT, width: XR - XL, height: 0, fill: OIL, opacity: 0.9 }, g);
+    const oilHole = S("rect", { x: CX - 150, y: WT, width: 300, height: 0, fill: OIL, opacity: 0.9 }, g);
+    const pour = S("path", { d: "", fill: OIL, opacity: 0 }, g);
+    const drops = Array.from({ length: 10 }, () => S("ellipse", { rx: 10, ry: 15, fill: OIL, opacity: 0 }, g));
+    // sol du garage et bac sous le trou
+    S("rect", { x: -400, y: FLOOR, width: 1880, height: 800, fill: floor }, g);
+    S("rect", { x: -400, y: FLOOR, width: 1880, height: 8, fill: "#000", opacity: 0.18 }, g);
+    // flaque au sol (la panne : l'huile tombe par terre) ; bac vide qui entre par la droite à `bucket_at` (ou présent dès le
+    // début avec `bucket: true`) : il reste sec, c'est la preuve
+    const puddle = S("ellipse", { cx: CX, cy: FLOOR + 6, rx: 0, ry: 0, fill: OIL, opacity: 0.9 }, g);
+    const bkt = S("g", { opacity: 0 }, g);
+    S("path", { d: `M400 ${FLOOR - 110} L680 ${FLOOR - 110} L660 ${FLOOR} L420 ${FLOOR} Z`, fill: C.slate2 }, bkt);
+    S("path", { d: `M400 ${FLOOR - 110} L680 ${FLOOR - 110} L660 ${FLOOR} L420 ${FLOOR} Z`, fill: "none", stroke: C.cream2, "stroke-width": 6 }, bkt);
+    S("path", { d: `M392 ${FLOOR - 110} L688 ${FLOOR - 110}`, stroke: C.cream2, "stroke-width": 10, "stroke-linecap": "round" }, bkt);
+    // outils
+    const drillG = S("g", {}, g);
+    const drillBody = S("polygon", { fill: DRILL, stroke: INK, "stroke-width": 5 }, drillG);
+    const flutes = Array.from({ length: 18 }, () => S("line", { stroke: "#222A33", "stroke-width": 12 }, drillG));
+    const tapG = S("g", {}, g);
+    const tapBody = S("polygon", { fill: TAP, stroke: TAP2, "stroke-width": 4 }, tapG);
+    const grooves = [-70, 0, 70].map(() => S("line", { stroke: TAP2, "stroke-width": 12 }, tapG));
+    const tapSq = S("rect", { width: 120, height: 70, fill: TAP2 }, tapG);
+    const tapHandle = S("line", { stroke: WRENCH, "stroke-width": 22, "stroke-linecap": "round" }, tapG);
+    // ressort : brins arrière (sombres), puis bouchon, puis parois, puis losanges + brins avant
+    const coilBack = Array.from({ length: 20 }, () => S("line", { stroke: C.orange2, "stroke-width": 22, "stroke-linecap": "round", opacity: 0 }, g));
+    const plugG = S("g", {}, g);
+    const plugBody = S("polygon", { fill: STEEL, stroke: INK, "stroke-width": 4 }, plugG);
+    const head = S("rect", { width: 360, height: 95, rx: 8, fill: STEEL, stroke: INK, "stroke-width": 5 }, plugG);
+    const gasket = S("rect", { width: 330, height: 18, rx: 6, fill: C.orange }, plugG);   // joint sous la tête (étanchéité)
+    const headLines = Array.from({ length: 6 }, () => S("line", { stroke: STEEL2, "stroke-width": 6 }, plugG));
+    const wrenchG = S("g", { opacity: 0 }, plugG);
+    const wrFrame = S("rect", { width: 388, height: 107, rx: 10, fill: "none", stroke: WRENCH, "stroke-width": 10 }, wrenchG);
+    const wrArm = S("line", { stroke: WRENCH, "stroke-width": 26, "stroke-linecap": "round" }, wrenchG);
+    const wrKnob = S("circle", { r: 22, fill: WRENCH }, wrenchG);
+    const wallL = S("polygon", { fill: ALU, stroke: INK, "stroke-width": 4 }, g);
+    const wallRt = S("polygon", { fill: ALU, stroke: INK, "stroke-width": 4 }, g);
+    const dia = Array.from({ length: 20 }, () => S("polygon", { fill: C.orange, stroke: C.orange2, "stroke-width": 3, opacity: 0 }, g));
+    const coilFront = Array.from({ length: 20 }, () => S("line", { stroke: C.orange, "stroke-width": 26, "stroke-linecap": "round", opacity: 0 }, g));
+    const tang = S("line", { stroke: C.orange, "stroke-width": 22, "stroke-linecap": "round", opacity: 0 }, g);
+    const bites = Array.from({ length: 16 }, () => S("circle", { fill: "#FFF6E0", opacity: 0 }, g));
+    const chips = Array.from({ length: 60 }, () => S("polygon", { fill: ALU2, opacity: 0 }, g));
+    const ribbons = [-1, 1].map(() => S("path", { fill: "none", stroke: ALU2, "stroke-width": 8, opacity: 0 }, g));
+    const flash = S("circle", { cx: CX, cy: 820, fill: "none", stroke: "#FFF6E0", opacity: 0 }, g);
+    const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.orange, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
+    const strip_at = sh.strip_at ?? (sh.tighten_at != null ? sh.tighten_at + 0.8 : null);
+    const drop_at = sh.drop_at ?? (strip_at != null ? strip_at + 0.8 : null);
+    const P0 = drop_at != null ? drop_at + 0.3 : null, P1 = P0 != null ? P0 + 3.0 : null;   // fenêtre de l'huile qui coule
+    const screw_at = sh.screw_at ?? (sh.coil_at != null ? sh.coil_at + 1.3 : null);
+    const tang_at = sh.tang_at ?? (screw_at != null ? screw_at + 2.2 : null);
+    const poly = (pts) => pts.map((p) => p.join(",")).join(" ");
+    return (t) => {
+      const stripped = ST >= 1 || (strip_at != null && t >= strip_at);
+      const cleaned = ST >= 2 ? 610 : sh.drill_at != null ? lerp(1500, 610, ease.io(seg(t, sh.drill_at, sh.drill_at + 1.5))) : 2500;
+      const tapped = ST >= 3 ? 610 : sh.tap_at != null ? lerp(1500, 610, ease.io(seg(t, sh.tap_at, sh.tap_at + 1.5))) : 2500;
+      const wallR = (y, s) => {
+        const ph = s < 0 ? 0 : P / 2;
+        if (y >= tapped) return 200 - 35 * tri(y, ph);
+        if (y >= cleaned) return 175;
+        if (stripped) return 150 + 8 * hash(Math.floor(y / 9) + (s > 0 ? 50 : 0));
+        return 110 + 40 * tri(y, ph);
+      };
+      for (const [el, s] of [[wallL, -1], [wallRt, 1]]) {
+        const pts = [[s < 0 ? XL : XR, WT]];
+        for (let y = WT; y <= WB; y += 3) pts.push([CX + s * wallR(y, s), y]);
+        pts.push([s < 0 ? XL : XR, WB]);
+        el.setAttribute("points", poly(pts));
+      }
+      // ---- bouchon
+      let plugTop = 2500, slip = 0, plugX = 0, plugRot = 0, turn = 0;
+      if (ST === 0 || ST === 5) plugTop = PLUG_IN;
+      if (ST === 0 && strip_at != null && t >= strip_at) {
+        // tourne dans le vide (descend de 40 px) jusqu'à drop_at, puis tombe en 1 s
+        const u0 = seg(t, strip_at, drop_at), u = seg(t, drop_at, drop_at + 1.0);
+        plugTop = PLUG_IN + 40 * u0 + 1600 * u * u;
+        slip = (t - strip_at) * 240; plugX = 60 * seg(t, drop_at + 0.2, drop_at + 1.0); plugRot = 70 * seg(t, drop_at + 0.3, drop_at + 1.0);
+        turn = 1.2 + (t - strip_at) * 7;
+        if (u >= 1) plugTop = 2500;
+      }
+      if (ST >= 1 && ST <= 4 && sh.plug_at != null && t >= sh.plug_at) { const u = ease.io(seg(t, sh.plug_at, sh.plug_at + 2)); plugTop = lerp(1300, PLUG_IN, u); turn = (1 - u) * 4.8; }
+      if (sh.tighten_at != null && t >= sh.tighten_at && (strip_at == null || t < strip_at)) turn = crank(seg(t, sh.tighten_at, sh.tighten_at + 0.8)) * 1.4;
+      if (sh.retest_at != null && t >= sh.retest_at) turn = crank(seg(t, sh.retest_at, sh.retest_at + 1.2)) * 0.25;
+      const plugIn = plugTop <= PLUG_IN + 30;
+      plugG.setAttribute("display", plugTop > 2400 ? "none" : "inline");
+      if (plugTop <= 2400) {
+        const bot = plugTop + 400, L = [], R = [];
+        for (let y = plugTop + 8; y <= bot; y += 3) { L.push([CX - (110 + 40 * tri(y + slip, 0) - 3), y]); R.push([CX + (110 + 40 * tri(y + slip, P / 2) - 3), y]); }
+        plugBody.setAttribute("points", poly([[CX - 100, plugTop], [CX + 100, plugTop], ...R, ...L.reverse()]));
+        head.setAttribute("x", CX - 180); head.setAttribute("y", bot);
+        gasket.setAttribute("x", CX - 165); gasket.setAttribute("y", bot - 10); gasket.setAttribute("opacity", sh.gasket === false ? 0 : 1);
+        headLines.forEach((l, k) => { const a = turn * 2 * Math.PI / 3 + k * Math.PI / 3, vis = Math.cos(a) > 0, x = CX + 180 * Math.sin(a);
+          l.setAttribute("x1", x); l.setAttribute("x2", x); l.setAttribute("y1", bot + 6); l.setAttribute("y2", bot + 89); l.setAttribute("opacity", vis ? 1 : 0); });
+        let wr = 0, wa = 0;
+        if (sh.tighten_at != null && t >= sh.tighten_at - 0.3 && t < (strip_at ?? sh.tighten_at + 0.8) + 0.2) { wr = 1; wa = crank(seg(t, sh.tighten_at, sh.tighten_at + 0.8)); }
+        if (sh.retest_at != null && t >= sh.retest_at - 0.3 && t < sh.retest_at + 1.8) { wr = 1; wa = crank(seg(t, sh.retest_at, sh.retest_at + 1.2)); }
+        wrenchG.setAttribute("opacity", wr);
+        const len = 330 * Math.cos(wa), yh = bot + 47;
+        wrFrame.setAttribute("x", CX - 194); wrFrame.setAttribute("y", bot - 6);
+        wrArm.setAttribute("x1", CX + 190); wrArm.setAttribute("y1", yh); wrArm.setAttribute("x2", CX + 190 + len); wrArm.setAttribute("y2", yh);
+        wrKnob.setAttribute("cx", CX + 190 + len); wrKnob.setAttribute("cy", yh);
+        const shake = (strip_at != null && t > strip_at - 0.25 && t < strip_at + 0.15) ? Math.sin(t * 90) * 5 : (sh.retest_at != null && t >= sh.retest_at + 0.2 && t < sh.retest_at + 1.2) ? Math.sin(t * 70) * 2 : 0;
+        plugG.setAttribute("transform", `translate(${plugX + shake} 0) rotate(${plugRot} ${CX + plugX} ${bot})`);
+      }
+      // ---- huile
+      let oil = ST === 0 || ST === 5 ? 1 : 0;
+      if (ST === 0 && P0 != null && t >= P0) oil = 1 - ease.io(seg(t, P0, P1));
+      if (sh.refill_at != null && t >= sh.refill_at) oil = ease.io(seg(t, sh.refill_at, sh.refill_at + 1.2));
+      if (sh.oil) oil = clamp(kf(sh.oil, t, "v", oil));
+      oilPan.setAttribute("y", WT - 240 * oil); oilPan.setAttribute("height", 240 * oil);
+      const holeOpen = !plugIn;
+      oilHole.setAttribute("height", oil > 0.01 ? (holeOpen ? WB - WT : Math.min(plugTop, WB) - WT) : 0);
+      const pouring = ST === 0 && P0 != null && t >= P0 && t < P1 + 0.4;
+      if (pouring) {
+        const a = t < P1 ? 1 : 1 - seg(t, P1, P1 + 0.4), w = lerp(220, 60, seg(t, P0, P1));
+        pour.setAttribute("d", `M${CX - w / 2} ${WB} L${CX + w / 2} ${WB} L${CX + w / 4} ${FLOOR} L${CX - w / 4} ${FLOOR} Z`); pour.setAttribute("opacity", 0.9 * a);
+        drops.forEach((d, i) => { const ts = P0 + 0.1 + i * 0.22; if (t < ts) { d.setAttribute("opacity", 0); return; } const dt = (t - ts) % 1.1;
+          const y = WB + 1300 * dt * dt; d.setAttribute("cx", CX + (hash(i) * 2 - 1) * (w / 2 + 80)); d.setAttribute("cy", y); d.setAttribute("opacity", y < FLOOR ? a : 0); });
+      } else { pour.setAttribute("opacity", 0); drops.forEach((d) => d.setAttribute("opacity", 0)); }
+      // flaque : grandit pendant que ça coule, reste ensuite (états stripped → inserted) ; absente une fois réparé
+      const pud = ST >= 1 && ST <= 4 ? 1 : ST === 0 && P0 != null && t >= P0 + 0.6 ? ease.out(seg(t, P0 + 0.6, P1 + 0.6)) : 0;
+      puddle.setAttribute("rx", 300 * pud); puddle.setAttribute("ry", 26 * pud);
+      const bk = sh.bucket === true ? 1 : sh.bucket_at != null ? ease.out(seg(t, sh.bucket_at, sh.bucket_at + 0.6)) : 0;
+      bkt.setAttribute("opacity", bk > 0 ? 1 : 0); bkt.setAttribute("transform", `translate(${(1 - bk) * 900} 0)`);
+      // ---- foret et taraud
+      const dTop = sh.drill_at == null ? 2500 : t < sh.drill_at + 1.5 ? lerp(1500, 610, ease.io(seg(t, sh.drill_at, sh.drill_at + 1.5))) : t < sh.drill_at + 2.5 ? lerp(610, 1500, ease.io(seg(t, sh.drill_at + 1.5, sh.drill_at + 2.5))) : 2500;
+      drillG.setAttribute("display", dTop > 2400 ? "none" : "inline");
+      if (dTop <= 2400) {
+        drillBody.setAttribute("points", poly([[CX - 175, dTop + 60], [CX, dTop], [CX + 175, dTop + 60], [CX + 175, 2600], [CX - 175, 2600]]));
+        flutes.forEach((f, i) => { const yy = dTop + 60 + ((i * 70 + t * 1100) % 1300); f.setAttribute("x1", CX - 175); f.setAttribute("y1", yy); f.setAttribute("x2", CX + 175); f.setAttribute("y2", yy - 70); });
+      }
+      const tTop = sh.tap_at == null ? 2500 : t < sh.tap_at + 1.5 ? lerp(1500, 610, ease.io(seg(t, sh.tap_at, sh.tap_at + 1.5))) : t < sh.tap_at + 2.5 ? lerp(610, 1500, ease.io(seg(t, sh.tap_at + 1.5, sh.tap_at + 2.5))) : 2500;
+      tapG.setAttribute("display", tTop > 2400 ? "none" : "inline");
+      if (tTop <= 2400) {
+        const L = [], R = [];
+        for (let yy = tTop + 40; yy <= 2600; yy += 4) { L.push([CX - (200 - 35 * tri(yy, 0)) + 2, yy]); R.push([CX + (200 - 35 * tri(yy, P / 2)) - 2, yy]); }
+        tapBody.setAttribute("points", poly([[CX - 120, tTop], [CX + 120, tTop], ...R, ...L.reverse()]));
+        grooves.forEach((l, k) => { const x = CX + (k - 1) * 70; l.setAttribute("x1", x); l.setAttribute("x2", x); l.setAttribute("y1", tTop + 60); l.setAttribute("y2", 2600); });
+        tapSq.setAttribute("x", CX - 60); tapSq.setAttribute("y", tTop - 30);
+        const len = 300 * Math.cos((t - sh.tap_at) * 3);
+        tapHandle.setAttribute("x1", CX - len); tapHandle.setAttribute("x2", CX + len); tapHandle.setAttribute("y1", tTop); tapHandle.setAttribute("y2", tTop);
+      }
+      // ---- ressort
+      let coilTop = 3000, coilRot = 0;
+      if (ST >= 4) coilTop = WT + 15;
+      else if (sh.coil_at != null && t >= sh.coil_at) {
+        if (screw_at == null || t < screw_at) { coilTop = lerp(1700, 1250, ease.io(seg(t, sh.coil_at, sh.coil_at + 0.5))) + (t > sh.coil_at + 0.5 ? 8 * Math.sin(t * 6) : 0); coilRot = (t - sh.coil_at) * 2.5; }
+        else { coilTop = lerp(1250, WT + 15, ease.io(seg(t, screw_at, screw_at + 2))); coilRot = 3.25 + (t - screw_at) * 7; }
+      }
+      const bot = coilTop + 7 * P, ph = (coilRot % 1) * P, R = 150;
+      let bi = 0, fi = 0, di = 0;
+      if (coilTop < 2900) {
+        for (let k = -1; k < 9; k++) {
+          const y0 = coilTop + k * P + ph, yb = y0 + P / 2, ye = y0 + P;
+          if (y0 < coilTop - 1 || ye > bot + 1 || y0 < WB - 2) continue;
+          const b = coilBack[bi++]; b.setAttribute("x1", CX - R); b.setAttribute("y1", y0); b.setAttribute("x2", CX + R); b.setAttribute("y2", yb); b.setAttribute("opacity", 1);
+          const f = coilFront[fi++]; f.setAttribute("x1", CX + R); f.setAttribute("y1", yb); f.setAttribute("x2", CX - R); f.setAttribute("y2", ye); f.setAttribute("opacity", 1);
+        }
+        const yIn0 = Math.max(coilTop, WT), yIn1 = Math.min(bot, WB);
+        for (const s of [-1, 1]) { const p2 = s < 0 ? 0 : P / 2;
+          for (let k = -1; k < 10; k++) { const c = WT + p2 + k * P; if (c < yIn0 + 10 || c > yIn1 - 10) continue;
+            const d = dia[di++]; d.setAttribute("points", poly([[150, c], [175, c - 30], [200, c], [175, c + 30]].map(([r, y]) => [CX + s * r, y]))); d.setAttribute("opacity", 1);
+            if (s < 0 && c + P / 2 < yIn1 - 10 && c + P / 2 < plugTop - 5 && bi < coilBack.length) { const b = coilBack[bi++]; b.setAttribute("x1", CX - 150); b.setAttribute("y1", c); b.setAttribute("x2", CX + 150); b.setAttribute("y2", c + P / 2); b.setAttribute("opacity", 0.7); b.setAttribute("stroke-width", 18); } } }
+      }
+      for (let i = bi; i < coilBack.length; i++) coilBack[i].setAttribute("opacity", 0);
+      for (let i = fi; i < coilFront.length; i++) coilFront[i].setAttribute("opacity", 0);
+      for (let i = di; i < dia.length; i++) dia[i].setAttribute("opacity", 0);
+      const tangOn = coilTop < 2900 && ST < 5 && (tang_at == null || t < tang_at);
+      if (tangOn && bot > WT) { const y = bot - 10; tang.setAttribute("x1", CX - 130); tang.setAttribute("x2", CX + 130); tang.setAttribute("y1", y); tang.setAttribute("y2", y); tang.setAttribute("opacity", 1); tang.setAttribute("transform", ""); }
+      else if (tang_at != null && t >= tang_at && t < tang_at + 1.2 && ST < 5) { const f = t - tang_at, y = WB - 20 + 1500 * f * f; tang.setAttribute("x1", CX - 130); tang.setAttribute("x2", CX + 130); tang.setAttribute("y1", y); tang.setAttribute("y2", y); tang.setAttribute("opacity", y < FLOOR ? 1 : 0); tang.setAttribute("transform", `rotate(${240 * f} ${CX} ${y})`); }
+      else tang.setAttribute("opacity", 0);
+      // ---- tenue retrouvée : éclats sur les contacts
+      const bite = sh.retest_at != null && t >= sh.retest_at + 0.2 && t < sh.retest_at + 1.8 ? Math.min(1, (t - sh.retest_at - 0.2) * 4) * (t < sh.retest_at + 1.2 ? 1 : 1 - (t - sh.retest_at - 1.2) / 0.6) : 0;
+      let bj = 0;
+      if (bite > 0) for (const s of [-1, 1]) for (let k = 0; k < 8; k++) { const c = WT + (s < 0 ? 0 : P / 2) + k * P; if (c < WT + 20 || c > WB - 20) continue; const b = bites[bj++]; b.setAttribute("cx", CX + s * 150); b.setAttribute("cy", c); b.setAttribute("r", 10 + 6 * bite); b.setAttribute("opacity", 0.9 * bite); }
+      for (let i = bj; i < bites.length; i++) bites[i].setAttribute("opacity", 0);
+      // ---- copeaux (perçage, taraudage, arrachement) et rubans de filet
+      let ci = 0;
+      const emit = (a, b, topf, n, seed) => { for (let i = 0; i < n && ci < chips.length; i++) { const ts = a + (b - a) * hash(i + seed); if (t < ts || t > ts + 1.4) continue; const s = hash(i * 3 + seed) < 0.5 ? -1 : 1;
+        const dt = t - ts, y = topf(ts) + 40 + 900 * dt * dt, x = CX + s * (185 + 30 * hash(i * 7 + seed)) + s * 60 * dt; if (y > FLOOR) continue;
+        const c = chips[ci++]; c.setAttribute("points", `${x},${y} ${x + 12},${y + 8} ${x + 3},${y + 16}`); c.setAttribute("opacity", 1); } };
+      if (sh.drill_at != null) emit(sh.drill_at + 0.1, sh.drill_at + 1.5, (ts) => lerp(1500, 610, ease.io(seg(ts, sh.drill_at, sh.drill_at + 1.5))), 30, 11);
+      if (sh.tap_at != null) emit(sh.tap_at + 0.1, sh.tap_at + 1.5, (ts) => lerp(1500, 610, ease.io(seg(ts, sh.tap_at, sh.tap_at + 1.5))), 25, 23);
+      if (strip_at != null && ST === 0) emit(strip_at, strip_at + 0.3, () => 760, 12, 37);
+      for (let i = ci; i < chips.length; i++) chips[i].setAttribute("opacity", 0);
+      ribbons.forEach((r, k) => { const s = k ? 1 : -1; if (strip_at == null || ST !== 0 || t < strip_at || t > strip_at + 1.9) { r.setAttribute("opacity", 0); return; }
+        const dt = t - strip_at, y = 900 + 700 * dt * dt, x = CX + s * (165 + 40 * dt); r.setAttribute("opacity", 1);
+        r.setAttribute("d", `M${x},${y} q${s * 25},20 0,40 q${-s * 25},20 0,40 q${s * 25},20 0,40`); });
+      const fl = strip_at != null && ST === 0 && t >= strip_at && t < strip_at + 0.35 ? 1 - seg(t, strip_at, strip_at + 0.35) : 0;
+      flash.setAttribute("r", 300 + 200 * (1 - fl)); flash.setAttribute("stroke-width", 30 * fl); flash.setAttribute("opacity", fl);
+      lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
+    };
+  }
+
+  const KINDS = { thread, heater, split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;

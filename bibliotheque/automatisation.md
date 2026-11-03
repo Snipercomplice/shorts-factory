@@ -16,6 +16,7 @@ La chaîne qui produit sans h : outils, juges, routine, coûts. [← index](INDE
 | [mods/vue-ensemble](../mods/vue-ensemble/README.md) | panneau « vue d'ensemble » (ce qui attend h, épisodes en cours) |
 | [Références externes par étape](../recherche/veille/REFERENCES.md) | ce que font les chaînes virales en permanence, étape par étape ; lu par chaque juge (brief §6 bis, `tools/veille.py`) |
 | [Veille 1/11 : voix](../recherche/veille/2026-11-01_voix.md) | 1re veille : recette vocale de Zack D. Films, ChrisFix, Kurzgesagt ; balayage « 10x » des autres étapes |
+| [Veille 3/11 : planche](../recherche/veille/2026-11-03_planche.md) | veille hebdo du juge planche (gemini-3.5-flash-lite) contre les chaînes de référence du radar du 2/11 |
 | [Essais radicaux](../recherche/veille/ESSAIS.md) | un créneau par semaine (mercredi A) ; n° 1 = personnage 2D narrateur |
 
 Outils de la chaîne (usage en tête de chaque fichier) : juges `bord.py`, `juges.py`, `analyste.py`, `veille.py` (brief §6 bis), `make_episode.py`, `lint_episode.py`, `plans_vus.py`, `planche.sh`, `critique_planche.py` (juge Gemini + secours), `qa_video.py`, `test_chaine_fixe.py`, `bibliotheque.py`.

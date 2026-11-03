@@ -29,6 +29,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | le liquide transmet la pression, les freins chauffent, le liquide bout, la pédale s'enfonce sans freiner | `brakefluid` | schéma : pédale → maître-cylindre → conduite → étrier orange sur le disque ; disque qui rougit, bulles de vapeur qui remontent la conduite, pédale contre le tablier |
 | vidanger : verser l'huile neuve, l'huile qui part au bac par le bouchon de vidange, l'argent qui part avec | `oilchange` | garage, avant de voiture capot levé, moteur en coupe, carter d'huile, bac au sol ; le raton sur un marchepied verse le bidon (pose `pour`), billets $ qui tombent dans le bac |
 | suivre une voiture de nuit, ne pas la voir (feux arrière éteints, feux de jour à l'avant), la découvrir trop tard, freiner | `rear` | vue arrière de nuit, route en perspective, silhouette noire, feux arrière on/off, lueur des DRL devant, feux stop |
+| serrer un tour de trop, le filet du carter s'arrache, le bouchon tombe et l'huile part ; percer plus gros, tarauder, visser un insert à ressort, casser la languette, revisser le MÊME bouchon, resserrer : ça tient | `thread` | coupe verticale du carter d'huile (3/11, ép. 29) : bloc, carter crème avec l'huile, trou fileté en dents de scie, bouchon acier, clé, foret sombre, taraud doré, ressort orange (losanges dans les filets), bac au sol ; paramètres et repères dans schema.json |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
 | faire l'erreur et la subir : glisser et tomber, se faire noircir de fumée, éclabousser, projeter contre le siège, suer de panique, frimer puis se dégonfler ; regarder le spectateur, montrer, douter, envoyer | `personnage` | le héros muet plein cadre : raton laveur mécano « UH » (1/11), poses nommées + `actions` comiques, bulle « ? » / « ! » ; sur tout autre plan : `perso` DANS la scène (`in_scene`, à l'échelle du décor) ou en médaillon (voir §4) |
 | (fin) | `endcard` | carton noir « FOLLOW FOR MORE! » ou carte « REMEMBER » (`fin.type: "carte"`, ép. 12), ajouté par `fin`, jamais écrit à la main |
@@ -190,6 +191,20 @@ bac, billets orange `$` qui tombent avec (`money`, défaut true), `bucket_label`
 `dirty` keys 0 dorée → 1 noire ; `label` + `label_at` (orange, y 380). Gag : `splash` `liquid: "gold"` (huile neuve) dir right.
 Plan de vidange : `stool: false`, personnage au sol x 360 s 0,42, `slip` dir left. Cadrer `x 420 y 840 s 1,35` (versement),
 `x 560 y 1170 s 1,45` (vidange, garde « STILL CLEAN » hors bande droite), `x 540 y 1000 s 1,0` (tout). Jour (`day`) et nuit.
+
+### `thread` : filet arraché et insert à ressort (3/11, ép. 29)
+Coupe verticale du bas du moteur : bloc ardoise, carter en alu crème ouvert en coupe (huile dedans), trou du bouchon de vidange
+centré x 540 entre y 600 et 1050, sol du garage y 1750 ; l'huile de la panne tombe PAR TERRE (flaque qui reste) ; `bucket_at`
+fait entrer un bac vide (400-680) qui reste sec sous le test (h 3/11 : le bac plein puis vide contredisait « onto the floor »). Tout se lit à la coupe : filets en dents de scie,
+ressort orange dont les spires coupées sont des losanges dans les filets neufs. `start` = état au début du plan (intact,
+stripped, drilled, tapped, inserted, repaired) ; heures : `tighten_at` (clé, 3 à-coups) → `strip_at` (crac, filet déchiré,
+le bouchon tourne dans le vide) → `drop_at` (il tombe, l'huile coule 3 s dans le bac) ; `drill_at` (foret, trou rond plus
+gros) ; `tap_at` (taraud doré + tourne-à-gauche, filets neufs plus larges) ; `coil_at` (le ressort se montre À PART sous le
+carter) → `screw_at` (il se visse par le bas) → `tang_at` (languette cassée) ; `plug_at` (le même bouchon revient, joint
+orange sous la tête) ; `refill_at` (l'huile remonte) ; `retest_at` (même clé, mêmes à-coups : éclats sur les contacts, rien
+ne bouge). Cadrages : clé x 560 y 980 s 1,0 (la clé dépasse à droite au-delà de s 1,0) ; huile qui coule x 540 y 1180 s 0,82 ;
+outils x 540 y 1000 s 0,95 ; ressort à part x 540 y 1150 s 0,8 ; joint x 520 y 1060 s 1,45. Personnage en médaillon (pas de
+sol à sa taille près du trou). Épreuve brute d'origine : `/mnt/project-files/videos/epreuves/filet/filet_v2.html`.
 
 ### `personnage` : le héros muet, raton laveur mécano « UH » (1/11 ; actions comiques 1/11 soir)
 h (1/11) : « on ajoutera un perso 2D pour créer un lien » ; puis (16:13Z, carte « Héros muet, gestes drôles ») : « soit il fait

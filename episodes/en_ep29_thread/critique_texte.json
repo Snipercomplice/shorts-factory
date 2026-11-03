@@ -1,0 +1,59 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "retenu": "Fix a stripped oil pan by drilling and adding a steel insert.",
+ "question_accroche": "How do I fix a ruined oil pan without replacing it?",
+ "accroche": "One turn too many, and your oil pan is ruined.",
+ "non_examine": [
+  "qualité de la voix off",
+  "fluidité de l'animation du bouchon",
+  "exactitude technique du pas de vis"
+ ],
+ "ecart_reference": "Use of a 'POV' or 'That moment when' overlay to increase immediate relatability for DIY mechanics.",
+ "prevision": {
+  "pct_regarde": 55,
+  "partages_pm": 1.2
+ },
+ "idees": [
+  "Over-tightening ruins oil pan threads",
+  "Drilling the hole larger",
+  "Cutting wider threads",
+  "Inserting a steel spiral (Helicoil)",
+  "Reusing the original plug"
+ ],
+ "p0": [
+  {
+   "plan": 8,
+   "probleme": "C4 : La ligne_cle n'est pas ce qu'on retient spontanément ; on mémorise la technique (spirale), pas le test final.",
+   "correction": "Change ligne_cle to: 'A steel spiral insert saves your ruined oil pan.'",
+   "cible": "texte"
+  },
+  {
+   "plan": 5,
+   "probleme": "C3 : Le pronom 'They're' au début de la phrase a un référent flou (les filets ou les spirales ?).",
+   "correction": "These wide threads hold a steel spiral...",
+   "cible": "texte"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 7,
+   "probleme": "C6 : La fin est poétique mais demande une déduction ; elle ne dit pas explicitement 'voilà comment économiser un carter'.",
+   "correction": "That's how you save your oil pan for a few dollars.",
+   "cible": "texte"
+  }
+ ],
+ "manques": [],
+ "points_forts": [
+  "L'image choc est immédiate (0s) et viscérale pour un conducteur.",
+  "Le paradoxe de 'percer plus gros' crée un excellent gap de curiosité à 8s.",
+  "Aucun chiffre complexe ne vient alourdir la compréhension."
+ ],
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "media": "script.json",
+  "secondes": 126.9,
+  "tokens_gemini": 5380,
+  "date": "2026-11-03T16:51:05Z"
+ }
+}
