@@ -12,3 +12,4 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Répondre « ok #30 » (partage + fin « send it to someone »), fil « Rendre les épisodes partageables »
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
+- Ép. 28 « chauffage dans le désert » (démo sujet d'abord) : regarder le 1er rendu (/mnt/project-files/videos/en_ep28_heater/en_ep28_heater_v1.mp4) et dire ok vidéo ou retouches (fil « Choisir sujet et ouverture avant le script »)
