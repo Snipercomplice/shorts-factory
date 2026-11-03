@@ -1716,6 +1716,8 @@
     dazed:    { lean: 2,  head: 12,  armL: [-250, -430], armR: [250, -430], browL: 8,  browR: -12, eye: 0.7, pupil: [8, 6],   mouth: "wavy",  hop: 0, stars: 1 },
     windmill: { lean: -16, head: -8, armL: [-460, -930], armR: [460, -930], browL: 16, browR: -16, eye: 1.5, pupil: [0, -6],  mouth: "o",     hop: 0 },
     brace:    { lean: -6, head: 10,  armL: [-330, -380], armR: [330, -380], browL: 8,  browR: -12, eye: 0.7, pupil: [8, 6],   mouth: "wavy",  hop: 0, stars: 1 },
+    // tend la patte droite vers une commande devant lui, assis (3/11, ép. 28 : la molette du chauffage de la scène heater)
+    reach:    { lean: 6,  head: -6,  armL: [-235, -400], armR: [467, -563], browL: -8, browR: -8, eye: 0.5, pupil: [14, 8],  mouth: "grin",  hop: 0 },
     grit:     { lean: 2,  head: 0,   armL: [-300, -520], armR: [300, -520], browL: -14, browR: 14, eye: 0.6, pupil: [0, 0],   mouth: "teeth", hop: 0 },
   };
   const NUMS = ["lean", "head", "browL", "browR", "eye"];
@@ -1821,6 +1823,7 @@
     const st = applyActions(poseState(o.poses, t), o.actions, t);
     if (o.sit) st.sit = Math.max(st.sit, 1);
     if (o.seat) st.seat = Math.max(st.seat, 1);
+    if (o.sit_at != null && t >= o.sit_at) st.sit = 1;   // reste assis par terre à partir de sit_at (après une chute `slip`, 3/11)
     // `sweaty` (3/11, ép. 28) : trempé de sueur SANS changer de pose (gouttes, fourrure mouillée, ruissellement) ; nombre 0-1 ou keys [{at, v}]
     if (o.sweaty != null) {
       const v = typeof o.sweaty === "number" ? o.sweaty : kf(o.sweaty, t, "v", 0);
@@ -2258,14 +2261,19 @@
     const coreBox = S("rect", { x: 680, y: 1196, width: 66, height: 58, rx: 8, fill: C.slate2 }, core);
     for (let k = 0; k < 6; k++) S("rect", { x: 688 + k * 9.5, y: 1202, width: 4, height: 46, rx: 2, fill: C.night, opacity: 0.45 }, core);
     const vent = S("rect", { x: 630, y: 1150, width: 30, height: 14, rx: 6, fill: C.night }, body);
-    // commande de chauffage : bouton rond (bleu → rouge) et touche A/C (voyant)
-    S("rect", { x: 676, y: 1272, width: 74, height: 58, rx: 12, fill: C.slate }, body);
-    S("path", { d: "M690 1316 A18 18 0 1 1 718 1316", fill: "none", stroke: grad(defs, [[0, C.cold], [1, C.orange]], 1, 0), "stroke-width": 6 }, body);
+    // console centrale devant le siège : molette de chauffage (565, 1212) à portée de patte (pose `reach`), arc bleu → rouge
+    // avec un repère lumineux qui le parcourt, touche A/C et son voyant (590, 1262)
+    S("path", { d: "M532 1180 L604 1180 L612 1350 L524 1350 Z", fill: C.night2 }, body);
+    S("path", { d: "M541 1226 A28 28 0 1 1 589 1226", fill: "none", stroke: grad(defs, [[0, C.cold], [1, C.orange]], 1, 0), "stroke-width": 8, "stroke-linecap": "round" }, body);
     const dialG = S("g", {}, body);
-    S("circle", { cx: 704, cy: 1302, r: 12, fill: C.cream }, dialG);
-    S("rect", { x: 702, y: 1290, width: 4, height: 11, rx: 2, fill: C.night }, dialG);
-    const acLed = S("circle", { cx: 737, cy: 1290, r: 5, fill: C.mist }, body);
-    S("rect", { x: 728, y: 1300, width: 18, height: 14, rx: 4, fill: C.mist }, body);
+    S("circle", { cx: 565, cy: 1212, r: 15, fill: C.cream }, dialG);
+    S("rect", { x: 563, y: 1198, width: 4, height: 13, rx: 2, fill: C.night }, dialG);
+    const dialDot = S("circle", { r: 7, fill: "#fff" }, body);
+    S("rect", { x: 576, y: 1270, width: 28, height: 18, rx: 5, fill: C.mist }, body);
+    const acLed = S("circle", { cx: 590, cy: 1258, r: 6, fill: C.mist }, body);
+    const acTxt = S("text", { x: 590, y: 1284, "text-anchor": "middle", fill: C.night, ...font(11, 900) }, body); acTxt.textContent = "A/C";
+    // flaque de sueur (`puddle_at`, `puddle_x`, `puddle_y`) : s'étale sous le personnage
+    const puddle = S("ellipse", { cx: sh.puddle_x ?? 330, cy: sh.puddle_y ?? 1604, rx: 0, ry: 0, fill: C.cold, opacity: 0.75 }, g);
     // compartiment moteur en coupe, cloison, radiateur avant
     S("path", { d: "M778 1172 L990 1198 C1018 1204 1030 1218 1030 1242 L1030 1350 L778 1350 Z", fill: C.night2 }, body);
     S("path", { d: "M778 1172 L990 1198 C1018 1204 1030 1218 1030 1242 L1030 1350", fill: "none", stroke: C.night, "stroke-width": 5, "stroke-dasharray": "16 10", opacity: 0.55 }, body);
@@ -2309,7 +2317,7 @@
       const T = kf(sh.temp, t, "v", 1.6);
       const off = sh.engine_off_at != null ? prog(t, sh.engine_off_at, 0.5) : 0, run = 1 - off;
       const flow = (sh.flow_at != null ? prog(t, sh.flow_at, 0.5) : 0) * run;
-      const coreHot = sh.flow_at != null ? prog(t, sh.flow_at + 0.3, 0.9) : 0;
+      const coreHot = sh.flow_at != null ? prog(t, sh.flow_at + 0.1, 0.7) : 0;
       const blow = sh.blow ? kf(sh.blow, t, "v", 0) : coreHot * run;
       const dist = sh.moving === false ? 0 : travel(t - t0, { speed: sh.speed ?? 300, brake_at: sh.stop_at != null ? sh.stop_at - t0 : null, dec: sh.dec || 260 });
       dec.tick(t, dist);
@@ -2323,7 +2331,12 @@
       flows.forEach((f, k) => { f.setAttribute("opacity", flow); f.setAttribute("stroke-dashoffset", -t * 140); });
       coreBox.setAttribute("fill", mix(C.slate2, C.orange, coreHot * clamp(T - 0.8)));
       const dial = kf(sh.dial, t, "v", 1);
-      dialG.setAttribute("transform", `rotate(${-120 + 240 * dial} 704 1302)`);
+      dialG.setAttribute("transform", `rotate(${-120 + 240 * dial} 565 1212)`);
+      const th = (210 - 240 * dial) * Math.PI / 180;   // repère sur l'arc : bleu (bas gauche) → rouge (bas droite) par le haut
+      dialDot.setAttribute("cx", 565 + 28 * Math.cos(th)); dialDot.setAttribute("cy", 1212 - 28 * Math.sin(th));
+      dialDot.setAttribute("fill", mix(C.cold, C.orange, dial));
+      const pu = sh.puddle_at != null ? prog(t, sh.puddle_at, 2.5, ease.out) : 0;
+      puddle.setAttribute("rx", 150 * pu); puddle.setAttribute("ry", 22 * pu);
       const ac = sh.ac_on ? 1 - (sh.ac_off_at != null ? prog(t, sh.ac_off_at, 0.15) : 0) : 0;
       acLed.setAttribute("fill", mix(C.mist, "#7CF2A0", ac));
       const heat = clamp((T - 1.3) / 0.7);

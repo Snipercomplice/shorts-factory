@@ -94,21 +94,22 @@
     "dial": [
      {
       "at": 0,
-      "v": 0.2
+      "v": 0.12
      },
      {
       "at": {
        "word": "heat",
-       "line": "hook"
+       "line": "hook",
+       "offset": -0.3
       },
       "v": 1,
-      "dur": 0.5
+      "dur": 0.6
      }
     ],
     "blow": [
      {
       "at": 0,
-      "v": 0.35
+      "v": 0.2
      },
      {
       "at": {
@@ -117,7 +118,7 @@
        "offset": 0.2
       },
       "v": 1,
-      "dur": 0.5
+      "dur": 0.3
      }
     ],
     "gauge": false,
@@ -133,14 +134,15 @@
      "poses": [
       {
        "at": 0,
-       "pose": "hips"
+       "pose": "reach"
       }
      ],
      "actions": [
       {
        "at": {
-        "word": "heat",
-        "line": "hook"
+        "word": "on",
+        "line": "hook",
+        "offset": 0.1
        },
        "action": "pride",
        "dur": 2.5,
@@ -154,18 +156,18 @@
     "cam": [
      {
       "at": 0,
-      "x": 560,
-      "y": 1180,
-      "s": 2.5
+      "x": 520,
+      "y": 1175,
+      "s": 2.6
      },
      {
       "at": {
        "word": "heat",
        "line": "hook"
       },
-      "x": 560,
-      "y": 1180,
-      "s": 2.7,
+      "x": 515,
+      "y": 1170,
+      "s": 2.8,
       "dur": 0.6
      }
     ],
@@ -209,8 +211,8 @@
      {
       "at": 0,
       "x": 550,
-      "y": 1120,
-      "s": 0.95
+      "y": 1150,
+      "s": 1.05
      },
      {
       "at": {
@@ -219,7 +221,7 @@
       },
       "x": 560,
       "y": 1170,
-      "s": 1.02,
+      "s": 1.12,
       "dur": 1.6
      }
     ],
@@ -300,7 +302,7 @@
     "flow_at": {
      "word": "radiator",
      "line": "mecanisme",
-     "offset": 0.3
+     "offset": 0.1
     },
     "blow": [
      {
@@ -327,20 +329,19 @@
     "cam": [
      {
       "at": 0,
-      "x": 790,
-      "y": 1240,
-      "s": 2.2
+      "x": 650,
+      "y": 1205,
+      "s": 1.9
      },
      {
       "at": {
        "word": "radiator",
-       "line": "mecanisme",
-       "offset": 0.3
+       "line": "mecanisme"
       },
-      "x": 770,
-      "y": 1240,
-      "s": 2.5,
-      "dur": 0.5
+      "x": 712,
+      "y": 1212,
+      "s": 4.5,
+      "dur": 0.25
      }
     ],
     "day": true
@@ -367,21 +368,51 @@
     "cam": [
      {
       "at": 0,
-      "x": 712,
-      "y": 1296,
-      "s": 4.6
+      "x": 560,
+      "y": 1185,
+      "s": 3.0
      },
      {
       "at": {
        "word": "off",
        "line": "mecanisme"
       },
-      "x": 712,
-      "y": 1296,
-      "s": 5.0,
+      "x": 565,
+      "y": 1200,
+      "s": 3.3,
       "dur": 0.4
      }
     ],
+    "blow": [
+     {
+      "at": 0,
+      "v": 0.4
+     },
+     {
+      "at": {
+       "word": "off",
+       "line": "mecanisme"
+      },
+      "v": 1,
+      "dur": 0.4
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 425,
+     "y": 1300,
+     "s": 0.3,
+     "seat": true,
+     "dir": "right",
+     "sweaty": 1,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ]
+    },
     "day": true
    },
    {
@@ -435,9 +466,9 @@
     "cam": [
      {
       "at": 0,
-      "x": 680,
+      "x": 650,
       "y": 1200,
-      "s": 1.25
+      "s": 1.7
      },
      {
       "at": {
@@ -445,9 +476,9 @@
        "line": "mecanisme",
        "offset": -0.2
       },
-      "x": 480,
+      "x": 500,
       "y": 1150,
-      "s": 2.2,
+      "s": 2.4,
       "dur": 0.5
      }
     ],
@@ -592,18 +623,18 @@
     "cam": [
      {
       "at": 0,
-      "x": 550,
-      "y": 1160,
-      "s": 0.95
+      "x": 600,
+      "y": 1200,
+      "s": 1.45
      },
      {
       "at": {
        "word": "off",
        "line": "arret"
       },
-      "x": 560,
-      "y": 1190,
-      "s": 1.05,
+      "x": 620,
+      "y": 1210,
+      "s": 1.6,
       "dur": 1.2
      }
     ],
@@ -640,17 +671,15 @@
      "s": 0.4,
      "dir": "right",
      "sweaty": 1,
+     "sit_at": {
+      "word": "trying",
+      "line": "chute",
+      "offset": 0.55
+     },
      "poses": [
       {
        "at": 0,
        "pose": "slump"
-      },
-      {
-       "at": {
-        "word": "buying",
-        "line": "chute"
-       },
-       "pose": "dazed"
       }
      ],
      "actions": [
@@ -660,28 +689,35 @@
         "line": "chute"
        },
        "action": "slip",
-       "dur": 5
+       "dur": 1.2
       }
      ]
     },
     "cam": [
      {
       "at": 0,
-      "x": 600,
-      "y": 1330,
-      "s": 1.15
+      "x": 580,
+      "y": 1360,
+      "s": 1.3
      },
      {
       "at": {
        "word": "buying",
        "line": "chute"
       },
-      "x": 560,
-      "y": 1340,
-      "s": 1.3,
+      "x": 540,
+      "y": 1380,
+      "s": 1.5,
       "dur": 1.5
      }
     ],
+    "puddle_at": {
+     "word": "trying",
+     "line": "chute",
+     "offset": 0.7
+    },
+    "puddle_x": 330,
+    "puddle_y": 1604,
     "day": true
    }
   ]
