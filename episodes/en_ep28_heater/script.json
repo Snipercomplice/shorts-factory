@@ -1,0 +1,35 @@
+{
+ "lang": "en",
+ "voice": {"name": "Gemini TTS, voix Kore", "model": "gemini TTS (tools/voix_gemini.py)", "note": "profil conteur + consignes d'accroche propres à cet épisode"},
+ "voice_style": "conteur",
+ "special": "special_concept",
+ "special_note": "Démonstration de l'ordre éditorial de h (3/11) : sujet → hook → script → réalisation. Sujet 1A choisi par h parmi 5 sujets × ouvertures ; script C validé par h (« OK TEXTE », 3/11 13:24Z), direction créative GPT relayée par h. Hors échantillon de l'essai accroche A/S (pas de tirage). Aucun changement permanent du pipeline.",
+ "objectifs": {"pourcentage_regarde": 55, "partages_pour_mille": 3, "vues_instagram_h72": 3000, "note": "fixés avant publication (doc du fil, 3/11), à comparer sans les réviser ; médianes chaîne ~46 % et ~2 100 vues"},
+ "style": "flat2d, une seule situation : une voiture dans le désert (rue décor désert, habitacle, moteur en coupe, arrêt au bord de la route) ; UH en sueur, fier, chauffage à fond ; le moteur pâlit un peu sans redevenir crème, puis repasse à l'orange ; arrêt, UH sonné",
+ "title": "He Turned the Heat On. In the Desert.",
+ "sujet_file": null,
+ "emotion": "surprise",
+ "moteur": "sauver sa voiture",
+ "fin": "implicite",
+ "ligne_cle": "He wasn't trying to cool down, he was buying his engine a few minutes.",
+ "image_choc": "dès 0 s : désert écrasant de soleil, puis UH ruisselant dans son siège, fier, note HEAT ▲ MAX ; aucun moteur visible pendant l'accroche",
+ "objection": "« Turn the A/C on, it's hot! » Réponse dans la vidéo : A/C coupée, le chauffage vide une partie de la chaleur du moteur (AAA).",
+ "lines": [
+  {"key": "hook", "text": "He turned the heat on. In the desert."},
+  {"key": "danger", "text": "He isn't crazy, his engine is about to boil over."},
+  {"key": "mecanisme", "text": "His heater is a little radiator, so with the A/C off, it drags some engine heat onto him."},
+  {"key": "limite", "text": "But the engine is still too hot, and the heat only helps until he can stop."},
+  {"key": "arret", "text": "So the moment it's safe, he pulls over and shuts the engine off."},
+  {"key": "chute", "text": "He wasn't trying to cool down, he was buying his engine a few minutes."}
+ ],
+ "facts": [
+  "« A/C off, heater on, helps only until you can stop » : AAA Oregon/Idaho, Summer Safety Series « What to do if your car overheats » (https://info.oregon.aaa.com/summer-safety-series-what-to-do-if-your-car-overheats/) : « If you can't pull over immediately, turn off the A/C and turn on the heat to bring down engine temperatures ». Vérifié le 3/11/2026 (Claude) et revérifié par h.",
+  "« pull over and shut the engine off » : même page AAA (s'arrêter en sécurité, couper le moteur) ; « Never remove a hot radiator cap », attendre au moins 15 minutes.",
+  "« His heater is a little radiator » : le radiateur de chauffage (heater core) est un petit échangeur traversé par le liquide de refroidissement du moteur ; ventilateur à fond = chaleur du liquide envoyée dans l'habitacle."
+ ],
+ "exceptions": "Mesure d'urgence seulement quand on ne peut pas s'arrêter tout de suite ; elle ne répare rien. S'arrêter dès que possible, couper le moteur, ne jamais ouvrir le bouchon du radiateur à chaud (attendre au moins 15 min, AAA).",
+ "hooks": ["He turned the heat on. In the desert."],
+ "description_question": "Would you have thought of the heater, or reached for the A/C?",
+ "derogations": "Accroche en deux fragments courts (« In the desert. », 3 mots) : exception validée par h le 3/11 13:18Z (deux impacts vocaux). Fin narrative sans « Send this » validée par h. Moins de 4 plans nouveaux possible (une seule situation, choix de h).",
+ "notes_montage": "Une situation continue : street décor désert (air qui tremble) → cabin lumière chaude, UH pride en sueur + note HEAT ▲ MAX → cutaway moteur orange (danger) → alternance cutaway pâlit (temp 2 → ~1,5, jamais crème) / cabin UH sweat, A/C barré, mini-silence puis pic sur « radiator » → cutaway repasse orange, UH panique → road décor désert, la voiture s'arrête au bord → UH dehors, dazed. Musique : curiosité, montée, rupture sur « radiator », retour de tension, accent final."
+}

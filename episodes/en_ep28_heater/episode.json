@@ -1,0 +1,621 @@
+{
+ "id": "en_ep28_heater",
+ "title": "He Turned the Heat On. In the Desert.",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "notes": [
+   {
+    "at": {
+     "word": "heat",
+     "line": "hook"
+    },
+    "out": {
+     "line": "danger",
+     "offset": -0.15
+    },
+    "text": "HEAT: MAX",
+    "ink": "orange",
+    "x": 540,
+    "y": 360,
+    "size": 76,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "with",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "out": {
+     "word": "onto",
+     "line": "mecanisme"
+    },
+    "text": "A/C",
+    "ink": "cream",
+    "x": 540,
+    "y": 360,
+    "size": 80,
+    "plate": true,
+    "strike_at": {
+     "word": "off",
+     "line": "mecanisme"
+    }
+   },
+   {
+    "at": {
+     "word": "only",
+     "line": "limite"
+    },
+    "out": {
+     "line": "arret",
+     "offset": -0.15
+    },
+    "text": "ONLY UNTIL YOU CAN STOP",
+    "ink": "orange",
+    "x": 540,
+    "y": 360,
+    "size": 54,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "tint": "warm",
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "action": "pride",
+       "dur": 3,
+       "fail_at": {
+        "word": "minutes",
+        "line": "chute"
+       }
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 410,
+      "y": 980,
+      "s": 1.95
+     },
+     {
+      "at": {
+       "word": "heat",
+       "line": "hook"
+      },
+      "x": 410,
+      "y": 970,
+      "s": 2.1,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "desert",
+     "line": "hook",
+     "offset": -0.4
+    },
+    "kind": "street",
+    "decor": "desert",
+    "snow": false,
+    "car_x": 380,
+    "drive_at": 0,
+    "follow": true,
+    "speed": 260,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1100,
+      "s": 0.9
+     },
+     {
+      "at": {
+       "line": "danger",
+       "offset": -0.1
+      },
+      "x": 540,
+      "y": 1120,
+      "s": 0.95,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "danger",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "cut_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "word": "engine",
+       "line": "danger"
+      },
+      "v": 2,
+      "dur": 1.6
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 760,
+      "y": 1120,
+      "s": 1.4
+     },
+     {
+      "at": {
+       "word": "boil",
+       "line": "danger"
+      },
+      "x": 830,
+      "y": 1140,
+      "s": 2.0,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "tint": "warm",
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "radiator",
+        "line": "mecanisme",
+        "offset": 0.3
+       },
+       "action": "sweat",
+       "dur": 4
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.05
+     },
+     {
+      "at": {
+       "word": "radiator",
+       "line": "mecanisme",
+       "offset": 0.3
+      },
+      "x": 430,
+      "y": 880,
+      "s": 1.6,
+      "dur": 0.4
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "drags",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "cut_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 2
+     },
+     {
+      "at": {
+       "word": "engine",
+       "line": "mecanisme"
+      },
+      "v": 1.3,
+      "dur": 1.6
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 830,
+      "y": 1140,
+      "s": 1.9
+     },
+     {
+      "at": {
+       "line": "limite",
+       "offset": -0.1
+      },
+      "x": 800,
+      "y": 1130,
+      "s": 1.7,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "limite",
+     "offset": -0.1
+    },
+    "kind": "cutaway",
+    "cut_at": 0,
+    "temp": [
+     {
+      "at": 0,
+      "v": 1.3
+     },
+     {
+      "at": {
+       "word": "still",
+       "line": "limite"
+      },
+      "v": 2,
+      "dur": 1.0
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 800,
+      "y": 1130,
+      "s": 1.7
+     },
+     {
+      "at": {
+       "word": "hot",
+       "line": "limite"
+      },
+      "x": 760,
+      "y": 1110,
+      "s": 1.35,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "heat",
+     "line": "limite",
+     "offset": -0.1
+    },
+    "kind": "cabin",
+    "passenger": false,
+    "feet": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "tint": "warm",
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 380,
+     "y": 1090,
+     "s": 0.6,
+     "seat": true,
+     "dir": "right",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "panic"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 430,
+      "y": 880,
+      "s": 1.6
+     },
+     {
+      "at": {
+       "word": "stop",
+       "line": "limite"
+      },
+      "x": 440,
+      "y": 900,
+      "s": 1.75,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "arret",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "decor": "desert",
+    "no_lead": true,
+    "speed": 420,
+    "car_x": 300,
+    "brake_at": {
+     "word": "pulls",
+     "line": "arret"
+    },
+    "dec": 260,
+    "cam": [
+     {
+      "at": 0,
+      "x": 640,
+      "y": 1330,
+      "s": 0.75
+     },
+     {
+      "at": {
+       "word": "off",
+       "line": "arret"
+      },
+      "x": 620,
+      "y": 1320,
+      "s": 0.82,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "chute",
+     "offset": -0.1
+    },
+    "kind": "road",
+    "decor": "desert",
+    "no_lead": true,
+    "speed": 0,
+    "car_x": 300,
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 250,
+     "y": 1430,
+     "s": 0.3,
+     "sit": true,
+     "dir": "right",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "dazed"
+      },
+      {
+       "at": {
+        "word": "buying",
+        "line": "chute"
+       },
+       "pose": "yes"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 480,
+      "y": 1290,
+      "s": 1.1
+     },
+     {
+      "at": {
+       "word": "buying",
+       "line": "chute"
+      },
+      "x": 380,
+      "y": 1300,
+      "s": 1.6,
+      "dur": 1.4
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "chute",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "A/C OFF.\nHEAT ON.\nTHEN PULL OVER.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "CAN'T STOP YET?"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk188_echoes_0-45s",
+   "peak_in_file": 18,
+   "peak_at": {
+    "word": "radiator",
+    "line": "mecanisme",
+    "offset": 0.3
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "radiator",
+    "line": "mecanisme",
+    "offset": -0.15
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "alt_wind_cc0_fond_30s",
+    "at": 0.0,
+    "dur": 25.1,
+    "gain": 0.06
+   },
+   {
+    "sfx": "impact",
+    "at": -0.2,
+    "gain": 0.35,
+    "file": "car_fast_drive_by",
+    "dur": 2.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "pulls",
+     "line": "arret"
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "radiator",
+     "line": "mecanisme",
+     "offset": -0.7
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "radiator",
+     "line": "mecanisme",
+     "offset": 0.4
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_sourd",
+    "at": {
+     "word": "desert",
+     "line": "hook",
+     "offset": -0.3
+    },
+    "gain": 0.55
+   },
+   {
+    "sfx": "hiss",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": {
+     "word": "drags",
+     "line": "mecanisme"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_grave",
+    "at": {
+     "word": "minutes",
+     "line": "chute"
+    },
+    "gain": 0.4
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 29.22,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
