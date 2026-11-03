@@ -1,0 +1,818 @@
+{
+ "id": "en_ep28_heater",
+ "title": "He Turned the Heat On. In the Desert.",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "notes": [
+   {
+    "at": {
+     "word": "heat",
+     "line": "hook"
+    },
+    "out": {
+     "line": "danger",
+     "offset": -0.15
+    },
+    "text": "HEAT: MAX",
+    "ink": "orange",
+    "x": 540,
+    "y": 360,
+    "size": 76,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "with",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "out": {
+     "word": "it",
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "A/C",
+    "ink": "cream",
+    "x": 540,
+    "y": 360,
+    "size": 80,
+    "plate": true,
+    "strike_at": {
+     "word": "off",
+     "line": "mecanisme"
+    }
+   },
+   {
+    "at": {
+     "word": "only",
+     "line": "limite"
+    },
+    "out": {
+     "line": "arret",
+     "offset": -0.15
+    },
+    "text": "ONLY UNTIL YOU CAN STOP",
+    "ink": "orange",
+    "x": 540,
+    "y": 360,
+    "size": 54,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 1.4
+     }
+    ],
+    "dial": [
+     {
+      "at": 0,
+      "v": 0.12
+     },
+     {
+      "at": {
+       "word": "heat",
+       "line": "hook",
+       "offset": -0.3
+      },
+      "v": 1,
+      "dur": 0.6
+     }
+    ],
+    "blow": [
+     {
+      "at": 0,
+      "v": 0.2
+     },
+     {
+      "at": {
+       "word": "heat",
+       "line": "hook",
+       "offset": 0.2
+      },
+      "v": 1,
+      "dur": 0.3
+     }
+    ],
+    "gauge": false,
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 425,
+     "y": 1300,
+     "s": 0.3,
+     "seat": true,
+     "dir": "right",
+     "sweaty": 1,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reach"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "on",
+        "line": "hook",
+        "offset": 0.1
+       },
+       "action": "pride",
+       "dur": 2.5,
+       "fail_at": {
+        "word": "engine",
+        "line": "danger"
+       }
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 520,
+      "y": 1175,
+      "s": 2.6
+     },
+     {
+      "at": {
+       "word": "heat",
+       "line": "hook"
+      },
+      "x": 515,
+      "y": 1170,
+      "s": 2.8,
+      "dur": 0.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "in",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 1.4
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 425,
+     "y": 1300,
+     "s": 0.3,
+     "seat": true,
+     "dir": "right",
+     "sweaty": 1,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ]
+    },
+    "flow_at": {
+     "word": "in",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 550,
+      "y": 1150,
+      "s": 1.05
+     },
+     {
+      "at": {
+       "line": "danger",
+       "offset": -0.2
+      },
+      "x": 560,
+      "y": 1170,
+      "s": 1.12,
+      "dur": 1.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "danger",
+     "offset": -0.1
+    },
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 1.4
+     },
+     {
+      "at": {
+       "word": "engine",
+       "line": "danger"
+      },
+      "v": 2,
+      "dur": 1.4
+     }
+    ],
+    "flow_at": {
+     "line": "danger",
+     "offset": -0.1
+    },
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 425,
+     "y": 1300,
+     "s": 0.3,
+     "seat": true,
+     "dir": "right",
+     "sweaty": 1,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 760,
+      "y": 1170,
+      "s": 1.5
+     },
+     {
+      "at": {
+       "word": "boil",
+       "line": "danger"
+      },
+      "x": 880,
+      "y": 1150,
+      "s": 2.1,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 2
+     }
+    ],
+    "flow_at": {
+     "word": "radiator",
+     "line": "mecanisme",
+     "offset": 0.1
+    },
+    "blow": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 425,
+     "y": 1300,
+     "s": 0.3,
+     "seat": true,
+     "dir": "right",
+     "sweaty": 1,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 650,
+      "y": 1205,
+      "s": 1.9
+     },
+     {
+      "at": {
+       "word": "radiator",
+       "line": "mecanisme"
+      },
+      "x": 712,
+      "y": 1212,
+      "s": 4.5,
+      "dur": 0.25
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "with",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 2
+     }
+    ],
+    "flow_at": 0,
+    "ac_on": true,
+    "ac_off_at": {
+     "word": "off",
+     "line": "mecanisme"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 1185,
+      "s": 3.0
+     },
+     {
+      "at": {
+       "word": "off",
+       "line": "mecanisme"
+      },
+      "x": 565,
+      "y": 1200,
+      "s": 3.3,
+      "dur": 0.4
+     }
+    ],
+    "blow": [
+     {
+      "at": 0,
+      "v": 0.4
+     },
+     {
+      "at": {
+       "word": "off",
+       "line": "mecanisme"
+      },
+      "v": 1,
+      "dur": 0.4
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 425,
+     "y": 1300,
+     "s": 0.3,
+     "seat": true,
+     "dir": "right",
+     "sweaty": 1,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ]
+    },
+    "day": true
+   },
+   {
+    "at": {
+     "word": "it",
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 2
+     },
+     {
+      "at": {
+       "word": "drags",
+       "line": "mecanisme"
+      },
+      "v": 1.3,
+      "dur": 1.4
+     }
+    ],
+    "flow_at": 0,
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 425,
+     "y": 1300,
+     "s": 0.3,
+     "seat": true,
+     "dir": "right",
+     "sweaty": 1,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "onto",
+        "line": "mecanisme"
+       },
+       "action": "sweat",
+       "dur": 3
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 650,
+      "y": 1200,
+      "s": 1.7
+     },
+     {
+      "at": {
+       "word": "onto",
+       "line": "mecanisme",
+       "offset": -0.2
+      },
+      "x": 500,
+      "y": 1150,
+      "s": 2.4,
+      "dur": 0.5
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "limite",
+     "offset": -0.1
+    },
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 1.3
+     },
+     {
+      "at": {
+       "word": "still",
+       "line": "limite"
+      },
+      "v": 2,
+      "dur": 0.9
+     }
+    ],
+    "flow_at": 0,
+    "cam": [
+     {
+      "at": 0,
+      "x": 880,
+      "y": 1180,
+      "s": 1.9
+     },
+     {
+      "at": {
+       "word": "hot",
+       "line": "limite"
+      },
+      "x": 860,
+      "y": 1170,
+      "s": 1.6,
+      "dur": 1.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "heat",
+     "line": "limite",
+     "offset": -0.1
+    },
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 2
+     }
+    ],
+    "flow_at": 0,
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 425,
+     "y": 1300,
+     "s": 0.3,
+     "seat": true,
+     "dir": "right",
+     "sweaty": 1,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "grit"
+      },
+      {
+       "at": {
+        "word": "until",
+        "line": "limite"
+       },
+       "pose": "panic"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 500,
+      "y": 1160,
+      "s": 2.2
+     },
+     {
+      "at": {
+       "word": "stop",
+       "line": "limite"
+      },
+      "x": 500,
+      "y": 1160,
+      "s": 2.4,
+      "dur": 0.6
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "arret",
+     "offset": -0.1
+    },
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 2
+     }
+    ],
+    "flow_at": 0,
+    "stop_at": {
+     "word": "pulls",
+     "line": "arret"
+    },
+    "dec": 320,
+    "engine_off_at": {
+     "word": "off",
+     "line": "arret"
+    },
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 425,
+     "y": 1300,
+     "s": 0.3,
+     "seat": true,
+     "dir": "right",
+     "sweaty": 1,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "panic"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 600,
+      "y": 1200,
+      "s": 1.45
+     },
+     {
+      "at": {
+       "word": "off",
+       "line": "arret"
+      },
+      "x": 620,
+      "y": 1210,
+      "s": 1.6,
+      "dur": 1.2
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "chute",
+     "offset": -0.1
+    },
+    "kind": "heater",
+    "temp": [
+     {
+      "at": 0,
+      "v": 2
+     }
+    ],
+    "moving": false,
+    "engine_off_at": {
+     "line": "chute",
+     "offset": -0.1
+    },
+    "blow": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "perso": {
+     "in_scene": true,
+     "at": 0,
+     "x": 330,
+     "y": 1600,
+     "s": 0.4,
+     "dir": "right",
+     "sweaty": 1,
+     "sit_at": {
+      "word": "trying",
+      "line": "chute",
+      "offset": 0.55
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "slump"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "trying",
+        "line": "chute"
+       },
+       "action": "slip",
+       "dur": 1.2
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 580,
+      "y": 1360,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "buying",
+       "line": "chute"
+      },
+      "x": 540,
+      "y": 1380,
+      "s": 1.5,
+      "dur": 1.5
+     }
+    ],
+    "puddle_at": {
+     "word": "trying",
+     "line": "chute",
+     "offset": 0.7
+    },
+    "puddle_x": 330,
+    "puddle_y": 1604,
+    "day": true
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk188_echoes_0-45s",
+   "peak_in_file": 18,
+   "peak_at": {
+    "word": "radiator",
+    "line": "mecanisme",
+    "offset": 0.3
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "radiator",
+    "line": "mecanisme",
+    "offset": -0.15
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "alt_wind_cc0_fond_30s",
+    "at": 0.0,
+    "dur": 25.1,
+    "gain": 0.06
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "radiator",
+     "line": "mecanisme",
+     "offset": -0.7
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "radiator",
+     "line": "mecanisme",
+     "offset": 0.4
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_sourd",
+    "at": {
+     "word": "in",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "gain": 0.55
+   },
+   {
+    "sfx": "hiss",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": {
+     "word": "drags",
+     "line": "mecanisme"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_grave",
+    "at": {
+     "word": "trying",
+     "line": "chute",
+     "offset": 0.55
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

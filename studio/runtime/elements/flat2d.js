@@ -1716,6 +1716,8 @@
     dazed:    { lean: 2,  head: 12,  armL: [-250, -430], armR: [250, -430], browL: 8,  browR: -12, eye: 0.7, pupil: [8, 6],   mouth: "wavy",  hop: 0, stars: 1 },
     windmill: { lean: -16, head: -8, armL: [-460, -930], armR: [460, -930], browL: 16, browR: -16, eye: 1.5, pupil: [0, -6],  mouth: "o",     hop: 0 },
     brace:    { lean: -6, head: 10,  armL: [-330, -380], armR: [330, -380], browL: 8,  browR: -12, eye: 0.7, pupil: [8, 6],   mouth: "wavy",  hop: 0, stars: 1 },
+    // tend la patte droite vers une commande devant lui, assis (3/11, ép. 28 : la molette du chauffage de la scène heater)
+    reach:    { lean: 6,  head: -6,  armL: [-235, -400], armR: [467, -563], browL: -8, browR: -8, eye: 0.5, pupil: [14, 8],  mouth: "grin",  hop: 0 },
     grit:     { lean: 2,  head: 0,   armL: [-300, -520], armR: [300, -520], browL: -14, browR: 14, eye: 0.6, pupil: [0, 0],   mouth: "teeth", hop: 0 },
   };
   const NUMS = ["lean", "head", "browL", "browR", "eye"];
@@ -1821,6 +1823,12 @@
     const st = applyActions(poseState(o.poses, t), o.actions, t);
     if (o.sit) st.sit = Math.max(st.sit, 1);
     if (o.seat) st.seat = Math.max(st.seat, 1);
+    if (o.sit_at != null && t >= o.sit_at) st.sit = 1;   // reste assis par terre à partir de sit_at (après une chute `slip`, 3/11)
+    // `sweaty` (3/11, ép. 28) : trempé de sueur SANS changer de pose (gouttes, fourrure mouillée, ruissellement) ; nombre 0-1 ou keys [{at, v}]
+    if (o.sweaty != null) {
+      const v = typeof o.sweaty === "number" ? o.sweaty : kf(o.sweaty, t, "v", 0);
+      st.sweat = Math.max(st.sweat, v); st.sweatS = 1 + 1.4 * v; st.wet = Math.max(st.wet, 0.6 * v); if (v > 0.3) st.drip = 1;
+    }
     // doudoune `coat` : true ou {at, flat_at, off_at} ; ceinture `belt` : true ou {at, over_coat, snug_at} (1/11, ép. 23)
     if (o.coat) {
       const c = o.coat === true ? {} : o.coat;
@@ -2109,7 +2117,7 @@
         stars.forEach((s, i) => { s.setAttribute("opacity", clamp(st.stars)); if (st.stars > 0) { const a = t * 4.2 + i * 2.094;
           s.setAttribute("transform", `translate(${(st.push || 0) + 200 * Math.cos(a)} ${-1050 + dy + 60 * Math.sin(a)}) scale(${0.8 + 0.3 * Math.sin(a * 2)})`); } });
         sweat.forEach((d, i) => { if (!st.sweat) { d.setAttribute("opacity", 0); return; } const sx = i % 2 ? 1 : -1, p = ((t * 1.7 + i * 0.21) % 1);
-          d.setAttribute("opacity", st.sweat * (1 - p)); d.setAttribute("transform", `translate(${(st.push || 0) + sx * (140 + 150 * p)} ${-760 + dy - 60 - 160 * p + 300 * p * p}) scale(${1.2 - 0.4 * p})`); });
+          d.setAttribute("opacity", st.sweat * (1 - p)); d.setAttribute("transform", `translate(${(st.push || 0) + sx * (140 + 150 * p)} ${-760 + dy - 60 - 160 * p + 300 * p * p}) scale(${(1.2 - 0.4 * p) * (st.sweatS || 1)})`); });
         sparkle.forEach((s, i) => { s.setAttribute("opacity", clamp(st.sparkle) * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.3))); if (st.sparkle > 0) { const a = i * 1.257 + 0.4;
           s.setAttribute("transform", `translate(${(st.push || 0) + 270 * Math.cos(a)} ${-760 + dy - 60 + 180 * Math.sin(a)}) scale(${1.0 + 0.8 * clamp(st.sparkle) * (0.7 + 0.3 * Math.sin(t * 7 + i))})`); } });
         const liq = LIQUIDS[st.liquid] || C.cold, ds = st.side || 1;
@@ -2205,7 +2213,158 @@
     };
   }
 
-  const KINDS = { split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
+  // ---------------------------------------------------------------- voiture en coupe dans le désert (3/11, ép. 28 « chauffage dans le désert »)
+  // Une seule voiture de profil, grande, ouverte comme une maison de poupée : habitacle (siège libre pour `perso` in_scene
+  // seat, x 425 y 1300 s 0.3), tableau de bord avec le radiateur de chauffage, compartiment moteur à droite. La chaleur se
+  // VOIT passer : moteur (couleur `temp` 0-2) → durites (tirets orange, `flow_at`) → radiateur de chauffage (vire à
+  // l'orange) → bouches (vagues orange vers le siège, `blow` keys 0-1, défaut = radiateur chaud). `dial` keys 0 (bleu) → 1
+  // (rouge) : bouton de température ; `ac_on` + `ac_off_at` : voyant A/C allumé puis éteint ; `gauge` (défaut vrai) :
+  // thermomètre au-dessus du moteur ; vapeur auto quand temp > 1,5 (ou `steam` keys). Mouvement : `speed` (px/s, 300),
+  // `stop_at` + `dec` (freinage jusqu'à l'arrêt), `moving: false` = arrêtée ; `engine_off_at` : moteur coupé (pistons,
+  // vibration et circulation s'arrêtent, la chaleur du moteur reste). Décor `decor` (défaut desert). Repères pour la
+  // caméra : tableau de bord (690, 1250), radiateur de chauffage (715, 1225), moteur (895, 1270), tête du perso assis
+  // ≈ (440, 1110), voiture entière (550, 1180) s 0.95. Sol devant la voiture (perso debout) : y 1560.
+  function heater(g, sh) {
+    const defs = S("defs", {}, g);
+    const d0 = DECORS[sh.decor] || DECORS.desert;
+    const dec = drawDecor(g, defs, d0, sh.seed || 5);
+    // sol : bas-côté, route, sable
+    const ground = S("g", {}, g);
+    S("rect", { x: -900, y: 1236, width: 2880, height: 70, fill: d0.verge }, ground);
+    S("rect", { x: -900, y: 1300, width: 2880, height: 300, fill: d0.road }, ground);
+    const dashes = S("g", {}, ground);
+    for (let i = -6; i < 30; i++) S("rect", { x: i * 180, y: 1540, width: 96, height: 12, rx: 6, fill: C.cream, opacity: 0.5 }, dashes);
+    S("rect", { x: -900, y: 1600, width: 2880, height: 1400, fill: d0.hill || d0.verge }, ground);
+    S("ellipse", { cx: 550, cy: 1462, rx: 500, ry: 22, fill: "#000", opacity: 0.3 }, ground);
+    const carG = S("g", {}, g);
+    const body = S("g", {}, carG);
+    const OUT = "M60 1390 L60 1205 C60 1184 74 1172 96 1168 L300 966 C306 960 312 958 322 958 L628 958 C638 958 646 962 652 970 " +
+      "L782 1158 L990 1186 C1022 1192 1040 1212 1040 1242 L1040 1362 C1040 1380 1030 1390 1010 1390 L930 1390 A80 80 0 0 0 770 1390 " +
+      "L350 1390 A80 80 0 0 0 190 1390 Z";
+    const CAB_UP = "M116 1172 L312 978 L624 978 L758 1170 Z", CAB_LOW = "M116 1172 L758 1170 L758 1350 L116 1350 Z";
+    S("path", { d: `${OUT} ${CAB_UP}`, fill: C.cream, "fill-rule": "evenodd" }, body);   // carrosserie percée à la vitre : on voit le désert
+    S("path", { d: "M60 1300 L1040 1310 L1040 1362 C1040 1380 1030 1390 1010 1390 L930 1390 A80 80 0 0 0 770 1390 L350 1390 A80 80 0 0 0 190 1390 L60 1390 Z", fill: C.cream2 }, body);
+    // habitacle ouvert : vitres (verre clair) au-dessus de la ceinture, intérieur sombre en dessous
+    S("path", { d: CAB_UP, fill: C.glass, opacity: 0.22 }, body);
+    S("path", { d: CAB_LOW, fill: C.slate }, body);
+    S("path", { d: `${CAB_UP} ${CAB_LOW}`, fill: "none", stroke: C.night, "stroke-width": 5, "stroke-dasharray": "16 10", opacity: 0.55 }, body);
+    // siège (dossier incliné, assise, appui-tête)
+    S("path", { d: "M330 1330 L300 1080 C298 1062 312 1050 330 1050 L352 1050 C368 1050 378 1062 380 1078 L398 1300 Z", fill: C.slate2 }, body);
+    S("rect", { x: 300, y: 1000, width: 64, height: 56, rx: 22, fill: C.slate2 }, body);
+    S("rect", { x: 330, y: 1296, width: 190, height: 44, rx: 18, fill: C.slate2 }, body);
+    // volant + colonne
+    S("path", { d: "M676 1196 L604 1132", stroke: C.night2, "stroke-width": 16, "stroke-linecap": "round" }, body);
+    S("ellipse", { cx: 598, cy: 1126, rx: 14, ry: 62, fill: "none", stroke: C.night2, "stroke-width": 14, transform: "rotate(-24 598 1126)" }, body);
+    // tableau de bord : bloc sombre contre la cloison, radiateur de chauffage visible en coupe, bouche d'air vers le siège
+    S("path", { d: "M636 1150 L760 1150 L760 1350 L700 1350 C688 1280 660 1210 636 1150 Z", fill: C.night2 }, body);
+    const core = S("g", {}, body);
+    const coreBox = S("rect", { x: 680, y: 1196, width: 66, height: 58, rx: 8, fill: C.slate2 }, core);
+    for (let k = 0; k < 6; k++) S("rect", { x: 688 + k * 9.5, y: 1202, width: 4, height: 46, rx: 2, fill: C.night, opacity: 0.45 }, core);
+    const vent = S("rect", { x: 630, y: 1150, width: 30, height: 14, rx: 6, fill: C.night }, body);
+    // console centrale devant le siège : molette de chauffage (565, 1212) à portée de patte (pose `reach`), arc bleu → rouge
+    // avec un repère lumineux qui le parcourt, touche A/C et son voyant (590, 1262)
+    S("path", { d: "M532 1180 L604 1180 L612 1350 L524 1350 Z", fill: C.night2 }, body);
+    S("path", { d: "M541 1226 A28 28 0 1 1 589 1226", fill: "none", stroke: grad(defs, [[0, C.cold], [1, C.orange]], 1, 0), "stroke-width": 8, "stroke-linecap": "round" }, body);
+    const dialG = S("g", {}, body);
+    S("circle", { cx: 565, cy: 1212, r: 15, fill: C.cream }, dialG);
+    S("rect", { x: 563, y: 1198, width: 4, height: 13, rx: 2, fill: C.night }, dialG);
+    const dialDot = S("circle", { r: 7, fill: "#fff" }, body);
+    S("rect", { x: 576, y: 1270, width: 28, height: 18, rx: 5, fill: C.mist }, body);
+    const acLed = S("circle", { cx: 590, cy: 1258, r: 6, fill: C.mist }, body);
+    const acTxt = S("text", { x: 590, y: 1284, "text-anchor": "middle", fill: C.night, ...font(11, 900) }, body); acTxt.textContent = "A/C";
+    // flaque de sueur (`puddle_at`, `puddle_x`, `puddle_y`) : s'étale sous le personnage
+    const puddle = S("ellipse", { cx: sh.puddle_x ?? 330, cy: sh.puddle_y ?? 1604, rx: 0, ry: 0, fill: C.cold, opacity: 0.75 }, g);
+    // compartiment moteur en coupe, cloison, radiateur avant
+    S("path", { d: "M778 1172 L990 1198 C1018 1204 1030 1218 1030 1242 L1030 1350 L778 1350 Z", fill: C.night2 }, body);
+    S("path", { d: "M778 1172 L990 1198 C1018 1204 1030 1218 1030 1242 L1030 1350", fill: "none", stroke: C.night, "stroke-width": 5, "stroke-dasharray": "16 10", opacity: 0.55 }, body);
+    S("rect", { x: 760, y: 1150, width: 18, height: 200, fill: C.slate2 }, body);   // cloison (tablier)
+    S("rect", { x: 1006, y: 1224, width: 16, height: 112, rx: 4, fill: C.slate2 }, body);
+    for (let k = 0; k < 7; k++) S("rect", { x: 1006, y: 1232 + k * 15, width: 16, height: 4, fill: C.night, opacity: 0.5 }, body);
+    const engG = S("g", {}, body);
+    const block = S("rect", { x: 822, y: 1222, width: 150, height: 108, rx: 14, fill: C.cream2 }, engG);
+    S("rect", { x: 822, y: 1300, width: 150, height: 30, rx: 12, fill: "#000", opacity: 0.18 }, engG);
+    const pistons = [0, 1, 2, 3].map((k) => S("rect", { x: 834 + k * 34, y: 1206, width: 24, height: 26, rx: 5, fill: C.slate2 }, engG));
+    // durites moteur ↔ radiateur de chauffage (aller en haut, retour en bas) : fond sombre + tirets qui circulent
+    const HOSES = ["M822 1244 C790 1244 786 1208 746 1208", "M746 1244 C786 1244 790 1300 822 1300"];
+    for (const d of HOSES) S("path", { d, fill: "none", stroke: C.slate2, "stroke-width": 16, "stroke-linecap": "round" }, body);
+    const flows = HOSES.map((d, k) => S("path", { d, fill: "none", stroke: k ? "#FFB27A" : C.orange, "stroke-width": 8, "stroke-linecap": "round", "stroke-dasharray": "14 16", opacity: 0 }, body));
+    // vagues de chaleur : du moteur vers le haut, de la bouche vers le siège
+    const engWaves = [0, 1, 2].map(() => S("path", { fill: "none", stroke: C.orange, "stroke-width": 7, "stroke-linecap": "round" }, body));
+    const ventWaves = [0, 1, 2].map(() => S("path", { fill: "none", stroke: C.orange, "stroke-width": 9, "stroke-linecap": "round" }, carG));
+    // vapeur : bouffées qui montent droit du compartiment moteur (sans recouvrir l'habitacle)
+    const puffs = Array.from({ length: 9 }, (_, i) => S("circle", { r: 0, fill: C.cream }, carG));
+    // roues
+    const wheels = [270, 850].map((cx) => {
+      const w = S("g", {}, carG);
+      S("circle", { cx, cy: 1390, r: 70, fill: "#121A28" }, w);
+      S("circle", { cx, cy: 1390, r: 42, fill: C.mist }, w);
+      const spokes = S("g", {}, w);
+      for (let k = 0; k < 5; k++) S("rect", { x: cx - 6, y: 1354, width: 12, height: 34, rx: 5, fill: C.slate, transform: `rotate(${k * 72} ${cx} 1390)` }, spokes);
+      S("circle", { cx, cy: 1390, r: 11, fill: C.cream2 }, w);
+      return { spokes, cx };
+    });
+    // thermomètre au-dessus du moteur
+    const gauge = S("g", { opacity: sh.gauge === false ? 0 : 1 }, carG);
+    S("rect", { x: 878, y: 1010, width: 36, height: 130, rx: 18, fill: C.cream, stroke: C.night, "stroke-width": 6 }, gauge);
+    S("circle", { cx: 896, cy: 1150, r: 30, fill: C.cream, stroke: C.night, "stroke-width": 6 }, gauge);
+    const gBulb = S("circle", { cx: 896, cy: 1150, r: 20, fill: C.cold }, gauge);
+    const gFill = S("rect", { x: 888, y: 1030, width: 16, height: 110, rx: 8, fill: C.cold }, gauge);
+    for (let k = 0; k < 4; k++) S("rect", { x: 914, y: 1036 + k * 26, width: 14, height: 5, rx: 2, fill: C.night }, gauge);
+    const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.cream, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
+    const t0 = sh.at;
+    const tempCol = (T) => (T <= 1 ? mix(C.cold, C.cream2, T) : mix(C.cream2, C.orange, T - 1));
+    return (t) => {
+      const T = kf(sh.temp, t, "v", 1.6);
+      const off = sh.engine_off_at != null ? prog(t, sh.engine_off_at, 0.5) : 0, run = 1 - off;
+      const flow = (sh.flow_at != null ? prog(t, sh.flow_at, 0.5) : 0) * run;
+      const coreHot = sh.flow_at != null ? prog(t, sh.flow_at + 0.1, 0.7) : 0;
+      const blow = sh.blow ? kf(sh.blow, t, "v", 0) : coreHot * run;
+      const dist = sh.moving === false ? 0 : travel(t - t0, { speed: sh.speed ?? 300, brake_at: sh.stop_at != null ? sh.stop_at - t0 : null, dec: sh.dec || 260 });
+      dec.tick(t, dist);
+      dashes.setAttribute("transform", `translate(${-(dist % 180)} 0)`);
+      const moving = sh.moving === false ? 0 : sh.stop_at != null && t > sh.stop_at + (sh.speed ?? 300) / (sh.dec || 260) ? 0 : 1;
+      const vib = run * (Math.sin(t * 90) * 1.5 + (moving ? Math.sin(t * 13) * 2 : 0));
+      body.setAttribute("transform", `translate(0 ${vib})`);
+      for (const w of wheels) w.spokes.setAttribute("transform", `rotate(${(dist / 70) * 57.3} ${w.cx} 1390)`);
+      block.setAttribute("fill", tempCol(T));
+      pistons.forEach((p, k) => p.setAttribute("y", 1202 + Math.sin(t * 28 + k * 1.6) * 7 * run));
+      flows.forEach((f, k) => { f.setAttribute("opacity", flow); f.setAttribute("stroke-dashoffset", -t * 140); });
+      coreBox.setAttribute("fill", mix(C.slate2, C.orange, coreHot * clamp(T - 0.8)));
+      const dial = kf(sh.dial, t, "v", 1);
+      dialG.setAttribute("transform", `rotate(${-120 + 240 * dial} 565 1212)`);
+      const th = (210 - 240 * dial) * Math.PI / 180;   // repère sur l'arc : bleu (bas gauche) → rouge (bas droite) par le haut
+      dialDot.setAttribute("cx", 565 + 28 * Math.cos(th)); dialDot.setAttribute("cy", 1212 - 28 * Math.sin(th));
+      dialDot.setAttribute("fill", mix(C.cold, C.orange, dial));
+      const pu = sh.puddle_at != null ? prog(t, sh.puddle_at, 2.5, ease.out) : 0;
+      puddle.setAttribute("rx", 150 * pu); puddle.setAttribute("ry", 22 * pu);
+      const ac = sh.ac_on ? 1 - (sh.ac_off_at != null ? prog(t, sh.ac_off_at, 0.15) : 0) : 0;
+      acLed.setAttribute("fill", mix(C.mist, "#7CF2A0", ac));
+      const heat = clamp((T - 1.3) / 0.7);
+      engWaves.forEach((w, k) => {
+        const x = 850 + k * 40, ph = (t * 1.5 + k * 0.33) % 1;
+        let d = `M${x} ${1196 - ph * 60}`;
+        for (let j = 1; j <= 5; j++) d += ` L${x + Math.sin(j * 1.4 + t * 6 + k) * 7} ${1196 - ph * 60 - j * 12}`;
+        w.setAttribute("d", d); w.setAttribute("opacity", heat * (1 - ph) * 0.9 * (sh.gauge === false ? 1 : 0.6));
+      });
+      ventWaves.forEach((w, k) => {   // de la bouche (630, 1158) vers le visage du siège (≈ 470, 1110)
+        const ph = (t * 1.3 + k * 0.33) % 1, x0 = 628 - ph * 150, y0 = 1150 - k * 22 - ph * 30;
+        let d = `M${x0} ${y0}`;
+        for (let j = 1; j <= 5; j++) d += ` L${x0 - j * 16} ${y0 + Math.sin(j * 1.5 + t * 7 + k) * 8}`;
+        w.setAttribute("d", d); w.setAttribute("opacity", blow * Math.sin(ph * Math.PI) * 0.95);
+      });
+      const st = sh.steam ? kf(sh.steam, t, "v", 0) : clamp((T - 1.5) / 0.5);
+      puffs.forEach((pf, i) => { const ph = (t * 0.7 + i / 9) % 1, x = 840 + ((i * 37) % 150) - ph * (moving ? 50 : 8);
+        pf.setAttribute("cx", x + Math.sin(t * 2 + i) * 8); pf.setAttribute("cy", 1196 - ph * 190); pf.setAttribute("r", 12 + ph * 30);
+        pf.setAttribute("opacity", st * 0.6 * Math.sin(ph * Math.PI)); });
+      const gv = clamp(T / 2);
+      gFill.setAttribute("y", 1140 - 110 * gv); gFill.setAttribute("height", 110 * gv);
+      const gc = T <= 1 ? C.cold : mix(C.cold, C.orange, clamp(T - 1));
+      gFill.setAttribute("fill", gc); gBulb.setAttribute("fill", gc);
+      lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
+    };
+  }
+
+  const KINDS = { heater, split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
