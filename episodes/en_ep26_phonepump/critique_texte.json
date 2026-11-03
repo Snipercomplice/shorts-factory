@@ -1,0 +1,50 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "retenu": "Static electricity from sliding into your car causes pump fires.",
+ "question_accroche": "Why would my phone affect the gas pump?",
+ "accroche": "You tuck your phone away before you start pumping gas.",
+ "non_examine": [
+  "exact timing of the raccoon animation",
+  "audio mixing and voice tone"
+ ],
+ "ecart_reference": "Top viral shorts use an immediate interactive prompt or visual shock in the first 2 seconds to force a reaction.",
+ "prevision": {
+  "pct_regarde": 52,
+  "partages_pm": 1.2
+ },
+ "idees": [
+  "phone does not cause pump fires",
+  "static electricity from seats causes pump fires",
+  "stay out of the car while pumping"
+ ],
+ "p0": [
+  {
+   "plan": 3,
+   "probleme": "The sentence gives a second complex topic and statistic instead of keeping the single focus on the static risk.",
+   "correction": "Instead, static electricity causes almost two hundred pump fires.",
+   "cible": "texte"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 2,
+   "probleme": "Sliding back into the car lacks a strong visual trigger for the viewer in a hurry.",
+   "correction": "Then you slide back into the warm car while the fuel flows.",
+   "cible": "texte"
+  }
+ ],
+ "manques": [],
+ "points_forts": [
+  "Strong visual impact image specified with the raccoon",
+  "Clear and actionable ending instruction",
+  "Good relatable everyday setting"
+ ],
+ "_meta": {
+  "modele": "gemini-3.5-flash-lite",
+  "media": "script.json",
+  "secondes": 8.0,
+  "tokens_gemini": 2388,
+  "date": "2026-11-03T07:14:40Z"
+ }
+}

@@ -1,0 +1,453 @@
+{
+ "id": "en_ep27_wrongfuel",
+ "title": "Put gas in a diesel? Don't turn the key",
+ "day": true,
+ "fil_rouge": "la clé : tournée à 0 s (fumée noire au visage), le moteur qui chauffe orange, la clé qu'on ne tourne plus à la fin",
+ "nouveaute": "premier mauvais carburant : le raton prend la fumée noire du pot au coucher du soleil, et le moteur en coupe vire à l'orange quand l'essence lave l'huile de la pompe",
+ "indicateur": {
+  "type": "watch",
+  "at": 0,
+  "out": "fin-0.2",
+  "keys": [
+   {
+    "at": 0,
+    "x": 230,
+    "y": 360,
+    "s": 0.8
+   }
+  ],
+  "runs": [
+   {
+    "at": 0,
+    "from": 0,
+    "to": 0,
+    "dur": 0.05,
+    "ok": false,
+    "label": "KEY = $?"
+   },
+   {
+    "at": "source:thousands",
+    "from": 0,
+    "to": 0,
+    "dur": 0.3,
+    "ok": false,
+    "label": "$ THOUSANDS"
+   },
+   {
+    "at": "ligne:never",
+    "from": 0,
+    "to": 0,
+    "dur": 0.3,
+    "ok": true,
+    "label": "NO KEY"
+   }
+  ],
+  "hide": [
+   [
+    "scene-0.1",
+    "mecanisme-0.1"
+   ]
+  ]
+ },
+ "notes": [
+  {
+   "at": 0,
+   "out": "hook:thousands",
+   "text": "GAS IN A DIESEL?",
+   "ink": "orange",
+   "x": 540,
+   "y": 560,
+   "size": 64,
+   "plate": true
+  },
+  {
+   "at": "mecanisme:pump",
+   "out": "mecanisme:gas-0.15",
+   "text": "GAS IN A DIESEL",
+   "ink": "orange",
+   "x": 540,
+   "y": 600,
+   "size": 62,
+   "plate": true
+  },
+  {
+   "at": "mecanisme:washes",
+   "out": "source-0.15",
+   "text": "NO OIL = METAL ON METAL",
+   "ink": "orange",
+   "x": 540,
+   "y": 600,
+   "size": 56,
+   "plate": true
+  },
+  {
+   "at": "source:thousands",
+   "out": "ligne-0.15",
+   "text": "$ THOUSANDS",
+   "ink": "orange",
+   "x": 540,
+   "y": 600,
+   "size": 70,
+   "plate": true
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "WITH WRONG FUEL,\nNEVER TURN THE KEY.",
+  "after": 0.3,
+  "dur": 1.8
+ },
+ "son": {
+  "music": {
+   "file": "music_mk270_shark_thank_44-89s",
+   "peak_in_file": 18
+  },
+  "pic": "source:thousands",
+  "silence_before_pic": true,
+  "ambiance": {
+   "file": "amb_city_light_traffic",
+   "gain": 0.04
+  }
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "street",
+   "phrase": "hook",
+   "fil": true,
+   "decor": "sunset",
+   "car_x": 400,
+   "verbe": "le raton fier derrière la voiture diesel ; sur « key » le moteur démarre et une bouffée noire du pot lui arrive au visage",
+   "lights_at": "hook:key",
+   "smoke_at": "hook:key",
+   "perso": {
+    "in_scene": true,
+    "at": 0,
+    "x": 330,
+    "y": 1430,
+    "s": 0.42,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "hips"
+     }
+    ],
+    "actions": [
+     {
+      "at": "hook:key",
+      "action": "smoke"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 420,
+     "y": 1240,
+     "s": 1.5
+    },
+    {
+     "at": "hook:key",
+     "x": 400,
+     "y": 1260,
+     "s": 1.75,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "at": "hook:costs-0.1",
+   "scene": "cutaway",
+   "phrase": "hook",
+   "fil": true,
+   "verbe": "sous le capot, le moteur vire à l'orange : ça coûte cher ; le raton en médaillon panique",
+   "cut_at": 0,
+   "temp": [
+    {
+     "at": 0,
+     "v": 1
+    },
+    {
+     "at": "hook:thousands",
+     "v": 2
+    }
+   ],
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "panic"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 830,
+     "y": 1140,
+     "s": 1.6
+    },
+    {
+     "at": "hook:thousands",
+     "x": 840,
+     "y": 1130,
+     "s": 1.9,
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "at": "scene-0.1",
+   "scene": "road",
+   "phrase": "scene",
+   "fil": true,
+   "decor": "sunset",
+   "speed": 250,
+   "verbe": "la voiture roule tout doucement vers le garage ; le raton en médaillon, sûr de lui",
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "yes"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1050,
+     "s": 1.0
+    },
+    {
+     "at": "scene:shop",
+     "x": 520,
+     "y": 1080,
+     "s": 1.15,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "at": "mecanisme-0.1",
+   "scene": "station",
+   "phrase": "mecanisme",
+   "fil": true,
+   "decor": "sunset",
+   "verbe": "retour à la pompe : le pistolet essence dans le diesel, le compteur tourne ; le raton montre le pistolet",
+   "nozzle_at": 0,
+   "flow_at": 0.1,
+   "price_rate": 1.2,
+   "level": [
+    {
+     "at": 0,
+     "v": 0.7
+    }
+   ],
+   "perso": {
+    "in_scene": true,
+    "at": 0,
+    "x": 600,
+    "y": 1200,
+    "s": 0.37,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "point",
+      "dir": "left"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 980,
+     "s": 1.05
+    },
+    {
+     "at": "mecanisme:pump",
+     "x": 500,
+     "y": 990,
+     "s": 1.1,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "mecanisme:gas-0.1",
+   "scene": "cutaway",
+   "phrase": "mecanisme",
+   "fil": true,
+   "tint": "warm",
+   "verbe": "le moteur passe du neutre au rouge-orange : l'essence a lavé l'huile, le métal frotte ; le raton en médaillon serre les dents",
+   "cut_at": 0,
+   "temp": [
+    {
+     "at": 0,
+     "v": 1
+    },
+    {
+     "at": "mecanisme:washes",
+     "v": 2
+    }
+   ],
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "grit"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 800,
+     "y": 1160,
+     "s": 1.4
+    },
+    {
+     "at": "mecanisme:away",
+     "x": 830,
+     "y": 1140,
+     "s": 1.7,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "source-0.1",
+   "scene": "street",
+   "phrase": "source",
+   "fil": true,
+   "decor": "sunset",
+   "car_x": 400,
+   "verbe": "la voiture garée fume orange (la chaleur perdue) ; le raton derrière, en sueur, devant la facture",
+   "hot_at": 0,
+   "perso": {
+    "in_scene": true,
+    "at": 0,
+    "x": 330,
+    "y": 1430,
+    "s": 0.42,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "think"
+     }
+    ],
+    "actions": [
+     {
+      "at": "source:thousands",
+      "action": "sweat"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 1150,
+     "s": 1.0
+    },
+    {
+     "at": "source:thousands",
+     "x": 450,
+     "y": 1220,
+     "s": 1.3,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": "ligne-0.1",
+   "scene": "personnage",
+   "phrase": "ligne",
+   "paper": true,
+   "verbe": "le raton plein cadre, noirci, secoue la tête : bulle NO KEY",
+   "poses": [
+    {
+     "at": 0,
+     "pose": "no"
+    },
+    {
+     "at": "ligne:key",
+     "pose": "wrench"
+    }
+   ],
+   "bubble": [
+    {
+     "at": "ligne:never",
+     "out": "fin-0.15",
+     "text": "NO KEY!"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.0
+    },
+    {
+     "at": "ligne:never",
+     "x": 540,
+     "y": 920,
+     "s": 1.12,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "fin-0.1",
+   "scene": "station",
+   "phrase": "fin",
+   "fil": true,
+   "decor": "sunset",
+   "verbe": "boucle : même pompe, le raton propre tend son téléphone (envoie-le)",
+   "nozzle_at": 0,
+   "flow_at": 0,
+   "price_rate": 1.2,
+   "level": [
+    {
+     "at": 0,
+     "v": 0.6
+    }
+   ],
+   "perso": {
+    "in_scene": true,
+    "at": 0,
+    "x": 600,
+    "y": 1200,
+    "s": 0.37,
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": "fin:Send",
+      "pose": "send"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 520,
+     "y": 1000,
+     "s": 1.2
+    },
+    {
+     "at": "fin:diesel",
+     "x": 540,
+     "y": 1020,
+     "s": 1.3,
+     "dur": 0.8
+    }
+   ]
+  }
+ ]
+}

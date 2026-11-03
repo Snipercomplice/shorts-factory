@@ -1,0 +1,99 @@
+{
+ "ok": true,
+ "note_sur_10": 8,
+ "lecture_sans_son": "Using a mobile phone while pumping gas does not cause fires, but getting back into your car can build static electricity and cause sparks, so you should stay outside.",
+ "meme_message": true,
+ "non_examine": [
+  "sound",
+  "motion between frames",
+  "exact timing and animation dynamics"
+ ],
+ "ecart_reference": "none known",
+ "prevision": {
+  "pct_regarde": 58,
+  "partages_pm": 2.1
+ },
+ "p0": [],
+ "p1": [
+  {
+   "plan": 4,
+   "probleme": "Le cadre montre le personnage s'asseyant dans la voiture pendant le remplissage, ce qui illustre le comportement à risque avant même que la voix n'explique le danger de l'électricité statique.",
+   "correction": "Ajouter un repère textuel ou visuel préventif pour contextualiser l'action comme le mauvais comportement à éviter.",
+   "cible": "decoupage"
+  }
+ ],
+ "manques": [],
+ "points_forts": [
+  "La lecture sans le son transmet parfaitement le message global du script",
+  "La distinction entre le mythe du téléphone et la réalité de l'électricité statique est bien restituée visuellement"
+ ],
+ "lecture_images": {
+  "frames": [
+   {
+    "n": 1,
+    "voit": "an animated raccoon character standing near a gas pump and a car, with text asking PHONE = PUMP FIRE?",
+    "affirme": "using a phone might cause a pump fire"
+   },
+   {
+    "n": 2,
+    "voit": "the character looking shocked with smoke, and text before you start",
+    "affirme": "something dangerous happens before you start"
+   },
+   {
+    "n": 3,
+    "voit": "the character pumping gas into the car",
+    "affirme": "you pump gas"
+   },
+   {
+    "n": 4,
+    "voit": "the character sitting inside the car",
+    "affirme": "you can sit in the car while pumping gas"
+   },
+   {
+    "n": 5,
+    "voit": "the character looking confused with text saying 0 fires from phones",
+    "affirme": "phones have caused zero fires"
+   },
+   {
+    "n": 6,
+    "voit": "the character looking panicked with text about static fires",
+    "affirme": "static electricity causes hundreds of fires"
+   },
+   {
+    "n": 7,
+    "voit": "the character sitting inside the car seat looking troubled",
+    "affirme": "sitting on the car seat builds static electricity"
+   },
+   {
+    "n": 8,
+    "voit": "the character looking shocked with soot on its face from a spark",
+    "affirme": "static sparks cause danger at the pump"
+   },
+   {
+    "n": 9,
+    "voit": "the character giving advice to stay out of the car",
+    "affirme": "you should stay out of the car while pumping"
+   },
+   {
+    "n": 10,
+    "voit": "the character smiling while holding a phone next to the car",
+    "affirme": "holding a phone while pumping gas is safe"
+   }
+  ],
+  "message_global": "Using a mobile phone while pumping gas does not cause fires, but getting back into your car can build static electricity and cause sparks, so you should stay outside.",
+  "affirmations": [
+   "using a phone near a gas pump causes zero fires",
+   "static electricity causes around two hundred fires at gas pumps",
+   "sitting inside the car while pumping gas builds up static charge",
+   "static sparks can cause accidents at the gas pump",
+   "you should stay outside the car while pumping gas"
+  ]
+ },
+ "_meta": {
+  "modele": "gemini-3.5-flash-lite+gemini-3.5-flash-lite",
+  "media": "build/en_ep26_phonepump/planche/ (10 images, sans script)",
+  "secondes": 14.0,
+  "tokens_gemini": 13717,
+  "date": "2026-11-03T06:59:00Z"
+ }
+}

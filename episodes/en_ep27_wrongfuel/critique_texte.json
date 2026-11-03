@@ -1,0 +1,50 @@
+{
+ "ok": false,
+ "note_sur_10": 6.5,
+ "retenu": "Putting gas in a diesel car and turning the key destroys the pump.",
+ "question_accroche": "How much does it cost if I put gas in my diesel?",
+ "accroche": "Put gas in your diesel, and one turn of the key costs you thousands.",
+ "non_examine": [
+  "sound quality and voice pacing",
+  "exact synchronization of the flat2d smoke animation at 0s"
+ ],
+ "ecart_reference": "Top viral short-form car creators show a split-screen mechanic reaction or dashboard viewpoint at 0s to instantly ground the stakes.",
+ "prevision": {
+  "pct_regarde": 52,
+  "partages_pm": 2.1
+ },
+ "idees": [
+  "gas washes away diesel oil",
+  "turning the key with gas destroys the pump",
+  "repair costs thousands"
+ ],
+ "p0": [
+  {
+   "plan": 2,
+   "probleme": "The scene sentence describes a speculative action rather than an immediate visual consequence or loss required by C5.",
+   "correction": "You think you can just drive it slowly to the shop, but the pump is already destroying itself.",
+   "cible": "texte"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 6,
+   "probleme": "The ending CTA relies on the viewer to share without emphasizing the specific value for the recipient.",
+   "correction": "Send this to someone driving a diesel before they make this mistake.",
+   "cible": "texte"
+  }
+ ],
+ "manques": [],
+ "points_forts": [
+  "Strong and clear hook with a direct financial loss",
+  "Simple one-mechanism explanation",
+  "Clear actionable closing statement"
+ ],
+ "_meta": {
+  "modele": "gemini-3.5-flash-lite",
+  "media": "script.json",
+  "secondes": 3.5,
+  "tokens_gemini": 2758,
+  "date": "2026-11-03T07:01:03Z"
+ }
+}

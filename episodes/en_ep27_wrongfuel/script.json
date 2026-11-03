@@ -1,0 +1,61 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur"
+ },
+ "voice_style": "conteur",
+ "style": "flat2d : station-service (le raton remplit fièrement un diesel au pistolet essence), puis rue : il tourne la clé et prend la fumée noire du pot au visage (smoke) ; moteur en coupe qui chauffe orange (métal contre métal)",
+ "title": "Put gas in a diesel? Don't turn the key",
+ "essai": "personnage",
+ "accroche_variante": "A",
+ "sujet_file": "wrongfuel",
+ "type": "usure_voiture",
+ "emotion": "inquiétude",
+ "moteur": "protéger un proche",
+ "fin": "explicite",
+ "ligne_cle": "With wrong fuel, never turn the key.",
+ "image_choc": "dès 0 s, le raton derrière la voiture diesel : la clé tournée, une bouffée noire du pot lui arrive au visage (smoke), suie",
+ "objection": "« Just drive it slow to the shop, it'll burn off! » Réponse dans la vidéo : la 2e phrase joue ce réflexe, la suite montre que le moindre tour de clé envoie l'essence dans la pompe.",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Put gas in your diesel, and one turn of the key costs you thousands."
+  },
+  {
+   "key": "scene",
+   "text": "You figure you'll just drive it slowly to the shop."
+  },
+  {
+   "key": "mecanisme",
+   "text": "But diesel itself oils the pump, and gas washes that oil away."
+  },
+  {
+   "key": "source",
+   "text": "Delphi, who builds these pumps, warns the repair bill runs into the thousands."
+  },
+  {
+   "key": "ligne",
+   "text": "With wrong fuel, never turn the key."
+  },
+  {
+   "key": "fin",
+   "text": "Send this to someone who just bought a diesel."
+  }
+ ],
+ "facts": [
+  "« your diesel pump is oiled by the diesel fuel itself » / « Gas strips that oil away, metal grinds on metal » : Delphi (fabricant de systèmes d'injection diesel), « What to do if you put the wrong fuel in your car » (https://www.delphiautoparts.com/resource-center/article/what-to-do-if-you-put-the-wrong-fuel-in-your-car) : le gazole lubrifie la pompe ; « Gasoline, however, works in reverse reducing the lubrication and creating friction between the key system components ». Vérifié le 3/11.",
+  "« one turn of the key » / « never turn the key » : même page Delphi : « NEVER turn the ignition as this will pump fuel through the system. »",
+  "« the repair bill runs into the thousands » : même page Delphi : « With a possible repair bill running into the thousands » (pompe, filtre, injecteurs, tuyaux, rampe, voire moteur).",
+  "Juge sujet 3/11 : OK 9,5/10, grille S3 E3 D3 I3 H3 = 12 ; file sujets wrongfuel 13."
+ ],
+ "exceptions": "Si le moteur a déjà tourné, l'arrêter dès que possible et ne plus le redémarrer ; une très petite quantité d'essence n'abîme pas toujours la pompe, mais seul un garage peut le dire après vidange du réservoir. Le contraire (gazole dans une voiture essence) se passe autrement : le pistolet diesel, plus gros, entre mal dans un réservoir essence.",
+ "hooks": [
+  "Put gas in your diesel, and one turn of the key costs you thousands.",
+  "Never do this one thing after you put gas in a diesel.",
+  "Driving gently to the shop won't save a diesel full of gas."
+ ],
+ "description_question": "Would you have started the car to drive it to the shop? Yes or no?",
+ "notes_montage": "0 s rue : le raton derrière le pot, fumée noire au visage (smoke) au mot key ; note GAS IN A DIESEL? at 0. Station : pistolet GAS dans le diesel, raton fier. Mécanisme : moteur en coupe (cutaway) qui chauffe orange. Source : $ THOUSANDS. Ligne : personnage plein cadre bulle DON'T. Fin : send."
+}
