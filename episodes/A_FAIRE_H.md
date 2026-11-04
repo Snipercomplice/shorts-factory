@@ -13,4 +13,3 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Répondre « ok #30 » (partage + fin « send it to someone »), fil « Rendre les épisodes partageables »
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
-- Registre R&D #121 : choisir A (delta quotidien de la routine), B (fenêtre H+24 dans analyste.py), C (âge réel dans stats_reels.py) — fil « Automatiser le registre R&D commun avec GPT »
