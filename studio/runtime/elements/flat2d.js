@@ -2590,7 +2590,161 @@
     };
   }
 
-  const KINDS = { thread, heater, split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
+  // ---- `friction` : soudage par friction rotatif (4/11, ép. 30), d'après l'épreuve brute v2.1
+  // (/mnt/project-files/videos/epreuves/friction/friction_v2_1.html). Barre du haut (acier bleu) dans un mandrin qui
+  // tourne, barre du bas (acier crème) serrée ; joint à (540, 960). Heures ABSOLUES, identiques sur tous les plans du
+  // procédé (l'état se recalcule depuis t) ; les plans ne changent que la caméra. Tout est redessiné à chaque image.
+  function friction(g, sh) {
+    const CX = 540, R = 150, YI = 960, BOT = 1560, id = "fr" + (++gid);
+    const K = { top: "#8FA3B8", topD: "#5E7287", bot: "#D9D4C7", botD: "#A9A397", ox: "#2A2118", ink: C.night, jaw: "#3F4A57", jawD: "#2A323C", gray: "#6E6A63" };
+    const seg = (t, a, b) => (a == null ? 0 : clamp((t - a) / (b - a)));
+    const ez = (u) => ease.io(clamp(u));
+    const hash = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+    const mix = (a, b, u) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+      return "#" + pa.map((v, i) => Math.round(lerp(v, pb[i], clamp(u))).toString(16).padStart(2, "0")).join(""); };
+    const hot = (T) => T < 0.33 ? mix("#5A1408", "#C0280E", T / 0.33) : T < 0.66 ? mix("#C0280E", "#FF6B1A", (T - 0.33) / 0.33) : mix("#FF6B1A", "#FFE08A", (T - 0.66) / 0.34);
+    // heures (absolues) ; `start: "hot"` (défaut) = on entre dans l'action, joint déjà jaune, bourrelet naissant
+    const hotStart = (sh.start || "hot") === "hot";
+    const g0 = sh.grow_at, g1 = sh.grow_end_at ?? (g0 != null ? g0 + 2.4 : null);
+    const d0 = sh.dirt_at ?? g0, d1 = sh.dirt_end_at ?? (d0 != null ? d0 + 1.8 : null);
+    const stop = sh.stop_at, forge = sh.forge_at, cool = sh.cool_at, cut = sh.cut_at, lathe = sh.lathe_at, valve = sh.valve_at, engine = sh.engine_at;
+    const st = (t) => {
+      const o = {};
+      const fg = forge != null ? ez(seg(t, forge, forge + 0.35)) : 0, cl = cool != null ? ez(seg(t, cool, cool + 1.7)) : 0;
+      const gr = g0 != null ? ez(seg(t, g0, g1)) : 0;
+      o.T = (hotStart ? 0.95 : 0) * (1 - cl) + 0.05 * fg * (1 - cl);
+      o.flash = (lerp(hotStart ? 0.25 : 0, 1, gr)) * (1 + 0.5 * fg);
+      o.burn = 70 * gr + 55 * fg;
+      o.oxide = 1 - (d0 != null ? ez(seg(t, d0, d0 + 1.6)) : 0);
+      const stopU = stop != null ? seg(t, stop, stop + 0.4) : 0, tStop = stop ?? 1e9;
+      o.ang = (Math.min(t, tStop) * 11) + (t > tStop ? 11 * 0.4 * (stopU - stopU * stopU / 2) : 0);
+      o.spinning = t < tStop + 0.4;
+      o.flow = (g0 != null && t >= g0 && t < tStop + 0.2) ? 1 : 0;
+      o.burst = forge != null && t >= forge && t < forge + 0.5 ? 1 - seg(t, forge, forge + 0.5) : 0;
+      o.shake = o.spinning && t < tStop ? Math.sin(t * 61) * 2.2 : (forge != null && t > forge && t < forge + 0.4) ? Math.sin(t * 95) * 9 : 0;
+      o.section = cut == null ? 0 : t < cut + 0.6 ? seg(t, cut, cut + 0.6) : (lathe != null && t >= lathe - 0.5) ? 1 - seg(t, lathe - 0.5, lathe) : 1;
+      o.lathe = lathe != null ? seg(t, lathe + 0.1, lathe + 1.8) : 0;
+      o.morph = valve != null ? ez(seg(t, valve, valve + 1.8)) : 0;
+      o.engine = engine != null ? ez(seg(t, engine, engine + 1.0)) : 0;
+      return o;
+    };
+    // décor : atelier sombre (mur à panneau perforé), bâti de la machine
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: sh.day ? "#C9D3DF" : C.night2 }, g);
+    const peg = S("g", { opacity: 0.35 }, g);
+    for (let x = -380; x < 1460; x += 48) for (let y = -560; y < 1900; y += 48) S("circle", { cx: x, cy: y, r: 4, fill: C.night }, peg);
+    const dyn = S("g", {}, g);
+    const bar = (x0, x1, y0, y1, f, d) => `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="${f}"/>` +
+      `<rect x="${x0}" y="${y0}" width="${(x1 - x0) * 0.18}" height="${y1 - y0}" fill="${d}" opacity=".55"/>` +
+      `<rect x="${x1 - (x1 - x0) * 0.22}" y="${y0}" width="${(x1 - x0) * 0.22}" height="${y1 - y0}" fill="${d}" opacity=".75"/>` +
+      `<rect x="${x0 + (x1 - x0) * 0.3}" y="${y0}" width="${(x1 - x0) * 0.08}" height="${y1 - y0}" fill="#fff" opacity=".18"/>`;
+    const stripes = (y0, y1, ang) => { let s = ""; for (let k = 0; k < 8; k++) { const ph = ang + k * Math.PI / 4, cz = Math.cos(ph); if (cz <= 0.05) continue;
+      const x = CX + R * Math.sin(ph), w = 8 + 22 * cz; s += `<rect x="${x - w / 2}" y="${y0}" width="${w}" height="${y1 - y0}" fill="${k % 2 ? "#0B1119" : "#fff"}" opacity="${(k % 2 ? 0.3 : 0.24) * cz}"/>`; } return s; };
+    const machine = (topY, ang) => {
+      let s = `<rect x="${CX - 330}" y="-700" width="660" height="${topY - 170 + 700}" fill="${C.slate2}"/>`;
+      s += `<rect x="${CX - 260}" y="${topY - 170}" width="520" height="150" rx="18" fill="${K.jaw}"/><rect x="${CX - 260}" y="${topY - 170}" width="520" height="30" rx="14" fill="${K.jawD}"/>`;
+      for (let k = 0; k < 3; k++) { const ph = ang + k * 2 * Math.PI / 3, cz = Math.cos(ph); if (cz < 0) continue;
+        s += `<rect x="${CX + 200 * Math.sin(ph) - 30}" y="${topY - 30}" width="60" height="80" rx="8" fill="${mix(K.jawD, "#6B7785", cz)}"/>`; }
+      s += `<rect x="${CX - 250}" y="${BOT - 10}" width="500" height="150" rx="18" fill="${K.jaw}"/><rect x="${CX - 420}" y="${BOT + 130}" width="840" height="900" fill="${C.slate2}"/>`;
+      s += `<rect x="${CX - R - 70}" y="${BOT - 160}" width="62" height="160" rx="8" fill="${K.jawD}"/><rect x="${CX + R + 8}" y="${BOT - 160}" width="62" height="160" rx="8" fill="${K.jawD}"/>`;
+      return s; };
+    const heat = (o) => { if (o.T <= 0.01) return ""; const c = hot(o.T);
+      return `<defs><linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset=".5" stop-color="${c}" stop-opacity="${0.35 + 0.6 * o.T}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>` +
+        `<radialGradient id="${id}g"><stop offset="0" stop-color="${c}" stop-opacity="${0.5 * o.T}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>` +
+        `<ellipse cx="${CX}" cy="${YI}" rx="${R + 220 * o.T}" ry="270" fill="url(#${id}g)"/><rect x="${CX - R}" y="${YI - 190}" width="${2 * R}" height="380" fill="url(#${id}h)"/>`; };
+    const collar = (o) => { const f = o.flash * (1 - o.lathe); if (f <= 0.01) return "";
+      const w = 62 * f, h = 58 * f + 3, c = o.T > 0.06 ? hot(Math.min(1, o.T * 1.05)) : mix("#5A1408", K.gray, (0.06 - o.T) / 0.06), cD = mix(c, "#000000", 0.12);
+      let s = "";
+      for (const sg of [-1, 1]) {
+        let d = `M${CX - R},${YI + sg * (2 * h + 12 * f)} C${CX - R - w * 0.1},${YI + sg * 2.4 * h} ${CX - R - w * 1.35},${YI + sg * 2.0 * h} ${CX - R - w},${YI + sg * 0.9 * h} `;
+        d += `C${CX - R - w * 0.95},${YI + sg * 0.3 * h} ${CX - R - w * 0.55},${YI} ${CX - R * 0.6},${YI} L${CX + R * 0.6},${YI} C${CX + R + w * 0.55},${YI} ${CX + R + w * 0.95},${YI + sg * 0.3 * h} ${CX + R + w},${YI + sg * 0.9 * h} `;
+        d += `C${CX + R + w * 1.35},${YI + sg * 2.0 * h} ${CX + R + w * 0.1},${YI + sg * 2.4 * h} ${CX + R},${YI + sg * (2 * h + 12 * f)} Z`;
+        s += `<path d="${d}" fill="${sg < 0 ? c : cD}"/>`;
+        for (let k = 0; k < 7; k++) { const a = hash(k + sg * 31 + 700), b = hash(k + sg * 17 + 800), side = k % 2 ? -1 : 1;
+          s += `<ellipse cx="${CX + side * (R + w * (0.55 + 0.5 * a))}" cy="${YI + sg * h * (0.4 + 1.5 * b)}" rx="${(10 + 16 * a) * f}" ry="${(7 + 10 * b) * f}" fill="${sg < 0 ? c : cD}"/>`; }
+        for (const side of [-1, 1]) s += `<path d="M${CX + side * (R + w * 0.85)},${YI + sg * 1.3 * h} Q${CX + side * (R + w * 0.5)},${YI + sg * 1.9 * h} ${CX + side * (R + w * 0.1)},${YI + sg * 1.9 * h}" stroke="#fff" stroke-width="${7 * f}" fill="none" opacity=".5"/>`;
+      }
+      return s + `<line x1="${CX - R - w}" y1="${YI}" x2="${CX + R + w}" y2="${YI}" stroke="${K.ink}" stroke-width="3" opacity=".5"/>`; };
+    const flowLines = (o, t) => { if (!o.flow || o.flash < 0.05) return ""; let s = ""; const w = 62 * o.flash, h = 58 * o.flash + 3;
+      for (let i = 0; i < 10; i++) { const u = (t * 1.1 + i / 10) % 1, side = i % 2 ? -1 : 1, sg = i % 4 < 2 ? -1 : 1;
+        const x0 = CX + side * R * (0.35 + 0.5 * hash(i)), x1 = CX + side * (R + w * 0.9), y1 = YI + sg * h * 1.2;
+        s += `<circle cx="${lerp(x0, x1, u)}" cy="${lerp(YI, y1, u * u)}" r="${7 + 4 * (1 - u)}" fill="#C0280E" opacity="${0.85 - 0.5 * u}"/>`; }
+      return s; };
+    const oxides = (o, t) => { let s = "";
+      if (o.oxide > 0.01) s += `<rect x="${CX - R}" y="${YI - 10 * o.oxide}" width="${2 * R}" height="${20 * o.oxide}" fill="${K.ox}" opacity="${0.5 + 0.5 * o.oxide}"/>`;
+      if (o.lathe > 0.5 || o.section > 0.5) return s;
+      const f = o.flash, w = 62 * f, h = 58 * f + 3;
+      for (let i = 0; i < 30; i++) {
+        const a = hash(i), b = hash(i + 40), c = hash(i + 80), x0 = (a * 2 - 1) * (R - 14), side = x0 < 0 ? -1 : 1, sg = i % 2 ? -1 : 1;
+        if (d0 == null) { s += `<circle cx="${CX + x0}" cy="${YI + (b - 0.5) * 10}" r="${11 + 6 * c}" fill="${K.ox}"/>`; continue; }
+        const span = Math.max(0.6, (d1 - d0) - 1.0), t0 = d0 + a * span, u = ez(seg(t, t0, t0 + 0.9));
+        const xr = lerp(x0, side * (R + w * 0.95), u), yr = YI + (b - 0.5) * 10 * (1 - u) + sg * (h * 1.4 * u), t1 = t0 + 0.9 + 0.15 * b;
+        if (t < t1) { s += `<circle cx="${CX + xr}" cy="${yr}" r="${11 + 6 * c}" fill="${K.ox}"/>`; continue; }
+        const age = t - t1; if (age > 0.9) continue;
+        const vx = side * (380 + 520 * c), vy = sg * (160 + 220 * b) - 320, x = CX + xr + vx * age, y = yr + vy * age + 900 * age * age;
+        s += `<g transform="translate(${x},${y}) rotate(${age * 700 * side})"><rect x="-18" y="-7" width="${34 + 12 * c}" height="14" rx="3" fill="${K.ox}" opacity="${1 - age / 0.9}"/></g>`; }
+      return s; };
+    const burst = (o) => { if (o.burst <= 0) return ""; const f = o.flash, w = 62 * f, h = 58 * f + 3;
+      let s = `<ellipse cx="${CX}" cy="${YI}" rx="${(R + w) * (1.2 + 1.2 * (1 - o.burst))}" ry="${h * (2 + 3 * (1 - o.burst))}" fill="#FFF3C4" opacity="${0.75 * o.burst * o.burst}"/>`;
+      for (let i = 0; i < 14; i++) { const a = hash(i + 500), b = hash(i + 600), side = i % 2 ? -1 : 1, age = (1 - o.burst) * 0.5;
+        const vx = side * (700 + 900 * a), vy = (b - 0.5) * 400;
+        s += `<ellipse cx="${CX + side * (R + w) + vx * age}" cy="${YI + vy * age + 1400 * age * age}" rx="${24 + 16 * b}" ry="${12 + 6 * b}" fill="${hot(0.8)}" opacity="${o.burst}"/>`; }
+      return s; };
+    const sparks = (o, t) => { if (!o.spinning || stop != null && t > stop) return ""; let s = "";
+      for (let i = 0; i < 110; i++) { const a = hash(i + 200), b = hash(i + 300), c = hash(i + 400); if (c < 0.55) continue;
+        const t0 = Math.floor(t / 2.4) * 2.4 + a * 2.4, age = t - t0; if (age < 0 || age > 0.4) continue;
+        const side = b < 0.5 ? -1 : 1, vx = side * (700 + 1100 * c), vy = -600 + 1100 * b, x = CX + side * R * 1.6 + vx * age, y = YI + vy * age + 900 * age * age;
+        s += `<line x1="${x}" y1="${y}" x2="${x - vx * 0.06}" y2="${y - vy * 0.06}" stroke="${c < 0.7 ? "#fff" : "#FFD15A"}" stroke-width="${7 + 8 * c}" stroke-linecap="round" opacity="${1 - age / 0.4}"/>`; }
+      return s; };
+    const section = (o) => { const w = 62 * o.flash, h = 58 * o.flash + 3, topF = mix(K.top, "#ffffff", 0.25), botF = mix(K.bot, "#ffffff", 0.2);
+      let s = `<rect x="${CX - R}" y="${400 - o.burn}" width="${2 * R}" height="${YI - 400 + o.burn}" fill="${topF}"/><rect x="${CX - R}" y="${YI}" width="${2 * R}" height="${BOT - YI}" fill="${botF}"/>`;
+      s += `<rect x="${CX - R - w}" y="${YI - 2 * h}" width="${2 * R + 2 * w}" height="${2 * h}" rx="${h}" fill="${topF}"/><rect x="${CX - R - w}" y="${YI}" width="${2 * R + 2 * w}" height="${2 * h}" rx="${h}" fill="${botF}"/>`;
+      for (let k = -5; k <= 5; k++) { const x0 = k * R / 5.6;
+        for (const sg of [-1, 1]) { let d = "";
+          for (let y = 0; y <= 360; y += 6) { const b = Math.sign(x0 || 0.001) * (Math.abs(x0) / R) * (w + R * 0.15) * Math.exp(-y / 38);
+            const yv = y < 6 ? YI + sg * (6 + (Math.abs(x0) / R) * h * 0.9) : YI + sg * y; d += (y ? "L" : "M") + (CX + x0 + b).toFixed(1) + "," + yv.toFixed(1); }
+          s += `<path d="${d}" fill="none" stroke="${sg < 0 ? K.topD : K.botD}" stroke-width="4" opacity=".8"/>`; } }
+      return s; };
+    const valveD = (m, burn) => { const rs = lerp(R, 44, m), topY = lerp(400 - burn, 330, m), faceY = lerp(BOT, YI + 250, m), rh = lerp(R, 230, m);
+      let d = `M${CX - rs},${topY} L${CX + rs},${topY} L${CX + rs},${YI} C${CX + rs},${lerp(YI, YI + 150, m)} ${CX + lerp(R, rh * 0.95, m)},${lerp(YI, faceY - 50, m)} ${CX + rh},${faceY - lerp(0, 30, m)}`;
+      d += ` L${CX + rh},${faceY} L${CX - rh},${faceY} L${CX - rh},${faceY - lerp(0, 30, m)} C${CX - lerp(R, rh * 0.95, m)},${lerp(YI, faceY - 50, m)} ${CX - rs},${lerp(YI, YI + 150, m)} ${CX - rs},${YI} Z`;
+      const off = ((YI - topY) / (faceY - topY));
+      return `<defs><linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K.top}"/><stop offset="${off.toFixed(3)}" stop-color="${K.top}"/><stop offset="${(off + 0.001).toFixed(3)}" stop-color="${K.bot}"/><stop offset="1" stop-color="${K.bot}"/></linearGradient></defs>` +
+        `<path d="${d}" fill="url(#${id}v)" stroke="${K.ink}" stroke-width="4"/><line x1="${CX - rs}" y1="${YI}" x2="${CX + rs}" y2="${YI}" stroke="${K.ink}" stroke-width="2" opacity=".45"/>`; };
+    const engineView = (o, t) => { const e = o.engine, cyc = (t - engine - 1.1) / 0.9, lift = t < engine + 1.1 ? 0 : Math.max(0, Math.sin(cyc * Math.PI * 2)) * 70;
+      let s = `<g opacity="${e}"><rect x="-400" y="420" width="1880" height="680" fill="${C.slate}"/>`;
+      s += `<path d="M368,1100 L368,960 Q368,780 560,730 L1480,640 L1480,860 L760,900 Q712,915 712,990 L712,1100 Z" fill="#141C26"/>`;
+      s += `<rect x="510" y="420" width="60" height="330" fill="${C.slate2}"/><rect x="-400" y="1100" width="1880" height="900" fill="${C.night}"/><rect x="140" y="1100" width="800" height="900" fill="#1A2330"/>`;
+      s += `<rect x="160" y="${1380 + Math.cos(cyc * Math.PI * 2) * 60}" width="760" height="240" rx="10" fill="${K.jaw}"/>`;
+      if (lift > 8) for (let i = 0; i < 9; i++) { const u = (t * 1.4 + i / 9) % 1;
+        const x = u < 0.35 ? lerp(540 + (hash(i) - 0.5) * 300, 560, u / 0.35) : lerp(560, 1080, (u - 0.35) / 0.65), y = u < 0.35 ? lerp(1250, 1060, u / 0.35) : lerp(1060, 760, (u - 0.35) / 0.65);
+        s += `<circle cx="${x}" cy="${y}" r="${30 - 12 * u}" fill="${C.orange}" opacity="${0.8 * (lift / 70)}"/>`; }
+      const sc = lerp(1, 0.75, e);
+      return s + `</g><g transform="translate(${lerp(0, 135, e)},${lerp(0, 1100 - 1210 * 0.75, e) + lift * e}) scale(${sc})">${valveD(1, 0)}</g>`; };
+    return (t) => {
+      const o = st(t); let s = "";
+      if (o.engine > 0) { s += engineView(o, t); dyn.innerHTML = s; return; }
+      s += `<g transform="translate(${o.shake},0)">`;
+      if (o.morph > 0) {
+        s += `<g opacity="${1 - o.morph}">${machine(400 - o.burn, o.ang)}</g>` + valveD(o.morph, o.burn);
+      } else {
+        const topY = 400 - o.burn;
+        s += machine(topY, o.ang);
+        if (o.section < 1) {
+          s += `<g opacity="${1 - o.section}">` + bar(CX - R, CX + R, topY, YI, K.top, K.topD) + stripes(topY, YI, o.ang);
+          s += bar(CX - R, CX + R, YI, BOT, K.bot, K.botD) + heat(o) + collar(o) + flowLines(o, t) + oxides(o, t) + burst(o);
+          if (o.lathe > 0 && o.lathe < 1) { const x = CX + R + 80 + 40 * Math.sin(t * 20);
+            s += `<path d="M${x},${YI - 40} L${x + 160},${YI - 90} L${x + 160},${YI + 90} L${x},${YI + 40} Z" fill="${C.orange}"/>`;
+            for (let i = 0; i < 5; i++) { const a = (t * 3 + i / 5) % 1; s += `<path d="M${x - 10},${YI} q${30 + 60 * a},${-80 * a} ${90 * a},${-200 * a}" stroke="${K.gray}" stroke-width="7" fill="none" opacity="${1 - a}"/>`; } }
+          s += `</g>`;
+        }
+        if (o.section > 0) s += `<g opacity="${o.section}">${section(o)}</g>`;
+      }
+      s += `</g>` + sparks(o, t);
+      dyn.innerHTML = s;
+    };
+  }
+
+  const KINDS = { friction, thread, heater, split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
