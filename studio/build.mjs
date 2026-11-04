@@ -110,7 +110,7 @@ if (wide) html = html.replace('data-resolution="portrait"', 'data-resolution="la
 // garde la capture rapide de HyperFrames (--resolution force la capture lente en 4K, ≈ 2 images/s)
 if (wide && process.env.RESOLUTION === "1440p") html = html.replace("width=1920, height=1080", "width=2560, height=1440")
   .replace('data-width="1920" data-height="1080"', 'data-width="2560" data-height="1440"')
-  .replace("</head>", '  <style>html, body { width: 2560px !important; height: 1440px !important; overflow: hidden; } #root { zoom: 1.3333333; }</style>\n  </head>');
+  .replace("</head>", '  <style>html, body { width: 2560px !important; height: 1440px !important; overflow: hidden; } #root { zoom: 1.3333333; width: 1920px !important; height: 1080px !important; }</style>\n  </head>');
 html = html.replace("{{TOTAL}}", total).replace("{{FPS}}", data.fps)
   .replace("<!--ELEMENTS-->", elements.map((f) => `<script src="runtime/elements/${f}"></script>`).join("\n    "));
 fs.writeFileSync(path.join(out, "index.html"), html);

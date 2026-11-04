@@ -430,6 +430,18 @@ for cid, plans in CH.items():
                                  {"at": t + 0.05, "x": last.get("x", 960) + dx * 0.4, "y": last.get("y", 540), "s": round(sc * 1.03, 3), "dur": round(d / n, 2)}]})
             out_pl.append(cont)
     plans = out_pl
+    # pas de papier vide en tête d'un plan de pictos : le 1er élément entre 0,25 s après la coupe (au plus 2,5 s d'avance)
+    for pl in plans:
+        if pl["scene"] != "pictos" or "from_at" in pl or pl["at"] == 0:
+            continue
+        cands = [it for it in pl.get("items", []) if isinstance(it.get("at"), (int, float))]
+        first = min([it["at"] for it in cands] + ([pl["title_at"]] if "title_at" in pl else []), default=None)
+        if first is not None and 0.5 < first - pl["at"] <= 2.5:
+            for it in cands:
+                if it["at"] == first:
+                    it["at"] = round(pl["at"] + 0.25, 3)
+            if pl.get("title_at") == first:
+                pl["title_at"] = round(pl["at"] + 0.25, 3)
     # zone sûre 16:9 (qa 5.4) : sur les écrans de texte (pictos, citation, chiffre), caméra presque fixe, centrée
     for pl in plans:
         if pl["scene"] in ("pictos", "citation", "chiffre", "sang"):
