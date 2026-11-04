@@ -180,7 +180,7 @@ k = "c3p1s2"
 P(k, "flamme", cam(k, (960, 560, 0.9), (960, 520, 1.2), "c3p1s3"), show_out=False, show_air=False, labels=[])
 k = "c3p1s4"
 P(k, "flamme", cam(k, (960, 560, 1.0), (960, 520, 1.1), "c3p1s5"), show_o2=True, show_out=False,
-  labels=[{"text": "OXYGÈNE", "at": T(k, 0, 0.3), "x": 420, "y": 470, "color": "o2"}, {"text": "CARBONE", "at": T(k, 1), "x": 1500, "y": 760}])
+  labels=[{"text": "OXYGÈNE", "at": T(k, 0, 0.3), "x": 420, "y": 470, "color": "o2"}, {"text": "CARBONE", "at": T(k, 1), "x": 1380, "y": 720}])
 k = "c3p1s6"
 P(k, "molecules", cam(k, Z, PUSH()), mode="co2", join_at=T(k, 0, 0.2), label_at=T(k, 0, 0.6))
 k = "c3p2s1"
@@ -394,7 +394,7 @@ P(k, "maison", cam(k, (1300, 480, 2.0), (1185, 430, 2.6), "c7p3s4"), taped=True,
 k = "c7p3s5"
 P(k, "maison", cam(k, (1185, 430, 2.6), (960, 540, 1.0), "c7p3s6"), taped=True, sick=True, gas=[{"at": 0, "v": 0.3}, {"at": T(k, 1), "v": 0.9, "dur": 2}])
 k = "c7p3s7"
-P(k, "flamme", cam(k, (960, 520, 1.25), (960, 560, 1.0)), air=[{"at": 0, "v": 0.2}, {"at": T(k, 0), "v": 0.95, "dur": 2.5}], labels=[{"text": "UN FEU QUI MANQUE D'AIR", "at": T(k, 0, 0.3), "x": 1420, "y": 420, "color": "danger", "size": 56}])
+P(k, "flamme", cam(k, (960, 520, 1.25), (960, 560, 1.0)), air=[{"at": 0, "v": 0.2}, {"at": T(k, 0), "v": 0.95, "dur": 2.5}], labels=[{"text": "UN FEU QUI MANQUE D'AIR", "at": T(k, 0, 0.3), "x": 1330, "y": 470, "color": "danger", "size": 48}])
 k = "c7p4s1"
 P(k, "pictos", cam(k, Z, PUSH(960, 540, 1.04)), title="Merci d'avoir regardé", items=items(k, ("maison", None, 0, {"s": 1.6}), ("exclamation" if False else "check", "abonne-toi", 1)))
 
@@ -430,6 +430,13 @@ for cid, plans in CH.items():
                                  {"at": t + 0.05, "x": last.get("x", 960) + dx * 0.4, "y": last.get("y", 540), "s": round(sc * 1.03, 3), "dur": round(d / n, 2)}]})
             out_pl.append(cont)
     plans = out_pl
+    # zone sûre 16:9 (qa 5.4) : sur les écrans de texte (pictos, citation, chiffre), caméra presque fixe, centrée
+    for pl in plans:
+        if pl["scene"] in ("pictos", "citation", "chiffre", "sang"):
+            for kk in pl.get("cam", []):
+                kk["s"] = round(min(kk.get("s", 1), 1.05), 3)
+                kk["x"] = 960 + max(-30, min(30, kk.get("x", 960) - 960))
+                kk["y"] = 540 + max(-20, min(20, kk.get("y", 540) - 540))
     out = {"note": "généré par decoupage.py (ne pas éditer à la main)", "day": False, "nouveaute": NOUV[cid],
            "options": {"overlays": []}, "plans": plans,
            "abonne": {"every": 300, "dur": 4, "offset": round(a, 3), "video_total": round(max(b for _, b in segs.values()), 3)}}

@@ -156,7 +156,7 @@
       place(outer, x, y + bob + (1 - clamp(a)) * 30, s * Math.max(0.01, a) * (it.pulse_at != null && t > it.pulse_at ? 1 + 0.06 * Math.sin((t - it.pulse_at) * 9) : 1), it.r || 0);
       if (bar) { const u = prog(t, it.bar_at, 0.3); bar.setAttribute("opacity", u > 0 ? 1 : 0); bar.setAttribute("stroke-dasharray", `${283 * u} 400`); }
       if (chk) { const u = pop(t, it.check_at, 0.4); chk.setAttribute("opacity", t >= it.check_at ? 1 : 0); chk.setAttribute("transform", `translate(80 -80) scale(${Math.max(0.01, u)}) translate(-80 80)`); }
-      if (lab) lab.setAttribute("opacity", prog(t, (it.at ?? 0) + 0.2, 0.3));
+      if (lab) { lab.setAttribute("opacity", prog(t, (it.at ?? 0) + 0.2, 0.3)); const k = Math.min(1, 1.15 / Math.max(0.01, s)); lab.setAttribute("transform", `translate(0 ${110 * (1 - k)}) scale(${k})`); }
       if (hands.length) { const sp = it.spin ? (t - (it.at ?? 0)) * it.spin : 0; hands.forEach((h) => h.setAttribute("transform", `rotate(${h.dataset.hand === "m" ? sp * 360 : sp * 30})`)); }
     };
   }
@@ -169,13 +169,13 @@
     const p = P();
     paper(g, { seed: 11, fill: sh.bg ? p[sh.bg] || sh.bg : null });
     const items = sh.items || [], n = items.length;
-    const title = sh.title ? text(g, 960, 200, sh.title, sh.title_size || 72, p.ink, { w: 900, ls: -1 }) : null;
+    const title = sh.title ? text(g, 960, 190, sh.title, sh.title_size || 68, p.ink, { w: 900, ls: -1 }) : null;
     const draws = items.map((it, i) => picto(g, it, i));
     const pos = items.map((it, i) => {
       if (it.x != null) return [it.x, it.y ?? 560, it.s ?? 1.3];
       const s = it.s ?? (n <= 2 ? 1.8 : n <= 3 ? 1.55 : n <= 4 ? 1.3 : 1.05);
       const span = Math.min(1500, 380 * n), x = 960 - span / 2 + span * (i + 0.5) / n;
-      return [x, title ? 600 : 540, s];
+      return [x, title ? 530 : 500, s];
     });
     // la rangée reste centrée sur les pictos déjà entrés : chaque entrée écarte les autres en douceur (0,6 s)
     const step = n ? Math.min(1500, 380 * n) / n : 0;
@@ -233,7 +233,8 @@
     paper(g, { seed: 13 });
     const side = sh.pie != null || sh.people, len = (sh.value || "").length;
     const big = text(g, side ? 560 : 960, 600, sh.value || "", sh.size || Math.min(260, Math.round((side ? 1500 : 2600) / Math.max(3, len))), p[sh.color || "danger"] || p.danger, { w: 900, ls: -6 });
-    const lab = sh.label ? text(g, side ? 560 : 960, 720, sh.label, 52, p.ink, { w: 800 }) : null;
+    // étiquette longue à côté d'un disque : taille réduite pour rester dans la zone sûre (largeur ≤ 880 px)
+    const lab = sh.label ? text(g, side ? 560 : 960, 720, sh.label, side ? Math.min(52, Math.round(1500 / Math.max(1, sh.label.length))) : 52, p.ink, { w: 800 }) : null;
     let pie = null, ppl = [], bar = null;
     if (sh.pie != null) {
       pie = grp(g, { transform: "translate(1340 520)" });
@@ -498,7 +499,7 @@
       cut(C, "circle", { r: 110, fill: p.c }, { d: 12 }); text(C, 0, 36, "C", 110, p.snow, { w: 900 });
       for (const O of [O1, O2]) { cut(O, "circle", { r: 90, fill: p.o2 }, { d: 12 }); text(O, 0, 30, "O", 90, p.snow, { w: 900 }); }
       parts.push(C, O1, O2);
-      word = text(g, 960, 900, mode === "co2" ? (sh.title || "DIOXYDE DE CARBONE") : (sh.title || "MONOXYDE DE CARBONE"), 64, mode === "co2" ? p.ink : p.danger, { w: 900, ls: 4 });
+      word = text(g, 960, 840, mode === "co2" ? (sh.title || "DIOXYDE DE CARBONE") : (sh.title || "MONOXYDE DE CARBONE"), 64, mode === "co2" ? p.ink : p.danger, { w: 900, ls: 4 });
     }
     if (mode === "nom") {
       word = grp(g);
@@ -560,6 +561,7 @@
   // =====================================================================================================
   function sang(g, sh) {
     const p = P();
+    g = grp(g, { transform: "translate(960 540) scale(0.88) translate(-960 -540)" });   // zone sûre 16:9 (qa 5.4, 4/11)
     S("rect", { x: -1200, y: -900, width: 4320, height: 2880, fill: "#E8C9BE" }, g);
     paper(grp(g, { opacity: 0.5 }), { seed: 29, fill: "none" });
     // poumons à gauche, cerveau à droite
@@ -650,6 +652,7 @@
   //   les fumées s'aplatissent puis redescendent vers les maisons
   // =====================================================================================================
   function inversion(g, sh) {
+    g = grp(g, { transform: "translate(960 540) scale(0.88) translate(-960 -540)" });   // zone sûre 16:9 (qa 5.4, 4/11)
     const p = P();
     paper(g, { seed: 37, fill: "#BCCFDA" });
     const fog = S("rect", { x: -400, y: 500, width: 2720, height: 400, fill: p.snow, opacity: 0 }, g);
@@ -661,7 +664,7 @@
     S("path", { d: "M-400 330 H2320", stroke: p.danger, "stroke-width": 8, "stroke-dasharray": "30 20" }, lid);
     text(lid, 1300, 290, "AIR PLUS CHAUD", 46, p.danger2, { w: 900, ls: 4 });
     // thermomètre d'altitude
-    const th = grp(g);
+    const th = grp(g, { transform: "translate(140 60)" });   // dans la zone sûre même caméra serrée
     cut(th, "rect", { x: 80, y: 120, width: 120, height: 720, rx: 20, fill: p.snow });
     const bars = [0, 1, 2, 3, 4].map((k) => S("rect", { x: 100, y: 150 + k * 136, width: 0, height: 60, rx: 10, fill: p.cold }, th));
     text(th, 140, 110, "ALTITUDE", 26, p.ink, { w: 900, ls: 2 });
@@ -739,7 +742,7 @@
 
   // =====================================================================================================
   // rappel « abonne-toi » (h, 2/11 : « chaque 5 min une petite popup en bas ») : pastille en bas à droite,
-  //   4 s, toutes les `every` secondes de la VIDÉO ENTIÈRE ; `offset` = début du chapitre dans la vidéo
+  //   au-dessus de la bande des sous-titres (bas 15 %, qa 5.4) ; 4 s, toutes les `every` secondes de la VIDÉO ENTIÈRE ; `offset` = début du chapitre dans la vidéo
   // =====================================================================================================
   HF.flat2dAbonne = (svg, o) => {
     const p = P(), g = S("g", {}, svg), W = HF.W, H = HF.H, k = W / 1920;
@@ -755,7 +758,7 @@
       if (a == null) { g.setAttribute("opacity", 0); return; }
       const u = ease.back(clamp((t - a) / 0.5)), out = 1 - prog(t, a + (o.dur || 4) - 0.4, 0.4);
       g.setAttribute("opacity", out);
-      g.setAttribute("transform", `translate(${W - 360 * k} ${H - 120 * k + (1 - clamp(u)) * 160 * k}) scale(${k * Math.max(0.01, u)}) rotate(${Math.sin((t - a) * 10) * 6 * Math.exp(-(t - a) * 2)})`);
+      g.setAttribute("transform", `translate(${W - 410 * k} ${H - 235 * k + (1 - clamp(u)) * 160 * k}) scale(${k * Math.max(0.01, u)}) rotate(${Math.sin((t - a) * 10) * 6 * Math.exp(-(t - a) * 2)})`);
     });
   };
 })();
