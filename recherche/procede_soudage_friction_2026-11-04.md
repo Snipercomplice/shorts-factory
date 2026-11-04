@@ -20,3 +20,10 @@ Décision de h (4/11 01:27Z) : essayer ce procédé sans déclarer la recette ga
 
 ## Épreuve visuelle brute v1 (sans voix, sans texte)
 `/mnt/project-files/videos/epreuves/friction/epreuve_friction_v1.mp4` (25 s), planche `planche_epreuve_friction_v1.png`, source `friction_v1.html` (rendu par `rendu.js` du dossier `filet`).
+
+## Production et bilan avant publication (4/11, à comparer aux chiffres)
+- Texte final : version GPT validée par h (accroche de h « That glowing metal isn't melting. It's being squeezed out. »).
+- Rendu v1 : juge vidéo 6,5 ; h/GPT 6/10 (ouverture sans impact, plans répétitifs 5-10 s, révélation « morphing »). Une seule passe de réalisation → v2 : juge vidéo 8,5 ; h 7,5/10, feu vert « épisode expérimental ».
+- Objectifs inchangés (posés avant publication) : 55 % regardé, 3 ‰ partages, 3 000 vues IG à H+72 ; prévisions des juges (non fiables) : 58 % / 8,2 ‰ (vidéo), 58 % / 6,5 ‰ (publication).
+- Limites artistiques notées par h (R&D) : les 3 premières secondes évoluent peu avant l'expulsion vers 4 s ; la matière ressemble à des formes molles et régulières, la pression manque de réalisme physique.
+- Question de R&D gardée sans code (h) : comment le workflow aurait-il repéré et corrigé ces faiblesses sans autant d'allers-retours ?
