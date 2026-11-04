@@ -135,8 +135,11 @@ class Tunnel:
         shutil.rmtree(self.dir, ignore_errors=True)
 
 def publier(tok, uid, ep, maintenant=False):
-    s, pub = load(ep, "statut.json"), load(ep, "publication.json")
+    s = load(ep, "statut.json")
     eid = os.path.basename(os.path.abspath(ep))
+    if not os.path.exists(os.path.join(ep, "publication.json")):   # épisode arrêté avant l'étape 8 (ép. 27, 28 le 3/11) :
+        return                                                     # ne doit pas faire tomber toute la tournée
+    pub = load(ep, "publication.json")
     if s.get("instagram_id") or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
         return
     retard = datetime.now(timezone.utc) - datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
