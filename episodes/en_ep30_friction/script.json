@@ -7,7 +7,7 @@
  },
  "voice_style": "conteur",
  "special": "special_concept",
- "special_note": "3e démonstration de l'ordre éditorial de h, 2e pilote « procédé visible → complication → résolution » (cadre Claude × GPT du 4/11). Fiche recherche/procede_soudage_friction_2026-11-04.md. Épreuves brutes v1 (25 s), v2 et v2.1 (5 s) montrées à h AVANT ce script ; v2.1 validée « pour poursuivre » le 4/11 15:12Z, accroche choisie par h (« That glowing metal isn't melting. It's being squeezed out. »), complication = impuretés (idée B), révélation soupape à la fin. Hors essai accroche A/S. Portes de h : script + voix + image à tester, aucun feu vert anticipé sur le rendu.",
+ "special_note": "3e démonstration de l'ordre éditorial de h, 2e pilote « procédé visible → complication → résolution » (cadre Claude × GPT du 4/11). Fiche recherche/procede_soudage_friction_2026-11-04.md. Épreuves brutes v1 (25 s), v2 et v2.1 (5 s) montrées à h AVANT ce script ; v2.1 validée « pour poursuivre » le 4/11 15:12Z, accroche choisie par h (« That glowing metal isn't melting. It's being squeezed out. »), complication = impuretés (idée B), révélation soupape à la fin. Hors essai accroche A/S. Portes de h : script + voix + image à tester, aucun feu vert anticipé sur le rendu. Texte final = version GPT collée mot pour mot par h le 4/11 15:50Z (OK TEXTE de h 15:17Z pour cette version).",
  "objectifs": {
   "pourcentage_regarde": 55,
   "partages_pour_mille": 3,
@@ -20,33 +20,33 @@
  "emotion": "curiosité",
  "moteur": "croyance fausse (souder = fondre)",
  "fin": "partage",
- "ligne_cle": "That glowing metal isn't melting, it's being squeezed out.",
+ "ligne_cle": "That glowing metal isn't melting. It's being squeezed out.",
  "image_choc": "dès 0 s : le joint est déjà jaune, la barre tourne, le métal pâteux sort en bourrelet sous la pression",
  "objection": "« Toutes les soupapes ne sont pas soudées » : vrai, d'où « in many engines » dans la voix et la limite en description.",
  "lines": [
   {
    "key": "hook",
-   "text": "That glowing metal isn't melting, it's being squeezed out."
+   "text": "That glowing metal isn't melting. It's being squeezed out."
   },
   {
    "key": "mecanisme",
-   "text": "One bar spins against the other, and the rubbing alone makes the steel soft like clay."
+   "text": "One bar spins against the other, and friction makes the steel soft enough to deform."
   },
   {
    "key": "complication",
-   "text": "But both faces came in dirty, and that dark skin is trapped inside the joint."
+   "text": "But oxides and dirt on the two faces could weaken the weld."
   },
   {
    "key": "resolution",
-   "text": "So the press keeps pushing, the soft metal rolls out the sides, and it carries the dirt away."
+   "text": "As the press keeps pushing, the soft metal bulges out, carrying those contaminants with it."
   },
   {
    "key": "forge",
-   "text": "Then the spinning stops, one hard shove, and the two bars are a single piece."
+   "text": "The spinning stops. One final squeeze, and the two bars bond into one."
   },
   {
    "key": "revelation",
-   "text": "Cut it open and the grain runs straight through, which is how many engines join an exhaust valve head to its stem."
+   "text": "Cut it open and you can see where the metal flowed. This technique also joins the head and stem of some engine exhaust valves."
   },
   {
    "key": "partage",
@@ -58,11 +58,11 @@
   "TWI, page « Rotary friction welding » (capabilities, lue le 4/11) : « solid-state joining process », applications « automotive parts including steel truck axles and casings », assemblage de métaux différents.",
   "TWI, « Friction and forge welding processes for the automotive industry » (sept. 1999, https://twi-global.com/technical-knowledge/published-papers/friction-and-forge-welding-processes-for-the-automotive-industry-september-1999, lu le 4/11) : « bimetallic engine exhaust valves », arbres de transmission, ponts arrière, colonnes de direction, bras de suspension soudés par friction. → « exhaust valve », « in many engines » (pas « your engine » : beaucoup de soupapes sont d'une seule pièce).",
   "Brevet EP0806551 (soupape bimétallique nitrurée, Google Patents) : tête et tige en aciers différents assemblés par soudage par friction. Confirme l'existence industrielle, pas une proportion.",
-  "« soft like clay » : image de la plasticité (TWI : « plasticise ») ; le métal ne coule pas, il se déforme. « grain runs straight through » : TWI 1999 « the weld region is normally narrow and shows a refined microstructure » ; le grain se courbe dans le bourrelet et reste continu dans la section : à montrer, pas à chiffrer."
+  "« soft enough to deform » : plasticité (TWI « plasticise »). « where the metal flowed » : le bourrelet et l'écoulement visibles en coupe (TWI : métal plastifié expulsé, « flash collar »). « some engine exhaust valves » : TWI 1999 « bimetallic engine exhaust valves »."
  ],
  "exceptions": "Not every exhaust valve is friction welded: many are one piece, and the process is also used for truck axles, drive shafts and steering columns (TWI). No temperature or time is given here because the maker sets them. Not a how-to.",
  "hooks": [
-  "That glowing metal isn't melting, it's being squeezed out.",
+  "That glowing metal isn't melting. It's being squeezed out.",
   "You think welding means melting metal. Watch this: nothing here melts.",
   "Something is being squeezed out of this joint, and it's the only thing that matters."
  ],

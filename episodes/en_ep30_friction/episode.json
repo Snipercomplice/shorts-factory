@@ -1,0 +1,653 @@
+{
+ "id": "en_ep30_friction",
+ "title": "This Metal Is Welded Without Melting",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "text": "NOT MELTING",
+    "ink": "orange",
+    "x": 540,
+    "y": 300,
+    "size": 72,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "oxides",
+     "line": "complication"
+    },
+    "out": {
+     "word": "weld",
+     "line": "complication",
+     "end": true
+    },
+    "text": "OXIDES + DIRT",
+    "ink": "cream",
+    "x": 540,
+    "y": 560,
+    "size": 60,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "exhaust",
+     "line": "revelation"
+    },
+    "out": {
+     "line": "partage",
+     "offset": -0.15
+    },
+    "text": "EXHAUST VALVE",
+    "ink": "orange",
+    "x": 540,
+    "y": 300,
+    "size": 64,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "send",
+     "line": "partage"
+    },
+    "text": "SEND THIS TO",
+    "ink": "orange",
+    "x": 540,
+    "y": 300,
+    "size": 64,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "friction",
+    "start": "hot",
+    "flash_from": 0.25,
+    "flash_to": 0.72,
+    "grow_at": {
+     "word": "squeezed",
+     "line": "hook",
+     "offset": -0.15
+    },
+    "grow_end_at": {
+     "word": "out",
+     "line": "hook",
+     "offset": 0.3
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "squeezed",
+        "line": "hook"
+       },
+       "pose": "shock"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.7
+     },
+     {
+      "at": {
+       "word": "squeezed",
+       "line": "hook"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.45,
+      "dur": 0.8
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.15
+    },
+    "kind": "friction",
+    "start": "hot",
+    "flash_from": 0.72,
+    "flash_to": 0.76,
+    "grow_at": {
+     "word": "spins",
+     "line": "mecanisme"
+    },
+    "grow_end_at": {
+     "word": "deform",
+     "line": "mecanisme",
+     "offset": 0.3
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point",
+       "dir": "right"
+      },
+      {
+       "at": {
+        "word": "deform",
+        "line": "mecanisme"
+       },
+       "pose": "think"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 0.95
+     },
+     {
+      "at": {
+       "word": "soft",
+       "line": "mecanisme"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.25,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "complication",
+     "offset": -0.15
+    },
+    "kind": "friction",
+    "start": "hot",
+    "flash_from": 0.76,
+    "flash_to": 0.8,
+    "grow_at": {
+     "word": "but",
+     "line": "complication"
+    },
+    "grow_end_at": {
+     "word": "weld",
+     "line": "complication",
+     "end": true
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      },
+      {
+       "at": {
+        "word": "weaken",
+        "line": "complication"
+       },
+       "pose": "no"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 2.3
+     },
+     {
+      "at": {
+       "word": "weaken",
+       "line": "complication"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 2.1,
+      "dur": 1.5
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "resolution",
+     "offset": -0.15
+    },
+    "kind": "friction",
+    "start": "hot",
+    "flash_from": 0.8,
+    "flash_to": 1.0,
+    "grow_at": {
+     "word": "pushing",
+     "line": "resolution"
+    },
+    "grow_end_at": {
+     "word": "it",
+     "line": "resolution",
+     "end": true
+    },
+    "dirt_at": {
+     "word": "bulges",
+     "line": "resolution"
+    },
+    "dirt_end_at": {
+     "word": "it",
+     "line": "resolution",
+     "end": true,
+     "offset": 0.2
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "grit"
+      },
+      {
+       "at": {
+        "word": "carrying",
+        "line": "resolution"
+       },
+       "pose": "cheer"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 930,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "bulges",
+       "line": "resolution"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.7,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "forge",
+     "offset": -0.15
+    },
+    "kind": "friction",
+    "start": "hot",
+    "clean": true,
+    "flash_from": 1.0,
+    "stop_at": {
+     "word": "stops",
+     "line": "forge"
+    },
+    "forge_at": {
+     "word": "squeeze",
+     "line": "forge"
+    },
+    "cool_at": {
+     "word": "squeeze",
+     "line": "forge",
+     "offset": 0.6
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "squeeze",
+        "line": "forge"
+       },
+       "pose": "shock"
+      },
+      {
+       "at": {
+        "word": "one",
+        "line": "forge"
+       },
+       "pose": "yes"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.4
+     },
+     {
+      "at": {
+       "word": "squeeze",
+       "line": "forge"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.7,
+      "dur": 0.25
+     },
+     {
+      "at": {
+       "word": "bond",
+       "line": "forge"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.2,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "revelation",
+     "offset": -0.15
+    },
+    "kind": "friction",
+    "start": "hot",
+    "cold": true,
+    "clean": true,
+    "still": true,
+    "flash_from": 1.5,
+    "cut_at": {
+     "word": "cut",
+     "line": "revelation"
+    },
+    "lathe_at": {
+     "word": "technique",
+     "line": "revelation"
+    },
+    "valve_at": {
+     "word": "joins",
+     "line": "revelation"
+    },
+    "engine_at": {
+     "word": "exhaust",
+     "line": "revelation"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "flowed",
+        "line": "revelation"
+       },
+       "pose": "point",
+       "dir": "left"
+      },
+      {
+       "at": {
+        "word": "exhaust",
+        "line": "revelation"
+       },
+       "pose": "shock"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.2
+     },
+     {
+      "at": {
+       "word": "technique",
+       "line": "revelation"
+      },
+      "x": 540,
+      "y": 960,
+      "s": 1.0,
+      "dur": 0.8
+     },
+     {
+      "at": {
+       "word": "joins",
+       "line": "revelation"
+      },
+      "x": 540,
+      "y": 900,
+      "s": 0.85,
+      "dur": 1.2
+     },
+     {
+      "at": {
+       "word": "exhaust",
+       "line": "revelation"
+      },
+      "x": 540,
+      "y": 1000,
+      "s": 0.95,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "partage",
+     "offset": -0.15
+    },
+    "kind": "friction",
+    "start": "hot",
+    "cold": true,
+    "clean": true,
+    "still": true,
+    "flash_from": 1.5,
+    "cut_at": 0,
+    "lathe_at": 0,
+    "valve_at": 0,
+    "engine_at": {
+     "word": "exhaust",
+     "line": "revelation"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "send"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1000,
+      "s": 0.95
+     },
+     {
+      "at": {
+       "word": "melting",
+       "line": "partage"
+      },
+      "x": 540,
+      "y": 980,
+      "s": 1.05,
+      "dur": 1.5
+     }
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk678_epical_drums_03_85-130s",
+   "peak_in_file": 26,
+   "peak_at": {
+    "word": "squeeze",
+    "line": "forge"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "squeeze",
+    "line": "forge",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "alt_hum_cc0_crepitement_10s",
+    "at": 0.0,
+    "dur": 33.4,
+    "gain": 0.12
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "squeeze",
+     "line": "forge",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "squeeze",
+     "line": "forge",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "zap",
+    "file": "alt_zap_cc0_etincelle",
+    "at": {
+     "word": "squeezed",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "whoosh",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": {
+     "word": "bulges",
+     "line": "resolution"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "alt_whoosh_cc0_4_swish",
+    "at": {
+     "word": "carrying",
+     "line": "resolution",
+     "offset": 0.3
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "tick",
+    "file": "alt_tick_cc0_1",
+    "at": {
+     "word": "stops",
+     "line": "forge"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "riser",
+    "file": "riser_1_court_2s",
+    "at": {
+     "word": "squeeze",
+     "line": "forge",
+     "offset": -2.0
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_grave",
+    "at": {
+     "word": "squeeze",
+     "line": "forge"
+    },
+    "gain": 0.6
+   },
+   {
+    "sfx": "whoosh",
+    "file": "alt_whoosh_cc0_2",
+    "at": {
+     "word": "joins",
+     "line": "revelation"
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_sourd",
+    "at": {
+     "word": "exhaust",
+     "line": "revelation"
+    },
+    "gain": 0.4
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

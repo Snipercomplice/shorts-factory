@@ -2606,18 +2606,21 @@
     // heures (absolues) ; `start: "hot"` (défaut) = on entre dans l'action, joint déjà jaune, bourrelet naissant
     const hotStart = (sh.start || "hot") === "hot";
     const g0 = sh.grow_at, g1 = sh.grow_end_at ?? (g0 != null ? g0 + 2.4 : null);
-    const d0 = sh.dirt_at ?? g0, d1 = sh.dirt_end_at ?? (d0 != null ? d0 + 1.8 : null);
+    const d0 = sh.dirt_at, d1 = sh.dirt_end_at ?? (d0 != null ? d0 + 1.8 : null);
     const stop = sh.stop_at, forge = sh.forge_at, cool = sh.cool_at, cut = sh.cut_at, lathe = sh.lathe_at, valve = sh.valve_at, engine = sh.engine_at;
     const st = (t) => {
       const o = {};
       const fg = forge != null ? ez(seg(t, forge, forge + 0.35)) : 0, cl = cool != null ? ez(seg(t, cool, cool + 1.7)) : 0;
       const gr = g0 != null ? ez(seg(t, g0, g1)) : 0;
-      o.T = (hotStart ? 0.95 : 0) * (1 - cl) + 0.05 * fg * (1 - cl);
-      o.flash = (lerp(hotStart ? 0.25 : 0, 1, gr)) * (1 + 0.5 * fg);
-      o.burn = 70 * gr + 55 * fg;
-      o.oxide = 1 - (d0 != null ? ez(seg(t, d0, d0 + 1.6)) : 0);
-      const stopU = stop != null ? seg(t, stop, stop + 0.4) : 0, tStop = stop ?? 1e9;
-      o.ang = (Math.min(t, tStop) * 11) + (t > tStop ? 11 * 0.4 * (stopU - stopU * stopU / 2) : 0);
+      // continuité entre plans : `flash_from` → `flash_to` (taille du bourrelet, 1 = fin de la friction, 1,5 = après la
+      // forge) ; `clean` = oxydes déjà chassés ; `cold` = refroidi ; `still` = rotation arrêtée
+      const f0 = sh.flash_from ?? (hotStart ? 0.25 : 0), f1 = sh.flash_to ?? 1;
+      o.T = sh.cold ? 0 : (hotStart ? 0.95 : 0) * (1 - cl) + 0.05 * fg * (1 - cl);
+      o.flash = lerp(f0, f1, gr) * (1 + 0.5 * fg);
+      o.burn = 70 * clamp((o.flash - 0.25) / 0.75) + 110 * clamp(o.flash - 1);
+      o.oxide = sh.clean ? 0 : 1 - (d0 != null ? ez(seg(t, d0, d0 + 1.6)) : 0);
+      const stopU = stop != null ? seg(t, stop, stop + 0.4) : (sh.still ? 1 : 0), tStop = stop ?? (sh.still ? -1 : 1e9);
+      o.ang = sh.still && stop == null ? 0.7 : (Math.min(t, tStop) * 11) + (t > tStop ? 11 * 0.4 * (stopU - stopU * stopU / 2) : 0);
       o.spinning = t < tStop + 0.4;
       o.flow = (g0 != null && t >= g0 && t < tStop + 0.2) ? 1 : 0;
       o.burst = forge != null && t >= forge && t < forge + 0.5 ? 1 - seg(t, forge, forge + 0.5) : 0;
@@ -2671,7 +2674,7 @@
       return s; };
     const oxides = (o, t) => { let s = "";
       if (o.oxide > 0.01) s += `<rect x="${CX - R}" y="${YI - 10 * o.oxide}" width="${2 * R}" height="${20 * o.oxide}" fill="${K.ox}" opacity="${0.5 + 0.5 * o.oxide}"/>`;
-      if (o.lathe > 0.5 || o.section > 0.5) return s;
+      if (sh.clean || o.lathe > 0.5 || o.section > 0.5) return s;
       const f = o.flash, w = 62 * f, h = 58 * f + 3;
       for (let i = 0; i < 30; i++) {
         const a = hash(i), b = hash(i + 40), c = hash(i + 80), x0 = (a * 2 - 1) * (R - 14), side = x0 < 0 ? -1 : 1, sg = i % 2 ? -1 : 1;

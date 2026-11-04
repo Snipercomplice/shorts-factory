@@ -1,0 +1,65 @@
+{
+ "ok": false,
+ "note_sur_10": 6.5,
+ "non_examine": [
+  "son",
+  "fluidité du mouvement",
+  "exactitude métallurgique des lignes de flux"
+ ],
+ "ecart_reference": "Manque de dynamisme visuel (zooms, changements d'angles) sur les 20 premières secondes par rapport aux standards de rétention des meilleurs Shorts industriels.",
+ "prevision": {
+  "pct_regarde": 46,
+  "partages_pm": 2.8
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Statisme excessif : les images de 0s à 10s sont quasi identiques (règle B), l'œil n'est pas stimulé par un changement de valeur de plan ou un mouvement clair.",
+   "correction": "Ajouter un zoom progressif ou alterner avec un plan serré sur l'interface de friction dès 3s.",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 7,
+   "probleme": "Absence de la ligne_cle (titre) sous forme de carte finale lisible (règle N).",
+   "correction": "Afficher 'SOUDURE PAR FRICTION' ou le titre complet en gros sur l'image de la soupape à 29s.",
+   "cible": "decoupage"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Le personnage (raton laveur) est purement décoratif et ne subit/ne fait rien (règle O).",
+   "correction": "Lui faire porter des lunettes de protection ou le faire sursauter lors du 'squeeze' à 15s.",
+   "cible": "scene"
+  },
+  {
+   "plan": 5,
+   "probleme": "Transition de couleur trop brutale entre le métal incandescent (22.5s) et froid (24s).",
+   "correction": "Ajouter des étapes de refroidissement (rouge sombre) plus progressives.",
+   "cible": "scene"
+  },
+  {
+   "plan": 1,
+   "probleme": "Absence de décor ou de contexte spatial (machine flottant dans le vide).",
+   "correction": "Ajouter une ligne de sol ou un arrière-plan d'atelier flou pour le 'real-world test'.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Un plan de coupe (cross-section) plus contrasté pour bien voir le 'flow' du métal.",
+  "Une carte de rappel 'À RETENIR' avant la fin."
+ ],
+ "points_forts": [
+  "Visualisation très claire de l'expulsion des impuretés (points noirs).",
+  "Sujet technique fascinant et peu connu.",
+  "Lien concret avec une pièce moteur (soupape) en fin de vidéo."
+ ],
+ "drole": 0,
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "media": "/tmp/tmpczk0zuz6/contact.jpg",
+  "secondes": 110.4,
+  "tokens_gemini": 8380,
+  "date": "2026-11-04T16:20:55Z"
+ }
+}
