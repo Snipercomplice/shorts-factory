@@ -30,6 +30,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | vidanger : verser l'huile neuve, l'huile qui part au bac par le bouchon de vidange, l'argent qui part avec | `oilchange` | garage, avant de voiture capot levé, moteur en coupe, carter d'huile, bac au sol ; le raton sur un marchepied verse le bidon (pose `pour`), billets $ qui tombent dans le bac |
 | suivre une voiture de nuit, ne pas la voir (feux arrière éteints, feux de jour à l'avant), la découvrir trop tard, freiner | `rear` | vue arrière de nuit, route en perspective, silhouette noire, feux arrière on/off, lueur des DRL devant, feux stop |
 | serrer un tour de trop, le filet du carter s'arrache, le bouchon tombe et l'huile part ; percer plus gros, tarauder, visser un insert à ressort, casser la languette, revisser le MÊME bouchon, resserrer : ça tient | `thread` | coupe verticale du carter d'huile (3/11, ép. 29) : bloc, carter crème avec l'huile, trou fileté en dents de scie, bouchon acier, clé, foret sombre, taraud doré, ressort orange (losanges dans les filets), bac au sol ; paramètres et repères dans schema.json |
+| caler dans l'eau, vouloir redémarrer, l'eau qui atteint la prise d'air, le démarreur qui l'aspire, l'eau qui ne se comprime pas, la bielle qui plie ; renoncer, feux de détresse, appeler | `hydrolock` | trois vues d'un même monde (4/11, ép. 31) : habitacle conducteur avec bouton START et crue derrière les vitres ; voiture arrêtée dans la rue inondée, capot en coupe (moteur, boîte à air, prise d'air basse) ; cylindre en coupe (conduit, soupapes, piston, bielle, vilebrequin, AIR / WATER) |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
 | faire l'erreur et la subir : glisser et tomber, se faire noircir de fumée, éclabousser, projeter contre le siège, suer de panique, frimer puis se dégonfler ; regarder le spectateur, montrer, douter, envoyer | `personnage` | le héros muet plein cadre : raton laveur mécano « UH » (1/11), poses nommées + `actions` comiques, bulle « ? » / « ! » ; sur tout autre plan : `perso` DANS la scène (`in_scene`, à l'échelle du décor) ou en médaillon (voir §4) |
 | (fin) | `endcard` | carton noir « FOLLOW FOR MORE! » ou carte « REMEMBER » (`fin.type: "carte"`, ép. 12), ajouté par `fin`, jamais écrit à la main |
@@ -220,6 +221,28 @@ bourrelet ×1,5) ; `cool_at` (1,7 s, jaune → gris) ; `cut_at` (coupe, lignes d
 s 0,5 montre le moteur). Cadrages : ouverture x 540 y 960 s 2,6 ; mandrin x 540 y 360 s 1,25 r −4 ; lèvre x 780 s 2,7 ; oxydes
 s 3,2 ; large y 760 s 0,9. Épreuve d'origine : `/mnt/project-files/videos/epreuves/friction/friction_v2_1.html`. Limite connue
 (h 4/11) : la matière reste « molle et régulière », la pression peu réaliste en 2D.
+
+### `hydrolock` : calé dans l'eau, le 2e démarrage (4/11, ép. 31)
+**Heures absolues**, identiques sur tous les plans de la projection (l'état se recalcule depuis t). `view` :
+- `cabin` : habitacle conducteur de profil, regarde à droite ; crue derrière la vitre et le pare-brise (`flood`, y 850), pluie
+  dessinée seulement dehors (pas de `weather` sur ce plan : elle tomberait dans l'habitacle) ; bouton ENGINE START (712, 940) dont
+  l'anneau pulse (`glow: false` pour l'éteindre), triangle de détresse dessous, `hazard_at` = clignote orange + reflets sur l'eau.
+  UH : `perso` `in_scene`, `seat`, x 330 y 1140 s 0,62 dir right ; pose `reach` = la patte arrive juste sous le bouton.
+  Cadrages : patte et bouton x 660-690 y 930-945 s 1,7-2,4 ; UH entier x 520-535 y 870 s 1,3 (pas plus à gauche : le bouton entre
+  dans la bande droite).
+- `car` : rue inondée de nuit, voiture crème à `car_x` 140 (sol y 1300), phares atténués ; `water` keys en y (1252 sous la prise
+  d'air, 1232 au-dessus) ; `stall_at` les bulles du pot s'arrêtent ; `cut_at` / `cut` capot en coupe : bloc (746-838, 1148-1242),
+  boîte à air, prise d'air basse derrière le pare-chocs (≈ 920, 1240) ; `intake_at` l'eau y entre et suit le conduit (1,4 s) ;
+  `damage_at` le bloc vire à l'orange. Cadrages : large x 540 y 1060 s 0,95 ; avant x 840 y 1170 s 2,2-2,4. `weather: "rain"` permis.
+- `engine` : un cylindre en coupe (épreuve /mnt/project-files/videos/epreuves/hydrolock/hydrolock_v1_1.html) ; `mirror: true` =
+  conduit qui vient de la droite (raccord avec l'avant de la voiture), textes à l'endroit. `duct_at` (le front d'eau avance 0,9 s),
+  `crank_at` → `close_at` (admission, l'eau tombe par la soupape et fait une flaque sur le piston), `squeeze_at` → `touch_at`
+  (compression : l'AIR rétrécit, l'épaisseur d'eau reste, l'eau touche la culasse), le vilebrequin force (flèches, tremblement),
+  `bend_at` (la bielle plie en 0,18 s, éclats, secousse, bielle orange ensuite). `full` = eau déjà dedans (plans suivants),
+  `labels: false` retire AIR / WATER. Cadrages (en coordonnées non miroir : x' = 1080 − x) : conduit x 760 y 470 s 2,2 ;
+  flaque x 540 y 600-760 s 1,5-2,0 ; bielle x 560 y 880 s 1,8 ; tout x 540 y 860 s 1,05.
+Projection contre réalité : teinte `cold` + note « IF HE RESTARTS… » sur les plans de ce qui pourrait arriver, aucune teinte sur
+le retour à la décision.
 
 ### `personnage` : le héros muet, raton laveur mécano « UH » (1/11 ; actions comiques 1/11 soir)
 h (1/11) : « on ajoutera un perso 2D pour créer un lien » ; puis (16:13Z, carte « Héros muet, gestes drôles ») : « soit il fait

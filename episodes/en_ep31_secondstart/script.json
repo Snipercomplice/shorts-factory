@@ -1,0 +1,40 @@
+{
+ "lang": "en",
+ "voice": {"name": "Gemini TTS, voix Kore", "model": "gemini TTS (tools/voix_gemini.py)", "note": "profil conteur ; temps suspendu après la phrase 1, mini-silence avant « bend »"},
+ "voice_style": "conteur",
+ "special": "special_gpt",
+ "special_note": "Direction créative GPT relayée par h le 4/11 19:21Z (issue #121, commentaire 6639852890). Hors essai accroche A/S. Épreuve muette du mouvement central (eau admission → cylindre → bielle qui plie) AVANT la voix ; une seule vidéo finale présentée à h.",
+ "objectifs": {"pourcentage_regarde": 55, "partages_pour_mille": 3, "vues_instagram_h72": 3000,
+   "note": "hypothèse écrite avant publication : une décision humaine imminente + conséquence mécanique cachée rendue visible retient au-delà de la moitié ET donne une raison d'avertir un proche (partages > ép. 29/30, 0 partage) ; contredite si partages ≤ 1 ‰ à H+72 ou % regardé ≤ 46 %"},
+ "title": "Don't Restart a Car That Stalled in Floodwater",
+ "sujet_file": null,
+ "emotion": "peur",
+ "moteur": "erreur imminente (le réflexe de redémarrer)",
+ "fin": "implicite",
+ "ligne_cle": "Water barely compresses, and the force can bend a connecting rod.",
+ "image_choc": "dès 0 s : voiture arrêtée dans l'eau jusqu'aux portes, la patte de UH s'approche du bouton START",
+ "objection": "« Tout calage dans l'eau ne plie pas une bielle » : vrai, d'où « may », « can », « could » partout ; la vidéo montre une projection (« possible future ») puis le retour à la décision.",
+ "lines": [
+  {"key": "hook", "text": "One more start could destroy this engine."},
+  {"key": "situation", "text": "It just stalled in floodwater, and the driver wants to try again."},
+  {"key": "menace", "text": "But rising water may have reached the air intake."},
+  {"key": "mecanisme", "text": "Cranking can pull that water into a cylinder, where the piston is supposed to squeeze air."},
+  {"key": "choc", "text": "Water barely compresses, and the force can bend a connecting rod."},
+  {"key": "enjeu", "text": "That second attempt can turn a stall into major engine damage."},
+  {"key": "conseil", "text": "If your car stalls in floodwater, prioritize safety, don't restart it, and call for help."}
+ ],
+ "facts": [
+  "RACQ, « What to do if your vehicle has been flooded » (lu le 4/11/2026) : « Owners of cars submerged in floodwaters are warned not to try starting them » ; « If the engine is started, water can get pulled in from the intake manifold, air cleaner and intake » ; l'eau ne se comprime pas, le moteur se bloque (hydraulic lock) ; « This will very likely cause internal damage such as bent conrods and valves ». → phrases 3, 4, 5, 6.",
+  "RAC, « Driving in heavy rain » (lu le 4/11/2026) : « If your engine cuts out after driving through deep water, do not attempt to restart it, as engine damage may occur » ; feux de détresse, appeler l'assistance ; si la voiture est coincée dans l'eau, la laisser et gagner un terrain plus haut. → phrases 2, 6, 7.",
+  "AAA, « Flood-damaged cars » (lu le 4/11/2026) : « never attempt to start a flood-damaged car until a thorough vehicle inspection has been performed by a qualified technician ». → phrase 7.",
+  "CDX Learning Systems (manuel de mécanique, cité par GPT) : verrouillage hydrostatique, l'eau dans un cylindre peut plier une bielle ; ne pas insister au démarreur. → phrase 5.",
+  "Aucun chiffre dans le texte. Modaux partout (could, may, can) : la casse n'est pas systématique."
+ ],
+ "exceptions": "Not every stall in water bends a rod, and the damage may already be done before the restart: only a technician can tell. Hybrids and EVs: don't restart either (high-voltage risk, RACQ). If water is rising around you, leave the car and get to higher ground first.",
+ "hooks": [
+  "One more start could destroy this engine.",
+  "Your car just stalled in water. Turning the key again could wreck it.",
+  "This driver is about to make a very expensive second try."
+ ],
+ "description_question": "Would you have tried to restart it?"
+}

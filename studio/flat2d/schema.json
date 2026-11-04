@@ -1179,6 +1179,106 @@
           "doc": "durée du fondu vers la culasse (défaut 1,0 s)"
         }
       }
+    },
+    "hydrolock": {
+      "verbe": "caler dans l'eau, vouloir redémarrer, l'eau qui monte jusqu'à la prise d'air, le démarreur qui aspire l'eau dans un cylindre, le piston qui comprime l'air mais pas l'eau, la bielle qui plie ; renoncer, feux de détresse, appeler (4/11, ép. 31)",
+      "bouge_seul": true,
+      "params": {
+        "view": {
+          "type": "enum",
+          "values": [
+            "cabin",
+            "car",
+            "engine"
+          ],
+          "default": "engine",
+          "doc": "cabin = habitacle conducteur de profil (siège libre pour perso in_scene seat, bouton START qui pulse, crue derrière les vitres) ; car = voiture arrêtée dans la rue inondée ; engine = un cylindre en coupe"
+        },
+        "flood": {
+          "type": "number",
+          "doc": "cabin : hauteur de la crue derrière les vitres (y, défaut 850)"
+        },
+        "glow": {
+          "type": "bool",
+          "doc": "cabin : l'anneau du bouton START pulse (défaut true)"
+        },
+        "button_x": {
+          "type": "number",
+          "doc": "cabin : centre du bouton START (655)"
+        },
+        "button_y": {
+          "type": "number",
+          "doc": "cabin : (790)"
+        },
+        "hazard_at": {
+          "type": "time",
+          "doc": "cabin : feux de détresse (triangle et reflets orange qui clignotent)"
+        },
+        "water": {
+          "type": "keys",
+          "doc": "car : niveau de l'eau [{at, v, dur}] en y écran (1235 = sous la prise d'air, 1238 = à la prise d'air ; sol 1300)"
+        },
+        "car_x": {
+          "type": "number",
+          "doc": "car : position de la voiture (140)"
+        },
+        "stall_at": {
+          "type": "time",
+          "doc": "car : les bulles du pot s'arrêtent (le moteur a calé)"
+        },
+        "cut_at": {
+          "type": "time",
+          "doc": "car : capot en coupe (moteur, boîte à air, prise d'air basse)"
+        },
+        "cut": {
+          "type": "bool",
+          "doc": "car : coupe déjà ouverte"
+        },
+        "intake_at": {
+          "type": "time",
+          "doc": "car : l'eau entre par la prise d'air et suit le conduit (1,4 s)"
+        },
+        "crank_at": {
+          "type": "time",
+          "doc": "car/engine : le démarreur tourne ; engine : début de l'admission"
+        },
+        "damage_at": {
+          "type": "time",
+          "doc": "car : le bloc vire à l'orange (dégâts)"
+        },
+        "duct_at": {
+          "type": "time",
+          "doc": "engine : le front d'eau avance dans le conduit (0,9 s)"
+        },
+        "close_at": {
+          "type": "time",
+          "doc": "engine : la soupape d'admission se ferme (défaut crank_at + 1,8)"
+        },
+        "squeeze_at": {
+          "type": "time",
+          "doc": "engine : compression, le piston remonte (défaut close_at + 0,2)"
+        },
+        "touch_at": {
+          "type": "time",
+          "doc": "engine : l'eau touche la culasse, le piston s'arrête, le vilebrequin force"
+        },
+        "bend_at": {
+          "type": "time",
+          "doc": "engine : la bielle plie (0,18 s), éclats, secousse ; bielle orange ensuite"
+        },
+        "full": {
+          "type": "bool",
+          "doc": "engine : eau déjà dans le cylindre au début du plan"
+        },
+        "mirror": {
+          "type": "bool",
+          "doc": "engine : conduit d'admission qui vient de la droite (raccord avec la vue car), textes à l'endroit"
+        },
+        "labels": {
+          "type": "bool",
+          "doc": "engine : étiquettes AIR / WATER (défaut true)"
+        }
+      }
     }
   },
   "indicators": {

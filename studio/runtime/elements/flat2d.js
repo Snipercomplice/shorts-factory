@@ -2771,7 +2771,217 @@
     };
   }
 
-  const KINDS = { friction, thread, heater, split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
+  // ---- `hydrolock` : la voiture calée dans l'eau et le 2e démarrage (4/11, ép. 31), d'après l'épreuve muette v1.1
+  // (/mnt/project-files/videos/epreuves/hydrolock/hydrolock_v1_1.html). Trois vues d'un même monde, heures ABSOLUES :
+  // `view: "cabin"` habitacle de profil côté conducteur (siège libre pour `perso` in_scene seat, bouton START sur la
+  // console, crue dehors, `hazard_at` feux de détresse) ; `view: "car"` la voiture arrêtée dans la rue inondée (`water`
+  // keys = niveau de l'eau, `stall_at` les bulles du pot s'arrêtent, `cut_at` capot en coupe, `intake_at` l'eau entre par
+  // la prise d'air et suit le conduit, `damage_at` moteur qui vire à l'orange) ; `view: "engine"` un cylindre en coupe
+  // (`duct_at` l'eau avance dans le conduit, `crank_at` → `close_at` admission, `squeeze_at` compression, `touch_at`
+  // l'eau touche la culasse et le piston s'arrête, `bend_at` la bielle plie ; `mirror` = conduit qui vient de la droite).
+  function hydrolock(g, sh) {
+    const view = sh.view || "engine", id = "hy" + (++gid);
+    const K = { bg2: "#132033", slateD: "#1A2638", steel: "#A9B4C2", steelD: "#6E7B8C", win: "#F2D9A6" };
+    const seg = (t, a, b) => (a == null ? 0 : clamp((t - a) / (b - a)));
+    const ez = (u) => ease.io(clamp(u));
+    const hash = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+    const wave = (x0, x1, y, amp, t, k = 28, sp = 3) => { let d = `M${x0},${y + 2000} L${x0},${y}`;
+      for (let x = x0; x <= x1; x += 12) d += ` L${x},${y + amp * Math.sin(x / k + t * sp) + amp * 0.5 * Math.sin(x / (k * 0.43) - t * sp * 1.7)}`;
+      return d + ` L${x1},${y + 2000} Z`; };
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
+    const dyn = S("g", {}, g);
+    // ------------------------------------------------ habitacle (conducteur de profil, regarde à droite)
+    if (view === "cabin") {
+      const BX = sh.button_x ?? 712, BY = sh.button_y ?? 940;
+      return (t) => {
+        const fl = sh.flood ?? 850;
+        let s = "";
+        // dehors (vitre de portière + pare-brise) : nuit, maisons lointaines, crue qui ondule
+        s += `<rect x="-400" y="300" width="1880" height="900" fill="${C.night2}"/>`;
+        for (let i = 0; i < 6; i++) { const x = -300 + i * 260; s += `<rect x="${x}" y="${600 - 60 * hash(i)}" width="180" height="${300}" fill="${C.slate}"/>`;
+          s += `<rect x="${x + 40}" y="${650 - 60 * hash(i)}" width="34" height="40" fill="${K.win}" opacity=".55"/>`; }
+        s += `<path d="${wave(-400, 1480, fl, 9, t)}" fill="${C.cold2}" opacity=".9"/>`;
+        s += `<path d="${wave(-400, 1480, fl + 14, 6, t + 1.3, 20, 4)}" fill="${C.cold}" opacity=".35"/>`;
+        for (let k = 0; k < 8; k++) { const x = ((hash(k) * 1500 + t * 60 * (0.5 + hash(k + 3))) % 1500) - 300; s += `<rect x="${x}" y="${fl + 18 + 40 * hash(k + 9)}" width="${50 + 60 * hash(k + 5)}" height="5" rx="2" fill="${C.cream}" opacity=".35"/>`; }
+        // pluie dehors seulement (jamais dans l'habitacle)
+        for (let k = 0; k < 40; k++) { const v = 1500 + 600 * hash(k + 20), y = ((hash(k + 30) * 1300 + t * v) % 1300) + 260, x = hash(k + 40) * 1600 - 300 - (y - 260) * 0.25;
+          s += `<rect x="${x}" y="${y}" width="4" height="${50 + 30 * hash(k)}" rx="2" fill="${C.cold}" opacity="${0.25 + 0.25 * hash(k + 50)}" transform="rotate(14 ${x} ${y})"/>`; }
+        // feux de détresse : reflets orange sur l'eau
+        const hz = sh.hazard_at != null && t >= sh.hazard_at ? (Math.floor((t - sh.hazard_at) * 2.6) % 2 === 0 ? 1 : 0) : 0;
+        if (hz) s += `<rect x="-400" y="${fl - 6}" width="1880" height="60" fill="${C.orange}" opacity=".22"/>`;
+        // caisse : toit, montant, portière, tableau de bord, console, plancher
+        s += `<rect x="-400" y="380" width="1300" height="92" rx="12" fill="${C.slate}"/>`;
+        s += `<path d="M-400 300 L1480 300 L1480 380 L-400 380 Z" fill="${C.night}"/>`;
+        s += `<path d="M560 470 L840 900 L900 900 L620 470 Z" fill="${C.slate}"/>`;                     // montant A
+        s += `<rect x="-400" y="900" width="1200" height="1200" fill="${C.slate}"/>`;                       // portière
+        s += `<rect x="-400" y="900" width="1000" height="22" fill="${C.slate2}"/>`;
+        s += `<rect x="-400" y="1080" width="980" height="70" rx="20" fill="${C.slate2}"/>`;
+        s += `<path d="M600 700 L1480 640 L1480 1600 L700 1600 C640 1400 600 1150 600 700 Z" fill="${C.slate}"/>`; // planche de bord
+        s += `<path d="M600 700 L1480 640 L1480 690 L610 748 Z" fill="${C.slate2}"/>`;
+        // console : bouton START (crème, anneau qui pulse = il appelle le doigt), bouton détresse
+        const pulse = sh.glow === false ? 0 : 0.5 + 0.5 * Math.sin(t * 6);
+        s += `<rect x="${BX - 72}" y="${BY - 82}" width="144" height="330" rx="26" fill="${C.slate2}"/>`;
+        s += `<circle cx="${BX}" cy="${BY}" r="${62 + 10 * pulse}" fill="${C.cream}" opacity="${0.12 + 0.2 * pulse}"/>`;
+        s += `<circle cx="${BX}" cy="${BY}" r="50" fill="${C.night}"/><circle cx="${BX}" cy="${BY}" r="50" fill="none" stroke="${C.cream}" stroke-width="6"/>`;
+        s += `<text x="${BX}" y="${BY - 6}" text-anchor="middle" fill="${C.cream}" font-family="Inter Display" font-weight="900" font-size="20" letter-spacing="1">ENGINE</text>`;
+        s += `<text x="${BX}" y="${BY + 20}" text-anchor="middle" fill="${C.cream}" font-family="Inter Display" font-weight="900" font-size="22" letter-spacing="1">START</text>`;
+        const HX = BX, HY = BY + 150;
+        s += `<path d="M${HX},${HY - 30} L${HX + 32},${HY + 24} L${HX - 32},${HY + 24} Z" fill="${hz ? C.orange : "none"}" stroke="${hz ? C.orange : C.cream2}" stroke-width="7" stroke-linejoin="round"/>`;
+        if (hz) s += `<circle cx="${HX}" cy="${HY}" r="64" fill="${C.orange}" opacity=".25"/>`;
+        // volant de profil (ellipse fine) et colonne
+        s += `<path d="M640 760 L520 720" stroke="${C.slate2}" stroke-width="34" stroke-linecap="round"/>`;
+        s += `<ellipse cx="505" cy="715" rx="26" ry="150" fill="none" stroke="${C.mist}" stroke-width="22" transform="rotate(-24 505 715)"/>`;
+        // siège
+        s += `<path d="M60 1140 L420 1140 C470 1140 480 1170 470 1200 L450 1260 L50 1260 C10 1260 0 1230 10 1200 Z" fill="${C.slate2}"/>`;
+        s += `<path d="M120 640 L220 640 L250 1150 L120 1150 C80 1050 80 850 120 640 Z" fill="${C.slate2}"/>`;
+        s += `<rect x="110" y="540" width="120" height="110" rx="40" fill="${C.slate2}"/>`;
+        s += `<rect x="-400" y="1440" width="1880" height="1000" fill="#121C2E"/>`;
+        dyn.innerHTML = s;
+      };
+    }
+    // ------------------------------------------------ voiture arrêtée dans la rue inondée
+    if (view === "car") {
+      const back = S("g", {}, g); g.appendChild(dyn);
+      const CXo = sh.car_x ?? 140, CYo = 1000;
+      // décor fixe : maisons, lampadaire, route sous l'eau
+      for (let i = 0; i < 6; i++) { const x = -360 + i * 330; S("rect", { x, y: 760 - 90 * hash(i + 2), width: 260, height: 560, fill: C.slate }, back);
+        S("path", { d: `M${x - 20} ${760 - 90 * hash(i + 2)} L${x + 130} ${640 - 90 * hash(i + 2)} L${x + 280} ${760 - 90 * hash(i + 2)} Z`, fill: C.slate }, back);
+        S("rect", { x: x + 50, y: 830 - 90 * hash(i + 2), width: 50, height: 60, fill: K.win, opacity: 0.6 }, back);
+        S("rect", { x: x + 150, y: 830 - 90 * hash(i + 2), width: 50, height: 60, fill: K.win, opacity: hash(i) > 0.5 ? 0.6 : 0.15 }, back); }
+      S("rect", { x: 1010, y: 620, width: 14, height: 700, fill: C.mist }, back);
+      S("circle", { cx: 1017, cy: 620, r: 90, fill: K.win, opacity: 0.12 }, back);
+      S("rect", { x: -400, y: 1300, width: 1880, height: 700, fill: C.road }, back);
+      const carG = S("g", { transform: `translate(${CXo} ${CYo})` }, back);
+      const vc = car(carG);
+      const cutG = S("g", { transform: `translate(${CXo} ${CYo})` }, back);
+      const over = S("g", {}, g);   // eau par-dessus la voiture
+      return (t) => {
+        const wy = kf(sh.water, t, "v", 1235);
+        vc.set(t, { lights: 0.45, roll: 0 });
+        // capot en coupe : moteur (bloc + un cylindre), boîte à air, prise d'air basse derrière le pare-chocs, conduit
+        const cu = sh.cut_at != null ? prog(t, sh.cut_at, 0.6) : (sh.cut ? 1 : 0);
+        const dmg = sh.damage_at != null ? prog(t, sh.damage_at, 0.5) : 0;
+        let c = "";
+        if (cu > 0) {
+          c += `<g opacity="${cu}"><path d="M600 128 L632 124 C664 134 718 140 752 150 C778 158 790 174 792 200 L794 246 L600 246 Z" fill="${C.night2}"/>`;
+          c += `<path d="M632 124 C664 134 718 140 752 150 C778 158 790 174 792 200" fill="none" stroke="${C.cream}" stroke-width="4" stroke-dasharray="14 10" opacity=".7"/>`;
+          const blk = dmg > 0 ? mix(C.mist, C.orange, dmg * (0.75 + 0.25 * Math.sin(t * 10))) : C.mist;
+          c += `<rect x="606" y="148" width="92" height="94" rx="10" fill="${blk}"/><rect x="630" y="156" width="44" height="60" rx="6" fill="${C.night2}"/>`;
+          c += `<rect x="634" y="${190 + 14 * Math.sin(t * (sh.crank_at != null && t > sh.crank_at ? 30 : 0))}" width="36" height="22" rx="4" fill="${C.cream2}"/>`;
+          c += `<rect x="714" y="150" width="60" height="44" rx="8" fill="${C.cream2}"/>`;                                   // boîte à air
+          c += `<path d="M762 194 L762 226 C762 236 770 240 782 240" stroke="${C.cream2}" stroke-width="20" fill="none"/>`;    // prise d'air basse
+          c += `<path d="M714 170 C700 170 690 160 676 156" stroke="${C.cream2}" stroke-width="18" fill="none"/>`;              // conduit vers le moteur
+          // eau dans la prise d'air puis le conduit
+          const ia = sh.intake_at != null ? ez(seg(t, sh.intake_at, sh.intake_at + 1.4)) : 0;
+          if (ia > 0) { const P = "M786 240 C770 240 762 236 762 226 L762 194 L744 194 L744 172 L714 170 C700 170 690 160 676 156";
+            c += `<path d="${P}" stroke="${C.cold}" stroke-width="12" fill="none" stroke-dasharray="${ia * 190} 400" stroke-linecap="round"/>`;
+            c += `<rect x="716" y="${194 - 40 * clamp(ia * 2 - 0.6)}" width="56" height="${40 * clamp(ia * 2 - 0.6)}" fill="${C.cold}" opacity=".85"/>`; }
+          c += `</g>`;
+        }
+        cutG.innerHTML = c;
+        // eau : surface ondulée, voiture « dans » l'eau (voile cyan), bulles du pot jusqu'au calage
+        let s = `<path d="${wave(-400, 1480, wy, 7, t)}" fill="${C.cold2}" opacity=".62"/>`;
+        s += `<path d="${wave(-400, 1480, wy, 7, t).replace(/ Z$/, "")}" fill="none" stroke="${C.cold}" stroke-width="5" opacity=".9"/>`;
+        for (let k = 0; k < 10; k++) { const x = ((hash(k) * 1500 + t * 50 * (0.5 + hash(k + 3))) % 1500) - 300; s += `<rect x="${x}" y="${wy + 26 + 70 * hash(k + 9)}" width="${50 + 70 * hash(k + 5)}" height="5" rx="2" fill="${C.cream}" opacity=".3"/>`; }
+        const bub = sh.stall_at != null ? 1 - seg(t, sh.stall_at, sh.stall_at + 0.4) : 0;
+        if (bub > 0) for (let k = 0; k < 7; k++) { const u = (t * 1.6 + k / 7) % 1; const bx = CXo + 30 - 30 * u + 8 * Math.sin(t * 9 + k), by = lerp(CYo + 262, wy, u);
+          s += `<circle cx="${bx}" cy="${by}" r="${8 + 8 * u}" fill="none" stroke="${C.cream}" stroke-width="4" opacity="${bub * (1 - u * 0.6)}"/>`; }
+        // vaguelettes contre la carrosserie
+        for (const x of [CXo + 20, CXo + 790]) s += `<path d="M${x - 40} ${wy} q20 ${-14 - 6 * Math.sin(t * 5)} 40 0 q20 ${-14 - 6 * Math.sin(t * 5 + 1)} 40 0" stroke="${C.cream}" stroke-width="5" fill="none" opacity=".5"/>`;
+        over.innerHTML = s;
+      };
+    }
+    // ------------------------------------------------ un cylindre en coupe (épreuve v1.1)
+    const CX = 540, BORE = 300, X0 = CX - BORE / 2, X1 = CX + BORE / 2, DECK = 560, ROOF = 500, CY = 1180, R = 120, L = 420, PIN = 95, PH = 160, HW = 92, XV = CX - 70, XE = CX + 70;
+    const crownAt = (th) => CY - (R * Math.cos(th) + Math.sqrt(L * L - R * R * Math.sin(th) ** 2)) - PIN;
+    let thLock = Math.PI; for (let a = Math.PI; a < 2 * Math.PI; a += 0.001) if (crownAt(a) - HW <= DECK - 8) { thLock = a; break; }
+    const DELTA = 0.55, mir = !!sh.mirror;
+    const T = { duct: sh.duct_at ?? -10, crank: sh.crank_at ?? -10, close: sh.close_at, squeeze: sh.squeeze_at, touch: sh.touch_at, bend: sh.bend_at };
+    if (T.close == null) T.close = T.crank + 1.8;
+    if (T.squeeze == null) T.squeeze = T.close + 0.2;
+    if (T.touch == null) T.touch = T.squeeze + 1.0;
+    const DUCT = `M -60 420 L 250 420 C 330 420 380 430 410 470 C 430 495 440 515 ${XV} 535`, DL = 560;
+    const X = (x) => (mir ? 1080 - x : x);
+    const st = (t) => {
+      const o = {};
+      if (t < T.close) o.th = lerp(0.05, Math.PI, seg(t, T.crank, T.close - 0.1));
+      else o.th = Math.PI + Math.pow(seg(t, T.squeeze, T.touch), 1.15) * (thLock - Math.PI);
+      o.crown = crownAt(Math.min(o.th, thLock));
+      o.bend = T.bend != null ? ez(seg(t, T.bend, T.bend + 0.18)) : 0;
+      if (o.bend > 0) o.th = thLock + DELTA * o.bend;
+      o.valve = t < T.close ? ez(seg(t, T.crank, T.crank + 0.3)) : 1 - ez(seg(t, T.close, T.close + 0.2));
+      o.duct = ez(seg(t, T.duct, T.duct + 0.9));
+      o.pour = t > T.crank + 0.5 && t < T.close + 0.1 ? Math.min(1, seg(t, T.crank + 0.5, T.crank + 0.7)) * (1 - seg(t, T.close - 0.1, T.close + 0.1)) : 0;
+      o.water = (sh.full ? 1 : ez(seg(t, T.crank + 0.6, T.close))) * HW;
+      o.press = t > T.squeeze ? ez(seg(t, T.squeeze, T.touch)) : 0;
+      o.strain = t >= T.touch && (T.bend == null || t < T.bend + 0.2) ? 1 : 0;   // le vilebrequin force, rien ne bouge
+      o.shake = o.bend > 0 && t < T.bend + 0.6 ? Math.sin((t - T.bend) * 90) * 14 * (1 - seg(t, T.bend, T.bend + 0.6)) : o.strain ? Math.sin(t * 70) * 2.5 : 0;
+      o.flash = T.bend != null && t >= T.bend && t < T.bend + 0.35 ? 1 - seg(t, T.bend, T.bend + 0.35) : 0;
+      return o;
+    };
+    const rodPath = (px, py, qx, qy) => { const dx = qx - px, dy = qy - py, c = Math.hypot(dx, dy), sag = Math.sqrt(Math.max(0, 3 * c * (L - c) / 8)),
+      mx = (px + qx) / 2, my = (py + qy) / 2, nx = -dy / c, ny = dx / c, k = sag * 2; return `M${px},${py} Q${mx + nx * k},${my + ny * k} ${qx},${qy}`; };
+    return (t) => {
+      const o = st(t); let s = "", txt = "";
+      s += `<rect x="${X0 - 110}" y="${DECK}" width="${BORE + 220}" height="${1000 - DECK}" rx="10" fill="${C.slate}"/>`;
+      s += `<path d="M${X0 - 110},1000 L${X0 - 170},1260 Q${CX},1440 ${X1 + 170},1260 L${X1 + 110},1000 Z" fill="${C.slate}"/>`;
+      s += `<rect x="${X0}" y="${DECK}" width="${BORE}" height="${1010 - DECK}" fill="${K.bg2}"/>`;
+      s += `<path d="M${X0 - 60},1010 L${X0 - 110},1240 Q${CX},1380 ${X1 + 110},1240 L${X1 + 60},1010 Z" fill="${K.bg2}"/>`;
+      for (let y = DECK + 20; y < 1000; y += 34) s += `<line x1="${X0 - 100}" y1="${y}" x2="${X0 - 20}" y2="${y - 40}" stroke="${K.slateD}" stroke-width="8"/><line x1="${X1 + 20}" y1="${y}" x2="${X1 + 100}" y2="${y - 40}" stroke="${K.slateD}" stroke-width="8"/>`;
+      s += `<path d="M${X0 - 130},${DECK} L${X0 - 130},330 L${X1 + 150},330 L${X1 + 150},${DECK} L${X1},${DECK} L${X1 - 40},${ROOF} L${X0 + 40},${ROOF} L${X0},${DECK} Z" fill="${C.mist}"/>`;
+      s += `<path d="M${XE} 535 C ${XE + 40} 480 ${XE + 80} 430 1140 420" stroke="${K.bg2}" stroke-width="64" fill="none"/>`;
+      s += `<path d="${DUCT}" stroke="${K.bg2}" stroke-width="78" fill="none"/>`;
+      const front = o.duct * DL;
+      if (front > 1) {
+        s += `<path d="${DUCT}" stroke="${C.cold2}" stroke-width="58" fill="none" stroke-dasharray="${front} ${DL + 400}"/>`;
+        s += `<path d="${DUCT}" stroke="${C.cold}" stroke-width="40" fill="none" stroke-dasharray="${front} ${DL + 400}"/>`;
+        const flowing = t < T.close + 0.2 ? 1 : 0.25;
+        for (let k = 0; k < 7; k++) { const u = ((t * 0.9 + k / 7) % 1) * front; s += `<path d="${DUCT}" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity="${0.55 * flowing}" stroke-dasharray="1 ${u} 34 ${DL + 400}"/>`; }
+      }
+      const lift = 34 * o.valve;
+      s += `<rect x="${XV - 9}" y="300" width="18" height="${235 + lift}" fill="${K.steel}"/>`;
+      s += `<path d="M${XV - 46},${DECK - 10 + lift} L${XV + 46},${DECK - 10 + lift} L${XV + 14},${DECK - 34 + lift} L${XV - 14},${DECK - 34 + lift} Z" fill="${K.steel}"/>`;
+      s += `<rect x="${XE - 9}" y="300" width="18" height="235" fill="${K.steelD}"/>`;
+      s += `<path d="M${XE - 46},${DECK - 10} L${XE + 46},${DECK - 10} L${XE + 14},${DECK - 34} L${XE - 14},${DECK - 34} Z" fill="${K.steelD}"/>`;
+      const cpx = CX + R * Math.sin(o.th), cpy = CY - R * Math.cos(o.th);
+      s += `<circle cx="${CX}" cy="${CY}" r="${R + 60}" fill="${C.mist}" opacity=".9"/>`;
+      s += `<path d="M${CX},${CY} m-150,0 a150,150 0 0,0 300,0 Z" fill="${K.slateD}" transform="rotate(${o.th * 180 / Math.PI} ${CX} ${CY})"/>`;
+      s += `<circle cx="${CX}" cy="${CY}" r="34" fill="${K.steelD}"/>`;
+      const cw = o.crown, py = cw + PIN, rp = rodPath(CX, py, cpx, cpy);
+      if (o.bend > 0) s += `<path d="${rp}" stroke="${C.orange}" stroke-width="70" fill="none" opacity="${0.25 * o.bend + 0.25 * o.flash}" stroke-linecap="round"/>`;
+      s += `<path d="${rp}" stroke="${o.bend > 0 ? C.orange : K.steel}" stroke-width="44" fill="none" stroke-linecap="round"/>`;
+      s += `<path d="${rp}" stroke="#fff" stroke-width="8" fill="none" opacity=".25" stroke-linecap="round" transform="translate(-10 0)"/>`;
+      s += `<circle cx="${cpx}" cy="${cpy}" r="44" fill="${K.steel}"/><circle cx="${cpx}" cy="${cpy}" r="16" fill="${K.steelD}"/>`;
+      s += `<rect x="${X0 + 6}" y="${cw}" width="${BORE - 12}" height="${PH}" rx="8" fill="${C.cream2}"/><rect x="${X0 + 6}" y="${cw}" width="${BORE - 12}" height="22" rx="6" fill="${C.cream}"/>`;
+      for (let k = 0; k < 3; k++) s += `<rect x="${X0 + 6}" y="${cw + 30 + k * 16}" width="${BORE - 12}" height="6" fill="${K.steelD}"/>`;
+      s += `<circle cx="${CX}" cy="${py}" r="26" fill="${K.steelD}"/>`;
+      if (o.water > 1) { const top = cw - o.water, amp = o.strain || o.bend > 0 ? 1.5 : 7 * (1 - o.press * 0.7);
+        let d = `M${X0},${cw} L${X0},${top} `; for (let x = X0; x <= X1; x += 10) d += `L${x},${top + amp * Math.sin(x / 28 + t * 9)} `;
+        s += `<path d="${d}L${X1},${cw} Z" fill="${C.cold}"/><rect x="${X0}" y="${cw - o.water * 0.45}" width="${BORE}" height="${o.water * 0.45}" fill="${C.cold2}" opacity=".45"/>`;
+        if (o.press > 0.3) { const a = (o.press - 0.3) / 0.7; for (let k = 1; k < 4; k++) { const y = top + o.water * k / 4 + Math.sin(t * 70 + k) * (o.strain ? 2 : 0.6);
+          s += `<line x1="${X0 + 14}" y1="${y}" x2="${X1 - 14}" y2="${y}" stroke="#fff" stroke-width="4" opacity="${0.5 * a}"/>`; } }
+        for (let k = 0; k < 6; k++) { const bx = X0 + 20 + hash(k) * (BORE - 40), by = cw - ((t * 60 + hash(k + 9) * 80) % Math.max(8, o.water - 6)); s += `<circle cx="${bx}" cy="${by}" r="${4 + hash(k + 3) * 5}" fill="#fff" opacity=".5"/>`; }
+        if (sh.labels !== false && o.water > HW * 0.7) txt += `<text x="${X(CX)}" y="${top + o.water / 2 + 14}" text-anchor="middle" fill="${C.night}" font-family="Inter Display" font-weight="900" font-size="40" letter-spacing="4">WATER</text>`; }
+      if (o.pour > 0) { const top = DECK - 10 + lift, bot = cw - o.water;
+        for (let k = 0; k < 9; k++) { const u = (t * 2.2 + k / 9) % 1, y = lerp(top, bot, u), x = XV + lerp(-30, 30, hash(k)) + u * 30; s += `<ellipse cx="${x}" cy="${y}" rx="${10 * o.pour}" ry="${18 * o.pour}" fill="${C.cold}"/>`; }
+        s += `<path d="M${XV - 40},${top} Q${XV - 10},${(top + bot) / 2} ${XV - 20},${bot} L${XV + 40},${bot} Q${XV + 30},${(top + bot) / 2} ${XV + 40},${top} Z" fill="${C.cold}" opacity="${0.55 * o.pour}"/>`; }
+      { const wt = cw - o.water, gap = Math.max(0, wt - ROOF);
+        if (gap > 4 && t >= T.close) { for (let k = 0; k < 26; k++) { const x = X0 + 16 + hash(k + 40) * (BORE - 32), y = ROOF + 8 + hash(k + 70) * (gap - 14);
+          s += `<circle cx="${x + Math.sin(t * 5 + k) * 3}" cy="${y}" r="${4 + 3 * o.press}" fill="${C.cream}" opacity="${0.35 + 0.4 * o.press}"/>`; }
+          if (sh.labels !== false && gap > 46) txt += `<text x="${X(CX)}" y="${ROOF + gap / 2 + 13}" text-anchor="middle" fill="${C.cream}" font-family="Inter Display" font-weight="900" font-size="${Math.min(40, gap * 0.55)}" letter-spacing="4" opacity="${0.9}">AIR</text>`; } }
+      if (o.press > 0.05 && (T.bend == null || t < T.bend + 0.6)) { const a = Math.min(1, o.press * 1.4) * (T.bend != null && t > T.bend ? 1 - seg(t, T.bend + 0.2, T.bend + 0.6) : 1);
+        for (const dx of [-90, 90]) { const x = CX + dx, y1 = cw + PH - 10 + (o.strain ? 6 * Math.sin(t * 40) : 0);
+          s += `<path d="M${x},${y1 + 100} L${x},${y1 + 10} M${x - 22},${y1 + 34} L${x},${y1 + 6} L${x + 22},${y1 + 34}" stroke="${C.cream}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${a}"/>`; } }
+      if (o.flash > 0) { const mx = (CX + cpx) / 2, my = (py + cpy) / 2;
+        for (let k = 0; k < 10; k++) { const a = k / 10 * 2 * Math.PI, r0 = 70 + 40 * (1 - o.flash), r1 = r0 + 60 * o.flash;
+          s += `<line x1="${mx + r0 * Math.cos(a)}" y1="${my + r0 * Math.sin(a)}" x2="${mx + r1 * Math.cos(a)}" y2="${my + r1 * Math.sin(a)}" stroke="${C.cream}" stroke-width="10" stroke-linecap="round" opacity="${o.flash}"/>`; } }
+      let out = `<g transform="translate(${o.shake},0)"><g transform="${mir ? "translate(1080 0) scale(-1 1)" : ""}">${s}</g>${txt}</g>`;
+      if (o.flash > 0) out += `<rect x="-400" y="-600" width="1880" height="2600" fill="#fff" opacity="${0.12 * o.flash}"/>`;
+      dyn.innerHTML = out;
+    };
+  }
+
+  const KINDS = { hydrolock, friction, thread, heater, split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;
