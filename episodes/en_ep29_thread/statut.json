@@ -8,7 +8,8 @@
  "video": "/mnt/project-files/videos/en_ep29_thread/",
  "feu_vert_h": "h 3/11 23:32Z : « top! publie » (rendu de contrôle v1 avec son, 34,5 s)",
  "creneau": "publication immédiate (h « publie » 3/11 23:32Z, précédent ép. 25) : 23:50Z = 00:50 Paris = 18:50 New York, 1er Short de la journée de New York du 3/11 (ép. 25 parti à 00:08Z = 2/11 NY) ; hors créneaux A/B/C de config/publication.json",
- "publish_at": "2026-11-03T23:50:00Z",
+ "publish_at": "2026-11-04T00:20:00Z",
  "exports": "tmp/export-en_ep29_thread",
- "youtube": "quota Upload-Post épuisé jusqu'au 28/11"
+ "youtube": "quota Upload-Post épuisé jusqu'au 28/11",
+ "note_publication": "4/11 00:10Z : rien parti à 23:50Z, les scripts FB/IG plantaient sur l'ép. 27 sans publication.json (corrigé PR #128) ; créneau déplacé à 00:20Z (01:20 Paris) pour redéclencher la tournée GitHub (cron fermé 23 h-9 h UTC, seul le push de statut.json la lance)"
 }
