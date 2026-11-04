@@ -1,0 +1,43 @@
+{
+ "ok": false,
+ "note_sur_10": 6.5,
+ "retenu": "Friction makes the metal soft and squeezes out dirt to weld it.",
+ "question_accroche": "If it is not melting, how do the two metal bars join together?",
+ "accroche": "You think welding means melting metal. Watch this: nothing here melts.",
+ "non_examine": [
+  "Qualité du son et rythme de la voix off",
+  "Exactitude métallurgique précise du type d'acier"
+ ],
+ "ecart_reference": "Les meilleures vidéos de vulgarisation mécanique montrent d'abord la pièce de moteur cassée en fonctionnement pour créer un enjeu avant d'expliquer le procédé de fabrication.",
+ "prevision": {
+  "pct_regarde": 48,
+  "partages_pm": 1.2
+ },
+ "idees": [
+  "La friction entre deux barres ramollit l'acier sans le fondre",
+  "La pression continue expulse la couche de saleté vers l'extérieur",
+  "L'impulsion finale forge les deux barres en une seule pièce"
+ ],
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "L'accroche actuelle donne la réponse technique dès la première phrase ('it's being squeezed out') et n'attaque pas directement une croyance du spectateur.",
+   "correction": "You think welding means melting metal. Watch this: nothing here melts.",
+   "cible": "texte"
+  }
+ ],
+ "p1": [],
+ "manques": [],
+ "points_forts": [
+  "Visualisation concrète et satisfaisante du bourrelet de métal chaud qui s'éjecte",
+  "Déroulement logique très clair sans jargon inutile",
+  "Exemple concret de l'application (soupape d'échappement) bien amené en fin de Reel"
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "script.json",
+  "secondes": 13.3,
+  "tokens_gemini": 4323,
+  "date": "2026-11-04T15:14:24Z"
+ }
+}
