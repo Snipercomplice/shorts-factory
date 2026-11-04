@@ -2608,7 +2608,16 @@
         // `flip: true` (31/10, variété des plans) : la scène est dessinée en miroir ; les textes sont remis à l'endroit
         // (chacun retourné autour de son propre centre) ; la caméra garde les coordonnées de la scène non retournée
         const inner = sh.flip ? S("g", { transform: "translate(1080 0) scale(-1 1)" }, cam) : cam;
-        const draw = KINDS[sh.kind](inner, sh);
+        // scènes de la chaîne FR (studio/runtime/elements/flat2d_fr.js, 4/11) : dessinées en 1920 × 1080 natifs, posées
+        // dans la bande paysage du repère 1080 × 1920 ; leur caméra s'écrit aussi en coordonnées natives (convertie ici)
+        const FR = (HF.flat2dKinds || {})[sh.kind];
+        if (FR && !sh._camfr) {
+          sh._camfr = true;
+          sh.cam = (sh.cam && sh.cam.length ? sh.cam : [{ at: sh.at }]).map((k, i) => ({ ...k,
+            ...(k.x != null || !i ? { x: (k.x ?? 960) * 0.5625 } : {}),
+            ...(k.y != null || !i ? { y: 656.25 + (k.y ?? 540) * 0.5625 } : {}) }));
+        }
+        const draw = FR ? FR(S("g", { transform: "translate(0 656.25) scale(0.5625)" }, inner), sh.from_at != null ? { ...sh, at: sh.from_at } : sh) : KINDS[sh.kind](inner, sh);
         // personnage DANS la scène (1/11 soir) : dessiné dans le repère de la caméra, avant le retournement des textes
         const whoIn = sh.perso && sh.perso.in_scene ? persoOverlay(inner, sh, true) : null;
         if (sh.flip) for (const tx of [...inner.querySelectorAll("text")]) {
@@ -2624,6 +2633,7 @@
       if (p.watch) watch(over, p.watch);
       if (p.brake) brakeMeter(over, p.brake);
       if (p.notes) notes(over, p.notes);
+      if (p.abonne && HF.flat2dAbonne) HF.flat2dAbonne(svg, p.abonne);   // rappel « abonne-toi » (chaîne FR, 4/11)
       HF.onTick((t) => {
         for (const s of shots) {
           const on = t >= s.sh.at && t < s.end;

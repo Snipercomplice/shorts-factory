@@ -1,0 +1,804 @@
+{
+ "note": "généré par decoupage.py (ne pas éditer à la main)",
+ "day": false,
+ "nouveaute": "les globules rouges en navettes dont le monoxyde prend les sièges",
+ "options": {
+  "overlays": []
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "pictos",
+   "phrase": "c4p1s1",
+   "items": [
+    {
+     "icon": "personne",
+     "at": 1.613
+    },
+    {
+     "icon": "poumons",
+     "at": 3.693,
+     "pulse_at": 3.693
+    },
+    {
+     "icon": "question",
+     "at": 4.006
+    }
+   ],
+   "cam": [
+    {
+     "at": 1.313,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 1.363,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.62
+    }
+   ]
+  },
+  {
+   "at": 5.283,
+   "scene": "sang",
+   "phrase": "c4p1s2",
+   "cam": [
+    {
+     "at": 5.233,
+     "x": 930,
+     "y": 520,
+     "s": 1.05
+    },
+    {
+     "at": 5.2829999999999995,
+     "x": 960,
+     "y": 560,
+     "s": 1.0,
+     "dur": 8.219999999999999
+    }
+   ]
+  },
+  {
+   "at": 9.323,
+   "scene": "sang",
+   "phrase": "c4p1s2",
+   "from_at": 5.283,
+   "cam": [
+    {
+     "at": 9.323,
+     "x": 930,
+     "y": 560,
+     "s": 1.05
+    },
+    {
+     "at": 9.373000000000001,
+     "x": 936.0,
+     "y": 560,
+     "s": 1.05,
+     "dur": 4.04
+    }
+   ]
+  },
+  {
+   "at": 13.363,
+   "scene": "sang",
+   "phrase": "c4p1s4",
+   "cam": [
+    {
+     "at": 13.313,
+     "x": 930,
+     "y": 560,
+     "s": 1.05
+    },
+    {
+     "at": 13.363000000000001,
+     "x": 990,
+     "y": 560,
+     "s": 1.05,
+     "dur": 5.119999999999999
+    }
+   ]
+  },
+  {
+   "at": 18.583,
+   "scene": "sang",
+   "phrase": "c4p1s5",
+   "cam": [
+    {
+     "at": 18.533,
+     "x": 930,
+     "y": 520,
+     "s": 1.05
+    },
+    {
+     "at": 18.583000000000002,
+     "x": 990,
+     "y": 520,
+     "s": 1.05,
+     "dur": 6.18
+    }
+   ]
+  },
+  {
+   "at": 24.843,
+   "scene": "sang",
+   "phrase": "c4p2s1",
+   "co_at": 26.693,
+   "cam": [
+    {
+     "at": 24.793,
+     "x": 930,
+     "y": 560,
+     "s": 1.05
+    },
+    {
+     "at": 24.843,
+     "x": 960,
+     "y": 560,
+     "s": 1.05,
+     "dur": 7.640000000000001
+    }
+   ]
+  },
+  {
+   "at": 29.633,
+   "scene": "chiffre",
+   "phrase": "c4p2s2",
+   "value": "× 200",
+   "label": "plus fort que l'oxygène",
+   "bar": 0.95,
+   "fill_at": 30.033,
+   "cam": [
+    {
+     "at": 28.253,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 28.303,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.18
+    }
+   ]
+  },
+  {
+   "at": 31.783,
+   "scene": "sang",
+   "phrase": "c4p2s3",
+   "co": true,
+   "cam": [
+    {
+     "at": 31.733,
+     "x": 960,
+     "y": 560,
+     "s": 1.05
+    },
+    {
+     "at": 31.783,
+     "x": 990,
+     "y": 560,
+     "s": 1.05,
+     "dur": 5.419999999999998
+    }
+   ]
+  },
+  {
+   "at": 37.663,
+   "scene": "sang",
+   "phrase": "c4p2s4",
+   "co": true,
+   "pale_at": 47.193,
+   "cam": [
+    {
+     "at": 37.613,
+     "x": 960,
+     "y": 560,
+     "s": 1.05
+    },
+    {
+     "at": 37.663,
+     "x": 960,
+     "y": 560,
+     "s": 1.0,
+     "dur": 12.32
+    }
+   ]
+  },
+  {
+   "at": 43.953,
+   "scene": "sang",
+   "phrase": "c4p2s4",
+   "co": true,
+   "pale_at": 47.193,
+   "from_at": 37.663,
+   "cam": [
+    {
+     "at": 43.953,
+     "x": 930,
+     "y": 560,
+     "s": 1.05
+    },
+    {
+     "at": 44.003,
+     "x": 936.0,
+     "y": 560,
+     "s": 1.05,
+     "dur": 6.29
+    }
+   ]
+  },
+  {
+   "at": 50.243,
+   "scene": "citation",
+   "phrase": "c4p2s6",
+   "source": "INRS, fiche toxicologique n° 47",
+   "quote": "Il se fixe aussi sur la cytochrome c-oxydase : la respiration des cellules ralentit.",
+   "sub": "d'où une inhibition de la respiration mitochondriale",
+   "icon": "cellule",
+   "cam": [
+    {
+     "at": 50.193,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 50.242999999999995,
+     "x": 940,
+     "y": 560,
+     "s": 1.05,
+     "dur": 5.940000000000005
+    }
+   ]
+  },
+  {
+   "at": 56.223,
+   "scene": "pictos",
+   "phrase": "c4p2s7",
+   "items": [
+    {
+     "icon": "coeur",
+     "at": 56.473,
+     "label": "pendant le trajet",
+     "bar_at": 58.453
+    },
+    {
+     "icon": "cellule",
+     "at": 59.373,
+     "label": "à l'arrivée",
+     "bar_at": 60.173
+    }
+   ],
+   "cam": [
+    {
+     "at": 56.173,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 56.223,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.43
+    }
+   ]
+  },
+  {
+   "at": 60.953,
+   "scene": "pictos",
+   "phrase": "c4p2s8",
+   "items": [
+    {
+     "icon": "cerveau",
+     "at": 61.203,
+     "s": 2.0,
+     "x": 760
+    },
+    {
+     "icon": "tete",
+     "at": 63.293,
+     "s": 1.6,
+     "x": 1200
+    }
+   ],
+   "cam": [
+    {
+     "at": 60.903,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 60.952999999999996,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.089999999999996
+    }
+   ]
+  },
+  {
+   "at": 65.343,
+   "scene": "citation",
+   "phrase": "c4p3s1",
+   "source": "Santé publique France",
+   "quote": "Maux de tête, grande fatigue, nausées, vomissements ou vertiges.",
+   "sub": "communiqué du 26/11/2025",
+   "icon": "tete",
+   "cam": [
+    {
+     "at": 65.293,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 65.343,
+     "x": 940,
+     "y": 560,
+     "s": 1.05,
+     "dur": 9.299999999999997
+    }
+   ]
+  },
+  {
+   "at": 70.163,
+   "scene": "citation",
+   "phrase": "c4p3s1",
+   "source": "Santé publique France",
+   "quote": "Maux de tête, grande fatigue, nausées, vomissements ou vertiges.",
+   "sub": "communiqué du 26/11/2025",
+   "icon": "tete",
+   "from_at": 65.343,
+   "cam": [
+    {
+     "at": 70.163,
+     "x": 930,
+     "y": 560,
+     "s": 1.05
+    },
+    {
+     "at": 70.213,
+     "x": 930,
+     "y": 560,
+     "s": 1.05,
+     "dur": 4.82
+    }
+   ]
+  },
+  {
+   "at": 74.983,
+   "scene": "pictos",
+   "phrase": "c4p3s2",
+   "items": [
+    {
+     "icon": "personne",
+     "at": 75.233
+    },
+    {
+     "icon": "assiette",
+     "at": 76.053,
+     "label": "intoxication alimentaire"
+    }
+   ],
+   "cam": [
+    {
+     "at": 74.933,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 74.983,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.059999999999988
+    }
+   ]
+  },
+  {
+   "at": 79.083,
+   "scene": "pictos",
+   "phrase": "c4p3s3",
+   "items": [
+    {
+     "icon": "famille",
+     "at": 79.333
+    },
+    {
+     "icon": "thermometre",
+     "at": 79.873,
+     "label": "grippe"
+    },
+    {
+     "icon": "bassine",
+     "at": 81.053,
+     "label": "gastro"
+    }
+   ],
+   "cam": [
+    {
+     "at": 79.033,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 79.083,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 3.539999999999992
+    }
+   ]
+  },
+  {
+   "at": 82.843,
+   "scene": "pictos",
+   "phrase": "c4p3s4",
+   "items": [
+    {
+     "icon": "question",
+     "at": 83.093,
+     "s": 2.4,
+     "x": 960,
+     "y": 540
+    }
+   ],
+   "cam": [
+    {
+     "at": 82.793,
+     "x": 960,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 82.843,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 3.059999999999988
+    }
+   ]
+  },
+  {
+   "at": 85.203,
+   "scene": "pictos",
+   "phrase": "c4p3s5",
+   "title": "Plusieurs touchés en même temps",
+   "items": [
+    {
+     "icon": "famille",
+     "at": 88.173
+    },
+    {
+     "icon": "chien",
+     "at": 88.993,
+     "label": "même le chien"
+    },
+    {
+     "icon": "horloge",
+     "at": 90.013,
+     "label": "en même temps"
+    }
+   ],
+   "cam": [
+    {
+     "at": 85.153,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 85.203,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 7.559999999999988
+    }
+   ]
+  },
+  {
+   "at": 89.143,
+   "scene": "pictos",
+   "phrase": "c4p3s5",
+   "title": "Plusieurs touchés en même temps",
+   "items": [
+    {
+     "icon": "famille",
+     "at": 88.173
+    },
+    {
+     "icon": "chien",
+     "at": 88.993,
+     "label": "même le chien"
+    },
+    {
+     "icon": "horloge",
+     "at": 90.013,
+     "label": "en même temps"
+    }
+   ],
+   "from_at": 85.203,
+   "cam": [
+    {
+     "at": 89.143,
+     "x": 930,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 89.193,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.05,
+     "dur": 3.94
+    }
+   ]
+  },
+  {
+   "at": 93.083,
+   "scene": "maison",
+   "phrase": "c4p3s6",
+   "taped": true,
+   "sick": true,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.5
+    }
+   ],
+   "cam": [
+    {
+     "at": 93.033,
+     "x": 760,
+     "y": 700,
+     "s": 1.8
+    },
+    {
+     "at": 93.083,
+     "x": 600,
+     "y": 780,
+     "s": 2.2,
+     "dur": 4.260000000000005
+    }
+   ]
+  },
+  {
+   "at": 97.563,
+   "scene": "pictos",
+   "phrase": "c4p3s7",
+   "items": [
+    {
+     "icon": "virus",
+     "at": 97.813,
+     "label": "un virus qui circule ?"
+    }
+   ],
+   "cam": [
+    {
+     "at": 97.513,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 97.563,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.239999999999995
+    }
+   ]
+  },
+  {
+   "at": 99.573,
+   "scene": "maison",
+   "phrase": "c4p3s7",
+   "taped": true,
+   "sick": true,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.2
+    },
+    {
+     "at": 99.573,
+     "v": 1,
+     "dur": 1.5
+    }
+   ],
+   "cam": [
+    {
+     "at": 97.513,
+     "x": 960,
+     "y": 560,
+     "s": 1.15
+    },
+    {
+     "at": 97.563,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 5.239999999999995
+    }
+   ]
+  },
+  {
+   "at": 103.223,
+   "scene": "pictos",
+   "phrase": "c4p3s8",
+   "items": [
+    {
+     "icon": "maison",
+     "at": 103.473,
+     "label": "la quantité de gaz"
+    },
+    {
+     "icon": "horloge",
+     "at": 107.033,
+     "label": "le temps",
+     "spin": 0.2
+    },
+    {
+     "icon": "poumons",
+     "at": 108.353,
+     "label": "l'air respiré",
+     "pulse_at": 108.353
+    }
+   ],
+   "cam": [
+    {
+     "at": 103.173,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 103.223,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 7.299999999999997
+    }
+   ]
+  },
+  {
+   "at": 110.663,
+   "scene": "pictos",
+   "phrase": "c4p3s9",
+   "items": [
+    {
+     "icon": "enfant",
+     "at": 110.913,
+     "label": "les enfants",
+     "s": 1.8
+    },
+    {
+     "icon": "poumons",
+     "at": 114.253,
+     "label": "respirent plus vite",
+     "pulse_at": 114.253
+    }
+   ],
+   "cam": [
+    {
+     "at": 110.613,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 110.663,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.900000000000006
+    }
+   ]
+  },
+  {
+   "at": 116.523,
+   "scene": "citation",
+   "phrase": "c4p3s10",
+   "source": "Santé publique France",
+   "quote": "En quelques minutes, une intoxication grave peut provoquer un coma.",
+   "sub": "communiqué du 26/11/2025",
+   "icon": "horloge",
+   "cam": [
+    {
+     "at": 116.473,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 116.523,
+     "x": 940,
+     "y": 560,
+     "s": 1.05,
+     "dur": 5.980000000000004
+    }
+   ]
+  },
+  {
+   "at": 122.563,
+   "scene": "maison",
+   "phrase": "c4p3s11",
+   "taped": true,
+   "sick": true,
+   "lights_off_at": 0,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.8
+    }
+   ],
+   "cam": [
+    {
+     "at": 122.513,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 122.563,
+     "x": 760,
+     "y": 640,
+     "s": 1.4,
+     "dur": 3.8599999999999994
+    }
+   ]
+  },
+  {
+   "at": 126.903,
+   "scene": "pictos",
+   "phrase": "c4p3s12",
+   "items": [
+    {
+     "icon": "question",
+     "at": 127.153
+    },
+    {
+     "icon": "calendrier",
+     "at": 129.573,
+     "label": "l'hiver"
+    },
+    {
+     "icon": "thermometre",
+     "at": 129.973
+    }
+   ],
+   "cam": [
+    {
+     "at": 126.853,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 126.90299999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.299999999999997
+    }
+   ]
+  }
+ ],
+ "abonne": {
+  "every": 300,
+  "dur": 4,
+  "offset": 309.067,
+  "video_total": 852.067
+ }
+}
