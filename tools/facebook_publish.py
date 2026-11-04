@@ -71,8 +71,11 @@ def save_statut(ep, s):
     json.dump(s, open(os.path.join(ep, "statut.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 def programmer(t, ep, rattrapage=False):
-    s, pub = load(ep, "statut.json"), load(ep, "publication.json")
+    s = load(ep, "statut.json")
     eid = os.path.basename(os.path.abspath(ep))
+    if not os.path.exists(os.path.join(ep, "publication.json")):   # épisode arrêté avant l'étape 8 (ép. 27, 28 le 3/11) :
+        return                                                     # ne doit pas faire tomber toute la tournée
+    pub = load(ep, "publication.json")
     raison = ("déjà envoyé (facebook_id dans statut.json)" if s.get("facebook_id") else
               f"étape « {s['etape']} », vidéo pas encore validée" if s["etape"] not in ETAPES_VALIDEES else
               "pas de publish_at dans statut.json" if not s.get("publish_at") else None)
