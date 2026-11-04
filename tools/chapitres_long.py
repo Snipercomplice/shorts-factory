@@ -143,6 +143,13 @@ def empreinte(cd):
         h.update(open(os.path.join(cd, f), "rb").read())
     for f in sorted(os.listdir(os.path.join(ROOT, "studio", "runtime", "elements"))):
         h.update(open(os.path.join(ROOT, "studio", "runtime", "elements", f), "rb").read())
+    # la page aussi (build.mjs, styles, cœur, render.sh) et la définition demandée : sinon un chapitre « inchangé »
+    # garde un défaut corrigé dans la page (carton de chapitre décalé en 1440p, 4/11)
+    for f in ("build.mjs", "render.sh", "runtime/index.html", "runtime/core.js", "runtime/base.css", "runtime/base16x9.css"):
+        fp = os.path.join(ROOT, "studio", f)
+        if os.path.exists(fp):
+            h.update(open(fp, "rb").read())
+    h.update(os.environ.get("RESOLUTION", "").encode())
     return h.hexdigest()
 
 
