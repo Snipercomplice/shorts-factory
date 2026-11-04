@@ -371,6 +371,22 @@ Garder le sens : la pluie va avec un sujet de pluie ou de nuit, `dusk` avec le s
 contredire la voix (« à droite »). Vérifié le 31/10 sur des copies des ép. 16, 17 et 18 (planche) : pluie, neige,
 brume, teintes, miroir de `road` et de `top` (étiquettes NEW/WORN lisibles).
 
+### §4 quater · Scènes de la chaîne FR 16:9 (`studio/runtime/elements/flat2d_fr.js`, 4/11, ép. 1 monoxyde)
+Direction « papier découpé » : fond papier, aplats, ombre portée décalée (`cut()`), ~60 pictogrammes dessinés dans le dépôt
+(`ICON`). Coordonnées et caméra en **1920 × 1080 natifs** (centre 960, 540) ; `flat2d.js` les pose dans la bande paysage.
+Palette : `theme.fr_palette` = `papier` (défaut), `nuit`, `plan`. Paramètres complets dans `schema.json` (`format: "16x9"`).
+- `maison` : la maison du fil rouge en coupe (famille, chaudière, grille d'aération, nappe de gaz `gas [{at,v}]`, `refoule_at`,
+  `storm_at`, `power_cut_at`, `lights_off_at`, `window_open_at`, `out_at`, `tape_at`/`untape_at`, `sick_at`).
+- `pictos` : 1 à 6 pictogrammes qui entrent avec la voix (`items [{icon, at, label, bar_at, check_at, pulse_at, spin}]`, `title`).
+- `citation` : carte « Selon … » (`source`, `quote` ≤ 90 car., `sub`, `icon`).
+- `chiffre` : un nombre rendu concret (`value`, `label`, `pie`, `people [k, n]`, `bar`, `fill_at`, `light_at`).
+- `flamme` : bougie, verre qui étouffe, CO2 puis CO (`glass_at`, `starve`, `air`, `mode_co_at`, `out_at`).
+- `molecules` : `mode` co2 | co | nom | balance. `sang` : globules navettes, `co_at`, `pale_at`.
+- `gaz` : odorisant, fuite, flamme (`drop_at`, `leak_at`, `burn_at`). `inversion` : couvercle d'air chaud `lid_at`.
+- `carte` : France (+ Belgique), points, région. `urgence` : numéros sur un téléphone (`numbers [{n, label, at}]`, `flag`).
+- Rappel « abonne-toi » : clé `abonne` en tête du découpage, `{every: 300, dur: 4, offset: <début du chapitre>, video_total}` ;
+  pastille en bas à droite toutes les 5 min de la vidéo entière (h, 2/11).
+
 ### Indicateurs (au-dessus de tous les plans)
 - `watch` : `at`, `out`, `hide [[at, out]…]`, `keys [{at, x, y, s}]`, `runs [{at, from, to, dur, label, q, ok, color, ease}]`.
 - `brake` : `at`, `out`, `hide`, `keys`, `press` keys, `lift_at [t…]`, `lift_dur`, `buzz_at`, `label [{at, text}]`.

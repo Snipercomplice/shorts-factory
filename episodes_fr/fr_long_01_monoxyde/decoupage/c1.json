@@ -1,8 +1,649 @@
 {
- "note": "Découpage du chapitre c1 (format des Shorts, studio/flat2d/SCENES.md) : un nombre seul = secondes depuis le début du chapitre ; les heures « clé:mot » ne renvoient qu'aux phrases du chapitre. En 16:9, cam.s = 1 : la largeur de la scène (1080) remplit le cadre ; s < 1 élargit (vérifier que le décor couvre).",
+ "note": "généré par decoupage.py (ne pas éditer à la main)",
  "day": false,
- "nouveaute": "ce que ce chapitre montre qu'aucune vidéo de la chaîne n'a montré",
+ "nouveaute": "la maison en coupe de la famille, fil rouge de toute la vidéo",
+ "options": {
+  "overlays": []
+ },
  "plans": [
-  {"at": 0, "scene": "street", "phrase": "c1p1s1", "decor": "dawn", "cam": [{"at": 0, "x": 540, "y": 1240, "s": 1.0}, {"at": 0.1, "x": 500, "y": 1260, "s": 1.15, "dur": 4}]}
- ]
+  {
+   "at": 0,
+   "scene": "maison",
+   "phrase": "c1p1s1",
+   "tape_at": 0,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "sick_at": 1.62,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.55
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 960,
+     "y": 520,
+     "s": 1.35
+    },
+    {
+     "at": 0.05,
+     "x": 860,
+     "y": 600,
+     "s": 1.55,
+     "dur": 7.88
+    }
+   ]
+  },
+  {
+   "at": 4.085,
+   "scene": "maison",
+   "phrase": "c1p1s1",
+   "tape_at": 0,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "sick_at": 1.62,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.55
+    }
+   ],
+   "from_at": 0,
+   "cam": [
+    {
+     "at": 4.085,
+     "x": 800,
+     "y": 600,
+     "s": 1.767
+    },
+    {
+     "at": 4.135,
+     "x": 836.0,
+     "y": 600,
+     "s": 1.82,
+     "dur": 4.08
+    }
+   ]
+  },
+  {
+   "at": 8.17,
+   "scene": "pictos",
+   "phrase": "c1p1s3",
+   "title": "Tous pensent à une grippe",
+   "items": [
+    {
+     "icon": "famille",
+     "at": 8.42
+    },
+    {
+     "icon": "thermometre",
+     "at": 10.06,
+     "label": "grippe ?",
+     "pulse_at": 10.46
+    }
+   ],
+   "cam": [
+    {
+     "at": 8.12,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 8.17,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 2.8000000000000007
+    }
+   ]
+  },
+  {
+   "at": 10.77,
+   "scene": "pictos",
+   "phrase": "c1p1s4",
+   "items": [
+    {
+     "icon": "tete",
+     "at": 11.66,
+     "label": "la tête qui serre"
+    },
+    {
+     "icon": "assiette",
+     "at": 12.54,
+     "label": "la nausée"
+    },
+    {
+     "icon": "horloge",
+     "at": 13.54,
+     "label": "la fatigue",
+     "spin": 0.05
+    }
+   ],
+   "cam": [
+    {
+     "at": 10.72,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 10.770000000000001,
+     "x": 960,
+     "y": 560,
+     "s": 1.06,
+     "dur": 4.02
+    }
+   ]
+  },
+  {
+   "at": 14.83,
+   "scene": "maison",
+   "phrase": "c1p1s5",
+   "taped": true,
+   "sick": true,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.1
+    }
+   ],
+   "cam": [
+    {
+     "at": 14.78,
+     "x": 600,
+     "y": 760,
+     "s": 2.2
+    },
+    {
+     "at": 14.83,
+     "x": 640,
+     "y": 760,
+     "s": 2.4,
+     "dur": 2.4399999999999995
+    }
+   ]
+  },
+  {
+   "at": 17.77,
+   "scene": "pictos",
+   "phrase": "c1p1s6",
+   "items": [
+    {
+     "icon": "loupe",
+     "at": 19.2,
+     "label": "reconnaître"
+    },
+    {
+     "icon": "grille",
+     "at": 20.96,
+     "label": "l'empêcher"
+    },
+    {
+     "icon": "maison",
+     "at": 21.72,
+     "label": "chez toi"
+    }
+   ],
+   "cam": [
+    {
+     "at": 17.72,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 17.77,
+     "x": 960,
+     "y": 520,
+     "s": 1.05,
+     "dur": 4.760000000000002
+    }
+   ]
+  },
+  {
+   "at": 22.79,
+   "scene": "pictos",
+   "phrase": "c1p1s7",
+   "title": "Bonjour à tous",
+   "items": [
+    {
+     "icon": "maison",
+     "at": 24.4,
+     "s": 2.0
+    }
+   ],
+   "cam": [
+    {
+     "at": 22.74,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 22.79,
+     "x": 960,
+     "y": 540,
+     "s": 1.04,
+     "dur": 2.900000000000002
+    }
+   ]
+  },
+  {
+   "at": 25.93,
+   "scene": "maison",
+   "phrase": "c1p2s1",
+   "taped": false,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "cam": [
+    {
+     "at": 25.88,
+     "x": 560,
+     "y": 650,
+     "s": 2.0
+    },
+    {
+     "at": 25.93,
+     "x": 960,
+     "y": 520,
+     "s": 1.15,
+     "dur": 9.820000000000004
+    }
+   ]
+  },
+  {
+   "at": 30.9,
+   "scene": "maison",
+   "phrase": "c1p2s1",
+   "taped": false,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "from_at": 25.93,
+   "cam": [
+    {
+     "at": 30.9,
+     "x": 900,
+     "y": 520,
+     "s": 1.311
+    },
+    {
+     "at": 30.95,
+     "x": 936.0,
+     "y": 520,
+     "s": 1.35,
+     "dur": 4.97
+    }
+   ]
+  },
+  {
+   "at": 35.87,
+   "scene": "maison",
+   "phrase": "c1p2s3",
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "cam": [
+    {
+     "at": 35.82,
+     "x": 1360,
+     "y": 520,
+     "s": 2.4
+    },
+    {
+     "at": 35.87,
+     "x": 1330,
+     "y": 520,
+     "s": 2.1,
+     "dur": 7.159999999999997
+    }
+   ]
+  },
+  {
+   "at": 43.25,
+   "scene": "maison",
+   "phrase": "c1p2s5",
+   "label": {
+    "text": "GRILLE D'AÉRATION",
+    "at": 44.88,
+    "x": 1185,
+    "y": 375
+   },
+   "cam": [
+    {
+     "at": 43.2,
+     "x": 1185,
+     "y": 430,
+     "s": 2.6
+    },
+    {
+     "at": 43.25,
+     "x": 1185,
+     "y": 430,
+     "s": 2.9,
+     "dur": 3.6799999999999997
+    }
+   ]
+  },
+  {
+   "at": 46.97,
+   "scene": "maison",
+   "phrase": "c1p2s6",
+   "tape_at": 48.58,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": 49.98,
+     "v": 0.4,
+     "dur": 3
+    }
+   ],
+   "cam": [
+    {
+     "at": 46.92,
+     "x": 1185,
+     "y": 430,
+     "s": 2.9
+    },
+    {
+     "at": 46.97,
+     "x": 1185,
+     "y": 430,
+     "s": 2.6,
+     "dur": 4.3799999999999955
+    }
+   ]
+  },
+  {
+   "at": 51.35,
+   "scene": "maison",
+   "phrase": "c1p2s7",
+   "taped": true,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.5
+    }
+   ],
+   "cam": [
+    {
+     "at": 51.3,
+     "x": 960,
+     "y": 520,
+     "s": 1.25
+    },
+    {
+     "at": 51.349999999999994,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 8.160000000000004
+    }
+   ]
+  },
+  {
+   "at": 55.46,
+   "scene": "maison",
+   "phrase": "c1p2s7",
+   "taped": true,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.5
+    }
+   ],
+   "from_at": 51.35,
+   "cam": [
+    {
+     "at": 55.46,
+     "x": 900,
+     "y": 540,
+     "s": 1.14
+    },
+    {
+     "at": 55.51,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.174,
+     "dur": 4.11
+    }
+   ]
+  },
+  {
+   "at": 59.57,
+   "scene": "maison",
+   "phrase": "c1p3s1",
+   "taped": true,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.6
+    }
+   ],
+   "gas": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": 59.82,
+     "v": 0.9,
+     "dur": 2.5
+    }
+   ],
+   "sick": true,
+   "label": {
+    "text": "MONOXYDE DE CARBONE",
+    "at": 62.06,
+    "x": 960,
+    "y": 330
+   },
+   "cam": [
+    {
+     "at": 59.52,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 59.57,
+     "x": 960,
+     "y": 540,
+     "s": 1.06,
+     "dur": 8.079999999999991
+    }
+   ]
+  },
+  {
+   "at": 63.67,
+   "scene": "maison",
+   "phrase": "c1p3s1",
+   "taped": true,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.6
+    }
+   ],
+   "gas": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": 59.82,
+     "v": 0.9,
+     "dur": 2.5
+    }
+   ],
+   "sick": true,
+   "label": {
+    "text": "MONOXYDE DE CARBONE",
+    "at": 62.06,
+    "x": 960,
+    "y": 330
+   },
+   "from_at": 59.57,
+   "cam": [
+    {
+     "at": 63.67,
+     "x": 900,
+     "y": 540,
+     "s": 1.208
+    },
+    {
+     "at": 63.72,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.244,
+     "dur": 4.1
+    }
+   ]
+  },
+  {
+   "at": 67.77,
+   "scene": "maison",
+   "phrase": "c1p3s2",
+   "taped": true,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.7
+    }
+   ],
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.6
+    }
+   ],
+   "lights_off_at": 72.86,
+   "cam": [
+    {
+     "at": 67.72,
+     "x": 1360,
+     "y": 520,
+     "s": 1.9
+    },
+    {
+     "at": 67.77,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 6.400000000000006
+    }
+   ]
+  },
+  {
+   "at": 74.59,
+   "scene": "pictos",
+   "phrase": "c1p3s3",
+   "title": "« Je le sentirais forcément »",
+   "title_at": 80.66,
+   "items": [
+    {
+     "icon": "silhouettes",
+     "at": 75.86,
+     "s": 1.8
+    },
+    {
+     "icon": "nez",
+     "at": 81.92,
+     "s": 1.8
+    }
+   ],
+   "cam": [
+    {
+     "at": 74.54,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 74.59,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 8.61999999999999
+    }
+   ]
+  },
+  {
+   "at": 78.695,
+   "scene": "pictos",
+   "phrase": "c1p3s3",
+   "title": "« Je le sentirais forcément »",
+   "title_at": 80.66,
+   "items": [
+    {
+     "icon": "silhouettes",
+     "at": 75.86,
+     "s": 1.8
+    },
+    {
+     "icon": "nez",
+     "at": 81.92,
+     "s": 1.8
+    }
+   ],
+   "from_at": 74.59,
+   "cam": [
+    {
+     "at": 78.695,
+     "x": 900,
+     "y": 540,
+     "s": 1.231
+    },
+    {
+     "at": 78.74499999999999,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.268,
+     "dur": 4.1
+    }
+   ]
+  }
+ ],
+ "abonne": {
+  "every": 300,
+  "dur": 4,
+  "offset": 0.0,
+  "video_total": 852.067
+ }
 }
