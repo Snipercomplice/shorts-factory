@@ -1,0 +1,48 @@
+{
+ "ok": false,
+ "note_sur_10": 6.5,
+ "retenu": "Water drawn into cylinders bends connecting rods because water does not compress.",
+ "question_accroche": "Why would restarting a car stalled in water destroy the engine?",
+ "accroche": "Restarting your car after stalling in water will destroy your engine.",
+ "non_examine": [
+  "les faits mécaniques exacts sur le niveau d'eau minimal pour noyer l'admission",
+  "le rendu sonore de la voix off"
+ ],
+ "ecart_reference": "Les meilleurs Shorts de pannes mécaniques montrent immédiatement l'intérieur du moteur qui casse en animation 3D au moment du démarrage.",
+ "prevision": {
+  "pct_regarde": 48,
+  "partages_pm": 1.2
+ },
+ "idees": [
+  "L'eau entrée par l'admission ne se comprime pas dans le cylindre",
+  "Tenter de redémarrer tord la bielle et détruit le moteur"
+ ],
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Accroche distante ('this engine') avec modalisation ('could destroy') au lieu d'interpeller directement l'utilisateur avec une perte certaine.",
+   "correction": "Restarting your car after stalling in water will destroy your engine.",
+   "cible": "texte"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 6,
+   "probleme": "Phrase de répétition redondante qui réaffirme le danger sans apporter de nouvel élément avant le conseil.",
+   "correction": "Cut line 6 to speed up the delivery to the action call.",
+   "cible": "texte"
+  }
+ ],
+ "manques": [],
+ "points_forts": [
+  "Mise en situation très concrète et visuelle dès les premières secondes",
+  "Explication physique simple et mémorable (l'eau ne se comprime pas -> bielle tordue)"
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "script.json",
+  "secondes": 9.6,
+  "tokens_gemini": 3810,
+  "date": "2026-11-04T19:30:42Z"
+ }
+}

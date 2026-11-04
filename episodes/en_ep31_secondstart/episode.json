@@ -1,0 +1,692 @@
+{
+ "id": "en_ep31_secondstart",
+ "title": "Don't Restart a Car That Stalled in Floodwater",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "line": "situation",
+     "offset": -0.1
+    },
+    "text": "ONE MORE TRY?",
+    "ink": "orange",
+    "x": 540,
+    "y": 300,
+    "size": 72,
+    "plate": true
+   },
+   {
+    "at": {
+     "line": "mecanisme"
+    },
+    "out": {
+     "line": "conseil",
+     "offset": -0.15
+    },
+    "text": "IF HE RESTARTS…",
+    "ink": "cream",
+    "x": 540,
+    "y": 300,
+    "size": 58,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "bend",
+     "line": "choc"
+    },
+    "out": {
+     "word": "stall",
+     "line": "enjeu"
+    },
+    "text": "BENT ROD",
+    "ink": "orange",
+    "x": 540,
+    "y": 400,
+    "size": 64,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "hydrolock",
+    "view": "cabin",
+    "perso": {
+     "in_scene": true,
+     "seat": true,
+     "x": 330,
+     "y": 1140,
+     "s": 0.62,
+     "dir": "right",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      },
+      {
+       "at": 0.5,
+       "pose": "reach"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 520,
+      "y": 900,
+      "s": 1.2
+     },
+     {
+      "at": 0.3,
+      "x": 660,
+      "y": 930,
+      "s": 1.7,
+      "dur": 2.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "situation"
+    },
+    "kind": "hydrolock",
+    "view": "car",
+    "weather": "rain",
+    "water": [
+     {
+      "at": 0,
+      "v": 1252
+     }
+    ],
+    "stall_at": {
+     "word": "stalled",
+     "line": "situation",
+     "offset": 0.1
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 1060,
+      "s": 0.95
+     },
+     {
+      "at": {
+       "word": "in",
+       "line": "situation"
+      },
+      "x": 470,
+      "y": 1150,
+      "s": 1.25,
+      "dur": 1.6
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "wants",
+     "line": "situation",
+     "offset": -0.1
+    },
+    "kind": "hydrolock",
+    "view": "cabin",
+    "perso": {
+     "in_scene": true,
+     "seat": true,
+     "x": 330,
+     "y": 1140,
+     "s": 0.62,
+     "dir": "right",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reach"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 660,
+      "y": 940,
+      "s": 2.1
+     },
+     {
+      "at": {
+       "word": "again",
+       "line": "situation"
+      },
+      "x": 690,
+      "y": 945,
+      "s": 2.4,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "menace"
+    },
+    "kind": "hydrolock",
+    "view": "car",
+    "weather": "rain",
+    "water": [
+     {
+      "at": 0,
+      "v": 1252
+     },
+     {
+      "at": {
+       "word": "water",
+       "line": "menace"
+      },
+      "v": 1232,
+      "dur": 1.8
+     }
+    ],
+    "cut_at": {
+     "word": "but",
+     "line": "menace"
+    },
+    "intake_at": {
+     "word": "air",
+     "line": "menace"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 620,
+      "y": 1120,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "rising",
+       "line": "menace"
+      },
+      "x": 840,
+      "y": 1170,
+      "s": 2.4,
+      "dur": 2.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "mecanisme"
+    },
+    "kind": "hydrolock",
+    "view": "engine",
+    "mirror": true,
+    "tint": "cold",
+    "duct_at": {
+     "line": "mecanisme",
+     "offset": -0.4
+    },
+    "crank_at": {
+     "word": "cranking",
+     "line": "mecanisme"
+    },
+    "close_at": {
+     "word": "where",
+     "line": "mecanisme"
+    },
+    "squeeze_at": {
+     "word": "piston",
+     "line": "mecanisme"
+    },
+    "touch_at": {
+     "word": "compresses",
+     "line": "choc",
+     "end": true
+    },
+    "bend_at": {
+     "word": "bend",
+     "line": "choc"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 760,
+      "y": 470,
+      "s": 2.2
+     },
+     {
+      "at": {
+       "word": "pull",
+       "line": "mecanisme"
+      },
+      "x": 600,
+      "y": 560,
+      "s": 1.9,
+      "dur": 1.2
+     },
+     {
+      "at": {
+       "word": "where",
+       "line": "mecanisme"
+      },
+      "x": 540,
+      "y": 760,
+      "s": 1.5,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "choc"
+    },
+    "kind": "hydrolock",
+    "view": "engine",
+    "mirror": true,
+    "full": true,
+    "tint": "cold",
+    "duct_at": {
+     "line": "mecanisme",
+     "offset": -0.4
+    },
+    "crank_at": {
+     "word": "cranking",
+     "line": "mecanisme"
+    },
+    "close_at": {
+     "word": "where",
+     "line": "mecanisme"
+    },
+    "squeeze_at": {
+     "word": "piston",
+     "line": "mecanisme"
+    },
+    "touch_at": {
+     "word": "compresses",
+     "line": "choc",
+     "end": true
+    },
+    "bend_at": {
+     "word": "bend",
+     "line": "choc"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 600,
+      "s": 2.0
+     },
+     {
+      "at": {
+       "word": "force",
+       "line": "choc"
+      },
+      "x": 540,
+      "y": 760,
+      "s": 1.6,
+      "dur": 0.8
+     },
+     {
+      "at": {
+       "word": "bend",
+       "line": "choc"
+      },
+      "x": 560,
+      "y": 880,
+      "s": 1.8,
+      "dur": 0.5
+     },
+     {
+      "at": {
+       "word": "bend",
+       "line": "choc",
+       "offset": 0.5
+      },
+      "x": 545,
+      "y": 840,
+      "s": 1.55,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "enjeu"
+    },
+    "kind": "hydrolock",
+    "view": "engine",
+    "mirror": true,
+    "full": true,
+    "tint": "cold",
+    "duct_at": {
+     "line": "mecanisme",
+     "offset": -0.4
+    },
+    "crank_at": {
+     "word": "cranking",
+     "line": "mecanisme"
+    },
+    "close_at": {
+     "word": "where",
+     "line": "mecanisme"
+    },
+    "squeeze_at": {
+     "word": "piston",
+     "line": "mecanisme"
+    },
+    "touch_at": {
+     "word": "compresses",
+     "line": "choc",
+     "end": true
+    },
+    "bend_at": {
+     "word": "bend",
+     "line": "choc"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 900,
+      "s": 1.8
+     },
+     {
+      "at": 0.1,
+      "x": 540,
+      "y": 860,
+      "s": 1.05,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "at": {
+     "word": "stall",
+     "line": "enjeu",
+     "offset": -0.1
+    },
+    "kind": "hydrolock",
+    "view": "car",
+    "cut": true,
+    "tint": "cold",
+    "weather": "rain",
+    "water": [
+     {
+      "at": 0,
+      "v": 1232
+     }
+    ],
+    "intake_at": {
+     "word": "air",
+     "line": "menace"
+    },
+    "damage_at": {
+     "word": "major",
+     "line": "enjeu"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 840,
+      "y": 1160,
+      "s": 2.2
+     },
+     {
+      "at": {
+       "word": "major",
+       "line": "enjeu"
+      },
+      "x": 720,
+      "y": 1140,
+      "s": 1.6,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "conseil"
+    },
+    "kind": "hydrolock",
+    "view": "cabin",
+    "hazard_at": {
+     "word": "prioritize",
+     "line": "conseil"
+    },
+    "glow": false,
+    "perso": {
+     "in_scene": true,
+     "seat": true,
+     "x": 330,
+     "y": 1140,
+     "s": 0.62,
+     "dir": "right",
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reach"
+      },
+      {
+       "at": {
+        "word": "stalls",
+        "line": "conseil"
+       },
+       "pose": "think"
+      },
+      {
+       "at": {
+        "word": "don't",
+        "line": "conseil"
+       },
+       "pose": "no"
+      },
+      {
+       "at": {
+        "word": "call",
+        "line": "conseil"
+       },
+       "pose": "send"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 680,
+      "y": 945,
+      "s": 2.3
+     },
+     {
+      "at": {
+       "word": "stalls",
+       "line": "conseil"
+      },
+      "x": 520,
+      "y": 880,
+      "s": 1.3,
+      "dur": 1.4
+     },
+     {
+      "at": {
+       "word": "call",
+       "line": "conseil"
+      },
+      "x": 535,
+      "y": 870,
+      "s": 1.3,
+      "dur": 1.0
+     }
+    ]
+   },
+   {
+    "at": {
+     "line": "conseil",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "FOLLOW FOR MORE!",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk671_piano_horror_4-49s",
+   "peak_in_file": 16,
+   "peak_at": {
+    "word": "bend",
+    "line": "choc"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "bend",
+    "line": "choc",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "alt_hum_cc0_drone_30s",
+    "at": 0.0,
+    "dur": 27.1,
+    "gain": 0.1
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "bend",
+     "line": "choc",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "bend",
+     "line": "choc",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "click",
+    "file": "car_ignition",
+    "at": {
+     "word": "cranking",
+     "line": "mecanisme"
+    },
+    "gain": 0.4,
+    "dur": 2.2
+   },
+   {
+    "sfx": "whoosh",
+    "file": "alt_whoosh_cc0_3_air",
+    "at": {
+     "word": "but",
+     "line": "menace"
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "file": "alt_whoosh_cc0_2",
+    "at": {
+     "line": "mecanisme",
+     "offset": -0.1
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "riser",
+    "file": "riser_1_court_2s",
+    "at": {
+     "word": "bend",
+     "line": "choc",
+     "offset": -2.0
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_grave",
+    "at": {
+     "word": "bend",
+     "line": "choc"
+    },
+    "gain": 0.6
+   },
+   {
+    "sfx": "tick",
+    "file": "alt_tick_cc0_1",
+    "at": {
+     "word": "stalled",
+     "line": "situation"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "click",
+    "file": "ui_click_tone",
+    "at": {
+     "word": "prioritize",
+     "line": "conseil"
+    },
+    "gain": 0.35
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 30.98,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
