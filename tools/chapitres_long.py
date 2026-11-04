@@ -203,9 +203,15 @@ def exporter(ep_dir, s, mix):
     out_dir = os.path.join(ROOT, "exports", s["id"])
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{s['id']}_16x9.mp4")
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", os.path.join(wd, "muet.mp4"), "-i", mix, "-map", "0:v", "-map", "1:a",
-                    "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-profile:v", "high", "-preset", "medium",
-                    "-b:v", "10M", "-minrate", "8M", "-maxrate", "14M", "-bufsize", "20M",
+    src = os.path.join(wd, "muet.mp4")
+    h = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=height", "-of", "csv=p=0", src],
+                           capture_output=True, text=True).stdout.strip() or 1080)
+    # rendu 4K (RESOLUTION=4k, 2× sur-échantillonné) → 1440p lanczos : traits nets et YouTube sert le codec VP9/AV1
+    # plus généreux ; débit recommandé 16 Mb/s en 1440p30 SDR
+    vf, br = ("scale=2560:1440:flags=lanczos,fps=30,format=yuv420p", ["16M", "12M", "24M", "32M"]) if h > 1080 else ("fps=30,format=yuv420p", ["10M", "8M", "14M", "20M"])
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-i", mix, "-map", "0:v", "-map", "1:a",
+                    "-vf", vf, "-c:v", "libx264", "-profile:v", "high", "-preset", "medium",
+                    "-b:v", br[0], "-minrate", br[1], "-maxrate", br[2], "-bufsize", br[3],
                     "-x264-params", "keyint=15:min-keyint=15:scenecut=0:open-gop=0",
                     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                     "-c:a", "aac", "-b:a", "384k", "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", out], check=True)

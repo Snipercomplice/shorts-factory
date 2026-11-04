@@ -394,7 +394,7 @@ P(k, "maison", cam(k, (1300, 480, 2.0), (1185, 430, 2.6), "c7p3s4"), taped=True,
 k = "c7p3s5"
 P(k, "maison", cam(k, (1185, 430, 2.6), (960, 540, 1.0), "c7p3s6"), taped=True, sick=True, gas=[{"at": 0, "v": 0.3}, {"at": T(k, 1), "v": 0.9, "dur": 2}])
 k = "c7p3s7"
-P(k, "flamme", cam(k, (960, 520, 1.25), (960, 560, 1.0)), air=[{"at": 0, "v": 0.2}, {"at": T(k, 0), "v": 0.95, "dur": 2.5}], labels=[{"text": "UN FEU QUI MANQUE D'AIR", "at": T(k, 0, 0.3), "x": 960, "y": 200, "color": "danger", "size": 56}])
+P(k, "flamme", cam(k, (960, 520, 1.25), (960, 560, 1.0)), air=[{"at": 0, "v": 0.2}, {"at": T(k, 0), "v": 0.95, "dur": 2.5}], labels=[{"text": "UN FEU QUI MANQUE D'AIR", "at": T(k, 0, 0.3), "x": 1420, "y": 420, "color": "danger", "size": 56}])
 k = "c7p4s1"
 P(k, "pictos", cam(k, Z, PUSH(960, 540, 1.04)), title="Merci d'avoir regardé", items=items(k, ("maison", None, 0, {"s": 1.6}), ("exclamation" if False else "check", "abonne-toi", 1)))
 
@@ -421,7 +421,8 @@ for cid, plans in CH.items():
         last = (pl.get("cam") or [{"x": 960, "y": 540, "s": 1}])[-1]
         for j in range(1, n):
             t = round(pl["at"] + d * j / n, 3)
-            sc = round(last.get("s", 1) * (1.14 if j % 2 else 0.94), 3)
+            s0 = last.get("s", 1)   # serrer si le plan est large, desserrer s'il est déjà serré (pas de recadrage qui coupe)
+            sc = round(max(1.0, min(1.3, s0 * 1.14 if s0 < 1.15 else s0 * 0.86)) * (1 if j % 2 else 0.97), 3)
             dx = (-1) ** j * 60
             cont = {k: v for k, v in pl.items() if k not in ("cam",)}
             cont.update({"at": t, "from_at": pl.get("from_at", pl["at"]),

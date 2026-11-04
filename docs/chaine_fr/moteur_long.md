@@ -76,6 +76,8 @@ python3 tools/chapitres_long.py episodes_fr/<id> rendre     # EN TÂCHE DE FOND 
 python3 tools/chapitres_long.py episodes_fr/<id> assembler  # concaténation sans réencodage, durées à ±1,5 image
 python3 tools/mix.py --long episodes_fr/<id>                # musique par chapitre −32 dB, montées aux blancs, −14 LUFS
 python3 tools/chapitres_long.py episodes_fr/<id> exporter build/<id>_long/mix.wav   # exports/<id>/<id>_16x9.mp4
+# qualité (4/11) : RESOLUTION=4k devant `rendre` (≈ 2 images/s sur 4 cœurs, ≈ 3 h 30 pour 14 min) ; `exporter` ramène en
+# 1440p lanczos à 16 Mb/s. Son : tools/piste_sons.py (ambiances/bruitages) puis mix.py --long … --bruits build/<id>_long/bruits.wav
 python3 tools/srt_long.py episodes_fr/<id>                  # sous_titres.srt (≤ 40 car., 2 lignes, ≤ 17 car./s)
 python3 tools/qa_video.py --16x9 episodes_fr/<id>           # encodage YouTube, son, noirs, figés, zone sûre, SRT, chapitres
 ```

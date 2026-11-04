@@ -177,9 +177,19 @@
       const span = Math.min(1500, 380 * n), x = 960 - span / 2 + span * (i + 0.5) / n;
       return [x, title ? 600 : 540, s];
     });
+    // la rangée reste centrée sur les pictos déjà entrés : chaque entrée écarte les autres en douceur (0,6 s)
+    const step = n ? Math.min(1500, 380 * n) / n : 0;
     return (t) => {
       if (title) { const u = prog(t, sh.title_at ?? sh.at, 0.5); title.setAttribute("opacity", u); title.setAttribute("transform", `translate(0 ${(1 - u) * 20})`); }
-      draws.forEach((d, i) => d(t, ...pos[i]));
+      const w = items.map((it) => (it.x != null ? 0 : it.at == null ? 1 : prog(t, it.at - 0.15, 0.6)));
+      const k = w.reduce((a, b) => a + b, 0);
+      let cum = 0;
+      draws.forEach((d, i) => {
+        if (items[i].x != null) return d(t, ...pos[i]);
+        const x = 960 + step * (cum + 0.5 - k / 2);
+        cum += w[i];
+        d(t, x, pos[i][1], pos[i][2]);
+      });
     };
   }
 
@@ -341,7 +351,9 @@
     S("path", { d: "M180 700 q120 -40 230 10 l-10 90 q-110 -30 -210 0z", fill: p.danger, opacity: 0.9 }, outside);
     // flocons
     const flakes = [...Array(70)].map((_, i) => ({ e: S("circle", { r: 2 + hash(i) * 3.5, fill: p.snow, opacity: 0.85 }, g), x: hash(i + 1) * 2100 - 90, y0: hash(i + 2) * 1080, v: 30 + hash(i + 3) * 50 }));
-    const label = sh.label ? text(g, sh.label.x ?? 1185, sh.label.y ?? 370, sh.label.text, 30, p.danger, { w: 900, ls: 3 }) : null;
+    // étiquette lisible au téléphone (≥ 44 px natifs) sur un liseré papier, au-dessus des particules de gaz
+    const label = sh.label ? text(g, sh.label.x ?? 1185, sh.label.y ?? 370, sh.label.text, sh.label.size ?? 48, p.danger, { w: 900, ls: 2 }) : null;
+    if (label) { label.setAttribute("stroke", p.bg); label.setAttribute("stroke-width", 12); label.setAttribute("paint-order", "stroke"); label.setAttribute("stroke-linejoin", "round"); }
     return (t) => {
       const storm = sh.storm_at != null ? prog(t, sh.storm_at, 1.5) : 0;
       // neige
