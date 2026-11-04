@@ -206,6 +206,21 @@ ne bouge). Cadrages : clé x 560 y 980 s 1,0 (la clé dépasse à droite au-del�
 outils x 540 y 1000 s 0,95 ; ressort à part x 540 y 1150 s 0,8 ; joint x 520 y 1060 s 1,45. Personnage en médaillon (pas de
 sol à sa taille près du trou). Épreuve brute d'origine : `/mnt/project-files/videos/epreuves/filet/filet_v2.html`.
 
+### `friction` : soudage par friction rotatif (4/11, ép. 30)
+Barre du haut (acier bleu) dans un mandrin qui tourne, barre du bas (acier crème) serrée dans un étau ; joint à (540, 960), mur
+d'atelier à panneau perforé. **Heures absolues** : chaque plan du procédé reçoit ses propres clés, et la continuité entre plans
+passe par `flash_from` (taille du bourrelet au début du plan : 0,08 joint fin, 1 fin de friction, 1,72 après la forge),
+`clean` (oxydes déjà chassés), `cold` (refroidi), `still` (rotation arrêtée). Gestes : `grow_at` → `grow_end_at` (le bourrelet
+passe de `flash_from` à `flash_to`, le mandrin descend, anneaux de la barre qui suivent, filets de matière, **jets incandescents
+si la croissance est rapide**) ; `dirt_at` → `dirt_end_at` (la couche sombre s'efface, les points noirs glissent dans le bourrelet
+puis sont éjectés ; jamais par défaut) ; `stop_at` (bandes figées) ; `forge_at` (éclair plein cadre, secousse, gouttes,
+bourrelet ×1,5) ; `cool_at` (1,7 s, jaune → gris) ; `cut_at` (coupe, lignes du métal courbées dans le bourrelet) ; `lathe_at`
+(outil orange qui arrache le bourrelet) ; `valve_at` (l'outil descend le profil : soupape usinée, tige bleue, tête crème) ;
+`engine_at` + `engine_fade` (culasse en coupe, 5 cylindres décalés, combustion, soupape qui s'ouvre, gaz orange ; reculer à
+s 0,5 montre le moteur). Cadrages : ouverture x 540 y 960 s 2,6 ; mandrin x 540 y 360 s 1,25 r −4 ; lèvre x 780 s 2,7 ; oxydes
+s 3,2 ; large y 760 s 0,9. Épreuve d'origine : `/mnt/project-files/videos/epreuves/friction/friction_v2_1.html`. Limite connue
+(h 4/11) : la matière reste « molle et régulière », la pression peu réaliste en 2D.
+
 ### `personnage` : le héros muet, raton laveur mécano « UH » (1/11 ; actions comiques 1/11 soir)
 h (1/11) : « on ajoutera un perso 2D pour créer un lien » ; puis (16:13Z, carte « Héros muet, gestes drôles ») : « soit il fait
 plus de gestes drôles, soit il parle, pas un entre-deux » → **muet, voix Kore hors champ, gestes**. Écart au viral du 1/11 :
