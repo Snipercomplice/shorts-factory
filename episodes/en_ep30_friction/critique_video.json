@@ -1,65 +1,40 @@
 {
- "ok": false,
- "note_sur_10": 6.5,
+ "ok": true,
+ "note_sur_10": 8.5,
  "non_examine": [
   "son",
   "fluidité du mouvement",
   "exactitude métallurgique des lignes de flux"
  ],
- "ecart_reference": "Manque de dynamisme visuel (zooms, changements d'angles) sur les 20 premières secondes par rapport aux standards de rétention des meilleurs Shorts industriels.",
+ "ecart_reference": "L'absence de perspective humaine ou d'échelle réelle (main, outil) réduit l'impact par rapport aux leaders du genre comme Real Engineering.",
  "prevision": {
-  "pct_regarde": 46,
-  "partages_pm": 2.8
+  "pct_regarde": 58,
+  "partages_pm": 8.2
  },
- "p0": [
-  {
-   "plan": 1,
-   "probleme": "Statisme excessif : les images de 0s à 10s sont quasi identiques (règle B), l'œil n'est pas stimulé par un changement de valeur de plan ou un mouvement clair.",
-   "correction": "Ajouter un zoom progressif ou alterner avec un plan serré sur l'interface de friction dès 3s.",
-   "cible": "decoupage"
-  },
-  {
-   "plan": 7,
-   "probleme": "Absence de la ligne_cle (titre) sous forme de carte finale lisible (règle N).",
-   "correction": "Afficher 'SOUDURE PAR FRICTION' ou le titre complet en gros sur l'image de la soupape à 29s.",
-   "cible": "decoupage"
-  }
- ],
+ "p0": [],
  "p1": [
   {
-   "plan": 1,
-   "probleme": "Le personnage (raton laveur) est purement décoratif et ne subit/ne fait rien (règle O).",
-   "correction": "Lui faire porter des lunettes de protection ou le faire sursauter lors du 'squeeze' à 15s.",
-   "cible": "scene"
-  },
-  {
-   "plan": 5,
-   "probleme": "Transition de couleur trop brutale entre le métal incandescent (22.5s) et froid (24s).",
-   "correction": "Ajouter des étapes de refroidissement (rouge sombre) plus progressives.",
-   "cible": "scene"
-  },
-  {
-   "plan": 1,
-   "probleme": "Absence de décor ou de contexte spatial (machine flottant dans le vide).",
-   "correction": "Ajouter une ligne de sol ou un arrière-plan d'atelier flou pour le 'real-world test'.",
-   "cible": "scene"
+   "plan": 10,
+   "probleme": "La rime visuelle pour la boucle est faible : la soupape finale ne ressemble pas assez aux barres initiales pour un 'seamless loop' (Règle L).",
+   "correction": "Cadrer la soupape de manière à ce que sa tige occupe le même espace visuel que la barre supérieure du plan 1.",
+   "cible": "decoupage"
   }
  ],
  "manques": [
-  "Un plan de coupe (cross-section) plus contrasté pour bien voir le 'flow' du métal.",
-  "Une carte de rappel 'À RETENIR' avant la fin."
+  "Un repère d'échelle (ex: une main gantée ou un outil à proximité) pour comprendre la taille des pièces.",
+  "Une ombre portée au sol pour ancrer la machine dans l'espace (Real-world test)."
  ],
  "points_forts": [
-  "Visualisation très claire de l'expulsion des impuretés (points noirs).",
-  "Sujet technique fascinant et peu connu.",
-  "Lien concret avec une pièce moteur (soupape) en fin de vidéo."
+  "Excellente visualisation de l'expulsion des impuretés (points marrons) très satisfaisante à l'œil.",
+  "Code couleur thermique (jaune vers gris) parfaitement synchronisé avec l'arrêt de la rotation.",
+  "Accroche visuelle forte et texte 'NOT MELTING' très lisible."
  ],
  "drole": 0,
  "_meta": {
   "modele": "gemini-3-flash-preview",
-  "media": "/tmp/tmpczk0zuz6/contact.jpg",
-  "secondes": 110.4,
-  "tokens_gemini": 8380,
-  "date": "2026-11-04T16:20:55Z"
+  "media": "/tmp/tmp149eiy42/contact.jpg",
+  "secondes": 59.5,
+  "tokens_gemini": 5544,
+  "date": "2026-11-04T16:52:43Z"
  }
 }

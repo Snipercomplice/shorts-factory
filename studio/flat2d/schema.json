@@ -1098,7 +1098,7 @@
       "reperes": "carter : parois x 140-940, trou y 600-1050 centré x 540 (rayon 110-150 d'origine, 175 percé, 165-200 taraudé) ; huile au-dessus y 360-600 ; tête du bouchon vissé (540, 1020-1115), clé à droite jusqu'à x ~1050 (hors bande droite : cadrer la clé seulement si la caméra est ≤ s 1,0 ou décalée à gauche) ; ressort à part centré (540, 1250-1670) ; sol y 1750, bac (400-680, 1640-1750). Cadrages : clé et crac x 520 y 980 s 1,15 ; huile qui coule x 540 y 1150 s 0,85 ; outils x 540 y 1000 s 0,95 ; ressort à part x 540 y 1150 s 0,8 ; tenue retrouvée x 540 y 900 s 1,2. Pas de sol à la taille du raton près du trou : médaillon ; `in_scene` possible debout au sol (x 230 y 1750 s 0,4)."
     },
     "friction": {
-      "verbe": "soudage par friction rotatif (4/11, ép. 30) : barre du haut qui tourne contre la barre du bas, joint chaud, bourrelet qui roule et chasse les oxydes, arrêt, coup de forge, refroidissement, coupe, tour, soupape d'échappement dans sa culasse",
+      "verbe": "soudage par friction rotatif (4/11, ép. 30) : barre du haut qui tourne contre la barre du bas, joint chaud, bourrelet qui roule et chasse les oxydes, arrêt, coup de forge, refroidissement, coupe, tour, soupape d'échappement dans sa culasse ; v2 : anneaux sur les barres (poussée visible), jets incandescents quand le bourrelet grossit vite, outil du tour qui usine la soupape, culasse à plusieurs cylindres avec combustion",
       "bouge_seul": true,
       "params": {
         "start": {
@@ -1173,6 +1173,10 @@
         "engine_at": {
           "type": "time",
           "doc": "la soupape se pose dans la culasse en coupe et s'ouvre/se ferme, gaz orange, piston"
+        },
+        "engine_fade": {
+          "type": "number",
+          "doc": "durée du fondu vers la culasse (défaut 1,0 s)"
         }
       }
     }

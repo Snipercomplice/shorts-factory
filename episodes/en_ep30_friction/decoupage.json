@@ -59,12 +59,6 @@
   },
   "cues": [
    {
-    "sfx": "zap",
-    "file": "alt_zap_cc0_etincelle",
-    "at": "hook:squeezed-0.1",
-    "gain": 0.45
-   },
-   {
     "sfx": "whoosh",
     "file": "alt_whoosh_cc0_3_air",
     "at": "resolution:bulges",
@@ -105,245 +99,296 @@
     "file": "alt_impact_cc0_boom_sourd",
     "at": "revelation:exhaust",
     "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "file": "alt_impact_cc0_boom_sourd",
+    "at": "hook:squeezed",
+    "gain": 0.5
+   },
+   {
+    "sfx": "whoosh",
+    "file": "alt_whoosh_cc0_1",
+    "at": "hook:squeezed+0.05",
+    "gain": 0.45
    }
   ]
  },
  "plans": [
   {
    "at": 0,
-   "scene": "friction",
    "phrase": "hook",
+   "verbe": "très serré sur un joint jaune encore fin ; sur « squeezed out » le métal jaillit des deux côtés (jets), le bourrelet se forme en 0,7 s, les anneaux de la barre du haut descendent (poussée) ; la caméra recule sous le choc",
+   "scene": "friction",
    "fil": true,
-   "verbe": "joint déjà jaune, la barre du haut tourne ; sur « squeezed out » le bourrelet se gonfle nettement sous la pression (texte caché : du métal chaud qui sort du joint sans couler)",
    "start": "hot",
-   "flash_from": 0.25,
-   "flash_to": 0.72,
-   "grow_at": "hook:squeezed-0.15",
-   "grow_end_at": "hook:out+0.3",
-   "perso": {
-    "poses": [
-     {
-      "at": 0,
-      "pose": "idle"
-     },
-     {
-      "at": "hook:squeezed",
-      "pose": "shock"
-     }
-    ]
-   },
+   "flash_from": 0.08,
+   "flash_to": 0.85,
+   "grow_at": "hook:squeezed-0.1",
+   "grow_end_at": "hook:out+0.2",
    "cam": [
     {
      "at": 0,
      "x": 540,
      "y": 960,
-     "s": 1.7
+     "s": 2.6
+    },
+    {
+     "at": "hook:melting",
+     "x": 540,
+     "y": 960,
+     "s": 2.8,
+     "dur": 1.2
     },
     {
      "at": "hook:squeezed",
      "x": 540,
-     "y": 960,
-     "s": 1.45,
-     "dur": 0.8
+     "y": 930,
+     "s": 1.5,
+     "dur": 0.6,
+     "r": -3
     }
    ]
   },
   {
    "at": "mecanisme-0.15",
-   "scene": "friction",
    "phrase": "mecanisme",
+   "verbe": "nouveau regard : le mandrin et ses mors qui tournent, la barre qui descend ; la caméra descend le long de la barre jusqu'au joint",
+   "scene": "friction",
    "fil": true,
-   "verbe": "plan large : mandrin et barre qui tournent (bandes), barre du bas serrée, étincelles ; sur « deform » la lèvre du bourrelet s'arrondit encore",
    "start": "hot",
-   "flash_from": 0.72,
-   "flash_to": 0.76,
-   "grow_at": "mecanisme:spins",
-   "grow_end_at": "mecanisme:deform+0.3",
-   "perso": {
-    "poses": [
-     {
-      "at": 0,
-      "pose": "point",
-      "dir": "right"
-     },
-     {
-      "at": "mecanisme:deform",
-      "pose": "think"
-     }
-    ]
-   },
+   "flash_from": 0.85,
+   "flash_to": 0.88,
+   "grow_at": "mecanisme:one",
+   "grow_end_at": "mecanisme:other",
    "cam": [
     {
      "at": 0,
      "x": 540,
-     "y": 900,
-     "s": 0.95
+     "y": 360,
+     "s": 1.25,
+     "r": -4
     },
     {
-     "at": "mecanisme:soft",
+     "at": "mecanisme:against",
      "x": 540,
+     "y": 820,
+     "s": 1.1,
+     "dur": 1.4,
+     "r": 0
+    }
+   ]
+  },
+  {
+   "at": "mecanisme:and-0.1",
+   "phrase": "mecanisme",
+   "verbe": "très gros plan sur le bord droit du bourrelet : les filets de matière rouge coulent du joint vers la lèvre qui s'arrondit",
+   "scene": "friction",
+   "fil": true,
+   "start": "hot",
+   "flash_from": 0.88,
+   "flash_to": 0.95,
+   "grow_at": "mecanisme:friction",
+   "grow_end_at": "mecanisme:deform$",
+   "cam": [
+    {
+     "at": 0,
+     "x": 780,
      "y": 960,
-     "s": 1.25,
-     "dur": 1.2
+     "s": 2.7
+    },
+    {
+     "at": "mecanisme:deform",
+     "x": 720,
+     "y": 960,
+     "s": 2.3,
+     "dur": 1.0
     }
    ]
   },
   {
    "at": "complication-0.15",
-   "scene": "friction",
    "phrase": "complication",
+   "verbe": "plein centre, au ras du joint : la couche sombre et ses points coincés (étiquette OXIDES + DIRT) ; poussée lente",
+   "scene": "friction",
    "fil": true,
-   "verbe": "gros plan sur la couche sombre et ses points coincés au joint (étiquette « OXIDES + DIRT ») ; rien ne sort encore",
    "start": "hot",
-   "flash_from": 0.76,
-   "flash_to": 0.8,
+   "flash_from": 0.95,
+   "flash_to": 0.97,
    "grow_at": "complication:but",
    "grow_end_at": "complication:weld$",
-   "perso": {
-    "poses": [
-     {
-      "at": 0,
-      "pose": "think"
-     },
-     {
-      "at": "complication:weaken",
-      "pose": "no"
-     }
-    ]
-   },
    "cam": [
     {
      "at": 0,
      "x": 540,
      "y": 960,
-     "s": 2.3
+     "s": 3.2
     },
     {
      "at": "complication:weaken",
      "x": 540,
-     "y": 960,
-     "s": 2.1,
+     "y": 965,
+     "s": 3.5,
      "dur": 1.5
     }
    ]
   },
   {
    "at": "resolution-0.15",
-   "scene": "friction",
    "phrase": "resolution",
+   "verbe": "large : sur « pushing » le mandrin descend (anneaux) ; sur « bulges » zoom, le bourrelet roule et sur « carrying » les points noirs glissent dedans puis sont éjectés",
+   "scene": "friction",
    "fil": true,
-   "verbe": "sur « pushing » le mandrin descend, le bourrelet roule vers l'extérieur ; sur « carrying » les points sombres glissent dans le bourrelet puis sont éjectés en flocons",
    "start": "hot",
-   "flash_from": 0.8,
-   "flash_to": 1.0,
+   "flash_from": 0.97,
+   "flash_to": 1.15,
    "grow_at": "resolution:pushing",
    "grow_end_at": "resolution:it$",
    "dirt_at": "resolution:bulges",
    "dirt_end_at": "resolution:it$+0.2",
-   "perso": {
-    "poses": [
-     {
-      "at": 0,
-      "pose": "grit"
-     },
-     {
-      "at": "resolution:carrying",
-      "pose": "cheer"
-     }
-    ]
-   },
    "cam": [
     {
      "at": 0,
      "x": 540,
-     "y": 930,
-     "s": 1.3
+     "y": 760,
+     "s": 0.9
     },
     {
      "at": "resolution:bulges",
      "x": 540,
      "y": 960,
-     "s": 1.7,
-     "dur": 1.0
+     "s": 1.8,
+     "dur": 0.9
     }
    ]
   },
   {
    "at": "forge-0.15",
-   "scene": "friction",
    "phrase": "forge",
+   "verbe": "sur « stops » les bandes se figent, silence ; sur « squeeze » coup de forge : éclair plein cadre, secousse, gouttes, bourrelet plus gros, caméra qui cogne ; sur « bond » refroidissement",
+   "scene": "friction",
    "fil": true,
-   "verbe": "sur « stops » les bandes se figent ; sur « squeeze » coup de forge : secousse, éclair, gouttes chassées, bourrelet plus gros ; sur « bond » le joint refroidit du jaune au rouge sombre",
    "start": "hot",
    "clean": true,
-   "flash_from": 1.0,
+   "flash_from": 1.15,
    "stop_at": "forge:stops",
    "forge_at": "forge:squeeze",
    "cool_at": "forge:squeeze+0.6",
-   "perso": {
-    "poses": [
-     {
-      "at": 0,
-      "pose": "idle"
-     },
-     {
-      "at": "forge:squeeze",
-      "pose": "shock"
-     },
-     {
-      "at": "forge:one",
-      "pose": "yes"
-     }
-    ]
-   },
    "cam": [
     {
      "at": 0,
      "x": 540,
      "y": 960,
-     "s": 1.4
+     "s": 1.3
+    },
+    {
+     "at": "forge:final",
+     "x": 540,
+     "y": 960,
+     "s": 1.45,
+     "dur": 0.6
     },
     {
      "at": "forge:squeeze",
      "x": 540,
      "y": 960,
-     "s": 1.7,
-     "dur": 0.25
+     "s": 2.3,
+     "dur": 0.1
+    },
+    {
+     "at": "forge:squeeze+0.25",
+     "x": 540,
+     "y": 960,
+     "s": 1.6,
+     "dur": 0.6
     },
     {
      "at": "forge:bond",
      "x": 540,
-     "y": 960,
-     "s": 1.2,
+     "y": 900,
+     "s": 1.05,
      "dur": 1.2
     }
    ]
   },
   {
    "at": "revelation-0.15",
-   "scene": "friction",
    "phrase": "revelation",
+   "verbe": "pièce froide coupée : les lignes du métal se courbent dans le bourrelet ; gros plan sur « flowed »",
+   "scene": "friction",
    "fil": true,
-   "verbe": "pièce froide ; sur « Cut » coupe : les lignes du métal se courbent dans le bourrelet ; sur « technique » l'outil du tour enlève le bourrelet ; sur « joins » la pièce devient une soupape (tige bleue, tête crème) ; sur « exhaust » elle se pose dans la culasse et s'ouvre, gaz orange",
    "start": "hot",
    "cold": true,
    "clean": true,
    "still": true,
-   "flash_from": 1.5,
+   "flash_from": 1.72,
    "cut_at": "revelation:cut",
-   "lathe_at": "revelation:technique",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 960,
+     "s": 1.2
+    },
+    {
+     "at": "revelation:flowed",
+     "x": 660,
+     "y": 960,
+     "s": 2.2,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": "revelation:this-0.1",
+   "phrase": "revelation",
+   "verbe": "sur « technique » l'outil du tour arrache le bourrelet (copeaux) ; sur « joins » l'outil descend le profil : tige fine en haut, tête évasée en bas, la soupape est usinée",
+   "scene": "friction",
+   "fil": true,
+   "start": "hot",
+   "cold": true,
+   "clean": true,
+   "still": true,
+   "flash_from": 1.72,
+   "lathe_at": "revelation:this",
    "valve_at": "revelation:joins",
-   "engine_at": "revelation:exhaust",
+   "cam": [
+    {
+     "at": 0,
+     "x": 660,
+     "y": 960,
+     "s": 1.7
+    },
+    {
+     "at": "revelation:joins",
+     "x": 540,
+     "y": 900,
+     "s": 0.85,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "at": "revelation:some-0.15",
+   "phrase": "revelation",
+   "verbe": "la soupape est dans sa culasse : le piston monte, flash de combustion, la soupape s'ouvre et les gaz orange sortent par elle",
+   "scene": "friction",
+   "fil": true,
+   "start": "hot",
+   "cold": true,
+   "clean": true,
+   "still": true,
+   "flash_from": 1.72,
+   "cut_at": 0,
+   "lathe_at": 0,
+   "valve_at": 0,
+   "engine_at": "revelation:some-1.0",
+   "engine_fade": 0.4,
    "perso": {
     "poses": [
      {
       "at": 0,
       "pose": "idle"
-     },
-     {
-      "at": "revelation:flowed",
-      "pose": "point",
-      "dir": "left"
      },
      {
       "at": "revelation:exhaust",
@@ -355,27 +400,13 @@
     {
      "at": 0,
      "x": 540,
-     "y": 960,
-     "s": 1.2
-    },
-    {
-     "at": "revelation:technique",
-     "x": 540,
-     "y": 960,
-     "s": 1.0,
-     "dur": 0.8
-    },
-    {
-     "at": "revelation:joins",
-     "x": 540,
-     "y": 900,
-     "s": 0.85,
-     "dur": 1.2
+     "y": 1050,
+     "s": 1.25
     },
     {
      "at": "revelation:exhaust",
      "x": 540,
-     "y": 1000,
+     "y": 1050,
      "s": 0.95,
      "dur": 1.0
     }
@@ -383,19 +414,20 @@
   },
   {
    "at": "partage-0.15",
-   "scene": "friction",
    "phrase": "partage",
+   "verbe": "recul : trois cylindres côte à côte, chaque soupape s'ouvre à son tour : c'est un moteur",
+   "scene": "friction",
    "fil": true,
-   "verbe": "la soupape s'ouvre et se ferme dans la culasse, gaz orange ; image tenue",
    "start": "hot",
    "cold": true,
    "clean": true,
    "still": true,
-   "flash_from": 1.5,
+   "flash_from": 1.72,
    "cut_at": 0,
    "lathe_at": 0,
    "valve_at": 0,
-   "engine_at": "revelation:exhaust",
+   "engine_at": "revelation:some-1.0",
+   "engine_fade": 0.4,
    "perso": {
     "poses": [
      {
@@ -408,15 +440,15 @@
     {
      "at": 0,
      "x": 540,
-     "y": 1000,
+     "y": 1050,
      "s": 0.95
     },
     {
-     "at": "partage:melting",
+     "at": "partage:someone",
      "x": 540,
-     "y": 980,
-     "s": 1.05,
-     "dur": 1.5
+     "y": 1000,
+     "s": 0.5,
+     "dur": 2.0
     }
    ]
   }

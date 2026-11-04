@@ -2628,7 +2628,7 @@
       o.section = cut == null ? 0 : t < cut + 0.6 ? seg(t, cut, cut + 0.6) : (lathe != null && t >= lathe - 0.5) ? 1 - seg(t, lathe - 0.5, lathe) : 1;
       o.lathe = lathe != null ? seg(t, lathe + 0.1, lathe + 1.8) : 0;
       o.morph = valve != null ? ez(seg(t, valve, valve + 1.8)) : 0;
-      o.engine = engine != null ? ez(seg(t, engine, engine + 1.0)) : 0;
+      o.engine = engine != null ? ez(seg(t, engine, engine + (sh.engine_fade ?? 1.0))) : 0;
       return o;
     };
     // décor : atelier sombre (mur à panneau perforé), bâti de la machine
@@ -2687,7 +2687,7 @@
         s += `<g transform="translate(${x},${y}) rotate(${age * 700 * side})"><rect x="-18" y="-7" width="${34 + 12 * c}" height="14" rx="3" fill="${K.ox}" opacity="${1 - age / 0.9}"/></g>`; }
       return s; };
     const burst = (o) => { if (o.burst <= 0) return ""; const f = o.flash, w = 62 * f, h = 58 * f + 3;
-      let s = `<ellipse cx="${CX}" cy="${YI}" rx="${(R + w) * (1.2 + 1.2 * (1 - o.burst))}" ry="${h * (2 + 3 * (1 - o.burst))}" fill="#FFF3C4" opacity="${0.75 * o.burst * o.burst}"/>`;
+      let s = `<rect x="-1400" y="-800" width="3880" height="3600" fill="#FFF3C4" opacity="${0.45 * o.burst ** 3}"/><ellipse cx="${CX}" cy="${YI}" rx="${(R + w) * (1.2 + 1.2 * (1 - o.burst))}" ry="${h * (2 + 3 * (1 - o.burst))}" fill="#FFF3C4" opacity="${0.75 * o.burst * o.burst}"/>`;
       for (let i = 0; i < 14; i++) { const a = hash(i + 500), b = hash(i + 600), side = i % 2 ? -1 : 1, age = (1 - o.burst) * 0.5;
         const vx = side * (700 + 900 * a), vy = (b - 0.5) * 400;
         s += `<ellipse cx="${CX + side * (R + w) + vx * age}" cy="${YI + vy * age + 1400 * age * age}" rx="${24 + 16 * b}" ry="${12 + 6 * b}" fill="${hot(0.8)}" opacity="${o.burst}"/>`; }
@@ -2713,28 +2713,52 @@
       const off = ((YI - topY) / (faceY - topY));
       return `<defs><linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K.top}"/><stop offset="${off.toFixed(3)}" stop-color="${K.top}"/><stop offset="${(off + 0.001).toFixed(3)}" stop-color="${K.bot}"/><stop offset="1" stop-color="${K.bot}"/></linearGradient></defs>` +
         `<path d="${d}" fill="url(#${id}v)" stroke="${K.ink}" stroke-width="4"/><line x1="${CX - rs}" y1="${YI}" x2="${CX + rs}" y2="${YI}" stroke="${K.ink}" stroke-width="2" opacity=".45"/>`; };
-    const engineView = (o, t) => { const e = o.engine, cyc = (t - engine - 1.1) / 0.9, lift = t < engine + 1.1 ? 0 : Math.max(0, Math.sin(cyc * Math.PI * 2)) * 70;
-      let s = `<g opacity="${e}"><rect x="-400" y="420" width="1880" height="680" fill="${C.slate}"/>`;
-      s += `<path d="M368,1100 L368,960 Q368,780 560,730 L1480,640 L1480,860 L760,900 Q712,915 712,990 L712,1100 Z" fill="#141C26"/>`;
-      s += `<rect x="510" y="420" width="60" height="330" fill="${C.slate2}"/><rect x="-400" y="1100" width="1880" height="900" fill="${C.night}"/><rect x="140" y="1100" width="800" height="900" fill="#1A2330"/>`;
-      s += `<rect x="160" y="${1380 + Math.cos(cyc * Math.PI * 2) * 60}" width="760" height="240" rx="10" fill="${K.jaw}"/>`;
-      if (lift > 8) for (let i = 0; i < 9; i++) { const u = (t * 1.4 + i / 9) % 1;
-        const x = u < 0.35 ? lerp(540 + (hash(i) - 0.5) * 300, 560, u / 0.35) : lerp(560, 1080, (u - 0.35) / 0.65), y = u < 0.35 ? lerp(1250, 1060, u / 0.35) : lerp(1060, 760, (u - 0.35) / 0.65);
-        s += `<circle cx="${x}" cy="${y}" r="${30 - 12 * u}" fill="${C.orange}" opacity="${0.8 * (lift / 70)}"/>`; }
+    const engineView = (o, t) => { const e = o.engine; let s = `<g opacity="${e}"><rect x="-1400" y="420" width="3880" height="680" fill="${C.slate}"/><rect x="-1400" y="1100" width="3880" height="1200" fill="${C.night}"/>`, valves = "";
+      for (const [dx, ph0] of [[-900, 0.5], [0, 0], [900, 0.25], [-1800, 0.75], [1800, 0.75]]) {
+        const cyc = (t - engine - 1.1) / 0.9 + ph0, ph = cyc * Math.PI * 2, lift = t < engine + 1.1 && dx === 0 ? 0 : Math.max(0, Math.sin(ph)) * 70;
+        s += `<path d="M${368 + dx},1100 L${368 + dx},960 Q${368 + dx},780 ${560 + dx},730 L${960 + dx},700 L${960 + dx},860 L${760 + dx},900 Q${712 + dx},915 ${712 + dx},990 L${712 + dx},1100 Z" fill="#141C26"/>`;
+        s += `<rect x="${510 + dx}" y="420" width="60" height="330" fill="${C.slate2}"/><rect x="${140 + dx}" y="1100" width="800" height="900" fill="#1A2330"/>`;
+        const py = 1380 + Math.cos(ph) * 60;
+        if (Math.cos(ph) < -0.55 && lift < 5) s += `<rect x="${150 + dx}" y="1105" width="780" height="${py - 1105}" fill="#FFD15A" opacity="${0.85 * clamp((-Math.cos(ph) - 0.55) / 0.3)}"/>`;   // combustion
+        s += `<rect x="${160 + dx}" y="${py}" width="760" height="240" rx="10" fill="${K.jaw}"/><rect x="${470 + dx}" y="${py + 240}" width="140" height="500" fill="${K.jawD}"/>`;
+        if (lift > 8) for (let k = 0; k < 9; k++) { const u = (t * 1.4 + k / 9) % 1;
+          const x = u < 0.35 ? lerp(540 + (hash(k) - 0.5) * 300, 560, u / 0.35) : lerp(560, 960, (u - 0.35) / 0.65), y = u < 0.35 ? lerp(1250, 1060, u / 0.35) : lerp(1060, 780, (u - 0.35) / 0.65);
+          s += `<circle cx="${x + dx}" cy="${y}" r="${30 - 12 * u}" fill="${C.orange}" opacity="${0.8 * (lift / 70)}"/>`; }
+        if (dx !== 0) valves += `<g transform="translate(${135 + dx},${1100 - 1210 * 0.75 + lift}) scale(0.75)">${valveD(1, 0)}</g>`;
+        else o.lift0 = lift;
+      }
       const sc = lerp(1, 0.75, e);
-      return s + `</g><g transform="translate(${lerp(0, 135, e)},${lerp(0, 1100 - 1210 * 0.75, e) + lift * e}) scale(${sc})">${valveD(1, 0)}</g>`; };
+      return s + valves + `</g><g transform="translate(${lerp(0, 135, e)},${lerp(0, 1100 - 1210 * 0.75, e) + (o.lift0 || 0) * e}) scale(${sc})">${valveD(1, 0)}</g>`; };
+    // anneaux de repère sur les barres : ceux du haut descendent avec le mandrin (on voit la barre poussée dans le joint)
+    const rings = (topY, o) => { let s = "";
+      for (let y = topY + 60; y < YI - 40; y += 90) s += `<rect x="${CX - R}" y="${y}" width="${2 * R}" height="8" fill="#0B1119" opacity=".13"/>`;
+      for (let y = YI + 70; y < BOT - 20; y += 90) s += `<rect x="${CX - R}" y="${y}" width="${2 * R}" height="8" fill="#0B1119" opacity=".09"/>`;
+      return s; };
+    // jets : quand le bourrelet grossit vite, du métal incandescent gicle des deux côtés du joint
+    const jets = (o, t, rate) => { if (rate < 0.25) return ""; const k = clamp(rate / 1.2), f = o.flash, w = 62 * f; let s = "";
+      for (let i = 0; i < 12; i++) { const side = i % 2 ? -1 : 1, sg = i % 4 < 2 ? -1 : 1, u = (t * 2.6 + hash(i + 900)) % 1;
+        const x = CX + side * (R + w * 0.6 + 260 * k * u), y = YI + sg * (20 + 50 * hash(i + 950)) * (1 + u);
+        s += `<ellipse cx="${x}" cy="${y}" rx="${(34 + 30 * k) * (1 - 0.6 * u)}" ry="${(12 + 8 * k) * (1 - 0.5 * u)}" fill="${u < 0.5 ? "#FFE08A" : C.orange}" opacity="${k * (1 - u)}"/>`; }
+      return s; };
     return (t) => {
       const o = st(t); let s = "";
+      const rate = (o.flash - st(Math.max(0, t - 0.06)).flash) / 0.06;
       if (o.engine > 0) { s += engineView(o, t); dyn.innerHTML = s; return; }
       s += `<g transform="translate(${o.shake},0)">`;
       if (o.morph > 0) {
         s += `<g opacity="${1 - o.morph}">${machine(400 - o.burn, o.ang)}</g>` + valveD(o.morph, o.burn);
+        if (o.morph < 0.98) { // outil du tour qui descend le long du profil : la soupape est USINÉE, pas transformée
+          const m = o.morph, faceY = lerp(BOT, YI + 250, m), ty = lerp(400 - o.burn, faceY - 20, m), u = clamp((ty - YI) / (faceY - YI));
+          const rx = ty < YI ? lerp(R, 44, m) : lerp(lerp(R, 44, m), lerp(R, 230, m), u * u), x = CX + rx + 6;
+          s += `<path d="M${x},${ty} L${x + 170},${ty - 60} L${x + 170},${ty + 60} Z" fill="${C.orange}"/>`;
+          for (let i = 0; i < 6; i++) { const a = (t * 3.2 + i / 6) % 1;
+            s += `<path d="M${x + 4},${ty} q${40 + 70 * a},${-60 * a} ${110 * a},${-170 * a}" stroke="${K.gray}" stroke-width="8" fill="none" opacity="${1 - a}"/>`; } }
       } else {
         const topY = 400 - o.burn;
         s += machine(topY, o.ang);
         if (o.section < 1) {
           s += `<g opacity="${1 - o.section}">` + bar(CX - R, CX + R, topY, YI, K.top, K.topD) + stripes(topY, YI, o.ang);
-          s += bar(CX - R, CX + R, YI, BOT, K.bot, K.botD) + heat(o) + collar(o) + flowLines(o, t) + oxides(o, t) + burst(o);
+          s += bar(CX - R, CX + R, YI, BOT, K.bot, K.botD) + rings(topY, o) + heat(o) + collar(o) + flowLines(o, t) + jets(o, t, rate) + oxides(o, t) + burst(o);
           if (o.lathe > 0 && o.lathe < 1) { const x = CX + R + 80 + 40 * Math.sin(t * 20);
             s += `<path d="M${x},${YI - 40} L${x + 160},${YI - 90} L${x + 160},${YI + 90} L${x},${YI + 40} Z" fill="${C.orange}"/>`;
             for (let i = 0; i < 5; i++) { const a = (t * 3 + i / 5) % 1; s += `<path d="M${x - 10},${YI} q${30 + 60 * a},${-80 * a} ${90 * a},${-200 * a}" stroke="${K.gray}" stroke-width="7" fill="none" opacity="${1 - a}"/>`; } }
