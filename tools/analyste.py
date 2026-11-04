@@ -9,7 +9,13 @@ confronte à ce que les juges avaient dit (dossiers de bord, critique_*.json), p
 
   python3 tools/analyste.py                   # tableau + calibrage, écrit la vue d'ensemble et mesures/analyste.md
   python3 tools/analyste.py --sec             # sans rien écrire (affiche seulement)
-  python3 tools/analyste.py --heures 24       # relevé de référence le plus proche de H+24 (défaut)
+  python3 tools/analyste.py --heures 24       # relevé de référence le plus proche de H+24 (défaut), dans H+24 ± 8 h
+  python3 tools/analyste.py --heures 72       # idem à H+72 ± 12 h (--tolerance pour une autre fenêtre)
+
+Fenêtres (4/11, addendum GPT validé par h) : seul un relevé dans la fenêtre de l'âge demandé est admis (H+24 ± 8 h,
+H+72 ± 12 h, comme essai_accroche.py) ; médianes, calibrage, prévisions, étiquettes et lignes « stats » du bord
+utilisent les mêmes relevés admis. Un épisode sans relevé dans la fenêtre est compté et nommé (« exclus » s'il a dépassé
+la fenêtre, « pas encore à l'âge » sinon), jamais retiré en silence ; mesures/stats_reels.csv n'est jamais modifié.
 
 Sans IA (0 token, 0 quota) ; la session lit la sortie (~400 tokens). Instagram seulement : Facebook renvoie 403
 (read_insights) et YouTube n'a pas la durée regardée. % regardé = durée moyenne ÷ durée de la voix (≈ vidéo − carton)."""
@@ -35,19 +41,38 @@ def duree_voix(ep):
         return None
 
 
-def releves(cible_h):
-    """Par épisode : la ligne Instagram la plus proche de H+cible_h (et au moins H+6)."""
-    par = {}
-    for r in csv.DictReader(open(os.path.join(ROOT, "mesures/stats_reels.csv"), encoding="utf-8")):
+FENETRES = {24: 8, 72: 12}       # heures : tolérance ± (mêmes fenêtres que tools/essai_accroche.py)
+
+
+def tolerance(cible_h):
+    return FENETRES.get(cible_h, max(8, cible_h / 6))
+
+
+def releves(cible_h, tol=None, lignes=None):
+    """Par épisode : la ligne Instagram la plus proche de H+cible_h, admise seulement dans cible_h ± tol (et au moins H+6).
+    Renvoie (admis, hors) ; hors = {épisode: (heures du relevé le plus proche, "exclus" | "pas encore à l'âge")}."""
+    tol = tolerance(cible_h) if tol is None else tol
+    if lignes is None:
+        lignes = csv.DictReader(open(os.path.join(ROOT, "mesures/stats_reels.csv"), encoding="utf-8"))
+    proche, age_max = {}, {}
+    for r in lignes:
         if r["plateforme"] != "instagram" or not r["vues"] or not r["heures"]:
             continue
         h = float(r["heures"])
         if h < 6:
             continue
-        best = par.get(r["episode"])
+        age_max[r["episode"]] = max(h, age_max.get(r["episode"], 0))
+        best = proche.get(r["episode"])
         if best is None or abs(h - cible_h) < abs(float(best["heures"]) - cible_h):
-            par[r["episode"]] = r
-    return par
+            proche[r["episode"]] = r
+    admis, hors = {}, {}
+    for eid, r in proche.items():
+        h = float(r["heures"])
+        if abs(h - cible_h) <= tol:
+            admis[eid] = r
+        else:
+            hors[eid] = (h, "pas encore à l'âge" if age_max[eid] < cible_h - tol else "exclus")
+    return admis, hors
 
 
 def notes_juges(ep):
@@ -95,9 +120,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--sec", action="store_true")
     ap.add_argument("--heures", type=float, default=24)
+    ap.add_argument("--tolerance", type=float, help="± heures admises autour de --heures (défaut : 8 à H+24, 12 à H+72)")
     a = ap.parse_args()
+    tol = tolerance(a.heures) if a.tolerance is None else a.tolerance
+    admis, hors = releves(a.heures, tol)
     rows = []
-    for eid, r in sorted(releves(a.heures).items()):
+    for eid, r in sorted(admis.items()):
         ep = os.path.join(ROOT, "episodes", eid)
         d = duree_voix(ep)
         vues = int(r["vues"])
@@ -111,8 +139,14 @@ def main():
     pcts = [x["pct"] for x in rows if x["pct"] is not None]
     med = statistics.median(pcts) if pcts else 0
     med_part = statistics.median(x["partages_pm"] for x in rows)
+    exclus = sorted((e, h) for e, (h, k) in hors.items() if k == "exclus")
+    jeunes = sorted(e for e, (h, k) in hors.items() if k != "exclus")
     L = [DEB, f"## Mesuré par l'analyste ({datetime.now(timezone.utc):%d/%m %H:%MZ}, Instagram, relevé le plus proche de "
-         f"H+{a.heures:g})", "", f"Médianes : % regardé {med:.0f} %, partages {med_part:.1f} ‰ (n = {len(rows)}).", "",
+         f"H+{a.heures:g}, admis dans ± {tol:g} h)", "", f"Médianes : % regardé {med:.0f} %, partages {med_part:.1f} ‰ (n = {len(rows)}).",
+         f"Hors fenêtre : {len(exclus)} exclu(s)" + (" (" + ", ".join(f"{e.replace('en_', '')} H+{h:.0f}" for e, h in exclus) + ")"
+                                                      if exclus else "")
+         + f", {len(jeunes)} pas encore à l'âge" + (" (" + ", ".join(e.replace("en_", "") for e in jeunes) + ")" if jeunes else "")
+         + " ; données brutes intactes dans mesures/stats_reels.csv.", "",
          "| Épisode | H+ | vues | % regardé | partages ‰ | enreg. ‰ | notes des juges |", "|---|---|---|---|---|---|---|"]
     for x in rows:
         notes = " ".join(f"{k[:3]} {v:g}" for k, v in x["notes"].items())

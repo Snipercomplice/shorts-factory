@@ -9,6 +9,10 @@ heure du relevé, heures depuis la sortie, vues, portée, durée moyenne regard�
 commentaires. Taux de balayage dans les 3 premières s (accroche), si l'API le donne : mesures/accroche_ig.csv. Une case vide = non fourni par la plateforme. Une erreur d'accès est écrite dans la colonne erreur
 (le message Meta/YouTube, jamais le jeton) : c'est elle qui dit à h quelle autorisation manque.
 
+CORRECTION DE MESURE EN ATTENTE (« C », différée par h le 4/11, à faire avant toute analyse des premières heures) :
+« heures » est compté depuis `publish_at` (heure PLANIFIÉE), pas depuis l'heure réelle de la plateforme
+(`statut.json` → `plateformes.<plateforme>`). Écart : ép. 29 +5 min, ép. 30 −29 min ; négligeable à H+24 ± 8 h, pas à H+1.
+
 Abonnés (2/11, regard extérieur : 13 abonnés pour 42 600 vues/30 j, jamais mesurés) : à chaque passage, le nombre
 d'abonnés du compte Instagram (et de la Page Facebook si le jeton le permet) → mesures/abonnes.csv. Lecture par jour, pour
 le compte entier : aucun abonné n'est attribué à un Reel (plusieurs sortent par jour). Un échec n'empêche ni le relevé
