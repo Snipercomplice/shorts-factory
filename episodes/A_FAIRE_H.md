@@ -4,7 +4,6 @@ Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une ac
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
 - Vidéo longue FR ép. 1 monoxyde (14:12, 1440p) : la regarder (`videos/fr_long_01_monoxyde/` dans les fichiers du projet) et dire « ok vidéo » ou ce qui cloche (fil « Produire l'épisode sur le monoxyde de carbone »)
-- Ép. 30 soudage par friction : regarder l'épreuve brute (25 s, sans voix) et dire si tu t'arrêterais, puis « ok script » (fil « Produire l'épisode soudage par friction »)
 - Ép. 26 « téléphone à la pompe » prêt pour 13 h (planche 8, vidéo 9, publication 9) mais juge texte jamais ok : dire oui ou non sur la carte du fil « Shorts du jour (Under the Hood) » du 3/11
 - Vidéo longue FR : créer la chaîne YouTube française (nom au choix, par ex. « Le Vrai Prix des choses ») puis donner son @ (fil « Préparer une vidéo longue de 15-20 min »)
 - Clé Gemini en payant (fin des 429 du juge) : AI Studio → projet de la clé → Set up billing → Prepay 10 $ → plafond du projet 15 $/mois, puis dire « fait » (fil « Analyser le doc et la chaîne techhacks_ai »)
