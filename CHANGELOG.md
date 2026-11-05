@@ -1,4 +1,5 @@
 # Historique
+- 5/11 · h choisit le concept E (compteur trafiqué) pour l'ép. 34 ; préproduction écrite (recherche/preproduction_ep34_compteur_2026-11-05.md), sans vidéo ni scène ; gel maintenu.
 - 5/11 · Audit de la grille des sujets et présélection de 5 concepts (recherche/preselection_5_concepts_audit_grille_2026-11-05.md) ; gel de production de la routine écrit dans plans/routine_consigne.md (dossier projet) jusqu'au choix de h. Aucun code ni juge modifié.
 - 5/11 · Ép. 33 « 10 and 2 » : pas de feu vert de h (22:01Z), gardé comme expérience interne, jamais publié (aucun statut.json) ; sujet `hands1002` sorti de la file (`experience_interne`).
 - 5/11 · Ép. 33 « 10 and 2 » (`en_ep33_tenandtwo`, airbag conducteur, accroche A tirée au sort, créneau A) produit par la routine : sujet 10, texte 9, voix 9, planche 7/6/7, qa 0 alerte, juge vidéo 9 puis 7 ; scène `steering` : éclats orange et trait de fracture au choc (10-2). Pas de statut.json : attend le feu vert de h.
