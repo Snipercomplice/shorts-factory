@@ -1279,6 +1279,191 @@
           "doc": "engine : étiquettes AIR / WATER (défaut true)"
         }
       }
+    },
+    "parkpawl": {
+      "verbe": "passer en P puis lâcher le frein dans une pente, la voiture recule et se pose sur le verrou (CLUNK), le levier dur à sortir de P ; rembobiner ; tenir le frein, serrer le frein de stationnement, puis P : le frein arrière tient la voiture (5/11, ép. 32)",
+      "bouge_seul": true,
+      "params": {
+        "view": {
+          "type": "enum",
+          "values": [
+            "hill",
+            "pawl",
+            "console",
+            "compare"
+          ],
+          "default": "hill",
+          "doc": "hill = voiture de profil sur une rue en pente (jour) ; pawl = roue de stationnement dentée + cliquet en gros plan ; console = sélecteur P R N D, levier de frein de stationnement, voyant (P), patte de UH, pare-brise sur la pente ; compare = les deux prises l'une au-dessus de l'autre"
+        },
+        "slope": {
+          "type": "number",
+          "default": 8,
+          "doc": "pente en degrés (monte vers la droite)"
+        },
+        "roll": {
+          "type": "number",
+          "default": 34,
+          "doc": "recul de la voiture (px) entre release_at et clunk_at"
+        },
+        "release_at": {
+          "type": "time",
+          "doc": "prise 1 : le pied quitte le frein, la voiture commence à reculer"
+        },
+        "clunk_at": {
+          "type": "time",
+          "doc": "prise 1 : la voiture se pose sur le cliquet (à-coup, CLUNK!, charge orange) ; défaut release_at + 0,35"
+        },
+        "rewind_at": {
+          "type": "time",
+          "doc": "rembobinage : la voiture remonte, stries, ◀◀ ; ensuite prise 2"
+        },
+        "rewind_dur": {
+          "type": "number",
+          "default": 1.0
+        },
+        "take2": {
+          "type": "bool",
+          "doc": "plan déjà dans la prise 2 (sans rembobinage dans ce plan)"
+        },
+        "hold_at": {
+          "type": "time",
+          "doc": "prise 2 : frein de stationnement serré (levier tiré, voyant (P) rouge)"
+        },
+        "release2_at": {
+          "type": "time",
+          "doc": "prise 2 : le pied quitte le frein, la voiture ne bouge pas, anneau bleu du frein arrière"
+        },
+        "hit_at": {
+          "type": "time",
+          "doc": "pawl : rappel de l'à-coup sur un mot (même secousse)"
+        },
+        "xray_at": {
+          "type": "time",
+          "doc": "hill : cercle de radiographie sur la boîte (roue + cliquet)"
+        },
+        "xray": {
+          "type": "bool",
+          "doc": "hill : radiographie déjà ouverte"
+        },
+        "arrow_at": {
+          "type": "time",
+          "doc": "hill : flèche orange du poids le long de la pente"
+        },
+        "arrow_out": {
+          "type": "time",
+          "doc": "hill : la flèche disparaît"
+        },
+        "brakering": {
+          "type": "bool",
+          "doc": "hill : false = pas d'anneau du frein arrière"
+        },
+        "clunk_text": {
+          "type": "bool",
+          "doc": "hill : false = pas d'étoile CLUNK!"
+        },
+        "clunk_x": {
+          "type": "number"
+        },
+        "clunk_y": {
+          "type": "number"
+        },
+        "rw_x": {
+          "type": "number"
+        },
+        "rw_y": {
+          "type": "number"
+        },
+        "car_cx": {
+          "type": "number",
+          "default": 540
+        },
+        "car_scale": {
+          "type": "number",
+          "default": 0.92
+        },
+        "ground_y": {
+          "type": "number",
+          "default": 1320
+        },
+        "seed": {
+          "type": "number"
+        },
+        "gear_y": {
+          "type": "number",
+          "default": 1120,
+          "doc": "pawl : centre de la roue"
+        },
+        "inset": {
+          "type": "bool",
+          "doc": "pawl : médaillon voiture en pente (défaut true)"
+        },
+        "inset_x": {
+          "type": "number"
+        },
+        "inset_y": {
+          "type": "number"
+        },
+        "shift": {
+          "type": "keys",
+          "doc": "console : position du sélecteur [{at, v, dur}] 0 = P, 1 = R, 2 = N, 3 = D"
+        },
+        "hand": {
+          "type": "list",
+          "doc": "console : [{at, on: shift|brake|none}] où est la patte (0,4 s de trajet)"
+        },
+        "stuck_at": {
+          "type": "time",
+          "doc": "console : le levier résiste quand UH veut sortir de P (tremble, pommeau orange)"
+        },
+        "stuck_dur": {
+          "type": "number",
+          "default": 1.6
+        },
+        "pb_on": {
+          "type": "bool",
+          "doc": "console : frein de stationnement déjà serré"
+        },
+        "inset_pawl": {
+          "type": "bool",
+          "doc": "console : médaillon du cliquet sous charge"
+        },
+        "inset_pawl_at": {
+          "type": "time",
+          "doc": "console : apparition du médaillon"
+        },
+        "compare_at": {
+          "type": "time",
+          "doc": "compare : apparition de l'anneau du frein arrière"
+        },
+        "label1": {
+          "type": "string",
+          "default": "PARK FIRST"
+        },
+        "label2": {
+          "type": "string",
+          "default": "BRAKE FIRST"
+        },
+        "label1_y": {
+          "type": "number"
+        },
+        "label2_y": {
+          "type": "number"
+        },
+        "inset_pawl_x": {
+          "type": "number",
+          "default": 220
+        },
+        "inset_pawl_y": {
+          "type": "number",
+          "default": 1130
+        },
+        "y2": {
+          "type": "number",
+          "default": -80,
+          "doc": "compare : décalage vertical de la 2e prise"
+        }
+      },
+      "reperes": "hill : sol de la route y 1320 au centre, voiture centrée x 540 (720 px), boîte vers (640, 1110), roue arrière vers (390, 1250) ; cadrer x 560 y 1080 s 1,2 (voiture), x 640 y 1100 s 1,7 (radio), x 430 y 1150 s 1,5 (frein arrière). pawl : roue (540, 1120) r 300, cliquet en haut, contact (570, 852) ; cadrer x 560 y 820 s 1,45. console : grille du sélecteur x 650 y 930-1284, levier x 330 pivot y 1640, voyant (560, 725) ; cadrer x 620 y 980 s 1,35. compare : prise 1 sol y ≈ 760, prise 2 sol y ≈ 1330 (au-dessus de la bande du bas)"
     }
   },
   "indicators": {

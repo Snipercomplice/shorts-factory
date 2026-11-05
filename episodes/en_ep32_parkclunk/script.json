@@ -1,0 +1,70 @@
+{
+ "lang": "en",
+ "voice": {
+  "name": "Gemini TTS, voix Kore",
+  "model": "gemini TTS (tools/voix_gemini.py)",
+  "note": "profil conteur ; petit temps après la question d'ouverture (le CLUNK tombe dans ce temps)"
+ },
+ "voice_style": "conteur",
+ "special": "special_gpt",
+ "special_note": "Direction créative GPT relayée par h le 5/11 00:24Z (issue #121, commentaires 6645571825 et 6645669004). Hors essai accroche A/S. Épreuve muette du mouvement central AVANT la voix (/mnt/project-files/videos/epreuves/parkclunk/) ; une seule vidéo finale présentée à h.",
+ "objectifs": {
+  "pourcentage_regarde": 55,
+  "partages_pour_mille": 2,
+  "vues_instagram_h72": 3000,
+  "note": "hypothèse écrite avant publication : un geste que presque tout conducteur de boîte auto fait (P puis pied levé) + sa conséquence cachée montrée + la même scène refaite autrement retient au-delà de la moitié ET fait partager davantage que les ép. 29-31 (0 partage) ; contredite si partages ≤ 1 ‰ à H+72 ou % regardé ≤ 46 % ; observationnel, pas causal"
+ },
+ "title": "Do You Shift Into Park Before the Parking Brake?",
+ "sujet_file": null,
+ "emotion": "reconnaissance (je fais ça)",
+ "moteur": "habitude quotidienne avec conséquence cachée, puis la même scène refaite autrement",
+ "fin": "explicite",
+ "ligne_cle": "This time, the brakes hold the car instead of that little lock.",
+ "image_choc": "dès 0 s : voiture sur une rue en pente, le levier passe en P, le pied quitte la pédale, la voiture recule un peu et CLUNK",
+ "objection": "« Le verrou est fait pour ça, rien ne casse » : vrai, d'où « can » partout et aucune casse ni facture ; la conséquence dite est celle des manuels GM (à-coup, P dur à quitter).",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Do you shift into Park, then take your foot off the brake?"
+  },
+  {
+   "key": "poids",
+   "text": "On a hill, that puts your car's whole weight on one tiny lock."
+  },
+  {
+   "key": "clunk",
+   "text": "That's the clunk, and it can make Park hard to shift out of."
+  },
+  {
+   "key": "retour",
+   "text": "Now watch this same hill."
+  },
+  {
+   "key": "geste",
+   "text": "Hold the brake, set the parking brake, and only then shift into Park."
+  },
+  {
+   "key": "resultat",
+   "text": "This time, the brakes hold the car instead of that little lock."
+  },
+  {
+   "key": "partage",
+   "text": "Send this to someone who always shifts into Park first."
+  }
+ ],
+ "facts": [
+  "Chevrolet Trailblazer 2021 Owner's Manual (GM, lu le 5/11/2026), p. 199 « Shifting Into Park » : « 1. Hold the brake pedal down and set the parking brake. 2. Hold the button on the shift lever and push the lever … into P (Park) » → phrase 5.",
+  "Même manuel, p. 200 « Torque Lock » : « Torque lock is when the weight of the vehicle puts too much force on the parking pawl in the transmission. This happens when parking on a hill and shifting the transmission into P (Park) is not done properly and then it is difficult to shift out of P (Park). To prevent torque lock, set the parking brake and then shift into P (Park). » → phrases 2, 3.",
+  "GM Service Bulletin 99-07-30-030F (2008, charm.li, lu le 5/11/2026) : « the weight of the vehicle puts a load on the parking pawl … Applying the parking brake first will put the load of the vehicle on the rear brakes rather than on the parking pawl » → phrases 2, 6.",
+  "Toyota Yaris Owner's Manual (manualslib, p. 206, lu le 5/11/2026) : « With the shift lever in D, depress the brake pedal. Set the parking brake. Shift the shift lever to P » → phrase 5 (même ordre chez un 2e constructeur).",
+  "« clunk » : bruit possible quand la voiture se pose sur le verrou ; tous les bruits de stationnement n'en viennent pas (la phrase dit « That's the clunk » de la scène montrée, et la description le nuance).",
+  "Aucun chiffre dans le texte."
+ ],
+ "exceptions": "Not every parking noise comes from the parking lock, and the lock is built to hold the car: this is about the jolt and a stiff shifter, not a broken transmission. Some cars set the parking brake for you when you select Park, and procedures differ: follow your owner's manual.",
+ "hooks": [
+  "Do you shift into Park, then take your foot off the brake?",
+  "You probably park like this, and your car's whole weight lands on one tiny lock.",
+  "That clunk when you park on a hill is your car hanging on one tiny lock."
+ ],
+ "description_question": "Which do you do first: Park or the parking brake?"
+}
