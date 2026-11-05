@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Reel moustique hors niche (ok de h 5/11 23:48Z) : le publier à la main sur Instagram (et Facebook si tu veux) avec `videos/essai_moustique/mosquito_boss_fight_Instagram.mp4` des fichiers du projet, puis donner l'heure de mise en ligne pour les relevés H+24/H+72 (fil « Produire le Reel moustique hors niche »)
 - Ép. 34 compteur trafiqué : regarder l'épreuve muette 5 s (`videos/epreuves/compteur/epreuve_compteur_v2.mp4` dans les fichiers du projet) puis dire : production complète (~22 s, 110-140 k tokens) ou arrêt ; gel jusque-là (fil « Préparer l'épisode compteur kilométrique trafiqué »)
 - Vidéo longue FR ép. 1 monoxyde (14:12, 1440p) : la regarder (`videos/fr_long_01_monoxyde/` dans les fichiers du projet) et dire « ok vidéo » ou ce qui cloche (fil « Produire l'épisode sur le monoxyde de carbone »)
 - Ép. 26 « téléphone à la pompe » prêt pour 13 h (planche 8, vidéo 9, publication 9) mais juge texte jamais ok : dire oui ou non sur la carte du fil « Shorts du jour (Under the Hood) » du 3/11

@@ -75,6 +75,7 @@ bash tools/planche.sh episodes/<id>                     # planche.png pour « ok
 bash studio/produce.sh episodes/<id>                    # → exports/<id>/ (~4 min dans le cloud)
 python3 tools/qa_video.py episodes/<id>                 # 0 ALERTE avant « ok vidéo »
 python3 tools/sfx_maison.py                            # bruitages maison_* absents du pack (dans le pack son, hors git)
+node tools/rendu_html.mjs scene.html sortie.mp4 --fps 30 --timeline tl.json   # scène HTML autonome (draw(t)) → MP4, hors moteur (essais/moustique)
 python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
 ```
 
