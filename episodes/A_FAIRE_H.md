@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Ép. 32 « The Parking Clunk » (29,4 s) : regarder `videos/en_ep32_parkclunk/en_ep32_parkclunk_v1.mp4` et donner feu vert ou non (fil « Produire l'épisode 32 The Parking Clunk ») ; rien n'est programmé
+- Ép. 32 « The Parking Clunk » (30,0 s) : regarder `videos/en_ep32_parkclunk/en_ep32_parkclunk_v2.mp4` (remontage après ton verdict sur v1) et donner feu vert ou non (fil « Produire l'épisode 32 The Parking Clunk ») ; rien n'est programmé
 - Vidéo longue FR ép. 1 monoxyde (14:12, 1440p) : la regarder (`videos/fr_long_01_monoxyde/` dans les fichiers du projet) et dire « ok vidéo » ou ce qui cloche (fil « Produire l'épisode sur le monoxyde de carbone »)
 - Ép. 26 « téléphone à la pompe » prêt pour 13 h (planche 8, vidéo 9, publication 9) mais juge texte jamais ok : dire oui ou non sur la carte du fil « Shorts du jour (Under the Hood) » du 3/11
 - Vidéo longue FR : créer la chaîne YouTube française (nom au choix, par ex. « Le Vrai Prix des choses ») puis donner son @ (fil « Préparer une vidéo longue de 15-20 min »)
