@@ -1524,6 +1524,11 @@
         "label": {
           "type": "array",
           "doc": "[{at, text}] ON / HOLD"
+        },
+        "title": {
+          "type": "string",
+          "default": "BRAKE",
+          "doc": "intitulé au-dessus de la jauge (« PEDAL » si le frein de stationnement est aussi montré, ép. 32)"
         }
       }
     }

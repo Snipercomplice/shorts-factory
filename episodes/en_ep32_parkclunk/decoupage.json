@@ -6,8 +6,8 @@
  "nouveaute": "scène neuve parkpawl : rue en pente avec radiographie de la boîte, roue de stationnement et cliquet sous charge, console (sélecteur P R N D, levier de frein, voyant (P), patte de UH), rembobinage, comparaison des deux prises",
  "indicateur": {
   "type": "brake",
-  "at": 0,
-  "out": "partage-0.1",
+  "at": "hook:shift",
+  "out": "resultat:instead-0.1",
   "keys": [
    {
     "at": 0,
@@ -60,11 +60,12 @@
     "poids:car's",
     "clunk:and"
    ]
-  ]
+  ],
+  "title": "PEDAL"
  },
  "notes": [
   {
-   "at": 0,
+   "at": 0.55,
    "out": "poids-0.1",
    "text": "PARK FIRST?",
    "ink": "orange",
@@ -118,14 +119,66 @@
    "text": "PARKING BRAKE → P",
    "ink": "cream",
    "x": 540,
-   "y": 290,
-   "size": 60,
+   "y": 330,
+   "size": 80,
    "plate": true
   }
  ],
  "plans": [
   {
    "at": 0,
+   "phrase": "hook",
+   "scene": "parkpawl",
+   "view": "hill",
+   "fil": true,
+   "verbe": "ouverture à froid : voiture sur la pente, elle recule un peu et s'arrête net, CLUNK, à-coup, avant même la question",
+   "release_at": 0.12,
+   "clunk_at": 0.5,
+   "roll": 52,
+   "perso": {
+    "x": 880,
+    "y": 560,
+    "at": 0.45,
+    "out": "hook:shift",
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": 0.5,
+      "pose": "shock"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 640,
+     "y": 1080,
+     "s": 1.15
+    },
+    {
+     "at": 0.5,
+     "x": 640,
+     "y": 1080,
+     "s": 1.3,
+     "dur": 0.25
+    },
+    {
+     "at": 0.8,
+     "x": 660,
+     "y": 1090,
+     "s": 1.4,
+     "dur": 0.8
+    }
+   ],
+   "clunk_x": 520,
+   "clunk_y": 860,
+   "car_cx": 620
+  },
+  {
+   "at": "hook:shift-0.3",
    "phrase": "hook",
    "scene": "parkpawl",
    "view": "console",
@@ -158,7 +211,7 @@
      "s": 1.15
     },
     {
-     "at": 0.2,
+     "at": "hook:shift",
      "x": 600,
      "y": 1020,
      "s": 1.28,
@@ -494,7 +547,7 @@
     "x": 880,
     "y": 560,
     "at": "resultat:brakes",
-    "out": "partage-0.1",
+    "out": "resultat:instead",
     "poses": [
      {
       "at": 0,
@@ -531,13 +584,13 @@
    "car_cx": 620
   },
   {
-   "at": "partage",
+   "at": "resultat:instead",
    "phrase": "partage",
    "scene": "parkpawl",
    "view": "compare",
    "fil": true,
    "verbe": "les deux prises l'une au-dessus de l'autre : PARK FIRST (verrou orange) contre BRAKE FIRST (frein arrière bleu)",
-   "compare_at": "partage",
+   "compare_at": "resultat:instead",
    "label1_y": 420,
    "label2_y": 905,
    "cam": [
@@ -548,20 +601,48 @@
      "s": 1.05
     },
     {
-     "at": 0.2,
+     "at": "resultat:instead+0.1",
      "x": 540,
      "y": 880,
      "s": 1.0,
-     "dur": 2.2
-    },
-    {
-     "at": "partage:shifts",
-     "x": 540,
-     "y": 840,
-     "s": 1.07,
-     "dur": 1.6
+     "dur": 2.0
     }
    ]
+  },
+  {
+   "at": "partage",
+   "phrase": "resultat",
+   "scene": "parkpawl",
+   "view": "hill",
+   "fil": true,
+   "verbe": "retour sur la prise 2 : la voiture tient, frein arrière bleu ; une seule règle à l'écran",
+   "take2": true,
+   "hold_at": "geste:parking",
+   "release2_at": "geste$+0.4",
+   "xray": true,
+   "cam": [
+    {
+     "at": 0,
+     "x": 600,
+     "y": 1100,
+     "s": 1.25
+    },
+    {
+     "at": "partage+0.1",
+     "x": 580,
+     "y": 1115,
+     "s": 1.4,
+     "dur": 3.0
+    },
+    {
+     "at": "partage:someone",
+     "x": 560,
+     "y": 1130,
+     "s": 1.6,
+     "dur": 3.2
+    }
+   ],
+   "car_cx": 620
   }
  ],
  "fin": null,
@@ -570,13 +651,19 @@
    "file": "music_mk168_staring_at_the_night_sky_4-49s",
    "peak_in_file": 5
   },
-  "pic": "hook$+0.14",
-  "silence_before_pic": true,
+  "pic": 0.5,
+  "silence_before_pic": false,
   "ambiance": {
    "file": "amb_city_light_traffic",
    "gain": 0.08
   },
   "cues": [
+   {
+    "sfx": "impact",
+    "file": "maison_clunk",
+    "at": 0.5,
+    "gain": 0.95
+   },
    {
     "sfx": "click",
     "file": "maison_click",
@@ -587,7 +674,7 @@
     "sfx": "impact",
     "file": "maison_clunk",
     "at": "hook$+0.14",
-    "gain": 0.9
+    "gain": 0.6
    },
    {
     "sfx": "impact",
@@ -628,8 +715,14 @@
    {
     "sfx": "whoosh",
     "file": "trans_small_sweep",
-    "at": "partage-0.1",
+    "at": "resultat:instead-0.1",
     "gain": 0.3
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_small_sweep",
+    "at": "partage-0.1",
+    "gain": 0.25
    }
   ]
  }

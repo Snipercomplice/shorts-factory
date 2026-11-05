@@ -920,7 +920,7 @@
     S("rect", { x: -26, y: -120, width: 52, height: 220, rx: 18, fill: C.slate }, g);
     const fill = S("rect", { x: -26, y: 100, width: 52, height: 0, rx: 18, fill: C.cream }, g);
     const tx = S("text", { y: 200, "text-anchor": "middle", fill: C.cream, ...font(44, 900), "letter-spacing": 2 }, g);
-    const ic = S("text", { y: -170, "text-anchor": "middle", fill: C.cream, ...font(34, 800), "letter-spacing": 4 }, g); ic.textContent = "BRAKE";
+    const ic = S("text", { y: -170, "text-anchor": "middle", fill: C.cream, ...font(34, 800), "letter-spacing": 4 }, g); ic.textContent = p.title || "BRAKE";   // `title` (ép. 32) : « PEDAL » quand un frein de stationnement est aussi à l'écran
     HF.onTick((t) => {
       let vis = prog(t, p.at, 0.35, ease.back) * (p.out != null ? 1 - prog(t, p.out, 0.25) : 1);
       for (const h of p.hide || []) if (t >= h.at && t < h.out) vis = 0;
