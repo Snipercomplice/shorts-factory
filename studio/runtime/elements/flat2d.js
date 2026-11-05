@@ -1063,7 +1063,14 @@
       S("rect", { x: hx - 80, y: hy + 40, width: 160, height: len, rx: 60, fill: C.cream, transform: `rotate(${ang} ${hx} ${hy})` }, h);   // manche
       S("rect", { x: hx - 70, y: hy - 80, width: 140, height: 160, rx: 60, fill: "#E7B892" }, h);
       for (let k = 0; k < 4; k++) S("rect", { x: hx - 66 + k * 34, y: hy - 94, width: 30, height: 70, rx: 15, fill: "#D9A37C" }, h);
-      arms.push({ outer, h, hx, hy, side });
+      // impact (10-2, au choc) : éclats orange autour de la main et trait de fracture au poignet, rien de gore
+      const boom = S("g", { opacity: 0 }, h);
+      for (let k = 0; k < 7; k++) {
+        const a = -Math.PI / 2 + (k - 3) * 0.42;
+        S("line", { x1: hx + Math.cos(a) * 105, y1: hy - 20 + Math.sin(a) * 105, x2: hx + Math.cos(a) * 170, y2: hy - 20 + Math.sin(a) * 170, stroke: C.orange, "stroke-width": 14, "stroke-linecap": "round" }, boom);
+      }
+      S("path", { d: `M${hx - 60} ${hy + 120} l 30 -22 l 22 26 l 30 -24 l 26 22`, fill: "none", stroke: C.orange, "stroke-width": 12, "stroke-linecap": "round", "stroke-linejoin": "round" }, boom);
+      arms.push({ outer, h, hx, hy, side, boom });
     };
     if (ten) { hand(-60, -1); hand(60, 1); } else { hand(-90, -1); hand(90, 1); }
     // éclair « visage » en haut de l'image (coordonnées de scène, au-dessus de tout)
@@ -1093,11 +1100,12 @@
           if (ten) {
             // vers le haut et vers la caméra : montée, grossissement, rotation vers l'extérieur
             const sc = 1 + e * 0.6;
+            A.boom.setAttribute("opacity", clamp((t - hit - 0.2) / 0.06) * clamp(1 - (t - hit - 1.4) / 0.4));
             A.outer.setAttribute("transform", `translate(${A.side * e * 60} ${-e * 620}) translate(${A.hx} ${A.hy}) scale(${sc}) rotate(${-A.side * e * 18}) translate(${-A.hx} ${-A.hy})`);
           } else {
             A.outer.setAttribute("transform", `translate(${A.side * e * 50} 0)`);
           }
-        } else A.outer.setAttribute("transform", "");
+        } else { A.outer.setAttribute("transform", ""); A.boom.setAttribute("opacity", 0); }
       }
       if (ten && hit != null && t >= hit + 0.18) {
         const w = t - hit - 0.18;

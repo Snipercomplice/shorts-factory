@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "note_sur_10": 9,
+ "retenu": "Move hands to the sides so the airbag doesn't break your nose.",
+ "question_accroche": "How can the safe 10-and-2 grip actually break my nose?",
+ "accroche": "You learned ten and two, but that grip lets your own airbag break your nose.",
+ "non_examine": [
+  "qualité de la voix off",
+  "fluidité de l'animation du sac gonflable",
+  "vérification statistique des rapports de secouristes"
+ ],
+ "ecart_reference": "L'utilisation d'un split-screen comparatif (Mauvaise vs Bonne position) dès la première seconde pour illustrer visuellement le conflit.",
+ "prevision": {
+  "pct_regarde": 68,
+  "partages_pm": 15.5
+ },
+ "idees": [
+  "La position 10h10 apprise à l'auto-école est dangereuse",
+  "L'airbag projette les avant-bras directement dans le visage",
+  "Placer les mains sur les côtés (9h15) permet à l'airbag de s'ouvrir sans obstacle"
+ ],
+ "p0": [],
+ "p1": [
+  {
+   "plan": 6,
+   "probleme": "L'expression 'your nose stays straight' est un peu faible et imagée.",
+   "correction": "Then the bag opens between your arms, leaving your face untouched.",
+   "cible": "texte"
+  }
+ ],
+ "manques": [],
+ "points_forts": [
+  "Attaque directe d'une croyance universelle (10h10)",
+  "Conséquence physique grave et immédiate (nez cassé)",
+  "Image choc placée dès le début (0 s)",
+  "Instruction finale extrêmement simple à mémoriser"
+ ],
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "media": "script.json",
+  "secondes": 52.1,
+  "tokens_gemini": 4545,
+  "date": "2026-11-05T06:53:03Z"
+ }
+}

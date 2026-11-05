@@ -1,0 +1,53 @@
+{
+ "ok": false,
+ "note_sur_10": 7,
+ "non_examine": [
+  "Le son (voix Kore, musique, bruitages)",
+  "La fluidité de l'animation entre les images clés",
+  "La véracité technique de la vitesse de déploiement"
+ ],
+ "ecart_reference": "L'utilisation d'un écran divisé (split-screen) pour comparer l'impact 10-2 vs 9-3 en simultané pour un impact pédagogique maximal.",
+ "prevision": {
+  "pct_regarde": 62,
+  "partages_pm": 12.5
+ },
+ "p0": [
+  {
+   "plan": 7,
+   "probleme": "Contradiction visuelle (règle E et F2) : l'icône de rappel en haut du volant affiche toujours les points à '10 & 2' (en haut) alors que la voix, le texte et la position des mains sont passés à '9 & 3'.",
+   "correction": "Mettre à jour l'icône indicateur pour placer les points sur les côtés (9h et 3h) dès que les mains glissent à 18.5s.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 8,
+   "probleme": "La boucle n'est pas bouclée visuellement (règle L) : l'image de fin (mains à 9-3) ne rime pas avec l'image de début (mains à 10-2).",
+   "correction": "Ajouter une transition ou un mouvement de retour des mains vers le haut juste avant la carte de fin.",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 6,
+   "probleme": "Manque de variété visuelle (règle B) : les images de 14.0s à 17.5s sont trop statiques et identiques.",
+   "correction": "Ajouter un léger zoom avant ou faire varier l'expression de douleur du personnage.",
+   "cible": "scene"
+  }
+ ],
+ "manques": [
+  "Une secousse de caméra (camera shake) au moment de l'impact à 3.5s pour renforcer la sensation de choc.",
+  "Un symbole 'X' rouge sur l'icône 10-2 au moment où la voix parle des blessures pour clarifier l'interdiction."
+ ],
+ "points_forts": [
+  "L'accroche visuelle 'YOUR NOSE' est très efficace et lisible.",
+  "Le moment du choc (4.0s) est clair et illustre parfaitement le danger.",
+  "Le fil rouge du volant est respecté et facilite la compréhension du mécanisme."
+ ],
+ "drole": 1,
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "media": "/tmp/tmpc0yfito0/contact.jpg",
+  "secondes": 28.6,
+  "tokens_gemini": 9228,
+  "date": "2026-11-05T07:23:39Z"
+ }
+}

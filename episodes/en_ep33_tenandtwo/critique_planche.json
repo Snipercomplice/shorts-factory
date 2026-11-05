@@ -1,0 +1,53 @@
+{
+ "ok": false,
+ "note_sur_10": 7,
+ "non_examine": [
+  "fluidité de l'animation de l'airbag",
+  "synchronisation sonore exacte",
+  "vérification des rapports de secouristes"
+ ],
+ "ecart_reference": "Manque de dynamisme de caméra (zooms/secousses) sur les 5 premières secondes par rapport aux standards de Zack D. Films.",
+ "prevision": {
+  "pct_regarde": 58,
+  "partages_pm": 12.5
+ },
+ "p0": [
+  {
+   "plan": 3,
+   "probleme": "Stagnation visuelle : les plans 1, 2 et 3 sont quasiment identiques alors que la voix parle déjà de nez cassé.",
+   "correction": "Ajouter un zoom progressif ou une vibration d'alerte sur le volant dès le plan 2 pour marquer la tension.",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 7,
+   "probleme": "La position '9h15' (sides) n'est pas assez contrastée visuellement par rapport au '10h10' pour un œil non averti en 0.5s.",
+   "correction": "Exagérer la descente des mains vers le milieu horizontal du volant et ajouter des flèches directionnelles descendantes.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 8,
+   "probleme": "La boucle (rime) est faible : l'image 8 (mains aux côtés) ne répond pas graphiquement à l'image 1 (mains en haut).",
+   "correction": "Faire un fondu ou une transition qui ramène les mains vers le haut pour boucler sur le 'You learned'.",
+   "cible": "decoupage"
+  }
+ ],
+ "manques": [
+  "Une vue de profil ou un insert sur le visage du raton-laveur pour illustrer l'impact sur le nez.",
+  "Indicateur de vitesse ou décor défilant minimal pour simuler le mouvement de la voiture."
+ ],
+ "points_forts": [
+  "Sujet à fort potentiel de partage (sécurité/santé).",
+  "Code couleur orange bien utilisé pour le danger.",
+  "Hook efficace qui remet en cause un acquis."
+ ],
+ "drole": 1,
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "media": "/mnt/project-files/videos/en_ep33_tenandtwo/planche.png",
+  "secondes": 42.6,
+  "tokens_gemini": 6086,
+  "date": "2026-11-05T07:06:20Z"
+ }
+}

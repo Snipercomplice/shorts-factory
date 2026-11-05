@@ -1,0 +1,403 @@
+{
+ "id": "en_ep33_tenandtwo",
+ "title": "Driving school taught you 10 and 2. Your airbag disagrees.",
+ "day": true,
+ "fil_rouge": "le volant vu du conducteur : la même seconde de choc rejouée (10-2 → mains au visage), puis la même avec les mains sur les côtés (le sac passe entre)",
+ "nouveaute": "airbag conducteur vu du conducteur (scène steering, grip 10-2 / 9-3), jamais montré",
+ "notes": [
+  {
+   "at": 0,
+   "out": "hook:but-0.15",
+   "text": "10 & 2 = SAFE?",
+   "ink": "orange",
+   "x": 540,
+   "y": 560,
+   "size": 66,
+   "plate": true
+  },
+  {
+   "at": "chemin:path",
+   "out": "preuve-0.15",
+   "text": "ARMS IN ITS PATH",
+   "ink": "orange",
+   "x": 540,
+   "y": 560,
+   "size": 60,
+   "plate": true
+  },
+  {
+   "at": "ligne:sides",
+   "out": "fin-0.15",
+   "text": "9 & 3",
+   "ink": "orange",
+   "x": 540,
+   "y": 1240,
+   "size": 72,
+   "plate": true
+  }
+ ],
+ "fin": {
+  "type": "carte",
+  "kicker": "REMEMBER",
+  "text": "SLIDE YOUR HANDS\nTO THE SIDES.",
+  "after": 0.3,
+  "dur": 1.8
+ },
+ "son": {
+  "music": {
+   "file": "music_mk625_fragments_of_bangkok_112-157s",
+   "peak_in_file": 22
+  },
+  "pic": "preuve:broken",
+  "silence_before_pic": true
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "steering",
+   "phrase": "hook",
+   "verbe": "image choc : mains à 10 h et 2 h, le sac sort du moyeu et projette les avant-bras dans la bande orange YOUR NOSE (texte caché : l'airbag t'a frappé avec tes propres mains)",
+   "grip": "10-2",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.0
+    },
+    {
+     "at": 0.6,
+     "x": 540,
+     "y": 820,
+     "s": 1.1,
+     "dur": 0.8
+    }
+   ],
+   "fil": true,
+   "fire_at": 0.25,
+   "fill_dur": 0.3,
+   "hit_at": 0.45,
+   "face_label": "YOUR NOSE",
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "hips"
+     }
+    ],
+    "actions": [
+     {
+      "at": 0.5,
+      "action": "thrown",
+      "dir": "left",
+      "dist": 60
+     }
+    ]
+   }
+  },
+  {
+   "at": "hook:but-0.1",
+   "scene": "steering",
+   "phrase": "hook",
+   "verbe": "rembobinage (teinte froide) : gros plan sur les mains bien droites à 10 h et 2 h, au-dessus du moyeu, étiquette TEN AND TWO",
+   "grip": "10-2",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 820,
+     "s": 1.3
+    },
+    {
+     "at": "hook:grip",
+     "x": 540,
+     "y": 760,
+     "s": 1.5,
+     "dur": 0.8
+    }
+   ],
+   "fil": true,
+   "turn": [
+    {
+     "at": 0,
+     "v": -6
+    },
+    {
+     "at": "hook:grip",
+     "v": 4,
+     "dur": 0.6
+    }
+   ],
+   "label": "TEN AND TWO",
+   "label_at": "hook:grip",
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "hips"
+     }
+    ]
+   },
+   "tint": "cold"
+  },
+  {
+   "at": "hook:airbag-0.1",
+   "scene": "steering",
+   "phrase": "hook",
+   "verbe": "le choc vu de près : la caméra monte avec les mains jusqu'à la bande BROKEN NOSE, éclats orange, secousse",
+   "grip": "10-2",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.0
+    },
+    {
+     "at": "hook:break-0.1",
+     "x": 540,
+     "y": 520,
+     "s": 1.55,
+     "dur": 0.35
+    }
+   ],
+   "fil": true,
+   "fire_at": "hook:airbag",
+   "fill_dur": 0.35,
+   "hit_at": "hook:break-0.1",
+   "face_label": "BROKEN NOSE",
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "shock"
+     }
+    ],
+    "actions": [
+     {
+      "at": "hook:break",
+      "action": "thrown",
+      "dir": "left",
+      "dist": 80
+     }
+    ]
+   }
+  },
+  {
+   "at": "scene-0.1",
+   "scene": "steering",
+   "phrase": "scene",
+   "grip": "10-2",
+   "fil": true,
+   "verbe": "vue conducteur, de nuit : le sac jaillit du moyeu en un éclair (0,1 s) sur « bursts », plus vite qu'un clignement ; le raton en médaillon est projeté",
+   "day": false,
+   "fire_at": "scene:bursts",
+   "fill_dur": 0.1,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 880,
+     "s": 1.6
+    },
+    {
+     "at": "scene:bursts",
+     "x": 540,
+     "y": 880,
+     "s": 1.1,
+     "dur": 0.25
+    }
+   ],
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "hips"
+     },
+     {
+      "at": "scene:blink",
+      "pose": "dazed"
+     }
+    ],
+    "actions": [
+     {
+      "at": "scene:bursts",
+      "action": "thrown",
+      "dir": "left",
+      "dist": 80
+     }
+    ]
+   }
+  },
+  {
+   "at": "chemin-0.1",
+   "scene": "steering",
+   "phrase": "chemin",
+   "verbe": "gros plan de nuit : les avant-bras en V passent juste devant le moyeu du sac ; le moyeu clignote (cercle sur le chemin)",
+   "grip": "10-2",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 980,
+     "s": 1.35
+    },
+    {
+     "at": "chemin:path",
+     "x": 540,
+     "y": 940,
+     "s": 1.5,
+     "dur": 1.0
+    }
+   ],
+   "fil": true,
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "think"
+     }
+    ]
+   }
+  },
+  {
+   "at": "preuve-0.1",
+   "scene": "steering",
+   "phrase": "preuve",
+   "verbe": "ralenti du coup : le sac se gonfle lentement, les mains montent au visage, BROKEN NOSE + WRISTS",
+   "grip": "10-2",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 860,
+     "s": 1.0
+    }
+   ],
+   "tint": "dusk",
+   "fire_at": "preuve-0.05",
+   "fill_dur": 0.6,
+   "hit_at": "preuve:report",
+   "face_label": "NOSE + WRISTS",
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "sweat"
+     }
+    ],
+    "actions": [
+     {
+      "at": "preuve:broken",
+      "action": "sweat"
+     }
+    ]
+   }
+  },
+  {
+   "at": "ligne-0.1",
+   "scene": "steering",
+   "phrase": "ligne",
+   "verbe": "la correction : les mains glissent sur les côtés, 9 h et 3 h, le volant tourne",
+   "grip": "9-3",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.1
+    },
+    {
+     "at": "ligne:sides",
+     "x": 540,
+     "y": 880,
+     "s": 1.0,
+     "dur": 1.0
+    }
+   ],
+   "fil": true,
+   "label": "THE SIDES",
+   "label_at": "ligne:sides",
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "wrench"
+     }
+    ]
+   }
+  },
+  {
+   "at": "fin-0.1",
+   "scene": "steering",
+   "phrase": "fin",
+   "verbe": "même choc, mains sur les côtés : le sac s'ouvre ENTRE les bras, rien ne monte au visage ; le raton applaudit",
+   "grip": "9-3",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 880,
+     "s": 1.05
+    }
+   ],
+   "fil": true,
+   "fire_at": "fin:opens-0.1",
+   "fill_dur": 0.35,
+   "hit_at": "fin:opens+0.1",
+   "perso": {
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": "fin:straight",
+      "pose": "cheer"
+     }
+    ]
+   }
+  }
+ ],
+ "indicateur": {
+  "type": "watch",
+  "at": "hook:but-0.1",
+  "out": "fin+1.2",
+  "keys": [
+   {
+    "at": 0,
+    "x": 880,
+    "y": 420,
+    "s": 0.8
+   }
+  ],
+  "runs": [
+   {
+    "at": 0,
+    "from": 0,
+    "to": 0,
+    "dur": 0.05,
+    "ok": false,
+    "label": "10 & 2"
+   },
+   {
+    "at": "ligne:sides",
+    "from": 0,
+    "to": 0,
+    "dur": 0.3,
+    "ok": true,
+    "label": "9 & 3"
+   }
+  ],
+  "hide": [
+   [
+    "hook:break-0.2",
+    "scene-0.1"
+   ],
+   [
+    "preuve:report",
+    "ligne-0.1"
+   ]
+  ]
+ }
+}
