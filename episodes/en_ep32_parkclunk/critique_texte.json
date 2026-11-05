@@ -1,0 +1,42 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "retenu": "Setting the parking brake first keeps the weight off the transmission lock.",
+ "question_accroche": "Isn't that how everyone parks?",
+ "accroche": "That clunk when you park on a hill is your car hanging on one tiny lock.",
+ "non_examine": [
+  "mixage sonore du clunk",
+  "rendu visuel exact de l'animation"
+ ],
+ "ecart_reference": "none known",
+ "prevision": {
+  "pct_regarde": 52,
+  "partages_pm": 1.5
+ },
+ "idees": [
+  "Se garer en P d'abord sur une pente fait reposer tout le poids de la voiture sur un petit verrou de boîte.",
+  "Mettre le frein à main avant de passer en P permet aux freins de porter la voiture."
+ ],
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "C0: L'accroche pose une question descriptive sans menace immédiate pour la voiture ou croyance attaquée.",
+   "correction": "That clunk when you park on a hill is your car hanging on one tiny lock.",
+   "cible": "texte"
+  }
+ ],
+ "p1": [],
+ "manques": [],
+ "points_forts": [
+  "Démonstration visuelle claire du problème et de sa solution",
+  "Conséquence concrète et mécanique compréhensible par tous",
+  "Appel à l'action / partage direct et bien ciblé"
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "script.json",
+  "secondes": 14.0,
+  "tokens_gemini": 4718,
+  "date": "2026-11-05T00:36:59Z"
+ }
+}

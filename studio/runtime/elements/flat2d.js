@@ -920,7 +920,7 @@
     S("rect", { x: -26, y: -120, width: 52, height: 220, rx: 18, fill: C.slate }, g);
     const fill = S("rect", { x: -26, y: 100, width: 52, height: 0, rx: 18, fill: C.cream }, g);
     const tx = S("text", { y: 200, "text-anchor": "middle", fill: C.cream, ...font(44, 900), "letter-spacing": 2 }, g);
-    const ic = S("text", { y: -170, "text-anchor": "middle", fill: C.cream, ...font(34, 800), "letter-spacing": 4 }, g); ic.textContent = "BRAKE";
+    const ic = S("text", { y: -170, "text-anchor": "middle", fill: C.cream, ...font(34, 800), "letter-spacing": 4 }, g); ic.textContent = p.title || "BRAKE";   // `title` (ép. 32) : « PEDAL » quand un frein de stationnement est aussi à l'écran
     HF.onTick((t) => {
       let vis = prog(t, p.at, 0.35, ease.back) * (p.out != null ? 1 - prog(t, p.out, 0.25) : 1);
       for (const h of p.hide || []) if (t >= h.at && t < h.out) vis = 0;
@@ -2981,7 +2981,299 @@
     };
   }
 
-  const KINDS = { hydrolock, friction, thread, heater, split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
+  // ---- `parkpawl` : le verrou de stationnement (parking pawl) et le « torque lock » en pente (5/11, ép. 32). Heures
+  // ABSOLUES, identiques sur tous les plans : l'état du monde se recalcule depuis t. Deux prises du même stationnement :
+  // prise 1 (`release_at` le pied quitte le frein → la voiture recule de `roll` px → `clunk_at` le cliquet la retient,
+  // à-coup, CLUNK), `rewind_at` (rembobinage `rewind_dur` s : la voiture remonte, stries, ◀◀), prise 2 (`hold_at` frein
+  // de stationnement serré, `release2_at` le pied quitte le frein : la voiture ne bouge pas, le frein arrière prend la
+  // charge). Vues : `hill` (la voiture de profil dans une rue en pente, `xray_at` cercle de radiographie sur la boîte,
+  // `arrow_at` flèche du poids, `brakering` frein arrière qui tient), `console` (sélecteur P R N D, levier de frein de
+  // stationnement, voyant (P), patte de UH, fenêtre sur la pente ; `shift` keys 0 = P … 3 = D, `hand` keys, `stuck_at`
+  // le levier résiste), `pawl` (roue de stationnement dentée et cliquet en gros plan, point d'effort orange), `compare`
+  // (les deux prises l'une au-dessus de l'autre, même cadrage).
+  function parkpawl(g, sh) {
+    const view = sh.view || "hill";
+    const A = sh.slope ?? 8, RAD = (A * Math.PI) / 180, TAN = Math.tan(RAD);
+    const ROLL = sh.roll ?? 34;
+    const hash = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+    const seg = (t, a, b) => (a == null ? 0 : clamp((t - a) / (b - a)));
+    const W = { rel: sh.release_at, clk: sh.clunk_at, rw: sh.rewind_at, rwd: sh.rewind_dur ?? 1.0, hold: sh.hold_at, rel2: sh.release2_at };
+    if (W.clk == null && W.rel != null) W.clk = W.rel + 0.35;
+    // état commun : roll = recul (px) ; load = charge sur le cliquet 0-1 ; brake = charge sur le frein arrière 0-1 ;
+    // jolt = à-coup (décroissant) ; rw = 0-1 pendant le rembobinage ; take = 1 ou 2
+    const state = (t) => {
+      const o = { roll: 0, load: 0, brake: 0, jolt: 0, rw: 0, take: 1, flash: 0 };
+      if (W.rel != null && t >= W.rel) {
+        o.roll = ROLL * ease.in(seg(t, W.rel, W.clk));
+        if (t >= W.clk) { o.roll = ROLL; o.load = 1; const u = t - W.clk; o.jolt = Math.exp(-u * 7) * Math.sin(u * 46); o.flash = u < 0.3 ? 1 - u / 0.3 : 0; }
+      }
+      if (sh.take2 || (W.rw != null && t >= W.rw)) {
+        const u = W.rw != null ? seg(t, W.rw, W.rw + W.rwd) : 1;
+        o.rw = W.rw != null && t < W.rw + W.rwd ? 1 : 0;
+        o.roll = ROLL * (1 - ease.io(u)); o.load = (1 - u) * (o.rw ? 1 : 0); o.jolt = 0; o.flash = 0;
+        if (u >= 1 || sh.take2) { o.take = 2; o.roll = 0; o.load = 0;
+          if (W.rel2 != null && t >= W.rel2) { o.roll = 3 * ease.out(seg(t, W.rel2, W.rel2 + 0.5)); o.brake = ease.out(seg(t, W.rel2, W.rel2 + 0.3)); } }
+      }
+      // `hit_at` (vue pawl) : rappel visuel de l'à-coup sur le mot « clunk » (même secousse, même éclat)
+      if (sh.hit_at != null && t >= sh.hit_at && o.load > 0.5) { const u = t - sh.hit_at; o.jolt += Math.exp(-u * 7) * Math.sin(u * 46); if (u < 0.3) o.flash = Math.max(o.flash, 1 - u / 0.3); }
+      return o;
+    };
+    // ------------------------------------------------ roue de stationnement + cliquet (origine = centre de la roue)
+    // rot = rotation de la roue en degrés (le jeu fait ~4° avant que la dent touche le cliquet), load 0-1, jolt
+    const N = 12, RO = 300, RR = 238, PITCH = 360 / N;
+    const pawlSvg = (rot, load, jolt, flash, t, lw = 1) => {
+      let s = "";
+      // carter de boîte (fond) et arbre
+      s += `<circle r="${RO + 70}" fill="${C.slate}"/><circle r="${RO + 70}" fill="none" stroke="${C.slate2}" stroke-width="${10 * lw}"/>`;
+      // dents : une dent centrée tous les 30°, creux centré en haut (−90°) quand rot = 0
+      let d = "";
+      const P = (r, a) => [r * Math.cos((a * Math.PI) / 180), r * Math.sin((a * Math.PI) / 180)];
+      for (let k = 0; k < N; k++) {
+        const c = -90 + PITCH / 2 + k * PITCH + rot, h1 = 6.5, h0 = 9.5;   // dent : flancs inclinés
+        const pts = [P(RR, c - h0), P(RO, c - h1), P(RO, c + h1), P(RR, c + h0), P(RR, c + PITCH - h0)];
+        d += (k ? " L" : "M") + pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" L");
+      }
+      s += `<path d="${d} Z" fill="${C.cream2}" stroke="${C.night}" stroke-width="${6 * lw}" stroke-linejoin="round"/>`;
+      s += `<circle r="${RR - 40}" fill="${C.mist}"/><circle r="${RR - 40}" fill="none" stroke="${C.cream2}" stroke-width="${6 * lw}" opacity=".5"/>`;
+      for (let k = 0; k < 6; k++) { const [x, y] = P(RR - 110, k * 60 + rot); s += `<circle cx="${x}" cy="${y}" r="26" fill="${C.slate}"/>`; }
+      s += `<circle r="70" fill="${C.slate2}"/><circle r="70" fill="none" stroke="${C.cream2}" stroke-width="${6 * lw}"/>`;
+      for (let k = 0; k < 8; k++) { const [x, y] = P(70, k * 45 + rot); const [x2, y2] = P(50, k * 45 + rot); s += `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${C.cream2}" stroke-width="${8 * lw}"/>`; }
+      // cliquet : bras qui pivote à gauche, dent qui descend dans le creux du haut
+      const jy = jolt * 6;
+      const tipY = -RR - 6;
+      const pw = `M-330,${-RO - 98} L-60,${-RO - 70} C-40,${-RO - 68} -30,${-RO - 60} -28,${-RO - 46} L-26,${tipY} L26,${tipY} L30,${-RO - 70} C34,${-RO - 96} 40,${-RO - 110} 80,${-RO - 116} L-330,${-RO - 150} Z`;
+      s += `<g transform="translate(0 ${jy})">`;
+      s += `<path d="${pw}" fill="${load > 0.05 ? mix(C.steelL || "#A9B4C2", C.orange, 0) : "#A9B4C2"}" stroke="${C.night}" stroke-width="${6 * lw}" stroke-linejoin="round"/>`;
+      s += `<circle cx="-330" cy="${-RO - 124}" r="34" fill="${C.slate2}" stroke="${C.night}" stroke-width="${6 * lw}"/><circle cx="-330" cy="${-RO - 124}" r="12" fill="${C.cream2}"/>`;
+      // came d'actionnement (tige qui pousse le cliquet vers le bas)
+      s += `<rect x="60" y="${-RO - 190}" width="300" height="34" rx="12" fill="${C.slate2}" stroke="${C.night}" stroke-width="${5 * lw}"/>`;
+      s += `<path d="M60,${-RO - 196} L120,${-RO - 196} L80,${-RO - 116} L40,${-RO - 116} Z" fill="${C.mist}" stroke="${C.night}" stroke-width="${5 * lw}"/>`;
+      s += `</g>`;
+      // point d'effort : la dent de la roue appuie sur le flanc droit du cliquet (orange) ; lignes de tension
+      if (load > 0.02) {
+        const cx = 30, cy = -RR - 30;
+        s += `<circle cx="${cx}" cy="${cy}" r="${44 + 10 * Math.sin(t * 9)}" fill="${C.orange}" opacity="${0.35 * load}"/>`;
+        s += `<path d="M${cx - 4},${cy - 46} L${cx - 4},${cy + 40}" stroke="${C.orange}" stroke-width="${16 * lw}" stroke-linecap="round" opacity="${load}"/>`;
+        for (let k = 0; k < 3; k++) { const a = -20 + k * 20; const r0 = 58, r1 = 82 + 10 * flash;
+          s += `<line x1="${cx + r0 * Math.cos(a * Math.PI / 180)}" y1="${cy + r0 * Math.sin(a * Math.PI / 180)}" x2="${cx + r1 * Math.cos(a * Math.PI / 180)}" y2="${cy + r1 * Math.sin(a * Math.PI / 180)}" stroke="${C.orange}" stroke-width="${9 * lw}" stroke-linecap="round" opacity="${load}"/>`; }
+        // flèche courbe : le poids de la voiture qui fait tourner la roue contre le cliquet
+        const r = RO + 40, a0 = -20, a1 = -78;
+        const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1);
+        s += `<path d="M${x0},${y0} A${r},${r} 0 0 0 ${x1},${y1}" fill="none" stroke="${C.orange}" stroke-width="${22 * lw}" stroke-linecap="round" opacity="${load}"/>`;
+        const [hx, hy] = P(r, a1 - 6), [bx, by] = P(r - 34, a1 + 4), [cx2, cy2] = P(r + 34, a1 + 4);
+        s += `<path d="M${hx},${hy} L${bx},${by} L${cx2},${cy2} Z" fill="${C.orange}" opacity="${load}"/>`;
+      }
+      return s;
+    };
+    const gearRot = (o) => -((o.roll / ROLL) * 4.6 + o.jolt * 0.8);   // le jeu entre dent et cliquet
+    // ------------------------------------------------ décor de la rue en pente (jour)
+    const G0 = sh.ground_y ?? 1320;                         // sol de la route au centre (x 540)
+    const gy = (x) => G0 - (x - 540) * TAN;
+    const hillBg = (seed = 3, yoff = 0, x0 = -400, x1 = 1480) => {
+      let s = "";
+      const id = "pk" + (++gid);
+      s += `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${DAY.sky0}"/><stop offset="1" stop-color="${DAY.sky1}"/></linearGradient></defs>`;
+      s += `<rect x="${x0}" y="${-600 + yoff}" width="${x1 - x0}" height="2600" fill="url(#${id})"/>`;
+      s += `<circle cx="860" cy="${360 + yoff}" r="70" fill="#FFF3C9" opacity=".9"/>`;
+      // maisons en escalier qui suivent la pente
+      const cols = ["#C9B79C", "#9DB0C4", "#D8C8AE", "#B7A58E", "#A9BBA0", "#CDBBA3"];
+      for (let i = 0; i < 9; i++) {
+        const x = -420 + i * 230, base = gy(x + 100) - 150 + yoff, h = 360 + 120 * hash(i + seed);
+        s += `<rect x="${x}" y="${base - h}" width="210" height="${h + 40}" fill="${cols[i % 6]}"/>`;
+        s += `<path d="M${x - 14},${base - h} L${x + 105},${base - h - 80} L${x + 224},${base - h} Z" fill="#7D6A5B"/>`;
+        for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) s += `<rect x="${x + 36 + c * 92}" y="${base - h + 60 + r * 130}" width="48" height="66" rx="4" fill="#5A7898" opacity=".85"/>`;
+      }
+      // trottoir (bande claire), bordure, route, marquage
+      const pl = (dy) => `${x0},${gy(x0) + dy + yoff} ${x1},${gy(x1) + dy + yoff}`;
+      s += `<polygon points="${x0},${gy(x0) - 150 + yoff} ${x1},${gy(x1) - 150 + yoff} ${x1},${gy(x1) + 2000} ${x0},${gy(x0) + 2000}" fill="${DAY.walk}"/>`;
+      s += `<polygon points="${pl(-18)} ${x1},${gy(x1) + 2000} ${x0},${gy(x0) + 2000}" fill="#8A93A2"/>`;
+      s += `<polygon points="${pl(0)} ${x1},${gy(x1) + 2000} ${x0},${gy(x0) + 2000}" fill="${DAY.road}"/>`;
+      for (let k = -2; k < 9; k++) { const x = -300 + k * 220; s += `<line x1="${x}" y1="${gy(x) + 150 + yoff}" x2="${x + 110}" y2="${gy(x + 110) + 150 + yoff}" stroke="${C.cream}" stroke-width="10" opacity=".55"/>`; }
+      return s;
+    };
+    // voiture sur la pente : renvoie la matrice SVG (repère local 800 × 300, sol y 300)
+    const carT = (o, cx, sc, yoff = 0, pitch = 0) => {
+      const d = -o.roll, x = cx + d * Math.cos(RAD), y = gy(cx) + yoff - d * Math.sin(RAD);
+      return `translate(${x} ${y}) rotate(${-A + pitch}) scale(${sc}) translate(-400 -300)`;
+    };
+    // carrosserie : dessinée une fois par plan avec car(), on ne change que le transform
+    const mkCar = (parent) => { const holder = S("g", {}, parent); const vc = car(holder); return { holder, vc }; };
+
+    S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: C.night }, g);
+    // ------------------------------------------------ vue `hill`
+    if (view === "hill") {
+      const back = S("g", {}, g), front = S("g", {}, g); back.innerHTML = hillBg(sh.seed ?? 3);
+      const cw = mkCar(front); const fx = S("g", {}, g);
+      const CX = sh.car_cx ?? 540, SC = sh.car_scale ?? 0.92;
+      return (t) => {
+        const o = state(t);
+        const pitch = o.jolt * 1.6, shake = o.jolt * 7;
+        const T = carT(o, CX, SC, 0, pitch);
+        cw.holder.setAttribute("transform", `translate(${shake} 0) ${T}`);
+        cw.vc.set(t, { lights: 0, roll: -o.roll * 1.0, brake: o.take === 1 ? !(W.rel != null && t >= W.rel) : !(W.rel2 != null && t >= W.rel2) });
+        let s = `<g transform="translate(${shake} 0) ${T}">`;
+        // recul (prise 1) : traînées derrière la roue arrière tant que la voiture roule vers le bas
+        if (o.take === 1 && W.rel != null && t > W.rel + 0.05 && t < W.clk + 0.15) { const k = t < W.clk ? seg(t, W.rel, W.clk) : 1 - seg(t, W.clk, W.clk + 0.15);
+          for (let j = 0; j < 3; j++) s += `<line x1="${-20 - j * 6}" y1="${200 + j * 34}" x2="${-20 - j * 6 - 110 * k}" y2="${200 + j * 34}" stroke="${C.cream}" stroke-width="12" stroke-linecap="round" opacity="${0.9 * k}"/>`;
+          s += `<path d="M110,300 q-30,-30 -70,-10 M130,300 q-50,-50 -110,-30" stroke="${C.cream2}" stroke-width="10" fill="none" stroke-linecap="round" opacity="${0.6 * k}"/>`; }
+        // frein arrière qui tient (prise 2) : anneau crème autour de la roue arrière + mâchoires
+        const br = sh.brakering === false ? 0 : o.brake;
+        if (br > 0) {
+          s += `<circle cx="170" cy="250" r="${74 + 6 * Math.sin(t * 5)}" fill="none" stroke="${C.cold}" stroke-width="16" opacity="${br}"/>`;
+          s += `<path d="M118,212 A64,64 0 0 1 222,212" fill="none" stroke="${C.cold}" stroke-width="22" stroke-linecap="round" opacity="${br}"/>`;
+        }
+        // radiographie de la boîte : cercle qui s'ouvre sur la roue de stationnement et le cliquet
+        const xr = sh.xray_at != null ? prog(t, sh.xray_at, 0.45) : (sh.xray ? 1 : 0);
+        if (xr > 0) {
+          const R0 = 128 * xr;
+          s += `<circle cx="600" cy="214" r="${R0 + 10}" fill="${C.night}" opacity=".85"/><circle cx="600" cy="214" r="${R0}" fill="${C.night2}"/>`;
+          s += `<clipPath id="pkc${gid}"><circle cx="600" cy="214" r="${R0}"/></clipPath>`;
+          s += `<g clip-path="url(#pkc${gid})"><g transform="translate(600 300) rotate(${A}) scale(0.27)">${pawlSvg(gearRot(o), o.load, o.jolt, o.flash, t, 2.2)}</g></g>`;
+          s += `<circle cx="600" cy="214" r="${R0}" fill="none" stroke="${o.load > 0.05 ? C.orange : C.cream}" stroke-width="10"/>`;
+        }
+        s += `</g>`;
+        // flèche du poids, le long de la pente vers le bas
+        const ar = sh.arrow_at != null ? prog(t, sh.arrow_at, 0.4) * (sh.arrow_out != null ? 1 - prog(t, sh.arrow_out, 0.3) : 1) : 0;
+        if (ar > 0) {
+          const x0 = CX + 120, y0 = gy(CX + 120) - 200 * SC, L = 300 * ar;
+          const x1 = x0 - L * Math.cos(RAD), y1 = y0 + L * Math.sin(RAD);
+          s += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${C.night}" stroke-width="44" stroke-linecap="round" opacity=".5"/>`;
+          s += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${C.orange}" stroke-width="30" stroke-linecap="round"/>`;
+          s += `<path d="M${x1 - 30 * Math.cos(RAD)},${y1 + 30 * Math.sin(RAD)} L${x1 + 20 * Math.sin(RAD) * 2.4 + 10},${y1 - 48} L${x1 + 10},${y1 + 52} Z" fill="${C.orange}" transform="rotate(${-A} ${x1} ${y1})"/>`;
+        }
+        // CLUNK : étoile crème et mot, sur l'à-coup (0,9 s)
+        if (W.clk != null && t >= W.clk && t < W.clk + 0.9 && sh.clunk_text !== false && o.take === 1) {
+          const u = (t - W.clk) / 0.9, sc = 0.6 + 0.5 * ease.back(clamp(u * 3)), op = u < 0.75 ? 1 : 1 - (u - 0.75) / 0.25;
+          const bx = sh.clunk_x ?? 600, by = sh.clunk_y ?? 820;
+          let star = ""; for (let k = 0; k < 18; k++) { const a = (k / 18) * 2 * Math.PI, r = k % 2 ? 160 : 240 + 24 * hash(k); star += (k ? " L" : "M") + `${(r * Math.cos(a)).toFixed(0)},${(r * 0.62 * Math.sin(a)).toFixed(0)}`; }
+          s += `<g transform="translate(${bx} ${by}) rotate(-6) scale(${sc})" opacity="${op}"><path d="${star} Z" fill="${C.cream}" stroke="${C.night}" stroke-width="10" stroke-linejoin="round"/>`;
+          s += `<text x="0" y="28" text-anchor="middle" fill="${C.night}" font-family="Inter Display" font-weight="900" font-size="84" letter-spacing="2">CLUNK!</text></g>`;
+        }
+        // rembobinage : stries horizontales et ◀◀
+        if (o.rw) {
+          const u = seg(t, W.rw, W.rw + W.rwd);
+          for (let k = 0; k < 9; k++) { const y = ((hash(k) * 2200 + t * 2600 * (0.6 + hash(k + 4))) % 2200) - 300;
+            s += `<rect x="-400" y="${y}" width="1880" height="${10 + 26 * hash(k + 7)}" fill="${C.cream}" opacity="${0.18 + 0.15 * hash(k + 2)}"/>`; }
+          s += `<rect x="-400" y="-600" width="1880" height="2600" fill="${C.cold2}" opacity="${0.18 * Math.sin(Math.PI * u)}"/>`;
+          const ix = sh.rw_x ?? 300, iy = sh.rw_y ?? 560;
+          s += `<g transform="translate(${ix} ${iy})" opacity="${0.6 + 0.4 * Math.abs(Math.sin(t * 10))}"><path d="M0,-60 L-90,0 L0,60 Z M90,-60 L0,0 L90,60 Z" fill="${C.cream}" stroke="${C.night}" stroke-width="8" stroke-linejoin="round"/></g>`;
+        }
+        fx.innerHTML = s;
+      };
+    }
+    // ------------------------------------------------ vue `pawl` : gros plan sur la roue de stationnement
+    if (view === "pawl") {
+      const dyn = S("g", {}, g);
+      return (t) => {
+        const o = state(t);
+        let s = `<rect x="-400" y="-600" width="1880" height="2600" fill="${C.night2}"/>`;
+        for (let k = 0; k < 14; k++) s += `<line x1="-400" y1="${k * 160 - 200}" x2="1480" y2="${k * 160 - 520}" stroke="${C.night}" stroke-width="40" opacity=".35"/>`;
+        s += `<g transform="translate(${540 + o.jolt * 9} ${sh.gear_y ?? 1120})">${pawlSvg(gearRot(o), o.load, o.jolt, o.flash, t)}</g>`;
+        if (o.flash > 0) s += `<rect x="-400" y="-600" width="1880" height="2600" fill="#fff" opacity="${0.14 * o.flash}"/>`;
+        // médaillon de contexte : la voiture sur la pente, flèche du poids, sens du cercle de radio
+        if (sh.inset !== false) {
+          const ix = sh.inset_x ?? 230, iy = sh.inset_y ?? 470;
+          s += `<g transform="translate(${ix} ${iy})"><circle r="150" fill="${DAY.sky1}" stroke="${C.cream}" stroke-width="8"/>`;
+          s += `<clipPath id="pki${gid}"><circle r="146"/></clipPath><g clip-path="url(#pki${gid})">`;
+          s += `<polygon points="-200,${40 + 200 * TAN} 200,${40 - 200 * TAN} 200,300 -200,300" fill="${DAY.road}"/>`;
+          s += `<g transform="translate(${-o.roll * 0.3 * Math.cos(RAD)} ${40 + o.roll * 0.3 * Math.sin(RAD)}) rotate(${-A}) scale(0.3) translate(-400 -300)"><path d="${BODY}" fill="${C.cream}"/><circle cx="170" cy="250" r="54" fill="#121A28"/><circle cx="630" cy="250" r="54" fill="#121A28"/>`;
+          s += `<circle cx="600" cy="214" r="60" fill="none" stroke="${o.load > 0.05 ? C.orange : C.cream}" stroke-width="16"/></g>`;
+          if (o.load > 0.05) s += `<path d="M60,-40 L-70,${-40 + 130 * TAN}" stroke="${C.orange}" stroke-width="16" stroke-linecap="round"/><path d="M-92,${-36 + 130 * TAN} L-56,${-62 + 130 * TAN} L-50,${-14 + 130 * TAN} Z" fill="${C.orange}"/>`;
+          s += `</g></g>`;
+        }
+        dyn.innerHTML = s;
+      };
+    }
+    // ------------------------------------------------ vue `console` : sélecteur, frein de stationnement, voyant (P)
+    if (view === "console") {
+      const dyn = S("g", {}, g);
+      const GX = 650, GY0 = 930, GSTEP = 118;                    // sélecteur : P en haut (avant), D en bas
+      const LX = 330, LY = 1640, LLEN = 560;                     // levier : pivot en bas, poignée vers le haut
+      return (t) => {
+        const o = state(t);
+        let s = "";
+        // pare-brise : la rue en pente dehors (horizon penché)
+        s += `<g><clipPath id="pkw${gid}"><path d="M-100,180 L1180,180 L1120,640 L-40,640 Z"/></clipPath><g clip-path="url(#pkw${gid})"><g transform="translate(0 -720) scale(1)">${hillBg(5, 0)}</g></g></g>`;
+        s += `<path d="M-400,-600 L1480,-600 L1480,180 L-400,180 Z" fill="${C.slate}"/><path d="M-100,180 L1180,180 L1120,640 L-40,640 Z" fill="none" stroke="${C.slate}" stroke-width="24"/>`;
+        // planche de bord, combiné et voyant (P) du frein de stationnement
+        s += `<path d="M-400,620 L1480,620 L1480,860 C1100,800 -20,800 -400,860 Z" fill="${C.slate2}"/>`;
+        s += `<rect x="150" y="660" width="520" height="130" rx="60" fill="${C.night}"/>`;
+        const pb = o.take === 2 && sh.hold_at != null ? prog(t, sh.hold_at, 0.15) : (sh.pb_on ? 1 : 0);
+        const lc = pb > 0.5 ? "#FF4D63" : C.slate2;
+        s += `<g transform="translate(560 725)"><circle r="42" fill="none" stroke="${lc}" stroke-width="8"/><path d="M-56,-30 A64,64 0 0 0 -56,30 M56,-30 A64,64 0 0 1 56,30" fill="none" stroke="${lc}" stroke-width="8" stroke-linecap="round"/><text y="20" text-anchor="middle" fill="${lc}" font-family="Inter Display" font-weight="900" font-size="54">P</text></g>`;
+        if (pb > 0.5) s += `<circle cx="560" cy="725" r="90" fill="#FF4D63" opacity=".18"/>`;
+        // aiguilles du combiné (décor)
+        s += `<circle cx="300" cy="725" r="50" fill="none" stroke="${C.mist}" stroke-width="6"/><line x1="300" y1="725" x2="270" y2="700" stroke="${C.cream2}" stroke-width="6"/>`;
+        // console centrale
+        s += `<path d="M120,900 L960,900 L1040,1920 L40,1920 Z" fill="${C.slate}"/><path d="M120,900 L960,900 L966,940 L114,940 Z" fill="${C.slate2}"/>`;
+        // grille du sélecteur
+        const letters = ["P", "R", "N", "D"];
+        const sv = kf(sh.shift, t, "v", 3);
+        let jit = 0;
+        if (sh.stuck_at != null && t >= sh.stuck_at && t < sh.stuck_at + (sh.stuck_dur ?? 1.6)) { const u = t - sh.stuck_at; jit = 10 * Math.abs(Math.sin(u * 22)) * (0.6 + 0.4 * Math.sin(u * 3)); }
+        s += `<rect x="${GX - 150}" y="${GY0 - 80}" width="300" height="${GSTEP * 3 + 160}" rx="30" fill="${C.night}"/>`;
+        s += `<rect x="${GX - 14}" y="${GY0 - 20}" width="28" height="${GSTEP * 3 + 40}" rx="14" fill="#05090F"/>`;
+        letters.forEach((L, k) => { const on = Math.abs(sv - k) < 0.5; s += `<text x="${GX + 100}" y="${GY0 + k * GSTEP + 24}" text-anchor="middle" fill="${on ? C.cream : C.mist}" font-family="Inter Display" font-weight="900" font-size="${on ? 76 : 62}">${L}</text>`; });
+        const ky = GY0 + sv * GSTEP + jit;
+        // levier de frein de stationnement : 0 baissé, 1 tiré (il pivote vers la gauche et grandit)
+        const lv = o.take === 2 && sh.hold_at != null ? ease.back(clamp((t - sh.hold_at + 0.25) / 0.35)) : (sh.pb_on ? 1 : 0);
+        const ang = -lv * 16, ls = 1 + 0.12 * lv;
+        s += `<g transform="translate(${LX} ${LY}) rotate(${ang}) scale(${ls})"><rect x="-58" y="${-LLEN}" width="116" height="${LLEN}" rx="54" fill="${C.night}"/><rect x="-46" y="${-LLEN + 12}" width="92" height="${LLEN - 30}" rx="44" fill="#1E2A40"/><rect x="-34" y="${-LLEN - 40}" width="68" height="70" rx="30" fill="${C.mist}"/>`;
+        for (let k = 0; k < 6; k++) s += `<rect x="-34" y="${-120 - k * 26}" width="68" height="8" rx="4" fill="${C.slate2}" opacity="${0.5 + 0.5 * lv}"/>`;
+        s += `<text x="0" y="-420" text-anchor="middle" fill="${pb > 0.5 ? "#FF4D63" : C.mist}" font-family="Inter Display" font-weight="900" font-size="52" transform="rotate(-90 0 -420)">(P)</text></g>`;
+        if (lv > 0.05 && lv < 1.2 && t - sh.hold_at < 0.6) for (let k = 0; k < 3; k++) s += `<path d="M${LX + 70 + k * 18},${LY - 520 + k * 30} l26,-10" stroke="${C.cream}" stroke-width="7" stroke-linecap="round" opacity="${1 - clamp((t - sh.hold_at) / 0.6)}"/>`;
+        // pommeau
+        s += `<rect x="${GX - 22}" y="${ky - 10}" width="44" height="120" rx="20" fill="#05090F" opacity=".6"/>`;
+        s += `<ellipse cx="${GX}" cy="${ky}" rx="78" ry="70" fill="${jit > 0 ? mix(C.slate2, C.orange, 0.35 + 0.25 * Math.sin(t * 20)) : C.slate2}" stroke="${C.night}" stroke-width="8"/><ellipse cx="${GX - 18}" cy="${ky - 20}" rx="30" ry="18" fill="${C.cream}" opacity=".18"/>`;
+        if (jit > 0) for (const dx of [-1, 1]) for (let k = 0; k < 2; k++) s += `<path d="M${GX + dx * (110 + k * 26)},${ky - 30} l${dx * 22},-14 M${GX + dx * (110 + k * 26)},${ky + 10} l${dx * 26},0" stroke="${C.cream}" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;
+        // patte de UH (bras crème depuis le bas à gauche, main ardoise) : sur le pommeau ou sur le levier
+        const hk = sh.hand || [{ at: 0, on: "shift" }];
+        let on = "shift", ht = 0; for (const k of hk) if (t >= k.at) { on = k.on; ht = k.at; }
+        let prev = "shift"; for (const k of hk) { if (k.at >= ht) break; prev = k.on; }
+        const tgt = (w) => w === "brake" ? [LX + Math.sin((ang * Math.PI) / 180) * (LLEN - 10) * ls, LY - Math.cos((ang * Math.PI) / 180) * (LLEN - 10) * ls] : w === "none" ? [-200, 2100] : [GX, ky];
+        const u = ease.io(clamp((t - ht) / 0.4)), [ax, ay] = tgt(prev), [bx, by] = tgt(on);
+        const hx = lerp(ax, bx, u), hy = lerp(ay, by, u);
+        s += `<path d="M${hx - 380},2050 C${hx - 300},${hy + 500} ${hx - 120},${hy + 160} ${hx - 10},${hy + 30}" stroke="${C.night}" stroke-width="134" fill="none" stroke-linecap="round"/>`;
+        s += `<path d="M${hx - 380},2050 C${hx - 300},${hy + 500} ${hx - 120},${hy + 160} ${hx - 10},${hy + 30}" stroke="${C.cream2}" stroke-width="118" fill="none" stroke-linecap="round"/>`;
+        s += `<g transform="translate(${hx} ${hy})"><ellipse rx="74" ry="58" fill="${C.slate}" stroke="${C.night}" stroke-width="7"/>`;
+        for (let k = 0; k < 4; k++) s += `<ellipse cx="${-48 + k * 32}" cy="-46" rx="17" ry="22" fill="${C.slate}" stroke="${C.night}" stroke-width="6"/>`;
+        s += `</g>`;
+        // médaillon : le cliquet sous charge (cause → effet), en haut à gauche
+        if (sh.inset_pawl) { const ia = prog(t, sh.inset_pawl_at ?? sh.at, 0.35);
+          s += `<g transform="translate(${sh.inset_pawl_x ?? 220} ${sh.inset_pawl_y ?? 1130}) scale(${ia})"><circle r="150" fill="${C.night2}" stroke="${C.orange}" stroke-width="10"/><clipPath id="pkp${gid}"><circle r="146"/></clipPath><g clip-path="url(#pkp${gid})"><g transform="translate(0 130) scale(0.42)">${pawlSvg(-4.6, 1, 0, 0, t, 2)}</g></g></g>`; }
+        dyn.innerHTML = s;
+      };
+    }
+    // ------------------------------------------------ vue `compare` : les deux prises, même cadrage
+    {
+      const dyn = S("g", {}, g);
+      const top = S("g", {}, g), bot = S("g", {}, g);
+      const c1 = mkCar(top), c2 = mkCar(bot);
+      const fx = S("g", {}, g);
+      const SC = 0.62, CX = 520, Y1 = -560, Y2 = sh.y2 ?? -80;
+      return (t) => {
+        const ap = sh.compare_at != null ? prog(t, sh.compare_at, 0.4) : 1;
+        let s = `<g><clipPath id="pkt${gid}"><rect x="-400" y="-600" width="1880" height="1430"/></clipPath><g clip-path="url(#pkt${gid})"><g transform="translate(0 ${Y1})">${hillBg(3)}</g></g></g>`;
+        s += `<g><clipPath id="pkb${gid}"><rect x="-400" y="850" width="1880" height="1700"/></clipPath><g clip-path="url(#pkb${gid})"><g transform="translate(0 ${Y2})">${hillBg(7)}</g></g></g>`;
+        s += `<rect x="-400" y="826" width="1880" height="28" fill="${C.night}"/>`;
+        dyn.innerHTML = s;
+        const o1 = { roll: ROLL, load: 1, jolt: 0 }, o2 = { roll: 0, load: 0, brake: 1, jolt: 0 };
+        const T1 = carT(o1, CX, SC, Y1), T2 = carT(o2, CX, SC, Y2);
+        c1.holder.setAttribute("transform", T1); c2.holder.setAttribute("transform", T2);
+        c1.vc.set(t, { lights: 0 }); c2.vc.set(t, { lights: 0 });
+        let f = "";
+        const xr = (T, load) => `<g transform="${T}"><circle cx="600" cy="214" r="138" fill="${C.night}" opacity=".85"/><circle cx="600" cy="214" r="128" fill="${C.night2}"/><clipPath id="pkx${gid}${load}"><circle cx="600" cy="214" r="128"/></clipPath><g clip-path="url(#pkx${gid}${load})"><g transform="translate(600 300) rotate(${A}) scale(0.27)">${pawlSvg(load ? 4.6 : 0, load, 0, 0, t, 2.2)}</g></g><circle cx="600" cy="214" r="128" fill="none" stroke="${load ? C.orange : C.cream}" stroke-width="12"/></g>`;
+        f += xr(T1, 1) + xr(T2, 0);
+        f += `<g transform="${T2}"><circle cx="170" cy="250" r="${76 + 6 * Math.sin(t * 5)}" fill="none" stroke="${C.cold}" stroke-width="18" opacity="${ap}"/><path d="M118,212 A64,64 0 0 1 222,212" fill="none" stroke="${C.cold}" stroke-width="24" stroke-linecap="round" opacity="${ap}"/></g>`;
+        const lab = (y, txt, ink, sub) => `<g transform="translate(70 ${y})"><rect x="0" y="-62" width="${txt.length * 40 + 60}" height="84" rx="14" fill="${C.night}" opacity=".88"/><text x="30" y="2" fill="${ink}" font-family="Inter Display" font-weight="900" font-size="60" letter-spacing="1">${txt}</text></g>`;
+        f += lab(sh.label1_y ?? 330, sh.label1 ?? "PARK FIRST", C.orange);
+        f += lab(sh.label2_y ?? 940, sh.label2 ?? "BRAKE FIRST", C.cold);
+        fx.innerHTML = f;
+      };
+    }
+  }
+
+  const KINDS = { parkpawl, hydrolock, friction, thread, heater, split, street, cutaway, graph, flow, phone, road, pedal, wheel, top, endcard, steering, cabin, station, rain, rear, brakefluid, oilchange, personnage };
   HF.el.flat2d = {
     mount(layer, p) {
       layer.style.background = C.night;

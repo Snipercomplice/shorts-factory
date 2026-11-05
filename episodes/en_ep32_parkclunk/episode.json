@@ -1,0 +1,1053 @@
+{
+ "id": "en_ep32_parkclunk",
+ "title": "Do You Shift Into Park Before the Parking Brake?",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "brake": {
+   "at": {
+    "word": "shift",
+    "line": "hook"
+   },
+   "out": {
+    "word": "instead",
+    "line": "resultat",
+    "offset": -0.1
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 150,
+     "y": 470,
+     "s": 0.8
+    }
+   ],
+   "press": [
+    {
+     "at": 0,
+     "v": 1
+    },
+    {
+     "at": {
+      "word": "foot",
+      "line": "hook"
+     },
+     "v": 0,
+     "dur": 0.3
+    },
+    {
+     "at": {
+      "word": "now",
+      "line": "retour"
+     },
+     "v": 1,
+     "dur": 0.3
+    },
+    {
+     "at": {
+      "line": "geste",
+      "end": true,
+      "offset": 0.4
+     },
+     "v": 0,
+     "dur": 0.3
+    }
+   ],
+   "label": [
+    {
+     "at": 0,
+     "text": "ON"
+    },
+    {
+     "at": {
+      "word": "foot",
+      "line": "hook"
+     },
+     "text": "OFF"
+    },
+    {
+     "at": {
+      "word": "now",
+      "line": "retour"
+     },
+     "text": "ON"
+    },
+    {
+     "at": {
+      "line": "geste",
+      "end": true,
+      "offset": 0.4
+     },
+     "text": "OFF"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "word": "car's",
+      "line": "poids"
+     },
+     "out": {
+      "word": "and",
+      "line": "clunk"
+     }
+    }
+   ],
+   "title": "PEDAL"
+  },
+  "notes": [
+   {
+    "at": 0.55,
+    "out": {
+     "line": "poids",
+     "offset": -0.1
+    },
+    "text": "PARK FIRST?",
+    "ink": "orange",
+    "x": 540,
+    "y": 325,
+    "size": 76,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "same",
+     "line": "retour"
+    },
+    "out": {
+     "line": "geste",
+     "offset": -0.05
+    },
+    "text": "ONE CHANGE",
+    "ink": "cream",
+    "x": 540,
+    "y": 325,
+    "size": 70,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "hold",
+     "line": "geste"
+    },
+    "out": {
+     "word": "set",
+     "line": "geste",
+     "offset": -0.05
+    },
+    "text": "1 · HOLD THE BRAKE",
+    "ink": "cream",
+    "x": 540,
+    "y": 325,
+    "size": 58,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "set",
+     "line": "geste"
+    },
+    "out": {
+     "word": "shift",
+     "line": "geste",
+     "offset": -0.05
+    },
+    "text": "2 · PARKING BRAKE",
+    "ink": "cream",
+    "x": 540,
+    "y": 325,
+    "size": 58,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "shift",
+     "line": "geste"
+    },
+    "out": {
+     "line": "resultat",
+     "offset": -0.1
+    },
+    "text": "3 · THEN PARK",
+    "ink": "cream",
+    "x": 540,
+    "y": 325,
+    "size": 58,
+    "plate": true
+   },
+   {
+    "at": {
+     "line": "partage"
+    },
+    "text": "PARKING BRAKE → P",
+    "ink": "cream",
+    "x": 540,
+    "y": 330,
+    "size": 80,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "parkpawl",
+    "view": "hill",
+    "release_at": 0.12,
+    "clunk_at": 0.5,
+    "roll": 52,
+    "perso": {
+     "x": 880,
+     "y": 560,
+     "at": 0.45,
+     "out": {
+      "word": "shift",
+      "line": "hook"
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": 0.5,
+       "pose": "shock"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 640,
+      "y": 1080,
+      "s": 1.15
+     },
+     {
+      "at": 0.5,
+      "x": 640,
+      "y": 1080,
+      "s": 1.3,
+      "dur": 0.25
+     },
+     {
+      "at": 0.8,
+      "x": 660,
+      "y": 1090,
+      "s": 1.4,
+      "dur": 0.8
+     }
+    ],
+    "clunk_x": 520,
+    "clunk_y": 860,
+    "car_cx": 620,
+    "day": true
+   },
+   {
+    "at": {
+     "word": "shift",
+     "line": "hook",
+     "offset": -0.3
+    },
+    "kind": "parkpawl",
+    "view": "console",
+    "release_at": {
+     "word": "off",
+     "line": "hook"
+    },
+    "clunk_at": {
+     "line": "hook",
+     "end": true,
+     "offset": 0.14
+    },
+    "shift": [
+     {
+      "at": 0,
+      "v": 3
+     },
+     {
+      "at": {
+       "word": "shift",
+       "line": "hook"
+      },
+      "v": 0,
+      "dur": 0.5
+     }
+    ],
+    "hand": [
+     {
+      "at": 0,
+      "on": "shift"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 580,
+      "y": 1060,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "shift",
+       "line": "hook"
+      },
+      "x": 600,
+      "y": 1020,
+      "s": 1.28,
+      "dur": 1.3
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "then",
+     "line": "hook"
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "word": "foot",
+       "line": "hook"
+      },
+      "v": 0,
+      "dur": 0.3
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 520,
+      "y": 960,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "foot",
+       "line": "hook"
+      },
+      "x": 540,
+      "y": 920,
+      "s": 1.3,
+      "dur": 0.8
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "brake",
+     "line": "hook",
+     "offset": -0.15
+    },
+    "kind": "parkpawl",
+    "view": "hill",
+    "release_at": {
+     "word": "off",
+     "line": "hook"
+    },
+    "clunk_at": {
+     "line": "hook",
+     "end": true,
+     "offset": 0.14
+    },
+    "roll": 52,
+    "xray_at": {
+     "word": "hill",
+     "line": "poids"
+    },
+    "arrow_at": {
+     "word": "weight",
+     "line": "poids"
+    },
+    "arrow_out": "clunk-0.1",
+    "perso": {
+     "x": 880,
+     "y": 560,
+     "at": {
+      "line": "hook",
+      "end": true,
+      "offset": 0.1
+     },
+     "out": {
+      "word": "that",
+      "line": "poids"
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "line": "hook",
+        "end": true,
+        "offset": 0.14
+       },
+       "pose": "shock"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 640,
+      "y": 1080,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "line": "poids"
+      },
+      "x": 640,
+      "y": 1080,
+      "s": 1.25,
+      "dur": 0.6
+     },
+     {
+      "at": {
+       "word": "that",
+       "line": "poids"
+      },
+      "x": 680,
+      "y": 1100,
+      "s": 1.7,
+      "dur": 1.2
+     }
+    ],
+    "clunk_x": 520,
+    "clunk_y": 860,
+    "car_cx": 620,
+    "day": true
+   },
+   {
+    "at": {
+     "word": "car's",
+     "line": "poids"
+    },
+    "kind": "parkpawl",
+    "view": "pawl",
+    "release_at": {
+     "word": "off",
+     "line": "hook"
+    },
+    "clunk_at": {
+     "line": "hook",
+     "end": true,
+     "offset": 0.14
+    },
+    "roll": 52,
+    "hit_at": {
+     "word": "clunk",
+     "line": "clunk"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 980,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "one",
+       "line": "poids"
+      },
+      "x": 560,
+      "y": 820,
+      "s": 1.45,
+      "dur": 1.2
+     },
+     {
+      "at": {
+       "word": "clunk",
+       "line": "clunk"
+      },
+      "x": 560,
+      "y": 800,
+      "s": 1.55,
+      "dur": 0.4
+     }
+    ],
+    "inset_x": 330,
+    "inset_y": 530,
+    "day": true
+   },
+   {
+    "at": {
+     "word": "and",
+     "line": "clunk"
+    },
+    "kind": "parkpawl",
+    "view": "console",
+    "release_at": {
+     "word": "off",
+     "line": "hook"
+    },
+    "clunk_at": {
+     "line": "hook",
+     "end": true,
+     "offset": 0.14
+    },
+    "roll": 52,
+    "shift": [
+     {
+      "at": 0,
+      "v": 0
+     }
+    ],
+    "hand": [
+     {
+      "at": 0,
+      "on": "shift"
+     }
+    ],
+    "stuck_at": {
+     "word": "make",
+     "line": "clunk"
+    },
+    "stuck_dur": 1.7,
+    "inset_pawl": true,
+    "inset_pawl_at": {
+     "word": "hard",
+     "line": "clunk"
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 580,
+      "y": 1020,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "word": "hard",
+       "line": "clunk"
+      },
+      "x": 560,
+      "y": 1030,
+      "s": 1.2,
+      "dur": 0.8
+     },
+     {
+      "at": {
+       "word": "shift",
+       "line": "clunk"
+      },
+      "x": 600,
+      "y": 1000,
+      "s": 1.32,
+      "dur": 1.4
+     }
+    ],
+    "inset_pawl_x": 310,
+    "inset_pawl_y": 1130,
+    "day": true
+   },
+   {
+    "at": {
+     "line": "retour"
+    },
+    "kind": "parkpawl",
+    "view": "hill",
+    "release_at": {
+     "word": "off",
+     "line": "hook"
+    },
+    "clunk_at": {
+     "line": "hook",
+     "end": true,
+     "offset": 0.14
+    },
+    "roll": 52,
+    "rewind_at": {
+     "word": "now",
+     "line": "retour"
+    },
+    "rewind_dur": 1.0,
+    "cam": [
+     {
+      "at": 0,
+      "x": 640,
+      "y": 1080,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "same",
+       "line": "retour"
+      },
+      "x": 590,
+      "y": 1060,
+      "s": 1.15,
+      "dur": 1.0
+     }
+    ],
+    "rw_x": 540,
+    "rw_y": 640,
+    "car_cx": 620,
+    "day": true
+   },
+   {
+    "at": {
+     "line": "geste"
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 1
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 940,
+      "s": 1.2
+     },
+     {
+      "at": {
+       "word": "brake",
+       "line": "geste"
+      },
+      "x": 560,
+      "y": 960,
+      "s": 1.35,
+      "dur": 0.8
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "set",
+     "line": "geste",
+     "offset": -0.25
+    },
+    "kind": "parkpawl",
+    "view": "console",
+    "take2": true,
+    "hold_at": {
+     "word": "parking",
+     "line": "geste"
+    },
+    "shift": [
+     {
+      "at": 0,
+      "v": 3
+     },
+     {
+      "at": {
+       "word": "shift",
+       "line": "geste"
+      },
+      "v": 0,
+      "dur": 0.5
+     }
+    ],
+    "hand": [
+     {
+      "at": 0,
+      "on": "brake"
+     },
+     {
+      "at": {
+       "word": "and",
+       "line": "geste"
+      },
+      "on": "shift"
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 560,
+      "y": 1050,
+      "s": 1.2
+     },
+     {
+      "at": {
+       "word": "and",
+       "line": "geste"
+      },
+      "x": 600,
+      "y": 1010,
+      "s": 1.3,
+      "dur": 0.8
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "geste",
+     "end": true,
+     "offset": 0.15
+    },
+    "kind": "pedal",
+    "press": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "line": "geste",
+       "end": true,
+       "offset": 0.4
+      },
+      "v": 0,
+      "dur": 0.3
+     }
+    ],
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 940,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "line": "geste",
+       "end": true,
+       "offset": 0.4
+      },
+      "x": 540,
+      "y": 920,
+      "s": 1.2,
+      "dur": 0.8
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "word": "time",
+     "line": "resultat"
+    },
+    "kind": "parkpawl",
+    "view": "hill",
+    "take2": true,
+    "hold_at": {
+     "word": "parking",
+     "line": "geste"
+    },
+    "release2_at": {
+     "line": "geste",
+     "end": true,
+     "offset": 0.4
+    },
+    "xray": true,
+    "perso": {
+     "x": 880,
+     "y": 560,
+     "at": {
+      "word": "brakes",
+      "line": "resultat"
+     },
+     "out": {
+      "word": "instead",
+      "line": "resultat"
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "instead",
+        "line": "resultat"
+       },
+       "pose": "yes"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "at": 0,
+      "x": 640,
+      "y": 1080,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "brakes",
+       "line": "resultat"
+      },
+      "x": 480,
+      "y": 1150,
+      "s": 1.5,
+      "dur": 1.0
+     },
+     {
+      "at": {
+       "word": "instead",
+       "line": "resultat"
+      },
+      "x": 690,
+      "y": 1100,
+      "s": 1.5,
+      "dur": 1.0
+     }
+    ],
+    "car_cx": 620,
+    "day": true
+   },
+   {
+    "at": {
+     "word": "instead",
+     "line": "resultat"
+    },
+    "kind": "parkpawl",
+    "view": "compare",
+    "compare_at": {
+     "word": "instead",
+     "line": "resultat"
+    },
+    "label1_y": 420,
+    "label2_y": 905,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.05
+     },
+     {
+      "at": {
+       "word": "instead",
+       "line": "resultat",
+       "offset": 0.1
+      },
+      "x": 540,
+      "y": 880,
+      "s": 1.0,
+      "dur": 2.0
+     }
+    ],
+    "day": true
+   },
+   {
+    "at": {
+     "line": "partage"
+    },
+    "kind": "parkpawl",
+    "view": "hill",
+    "take2": true,
+    "hold_at": {
+     "word": "parking",
+     "line": "geste"
+    },
+    "release2_at": {
+     "line": "geste",
+     "end": true,
+     "offset": 0.4
+    },
+    "xray": true,
+    "cam": [
+     {
+      "at": 0,
+      "x": 600,
+      "y": 1100,
+      "s": 1.25
+     },
+     {
+      "at": {
+       "line": "partage",
+       "offset": 0.1
+      },
+      "x": 580,
+      "y": 1115,
+      "s": 1.4,
+      "dur": 3.0
+     },
+     {
+      "at": {
+       "word": "someone",
+       "line": "partage"
+      },
+      "x": 560,
+      "y": 1130,
+      "s": 1.6,
+      "dur": 3.2
+     }
+    ],
+    "car_cx": 620,
+    "day": true
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk168_staring_at_the_night_sky_4-49s",
+   "peak_in_file": 5,
+   "peak_at": 0.5,
+   "fade_in": 0.4,
+   "fade_out": 1.6
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 26.4,
+    "gain": 0.08
+   },
+   {
+    "sfx": "riser",
+    "at": -0.5,
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": 0.6,
+    "gain": 0.45
+   },
+   {
+    "sfx": "impact",
+    "file": "maison_clunk",
+    "at": 0.5,
+    "gain": 0.95
+   },
+   {
+    "sfx": "click",
+    "file": "maison_click",
+    "at": {
+     "word": "park",
+     "line": "hook"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "file": "maison_clunk",
+    "at": {
+     "line": "hook",
+     "end": true,
+     "offset": 0.14
+    },
+    "gain": 0.6
+   },
+   {
+    "sfx": "impact",
+    "file": "maison_clunk",
+    "at": {
+     "word": "clunk",
+     "line": "clunk"
+    },
+    "gain": 0.45
+   },
+   {
+    "sfx": "tick",
+    "file": "alt_tick_cc0_2",
+    "at": {
+     "word": "make",
+     "line": "clunk"
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "file": "alt_tick_cc0_2",
+    "at": {
+     "word": "hard",
+     "line": "clunk"
+    },
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "file": "maison_rewind",
+    "at": {
+     "word": "now",
+     "line": "retour"
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "click",
+    "file": "maison_ratchet",
+    "at": {
+     "word": "parking",
+     "line": "geste",
+     "offset": -0.15
+    },
+    "gain": 0.5
+   },
+   {
+    "sfx": "click",
+    "file": "maison_click",
+    "at": {
+     "word": "park",
+     "line": "geste"
+    },
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_small_sweep",
+    "at": {
+     "word": "instead",
+     "line": "resultat",
+     "offset": -0.1
+    },
+    "gain": 0.3
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_small_sweep",
+    "at": {
+     "line": "partage",
+     "offset": -0.1
+    },
+    "gain": 0.25
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}

@@ -1,0 +1,729 @@
+{
+ "id": "en_ep32_parkclunk",
+ "title": "Do You Shift Into Park Before the Parking Brake?",
+ "day": true,
+ "fil_rouge": "la même voiture sur la même rue en pente, deux fois : P d'abord (elle recule, CLUNK, le petit verrou de boîte orange) puis frein de stationnement d'abord (elle ne bouge pas, le frein arrière tient)",
+ "nouveaute": "scène neuve parkpawl : rue en pente avec radiographie de la boîte, roue de stationnement et cliquet sous charge, console (sélecteur P R N D, levier de frein, voyant (P), patte de UH), rembobinage, comparaison des deux prises",
+ "indicateur": {
+  "type": "brake",
+  "at": "hook:shift",
+  "out": "resultat:instead-0.1",
+  "keys": [
+   {
+    "at": 0,
+    "x": 150,
+    "y": 470,
+    "s": 0.8
+   }
+  ],
+  "press": [
+   {
+    "at": 0,
+    "v": 1
+   },
+   {
+    "at": "hook:foot",
+    "v": 0,
+    "dur": 0.3
+   },
+   {
+    "at": "retour:now",
+    "v": 1,
+    "dur": 0.3
+   },
+   {
+    "at": "geste$+0.4",
+    "v": 0,
+    "dur": 0.3
+   }
+  ],
+  "label": [
+   {
+    "at": 0,
+    "text": "ON"
+   },
+   {
+    "at": "hook:foot",
+    "text": "OFF"
+   },
+   {
+    "at": "retour:now",
+    "text": "ON"
+   },
+   {
+    "at": "geste$+0.4",
+    "text": "OFF"
+   }
+  ],
+  "hide": [
+   [
+    "poids:car's",
+    "clunk:and"
+   ]
+  ],
+  "title": "PEDAL"
+ },
+ "notes": [
+  {
+   "at": 0.55,
+   "out": "poids-0.1",
+   "text": "PARK FIRST?",
+   "ink": "orange",
+   "x": 540,
+   "y": 325,
+   "size": 76,
+   "plate": true
+  },
+  {
+   "at": "retour:same",
+   "out": "geste-0.05",
+   "text": "ONE CHANGE",
+   "ink": "cream",
+   "x": 540,
+   "y": 325,
+   "size": 70,
+   "plate": true
+  },
+  {
+   "at": "geste:hold",
+   "out": "geste:set-0.05",
+   "text": "1 · HOLD THE BRAKE",
+   "ink": "cream",
+   "x": 540,
+   "y": 325,
+   "size": 58,
+   "plate": true
+  },
+  {
+   "at": "geste:set",
+   "out": "geste:shift-0.05",
+   "text": "2 · PARKING BRAKE",
+   "ink": "cream",
+   "x": 540,
+   "y": 325,
+   "size": 58,
+   "plate": true
+  },
+  {
+   "at": "geste:shift",
+   "out": "resultat-0.1",
+   "text": "3 · THEN PARK",
+   "ink": "cream",
+   "x": 540,
+   "y": 325,
+   "size": 58,
+   "plate": true
+  },
+  {
+   "at": "partage",
+   "text": "PARKING BRAKE → P",
+   "ink": "cream",
+   "x": 540,
+   "y": 330,
+   "size": 80,
+   "plate": true
+  }
+ ],
+ "plans": [
+  {
+   "at": 0,
+   "phrase": "hook",
+   "scene": "parkpawl",
+   "view": "hill",
+   "fil": true,
+   "verbe": "ouverture à froid : voiture sur la pente, elle recule un peu et s'arrête net, CLUNK, à-coup, avant même la question",
+   "release_at": 0.12,
+   "clunk_at": 0.5,
+   "roll": 52,
+   "perso": {
+    "x": 880,
+    "y": 560,
+    "at": 0.45,
+    "out": "hook:shift",
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": 0.5,
+      "pose": "shock"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 640,
+     "y": 1080,
+     "s": 1.15
+    },
+    {
+     "at": 0.5,
+     "x": 640,
+     "y": 1080,
+     "s": 1.3,
+     "dur": 0.25
+    },
+    {
+     "at": 0.8,
+     "x": 660,
+     "y": 1090,
+     "s": 1.4,
+     "dur": 0.8
+    }
+   ],
+   "clunk_x": 520,
+   "clunk_y": 860,
+   "car_cx": 620
+  },
+  {
+   "at": "hook:shift-0.3",
+   "phrase": "hook",
+   "scene": "parkpawl",
+   "view": "console",
+   "fil": true,
+   "verbe": "la patte de UH passe le levier de D à P ; dehors la rue est en pente",
+   "release_at": "hook:off",
+   "clunk_at": "hook$+0.14",
+   "shift": [
+    {
+     "at": 0,
+     "v": 3
+    },
+    {
+     "at": "hook:shift",
+     "v": 0,
+     "dur": 0.5
+    }
+   ],
+   "hand": [
+    {
+     "at": 0,
+     "on": "shift"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 580,
+     "y": 1060,
+     "s": 1.15
+    },
+    {
+     "at": "hook:shift",
+     "x": 600,
+     "y": 1020,
+     "s": 1.28,
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "at": "hook:then",
+   "phrase": "hook",
+   "scene": "pedal",
+   "fil": false,
+   "verbe": "le pied quitte la pédale de frein",
+   "press": [
+    {
+     "at": 0,
+     "v": 1
+    },
+    {
+     "at": "hook:foot",
+     "v": 0,
+     "dur": 0.3
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 520,
+     "y": 960,
+     "s": 1.15
+    },
+    {
+     "at": "hook:foot",
+     "x": 540,
+     "y": 920,
+     "s": 1.3,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": "hook:brake-0.15",
+   "phrase": "hook",
+   "scene": "parkpawl",
+   "view": "hill",
+   "fil": true,
+   "verbe": "la voiture recule un peu sur la pente puis s'arrête net : CLUNK, à-coup ; la radio de la boîte s'ouvre, le poids glisse vers le bas en orange",
+   "release_at": "hook:off",
+   "clunk_at": "hook$+0.14",
+   "roll": 52,
+   "xray_at": "poids:hill",
+   "arrow_at": "poids:weight",
+   "arrow_out": "clunk-0.1",
+   "perso": {
+    "x": 880,
+    "y": 560,
+    "at": "hook$+0.1",
+    "out": "poids:that",
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": "hook$+0.14",
+      "pose": "shock"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 640,
+     "y": 1080,
+     "s": 1.15
+    },
+    {
+     "at": "poids",
+     "x": 640,
+     "y": 1080,
+     "s": 1.25,
+     "dur": 0.6
+    },
+    {
+     "at": "poids:that",
+     "x": 680,
+     "y": 1100,
+     "s": 1.7,
+     "dur": 1.2
+    }
+   ],
+   "clunk_x": 520,
+   "clunk_y": 860,
+   "car_cx": 620
+  },
+  {
+   "at": "poids:car's",
+   "phrase": "poids",
+   "scene": "parkpawl",
+   "view": "pawl",
+   "fil": true,
+   "verbe": "dans la boîte : la roue dentée appuie contre le petit cliquet, point d'effort orange, flèche du poids ; médaillon voiture en pente",
+   "release_at": "hook:off",
+   "clunk_at": "hook$+0.14",
+   "roll": 52,
+   "hit_at": "clunk:clunk",
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 980,
+     "s": 1.0
+    },
+    {
+     "at": "poids:one",
+     "x": 560,
+     "y": 820,
+     "s": 1.45,
+     "dur": 1.2
+    },
+    {
+     "at": "clunk:clunk",
+     "x": 560,
+     "y": 800,
+     "s": 1.55,
+     "dur": 0.4
+    }
+   ],
+   "inset_x": 330,
+   "inset_y": 530
+  },
+  {
+   "at": "clunk:and",
+   "phrase": "clunk",
+   "scene": "parkpawl",
+   "view": "console",
+   "fil": true,
+   "verbe": "UH tire le levier pour sortir de P : il résiste, tremble ; médaillon du cliquet orange",
+   "release_at": "hook:off",
+   "clunk_at": "hook$+0.14",
+   "roll": 52,
+   "shift": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "hand": [
+    {
+     "at": 0,
+     "on": "shift"
+    }
+   ],
+   "stuck_at": "clunk:make",
+   "stuck_dur": 1.7,
+   "inset_pawl": true,
+   "inset_pawl_at": "clunk:hard",
+   "cam": [
+    {
+     "at": 0,
+     "x": 580,
+     "y": 1020,
+     "s": 1.25
+    },
+    {
+     "at": "clunk:hard",
+     "x": 560,
+     "y": 1030,
+     "s": 1.2,
+     "dur": 0.8
+    },
+    {
+     "at": "clunk:shift",
+     "x": 600,
+     "y": 1000,
+     "s": 1.32,
+     "dur": 1.4
+    }
+   ],
+   "inset_pawl_x": 310,
+   "inset_pawl_y": 1130
+  },
+  {
+   "at": "retour",
+   "phrase": "retour",
+   "scene": "parkpawl",
+   "view": "hill",
+   "fil": true,
+   "verbe": "rembobinage : la voiture remonte à sa place, stries, ◀◀ ; même rue, même cadrage",
+   "release_at": "hook:off",
+   "clunk_at": "hook$+0.14",
+   "roll": 52,
+   "rewind_at": "retour:now",
+   "rewind_dur": 1.0,
+   "cam": [
+    {
+     "at": 0,
+     "x": 640,
+     "y": 1080,
+     "s": 1.15
+    },
+    {
+     "at": "retour:same",
+     "x": 590,
+     "y": 1060,
+     "s": 1.15,
+     "dur": 1.0
+    }
+   ],
+   "rw_x": 540,
+   "rw_y": 640,
+   "car_cx": 620
+  },
+  {
+   "at": "geste",
+   "phrase": "geste",
+   "scene": "pedal",
+   "fil": false,
+   "verbe": "le pied reste sur la pédale de frein",
+   "press": [
+    {
+     "at": 0,
+     "v": 1
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 940,
+     "s": 1.2
+    },
+    {
+     "at": "geste:brake",
+     "x": 560,
+     "y": 960,
+     "s": 1.35,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": "geste:set-0.25",
+   "phrase": "geste",
+   "scene": "parkpawl",
+   "view": "console",
+   "fil": true,
+   "verbe": "la patte tire le levier de frein de stationnement (crans, voyant (P) rouge), puis passe le sélecteur de D à P",
+   "take2": true,
+   "hold_at": "geste:parking",
+   "shift": [
+    {
+     "at": 0,
+     "v": 3
+    },
+    {
+     "at": "geste:shift",
+     "v": 0,
+     "dur": 0.5
+    }
+   ],
+   "hand": [
+    {
+     "at": 0,
+     "on": "brake"
+    },
+    {
+     "at": "geste:and",
+     "on": "shift"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 1050,
+     "s": 1.2
+    },
+    {
+     "at": "geste:and",
+     "x": 600,
+     "y": 1010,
+     "s": 1.3,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": "geste$+0.15",
+   "phrase": "geste",
+   "scene": "pedal",
+   "fil": false,
+   "verbe": "seulement maintenant, le pied quitte la pédale",
+   "press": [
+    {
+     "at": 0,
+     "v": 1
+    },
+    {
+     "at": "geste$+0.4",
+     "v": 0,
+     "dur": 0.3
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 940,
+     "s": 1.3
+    },
+    {
+     "at": "geste$+0.4",
+     "x": 540,
+     "y": 920,
+     "s": 1.2,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "at": "resultat:time",
+   "phrase": "resultat",
+   "scene": "parkpawl",
+   "view": "hill",
+   "fil": true,
+   "verbe": "même rue : la voiture ne bouge pas ; l'anneau bleu du frein arrière tient ; la radio de la boîte reste crème, pas d'effort",
+   "take2": true,
+   "hold_at": "geste:parking",
+   "release2_at": "geste$+0.4",
+   "xray": true,
+   "perso": {
+    "x": 880,
+    "y": 560,
+    "at": "resultat:brakes",
+    "out": "resultat:instead",
+    "poses": [
+     {
+      "at": 0,
+      "pose": "idle"
+     },
+     {
+      "at": "resultat:instead",
+      "pose": "yes"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 0,
+     "x": 640,
+     "y": 1080,
+     "s": 1.15
+    },
+    {
+     "at": "resultat:brakes",
+     "x": 480,
+     "y": 1150,
+     "s": 1.5,
+     "dur": 1.0
+    },
+    {
+     "at": "resultat:instead",
+     "x": 690,
+     "y": 1100,
+     "s": 1.5,
+     "dur": 1.0
+    }
+   ],
+   "car_cx": 620
+  },
+  {
+   "at": "resultat:instead",
+   "phrase": "partage",
+   "scene": "parkpawl",
+   "view": "compare",
+   "fil": true,
+   "verbe": "les deux prises l'une au-dessus de l'autre : PARK FIRST (verrou orange) contre BRAKE FIRST (frein arrière bleu)",
+   "compare_at": "resultat:instead",
+   "label1_y": 420,
+   "label2_y": 905,
+   "cam": [
+    {
+     "at": 0,
+     "x": 540,
+     "y": 900,
+     "s": 1.05
+    },
+    {
+     "at": "resultat:instead+0.1",
+     "x": 540,
+     "y": 880,
+     "s": 1.0,
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "at": "partage",
+   "phrase": "resultat",
+   "scene": "parkpawl",
+   "view": "hill",
+   "fil": true,
+   "verbe": "retour sur la prise 2 : la voiture tient, frein arrière bleu ; une seule règle à l'écran",
+   "take2": true,
+   "hold_at": "geste:parking",
+   "release2_at": "geste$+0.4",
+   "xray": true,
+   "cam": [
+    {
+     "at": 0,
+     "x": 600,
+     "y": 1100,
+     "s": 1.25
+    },
+    {
+     "at": "partage+0.1",
+     "x": 580,
+     "y": 1115,
+     "s": 1.4,
+     "dur": 3.0
+    },
+    {
+     "at": "partage:someone",
+     "x": 560,
+     "y": 1130,
+     "s": 1.6,
+     "dur": 3.2
+    }
+   ],
+   "car_cx": 620
+  }
+ ],
+ "fin": null,
+ "son": {
+  "music": {
+   "file": "music_mk168_staring_at_the_night_sky_4-49s",
+   "peak_in_file": 5
+  },
+  "pic": 0.5,
+  "silence_before_pic": false,
+  "ambiance": {
+   "file": "amb_city_light_traffic",
+   "gain": 0.08
+  },
+  "cues": [
+   {
+    "sfx": "impact",
+    "file": "maison_clunk",
+    "at": 0.5,
+    "gain": 0.95
+   },
+   {
+    "sfx": "click",
+    "file": "maison_click",
+    "at": "hook:park",
+    "gain": 0.4
+   },
+   {
+    "sfx": "impact",
+    "file": "maison_clunk",
+    "at": "hook$+0.14",
+    "gain": 0.6
+   },
+   {
+    "sfx": "impact",
+    "file": "maison_clunk",
+    "at": "clunk:clunk",
+    "gain": 0.45
+   },
+   {
+    "sfx": "tick",
+    "file": "alt_tick_cc0_2",
+    "at": "clunk:make",
+    "gain": 0.35
+   },
+   {
+    "sfx": "tick",
+    "file": "alt_tick_cc0_2",
+    "at": "clunk:hard",
+    "gain": 0.35
+   },
+   {
+    "sfx": "whoosh",
+    "file": "maison_rewind",
+    "at": "retour:now",
+    "gain": 0.5
+   },
+   {
+    "sfx": "click",
+    "file": "maison_ratchet",
+    "at": "geste:parking-0.15",
+    "gain": 0.5
+   },
+   {
+    "sfx": "click",
+    "file": "maison_click",
+    "at": "geste:park",
+    "gain": 0.4
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_small_sweep",
+    "at": "resultat:instead-0.1",
+    "gain": 0.3
+   },
+   {
+    "sfx": "whoosh",
+    "file": "trans_small_sweep",
+    "at": "partage-0.1",
+    "gain": 0.25
+   }
+  ]
+ }
+}

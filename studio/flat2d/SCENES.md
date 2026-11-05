@@ -31,6 +31,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | suivre une voiture de nuit, ne pas la voir (feux arrière éteints, feux de jour à l'avant), la découvrir trop tard, freiner | `rear` | vue arrière de nuit, route en perspective, silhouette noire, feux arrière on/off, lueur des DRL devant, feux stop |
 | serrer un tour de trop, le filet du carter s'arrache, le bouchon tombe et l'huile part ; percer plus gros, tarauder, visser un insert à ressort, casser la languette, revisser le MÊME bouchon, resserrer : ça tient | `thread` | coupe verticale du carter d'huile (3/11, ép. 29) : bloc, carter crème avec l'huile, trou fileté en dents de scie, bouchon acier, clé, foret sombre, taraud doré, ressort orange (losanges dans les filets), bac au sol ; paramètres et repères dans schema.json |
 | caler dans l'eau, vouloir redémarrer, l'eau qui atteint la prise d'air, le démarreur qui l'aspire, l'eau qui ne se comprime pas, la bielle qui plie ; renoncer, feux de détresse, appeler | `hydrolock` | trois vues d'un même monde (4/11, ép. 31) : habitacle conducteur avec bouton START et crue derrière les vitres ; voiture arrêtée dans la rue inondée, capot en coupe (moteur, boîte à air, prise d'air basse) ; cylindre en coupe (conduit, soupapes, piston, bielle, vilebrequin, AIR / WATER) |
+| caler sur une pente, passer P puis lever le pied, la voiture recule et se pose sur le verrou (CLUNK), P dur à quitter, rembobiner, refaire : frein tenu, frein de stationnement, puis P | `parkpawl` | quatre vues d'un même monde (5/11, ép. 32) : rue en pente avec radio du verrou ; roue dentée de sortie + cliquet (verrou de stationnement) ; console (pare-brise, levier P R N D, frein à main, patte de UH) ; comparaison PARK FIRST / BRAKE FIRST |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
 | faire l'erreur et la subir : glisser et tomber, se faire noircir de fumée, éclabousser, projeter contre le siège, suer de panique, frimer puis se dégonfler ; regarder le spectateur, montrer, douter, envoyer | `personnage` | le héros muet plein cadre : raton laveur mécano « UH » (1/11), poses nommées + `actions` comiques, bulle « ? » / « ! » ; sur tout autre plan : `perso` DANS la scène (`in_scene`, à l'échelle du décor) ou en médaillon (voir §4) |
 | (fin) | `endcard` | carton noir « FOLLOW FOR MORE! » ou carte « REMEMBER » (`fin.type: "carte"`, ép. 12), ajouté par `fin`, jamais écrit à la main |
@@ -243,6 +244,22 @@ s 3,2 ; large y 760 s 0,9. Épreuve d'origine : `/mnt/project-files/videos/epreu
   flaque x 540 y 600-760 s 1,5-2,0 ; bielle x 560 y 880 s 1,8 ; tout x 540 y 860 s 1,05.
 Projection contre réalité : teinte `cold` + note « IF HE RESTARTS… » sur les plans de ce qui pourrait arriver, aucune teinte sur
 le retour à la décision.
+
+### `parkpawl` : P avant le frein de stationnement, le CLUNK (5/11, ép. 32)
+**Heures absolues** partagées par toutes les vues : `release_at` (pied levé, prise 1), `clunk_at` (défaut release + 0,35 : le
+cliquet reçoit la voiture), `rewind_at`/`rewind_dur` (◀◀), `take2`, `hold_at` (frein de stationnement tiré), `release2_at`
+(pied levé, prise 2 : rien ne bouge, anneau de frein arrière cyan). `view` :
+- `hill` : rue en pente de jour, voiture à `car_cx` (620) ; `roll` (52 px de recul + traînées), radio `xray` sur la boîte
+  (mini-verrou qui vire à l'orange sous la charge), flèche de poids, étoile CLUNK!, traînées + ◀◀ du rembobinage (`rw_x`/`rw_y`).
+- `pawl` : roue dentée (12 dents) et cliquet en grand, `gear_y` 1120, `hit_at` = secousse et point de contact orange ;
+  médaillon de contexte `inset_x`/`inset_y`.
+- `console` : pare-brise montrant la pente, témoin (P), levier dont les lettres P R N D sont à droite de la grille, `stuck_at`
+  (levier qui tremble sans sortir de P), frein à main (texte (P) à y −420), patte de UH qui suit les clés `hand` ;
+  médaillon verrou `inset_pawl_x`/`inset_pawl_y`.
+- `compare` : deux voitures sur la pente, PARK FIRST (orange, en haut) / BRAKE FIRST (cyan, `y2` −80 pour rester au-dessus
+  des sous-titres) ; `label1_y`/`label2_y`.
+Bruitages faits maison (`tools/sfx_maison.py`) : `maison_clunk`, `maison_ratchet`, `maison_rewind`, `maison_click`.
+Zone sûre : notes à y ≥ 325 ; caméras de la console testées par `qa_video.check_safezone` avant chaque rendu.
 
 ### `personnage` : le héros muet, raton laveur mécano « UH » (1/11 ; actions comiques 1/11 soir)
 h (1/11) : « on ajoutera un perso 2D pour créer un lien » ; puis (16:13Z, carte « Héros muet, gestes drôles ») : « soit il fait

@@ -74,10 +74,11 @@ python3 tools/lint_episode.py episodes/<id>             # 0 ALERTE avant la plan
 bash tools/planche.sh episodes/<id>                     # planche.png pour « ok planche »
 bash studio/produce.sh episodes/<id>                    # → exports/<id>/ (~4 min dans le cloud)
 python3 tools/qa_video.py episodes/<id>                 # 0 ALERTE avant « ok vidéo »
+python3 tools/sfx_maison.py                            # bruitages maison_* absents du pack (dans le pack son, hors git)
 python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
 ```
 
-Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md) (18 scènes au 3/11 : road, street jour/nuit, cutaway, graph, flow, pedal, wheel, top, steering, cabin, heater (voiture en coupe, chaleur moteur → chauffage → conducteur), station, rain, rear, brakefluid, phone, endcard, et `personnage` = héros muet raton laveur mécano qui fait l'erreur et la subit (`actions` comiques : glisse, fumée, éclaboussure, projection, sueur, fierté ratée), aussi `perso` dans la scène (`in_scene`) ou en médaillon sur tout plan (essai radical n° 1) ; sur toutes : miroir `flip`, roulis `r`, `tint`, `weather` ; sur street/road/station : `decor` = 12 arrière-plans selon le mood (SCENES.md §4 ter) ; au moins 4 plans nouveaux par épisode, contrôlés par `tools/plans_vus.py` dans le lint). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-5 livrées le 30/10 : outils + calage par la tournée Mac + brief v2 `studio/holo3d/BRIEF.md` ; reste : étape 6, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
+Détail du format `episode.json` : [studio/README.md](studio/README.md) ; format du découpage et bibliothèque de scènes : [studio/flat2d/SCENES.md](studio/flat2d/SCENES.md) (20 scènes au 5/11, dont hydrolock et parkpawl : road, street jour/nuit, cutaway, graph, flow, pedal, wheel, top, steering, cabin, heater (voiture en coupe, chaleur moteur → chauffage → conducteur), station, rain, rear, brakefluid, phone, endcard, et `personnage` = héros muet raton laveur mécano qui fait l'erreur et la subit (`actions` comiques : glisse, fumée, éclaboussure, projection, sueur, fierté ratée), aussi `perso` dans la scène (`in_scene`) ou en médaillon sur tout plan (essai radical n° 1) ; sur toutes : miroir `flip`, roulis `r`, `tint`, `weather` ; sur street/road/station : `decor` = 12 arrière-plans selon le mood (SCENES.md §4 ter) ; au moins 4 plans nouveaux par épisode, contrôlés par `tools/plans_vus.py` dans le lint). Chantier : [docs/chaine_fixe_plan_2026-10-30.md](docs/chaine_fixe_plan_2026-10-30.md) (étapes 1-5 livrées le 30/10 : outils + calage par la tournée Mac + brief v2 `studio/holo3d/BRIEF.md` ; reste : étape 6, ép. 11 par Opus 5.5). Métriques d'usine : `mesures/chaine.csv`. Routine quotidienne : [docs/routine_quotidienne.md](docs/routine_quotidienne.md).
 
 ## Produire une vidéo longue (chaîne FR)
 
@@ -121,6 +122,7 @@ Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie �
 | cloudflared (tunnel pour Instagram, Mac et GitHub Actions) | Apache 2.0 | oui |
 | Upload-Post (envoi YouTube) | service payant à l'usage, formule gratuite 10 envois/mois | oui |
 | Musique et bruitages | synthétisés par `studio/sound.py` | oui |
+| Bruitages « maison_ » (clunk, cliquet, rembobinage, clic) | synthétisés par `tools/sfx_maison.py` (numpy, propriété du projet) | oui, sans crédit |
 
 Exclus : Remotion (licence entreprise), XTTS, F5-TTS, Fish Audio, MiniMax H3 (non commerciaux ou interdits en UE/US).
 
