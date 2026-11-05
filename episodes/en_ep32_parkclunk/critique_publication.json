@@ -1,0 +1,34 @@
+{
+ "ok": false,
+ "note_sur_10": 9,
+ "resume": "Packaging très propre et conforme aux règles, avec un 'Good to know' pertinent qui anticipe parfaitement les réactions en commentaires.",
+ "non_examine": [
+  "rendu visuel de la vidéo",
+  "synchronisation de l'audio",
+  "animation 2D"
+ ],
+ "ecart_reference": "Les Shorts automobiles viraux utilisent souvent un autocollant de sondage ou une question visuelle incrustée directement sur l'image pour booster le taux d'interaction en commentaires dès la 1re seconde.",
+ "prevision": {
+  "pct_regarde": 54,
+  "partages_pm": 2.5
+ },
+ "p0": [
+  {
+   "plan": 0,
+   "probleme": "juge planche pas ok (aucun verdict/10) : pas de publication",
+   "correction": "corriger puis relancer le juge planche ; le juge publication passe en dernier",
+   "cible": "publication"
+  },
+  {
+   "plan": 0,
+   "probleme": "juge video pas ok (6/10) : pas de publication",
+   "correction": "corriger puis relancer le juge video ; le juge publication passe en dernier",
+   "cible": "publication"
+  }
+ ],
+ "p1": [],
+ "_meta": {
+  "modele": "gemini-3.5-flash",
+  "date": "2026-11-05T03:08:07Z"
+ }
+}
