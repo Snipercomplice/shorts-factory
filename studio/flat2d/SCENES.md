@@ -21,7 +21,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | appuyer, lâcher, pomper, sentir vibrer, la pédale qui s'enfonce jusqu'au plancher | `pedal` | bas d'habitacle (tableau de bord, tablier, tapis, accélérateur), jambe en jean, chaussure talon au sol sur la pédale de frein ; pied fantôme qui pompe ; vibration 15 Hz ; `sink_at` = au plancher |
 | tourner, se bloquer, serrer | `wheel` | roue + disque + étrier orange ; compteur « 15× PER SECOND » |
 | freiner devant un obstacle, s'écraser, contourner, comparer deux conduites | `top` | vue de dessus, 1 à 3 voies (lock / pump / abs), traces, impact |
-| braquer | `steering` | volant tenu à deux mains |
+| braquer ; airbag conducteur qui renvoie les bras au visage (mains 10-2) ou passe entre eux (9-3) | `steering` | volant tenu à deux mains, vu du conducteur |
 | s'asseoir pieds sur le tableau de bord, le choc, le sac qui sort, le sac qui renvoie les genoux au visage / reçoit la tête | `cabin` | habitacle de profil côté passager (siège, passager crème, tableau de bord, pare-brise) ; le sac sort du DESSUS du tableau de bord |
 | voir la chaleur passer du moteur au conducteur (durites, radiateur de chauffage, bouches), tourner le chauffage, couper l'A/C, s'arrêter, couper le moteur | `heater` | voiture de profil ouverte en coupe dans le désert (3/11, ép. 28) : habitacle avec siège libre, tableau de bord et commande, compartiment moteur, thermomètre ; paramètres et repères dans schema.json |
 | faire le plein, payer au compteur, le carburant qui vient de la cuve enterrée, la chaleur de l'après-midi | `station` | station-service en coupe : auvent, pompe à gauche, voiture crème, cuve orange sous le sol, pistolet et compteur $ |
@@ -353,6 +353,7 @@ cadrer `x 540-560 y 900-1300 s 1,0-1,35`. Bouge seul.
 
 ### `steering` : volant
 `turn` keys (degrés), `label`, `label_at`. Cadrer `x 540 y 900 s 1,0-1,1`. Statique : 2 clés caméra.
+Airbag conducteur (5/11, sujet `hands1002`) : `grip` `"9-3"` (défaut, mains à 9 h et 3 h) ou `"10-2"` (mains en haut, avant-bras en V devant le moyeu) ; `fire_at` (étincelle au moyeu, le sac crème sort du centre, le bord du volant reste visible), `fill_dur` (0,5 s), `hit_at` (à donner, ~0,25 s après `fire_at`) : en 10-2 le sac chasse mains et avant-bras vers le haut et vers la caméra, bande orange en haut + secousse ; en 9-3 les mains s'écartent à peine, le sac passe entre les bras. `face_label` (ex. « YOUR FACE ») sur la bande ; `face_at` l'affiche sans choc. Le volant ne tourne plus après `fire_at`. Écran partagé 10-2 / 9-3 : `split`.
 
 ### `cabin` : habitacle de profil, côté passager (ép. 11, airbag)
 `feet` keys (0 pieds au plancher, 1 pieds sur le tableau de bord), `crash_at` (secousse + corps projeté vers l'avant),
