@@ -1,0 +1,385 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// « 3 AM — The Mosquito Boss Fight » : comédie visuelle de 14 s, sans voix ni texte, hors moteur flat2d.
+// Scène autonome : window.draw(t) dessine l'image à l'instant t (s) ; window.DUR ; window.timeline() exporte
+// les événements sonores et la trajectoire du moustique (pour essais/moustique/son.py).
+// Rendu : node tools/rendu_html.mjs essais/moustique/scene.html sortie.mp4 --fps 30
+//
+// Déroulé (h, #121 commentaire 6671839184) :
+//  0,0-1,8  chambre de nuit, dormeur paisible, horloge à 3 h ; le moustique entre à 1,0 s et vient à l'oreille ; yeux ouverts d'un coup à 1,8
+//  2,2-3,7  la main monte en douce, frappe à 3,72 : le moustique esquive 0,1 s avant, SLAP sur la joue (secousse, étoiles)
+//  4,3-7,4  elle allume (4,85) : lumière chaude, silence, aucun moustique ; elle cherche partout, plisse les yeux, éteint (7,40)
+//  7,9-8,4  BZZZ plus fort, plongée à l'oreille, yeux énormes ; elle rallume (8,40)
+//  8,5-10,1 elle attrape la pantoufle par terre et la brandit, en chasse
+// 10,7-12,5 la caméra glisse vers l'interrupteur : le moustique y est posé, se tourne vers nous, lève une patte et bascule l'interrupteur : noir
+// 12,5-14,0 BZZZ, yeux blancs dans le noir, elle s'effondre sur l'oreiller ; le moustique repart au loin → boucle sur le début
+const W=1080,H=1920,DUR=14.0; window.DUR=DUR;
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,u)=>a+(b-a)*u, seg=(t,a,b)=>cl((t-a)/(b-a));
+const ei=u=>u*u, eo=u=>1-(1-u)*(1-u), eio=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+const eback=u=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const TAU=Math.PI*2;
+
+// ---- minutage (s)
+const T={buzzIn:1.0, eyes:1.8, handUp:2.2, land:3.25, handHover:3.5, dodge:3.62, slap:3.72, slapEnd:4.0,
+ reach1:4.3, on1:4.85, sitEnd:5.4, squint:7.0, reachOff:7.1, off1:7.40,
+ dive1:7.90, huge:7.95, on2:8.40, grabDown:8.5, grabBottom:9.0, grabUp:9.6, raised:10.1,
+ zoom0:10.7, zoom1:11.7, turn:11.8, leg:12.0, push0:12.22, off2:12.55, dive2:12.75, flop0:13.2, flop1:13.65, end:14.0};
+const lightOn=t=>(t>=T.on1&&t<T.off1)||(t>=T.on2&&t<T.off2);
+const trillOn=t=>(t>=3.8&&t<4.3)||(t>=12.8&&t<13.3);
+const SW={x:800,y:830};            // interrupteur mural (au-dessus de la tête de lit, hors bande droite : x < 850 et y < 900)
+const SLIP={x:70,y:1610};          // pantoufle par terre, à gauche du lit
+
+// ---- palettes jour (lumière allumée) / nuit (clair de lune, lisible sur téléphone)
+const DAY={wall1:'#F6EAD3',wall2:'#E9D5B2',floor:'#B5865C',floor2:'#9A6B45',board:'#8E5B2C',board2:'#A97339',pillow:'#FFFFFF',pillow2:'#E6E6EF',
+ sheet:'#F4F4F8',blanket:'#3F6FA8',blanket2:'#5A8CC8',skin:'#F3CBA4',skin2:'#DFAE86',hair:'#2B1D16',sleeve:'#E8705E',sleeve2:'#FFF4E4',
+ plate:'#FFFFFF',plate2:'#C9C9D2',toggle:'#F4F4F6',toggle2:'#A9A9B4',clock:'#FFFFFF',clockRim:'#4A2F1B',hand:'#222222',stand:'#8E5B2C',stand2:'#6E4420',
+ slipper:'#D2505E',slipper2:'#F7E9E6',frame:'#5B3A21',glass:'#0B1430',water:'#8FC6F0',eye:'#FFFFFF',pupil:'#1A1A1A',mouth:'#7A2E2E',mosq:'#262626',mosqRim:'rgba(0,0,0,0)',trail:'rgba(60,60,70,0.28)',wing:'rgba(120,120,130,0.45)'};
+const NIGHT={wall1:'#2A3A5C',wall2:'#1C2844',floor:'#2A2440',floor2:'#1F1B31',board:'#3C3353',board2:'#4A3F66',pillow:'#BCC6DE',pillow2:'#9EA9C4',
+ sheet:'#AEB8D2',blanket:'#2E4D7C',blanket2:'#3A5E92',skin:'#B9A196',skin2:'#9E867E',hair:'#15111C',sleeve:'#7E4C59',sleeve2:'#BDB0AA',
+ plate:'#A3ACC0',plate2:'#737C92',toggle:'#B6BED0',toggle2:'#7E869C',clock:'#9CA7C2',clockRim:'#2A2338',hand:'#141926',stand:'#3C3353',stand2:'#2B2440',
+ slipper:'#7F3E4E',slipper2:'#A89297',frame:'#2A2338',glass:'#0B1430',water:'#6E8BB5',eye:'#FFFFFF',pupil:'#15151C',mouth:'#5A2A32',mosq:'#1E1E26',mosqRim:'rgba(225,235,255,0.95)',trail:'rgba(210,222,250,0.5)',wing:'rgba(210,220,245,0.55)'};
+
+// ---- caméra : identité, sauf le glissement vers l'interrupteur (10,7-11,7 s, tenu jusqu'à 12,5) et la secousse de la gifle
+function cam(t){
+  let fx=W/2,fy=H/2,s=1,dx=0,dy=0;
+  if(t>=T.zoom0&&t<T.off2+0.25){const u=eio(seg(t,T.zoom0,T.zoom1)); fx=lerp(W/2,SW.x,u); fy=lerp(H/2,SW.y+10,u); s=lerp(1,4.2,u);}
+  if(t>=T.slap&&t<T.slap+0.16){const k=Math.pow(1-seg(t,T.slap,T.slap+0.16),1.5); dx=Math.sin(t*190)*16*k; dy=Math.cos(t*160)*11*k;}
+  if(t>=T.flop1&&t<T.flop1+0.14){const k=1-seg(t,T.flop1,T.flop1+0.14); dy=Math.sin(t*130)*9*k;}
+  return {fx,fy,s,dx,dy};
+}
+
+// ---- pose du personnage
+function sitAmt(t){
+  if(t<T.on1) return 0;
+  if(t<T.flop0) return eo(seg(t,T.on1,T.sitEnd));
+  return 1-ei(seg(t,T.flop0,T.flop1));
+}
+function keyed(t,keys,dur,init){ let v=init; for(let i=0;i<keys.length;i++){const [kt,kv]=keys[i]; if(t<kt)break; const prev=i?keys[i-1][1]:init; v=lerp(prev,kv,eio(seg(t,kt,kt+dur)));} return v; }
+const headShift=t=>keyed(t,[[5.4,-95],[5.95,95],[6.5,0],[10.1,-70],[10.55,70],[11.0,0],[T.flop0,0]],0.3,0);   // balayage du regard
+const lookUp=t=>keyed(t,[[6.5,1],[7.0,0]],0.25,0);
+function headPos(t){ const sit=sitAmt(t); return {x:540+headShift(t)*(0.4+0.6*sit), y:1150-290*sit+(t<T.eyes?Math.sin(TAU*0.3*t+0.6)*4:0)}; }
+function breathe(t){ return t<T.eyes? Math.sin(TAU*0.3*t)*13 : 0; }
+
+// ---- moustique : {x,y,mode:'hide'|'fly'|'perch',spd,face}
+function wob(tt,f1,f2,a1,a2,ph){ return {x:a1*Math.sin(TAU*f1*tt+ph)+a2*Math.sin(TAU*f2*1.7*tt+1.3), y:a1*Math.cos(TAU*f1*0.8*tt+ph)+a2*Math.sin(TAU*f2*tt+0.4)}; }
+function earPos(t){ const hp=headPos(t); return {x:hp.x+136,y:hp.y-30}; }
+function cheekPt(t){ const hp=headPos(t); return {x:hp.x+98,y:hp.y+30}; }
+function hover(tt){ const e=earPos(tt), w=wob(tt,0.9,3.3,56,16,0.7); return {x:e.x+30+w.x,y:e.y-20+w.y}; }
+function taunt(tt){ const hp=headPos(tt); const z=trillOn(tt)?14*Math.sin(TAU*12*tt):0; return {x:hp.x+30+100*Math.cos(TAU*1.3*tt)+z,y:hp.y-270+70*Math.sin(TAU*1.3*tt)+z*0.6}; }
+function tight(tt){ const e=earPos(tt); const z=trillOn(tt)?12*Math.sin(TAU*12*tt):0; return {x:e.x+24+34*Math.cos(TAU*1.7*tt)+z,y:e.y-26+26*Math.sin(TAU*1.7*tt*1.3)+z}; }
+const PERCH={x:SW.x+1,y:SW.y-40};
+function mosq(t){
+  if(t<T.buzzIn) return {mode:'hide',x:-120,y:960,spd:0};
+  if(t<1.9){ const u=eio(seg(t,T.buzzIn,1.9)); const w=wob(t,0.9,3.2,30,12,0), h=hover(1.9); return {mode:'fly',x:lerp(-60,h.x,u)+w.x*(1-u*0.6),y:lerp(940,h.y,u)+w.y,spd:0.6}; }
+  if(t<T.land){ const h=hover(t); return {mode:'fly',x:h.x,y:h.y,spd:0.35}; }
+  if(t<T.land+0.14){ const a=hover(T.land), c=cheekPt(t), u=eio(seg(t,T.land,T.land+0.14)); return {mode:'fly',x:lerp(a.x,c.x,u),y:lerp(a.y,c.y,u),spd:0.5}; }
+  if(t<T.dodge){ const c=cheekPt(t); return {mode:'land',x:c.x,y:c.y,spd:0}; }
+  if(t<T.dodge+0.12){ const a=cheekPt(T.dodge), u=eo(seg(t,T.dodge,T.dodge+0.12)); return {mode:'fly',x:lerp(a.x,a.x-180,u),y:lerp(a.y,a.y-250,u),spd:1.0}; }
+  if(t<T.on1){ const a=hover(T.dodge), b=taunt(t), u=eio(seg(t,T.dodge+0.12,T.dodge+0.5)); return {mode:'fly',x:lerp(a.x-180,b.x,u),y:lerp(a.y-250,b.y,u),spd:0.5}; }
+  if(t<T.dive1) return {mode:'hide',x:-120,y:960,spd:0};
+  if(t<T.dive1+0.25){ const hp=headPos(t), b=tight(T.dive1+0.25), u=eio(seg(t,T.dive1,T.dive1+0.25)); return {mode:'fly',x:lerp(hp.x+420,b.x,u),y:lerp(hp.y-460,b.y,u),spd:1.0}; }
+  if(t<T.on2){ const b=tight(t); return {mode:'fly',x:b.x,y:b.y,spd:0.55}; }
+  if(t<T.off2){ const push=seg(t,T.push0,T.off2); return {mode:'perch',x:PERCH.x,y:PERCH.y+30*eio(push),spd:0,face:t>=T.turn?1:0,leg:seg(t,T.leg,T.leg+0.2),push}; }
+  if(t<T.dive2+0.05){ const b=tight(T.dive2+0.05), u=eio(seg(t,T.off2,T.dive2+0.05)); return {mode:'fly',x:lerp(PERCH.x,b.x,u),y:lerp(PERCH.y,b.y,u),spd:1.0}; }
+  if(t<13.4){ const b=tight(t); return {mode:'fly',x:b.x,y:b.y,spd:0.55}; }
+  { const a=tight(13.4), hp=headPos(t), u=ei(seg(t,13.4,T.end)); return {mode:'fly',x:lerp(a.x,-90,u),y:lerp(a.y,hp.y-320,u),spd:0.7,far:u}; }
+}
+window.mosq=mosq;
+
+// ---- mains : null = cachée sous la couverture
+function hand(t,side){ // side 'R' = bras côté droit de l'écran (gifle, interrupteur) ; 'L' = côté gauche (pantoufle)
+  const hp=headPos(t), hx=hp.x, hy=hp.y, e=earPos(t);
+  const tr=(a,f)=>a*Math.sin(t*f);
+  if(side==='R'){
+    const rest={x:hx+250,y:hy+330}, sw={x:SW.x-14,y:SW.y+6}, cheek={x:hx+96,y:hy+40};
+    if(t<T.handUp) return null;
+    if(t<T.handHover){ const u=eio(seg(t,T.handUp,T.handHover)); return {x:lerp(hx+300,e.x+100,u)+tr(3,40),y:lerp(hy+230,e.y-80,u)+tr(3,33)}; }
+    if(t<T.dodge){ const u=eio(seg(t,T.handHover,T.dodge)); return {x:e.x+100+40*u,y:e.y-80-34*u}; }   // armé au-dessus de la joue
+    if(t<T.slap){ const u=ei(seg(t,T.dodge,T.slap)); return {x:lerp(e.x+140,cheek.x,u),y:lerp(e.y-114,cheek.y,u)}; }
+    if(t<T.slapEnd) return {x:cheek.x-6,y:cheek.y+4,press:1};
+    if(t<T.reach1){ const u=eo(seg(t,T.slapEnd,T.reach1)); return {x:lerp(cheek.x,hx+240,u)+tr(4,70),y:lerp(cheek.y,hy-70,u)+tr(4,61)}; }
+    if(t<T.on1){ const u=eio(seg(t,T.reach1,T.on1)); return {x:lerp(hx+240,sw.x,u),y:lerp(hy-70,sw.y,u)}; }
+    if(t<T.sitEnd){ const u=eio(seg(t,T.on1,T.sitEnd)); return {x:lerp(sw.x,rest.x,u),y:lerp(sw.y,rest.y,u)}; }
+    if(t<5.6) return {x:rest.x+tr(2,5),y:rest.y+tr(2,4)};
+    if(t<5.85){ const u=eio(seg(t,5.6,5.85)); return {x:lerp(rest.x,hx+118,u),y:lerp(rest.y,hy-150,u)}; }
+    if(t<6.45) return {x:hx+118+8*Math.sin(TAU*7*t),y:hy-150+6*Math.cos(TAU*7*t),scratch:1};
+    if(t<6.6){ const u=eio(seg(t,6.45,6.6)); return {x:lerp(hx+118,hx+300,u),y:lerp(hy-150,hy-20,u)}; }
+    if(t<T.reachOff){ const u=eio(seg(t,6.6,6.85)); return {x:lerp(hx+300,rest.x,u),y:lerp(hy-20,rest.y,u)}; }
+    if(t<T.off1){ const u=eio(seg(t,T.reachOff,T.off1)); return {x:lerp(rest.x,sw.x,u),y:lerp(rest.y,sw.y,u)}; }
+    if(t<T.dive1){ const u=eio(seg(t,T.off1,T.off1+0.45)); return {x:lerp(sw.x,rest.x,u),y:lerp(sw.y,rest.y,u)}; }
+    if(t<T.on2){ const u=ei(seg(t,T.huge,T.on2)); return {x:lerp(rest.x,sw.x,u),y:lerp(rest.y,sw.y,u)}; }
+    if(t<T.on2+0.3){ const u=eio(seg(t,T.on2,T.on2+0.3)); return {x:lerp(sw.x,rest.x-40,u),y:lerp(sw.y,rest.y,u)}; }
+    if(t<T.flop0) return {x:rest.x-40+tr(3,9),y:rest.y+tr(3,7),fist:1};
+    { const u=eio(seg(t,T.flop0,T.flop1)); return {x:lerp(rest.x-40,hx+330,u),y:lerp(rest.y,hy+440,u),fist:1}; }
+  } else {
+    const rest={x:hx-250,y:hy+330}, cock={x:hx-250,y:hy-330};
+    if(t<T.grabDown) return null;
+    if(t<T.grabBottom){ const u=ei(seg(t,T.grabDown,T.grabBottom)); return {x:lerp(hx-280,SLIP.x+12,u),y:lerp(hy+330,SLIP.y-10,u)}; }
+    if(t<T.grabBottom+0.15) return {x:SLIP.x+12,y:SLIP.y-10+8*Math.sin(TAU*3*(t-T.grabBottom)),slip:1};
+    if(t<T.grabUp){ const u=eo(seg(t,T.grabBottom+0.15,T.grabUp)); return {x:lerp(SLIP.x+12,hx-300,u),y:lerp(SLIP.y-10,hy-250,u),slip:1,ang:lerp(0.2,-0.9,u)}; }
+    if(t<T.raised){ const u=eback(seg(t,T.grabUp,T.raised)); return {x:lerp(hx-300,cock.x,u),y:lerp(hy-250,cock.y,u),slip:1,ang:lerp(-0.9,-1.0,u)}; }
+    if(t<T.flop0) return {x:cock.x+tr(3,10),y:cock.y+tr(3,8),slip:1,ang:-1.0+0.05*Math.sin(t*10)};
+    if(t<T.flop1){ const u=ei(seg(t,T.flop0,T.flop1)); return {x:lerp(cock.x,hx-200,u),y:lerp(cock.y,hy+280,u),slip:1,ang:lerp(-1.0,0.3,u)}; }
+    return {x:hx-200,y:hy+280,slip:1,ang:0.3};
+  }
+}
+
+// ---- visage : état par instant
+function face(t){
+  const m=mosq(t);
+  let open=1, brow=0, mouth='flat', squeeze=0, look=null, cheek=t>=T.slap?Math.max(0.35,0.85-0.25*(t-T.slap)):0;
+  if(t<T.eyes){ open=0; mouth='smile'; }
+  else if(t<2.1){ open=1.35; mouth='o'; }
+  else if(t<T.dodge){ open=1.0; brow=0.35; look=m; }
+  else if(t<T.slap){ open=1.1; brow=0.7; mouth='grit'; look=m; }
+  else if(t<T.slapEnd){ squeeze=1; mouth='open'; }
+  else if(t<T.on1){ open=0.95; brow=1; mouth='grit'; look=m; }
+  else if(t<T.squint){ open=1.0; brow=0.8; mouth='flat'; }
+  else if(t<T.off1){ open=lerp(1.0,0.5,seg(t,T.squint,T.squint+0.15)); brow=1; mouth='flat'; }
+  else if(t<T.huge){ open=0.6; brow=0.6; mouth='flat'; }
+  else if(t<T.on2){ open=1.4; brow=-0.4; mouth='o'; }
+  else if(t<T.off2){ open=0.7; brow=1; mouth='grit'; }
+  else if(t<T.flop0){ open=1.4; brow=-0.4; mouth='o'; }
+  else { open=lerp(1.0,0,eio(seg(t,T.flop0,T.flop1))); mouth=t>T.flop1-0.1?'sad':'flat'; brow=-0.3; }
+  return {open,brow,mouth,squeeze,look,cheek};
+}
+
+// ---- dessin
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function circ(x,y,r){ ctx.beginPath(); ctx.arc(x,y,r,0,TAU); ctx.closePath(); }
+function ell(x,y,rx,ry,rot=0){ ctx.beginPath(); ctx.ellipse(x,y,rx,ry,rot,0,TAU); ctx.closePath(); }
+
+function drawRoom(t,P,L){
+  const g=ctx.createLinearGradient(0,0,0,1500); g.addColorStop(0,P.wall1); g.addColorStop(1,P.wall2);
+  ctx.fillStyle=g; ctx.fillRect(-2000,-2000,5000,3500);
+  // plinthe et sol en perspective
+  ctx.fillStyle=P.floor; ctx.fillRect(-2000,1500,5000,2500);
+  ctx.strokeStyle=P.floor2; ctx.lineWidth=4;
+  for(let i=-6;i<=6;i++){ ctx.beginPath(); ctx.moveTo(540+i*95,1500); ctx.lineTo(540+i*260,1920); ctx.stroke(); }
+  ctx.fillStyle=P.board2; ctx.fillRect(-2000,1488,5000,14);
+  // fenêtre (nuit dehors, toujours)
+  ctx.fillStyle=P.frame; rr(78,288,364,444,10); ctx.fill();
+  ctx.fillStyle=P.glass; ctx.fillRect(96,306,328,408);
+  // étoiles et lune
+  ctx.fillStyle='#F7F2DA';
+  [[150,350],[380,330],[200,520],[330,600],[395,470],[120,650]].forEach(([x,y],i)=>{ circ(x,y,2.5+((i*7)%3)); ctx.fill(); });
+  circ(300,420,56); ctx.fill(); ctx.fillStyle=P.glass; circ(322,406,46); ctx.fill();
+  ctx.fillStyle=P.frame; ctx.fillRect(254,306,12,408); ctx.fillRect(96,504,328,12);
+  // horloge à 3 h : aiguilles seulement, trotteuse qui saute chaque seconde
+  const cx=830,cy=420,R=95;
+  ctx.fillStyle=P.clockRim; circ(cx,cy,R+12); ctx.fill(); ctx.fillStyle=P.clock; circ(cx,cy,R); ctx.fill();
+  ctx.strokeStyle=P.hand; ctx.lineCap='round';
+  for(let i=0;i<12;i++){ const a=i*TAU/12; ctx.lineWidth=i%3?3:6; ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*(R-8),cy+Math.sin(a)*(R-8)); ctx.lineTo(cx+Math.cos(a)*(R-(i%3?18:26)),cy+Math.sin(a)*(R-(i%3?18:26))); ctx.stroke(); }
+  ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx,cy-70); ctx.stroke();           // minutes sur 12
+  ctx.lineWidth=11; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+50,cy); ctx.stroke();          // heures sur 3
+  const sa=-Math.PI/2+Math.floor(t)*TAU/60; ctx.strokeStyle='#D9463F'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(sa)*78,cy+Math.sin(sa)*78); ctx.stroke();
+  ctx.fillStyle=P.hand; circ(cx,cy,7); ctx.fill();
+  // table de nuit à droite + verre d'eau
+  ctx.fillStyle=P.stand; rr(876,1262,170,230,8); ctx.fill(); ctx.fillStyle=P.stand2; ctx.fillRect(876,1262,170,16); ctx.fillRect(900,1330,122,6);
+  ctx.fillStyle=P.plate2; rr(930,1190,46,74,6); ctx.fill(); ctx.fillStyle=P.water; ctx.fillRect(934,1212,38,48);
+  // clair de lune : trapèze posé sur le mur et le lit (nuit seulement)
+  if(!L){ ctx.fillStyle='rgba(205,222,255,0.085)'; ctx.beginPath(); ctx.moveTo(96,714); ctx.lineTo(424,714); ctx.lineTo(820,1500); ctx.lineTo(-140,1500); ctx.closePath(); ctx.fill(); }
+}
+
+function drawSwitch(t,P,L,m){
+  const push=(m.mode==='perch')?m.push:0;
+  const tog=L?push:1;                                   // 0 = allumé (levier en haut), 1 = éteint (levier en bas)
+  ctx.fillStyle=P.plate2; rr(SW.x-37,SW.y-57,74,114,9); ctx.fill();
+  ctx.fillStyle=P.plate; rr(SW.x-33,SW.y-53,66,106,8); ctx.fill();
+  ctx.fillStyle=P.toggle2; rr(SW.x-12,SW.y-30,24,60,4); ctx.fill();          // logement du levier
+  const ty=lerp(-22,22,eio(tog));                                              // course du levier
+  ctx.fillStyle=P.toggle2; rr(SW.x-10,SW.y-14+ty+4,20,28,5); ctx.fill();
+  ctx.fillStyle=P.toggle; rr(SW.x-10,SW.y-14+ty,20,28,5); ctx.fill();
+  ctx.fillStyle=L?'#F2A33A':P.plate2; rr(SW.x-6,SW.y-10+ty,12,6,2); ctx.fill(); // témoin ambre quand c'est allumé
+  ctx.fillStyle=P.plate2; circ(SW.x,SW.y-46,3); ctx.fill(); circ(SW.x,SW.y+46,3); ctx.fill();
+}
+
+function drawBed(t,P){
+  // tête de lit
+  ctx.fillStyle=P.board; rr(216,976,648,170,18); ctx.fill();
+  ctx.strokeStyle=P.board2; ctx.lineWidth=10; rr(250,1004,580,120,12); ctx.stroke();
+  // matelas en trapèze (drap) puis oreiller
+  ctx.fillStyle=P.sheet; ctx.beginPath(); ctx.moveTo(190,1150); ctx.lineTo(890,1150); ctx.lineTo(1050,1920); ctx.lineTo(30,1920); ctx.closePath(); ctx.fill();
+  ctx.fillStyle=P.pillow2; rr(266,1066,548,232,70); ctx.fill(); ctx.fillStyle=P.pillow; rr(280,1050,520,230,70); ctx.fill();
+}
+
+function drawBlanket(t,P){
+  const sit=sitAmt(t), top=1250+250*sit+breathe(t);
+  ctx.fillStyle=P.blanket; ctx.beginPath(); ctx.moveTo(150,top+30);
+  ctx.quadraticCurveTo(300,top-30,540,top); ctx.quadraticCurveTo(780,top+30,930,top-10);
+  ctx.lineTo(1050,1920); ctx.lineTo(30,1920); ctx.closePath(); ctx.fill();
+  // repli clair en haut
+  ctx.fillStyle=P.blanket2; ctx.beginPath(); ctx.moveTo(150,top+30); ctx.quadraticCurveTo(300,top-30,540,top); ctx.quadraticCurveTo(780,top+30,930,top-10);
+  ctx.lineTo(936,top+70); ctx.quadraticCurveTo(780,top+100,540,top+70); ctx.quadraticCurveTo(300,top+40,150,top+100); ctx.closePath(); ctx.fill();
+  // bosse du corps allongé
+  if(sit<1){ ctx.fillStyle=P.blanket2; ctx.globalAlpha=0.35*(1-sit); ell(560,top+330,270,170); ctx.fill(); ctx.globalAlpha=1; }
+}
+
+function drawSlipper(x,y,ang,P){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+  ctx.fillStyle=P.slipper2; rr(-84,-24,168,52,26); ctx.fill();                       // semelle claire
+  ctx.fillStyle=P.slipper; ctx.beginPath(); ctx.moveTo(-70,-20); ctx.quadraticCurveTo(-10,-58,56,-30); ctx.quadraticCurveTo(80,-14,56,10); ctx.lineTo(-70,10); ctx.closePath(); ctx.fill(); // empeigne
+  ctx.fillStyle=P.hair; ctx.globalAlpha=0.55; ell(-40,-6,26,12); ctx.fill(); ctx.globalAlpha=1;   // ouverture du talon
+  ctx.fillStyle=P.slipper2; ell(30,-24,22,9,-0.3); ctx.fill();                                  // pompon
+  ctx.restore();
+}
+
+function drawArm(S,Hd,P,side,slipAng){
+  // coude par géométrie simple : bras de 2 × 195 px, coude poussé vers l'extérieur
+  const dx=Hd.x-S.x, dy=Hd.y-S.y, d=Math.hypot(dx,dy), L1=195;
+  const h=Math.sqrt(Math.max(0,L1*L1-(d/2)*(d/2)))*(d>2*L1?0:1);
+  const nx=-dy/(d||1), ny=dx/(d||1), sgn=side==='R'?1:-1;
+  const E={x:(S.x+Hd.x)/2+nx*h*sgn*(side==='R'?-1:-1),y:(S.y+Hd.y)/2+ny*h*sgn*(side==='R'?-1:-1)};
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.strokeStyle=P.sleeve; ctx.lineWidth=58; ctx.beginPath(); ctx.moveTo(S.x,S.y); ctx.lineTo(E.x,E.y); ctx.lineTo(Hd.x,Hd.y); ctx.stroke();
+  // poignet (revers clair) + main
+  { const fx=Hd.x-E.x, fy=Hd.y-E.y, fd=Math.hypot(fx,fy)||1, cx=Hd.x-fx/fd*40, cy=Hd.y-fy/fd*40; ctx.strokeStyle=P.sleeve2; ctx.lineWidth=14; ctx.beginPath(); ctx.moveTo(cx+(-fy/fd)*29,cy+(fx/fd)*29); ctx.lineTo(cx-(-fy/fd)*29,cy-(fx/fd)*29); ctx.stroke(); }
+  ctx.fillStyle=P.skin; circ(Hd.x,Hd.y,44); ctx.fill();
+  ctx.fillStyle=P.skin2; circ(Hd.x+10*sgn,Hd.y+10,22); ctx.fill();
+  if(slipAng!==undefined) drawSlipper(Hd.x-30*sgn,Hd.y-30,slipAng,P);
+}
+
+function drawPerson(t,P,L){
+  const sit=sitAmt(t), hp=headPos(t), hx=hp.x, hy=hp.y, f=face(t);
+  // torse (visible assise) : pyjama rayé
+  if(sit>0.02){
+    ctx.fillStyle=P.sleeve; ctx.beginPath(); ctx.moveTo(hx-200,hy+150); ctx.lineTo(hx+200,hy+150); ctx.lineTo(hx+230,1560); ctx.lineTo(hx-230,1560); ctx.closePath(); ctx.fill();
+    ctx.fillStyle=P.sleeve2; ctx.globalAlpha=0.85; for(let i=-2;i<=2;i++){ ctx.fillRect(hx+i*78-12,hy+150,24,1560-hy-150); } ctx.globalAlpha=1;
+    ctx.fillStyle=P.skin; ctx.fillRect(hx-44,hy+120,88,60);
+  }
+  // tête : écrasement et recul à la gifle
+  let sx=1,sy=1,rot=sit?0:-0.08,ox=0;
+  if(t>=T.slap&&t<T.slap+0.32){ const u=seg(t,T.slap,T.slap+0.32), k=(1-u)*(1-u); sx=1+0.16*k; sy=1-0.13*k; rot=-0.18*k; ox=-34*k; }
+  ctx.save(); ctx.translate(hx+ox,hy); ctx.rotate(rot); ctx.scale(sx,sy);
+  // cheveux derrière, oreilles, visage
+  ctx.fillStyle=P.hair; circ(0,-20,156); ctx.fill();
+  ctx.fillStyle=P.skin2; circ(-150,-6,30); ctx.fill(); circ(150,-6,30); ctx.fill();
+  ctx.fillStyle=P.skin; circ(0,0,150); ctx.fill();
+  ctx.fillStyle=P.hair; ctx.beginPath(); ctx.arc(0,-6,152,Math.PI*1.02,Math.PI*1.98); ctx.quadraticCurveTo(60,-120,0,-92); ctx.quadraticCurveTo(-70,-130,-150,-30); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(40,-150); ctx.quadraticCurveTo(90,-230,120,-170); ctx.quadraticCurveTo(80,-170,60,-140); ctx.closePath(); ctx.fill();
+  // joue giflée
+  if(f.cheek>0){ ctx.fillStyle='rgba(224,83,79,'+(f.cheek*0.75).toFixed(2)+')'; circ(78,44,46); ctx.fill(); }
+  // yeux
+  const ey=[-58,58], eyy=-22;
+  for(const ex of ey){
+    if(f.squeeze){ ctx.strokeStyle=P.hair; ctx.lineWidth=9; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(ex-30,eyy-16); ctx.lineTo(ex,eyy); ctx.lineTo(ex-30,eyy+16); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ex+30,eyy-16); ctx.lineTo(ex,eyy); ctx.lineTo(ex+30,eyy+16); ctx.stroke(); continue; }
+    if(f.open<=0.02){ ctx.strokeStyle=P.hair; ctx.lineWidth=8; ctx.lineCap='round'; ctx.beginPath(); ctx.arc(ex,eyy-6,30,Math.PI*0.15,Math.PI*0.85); ctx.stroke(); continue; }
+    const ry=38*f.open, rx=38*Math.min(1.15,0.85+0.3*f.open);
+    ctx.fillStyle=P.eye; ell(ex,eyy,rx,ry); ctx.fill();
+    // pupille : suit le moustique, ou le balayage du regard
+    let px=0,py=0;
+    if(f.look&&(f.look.mode==='fly'||f.look.mode==='land')){ const dx=f.look.x-(hx+ex), dy=f.look.y-(hy+eyy), d=Math.hypot(dx,dy)||1, k=Math.min(17,d*0.12); px=dx/d*k; py=dy/d*k; }
+    else { px=headShift(t)*0.3; py=-16*lookUp(t)+ (f.open>1.3?0:4); }
+    const pr=f.open>1.3?11:15*Math.min(1,f.open+0.3);
+    ctx.fillStyle=P.pupil; circ(ex+px,eyy+py,pr); ctx.fill();
+    ctx.fillStyle='#FFFFFF'; circ(ex+px-4,eyy+py-5,4); ctx.fill();
+    // paupière supérieure quand les yeux se ferment à moitié
+    if(f.open<0.95){ ctx.fillStyle=P.skin; ctx.beginPath(); ctx.ellipse(ex,eyy-ry-2+ (0.95-f.open)*0, rx+2, ry*(1-f.open)+8, 0,0,Math.PI,true); ctx.fill(); }
+  }
+  // sourcils
+  const b=f.brow; ctx.strokeStyle=P.hair; ctx.lineWidth=11; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(-96,-78-8*b); ctx.lineTo(-24,-78+22*b); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(96,-78-8*b); ctx.lineTo(24,-78+22*b); ctx.stroke();
+  // nez
+  ctx.strokeStyle=P.skin2; ctx.lineWidth=7; ctx.beginPath(); ctx.arc(0,26,16,Math.PI*0.1,Math.PI*0.9); ctx.stroke();
+  // bouche
+  ctx.strokeStyle=P.mouth; ctx.fillStyle=P.mouth; ctx.lineWidth=9;
+  if(f.mouth==='smile'){ ctx.beginPath(); ctx.arc(0,52,30,Math.PI*0.15,Math.PI*0.85); ctx.stroke(); }
+  else if(f.mouth==='o'){ ell(0,70,22,28); ctx.fill(); }
+  else if(f.mouth==='open'){ ell(0,76,34,40); ctx.fill(); ctx.fillStyle='#FFFFFF'; ctx.fillRect(-26,46,52,12); }
+  else if(f.mouth==='grit'){ rr(-40,56,80,30,8); ctx.fill(); ctx.fillStyle='#FFFFFF'; rr(-34,61,68,18,4); ctx.fill(); ctx.strokeStyle=P.mouth; ctx.lineWidth=3; for(let i=-2;i<=2;i++){ ctx.beginPath(); ctx.moveTo(i*14,61); ctx.lineTo(i*14,79); ctx.stroke(); } }
+  else if(f.mouth==='sad'){ ctx.beginPath(); ctx.arc(0,92,30,Math.PI*1.15,Math.PI*1.85); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.moveTo(-26,66); ctx.lineTo(26,66); ctx.stroke(); }
+  ctx.restore();
+}
+
+function drawMosquito(t,P,L,m){
+  if(m.mode==='hide') return;
+  const sc=m.mode==='fly'?2.4:(m.mode==='land'?1.9:2.2);
+  if(m.mode==='fly'){
+    // traînée
+    for(let k=1;k<=8;k++){ const q=mosq(t-k*0.018); if(q.mode!=='fly')break; ctx.fillStyle=P.trail; ctx.globalAlpha=1-k/9; circ(q.x,q.y,6-k*0.45); ctx.fill(); }
+    ctx.globalAlpha=1;
+    const q=mosq(t-0.02), vx=m.x-q.x, vy=m.y-q.y, ang=Math.atan2(vy,vx);
+    ctx.save(); ctx.translate(m.x,m.y); ctx.rotate(ang); ctx.scale(sc,sc);
+    if(m.far){ ctx.globalAlpha=1-m.far*0.9; }
+    // ailes floues (battement)
+    ctx.fillStyle=P.wing; const fl=Math.sin(t*300)*0.5;
+    for(const o of [-0.6+fl,-0.3+fl,0.1+fl]){ ell(-2,-6,13,4,-0.9+o); ctx.fill(); ell(-2,6,13,4,0.9-o); ctx.fill(); }
+    // pattes
+    ctx.strokeStyle=P.mosq; ctx.lineWidth=1.4; ctx.lineCap='round';
+    for(const [x0,a] of [[-6,2.4],[0,2.0],[6,1.6],[-6,-2.4],[0,-2.0],[6,-1.6]]){ ctx.beginPath(); ctx.moveTo(x0,0); ctx.lineTo(x0+Math.cos(a)*9,Math.sin(a)*9); ctx.lineTo(x0+Math.cos(a)*9+Math.cos(a-0.9*Math.sign(a))*8,Math.sin(a)*9+Math.sin(a-0.9*Math.sign(a))*8); ctx.stroke(); }
+    // corps, tête, trompe (liseré clair la nuit pour rester lisible)
+    ctx.strokeStyle=P.mosqRim; ctx.lineWidth=2.2; ell(-6,0,12,4); ctx.stroke(); circ(8,0,4); ctx.stroke();
+    ctx.fillStyle=P.mosq; ell(-6,0,12,4); ctx.fill(); circ(8,0,4); ctx.fill();
+    ctx.strokeStyle=P.mosq; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(11,0); ctx.lineTo(22,1); ctx.stroke();
+    ctx.restore(); ctx.globalAlpha=1;
+    return;
+  }
+  // posé sur l'interrupteur (au-dessus du levier) : vu de dos puis de face, lève une patte avant et pousse le levier vers le bas
+  ctx.save(); ctx.translate(m.x,m.y); ctx.scale(sc,sc);
+  ctx.strokeStyle=P.mosq; ctx.lineWidth=1.3; ctx.lineCap='round';
+  if(!m.face){
+    for(const s of [-1,1]) for(const y of [-6,0,6]){ ctx.beginPath(); ctx.moveTo(s*3,y); ctx.lineTo(s*11,y-3); ctx.lineTo(s*14,y+9); ctx.stroke(); }
+    ctx.fillStyle=P.mosq; ell(0,2,3.2,12); ctx.fill(); circ(0,-13,3.4); ctx.fill();
+    ctx.fillStyle=P.wing; ell(-2.5,3,2.6,12,0.14); ctx.fill(); ell(2.5,3,2.6,12,-0.14); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0,-16); ctx.lineTo(0,-26); ctx.stroke();      // trompe vers le haut (il regarde le mur)
+  } else {
+    const lift=m.leg, push=m.push;
+    for(const s of [-1,1]) for(const y of [2,9]){ ctx.beginPath(); ctx.moveTo(s*3,y); ctx.lineTo(s*12,y-4); ctx.lineTo(s*15,y+9); ctx.stroke(); }
+    ctx.fillStyle=P.wing; ell(-4,4,2.6,12,0.35); ctx.fill(); ell(4,4,2.6,12,-0.35); ctx.fill();
+    ctx.fillStyle=P.mosq; ell(0,3,3.4,12); ctx.fill(); circ(0,-12,4.6); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0,-9); ctx.lineTo(0,4); ctx.stroke();           // trompe le long du corps, vers le bas
+    ctx.fillStyle='#FFFFFF'; circ(-2.4,-13,2); ctx.fill(); circ(2.4,-13,2); ctx.fill();
+    ctx.fillStyle=P.pupil; circ(-2.4,-12.6,1); ctx.fill(); circ(2.4,-12.6,1); ctx.fill();
+    // patte avant droite (côté écran gauche) : se lève, puis s'allonge vers le bas sur le levier
+    const a=lerp(0.3,-1.6,lift)+lerp(0,2.9,push), L1=11+6*push, L2=11+8*push;
+    ctx.beginPath(); ctx.moveTo(-3,-6); const kx=-3+Math.cos(a-0.5)*L1, ky=-6+Math.sin(a-0.5)*L1; ctx.lineTo(kx,ky); ctx.lineTo(kx+Math.cos(a+0.8)*L2,ky+Math.sin(a+0.8)*L2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(3,-6); ctx.lineTo(12,-10); ctx.lineTo(16,0); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawFX(t,P){
+  const hp=headPos(t);
+  if(t>=T.off2&&t<T.off2+0.14){ const u=seg(t,T.off2,T.off2+0.14); ctx.strokeStyle='rgba(255,255,255,'+(1-u).toFixed(2)+')'; ctx.lineWidth=2.2; ctx.lineCap='round';
+    for(let i=0;i<8;i++){ const a=i*TAU/8+0.4, r0=22+30*u, r1=r0+14+16*u; ctx.beginPath(); ctx.moveTo(SW.x+Math.cos(a)*r0,SW.y+18+Math.sin(a)*r0); ctx.lineTo(SW.x+Math.cos(a)*r1,SW.y+18+Math.sin(a)*r1); ctx.stroke(); } }
+  if(t>=T.slap&&t<T.slap+0.13){ const u=seg(t,T.slap,T.slap+0.13), ix=hp.x+70, iy=hp.y+40;
+    ctx.strokeStyle='rgba(255,255,255,'+(1-u).toFixed(2)+')'; ctx.lineWidth=7; ctx.lineCap='round';
+    for(let i=0;i<10;i++){ const a=i*TAU/10+0.3, r0=40+90*u, r1=r0+40+60*u; ctx.beginPath(); ctx.moveTo(ix+Math.cos(a)*r0,iy+Math.sin(a)*r0); ctx.lineTo(ix+Math.cos(a)*r1,iy+Math.sin(a)*r1); ctx.stroke(); } }
+  if(t>=T.slap+0.05&&t<T.slap+1.0){ const u=seg(t,T.slap+0.05,T.slap+1.0);
+    ctx.fillStyle='rgba(255,230,109,'+(1-u*u).toFixed(2)+')';
+    for(let i=0;i<4;i++){ const a=TAU*(i/4)+t*5, x=hp.x+Math.cos(a)*200, y=hp.y-40+Math.sin(a)*70, r=16;
+      ctx.beginPath(); for(let k=0;k<8;k++){ const rr_=k%2?r*0.4:r, aa=k*TAU/8-Math.PI/2+t*3; ctx.lineTo(x+Math.cos(aa)*rr_,y+Math.sin(aa)*rr_); } ctx.closePath(); ctx.fill(); } }
+}
+
+function draw(t){
+  t=cl(t,0,DUR);
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+  const L=lightOn(t), P=L?DAY:NIGHT, c=cam(t), m=mosq(t);
+  ctx.translate(W/2+c.dx,H/2+c.dy); ctx.scale(c.s,c.s); ctx.translate(-c.fx,-c.fy);
+  drawRoom(t,P,L); drawSwitch(t,P,L,m); drawBed(t,P);
+  const hp=headPos(t), hL=hand(t,'L'), hR=hand(t,'R');
+  if(!hL||!hL.slip) drawSlipper(SLIP.x,SLIP.y,0.15,P);
+  drawPerson(t,P,L); drawBlanket(t,P);
+  if(hL) drawArm({x:hp.x-150,y:hp.y+170},hL,P,'L',hL.slip?hL.ang:undefined);
+  if(hR) drawArm({x:hp.x+150,y:hp.y+170},hR,P,'R');
+  // clair de lune sur le visage et l'oreiller (lisibilité la nuit)
+  if(!L){ const g=ctx.createRadialGradient(hp.x,hp.y,40,hp.x,hp.y,520); g.addColorStop(0,'rgba(205,222,255,0.16)'); g.addColorStop(1,'rgba(205,222,255,0)'); ctx.fillStyle=g; ctx.fillRect(-2000,-2000,5000,5000); }
+  drawFX(t,P); drawMosquito(t,P,L,m);
+}
+window.draw=draw;
+window.timeline=function(){
+  const ev=[{t:0.25,type:'snore'},{t:1.3,type:'snore_out'},{t:T.dodge-0.03,type:'whoosh_strike'},{t:T.slap,type:'slap'},{t:T.on1,type:'click_on'},{t:T.off1,type:'click_off'},
+    {t:T.dive1,type:'dive'},{t:T.on2,type:'click_on'},{t:T.grabBottom,type:'rustle'},{t:T.grabBottom+0.15,type:'whoosh_raise'},{t:T.zoom0,type:'riser'},
+    {t:T.push0,type:'creak'},{t:T.off2,type:'click_bug'},{t:T.off2,type:'dive'},{t:T.flop1,type:'flop'}];
+  for(let s=0;s<DUR;s++) ev.push({t:s,type:s%2?'tock':'tick'});
+  const track=[]; for(let i=0;i<=DUR*100;i++){ const t=i/100, m=mosq(t), e=earPos(t); track.push([+t.toFixed(2),Math.round(m.x),Math.round(m.y),m.mode,+(m.spd||0).toFixed(2),trillOn(t)?1:0,Math.round(e.x),Math.round(e.y),m.far?+m.far.toFixed(2):0]); }
+  return {dur:DUR,fps_track:100,events:ev.sort((a,b)=>a.t-b.t),track,cols:['t','x','y','mode','spd','trill','ear_x','ear_y','far']};
+};
+draw(0);
+</script></body></html>
