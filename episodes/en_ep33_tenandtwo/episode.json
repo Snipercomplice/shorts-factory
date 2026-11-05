@@ -1,0 +1,602 @@
+{
+ "id": "en_ep33_tenandtwo",
+ "title": "Driving school taught you 10 and 2. Your airbag disagrees.",
+ "lang": "en",
+ "fps": 60,
+ "theme": {
+  "bg": "#0E1621",
+  "bg2": "#16223A",
+  "yellow": "#FF6B1A",
+  "white": "#F4F1EA",
+  "text2": "#8FA0B8"
+ },
+ "overlays": [
+  "captions",
+  "grain"
+ ],
+ "captions": {
+  "max_width": 600,
+  "max_chars": 16,
+  "group": 3,
+  "size": 66,
+  "y": 1370,
+  "active": "white",
+  "base": "text2"
+ },
+ "background": {
+  "type": "flat2d",
+  "watch": {
+   "at": {
+    "word": "but",
+    "line": "hook",
+    "offset": -0.1
+   },
+   "out": {
+    "line": "fin",
+    "offset": 1.2
+   },
+   "keys": [
+    {
+     "at": 0,
+     "x": 880,
+     "y": 420,
+     "s": 0.8
+    }
+   ],
+   "runs": [
+    {
+     "at": 0,
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "ok": false,
+     "label": "10 & 2"
+    },
+    {
+     "at": {
+      "word": "slide",
+      "line": "ligne"
+     },
+     "from": 0,
+     "to": 0,
+     "dur": 0.05,
+     "ok": true,
+     "label": "9 & 3"
+    }
+   ],
+   "hide": [
+    {
+     "at": {
+      "word": "break",
+      "line": "hook",
+      "offset": -0.2
+     },
+     "out": {
+      "line": "scene",
+      "offset": -0.1
+     }
+    },
+    {
+     "at": {
+      "word": "report",
+      "line": "preuve"
+     },
+     "out": {
+      "line": "ligne",
+      "offset": -0.1
+     }
+    }
+   ]
+  },
+  "notes": [
+   {
+    "at": 0,
+    "out": {
+     "word": "but",
+     "line": "hook",
+     "offset": -0.15
+    },
+    "text": "10 & 2 = SAFE?",
+    "ink": "orange",
+    "x": 540,
+    "y": 560,
+    "size": 66,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "path",
+     "line": "chemin"
+    },
+    "out": {
+     "line": "preuve",
+     "offset": -0.15
+    },
+    "text": "ARMS IN ITS PATH",
+    "ink": "orange",
+    "x": 540,
+    "y": 560,
+    "size": 60,
+    "plate": true
+   },
+   {
+    "at": {
+     "word": "sides",
+     "line": "ligne"
+    },
+    "out": {
+     "line": "fin",
+     "offset": -0.15
+    },
+    "text": "9 & 3",
+    "ink": "orange",
+    "x": 540,
+    "y": 1240,
+    "size": 72,
+    "plate": true
+   }
+  ],
+  "shots": [
+   {
+    "at": 0,
+    "kind": "steering",
+    "grip": "10-2",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.0
+     },
+     {
+      "at": 0.6,
+      "x": 540,
+      "y": 820,
+      "s": 1.1,
+      "dur": 0.8
+     }
+    ],
+    "fire_at": 0.25,
+    "fill_dur": 0.3,
+    "hit_at": 0.45,
+    "face_label": "YOUR NOSE",
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ],
+     "actions": [
+      {
+       "at": 0.5,
+       "action": "thrown",
+       "dir": "left",
+       "dist": 60
+      }
+     ]
+    },
+    "day": true
+   },
+   {
+    "at": {
+     "word": "but",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "grip": "10-2",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 820,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "grip",
+       "line": "hook"
+      },
+      "x": 540,
+      "y": 760,
+      "s": 1.5,
+      "dur": 0.8
+     }
+    ],
+    "turn": [
+     {
+      "at": 0,
+      "v": -6
+     },
+     {
+      "at": {
+       "word": "grip",
+       "line": "hook"
+      },
+      "v": 4,
+      "dur": 0.6
+     }
+    ],
+    "label": "TEN AND TWO",
+    "label_at": {
+     "word": "grip",
+     "line": "hook"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      }
+     ]
+    },
+    "tint": "cold",
+    "day": true
+   },
+   {
+    "at": {
+     "word": "airbag",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "grip": "10-2",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.0
+     },
+     {
+      "at": {
+       "word": "break",
+       "line": "hook",
+       "offset": -0.1
+      },
+      "x": 540,
+      "y": 520,
+      "s": 1.55,
+      "dur": 0.35
+     }
+    ],
+    "fire_at": {
+     "word": "airbag",
+     "line": "hook"
+    },
+    "fill_dur": 0.35,
+    "hit_at": {
+     "word": "break",
+     "line": "hook",
+     "offset": -0.1
+    },
+    "face_label": "BROKEN NOSE",
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "shock"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "break",
+        "line": "hook"
+       },
+       "action": "thrown",
+       "dir": "left",
+       "dist": 80
+      }
+     ]
+    },
+    "day": true
+   },
+   {
+    "at": {
+     "line": "scene",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "grip": "10-2",
+    "day": false,
+    "fire_at": {
+     "word": "bursts",
+     "line": "scene"
+    },
+    "fill_dur": 0.1,
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 880,
+      "s": 1.6
+     },
+     {
+      "at": {
+       "word": "bursts",
+       "line": "scene"
+      },
+      "x": 540,
+      "y": 880,
+      "s": 1.1,
+      "dur": 0.25
+     }
+    ],
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hips"
+      },
+      {
+       "at": {
+        "word": "blink",
+        "line": "scene"
+       },
+       "pose": "dazed"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "bursts",
+        "line": "scene"
+       },
+       "action": "thrown",
+       "dir": "left",
+       "dist": 80
+      }
+     ]
+    }
+   },
+   {
+    "at": {
+     "line": "chemin",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "grip": "10-2",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 980,
+      "s": 1.3
+     },
+     {
+      "at": {
+       "word": "ten",
+       "line": "chemin"
+      },
+      "x": 540,
+      "y": 950,
+      "s": 1.55,
+      "dur": 3.4
+     }
+    ],
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      }
+     ]
+    },
+    "day": true
+   },
+   {
+    "at": {
+     "line": "preuve",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "grip": "10-2",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 860,
+      "s": 1.0
+     }
+    ],
+    "tint": "dusk",
+    "fire_at": {
+     "line": "preuve",
+     "offset": -0.05
+    },
+    "fill_dur": 0.6,
+    "hit_at": {
+     "word": "report",
+     "line": "preuve"
+    },
+    "face_label": "NOSE + WRISTS",
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sweat"
+      }
+     ],
+     "actions": [
+      {
+       "at": {
+        "word": "broken",
+        "line": "preuve"
+       },
+       "action": "sweat"
+      }
+     ]
+    },
+    "day": true
+   },
+   {
+    "at": {
+     "line": "ligne",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "grip": "9-3",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 900,
+      "s": 1.15
+     },
+     {
+      "at": {
+       "word": "To",
+       "line": "ligne"
+      },
+      "x": 540,
+      "y": 880,
+      "s": 1.0,
+      "dur": 2.6
+     }
+    ],
+    "label": "THE SIDES",
+    "label_at": {
+     "word": "sides",
+     "line": "ligne"
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "wrench"
+      }
+     ]
+    },
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "offset": -0.1
+    },
+    "kind": "steering",
+    "grip": "9-3",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 880,
+      "s": 1.05
+     }
+    ],
+    "fire_at": {
+     "word": "opens",
+     "line": "fin",
+     "offset": -0.1
+    },
+    "fill_dur": 0.35,
+    "hit_at": {
+     "word": "opens",
+     "line": "fin",
+     "offset": 0.1
+    },
+    "perso": {
+     "poses": [
+      {
+       "at": 0,
+       "pose": "idle"
+      },
+      {
+       "at": {
+        "word": "straight",
+        "line": "fin"
+       },
+       "pose": "cheer"
+      }
+     ]
+    },
+    "day": true
+   },
+   {
+    "at": {
+     "line": "fin",
+     "end": true,
+     "offset": 0.3
+    },
+    "kind": "endcard",
+    "text": "SLIDE YOUR HANDS\nTO THE SIDES.",
+    "cam": [
+     {
+      "at": 0,
+      "x": 540,
+      "y": 960,
+      "s": 1.0
+     }
+    ],
+    "carte": true,
+    "kicker": "REMEMBER"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "tout",
+   "elements": []
+  }
+ ],
+ "sound": {
+  "auto": "sobre",
+  "bank": {
+   "whoosh": [
+    "trans_fast_swoosh",
+    "trans_small_sweep",
+    "trans_short_sweep",
+    "whoosh_1"
+   ]
+  },
+  "music": {
+   "file": "music_mk625_fragments_of_bangkok_112-157s",
+   "peak_in_file": 22,
+   "peak_at": {
+    "word": "broken",
+    "line": "preuve"
+   },
+   "fade_in": 0.4,
+   "fade_out": 1.6,
+   "duck_at": {
+    "word": "broken",
+    "line": "preuve",
+    "offset": -0.45
+   },
+   "duck_dur": 0.4
+  },
+  "cues": [
+   {
+    "sfx": "hum",
+    "file": "amb_city_light_traffic",
+    "at": 0.0,
+    "dur": 23.4,
+    "gain": 0.12
+   },
+   {
+    "sfx": "riser",
+    "at": {
+     "word": "broken",
+     "line": "preuve",
+     "offset": -1.0
+    },
+    "gain": 0.45,
+    "dur": 1.0
+   },
+   {
+    "sfx": "impact",
+    "at": {
+     "word": "broken",
+     "line": "preuve",
+     "offset": 0.1
+    },
+    "gain": 0.45
+   }
+  ],
+  "credit_note": "Musique Mixkit (Mixkit Stock Music Free License, crédit non requis) : aucun crédit dans les descriptions (h, 30/10) ; dessin 2D original."
+ },
+ "total": 27.52,
+ "genere_par": "tools/make_episode.py depuis decoupage.json : ne pas éditer à la main, modifier le découpage"
+}
