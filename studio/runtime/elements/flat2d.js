@@ -1024,28 +1024,87 @@
   }
 
   // ---------------------------------------------------------------- volant tenu par deux mains : `turn` [{at, v}] en degrés
+  // 5/11 (sujet hands1002) : `grip` "9-3" (défaut, mains à 9 h et 3 h, avant-bras vers l'extérieur) ou "10-2" (mains en
+  // haut, avant-bras qui croisent le devant du moyeu). `fire_at` : étincelle orange au moyeu, le sac crème sort du centre
+  // et gonfle en `fill_dur` (0,5 s). `hit_at` (heure absolue, à donner) : en 10-2, le sac chasse mains et avant-bras vers
+  // le haut et vers la caméra (= le visage du conducteur), éclair orange en haut de l'image et secousse ; en 9-3, les
+  // mains s'écartent à peine, le sac passe entre les bras. Rien de gore. `face_label` + `face_at` : mot crème/orange en
+  // haut (ex. « YOUR FACE »). Le volant ne tourne plus après `fire_at`.
   function steering(g, sh) {
+    g = S("g", {}, g);   // la secousse se pose sur ce groupe, jamais sur celui de la caméra (leçon 1/11)
     backdrop(g, sh);
     S("rect", { x: -400, y: 1250, width: 1880, height: 900, fill: sh.day ? DAY.floor : "#121C2E" }, g);   // tableau de bord
     S("rect", { x: 440, y: 1000, width: 200, height: 320, rx: 30, fill: C.slate }, g);   // colonne
+    const CX = 540, CY = 860, R = 330;
+    const ten = sh.grip === "10-2";
     const wh = S("g", {}, g);
-    S("circle", { cx: 540, cy: 860, r: 330, fill: "none", stroke: C.slate, "stroke-width": 64 }, wh);
-    S("circle", { cx: 540, cy: 860, r: 330, fill: "none", stroke: C.slate2, "stroke-width": 16, opacity: 0.6 }, wh);
-    for (const a of [90, 210, 330]) S("rect", { x: 520, y: 860, width: 40, height: 300, rx: 18, fill: C.slate, transform: `rotate(${a - 90} 540 860)` }, wh);
-    S("circle", { cx: 540, cy: 860, r: 96, fill: C.slate2 }, wh);
+    S("circle", { cx: CX, cy: CY, r: R, fill: "none", stroke: C.slate, "stroke-width": 64 }, wh);
+    S("circle", { cx: CX, cy: CY, r: R, fill: "none", stroke: C.slate2, "stroke-width": 16, opacity: 0.6 }, wh);
+    for (const a of [90, 210, 330]) S("rect", { x: 520, y: CY, width: 40, height: 300, rx: 18, fill: C.slate, transform: `rotate(${a - 90} ${CX} ${CY})` }, wh);
+    const hub = S("circle", { cx: CX, cy: CY, r: 96, fill: C.slate2 }, wh);
     S("rect", { x: 524, y: 520, width: 32, height: 26, rx: 8, fill: C.cream }, wh);   // repère du haut
-    const hand = (x) => {
-      const h = S("g", {}, wh);
-      S("rect", { x: x - 70, y: 800, width: 140, height: 160, rx: 60, fill: "#E7B892" }, h);
-      for (let k = 0; k < 4; k++) S("rect", { x: x - 66 + k * 34, y: 786, width: 30, height: 70, rx: 15, fill: "#D9A37C" }, h);
-      S("rect", { x: x - 80, y: 940, width: 160, height: 260, rx: 50, fill: C.cream }, h);   // manche
-      return h;
+    // sac : sous les bras (dessiné avant eux) ; étincelle au moyeu
+    const bag = S("g", { opacity: 0 }, wh);
+    const bagC = S("circle", { cx: CX, cy: CY, r: 96, fill: C.cream, stroke: "#D8D2C4", "stroke-width": 10 }, bag);
+    const bagF = S("path", { d: "", fill: "none", stroke: "#D8D2C4", "stroke-width": 8, "stroke-linecap": "round" }, bag);
+    const spark = S("g", { opacity: 0 }, wh);
+    for (let k = 0; k < 8; k++) {
+      const a = k * Math.PI / 4;
+      S("line", { x1: CX + Math.cos(a) * 60, y1: CY + Math.sin(a) * 60, x2: CX + Math.cos(a) * 150, y2: CY + Math.sin(a) * 150, stroke: C.orange, "stroke-width": 16, "stroke-linecap": "round" }, spark);
+    }
+    // mains : angle depuis midi (sens horaire) ; avant-bras = manche qui descend vers le bas de l'image
+    const arms = [];
+    const hand = (deg, side) => {
+      const a = deg * Math.PI / 180, hx = CX + Math.sin(a) * R, hy = CY - Math.cos(a) * R;
+      const outer = S("g", {}, wh), h = S("g", {}, outer);
+      // coude hors cadre : en 10-2 il revient vers le centre (l'avant-bras passe devant le moyeu), en 9-3 il reste dehors
+      const ex = ten ? CX + side * 30 : hx + side * 40, ey = 1900;
+      const ang = Math.atan2(ey - hy, ex - hx) * 180 / Math.PI - 90, len = Math.hypot(ex - hx, ey - hy);
+      S("rect", { x: hx - 80, y: hy + 40, width: 160, height: len, rx: 60, fill: C.cream, transform: `rotate(${ang} ${hx} ${hy})` }, h);   // manche
+      S("rect", { x: hx - 70, y: hy - 80, width: 140, height: 160, rx: 60, fill: "#E7B892" }, h);
+      for (let k = 0; k < 4; k++) S("rect", { x: hx - 66 + k * 34, y: hy - 94, width: 30, height: 70, rx: 15, fill: "#D9A37C" }, h);
+      arms.push({ outer, h, hx, hy, side });
     };
-    hand(220); hand(860);
+    if (ten) { hand(-60, -1); hand(60, 1); } else { hand(-90, -1); hand(90, 1); }
+    // éclair « visage » en haut de l'image (coordonnées de scène, au-dessus de tout)
+    const face = S("g", { opacity: 0 }, g);
+    S("rect", { x: -400, y: -200, width: 1880, height: 520, fill: C.orange, opacity: 0.85 }, face);
+    const faceT = S("text", { x: 540, y: 250, "text-anchor": "middle", fill: C.night, ...font(84, 900), "letter-spacing": 4 }, face);
+    faceT.textContent = sh.face_label || "";
     const lab = S("text", { x: 540, y: 380, "text-anchor": "middle", fill: C.orange, ...font(64, 900), "letter-spacing": 3, opacity: 0 }, g); lab.textContent = sh.label || "";
+    const fire = sh.fire_at, fd = sh.fill_dur || 0.5, hit = sh.hit_at;
     return (t) => {
-      wh.setAttribute("transform", `rotate(${kf(sh.turn, t, "v", 0)} 540 860)`);
+      const turnT = fire != null ? Math.min(t, fire) : t;
+      wh.setAttribute("transform", `rotate(${kf(sh.turn, turnT, "v", 0)} ${CX} ${CY})`);
       lab.setAttribute("opacity", sh.label_at != null ? prog(t, sh.label_at, 0.3) : 0);
+      let shake = 0;
+      if (fire != null && t >= fire) {
+        const u = clamp((t - fire) / fd), e = 1 - Math.pow(1 - u, 3);
+        spark.setAttribute("opacity", clamp(1 - (t - fire) / 0.25));
+        bag.setAttribute("opacity", 1);
+        const r = 96 + e * 224;   // le bord du volant reste visible
+        bagC.setAttribute("r", r);
+        bagF.setAttribute("d", `M${CX - r * 0.55} ${CY - r * 0.2} Q ${CX} ${CY + r * 0.1} ${CX + r * 0.55} ${CY - r * 0.2} M${CX - r * 0.4} ${CY + r * 0.45} Q ${CX} ${CY + r * 0.3} ${CX + r * 0.4} ${CY + r * 0.45}`);
+        hub.setAttribute("opacity", 0);
+      } else { spark.setAttribute("opacity", 0); bag.setAttribute("opacity", 0); hub.setAttribute("opacity", 1); }
+      for (const A of arms) {
+        if (hit != null && t >= hit) {
+          const v = clamp((t - hit) / 0.35), e = 1 - Math.pow(1 - v, 3);
+          if (ten) {
+            // vers le haut et vers la caméra : montée, grossissement, rotation vers l'extérieur
+            const sc = 1 + e * 0.6;
+            A.outer.setAttribute("transform", `translate(${A.side * e * 60} ${-e * 620}) translate(${A.hx} ${A.hy}) scale(${sc}) rotate(${-A.side * e * 18}) translate(${-A.hx} ${-A.hy})`);
+          } else {
+            A.outer.setAttribute("transform", `translate(${A.side * e * 50} 0)`);
+          }
+        } else A.outer.setAttribute("transform", "");
+      }
+      if (ten && hit != null && t >= hit + 0.18) {
+        const w = t - hit - 0.18;
+        face.setAttribute("opacity", clamp(w / 0.08) * (0.55 + 0.45 * Math.exp(-w * 3)));
+        shake = Math.exp(-w * 6) * Math.sin(w * 60) * 26;
+      } else face.setAttribute("opacity", sh.face_at != null && t >= sh.face_at ? prog(t, sh.face_at, 0.25) : 0);
+      g.setAttribute("transform", `translate(${shake} ${shake * 0.5})`);
     };
   }
 

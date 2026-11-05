@@ -58,13 +58,13 @@ _Généré par `python3 tools/sujets.py --table` depuis `sujets/file_sujets.json
 
 | Rang | Sujet (id) | Type | S | E | D | I | H | Score | État | Raton laveur / remarque |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Hazard lights in the rain make you harder to read (`hazards`) | danger_corps | 2 | 3 | 3 | 3 | 2 | 14 | ÉLIGIBLE | le raton allume les warnings, fier, la voiture derrière croit qu'il s'arrête : il panique (sweat) |
-| 2 | Driving school taught you 10 and 2. It can break your face. (`hands1002`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | À ESPACER | P6 trop proche des ép. ['coat'] |
-| 3 | Reclining your seat on a road trip is the most dangerous nap (`reclined`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | À ESPACER | P6 trop proche des ép. ['coat'] |
-| 4 | Your phone won't blow up the gas pump. Your jacket might. (`phonepump`) | danger_corps | 3 | 2 | 2 | 3 | 3 | 14 | À ESPACER | P6 trop proche des ép. [22] |
-| 5 | Put gas in a diesel? Don't turn the key (`wrongfuel`) | usure_voiture | 2 | 3 | 2 | 3 | 3 | 13 | À ESPACER | P6 trop proche des ép. [22] |
-| 6 | Hot water on a frozen windshield: the crack you pay for (`windshield`) | usure_voiture | 2 | 3 | 3 | 3 | 3 | 14 | ATTEND SCÈNE | scène : windshield : pare-brise givré vu de face, eau qui fume, fissure qui court depuis un impact (`crack_at`) |
-| 7 | Driving with the tailgate down burns more gas (`tailgate`) | mythe_argent | 3 | 2 | 3 | 3 | 2 | 14 | ATTEND SCÈNE | scène : pickup : pickup de profil, bulle d'air qui tourne dans la benne, filets d'air, hayon qui s'ouvre (`tailgate_at`) |
+| 1 | Driving school taught you 10 and 2. It can break your face. (`hands1002`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | ÉLIGIBLE | le raton tient le volant à 10 h et 2 h, très droit (pride), le sac sort et ses propres poings le frappent (thrown + dazed) |
+| 2 | Your phone won't blow up the gas pump. Your jacket might. (`phonepump`) | danger_corps | 3 | 2 | 2 | 3 | 3 | 14 | ÉLIGIBLE | le raton cache son téléphone, fier, remonte s'asseoir, ressort, touche le pistolet : flamme et suie (smoke) |
+| 3 | Put gas in a diesel? Don't turn the key (`wrongfuel`) | usure_voiture | 2 | 3 | 2 | 3 | 3 | 13 | ÉLIGIBLE | le raton se trompe de pistolet, fier, tourne la clé : fumée noire au visage (smoke) |
+| 4 | Reclining your seat on a road trip is the most dangerous nap (`reclined`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | ATTEND SCÈNE | scène : cabin : siège couché et ceinture qui glisse sur le ventre (sous-marinage) ; aucune scène ne le dessine (routine 3/11) |
+| 5 | Hot water on a frozen windshield: the crack you pay for (`windshield`) | usure_voiture | 2 | 3 | 3 | 3 | 3 | 14 | ATTEND SCÈNE | scène : windshield : pare-brise givré vu de face, eau qui fume, fissure qui court depuis un impact (`crack_at`) |
+| 6 | Driving with the tailgate down burns more gas (`tailgate`) | mythe_argent | 3 | 2 | 3 | 3 | 2 | 14 | ATTEND SCÈNE | scène : pickup : pickup de profil, bulle d'air qui tourne dans la benne, filets d'air, hayon qui s'ouvre (`tailgate_at`) |
+| 7 | Hazard lights in the rain make you harder to read (`hazards`) | danger_corps | 2 | 3 | 3 | 3 | 2 | 14 | ATTEND SCÈNE | scène : rear : feux de détresse orange qui clignotent des deux côtés (`hazard_at`) sous la pluie (`rain: true`) ; aucune scène ne dessine un clignotant (routine 3/11) |
 | 8 | Driving on empty is cooking your fuel pump (`lowfuel`) | usure_voiture | 2 | 3 | 3 | 2 | 2 | 12 | ATTEND SCÈNE | scène : tank : réservoir de voiture en coupe, pompe immergée qui chauffe quand le niveau baisse (`level_at`) |
 | 9 | You paid for nitrogen. Air is already 78% nitrogen. (`nitrogen`) | mythe_argent | 3 | 2 | 2 | 2 | 2 | 12 | REFUSÉ | P2 grille 9/12 < 10 |
 | 10 | Topping off after the click pays for gas you never get (`topoff`) | mythe_argent | 2 | 1 | 2 | 3 | 3 | 12 | REFUSÉ | P2 grille 8/12 < 10; P2 E = 1 < 2; P3 perte pas visible à 0 s |
@@ -73,9 +73,10 @@ Ce que nos stats disent des types de sujets :
 
 | Type | n | % regardé médian | partages ‰ médian | bonus |
 |---|---|---|---|---|
-| danger_corps | 10 | 54 % | 0.0 | +1 |
+| usure_voiture | 1 | 70 % | 1.8 | +0 |
+| danger_corps | 11 | 52 % | 0.0 | +1 |
+| mythe_argent | 7 | 46 % | 1.3 | +1 |
 | curiosite | 1 | 46 % | 0.0 | +0 |
-| mythe_argent | 6 | 45 % | 1.6 | +1 |
 | conseil_saison | 2 | 39 % | 0.8 | -1 |
 Instagram, dernier relevé ≥ 20 h, % = durée moyenne ÷ durée de la voix. Confiance faible (n petit, partages à l'unité) : sert à départager, jamais à imposer un sujet.
 <!-- sujets.py:fin -->

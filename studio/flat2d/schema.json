@@ -544,7 +544,7 @@
       "reperes": "route verticale centrée sur lanes[].x ; obstacle à (x + w/4, y_obs) ; cadrer x 540-560 y 900-1300 s 1,0-1,35"
     },
     "steering": {
-      "verbe": "braquer (volant tenu à deux mains)",
+      "verbe": "braquer (volant tenu à deux mains) ; airbag conducteur mains 10-2 / 9-3",
       "bouge_seul": false,
       "params": {
         "turn": {
@@ -556,6 +556,34 @@
         },
         "label_at": {
           "type": "time"
+        },
+        "grip": {
+          "type": "enum",
+          "values": [
+            "9-3",
+            "10-2"
+          ],
+          "doc": "position des mains ; 10-2 = avant-bras en V devant le moyeu"
+        },
+        "fire_at": {
+          "type": "time",
+          "doc": "le sac sort du moyeu"
+        },
+        "fill_dur": {
+          "type": "number",
+          "doc": "durée du gonflage (0,5 s)"
+        },
+        "hit_at": {
+          "type": "time",
+          "doc": "10-2 : bras chassés vers le visage (bande orange + secousse) ; 9-3 : mains écartées"
+        },
+        "face_label": {
+          "type": "string",
+          "doc": "mot sur la bande du visage (YOUR FACE)"
+        },
+        "face_at": {
+          "type": "time",
+          "doc": "affiche la bande sans choc"
         }
       },
       "reperes": "volant (540, 860) r 330, étiquette y 380 ; cadrer x 540 y 900 s 1,0-1,1"
