@@ -4,15 +4,27 @@ Reel de 18-21 s demandé par h (fil « Produire le Reel jasmin The Flower That D
 l'issue #121, commentaire 6696817142) : pourquoi retire-t-on les fleurs du thé au jasmin ? Jasminum sambac s'ouvre le soir ;
 les fleurs fraîches parfument les feuilles à sec pendant la nuit, puis sont (souvent) retirées ; le parfum reste.
 Fin : « The flowers leave. Their fragrance stays. » ; « Yesmine » gravé sur la tasse finale, sans explication.
-Gel de production en vigueur : ce dossier ne contient que l'ÉPREUVE MUETTE demandée par h avant toute production.
+Épreuve muette validée par h (6/11 22:15Z, « production complète autorisée ») ; Reel complet produit le même soir (v1).
 
 ## Ce qu'il y a ici
 | Fichier | Rôle |
 |---|---|
 | `scene.html` | épreuve muette 7,5 s, canvas 2D, même patron que `essais/moustique/scene.html` (`draw(t)` pure, `DUR`, `timeline()`) : plan A bouton qui s'ouvre au soir (0-3,8 s), plan B tamis secoué, feuilles qui tombent, fleurs emportées (3,8-7,5 s) |
+| `reel.html` | Reel complet 23 s, cinq plans : accroche = le tamis emporte les fleurs (0-3,6), floraison au soir (3,6-9,4), fleurs posées sur les feuilles puis la nuit passe (9,4-14), tamis : feuilles tombent, fleurs emportées, vide (14-18), tasse, vapeur, « Yesmine » (18-23) ; textes : question à 0 s, dernière phrase à la fin |
+| `voix.py` | une prise Gemini TTS du texte entier, profil intime (Kore retenue ; Sulafat comparée, plus théâtrale) |
+| `mix.py` | voix replacée par segments, musique Mixkit « Opalescent » (593) avec automation (−26 dB à l'accroche, −15 à la floraison, −30 au retrait des fleurs, −12 sur la tasse), ducking −5 dB, bruitages numpy (tamis, pétales, grillons, vapeur), normalisation deux passes |
 | `lecture_aveugle.py` | variante de celle du moustique : Gemini raconte les planches sans script (beauté et clarté au lieu du gag) |
 
-## Chaîne (≈ 1 min machine)
+## Chaîne du Reel complet (≈ 5 min machine)
+```
+python3 essais/jasmin/voix.py Kore build/jasmin/voix/kore.wav                      # puis silencedetect → segments dans mix.py
+python3 essais/jasmin/mix.py build/jasmin/voix/kore.wav build/jasmin/musique/593.mp3 build/jasmin/mix.wav
+node tools/rendu_html.mjs essais/jasmin/reel.html build/jasmin/reel_muet.mp4 --fps 30   # 226 s
+bash tools/export.sh build/jasmin/reel_muet.mp4 build/jasmin/mix.wav flower_that_disappears build/jasmin/export
+```
+Test décisif (6/11, Gemini 3.6-flash) : sans son = histoire lue juste (planches) ; audio seul = 8,5/10, voix toujours intelligible, musique ne couvre pas ; ensemble = ressent 7/10, regarderait jusqu'au bout 8/10, point fort = floraison 4-8 s, faiblesses = vecteurs raides à 0-2 s, nom sur la tasse qui apparaissait en fondu (corrigé : présent dès le plan, découvert par le rapproché).
+
+## Chaîne de l'épreuve muette (≈ 1 min machine)
 ```
 node tools/rendu_html.mjs essais/jasmin/scene.html build/jasmin/epreuve_jasmin_muet.mp4 --fps 30 --timeline build/jasmin/timeline.json   # 59 s
 ffmpeg -ss 0 -t 3.8 -i build/jasmin/epreuve_jasmin_muet.mp4 -vf "fps=5,scale=180:-1,tile=7x3" -frames:v 1 planche_A.png      # contrôle taille téléphone
