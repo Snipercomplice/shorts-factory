@@ -1,4 +1,5 @@
 # Historique
+- 6/11 · Pilote hors niche « The Flower That Disappears » (jasmin, `essais/jasmin/`, brief h + concept GPT #121 6696817142) : épreuve muette 7,5 s (bouton qui s'ouvre au soir, tamis : feuilles tombent, fleurs emportées) avec le patron canvas et `tools/rendu_html.mjs` du moustique, lecture à l'aveugle ok ; attend le verdict de h avant toute production.
 - 6/11 · Routine (gel de production) : stats du jour (analyste, étiquettes, bord.jsonl ép. 30-32), bilans H+24 ép. 31-32, delta R&D #121 (6678921624).
 - 6/11 · Essai hors niche « 3 AM — The Mosquito Boss Fight » (`essais/moustique/`, décision h 5/11 23:06Z, protocole GPT #121 6671839184) : comédie muette de 14 s hors moteur flat2d (scène canvas `scene.html`, bande son synthétisée `son.py` qui suit le moustique, lecture à l'aveugle `lecture_aveugle.py`), rendue par le nouvel outil générique `tools/rendu_html.mjs` ; MP4 validé par h (7/10, 5/11 23:48Z), publication manuelle par h, hors tournée.
 - 5/11 · h choisit le concept E (compteur trafiqué) pour l'ép. 34 ; préproduction écrite (recherche/preproduction_ep34_compteur_2026-11-05.md), sans vidéo ni scène ; gel maintenu.

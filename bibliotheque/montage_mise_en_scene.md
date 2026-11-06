@@ -10,6 +10,7 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 | [studio/flat2d/CHARTE.md](../studio/flat2d/CHARTE.md) | charte visuelle 2D (couleurs, traits, personnages) |
 | [studio/README.md](../studio/README.md) | moteur de montage : format `episode.json`, rendu |
 | [episodes/scenes_a_faire.md](../episodes/scenes_a_faire.md) | file des scènes à dessiner |
+| [essais/jasmin/LISEZMOI.md](../essais/jasmin/LISEZMOI.md) | pilote hors niche « The Flower That Disappears » (6/11) : épreuve muette 7,5 s (bouton de jasmin qui s'ouvre, séparation au tamis), composants réutilisés du moustique, lecture à l'aveugle, limites |
 | [essais/moustique/LISEZMOI.md](../essais/moustique/LISEZMOI.md) | essai hors niche « 3 AM — The Mosquito Boss Fight » (6/11) : comédie muette de 14 s hors moteur (scène canvas, son synthétisé qui suit l'image, lecture à l'aveugle), déroulé, chaîne, limites |
 | [Mise en scène des explicatifs](/mnt/project-files/recherche/mise_en_scene_2026-10-29.md) | une idée par plan montrée littéralement ; planche jugée texte caché (29/10) |
 | [La recette qui nous manque](/mnt/project-files/recette_ep10_2026-10-30.md) | mouvement continu, décor clair, échec montré sur un humain (30/10) |
