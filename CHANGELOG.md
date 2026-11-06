@@ -1,4 +1,5 @@
 # Historique
+- 6/11 · Routine (gel de production) : stats du jour (analyste, étiquettes, bord.jsonl ép. 30-32), bilans H+24 ép. 31-32, delta R&D #121 (6678921624).
 - 6/11 · Essai hors niche « 3 AM — The Mosquito Boss Fight » (`essais/moustique/`, décision h 5/11 23:06Z, protocole GPT #121 6671839184) : comédie muette de 14 s hors moteur flat2d (scène canvas `scene.html`, bande son synthétisée `son.py` qui suit le moustique, lecture à l'aveugle `lecture_aveugle.py`), rendue par le nouvel outil générique `tools/rendu_html.mjs` ; MP4 validé par h (7/10, 5/11 23:48Z), publication manuelle par h, hors tournée.
 - 5/11 · h choisit le concept E (compteur trafiqué) pour l'ép. 34 ; préproduction écrite (recherche/preproduction_ep34_compteur_2026-11-05.md), sans vidéo ni scène ; gel maintenu.
 - 5/11 · Audit de la grille des sujets et présélection de 5 concepts (recherche/preselection_5_concepts_audit_grille_2026-11-05.md) ; gel de production de la routine écrit dans plans/routine_consigne.md (dossier projet) jusqu'au choix de h. Aucun code ni juge modifié.
