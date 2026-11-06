@@ -1,8 +1,8 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (05/11 06:42Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (06/11 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
-Médianes : % regardé 50 %, partages 0.5 ‰ (n = 20).
-Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas encore à l'âge (ep30_friction, ep31_secondstart) ; données brutes intactes dans mesures/stats_reels.csv.
+Médianes : % regardé 50 %, partages 0.5 ‰ (n = 23).
+Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas encore à l'âge (hn01_mosquito) ; données brutes intactes dans mesures/stats_reels.csv.
 
 | Épisode | H+ | vues | % regardé | partages ‰ | enreg. ‰ | notes des juges |
 |---|---|---|---|---|---|---|
@@ -25,52 +25,56 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 | ep23_puffycoat | 24 | 2,181 | 55 % | 0.0 | 0.9 | suj 9 tex 8.5 voi 9 pla 9 vid 9 pub 9 sta 5.5 |
 | ep24_oil3000 | 24 | 2,748 | 64 % | 1.1 | 1.1 | suj 9 tex 8 voi 8 pla 9 ave 9 vid 9 pub 9 sta 6.4 |
 | ep25_newtires | 24 | 2,082 | 45 % | 0.5 | 1.0 | tex 7 pla 8 ave 8 vid 9 pub 8 sta 4.5 |
-| ep29_thread | 24 | 8,714 | 71 % | 2.0 | 0.7 | tex 6 vid 8 pub 9 |
+| ep29_thread | 24 | 8,714 | 71 % | 2.0 | 0.7 | tex 6 vid 8 pub 9 sta 7.1 |
+| ep30_friction | 24 | 2,104 | 45 % | 0.0 | 0.5 | tex 6.5 vid 8.5 pub 8.5 |
+| ep31_secondstart | 24 | 2,076 | 50 % | 0.0 | 0.0 | tex 6.5 vid 9 pub 8.5 |
+| ep32_parkclunk | 24 | 3,109 | 51 % | 1.3 | 1.6 | tex 6 vid 6 pub 9 |
 
 **Calibrage des juges** (corrélation de rang entre la note du juge et le % regardé ; |ρ| < 0,3 ou n < 6 = la note ne prédit rien encore) :
 
 - sujet : ρ = +0.26 (n = 4) → trop peu d'épisodes (n < 6), à confirmer
-- texte : ρ = -0.56 (n = 5) → trop peu d'épisodes (n < 6), à confirmer
+- texte : ρ = +0.04 (n = 8) → NE PRÉDIT PAS : revoir sa grille à la prochaine veille de cette étape
 - voix : ρ = +0.40 (n = 4) → trop peu d'épisodes (n < 6), à confirmer
 - planche : ρ = +0.30 (n = 10) → prédit
 - aveugle : n = 2, pas assez d'épisodes notés
-- video : ρ = +0.30 (n = 12) → NE PRÉDIT PAS : revoir sa grille à la prochaine veille de cette étape
-- publication : ρ = +0.07 (n = 6) → NE PRÉDIT PAS : revoir sa grille à la prochaine veille de cette étape
+- video : ρ = +0.16 (n = 15) → NE PRÉDIT PAS : revoir sa grille à la prochaine veille de cette étape
+- publication : ρ = +0.33 (n = 9) → prédit
 
 **Prévisions des juges** (chaque juge annonce un % regardé et des partages ‰ ; écart moyen au mesuré, et corrélation de rang entre prévu et mesuré ; un juge qui se trompe de plus de 15 points ou dont ρ < 0,3 à n ≥ 6 est à recaler) :
 
 - sujet : n = 2, écart moyen 11 pts de % regardé et 2.0 ‰ de partages
-- texte : n = 4, écart moyen 12 pts de % regardé et 5.3 ‰ de partages, ρ = -0.63
+- texte : n = 7, écart moyen 8 pts de % regardé et 3.4 ‰ de partages, ρ = +0.47
 - voix : n = 2, écart moyen 10 pts de % regardé et 8.5 ‰ de partages
 - planche : n = 3, écart moyen 8 pts de % regardé et 9.8 ‰ de partages, ρ = +0.50
 - aveugle : n = 2, écart moyen 7 pts de % regardé et 8.5 ‰ de partages
-- video : n = 4, écart moyen 13 pts de % regardé et 7.4 ‰ de partages, ρ = -0.32
-- publication : n = 4, écart moyen 9 pts de % regardé et 6.2 ‰ de partages, ρ = -0.20
+- video : n = 7, écart moyen 12 pts de % regardé et 5.9 ‰ de partages, ρ = +0.05
+- publication : n = 7, écart moyen 8 pts de % regardé et 4.9 ‰ de partages, ρ = -0.04
 
 **Par étiquette** (Instagram, même relevé ; médianes ; n petit = indice, pas preuve ; `tools/etiquettes.py`) :
 
 | étiquette | n | % regardé médian | partages ‰ (total) | vues médianes |
 |---|---|---|---|---|
 | accroche = A | 6 | 57 % | 1.0 | 2,763 |
-| accroche = S | 14 | 48 % | 1.1 | 2,044 |
+| accroche = S | 17 | 50 % | 1.0 | 2,082 |
 | mascotte = non | 15 | 47 % | 0.7 | 2,108 |
-| mascotte = oui | 5 | 64 % | 1.6 | 2,748 |
-| type = ? | 1 | 71 % | 2.0 | 8,714 |
+| mascotte = oui | 8 | 53 % | 1.3 | 2,464 |
 | type = conseil_saison | 2 | 39 % | 0.8 | 1,884 |
-| type = curiosite | 1 | 46 % | 0.0 | 2,142 |
+| type = curiosite | 2 | 45 % | 0.0 | 2,123 |
 | type = danger_corps | 10 | 54 % | 0.4 | 2,144 |
 | type = mythe_argent | 6 | 49 % | 1.9 | 2,250 |
+| type = usure_voiture | 3 | 51 % | 1.5 | 3,109 |
 | fin = ancienne | 9 | 46 % | 1.0 | 2,207 |
-| fin = explicite | 7 | 50 % | 1.1 | 2,082 |
-| fin = implicite | 4 | 58 % | 1.2 | 2,144 |
+| fin = explicite | 9 | 50 % | 1.0 | 2,104 |
+| fin = implicite | 5 | 55 % | 1.0 | 2,108 |
 | creneau = A | 4 | 56 % | 0.5 | 2,481 |
-| creneau = B | 3 | 46 % | 0.6 | 2,142 |
-| creneau = C | 3 | 47 % | 0.9 | 2,207 |
-| creneau = H | 10 | 58 % | 1.4 | 2,132 |
+| creneau = B | 4 | 45 % | 0.5 | 2,123 |
+| creneau = C | 4 | 49 % | 0.7 | 2,142 |
+| creneau = H | 11 | 55 % | 1.4 | 2,181 |
 
-**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 15 le 2026-11-05.
+**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 15 le 2026-11-06.
 - 2026-11-03 : +1 (total 14)
 - 2026-11-04 : +0 (total 14)
 - 2026-11-05 : +1 (total 15)
+- 2026-11-06 : +0 (total 15)
 
 <!-- analyste:fin -->
