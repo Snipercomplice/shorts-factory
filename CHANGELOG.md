@@ -1,4 +1,5 @@
 # Historique
+- 7/11 · Routine (gel de production) : stats du jour (analyste, étiquettes), bilan H+24 moustique (55 %, 0,49 ‰), ép. 29 H+72 cité, delta R&D #121 (6703495770).
 - 7/11 · Jasmin v2 (recadrage h : réaliser, pas illustrer) : storyboard réalisateur + évaluation Canvas + alternative hybride (doc « Jasmin v2 — storyboard réalisateur et faisabilité ») ; test de faisabilité plan 2 en three.js (`essais/jasmin/plan2_3d/`), `tools/rendu_html.mjs --gl` (WebGL headless). Attend la décision de h.
 - 6/11 · Reel jasmin « The Flower That Disappears » v1 (`essais/jasmin/reel.html`, `voix.py`, `mix.py`) : 23 s, cinq plans, voix Kore intime, musique Mixkit « Opalescent » automatisée, bruitages maison ; test sans son / audio seul / ensemble ; attend le verdict de h, rien de publié.
 - 6/11 · Pilote hors niche « The Flower That Disappears » (jasmin, `essais/jasmin/`, brief h + concept GPT #121 6696817142) : épreuve muette 7,5 s (bouton qui s'ouvre au soir, tamis : feuilles tombent, fleurs emportées) avec le patron canvas et `tools/rendu_html.mjs` du moustique, lecture à l'aveugle ok ; attend le verdict de h avant toute production.
