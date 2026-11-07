@@ -27,3 +27,17 @@ Décision de h (4/11 01:27Z) : essayer ce procédé sans déclarer la recette ga
 - Objectifs inchangés (posés avant publication) : 55 % regardé, 3 ‰ partages, 3 000 vues IG à H+72 ; prévisions des juges (non fiables) : 58 % / 8,2 ‰ (vidéo), 58 % / 6,5 ‰ (publication).
 - Limites artistiques notées par h (R&D) : les 3 premières secondes évoluent peu avant l'expulsion vers 4 s ; la matière ressemble à des formes molles et régulières, la pression manque de réalisme physique.
 - Question de R&D gardée sans code (h) : comment le workflow aurait-il repéré et corrigé ces faiblesses sans autant d'allers-retours ?
+
+## Bilan mesuré (H+24 et H+72, Instagram ; Facebook sans chiffres, read_insights manquant)
+
+| IG, même âge | Ép. 30 friction H+24 | Ép. 30 H+72 | Ép. 29 filet H+24 | Ép. 29 H+72 |
+|---|---|---|---|---|
+| Vues | 2 091 | 2 135 | 8 926 | 10 986 |
+| Durée moy. / % de la voix | 16,1 s / 45 % | 16,1 s / 45 % | 23,3 s / ~70 % | 23,8 s / ~72 % |
+| Partages | 0 | 0 | 17 | 17 (1,5 ‰) |
+| Balayage 3 s | 17,2 % | 17,3 % | 18,9 % | 18,8 % |
+
+Abonnés du compte IG : 14 → 16 du 4/11 au 7/11 (non attribuable à un Reel).
+
+Verdict : objectifs ratés tous les trois (45 % < 55 % ; 0 ‰ < 3 ‰ ; 2 135 < 3 000). Hypothèse « la construction tient au-delà de la moitié sans erreur du héros » **contredite** pour ce sujet (seuil écrit avant : ≤ 46 %).
+Lecture (confiance moyenne, un seul épisode, pas de courbe par seconde) : l'entrée est identique à l'ép. 29 (≈ 1 900 vues à H+1, balayage 3 s même un peu meilleur) ; ce sont le maintien et le partage qui manquent, et IG cesse de diffuser après la première heure. Les « 3 premières s faibles » craintes avant publication ne sont pas ce qui a échoué ; la faiblesse est au milieu (matière peu crédible, transformation peu spectaculaire, révélation soupape abstraite), ce qui rejoint la 2e limite notée par h. « Procédé visible » ne suffit pas seul : ép. 29 montrait un problème que le spectateur reconnaît (filet arraché) ; ép. 30 un procédé industriel sans enjeu personnel.
