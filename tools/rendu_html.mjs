@@ -2,6 +2,7 @@
 //   node tools/rendu_html.mjs scene.html sortie.mp4 [--fps 30] [--from 0] [--to DUR] [--crf 16]
 //                             [--timeline timeline.json]   # écrit window.timeline() (événements sonores, trajectoires)
 //                             [--frames t1,t2,...  --out dossier]   # images clés PNG au lieu d'une vidéo
+//                             [--gl]   # scène WebGL (three.js) : rendu logiciel SwiftShader dans le cloud (lent, ~2-4 s/image), Metal sur Mac
 // Chromium = celui de Playwright (préinstallé dans le cloud). Taille lue sur le <canvas> (1080×1920 par défaut).
 // Sert aux essais hors moteur (épreuve muette, comédie sans voix) : essais/moustique/scene.html.
 import { createRequire } from "node:module";
@@ -19,8 +20,10 @@ const html = fs.readFileSync(scene, "utf8");
 const dims = html.match(/<canvas[^>]*width="(\d+)"[^>]*height="(\d+)"/) || html.match(/<svg[^>]*width="(\d+)"[^>]*height="(\d+)"/);
 const W = dims ? +dims[1] : 1080, H = dims ? +dims[2] : 1920;
 
-const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars"] });
+const gl = args.includes("--gl") ? (process.platform === "darwin" ? ["--use-angle=metal"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]) : [];
+const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars", ...gl] });
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+page.on("pageerror", (e) => console.error("page :", e.message));
 await page.goto("file://" + path.resolve(scene));
 const DUR = await page.evaluate(() => window.DUR);
 const from = +opt("--from", 0), to = +opt("--to", DUR);

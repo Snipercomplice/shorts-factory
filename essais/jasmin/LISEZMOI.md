@@ -48,3 +48,19 @@ dans le Reel complet, la couche fleurs/feuilles (7-13 s) doit l'établir avant l
 - Pétales stylisés (un sambac simple a 5-9 pétales arrondis ; ici 7 + 5, faux 3D par ordre de profondeur) ; pas de rosée, pas de vent.
 - Mains schématiques (paume + doigts sur le rebord) ; aucun visage. Pas de son, pas de musique : l'épreuve juge l'image seule.
 - Deux plans sur les cinq du Reel ; ni couche fleurs/feuilles, ni tasse, ni « Yesmine » encore.
+
+## Recadrage v2 (7/11) : réaliser, pas illustrer
+h (7/11 02:01Z, #121 commentaire 6700706266) : la v1 illustre les phrases une par une ; il veut une mise en scène de
+réalisateur (cadrages, raccords, caméra qui découvre, profondeur, matières) et doute que le Canvas 2D suffise.
+Storyboard v2 (6 plans), évaluation du Canvas et alternative hybride : doc « Jasmin v2 — storyboard réalisateur et
+faisabilité » (artefact Claude). Test de faisabilité = plan 2 « Entrer dans la fleur » en 3D :
+| Fichier | Rôle |
+|---|---|
+| `plan2_3d/src.js` | scène three.js (MIT, `studio/node_modules`) : pétales en surfaces paramétriques translucides (transmission), calice, contre-jour couchant, lune, ciel en dégradé animé, bokeh (BokehPass), caméra qui entre dans le calice ; expose `draw(t)`/`DUR` comme une scène canvas |
+| `plan2_3d/bundle.mjs` | esbuild → `build/jasmin/plan2_3d.html` + `.bundle.js` (page autonome) |
+| `tools/rendu_html.mjs --gl` | nouveau : Chromium avec SwiftShader (cloud) ou Metal (Mac) pour une page WebGL |
+```
+cd studio && npm ci                                              # three + esbuild (une fois par conteneur)
+node essais/jasmin/plan2_3d/bundle.mjs build/jasmin/plan2_3d.html
+node tools/rendu_html.mjs build/jasmin/plan2_3d.html build/jasmin/plan2_3d_test.mp4 --gl --fps 30   # ~2,5 s/image dans le cloud
+```
