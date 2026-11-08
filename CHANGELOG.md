@@ -1,4 +1,5 @@
 # Historique
+- 8/11 · Routine (gel de production) : stats du jour, bilans H+72 ép. 31 (2 080 vues, 51 %, 0 partage : hypothèse réfutée) et ép. 32 (3 134 vues, 51 %, 1,28 ‰ : non contredite, objectifs manqués) écrits dans `statut.json` (`bilan_h72`), delta R&D #121 (6718351572).
 - 7/11 · Ép. 30 friction, bilan H+72 : 2 135 vues IG, 45 % regardé, 0 partage ; objectifs ratés, hypothèse contredite (ép. 29 au même âge : 10 986 / ~72 % / 17) — section bilan de `recherche/procede_soudage_friction_2026-11-04.md`.
 - 7/11 · Routine (gel de production) : stats du jour (analyste, étiquettes), bilan H+24 moustique (55 %, 0,49 ‰), ép. 29 H+72 cité, delta R&D #121 (6703495770).
 - 7/11 · Jasmin v2 (recadrage h : réaliser, pas illustrer) : storyboard réalisateur + évaluation Canvas + alternative hybride (doc « Jasmin v2 — storyboard réalisateur et faisabilité ») ; test de faisabilité plan 2 en three.js (`essais/jasmin/plan2_3d/`), `tools/rendu_html.mjs --gl` (WebGL headless). Attend la décision de h.

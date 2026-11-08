@@ -1,5 +1,5 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (07/11 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (08/11 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
 Médianes : % regardé 50 %, partages 0.5 ‰ (n = 24).
 Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 0 pas encore à l'âge ; données brutes intactes dans mesures/stats_reels.csv.
@@ -77,11 +77,12 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 0 pas enc
 | creneau = C | 4 | 49 % | 0.7 | 2,142 |
 | creneau = H | 11 | 55 % | 1.4 | 2,181 |
 
-**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 16 le 2026-11-07.
+**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 16 le 2026-11-08.
 - 2026-11-03 : +1 (total 14)
 - 2026-11-04 : +0 (total 14)
 - 2026-11-05 : +1 (total 15)
 - 2026-11-06 : +1 (total 16)
 - 2026-11-07 : +0 (total 16)
+- 2026-11-08 : +0 (total 16)
 
 <!-- analyste:fin -->
