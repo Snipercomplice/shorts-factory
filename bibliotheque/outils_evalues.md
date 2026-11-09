@@ -11,6 +11,7 @@ Outils, dépôts et guides tiers déjà jugés : ne pas refaire l'évaluation. L
 | [instagram-agent-skill](/mnt/project-files/recherche/instagram_agent_skill.md) | MIT, extrait copié dans [third_party](../third_party/instagram-agent-skill/README.md) (20/10) |
 | [Ruflo](/mnt/project-files/recherche/ruflo.md) | écarté (19/10) |
 | [MiniMax H3](/mnt/project-files/recherche/minimax_h3.md) | écarté : licence interdit UE/US (21/10) |
+| [NextPhase « Editor V1 » (skill montage documentaire)](/mnt/project-files/recherche/nextphase_editor_v1_2026-11-09.md) | ne pas installer : exige un face caméra 16:9, 1 image/0,6-1,5 s, matière à droits ; reprendre la mesure des références et la re-transcription du mix final (9/11) |
 | [Graphify](/mnt/project-files/recherche/graphify.md) | ne pas installer (28/10) |
 | [Karpathy sur GitHub](/mnt/project-files/recherche/karpathy_github.md) | rien à installer, idée garder/jeter reprise (30/10) |
 | [Doc « Google credits » + chaîne @techhacks_ai](/mnt/project-files/recherche/techhacks_ai_credits_google_2026-11-01.md) | 300 $ Cloud ne paie pas Gemini ; Prepay 5 $ = fin des 429 du juge (décision h) ; chaîne sous notre médiane, rien à reprendre (1/11) |
