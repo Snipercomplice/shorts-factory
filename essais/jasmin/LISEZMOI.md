@@ -84,3 +84,11 @@ Les clés du test (10/11) viennent du connecteur Canva (génération d'image ave
 944×1680) ; elles sont dans `/mnt/project-files/videos/jasmin/test_botanique/cles/`. Pour sortir une image de Canva en
 pleine définition : la poser dans un design puis l'exporter en PNG. Limites : passage trois quarts → ouverte trop rapide
 (il manque une clé), morphing moins fluide qu'une vraie vidéo, quota IA Canva atteint après six images.
+
+### Épreuve du mouvement (10/11, 12:50 Paris)
+h valide la direction, pas encore le mouvement : le morphing trois quarts → ouverte change l'orientation de la fleur.
+Constat : les clés bud → q3 sont de profil, `hero` est de face ; aucune interpolation ne relie proprement deux points
+de vue. Une clé de plus demandée « entre q3 et hero » est ressortie de profil (inutilisable), puis le quota d'images
+Canva s'est épuisé. Remède sans nouvelle image : `--coupe 3.4` (morphing de profil jusqu'à q3, coupe franche vers un
+plan serré de la fleur ouverte de face, la nuit tombe ensuite). Halo ramené à une diffusion constante (`--halo 0.08`).
+Règle pour la suite : toutes les clés d'un même plan gardent le même point de vue ; un changement de point de vue = une coupe.

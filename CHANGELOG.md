@@ -1,4 +1,5 @@
 # Historique
+- 10/11 · Jasmin v3, épreuve du mouvement : `eclosion.py --coupe` (morphing de profil puis coupe vers la fleur ouverte de face) et halo constant ; la clé intermédiaire demandée n'a pas gardé l'orientation et le quota d'images Canva est épuisé. Rien publié.
 - 10/11 · Jasmin v3 (recadrage définitif de h : la fleur comme star) : test d'éclosion 7,6 s à partir de six images clés photographiques générées + morphing à flot optique (`essais/jasmin/eclosion.py`), direction visuelle et scénario dans le doc « Jasmin v3 » ; Canvas géométrique et 3D procédurale abandonnés pour la fleur. Rien publié.
 - 10/11 · Routine (gel de production) : stats du jour (médianes 50 % / 0,5 ‰, n = 24 ; abonnés IG 16, +0 depuis le 6/11), aucun bilan H+24/H+72 en fenêtre, delta R&D #121 (6760916182).
 - 9/11 · Évaluation du skill NextPhase « Editor V1 » (dossier Drive partagé par h) : ne pas installer (face caméra 16:9, coupes 0,6-1,5 s, matière à droits) ; à reprendre : mesure chiffrée des références, re-transcription du mix final, musique coupée sous la chute — `/mnt/project-files/recherche/nextphase_editor_v1_2026-11-09.md`. Radar du 9/11 classé.
