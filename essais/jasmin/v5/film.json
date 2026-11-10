@@ -1,0 +1,208 @@
+{
+ "_note": "Jasmin V5, film complet de prévisualisation privée (11/11/2026), 19,2 s. Plans 1 et 4 PROVISOIRES : ils tiendront la place du time-lapse d'éclosion d'Adance (YouTube Lft4ps0Jf64, licence standard, autorisation écrite non obtenue, fichier non téléchargé). Le bouton vu de dessus (plan 1) et la fleur ouverte (plan 4), photos de la même série (Rafael Rodrigues, Unsplash), les remplacent en attendant, marquée à l'écran. Coupes une image avant les notes d'Opalescent (départ 10,96 s : la note la plus forte tombe sur l'éclosion à 4,5 s). Rendu : python3 tools/montage.py essais/jasmin/v5/film.json build/jasmin/v5/film_muet.mp4 ; son : essais/jasmin/v5/son.py",
+ "format": {
+  "l": 1080,
+  "h": 1920,
+  "ips": 30
+ },
+ "duree": 19.2,
+ "ouverture": 0.0,
+ "fermeture": 0.8,
+ "credits_acceptes": false,
+ "look": {
+  "ombres": [
+   0.93,
+   1.01,
+   1.05
+  ],
+  "hautes": [
+   1.0,
+   1.0,
+   0.99
+  ],
+  "force": 0.5,
+  "contraste": 1.03,
+  "saturation": 0.96,
+  "vignette": 0.18,
+  "grain": 0.014
+ },
+ "sources": {
+  "bouton": {
+   "fichier": "/mnt/project-files/medias/jasmin/v4/unsplash_EGauwJncsGM_rafael-rodrigues.jpg",
+   "page": "https://unsplash.com/photos/white-jasmine-flower-bud-EGauwJncsGM",
+   "licence": "Unsplash",
+   "auteur": "Rafael Rodrigues"
+  },
+  "lune": {
+   "fichier": "/mnt/project-files/medias/jasmin/v4/pexels_4814493_dan-cristian-paduret.mp4",
+   "page": "https://www.pexels.com/video/view-of-moon-through-leaves-4814493/",
+   "licence": "Pexels",
+   "auteur": "Dan Cristian Pădureț"
+  },
+  "rosette": {
+   "fichier": "/mnt/project-files/medias/jasmin/v4/unsplash_35B4RSkeQvk_rafael-rodrigues.jpg",
+   "page": "https://unsplash.com/photos/white-jasmine-flower-in-bloom-35B4RSkeQvk",
+   "licence": "Unsplash",
+   "auteur": "Rafael Rodrigues"
+  },
+  "etoile": {
+   "fichier": "/mnt/project-files/medias/jasmin/v4/unsplash_vpNtQJNnhu4_rafael-rodrigues.jpg",
+   "page": "https://unsplash.com/photos/jasmine-flower-bud-with-dark-leaves-vpNtQJNnhu4",
+   "licence": "Unsplash",
+   "auteur": "Rafael Rodrigues"
+  }
+ },
+ "plans": [
+  {
+   "source": "etoile",
+   "debut": 0.0,
+   "fin": 1.5,
+   "cadre": {
+    "de": [
+     0.52,
+     0.466,
+     0.8,
+     0
+    ]
+   },
+   "etalonnage": {
+    "exposition": 0.35
+   }
+  },
+  {
+   "source": "bouton",
+   "debut": 1.5,
+   "fin": 3.2,
+   "cadre": {
+    "de": [
+     0.58,
+     0.6,
+     0.64,
+     0
+    ]
+   },
+   "etalonnage": {
+    "exposition": 0.35
+   }
+  },
+  {
+   "source": "lune",
+   "debut": 3.2,
+   "fin": 4.4667,
+   "cadre": {
+    "de": [
+     0.7435,
+     0.503,
+     0.8,
+     0
+    ]
+   },
+   "video": {
+    "depart": 6.0,
+    "vitesse": 20.0,
+    "interp": "melange",
+    "filtres": "tmix=frames=16,colorchannelmixer=rr=1:gr=0.7:gg=0.3:br=0.8:bb=0.2,curves=all='0/0 0.40/0.14 0.50/0.28 0.60/0.54 0.74/0.88 0.86/0.97 1/1'"
+   },
+   "etalonnage": {
+    "temperature": 0.25,
+    "teinte": -0.15
+   }
+  },
+  {
+   "source": "rosette",
+   "debut": 4.4667,
+   "fin": 10.4667,
+   "cadre": {
+    "de": [
+     0.552,
+     0.65,
+     0.7,
+     0
+    ]
+   },
+   "etalonnage": {
+    "exposition": 0.4
+   }
+  },
+  {
+   "source": "rosette",
+   "debut": 10.4667,
+   "fin": 14.4667,
+   "cadre": {
+    "de": [
+     0.55,
+     0.59,
+     0.42,
+     0
+    ],
+    "a": [
+     0.55,
+     0.59,
+     0.33,
+     0
+    ],
+    "courbe": "sortie"
+   },
+   "etalonnage": {
+    "exposition": 0.4
+   }
+  },
+  {
+   "source": "rosette",
+   "debut": 14.4667,
+   "fin": 19.2,
+   "cadre": {
+    "de": [
+     0.552,
+     0.65,
+     0.7,
+     0
+    ]
+   },
+   "etalonnage": {
+    "exposition": 0.3
+   }
+  }
+ ],
+ "textes": [
+  {
+   "texte": "PLAN PROVISOIRE · éclosion réelle à venir\n(time-lapse Adance, droits en attente)",
+   "debut": 0.0,
+   "fin": 1.5,
+   "y": 0.075,
+   "taille": 30,
+   "police": "sans",
+   "fondu": 0.15,
+   "couleur": [
+    255,
+    210,
+    120
+   ],
+   "ombre": 0.6
+  },
+  {
+   "texte": "PLAN PROVISOIRE · éclosion réelle à venir\n(time-lapse Adance, droits en attente)",
+   "debut": 4.4667,
+   "fin": 10.4667,
+   "y": 0.075,
+   "taille": 30,
+   "police": "sans",
+   "fondu": 0.15,
+   "couleur": [
+    255,
+    210,
+    120
+   ],
+   "ombre": 0.6
+  },
+  {
+   "texte": "Send this to someone who loves jasmine. 🌸",
+   "debut": 15.4,
+   "fin": 19.2,
+   "y": 0.2,
+   "taille": 46,
+   "fondu": 0.8,
+   "fondu_sortie": 0.8
+  }
+ ]
+}
