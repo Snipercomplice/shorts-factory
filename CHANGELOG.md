@@ -1,4 +1,5 @@
 # Historique
+- 10/11 · Routine (gel de production) : stats du jour (médianes 50 % / 0,5 ‰, n = 24 ; abonnés IG 16, +0 depuis le 6/11), aucun bilan H+24/H+72 en fenêtre, delta R&D #121 (6760916182).
 - 9/11 · Évaluation du skill NextPhase « Editor V1 » (dossier Drive partagé par h) : ne pas installer (face caméra 16:9, coupes 0,6-1,5 s, matière à droits) ; à reprendre : mesure chiffrée des références, re-transcription du mix final, musique coupée sous la chute — `/mnt/project-files/recherche/nextphase_editor_v1_2026-11-09.md`. Radar du 9/11 classé.
 - 9/11 · Routine (gel de production) : stats du jour, bilan H+72 moustique (2 034 vues, 55 %, 0,49 ‰, balayage 3 s 50,2 % = 19e/20 : hypothèse non soutenue) écrit dans `statut.json` (`bilan_h72`), delta R&D #121 (6733984015).
 - 8/11 · Routine (gel de production) : stats du jour, bilans H+72 ép. 31 (2 080 vues, 51 %, 0 partage : hypothèse réfutée) et ép. 32 (3 134 vues, 51 %, 1,28 ‰ : non contredite, objectifs manqués) écrits dans `statut.json` (`bilan_h72`), delta R&D #121 (6718351572).
