@@ -48,6 +48,8 @@ tools/            scripts : contrôle des textes, voix, calage, chaîne fixe (ma
 mesures/          métriques d'usine (tokens, temps, reprises par épisode)
 ```
 
+**Médias existants avant génération** : `bibliotheque/medias.csv` indexe les photos et vidéos de banques déjà contrôlées (source exacte, résolution, licence, identification, statut) ; `python3 tools/medias_commons.py` inventorie une catégorie Wikimedia Commons. Chercher là avant de générer une image.
+
 ## Documentation
 
 [bibliotheque/INDEX.md](bibliotheque/INDEX.md) : chaque document du projet (brief, recherches, plans, modes d'emploi, son, marque) rangé par catégorie (sujets, écriture et accroches, viralité, montage, son, voix, automatisation, publication, analyse, outils évalués, marque, archives), sans déplacer les fichiers. `python3 tools/bibliotheque.py` liste les documents non classés et les liens morts (code 1) ; `--publier` recopie la bibliothèque dans `/mnt/project-files/bibliotheque/` pour la lire dans l'app.
@@ -104,6 +106,8 @@ Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie �
 | FLUX.1 schnell (images) | Apache 2.0 | oui |
 | Fond 2D `flat2d` (voiture, décor, graphes, personnage raton laveur : dessins originaux du dépôt) | propriété du projet | oui |
 | three.js r171 + esbuild + puppeteer-core (scène 3D `holo3d`) | MIT / MIT / Apache 2.0 | oui |
+| OpenCV (`essais/jasmin/eclosion.py`, morphing par flot optique) | Apache 2.0 | oui |
+| Médias de banques (`bibliotheque/medias.csv`, inventaire `tools/medias_commons.py`) | Pexels / Pixabay : libre sans crédit ; Wikimedia : par fichier (CC0 et domaine public sans crédit, CC BY avec crédit, CC BY-SA écarté) | oui, licence relevée par média avant usage |
 | Modèle CarConcept (Khronos glTF Sample Assets, Eric Chadwick / DGG) | CC-BY 4.0 | oui, crédit en description ; plaque et emblème (logos Khronos) retirés |
 | ~~Pack son v1 : musiques Kevin MacLeod (incompetech)~~ | CC BY 4.0 | plus utilisées depuis le 30/10 (h : aucun crédit) ; `lint_episode.py` les refuse |
 | Pack son v1 : bruitages et 10 musiques Mixkit (2 le 28/10, 8 le 30/10 ; liste et `peak_in_file` dans `studio/flat2d/SCENES.md` §3, preuves dans `MANIFEST.md`) | Mixkit Sound Effects / Stock Music Free License | oui (vidéos en ligne, réseaux sociaux), sans crédit ; interdit : CD/DVD, TV/radio, jeux ; pas de revente du pack, hors git |
