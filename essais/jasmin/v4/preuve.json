@@ -1,0 +1,29 @@
+{
+  "_note": "Jasmin V4, version « une seule plante » (10/11/2026) : 3 plans, 9,4 s, aucune image générée. Boutons et fleurs du même clip (le seul clip vidéo libre de Jasminum sambac correct trouvé) et une lune en accéléré réel. Une première version à 4 plans insérait avant les fleurs des boutons sur fond noir d'un autre cultivar (Pexels 36666888) : retirée après le contrôle botanique. Les fleurs sont mouillées et filmées de jour : ni « rosée » ni « matin » ne se lisent dans l'image. Rendu : python3 tools/montage.py essais/jasmin/v4/preuve.json build/jasmin/v4/v4b_muet.mp4 ; son : essais/jasmin/v4/son.py --version plante",
+  "format": {"l": 1080, "h": 1920, "ips": 30},
+  "duree": 9.4,
+  "ouverture": 0.0, "fermeture": 0.7,
+  "credits_acceptes": false,
+  "look": {"ombres": [0.95, 1.0, 1.06], "hautes": [1.01, 1.0, 0.985], "force": 0.5,
+           "contraste": 1.03, "saturation": 0.96, "vignette": 0.22, "grain": 0.01},
+  "sources": {
+    "plante": {"fichier": "/mnt/project-files/medias/jasmin/v4/pexels_9765680_imam-hossain.mp4", "page": "https://www.pexels.com/video/close-up-of-arabian-jasmine-flowers-9765680/", "licence": "Pexels", "auteur": "Imam Hossain"},
+    "lune": {"fichier": "/mnt/project-files/medias/jasmin/v4/pexels_4814493_dan-cristian-paduret.mp4", "page": "https://www.pexels.com/video/view-of-moon-through-leaves-4814493/", "licence": "Pexels", "auteur": "Dan Cristian Pădureț"}
+  },
+  "plans": [
+    {"source": "plante", "debut": 0.0, "fin": 2.4,
+     "cadre": {"de": [0.14, 0.56, 0.86, 0]},
+     "video": {"depart": 3.4, "vitesse": 1.0, "filtres": "hqdn3d=2:1.5:4:4"},
+     "etalonnage": {"blanc": {"cible": [0.985, 0.995, 1.0], "force": 0.6, "lum": 0.92}, "contraste": 1.05, "verts": 0.8}},
+    {"source": "lune", "debut": 2.4, "fin": 5.6,
+     "cadre": {"de": [0.774, 0.535, 0.92, 0]},
+     "video": {"depart": 6.0, "vitesse": 14.0, "interp": "melange"},
+     "etalonnage": {"blanc": {"cible": [0.985, 0.995, 1.0], "force": 0.6}, "gamma": 0.62, "saturation": 0.92},
+     "entree": {"type": "fondu", "duree": 0.6}},
+    {"source": "plante", "debut": 5.6, "fin": 9.4,
+     "cadre": {"de": [0.627, 0.5, 1.0, 0]},
+     "video": {"depart": 17.0, "vitesse": 1.0, "filtres": "hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.6:5:5:0.0"},
+     "etalonnage": {"blanc": {"cible": [0.985, 0.995, 1.0], "force": 0.6, "lum": 0.92}, "contraste": 1.05, "verts": 0.8,
+                    "exposition": [[0, -1.0], [0.6, 0.0]]}}
+  ]
+}

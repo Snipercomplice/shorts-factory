@@ -1,0 +1,31 @@
+{
+  "_note": "Jasmin V4, version de nuit corrigée (10/11/2026) : 4 plans, 9,2 s, aucune image générée. Trois photos de la même série (Rafael Rodrigues, jasmin d'Arabie à fleur double) : bouton vert vu de dessus, bouton gonflé de profil, fleur ouverte ; un plan qui bouge pour de vrai (lune derrière des feuilles, accéléré réel × 20). Coupes franches seulement, posées sur les notes de la musique ; la forme claire reste au même endroit de l'écran d'un plan au suivant (bouton, bouton, lune, cœur de la fleur). Ce que le montage ajoute, à dire tel quel : l'étalonnage « nuit américaine » du plan de lune (tourné au crépuscule, assombri par mélange de canaux et courbe), une avancée lente et amortie sur la fleur finale, +0,35 à +0,4 d'exposition sur les photos. Les trois photos montrent trois états du même type de plante, pas la même fleur suivie dans le temps ; la lune n'a pas été filmée au-dessus du jasmin. Une première version ouvrait sur 2,6 s de ciel de crépuscule (Mixkit 1938) : retirée après la critique à l'aveugle (ouverture vide, sujet trop petit et trop sombre au téléphone). Rendu : python3 tools/montage.py essais/jasmin/v4/nuit.json build/jasmin/v4/nuit_muet.mp4 ; son : essais/jasmin/v4/son.py",
+  "format": {"l": 1080, "h": 1920, "ips": 30},
+  "duree": 9.2,
+  "ouverture": 0.0, "fermeture": 0.7,
+  "credits_acceptes": false,
+  "look": {"ombres": [0.93, 1.01, 1.05], "hautes": [1.0, 1.0, 0.99], "force": 0.5,
+           "contraste": 1.03, "saturation": 0.96, "vignette": 0.18, "grain": 0.014},
+  "sources": {
+    "etoile": {"fichier": "/mnt/project-files/medias/jasmin/v4/unsplash_vpNtQJNnhu4_rafael-rodrigues.jpg", "page": "https://unsplash.com/photos/jasmine-flower-bud-with-dark-leaves-vpNtQJNnhu4", "licence": "Unsplash", "auteur": "Rafael Rodrigues"},
+    "bouton": {"fichier": "/mnt/project-files/medias/jasmin/v4/unsplash_EGauwJncsGM_rafael-rodrigues.jpg", "page": "https://unsplash.com/photos/white-jasmine-flower-bud-EGauwJncsGM", "licence": "Unsplash", "auteur": "Rafael Rodrigues"},
+    "lune": {"fichier": "/mnt/project-files/medias/jasmin/v4/pexels_4814493_dan-cristian-paduret.mp4", "page": "https://www.pexels.com/video/view-of-moon-through-leaves-4814493/", "licence": "Pexels", "auteur": "Dan Cristian Pădureț"},
+    "rosette": {"fichier": "/mnt/project-files/medias/jasmin/v4/unsplash_35B4RSkeQvk_rafael-rodrigues.jpg", "page": "https://unsplash.com/photos/white-jasmine-flower-in-bloom-35B4RSkeQvk", "licence": "Unsplash", "auteur": "Rafael Rodrigues"}
+  },
+  "plans": [
+    {"source": "etoile", "debut": 0.0, "fin": 1.3,
+     "cadre": {"de": [0.52, 0.466, 0.88, 0]},
+     "etalonnage": {"exposition": 0.35}},
+    {"source": "bouton", "debut": 1.3, "fin": 3.0666,
+     "cadre": {"de": [0.58, 0.60, 0.64, 0]},
+     "etalonnage": {"exposition": 0.35}},
+    {"source": "lune", "debut": 3.0666, "fin": 5.2,
+     "cadre": {"de": [0.7435, 0.503, 0.80, 0]},
+     "video": {"depart": 6.0, "vitesse": 20.0, "interp": "melange",
+               "filtres": "tmix=frames=16,colorchannelmixer=rr=1:gr=0.7:gg=0.3:br=0.8:bb=0.2,curves=all='0/0 0.40/0.09 0.50/0.20 0.60/0.48 0.74/0.86 0.86/0.96 1/1'"},
+     "etalonnage": {"temperature": 0.25, "teinte": -0.15}},
+    {"source": "rosette", "debut": 5.2, "fin": 9.2,
+     "cadre": {"de": [0.552, 0.60, 0.80, 0], "a": [0.5518, 0.599, 0.72, 0], "courbe": "sortie"},
+     "etalonnage": {"exposition": 0.4}}
+  ]
+}

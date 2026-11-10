@@ -48,7 +48,7 @@ tools/            scripts : contrôle des textes, voix, calage, chaîne fixe (ma
 mesures/          métriques d'usine (tokens, temps, reprises par épisode)
 ```
 
-**Médias existants avant génération** : `bibliotheque/medias.csv` indexe les photos et vidéos de banques déjà contrôlées (source exacte, résolution, licence, identification, statut) ; `python3 tools/medias_commons.py` inventorie une catégorie Wikimedia Commons. Chercher là avant de générer une image.
+**Médias existants avant génération** : `bibliotheque/medias.csv` indexe les photos et vidéos de banques déjà contrôlées (source exacte, résolution, licence, identification, statut) ; `python3 tools/medias_commons.py` inventorie une catégorie Wikimedia Commons. Chercher là avant de générer une image. `python3 tools/montage.py decoupage.json sortie.mp4` monte ces médias réels (cadres, coupes et fondus, accéléré réel, étalonnage, textes) sans inventer un pixel, et refuse toute source absente de l'index ou non « retenu » : méthode et format dans [docs/montage_medias_reels.md](docs/montage_medias_reels.md), exemples dans `essais/jasmin/v4/`.
 
 ## Documentation
 
@@ -78,6 +78,7 @@ bash studio/produce.sh episodes/<id>                    # → exports/<id>/ (~4 
 python3 tools/qa_video.py episodes/<id>                 # 0 ALERTE avant « ok vidéo »
 python3 tools/sfx_maison.py                            # bruitages maison_* absents du pack (dans le pack son, hors git)
 node tools/rendu_html.mjs scene.html sortie.mp4 --fps 30 --timeline tl.json   # scène HTML autonome (draw(t)) → MP4, hors moteur (essais/moustique)
+python3 tools/montage.py decoupage.json sortie.mp4      # montage de médias réels indexés (photos, vidéos de banques) → MP4 muet ; --planche, --image, --manifeste
 python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
 ```
 
@@ -106,8 +107,8 @@ Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie �
 | FLUX.1 schnell (images) | Apache 2.0 | oui |
 | Fond 2D `flat2d` (voiture, décor, graphes, personnage raton laveur : dessins originaux du dépôt) | propriété du projet | oui |
 | three.js r171 + esbuild + puppeteer-core (scène 3D `holo3d`) | MIT / MIT / Apache 2.0 | oui |
-| OpenCV (`essais/jasmin/eclosion.py`, morphing par flot optique) | Apache 2.0 | oui |
-| Médias de banques (`bibliotheque/medias.csv`, inventaire `tools/medias_commons.py`) | Pexels / Pixabay : libre sans crédit ; Wikimedia : par fichier (CC0 et domaine public sans crédit, CC BY avec crédit, CC BY-SA écarté) | oui, licence relevée par média avant usage |
+| OpenCV (`tools/montage.py` : cadrage et étalonnage des médias réels ; `essais/jasmin/eclosion.py` : morphing par flot optique) | Apache 2.0 | oui |
+| Médias de banques (`bibliotheque/medias.csv`, inventaire `tools/medias_commons.py`, montage `tools/montage.py`) | Pexels / Pixabay / Unsplash (hors Unsplash+) / Mixkit (licence « Free ») : libre sans crédit ; Wikimedia : par fichier (CC0 et domaine public sans crédit, CC BY avec crédit, CC BY-SA écarté) ; YouTube, Vimeo, Reddit : autorisation écrite de l'auteur | oui, licence relevée par média avant usage |
 | Modèle CarConcept (Khronos glTF Sample Assets, Eric Chadwick / DGG) | CC-BY 4.0 | oui, crédit en description ; plaque et emblème (logos Khronos) retirés |
 | ~~Pack son v1 : musiques Kevin MacLeod (incompetech)~~ | CC BY 4.0 | plus utilisées depuis le 30/10 (h : aucun crédit) ; `lint_episode.py` les refuse |
 | Pack son v1 : bruitages et 10 musiques Mixkit (2 le 28/10, 8 le 30/10 ; liste et `peak_in_file` dans `studio/flat2d/SCENES.md` §3, preuves dans `MANIFEST.md`) | Mixkit Sound Effects / Stock Music Free License | oui (vidéos en ligne, réseaux sociaux), sans crédit ; interdit : CD/DVD, TV/radio, jeux ; pas de revente du pack, hors git |
