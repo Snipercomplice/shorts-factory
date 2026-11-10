@@ -64,3 +64,23 @@ cd studio && npm ci                                              # three + esbui
 node essais/jasmin/plan2_3d/bundle.mjs build/jasmin/plan2_3d.html
 node tools/rendu_html.mjs build/jasmin/plan2_3d.html build/jasmin/plan2_3d_test.mp4 --gl --fps 30   # ~2,5 s/image dans le cloud
 ```
+
+## Recadrage définitif du 10/11 : la fleur comme star (v3)
+
+h : le plus beau Reel possible sur le jasmin ; plus de thé, de tasse ni de prénom ; fin « Send this to someone who loves
+jasmine. 🌸 ». Canvas géométrique et 3D procédurale abandonnés pour la fleur. Direction et scénario : doc « Jasmin v3 —
+la fleur comme star : direction visuelle et test » (artefact Claude).
+
+Méthode retenue : images clés photographiques générées (même cadrage, états successifs) + morphing à flot optique.
+| Fichier | Rôle |
+|---|---|
+| `eclosion.py` | relie les clés `bud, q1, half, q3, hero, night` (PNG, même cadrage) : flot optique DIS (OpenCV, Apache 2.0), fondu resserré, travelling avant, poussières, halo, grain → MP4 1080×1920 |
+| `image_gemini.py` | image ou variation d'image par Gemini via le proxy ; refusé le 10/11 (quota gratuit à 0 pour les modèles d'image tant que le prépaiement n'est pas activé) |
+```
+pip install opencv-python-headless
+python3 essais/jasmin/eclosion.py dossier_cles build/jasmin/v3/eclosion.mp4      # ~3 min pour 7,6 s dans le cloud
+```
+Les clés du test (10/11) viennent du connecteur Canva (génération d'image avec image de référence pour garder le cadrage,
+944×1680) ; elles sont dans `/mnt/project-files/videos/jasmin/test_botanique/cles/`. Pour sortir une image de Canva en
+pleine définition : la poser dans un design puis l'exporter en PNG. Limites : passage trois quarts → ouverte trop rapide
+(il manque une clé), morphing moins fluide qu'une vraie vidéo, quota IA Canva atteint après six images.

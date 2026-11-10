@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Jasmin v2 : lire le doc « Jasmin v2 — storyboard réalisateur et faisabilité » et le test 3D (`videos/jasmin/test_3d/plan2_3d_test.mp4`), puis dire go / non sur la v2 hybride (150-200 k tokens, aucune dépense) et répondre aux 3 cases à cocher (fil « Produire le Reel jasmin The Flower That Disappears »)
+- Jasmin v3 : regarder le test d'éclosion (`videos/jasmin/test_botanique/jasmin_eclosion_test.mp4`) et le doc « Jasmin v3 — la fleur comme star », puis dire go / non et choisir la source d'images : prépaiement Gemini (< 3 $ pour le Reel) ou attendre le quota Canva (fil « Produire le Reel jasmin The Flower That Disappears »)
 - Ép. 34 compteur trafiqué : regarder l'épreuve muette 5 s (`videos/epreuves/compteur/epreuve_compteur_v2.mp4` dans les fichiers du projet) puis dire : production complète (~22 s, 110-140 k tokens) ou arrêt ; gel jusque-là (fil « Préparer l'épisode compteur kilométrique trafiqué »)
 - Vidéo longue FR ép. 1 monoxyde (14:12, 1440p) : la regarder (`videos/fr_long_01_monoxyde/` dans les fichiers du projet) et dire « ok vidéo » ou ce qui cloche (fil « Produire l'épisode sur le monoxyde de carbone »)
 - Ép. 26 « téléphone à la pompe » prêt pour 13 h (planche 8, vidéo 9, publication 9) mais juge texte jamais ok : dire oui ou non sur la carte du fil « Shorts du jour (Under the Hood) » du 3/11
