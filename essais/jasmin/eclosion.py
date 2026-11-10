@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Éclosion du jasmin à partir d'images clés photographiques (bouton, mi-ouverte, ouverte, nuit).
-Usage : python3 essais/jasmin/eclosion.py dossier_cles sortie.mp4 [--fps 30]
-Le dossier contient les clés d'éclosion dans l'ordre bud, q1, half, q3, hero (q1 et q3 facultatives)
+Usage : python3 essais/jasmin/eclosion.py dossier_cles sortie.mp4 [--fps 30] [--halo 0.08] [--coupe 3.4]
+Le dossier contient les clés d'éclosion dans l'ordre bud, q1, half, q3, q4, hero (q1, q3, q4 facultatives)
 puis night.png, toutes de même cadrage (944x1680 ou plus).
 Méthode : morphing par flot optique (OpenCV DIS, Apache 2.0) entre images clés, travelling avant
 lent, poussières lumineuses, halo, grain. Aucune image n'est inventée entre les clés : le flot
 déplace la matière des deux clés voisines et les fond.
+--coupe T : la clé hero n'est plus atteinte par morphing (elle est vue de face alors que les autres sont de profil) ;
+à T secondes, coupe franche vers un plan plus serré de la fleur ouverte, puis la nuit tombe.
 Dépendances : numpy, opencv-python-headless, ffmpeg.
 """
 import sys, os, subprocess, numpy as np, cv2
@@ -13,6 +15,7 @@ import sys, os, subprocess, numpy as np, cv2
 src, out = sys.argv[1], sys.argv[2]
 FPS = int(sys.argv[sys.argv.index("--fps") + 1]) if "--fps" in sys.argv else 30
 W, H, DUR = 1080, 1920, 7.6
+HALO = float(sys.argv[sys.argv.index("--halo") + 1]) if "--halo" in sys.argv else 0.08
 T = dict(bloom0=0.5, bloom1=4.2, night0=4.2, night1=7.0)
 
 def charge(n):
@@ -22,9 +25,11 @@ def charge(n):
     y = (im.shape[0] - H) // 2
     return np.clip(im[y:y + H], 0, 1)
 
-NOMS = [n for n in ("bud", "q1", "half", "q3", "hero") if os.path.exists(os.path.join(src, n + ".png"))] + ["night"]
+NOMS = [n for n in ("bud", "q1", "half", "q3", "q4", "hero") if os.path.exists(os.path.join(src, n + ".png"))] + ["night"]
 K = [charge(n) for n in NOMS]
-NB = len(K) - 2                                   # nombre d'intervalles d'éclosion
+COUPE = float(sys.argv[sys.argv.index("--coupe") + 1]) if "--coupe" in sys.argv else None
+NB = len(K) - 2 - (1 if COUPE else 0)             # nombre d'intervalles d'éclosion (sans hero si coupe)
+if COUPE: T.update(bloom1=COUPE + 0.5, night0=COUPE + 1.0, night1=7.2)   # la fleur s'ouvre encore au moment de la coupe
 dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 dis.setFinestScale(1)
 
@@ -45,7 +50,7 @@ def morph(i, u):
     fab, fba = PAIRES[i]
     a = cv2.remap(K[i], gx - u * fab[..., 0], gy - u * fab[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     b = cv2.remap(K[i + 1], gx - (1 - u) * fba[..., 0], gy - (1 - u) * fba[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    if i == NB: w = u                                                 # la nuit tombe lentement : fondu sur toute la durée
+    if i == len(K) - 2: w = u                                                 # la nuit tombe lentement : fondu sur toute la durée
     else: v = min(1, max(0, (u - 0.28) / 0.44)); w = v * v * (3 - 2 * v)   # éclosion : fondu resserré, moins de double exposition
     return a * (1 - w) + b * w
 
@@ -64,17 +69,20 @@ for k in range(n):
     e = (t - T["bloom0"]) / (T["bloom1"] - T["bloom0"]); e = min(1, max(0, e))
     p = NB * (0.25 * lisse(e) + 0.75 * e)             # avance presque régulière, départ et arrivée adoucis
     nu = lisse((t - T["night0"]) / (T["night1"] - T["night0"]))
-    if nu > 0: im = morph(NB, nu)
+    apres = COUPE is not None and t >= COUPE
+    if apres: im = morph(len(K) - 2, nu)
+    elif nu > 0 and not COUPE: im = morph(NB, nu)
     else: i = min(NB - 1, int(p)); im = morph(i, p - i)
     # travelling avant vers la fleur, léger flottement
     z = 1.0 + 0.20 * lisse(t / DUR) ** 0.9
     cx, cy = W * (0.555 + 0.004 * np.sin(t * 0.9)), H * (0.335 + 0.003 * np.sin(t * 0.7 + 1))
+    if apres: z = 1.50 + 0.10 * (t - COUPE) / (DUR - COUPE); cx, cy = W * 0.545, H * 0.325     # plan serré, la caméra continue d'avancer
     M = np.float32([[z, 0, cx - z * cx + 6 * np.sin(t * 0.5)], [0, z, cy - z * cy]])
     im = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     # halo : la fleur irradie un peu plus à mesure qu'elle s'ouvre et que la nuit tombe
     lum = np.clip(im.max(axis=2, keepdims=True) - 0.72, 0, 1) * 3.2
     halo = cv2.GaussianBlur(im * lum, (0, 0), 38)
-    im = im + halo * (0.16 + 0.20 * p / NB - 0.14 * nu)
+    im = im + halo * HALO                        # diffusion d'optique constante : la fleur est éclairée, elle n'éclaire pas
     # poussières / pollens hors foyer, chauds puis froids
     buf = np.zeros((H // 2, W // 2), np.float32)
     for j in range(N):
