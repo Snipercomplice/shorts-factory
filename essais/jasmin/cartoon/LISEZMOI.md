@@ -155,3 +155,17 @@ Le film ne montrait pas le lien de cause : le papillon arrive trop tôt, le jasm
 - Durée : 16,4 s, `window.SHOTS = [0, 2.9, 5.4, 8.6, 11.6, 16.4]`. Le plan 4 (retour apaisé, nectar bu) reste à faire.
 
 Épreuve : `node tools/rendu_html.mjs essais/jasmin/cartoon/film.html epreuve.mp4 --to 8.6` (258 images).
+
+### Feu vert du plan 4 (retour de h du 11/11 23:43)
+
+h valide le principe jour → coucher → éclosion. Intégré à l'assemblage :
+
+- **P1** (3,9 s) en fin d'après-midi (ciel bleu qui dore, soleil plus bas, lumière chaude) ; la trompe tapote deux fois
+  la pointe, puis pousse (le bouton s'écrase un peu, le papillon force, yeux plissés), se replie d'un coup ; il boude ;
+  ensuite seulement les deux coups de tête. Le « ? » est supprimé : c'est le visage qui porte l'information.
+- **P2** (3 s) : bouton agrandi (S 380) au premier plan, papillon qui s'affaisse puis part, plus petit ; soleil couché
+  vers 2 s ; frémissement avec doubles arcs de vibration.
+- **P3** (3,1 s) : crépuscule violet persistant, pas de lune (elle arrive au plan 5).
+- **P4** (3,5 s) : il revient vers la fleur ouverte, sa trompe entre dans la gorge (`THR`), il boit les yeux fermés,
+  petites étincelles de contentement ; une fleur s'ouvre au fond, il se retourne, les suit des yeux, prend son élan et file.
+- Film : 17,7 s, `window.SHOTS = [0, 3.9, 6.9, 10.0, 13.5, 17.7]`.
