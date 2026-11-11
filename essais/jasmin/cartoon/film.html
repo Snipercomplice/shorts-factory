@@ -1,0 +1,458 @@
+<!doctype html>
+<!-- Jasmin, film en CINQ PLANS montés (brief de réalisation de h, 11/11). Scène autonome pour tools/rendu_html.mjs.
+     P1 0-2,6 s    gros plan : le papillon cogne deux fois le bouton qui dort (conflit comique)
+     P2 2,6-4,6 s  il renonce au premier plan ; dans son dos, le bouton se redresse au crépuscule (« retourne-toi ! »)
+     P3 4,6-8,6 s  plan rapproché : le jasmin se détorsade pétale après pétale (premier moment de beauté)
+     P4 8,6-11,6 s il se retourne ; une deuxième puis une troisième fleur s'éveillent en profondeur (nouvelle question)
+     P5 11,6-17 s  plan d'ensemble composé : son vol réveille les bouquets, l'arche fleurit, la lune se dévoile
+     Chaque plan a sa composition ; on raccorde par des coupes, pas par un mouvement continu.
+     Tout est vectoriel (aucune image, aucune police). window.draw(t), window.DUR, window.SHOTS. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const cv = document.getElementById('c'), G = cv.getContext('2d');
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const LO = mk(270, 480), LG = LO.getContext('2d');
+let g = G;
+const W = 1080, H = 1920, TAU = Math.PI * 2;
+window.DUR = 17;
+window.SHOTS = [0, 2.6, 4.6, 8.6, 11.6, 17];
+
+// ---------- outils ----------
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const back = (x, s = 1.70158) => { x = cl(x); const y = x - 1; return 1 + (s + 1) * y * y * y + s * y * y; };
+const outC = x => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+const inQ = x => { x = cl(x); return x * x; };
+const spr = (t, k, w) => t < 0 ? 0 : Math.exp(-k * t) * Math.sin(w * t);
+const sprc = (t, k, w) => t < 0 ? 0 : Math.exp(-k * t) * Math.cos(w * t);
+const bump = (a, b, t, e = 0.08) => ss(a, a + e, t) * (1 - ss(b - e, b, t));
+const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mx = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const rgb = (c, al = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${al})`;
+const M = (a, b, d) => mx(hx(a), hx(b), cl(d));                     // couleur du couchant → couleur de nuit
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function glow(x, y, r, col, al) { if (al <= 0.004) return; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${al})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+// contour organique : jamais un cercle parfait
+function blob(cx, cy, rx, ry, seed, n = 11, irr = 0.2, rot = 0) {
+  const p = []; for (let i = 0; i < n; i++) { const a = i / n * TAU + rot, r = 1 + irr * (rnd(seed + i * 1.7) - .5) * 2; p.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]); }
+  g.beginPath(); g.moveTo((p[n - 1][0] + p[0][0]) / 2, (p[n - 1][1] + p[0][1]) / 2);
+  for (let i = 0; i < n; i++) { const q = p[(i + 1) % n]; g.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + q[0]) / 2, (p[i][1] + q[1]) / 2); }
+  g.closePath();
+}
+// feuille asymétrique, deux tons, nervure
+function leaf(x, y, ang, len, wid, bend, c1, c2, rib) {
+  g.save(); g.translate(x, y); g.rotate(ang); const bx = bend * len;
+  g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-wid, -len * 0.3, -wid * 0.7 + bx * 0.6, -len * 0.8, bx, -len); g.bezierCurveTo(wid * 0.9 + bx * 0.6, -len * 0.75, wid * 1.05, -len * 0.28, 0, 0); g.fillStyle = c1; g.fill();
+  if (c2) { g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(bx * 0.35, -len * 0.5, bx, -len); g.bezierCurveTo(wid * 0.9 + bx * 0.6, -len * 0.75, wid * 1.05, -len * 0.28, 0, 0); g.fillStyle = c2; g.fill(); }
+  if (rib) { g.strokeStyle = rib; g.lineCap = 'round'; g.lineWidth = Math.max(1.5, wid * 0.045); g.beginPath(); g.moveTo(0, -len * 0.03); g.quadraticCurveTo(bx * 0.35, -len * 0.5, bx * 0.95, -len * 0.95); g.stroke();
+    g.lineWidth = Math.max(1, wid * 0.025); for (let k = 1; k <= 3; k++) { const u = k * 0.22, px = bx * 0.5 * u, py = -len * u; g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + wid * 0.4, py - len * 0.1, px + wid * 0.72, py - len * 0.2); g.moveTo(px, py); g.quadraticCurveTo(px - wid * 0.4, py - len * 0.1, px - wid * 0.66, py - len * 0.2); g.stroke(); } }
+  g.restore();
+}
+function star4(x, y, r, col) { g.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * 0.28 : r, a = i * TAU / 8; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fillStyle = col; g.fill(); }
+// dessin doux : on peint en basse définition puis on agrandit (flou d'arrière-plan sans filtre coûteux)
+function soft(fn, blur = 0) { const o = g; g = LG; g.setTransform(0.25, 0, 0, 0.25, 0, 0); fn(); g = o; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; if (blur) g.filter = `blur(${blur}px)`; g.drawImage(LO, 0, 0, W, H); g.filter = 'none'; }
+// matière : grain de papier et lavis irrégulier, préparés une fois
+const grain = mk(540, 960); { const x = grain.getContext('2d'), im = x.createImageData(540, 960); for (let i = 0; i < 540 * 960; i++) { const v = 128 + (rnd(i * 0.37 + 5) - 0.5) * 120; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); }
+const wash = mk(36, 64); { const x = wash.getContext('2d'), im = x.createImageData(36, 64); for (let i = 0; i < 36 * 64; i++) { const v = 128 + (rnd(i * 3.1 + 40) - 0.5) * 110; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); }
+function finish(vig) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const vg = g.createRadialGradient(540, 940, 520, 540, 960, 1240); vg.addColorStop(0, 'rgba(3,6,28,0)'); vg.addColorStop(1, `rgba(3,6,28,${vig})`); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'soft-light'; g.imageSmoothingEnabled = true; g.globalAlpha = 0.5; g.drawImage(wash, 0, 0, W, H); g.globalAlpha = 0.26; g.drawImage(grain, 0, 0, W, H);
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+}
+
+// ---------- le jasmin héros : un seul modèle, du bouton torsadé à la fleur ouverte ----------
+// Vue de trois quarts. Huit pétales inégaux en moulinet. O[i] = ouverture du pétale i (0 enroulé dans le bouton, 1 ouvert).
+const NP = 8, PH = [...Array(NP)].map((_, i) => i * TAU / NP + 0.35 + (rnd(i + 70) - .5) * 0.22);
+const PL = PH.map((_, i) => 0.92 + 0.2 * rnd(i + 80)), PW = PH.map((_, i) => 0.33 + 0.07 * rnd(i + 90)), PA = PH.map((_, i) => (rnd(i + 95) - .5) * 0.5);
+const DORD = [...Array(NP).keys()].sort((a, b) => Math.sin(PH[a]) - Math.sin(PH[b]));      // du fond vers l'avant
+function petalPath(L, w, as, tx) {
+  g.beginPath(); g.moveTo(0, 0);
+  g.bezierCurveTo(-w * 0.42, -L * 0.14, -w * (1.05 + as), -L * 0.82, tx - w * 0.42, -L * 0.95);
+  g.quadraticCurveTo(tx + w * 0.04, -L * 1.07, tx + w * 0.46, -L * 0.94);
+  g.bezierCurveTo(w * (1.05 - as), -L * 0.8, w * 0.42, -L * 0.14, 0, 0);
+}
+function hero(cx, cy, S, tilt, O, CU, d, t, opt = {}) {
+  const open = cl(O.reduce((s, v) => s + cl(v), 0) / NP), k = 0.62, cup = 0.17;
+  const stem = M('#4E9A62', '#1C6A62', d), stemD = M('#356F4C', '#0E4448', d);
+  g.save(); g.translate(cx, cy); g.rotate(tilt); if (opt.sx) g.scale(opt.sx, opt.sy);
+  // calice : lobes fins qui s'écartent
+  g.lineCap = 'round';
+  for (let i = 0; i < 7; i++) { const a = (i - 3) * 0.42 + 0.06 * Math.sin(t * 2 + i), L = S * (0.36 - 0.03 * Math.abs(i - 3)); g.strokeStyle = rgb(i % 2 ? stem : stemD); g.lineWidth = S * 0.04; g.beginPath(); g.moveTo(Math.sin(a) * S * 0.06, S * 0.1); g.quadraticCurveTo(Math.sin(a) * L * 0.9, S * 0.1 - Math.cos(a) * L * 0.5, Math.sin(a * 1.25) * L, S * 0.08 - Math.cos(a * 1.25) * L); g.stroke(); }
+  g.fillStyle = rgb(stem); blob(0, S * 0.13, S * 0.13, S * 0.1, 3, 8, 0.1); g.fill();
+  if (open > 0.02) glow(0, -S * 0.2, S * 2.6, '214,230,255', 0.3 * d * open * (opt.glow ?? 1));
+  const base0 = M('#E4E8B4', '#B9CCD8', d), ivory = M('#FFF6DC', '#EEF2FF', d), shadow = M('#C8B890', '#7E96D8', d);
+  const drawPetal = i => {
+    const o = O[i], oc = cl(o); if (oc < 0.01) return;
+    const tx1 = Math.cos(PH[i]) * PL[i] * S, ty1 = (k * Math.sin(PH[i]) - cup) * PL[i] * S;
+    let a1 = Math.atan2(tx1, -ty1); const l1 = Math.hypot(tx1, ty1);
+    const a0 = (i - 3.5) * 0.045, a = lerp(a0, a1, o) + 0.02 * Math.sin(t * 1.7 + i * 2) * oc + (opt.flut || 0) * 0.05 * Math.sin(t * 9 + i * 1.3);
+    const L = lerp(S * 0.96, l1, oc) * (1 + 0.07 * Math.sin(Math.PI * oc)), w = lerp(PW[i] * S * 0.4, PW[i] * S, cl(CU[i])), tx = Math.sign(a1 || 1) * (CU[i] - 0.25) * L * 0.16;
+    g.save(); g.rotate(a);
+    g.save(); g.translate(S * 0.03, S * 0.04); petalPath(L, w, PA[i], tx); g.fillStyle = `rgba(24,40,110,${0.2 * oc})`; g.fill(); g.restore();   // ombre portée sur le pétale voisin
+    petalPath(L, w, PA[i], tx);
+    let gr = g.createLinearGradient(0, 0, tx, -L); gr.addColorStop(0, rgb(base0)); gr.addColorStop(0.3, rgb(ivory)); gr.addColorStop(1, '#FFFFFF'); g.fillStyle = gr; g.fill();
+    gr = g.createLinearGradient(-w, 0, w, 0); gr.addColorStop(0, rgb(shadow, 0.5)); gr.addColorStop(0.55, rgb(shadow, 0)); g.fillStyle = gr; g.fill();   // côté à l'ombre
+    g.strokeStyle = rgb(M('#B9A882', '#8FA4DC', d), 0.55); g.lineWidth = Math.max(1.5, S * 0.008); g.lineJoin = 'round'; g.stroke();
+    g.strokeStyle = rgb(shadow, 0.35); g.lineWidth = Math.max(1, S * 0.006); g.beginPath(); g.moveTo(0, -L * 0.12); g.quadraticCurveTo(tx * 0.3 + w * 0.08, -L * 0.5, tx * 0.9, -L * 0.86); g.stroke();   // pli central
+    g.save(); petalPath(L, w, PA[i], tx); g.clip(); gr = g.createLinearGradient(0, -L * 0.25, tx, -L); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, `rgba(255,255,255,${0.9 * oc})`); g.strokeStyle = gr; g.lineWidth = Math.max(3, S * 0.034); g.beginPath(); g.moveTo(tx + w * 0.04, -L * 1.03); g.quadraticCurveTo(tx + w * 0.3, -L * 1.0, tx + w * 0.46, -L * 0.94); g.bezierCurveTo(w * (1.05 - PA[i]), -L * 0.8, w * 0.42, -L * 0.14, 0, 0); g.stroke(); g.restore();   // liseré de lumière
+    g.restore();
+  };
+  DORD.slice(0, 4).forEach(drawPetal);
+  if (open > 0.25) {                                               // gorge et étamines
+    const al = ss(0.25, 0.7, open); glow(0, -S * 0.1, S * 0.5, '255,228,140', 0.6 * al);
+    g.fillStyle = rgb(M('#C9D08A', '#B9C890', d), al); blob(0, -S * 0.06, S * 0.11, S * 0.075, 9, 8, 0.12); g.fill();
+    [-0.3, 0.25].forEach((a, i) => { g.strokeStyle = `rgba(240,214,120,${al})`; g.lineWidth = S * 0.018; g.beginPath(); g.moveTo(0, -S * 0.05); g.lineTo(Math.sin(a) * S * 0.16, -S * 0.05 - Math.cos(a) * S * 0.16 * al); g.stroke(); g.fillStyle = `rgba(255,236,150,${al})`; g.beginPath(); g.arc(Math.sin(a) * S * 0.16, -S * 0.05 - Math.cos(a) * S * 0.16 * al, S * 0.028, 0, TAU); g.fill(); });
+  }
+  const left = 1 - open;                                           // le cœur encore torsadé
+  if (left > 0.03) {
+    const Lb = S * lerp(0.6, 1.0, left), wb = S * 0.31 * lerp(0.35, 1, left);
+    g.save(); g.rotate(-0.5 * open);
+    const body = () => { g.beginPath(); g.moveTo(0, S * 0.04); g.bezierCurveTo(-wb * 1.28, -Lb * 0.1, -wb * 1.2, -Lb * 0.62, -wb * 0.1, -Lb); g.quadraticCurveTo(wb * 0.05, -Lb * 1.04, wb * 0.18, -Lb * 0.97); g.bezierCurveTo(wb * 1.12, -Lb * 0.6, wb * 1.32, -Lb * 0.14, 0, S * 0.04); };
+    body(); let gr = g.createLinearGradient(-wb, 0, wb, 0); gr.addColorStop(0, rgb(M('#B4BE9A', '#6C84C4', d))); gr.addColorStop(0.45, rgb(M('#F6EFD6', '#DCE5F8', d))); gr.addColorStop(0.82, rgb(M('#FFFBEA', '#FFFFFF', d))); gr.addColorStop(1, rgb(M('#FFE9BE', '#E8EEFF', d))); g.fillStyle = gr; g.fill();
+    g.save(); body(); g.clip();
+    gr = g.createLinearGradient(0, S * 0.04, 0, -Lb * 0.42); gr.addColorStop(0, rgb(M('#9CC27A', '#7FB0A0', d), 0.75)); gr.addColorStop(1, 'rgba(160,200,130,0)'); g.fillStyle = gr; g.fillRect(-S, -Lb * 1.1, 2 * S, Lb * 1.3);
+    gr = g.createLinearGradient(0, -Lb, 0, -Lb * 0.62); gr.addColorStop(0, rgb(M('#EFA9B8', '#B7A2EA', d), 0.62)); gr.addColorStop(1, 'rgba(240,170,190,0)'); g.fillStyle = gr; g.fillRect(-S, -Lb * 1.1, 2 * S, Lb * 1.3);
+    [[-1.15, -0.1, 0.5, -0.5, 0.42, -0.98], [-0.6, 0.0, 1.05, -0.36, 0.86, -0.78], [-1.2, -0.42, -0.1, -0.74, -0.06, -1.0]].forEach(c => {       // torsade
+      g.strokeStyle = rgb(M('#A9AE86', '#7A90CC', d), 0.6); g.lineWidth = S * 0.012; g.beginPath(); g.moveTo(c[0] * wb, c[1] * Lb); g.quadraticCurveTo(c[2] * wb, c[3] * Lb, c[4] * wb, c[5] * Lb); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = S * 0.01; g.beginPath(); g.moveTo(c[0] * wb, c[1] * Lb - S * 0.014); g.quadraticCurveTo(c[2] * wb, c[3] * Lb - S * 0.014, c[4] * wb, c[5] * Lb - S * 0.014); g.stroke(); });
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.ellipse(wb * 0.4, -Lb * 0.5, wb * 0.12, Lb * 0.2, -0.12, 0, TAU); g.fill();
+    g.restore();
+    body(); g.strokeStyle = rgb(M('#A79A76', '#8298D4', d), 0.6); g.lineWidth = Math.max(1.5, S * 0.008); g.stroke();
+    g.restore();
+  }
+  DORD.slice(4).forEach(drawPetal);
+  g.restore();
+}
+
+// ---------- le papillon de nuit ----------
+// Repère local : il regarde vers la gauche. ps = pose (toutes les valeurs de 0 à 1 sauf flap −1…1).
+function moth(x, y, sc, f, rot, ps, d) {
+  const sil = ps.sil || 0;
+  const col = mx(M('#FBEBC8', '#EDF1FF', d), hx('#0E1640'), sil * 0.94), col2 = mx(M('#EBCFA0', '#C6D0F2', d), hx('#0E1640'), sil * 0.94), dark = mx(M('#8A6648', '#4C5CA0', d), hx('#0A1030'), sil), wingC = mx(M('#FFF8E4', '#FBFCFF', d), hx('#17225A'), sil * 0.92), wingT = mx(M('#E9C79A', '#B9C6F0', d), hx('#101A4C'), sil * 0.92);
+  const sad = ps.sad || 0, wide = ps.wide || 0, happy = ps.happy || 0, dizzy = ps.dizzy || 0, awe = ps.awe || 0, hit = ps.hit || 0, fl = ps.flap || 0;
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc * f * (1 - 0.3 * hit), sc * (1 + 0.24 * hit)); g.lineJoin = 'round'; g.lineCap = 'round';
+  const wing = (ang, al, back_) => {
+    g.save(); g.translate(8, -12); g.rotate(ang);
+    g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-14, 30, 30, 62, 62, 34); g.bezierCurveTo(80, 14, 44, -8, 0, 0);          // aile postérieure
+    g.fillStyle = rgb(mx(wingC, wingT, 0.55), al); g.fill(); g.strokeStyle = rgb(dark, 0.7); g.lineWidth = 2.5; g.stroke();
+    g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-62, -36, -46, -132, 20, -138); g.bezierCurveTo(84, -124, 66, -32, 0, 0);  // aile antérieure
+    const gr = g.createLinearGradient(0, 0, 24, -138); gr.addColorStop(0, rgb(col, al)); gr.addColorStop(0.5, rgb(wingC, al)); gr.addColorStop(1, rgb(wingT, al)); g.fillStyle = gr; g.fill(); g.strokeStyle = rgb(dark, 0.75); g.lineWidth = 2.8; g.stroke();
+    if (!back_) { g.fillStyle = rgb(dark, 0.3); g.beginPath(); g.ellipse(20, -86, 14, 11, 0.3, 0, TAU); g.fill(); g.strokeStyle = rgb(dark, 0.35); g.lineWidth = 3; g.beginPath(); g.arc(14, -60, 40, -1.9, -0.5); g.stroke(); [[-26, -98], [-4, -116], [22, -122], [46, -110]].forEach(p => { g.fillStyle = rgb(dark, 0.3); g.beginPath(); g.arc(p[0], p[1], 4, 0, TAU); g.fill(); }); }
+    g.restore();
+  };
+  wing(0.75 + 0.75 * fl - 0.3 * sad, 0.8 + 0.2 * sil, true);
+  g.save(); g.translate(28, 14); g.rotate(0.28 + 0.18 * sad);                              // abdomen duveteux
+  g.beginPath(); g.ellipse(0, 0, 46, 28, 0, 0, TAU); const gb = g.createLinearGradient(0, -28, 0, 28); gb.addColorStop(0, rgb(col)); gb.addColorStop(1, rgb(col2)); g.fillStyle = gb; g.fill(); g.strokeStyle = rgb(dark); g.lineWidth = 3; g.stroke();
+  g.strokeStyle = rgb(dark, 0.35); g.lineWidth = 4.5; [-6, 13, 30].forEach(xx => { g.beginPath(); g.moveTo(xx, -23); g.quadraticCurveTo(xx + 7, 0, xx, 23); g.stroke(); });
+  g.restore();
+  g.strokeStyle = rgb(dark); g.lineWidth = 4;                                              // petites pattes : elles jouent
+  const arm = (bx, by, ex, ey) => { g.beginPath(); g.moveTo(bx, by); g.quadraticCurveTo((bx + ex) / 2 - 4, (by + ey) / 2 + 6, ex, ey); g.stroke(); g.fillStyle = rgb(dark); g.beginPath(); g.arc(ex, ey, 4.5, 0, TAU); g.fill(); };
+  if (dizzy > 0.4) { arm(-8, 22, -40, -30); arm(8, 26, -6, -34); } else if (awe > 0.4) { arm(-8, 22, -30, 26); arm(8, 26, -22, 30); } else { arm(-8, 22, -14 - 6 * fl, 44 + 8 * sad); arm(8, 26, 8 + 4 * fl, 48 + 8 * sad); }
+  wing(0.15 + 0.85 * fl - 0.3 * sad, 0.97, false);
+  for (let i = 0; i < 9; i++) { const a = -1.9 + i * 0.5; g.fillStyle = rgb(i % 2 ? col : mx(col, [255, 255, 255], 0.5)); g.beginPath(); g.arc(-2 + Math.cos(a) * 20, 2 + Math.sin(a) * 24, 12, 0, TAU); g.fill(); }   // collerette
+  const lagx = cl(ps.lagx || 0, -24, 24), lagy = cl(ps.lagy || 0, -24, 24) + 30 * sad - 8 * wide + 14 * dizzy;                // antennes plumeuses, en retard sur le corps
+  [[-44, -30, -84, -92], [-20, -34, -26, -108]].forEach((a, i) => {
+    const ex = a[2] + lagx + (ps.wig || 0) * 12 * Math.sin((ps.ph || 0) * 14 + i * 2), ey = a[3] + lagy, qx = a[0] - 10, qy = a[1] - 40;
+    g.strokeStyle = rgb(dark); g.lineWidth = 4; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(qx, qy, ex, ey); g.stroke();
+    g.lineWidth = 2.2; for (let k = 2; k <= 6; k++) { const u = k / 6.5, v = 1 - u, px = v * v * a[0] + 2 * v * u * qx + u * u * ex, py = v * v * a[1] + 2 * v * u * qy + u * u * ey, L = 13 * (1 - Math.abs(u - 0.6)); g.beginPath(); g.moveTo(px - L, py - 3); g.lineTo(px, py); g.lineTo(px + L * 0.9, py - 5); g.stroke(); }
+  });
+  g.beginPath(); g.arc(-30, -4, 35, 0, TAU); const gh = g.createRadialGradient(-22, -16, 4, -30, -4, 36); gh.addColorStop(0, rgb(mx(col, [255, 255, 255], 0.6 * (1 - sil)))); gh.addColorStop(1, rgb(col)); g.fillStyle = gh; g.fill(); g.strokeStyle = rgb(dark); g.lineWidth = 3; g.stroke();
+  if (sil < 0.6) {
+    g.fillStyle = `rgba(238,150,150,${0.38 * (1 - sil)})`; g.beginPath(); g.ellipse(-52, 12, 9, 6, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(-12, 12, 9, 6, 0, 0, TAU); g.fill();   // joues
+    const lx = cl(ps.lx || 0, -1, 1) * 6, ly = cl(ps.ly || 0, -1, 1) * 6;
+    [[-46, -8, 14.5], [-18, -10, 16]].forEach((e, ei) => {
+      const r = e[2] * (1 + 0.3 * wide);
+      if (happy > 0.5) { g.strokeStyle = rgb(dark); g.lineWidth = 4.5; g.beginPath(); g.arc(e[0], e[1] + 5, r * 0.8, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); return; }
+      g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(e[0], e[1], r, 0, TAU); g.fill(); g.strokeStyle = rgb(dark); g.lineWidth = 2.5; g.stroke();
+      if (dizzy > 0.4) { g.strokeStyle = '#2A2040'; g.lineWidth = 2.6; g.beginPath(); for (let k2 = 0; k2 < 22; k2++) { const a = k2 * 0.6 + (ps.ph || 0) * 9 * (ei ? 1 : -1), rr = k2 * r / 26; k2 ? g.lineTo(e[0] + Math.cos(a) * rr, e[1] + Math.sin(a) * rr) : g.moveTo(e[0], e[1]); } g.stroke(); return; }
+      const st = wide * (1 - awe), pr = lerp(9, 4.5, st) + 2 * awe;
+      g.fillStyle = '#241A36'; g.beginPath(); g.arc(e[0] + lx * (1 - st), e[1] + ly * (1 - st) + 3 * sad, pr, 0, TAU); g.fill();
+      g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(e[0] + lx * (1 - st) - pr * 0.35, e[1] + ly * (1 - st) - pr * 0.35 + 3 * sad, pr * 0.36, 0, TAU); g.fill();
+      if (awe > 0.3) { g.beginPath(); g.arc(e[0] + lx + pr * 0.4, e[1] + ly + pr * 0.35, pr * 0.2, 0, TAU); g.fill(); }
+      const lid = Math.max(0.55 * sad, ps.blink || 0);
+      if (lid > 0.02) { g.save(); g.beginPath(); g.arc(e[0], e[1], r + 1.5, 0, TAU); g.clip(); g.fillStyle = rgb(col); g.fillRect(e[0] - r - 2, e[1] - r - 2, 2 * r + 4, (2 * r + 4) * lid); g.restore(); g.strokeStyle = rgb(dark); g.lineWidth = 2.5; g.beginPath(); g.moveTo(e[0] - r, e[1] - r + 2 * r * lid); g.lineTo(e[0] + r, e[1] - r + 2 * r * lid); g.stroke(); }
+    });
+    g.strokeStyle = rgb(dark); g.lineWidth = 3.5; g.fillStyle = '#2A2040';
+    if (dizzy > 0.4) { g.beginPath(); g.moveTo(-46, 18); g.quadraticCurveTo(-40, 12, -34, 18); g.quadraticCurveTo(-28, 24, -22, 18); g.stroke(); }
+    else if (wide > 0.5) { g.beginPath(); g.ellipse(-34, 17, 5 + 2 * awe, 7 + 3 * awe, 0, 0, TAU); g.fill(); }
+    else if (happy > 0.5) { g.beginPath(); g.arc(-33, 10, 10, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
+    else if (sad > 0.5) { g.beginPath(); g.arc(-33, 24, 8, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
+    else { g.beginPath(); g.arc(-33, 12, 6, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); }
+  }
+  g.restore();
+}
+// le même papillon vu de dos, ailes étalées : la silhouette du final (une forme qu'on reconnaît en ombre chinoise)
+function mothSil(x, y, sc, fl, al) {
+  g.save(); g.translate(x, y); g.scale(sc, sc); g.globalAlpha = al; g.fillStyle = '#0C1440'; g.strokeStyle = '#0C1440'; g.lineCap = 'round';
+  [-1, 1].forEach(sd => { g.save(); g.scale(sd * (0.82 + 0.18 * fl), 1);
+    g.beginPath(); g.moveTo(4, -14); g.bezierCurveTo(30, -74, 96, -96, 122, -64); g.bezierCurveTo(132, -30, 84, 0, 6, 6); g.fill();          // aile antérieure
+    g.beginPath(); g.moveTo(5, 0); g.bezierCurveTo(60, 2, 92, 30, 78, 62); g.bezierCurveTo(52, 82, 16, 50, 4, 20); g.fill();                  // aile postérieure
+    g.lineWidth = 3.5; g.beginPath(); g.moveTo(5, -36); g.quadraticCurveTo(14, -76, 40, -94); g.stroke();
+    g.lineWidth = 2; for (let k = 1; k <= 4; k++) { const u = k / 5, px = 5 + 35 * u * u + 18 * u * (1 - u), py = -36 - 58 * u - 20 * u * (1 - u); g.beginPath(); g.moveTo(px - 8, py - 1); g.lineTo(px + 7, py + 6); g.stroke(); }
+    g.restore(); });
+  g.beginPath(); g.ellipse(0, 4, 13, 40, 0, 0, TAU); g.fill(); g.beginPath(); g.arc(0, -36, 15, 0, TAU); g.fill();
+  g.restore();
+}
+// trajectoire par poses clés, en arcs
+function path(K, t) {
+  let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++;
+  const A = K[i], B = K[i + 1]; let u = cl((t - A[0]) / (B[0] - A[0]));
+  u = B[3] === 'lin' ? u : B[3] === 'in' ? inQ(u) : B[3] === 'out' ? outC(u) : u * u * (3 - 2 * u);
+  const dx = B[1] - A[1], dy = B[2] - A[2], n = Math.hypot(dx, dy) || 1, arc = Math.sin(Math.PI * u) * (B[4] || 0);
+  return [lerp(A[1], B[1], u) - dy / n * arc, lerp(A[2], B[2], u) + dx / n * arc];
+}
+
+// ---------- décor des plans rapprochés : masses floues, une trouée de lumière ----------
+function closeBG(d, sd, sunX, sunY, t) {
+  soft(() => {
+    let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, rgb(M('#FFE7B8', '#0A1648', d))); gr.addColorStop(0.5, rgb(M('#F9C489', '#16327A', d))); gr.addColorStop(1, rgb(M('#E9A77A', '#0C2050', d))); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    glow(sunX, sunY, 620, d < 0.5 ? '255,244,214' : '170,200,255', lerp(0.95, 0.5, d));
+    const cs = [['#3C8674', '#123A5C'], ['#2C6A62', '#0C2A4A'], ['#1C4C4E', '#081C3A'], ['#57A084', '#1C5070']];
+    [[-80, 500, 420, 620, 0, 2], [150, 1500, 560, 520, 1, 1], [900, 1650, 520, 560, 2, 2], [1060, 950, 380, 560, 3, 0], [980, 180, 420, 300, 4, 1], [120, 60, 380, 260, 5, 3], [520, 1820, 600, 260, 6, 2], [330, 1050, 330, 430, 7, 1], [760, 1180, 300, 330, 8, 0]].forEach(b => {
+      g.fillStyle = rgb(M(cs[b[5]][0], cs[b[5]][1], d)); blob(b[0] + 14 * Math.sin(t * 0.4 + b[4]), b[1], b[2], b[3], sd + b[4] * 13, 12, 0.22); g.fill(); });
+    for (let i = 0; i < 12; i++) { g.fillStyle = `rgba(255,250,225,${0.07 + 0.08 * rnd(i + sd)})`; g.beginPath(); g.arc(sunX + (rnd(i + sd + 5) - .5) * 900, sunY + (rnd(i + sd + 9) - .4) * 700, 26 + 60 * rnd(i + sd + 13), 0, TAU); g.fill(); }
+  }, 3);
+}
+function frameLeaves(d, t, list) {                                  // feuilles sombres du tout premier plan : elles cadrent
+  list.forEach((l, i) => leaf(l[0], l[1], l[2] + 0.03 * Math.sin(t * 0.9 + i), l[3], l[4], l[5], rgb(M('#1F5648', '#061830', d)), rgb(M('#2C7060', '#0A2444', d)), null));
+}
+function stemLeaf(x, y, a, L, w, b, d) { leaf(x, y, a, L, w, b, rgb(M('#3F8A5C', '#125A5A', d)), rgb(M('#63B078', '#2A8A7E', d)), rgb(M('#2F6F4A', '#0A4044', d), 0.8)); }
+function zzz(x, y, s, amt, t) {
+  if (amt <= 0.01) return;
+  for (let k = 0; k < 3; k++) { const ph = (t * 0.6 + k / 3 + 0.3) % 1, q = s * (0.5 + ph * 0.8), xx = x - ph * 3.2 * s + Math.sin(ph * 6) * 0.5 * s, yy = y - ph * 6.5 * s;
+    g.strokeStyle = `rgba(255,255,255,${Math.sin(Math.PI * ph) * amt * 0.95})`; g.lineWidth = s * 0.26; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(xx - q, yy - q); g.lineTo(xx + q, yy - q); g.lineTo(xx - q, yy + q); g.lineTo(xx + q, yy + q); g.stroke(); }
+}
+const SHUT = Array(NP).fill(0);
+
+// ================= PLAN 1 : le conflit (gros plan) =================
+const K1 = [[0, 1210, 780, 'lin'], [0.30, 606, 1126, 'in', -50], [0.64, 800, 1000, 'out', -40], [0.98, 790, 992, 's'], [1.26, 884, 930, 's', -20], [1.42, 606, 1126, 'in', -46], [1.92, 838, 944, 'out', -90], [2.6, 820, 990, 's']];
+function shot1(t) {
+  const d = 0.06;
+  closeBG(d, 11, 640, 520, t);
+  const wob = spr(t - 0.30, 3.0, 19) + 1.6 * spr(t - 1.42, 2.7, 19), hit = Math.exp(-Math.pow((t - 0.34) / 0.06, 2)) + 1.4 * Math.exp(-Math.pow((t - 1.46) / 0.06, 2));
+  const nx = 440 - 60 * wob, ny = 1440 + 10 * Math.abs(wob), a = -0.34 - 0.3 * wob + Math.sin(t * 2.3) * 0.015;
+  const sq = Math.sin(t * 2.3) * 0.025 - 0.09 * hit;
+  // tige et feuilles : elles encaissent aussi
+  const rc = 0.25 * spr(t - 0.30, 3, 14) + 0.42 * spr(t - 1.42, 3, 14);
+  g.strokeStyle = rgb(M('#4E9A62', '#1C6A62', d)); g.lineWidth = 34; g.lineCap = 'round'; g.beginPath(); g.moveTo(520, 2000); g.bezierCurveTo(520, 1760, nx + 60, ny + 190, nx, ny + 40); g.stroke();
+  stemLeaf(505, 1700, 1.1 - rc, 430, 150, 0.12, d); stemLeaf(500, 1760, -1.25 + rc * 0.8, 400, 140, -0.1, d);
+  hero(nx, ny, 470, a, SHUT, SHUT, d, t, { sx: 1 - sq * 0.8, sy: 1 + sq });
+  const tipx = nx + Math.sin(a) * 470, tipy = ny - Math.cos(a) * 470;
+  zzz(tipx - 20, tipy - 30, 26, (1 - ss(0.18, 0.3, t)) + 0.95 * ss(1.95, 2.25, t), t);            // il ronfle encore : rien ne l'a réveillé
+  const vb = Math.min(1, Math.abs(wob) * 1.5);                      // traits de vibration
+  if (vb > 0.05) { g.strokeStyle = `rgba(255,255,255,${0.8 * vb})`; g.lineWidth = 9; g.lineCap = 'round'; const bx = nx + Math.sin(a) * 240, by = ny - Math.cos(a) * 240; [-1, 1].forEach(sd => [0, 1].forEach(k => { const r0 = 215 + k * 44; g.beginPath(); g.arc(bx, by, r0, a - Math.PI / 2 + sd * 1.57 - 0.22, a - Math.PI / 2 + sd * 1.57 + 0.22); g.stroke(); })); }
+  const p = path(K1, t), q = path(K1, t - 1 / 30), vx = (p[0] - q[0]) * 30, vy = (p[1] - q[1]) * 30;
+  const dizzy = bump(1.86, 2.75, t, 0.12), wind = bump(1.02, 1.3, t, 0.12);
+  const calm = 1 - 0.9 * Math.max(bump(0, 0.7, t, 0.05), bump(1.2, 1.95, t, 0.05));
+  const tum = t > 1.44 && t < 1.92 ? 1.6 * TAU / 4 * (1 - outC((t - 1.44) / 0.48)) : 0;
+  moth(p[0] + Math.cos(t * 2.6) * 7 * calm + Math.sin(t * 9) * 16 * dizzy, p[1] + Math.sin(t * 5.2) * 13 * calm + Math.cos(t * 7) * 9 * dizzy, 2.5, 1, -cl(vy * 0.0004, -0.4, 0.4) + tum + 0.16 * dizzy * Math.sin(t * 8) - 0.22 * wind,
+    { flap: Math.sin(t * TAU * (8.5 + 4 * wind)), hit, wide: Math.max(bump(0.3, 1.0, t, 0.05), bump(1.42, 1.9, t, 0.05)), dizzy, lx: -0.9, ly: 0.5, lagx: -vx * 0.02, lagy: -vy * 0.02, wig: dizzy, ph: t, blink: bump(1.1, 1.2, t, 0.04) }, d);
+  if (dizzy > 0.05) for (let k = 0; k < 3; k++) { const an = t * 7 + k * TAU / 3; star4(p[0] - 75 + Math.cos(an) * 112, p[1] - 150 + Math.sin(an) * 30, 20, `rgba(255,236,150,${dizzy})`); }
+  [[0.30, 0], [1.42, 1]].forEach(([tp, n]) => {                     // « toc »
+    const iu = (t - tp) / (0.26 + 0.1 * n); if (iu <= 0 || iu >= 1) return; const ix = 590, iy = 1150;
+    g.strokeStyle = `rgba(255,255,255,${1 - iu})`; g.lineWidth = 12 + 5 * n; g.lineCap = 'round';
+    for (let k = 0; k < 5; k++) { const an = -2.0 + k * 0.62 + 0.15 * n, r0 = 70 + (110 + 60 * n) * iu, r1 = r0 + (60 + 40 * n) * (1 - iu); g.beginPath(); g.moveTo(ix + Math.cos(an) * r0, iy + Math.sin(an) * r0); g.lineTo(ix + Math.cos(an) * r1, iy + Math.sin(an) * r1); g.stroke(); }
+  });
+  frameLeaves(d, t, [[-60, 300, 1.9, 640, 190, 0.1], [140, -80, 2.6, 560, 170, -0.1], [1210, 1990, -0.75, 520, 180, 0]]);
+  finish(0.3);
+}
+
+// ================= PLAN 2 : il renonce, la fleur bouge dans son dos =================
+function shot2(t) {
+  const u = t - 2.6, d = lerp(0.1, 0.86, ss(0.1, 1.7, u)), z = 1 + 0.1 * ss(1.0, 2.0, u);
+  g.save(); g.translate(330, 880); g.scale(z, z); g.translate(-330, -880);
+  closeBG(d, 47, 300, 620, t);
+  const e = back((u - 1.05) / 0.6, 2.4), shiver = bump(1.62, 1.98, u, 0.08) * Math.sin(u * 55) * 0.05;
+  const a = lerp(-0.4, 0.04, e) + shiver, nx = lerp(310, 340, e), ny = lerp(1010, 990, e);
+  g.strokeStyle = rgb(M('#4E9A62', '#1C6A62', d)); g.lineWidth = 15; g.lineCap = 'round'; g.beginPath(); g.moveTo(390, 2000); g.bezierCurveTo(380, 1500, nx + 30, ny + 220, nx, ny + 18); g.stroke();
+  const lr = 0.3 * spr(u - 1.15, 3, 12);
+  stemLeaf(372, 1420, 1.15 - lr + 0.3 * (1 - cl(e)), 210, 74, 0.12, d); stemLeaf(366, 1330, -1.2 + lr - 0.3 * (1 - cl(e)), 190, 66, -0.1, d); stemLeaf(384, 1600, 0.9, 240, 80, 0.1, d);
+  glow(nx, ny - 100, 300, '220,234,255', 0.34 * ss(1.0, 1.9, u));  // premier signe : une lueur
+  hero(nx, ny, 215, a, SHUT, SHUT, d, t, { sy: 1 + Math.sin(t * 2.3) * 0.02 * (1 - cl(e)) });
+  zzz(nx + Math.sin(a) * 215 - 10, ny - Math.cos(a) * 215 - 16, 13, 1 - ss(0.7, 1.0, u), t);
+  const sp = bump(1.66, 2.0, u, 0.1); if (sp > 0.02) { star4(nx + 70, ny - 250, 24 * sp, `rgba(255,255,255,${sp})`); star4(nx - 60, ny - 190, 14 * sp, `rgba(255,255,255,${sp})`); }
+  g.restore();
+  // le papillon, au premier plan : dernier regard, soupir, puis il s'en va vers nous
+  const turn = ss(0.62, 0.86, u); let f = 1 - 2 * turn; if (Math.abs(f) < 0.2) f = f < 0 ? -0.2 : 0.2;
+  const mxp = lerp(700, 760, ss(0, 0.6, u)) + 330 * inQ(cl((u - 0.9) / 1.1)), myp = 1330 + 40 * ss(0.2, 0.7, u) + 250 * inQ(cl((u - 0.9) / 1.1)) + Math.sin(t * 4.4) * 12;
+  moth(mxp, myp, 3.3, f, 0.1 * ss(0.2, 0.6, u), { flap: Math.sin(t * TAU * 5), sad: ss(0.1, 0.5, u), lx: f > 0 ? -0.8 : 0.3, ly: 0.2, lagy: 4, blink: bump(0.3, 0.44, u, 0.05) }, d);
+  frameLeaves(d, t, [[-80, 1900, 0.5, 520, 170, 0.1], [1150, 420, -2.0, 520, 170, -0.1]]);
+  finish(0.34);
+}
+
+// ================= PLAN 3 : l'éclosion (plan rapproché) =================
+function openState(u, t0 = 0.6, step = 0.2, dur = 0.8) {            // spirale : un pétale après l'autre, la base d'abord, la largeur et la pointe ensuite
+  const ord = [0, 1, 2, 3, 4, 5, 6, 7], O = [], CU = [];
+  ord.forEach((i, k) => { O[i] = back((u - t0 - k * step) / dur, 1.9); CU[i] = back((u - t0 - 0.2 - k * step) / (dur + 0.15), 2.4); });
+  return { O, CU };
+}
+function shot3(t) {
+  const u = t - 4.6, d = lerp(0.86, 1, ss(0, 1.2, u)), z = 1 + 0.08 * ss(0, 4, u);
+  const { O, CU } = openState(u), open = cl(O.reduce((s, v) => s + cl(v), 0) / NP);
+  g.save(); g.translate(540, 1040); g.scale(z, z); g.translate(-540, -1040);
+  closeBG(d, 83, 800, 330, t);
+  soft(() => { glow(800, 330, 300, '236,244,255', 0.55); g.fillStyle = 'rgba(250,250,236,0.9)'; g.beginPath(); g.arc(800, 330, 120, 0, TAU); g.fill(); }, 6);   // la lune, floue, derrière
+  const quiv = bump(0.08, 0.58, u, 0.12) * Math.sin(u * 52) * 0.03, pre = -0.16 * bump(0.3, 0.6, u, 0.14), rel = 0.2 * sprc(u - 0.6, 4.5, 15) * (u > 0.6 ? 1 : 0);
+  const sway = 0.03 * Math.sin(t * 1.1) + 0.05 * bump(3.0, 4.2, u, 0.5) * Math.sin(t * 5), cy = 1150 - 60 * ss(0.6, 2.6, u);
+  g.strokeStyle = rgb(M('#4E9A62', '#1C6A62', d)); g.lineWidth = 30; g.lineCap = 'round'; g.beginPath(); g.moveTo(600, 2040); g.bezierCurveTo(590, 1700, 540 + sway * 300, cy + 330, 540, cy + 40); g.stroke();
+  const lr = 0.26 * spr(u - 0.6, 3, 12) + sway * 2;
+  stemLeaf(585, 1700, 1.05 - lr, 430, 150, 0.12, d); stemLeaf(580, 1640, -1.2 + lr, 400, 140, -0.12, d);
+  hero(540, cy, 400, quiv + sway - 0.3 * (1 - open) + 0.12 * open, O, CU, d, t, { sx: 1 - (pre + rel) * 0.8, sy: 1 + pre + rel, flut: bump(3.0, 4.2, u, 0.5) });
+  for (let i = 0; i < 16; i++) { const tw = 0.7 + i * 0.13, q = u - tw; if (q < 0 || q > 1.5) continue; const an = -Math.PI * (0.08 + 0.84 * rnd(i + 7)), r = 180 + 420 * (1 - Math.exp(-2.4 * q)) * (0.5 + 0.5 * rnd(i + 3)); star4(540 + Math.cos(an) * r, cy - 120 + Math.sin(an) * r + 50 * q * q, 9 + 9 * rnd(i), `rgba(255,248,214,${cl(1 - q / 1.5)})`); }   // quelques éclats, pas une pluie
+  for (let j = 0; j < 2; j++) { const grow = ss(2.9 + j * 0.3, 4.2 + j * 0.3, u); if (grow <= 0) continue; const pts = []; for (let i = 0; i <= 40 * grow; i++) { const s = i / 40; pts.push([540 + [300, -260][j] * s * s + Math.sin(s * 7 - t * 2 + j * 2) * 60 * s, cy - 330 - s * 620]); }
+    g.lineCap = 'round'; g.lineJoin = 'round'; [[22, 0.07], [8, 0.3]].forEach(w => { g.strokeStyle = `rgba(230,240,255,${w[1]})`; g.lineWidth = w[0]; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); }    // le parfum : deux courbes discrètes
+  g.restore();
+  frameLeaves(d, t, [[-140, 1990, 0.7, 520, 170, 0.1], [1220, 1990, -0.6, 480, 160, -0.1], [-60, 200, 2.2, 520, 170, 0]]);
+  finish(0.36);
+}
+const OPENED = openState(99);
+
+// ---------- jardin : petite fleur vue de face, massifs, bouquets ----------
+function jas(x, y, r, o, rot, d, seed, gl = 1) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(1, 0.84);
+  if (o <= 0.02) { g.fillStyle = rgb(M('#F4F1D2', '#93A9D2', d)); g.beginPath(); g.ellipse(0, 0, r * 0.26, r * 0.5, 0, 0, TAU); g.fill(); g.restore(); return; }
+  const oo = Math.min(o, 1.15), n = 6 + (seed % 3);
+  glow(0, 0, r * 2.6, '210,228,255', 0.2 * d * cl(o) * gl);
+  for (let k2 = 0; k2 < n; k2++) { g.rotate(TAU / n); const L = r * oo * (0.9 + 0.25 * rnd(seed + k2)), w = r * 0.34;
+    g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-w * 0.5, -L * 0.2, -w * 1.25, -L * 0.75, -w * 0.1, -L); g.bezierCurveTo(w * 0.8, -L * 0.82, w * 0.6, -L * 0.25, 0, 0);
+    const gr = g.createLinearGradient(-w, 0, w, 0); gr.addColorStop(0, rgb(M('#E2CFA6', '#94A9E4', d))); gr.addColorStop(0.6, rgb(M('#FFF6DE', '#EEF2FF', d))); gr.addColorStop(1, '#FFFFFF'); g.fillStyle = gr; g.fill(); }
+  g.fillStyle = rgb(M('#EFD98A', '#F0E2A0', d)); g.beginPath(); g.arc(0, 0, r * 0.13, 0, TAU); g.fill();
+  g.restore();
+}
+// massif : une forme organique, une lumière qui vient de la lune, peu de feuilles mais placées sur le bord éclairé
+function mass(cx, cy, rx, ry, seed, base, light, rim, lit, nleaf, t, sw, mdir = -0.9) {
+  blob(cx, cy, rx, ry, seed, 13, 0.2); g.fillStyle = rgb(base); g.fill();
+  g.save(); blob(cx, cy, rx, ry, seed, 13, 0.2); g.clip();
+  const lx = cx + Math.cos(mdir) * rx * 0.7, ly = cy + Math.sin(mdir) * ry * 0.9, gr = g.createRadialGradient(lx, ly, 0, lx, ly, Math.max(rx, ry) * 1.25);
+  gr.addColorStop(0, rgb(light, 0.85 * lit)); gr.addColorStop(1, rgb(light, 0)); g.fillStyle = gr; g.fillRect(cx - rx * 1.5, cy - ry * 1.5, rx * 3, ry * 3);
+  for (let i = 0; i < 4; i++) { g.fillStyle = `rgba(2,8,30,${0.16 + 0.1 * rnd(seed + i)})`; blob(cx + (rnd(seed + i * 3) - .6) * rx * 1.2, cy + (rnd(seed + i * 5) - .2) * ry, rx * 0.4, ry * 0.36, seed + i * 9, 8, 0.3); g.fill(); }
+  g.restore();
+  for (let i = 0; i < nleaf; i++) { const q = seed * 3 + i, an = mdir + (rnd(q) - .5) * 2.9, ex = cx + Math.cos(an) * rx * 0.93, ey = cy + Math.sin(an) * ry * 0.93, tw = 1 - Math.abs(an - mdir) / 1.5;
+    leaf(ex, ey, an + Math.PI / 2 + (rnd(q + 2) - .5) * 0.9 + sw * (0.6 + rnd(q + 4)), Math.min(rx, ry) * (0.3 + 0.24 * rnd(q + 6)), Math.min(rx, ry) * 0.1, (rnd(q + 8) - .5) * 0.3, rgb(mx(base, rim, cl(tw) * lit * 0.6)), rgb(mx(base, rim, cl(tw + 0.25) * lit)), null); }
+}
+
+// ================= PLAN 4 : la découverte =================
+function shot4(t) {
+  const u = t - 8.6, d = 1, pan = ss(0.9, 2.6, u);
+  soft(() => {
+    let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#060B2E'); gr.addColorStop(0.45, '#10286A'); gr.addColorStop(1, '#081A3C'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    glow(900 - 120 * pan, 120, 700, '150,186,255', 0.3);
+    [[940, 1250, 420, 520, 1, '#0A2244'], [240, 760, 360, 400, 2, '#0C2A52'], [620, 520, 300, 260, 3, '#103462'], [820, 820, 300, 330, 4, '#0B264A'], [480, 1700, 700, 380, 5, '#061630'], [420, 230, 300, 200, 6, '#12386A']].forEach(b => { g.fillStyle = b[5]; blob(b[0] - 60 * pan, b[1], b[2], b[3], b[4] * 7, 12, 0.22); g.fill(); });
+    g.fillStyle = 'rgba(120,160,220,0.16)'; g.beginPath(); g.moveTo(520 - 60 * pan, 1400); g.bezierCurveTo(700, 1000, 560, 700, 640, 420); g.lineTo(700, 420); g.bezierCurveTo(660, 700, 860, 1000, 800, 1400); g.fill();   // un chemin se devine
+  }, 4);
+  // deuxième, troisième, quatrième fleur : de plus en plus loin
+  [[770, 800, 54, 1.25], [585, 560, 36, 1.85], [690, 400, 24, 2.35]].forEach((f, i) => {
+    const o = back((u - f[3]) / 0.5, 2.3), x = f[0] - 60 * pan;
+    glow(x, f[1], f[2] * 5, '200,222,255', 0.3 * cl(o)); jas(x, f[1], f[2], o, i * 1.1, d, i + 3, 1.6);
+    if (o > 0 && u - f[3] < 0.7) star4(x + f[2] * 1.2, f[1] - f[2] * 1.3, f[2] * 0.45 * (1 - (u - f[3]) / 0.7), 'rgba(255,255,255,0.9)');
+  });
+  // la fleur ouverte, en amorce à gauche : c'est elle qui éclaire le papillon
+  g.save(); g.translate(-140 * pan, 30 * pan);
+  g.strokeStyle = '#1C6A62'; g.lineWidth = 30; g.lineCap = 'round'; g.beginPath(); g.moveTo(140, 2040); g.quadraticCurveTo(120, 1800, 90, 1560); g.stroke();
+  hero(90, 1520, 430, 0.1 + 0.03 * Math.sin(t * 1.2), OPENED.O, OPENED.CU, d, t, { flut: bump(0, 1.2, u, 0.4), glow: 1.3 });
+  g.restore();
+  for (let j = 0; j < 3; j++) { const grow = ss(j * 0.25, 1.7 + j * 0.25, u), pts = []; for (let i = 0; i <= 44 * grow; i++) { const s = i / 44; pts.push([200 - 140 * pan + [560, 430, 640][j] * s + Math.sin(s * 8 - t * 2 + j * 2) * 50 * s, 1230 - [760, 900, 620][j] * s * s - 80 * s]); }
+    g.lineCap = 'round'; g.lineJoin = 'round'; [[20, 0.06], [7, 0.26]].forEach(w => { g.strokeStyle = `rgba(230,240,255,${w[1]})`; g.lineWidth = w[0]; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); }
+  // le papillon : il revient, émerveillé ; son regard quitte la fleur et part vers le fond ; élan, puis il file
+  const turn = ss(1.3, 1.5, u); let f = 1 - 2 * turn; if (Math.abs(f) < 0.2) f = f < 0 ? -0.2 : 0.2;
+  const zip = inQ(cl((u - 2.72) / 0.28)), ant = bump(2.4, 2.74, u, 0.14);
+  const px = lerp(1150, 640, outC(cl(u / 0.7))) - 50 * ant + 120 * zip, py = lerp(980, 1090, outC(cl(u / 0.7))) + 40 * ant - 520 * zip + Math.sin(t * 5) * 10 * (1 - zip);
+  moth(px, py, 2.5 * (1 - 0.6 * zip), f, 0.2 * ant - 0.5 * zip, { flap: Math.sin(t * TAU * (7 + 5 * zip)), awe: 1, wide: 1, lx: u < 1.2 ? -0.9 : 0.5, ly: u < 1.2 ? 0.6 : -0.9, lagx: 14 * zip, lagy: 18 * zip, hit: -0.5 * ant + 0.5 * zip }, d);
+  frameLeaves(d, t, [[1180, 1900, -0.8, 640, 200, 0.1], [1160, 250, -2.1, 520, 170, 0]]);
+  finish(0.42);
+}
+
+// ================= PLAN 5 : le jardin enchanté (plan d'ensemble composé) =================
+const MOON = [600, 660], ARCH = { cx: 600, base: 1240, w: 310, top: 400 };
+const archPt = s => { const a = Math.PI * (1 - s); return [ARCH.cx + Math.cos(a) * ARCH.w, ARCH.base - Math.sin(a) * (ARCH.base - ARCH.top)]; };   // s : 0 pied gauche, 1 pied droit
+const K5 = [[11.6, -80, 1760, 'lin'], [12.5, 360, 1560, 'out', -70], [13.2, 760, 1420, 's', 80], [13.9, 520, 1300, 's', -70], [14.5, 610, 1190, 's', 50], [15.3, 640, 930, 's', -60], [16.0, 600, 664, 'out', 40], [17, 600, 656, 's']];
+// bouquets : [x, y, rayon de fleur, nombre, étalement, profondeur 0 près…1 loin]
+const BQ = [[250, 1500, 40, 6, 120, 0.12], [90, 1650, 46, 5, 110, 0.05], [930, 1560, 42, 6, 120, 0.2], [1010, 1740, 46, 4, 90, 0.1], [300, 1330, 26, 6, 80, 0.45], [880, 1350, 26, 6, 84, 0.5], [130, 1380, 24, 4, 60, 0.4], [1000, 1300, 20, 4, 60, 0.55], [400, 1235, 16, 5, 50, 0.7], [800, 1240, 16, 5, 50, 0.72], [505, 1190, 11, 4, 30, 0.85], [700, 1190, 11, 4, 30, 0.86]];
+const BF = []; BQ.forEach((b, bi) => { for (let i = 0; i < b[3]; i++) { const s = bi * 23 + i * 5, an = rnd(s) * TAU, rr = Math.sqrt(rnd(s + 1)) * b[4]; BF.push({ x: b[0] + Math.cos(an) * rr, y: b[1] + Math.sin(an) * rr * 0.6, r: b[2] * (0.7 + 0.6 * rnd(s + 2)), rot: rnd(s + 3) * TAU, seed: s, tw: 12.15 + b[5] * 2.75 + i * 0.11 + 0.2 * rnd(s + 4) }); } });
+const AF = []; for (let i = 0; i < 26; i++) { const s = (i + 0.5) / 26, p = archPt(s), h = 1 - Math.abs(s - 0.5) * 2; AF.push({ x: p[0] + (rnd(i + 200) - .5) * 80, y: p[1] + (rnd(i + 210) - .5) * 70, r: 14 + 10 * rnd(i + 220), rot: rnd(i + 230) * TAU, seed: i + 7, tw: 14.35 + h * 1.15 + 0.1 * rnd(i + 240) }); }   // l'arche fleurit des pieds vers la clef
+function shot5(t) {
+  const u = t - 11.6, L = ss(14.5, 15.9, t), dim = 0.3 + 0.7 * L, z = 1 + 0.07 * ss(0, 5.4, u), d = 1;
+  const sway = (x, k) => 0.05 * Math.sin(t * (0.7 + k) + x * 0.01) + 0.07 * bump(12.2 + k, 16.5, t, 1.2) * Math.sin(t * (2.2 + k * 2) + x * 0.02);
+  const par = (p) => { const s = lerp(1, z, p); g.translate(ARCH.cx, 1000); g.scale(s, s); g.translate(-ARCH.cx, -1000); };
+  // ciel, lune, voiles de nuage (peints doux)
+  soft(() => {
+    let gr = g.createLinearGradient(0, 0, 0, 1250); gr.addColorStop(0, '#040725'); gr.addColorStop(0.5, rgb(mx(hx('#0C1C58'), hx('#12307A'), L))); gr.addColorStop(1, rgb(mx(hx('#1B3C7C'), hx('#3E78B4'), L))); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    glow(MOON[0], MOON[1], 900, '140,180,255', 0.3 + 0.3 * L); glow(MOON[0], MOON[1], 380, '226,238,255', 0.3 + 0.4 * L);
+    [[180, 300, 380, 46, 1], [820, 210, 420, 40, 2], [300, 930, 460, 44, 3], [930, 860, 360, 36, 4]].forEach(c => { g.fillStyle = `rgba(120,150,220,${0.2 + 0.12 * L})`; blob(c[0] + t * 5 * (c[4] % 2 ? 1 : -1), c[1], c[2], c[3], c[4] * 5, 10, 0.3); g.fill(); g.fillStyle = `rgba(200,220,255,${0.1 + 0.14 * L})`; blob(c[0] + t * 5 * (c[4] % 2 ? 1 : -1) + 20, c[1] - 16, c[2] * 0.8, c[3] * 0.5, c[4] * 5 + 2, 10, 0.3); g.fill(); });
+  }, 2);
+  g.save(); par(0.05);
+  for (let i = 0; i < 90; i++) { const al = (0.4 + 0.6 * Math.sin(t * (1.4 + rnd(i) * 3) + i)) * 0.9, x = rnd(i) * W, y = rnd(i + 50) * 1000, r = 1.3 + rnd(i + 99) * 2.6; if (Math.hypot(x - MOON[0], y - MOON[1]) < 260) continue; if (i % 10 === 0) star4(x, y, r * 3.4, `rgba(255,250,228,${al})`); else { g.fillStyle = `rgba(255,250,228,${al})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); } }
+  g.fillStyle = '#FCF8E6'; g.beginPath(); g.arc(MOON[0], MOON[1], 158, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(204,202,186,0.5)'; [[-52, -40, 32], [56, 44, 22], [24, -80, 13], [-74, 50, 18], [84, -30, 11]].forEach(c => { blob(MOON[0] + c[0], MOON[1] + c[1], c[2], c[2] * 0.9, c[2], 8, 0.18); g.fill(); });
+  let gr = g.createRadialGradient(MOON[0] - 50, MOON[1] - 50, 20, MOON[0], MOON[1], 158); gr.addColorStop(0, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(MOON[0], MOON[1], 158, 0, TAU); g.fill();
+  const veil = 1 - ss(13.9, 15.3, t);                               // le voile qui cachait la lune s'en va
+  if (veil > 0.01) { g.fillStyle = `rgba(22,40,100,${0.6 * veil})`; blob(MOON[0] - 20 - 380 * (1 - veil), MOON[1] + 20, 330, 150, 31, 12, 0.25); g.fill(); g.fillStyle = `rgba(60,90,160,${0.5 * veil})`; blob(MOON[0] + 60 + 420 * (1 - veil), MOON[1] - 60, 280, 100, 37, 12, 0.25); g.fill(); }
+  g.restore();
+  // lointains : deux lignes d'arbres en V, brume
+  [[0.15, 1090, '#0F2A66', '#1E4C94', 20], [0.25, 1150, '#0A1E4E', '#143A78', 30]].forEach((r, ri) => {
+    g.save(); par(r[0]); g.fillStyle = rgb(mx(hx(r[2]), hx(r[3]), L));
+    for (let i = 0; i < 12; i++) { const q = i + ri * 40 + 300, x = -100 + i * 118 + rnd(q) * 50, vdip = Math.pow(Math.abs(x - ARCH.cx) / 560, 1.3), hgt = (120 + 150 * rnd(q + 3)) * (0.35 + 0.9 * cl(vdip)), sw2 = sway(x, 0.2 + ri * 0.1) * 30;
+      if ((i + ri) % 3 === 0) { g.beginPath(); g.moveTo(x - 50, r[1] + 40); g.bezierCurveTo(x - 60, r[1] - hgt * 0.5, x - 16 + sw2, r[1] - hgt * 1.2, x + sw2, r[1] - hgt * 1.5); g.bezierCurveTo(x + 18 + sw2, r[1] - hgt * 1.2, x + 62, r[1] - hgt * 0.5, x + 50, r[1] + 40); g.fill(); }
+      else { blob(x + sw2 * 0.5, r[1] - hgt * 0.55, 90 + 40 * rnd(q + 5), hgt * 0.75, q, 11, 0.24); g.fill(); g.fillRect(x - 10, r[1] - hgt * 0.2, 20, hgt * 0.4); } }
+    g.fillRect(-300, r[1], W + 600, 1000);
+    gr = g.createLinearGradient(0, r[1] - 80, 0, r[1] + 150); gr.addColorStop(0, 'rgba(160,200,255,0)'); gr.addColorStop(0.55, `rgba(160,200,255,${0.1 + 0.16 * L})`); gr.addColorStop(1, 'rgba(160,200,255,0)'); g.fillStyle = gr; g.fillRect(-300, r[1] - 80, W + 600, 230);
+    g.restore(); });
+  // sol et chemin : la lumière de la lune descend le long des pierres
+  g.save(); par(0.4);
+  gr = g.createLinearGradient(0, 1170, 0, 1950); gr.addColorStop(0, rgb(mx(hx('#0E2A5A'), hx('#1E5486'), L))); gr.addColorStop(1, '#06132C'); g.fillStyle = gr; g.fillRect(-300, 1180, W + 600, 1000);
+  glow(ARCH.cx, 1230, 420, '170,206,255', 0.1 + 0.3 * L);
+  g.beginPath(); g.moveTo(586, 1190); g.bezierCurveTo(700, 1320, 380, 1500, 470, 1990); g.lineTo(830, 1990); g.bezierCurveTo(660, 1500, 800, 1320, 618, 1190); g.closePath();
+  gr = g.createLinearGradient(0, 1190, 0, 1950); gr.addColorStop(0, `rgba(190,216,255,${0.2 + 0.4 * L})`); gr.addColorStop(1, `rgba(90,130,200,${0.1 + 0.12 * L})`); g.fillStyle = gr; g.fill();
+  for (let i = 0; i < 11; i++) { const s = i / 10, x = 602 + 62 * Math.sin(s * 3.3 + 0.3) + 40 * s * s + (i % 2 ? 1 : -1) * (5 + 34 * s), y = 1202 + 700 * Math.pow(s, 1.5), w = 13 + 96 * s;
+    g.fillStyle = 'rgba(4,12,34,0.5)'; blob(x + 3, y + w * 0.16, w, w * 0.34, i + 60, 9, 0.14); g.fill(); g.fillStyle = rgb(mx(hx('#22406E'), hx('#9DBEE8'), 0.25 + 0.75 * L)); blob(x, y, w, w * 0.33, i + 60, 9, 0.14); g.fill(); g.fillStyle = `rgba(226,238,255,${0.12 + 0.5 * L})`; blob(x + w * 0.15, y - w * 0.08, w * 0.55, w * 0.14, i + 80, 8, 0.2); g.fill(); }
+  g.restore();
+  // massifs par profondeur, puis l'arche
+  const TL = (k) => [mx(hx('#0A2148'), hx('#06162C'), k), mx(hx('#2A6890'), hx('#1E6A70'), k), mx(hx('#8CC0E8'), hx('#7FD0C8'), k)];
+  const row = (p, list, k, nl) => { g.save(); par(p); list.forEach((m, i) => { const c = TL(k); mass(m[0], m[1], m[2], m[3], m[4], c[0], c[1], c[2], dim, nl, t, sway(m[0], k), Math.atan2(MOON[1] - m[1], MOON[0] - m[0])); }); BF.forEach(f => { if (list.fl(f)) jas(f.x, f.y, f.r, back((t - f.tw) / 0.5, 2.3), f.rot + sway(f.x, k) * 1.5, d, f.seed); }); g.restore(); };
+  const far = [[410, 1250, 110, 70, 201], [800, 1252, 110, 70, 202], [505, 1205, 60, 40, 203], [700, 1205, 60, 40, 204]]; far.fl = f => f.y < 1260 && f.r < 22;
+  row(0.5, far, 0.1, 9);
+  g.save(); par(0.55);                                              // l'arche de jasmin : deux troncs, une voûte de feuillage, à contre-jour
+  [0, 1].forEach(sd => { g.strokeStyle = '#071634'; g.lineWidth = 26; g.lineCap = 'round'; g.beginPath(); for (let i = 0; i <= 20; i++) { const s = sd ? 1 - i / 40 : i / 40, p = archPt(s); i ? g.lineTo(p[0] + Math.sin(i * 0.9) * 10, p[1]) : g.moveTo(p[0], p[1] + 30); } g.stroke(); });
+  for (let i = 0; i < 34; i++) { const s = (i + 0.5) / 34, p = archPt(s), c = TL(0.25), h = 1 - Math.abs(s - 0.5) * 2; mass(p[0] + (rnd(i + 420) - .5) * 30, p[1], 54 + 30 * rnd(i + 400) + 12 * h, 50 + 24 * rnd(i + 410), 400 + i, c[0], c[1], c[2], dim * 0.3, 8, t, sway(p[0], 0.3), Math.atan2(MOON[1] - p[1], MOON[0] - p[0]) + 0.0001); }
+  for (let i = 0; i < 26; i++) { const s = (i + 0.5) / 26, a = Math.PI * (1 - s), x = ARCH.cx + Math.cos(a) * (ARCH.w - 52), y = ARCH.base - Math.sin(a) * (ARCH.base - ARCH.top - 52); g.strokeStyle = `rgba(206,226,255,${0.5 * L})`; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 12 + 8 * rnd(i + 430), a + Math.PI - 0.9, a + Math.PI + 0.9); g.stroke(); }   // liseré intérieur : la lune est derrière
+  for (let i = 0; i < 7; i++) { const s = [0.18, 0.26, 0.34, 0.41, 0.6, 0.68, 0.78][i], p = archPt(s), Lh = 70 + 90 * rnd(i + 450), sw2 = sway(p[0], 0.5) * 40; g.strokeStyle = '#0A2148'; g.lineWidth = 4; g.beginPath(); g.moveTo(p[0], p[1] + 30); g.quadraticCurveTo(p[0] + sw2 * 0.5, p[1] + 30 + Lh * 0.5, p[0] + sw2, p[1] + 30 + Lh); g.stroke(); jas(p[0] + sw2, p[1] + 34 + Lh, 12, back((t - (14.9 + i * 0.08)) / 0.5, 2.3), i, d, i + 2); }   // lianes qui pendent
+  AF.forEach(f => jas(f.x, f.y, f.r, back((t - f.tw) / 0.5, 2.3), f.rot + sway(f.x, 0.3), d, f.seed));
+  g.restore();
+  g.save(); par(0.5); g.globalCompositeOperation = 'lighter'; gr = g.createLinearGradient(0, MOON[1] + 170, 0, 1900); gr.addColorStop(0, 'rgba(150,190,255,0)'); gr.addColorStop(0.3, `rgba(150,190,255,${0.15 * L})`); gr.addColorStop(1, 'rgba(150,190,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(MOON[0] - 130, MOON[1] + 170); g.lineTo(MOON[0] + 130, MOON[1] + 170); g.lineTo(940, 1950); g.lineTo(330, 1950); g.fill(); g.globalCompositeOperation = 'source-over'; g.restore();   // nappe de lumière sur le chemin
+  const mid = [[270, 1370, 200, 150, 211], [920, 1380, 210, 160, 212], [80, 1400, 140, 130, 213], [1040, 1320, 120, 110, 214]]; mid.fl = f => f.y >= 1260 && f.y < 1440 && f.r < 36;
+  row(0.72, mid, 0.3, 12);
+  const near = [[200, 1640, 290, 190, 221], [960, 1680, 280, 200, 222], [-30, 1820, 220, 170, 223], [1090, 1880, 200, 150, 224]]; near.fl = f => f.r >= 36 || f.y >= 1440;
+  row(0.9, near, 0.6, 13);
+  // notre fleur, au premier plan à gauche : le fil de l'histoire
+  g.save(); par(1);
+  g.strokeStyle = '#1C6A62'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(350, 1990); g.quadraticCurveTo(300, 1780, 318, 1640); g.stroke(); stemLeaf(326, 1800, 1.0, 130, 46, 0.1, 1); stemLeaf(318, 1750, -1.1, 120, 42, -0.1, 1);
+  hero(318, 1620, 150, 0.12 + sway(318, 0.9) * 0.8, OPENED.O, OPENED.CU, d, t, { glow: 0.9 });
+  // le papillon : son vol réveille les bouquets, il passe sous l'arche, monte, et s'arrête devant la lune
+  const p = path(K5, t), q = path(K5, t - 1 / 30), vx = (p[0] - q[0]) * 30, vy = (p[1] - q[1]) * 30, dep = cl((1760 - p[1]) / 1100), sc = lerp(1.35, 0.78, dep);
+  const sil = ss(15.2, 15.7, t), hold = ss(16.0, 16.3, t), tr = ss(15.7, 15.9, t), tr2 = ss(15.88, 16.1, t), f = vx > 40 ? -1 : vx < -40 ? 1 : (p[0] > 600 ? 1 : -1);
+  for (let i = 1; i <= 14; i++) { const pp = path(K5, t - i * 0.05); if (t - i * 0.05 < 11.7) break; star4(pp[0] + Math.sin(i * 2.1 + t * 3) * 12, pp[1] + 20, (7 - i * 0.4) * sc, `rgba(255,246,210,${(0.6 - i * 0.04) * (1 - sil)})`); }   // sillage
+  if (tr2 > 0) mothSil(p[0], p[1] + Math.sin(t * 2.2) * 4, sc * 0.92 * (0.4 + 0.6 * back(tr2, 2)), Math.sin(t * TAU * lerp(3, 0.9, hold)), tr2);
+  if (tr < 0.98) moth(p[0], p[1] + Math.sin(t * 5) * 6, sc, f * (1 - tr), -f * cl(vy * 0.0005, -0.4, 0.4) * (1 - hold), { flap: Math.sin(t * TAU * lerp(8, 2.6, hold)) * lerp(1, 0.55, hold) - 0.5 * hold, happy: 1, sil, lagx: -vx * 0.02 * f, lagy: -vy * 0.02 }, d);
+  g.restore();
+  // cadre du premier plan : feuillages sombres, un rameau fleuri en haut
+  g.save(); par(1.25);
+  const fd = rgb(mx(hx('#030818'), hx('#050E24'), L)), fl2 = rgb(mx(hx('#061226'), hx('#0C2A44'), L));
+  [[-90, 1990, 0.4, 400, 130], [1160, 1970, -0.5, 480, 150], [1060, 2010, -0.12, 360, 120], [-100, 1480, 1.0, 360, 110], [1180, 1440, -1.05, 380, 115]].forEach((l, i) => leaf(l[0], l[1], l[2] + sway(l[0], 1.2) * 1.2, l[3], l[4], 0.1 * (i % 2 ? 1 : -1), fd, fl2, null));
+  g.strokeStyle = fd; g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); g.moveTo(-60, 150); g.bezierCurveTo(160, 60, 340, 160, 480, 110 + sway(400, 1.2) * 200); g.moveTo(1140, 240); g.bezierCurveTo(1000, 120, 900, 200, 800, 150 + sway(800, 1.2) * 200); g.stroke();
+  [[60, 150, 2.2, 230], [180, 110, 2.9, 250], [300, 140, 2.4, 220], [420, 130, 3.3, 200], [470, 110, 2.0, 190], [20, 230, 1.7, 240], [1060, 190, -2.4, 240], [950, 160, -3.0, 220], [840, 170, -2.2, 200], [1100, 300, -1.8, 230]].forEach((l, i) => leaf(l[0], l[1], l[2] + sway(l[0], 1.2) * 2, l[3], 62, 0.12, fd, fl2, null));
+  [[130, 250, 40, 15.7], [290, 290, 34, 15.9], [420, 240, 30, 16.1], [990, 320, 36, 15.8], [870, 290, 28, 16.05]].forEach((f, i) => jas(f[0] + sway(f[0], 1.2) * 90, f[1], f[2], back((t - f[3]) / 0.5, 2.3), i * 0.9, d, i + 11, 1.3));
+  for (let i = 0; i < 9; i++) { const x = rnd(i + 500) * 1080 + Math.sin(t * 0.7 + i * 2) * 50, y = 1150 + rnd(i + 530) * 650 + Math.cos(t * 0.9 + i) * 40, al = 0.5 + 0.5 * Math.sin(t * 2.4 + i * 1.9); glow(x, y, 20, '255,236,150', 0.28 * al); g.fillStyle = `rgba(255,246,196,${al})`; g.beginPath(); g.arc(x, y, 4.5, 0, TAU); g.fill(); }
+  g.restore();
+  finish(0.5 - 0.12 * L);
+}
+
+window.draw = function (t) {
+  t = cl(t, 0, window.DUR - 1e-4); g = G; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+  (t < 2.6 ? shot1 : t < 4.6 ? shot2 : t < 8.6 ? shot3 : t < 11.6 ? shot4 : shot5)(t);
+};
+window.timeline = () => ({ dur: window.DUR, plans: window.SHOTS });
+window.draw(0);
+</script></body></html>
