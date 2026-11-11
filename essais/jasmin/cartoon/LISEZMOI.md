@@ -116,3 +116,24 @@ node tools/rendu_html.mjs essais/jasmin/cartoon/film.html build/jasmin/cartoon/a
 
 Sorties : `/mnt/project-files/videos/jasmin/cartoon/planche_ABC.png`, `cadre_A.png`, `cadre_B.png`, `cadre_C.png`,
 `jasmin_animatic_5plans.mp4`. Présentés à h pour validation de la direction visuelle avant le rendu définitif.
+
+### Corrections après l'animatic (retour de h du 11/11 18:11)
+
+h valide la direction générale et les cinq compositions, pas encore le film. Corrigé dans `film.html` :
+
+- **Le jasmin** redessiné d'après des descriptions botaniques de *Jasminum sambac* ([botanybrisbane.com](https://www.botanybrisbane.com/plants/oleaceae/jasminum-sambac/), PROSEA) :
+  calice à lobes linéaires, tube de corolle court, sept lobes oblongs à bout arrondi et inégaux, une rangée intérieure
+  de trois lobes plus dressés, étamines cachées dans le tube (gorge jaune-vert discrète), bouton teinté de rose.
+- **L'éclosion** : `bloomE` (montée douce, dépassement de 6 %, stabilisation) ; chaque pétale part 0,17 s après le
+  précédent, sa largeur et son bout suivent avec 0,24 s de retard, la rangée intérieure s'ouvre en dernier ; chaque
+  pétale qui se libère fait vibrer la fleur (`kick`). Le plan passe de 4 s à 3,4 s.
+- **Le hook** : `bud1()`, `contact1()`, `mothAt1()` calculent le point du flanc du bouton et y collent la tête du
+  papillon pendant le contact ; le bouton s'écrase, la tige plie (`bend1`), puis tout rebondit.
+- **Le plan 2** : le papillon sort du champ vers nous et devient flou ; la caméra s'approche du bouton, qui se redresse
+  avec un dépassement, frissonne et décolle un premier pétale.
+- **Le plan 4** : trois fleurs complètes (`hero`) s'ouvrent l'une après l'autre au lieu de petites étoiles.
+- **Le final** : trois bouquets (`BQ1`, `BQ2`, `BQ3`, fonction `bouquet`) s'éveillent au passage du papillon ; arche en
+  tiges fines enroulées avec feuilles par paires et trous ; lune plus petite et moins lumineuse ; le plan dure 4,8 s.
+- **Durée totale** : 15,4 s (`window.SHOTS = [0, 2.6, 4.6, 8.0, 10.6, 15.4]`).
+- **Matière des plans rapprochés** : `drawStem` (tige effilée, ombre et reflet), `stemLeaf` (base sombre, reflet,
+  nervures irrégulières), feuilles floues dans `closeBG`.
