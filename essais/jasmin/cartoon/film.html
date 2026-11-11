@@ -1,10 +1,11 @@
 <!doctype html>
 <!-- Jasmin, film en CINQ PLANS montés (brief de réalisation de h, 11/11). Scène autonome pour tools/rendu_html.mjs.
-     P1 0-2,6 s     gros plan : le papillon cogne deux fois le bouton qui dort ; contact réel, bouton écrasé, tige qui plie, rebond
-     P2 2,6-4,6 s   il renonce et sort flou vers nous ; la caméra s'approche du bouton, qui se redresse et lâche un pétale
-     P3 4,6-8 s     plan rapproché : le jasmin (dessiné d'après Jasminum sambac) s'ouvre pétale après pétale, puis la rangée intérieure
-     P4 8-10,6 s    il se retourne ; trois fleurs s'ouvrent, de plus en plus loin, et son regard les suit
-     P5 10,6-15,4 s plan d'ensemble : trois bouquets de jasmin s'éveillent à son passage, l'arche fleurit, la lune se dévoile
+     P1 0-2,9 s      plein jour : le papillon tend sa trompe vers le bouton fermé qui dort, « ? », puis deux coups de tête (contact réel)
+     P2 2,9-5,4 s    coucher du soleil : il renonce et s'en va dans le couchant ; le soleil passe derrière les arbres, les ombres
+                     s'allongent, le ciel passe de l'or au violet puis au bleu ; le bouton tremble seul, se redresse, lâche un pétale
+     P3 5,4-8,6 s    crépuscule : le jasmin (dessiné d'après Jasminum sambac) s'ouvre pétale après pétale, puis la rangée intérieure
+     P4 8,6-11,6 s   il se retourne ; trois fleurs s'ouvrent, de plus en plus loin, et son regard les suit
+     P5 11,6-16,4 s  plan d'ensemble : trois bouquets de jasmin s'éveillent à son passage, l'arche fleurit, la lune se dévoile
      Chaque plan a sa composition ; on raccorde par des coupes, pas par un mouvement continu.
      Tout est vectoriel (aucune image, aucune police). window.draw(t), window.DUR, window.SHOTS. -->
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
@@ -15,8 +16,8 @@ const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; 
 const LO = mk(270, 480), LG = LO.getContext('2d');
 let g = G;
 const W = 1080, H = 1920, TAU = Math.PI * 2;
-window.DUR = 15.4;
-window.SHOTS = [0, 2.6, 4.6, 8.0, 10.6, 15.4];
+window.DUR = 16.4;
+window.SHOTS = [0, 2.9, 5.4, 8.6, 11.6, 16.4];
 
 // ---------- outils ----------
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -202,6 +203,16 @@ function moth(x, y, sc, f, rot, ps, d) {
     else if (sad > 0.5) { g.beginPath(); g.arc(-33, 24, 8, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
     else { g.beginPath(); g.arc(-33, 12, 6, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); }
   }
+  const tg = ps.tongue || 0;                                         // la trompe : enroulée sous la tête, elle se déroule vers une cible (coordonnées du plan)
+  if (sil < 0.6) {
+    const m0 = [-34, 16]; let ex = -60, ey = 40;
+    if (ps.tx !== undefined) { const dx = ps.tx - x, dy = ps.ty - y, cr = Math.cos(-rot), sr = Math.sin(-rot); ex = (dx * cr - dy * sr) / (sc * f * (1 - 0.3 * hit)); ey = (dx * sr + dy * cr) / (sc * (1 + 0.24 * hit)); }
+    g.strokeStyle = rgb(dark); g.lineCap = 'round'; g.lineWidth = 4.4;
+    if (tg < 0.12) { g.beginPath(); for (let k = 0; k <= 20; k++) { const an = k * 0.6, r = 7 - k * 0.3; const px = m0[0] + 2 + Math.cos(an) * r, py = m0[1] + 8 + Math.sin(an) * r; k ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); }
+    else { const e = cl((tg - 0.12) / 0.88), cx_ = m0[0] + (ex - m0[0]) * e, cy_ = m0[1] + (ey - m0[1]) * e, curl = (1 - e) * 10 + (ps.tcurl || 0) * 14;
+      g.beginPath(); g.moveTo(m0[0], m0[1]); g.quadraticCurveTo((m0[0] + cx_) / 2 - 4, (m0[1] + cy_) / 2 + 12 + curl, cx_, cy_); g.stroke();
+      if (curl > 3) { g.beginPath(); g.arc(cx_ + curl * 0.4, cy_, curl * 0.4, Math.PI, Math.PI * 2.6); g.stroke(); } }
+  }
   g.restore();
 }
 // le même papillon vu de dos, ailes étalées : la silhouette du final (une forme qu'on reconnaît en ombre chinoise)
@@ -273,84 +284,143 @@ function stemLeaf(x, y, a, L, w, b, d) {
   g.restore();
 }
 
-// ================= PLAN 1 : le conflit (gros plan) =================
-// Deux contacts réels : la tête du papillon s'écrase contre le haut du bouton, la tige plie pendant le contact, puis tout rebondit.
-const S1 = 470, H1 = [[0.24, 0.34, 1], [1.36, 1.47, 1.35]];          // [début du contact, relâche, force]
+// ================= PLAN 1 : le conflit, en plein jour (gros plan) =================
+// Il veut le nectar : sa trompe se déroule vers le bouton, tâte, rien ne s'ouvre (le bouton ronfle). Alors il insiste, à coups de tête.
+// Deux contacts réels : la tête s'écrase contre le flanc du bouton, la tige plie pendant le contact, puis tout rebondit.
+const S1 = 470, H1 = [[1.33, 1.43, 1], [1.93, 2.04, 1.35]];          // [début du contact, relâche, force]
+const SUN1 = [820, 330];
 function bend1(t) { let b = 0; H1.forEach(([c, r, k]) => { if (t >= r) b += k * sprc(t - r, 3.1, 16); else if (t >= c) b += k * outC((t - c) / (r - c)); }); return b; }
 function touch1(t) { let v = 0; H1.forEach(([c, r]) => { v = Math.max(v, ss(c - 0.01, c + 0.02, t) * (1 - ss(r, r + 0.05, t))); }); return v; }
-function bud1(t) {                                                  // pose du bouton : penché (il dort), poussé, écrasé
-  const b = bend1(t), ct = touch1(t), H = H1.find(h => t >= h[1] && t < h[1] + 0.6), rb = H ? 0.09 * spr(t - H[1], 5, 22) : 0;
-  return { nx: 470 - 45 * b, ny: 1440 + 6 * Math.abs(b), a: -0.2 - 0.24 * b + Math.sin(t * 2.3) * 0.015 * (1 - ct), sx: 1 - 0.13 * ct + rb, sy: 1 + 0.07 * ct - rb * 0.6 + Math.sin(t * 2.3) * 0.02 };
+function bud1(t) {                                                  // pose du bouton : il dort, la trompe le chatouille, les coups le plient
+  const b = bend1(t), ct = touch1(t), H = H1.find(h => t >= h[1] && t < h[1] + 0.6), rb = H ? 0.09 * spr(t - H[1], 5, 22) : 0, tick = 0.03 * (spr(t - 0.72, 6, 26) + spr(t - 0.88, 6, 26));
+  return { nx: 470 - 45 * b, ny: 1440 + 6 * Math.abs(b), a: -0.2 - 0.24 * b - tick + Math.sin(t * 2.3) * 0.015 * (1 - ct), sx: 1 - 0.13 * ct + rb, sy: 1 + 0.07 * ct - rb * 0.6 + Math.sin(t * 2.3) * 0.02 };
 }
-function contact1(p) {                                              // point du flanc haut du bouton touché, et sa normale, en coordonnées du plan
-  const lx = 0.28 * S1 * p.sx, ly = -(0.22 + 0.5) * S1 * p.sy, ca = Math.cos(p.a), sa = Math.sin(p.a);
-  const nxl = 0.96, nyl = -0.28;
-  return { x: p.nx + lx * ca - ly * sa, y: p.ny + lx * sa + ly * ca, ux: nxl * ca - nyl * sa, uy: nxl * sa + nyl * ca };
+function budPt1(p, lx0, ly0) { const lx = lx0 * S1 * p.sx, ly = ly0 * S1 * p.sy, ca = Math.cos(p.a), sa = Math.sin(p.a); return [p.nx + lx * ca - ly * sa, p.ny + lx * sa + ly * ca]; }
+function contact1(p) {                                              // point du flanc du bouton touché par la tête, et sa normale
+  const q = budPt1(p, 0.28, -0.72), ca = Math.cos(p.a), sa = Math.sin(p.a), nxl = 0.96, nyl = -0.28;
+  return { x: q[0], y: q[1], ux: nxl * ca - nyl * sa, uy: nxl * sa + nyl * ca };
 }
 function mothAt1(t, h) {                                            // le papillon collé au bouton : sa tête touche le point de contact
   const c = contact1(bud1(t)), sc = 2.5, R = 35 * sc * (1 - 0.15 * h);
-  const hx_ = c.x + c.ux * R, hy_ = c.y + c.uy * R;
-  return [hx_ + 30 * sc * (1 - 0.3 * h), hy_ + 4 * sc * (1 + 0.24 * h)];
+  return [c.x + c.ux * R + 30 * sc * (1 - 0.3 * h), c.y + c.uy * R + 4 * sc * (1 + 0.24 * h)];
 }
+const TIP1 = budPt1(bud1(0.6), 0.09, -1.1), HOV1 = [TIP1[0] + 300, TIP1[1] + 50];   // la pointe du bouton, et l'endroit où il fait du surplace pour y goûter
 const K1 = (() => { const A = mothAt1(H1[0][0], 0), B = mothAt1(H1[0][1], 1), C = mothAt1(H1[1][0], 0), D = mothAt1(H1[1][1], 1);
-  return [[0, 1210, 760, 'lin'], [H1[0][0], A[0], A[1], 'in', -50], [H1[0][1], B[0], B[1], 'lin'], [0.66, 820, 990, 'out', -40], [0.98, 800, 985, 's'], [1.2, 900, 900, 's', -20], [H1[1][0], C[0], C[1], 'in', -40], [H1[1][1], D[0], D[1], 'lin'], [1.95, 850, 940, 'out', -90], [2.6, 830, 985, 's']]; })();
+  return [[0, 1180, 620, 'lin'], [0.42, HOV1[0], HOV1[1], 'out', -40], [1.1, HOV1[0] + 6, HOV1[1] + 4, 's'], [1.24, HOV1[0] + 110, HOV1[1] - 30, 's'], [H1[0][0], A[0], A[1], 'in', -30], [H1[0][1], B[0], B[1], 'lin'],
+    [1.66, 830, 990, 'out', -40], [1.8, 860, 960, 's'], [H1[1][0], C[0], C[1], 'in', -40], [H1[1][1], D[0], D[1], 'lin'], [2.42, 850, 940, 'out', -90], [2.9, 830, 985, 's']]; })();
+// décor de jour : ciel bleu, soleil franc, feuillages chauds éclairés côté soleil
+function dayBG(sd, sun, t) {
+  soft(() => {
+    let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#58A8E4'); gr.addColorStop(0.45, '#A6D6F2'); gr.addColorStop(1, '#DDEFC8'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    glow(sun[0], sun[1], 760, '255,236,170', 0.75); glow(sun[0], sun[1], 300, '255,250,220', 0.95);
+    const cs = [['#2F6E48', '#9CCB64'], ['#3A7E4C', '#B4D870'], ['#285E44', '#86BC5E'], ['#47905A', '#C4E07E']];
+    [[-80, 560, 420, 600, 0, 2], [150, 1500, 560, 520, 1, 1], [900, 1650, 520, 560, 2, 2], [1120, 1060, 360, 520, 3, 0], [330, 1060, 300, 400, 7, 1], [740, 1260, 300, 300, 8, 0], [520, 1840, 620, 260, 6, 2], [80, 40, 360, 260, 5, 3]].forEach(b => {
+      const x = b[0] + 12 * Math.sin(t * 0.4 + b[4]), c = cs[b[5]]; g.fillStyle = c[0]; blob(x, b[1], b[2], b[3], sd + b[4] * 13, 12, 0.22); g.fill();
+      g.save(); blob(x, b[1], b[2], b[3], sd + b[4] * 13, 12, 0.22); g.clip(); const an = Math.atan2(sun[1] - b[1], sun[0] - x), lx = x + Math.cos(an) * b[2] * 0.75, ly = b[1] + Math.sin(an) * b[3] * 0.75;
+      const g2 = g.createRadialGradient(lx, ly, 0, lx, ly, Math.max(b[2], b[3]) * 1.2); g2.addColorStop(0, c[1]); g2.addColorStop(1, c[1] + '00'); g.fillStyle = g2; g.fillRect(x - b[2] * 1.5, b[1] - b[3] * 1.5, b[2] * 3, b[3] * 3); g.restore(); });
+    for (let i = 0; i < 16; i++) { const q = sd * 7 + i * 13, side = i % 2 ? 1 : -1, x = 540 + side * (330 + 260 * rnd(q)), y = 120 + 1700 * rnd(q + 1); if (Math.hypot(x - sun[0], y - sun[1]) < 260) continue;
+      leaf(x + 10 * Math.sin(t * 0.5 + i), y, side * (0.6 + 1.6 * rnd(q + 2)) + 0.04 * Math.sin(t * 0.7 + i), 280 + 220 * rnd(q + 3), 90 + 60 * rnd(q + 4), (rnd(q + 5) - .5) * 0.3, cs[i % 4][0], cs[i % 4][1], null); }
+    for (let i = 0; i < 14; i++) { g.fillStyle = `rgba(255,248,200,${0.1 + 0.12 * rnd(i + sd)})`; g.beginPath(); g.arc(sun[0] + (rnd(i + sd + 5) - .7) * 1100, sun[1] + (rnd(i + sd + 9) - .2) * 1300, 26 + 60 * rnd(i + sd + 13), 0, TAU); g.fill(); }   // taches de soleil
+  }, 6);
+  g.fillStyle = '#FFF8DC'; g.beginPath(); g.arc(sun[0], sun[1], 74, 0, TAU); g.fill(); glow(sun[0], sun[1], 150, '255,252,230', 0.8);
+  g.save(); g.globalCompositeOperation = 'lighter';                  // rayons
+  for (let i = 0; i < 5; i++) { const an = 2.0 + i * 0.22 + 0.02 * Math.sin(t * 0.6 + i), L = 1500; g.fillStyle = `rgba(255,244,200,${0.05 + 0.02 * (i % 2)})`; g.beginPath(); g.moveTo(sun[0], sun[1]); g.lineTo(sun[0] + Math.cos(an - 0.035) * L, sun[1] + Math.sin(an - 0.035) * L); g.lineTo(sun[0] + Math.cos(an + 0.035) * L, sun[1] + Math.sin(an + 0.035) * L); g.fill(); }
+  g.restore();
+}
+function castShadow(dx, dy, fn) { g.save(); g.translate(dx, dy); g.filter = 'blur(10px) brightness(0)'; g.globalAlpha = 0.22; fn(); g.restore(); g.filter = 'none'; g.globalAlpha = 1; }   // ombre portée : la lumière vient du soleil, en haut à droite
 function shot1(t) {
-  const d = 0.06;
-  closeBG(d, 11, 640, 520, t);
+  const d = 0;
+  dayBG(11, SUN1, t);
   const P = bud1(t), b = bend1(t), ct = touch1(t), { nx, ny, a } = P;
-  // tige et feuilles : elles encaissent le coup
   const rc = 0.22 * b;
+  let p = path(K1, t); const inC = H1.find(([c, r]) => t >= c && t < r); if (inC) p = mothAt1(t, ct);
+  const q = inC ? p : path(K1, t - 1 / 30), vx = (p[0] - q[0]) * 30, vy = (p[1] - q[1]) * 30;
+  const dizzy = bump(2.36, 2.9, t, 0.12), hover = bump(0.42, 1.12, t, 0.08);
+  const calm = (1 - ct) * (1 - 0.9 * Math.max(bump(0, 0.4, t, 0.05), bump(1.2, 1.4, t, 0.05), bump(1.62, 2.4, t, 0.05)));
+  const tum = t > 2.04 && t < 2.42 ? 1.6 * TAU / 4 * (1 - outC((t - 2.04) / 0.38)) : 0;
+  const hitp = Math.max(ct, Math.exp(-Math.pow((t - H1[0][1] - 0.02) / 0.05, 2)) * 0.6, Math.exp(-Math.pow((t - H1[1][1] - 0.02) / 0.05, 2)) * 0.6, 0.35 * bump(1.16, 1.3, t, 0.05));
+  const tg = ss(0.48, 0.64, t) * (1 - ss(1.0, 1.1, t)), poke = 10 * (bump(0.68, 0.76, t, 0.03) + bump(0.84, 0.92, t, 0.03));
+  const tipNow = budPt1(P, 0.12, -1.06);
+  const mx_ = p[0] + Math.cos(t * 2.6) * 6 * calm + Math.sin(t * 9) * 16 * dizzy, my_ = p[1] + Math.sin(t * 5.2) * 10 * calm + Math.cos(t * 7) * 9 * dizzy;
+  const MP = { flap: ct ? -0.6 : Math.sin(t * TAU * 8.5), hit: hitp, wide: Math.max(0.6 * bump(0.95, 1.2, t, 0.05), bump(H1[0][0] - 0.05, 1.7, t, 0.05), bump(H1[1][0] - 0.05, 2.35, t, 0.05)), happy: bump(0.5, 0.86, t, 0.06), sad: 0.45 * bump(1.12, 1.3, t, 0.04), dizzy, lx: -0.9, ly: 0.4, lagx: -vx * 0.02, lagy: -vy * 0.02, wig: dizzy, ph: t, blink: bump(1.0, 1.08, t, 0.03), tongue: tg, tx: tipNow[0] + poke, ty: tipNow[1] + poke * 0.3, tcurl: bump(0.96, 1.1, t, 0.04) };
+  const MR = ct ? 0 : -cl(vy * 0.0004, -0.4, 0.4) + tum + 0.16 * dizzy * Math.sin(t * 8);
+  const MS = { x: mx_, y: my_, r: MR, p: MP };
+  castShadow(-70, 60, () => moth(MS.x, MS.y, 2.5, 1, MS.r, MS.p, 0));
+  castShadow(-70, 60, () => { drawStem(520, 2000, 520, 1760, nx - Math.sin(a) * 190, ny + 40 + Math.cos(a) * 190, nx, ny + 40, 36, 24, d); hero(nx, ny, S1, a, SHUT, SHUT, d, t, { sx: P.sx, sy: P.sy }); });
   drawStem(520, 2000, 520, 1760, nx - Math.sin(a) * 190, ny + 40 + Math.cos(a) * 190, nx, ny + 40, 36, 24, d);
   stemLeaf(505, 1700, 1.1 - rc, 430, 150, 0.12, d); stemLeaf(500, 1760, -1.25 + rc * 0.8, 400, 140, -0.1, d);
   hero(nx, ny, S1, a, SHUT, SHUT, d, t, { sx: P.sx, sy: P.sy });
-  const tipx = nx + Math.sin(a) * S1 * 1.22, tipy = ny - Math.cos(a) * S1 * 1.22;
-  zzz(tipx - 20, tipy - 30, 26, (1 - ss(0.16, 0.26, t)) + 0.95 * ss(1.95, 2.25, t), t);            // il ronfle encore : rien ne l'a réveillé
-  const vb = cl(Math.abs(b) * 1.3 - 0.15) * (1 - ct);                // traits de vibration, seulement pendant le rebond
-  if (vb > 0.05) { g.strokeStyle = `rgba(255,255,255,${0.75 * vb})`; g.lineWidth = 9; g.lineCap = 'round'; const bx = nx + Math.sin(a) * 330, by = ny - Math.cos(a) * 330; [-1, 1].forEach(sd => [0, 1].forEach(k => { const r0 = 200 + k * 44; g.beginPath(); g.arc(bx, by, r0, a - Math.PI / 2 + sd * 1.57 - 0.2, a - Math.PI / 2 + sd * 1.57 + 0.2); g.stroke(); })); }
-  let p = path(K1, t); const inC = H1.find(([c, r]) => t >= c && t < r);
-  if (inC) p = mothAt1(t, ct);
-  const q = inC ? p : path(K1, t - 1 / 30), vx = (p[0] - q[0]) * 30, vy = (p[1] - q[1]) * 30;
-  const dizzy = bump(1.9, 2.75, t, 0.12), wind = bump(1.0, 1.24, t, 0.1);
-  const calm = (1 - ct) * (1 - 0.9 * Math.max(bump(0, 0.62, t, 0.05), bump(1.15, 1.97, t, 0.05)));
-  const tum = t > 1.47 && t < 1.95 ? 1.6 * TAU / 4 * (1 - outC((t - 1.47) / 0.48)) : 0;
-  const hitp = Math.max(ct, Math.exp(-Math.pow((t - 0.36) / 0.05, 2)) * 0.6, Math.exp(-Math.pow((t - 1.49) / 0.05, 2)) * 0.6);
-  moth(p[0] + Math.cos(t * 2.6) * 7 * calm + Math.sin(t * 9) * 16 * dizzy, p[1] + Math.sin(t * 5.2) * 13 * calm + Math.cos(t * 7) * 9 * dizzy, 2.5, 1, ct ? 0 : -cl(vy * 0.0004, -0.4, 0.4) + tum + 0.16 * dizzy * Math.sin(t * 8) - 0.22 * wind,
-    { flap: ct ? -0.6 : Math.sin(t * TAU * (8.5 + 4 * wind)), hit: hitp, wide: Math.max(bump(0.2, 1.0, t, 0.05), bump(1.3, 1.95, t, 0.05)), dizzy, lx: -0.9, ly: 0.5, lagx: -vx * 0.02, lagy: -vy * 0.02, wig: dizzy, ph: t, blink: bump(1.08, 1.18, t, 0.04) }, d);
+  const tip = budPt1(P, 0, -1.22);
+  zzz(tip[0] - 20, tip[1] - 30, 26, (1 - ss(1.26, 1.36, t)) + 0.95 * ss(2.45, 2.7, t), t);            // il ronfle : ni la trompe ni les coups ne le réveillent
+  const vb = cl(Math.abs(b) * 1.3 - 0.15) * (1 - ct);
+  if (vb > 0.05) { g.strokeStyle = `rgba(255,255,255,${0.8 * vb})`; g.lineWidth = 9; g.lineCap = 'round'; const bx = nx + Math.sin(a) * 330, by = ny - Math.cos(a) * 330; [-1, 1].forEach(sd => [0, 1].forEach(k => { const r0 = 200 + k * 44; g.beginPath(); g.arc(bx, by, r0, a - Math.PI / 2 + sd * 1.57 - 0.2, a - Math.PI / 2 + sd * 1.57 + 0.2); g.stroke(); })); }
+  moth(mx_, my_, 2.5, 1, MR, MP, d);
   if (dizzy > 0.05) for (let k = 0; k < 3; k++) { const an = t * 7 + k * TAU / 3; star4(p[0] - 75 + Math.cos(an) * 112, p[1] - 150 + Math.sin(an) * 30, 20, `rgba(255,236,150,${dizzy})`); }
-  H1.forEach(([c, r, k], n) => {                                     // « toc » : des traits qui partent du point de contact, côté extérieur
+  if (bump(0.98, 1.22, t, 0.04) > 0.05) { const al = bump(0.98, 1.22, t, 0.04); g.fillStyle = `rgba(255,255,255,${al})`; g.strokeStyle = `rgba(60,50,40,${al})`; g.lineWidth = 5;   // « ? » dessiné, pas écrit : une petite courbe et un point
+    g.lineWidth = 11; g.lineCap = 'round'; const qx = p[0] - 70, qy = p[1] - 300; g.beginPath(); g.arc(qx, qy, 34, Math.PI * 1.1, Math.PI * 2.3); g.quadraticCurveTo(qx + 8, qy + 38, qx, qy + 62); g.stroke(); g.beginPath(); g.arc(qx, qy + 92, 9, 0, TAU); g.fillStyle = `rgba(60,50,40,${al})`; g.fill(); }
+  H1.forEach(([c, r, k], n) => {
     const iu = (t - c) / (0.3 + 0.08 * n); if (iu <= 0 || iu >= 1) return; const C = contact1(bud1(Math.min(t, r))), base = Math.atan2(C.uy, C.ux);
     g.strokeStyle = `rgba(255,255,255,${(1 - iu) * 0.95})`; g.lineWidth = 11 + 4 * n; g.lineCap = 'round';
     [-1.85, -1.3, 1.3, 1.85].forEach(o => { const an = base + o, r0 = 40 + (90 + 50 * n) * outC(iu), r1 = r0 + (50 + 30 * n) * (1 - iu); g.beginPath(); g.moveTo(C.x + Math.cos(an) * r0, C.y + Math.sin(an) * r0); g.lineTo(C.x + Math.cos(an) * r1, C.y + Math.sin(an) * r1); g.stroke(); });
   });
-  frameLeaves(d, t, [[-60, 300, 1.9, 640, 190, 0.1], [140, -80, 2.6, 560, 170, -0.1], [1210, 1990, -0.75, 520, 180, 0]]);
-  finish(0.3);
+  frameLeaves(0, t, [[-60, 300, 1.9, 640, 190, 0.1], [140, -80, 2.6, 560, 170, -0.1], [1210, 1990, -0.75, 520, 180, 0]]);
+  finish(0.22);
 }
 
-// ================= PLAN 2 : il renonce, la fleur bouge dans son dos =================
-// Pour que l'œil quitte le papillon : il sort du champ vers nous et devient flou (bascule de mise au point),
-// la caméra s'approche du bouton, qui se redresse avec un vrai dépassement, frissonne, et lâche un premier pétale.
+// ================= PLAN 2 : le soleil se couche, et c'est cela qui réveille la fleur =================
+// Il renonce et s'en va vers le couchant. Le soleil descend réellement derrière les arbres, les ombres s'allongent sur
+// la pelouse, le ciel passe de l'or au violet puis au bleu. Au moment où le soleil disparaît, le bouton frémit tout seul.
+const mx3 = (a, b, c, x) => x < 0.5 ? mx(hx(a), hx(b), x * 2) : mx(hx(b), hx(c), x * 2 - 1);
 function shot2(t) {
-  const u = t - 2.6, d = lerp(0.1, 0.86, ss(0.1, 1.7, u)), z = 1 + 0.2 * ss(0.95, 1.9, u), BX = 360, BY = 1000;
-  g.save(); g.translate(BX, BY - 120); g.scale(z, z); g.translate(-BX, -(BY - 120));
-  closeBG(d, 47, 300, 620, t);
-  const e = back((u - 1.0) / 0.62, 2.6), shiver = bump(1.6, 1.95, u, 0.08) * Math.sin(u * 55) * 0.06;
-  const a = lerp(-0.62, 0.03, e) + shiver, nx = lerp(330, 365, e), ny = lerp(1035, 1000, e), S = 250;
-  drawStem(400, 2000, 392, 1600, nx - Math.sin(a) * 160, ny + 30 + Math.cos(a) * 160, nx, ny + 26, 18, 13, d);
-  const lr = 0.3 * spr(u - 1.1, 3, 12);
-  stemLeaf(390, 1420, 1.15 - lr + 0.3 * (1 - cl(e)), 220, 78, 0.12, d); stemLeaf(386, 1335, -1.2 + lr - 0.3 * (1 - cl(e)), 200, 70, -0.1, d); stemLeaf(396, 1610, 0.9, 250, 84, 0.1, d);
-  glow(nx, ny - 170, 330, '220,234,255', 0.4 * ss(0.95, 1.8, u));  // une lueur l'accompagne
-  const st = { O: SHUT.slice(), CU: SHUT.slice() }; st.O[0] = 0.22 * ss(1.72, 1.98, u); st.CU[0] = 0.15 * ss(1.75, 2.0, u);   // un premier pétale se décolle
-  hero(nx, ny, S, a, st.O, st.CU, d, t, { sx: 1 - 0.05 * bump(1.0, 1.4, u, 0.15), sy: 1 + 0.08 * bump(1.0, 1.4, u, 0.15) + Math.sin(t * 2.3) * 0.02 * (1 - cl(e)) });
-  zzz(nx + Math.sin(a) * S * 1.22 - 10, ny - Math.cos(a) * S * 1.22 - 16, 14, 1 - ss(0.65, 0.95, u), t);
-  const sp = bump(1.62, 2.0, u, 0.1); if (sp > 0.02) { star4(nx + 80, ny - 300, 26 * sp, `rgba(255,255,255,${sp})`); star4(nx - 70, ny - 230, 15 * sp, `rgba(255,255,255,${sp})`); }
+  const u = t - window.SHOTS[1], sunY = lerp(640, 1260, inQ(cl(u / 1.6)) * 0.3 + cl(u / 1.6) * 0.7), sunX = 560 + 20 * cl(u / 1.6), HZ = 1180;
+  const e = cl((HZ - 10 - sunY) / 410), gset = 1 - e, k = ss(1.55, 2.5, u);
+  const BX = 300, BY = 1330, z = 1 + 0.2 * ss(1.6, 2.5, u);
+  g.save(); g.translate(BX, BY - 200); g.scale(z, z); g.translate(-BX, -(BY - 200));
+  // ciel : sa couleur suit la hauteur du soleil
+  const top = mx(mx3('#5BA6E0', '#7E8FD8', '#3B3A8C', gset), hx('#141C58'), k), mid = mx(mx3('#A6D2F0', '#E6A3A0', '#8A5AA8', gset), hx('#2C3480'), k), hor = mx(mx3('#FFE6A8', '#FFA060', '#E07898', gset), hx('#5C4C9E'), k);
+  let gr = g.createLinearGradient(0, 0, 0, HZ); gr.addColorStop(0, rgb(top)); gr.addColorStop(0.6, rgb(mid)); gr.addColorStop(1, rgb(hor)); g.fillStyle = gr; g.fillRect(-200, -200, W + 400, HZ + 220);
+  for (let i = 0; i < 40; i++) { const al = k * (0.4 + 0.6 * Math.sin(t * 2 + i)) * 0.8; if (al > 0.02) { g.fillStyle = `rgba(255,250,230,${al})`; g.beginPath(); g.arc(rnd(i + 900) * W, rnd(i + 930) * 800, 1.5 + 2 * rnd(i + 960), 0, TAU); g.fill(); } }
+  const sunC = mx(hx('#FFF0A0'), hx('#FF7A3A'), cl(gset * 1.2));
+  glow(sunX, sunY, 900, `${sunC.map(v => v | 0).join(',')}`, 0.55 * (0.3 + 0.7 * e) + 0.25 * (1 - k)); glow(sunX, sunY, 260, '255,240,200', 0.8 * e + 0.1);
+  g.fillStyle = rgb(sunC); g.beginPath(); g.arc(sunX, sunY, 80, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,240,0.6)'; g.beginPath(); g.arc(sunX, sunY, 56, 0, TAU); g.fill();
+  [[260, 520, 300, 34], [820, 430, 260, 28], [520, 860, 380, 30], [940, 980, 240, 22]].forEach((c, i) => {   // nuages éclairés par en dessous
+    const x = c[0] + t * 8 * (i % 2 ? 1 : -1); g.fillStyle = rgb(mx(mid, [255, 255, 255], 0.1 * e), 0.8); blob(x, c[1], c[2], c[3], i * 7 + 3, 10, 0.3); g.fill();
+    g.fillStyle = rgb(mx(hor, [255, 200, 150], 0.4 * (1 - k)), 0.85 * (1 - k * 0.7)); blob(x + 10, c[1] + c[3] * 0.45, c[2] * 0.85, c[3] * 0.45, i * 7 + 5, 10, 0.3); g.fill(); });
+  // ligne d'arbres : le soleil passe derrière
+  const treeC = mx(mx3('#3E6A5A', '#4A3C5C', '#2A2448', gset), hx('#0C1430'), k);
+  g.fillStyle = rgb(treeC);
+  for (let i = 0; i < 14; i++) { const x = -60 + i * 88 + 30 * rnd(i + 700), h = 110 + 120 * rnd(i + 710); if (i % 4 === 1) { g.beginPath(); g.moveTo(x - 40, HZ + 20); g.quadraticCurveTo(x - 20, HZ - h * 0.8, x, HZ - h * 1.4); g.quadraticCurveTo(x + 20, HZ - h * 0.8, x + 40, HZ + 20); g.fill(); } else { blob(x, HZ - h * 0.55, 70 + 30 * rnd(i + 720), h * 0.6, i + 730, 11, 0.24); g.fill(); } }
+  g.fillRect(-200, HZ - 10, W + 400, 40);
+  // pelouse
+  gr = g.createLinearGradient(0, HZ, 0, H); gr.addColorStop(0, rgb(mx(mx3('#7FB060', '#A08A50', '#4A4A6A', gset), hx('#14284A'), k))); gr.addColorStop(1, rgb(mx(mx3('#3E7E44', '#3C5A3A', '#22304A', gset), hx('#08162E'), k))); g.fillStyle = gr; g.fillRect(-200, HZ + 20, W + 400, H);
+  glow(sunX, HZ + 40, 520, `${sunC.map(v => v | 0).join(',')}`, 0.35 * e);
+  // massifs du milieu, liseré de contre-jour
+  [[120, 1330, 150, 150, 61], [940, 1350, 170, 165, 62], [740, 1270, 95, 95, 63]].forEach(m => {
+    const base = mx(mx3('#2E5E40', '#40405A', '#2E2E5A', gset), hx('#16224A'), k); blob(m[0], m[1], m[2], m[3], m[4], 12, 0.22); g.fillStyle = rgb(base); g.fill();
+    g.save(); blob(m[0], m[1], m[2], m[3], m[4], 12, 0.22); g.clip(); g.strokeStyle = rgb(mx(sunC, hor, gset), 0.4 + 0.4 * e); g.lineWidth = 16; blob(m[0] + 4, m[1] + 10, m[2], m[3], m[4], 12, 0.22); g.stroke(); g.restore();
+    const L = cl(70 / (e + 0.1), 0, 900); g.fillStyle = `rgba(10,20,40,${0.3 * e})`; g.beginPath(); g.moveTo(m[0] - m[2] * 0.8, m[1] + m[3] * 0.6); g.lineTo(m[0] + m[2] * 0.8, m[1] + m[3] * 0.6); g.lineTo(m[0] + m[2] * 0.9 - (sunX - m[0]) * L / 900, m[1] + m[3] * 0.6 + L); g.lineTo(m[0] - m[2] * 0.9 - (sunX - m[0]) * L / 900, m[1] + m[3] * 0.6 + L); g.fill(); });
+  // le bouton, au premier plan ; son ombre s'allonge vers nous à mesure que le soleil baisse
+  const d = lerp(0.12, 0.62, gset) + 0.2 * k;
+  const sh = bump(1.62, 1.95, u, 0.06), shiver = sh * Math.sin(u * 60) * 0.07, eb = back((u - 1.78) / 0.55, 2.6);
+  const a = lerp(-0.55, 0.03, eb) + shiver, nx = lerp(285, 305, eb), ny = lerp(BY + 30, BY, eb), S = 240;
+  const SL = cl(90 / (e + 0.08), 0, 1100); g.fillStyle = `rgba(10,20,40,${0.32 * e})`; g.beginPath(); g.moveTo(330, 1990); g.lineTo(350, 1990); g.lineTo(340 - (sunX - 340) * SL / 1400 + 30, 1990 + SL * 0.4); g.lineTo(330 - (sunX - 340) * SL / 1400 - 60, 1990 + SL * 0.4); g.fill();
+  drawStem(345, 2000, 335, 1640, nx - Math.sin(a) * 150, ny + 30 + Math.cos(a) * 150, nx, ny + 26, 18, 13, d);
+  const lr = 0.3 * spr(u - 1.8, 3, 12);
+  stemLeaf(338, 1720, 1.15 - lr + 0.3 * (1 - cl(eb)), 220, 78, 0.12, d); stemLeaf(334, 1640, -1.2 + lr - 0.3 * (1 - cl(eb)), 200, 70, -0.1, d); stemLeaf(342, 1860, 0.9, 250, 84, 0.1, d);
+  glow(nx, ny - 170, 320, '230,236,255', 0.45 * ss(1.6, 2.1, u));
+  const st = { O: SHUT.slice(), CU: SHUT.slice() }; st.O[0] = 0.22 * ss(2.15, 2.45, u); st.CU[0] = 0.15 * ss(2.2, 2.5, u);
+  hero(nx, ny, S, a, st.O, st.CU, d, t, { sx: 1 - 0.05 * bump(1.78, 2.1, u, 0.12), sy: 1 + 0.08 * bump(1.78, 2.1, u, 0.12) + Math.sin(t * 2.3) * 0.02 * (1 - cl(eb)) });
+  g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = rgb(sunC, 0.5 * e); g.lineWidth = 5; g.beginPath(); const tp = [nx + Math.sin(a) * S * 0.5, ny - Math.cos(a) * S * 0.5]; g.arc(nx + Math.sin(a) * S * 0.8, ny - Math.cos(a) * S * 0.8, S * 0.33, -1.2 + a, 0.6 + a); g.stroke(); g.restore();   // liseré du couchant sur le bouton
+  zzz(nx + Math.sin(a) * S * 1.22 - 10, ny - Math.cos(a) * S * 1.22 - 16, 14, 1 - ss(1.55, 1.68, u), t);
+  const sp = bump(1.66, 2.1, u, 0.1); if (sp > 0.02) { star4(nx + 80, ny - 300, 26 * sp, `rgba(255,255,255,${sp})`); star4(nx - 70, ny - 230, 15 * sp, `rgba(255,255,255,${sp})`); }
+  if (sh > 0.05) { g.strokeStyle = `rgba(255,255,255,${0.7 * sh})`; g.lineWidth = 6; g.lineCap = 'round'; [-1, 1].forEach(s_ => { g.beginPath(); g.arc(nx + Math.sin(a) * 160, ny - Math.cos(a) * 160, 150, -Math.PI / 2 + s_ * 1.35 - 0.18, -Math.PI / 2 + s_ * 1.35 + 0.18); g.stroke(); }); }
+  // le papillon : dernier regard au bouton, il baisse les ailes, se retourne et part vers le soleil couchant, à contre-jour
+  const go = cl((u - 0.62) / 0.95), turn = ss(0.42, 0.62, u); let f = 1 - 2 * turn; if (Math.abs(f) < 0.2) f = f < 0 ? -0.2 : 0.2;
+  if (go < 0.995) { const gg = outC(go) * 0.4 + inQ(go) * 0.6, mxp = lerp(640, sunX + 300, gg), myp = lerp(1180, HZ - 170, gg) + Math.sin(t * 4.4) * 10 * (1 - gg), sc = lerp(2.3, 0.35, gg);
+    moth(mxp, myp, sc, f, 0.08 * ss(0.1, 0.4, u), { flap: Math.sin(t * TAU * (4 + 3 * go)) * (1 - 0.4 * ss(0.1, 0.4, u) * (1 - go)), sad: ss(0.05, 0.35, u) * (1 - go), sil: cl(go * 1.3 - 0.15), lx: -0.9, ly: 0.5, lagy: 4, blink: bump(0.22, 0.34, u, 0.04) }, d); }
   g.restore();
-  // le papillon, au premier plan : dernier regard, soupir, puis il s'en va vers nous en sortant de la mise au point
-  const turn = ss(0.5, 0.74, u); let f = 1 - 2 * turn; if (Math.abs(f) < 0.2) f = f < 0 ? -0.2 : 0.2;
-  const go = inQ(cl((u - 0.78) / 0.75)), mxp = lerp(700, 760, ss(0, 0.5, u)) + 420 * go, myp = 1330 + 40 * ss(0.2, 0.6, u) + 420 * go + Math.sin(t * 4.4) * 12;
-  const blurPx = 14 * ss(0.8, 1.2, u);
-  if (go < 0.999) { if (blurPx > 0.3) g.filter = `blur(${blurPx.toFixed(1)}px)`; moth(mxp, myp, 3.3 * (1 + 0.6 * go), f, 0.1 * ss(0.2, 0.6, u), { flap: Math.sin(t * TAU * 5), sad: ss(0.1, 0.45, u), lx: f > 0 ? -0.8 : 0.3, ly: 0.2, lagy: 4, blink: bump(0.25, 0.38, u, 0.05) }, d); g.filter = 'none'; }
-  frameLeaves(d, t, [[-80, 1900, 0.5, 520, 170, 0.1], [1150, 420, -2.0, 520, 170, -0.1]]);
-  finish(0.34);
+  frameLeaves(d, t, [[-80, 1990, 0.5, 420, 140, 0.1], [1180, 1990, -0.55, 440, 150, -0.1]]);
+  finish(0.3);
 }
 
 // ================= PLAN 3 : l'éclosion (plan rapproché) =================
@@ -362,11 +432,12 @@ function openState(u, t0 = 0.55, step = 0.17, dur = 1.0) {           // spirale 
   return { O, CU };
 }
 function shot3(t) {
-  const u = t - 4.6, d = lerp(0.86, 1, ss(0, 1.2, u)), z = 1 + 0.07 * ss(0, 3.4, u);
+  const u = t - window.SHOTS[2], d = lerp(0.72, 0.95, ss(0, 2.4, u)), z = 1 + 0.07 * ss(0, 3.4, u);
   const { O, CU } = openState(u), open = cl(O.reduce((s, v) => s + cl(v), 0) / NT);
   g.save(); g.translate(540, 1040); g.scale(z, z); g.translate(-540, -1040);
   closeBG(d, 83, 800, 330, t);
   soft(() => { glow(800, 330, 300, '236,244,255', 0.55); g.fillStyle = 'rgba(250,250,236,0.9)'; g.beginPath(); g.arc(800, 330, 120, 0, TAU); g.fill(); }, 6);   // la lune, floue, derrière
+  { const w_ = 1 - 0.75 * ss(0.2, 3.2, u); if (w_ > 0.01) { const gr2 = g.createLinearGradient(0, 0, 0, H); gr2.addColorStop(0, `rgba(80,60,160,${0.3 * w_})`); gr2.addColorStop(0.6, `rgba(130,80,170,${0.38 * w_})`); gr2.addColorStop(1, `rgba(230,120,150,${0.48 * w_})`); g.fillStyle = gr2; g.fillRect(-100, -100, W + 200, H + 200); } }   // reste de couchant : on est au crépuscule
   const quiv = bump(0.08, 0.58, u, 0.12) * Math.sin(u * 52) * 0.03, pre = -0.16 * bump(0.3, 0.6, u, 0.14), rel = 0.2 * sprc(u - 0.6, 4.5, 15) * (u > 0.6 ? 1 : 0);
   const sway = 0.03 * Math.sin(t * 1.1) + 0.05 * bump(2.5, 3.4, u, 0.4) * Math.sin(t * 5), cy = 1250 - 50 * ss(0.6, 2.6, u), kick = [...Array(NT)].reduce((s_, _, i) => s_ + 0.014 * spr(u - (i < NP ? 0.55 + i * 0.17 : 1.51 + (i - NP) * 0.145), 6, 17), 0);   // chaque pétale qui se libère fait vibrer la fleur
   drawStem(600, 2040, 590, 1700, 540 + sway * 300, cy + 330, 540, cy + 40, 34, 22, d);
@@ -408,7 +479,7 @@ function mass(cx, cy, rx, ry, seed, base, light, rim, lit, nleaf, t, sw, mdir = 
 
 // ================= PLAN 4 : la découverte =================
 function shot4(t) {
-  const u = t - 8.0, d = 1, pan = ss(0.8, 2.3, u);
+  const u = t - window.SHOTS[3], d = 1, pan = ss(0.8, 2.3, u);
   soft(() => {
     let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#060B2E'); gr.addColorStop(0.45, '#10286A'); gr.addColorStop(1, '#081A3C'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     glow(900 - 120 * pan, 120, 700, '150,186,255', 0.3);
@@ -558,7 +629,7 @@ function shot5(t) {
 
 window.draw = function (t) {
   t = cl(t, 0, window.DUR - 1e-4); g = G; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
-  (t < 2.6 ? shot1 : t < 4.6 ? shot2 : t < 8.0 ? shot3 : t < 10.6 ? shot4 : shot5)(t);
+  { const S_ = window.SHOTS; (t < S_[1] ? shot1 : t < S_[2] ? shot2 : t < S_[3] ? shot3 : t < S_[4] ? shot4 : shot5)(t); }
 };
 window.timeline = () => ({ dur: window.DUR, plans: window.SHOTS });
 window.draw(0);

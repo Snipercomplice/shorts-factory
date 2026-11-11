@@ -137,3 +137,21 @@ h valide la direction générale et les cinq compositions, pas encore le film. C
 - **Durée totale** : 15,4 s (`window.SHOTS = [0, 2.6, 4.6, 8.0, 10.6, 15.4]`).
 - **Matière des plans rapprochés** : `drawStem` (tige effilée, ombre et reflet), `stemLeaf` (base sombre, reflet,
   nervures irrégulières), feuilles floues dans `closeBG`.
+
+### Correction narrative (retour de h du 11/11 21:08)
+
+Le film ne montrait pas le lien de cause : le papillon arrive trop tôt, le jasmin s'ouvre au crépuscule. Corrigé :
+
+- **Le papillon a une intention** : `moth()` reçoit une trompe (`ps.tongue`, cible `ps.tx`/`ps.ty` en coordonnées du
+  monde, enroulée au repos). Au plan 1, il la tend vers la pointe du bouton fermé, tapote, n'obtient rien ; un « ? »
+  dessiné apparaît ; alors seulement il cogne.
+- **Plan 1 de plein jour** (`dayBG`) : ciel bleu, soleil en disque avec rayons, feuillage éclairé côté soleil, taches de
+  lumière, ombres portées du papillon et du bouton (`castShadow`, filtre `blur brightness(0)`).
+- **Plan 2 = le coucher du soleil** : le soleil descend derrière une ligne d'arbres ; la couleur du ciel suit sa hauteur
+  (or, rose, violet, bleu nuit) ; les ombres des massifs s'allongent ; le papillon part dans le couchant en silhouette ;
+  quand le soleil a disparu, le bouton tremble seul pour la première fois, se redresse et décolle un pétale.
+- **Plan 3** raccorde au crépuscule par un voile violet-rose qui s'efface pendant l'éclosion (dessiné APRÈS l'appel
+  `soft()` de la lune, qui recouvre tout ce qui a été peint avant lui).
+- Durée : 16,4 s, `window.SHOTS = [0, 2.9, 5.4, 8.6, 11.6, 16.4]`. Le plan 4 (retour apaisé, nectar bu) reste à faire.
+
+Épreuve : `node tools/rendu_html.mjs essais/jasmin/cartoon/film.html epreuve.mp4 --to 8.6` (258 images).
