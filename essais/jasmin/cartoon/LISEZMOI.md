@@ -40,3 +40,20 @@ Sorties : `/mnt/project-files/videos/jasmin/cartoon/` (`jasmin_cartoon_muet.mp4`
 Timing contrôlé sur images fixes, pas en lecture continue. Fleur stylisée de profil (11 pétales), pas un sambac fidèle.
 Le parfum en volutes est une convention graphique. Ouverture du jasmin d'Arabie au crépuscule : à revérifier sur une
 source avant tout texte ou voix.
+
+## Suite du 11/11 : direction artistique avant rendu (`scene2.html`)
+
+h (11:56 Paris) : le moteur marche, il manque le réalisateur. Méthode en trois étages pour toute l'usine : direction
+créative (émotion, mécanisme du hook, question, payoff, raison de partager), direction artistique (cadre d'ouverture et
+cadre final montrés AVANT tout rendu, avec la preuve que la scène peut les relier), puis exécution Canvas.
+
+- Fiche jasmin : hook = conflit comique (le papillon cogne le bouton dès 0,3 s) ; question = pourquoi la fleur ne
+  réagit-elle pas ; payoff = elle s'ouvre quand il a renoncé, tout le jardin suit, il finit en silhouette devant la lune.
+- `scene2.html` (17 s) : UN décor dessiné en vue large (ciel, arbres, sol et chemin, massifs à trois profondeurs, premier
+  plan), où la caméra zoome (×2,3 → ×1). Trois curseurs continus : lumière (`night`), pétales (`flower`), recul
+  (`camState`). Arrière-plan dessiné hors écran puis flouté selon le zoom. La vague d'éclosion part de la fleur héroïne
+  (`f.tw`). État : monde, palette, caméra et fleur posés ; jeu du papillon de 6 à 17 s à affiner ; aucune vidéo rendue.
+- Cadres : `node tools/rendu_html.mjs essais/jasmin/cartoon/scene2.html x.mp4 --frames 0.36,1.5,4.7,6.6,12.4,16.7 --out images/`
+  Sorties : `/mnt/project-files/videos/jasmin/cartoon/` (`cadres_ouverture_final.png`, `cadre_ouverture.png`, `cadre_final.png`).
+- Réserves dites à h : tiers haut du cadre d'ouverture vide, aplats moins peints que les références, bouton banal,
+  chemin lu comme un ruisseau.
