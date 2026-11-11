@@ -84,3 +84,35 @@ node tools/rendu_html.mjs essais/jasmin/cartoon/scene2.html build/jasmin/cartoon
 
 Sortie : `/mnt/project-files/videos/jasmin/cartoon/jasmin_conte_17s_muet.mp4`. Ni voix ni musique à ce stade : h juge
 d'abord le mouvement et le rythme en lecture continue.
+
+## Film en cinq plans montés (`film.html`, brief de réalisation de h du 11/11 17:33)
+
+h après le film de 17 s : progrès technique, pas encore l'émotion. Personnages trop petits au hook, une seule
+composition regardée de plus en plus loin, éclosion sans mise en scène, final = recul de caméra. Consigne : penser en
+plans et en compositions, monter par coupes franches. `film.html` remplace donc `scene2.html` : `draw(t)` aiguille vers
+`shot1` … `shot5` selon `window.SHOTS = [0, 2.6, 4.6, 8.6, 11.6, 17]`. Chaque plan a son décor, son échelle, son cadre.
+
+| Plan | Temps | Cadre | Ce qui s'y joue |
+|---|---|---|---|
+| 1 | 0 à 2,6 s | gros plan, bouton et papillon occupent l'image | deux coups de tête, le bouton plie et revient, papillon sonné, le bouton ronfle toujours |
+| 2 | 2,6 à 4,6 s | papillon en amorce au premier plan, bouton derrière lui | il renonce et sort vers nous ; dans son dos le bouton se redresse et frémit ; le jour tombe pendant l'action |
+| 3 | 4,6 à 8,6 s | plan rapproché de la fleur, lune floue derrière | frémissement, tassement, pétales en spirale un à un (base, puis largeur, puis pointe, avec dépassement), premières volutes de parfum |
+| 4 | 8,6 à 11,6 s | contrechamp : la fleur en amorce à gauche, le papillon, la profondeur | il revient, ébahi ; une 2e, une 3e, une 4e fleur s'éveillent de plus en plus loin ; son regard les suit ; élan et départ |
+| 5 | 11,6 à 17 s | plan d'ensemble composé : arche de jasmin, chemin de pierres, lune dans l'arche, feuillages sombres en cadre | les bouquets s'ouvrent par profondeur au passage du papillon, l'arche fleurit des pieds à la clef, le voile quitte la lune, silhouette ailes étalées devant la lune, immobile |
+
+Raccords : 1→2 dans le mouvement (il recule, on le retrouve de dos) ; 2→3 sur le frémissement du bouton (on coupe
+plus près de ce qui vient de bouger) ; 3→4 champ-contrechamp (la fleur ouverte reste en amorce) ; 4→5 sur le regard
+et l'élan vers le fond (on coupe sur ce qu'il part voir).
+
+Dessin : `hero()` = un seul modèle de jasmin du bouton torsadé à la fleur ouverte (huit pétales inégaux, vue de trois
+quarts) ; `moth()` de profil pour le jeu, `mothSil()` ailes étalées pour l'ombre chinoise ; `closeBG()` masses floues
+des plans rapprochés ; `mass()` massif éclairé du côté de la lune ; `soft()` rend en quart de taille puis agrandit
+(flou de fond bon marché) ; `finish()` grain de papier et vignette.
+
+```bash
+node tools/rendu_html.mjs essais/jasmin/cartoon/film.html x.mp4 --frames 0.34,6.25,16.7 --out build/jasmin/cartoon/abc   # cadres A, B, C
+node tools/rendu_html.mjs essais/jasmin/cartoon/film.html build/jasmin/cartoon/animatic.mp4                              # 510 images, 9 min environ
+```
+
+Sorties : `/mnt/project-files/videos/jasmin/cartoon/planche_ABC.png`, `cadre_A.png`, `cadre_B.png`, `cadre_C.png`,
+`jasmin_animatic_5plans.mp4`. Présentés à h pour validation de la direction visuelle avant le rendu définitif.
