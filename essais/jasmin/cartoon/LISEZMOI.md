@@ -57,3 +57,30 @@ cadre final montrés AVANT tout rendu, avec la preuve que la scène peut les rel
   Sorties : `/mnt/project-files/videos/jasmin/cartoon/` (`cadres_ouverture_final.png`, `cadre_ouverture.png`, `cadre_final.png`).
 - Réserves dites à h : tiers haut du cadre d'ouverture vide, aplats moins peints que les références, bouton banal,
   chemin lu comme un ruisseau.
+
+## Film muet de 17 s (11/11, feu vert de h à 12:10 Paris)
+
+h valide la direction (jardin nocturne, bleu profond, jasmins blancs, lune, papillon) mais refuse l'argument « un seul
+décor où la caméra zoome » : le décor doit vivre, pas seulement changer de taille. Deux conditions ajoutées : un hook
+physiquement lisible dès 0,3 s, et un payoff qui ne soit pas un dézoom. Contraste à préserver : petite scène presque
+ridicule au départ, jardin magnifique à la fin.
+
+Ce que `scene2.html` fait maintenant :
+
+- **Hook** : deux coups de tête (0,33 et 1,10 s) ; le bouton plie, vibre, s'écrase et renvoie le papillon, qui finit
+  sonné (yeux en spirale, étoiles) pendant que le bouton ronfle toujours (`zzz`).
+- **Révélation** (9,6 → 15 s) : deux nuages voilent la lune puis s'écartent (`part`) ; la lumière gagne les plans du
+  plus proche au plus lointain (`LIT`, couleurs « nuit sombre → nuit éclairée » de `P()`) ; les fleurs de chaque massif
+  s'ouvrent l'une après l'autre, côté lune d'abord (`f.tw`) ; rayons de lune ; brise qui couche les feuillages à des
+  vitesses différentes selon la profondeur (`sway`, `gust`) ; caméra en deux temps avec glissement latéral ; l'arbre du
+  premier plan fleurit en dernier ; le papillon regarde à gauche, à droite, puis monte en silhouette devant la lune.
+- **Matière** : nuages flous préparés une fois, lune texturée, deux rangs d'arbres avec brume, pas japonais, feuillages
+  en trois tons (ombre, demi-ton, liseré de lune), lavande, grain de papier en `soft-light`, arrière-plan flouté selon
+  le zoom.
+
+```bash
+node tools/rendu_html.mjs essais/jasmin/cartoon/scene2.html build/jasmin/cartoon/jasmin_conte_17s_muet.mp4   # 510 images, 9 min environ
+```
+
+Sortie : `/mnt/project-files/videos/jasmin/cartoon/jasmin_conte_17s_muet.mp4`. Ni voix ni musique à ce stade : h juge
+d'abord le mouvement et le rythme en lecture continue.
