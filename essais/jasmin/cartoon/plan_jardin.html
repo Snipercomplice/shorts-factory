@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8">
+<!-- Plan du jardin du film jasmin, vu de dessus (géographie de scène). Un seul lieu ; chaque plan du film est une vue de ce lieu.
+     Rendu : node tools/rendu_html.mjs essais/jasmin/cartoon/plan_jardin.html x.mp4 --frames 0 --out dossier -->
+<body style="margin:0;background:#0E1621"><canvas id="c" width="1080" height="1350"></canvas>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d'), W = 1080, H = 1350;
+window.DUR = 1;
+const txt = (s, x, y, sz = 26, col = '#F4F1EA', al = 'center', b = '') => { g.font = `${b}${sz}px sans-serif`; g.fillStyle = col; g.textAlign = al; g.fillText(s, x, y); };
+const blob = (x, y, rx, ry, col) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); };
+function cone(x, y, ang, half, len, col, lab, lx, ly) {
+  g.fillStyle = col.replace('1)', '0.16)'); g.strokeStyle = col; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ang - half) * len, y + Math.sin(ang - half) * len); g.lineTo(x + Math.cos(ang + half) * len, y + Math.sin(ang + half) * len); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = col; g.beginPath(); g.arc(x, y, 13, 0, Math.PI * 2); g.fill(); txt(lab, lx ?? x, ly ?? y + 44, 26, col, 'center', 'bold ');
+}
+function arrow(pts, col, dash) {
+  g.strokeStyle = col; g.lineWidth = 5; g.setLineDash(dash || []); g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.setLineDash([]);
+  const a = pts[pts.length - 1], b = pts[pts.length - 2], an = Math.atan2(a[1] - b[1], a[0] - b[0]); g.fillStyle = col; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(a[0] - 22 * Math.cos(an - 0.45), a[1] - 22 * Math.sin(an - 0.45)); g.lineTo(a[0] - 22 * Math.cos(an + 0.45), a[1] - 22 * Math.sin(an + 0.45)); g.fill();
+}
+window.draw = () => {
+  g.fillStyle = '#0E1621'; g.fillRect(0, 0, W, H);
+  txt('Le jardin, vu de dessus', 540, 56, 40, '#F4F1EA', 'center', 'bold ');
+  txt('un seul lieu ; chaque plan du film est une vue de ce lieu ; la caméra regarde toujours vers l’ouest', 540, 94, 22, '#AFC3D6');
+  // ouest en haut : soleil, arbres
+  blob(700, 150, 46, 46, '#FFB866'); txt('soleil (ouest) : il se couche derrière les arbres au plan 2', 700, 220, 22, '#FFD9A0');
+  g.fillStyle = '#2C4A3A'; g.fillRect(40, 250, 1000, 70); txt('ligne d’arbres', 540, 295, 24, '#CFE3D0');
+  g.fillStyle = '#3E6A44'; g.fillRect(40, 320, 1000, 900); txt('pelouse', 980, 1200, 22, '#CFE3D0', 'right');
+  // arche + chemin
+  g.fillStyle = 'rgba(230,220,190,0.25)'; g.beginPath(); g.moveTo(780, 520); g.lineTo(820, 520); g.lineTo(960, 1220); g.lineTo(640, 1220); g.fill();
+  g.strokeStyle = '#E7D9B0'; g.lineWidth = 10; g.beginPath(); g.moveTo(730, 500); g.lineTo(870, 500); g.stroke(); txt('arche (fleurit au final)', 800, 475, 22, '#E7D9B0');
+  // massifs
+  blob(940, 760, 120, 70, '#24452E'); txt('grand massif', 940, 768, 22, '#CFE3D0');
+  blob(735, 640, 75, 46, '#24452E'); txt('petit massif', 735, 648, 20, '#CFE3D0');
+  blob(140, 800, 110, 64, '#24452E'); txt('massif gauche', 140, 808, 20, '#CFE3D0');
+  // notre jasmin
+  blob(360, 1000, 30, 30, '#F6F0FF'); g.fillStyle = '#F4A9C4'; g.beginPath(); g.arc(360, 1000, 12, 0, Math.PI * 2); g.fill(); txt('notre jasmin', 360, 960, 26, '#FFFFFF', 'center', 'bold ');
+  // le papillon
+  arrow([[1060, 900], [760, 940], [470, 985]], '#FF6B1A');
+  txt('P1 : il arrive', 1050, 880, 22, '#FF6B1A', 'right');
+  arrow([[470, 1015], [700, 820], [880, 470], [960, 300]], '#FFB24A', [16, 12]);
+  txt('P2 : il renonce, part vers le couchant', 1000, 400, 22, '#FFB24A', 'right');
+  arrow([[900, 330], [820, 560], [560, 900], [420, 990]], '#C9A8FF', [4, 10]);
+  txt('P3 au fond, P4 : il revient par où il est parti', 40, 610, 22, '#C9A8FF', 'left');
+  txt('et boit enfin le nectar', 40, 640, 22, '#C9A8FF', 'left');
+  // caméras
+  cone(470, 1120, -Math.PI / 2 - 0.25, 0.42, 300, 'rgba(255,107,26,1)', 'P1', 470, 1165);
+  cone(360, 1300, -Math.PI / 2 + 0.22, 0.5, 980, 'rgba(255,214,140,1)', 'P2 · P4', 300, 1336);
+  cone(320, 1095, -Math.PI / 2 + 0.05, 0.34, 260, 'rgba(201,168,255,1)', 'P3', 250, 1140);
+  txt('P1 et P3 : près de la fleur, fond flou (le même jardin)', 1040, 1255, 21, '#F4F1EA', 'right');
+  txt('P2 et P4 : un pas en arrière, on voit le jardin net', 1040, 1285, 21, '#F4F1EA', 'right');
+  txt('P5 : vue large du même axe, vers l’arche (à accorder)', 1040, 1315, 21, '#F4F1EA', 'right');
+};
+</script>

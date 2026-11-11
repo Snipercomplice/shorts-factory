@@ -284,11 +284,48 @@ function stemLeaf(x, y, a, L, w, b, d) {
   g.restore();
 }
 
+const mx3 = (a, b, c, x) => x < 0.5 ? mx(hx(a), hx(b), x * 2) : mx(hx(b), hx(c), x * 2 - 1);
+// ================= LE JARDIN : un seul lieu, vu par tous les plans =================
+// Coordonnées du monde = l'image du plan 2 au repos. La caméra regarde vers l'ouest : le soleil se couche derrière
+// la ligne d'arbres, l'arche se tient au milieu de la pelouse, le bouton pousse au bord, à gauche, en BUD.
+// Chaque plan est une vue de ce même jardin : view(V) avec V = [x écran du bouton, y écran du bouton, zoom].
+const BUD = [360, 1500], HZ = 1180, ARCHW = [800, 1215, 70, 130];   // l'arche lointaine : x, pied, demi-largeur, hauteur
+const SHRUBS = [[120, 1330, 150, 150, 61], [940, 1350, 170, 165, 62], [740, 1270, 95, 95, 63]];
+function view(V) { g.translate(V[0], V[1]); g.scale(V[2], V[2]); g.translate(-BUD[0], -BUD[1]); }
+const toScr = (V, w) => [V[0] + (w[0] - BUD[0]) * V[2], V[1] + (w[1] - BUD[1]) * V[2]];
+// st : sunX, sunY (monde), k (couchant → crépuscule violet), n (crépuscule → nuit), t
+function garden(st) {
+  const { sunX, sunY, t } = st, k = st.k || 0, n = st.n || 0, e = cl((HZ - 10 - sunY) / 410), gset = 1 - e;
+  const sky = (a, b, c, dk, nt) => mx(mx(mx3(a, b, c, gset), hx(dk), k), hx(nt), n);
+  const top = sky('#6A9FD6', '#7E8FD8', '#3B3A8C', '#1E1E60', '#060B2E'), mid = sky('#D9D4B8', '#E6A3A0', '#8A5AA8', '#4A3C8C', '#10286A'), hor = sky('#FFD48A', '#FFA060', '#E07898', '#B0609A', '#1A3070');
+  let gr = g.createLinearGradient(0, -400, 0, HZ); gr.addColorStop(0, rgb(top)); gr.addColorStop(0.6, rgb(mid)); gr.addColorStop(1, rgb(hor)); g.fillStyle = gr; g.fillRect(-1200, -1200, 3600, HZ + 1220);
+  const sa = Math.max(k * 0.8, n); for (let i = 0; i < 50; i++) { const al = sa * (0.4 + 0.6 * Math.sin(t * 2 + i)) * 0.8; if (al > 0.02) { g.fillStyle = `rgba(255,250,230,${al})`; g.beginPath(); g.arc(-300 + rnd(i + 900) * 1700, -300 + rnd(i + 930) * 1300, 1.5 + 2 * rnd(i + 960), 0, TAU); g.fill(); } }
+  const sunC = mx(hx('#FFE7A0'), hx('#FF7A3A'), cl(gset * 1.2));
+  if (sunY < HZ + 120) { glow(sunX, sunY, 900, `${sunC.map(v => v | 0).join(',')}`, (0.55 * (0.3 + 0.7 * e) + 0.25 * (1 - k)) * (1 - n)); glow(sunX, sunY, 260, '255,240,200', 0.8 * e + 0.1 * (1 - k));
+    g.fillStyle = rgb(sunC); g.beginPath(); g.arc(sunX, sunY, 80, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,240,0.6)'; g.beginPath(); g.arc(sunX, sunY, 56, 0, TAU); g.fill(); }
+  [[260, 520, 300, 34], [820, 430, 260, 28], [520, 860, 380, 30], [940, 980, 240, 22]].forEach((c, i) => {   // nuages éclairés par en dessous
+    const x = c[0] + t * 8 * (i % 2 ? 1 : -1); g.fillStyle = rgb(mx(mid, [255, 255, 255], 0.1 * e), 0.8); blob(x, c[1], c[2], c[3], i * 7 + 3, 10, 0.3); g.fill();
+    g.fillStyle = rgb(mx(hor, [255, 200, 150], 0.4 * (1 - k)), 0.85 * (1 - k * 0.7) * (1 - n)); blob(x + 10, c[1] + c[3] * 0.45, c[2] * 0.85, c[3] * 0.45, i * 7 + 5, 10, 0.3); g.fill(); });
+  const treeC = mx(mx(mx3('#4E6A50', '#4A3C5C', '#2A2448', gset), hx('#14123A'), k), hx('#050C24'), n);   // ligne d'arbres : le soleil passe derrière
+  g.fillStyle = rgb(treeC);
+  for (let i = 0; i < 22; i++) { const x = -420 + i * 88 + 30 * rnd(i + 700), h = 110 + 120 * rnd(i + 710); if (i % 4 === 1) { g.beginPath(); g.moveTo(x - 40, HZ + 20); g.quadraticCurveTo(x - 20, HZ - h * 0.8, x, HZ - h * 1.4); g.quadraticCurveTo(x + 20, HZ - h * 0.8, x + 40, HZ + 20); g.fill(); } else { blob(x, HZ - h * 0.55, 70 + 30 * rnd(i + 720), h * 0.6, i + 730, 11, 0.24); g.fill(); } }
+  g.fillRect(-1200, HZ - 10, 3600, 40);
+  gr = g.createLinearGradient(0, HZ, 0, 2300); gr.addColorStop(0, rgb(mx(mx(mx3('#A8B060', '#A08A50', '#4A4A6A', gset), hx('#2A2A5A'), k), hx('#0A1A3C'), n))); gr.addColorStop(1, rgb(mx(mx(mx3('#4E7E44', '#3C5A3A', '#22304A', gset), hx('#141C40'), k), hx('#050E26'), n))); g.fillStyle = gr; g.fillRect(-1200, HZ + 20, 3600, 2000);
+  glow(sunX, HZ + 40, 520, `${sunC.map(v => v | 0).join(',')}`, 0.35 * e);
+  g.fillStyle = rgb(mx(hor, [255, 255, 255], 0.15), 0.14 + 0.1 * n); g.beginPath(); g.moveTo(560, 2100); g.bezierCurveTo(620, 1600, 760, 1400, ARCHW[0] - 18, ARCHW[1]); g.lineTo(ARCHW[0] + 18, ARCHW[1]); g.bezierCurveTo(820, 1400, 880, 1600, 1000, 2100); g.fill();   // le chemin vers l'arche
+  { const [ax, ay, aw, ah] = ARCHW; g.strokeStyle = rgb(treeC); g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax - aw, ay); g.lineTo(ax - aw, ay - ah * 0.55); g.bezierCurveTo(ax - aw, ay - ah * 1.15, ax + aw, ay - ah * 1.15, ax + aw, ay - ah * 0.55); g.lineTo(ax + aw, ay); g.stroke(); }   // l'arche : on la verra fleurir à la fin
+  SHRUBS.forEach(m => {                                                 // massifs du milieu, liseré de contre-jour, ombres qui s'allongent
+    const base = mx(mx(mx3('#3E5E40', '#40405A', '#2E2E5A', gset), hx('#24245A'), k), hx('#0A1A40'), n); blob(m[0], m[1], m[2], m[3], m[4], 12, 0.22); g.fillStyle = rgb(base); g.fill();
+    g.save(); blob(m[0], m[1], m[2], m[3], m[4], 12, 0.22); g.clip(); g.strokeStyle = rgb(mx(mx(sunC, hor, gset), [120, 150, 220], n), 0.4 + 0.4 * e - 0.2 * k); g.lineWidth = 16; blob(m[0] + 4, m[1] + 10, m[2], m[3], m[4], 12, 0.22); g.stroke(); g.restore();
+    const L = cl(60 / (e + 0.1), 0, 700); if (e > 0.02) { g.fillStyle = `rgba(10,20,40,${0.28 * e})`; g.beginPath(); g.ellipse(m[0] - (sunX - m[0]) * L / 1800, m[1] + m[3] * 0.6 + L * 0.45, m[2] * 0.85, L * 0.5 + 10, -(sunX - m[0]) * 0.0006, 0, TAU); g.fill(); } });   // ombre qui s'allonge vers nous
+  return { sunC, hor, e, gset };
+}
+
 // ================= PLAN 1 : le conflit, en plein jour (gros plan) =================
 // Il veut le nectar : sa trompe se déroule vers le bouton, tâte, rien ne s'ouvre (le bouton ronfle). Alors il insiste, à coups de tête.
 // Deux contacts réels : la tête s'écrase contre le flanc du bouton, la tige plie pendant le contact, puis tout rebondit.
 const S1 = 470, H1 = [[2.55, 2.65, 1], [3.1, 3.21, 1.35]];          // [début du contact, relâche, force]
-const SUN1 = [860, 560];
+const V1 = [470, 1440, 1.2], SUN1W = [700, 500], SUN1 = toScr(V1, SUN1W);   // plan 1 = le même jardin, plus près, fond flou
 function bend1(t) { let b = 0; H1.forEach(([c, r, k]) => { if (t >= r) b += k * sprc(t - r, 3.1, 16); else if (t >= c) b += k * outC((t - c) / (r - c)); }); return b; }
 function touch1(t) { let v = 0; H1.forEach(([c, r]) => { v = Math.max(v, ss(c - 0.01, c + 0.02, t) * (1 - ss(r, r + 0.05, t))); }); return v; }
 function bud1(t) {                                                  // pose du bouton : il dort, la trompe le chatouille, les coups le plient
@@ -330,7 +367,9 @@ function dayBG(sd, sun, t) {
 function castShadow(dx, dy, fn) { g.save(); g.translate(dx, dy); g.filter = 'blur(10px) brightness(0)'; g.globalAlpha = 0.22; fn(); g.restore(); g.filter = 'none'; g.globalAlpha = 1; }   // ombre portée : la lumière vient du soleil, en haut à droite
 function shot1(t) {
   const d = 0;
-  dayBG(11, SUN1, t);
+  soft(() => { g.save(); view(V1); garden({ sunX: SUN1W[0], sunY: SUN1W[1], t }); g.restore(); }, 9);
+  g.filter = 'blur(2px)'; g.fillStyle = '#FFE9A8'; g.beginPath(); g.arc(SUN1[0], SUN1[1], 96, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,240,0.7)'; g.beginPath(); g.arc(SUN1[0], SUN1[1], 66, 0, TAU); g.fill(); g.filter = 'none'; glow(SUN1[0], SUN1[1], 260, '255,236,190', 0.7);
+  g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 5; i++) { const an = 2.0 + i * 0.22 + 0.02 * Math.sin(t * 0.6 + i), L = 1700; g.fillStyle = `rgba(255,222,160,${0.05 + 0.02 * (i % 2)})`; g.beginPath(); g.moveTo(SUN1[0], SUN1[1]); g.lineTo(SUN1[0] + Math.cos(an - 0.035) * L, SUN1[1] + Math.sin(an - 0.035) * L); g.lineTo(SUN1[0] + Math.cos(an + 0.035) * L, SUN1[1] + Math.sin(an + 0.035) * L); g.fill(); } g.restore();
   const P = bud1(t), b = bend1(t), ct = touch1(t), { nx, ny, a } = P;
   const rc = 0.22 * b;
   let p = path(K1, t); const inC = H1.find(([c, r]) => t >= c && t < r); if (inC) p = mothAt1(t, ct);
@@ -371,43 +410,18 @@ function shot1(t) {
 // ================= PLAN 2 : le soleil se couche, et c'est cela qui réveille la fleur =================
 // Il renonce et s'en va vers le couchant. Le soleil descend réellement derrière les arbres, les ombres s'allongent sur
 // la pelouse, le ciel passe de l'or au violet puis au bleu. Au moment où le soleil disparaît, le bouton frémit tout seul.
-const mx3 = (a, b, c, x) => x < 0.5 ? mx(hx(a), hx(b), x * 2) : mx(hx(b), hx(c), x * 2 - 1);
 function shot2(t) {
-  const u = t - window.SHOTS[1], sunY = lerp(620, 1260, inQ(cl(u / 1.95)) * 0.3 + cl(u / 1.95) * 0.7), sunX = 620 + 20 * cl(u / 1.95), HZ = 1180;
-  const e = cl((HZ - 10 - sunY) / 410), gset = 1 - e, k = ss(1.9, 3.1, u);
-  const BX = 300, BY = 1500, z = 1 + 0.12 * ss(1.95, 3.1, u);
+  const u = t - window.SHOTS[1], sunY = lerp(540, 1260, inQ(cl(u / 1.95)) * 0.3 + cl(u / 1.95) * 0.7), sunX = 700 + 20 * cl(u / 1.95);
+  const k = ss(1.9, 3.1, u), z = 1 + 0.12 * ss(1.95, 3.1, u), V2 = [BUD[0], BUD[1], 1], BX = 300, BY = 1500;
   g.save(); g.translate(BX, BY - 200); g.scale(z, z); g.translate(-BX, -(BY - 200));
-  // ciel : sa couleur suit la hauteur du soleil
-  const top = mx(mx3('#5BA6E0', '#7E8FD8', '#3B3A8C', gset), hx('#141C58'), k), mid = mx(mx3('#A6D2F0', '#E6A3A0', '#8A5AA8', gset), hx('#2C3480'), k), hor = mx(mx3('#FFE6A8', '#FFA060', '#E07898', gset), hx('#5C4C9E'), k);
-  let gr = g.createLinearGradient(0, 0, 0, HZ); gr.addColorStop(0, rgb(top)); gr.addColorStop(0.6, rgb(mid)); gr.addColorStop(1, rgb(hor)); g.fillStyle = gr; g.fillRect(-200, -200, W + 400, HZ + 220);
-  for (let i = 0; i < 40; i++) { const al = k * (0.4 + 0.6 * Math.sin(t * 2 + i)) * 0.8; if (al > 0.02) { g.fillStyle = `rgba(255,250,230,${al})`; g.beginPath(); g.arc(rnd(i + 900) * W, rnd(i + 930) * 800, 1.5 + 2 * rnd(i + 960), 0, TAU); g.fill(); } }
-  const sunC = mx(hx('#FFF0A0'), hx('#FF7A3A'), cl(gset * 1.2));
-  glow(sunX, sunY, 900, `${sunC.map(v => v | 0).join(',')}`, 0.55 * (0.3 + 0.7 * e) + 0.25 * (1 - k)); glow(sunX, sunY, 260, '255,240,200', 0.8 * e + 0.1);
-  g.fillStyle = rgb(sunC); g.beginPath(); g.arc(sunX, sunY, 80, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,240,0.6)'; g.beginPath(); g.arc(sunX, sunY, 56, 0, TAU); g.fill();
-  [[260, 520, 300, 34], [820, 430, 260, 28], [520, 860, 380, 30], [940, 980, 240, 22]].forEach((c, i) => {   // nuages éclairés par en dessous
-    const x = c[0] + t * 8 * (i % 2 ? 1 : -1); g.fillStyle = rgb(mx(mid, [255, 255, 255], 0.1 * e), 0.8); blob(x, c[1], c[2], c[3], i * 7 + 3, 10, 0.3); g.fill();
-    g.fillStyle = rgb(mx(hor, [255, 200, 150], 0.4 * (1 - k)), 0.85 * (1 - k * 0.7)); blob(x + 10, c[1] + c[3] * 0.45, c[2] * 0.85, c[3] * 0.45, i * 7 + 5, 10, 0.3); g.fill(); });
-  // ligne d'arbres : le soleil passe derrière
-  const treeC = mx(mx3('#3E6A5A', '#4A3C5C', '#2A2448', gset), hx('#0C1430'), k);
-  g.fillStyle = rgb(treeC);
-  for (let i = 0; i < 14; i++) { const x = -60 + i * 88 + 30 * rnd(i + 700), h = 110 + 120 * rnd(i + 710); if (i % 4 === 1) { g.beginPath(); g.moveTo(x - 40, HZ + 20); g.quadraticCurveTo(x - 20, HZ - h * 0.8, x, HZ - h * 1.4); g.quadraticCurveTo(x + 20, HZ - h * 0.8, x + 40, HZ + 20); g.fill(); } else { blob(x, HZ - h * 0.55, 70 + 30 * rnd(i + 720), h * 0.6, i + 730, 11, 0.24); g.fill(); } }
-  g.fillRect(-200, HZ - 10, W + 400, 40);
-  // pelouse
-  gr = g.createLinearGradient(0, HZ, 0, H); gr.addColorStop(0, rgb(mx(mx3('#7FB060', '#A08A50', '#4A4A6A', gset), hx('#14284A'), k))); gr.addColorStop(1, rgb(mx(mx3('#3E7E44', '#3C5A3A', '#22304A', gset), hx('#08162E'), k))); g.fillStyle = gr; g.fillRect(-200, HZ + 20, W + 400, H);
-  glow(sunX, HZ + 40, 520, `${sunC.map(v => v | 0).join(',')}`, 0.35 * e);
-  // massifs du milieu, liseré de contre-jour
-  [[120, 1330, 150, 150, 61], [940, 1350, 170, 165, 62], [740, 1270, 95, 95, 63]].forEach(m => {
-    const base = mx(mx3('#2E5E40', '#40405A', '#2E2E5A', gset), hx('#16224A'), k); blob(m[0], m[1], m[2], m[3], m[4], 12, 0.22); g.fillStyle = rgb(base); g.fill();
-    g.save(); blob(m[0], m[1], m[2], m[3], m[4], 12, 0.22); g.clip(); g.strokeStyle = rgb(mx(sunC, hor, gset), 0.4 + 0.4 * e); g.lineWidth = 16; blob(m[0] + 4, m[1] + 10, m[2], m[3], m[4], 12, 0.22); g.stroke(); g.restore();
-    const L = cl(70 / (e + 0.1), 0, 900); g.fillStyle = `rgba(10,20,40,${0.3 * e})`; g.beginPath(); g.moveTo(m[0] - m[2] * 0.8, m[1] + m[3] * 0.6); g.lineTo(m[0] + m[2] * 0.8, m[1] + m[3] * 0.6); g.lineTo(m[0] + m[2] * 0.9 - (sunX - m[0]) * L / 900, m[1] + m[3] * 0.6 + L); g.lineTo(m[0] - m[2] * 0.9 - (sunX - m[0]) * L / 900, m[1] + m[3] * 0.6 + L); g.fill(); });
+  const { sunC, hor, e, gset } = garden({ sunX, sunY, k, t });
   // le bouton, au premier plan ; son ombre s'allonge vers nous à mesure que le soleil baisse
   const d = lerp(0.12, 0.62, gset) + 0.2 * k;
   const sh = bump(1.98, 2.45, u, 0.06), shiver = sh * Math.sin(u * 60) * 0.06, eb = back((u - 2.2) / 0.6, 2.6);
-  const a = lerp(-0.42, 0.03, eb) + shiver, nx = lerp(285, 310, eb), ny = lerp(BY + 30, BY, eb), S = 380;
-  const SL = cl(90 / (e + 0.08), 0, 1100); g.fillStyle = `rgba(10,20,40,${0.32 * e})`; g.beginPath(); g.moveTo(330, 1990); g.lineTo(350, 1990); g.lineTo(340 - (sunX - 340) * SL / 1400 + 30, 1990 + SL * 0.4); g.lineTo(330 - (sunX - 340) * SL / 1400 - 60, 1990 + SL * 0.4); g.fill();
-  drawStem(350, 2100, 340, 1840, nx - Math.sin(a) * 200, ny + 40 + Math.cos(a) * 200, nx, ny + 36, 28, 19, d);
+  const a = lerp(-0.42, 0.03, eb) + shiver, nx = lerp(BUD[0] - 15, BUD[0] + 10, eb), ny = lerp(BY + 30, BY, eb), S = 380;
+    drawStem(BUD[0] + 50, 2100, BUD[0] + 40, 1840, nx - Math.sin(a) * 200, ny + 40 + Math.cos(a) * 200, nx, ny + 36, 28, 19, d);
   const lr = 0.3 * spr(u - 2.2, 3, 12);
-  stemLeaf(342, 1800, 1.15 - lr + 0.3 * (1 - cl(eb)), 320, 112, 0.12, d); stemLeaf(338, 1720, -1.2 + lr - 0.3 * (1 - cl(eb)), 300, 104, -0.1, d);
+  stemLeaf(BUD[0] + 42, 1800, 1.15 - lr + 0.3 * (1 - cl(eb)), 320, 112, 0.12, d); stemLeaf(BUD[0] + 38, 1720, -1.2 + lr - 0.3 * (1 - cl(eb)), 300, 104, -0.1, d);
   glow(nx, ny - 260, 440, '230,236,255', 0.45 * ss(2.0, 2.5, u));
   const st = { O: SHUT.slice(), CU: SHUT.slice() }; st.O[0] = 0.22 * ss(2.6, 2.95, u); st.CU[0] = 0.15 * ss(2.65, 3.0, u);
   hero(nx, ny, S, a, st.O, st.CU, d, t, { sx: 1 - 0.05 * bump(2.2, 2.55, u, 0.12), sy: 1 + 0.08 * bump(2.2, 2.55, u, 0.12) + Math.sin(t * 2.3) * 0.02 * (1 - cl(eb)) });
@@ -417,10 +431,10 @@ function shot2(t) {
   if (sh > 0.05) { g.strokeStyle = `rgba(255,255,255,${0.75 * sh})`; g.lineWidth = 8; g.lineCap = 'round'; [-1, 1].forEach(s_ => [0, 1].forEach(k_ => { g.beginPath(); g.arc(nx + Math.sin(a) * 250, ny - Math.cos(a) * 250, 220 + 40 * k_, -Math.PI / 2 + s_ * 1.35 - 0.18, -Math.PI / 2 + s_ * 1.35 + 0.18); g.stroke(); })); }
   // le papillon : dernier regard au bouton, il baisse les ailes, se retourne et part vers le soleil couchant, à contre-jour
   const go = cl((u - 0.8) / 1.05), turn = ss(0.58, 0.8, u); let f = 1 - 2 * turn; if (Math.abs(f) < 0.2) f = f < 0 ? -0.2 : 0.2;
-  if (go < 0.995) { const gg = outC(go) * 0.4 + inQ(go) * 0.6, mxp = lerp(720, sunX + 320, gg), myp = lerp(1150, HZ - 260, gg) + Math.sin(t * 4.4) * 10 * (1 - gg), sc = lerp(2.3, 0.35, gg);
+  if (go < 0.995) { const gg = outC(go) * 0.4 + inQ(go) * 0.6, mxp = lerp(750, sunX + 300, gg), myp = lerp(1120, HZ - 230, gg) + Math.sin(t * 4.4) * 10 * (1 - gg), sc = lerp(2.3, 0.35, gg);
     moth(mxp, myp + 30 * ss(0.05, 0.45, u) * (1 - go), sc, f, 0.12 * ss(0.1, 0.45, u), { flap: Math.sin(t * TAU * (3 + 4 * go)) * (1 - 0.5 * ss(0.1, 0.45, u) * (1 - go)), sad: ss(0.05, 0.4, u) * (1 - go), sil: cl(go * 1.3 - 0.15), lx: -0.9, ly: 0.5, lagy: 4, blink: bump(0.3, 0.42, u, 0.04) }, d); }   // il s'affaisse, soupire, renonce
   g.restore();
-  frameLeaves(d, t, [[-80, 1990, 0.5, 420, 140, 0.1], [1180, 1990, -0.55, 440, 150, -0.1]]);
+  frameLeaves(d, t, [[-82, 550, 1.9, 533, 158, 0.1], [35, 233, 2.6, 467, 142, -0.1], [977, 1958, -0.75, 433, 150, 0]].map(l => [lerp(300, l[0], z), lerp(1300, l[1], z), l[2], l[3] * z, l[4] * z, l[5]]));   // les mêmes feuilles qu'au plan 1, vues de plus loin
   finish(0.3);
 }
 
@@ -436,9 +450,10 @@ function shot3(t) {
   const u = t - window.SHOTS[2], d = lerp(0.62, 0.78, ss(0, 3.2, u)), z = 1 + 0.07 * ss(0, 3.4, u);
   const { O, CU } = openState(u), open = cl(O.reduce((s, v) => s + cl(v), 0) / NT);
   g.save(); g.translate(540, 1040); g.scale(z, z); g.translate(-540, -1040);
-  closeBG(d, 83, 800, 330, t);
-  soft(() => { glow(760, 220, 700, '255,170,150', 0.35); }, 6);   // pas encore de lune : la dernière lueur du couchant, en haut à droite
-  { const w_ = 1 - 0.3 * ss(0.4, 3.2, u); if (w_ > 0.01) { const gr2 = g.createLinearGradient(0, 0, 0, H); gr2.addColorStop(0, `rgba(80,60,160,${0.3 * w_})`); gr2.addColorStop(0.6, `rgba(130,80,170,${0.38 * w_})`); gr2.addColorStop(1, `rgba(230,120,150,${0.48 * w_})`); g.fillStyle = gr2; g.fillRect(-100, -100, W + 200, H + 200); } }   // reste de couchant : on est au crépuscule
+  const V3 = [540, 1250, 1.05];                                           // plan 3 = le même jardin, la fleur au centre, le fond flou
+  soft(() => { g.save(); view(V3); garden({ sunX: 720, sunY: 1300, k: 1, n: 0.3 * ss(0, 3.1, u), t }); g.restore(); }, 10);
+  { const r_ = cl((u - 2.15) / 0.95); if (r_ > 0) { const w0 = [860, 880], w1 = [720, 1050], wp = [lerp(w0[0], w1[0], r_), lerp(w0[1], w1[1], r_)], sp_ = toScr(V3, wp);   // au fond, une petite silhouette revient de là où il était parti
+    moth(sp_[0], sp_[1] + Math.sin(t * 6) * 6, lerp(0.42, 0.7, r_), 1, 0.05, { flap: Math.sin(t * TAU * 6), sil: lerp(0.95, 0.75, r_), lx: -0.9, ly: 0.5 }, d); } }
   const quiv = bump(0.08, 0.58, u, 0.12) * Math.sin(u * 52) * 0.03, pre = -0.16 * bump(0.3, 0.6, u, 0.14), rel = 0.2 * sprc(u - 0.6, 4.5, 15) * (u > 0.6 ? 1 : 0);
   const sway = 0.03 * Math.sin(t * 1.1) + 0.05 * bump(2.5, 3.4, u, 0.4) * Math.sin(t * 5), cy = 1250 - 50 * ss(0.6, 2.6, u), kick = [...Array(NT)].reduce((s_, _, i) => s_ + 0.014 * spr(u - (i < NP ? 0.55 + i * 0.17 : 1.51 + (i - NP) * 0.145), 6, 17), 0);   // chaque pétale qui se libère fait vibrer la fleur
   drawStem(600, 2040, 590, 1700, 540 + sway * 300, cy + 330, 540, cy + 40, 34, 22, d);
@@ -481,15 +496,11 @@ function mass(cx, cy, rx, ry, seed, base, light, rim, lit, nleaf, t, sw, mdir = 
 // ================= PLAN 4 : la découverte =================
 function shot4(t) {
   const u = t - window.SHOTS[3], d = 1, pan = ss(2.0, 3.2, u);
-  soft(() => {
-    let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#060B2E'); gr.addColorStop(0.45, '#10286A'); gr.addColorStop(1, '#081A3C'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    glow(900 - 120 * pan, 120, 700, '150,186,255', 0.3);
-    [[940, 1250, 420, 520, 1, '#0A2244'], [240, 760, 360, 400, 2, '#0C2A52'], [620, 520, 300, 260, 3, '#103462'], [820, 820, 300, 330, 4, '#0B264A'], [480, 1700, 700, 380, 5, '#061630'], [420, 230, 300, 200, 6, '#12386A']].forEach(b => { g.fillStyle = b[5]; blob(b[0] - 60 * pan, b[1], b[2], b[3], b[4] * 7, 12, 0.22); g.fill(); });
-    g.fillStyle = 'rgba(120,160,220,0.16)'; g.beginPath(); g.moveTo(520 - 60 * pan, 1400); g.bezierCurveTo(700, 1000, 560, 700, 640, 420); g.lineTo(700, 420); g.bezierCurveTo(660, 700, 860, 1000, 800, 1400); g.fill();   // un chemin se devine
-  }, 4);
+  const V4 = [330 - 50 * pan, 1470 + 15 * pan, 0.78];                    // plan 4 = le même axe, un pas en arrière : la fleur à gauche, le jardin derrière
+  g.save(); view(V4); garden({ sunX: 720, sunY: 1300, k: 1, n: 0.35 + 0.25 * ss(0, 3.5, u), t }); g.restore();
   // deuxième, troisième, quatrième fleur : de plus en plus loin
-  [[810, 780, 145, 1.95, 0.15], [600, 520, 90, 2.4, -0.2], [790, 340, 58, 2.8, 0.25]].forEach((f, i) => {   // [x, y, taille, début, inclinaison] : chacune s'ouvre pour de bon, pétale après pétale
-    const x = f[0] - 60 * pan * (1 - i * 0.3), st = openState(u - f[3], 0, 0.07, 0.62), op = cl(st.O.reduce((s_, v) => s_ + cl(v), 0) / NT), sw = 0.03 * Math.sin(t * 1.3 + i);
+  [[930, 1285, 84, 1.95, 0.15], [735, 1222, 58, 2.4, -0.2], [800, 1085, 42, 2.8, 0.25]].map(f => { const q_ = toScr(V4, f); return [q_[0], q_[1], f[2] * V4[2], f[3], f[4]]; }).forEach((f, i) => {   // sur le grand massif, sur le petit, puis en haut de l'arche ; chacune s'ouvre pour de bon
+    const x = f[0], st = openState(u - f[3], 0, 0.07, 0.62), op = cl(st.O.reduce((s_, v) => s_ + cl(v), 0) / NT), sw = 0.03 * Math.sin(t * 1.3 + i);
     g.strokeStyle = 'rgba(16,60,80,0.9)'; g.lineWidth = f[2] * 0.06; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + f[2] * 0.2, f[1] + f[2] * 2.2); g.quadraticCurveTo(x - f[2] * 0.1, f[1] + f[2], x, f[1] + f[2] * 0.12); g.stroke();
     leaf(x + f[2] * 0.05, f[1] + f[2] * 1.1, 1.0 + sw, f[2] * 0.8, f[2] * 0.3, 0.1, '#0E3E52', '#1C5E6E', null); leaf(x, f[1] + f[2] * 1.4, -1.1 + sw, f[2] * 0.75, f[2] * 0.28, -0.1, '#0E3E52', '#1C5E6E', null);
     glow(x, f[1] - f[2] * 0.3, f[2] * 3.2, '200,222,255', 0.35 * op);
@@ -497,21 +508,23 @@ function shot4(t) {
     const q = u - f[3] - 0.35; if (q > 0 && q < 0.6) star4(x + f[2] * 0.9, f[1] - f[2] * 1.1, f[2] * 0.3 * (1 - q / 0.6), 'rgba(255,255,255,0.9)');
   });
   // la fleur ouverte, en amorce à gauche : c'est elle qui éclaire le papillon
-  g.save(); g.translate(-140 * pan, 30 * pan);
-  g.strokeStyle = '#1C6A62'; g.lineWidth = 30; g.lineCap = 'round'; g.beginPath(); g.moveTo(140, 2040); g.quadraticCurveTo(120, 1800, 90, 1560); g.stroke();
-  hero(90, 1520, 430, 0.1 + 0.03 * Math.sin(t * 1.2) + 0.03 * spr(u - 0.75, 6, 14) * (u > 0.75 ? 1 : 0), OPENED.O, OPENED.CU, d, t, { flut: bump(0.7, 1.8, u, 0.35), glow: 1.3 });
+  const FL = toScr(V4, BUD), FS = 400 * V4[2];                           // notre fleur : même tige, mêmes deux feuilles qu'aux plans 1 à 3
+  g.save();
+  drawStem(FL[0] + 50, 2100, FL[0] + 40, 1840, FL[0] - 10, FL[1] + 230, FL[0], FL[1] + 36, 28, 19, d);
+  stemLeaf(FL[0] + 42, 1800, 1.1, 320, 112, 0.12, d); stemLeaf(FL[0] + 38, 1720, -1.2, 300, 104, -0.1, d);
+  hero(FL[0], FL[1], FS, 0.1 + 0.03 * Math.sin(t * 1.2) + 0.03 * spr(u - 0.75, 6, 14) * (u > 0.75 ? 1 : 0), OPENED.O, OPENED.CU, d, t, { flut: bump(0.7, 1.8, u, 0.35), glow: 1.3 });
   g.restore();
-  for (let j = 0; j < 3; j++) { const grow = ss(1.5 + j * 0.2, 3.0 + j * 0.2, u), pts = []; for (let i = 0; i <= 44 * grow; i++) { const s = i / 44; pts.push([200 - 140 * pan + [560, 430, 640][j] * s + Math.sin(s * 8 - t * 2 + j * 2) * 50 * s, 1230 - [760, 900, 620][j] * s * s - 80 * s]); }
+  for (let j = 0; j < 3; j++) { const grow = ss(1.5 + j * 0.2, 3.0 + j * 0.2, u), pts = []; for (let i = 0; i <= 44 * grow; i++) { const s = i / 44; pts.push([FL[0] + 100 + [560, 430, 640][j] * s + Math.sin(s * 8 - t * 2 + j * 2) * 50 * s, 1230 - [760, 900, 620][j] * s * s - 80 * s]); }
     g.lineCap = 'round'; g.lineJoin = 'round'; [[20, 0.06], [7, 0.26]].forEach(w => { g.strokeStyle = `rgba(230,240,255,${w[1]})`; g.lineWidth = w[0]; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); }
   // le papillon revient vers la fleur ouverte, prudent ; sa trompe entre enfin dans la fleur : il boit, les yeux fermés de plaisir (0,7 à 1,75 s).
   // Repu, il soupire ; une fleur s'ouvre au fond : il se retourne, la suit des yeux, puis les suivantes ; élan, et il file vers le jardin.
-  const THR = [100 - 140 * pan, 1430 + 30 * pan];                                   // la gorge de la fleur ouverte
+  const THR = [FL[0] + 10, FL[1] - FS * 0.22];                                   // la gorge de la fleur ouverte
   const turn = ss(2.0, 2.2, u); let f = 1 - 2 * turn; if (Math.abs(f) < 0.2) f = f < 0 ? -0.2 : 0.2;
   const zip = inQ(cl((u - 3.2) / 0.3)), ant = bump(2.95, 3.22, u, 0.1), drink = bump(0.72, 1.75, u, 0.08), sigh = bump(1.75, 2.05, u, 0.06);
-  const arr = outC(cl(u / 0.7)), hx_ = lerp(1150, 560, arr) + 60 * pan, hy_ = lerp(1120, 1290, arr) - 60 * pan;
+  const arr = outC(cl(u / 0.7)), hx_ = lerp(1100, 640, arr) + 40 * pan, hy_ = lerp(900, 1120, arr) - 60 * pan;   // il arrive du fond, par où il était parti
   const px = hx_ - 50 * ant + 170 * zip, py = hy_ + 40 * ant - 600 * zip + Math.sin(t * 5) * 10 * (1 - zip) * (1 - drink) + 6 * Math.sin(t * 9) * drink;
   const tg = ss(0.62, 0.78, u) * (1 - ss(1.72, 1.85, u)), sip = 8 * Math.sin(u * 14) * drink;
-  moth(px, py, 2.5 * (1 - 0.6 * zip), f, 0.2 * ant - 0.5 * zip - 0.08 * drink, { flap: Math.sin(t * TAU * (drink ? 3 : 7 + 5 * zip)) * (1 - 0.6 * drink), happy: Math.max(drink, sigh), awe: ss(2.05, 2.3, u), wide: Math.max(0.6 * bump(0, 0.6, u, 0.1), ss(2.05, 2.3, u)), lx: u < 2.05 ? -0.9 : u < 2.6 ? 0.9 : 0.5, ly: u < 2.05 ? 0.5 : u < 2.6 ? -0.4 : -0.9, lagx: 14 * zip, lagy: 18 * zip, hit: -0.5 * ant + 0.5 * zip + 0.12 * sigh, tongue: tg, tx: THR[0], ty: THR[1] + sip, ph: t }, d);
+  moth(px, py, 2.15 * (1 - 0.6 * zip), f, 0.2 * ant - 0.5 * zip - 0.08 * drink, { flap: Math.sin(t * TAU * (drink ? 3 : 7 + 5 * zip)) * (1 - 0.6 * drink), happy: Math.max(drink, sigh), awe: ss(2.05, 2.3, u), wide: Math.max(0.6 * bump(0, 0.6, u, 0.1), ss(2.05, 2.3, u)), lx: u < 2.05 ? -0.9 : u < 2.6 ? 0.9 : 0.5, ly: u < 2.05 ? 0.5 : u < 2.6 ? -0.4 : -0.9, lagx: 14 * zip, lagy: 18 * zip, hit: -0.5 * ant + 0.5 * zip + 0.12 * sigh, tongue: tg, tx: THR[0], ty: THR[1] + sip, ph: t }, d);
   if (sigh > 0.05 || drink > 0.5) for (let k = 0; k < 3; k++) { const q = cl((u - 1.0 - k * 0.28) / 0.9); if (q > 0 && q < 1) star4(px - 40 + 60 * k, py - 160 - 120 * q, 12 * (1 - q) + 4, `rgba(255,240,190,${1 - q})`); }   // petit contentement
   frameLeaves(d, t, [[1180, 1900, -0.8, 640, 200, 0.1], [1160, 250, -2.1, 520, 170, 0]]);
   finish(0.42);

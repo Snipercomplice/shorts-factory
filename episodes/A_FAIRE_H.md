@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Jasmin, animation 2D : juger le film muet complet (`videos/jasmin/cartoon/jasmin_film_muet_17s.mp4` dans les fichiers du projet) : l'histoire entière se comprend-elle sans voix ? Avant le son
+- Jasmin, animation 2D : juger les deux raccords (`videos/jasmin/cartoon/jasmin_raccord_1_2.mp4` et `jasmin_raccord_3_4.mp4`, avec `plan_du_jardin.png`) avant d'accorder le plan 5 et le son
 - Ép. 34 compteur trafiqué : regarder l'épreuve muette 5 s (`videos/epreuves/compteur/epreuve_compteur_v2.mp4` dans les fichiers du projet) puis dire : production complète (~22 s, 110-140 k tokens) ou arrêt ; gel jusque-là (fil « Préparer l'épisode compteur kilométrique trafiqué »)
 - Vidéo longue FR ép. 1 monoxyde (14:12, 1440p) : la regarder (`videos/fr_long_01_monoxyde/` dans les fichiers du projet) et dire « ok vidéo » ou ce qui cloche (fil « Produire l'épisode sur le monoxyde de carbone »)
 - Ép. 26 « téléphone à la pompe » prêt pour 13 h (planche 8, vidéo 9, publication 9) mais juge texte jamais ok : dire oui ou non sur la carte du fil « Shorts du jour (Under the Hood) » du 3/11

@@ -169,3 +169,16 @@ h valide le principe jour → coucher → éclosion. Intégré à l'assemblage :
 - **P4** (3,5 s) : il revient vers la fleur ouverte, sa trompe entre dans la gorge (`THR`), il boit les yeux fermés,
   petites étincelles de contentement ; une fleur s'ouvre au fond, il se retourne, les suit des yeux, prend son élan et file.
 - Film : 17,7 s, `window.SHOTS = [0, 3.9, 6.9, 10.0, 13.5, 17.7]`.
+
+### Géographie de scène (retour de h du 12/11 00:32)
+
+Les cinq plans ressemblaient à cinq illustrations séparées. Désormais un seul jardin, `garden(st)`, en coordonnées du
+monde (celles du plan 2 au repos) : soleil à l'ouest derrière la ligne d'arbres, trois massifs, arche lointaine et
+son chemin, notre bouton en `BUD`. Chaque plan est une vue de ce lieu, `view(V)` avec `V = [x écran du bouton, y, zoom]` :
+
+- **P1** `V1 = [470, 1440, 1.2]`, fond flou (même ciel, mêmes arbres, même soleil) ; **P2** `[360, 1500, 1]`, net.
+  Les grandes feuilles du premier plan du plan 1 se retrouvent au plan 2, au même endroit.
+- **P3** `[540, 1250, 1.05]`, fond flou au crépuscule ; à la fin, une petite silhouette revient de là où il était parti.
+- **P4** `[330, 1470, 0.78]`, même axe, un pas en arrière : notre fleur (mêmes tige et feuilles), il arrive du fond,
+  boit ; les autres fleurs s'ouvrent sur le grand massif, le petit massif, puis en haut de l'arche.
+- Plan vu de dessus : `plan_jardin.html` (rendu `--frames 0`). P5 n'est pas encore accordé à ce jardin.
