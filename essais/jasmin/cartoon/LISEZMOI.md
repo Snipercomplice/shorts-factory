@@ -182,3 +182,13 @@ son chemin, notre bouton en `BUD`. Chaque plan est une vue de ce lieu, `view(V)`
 - **P4** `[330, 1470, 0.78]`, même axe, un pas en arrière : notre fleur (mêmes tige et feuilles), il arrive du fond,
   boit ; les autres fleurs s'ouvrent sur le grand massif, le petit massif, puis en haut de l'arche.
 - Plan vu de dessus : `plan_jardin.html` (rendu `--frames 0`). P5 n'est pas encore accordé à ce jardin.
+
+### Version finale (feu vert de h du 12/11 00:47 : « complet, prêt à publier »)
+
+- **P5** accordé au même jardin : notre fleur (même dessin, mêmes feuilles) en amorce à gauche, d'où il s'envole vers
+  l'arche ; la nuit du plan 4 s'approfondit jusqu'au bleu du plan 5.
+- **Carton final** sur l'image qui continue de respirer (1,3 s) : « Send this to someone who loves jasmine. » et une
+  petite fleur dessinée, au milieu de l'écran (hors de la zone couverte par l'interface d'Instagram).
+- **Son** : `son.py` (boîte à musique, pizzicati, nappes, bruitages ; tout synthétisé, aucune licence), puis
+  `tools/export.sh` (−14 LUFS, fichiers par plateforme).
+- Film : 19 s, `window.SHOTS = [0, 3.9, 6.9, 10.0, 13.5, 19.0]`. Sorties : `/mnt/project-files/videos/jasmin/final/`.
