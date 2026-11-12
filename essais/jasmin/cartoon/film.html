@@ -17,7 +17,10 @@ const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; 
 const LO = mk(270, 480), LG = LO.getContext('2d'), XF = mk(1080, 1920), XG = XF.getContext('2d');
 let g = G;
 const W = 1080, H = 1920, TAU = Math.PI * 2;
-window.DUR = 19.0;
+// Variante de préproduction (animatic) : node tools/rendu_html.mjs film.html x.mp4 --set PREPROD=1
+//   plan 1 sans coups de tête ni « zzz » (2,9 s), plan 4 sans poussée ni fondu (coupe franche vers le plan large), 17,6 s.
+const PP = !!window.PREPROD;
+window.DUR = PP ? 17.6 : 19.0; if (PP) window.COUPES = [2.9, 5.9, 9.0, 12.1];
 window.SHOTS = [0, 3.9, 6.9, 10.0, 13.5, 19.0];   // le plan 5 dure 4,2 s, puis 1,3 s de carton final sur l'image arrêtée qui respire
 
 // ---------- outils ----------
@@ -384,7 +387,8 @@ function dayBG(sd, sun, t) {
   g.restore();
 }
 function castShadow(dx, dy, fn) { g.save(); g.translate(dx, dy); g.filter = 'blur(10px) brightness(0)'; g.globalAlpha = 0.22; fn(); g.restore(); g.filter = 'none'; g.globalAlpha = 1; }   // ombre portée : la lumière vient du soleil, en haut à droite
-function shot1(t) {
+function shot1(tr) {
+  const t = PP ? Math.min(tr, 2.45) : tr;   // préproduction : il tâte, pousse, boude, puis recule vers sa place du plan 2 (plus de coups de tête)
   const d = 0;
   soft(() => { g.save(); view(V1); garden({ sunX: SUN1W[0], sunY: SUN1W[1], t }); g.restore(); }, 9);
   g.filter = 'blur(2px)'; g.fillStyle = '#FFE9A8'; g.beginPath(); g.arc(SUN1[0], SUN1[1], 96, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,240,0.7)'; g.beginPath(); g.arc(SUN1[0], SUN1[1], 66, 0, TAU); g.fill(); g.filter = 'none'; glow(SUN1[0], SUN1[1], 260, '255,236,190', 0.7);
@@ -392,6 +396,7 @@ function shot1(t) {
   const P = bud1(t), b = bend1(t), ct = touch1(t), { nx, ny, a } = P;
   const rc = 0.22 * b;
   let p = path(K1, t); const inC = H1.find(([c, r]) => t >= c && t < r); if (inC) p = mothAt1(t, ct);
+  if (PP && tr > 2.45) { const e_ = ss(2.45, 2.78, tr), pe = toScr(V1, [750, 1120]);   /* sa place exacte au début du plan 2 */ p = [lerp(p[0], pe[0], e_), lerp(p[1], pe[1], e_)]; }
   const q = inC ? p : path(K1, t - 1 / 30), vx = (p[0] - q[0]) * 30, vy = (p[1] - q[1]) * 30;
   const dizzy = bump(3.53, 3.9, t, 0.12);
   const calm = (1 - ct) * (1 - 0.9 * Math.max(bump(0, 0.45, t, 0.05), bump(1.55, 2.45, t, 0.05), bump(2.82, 3.6, t, 0.05)));
@@ -411,7 +416,7 @@ function shot1(t) {
   stemLeaf(505, 1700, 1.1 - rc, 430, 150, 0.12, d); stemLeaf(500, 1760, -1.25 + rc * 0.8, 400, 140, -0.1, d);
   hero(nx, ny, S1, a, SHUT, SHUT, d, t, { sx: P.sx, sy: P.sy });
   const tip = budPt1(P, 0, -1.22);
-  zzz(tip[0] - 20, tip[1] - 30, 26, (1 - ss(2.45, 2.55, t)) + 0.95 * ss(3.62, 3.85, t), t);            // il ronfle : ni la trompe ni les coups ne le réveillent
+  if (!PP) zzz(tip[0] - 20, tip[1] - 30, 26, (1 - ss(2.45, 2.55, t)) + 0.95 * ss(3.62, 3.85, t), t);            // il ronfle : ni la trompe ni les coups ne le réveillent
   const vb = cl(Math.abs(b) * 1.3 - 0.15) * (1 - ct);
   if (vb > 0.05) { g.strokeStyle = `rgba(255,255,255,${0.8 * vb})`; g.lineWidth = 9; g.lineCap = 'round'; const bx = nx + Math.sin(a) * 330, by = ny - Math.cos(a) * 330; [-1, 1].forEach(sd => [0, 1].forEach(k => { const r0 = 200 + k * 44; g.beginPath(); g.arc(bx, by, r0, a - Math.PI / 2 + sd * 1.57 - 0.2, a - Math.PI / 2 + sd * 1.57 + 0.2); g.stroke(); })); }
   moth(mx_, my_, 2.5, 1, MR, MP, d);
@@ -424,7 +429,7 @@ function shot1(t) {
   });
   leavesAt(V1, 0, t);
   finish();
-  { const hk = ss(0.1, 0.35, t) * (1 - ss(2.3, 2.6, t)); if (hk > 0) {   // l'accroche : elle pose la question sans donner la réponse
+  { const hk = ss(0.1, 0.35, tr) * (1 - ss(2.3, 2.6, tr)); if (hk > 0) {   // l'accroche : elle pose la question sans donner la réponse
     g.font = '700 64px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(40,30,10,0.55)'; g.shadowBlur = 14; g.fillStyle = `rgba(255,255,255,${hk})`;
     g.fillText("Why won't this flower open?", 540, 360 - 10 * (1 - hk)); g.shadowBlur = 0; } }
 }
@@ -453,7 +458,7 @@ function shot2(t) {
   const st = { O: SHUT.slice(), CU: SHUT.slice() }; st.O[0] = 0.22 * ss(2.6, 2.95, u); st.CU[0] = 0.15 * ss(2.65, 3.0, u);
   hero(nx, ny, S, a, st.O, st.CU, d, t, { sx: 1 - 0.05 * bump(2.2, 2.55, u, 0.12), sy: 1 + 0.08 * bump(2.2, 2.55, u, 0.12) + Math.sin(t * 2.3) * 0.02 * (1 - cl(eb)) });
   g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = rgb(sunC, 0.5 * e); g.lineWidth = 5; g.beginPath(); const tp = [nx + Math.sin(a) * S * 0.5, ny - Math.cos(a) * S * 0.5]; g.arc(nx + Math.sin(a) * S * 0.8, ny - Math.cos(a) * S * 0.8, S * 0.33, -1.2 + a, 0.6 + a); g.stroke(); g.restore();   // liseré du couchant sur le bouton
-  zzz(nx + Math.sin(a) * S * 1.22 - 10, ny - Math.cos(a) * S * 1.22 - 16, 20, 1 - ss(1.9, 2.02, u), t);
+  if (!PP) zzz(nx + Math.sin(a) * S * 1.22 - 10, ny - Math.cos(a) * S * 1.22 - 16, 20, 1 - ss(1.9, 2.02, u), t);
   const sp = bump(2.05, 2.55, u, 0.1); if (sp > 0.02) { star4(nx + 130, ny - 470, 30 * sp, `rgba(255,255,255,${sp})`); star4(nx - 110, ny - 380, 18 * sp, `rgba(255,255,255,${sp})`); }
   if (sh > 0.05) { g.strokeStyle = `rgba(255,255,255,${0.75 * sh})`; g.lineWidth = 8; g.lineCap = 'round'; [-1, 1].forEach(s_ => [0, 1].forEach(k_ => { g.beginPath(); g.arc(nx + Math.sin(a) * 250, ny - Math.cos(a) * 250, 220 + 40 * k_, -Math.PI / 2 + s_ * 1.35 - 0.18, -Math.PI / 2 + s_ * 1.35 + 0.18); g.stroke(); })); }
   // le papillon : dernier regard au bouton, il baisse les ailes, se retourne et part vers le soleil couchant, à contre-jour
@@ -525,7 +530,7 @@ function shot4(t) {
   // la caméra : elle part exactement du cadrage du plan 3, recule d'un pas sur le même axe pendant qu'il revient,
   // puis, quand il s'élance, elle avance vers l'arche (raccord par fondu avec le plan 5, qui est l'arche vue de près)
   const V4 = [330 - 50 * pan, 1470 + 15 * pan, 0.78], VA = [600 - (ARCHW[0] - BUD[0]) * 2.2, 900 - (ARCHW[1] - 75 - BUD[1]) * 2.2, 2.2];
-  const Vc = lv(lv(V3G, V4, ss(0, 0.9, u)), VA, ss(2.6, 3.2, u));
+  const Vc = lv(lv(V3G, V4, ss(0, 0.9, u)), VA, (PP ? 0 : ss(2.6, 3.2, u)));
   const GS = { sunX: 720, sunY: 1300, k: 1, n: 0.3 + 0.5 * ss(0, 3.5, u), t, moon: 1, mw: 1 - 0.75 * ss(0.35, 0.8, u) + 0.45 * ss(1.9, 2.8, u) };   // la Voie lactée s'efface pendant qu'il boit (le regard reste sur la fleur), puis revient quand il découvre le jardin
   g.save(); view(Vc); garden(GS); g.restore(); blurOver(Vc, GS, 1 - ss(0.1, 0.8, u), 10);
   // deuxième, troisième, quatrième fleur : de plus en plus loin
@@ -548,8 +553,8 @@ function shot4(t) {
   // Repu, il soupire ; une fleur s'ouvre au fond : il se retourne, la suit des yeux, puis les suivantes ; élan, et il file vers le jardin.
   const THR = [FL[0] + 10, FL[1] - FS * 0.22];                                   // la gorge de la fleur ouverte
   const turn = ss(2.0, 2.2, u); let f = 1 - 2 * turn; if (Math.abs(f) < 0.2) f = f < 0 ? -0.2 : 0.2;
-  const zip = inQ(cl((u - 3.12) / 0.38)), ant = bump(2.9, 3.15, u, 0.1), drink = bump(0.72, 1.75, u, 0.08), sigh = bump(1.75, 2.05, u, 0.06);
-  const arr = outC(cl(u / 0.8)), MW = [lerp(720, FW[0] + 400, arr), lerp(1050, FW[1] - 410, arr) - 80 * pan], MQ = toScr(Vc, MW), hx_ = MQ[0], hy_ = MQ[1], msc = lerp(0.667, 2.76, arr) * Vc[2] / (1 + 1.2 * ss(2.6, 3.2, u));   // la silhouette du plan 3 devient le papillon qui approche
+  const zip = PP ? 0 : inQ(cl((u - 3.12) / 0.38)), ant = bump(2.9, 3.15, u, 0.1), drink = bump(0.72, 1.75, u, 0.08), sigh = bump(1.75, 2.05, u, 0.06);
+  const arr = outC(cl(u / 0.8)), MW = [lerp(720, FW[0] + 400, arr), lerp(1050, FW[1] - 410, arr) - 80 * pan], MQ = toScr(Vc, MW), hx_ = MQ[0], hy_ = MQ[1], msc = lerp(0.667, 2.76, arr) * Vc[2] / (1 + 1.2 * (PP ? 0 : ss(2.6, 3.2, u)));   // la silhouette du plan 3 devient le papillon qui approche
   const px = hx_ - 50 * ant + 120 * zip, py = hy_ + 40 * ant - 380 * zip + Math.sin(t * 5) * 10 * (1 - zip) * (1 - drink) + 6 * Math.sin(t * 9) * drink;
   const tg = ss(0.62, 0.78, u) * (1 - ss(1.72, 1.85, u)), sip = 8 * Math.sin(u * 14) * drink;
   moth(px, py, msc * (1 - 0.5 * zip), f, 0.2 * ant - 0.5 * zip - 0.08 * drink, { flap: Math.sin(t * TAU * (drink ? 3 : 7 + 5 * zip)) * (1 - 0.6 * drink), happy: Math.max(drink, sigh), awe: ss(2.05, 2.3, u), wide: Math.max(0.6 * bump(0, 0.6, u, 0.1), ss(2.05, 2.3, u)), lx: u < 2.05 ? -0.9 : u < 2.6 ? 0.9 : 0.5, ly: u < 2.05 ? 0.5 : u < 2.6 ? -0.4 : -0.9, lagx: 14 * zip, lagy: 18 * zip, hit: -0.5 * ant + 0.5 * zip + 0.12 * sigh, sil: lerp(0.75, 0, ss(0, 0.6, arr)), tongue: tg, tx: THR[0], ty: THR[1] + sip, ph: t }, d);
@@ -561,7 +566,7 @@ function shot4(t) {
 // ================= PLAN 5 : le jardin enchanté (plan d'ensemble composé) =================
 const MOON = [600, 660], ARCH = { cx: 600, base: 1240, w: 310, top: 400 };
 const archPt = s => { const a = Math.PI * (1 - s); return [ARCH.cx + Math.cos(a) * ARCH.w, ARCH.base - Math.sin(a) * (ARCH.base - ARCH.top)]; };   // s : 0 pied gauche, 1 pied droit
-const K5 = [[11.6, -80, 1760, 'lin'], [12.5, 360, 1560, 'out', -70], [13.2, 760, 1420, 's', 80], [13.9, 520, 1300, 's', -70], [14.5, 610, 1190, 's', 50], [15.3, 640, 930, 's', -60], [16.0, 600, 664, 'out', 40], [17, 600, 656, 's']];
+const K5 = (window.PREPROD ? [[11.6, 500, 1290, 'lin'], [12.45, 640, 1480, 's', 60]] : [[11.6, -80, 1760, 'lin'], [12.5, 360, 1560, 'out', -70]]).concat([[13.2, 760, 1420, 's', 80], [13.9, 520, 1300, 's', -70], [14.5, 610, 1190, 's', 50], [15.3, 640, 930, 's', -60], [16.0, 600, 664, 'out', 40], [17, 600, 656, 's']]);   // préproduction : il part de sa place du plan 4 (au-dessus à droite de notre fleur), pas du bord de l'image
 // bouquets : [x, y, rayon de fleur, nombre, étalement, profondeur 0 près…1 loin]
 const BQ = [[250, 1500, 40, 6, 120, 0.12], [90, 1650, 46, 5, 110, 0.05], [930, 1560, 42, 6, 120, 0.2], [1010, 1740, 46, 4, 90, 0.1], [300, 1330, 26, 6, 80, 0.45], [880, 1350, 26, 6, 84, 0.5], [130, 1380, 24, 4, 60, 0.4], [1000, 1300, 20, 4, 60, 0.55], [400, 1235, 16, 5, 50, 0.7], [800, 1240, 16, 5, 50, 0.72], [505, 1190, 11, 4, 30, 0.85], [700, 1190, 11, 4, 30, 0.86]];
 const BF = []; BQ.forEach((b, bi) => { for (let i = 0; i < b[3]; i++) { const s = bi * 23 + i * 5, an = rnd(s) * TAU, rr = Math.sqrt(rnd(s + 1)) * b[4]; BF.push({ x: b[0] + Math.cos(an) * rr, y: b[1] + Math.sin(an) * rr * 0.6, r: b[2] * (0.7 + 0.6 * rnd(s + 2)), rot: rnd(s + 3) * TAU, seed: s, tw: 12.15 + b[5] * 2.75 + i * 0.11 + 0.2 * rnd(s + 4) }); } });
@@ -660,7 +665,7 @@ function shot5(t) {
   drawStem(290, 2040, 280, 1840, 245, 1700, 250, 1590, 16, 11, d); stemLeaf(282, 1830, 1.1, 190, 66, 0.12, d); stemLeaf(278, 1770, -1.2, 175, 62, -0.1, d);
   hero(250, 1555, 250, 0.1 + sway(250, 0.9) * 0.8, OPENED.O, OPENED.CU, d, t, { glow: 1.5 });   // la même fleur qu'aux plans 1 à 4 : d'ici, il s'envole vers l'arche
   // le papillon : son vol réveille les bouquets, il passe sous l'arche, monte, et s'arrête devant la lune
-  const p = path(K5, t), q = path(K5, t - 1 / 30), vx = (p[0] - q[0]) * 30, vy = (p[1] - q[1]) * 30, dep = cl((1760 - p[1]) / 1100), sc = lerp(1.35, 0.78, dep);
+  const p = path(K5, t), q = path(K5, t - 1 / 30), vx = (p[0] - q[0]) * 30, vy = (p[1] - q[1]) * 30, dep = cl((1760 - p[1]) / 1100), sc = lerp(1.35, 0.78, dep) * (PP ? lerp(1.65, 1, ss(11.6, 12.7, t)) : 1);
   const sil = ss(15.2, 15.7, t), hold = ss(16.0, 16.3, t), tr = ss(15.7, 15.9, t), tr2 = ss(15.88, 16.1, t), f = vx > 40 ? -1 : vx < -40 ? 1 : (p[0] > 600 ? 1 : -1);
   for (let i = 1; i <= 14; i++) { const pp = path(K5, t - i * 0.05); if (t - i * 0.05 < 11.7) break; star4(pp[0] + Math.sin(i * 2.1 + t * 3) * 12, pp[1] + 20, (7 - i * 0.4) * sc, `rgba(255,246,210,${(0.6 - i * 0.04) * (1 - sil)})`); }   // sillage
   if (tr2 > 0) mothSil(p[0], p[1] + Math.sin(t * 2.2) * 4, sc * 0.6 * (0.4 + 0.6 * back(tr2, 2)), Math.sin(t * TAU * lerp(3, 0.9, hold)), tr2);
@@ -686,10 +691,10 @@ function shot5(t) {
 }
 
 window.draw = function (t) {
-  t = cl(t, 0, window.DUR - 1e-4); TNOW = t; g = G; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+  t = cl(t, 0, window.DUR - 1e-4); if (PP && t >= 2.9) t += t < 12.1 ? 1.0 : 1.4; TNOW = t; g = G; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
   { const S_ = window.SHOTS; (t < S_[1] ? shot1 : t < S_[2] ? shot2 : t < S_[3] ? shot3 : t < S_[4] ? shot4 : shot5)(t);
     const xf = ss(S_[4] - 0.35, S_[4], t);                               // fondu enchaîné : la caméra qui avance vers l'arche se fond dans le plan 5
-    if (t < S_[4] && xf > 0) { const o = g; g = XG; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; shot5(S_[4]); g = o; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = xf; g.drawImage(XF, 0, 0); g.globalAlpha = 1; } }
+    if (!PP && t < S_[4] && xf > 0) { const o = g; g = XG; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; shot5(S_[4]); g = o; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = xf; g.drawImage(XF, 0, 0); g.globalAlpha = 1; } }
 };
 window.timeline = () => ({ dur: window.DUR, plans: window.SHOTS });
 window.draw(0);
