@@ -32,7 +32,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 ```
 bibliotheque/     toute la documentation (dépôt + dossier projet) triée par catégorie : INDEX.md ; contrôle tools/bibliotheque.py
 .github/workflows publication sans le Mac (publier.yml, GitHub Actions)
-.claude/skills/   méthodes réutilisables (écriture, métadonnées, production quotidienne, analyse, commentaires)
+.claude/skills/   méthodes réutilisables (film-canvas = réaliser une animation ; écriture, métadonnées, analyse, commentaires ; production-quotidienne obsolète)
 config/           créneaux et cadence de publication (publication.json)
 docs/             modes d'emploi : routine quotidienne, API Instagram/Facebook/TikTok, programmation Chrome, guide de la vidéo longue en français (`docs/video_longue_fr.md`, avant le 1er essai), revue critique Claude × GPT (`docs/revue_gpt/` : audit, réponses, règles ; discussion en issue)
 episodes/<id>/    un dossier par épisode : script.json, episode.json, words.json, timeline.json, statut.json, voix.mp3

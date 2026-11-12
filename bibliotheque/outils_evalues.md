@@ -4,6 +4,7 @@ Outils, dépôts et guides tiers déjà jugés : ne pas refaire l'évaluation. L
 
 | Document | Verdict |
 |---|---|
+| [Vidéo « Claude 2.0 » (Ludo Salenne) comparée à notre usage](/mnt/project-files/recherche/video_claude20_ludo_salenne_2026-11-12.md) | rien à installer ; écarts d'organisation (contexte trop gros, méthode hors skills) → restructuration du 12/11 |
 | [8 outils de motion design pour Claude Code](/mnt/project-files/recherche/outils_motion_design.md) | HyperFrames retenu, Remotion écarté (licence) (19/10) |
 | [OpenMontage, Muse, 5 plugins](/mnt/project-files/recherche/openmontage_muse_plugins.md) | écartés (23/10) |
 | [video-agent-skills (Melvynx)](/mnt/project-files/recherche/video_agent_skills_melvyn.md) | MIT, idées reprises (20/10) |

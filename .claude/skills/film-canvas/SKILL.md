@@ -1,0 +1,259 @@
+---
+name: film-canvas
+description: Réaliser un court film d'animation 2D original en Canvas/JS (Reel, épreuve muette, explicatif animé) avec les outils gratuits du dépôt, en quatre phases : préproduction complète avec animatic, une seule validation de h, production par scènes, contrôle qualité. À utiliser pour toute nouvelle animation ou toute reprise d'un film Canvas.
+---
+
+# film-canvas
+
+Ce skill transmet une **façon de décider**, apprise sur le moustique (6/11) et le jasmin (11-12/11), et la méthode de
+studio fixée par h le 12/11. Il ne donne ni scénario, ni esthétique, ni nombre de plans, ni personnage, ni type de fin.
+Le jasmin a eu un papillon et une fin féerique parce que *cette* histoire le demandait ; une animation sur une erreur
+automobile peut n'avoir ni personnage attachant ni chute poétique, et tenir en un seul plan. Les règles permanentes
+(validation, droits, publication) sont dans `/mnt/project-files/lecons_actives.md` (copie versionnée : `docs/lecons_actives.md`).
+
+**Pourquoi quatre phases** (h, 12/11) : on accumulait les versions parce qu'on demandait une vidéo avant d'avoir verrouillé
+sa réalisation ; les erreurs de scénario, de cadrage et de style se découvraient après le rendu. Désormais Claude montre
+sa vision complète, en léger, avant de rendre. Claude y tient à la fois le rôle de réalisateur, de storyboarder, de
+directeur artistique et d'animateur ; le moteur est au service du film.
+
+**Entrée attendue** : trois phrases de h suffisent (sujet, émotion recherchée, contraintes). Le reste se décide ici. Si
+l'une manque, la proposer dans le dossier plutôt que de poser une question.
+
+| Phase | Livrable | Qui décide |
+|---|---|---|
+| 1. Préproduction | un **dossier unique** + un **animatic léger** | Claude |
+| 2. Validation | GO ou À CORRIGER | h, **une fois** |
+| 3. Production | scènes séparées, rendu final | Claude, dans le cadre verrouillé |
+| 4. Contrôle qualité | fiche de contrôle (fait / non vérifié), une version | Claude, puis feu vert de publication par h |
+
+## Quatre erreurs à empêcher dès la préproduction
+
+1. **Un hook qui révèle sa réponse.** Le jasmin affichait « Some flowers wait for night » alors que l'histoire consiste à
+   découvrir pourquoi la fleur ne s'ouvre pas. La promesse crée une attente ; le film la satisfait. Distinguer le
+   **mécanisme** (mystère, contradiction, conflit, transformation, surprise, humour, résultat d'abord) du **canal**
+   (image, texte, son) ; choisir la combinaison qui sert, sans imposer les trois.
+2. **Des plans qui sont des illustrations indépendantes.** Sans géographie posée d'avance, chaque coupe change de monde.
+3. **Un meilleur plan qui n'est pas centré sur le vrai sujet.** Le décor, la lune, un personnage secondaire, les effets
+   servent le sujet ; ils ne prennent pas sa place. Le dernier moment est le plus fort, et il porte sur le sujet.
+4. **Une animation techniquement juste mais pauvre** : formes trop parfaites, déplacements mécaniques, panoramiques qui
+   remplacent l'action. Chaque mouvement exprime une intention.
+
+## Phase 1 — Préproduction (aucun rendu final)
+
+Un seul dossier, `essais/<nom>/PREPRODUCTION.md` + ses images, présenté d'un bloc. Ses six parties :
+
+### 1.1 Concept créatif (quelques phrases)
+À qui s'adresse le film ? Quelle émotion, et comment elle **évolue** (sourire → émerveillement ; inquiétude →
+soulagement ; surprise → « je le savais pas ») ? Quelle action arrête le défilement dès la première image ? Quelle
+question le spectateur se pose-t-il, qu'est-ce qui le fait rester, quelle révélation récompense son attention, pourquoi
+l'enverrait-il à quelqu'un ? Il doit pouvoir **se reconnaître** (situation vécue, attente, erreur qu'il fait).
+- L'histoire d'abord, la technique ensuite (jasmin V3-V5 : démonstrations parfaites sans raison de rester).
+- Test du déroulement : ce qu'on veut voir arriver → la difficulté → la résolution → le résultat visible. Si la dernière
+  question se ferme avant la moitié du film, changer d'histoire, pas de réalisation.
+- **Faire découvrir, ne pas expliquer** : un personnage ou un objet **veut** quelque chose ; la cause d'un changement est
+  une **action visible du monde** (soleil qui descend derrière un arbre, pièce qui casse), jamais un fondu de couleur.
+- **Muet, texte ou voix ?** Le muet convient quand l'action se lit seule ; un mécanisme abstrait (température, usure,
+  argent) peut demander une jauge, un mot, une voix off (qui suit alors `script-short`). Un mot à l'écran est légitime
+  quand il porte le sens ; une croyance montrée est étiquetée et démentie à l'image.
+- **Faits à vérifier** : tout ce que le film affirme ou laisse croire, avec sa source primaire. Un sujet « erreur
+  courante » vit ou meurt là.
+- Concept neuf : comparer plusieurs concepts sans rendu (une phrase chacun), recommander, et préparer le dossier sur le
+  recommandé ; h tranche à la validation.
+
+### 1.2 Carte spatiale (géographie)
+Un plan vu de dessus du lieu : positions du sujet, des personnages, des repères (horizon, astres, objets), et la
+direction de la caméra pour chaque plan. Point de départ : **un lieu, une caméra, une histoire**, parce qu'un spectateur
+de Reel n'a pas le temps de se réorienter (jasmin : chaque coupe changeait de monde). On s'en écarte quand l'histoire est
+un trajet, une comparaison de deux lieux, une ellipse ou un avant/après : alors chaque lieu a sa carte, et le passage de
+l'un à l'autre est motivé et signalé (repère commun, mouvement qui traverse la coupe, changement franc et assumé). Exemple : `plan_jardin.html` et
+`garden()` + `view()` dans `essais/jasmin/cartoon/film.html`.
+
+### 1.3 Identité graphique (mini-guide commun à tous les plans)
+Palette et éclairage (d'où vient la lumière, ce qu'elle éclaire), silhouettes des personnages, dessin du sujet dans ses
+états (ex. fleur fermée / ouverte), style des décors, profondeurs (2-4 couches), textures, degré de stylisation. Le même
+personnage et le même objet restent reconnaissables d'un plan à l'autre ; un seul langage visuel du début à la fin.
+- Le style se choisit pour le sujet. Déjà maîtrisés : conte illustré nocturne (jasmin), comédie en aplats (moustique),
+  schéma mécanique (Shorts EN). Aussi légitimes : écran partagé, avant/après, coupe d'objet, objet-narrateur sans visage.
+  Les exemples du dépôt viennent de deux contes : ne pas les prendre pour la norme.
+- Un décor simple admirablement composé vaut mieux qu'une profusion sans hiérarchie ; pas d'effets génériques.
+- Dessiner un objet réel d'après sa description (botanique, mécanique) : une fleur « d'imagination » devient un lys ; un
+  accessoire se lit par sa silhouette, pas par sa couleur. Des références guident le langage, elles ne deviennent pas des
+  fonds fixes.
+- Plafond du Canvas 2D : ambiance, lumière, illustration riche oui ; photoréalisme non.
+
+### 1.4 Storyboard
+Penser en **plans et compositions**, pas en coordonnées de caméra. Pour chaque plan : fonction dramatique ; cadrage et
+échelle ; premier, deuxième, arrière-plan ; position et mouvement des personnages ; action réellement animée ; état de la
+lumière ; début et fin approximatifs ; raccord vers le suivant ; ce que le spectateur a compris à la fin du plan.
+- Le nombre de plans est une conséquence du récit (un seul peut suffire). Chaque coupe a une intention : montrer une
+  réaction, révéler une information, changer l'émotion. Aucun cadrage répété sans raison ; la caméra arrive sur la chose.
+- Une révélation se construit par des **événements**, la caméra accompagne : un décor où la caméra recule reste un dézoom
+  si rien n'y vit.
+- Ouverture : par défaut, sujet lisible dès la première image, assez grand pour un téléphone (repère : environ la
+  moitié de la largeur), contrasté, hors du cinquième bas recouvert par l'interface ; éviter un plan d'ambiance vide en
+  tête (jasmin V4 : 2,6 s de ciel ; moustique : −50 % à 3 s). Écarts possibles : une ouverture sur un résultat
+  spectaculaire, un décor qui est lui-même l'énigme, une image d'ambiance où l'action commence déjà ; elles se jugent au
+  même test : à 0,5 s, sait-on où regarder ?
+- Raccords : quand une coupe doit passer inaperçue, faire commencer ou finir le plan dans le cadrage du voisin (même sujet,
+  place, échelle) et changer la valeur de plan à l'intérieur du plan. Une coupe franche entre deux échelles est légitime
+  quand elle veut surprendre ou ponctuer, si un repère commun (sujet, regard, lumière) garde le spectateur orienté.
+
+### 1.5 Prévisualisation légère
+- **Planche des images clés** sortie du vrai fichier (`rendu_html.mjs --frames`), dont le cadre d'ouverture, le temps fort
+  et le cadre final.
+- **Planche des raccords** : pour chaque coupe, dernière image avant / première après, côte à côte.
+- **Animatic complet** à faible coût : la même scène en silhouettes ou aplats, canevas réduit (540×960), 12 i/s, avec les
+  vrais mouvements et les vraies durées. Il juge l'histoire, la continuité et le timing, pas le dessin. Piste son
+  temporaire possible pour le rythme, aucun mixage définitif.
+
+### 1.6 Critères d'acceptation et budget
+Les conditions de fin propres à ce film (voir « Conditions de fin »), une cible chiffrée de tokens (repère de h : un Reel
+d'un type déjà fait en 35-70 k ; un type neuf coûte plus, le dire), le nombre de rendus finaux prévus (1-2), et
+l'hypothèse de résultat à H+72 si le film doit être publié.
+
+## Comment décider (le savoir du réalisateur)
+
+Les phases disent quoi produire ; cette section dit comment trancher. Chaque principe porte sa condition : quand il
+s'applique, et quand le sujet demande autre chose.
+
+**Choisir le hook.** Partir de la question que le film doit faire naître, puis prendre le mécanisme qui la pose le plus
+vite *à l'image* :
+- un personnage veut quelque chose et échoue → **conflit** (jasmin : le papillon cogne une fleur qui reste fermée) ;
+- le spectateur croit savoir → **contradiction** (une croyance montrée puis démentie : l'erreur automobile classique) ;
+- l'objet va changer d'état → **transformation** promise mais retenue (montrer l'état de départ, jamais l'arrivée) ;
+- le résultat est spectaculaire et la cause intrigue → **résultat d'abord**, puis remonter à la cause ;
+- la situation est vécue par tous → **humour** de reconnaissance (moustique à 3 h du matin).
+Test : les premières secondes font-elles naître une attente (question, tension, envie de voir la suite) sans y répondre ?
+Un résultat d'abord ou un gag immédiat peuvent répondre à une question pour en ouvrir une autre (« comment ? »). Si un texte ou une image donne la réponse (« Some
+flowers wait for night »), le hook est grillé. Le canal suit : l'image d'abord ; un texte seulement s'il ajoute une
+question que l'image ne pose pas ; un son seulement s'il porte le sens. Adapter : un sujet abstrait peut exiger un mot
+dès 0 s ; une comédie muette n'en veut aucun.
+
+**Construire l'attente.** L'attention tient tant qu'une question reste ouverte et qu'une nouvelle s'ouvre avant que la
+précédente se ferme. Écrire la suite des questions du spectateur, temps fort par temps fort (« pourquoi elle ne s'ouvre pas ? »
+→ « il abandonne ? » → « elle bouge dans son dos ! » → « elle va s'ouvrir ? » → « il va revenir ? »). Un long passage
+sans question ni émotion nouvelle est du remplissage ; un temps de respiration voulu (laisser une beauté ou une réaction
+se poser une à deux secondes) n'en est pas, s'il prépare ou prolonge un temps fort. Leviers : retenir l'information que le spectateur désire (montrer la cause, cacher
+l'effet), donner au spectateur une longueur d'avance sur le personnage (la fleur se redresse quand le papillon a le dos
+tourné), retarder la révélation par une action, pas par une attente vide. Adapter : un explicatif tient par une suite de
+« et alors ? », pas par un suspense.
+
+**Décider des cadrages.** La valeur de plan dit au spectateur ce qui compte : gros plan pour une intention, un détail ou
+une transformation ; plan moyen pour une action entre deux acteurs ; plan large pour un lieu ou une conséquence d'ensemble,
+et seulement quand quelque chose y bouge. Changer de valeur quand l'information change ; garder la même quand on veut
+qu'il compare. Le sujet occupe la place forte du cadre (jamais derrière un élément de premier plan, jamais dans le
+cinquième bas). Petit écran : au plus deux choses à lire à la fois. Adapter : un écran partagé ou un schéma garde un
+cadrage fixe, c'est sa force.
+
+**Tenir la continuité.** Avant chaque coupe, se demander ce que le spectateur doit garder (où est le sujet, où regarde
+le personnage, d'où vient la lumière) et le garder identique des deux côtés ; tout ce qui change doit avoir une cause
+visible. Respecter l'axe : un personnage qui sort à droite entre par la gauche. Un repère commun (la même fleur, le même
+arbre, la même lune) suffit souvent à relier deux plans éloignés.
+
+**Évaluer le payoff.** Trois tests : le dernier moment répond-il à la question du hook ? est-il plus fort que l'ouverture
+(plus de lumière, de mouvement, d'émotion, ou une idée nouvelle) ? est-il centré sur le vrai sujet ? Jasmin : un joli
+jardin où les fleurs sont petites échoue au troisième test, même si l'image est belle. Le payoff peut être une beauté, un
+rire, un « je ne savais pas », un verdict net ; il dépend de l'émotion visée, jamais d'une habitude (féerie, chute
+poétique, personnage qui sourit).
+
+**Quand ne pas appliquer.** Chaque règle de ce skill vient d'un film précis. Avant de l'appliquer, se demander si le
+nouveau sujet partage la cause qui l'a rendue nécessaire. Si non, la laisser et le dire dans le dossier (« pas de
+personnage : l'erreur se lit sur l'objet »). Un écart assumé et expliqué vaut mieux qu'une règle appliquée à vide.
+
+## Phase 2 — Validation unique
+
+Présenter le dossier et l'animatic comme **un seul livrable**. h répond **GO** (histoire, esthétique, montage validés) ou
+**À CORRIGER** (telle séquence ne fonctionne pas). Pas d'autres validations intermédiaires : pas une par branche, par
+pétale ou par effet.
+
+Après le GO, les choix structurants sont **verrouillés** : histoire, storyboard, style, personnages, continuité,
+cadrages, rythme de l'animatic. Une modification importante ensuite se justifie par un **défaut observable**, pas par une
+idée nouvelle ; elle se dit à h avec ce défaut.
+
+## Phase 3 — Production
+
+1. Construire les scènes à partir d'éléments Canvas réutilisables ; garder les mêmes modèles de personnages et les mêmes
+   règles de lumière et de dessin partout. Tout ce qui est partagé (ciel, décor, étalonnage) se calcule en coordonnées du
+   monde et en fonction du temps global, pas par plan, sinon chaque coupe « marche ».
+2. Une fonction par plan (`SHOTS`), pour corriger et rendre un plan isolé (`--from`/`--to`) sans tout recalculer.
+3. Animer selon les poses, trajectoires et raccords validés ; respecter le rythme de l'animatic sauf raison concrète.
+4. Principes d'animation : staging (une action lisible à la fois), anticipation → action → conséquence → repos, poses
+   clés en tableau, **arcs** pour ce qui vit (un piston ou une machine peuvent aller droit), squash/stretch dosé, timing, overlap (la pointe suit en retard,
+   dépassement), ressorts amortis après un choc, actions secondaires au service de l'action. Jeu d'acteur : regard,
+   paupières, mains ou antennes ; une intention lisible dans le corps. S'il y a du comique, il vient d'une action subie,
+   jamais d'une échelle fausse. Un contact se **calcule** (point touché sur la forme, pose courante comprise). Une
+   transformation du sujet est mise en scène (plan rapproché, étapes asymétriques), pas un fondu.
+5. Pas d'architecture pour des besoins hypothétiques ; un film maîtrisé plutôt qu'une démonstration.
+6. Son **après** l'animation approuvée : il amplifie les actions et les changements d'émotion, il ne masque pas une
+   histoire illisible. Élégant, **jamais de bruitages enfantins** ; synthèse maison (numpy) ou Mixkit/CC0, aucun crédit.
+   Réglé par la mesure (`ebur128` ≈ −14 LUFS, crête vraie ≤ −1 dB après AAC, deux passes ou gain fixe + limiteur pour
+   des transitoires, coupe une image avant l'attaque, haut-parleur de téléphone simulé par deux `highpass=f=400`).
+   L'« écoute » d'un modèle ne règle pas un mixage ; l'oreille est celle de h.
+7. Habillage (carton, texte) seulement s'il apporte, dans la zone sûre, une phrase vraie. Export :
+   `bash tools/export.sh muet.mp4 mix.wav Nom dossier`.
+
+Techniques Canvas éprouvées (fbm, flou d'arrière-plan, bloom, pièges de `soft()`, sprites, silhouettes) :
+`techniques_canvas.md`.
+
+## Phase 4 — Contrôle qualité avant livraison
+
+Ne jamais dire qu'une vidéo est prête après avoir regardé des images fixes seulement. Chaque point de la fiche porte une
+**observation concrète** (« à 0,4 s la fleur occupe 60 % de la largeur ») et son statut : **fait** (comment) ou **non
+vérifié** (pourquoi). Pas de note sur 10.
+
+1. **Premières secondes** : sujet et action identifiables tout de suite en petit format ? le hook crée-t-il une question ?
+2. **Sans son** : intentions, causes et conséquences comprises sans sous-titres ? (lecture à l'aveugle d'une planche 1 i/s
+   sans script quand le montage est prêt : `essais/moustique/lecture_aveugle.py`, ~3 k tokens Gemini, avis de lecture et
+   pas oracle).
+3. **Rythme** : secondes où rien ne progresse ? transformation trop rapide ? réaction qui n'a pas le temps d'être lue ?
+4. **Raccords** : chaque coupe sur le **fichier exporté**, avant/après côte à côte : regard, position des acteurs,
+   orientation des objets, lumière, tailles relatives, lieu, motivation du changement de plan.
+5. **Identité artistique** : une seule œuvre, ou plusieurs illustrations ?
+6. **Récompense finale** : plus forte que le début, et centrée sur le vrai sujet ?
+7. **Son** : suit les actions et les émotions ; mesures LUFS et crête relevées.
+8. **Lecture continue** : quand le MP4 ne peut pas être lu en continu dans l'environnement, utiliser des séquences à
+   10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
+   temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
+
+Se juger comme h : une réussite technique n'est pas une réussite artistique ; dire les limites.
+
+## Conditions de fin
+
+Le film n'est **pas** fini parce que le MP4 est exporté, que toutes les scènes existent, que le script est respecté ou que
+l'animation fonctionne. Il est livrable quand : l'intention de chaque plan est lisible ; le hook et la révélation
+fonctionnent ; les raccords sont cohérents ; l'esthétique est homogène ; l'action est réellement animée ; le rythme n'a
+pas de remplissage injustifié ; les défauts connus sont corrigés ou clairement signalés ; rien n'est publié sans h.
+
+## Limiter les retouches et le coût
+
+- Après le GO, un défaut localisé se corrige **dans son plan**, puis on vérifie les raccords voisins ; on ne refait pas le
+  film.
+- Tests en basse résolution (`--frames`, canevas réduit, `--from`/`--to`) avant tout rendu final.
+- Pas de sous-agents ni d'évaluations lourdes sans raison précise.
+- **Deux tentatives ratées sur le même problème : s'arrêter**, nommer la cause, proposer une autre approche à h plutôt
+  que de générer des variantes.
+- Un rendu coûte 0 token (1 min pour 14 s en aplats, ≈ 12 min pour 19 s avec le ciel `nuit.js`) ; le coût est dans les
+  appels et les images lues. Lire une planche une fois, pas dix images séparées.
+
+## Livraison et publication
+
+- Livrer **une** version : durée, intention, choix faits, fiche de contrôle (fait / non vérifié), limites, fichiers par
+  chemin. Pas de lot de variantes à trier.
+- Publication = feu vert écrit de h pour cette vidéo, séparé du GO artistique ; puis la tournée publie (`statut.json` sur
+  `main`). Hypothèse et mesures (H+24, H+72) écrites avant ; les stats YouTube et Instagram disent où l'on décroche, pas
+  la beauté du rendu.
+- Après publication, deux tableaux séparés : productivité du studio (tokens, temps, retours de h, défauts trouvés avant
+  livraison) et performance du contenu (% regardé, durée moyenne, partages ‰, abonnés).
+
+## Outils (gratuits, déjà dans le dépôt ; ne pas en chercher d'autres avant d'avoir établi que ceux-ci ne suffisent pas)
+
+| Besoin | Outil |
+|---|---|
+| Scène autonome | `scene.html` avec `<canvas width=1080 height=1920>`, `window.draw(t)` fonction pure du temps, `window.DUR`, `window.SHOTS` (exemples, pas gabarits : `essais/moustique/scene.html`, `essais/jasmin/cartoon/film.html`) |
+| Rendu, images clés, plan isolé | `node tools/rendu_html.mjs scene.html muet.mp4 [--fps 12] [--from a --to b]` ; `--frames 0.5,3.2 --out dossier/` ; `--timeline t.json` |
+| Ciel de nuit, bloom, halo | `essais/style_nuit/nuit.js` |
+| Planche | `ffmpeg -i muet.mp4 -vf "fps=1,scale=270:-1,tile=6x4" -frames:v 1 planche.png` (adapter fps/tile) |
+| Son, export | `son.py` de l'essai (`essais/jasmin/cartoon/son.py`, `essais/moustique/son.py`), `tools/export.sh` |
+| Médias réels (si un jour autorisés) | `tools/montage.py` + `bibliotheque/medias.csv` (droits contrôlés) |
+
+Historique détaillé du jasmin si besoin : `essais/jasmin/cartoon/LISEZMOI.md`.

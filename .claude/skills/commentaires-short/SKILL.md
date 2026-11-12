@@ -24,7 +24,7 @@ Une ligne par commentaire, dans une de ces classes :
 
 ## 2. Vérifier chaque correction avant tout
 Une correction est soit juste, soit fausse, jamais « intéressante ». Refaire le calcul ou trouver une source :
-- si le spectateur a raison : le dire à l'utilisateur en tête du fichier, proposer la réponse qui le reconnaît, et ajouter une leçon dans `/mnt/project-files/lecons.md` (section Exactitude) ;
+- si le spectateur a raison : le dire à l'utilisateur en tête du fichier, proposer la réponse qui le reconnaît, et ajouter une leçon dans `/mnt/project-files/lecons_archive.md` (fin du fichier ; aussi dans `lecons_actives.md` si la règle vaut pour tous les fils) ;
 - s'il a tort : réponse courte avec le fait et sa source, sans ironie.
 
 ## 3. Préparer les réponses

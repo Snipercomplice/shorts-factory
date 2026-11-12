@@ -1,5 +1,7 @@
 # Profil de la chaîne : Under the Hood (cars)
 
+> **En partie dépassé (12/11/2026)** : voix Chatterbox, 2 shorts/jour, TikTok/Snapchat ne sont plus la chaîne réelle (voix Gemini TTS Kore, 3 créneaux max par journée de New York, YT+FB+IG ; production gelée sauf accord de h). Règles en vigueur : `/mnt/project-files/lecons_actives.md` ; films d'animation : skill `film-canvas`. Les règles d'exactitude et d'écriture ci-dessous restent valables pour les Shorts à voix.
+
 Fichier lu par tous les skills (`script-short`, `metadonnees-short`, `production-quotidienne`, `commentaires-short`, `analyse-shorts`) avant d'agir. Une décision de l'utilisateur qui change la chaîne s'écrit ici, datée, et nulle part ailleurs dans les skills. Rien n'y entre sans avoir été dit ou validé par l'utilisateur.
 
 ## Identité

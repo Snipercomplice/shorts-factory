@@ -12,4 +12,4 @@ Voix off : Gemini TTS Kore, profil « conteur ». [← index](INDEX.md)
 | [Réglage Kore du test à l'aveugle](/mnt/project-files/voix/test_aveugle_5_ep06_2026-10-28/prompt_kore.txt) | prompt exact de la voix A (28/10) |
 | [Écrire pour l'oreille](/mnt/project-files/recherche/ecriture_orale_2026-10-28.md) | le texte qui sonne bien à l'oral (voir [Écriture](ecriture_accroches.md)) |
 
-Leçons voix (débit 2,9 mots/s, `atempo`, phrase à régénérer avec la précédente) : [lecons.md](/mnt/project-files/lecons.md).
+Leçons voix (débit 2,9 mots/s, `atempo`, phrase à régénérer avec la précédente) : [lecons_archive.md](/mnt/project-files/lecons_archive.md) (grep « voix », « Kore »).
