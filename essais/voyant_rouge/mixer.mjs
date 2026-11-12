@@ -1,7 +1,7 @@
 // Pose la voix sur le film, baisse le fil sonore sous elle, règle le niveau et assemble le fichier final SANS recalculer l'image.
 //   node mixer.mjs --voix-dir son/voix            # un fichier audio par phrase, dans l'ordre des lignes de script.json
 //   node mixer.mjs --voix voix.mp3 --words words.json   # une seule prise + mots calés ({w, key, start, end}, format du projet)
-//   options : --sortie le_voyant_rouge.mp4   --cible -14   (LUFS intégré ; crête limitée à -1,5 dBTP)
+//   options : --sortie le_voyant_rouge.mp4   --cible -14   (LUFS intégré ; crête limitée à -2 dBFS avant AAC (≤ −1 dBTP après))
 // Chaque phrase est placée à son repère « at » ; le script s'arrête si une phrase dépasse « max_end » (elle déborderait du plan).
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs'; import path from 'node:path';
@@ -43,7 +43,7 @@ run('ffmpeg', ['-v', 'error', '-y', ...inputs, '-filter_complex', graph, '-map',
 // 4. niveau : gain fixe vers la cible (pas de normalisation dynamique, qui gonflerait le silence voulu), puis limiteur
 const mes = run('ffmpeg', ['-nostats', '-i', 'son/mix_brut.wav', '-af', 'ebur128', '-f', 'null', '-']).stderr;
 const I = +mes.match(/I:\s+(-?[0-9.]+) LUFS/g).pop().match(/-?[0-9.]+/)[0], gain = cible - I;
-run('ffmpeg', ['-v', 'error', '-y', '-i', 'son/mix_brut.wav', '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.84:attack=2:release=60:level=disabled`, 'son/mix_final.wav']);
+run('ffmpeg', ['-v', 'error', '-y', '-i', 'son/mix_brut.wav', '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.78:attack=2:release=60:level=disabled`, 'son/mix_final.wav']);
 
 // 5. assemblage : l'image est copiée telle quelle
 run('ffmpeg', ['-v', 'error', '-y', '-i', 'film_muet.mp4', '-i', 'son/mix_final.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out]);
