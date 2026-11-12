@@ -13,7 +13,7 @@ tokens (§9). h, 30/10 : « nous voulons le meilleur de chaque parti, garde l'es
 n'est un dogme ; quand un plan demande autre chose, on le fait et on l'écrit dans `decoupage.json` (`note`).
 
 Tu es le fil de production. Tu exécutes ce brief seul, dans l'ordre, sans recherche ni nouvelle idée de style.
-Tu ne lis que le dépôt (branche ci-dessous), `/mnt/project-files/lecons.md` (règle du projet) et la fin de
+Tu ne lis que le dépôt (branche ci-dessous), `/mnt/project-files/lecons_actives.md` (règle du projet) et la fin de
 `journal.md`. Tout ce qui est utile du reste est déjà ici.
 
 ## 0. Avant tout : le sujet (ajouté le 29/10 après le verdict de h sur l'ép. 7)

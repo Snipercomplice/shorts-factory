@@ -5,6 +5,8 @@ description: Écrire ou relire le script d'un short (FR ou EN) pour qu'il accroc
 
 # script-short
 
+> **Portée (12/11/2026)** : Shorts EN à voix seulement (format en réserve, ép. 34). Les mentions de la voix Chatterbox sont dépassées (voix = Gemini TTS Kore). Pour un film d'animation sans voix : skill `film-canvas`.
+
 Lire d'abord `production/chaine.md` (profil de la chaîne, voix, règles, interdits).
 
 Règles tirées de trois dépôts MIT, lus le 20/10/2026 et adaptés au projet :

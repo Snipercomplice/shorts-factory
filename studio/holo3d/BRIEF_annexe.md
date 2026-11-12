@@ -11,7 +11,7 @@ qui a survécu à un verdict de h. Brief : [BRIEF.md](BRIEF.md).
 | `studio/holo3d/README.md` | **Reste la référence technique** (DSL, cadrages). Pas archivé. |
 | `plans/reprise_episodes_2026-10-28.md` | Archivé : partie « images FLUX » dépassée ; structure et fin reprises. |
 | `recherche/mise_en_scene_2026-10-29.md`, `tri_motion_11outils_DBQ_2026-10-29.md`, `viralite_recherche_2026-10-28.md`, `ecriture_orale_2026-10-28.md` | Restent des notes de recherche (le « pourquoi »), plus des consignes. |
-| `lecons.md` | Reste à lire ; les leçons dépassées sont barrées avec renvoi au brief. |
+| `lecons.md` (scindé le 12/11 : `lecons_actives.md` + `lecons_archive.md`) | Reste à lire ; les leçons dépassées sont barrées avec renvoi au brief. |
 
 ## B. Contradictions tranchées
 | # | Sujet | Positions en conflit | Tranché | Source de la décision |

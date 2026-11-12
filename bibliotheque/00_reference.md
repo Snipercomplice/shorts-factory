@@ -8,7 +8,10 @@
 | [Benchmark : dépôts GitHub et chaînes monétisées](../docs/chaine_fr/benchmark_depots_chaines_2026-11-01.md) | projet « chaîne FR » : ce que font les dépôts de production vidéo (MoneyPrinterTurbo, OpenMontage, HyperFrames…) et les chaînes sans visage monétisées ; 6 briques et 8 contrôles ajoutés à la carte ; règle YouTube du 13/7/2026 sur les personas IA « expert » (1/11) |
 | Copies lisibles dans l'app : [carte des checkpoints](/mnt/project-files/checkpoints_qualite_2026-11-01.md), [benchmark](/mnt/project-files/benchmark_depots_chaines_2026-11-01.md) | mêmes textes que les deux lignes ci-dessus ; le dépôt fait foi |
 | [Kit de démarrage de la chaîne FR](../docs/chaine_fr/DEMARRAGE.md) | projet séparé « chaîne FR » (vidéos longues) : décisions de h, leçons qui se transfèrent, ce qu'il ne faut pas importer, outils (1/11) |
-| [lecons.md](/mnt/project-files/lecons.md) | erreurs à ne pas refaire ; **à lire en entier au début de chaque fil** |
+| [lecons_actives.md](/mnt/project-files/lecons_actives.md) | règles en vigueur (≤ 8 Ko), **lues au début de chaque fil** |
+| [lecons.md](/mnt/project-files/lecons.md) | renvoi (scindé le 12/11) vers les deux fichiers ci-dessus |
+| [lecons_archive.md](/mnt/project-files/lecons_archive.md) | historique intégral des leçons (19/10 → 12/11), consulté par grep, jamais lu en entier |
+| [Restructuration du contexte (12/11)](../docs/restructuration_contexte_2026-11-12.md) | où est passée chaque leçon, coût du démarrage avant/après, gestes de h |
 | [Vue d'ensemble](/mnt/project-files/strategie/vue_ensemble_2026-11-01.md) | ce qui marche, ce qui ne marche pas, ce qu'on ignore, avec le niveau de preuve ; point de départ de toute recherche ou décision (1/11) |
 | [journal.md](/mnt/project-files/journal.md) | détail chronologique de tout le projet ; lire la fin (`tail`), `grep` pour un sujet ancien |
 | [Brief unique v2.4](/mnt/project-files/plans/brief_episode_complet.md) (copie dépôt [studio/holo3d/BRIEF.md](../studio/holo3d/BRIEF.md)) | règle de production d'un épisode de bout en bout ; gagne sur tout autre document |
