@@ -192,3 +192,20 @@ son chemin, notre bouton en `BUD`. Chaque plan est une vue de ce lieu, `view(V)`
 - **Son** : `son.py` (boîte à musique, pizzicati, nappes, bruitages ; tout synthétisé, aucune licence), puis
   `tools/export.sh` (−14 LUFS, fichiers par plateforme).
 - Film : 19 s, `window.SHOTS = [0, 3.9, 6.9, 10.0, 13.5, 19.0]`. Sorties : `/mnt/project-files/videos/jasmin/final/`.
+
+### Passe de réalisation finale (retour de h du 12/11 09:51)
+
+Contrôle systématique : l'image juste avant et juste après chaque coupe, côte à côte (`--frames 3.866,3.9,…`).
+
+- **1→2** : le plan 2 commence exactement dans le cadrage du plan 1 (`V1`), avec le même fond flou ; la mise au point
+  se fait sur le jardin pendant que la caméra recule (`blurOver`), alors qu'il renonce. Même bouton, même pose.
+- **2→3** : le plan 2 finit dans le cadrage du plan 3 (`V3G`), le fond redevient flou ; la tige, les feuilles
+  (`ourStem`) et le premier pétale décollé sont les mêmes de part et d'autre.
+- **3→4** : le plan 4 part du cadrage du plan 3 et recule ; la silhouette aperçue au fond devient le papillon qui
+  approche (même position, même taille, silhouette qui s'éclaire).
+- **4→5** : la caméra avance vers l'arche quand il s'élance, fondu enchaîné de 0,35 s sur le plan 5 (l'arche vue de près).
+- **Plan 5** : lune réduite (×0,74, halo plus faible), bouquets plus lumineux, notre fleur plus grande ; à la fin la
+  caméra s'approche des bouquets.
+- **Accroche** (0,1 à 2,6 s) : « Why won't this flower open? ». **Carton** : « Worth the wait. » puis « Send this to
+  someone worth waiting for. ».
+- Les grandes feuilles du premier plan (`WL`) sont les mêmes objets du monde dans les plans 1 à 4.
