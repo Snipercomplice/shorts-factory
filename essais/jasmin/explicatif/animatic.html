@@ -1,0 +1,266 @@
+<!doctype html>
+<!-- Jasmin explicatif « Why does jasmine wait for night? » : ANIMATIC de préproduction (skill film-canvas, phase 1).
+     Aplats volontairement simples : il juge l'histoire, la géographie, les raccords et le timing, pas le dessin.
+     La production reprendra le dessin du Reel narratif (hero(), moth(), nuit.js de essais/jasmin/cartoon/film.html).
+     Rendu : node tools/rendu_html.mjs essais/jasmin/explicatif/animatic.html animatic.mp4 --fps 12
+     Images : ... --frames 0.5,4.9,8.5 --out dossier/
+     Le canvas fait 540×960 ; tout est dessiné en coordonnées 1080×1920 (mettre width="1080" height="1920" pour la pleine taille).
+     window.draw(t) est une fonction pure du temps. window.DUR, window.SHOTS, window.COUPES. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="540" height="960"></canvas>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const K = cv.width / 1080, TAU = Math.PI * 2;
+window.DUR = 22.0;
+window.SHOTS = [0, 2.8, 7.0, 13.2, 17.4, 22.0];      // P1 abeille | P2 horloge + éclosion + recul | P3-P4 plan large (couleurs, parfum) | P5 papillon | P6 récompense
+window.COUPES = [13.2, 17.4];                        // seules coupes franches ; 2.8 et 7.0 sont des changements de temps dans un même plan continu
+
+// ---------- outils ----------
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const outB = x => { x = cl(x); const s = 1.7, y = x - 1; return 1 + (s + 1) * y * y * y + s * y * y; };
+const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const rgb = (c, al = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${al})`;
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const curve = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], ss(pts[i - 1][0], pts[i][0], x)); return pts[pts.length - 1][1]; };
+
+// ---------- monde (carte spatiale : carte.html) ----------
+// x croît vers la droite (sous le vent), y vers le bas. Horizon y = 1230. Le vent souffle de gauche à droite pendant tout le film.
+const F = [300, 1180];                    // NOTRE jasmin (fleur vedette), tiers gauche du jardin
+const BUSH = [[205, 1250], [395, 1215], [250, 1110], [430, 1320], [160, 1360], [360, 1090]];   // autres boutons du même buisson
+const COLOR_FL = [[600, 1330, [214, 52, 64], 0], [760, 1270, [246, 196, 48], 1], [900, 1360, [232, 110, 170], 2], [690, 1430, [244, 128, 40], 3]];   // fleurs de couleur (rouge, jaune, rose, orange)
+const MOTH0 = [1500, 1290];               // le papillon de nuit dort sur une feuille, loin sous le vent (hors du plan large)
+const HZ = 1230;
+
+// heure du jardin (h), lumière (1 = jour, 0 = nuit noire)
+const HOUR = t => curve([[0, 14], [3.0, 14], [4.7, 19], [7.0, 19.4], [10, 21], [22, 22]], t);
+const LIGHT = t => curve([[0, 1], [3.0, 1], [4.7, 0.55], [7.2, 0.3], [9.4, 0.1], [22, 0.1]], t);
+
+// caméra : centre du monde visé + échelle ; écran = (monde - centre) * s + (540, 960)
+const CLOSE = [F[0] + 35, F[1] - 30, 3.6];
+const WIDE = [540, 1080, 1.0];
+function cam(t) {
+  if (t < 5.6) return [CLOSE[0], CLOSE[1] + 6 * Math.sin(t * 0.8), CLOSE[2] * (1 + 0.012 * t)];
+  if (t < 7.0) { const k = ss(5.6, 7.0, t); return [lerp(CLOSE[0], WIDE[0], k), lerp(CLOSE[1], WIDE[1], k), Math.exp(lerp(Math.log(CLOSE[2] * 1.067), Math.log(WIDE[2]), k))]; }
+  if (t < 13.2) { const k = ss(9.8, 13.2, t); return [WIDE[0] + 90 * k, WIDE[1] - 20 * k, WIDE[2] * (1 + 0.008 * (t - 7) + 0.06 * k)]; }   // P4 : la caméra accompagne le ruban vers la droite
+  if (t < 17.4) { const m = mothPos(t); return [lerp(MOTH0[0] - 40, m[0] - 120, ss(14.2, 15.4, t)), lerp(MOTH0[1] - 60, m[1] - 40, ss(14.2, 15.4, t)), 2.2]; }
+  return [CLOSE[0], CLOSE[1], CLOSE[2] * (1 + 0.01 * (t - 17.4))];
+}
+const scr = (C, p) => [(p[0] - C[0]) * C[2] + 540, (p[1] - C[1]) * C[2] + 960];
+
+// ---------- palette du temps ----------
+function skyCols(t) {
+  const L = LIGHT(t);
+  const day = [[150, 196, 230], [236, 214, 170]], dusk = [[96, 70, 130], [236, 132, 96]], night = [[10, 18, 40], [28, 44, 80]];
+  const k1 = cl((1 - L) / 0.45), k2 = cl((0.55 - L) / 0.45);
+  const top = L > 0.55 ? mix(day[0], dusk[0], k1) : mix(dusk[0], night[0], k2);
+  const bot = L > 0.55 ? mix(day[1], dusk[1], k1) : mix(dusk[1], night[1], k2);
+  return [top, bot];
+}
+// une couleur de jour assombrie par la nuit : le rouge s'éteint le premier, le blanc le dernier
+function dim(c, t, delay = 0, keep = 0) {
+  const L = cl(LIGHT(t - delay)), nt = [22, 30, 48];
+  return mix(nt, c, lerp(keep, 1, Math.pow(L, 0.8)));
+}
+
+// ---------- dessin ----------
+function sky(t) {
+  const [a, b] = skyCols(t), gr = g.createLinearGradient(0, 0, 0, 1920);
+  gr.addColorStop(0, rgb(a)); gr.addColorStop(0.62, rgb(b)); gr.addColorStop(1, rgb(b));
+  g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  // soleil puis lune, au même endroit du ciel (au-dessus du bout du jardin, x monde 860) ; parallaxe faible : ils sont très loin
+  const C = cam(t), SX = 540 + (860 - C[0]) * 0.35 + 180;
+  const sy = curve([[0, 470], [3.0, 500], [4.7, 1000], [5.6, 1250]], t), sa = cl(LIGHT(t) * 1.8 - 0.4);
+  if (sa > 0 && t < 7) { g.fillStyle = `rgba(255,236,190,${sa})`; g.beginPath(); g.arc(SX, sy, 70, 0, TAU); g.fill(); }
+  const n = cl((0.35 - LIGHT(t)) / 0.25);
+  if (n > 0) {
+    for (let i = 0; i < 70; i++) { const x = rnd(i) * 1080, y = rnd(i + 99) * 900; const tw = 0.6 + 0.4 * Math.sin(t * 3 + i); g.fillStyle = `rgba(230,236,255,${n * tw * 0.8})`; g.fillRect(x, y, 3, 3); }
+    const my = lerp(1000, 520, ss(6.5, 11, t));
+    g.fillStyle = `rgba(244,238,214,${n})`; g.beginPath(); g.arc(SX, my, 54, 0, TAU); g.fill();
+  }
+}
+function ground(t, C) {
+  // ligne d'arbres lointains (parallaxe 0,4) puis pelouse
+  const P = 0.4, s = lerp(1, C[2], P);
+  g.fillStyle = rgb(dim([70, 110, 80], t, 0, 0.25));
+  g.beginPath(); g.moveTo(0, 1920);
+  for (let x = -200; x <= 2400; x += 40) { const wx = x, h = 120 + 70 * Math.sin(x * 0.013) + 40 * Math.sin(x * 0.041); const p = [(wx - C[0]) * s + 540, (HZ - h - C[1]) * s + 960]; g.lineTo(p[0], p[1]); }
+  g.lineTo(1080 + 2000, 1920); g.closePath(); g.fill();
+  const p0 = scr(C, [0, HZ]);
+  const gr = g.createLinearGradient(0, p0[1], 0, 1920);
+  gr.addColorStop(0, rgb(dim([110, 160, 90], t, 0, 0.2))); gr.addColorStop(1, rgb(dim([60, 110, 60], t, 0, 0.2)));
+  g.fillStyle = gr; g.fillRect(0, Math.max(0, p0[1]), 1080, 1920);
+}
+const wind = t => Math.sin(t * 1.3) * 0.06 + 0.05;          // les tiges penchent toutes vers la droite : le sens du vent
+function stem(C, base, top, t, col) {
+  const a = scr(C, base), b = scr(C, top), w = wind(t) * 60 * C[2];
+  g.strokeStyle = rgb(col); g.lineWidth = 5 * C[2]; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(a[0] + w * 0.3, (a[1] + b[1]) / 2, b[0] + w, b[1]); g.stroke();
+  return [b[0] + w, b[1]];
+}
+function leafAt(C, p, ang, len, col) {
+  const q = scr(C, p); g.save(); g.translate(q[0], q[1]); g.rotate(ang); g.fillStyle = rgb(col);
+  g.beginPath(); g.ellipse(len * C[2] * 0.5, 0, len * C[2] * 0.5, len * C[2] * 0.18, 0, 0, TAU); g.fill(); g.restore();
+}
+// jasmin : 7 pétales ; open = 0 (bouton torsadé) → 1 (fleur étoilée), r = rayon monde
+function jasmine(q, r, open, t, glow, push = 0) {
+  const n = 7, col = [246, 248, 252];
+  if (glow > 0.01) { const gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * 2.6); gr.addColorStop(0, `rgba(240,244,255,${0.35 * glow})`); gr.addColorStop(1, 'rgba(240,244,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(q[0], q[1], r * 2.6, 0, TAU); g.fill(); }
+  for (let i = 0; i < n; i++) {
+    const o = outB(cl(open * 1.35 - i * 0.05));                    // pétales décalés : chacun s'ouvre un peu après l'autre
+    const aOpen = -Math.PI / 2 + i * TAU / n + (rnd(i) - 0.5) * 0.3, aShut = -Math.PI / 2 + (i - 3) * 0.06 + push;
+    const a = lerp(aShut, aOpen, o), L = lerp(r * 1.05, r * (0.95 + 0.15 * rnd(i + 4)), o), W = lerp(r * 0.3, r * 0.36, o);
+    g.save(); g.translate(q[0], q[1] + lerp(r * 0.55, 0, o)); g.rotate(a);
+    g.fillStyle = rgb(mix([226, 196, 206], col, o)); g.strokeStyle = 'rgba(150,150,170,0.5)'; g.lineWidth = 1.5;
+    g.beginPath(); g.ellipse(L * 0.55, 0, L * 0.55, W, 0, 0, TAU); g.fill(); g.stroke(); g.restore();
+  }
+  if (open > 0.6) { g.fillStyle = `rgba(236,214,140,${(open - 0.6) * 2.5})`; g.beginPath(); g.arc(q[0], q[1], r * 0.12, 0, TAU); g.fill(); }
+}
+function bush(t, C) {
+  const lc = dim([52, 104, 64], t, 0, 0.35);
+  for (let i = 0; i < 14; i++) leafAt(C, [F[0] - 160 + rnd(i) * 320, F[1] + 40 + rnd(i + 20) * 230], -0.8 + rnd(i + 40) * -1.6, 70 + 30 * rnd(i + 3), lc);
+  // les autres boutons du buisson : fermés jusqu'à la récompense, puis ils s'ouvrent en cascade
+  BUSH.forEach((b, i) => {
+    const tip = stem(C, [b[0], b[1] + 90], b, t, lc);
+    const o = ss(18.6 + i * 0.28, 19.4 + i * 0.28, t);
+    jasmine(tip, 34 * lerp(1, C[2], 0.55), o, t, 0.6 * o * cl(1 - LIGHT(t)));
+  });
+}
+function bee(q, s, t) {                                                     // abeille : aplat jaune rayé, ailes qui battent
+  g.save(); g.translate(q[0], q[1]); g.scale(s, s);
+  const fl = Math.sin(t * 60) * 0.5 + 0.5;
+  g.fillStyle = 'rgba(235,245,255,0.7)'; g.beginPath(); g.ellipse(-6, -26, 22, 10 + fl * 6, -0.5, 0, TAU); g.fill(); g.beginPath(); g.ellipse(12, -24, 20, 9 + fl * 6, 0.5, 0, TAU); g.fill();
+  g.fillStyle = '#f2c22e'; g.beginPath(); g.ellipse(0, 0, 34, 22, 0, 0, TAU); g.fill();
+  g.fillStyle = '#2a2018'; [-12, 4].forEach(x => g.fillRect(x, -20, 8, 40)); g.beginPath(); g.arc(-34, -2, 13, 0, TAU); g.fill();
+  g.restore();
+}
+function moth(q, s, t, flap, dir = -1, ant = 0, prob = 0) {               // papillon de nuit : corps crème, ailes rondes, antennes plumeuses
+  g.save(); g.translate(q[0], q[1]); g.scale(s * dir, s);
+  const f = flap ? 0.25 + 0.75 * Math.abs(Math.sin(t * 22)) : 0.15;
+  g.fillStyle = '#d8cdb4';
+  g.beginPath(); g.ellipse(14, -10, 46, 30 * f + 8, -0.5, 0, TAU); g.fill();
+  g.beginPath(); g.ellipse(18, 6, 34, 22 * f + 6, 0.5, 0, TAU); g.fill();
+  g.fillStyle = '#efe6d0'; g.beginPath(); g.ellipse(0, 0, 34, 14, 0, 0, TAU); g.fill();
+  g.beginPath(); g.arc(-34, -2, 13, 0, TAU); g.fill();
+  g.fillStyle = '#1b1b22'; g.beginPath(); g.arc(-40, -5, 4, 0, TAU); g.fill();
+  // antennes : elles frémissent quand l'odeur arrive (ant 0→1)
+  g.strokeStyle = '#efe6d0'; g.lineWidth = 3;
+  [-1, 1].forEach(k => { const w = Math.sin(t * 40 + k) * 0.18 * ant; g.save(); g.translate(-40, -12); g.rotate(-1.9 + k * 0.25 + w - ant * 0.25);
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(46, 0); g.stroke(); for (let j = 8; j < 46; j += 6) { g.beginPath(); g.moveTo(j, 0); g.lineTo(j + 4, -7); g.moveTo(j, 0); g.lineTo(j + 4, 7); g.stroke(); } g.restore(); });
+  if (prob > 0) { g.strokeStyle = '#3a3030'; g.lineWidth = 3; g.beginPath(); g.moveTo(-46, 4); g.quadraticCurveTo(-46 - 30 * prob, 10, -46 - 55 * prob, 2 + 10 * (1 - prob)); g.stroke(); }
+  g.restore();
+}
+// trajet du papillon : il dort, l'odeur arrive (13,8 s), il frémit, s'envole et remonte le ruban en zigzag vers la gauche
+function mothPos(t) {
+  const u = cl((t - 14.4) / 3.0);
+  return [lerp(MOTH0[0], 1000, u), MOTH0[1] - 120 * Math.sin(u * Math.PI * 0.9) + 70 * Math.sin(u * 15) * (1 - u * 0.4) * ss(14.4, 14.8, t)];
+}
+// rubans de parfum : ils partent de la fleur ouverte à 9,8 s et voyagent sous le vent à 300 px/s (monde)
+const SCENT0 = 9.8, SV = 300;
+function scent(t, C, alpha = 1) {
+  if (t < SCENT0) return;
+  const front = (t - SCENT0) * SV;
+  for (let k = 0; k < 4; k++) for (let d = 0; d < Math.min(front, 2100); d += 18) {
+    const age = (front - d) / SV, spread = 8 + d * 0.06;
+    const wx = F[0] + 20 + d, wy = F[1] - 30 + d * 0.1 + Math.sin(d * 0.012 + t * 1.6 + k * 1.7) * spread + (k - 1.5) * spread * 0.5;
+    const p = scr(C, [wx, wy]); if (p[0] < -40 || p[0] > 1120) continue;
+    const a = alpha * cl(age * 2) * (0.85 - 0.35 * cl(d / 2100)) * (d % 36 === 0 ? 1 : 0.6);
+    g.fillStyle = `rgba(248,230,170,${a})`; g.beginPath(); g.arc(p[0], p[1], (4.5 + 3 * cl(d / 600)) * Math.max(1.4, C[2] * 0.8), 0, TAU); g.fill();
+  }
+}
+// ---------- habillage schématique (trait ivoire, un seul langage) ----------
+const INK = 'rgba(244,241,234,';
+function clock(t, x, y, R, al) {
+  if (al < 0.01) return; const h = HOUR(t);
+  g.save(); g.globalAlpha = al; g.strokeStyle = INK + '0.95)'; g.lineWidth = 6;
+  g.fillStyle = 'rgba(14,22,33,0.35)'; g.beginPath(); g.arc(x, y, R, 0, TAU); g.fill(); g.stroke();
+  for (let i = 0; i < 12; i++) { const a = i * TAU / 12; g.beginPath(); g.moveTo(x + Math.cos(a) * R * 0.82, y + Math.sin(a) * R * 0.82); g.lineTo(x + Math.cos(a) * R * 0.95, y + Math.sin(a) * R * 0.95); g.stroke(); }
+  const ah = (h % 12) / 12 * TAU - Math.PI / 2, am = (h % 1) * TAU - Math.PI / 2;
+  g.lineWidth = 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ah) * R * 0.5, y + Math.sin(ah) * R * 0.5); g.stroke();
+  g.lineWidth = 5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(am) * R * 0.78, y + Math.sin(am) * R * 0.78); g.stroke();
+  g.font = '600 40px Inter, DejaVu Sans, sans-serif'; g.textAlign = 'center'; g.fillStyle = INK + '1)';
+  const hh = Math.floor(h), lab = (hh > 12 ? hh - 12 : hh) + ' PM'; g.fillText(lab, x, y + R + 52);
+  g.restore();
+}
+function gauge(t, x, y0, y1, al) {                                          // jauge de lumière : soleil en haut, lune en bas
+  if (al < 0.01) return; g.save(); g.globalAlpha = al; g.strokeStyle = INK + '0.9)'; g.lineWidth = 5;
+  g.beginPath(); g.roundRect(x - 18, y0, 36, y1 - y0, 18); g.stroke();
+  const lv = LIGHT(t), yy = lerp(y1, y0, lv);
+  g.fillStyle = INK + '0.8)'; g.beginPath(); g.roundRect(x - 10, yy, 20, y1 - yy - 8, 10); g.fill();
+  g.beginPath(); g.arc(x, y0 - 48, 20, 0, TAU); g.stroke(); for (let i = 0; i < 8; i++) { const a = i * TAU / 8; g.beginPath(); g.moveTo(x + Math.cos(a) * 28, y0 - 48 + Math.sin(a) * 28); g.lineTo(x + Math.cos(a) * 38, y0 - 48 + Math.sin(a) * 38); g.stroke(); }
+  g.beginPath(); g.arc(x, y1 + 50, 22, 0.6, TAU - 0.6 + 0.0); g.stroke();
+  g.restore();
+}
+function zigTrail(t, C) {                                                   // trace du vol en pointillés : le zigzag qui remonte l'odeur
+  if (t < 14.4) return; g.save(); g.strokeStyle = INK + '0.7)'; g.lineWidth = 4; g.setLineDash([10, 14]); g.beginPath();
+  for (let tt = 14.4; tt <= t; tt += 0.03) { const p = scr(C, mothPos(tt)); tt === 14.4 ? g.moveTo(p[0], p[1]) : g.lineTo(p[0], p[1]); }
+  g.stroke(); g.restore();
+}
+function caption(txt, t, a, b, y = 330, size = 70) {                       // texte : bandeau haut, hors du cinquième bas
+  const al = ss(a, a + 0.25, t) * (1 - ss(b - 0.25, b, t)); if (al < 0.01) return;
+  g.save(); g.globalAlpha = al; g.font = `800 ${size}px Inter, DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round';
+  txt.split('\n').forEach((l, i) => { g.lineWidth = 14; g.strokeStyle = 'rgba(10,16,30,0.85)'; g.strokeText(l, 540, y + i * size * 1.15); g.fillStyle = '#F4F1EA'; g.fillText(l, 540, y + i * size * 1.15); });
+  g.restore();
+}
+
+// ---------- état de la fleur vedette ----------
+function budTip(t, C) { const q = scr(C, F); return [q[0] + wind(t) * 60 * C[2] + 10, q[1] - 0.5 * 62 * C[2] - 30]; }
+const OPEN = t => ss(4.7, 5.6, t);                                          // éclosion : vers 19 h (Sanchez 2010 ; Yu 2017)
+function heroFlower(t, C) {
+  const lc = dim([52, 104, 64], t, 0, 0.35);
+  leafAt(C, [F[0] - 10, F[1] + 120], -2.5, 120, lc); leafAt(C, [F[0] + 10, F[1] + 160], -0.5, 110, lc);
+  const tip = stem(C, [F[0], F[1] + 260], F, t, lc);
+  // l'abeille pousse le bouton : il plie et revient (ressort)
+  const hit = t > 0.9 && t < 2.2 ? Math.exp(-4 * (t - 1.15)) * Math.sin((t - 1.15) * 14) * cl((t - 0.9) * 8) * 0.35 : 0;
+  jasmine([tip[0], tip[1]], 62 * C[2], OPEN(t), t, OPEN(t) * cl(1.1 - LIGHT(t)), hit);
+}
+
+window.draw = function (t) {
+  g.setTransform(K, 0, 0, K, 0, 0);
+  const C = cam(t);
+  sky(t); ground(t, C);
+  // fleurs de couleur (plan large) : elles s'éteignent l'une après l'autre quand la lumière tombe, le rouge d'abord
+  COLOR_FL.forEach(([x, y, c, i]) => {
+    const lc = dim([60, 110, 66], t, 0, 0.3); const tip = stem(C, [x, y + 120], [x, y], t, lc);
+    const col = dim(c, t, [0, 1.6, 0.8, 0.4][i], 0.08), r = 36 * C[2];
+    for (let k = 0; k < 8; k++) { const a = k * TAU / 8; g.fillStyle = rgb(col); g.beginPath(); g.ellipse(tip[0] + Math.cos(a) * r * 0.6, tip[1] + Math.sin(a) * r * 0.6, r * 0.5, r * 0.28, a, 0, TAU); g.fill(); }
+    g.fillStyle = rgb(dim([90, 60, 30], t, 0, 0.1)); g.beginPath(); g.arc(tip[0], tip[1], r * 0.3, 0, TAU); g.fill();
+  });
+  // feuille où dort le papillon, loin à droite
+  leafAt(C, [MOTH0[0] + 60, MOTH0[1] + 30], 3.0, 150, dim([52, 96, 64], t, 0, 0.35));
+  leafAt(C, [MOTH0[0] + 120, MOTH0[1] + 120], 3.6, 170, dim([46, 86, 58], t, 0, 0.35));
+  bush(t, C); heroFlower(t, C);
+  scent(t, C, t < 17.4 ? 1 : 0.2);
+  // abeille (P1) : arrive, pousse deux fois le bouton fermé, rebondit, repart à gauche
+  if (t < 3.2) {
+    const tip = budTip(t, C);
+    const bx = t < 0.9 ? lerp(tip[0] + 150, tip[0] + 40, ss(0, 0.9, t)) : t < 2.2 ? tip[0] + 40 + 50 * Math.abs(Math.sin((t - 0.9) * 5)) : lerp(tip[0] + 110, -200, ss(2.2, 3.1, t));
+    const by = tip[1] - 20 + 12 * Math.sin(t * 9) - (t > 2.2 ? (t - 2.2) * 300 : 0);
+    bee([bx, by], 1.6, t);
+  }
+  // papillon de nuit
+  if (t >= 13.2 && t < 17.4) {
+    const ant = ss(13.8, 14.0, t), p = scr(C, mothPos(t));
+    zigTrail(t, C); moth(p, 0.9 * C[2], t, t > 14.3, 1, ant);
+  }
+  if (t >= 17.4) {                                                          // P6 : il arrive par la droite, se pose au bord de la fleur, boit
+    const fl = scr(C, F), u = ss(17.4, 18.4, t);
+    const p = [lerp(1200, fl[0] + 175, u), lerp(fl[1] - 260, fl[1] - 20, u) + 10 * Math.sin(t * 6) * (1 - ss(18.4, 18.8, t))];
+    moth(p, 1.7, t, t < 18.6, 1, 0.3, ss(18.5, 19.0, t));
+  }
+  // schémas
+  clock(t, 230, 640, 105, ss(0.2, 0.6, t) * (1 - ss(5.8, 6.3, t)));
+  gauge(t, 990, 700, 1150, ss(7.0, 7.4, t) * (1 - ss(9.8, 10.2, t)));
+  // texte (anglais, ≤ 6 mots par carton)
+  caption('Closed all afternoon.', t, -1, 2.9);
+  caption('Opens at 7 PM.', t, 4.6, 6.0);
+  caption('So who is it for?', t, 6.0, 7.3);
+  caption('In the dark,\nwhite stays visible.', t, 7.3, 9.8);
+  caption('Then it releases\nits scent.', t, 9.9, 13.1);
+  caption('Each flower opens\nfor one night only.', t, 19.4, 22.0, 300, 64);
+  // fondu au noir 0,15 s à la toute fin (boucle)
+  if (t > 21.85) { g.fillStyle = `rgba(0,0,0,${ss(21.85, 22, t)})`; g.fillRect(0, 0, 1080, 1920); }
+};
+window.draw(0);
+</script></body></html>

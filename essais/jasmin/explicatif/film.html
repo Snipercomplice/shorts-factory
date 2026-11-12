@@ -1,0 +1,258 @@
+<!doctype html>
+<!-- Jasmin explicatif « Why does jasmine wait for night? » : FILM (production, skill film-canvas phase 3, GO de h le 12/11 14:00).
+     Histoire, plans et timing verrouillés par l'animatic (animatic.html, PREPRODUCTION.md). Dessin, lumière et jardin = Reel narratif (commun.js).
+     P1 0-2,8 s      gros plan, après-midi : une abeille pousse deux fois le bouton fermé, il plie et revient ; elle renonce
+     P2 2,8-7,0 s    même cadrage : l'horloge tourne 2 → 7 PM, le soleil passe derrière les arbres, le jasmin s'ouvre ; recul continu jusqu'au plan large
+     P3 7,0-9,8 s    plan large : la lumière tombe (jauge), les fleurs de couleur s'éteignent une à une, le jasmin reste blanc
+     P4 9,8-13,2 s   même plan large : un ruban de parfum naît de la fleur et part avec le vent vers la droite ; la caméra l'accompagne
+     P5 13,2-17,4 s  coupe : le ruban entre à gauche et atteint un papillon de nuit endormi ; il s'éveille et le remonte en zigzag
+     P6 17,4-22 s    coupe : gros plan de P1, la fleur ouverte ; il entre par la droite, boit ; les autres boutons s'ouvrent ; carton final
+     Rendu : node tools/rendu_html.mjs essais/jasmin/explicatif/film.html muet.mp4 --fps 30   (images : --frames 0.5,5 --out dossier/)
+     window.draw(t) fonction pure du temps ; window.DUR, window.SHOTS, window.COUPES. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../style_nuit/nuit.js"></script>
+<script src="commun.js"></script>
+<script>
+// Version voix (h 12/11 18:28) : l'histoire garde son temps propre t (celui de l'animatic validé, de -1,2 à 22 s) ;
+// WARP le cale sur la voix Kore (voix/voix_cale.wav) : chaque temps commence sur sa phrase. Les cartons suivent la voix (temps film).
+const WK = [[0, -1.2], [3.8, 1.34], [4.9, 2.9], [7.25, 4.75], [9.9, 7.0], [14.5, 9.8], [17.85, 13.2], [22.15, 17.4], [26.8, 22.0]];   // [film, histoire]
+const WARP = tf => { let i = 0; while (i < WK.length - 2 && tf >= WK[i + 1][0]) i++; const [a0, b0] = WK[i], [a1, b1] = WK[i + 1]; return b0 + (b1 - b0) * (tf - a0) / (a1 - a0); };
+window.DUR = 26.8;
+window.SHOTS = [0, 4.9, 9.9, 17.85, 22.15, 26.8];
+window.COUPES = [17.85, 22.15];
+VIG = [[0, 0.2], [4, 0.24], [7, 0.32], [10, 0.4], [17, 0.42], [22, 0.44]];
+BLOOM = [[0, 0.1], [4, 0.14], [7, 0.3], [10, 0.55], [17, 0.6], [22, 0.68]];
+
+// ================= temps du jardin (global, jamais par plan : aucune marche aux coupes) =================
+const HOUR = t => curve([[0, 14], [2.9, 14.15], [4.7, 19], [7, 19.3], [22, 21]], t);
+function SKY(t) {
+  const sp = ss(2.9, 4.7, t);
+  return { sunX: 700 + 20 * sp, sunY: lerp(560, 1265, sp), k: ss(4.4, 6.2, t), n: 0.85 * ss(6.0, 9.6, t), t, moon: cl((t - 5.6) / 1.8), mw: 1 - 0.5 * ss(17.6, 18.4, t) };
+}
+const DN = t => cl(lerp(0, 0.62, ss(2.9, 4.7, t)) + 0.3 * ss(4.7, 8, t));          // jour → nuit pour le dessin des fleurs et du papillon
+const LIGHT = t => curve([[0, 1], [2.9, 1], [4.7, 0.6], [6.2, 0.38], [9.6, 0.08], [22, 0.08]], t);   // ce que montre la jauge
+
+// ================= caméra : V = [x écran de BUD, y écran de BUD, zoom] =================
+const VC = [470, 1330, 1.25], VW = [230, 1430, 0.75], VG = [-40, 1405, 0.82];
+const lz = (A, B, x) => [lerp(A[0], B[0], x), lerp(A[1], B[1], x), Math.exp(lerp(Math.log(A[2]), Math.log(B[2]), x))];
+const MW0 = [1890, 1212];                                                             // le papillon dort en haut du grand massif de droite
+function mothW(t) {                                                                    // trajet du papillon (monde) : il remonte le ruban en zigzag
+  const u = cl((t - 14.75) / 2.65), x = lerp(MW0[0], 1270, u * (0.85 + 0.15 * u));
+  const up = 70 * ss(14.6, 15.0, t);
+  return [x, ribY(x - SRC[0], t) - up + 64 * Math.sin(u * 15) * (1 - 0.55 * u) * ss(14.75, 15.1, t)];
+}
+function cam(t) {
+  if (t < 5.6) return [VC[0], VC[1] + 6 * Math.sin(t * 0.8), VC[2] * (1 + 0.01 * t)];
+  if (t < 7.0) return lz([VC[0], VC[1], VC[2] * 1.056], VW, ss(5.6, 7.0, t));
+  if (t < 9.8) { const u = (t - 7) / 2.8; return [VW[0] + 60 * u, VW[1] - 30 * u, VW[2] * (1 + 0.08 * u)]; }   // version voix : P3 dure 4,6 s, la caméra s'approche lentement
+  if (t < 13.2) return lz([VW[0] + 60, VW[1] - 30, VW[2] * 1.08], VG, ss(9.8, 13.2, t));
+  if (t < 17.4) { let m = [0, 0]; for (let i = 0; i < 16; i++) { const q = mothW(Math.max(13.2, t - 0.15 - i * 0.05)); m[0] += q[0] / 16; m[1] += q[1] / 16; }   // la caméra suit la moyenne du vol : le zigzag reste au papillon
+    const Z = 1.6;
+    const tx = lerp(MW0[0] - 40, m[0] - 60, ss(14.6, 15.6, t)), ty = lerp(MW0[1] + 10, m[1] + 20, ss(14.6, 15.6, t));
+    return [650 + (BUD[0] - tx) * Z, 1180 + (BUD[1] - ty) * Z, Z]; }
+  return [VC[0], VC[1], VC[2] * (1 + 0.012 * (t - 17.4))];
+}
+const BLUR = t => t < 5.6 ? 1 : t < 7.0 ? 1 - ss(5.6, 6.7, t) : t < 13.2 ? 0 : t < 17.4 ? 0.8 : 1;
+
+// ================= les fleurs de couleur (lit du milieu) : elles s'éteignent avant le blanc =================
+// [x, y, r, sorte, couleur, début et fin de l'extinction] : le rouge d'abord, le jaune en dernier (vision en faible lumière)
+const BED = [[700, 1640, 78, 'rose', '#D8344A', 7.15], [860, 1560, 64, 'daisy', '#F0822A', 7.45], [1010, 1680, 80, 'cosmos', '#E46AA8', 7.75], [1150, 1580, 66, 'daisy', '#F2C230', 8.1],
+  [800, 1790, 86, 'cosmos', '#D45A9A', 7.8], [1180, 1780, 80, 'rose', '#C8303E', 7.25], [960, 1470, 48, 'daisy', '#F2C230', 8.15], [640, 1500, 50, 'rose', '#D8344A', 7.2], [1290, 1680, 64, 'cosmos', '#E46AA8', 7.8]];
+const NIGHTC = [30, 42, 86];
+function colorBed(t) {
+  BED.forEach(([x, y, r, kind, hex, f0], i) => {
+    const fade = ss(f0, f0 + 0.9, t), dusk = 0.3 * ss(3.5, 6.5, t), c0 = mx(hx(hex), [40, 30, 70], dusk), col = mx(c0, NIGHTC, 0.92 * fade), sw = 0.04 * Math.sin(t * 1.3 + i) + 0.05;   // les tiges penchent vers la droite : le vent
+    const stemC = mx(mx(hx('#4E8A50'), hx('#1E3A50'), dusk + 0.5 * fade), NIGHTC, 0.4 * fade);
+    g.strokeStyle = rgb(stemC); g.lineWidth = r * 0.12; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * 0.2, y + r * 3); g.quadraticCurveTo(x - r * 0.3, y + r * 1.4, x + sw * r * 4, y); g.stroke();
+    leaf(x - r * 0.25, y + r * 2.1, 0.9 + sw, r * 1.1, r * 0.38, 0.1, rgb(stemC), rgb(mx(stemC, [200, 230, 180], 0.15 * (1 - fade))), null);
+    leaf(x - r * 0.28, y + r * 2.5, -1.0 + sw, r * 1.0, r * 0.34, -0.1, rgb(stemC), rgb(mx(stemC, [200, 230, 180], 0.12 * (1 - fade))), null);
+    const hx_ = x + sw * r * 4, lit = mx(col, [255, 255, 255], 0.25 * (1 - fade)), dark = mx(col, [10, 10, 30], 0.35);
+    g.save(); g.translate(hx_, y); g.rotate(sw * 1.5);
+    if (kind === 'rose') { for (let k = 0; k < 4; k++) { const rr = r * (1 - k * 0.22); g.fillStyle = rgb(mx(dark, lit, k / 3)); blob(0, -k * r * 0.06, rr, rr * 0.86, i * 9 + k * 3, 9, 0.16, k * 0.7); g.fill(); }
+      g.strokeStyle = rgb(dark, 0.6); g.lineWidth = r * 0.06; g.beginPath(); g.arc(0, -r * 0.15, r * 0.3, 0.3, 4.2); g.stroke(); }
+    else if (kind === 'daisy') { for (let k = 0; k < 12; k++) { g.save(); g.rotate(k * TAU / 12 + i); g.fillStyle = rgb(k % 2 ? lit : col); g.beginPath(); g.ellipse(0, -r * 0.6, r * 0.17, r * 0.48, 0, 0, TAU); g.fill(); g.restore(); }
+      g.fillStyle = rgb(mx(hx('#7A4A1C'), NIGHTC, 0.85 * fade)); g.beginPath(); g.arc(0, 0, r * 0.3, 0, TAU); g.fill(); }
+    else { for (let k = 0; k < 8; k++) { g.save(); g.rotate(k * TAU / 8 + i * 0.4); g.fillStyle = rgb(mx(col, lit, (k % 3) / 3)); g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-r * 0.4, -r * 0.4, -r * 0.3, -r * 1.0, 0, -r); g.bezierCurveTo(r * 0.3, -r * 1.0, r * 0.4, -r * 0.4, 0, 0); g.fill(); g.restore(); }
+      g.fillStyle = rgb(mx(hx('#F2C84A'), NIGHTC, 0.85 * fade)); g.beginPath(); g.arc(0, 0, r * 0.18, 0, TAU); g.fill(); }
+    g.restore();
+  });
+}
+function world(GS) { garden(GS); colorBed(GS.t); }
+function background(V, GS, blurA) {
+  g.save(); view(V); world(GS); g.restore();
+  if (blurA > 0.01) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = blurA; soft(() => { g.save(); view(V); world(GS); g.restore(); }, 9); g.globalAlpha = 1; g.restore(); }
+}
+
+// ================= notre jasmin et son buisson =================
+const SCALE = 380, OPEN0 = 4.75;
+function heroOpen(t) {                                                // l'éclosion vers 19 h (Yu 2017 ; Sanchez 2010) : spirale du Reel narratif, un peu plus vive
+  const st = openState(t - OPEN0, 0.1, 0.11, 0.78); return st;
+}
+const HB = [[0.62, 0.72, 0.65], [1.22, 1.34, 1.0]];                   // poussées de l'abeille : début, relâche, force
+function bend(t) { let b = 0; HB.forEach(([c, r, k]) => { if (t >= r) b += k * sprc(t - r, 3.1, 16); else if (t >= c) b += k * outC((t - c) / (r - c)); }); return b; }
+function heroPose(t) {
+  const st = heroOpen(t), open = cl(st.O.reduce((s, v) => s + cl(v), 0) / NT), b = t < 3 ? bend(t) : 0;
+  const shiver = bump(4.3, 4.75, t, 0.08) * Math.sin(t * 60) * 0.05, sway = 0.025 * Math.sin(t * 1.1) + 0.02 * ss(9.8, 11, t) * Math.sin(t * 1.7);
+  const a = -0.06 - 0.24 * b + shiver + sway + 0.1 * open, ny = BUD[1] - 48 * ss(4.8, 6.4, t);
+  return { st, open, a, nx: BUD[0] + 10, ny, sx: 1 - 0.1 * touch(t), sy: 1 + 0.05 * touch(t) };
+}
+function touch(t) { let v = 0; HB.forEach(([c, r]) => { v = Math.max(v, ss(c - 0.01, c + 0.02, t) * (1 - ss(r, r + 0.05, t))); }); return v; }
+function budPt(P, lx, ly) { const ca = Math.cos(P.a), sa = Math.sin(P.a); return [P.nx + lx * ca - ly * sa, P.ny + lx * sa + ly * ca]; }
+const THROAT = P => budPt(P, 0, -SCALE * 0.22 - SCALE * 0.03);
+// les autres boutons du même buisson : fermés jusqu'à la récompense, puis ils s'ouvrent en cascade
+const BUSH = [[555, 1440, 128, 0.42, 18.75], [180, 1565, 150, -0.48, 19.05], [235, 1335, 104, -0.22, 19.3], [530, 1650, 158, 0.3, 19.55]];
+function bush(t, d) {
+  BUSH.forEach(([x, y, S, tl, t0], i) => {
+    const sw = 0.03 * Math.sin(t * 1.2 + i * 1.7) + 0.02;
+    drawStem(BUD[0] + 40 + (x - BUD[0]) * 0.3, 1900, BUD[0] + (x - BUD[0]) * 0.5, 1760, x - Math.sin(tl) * S * 0.9, y + S * 0.6, x, y + S * 0.1, S * 0.07, S * 0.05, d);
+    stemLeaf(x - Math.sin(tl) * S * 0.5, y + S * 0.9, tl + 1.1 + sw, S * 0.95, S * 0.34, 0.1, d);
+    const st = openState(t - t0, 0, 0.06, 0.55), op = cl((t - t0) / 0.9);
+    if (op > 0) glow(x, y - S * 0.3, S * 2.6, '200,222,255', 0.36 * op);
+    const bu = bump(t0 + 0.1, t0 + 0.75, t, 0.18); if (bu > 0.01) glow(x, y - S * 0.3, S * (2 + 3.5 * cl((t - t0) / 0.8)), '236,242,255', 0.5 * bu);
+    hero(x, y, S, tl + sw + 0.11 * spr(t - t0, 5, 14), st.O, st.CU, d, t, { glow: 1.2 });
+  });
+}
+
+// ================= l'abeille (P1) : même dessin peint que le papillon (dégradés, contour brun, ombre portée) =================
+// Repère local : elle regarde vers la gauche ; la tête touche à x = −60.
+function bee(x, y, sc, rot, t, ps) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc * (1 + 0.15 * (ps.hit || 0))); g.lineJoin = 'round'; g.lineCap = 'round';
+  const dark = '#3A2614', fl = Math.sin(t * TAU * 22);
+  const wing = (ox, a, al) => { g.save(); g.translate(ox, -22); g.rotate(a); g.beginPath(); g.ellipse(14, -26, 20, 34, 0.25, 0, TAU); g.fillStyle = `rgba(236,246,255,${al})`; g.fill(); g.strokeStyle = 'rgba(80,90,120,0.55)'; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = 'rgba(120,130,160,0.35)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(4, -6); g.quadraticCurveTo(10, -30, 22, -52); g.stroke(); g.restore(); };
+  wing(18, -0.5 + 0.55 * fl, 0.45);
+  g.beginPath(); g.moveTo(52, 2); g.lineTo(66, 4); g.lineTo(52, 8); g.fillStyle = dark; g.fill();                                // dard
+  g.beginPath(); g.ellipse(14, 2, 42, 29, 0.08, 0, TAU); let gr = g.createLinearGradient(0, -29, 0, 29); gr.addColorStop(0, '#FFE07A'); gr.addColorStop(0.55, '#F2B636'); gr.addColorStop(1, '#C8862A'); g.fillStyle = gr; g.fill();
+  g.save(); g.beginPath(); g.ellipse(14, 2, 42, 29, 0.08, 0, TAU); g.clip(); g.fillStyle = dark; [6, 26, 44].forEach(sx => { g.beginPath(); g.ellipse(sx, 2, 6, 32, 0.12, 0, TAU); g.fill(); }); g.restore();
+  g.beginPath(); g.ellipse(14, 2, 42, 29, 0.08, 0, TAU); g.strokeStyle = dark; g.lineWidth = 3; g.stroke();
+  for (let i = 0; i < 7; i++) { const a = -2.2 + i * 0.55; g.fillStyle = 'rgba(255,236,170,0.8)'; g.beginPath(); g.arc(-22 + Math.cos(a) * 10, 0 + Math.sin(a) * 14, 7, 0, TAU); g.fill(); }   // collerette duveteuse
+  g.beginPath(); g.arc(-38, -2, 21, 0, TAU); gr = g.createRadialGradient(-44, -9, 3, -38, -2, 22); gr.addColorStop(0, '#6A4A2A'); gr.addColorStop(1, '#2C1C10'); g.fillStyle = gr; g.fill(); g.strokeStyle = dark; g.lineWidth = 2.5; g.stroke();
+  g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(-46, -7, 7.5, 0, TAU); g.fill(); g.fillStyle = '#140C06'; g.beginPath(); g.arc(-47.5 + 2 * (ps.lx || 0), -6.5, 4.5, 0, TAU); g.fill(); g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(-49, -8.5, 1.6, 0, TAU); g.fill();
+  if (ps.frown) { g.strokeStyle = dark; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-54, -16 + 3 * ps.frown); g.lineTo(-40, -14); g.stroke(); }
+  g.strokeStyle = dark; g.lineWidth = 2.6; [[-44, -18, -62, -44 + 6 * (ps.ant || 0)], [-34, -20, -42, -48 + 6 * (ps.ant || 0)]].forEach(a => { g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(a[0] - 6, a[1] - 18, a[2], a[3]); g.stroke(); g.beginPath(); g.arc(a[2], a[3], 3, 0, TAU); g.fillStyle = dark; g.fill(); });
+  g.lineWidth = 3; [[-20, 24, -30, 40], [-2, 28, -8, 44], [14, 28, 12, 44]].forEach(l => { g.beginPath(); g.moveTo(l[0], l[1]); g.quadraticCurveTo(l[0] - 4, l[1] + 10, l[2], l[3]); g.stroke(); });
+  wing(4, -0.2 + 0.6 * fl, 0.6);
+  g.restore();
+}
+const BEESC = 1.55;
+function contactPt(P) { const loc = [SCALE * 0.31, -SCALE * 0.22 - SCALE * 0.6]; const p = budPt(P, loc[0] * P.sx, loc[1] * P.sy); return { x: p[0], y: p[1], ux: Math.cos(P.a - 0.25), uy: Math.sin(P.a - 0.25) }; }
+function beeAt(t, P) {                                                // la tête touche le flanc du bouton pendant une poussée, sinon trajectoire en arcs
+  const c = contactPt(P), R = 60 * BEESC, at = (k) => [c.x + c.ux * (R + k), c.y + c.uy * (R + k)];
+  const inC = HB.find(([a, r]) => t >= a && t < r); if (inC) return at(-6 * touch(t));
+  const P0 = heroPose(0), c0 = contactPt(P0), H = [c0.x + c0.ux * (R + 150), c0.y + c0.uy * (R + 150) - 40];
+  const K = [[-1.2, H[0] + 430, H[1] - 150, 'lin'], [0, H[0] + 60, H[1] - 30, 'out', 40], [0.5, H[0], H[1], 'out', -20], [HB[0][0], c0.x + c0.ux * R, c0.y + c0.uy * R, 'in', -20], [HB[0][1], c0.x + c0.ux * R, c0.y + c0.uy * R, 'lin'],
+    [0.95, H[0] - 10, H[1] + 10, 'out', 30], [1.1, H[0] - 30, H[1] + 4, 's'], [HB[1][0], c0.x + c0.ux * R, c0.y + c0.uy * R, 'in', -25], [HB[1][1], c0.x + c0.ux * R, c0.y + c0.uy * R, 'lin'],
+    [1.6, H[0] + 40, H[1] - 30, 'out', 40], [2.05, H[0] + 20, H[1] - 10, 's'], [2.8, -260, 760, 'in', -160]];
+  return path(K, t);
+}
+
+// ================= le parfum : un ruban qui part avec le vent (gauche → droite) =================
+// Bera 2017 : le linalol monte après l'ouverture des pétales. Le ruban naît à 9,8 s, avance à 360 px/s (monde), s'élargit.
+const SRC = [372, 1366], SCENT0 = 9.8, SV = 360;
+const ribY = (d, t) => SRC[1] - d * 0.098 + 18 * Math.sin(d * 0.004 + t * 0.6);
+function scent(t, alpha) {
+  if (t < SCENT0 || alpha < 0.01) return;
+  const front = (t - SCENT0) * SV;
+  g.save();
+  for (let k = 0; k < 5; k++) for (let d = 6; d < Math.min(front, 2200); d += 14) {
+    const age = (front - d) / SV, spread = 16 + d * 0.075, ph = d * 0.011 - t * 1.4 + k * 1.3;
+    const x = SRC[0] + d + 6 * Math.sin(ph * 0.7 + k), y = ribY(d, t) + Math.sin(ph) * spread * 0.9 + (k - 2) * spread * 0.35;
+    const a = alpha * cl(age * 1.6) * cl((front - d) / 60) * (0.62 - 0.25 * cl(d / 2000)) * (0.55 + 0.45 * Math.sin(d * 0.37 + k * 2.1 + t * 3) ** 2);
+    const r = (3.2 + 3.6 * cl(d / 900) + 1.8 * rnd(k * 1000 + d)) * 1.3;
+    if (a > 0.01) { glow(x, y, r * 4, '248,214,140', a * 0.22); g.fillStyle = `rgba(250,228,168,${a})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  }
+  g.restore();
+}
+
+// ================= habillage (trait ivoire, posé sur l'image, après la finition) =================
+const INK = a => `rgba(244,241,234,${a})`;
+function chalk(fn, al) { if (al < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = al; g.shadowColor = 'rgba(6,10,30,0.55)'; g.shadowBlur = 10; g.strokeStyle = INK(0.95); g.fillStyle = INK(0.95); g.lineCap = 'round'; g.lineJoin = 'round'; fn(); g.restore(); }
+function clock(t, x, y, R) {
+  g.save(); g.shadowBlur = 0; g.fillStyle = 'rgba(14,22,33,0.38)'; g.beginPath(); g.arc(x, y, R + 10, 0, TAU); g.fill(); g.restore();
+  const h = HOUR(t), ah = (h % 12) / 12 * TAU - Math.PI / 2, am = (h % 1) * TAU - Math.PI / 2;
+  g.lineWidth = 6; g.beginPath(); g.arc(x, y, R, 0, TAU); g.stroke();
+  for (let i = 0; i < 12; i++) { const a = i * TAU / 12, r0 = i % 3 ? 0.84 : 0.76; g.lineWidth = i % 3 ? 4 : 6; g.beginPath(); g.moveTo(x + Math.cos(a) * R * r0, y + Math.sin(a) * R * r0); g.lineTo(x + Math.cos(a) * R * 0.94, y + Math.sin(a) * R * 0.94); g.stroke(); }
+  g.lineWidth = 10; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ah) * R * 0.5, y + Math.sin(ah) * R * 0.5); g.stroke();
+  g.lineWidth = 6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(am) * R * 0.78, y + Math.sin(am) * R * 0.78); g.stroke();
+  g.beginPath(); g.arc(x, y, 8, 0, TAU); g.fill();
+  const hh = Math.floor(h + 0.02); g.font = '700 48px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowBlur = 14; g.fillText((hh > 12 ? hh - 12 : hh) + ' PM', x, y + R + 50);
+}
+function gauge(t, x, y0, y1) {
+  const lv_ = LIGHT(t), yy = lerp(y1, y0, lv_);
+  g.lineWidth = 5; g.beginPath(); g.roundRect(x - 20, y0, 40, y1 - y0, 20); g.stroke();
+  g.beginPath(); g.roundRect(x - 10, yy, 20, Math.max(0, y1 - yy - 10), 10); g.fill();
+  g.lineWidth = 4; g.beginPath(); g.arc(x, y0 - 52, 18, 0, TAU); g.stroke(); for (let i = 0; i < 8; i++) { const a = i * TAU / 8; g.beginPath(); g.moveTo(x + Math.cos(a) * 27, y0 - 52 + Math.sin(a) * 27); g.lineTo(x + Math.cos(a) * 36, y0 - 52 + Math.sin(a) * 36); g.stroke(); }
+  g.beginPath(); g.arc(x, y1 + 54, 22, -2.2, 2.2); g.arc(x + 12, y1 + 54, 18, 2.0, -2.0, true); g.closePath(); g.stroke();
+}
+function caption(lines, t, a, b, y = 340, size = 64) {
+  const al = ss(a - 0.06, a + 0.06, t) * (1 - ss(b - 0.08, b, t)); if (al < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `700 ${size}px Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (y > 1000) lines.forEach((l, i) => { const w = g.measureText(l).width + 56, yy = y + i * size * 1.18 - 10 * (1 - al);   // sous-titre bas : bandeau sombre, lisible sur les fleurs blanches
+    g.fillStyle = `rgba(10,14,32,${0.5 * al})`; g.beginPath(); g.roundRect(540 - w / 2, yy - size * 0.72, w, size * 1.44, size * 0.4); g.fill(); });
+  g.shadowColor = 'rgba(8,10,30,0.75)'; g.shadowBlur = 18; g.fillStyle = `rgba(255,255,255,${al})`;
+  lines.forEach((l, i) => g.fillText(l, 540, y + i * size * 1.18 - 10 * (1 - al)));
+  g.restore();
+}
+
+// le perchoir du papillon : une tige de massif éclairée par la lune, deux paires de feuilles
+function perch(t, d) {
+  const sw = 0.02 * Math.sin(t * 1.1);
+  drawStem(MW0[0] + 120, 1700, MW0[0] + 110, 1480, MW0[0] + 40, 1330, MW0[0] + 10, MW0[1] + 62, 16, 9, d);
+  [[MW0[0] + 90, 1520, 1.1, 190, 70, 0.1], [MW0[0] + 100, 1470, -1.2, 170, 64, -0.1], [MW0[0] + 40, 1340, 0.9, 140, 52, 0.12], [MW0[0] + 30, 1320, -1.0, 130, 50, -0.1], [MW0[0] + 220, 1600, -0.6, 220, 80, 0], [MW0[0] - 160, 1640, 0.7, 200, 74, 0.05]].forEach(l => stemLeaf(l[0], l[1], l[2] + sw, l[3], l[4], l[5], d));
+}
+const SUBS = [[0.12, 2.25, 'All afternoon, this jasmine'], [2.25, 3.3, 'stays shut.'], [3.3, 4.95, 'Even for a hungry bee.'],
+  [4.95, 6.8, 'Then, around seven,'], [6.8, 8.1, 'it opens.'], [8.1, 10.0, 'So who is it for?'],
+  [10.0, 11.4, 'As night falls,'], [11.4, 12.7, 'colors fade.'], [12.7, 14.65, 'White stays visible.'],
+  [14.65, 16.7, 'Then it releases its scent'], [16.7, 17.85, 'on the breeze.'],
+  [17.85, 18.8, 'Downwind,'], [18.8, 20.55, 'a moth catches the trail'], [20.55, 22.25, 'and follows it here.'],
+  [22.25, 23.75, 'Each flower opens'], [23.75, 28, 'for one night only.']];
+// ================= image =================
+window.draw = function (tf) {
+  tf = cl(tf, 0, window.DUR - 1e-4); const t = WARP(tf); TNOW = t; g = G; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+  const V = cam(t), GS = SKY(t), d = DN(t), P = heroPose(t);
+  background(V, GS, BLUR(t));
+  // soleil net et rayons du plein jour (plans rapprochés), qui s'effacent quand il descend derrière les arbres
+  const sunS = toScr(V, [GS.sunX, GS.sunY]), sa = (1 - ss(3.6, 4.6, t)) * (t < 5.6 ? 1 : 0);
+  if (sa > 0.01) { g.save(); g.globalAlpha = sa; g.filter = 'blur(2px)'; g.fillStyle = '#FFE9A8'; g.beginPath(); g.arc(sunS[0], sunS[1], 96, 0, TAU); g.fill(); g.filter = 'none'; g.restore(); glow(sunS[0], sunS[1], 260, '255,236,190', 0.7 * sa);
+    g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 5; i++) { const an = 2.0 + i * 0.22 + 0.02 * Math.sin(t * 0.6 + i), L = 1700; g.fillStyle = `rgba(255,222,160,${(0.05 + 0.02 * (i % 2)) * sa})`; g.beginPath(); g.moveTo(sunS[0], sunS[1]); g.lineTo(sunS[0] + Math.cos(an - 0.035) * L, sunS[1] + Math.sin(an - 0.035) * L); g.lineTo(sunS[0] + Math.cos(an + 0.035) * L, sunS[1] + Math.sin(an + 0.035) * L); g.fill(); } g.restore(); }
+  g.save(); view(V);
+  scent(t, t < 17.4 ? 1 : 0.4 * (1 - ss(18.4, 19.4, t)));   // derrière les personnages et la fleur
+  // le papillon dort sur le grand massif de droite (visible seulement en P5)
+  if (t >= 13.2 && t < 17.4) {
+    perch(t, d);
+    const arrive = ss(14.05, 14.2, t), wake = ss(14.25, 14.5, t), fly = t > 14.6, p = mothW(t), q = mothW(t - 1 / 30);
+    const vx = (p[0] - q[0]) * 30, vy = (p[1] - q[1]) * 30;
+    moth(p[0], p[1] + (fly ? 0 : 6 * Math.sin(t * 1.4)), 1.25, 1, fly ? -cl(vy * 0.0006, -0.3, 0.3) : 0.05,
+      { flap: fly ? Math.sin(t * TAU * 7) : -0.75 + 0.15 * wake * Math.sin(t * 30), blink: 1 - wake, wide: arrive * (1 - ss(14.9, 15.3, t)) + 0.4 * ss(15.3, 15.6, t), awe: 0.6 * ss(15.3, 15.6, t),
+        lx: -0.9, ly: 0.3, wig: arrive * (1 - ss(14.7, 15, t)) + 0.3 * fly, ph: t, lagx: -vx * 0.02 + (fly ? 0 : -14 * arrive), lagy: -vy * 0.02 + (fly ? 0 : -10 * arrive), hit: -0.25 * bump(14.05, 14.4, t, 0.05) }, d);
+  }
+  // notre jasmin, son buisson
+  bush(t, d);
+  ourStem(P.nx, P.ny, P.a, 0.2 * spr(t - 4.8, 3, 12) - 0.12 * bend(t) * (t < 3 ? 1 : 0), d);
+  if (P.open > 0.02) glow(P.nx, P.ny - SCALE * 0.5, SCALE * 1.4, '230,236,255', 0.35 * P.open * cl(d));
+  hero(P.nx, P.ny, SCALE, P.a, P.st.O, P.st.CU, d, t, { sx: P.sx, sy: P.sy, glow: 1 + 0.4 * ss(7, 9.8, t), flut: bump(5.0, 6.4, t, 0.3) });
+  if (t < 2.85) { const b = beeAt(t, P), q = beeAt(t - 1 / 30, P), vy = (b[1] - q[1]) * 30, hit = touch(t);
+    const rot = hit ? P.a - 0.25 : -cl(vy * 0.0005, -0.35, 0.35) + 0.25 * bump(1.65, 2.1, t, 0.1) * Math.sin(t * 9);
+    castShadow(-60, 50, () => bee(b[0], b[1] + Math.sin(t * 9) * 6 * (1 - hit), BEESC, rot, t, { hit }));
+    bee(b[0], b[1] + Math.sin(t * 9) * 6 * (1 - hit), BEESC, rot, t, { hit, frown: bump(1.4, 2.4, t, 0.1), lx: -1, ant: hit }); }
+  // P6 : il entre par la droite, déroule sa trompe dans la gorge de la fleur, boit les yeux fermés
+  if (t >= 17.4) {
+    const thr = THROAT(P), arr = outC(cl((t - 17.4) / 0.95)), MWp = [lerp(thr[0] + 760, thr[0] + 215, arr), lerp(thr[1] - 360, thr[1] - 185, arr)];
+    const drink = bump(18.45, 20.6, t, 0.12), sigh = bump(20.6, 21.0, t, 0.08), tg = ss(18.2, 18.45, t), sip = 6 * Math.sin(t * 14) * drink;
+    moth(MWp[0], MWp[1] + Math.sin(t * 5) * 8 * (1 - drink), 1.75, 1, -0.06 * drink, { flap: Math.sin(t * TAU * (drink ? 3 : 8)) * (1 - 0.6 * drink), happy: Math.max(drink, sigh), wide: 0.6 * (1 - ss(18.2, 18.5, t)), lx: -0.9, ly: 0.5, tongue: tg, tx: thr[0], ty: thr[1] + sip, ph: t }, d);
+  }
+  g.restore();
+  leavesAt(V, d, t);
+  finish();
+  // schémas et texte
+  chalk(() => clock(t, 205, 610, 98), ss(-1.2, -0.9, t) * (1 - ss(5.9, 6.4, t)));
+  chalk(() => gauge(t, 985, 720, 1160), ss(7.0, 7.4, t) * (1 - ss(9.7, 10.1, t)));
+  if (t > 14.75 && t < 17.4) chalk(() => { const Vn = cam(t); g.lineWidth = 4; g.setLineDash([10, 16]); g.beginPath(); let first = true;
+    for (let tt = 14.75; tt <= t - 0.12; tt += 0.03) { const p = toScr(Vn, mothW(tt)); first ? g.moveTo(p[0], p[1]) : g.lineTo(p[0], p[1]); first = false; } g.stroke(); g.setLineDash([]); }, 0.75);
+  // sous-titres de la voix (h 12/11 19:37) : morceaux calés sur les pauses de voix/voix.mp3 (silencedetect), fondu court
+  SUBS.forEach(([a, b, txt]) => caption([txt], tf, a, b, 1500, 60));   // h 19:55 : en bas, au-dessus de la zone masquée par Instagram (≈ 1600-1920)
+};
+window.timeline = () => ({ dur: window.DUR, plans: window.SHOTS, coupes: window.COUPES });
+window.draw(0);
+</script></body></html>
