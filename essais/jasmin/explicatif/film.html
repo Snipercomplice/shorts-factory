@@ -14,9 +14,13 @@
 <script src="../../style_nuit/nuit.js"></script>
 <script src="commun.js"></script>
 <script>
-window.DUR = 22.0;
-window.SHOTS = [0, 2.8, 7.0, 13.2, 17.4, 22.0];
-window.COUPES = [13.2, 17.4];
+// Version voix (h 12/11 18:28) : l'histoire garde son temps propre t (celui de l'animatic validé, de -1,2 à 22 s) ;
+// WARP le cale sur la voix Kore (voix/voix_cale.wav) : chaque temps commence sur sa phrase. Les cartons suivent la voix (temps film).
+const WK = [[0, -1.2], [3.8, 1.34], [4.9, 2.9], [7.25, 4.75], [9.9, 7.0], [14.5, 9.8], [17.85, 13.2], [22.15, 17.4], [26.8, 22.0]];   // [film, histoire]
+const WARP = tf => { let i = 0; while (i < WK.length - 2 && tf >= WK[i + 1][0]) i++; const [a0, b0] = WK[i], [a1, b1] = WK[i + 1]; return b0 + (b1 - b0) * (tf - a0) / (a1 - a0); };
+window.DUR = 26.8;
+window.SHOTS = [0, 4.9, 9.9, 17.85, 22.15, 26.8];
+window.COUPES = [17.85, 22.15];
 VIG = [[0, 0.2], [4, 0.24], [7, 0.32], [10, 0.4], [17, 0.42], [22, 0.44]];
 BLOOM = [[0, 0.1], [4, 0.14], [7, 0.3], [10, 0.55], [17, 0.6], [22, 0.68]];
 
@@ -41,8 +45,8 @@ function mothW(t) {                                                             
 function cam(t) {
   if (t < 5.6) return [VC[0], VC[1] + 6 * Math.sin(t * 0.8), VC[2] * (1 + 0.01 * t)];
   if (t < 7.0) return lz([VC[0], VC[1], VC[2] * 1.056], VW, ss(5.6, 7.0, t));
-  if (t < 9.8) return [VW[0], VW[1], VW[2] * (1 + 0.006 * (t - 7))];
-  if (t < 13.2) return lz([VW[0], VW[1], VW[2] * 1.017], VG, ss(9.8, 13.2, t));
+  if (t < 9.8) { const u = (t - 7) / 2.8; return [VW[0] + 60 * u, VW[1] - 30 * u, VW[2] * (1 + 0.08 * u)]; }   // version voix : P3 dure 4,6 s, la caméra s'approche lentement
+  if (t < 13.2) return lz([VW[0] + 60, VW[1] - 30, VW[2] * 1.08], VG, ss(9.8, 13.2, t));
   if (t < 17.4) { let m = [0, 0]; for (let i = 0; i < 16; i++) { const q = mothW(Math.max(13.2, t - 0.15 - i * 0.05)); m[0] += q[0] / 16; m[1] += q[1] / 16; }   // la caméra suit la moyenne du vol : le zigzag reste au papillon
     const Z = 1.6;
     const tx = lerp(MW0[0] - 40, m[0] - 60, ss(14.6, 15.6, t)), ty = lerp(MW0[1] + 10, m[1] + 20, ss(14.6, 15.6, t));
@@ -137,7 +141,7 @@ function beeAt(t, P) {                                                // la têt
   const c = contactPt(P), R = 60 * BEESC, at = (k) => [c.x + c.ux * (R + k), c.y + c.uy * (R + k)];
   const inC = HB.find(([a, r]) => t >= a && t < r); if (inC) return at(-6 * touch(t));
   const P0 = heroPose(0), c0 = contactPt(P0), H = [c0.x + c0.ux * (R + 150), c0.y + c0.uy * (R + 150) - 40];
-  const K = [[0, H[0] + 60, H[1] - 30, 'lin'], [0.5, H[0], H[1], 'out', -20], [HB[0][0], c0.x + c0.ux * R, c0.y + c0.uy * R, 'in', -20], [HB[0][1], c0.x + c0.ux * R, c0.y + c0.uy * R, 'lin'],
+  const K = [[-1.2, H[0] + 430, H[1] - 150, 'lin'], [0, H[0] + 60, H[1] - 30, 'out', 40], [0.5, H[0], H[1], 'out', -20], [HB[0][0], c0.x + c0.ux * R, c0.y + c0.uy * R, 'in', -20], [HB[0][1], c0.x + c0.ux * R, c0.y + c0.uy * R, 'lin'],
     [0.95, H[0] - 10, H[1] + 10, 'out', 30], [1.1, H[0] - 30, H[1] + 4, 's'], [HB[1][0], c0.x + c0.ux * R, c0.y + c0.uy * R, 'in', -25], [HB[1][1], c0.x + c0.ux * R, c0.y + c0.uy * R, 'lin'],
     [1.6, H[0] + 40, H[1] - 30, 'out', 40], [2.05, H[0] + 20, H[1] - 10, 's'], [2.8, -260, 760, 'in', -160]];
   return path(K, t);
@@ -196,8 +200,8 @@ function perch(t, d) {
   [[MW0[0] + 90, 1520, 1.1, 190, 70, 0.1], [MW0[0] + 100, 1470, -1.2, 170, 64, -0.1], [MW0[0] + 40, 1340, 0.9, 140, 52, 0.12], [MW0[0] + 30, 1320, -1.0, 130, 50, -0.1], [MW0[0] + 220, 1600, -0.6, 220, 80, 0], [MW0[0] - 160, 1640, 0.7, 200, 74, 0.05]].forEach(l => stemLeaf(l[0], l[1], l[2] + sw, l[3], l[4], l[5], d));
 }
 // ================= image =================
-window.draw = function (t) {
-  t = cl(t, 0, window.DUR - 1e-4); TNOW = t; g = G; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+window.draw = function (tf) {
+  tf = cl(tf, 0, window.DUR - 1e-4); const t = WARP(tf); TNOW = t; g = G; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
   const V = cam(t), GS = SKY(t), d = DN(t), P = heroPose(t);
   background(V, GS, BLUR(t));
   // soleil net et rayons du plein jour (plans rapprochés), qui s'effacent quand il descend derrière les arbres
@@ -234,16 +238,16 @@ window.draw = function (t) {
   leavesAt(V, d, t);
   finish();
   // schémas et texte
-  chalk(() => clock(t, 205, 610, 98), ss(0.0, 0.25, t) * (1 - ss(5.9, 6.4, t)));
+  chalk(() => clock(t, 205, 610, 98), ss(-1.2, -0.9, t) * (1 - ss(5.9, 6.4, t)));
   chalk(() => gauge(t, 985, 720, 1160), ss(7.0, 7.4, t) * (1 - ss(9.7, 10.1, t)));
   if (t > 14.75 && t < 17.4) chalk(() => { const Vn = cam(t); g.lineWidth = 4; g.setLineDash([10, 16]); g.beginPath(); let first = true;
     for (let tt = 14.75; tt <= t - 0.12; tt += 0.03) { const p = toScr(Vn, mothW(tt)); first ? g.moveTo(p[0], p[1]) : g.lineTo(p[0], p[1]); first = false; } g.stroke(); g.setLineDash([]); }, 0.75);
-  caption(['Closed all afternoon.'], t, -1, 2.9);
-  caption(['Opens at 7 PM.'], t, 4.75, 6.05);
-  caption(['So who is it for?'], t, 6.05, 7.35);
-  caption(['In the dark,', 'white stays visible.'], t, 7.4, 9.8);
-  caption(['Then it releases', 'its scent.'], t, 9.95, 13.1);
-  caption(['Each flower opens', 'for one night only.'], t, 19.6, 23, 330, 62);
+  caption(['Closed all afternoon.'], tf, -1, 4.85);
+  caption(['Opens at 7 PM.'], tf, 7.05, 8.1);
+  caption(['So who is it for?'], tf, 8.1, 9.9);
+  caption(['In the dark,', 'white stays visible.'], tf, 10.05, 14.5);
+  caption(['Then it releases', 'its scent.'], tf, 14.7, 17.75);
+  caption(['Each flower opens', 'for one night only.'], tf, 22.3, 28, 330, 62);
 };
 window.timeline = () => ({ dur: window.DUR, plans: window.SHOTS, coupes: window.COUPES });
 window.draw(0);

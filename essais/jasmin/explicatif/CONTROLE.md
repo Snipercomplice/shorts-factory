@@ -26,3 +26,10 @@ Source : `film.html` + `commun.js` (dessin du Reel narratif) + `son.py`. Histoir
 ## Mesures studio
 Production ≈ 120-160 k tokens (estimé, pas de compteur), 2 rendus complets (12 min chacun), 0 aller-retour avec h depuis le GO.
 Défauts trouvés et corrigés avant livraison : contact abeille-bouton, horloge peu lisible sur ciel clair, lit de fleurs trop petit en plan large, ruban d'abord brûlé puis trop discret, papillon sans perchoir, trompe hors de la fleur (repère écran au lieu du monde), P4 statique, caméra saccadée en P5, ruban devant le papillon.
+
+## Version parlée (12/11, demande de h 18:28)
+Film : `Jasmin_explicatif_voix.mp4`, 26,8 s, même image et même histoire, temps recalé sur la voix (table WARP de `film.html`).
+- Voix : Kore, profil « nature », 7 phrases (53 mots, `voix/script.json`) ; prise brute 29,2 s, pauses ramenées à 0,45 s et tempo +8 % (`voix/caler.py`) → 25,5 s, contrôle `reparer_voix.py` propre. Mêmes faits que les cartons ; « moth » jamais dit pollinisateur.
+- Calage : chaque temps démarre sur sa phrase (éclosion sur « it opens » à 7,25 s, coupes à 17,85 et 22,15 s entre deux phrases). Les cartons suivent la voix. Avant l'abeille, 1,2 s de bouton seul pendant « All afternoon… ».
+- Mesures : −14,7 LUFS, crête −2,1 dBFS ; ambiance et musique baissées de 9 dB pendant que la voix parle. Coupes ×25 et ×33 (voulues), aucun saut hors coupes, aucune image figée. Secondes presque immobiles 0-1 s (bouton seul) et 12-14 s (couleurs qui s'éteignent, caméra qui s'approche lentement, ajoutée pour cette version).
+- Non vérifié : naturel de la voix, équilibre voix / musique (oreille de h). Les battements d'ailes sont 1 à 1,2 × plus lents qu'en muet (temps étiré), non visibles à la mesure.

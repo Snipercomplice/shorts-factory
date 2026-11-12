@@ -35,6 +35,16 @@ land before the twist that starts with "But", then deliver the reveal with a con
 key word at the end of each sentence. Warm, expressive, varied pitch, never flat, never robotic, never a sales voice.
 Pace: lively, quick on the set-up, a touch slower on the reveal and the advice, short natural pauses between sentences.
 #### TRANSCRIPT
+""",
+# « nature » (12/11, Reel explicatif jasmin) : film d'animation poétique et botanique, la voix émerveille sans vendre
+            "nature": """# AUDIO PROFILE
+A warm, gentle American narrator for a beautiful animated nature Short about a flower, close to a calm documentary storyteller.
+## THE SCENE
+Late evening in a quiet garden. Sharing a small secret of nature with one viewer, softly amazed by it.
+### DIRECTOR'S NOTES
+Style: intimate, warm, quietly amazed, a hint of a smile. Let the question land with real curiosity. Never a sales voice, never childish, never dramatic.
+Pace: natural and flowing, like a good short-video narrator: never slow, never rushed, only brief breaths between sentences, a short pause after the question.
+#### TRANSCRIPT
 """}
 
 
