@@ -209,3 +209,6 @@ Contrôle systématique : l'image juste avant et juste après chaque coupe, côt
 - **Accroche** (0,1 à 2,6 s) : « Why won't this flower open? ». **Carton** : « Worth the wait. » puis « Send this to
   someone worth waiting for. ».
 - Les grandes feuilles du premier plan (`WL`) sont les mêmes objets du monde dans les plans 1 à 4.
+
+## Nuit lumineuse (12/11, validée par h « vraiment qualitatif »)
+Le ciel de nuit vient de `essais/style_nuit/nuit.js` (fil style nuit) : `NUIT.ciel` remplace les petites étoiles de `garden()` et du plan 5, `NUIT.bloom` fait rayonner les zones claires à la fin des plans 3, 4 et 5. Le ciel vit dans `garden()` en coordonnées du monde (même `rect`, même graine), donc l'image est identique des deux côtés de chaque coupe. Réglages propres au film : `mw` (intensité de la Voie lactée) passe à 0,25 pendant que le papillon boit au plan 4, puis remonte quand il découvre le jardin ; au plan 5, un nuage revient couvrir la lune après le passage du papillon, pour que le jasmin soit la lumière la plus vive du dernier cadre. Le bloom est appelé sur `g.canvas` (et non sur le canevas principal) pour rester juste pendant le fondu vers le plan 5.

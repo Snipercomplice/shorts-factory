@@ -10,6 +10,7 @@
      Tout est vectoriel (aucune image, aucune police). window.draw(t), window.DUR, window.SHOTS. -->
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../style_nuit/nuit.js"></script>
 <script>
 const cv = document.getElementById('c'), G = cv.getContext('2d');
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -306,15 +307,15 @@ function blurOver(V, st, a, blur) { if (a < 0.01) return; g.save(); g.setTransfo
 function garden(st) {
   const { sunX, sunY, t } = st, k = st.k || 0, n = st.n || 0, e = cl((HZ - 10 - sunY) / 410), gset = 1 - e;
   const sky = (a, b, c, dk, nt) => mx(mx(mx3(a, b, c, gset), hx(dk), k), hx(nt), n);
-  const top = sky('#6A9FD6', '#7E8FD8', '#3B3A8C', '#1E1E60', '#060B2E'), mid = sky('#D9D4B8', '#E6A3A0', '#8A5AA8', '#4A3C8C', '#10286A'), hor = sky('#FFD48A', '#FFA060', '#E07898', '#B0609A', '#1A3070');
+  const top = sky('#6A9FD6', '#7E8FD8', '#3B3A8C', '#1E1E60', '#02061A'), mid = sky('#D9D4B8', '#E6A3A0', '#8A5AA8', '#4A3C8C', '#0B2A7A'), hor = sky('#FFD48A', '#FFA060', '#E07898', '#B0609A', '#2A4AA0');
   let gr = g.createLinearGradient(0, -400, 0, HZ); gr.addColorStop(0, rgb(top)); gr.addColorStop(0.6, rgb(mid)); gr.addColorStop(1, rgb(hor)); g.fillStyle = gr; g.fillRect(-1200, -1200, 3600, HZ + 1220);
-  const sa = Math.max(k * 0.8, n); for (let i = 0; i < 50; i++) { const al = sa * (0.4 + 0.6 * Math.sin(t * 2 + i)) * 0.8; if (al > 0.02) { g.fillStyle = `rgba(255,250,230,${al})`; g.beginPath(); g.arc(-300 + rnd(i + 900) * 1700, -300 + rnd(i + 930) * 1300, 1.5 + 2 * rnd(i + 960), 0, TAU); g.fill(); } }
+  const nn = cl(0.25 * k + n); NUIT.ciel(g, { rect: [-500, -600, 2100, HZ + 600], n: nn, t, light: [720, 1300], seed: 1, clouds: 0.5, mw: st.mw == null ? 1 : st.mw });   // nuit (nuit.js) : les étoiles s'allument une à une, puis la Voie lactée ; même repère du monde dans tous les plans, donc coupes identiques
   const sunC = mx(hx('#FFE7A0'), hx('#FF7A3A'), cl(gset * 1.2));
   if (sunY < HZ + 120) { glow(sunX, sunY, 900, `${sunC.map(v => v | 0).join(',')}`, (0.55 * (0.3 + 0.7 * e) + 0.25 * (1 - k)) * (1 - n)); glow(sunX, sunY, 260, '255,240,200', 0.8 * e + 0.1 * (1 - k));
     g.fillStyle = rgb(sunC); g.beginPath(); g.arc(sunX, sunY, 80, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,240,0.6)'; g.beginPath(); g.arc(sunX, sunY, 56, 0, TAU); g.fill(); }
   [[260, 520, 300, 34], [820, 430, 260, 28], [520, 860, 380, 30], [940, 980, 240, 22]].forEach((c, i) => {   // nuages éclairés par en dessous
-    const x = c[0] + t * 8 * (i % 2 ? 1 : -1); g.fillStyle = rgb(mx(mid, [255, 255, 255], 0.1 * e), 0.8); blob(x, c[1], c[2], c[3], i * 7 + 3, 10, 0.3); g.fill();
-    g.fillStyle = rgb(mx(hor, [255, 200, 150], 0.4 * (1 - k)), 0.85 * (1 - k * 0.7) * (1 - n)); blob(x + 10, c[1] + c[3] * 0.45, c[2] * 0.85, c[3] * 0.45, i * 7 + 5, 10, 0.3); g.fill(); });
+    const x = c[0] + t * 8 * (i % 2 ? 1 : -1); g.fillStyle = rgb(mx(mid, [255, 255, 255], 0.1 * e), 0.8 * (1 - nn)); blob(x, c[1], c[2], c[3], i * 7 + 3, 10, 0.3); g.fill();
+    g.fillStyle = rgb(mx(hor, [255, 200, 150], 0.4 * (1 - k)), 0.85 * (1 - k * 0.7) * (1 - n) * (1 - nn)); blob(x + 10, c[1] + c[3] * 0.45, c[2] * 0.85, c[3] * 0.45, i * 7 + 5, 10, 0.3); g.fill(); });
   const treeC = mx(mx(mx3('#4E6A50', '#4A3C5C', '#2A2448', gset), hx('#14123A'), k), hx('#050C24'), n);   // ligne d'arbres : le soleil passe derrière
   g.fillStyle = rgb(treeC);
   for (let i = 0; i < 22; i++) { const x = -420 + i * 88 + 30 * rnd(i + 700), h = 110 + 120 * rnd(i + 710); if (i % 4 === 1) { g.beginPath(); g.moveTo(x - 40, HZ + 20); g.quadraticCurveTo(x - 20, HZ - h * 0.8, x, HZ - h * 1.4); g.quadraticCurveTo(x + 20, HZ - h * 0.8, x + 40, HZ + 20); g.fill(); } else { blob(x, HZ - h * 0.55, 70 + 30 * rnd(i + 720), h * 0.6, i + 730, 11, 0.24); g.fill(); } }
@@ -478,6 +479,7 @@ function shot3(t) {
     g.lineCap = 'round'; g.lineJoin = 'round'; [[22, 0.07], [8, 0.3]].forEach(w => { g.strokeStyle = `rgba(230,240,255,${w[1]})`; g.lineWidth = w[0]; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); }    // le parfum : deux courbes discrètes
   g.restore();
   leavesAt(V3, d, t);
+  NUIT.bloom(g, g.canvas, 0.3 + 0.3 * ss(0, 3.1, u));   // les zones claires rayonnent à mesure que la nuit vient
   finish(0.33);
 }
 const OPENED = openState(99);
@@ -513,7 +515,7 @@ function shot4(t) {
   // puis, quand il s'élance, elle avance vers l'arche (raccord par fondu avec le plan 5, qui est l'arche vue de près)
   const V4 = [330 - 50 * pan, 1470 + 15 * pan, 0.78], VA = [600 - (ARCHW[0] - BUD[0]) * 2.2, 900 - (ARCHW[1] - 75 - BUD[1]) * 2.2, 2.2];
   const Vc = lv(lv(V3G, V4, ss(0, 0.9, u)), VA, inQ(cl((u - 2.95) / 0.55)));
-  const GS = { sunX: 720, sunY: 1300, k: 1, n: 0.3 + 0.5 * ss(0, 3.5, u), t };
+  const GS = { sunX: 720, sunY: 1300, k: 1, n: 0.3 + 0.5 * ss(0, 3.5, u), t, mw: 1 - 0.75 * ss(0.35, 0.8, u) + 0.45 * ss(1.9, 2.8, u) };   // la Voie lactée s'efface pendant qu'il boit (le regard reste sur la fleur), puis revient quand il découvre le jardin
   g.save(); view(Vc); garden(GS); g.restore(); blurOver(Vc, GS, 1 - ss(0.1, 0.8, u), 10);
   // deuxième, troisième, quatrième fleur : de plus en plus loin
   [[930, 1285, 84, 1.95, 0.15], [735, 1222, 58, 2.4, -0.2], [800, 1085, 42, 2.8, 0.25]].map(f => { const q_ = toScr(Vc, f); return [q_[0], q_[1], f[2] * Vc[2], f[3], f[4]]; }).forEach((f, i) => {   // sur le grand massif, sur le petit, puis en haut de l'arche ; chacune s'ouvre pour de bon
@@ -542,6 +544,7 @@ function shot4(t) {
   moth(px, py, msc * (1 - 0.5 * zip), f, 0.2 * ant - 0.5 * zip - 0.08 * drink, { flap: Math.sin(t * TAU * (drink ? 3 : 7 + 5 * zip)) * (1 - 0.6 * drink), happy: Math.max(drink, sigh), awe: ss(2.05, 2.3, u), wide: Math.max(0.6 * bump(0, 0.6, u, 0.1), ss(2.05, 2.3, u)), lx: u < 2.05 ? -0.9 : u < 2.6 ? 0.9 : 0.5, ly: u < 2.05 ? 0.5 : u < 2.6 ? -0.4 : -0.9, lagx: 14 * zip, lagy: 18 * zip, hit: -0.5 * ant + 0.5 * zip + 0.12 * sigh, sil: lerp(0.75, 0, ss(0, 0.6, arr)), tongue: tg, tx: THR[0], ty: THR[1] + sip, ph: t }, d);
   if (sigh > 0.05 || drink > 0.5) for (let k = 0; k < 3; k++) { const q = cl((u - 1.0 - k * 0.28) / 0.9); if (q > 0 && q < 1) star4(px - 40 + 60 * k, py - 160 - 120 * q, 12 * (1 - q) + 4, `rgba(255,240,190,${1 - q})`); }   // petit contentement
   leavesAt(Vc, d, t);
+  NUIT.bloom(g, g.canvas, 0.6);
   finish(0.42);
 }
 
@@ -584,12 +587,12 @@ function shot5(t) {
     [[180, 300, 380, 46, 1], [820, 210, 420, 40, 2], [300, 930, 460, 44, 3], [930, 860, 360, 36, 4]].forEach(c => { g.fillStyle = `rgba(120,150,220,${0.2 + 0.12 * L})`; blob(c[0] + t * 5 * (c[4] % 2 ? 1 : -1), c[1], c[2], c[3], c[4] * 5, 10, 0.3); g.fill(); g.fillStyle = `rgba(200,220,255,${0.1 + 0.14 * L})`; blob(c[0] + t * 5 * (c[4] % 2 ? 1 : -1) + 20, c[1] - 16, c[2] * 0.8, c[3] * 0.5, c[4] * 5 + 2, 10, 0.3); g.fill(); });
   }, 2);
   g.save(); par(0.05);
-  for (let i = 0; i < 90; i++) { const al = (0.4 + 0.6 * Math.sin(t * (1.4 + rnd(i) * 3) + i)) * 0.9, x = rnd(i) * W, y = rnd(i + 50) * 1000, r = 1.3 + rnd(i + 99) * 2.6; if (Math.hypot(x - MOON[0], y - MOON[1]) < 260) continue; if (i % 10 === 0) star4(x, y, r * 3.4, `rgba(255,250,228,${al})`); else { g.fillStyle = `rgba(255,250,228,${al})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); } }
+  NUIT.ciel(g, { rect: [-60, -60, 1200, 1310], n: 1, t, light: MOON, seed: 5, clouds: 0.6, mw: 0.8 });
   g.save(); g.translate(MOON[0], MOON[1]); g.scale(0.74, 0.74); g.translate(-MOON[0], -MOON[1]);   // une lune plus petite : la vedette, c'est le jasmin
   g.fillStyle = '#FCF8E6'; g.beginPath(); g.arc(MOON[0], MOON[1], 136, 0, TAU); g.fill();
   g.fillStyle = 'rgba(204,202,186,0.5)'; [[-52, -40, 32], [56, 44, 22], [24, -80, 13], [-74, 50, 18], [84, -30, 11]].forEach(c => { blob(MOON[0] + c[0], MOON[1] + c[1], c[2], c[2] * 0.9, c[2], 8, 0.18); g.fill(); });
   let gr = g.createRadialGradient(MOON[0] - 50, MOON[1] - 50, 20, MOON[0], MOON[1], 136); gr.addColorStop(0, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(MOON[0], MOON[1], 136, 0, TAU); g.fill();
-  const veil = 1 - ss(13.9, 15.3, t);                               // le voile qui cachait la lune s'en va
+  const veil = Math.max(1 - ss(13.9, 15.3, t), 0.75 * ss(15.9, 17.0, t));   // le voile qui cachait la lune s'en va, puis un nuage revient la couvrir : à la fin, la lumière la plus vive est le jasmin
   if (veil > 0.01) { g.fillStyle = `rgba(22,40,100,${0.6 * veil})`; blob(MOON[0] - 20 - 380 * (1 - veil), MOON[1] + 20, 330, 150, 31, 12, 0.25); g.fill(); g.fillStyle = `rgba(60,90,160,${0.5 * veil})`; blob(MOON[0] + 60 + 420 * (1 - veil), MOON[1] - 60, 280, 100, 37, 12, 0.25); g.fill(); }
   g.restore();
   g.restore();
@@ -663,6 +666,7 @@ function shot5(t) {
   for (let i = 0; i < 9; i++) { const x = rnd(i + 500) * 1080 + Math.sin(t * 0.7 + i * 2) * 50, y = 1150 + rnd(i + 530) * 650 + Math.cos(t * 0.9 + i) * 40, al = 0.5 + 0.5 * Math.sin(t * 2.4 + i * 1.9); glow(x, y, 20, '255,236,150', 0.28 * al); g.fillStyle = `rgba(255,246,196,${al})`; g.beginPath(); g.arc(x, y, 4.5, 0, TAU); g.fill(); }
   g.restore();
   g.restore();
+  NUIT.bloom(g, g.canvas, 0.7);
   finish(0.5 - 0.12 * L);
   const ec = ss(0, 0.45, tEnd);                                       // carton final, discret : l'invitation à partager
   if (ec > 0) { const gr3 = g.createLinearGradient(0, 1160, 0, 1540); gr3.addColorStop(0, 'rgba(3,8,26,0)'); gr3.addColorStop(0.5, `rgba(3,8,26,${0.55 * ec})`); gr3.addColorStop(1, 'rgba(3,8,26,0)'); g.fillStyle = gr3; g.fillRect(0, 1160, W, 380);   // hors de la zone couverte par l'interface d'Instagram (bas de l'écran)
