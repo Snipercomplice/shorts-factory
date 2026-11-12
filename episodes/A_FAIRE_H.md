@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Jasmin explicatif (12/11) : regarder l'animatic `videos/jasmin/explicatif/Jasmin_explicatif_animatic.mp4` et le dossier `PREPRODUCTION.md` à côté, puis répondre GO ou À CORRIGER (fil « Créer un Reel explicatif sur le jasmin »)
 - Jasmin (12/11) : écouter les trois versions dans `videos/jasmin/final/` (fichiers du projet) : `Jasmin_A_ambiance_seule.mp4`, `Jasmin_B_musique_piano_cordes.mp4`, `Jasmin_C_musique_piano_violoncelle.mp4`, et dire laquelle garder ; publication = feu vert séparé (fil jasmin)
 - Ép. 34 compteur trafiqué : regarder l'épreuve muette 5 s (`videos/epreuves/compteur/epreuve_compteur_v2.mp4` dans les fichiers du projet) puis dire : production complète (~22 s, 110-140 k tokens) ou arrêt ; gel jusque-là (fil « Préparer l'épisode compteur kilométrique trafiqué »)
 - Vidéo longue FR ép. 1 monoxyde (14:12, 1440p) : la regarder (`videos/fr_long_01_monoxyde/` dans les fichiers du projet) et dire « ok vidéo » ou ce qui cloche (fil « Produire l'épisode sur le monoxyde de carbone »)
