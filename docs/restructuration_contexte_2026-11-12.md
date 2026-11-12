@@ -8,9 +8,9 @@ démarrage avant/après, ce qui reste ambigu et ce que h doit faire lui-même.
 
 | Avant | Après |
 |---|---|
-| `/mnt/project-files/lecons.md` (80 Ko, ≈ 215 leçons) lu en entier au début de chaque fil | `lecons_actives.md` (7,3 Ko) lu au démarrage ; `lecons_archive.md` (copie intégrale, ligne 3 barrée) consulté par `grep` ; `lecons.md` = renvoi de 6 lignes |
+| `/mnt/project-files/lecons.md` (80 Ko, ≈ 215 leçons) lu en entier au début de chaque fil | `lecons_actives.md` (8,0 Ko, 7 998 octets) lu au démarrage, copie versionnée `docs/lecons_actives.md` (secours si le fichier externe manque) ; `lecons_archive.md` (copie intégrale, ligne 3 barrée) consulté par `grep` ; `lecons.md` = renvoi de 6 lignes |
 | « lire en entier » dans : instructions du projet, `CLAUDE.md`, `plans/routine_consigne.md` point 1, `bibliotheque/00_reference.md`, `studio/holo3d/PROCEDURE.md` | retiré partout (instructions du projet changées par le coordinateur le 12/11 11:42 Paris, texte proposé par ce fil) |
-| Méthode jasmin dispersée dans la mémoire, le journal et `essais/jasmin/cartoon/LISEZMOI.md` | skill `.claude/skills/film-canvas/` (`SKILL.md` 13 Ko + `techniques_canvas.md` 3,5 Ko), chargé seulement quand on réalise un film |
+| Méthode jasmin dispersée dans la mémoire, le journal et `essais/jasmin/cartoon/LISEZMOI.md` | skill `.claude/skills/film-canvas/` (`SKILL.md` 21,7 Ko + `techniques_canvas.md` 3,6 Ko), chargé seulement quand on réalise un film |
 | Skills et profil de chaîne au 22/10 présentés comme actuels | bandeaux : `production-quotidienne` OBSOLÈTE, `script-short` « Shorts à voix seulement », `production/chaine.md` « en partie dépassé ». Rien supprimé, rien désactivé |
 
 Aucun fichier du moteur, aucun outil, aucun épisode modifié.
@@ -24,15 +24,15 @@ tokens ; pas de compteur de tokens Claude joignable depuis le cloud, confiance �
 | Lu au démarrage | Avant | Après |
 |---|---|---|
 | Instructions du projet | 0,6 Ko | 0,9 Ko |
-| `CLAUDE.md` | 1,6 Ko | 2,0 Ko |
-| Leçons | 80,1 Ko | 7,3 Ko |
+| `CLAUDE.md` | 1,6 Ko | 2,3 Ko |
+| Leçons | 80,1 Ko | 8,0 Ko |
 | Fin du journal (tail) | ≈ 6 Ko | ≈ 6 Ko |
-| **Total** | **≈ 88 Ko ≈ 27 k tokens** | **≈ 16 Ko ≈ 5 k tokens** |
+| **Total** | **≈ 88 Ko ≈ 27 k tokens** | **≈ 17 Ko ≈ 5 k tokens** |
 
 Gain ≈ 22 k tokens par démarrage, **relus à chaque appel** tant qu'ils restent dans la conversation : un fil de 100
 appels relit ≈ 2,2 M tokens de moins. Non compté : `MEMORY.md` (≈ 2,7 k, inchangé) et la charge de la plateforme (liste
 des skills et connecteurs, estimée 15-25 k par appel par l'audit, que seul h peut réduire, voir § 5). Le skill film-canvas
-(≈ 5 k tokens avec sa référence) ne se charge que dans un fil qui réalise un film ; il remplace la relecture de la
+(≈ 6,8 k tokens avec sa référence, mesuré) ne se charge que dans un fil qui réalise un film ; il remplace la relecture de la
 mémoire jasmin et du LISEZMOI (≈ 10 Ko).
 
 ### Mesure par compteur (12/11 ~12:20 Paris)
@@ -42,13 +42,13 @@ Claude compte en général un peu plus sur du français).
 
 | Fichier | Octets | Tokens (Gemini) |
 |---|---|---|
-| CLAUDE.md avant / après | 1 604 / 2 041 | 457 / 583 |
-| lecons.md (archive) / lecons_actives.md | 81 002 / 8 106 | 24 283 / 2 174 |
+| CLAUDE.md avant / après | 1 604 / 2 299 | 457 / 647 |
+| lecons.md (archive) / lecons_actives.md | 81 002 / 7 998 | 24 283 / 2 149 |
 | fin du journal (6 Ko, identique) | 6 000 | 1 866 |
-| **Démarrage avant / après** | **88,6 Ko / 16,1 Ko** | **≈ 26 600 / ≈ 4 600 (−83 %)** |
-| skill film-canvas + techniques (seulement quand on réalise un film) | 24 092 | 6 480 |
+| **Démarrage avant / après** | **88,6 Ko / 16,3 Ko** | **≈ 26 600 / ≈ 4 650 (−82 %)** |
+| skill film-canvas + techniques (seulement quand on réalise un film) | 25 256 | 6 779 |
 
-Reste à mesurer : le coût total d'un fil de production comparable (tokens consommés par film), au prochain film.
+**Portée de ce chiffre** : il mesure le contexte **initial** lu au démarrage, avec le tokenizer de Gemini. Ce n'est pas le coût total d'un film produit par Claude, qui dépend du nombre d'appels, des images lues et des retours ; il reste à mesurer au prochain film (tableau « productivité du studio »). Mesuré sur les versions du 12/11 ~12:35 Paris (après les corrections de h et la revue GPT).
 
 ## 3. Où est passée chaque leçon (vérification « rien d'important perdu »)
 
@@ -101,6 +101,15 @@ validation unique GO / À CORRIGER puis verrouillage, production par scènes sé
 statut fait / non vérifié, conditions de fin, limitation des retouches (plan fautif seulement, basse résolution d'abord,
 stop après deux essais ratés). Les quatre erreurs à empêcher (hook qui révèle, plans-illustrations, sujet hors du meilleur
 plan, animation mécanique) sont en tête. Cible de h : un prompt de trois phrases (sujet, émotion, contraintes).
+
+### Revue GPT du 12/11 (sur la PR) et corrections
+1. Règles trop absolues du skill rendues conditionnelles, avec leurs cas d'écart : « un lieu, une caméra, une histoire »
+   (trajet, comparaison, ellipse, avant/après), taille du sujet à l'ouverture (repère, pas seuil), plan d'ambiance en tête
+   (résultat spectaculaire, décor-énigme), raccords (coupe franche légitime pour surprendre), hook (attente plutôt que
+   « une question dans la première seconde »), attente (temps fort par temps fort, respiration voulue admise).
+2. Portabilité : copie versionnée `docs/lecons_actives.md` ; `CLAUDE.md` dit de la lire si le fichier externe manque et de
+   la recopier à chaque modification des actives. L'archive de 80 Ko n'est pas dupliquée.
+3. Chiffres resynchronisés sur les fichiers effectifs (tableaux ci-dessus) ; `lecons_actives.md` ramené sous 8 000 octets.
 
 ## 4. Ambiguïtés laissées à h (rien n'a été tranché ici)
 

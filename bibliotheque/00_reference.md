@@ -9,6 +9,7 @@
 | Copies lisibles dans l'app : [carte des checkpoints](/mnt/project-files/checkpoints_qualite_2026-11-01.md), [benchmark](/mnt/project-files/benchmark_depots_chaines_2026-11-01.md) | mêmes textes que les deux lignes ci-dessus ; le dépôt fait foi |
 | [Kit de démarrage de la chaîne FR](../docs/chaine_fr/DEMARRAGE.md) | projet séparé « chaîne FR » (vidéos longues) : décisions de h, leçons qui se transfèrent, ce qu'il ne faut pas importer, outils (1/11) |
 | [lecons_actives.md](/mnt/project-files/lecons_actives.md) | règles en vigueur (≤ 8 Ko), **lues au début de chaque fil** |
+| [docs/lecons_actives.md](../docs/lecons_actives.md) | copie versionnée des règles en vigueur (secours si le fichier du projet manque) |
 | [lecons.md](/mnt/project-files/lecons.md) | renvoi (scindé le 12/11) vers les deux fichiers ci-dessus |
 | [lecons_archive.md](/mnt/project-files/lecons_archive.md) | historique intégral des leçons (19/10 → 12/11), consulté par grep, jamais lu en entier |
 | [Restructuration du contexte (12/11)](../docs/restructuration_contexte_2026-11-12.md) | où est passée chaque leçon, coût du démarrage avant/après, gestes de h |

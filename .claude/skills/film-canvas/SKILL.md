@@ -9,7 +9,7 @@ Ce skill transmet une **façon de décider**, apprise sur le moustique (6/11) et
 studio fixée par h le 12/11. Il ne donne ni scénario, ni esthétique, ni nombre de plans, ni personnage, ni type de fin.
 Le jasmin a eu un papillon et une fin féerique parce que *cette* histoire le demandait ; une animation sur une erreur
 automobile peut n'avoir ni personnage attachant ni chute poétique, et tenir en un seul plan. Les règles permanentes
-(validation, droits, publication) sont dans `/mnt/project-files/lecons_actives.md`.
+(validation, droits, publication) sont dans `/mnt/project-files/lecons_actives.md` (copie versionnée : `docs/lecons_actives.md`).
 
 **Pourquoi quatre phases** (h, 12/11) : on accumulait les versions parce qu'on demandait une vidéo avant d'avoir verrouillé
 sa réalisation ; les erreurs de scénario, de cadrage et de style se découvraient après le rendu. Désormais Claude montre
@@ -62,8 +62,10 @@ l'enverrait-il à quelqu'un ? Il doit pouvoir **se reconnaître** (situation vé
 
 ### 1.2 Carte spatiale (géographie)
 Un plan vu de dessus du lieu : positions du sujet, des personnages, des repères (horizon, astres, objets), et la
-direction de la caméra pour chaque plan. Un film = **un lieu, une caméra, une histoire** : un espace que le spectateur ne
-perd jamais (un écran partagé ou un schéma est un « lieu » s'il garde ses repères). Exemple : `plan_jardin.html` et
+direction de la caméra pour chaque plan. Point de départ : **un lieu, une caméra, une histoire**, parce qu'un spectateur
+de Reel n'a pas le temps de se réorienter (jasmin : chaque coupe changeait de monde). On s'en écarte quand l'histoire est
+un trajet, une comparaison de deux lieux, une ellipse ou un avant/après : alors chaque lieu a sa carte, et le passage de
+l'un à l'autre est motivé et signalé (repère commun, mouvement qui traverse la coupe, changement franc et assumé). Exemple : `plan_jardin.html` et
 `garden()` + `view()` dans `essais/jasmin/cartoon/film.html`.
 
 ### 1.3 Identité graphique (mini-guide commun à tous les plans)
@@ -87,10 +89,14 @@ lumière ; début et fin approximatifs ; raccord vers le suivant ; ce que le spe
   réaction, révéler une information, changer l'émotion. Aucun cadrage répété sans raison ; la caméra arrive sur la chose.
 - Une révélation se construit par des **événements**, la caméra accompagne : un décor où la caméra recule reste un dézoom
   si rien n'y vit.
-- Ouverture : sujet à l'image dès la première image, grand (≥ la moitié de la largeur), contrasté, hors du cinquième bas
-  recouvert par l'interface ; jamais de plan d'ambiance en tête (moustique : −50 % à 3 s).
-- Raccords qui ne sautent pas : le plan commence ou finit dans le cadrage du voisin (même sujet, place, échelle) ; on
-  change la valeur de plan ou la mise au point à l'intérieur du plan.
+- Ouverture : par défaut, sujet lisible dès la première image, assez grand pour un téléphone (repère : environ la
+  moitié de la largeur), contrasté, hors du cinquième bas recouvert par l'interface ; éviter un plan d'ambiance vide en
+  tête (jasmin V4 : 2,6 s de ciel ; moustique : −50 % à 3 s). Écarts possibles : une ouverture sur un résultat
+  spectaculaire, un décor qui est lui-même l'énigme, une image d'ambiance où l'action commence déjà ; elles se jugent au
+  même test : à 0,5 s, sait-on où regarder ?
+- Raccords : quand une coupe doit passer inaperçue, faire commencer ou finir le plan dans le cadrage du voisin (même sujet,
+  place, échelle) et changer la valeur de plan à l'intérieur du plan. Une coupe franche entre deux échelles est légitime
+  quand elle veut surprendre ou ponctuer, si un repère commun (sujet, regard, lumière) garde le spectateur orienté.
 
 ### 1.5 Prévisualisation légère
 - **Planche des images clés** sortie du vrai fichier (`rendu_html.mjs --frames`), dont le cadre d'ouverture, le temps fort
@@ -117,15 +123,17 @@ vite *à l'image* :
 - l'objet va changer d'état → **transformation** promise mais retenue (montrer l'état de départ, jamais l'arrivée) ;
 - le résultat est spectaculaire et la cause intrigue → **résultat d'abord**, puis remonter à la cause ;
 - la situation est vécue par tous → **humour** de reconnaissance (moustique à 3 h du matin).
-Test : la première seconde pose-t-elle une question sans y répondre ? Si un texte ou une image donne la réponse (« Some
+Test : les premières secondes font-elles naître une attente (question, tension, envie de voir la suite) sans y répondre ?
+Un résultat d'abord ou un gag immédiat peuvent répondre à une question pour en ouvrir une autre (« comment ? »). Si un texte ou une image donne la réponse (« Some
 flowers wait for night »), le hook est grillé. Le canal suit : l'image d'abord ; un texte seulement s'il ajoute une
 question que l'image ne pose pas ; un son seulement s'il porte le sens. Adapter : un sujet abstrait peut exiger un mot
 dès 0 s ; une comédie muette n'en veut aucun.
 
 **Construire l'attente.** L'attention tient tant qu'une question reste ouverte et qu'une nouvelle s'ouvre avant que la
-précédente se ferme. Écrire la liste des questions du spectateur seconde par seconde (« pourquoi elle ne s'ouvre pas ? »
-→ « il abandonne ? » → « elle bouge dans son dos ! » → « elle va s'ouvrir ? » → « il va revenir ? »). Un trou dans cette
-liste = une seconde de remplissage. Leviers : retenir l'information que le spectateur désire (montrer la cause, cacher
+précédente se ferme. Écrire la suite des questions du spectateur, temps fort par temps fort (« pourquoi elle ne s'ouvre pas ? »
+→ « il abandonne ? » → « elle bouge dans son dos ! » → « elle va s'ouvrir ? » → « il va revenir ? »). Un long passage
+sans question ni émotion nouvelle est du remplissage ; un temps de respiration voulu (laisser une beauté ou une réaction
+se poser une à deux secondes) n'en est pas, s'il prépare ou prolonge un temps fort. Leviers : retenir l'information que le spectateur désire (montrer la cause, cacher
 l'effet), donner au spectateur une longueur d'avance sur le personnage (la fleur se redresse quand le papillon a le dos
 tourné), retarder la révélation par une action, pas par une attente vide. Adapter : un explicatif tient par une suite de
 « et alors ? », pas par un suspense.
