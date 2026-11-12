@@ -3,6 +3,7 @@
 Piste indépendante de l'image : on ne relance jamais le rendu pour changer le son.
 
   python3 essais/jasmin/cartoon/ambiance.py sortie.wav [--src /mnt/project-files/son/jasmin/src]
+                                           [--musique morceau.mp3 --debut 16.0 --niveau 6]   (musique sous licence, niveau en dB au-dessus de l'ambiance)
   ffmpeg -i film_muet.mp4 -i sortie.wav -c:v copy -c:a aac -b:a 192k -shortest essai.mp4     (écoute : image intacte)
   tools/export.sh film_muet.mp4 sortie.wav Jasmin dossier      (exports par plateforme, après validation du son par h)
 
@@ -88,7 +89,7 @@ def souffle(dur, lo, hi, forme=2.0):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and not sys.argv[i - 1].startswith("--")]
     src = sys.argv[sys.argv.index("--src") + 1] if "--src" in sys.argv else "/mnt/project-files/son/jasmin/src"
     sortie = args[0] if args else "ambiance.wav"
     mix = np.zeros((N, 2))
@@ -128,9 +129,15 @@ def main():
     # l'arche fleurit : une dernière brise, très douce
     poser(mix, br, 15.2 - pic, -29)
 
+    # musique facultative, posée SOUS l'ambiance vivante : --musique fichier --debut secondes (instant de la source placé à 0 s)
+    if "--musique" in sys.argv:
+        mu = extrait(lire(sys.argv[sys.argv.index("--musique") + 1]), float(sys.argv[sys.argv.index("--debut") + 1]) if "--debut" in sys.argv else 0)
+        mu *= rms(mix) / rms(mu) * 10 ** ((float(sys.argv[sys.argv.index("--niveau") + 1]) if "--niveau" in sys.argv else 6.0) / 20)
+        mix = mix * 10 ** (-3 / 20) + mu * ss(0, 0.5, T)[:, None]
+
     # entrée et sortie douces, marge de crête
     mix *= (ss(0, 0.25, T) * (1 - ss(DUR - 1.3, DUR - 0.05, T)))[:, None]
-    mix *= 10 ** (0.6 / 20) / np.abs(mix).max()                              # vise environ −16 LUFS : une ambiance reste sous le niveau d'une musique
+    mix *= 10 ** ((-1.6 if "--musique" in sys.argv else 0.6) / 20) / np.abs(mix).max()                              # vise environ −16 LUFS : une ambiance reste sous le niveau d'une musique
     k, c = 0.6, 0.84; a = np.abs(mix); mix = np.where(a > k, np.sign(mix) * (k + (c - k) * np.tanh((a - k) / (c - k))), mix)   # crêtes arrondies, plafond −1,5 dB
     pcm = (np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", sortie], input=pcm, check=True)

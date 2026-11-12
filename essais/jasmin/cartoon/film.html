@@ -686,11 +686,11 @@ function shot5(t) {
   g.restore();
   finish();
   const ec = ss(0, 0.45, tEnd);                                       // carton final, discret : l'invitation à partager
-  if (ec > 0) { const gr3 = g.createLinearGradient(0, 1160, 0, 1540); gr3.addColorStop(0, 'rgba(3,8,26,0)'); gr3.addColorStop(0.5, `rgba(3,8,26,${0.55 * ec})`); gr3.addColorStop(1, 'rgba(3,8,26,0)'); g.fillStyle = gr3; g.fillRect(0, 1160, W, 380);   // hors de la zone couverte par l'interface d'Instagram (bas de l'écran)
-    g.font = '600 66px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 12; g.fillStyle = `rgba(252,248,236,${ec})`;
-    g.fillText('Worth the wait.', 510, 1300 + 14 * (1 - ec)); const tw = g.measureText('Worth the wait.').width;
-    const e2 = ss(0.35, 0.8, tEnd); g.font = '500 44px Inter, sans-serif'; g.fillStyle = `rgba(252,248,236,${e2})`; g.fillText('Send this to someone worth waiting for.', 540, 1384 + 12 * (1 - e2)); g.shadowBlur = 0;
-    jas(510 + tw / 2 + 46, 1298 + 14 * (1 - ec), 28 * ec, 1, 0.3, 1, 5, 1.4); }
+  if (ec > 0) { const gr3 = g.createLinearGradient(0, 790, 0, 1190); gr3.addColorStop(0, 'rgba(3,8,26,0)'); gr3.addColorStop(0.5, `rgba(3,8,26,${0.66 * ec})`); gr3.addColorStop(1, 'rgba(3,8,26,0)'); g.fillStyle = gr3; g.fillRect(0, 790, W, 400);   // au centre de l'image : loin de la légende et des boutons des applications (bas et droite)
+    g.font = '600 66px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 16; g.fillStyle = `rgba(252,248,236,${ec})`;
+    g.fillText('Worth the wait.', 510, 940 + 14 * (1 - ec)); const tw = g.measureText('Worth the wait.').width;
+    const e2 = ss(0.35, 0.8, tEnd); g.font = '600 42px Inter, sans-serif'; g.fillStyle = `rgba(255,252,244,${e2})`; g.fillText('Send this to someone worth waiting for.', 540, 1026 + 12 * (1 - e2)); g.shadowBlur = 0;
+    jas(510 + tw / 2 + 46, 938 + 14 * (1 - ec), 28 * ec, 1, 0.3, 1, 5, 1.4); }
 }
 
 window.draw = function (t) {
