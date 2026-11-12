@@ -178,7 +178,7 @@ idée nouvelle ; elle se dit à h avec ce défaut.
 2. Une fonction par plan (`SHOTS`), pour corriger et rendre un plan isolé (`--from`/`--to`) sans tout recalculer.
 3. Animer selon les poses, trajectoires et raccords validés ; respecter le rythme de l'animatic sauf raison concrète.
 4. Principes d'animation : staging (une action lisible à la fois), anticipation → action → conséquence → repos, poses
-   clés en tableau, **arcs** (jamais de trajet droit), squash/stretch dosé, timing, overlap (la pointe suit en retard,
+   clés en tableau, **arcs** pour ce qui vit (un piston ou une machine peuvent aller droit), squash/stretch dosé, timing, overlap (la pointe suit en retard,
    dépassement), ressorts amortis après un choc, actions secondaires au service de l'action. Jeu d'acteur : regard,
    paupières, mains ou antennes ; une intention lisible dans le corps. S'il y a du comique, il vient d'une action subie,
    jamais d'une échelle fausse. Un contact se **calcule** (point touché sur la forme, pose courante comprise). Une
