@@ -35,6 +35,21 @@ des skills et connecteurs, estimée 15-25 k par appel par l'audit, que seul h pe
 (≈ 5 k tokens avec sa référence) ne se charge que dans un fil qui réalise un film ; il remplace la relecture de la
 mémoire jasmin et du LISEZMOI (≈ 10 Ko).
 
+### Mesure par compteur (12/11 ~12:20 Paris)
+Comptage réel avec le compteur de tokens de Gemini (`countTokens`, gemini-3.6-flash, via le proxy) : le compteur de Claude
+n'est pas joignable d'ici, mais un même compteur appliqué avant et après mesure bien l'écart relatif (le tokenizer de
+Claude compte en général un peu plus sur du français).
+
+| Fichier | Octets | Tokens (Gemini) |
+|---|---|---|
+| CLAUDE.md avant / après | 1 604 / 2 041 | 457 / 583 |
+| lecons.md (archive) / lecons_actives.md | 81 002 / 8 106 | 24 283 / 2 174 |
+| fin du journal (6 Ko, identique) | 6 000 | 1 866 |
+| **Démarrage avant / après** | **88,6 Ko / 16,1 Ko** | **≈ 26 600 / ≈ 4 600 (−83 %)** |
+| skill film-canvas + techniques (seulement quand on réalise un film) | 24 092 | 6 480 |
+
+Reste à mesurer : le coût total d'un fil de production comparable (tokens consommés par film), au prochain film.
+
 ## 3. Où est passée chaque leçon (vérification « rien d'important perdu »)
 
 Toutes les leçons restent dans `lecons_archive.md`, mot pour mot. Le tableau dit lesquelles restent dans le contexte

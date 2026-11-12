@@ -105,6 +105,53 @@ Les conditions de fin propres à ce film (voir « Conditions de fin »), une cib
 d'un type déjà fait en 35-70 k ; un type neuf coûte plus, le dire), le nombre de rendus finaux prévus (1-2), et
 l'hypothèse de résultat à H+72 si le film doit être publié.
 
+## Comment décider (le savoir du réalisateur)
+
+Les phases disent quoi produire ; cette section dit comment trancher. Chaque principe porte sa condition : quand il
+s'applique, et quand le sujet demande autre chose.
+
+**Choisir le hook.** Partir de la question que le film doit faire naître, puis prendre le mécanisme qui la pose le plus
+vite *à l'image* :
+- un personnage veut quelque chose et échoue → **conflit** (jasmin : le papillon cogne une fleur qui reste fermée) ;
+- le spectateur croit savoir → **contradiction** (une croyance montrée puis démentie : l'erreur automobile classique) ;
+- l'objet va changer d'état → **transformation** promise mais retenue (montrer l'état de départ, jamais l'arrivée) ;
+- le résultat est spectaculaire et la cause intrigue → **résultat d'abord**, puis remonter à la cause ;
+- la situation est vécue par tous → **humour** de reconnaissance (moustique à 3 h du matin).
+Test : la première seconde pose-t-elle une question sans y répondre ? Si un texte ou une image donne la réponse (« Some
+flowers wait for night »), le hook est grillé. Le canal suit : l'image d'abord ; un texte seulement s'il ajoute une
+question que l'image ne pose pas ; un son seulement s'il porte le sens. Adapter : un sujet abstrait peut exiger un mot
+dès 0 s ; une comédie muette n'en veut aucun.
+
+**Construire l'attente.** L'attention tient tant qu'une question reste ouverte et qu'une nouvelle s'ouvre avant que la
+précédente se ferme. Écrire la liste des questions du spectateur seconde par seconde (« pourquoi elle ne s'ouvre pas ? »
+→ « il abandonne ? » → « elle bouge dans son dos ! » → « elle va s'ouvrir ? » → « il va revenir ? »). Un trou dans cette
+liste = une seconde de remplissage. Leviers : retenir l'information que le spectateur désire (montrer la cause, cacher
+l'effet), donner au spectateur une longueur d'avance sur le personnage (la fleur se redresse quand le papillon a le dos
+tourné), retarder la révélation par une action, pas par une attente vide. Adapter : un explicatif tient par une suite de
+« et alors ? », pas par un suspense.
+
+**Décider des cadrages.** La valeur de plan dit au spectateur ce qui compte : gros plan pour une intention, un détail ou
+une transformation ; plan moyen pour une action entre deux acteurs ; plan large pour un lieu ou une conséquence d'ensemble,
+et seulement quand quelque chose y bouge. Changer de valeur quand l'information change ; garder la même quand on veut
+qu'il compare. Le sujet occupe la place forte du cadre (jamais derrière un élément de premier plan, jamais dans le
+cinquième bas). Petit écran : au plus deux choses à lire à la fois. Adapter : un écran partagé ou un schéma garde un
+cadrage fixe, c'est sa force.
+
+**Tenir la continuité.** Avant chaque coupe, se demander ce que le spectateur doit garder (où est le sujet, où regarde
+le personnage, d'où vient la lumière) et le garder identique des deux côtés ; tout ce qui change doit avoir une cause
+visible. Respecter l'axe : un personnage qui sort à droite entre par la gauche. Un repère commun (la même fleur, le même
+arbre, la même lune) suffit souvent à relier deux plans éloignés.
+
+**Évaluer le payoff.** Trois tests : le dernier moment répond-il à la question du hook ? est-il plus fort que l'ouverture
+(plus de lumière, de mouvement, d'émotion, ou une idée nouvelle) ? est-il centré sur le vrai sujet ? Jasmin : un joli
+jardin où les fleurs sont petites échoue au troisième test, même si l'image est belle. Le payoff peut être une beauté, un
+rire, un « je ne savais pas », un verdict net ; il dépend de l'émotion visée, jamais d'une habitude (féerie, chute
+poétique, personnage qui sourit).
+
+**Quand ne pas appliquer.** Chaque règle de ce skill vient d'un film précis. Avant de l'appliquer, se demander si le
+nouveau sujet partage la cause qui l'a rendue nécessaire. Si non, la laisser et le dire dans le dossier (« pas de
+personnage : l'erreur se lit sur l'objet »). Un écart assumé et expliqué vaut mieux qu'une règle appliquée à vide.
+
 ## Phase 2 — Validation unique
 
 Présenter le dossier et l'animatic comme **un seul livrable**. h répond **GO** (histoire, esthétique, montage validés) ou
