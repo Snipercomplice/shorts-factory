@@ -1,4 +1,5 @@
 # Historique
+- 12/11 · Essai de direction artistique « nuit lumineuse » (`essais/style_nuit/plage.html`) : plage de nuit en Canvas 2D pur (Voie lactée et nuages éclairés par la lune en bruit procédural, palmiers en silhouette, écume bioluminescente animée, lumières chaudes) pour mesurer l'écart avec un Reel photoréaliste généré par IA. Aucune image ni service.
 - 12/11 · Routine (gel de production) : stats relues (analyste.md, médianes inchangées, abonnés IG 16, +0 depuis le 6/11), delta R&D posté dans #121. Aucun épisode produit.
 - 12/11 · Jasmin, version finale de 19 s : plan 5 accordé au même jardin, carton final de partage, bande son synthétisée (`essais/jasmin/cartoon/son.py`), fichiers par plateforme et fiche de publication. Rien publié : attend le feu vert de h.
 - 12/11 · Jasmin, géographie de scène (retour de h) : un seul jardin dessiné en coordonnées du monde (`garden`, `view`), dont les plans 1 à 4 sont des vues ; plan du jardin vu de dessus (`plan_jardin.html`) ; raccords 1→2 et 3→4 présentés en deux extraits. Le plan 5 reste à accorder. Rien publié.
