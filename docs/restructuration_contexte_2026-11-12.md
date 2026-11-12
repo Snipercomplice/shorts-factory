@@ -79,6 +79,14 @@ sans rendu complet) ; arbitrage muet / texte / voix absent (ajouté en § 2) ; �
 du jasmin (écran partagé et schéma admis) ; exemples tous tirés de deux contes (autres formes listées) ; budget sans
 cible (cible chiffrée demandée dans la fiche).
 
+### Mise à jour 12/11 ~12:10 Paris : méthode de studio de h
+h a fixé dans le fil jasmin une méthode en quatre phases. Le skill est réorganisé autour d'elle : préproduction (concept,
+carte spatiale, identité graphique, storyboard plan par plan, images clés, planche des raccords, animatic léger),
+validation unique GO / À CORRIGER puis verrouillage, production par scènes séparées, contrôle qualité en 8 points avec
+statut fait / non vérifié, conditions de fin, limitation des retouches (plan fautif seulement, basse résolution d'abord,
+stop après deux essais ratés). Les quatre erreurs à empêcher (hook qui révèle, plans-illustrations, sujet hors du meilleur
+plan, animation mécanique) sont en tête. Cible de h : un prompt de trois phrases (sujet, émotion, contraintes).
+
 ## 4. Ambiguïtés laissées à h (rien n'a été tranché ici)
 
 1. **`plans/brief_episode_complet.md` dit encore « prime sur tout »** (chaîne flat2d à voix), alors que la direction du
