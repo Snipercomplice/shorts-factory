@@ -253,7 +253,7 @@ pas de remplissage injustifié ; les défauts connus sont corrigés ou clairemen
 | Rendu, images clés, plan isolé | `node tools/rendu_html.mjs scene.html muet.mp4 [--fps 12] [--from a --to b]` ; `--frames 0.5,3.2 --out dossier/` ; `--timeline t.json` |
 | Ciel de nuit, bloom, halo | `essais/style_nuit/nuit.js` |
 | Planche | `ffmpeg -i muet.mp4 -vf "fps=1,scale=270:-1,tile=6x4" -frames:v 1 planche.png` (adapter fps/tile) |
-| Son, export | `son.py` de l'essai (`essais/jasmin/cartoon/son.py`, `essais/moustique/son.py`), `tools/export.sh` |
+| Son, export | script de son de l'essai (`essais/jasmin/cartoon/ambiance.py` : ambiance seule ; `essais/moustique/son.py`), `tools/export.sh` |
 | Médias réels (si un jour autorisés) | `tools/montage.py` + `bibliotheque/medias.csv` (droits contrôlés) |
 
 Historique détaillé du jasmin si besoin : `essais/jasmin/cartoon/LISEZMOI.md`.

@@ -222,8 +222,27 @@ Le ciel de nuit vient de `essais/style_nuit/nuit.js` (fil style nuit) : `NUIT.ci
 Dossier : `PREPRODUCTION.md` (+ `preprod/`). La variante d'animatic vit dans `film.html` sous `PP` (`window.PREPROD`) :
 ```
 node tools/rendu_html.mjs essais/jasmin/cartoon/film.html animatic_plein.mp4 --set PREPROD=1 --fps 12
-python3 essais/jasmin/cartoon/son.py mix_pp.wav --preprod
 ffmpeg -i animatic_plein.mp4 -i mix_pp.wav -vf scale=540:960 -crf 24 -af loudnorm=I=-14:TP=-1.5 -shortest Jasmin_animatic.mp4
 python3 tools/controle_film.py Jasmin_animatic.mp4 --coupes 2.9,5.9,9,12.1 --planche raccords.png
 ```
-Sans `--set PREPROD=1`, le film reste celui de 19 s livré le 12/11 à 11:27. Après le GO de h, la variante devient le film (retirer `PP`).
+Depuis le verdict de h (12/11, 12:37 : GO pour l'histoire), cette variante est le film : `PP` vaut vrai par défaut et
+`--set PREPROD=0` redonne l'ancienne version de 19 s.
+
+## Film définitif muet et ambiance sonore (12/11, après le verdict de h)
+
+h a validé l'histoire, les cinq plans et le rythme, et demandé deux corrections seulement.
+
+- **Plan 5** : bouquets du premier plan agrandis (×1,45 et ×1,25), éclat de lumière et étincelles à l'ouverture de chaque
+  fleur, lune réduite (échelle 0,64), teinte crème, assombrie d'un ton dès 12,9 s puis voilée à partir de 15,5 s, poussée
+  finale vers les jasmins (×1,24). Le papillon garde son étonnement jusqu'à 12,6 s avant de sourire. Plans 1 à 4 inchangés.
+- **Son** : `son.py` (cordes, harpe) est supprimé, h a refusé la musique. `ambiance.py` fabrique une ambiance seule, sans
+  aucune note : vent, brise dans les feuilles, grillons qui s'éveillent quand la lune monte, ailes du papillon, souffle
+  d'éclosion. Sources Mixkit (licence relue le 12/11) dans `/mnt/project-files/son/jasmin/` avec leur MANIFEST, hors git.
+  La piste est indépendante de l'image : on ne relance jamais le rendu pour changer le son.
+
+```bash
+node tools/rendu_html.mjs essais/jasmin/cartoon/film.html Jasmin_muet.mp4 --fps 30          # image verrouillée
+python3 tools/controle_film.py Jasmin_muet.mp4 --coupes 2.9,5.9,9,12.1 --planche raccords.png
+python3 essais/jasmin/cartoon/ambiance.py Jasmin_ambiance.wav
+ffmpeg -i Jasmin_muet.mp4 -i Jasmin_ambiance.wav -c:v copy -c:a aac -b:a 192k -shortest Jasmin_essai_son.mp4
+```
