@@ -186,7 +186,7 @@ function gauge(t, x, y0, y1) {
   g.beginPath(); g.arc(x, y1 + 54, 22, -2.2, 2.2); g.arc(x + 12, y1 + 54, 18, 2.0, -2.0, true); g.closePath(); g.stroke();
 }
 function caption(lines, t, a, b, y = 340, size = 64) {
-  const al = ss(a, a + 0.25, t) * (1 - ss(b - 0.25, b, t)); if (al < 0.01) return;
+  const al = ss(a - 0.06, a + 0.06, t) * (1 - ss(b - 0.08, b, t)); if (al < 0.01) return;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `700 ${size}px Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.shadowColor = 'rgba(8,10,30,0.75)'; g.shadowBlur = 18; g.fillStyle = `rgba(255,255,255,${al})`;
   lines.forEach((l, i) => g.fillText(l, 540, y + i * size * 1.18 - 10 * (1 - al)));
@@ -199,6 +199,12 @@ function perch(t, d) {
   drawStem(MW0[0] + 120, 1700, MW0[0] + 110, 1480, MW0[0] + 40, 1330, MW0[0] + 10, MW0[1] + 62, 16, 9, d);
   [[MW0[0] + 90, 1520, 1.1, 190, 70, 0.1], [MW0[0] + 100, 1470, -1.2, 170, 64, -0.1], [MW0[0] + 40, 1340, 0.9, 140, 52, 0.12], [MW0[0] + 30, 1320, -1.0, 130, 50, -0.1], [MW0[0] + 220, 1600, -0.6, 220, 80, 0], [MW0[0] - 160, 1640, 0.7, 200, 74, 0.05]].forEach(l => stemLeaf(l[0], l[1], l[2] + sw, l[3], l[4], l[5], d));
 }
+const SUBS = [[0.12, 2.25, 'All afternoon, this jasmine'], [2.25, 3.3, 'stays shut.'], [3.3, 4.95, 'Even for a hungry bee.'],
+  [4.95, 6.8, 'Then, around seven,'], [6.8, 8.1, 'it opens.'], [8.1, 10.0, 'So who is it for?'],
+  [10.0, 11.4, 'As night falls,'], [11.4, 12.7, 'colors fade.'], [12.7, 14.65, 'White stays visible.'],
+  [14.65, 16.7, 'Then it releases its scent'], [16.7, 17.85, 'on the breeze.'],
+  [17.85, 18.8, 'Downwind,'], [18.8, 20.55, 'a moth catches the trail'], [20.55, 22.25, 'and follows it here.'],
+  [22.25, 23.75, 'Each flower opens'], [23.75, 28, 'for one night only.']];
 // ================= image =================
 window.draw = function (tf) {
   tf = cl(tf, 0, window.DUR - 1e-4); const t = WARP(tf); TNOW = t; g = G; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
@@ -242,12 +248,8 @@ window.draw = function (tf) {
   chalk(() => gauge(t, 985, 720, 1160), ss(7.0, 7.4, t) * (1 - ss(9.7, 10.1, t)));
   if (t > 14.75 && t < 17.4) chalk(() => { const Vn = cam(t); g.lineWidth = 4; g.setLineDash([10, 16]); g.beginPath(); let first = true;
     for (let tt = 14.75; tt <= t - 0.12; tt += 0.03) { const p = toScr(Vn, mothW(tt)); first ? g.moveTo(p[0], p[1]) : g.lineTo(p[0], p[1]); first = false; } g.stroke(); g.setLineDash([]); }, 0.75);
-  caption(['Closed all afternoon.'], tf, -1, 4.85);
-  caption(['Opens at 7 PM.'], tf, 7.05, 8.1);
-  caption(['So who is it for?'], tf, 8.1, 9.9);
-  caption(['In the dark,', 'white stays visible.'], tf, 10.05, 14.5);
-  caption(['Then it releases', 'its scent.'], tf, 14.7, 17.75);
-  caption(['Each flower opens', 'for one night only.'], tf, 22.3, 28, 330, 62);
+  // sous-titres de la voix (h 12/11 19:37) : morceaux calés sur les pauses de voix/voix.mp3 (silencedetect), fondu court
+  SUBS.forEach(([a, b, txt]) => caption([txt], tf, a, b, 340, 62));
 };
 window.timeline = () => ({ dur: window.DUR, plans: window.SHOTS, coupes: window.COUPES });
 window.draw(0);
