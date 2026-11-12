@@ -1,4 +1,5 @@
 # Historique
+- 12/11 · Nuit lumineuse pour le jasmin : `essais/style_nuit/nuit.js` (ciel fbm, Voie lactée, nuages bordés de lumière, bloom), essayé sur une copie du film (`essais/style_nuit/jasmin_nuit.html`) ; le film lui-même n'est pas modifié (intégration par le fil jasmin après validation de h).
 - 12/11 · Essai de direction artistique « nuit lumineuse » (`essais/style_nuit/plage.html`) : plage de nuit en Canvas 2D pur (Voie lactée et nuages éclairés par la lune en bruit procédural, palmiers en silhouette, écume bioluminescente animée, lumières chaudes) pour mesurer l'écart avec un Reel photoréaliste généré par IA. Aucune image ni service.
 - 12/11 · Routine (gel de production) : stats relues (analyste.md, médianes inchangées, abonnés IG 16, +0 depuis le 6/11), delta R&D posté dans #121. Aucun épisode produit.
 - 12/11 · Jasmin, version finale de 19 s : plan 5 accordé au même jardin, carton final de partage, bande son synthétisée (`essais/jasmin/cartoon/son.py`), fichiers par plateforme et fiche de publication. Rien publié : attend le feu vert de h.
