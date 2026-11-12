@@ -217,3 +217,13 @@ Le ciel de nuit vient de `essais/style_nuit/nuit.js` (fil style nuit) : `NUIT.ci
 - **Soleil qui descend, lune qui le remplace** : au plan 2, le soleil (net, avec les rayons du plan 1 pour le raccord) tient un instant puis descend franchement derrière les arbres ; la lune (`MOONW`, dessinée dans `garden()` avec `st.moon`) se lève aussitôt au même endroit, dans une trouée de la ligne d'arbres au bout du chemin. C'est la même lune dans les plans 3, 4 et 5 : vue depuis le cadrage `VA` du plan 4, elle tombe exactement sur la lune de l'arche du plan 5 (le voile initial du plan 5 est retiré). Licence de conte : en vrai, la pleine lune se lève à l'opposé du couchant.
 - **Un seul traitement d'image** : `finish()` applique le bloom (`NUIT.bloom`) et la vignette selon des courbes du temps réel (`BLOOM`, `VIG`), plus de valeurs par plan, donc rien ne saute aux coupes. La poussée du plan 4 vers l'arche s'achève en douceur (`ss(2.6, 3.2, u)`) avant le fondu, pour que les deux images du fondu se superposent.
 - **Son** (`son.py`) : ronflements, « boing », couinements, gazouillis et pizzicati retirés. Cordes, harpe feutrée (une note par pétale à l'éclosion), accord de verre au lever de la lune, vent continu du début à la fin, grillons à partir du soir.
+
+## Préproduction (12/11, méthode en quatre phases)
+Dossier : `PREPRODUCTION.md` (+ `preprod/`). La variante d'animatic vit dans `film.html` sous `PP` (`window.PREPROD`) :
+```
+node tools/rendu_html.mjs essais/jasmin/cartoon/film.html animatic_plein.mp4 --set PREPROD=1 --fps 12
+python3 essais/jasmin/cartoon/son.py mix_pp.wav --preprod
+ffmpeg -i animatic_plein.mp4 -i mix_pp.wav -vf scale=540:960 -crf 24 -af loudnorm=I=-14:TP=-1.5 -shortest Jasmin_animatic.mp4
+python3 tools/controle_film.py Jasmin_animatic.mp4 --coupes 2.9,5.9,9,12.1 --planche raccords.png
+```
+Sans `--set PREPROD=1`, le film reste celui de 19 s livré le 12/11 à 11:27. Après le GO de h, la variante devient le film (retirer `PP`).

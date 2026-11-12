@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Bande son du film jasmin (film.html, 19 s) : musique de boîte à musique et bruitages, tout synthétisé (numpy), sans voix.
+"""Bande son du film jasmin (film.html, 19 s) : cordes, harpe, verre, vent et grillons, tout synthétisé (numpy), sans voix.
   python3 essais/jasmin/cartoon/son.py mix.wav
+  python3 essais/jasmin/cartoon/son.py mix.wav --preprod      # piste temporaire de l'animatic (variante PREPROD de film.html, 17,6 s)
   bash tools/export.sh film_muet.mp4 mix.wav Jasmin dossier      # loudnorm −14 LUFS et fichiers par plateforme
 Aucun échantillon extérieur : aucune licence, aucun crédit. Les instants viennent de film.html (window.SHOTS et
 les temps de chaque plan, rappelés ci-dessous) ; si l'on retouche le film, on retouche ces temps.
@@ -10,7 +11,8 @@ le thème entier, cascade des bouquets, accord final sous la lune, carton."""
 import sys, wave
 import numpy as np
 
-SR, DUR = 48000, 19.0
+PP = '--preprod' in sys.argv                          # mêmes décalages que film.html : plan 1 raccourci de 1 s, plan 4 de 0,4 s
+SR, DUR = 48000, (17.6 if PP else 19.0)
 rng = np.random.default_rng(7)
 N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
@@ -22,6 +24,9 @@ def note(name):                                      # 'D5', 'F#4'…
 
 
 def add(x, t0, pan=0.0, gain=1.0):
+    if PP:
+        if 2.5 <= t0 < 3.75: return                   # les deux contacts n'existent plus
+        t0 -= 0.0 if t0 < 2.5 else 1.0 if t0 < 13.1 else 1.4
     i = int(t0 * SR)
     if i >= N: return
     x = x[: N - i] * gain

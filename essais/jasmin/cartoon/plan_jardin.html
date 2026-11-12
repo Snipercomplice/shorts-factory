@@ -21,8 +21,8 @@ window.draw = () => {
   txt('Le jardin, vu de dessus', 540, 56, 40, '#F4F1EA', 'center', 'bold ');
   txt('un seul lieu ; chaque plan du film est une vue de ce lieu ; la caméra regarde toujours vers l’ouest', 540, 94, 22, '#AFC3D6');
   // ouest en haut : soleil, arbres
-  blob(700, 150, 46, 46, '#FFB866'); txt('soleil (ouest) : il se couche derrière les arbres au plan 2', 700, 220, 22, '#FFD9A0');
-  g.fillStyle = '#2C4A3A'; g.fillRect(40, 250, 1000, 70); txt('ligne d’arbres', 540, 295, 24, '#CFE3D0');
+  blob(700, 150, 46, 46, '#FFB866'); txt('soleil : il se couche derrière les arbres au plan 2', 640, 220, 22, '#FFD9A0');
+  g.fillStyle = '#2C4A3A'; g.fillRect(40, 250, 1000, 70); txt('ligne d’arbres', 300, 295, 24, '#CFE3D0');
   g.fillStyle = '#3E6A44'; g.fillRect(40, 320, 1000, 900); txt('pelouse', 980, 1200, 22, '#CFE3D0', 'right');
   // arche + chemin
   g.fillStyle = 'rgba(230,220,190,0.25)'; g.beginPath(); g.moveTo(780, 520); g.lineTo(820, 520); g.lineTo(960, 1220); g.lineTo(640, 1220); g.fill();
@@ -47,6 +47,7 @@ window.draw = () => {
   cone(320, 1095, -Math.PI / 2 + 0.05, 0.34, 260, 'rgba(201,168,255,1)', 'P3', 250, 1140);
   txt('P1 et P3 : près de la fleur, fond flou (le même jardin)', 1040, 1255, 21, '#F4F1EA', 'right');
   txt('P2 et P4 : un pas en arrière, on voit le jardin net', 1040, 1285, 21, '#F4F1EA', 'right');
-  txt('P5 : vue large du même axe, vers l’arche (à accorder)', 1040, 1315, 21, '#F4F1EA', 'right');
+  txt('P5 : plan large du même axe, jasmin en bas à gauche, arche et lune au fond', 1040, 1315, 21, '#F4F1EA', 'right');
+  blob(880, 285, 24, 24, '#F4F1EA'); txt('lune : se lève ici après le coucher', 880, 345, 20, '#F4F1EA');
 };
 </script>
