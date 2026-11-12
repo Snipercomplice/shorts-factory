@@ -9,10 +9,11 @@ La chaîne qui produit sans h : outils, juges, routine, coûts. [← index](INDE
 | [Plan « chaîne fixe »](../docs/chaine_fixe_plan_2026-10-30.md) (copie [projet](/mnt/project-files/plans/chaine_fixe_plan_2026-10-30.md)) | épisode 2D presque automatique, 5 à 10 fois moins de tokens (30/10) |
 | [Consigne de la routine 7 h 40](/mnt/project-files/plans/routine_consigne.md) | la routine qui produit les 3 épisodes du jour |
 | [docs/routine_quotidienne.md](../docs/routine_quotidienne.md) | ancien plan de routine (22/10, 2 shorts/jour) |
-| [Skill production-quotidienne](../.claude/skills/production-quotidienne/SKILL.md) | produire les shorts du jour |
+| [Skill production-quotidienne](../.claude/skills/production-quotidienne/SKILL.md) | OBSOLÈTE (12/11) : ancienne chaîne 2 shorts/jour |
 | [Comment font les chaînes automatisées qui marchent](/mnt/project-files/recherche/chaine_automatique_modeles_2026-10-30.md) | optimisation des tokens, chaîne quasi automatique (30/10) |
 | [Karpathy sur GitHub](/mnt/project-files/recherche/karpathy_github.md) | règle garder/jeter (autoresearch), rien à installer (30/10) |
 | [Mesure tokens/temps holo v2](/mnt/project-files/mesures/holo_v2_tokens_temps_2026-10-28.md) | coût d'un fil de création (28/10) ; suivi courant : `mesures/chaine.csv` |
+| [Audit du contexte chargé par Claude (12/11)](/mnt/project-files/audit/audit_contexte_2026-11-12.md) | ce que chaque fil charge, tailles, verdicts par document et fiche mémoire ; base de la restructuration |
 | [mods/vue-ensemble](../mods/vue-ensemble/README.md) | panneau « vue d'ensemble » (ce qui attend h, épisodes en cours) |
 | [Références externes par étape](../recherche/veille/REFERENCES.md) | ce que font les chaînes virales en permanence, étape par étape ; lu par chaque juge (brief §6 bis, `tools/veille.py`) |
 | [Veille 1/11 : voix](../recherche/veille/2026-11-01_voix.md) | 1re veille : recette vocale de Zack D. Films, ChrisFix, Kurzgesagt ; balayage « 10x » des autres étapes |

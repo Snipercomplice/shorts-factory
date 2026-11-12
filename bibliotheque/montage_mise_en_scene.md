@@ -2,6 +2,12 @@
 
 Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : brief §4 et §6. [← index](INDEX.md)
 
+## Animation Canvas (direction du 11/11)
+
+| Document | Contenu |
+|---|---|
+| [Skill film-canvas](../.claude/skills/film-canvas/SKILL.md) | méthode de réalisation : fiche de production, hook, direction artistique, storyboard, raccords, animation, contrôle en mouvement, son, validation ; [techniques Canvas](../.claude/skills/film-canvas/techniques_canvas.md) |
+
 ## En production (flat2d, motion design 2D)
 
 | Document | Contenu |

@@ -9,5 +9,6 @@ Ce dépôt doit pouvoir être repris (ou vendu) tel quel : `main` = état réel 
 - Jamais de secret dans le dépôt (jetons, clés, mots de passe) : `~/.config/shorts-factory/` sur le Mac, proxy dans le cloud.
 - Vérifier la licence d'usage commercial avant d'ajouter une brique ; la noter dans le tableau du README.
 - Gros fichiers (vidéos, images de travail) hors du dépôt, sauf `voix.mp3` et les images retenues d'un épisode (`episodes/<id>/images/`).
-- Avant de travailler : lire `/mnt/project-files/lecons.md` en entier et la fin de `/mnt/project-files/journal.md`.
+- Avant de travailler : lire `/mnt/project-files/lecons_actives.md` (règles en vigueur, ≤ 8 Ko ; s'il est absent, par exemple hors de ce projet, sa copie versionnée `docs/lecons_actives.md`, qui porte les mêmes règles de droits, publication, exactitude et validation humaine) et la fin de `/mnt/project-files/journal.md` (tail). L'historique `lecons_archive.md` ne se lit jamais en entier : `grep` quand on retouche un outil ou un format. Nouvelle leçon : fin de l'archive ; dans les actives seulement si elle vaut pour tous les fils, en disant ce qu'elle remplace, puis recopier les actives dans `docs/lecons_actives.md` à la PR suivante.
+- Réaliser un film d'animation (Canvas) : skill `film-canvas`. Shorts EN à voix (format en réserve) : `plans/brief_episode_complet.md` et skill `script-short`.
 - Quand un fil attend h (validation, geste à la main), il l'écrit en une puce dans `episodes/A_FAIRE_H.md` sur main et l'enlève une fois fait : c'est ce que lit le panneau `mods/vue-ensemble`.

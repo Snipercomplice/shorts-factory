@@ -15,7 +15,7 @@ par épisode, dont 2 × 15 min de rendu sur le Mac. Si une étape dépasse son b
   qu'un brouillon d'images, jamais un rendu final.
 - Même chose dans `episodes/<id>/tiktok/` pour la version longue.
 - Le dépôt à jour (`git pull`), `cd studio && npm ci`, `bash studio/holo3d/get_models.sh` (une fois par machine).
-- Lire `/mnt/project-files/lecons.md` en entier et la fin de `journal.md` (règle du projet).
+- Lire `/mnt/project-files/lecons_actives.md` et la fin de `journal.md` (règle du projet) ; leçons holo3d : grep dans `lecons_archive.md`.
 
 ## 1. Découpage (≈ 10 min, ≈ 15 k tokens)
 
