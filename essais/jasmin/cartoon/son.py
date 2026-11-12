@@ -78,61 +78,71 @@ def shimmer(d): t = tt(d); return sum(np.sin(2 * np.pi * f * t) for f in (note('
 def plip(f): d = 0.07; return gliss(f, f * 1.8, d, 1) * env(d, 0.005, 0.05)
 
 
+# ---------------- timbres « élégants » (version du 12/11 : plus de bruitages comiques) ----------------
+def harp(f, d=2.4, soft=1.0):                         # harpe / piano feutré : attaque douce, partiels qui s'éteignent vite
+    t = tt(d); e = np.exp(-t * 1.6) * np.clip(t / 0.008, 0, 1)
+    y = sum(a * np.sin(2 * np.pi * f * k * (1 + 0.0004 * k * k) * t) * np.exp(-t * (1.5 + 2.2 * k)) for k, a in ((1, 1.0), (2, 0.45 * soft), (3, 0.18 * soft), (4, 0.08 * soft)))
+    return e * y
+def strings(chord, d, att=1.2, rel=1.6):              # cordes : harmoniques en 1/n, vibrato lent, chœur
+    t = tt(d); e = np.minimum(np.clip(t / att, 0, 1), np.clip((d - t) / rel, 0, 1)) ** 2
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.clip(t / 1.5, 0, 1); y = 0
+    for f in chord:
+        for dt in (-0.004, 0.0, 0.004):
+            ph = 2 * np.pi * np.cumsum(f * (1 + dt) * vib) / SR
+            y = y + sum(np.sin(k * ph + k) / k ** 1.6 for k in range(1, 7))
+    return e * y / (3 * len(chord))
+def glass(chord, d, att=0.6, rel=1.4):                # verre / harmonique aiguë : la lune, la nuit
+    t = tt(d); e = np.minimum(np.clip(t / att, 0, 1), np.clip((d - t) / rel, 0, 1)) ** 2
+    return e * sum(np.sin(2 * np.pi * f * t + i) * (0.6 + 0.4 * np.sin(2 * np.pi * (0.3 + 0.1 * i) * t)) for i, f in enumerate(chord)) / len(chord)
+def wind(d, lo=150, hi=900): t = tt(d); return noise(d, lo, hi) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.23 * t + 1)) * env(d, 1.0, 1.0)
+def crickets(d, f=4300):                              # grillons du soir : trilles régulières, très bas
+    t = tt(d); trill = (np.sin(2 * np.pi * 30 * t) > 0.2) * ((t * 1.7) % 1 < 0.45)
+    return np.sin(2 * np.pi * f * t) * trill * env(d, 1.2, 0.8)
+def wings(d, rate=11): t = tt(d); return noise(d, 200, 1100) * (0.5 + 0.5 * np.sin(2 * np.pi * rate * t)) ** 3 * env(d, 0.15, 0.3)
+
+
 def main(out):
-    # ---- plan 1 : jeu ----
-    add(snore(2.5), 0.0, -0.5, 0.5); add(snore(0.35) * env(0.35, 0.1, 0.1), 3.6, -0.5, 0.5)
-    add(flutter(0.55, 18), 0.0, 0.5, 0.35)
-    add(fwip(), 0.55, 0.2, 0.7)
-    add(tok(1900), 0.95, -0.1, 0.8); add(tok(2100), 1.20, -0.1, 0.8)
-    add(squeak(0.5), 1.56, 0.0, 1.0)
-    add(fwip(False), 2.06, 0.2, 0.8)
-    add(pluck(note('D3'), 0.4), 2.16, 0, 0.6); add(pluck(note('C#3'), 0.5), 2.3, 0, 0.6)   # il boude
-    add(whoosh(0.18, 600, 3000), 2.4, 0.3, 0.3)
-    add(boing(170), 2.55, -0.2, 1.0); add(boing(150), 3.10, -0.2, 1.2)
-    add(whoosh(0.35, 400, 2500), 3.21, 0.4, 0.4)
-    for k, f in enumerate((2400, 2800, 2600)): add(chirp(f), 3.55 + k * 0.11, 0.3, 0.8)
-    mel1 = [('D5', 0.0), ('F#5', 0.25), ('A5', 0.5), ('F#5', 0.75), ('B5', 1.25), ('A5', 1.5), ('G5', 2.0)]   # pizzicati malicieux
-    for n_, t0 in mel1: add(pluck(note(n_), 0.45), 0.15 + t0, 0.15, 0.32)
-    for t0, n_ in ((0.15, 'D3'), (0.65, 'A2'), (1.15, 'D3'), (1.65, 'A2')): add(pluck(note(n_), 0.6), t0, -0.1, 0.4)
-    # ---- plan 2 : le coucher ----
-    add(sigh(), 3.95, 0.3, 1.0)
-    add(flutter(1.2, 12, 0.7) * np.linspace(1, 0.2, int(1.2 * SR)), 4.7, 0.5, 0.35)
-    add(pad([note('D3'), note('A3'), note('F#4')], 2.2, 0.6, 0.9), 3.9, 0, 0.55)                 # lumière chaude
-    add(pad([note('B2'), note('F#3'), note('D4')], 1.4, 0.5, 0.7), 5.0, 0, 0.45)
-    for k, (n_, t0) in enumerate((('A4', 3.95), ('F#4', 4.45), ('E4', 4.95), ('D4', 5.45))): add(box(note(n_), 1.4, 0.6), t0, -0.2, 0.25)
-    add(pad([note('G2'), note('D3'), note('B3')], 1.3, 0.3, 0.6), 5.75, 0, 0.35)                 # le soleil a disparu : silence feutré
-    add(shimmer(0.5), 5.88, -0.3, 0.35)
-    add(gliss(note('D5'), note('A5'), 0.35, 1.5) * env(0.35, 0.02, 0.2) * 0.25, 6.1, -0.3)
-    add(box(note('A5'), 1.6), 6.5, -0.3, 0.35)
-    # ---- plan 3 : l'éclosion, chaque pétale une note ----
-    add(pad([note('G2'), note('D3'), note('A3'), note('E4')], 3.3, 1.0, 1.0), 6.9, 0, 0.4)
-    scale = ['D5', 'E5', 'F#5', 'A5', 'B5', 'D6', 'E6', 'F#6', 'A6', 'B6']
+    N_ = note
+    # fond continu : un même souffle de vent du début à la fin (homogène), les grillons arrivent avec le soir
+    add(wind(DUR), 0.0, 0.0, 0.10)
+    add(crickets(13.5, 4300), 5.6, -0.6, 0.018); add(crickets(13.0, 4700), 6.2, 0.6, 0.014)
+    # ---- plan 1 : l'attente (une question, pas une blague) ----
+    add(strings([N_('B2'), N_('F#3'), N_('D4')], 4.2, 1.0, 1.0), 0.0, 0, 0.30)
+    for n_, t0 in (('F#4', 0.25), ('B4', 0.75), ('C#5', 1.25), ('D5', 1.9), ('C#5', 2.55), ('A4', 3.2)):   # motif suspendu
+        add(harp(N_(n_), 2.6), t0, 0.15, 0.36)
+    add(wings(0.8), 0.0, 0.5, 0.10); add(wings(0.6), 2.4, 0.4, 0.08)
+    add(harp(N_('B2'), 1.4, 0.4), 2.55, -0.2, 0.22); add(harp(N_('B2'), 1.4, 0.4), 3.10, -0.2, 0.26)   # les deux contacts : notes graves feutrées
+    # ---- plan 2 : le soleil descend, la lune se lève ----
+    add(strings([N_('G2'), N_('D3'), N_('B3'), N_('F#4')], 2.4, 0.9, 1.0), 3.8, 0, 0.32)              # lumière chaude
+    for n_, t0 in (('B4', 4.0), ('A4', 4.55), ('F#4', 5.1)): add(harp(N_(n_), 2.4), t0, -0.2, 0.32)    # le soleil descend
+    add(wings(1.0) * np.linspace(1, 0, int(1.0 * SR)), 4.7, 0.5, 0.08)
+    add(strings([N_('E2'), N_('B2'), N_('G3'), N_('D4')], 1.8, 0.6, 1.0), 5.4, 0, 0.30)               # il a disparu
+    add(glass([N_('D6'), N_('A6'), N_('E7')], 2.6, 0.7, 1.6), 5.65, 0.4, 0.13)                         # la lune se lève
+    add(harp(N_('D5'), 2.6), 5.75, 0.4, 0.30); add(harp(N_('A5'), 2.6), 6.05, 0.4, 0.26)
+    add(harp(N_('E5'), 2.0), 6.35, 0.0, 0.22)                                                           # le bouton frémit
+    # ---- plan 3 : l'éclosion, un pétale = une note, arpège qui monte ----
+    add(strings([N_('D3'), N_('A3'), N_('E4'), N_('F#4')], 3.5, 1.4, 1.2), 6.85, 0, 0.34)
+    scale = ['D4', 'F#4', 'A4', 'B4', 'D5', 'E5', 'F#5', 'A5', 'B5', 'D6']
     times = [6.9 + 0.55 + i * 0.17 for i in range(7)] + [6.9 + 0.55 + 6 * 0.17 * 0.6 + 0.35 + j * 0.1445 for j in range(3)]
-    for i, (n_, t0) in enumerate(zip(scale, sorted(times))): add(box(note(n_), 1.8), t0, -0.4 + 0.08 * i, 0.32)
-    add(whoosh(1.1, 1500, 7000) * 0.4, 8.9, 0.2, 0.35)                                           # le parfum
-    add(flutter(0.9, 14, 0.25), 9.05, 0.6, 0.25)
-    # ---- plan 4 : il boit enfin ----
-    add(pad([note('D3'), note('A3'), note('F#4'), note('A4')], 3.6, 0.8, 1.2), 10.0, 0, 0.4)
-    add(flutter(0.75, 16), 10.0, 0.5, 0.35)
-    add(fwip(), 10.6, 0.1, 0.6)
-    for k in range(8): add(plip(1200 + 120 * (k % 3)), 10.75 + k * 0.125, -0.1, 0.35)
-    for k, n_ in enumerate(('F#6', 'A6', 'D7')): add(box(note(n_), 1.0), 11.0 + k * 0.28, 0.1, 0.22)
-    add(gliss(700, 520, 0.4, 1.3) * env(0.4, 0.05, 0.2) * 0.15, 11.78, 0.1)
-    for n_, t0 in (('A5', 11.95), ('D6', 12.4), ('F#6', 12.8)): add(box(note(n_), 1.6), t0, 0.4, 0.33)
-    add(whoosh(0.45, 400, 4000), 13.15, 0.5, 0.5)
+    for i, (n_, t0) in enumerate(zip(scale, sorted(times))): add(harp(N_(n_), 2.8), t0, -0.4 + 0.08 * i, 0.26)
+    add(glass([N_('A5'), N_('E6'), N_('F#6')], 2.0, 0.6, 1.2), 8.7, 0.2, 0.08)                         # le parfum
+    # ---- plan 4 : il revient et boit ----
+    add(strings([N_('B2'), N_('F#3'), N_('D4'), N_('A4')], 1.9, 0.8, 0.8), 10.0, 0, 0.30)
+    add(wings(0.8), 10.0, 0.5, 0.08)
+    for n_, t0 in (('F#5', 10.75), ('E5', 11.15), ('D5', 11.55), ('A5', 12.1)): add(harp(N_(n_), 2.4), t0, 0.1, 0.30)   # il boit : mélodie tendre
+    add(strings([N_('G2'), N_('D3'), N_('B3'), N_('F#4')], 1.8, 0.6, 1.0), 11.8, 0, 0.30)
+    for n_, t0 in (('B5', 12.45), ('D6', 12.85)): add(harp(N_(n_), 2.2), t0, 0.4, 0.26)                  # il découvre les autres fleurs
+    add(wind(0.9, 300, 1800) * 0.6, 12.95, 0.4, 0.12)                                                    # son envol, un souffle
     # ---- plan 5 : le jardin ----
-    tc = lambda c: 13.5 + (c - 11.6) * 4.2 / 5.4                                                  # temps composé du plan 5 → temps réel
-    add(pad([note('D3'), note('A3'), note('D4'), note('F#4')], 5.6, 1.2, 1.8), 13.45, 0, 0.5)
-    add(pad([note('B2'), note('F#3'), note('D4')], 2.0, 0.8, 1.0), 15.2, 0, 0.25)
-    theme = [('F#5', 0.0), ('A5', 0.33), ('D6', 0.66), ('C#6', 1.33), ('B5', 1.66), ('A5', 2.0), ('F#5', 2.66), ('G5', 3.0), ('A5', 3.33)]
-    for n_, t0 in theme: add(box(note(n_), 2.0), 13.55 + t0, 0.0, 0.3)
-    blooms = [12.3, 12.45, 12.58, 12.72, 12.86, 13.0, 13.14, 13.27, 13.38, 13.5, 13.7, 13.82, 13.93, 14.04]
-    for k, c in enumerate(blooms): add(box(note(['D6', 'E6', 'F#6', 'A6', 'B6'][k % 5]), 1.0, 1.3), tc(c), -0.6 + 1.2 * (k % 7) / 6, 0.14)
-    for k in range(11): add(box(note(['A6', 'B6', 'D7', 'E7', 'F#7'][k % 5]), 0.8, 1.4), tc(14.35 + k * 0.105), -0.3 + 0.06 * k, 0.1)   # l'arche fleurit
-    add(whoosh(1.6, 200, 1500) * env(1.6, 1.0, 0.4), tc(13.9), 0, 0.25)                         # le voile quitte la lune
-    add(pad([note('D2'), note('A2'), note('D3'), note('F#3'), note('A3'), note('E4')], 3.2, 0.4, 2.4), tc(15.9), 0, 0.55)   # accord sous la lune
-    add(box(note('D6'), 3.0), tc(15.95), 0, 0.35); add(box(note('A6'), 3.0), tc(15.98), 0.1, 0.22)
-    add(box(note('F#6'), 2.5), 17.55, 0.0, 0.25); add(box(note('D7'), 2.0), 17.7, 0.1, 0.14)         # le carton
+    tc = lambda c: 13.5 + (c - 11.6) * 4.2 / 5.4
+    add(strings([N_('D2'), N_('A2'), N_('D3'), N_('F#3'), N_('A3'), N_('E4')], 5.6, 1.0, 2.0), 13.4, 0, 0.38)
+    theme = [('F#5', 0.0), ('A5', 0.45), ('D6', 0.9), ('C#6', 1.6), ('B5', 2.05), ('A5', 2.5)]
+    for n_, t0 in theme: add(harp(N_(n_), 2.8), 13.6 + t0, 0.0, 0.28)
+    blooms = [12.3, 12.58, 12.86, 13.14, 13.38, 13.7, 13.93]
+    for k, c in enumerate(blooms): add(harp(N_(['D6', 'E6', 'F#6', 'A6', 'B6'][k % 5]), 1.6, 0.5), tc(c), -0.6 + 1.2 * (k % 7) / 6, 0.09)
+    add(glass([N_('D6'), N_('F#6'), N_('A6'), N_('E7')], 3.4, 1.0, 2.0), tc(14.4), 0, 0.10)          # l'arche fleurit
+    add(strings([N_('G2'), N_('D3'), N_('B3'), N_('F#4'), N_('A4')], 2.6, 0.8, 1.6), 16.4, 0, 0.26)   # le carton : Worth the wait.
+    add(harp(N_('D5'), 3.0), 16.6, 0.0, 0.28); add(harp(N_('A5'), 3.0), 16.75, 0.1, 0.22); add(harp(N_('F#6'), 2.5), 17.3, 0.0, 0.18)
     # ---- sortie ----
     m = np.stack([L, R], 1); fade = np.clip((DUR - np.arange(N) / SR) / 0.6, 0, 1); m *= fade[:, None]
     m /= np.abs(m).max() / 10 ** (-1 / 20)
