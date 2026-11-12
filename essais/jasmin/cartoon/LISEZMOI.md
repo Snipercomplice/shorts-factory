@@ -246,3 +246,8 @@ python3 tools/controle_film.py Jasmin_muet.mp4 --coupes 2.9,5.9,9,12.1 --planche
 python3 essais/jasmin/cartoon/ambiance.py Jasmin_ambiance.wav
 ffmpeg -i Jasmin_muet.mp4 -i Jasmin_ambiance.wav -c:v copy -c:a aac -b:a 192k -shortest Jasmin_essai_son.mp4
 ```
+
+Mise à jour de 13:35 (décision de h) : carton final remonté au centre de l'image (lignes à 940 et 1026 px), fin du plan 5
+rendue seule (`--from 12.1 --to 17.6`, 12,1 s étant une image clé) et raccordée au film par copie (`ffmpeg -frames:v 363
+-c copy` puis concaténation). `ambiance.py` accepte `--musique morceau.mp3 --debut S --niveau dB` : deux candidates Mixkit
+(n° 599 à partir de 16,0 s ; n° 592 à partir de 38,2 s) dont l'ouverture tombe à 6,4 s sur l'éclosion.
