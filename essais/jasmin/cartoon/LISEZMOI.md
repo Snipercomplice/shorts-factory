@@ -251,3 +251,7 @@ Mise à jour de 13:35 (décision de h) : carton final remonté au centre de l'im
 rendue seule (`--from 12.1 --to 17.6`, 12,1 s étant une image clé) et raccordée au film par copie (`ffmpeg -frames:v 363
 -c copy` puis concaténation). `ambiance.py` accepte `--musique morceau.mp3 --debut S --niveau dB` : deux candidates Mixkit
 (n° 599 à partir de 16,0 s ; n° 592 à partir de 38,2 s) dont l'ouverture tombe à 6,4 s sur l'éclosion.
+
+Bande-son retenue par h (12/11, 13:33) : version B, `ambiance.py sortie.wav --musique 599.mp3 --debut 16.0`. Exports :
+`tools/export.sh` pour l'image, puis le mixage validé reposé tel quel sur chaque fichier (`-c:v copy`), car la
+normalisation dynamique de l'outil écrasait le creux avant l'éclosion (écart de niveaux 8,1 → 4,3 LU, −12,3 LUFS).
