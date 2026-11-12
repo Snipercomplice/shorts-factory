@@ -10,7 +10,7 @@ Sources (hors dépôt, licence Mixkit Sound Effects Free : commercial, sans cré
   1787 grillons d'été, 1789 second chœur de grillons, 2427 brise dans les feuilles, 1237 vent en forêt.
 Synthèse maison (bruit filtré, aucune note) : battement d'ailes du papillon, souffle d'éclosion.
 Repères du film (17,6 s) : P1 0-2,9 il essaie en vain ; P2 2,9-5,9 le soleil se couche, il s'en va ; P3 5,9-9,0 silence du
-crépuscule ; P4 9,0-12,1 éclosion ; P5 12,1-17,6 il revient, les bouquets s'ouvrent (12,3 / 13,0 / 13,7 s), il monte vers la lune.
+crépuscule puis éclosion (6,3-8,6 s) ; P4 9,0-12,1 il revient et boit ; P5 12,1-17,6 il revient, les bouquets s'ouvrent (12,3 / 13,0 / 13,7 s), il monte vers la lune.
 Dépendances : numpy, ffmpeg.
 """
 import subprocess, sys
@@ -95,17 +95,17 @@ def main():
 
     # 1. l'air du jardin : vent de fond, du début à la fin, plus calme pendant le silence du crépuscule
     vent = bande(extrait(lire(f"{src}/1237.wav"), 2.0), 110, 5000); vent /= rms(vent)
-    mix += vent * courbe([(0, -41), (2.9, -40), (5.9, -43), (8.8, -46), (11, -41), (17.6, -41)])[:, None]
+    mix += vent * courbe([(0, -41), (2.9, -40), (5.0, -45), (6.3, -46), (8.0, -42), (17.6, -41)])[:, None]
 
-    # 2. la brise dans les feuilles : une première quand le soleil descend, la grande pendant l'éclosion
+    # 2. la brise dans les feuilles : une première quand le soleil descend, la grande pendant l'éclosion (plan 3)
     br = bande(lire(f"{src}/2427.wav"), 160, 9000); br /= np.abs(br).max()
     pic = int(np.argmax(lisse((br ** 2).sum(1), SR // 4))) / SR                 # sommet de la rafale dans la source
     poser(mix, br, 4.3 - pic, -25)
-    poser(mix, br, 10.9 - pic, -20)
+    poser(mix, br, 7.7 - pic, -20)
 
     # 3. les grillons : absents de jour, ils s'éveillent quand la lune monte, se taisent un instant avant l'éclosion
     g1 = bande(extrait(lire(f"{src}/1787.wav"), 14.0), 2500, 12000); g1 /= rms(g1)
-    mix += g1 * courbe([(0, None), (4.2, None), (5.9, -41), (8.0, -41), (9.0, -46), (10.4, -46), (12.1, -39), (17.6, -37)])[:, None]
+    mix += g1 * courbe([(0, None), (4.3, None), (5.4, -45), (6.6, -46), (9.0, -41), (12.1, -39), (17.6, -37)])[:, None]
     g2 = bande(extrait(lire(f"{src}/1789.wav"), 16.0), 2500, 9000); g2 /= rms(g2)
     mix += g2[:, ::-1] * courbe([(0, None), (11.8, None), (13.4, -43), (17.6, -41)])[:, None]
 
@@ -113,14 +113,14 @@ def main():
     poser(mix, ailes(0.15, 1.05, -15, pan=0.25), 0.15, 0)
     poser(mix, ailes(1.3, 2.4, -14, pan=0.2), 1.3, 0)
     poser(mix, ailes(2.9, 4.4, -16, pan=0.3, pan1=0.7, fin=-36, cadence=13), 2.9, 0)
-    poser(mix, ailes(8.25, 9.0, -34, pan=0.5, fin=-24), 8.25, 0)
-    poser(mix, ailes(9.0, 9.9, -22, pan=0.3, fin=-32, cadence=13), 9.0, 0)        # il se pose à distance et retient son vol
+    poser(mix, ailes(8.3, 9.0, -34, pan=0.5, fin=-24), 8.3, 0)
+    poser(mix, ailes(9.0, 10.3, -18, pan=0.4, pan1=0.1, fin=-26, cadence=13), 9.0, 0)   # il revient, se pose sur la fleur et boit en silence
     poser(mix, ailes(12.1, 14.3, -16, pan=-0.2, pan1=0.25), 12.1, 0)
     poser(mix, ailes(14.3, 16.1, -18, pan=0.25, pan1=0.0, fin=-36, cadence=13), 14.3, 0)
 
     # 5. l'éclosion : un souffle d'air clair qui s'ouvre avec les pétales (aucune note)
-    poser(mix, souffle(2.6, 1800, 9000, 1.6), 9.7, -33)
-    poser(mix, souffle(2.2, 500, 3000, 1.3), 9.9, -34)
+    poser(mix, souffle(2.6, 1800, 9000, 1.6), 6.4, -33)
+    poser(mix, souffle(2.2, 500, 3000, 1.3), 6.6, -34)
     # les trois bouquets du plan 5 : trois petits froissements de pétales, de gauche à droite puis au loin
     for t0, db, pan in ((12.25, -33, -0.5), (12.95, -33, 0.5), (13.65, -37, 0.0)):
         f = souffle(0.75, 2200, 10000, 1.2); f[:, 0] *= 1 - max(pan, 0) * 0.7; f[:, 1] *= 1 + min(pan, 0) * 0.7
