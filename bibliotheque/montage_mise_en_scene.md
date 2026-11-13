@@ -33,6 +33,9 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 | [Ancienne fiche de publication jasmin (19 s)](/mnt/project-files/videos/jasmin/final/ancien_19s/PUBLICATION.md) | version de 19 s du 12/11 au matin, remplacée par le film de 17,6 s ; gardée pour mémoire |
 | [Fiche de contrôle du film jasmin](/mnt/project-files/videos/jasmin/final/CONTROLE.md) | film jasmin définitif muet de 17,6 s (12/11) : changements du plan 5, contrôle en 8 points avec statuts, repères de la bande-son d'ambiance |
 | [Sons du film jasmin](/mnt/project-files/son/jasmin/MANIFEST.md) | sources Mixkit de l'ambiance de jardin nocturne (grillons, brise, vent), licence relue le 12/11, usage de chaque fichier |
+| [Sons du Reel clim](/mnt/project-files/son/clim/MANIFEST.md) | ventilateurs Mixkit écoutés pour la clim (1833 retenu), licence, usage |
+| [Sons du Reel pneus](/mnt/project-files/son/pneus/MANIFEST.md) | enregistrements Mixkit réels du Reel pression des pneus (air comprimé, rue, roulement, chocs, loquet), usage et candidats écartés |
+| [Reel pneus : contrôle version voix](../essais/pneus/CONTROLE.md) | voix Kore calée, sous-titres bas, son Mixkit, mesures LUFS et dB par plan, écoute Gemini consultative, points à juger à l'oreille |
 | [essais/moustique/LISEZMOI.md](../essais/moustique/LISEZMOI.md) | essai hors niche « 3 AM — The Mosquito Boss Fight » (6/11) : comédie muette de 14 s hors moteur (scène canvas, son synthétisé qui suit l'image, lecture à l'aveugle), déroulé, chaîne, limites |
 | [Mise en scène des explicatifs](/mnt/project-files/recherche/mise_en_scene_2026-10-29.md) | une idée par plan montrée littéralement ; planche jugée texte caché (29/10) |
 | [La recette qui nous manque](/mnt/project-files/recette_ep10_2026-10-30.md) | mouvement continu, décor clair, échec montré sur un humain (30/10) |
