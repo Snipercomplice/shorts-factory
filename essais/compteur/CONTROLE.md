@@ -12,4 +12,6 @@ Rendu : 129 s. Statuts : **fait** (comment) ou **non vérifié** (pourquoi).
 7. **Son** : sans objet pour cette version (muette). Voix Kore, sous-titres et son viennent ensuite.
 8. **Lecture continue** : non vérifié par moi (pas de lecteur en continu ici). Détecteur d'image figée (0,6 s, seuil 0,001) : aucune. Fluidité **à vérifier par h**.
 
-**Défauts connus** : la patte arrière en P3 est simple (jambe en dégradé, doigts en ovales) ; le dos de l'autocollant, vu de dehors, reste petit (indice discret, voulu).
+**P3 refait (h 19:51 « les plans de pédale ne peuvent pas être mieux faits ? »)** : pédalier vu bas de trois quarts (frein large + accélérateur, tapis, paroi, lumière de la vitre), usure réaliste (nervures intactes sur les bords, métal poli et rayé au centre), patte de profil avec coussinets, rapprochement sur la zone usée après l'appui ; raccords 5,6 et 8,0 revérifiés ; rendu 143 s ; aucune image figée.
+
+**Défauts connus** : le dos de l'autocollant, vu de dehors, reste petit (indice discret, voulu).
