@@ -9,8 +9,20 @@
 <script>
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const TAU = Math.PI * 2;
-window.DUR = 22.5;
-window.SHOTS = [0, 3.2, 5.0, 8.2, 11.4, 14.4, 16.4, 18.8, 22.5];
+const SS = [0, 3.2, 5.0, 8.2, 11.4, 14.4, 16.4, 18.8, 22.5];          // plans en temps de l'histoire (film muet validé par h, GO 13/11 20:25)
+// Version voix : WK = [temps film, temps histoire]. L'image validée garde son temps propre ; WARP le cale sur la voix Kore
+// (voix/voix_cale.wav, phrases posées par voix/poser.py aux mêmes repères). ?muet dans l'URL = film muet de 22,5 s.
+const MUET = /muet/.test(location.search);
+const WK = [[0, 0], [3.2, 3.2], [5.0, 5.0], [8.4, 8.2], [9.1, 8.9], [14.0, 11.4], [18.4, 14.4], [20.6, 15.15], [22.4, 16.4], [25.0, 18.8], [28.4, 22.5]];
+const WARP = tf => { if (MUET) return tf; let i = 0; while (i < WK.length - 2 && tf >= WK[i + 1][0]) i++; const [a0, b0] = WK[i], [a1, b1] = WK[i + 1]; return b0 + (b1 - b0) * (tf - a0) / (a1 - a0); };
+const UNWARP = ts => { if (MUET) return ts; let i = 0; while (i < WK.length - 2 && ts >= WK[i + 1][1]) i++; const [a0, b0] = WK[i], [a1, b1] = WK[i + 1]; return a0 + (a1 - a0) * (ts - b0) / (b1 - b0); };
+window.DUR = MUET ? 22.5 : 28.4;
+window.SHOTS = SS.map(UNWARP);
+window.COUPES = window.SHOTS.slice(1, -1);
+// sous-titres (temps film) : morceaux calés sur les pauses de la voix posée ; pas de sous-titre sur le hook, déjà écrit en carton
+const SUBS = [[6.1, 8.25, ['Because it isn\'t coming', 'from your cabin.']], [9.2, 10.5, ["It's behind the dashboard,"]], [10.55, 13.85, ['where the A/C leaves', 'this part soaking wet.']],
+  [14.2, 16.4, ['Park, and it stays wet', 'in the dark.']], [16.6, 18.35, ['Mold loves that.']], [18.5, 20.25, ['So a few minutes', 'before you park,']], [20.35, 22.75, ['turn the A/C off,', 'and keep the fan on.']],
+  [23.1, 24.7, ['The air dries it out.']], [25.3, 26.75, ['Fresh air, every morning.']]];
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -356,9 +368,9 @@ function label(s, y, a) { g.save(); g.globalAlpha = a; g.font = '800 46px Inter,
 
 // ---------- montage ----------
 const FR3 = [{ t0: -1 }, { t0: 6.15 }, { t0: 7.05 }];
-window.draw = function (t) {
+function drawS(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); noShadow();
-  const S = window.SHOTS;
+  const S = SS;
   if (t < S[1]) {                                      // P1 : midi, voiture garée au soleil ; il a chaud, il allume la clim
     const z = lerp(1.25, 1.42, ss(0, 3.2, t));
     g.save(); g.translate(540, 1080); g.scale(z, z); g.translate(-540, -1120);
@@ -393,7 +405,7 @@ window.draw = function (t) {
       const z = lerp(2.2, 1, ss(0.7, 1.9, k)), cy = lerp(160, 960, ss(0.7, 1.9, k));
       evap(t, { zoom: z, camY: cy, spin: t * 9, air: 1, airCol: [190, 230, 255], cold: 1, wet: ss(1.4, 3.0, k), slideT: k, ventLight: [255, 248, 220] });
       g.fillStyle = `rgba(0,0,0,${1 - ss(0.7, 0.95, k)})`; g.fillRect(0, 0, 1080, 1920);
-      label('Behind the dashboard', 1820, ss(1.7, 2.0, k));
+      label('Behind the dashboard', 330, ss(1.7, 2.0, k));
     }
   } else if (t < S[5]) {                               // P5 : contact coupé, le pulseur s'arrête, l'évaporateur reste mouillé dans le noir : la moisissure pousse
     const k = t - S[4];
@@ -422,6 +434,19 @@ window.draw = function (t) {
     g.restore();
     if (k > 1.6) { const a = ss(1.6, 2.0, k); g.fillStyle = `rgba(14,22,33,${0.74 * a})`; g.fillRect(0, 800, 1080, 250); txt('A/C off before you park.', 540, 880, 62, CREAM, a); txt('Keep the fan on.', 540, 970, 62, ORANGE, a); }
   }
+};
+function caption(lines, t, a, b, y = 1500, size = 60) {   // sous-titre bas (≈ 78 %), bandeau sombre léger, au-dessus de la zone masquée par Instagram
+  const al = ss(a - 0.06, a + 0.06, t) * (1 - ss(b - 0.08, b, t)); if (al < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `700 ${size}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  lines.forEach((l, i) => { const w = g.measureText(l).width + 56, yy = y + i * size * 1.18 - 10 * (1 - al);
+    g.fillStyle = `rgba(10,14,24,${0.55 * al})`; g.beginPath(); g.roundRect(540 - w / 2, yy - size * 0.72, w, size * 1.44, size * 0.4); g.fill(); });
+  g.shadowColor = 'rgba(8,10,20,0.75)'; g.shadowBlur = 18; g.fillStyle = `rgba(255,255,255,${al})`;
+  lines.forEach((l, i) => g.fillText(l, 540, y + i * size * 1.18 - 10 * (1 - al)));
+  g.restore();
+}
+window.draw = function (tf) {
+  tf = cl(tf, 0, window.DUR - 1e-4); drawS(WARP(tf));
+  if (!MUET) SUBS.forEach(([a, b, l]) => caption(l, tf, a, b));
 };
 window.draw(0);
 </script></body></html>

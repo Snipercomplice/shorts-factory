@@ -4,7 +4,7 @@ Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une ac
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
 - Jasmin (12/11) : film de 17,6 s prêt avec la bande-son B (`videos/jasmin/final/Jasmin_Instagram.mp4`, fiche `PUBLICATION.md`, fichiers du projet) : donner ou non le feu vert de publication et le créneau (fil jasmin)
-- Reel auto clim (13/11) : regarder le film muet 22,5 s déjà dessiné au niveau final (`videos/clim/Clim_muet_v1.mp4`) et le dossier `videos/clim/PREPRODUCTION.md` (fichiers du projet), puis répondre GO ou À CORRIGER (fil « Produire un Reel auto avec la méthode studio » ; le compteur est abandonné, sujet jugé mauvais par h)
+- Reel auto clim (13/11) : écouter `videos/clim/Clim_voix.mp4` (28,4 s, voix Kore + sous-titres + son) et dire si le son va ; ensuite feu vert de publication + créneau (fil « Produire le Reel auto odeur de clim »)
 - Vidéo longue FR ép. 1 monoxyde (14:12, 1440p) : la regarder (`videos/fr_long_01_monoxyde/` dans les fichiers du projet) et dire « ok vidéo » ou ce qui cloche (fil « Produire l'épisode sur le monoxyde de carbone »)
 - Ép. 26 « téléphone à la pompe » prêt pour 13 h (planche 8, vidéo 9, publication 9) mais juge texte jamais ok : dire oui ou non sur la carte du fil « Shorts du jour (Under the Hood) » du 3/11
 - Vidéo longue FR : créer la chaîne YouTube française (nom au choix, par ex. « Le Vrai Prix des choses ») puis donner son @ (fil « Préparer une vidéo longue de 15-20 min »)
