@@ -14,6 +14,7 @@ window.SHOTS = [0, 3.4, 5.6, 8.0, 10.4, 12.8, 16.6, 20.0];
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const curve = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], ss(pts[i - 1][0], pts[i][0], x)); return pts[pts.length - 1][1]; };
 const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 const NAVY = '#0E1621', ORANGE = '#FF6B1A', CREAM = '#F4F1EA';
@@ -207,19 +208,99 @@ function split(t) {
   g.fillStyle = CREAM; g.fillRect(0, 954, 1080, 12);
 }
 
+// ---------- P2 : le compteur, vu de sa place (la route vibre légèrement) ----------
+function insertCluster(t, t0) {
+  const k = t - t0, jx = Math.sin(t * 31) * 1.5, jy = Math.sin(t * 23) * 1.5;   // vibration de route
+  g.save(); g.translate(jx, jy);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#26333F'], [0.55, '#1A2431'], [1, '#10161E']]); g.fillRect(-10, -10, 1100, 1940);
+  g.fillStyle = rad(540, 760, 40, 700, [[0, 'rgba(120,200,230,0.10)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 0, 1080, 1920);   // halo du combiné
+  rr(150, 560, 780, 420, 120, '#0B1017');                                                // casquette du combiné
+  cluster(540, 800, 2.75 + 0.04 * k);
+  const sw = ((k * 0.45) % 1.4) - 0.2;                                                   // reflet qui glisse sur la vitre
+  g.save(); g.beginPath(); g.roundRect(215, 625, 650, 350, 80); g.clip();
+  g.fillStyle = 'rgba(255,255,255,0.07)'; g.beginPath(); g.moveTo(215 + sw * 900, 625); g.lineTo(295 + sw * 900, 625); g.lineTo(195 + sw * 900, 975); g.lineTo(115 + sw * 900, 975); g.fill(); g.restore();
+  g.strokeStyle = '#090D12'; g.lineWidth = 110; g.beginPath(); g.ellipse(540, 1900, 700, 520, 0, Math.PI * 1.06, Math.PI * 1.94); g.stroke();   // haut du volant
+  g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 6; g.beginPath(); g.ellipse(540, 1872, 700, 520, 0, Math.PI * 1.15, Math.PI * 1.6); g.stroke();
+  for (const sd of [-1, 1]) { g.fillStyle = FUR_D; g.beginPath(); g.ellipse(540 + sd * 520, 1480, 70, 52, sd * 0.6, 0, TAU); g.fill(); g.fillStyle = MASK; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(540 + sd * (488 + i * 22), 1446 + i * 8, 10, 0, TAU); g.fill(); } }   // ses pattes sur le volant
+  g.restore();
+}
+
+// ---------- P3 : la pédale de frein, vue d'en haut ----------
+function insertPedal(t, t0) {
+  const k = t - t0;
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0D1218'], [1, '#1A222C']]); g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,255,${0.015 + 0.02 * rnd(i)})`; g.fillRect(1080 * rnd(i * 5), 1200 + 720 * rnd(i * 9), 3, 3); }   // tapis
+  g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(0, 1180, 1080, 8);
+  const press = curve([[0, 0], [0.6, 0], [0.85, 1], [1.2, 1], [1.4, 0]], k);
+  // bras de pédale
+  g.strokeStyle = lin(0, 0, 60, 0, [[0, '#2C333C'], [1, '#4A535E']]); g.lineWidth = 46; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(610, -40); g.quadraticCurveTo(600, 450, 555, 860 + 40 * press); g.stroke();
+  // patin : métal poli à nu, restes de caoutchouc déchiré
+  g.save(); g.translate(540, 1060 + 50 * press); g.rotate(-0.1); g.scale(1.3 - 0.06 * press, 1.3 - 0.06 * press);
+  shadow(40, 'rgba(0,0,0,0.6)', 0, 20); rr(-250, -185, 500, 370, 46, '#7E8792'); noShadow();
+  g.fillStyle = lin(-250, -185, 250, 185, [[0, '#B9C2CC'], [0.45, '#8C96A1'], [0.55, '#D7DEE5'], [1, '#77818C']]); g.beginPath(); g.roundRect(-250, -185, 500, 370, 46); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 2; for (let i = 0; i < 26; i++) { g.beginPath(); g.moveTo(-230, -160 + i * 12); g.lineTo(230, -150 + i * 12); g.stroke(); }   // métal brossé par l'usure
+  g.fillStyle = '#1C2025';
+  g.beginPath(); g.moveTo(-250, 70); for (let i = 0; i <= 14; i++) g.lineTo(-250 + i * 35.7, 70 - (i % 2 ? 40 : 4) - 14 * rnd(i)); g.lineTo(250, 140); g.quadraticCurveTo(250, 185, 204, 185); g.lineTo(-204, 185); g.quadraticCurveTo(-250, 185, -250, 140); g.closePath(); g.fill();   // caoutchouc restant, bord déchiré
+  for (let j = 0; j < 3; j++) { g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(-230, 110 + j * 24, 460, 8); }                       // rainures du caoutchouc restant
+  g.fillStyle = '#1C2025'; g.beginPath(); g.ellipse(-170, -20, 34, 16, 0.2, 0, TAU); g.ellipse(150, -70, 26, 12, -0.2, 0, TAU); g.ellipse(60, 10, 18, 9, 0, 0, TAU); g.fill();   // îlots
+  g.restore();
+  // sa patte arrière : descend, appuie, se retire vers le haut à droite
+  const down = ss(0.2, 0.6, k), off = ss(1.4, 1.9, k);
+  const fx = lerp(lerp(900, 560, down), 1180, off), fy = lerp(lerp(500, 990, down), 340, off) + 50 * press;
+  g.save(); g.translate(fx, fy); g.rotate(-0.55);
+  g.fillStyle = lin(0, -400, 0, 0, [[0, '#5A5F67'], [1, FUR]]); g.beginPath(); g.moveTo(-90, -600); g.lineTo(90, -600); g.quadraticCurveTo(140, -100, 120, 40); g.lineTo(-120, 40); g.quadraticCurveTo(-140, -100, -90, -600); g.fill();
+  g.fillStyle = FUR; g.beginPath(); g.ellipse(0, 70, 150, 120, 0, 0, TAU); g.fill();
+  g.fillStyle = MASK; for (let i = 0; i < 5; i++) { const a = -0.9 + i * 0.45; g.beginPath(); g.ellipse(Math.sin(a) * 120, 150 + Math.cos(a) * 30 - 40, 26, 22, a, 0, TAU); g.fill(); }   // doigts
+  g.restore();
+}
+
+// ---------- P5 : l'autocollant, vu de sa place ----------
+function insertSticker(t, t0) {
+  const k = t - t0;
+  g.fillStyle = lin(0, 0, 0, 1500, [[0, '#7DB9E6'], [1, '#D8EBF2']]); g.fillRect(0, 0, 1080, 1920);
+  ridge(1300, 60, 3.3, '#9CC2B4');
+  for (let i = 0; i < 6; i++) tree(80 + i * 190 - k * 4, 1330, 1.1, '#4F8A5B', '#6FA873');   // la voiture s'est arrêtée : les arbres ne bougent presque plus
+  g.fillStyle = '#7FAE6A'; g.fillRect(0, 1330, 1080, 600);
+  g.fillStyle = lin(0, 1500, 0, 1920, [[0, '#2A3644'], [1, '#18212B']]); g.beginPath(); g.moveTo(0, 1560); g.quadraticCurveTo(540, 1500, 1080, 1560); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();   // tableau de bord
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 230); g.beginPath(); g.moveTo(0, 230); g.lineTo(170, 230); g.lineTo(0, 1500); g.fill();   // toit + montant (côté conducteur : à gauche vu de dedans)
+  rr(200, 160, 520, 80, 30, '#5C6672');                                                                                        // pare-soleil relevé
+  g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.moveTo(820, 230); g.lineTo(900, 230); g.lineTo(700, 1560); g.lineTo(620, 1560); g.fill();
+  const z = lerp(3.4, 4.1, ss(0, 2.4, k));
+  sticker(400, 560, z, 0.04);
+  // reflet doux qui glisse sur la vitre pour que l'image vive
+  const sx = ((k * 0.35) % 1.6) - 0.3;
+  g.fillStyle = 'rgba(255,255,255,0.07)'; g.beginPath(); g.moveTo(sx * 1080, 230); g.lineTo(sx * 1080 + 90, 230); g.lineTo(sx * 1080 - 110, 1560); g.lineTo(sx * 1080 - 200, 1560); g.fill();
+}
+
 window.draw = function (t) {
   g.setTransform(1, 0, 0, 1, 0, 0); noShadow();
   const S = window.SHOTS;
-  if (t < S[1]) {
+  if (t < S[1]) {                                      // P1 : l'essai, il est content ; à la fin il baisse les yeux vers le compteur
     const z = lerp(1.5, 1.25, ss(0, 3.4, t));
     g.save(); g.translate(540, 1080); g.scale(z, z); g.translate(-540, -1150);
-    scene(t, 0.9); car(t, { s: 1.08, bob: 1, dip: 0, headDy: 4 * Math.sin(t * 6), mouth: 'smile', lookX: 0, lookY: 0 });
+    scene(t, 0.9); car(t, { s: 1.08, bob: 1, dip: 0, headDy: 4 * Math.sin(t * 6), mouth: 'smile', lookX: 0, lookY: 7 * ss(2.8, 3.2, t) });
     g.restore();
     const a = ss(0.05, 0.25, t) * (1 - ss(2.8, 3.1, t)); txt('One detail here could', 540, 250, 66, CREAM, a); txt('cost you thousands.', 540, 334, 66, CREAM, a);
-  } else if (t >= S[5] && t < S[6]) {
-    split(t);
+  } else if (t < S[2]) insertCluster(t, S[1]);
+  else if (t < S[3]) insertPedal(t, S[2]);
+  else if (t < S[4]) {                                 // P4 : la voiture s'arrête (le nez plonge), il est projeté puis lève les yeux vers le coin du pare-brise
+    const k = ss(8.0, 9.0, t);
+    const z = lerp(1.25, 1.3, ss(8.0, 10.4, t));
+    g.save(); g.translate(540, 1080); g.scale(z, z); g.translate(-540, -1150);
+    scene(8.0 * 1 + (t - 8.0) * (1 - k) * 0.6, 0.9 * (1 - k));
+    const dip = 30 * Math.sin(cl((t - 8.0) / 1.0) * Math.PI) * (1 - cl((t - 9.0) / 0.6) * 0.5);
+    const jolt = -14 * Math.sin(cl((t - 8.0) / 0.7) * Math.PI);
+    const up = ss(9.2, 9.6, t);
+    car(t, { s: 1.08, bob: 1 - k, dip, headDy: jolt, mouth: t < 9.3 ? 'smile' : 'o', eyeO: t > 9.4 ? 1.25 : 1, worry: 0.4 * up, lookX: 6 * up, lookY: -7 * up });
+    g.restore();
+  } else if (t < S[5]) insertSticker(t, S[4]);
+  else if (t < S[6]) {                                 // P6 : les deux moitiés glissent en place, puis la phrase
+    const k = lerp(0.45, 1, ss(12.8, 13.2, t));   // les moitiés partent déjà à moitié ouvertes : pas d'image noire sur la coupe
+    g.save(); split(t); g.restore();
+    if (k < 1) { g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 960 * (1 - k)); g.fillRect(0, 960 + 960 * k, 1080, 960 * (1 - k)); }
     if (t > 13.4) { const a = ss(13.4, 13.8, t); g.fillStyle = `rgba(14,22,33,${0.72 * a})`; g.fillRect(0, 880, 1080, 160); txt('Only one of these', 540, 928, 62, CREAM, a); txt('can be true.', 540, 994, 62, ORANGE, a); }
-  } else {
+  } else {                                             // P7 : arrêté, oreilles basses, il secoue la tête
     const z = lerp(1.0, 1.4, ss(16.6, 18.0, t));
     g.save(); g.translate(540, 2050); g.scale(z, z); g.translate(-540, -2050);
     scene(10.4, 0); car(t, { s: 1.08, bob: 0, dip: 0, ears: ss(16.6, 17.0, t), worry: 1, mouth: 'flat', headDx: 10 * Math.sin((t - 16.6) * 9) * (t < 17.8 ? 1 : 0), lookX: -3, lookY: 3 });
