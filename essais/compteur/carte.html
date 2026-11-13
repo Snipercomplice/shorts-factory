@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Carte spatiale + identité du Reel compteur (préproduction film-canvas). Rendu : node tools/rendu_html.mjs essais/compteur/carte.html x --frames 0 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}</style></head><body>
+<canvas id="c" width="1080" height="1500"></canvas>
+<script>
+const g = document.getElementById('c').getContext('2d'), TAU = Math.PI * 2;
+window.DUR = 0.1;
+const NAVY = '#0E1621', ORANGE = '#FF6B1A', CREAM = '#F4F1EA';
+function rr(x, y, w, h, r, f) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = f; g.fill(); }
+function t(s, x, y, size = 26, col = NAVY, w = 700, al = 'left') { g.font = `${w} ${size}px Inter, Arial`; g.fillStyle = col; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+function camMark(x, y, ang, label, col) {
+  g.save(); g.translate(x, y); g.rotate(ang);
+  g.fillStyle = col + '33'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 230, -0.35, 0.35); g.fill();
+  rr(-34, -22, 50, 44, 8, col); g.beginPath(); g.moveTo(16, -14); g.lineTo(40, -26); g.lineTo(40, 26); g.lineTo(16, 14); g.fill();
+  g.restore(); t(label, x + 30 * Math.cos(ang + 2.2) - 30, y + 46 * Math.sin(ang + 1.6) + 4, 30, col, 800);
+}
+window.draw = function () {
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 1080, 1500);
+  t('Carte : la place du conducteur, vue de dessus', 40, 50, 36, NAVY, 800);
+  t('Un seul lieu. L’avant de la voiture est en haut.', 40, 95, 26, '#555', 500);
+  // voiture vue de dessus (avant en haut)
+  g.save(); g.translate(540, 560);
+  rr(-300, -420, 600, 880, 160, '#D8D3C8');                  // carrosserie
+  g.fillStyle = '#9FD0EE'; g.beginPath(); g.moveTo(-250, -250); g.lineTo(250, -250); g.lineTo(210, -150); g.lineTo(-210, -150); g.fill();   // pare-brise
+  rr(-250, -150, 500, 70, 10, '#1B2633');                    // tableau de bord
+  // autocollant + pare-soleil (coin haut du pare-brise, côté conducteur = gauche aux USA)
+  rr(-205, -240, 46, 30, 4, '#EADFC2'); rr(-205, -240, 46, 9, 2, ORANGE);
+  rr(-230, -168, 150, 22, 6, '#5C6672');
+  t('autocollant', -330, -275, 22, ORANGE, 800); t('pare-soleil', -330, -195, 22, '#5C6672', 800);
+  rr(-20, -200, 40, 18, 6, '#2E3A48'); t('rétro + étiquette', 30, -205, 20, '#555', 600);
+  rr(-200, -132, 110, 40, 8, '#0A1A24'); t('combiné', -195, -60, 22, '#0A1A24', 800);
+  g.strokeStyle = '#0B0F14'; g.lineWidth = 14; g.beginPath(); g.moveTo(-205, -45); g.lineTo(-85, -45); g.stroke();   // volant
+  rr(-200, -10, 120, 150, 30, '#3A2F2A'); rr(70, -10, 120, 150, 30, '#3A2F2A');   // sièges
+  g.fillStyle = '#8A8F98'; g.beginPath(); g.arc(-140, 40, 44, 0, TAU); g.fill(); t('raton', -175, 115, 22, '#fff', 800);
+  rr(-175, -125, 30, 22, 4, '#7A838E'); t('pédale', -330, -95, 22, '#7A838E', 800);
+  g.restore();
+  camMark(860, 600, Math.PI, 'C1', '#2F7DD1');
+  t('P1, P3 : côté passager, vers la gauche', 650, 700, 22, '#2F7DD1', 600);
+  camMark(560, 470, Math.PI * 1.15, 'C2', '#7A4FD1');
+  t('P2 : bas, vers la pédale', 610, 420, 22, '#7A4FD1', 600);
+  camMark(400, 600, -Math.PI / 2, 'C3', ORANGE);
+  t('P4-P6 : ses yeux,', 250, 690, 22, ORANGE, 600); t('autocollant puis combiné', 250, 718, 22, ORANGE, 600);
+  // identité
+  t('Identité', 40, 1080, 36, NAVY, 800);
+  const pal = [['#0E1621', 'habitacle, nuit de la marque'], ['#1B2633', 'tableau de bord'], ['#9FD0EE', 'ciel du parc'], ['#C9C2B3', 'bitume clair'], ['#FF6B1A', 'orange : prix, autocollant, stylo'], ['#EADFC2', 'autocollant jauni'], ['#BFF3FF', 'chiffres du combiné'], ['#8A8F98', 'raton']];
+  pal.forEach(([c, n], i) => { const x = 40 + (i % 2) * 520, y = 1140 + Math.floor(i / 2) * 70; rr(x, y - 25, 60, 50, 8, c); g.strokeStyle = '#ccc'; g.lineWidth = 1; g.strokeRect(x, y - 25, 60, 50); t(n, x + 80, y, 24, NAVY, 600); });
+  t('Lumière : plein jour dehors, habitacle sombre ; seuls le combiné et l’autocollant accrochent l’œil.', 40, 1440, 22, '#555', 500);
+};
+window.draw(0);
+</script></body></html>
