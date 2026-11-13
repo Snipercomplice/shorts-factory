@@ -9,10 +9,20 @@
 <script>
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const TAU = Math.PI * 2;
-const SS = [0, 3.4, 6.4, 8.0, 11.6, 14.6, 16.2, 21.6];     // plans (temps de l'histoire)
-window.DUR = SS[SS.length - 1];
-window.SHOTS = SS;
-window.COUPES = SS.slice(1, -1);
+const SS = [0, 3.4, 6.4, 8.0, 11.6, 14.6, 16.2, 21.6];     // plans du film muet validé par h (GO 13/11 22:37), temps de l'histoire
+// Version voix (24,2 s) : VS = début de chaque plan en temps film ; KV(i, kf) = temps propre du plan pour l'image validée.
+// P2 ralenti à 0,83 ; P3 allongé par l'amont (le trou arrive plus tard, la roue saute sur « bump ») ; P7 carton après la voix.
+// ?muet dans l'URL = film muet de 21,6 s. Voix posée par voix/poser.py aux mêmes repères (= SUBS).
+const MUET = /muet/.test(location.search);
+const VS = [0, 3.4, 7.0, 10.6, 14.2, 17.2, 18.8, 24.2];
+const KV = (i, kf) => i === 1 ? kf * 3.0 / 3.6 : i === 2 ? kf - 2.05 : kf;
+const PL = MUET ? SS : VS;
+window.DUR = PL[PL.length - 1];
+window.SHOTS = PL;
+window.COUPES = PL.slice(1, -1);
+// sous-titres (temps film), en bas ; pas de sous-titre sur le hook, déjà écrit en carton
+const SUBS = [[3.55, 6.8, ["It's the most the tire can take,", 'not what your car needs.']], [7.05, 10.15, ['Pumped to the max,', "it can't soak up a single bump."]],
+  [10.8, 13.7, ['Your number is on a sticker', "inside the driver's door."]], [14.6, 16.3, ['Check it cold,', 'before you drive.']], [19.1, 20.95, ['Same road. Smooth ride.']]];
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -506,35 +516,32 @@ function crackRoad(scroll) {                       // fissures sombres qui filen
 // MONTAGE
 // =====================================================================================================
 function cam(z, cx, cy) { g.translate(540, 1000); g.scale(z, z); g.translate(-cx, -cy); }
-function drawS(t) {
+function drawS(i, k, t) {
   g.setTransform(1, 0, 0, 1, 0, 0); noShadow();
-  const S = SS;
-  if (t < S[1]) {                                       // P1 : le raton gonfle jusqu'au chiffre moulé sur le pneu (le pneu se raidit) ; carton
-    const k = t;
+  if (i === 0) {                                       // P1 : le raton gonfle jusqu'au chiffre moulé sur le pneu (le pneu se raidit) ; carton
     const psi = lerp(30, 51, ss(0.3, 2.6, k));
     tireStill(t, { zoom: lerp(1.0, 1.08, ss(0, 3.4, k)), cy: 960, flat: lerp(30, 4, ss(0.3, 2.6, k)), hi: ss(1.9, 2.4, k), psi, psiCol: psi > 50.5 ? '#FFD27A' : '#FFB37A', hiss: 0 });
     const a = ss(0.05, 0.3, k) * (1 - ss(3.1, 3.38, k)); txt("Don't fill your tires", 540, 430, 72, CREAM, a); txt('to this number.', 540, 520, 72, ORANGE, a);
-  } else if (t < S[2]) {                                // P2 : il roule, la voiture rebondit sur chaque fissure ; papa et lui secoués
-    const k = t - S[1], b = bumpAt(k, BUMPS);
+  } else if (i === 1) {                                // P2 : il roule, la voiture rebondit sur chaque fissure ; papa et lui secoués
+    const b = bumpAt(k, BUMPS);
     g.save(); cam(lerp(1.42, 1.5, ss(0, 3, k)), 540, 1060); scene(t, 2.4 * k); crackRoad(2.4 * k);
     car(t, { cx: 540, cy: 1180, s: 1.08, dip: -22 * b, headDy: -26 * b, eyes: Math.abs(b) > 0.35 ? 'squeeze' : 'open', mouth: 'grit', ears: 0.5 + 0.3 * b, brow: 0.4,
       dad: { headDy: -22 * jolt(k, 0.62, 1, 26, 6.5) - 22 * jolt(k, 1.42, 1, 26, 6.5) - 22 * jolt(k, 2.12, 1, 26, 6.5) - 22 * jolt(k, 2.67, 1, 26, 6.5), eyes: 'open', mouth: 'flat', brow: 0.2 + 0.6 * ss(1.4, 2.0, k), lookX: 10 * ss(2.2, 2.6, k), ears: 0.2 } });
     g.restore();
-  } else if (t < S[3]) {                                // P3 : la roue vue de côté, gonflée au max : la fissure la fait sauter
-    const k = t - S[2], hitT = (1500 - WH.x) / 520;
+  } else if (i === 2) {                                // P3 : la roue vue de côté, gonflée au max : la fissure la fait sauter
+    const hitT = (1500 - WH.x) / 520;
     tireRolling(t, { k: k + 1.2, flat: 4, hard: true, hitK: k + 1.2 - hitT });
-  } else if (t < S[4]) {                                // P4 : papa ouvre la portière et tapote l'étiquette
-    const k = t - S[3];
+  } else if (i === 3) {                                // P4 : papa ouvre la portière et tapote l'étiquette
+
     doorJamb(t, { k, zoom: lerp(1.0, 1.42, ss(0.7, 2.0, k)) + 0.08 * ss(2.0, 3.6, k), cx: lerp(540, 520, ss(0.7, 2.0, k)), cy: lerp(960, 760, ss(0.7, 2.0, k)) - 15 * ss(2.0, 3.6, k), tap: k > 0.7 ? (k - 0.7) : null, hi: ss(1.6, 2.0, k) });
-  } else if (t < S[5]) {                                // P5 : retour à la roue : il dégonfle jusqu'à 35, le pneu s'assoit
-    const k = t - S[4];
+  } else if (i === 4) {                                // P5 : retour à la roue : il dégonfle jusqu'à 35, le pneu s'assoit
+
     const psi = lerp(51, 35, ss(0.4, 2.3, k));
     tireStill(t, { zoom: lerp(1.08, 1.02, ss(0, 3, k)), cy: 960, flat: lerp(4, 30, ss(0.4, 2.3, k)), hi: 0, psi, psiCol: psi < 35.5 ? '#8FF0B0' : '#FFB37A', hiss: ss(0.3, 0.5, k) * (1 - ss(2.2, 2.4, k)) });
-  } else if (t < S[6]) {                                // P6 : même fissure, le pneu l'avale
-    const k = t - S[5];
+  } else if (i === 5) {                                // P6 : même fissure, le pneu l'avale
+
     tireRolling(t, { k: k + 1.2, flat: 30, hard: false, hitK: -1 });
   } else {                                              // P7 : la même route, en douceur ; papa hoche la tête ; carton au centre
-    const k = t - S[6];
     const soft = bumpAt(k, [0.5, 1.3, 2.0]) * 0.12;
     const z = lerp(1.5, 1.42, ss(0.6, 1.6, k)) - 0.04 * ss(1.6, 5.4, k), cy = lerp(1060, 880, ss(0.6, 1.6, k)) - 20 * ss(1.6, 5.4, k);
     g.save(); cam(z, 540, cy); scene(t, 2.4 * (k + 3)); crackRoad(2.4 * (k + 3));
@@ -542,9 +549,22 @@ function drawS(t) {
     car(t, { cx: 540, cy: 1180, s: 1.08, dip: -22 * soft, headDy: -10 * soft, eyes: blink ? 'closed' : 'open', mouth: 'smile', ears: -0.1, lookX: k > 1.0 && k < 2.4 ? -10 : 0,
       dad: { headDy: 8 * Math.sin(Math.PI * cl((k - 1.4) / 0.4)) + 8 * Math.sin(Math.PI * cl((k - 1.9) / 0.4)), eyes: k > 1.4 && k < 2.4 ? 'closed' : 'open', mouth: 'smile', lookX: 10, ears: 0 } });
     g.restore();
-    if (k > 1.5) { const a = ss(1.5, 1.9, k); g.fillStyle = `rgba(14,22,33,${0.74 * a})`; g.fillRect(0, 800, 1080, 250); txt('The right pressure is in your door.', 540, 880, 54, CREAM, a); txt('Not on your tire.', 540, 970, 60, ORANGE, a); }
+    const c0 = MUET ? 1.5 : 2.1; if (k > c0) { const a = ss(c0, c0 + 0.4, k); g.fillStyle = `rgba(14,22,33,${0.74 * a})`; g.fillRect(0, 800, 1080, 250); txt('The right pressure is in your door.', 540, 880, 54, CREAM, a); txt('Not on your tire.', 540, 970, 60, ORANGE, a); }
   }
 }
-window.draw = function (tf) { tf = cl(tf, 0, window.DUR - 1e-4); drawS(tf); };
+function caption(lines, t, a, b, y = 1500, size = 56) {   // sous-titre bas (≈ 78 %), bandeau sombre léger, au-dessus de la zone masquée par Instagram
+  const al = ss(a - 0.06, a + 0.06, t) * (1 - ss(b - 0.08, b, t)); if (al < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `700 ${size}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  lines.forEach((l, i) => { const w = g.measureText(l).width + 56, yy = y + i * size * 1.18 - 10 * (1 - al);
+    g.fillStyle = `rgba(10,14,24,${0.55 * al})`; g.beginPath(); g.roundRect(540 - w / 2, yy - size * 0.72, w, size * 1.44, size * 0.4); g.fill(); });
+  g.shadowColor = 'rgba(8,10,20,0.75)'; g.shadowBlur = 18; g.fillStyle = `rgba(255,255,255,${al})`;
+  lines.forEach((l, i) => g.fillText(l, 540, y + i * size * 1.18 - 10 * (1 - al)));
+  g.restore();
+}
+window.draw = function (tf) {
+  tf = cl(tf, 0, window.DUR - 1e-4); let i = 0; while (i < PL.length - 2 && tf >= PL[i + 1]) i++;
+  const kf = tf - PL[i]; drawS(i, MUET ? kf : KV(i, kf), tf);
+  if (!MUET) SUBS.forEach(([a, b, l]) => caption(l, tf, a, b));
+};
 window.draw(0);
 </script></body></html>
