@@ -82,6 +82,10 @@ personnage et le même objet restent reconnaissables d'un plan à l'autre ; un s
 - Plafond du Canvas 2D : ambiance, lumière, illustration riche oui ; photoréalisme non.
 
 ### 1.4 Storyboard
+**Faisabilité d'abord** : classer chaque plan « je sais le dessiner bien en Canvas » ou non. Objets, visages de face,
+véhicules de face ou de profil, schémas : oui. Corps assis ou en perspective, mains qui manipulent, poses complexes : non,
+sauf preuve sur une image de qualité finale. Contourner par le cadrage (compteur, 13/11 : raton vu de face derrière le
+pare-brise, seule la tête) plutôt que dessiner mal.
 Penser en **plans et compositions**, pas en coordonnées de caméra. Pour chaque plan : fonction dramatique ; cadrage et
 échelle ; premier, deuxième, arrière-plan ; position et mouvement des personnages ; action réellement animée ; état de la
 lumière ; début et fin approximatifs ; raccord vers le suivant ; ce que le spectateur a compris à la fin du plan.
@@ -99,6 +103,9 @@ lumière ; début et fin approximatifs ; raccord vers le suivant ; ce que le spe
   quand elle veut surprendre ou ponctuer, si un repère commun (sujet, regard, lumière) garde le spectateur orienté.
 
 ### 1.5 Prévisualisation légère
+- **Images de qualité finale** (2-3, obligatoires) : le cadre d'ouverture, le temps fort et le cadre final dessinés au
+  niveau du film livré, à côté de l'animatic. h juge le dessin sur ce qu'il voit : un animatic seul en aplats fait rejeter
+  un bon storyboard pour un dessin laid (compteur, 13/11, deux allers-retours).
 - **Planche des images clés** sortie du vrai fichier (`rendu_html.mjs --frames`), dont le cadre d'ouverture, le temps fort
   et le cadre final.
 - **Planche des raccords** : pour chaque coupe, dernière image avant / première après, côte à côte.

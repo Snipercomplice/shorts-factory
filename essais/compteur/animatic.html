@@ -1,0 +1,182 @@
+<!doctype html>
+<!-- Reel auto « Only one can be true » (compteur / autocollant de vidange) : ANIMATIC v3 de préproduction (skill film-canvas, phase 1).
+     v3 (h 13/11 18:46) : la voiture vue de DEHORS, DE FACE, qui roule ; on ne voit du raton que sa tête derrière le pare-brise.
+     Quand on parle du kilométrage, gros plans sur les indices (compteur, pédale, autocollant), puis une courte explication.
+     Aplats volontairement simples : il juge l'histoire, les raccords et le timing, pas le dessin.
+     Rendu : node tools/rendu_html.mjs essais/compteur/animatic.html animatic.mp4 --fps 12
+     Canvas 540×960 ; tout est dessiné en coordonnées 1080×1920. window.draw(t) fonction pure du temps ; DUR, SHOTS, COUPES. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="540" height="960"></canvas>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const K = cv.width / 1080, TAU = Math.PI * 2;
+window.DUR = 20.0;
+// P1 essai sur route (vue de face) | P2 compteur | P3 pédale | P4 il freine, lève les yeux | P5 autocollant | P6 les deux nombres + explication | P7 retour : il s'arrête, verdict
+window.SHOTS = [0, 3.4, 5.6, 8.0, 10.4, 12.8, 16.6, 20.0];
+window.COUPES = [3.4, 5.6, 8.0, 10.4, 12.8, 16.6];
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const outB = x => { x = cl(x); const s = 1.7, y = x - 1; return 1 + (s + 1) * y * y * y + s * y * y; };
+const curve = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], ss(pts[i - 1][0], pts[i][0], x)); return pts[pts.length - 1][1]; };
+
+// ---------- identité ----------
+const NAVY = '#0E1621', DASH = '#1B2633', DASH2 = '#243244', ORANGE = '#FF6B1A', CREAM = '#F4F1EA';
+const SKY = '#9FD0EE', LOT = '#C9C2B3', FUR = '#8A8F98', FUR2 = '#6B707A', FUR3 = '#A9ADB4', MASK = '#2A2D33';
+const STICK = '#EADFC2', SCREEN = '#0A1A24', GLOW = '#BFF3FF';
+
+function txt(s, x, y, size, col = CREAM, al = 1, stroke = true) {
+  g.save(); g.globalAlpha = al; g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (stroke) { g.lineWidth = size * 0.16; g.strokeStyle = NAVY; g.lineJoin = 'round'; g.strokeText(s, x, y); }
+  g.fillStyle = col; g.fillText(s, x, y); g.restore();
+}
+function rr(x, y, w, h, r, fill) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); }
+function sticker(x, y, s, rot = -0.04) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  rr(-60, -42, 120, 84, 6, STICK);
+  g.fillStyle = ORANGE; g.beginPath(); g.roundRect(-60, -42, 120, 22, [6, 6, 0, 0]); g.fill();
+  g.fillStyle = NAVY; g.font = '800 9px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('NEXT OIL CHANGE', 0, -31);
+  g.font = '800 25px Inter, Arial'; g.fillText('151,000', 0, 2);
+  g.font = '700 10px Inter, Arial'; g.fillText('MILES', 0, 26);
+  g.fillStyle = 'rgba(140,110,60,0.25)'; g.beginPath(); g.moveTo(60, 42); g.lineTo(36, 42); g.lineTo(60, 22); g.fill();
+  g.restore();
+}
+function cluster(x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  rr(-120, -58, 240, 116, 26, '#05080C'); rr(-108, -46, 216, 92, 18, SCREEN);
+  g.strokeStyle = 'rgba(191,243,255,0.35)'; g.lineWidth = 4; g.beginPath(); g.arc(0, 30, 90, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+  g.fillStyle = GLOW; g.font = '800 40px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('48,000', 0, 4); g.font = '700 12px Inter, Arial'; g.fillText('MILES', 0, 34);
+  g.restore();
+}
+
+// ---------- C2 : pédalier ----------
+function drawC2(t) {
+  const s = 1 + 0.03 * (t - 3.2);
+  g.save(); g.translate(540, 960); g.scale(s, s); g.translate(-540, -960);
+  g.fillStyle = '#121A24'; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = '#1A2430'; g.fillRect(0, 1350, 1080, 600);
+  g.strokeStyle = '#3A4350'; g.lineWidth = 40; g.beginPath(); g.moveTo(560, 0); g.lineTo(540, 820); g.stroke();
+  g.save(); g.translate(540, 980); g.rotate(-0.12);
+  rr(-230, -170, 460, 340, 40, '#8A939E');
+  g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(-170, -120, 260, 22); g.fillRect(-120, -70, 150, 14);
+  g.fillStyle = '#20252B'; g.beginPath(); g.moveTo(-230, 60); for (let i = 0; i <= 12; i++) g.lineTo(-230 + i * 38.3, 60 - (i % 2 ? 34 : 6)); g.lineTo(230, 170); g.lineTo(-230, 170); g.fill();
+  g.fillRect(-200, -20, 70, 34); g.fillRect(110, -40, 60, 30);
+  g.restore();
+  const press = curve([[3.2, 0], [3.5, 1], [3.95, 1], [4.05, 0], [5, 0]], t), off = ss(4.05, 4.5, t);
+  const fx = lerp(560, 1150, off), fy = lerp(950, 380, off) + 30 * press;
+  g.strokeStyle = FUR2; g.lineCap = 'round'; g.lineWidth = 170; g.beginPath(); g.moveTo(fx + 380, fy - 520); g.lineTo(fx + 60, fy - 40); g.stroke();
+  g.fillStyle = MASK; g.beginPath(); g.ellipse(fx, fy, 230, 120, -0.35, 0, TAU); g.fill();
+  g.restore();
+}
+
+
+// ---------- extérieur : la voiture vue de face qui roule vers nous (essai sur route) ----------
+// Volant à gauche de la voiture = à DROITE de l'écran quand on la regarde de face. L'autocollant est collé dans le coin
+// haut du pare-brise côté conducteur : vu de dehors, on n'en voit que le dos (un petit rectangle pâle), en haut à droite.
+const CAR = [540, 1150];
+function road(t, speed) {
+  g.fillStyle = SKY; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = '#7FB069'; g.fillRect(0, 760, 1080, 1160);                       // talus
+  for (let i = 0; i < 7; i++) { const x = (i * 260 + 60) % 1200 - 60; g.fillStyle = '#4E8A55'; g.beginPath(); g.arc(x, 740, 90, Math.PI, 0); g.fill(); }   // haies au loin
+  g.fillStyle = '#5A606A'; g.beginPath(); g.moveTo(470, 760); g.lineTo(610, 760); g.lineTo(1400, 1920); g.lineTo(-320, 1920); g.fill();   // route en perspective
+  for (let i = 0; i < 8; i++) {                                                   // tirets qui défilent vers nous
+    const z = ((i / 8 + t * speed) % 1), y = 760 + 1160 * z * z, w = 6 + 40 * z * z, h = 20 + 140 * z * z;
+    rr(540 - w / 2, y, w, h, 3, CREAM);
+  }
+}
+function carFront(t, opt) {
+  const bob = opt.bob * Math.sin(t * 9) * 4 + opt.dip;                             // suspension ; plongée au freinage
+  g.save(); g.translate(CAR[0], CAR[1] + bob);
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(0, 330 - bob, 430, 50, 0, 0, TAU); g.fill();   // ombre
+  rr(-400, 230, 110, 120, 30, '#1A1A1A'); rr(290, 230, 110, 120, 30, '#1A1A1A');    // roues
+  g.fillStyle = CREAM; g.beginPath(); g.moveTo(-300, -260); g.lineTo(300, -260); g.lineTo(360, -60); g.lineTo(420, 20); g.lineTo(420, 280); g.lineTo(-420, 280); g.lineTo(-420, 20); g.lineTo(-360, -60); g.fill();   // carrosserie
+  // pare-brise + intérieur
+  g.fillStyle = '#20303F'; g.beginPath(); g.moveTo(-270, -230); g.lineTo(270, -230); g.lineTo(330, -60); g.lineTo(-330, -60); g.fill();
+  // le raton (tête seule) derrière le volant, côté droit de l'écran
+  const hx = 150 + opt.headDx, hy = -150 + opt.headDy;
+  const ears = opt.ears;
+  g.save(); g.translate(hx, hy); g.scale(1.3, 1.3); g.translate(-hx, -hy);
+  for (const sd of [-1, 1]) { g.save(); g.translate(hx + sd * 50, hy - 60); g.rotate(sd * (0.2 + 0.9 * ears)); g.fillStyle = FUR; g.beginPath(); g.moveTo(-26, 14); g.lineTo(0, -46); g.lineTo(26, 14); g.fill(); g.fillStyle = MASK; g.beginPath(); g.moveTo(-14, 8); g.lineTo(0, -26); g.lineTo(14, 8); g.fill(); g.restore(); }
+  g.fillStyle = FUR; g.beginPath(); g.ellipse(hx, hy, 80, 72, 0, 0, TAU); g.fill();
+  g.fillStyle = MASK; g.beginPath(); g.ellipse(hx, hy - 8, 70, 24, 0, 0, TAU); g.fill();
+  const ey = opt.lookUp ? -16 : -8;
+  for (const sd of [-1, 1]) { g.fillStyle = CREAM; g.beginPath(); g.ellipse(hx + sd * 28, hy - 8, 12, 12 * opt.eyeO, 0, 0, TAU); g.fill(); g.fillStyle = '#111'; g.beginPath(); g.arc(hx + sd * 28 + (opt.lookUp ? 6 : 0), hy + ey, 6, 0, TAU); g.fill(); }
+  g.fillStyle = '#E8E6E1'; g.beginPath(); g.ellipse(hx, hy + 30, 32, 22, 0, 0, TAU); g.fill();
+  g.fillStyle = '#111'; g.beginPath(); g.arc(hx, hy + 22, 9, 0, TAU); g.fill();
+  g.strokeStyle = '#111'; g.lineWidth = 4; g.beginPath();                          // bouche : sourire → bouche ronde
+  if (opt.smile > 0) { g.moveTo(hx - 22, hy + 38); g.quadraticCurveTo(hx, hy + 60, hx + 22, hy + 38); } else { g.moveTo(hx + 8, hy + 48); g.ellipse(hx, hy + 48, 8, 10, 0, 0, TAU); }
+  g.stroke();
+  g.restore();
+  rr(hx - 70, -78, 140, 18, 9, '#0B0F14');   // haut du volant, sous son menton
+  // dos de l'autocollant (coin haut du pare-brise, côté conducteur)
+  rr(190, -222, 52, 34, 3, '#D9D2BE');
+  // étiquette de prix au rétroviseur
+  rr(-40, -228, 80, 18, 6, '#2E3A48'); g.save(); g.translate(0, -210); g.rotate(0.12 * Math.sin(t * 4)); rr(-46, 14, 92, 34, 5, ORANGE); g.restore();
+  // reflet sur le pare-brise
+  g.fillStyle = 'rgba(255,255,255,0.13)'; g.beginPath(); g.moveTo(-200, -230); g.lineTo(-140, -230); g.lineTo(-230, -60); g.lineTo(-290, -60); g.fill();
+  // calandre, phares, plaque
+  rr(-170, 40, 340, 90, 30, '#2A2F36'); for (let i = 0; i < 4; i++) g.fillRect(-150, 58 + i * 18, 300, 6);
+  g.fillStyle = '#FFF7D6'; g.beginPath(); g.ellipse(-300, 40, 70, 42, 0, 0, TAU); g.ellipse(300, 40, 70, 42, 0, 0, TAU); g.fill();
+  rr(-420, 180, 840, 60, 24, '#D8D2C4'); rr(-80, 190, 160, 46, 6, '#FFFFFF');
+  g.restore();
+}
+
+// ---------- gros plans (intérieur) ----------
+function insertCluster(t, t0) {
+  g.fillStyle = DASH; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = '#141D28'; g.fillRect(0, 1250, 1080, 700);
+  const s = 3.0 + 0.12 * (t - t0);
+  cluster(540, 900, s);
+  g.strokeStyle = '#0B0F14'; g.lineWidth = 90; g.beginPath(); g.ellipse(540, 1700, 640, 330, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+}
+function insertSticker(t, t0) {
+  g.fillStyle = SKY; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = '#7FB069'; g.fillRect(0, 1300, 1080, 620);
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 260); g.beginPath(); g.moveTo(1080, 260); g.lineTo(840, 260); g.lineTo(1080, 1500); g.fill();   // toit + montant
+  g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.moveTo(300, 260); g.lineTo(400, 260); g.lineTo(140, 1920); g.lineTo(40, 1920); g.fill();
+  const k = ss(t0, t0 + 0.6, t), s = lerp(3.2, 4.0, k) + 0.08 * (t - t0);
+  sticker(620, 820, s, 0.03);
+}
+// P6 : les deux nombres l'un au-dessus de l'autre, puis la petite explication
+function split(t, t0) {
+  g.fillStyle = SKY; g.fillRect(0, 0, 1080, 960); g.fillStyle = DASH; g.fillRect(0, 960, 1080, 960);
+  sticker(540, 520, 3.2, 0.0);
+  cluster(540, 1430, 2.5);
+  g.fillStyle = CREAM; g.fillRect(0, 952, 1080, 16);
+}
+
+window.draw = function (t) {
+  g.setTransform(K, 0, 0, K, 0, 0);
+  g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  const S = window.SHOTS;
+  if (t < S[1]) {                     // P1 : il roule, content
+    const zoom = lerp(1.25, 1.0, ss(0, 3.4, t));
+    g.save(); g.translate(540, 1100); g.scale(zoom, zoom); g.translate(-540, -1100);
+    road(t, 0.9); carFront(t, { bob: 1, dip: 0, headDx: 0, headDy: 4 * Math.sin(t * 6), ears: 0, eyeO: 1, smile: 1, lookUp: 0 });
+    g.restore();
+  } else if (t < S[2]) insertCluster(t, S[1]);
+  else if (t < S[3]) drawC2(t - S[2] + 3.2);
+  else if (t < S[4]) {                // P4 : il freine (le nez plonge, la route ralentit), lève les yeux vers le coin du pare-brise
+    const k = ss(8.0, 8.7, t), v = 0.9 * (1 - k);
+    road(8.0 + (t - 8.0) * (1 - k * 0.9), v);
+    carFront(t, { bob: 1 - k, dip: 26 * Math.sin(Math.min(1, (t - 8.0) / 0.9) * Math.PI) , headDx: 18 * k, headDy: -6 * k, ears: 0, eyeO: t > 9.2 ? 1.3 : 1, smile: t < 9.2 ? 1 : 0, lookUp: t > 9.0 });
+  } else if (t < S[5]) insertSticker(t, S[4]);
+  else if (t < S[6]) split(t, S[5]);
+  else {                              // P7 : arrêté au bord de la route, oreilles basses, il hoche la tête « non »
+    const zoom = lerp(1.0, 1.35, ss(16.6, 18.0, t));
+    g.save(); g.translate(540, 2030); g.scale(zoom, zoom); g.translate(-540, -2030);
+    road(10.4, 0); carFront(t, { bob: 0, dip: 0, headDx: 14 * Math.sin((t - 16.6) * 9) * (t < 17.8 ? 1 : 0), headDy: 0, ears: ss(16.6, 17.0, t), eyeO: 1, smile: 0, lookUp: 0 });
+    g.restore();
+  }
+  // textes : accroche en haut ; explication courte en P6 ; carton final au centre vertical
+  if (t < 3.1) { const a = ss(0.05, 0.25, t) * (1 - ss(2.8, 3.1, t)); txt('One detail here could', 540, 250, 64, CREAM, a); txt('cost you thousands.', 540, 330, 64, CREAM, a); }
+  if (t > 13.4 && t < S[6]) { const a = ss(13.4, 13.8, t); g.fillStyle = `rgba(14,22,33,${0.6 * a})`; g.fillRect(0, 885, 1080, 150); txt('Only one of these', 540, 930, 60, CREAM, a); txt('can be true.', 540, 992, 60, ORANGE, a); }
+  if (t > 17.4) { const a = ss(17.4, 17.8, t); g.fillStyle = `rgba(14,22,33,${0.6 * a})`; g.fillRect(0, 870, 1080, 180); txt('Check the stickers', 540, 925, 62, CREAM, a); txt('before you sign.', 540, 995, 62, ORANGE, a); }
+  g.globalAlpha = 0.5; g.fillStyle = '#fff'; g.font = '600 26px monospace'; g.textAlign = 'right';
+  const p = S.findIndex((s, i) => t >= s && t < (S[i + 1] ?? 99)) + 1;
+  g.fillText(`P${p}  ${t.toFixed(1)} s`, 1060, 1890); g.globalAlpha = 1;
+};
+window.draw(0);
+</script></body></html>
