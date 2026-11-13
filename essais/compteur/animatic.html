@@ -1,12 +1,14 @@
 <!doctype html>
-<!-- Reel auto « Only one can be true » (compteur / autocollant de vidange) : ANIMATIC de préproduction (skill film-canvas, phase 1).
+<!-- Reel auto « Only one can be true » (compteur / autocollant de vidange) : ANIMATIC v2 de préproduction (skill film-canvas, phase 1).
+     v2 (h 13/11 18:39 : « le raccoon assis qui conduit est mal dessiné ») : la caméra passe DERRIÈRE SON ÉPAULE.
+     On ne dessine plus un corps assis de profil : seulement l'arrière de la tête, les oreilles, les épaules et les pattes.
+     Le jeu passe par la tête (se penche, cogne, se frotte, se tourne : on voit alors le museau), les oreilles et les pattes.
+     Bonus de mise en scène : le spectateur voit ce que voit le raton (pare-brise, autocollant, combiné) dans UN seul cadre.
      Aplats volontairement simples : il juge l'histoire, la géographie, les raccords et le timing, pas le dessin.
      Rendu : node tools/rendu_html.mjs essais/compteur/animatic.html animatic.mp4 --fps 12
      Images : ... --frames 0.5,4,9.6 --out dossier/
      Canvas 540×960 ; tout est dessiné en coordonnées 1080×1920 (width="1080" height="1920" pour la pleine taille).
-     Deux points de vue seulement, dans UN lieu (la place du conducteur, voir carte.html) :
-       C1 = caméra côté passager, profil, avant de la voiture à GAUCHE de l'écran (P1, P3) ; C2 = pédalier (P2, même axe, plus bas) ;
-       C3 = regard subjectif du conducteur vers le coin du pare-brise puis le combiné (P4-P6).
+     Deux caméras dans UN lieu (carte.html) : C1 derrière son épaule droite (P1, P3-P6), C2 pédalier (P2).
      window.draw(t) est une fonction pure du temps. window.DUR, window.SHOTS, window.COUPES. -->
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas>
@@ -14,8 +16,8 @@
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const K = cv.width / 1080, TAU = Math.PI * 2;
 window.DUR = 20.0;
-window.SHOTS = [0, 3.2, 5.0, 11.0, 20.0];   // P1 accroche | P2 pédale | P3 stylo + pare-soleil | P4-P6 regard subjectif (autocollant → compteur → verdict)
-window.COUPES = [3.2, 5.0, 11.0];
+window.SHOTS = [0, 3.2, 5.0, 11.0, 20.0];   // P1 accroche | P2 pédale | P3 stylo + pare-soleil | P4-P6 même caméra : autocollant → combiné → verdict
+window.COUPES = [3.2, 5.0];                 // 11.0 = poussée rapide de la même caméra, pas une coupe
 
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -23,35 +25,41 @@ const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2
 const outB = x => { x = cl(x); const s = 1.7, y = x - 1; return 1 + (s + 1) * y * y * y + s * y * y; };
 const curve = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], ss(pts[i - 1][0], pts[i][0], x)); return pts[pts.length - 1][1]; };
 
-// ---------- identité (preprod/identite) ----------
+// ---------- identité ----------
 const NAVY = '#0E1621', DASH = '#1B2633', DASH2 = '#243244', ORANGE = '#FF6B1A', CREAM = '#F4F1EA';
-const SKY = '#9FD0EE', LOT = '#C9C2B3', FUR = '#8A8F98', FUR2 = '#6B707A', MASK = '#2A2D33', SEAT = '#3A2F2A';
+const SKY = '#9FD0EE', LOT = '#C9C2B3', FUR = '#8A8F98', FUR2 = '#6B707A', FUR3 = '#A9ADB4', MASK = '#2A2D33';
 const STICK = '#EADFC2', SCREEN = '#0A1A24', GLOW = '#BFF3FF';
 
-// ---------- monde C1 (profil, avant à gauche) ----------
-const WS_TOP = [450, 225], WS_BOT = [70, 820];      // pare-brise : le pied est à l'avant (gauche), le haut au-dessus du conducteur
-const CLUSTER = [300, 855];                          // combiné numérique, face au conducteur
-const WHEEL = [520, 960];                            // volant (vu de profil)
-const BOARD = [540, 905];                            // planchette + contrat posés sur le volant
-const STICKER_C1 = [398, 322];                       // autocollant, coin haut du pare-brise, caché par le pare-soleil baissé
-const VISOR_HINGE = [440, 238];
-const PEDAL = [330, 1520];
-const HEAD = [655, 590];
+// ---------- monde C1 (derrière l'épaule droite du conducteur ; volant à gauche, voiture américaine) ----------
+const WS = { top: 175, bot: 905, l: 40, r: 1040 };   // pare-brise
+const STICKER = [250, 265];                          // coin haut gauche du pare-brise, derrière le pare-soleil baissé
+const VISOR = { x: 90, y: 170, w: 380 };             // pare-soleil côté conducteur (charnière en haut)
+const MIRROR = [640, 205];
+const CLUSTER = [450, 1000];                         // combiné, au-dessus du haut du volant
+const WHEEL = [450, 1260];                           // volant vu de dos
+const BOARD = [560, 1205];                           // planchette + contrat posés sur le volant
+const HEAD = [175, 1430];                            // arrière de sa tête, au premier plan à gauche
 
-// ---------- mise en scène (temps) ----------
-// Chaîne de causes visibles : le stylo glisse (7.0) → roule sur la pente du tableau de bord jusqu'au pied du pare-brise (8.0)
-// → il se penche pour le rattraper (8.0-8.7) → en se relevant, sa tête cogne le pare-soleil (9.2) → le pare-soleil se relève
-// et découvre l'autocollant. Le spectateur le voit avant lui (9.3-10.4, il se frotte la tête), puis il le voit (10.5).
-const headPos = t => [curve([[0, HEAD[0]], [8.0, HEAD[0]], [8.7, 420], [8.95, 420], [9.2, 480], [9.6, 610], [20, 610]], t),
-                      curve([[0, HEAD[1]], [8.0, HEAD[1]], [8.7, 700], [8.95, 700], [9.2, 420], [9.6, 575], [20, 575]], t)];
+// ---------- mise en scène ----------
+// Chaîne de causes visibles : le stylo glisse (7.0) → roule sur le tableau de bord jusqu'au pied gauche du pare-brise (8.0)
+// → il se penche loin vers l'avant (sa tête rapetisse en s'éloignant) → en se relevant, il cogne le pare-soleil (9.2)
+// → le pare-soleil se relève et découvre l'autocollant ; il retombe dans son siège et se frotte la tête (le spectateur voit
+// l'autocollant avant lui) → il lève les yeux (10.5) : on voit son museau de profil, ses oreilles tombent.
+function head(t) {   // position, échelle (perspective), rotation (−1 = profil gauche, nez en l'air), hochement vers la pédale
+  const fx = curve([[0, HEAD[0]], [8.0, HEAD[0]], [8.7, 230], [8.95, 230], [9.2, 300], [9.75, HEAD[0]], [20, HEAD[0]]], t);
+  const fy = curve([[0, HEAD[1]], [8.0, HEAD[1]], [8.7, 1000], [8.95, 1000], [9.2, 450], [9.75, HEAD[1]], [20, HEAD[1]]], t);
+  const s = curve([[0, 1], [8.0, 1], [8.7, 0.5], [8.95, 0.5], [9.2, 0.42], [9.75, 1], [20, 1]], t);
+  const turn = curve([[0, 0.15], [5.0, 0.15], [5.2, 0], [6.3, 0], [6.5, 0.15], [10.5, 0.15], [10.8, -1], [20, -1]], t);
+  const nod = curve([[0, 0], [5.0, 0], [5.2, 1], [6.2, 1], [6.4, 0], [20, 0]], t);
+  return { x: fx, y: fy + 40 * nod, s, turn, nod };
+}
 const visorUp = t => t < 9.2 ? 0 : outB((t - 9.2) / 0.3);
-const DASH_TOP = x => lerp(820, 800, (x - WS_BOT[0]) / (580 - WS_BOT[0]));   // dessus du tableau de bord (pente douce vers l'avant)
 function penPos(t) {
   const hov = 14 * Math.sin(t * 3.2) * (t < 6.3 ? 1 : 0);
-  if (t < 7.0) return [BOARD[0] - 30, BOARD[1] - 85 + hov + 45 * ss(6.3, 7.0, t), -0.6];
-  if (t < 8.0) { const k = ss(7.0, 8.0, t), x = lerp(BOARD[0] - 60, WS_BOT[0] + 90, k); return [x, lerp(BOARD[1] - 40, DASH_TOP(x) - 8, Math.min(1, k * 3)), -0.6 + k * 12]; }
-  if (t < 8.75) return [WS_BOT[0] + 90, DASH_TOP(WS_BOT[0] + 90) - 8, 11.4];
-  const k = ss(8.75, 9.4, t); return [lerp(WS_BOT[0] + 90, BOARD[0] - 30, k), lerp(DASH_TOP(WS_BOT[0] + 90) - 8, BOARD[1] - 85, k), -0.6];
+  if (t < 7.0) return [BOARD[0] + 20, BOARD[1] - 60 + hov + 40 * ss(6.3, 7.0, t), 0.5, 1];
+  if (t < 8.0) { const k = ss(7.0, 8.0, t); return [lerp(BOARD[0] - 20, 150, k), lerp(BOARD[1] - 120, 925, Math.min(1, k * 2.2)), 0.5 + k * 10, lerp(1, 0.6, k)]; }
+  if (t < 8.75) return [150, 925, 10.5, 0.6];
+  const k = ss(8.75, 9.6, t); return [lerp(150, BOARD[0] + 20, k), lerp(925, BOARD[1] - 60, k), 0.5, lerp(0.6, 1, k)];
 }
 
 function txt(s, x, y, size, col = CREAM, al = 1, stroke = true) {
@@ -60,8 +68,6 @@ function txt(s, x, y, size, col = CREAM, al = 1, stroke = true) {
   g.fillStyle = col; g.fillText(s, x, y); g.restore();
 }
 function rr(x, y, w, h, r, fill) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); }
-
-// l'autocollant (même dessin partout : petit dans C1, gros dans C3)
 function sticker(x, y, s, rot = -0.04) {
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
   rr(-60, -42, 120, 84, 6, STICK);
@@ -70,176 +76,136 @@ function sticker(x, y, s, rot = -0.04) {
   g.fillText('NEXT OIL CHANGE', 0, -31);
   g.font = '800 25px Inter, Arial'; g.fillText('151,000', 0, 2);
   g.font = '700 10px Inter, Arial'; g.fillText('MILES', 0, 26);
-  g.fillStyle = 'rgba(140,110,60,0.25)'; g.beginPath(); g.moveTo(60, 42); g.lineTo(36, 42); g.lineTo(60, 22); g.fill();   // coin qui se décolle, jauni
+  g.fillStyle = 'rgba(140,110,60,0.25)'; g.beginPath(); g.moveTo(60, 42); g.lineTo(36, 42); g.lineTo(60, 22); g.fill();
   g.restore();
 }
-// le combiné (même dessin partout)
-function cluster(x, y, s, flicker = 0) {
+function cluster(x, y, s) {
   g.save(); g.translate(x, y); g.scale(s, s);
-  rr(-120, -58, 240, 116, 26, '#05080C');
-  rr(-108, -46, 216, 92, 18, SCREEN);
+  rr(-120, -58, 240, 116, 26, '#05080C'); rr(-108, -46, 216, 92, 18, SCREEN);
   g.strokeStyle = 'rgba(191,243,255,0.35)'; g.lineWidth = 4; g.beginPath(); g.arc(0, 30, 90, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
-  g.fillStyle = GLOW; g.globalAlpha = 1 - flicker; g.font = '800 40px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = GLOW; g.font = '800 40px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText('48,000', 0, 4); g.font = '700 12px Inter, Arial'; g.fillText('MILES', 0, 34);
   g.restore();
 }
 
-// ---------- raton (aplats) ----------
-function raccoon(t) {
-  const [hx, hy] = headPos(t);
-  const lean = cl((HEAD[0] - hx) / 235);
-  const ears = curve([[0, 0], [10.5, 0], [10.9, 1], [20, 1]], t);
-  // queue derrière le siège, siège
-  g.save(); g.translate(905, 1060); g.rotate(0.25 + 0.05 * Math.sin(t * 2));
-  for (let i = 0; i < 5; i++) rr(-30, -40 * i - 40, 60, 40, 20, i % 2 ? MASK : FUR); g.restore();
-  rr(760, 520, 160, 640, 60, SEAT); rr(600, 1040, 330, 120, 40, SEAT);
-  // jambe et pied sur la pédale : appui 3.4-4.0, puis le pied se retire et découvre la pédale (4.1-4.5)
-  const press = curve([[0, 0], [3.4, 0], [3.7, 1], [4.0, 1], [4.1, 0], [20, 0]], t), off = ss(4.05, 4.5, t);
-  const foot = [lerp(PEDAL[0] + 10, PEDAL[0] + 150, off) + 8 * press, lerp(PEDAL[1] - 10, PEDAL[1] - 120, off) + 14 * press];
-  g.strokeStyle = FUR2; g.lineCap = 'round'; g.lineWidth = 64;
-  g.beginPath(); g.moveTo(690, 1060); g.lineTo(520, 1220); g.lineTo(foot[0] + 40, foot[1] - 40); g.stroke();
-  g.fillStyle = MASK; g.beginPath(); g.ellipse(foot[0], foot[1], 62, 30, -0.3, 0, TAU); g.fill();
-  // corps (pivote vers l'avant quand il se penche)
-  g.save(); g.translate(720, 1000); g.rotate(-0.6 * lean); g.translate(0, -140);
-  rr(-90, -180, 180, 320, 80, FUR); rr(-50, -110, 100, 190, 50, '#B9BDC4');
-  g.restore();
-  // bras : tient le stylo, puis va le chercher, puis se frotte la tête
-  const pp = penPos(t), rub = t > 9.3 && t < 10.4;
-  const hand = rub ? [hx + 10, hy - 70 + 12 * Math.sin(t * 28)] : (t > 7.0 && t < 8.0 ? [BOARD[0] - 10, BOARD[1] - 60] : [pp[0] + 30, pp[1] + 12]);
-  g.strokeStyle = FUR; g.lineWidth = 44;
-  g.beginPath(); g.moveTo(hx + 30, hy + 170); g.lineTo(hand[0], hand[1]); g.stroke();
-  g.fillStyle = FUR2; g.beginPath(); g.arc(hand[0], hand[1], 26, 0, TAU); g.fill();
-  // tête
-  const look = t > 10.5 ? -1 : (t > 4.95 && t < 6.3) ? 1 : 0;   // -1 en haut à gauche (autocollant), +1 vers la pédale
-  g.save(); g.translate(hx, hy); g.rotate(-0.35 * lean + 0.18 * look * (look > 0) - 0.12 * (look < 0) + (rub ? 0.05 * Math.sin(t * 28) : 0));
-  g.fillStyle = FUR; g.beginPath(); g.moveTo(-60, -70); g.lineTo(-30 - 20 * ears, -150 + 45 * ears); g.lineTo(-5, -85); g.fill();
-  g.beginPath(); g.moveTo(30, -85); g.lineTo(55 + 25 * ears, -150 + 45 * ears); g.lineTo(80, -70); g.fill();
-  g.beginPath(); g.ellipse(0, 0, 100, 88, 0, 0, TAU); g.fill();
-  g.fillStyle = '#E8E6E1'; g.beginPath(); g.ellipse(-78, 22, 50, 30, 0, 0, TAU); g.fill();
-  g.fillStyle = MASK; g.beginPath(); g.ellipse(-36, -12, 60, 25, -0.05, 0, TAU); g.fill();
-  g.fillStyle = '#111'; g.beginPath(); g.arc(-124, 18, 12, 0, TAU); g.fill();
-  const eyeO = t > 10.6 ? 1.5 : rub ? 0.3 : 1;
-  g.fillStyle = CREAM; g.beginPath(); g.ellipse(-50, -14, 13, 13 * eyeO, 0, 0, TAU); g.fill();
-  g.fillStyle = '#111'; g.beginPath(); g.arc(-55, -14 + 6 * look, 6, 0, TAU); g.fill();
-  if (look > 0) { g.strokeStyle = MASK; g.lineWidth = 7; g.beginPath(); g.moveTo(-74, -42); g.lineTo(-34, -35); g.stroke(); }
-  g.restore();
-}
-
-// ---------- C1 : habitacle de profil (avant à gauche) ----------
-function drawC1(t, cam) {
-  g.save(); g.translate(540, 960); g.scale(cam[2], cam[2]); g.translate(-cam[0], -cam[1]);
-  // dehors : parc d'occasion, vu par le pare-brise et la vitre conducteur
-  g.fillStyle = SKY; g.fillRect(-400, -200, 1900, 1100);
-  g.fillStyle = LOT; g.fillRect(-400, 640, 1900, 300);
-  for (let i = 0; i < 7; i++) { const x = -120 + i * 190; rr(x, 560, 150, 70, 24, ['#D9534F', '#F4F1EA', '#5B8DB8'][i % 3]); g.fillStyle = '#222'; g.beginPath(); g.arc(x + 32, 630, 16, 0, TAU); g.arc(x + 118, 630, 16, 0, TAU); g.fill(); }
-  g.strokeStyle = '#555'; g.lineWidth = 3; g.beginPath(); g.moveTo(-200, 440); g.quadraticCurveTo(450, 520, 1300, 440); g.stroke();
-  for (let i = 0; i < 20; i++) { const x = -180 + i * 72, y = 446 + 64 * Math.sin((i + 0.5) / 20 * Math.PI); g.fillStyle = i % 2 ? ORANGE : CREAM; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30, y); g.lineTo(x + 15, y + 34); g.fill(); }
-  // vitre conducteur (au fond, derrière lui) : cadre ; toit ; montant A (le long du pare-brise) ; montant B à droite
-  g.fillStyle = NAVY;
-  g.fillRect(-400, -200, 1900, 400);
-  g.beginPath(); g.moveTo(WS_TOP[0], WS_TOP[1] - 25); g.lineTo(WS_TOP[0] + 60, 200); g.lineTo(WS_BOT[0] + 60, WS_BOT[1]); g.lineTo(WS_BOT[0] - 20, WS_BOT[1] + 40); g.lineTo(WS_TOP[0] - 70, WS_TOP[1]); g.fill();
-  g.fillRect(1000, -200, 500, 2300);
-  g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.moveTo(WS_TOP[0] - 120, WS_TOP[1] + 30); g.lineTo(WS_TOP[0] - 80, WS_TOP[1] + 30); g.lineTo(WS_BOT[0] + 30, WS_BOT[1] - 40); g.lineTo(WS_BOT[0] - 10, WS_BOT[1] - 40); g.fill();
-  // rétroviseur + étiquette de prix (elle se balance quand sa tête cogne)
-  rr(210, 440, 110, 36, 14, '#2E3A48');
-  g.save(); g.translate(265, 476); g.rotate(0.06 * Math.sin(t * 1.7) + (t > 9.2 ? 0.4 * Math.exp(-(t - 9.2) * 2.5) * Math.sin((t - 9.2) * 14) : 0));
-  g.strokeStyle = CREAM; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 50); g.stroke();
-  rr(-62, 50, 124, 54, 8, ORANGE); txt('LOW MILES', 0, 77, 20, CREAM, 1, false); g.restore();
-  // autocollant (coin haut du pare-brise, côté conducteur), puis pare-soleil (baissé : il le cache)
-  sticker(STICKER_C1[0], STICKER_C1[1], 0.6, 0.25);
-  const v = visorUp(t);
-  g.save(); g.translate(VISOR_HINGE[0], VISOR_HINGE[1]); g.rotate(lerp(2.05, 3.1, v));
-  rr(0, -44, 200, 88, 16, '#5C6672'); g.restore();
-  // tableau de bord, combiné
-  g.fillStyle = DASH;
-  g.beginPath(); g.moveTo(WS_BOT[0] - 20, DASH_TOP(WS_BOT[0]) + 4); g.lineTo(580, 800); g.lineTo(640, 860); g.lineTo(620, 1080); g.lineTo(-400, 1150); g.lineTo(-400, 840); g.fill();
-  g.fillStyle = DASH2; g.beginPath(); g.moveTo(WS_BOT[0] - 20, DASH_TOP(WS_BOT[0]) + 4); g.lineTo(580, 800); g.lineTo(584, 822); g.lineTo(WS_BOT[0] - 20, DASH_TOP(WS_BOT[0]) + 26); g.fill();
-  cluster(CLUSTER[0], CLUSTER[1], 0.75);
-  // pédalier
-  g.fillStyle = '#121A24'; g.fillRect(-400, 1080, 1060, 700);
-  pedal(PEDAL[0], PEDAL[1], 1, t);
-  raccoon(t);
-  // volant de profil + planchette (contrat)
-  g.save(); g.translate(WHEEL[0], WHEEL[1]); g.rotate(-0.42);
-  g.strokeStyle = '#0B0F14'; g.lineWidth = 26; g.beginPath(); g.ellipse(0, 0, 34, 180, 0, 0, TAU); g.stroke(); g.restore();
-  g.strokeStyle = '#0B0F14'; g.lineWidth = 30; g.beginPath(); g.moveTo(WHEEL[0], WHEEL[1]); g.lineTo(450, 1060); g.stroke();
-  g.save(); g.translate(BOARD[0], BOARD[1]); g.rotate(-0.42); rr(-36, -110, 72, 200, 8, '#B88A55'); rr(-28, -96, 56, 176, 4, CREAM);
-  g.fillStyle = '#9AA'; for (let i = 0; i < 6; i++) g.fillRect(-20, -80 + i * 22, 40, 5); g.fillStyle = NAVY; g.fillRect(-20, 60, 40, 3); g.restore();
-  const pp = penPos(t);
-  g.save(); g.translate(pp[0], pp[1]); g.rotate(pp[2]); rr(-50, -7, 100, 14, 7, ORANGE); rr(40, -7, 10, 14, 3, '#333'); g.restore();
-  g.restore();
-}
-function pedal(x, y, s, t) {
-  g.save(); g.translate(x, y); g.scale(s, s);
-  g.strokeStyle = '#3A4350'; g.lineWidth = 14; g.beginPath(); g.moveTo(14, -170); g.lineTo(0, -36); g.stroke();
-  g.save(); g.rotate(-0.25);
-  rr(-52, -40, 104, 80, 12, '#7A838E');                                                     // métal à nu
-  g.fillStyle = '#20252B'; g.beginPath(); g.roundRect(-52, 14, 104, 26, [0, 0, 12, 12]); g.fill(); // reste de caoutchouc (bas)
-  g.fillRect(-46, -6, 22, 12); g.fillRect(24, -2, 20, 10);                                 // îlots de caoutchouc
-  g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(-34, -30, 56, 6); g.fillRect(-20, -18, 30, 4);   // métal poli
-  g.restore(); g.restore();
-}
-
-// ---------- C2 : gros plan pédale (même axe que C1, plus bas) ----------
-function drawC2(t) { drawC1(t, [PEDAL[0] + 30, PEDAL[1] - 40, 4.0 + 0.1 * (t - 3.2)]); }
-// ---------- C3 : regard subjectif (coin du pare-brise en haut, combiné en bas) ----------
-const STK3 = [400, 500], CLU3 = [560, 1330];
-function drawC3(t) {
-  // caméra : 11.0 sur l'autocollant → 13.6-14.6 descend au combiné → 15.6-16.6 recule pour les cadrer tous les deux
-  const cy = curve([[11, STK3[1] + 20], [13.6, STK3[1]], [14.6, CLU3[1]], [15.6, CLU3[1]], [16.6, 930], [20, 930]], t);
-  const cx = curve([[11, STK3[0]], [13.6, STK3[0] + 10], [14.6, CLU3[0]], [15.6, CLU3[0]], [16.6, 540], [20, 540]], t);
-  const s = curve([[11, 1.5], [13.6, 1.62], [14.6, 1.9], [15.6, 2.0], [16.6, 1.15], [20, 1.18]], t);
-  g.save(); g.translate(540, 960); g.scale(s, s); g.translate(-cx, -cy);
-  g.fillStyle = SKY; g.fillRect(-300, -300, 1700, 1300);
-  g.fillStyle = LOT; g.fillRect(-300, 820, 1700, 300);
-  for (let i = 0; i < 5; i++) { const x = 60 + i * 240; rr(x, 730, 200, 90, 30, ['#5B8DB8', '#F4F1EA', '#D9534F'][i % 3]); }
-  // montant A à gauche, toit, pare-soleil relevé
-  g.fillStyle = NAVY; g.beginPath(); g.moveTo(-300, -300); g.lineTo(180, -300); g.lineTo(60, 1000); g.lineTo(-300, 1000); g.fill();
-  g.fillRect(-300, -300, 1700, 300);
-  rr(120, 0, 520, 70, 26, '#5C6672');
-  sticker(STK3[0], STK3[1], 2.1, -0.03);
-  g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.moveTo(600, 0); g.lineTo(680, 0); g.lineTo(420, 1000); g.lineTo(340, 1000); g.fill();
-  // tableau de bord, combiné
-  g.fillStyle = DASH; g.beginPath(); g.moveTo(-300, 1000); g.quadraticCurveTo(540, 940, 1400, 1000); g.lineTo(1400, 2300); g.lineTo(-300, 2300); g.fill();
-  g.fillStyle = DASH2; g.beginPath(); g.moveTo(-300, 1000); g.quadraticCurveTo(540, 940, 1400, 1000); g.lineTo(1400, 1030); g.quadraticCurveTo(540, 970, -300, 1030); g.fill();
-  cluster(CLU3[0], CLU3[1], 1.7);
-  // haut du volant en premier plan
-  g.strokeStyle = '#0B0F14'; g.lineWidth = 60; g.beginPath(); g.ellipse(560, 1720, 470, 250, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
-  // patte qui rebouche le stylo (16.6-17.4), puis le pose
-  if (t > 15.9) {
-    const k = ss(15.9, 16.6, t), cap = ss(16.7, 17.1, t);
-    const px = 800, py = lerp(1900, 1370, k);
-    g.save(); g.translate(px, py); g.rotate(-0.5); g.scale(1.5, 1.5);
-    rr(-70, -8, 120, 16, 8, ORANGE); rr(lerp(-130, -78, cap), -10, 50, 20, 6, '#333');
+// ---------- le raton vu de dos ----------
+function raccoonHead(h, t) {
+  const ears = curve([[0, 0], [10.6, 0], [11.0, 1], [20, 1]], t);
+  const rub = t > 9.75 && t < 10.5;
+  g.save(); g.translate(h.x, h.y); g.scale(h.s, h.s); g.rotate(rub ? 0.04 * Math.sin(t * 26) : 0);
+  for (const sd of [-1, 1]) {   // oreilles (tombent sur la découverte)
+    g.save(); g.translate(sd * 120, -150); g.rotate(sd * (0.25 + 0.9 * ears));
+    g.fillStyle = FUR; g.beginPath(); g.moveTo(-55, 30); g.lineTo(0, -95); g.lineTo(55, 30); g.fill();
+    g.fillStyle = MASK; g.beginPath(); g.moveTo(-30, 18); g.lineTo(0, -55); g.lineTo(30, 18); g.fill();
     g.restore();
-    g.fillStyle = FUR; g.beginPath(); g.ellipse(px + 60, py + 45, 70, 50, -0.5, 0, TAU); g.fill();
+  }
+  const tr = h.turn;   // 0.15 = presque de dos ; −1 = profil gauche, nez en l'air
+  if (tr < 0) {
+    const k = -tr;
+    g.fillStyle = '#E8E6E1'; g.beginPath(); g.ellipse(-150 * k - 40, -40 * k + 20, 90 * k + 10, 60, -0.3 * k, 0, TAU); g.fill();
+    g.fillStyle = '#111'; g.beginPath(); g.arc(-235 * k - 30, -70 * k + 10, 18 * k + 2, 0, TAU); g.fill();
+  }
+  g.fillStyle = FUR; g.beginPath(); g.ellipse(0, 0, 200, 185, 0, 0, TAU); g.fill();
+  g.fillStyle = FUR3; g.beginPath(); g.ellipse(0, 40, 120, 110, 0, 0, TAU); g.fill();
+  if (tr < 0) {
+    const k = -tr;
+    g.fillStyle = MASK; g.beginPath(); g.ellipse(-150 * k, -40 - 20 * k, 70 * k + 4, 40, -0.4 * k, 0, TAU); g.fill();
+    const eo = t > 11 ? 1.4 : 1;
+    g.fillStyle = CREAM; g.beginPath(); g.ellipse(-165 * k, -50 - 20 * k, 16 * k + 1, 16 * eo, 0, 0, TAU); g.fill();
+    g.fillStyle = '#111'; g.beginPath(); g.arc(-172 * k, -58 - 20 * k, 7 * k + 1, 0, TAU); g.fill();
+  } else {
+    g.fillStyle = MASK; g.beginPath(); g.ellipse(-190, -20, 22, 30, 0, 0, TAU); g.fill();
   }
   g.restore();
 }
+function raccoon(t) {
+  const h = head(t), pp = penPos(t), rub = t > 9.75 && t < 10.5;
+  const bx = h.x, by = h.y, bs = h.s;   // les épaules suivent la tête quand il se penche
+  g.fillStyle = FUR2; g.beginPath(); g.ellipse(bx + 40 * bs, by + 420 * bs, 330 * bs, 260 * bs, -0.1, 0, TAU); g.fill();   // épaules
+  if (!rub) { g.strokeStyle = FUR2; g.lineCap = 'round'; g.lineWidth = 60; g.beginPath(); g.moveTo(bx - 120 * bs, by + 260 * bs); g.lineTo(WHEEL[0] - 230, WHEEL[1] - 40); g.stroke();
+    g.fillStyle = MASK; g.beginPath(); g.arc(WHEEL[0] - 230, WHEEL[1] - 40, 34, 0, TAU); g.fill(); }
+  raccoonHead(h, t);
+  let hand;
+  if (rub) hand = [h.x + 40 + 30 * Math.sin(t * 26), h.y - 170];
+  else if (t > 7.0 && t < 8.0) hand = [BOARD[0], BOARD[1] - 30];
+  else hand = [pp[0] + 30, pp[1] + 25];
+  g.strokeStyle = FUR; g.lineCap = 'round'; g.lineWidth = 62;
+  g.beginPath(); g.moveTo(bx + 230 * bs, by + 280 * bs); g.quadraticCurveTo(bx + 330 * bs, (by + 280 * bs + hand[1]) / 2, hand[0], hand[1]); g.stroke();
+  g.fillStyle = MASK; g.beginPath(); g.arc(hand[0], hand[1], 36, 0, TAU); g.fill();
+}
 
-// ---------- caméra C1 ----------
+// ---------- C1 ----------
+function drawC1(t, cam) {
+  g.save(); g.translate(540, 960); g.scale(cam[2], cam[2]); g.translate(-cam[0], -cam[1]);
+  g.fillStyle = SKY; g.fillRect(-200, -200, 1500, 1200);
+  g.fillStyle = LOT; g.fillRect(-200, 700, 1500, 300);
+  for (let i = 0; i < 6; i++) { const x = -60 + i * 200; rr(x, 610, 170, 80, 26, ['#D9534F', '#F4F1EA', '#5B8DB8'][i % 3]); g.fillStyle = '#222'; g.beginPath(); g.arc(x + 36, 690, 18, 0, TAU); g.arc(x + 134, 690, 18, 0, TAU); g.fill(); }
+  g.strokeStyle = '#555'; g.lineWidth = 3; g.beginPath(); g.moveTo(-100, 470); g.quadraticCurveTo(540, 560, 1200, 470); g.stroke();
+  for (let i = 0; i < 18; i++) { const x = -80 + i * 72, y = 478 + 70 * Math.sin((i + 0.5) / 18 * Math.PI); g.fillStyle = i % 2 ? ORANGE : CREAM; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30, y); g.lineTo(x + 15, y + 34); g.fill(); }
+  g.fillStyle = NAVY; g.fillRect(-200, -200, 1500, WS.top + 200);
+  g.beginPath(); g.moveTo(-200, WS.top); g.lineTo(WS.l + 30, WS.top); g.lineTo(WS.l - 60, WS.bot); g.lineTo(-200, WS.bot); g.fill();
+  g.beginPath(); g.moveTo(1300, WS.top); g.lineTo(WS.r - 30, WS.top); g.lineTo(WS.r + 60, WS.bot); g.lineTo(1300, WS.bot); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.moveTo(700, WS.top); g.lineTo(790, WS.top); g.lineTo(560, WS.bot); g.lineTo(470, WS.bot); g.fill();
+  sticker(STICKER[0], STICKER[1], 1.2, -0.03);
+  const v = visorUp(t), vh = lerp(175, 26, v);   // pare-soleil baissé : cache l'autocollant ; relevé : plaqué au toit
+  rr(VISOR.x, VISOR.y, VISOR.w, vh, 18, '#5C6672'); g.fillStyle = '#4A5360'; g.fillRect(VISOR.x + 20, VISOR.y + vh - 14, VISOR.w - 40, 6 * (1 - v));
+  rr(MIRROR[0] - 90, MIRROR[1] - 30, 180, 56, 20, '#2E3A48');
+  g.save(); g.translate(MIRROR[0], MIRROR[1] + 26); g.rotate(0.05 * Math.sin(t * 1.7) + (t > 9.2 ? 0.35 * Math.exp(-(t - 9.2) * 2.5) * Math.sin((t - 9.2) * 14) : 0));
+  g.strokeStyle = CREAM; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 46); g.stroke();
+  rr(-80, 46, 160, 64, 10, ORANGE); txt('LOW MILES', 0, 79, 26, CREAM, 1, false); g.restore();
+  g.fillStyle = DASH; g.beginPath(); g.moveTo(-200, WS.bot - 10); g.quadraticCurveTo(540, WS.bot - 40, 1300, WS.bot - 10); g.lineTo(1300, 2300); g.lineTo(-200, 2300); g.fill();
+  g.fillStyle = DASH2; g.beginPath(); g.moveTo(-200, WS.bot - 10); g.quadraticCurveTo(540, WS.bot - 40, 1300, WS.bot - 10); g.lineTo(1300, WS.bot + 18); g.quadraticCurveTo(540, WS.bot - 12, -200, WS.bot + 18); g.fill();
+  rr(-200, 1120, 1500, 900, 0, '#141D28');
+  cluster(CLUSTER[0], CLUSTER[1], 1.0);
+  g.strokeStyle = '#0B0F14'; g.lineWidth = 38; g.beginPath(); g.ellipse(WHEEL[0], WHEEL[1], 300, 210, 0, 0, TAU); g.stroke();
+  g.lineWidth = 34; g.beginPath(); g.moveTo(WHEEL[0] - 290, WHEEL[1] + 20); g.lineTo(WHEEL[0] + 290, WHEEL[1] + 20); g.stroke();
+  g.save(); g.translate(BOARD[0], BOARD[1]); g.rotate(0.12); rr(-95, -120, 190, 230, 10, '#B88A55'); rr(-82, -104, 164, 200, 4, CREAM);
+  g.fillStyle = '#9AA'; for (let i = 0; i < 6; i++) g.fillRect(-60, -84 + i * 24, 120, 6); g.fillStyle = NAVY; g.fillRect(-60, 70, 90, 3); g.restore();
+  const pp = penPos(t);
+  if (!(t > 9.75 && t < 10.5) && t < 16.4) { g.save(); g.translate(pp[0], pp[1]); g.rotate(pp[2]); g.scale(pp[3], pp[3]); rr(-70, -9, 140, 18, 9, ORANGE); rr(56, -9, 14, 18, 4, '#333'); g.restore(); }
+  raccoon(t);
+  if (t >= 16.4) { const cap = ss(16.6, 17.0, t); g.save(); g.translate(BOARD[0] + 20, BOARD[1] - 60); g.rotate(0.5); rr(-70, -9, 140, 18, 9, ORANGE); rr(lerp(-130, -78, cap), -11, 50, 22, 6, '#333'); g.restore(); }
+  g.restore();
+}
+
+// ---------- C2 : pédalier ----------
+function drawC2(t) {
+  const s = 1 + 0.03 * (t - 3.2);
+  g.save(); g.translate(540, 960); g.scale(s, s); g.translate(-540, -960);
+  g.fillStyle = '#121A24'; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = '#1A2430'; g.fillRect(0, 1350, 1080, 600);
+  g.strokeStyle = '#3A4350'; g.lineWidth = 40; g.beginPath(); g.moveTo(560, 0); g.lineTo(540, 820); g.stroke();
+  g.save(); g.translate(540, 980); g.rotate(-0.12);
+  rr(-230, -170, 460, 340, 40, '#8A939E');
+  g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(-170, -120, 260, 22); g.fillRect(-120, -70, 150, 14);
+  g.fillStyle = '#20252B'; g.beginPath(); g.moveTo(-230, 60); for (let i = 0; i <= 12; i++) g.lineTo(-230 + i * 38.3, 60 - (i % 2 ? 34 : 6)); g.lineTo(230, 170); g.lineTo(-230, 170); g.fill();
+  g.fillRect(-200, -20, 70, 34); g.fillRect(110, -40, 60, 30);
+  g.restore();
+  const press = curve([[3.2, 0], [3.5, 1], [3.95, 1], [4.05, 0], [5, 0]], t), off = ss(4.05, 4.5, t);
+  const fx = lerp(560, 1150, off), fy = lerp(950, 380, off) + 30 * press;
+  g.strokeStyle = FUR2; g.lineCap = 'round'; g.lineWidth = 170; g.beginPath(); g.moveTo(fx + 380, fy - 520); g.lineTo(fx + 60, fy - 40); g.stroke();
+  g.fillStyle = MASK; g.beginPath(); g.ellipse(fx, fy, 230, 120, -0.35, 0, TAU); g.fill();
+  g.restore();
+}
+
+// ---------- caméra C1 (une seule caméra pour P1 et P3-P6) ----------
 function camC1(t) {
-  // P1 : s'ouvre serré sur combiné + stylo + contrat, recule jusqu'au plan moyen (0.4 → 2.8 s)
-  if (t < 3.2) { const k = ss(0.5, 2.8, t); return [lerp(420, 540, k), lerp(830, 860, k), lerp(1.9, 1.06, k)]; }
-  // P3 : plan moyen ; accompagne le stylo vers le pare-brise, puis se rapproche du visage
-  const k = ss(7.0, 8.2, t), k2 = ss(9.6, 10.8, t);
-  return [lerp(lerp(540, 400, k), 470, k2), lerp(lerp(860, 780, k), 560, k2), lerp(1.06, 1.2, k) * lerp(1, 1.12, k2)];
+  if (t < 3.2) { const k = ss(0.5, 2.8, t); return [lerp(470, 540, k), lerp(1060, 960, k), lerp(1.75, 1.0, k)]; }
+  if (t < 11.0) { const k = ss(7.0, 8.2, t), k2 = ss(9.75, 10.8, t); return [lerp(lerp(540, 470, k), 470, k2), lerp(960, 900, k), lerp(1.0, 1.06, k)]; }
+  return [curve([[11.0, 470], [11.5, STICKER[0] + 30], [13.6, STICKER[0] + 30], [14.6, CLUSTER[0]], [15.6, CLUSTER[0]], [16.6, 410], [20, 410]], t),
+          curve([[11.0, 900], [11.5, STICKER[1] + 30], [13.6, STICKER[1] + 30], [14.6, CLUSTER[1]], [15.6, CLUSTER[1]], [16.6, 700], [20, 700]], t),
+          curve([[11.0, 1.06], [11.5, 2.1], [13.6, 2.2], [14.6, 2.3], [15.6, 2.4], [16.6, 1.28], [20, 1.31]], t)];
 }
 
 window.draw = function (t) {
   g.setTransform(K, 0, 0, K, 0, 0);
   g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
-  if (t < 3.2) drawC1(t, camC1(t));
-  else if (t < 5.0) drawC2(t);
-  else if (t < 11.0) drawC1(t, camC1(t));
-  else drawC3(t);
-  // textes : accroche en haut, carton final au centre vertical
-  if (t < 2.9) txt('One detail here could', 540, 250, 64, CREAM, ss(0.05, 0.25, t) * (1 - ss(2.6, 2.9, t))), txt('cost you thousands.', 540, 330, 64, CREAM, ss(0.05, 0.25, t) * (1 - ss(2.6, 2.9, t)));
+  if (t >= 3.2 && t < 5.0) drawC2(t); else drawC1(t, camC1(t));
+  if (t < 2.9) { const a = ss(0.05, 0.25, t) * (1 - ss(2.6, 2.9, t)); txt('One detail here could', 540, 250, 64, CREAM, a); txt('cost you thousands.', 540, 330, 64, CREAM, a); }
   if (t > 17.2) { const a = ss(17.2, 17.6, t); g.fillStyle = `rgba(14,22,33,${0.55 * a})`; g.fillRect(0, 880, 1080, 150); txt('Only one of these', 540, 925, 62, CREAM, a); txt('can be true.', 540, 990, 62, ORANGE, a); }
-  // repère d'animatic : temps et plan (petit, en bas à droite)
   g.globalAlpha = 0.5; g.fillStyle = '#fff'; g.font = '600 26px monospace'; g.textAlign = 'right';
-  const p = window.SHOTS.findIndex((s, i) => t >= s && t < window.SHOTS[i + 1]) + 1;
-  g.fillText(`P${p >= 4 ? (t < 13.6 ? 4 : t < 15.6 ? 5 : 6) : p}  ${t.toFixed(1)} s`, 1060, 1890); g.globalAlpha = 1;
+  const p = t < 3.2 ? 1 : t < 5 ? 2 : t < 11 ? 3 : t < 13.6 ? 4 : t < 15.6 ? 5 : 6;
+  g.fillText(`P${p}  ${t.toFixed(1)} s`, 1060, 1890); g.globalAlpha = 1;
 };
 window.draw(0);
 </script></body></html>

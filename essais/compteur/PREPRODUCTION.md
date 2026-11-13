@@ -4,6 +4,7 @@ Un seul livrable à valider : **GO** ou **À CORRIGER** (telle séquence, tel ch
 Méthode : skill `film-canvas`, premier film automobile fait avec. Demande de h (13/11, 18:23 Paris) : « lancer un reel sur
 les voitures avec la manière dont tu as réfléchi la production », exception au gel pour ce film. Sujet repris de l'ép. 34
 (compteur, concept E choisi par h le 5/11), **réécrit comme une histoire** : le script explicatif de l'ép. 34 n'est pas repris.
+**v2 (13/11 18:39, retour de h : « le raccoon assis qui conduit est mal dessiné »)** : la caméra passe derrière son épaule droite. On ne dessine plus de corps assis de profil (jambes, bassin, bras au volant), seulement l'arrière de sa tête, ses oreilles, ses épaules et ses pattes. Il joue avec la tête (se penche, cogne, se frotte, se tourne : son museau apparaît de profil) et les oreilles. Gain de mise en scène : le spectateur voit dans un seul cadre ce que voit le raton (pare-brise, pare-soleil, combiné, contrat). L'histoire et le minutage ne changent pas.
 Fichiers : `preprod/` (images clés, raccords, carte + identité), `animatic.html` (source), `carte.html`, animatic
 `videos/compteur/Compteur_animatic.mp4` (fichiers du projet).
 
@@ -28,7 +29,7 @@ Trois structures comparées sans rendu :
 - **Suite des questions** : quel détail ? (on scrute) → la pédale usée, c'est ça ? → il signe quand même ? → le stylo ! → c'est quoi, là-haut ? (le spectateur voit l'autocollant avant le raton, 9,3-10,4 s) → 151,000 → contre 48,000 → lequel est vrai ? La dernière question se ferme à 15,6 s sur 20 (78 %) : test du déroulement passé.
 - **Payoff** : répond au hook (le détail, c'est l'autocollant), plus fort que l'ouverture (les deux nombres face à face, le stylo rebouché), centré sur le vrai sujet (autocollant et combiné occupent le cadre).
 - **Raison de partager** : « regarde le pare-brise avant de signer » ; on l'envoie à l'ami qui achète une voiture. Ligne de partage en légende, pas dans l'image.
-- **Écart assumé par rapport au skill** : un seul lieu, mais **deux points de vue** (de profil et subjectif). La coupe vers le subjectif est motivée par son regard (il lève les yeux → on voit ce qu'il voit), et le combiné, le même dans les deux, sert de repère commun.
+- **Un lieu, une caméra principale** : C1 derrière son épaule sert à P1 et P3-P6 ; seule la pédale (P2) a son propre cadre. Le passage de la découverte (P4-P6) est une poussée de la même caméra vers l'autocollant puis le combiné, sans coupe : la géographie ne peut pas se perdre.
 
 ## 2. Faits affirmés et sources
 
@@ -46,12 +47,12 @@ Nombres : 48,000 et 151,000, rien d'autre. **mph + km/h** : aucune vitesse n'est
 
 ![carte et identité](preprod/carte_identite.jpg)
 
-- **Un lieu** : la place du conducteur, voiture garée sur un parc d'occasion en plein jour. Avant de la voiture à gauche de l'écran dans C1, partout.
-- **Repères fixes** : combiné (sous le pied du pare-brise), volant + planchette, rétroviseur avec étiquette orange, pare-soleil au-dessus de sa tête, autocollant dans le coin haut du pare-brise, caché par le pare-soleil baissé.
+- **Un lieu** : la place du conducteur, voiture garée sur un parc d'occasion en plein jour, vue de derrière son épaule droite (volant à gauche, voiture américaine).
+- **Repères fixes** : pare-brise en haut, pare-soleil baissé en haut à gauche (il cache l'autocollant), rétroviseur et étiquette orange au centre, combiné au-dessus du volant, planchette sur le volant, sa tête de dos au premier plan en bas à gauche.
 - **Identité** : aplats « Under the Hood » (nuit `#0E1621`, orange `#FF6B1A`, crème `#F4F1EA`), habitacle sombre, dehors lumineux : seuls le combiné (chiffres cyan pâle) et l'autocollant (crème jauni, bandeau orange) accrochent l'œil. Le raton laveur muet de la chaîne, en acheteur. Même dessin d'autocollant et de combiné dans tous les plans (une fonction chacun).
 - **Production** : même géométrie, dessin enrichi (volumes, ombres douces, textures légères de tissu et de plastique, reflets du pare-brise, poussière sur l'autocollant). Pas de style nocturne : c'est une scène de jour.
 
-## 4. Storyboard (6 temps, 3 coupes, 20 s)
+## 4. Storyboard (6 temps, 2 coupes, 20 s)
 
 Planche des images clés : `preprod/images_cles.jpg`. Raccords : `preprod/raccords.jpg`.
 
@@ -59,12 +60,12 @@ Planche des images clés : `preprod/images_cles.jpg`. Raccords : `preprod/raccor
 |---|---|---|---|---|---|---|
 | Temps | 0 – 3,2 s | 3,2 – 5,0 | 5,0 – 11,0 | 11,0 – 13,6 | 13,6 – 15,6 | 15,6 – 20,0 |
 | Fonction | Hook : un détail coûte cher | Faux indice | Il signe quand même ; accident en chaîne qui révèle | Révélation | Contradiction | Réponse, soulagement |
-| Cadrage | C1, serré sur combiné + stylo, recul au plan moyen | C2, gros plan pédale | C1 plan moyen, suit le stylo à gauche, puis se rapproche du visage | C3 subjectif, autocollant aux 2/5 haut | C3 descend (même mouvement) au combiné | C3 recule : autocollant en haut, combiné en bas |
-| Action | Il agite le stylo, content | Son pied appuie, se retire : métal à nu | Il fronce (pédale), hausse les épaules ; le stylo glisse, roule jusqu'au pare-brise ; il se penche, le rattrape, se relève : sa tête cogne le pare-soleil qui se relève ; il se frotte la tête (l'autocollant est là, il ne l'a pas vu) ; il lève les yeux, oreilles qui tombent | Léger rapproché | Léger rapproché | Sa patte rebouche le stylo ; carton |
+| Cadrage | C1 derrière l'épaule, serré sur combiné + contrat, recul au plan d'ensemble | C2, gros plan pédale vue d'en haut | C1 plan d'ensemble, accompagne le stylo à gauche | C1 poussée rapide sur l'autocollant | même caméra, descend au combiné | même caméra, recule : autocollant en haut, combiné en bas, sa tête de profil en bas à gauche |
+| Action | Il agite le stylo, content | Son pied appuie, se retire : métal à nu | Il baisse la tête (pédale), puis revient au contrat ; le stylo glisse, roule jusqu'au pied gauche du pare-brise ; il se penche loin en avant (sa tête rapetisse), le rattrape, se relève : sa tête cogne le pare-soleil qui se relève ; il retombe et se frotte la tête (l'autocollant est là, il ne l'a pas vu) ; il tourne la tête vers le haut à gauche : museau de profil, oreilles qui tombent | Léger rapproché | Léger rapproché | Sa patte rebouche le stylo ; carton |
 | Texte | « One detail here could cost you thousands. » (haut) | — | — | — | — | « Only one of these can be true. » au centre vertical |
 | Le spectateur sait | il y a un piège | usure, mais ça ne prouve rien | il y a un autocollant caché | 151,000 | contre 48,000 | les deux ne peuvent pas être vrais ; il ne signe pas |
 
-**Coupes** : 3,2 (son pied → la pédale, même axe), 5,0 (retour au même plan moyen), 11,0 (son regard vers le haut → ce qu'il voit). Le pare-soleil relevé est visible des deux côtés de la coupe à 11,0.
+**Coupes** : 3,2 (vers la pédale, motivée par l'appui du pied) et 5,0 (retour au même plan). À 11,0, pas de coupe : la caméra pousse sur ce qu'il regarde.
 
 ## 5. Voix et sous-titres (ajoutés après l'approbation de l'animation)
 
@@ -85,9 +86,9 @@ Brouillon Kore, 6 phrases, 41 mots, 2 nombres ; le film s'allongera à ≈ 22-24
 
 **Conditions de fin** : à 0,5 s on lit 48,000 et le stylo ; la pédale usée se lit sans voix ; la chaîne stylo → pare-soleil → autocollant se comprend sans son ; le spectateur voit l'autocollant avant le raton ; chaque coupe est contrôlée avant/après sur le fichier exporté ; aucun texte ni voix ne dit « fraud » ; rien n'est publié sans feu vert de h.
 
-**Défauts connus de l'animatic (dessin, pas histoire)** : la pédale usée est encore peu lisible en aplats (la production la dessine en vrai métal poli et caoutchouc déchiré, plus grande) ; à 10,9 s le regard du raton vers l'autocollant reste ambigu (la production tourne la tête) ; la carte place C2 approximativement.
+**Défauts connus de l'animatic v2 (dessin, pas histoire)** : quand il se penche (8,0-9,2 s), ses bras restent des tubes qui pendent ; la production dessinera une pose penchée (dos qui s'arrondit, patte tendue) au lieu d'un corps réduit. Bras en tubes partout : en production, avant-bras et pattes dessinés. P2 : le pied est une ellipse sombre.
 
-**Productivité** (indicateur studio) : préproduction ≈ 25 min de fil, ≈ 90-110 k tokens estimés (le compteur exact n'est pas accessible au fil), 4 rendus d'images clés, 3 tours de corrections (combiné caché par le volant, pare-soleil qui ne couvrait pas l'autocollant, étiquette de prix devant l'autocollant, stylo final dans le cinquième bas). Production prévue : 60-90 k tokens, 1 à 2 rendus complets, voix et son compris.
+**Productivité** (indicateur studio) : préproduction ≈ 25 min de fil, ≈ 90-110 k tokens estimés (le compteur exact n'est pas accessible au fil), v1 : 4 rendus d'images clés, 3 tours de corrections ; v2 (caméra derrière l'épaule) : ≈ 15 min, 3 rendus d'essai (combiné caché par le volant, pare-soleil qui ne couvrait pas l'autocollant, étiquette de prix devant l'autocollant, stylo final dans le cinquième bas). Production prévue : 60-90 k tokens, 1 à 2 rendus complets, voix et son compris.
 
 **Hypothèse écrite avant publication** : un récit muet avec personnage et indice caché retient mieux que nos explicatifs automobiles (médiane 50 %) : **réussite ≥ 55 % regardé et ≥ 1 ‰ partages à H+72 sur IG** ; échec < 48 % ou 0 partage. Mesure clé : rétention à 3 s (l'ouverture n'est pas muette d'action, contrairement au moustique) et décrochage autour de 9-11 s (chaîne d'accidents).
 
