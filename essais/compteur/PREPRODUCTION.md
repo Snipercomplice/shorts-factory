@@ -46,7 +46,7 @@ Nombres : 48,000 et 151,000, rien d'autre. **mph + km/h** : aucune vitesse n'est
 
 ## 4. Storyboard (7 plans, 6 coupes, 20 s)
 
-Images clés : `preprod/images_cles.jpg`. Raccords (dernière image / première image de chaque coupe) : `preprod/raccords.jpg`.
+**Images de qualité finale** (ouverture, écran partagé, fin) : `preprod/images_finales.jpg`, source `film.html`. Images clés de l'animatic : `preprod/images_cles.jpg`. Raccords (dernière image / première image de chaque coupe) : `preprod/raccords.jpg`.
 
 | | Temps | Cadre | Action | Texte | Voix (après l'animation) |
 |---|---|---|---|---|---|
