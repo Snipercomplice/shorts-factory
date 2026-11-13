@@ -60,18 +60,23 @@ def main():
     v = lire(f"{S}/jasmin/src/1237.wav"); v = np.tile(v, (N // len(v) + 1, 1))[:N]; v = bande(v, 120, 4000); v /= rms(v)
     mix += v * courbe([(0, -30), (3.2, -30), (3.4, -40), (5.0, -40), (5.2, -38), (8.3, -38), (8.5, -80), (24.9, -80), (25.2, -31), (28.4, -31)])[:, None]
 
-    # 2. souffle des aérateurs (bruit rose filtré, un peu granuleux) : allumé au clic, plus fort dans les gros plans
-    w = np.cumsum(rng.standard_normal(N)); w -= bande(w, None, 40); w = bande(w, 180, 3500); w /= rms(w)
-    w2 = np.cumsum(rng.standard_normal(N)); w2 -= bande(w2, None, 40); w2 = bande(w2, 180, 3500); w2 /= rms(w2)
-    air = np.stack([w, w2], 1) * (1 + 0.15 * np.sin(T * 2.1))[:, None]
-    mix += air * courbe([(0, -80), (3.75, -80), (3.95, -24), (5.0, -24), (5.1, -30), (8.3, -30), (8.5, -22), (9.1, -26), (14.0, -26),
-                         (15.3, -80), (17.3, -80), (17.9, -26), (18.3, -26), (18.45, -32), (20.6, -32), (20.7, -34), (22.3, -34), (22.5, -27), (24.9, -27), (25.1, -40), (28.4, -40)])[:, None]
-
-    # 3. turbine du pulseur (dans le boîtier) : fondamentale qui suit la vitesse ; elle ralentit à 14,0, repart à 17,3
-    vit = np.clip(ss(8.4, 9.0, T) - ss(14.0, 15.3, T) + ss(17.3, 17.9, T) - ss(18.3, 18.45, T) + 0.6 * ss(22.3, 22.5, T) - 0.6 * ss(24.9, 25.1, T), 0, 1)
-    f = 95 + 60 * vit; ph = 2 * np.pi * np.cumsum(f) / SR
-    hum = sum(np.sin(k * ph) / k ** 1.8 for k in range(1, 7)) + 0.4 * bande(rng.standard_normal(N), 300, 1800)
-    hum /= rms(hum); mix += stereo(hum * vit * db(-28), -0.1)
+    # 2. la clim (h 13/11 20:41 : « pas bien à entendre ») : un vrai ventilateur enregistré au lieu de bruit synthétisé.
+    #    Mixkit 1833 « Small stove extractor fan » (Gemini, écoute du 13/11 : « peut passer pour une ventilation de voiture
+    #    entendue depuis l'habitacle ») : montée en régime 1,9-3,0 s, régime stable 4,5-14,8 s, arrêt progressif 14,9-20,3 s.
+    fan = lire(f"{S}/clim/src/1833.wav"); fan = bande(fan, 220, None); fan = fan + 1.2 * bande(fan, 1800, 7000)   # sifflement d'air dans les grilles, audible sur un téléphone
+    air = np.zeros((N, 2))
+    def placer(a, b, at, fi=0.02, fo=0.3):
+        seg = fan[int(a * SR):int(b * SR)].copy(); n = len(seg); u = np.arange(n) / SR
+        seg *= (ss(0, fi, u) * (1 - ss(n / SR - fo, n / SR, u)))[:, None]
+        i = int(at * SR); m = min(n, N - i); air[i:i + m] += seg[:m]
+    placer(1.80, 12.55, 3.75, fo=0.3)          # appui 3,75 : la turbine monte en régime (src 2,0 → 3,95 film), tourne jusqu'au boîtier
+    placer(14.60, 17.80, 13.70, fi=0.3, fo=0.6) # 14,0 : contact coupé, arrêt progressif (src 14,9 → 14,0 film)
+    placer(1.80, 13.00, 17.20, fi=0.35, fo=0.4)         # 17,3 : redémarrage (montée en régime), puis tout le reste du film
+    air /= rms(air[int(5 * SR):int(12 * SR)])
+    G_AIR = courbe([(0, -80), (3.7, -80), (3.75, -14), (5.0, -14), (5.15, -22), (8.2, -22), (9.0, -18), (9.4, -20), (13.8, -20), (14.0, -15), (17.0, -15), (17.2, -14), (18.3, -17), (18.45, -24), (20.6, -24), (20.75, -25), (22.3, -25), (22.5, -20), (24.9, -20), (25.1, -31), (28.4, -31)])
+    # embrayage du compresseur de clim, juste après le clic (petit choc sourd réel, pas un bruitage de dessin animé)
+    k = lire(f"{S}/pack_v1/norm/maison_clunk.wav"); k = bande(k, None, 900); i0 = int(3.95 * SR); n = min(len(k), N - i0)
+    # (retiré le 13/11 : filtré grave, il sonnait comme un grondement de « monstre » à l'écoute Gemini)
 
     # 4. P6 : roulage doux au crépuscule (grondement grave sous la voix)
     rd = bande(rng.standard_normal(N), 30, 160); rd /= rms(rd)
@@ -96,7 +101,17 @@ def main():
     env = np.convolve(np.abs(vx) > 0.01, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same"); env = np.clip(env * 4, 0, 1)
     env = np.convolve(env, np.ones(int(0.15 * SR)) / int(0.15 * SR), "same")
     mix *= (1 - env * (1 - db(-9)))[:, None]
-    mix += stereo(vx / rms(vx[np.abs(vx) > 0.01]) * db(-15))
+    airm = air * (G_AIR * (1 - env * (1 - db(-4))))[:, None]                 # la clim ne baisse que de 4 dB sous la voix
+    fen = ((T > 13.9) & (T < 18.0)).astype(float); fen = np.convolve(fen, np.ones(SR // 5) / (SR // 5), 'same')
+    airm = airm * (1 + fen * (db(4) - 1))[:, None]                             # arrêt et redémarrage : on ne les baisse pas sous la voix
+    mix += airm
+    voixm = stereo(vx / rms(vx[np.abs(vx) > 0.01]) * db(-15))
+    mix += voixm
+    # mesure : niveau de la clim par rapport à la voix, plan par plan (dB RMS ; la voix = sa propre moyenne quand elle parle)
+    vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003]) 
+    for nom, a0, a1 in [("P2 appui A/C", 3.9, 5.0), ("P3 habitacle", 5.0, 8.4), ("P4 boîtier", 9.1, 14.0), ("P5 garé", 15.3, 17.3), ("P6 crépuscule", 18.4, 22.4), ("P7 séchage", 22.4, 25.0), ("P8 matin", 25.0, 28.4)]:
+        i, j = int(a0 * SR), int(a1 * SR)
+        print(f"  {nom:15s} clim {20 * np.log10(rms(airm[i:j]) / vref):6.1f} dB · reste {20 * np.log10(rms((mix - airm - voixm)[i:j]) / vref):6.1f} dB (par rapport à la voix)")
 
     mix /= np.abs(mix).max() / db(-3)
     tmp = sortie + ".brut.wav"

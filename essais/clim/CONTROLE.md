@@ -11,7 +11,7 @@ Film : `Clim_voix.mp4`, 28,4 s, 1080×1920, 30 i/s, H.264 + AAC (fichiers du pro
 | 4 | Raccords | Fait sur le muet (`preprod/raccords.jpg`) | L'image est la même, seul le temps change. |
 | 5 | Identité | Fait | Charte UH, même voiture et même raton que le compteur. |
 | 6 | Récompense finale | Fait | Désodorisants qui tombent, carton centré « A/C off before you park. / Keep the fan on. ». |
-| 7 | Son | Fait (mesure), oreille de h à venir | −14,4 LUFS, crête −1,5 dBFS. Souffle d'aérateur, turbine qui s'arrête et repart, deux clics discrets, vent dehors, « Possible Dreams » très bas qui s'ouvre sur le matin ; tout baisse de 9 dB sous la voix. Claude n'entend pas : équilibre non vérifié. |
+| 7 | Son | Fait (mesure + écoute Gemini), oreille de h à venir | v2 (h 20:41 : clim pas assez audible) : vrai ventilateur enregistré (Mixkit 1833) au lieu de bruit synthétisé, ≈ 10 dB plus fort, sifflement d'air renforcé, baissé de 4 dB seulement sous la voix, arrêt et redémarrage non baissés. Clim par rapport à la voix (RMS par plan) : P2 +4, P3 −5, P4 −2, P5 −6, P6 −10, P7 −4, P8 −13 dB. −14,6 LUFS, crête −1,5 dBFS. Écoute Gemini (`tools/ecoute_mix.py`) : voix « parfaitement intelligible » à chaque passage ; reconnaissance de la clim contradictoire d'un passage à l'autre (avis non fiable). |
 | 8 | Lecture continue | Non vérifié | À vérifier par h en lecture réelle. |
 
 Voix : Kore, profil « conteur », 7 phrases, 55 mots (`voix/script.json`) ; prise brute 25,0 s, contrôle clic/bruit propre ;
