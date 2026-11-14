@@ -42,7 +42,7 @@ Ce que h a dû corriger dans le projet anglais (à vérifier soi-même AVANT de 
   Musique : Mixkit douce (`music_mk168_staring_at_the_night_sky`), adoucie, à −32 dB sous la voix.
 - Exigence : **« nickel du début à la fin »** : de vrais sujets, un vrai impact ou conseil, amené de la bonne manière.
   Rien ne sort sans tous les juges ok par chapitre, chaque chiffre sourcé et h qui a regardé la vidéo entière.
-- Guide de production : `docs/video_longue_fr.md`. Recherche : `docs/chaine_fr/recherche_video_longue_2026-11-01.md`.
+- Guide de production : `docs/video_longue_fr.md`. Rétention (14/11, hypothèses) : `docs/chaine_fr/retention.md`. Recherche : `docs/chaine_fr/recherche_video_longue_2026-11-01.md`.
 
 ## 2. Ce qui se transfère (leçons du projet anglais, toujours vraies)
 

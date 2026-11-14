@@ -30,6 +30,10 @@ Statut : **avant le premier test** (prévu après le bilan du 6/11). Chaque règ
 
 ## 2. Structure qui retient (squelette à remplir)
 
+> 14/11 : la grille hook / montée / réponse (Reel analysé le 14/11) est traduite à l'échelle de 15 min dans
+> `docs/chaine_fr/retention.md`, avec le diagnostic de l'ép. 1. Hypothèses à mesurer : elles précisent ce squelette
+> sans le remplacer. Ajout principal : la grande boucle ne se ferme qu'à la fin, et l'ouverture ne doit pas la montrer.
+
 1. **0-30 s, ouverture à froid.** La conséquence montrée et dite d'abord (c'est ce qui marche chez nous, M : abandon
    faible au départ sur tous les Reels), puis la promesse en une phrase : « à la fin, tu sauras pourquoi … ». Jamais
    « bonjour », jamais « aujourd'hui on va parler de ». Le raton laveur fait l'erreur dans les 10 premières secondes.
