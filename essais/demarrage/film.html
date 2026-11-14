@@ -1,0 +1,392 @@
+<!doctype html>
+<!-- Reel auto « la dernière pince » (câbles de démarrage : la dernière pince noire sur du métal nu, loin de la batterie) : DESSIN DE PRODUCTION (skill film-canvas).
+     Voix Kore posée telle quelle (voix/voix.mp3 à 0 s, voix/envoi/voix.mp3 à ENVOI_AT, 2e phrase) ; repères = SUBS. Grille rétention appliquée : PREPRODUCTION.md §3.
+     Univers commun : tools/univers_canvas.js (raton, aides de dessin, sous-titres). Plans neufs : rue de nuit sous la neige, deux berlines nez à nez VUES DE DESSUS
+     (compartiments moteur en plongée verticale, angle jamais vu), coupe de batterie (bulles, hydrogène), page de manuel, raton de face sous le lampadaire.
+     Faits : manuels Mazda CX-3 2016 « Jump-Starting », Jeep Wagoneer 2022 « Jump Starting », Kia 2027 DL3 « Jump starting » (voir PREPRODUCTION.md §2).
+     Rendu : node tools/rendu_html.mjs essais/demarrage/film.html sortie.mp4 --fps 30   (?muet : sans sous-titres)
+     Images : node tools/rendu_html.mjs essais/demarrage/film.html x --frames 0.3,8.5,16.4 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+const ENVOI_AT = 26.45;                                   // début de « Now send this… » (prise séparée)
+const SS = [0, 4.13, 9.95, 17.1, 20.4, 21.6, 26.3, 29.0];
+window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = [2.0 * 0 + 9.95, 17.1, 20.4, 21.6];
+const SUBS = [[0.17, 1.6, ['Ever jump-started a car?']], [1.9, 4.15, ['Think about where', 'your last clamp went.']],
+  [4.75, 6.75, ['Red, red, black…']], [6.9, 9.7, ['and the last black clamp', 'goes on the dead battery, right?']],
+  [10.25, 12.25, ['But a battery gives off', 'hydrogen gas,']], [12.3, 13.95, ['right around those posts.']],
+  [14.0, 16.95, ['And that last connection', 'is the one that sparks.']], [17.22, 21.25, ['Car manuals warn that spark', 'can make the battery explode.']],
+  [21.6, 22.2, ["Dad's trick:"]], [22.4, 24.75, ['Clip that last clamp', 'on bare metal,']], [24.85, 26.2, ['away from the battery.']],
+  [ENVOI_AT + 0.02, ENVOI_AT + 2.3, ['Now send this to someone', 'with jumper cables.']]];
+
+// ------------------------------------------------------------------ monde vu de dessus (coordonnées monde, caméra cam(z, cx, cy))
+const NOSE_D = [540, 880], NOSE_B = [540, 720];           // nez de la voiture à plat (en bas, nez vers le haut) et de la voiture de secours (en haut)
+const BD = [770, 1080], PP = [700, 1010], PM = [840, 1010]; // batterie à plat, borne +, borne −
+const BB = [310, 520], BP = [380, 590], BM = [240, 590];   // batterie de secours (tournée de 180°)
+const MET = [470, 985];                                    // patte d'acier nue du bloc moteur (point de masse)
+const RED = '#C8302A', RED_D = '#8E1F1B', BLK = '#1A1C21';
+
+function ground() {
+  g.fillStyle = '#2E3846'; g.fillRect(-900, -1200, 2900, 4200);
+  for (let i = 0; i < 520; i++) {                        // neige tassée et flaques de gadoue
+    const x = -700 + rnd(i) * 2500, y = -1000 + rnd(i + 900) * 3800, r = 20 + rnd(i + 77) * 70;
+    g.fillStyle = `rgba(${rnd(i + 3) > 0.35 ? '205,214,226' : '20,26,34'},${0.08 + rnd(i + 5) * 0.12})`; g.beginPath(); g.ellipse(x, y, r * 1.6, r, rnd(i + 8) * 3, 0, TAU); g.fill();
+  }
+  g.strokeStyle = 'rgba(18,22,30,0.35)'; g.lineWidth = 46;          // traces de pneus dans la neige
+  for (const x of [250, 830]) { g.beginPath(); g.moveTo(x, -1000); g.bezierCurveTo(x + 40, 400, x - 30, 1300, x + 20, 2600); g.stroke(); }
+}
+
+function battery(x, y, rot, s = 1) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  shadow(30, 'rgba(0,0,0,0.6)', 8, 12); rr(-128, -92, 256, 184, 16, '#16181C'); noShadow();
+  rr(-120, -84, 240, 168, 12, lin(0, -84, 0, 84, [[0, '#2C3036'], [1, '#1E2126']]));
+  rr(-104, 8, 208, 46, 8, '#262A30'); g.fillStyle = ORANGE; g.fillRect(-104, 20, 208, 10);
+  txt('12V', 0, 66, 22, '#9AA2AC', 0.9, 700);
+  for (let i = 0; i < 6; i++) { g.fillStyle = '#121418'; g.beginPath(); g.arc(-75 + i * 30, -18, 9, 0, TAU); g.fill(); g.fillStyle = '#3A3F46'; g.beginPath(); g.arc(-75 + i * 30, -19, 6, 0, TAU); g.fill(); }
+  for (const [px, col, sg] of [[-70, RED, '+'], [70, '#2A2D33', '−']]) {
+    g.fillStyle = col; g.beginPath(); g.arc(px, -62, 27, 0, TAU); g.fill();
+    g.fillStyle = rad(px - 5, -67, 2, 18, [[0, '#E4E6E8'], [1, '#8B9097']]); g.beginPath(); g.arc(px, -62, 16, 0, TAU); g.fill();   // borne en plomb
+    txt(sg, px + (px < 0 ? 44 : -44), -60, 34, sg === '+' ? '#FF8A7A' : '#C9CED4', 0.95);
+  }
+  g.restore();
+}
+
+function carTop(nose, rot, o) {                          // berline crème vue de dessus, capot levé ; local : nez en y = 0, vers le haut
+  g.save(); g.translate(nose[0], nose[1]); g.rotate(rot);
+  shadow(60, 'rgba(0,0,0,0.55)', 0, 20);
+  g.beginPath(); g.roundRect(-420, -6, 840, 1300, [150, 150, 60, 60]); g.fillStyle = lin(-420, 0, 420, 0, [[0, '#BDB6A6'], [0.12, '#EEE8DB'], [0.5, '#F7F3EA'], [0.88, '#EEE8DB'], [1, '#BDB6A6']]); g.fill(); noShadow();
+  g.fillStyle = 'rgba(235,242,250,0.55)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.ellipse(-400 + rnd(i + o.seed) * 800, 10 + rnd(i + 40 + o.seed) * 20, 20 + rnd(i) * 30, 6, 0, 0, TAU); g.fill(); }   // neige sur le pare-chocs
+  for (const sd of [-1, 1]) {                            // phares (bord avant)
+    g.fillStyle = '#C9D2DA'; g.beginPath(); g.ellipse(sd * 300, 34, 70, 22, 0, 0, TAU); g.fill();
+    if (o.lights > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(sd * 300, 30, 10, 140, [[0, `rgba(255,248,220,${0.9 * o.lights})`], [1, 'rgba(255,248,220,0)']]); g.fillRect(sd * 300 - 150, -120, 300, 260); g.restore(); }
+  }
+  g.beginPath(); g.roundRect(-362, 52, 724, 480, 40); g.fillStyle = lin(0, 52, 0, 532, [[0, '#14171C'], [1, '#1C2027']]); g.fill();   // compartiment
+  g.save(); g.clip();
+  rr(-330, 60, 660, 34, 6, '#30353D'); g.strokeStyle = 'rgba(160,168,178,0.35)'; g.lineWidth = 3; for (let x = -320; x < 330; x += 14) { g.beginPath(); g.moveTo(x, 62); g.lineTo(x, 92); g.stroke(); }   // radiateur
+  const vb = o.vib || 0;
+  g.save(); g.translate(vb * Math.sin(o.t * 90), vb * Math.cos(o.t * 77));
+  shadow(24, 'rgba(0,0,0,0.6)', 6, 10); rr(-250, 112, 340, 360, 22, '#555B63'); noShadow();                  // bloc moteur
+  rr(-222, 150, 284, 290, 18, lin(-222, 0, 62, 0, [[0, '#3D424A'], [1, '#30343B']]));                           // couvre-culasse
+  g.strokeStyle = 'rgba(120,128,138,0.5)'; g.lineWidth = 6; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-190 + i * 44, 175); g.lineTo(-190 + i * 44, 415); g.stroke(); }
+  g.fillStyle = '#E2B53A'; g.beginPath(); g.arc(-40, 205, 22, 0, TAU); g.fill(); g.fillStyle = '#B38C22'; g.beginPath(); g.arc(-40, 205, 12, 0, TAU); g.fill();
+  if (o.met) {                                           // patte de levage en acier nu (le point de masse)
+    g.fillStyle = rad(-76, 100, 2, 46, [[0, '#FFFFFF'], [0.5, '#D7DCE1'], [1, '#8E959D']]); g.beginPath(); g.roundRect(-112, 78, 84, 56, 12); g.fill();
+    g.fillStyle = '#1A1D22'; g.beginPath(); g.arc(-70, 104, 11, 0, TAU); g.fill();
+    if (o.metGlow > 0.01) { g.strokeStyle = `rgba(255,170,60,${o.metGlow})`; g.lineWidth = 6; g.beginPath(); g.roundRect(-120, 70, 100, 72, 16); g.stroke(); }
+  }
+  g.restore();
+  rr(120, 340, 210, 120, 20, '#202328'); g.strokeStyle = '#2C3036'; g.lineWidth = 4; g.beginPath(); g.moveTo(120, 400); g.lineTo(-80, 400); g.stroke();   // boîte à air
+  g.fillStyle = 'rgba(150,190,220,0.35)'; g.beginPath(); g.roundRect(-345, 380, 80, 120, 14); g.fill(); g.fillStyle = '#3B7BC4'; g.beginPath(); g.arc(-305, 400, 16, 0, TAU); g.fill();   // lave-glace
+  g.restore();
+  g.beginPath(); g.moveTo(-372, 532); g.lineTo(372, 532); g.lineTo(350, 660); g.lineTo(-350, 660); g.closePath();          // capot levé, vu raccourci
+  g.fillStyle = lin(0, 532, 0, 660, [[0, '#FBF8F1'], [1, '#CFC8B8']]); g.fill();
+  g.fillStyle = 'rgba(235,242,250,0.7)'; for (let i = 0; i < 26; i++) { g.beginPath(); g.ellipse(-340 + rnd(i + 3 + o.seed) * 680, 540 + rnd(i + 9) * 110, 18 + rnd(i + 4) * 26, 7, 0, 0, TAU); g.fill(); }   // neige sur le capot
+  g.strokeStyle = '#8E959D'; g.lineWidth = 7; g.beginPath(); g.moveTo(-300, 470); g.lineTo(-290, 560); g.stroke();      // béquille
+  g.beginPath(); g.moveTo(-330, 660); g.lineTo(330, 660); g.lineTo(300, 860); g.lineTo(-300, 860); g.closePath();
+  g.fillStyle = lin(0, 660, 0, 860, [[0, '#1E2A37'], [1, '#2C3B4C']]); g.fill();                                          // pare-brise
+  g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.moveTo(-200, 664); g.lineTo(-120, 664); g.lineTo(-170, 856); g.lineTo(-250, 856); g.fill();
+  g.restore();
+}
+
+function clampTop(tip, a, col, open, h, s = 1) {          // pince crocodile vue de dessus ; a = direction pointe → poignée ; h = hauteur (ombre, échelle)
+  const k = s * (1 + 0.1 * h);
+  const draw = (sh) => {
+    g.save(); g.translate(tip[0] + (sh ? 26 * h + 6 : 0), tip[1] + (sh ? 34 * h + 8 : 0)); g.rotate(a); g.scale(k, k);
+    const jaw = (sd) => { g.beginPath(); g.moveTo(0, sd * (5 + open)); g.lineTo(58, sd * 9); g.lineTo(58, sd * 20); g.lineTo(6, sd * (16 + open)); g.closePath(); };
+    if (sh) { g.fillStyle = 'rgba(0,0,0,0.38)'; jaw(-1); g.fill(); jaw(1); g.fill(); g.beginPath(); g.roundRect(54, -24, 112, 48, 18); g.fill(); g.restore(); return; }
+    for (const sd of [-1, 1]) { jaw(sd); g.fillStyle = lin(0, -20, 0, 20, [[0, '#E1B27A'], [0.5, '#C98F4E'], [1, '#9A6634']]); g.fill();
+      g.fillStyle = '#7A4E26'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(4 + i * 12, sd * (5 + open * (1 - i / 5))); g.lineTo(10 + i * 12, sd * (10 + open * (1 - i / 5))); g.lineTo(16 + i * 12, sd * (5 + open * (1 - i / 5))); g.fill(); } }
+    g.fillStyle = '#AEB4BB'; g.beginPath(); g.arc(58, 0, 11, 0, TAU); g.fill();
+    g.beginPath(); g.roundRect(54, -24, 112, 48, 18); g.fillStyle = lin(0, -24, 0, 24, [[0, col === RED ? '#E2554B' : '#3C4048'], [0.5, col], [1, col === RED ? RED_D : '#0C0D10']]); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(80 + i * 16, -18); g.lineTo(80 + i * 16, 18); g.stroke(); }
+    g.restore();
+  };
+  draw(true); draw(false);
+  return [tip[0] + Math.cos(a) * 166 * k, tip[1] + Math.sin(a) * 166 * k];
+}
+function cable(p0, a0, p1, a1, col) {
+  const c0 = [p0[0] + Math.cos(a0) * 200, p0[1] + Math.sin(a0) * 200], c1 = [p1[0] + Math.cos(a1) * 200, p1[1] + Math.sin(a1) * 200];
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 26; g.beginPath(); g.moveTo(p0[0] + 10, p0[1] + 14); g.bezierCurveTo(c0[0] + 10, c0[1] + 14, c1[0] + 10, c1[1] + 14, p1[0] + 10, p1[1] + 14); g.stroke();
+  g.strokeStyle = col; g.lineWidth = 22; g.beginPath(); g.moveTo(p0[0], p0[1]); g.bezierCurveTo(c0[0], c0[1], c1[0], c1[1], p1[0], p1[1]); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 5; g.beginPath(); g.moveTo(p0[0] - 5, p0[1] - 5); g.bezierCurveTo(c0[0] - 5, c0[1] - 5, c1[0] - 5, c1[1] - 5, p1[0] - 5, p1[1] - 5); g.stroke();
+}
+function armTop(from, to, col, plaid) {                    // avant-bras vu de dessus (manche) + patte
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 78; g.beginPath(); g.moveTo(from[0] + 20, from[1] + 30); g.lineTo(to[0] + 20, to[1] + 30); g.stroke();
+  g.strokeStyle = col; g.lineWidth = 70; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(to[0], to[1]); g.stroke();
+  if (plaid) { g.save(); g.strokeStyle = 'rgba(40,20,15,0.45)'; g.lineWidth = 10; g.setLineDash([16, 18]); g.beginPath(); g.moveTo(from[0], from[1] - 22); g.lineTo(to[0], to[1] - 22); g.moveTo(from[0], from[1] + 22); g.lineTo(to[0], to[1] + 22); g.stroke(); g.restore(); }
+  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 16; g.beginPath(); g.moveTo(from[0], from[1] - 24); g.lineTo(to[0], to[1] - 24); g.stroke();
+  const d = Math.atan2(to[1] - from[1], to[0] - from[0]);
+  g.save(); g.translate(to[0], to[1]); g.rotate(d - Math.PI / 2);
+  g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 18, 44, 40, 0, 0, TAU); g.fill();
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(-27 + i * 18, 48); g.rotate(0.25 - i * 0.16); rr(-8, -6, 16, 30, 8, '#3A3E45'); g.restore(); }
+  g.restore();
+}
+function spark(x, y, t, t0, size = 1) {
+  const u = t - t0; if (u < 0 || u > 0.5) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const a = Math.max(0, 1 - u / 0.25);
+  g.fillStyle = rad(x, y, 2, 120 * size, [[0, `rgba(255,255,240,${a})`], [0.3, `rgba(255,210,110,${0.7 * a})`], [1, 'rgba(255,140,40,0)']]); g.fillRect(x - 130 * size, y - 130 * size, 260 * size, 260 * size);
+  for (let i = 0; i < 14; i++) {                          // éclats qui volent
+    const an = rnd(i * 7 + t0 * 13) * TAU, v = (220 + rnd(i + t0) * 380) * size, px = x + Math.cos(an) * v * u, py = y + Math.sin(an) * v * u + 300 * u * u;
+    const al = Math.max(0, 1 - u / (0.25 + rnd(i + 2) * 0.25)); if (al <= 0) continue;
+    g.strokeStyle = `rgba(255,${200 + rnd(i) * 55},120,${al})`; g.lineWidth = 3 * size; g.beginPath(); g.moveTo(px, py); g.lineTo(px - Math.cos(an) * 26 * size, py - Math.sin(an) * 26 * size); g.stroke();
+  }
+  g.restore();
+}
+function gasTop(t, a) {                                    // l'hydrogène, rendu visible après P3 : voiles pâles autour de la batterie
+  if (a < 0.01) return;
+  g.save(); g.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 9; i++) { const an = i * 0.7 + t * 0.4, r = 70 + 30 * Math.sin(t * 0.9 + i); const x = BD[0] + Math.cos(an) * r * 1.1, y = BD[1] - 40 + Math.sin(an) * r * 0.8;
+    g.fillStyle = rad(x, y, 4, 110, [[0, `rgba(200,235,150,${0.22 * a})`], [1, 'rgba(200,235,150,0)']]); g.fillRect(x - 120, y - 120, 240, 240); }
+  g.restore();
+}
+function lampLight() {                                    // lampadaire au sodium en haut à gauche (en coordonnées monde : identique à chaque plan)
+  g.save(); g.globalCompositeOperation = 'multiply';
+  g.fillStyle = rad(260, 760, 80, 1250, [[0, '#FFE2B8'], [0.45, '#C9B49A'], [1, '#2A3550']]); g.fillRect(-900, -1200, 2900, 4200); g.restore();
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(260, 760, 20, 700, [[0, 'rgba(255,170,80,0.16)'], [1, 'rgba(255,170,80,0)']]); g.fillRect(-900, -1200, 2900, 4200); g.restore();
+}
+function snow(t, n = 130, big = 1) {                       // neige en espace écran
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < n; i++) { const sp = 40 + rnd(i + 11) * 70, x = (rnd(i) * 1180 + t * (18 + rnd(i + 4) * 20) + 30 * Math.sin(t * 0.8 + i)) % 1180 - 50, y = (rnd(i + 33) * 2040 + t * sp) % 2040 - 60;
+    const r = (2 + rnd(i + 7) * 4.5) * big; g.fillStyle = `rgba(240,245,255,${0.35 + rnd(i + 9) * 0.45})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 500, 1250, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.6)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function badge(n, x, y, t, t0, col) {
+  const u = t - t0; if (u < 0) return; const sc = 1 + jolt(t, t0, 0.35, 22, 7);
+  g.save(); g.translate(x, y); g.scale(sc / camZ, sc / camZ);
+  shadow(14, 'rgba(0,0,0,0.5)'); g.fillStyle = col; g.beginPath(); g.arc(0, 0, 40, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = CREAM; g.lineWidth = 5; g.stroke(); txt(String(n), 0, 2, 44, CREAM, Math.min(1, u * 8));
+  g.restore();
+}
+let camZ = 1;
+
+// clamp 4 (la dernière pince noire) : position, angle, hauteur, ouverture selon le temps
+function clamp4(t) {
+  if (t < 21.6) {
+    const hov = [PM[0] + 70, PM[1] - 80];
+    let h = curve([[0, 0.25], [0.12, 0.25], [0.55, 1.0], [1.0, 1.0], [1.8, 0.6], [3.15, 0.6], [3.3, 0.35], [3.55, 0.65], [6.95, 0.65], [8.15, 0.0]], t);
+    const k = ss(0.6, 1.8, t) * (1 - 0) ; let x = lerp(PM[0] + 60, hov[0] - 10, ss(0.2, 1.8, t)), y = lerp(PM[1] - 30, hov[1] + 20, ss(0.2, 1.8, t));
+    x = lerp(x, PM[0], ss(6.95, 8.15, t)); y = lerp(y, PM[1], ss(6.95, 8.15, t));
+    x += 3 * Math.sin(t * 9) * (1 - ss(7.9, 8.15, t)) * ss(1.0, 1.4, t); y += 2 * Math.cos(t * 7) * (1 - ss(7.9, 8.15, t));
+    const open = t < 8.15 ? 12 + 2 * Math.sin(t * 5) - 9 * Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - 3.2) / 0.3)) * Math.PI)) : 0;
+    return { tip: [x, y], a: -1.1 + 0.08 * Math.sin(t * 1.3), h, open: t < 0.12 ? 3 : open, k };
+  }
+  // P5 : papa décroche la pince (22,3), l'emporte en arc au-dessus du moteur, la pose sur la patte d'acier (24,7)
+  const u = ss(22.4, 24.5, t);
+  const ctrl = [655, 860];
+  const bx = (1 - u) * (1 - u) * PM[0] + 2 * u * (1 - u) * ctrl[0] + u * u * MET[0];
+  const by = (1 - u) * (1 - u) * PM[1] + 2 * u * (1 - u) * ctrl[1] + u * u * (MET[1] + 4);
+  const h = curve([[21.6, 0], [22.25, 0], [22.5, 0.9], [24.4, 0.9], [24.68, 0]], t);
+  const open = curve([[21.6, 0], [22.15, 0], [22.3, 13], [24.45, 13], [24.68, 0]], t);
+  return { tip: [bx, by], a: lerp(-1.1, -1.55, u), h, open };
+}
+
+function worldShot(t, z, cx, cy, o) {
+  camZ = z;
+  g.save(); cam(z, cx, cy);
+  ground();
+  carTop(NOSE_B, Math.PI, { seed: 50, lights: 0.8, t, met: false });
+  carTop(NOSE_D, 0, { seed: 0, lights: o.lightsD || 0, vib: o.vib || 0, t, met: true, metGlow: o.metGlow || 0 });
+  battery(BB[0], BB[1], Math.PI); battery(BD[0], BD[1], 0);
+  // pinces : 1 (rouge, + à plat), 2 (rouge, + secours), 3 (noire, − secours), 4 (noire, la dernière)
+  const e1 = clampTop(PP, -1.95, RED, 0, 0), e2 = clampTop(BP, 1.35, RED, 0, 0), e3 = clampTop(BM, 1.75, BLK, 0, 0);
+  cable(e1, -1.95, e2, 1.35, RED);
+  const c4 = clamp4(t);
+  const e4 = clampTop(c4.tip, c4.a, BLK, c4.open, c4.h);
+  cable(e3, 1.75, e4, c4.a, BLK);
+  if (o.gas) gasTop(t, o.gas);
+  lampLight();
+  if (o.ring > 0.01) { const r = 46 + 10 * Math.sin(t * 8); g.strokeStyle = `rgba(255,107,26,${o.ring})`; g.lineWidth = 6 / z; g.setLineDash([12 / z, 10 / z]); g.beginPath(); g.arc(PM[0], PM[1], r, 0, TAU); g.stroke(); g.setLineDash([]); }
+  if (o.spark0) spark(PM[0] + 10, PM[1] - 6, t, 0.0, 0.7);
+  if (o.sparkM) spark(MET[0], MET[1], t, 24.68, 0.6);
+  if (o.armR) armTop(o.armR[0], o.armR[1], HOOD);
+  if (o.armL) armTop(o.armL[0], o.armL[1], '#9A4A3A', true);
+  if (o.badges) { badge(1, PP[0] - 70, PP[1] - 40, t, 4.79, RED); badge(2, BP[0] + 70, BP[1] + 40, t, 5.50, RED); badge(3, BM[0] - 70, BM[1] + 40, t, 6.25, '#2A2D33'); badge(4, PM[0] + 86, PM[1] - 30, t, 8.15, '#2A2D33'); }
+  if (o.away > 0.01) {                                    // pointillé « AWAY » entre la batterie et la patte d'acier
+    g.save(); g.globalAlpha = o.away; g.strokeStyle = '#F4F1EA'; g.lineWidth = 5; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(BD[0] - 140, BD[1] + 40); g.lineTo(MET[0] + 50, MET[1] + 60); g.stroke(); g.restore();
+  }
+  g.restore();
+  return { c4, e4 };
+}
+const W2S = (p, z, cx, cy) => [540 + (p[0] - cx) * z, 1000 + (p[1] - cy) * z];
+
+function hookText(t) {                                    // 4 mots dès la 1re image, en haut (hors interface), flèche vers la pince
+  const a = 1 - ss(3.85, 4.1, t); if (a < 0.01) return;
+  const sc = 1 + jolt(t, 0.0, 0.08, 18, 6);
+  g.save(); g.translate(540, 330); g.scale(sc, sc); g.globalAlpha = a;
+  g.font = '900 74px Inter, Arial, sans-serif'; const w = g.measureText('WHERE DOES THIS GO?').width + 80;
+  rr(-w / 2, -62, w, 124, 30, 'rgba(14,22,33,0.9)'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(-w / 2, -62, w, 124, 30); g.stroke();
+  g.restore(); txt('WHERE DOES THIS GO?', 540, 334, 74 * sc, CREAM, a, 900);
+}
+function arrowTo(x0, y0, x1, y1, a) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = ORANGE; g.lineWidth = 10; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 + 120, (y0 + y1) / 2, x1, y1); g.stroke();
+  const d = Math.atan2(y1 - (y0 + y1) / 2, x1 - x0 - 120); g.translate(x1, y1); g.rotate(d); g.fillStyle = ORANGE; g.beginPath(); g.moveTo(10, 0); g.lineTo(-28, -20); g.lineTo(-28, 20); g.fill(); g.restore();
+}
+
+// ------------------------------------------------------------------ P3 : coupe de la batterie (vue de face, bulles, hydrogène, étincelle)
+function cutaway(t) {
+  const u = t - 9.95, sh = jolt(t, 16.35, 14, 45, 8);
+  g.save(); g.translate(540 + sh, 1010); g.scale(1 + 0.03 * u / 7, 1 + 0.03 * u / 7); g.translate(-540, -1010);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#101826'], [1, '#1A2433']]); g.fillRect(-100, -100, 1280, 2120);
+  g.fillStyle = rad(300, 300, 50, 1100, [[0, 'rgba(255,190,110,0.18)'], [1, 'rgba(255,190,110,0)']]); g.fillRect(-100, -100, 1280, 2120);
+  const X0 = 190, X1 = 890, Y0 = 860, Y1 = 1360;
+  shadow(50, 'rgba(0,0,0,0.6)', 0, 20); rr(X0 - 14, Y0 - 70, X1 - X0 + 28, Y1 - Y0 + 84, 22, '#1B1E23'); noShadow();
+  rr(X0 - 14, Y0 - 70, X1 - X0 + 28, 70, 14, lin(0, Y0 - 70, 0, Y0, [[0, '#3A3F47'], [1, '#262A30']]));                // couvercle
+  for (let c = 0; c < 6; c++) {                            // six éléments, plaques, électrolyte
+    const cx0 = X0 + c * (X1 - X0) / 6 + 8, cw = (X1 - X0) / 6 - 16;
+    rr(cx0, Y0 + 8, cw, Y1 - Y0 - 22, 6, '#0F1115');
+    for (let p = 0; p < 7; p++) { g.fillStyle = p % 2 ? '#6B4A3C' : '#5D646D'; g.fillRect(cx0 + 8 + p * (cw - 16) / 7, Y0 + 70, (cw - 16) / 7 - 4, Y1 - Y0 - 100); }
+    g.fillStyle = 'rgba(140,185,215,0.28)'; g.fillRect(cx0, Y0 + 40, cw, Y1 - Y0 - 54);
+    for (let b = 0; b < 9; b++) {                          // bulles qui montent (plus fort à partir de « But »)
+      const sp = 120 + rnd(b + c * 9) * 140, ph = (rnd(b * 3 + c) * 4 + u * sp / 300) % 1; const by = Y1 - 30 - ph * (Y1 - Y0 - 80), bx = cx0 + 12 + rnd(b + c * 5) * (cw - 24) + 4 * Math.sin(u * 6 + b);
+      const al = ss(0.2, 0.8, u) * (0.6 + 0.4 * ss(1, 3, u)); g.strokeStyle = `rgba(230,240,250,${0.7 * al})`; g.lineWidth = 2.5; g.beginPath(); g.arc(bx, by, 4 + rnd(b) * 5, 0, TAU); g.stroke();
+    }
+    g.fillStyle = '#121418'; g.beginPath(); g.arc(cx0 + cw / 2, Y0 - 70, 14, Math.PI, TAU); g.fill();               // bouchon d'évent
+  }
+  // gaz : voiles qui sortent des évents et s'accumulent autour des bornes, plus dense à droite (borne −) à partir de 13 s
+  const gA = ss(10.6, 12.0, t), dense = ss(12.8, 14.0, t), burn = Math.max(0, 1 - Math.abs(t - 16.55) / 0.35) * (t > 16.35 ? 1 : 0);
+  g.save(); g.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 26; i++) {
+    const ph = (rnd(i) + u * (0.10 + rnd(i + 3) * 0.08)) % 1, src = X0 + ((i % 6) + 0.5) * (X1 - X0) / 6;
+    const tx = i % 3 === 0 ? 790 : i % 3 === 1 ? 300 : src, x = lerp(src, tx, ss(0, 1, ph)) + 40 * Math.sin(u * 0.9 + i), y = Y0 - 80 - ph * 250 + 30 * Math.cos(u + i);
+    const r = 70 + ph * 90 + (tx === 790 ? 40 * dense : 0), al = gA * (0.17 + 0.12 * dense * (tx === 790 ? 1 : 0.3)) * (1 - 0.4 * ph);
+    const col = burn > 0 ? `${255},${lerp(235, 150, burn)},${lerp(150, 60, burn)}` : '205,238,160';
+    g.fillStyle = rad(x, y, 4, r, [[0, `rgba(${col},${Math.min(0.6, al + 0.35 * burn)})`], [1, `rgba(${col},0)`]]); g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  g.restore();
+  for (const [px, col] of [[300, RED], [790, '#2A2D33']]) {                                                                   // bornes
+    rr(px - 34, Y0 - 128, 68, 60, 10, rad(px - 10, Y0 - 120, 4, 60, [[0, '#E5E7EA'], [1, '#868C93']]));
+    g.fillStyle = col; g.fillRect(px - 44, Y0 - 76, 88, 10);
+  }
+  txt('+', 300, Y0 + 30, 56, '#FF8A7A'); txt('−', 790, Y0 + 30, 56, '#C9CED4');
+  // pince rouge (fixe, de profil) et pince noire : en place, puis retour en arrière (14,1), puis nouvelle approche → contact à 16,35
+  sideClamp(300, Y0 - 100, -0.6, RED, 0);
+  const lift = curve([[9.95, 0], [14.05, 0], [14.6, 1], [15.4, 1], [16.35, 0]], t);
+  const cxp = 790 + 170 * lift, cyp = Y0 - 100 - 210 * lift;
+  sideClamp(cxp, cyp, 0.55 - 0.25 * lift, BLK, lift > 0.05 ? 1 : 0);
+  if (t > 14.05 && t < 15.3) { const a = ss(14.05, 14.25, t) * (1 - ss(15.0, 15.3, t)); txt('◀◀', 900, 470, 70, CREAM, a * (0.6 + 0.4 * Math.sin(t * 20))); }
+  spark(790, Y0 - 110, t, 16.35, 1.4);
+  if (t > 16.35) { const a = Math.max(0, 1 - (t - 16.35) / 0.18); g.fillStyle = `rgba(255,236,200,${0.55 * a})`; g.fillRect(-100, -100, 1280, 2120); }
+  g.restore();
+  pill('HYDROGEN GAS', 540, 470, ss(11.5, 11.9, t) * (1 - ss(16.2, 16.4, t)), '#D8F0B0');
+}
+function sideClamp(x, y, a, col, open) {                   // pince de profil : mâchoires sur la borne, poignée vers le haut
+  g.save(); g.translate(x, y); g.rotate(a);
+  g.fillStyle = '#C98F4E'; g.beginPath(); g.moveTo(-20, 30); g.lineTo(-30, -60); g.lineTo(-6, -60); g.lineTo(0, 30); g.fill();
+  g.beginPath(); g.moveTo(20, 30); g.lineTo(30 + 18 * open, -60); g.lineTo(6 + 18 * open, -60); g.lineTo(0, 30); g.fill();
+  rr(-34, -230, 68, 180, 26, lin(-34, 0, 34, 0, [[0, col === RED ? '#E2554B' : '#3C4048'], [1, col === RED ? RED_D : '#0C0D10']]));
+  g.strokeStyle = col; g.lineWidth = 24; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, -228); g.quadraticCurveTo(0, -420, a > 0 ? 300 : -300, -560); g.stroke();
+  g.restore();
+}
+
+// ------------------------------------------------------------------ P4a : page du manuel (générique), surligneur sur « explode »
+function manual(t) {
+  const u = t - 17.1;
+  g.fillStyle = '#0F1622'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.translate(540, 980); g.rotate(-0.03 + 0.006 * u); g.scale(0.94 + 0.015 * u, 0.94 + 0.015 * u); g.translate(-540, -980);
+  shadow(60, 'rgba(0,0,0,0.7)', 0, 30); rr(60, 420, 960, 1120, 18, '#E9E2D2'); noShadow();
+  g.fillStyle = lin(500, 0, 580, 0, [[0, 'rgba(0,0,0,0)'], [0.5, 'rgba(0,0,0,0.18)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(500, 420, 80, 1120);
+  // page gauche : schéma 1-2-3-4
+  for (const [x, y, n] of [[170, 640, ''], [380, 640, '']]) { rr(x - 70, y - 45, 140, 90, 10, '#2B2E33'); }
+  g.strokeStyle = RED; g.lineWidth = 8; g.beginPath(); g.moveTo(130, 600); g.quadraticCurveTo(270, 520, 410, 600); g.stroke();
+  g.strokeStyle = '#222'; g.beginPath(); g.moveTo(350, 600); g.quadraticCurveTo(300, 760, 200, 800); g.stroke();
+  for (const [x, y, n] of [[120, 560, 1], [420, 560, 2], [345, 560, 3], [200, 840, 4]]) { g.fillStyle = '#222'; g.beginPath(); g.arc(x, y, 18, 0, TAU); g.fill(); txt(String(n), x, y + 1, 22, '#fff', 1, 800); }
+  g.fillStyle = 'rgba(40,40,40,0.25)'; for (let i = 0; i < 9; i++) g.fillRect(110, 920 + i * 46, 360 - (i % 3) * 40, 14);
+  // page droite
+  g.save(); g.font = '900 46px Inter, Arial, sans-serif'; g.fillStyle = '#1C1C1C'; g.textAlign = 'left'; g.fillText('JUMP STARTING', 596, 520); g.restore();
+  g.fillStyle = 'rgba(40,40,40,0.25)'; for (let i = 0; i < 4; i++) g.fillRect(600, 570 + i * 40, 360 - (i % 2) * 60, 12);
+  g.strokeStyle = ORANGE; g.lineWidth = 7; g.strokeRect(586, 760, 420, 450);
+  g.fillStyle = ORANGE; g.beginPath(); g.moveTo(640, 830); g.lineTo(676, 768); g.lineTo(712, 830); g.closePath(); g.fill(); txt('!', 676, 808, 40, '#1C1C1C', 1, 900);
+  g.save(); g.font = '900 44px Inter, Arial, sans-serif'; g.fillStyle = '#1C1C1C'; g.textAlign = 'left'; g.fillText('WARNING', 730, 816); g.restore();
+  const L = ['Do not connect the last', 'cable to the negative (−)', 'post of the discharged', 'battery. The spark could', 'cause the battery', 'to explode.'];
+  const hl = ss(18.9, 20.2, t);                            // surligneur : « cause the battery / to explode. »
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(255,214,60,0.95)';
+  const w1 = 290 * cl(hl * 2), w2 = 200 * cl(hl * 2 - 1); if (w1 > 0) g.fillRect(606, 1104, w1, 46); if (w2 > 0) g.fillRect(606, 1158, w2, 46); g.restore();
+  g.save(); g.font = '600 33px Inter, Arial, sans-serif'; g.fillStyle = '#1C1C1C'; g.textAlign = 'left'; L.forEach((s, i) => g.fillText(s, 606, 900 + i * 54)); g.restore();
+  g.restore();
+  g.fillStyle = rad(700, 1000, 100, 900, [[0, 'rgba(255,200,120,0.10)'], [1, 'rgba(0,0,0,0.45)']]); g.fillRect(0, 0, 1080, 1920);   // lampe de poche
+}
+
+// ------------------------------------------------------------------ P4b : le raton de face sous le lampadaire
+function faceShot(t) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#121B2B'], [1, '#1E2838']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = rad(180, 140, 20, 900, [[0, 'rgba(255,190,110,0.55)'], [0.3, 'rgba(255,170,90,0.18)'], [1, 'rgba(255,170,90,0)']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = '#E9E2D2'; g.beginPath(); g.moveTo(-40, 1420); g.lineTo(1120, 1340); g.lineTo(1120, 1920); g.lineTo(-40, 1920); g.fill();     // capot levé derrière lui (bord)
+  const u = t - 20.4, s = 2.5, gulp = jolt(t, 21.15, 10, 26, 7);
+  const shock = ss(20.55, 20.75, t);
+  g.save(); g.translate(540, 1300 + gulp);
+  g.fillStyle = lin(0, -200, 0, 700, [[0, HOOD], [1, HOOD_D]]);                                                                  // sweat
+  g.beginPath(); g.moveTo(-420, 700); g.quadraticCurveTo(-430, 40, -260, -40); g.quadraticCurveTo(0, -90, 260, -40); g.quadraticCurveTo(430, 40, 420, 700); g.fill();
+  g.fillStyle = HOOD_D; g.beginPath(); g.ellipse(0, -40, 240, 60, 0, 0, TAU); g.fill();
+  g.restore();
+  g.save(); g.translate(540, 1300 + 175 + gulp * 0.6 - 100 - 0.0); g.scale(s, s);
+  raccoon(t, { baseX: 0, headDy: -150 / s - 4 * shock, eyes: 'open', eyeW: 1 + 0.35 * shock, pupil: 1 - 0.3 * shock, worry: 0.4 + 0.6 * shock, ears: 0.15 + 0.35 * shock, mouth: t > 20.65 && t < 21.1 ? 'o' : 'flat', mouthO: 0.6, lookX: -2, lookY: 3 });
+  g.restore();
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(300, 700, 20, 700, [[0, 'rgba(255,170,80,0.18)'], [1, 'rgba(255,170,80,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  if (t > 21.1 && t < 21.6) { g.strokeStyle = `rgba(244,241,234,${0.8 * (1 - ss(21.4, 21.6, t))})`; g.lineWidth = 6; g.lineCap = 'round'; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(540 + sd * 120, 1140); g.quadraticCurveTo(540 + sd * 150, 1170, 540 + sd * 130, 1200); g.stroke(); } }   // traits de déglutition
+}
+
+// ------------------------------------------------------------------ carton final (centre vertical)
+function carton(t) {
+  const a = ss(26.85, 27.15, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * ss(26.85, 27.2, t);
+  g.save(); g.globalAlpha = a; g.translate(540, 940); g.scale(sc, sc);
+  rr(-420, -150, 840, 300, 40, 'rgba(14,22,33,0.9)'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(-420, -150, 840, 300, 40); g.stroke();
+  g.restore();
+  txt('LAST CLAMP:', 540, 880, 80 * sc, CREAM, a, 900); txt('BARE METAL.', 540, 1000, 96 * sc, ORANGE, a, 900);
+}
+
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  if (t < 9.95) {
+    // P1 (0-4,13) gros plan → P2 (4,13-9,95) recul : même caméra
+    const z = curve([[0, 2.55], [4.13, 2.4], [5.1, 1.12], [9.95, 0.95]], t), cx = curve([[0, 820], [4.13, 815], [5.1, 560], [9.95, 545]], t), cy = curve([[0, 960], [4.13, 955], [5.1, 830], [9.95, 815]], t);
+    const c4 = clamp4(t), grip = [c4.tip[0] + Math.cos(c4.a) * 120, c4.tip[1] + Math.sin(c4.a) * 120];
+    const pull = jolt(t, 0.0, 26, 18, 6);
+    const armR = t < 8.6 ? [[1250, 760], [grip[0] + 30 + pull, grip[1] + 18 - pull]] : t < 9.95 ? [[1250, 760], [lerp(grip[0] + 30, 1100, ss(8.6, 9.6, t)), lerp(grip[1] + 18, 800, ss(8.6, 9.6, t))]] : null;
+    worldShot(t, z, cx, cy, { ring: ss(1.8, 2.0, t) * (1 - ss(3.9, 4.2, t)), spark0: true, armR, badges: t > 4.6, lightsD: 0 });
+    snow(t, 120, t < 4.13 ? 1.4 : 1);
+    vignette();
+    hookText(t);
+    const tipS = W2S(c4.tip, z, cx, cy); arrowTo(700, 410, tipS[0] - 20, tipS[1] - 70, ss(0.3, 0.6, t) * (1 - ss(3.85, 4.1, t)));
+    if (t > 9.3) { const a = ss(9.3, 9.45, t), p = W2S([PM[0] - 10, PM[1] - 170], z, cx, cy), w = 1 + jolt(t, 9.35, 0.25, 20, 6);   // « ✓? »
+      g.save(); g.translate(p[0], p[1]); g.rotate(0.15 * Math.sin(t * 9)); g.scale(w, w); txt('✓?', 0, 0, 84, '#7ED957', a, 900); g.restore(); }
+  } else if (t < 17.1) {
+    cutaway(t);
+    snow(t, 40, 0.8);
+    vignette();
+  } else if (t < 20.4) {
+    manual(t);
+  } else if (t < 21.6) {
+    faceShot(t);
+    snow(t, 110, 1.6);
+    vignette();
+  } else {
+    // P5 (21,6-26,3) retour en plongée · P6 (26,3-29) recul, moteur qui part, phares, carton
+    const z = curve([[21.6, 1.5], [26.3, 1.62], [27.3, 0.98], [29.0, 0.94]], t), cx = curve([[21.6, 660], [26.3, 655], [27.3, 545], [29, 540]], t), cy = curve([[21.6, 1010], [26.3, 1005], [27.3, 860], [29, 850]], t);
+    const c4 = clamp4(t), grip = [c4.tip[0] + Math.cos(c4.a) * 120, c4.tip[1] + Math.sin(c4.a) * 120];
+    const reach = ss(21.6, 22.15, t), back = ss(25.0, 26.1, t);
+    const hand = [lerp(lerp(690, grip[0] - 10, reach), 700, back), lerp(lerp(700, grip[1] - 10, reach), 260, back)];
+    const armL = t < 26.3 ? [[700, lerp(640, 0, back)], hand] : null;
+    const r = worldShot(t, z, cx, cy, { gas: ss(21.8, 22.6, t), sparkM: true, armL, metGlow: ss(23.2, 23.5, t) * (1 - ss(24.7, 25.0, t)), away: ss(24.9, 25.2, t) * (1 - ss(26.1, 26.4, t)),
+      lightsD: ss(26.55, 26.75, t), vib: t > 26.35 ? (t < 27.0 ? 4 : 1.6) : 0 });
+    snow(t, 120, 1);
+    vignette();
+    if (t < 26.3) {
+      const m = W2S([MET[0], MET[1] + 60], z, cx, cy); const a = ss(23.3, 23.55, t) * (1 - ss(26.0, 26.3, t));
+      pill('BARE METAL', m[0] - 10, m[1] + 140, a, '#F4F1EA'); g.save(); g.globalAlpha = a; g.strokeStyle = CREAM; g.lineWidth = 6; g.beginPath(); g.moveTo(m[0] - 10, m[1] + 100); g.lineTo(m[0] - 10, m[1] + 30); g.stroke(); g.restore();
+      const aw = W2S([(BD[0] - 140 + MET[0] + 50) / 2, (BD[1] + 40 + MET[1] + 60) / 2], z, cx, cy); txt('AWAY', aw[0] + 60, aw[1] - 50, 52, ORANGE, ss(24.95, 25.2, t) * (1 - ss(26.0, 26.3, t)), 900);
+    }
+    carton(t);
+  }
+  if (!MUET) for (const [a, b, l] of SUBS) caption(l, t, a, b);
+}
+window.draw = draw;
+</script></body></html>
