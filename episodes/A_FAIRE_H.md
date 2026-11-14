@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Reel « la pédale coincée » (15/11, `videos/pedale/Pedale_voix_v1_Instagram.mp4`) : regarder, écouter, dire « GO » et l'heure (1 h après le précédent ou dimanche 18 h Paris) (fil « Produire le Reel auto test de la fiche rétention »)
 - Reel « buée » (14/11, `videos/buee/Buee_voix_v3.mp4`) : retiré du créneau de 23 h pour laisser la place à « la dernière pince » ; dire quand le reprogrammer (fil « Produire le Reel auto captivant selon la grille rétention »)
 - Reel « flèche de la jauge » (14/11, `videos/jauge/Jauge_voix_v1.mp4`) : écouter et dire « GO » pour le créneau 15/11 13 h Paris (fil « Produire le prochain Reel auto en automatique »)
 - Jasmin (12/11) : film de 17,6 s prêt avec la bande-son B (`videos/jasmin/final/Jasmin_Instagram.mp4`, fiche `PUBLICATION.md`, fichiers du projet) : donner ou non le feu vert de publication et le créneau (fil jasmin)

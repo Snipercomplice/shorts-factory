@@ -1,0 +1,361 @@
+<!doctype html>
+<!-- Reel auto « la pédale coincée » (accélérateur bloqué : passer au point mort) : DESSIN DE PRODUCTION (skill film-canvas).
+     Voix Kore posée telle quelle (voix/voix.mp3 à 0 s, voix/envoi/voix.mp3 à ENVOI_AT − 1,92 s, 2e phrase) ; repères = SUBS (horodatage Whisper).
+     Fiche rétention 8 points : PREPRODUCTION.md §3. Univers commun : tools/univers_canvas.js (raton, papa, pattes, manches, aides, sous-titres).
+     Plans neufs : habitacle de nuit vu par le conducteur (compteurs, volant, bouton START/STOP), pédalier de profil, levier vu de dessus,
+     autoroute de nuit vue du ciel. Faits : manuel Toyota Camry 2011, Toyota Canada 2010, Honda, Kia CT1 2027 (PREPRODUCTION.md §2).
+     Rendu : node tools/rendu_html.mjs essais/pedale/film.html sortie.mp4 --fps 30   (?muet : sans sous-titres)
+     Images : node tools/rendu_html.mjs essais/pedale/film.html x --frames 0.3,8.5,16.4 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+const ENVOI_AT = 26.10;                                   // « Now send this… » (prise séparée, 2e phrase)
+const SS = [0, 2.45, 4.13, 9.10, 11.35, 13.9, 17.5, 19.2, 20.3, 22.2, 25.9, 29.8];
+window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = SS.slice(1, -1);
+const SUBS = [[0.25, 2.2, ['Your gas pedal just jammed.']], [2.5, 3.75, ["What's your first move?"]],
+  [4.1, 5.45, ['Turn the car off, right?']], [5.62, 7.15, ['But at speed,', 'a quick tap']], [7.18, 9.05, ['on that button', "won't shut it off."]],
+  [9.15, 11.3, ['Hold it down,', 'and the engine dies.']], [11.38, 13.7, ['And your steering', 'and brakes go heavy.']],
+  [14.1, 15.1, ['Pump the brakes?']], [15.12, 17.35, ["That drains what's left", 'of your brake assist.']], [17.75, 19.3, ["So what's Dad's trick?"]],
+  [20.28, 21.95, ['Shift into neutral.']], [22.25, 23.75, ['The engine screams…']], [23.78, 25.9, ["but it can't push", 'the car anymore.']],
+  [ENVOI_AT, ENVOI_AT + 3.1, ['Now send this to someone', 'who just got their license.']]];
+
+// ------------------------------------------------------------------ état du monde (fonctions pures du temps global)
+const T_TAP = 7.0, T_HOLD = 9.25, T_DIES = 10.55, T_N = 20.75;
+const IMAG = t => t >= T_DIES && t < 13.9;               // conséquence imaginée (« Hold it down, and the engine dies… ») : teinte froide
+const PUMPS = [14.2, 14.8, 15.5, 16.2, 16.9];
+function mph(t) { return curve([[0, 62], [2.4, 78], [9, 81], [14, 80], [17.5, 81], [20.9, 81], [23.6, 70], [25.9, 45], [27.6, 16], [28.7, 0]], t); }
+function rpm(t) {                                          // pédale au fond en D ≈ 4,6 k ; au point mort : rupteur
+  if (IMAG(t)) return 4.6 * (1 - ss(T_DIES, T_DIES + 0.35, t));
+  if (t < T_N + 0.1) return 4.6 + 0.12 * Math.sin(t * 9) + 0.25 * ss(0, 2.4, t);
+  const lim = t > 21 ? 0.25 * Math.abs(Math.sin(t * 23)) : 0;      // rebond du rupteur
+  return lerp(4.8, 6.75, ss(T_N + 0.1, T_N + 0.45, t)) - lim;
+}
+let distCache = null;                                      // distance parcourue (scroll des lampadaires et des pointillés)
+function dist(t) {
+  if (!distCache) { distCache = []; let d = 0; for (let i = 0; i <= 3000; i++) { distCache.push(d); d += mph(i / 100) / 100; } }
+  const i = Math.min(2999, Math.floor(t * 100)); return lerp(distCache[i], distCache[i + 1], t * 100 - i);
+}
+
+// ------------------------------------------------------------------ TABLEAU DE BORD (une carte, caméra cam(z, cx, cy))
+const TACH = [320, 640, 165], SPEEDO = [760, 640, 195], WHEEL = [540, 1340], BTN = [1250, 860];
+function windshield(t) {                                   // pare-brise : autoroute de nuit qui défile, lampadaires
+  g.fillStyle = lin(0, -400, 0, 470, [[0, '#060A12'], [0.7, '#0E1828'], [1, '#1A2436']]); g.fillRect(-500, -600, 2200, 1080);
+  g.fillStyle = '#121A26'; g.beginPath(); g.moveTo(-500, 470); g.lineTo(560, 200); g.lineTo(600, 200); g.lineTo(2000, 470); g.fill();
+  const d = dist(t) * 0.9;
+  for (let k = 0; k < 7; k++) {                            // pointillés qui fuient vers le point de fuite
+    const u = ((k / 7 + d * 0.05) % 1), z = u * u, y = 200 + 270 * z;
+    g.fillStyle = `rgba(240,236,220,${0.25 + 0.6 * z})`; for (const sd of [-1, 1]) { const x = 580 + sd * (20 + 900 * z); g.save(); g.translate(x, y); g.rotate(sd * -0.45); g.fillRect(-4 - 6 * z, -10 - 30 * z, 8 + 12 * z, 20 + 60 * z); g.restore(); }
+  }
+  for (let k = 0; k < 4; k++) {                            // lampadaires orange sur la gauche
+    const u = ((k / 4 + d * 0.03) % 1), z = u * u * u, x = 560 - 1300 * z, y = 190 - 520 * z;
+    g.fillStyle = rad(x, y, 0, 30 + 260 * z, [[0, 'rgba(255,190,110,0.9)'], [0.25, 'rgba(255,150,70,0.35)'], [1, 'rgba(255,140,60,0)']]); g.beginPath(); g.arc(x, y, 30 + 260 * z, 0, TAU); g.fill();
+  }
+}
+function sweep(t, k = 1) {                                 // bande de lumière de lampadaire qui balaie l'habitacle (rythme = vitesse)
+  const ph = (dist(t) * 0.017) % 1, x = -900 + ph * 3200;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.16 * k * cl(mph(t) / 30);
+  g.fillStyle = lin(x - 300, 0, x + 300, 0, [[0, 'rgba(255,170,90,0)'], [0.5, 'rgba(255,170,90,1)'], [1, 'rgba(255,170,90,0)']]);
+  g.beginPath(); g.moveTo(x - 300, -600); g.lineTo(x + 300, -600); g.lineTo(x - 300, 2600); g.lineTo(x - 900, 2600); g.fill(); g.restore();
+}
+function gauge(c, val, max, step, red, labelTxt, unit, inner, alive) {
+  const [x, y, r] = c, a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, A = v => a0 + (a1 - a0) * cl(v / max);
+  g.save(); g.translate(x, y);
+  g.fillStyle = rad(0, 0, r * 0.2, r * 1.05, [[0, '#0B0F16'], [1, '#05070B']]); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+  g.strokeStyle = '#3A4250'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke();
+  const glow = alive ? 1 : 0.25;
+  if (red != null) { g.strokeStyle = `rgba(230,50,40,${0.85 * glow + 0.15})`; g.lineWidth = 16; g.beginPath(); g.arc(0, 0, r - 18, A(red), a1); g.stroke(); }
+  for (let v = 0; v <= max + 1e-6; v += step / 2) {
+    const a = A(v), big = Math.abs(v / step - Math.round(v / step)) < 1e-6, r0 = r - (big ? 34 : 24);
+    g.strokeStyle = `rgba(255,${big ? 200 : 170},${big ? 140 : 110},${0.9 * glow + 0.1})`; g.lineWidth = big ? 5 : 3;
+    g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a) * (r - 10), Math.sin(a) * (r - 10)); g.stroke();
+    if (big) { g.font = `700 ${Math.round(r * 0.16)}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = `rgba(255,220,180,${0.9 * glow + 0.1})`; g.fillText(String(Math.round(v)), Math.cos(a) * (r - 58), Math.sin(a) * (r - 58)); }
+  }
+  if (inner) { g.font = `600 ${Math.round(r * 0.085)}px Inter, Arial, sans-serif`; g.fillStyle = `rgba(150,200,255,${0.75 * glow})`;     // km/h en dedans
+    for (let k = 0; k <= 220; k += 40) { const a = A(k / 1.609); g.fillText(String(k), Math.cos(a) * (r - 96), Math.sin(a) * (r - 96)); } }
+  g.font = `800 ${Math.round(r * 0.11)}px Inter, Arial, sans-serif`; g.fillStyle = `rgba(255,200,150,${0.8 * glow})`; g.fillText(labelTxt, 0, r * 0.42);
+  g.font = `600 ${Math.round(r * 0.08)}px Inter, Arial, sans-serif`; g.fillText(unit, 0, r * 0.58);
+  const a = A(val);                                        // aiguille orange, ombre, moyeu
+  g.save(); g.rotate(a); shadow(16, 'rgba(255,90,20,0.8)'); g.fillStyle = ORANGE; g.beginPath(); g.moveTo(-r * 0.12, -5); g.lineTo(r * 0.86, -2); g.lineTo(r * 0.86, 2); g.lineTo(-r * 0.12, 5); g.fill(); noShadow(); g.restore();
+  g.fillStyle = rad(-4, -4, 2, 26, [[0, '#5A626E'], [1, '#1A1E25']]); g.beginPath(); g.arc(0, 0, 24, 0, TAU); g.fill();
+  g.restore();
+}
+function warnIcons(t, on) {                                // témoins : batterie, frein (!), direction (!) ; on = 0..1
+  if (on < 0.01) return; const blink = 0.55 + 0.45 * (Math.sin(t * 9) > 0 ? 1 : 0.3);
+  const items = [[400, '#FF3B2F', 'bat'], [540, '#FF3B2F', 'brake'], [680, '#FFB21A', 'steer']];
+  for (const [x, col, k] of items) {
+    g.save(); g.translate(x, 810); g.globalAlpha = on * blink; shadow(24, col); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 6;
+    if (k === 'bat') { g.strokeRect(-30, -18, 60, 36); g.fillRect(-22, -26, 10, 8); g.fillRect(12, -26, 10, 8); g.font = '800 22px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('−  +', 0, 1); }
+    else if (k === 'brake') { g.beginPath(); g.arc(0, 0, 24, 0, TAU); g.stroke(); g.beginPath(); g.arc(0, 0, 34, -0.7, 0.7); g.stroke(); g.beginPath(); g.arc(0, 0, 34, Math.PI - 0.7, Math.PI + 0.7); g.stroke(); g.font = '900 30px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', 0, 2); }
+    else { g.beginPath(); g.arc(-6, 0, 24, 0, TAU); g.stroke(); g.beginPath(); g.moveTo(-30, 0); g.lineTo(18, 0); g.moveTo(-6, 0); g.lineTo(-6, 24); g.stroke(); g.font = '900 30px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', 34, 2); }
+    noShadow(); g.restore();
+  }
+}
+function steeringWheel(t, shake, paws) {
+  const [x, y] = WHEEL, rot = shake * 0.035 * Math.sin(t * 31) + shake * 0.02 * Math.sin(t * 7);
+  g.save(); g.translate(x, y); g.rotate(rot);
+  shadow(50, 'rgba(0,0,0,0.6)', 0, 20);
+  g.strokeStyle = lin(0, -480, 0, 480, [[0, '#4A505B'], [0.5, '#262A31'], [1, '#14161B']]); g.lineWidth = 66; g.beginPath(); g.arc(0, 0, 455, 0, TAU); g.stroke(); noShadow();
+  g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 472, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+  g.fillStyle = '#1A1D23'; for (const a of [Math.PI, 0]) { g.save(); g.rotate(a); g.beginPath(); g.moveTo(140, -60); g.lineTo(430, -40); g.lineTo(430, 50); g.lineTo(140, 70); g.fill(); g.restore(); }
+  g.beginPath(); g.moveTo(-70, 140); g.lineTo(-55, 430); g.lineTo(55, 430); g.lineTo(70, 140); g.fill();
+  g.fillStyle = rad(-30, -40, 10, 190, [[0, '#2E333B'], [1, '#121418']]); g.beginPath(); g.ellipse(0, 0, 175, 155, 0, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(244,241,234,0.35)'; g.lineWidth = 6; g.beginPath(); g.ellipse(0, -6, 52, 34, 0, 0, TAU); g.stroke();
+  g.restore();
+  for (const sd of [-1, 1]) {                              // pattes du raton crispées à 10 h 10 (manches du sweat bleu)
+    if (!paws) continue; const a = (sd < 0 ? Math.PI * 1.22 : Math.PI * 1.78) + rot, px = x + Math.cos(a) * 455, py = y + Math.sin(a) * 455;
+    const strain = shake * 6 * Math.sin(t * 40 + sd);
+    sleeve([x + sd * 640, y + 700], [px + sd * 20, py + 60], HOOD); handPaw(px + strain, py + 6, 2.1);
+  }
+}
+function startButton(t, press, ring, flash, dead) {        // bouton START/STOP : press 0..1, ring = remplissage du maintien 0..1
+  const [x, y] = BTN;
+  g.save(); g.translate(x, y);
+  g.fillStyle = '#0F1217'; g.beginPath(); g.arc(0, 0, 118, 0, TAU); g.fill();
+  g.strokeStyle = lin(0, -110, 0, 110, [[0, '#C9CFD6'], [1, '#5E656E']]); g.lineWidth = 14; g.beginPath(); g.arc(0, 0, 100, 0, TAU); g.stroke();
+  const led = dead ? 0.15 : 0.75 + 0.25 * flash;
+  g.strokeStyle = `rgba(80,220,140,${led})`; shadow(30 * led, 'rgba(80,220,140,0.9)'); g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 84, 0, TAU); g.stroke(); noShadow();
+  if (ring > 0.001) { g.strokeStyle = ORANGE; shadow(30, ORANGE); g.lineWidth = 16; g.beginPath(); g.arc(0, 0, 132, -Math.PI / 2, -Math.PI / 2 + TAU * ring); g.stroke(); noShadow(); }
+  const s = 1 - 0.07 * press; g.scale(s, s);
+  g.fillStyle = rad(-20, -26, 6, 90, [[0, '#4A515C'], [1, '#1B1F26']]); g.beginPath(); g.arc(0, 0, 76, 0, TAU); g.fill();
+  g.fillStyle = `rgba(235,240,245,${0.9})`; g.font = '800 21px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('ENGINE', 0, -24); g.fillText('START', 0, 4); g.fillText('STOP', 0, 30);
+  g.restore();
+}
+function dashboard(t, o) {
+  windshield(t);
+  g.fillStyle = lin(0, 420, 0, 2100, [[0, '#1E232B'], [0.12, '#14181E'], [1, '#08090C']]);                    // planche de bord
+  g.beginPath(); g.moveTo(-500, 470); g.quadraticCurveTo(540, 380, 2000, 470); g.lineTo(2000, 2600); g.lineTo(-500, 2600); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-500, 474); g.quadraticCurveTo(540, 384, 2000, 474); g.stroke();
+  shadow(40, 'rgba(0,0,0,0.7)', 0, 14); rr(90, 410, 900, 470, 120, '#0A0D12'); noShadow();                    // capot du bloc compteurs
+  g.fillStyle = rad(540, 640, 100, 520, [[0, `rgba(255,120,40,${0.10 * o.alive})`], [1, 'rgba(255,120,40,0)']]); g.fillRect(90, 410, 900, 470);
+  gauge(TACH, rpm(t), 8, 1, 6.5, 'RPM', '×1000', false, o.alive > 0.5);
+  gauge(SPEEDO, mph(t), 140, 20, null, 'MPH', 'km/h', true, o.alive > 0.5);
+  warnIcons(t, o.warn || 0);
+  g.fillStyle = '#0B0E13'; rr(1080, 650, 360, 420, 60, '#0B0E13');                                               // console du bouton
+  startButton(t, o.press || 0, o.ring || 0, o.flash || 0, o.alive < 0.5);
+  if (o.wheel) steeringWheel(t, o.shake || 0, o.paws);
+}
+function dashShot(t, z, cx, cy, o) { g.save(); cam(z, cx, cy); dashboard(t, o); sweep(t); g.restore(); }
+
+// ------------------------------------------------------------------ PÉDALIER vu d'en haut, depuis le siège (on regarde ses pieds)
+const GAS = [720, 980], BRK = [390, 900];                  // centres des patins : accélérateur (haut et étroit), frein (large)
+function footwell(t, o) {
+  g.fillStyle = lin(0, 300, 0, 1700, [[0, '#07090D'], [0.35, '#141922'], [1, '#232933']]); g.fillRect(-400, -400, 2200, 2800);
+  g.fillStyle = '#0B0E13'; g.beginPath(); g.moveTo(-400, 300); g.quadraticCurveTo(540, 470, 1500, 300); g.lineTo(1500, -400); g.lineTo(-400, -400); g.fill();     // dessous de planche
+  g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 3; for (let i = 0; i < 40; i++) { const y = 560 + i * 34; g.beginPath(); g.moveTo(-400, y); g.lineTo(1500, y + 30); g.stroke(); }  // moquette
+  // tapis de sol (caoutchouc gris) : son bord avant est remonté et replié PAR-DESSUS le bas de l'accélérateur (cause montrée, jamais dite)
+  g.fillStyle = lin(0, 1100, 0, 1800, [[0, '#3A3F47'], [1, '#2A2E35']]); g.beginPath(); g.moveTo(80, 1180); g.lineTo(1000, 1150); g.lineTo(1060, 1900); g.lineTo(20, 1900); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 8; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(140 + i * 100, 1250); g.lineTo(120 + i * 108, 1850); g.stroke(); }
+  // pédales
+  const press = o.brake || 0;                                                                 // frein enfoncé 0..1
+  const pedal = (c, w, h, k, col) => { g.save(); g.translate(c[0], c[1]); g.scale(1, 1 - 0.18 * k); shadow(30, 'rgba(0,0,0,0.7)', 0, 18 * (1 - k)); rr(-w / 2, -h / 2, w, h, 22, col); noShadow();
+    g.fillStyle = 'rgba(0,0,0,0.35)'; for (let i = -3; i <= 3; i++) rr(-w / 2 + 18, i * h / 8 - 4, w - 36, 8, 4, 'rgba(0,0,0,0.35)');
+    g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 4; g.beginPath(); g.roundRect(-w / 2 + 3, -h / 2 + 3, w - 6, h - 6, 20); g.stroke(); g.restore(); };
+  g.strokeStyle = '#1C2027'; g.lineWidth = 30; g.beginPath(); g.moveTo(BRK[0], 300); g.lineTo(BRK[0], BRK[1] - 60); g.stroke();      // bras du frein
+  pedal(BRK, 250, 170, press, '#4A505A');
+  pedal(GAS, 130, 300, 1, '#454B54');                                                           // accélérateur : toujours au fond
+  g.fillStyle = lin(0, 1070, 0, 1200, [[0, '#6A707A'], [1, '#3E434B']]); g.beginPath(); g.moveTo(600, 1190); g.quadraticCurveTo(640, 1090, 720, 1070); g.quadraticCurveTo(810, 1075, 840, 1170); g.lineTo(820, 1200); g.lineTo(610, 1205); g.fill();   // le repli du tapis
+  g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = 5; g.beginPath(); g.moveTo(612, 1180); g.quadraticCurveTo(645, 1095, 720, 1078); g.quadraticCurveTo(800, 1083, 832, 1166); g.stroke();
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(720, 1205, 120, 18, 0, 0, TAU); g.fill();
+  if (o.hint > 0.01) { g.save(); g.globalAlpha = o.hint; g.strokeStyle = ORANGE; g.lineWidth = 7; g.setLineDash([16, 12]); g.beginPath(); g.ellipse(720, 1120, 150, 95, 0, 0, TAU); g.stroke(); g.restore(); }
+}
+function sneaker(x, y, s, rot) {                           // basket du raton vue de dessus (pointe vers le haut), jambe de jean qui vient du bas
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(1.25, 1);
+  g.strokeStyle = '#30455F'; g.lineWidth = 170 * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 150 * s); g.lineTo(30 * s, 1200); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 24 * s; g.beginPath(); g.moveTo(-50 * s, 170 * s); g.lineTo(-30 * s, 1200); g.stroke();
+  g.scale(s, s);
+  shadow(40, 'rgba(0,0,0,0.6)', 0, 24);
+  g.fillStyle = '#F4F1EA'; g.beginPath(); g.moveTo(0, -250); g.bezierCurveTo(80, -250, 92, -120, 86, 0); g.bezierCurveTo(82, 110, 70, 190, 0, 200); g.bezierCurveTo(-70, 190, -84, 110, -82, 0); g.bezierCurveTo(-88, -120, -80, -250, 0, -250); g.fill(); noShadow();
+  g.fillStyle = '#C9CDD3'; g.beginPath(); g.moveTo(0, -225); g.bezierCurveTo(62, -225, 70, -120, 66, -10); g.bezierCurveTo(60, 100, 50, 150, 0, 160); g.bezierCurveTo(-50, 150, -62, 100, -64, -10); g.bezierCurveTo(-68, -120, -60, -225, 0, -225); g.fill();
+  g.fillStyle = '#E9E5DC'; g.beginPath(); g.ellipse(0, -10, 34, 110, 0, 0, TAU); g.fill();                                  // languette
+  g.strokeStyle = '#8F959D'; g.lineWidth = 6; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-30, -90 + i * 36); g.lineTo(30, -76 + i * 36); g.stroke(); }
+  g.fillStyle = ORANGE; g.beginPath(); g.moveTo(-70, 40); g.quadraticCurveTo(-20, 20, 70, -40); g.lineTo(70, -20); g.quadraticCurveTo(-10, 40, -66, 64); g.fill();
+  g.restore();
+}
+function pedalShot(t, z, cx, cy, o) {
+  g.save(); cam(z, cx, cy); footwell(t, o);
+  if (o.foot) sneaker(o.foot[0], o.foot[1], o.foot[2], o.foot[3] || 0);
+  g.restore();
+  sweep(t, 0.8);
+}
+
+// ------------------------------------------------------------------ AUTOROUTE vue du ciel
+function carTop(x, y, s, hazard, beams) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  if (beams > 0) { g.globalCompositeOperation = 'lighter'; for (const sd of [-1, 1]) { g.fillStyle = lin(0, -120, 0, -760, [[0, `rgba(255,240,200,${0.35 * beams})`], [1, 'rgba(255,240,200,0)']]); g.beginPath(); g.moveTo(sd * 60, -130); g.lineTo(sd * 60 - 160, -760); g.lineTo(sd * 60 + 160, -760); g.fill(); } g.globalCompositeOperation = 'source-over'; }
+  shadow(40, 'rgba(0,0,0,0.6)', 10, 16);
+  g.beginPath(); g.roundRect(-110, -230, 220, 460, [80, 80, 50, 50]); g.fillStyle = lin(-110, 0, 110, 0, [[0, '#B7B0A0'], [0.2, '#EEE8DB'], [0.5, '#F7F3EA'], [0.8, '#EEE8DB'], [1, '#B7B0A0']]); g.fill(); noShadow();
+  g.fillStyle = '#1F2A38'; g.beginPath(); g.moveTo(-88, -70); g.quadraticCurveTo(0, -110, 88, -70); g.lineTo(78, -10); g.quadraticCurveTo(0, -30, -78, -10); g.fill();     // pare-brise
+  g.beginPath(); g.moveTo(-80, 120); g.quadraticCurveTo(0, 140, 80, 120); g.lineTo(88, 170); g.quadraticCurveTo(0, 190, -88, 170); g.fill();                              // lunette
+  g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(-70, -6, 140, 120);                                                                                                 // toit
+  for (const sd of [-1, 1]) {
+    g.fillStyle = '#FFF4D6'; g.beginPath(); g.ellipse(sd * 72, -222, 22, 9, 0, 0, TAU); g.fill();
+    g.fillStyle = '#E8392E'; g.beginPath(); g.ellipse(sd * 76, 226, 24, 8, 0, 0, TAU); g.fill();
+    if (hazard) { g.globalCompositeOperation = 'lighter'; for (const yy of [-214, 214]) { g.fillStyle = rad(sd * 104, yy, 0, 70, [[0, 'rgba(255,170,40,0.95)'], [1, 'rgba(255,140,20,0)']]); g.beginPath(); g.arc(sd * 104, yy, 70, 0, TAU); g.fill(); } g.globalCompositeOperation = 'source-over'; }
+  }
+  g.restore();
+}
+function truckTop(x, y) {
+  g.save(); g.translate(x, y);
+  shadow(40, 'rgba(0,0,0,0.6)', 10, 16); rr(-130, -620, 260, 640, 12, lin(-130, 0, 130, 0, [[0, '#8C939C'], [0.5, '#C4CAD1'], [1, '#8C939C']])); noShadow();
+  g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 4; for (let i = 1; i < 8; i++) { g.beginPath(); g.moveTo(-130, -620 + i * 80); g.lineTo(130, -620 + i * 80); g.stroke(); }
+  g.globalCompositeOperation = 'lighter';
+  for (const sd of [-1, 1]) { g.fillStyle = rad(sd * 100, 14, 0, 80, [[0, 'rgba(255,40,30,1)'], [0.3, 'rgba(255,40,30,0.5)'], [1, 'rgba(255,40,30,0)']]); g.beginPath(); g.arc(sd * 100, 14, 80, 0, TAU); g.fill(); }
+  g.globalCompositeOperation = 'source-over';
+  g.restore();
+}
+function highway(t, o) {
+  g.fillStyle = '#0A0F16'; g.fillRect(-400, -400, 2000, 2800);
+  g.fillStyle = '#1A1F27'; g.fillRect(40, -400, 1000, 2800);                                // chaussée : 3 voies + bande d'arrêt à droite
+  g.fillStyle = '#20262F'; g.fillRect(860, -400, 180, 2800);
+  const d = dist(t) * 9;
+  g.fillStyle = 'rgba(240,236,220,0.85)'; g.fillRect(52, -400, 10, 2800); g.fillRect(852, -400, 10, 2800);
+  for (const x of [320, 590]) for (let k = -2; k < 14; k++) { const y = ((k * 220 + d) % 2860) - 400; g.fillRect(x - 6, y, 12, 110); }
+  for (let k = 0; k < 6; k++) {                                                              // lampadaires du terre-plein (halos orange)
+    const y = ((k * 520 + d) % 3120) - 400;
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(20, y, 0, 300, [[0, 'rgba(255,170,90,0.35)'], [1, 'rgba(255,150,70,0)']]); g.beginPath(); g.arc(20, y, 300, 0, TAU); g.fill(); g.restore();
+    rr(-10, y - 8, 50, 16, 6, '#3A3F47');
+  }
+  truckTop(o.truck[0], o.truck[1]);
+  carTop(o.car[0], o.car[1], 1, o.hazard, 1);
+}
+function highwayShot(t, z, cx, cy, o) { g.save(); cam(z, cx, cy); highway(t, o); g.restore(); }
+
+// ------------------------------------------------------------------ LEVIER vu de dessus
+function shifter(t, pos, nGlow) {                           // pos : 0 = D, 1 = N
+  g.fillStyle = lin(0, 0, 1080, 1920, [[0, '#14181E'], [1, '#07080B']]); g.fillRect(-400, -400, 2000, 2800);
+  shadow(40, 'rgba(0,0,0,0.7)', 0, 14); rr(260, 300, 560, 1180, 80, lin(260, 0, 820, 0, [[0, '#1A1D22'], [0.5, '#262A31'], [1, '#1A1D22']])); noShadow();   // console en cuir
+  g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 3; g.setLineDash([10, 12]); g.beginPath(); g.roundRect(280, 320, 520, 1140, 70); g.stroke(); g.setLineDash([]);
+  rr(500, 420, 80, 760, 40, '#050608');                                                        // grille du levier
+  const L = ['P', 'R', 'N', 'D'], Y = k => 470 + k * 210;
+  L.forEach((s, k) => { const on = (s === 'D' && pos < 0.5) || (s === 'N' && pos >= 0.5);
+    const glow = s === 'N' ? nGlow : 0; if (glow > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(340, Y(k), 0, 120, [[0, `rgba(255,107,26,${0.7 * glow})`], [1, 'rgba(255,107,26,0)']]); g.beginPath(); g.arc(340, Y(k), 120, 0, TAU); g.fill(); g.restore(); }
+    txt(s, 340, Y(k), s === 'N' ? 96 + 30 * glow : 84, on ? (s === 'N' ? ORANGE : CREAM) : 'rgba(150,158,168,0.6)'); });
+  const ky = lerp(Y(3), Y(2), pos);
+  shadow(50, 'rgba(0,0,0,0.75)', 14, 24); g.fillStyle = rad(520, ky - 30, 10, 130, [[0, '#4C535E'], [1, '#14171C']]); g.beginPath(); g.ellipse(540, ky, 110, 130, 0, 0, TAU); g.fill(); noShadow();   // pommeau
+  g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.ellipse(510, ky - 50, 40, 22, -0.5, 0, TAU); g.fill();
+  return ky;
+}
+
+// ------------------------------------------------------------------ plans
+function shotA(t) {   // hook : compteur de vitesse qui grimpe
+  const z = lerp(2.15, 2.35, t / 2.45);
+  dashShot(t, z, SPEEDO[0] - 30, SPEEDO[1] + 40, { alive: 1 });
+  const a = ss(0, 0.04, t) * (t < 4.0 ? 1 : 1 - ss(4.0, 4.13, t));
+  hook(a);
+}
+function hook(a) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; rr(150, 120, 780, 230, 34, 'rgba(14,22,33,0.86)'); g.restore();
+  txt('STUCK PEDAL.', 540, 190, 84, CREAM, a, 900); txt('NOW WHAT?', 540, 286, 84, ORANGE, a, 900);
+}
+function shotB(t) {   // pédalier : le pied se lève, la pédale reste au fond (sous le repli du tapis)
+  const lift = curve([[2.45, 0], [2.85, 0], [3.1, 1], [3.4, 0.85], [3.55, 0.15], [3.7, 0.9], [3.85, 0.2], [4.0, 0.9]], t);
+  const z = lerp(1.0, 1.06, (t - 2.45) / 1.7);
+  pedalShot(t, z, 600, 1060, { foot: [GAS[0] + 10, GAS[1] + 60 + 260 * lift, 0.92 + 0.08 * lift, -0.08], hint: ss(3.15, 3.35, t) });
+  pill('STUCK', 720, 700, ss(3.2, 3.35, t), ORANGE);
+  hook(1 - ss(4.0, 4.13, t));
+}
+function shotC(t) {   // bouton : « éteins-la, non ? »… le tap ne fait rien
+  const press = Math.exp(-Math.max(0, t - T_TAP) * 9) * (t >= T_TAP ? 1 : 0);
+  const flash = t > T_TAP && t < T_TAP + 0.35 ? 1 : 0;
+  const z = lerp(1.55, 1.7, (t - 4.13) / 5);
+  dashShot(t, z, BTN[0] - 170, BTN[1] + 80, { alive: 1, press, flash });
+  // la patte du raton : monte depuis le bas, hésite, tape
+  const py = curve([[4.13, 1500], [4.9, 1150], [6.0, 1100], [6.85, 1040], [T_TAP, 990], [T_TAP + 0.25, 1060], [8.6, 1090], [9.1, 1010]], t);
+  g.save(); cam(z, BTN[0] - 170, BTN[1] + 80); sleeve([BTN[0] - 80, 1800], [BTN[0] + 10, py + 50], HOOD); handPaw(BTN[0] + 6, py, 2.2); g.restore();
+  pill('OFF? ✓', 780, 520, ss(4.6, 4.8, t) * (1 - ss(5.5, 5.7, t)), ORANGE);
+  if (t > 7.75) pill('STILL RUNNING', 760, 1230, ss(7.75, 7.95, t) * (1 - ss(8.9, 9.1, t)), CREAM);
+}
+function shotD(t) {   // maintien → le moteur meurt (conséquence imaginée, teinte froide) ; la caméra recule sur les compteurs
+  const ring = ss(T_HOLD, T_DIES - 0.05, t);
+  const k = ss(T_DIES - 0.15, T_DIES + 0.55, t);
+  const z = lerp(1.7, 1.05, k), cx = lerp(BTN[0] - 170, 640, k), cy = lerp(BTN[1] + 80, 820, k);
+  dashShot(t, z, cx, cy, { alive: IMAG(t) ? 0 : 1, ring: t < T_DIES ? ring : 0, warn: ss(T_DIES, T_DIES + 0.12, t), press: t > T_HOLD - 0.1 ? 1 : 0 });
+  const py = curve([[9.1, 1010], [T_HOLD, 985]], t);
+  g.save(); cam(z, cx, cy); sleeve([BTN[0] - 80, 1800], [BTN[0] + 10, py + 50], HOOD); handPaw(BTN[0] + 6, py, 2.2); g.restore();
+  imagined(t);
+}
+function imagined(t) {                                     // filtre froid + étiquette de l'hypothèse
+  if (!IMAG(t)) return; const a = ss(T_DIES, T_DIES + 0.2, t) * (1 - ss(13.75, 13.9, t));
+  g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = `rgba(128,128,128,${0.7 * a})`; g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = `rgba(150,180,230,${a})`; g.fillRect(0, 0, 1080, 1920); g.restore();
+  g.save(); g.fillStyle = rad(540, 960, 500, 1200, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${0.55 * a})`]]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  pill('IF YOU HOLD IT…', 540, 200, a, CREAM);
+}
+function shotE(t) {   // volant lourd : le raton tire, le volant résiste
+  const z = lerp(0.92, 0.98, (t - 11.35) / 2.55);
+  dashShot(t, z, 600, 980, { alive: 0, warn: 1, wheel: true, shake: 0.6 + 0.4 * Math.sin(t * 3), paws: true });
+  imagined(t);
+  const a = ss(12.6, 12.8, t);
+  if (a > 0) pill('HEAVY', 540, 1240, a, '#FFB21A');
+}
+function shotF(t) {   // frein : il pompe, l'assistance fuit
+  let brake = 0, n = 0;
+  PUMPS.forEach((p, k) => { if (t >= p - 0.1) n++; const u = (t - p + 0.12) / 0.5; if (u > 0 && u < 1) brake = Math.max(brake, Math.sin(u * Math.PI) * (1 - 0.15 * k)); });
+  const z = lerp(1.0, 1.06, (t - 13.9) / 3.6);
+  pedalShot(t, z, 560, 1060, { brake, foot: [BRK[0] + 20, BRK[1] + 120 - 90 * brake, 0.92 - 0.04 * brake, 0.12] });
+  const left = 5 - n;                                       // jauge d'assistance : un cran de moins par coup de pédale
+  g.save(); rr(560, 140, 440, 170, 30, 'rgba(14,22,33,0.9)'); g.restore();
+  txt('BRAKE ASSIST', 780, 190, 40, CREAM, 1, 800);
+  for (let i = 0; i < 5; i++) { const on = i < left; const col = on ? (left <= 1 ? '#FF3B2F' : ORANGE) : 'rgba(120,128,140,0.35)'; rr(600 + i * 74, 228, 62, 54, 12, col); }
+  txt('EMPTY', 780, 360, 52, '#FF3B2F', ss(16.95, 17.1, t), 900);
+}
+function shotG1(t) {  // ciel : on gagne sur le camion
+  const gap = curve([[17.5, 900], [19.2, 640]], t);
+  highwayShot(t, 0.95, 460, 980, { car: [455, 1250], truck: [455, 1250 - 230 - gap], hazard: false });
+}
+function shotG2(t) {  // le visage du raton ; la manche de papa traverse vers le bas à droite
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0B111C'], [1, '#05070B']]); g.fillRect(0, 0, 1080, 1920);
+  sweep(t, 1.2);
+  g.save(); g.translate(540, 980); g.scale(2.6, 2.6); g.translate(-130, 175);
+  raccoon(t, { worry: 1, ears: -0.35, eyes: 'open', eyeW: 1.15, pupil: 0.75, mouth: 'grit', lookX: 3 * Math.sin(t * 2), headDy: 2 * Math.sin(t * 30) });
+  g.restore();
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(0, 1500, 0, 900, [[0, 'rgba(255,120,40,0.25)'], [1, 'rgba(255,120,40,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();   // lueur des compteurs
+  const u = ss(19.55, 20.28, t);
+  if (u > 0) { const to = [lerp(-80, 1180, u), lerp(700, 1700, u)]; drawPlaidSleeve([-300, 300], to); handPaw(to[0], to[1], 2.4); }
+}
+function drawPlaidSleeve(from, to) {
+  sleeve(from, to, '#9A4A3A');
+  g.save(); g.strokeStyle = 'rgba(40,20,15,0.45)'; g.lineWidth = 6; g.setLineDash([14, 24]);
+  for (const o of [-18, 0, 18]) { g.beginPath(); g.moveTo(from[0], from[1] + o); g.quadraticCurveTo((from[0] + to[0]) / 2, Math.max(from[1], to[1]) + 50 + o, to[0], to[1] + o); g.stroke(); }
+  g.restore();
+}
+function shotH(t) {   // levier : D → N
+  const pos = ss(T_N - 0.12, T_N + 0.08, t), j = jolt(t, T_N + 0.08, 8, 40, 10);
+  g.save(); g.translate(0, j);
+  const ky = shifter(t, pos, ss(T_N, T_N + 0.15, t));
+  const reach = ss(20.3, 20.6, t), hand = [lerp(240, 520, reach), lerp(380, ky - 20, reach)];
+  drawPlaidSleeve([-200, -200], [hand[0] - 30, hand[1] - 40]); handPaw(hand[0], hand[1], 2.6);
+  g.restore();
+  if (t > T_N) pill('NEUTRAL', 540, 1620 - 260, ss(T_N, T_N + 0.15, t), ORANGE);
+}
+function shotI(t) {   // aiguilles : le moteur hurle, la vitesse tombe
+  const z = lerp(1.32, 1.42, (t - 22.2) / 3.7);
+  dashShot(t, z, 540, 690, { alive: 1 });
+  pill('ENGINE ▲', TACH[0] + 10, 330, ss(22.3, 22.5, t), '#FF6B5A');
+  pill('SPEED ▼', SPEEDO[0] - 20, 330, ss(23.85, 24.05, t), '#8FD4FF');
+}
+function shotJ(t) {   // ciel : la berline décroche, se range, feux de détresse ; carton
+  const gap = curve([[25.9, 520], [26.6, 600], [28.6, 1500]], t);
+  const cx = curve([[25.9, 455], [26.4, 455], [27.8, 950]], t);
+  const hazard = t > 26.4 && (Math.floor((t - 26.4) * 2.6) % 2 === 0);
+  highwayShot(t, 0.95, curve([[26.4, 520], [27.8, 640]], t), 980, { car: [cx, 1250], truck: [455, 1250 - 230 - gap], hazard });
+  const a = ss(26.35, 26.6, t);
+  if (a > 0) { g.save(); g.globalAlpha = a; rr(110, 700, 860, 400, 40, 'rgba(14,22,33,0.9)'); g.restore();
+    txt('STUCK PEDAL?', 540, 800, 86, CREAM, a, 900); txt('SHIFT TO N', 540, 910, 104, ORANGE, a, 900); txt('+ BRAKE STEADY', 540, 1020, 56, CREAM, a * ss(27.0, 27.3, t), 800); }
+}
+const SHOT_FN = [shotA, shotB, shotC, shotD, shotE, shotF, shotG1, shotG2, shotH, shotI, shotJ];
+
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  let i = 0; while (i < SS.length - 2 && t >= SS[i + 1]) i++;
+  SHOT_FN[i](t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!MUET) for (const [a, b, l] of SUBS) caption(l, t, a, b);
+}
+window.draw = draw;
+</script></body></html>
