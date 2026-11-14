@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- Reel auto « la clé ne tourne pas, volant bloqué » (astuce de papa : remuer le volant à gauche et à droite en tournant la clé) : DESSIN DE PRODUCTION (skill film-canvas).
+     Film entier dessiné au niveau final, voix Kore posée telle quelle (voix/voix.mp3 à 0 s, voix/envoi/voix.mp3 à ENVOI ; repères = SUBS).
+     Univers commun : tools/univers_canvas.js (raton, papa, berline de face). Plans neufs : allée devant le garage au matin (lieu jamais vu),
+     gros plan volant + contacteur vu du siège (angle jamais vu), coupe « dans la colonne de direction » vue dans l'axe (bague crantée + pêne).
+     Faits : manuel Honda Jazz 2016, Ignition Switch (« If the key won't turn from LOCK to ACCESSORY, turn the key while moving the steering wheel
+     left and right. The steering wheel will unlock ») ; manuel Kia XCeed 2021 (« turn the key while turning the steering wheel right and left to
+     release the tension » ; « The steering wheel locks to protect against theft »). Voir PREPRODUCTION.md.
+     Rendu : node tools/rendu_html.mjs essais/volant/film.html sortie.mp4 --fps 30   (?muet : sans sous-titres)
+     Images : node tools/rendu_html.mjs essais/volant/film.html x --frames 1,8,17,23 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+// P1a gros plan : la clé refuse de tourner · P1b allée : il tire sur le volant, papa regarde · P2 coupe dans la colonne : clé retirée → pêne
+// dans la bague ; volant qui bouge → coincé ; la clé ne peut plus le tirer · P3a papa : « Dad's trick » · P3b gros plan : il remue le volant
+// en tournant la clé · P3c coupe : la pression tombe, le pêne sort · P3d gros plan : contact, cadrans · P4 allée : moteur, phares, carton centré
+const ENVOI = 24.6;
+const SS = [0, 2.0, 4.9, 15.3, 16.55, 20.3, 22.65, 24.0, 28.6];
+window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = SS.slice(1, -1);
+const SUBS = [[0.15, 2.0, ["Your key won't turn,"]], [2.05, 3.8, ['and your steering wheel', "won't budge."]], [3.98, 4.85, ["Don't force it."]],
+  [5.0, 8.9, ['When you pulled the key out,', 'a steel pin locked your steering.']], [8.98, 10.3, ['Then the wheel moved a little,']],
+  [10.35, 12.85, ["and now it's jammed hard", 'against that pin.']], [13.05, 14.7, ["The key just can't pull it back."]],
+  [15.35, 16.3, ["Dad's trick:"]], [16.5, 19.95, ['wiggle the wheel left and right', 'while you turn the key.']],
+  [20.3, 21.35, ['The pressure comes off,']], [21.45, 22.6, ['the pin slides out,']], [22.7, 23.85, ["and you're good to go."]],
+  [ENVOI + 0.1, ENVOI + 3.15, ['Now send this to someone', "who's about to break their key."]]];
+
+// ---------------------------------------------------------------------------------------------------
+// LIEU NEUF : l'allée devant la porte de garage, au matin
+// ---------------------------------------------------------------------------------------------------
+function drive(t) {
+  g.fillStyle = lin(0, 0, 0, 420, [[0, '#A9C8DE'], [1, '#F2DFC2']]); g.fillRect(0, 0, 1080, 420);
+  g.fillStyle = lin(0, 260, 0, 1160, [[0, '#E9DDC8'], [1, '#D9CBB3']]); g.fillRect(0, 260, 1080, 900);
+  g.strokeStyle = 'rgba(120,100,70,0.16)'; g.lineWidth = 3; for (let y = 300; y < 1160; y += 36) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }   // bardage
+  g.fillStyle = lin(0, 210, 0, 290, [[0, '#6A5646'], [1, '#4A3B30']]); g.fillRect(0, 210, 1080, 70);                                                         // avant-toit
+  g.fillStyle = lin(0, 280, 0, 360, [[0, 'rgba(60,40,20,0.30)'], [1, 'rgba(60,40,20,0)']]); g.fillRect(0, 280, 1080, 80);
+  // porte de garage sectionnelle
+  rr(132, 412, 816, 760, 10, '#B8AC98');
+  g.fillStyle = lin(0, 430, 0, 1160, [[0, '#F7F3EA'], [1, '#E2DACB']]); g.fillRect(150, 430, 780, 730);
+  for (let r = 0; r < 4; r++) {
+    const y0 = 430 + r * 182.5;
+    g.fillStyle = 'rgba(110,95,70,0.22)'; g.fillRect(150, y0 + 178, 780, 5);
+    for (let c = 0; c < 4; c++) { const x0 = 168 + c * 191; rr(x0, y0 + 22, 172, 138, 8, 'rgba(255,255,255,0.35)'); g.strokeStyle = 'rgba(120,105,80,0.25)'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0, y0 + 22, 172, 138, 8); g.stroke(); }
+  }
+  g.fillStyle = 'rgba(255,214,160,0.16)'; g.beginPath(); g.moveTo(150, 430); g.lineTo(560, 430); g.lineTo(150, 980); g.fill();     // soleil rasant du matin
+  // applique murale
+  rr(990, 520, 44, 70, 10, '#2E2A26'); rr(998, 532, 28, 46, 6, '#F6E3B4');
+  // massifs de part et d'autre
+  canopyOn(g, 40, 1190, 230, 210, '#4F6B3E', '#6A8A4E', '#8DAA62', 11);
+  canopyOn(g, 1050, 1190, 230, 210, '#4F6B3E', '#6A8A4E', '#8DAA62', 29);
+  // allée en béton, joints en perspective
+  g.fillStyle = lin(0, 1160, 0, 1920, [[0, '#CFC8BC'], [1, '#9E978C']]); g.fillRect(0, 1160, 1080, 760);
+  g.strokeStyle = 'rgba(80,70,60,0.28)'; g.lineWidth = 4;
+  for (const x of [-700, 540, 1780]) { g.beginPath(); g.moveTo(540 + (x - 540) * 0.32, 1160); g.lineTo(x, 1920); g.stroke(); }
+  for (const y of [1290, 1520, 1860]) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  g.fillStyle = 'rgba(60,50,40,0.22)'; g.fillRect(0, 1160, 1080, 10);
+}
+function driveShot(t, o) {
+  g.save(); cam(o.z || 1, o.cx || 540, o.cy || 1000);
+  drive(t);
+  car(t, o.car);
+  g.restore();
+}
+
+// ---------------------------------------------------------------------------------------------------
+// ANGLE NEUF : le volant et le contacteur vus du siège conducteur
+// ---------------------------------------------------------------------------------------------------
+const WC = [540, 760], WR = 400;          // centre et rayon du volant
+const KC = [860, 1270];                   // barillet du contacteur
+function arm(from, to) {                  // avant-bras en sweat bleu (HOOD) + patte du raton
+  const dx = to[0] - from[0], dy = to[1] - from[1], L = Math.hypot(dx, dy), wr = [to[0] - dx / L * 70, to[1] - dy / L * 70];
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = HOOD_D; g.lineWidth = 120; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wr[0], wr[1]); g.stroke();
+  g.strokeStyle = HOOD; g.lineWidth = 100; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wr[0], wr[1]); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 18; g.beginPath(); g.moveTo(from[0] - 20, from[1] - 20); g.lineTo(wr[0] - 20, wr[1] - 20); g.stroke();
+  g.strokeStyle = FUR; g.lineWidth = 62; g.beginPath(); g.moveTo(wr[0], wr[1]); g.lineTo(to[0] - dx / L * 20, to[1] - dy / L * 20); g.stroke();
+  g.restore();
+  handPaw(to[0], to[1], 2.2);
+}
+const KEY_POS = { LOCK: 0, ACC: 0.62, ON: 1.12, START: 1.55 };
+function closeShot(t, o) {
+  g.save(); cam(o.z || 1, o.cx || 540, o.cy || 1000);
+  // pare-brise en haut : la porte de garage au matin, floue
+  g.fillStyle = lin(0, 0, 0, 300, [[0, '#E8DCC6'], [1, '#D5C8B0']]); g.fillRect(-200, -200, 1480, 520);
+  for (let r = 0; r < 3; r++) { g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-200, 40 + r * 90, 1480, 50); }
+  // planche de bord
+  g.fillStyle = lin(0, 250, 0, 1700, [[0, '#2A323C'], [0.35, '#1B2129'], [1, '#0C1015']]);
+  g.beginPath(); g.moveTo(-200, 330); g.quadraticCurveTo(540, 230, 1280, 330); g.lineTo(1280, 2200); g.lineTo(-200, 2200); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-200, 334); g.quadraticCurveTo(540, 234, 1280, 334); g.stroke();
+  // combiné d'instruments (derrière le haut du volant)
+  rr(260, 360, 560, 250, 70, '#090C10');
+  const lit = o.lit || 0;
+  for (const [x, lab] of [[420, 'RPM'], [660, 'MPH']]) {
+    g.fillStyle = rad(x, 485, 10, 100, [[0, `rgba(255,150,70,${0.20 * lit})`], [1, 'rgba(255,150,70,0)']]); g.beginPath(); g.arc(x, 485, 100, 0, TAU); g.fill();
+    g.strokeStyle = lit > 0.3 ? '#F4F1EA' : '#3A424C'; g.lineWidth = 6; g.beginPath(); g.arc(x, 485, 92, Math.PI * 0.75, Math.PI * 2.25); g.stroke();
+    for (let i = 0; i <= 8; i++) { const a = Math.PI * (0.75 + 1.5 * i / 8); g.strokeStyle = lit > 0.3 ? 'rgba(244,241,234,0.85)' : '#323942'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + Math.cos(a) * 76, 485 + Math.sin(a) * 76); g.lineTo(x + Math.cos(a) * 88, 485 + Math.sin(a) * 88); g.stroke(); }
+    const na = Math.PI * (0.75 + 1.5 * (o.needle || 0) * (x < 540 ? 0.75 : 0.3));
+    g.strokeStyle = ORANGE; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, 485); g.lineTo(x + Math.cos(na) * 78, 485 + Math.sin(na) * 78); g.stroke();
+    g.fillStyle = '#3A424C'; g.beginPath(); g.arc(x, 485, 12, 0, TAU); g.fill();
+  }
+  // colonne de direction, sous le moyeu
+  g.fillStyle = lin(420, 0, 660, 0, [[0, '#1F252D'], [0.5, '#2E3640'], [1, '#1A1F26']]);
+  g.beginPath(); g.moveTo(470, 860); g.lineTo(610, 860); g.lineTo(670, 1460); g.lineTo(410, 1460); g.closePath(); g.fill();
+  // le volant (tourne de o.wA, tremble si bloqué)
+  const sh = o.shake || 0;
+  g.save(); g.translate(WC[0] + sh * 2, WC[1] + sh); g.rotate(o.wA || 0);
+  shadow(30, 'rgba(0,0,0,0.55)', 0, 18);
+  g.strokeStyle = '#353D47'; g.lineWidth = 74; g.beginPath(); g.arc(0, 0, WR, 0, TAU); g.stroke(); noShadow();
+  g.strokeStyle = '#262C34'; g.lineWidth = 30; g.beginPath(); g.arc(0, 0, WR + 14, Math.PI * 0.1, Math.PI * 0.9); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, WR + 20, Math.PI * 1.1, Math.PI * 1.75); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 3; g.setLineDash([6, 10]); g.beginPath(); g.arc(0, 0, WR - 26, 0, TAU); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = ORANGE; g.lineWidth = 74; g.beginPath(); g.arc(0, 0, WR, -Math.PI / 2 - 0.05, -Math.PI / 2 + 0.05); g.stroke();   // repère du haut : on voit le volant tourner
+  g.fillStyle = '#2A3139';
+  for (const a of [Math.PI, 0]) { g.save(); g.rotate(a); g.beginPath(); g.moveTo(100, -46); g.lineTo(WR - 20, -34); g.lineTo(WR - 20, 40); g.lineTo(100, 56); g.fill(); g.restore(); }
+  g.beginPath(); g.moveTo(-60, 100); g.lineTo(-50, WR - 20); g.lineTo(50, WR - 20); g.lineTo(60, 100); g.fill();
+  g.fillStyle = rad(-30, -30, 10, 150, [[0, '#2E3640'], [1, '#161A20']]); g.beginPath(); g.ellipse(0, 0, 150, 130, 0, 0, TAU); g.fill();
+  g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.ellipse(0, 0, 54, 40, 0, 0, TAU); g.stroke();
+  txt('UH', 0, 2, 40, CREAM, 1, 900);
+  g.restore();
+  // contacteur : barillet, positions, clé
+  g.save(); g.translate(KC[0], KC[1]);
+  g.fillStyle = rad(-20, -20, 6, 92, [[0, '#E9EDF1'], [0.6, '#A7AFB8'], [1, '#6B737C']]); g.beginPath(); g.arc(0, 0, 86, 0, TAU); g.fill();
+  g.fillStyle = '#20262D'; g.beginPath(); g.arc(0, 0, 58, 0, TAU); g.fill();
+  for (const [lab, a] of Object.entries(KEY_POS)) {
+    const aa = -Math.PI / 2 + a, on = Math.abs((o.keyA || 0) - a) < 0.2;
+    g.save(); g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.strokeStyle = on ? ORANGE : 'rgba(244,241,234,0.6)'; g.lineWidth = 5; g.beginPath(); g.moveTo(Math.cos(aa) * 92, Math.sin(aa) * 92); g.lineTo(Math.cos(aa) * 110, Math.sin(aa) * 110); g.stroke();
+    const ta = aa - 0.68; g.fillStyle = on ? ORANGE : 'rgba(244,241,234,0.8)'; g.fillText(lab, Math.cos(ta) * 150, Math.sin(ta) * 140); g.restore();
+  }
+  if (o.keyIn !== 0) {
+    g.save(); g.rotate((o.keyA || 0) + (o.keyJit || 0));
+    rr(-16, -96, 32, 96, 6, lin(-16, 0, 16, 0, [[0, '#9AA2AB'], [0.5, '#E3E7EB'], [1, '#8C949D']]));
+    shadow(16, 'rgba(0,0,0,0.5)', 4, 8); rr(-56, -246, 112, 160, 40, lin(-56, 0, 56, 0, [[0, '#262B31'], [0.5, '#3A4048'], [1, '#22272D']])); noShadow();
+    g.fillStyle = '#0E1116'; g.beginPath(); g.arc(0, -210, 14, 0, TAU); g.fill();
+    rr(-30, -170, 60, 44, 12, ORANGE);
+    g.restore();
+  }
+  // traits de forçage : la clé bute
+  if (o.strain > 0.01) {
+    g.save(); g.globalAlpha = o.strain; g.strokeStyle = ORANGE; g.lineWidth = 7; g.lineCap = 'round';
+    for (let i = 0; i < 3; i++) { const a = -2.2 + i * 0.32; g.beginPath(); g.moveTo(Math.cos(a) * 290, Math.sin(a) * 290); g.lineTo(Math.cos(a) * 340, Math.sin(a) * 340); g.stroke(); }
+    g.restore();
+  }
+  g.restore();
+  // pattes : la gauche sur la jante (suit le volant), la droite sur la clé
+  const la = Math.PI * 0.83 + (o.wA || 0);
+  arm([-120, 2000], [WC[0] + Math.cos(la) * WR + sh * 2, WC[1] + Math.sin(la) * WR + sh]);
+  if (o.keyPaw !== false) { const ka = -Math.PI / 2 + (o.keyA || 0) + (o.keyJit || 0); arm([1300, 980], [KC[0] + Math.cos(ka) * 165, KC[1] + Math.sin(ka) * 165]); }
+  // flèches « gauche-droite » sur le haut du volant
+  if (o.wig > 0.01) {
+    g.save(); g.globalAlpha = o.wig; g.strokeStyle = ORANGE; g.lineWidth = 12; g.lineCap = 'round';
+    for (const sd of [-1, 1]) {
+      const a0 = -Math.PI / 2 + sd * 0.25, a1 = -Math.PI / 2 + sd * 0.62; g.beginPath(); g.arc(WC[0], WC[1], WR + 90, Math.min(a0, a1), Math.max(a0, a1)); g.stroke();
+      const ex = WC[0] + Math.cos(a1) * (WR + 90), ey = WC[1] + Math.sin(a1) * (WR + 90), tg = a1 + sd * Math.PI / 2;
+      g.fillStyle = ORANGE; g.beginPath(); g.moveTo(ex + Math.cos(tg) * 30, ey + Math.sin(tg) * 30); g.lineTo(ex + Math.cos(tg + 2.3) * 26, ey + Math.sin(tg + 2.3) * 26); g.lineTo(ex + Math.cos(tg - 2.3) * 26, ey + Math.sin(tg - 2.3) * 26); g.fill();
+    }
+    g.restore();
+  }
+  g.restore();
+}
+
+// ---------------------------------------------------------------------------------------------------
+// COUPE NEUVE : dans la colonne de direction, vue dans l'axe (bague crantée + pêne de l'antivol)
+// ---------------------------------------------------------------------------------------------------
+const RC = [540, 930], RR = 230, NOTCH_W = 112, NOTCH_D = 78, PIN_W = 54;
+function diag(t, o) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#13202E'], [1, '#0B131C']]); g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(244,241,234,0.05)'; g.lineWidth = 2; for (let x = 0; x <= 1080; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y <= 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  g.save(); cam(o.z || 1, 540, 960); g.translate(0, o.dy || 0);
+  pill('INSIDE THE STEERING COLUMN', 540, 230, o.title ?? 1, CREAM);
+  // petit volant : tourne avec la bague
+  g.save(); g.translate(540, 460); g.rotate(o.wA || 0);
+  g.strokeStyle = CREAM; g.lineWidth = 22; g.beginPath(); g.arc(0, 0, 120, 0, TAU); g.stroke();
+  g.strokeStyle = ORANGE; g.beginPath(); g.arc(0, 0, 120, -Math.PI / 2 - 0.12, -Math.PI / 2 + 0.12); g.stroke();
+  g.strokeStyle = CREAM; g.lineWidth = 16; for (const a of [Math.PI, 0, Math.PI / 2]) { g.beginPath(); g.moveTo(Math.cos(a) * 30, Math.sin(a) * 30); g.lineTo(Math.cos(a) * 112, Math.sin(a) * 112); g.stroke(); }
+  g.fillStyle = CREAM; g.beginPath(); g.arc(0, 0, 32, 0, TAU); g.fill();
+  g.restore();
+  g.strokeStyle = 'rgba(244,241,234,0.35)'; g.lineWidth = 4; g.setLineDash([12, 12]); g.beginPath(); g.moveTo(540, 600); g.lineTo(540, 690); g.stroke(); g.setLineDash([]);
+  // bague crantée de l'arbre
+  g.save(); g.translate(RC[0], RC[1]); g.rotate(o.wA || 0);
+  const ring = new Path2D(); ring.arc(0, 0, RR, 0, TAU);
+  g.save(); g.clip(ring);
+  g.fillStyle = rad(-60, -80, 20, RR + 20, [[0, '#E6EAEE'], [0.7, '#AEB6BF'], [1, '#7E8790']]); g.fillRect(-RR, -RR, RR * 2, RR * 2);
+  g.fillStyle = '#0F1A26'; for (let k = 0; k < 6; k++) { g.save(); g.rotate(k * Math.PI / 3); g.fillRect(-NOTCH_W / 2, RR - NOTCH_D, NOTCH_W, NOTCH_D + 4); g.restore(); }
+  g.restore();
+  g.fillStyle = rad(-20, -20, 6, 90, [[0, '#5A6470'], [1, '#2C343E']]); g.beginPath(); g.arc(0, 0, 84, 0, TAU); g.fill();
+  g.fillStyle = '#1A222C'; for (let k = 0; k < 4; k++) { g.save(); g.rotate(k * Math.PI / 2 + 0.4); g.fillRect(-10, -60, 20, 30); g.restore(); }
+  g.restore();
+  // boîtier de l'antivol + pêne
+  const pinTop = lerp(1182, 1086, o.pin || 0) + (o.twitch || 0);
+  const press = o.press || 0, lean = -0.05 * press;
+  g.save(); g.translate(540, 1360); g.rotate(lean); g.translate(-540, -1360);
+  shadow(14, 'rgba(0,0,0,0.5)', 0, 6);
+  g.fillStyle = press > 0.05 ? lin(0, pinTop, 0, 1360, [[0, '#FFD2B0'], [0.4, '#E9ECEF'], [1, '#B9C0C8']]) : lin(513, 0, 567, 0, [[0, '#B9C0C8'], [0.5, '#F2F4F6'], [1, '#B0B8C0']]);
+  g.beginPath(); g.roundRect(540 - PIN_W / 2, pinTop, PIN_W, 1360 - pinTop, [10, 10, 0, 0]); g.fill(); noShadow();
+  g.restore();
+  rr(440, 1170, 200, 240, 22, '#22364A'); g.strokeStyle = CREAM; g.lineWidth = 4; g.beginPath(); g.roundRect(440, 1170, 200, 240, 22); g.stroke();
+  rr(540 - PIN_W / 2 - 6, 1164, PIN_W + 12, 16, 6, '#22364A');
+  // contact du cran contre le pêne : lueur + flèches qui poussent
+  if (press > 0.01) {
+    const pul = 0.75 + 0.25 * Math.sin(t * 14);
+    g.fillStyle = rad(540 + PIN_W / 2, 1120, 4, 90, [[0, `rgba(255,107,26,${0.85 * press * pul})`], [1, 'rgba(255,107,26,0)']]); g.beginPath(); g.arc(540 + PIN_W / 2, 1120, 90, 0, TAU); g.fill();
+    g.save(); g.globalAlpha = press; g.fillStyle = ORANGE;
+    for (const dy of [-26, 26]) { const x0 = 680 + 10 * Math.sin(t * 14), y0 = 1120 + dy; g.beginPath(); g.moveTo(x0 - 70, y0); g.lineTo(x0 - 34, y0 - 20); g.lineTo(x0 - 34, y0 - 8); g.lineTo(x0, y0 - 8); g.lineTo(x0, y0 + 8); g.lineTo(x0 - 34, y0 + 8); g.lineTo(x0 - 34, y0 + 20); g.fill(); }
+    g.restore();
+  }
+  // barillet et clé (de profil, à droite) ; la tringle relie barillet et pêne
+  g.strokeStyle = '#7F8B98'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(560, 1330); g.lineTo(760, 1330); g.stroke();
+  g.save(); g.translate(790, 1330); g.rotate(o.keyA || 0);
+  g.fillStyle = rad(-10, -10, 4, 60, [[0, '#E9EDF1'], [1, '#7B848D']]); g.beginPath(); g.arc(0, 0, 54, 0, TAU); g.fill();
+  g.fillStyle = '#20262D'; g.fillRect(-6, -34, 12, 68);
+  g.restore();
+  const kx = 790 + 200 * (o.keyOut || 0), ka = 1 - (o.keyOut || 0);
+  if (ka > 0.02) {
+    g.save(); g.globalAlpha = ka; g.translate(kx, 1330); g.rotate((o.keyA || 0) * 0.6 + (o.keyJit || 0));
+    g.fillStyle = '#DCE1E6'; g.beginPath(); g.moveTo(20, -14); g.lineTo(150, -14); g.lineTo(150, 14); g.lineTo(40, 14); g.lineTo(30, 4); g.lineTo(20, 14); g.closePath(); g.fill();
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(52 + i * 22, 14); g.lineTo(62 + i * 22, 24); g.lineTo(72 + i * 22, 14); g.fill(); }
+    rr(146, -48, 110, 96, 30, '#2E343B'); rr(170, -20, 54, 40, 12, ORANGE);
+    g.restore();
+  }
+  // étiquettes
+  pill('KEY OUT', 860, 1450, o.lKey || 0, CREAM);
+  pill('LOCK PIN', 240, 1130, o.lPin || 0, CREAM);
+  pill('JAMMED', 830, 1010, o.lJam || 0, ORANGE);
+  pill("CAN'T PULL BACK", 790, 1450, o.lStuck || 0, ORANGE);
+  pill('FREE', 240, 1250, o.lFree || 0, ORANGE);
+  g.restore();
+}
+
+// ---------------------------------------------------------------------------------------------------
+// LES PLANS
+// ---------------------------------------------------------------------------------------------------
+const bursts = (T, list, dur = 0.32) => list.reduce((m, a) => Math.max(m, Math.sin(Math.PI * cl((T - a) / dur))), 0);
+function drawS(i, k, t) {
+  const T = SS[i] + k;
+  if (i === 0) {                                        // P1a : gros plan, la clé bute trois fois, le volant ne bouge pas
+    const b = bursts(T, [0.12, 0.72, 1.32]);
+    closeShot(t, { z: lerp(1.08, 1.0, ss(0, 2, T)), cx: 600, cy: 1000, keyA: 0.06 * b, keyJit: 0.025 * b * Math.sin(T * 70), strain: b, wA: 0.012 * Math.sin(T * 40) * bursts(T, [0.4, 1.0, 1.6], 0.3), shake: 2 * b * Math.sin(T * 60) });
+  } else if (i === 1) {                                 // P1b : l'allée, il tire sur le volant ; « Don't force it » : il lâche, inquiet
+    const yank = bursts(T, [2.25, 2.75, 3.25], 0.38), stop = ss(3.85, 4.15, T);
+    driveShot(t, { z: lerp(1.0, 1.18, ss(2.0, 4.9, T)), cx: 540, cy: lerp(1040, 1000, ss(2, 4.9, T)),
+      car: { cx: 540, cy: 1210, s: 1.12, belt: { mode: 'on' }, wheelDy: 10 * yank * Math.sin(T * 50), dip: 3 * yank * Math.sin(T * 50),
+        eyes: stop > 0.5 ? 'open' : yank > 0.3 ? 'squeeze' : 'open', mouth: stop > 0.5 ? 'flat' : 'grit', brow: stop > 0.5 ? 0 : 0.5, worry: stop, ears: stop > 0.5 ? -0.25 : 0.3, lookY: stop > 0.5 ? 10 : 0, headDy: 5 * yank,
+        dad: { eyes: 'open', mouth: 'flat', lookX: 14, brow: 0.25, ears: 0.05 } } });
+  } else if (i === 2 || i === 5) {                      // P2 / P3c : la coupe dans la colonne
+    if (i === 2) {
+      const ent = ss(4.9, 5.4, T);
+      const keyOut = ss(5.5, 6.4, T) * (1 - ss(12.85, 13.2, T));
+      const pin = ss(7.1, 7.28, T), pinJ = T > 7.28 ? -10 * jolt(T, 7.28, 1, 30, 8) : 0;
+      const wA = 0.12 * ss(9.15, 9.9, T) + 0.012 * jolt(T, 9.9, 1, 35, 9);
+      const tries = bursts(T, [13.45, 14.0], 0.34);
+      diag(t, { z: lerp(1.0, 1.1, ss(5.2, 15.3, T)), dy: 60 * (1 - ent), title: ent, wA, pin, twitch: pinJ + 6 * tries, press: ss(9.85, 10.0, T), keyOut, keyA: 0.08 * tries, keyJit: 0.04 * tries * Math.sin(T * 70),
+        lKey: ss(5.6, 5.85, T) * (1 - ss(7.0, 7.2, T)), lPin: ss(7.3, 7.55, T) * (1 - ss(9.0, 9.2, T)), lJam: ss(10.3, 10.55, T) * (1 - ss(12.85, 13.05, T)), lStuck: ss(13.4, 13.65, T) });
+    } else {
+      const wig = 0.06 * Math.sin(TAU * 1.7 * (T - 20.3)) * (1 - ss(21.3, 21.6, T));
+      const wA = lerp(0.12, 0.06, ss(20.3, 20.75, T)) + wig;
+      const press = 1 - ss(20.4, 20.9, T);
+      const pin = 1 - ss(21.65, 21.95, T);
+      diag(t, { z: lerp(1.1, 1.04, ss(20.3, 22.65, T)), wA, pin, press, keyOut: 0, keyA: 0.5 * ss(21.6, 22.0, T), lFree: ss(21.95, 22.15, T) });
+    }
+  } else if (i === 3) {                                 // P3a : papa se tourne vers lui : « Dad's trick »
+    const turn = ss(15.35, 15.7, T);
+    driveShot(t, { z: 1.25, cx: 500, cy: 960,
+      car: { cx: 540, cy: 1210, s: 1.12, belt: { mode: 'on' }, eyes: 'open', mouth: 'flat', worry: 0.6, lookX: -14 * ss(15.8, 16.1, T), ears: -0.2,
+        dad: { eyes: T > 16.0 && T < 16.12 ? 'closed' : 'open', mouth: T > 15.45 ? 'smile' : 'flat', lookX: 14 * turn, headDx: 10 * turn, tilt: 0.08 * turn, brow: -0.2, ears: 0.1 } } });
+  } else if (i === 4) {                                 // P3b : gros plan, il remue le volant à gauche et à droite en tournant la clé
+    const on = ss(16.75, 17.05, T);
+    const wA = on * 0.09 * Math.sin(TAU * 1.6 * (T - 16.75));
+    closeShot(t, { z: 1.04, cx: 560, cy: 960, wA, keyA: 0.1 * on, keyJit: 0.015 * on * Math.sin(T * 50), wig: on * (1 - ss(20.0, 20.3, T)) });
+  } else if (i === 6) {                                 // P3d : la clé passe, contact, les cadrans s'éveillent, le moteur part
+    const kA = curve([[22.65, 0.1], [22.85, KEY_POS.ACC], [23.0, KEY_POS.ON], [23.15, KEY_POS.START], [23.55, KEY_POS.START], [23.7, KEY_POS.ON]], T);
+    const lit = ss(22.95, 23.1, T), needle = curve([[23.1, 0], [23.35, 1], [23.7, 0.25]], T);
+    closeShot(t, { z: lerp(1.04, 1.12, ss(22.65, 24, T)), cx: 560, cy: 960, wA: 0.03 * Math.sin(TAU * 1.6 * (T - 22.4)) * (1 - ss(22.7, 22.9, T)), keyA: kA, lit, needle, shake: 3 * jolt(T, 23.2, 1, 40, 5) });
+  } else {                                              // P4 : l'allée, moteur au ralenti, phares ; papa hoche la tête ; carton au centre
+    const nod = 9 * Math.sin(Math.PI * cl((T - 24.5) / 0.35)) + 9 * Math.sin(Math.PI * cl((T - 24.9) / 0.35));
+    driveShot(t, { z: lerp(1.08, 1.0, ss(24, 25, T)), cx: 540, cy: 1000,
+      car: { cx: 540, cy: 1330, s: 0.82, bob: 0.25, lights: ss(24.0, 24.3, T), belt: { mode: 'on' }, eyes: T > 25.6 && T < 25.72 ? 'closed' : 'open', mouth: 'smile', lookX: -10, ears: 0,
+        dad: { eyes: 'open', mouth: 'smile', lookX: 12, headDy: nod, ears: 0 } } });
+    const c0 = 24.3; if (T > c0) { const a = ss(c0, c0 + 0.4, T); g.fillStyle = `rgba(14,22,33,${0.84 * a})`; g.fillRect(0, 760, 1080, 250); txt('Wiggle the wheel,', 540, 838, 64, CREAM, a); txt('then turn the key.', 540, 932, 68, ORANGE, a); }
+  }
+}
+window.draw = function (tf) {
+  tf = cl(tf, 0, window.DUR - 1e-4); let i = 0; while (i < SS.length - 2 && tf >= SS[i + 1]) i++;
+  drawS(i, tf - SS[i], tf);
+  if (!MUET) SUBS.forEach(([a, b, l]) => caption(l, tf, a, b));
+};
+window.draw(0);
+</script></body></html>
