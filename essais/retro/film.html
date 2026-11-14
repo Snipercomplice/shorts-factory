@@ -10,10 +10,22 @@
 <script>
 const cv = document.getElementById('c'); let g = cv.getContext('2d');
 const TAU = Math.PI * 2;
-const SS = [0, 3.6, 8.4, 13.6, 18.6];             // P1 éblouissement (face) · P2 rétroviseur vu du conducteur, papa bascule la languette · P3 coupe du prisme · P4 soulagement + carton
+const MS = [0, 3.6, 8.4, 13.6, 18.6];             // film muet validé par h (GO 14/11 00:52) : P1 éblouissement (face) · P2 rétroviseur vu du conducteur, papa bascule la languette · P3 coupe du prisme · P4 soulagement + carton
+// Version voix (23,3 s, par défaut) : P3 allongé pour la voix (temps propre du plan = table WARP3 : temps voix → temps de l'image validée) ;
+// P4 : le carton arrive avec « It's night mode ». ?muet dans l'URL = film muet de 18,6 s. Voix posée par voix/poser.py aux mêmes repères (= SUBS).
+const MUET = /muet/.test(location.search);
+const VS = [0, 3.7, 8.5, 18.3, 23.3];
+const WARP3 = [[0, 0], [3.0, 0.9], [4.0, 1.6], [5.2, 2.5], [5.8, 3.15], [7.6, 3.9], [9.8, 5.2]];
+const warp = (pts, x) => { for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) return pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * (x - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]); return pts[pts.length - 1][1]; };
+const KV = (i, k) => i === 2 ? warp(WARP3, k) : i === 0 ? Math.min(k, 3.6) : k;
+const SS = MUET ? MS : VS;
 window.DUR = SS[SS.length - 1];
 window.SHOTS = SS;
 window.COUPES = SS.slice(1, -1);
+// sous-titres (temps film), en bas ; pas de sous-titre sur l'accroche ni sur le carton final, déjà écrits à l'image
+const SUBS = [[4.0, 5.5, ["It's right under your mirror."]], [5.65, 7.95, ['Flip it, and the glare is gone.']],
+  [8.65, 11.45, ['Your mirror is a wedge of glass', 'with two reflections.']], [11.7, 13.5, ['The silver back is the blinding one.']],
+  [13.8, 18.0, ['Flip the tab, and only the faint one', 'from the front glass reaches your eyes.']]];
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -470,12 +482,22 @@ function drawS(i, k, t) {
     frontShot(t, { z: lerp(2.15, 1.55, pull), cxc: lerp(590, 540, pull), cyc: lerp(960, 880, pull), scroll: 2.4 * (k + 4), gl: 0.1,
       cx: 540, cy: 1180, s: 1.08, belt: { mode: 'on' }, eyes: (k > 2.9 && k < 3.02) ? 'closed' : 'open', mouth: 'smile', ears: -0.1, brow: 0, lookX: k > 0.8 && k < 2.0 ? -10 : 0,
       dad: { eyes: k > 0.9 && k < 1.9 ? 'closed' : 'open', mouth: 'smile', lookX: 10, ears: 0, headDy: 8 * Math.sin(Math.PI * cl((k - 0.9) / 0.4)) + 8 * Math.sin(Math.PI * cl((k - 1.4) / 0.4)) } });
-    if (k > 1.9) { const a = ss(1.9, 2.3, k); g.fillStyle = `rgba(14,22,33,${0.78 * a})`; g.fillRect(0, 690, 1080, 250); txt('That little tab is night mode.', 540, 770, 58, CREAM, a); txt('Flip it back by day.', 540, 860, 62, ORANGE, a); }
+    const c0 = MUET ? 1.9 : 1.0; if (k > c0) { const a = ss(c0, c0 + 0.4, k); g.fillStyle = `rgba(14,22,33,${0.78 * a})`; g.fillRect(0, 690, 1080, 250); txt('That little tab is night mode.', 540, 770, 58, CREAM, a); txt('Flip it back by day.', 540, 860, 62, ORANGE, a); }
   }
 }
 window.draw = function (tf) {
   tf = cl(tf, 0, window.DUR - 1e-4); let i = 0; while (i < SS.length - 2 && tf >= SS[i + 1]) i++;
-  drawS(i, tf - SS[i], tf);
+  drawS(i, MUET ? tf - SS[i] : KV(i, tf - SS[i]), tf);
+  if (!MUET) SUBS.forEach(([a, b, l]) => caption(l, tf, a, b));
 };
+function caption(lines, t, a, b, y = 1500, size = 54) {   // sous-titre bas (≈ 78 %), bandeau sombre léger, au-dessus de la zone masquée par Instagram
+  const al = ss(a - 0.06, a + 0.06, t) * (1 - ss(b - 0.08, b, t)); if (al < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.font = `700 ${size}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  lines.forEach((l, i) => { const w = g.measureText(l).width + 56, yy = y + i * size * 1.18 - 10 * (1 - al);
+    g.fillStyle = `rgba(10,14,24,${0.6 * al})`; g.beginPath(); g.roundRect(540 - w / 2, yy - size * 0.72, w, size * 1.44, size * 0.4); g.fill(); });
+  g.shadowColor = 'rgba(8,10,20,0.75)'; g.shadowBlur = 18; g.fillStyle = `rgba(255,255,255,${al})`;
+  lines.forEach((l, i) => g.fillText(l, 540, y + i * size * 1.18 - 10 * (1 - al)));
+  g.restore();
+}
 window.draw(0);
 </script></body></html>
