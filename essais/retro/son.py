@@ -9,7 +9,8 @@ Ambiance et musique baissent de 9 dB sous la voix ; le clic de 4 dB.
 
 Sources (hors dépôt, licence Mixkit Sound Effects / Stock Music Free lue le 12/11, MANIFEST dans /mnt/project-files/son/retro/) :
 pneus/src/1621.wav (roulement, « Truck driving steady »), jasmin/src/1787.wav (« Summer night crickets »),
-retro/src/2585.wav (« On or off light switch tap »), jasmin/musique/599.mp3.
+retro/src/2585.wav (« On or off light switch tap »), pack_v2/src/mixkit/1538 (« Fast car drive by »), 166 et 175
+(balayages), jasmin/musique/599.mp3 (tout du long depuis le 14/11 01:03).
 Repères (temps film, = VS et SUBS de film.html) : P1 0-3,7 de face, dehors ; P2 3,7-8,5 habitacle, la patte bascule la
 languette à 5,82 ; P3 8,5-18,3 coupe (schéma), la languette bascule à 13,8 ; P4 18,3-23,3 de face, carton à 19,3.
 """
@@ -20,6 +21,7 @@ SR, DUR = 48000, 23.3
 N = int(SR * DUR); T = np.arange(N) / SR
 S = "/mnt/project-files/son"
 PN = f"{S}/pneus/src"
+PV = f"{S}/pack_v2/src/mixkit"
 
 
 def lire(f, mono=False):
@@ -82,10 +84,22 @@ def main():
     poser(fx, ck, 5.82, 0.0, 0.25, -3, fi=0.001, fo=0.08)
     poser(fx, ck, 13.80, 0.0, 0.25, -7, fi=0.001, fo=0.08)
 
-    # 4. musique : « Possible Dreams », la phrase qui s'ouvre (22,4 s de la source) tombe sur le carton (19,3 s du film)
-    mu = lire(f"{S}/jasmin/musique/599.mp3"); d0 = 13.6; off = int((22.4 - (19.3 - d0)) * SR)
-    m = np.zeros((N, 2)); seg = mu[off:off + N - int(d0 * SR)]; m[int(d0 * SR):int(d0 * SR) + len(seg)] = seg; m /= rms(m[int(19.3 * SR):]) or 1
-    amb += m * courbe([(0, -80), (d0, -80), (14.8, -38), (18.3, -35), (19.1, -28), (19.6, -19), (22.4, -19), (23.3, -45)])[:, None]
+    # 4. musique tout du long (h 14/11 01:03 : « a little song all along ») : « Possible Dreams », basse sous la voix,
+    #    la phrase qui s'ouvre (22,4 s de la source) tombe toujours sur le carton (19,3 s du film)
+    mu = lire(f"{S}/jasmin/musique/599.mp3"); off = int((22.4 - 19.3) * SR)
+    m = mu[off:off + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m[int(19.3 * SR):]) or 1
+    amb += m * courbe([(0, -40), (0.6, -30), (8.4, -30), (8.6, -28), (18.3, -28), (19.1, -26), (19.6, -19), (22.4, -19), (23.3, -45)])[:, None]
+
+    # 4 bis. bruitages ajoutés (h : « a little more FX ») : la voiture qui suit monte derrière (P1, Mixkit 1538 filtré),
+    #    un souffle léger quand l'image vive quitte le miroir (P2, 166), un balayage discret aux deux coupes de la coupe (175)
+    dv = PV + "/1538_car_fast_drive_by.wav"; dr = bande(lire(dv), 50, 2500); dr /= rms(dr[int(1.4 * SR):int(2.0 * SR)])
+    poser(fx, dr, 0.0, 0.85, 2.10, -29, fi=0.5, fo=0.4)                     # elle approche, pic vers 1 s (l'éblouissement)
+    poser(fx, dr, 1.25, 2.10, 3.70, -34, fi=0.05, fo=1.2)                   # elle reste collée derrière, le bruit s'efface
+    sw = lire(PV + "/166_trans_small_sweep.wav"); sw = bande(sw, 300, 6000); sw /= np.abs(sw).max()
+    poser(fx, sw, 5.92, 0.0, None, -23, fi=0.02, fo=0.2)
+    tr = lire(PV + "/175_trans_short_sweep.wav"); tr = bande(tr, 200, 8000); tr /= np.abs(tr).max()
+    poser(fx, tr, 8.5 - 0.18, 0.0, None, -22, fi=0.02, fo=0.2)
+    poser(fx, tr, 18.3 - 0.18, 0.0, None, -24, fi=0.02, fo=0.2)
 
     # 5. voix posée ; ambiance et musique baissent de 9 dB pendant qu'elle parle, le clic de 4 dB
     vx = lire(voixf, mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))
@@ -97,7 +111,7 @@ def main():
     mix = amb + fx + voixm
 
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
-    for nom, a0, a1 in [("P1 dehors", 0.0, 3.7), ("P2 habitacle", 3.7, 8.5), ("P2 clic", 5.8, 5.95), ("P3 coupe", 8.5, 18.3), ("P3 clic", 13.78, 13.93), ("P4 dehors", 18.3, 23.3), ("P4 carton", 19.6, 22.4)]:
+    for nom, a0, a1 in [("P1 dehors", 0.0, 3.7), ("P1 voiture", 0.6, 1.6), ("P2 habitacle", 3.7, 8.5), ("P2 clic", 5.8, 5.95), ("P3 coupe", 8.5, 18.3), ("P3 clic", 13.78, 13.93), ("P4 dehors", 18.3, 23.3), ("P4 carton", 19.6, 22.4)]:
         i, j = int(a0 * SR), int(a1 * SR)
         print(f"  {nom:13s} bruitages {20 * np.log10(rms(fx[i:j]) / vref + 1e-9):6.1f} dB · ambiance+musique {20 * np.log10(rms(amb[i:j]) / vref + 1e-9):6.1f} dB")
 

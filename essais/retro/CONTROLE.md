@@ -26,3 +26,8 @@ Statut de chaque point : **fait** (comment) ou **non vérifié** (pourquoi). Pas
 - **Écoute Gemini** (indice, instable) : 1re passe, ambiance et clics « inaudibles », fin « souffle » → grillons non filtrés, roulement baissé en P4, clics +7 dB, musique +5 dB ; 2e passe : voix dominante partout, grillons, habitacle et piano reconnus.
 - **Image figée** : freezedetect relève des tenues de 1,1-1,2 s dans la coupe (schéma qui se dessine lentement pendant la voix) : voulu, à juger par h.
 - **À l'oreille de h** : niveau du clic, réalisme des grillons, musique sur le carton.
+
+# Retro_voix_v2.mp4 (14/11 01:15, retour de h « a little song all along, a little more pure FX (soft) »)
+- Musique 599 tout du long (−30 dB sous la voix avant ducking, la phrase qui s'ouvre toujours sur le carton à 19,3 s).
+- Bruitages doux ajoutés, Mixkit réel : voiture qui suit (1538, filtrée 50-2500 Hz, pic à ≈ 1 s, ≈ −19 dB de la voix), souffle léger quand l'image vive quitte le miroir (166, 5,9 s), balayage discret aux coupes 8,5 et 18,3 (175).
+- −14,4 LUFS, crête −2,0 dBFS après AAC. Écoute Gemini non faite (quota 429) : l'oreille de h seule.
