@@ -231,6 +231,17 @@ l'animation fonctionne. Il est livrable quand : l'intention de chaque plan est l
 fonctionnent ; les raccords sont cohérents ; l'esthétique est homogène ; l'action est réellement animée ; le rythme n'a
 pas de remplissage injustifié ; les défauts connus sont corrigés ou clairement signalés ; rien n'est publié sans h.
 
+## Un univers, pas un copier-coller (h 14/11 15:37)
+
+« Avoir les bases mais pas uniquement les mêmes plans ; on reste dans un univers sans faire de copier-coller. »
+- **Les bases** viennent de `tools/univers_canvas.js` : raton, papa, berline crème (de face, flanc), route, station,
+  pompe, pistolet, bras, pattes, aides de dessin, sous-titres. On les inclut, on ne les recopie pas dans le film.
+- **Les plans** sont neufs à chaque film : au moins un lieu ou un angle jamais vu dans les Reels précédents, des actions
+  propres au sujet, une lumière choisie pour lui. Ne pas reconduire la grille des films précédents (ouverture de face
+  qui pousse vers le pare-brise, coupe marine, retour de face + carton) : la reprendre seulement si le sujet l'exige,
+  et le dire dans le dossier.
+- Une pièce nouvelle réussie (objet, décor, personnage) rejoint `tools/univers_canvas.js` dans la PR du film.
+
 ## Limiter les retouches et le coût
 
 - Après le GO, un défaut localisé se corrige **dans son plan**, puis on vérifie les raccords voisins ; on ne refait pas le
@@ -258,6 +269,7 @@ pas de remplissage injustifié ; les défauts connus sont corrigés ou clairemen
 |---|---|
 | Scène autonome | `scene.html` avec `<canvas width=1080 height=1920>`, `window.draw(t)` fonction pure du temps, `window.DUR`, `window.SHOTS` (exemples, pas gabarits : `essais/moustique/scene.html`, `essais/jasmin/cartoon/film.html`) |
 | Rendu, images clés, plan isolé | `node tools/rendu_html.mjs scene.html muet.mp4 [--fps 12] [--from a --to b]` ; `--frames 0.5,3.2 --out dossier/` ; `--timeline t.json` |
+| Personnages et décors de la série (raton, papa, berline, route, station, pompe) | `tools/univers_canvas.js`, inclus par `<script src="../../tools/univers_canvas.js">` ; contrôle : `essais/commun/essai_univers.html` |
 | Ciel de nuit, bloom, halo | `essais/style_nuit/nuit.js` |
 | Planche | `ffmpeg -i muet.mp4 -vf "fps=1,scale=270:-1,tile=6x4" -frames:v 1 planche.png` (adapter fps/tile) |
 | Son, export | script de son de l'essai (`essais/jasmin/cartoon/ambiance.py` : ambiance seule ; `essais/moustique/son.py`), `tools/export.sh` |
