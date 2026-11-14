@@ -1,0 +1,265 @@
+<!doctype html>
+<!-- Reel auto « longue descente : passer un rapport plus bas » (astuce de papa : ne pas rester sur le frein) : DESSIN DE PRODUCTION (skill film-canvas).
+     Voix Kore posée telle quelle (voix/voix.mp3 à 0 s, voix/envoi/voix.mp3 à 20,85 s ; repères = SUBS). Personnages et voiture : tools/univers_canvas.js.
+     Plans neufs : route de montagne (lieu jamais vu), gros plan de roue et disque qui chauffe, levier de vitesses vu de dessus.
+     Faits : manuel Kia 2027 « Good driving practices » ; manuel Mazda CX-3 « Driving Tips » ; manuel Chevrolet S-10 2004 « Driving Downhill ». Voir PREPRODUCTION.md.
+     Rendu : node tools/rendu_html.mjs essais/descente/film.html sortie.mp4 --fps 30   (?muet : sans sous-titres)
+     Images : node tools/rendu_html.mjs essais/descente/film.html x --frames 1,6,12,15,19,23 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+// P1 la montagne, caméra fixe : la berline descend vers nous, panneau STEEP GRADE ; bulle : le pied écrase la pédale de frein
+// P2 gros plan de roue : le disque tourne, chauffe (SPEED → HEAT), rougeoie : TOO HOT / LESS GRIP
+// P3 travelling devant la voiture : le compteur monte malgré le frein, fumée aux roues, le raton s'inquiète, papa le regarde
+// P4 levier vu de dessus : la patte de papa passe de D à L · P5 travelling, calme : moteur qui retient, disque qui refroidit ; carton centré
+const SS = [0, 4.3, 11.1, 14.1, 17.0, 26.0];
+window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = SS.slice(1, -1);
+const SUBS = [[0.3, 4.1, ['Going down a long hill,', 'foot on the brake the whole way?']],
+  [4.5, 7.66, ['Every time you brake, your brakes', 'turn speed into heat.']],
+  [8.25, 11.03, ['Keep pressing, and they can get', 'so hot they stop gripping.']],
+  [11.18, 13.8, ['Your car slows down', 'less and less.']],
+  [14.32, 16.5, ["Dad's trick:", 'shift to a lower gear.']],
+  [17.03, 20.15, ['The engine helps hold the car back,', 'so your brakes can cool.']],
+  [21.15, 25.05, ['Now send this to someone who', 'rides the brakes all the way down.']]];   // phrase d'envoi, prise séparée posée à 20,85 par son.py
+
+// =====================================================================================================
+// LA MONTAGNE : la route monte derrière la voiture jusqu'à une crête ; sommets enneigés au loin, sapins, glissière
+// =====================================================================================================
+function peaks() {
+  const P = [[-60, 360, 560], [330, 250, 640], [720, 400, 520], [1080, 300, 600]];
+  for (const [x, py, w] of P) {
+    g.fillStyle = '#8496AD'; g.beginPath(); g.moveTo(x - w / 2, HZ + 30); g.lineTo(x, py); g.lineTo(x + w / 2, HZ + 30); g.fill();
+    g.fillStyle = '#A3B3C6'; g.beginPath(); g.moveTo(x - w / 2, HZ + 30); g.lineTo(x, py); g.lineTo(x + 30, HZ + 30); g.fill();      // versant éclairé
+    const sh = (HZ - py) * 0.26; g.fillStyle = '#F4F1EA'; g.beginPath(); g.moveTo(x, py);
+    g.lineTo(x + w / 2 * sh / (HZ + 30 - py), py + sh); g.lineTo(x + 18, py + sh * 0.72); g.lineTo(x - 8, py + sh * 0.95); g.lineTo(x - 30, py + sh * 0.7); g.lineTo(x - w / 2 * sh / (HZ + 30 - py), py + sh); g.fill();
+  }
+}
+function pine(x, yb, h) {
+  g.fillStyle = '#3A2E25'; g.fillRect(x - h * 0.03, yb - h * 0.12, h * 0.06, h * 0.12);
+  for (let i = 0; i < 3; i++) { const w = h * (0.36 - i * 0.08), y0 = yb - h * 0.1 - i * h * 0.26;
+    g.fillStyle = i % 2 ? '#2C4636' : '#335140'; g.beginPath(); g.moveTo(x - w, y0); g.lineTo(x, y0 - h * 0.42); g.lineTo(x + w, y0); g.fill(); }
+}
+function mountain(scroll) {
+  g.fillStyle = lin(0, -300, 0, HZ, [[0, '#6A98C4'], [0.7, '#BCD0DE'], [1, '#F0D9B4']]); g.fillRect(-500, -500, 2100, HZ + 520);
+  peaks();
+  ridgeOn(g, HZ - 6, 64, 1.9, '#62816F'); ridgeOn(g, HZ + 16, 30, 3.3, '#527058');
+  g.fillStyle = lin(0, HZ, 0, 1920, [[0, '#6E8A5C'], [1, '#52683F']]); g.fillRect(-500, HZ + 12, 2100, 1700);
+  // sapins des bas-côtés, du plus loin au plus près ; ils défilent avec la route (scroll)
+  const trees = [];
+  for (let i = 0; i < 16; i++) { const z = 1 + ((i * 1.9 + scroll * 0.9) % 30.4); const y = VP[1] + (1920 - VP[1]) / z; if (y < ROAD_TOP + 2) continue;
+    trees.push([z, i % 2 ? -1 : 1, y, i]); }
+  trees.sort((a, b) => b[0] - a[0]);
+  road(scroll);
+  // glissière à droite (côté ravin) : lisse + poteaux qui défilent
+  const gx = y => roadX(0.6, y), u = y => (y - VP[1]) / (1920 - VP[1]);
+  g.strokeStyle = '#B9BEC4'; g.lineWidth = 3; g.beginPath(); g.moveTo(gx(ROAD_TOP + 4), ROAD_TOP + 4 - 6); g.lineTo(gx(1920), 1920 - 150); g.lineWidth = 16; g.stroke();
+  g.strokeStyle = '#7D848C'; g.lineWidth = 5; g.beginPath(); g.moveTo(gx(ROAD_TOP + 4), ROAD_TOP + 2); g.lineTo(gx(1920), 1920 - 130); g.stroke();
+  for (let i = 0; i < 12; i++) { const z = 1 + ((i * 2.4 + scroll) % 28.8), y = VP[1] + (1920 - VP[1]) / z; if (y < ROAD_TOP + 4) continue;
+    g.fillStyle = '#6F767E'; g.fillRect(gx(y) - 4 - 8 * u(y), y - 150 * u(y), 8 + 16 * u(y), 150 * u(y)); }
+  for (const [z, sd, y, i] of trees) { if (sd > 0 && y > 900) continue; pine(roadX(sd * (0.72 + 0.35 * rnd(i)), y), y, 120 + 900 * u(y)); }
+}
+function sign(x, y, s) {                         // panneau jaune « pente raide » (camion sur une pente) et sa plaque
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(10, 760, 60, 12, 0, 0, TAU); g.fill();
+  rr(-10, 60, 20, 700, 6, '#8A9097');
+  g.save(); g.rotate(Math.PI / 4); rr(-120, -120, 240, 240, 18, '#1B1C1E'); rr(-110, -110, 220, 220, 14, '#F2C230'); g.restore();
+  g.fillStyle = '#1B1C1E'; g.beginPath(); g.moveTo(-95, 20); g.lineTo(95, 70); g.lineTo(-95, 70); g.closePath(); g.fill();     // la pente
+  g.save(); g.translate(-10, 6); g.rotate(0.26); rr(-58, -46, 74, 40, 4, '#1B1C1E'); rr(18, -36, 32, 30, 4, '#1B1C1E');
+  g.beginPath(); g.arc(-38, -2, 11, 0, TAU); g.arc(34, -2, 11, 0, TAU); g.fill(); g.restore();
+  rr(-112, 190, 224, 92, 12, '#1B1C1E'); rr(-104, 198, 208, 76, 9, '#F2C230');
+  g.font = '900 34px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1B1C1E'; g.fillText('STEEP', 0, 220); g.fillText('GRADE', 0, 254);
+  g.restore();
+}
+function bubble(x, y, r, a, fn) {                // bulle de la série (gros plan dans le plan), contenu dessiné par fn en coordonnées locales
+  if (a < 0.01) return; const pop = a < 1 ? 0.6 + 0.4 * a : 1;
+  g.save(); g.translate(x, y); g.scale(pop, pop); g.globalAlpha = a;
+  shadow(30, 'rgba(0,0,0,0.4)', 0, 10); g.fillStyle = 'rgba(14,22,33,0.95)'; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); noShadow();
+  g.save(); g.beginPath(); g.arc(0, 0, r - 6, 0, TAU); g.clip(); fn(); g.restore();
+  g.strokeStyle = 'rgba(244,241,234,0.75)'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke();
+  g.restore();
+}
+function pedal(press) {                          // pédale de frein, et la patte arrière du raton qui l'écrase
+  g.fillStyle = '#1F252C'; g.fillRect(-200, -200, 400, 400);
+  g.strokeStyle = '#59616B'; g.lineWidth = 22; g.lineCap = 'round'; g.beginPath(); g.moveTo(10, -190); g.quadraticCurveTo(20, -80, 0, -20 + 30 * press); g.stroke();
+  g.save(); g.translate(0, 10 + 34 * press); g.rotate(-0.08 * press);
+  rr(-80, -40, 160, 90, 22, '#2C3138'); g.strokeStyle = '#4B525B'; g.lineWidth = 6; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-60, -22 + i * 18); g.lineTo(60, -22 + i * 18); g.stroke(); }
+  g.restore();
+  g.save(); g.translate(-10, 130 + 34 * press - 60 * (1 - press)); g.rotate(-0.15);          // patte arrière : vient d'en bas, appuie
+  g.fillStyle = FUR; g.beginPath(); g.ellipse(0, 40, 62, 80, 0, 0, TAU); g.fill();
+  g.fillStyle = '#3A3E45'; g.beginPath(); g.ellipse(0, -10, 58, 40, 0, 0, TAU); g.fill();
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(-36 + i * 24, -50, 12, 15, 0, 0, TAU); g.fill(); }
+  g.restore();
+  if (press > 0.5) { g.strokeStyle = `rgba(244,241,234,${0.8 * (press - 0.5) * 2})`; g.lineWidth = 7; g.lineCap = 'round';
+    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * 105, 0); g.lineTo(sd * 140, -14); g.moveTo(sd * 108, 34); g.lineTo(sd * 146, 38); g.stroke(); } }
+}
+function dial(val, lab, unit, ticks, maxv) {     // cadran rond (compteur ou compte-tours), aiguille orange
+  g.fillStyle = '#10161E'; g.fillRect(-200, -200, 400, 400);
+  const a0 = Math.PI * 0.8, a1 = Math.PI * 2.2, A = v => a0 + (a1 - a0) * v / maxv;
+  g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 10; g.beginPath(); g.arc(0, 18, 128, a0, a1); g.stroke();
+  g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  ticks.forEach(v => { const a = A(v); g.strokeStyle = 'rgba(244,241,234,0.8)'; g.lineWidth = 5; g.beginPath(); g.moveTo(Math.cos(a) * 112, 18 + Math.sin(a) * 112); g.lineTo(Math.cos(a) * 132, 18 + Math.sin(a) * 132); g.stroke();
+    g.fillStyle = CREAM; g.fillText(String(v), Math.cos(a) * 84, 18 + Math.sin(a) * 84); });
+  g.fillStyle = 'rgba(244,241,234,0.7)'; g.font = '700 26px Inter, Arial, sans-serif'; g.fillText(unit, 0, 112);
+  const a = A(val); g.strokeStyle = ORANGE; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(-Math.cos(a) * 18, 18 - Math.sin(a) * 18); g.lineTo(Math.cos(a) * 120, 18 + Math.sin(a) * 120); g.stroke();
+  g.fillStyle = '#2A323C'; g.beginPath(); g.arc(0, 18, 16, 0, TAU); g.fill();
+  if (lab) { g.font = '800 30px Inter, Arial, sans-serif'; g.fillStyle = CREAM; g.fillText(lab, 0, -60); }
+}
+const heatCol = h => { const c0 = [158, 164, 171], c1 = [186, 92, 60], c2 = [236, 96, 32]; const m = h < 0.55 ? c0.map((v, i) => lerp(v, c1[i], h / 0.55)) : c1.map((v, i) => lerp(v, c2[i], (h - 0.55) / 0.45)); return `rgb(${m.map(Math.round).join(',')})`; };
+function disc(R, ang, h) {                       // disque de frein ventilé, couleur selon la chaleur h (0 froid, 1 très chaud)
+  if (h > 0.3) { g.fillStyle = rad(0, 0, R * 0.6, R * 1.35, [[0, `rgba(255,110,40,${0.45 * (h - 0.3)})`], [1, 'rgba(255,110,40,0)']]); g.beginPath(); g.arc(0, 0, R * 1.35, 0, TAU); g.fill(); }
+  g.fillStyle = heatCol(h); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  g.fillStyle = rad(-R * 0.3, -R * 0.3, 4, R, [[0, 'rgba(255,255,255,0.22)'], [1, 'rgba(0,0,0,0.18)']]); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  g.save(); g.rotate(ang);
+  g.fillStyle = 'rgba(30,26,24,0.55)'; for (let i = 0; i < 18; i++) { const a = i * TAU / 18; g.beginPath(); g.arc(Math.cos(a) * R * 0.74, Math.sin(a) * R * 0.74, R * 0.045, 0, TAU); g.fill(); }
+  g.strokeStyle = 'rgba(40,34,30,0.35)'; g.lineWidth = R * 0.02; for (let i = 0; i < 6; i++) { const a = i * TAU / 6; g.beginPath(); g.arc(0, 0, R * 0.88, a, a + 0.5); g.stroke(); }
+  g.restore();
+  g.fillStyle = '#8B9097'; g.beginPath(); g.arc(0, 0, R * 0.38, 0, TAU); g.fill();
+  g.fillStyle = '#5E646C'; g.beginPath(); g.arc(0, 0, R * 0.16, 0, TAU); g.fill();
+}
+
+// =====================================================================================================
+// PLANS
+// =====================================================================================================
+function roadside(t, o) {                         // P1, P3, P5 : la route de montagne (caméra fixe ou travelling devant la voiture)
+  g.save(); cam(o.z, 540, o.cy);
+  mountain(o.scroll);
+  if (o.sign) sign(965, 960, 0.95);
+  car(t, o.car);
+  if (o.smoke > 0.01) for (const sd of [-1, 1]) for (let i = 0; i < 6; i++) {        // fumée légère des freins trop chauds, aux roues avant
+    const ph = (t * 0.9 + i / 6) % 1, x = o.car.cx + sd * 345 * o.car.s + sd * 30 * ph, y = o.car.cy + 300 * o.car.s - 220 * ph;
+    g.fillStyle = `rgba(220,220,215,${0.45 * o.smoke * (1 - ph)})`; g.beginPath(); g.arc(x, y, 30 + 50 * ph, 0, TAU); g.fill(); }
+  g.restore();
+}
+function wheelShot(t, T) {                        // P2 : gros plan de la roue avant gauche, le disque qui chauffe
+  const h = curve([[4.3, 0.12], [7.7, 0.5], [10.6, 1.0]], T);
+  const ang = 7 * (T - 4.3) + 1.5 * Math.max(0, T - 9.8) ** 2 / 2;                         // la roue ne ralentit pas, elle accélère un peu
+  const z = lerp(1.0, 1.12, ss(4.3, 11.1, T));
+  g.save(); cam(z, lerp(540, 600, ss(4.3, 11.1, T)), lerp(1000, 960, ss(4.3, 11.1, T)));
+  g.fillStyle = lin(0, 0, 0, 1460, [[0, '#6D7A6C'], [1, '#4E5A4F']]); g.fillRect(-300, -300, 1700, 1800);         // talus qui défile, flou
+  for (let i = 0; i < 40; i++) { const y = 650 + 800 * rnd(i * 3), L = 120 + 300 * rnd(i * 7), x = ((rnd(i) * 2400 - (T * 2600) % 2400) + 2400) % 2400 - 600;
+    g.fillStyle = `rgba(${rnd(i * 5) > 0.5 ? '30,45,34' : '140,150,130'},${0.25 + 0.2 * rnd(i * 9)})`; g.fillRect(x, y, L, 6 + 10 * rnd(i * 11)); }
+  g.fillStyle = '#44464A'; g.fillRect(-300, 1455, 1700, 600);                                   // asphalte
+  for (let i = 0; i < 30; i++) { const y = 1470 + 400 * rnd(i * 13), L = 80 + 260 * rnd(i * 17), x = ((rnd(i * 19) * 2400 - (T * 3200) % 2400) + 2400) % 2400 - 600;
+    g.fillStyle = 'rgba(200,200,200,0.12)'; g.fillRect(x, y, L, 4); }
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(540, 1462, 420, 26, 0, 0, TAU); g.fill();
+  g.fillStyle = '#16181B'; g.beginPath(); g.arc(540, 1060, 445, 0, TAU); g.fill();               // passage de roue
+  g.save(); g.translate(540, 1060);
+  g.fillStyle = lin(0, -400, 0, 400, [[0, '#26272A'], [1, '#121315']]); g.beginPath(); g.arc(0, 0, 400, 0, TAU); g.fill();         // pneu
+  g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 360, 0, TAU); g.stroke();
+  g.fillStyle = '#1E2125'; g.beginPath(); g.arc(0, 0, 310, 0, TAU); g.fill();
+  disc(258, ang, h);
+  g.save(); g.rotate(-0.55);                                                                     // étrier, fixe, qui pince le disque
+  const pinch = 1 + 0.03 * Math.sin(Math.PI * cl((T - 4.5) / 0.3));
+  g.scale(pinch, pinch); g.beginPath(); g.arc(0, 0, 282, -0.42, 0.42); g.arc(0, 0, 196, 0.42, -0.42, true); g.closePath();
+  g.fillStyle = lin(196, 0, 282, 0, [[0, '#3A414B'], [1, '#596270']]); g.fill(); g.strokeStyle = '#2A2F36'; g.lineWidth = 5; g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.arc(0, 0, 270, -0.3, 0.3); g.arc(0, 0, 262, 0.3, -0.3, true); g.fill();
+  g.restore();
+  for (let k = 2; k >= 0; k--) {                                                                 // jante, 5 rayons ; deux images fantômes = vitesse
+    g.save(); g.rotate(ang - k * 0.07); g.globalAlpha = k ? 0.18 : 1;
+    g.strokeStyle = '#C9CED4'; g.lineWidth = 50; g.lineCap = 'round';
+    for (let i = 0; i < 5; i++) { const a = i * TAU / 5; g.beginPath(); g.moveTo(Math.cos(a) * 100, Math.sin(a) * 100); g.lineTo(Math.cos(a) * 286, Math.sin(a) * 286); g.stroke(); }
+    g.restore();
+  }
+  g.strokeStyle = lin(-300, -300, 300, 300, [[0, '#E4E8EC'], [1, '#9AA2AA']]); g.lineWidth = 30; g.beginPath(); g.arc(0, 0, 302, 0, TAU); g.stroke();
+  g.save(); g.rotate(ang); g.fillStyle = rad(-20, -20, 5, 100, [[0, '#E8EBEE'], [1, '#A2A9B0']]); g.beginPath(); g.arc(0, 0, 100, 0, TAU); g.fill();
+  g.fillStyle = '#6D747C'; for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + 0.6; g.beginPath(); g.arc(Math.cos(a) * 56, Math.sin(a) * 56, 12, 0, TAU); g.fill(); } g.restore();
+  g.restore();
+  // la caisse crème au-dessus de l'arche
+  g.beginPath(); g.moveTo(-300, -300); g.lineTo(1400, -300); g.lineTo(1400, 1150); g.lineTo(990, 1150); g.lineTo(990, 1060); g.arc(540, 1060, 450, 0, Math.PI, true); g.lineTo(90, 1150); g.lineTo(-300, 1150); g.closePath();
+  g.fillStyle = lin(0, 300, 0, 1150, [[0, '#FBF8F0'], [0.6, '#EFE9DC'], [1, '#CFC7B6']]); g.fill();
+  g.strokeStyle = 'rgba(150,140,120,0.5)'; g.lineWidth = 6; g.beginPath(); g.moveTo(-300, 470); g.lineTo(1400, 470); g.stroke();
+  g.strokeStyle = '#2B2F35'; g.lineWidth = 14; g.beginPath(); g.arc(540, 1060, 456, Math.PI, TAU); g.stroke();
+  // l'air chaud qui tremble au-dessus de l'arche
+  if (h > 0.35) { g.strokeStyle = `rgba(255,236,210,${0.5 * (h - 0.35)})`; g.lineWidth = 6; g.lineCap = 'round';
+    for (let i = 0; i < 5; i++) { const x0 = 560 + i * 70, y0 = 600 - 40 * ((t * 1.3 + i * 0.37) % 1) * 3; g.beginPath(); g.moveTo(x0, y0);
+      for (let s = 1; s <= 8; s++) g.lineTo(x0 + 14 * Math.sin(s * 1.3 + t * 6 + i), y0 - s * 16); g.stroke(); } }
+  g.restore();
+  // jauge de chaleur à droite
+  const ga = ss(4.6, 5.0, T); g.save(); g.globalAlpha = ga;
+  rr(950, 420, 64, 380, 32, 'rgba(14,22,33,0.9)'); g.fillStyle = 'rgba(14,22,33,0.9)'; g.beginPath(); g.arc(982, 830, 52, 0, TAU); g.fill();
+  const hc = h < 0.6 ? '#F2B33D' : ORANGE; rr(966, 790 - 350 * h, 32, 350 * h + 10, 16, hc); g.fillStyle = hc; g.beginPath(); g.arc(982, 830, 36, 0, TAU); g.fill();
+  g.restore();
+  // étiquettes
+  const a1 = ss(4.8, 5.1, T) * (1 - ss(9.5, 9.75, T)), a2 = ss(6.35, 6.6, T) * (1 - ss(9.5, 9.75, T));
+  txt('SPEED', a2 > 0.01 ? lerp(540, 300, a2) : 540, 270, 84, CREAM, a1); txt('→', 540, 270, 84, CREAM, a2); txt('HEAT', 790, 270, 84, ORANGE, a2);
+  const a3 = ss(9.95, 10.2, T); txt('TOO HOT', 540, 250, 92, ORANGE, a3); txt('LESS GRIP', 540, 360, 72, CREAM, ss(10.25, 10.5, T));
+}
+function shifter(t, T) {                          // P4 : le levier vu de dessus ; la patte de papa passe de D à L
+  const ys = { P: 560, R: 700, N: 840, D: 980, L: 1160 }, mv = ss(15.35, 15.85, T), ky = lerp(ys.D, ys.L, mv) + 10 * jolt(T, 15.85, 1, 30, 8);
+  const z = lerp(1.06, 1.0, ss(14.1, 17, T));
+  g.save(); cam(z, 540, 960);
+  g.fillStyle = lin(0, 0, 1080, 1920, [[0, '#2A3038'], [1, '#14181D']]); g.fillRect(-200, -200, 1500, 2400);
+  g.strokeStyle = 'rgba(255,107,26,0.35)'; g.setLineDash([16, 12]); g.lineWidth = 4;
+  for (const x of [230, 850]) { g.beginPath(); g.moveTo(x, -100); g.lineTo(x, 2100); g.stroke(); } g.setLineDash([]);
+  g.fillStyle = 'rgba(255,255,255,0.03)'; for (let i = 0; i < 60; i++) { g.beginPath(); g.arc(1080 * rnd(i * 3), 1920 * rnd(i * 7), 30 + 40 * rnd(i), 0, TAU); g.fill(); }
+  shadow(30, 'rgba(0,0,0,0.5)', 0, 12); rr(300, 400, 480, 940, 70, '#1A1E23'); noShadow();
+  g.strokeStyle = '#4A525C'; g.lineWidth = 5; g.beginPath(); g.roundRect(300, 400, 480, 940, 70); g.stroke();
+  rr(505, 520, 70, 700, 35, '#08090B');
+  g.font = '900 78px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const [k, y] of Object.entries(ys)) {
+    const lit = (k === 'D' && mv < 0.6) || (k === 'L' && mv >= 0.6);
+    g.save(); if (lit) { g.shadowColor = k === 'L' ? 'rgba(255,140,60,0.9)' : 'rgba(255,255,255,0.7)'; g.shadowBlur = 24; }
+    g.fillStyle = lit ? (k === 'L' ? ORANGE : '#FFFFFF') : 'rgba(244,241,234,0.32)'; g.fillText(k, 690, y); g.restore();
+  }
+  // le pommeau
+  shadow(26, 'rgba(0,0,0,0.6)', 10, 16); g.fillStyle = rad(515, ky - 30, 10, 140, [[0, '#59616C'], [1, '#1C2026']]); g.beginPath(); g.ellipse(540, ky, 120, 140, 0, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = '#A9B0B8'; g.lineWidth = 6; g.beginPath(); g.ellipse(540, ky, 120, 140, 0, 0, TAU); g.stroke();
+  rr(470, ky - 150, 140, 46, 20, '#2E343C'); g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.ellipse(505, ky - 50, 40, 22, -0.5, 0, TAU); g.fill();
+  // la patte de papa (chemise à carreaux), entre par la droite, empoigne, descend avec le pommeau, repart
+  const inn = ss(14.15, 14.75, T), out = ss(16.35, 16.9, T);
+  const hx = lerp(1300, 600, inn) + 700 * out, hy = lerp(1500, ky + 30, inn) + 300 * out;
+  sleeve([hx + 520, hy + 380], [hx + 40, hy + 40], '#9A4A3A');
+  g.save(); g.beginPath(); g.moveTo(hx + 520, hy + 380); g.quadraticCurveTo(hx + 280, hy + 260, hx + 40, hy + 40); g.strokeStyle = 'rgba(40,20,15,0.35)'; g.lineWidth = 6; g.setLineDash([18, 24]); g.stroke(); g.restore();
+  handPaw(hx, hy, 2.4);
+  g.restore();
+  pill('LOWER GEAR', 540, 270, ss(15.85, 16.1, T), ORANGE);
+}
+
+// =====================================================================================================
+// MONTAGE
+// =====================================================================================================
+function drawS(i, k, t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); noShadow(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  if (i === 0) {                                        // P1 : caméra fixe, la berline descend la pente vers nous ; le pied sur le frein
+    const e = ss(0, 3.4, k), yb = lerp(ROAD_TOP + 70, 1530, e), s = 1.02 * (yb - VP[1]) / (1530 - VP[1]);
+    const press = ss(2.55, 2.8, k);
+    roadside(t, { z: 1.0, cy: 1000, scroll: 0, sign: true, smoke: 0,
+      car: { cx: lerp(roadX(-0.2, yb), 520, e), cy: yb - 345 * s, s, bob: 0.6, belt: { mode: 'on' }, eyes: 'open', lookY: -2, mouth: k > 1.5 ? 'grit' : 'flat', brow: k > 1.5 ? 0.35 : 0.15, ears: 0.1,
+        dad: { eyes: 'open', mouth: 'flat', lookX: 0, ears: 0 } } });
+    const a = ss(0.05, 0.3, k) * (1 - ss(2.2, 2.45, k)); txt('Long way down,', 540, 280, 66, CREAM, a); txt('brakes on the whole time?', 540, 370, 62, ORANGE, a);
+    bubble(540, 480, 190, ss(2.3, 2.55, k), () => { g.scale(1.3, 1.3); g.translate(0, -20); pedal(press); });
+    pill('BRAKE', 540, 720, ss(2.6, 2.85, k), ORANGE);
+  } else if (i === 1) {
+    wheelShot(t, 4.3 + k);
+  } else if (i === 2) {                                 // P3 : travelling ; le compteur monte malgré le frein
+    const T = 11.1 + k, sp = curve([[11.2, 31], [13.9, 46]], T), sc = T > 11.9;
+    roadside(t, { z: lerp(1.25, 1.42, ss(11.1, 14.1, T)), cy: lerp(1080, 1040, ss(11.1, 14.1, T)), scroll: 3.2 * k, smoke: ss(11.3, 12.2, T),
+      car: { cx: 540, cy: 1180, s: 1.06, bob: 1.2, belt: { mode: 'on' }, eyes: 'open', eyeW: sc ? 1.22 : 1, pupil: sc ? 0.8 : 1, mouth: sc ? 'grit' : 'flat', worry: sc ? 0.8 : 0.3, ears: sc ? 0.45 : 0.1, lookY: 6,
+        dad: { eyes: 'open', mouth: 'flat', lookX: sc ? 14 : 0, brow: sc ? 0.35 : 0, ears: 0.05 } } });
+    bubble(540, 470, 190, ss(11.15, 11.4, T), () => dial(sp, '', 'mph', [20, 40, 60], 70));
+    pill('BRAKE  ON', 540, 710, ss(11.3, 11.55, T), ORANGE);
+  } else if (i === 3) {
+    shifter(t, 14.1 + k);
+  } else {                                              // P5 : travelling, calme ; le moteur retient, le disque refroidit ; papa approuve ; carton
+    const T = 17 + k, nod = 9 * Math.sin(Math.PI * cl((T - 18.1) / 0.35)) + 9 * Math.sin(Math.PI * cl((T - 18.5) / 0.35));
+    roadside(t, { z: lerp(1.25, 1.33, ss(17, 26, T)), cy: 1060, scroll: 2.4 * k, smoke: 0,
+      car: { cx: 540, cy: 1180, s: 1.06, bob: 0.8, belt: { mode: 'on' }, eyes: 'open', mouth: 'smile', ears: 0, lookX: T > 18.2 && T < 19.6 ? -10 : 0,
+        dad: { eyes: T > 18.9 && T < 19.05 ? 'closed' : 'open', mouth: 'smile', lookX: 10, ears: 0, headDy: nod } } });
+    const ab = ss(17.1, 17.4, T) * (1 - ss(20.1, 20.4, T));
+    const rpm = curve([[17.0, 1.6], [17.5, 3.4], [20, 3.2]], T), h = curve([[17.0, 0.9], [19.8, 0.08]], T);
+    bubble(300, 470, 170, ab, () => { dial(rpm, '', 'x1000 rpm', [0, 2, 4, 6], 7); });
+    bubble(780, 470, 170, ab, () => { g.fillStyle = '#10161E'; g.fillRect(-200, -200, 400, 400); disc(118, T * 5, h); });
+    pill('ENGINE HOLDS', 300, 690, ab, CREAM); pill('BRAKES COOL', 780, 690, ab, h < 0.4 ? '#9FD3FF' : CREAM);
+    const c0 = 20.4; if (T > c0) { const a = ss(c0, c0 + 0.4, T); g.fillStyle = `rgba(14,22,33,${0.84 * a})`; g.fillRect(0, 830, 1080, 260); txt('Long way down?', 540, 912, 62, CREAM, a); txt('Lower gear.', 540, 1008, 74, ORANGE, a); }
+  }
+}
+window.draw = function (tf) {
+  tf = cl(tf, 0, window.DUR - 1e-4); let i = 0; while (i < SS.length - 2 && tf >= SS[i + 1]) i++;
+  drawS(i, tf - SS[i], tf);
+  if (!MUET) SUBS.forEach(([a, b, l]) => caption(l, tf, a, b));
+};
+window.draw(0);
+</script></body></html>
