@@ -8,6 +8,7 @@ Musique, bruitages, mixage. Règle : Mixkit ou CC0 seulement, aucun crédit. [�
 | [Pack son v2 : MANIFEST](/mnt/project-files/son/pack_v2/MANIFEST.md) | voiture, rue, transitions, pops, clics (Mixkit, 29/10) |
 | [SCENES.md §3](../studio/flat2d/SCENES.md) | les 10 musiques Mixkit utilisables et leur pic (`peak_in_file`) |
 | [README : licences](../README.md#licences-des-briques) | licence de chaque pack ; MacLeod (CC BY) refusé par le lint depuis le 30/10 |
+| [son/retro/MANIFEST.md](/mnt/project-files/son/retro/MANIFEST.md) | sons Mixkit du Reel rétroviseur (clic d'interrupteur 2585, réutilisés au Reel pare-brise embué), licence lue le 12/11 |
 | `tools/mix.py`, `studio/produce.sh` | mixage et rendu son (−14 LUFS) ; usage en tête de fichier |
 
 Règles de son du brief : musique qui monte, silence avant le chiffre, souffle sur les coupes (brief §5).
