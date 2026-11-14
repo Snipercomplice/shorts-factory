@@ -1492,6 +1492,378 @@
         }
       },
       "reperes": "hill : sol de la route y 1320 au centre, voiture centrée x 540 (720 px), boîte vers (640, 1110), roue arrière vers (390, 1250) ; cadrer x 560 y 1080 s 1,2 (voiture), x 640 y 1100 s 1,7 (radio), x 430 y 1150 s 1,5 (frein arrière). pawl : roue (540, 1120) r 300, cliquet en haut, contact (570, 852) ; cadrer x 560 y 820 s 1,45. console : grille du sélecteur x 650 y 930-1284, levier x 330 pivot y 1640, voyant (560, 725) ; cadrer x 620 y 980 s 1,35. compare : prise 1 sol y ≈ 760, prise 2 sol y ≈ 1330 (au-dessus de la bande du bas)"
+    },
+    "maison": {
+      "verbe": "la maison du fil rouge en coupe : famille, chaudière, grille (ruban), nappe de gaz, refoulement, tempête, coupure, famille dehors",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "night": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "tape_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "untape_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "taped": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "gas": {
+          "type": "array",
+          "doc": "array [{at, v 0-1}]"
+        },
+        "sick_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "sick": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "boiler": {
+          "type": "array",
+          "doc": "array [{at, v 0-1}] 0 bleu vif → 1 jaune bas"
+        },
+        "refoule_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "storm_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "power_cut_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "lights_off_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "window_open_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "out_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "label": {
+          "type": "object",
+          "doc": "object {text, at, x, y}"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; maison x 400-1500 y 60-880 ; salon x 430-1070, cuisine x 1090-1470 ; grille (1185, 420), chaudière (1360, 520), famille (860, 700), canapé"
+    },
+    "pictos": {
+      "verbe": "montrer 1 à 6 choses (pictogrammes) qui entrent au fil de la voix, barrées ou cochées",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "title": {
+          "type": "string",
+          "doc": "string"
+        },
+        "title_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "items": {
+          "type": "array",
+          "doc": "array [{icon, at, label, bar_at, check_at, pulse_at, out, x, y, s, spin}] ; icônes : flat2d_fr.js ICON"
+        },
+        "bg": {
+          "type": "string",
+          "doc": "string"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; rangée centrée y 540 (600 avec titre)"
+    },
+    "citation": {
+      "verbe": "citer une autorité (Selon Santé publique France…) : carte de papier, extrait court, source",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "source": {
+          "type": "string",
+          "doc": "string"
+        },
+        "quote": {
+          "type": "string",
+          "doc": "string ≤ 90 car."
+        },
+        "sub": {
+          "type": "string",
+          "doc": "string"
+        },
+        "icon": {
+          "type": "string",
+          "doc": "string"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; carte au centre (900, 560)"
+    },
+    "chiffre": {
+      "verbe": "poser un chiffre et le rendre concret : disque rempli, personnes allumées, jauge",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "value": {
+          "type": "string",
+          "doc": "string"
+        },
+        "label": {
+          "type": "string",
+          "doc": "string"
+        },
+        "pie": {
+          "type": "number",
+          "doc": "number 0-1"
+        },
+        "people": {
+          "type": "[k,",
+          "doc": "[k, n]"
+        },
+        "bar": {
+          "type": "number",
+          "doc": "number 0-1"
+        },
+        "fill_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "light_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "color": {
+          "type": "string",
+          "doc": "string"
+        },
+        "size": {
+          "type": "number",
+          "doc": "number"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; chiffre (560 ou 960, 600)"
+    },
+    "flamme": {
+      "verbe": "une flamme qui respire, le verre qui l'étouffe, les molécules qui sortent (CO2 puis CO)",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "glass_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "starve": {
+          "type": "number",
+          "doc": "number (s)"
+        },
+        "air": {
+          "type": "array",
+          "doc": "array [{at, v}]"
+        },
+        "out_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "mode_co_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "show_o2": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "show_air": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "show_out": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "labels": {
+          "type": "array",
+          "doc": "array [{text, at, out, x, y, color, size}]"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; bougie (960, 600-830), verre x 800-1120"
+    },
+    "molecules": {
+      "verbe": "assembler C + O (+ O), écrire MONO-OXYDE, peser l'air et le CO",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "mode": {
+          "type": "co2|co|nom|balance",
+          "doc": "co2|co|nom|balance"
+        },
+        "join_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "label_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "split_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "title": {
+          "type": "string",
+          "doc": "string"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; centre (960, 500)"
+    },
+    "sang": {
+      "verbe": "le sang : globules en navettes, l'oxygène embarque aux poumons, le CO prend les sièges",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "co_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "co": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "pale_at": {
+          "type": "time",
+          "doc": "time"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; poumons (180, 300), organes (1740, 300), vaisseau y 640-900"
+    },
+    "gaz": {
+      "verbe": "le gaz de ville : odorisant ajouté, fuite qu'on sent, flamme où l'odeur disparaît et le CO sort",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "drop_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "leak_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "burn_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "nose": {
+          "type": "bool",
+          "doc": "bool"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; tuyau y 700-770, nez (1560, 380), flamme (1860, 690)"
+    },
+    "inversion": {
+      "verbe": "inversion de température : les fumées montent, puis un couvercle d'air chaud les rabat",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "lid_at": {
+          "type": "time",
+          "doc": "time"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; maisons y 610-860, couvercle y 210-330"
+    },
+    "carte": {
+      "verbe": "la France (et la Belgique), des points, une région allumée, un chiffre",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "dots": {
+          "type": "int",
+          "doc": "int"
+        },
+        "dots_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "dots_dur": {
+          "type": "number",
+          "doc": "number"
+        },
+        "region": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "region_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "belgique": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "label": {
+          "type": "string",
+          "doc": "string"
+        },
+        "sub": {
+          "type": "string",
+          "doc": "string"
+        },
+        "label_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "label_x": {
+          "type": "number",
+          "doc": "number"
+        },
+        "label_y": {
+          "type": "number",
+          "doc": "number"
+        },
+        "label_size": {
+          "type": "number",
+          "doc": "number"
+        },
+        "map_x": {
+          "type": "number",
+          "doc": "number"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; France x 470-1320 y 80-900"
+    },
+    "urgence": {
+      "verbe": "les numéros d'urgence sur un téléphone",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "numbers": {
+          "type": "array",
+          "doc": "array [{n, label, at}]"
+        },
+        "flag": {
+          "type": "string",
+          "doc": "string (drapeau_be, drapeau_fr)"
+        },
+        "flag_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "night": {
+          "type": "bool",
+          "doc": "bool"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; téléphone (360, 540), numéros à droite"
     }
   },
   "indicators": {

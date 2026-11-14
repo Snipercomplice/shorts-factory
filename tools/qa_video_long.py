@@ -151,8 +151,8 @@ def main(argv):
     avg = eval(vs.get("avg_frame_rate", "0/1")) if vs and vs.get("avg_frame_rate", "0/0") != "0/0" else 0
     dur = float(pr.get("format", {}).get("duration", 0))
     prob = []
-    if (vs.get("width"), vs.get("height")) != (1920, 1080):
-        prob.append(f"{vs.get('width')}×{vs.get('height')} (1920×1080)")
+    if (vs.get("width"), vs.get("height")) not in ((1920, 1080), (2560, 1440)):   # 1440p (RESOLUTION=1440p, 4/11)
+        prob.append(f"{vs.get('width')}×{vs.get('height')} (1920×1080 ou 2560×1440)")
     if abs(fps - 30) > 0.01 or abs(avg - 30) > 0.05:
         prob.append(f"{fps:.2f} i/s, moyenne {avg:.2f} (30 constant)")
     if vs.get("codec_name") != "h264" or vs.get("profile") != "High":
@@ -174,7 +174,7 @@ def main(argv):
     if prob:
         R.alert("encodage", " ; ".join(prob))
     else:
-        R.ok("encodage", f"1920×1080, 30 i/s, H.264 High, BT.709, {vbr / 1e6:.1f} Mb/s, GOP ≤ 0,5 s, faststart, AAC 48 kHz {float(au.get('bit_rate') or 0) / 1e3:.0f} kb/s")
+        R.ok("encodage", f"{vs.get('width')}×{vs.get('height')}, 30 i/s, H.264 High, BT.709, {vbr / 1e6:.1f} Mb/s, GOP ≤ 0,5 s, faststart, AAC 48 kHz {float(au.get('bit_rate') or 0) / 1e3:.0f} kb/s")
     # ---- 7.3 durée
     want = chap[-1]["fin"]
     if abs(dur - want) > DUR_TOL:
