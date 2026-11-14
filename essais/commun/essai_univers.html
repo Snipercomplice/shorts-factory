@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Contrôle de tools/univers_canvas.js : toutes les pièces sur une image.  node tools/rendu_html.mjs essais/commun/essai_univers.html x --frames 0.5 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+window.DUR = 1;
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.save(); g.scale(0.5, 0.5); station(t); carSide(); pump(39.87, false); standing(790, 640, { mouth: 'smile', lookX: -10 }); nozzle(1, 0); g.restore();
+  g.save(); g.translate(540, 0); g.scale(0.5, 0.5); g.fillStyle = '#8FBEE0'; g.fillRect(0, 0, 1080, 1920); road(1); car(t, { cx: 540, cy: 1180, s: 1.08, belt: { mode: 'on' }, dad: { mouth: 'smile' } }); g.restore();
+  g.save(); g.translate(0, 960); g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 960); g.restore();
+  g.save(); g.translate(270, 1500); raccoon(t, { baseX: 0, headS: 1.4, eyes: 'squeeze', mouth: 'grit' }); g.restore();
+  g.save(); g.translate(800, 1500); raccoon(t, { baseX: 0, headS: 1.4, isDad: true, mouth: 'smile' }); g.restore();
+  engineIcon(540, 1150, 1.2, ORANGE); pill('UNIVERS COMMUN', 540, 1010, 1, CREAM);
+};
+window.draw(0);
+</script></body></html>

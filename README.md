@@ -79,6 +79,7 @@ bash studio/produce.sh episodes/<id>                    # → exports/<id>/ (~4 
 python3 tools/qa_video.py episodes/<id>                 # 0 ALERTE avant « ok vidéo »
 python3 tools/sfx_maison.py                            # bruitages maison_* absents du pack (dans le pack son, hors git)
 node tools/rendu_html.mjs scene.html sortie.mp4 --fps 30 --timeline tl.json   # scène HTML autonome (draw(t)) → MP4, hors moteur (essais/moustique)
+<script src="../../tools/univers_canvas.js">           # univers commun des Reels film-canvas : raton, papa, berline, route, station, pompe (pièces à composer en plans neufs)
 python3 tools/controle_film.py film.mp4 --coupes 3.9,6.9 --planche raccords.png   # contrôle mesuré d'un film exporté : saut à chaque coupe, sauts hors coupe, images figées, secondes immobiles, zone la plus lumineuse (--lum)
 python3 tools/montage.py decoupage.json sortie.mp4      # montage de médias réels indexés (photos, vidéos de banques) → MP4 muet ; --planche, --image, --manifeste
 python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
