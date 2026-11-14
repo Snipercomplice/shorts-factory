@@ -1,0 +1,262 @@
+<!doctype html>
+<!-- Reel auto « clé mains-libres à plat » (astuce de papa : poser la clé contre le bouton START) : DESSIN DE PRODUCTION (skill film-canvas).
+     Voix Kore d'abord (voix/voix.mp3 + voix/envoi/voix.mp3), film calé dessus (repères = SUBS, mesurés au silencedetect).
+     Faits : manuel Honda « If the Keyless Remote Battery is Weak » (toucher le centre du bouton ENGINE START/STOP avec le logo H de la
+     télécommande, puis appuyer pied sur le frein) ; manuel Toyota Camry « If the electronic key does not operate properly » (toucher le
+     bouton avec le côté emblème de la clé). Emplacement variable selon les marques : « on many cars ». Voir PREPRODUCTION.md.
+     Univers commun : tools/univers_canvas.js (raton, papa, berline de face). Plans neufs : parking souterrain de nuit (lieu jamais vu),
+     vue subjective du tableau de bord depuis le siège (angle jamais vu), coupe de la télécommande.
+     Rendu : node tools/rendu_html.mjs essais/cle/film.html sortie.mp4 --fps 30   (?muet : sans sous-titres)
+     Images : node tools/rendu_html.mjs essais/cle/film.html x --frames 1,4,7,12,17,21 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+// P1 tableau de bord (vue du siège) : START ne répond pas, KEY NOT DETECTED · P2 dehors, parking souterrain : raton inquiet, papa calme
+// P3 tableau de bord : la clé contre le bouton · P4 coupe : pile morte, puce sans pile, l'antenne du bouton la lit de près
+// P5 tableau de bord : frein, appui, READY, phares · P6 dehors : phares allumés, carton centré, phrase d'envoi
+const SS = [0, 3.33, 5.48, 9.40, 15.23, 19.35, 27.4];
+window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = SS.slice(1, -1);
+const SUBS = [[0.25, 2.9, ['Your key fob just died,', "and the car won't start?"]], [3.36, 5.2, ["Don't call a tow truck yet."]],
+  [5.5, 7.18, ['On many cars,', 'you just hold the key']], [7.3, 9.06, ['right against', 'the start button.']],
+  [9.42, 11.38, ['Inside the fob,', "there's a tiny chip"]], [11.5, 12.68, ["that doesn't need", 'the battery.']],
+  [12.95, 14.86, ['Up close, the car', 'can still read it.']], [15.25, 17.38, ['Foot on the brake,', 'key on the button, press.']],
+  [17.95, 19.02, ['And it starts.']], [19.37, 22.1, ["Dad's rule: a dead key", "isn't a dead car."]],
+  [23.2, 26.6, ['Now send this to someone', 'whose key battery', 'is always dying.'], 1436]];
+const T_PRESS1 = 0.55, T_PRESS2 = 1.45, T_TOUCH = 7.05, T_START = 17.42;
+
+// ---------------------------------------------------------------- objets du film
+function fob(x, y, s, rot, o = {}) {              // télécommande vue de face : boîtier sombre, logo crème, deux boutons, voyant
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  shadow(18, 'rgba(0,0,0,0.5)', 4, 8); rr(-46, -78, 92, 156, 34, lin(-46, 0, 46, 0, [[0, '#15191F'], [0.5, '#2B313A'], [1, '#14181D']])); noShadow();
+  g.strokeStyle = 'rgba(255,255,255,0.14)'; g.lineWidth = 2; g.beginPath(); g.roundRect(-40, -72, 80, 144, 30); g.stroke();
+  g.strokeStyle = '#C9CED4'; g.lineWidth = 4; g.beginPath(); g.ellipse(0, -36, 22, 15, 0, 0, TAU); g.stroke();     // emblème
+  g.fillStyle = '#C9CED4'; g.font = '800 18px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('U', 0, -35);
+  rr(-24, 2, 48, 26, 10, '#0E1115'); rr(-24, 36, 48, 26, 10, '#0E1115');
+  g.fillStyle = '#5B636D'; g.font = '700 14px Inter, Arial'; g.fillText('LOCK', 0, 16); g.fillText('OPEN', 0, 50);
+  g.fillStyle = o.led ? `rgba(255,107,26,${o.led})` : '#2A2F36'; g.beginPath(); g.arc(28, -64, 5, 0, TAU); g.fill();
+  g.strokeStyle = '#8D949C'; g.lineWidth = 6; g.beginPath(); g.arc(0, -92, 16, Math.PI * 0.9, Math.PI * 2.1); g.stroke();   // anneau du porte-clés
+  g.restore();
+}
+function brakeIcon(x, y, s, col) {                 // pictogramme « pied sur le frein » : pédale et semelle
+  g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 6; g.lineCap = 'round';
+  rr(-30, 6, 60, 18, 6, col); g.beginPath(); g.moveTo(0, 24); g.lineTo(-10, 46); g.stroke();
+  g.beginPath(); g.ellipse(-4, -18, 26, 13, -0.35, 0, TAU); g.fill(); g.restore();
+}
+
+// ---------------------------------------------------------------- P1 / P3 / P5 : le tableau de bord, vu du siège
+function garageThroughGlass(on) {                   // ce qu'on voit par le pare-brise : mur de béton, piliers, tubes, une autre voiture
+  g.fillStyle = lin(0, 0, 0, 780, [[0, '#1A222C'], [0.55, '#28313B'], [1, '#2F3740']]); g.fillRect(0, 0, 1080, 800);
+  g.fillStyle = '#20282F'; g.beginPath(); g.moveTo(0, 0); g.lineTo(1080, 0); g.lineTo(820, 230); g.lineTo(260, 230); g.closePath(); g.fill();      // plafond
+  for (const [x0, x1] of [[120, 380], [960, 700]]) { g.strokeStyle = 'rgba(205,235,245,0.95)'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, 60); g.lineTo(x1, 200); g.stroke(); }
+  g.fillStyle = rad(540, 150, 20, 520, [[0, 'rgba(190,225,240,0.16)'], [1, 'rgba(190,225,240,0)']]); g.fillRect(0, 0, 1080, 800);
+  g.fillStyle = '#38414B'; g.fillRect(260, 230, 560, 420);                                     // mur du fond
+  for (const px of [180, 830]) { rr(px, 200, 90, 600, 6, '#4A535D'); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(px + 8, 210, 14, 580); }
+  rr(195, 330, 60, 60, 8, '#F2C230'); txt('P2', 225, 362, 32, NAVY, 1, 900);
+  g.fillStyle = '#2A2F36'; g.beginPath(); g.ellipse(560, 600, 230, 40, 0, Math.PI, TAU); g.fill();      // une voiture garée au fond
+  rr(340, 560, 440, 120, 40, '#3B4450'); rr(400, 520, 320, 70, 30, '#2B333D');
+  for (const sd of [-1, 1]) { g.fillStyle = on ? '#E8E2C8' : '#6B7178'; g.beginPath(); g.ellipse(560 + sd * 170, 610, 30, 14, 0, 0, TAU); g.fill(); }
+  g.fillStyle = '#2C333B'; g.fillRect(0, 650, 1080, 150);                                      // sol
+  g.strokeStyle = 'rgba(240,236,224,0.55)'; g.lineWidth = 8; for (const x of [300, 780]) { g.beginPath(); g.moveTo(x, 650); g.lineTo(x + (x - 540) * 0.9, 800); g.stroke(); }
+  if (on > 0) {                                                                                 // les phares éclairent le mur et le sol
+    g.save(); g.globalCompositeOperation = 'screen';
+    for (const sd of [-1, 1]) { g.fillStyle = rad(540 + sd * 170, 640, 10, 330, [[0, `rgba(255,244,214,${0.55 * on})`], [1, 'rgba(255,244,214,0)']]); g.fillRect(0, 300, 1080, 500); }
+    g.restore();
+  }
+}
+function dashboard(t, st) {
+  // st : { ready 0..1, notFound 0..1 (alerte), detected 0..1, press 0..1, ring : couleur de l'anneau, glow }
+  g.save(); g.translate(0, jolt(t, st.joltAt ?? -9, 6, 40, 10));
+  garageThroughGlass(st.ready);
+  // montants et haut du pare-brise
+  g.fillStyle = '#12161B'; g.beginPath(); g.moveTo(0, 0); g.lineTo(150, 0); g.lineTo(40, 820); g.lineTo(0, 820); g.fill();
+  g.beginPath(); g.moveTo(1080, 0); g.lineTo(930, 0); g.lineTo(1040, 820); g.lineTo(1080, 820); g.fill();
+  g.fillRect(0, 0, 1080, 40); rr(470, 20, 140, 60, 14, '#1B2027');                            // rétroviseur intérieur
+  g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.moveTo(560, 40); g.lineTo(660, 40); g.lineTo(420, 780); g.lineTo(330, 780); g.fill();   // reflet sur le verre
+  // planche de bord
+  g.fillStyle = lin(0, 740, 0, 1920, [[0, '#2A3038'], [0.12, '#1D2229'], [1, '#101318']]);
+  g.beginPath(); g.moveTo(0, 820); g.quadraticCurveTo(540, 700, 1080, 820); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 826); g.quadraticCurveTo(540, 706, 1080, 826); g.stroke();
+  // combiné d'instruments derrière le volant
+  const cx = 400, cy = 1010;
+  rr(cx - 285, cy - 130, 570, 260, 60, '#0A0D11');
+  g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.ellipse(cx, cy - 150, 270, 40, 0, Math.PI, TAU); g.fill();
+  for (const [dx, v] of [[-180, st.ready * 0.42], [180, st.ready * 0.18]]) {               // compte-tours et compteur : les aiguilles se lèvent au démarrage
+    g.strokeStyle = '#3A424C'; g.lineWidth = 6; g.beginPath(); g.arc(cx + dx, cy + 10, 88, Math.PI * 0.8, Math.PI * 2.2); g.stroke();
+    g.strokeStyle = st.ready > 0.02 ? `rgba(255,255,255,${0.35 + 0.5 * st.ready})` : '#2B323A'; g.lineWidth = 4;
+    for (let i = 0; i <= 8; i++) { const a = Math.PI * (0.8 + 1.4 * i / 8); g.beginPath(); g.moveTo(cx + dx + Math.cos(a) * 72, cy + 10 + Math.sin(a) * 72); g.lineTo(cx + dx + Math.cos(a) * 84, cy + 10 + Math.sin(a) * 84); g.stroke(); }
+    const a = Math.PI * (0.8 + 1.4 * v); g.strokeStyle = ORANGE; g.lineWidth = 7; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx + dx, cy + 10); g.lineTo(cx + dx + Math.cos(a) * 70, cy + 10 + Math.sin(a) * 70); g.stroke();
+  }
+  // écran central du combiné : l'alerte, puis « KEY OK », puis « READY »
+  rr(cx - 92, cy - 100, 184, 200, 18, '#05070A');
+  const blink = st.notFound * (0.55 + 0.45 * (Math.sin(t * TAU * 2.2) > 0 ? 1 : 0.15));
+  if (blink > 0.01) { g.save(); g.globalAlpha = blink; g.strokeStyle = ORANGE; g.lineWidth = 7; g.beginPath(); g.arc(cx - 8, cy - 26, 20, 0, TAU); g.moveTo(cx + 12, cy - 26); g.lineTo(cx + 44, cy - 26); g.moveTo(cx + 34, cy - 26); g.lineTo(cx + 34, cy - 12); g.stroke();
+    g.font = '800 30px Inter, Arial'; g.textAlign = 'center'; g.fillStyle = ORANGE; g.fillText('KEY NOT', cx, cy + 26); g.fillText('DETECTED', cx, cy + 62); g.restore(); }
+  if (st.detected > 0.01 && st.ready < 0.5) { g.save(); g.globalAlpha = st.detected * (1 - 2 * st.ready); g.font = '800 38px Inter, Arial'; g.textAlign = 'center'; g.fillStyle = '#7BE08A'; g.fillText('KEY', cx, cy - 14); g.fillText('OK', cx, cy + 30); g.restore(); }
+  if (st.ready > 0.01) { g.save(); g.globalAlpha = st.ready; g.font = '800 40px Inter, Arial'; g.textAlign = 'center'; g.fillStyle = '#7BE08A'; g.fillText('READY', cx, cy + 12); g.restore(); }
+  // volant (bas gauche)
+  g.strokeStyle = '#0B0D10'; g.lineWidth = 58; g.beginPath(); g.arc(330, 1560, 400, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 8; g.beginPath(); g.arc(330, 1560, 418, Math.PI * 1.12, Math.PI * 1.6); g.stroke();
+  rr(200, 1340, 260, 200, 60, '#14181D'); g.fillStyle = '#2A3038'; g.beginPath(); g.ellipse(330, 1430, 44, 30, 0, 0, TAU); g.fill();
+  // console centrale : écran éteint, aérateurs, bouton START/STOP
+  rr(640, 860, 340, 200, 22, '#07090C'); if (st.ready > 0.01) { g.save(); g.globalAlpha = st.ready; rr(652, 872, 316, 176, 16, lin(0, 872, 0, 1048, [[0, '#18324A'], [1, '#0F1E2E']])); txt('12:47', 810, 960, 54, CREAM, st.ready); g.restore(); }
+  for (const vx of [690, 870]) { rr(vx - 60, 1100, 120, 70, 16, '#0B0E12'); g.strokeStyle = '#262C34'; g.lineWidth = 4; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(vx - 50, 1114 + i * 14); g.lineTo(vx + 50, 1114 + i * 14); g.stroke(); } }
+  const bx = BTN[0], by = BTN[1], pr = st.press || 0;
+  g.fillStyle = rad(bx, by, 60, 170, [[0, 'rgba(0,0,0,0.6)'], [1, 'rgba(0,0,0,0)']]); g.beginPath(); g.arc(bx, by, 170, 0, TAU); g.fill();
+  g.fillStyle = lin(bx - 110, by - 110, bx + 110, by + 110, [[0, '#E9EDF1'], [0.5, '#8E969F'], [1, '#D4D9DE']]); g.beginPath(); g.arc(bx, by, 112, 0, TAU); g.fill();   // bague chromée
+  const ring = st.ring || 0;   // anneau lumineux : orange qui clignote (attente), puis vert fixe
+  if (ring) { const col = st.ringCol || ORANGE; g.save(); g.shadowBlur = 30 * ring; g.shadowColor = col; g.strokeStyle = col; g.globalAlpha = ring; g.lineWidth = 10; g.beginPath(); g.arc(bx, by, 96, 0, TAU); g.stroke(); g.restore(); }
+  g.fillStyle = lin(0, by - 90, 0, by + 90, [[0, '#2A3038'], [1, '#0E1115']]); g.beginPath(); g.arc(bx, by + 4 * pr, 86 - 3 * pr, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.ellipse(bx - 20, by - 40 + 4 * pr, 44, 18, -0.3, 0, TAU); g.fill();
+  g.save(); g.font = '800 26px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#C9CED4';
+  g.fillText('ENGINE', bx, by - 26 + 4 * pr); g.font = '900 34px Inter, Arial'; g.fillText('START', bx, by + 8 + 4 * pr); g.font = '800 24px Inter, Arial'; g.fillText('STOP', bx, by + 40 + 4 * pr); g.restore();
+  g.restore();
+}
+const BTN = [800, 1290];
+function armTo(x, y, rot, hasFob, led) {           // bras du raton (sweat bleu) qui entre par le bas à droite, la patte tient la clé
+  sleeve([1180, 2050], [x + 40, y + 70], HOOD);
+  if (hasFob) fob(x, y - 6, 1.25, rot, { led });
+  handPaw(x + 18, y + 46, 1.7);
+}
+
+// ---------------------------------------------------------------- P2 / P6 : dehors, le parking souterrain de face
+function garage(lights) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#141A22'], [0.42, '#232B35'], [0.43, '#2A3139'], [1, '#1A1F25']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = '#1B2129'; g.beginPath(); g.moveTo(0, 0); g.lineTo(1080, 0); g.lineTo(760, 520); g.lineTo(320, 520); g.closePath(); g.fill();          // plafond en fuite
+  for (let i = 0; i < 4; i++) { const u = i / 4, y = lerp(60, 470, Math.pow(u, 0.7)), w = lerp(300, 70, Math.pow(u, 0.7));
+    g.strokeStyle = 'rgba(205,235,245,0.9)'; g.lineWidth = lerp(16, 5, u); g.lineCap = 'round'; g.beginPath(); g.moveTo(540 - w, y); g.lineTo(540 + w, y); g.stroke();
+    g.fillStyle = rad(540, y, 4, w * 1.6, [[0, 'rgba(190,225,240,0.10)'], [1, 'rgba(190,225,240,0)']]); g.fillRect(0, y - w, 1080, w * 2); }
+  g.fillStyle = '#323A44'; g.fillRect(320, 520, 440, 300);                                     // mur du fond
+  for (const [x, w] of [[30, 150], [900, 150], [270, 60], [750, 60]]) { rr(x, x < 500 ? (x < 100 ? 0 : 420) : (x > 850 ? 0 : 420), w, x < 100 || x > 850 ? 1300 : 460, 6, '#3E4650');
+    g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(x + w * 0.12, 10, w * 0.12, 1250); }
+  rr(55, 560, 100, 100, 12, '#F2C230'); txt('P2', 105, 612, 52, NAVY, 1, 900);
+  g.fillStyle = '#262C33'; g.beginPath(); g.moveTo(320, 820); g.lineTo(760, 820); g.lineTo(1080, 1100); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.lineTo(0, 1100); g.closePath(); g.fill();   // sol
+  for (let i = 0; i < 140; i++) { const x = rnd(i * 7) * 1080, y = 840 + rnd(i * 3) * 1080; g.fillStyle = `rgba(255,255,255,${0.025 + 0.03 * rnd(i)})`; g.fillRect(x, y, 3, 2); }
+  g.strokeStyle = 'rgba(240,236,224,0.5)'; g.lineWidth = 12; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(540 + sd * 260, 830); g.lineTo(540 + sd * 640, 1920); g.stroke(); }
+  if (lights > 0) { g.save(); g.globalCompositeOperation = 'screen';
+    g.fillStyle = rad(540, 1700, 40, 760, [[0, `rgba(255,244,214,${0.22 * lights})`], [1, 'rgba(255,244,214,0)']]); g.fillRect(0, 1000, 1080, 920); g.restore(); }
+}
+function outside(t, o) {
+  garage(o.lights);
+  const z = o.z || 1;
+  g.save(); g.translate(540, 1100); g.scale(z, z); g.translate(-540, -1050);
+  car(t, { s: 0.98, cx: 540, cy: 1170, lights: o.lights, noHands: false, bob: o.bob || 0, ...o.r, dad: o.dad });   // bob : la caisse vibre au ralenti
+  g.restore();
+  g.fillStyle = `rgba(8,12,22,${0.30 - 0.12 * o.lights})`; g.fillRect(0, 0, 1080, 1920);    // pénombre du parking (moins forte une fois les phares allumés)
+  if (o.lights > 0) { g.save(); g.globalCompositeOperation = 'screen';
+    for (const sd of [-1, 1]) { const hx = 540 + (sd * 300 * 0.98) * z, hy = 1100 + (1170 + 70 * 0.98 - 1050) * z;
+      g.fillStyle = rad(hx, hy, 6, 260 * z, [[0, `rgba(255,252,236,${0.95 * o.lights})`], [0.25, `rgba(255,246,220,${0.45 * o.lights})`], [1, 'rgba(255,246,220,0)']]); g.fillRect(hx - 300, hy - 300, 600, 600);
+      g.strokeStyle = `rgba(255,250,230,${0.22 * o.lights})`; g.lineWidth = 3; for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + 0.3; g.beginPath(); g.moveTo(hx, hy); g.lineTo(hx + Math.cos(a) * 170 * z, hy + Math.sin(a) * 40 * z); g.stroke(); } }
+    g.restore(); }
+}
+
+// ---------------------------------------------------------------- P4 : coupe de la télécommande et antenne du bouton
+function cutaway(t) {
+  const u = t - SS[3];
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0E1621'], [1, '#162232']]); g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(244,241,234,0.05)'; g.lineWidth = 2; for (let x = 0; x <= 1080; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y <= 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  // le bouton START vu de profil, avec la bobine de son antenne
+  const bx = 540, by = 1300;
+  rr(bx - 190, by, 380, 70, 20, '#3A424C'); rr(bx - 130, by - 40, 260, 50, 24, '#1D232A');
+  g.strokeStyle = ORANGE; g.lineWidth = 6; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(bx, by + 30, 150 - i * 22, 16 - i * 2, 0, 0, TAU); g.stroke(); }
+  txt('START BUTTON', bx, by + 130, 40, '#9AA5B1', 1, 800);
+  // la télécommande ouverte : de loin, puis tout contre le bouton
+  const fy = lerp(620, 960, ss(12.95, 13.9, t)), fx = 540;
+  const fs = 3.3;
+  const near = ss(13.6, 13.9, t);
+  // ondes de l'antenne : courte portée (s'éteignent avant d'atteindre la clé tant qu'elle est loin)
+  if (t > 12.8) for (let k = 0; k < 4; k++) { const ph = ((t - 12.8) * 1.4 + k / 4) % 1, r = 60 + ph * 330;
+    g.strokeStyle = `rgba(255,107,26,${0.75 * (1 - ph)})`; g.lineWidth = 7; g.beginPath(); g.ellipse(bx, by - 40, r * 1.25, r * 0.55, 0, Math.PI, TAU); g.stroke(); }
+  g.save(); g.translate(fx, fy); g.scale(fs, fs);
+  shadow(30, 'rgba(0,0,0,0.5)', 0, 10); rr(-58, -100, 116, 200, 42, '#1B2027'); noShadow();
+  g.strokeStyle = '#8D949C'; g.lineWidth = 3; g.beginPath(); g.roundRect(-58, -100, 116, 200, 42); g.stroke();
+  rr(-50, -92, 100, 184, 36, '#0F2A22');                                                      // circuit imprimé
+  g.strokeStyle = 'rgba(120,200,160,0.25)'; g.lineWidth = 1.5; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(-44, -70 + i * 22); g.lineTo(-10, -70 + i * 22); g.lineTo(0, -60 + i * 22); g.lineTo(44, -60 + i * 22); g.stroke(); }
+  // la pile bouton, à plat
+  const dead = ss(10.0, 10.5, t);
+  g.fillStyle = lin(-34, -78, 34, -10, [[0, '#D6DBE0'], [0.5, '#9AA2AB'], [1, '#C3C9CF']]); g.beginPath(); g.arc(0, -44, 34, 0, TAU); g.fill();
+  g.strokeStyle = '#6E767E'; g.lineWidth = 2; g.beginPath(); g.arc(0, -44, 28, 0, TAU); g.stroke();
+  g.fillStyle = '#5C646C'; g.font = '800 12px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('3V', 0, -44);
+  if (dead > 0) { g.globalAlpha = dead; rr(-22, -100 - 2, 44, 16, 4, '#2A3038'); g.fillStyle = '#3A424C'; g.fillRect(-19, -99, 4, 10); g.strokeStyle = '#C9CED4'; g.lineWidth = 1.5; g.strokeRect(-22, -102, 44, 16); g.globalAlpha = 1; }
+  // la puce et sa petite bobine (le transpondeur)
+  const hi = ss(11.45, 11.8, t), lit = near * (0.7 + 0.3 * Math.sin(t * 22));
+  g.strokeStyle = lit > 0.05 ? `rgba(255,${150 + 60 * lit},${80 + 60 * lit},1)` : '#B7832E'; g.lineWidth = 2.6;
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(-38 + i * 4, 20 + i * 4, 76 - i * 8, 56 - i * 8, 8); g.stroke(); }
+  if (lit > 0.05) { g.shadowBlur = 24; g.shadowColor = ORANGE; }
+  rr(-11, 37, 22, 22, 3, lit > 0.05 ? ORANGE : '#222'); noShadow();
+  for (let i = 0; i < 4; i++) { g.fillStyle = '#C9CED4'; g.fillRect(-14, 40 + i * 5, 3, 2); g.fillRect(11, 40 + i * 5, 3, 2); }
+  if (hi > 0 && near < 1) { g.strokeStyle = `rgba(244,241,234,${hi * (0.6 + 0.4 * Math.sin(t * 9))})`; g.lineWidth = 2.5; g.setLineDash([6, 5]); g.beginPath(); g.roundRect(-46, 12, 92, 72, 12); g.stroke(); g.setLineDash([]); }
+  g.restore();
+  // la puce répond : ondes crème qui redescendent vers le bouton
+  if (near > 0.5) for (let k = 0; k < 3; k++) { const ph = ((t - 13.9) * 1.8 + k / 3) % 1;
+    g.strokeStyle = `rgba(244,241,234,${0.8 * (1 - ph)})`; g.lineWidth = 5; g.beginPath(); g.ellipse(fx, fy + 48 * fs + ph * 80, 60 + ph * 120, 14 + ph * 26, 0, 0, Math.PI); g.stroke(); }
+  // étiquettes
+  const a1 = ss(10.05, 10.35, t) * (1 - ss(12.75, 12.95, t)); pill('BATTERY: DEAD', 540, fy - 100 * fs - 70, a1, '#C9CED4');
+  const a2 = ss(11.5, 11.8, t) * (1 - ss(12.75, 12.95, t)); pill('CHIP: NO BATTERY NEEDED', 540, fy + 100 * fs + 70, a2, ORANGE);
+  const a3 = ss(14.0, 14.3, t); pill('THE CAR READS IT  ✓', 540, 330, a3, '#7BE08A');
+  if (u < 0.6) { g.fillStyle = `rgba(0,0,0,${0.5 * (1 - ss(0, 0.6, u))})`; g.fillRect(0, 0, 1080, 1920); }
+}
+
+// ---------------------------------------------------------------- le film
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
+  if (t < SS[1]) {                                             // P1 : START ne répond pas
+    const p1 = ss(T_PRESS1 - 0.18, T_PRESS1, t) * (1 - ss(T_PRESS1 + 0.12, T_PRESS1 + 0.3, t)), p2 = ss(T_PRESS2 - 0.18, T_PRESS2, t) * (1 - ss(T_PRESS2 + 0.12, T_PRESS2 + 0.3, t));
+    const nf = ss(T_PRESS1 + 0.05, T_PRESS1 + 0.2, t);
+    g.save(); cam(lerp(1.08, 1.14, t / SS[1]), 560, 1080);
+    dashboard(t, { ready: 0, notFound: nf, press: Math.max(p1, p2), ring: nf * (Math.sin(t * TAU * 2.2) > 0 ? 1 : 0.2), ringCol: ORANGE });
+    // la patte appuie deux fois (sans clé), puis brandit la clé et la secoue
+    const shake = t > 2.15 ? Math.sin((t - 2.15) * 30) * 0.22 * (1 - ss(2.9, 3.3, t)) : 0;
+    const hx = t < 2.0 ? BTN[0] - 10 : lerp(BTN[0] - 10, 700, ss(2.0, 2.35, t)), hy = t < 2.0 ? curve([[0, 1700], [0.3, BTN[1] - 6 + 30], [0.55, BTN[1] - 6], [0.8, BTN[1] + 30], [1.45, BTN[1] - 6], [1.75, BTN[1] + 30]], t) : lerp(BTN[1] + 30, 1080, ss(2.0, 2.35, t));
+    if (t < 2.0) { sleeve([1180, 2050], [hx + 30, hy + 60], HOOD); handPaw(hx, hy + 20, 1.7); }
+    else armTo(hx, hy, shake, true, 0);
+    g.restore();
+  } else if (t < SS[2]) {                                      // P2 : dehors, parking souterrain ; raton inquiet, papa calme
+    const u = t - SS[1];
+    outside(t, { lights: 0, z: lerp(1.38, 1.46, u / (SS[2] - SS[1])),
+      r: { eyes: 'open', mouth: u < 1.0 ? 'o' : 'grit', worry: 1, lookX: -2 + 6 * Math.sin(u * 5), lookY: 4, headDx: 4 * Math.sin(u * 7) },
+      dad: { eyes: 'open', mouth: 'smile', lookX: ss(0.8, 1.2, u) * 9, brow: 0, tilt: ss(0.8, 1.3, u) * 0.12 } });
+  } else if (t < SS[3]) {                                      // P3 : la clé contre le bouton
+    const touched = ss(T_TOUCH - 0.05, T_TOUCH + 0.1, t);
+    g.save(); cam(lerp(1.14, 1.30, ss(SS[2], T_TOUCH, t)), lerp(560, 740, ss(SS[2], T_TOUCH, t)), lerp(1080, 1220, ss(SS[2], T_TOUCH, t)));
+    dashboard(t, { ready: 0, notFound: 1 - touched, detected: touched, ring: touched ? 1 : (Math.sin(t * TAU * 2.2) > 0 ? 1 : 0.2), ringCol: touched > 0.5 ? '#7BE08A' : ORANGE, joltAt: T_TOUCH });
+    const k = ss(SS[2] + 0.2, T_TOUCH, t);
+    const fx = lerp(980, BTN[0], k), fy = lerp(1720, BTN[1] - 10, k) + jolt(t, T_TOUCH, 6, 40, 12);
+    armTo(fx, fy, lerp(0.5, 0.0, k), true, 0);
+    if (touched > 0) { g.save(); g.globalAlpha = touched * (1 - ss(T_TOUCH + 0.4, T_TOUCH + 1.1, t)); g.strokeStyle = '#7BE08A'; g.lineWidth = 6;
+      const r = 120 + 140 * ss(T_TOUCH, T_TOUCH + 1.1, t); g.beginPath(); g.arc(BTN[0], BTN[1], r, 0, TAU); g.stroke(); g.restore(); }
+    g.restore();
+    pill('HOLD THE KEY TO START', 540, 300, ss(7.3, 7.6, t), CREAM);
+  } else if (t < SS[4]) {                                      // P4 : coupe
+    cutaway(t);
+  } else if (t < SS[5]) {                                      // P5 : frein, appui, READY
+    const pr = ss(T_START - 0.15, T_START, t) * (1 - ss(T_START + 0.15, T_START + 0.35, t));
+    const rd = ss(T_START + 0.1, T_START + 0.9, t);
+    g.save(); cam(lerp(1.24, 1.08, ss(T_START, T_START + 1.2, t)), lerp(700, 560, ss(T_START, T_START + 1.2, t)), lerp(1180, 1080, ss(T_START, T_START + 1.2, t)));
+    dashboard(t, { ready: rd, notFound: 0, detected: 1, press: pr, ring: 1, ringCol: '#7BE08A', joltAt: T_START + 0.12 });
+    armTo(BTN[0], BTN[1] - 10 + 10 * pr, 0, true, 0);
+    g.restore();
+    const a1 = ss(15.35, 15.6, t) * (1 - ss(18.6, 18.9, t)), a2 = ss(16.2, 16.45, t) * (1 - ss(18.6, 18.9, t)), a3 = ss(17.0, 17.2, t) * (1 - ss(18.6, 18.9, t));
+    const row = [[ '1  BRAKE', a1], ['2  KEY ON BUTTON', a2], ['3  PRESS', a3]];
+    row.forEach(([s, a], i) => pill(s, 540, 220 + i * 96, a, i === 2 && t > T_START ? '#7BE08A' : CREAM));
+    if (a1 > 0.01) brakeIcon(540 - 150, 218, 0.9 * a1, CREAM);
+  } else {                                                      // P6 : phares allumés, carton, envoi
+    const u = t - SS[5];
+    outside(t, { lights: 1, z: lerp(1.42, 1.22, ss(0, 1.5, u)) - 0.012 * u, bob: 0.5,
+      r: { eyes: u > 0.9 && u < 1.05 ? 'closed' : 'open', mouth: 'smile', worry: 0, lookX: ss(0.3, 0.8, u) * -9, tilt: -0.05 },
+      dad: { eyes: 'closed', mouth: 'smile', lookX: 9, tilt: 0.12 + 0.04 * Math.sin(u * 3) } });
+    const ca = ss(20.4, 20.9, t);
+    if (ca > 0.01) {
+      g.fillStyle = `rgba(8,12,22,${0.55 * ca})`; g.fillRect(0, 0, 1080, 1920);
+      g.save(); g.globalAlpha = ca; rr(110, 760, 860, 330, 46, 'rgba(14,22,33,0.92)'); g.strokeStyle = ORANGE; g.lineWidth = 5; g.beginPath(); g.roundRect(110, 760, 860, 330, 46); g.stroke(); g.restore();
+      txt('Dead key?', 540, 860, 92, CREAM, ca, 900);
+      txt('Touch it to START.', 540, 990, 84, ORANGE, ss(21.0, 21.4, t), 900);
+    }
+  }
+  if (!MUET) for (const s of SUBS) caption(s[2], t, s[0], s[1], s[3] || 1500);
+};
+window.timeline = () => ({ SS, SUBS, T_PRESS1, T_PRESS2, T_TOUCH, T_START });
+</script></body></html>
