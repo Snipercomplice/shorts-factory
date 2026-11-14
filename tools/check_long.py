@@ -8,7 +8,7 @@ docs/chaine_fr/checkpoints_qualite_2026-11-01.md :
   2.1  ouverture : aucun « bonjour / aujourd'hui / dans cette vidéo » avant 30 s ; conséquence finie avant 15 s,
        promesse avant 30 s ;
   2.2  boucle : ouverte avant 90 s, rappel entre 35 et 65 % de la durée, fermée dans le dernier chapitre ;
-  2.3  6-8 chapitres de 230-470 mots ; question dans les 3 premières phrases (sauf chapitre 1, l'ouverture à froid) ;
+  2.3  6-8 chapitres de 230-470 mots ; question dans les 3 premières phrases ou dans le pont qui les précède (sauf chapitre 1, l'ouverture à froid) ;
        une révélation déclarée ; pont « mais / alors / sauf que / pourtant » en fin de chapitre ; ponts interdits
        (« et puis », « ensuite », « passons à ») ;
   2.4  ≤ 2 nombres par chapitre (hors `nombres_libres` justifiés) ; un nombre sourcé est suivi d'une traduction
@@ -140,8 +140,12 @@ def main(ep_dir):
             say("ALERTE", "2.3", f"{ch['id']} : {n} mots (230 à 470, soit 1 min 30 à 3 min)")
         if not ch.get("titre"):
             say("ALERTE", "2.3", f"{ch['id']} : pas de titre (la question du chapitre, aussi carton et horodatage)")
-        if ci > 0 and not any(p["dit"].rstrip().endswith("?") for p in cp[:3]):
-            say("ALERTE", "2.3", f"{ch['id']} : pas de question dans les 3 premières phrases")
+        # la question peut être posée par le pont qui ferme le chapitre d'avant (14/11, docs/chaine_fr/retention.md :
+        # la reposer en tête de chapitre est une redite qui coûte ~4 s)
+        prev = [p for p in ph if ci > 0 and p["chapitre"] == s["chapitres"][ci - 1]["id"]]
+        pont_q = bool(prev) and prev[-1]["dit"].rstrip().endswith("?")
+        if ci > 0 and not pont_q and not any(p["dit"].rstrip().endswith("?") for p in cp[:3]):
+            say("ALERTE", "2.3", f"{ch['id']} : pas de question dans les 3 premières phrases ni dans le pont d'avant")
         rv = ch.get("revelation")
         if not rv or rv not in keys or keys[rv]["chapitre"] != ch["id"]:
             say("ALERTE", "2.3", f"{ch['id']} : « revelation » absente ou hors du chapitre")

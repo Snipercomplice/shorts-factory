@@ -116,11 +116,13 @@ P("c1p1s6", "pictos", cam("c1p1s6", Z, PUSH(960, 520, 1.05)),
   items=items("c1p1s6", ("loupe", "reconnaître", 1), ("grille", "l'empêcher", 2), ("maison", "chez toi", 3)))
 P("c1p1s7", "pictos", cam("c1p1s7", Z, PUSH(960, 540, 1.04)), title="Bonjour à tous", items=items("c1p1s7", ("maison", None, 1, {"s": 2.0})))
 k = "c1p2s1"
-P(k, "maison", cam(k, (560, 650, 2.0), (960, 520, 1.15), "c1p2s2"), taped=False, gas=[{"at": 0, "v": 0}], boiler=[{"at": 0, "v": 0}])
-P("c1p2s3", "maison", cam("c1p2s3", (1360, 520, 2.4), (1330, 520, 2.1), "c1p2s4"), boiler=[{"at": 0, "v": 0}])
-P("c1p2s5", "maison", cam("c1p2s5", (1185, 430, 2.6), (1185, 430, 2.9)), label={"text": "GRILLE D'AÉRATION", "at": T("c1p2s5", 1), "x": 1185, "y": 375})
+P(k, "maison", cam(k, (560, 650, 2.0), (960, 520, 1.15), "c1p2s2"), taped=True, gas=[{"at": 0, "v": 0}], boiler=[{"at": 0, "v": 0}])
+P("c1p2s3", "maison", cam("c1p2s3", (1360, 520, 2.4), (1330, 520, 2.1), "c1p2s4"), taped=True, boiler=[{"at": 0, "v": 0}])
+# 14/11 rétention : la grille bouchée reste visible (indice planté) mais n'est plus désignée ni commentée ; la réponse
+# tombe en c7p3s4 (zoom « BOUCHÉE »)
+P("c1p2s5", "maison", cam("c1p2s5", (960, 520, 1.0), (1000, 500, 1.12)), taped=True, boiler=[{"at": 0, "v": 0.4}])
 k = "c1p2s6"
-P(k, "maison", cam(k, (1185, 430, 2.9), (1185, 430, 2.6)), tape_at=T(k, 1), boiler=[{"at": 0, "v": 0}, {"at": T(k, 2), "v": 0.4, "dur": 3}])
+P(k, "maison", cam(k, (1250, 480, 1.6), (1150, 490, 1.75)), taped=True, boiler=[{"at": 0, "v": 0.4}, {"at": T(k, 1), "v": 0.5, "dur": 3}])
 k = "c1p2s7"
 P(k, "maison", cam(k, (960, 520, 1.25), (960, 540, 1.0)), taped=True, boiler=[{"at": 0, "v": 0.5}])
 P("c1p3s1", "maison", cam("c1p3s1", (960, 540, 1.0), (960, 540, 1.06)), taped=True, boiler=[{"at": 0, "v": 0.6}],
@@ -171,17 +173,17 @@ P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("cheminee", "feu de bois", 0),
 k = "c2p3s8"
 P(k, "citation", cam(k, Z, PUSH(940, 560, 1.05)), source="Institut royal météorologique de Belgique", quote="On peut parfois soupçonner sa présence en percevant l'odeur d'autres produits de combustion.", sub="« CO : un tueur insidieux dans la maison »", icon="question")
 k = "c2p3s9"
-P(k, "pictos", cam(k, (960, 560, 1.2), (960, 540, 1.0), "c2p3s10"), items=items(k, ("nez", None, 0, {"s": 2.6, "x": 960, "y": 540, "bar_at": T(k, 2)})))
+P(k, "pictos", cam(k, (960, 560, 1.2), (960, 540, 1.0)), items=items(k, ("nez", None, 0, {"s": 2.6, "x": 960, "y": 540, "bar_at": T(k, 2)})))
+k = "c2p3s10"
+P(k, "maison", cam(k, (960, 540, 1.0), (1330, 520, 1.9)), taped=True, boiler=[{"at": 0, "v": 0.5}, {"at": T(k, 2), "v": 0.8, "dur": 2}])
 
 # ================================================================ c3 : la flamme
 k = "c3p1s1"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("chaudiere", None, 0), ("poele", None, 1), ("question", None, 2)))
-k = "c3p1s2"
-P(k, "flamme", cam(k, (960, 560, 0.9), (960, 520, 1.2), "c3p1s3"), show_out=False, show_air=False, labels=[])
-k = "c3p1s4"
-P(k, "flamme", cam(k, (960, 560, 1.0), (960, 520, 1.1), "c3p1s5"), show_o2=True, show_out=False,
+P(k, "flamme", cam(k, (960, 560, 0.9), (960, 520, 1.2), "c3p1s2"), show_out=False, show_air=False, labels=[])
+k = "c3p1s3"
+P(k, "flamme", cam(k, (960, 560, 1.0), (960, 520, 1.1), "c3p1s4"), show_o2=True, show_out=False,
   labels=[{"text": "OXYGÈNE", "at": T(k, 0, 0.3), "x": 420, "y": 470, "color": "o2"}, {"text": "CARBONE", "at": T(k, 1), "x": 1380, "y": 720}])
-k = "c3p1s6"
+k = "c3p1s5"
 P(k, "molecules", cam(k, Z, PUSH()), mode="co2", join_at=T(k, 0, 0.2), label_at=T(k, 0, 0.6))
 k = "c3p2s1"
 P(k, "flamme", cam(k, (960, 560, 1.0), (960, 540, 1.15)), air=[{"at": 0, "v": 0}, {"at": T(k, 0), "v": 0.8, "dur": 2}], show_air=True)
@@ -212,11 +214,11 @@ P(k, "maison", cam(k, (960, 560, 1.15), (960, 540, 1.0)), at=T(k, 1), taped=True
 k = "c3p3s8"
 P(k, "flamme", cam(k, (960, 520, 1.0), (960, 540, 1.2)), show_o2=True, labels=[{"text": "L'AIR", "at": T(k, 2), "x": 420, "y": 470, "color": "o2", "size": 70}])
 k = "c3p3s9"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("question", None, 0), ("personne", None, 1), ("coeur", None, 2, {"pulse_at": T(k, 2)})))
+P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("chaudiere", "pendant des heures", 0), ("famille", None, 2), ("question", None, 3, {"pulse_at": T(k, 3, 0.4)})))
 
 # ================================================================ c4 : le sang
 k = "c4p1s1"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("personne", None, 0), ("poumons", None, 1, {"pulse_at": T(k, 1)}), ("question", None, 2)))
+P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("personne", None, 0), ("poumons", None, 2, {"pulse_at": T(k, 2)})))
 k = "c4p1s2"
 P(k, "sang", cam(k, (500, 450, 1.3), (960, 600, 1.0), "c4p1s3"))
 k = "c4p1s4"
@@ -324,7 +326,9 @@ P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("maison", "chez soi", 1, {"s":
 
 # ================================================================ c6 : ce qui protège
 k = "c6p1s1"
-P(k, "maison", cam(k, (960, 540, 1.0), (960, 560, 1.1), "c6p1s2"), night=False, taped=False)
+P(k, "maison", cam(k, (960, 540, 1.0), (960, 560, 1.1)), night=False, taped=False)
+k = "c6p1s2"
+P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("detecteur", "un détecteur ?", 0), ("document", "le communiqué officiel", 1), ("question", None, 2, {"pulse_at": T(k, 2, 0.4)})))
 k = "c6p1s3"
 P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("calendrier", "une fois par an", 1, {"s": 2.0})))
 k = "c6p1s4"
