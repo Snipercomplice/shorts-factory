@@ -14,11 +14,12 @@ const TAU = Math.PI * 2;
 const MUET = /muet/.test(location.search);
 // P1 pompe : déclic puis le raton arrondit à 40,00 · P2 coupe : réservoir, vapeurs → cartouche de charbon, déclic, essence liquide qui noie le charbon
 // P3 de face sur la route : le voyant moteur s'allume · P4 la pompe, plein suivant : déclic, il lâche ; papa approuve ; carton centré
-const SS = [0, 4.85, 16.0, 19.0, 24.5];
+const SS = [0, 4.85, 16.0, 19.0, 26.3];
 window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = SS.slice(1, -1);
 const SUBS = [[4.9, 7.35, ['Filling up pushes fuel vapor', 'out of your tank,']], [7.45, 9.5, ['into a charcoal canister.']],
   [9.67, 12.15, ['The click means the gas', 'just reached the nozzle.']], [12.25, 15.95, ['Keep squeezing, and liquid gas', 'can soak that charcoal.']],
-  [16.15, 18.85, ['And that can turn on', 'your check engine light.']], [19.32, 21.8, ["Dad's rule:", "when it clicks, it's full."]]];
+  [16.15, 18.85, ['And that can turn on', 'your check engine light.']], [19.32, 21.8, ["Dad's rule:", "when it clicks, it's full."]],
+  [22.6, 25.45, ['Now send this to someone', 'who always rounds up.']]];   // phrase d'envoi, prise séparée (voix/envoi/), posée à 22,35 par son.py
 const HZ = 800;
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;

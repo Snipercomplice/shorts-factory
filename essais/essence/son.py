@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Bande-son du Reel « s'arrêter au déclic de la pompe » (24,5 s). Enregistrements réels Mixkit seulement : station (circulation légère),
+"""Bande-son du Reel « s'arrêter au déclic de la pompe » (26,3 s). Enregistrements réels Mixkit seulement : station (circulation légère),
 essence qui coule (eau versée dans une cuve, filtrée grave), déclic métallique du pistolet, roulement sur la route ; « Possible Dreams »
-(Mixkit n° 599) tout du long, qui s'ouvre sur le carton (h 14/11 01:03 : « a little song all along, a little more pure FX (soft) »).
+« Vastness » (Mixkit n° 292, nappes d'ambiance) tout du long, sans envolée finale (h 14/11 15:12 : « musique d'ambiance, pas un truc d'ascenseur »).
 
   python3 essais/essence/son.py sortie.wav [--voix essais/essence/voix/voix.mp3]
   ffmpeg -i image.mp4 -i sortie.wav -c:v copy -c:a aac -b:a 192k -shortest film.mp4
 
 Sources hors dépôt (licence Mixkit lue le 12/11, MANIFEST dans /mnt/project-files/son/essence/) : essence/src/3140 (« Long giant water pour
 into vat »), 2858 (« Gear metallic lock sound »), 2857 (« Gear fast lock tap »), pack_v2 369 (circulation), 175 (balayage), pneus/src/1621
-(roulement), jasmin/musique/599.mp3.
+(roulement), essence/musique/292.mp3.
 Repères (= SS et SUBS de film.html) : P1 0-4,85 pompe, déclic 0,9, trois serrages 1,5 / 2,3 / 3,1 ; P2 4,85-16 coupe, déclic 9,7,
-serrages 12,3 / 13,0 / 13,7 ; P3 16-19 route, voyant 17,55 ; P4 19-24,5 pompe, déclic 20,3, carton 21,9.
+serrages 12,3 / 13,0 / 13,7 ; P3 16-19 route, voyant 17,55 ; P4 19-26,3 pompe, déclic 20,3, carton 21,9, phrase d'envoi 22,35.
 """
 import subprocess, sys
 import numpy as np
 
-SR, DUR = 48000, 24.5
+SR, DUR = 48000, 26.3
+ENVOI = 22.35                                    # prise séparée de la phrase d'envoi (h 14/11 : finir par « send this to someone… »)
 N = int(SR * DUR); T = np.arange(N) / SR
 S = "/mnt/project-files/son"
 PN = f"{S}/pneus/src"
@@ -70,7 +71,7 @@ def main():
 
     # 1. la station : circulation légère au loin (369), plans à la pompe seulement
     st = lire(PV + "/369_amb_city_light_traffic.wav"); st = bande(boucle(st, 0.5, min(20.0, len(st) / SR - 0.5), 0.8), 80, 9000); st /= rms(st)
-    amb += st * courbe([(0, -27), (4.75, -27), (4.9, -80), (18.9, -80), (19.05, -28), (24.5, -32)])[:, None]
+    amb += st * courbe([(0, -27), (4.75, -27), (4.9, -80), (18.9, -80), (19.05, -28), (21.9, -27), (26.3, -27)])[:, None]
     # 2. route (1621) sous le plan de face
     rd = lire(f"{PN}/1621.wav"); rd = bande(boucle(rd, 0.4, 9.0, 0.5), 60, 5000); rd /= rms(rd)
     amb += rd * courbe([(0, -80), (15.9, -80), (16.05, -24), (18.9, -26), (19.0, -80)])[:, None]
@@ -92,13 +93,15 @@ def main():
     tr = lire(PV + "/175_trans_short_sweep.wav"); tr = bande(tr, 200, 8000); tr /= np.abs(tr).max()
     for at in (4.85, 16.0, 19.0): poser(fx, tr, at - 0.18, 0.0, None, -24, fi=0.02, fo=0.2)
 
-    # 6. musique tout du long, la phrase qui s'ouvre (22,4 s de la source) sur le carton (21,9 s du film)
-    mu = lire(f"{S}/jasmin/musique/599.mp3"); off = int((22.4 - 21.9) * SR)
-    m = mu[off:off + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m[int(21.9 * SR):]) or 1
-    amb += m * courbe([(0, -34), (0.5, -25), (21.5, -24), (21.9, -23), (22.3, -19), (23.8, -19), (24.5, -45)])[:, None]
+    # 6. musique d'ambiance tout du long (h 14/11 15:12 : « une musique d'ambiance, pas un truc d'ascenseur ») : « Vastness »
+    #    (Mixkit n° 292, nappes sans rythme), niveau constant, aucune envolée sur le carton (leçon du Reel buée : la fin = sons réels)
+    mu = lire(f"{S}/essence/musique/292.mp3"); off = int(20.0 * SR)
+    m = mu[off:off + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m) or 1
+    amb += m * courbe([(0, -42), (0.6, -31), (25.4, -31), (26.3, -60)])[:, None]
 
     # 7. voix posée telle quelle (repères = SUBS) ; ambiance et musique −9 dB sous la voix, bruitages −4 dB
     vx = lire(voixf, mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))
+    ev = lire("essais/essence/voix/envoi/voix.mp3", mono=True); i0 = int(ENVOI * SR); vx[i0:i0 + len(ev)] += ev[:N - i0]   # « Now send this to someone… »
     env = np.convolve(np.abs(vx) > 0.01, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same"); env = np.clip(env * 4, 0, 1)
     env = np.convolve(env, np.ones(int(0.15 * SR)) / int(0.15 * SR), "same")
     amb *= (1 - env * (1 - db(-9)))[:, None]
@@ -107,7 +110,7 @@ def main():
     mix = amb + fx + voixm
 
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
-    for nom, a0, a1 in [("P1 coule", 0.0, 0.85), ("P1 déclic", 0.88, 1.05), ("P1 serrages", 1.5, 3.5), ("P2 coule", 5, 9.6), ("P2 déclic", 9.68, 9.85), ("P3 route", 16, 19), ("P4 déclic", 20.28, 20.45), ("P4 carton", 22.3, 24.0)]:
+    for nom, a0, a1 in [("P1 coule", 0.0, 0.85), ("P1 déclic", 0.88, 1.05), ("P1 serrages", 1.5, 3.5), ("P2 coule", 5, 9.6), ("P2 déclic", 9.68, 9.85), ("P3 route", 16, 19), ("P4 déclic", 20.28, 20.45), ("P4 carton", 22.3, 26.0)]:
         i, j = int(a0 * SR), int(a1 * SR)
         print(f"  {nom:12s} bruitages {20 * np.log10(rms(fx[i:j]) / vref + 1e-9):6.1f} dB · ambiance+musique {20 * np.log10(rms(amb[i:j]) / vref + 1e-9):6.1f} dB")
 

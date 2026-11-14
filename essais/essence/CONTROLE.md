@@ -13,3 +13,8 @@
 - Le bras du raton est une manche simple ; la patte relâchée en P4 reste posée devant le torse.
 - La coupe simplifie : un seul conduit réservoir → cartouche, pas de vanne d'aération ni de purge vers le moteur.
 - Le compteur de la pompe est petit dans le cadre (lisible au téléphone, à confirmer par h).
+
+# Essence_voix_v2.mp4 (14/11 15:30, h : « il faut une musique d'ambiance pas un truc d'ascenseur »)
+- Musique : « Vastness » (Mixkit 292, nappes sans rythme) à la place de 599, niveau constant (−31 dB avant ducking, ≈ −23 dB de la voix dans la coupe), aucune envolée sur le carton (leçon du Reel buée). Choisie par écoute Gemini de 5 extraits (seule classée « ambiance atmosphérique », les autres « ascenseur / corporate »).
+- Phrase d'envoi ajoutée (règle de h dans le fil buée) : « Now send this to someone who always rounds up. », prise Kore séparée posée à 22,35 s, sous-titrée ; film allongé à 26,3 s (P4 tenu).
+- −14,5 LUFS, crête −1,9 dBFS. Écoute Gemini : ambiance atmosphérique, audible sans gêner la voix, dernière phrase intelligible.
