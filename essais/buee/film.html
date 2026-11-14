@@ -10,13 +10,13 @@
 <script>
 const cv = document.getElementById('c'); let g = cv.getContext('2d');
 const TAU = Math.PI * 2;
-// P1 0-4,0 la buée gagne (face) · P2 4,0-9,2 tableau de bord, la patte de papa · P3 9,2-19,4 coupe · P4 19,4-24,6 la vitre se dégage + carton
-const SS = [0, 4.0, 9.2, 19.4, 24.6];
+// P1 0-4,0 la buée gagne (face) · P2 4,0-9,2 tableau de bord, la patte de papa · P3 9,2-19,4 coupe · P4 19,4-28,0 la vitre se dégage + carton, puis l'appel au partage (h 14/11 13:13)
+const SS = [0, 4.0, 9.2, 19.4, 28.0];
 window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = SS.slice(1, -1);
 // sous-titres (temps film), en bas ; pas sur l'accroche ni sur le carton final, déjà écrits à l'image
 const SUBS = [[4.3, 5.95, ['Turn recirculation off.']], [6.4, 8.95, ['Then turn the A/C on,', 'with warm air.']],
   [9.5, 12.55, ['Fog is your breath, turning', 'to drops on cold glass.']], [13.0, 15.8, ["The A/C's cold coil", 'pulls that water out.']],
-  [16.2, 19.3, ['The heater warms that dry air,', 'and it drinks the fog.']]];
+  [16.2, 19.3, ['The heater warms that dry air,', 'and it drinks the fog.']], [23.3, 27.6, ['Now send this to someone whose', 'windshield is always foggy.']]];
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -462,7 +462,7 @@ function drawS(i, k, t) {
     const pull = ss(0, 2.6, k), clr = ss(0.1, 2.3, k);
     const fogFn = () => fogOn({ amt: 0.95, clear: clr, y0: -92, y1: -300 }, WS(), [-350, -330, 700, 260]);
     frontShot(t, { z: lerp(1.75, 1.5, pull), cxc: lerp(600, 540, pull), cyc: lerp(920, 880, pull), cx: 540, cy: 1180, s: 1.08, belt: { mode: 'on' }, fogFn,
-      eyes: (k > 3.4 && k < 3.52) ? 'closed' : 'open', mouth: clr > 0.6 ? 'smile' : 'flat', ears: -0.1, brow: 0.5 * (1 - ss(0.8, 1.6, k)), eyeW: 1 + 0.12 * ss(0.9, 1.4, k), lookX: k > 1.4 && k < 2.6 ? -10 : 0,
+      eyes: ((k > 3.4 && k < 3.52) || (k > 6.3 && k < 6.42)) ? 'closed' : 'open', mouth: clr > 0.6 ? 'smile' : 'flat', ears: -0.1, brow: 0.5 * (1 - ss(0.8, 1.6, k)), eyeW: 1 + 0.12 * ss(0.9, 1.4, k), lookX: (k > 1.4 && k < 2.6) || (k > 4.2 && k < 5.6) ? -10 : 0,
       dad: { eyes: k > 1.9 && k < 2.9 ? 'closed' : 'open', mouth: 'smile', lookX: 10, ears: 0, headDy: 8 * Math.sin(Math.PI * cl((k - 1.9) / 0.4)) + 8 * Math.sin(Math.PI * cl((k - 2.4) / 0.4)) } });
     const c0 = 0.6; if (k > c0) { const a = ss(c0, c0 + 0.4, k); g.fillStyle = `rgba(14,22,33,${0.78 * a})`; g.fillRect(0, 690, 1080, 250); txt('A/C on. Recirc off.', 540, 770, 64, CREAM, a); txt('Yes, even in winter.', 540, 860, 60, ORANGE, a); }
   }

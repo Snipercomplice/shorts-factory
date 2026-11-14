@@ -18,3 +18,7 @@
 - Musique 599 coupée sur le dernier plan (fondu 18,6 → 19,4 s) : la fin n'a plus que des sons réels.
 - Fin : ventilateur 1833 remonté (≈ −22 dB avant ducking), moteur au ralenti dehors (−27 dB), souffle 166 plus présent quand la buée se retire.
 - −14,2 LUFS, crête −2,9 dBFS après AAC. Non entendu par Claude : l'oreille de h tranche.
+
+# Buee_voix_v3.mp4 (14/11 13:15, h « TOP!! lesgo » + « à la fin elle doit dire send this to someone… »)
+- Phrase ajoutée (prise Kore séparée collée à voix.mp3) : « Now send this to someone whose windshield is always foggy. » à 23,3 s, sous-titrée en bas ; P4 allongé à 28,0 s (deuxième clignement, le raton regarde papa).
+- −14,2 LUFS, crête −2,9 dBFS. Exports `tmp/export-en_ep39_defog` (export.sh).
