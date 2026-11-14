@@ -9,5 +9,7 @@ Musique, bruitages, mixage. Règle : Mixkit ou CC0 seulement, aucun crédit. [�
 | [SCENES.md §3](../studio/flat2d/SCENES.md) | les 10 musiques Mixkit utilisables et leur pic (`peak_in_file`) |
 | [README : licences](../README.md#licences-des-briques) | licence de chaque pack ; MacLeod (CC BY) refusé par le lint depuis le 30/10 |
 | `tools/mix.py`, `studio/produce.sh` | mixage et rendu son (−14 LUFS) ; usage en tête de fichier |
+| [son/retro/MANIFEST.md](/mnt/project-files/son/retro/MANIFEST.md) | sons Mixkit du Reel rétroviseur (14/11) : licences, fichiers d'origine, usages |
+| [son/essence/MANIFEST.md](/mnt/project-files/son/essence/MANIFEST.md) | sons Mixkit du Reel « déclic de la pompe » (14/11) : essence qui coule, déclic, licences |
 
 Règles de son du brief : musique qui monte, silence avant le chiffre, souffle sur les coupes (brief §5).
