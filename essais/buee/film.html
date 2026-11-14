@@ -1,0 +1,485 @@
+<!doctype html>
+<!-- Reel auto « pare-brise embué » (astuce de papa : la clim allumée, même en hiver, et le recyclage coupé) : DESSIN DE PRODUCTION (skill film-canvas).
+     Film dessiné au niveau final, calé sur la voix (voix/script.json, voix/poser.py). Voiture, raton et papa repris de essais/retro/film.html (même série).
+     Faits : manuel Mazda CX-5 2020 « Windshield Defrosting and Defogging » (A/C = chauffage déshumidifié ; air extérieur imposé ; jamais en position froide),
+     manuel Hyundai (le dégivrage allume l'A/C et l'air extérieur), manuel Kia (chauffage en recyclage prolongé : buée sur le pare-brise et les vitres).
+     Rendu : node tools/rendu_html.mjs essais/buee/film.html sortie.mp4 --fps 30
+     Images : node tools/rendu_html.mjs essais/buee/film.html x --frames 1,6,12,21 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const cv = document.getElementById('c'); let g = cv.getContext('2d');
+const TAU = Math.PI * 2;
+// P1 0-4,0 la buée gagne (face) · P2 4,0-9,2 tableau de bord, la patte de papa · P3 9,2-19,4 coupe · P4 19,4-28,0 la vitre se dégage + carton, puis l'appel au partage (h 14/11 13:13)
+const SS = [0, 4.0, 9.2, 19.4, 28.0];
+window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = SS.slice(1, -1);
+// sous-titres (temps film), en bas ; pas sur l'accroche ni sur le carton final, déjà écrits à l'image
+const SUBS = [[4.3, 5.95, ['Turn recirculation off.']], [6.4, 8.95, ['Then turn the A/C on,', 'with warm air.']],
+  [9.5, 12.55, ['Fog is your breath, turning', 'to drops on cold glass.']], [13.0, 15.8, ["The A/C's cold coil", 'pulls that water out.']],
+  [16.2, 19.3, ['The heater warms that dry air,', 'and it drinks the fog.']], [23.3, 27.6, ['Now send this to someone whose', 'windshield is always foggy.']]];
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const curve = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], ss(pts[i - 1][0], pts[i][0], x)); return pts[pts.length - 1][1]; };
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const jolt = (t, t0, amp = 1, f = 38, d = 9) => t < t0 ? 0 : amp * Math.exp(-(t - t0) * d) * Math.sin((t - t0) * f);   // ressort amorti après un choc
+
+const NAVY = '#0E1621', ORANGE = '#FF6B1A', CREAM = '#F4F1EA';
+const FUR = '#8E939C', FUR_D = '#6E737C', FUR_L = '#C4C8CE', MASK = '#25282E';
+const STRAP = '#5E646D', STRAP_L = '#8F959D';
+
+function lin(x0, y0, x1, y1, stops) { const gr = g.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, c]) => gr.addColorStop(o, c)); return gr; }
+function rad(x, y, r0, r1, stops) { const gr = g.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(([o, c]) => gr.addColorStop(o, c)); return gr; }
+function rr(x, y, w, h, r, fill) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); }
+function shadow(blur, col = 'rgba(0,0,0,0.35)', dx = 0, dy = 0) { g.shadowBlur = blur; g.shadowColor = col; g.shadowOffsetX = dx; g.shadowOffsetY = dy; }
+function noShadow() { g.shadowBlur = 0; g.shadowColor = 'transparent'; g.shadowOffsetX = 0; g.shadowOffsetY = 0; }
+function txt(s, x, y, size, col = CREAM, al = 1, weight = 800) {
+  g.save(); g.globalAlpha = al; g.font = `${weight} ${size}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineWidth = size * 0.16; g.strokeStyle = NAVY; g.lineJoin = 'round'; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore();
+}
+function label(s, y, a) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.font = '800 46px Inter, Arial, sans-serif'; const w = g.measureText(s).width + 70; rr(540 - w / 2, y - 40, w, 80, 40, 'rgba(14,22,33,0.82)'); g.restore(); txt(s, 540, y + 2, 46, CREAM, a); }
+const HZ = 800;
+function offscreen(draw, blur = 0) { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d'); const keep = g; draw(x); if (!blur) return c;
+  const d = document.createElement('canvas'); d.width = 1080; d.height = 1920; const y = d.getContext('2d'); y.filter = `blur(${blur}px)`; y.drawImage(c, 0, 0); return d; }
+function ridgeOn(x, y, amp, seed, col, step = 14) {
+  x.fillStyle = col; x.beginPath(); x.moveTo(-20, 1920);
+  for (let px = -20; px <= 1100; px += step) x.lineTo(px, y - amp * (0.55 * Math.sin(px * 0.006 + seed) + 0.3 * Math.sin(px * 0.017 + seed * 2.1) + 0.15 * Math.sin(px * 0.041 + seed * 3.7)));
+  x.lineTo(1100, 1920); x.fill();
+}
+function canopyOn(x, cx, by, w, h, dark, mid, light, seed) {     // houppier organique : grappes de disques, ombre en bas, lumière en haut à gauche
+  for (let i = 0; i < 26; i++) { const a = rnd(seed + i) * TAU, r = Math.sqrt(rnd(seed + i * 3)) ; const px = cx + Math.cos(a) * r * w * 0.5, py = by - h * 0.5 + Math.sin(a) * r * h * 0.45;
+    x.fillStyle = py > by - h * 0.45 ? dark : mid; x.beginPath(); x.arc(px, py, (0.16 + 0.12 * rnd(seed + i * 7)) * w, 0, TAU); x.fill(); }
+  for (let i = 0; i < 9; i++) { const px = cx - w * 0.22 + w * 0.3 * rnd(seed + i * 11), py = by - h * 0.78 + h * 0.3 * rnd(seed + i * 13);
+    x.fillStyle = light; x.beginPath(); x.arc(px, py, (0.08 + 0.07 * rnd(seed + i * 5)) * w, 0, TAU); x.fill(); }
+}
+const VP = [540, HZ - 8];
+const ROAD_TOP = HZ + 22;                          // la route passe une légère bosse : on ne la voit pas filer jusqu'à l'horizon
+const roadX = (sx, y) => { const u = cl((y - VP[1]) / (1920 - VP[1])); return VP[0] + sx * 1500 * u; };
+function road(scroll) {
+  const wB = 1500;                                   // demi-largeur au bas de l'image
+  const X = (sx, y) => roadX(sx, y);
+  g.fillStyle = lin(0, HZ, 0, 1920, [[0, '#A39E95'], [0.3, '#7F7C78'], [1, '#55565A']]);
+  g.beginPath(); g.moveTo(X(-0.55, ROAD_TOP), ROAD_TOP); g.quadraticCurveTo(540, ROAD_TOP - 10, X(0.55, ROAD_TOP), ROAD_TOP); g.lineTo(X(0.55, 1920), 1920); g.lineTo(X(-0.55, 1920), 1920); g.fill();
+  for (let i = 0; i < 300; i++) { const y = HZ + (1920 - HZ) * Math.pow(rnd(i * 5), 1.5), sx = (rnd(i * 3) - 0.5) * 1.05; g.fillStyle = `rgba(255,255,255,${0.03 + 0.05 * rnd(i)})`; g.fillRect(X(sx, y), y, 2 + 3 * rnd(i) * (y - HZ) / 1100, 2); }
+  g.strokeStyle = 'rgba(240,236,224,0.85)';
+  for (const sx of [-0.5, 0.5]) { g.beginPath(); g.moveTo(X(sx, ROAD_TOP + 2), ROAD_TOP + 2); g.lineTo(X(sx, 1920), 1920); g.lineWidth = 10; g.stroke(); }
+  // tirets centraux : profondeur z (1 = bas de l'image), y = VP + (1920-VP)/z
+  for (let i = 0; i < 14; i++) {
+    const z0 = 1 + ((i * 2.2 + scroll) % 30.8), z1 = z0 + 1.1;
+    const y0 = VP[1] + (1920 - VP[1]) / z0, y1 = Math.max(ROAD_TOP + 3, VP[1] + (1920 - VP[1]) / z1); if (y0 < ROAD_TOP + 4) continue;
+    const w0 = 0.012 * wB / z0 * 1.2, w1 = 0.012 * wB / z1 * 1.2;
+    const c0 = roadX(0, y0), c1 = roadX(0, y1);
+    g.fillStyle = '#F2D36B'; g.beginPath(); g.moveTo(c0 - w0, y0); g.lineTo(c0 + w0, y0); g.lineTo(c1 + w1, y1); g.lineTo(c1 - w1, y1); g.fill();
+  }
+}
+function car(t, o) {
+  const bob = (o.bob || 0) * Math.sin(t * 11) * 3 + (o.dip || 0);
+  g.save(); g.translate(o.cx || 540, (o.cy || 1180) + bob); g.scale(o.s, o.s);
+  g.fillStyle = rad(0, 345 - bob, 40, 520, [[0, 'rgba(0,0,0,0.45)'], [1, 'rgba(0,0,0,0)']]); g.beginPath(); g.ellipse(0, 345 - bob, 520, 70, 0, 0, TAU); g.fill();
+  for (const sd of [-1, 1]) { rr(sd * 345 - 60, 220 - bob, 120, 140, 26, lin(0, 220, 0, 360, [[0, '#2A2A2C'], [1, '#111']])); g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(sd * 345 - 48, 236 - bob, 14, 110); }
+  g.save(); g.translate(0, o.pitch || 0);           // la caisse plonge au freinage, les roues restent au sol
+  g.beginPath(); g.moveTo(-430, 30); g.quadraticCurveTo(-440, 270, -400, 300); g.lineTo(400, 300); g.quadraticCurveTo(440, 270, 430, 30); g.closePath();
+  g.fillStyle = lin(-440, 0, 440, 0, [[0, '#CFC8B8'], [0.18, '#F3EEE2'], [0.5, '#FBF8F0'], [0.82, '#F3EEE2'], [1, '#C8C1B1']]); g.fill();
+  g.beginPath(); g.moveTo(-330, -70); g.lineTo(330, -70); g.quadraticCurveTo(420, -20, 432, 40); g.lineTo(-432, 40); g.quadraticCurveTo(-420, -20, -330, -70); g.closePath();
+  g.fillStyle = lin(0, -70, 0, 40, [[0, '#FFFDF7'], [1, '#E9E3D5']]); g.fill();
+  g.fillStyle = 'rgba(255,214,160,0.18)'; g.fill();                                                  // reflet chaud du matin sur le capot
+  g.strokeStyle = 'rgba(160,150,130,0.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-120, -60); g.quadraticCurveTo(-140, 0, -170, 36); g.moveTo(120, -60); g.quadraticCurveTo(140, 0, 170, 36); g.stroke();
+  g.beginPath(); g.moveTo(-262, -300); g.quadraticCurveTo(0, -330, 262, -300); g.lineTo(312, -80); g.lineTo(-312, -80); g.closePath();
+  g.fillStyle = '#EDE7DA'; g.fill();
+  for (const sd of [-1, 1]) { g.save(); g.translate(sd * 335, -110); g.rotate(sd * 0.15); rr(-40, -26, 80, 52, 18, '#E2DBCC'); rr(sd > 0 ? -2 : -36, -20, 38, 40, 12, '#3B4A57'); g.restore(); }
+  const ws = new Path2D(); ws.moveTo(-248, -288); ws.quadraticCurveTo(0, -314, 248, -288); ws.lineTo(296, -92); ws.lineTo(-296, -92); ws.closePath();
+  g.fillStyle = lin(0, -310, 0, -92, [[0, '#33465A'], [1, '#1A2532']]); g.fill(ws);
+  g.save(); g.clip(ws);
+  if (o.dad) raccoon(t, { ...o.dad, baseX: -140, isDad: true }); else rr(-200, -250, 110, 90, 30, '#2A3644');   // papa sur le siège passager
+  g.fillStyle = '#26313D'; g.fillRect(222, -300, 80, 220);                    // montant de porte côté conducteur (là d'où sort la ceinture)
+  rr(222, -266, 34, 40, 10, '#6A7280');                                       // boucle de renvoi (D-ring)
+  raccoon(t, o);
+  belt(o);
+  g.strokeStyle = '#11161C'; g.lineWidth = 16; g.beginPath(); g.ellipse(130, -60 + (o.wheelDy || 0), 105, 40, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();   // volant
+  if (!o.noHands) for (const sd of [-1, 1]) { g.fillStyle = FUR_D; g.beginPath(); g.ellipse(130 + sd * 92, -88 + (o.wheelDy || 0), 22, 16, sd * 0.4, 0, TAU); g.fill(); }
+  rr(-56, -296, 112, 30, 10, '#1E2630');                                      // rétroviseur intérieur
+  if (o.paw) paw(o.paw.x, o.paw.y, o.paw.from);
+  if (o.fogFn) o.fogFn();
+  g.fillStyle = 'rgba(255,255,255,0.16)'; g.beginPath(); g.moveTo(-210, -300); g.lineTo(-140, -300); g.lineTo(-250, -92); g.lineTo(-320, -92); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(-90, -300); g.lineTo(-60, -300); g.lineTo(-150, -92); g.lineTo(-180, -92); g.fill();
+  g.fillStyle = 'rgba(255,226,180,0.10)'; g.fill(ws);                         // le matin dans la vitre
+  g.restore();
+  g.strokeStyle = '#D6CFC0'; g.lineWidth = 10; g.stroke(ws);
+  for (const sd of [-1, 1]) {
+    g.save(); g.translate(sd * 300, 70);
+    g.beginPath(); g.moveTo(-95, -30); g.quadraticCurveTo(0, -55, 95, -30); g.quadraticCurveTo(100, 30, 60, 40); g.lineTo(-60, 40); g.quadraticCurveTo(-100, 30, -95, -30);
+    g.fillStyle = '#B9C3CC'; g.fill(); g.fillStyle = rad(sd * -20, 0, 4, 80, [[0, '#FFFFFF'], [0.5, '#F2F6FA'], [1, '#9AA7B3']]); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.ellipse(sd * -30, -6, 26, 18, 0, 0, TAU); g.fill();
+    if (o.lights) { g.fillStyle = rad(sd * -20, 0, 10, 160, [[0, `rgba(255,250,225,${0.55 * o.lights})`], [1, 'rgba(255,250,225,0)']]); g.fillRect(-200, -160, 400, 320); }
+    g.restore();
+  }
+  g.beginPath(); g.moveTo(-180, 50); g.lineTo(180, 50); g.quadraticCurveTo(200, 120, 160, 150); g.lineTo(-160, 150); g.quadraticCurveTo(-200, 120, -180, 50);
+  g.fillStyle = lin(0, 50, 0, 150, [[0, '#3A4049'], [1, '#1C2026']]); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-165, 68 + i * 18); g.lineTo(165, 68 + i * 18); g.stroke(); }
+  g.beginPath(); g.moveTo(-420, 180); g.quadraticCurveTo(0, 168, 420, 180); g.lineTo(410, 260); g.quadraticCurveTo(0, 276, -410, 260); g.closePath();
+  g.fillStyle = lin(0, 170, 0, 270, [[0, '#F6F2E8'], [1, '#D3CCBC']]); g.fill();
+  rr(-90, 196, 180, 58, 8, '#FAFAF7'); g.strokeStyle = '#9BA3AB'; g.lineWidth = 3; g.strokeRect(-84, 202, 168, 46);
+  for (const sd of [-1, 1]) { g.fillStyle = '#2B3036'; g.beginPath(); g.ellipse(sd * 300, 222, 46, 18, 0, 0, TAU); g.fill(); }
+  g.restore();
+  g.restore();
+}
+// la ceinture : du renvoi (montant, à droite de l'image = épaule gauche du conducteur) jusqu'à la patte ou en travers du torse
+const D_RING = [238, -246];
+function belt(o) {
+  const b = o.belt; if (!b) return;
+  const hx = 130 + (o.headDx || 0), hy = -175 + (o.headDy || 0);
+  let pts;
+  if (b.mode === 'hang') pts = [D_RING, [250, -150], [254, -80]];
+  else if (b.mode === 'pull') pts = [D_RING, [lerp(250, b.x, 0.35), lerp(-200, b.y, 0.35)], [b.x, b.y]];
+  else { const sh = [hx + 74, hy + 72]; pts = [D_RING, sh, [hx - 30, hy + 140], [hx - 120, hy + 210]]; }    // bouclée : passe sur l'épaule, descend en travers du torse
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'butt';
+  const path = () => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); if (pts.length === 3) g.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); else { g.lineTo(pts[1][0], pts[1][1]); g.quadraticCurveTo(pts[2][0], pts[2][1], pts[3][0], pts[3][1]); } };
+  shadow(8, 'rgba(0,0,0,0.45)', -3, 4); g.strokeStyle = STRAP; g.lineWidth = 36; path(); g.stroke(); noShadow();
+  g.strokeStyle = STRAP_L; g.lineWidth = 27; path(); g.stroke();
+  g.setLineDash([7, 9]); g.lineDashOffset = -(b.slide || 0); g.strokeStyle = 'rgba(30,33,38,0.7)'; g.lineWidth = 2; g.save(); g.translate(0, 0); path(); g.stroke(); g.restore(); g.setLineDash([]);   // couture qui glisse avec la sangle
+  if (b.taut) { g.strokeStyle = `rgba(255,214,170,${0.55 * b.taut})`; g.lineWidth = 4; path(); g.stroke(); }    // sangle tendue : un liseré de lumière
+  g.restore();
+}
+// patte du raton (vue de face) : avant-bras qui part du bas du cadre, main sombre qui tient la sangle
+function paw(x, y, from = [40, -20]) {
+  g.save(); g.translate(x, y); g.scale(1.35, 1.35); g.translate(-x, -y);
+  g.strokeStyle = FUR_D; g.lineWidth = 30; g.lineCap = 'round'; g.beginPath(); g.moveTo(from[0], from[1]); g.quadraticCurveTo((from[0] + x) / 2 + 20, Math.max(from[1], y) + 30, x + 6, y + 18); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 6; g.beginPath(); g.moveTo(from[0] + 10, from[1] - 8); g.quadraticCurveTo((from[0] + x) / 2 + 30, Math.max(from[1], y) + 24, x + 14, y + 22); g.stroke();
+  g.fillStyle = '#3A3E45'; g.beginPath(); g.ellipse(x, y + 6, 21, 18, -0.3, 0, TAU); g.fill();
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(x - 13 + i * 8.5, y - 6); g.rotate(-0.25 + i * 0.16); rr(-4, -12, 8, 15, 4, '#3A3E45'); g.restore(); }
+  g.restore();
+}
+function raccoon(t, o) {
+  const hx = (o.baseX ?? 130) + (o.headDx || 0), hy = -175 + (o.headDy || 0), ears = o.ears || 0, hs = o.headS || 1;
+  g.save(); g.translate(hx, hy); g.rotate(o.tilt || 0); g.scale(hs, hs);
+  g.fillStyle = lin(0, 40, 0, 160, [[0, FUR_D], [1, '#565B63']]); g.beginPath(); g.ellipse(0, 150, 150, 90, 0, Math.PI, TAU); g.fill();
+  for (const sd of [-1, 1]) { g.save(); g.translate(sd * 58, -62); g.rotate(sd * (0.25 + 1.0 * ears));
+    g.fillStyle = FUR; g.beginPath(); g.moveTo(-30, 18); g.quadraticCurveTo(-8, -50, 6, -52); g.quadraticCurveTo(26, -30, 30, 18); g.fill();
+    g.fillStyle = '#4A4E56'; g.beginPath(); g.moveTo(-16, 10); g.quadraticCurveTo(-4, -30, 4, -32); g.quadraticCurveTo(16, -16, 16, 10); g.fill();
+    g.fillStyle = FUR_L; g.beginPath(); g.moveTo(-30, 18); g.quadraticCurveTo(-26, 4, -20, 0); g.lineTo(-14, 16); g.fill(); g.restore(); }
+  g.beginPath(); g.moveTo(-88, -10);
+  g.quadraticCurveTo(-86, -78, 0, -80); g.quadraticCurveTo(86, -78, 88, -10);
+  g.lineTo(104, 14); g.lineTo(86, 22); g.lineTo(98, 40); g.lineTo(70, 44); g.quadraticCurveTo(40, 74, 0, 76); g.quadraticCurveTo(-40, 74, -70, 44);
+  g.lineTo(-98, 40); g.lineTo(-86, 22); g.lineTo(-104, 14); g.closePath();
+  g.fillStyle = rad(-20, -40, 10, 130, [[0, '#A7ACB4'], [1, FUR]]); g.fill();
+  g.fillStyle = 'rgba(255,220,170,0.10)'; g.fill();                          // lumière chaude du matin sur le pelage
+  g.fillStyle = FUR_D; g.beginPath(); g.moveTo(-14, -78); g.quadraticCurveTo(0, -30, 14, -78); g.fill();
+  g.beginPath(); g.moveTo(-92, -4); g.quadraticCurveTo(-60, -40, -12, -18); g.quadraticCurveTo(0, -10, 12, -18); g.quadraticCurveTo(60, -40, 92, -4); g.quadraticCurveTo(60, 20, 20, 8); g.quadraticCurveTo(0, 16, -20, 8); g.quadraticCurveTo(-60, 20, -92, -4);
+  g.fillStyle = lin(0, -40, 0, 20, [[0, '#33373E'], [1, MASK]]); g.fill();
+  const worry = o.worry || 0, eyes = o.eyes || 'open', brow = o.brow || 0;     // brow > 0 : sourcils froncés (agacement)
+  for (const sd of [-1, 1]) { g.save(); g.translate(sd * 40, -40 + (eyes === 'squeeze' ? 6 : 0) + 6 * brow); g.rotate(sd * (-0.15 + 0.45 * worry - 0.55 * brow + (eyes === 'squeeze' ? 0.35 : 0))); g.fillStyle = FUR_L; g.beginPath(); g.ellipse(0, 0, 26, 7, 0, 0, TAU); g.fill(); g.restore(); }
+  g.fillStyle = rad(0, 30, 4, 60, [[0, '#FAF9F6'], [1, '#DCDAD5']]); g.beginPath(); g.ellipse(0, 34, 46, 34, 0, 0, TAU); g.fill();
+  if (eyes === 'open') for (const sd of [-1, 1]) {
+    const eo = (o.eyeO || 1) * (1 - 0.35 * brow);
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(sd * 38, -6, 15 * (o.eyeW || 1), 15 * eo * (o.eyeW || 1), 0, 0, TAU); g.fill();
+    g.fillStyle = '#1A1C20'; g.beginPath(); g.arc(sd * 38 + (o.lookX || 0), -6 + (o.lookY || 0), 9 * (o.pupil || 1), 0, TAU); g.fill();
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(sd * 38 + (o.lookX || 0) + 3, -10 + (o.lookY || 0), 3.2, 0, TAU); g.fill();
+    if (brow > 0.05) { g.fillStyle = MASK; g.beginPath(); g.ellipse(sd * 38, -6 - 15 * eo - 2, 18, 9 * brow, sd * -0.35, 0, TAU); g.fill(); }   // paupière qui tombe
+  } else {
+    g.strokeStyle = '#F4F2EE'; g.lineWidth = 5; g.lineCap = 'round';
+    for (const sd of [-1, 1]) { g.beginPath();
+      if (eyes === 'squeeze') { g.moveTo(sd * 50, -14); g.lineTo(sd * 32, -6); g.lineTo(sd * 50, 2); }
+      else { g.moveTo(sd * 52, -4); g.quadraticCurveTo(sd * 38, -18, sd * 24, -4); }
+      g.stroke(); }
+  }
+  if (o.isDad) {
+    g.fillStyle = 'rgba(235,232,226,0.55)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(-30 + i * 7.5, 58 + 4 * Math.sin(i), 4, 7, 0, 0, TAU); g.fill(); }        // barbe grise
+    g.strokeStyle = '#C9A25C'; g.lineWidth = 4.5; for (const sd of [-1, 1]) { g.beginPath(); g.arc(sd * 38, -6, 22, 0, TAU); g.stroke(); }                   // lunettes rondes dorées
+    g.beginPath(); g.moveTo(-16, -8); g.quadraticCurveTo(0, -16, 16, -8); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.18)'; for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * 38 - 8, -14, 8, 4, -0.5, 0, TAU); g.fill(); }
+    g.fillStyle = '#E3E1DC'; for (const sd of [-1, 1]) { g.save(); g.translate(sd * 40, -38 + 6 * (o.brow || 0)); g.rotate(sd * (-0.1 - 0.5 * (o.brow || 0))); g.beginPath(); g.ellipse(0, 0, 28, 9, 0, 0, TAU); g.fill(); g.restore(); }   // sourcils broussailleux
+    g.fillStyle = lin(0, -110, 0, -60, [[0, '#6B5640'], [1, '#4E3E2E']]); g.beginPath(); g.moveTo(-84, -56); g.quadraticCurveTo(-80, -112, 0, -114); g.quadraticCurveTo(80, -112, 86, -60); g.quadraticCurveTo(110, -52, 112, -44); g.quadraticCurveTo(0, -60, -84, -56); g.fill();   // casquette plate
+    g.strokeStyle = 'rgba(40,30,20,0.4)'; g.lineWidth = 2; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-70 + i * 26, -100); g.lineTo(-60 + i * 26, -62); g.stroke(); }
+  }
+  g.fillStyle = lin(0, 12, 0, 34, [[0, '#3A3D44'], [1, '#121316']]); g.beginPath(); g.ellipse(0, 22, 15, 11, 0, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.ellipse(-4, 18, 5, 3, 0, 0, TAU); g.fill();
+  g.strokeStyle = '#2A2C31'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath();
+  const m = o.mouth || 'smile';
+  if (m === 'smile') { g.moveTo(0, 33); g.lineTo(0, 40); g.moveTo(-22, 40); g.quadraticCurveTo(-10, 54, 0, 42); g.quadraticCurveTo(10, 54, 22, 40); g.stroke(); }
+  else if (m === 'flat') { g.moveTo(0, 33); g.lineTo(0, 42); g.moveTo(-16, 48); g.quadraticCurveTo(0, 44, 16, 48); g.stroke(); }
+  else if (m === 'grit') { g.moveTo(0, 33); g.lineTo(0, 40); g.stroke(); rr(-20, 42, 40, 14, 5, '#F6F4EF'); g.strokeStyle = '#2A2C31'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(-20, 42, 40, 14, 5); g.moveTo(-20, 49); g.lineTo(20, 49); for (const x of [-10, 0, 10]) { g.moveTo(x, 42); g.lineTo(x, 56); } g.stroke(); }
+  else if (m === 'puff') { g.moveTo(0, 33); g.lineTo(0, 40); g.stroke(); g.fillStyle = '#3A2226'; g.beginPath(); g.ellipse(0, 50, 6, 5, 0, 0, TAU); g.fill(); }
+  else { g.moveTo(0, 33); g.lineTo(0, 40); g.ellipse(0, 52, 9 * (o.mouthO || 1), 11 * (o.mouthO || 1), 0, 0, TAU); g.stroke(); g.fillStyle = '#3A2226'; g.fill(); }
+  g.restore();
+}
+
+// =====================================================================================================
+// NUIT : ciel, lune, lisière en silhouettes ; la route reprise du décor de la série, assombrie
+// =====================================================================================================
+const LC = document.createElement('canvas'); LC.width = 1080; LC.height = 1920;
+function layer(fn, tint) {
+  const keep = g, lx = LC.getContext('2d'); lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, 1080, 1920);
+  g = lx; g.setTransform(keep.getTransform()); fn();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = tint; g.fillRect(0, 0, 1080, 1920); g.globalCompositeOperation = 'source-over';
+  g = keep; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(LC, 0, 0); g.restore();
+}
+const WS = () => { const p = new Path2D(); p.moveTo(-248, -288); p.quadraticCurveTo(0, -314, 248, -288); p.lineTo(296, -92); p.lineTo(-296, -92); p.closePath(); return p; };
+function dadPaw(x, y, from) {             // le bras de papa : manche de chemise à carreaux, puis la patte
+  const mx = lerp(from[0], x, 0.86), my = lerp(from[1], y, 0.86);
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = '#7A3528'; g.lineWidth = 78; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(mx, my); g.stroke();
+  g.setLineDash([16, 22]); g.strokeStyle = 'rgba(25,10,10,0.38)'; g.lineWidth = 78; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(mx, my); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = 'rgba(230,170,120,0.22)'; g.lineWidth = 6; for (const off of [-20, 18]) { g.beginPath(); g.moveTo(from[0] + off, from[1]); g.lineTo(mx + off, my); g.stroke(); }
+  g.fillStyle = '#8C4536'; g.beginPath(); g.arc(mx, my, 40, 0, TAU); g.fill();
+  g.restore();
+  g.save(); g.translate(x, y); g.scale(1.6, 1.6); g.translate(-x, -y); paw(x, y, [lerp(x, mx, 0.55), lerp(y, my, 0.55)]); g.restore();
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(x, y - 20, 4, 90, [[0, 'rgba(255,248,230,0.32)'], [1, 'rgba(255,248,230,0)']]); g.fillRect(x - 100, y - 120, 200, 200); g.restore();
+}
+// =====================================================================================================
+// AUBE D'HIVER : ciel rose et bleu, soleil bas, arbres nus, givre sur l'herbe ; la voiture est garée, moteur tournant
+// =====================================================================================================
+function bareTree(x, bx, by, len, ang, w, depth, seed) {
+  if (depth === 0 || len < 6) return;
+  const ex = bx + Math.cos(ang) * len, ey = by + Math.sin(ang) * len;
+  x.lineWidth = w; x.beginPath(); x.moveTo(bx, by); x.lineTo(ex, ey); x.stroke();
+  const n = depth > 3 ? 2 : 3;
+  for (let i = 0; i < n; i++) bareTree(x, ex, ey, len * (0.62 + 0.18 * rnd(seed + i)), ang + (i - (n - 1) / 2) * 0.55 + 0.25 * (rnd(seed * 3 + i) - 0.5), w * 0.66, depth - 1, seed * 7 + i + 1);
+}
+let DAWN = null;
+function buildDawn() {
+  DAWN = offscreen(x => {
+    let gr = x.createLinearGradient(0, 0, 0, HZ); [[0, '#24335E'], [0.45, '#5C5F8E'], [0.78, '#D99A97'], [1, '#F5CFA6']].forEach(([o, c]) => gr.addColorStop(o, c));
+    x.fillStyle = gr; x.fillRect(0, 0, 1080, HZ + 40);
+    const sh = x.createRadialGradient(840, HZ - 70, 20, 840, HZ - 70, 380); sh.addColorStop(0, 'rgba(255,236,200,0.75)'); sh.addColorStop(1, 'rgba(255,236,200,0)');
+    x.fillStyle = sh; x.fillRect(300, 200, 900, 800);
+    x.fillStyle = '#FFF3DC'; x.beginPath(); x.arc(840, HZ - 70, 40, 0, TAU); x.fill();
+    for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(255,255,255,${0.2 + 0.4 * rnd(i * 9)})`; x.beginPath(); x.arc(1080 * rnd(i * 3), 260 * rnd(i * 5), 0.8 + 1.2 * rnd(i * 11), 0, TAU); x.fill(); }
+    ridgeOn(x, HZ - 64, 54, 1.7, '#6C7096'); ridgeOn(x, HZ - 30, 36, 4.2, '#4E567C');
+    x.strokeStyle = '#2E3550'; x.lineCap = 'round';
+    for (let i = 0; i < 9; i++) { const tx = -30 + i * 140 + 50 * rnd(i + 20); bareTree(x, tx, HZ + 12, 70 + 40 * rnd(i + 30), -Math.PI / 2 + 0.1 * (rnd(i) - 0.5), 12, 6, 50 + i * 13); }
+    gr = x.createLinearGradient(0, HZ, 0, 1920); [[0, '#B9C6D8'], [0.4, '#93A3BA'], [1, '#5F6E86']].forEach(([o, c]) => gr.addColorStop(o, c));
+    x.fillStyle = gr; x.fillRect(0, HZ, 1080, 1920 - HZ);
+    for (let i = 0; i < 900; i++) { const y = HZ + (1920 - HZ) * Math.pow(rnd(i * 13), 1.4); x.fillStyle = `rgba(245,250,255,${0.25 + 0.5 * rnd(i * 17)})`; x.fillRect(1080 * rnd(i * 19), y, 1.5 + 2.5 * (y - HZ) / 1100, 1.5); }   // givre qui scintille
+  }, 1);
+}
+function dawnScene() {
+  if (!DAWN) buildDawn();
+  g.drawImage(DAWN, 0, 0);
+  road(0);
+  g.fillStyle = 'rgba(190,206,228,0.28)'; g.fillRect(-400, ROAD_TOP - 30, 1900, 2400);   // route et herbe givrées, lumière froide
+}
+// =====================================================================================================
+// LA BUÉE : texture de gouttelettes, posée sur la vitre ; on l'efface par endroits (essuyage, air chaud qui monte du bas)
+// =====================================================================================================
+let FOGTEX = null;
+function buildFog() {
+  FOGTEX = document.createElement('canvas'); FOGTEX.width = 1400; FOGTEX.height = 1000; const x = FOGTEX.getContext('2d');
+  x.fillStyle = 'rgba(226,233,241,0.80)'; x.fillRect(0, 0, 1400, 1000);
+  for (let i = 0; i < 260; i++) { const px = 1400 * rnd(i * 3 + 1), py = 1000 * rnd(i * 5 + 2), r = 30 + 90 * rnd(i * 7);
+    const gr = x.createRadialGradient(px, py, 0, px, py, r); const lt = rnd(i) > 0.5; gr.addColorStop(0, lt ? 'rgba(250,252,255,0.25)' : 'rgba(170,184,200,0.10)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = gr; x.fillRect(px - r, py - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 2600; i++) { const px = 1400 * rnd(i * 11 + 4), py = 1000 * rnd(i * 13 + 5), r = 1.2 + 3.2 * Math.pow(rnd(i * 17), 3);
+    x.fillStyle = 'rgba(120,138,160,0.35)'; x.beginPath(); x.arc(px, py + 0.8, r, 0, TAU); x.fill();
+    x.fillStyle = 'rgba(255,255,255,0.75)'; x.beginPath(); x.arc(px - r * 0.3, py - r * 0.3, r * 0.45, 0, TAU); x.fill(); }
+}
+const FC = document.createElement('canvas'); FC.width = 1080; FC.height = 1920;
+// F = { amt, grow (0 : la buée n'est qu'aux bords, 1 : partout), wipe {x,y,r,a}, clear (0..1 : l'air chaud a dégagé la vitre du bas vers le haut), y0 bas, y1 haut }
+function fogOn(F, clip, rect) {
+  if (!FOGTEX) buildFog();
+  const fx = FC.getContext('2d'); fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, 1080, 1920); fx.setTransform(g.getTransform());
+  fx.save(); fx.clip(clip); fx.globalAlpha = F.amt; fx.drawImage(FOGTEX, rect[0], rect[1], rect[2], rect[3]); fx.globalAlpha = 1;
+  fx.globalCompositeOperation = 'destination-out';
+  const cx = rect[0] + rect[2] / 2, cy = rect[1] + rect[3] * 0.55;
+  if (F.grow !== undefined && F.grow < 1) { const R = lerp(rect[2] * 0.62, 0.01, F.grow); fx.save(); fx.translate(cx, cy); fx.scale(1, 0.55);
+    const gr = fx.createRadialGradient(0, 0, R * 0.35, 0, 0, R + 1); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); fx.fillStyle = gr; fx.beginPath(); fx.arc(0, 0, R + 1, 0, TAU); fx.fill(); fx.restore(); }
+  if (F.wipe && F.wipe.a > 0.01) { const w = F.wipe; const gr = fx.createRadialGradient(w.x, w.y, w.r * 0.45, w.x, w.y, w.r); gr.addColorStop(0, `rgba(0,0,0,${w.a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); fx.fillStyle = gr; fx.beginPath(); fx.arc(w.x, w.y, w.r, 0, TAU); fx.fill(); }
+  if (F.clear > 0) {                                      // l'air de la fente de dégivrage dégage d'abord le bas et le milieu : front en arche
+    const y0 = F.y0, y1 = F.y1, fy = lerp(y0 + 30, y1 - 60, F.clear), L = rect[0] - 40, Rr = rect[0] + rect[2] + 40, hump = (y0 - y1) * 0.35;
+    fx.filter = `blur(${Math.round(rect[3] * 0.03)}px)`; fx.fillStyle = 'rgba(0,0,0,1)';
+    fx.beginPath(); fx.moveTo(L, y0 + 60); fx.lineTo(L, fy + hump); fx.quadraticCurveTo(cx, fy - hump, Rr, fy + hump); fx.lineTo(Rr, y0 + 60); fx.closePath(); fx.fill(); fx.filter = 'none';
+    fx.fillStyle = 'rgba(0,0,0,0.5)'; fx.beginPath(); fx.moveTo(L, fy + hump); fx.quadraticCurveTo(cx, fy - hump - 40, Rr, fy + hump); fx.quadraticCurveTo(cx, fy - hump, L, fy + hump); fx.fill();
+  }
+  fx.restore();
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(FC, 0, 0); g.restore();
+}
+// souffle : petits nuages blancs qui sortent de la bouche et montent vers la vitre
+function breath(t, x0, y0, phase, a = 1) {
+  for (let i = 0; i < 3; i++) { const u = ((t * 0.55 + phase + i / 3) % 1); const r = 10 + 34 * u;
+    g.fillStyle = `rgba(245,248,252,${0.42 * a * Math.sin(Math.PI * u)})`; g.beginPath(); g.ellipse(x0 + 18 * u + 6 * Math.sin(u * 9 + i), y0 - 70 * u, r, r * 0.7, 0, 0, TAU); g.fill(); }
+}
+function frontShot(t, o) {
+  g.save(); cam(o.z, o.cxc, o.cyc);
+  dawnScene();
+  // vapeur du pot d'échappement (moteur qui tourne, matin froid), derrière la voiture
+  for (let i = 0; i < 5; i++) { const u = ((t * 0.3 + i / 5) % 1); g.fillStyle = `rgba(240,244,250,${0.22 * Math.sin(Math.PI * u)})`; g.beginPath(); g.ellipse(860 + 120 * u, 1440 - 160 * u, 40 + 80 * u, 30 + 50 * u, 0, 0, TAU); g.fill(); }
+  layer(() => car(t, o), 'rgba(70,90,140,0.16)');
+  g.restore();
+}
+function cam(z, cx, cy) { g.translate(540, 1000); g.scale(z, z); g.translate(-cx, -cy); }
+
+// =====================================================================================================
+// P2 : le tableau de bord vu du conducteur ; pare-brise blanc de buée ; la patte de papa sur les boutons
+// =====================================================================================================
+const BTN = { rec: [300, 1395], ac: [540, 1395], def: [780, 1395] }, DIAL = [540, 1620];
+function iconRecirc(x, y, s, col) { g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-34, 16); g.lineTo(-26, 0); g.lineTo(18, 0); g.lineTo(30, 16); g.lineTo(34, 16); g.lineTo(34, 24); g.lineTo(-36, 24); g.closePath(); g.stroke();   // petite voiture
+  g.beginPath(); g.arc(0, -6, 22, Math.PI * 1.05, Math.PI * 1.95, false); g.stroke(); g.beginPath(); g.moveTo(20, -18); g.lineTo(24, -4); g.lineTo(10, -8); g.fill(); g.restore(); }
+function iconDef(x, y, s, col) { g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = col; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-36, 18); g.quadraticCurveTo(0, -30, 36, 18); g.stroke();
+  for (const dx of [-14, 0, 14]) { g.beginPath(); g.moveTo(dx, 16); g.bezierCurveTo(dx - 6, 6, dx + 6, 2, dx, -8); g.stroke(); } g.restore(); }
+function button(id, label, led, ledCol, press, icon) {
+  const [x, y] = BTN[id], d = 7 * press;
+  rr(x - 92, y - 62 + 4, 184, 128, 30, '#0E1014');
+  rr(x - 92, y - 66 + d, 184, 128, 30, lin(0, y - 66, 0, y + 62, [[0, '#454B55'], [1, '#2A2F37']]));
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 2; g.beginPath(); g.roundRect(x - 90, y - 64 + d, 180, 124, 28); g.stroke();
+  rr(x - 34, y - 52 + d, 68, 11, 5, led > 0.5 ? ledCol : '#1A1D22');
+  if (led > 0.5) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(x, y - 46 + d, 2, 70, [[0, ledCol.replace('1)', '0.55)')], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - 80, y - 110 + d, 160, 120); g.restore(); }
+  icon(x, y + 12 + d);
+  txt(label, x, y + 100, 32, '#AEB4BC', 1, 700);
+}
+function dashPOV(t, o) {
+  g.save(); g.translate(540, 1000); g.scale(o.zoom || 1, o.zoom || 1); g.translate(-540, -1000); g.translate(0, -300);
+  g.fillStyle = '#14171C'; g.fillRect(-200, -200, 1480, 2800);
+  const glass = new Path2D(); glass.moveTo(-80, 210); glass.quadraticCurveTo(540, 150, 1160, 210); glass.lineTo(1160, 1060); glass.lineTo(-80, 1060); glass.closePath();
+  g.save(); g.clip(glass);
+  if (!DAWN) buildDawn();
+  g.drawImage(DAWN, -260, -560, 1600, 2840);                                          // la rue, derrière la vitre
+  g.fillStyle = lin(0, 880, 0, 1060, [[0, '#EFE8DA'], [1, '#CFC6B4']]); g.beginPath(); g.moveTo(-80, 1060); g.lineTo(-80, 960); g.quadraticCurveTo(540, 880, 1160, 960); g.lineTo(1160, 1060); g.fill();   // le capot crème
+  if (o.vent > 0.01) {                                  // l'air qui sort de la fente et monte sur la vitre
+    const warm = o.warm || 0;
+    for (let i = 0; i < 16; i++) { const x = 120 + i * 56 + 10 * Math.sin(i * 2.3), ph = (t * 1.6 + rnd(i * 5)) % 1, y = 1060 - 520 * ph;
+      g.strokeStyle = `rgba(${Math.round(lerp(220, 255, warm))},${Math.round(lerp(236, 196, warm))},${Math.round(lerp(255, 150, warm))},${0.6 * o.vent * Math.sin(Math.PI * ph)})`;
+      g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 10 * Math.sin(ph * 6 + i), y + 90); g.quadraticCurveTo(x - 8, y + 45, x + 8 * Math.sin(ph * 5 + i), y); g.stroke(); }
+  }
+  g.restore();
+  fogOn({ amt: o.fog, clear: o.clear, y0: 1060, y1: 200 }, glass, [-80, -200, 1240, 1270]);
+  g.fillStyle = '#1C2027'; g.beginPath(); g.moveTo(-200, -200); g.lineTo(1280, -200); g.lineTo(1280, 200); g.quadraticCurveTo(540, 140, -200, 200); g.closePath(); g.fill();   // pavillon
+  for (const sd of [-1, 1]) { g.fillStyle = '#20252C'; g.beginPath(); const X = sd < 0 ? -80 : 1160; g.moveTo(X, 180); g.lineTo(X + sd * -110, 200); g.lineTo(X + sd * -10, 1080); g.lineTo(X + sd * 60, 1080); g.closePath(); g.fill(); }   // montants
+  rr(452, 168, 176, 22, 8, '#262B33'); rr(380, 186, 320, 96, 22, '#2B3038'); rr(392, 198, 296, 72, 16, lin(0, 198, 0, 270, [[0, '#9EA9B8'], [1, '#6B7685']]));   // rétroviseur
+  g.fillStyle = lin(0, 1040, 0, 1300, [[0, '#30353D'], [1, '#1A1D22']]); g.beginPath(); g.moveTo(-200, 1060); g.quadraticCurveTo(540, 1020, 1280, 1060); g.lineTo(1280, 2600); g.lineTo(-200, 2600); g.fill();   // planche de bord
+  rr(130, 1050, 820, 30, 12, '#0B0D10'); g.strokeStyle = '#2B3038'; g.lineWidth = 4; for (let i = 0; i < 26; i++) { g.beginPath(); g.moveTo(150 + i * 31, 1054); g.lineTo(150 + i * 31, 1076); g.stroke(); }   // fente de dégivrage
+  rr(170, 1260, 740, 490, 46, lin(0, 1260, 0, 1750, [[0, '#262A31'], [1, '#1D2026']])); g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 3; g.beginPath(); g.roundRect(172, 1262, 736, 486, 44); g.stroke();
+  button('rec', 'RECIRC', o.rec, 'rgba(255,140,40,1)', o.pRec || 0, (x, y) => iconRecirc(x, y, 1.15, '#E8E4DA'));
+  button('ac', 'A/C', o.ac, 'rgba(110,230,140,1)', o.pAc || 0, (x, y) => txt('A/C', x, y, 58, '#E8E4DA', 1, 800));
+  button('def', 'DEFROST', 1, 'rgba(255,140,40,1)', 0, (x, y) => iconDef(x, y, 1.15, '#E8E4DA'));
+  // molette de température, du bleu au rouge
+  const [dx, dy] = DIAL;
+  for (let i = 0; i < 40; i++) { const u = i / 39, a = lerp(-2.4, 2.4, u) - Math.PI / 2; g.strokeStyle = `rgb(${Math.round(lerp(70, 240, u))},${Math.round(lerp(150, 80, u))},${Math.round(lerp(255, 60, u))})`; g.lineWidth = 14; g.beginPath(); g.arc(dx, dy, 104, a, a + 0.13); g.stroke(); }
+  g.fillStyle = '#0D0F12'; g.beginPath(); g.arc(dx, dy + 5, 84, 0, TAU); g.fill();
+  g.fillStyle = rad(dx - 20, dy - 25, 6, 90, [[0, '#4A505A'], [1, '#22262D']]); g.beginPath(); g.arc(dx, dy, 80, 0, TAU); g.fill();
+  const pa = lerp(-1.25, 1.75, o.dial) - Math.PI / 2; g.strokeStyle = '#F4F1EA'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(dx + Math.cos(pa) * 26, dy + Math.sin(pa) * 26); g.lineTo(dx + Math.cos(pa) * 66, dy + Math.sin(pa) * 66); g.stroke();
+  if (o.paw) dadPaw(o.paw.x, o.paw.y, o.paw.from);
+  g.restore();
+}
+
+// =====================================================================================================
+// P3 : la coupe — vitre froide, souffle humide, gaine de clim : évaporateur froid (l'eau s'y dépose et coule dehors), chauffage, air sec et chaud sur la vitre
+// =====================================================================================================
+const GY = x => 560 - 130 * (x - 60) / 960;                    // dessous de la vitre
+const DROPS = Array.from({ length: 22 }, (_, i) => { const x = 110 + i * 40 + 14 * (rnd(i * 3) - 0.5); return { x, y: GY(x) + 26 + 8 * rnd(i * 5), r: 9 + 8 * rnd(i * 7), t: 0.4 + 2.2 * rnd(i * 9), v: 8.0 + 1.6 * (1 - (x - 110) / 880) }; });
+const DUCT = [[40, 1095], [880, 1095], [890, 470]];             // trajet de l'air dans la gaine (axe)
+function along(s) { const L1 = 840, L2 = Math.hypot(10, 625), L = L1 + L2; let d = s * L; if (d <= L1) return [40 + d, 1095]; d -= L1; return [880 + 10 * d / L2, 1095 - 625 * d / L2]; }
+function dropShape(x, y, r, a, col = '#BFE3FF') { if (a < 0.01 || r < 0.5) return; g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.moveTo(x, y - r * 1.5); g.bezierCurveTo(x + r * 1.1, y - r * 0.2, x + r, y + r, x, y + r); g.bezierCurveTo(x - r, y + r, x - r * 1.1, y - r * 0.2, x, y - r * 1.5); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.ellipse(x - r * 0.35, y, r * 0.22, r * 0.35, 0, 0, TAU); g.fill(); g.restore(); }
+function section(t, k) {
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(255,255,255,0.04)'; g.lineWidth = 2; for (let x = 0; x < 1080; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y < 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  const zoom = lerp(1.06, 1, ss(0, 1.2, k)); g.save(); g.translate(540, 900); g.scale(zoom, zoom); g.translate(-540, -900);
+  // dehors, au-dessus de la vitre : le froid
+  g.fillStyle = 'rgba(150,190,255,0.08)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(1080, 0); g.lineTo(1080, GY(1080) - 34); g.lineTo(0, GY(0) - 34); g.fill();
+  for (let i = 0; i < 7; i++) { const x = 120 + i * 140, y = 200 + 60 * Math.sin(i * 1.7) + 10 * Math.sin(t * 1.5 + i); g.save(); g.translate(x, y); g.rotate(t * 0.3 + i); g.strokeStyle = 'rgba(200,225,255,0.35)'; g.lineWidth = 4; for (let j = 0; j < 3; j++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(-18, 0); g.lineTo(18, 0); g.stroke(); } g.restore(); }
+  // la vitre
+  g.fillStyle = 'rgba(190,225,255,0.30)'; g.beginPath(); g.moveTo(0, GY(0) - 34); g.lineTo(1080, GY(1080) - 34); g.lineTo(1080, GY(1080)); g.lineTo(0, GY(0)); g.fill();
+  g.strokeStyle = '#DCEEFF'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, GY(0)); g.lineTo(1080, GY(1080)); g.stroke(); g.strokeStyle = 'rgba(220,238,255,0.5)'; g.beginPath(); g.moveTo(0, GY(0) - 34); g.lineTo(1080, GY(1080) - 34); g.stroke();
+  pill('COLD GLASS', 300, GY(300) - 110, ss(0.3, 0.7, k) * (1 - ss(3.0, 3.4, k)), '#BFE3FF');
+  // A : le souffle humide monte et se pose en gouttes sur la vitre
+  const cA = ss(0.1, 0.6, k) * (1 - ss(3.2, 3.8, k));
+  if (cA > 0.01) { for (let i = 0; i < 5; i++) { g.fillStyle = `rgba(235,242,250,${0.16 * cA})`; g.beginPath(); g.ellipse(170 + 40 * Math.sin(i * 2 + t), 860 - i * 22, 120 - i * 12, 60 - i * 6, 0, 0, TAU); g.fill(); } pill('YOUR BREATH', 210, 960, cA, CREAM); }
+  for (const d of DROPS) {
+    const fly = cl((k - d.t) / 1.1);
+    if (fly > 0 && fly < 1) { const sx = 160 + 60 * rnd(d.x), sy = 840; const px = lerp(sx, d.x, fly), py = lerp(sy, d.y, fly) - 60 * Math.sin(Math.PI * fly); g.fillStyle = 'rgba(160,210,255,0.85)'; g.beginPath(); g.arc(px, py, 6, 0, TAU); g.fill(); }
+    const grow = ss(d.t + 1.0, d.t + 1.4, k), gone = ss(d.v, d.v + 0.6, k);
+    const r = d.r * grow * (1 - gone);
+    g.save(); g.translate(d.x, d.y); g.rotate(Math.atan2(-130, 960)); g.translate(-d.x, -d.y); g.save(); g.translate(d.x, d.y); g.scale(1, -1); g.translate(-d.x, -d.y); dropShape(d.x, d.y, r, 0.9); g.restore(); g.restore();
+    if (gone > 0 && gone < 1) { g.fillStyle = `rgba(255,220,180,${0.35 * Math.sin(Math.PI * gone)})`; for (let j = 0; j < 3; j++) { g.beginPath(); g.arc(d.x + 8 * Math.sin(j * 2 + d.x), d.y + 10 - 50 * gone - j * 14, 4, 0, TAU); g.fill(); } }   // la goutte repart en vapeur
+  }
+  pill('FOG', 640, GY(640) + 100, ss(2.4, 2.8, k) * (1 - ss(3.3, 3.7, k)), '#BFE3FF');
+  // B et C : la gaine de clim
+  const cD = ss(3.4, 3.9, k);
+  if (cD > 0.01) {
+    g.save(); g.globalAlpha = cD;
+    g.fillStyle = 'rgba(255,255,255,0.05)'; g.strokeStyle = 'rgba(244,241,234,0.85)'; g.lineWidth = 6; g.lineJoin = 'round';
+    const duct = new Path2D(); duct.moveTo(20, 1010); duct.lineTo(820, 1010); duct.lineTo(835, 520); duct.lineTo(960, 500); duct.lineTo(950, 1180); duct.lineTo(20, 1180);
+    g.fill(duct); g.stroke(duct);
+    // évaporateur (froid) et radiateur de chauffage (chaud)
+    const heat = ss(6.8, 7.4, k);
+    for (const [x0, col, glow] of [[300, '#7EC8FF', 0.5 + 0.2 * Math.sin(t * 3)], [560, heat > 0.01 ? `rgb(255,${Math.round(lerp(150, 110, heat))},70)` : '#5A6270', heat]]) {
+      rr(x0, 1018, 120, 154, 10, 'rgba(20,30,45,0.9)'); g.strokeStyle = col; g.lineWidth = 5; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(x0 + 10 + i * 12.5, 1024); g.lineTo(x0 + 10 + i * 12.5, 1166); g.stroke(); }
+      if (glow > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(x0 + 60, 1095, 10, 150, [[0, col.startsWith('#7') ? `rgba(126,200,255,${0.25 * glow})` : `rgba(255,120,60,${0.35 * glow})`], [1, 'rgba(0,0,0,0)']]); g.fillRect(x0 - 100, 950, 320, 300); g.restore(); }
+    }
+    g.restore();
+    pill('A/C COIL', 360, 935, cD * ss(3.8, 4.2, k), '#7EC8FF');
+    pill('HEATER', 620, 935, ss(6.9, 7.3, k), ORANGE);
+    // l'eau retenue sur l'évaporateur coule dehors
+    const cW = ss(4.6, 5.0, k);
+    if (cW > 0.01) { g.save(); g.globalAlpha = cW; g.strokeStyle = 'rgba(244,241,234,0.7)'; g.lineWidth = 6; g.beginPath(); g.moveTo(345, 1180); g.lineTo(345, 1320); g.moveTo(375, 1180); g.lineTo(375, 1320); g.stroke(); g.restore();
+      for (let j = 0; j < 3; j++) { const u = ((k - 4.6) * 0.9 + j / 3) % 1; dropShape(360, 1190 + 170 * u, 11, cW * (u < 0.9 ? 1 : (1 - u) * 10)); }
+      pill('WATER OUT', 360, 1385, cW, '#BFE3FF'); }
+    // les particules d'air dans la gaine
+    for (let i = 0; i < 30; i++) {
+      const s = ((k - 3.8) * 0.16 + i / 30) % 1; if (k < 3.8 || s < 0) continue;
+      const [px, py0] = along(s), py = py0 + (s < 0.55 ? 45 * Math.sin(i * 2.1) : 0) + (s >= 0.55 ? 0 : 0), pxx = s >= 0.6 ? px + 30 * Math.sin(i * 1.3) : px;
+      const wet = px < 330, hot = heat > 0.01 && px > 600;
+      const col = hot ? `rgba(255,170,90,${0.9 * cD})` : `rgba(220,238,255,${0.8 * cD})`;
+      g.fillStyle = col; g.beginPath(); g.moveTo(pxx + (s < 0.6 ? 14 : 0), py - (s < 0.6 ? 0 : 14)); g.lineTo(pxx - (s < 0.6 ? 10 : 8), py - (s < 0.6 ? 8 : -8)); g.lineTo(pxx - (s < 0.6 ? 10 : -8), py + (s < 0.6 ? 8 : 8)); g.fill();
+      if (wet) { g.fillStyle = `rgba(120,190,255,${0.95 * cD})`; g.beginPath(); g.arc(pxx - 18, py, 5.5, 0, TAU); g.fill(); }
+    }
+    pill('WET AIR', 150, 1250, cD * (1 - ss(6.6, 7.0, k)), '#BFE3FF');
+    pill('DRY', 720, 1250, ss(5.2, 5.6, k) * (1 - ss(6.8, 7.1, k)), CREAM);
+    pill('WARM + DRY', 790, 1250, ss(7.3, 7.7, k), ORANGE);
+    // l'air chaud et sec sort sur la vitre
+    if (heat > 0.01) for (let i = 0; i < 9; i++) { const u = ((t * 0.9 + i / 9) % 1); const x = 900 - 760 * u, y = GY(x) + 60 + 20 * Math.sin(i + t * 2); g.strokeStyle = `rgba(255,170,90,${0.5 * heat * Math.sin(Math.PI * u)})`; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 50, y + 8); g.quadraticCurveTo(x + 25, y - 6, x, y); g.stroke(); }
+  }
+  g.restore();
+}
+function pill(s, x, y, a, col) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.font = '800 44px Inter, Arial, sans-serif'; const w = g.measureText(s).width + 56; rr(x - w / 2, y - 36, w, 72, 36, 'rgba(14,22,33,0.88)'); g.restore(); txt(s, x, y + 2, 44, col, a); }
+
+// =====================================================================================================
+// MONTAGE (temps film ; la voix est posée par voix/poser.py aux mêmes repères que SUBS)
+// =====================================================================================================
+function wipeAt(k) { const a = 2.2, b = 3.5; if (k < a) return null; const u = cl((k - a) / (b - a)); const ang = u * TAU * 1.6; return { x: 120 + 46 * Math.cos(ang), y: -205 + 26 * Math.sin(ang), u }; }
+function drawS(i, k, t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); noShadow(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  if (i === 0) {                                       // P1 : de face, la buée gagne le pare-brise ; il essuie un rond, ça ne sert à rien
+    const grow = ss(0.0, 2.1, k), push = ss(1.8, 4.0, k), w = wipeAt(k);
+    const fogFn = () => { breath(t, 130, -150, 0, 1 - ss(1.6, 2.2, k)); breath(t, -140, -150, 0.4, 1 - ss(1.4, 2.0, k));
+      if (w) paw(w.x + 8, w.y + 14, [70, -20]);
+      fogOn({ amt: lerp(0.32, 0.95, grow), wipe: w ? { x: 120, y: -200, r: 70 + 30 * w.u, a: 0.9 * ss(0, 0.25, w.u) * (1 - 0.5 * ss(0.95, 1, w.u)) * (1 - ss(3.6, 4.0, k) * 0.5) } : null }, WS(), [-350, -330, 700, 260]); };
+    frontShot(t, { z: lerp(1.42, 2.15, push), cxc: lerp(540, 600, push), cyc: lerp(1050, 960, push), cx: 540, cy: 1180, s: 1.08, belt: { mode: 'on' }, fogFn,
+      eyes: 'open', brow: 0.6 * ss(1.0, 2.0, k), mouth: k < 2.4 ? 'flat' : 'grit', ears: 0.4 * ss(1.0, 2.0, k), lookY: -4, lookX: k < 1.2 ? 0 : -6, noHands: !!w,
+      dad: { eyes: 'open', mouth: k > 1.2 ? 'smile' : 'flat', lookX: 10 * ss(0.6, 1.0, k), brow: 0.2, ears: 0.1 } });
+    const a = ss(0.05, 0.3, k) * (1 - ss(3.6, 3.95, k)); g.fillStyle = lin(0, 200, 0, 560, [[0, `rgba(14,22,33,${0.45 * a})`], [1, 'rgba(14,22,33,0)']]); g.fillRect(0, 200, 1080, 360); txt('Fogged up again?', 540, 330, 70, CREAM, a); txt('The fix: a button you save for summer.', 540, 420, 52, ORANGE, a);
+  } else if (i === 1) {                                // P2 : la patte de papa : RECIRC éteint, A/C allumé, molette au chaud ; l'air monte, la buée recule
+    const K = [[0, [1300, 1950]], [0.4, [1300, 1950]], [1.1, [300, 1395]], [2.4, [300, 1395]], [2.9, [540, 1395]], [3.4, [540, 1395]], [3.8, [600, 1580]], [4.35, [600, 1580]], [5.2, [1300, 1950]]];
+    let px = 1300, py = 1950; for (let j = 1; j < K.length; j++) if (k <= K[j][0]) { const u = ss(K[j - 1][0], K[j][0], k); px = lerp(K[j - 1][1][0], K[j][1][0], u); py = lerp(K[j - 1][1][1], K[j][1][1], u); break; }
+    const pRec = Math.sin(Math.PI * cl((k - 1.15) / 0.35)), pAc = Math.sin(Math.PI * cl((k - 2.95) / 0.35)), dial = ss(3.85, 4.35, k);
+    if (k > 3.8 && k < 4.4) { const a = lerp(-0.3, 0.9, dial); px = 540 + 70 * Math.cos(a - Math.PI / 2 + 1.2); py = 1620 + 70 * Math.sin(a - Math.PI / 2 + 1.2); }
+    dashPOV(t, { fog: 0.95, clear: 0.32 * ss(3.7, 5.2, k), rec: k < 1.3 ? 1 : 0, ac: k > 3.1 ? 1 : 0, pRec, pAc, dial, vent: ss(3.1, 3.7, k), warm: dial, zoom: lerp(1.0, 1.05, ss(0, 5.2, k)),
+      paw: px < 1250 ? { x: px, y: py - 18 * Math.max(pRec, pAc), from: [px + 520, py + 720] } : null });
+  } else if (i === 2) {                                // P3 : la coupe
+    section(t, k);
+  } else {                                              // P4 : de face : la buée s'efface du bas vers le haut ; il sourit, papa hoche la tête ; carton au centre
+    const pull = ss(0, 2.6, k), clr = ss(0.1, 2.3, k);
+    const fogFn = () => fogOn({ amt: 0.95, clear: clr, y0: -92, y1: -300 }, WS(), [-350, -330, 700, 260]);
+    frontShot(t, { z: lerp(1.75, 1.5, pull), cxc: lerp(600, 540, pull), cyc: lerp(920, 880, pull), cx: 540, cy: 1180, s: 1.08, belt: { mode: 'on' }, fogFn,
+      eyes: ((k > 3.4 && k < 3.52) || (k > 6.3 && k < 6.42)) ? 'closed' : 'open', mouth: clr > 0.6 ? 'smile' : 'flat', ears: -0.1, brow: 0.5 * (1 - ss(0.8, 1.6, k)), eyeW: 1 + 0.12 * ss(0.9, 1.4, k), lookX: (k > 1.4 && k < 2.6) || (k > 4.2 && k < 5.6) ? -10 : 0,
+      dad: { eyes: k > 1.9 && k < 2.9 ? 'closed' : 'open', mouth: 'smile', lookX: 10, ears: 0, headDy: 8 * Math.sin(Math.PI * cl((k - 1.9) / 0.4)) + 8 * Math.sin(Math.PI * cl((k - 2.4) / 0.4)) } });
+    const c0 = 0.6; if (k > c0) { const a = ss(c0, c0 + 0.4, k); g.fillStyle = `rgba(14,22,33,${0.78 * a})`; g.fillRect(0, 690, 1080, 250); txt('A/C on. Recirc off.', 540, 770, 64, CREAM, a); txt('Yes, even in winter.', 540, 860, 60, ORANGE, a); }
+  }
+}
+window.draw = function (tf) {
+  tf = cl(tf, 0, window.DUR - 1e-4); let i = 0; while (i < SS.length - 2 && tf >= SS[i + 1]) i++;
+  drawS(i, tf - SS[i], tf);
+  SUBS.forEach(([a, b, l]) => caption(l, tf, a, b));
+};
+function caption(lines, t, a, b, y = 1500, size = 54) {   // sous-titre bas (≈ 78 %), bandeau sombre léger, au-dessus de la zone masquée par Instagram
+  const al = ss(a - 0.06, a + 0.06, t) * (1 - ss(b - 0.08, b, t)); if (al < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.font = `700 ${size}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  lines.forEach((l, i) => { const w = g.measureText(l).width + 56, yy = y + i * size * 1.18 - 10 * (1 - al);
+    g.fillStyle = `rgba(10,14,24,${0.6 * al})`; g.beginPath(); g.roundRect(540 - w / 2, yy - size * 0.72, w, size * 1.44, size * 0.4); g.fill(); });
+  g.shadowColor = 'rgba(8,10,20,0.75)'; g.shadowBlur = 18; g.fillStyle = `rgba(255,255,255,${al})`;
+  lines.forEach((l, i) => g.fillText(l, 540, y + i * size * 1.18 - 10 * (1 - al)));
+  g.restore();
+}
+window.draw(0);
+</script></body></html>
