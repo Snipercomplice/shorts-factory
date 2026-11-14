@@ -2,7 +2,7 @@
 """Bande-son du Reel « pare-brise embué » (24,6 s). Que des enregistrements réels Mixkit, aucun bruitage de dessin animé :
 moteur au ralenti un matin froid (dehors, puis étouffé dans l'habitacle), clics des boutons RECIRC et A/C, le ventilateur
 de la clim qui démarre à l'appui sur A/C (Mixkit 1833, déjà retenu pour le Reel clim), et « Possible Dreams » (Mixkit 599,
-musique douce tout du long, consigne de h du 14/11 01:03) dont la phrase qui s'ouvre tombe sur le carton.
+musique douce sous la voix, consigne de h du 14/11 01:03), coupée sur le dernier plan (h 01:35) : la fin = ventilateur et moteur.
 
   python3 essais/buee/son.py sortie.wav [--voix voix_cale.wav]
   ffmpeg -i image.mp4 -i sortie.wav -c:v copy -c:a aac -b:a 192k -shortest film.mp4
@@ -70,13 +70,13 @@ def main():
     rd = lire(f"{PN}/1621.wav"); rdl = boucle(rd, 0.4, 9.0, 0.5)
     dedans = bande(rdl, 40, 380); dedans /= rms(dedans)
     dehors = bande(rdl, 50, 1800); dehors /= rms(dehors)
-    amb += dehors * courbe([(0, -30), (3.95, -30), (4.05, -80), (19.35, -80), (19.45, -33), (24.6, -40)])[:, None]
+    amb += dehors * courbe([(0, -30), (3.95, -30), (4.05, -80), (19.35, -80), (19.45, -27), (24.6, -30)])[:, None]
     amb += dedans * courbe([(0, -80), (3.95, -80), (4.05, -27), (9.15, -27), (9.25, -38), (19.35, -38), (19.45, -80)])[:, None]
 
     # 2. le ventilateur de la clim (Mixkit 1833) : démarre à l'appui sur A/C, monte quand la molette passe au chaud,
     #    reste en dessous pendant la coupe, s'entend encore dehors, plus bas, quand la vitre se dégage
     fan = lire(f"{S}/clim/src/1833.wav"); fan = bande(boucle(fan, 1.0, 19.0, 0.8), 80, 7000); fan /= rms(fan)
-    amb += fan * courbe([(0, -80), (7.10, -80), (7.6, -26), (8.0, -26), (8.5, -24), (9.15, -24), (9.3, -31), (19.3, -31), (19.5, -27), (22.0, -30), (24.6, -40)])[:, None]
+    amb += fan * courbe([(0, -80), (7.10, -80), (7.6, -26), (8.0, -26), (8.5, -24), (9.15, -24), (9.3, -31), (19.3, -31), (19.5, -22), (22.5, -23), (24.0, -26), (24.6, -34)])[:, None]
 
     # 3. les boutons : clic net de RECIRC et de A/C, un cran plus doux pour la molette
     ck = lire(f"{S}/retro/src/2585.wav"); ck /= np.abs(ck).max()
@@ -88,7 +88,7 @@ def main():
     #    la phrase qui s'ouvre (22,4 s de la source) tombe sur le carton (20,0 s du film)
     mu = lire(f"{S}/jasmin/musique/599.mp3"); off = int((22.4 - 20.0) * SR)
     m = mu[off:off + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m[int(20.0 * SR):]) or 1
-    amb += m * courbe([(0, -40), (0.6, -30), (9.1, -30), (9.3, -28), (19.4, -28), (19.8, -26), (20.3, -19), (23.2, -19), (24.6, -45)])[:, None]
+    amb += m * courbe([(0, -40), (0.6, -30), (9.1, -30), (9.3, -28), (18.6, -28), (19.4, -80), (24.6, -80)])[:, None]   # h 14/11 01:35 : « la musique à la fin retire, il faut des bons sons »
 
     # 5. FX doux (« a little more pure FX (soft) ») : balayage discret aux deux coupes de la coupe (175), souffle léger quand
     #    la buée se retire du pare-brise (166)
@@ -96,7 +96,7 @@ def main():
     poser(fx, tr, 9.2 - 0.18, 0.0, None, -22, fi=0.02, fo=0.2)
     poser(fx, tr, 19.4 - 0.18, 0.0, None, -24, fi=0.02, fo=0.2)
     sw = lire(PV + "/166_trans_small_sweep.wav"); sw = bande(sw, 300, 6000); sw /= np.abs(sw).max()
-    poser(fx, sw, 19.6, 0.0, None, -24, fi=0.05, fo=0.3)
+    poser(fx, sw, 19.6, 0.0, None, -20, fi=0.05, fo=0.3)
 
     # 6. voix posée ; ambiance et musique baissent de 9 dB pendant qu'elle parle, les clics de 4 dB
     vx = lire(voixf, mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))

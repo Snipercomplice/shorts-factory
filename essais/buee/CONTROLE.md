@@ -13,3 +13,8 @@
 - La coupe est un schéma (l'eau de l'évaporateur sort en vrai par un tuyau sous la voiture ; ici un tube vertical).
 - P3 dure 10 s sur la voix : le schéma se construit en trois temps, mais c'est le plan le plus long.
 - Le dessus du tableau de bord, entre la fente et le panneau, est un aplat sombre.
+
+# Buee_voix_v2.mp4 (14/11 01:40, retour de h « la musique à la fin retire, il faut des bons sons »)
+- Musique 599 coupée sur le dernier plan (fondu 18,6 → 19,4 s) : la fin n'a plus que des sons réels.
+- Fin : ventilateur 1833 remonté (≈ −22 dB avant ducking), moteur au ralenti dehors (−27 dB), souffle 166 plus présent quand la buée se retire.
+- −14,2 LUFS, crête −2,9 dBFS après AAC. Non entendu par Claude : l'oreille de h tranche.
