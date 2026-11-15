@@ -18,28 +18,28 @@ const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u
 const pop = u => 1 + 0.22 * Math.sin(Math.PI * cl(u)) * (1 - 0.5 * cl(u));
 const bump = (t, t0, d = 0.45) => t < t0 ? 0 : Math.sin(cl((t - t0) / d) * Math.PI);
 // ------------------------------------------------------------------ temps (voix_ab/reperes.json)
-const V = { one: 0.0, which: 3.054, same: 4.182, a: 6.082, b: 6.594, answer: 7.242, oval: 9.011, digits: 10.116, n2419: 11.31, week: 12.704, birthday: 14.813, andb: 16.003,
-  n2626: 16.654, isnew: 18.086, rubber: 18.8, ford: 20.606, michelin: 22.582, read: 24.613, spare: 25.946, envoi: 27.233, end: 29.056 };
-const T = { torch: 0.1, labA: 0.25, labB: 0.55, toB: 1.5, quest: 3.1,                           // deux roues, la lampe passe de A à B, « ? »
-  okA: 4.3, okB: 4.85, shine: 5.2, pickA: 6.1, pickB: 6.6,                                      // TREAD ✓ sur les deux, reflet, A puis B battent
-  zoom0: 7.25, zoom1: 8.7, ring: 9.05, d1: 10.15, d2: 10.38, d3: 10.61, d4: 10.84,              // la caméra entre dans le flanc de A : l'ovale, les quatre chiffres
-  p24: 11.35, p19: 12.0, lift: 12.7, week: 12.95, year: 13.9, born: 14.85,                       // 24 | 19 → WEEK 24, 2019, BORN JUNE 2019
-  pan0: 16.0, pan1: 16.6, e1: 16.7, e2: 16.85, e3: 17.2, e4: 17.35, isnew: 18.1,                 // glisse vers l'ovale de B : 2626, NEW
-  out0: 18.8, out1: 19.6, tags: 19.65, crack0: 19.2, crack1: 22.2, gap: 20.0,                   // on ressort : A · 2019, B · 2026, la gomme de A se craquelle
-  bar0: 20.3, bar1: 20.9, ford: 20.95, cross: 21.7, mich: 22.7,                                 // frise, repères, ✗ sur A
-  fiche: 24.6, spare: 26.0, end: 29.6 };
+const V = { which: 0.0, a: 2.203, b: 2.677, tread: 3.382, shine: 4.189, answer: 5.354, oval: 7.18, digits: 8.14, n2419: 9.294, week: 10.819, birthday: 12.77, andb: 14.103,
+  n2626: 14.804, isnew: 16.126, rubber: 16.846, ford: 19.076, find: 22.391, spare: 24.937, envoi: 26.437, end: 28.172 };   // oval, digits, birthday : estimés à l'intérieur d'un segment sans pause
+const T = { torch: 0.05, labA: -1, labB: -1, toB: 1.2, pickA: 2.2, pickB: 2.68,                 // 0 s : deux roues, A et B, la question écrite en haut et dite ; A puis B battent
+  okA: 3.4, okB: 3.75, shine: 4.2,                                                              // TREAD ✓ sur les deux, reflet
+  zoom0: 5.35, zoom1: 6.9, ring: 7.2, d1: 8.15, d2: 8.37, d3: 8.59, d4: 8.81,                   // la caméra entre dans le flanc de A : l'ovale, les quatre chiffres
+  p24: 9.32, p19: 9.95, lift: 10.82, week: 11.0, year: 11.9, born: 12.8,                        // 24 | 19 → WEEK 24, 2019, BORN JUNE 2019
+  pan0: 14.1, pan1: 14.7, e1: 14.82, e2: 14.97, e3: 15.3, e4: 15.45, isnew: 16.15,              // glisse vers l'ovale de B : 2626, NEW
+  out0: 16.85, out1: 17.6, tags: 17.65, crack0: 17.3, crack1: 20.5, gap: 18.0,                  // on ressort : A · 2019, B · 2026, la gomme de A se craquelle
+  bar0: 19.1, bar1: 19.7, ford: 20.3, cross: 21.2,                                              // frise, repère FORD 6 YRS, « AGE ? » sur A
+  fiche: 22.4, step2: 23.6, spare: 24.95, end: 28.8 };
 window.DUR = T.end; window.SHOTS = [0, T.zoom0, T.pan0, T.out0, T.fiche, T.end]; window.COUPES = [];
-const SUBS = [[0.05, V.which - 0.08, ['One of these tires is', 'seven years older.']], [V.which, V.same - 0.08, ['Can you tell which?']],
-  [V.same, V.a - 0.08, ['Same tread. Same shine.']], [V.a, V.answer - 0.08, ['A… or B?']],
-  [V.answer, V.oval - 0.08, ['The answer is stamped right here.']], [V.oval, V.n2419 - 0.08, ['A small oval, four digits.']],
-  [V.n2419, V.week - 0.08, ['24… 19.']], [V.week, V.birthday - 0.08, ['Week 24 of 2019.']], [V.birthday, V.andb - 0.08, ["That's its birthday."]],
+const SUBS = [[0.05, V.a - 0.05, ['Which of these tires', 'is seven years older?']], [V.a, V.tread - 0.08, ['A… or B?']],
+  [V.tread, V.answer - 0.08, ['Same tread. Same shine.']],
+  [V.answer, V.oval - 0.05, ['The answer is stamped right here.']], [V.oval, V.n2419 - 0.08, ['A small oval, four digits.']],
+  [V.n2419, V.week - 0.08, ['24… 19.']], [V.week, V.birthday - 0.05, ['Week 24 of 2019.']], [V.birthday, V.andb - 0.08, ["That's its birthday."]],
   [V.andb, V.n2626 - 0.05, ['And B?']], [V.n2626, V.isnew - 0.05, ['26… 26.']], [V.isnew, V.rubber - 0.05, ['Brand new.']],
-  [V.rubber, V.ford - 0.08, ['Rubber ages even parked.']], [V.ford, V.michelin - 0.08, ['Ford says six years, tread or not.']], [V.michelin, V.read - 0.08, ['Michelin: ten, max.']],
-  [V.read, V.spare - 0.05, ['Now go read yours.']], [V.spare, V.envoi - 0.05, ['And check the spare.']], [V.envoi, V.end + 0.4, ['Send this to someone', 'driving on old tires.']]];
-const EV = [['torch', T.torch], ['pop', T.labA], ['pop', T.labB], ['beam', T.toB], ['quest', T.quest], ['tick_ok', T.okA], ['tick_ok', T.okB], ['shine', T.shine], ['pick', T.pickA], ['pick2', T.pickB],
+  [V.rubber, V.ford - 0.08, ['Rubber ages even parked.']], [V.ford, V.find - 0.08, ['Ford says replace at six years,', 'whatever the tread.']],
+  [V.find, V.spare - 0.05, ['So find your four digits,', 'and check your own manual.']], [V.spare, V.envoi - 0.05, ["And don't forget the spare."]], [V.envoi, V.end + 0.4, ['Send this to someone', 'driving on old tires.']]];
+const EV = [['torch', T.torch], ['pop', 0.02], ['beam', T.toB], ['pick', T.pickA], ['pick2', T.pickB], ['tick_ok', T.okA], ['tick_ok', T.okB], ['shine', T.shine],
   ['zoom', T.zoom0], ['ring', T.ring], ['digit', T.d1], ['digit', T.d2], ['digit', T.d3], ['digit', T.d4], ['pulse', T.p24], ['pulse', T.p19], ['lift', T.lift], ['card', T.week], ['card', T.year], ['card', T.born],
   ['pan', T.pan0], ['digit', T.e1], ['digit', T.e2], ['digit', T.e3], ['digit', T.e4], ['new', T.isnew], ['out', T.out0], ['card', T.tags], ['card', T.tags + 0.15], ['gap', T.gap],
-  ['crack', T.crack0 + 0.3], ['crack', T.crack0 + 1.3], ['crack', T.crack0 + 2.3], ['bar', T.bar0], ['marker', T.ford], ['cross', T.cross], ['marker', T.mich], ['fiche', T.fiche], ['card', T.spare]];
+  ['crack', T.crack0 + 0.3], ['crack', T.crack0 + 1.3], ['crack', T.crack0 + 2.3], ['bar', T.bar0], ['marker', T.ford], ['cross', T.cross], ['fiche', T.fiche], ['card', T.step2], ['card', T.spare]];
 window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t })) });
 
 // ------------------------------------------------------------------ monde : deux roues à plat, A à gauche (−DX, 0), B à droite (+DX, 0)
@@ -51,8 +51,8 @@ const PHONE = [150, 1480];
 let camZ = 1, camC = [0, 0];
 const WIDE = [0.72, 0, 150];
 function camAt(t) {
-  const K = [[0, 0.95, 0, 120], [T.okA, 0.88, 0, 120], [T.zoom0, 0.93, 0, 120], [T.zoom1, 4.3, OA[0], OA[1]], [T.pan0, 4.55, OA[0] + 8, OA[1] - 8], [T.pan1, 4.3, OB[0], OB[1]], [T.out0, 4.5, OB[0] + 6, OB[1] - 6],
-    [T.out1, 0.86, 0, 120], [T.fiche, 0.92, -40, 120], [T.end, 0.94, -40, 120]];
+  const K = [[0, 0.97, 0, 40], [T.okA, 0.9, 0, 40], [T.zoom0, 0.95, 0, 40], [T.zoom1, 4.3, OA[0], OA[1]], [T.pan0, 4.55, OA[0] + 8, OA[1] - 8], [T.pan1, 4.3, OB[0], OB[1]], [T.out0, 4.5, OB[0] + 6, OB[1] - 6],
+    [T.out1, 0.86, 0, 120], [T.bar0, 0.9, -30, 120], [T.fiche, 1.02, -110, 110], [T.end, 1.04, -110, 110]];
   let z = K[0][1], cx = K[0][2], cy = K[0][3];
   for (let i = 1; i < K.length; i++) { const u = sm(K[i - 1][0], K[i][0], t); z = lerp(z, K[i][1], u); cx = lerp(cx, K[i][2], u); cy = lerp(cy, K[i][3], u); }
   if (t > T.pan0 && t < T.pan1) { const u = (t - T.pan0) / (T.pan1 - T.pan0); z *= 1 - 0.45 * Math.sin(Math.PI * u); cy -= 60 * Math.sin(Math.PI * u); }   // le glissement de A vers B recule un peu : on voit qu'on change de roue
@@ -121,7 +121,7 @@ function stateB(t) { return { code: '2626', lit: [T.e1, T.e2, T.e3, T.e4].map(d 
 
 // ---- lampe du téléphone : tache en coordonnées monde, patte + téléphone orange en bas à gauche (écran)
 function spotW(t) {
-  const K = [[0, -DX, -10], [T.toB - 0.5, -DX, 20], [T.toB + 0.5, DX, -10], [T.quest, DX, 20], [T.okA, -DX, 0], [T.okB, DX, 0], [T.pickA, -DX, 0], [T.pickB, DX, 0], [T.zoom0, DX - 100, 60], [T.zoom1, OA[0], OA[1]], [T.pan0, OA[0], OA[1]], [T.pan1, OB[0], OB[1]],
+  const K = [[0, -DX, -10], [T.toB - 0.4, -DX, 20], [T.toB + 0.3, DX, -10], [T.pickA - 0.25, DX, 10], [T.pickA, -DX, 0], [T.pickB - 0.2, -DX, 0], [T.pickB, DX, 0], [T.okA - 0.15, DX, 0], [T.okA, -DX, 0], [T.okB, DX, 20], [T.zoom0, 0, 60], [T.zoom1, OA[0], OA[1]], [T.pan0, OA[0], OA[1]], [T.pan1, OB[0], OB[1]],
     [T.out0, OB[0], OB[1]], [T.out1, -DX + 80, 80], [T.fiche, -DX + 120, 120], [T.end, 0, 0]];
   let x = K[0][1], y = K[0][2]; for (let i = 1; i < K.length; i++) { const u = sm(K[i - 1][0], K[i][0], t); x = lerp(x, K[i][1], u); y = lerp(y, K[i][2], u); }
   return [x + 6 * Math.sin(t * 2.3), y + 5 * Math.cos(t * 1.7)];
@@ -162,10 +162,12 @@ function labels(t) {
   const wide = cl((1.5 - camZ) / 0.5) * (1 - ss(T.fiche, T.fiche + 0.3, t)); if (wide < 0.01) return;
   const [ax, ay] = toScreen(-DX, -R), [bx, by] = toScreen(DX, -R); const rev = ss(T.tags, T.tags + 0.25, t), revB = ss(T.tags + 0.15, T.tags + 0.4, t);
   const scA = pop((t - T.labA) / 0.3) * (1 + 0.18 * bump(t, T.pickA, 0.4)) * pop((t - T.tags) / 0.3), scB = pop((t - T.labB) / 0.3) * (1 + 0.18 * bump(t, T.pickB, 0.4)) * pop((t - T.tags - 0.15) / 0.3);
-  badge('A', Math.max(ax, 190), ay - 110, wide * ss(T.labA, T.labA + 0.15, t), scA, rev > 0.5 ? '#FF8A5C' : ORANGE, rev > 0.5 ? '2019' : null);
-  badge('B', Math.min(bx, revB > 0.5 ? 880 : 890), by - 110, wide * ss(T.labB, T.labB + 0.15, t), scB, revB > 0.5 ? '#7EE0A0' : ORANGE, revB > 0.5 ? '2026' : null);
+  badge('A', Math.max(ax, rev > 0.5 ? 215 : 190), ay - 105, wide * ss(T.labA, T.labA + 0.15, t), scA, rev > 0.5 ? '#FF8A5C' : ORANGE, rev > 0.5 ? '2019' : null);
+  badge('B', Math.min(bx, revB > 0.5 ? 865 : 890), by - 110, wide * ss(T.labB, T.labB + 0.15, t), scB, revB > 0.5 ? '#7EE0A0' : ORANGE, revB > 0.5 ? '2026' : null);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  const q = ss(T.quest, T.quest + 0.2, t) * (1 - ss(T.okA - 0.15, T.okA, t)); if (q > 0.01) { const p = pop((t - T.quest) / 0.3); g.save(); g.translate(540, ay - 110); g.scale(p, p); txt('?', 0, 8 * Math.sin(t * 5), 170, CREAM, q, 900); g.restore(); }
+  const ti = (1 - ss(T.zoom0 - 0.1, T.zoom0 + 0.2, t)) * (t < T.out0 ? 1 : 0);                                      // la question écrite, grande, en haut, dès la première image (h 15/11 16:23) : le défi se comprend son coupé
+  if (ti > 0.01) { const p = 1 + 0.05 * bump(t, 0.0, 0.35); g.save(); g.translate(540, 290); g.scale(p, p); rr(-470, -125, 940, 250, 40, `rgba(14,22,33,${0.9 * ti})`); g.globalAlpha = ti; g.strokeStyle = ORANGE; g.lineWidth = 7; g.beginPath(); g.roundRect(-470, -125, 940, 250, 40); g.stroke();
+    txt('WHICH TIRE IS', 0, -52, 84, CREAM, ti, 900); txt('7 YEARS OLDER?', 0, 52, 96, ORANGE, ti, 900); g.restore(); }
   const [, cy] = toScreen(0, 0);
   const okA = ss(T.okA, T.okA + 0.2, t) * (1 - ss(T.zoom0 - 0.1, T.zoom0 + 0.2, t)), okB = ss(T.okB, T.okB + 0.2, t) * (1 - ss(T.zoom0 - 0.1, T.zoom0 + 0.2, t));
   if (okA > 0.01) { const p = pop((t - T.okA) / 0.3); g.save(); g.translate(ax, cy + 330); g.scale(p, p); pill('TREAD ✓', 0, 0, okA, '#7EE0A0'); g.restore(); }
@@ -173,7 +175,7 @@ function labels(t) {
   const gp = ss(T.gap, T.gap + 0.25, t) * wide * (t > T.out0 ? 1 : 0);                                              // « 7 YEARS » entre les deux pastilles
   if (gp > 0.01) { const p = pop((t - T.gap) / 0.3), y = ay - 250; g.save(); g.globalAlpha = gp; g.strokeStyle = CREAM; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, y + 50); g.lineTo(ax, y); g.lineTo(bx, y); g.lineTo(bx, y + 50); g.stroke(); g.restore();
     g.save(); g.translate(540, y); g.scale(p, p); pill('7 YEARS', 0, 0, gp, CREAM); g.restore(); }
-  const x = ss(T.cross, T.cross + 0.2, t) * wide * (t > T.out0 ? 1 : 0); if (x > 0.01) { const p = pop((t - T.cross) / 0.3); g.save(); g.translate(ax, cy + 20); g.scale(p, p); pill('TREAD ✓  AGE ✗', 0, 0, x, '#FF8A5C'); g.restore(); }
+  const x = ss(T.cross, T.cross + 0.2, t) * wide * (t > T.out0 ? 1 : 0); if (x > 0.01) { const p = pop((t - T.cross) / 0.3); g.save(); g.translate(ax, cy + 20); g.scale(p, p); pill('TREAD ✓  AGE ?', 0, 0, x, '#FF8A5C'); g.restore(); }
   g.restore();
 }
 function cards(t) {                                              // 24 et 19 montent de l'ovale de A vers deux fiches : WEEK (calendrier 52 cases) et YEAR 2019 ; puis BORN JUNE 2019
@@ -210,20 +212,24 @@ function bar(t) {                                                // frise 2019 �
   if (f > 0.9) txt('A', px(2026), Y - 40, 34, ORANGE, 1, 900);
   const mk = (x, label, t0) => { const k = ss(t0, t0 + 0.2, t); if (k < 0.01) return; const p = pop((t - t0) / 0.3); g.save(); g.globalAlpha = k * a; g.translate(x, Y); g.scale(p, p); g.fillStyle = '#FFB38A'; g.beginPath(); g.moveTo(0, 26); g.lineTo(-16, 48); g.lineTo(16, 48); g.closePath(); g.fill();
     g.fillRect(-3, -20, 6, 40); label.split('|').forEach((l, i) => txt(l, Math.min(0, X1 - 80 - x), 70 + i * 34, 30, '#FFB38A', 1, 900)); g.restore(); };
-  mk(px(2025), 'FORD|6 YRS', T.ford); mk(px(2029), 'MICHELIN|10 MAX', T.mich);
+  mk(px(2025), 'FORD|6 YRS', T.ford);
   g.restore();
 }
 function fiche(t) {                                              // fiche finale à enregistrer
-  const a = ss(T.fiche, T.fiche + 0.3, t); if (a < 0.01) return; const sc = 0.9 + 0.1 * sm(T.fiche, T.fiche + 0.45, t);
+  const a = ss(T.fiche, T.fiche + 0.3, t); if (a < 0.01) return; const sc = 0.9 + 0.1 * sm(T.fiche, T.fiche + 0.45, t) + 0.035 * cl((t - T.fiche) / (T.end - T.fiche));   // la fiche avance lentement : jamais figée
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(8,12,20,${0.6 * a})`; g.fillRect(0, 0, 1080, 1920);
   g.globalAlpha = a; g.translate(540, 880); g.scale(sc, sc);
   rr(-480, -420, 960, 840, 48, 'rgba(14,22,33,0.95)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, -420, 960, 840, 48); g.stroke();
   txt('HOW OLD ARE YOUR TIRES?', 0, -320, 60, CREAM, 1, 900);
-  txt('DOT ···· 2419', 0, -190, 96, ORANGE, 1, 900);
-  txt('24 = week · 19 = 2019', 0, -75, 54, CREAM, 1, 800);
-  g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-390, 0); g.lineTo(390, 0); g.stroke();
-  txt('FORD: 6 YEARS', 0, 85, 58, CREAM, 1, 900); txt('MICHELIN: 10 MAX', 0, 170, 58, CREAM, 1, 900);
-  const sp = 1 + 0.12 * bump(t, T.spare, 0.5); g.translate(0, 310); g.scale(sp, sp); txt('CHECK THE SPARE TOO', 0, 0, 60, ORANGE, 1, 900);
+  { const u = ((t - T.fiche) % 2.2) / 2.2, x = lerp(-700, 700, u); g.save(); g.beginPath(); g.roundRect(-480, -420, 960, 840, 48); g.clip(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(x - 120, 0, x + 120, 0, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,200,150,0.10)'], [1, 'rgba(255,255,255,0)']]); g.transform(1, 0, -0.4, 1, 0, 0); g.fillRect(x - 120, -500, 240, 1000); g.restore(); }   // reflet lent qui traverse la fiche
+  g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-390, -250); g.lineTo(390, -250); g.stroke();
+  const row = (n, a, b, y, t0) => { const k = t0 ? ss(t0, t0 + 0.2, t) : 1, p = t0 ? pop((t - t0) / 0.3) : 1; g.save(); g.globalAlpha = a0 * (0.35 + 0.65 * k); g.translate(0, y); g.scale(p, p);
+    g.fillStyle = ORANGE; g.beginPath(); g.arc(-380, 0, 46, 0, TAU); g.fill(); txt(n, -380, 4, 60, NAVY, 1, 900);
+    g.textAlign = 'left'; g.font = '900 62px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.fillStyle = CREAM; g.fillText(a, -310, b ? -30 : 0); if (b) { g.font = '800 50px Inter, Arial, sans-serif'; g.fillStyle = ORANGE; g.fillText(b, -310, 36); } g.restore(); };
+  const a0 = a;
+  row('1', 'FIND THE 4 DIGITS', 'DOT ···· 2419 = week 24, 2019', -140, 0);
+  row('2', 'CHECK YOUR MANUAL', 'e.g. Ford: replace at 6 years', 60, T.step2);
+  row('3', 'CHECK THE SPARE TOO', null, 250, T.spare);
   g.restore();
 }
 function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 520, 1300, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.55)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }

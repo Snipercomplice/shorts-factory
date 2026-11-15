@@ -1,3 +1,11 @@
+> **État au 15/11 16:45 : version retenue = défi A/B** (`film_ab.html`, voix `voix_ab2/`, son `son_ab.py`). h a jugé l'ouverture « plenty of tread » trop sage
+> (l'intérêt arrivait après 5 s), a choisi sur carte l'ouverture A parmi trois (`film.html --set HOOK=A|B|C`), puis demandé : question écrite en haut et dite dès 0 s
+> (« WHICH TIRE IS 7 YEARS OLDER? »), fin simplifiée (trouver les 4 chiffres, lire son manuel, roue de secours ; Michelin retiré de la voix et de l'image : deux
+> recommandations distinctes embrouillent). Voix : « Which of these tires is seven years older? A… or B? Same tread. Same shine. The answer is stamped right here. A small
+> oval, four digits. 24, 19. Week 24 of 2019. That's its birthday. And B? 26, 26. Brand new. Rubber ages even parked. Ford says replace at six years, whatever the tread.
+> So find your four digits, and check your own manual. And don't forget the spare. Send this to someone driving on old tires. » 28,2 s, film 28,8 s. Les sections
+> ci-dessous décrivent la version 1 (`film.html`, `voix/`), gardée comme trace ; les faits (§2) valent pour les deux.
+
 # Reel auto « l'âge des pneus » (plenty of tread… so why might it need replacing?) : dossier (skill film-canvas)
 
 Fil « Produire le Reel âge des pneus », 15/11/2026, Fable 5.1. Sujet choisi par h (15/11 15:14) dans la fiche

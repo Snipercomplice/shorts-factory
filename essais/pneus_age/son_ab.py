@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bande-son du Reel « l'âge des pneus », version défi A/B (film_ab.html, 29,6 s ; même principe que son.py). Les instants viennent de la scène (film.html → window.timeline(), fichier timeline_ab.json) :
+"""Bande-son du Reel « l'âge des pneus », version défi A/B (film_ab.html, 28,8 s ; même principe que son.py). Les instants viennent de la scène (film.html → window.timeline(), fichier timeline_ab.json) :
 chaque bruitage part d'un changement d'état dessiné, aucun temps posé à la main ici.
 Enregistrements réels Mixkit (licence lue le 12/11, son/jasmin/preuves/) : clic mécanique 1131 (la lampe du téléphone), case cochée 1120 (✓, ✓?, repères,
 fiches), brindille 2945 filtrée (la gomme qui se craquelle, trois fois, de plus en plus franc), vent d'hiver 1175 très bas (brise du soir), « Vastness » 292
@@ -17,7 +17,7 @@ from son_canvas import *
 
 S = "/mnt/project-files/son"; H = os.path.dirname(os.path.abspath(__file__))
 EV = evenements(f"{H}/timeline_ab.json")
-DUR = 29.6; N = int(SR * DUR); T = np.arange(N) / SR
+DUR = 28.8; N = int(SR * DUR); T = np.arange(N) / SR
 
 
 def main():
@@ -26,10 +26,10 @@ def main():
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
     # 1. brise du soir, très bas, constante ; musique Vastness constante
     w = lire(f"{S}/demarrage/src/1175.wav"); w = bande(boucle(w, 0.5, 12.5, N, 0.8), 80, 5000); w /= rms(w)
-    amb += w * courbe([(0, -36), (28.6, -36), (29.6, -60)], T)[:, None]
+    amb += w * courbe([(0, -36), (27.8, -36), (28.8, -60)], T)[:, None]
     mu = lire(f"{S}/essence/musique/292.mp3"); off = int(20.0 * SR)
     m = mu[off:off + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m)
-    amb += m * courbe([(0, -40), (0.5, -31), (28.8, -31), (29.6, -60)], T)[:, None]
+    amb += m * courbe([(0, -40), (0.5, -31), (28.0, -31), (28.8, -60)], T)[:, None]
     # 2. la lampe du téléphone : clic (1131)
     clk = norm(lire(f"{S}/portiere/src/1131.wav")); tick = norm(bande(lire(f"{S}/portiere/src/1120.wav"), 1200, None))
     for t in EV["torch"]: poser(fx, clk, t, 0.0, 0.25, -10, fi=0.001)
@@ -63,12 +63,12 @@ def main():
     twig = norm(bande(lire(f"{S}/portiere/src/2945.wav"), 500, 9000))
     for t, gdb in zip(EV.get("crack", []), [-20, -16, -12]): poser(fx, twig, t, 0.0, 0.45, gdb, fi=0.001, fo=0.2, vitesse=1.15)
     # 7. voix : voix_montee.wav à 0 s ; ambiance −9 dB sous la voix, bruitages −4 dB
-    vx = lire(f"{H}/voix_ab/voix_montee.wav", mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))
+    vx = lire(f"{H}/voix_ab2/voix_montee.wav", mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))
     ducking(amb, fx, vx)
     voixm = np.stack([vx, vx], 1) / 2 ** 0.5 / rms(vx[np.abs(vx) > 0.01]) * db(-15)
     mix = amb + fx + voixm
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
-    for nom, a0, a1 in [("A/B 0,2", 0.2, 0.8), ("? 3,1", 3.1, 3.6), ("✓ 4,3", 4.3, 5.2), ("A or B 6,1", 6.1, 7.0), ("chiffres 10,1", 10.1, 11.1), ("2626 16,7", 16.7, 17.5), ("craque 19,5", 19.5, 20.0), ("fiche 24,6", 24.6, 25.0)]:
+    for nom, a0, a1 in [("0 s", 0.0, 0.5), ("A or B 2,2", 2.2, 3.2), ("✓ 3,4", 3.4, 4.2), ("chiffres 8,1", 8.1, 9.1), ("2626 14,8", 14.8, 15.6), ("craque 17,6", 17.6, 18.1), ("fiche 22,4", 22.4, 22.8)]:
         i, j = int(a0 * SR), int(a1 * SR)
         print(f"  {nom:16s} bruitages {20 * np.log10(rms(fx[i:j]) / vref + 1e-9):6.1f} dB · ambiance+musique {20 * np.log10(rms(amb[i:j]) / vref + 1e-9):6.1f} dB")
     if jusqua:
