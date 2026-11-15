@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Bande-son du Reel « pare-brise embué » (24,6 s). Que des enregistrements réels Mixkit, aucun bruitage de dessin animé :
-moteur au ralenti un matin froid (dehors, puis étouffé dans l'habitacle), clics des boutons RECIRC et A/C, le ventilateur
-de la clim qui démarre à l'appui sur A/C (Mixkit 1833, déjà retenu pour le Reel clim), et « Possible Dreams » (Mixkit 599,
-musique douce sous la voix, consigne de h du 14/11 01:03), coupée sur le dernier plan (h 01:35) : la fin = ventilateur et moteur.
+"""Bande-son du Reel « pare-brise embué », VERSION GRILLE RÉTENTION (15/11, 31,6 s). Que des enregistrements réels Mixkit, aucun bruitage de dessin animé :
+moteur au ralenti un matin froid (dehors en P1 et P5, étouffé dans l'habitacle, très bas sous la coupe), crans de la molette et clics des boutons
+(Mixkit 2585), le ventilateur de la clim (Mixkit 1833, déjà retenu pour le Reel clim) qui monte quand le chauffage passe à fond puis quand papa
+allume l'A/C, petit « tic » de case cochée (Mixkit 1120) sur le « ✓? » qui vacille, souffle (166) quand la vitre se dégage, et « Vastness »
+(Mixkit 292) en ambiance tout du long, niveau constant (h 14/11 15:12, comme la dernière pince) ; fin = ventilateur + moteur, pas d'envolée (h 14/11 01:35).
 
   python3 essais/buee/son.py sortie.wav [--voix voix_cale.wav]
   ffmpeg -i image.mp4 -i sortie.wav -c:v copy -c:a aac -b:a 192k -shortest film.mp4
 
-Sources (hors dépôt, licence Mixkit Sound Effects / Stock Music Free lue le 12/11) : pneus/src/1621.wav (moteur),
-retro/src/2585.wav (clic), clim/src/1833.wav (ventilateur), pack_v2/src/mixkit/166 et 175 (balayages), jasmin/musique/599.mp3.
-Repères (temps film, = SS et SUBS de film.html) : P1 0-4,0 de face, dehors ; P2 4,0-9,2 habitacle, RECIRC à 5,32, A/C à 7,12,
-molette 7,9-8,4 ; P3 9,2-19,4 coupe ; P4 19,4-24,6 de face, la vitre se dégage, carton à 20,0.
+Sources (hors dépôt, licence Mixkit Sound Effects / Stock Music Free lue le 12/11) : pneus/src/1621.wav (moteur), retro/src/2585.wav (clic),
+clim/src/1833.wav (ventilateur), pack_v2/src/mixkit/166, 175 (balayages), 1120 (tic), essence/musique/292.mp3 (Vastness).
+Repères (temps film, = SS et SUBS de film.html) : P1 0-4,9 de face, dehors ; P2 4,9-8,6 habitacle : molette 5,5-6,1, RECIRC allumé 6,65, « ✓? » 7,5 ;
+P3 8,6-13,3 coupe ; P4 13,3-27,9 habitacle : essuyage 15,8-17,3, papa RECIRC off 24,45, A/C on 25,35, la vitre se dégage dès 25,6 ;
+P5 27,9-31,6 de face, carton 28,4, partage 28,05-31,0.
 """
 import subprocess, sys
 import numpy as np
 
-SR, DUR = 48000, 28.0
+SR, DUR = 48000, 31.6
 N = int(SR * DUR); T = np.arange(N) / SR
 S = "/mnt/project-files/son"
 PN = f"{S}/pneus/src"
@@ -66,37 +68,43 @@ def main():
     voixf = sys.argv[sys.argv.index("--voix") + 1] if "--voix" in sys.argv else "voix_cale.wav"
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
 
-    # 1. moteur au ralenti (Mixkit 1621, grave) : dehors en P1 et P4, étouffé dans l'habitacle (P2), très bas sous la coupe
+    # 1. moteur au ralenti (Mixkit 1621, grave) : dehors en P1 et P5, étouffé dans l'habitacle (P2, P4), très bas sous la coupe
     rd = lire(f"{PN}/1621.wav"); rdl = boucle(rd, 0.4, 9.0, 0.5)
     dedans = bande(rdl, 40, 380); dedans /= rms(dedans)
     dehors = bande(rdl, 50, 1800); dehors /= rms(dehors)
-    amb += dehors * courbe([(0, -30), (3.95, -30), (4.05, -80), (19.35, -80), (19.45, -27), (28.0, -30)])[:, None]
-    amb += dedans * courbe([(0, -80), (3.95, -80), (4.05, -27), (9.15, -27), (9.25, -38), (19.35, -38), (19.45, -80)])[:, None]
+    amb += dehors * courbe([(0, -26), (4.85, -26), (4.95, -80), (27.85, -80), (27.95, -26), (31.0, -29), (31.6, -40)])[:, None]
+    amb += dedans * courbe([(0, -80), (4.85, -80), (4.95, -27), (8.55, -27), (8.65, -38), (13.25, -38), (13.35, -27), (27.85, -27), (27.95, -80)])[:, None]
 
-    # 2. le ventilateur de la clim (Mixkit 1833) : démarre à l'appui sur A/C, monte quand la molette passe au chaud,
-    #    reste en dessous pendant la coupe, s'entend encore dehors, plus bas, quand la vitre se dégage
+    # 2. le ventilateur (Mixkit 1833) : déjà en route doucement dans l'habitacle, monte quand la molette passe à fond (5,5-6,1),
+    #    reste bas sous la coupe, revient en P4, remonte quand papa allume l'A/C (25,35), s'entend encore dehors quand la vitre se dégage
     fan = lire(f"{S}/clim/src/1833.wav"); fan = bande(boucle(fan, 1.0, 19.0, 0.8), 80, 7000); fan /= rms(fan)
-    amb += fan * courbe([(0, -80), (7.10, -80), (7.6, -26), (8.0, -26), (8.5, -24), (9.15, -24), (9.3, -31), (19.3, -31), (19.5, -22), (22.5, -23), (26.5, -26), (28.0, -34)])[:, None]
+    amb += fan * courbe([(0, -80), (4.9, -80), (5.0, -34), (5.5, -34), (6.1, -25), (8.55, -25), (8.7, -33), (13.25, -33), (13.4, -26), (25.3, -26), (25.8, -21), (27.85, -21), (28.0, -24), (30.5, -25), (31.6, -36)])[:, None]
 
-    # 3. les boutons : clic net de RECIRC et de A/C, un cran plus doux pour la molette
+    # 3. la molette (4 crans doux), les boutons : clic net de RECIRC (le spectateur l'allume), puis de papa : RECIRC off, A/C on ; petit cran sur la molette gardée au chaud
     ck = lire(f"{S}/retro/src/2585.wav"); ck /= np.abs(ck).max()
-    poser(fx, ck, 5.32, 0.0, 0.25, -3, fi=0.001, fo=0.08)
-    poser(fx, ck, 7.12, 0.0, 0.25, -3, fi=0.001, fo=0.08)
-    for t0 in (7.95, 8.12, 8.30): poser(fx, ck, t0, 0.0, 0.2, -14, fi=0.001, fo=0.06)
+    for t0 in (5.55, 5.72, 5.89, 6.06): poser(fx, ck, t0, 0.0, 0.2, -14, fi=0.001, fo=0.06)
+    poser(fx, ck, 6.65, 0.0, 0.25, 0, fi=0.001, fo=0.08)
+    poser(fx, ck, 24.45, 0.0, 0.25, 0, fi=0.001, fo=0.08)
+    poser(fx, ck, 25.35, 0.0, 0.25, 0, fi=0.001, fo=0.08)
+    poser(fx, ck, 26.45, 0.0, 0.2, -14, fi=0.001, fo=0.06)
+    # le « ✓? » qui vacille sur « right? » : tic de case cochée (Mixkit 1120), discret
+    tk = lire(PV + "/1120_ui_check_box.wav"); tk = bande(tk, 300, 9000); tk /= np.abs(tk).max()
+    poser(fx, tk, 7.50, 0.0, 0.5, -9, fi=0.002, fo=0.15)
 
-    # 4. musique tout du long (« a little song all along ») : « Possible Dreams », basse sous la voix ;
-    #    la phrase qui s'ouvre (22,4 s de la source) tombe sur le carton (20,0 s du film)
-    mu = lire(f"{S}/jasmin/musique/599.mp3"); off = int((22.4 - 20.0) * SR)
-    m = mu[off:off + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m[int(20.0 * SR):]) or 1
-    amb += m * courbe([(0, -40), (0.6, -30), (9.1, -30), (9.3, -28), (18.6, -28), (19.4, -80), (28.0, -80)])[:, None]   # h 14/11 01:35 : « la musique à la fin retire, il faut des bons sons »
+    # 4. musique d'ambiance tout du long : « Vastness » (Mixkit 292), niveau constant, fondu sur la toute fin
+    mu = lire(f"{S}/essence/musique/292.mp3"); off = int(20.0 * SR)
+    m = mu[off:off + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m) or 1
+    amb += m * courbe([(0, -40), (0.5, -31), (30.6, -31), (31.6, -60)])[:, None]
 
-    # 5. FX doux (« a little more pure FX (soft) ») : balayage discret aux deux coupes de la coupe (175), souffle léger quand
-    #    la buée se retire du pare-brise (166)
+    # 5. FX doux : balayage discret aux deux coupes de la coupe (175), frottement de la patte sur la vitre (166 filtré bas), souffle quand la buée se retire (166)
     tr = lire(PV + "/175_trans_short_sweep.wav"); tr = bande(tr, 200, 8000); tr /= np.abs(tr).max()
-    poser(fx, tr, 9.2 - 0.18, 0.0, None, -22, fi=0.02, fo=0.2)
-    poser(fx, tr, 19.4 - 0.18, 0.0, None, -24, fi=0.02, fo=0.2)
+    poser(fx, tr, 8.6 - 0.18, 0.0, None, -22, fi=0.02, fo=0.2)
+    poser(fx, tr, 13.3 - 0.18, 0.0, None, -24, fi=0.02, fo=0.2)
     sw = lire(PV + "/166_trans_small_sweep.wav"); sw = bande(sw, 300, 6000); sw /= np.abs(sw).max()
-    poser(fx, sw, 19.6, 0.0, None, -20, fi=0.05, fo=0.3)
+    rub = bande(sw, 200, 1800); rub /= np.abs(rub).max()
+    poser(fx, rub, 15.85, 0.0, None, -16, fi=0.1, fo=0.4); poser(fx, rub, 16.5, 0.0, None, -18, fi=0.1, fo=0.4)
+    poser(fx, sw, 25.7, 0.0, None, -20, fi=0.05, fo=0.3)
+    poser(fx, sw, 28.1, 0.0, None, -22, fi=0.05, fo=0.3)
 
     # 6. voix posée ; ambiance et musique baissent de 9 dB pendant qu'elle parle, les clics de 4 dB
     vx = lire(voixf, mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))
@@ -108,7 +116,7 @@ def main():
     mix = amb + fx + voixm
 
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
-    for nom, a0, a1 in [("P1 dehors", 0.0, 4.0), ("P2 habitacle", 4.0, 9.2), ("P2 clic", 5.3, 5.45), ("P2 ventilo", 8.5, 9.2), ("P3 coupe", 9.2, 19.4), ("P4 dehors", 19.4, 24.6), ("P4 carton", 20.3, 23.2)]:
+    for nom, a0, a1 in [("P1 dehors", 0.0, 4.9), ("P2 molette", 5.5, 6.15), ("P2 clic RECIRC", 6.63, 6.8), ("P2 tic ✓?", 7.5, 7.75), ("P3 coupe", 8.6, 13.3), ("P4 essuyage", 15.85, 17.3), ("P4 buée totale", 17.85, 22.9), ("papa clic RECIRC", 24.43, 24.6), ("papa clic A/C", 25.33, 25.5), ("vitre se dégage", 25.7, 27.9), ("P5 dehors carton", 27.9, 31.6)]:
         i, j = int(a0 * SR), int(a1 * SR)
         print(f"  {nom:13s} bruitages {20 * np.log10(rms(fx[i:j]) / vref + 1e-9):6.1f} dB · ambiance+musique {20 * np.log10(rms(amb[i:j]) / vref + 1e-9):6.1f} dB")
 
