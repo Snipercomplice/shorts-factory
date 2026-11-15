@@ -42,6 +42,7 @@ d'envoyer la vidéo ?*
 | Audience de la chaîne | `editorial/audiences.md` | étape 1 | quand un commentaire ou une stat révèle une croyance ou une inquiétude |
 | Bibliothèque créative | `editorial/mecanismes.md` | étape 2 (répertoire d'angles, pas un menu obligatoire) | étape 6 : mécanisme observé ailleurs, ou statut révisé par nos stats |
 | Historique de nos expériences | `editorial/experiences/` (INDEX + une fiche par contenu publié) | étapes 2 et 5 (qu'a-t-on déjà essayé, qu'est-ce qui a déçu ?) | avant publication (hypothèses), puis à H+3, H+24, H+72 |
+| Méthode de rétention | `editorial/methode_retention.md` (10 points, 5 phases) | étape 3, avant la voix | quand un bilan change le statut d'un point |
 | Sélection | `editorial/selection/<date>_<sujet>.md` (gabarit `GABARIT.md`) | — | à chaque nouveau contenu, avant toute voix |
 
 Lire l'INDEX des expériences et les mécanismes en entier (courts) ; une fiche d'expérience seulement quand elle sert.
@@ -78,8 +79,12 @@ un sujet ni un angle (elle ne départage que deux concepts à égalité).
 
 ### Étape 3 — Construire la progression
 Chaque phrase remplit une fonction narrative : créer une attente, ajouter un enjeu, fournir un indice, provoquer une
-surprise, faire progresser la démonstration ou résoudre. Une phrase qui ne fait rien avancer est remise en question. Ne pas
-révéler inutilement toute la réponse dès le départ, mais ne pas la retarder au point de frustrer. La structure
+surprise, faire progresser la démonstration ou résoudre. Une phrase qui ne fait rien avancer est remise en question.
+**Avant la voix, passer la check-list `editorial/methode_retention.md`** (image à 0 s ; preuve, agitation, promesse sans la
+réponse avant 5 s ; carte des boucles : jamais zéro question ouverte, la dernière se ferme après 65 % ; « donc / mais » entre
+chaque temps ; relances dont un silence avant la réponse ; motif d'envoi écrit ; sortie en 3 s). Elle remplace la fiche
+8 points de la grille approfondie et l'ancienne consigne « solution après 70 % » : le geste peut venir plus tôt si sa preuve
+ou son pourquoi reste ouvert (clé morte). Ses points sont des hypothèses ou des tendances, pas des règles validées. La structure
 hook → développement → payoff est un outil, pas un moule. Écrire, temps fort par temps fort, la question que se pose le
 spectateur (colonne « dans sa tête » de la fiche).
 
@@ -135,7 +140,7 @@ sans h ; rythme de publication décidé par h.
 
 ## Livrables
 1. **Fiche de sélection** (`editorial/selection/<date>_<sujet>.md`) : étape 1, ≥ 3 concepts comparés, critique sceptique,
-   choix défendu, progression, hypothèses chiffrées. Coût visé : un seul fichier, sans rendu (au plus une planche de trois
+   choix défendu, progression avec la check-list de rétention, hypothèses chiffrées. Coût visé : un seul fichier, sans rendu (au plus une planche de trois
    premières images si l'ouverture se joue à l'image).
 2. **Fiche d'expérience** (`editorial/experiences/<id>.md`, gabarit `GABARIT.md`) créée avant publication, complétée aux
    bilans ; une ligne dans `editorial/experiences/INDEX.md`.
@@ -144,5 +149,5 @@ sans h ; rythme de publication décidé par h.
 ## Réutilisable ailleurs
 Rien ici n'est propre à l'automobile. Pour une autre chaîne ou la chaîne FR longue : une section dans
 `editorial/audiences.md`, une fiche de sélection par vidéo (pour une vidéo longue : par chapitre, la question du spectateur
-remplace le hook), et les mêmes fiches d'expérience avec les mesures de la plateforme (rétention relative YouTube au lieu
+remplace le hook ; adaptation de la check-list de rétention en bas de `methode_retention.md`), et les mêmes fiches d'expérience avec les mesures de la plateforme (rétention relative YouTube au lieu
 du % regardé IG).
