@@ -1,0 +1,138 @@
+# Bibliothèque créative : mécanismes
+
+Un **répertoire** d'angles et de procédés, pas un menu obligatoire. Chaque mécanisme dit ce qu'il provoque dans la tête du
+spectateur, où on l'a vu marcher, ce qu'on en a fait, ses limites et son **statut chez nous** :
+*observé ailleurs* → *essayé (n = 1)* → *tendance (n ≥ 2, même sens, comparé au même âge)* → *règle validée (h)*.
+On fusionne deux mécanismes voisins plutôt que d'en ajouter un ; un mécanisme peut redescendre. Sources détaillées en
+bas de page. Mise à jour : 15/11/2026.
+
+## A. Ouvrir : créer la question
+
+**1. Croyance validée puis renversée** (« …right? »)
+- Tête : « oui, c'est ce que je fais » → « attends, non ? ». Curiosité maximale quand on croit à ~50 % une réponse
+  fausse (Kang & Loewenstein 2009) ; la fausse intuition jouée avant la correction double l'apprentissage (Muller 2008).
+- Ailleurs : Veritasium (« misconception first ») ; McKeaveney « Which video got us more sales? ».
+- Chez nous : pince (×40 la médiane), portière (2,6 k), garage V2 (en mesure).
+- Limites : il faut une croyance réellement répandue, écrite en une phrase ; sinon le « right? » sonne faux. Usé si
+  systématique : 3 Reels de suite l'ont utilisé.
+- Statut : **essayé, résultats opposés** (pince forte, portière faible) : le mécanisme ne suffit pas sans enjeu fort.
+
+**2. Prise de position A/B** (« Which of these…? »)
+- Tête : le spectateur parie avant de savoir ; il reste pour vérifier s'il a gagné. Participation sans commentaire requis.
+- Ailleurs : McKeaveney 27/10 (4,2 M lectures), « You got your answer? ».
+- Chez nous : âge des pneus (publié 15/11, en mesure).
+- Limites : les deux options doivent sembler plausibles à 50/50 ; si l'une est évidemment fausse, pas de pari.
+- Statut : **essayé (n = 1), en mesure**.
+
+**3. Défi d'observation** (« Can you find it? »)
+- Tête : chercher soi-même dans l'image ; fierté si on trouve, envie de revoir sinon.
+- Ailleurs : énigmes visuelles, « spot the difference » ; format D de l'enquête McKeaveney.
+- Chez nous : contenu dans les pneus (trouver l'ovale DOT).
+- Limites : vrai défi lisible au téléphone, pas un texte illisible fait pour forcer le revisionnage.
+- Statut : *observé ailleurs*.
+
+**4. Mystère visuel / contradiction concrète** (« Nobody's foot is on the gas. So why is the pedal going down? »)
+- Tête : l'image montre une chose impossible ; il faut l'expliquer. Erreur de prédiction = l'attention remonte.
+- Ailleurs : Zack D Films (le fait le plus étrange en une phrase) ; angle préféré par h (15/11).
+- Chez nous : jamais fait en Reel.
+- Limites : le mystère doit se voir à 0 s sans texte ; la résolution doit être exacte (pas d'exagération).
+- Statut : *observé ailleurs* — **à essayer** (pari prioritaire, hors de nos 3 derniers mécanismes).
+
+**5. Résultat d'abord, puis la cause**
+- Tête : « comment on en est arrivé là ? ». Connaître la fin ne gâche pas l'envie (Leavitt & Christenfeld 2011).
+- Ailleurs : MrBeast (prouver tout de suite que la promesse sera tenue) ; crash-tests.
+- Chez nous : l'étincelle à 0 s de la pince en est une forme (enjeu montré, geste caché).
+- Limites : montrer la conséquence, cacher le geste ; sinon la vidéo est finie à 1 s.
+- Statut : **essayé dans la pince**, non isolé.
+
+**6. L'objet du spectateur** (« If your X looks like this… »)
+- Tête : il reconnaît SON objet avant de savoir de quoi on parle ; c'est lui qui est concerné.
+- Ailleurs : McKeaveney (courbe de rétention, 307 k vues) ; Car Care Nut ; secteur auto (flèche de jauge, « 38 years and
+  I just learned this »).
+- Chez nous : flèche de jauge (prêt, non publié), pneus (le flanc).
+- Limites : objet reconnaissable à 0 s au téléphone (portière à 0 s = un aplat beige, échec).
+- Statut : *observé ailleurs*, principe déjà dans nos critères.
+
+**7. Diagnostic à plusieurs cas** (gabarit répété ×3 puis le bon)
+- Tête : la répétition rend la structure prévisible ; on reste pour le dernier cas, la récompense.
+- Ailleurs : McKeaveney (hook / buildup / payoff ×3 puis la bonne courbe).
+- Chez nous : jamais fait.
+- Limites : il faut 3 cas vrais et distincts ; inutile quand il n'y a qu'un cas.
+- Statut : *observé ailleurs*.
+
+## B. Tenir : rendre la question plus pressante
+
+**8. Escalade d'enjeu** (gêne → coût → danger ou surprise forte)
+- Tête : chaque phrase rend la réponse plus chère, jamais plus claire. Crainte et émerveillement font partager ;
+  l'utilité seule fait enregistrer sans porter (Berger & Milkman 2012).
+- Chez nous : pince (gaz → étincelle → « explode ») ; volant bloqué (utile seul : enregistrements, pas de portée).
+- Limites : enjeu vrai et sourcé ; un cas rare n'est pas la conséquence normale (leçon A5).
+- Statut : **tendance** (pince, freins, ép. 7 : le danger retient ; seul, il ne fait pas partager).
+
+**9. Information nouvelle toutes les 1-3 s, sans changer de plan**
+- Tête : quelque chose de neuf à comprendre, pas seulement à regarder. Information comprise ≠ information ajoutée (h 15/11).
+- Ailleurs : McKeaveney (même cadre, graphique, flèche, étiquette, coche).
+- Chez nous : portière v5, garage V2 (les molécules qui flottent bougent sans rien apprendre).
+- Limites : compter ce que le spectateur comprend, pas les mouvements ; un temps de respiration voulu n'est pas du vide.
+- Statut : **tendance** (plans fixes de 8 s = décrochage : portière 0-8 s, garage V1).
+
+**10. Deux questions ouvertes en parallèle / questions enchaînées**
+- Tête : une nouvelle question s'ouvre avant que la précédente se ferme ; il n'y a jamais de raison de partir.
+- Ailleurs : McKeaveney (« there is never a moment where you're not asking a question ») ; voiture qui roule seule.
+- Chez nous : pneus (laquelle ? → où est la date ? → et B ? → et la roue de secours ?).
+- Limites : sur 25 s, deux questions complexes surchargent.
+- Statut : *observé ailleurs*, essayé partiellement.
+
+**11. Un lieu, une action continue, la caméra qui entre dans l'objet**
+- Tête : pas besoin de se réorienter ; le zoom promet un détail caché.
+- Chez nous : pince, portière v5, pneus (cylindre qui pivote, zoom dans l'ovale) ; échecs à plans multiples (jasmin, portière v1-v4).
+- Limites : un décor où rien ne vit reste un dézoom.
+- Statut : **tendance** (préférence répétée de h + pince).
+
+## C. Récompenser et faire envoyer
+
+**12. Réponse tard, exacte, montrée par un geste**
+- Tête : la question du hook se ferme mot pour mot ; le geste se retient.
+- Chez nous : pince (solution à 74 %), portière (68 %), garage V2 (65 %), pneus (première révélation 43 %, puis relances).
+- Limites : retarder par une action, jamais par une attente vide ; trop tard = frustration.
+- Statut : **essayé**, non isolé (la pince le combine avec 1 et 8).
+
+**13. Un destinataire nommé** (« Send this to someone who… »)
+- Tête : le spectateur pense à une personne précise ; envoyer = rendre service ou faire un clin d'œil.
+- Ailleurs : Mosseri (le Reel qu'on envoie à son frère) ; Berger (lien social, protéger un proche).
+- Chez nous : toutes les fins depuis le 14/11. Partages pince 0,4 % des comptes, portière 0,1 %, Anjela 2,3 %.
+- Limites : la phrase ne crée pas le motif d'envoyer ; c'est le sujet (danger pour un proche, découverte à montrer).
+- Statut : *essayé*, effet **non démontré**. Notre point faible n° 1 est l'envoi, pas la rétention.
+
+**14. Un objet à garder** (fiche finale en 3 cases, la ligne à répéter)
+- Tête : « je l'enregistre pour le jour où » ; une phrase de 7 mots redisable comme si elle était de soi.
+- Ailleurs : Anjela (4 % d'enregistrements) ; Berger (paraître malin).
+- Chez nous : fiche finale garage, pneus.
+- Statut : *essayé*, en mesure (enregistrements pince 0,5 %).
+
+**15. Republier un gagnant avec une composante changée**
+- Ailleurs : McKeaveney (22/09 → 11/11 : 2,3 M puis 1,8 M).
+- Chez nous : candidat ép. 29 (filet, record Shorts) vers le 4/12 ; la pince plus tard.
+- Statut : *observé ailleurs*.
+
+## D. Ce qui a échoué chez nous (anti-mécanismes)
+- **Hook qui contient la réponse** : pression des pneus (« Don't fill to this number »), essence, rétroviseur, clé morte :
+  tous plafonnent à 1 600-2 900 vues. *Tendance (n = 4).*
+- **Sujet choisi parce qu'il est facile à dessiner** : portière, buée. *Observation, h 15/11.*
+- **Utile sans doute ni enjeu** : portière (abandon 30 %, partage 0,1 %), volant. *Tendance.*
+- **Titre statique en haut** : jugé « pas esthétique » par h (15/11) ; remplacé par le sous-titre parlé, sauf un défi
+  qui doit se comprendre son coupé dès 0 s (pneus). *Préférence de h.*
+- **Mouvement décoratif pris pour du rythme** (molécules qui flottent, panoramique vide). *Observation.*
+- **Bras en bâton, plans en perspective mal dessinés** : « c'est pas beau ». *Préférence de h.*
+
+## E. À explorer (rien encore chez nous)
+Humour de reconnaissance (moustique à 3 h du matin, hors auto) ; histoire avec un personnage qui veut et échoue ;
+expérience filmée en direct (« on a testé ») transposée en Canvas ; comparaison chiffrée spectaculaire ; questions de
+commentaires transformées en sujet.
+
+## Sources
+- McKeaveney : `/mnt/project-files/recherche/compte_robertmckeaveney/analyse_compte.md`, `/mnt/project-files/recherche/reel_DfrEJGFTZ7J/analyse.md`.
+- Anjela Petkova (Threads) et nos captures IG : `/mnt/project-files/recherche/threads_anjela_2026-11-15/fiche.md`.
+- Grille rétention sourcée (Mosseri, Kang, Berger & Milkman, Leavitt, Cutting) : `/mnt/project-files/recherche/grille_retention_approfondie_2026-11-15.md`.
+- Moteurs du partage, Muller, Zack D Films : `/mnt/project-files/recherche/viralite_psychologie_exemples_2026-10-31.md`.
+- Sujets et angles : `recherche/selection_sujets_jesavaispas_2026-11-15.md`.

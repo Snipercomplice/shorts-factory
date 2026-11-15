@@ -15,6 +15,7 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 
 | Étape | Outil | Où ça tourne | Validation humaine |
 |---|---|---|---|
+| 0. Concevoir (15/11) | skill `cerveau-editorial` : partir de la tête du spectateur (`editorial/audiences.md`), comparer ≥ 3 concepts avec la bibliothèque créative (`editorial/mecanismes.md`) et l'historique (`editorial/experiences/`), critique d'un spectateur sceptique, fiche `editorial/selection/<date>.md` ; après publication, fiche d'expérience complétée à H+3, H+24, H+72 | cloud | aucune, sauf arbitrage important ; h évalue le film fini et donne le feu vert de publication |
 | 1. Choisir un sujet | `python3 tools/sujets.py --prochain` (file `sujets/file_sujets.json`, 6 portes mesurables du brief §0 v2.8 : S+E+D+I ≥ 10, le raton laveur peut faire l'erreur, croyance prouvée, perte visible à 0 s, scènes présentes, espacement), puis juge `tools/juges.py sujet` ; `episodes/CATALOGUE.md` (ce qui est déjà dit, table classée générée), `sujets/liste_30_sujets.md`, `production/sujets.json`, `tools/outliers.py` ; tendances de la semaine : dernier `recherche/radar/<date>.md` (`tools/radar.py`, chaque lundi par la tournée du Mac ; chaînes suivies dans `config/radar_chaines.txt`) | cloud (radar : Mac) | choix de h |
 | 2. Écrire le texte (YouTube ≤ 30 s + TikTok 35-45 s) | **avant d'écrire** : `tools/essai_accroche.py attribuer episodes/<id> --type <type> --creneau <A/B/C>` tire la variante d'accroche A ou S (essai n° 2, `recherche/veille/ESSAIS.md`, protocole préenregistré : strate sujet × créneau, bilan à 3 niveaux, `arreter` = retour arrière) ; skill `script-short`, `tools/check_script.py` (dont la règle A de l'accroche, `tools/accroche.py`, ALERTE seulement en variante A ; `--historique` = accroches publiées et leurs stats IG), juge de clarté et d'accroche `tools/critique_planche.py --texte` (C0) | cloud | **« ok ép. N »** |
 | 3. Voix | `tools/voix_gemini.py` (voix Kore ; garde le seul son du WAV renvoyé par Gemini et refuse une voix avec clic ou bruit final) ; `tools/reparer_voix.py` (vérifie/répare une voix ou une vidéo déjà mixée qui a ce défaut, ép. 6 à 24) ; repli `tools/voix_chatterbox.py` | cloud / Mac | écoute |
@@ -31,9 +32,10 @@ sujet ─► texte ─► voix ─► calage mot à mot ─► images ─► mon
 ## Arborescence
 
 ```
+editorial/        cerveau éditorial : audiences, bibliothèque créative (mecanismes.md), historique des expériences (une fiche par Reel), fiches de sélection
 bibliotheque/     toute la documentation (dépôt + dossier projet) triée par catégorie : INDEX.md ; contrôle tools/bibliotheque.py
 .github/workflows publication sans le Mac (publier.yml, GitHub Actions)
-.claude/skills/   méthodes réutilisables (film-canvas = réaliser une animation ; écriture, métadonnées, analyse, commentaires ; production-quotidienne obsolète)
+.claude/skills/   méthodes réutilisables (cerveau-editorial = concevoir et apprendre ; film-canvas = réaliser une animation ; écriture, métadonnées, analyse, commentaires ; production-quotidienne obsolète)
 config/           créneaux et cadence de publication (publication.json)
 docs/             modes d'emploi : routine quotidienne, API Instagram/Facebook/TikTok, programmation Chrome, guide de la vidéo longue en français (`docs/video_longue_fr.md`, avant le 1er essai), revue critique Claude × GPT (`docs/revue_gpt/` : audit, réponses, règles ; discussion en issue)
 episodes/<id>/    un dossier par épisode : script.json, episode.json, words.json, timeline.json, statut.json, voix.mp3

@@ -1,6 +1,6 @@
 # Leçons actives (contexte de démarrage)
 
-Règles en vigueur au 12/11/2026, tirées de `lecons_archive.md` (historique intégral, par `grep` seulement). Plafond 8 Ko. Fait foi ici ; copie versionnée dans le dépôt : `docs/lecons_actives.md`, recopiée à chaque modification. Réalisation : skill `film-canvas`.
+Règles en vigueur au 15/11/2026, tirées de `lecons_archive.md` (historique intégral, par `grep` seulement). Plafond 8 Ko. Fait foi ici ; copie versionnée dans le dépôt : `docs/lecons_actives.md`, recopiée à chaque modification. Conception : skill `cerveau-editorial` ; réalisation : skill `film-canvas`.
 - Nouvelle erreur : ligne datée en fin de `lecons_archive.md` + entrée « LEÇON » au journal. Elle n'entre ici que si elle vaut pour tous les fils, et en disant ce qu'elle remplace.
 - Une règle dépassée sort d'ici (elle reste dans l'archive).
 
@@ -13,7 +13,7 @@ Règles en vigueur au 12/11/2026, tirées de `lecons_archive.md` (historique int
 6. **Payant.** Aucun générateur ni service payant (direction du 11/11 : pas de Gemini image, Canva IA, FLUX, ElevenLabs). Jamais de relance facturée « pour réessayer ».
 7. **GitHub = Claude seul.** Claude fusionne et ferme ses PR ; ne jamais demander à h de le faire. Chaque fil fusionne ou ferme sa PR avant de se clore.
 8. **Outils : stabilisation, pas interdiction** (h 12/11). Pas d'outil nouveau par curiosité ; un outil nouveau seulement pour un problème précis, avec un avantage démontré vite sur un cas réel, licence vérifiée.
-9. **Choix créatifs.** Nouveau sujet ou concept non préapprouvé : plusieurs concepts de structures différentes, sans rendu, choix de h ; une file vide ou un sujet bien noté ne déclenche rien. Un épisode d'une série ou d'un format déjà validé par h n'a pas besoin de nouveaux concepts. Film d'animation : UNE validation de h (GO / À CORRIGER) sur le dossier de préproduction + animatic, puis choix structurants verrouillés ; pas de validation à chaque rendu (h 12/11, skill `film-canvas`). Gel de production : bloc en tête de `plans/routine_consigne.md`.
+9. **Choix créatifs : Claude décide** (h 15/11 ; remplace « concepts, choix de h », la validation du dossier par h et le critère « dessinable »). Avant toute voix : skill `cerveau-editorial` (≥ 3 concepts comparés, spectateur sceptique, choix défendu, fiche `editorial/selection/`) ; la facilité de dessin ne choisit ni sujet ni angle. GO de h avant rendu seulement pour un arbitrage important ; sinon h évalue le film fini. Une file vide ou un sujet bien noté ne déclenche rien (gel : `plans/routine_consigne.md`).
 10. **Mesure honnête.** Juger sur les stats (H+24, H+72), pas sur l'avis d'un juge IA (corrélation ≈ 0). Trois Reels mesurent la stabilité du processus, pas la viralité d'un format. Deux tableaux séparés : productivité du studio (tokens par film, temps, retours de h, défauts trouvés avant livraison) et performance du contenu (% regardé, durée moyenne, partages ‰, abonnés). Un constat sur 2 jours = « règle provisoire ».
 
 ## B. Conventions de travail
