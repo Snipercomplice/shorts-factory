@@ -1,0 +1,741 @@
+{
+ "note": "généré par decoupage.py (ne pas éditer à la main)",
+ "day": false,
+ "nouveaute": "les numéros d'urgence et la boucle refermée",
+ "options": {
+  "overlays": []
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "maison",
+   "phrase": "c7p1s1",
+   "taped": true,
+   "sick": true,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.8
+    }
+   ],
+   "cam": [
+    {
+     "at": 1.393,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 1.443,
+     "x": 860,
+     "y": 640,
+     "s": 1.25,
+     "dur": 4.220000000000001
+    }
+   ]
+  },
+  {
+   "at": 5.883,
+   "scene": "pictos",
+   "phrase": "c7p1s2",
+   "items": [
+    {
+     "icon": "fenetre_ouverte",
+     "at": 6.133,
+     "label": "l'air",
+     "s": 2.2,
+     "x": 960
+    }
+   ],
+   "cam": [
+    {
+     "at": 5.833,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 5.883,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 2.8200000000000003
+    }
+   ]
+  },
+  {
+   "at": 8.003,
+   "scene": "maison",
+   "phrase": "c7p1s3",
+   "taped": true,
+   "sick": true,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.8
+    },
+    {
+     "at": 12.873,
+     "v": 0.2,
+     "dur": 3
+    }
+   ],
+   "window_open_at": 12.873,
+   "out_at": 13.453,
+   "cam": [
+    {
+     "at": 7.953,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 8.003,
+     "x": 900,
+     "y": 560,
+     "s": 1.1,
+     "dur": 6.679999999999999
+    }
+   ]
+  },
+  {
+   "at": 14.923,
+   "scene": "pictos",
+   "phrase": "c7p2s1",
+   "title": "Quatre gestes, dans l'ordre",
+   "items": [
+    {
+     "icon": "fenetre_ouverte",
+     "at": 19.413,
+     "label": "1. aérer"
+    },
+    {
+     "icon": "chaudiere",
+     "at": 20.573,
+     "label": "2. arrêter",
+     "bar_at": 21.173
+    },
+    {
+     "icon": "porte",
+     "at": 23.713,
+     "label": "3. sortir"
+    },
+    {
+     "icon": "telephone",
+     "at": 25.773,
+     "label": "4. appeler"
+    }
+   ],
+   "cam": [
+    {
+     "at": 14.873,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 14.923,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 12.040000000000001
+    }
+   ]
+  },
+  {
+   "at": 21.023,
+   "scene": "pictos",
+   "phrase": "c7p2s1",
+   "title": "Quatre gestes, dans l'ordre",
+   "items": [
+    {
+     "icon": "fenetre_ouverte",
+     "at": 19.413,
+     "label": "1. aérer"
+    },
+    {
+     "icon": "chaudiere",
+     "at": 20.573,
+     "label": "2. arrêter",
+     "bar_at": 21.173
+    },
+    {
+     "icon": "porte",
+     "at": 23.713,
+     "label": "3. sortir"
+    },
+    {
+     "icon": "telephone",
+     "at": 25.773,
+     "label": "4. appeler"
+    }
+   ],
+   "from_at": 14.923,
+   "cam": [
+    {
+     "at": 21.023,
+     "x": 930,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 21.073,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.05,
+     "dur": 6.1
+    }
+   ]
+  },
+  {
+   "at": 27.123,
+   "scene": "maison",
+   "phrase": "c7p2s2",
+   "taped": true,
+   "window_open_at": 0,
+   "out_at": 0,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.6
+    },
+    {
+     "at": 29.053,
+     "v": 0.05,
+     "dur": 4
+    }
+   ],
+   "cam": [
+    {
+     "at": 27.073,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 27.123,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 7.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 31.113,
+   "scene": "maison",
+   "phrase": "c7p2s2",
+   "taped": true,
+   "window_open_at": 0,
+   "out_at": 0,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.6
+    },
+    {
+     "at": 29.053,
+     "v": 0.05,
+     "dur": 4
+    }
+   ],
+   "from_at": 27.123,
+   "cam": [
+    {
+     "at": 31.113,
+     "x": 900,
+     "y": 540,
+     "s": 1.231
+    },
+    {
+     "at": 31.163,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.268,
+     "dur": 3.99
+    }
+   ]
+  },
+  {
+   "at": 35.103,
+   "scene": "urgence",
+   "phrase": "c7p2s3",
+   "numbers": [
+    {
+     "n": "15",
+     "label": "Samu",
+     "at": 36.533
+    },
+    {
+     "n": "18",
+     "label": "pompiers",
+     "at": 38.753
+    },
+    {
+     "n": "112",
+     "label": "numéro européen",
+     "at": 39.193
+    }
+   ],
+   "flag": "drapeau_fr",
+   "cam": [
+    {
+     "at": 35.053,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 35.102999999999994,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 5.359999999999999
+    }
+   ]
+  },
+  {
+   "at": 40.443,
+   "scene": "urgence",
+   "phrase": "c7p2s4",
+   "numbers": [
+    {
+     "n": "100",
+     "label": "Belgique",
+     "at": 43.813
+    },
+    {
+     "n": "112",
+     "label": "numéro européen",
+     "at": 44.413
+    }
+   ],
+   "flag": "drapeau_be",
+   "cam": [
+    {
+     "at": 40.393,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 40.443,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 5.079999999999998
+    }
+   ]
+  },
+  {
+   "at": 45.703,
+   "scene": "sang",
+   "phrase": "c7p2s5",
+   "co": true,
+   "cam": [
+    {
+     "at": 45.653,
+     "x": 960,
+     "y": 560,
+     "s": 1.05
+    },
+    {
+     "at": 45.702999999999996,
+     "x": 960,
+     "y": 560,
+     "s": 1.0,
+     "dur": 5.5
+    }
+   ]
+  },
+  {
+   "at": 51.203,
+   "scene": "pictos",
+   "phrase": "c7p2s6",
+   "items": [
+    {
+     "icon": "ambulance",
+     "at": 51.453,
+     "label": "les secours"
+    },
+    {
+     "icon": "hopital",
+     "at": 54.093,
+     "label": "l'hôpital"
+    }
+   ],
+   "cam": [
+    {
+     "at": 51.153,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 51.202999999999996,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.920000000000002
+    }
+   ]
+  },
+  {
+   "at": 56.123,
+   "scene": "pictos",
+   "phrase": "c7p2s7",
+   "items": [
+    {
+     "icon": "poumons",
+     "at": 56.373,
+     "label": "il ressort par les poumons",
+     "pulse_at": 58.273
+    },
+    {
+     "icon": "masque",
+     "at": 61.933,
+     "label": "plus vite avec de l'oxygène"
+    }
+   ],
+   "cam": [
+    {
+     "at": 56.073,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 56.123,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 7.479999999999997
+    }
+   ]
+  },
+  {
+   "at": 63.503,
+   "scene": "citation",
+   "phrase": "c7p2s8",
+   "source": "INRS, fiche toxicologique n° 47",
+   "quote": "Les séquelles semblent en rapport avec la gravité et la durée de l'intoxication.",
+   "sub": "d'où l'importance d'un traitement rapide et approprié",
+   "icon": "horloge",
+   "cam": [
+    {
+     "at": 63.453,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 63.503,
+     "x": 940,
+     "y": 560,
+     "s": 1.05,
+     "dur": 8.099999999999994
+    }
+   ]
+  },
+  {
+   "at": 67.463,
+   "scene": "citation",
+   "phrase": "c7p2s8",
+   "source": "INRS, fiche toxicologique n° 47",
+   "quote": "Les séquelles semblent en rapport avec la gravité et la durée de l'intoxication.",
+   "sub": "d'où l'importance d'un traitement rapide et approprié",
+   "icon": "horloge",
+   "from_at": 63.503,
+   "cam": [
+    {
+     "at": 67.463,
+     "x": 930,
+     "y": 560,
+     "s": 1.05
+    },
+    {
+     "at": 67.51299999999999,
+     "x": 930,
+     "y": 560,
+     "s": 1.05,
+     "dur": 3.96
+    }
+   ]
+  },
+  {
+   "at": 71.423,
+   "scene": "urgence",
+   "phrase": "c7p2s9",
+   "numbers": [
+    {
+     "n": "15",
+     "label": "Samu",
+     "at": 71.973
+    },
+    {
+     "n": "112",
+     "label": "même quand ça va mieux",
+     "at": 73.933
+    }
+   ],
+   "night": true,
+   "cam": [
+    {
+     "at": 71.373,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 71.423,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 3.5999999999999943
+    }
+   ]
+  },
+  {
+   "at": 75.543,
+   "scene": "maison",
+   "phrase": "c7p3s1",
+   "taped": true,
+   "out_at": 0,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "cam": [
+    {
+     "at": 75.493,
+     "x": 300,
+     "y": 760,
+     "s": 2.0
+    },
+    {
+     "at": 75.54299999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 6.040000000000006
+    }
+   ]
+  },
+  {
+   "at": 81.523,
+   "scene": "maison",
+   "phrase": "c7p3s3",
+   "taped": true,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.7
+    }
+   ],
+   "label": {
+    "text": "BOUCHÉE",
+    "at": 87.513,
+    "x": 1185,
+    "y": 375
+   },
+   "cam": [
+    {
+     "at": 81.473,
+     "x": 1300,
+     "y": 480,
+     "s": 2.0
+    },
+    {
+     "at": 81.523,
+     "x": 1185,
+     "y": 430,
+     "s": 2.6,
+     "dur": 9.540000000000006
+    }
+   ]
+  },
+  {
+   "at": 86.433,
+   "scene": "maison",
+   "phrase": "c7p3s3",
+   "taped": true,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.7
+    }
+   ],
+   "label": {
+    "text": "BOUCHÉE",
+    "at": 87.513,
+    "x": 1185,
+    "y": 375
+   },
+   "from_at": 81.523,
+   "cam": [
+    {
+     "at": 86.433,
+     "x": 1125,
+     "y": 430,
+     "s": 1.3
+    },
+    {
+     "at": 86.483,
+     "x": 1161.0,
+     "y": 430,
+     "s": 1.339,
+     "dur": 4.91
+    }
+   ]
+  },
+  {
+   "at": 91.343,
+   "scene": "maison",
+   "phrase": "c7p3s5",
+   "taped": true,
+   "sick": true,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0.3
+    },
+    {
+     "at": 93.693,
+     "v": 0.9,
+     "dur": 2
+    }
+   ],
+   "cam": [
+    {
+     "at": 91.293,
+     "x": 1185,
+     "y": 430,
+     "s": 2.6
+    },
+    {
+     "at": 91.343,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 7.539999999999992
+    }
+   ]
+  },
+  {
+   "at": 99.123,
+   "scene": "flamme",
+   "phrase": "c7p3s7",
+   "air": [
+    {
+     "at": 0,
+     "v": 0.2
+    },
+    {
+     "at": 99.373,
+     "v": 0.95,
+     "dur": 2.5
+    }
+   ],
+   "labels": [
+    {
+     "text": "UN FEU QUI MANQUE D'AIR",
+     "at": 99.673,
+     "x": 1330,
+     "y": 470,
+     "color": "danger",
+     "size": 48
+    }
+   ],
+   "cam": [
+    {
+     "at": 99.073,
+     "x": 960,
+     "y": 520,
+     "s": 1.25
+    },
+    {
+     "at": 99.12299999999999,
+     "x": 960,
+     "y": 560,
+     "s": 1.0,
+     "dur": 3.9000000000000057
+    }
+   ]
+  },
+  {
+   "at": 103.483,
+   "scene": "pictos",
+   "phrase": "c7p4s1",
+   "title": "Merci d'avoir regardé",
+   "items": [
+    {
+     "icon": "maison",
+     "at": 103.733,
+     "s": 1.6
+    },
+    {
+     "icon": "check",
+     "at": 106.173,
+     "label": "abonne-toi"
+    }
+   ],
+   "cam": [
+    {
+     "at": 103.433,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 103.483,
+     "x": 960,
+     "y": 540,
+     "s": 1.04,
+     "dur": 3.519999999999996
+    }
+   ]
+  },
+  {
+   "at": 107.408,
+   "scene": "pictos",
+   "phrase": "c7p4s1",
+   "title": "Merci d'avoir regardé",
+   "items": [
+    {
+     "icon": "maison",
+     "at": 103.733,
+     "s": 1.6
+    },
+    {
+     "icon": "check",
+     "at": 106.173,
+     "label": "abonne-toi"
+    }
+   ],
+   "from_at": 103.483,
+   "cam": [
+    {
+     "at": 107.408,
+     "x": 930,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 107.458,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.05,
+     "dur": 3.93
+    }
+   ]
+  }
+ ],
+ "abonne": {
+  "every": 300,
+  "dur": 4,
+  "offset": 747.267,
+  "video_total": 858.6
+ }
+}

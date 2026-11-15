@@ -1,0 +1,754 @@
+{
+ "note": "généré par decoupage.py (ne pas éditer à la main)",
+ "day": false,
+ "nouveaute": "la bougie sous le verre qui fabrique du monoxyde",
+ "options": {
+  "overlays": []
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "flamme",
+   "phrase": "c3p1s1",
+   "show_out": false,
+   "show_air": false,
+   "labels": [],
+   "cam": [
+    {
+     "at": 1.233,
+     "x": 960,
+     "y": 560,
+     "s": 0.9
+    },
+    {
+     "at": 1.2830000000000001,
+     "x": 960,
+     "y": 520,
+     "s": 1.2,
+     "dur": 6.699999999999999
+    }
+   ]
+  },
+  {
+   "at": 3.921,
+   "scene": "flamme",
+   "phrase": "c3p1s1",
+   "show_out": false,
+   "show_air": false,
+   "labels": [],
+   "from_at": 0,
+   "cam": [
+    {
+     "at": 3.921,
+     "x": 900,
+     "y": 520,
+     "s": 1.032
+    },
+    {
+     "at": 3.9709999999999996,
+     "x": 936.0,
+     "y": 520,
+     "s": 1.063,
+     "dur": 3.92
+    }
+   ]
+  },
+  {
+   "at": 7.843,
+   "scene": "flamme",
+   "phrase": "c3p1s3",
+   "show_o2": true,
+   "show_out": false,
+   "labels": [
+    {
+     "text": "OXYGÈNE",
+     "at": 8.393,
+     "x": 420,
+     "y": 470,
+     "color": "o2"
+    },
+    {
+     "text": "CARBONE",
+     "at": 9.573,
+     "x": 1380,
+     "y": 720
+    }
+   ],
+   "cam": [
+    {
+     "at": 7.793,
+     "x": 960,
+     "y": 560,
+     "s": 1.0
+    },
+    {
+     "at": 7.843,
+     "x": 960,
+     "y": 520,
+     "s": 1.1,
+     "dur": 11.04
+    }
+   ]
+  },
+  {
+   "at": 13.273,
+   "scene": "flamme",
+   "phrase": "c3p1s3",
+   "show_o2": true,
+   "show_out": false,
+   "labels": [
+    {
+     "text": "OXYGÈNE",
+     "at": 8.393,
+     "x": 420,
+     "y": 470,
+     "color": "o2"
+    },
+    {
+     "text": "CARBONE",
+     "at": 9.573,
+     "x": 1380,
+     "y": 720
+    }
+   ],
+   "from_at": 7.843,
+   "cam": [
+    {
+     "at": 13.273,
+     "x": 900,
+     "y": 520,
+     "s": 1.254
+    },
+    {
+     "at": 13.323,
+     "x": 936.0,
+     "y": 520,
+     "s": 1.292,
+     "dur": 5.43
+    }
+   ]
+  },
+  {
+   "at": 18.703,
+   "scene": "molecules",
+   "phrase": "c3p1s5",
+   "mode": "co2",
+   "join_at": 19.153,
+   "label_at": 19.553,
+   "cam": [
+    {
+     "at": 18.653,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 18.703,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 4.460000000000001
+    }
+   ]
+  },
+  {
+   "at": 23.323,
+   "scene": "flamme",
+   "phrase": "c3p2s1",
+   "air": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": 23.573,
+     "v": 0.8,
+     "dur": 2
+    }
+   ],
+   "show_air": true,
+   "cam": [
+    {
+     "at": 23.273,
+     "x": 960,
+     "y": 560,
+     "s": 1.0
+    },
+    {
+     "at": 23.323,
+     "x": 960,
+     "y": 540,
+     "s": 1.15,
+     "dur": 4.399999999999999
+    }
+   ]
+  },
+  {
+   "at": 27.843,
+   "scene": "molecules",
+   "phrase": "c3p2s2",
+   "mode": "co",
+   "join_at": 28.293,
+   "label_at": 32.293,
+   "cam": [
+    {
+     "at": 27.793,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 27.843,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 6.18
+    }
+   ]
+  },
+  {
+   "at": 33.923,
+   "scene": "molecules",
+   "phrase": "c3p2s3",
+   "mode": "nom",
+   "split_at": 36.473,
+   "cam": [
+    {
+     "at": 33.873,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 33.922999999999995,
+     "x": 960,
+     "y": 520,
+     "s": 1.05,
+     "dur": 6.82
+    }
+   ]
+  },
+  {
+   "at": 40.723,
+   "scene": "flamme",
+   "phrase": "c3p2s4",
+   "glass_at": 40.973,
+   "starve": 6.3199999999999985,
+   "out_at": 51.013,
+   "mode_co_at": 48.693,
+   "labels": [
+    {
+     "text": "MONOXYDE",
+     "at": 49.933,
+     "x": 1460,
+     "y": 320,
+     "color": "danger"
+    }
+   ],
+   "cam": [
+    {
+     "at": 40.673,
+     "x": 960,
+     "y": 520,
+     "s": 1.0
+    },
+    {
+     "at": 40.723,
+     "x": 960,
+     "y": 560,
+     "s": 1.15,
+     "dur": 11.339999999999996
+    }
+   ]
+  },
+  {
+   "at": 46.303,
+   "scene": "flamme",
+   "phrase": "c3p2s4",
+   "glass_at": 40.973,
+   "starve": 6.3199999999999985,
+   "out_at": 51.013,
+   "mode_co_at": 48.693,
+   "labels": [
+    {
+     "text": "MONOXYDE",
+     "at": 49.933,
+     "x": 1460,
+     "y": 320,
+     "color": "danger"
+    }
+   ],
+   "from_at": 40.723,
+   "cam": [
+    {
+     "at": 46.303,
+     "x": 900,
+     "y": 560,
+     "s": 1.0
+    },
+    {
+     "at": 46.352999999999994,
+     "x": 936.0,
+     "y": 560,
+     "s": 1.03,
+     "dur": 5.58
+    }
+   ]
+  },
+  {
+   "at": 51.883,
+   "scene": "maison",
+   "phrase": "c3p2s6",
+   "taped": true,
+   "boiler": [
+    {
+     "at": 0,
+     "v": 0.3
+    },
+    {
+     "at": 53.593,
+     "v": 0.9,
+     "dur": 3
+    }
+   ],
+   "gas": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": 54.993,
+     "v": 0.5,
+     "dur": 4
+    }
+   ],
+   "cam": [
+    {
+     "at": 51.833,
+     "x": 1360,
+     "y": 520,
+     "s": 2.2
+    },
+    {
+     "at": 51.882999999999996,
+     "x": 1360,
+     "y": 540,
+     "s": 2.0,
+     "dur": 5.740000000000002
+    }
+   ]
+  },
+  {
+   "at": 57.683,
+   "scene": "pictos",
+   "phrase": "c3p3s1",
+   "title": "Tous les combustibles",
+   "items": [
+    {
+     "icon": "tuyau_gaz",
+     "at": 60.753,
+     "label": "gaz"
+    },
+    {
+     "icon": "buche",
+     "at": 61.253,
+     "label": "bois"
+    },
+    {
+     "icon": "charbon",
+     "at": 61.653,
+     "label": "charbon"
+    },
+    {
+     "icon": "bouteille_gaz",
+     "at": 64.353,
+     "label": "butane, propane"
+    },
+    {
+     "icon": "bidon",
+     "at": 66.233,
+     "label": "essence"
+    }
+   ],
+   "cam": [
+    {
+     "at": 57.633,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 57.683,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 9.899999999999999
+    }
+   ]
+  },
+  {
+   "at": 62.683,
+   "scene": "pictos",
+   "phrase": "c3p3s1",
+   "title": "Tous les combustibles",
+   "items": [
+    {
+     "icon": "tuyau_gaz",
+     "at": 60.753,
+     "label": "gaz"
+    },
+    {
+     "icon": "buche",
+     "at": 61.253,
+     "label": "bois"
+    },
+    {
+     "icon": "charbon",
+     "at": 61.653,
+     "label": "charbon"
+    },
+    {
+     "icon": "bouteille_gaz",
+     "at": 64.353,
+     "label": "butane, propane"
+    },
+    {
+     "icon": "bidon",
+     "at": 66.233,
+     "label": "essence"
+    }
+   ],
+   "from_at": 57.683,
+   "cam": [
+    {
+     "at": 62.683,
+     "x": 930,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 62.733,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.0
+    }
+   ]
+  },
+  {
+   "at": 67.683,
+   "scene": "pictos",
+   "phrase": "c3p3s2",
+   "items": [
+    {
+     "icon": "chaudiere",
+     "at": 67.933,
+     "label": "chaudière"
+    },
+    {
+     "icon": "chauffe_eau",
+     "at": 70.853,
+     "label": "chauffe-eau"
+    },
+    {
+     "icon": "poele",
+     "at": 72.173,
+     "label": "poêle"
+    },
+    {
+     "icon": "cheminee",
+     "at": 72.673,
+     "label": "cheminée"
+    }
+   ],
+   "cam": [
+    {
+     "at": 67.633,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 67.68299999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 6.260000000000005
+    }
+   ]
+  },
+  {
+   "at": 73.883,
+   "scene": "pictos",
+   "phrase": "c3p3s3",
+   "items": [
+    {
+     "icon": "groupe",
+     "at": 74.133,
+     "label": "groupe électrogène"
+    },
+    {
+     "icon": "voiture",
+     "at": 76.413,
+     "label": "voiture"
+    },
+    {
+     "icon": "garage",
+     "at": 77.993,
+     "label": "garage fermé"
+    }
+   ],
+   "cam": [
+    {
+     "at": 73.833,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 73.883,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 79.603,
+   "scene": "flamme",
+   "phrase": "c3p3s4",
+   "air": [
+    {
+     "at": 0,
+     "v": 0.2
+    },
+    {
+     "at": 81.993,
+     "v": 0.9,
+     "dur": 1.5
+    }
+   ],
+   "labels": [
+    {
+     "text": "MANQUE D'AIR",
+     "at": 81.993,
+     "x": 1460,
+     "y": 300,
+     "color": "danger"
+    }
+   ],
+   "cam": [
+    {
+     "at": 79.553,
+     "x": 960,
+     "y": 520,
+     "s": 1.1
+    },
+    {
+     "at": 79.603,
+     "x": 960,
+     "y": 560,
+     "s": 1.0,
+     "dur": 4.1200000000000045
+    }
+   ]
+  },
+  {
+   "at": 83.903,
+   "scene": "pictos",
+   "phrase": "c3p3s5",
+   "items": [
+    {
+     "icon": "radiateur",
+     "at": 84.153,
+     "label": "radiateur électrique",
+     "s": 2.0,
+     "x": 760,
+     "y": 520
+    },
+    {
+     "icon": "check",
+     "at": 85.633,
+     "label": "pas de flamme",
+     "x": 1240,
+     "y": 520,
+     "s": 1.4
+    }
+   ],
+   "cam": [
+    {
+     "at": 83.853,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 83.90299999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.260000000000005
+    }
+   ]
+  },
+  {
+   "at": 88.423,
+   "scene": "pictos",
+   "phrase": "c3p3s6",
+   "items": [
+    {
+     "icon": "chaudiere",
+     "at": 88.673
+    },
+    {
+     "icon": "question",
+     "at": 90.073,
+     "label": "au plafond ?",
+     "bar_at": 91.493
+    }
+   ],
+   "cam": [
+    {
+     "at": 88.373,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 88.423,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.359999999999999
+    }
+   ]
+  },
+  {
+   "at": 92.963,
+   "scene": "molecules",
+   "phrase": "c3p3s7",
+   "mode": "balance",
+   "cam": [
+    {
+     "at": 92.913,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 92.963,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 5.760000000000005
+    }
+   ]
+  },
+  {
+   "at": 95.293,
+   "scene": "maison",
+   "phrase": "c3p3s7",
+   "taped": true,
+   "gas": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": 95.293,
+     "v": 1,
+     "dur": 3
+    }
+   ],
+   "cam": [
+    {
+     "at": 92.913,
+     "x": 960,
+     "y": 560,
+     "s": 1.15
+    },
+    {
+     "at": 92.963,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 5.760000000000005
+    }
+   ]
+  },
+  {
+   "at": 98.903,
+   "scene": "flamme",
+   "phrase": "c3p3s8",
+   "show_o2": true,
+   "labels": [
+    {
+     "text": "L'AIR",
+     "at": 104.173,
+     "x": 420,
+     "y": 470,
+     "color": "o2",
+     "size": 70
+    }
+   ],
+   "cam": [
+    {
+     "at": 98.853,
+     "x": 960,
+     "y": 520,
+     "s": 1.0
+    },
+    {
+     "at": 98.90299999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.2,
+     "dur": 7.200000000000003
+    }
+   ]
+  },
+  {
+   "at": 106.043,
+   "scene": "pictos",
+   "phrase": "c3p3s9",
+   "items": [
+    {
+     "icon": "chaudiere",
+     "at": 106.293,
+     "label": "pendant des heures"
+    },
+    {
+     "icon": "famille",
+     "at": 111.313
+    },
+    {
+     "icon": "question",
+     "at": 112.113,
+     "pulse_at": 112.513
+    }
+   ],
+   "cam": [
+    {
+     "at": 105.993,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 106.04299999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 7.140000000000001
+    }
+   ]
+  }
+ ],
+ "abonne": {
+  "every": 300,
+  "dur": 4,
+  "offset": 199.067,
+  "video_total": 858.6
+ }
+}

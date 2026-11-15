@@ -51,7 +51,7 @@ Quatre défauts au regard de la grille, du plus grave au moins grave :
    Le spectateur venu pour cette question a sa réponse vers 2:15-3:10. Le titre n° 2 du plan, « Ta chaudière marche bien. Elle peut quand
    même tuer », promet la grande boucle, payée à 13:35. Confiance : moyenne (60 %) ; à mesurer si h veut tester.
 3. **Cinq chapitres commencent par reposer la question du pont** (« Alors il reste à savoir d'où sort ce gaz » puis
-   « Alors, le monoxyde de carbone, il sort d'où, exactement ? » ; idem c3→c4, c6→c7). Et deux ponts sont des
+   « Alors, le monoxyde de carbone, il sort d'où, exactement ? » ; idem c3→c4). Et deux ponts sont des
    curiosités sans enjeu (« une molécule de plus dans l'air, on se demande bien ce qu'elle peut faire »). Confiance :
    élevée sur la redite, moyenne sur l'effet chiffré.
 4. **Le chapitre 6 (10:13-12:20) est le creux probable** : quatre paragraphes de conseils attribués, « ça sonne comme
@@ -59,10 +59,10 @@ Quatre défauts au regard de la grille, du plus grave au moins grave :
    manque est une question pour le tenir. Le chapitre contient déjà sa réponse surprenante (le détecteur n'apparaît même
    pas dans le communiqué officiel), mais elle arrive sans avoir été demandée. Confiance : moyenne.
 
-Hors grille, à corriger quel que soit le choix : l'accueil et la fin **vouvoient** (« Bonjour à tous », « Si cette
+Hors grille, à corriger quel que soit le choix : la fin **vouvoie** (« Si cette
 vidéo vous a été utile, n'hésitez pas à vous abonner ») alors que toute la vidéo tutoie (guide §3 : une adresse unique).
 
-## 3. Corrections proposées pour l'épisode 1 (texte seulement, à appliquer si h le décide)
+## 3. Corrections de l'épisode 1 (appliquées le 15/11 : h a choisi « Oui, corriger d'abord »)
 
 Elles touchent ≈ 10 phrases, soit ≈ 1 min 30 de voix à refaire sur 14:11, par la méthode existante (phrase régénérée
 avec la précédente en contexte, coupe au silence) ; les images de ces passages sont à reprendre, le reste du montage ne
@@ -75,9 +75,9 @@ bouge pas. Faits : aucun nouveau, tous déjà dans `sources.md`.
 | fin c2, 3:12 / début c3, 3:16 | « Alors il reste à savoir d'où sort ce gaz que personne ne sent. » / « Alors, le monoxyde de carbone, il sort d'où, exactement ? » | « Et si ton nez ne peut rien, la vraie question devient : est-ce que ta maison en fabrique ? » / supprimer la 2e phrase, c3 commence à « Pour le comprendre, il suffit de regarder une simple flamme. » | enjeu ramené chez le spectateur ; redite supprimée |
 | fin c3, 5:05 / début c4, 5:11 | « Mais une molécule de plus dans l'air, on se demande bien ce qu'elle peut faire à un corps humain. » / « Alors, une fois respiré, ce gaz, qu'est-ce qu'il fait ? Il passe des poumons dans le sang… » | « Mais si un appareil peut en fabriquer pendant des heures, pourquoi personne, dans cette famille, ne s'est inquiété ? » / « Une fois respiré, ce gaz passe des poumons dans le sang, aussi facilement que l'oxygène. » | relie le mécanisme à la famille ; la réponse (symptômes de grippe) arrive à la fin de c4 |
 | début c6, 10:13 | « Qu'est-ce qui protège vraiment une maison du monoxyde ? Les autorités de santé répètent les mêmes gestes à chaque automne. » | ajouter après la 1re phrase : « Beaucoup de gens pensent qu'un détecteur règle la question. On verra que le dernier communiqué des autorités de santé ne le cite même pas. » (même source que la fin de c6) | micro-boucle qui tient le chapitre des conseils jusqu'à 12:10 |
-| début c7, 12:22 | « Alors, le soir où ça arrive, qu'est-ce qu'on fait en premier ? » | supprimer (c6 vient de poser la question) ; c7 commence à « Le premier réflexe, c'est l'air. » | redite supprimée |
+| début c7, 12:22 | « Alors, le soir où ça arrive, qu'est-ce qu'on fait en premier ? » | **gardé** (15/11) : c6 annonce le moment, c7 pose une question neuve ; ce n'est pas une redite | — |
 | c7p3, 13:35 (révélation) | « La petite grille, au-dessus de la fenêtre, était bouchée avec du ruban adhésif pour garder la chaleur. » | inchangé ; image : retour au plan large de 0:50, zoom sur le ruban (le spectateur retrouve l'indice) | la réponse tombe à la fin et répond exactement à la question de 1:05 |
-| accueil 0:23 et fin 14:03 | « Bonjour à tous, et bienvenue sur la chaîne. » / « Si cette vidéo vous a été utile, n'hésitez pas à vous abonner. » | tutoyer (« Bienvenue sur la chaîne. » / « Si cette vidéo t'a été utile, abonne-toi. ») | adresse unique ; la place et l'existence de ces deux phrases restent la décision de h du 2/11 |
+| fin 14:03 | « Si cette vidéo vous a été utile, n'hésitez pas à vous abonner. » | « Si cette vidéo t'a été utile, abonne-toi. » (« Bonjour à tous » reste : pluriel neutre, décision de h du 2/11) | adresse unique |
 
 Note sur l'accueil à 0:23 : la grille déconseille toute pause entre la question et la montée, et 0-30 s est le moment le
 plus fragile. Hypothèse à mesurer, pas à imposer : si la courbe de l'ép. 1 montre une marche à 0:23-0:27, le déplacer

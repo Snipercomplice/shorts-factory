@@ -9,4 +9,4 @@ BUILD="$STUDIO/../build/$ID"
 [ -d "$STUDIO/node_modules" ] || (cd "$STUDIO" && npm install --silent)
 node "$STUDIO/build.mjs" "$EP" "$BUILD"
 cd "$BUILD"
-HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_SKIP_SKILLS=1 "$STUDIO/node_modules/.bin/hyperframes" render --fps ${FPS:-60} --crf 17 --output "$OUT" "$@"
+HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_SKIP_SKILLS=1 "$STUDIO/node_modules/.bin/hyperframes" render --fps ${FPS:-60} --crf 17 $([ -n "${RESOLUTION:-}" ] && [ "$RESOLUTION" != 1440p ] && echo --resolution "$RESOLUTION") --output "$OUT" "$@"

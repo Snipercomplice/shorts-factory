@@ -106,6 +106,11 @@ let html = fs.readFileSync(path.join(STUDIO, "runtime", "index.html"), "utf8");
 if (wide) html = html.replace('data-resolution="portrait"', 'data-resolution="landscape"').replace("width=1080, height=1920", "width=1920, height=1080")
   .replace('data-width="1080" data-height="1920"', 'data-width="1920" data-height="1080"')
   .replace('<link rel="stylesheet" href="runtime/base.css" />', '<link rel="stylesheet" href="runtime/base.css" />\n    <link rel="stylesheet" href="runtime/base16x9.css" />');
+// 1440p natif (chaîne FR, 4/11) : page 2560 × 1440, la scène 1920 × 1080 agrandie par `zoom` CSS (vectoriel, net) ;
+// garde la capture rapide de HyperFrames (--resolution force la capture lente en 4K, ≈ 2 images/s)
+if (wide && process.env.RESOLUTION === "1440p") html = html.replace("width=1920, height=1080", "width=2560, height=1440")
+  .replace('data-width="1920" data-height="1080"', 'data-width="2560" data-height="1440"')
+  .replace("</head>", '  <style>html, body { width: 2560px !important; height: 1440px !important; overflow: hidden; } #root { zoom: 1.3333333; width: 1920px !important; height: 1080px !important; }</style>\n  </head>');
 html = html.replace("{{TOTAL}}", total).replace("{{FPS}}", data.fps)
   .replace("<!--ELEMENTS-->", elements.map((f) => `<script src="runtime/elements/${f}"></script>`).join("\n    "));
 fs.writeFileSync(path.join(out, "index.html"), html);

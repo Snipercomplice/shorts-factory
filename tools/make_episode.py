@@ -125,6 +125,8 @@ def make(ep_dir):
         background[ind["type"]] = convert_times({k: v for k, v in ind.items() if k != "type"})
     if dec.get("notes"):   # annotations au feutre : faux barré, vrai entouré (ép. 12)
         background["notes"] = convert_times(dec["notes"])
+    if dec.get("abonne"):   # rappel « abonne-toi » toutes les ~5 min de la vidéo entière (chaîne FR, h 2/11)
+        background["abonne"] = dec["abonne"]
     background["shots"] = plans
 
     # ---- son

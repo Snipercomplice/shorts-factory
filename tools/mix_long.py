@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mixage d'une vidéo longue (chaîne FR) : appelé par `mix.py --long` (checkpoints 6.2, 6.3, 6.4).
-  python3 tools/mix.py --long episodes_fr/<id> [--musiques DOSSIER] [--sfx sfx.wav] [--sortie mix.wav]
+  python3 tools/mix.py --long episodes_fr/<id> [--musiques DOSSIER] [--sfx sfx.wav] [--bruits bruits.wav] [--sortie mix.wav]
 
 Entrées : `voix.mp3`, `chapitres.json` (chapitres_long.py preparer), `voix_morceaux.json` (blancs de chapitre), et
 la musique de chaque chapitre (`script.json` → chapitres[].musique, nom de fichier sans extension du pack Mixkit ;
@@ -12,6 +12,7 @@ Ce que fait le mixage :
 - dans chaque blanc de chapitre (et avant le 1er mot, après le dernier) la musique monte à SWELL_DB (défaut −20 dB)
   avec des rampes de 0,4 s, puis redescend avant le premier mot (6.3) ;
 - bruitages éventuels (`--sfx`, déjà calés sur la vidéo) à −9 dB sous la crête de la voix ;
+- ambiances et bruitages déjà dosés par `tools/piste_sons.py` (`--bruits`, référence voix à −16 LUFS) : ajoutés tels quels ;
 - gain final pour −14 LUFS intégrés, puis limiteur à −1,5 dBFS (alimiter, ffmpeg) : crête vraie ≤ −1 dBTP (6.2) ;
   mesure finale ebur128 ; ALERTE si hors −14 ± 0,5 LUFS ou crête > −1 dBTP.
 Écrit `mix.wav` (48 kHz stéréo, dans build/<id>_long/) et `mix_rapport.json` dans l'épisode : niveaux mesurés, rapport
@@ -37,20 +38,40 @@ RAMP, XFADE = 0.4, 1.5
 TARGET, TOL, TP_MAX = -14.0, 0.5, -1.0
 
 
+def ride(x, ref_db=None, win=1.0, smooth=5, lim=9.0):
+    """« Fader » lent : ramène le niveau court terme (fenêtres de 1 s lissées sur ~5 s) vers le niveau médian de la piste,
+    à ±9 dB au plus : les intros calmes et les crescendos restent à la consigne sous la voix (6.3)."""
+    w = int(win * SR)
+    k = max(1, len(x) // w)
+    db = 20 * np.log10(np.sqrt(np.mean(x[: k * w].reshape(k, w) ** 2, axis=1) + 1e-10))
+    db = np.convolve(np.pad(db, (smooth // 2, smooth // 2), mode="edge"), np.ones(smooth) / smooth, mode="valid")[:k]
+    ref = np.median(db) if ref_db is None else ref_db
+    g = np.clip(ref - db, -lim, lim)
+    gs = np.interp(np.arange(len(x)), (np.arange(k) + 0.5) * w, g)
+    return x * 10 ** (gs / 20)
+
+
 def load_music(path, n):
     x = A.read(path, SR)
+    # intro en fondu depuis le silence : on entre dans la piste là où elle atteint son niveau (fenêtres de 1 s)
+    w = np.sqrt(np.mean(x[: len(x) // SR * SR].reshape(-1, SR) ** 2, axis=1) + 1e-12)
+    db = 20 * np.log10(w)
+    ok = np.nonzero(db >= np.median(db) - 4)[0]
+    if len(ok) and ok[0] > 0:
+        x = x[int(max(0, ok[0] - 0.5) * SR):]
     x = A.normalize(x, SR, -16.0)
-    if len(x) >= n:
-        return x[:n]
-    reps = int(np.ceil(n / len(x)))
-    f = int(1.0 * SR)   # boucle : fondu enchaîné de 1 s à chaque raccord
-    out = x.copy()
-    for _ in range(reps):
-        a, b = out[:-f], out[-f:] * np.linspace(1, 0, f) + x[:f] * np.linspace(0, 1, f)
-        out = np.concatenate([a, b, x[f:]])
-        if len(out) >= n:
-            break
-    return out[:n]
+    if len(x) < n:
+        reps = int(np.ceil(n / len(x)))
+        f = int(1.0 * SR)   # boucle : fondu enchaîné de 1 s à chaque raccord
+        out = x.copy()
+        for _ in range(reps):
+            a, b = out[:-f], out[-f:] * np.linspace(1, 0, f) + x[:f] * np.linspace(0, 1, f)
+            out = np.concatenate([a, b, x[f:]])
+            if len(out) >= n:
+                break
+        x = out
+    x = ride(x[:n])
+    return A.normalize(x, SR, -16.0)
 
 
 def ebur128(path):
@@ -124,6 +145,10 @@ def main(argv):
         sx = A.read(sfx_p, SR)
         sx = np.pad(sx, (0, max(0, n - len(sx))))[:n]
         mix += 10 ** (-9 / 20) * sx / (np.abs(sx).max() + 1e-9) * np.abs(v).max()
+    br_p = opt("--bruits")
+    if br_p:
+        bx = A.read(br_p, SR)
+        mix += np.pad(bx, (0, max(0, n - len(bx))))[:n]
     # ---- niveau final : gain pour −14 LUFS, limiteur −1,5 dBFS, mesure
     import pyloudnorm as pyln
     g = TARGET - pyln.Meter(SR).integrated_loudness(np.stack([mix, mix], 1))   # mesuré en stéréo (la mono dupliquée pèse +3 dB)
@@ -139,7 +164,8 @@ def main(argv):
     # ---- rapport musique / voix (6.3) : 3 fenêtres de 10 s par chapitre, pendant la parole
     rap = []
     for c in chap:
-        a, b = c["debut"] + c.get("carton", 0) + 1, c["fin"] - 1
+        fins = [m["fin"] for m in mor if m["chapitre"] == c["id"]]   # fenêtres pendant la parole, hors montée finale
+        a, b = c["debut"] + c.get("carton", 0) + 1, min([c["fin"] - 1] + [f - 0.5 for f in fins[-1:]])
         if b - a < 10:
             continue
         for k in range(3):
