@@ -1,6 +1,6 @@
 ---
 name: film-canvas
-description: Réaliser un court film d'animation 2D original en Canvas/JS (Reel, épreuve muette, explicatif animé) avec les outils gratuits du dépôt, en quatre phases : préproduction complète avec animatic, une seule validation de h, production par scènes, contrôle qualité. À utiliser pour toute nouvelle animation ou toute reprise d'un film Canvas.
+description: Réaliser un court film d'animation 2D original en Canvas/JS (Reel, épreuve muette, explicatif animé) avec les outils gratuits du dépôt : phase 0 éditoriale (skill cerveau-editorial), préproduction avec animatic, production par scènes, contrôle qualité, h évalue le film terminé. À utiliser pour toute nouvelle animation ou toute reprise d'un film Canvas.
 ---
 
 # film-canvas
@@ -16,13 +16,15 @@ sa réalisation ; les erreurs de scénario, de cadrage et de style se découvrai
 sa vision complète, en léger, avant de rendre. Claude y tient à la fois le rôle de réalisateur, de storyboarder, de
 directeur artistique et d'animateur ; le moteur est au service du film.
 
-**Entrée attendue** : trois phrases de h suffisent (sujet, émotion recherchée, contraintes). Le reste se décide ici. Si
-l'une manque, la proposer dans le dossier plutôt que de poser une question.
+**Entrée attendue** : la fiche de sélection de la phase 0 (skill `cerveau-editorial`, h 15/11 : « Claude explore,
+sélectionne, réalise ; nous évaluons ; Claude apprend »). Sujet, angle et ouverture viennent de là, pas d'un sujet donné
+puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le meilleur angle.
 
 | Phase | Livrable | Qui décide |
 |---|---|---|
+| 0. Éditorial | **fiche de sélection** : spectateur, ≥ 3 concepts comparés, critique sceptique, choix défendu, hypothèses (`editorial/selection/`) | Claude |
 | 1. Préproduction | un **dossier unique** + un **animatic léger** | Claude |
-| 2. Validation | GO ou À CORRIGER | h, **une fois** |
+| 2. Validation | GO ou À CORRIGER, **seulement** si la phase 0 a relevé un arbitrage important ; sinon h évalue le film terminé | h |
 | 3. Production | scènes séparées, rendu final | Claude, dans le cadre verrouillé |
 | 4. Contrôle qualité | fiche de contrôle (fait / non vérifié), une version | Claude, puis feu vert de publication par h |
 
@@ -57,8 +59,7 @@ l'enverrait-il à quelqu'un ? Il doit pouvoir **se reconnaître** (situation vé
   quand il porte le sens ; une croyance montrée est étiquetée et démentie à l'image.
 - **Faits à vérifier** : tout ce que le film affirme ou laisse croire, avec sa source primaire. Un sujet « erreur
   courante » vit ou meurt là.
-- Concept neuf : comparer plusieurs concepts sans rendu (une phrase chacun), recommander, et préparer le dossier sur le
-  recommandé ; h tranche à la validation.
+- Le concept vient de la fiche de sélection (phase 0) ; le dossier la cite et ne la refait pas.
 
 ### 1.2 Carte spatiale (géographie)
 Un plan vu de dessus du lieu : positions du sujet, des personnages, des repères (horizon, astres, objets), et la
@@ -82,10 +83,12 @@ personnage et le même objet restent reconnaissables d'un plan à l'autre ; un s
 - Plafond du Canvas 2D : ambiance, lumière, illustration riche oui ; photoréalisme non.
 
 ### 1.4 Storyboard
-**Faisabilité d'abord** : classer chaque plan « je sais le dessiner bien en Canvas » ou non. Objets, visages de face,
-véhicules de face ou de profil, schémas : oui. Corps assis ou en perspective, mains qui manipulent, poses complexes : non,
-sauf preuve sur une image de qualité finale. Contourner par le cadrage (compteur, 13/11 : raton vu de face derrière le
-pare-brise, seule la tête) plutôt que dessiner mal.
+**Faisabilité, après le choix** (h 15/11 : la facilité de dessin ne choisit plus le sujet ni l'angle) : le concept
+retenu est donné ; on cherche comment le dessiner bien. Classer chaque plan « je sais le dessiner bien en Canvas » ou non.
+Objets, visages de face, véhicules de face ou de profil, schémas : oui. Corps assis ou en perspective, mains qui
+manipulent, poses complexes : à prouver sur une image de qualité finale, sinon contourner par le cadrage (compteur, 13/11 :
+raton vu de face derrière le pare-brise, seule la tête ; pince : gros plan sur l'objet) plutôt que dessiner mal ou changer
+de sujet.
 Penser en **plans et compositions**, pas en coordonnées de caméra. Pour chaque plan : fonction dramatique ; cadrage et
 échelle ; premier, deuxième, arrière-plan ; position et mouvement des personnages ; action réellement animée ; état de la
 lumière ; début et fin approximatifs ; raccord vers le suivant ; ce que le spectateur a compris à la fin du plan.
@@ -167,13 +170,15 @@ poétique, personnage qui sourit).
 nouveau sujet partage la cause qui l'a rendue nécessaire. Si non, la laisser et le dire dans le dossier (« pas de
 personnage : l'erreur se lit sur l'objet »). Un écart assumé et expliqué vaut mieux qu'une règle appliquée à vide.
 
-## Phase 2 — Validation unique
+## Phase 2 — Validation (seulement pour un arbitrage important)
 
-Présenter le dossier et l'animatic comme **un seul livrable**. h répond **GO** (histoire, esthétique, montage validés) ou
-**À CORRIGER** (telle séquence ne fonctionne pas). Pas d'autres validations intermédiaires : pas une par branche, par
-pétale ou par effet.
+Par défaut (mandat du 15/11), pas de GO avant le rendu : Claude passe sa critique sceptique sur l'animatic et les images de
+qualité finale, corrige, rend, puis h **évalue le film terminé** et donne, s'il le veut, le feu vert de publication. Un GO
+avant rendu se demande seulement pour un arbitrage important (liste dans `cerveau-editorial`, § Autonomie) : alors
+présenter dossier et animatic comme **un seul livrable**, h répond **GO** ou **À CORRIGER**, sans validations
+intermédiaires.
 
-Après le GO, les choix structurants sont **verrouillés** : histoire, storyboard, style, personnages, continuité,
+Après le GO ou, sans GO, après la critique de l'animatic, les choix structurants sont **verrouillés** : histoire, storyboard, style, personnages, continuité,
 cadrages, rythme de l'animatic. Une modification importante ensuite se justifie par un **défaut observable**, pas par une
 idée nouvelle ; elle se dit à h avec ce défaut.
 
@@ -257,8 +262,8 @@ pas de remplissage injustifié ; les défauts connus sont corrigés ou clairemen
 
 - Livrer **une** version : durée, intention, choix faits, fiche de contrôle (fait / non vérifié), limites, fichiers par
   chemin. Pas de lot de variantes à trier.
-- Publication = feu vert écrit de h pour cette vidéo, séparé du GO artistique ; puis la tournée publie (`statut.json` sur
-  `main`). Hypothèse et mesures (H+24, H+72) écrites avant ; les stats YouTube et Instagram disent où l'on décroche, pas
+- Publication = feu vert écrit de h pour cette vidéo, avec une heure ; puis la tournée publie (`statut.json` sur
+  `main`). Hypothèses et mesures (H+3, H+24, H+72) écrites avant, dans la fiche `editorial/experiences/<id>.md` ; les stats YouTube et Instagram disent où l'on décroche, pas
   la beauté du rendu.
 - Après publication, deux tableaux séparés : productivité du studio (tokens, temps, retours de h, défauts trouvés avant
   livraison) et performance du contenu (% regardé, durée moyenne, partages ‰, abonnés).

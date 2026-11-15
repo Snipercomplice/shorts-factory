@@ -11,6 +11,7 @@ Point d'entrée unique pour retrouver un document. Les fichiers **ne bougent pas
 | Catégorie | Ce qu'on y trouve |
 |---|---|
 | [Ce qui fait foi](00_reference.md) | brief de production, consigne de la routine, leçons, journal, catalogue, recueil d'astuces |
+| [Cerveau éditorial](editorial.md) | skill `cerveau-editorial`, bibliothèque créative des mécanismes, historique de nos expériences, fiches de sélection |
 | [Sujets](sujets.md) | réserve de sujets, grille de partage, radar des tendances, outliers |
 | [Écriture et accroches (hooks)](ecriture_accroches.md) | écrire pour l'oreille, envie de partager, science des accroches, skill `script-short` |
 | [Viralité et psychologie](viralite.md) | pourquoi on partage, études des Shorts viraux, analyses de nos chiffres |
