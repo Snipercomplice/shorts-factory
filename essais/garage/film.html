@@ -1,0 +1,283 @@
+<!doctype html>
+<!-- Reel auto « la voiture qu'on fait chauffer dans le garage » (skill film-canvas), fil « Produire le prochain Reel avec les leçons de la portière », 15/11/2026.
+     h 12:59 : « simple, qu'on comprend direct ; l'humain n'est pas compliqué ». Test émotionnel : geste fait (chauffer la voiture au garage, porte ouverte),
+     danger réel sans le savoir (monoxyde), envie de l'envoyer (à quelqu'un qui le fait).
+     UN SEUL PLAN, À PLAT, en coupe : l'intérieur du garage vu de côté, la grande porte ouverte à gauche sur l'allée enneigée du petit matin, la berline
+     crème garée nez au fond, le raton au volant (sa tête dans la vitre avant), le pot d'échappement côté porte. La caméra avance et recule, puis suit la
+     voiture qui sort en marche arrière ; jamais de coupe.
+     Ce qu'on voit : 0 s les bouffées d'échappement ; « so the fumes get out » elles sortent ; « But » elles reviennent et s'accumulent ; « No color » la fumée
+     disparaît mais les molécules CO restent ; les paupières du raton tombent ; papa tape à la vitre ; marche arrière dehors, ① ② ③, carton.
+     Faits : CDC (cdc.gov/carbon-monoxide/about), manuel Mazda3 2026 (gaz d'échappement), DOE Vehicle Idling 2021 (voir PREPRODUCTION.md).
+     Voix Kore (voix/voix.mp3 à 0 s, voix/envoi/voix.mp3 lue à partir de 1,82 s, posée à 24,65 s).
+     Rendu : node tools/rendu_html.mjs essais/garage/film.html sortie.mp4 --fps 30   (?muet : sans sous-titres) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+// ------------------------------------------------------------------ temps (calés sur voix/voix.mp3, silencedetect −32 dB, 15/11)
+const T = { cold: 0.28, where: 1.38, garage: 3.32, out: 4.6, check: 6.33,          // « Cold morning. Where do you let your car warm up? In the garage, door wide open, so the fumes get out… right? »
+  but: 7.44, co: 8.6, nocolor: 10.61, nosmell: 11.61,                              // « But that exhaust is full of carbon monoxide. No color. No smell. »
+  cdc: 12.84, never: 13.6, door: 14.37, knock: 15.87, forgood: 17.31,              // « The CDC says never, even with the door open. It can knock you out… for good. »
+  dad: 18.63, tap: 18.9, awake: 19.05, back: 19.71, backEnd: 21.6, thirty: 21.04, gently: 22.19, faster: 23.71,   // « Dad's trick: back it out first. Thirty seconds, then drive off gently. It warms up faster. »
+  carton: 24.55, end: 28.0 };
+const ENVOI_AT = 24.65;   // « Now send this… » de 24,65 à 27,46 s
+window.DUR = T.end; window.SHOTS = [0, T.but, T.nocolor, T.knock, T.dad, T.back, T.gently, T.end]; window.COUPES = [];
+const SUBS = [[0.28, 1.2, ['Cold morning.']], [1.38, 2.95, ['Where do you let', 'your car warm up?']],
+  [3.32, 6.1, ['In the garage, door wide open,', 'so the fumes get out…']], [6.33, 7.2, ['right?']],
+  [7.44, 10.2, ['But that exhaust is full', 'of carbon monoxide.']], [10.61, 11.4, ['No color.']], [11.61, 12.5, ['No smell.']],
+  [12.84, 15.5, ['The CDC says never,', 'even with the door open.']], [15.87, 17.15, ['It can knock you out…']], [17.31, 18.3, ['for good.']],
+  [18.63, 20.75, ["Dad's trick:", 'back it out first.']], [21.04, 23.2, ['Thirty seconds,', 'then drive off gently.']], [23.71, 24.6, ['It warms up faster.']],
+  [24.65, 27.6, ['Now send this to someone', 'who warms up in the garage.']]];
+
+// ------------------------------------------------------------------ monde (coupe vue de côté) : sol y = 300, plafond y = −760 ; porte ouverte x = −560 ; dehors à gauche
+const FLOOR = 300, CEIL = -760, DOORX = -560, DOORTOP = -420, BACKW = 620;
+const CAR = { x: 90, s: 0.9 };
+const C = { wall: '#C9C2B4', wallD: '#A69E8F', conc: '#8E8A84', concD: '#6E6A65', beam: '#7A6A58', sky0: '#F2C9A8', sky1: '#9FB4D6', snow: '#EEF2F7', snowD: '#C8D2E0',
+  smoke: '200,200,205', co: '#D9443A', coC: '#2A2D33', glass: 'rgba(170,200,235,0.35)' };
+let camZ = 1;
+
+// ---- caméra (dans le plan)
+function camAt(t) {
+  const K = [[0, 1.22, -60, -60], [2.9, 1.22, -60, -60], [3.6, 1.0, -120, -80], [7.2, 1.0, -120, -80], [8.0, 1.12, 0, -160], [12.6, 1.12, 0, -160],
+    [13.2, 0.98, -130, -100], [15.6, 0.98, -130, -100], [16.4, 1.6, 300, -90], [18.4, 1.6, 300, -90], [19.2, 1.05, 60, -60],
+    [T.back, 1.05, 60, -60], [T.backEnd + 0.4, 0.95, -1050, -80], [T.gently, 0.95, -1050, -80], [T.carton, 0.9, -1250, -100], [T.end, 0.9, -1250, -100]];
+  let z = K[0][1], cx = K[0][2], cy = K[0][3];
+  for (let i = 1; i < K.length; i++) { const u = ss(K[i - 1][0], K[i][0], t); z = lerp(z, K[i][1], u); cx = lerp(cx, K[i][2], u); cy = lerp(cy, K[i][3], u); }
+  return [z, cx, cy];
+}
+const w2s = (x, y, cam) => [540 + (x - cam[1]) * cam[0], 1000 + (y - cam[2]) * cam[0]];
+
+// ---- états
+const carX = t => CAR.x - 1300 * ss(T.back, T.backEnd, t) - 700 * Math.pow(ss(T.gently, T.end, t), 1.4);
+const drowsy = t => ss(T.knock, T.forgood + 0.8, t) * (1 - ss(T.awake, T.awake + 0.15, t));   // 0 éveillé → 1 endormi
+const coLevel = t => ss(T.but, T.cdc, t) * (1 - ss(T.back + 0.5, T.backEnd + 1.0, t));            // accumulation dans le garage
+const smokeVis = t => 1 - 0.85 * ss(T.nocolor - 0.1, T.nocolor + 0.35, t);                      // « No color » : la fumée devient invisible
+const pipe = t => { const x = carX(t); return [x + CAR.s * -402, FLOOR - CAR.s * 46]; };          // pot d'échappement (monde)
+const outside = t => carX(t) < DOORX - 200;
+
+// ---- décor
+function bg(t) {
+  // dehors : ciel du petit matin, arbres nus, allée enneigée (tout ce qui est à gauche de la porte)
+  g.fillStyle = lin(0, -1400, 0, FLOOR, [[0, C.sky1], [0.7, C.sky0], [1, '#F6DCC4']]); g.fillRect(-4000, -2500, 5000, 2800);
+  g.fillStyle = 'rgba(255,240,215,0.7)'; g.beginPath(); g.arc(-1500, -330, 120, 0, TAU); g.fill();
+  for (let i = 0; i < 9; i++) { const x = -3200 + i * 330, h = 380 + 160 * rnd(i + 3); g.strokeStyle = '#5E6474'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, FLOOR - 120); g.lineTo(x, FLOOR - 120 - h); g.stroke();
+    g.lineWidth = 6; for (let k = 0; k < 5; k++) { const y = FLOOR - 160 - h * (0.3 + 0.13 * k), s = k % 2 ? 1 : -1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + s * (60 + 30 * rnd(i + k)), y - 70); g.stroke(); } }
+  g.fillStyle = lin(0, FLOOR - 140, 0, FLOOR + 400, [[0, C.snow], [1, C.snowD]]); g.fillRect(-4000, FLOOR - 140, 5000, 1200);
+  g.fillStyle = '#B9C2CF'; g.fillRect(-4000, FLOOR, 5000, 26);
+  for (let i = 0; i < 70; i++) { g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.arc(-3900 + rnd(i) * 3300, FLOOR + 40 + rnd(i + 9) * 300, 2 + 3 * rnd(i + 5), 0, TAU); g.fill(); }
+  // garage : mur du fond, poutres, plafond, dalle
+  g.fillStyle = lin(0, CEIL, 0, FLOOR, [[0, C.wallD], [0.25, C.wall], [1, '#B8B0A2']]); g.fillRect(DOORX, CEIL - 300, BACKW - DOORX + 400, FLOOR - CEIL + 300);
+  g.fillStyle = 'rgba(0,0,0,0.07)'; for (let i = 0; i < 12; i++) g.fillRect(DOORX + i * 110, CEIL, 4, FLOOR - CEIL);
+  g.fillStyle = C.beam; g.fillRect(DOORX - 40, CEIL - 60, BACKW - DOORX + 440, 70);
+  g.fillStyle = lin(0, FLOOR - 20, 0, FLOOR + 300, [[0, C.conc], [1, C.concD]]); g.fillRect(DOORX, FLOOR, BACKW - DOORX + 400, 600);
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(DOORX, FLOOR, BACKW - DOORX + 400, 10);
+  // établi et outils au fond à droite (habille sans voler la vedette)
+  rr(430, 30, 360, 30, 6, '#7B5B3E'); g.fillStyle = '#6A4E35'; g.fillRect(450, 60, 24, 240); g.fillRect(750, 60, 24, 240);
+  g.fillStyle = '#9A8F80'; g.fillRect(440, -340, 330, 220); g.fillStyle = 'rgba(0,0,0,0.12)'; for (let i = 0; i < 6; i++) for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(462 + i * 56, -318 + k * 56, 5, 0, TAU); g.fill(); }
+  g.strokeStyle = '#3C3F46'; g.lineWidth = 12; g.lineCap = 'round'; [[500, -300, 500, -190], [580, -310, 600, -180], [680, -300, 680, -210]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
+  // ampoule au plafond (lumière chaude), fil
+  g.strokeStyle = '#2A2C31'; g.lineWidth = 4; g.beginPath(); g.moveTo(150, CEIL); g.lineTo(150, CEIL + 120); g.stroke();
+  g.fillStyle = '#FFE7B0'; shadow(40, 'rgba(255,220,150,0.9)'); g.beginPath(); g.arc(150, CEIL + 145, 26, 0, TAU); g.fill(); noShadow();
+  // montant de la porte ouverte (à gauche) et la porte sectionnelle relevée sous le plafond
+  g.fillStyle = '#8B8375'; g.fillRect(DOORX - 60, DOORTOP - 40, 60, FLOOR - DOORTOP + 40); g.fillRect(DOORX - 60, CEIL - 60, 60, DOORTOP - CEIL + 20);
+  g.fillStyle = lin(0, DOORTOP - 30, 0, DOORTOP + 10, [[0, '#E8E2D6'], [1, '#CFC7B8']]); g.fillRect(DOORX, DOORTOP - 70, 640, 60);
+  g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 3; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(DOORX + i * 107, DOORTOP - 70); g.lineTo(DOORX + i * 107, DOORTOP - 10); g.stroke(); }
+}
+function light() {                                                     // l'ampoule réchauffe l'intérieur ; dehors, lumière froide du matin
+  g.save(); g.globalCompositeOperation = 'multiply';
+  g.fillStyle = rad(150, CEIL + 145, 60, 1500, [[0, '#FFF4DE'], [0.5, '#E9DCC6'], [1, '#9B9384']]); g.fillRect(DOORX, CEIL - 300, 2000, FLOOR - CEIL + 900); g.restore();
+}
+
+// ---- la berline de profil (avant à droite), raton au volant dans la vitre avant
+function car(t) {
+  const x = carX(t), s = CAR.s, y = FLOOR;
+  g.save(); g.translate(x, y); g.scale(s, s);
+  shadow(30, 'rgba(0,0,0,0.45)', 0, 10);
+  g.fillStyle = lin(0, -520, 0, -40, [[0, '#F7F2E6'], [0.5, '#E8E0CE'], [1, '#B9AF9A']]);
+  g.beginPath(); g.moveTo(-400, -60); g.lineTo(-400, -230); g.quadraticCurveTo(-395, -290, -330, -300); g.lineTo(-220, -310); g.quadraticCurveTo(-120, -520, 60, -525); g.lineTo(170, -525); g.quadraticCurveTo(300, -520, 360, -330);
+  g.lineTo(420, -310); g.quadraticCurveTo(470, -290, 470, -220); g.lineTo(470, -60); g.quadraticCurveTo(470, -30, 440, -30); g.lineTo(-370, -30); g.quadraticCurveTo(-400, -30, -400, -60); g.fill(); noShadow();
+  // vitres : arrière sombre, avant avec la tête du raton
+  const backWin = () => { g.beginPath(); g.moveTo(-190, -312); g.quadraticCurveTo(-110, -488, 60, -490); g.lineTo(40, -490); g.lineTo(40, -312); g.closePath(); };
+  const frontWin = () => { g.beginPath(); g.moveTo(70, -490); g.lineTo(165, -490); g.quadraticCurveTo(270, -485, 325, -312); g.lineTo(70, -312); g.closePath(); };
+  g.fillStyle = '#2B3446'; backWin(); g.fill(); g.fillStyle = '#3A4458'; frontWin(); g.fill();
+  g.save(); frontWin(); g.clip();
+  const d = drowsy(t), jolt0 = jolt(t, T.awake, 1, 30, 7);
+  raccoon(t, { baseX: 185, headDx: 0, headDy: -225 + 40 * d - 18 * jolt0, headS: 0.62, tilt: 0.35 * d - 0.15 * jolt0, eyeO: 1 - 0.85 * d + 0.3 * Math.max(0, jolt0), eyeW: 1 + 0.25 * Math.max(0, jolt0),
+    eyes: d > 0.93 ? 'closed' : 'open', mouth: d > 0.5 ? 'flat' : (t > T.awake && t < T.awake + 1.2 ? 'o' : 'smile'), mouthO: 0.8, worry: 0.5 * Math.max(0, jolt0) });
+  g.restore();
+  g.fillStyle = C.glass; frontWin(); g.fill(); g.fillStyle = 'rgba(255,255,255,0.10)'; backWin(); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 8; g.beginPath(); g.moveTo(110, -470); g.lineTo(160, -340); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 6; [[-30, -300, -30, -60], [330, -300, 330, -60]].forEach(([a, b, c, e]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, e); g.stroke(); });
+  rr(-10, -220, 70, 18, 9, '#2A2F38'); rr(240, -220, 70, 18, 9, '#2A2F38');
+  g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(-400, -150, 870, 12);
+  g.fillStyle = '#FFF2CC'; rr(430, -210, 40, 48, 10, '#FFF2CC'); g.fillStyle = '#FF4A3A'; shadow(20, 'rgba(255,70,50,0.8)'); rr(-400, -210, 34, 48, 8, '#FF4A3A'); noShadow();
+  rr(-418, -58, 40, 22, 8, '#4A4D55');                                                                 // pot d'échappement
+  [-250, 300].forEach(wx => { const r = (carX(t) - CAR.x) / (95 * s) ; g.fillStyle = '#0B0E14'; g.beginPath(); g.arc(wx, -40, 95, 0, TAU); g.fill(); g.fillStyle = '#9A9FA8'; g.beginPath(); g.arc(wx, -40, 52, 0, TAU); g.fill();
+    g.strokeStyle = '#5B6069'; g.lineWidth = 8; for (let k = 0; k < 5; k++) { const a = r + k * TAU / 5; g.beginPath(); g.moveTo(wx, -40); g.lineTo(wx + 44 * Math.cos(a), -40 + 44 * Math.sin(a)); g.stroke(); } });
+  g.restore();
+}
+
+// ---- l'échappement : bouffées visibles, puis molécules CO qui restent quand la fumée « n'a pas de couleur »
+function puffs(t) {
+  const [px, py] = pipe(t), vis = smokeVis(t), out = outside(t);
+  for (let i = 0; i < 60; i++) {
+    const period = 2.6, born = Math.floor((t + 2.6 - i * period / 60) / period) * period + i * period / 60 - 2.6; const age = t - born; if (age < 0) continue;
+    const u = age / period; const seed = i + 31 * Math.floor(born);
+    let x = px - 40 - age * (120 + 60 * rnd(seed)), y = py - age * (30 + 30 * rnd(seed + 1)) - 40 * Math.sin(u * 3 + i);
+    if (!out) {                                                       // dans le garage : avant « But » elles filent vers la porte ; après, elles remontent et reviennent vers le fond
+      const back = ss(T.but - 0.6, T.but + 0.8, born + age * 0.3);
+      x = lerp(x, px - 90 + age * (160 + 80 * rnd(seed + 2)) * u * 2.2, back); y = lerp(y, py - age * (170 + 90 * rnd(seed + 3)), back);
+    } else { y = py - age * (110 + 50 * rnd(seed + 4)); }
+    const a = (1 - u) * (out ? 0.55 : 0.6) * vis * ss(0, 0.15, age) * (out ? 1 - ss(0.3, 0.9, u) : 1);
+    if (a < 0.01) continue;
+    g.fillStyle = `rgba(${C.smoke},${a})`; g.beginPath(); g.arc(x, y, 30 + age * 48, 0, TAU); g.fill();
+  }
+}
+function haze(t) {                                                   // la nappe qui s'accumule sous le plafond et descend (garage seulement)
+  const L = coLevel(t) * smokeVis(t); if (L < 0.01) return;
+  const bottom = lerp(CEIL, FLOOR - 120, coLevel(t));
+  g.save(); g.beginPath(); g.rect(DOORX, CEIL, BACKW + 400 - DOORX, FLOOR - CEIL); g.clip();
+  g.fillStyle = lin(0, CEIL, 0, bottom + 120, [[0, `rgba(${C.smoke},${0.55 * L})`], [0.8, `rgba(${C.smoke},${0.35 * L})`], [1, `rgba(${C.smoke},0)`]]);
+  g.fillRect(DOORX, CEIL, BACKW + 400 - DOORX, bottom + 120 - CEIL); g.restore();
+}
+function molecule(x, y, s, a, rot) {                                 // CO : un rond noir (C) collé à un rond rouge (O)
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); g.globalAlpha = a;
+  shadow(10, 'rgba(0,0,0,0.35)'); g.fillStyle = C.coC; g.beginPath(); g.arc(-14, 0, 17, 0, TAU); g.fill(); g.fillStyle = C.co; g.beginPath(); g.arc(15, 0, 19, 0, TAU); g.fill(); noShadow();
+  g.fillStyle = 'rgba(255,255,255,0.45)'; g.beginPath(); g.arc(-19, -6, 5, 0, TAU); g.fill(); g.beginPath(); g.arc(9, -7, 6, 0, TAU); g.fill();
+  g.restore();
+}
+function molecules(t) {
+  const n = Math.floor(26 * coLevel(t)), on = ss(T.co - 0.2, T.co + 0.4, t); if (on < 0.01) return;
+  const bottom = lerp(CEIL, FLOOR - 120, coLevel(t));
+  for (let i = 0; i < 26; i++) { if (i >= n) break;
+    const bx = DOORX + 60 + rnd(i + 7) * (BACKW - DOORX + 60), by = CEIL + 60 + rnd(i + 13) * (bottom - CEIL), dx = 30 * Math.sin(t * (0.6 + rnd(i)) + i), dy = 20 * Math.cos(t * (0.5 + rnd(i + 2)) + i * 1.7);
+    const pop = ss(0, 0.3, t - (T.co + i * 0.05));
+    molecule(bx + dx, by + dy, 1.0 + 0.3 * rnd(i + 5), on * pop * (1 - ss(T.back + 0.3, T.backEnd, t)), t * 0.6 + i);
+  }
+}
+
+// ---- papa : il arrive par la porte et tape sur la vitre arrière
+function dad(t) {
+  const a = ss(T.dad - 0.4, T.dad, t) * (1 - ss(T.back + 0.2, T.back + 0.7, t)); if (a < 0.01) return;
+  const x = lerp(DOORX - 260, -400, ss(T.dad - 0.5, T.dad + 0.1, t));
+  g.save(); g.globalAlpha = a; standing(x, FLOOR - 330, { isDad: true, mouth: 'flat', brow: 0.5, eyes: 'open', s: 1.1 }, 'plaid'); g.restore();
+  // la patte qui tape la vitre arrière (deux coups)
+  const k = Math.max(jolt(t, T.tap, 1, 26, 8), jolt(t, T.tap + 0.22, 1, 26, 8));
+  if (t > T.tap - 0.2 && t < T.back) { g.save(); g.globalAlpha = a; handPaw(x + 175 + 18 * k, FLOOR - 330, 1.7); g.restore();
+    [T.tap, T.tap + 0.22].forEach(t0 => { const u = (t - t0) / 0.45; if (u < 0 || u > 1) return; g.save(); g.globalAlpha = (1 - u) * 0.9; g.strokeStyle = ORANGE; g.lineWidth = 5; g.beginPath(); g.arc(x + 195, FLOOR - 330, 30 + 60 * u, 0, TAU); g.stroke(); g.restore(); }); }
+}
+
+// ---- pédagogie : hook, ✓?, étiquette CO, ✗ sur la porte ouverte, pastilles ① ② ③, minuteur, carton
+function hookText(t) {
+  const a = 1 - ss(4.6, 4.9, t); if (a < 0.01) return; const sc = 1 + jolt(t, 0.0, 0.08, 18, 6);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(540, 330); g.scale(sc, sc); g.globalAlpha = a;
+  const s = 'WHERE DO YOU WARM IT UP?'; g.font = '900 60px Inter, Arial, sans-serif'; const w = g.measureText(s).width + 80;
+  rr(-w / 2, -54, w, 108, 30, 'rgba(14,22,33,0.9)'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(-w / 2, -54, w, 108, 30); g.stroke();
+  txt(s, 0, 4, 60, CREAM, 1, 900); g.restore();
+}
+function checkBadge(t, cam) {
+  const a = ss(T.check, T.check + 0.12, t) * (1 - ss(T.but + 0.2, T.but + 0.45, t)); if (a < 0.01) return;
+  const u = t - T.check, sc = 1 + jolt(t, T.check, 0.35, 22, 6), rot = 0.12 * Math.sin(u * 16) * Math.exp(-u * 1.2);
+  const [sx, sy] = w2s(DOORX + 60, DOORTOP + 140, cam);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(sx, sy); g.scale(sc, sc); g.rotate(rot); g.globalAlpha = a;
+  shadow(14, 'rgba(0,0,0,0.5)'); rr(-70, -44, 140, 88, 44, 'rgba(14,22,33,0.9)'); noShadow(); g.strokeStyle = ORANGE; g.lineWidth = 5; g.beginPath(); g.roundRect(-70, -44, 140, 88, 44); g.stroke();
+  txt('✓', -22, 2, 54, '#7BE08A', 1); txt('?', 26, 2, 60, ORANGE, 1); g.restore();
+}
+function coLabel(t, cam) {                                            // « CARBON MONOXIDE » une fois, à côté d'une grosse molécule
+  const a = ss(T.co, T.co + 0.2, t) * (1 - ss(T.nocolor + 1.6, T.nocolor + 1.9, t)); if (a < 0.01) return;
+  const [sx, sy] = w2s(60, -520, cam);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; molecule(sx - 250, sy, 2.0 + 0.2 * jolt(t, T.co, 1, 20, 6), 1, 0); g.restore();
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); pill('CARBON MONOXIDE', sx + 60, sy, a, CREAM); g.restore();
+  // « No color » / « No smell » : deux petites pastilles barrées sous l'étiquette
+  [[T.nocolor, '👁', -80], [T.nosmell, '👃', 80]].forEach(([t0, ic, dx]) => { const b = ss(t0, t0 + 0.15, t) * a; if (b < 0.01) return; const p = 1 + jolt(t, t0, 0.3, 20, 6);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(sx + 60 + dx, sy + 110); g.scale(p, p); g.globalAlpha = b; shadow(12, 'rgba(0,0,0,0.5)'); g.fillStyle = 'rgba(14,22,33,0.9)'; g.beginPath(); g.arc(0, 0, 46, 0, TAU); g.fill(); noShadow();
+    txt(ic, 0, 4, 44, CREAM, 1, 400); g.strokeStyle = '#E2493B'; g.lineWidth = 7; g.beginPath(); g.moveTo(-30, 30); g.lineTo(30, -30); g.stroke(); g.restore(); });
+}
+function doorCross(t, cam) {                                          // « even with the door open » : anneau rouge sur l'ouverture, ✗
+  const a = ss(T.door - 0.3, T.door, t) * (1 - ss(T.knock + 0.2, T.knock + 0.5, t)); if (a < 0.01) return;
+  const [sx, sy] = w2s(DOORX - 30, (DOORTOP + FLOOR) / 2, cam); const p = 1 + jolt(t, T.door - 0.3, 0.25, 20, 6);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(sx, sy); g.scale(p, p); g.globalAlpha = a;
+  g.strokeStyle = '#E2493B'; g.lineWidth = 10; g.setLineDash([24, 16]); g.beginPath(); g.ellipse(0, 0, 120, 330, 0, 0, TAU); g.stroke(); g.setLineDash([]);
+  shadow(14, 'rgba(0,0,0,0.5)'); g.fillStyle = '#E2493B'; g.beginPath(); g.arc(0, -380, 46, 0, TAU); g.fill(); noShadow(); txt('✗', 0, -376, 56, CREAM, 1, 900); g.restore();
+}
+function num(n, word, wx, wy, t, t0, tEnd, cam) {
+  const a = ss(t0, t0 + 0.15, t) * (1 - ss(tEnd, tEnd + 0.25, t)); if (a < 0.01) return;
+  const sc = 1 + jolt(t, t0, 0.3, 20, 6); const [sx, sy] = w2s(wx, wy, cam);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(sx, sy); g.scale(sc, sc); g.globalAlpha = a;
+  shadow(14, 'rgba(0,0,0,0.5)'); g.fillStyle = ORANGE; g.beginPath(); g.arc(0, 0, 40, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = CREAM; g.lineWidth = 5; g.stroke(); txt(String(n), 0, 2, 44, CREAM, 1);
+  g.font = '800 42px Inter, Arial, sans-serif'; const w = g.measureText(word).width + 50; rr(52, -34, w, 68, 34, 'rgba(14,22,33,0.88)'); txt(word, 52 + w / 2, 2, 42, CREAM, 1);
+  g.restore();
+}
+function timer(t, cam) {                                              // « Thirty seconds » : un anneau qui se vide au-dessus de la voiture
+  const a = ss(T.thirty, T.thirty + 0.15, t) * (1 - ss(T.gently + 0.6, T.gently + 0.9, t)); if (a < 0.01) return;
+  const u = ss(T.thirty, T.gently, t); const [sx, sy] = w2s(carX(t) + 200, FLOOR - 640, cam);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(sx, sy); g.globalAlpha = a;
+  shadow(14, 'rgba(0,0,0,0.5)'); g.fillStyle = 'rgba(14,22,33,0.9)'; g.beginPath(); g.arc(0, 0, 70, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = ORANGE; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 58, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - u)); g.stroke();
+  txt('30', 0, -6, 46, CREAM, 1, 900); txt('SEC', 0, 30, 22, CREAM, 1, 800); g.restore();
+}
+function carton(t) {                                                 // fiche finale à enregistrer : OUTSIDE + 3 cases (sortir, 30 s, rouler doucement)
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * ss(T.carton, T.carton + 0.35, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 820); g.scale(sc, sc);
+  shadow(30, 'rgba(0,0,0,0.5)'); rr(-480, -250, 960, 500, 44, 'rgba(14,22,33,0.93)'); noShadow(); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(-480, -250, 960, 500, 44); g.stroke();
+  txt('WARM IT UP OUTSIDE', 0, -175, 64, ORANGE, 1, 900);
+  const tiles = [[-310, '1', 'BACK OUT'], [0, '2', '30 SEC'], [310, '3', 'DRIVE GENTLY']];
+  tiles.forEach(([x, n, w], i) => { const on = ss(T.carton + 0.15 + i * 0.18, T.carton + 0.35 + i * 0.18, t), p = 1 + jolt(t, T.carton + 0.15 + i * 0.18, 0.2, 20, 6);
+    g.save(); g.translate(x, 40); g.scale(p, p); g.globalAlpha = a * on;
+    rr(-135, -120, 270, 250, 28, 'rgba(244,241,234,0.06)'); g.strokeStyle = 'rgba(244,241,234,0.3)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-135, -120, 270, 250, 28); g.stroke();
+    g.fillStyle = ORANGE; g.beginPath(); g.arc(-100, -86, 26, 0, TAU); g.fill(); txt(n, -100, -84, 30, CREAM, 1, 900);
+    if (i === 0) { g.save(); g.translate(30, -10); g.scale(0.16, 0.16); g.fillStyle = '#E8E0CE'; rr(-400, -300, 870, 270, 60, '#E8E0CE'); g.fillStyle = '#0B0E14'; [-250, 300].forEach(wx => { g.beginPath(); g.arc(wx, -30, 95, 0, TAU); g.fill(); }); g.restore();
+      g.strokeStyle = ORANGE; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(-20, 40); g.lineTo(-90, 40); g.moveTo(-70, 22); g.lineTo(-92, 40); g.lineTo(-70, 58); g.stroke(); }
+    if (i === 1) { g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 12; g.beginPath(); g.arc(0, -5, 52, 0, TAU); g.stroke(); g.strokeStyle = ORANGE; g.beginPath(); g.arc(0, -5, 52, -Math.PI / 2, Math.PI); g.stroke(); txt('30', 0, -3, 40, CREAM, 1, 900); }
+    if (i === 2) { g.save(); g.translate(10, -10); g.scale(0.16, 0.16); rr(-400, -300, 870, 270, 60, '#E8E0CE'); g.fillStyle = '#0B0E14'; [-250, 300].forEach(wx => { g.beginPath(); g.arc(wx, -30, 95, 0, TAU); g.fill(); }); g.restore();
+      g.strokeStyle = 'rgba(244,241,234,0.6)'; g.lineWidth = 5; [[-110, -40], [-110, -15]].forEach(([x0, y0]) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + 40, y0); g.stroke(); }); }
+    txt(w, 0, 90, 30, CREAM, 1, 800); g.restore(); });
+  g.restore();
+}
+function dim(t) {                                                     // l'endormissement : le cadre s'assombrit doucement sur les bords
+  const d = drowsy(t); if (d < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 300 - 120 * d, 1200 - 300 * d, [[0, 'rgba(10,8,14,0)'], [1, `rgba(10,8,14,${0.75 * d})`]]); g.fillRect(0, 0, 1080, 1920); g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 520, 1300, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.35)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+
+
+const KEY = /^(where|garage|open,?|right\?|carbon|monoxide\.?|no|never,?|door|out…|good\.|back|first\.|thirty|gently\.|faster\.|garage\.)$/i;
+function talk(lines, t, a, b) {                                       // sous-titre parlé (h 15/11 13:05) : mot par mot, le mot dit s'allume, gros dans l'accroche, pas de bandeau
+  const al = ss(a - 0.05, a + 0.05, t) * (1 - ss(b - 0.08, b, t)); if (al < 0.01) return;
+  const big = a < 3.2, size = big ? 92 : 68, y0 = big ? 1240 : 1380;
+  const words = []; lines.forEach((l, li) => l.split(' ').forEach(w => words.push([w, li])));
+  const tot = words.reduce((n, [w]) => n + w.length + 1, 0); let acc = 0;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  lines.forEach((l, li) => {
+    const ws = words.filter(w => w[1] === li).map(w => w[0]); const sp = g.measureText(' ').width * 1.5; const W = ws.reduce((n, w) => n + g.measureText(w).width, 0) + sp * (ws.length - 1);
+    let x = 540 - W / 2; const y = y0 + li * size * 1.12;
+    ws.forEach(w => { const t0 = a + (b - a - 0.15) * acc / tot; acc += w.length + 1;
+      const on = ss(t0 - 0.03, t0 + 0.06, t), pop = 1 + 0.12 * Math.max(0, jolt(t, t0, 1, 22, 9)) * (KEY.test(w) ? 1.6 : 0.6), ww = g.measureText(w).width;
+      g.save(); g.translate(x + ww / 2, y); g.scale(pop, pop); g.globalAlpha = al * on; if (on < 0.01) { g.restore(); x += ww + sp; return; }
+      g.strokeStyle = 'rgba(8,10,18,0.95)'; g.lineWidth = size * 0.2; g.strokeText(w, -ww / 2, 0);
+      g.fillStyle = KEY.test(w) && on > 0.5 ? ORANGE : CREAM; g.fillText(w, -ww / 2, 0); g.restore();
+      x += ww + sp; });
+  });
+  g.restore();
+}
+
+// ------------------------------------------------------------------ le plan unique
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  const cam = camAt(t); camZ = cam[0];
+  g.save(); g.translate(540, 1000); g.scale(cam[0], cam[0]); g.translate(-cam[1], -cam[2]);
+  bg(t); light(); haze(t); car(t); puffs(t); molecules(t); dad(t);
+  g.restore();
+  vignette(); dim(t);
+  checkBadge(t, cam); coLabel(t, cam); doorCross(t, cam);
+  num(1, 'BACK IT OUT', carX(t) - 120, FLOOR - 620, t, T.back, T.thirty - 0.1, cam);
+  timer(t, cam);
+  num(3, 'DRIVE GENTLY', carX(t) - 200, FLOOR - 620, t, T.gently, T.carton - 0.1, cam);
+  carton(t);
+  if (!MUET) SUBS.forEach(s => talk(s[2], t, s[0], s[1]));
+}
+window.draw = draw;
+</script></body></html>
