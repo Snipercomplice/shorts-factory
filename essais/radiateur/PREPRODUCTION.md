@@ -1,5 +1,7 @@
 # Reel auto « le bouchon du radiateur » (moteur qui fume) : dossier (skill film-canvas)
 
+> **REFUSÉ par h (15/11 01:09)** : « pourquoi tout n'est pas de la même qualité que l'autre ? l'autre était éducatif, yavait un petit V avec un bel effet sonore, le montage la production tout était bien, ici même le son est pas bien ». Non publié ; contre-exemple (dessin plus plat que la batterie, son bricolé, GO sur 3 images sauté). Refait dans un fil neuf sur Fable.
+
 Fil « Produire le Reel auto test de la fiche rétention », 15/11/2026. Reel 1 sur 3 du protocole de la grille approfondie
 (`recherche/grille_retention_approfondie_2026-11-15.md` §6-7), **version 2** : le Reel « la pédale coincée » (`essais/pedale/`) a été refusé par h
 (15/11 00:42 : « tu trouves vraiment que c'est de la même qualité que la vidéo de la batterie ? non. même l'idée du scénario »). Sujet choisi par Claude.
