@@ -1,0 +1,30 @@
+{
+ "story": "The video demonstrates why you should not jack up a car before loosening its lug nuts. When the car is raised off the ground first, turning the wrench merely spins the free wheel and creates a safety risk of the vehicle rolling off the jack. Keeping the tire on the ground allows road friction to hold the wheel steady while breaking the nuts loose. The video instructs drivers to loosen each nut by half a turn on the ground before jacking up the vehicle.",
+ "problem": "Trying to loosen lug nuts with the car elevated causes the wheel to spin freely in mid-air instead of unbolting, risking knocking the car off its jack.",
+ "fix": "Loosens each lug nut half a turn while the tire is grounded before raising the car with the jack.",
+ "first_frame": "The first frame displays a car tire lifted on a jack alongside the question 'JACK IT UP FIRST?', which effectively creates curiosity about whether this common step is actually correct.",
+ "unclear": [
+  "The fine print inside the manual popup box in frame 5",
+  "Fragmented bottom captions split awkwardly across individual frames"
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Increase the font size of the owner's manual quote in frame 5 for easier reading on small screens.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1226,
+  "candidatesTokenCount": 270,
+  "totalTokenCount": 2841,
+  "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1050
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 176
+   }
+  ],
+  "thoughtsTokenCount": 1345,
+  "serviceTier": "standard"
+ }
+}
