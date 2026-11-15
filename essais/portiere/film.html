@@ -252,6 +252,17 @@ function snow(t, n = 70, big = 1) {
     const r = (1.5 + rnd(i + 7) * 3.5) * big; g.fillStyle = `rgba(240,245,255,${0.3 + rnd(i + 9) * 0.4})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
   g.restore();
 }
+function num(n, x, y, t, t0, col = ORANGE, word = null, sc0 = 1) {   // pastille numérotée (pédagogie : h 15/11 « petits schémas, numéros ») ; apparaît avec un rebond
+  const u = t - t0; if (u < 0) return; const sc = sc0 * (1 + jolt(t, t0, 0.35, 22, 7)), a = Math.min(1, u * 8);
+  g.save(); g.translate(x, y); g.scale(sc, sc); g.globalAlpha = a;
+  shadow(14, 'rgba(0,0,0,0.5)'); g.fillStyle = col; g.beginPath(); g.arc(0, 0, 44, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = CREAM; g.lineWidth = 5; g.stroke(); g.restore(); txt(String(n), x, y + 2 * sc0, 48 * sc0, CREAM, a, 900);
+  if (word) { g.save(); g.globalAlpha = a; g.font = '800 44px Inter, Arial, sans-serif'; const w = g.measureText(word).width + 50; rr(x + 56 * sc0, y - 34 * sc0, w * sc0, 68 * sc0, 30 * sc0, 'rgba(14,22,33,0.85)'); g.restore(); txt(word, x + 56 * sc0 + w * sc0 / 2, y + 2 * sc0, 44 * sc0, CREAM, a, 800); }
+}
+function arrowDown(x, y, len, a, col = ORANGE) {           // flèche de schéma (traction / poussée)
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 14; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + len); g.stroke(); g.beginPath(); g.moveTo(x - 30, y + len - 10); g.lineTo(x + 30, y + len - 10); g.lineTo(x, y + len + 40); g.closePath(); g.fill(); g.restore();
+}
 function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 500, 1250, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.6)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
 function hookText(t) {                                    // 4 mots dès la 1re image, en haut, hors interface
   const a = 1 - ss(3.85, 4.1, t); if (a < 0.01) return; const sc = 1 + jolt(t, 0.0, 0.08, 18, 6);
@@ -266,9 +277,10 @@ function hookText(t) {                                    // 4 mots dès la 1re 
 function cutaway(t) {
   const zoomIn = 1 - ss(T.cut, T.cut + 0.5, t);
   g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0F1726'], [1, '#182233']]); g.fillRect(0, 0, 1080, 1920);
-  const pull = curve([[T.pull0, 0], [T.pull0 + 0.5, 0.45], [T.pull0 + 1.1, 0.45], [T.pull0 + 1.5, 0.1], [T.pullX, 0.1], [T.pullX + 0.8, 1], [T.lift, 1], [T.lift + 0.6, 1.2], [T.tear, 1.2], [T.tear + 0.3, 1.35], [T.snap, 1.35], [T.snap + 0.2, 0.05], [T.snap + 0.55, 0.3]], t);
+  const pull = curve([[T.cut + 1.0, 0], [T.cut + 1.25, 0.12], [T.cut + 1.6, 0.0], [T.pull0, 0], [T.pull0 + 0.5, 0.45], [T.pull0 + 1.1, 0.45], [T.pull0 + 1.5, 0.1], [T.pullX, 0.1], [T.pullX + 0.8, 1], [T.lift, 1], [T.lift + 0.6, 1.2], [T.tear, 1.2], [T.tear + 0.3, 1.35], [T.snap, 1.35], [T.snap + 0.2, 0.05], [T.snap + 0.55, 0.3]], t);
   const sh = jolt(t, T.snap, 12, 40, 7), dy = 120 * pull;                       // dy : la porte descend (vers le dehors) quand on tire
-  g.save(); g.translate(540 + sh, 1000); g.scale(1 + 0.7 * zoomIn, 1 + 0.7 * zoomIn); g.translate(-540, -1000);
+  const drift = 1 + 0.7 * zoomIn + 0.012 * (t - T.cut);                      // lent rapproché continu : rien ne reste figé
+  g.save(); g.translate(540 + sh, 1000 - 6 * (t - T.cut)); g.scale(drift, drift); g.translate(-540, -1000);
   const GAP = 600, OUT = 1180;                                                   // x du jour ; y de la face extérieure des peaux
   // dehors (bas) : neige bleutée floue, et la poignée vue en coupe, tirée vers le bas
   g.fillStyle = lin(0, OUT, 0, 1920, [[0, '#2A3A55'], [1, '#55688A']]); g.fillRect(0, OUT, 1080, 600);
@@ -297,6 +309,7 @@ function cutaway(t) {
   g.bezierCurveTo(GAP - 24, lipY - R * 0.6, GAP + 40, cy0 - R - 60 + liftB * 0.6, GAP + 126, cy0 - R - 40 + liftB * 0.3); g.closePath(); g.fill(); noShadow();
   g.fillStyle = '#2E3238'; g.beginPath(); g.ellipse(GAP + 30, lerp(cy0, lipY, 0.5), 54 + 10 * pull, R * 0.72 + dy * 0.35, 0.1 * pull, 0, TAU); g.fill();      // creux du profil (il s'allonge)
   g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 6; g.beginPath(); g.moveTo(GAP - 10, lipY - R * 0.5); g.quadraticCurveTo(GAP + 50, cy0 - R - 30, GAP + 110, cy0 - R - 20); g.stroke();   // reflet
+  g.strokeStyle = 'rgba(244,241,234,0.9)'; g.lineWidth = 4; g.stroke();                                                              // contour de schéma du joint
   if (liftB > 1) { g.fillStyle = 'rgba(15,20,30,0.9)'; g.fillRect(GAP + 102, cy0 - R - 40, 22, liftB * 0.3); }                      // le pied s'est soulevé : on voit le jour entre pied et bride
   if (tear > 0.01) {                                                                                                                 // fente au pied du joint + miettes de caoutchouc
     g.strokeStyle = `rgba(210,215,225,${0.9 * tear})`; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(GAP + 104, cy0 - R + 10); g.lineTo(GAP + 82, cy0 - R + 46); g.lineTo(GAP + 96, cy0 - R + 80); g.lineTo(GAP + 70, cy0 - R + 120 * tear); g.stroke();
@@ -307,11 +320,16 @@ function cutaway(t) {
   const iceA = ss(T.ice, T.ice + 0.8, t);
   g.save(); g.globalAlpha = iceA;
   g.fillStyle = ICE; g.beginPath(); g.moveTo(GAP - 26, 640 + dy); g.lineTo(GAP + 6, lipY - R * 0.9); g.lineTo(GAP - 2, lipY + R * 0.95); g.lineTo(GAP + 70, OUT - 90); g.lineTo(GAP + 70, OUT + 8); g.lineTo(GAP - 30, OUT + 8 + dy); g.lineTo(GAP - 26, OUT - 90 + dy); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(244,241,234,0.9)'; g.lineWidth = 4; g.stroke();                                                              // contour de schéma de la glace
   g.fillStyle = 'rgba(225,242,255,0.85)'; g.fillRect(GAP - 30, 640 + dy, 12, OUT - 90 - 640);
   g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 2.5; for (let i = 0; i < 12; i++) { const yy = 680 + i * 40 + dy * (0.3 + 0.7 * i / 12); g.beginPath(); g.moveTo(GAP - 24 + rnd(i) * 20, yy); g.lineTo(GAP - 24 + rnd(i) * 20 + 14, yy + 12); g.stroke(); }
   if (pull > 0.2) { g.strokeStyle = `rgba(255,255,255,${0.6 * cl(pull)})`; g.lineWidth = 2; g.beginPath(); g.moveTo(GAP - 10, 820 + dy * 0.5); g.lineTo(GAP + 8, 860 + dy * 0.6); g.lineTo(GAP - 6, 910 + dy * 0.7); g.stroke(); }   // craquelure de surface
   g.restore();
   if (iceA > 0.01 && t < T.pull0) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(GAP - 10, 900, 10, 260, [[0, `rgba(170,220,255,${0.32 * iceA * (0.6 + 0.4 * Math.sin(t * 5))})`], [1, 'rgba(170,220,255,0)']]); g.fillRect(GAP - 300, 580, 600, 640); g.restore(); }
+  // pédagogie (h 15/11) : trois pastilles numérotées, dans l'ordre de la voix : ① le joint, ② la glace, ③ la traction (flèche orange vers le dehors)
+  num(1, GAP + 60, cy0 - R - 110 + liftB * 0.3, t, T.cut + 0.7, '#2A2D33');
+  num(2, GAP - 130, 900 + dy * 0.5, t, T.ice + 0.2, '#3B7BC4');
+  if (t >= T.pullX) { num(3, 120, OUT + 60 + dy, t, T.pullX, ORANGE); arrowDown(300, OUT + 150 + dy, 160 + 60 * cl(pull), ss(T.pullX, T.pullX + 0.3, t) * (1 - ss(T.snap, T.snap + 0.2, t))); }
   // lumière : froid général, une lueur chaude qui vient du haut (l'habitacle)
   g.fillStyle = rad(300, 300, 50, 1300, [[0, 'rgba(255,190,120,0.14)'], [1, 'rgba(0,0,0,0.25)']]); g.fillRect(-200, -200, 1500, 2400);
   g.restore();
@@ -385,7 +403,10 @@ function draw(t) {
     const shardsAt = t >= T.push3 ? T.push3 : t >= T.push2 ? T.push2 : t >= T.push1 ? T.push1 : undefined;
     world(t, z, cx, cy, { th, dz: 10 * press, dome, press, paw: pawFrom, pawOff: [420 * away, 160 * away], curl: 0.15, lift: toHandle > 0.99 ? ss(T.open - 0.15, T.open, t) : 0,
       palm: palmPos, dad: toHandle > 0.99 ? [1500, 720] : null, breath: t < T.p6 ? 0.8 : 0.5, shardsAt, dadReach: arrive > 0 && toPalm <= 0 ? arrive : 0 });
-    snow(t, 70, 1); vignette(); carton(t);
+    snow(t, 70, 1); vignette();
+    if (t > T.palm && t < T.p6) { const p = [540 + (430 - cx) * z, 1000 + (900 - cy) * z]; num(1, p[0] - 230, p[1] - 290, t, T.palm, ORANGE, 'PUSH'); }
+    if (t > T.grip && t < T.p6) { const p = [540 + (HANDLE[0] - cx) * z, 1000 + (HANDLE[1] - cy) * z]; num(2, p[0] + 80, p[1] - 140, t, T.grip, ORANGE, 'PULL'); }
+    carton(t);
   }
   if (!MUET) for (const [a, b, l] of SUBS) caption(l, t, a, b);
 }
