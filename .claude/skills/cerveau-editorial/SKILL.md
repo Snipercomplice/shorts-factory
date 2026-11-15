@@ -64,7 +64,9 @@ Ne pas transformer automatiquement chaque sujet en question rhétorique (« …r
 Explorer : défi A/B, croyance renversée, mystère, démonstration, histoire, expérience, comparaison, erreur coûteuse, détail
 caché, conséquence inattendue ; en inventer d'autres. **Au moins trois concepts réellement différents** (pas trois
 formulations du même), dont **au moins un qui n'utilise pas le mécanisme de nos trois derniers contenus** : il peut perdre,
-il doit concourir. Comparer réellement leur **première image, première phrase, tension narrative, potentiel visuel,
+il doit concourir. Varier aussi la **forme** de l'ouverture : pas toujours une question (une image impossible, un geste
+qui étonne, un résultat inattendu), et chercher à **surprendre dans le bon sens** (émerveillement, astuce qui fait
+plaisir, « c'est malin ») autant que par l'inquiétude (h 15/11 17:07). Comparer réellement leur **première image, première phrase, tension narrative, potentiel visuel,
 promesse**. Sélectionner le meilleur, **même s'il est plus difficile à produire** : la facilité de dessin ne choisit plus
 un sujet ni un angle (elle ne départage que deux concepts à égalité).
 
