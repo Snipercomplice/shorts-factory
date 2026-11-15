@@ -15,9 +15,13 @@ sur carte 21:46. Sélection : `editorial/selection/2026-11-15_ceinture_recette_f
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v1 | voix Kore 3.8 (63 s brut, 183 mots, 33 segments), montée ×1,1 → 52,5 s ; film un plan continu 53,4 s ; 2 passes de correction sur planches (découpe du montant, patte et manche plus gros, levier refait, règle à gauche, caméra plus près du mécanisme) | h : — |
+| v1 | voix Kore 3.8 (63 s brut, 183 mots, 33 segments), montée ×1,1 → 52,5 s ; film un plan continu 53,4 s ; 2 passes de correction sur planches (découpe du montant, patte et manche plus gros, levier refait, règle à gauche, caméra plus près du mécanisme) | h 22:47 : « oulah horrible abandonne. tout part d'une belle idée. celle-là est nulle et trop connue » → **REFUSÉ**, non publié |
 
-## Hypothèses écrites avant publication
+## Ce qu'on en apprend (refus avant publication)
+- La recette ne se teste pas sur un sujet quelconque : « tout part d'une belle idée ». Le blocage de la ceinture est vécu par tous mais son explication (un verrou qui bloque quand on tire vite) est déjà connue ou devinée : pas de découverte, donc rien à envoyer. Le Reel source a un mécanisme que personne ne connaît (le petit trou d'air) : c'est l'idée qui porte, pas la structure.
+- Prochain test de la recette : d'abord trouver le mécanisme-découverte (« presque personne ne sait, et c'est beau »), le vérifier sur h en une phrase AVANT toute production.
+
+## Hypothèses écrites avant publication (non testées)
 - **H-A (recette, hook sans enjeu)** : abandon < 3 s ≤ 25 % (pince 22,6 %, portière 30,1 %). > 30 % → le « you + geste » ne suffit pas sans enjeu à 0 s.
 - **H-B (durée 52 s, un schéma)** : durée moyenne ≥ 20 s et ≥ 45 % regardé à H+24. < 35 % → le mécanisme-découverte lasse l'inconnu, revenir à ~30 s.
 - **H-C (envoi par émerveillement)** : partages ≥ 0,5 % et enregistrements ≥ 0,5 % des comptes touchés à H+24 (pince 0,4 / 0,5). Partages < 0,2 % → la découverte seule ne fait pas envoyer.
