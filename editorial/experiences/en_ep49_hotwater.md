@@ -36,7 +36,7 @@ choisi par h sur carte (18:35). Sélection : `editorial/selection/2026-11-15_par
   pas d'eau), « what about cold water? » (ça regèle).
 
 ## Publication
-Feu vert de h : — (attendu, avec une heure ; trois Reels sont sortis le 15/11 : portière 04:17, garage 14:55, pneus 16:45 ; proposé 16/11, seul
+Feu vert de h : 15/11 20:55 Bruxelles « sinon go publier » (après bandeau calé sur la voix et sous-titres redessinés) ; publié vers 21:1x. (attendu, avec une heure ; trois Reels sont sortis le 15/11 : portière 04:17, garage 14:55, pneus 16:45 ; proposé 16/11, seul
 Reel du jour pour une mesure propre).
 
 ## Stats
