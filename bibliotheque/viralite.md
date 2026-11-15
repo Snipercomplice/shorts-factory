@@ -15,3 +15,5 @@ Pourquoi une vidéo est regardée jusqu'au bout et partagée. [← index](INDEX.
 | [Compte science25.0](/mnt/project-files/recherche/science25/analyse_science25.md) | analyse d'un compte Instagram de vulgarisation (23/10) |
 | [Comment font les chaînes automatisées qui marchent](/mnt/project-files/recherche/chaine_automatique_modeles_2026-10-30.md) | ce qui fait un reel d'exception (voir aussi [Automatisation](automatisation.md)) |
 | [Écart au viral](/mnt/project-files/strategie/ecart_viral_2026-11-01.md) | pourquoi on plafonne à ~2 000 vues IG (partages 0,7 ‰, les notes des juges ne prédisent rien encore), ce qui manque (humour, personnage qui vit l'erreur) et comment le mesurer (1/11) |
+| [Compte @robertmckeaveney](/mnt/project-files/recherche/compte_robertmckeaveney/analyse_compte.md) | 15/11 : 66 Reels, 39,5 k → 494 k abonnés ; ses règles (voler un format, accroche = question, enchaîner les questions, baseline, republier un gagnant) et ce qui nous sert |
+| [Post Threads @anjela.petkova.ai](/mnt/project-files/recherche/threads_anjela_2026-11-15/fiche.md) | 15/11 : méthode lots + Trial Reels, ses insights (2,3 % partages) comparés à la pince et la portière |

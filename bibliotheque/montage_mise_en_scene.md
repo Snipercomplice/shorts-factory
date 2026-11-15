@@ -66,5 +66,7 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 
 - [ép. 7 prétensionneur](../episodes/en_ep07_pretensioner/decoupage.md) (copie [projet](/mnt/project-files/videos/en_ep07_pretensioner/decoupage.md)), [ép. 8 différentiel](../episodes/en_ep08_differential/decoupage.md), [ép. 9 chauffe](../episodes/en_ep09_warmup/decoupage.md). Depuis la chaîne fixe : `episodes/<id>/decoupage.json`.
 - [Rapport ép. 32 Parking Clunk](/mnt/project-files/videos/en_ep32_parkclunk/rapport_ep32.md) : rapport de production de l'ép. 32 (5/11).
+- Garage (ép. 46) : [préproduction V1](../essais/garage/PREPRODUCTION.md), [contrôle V1](../essais/garage/CONTROLE.md), [découpage V2](../essais/garage/v2/DECOUPAGE.md), [contrôle V2](../essais/garage/v2/CONTROLE.md) (15/11).
+- [Contrôle portière gelée](../essais/portiere/CONTROLE.md) (ép. 45, 15/11) ; [préproduction clé relayée](../essais/cle_relais/PREPRODUCTION.md) (en pause, 15/11).
 
 Contrôles automatiques : `tools/lint_episode.py`, `tools/plans_vus.py`, `tools/planche.sh`, `tools/critique_planche.py`, `tools/qa_video.py` (voir [Automatisation](automatisation.md)). 3D hologramme : [Archives](archives.md).
