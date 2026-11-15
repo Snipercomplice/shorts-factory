@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- Reel auto « eau chaude sur pare-brise gelé » (en_ep49_hotwater) : « Hot water on a frozen windshield. Watch the glass. »
+     Fil « Produire le Reel eau chaude sur pare-brise gelé » (Fable 5.1), 15/11/2026. Sélection : editorial/selection/2026-11-15_pare_brise_eau_chaude.md.
+     UN SEUL PLAN, sans coupe : matin de gel, pare-brise givré plein cadre (vue de face, à plat). Une bouilloire rouge entre par en haut à droite,
+     verse : le givre fond en traînée, un éclat minuscule apparaît, LA FISSURE PART sous nos yeux (2,5 s) et court sur toute la largeur.
+     La caméra entre sur l'éclat : loupe = coupe du verre (peau extérieure chaude qui s'étire, cœur gelé qui ne bouge pas, les deux tirent,
+     l'éclat ① devient la fissure ②). Carton prix. La caméra glisse sur la voiture voisine (même rue) : démarrage, voyant dégivrage, souffle,
+     le givre s'efface par le bas, grattoir plastique pour le haut ; ✗ métal, ✗ bouilloire, ✓ plastique ; carton final.
+     Faits (lus le 15/11) : AAA W&C NY (« can crack glass by causing thermal shock », dégivrage + grattoir plastique, jamais de métal) ; Glass Doctor
+     (USA Today 18/02/2021) ; Safelite (tension entre faces, « existing damage is the weakest point ») ; AAA : remplacement 250 à 1 500 $ et plus.
+     Voix : voix/voix_montee.wav (repères voix/reperes.json). Événements sonores : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/pare_brise/film.html sortie.mp4 --fps 30   (--set MUET=1 : sans textes, pour la lecture à l'aveugle) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const off = document.createElement('canvas'); off.width = 1080; off.height = 1920; const o = off.getContext('2d');
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const bump = (t, t0, d = 0.45) => t < t0 ? 0 : Math.sin(cl((t - t0) / d) * Math.PI);
+// ------------------------------------------------------------------ temps (voix/reperes.json, ×1,08)
+const V = { hot: 0.0, watch: 1.843, line: 3.102, skin: 5.651, under: 8.3, move: 10.704, pull: 11.458, chip: 13.061, cancrack: 14.45, new: 16.132, cost: 16.819, safe: 19.616,
+  start: 20.599, defrost: 21.35, minutes: 22.787, scraper: 23.756, nometal: 25.293, nokettle: 26.124, envoi: 27.066, end: 28.919 };   // under, cancrack, defrost : estimés dans leur segment
+const T = { kIn: 0.05, kTilt: 0.6, pour: 0.85, pourEnd: 2.75, kOut: 3.0, chip: 2.25, crack: 2.55, run2: 2.95, run3: 3.4, crackEnd: 4.7,
+  loupe: V.skin + 0.05, hot: V.skin + 0.4, stretch: V.skin + 1.9, frozen: V.under + 0.2, still: V.move, pull: V.pull + 0.15, chipN: V.chip + 0.1, crack2: V.cancrack, loupeEnd: V.new,
+  card: V.new + 0.55, cardEnd: V.safe - 0.1, pan0: V.safe - 0.35, pan1: V.safe + 0.95, start: V.start + 0.1, fan: V.defrost + 0.1, melt0: V.defrost + 0.3, melt1: V.scraper - 0.2, clock: V.minutes + 0.1,
+  sIn: V.scraper - 0.1, s1a: V.scraper + 0.15, s1b: V.scraper + 0.75, s2a: V.scraper + 0.9, s2b: V.scraper + 1.45, sOut: V.nometal + 0.1,
+  crossMetal: V.nometal + 0.1, crossKettle: V.nokettle + 0.1, okPlastic: V.nokettle + 0.55, fiche: V.envoi + 0.1, end: 29.3 };
+window.DUR = T.end; window.SHOTS = [0, T.loupe, T.loupeEnd, T.pan0, T.sIn, T.fiche, T.end]; window.COUPES = [];
+const SUBS = [[0.05, V.watch - 0.06, ['Hot water on a frozen windshield.']], [V.watch, V.line - 0.08, ['Watch the glass.']],
+  [V.line, V.skin - 0.08, ['That line just cost you a windshield.']], [V.skin, V.under - 0.06, ['The outer skin met boiling water', 'and stretched.']],
+  [V.under, V.pull - 0.08, ['Underneath, still frozen,', "it didn't move."]], [V.pull, V.chip - 0.08, ['Hot pulling against cold.']],
+  [V.chip, V.new - 0.08, ['One tiny chip under the frost,', 'and the glass can crack.']], [V.new, V.safe - 0.08, ['A new one:', '$250 to over $1,500.']],
+  [V.safe, V.start - 0.05, ['The safe way:']], [V.start, V.minutes - 0.06, ['start the car,', 'defroster on full heat,']], [V.minutes, V.scraper - 0.06, ['give it a few minutes,']],
+  [V.scraper, V.nometal - 0.06, ['plastic scraper for the rest.']], [V.nometal, V.nokettle - 0.05, ['No metal.']], [V.nokettle, V.envoi - 0.06, ['No kettle.']],
+  [V.envoi, V.end, ['Send this to whoever', 'keeps a kettle by the door.']]];
+const EV = [['kettle', T.kIn], ['pour', T.pour], ['splash', T.pour + 0.05], ['pour_end', T.pourEnd], ['chip', T.chip], ['crack', T.crack], ['run', T.run2], ['run', T.run3], ['crack_end', T.crackEnd],
+  ['kettle_out', T.kOut], ['loupe', T.loupe], ['hot', T.hot], ['stretch', T.stretch], ['frozen', T.frozen], ['pull', T.pull], ['chipnum', T.chipN], ['crack2', T.crack2], ['loupe_close', T.loupeEnd],
+  ['card', T.card], ['pan', T.pan0], ['start', T.start], ['fan', T.fan], ['melt', T.melt0], ['clock', T.clock], ['scrape', T.s1a], ['scrape', T.s2a], ['cross', T.crossMetal], ['cross', T.crossKettle],
+  ['tick_ok', T.okPlastic], ['fiche', T.fiche]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t })) });
+
+// ------------------------------------------------------------------ géométrie (monde ; voiture 1 à X=0, voisine à X2)
+const X2 = 1400, IMP = [70, -215], CHIP = [62, -150];
+const BODY = '#E9E3D3', BODY_D = '#CFC8B6', BODY_L = '#F7F3E8';
+function wsPath(c, X) { c.beginPath(); c.moveTo(X - 480, 380); c.lineTo(X + 480, 380); c.lineTo(X + 372, -470); c.quadraticCurveTo(X + 362, -520, X + 312, -520); c.lineTo(X - 312, -520); c.quadraticCurveTo(X - 362, -520, X - 372, -470); c.closePath(); }
+function sky() {
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = lin(0, 0, 0, 1920, [[0, '#101B2B'], [0.45, '#2A4258'], [0.7, '#8FA7B8'], [1, '#C9D6DE']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+}
+function carBody(X, lit, t) {
+  // sol enneigé sous la voiture, ombre
+  g.fillStyle = 'rgba(20,30,45,0.35)'; g.beginPath(); g.ellipse(X, 830, 720, 70, 0, 0, TAU); g.fill();
+  // toit, montants, capot, calandre, phares, pare-chocs
+  rr(X - 430, -690, 860, 230, 60, BODY_D); rr(X - 410, -680, 820, 150, 50, BODY);
+  g.save(); wsPath(g, X); g.lineWidth = 46; g.strokeStyle = BODY_D; g.lineJoin = 'round'; g.stroke(); g.lineWidth = 26; g.strokeStyle = BODY; g.stroke(); g.restore();
+  g.fillStyle = lin(0, 380, 0, 660, [[0, BODY_L], [1, BODY]]); g.beginPath(); g.moveTo(X - 500, 380); g.lineTo(X + 500, 380); g.lineTo(X + 620, 650); g.lineTo(X - 620, 650); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(X - 470, 392); g.lineTo(X + 470, 392); g.lineTo(X + 480, 420); g.lineTo(X - 480, 420); g.closePath(); g.fill();   // givre fin sur le bord du capot
+  rr(X - 640, 650, 1280, 130, 40, BODY_D); rr(X - 300, 672, 600, 86, 30, '#1C2733');
+  for (let i = -2; i <= 2; i++) rr(X + i * 110 - 40, 690, 80, 50, 14, '#2E3B49');
+  for (const s of [-1, 1]) { g.fillStyle = '#D9DEE3'; g.beginPath(); g.ellipse(X + s * 490, 705, 100, 52, 0, 0, TAU); g.fill();
+    if (lit > 0.01) { g.save(); g.globalAlpha = lit; g.fillStyle = rad(X + s * 490, 705, 10, 260, [[0, 'rgba(255,245,210,0.95)'], [0.3, 'rgba(255,235,180,0.5)'], [1, 'rgba(255,230,160,0)']]); g.beginPath(); g.ellipse(X + s * 490, 705, 260, 160, 0, 0, TAU); g.fill();
+      g.fillStyle = '#FFF4D0'; g.beginPath(); g.ellipse(X + s * 490, 705, 92, 46, 0, 0, TAU); g.fill(); g.restore(); } }
+  rr(X - 660, 780, 1320, 60, 24, '#3A4350');
+}
+function cabin(X, t, o2) {       // l'intérieur, vu par le pare-brise (dessiné avant le givre, qui le recouvre)
+  g.save(); wsPath(g, X); g.clip();
+  g.fillStyle = lin(0, -520, 0, 380, [[0, '#1A2535'], [0.6, '#263445'], [1, '#121A25']]); g.fillRect(X - 500, -540, 1000, 940);
+  rr(X - 85, -480, 170, 70, 18, '#0E141C');                                              // rétroviseur
+  for (const s of [-1, 1]) rr(X + s * 215 - 85, -160, 170, 150, 40, '#3A4656');            // appuis-tête
+  rr(X - 500, 230, 1000, 160, 0, '#0F161F');                                              // planche de bord
+  g.strokeStyle = '#2B3745'; g.lineWidth = 28; g.beginPath(); g.arc(X - 215, 150, 108, 0, TAU); g.stroke();
+  for (let i = -3; i <= 3; i++) rr(X + i * 120 - 42, 330, 84, 22, 8, '#232E3B');          // bouches de dégivrage
+  if (o2) {   // voiture voisine : voyant dégivrage sur la planche, souffle chaud qui monte
+    const a = ss(T.fan, T.fan + 0.35, t); if (a > 0.01) { g.save(); g.globalAlpha = a;
+      rr(X - 120, 255, 240, 64, 20, '#1E2A38'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.moveTo(X - 70, 300); g.quadraticCurveTo(X - 95, 275, X - 60, 262); g.lineTo(X + 60, 262); g.quadraticCurveTo(X + 95, 275, X + 70, 300); g.closePath(); g.stroke();
+      for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(X + i * 30, 300); g.quadraticCurveTo(X + i * 30 - 8, 290, X + i * 30, 280); g.quadraticCurveTo(X + i * 30 + 8, 270, X + i * 30, 262); g.stroke(); }
+      g.globalAlpha = a * (0.5 + 0.5 * Math.sin(t * 9)); rr(X - 120, 255, 240, 64, 20, 'rgba(255,107,26,0.18)'); g.restore(); }
+    const f = ss(T.fan, T.fan + 0.6, t); if (f > 0.01) { g.save(); g.strokeStyle = `rgba(255,170,90,${0.2 * f})`; g.lineWidth = 6; g.lineCap = 'round';
+      for (let i = -3; i <= 3; i++) for (let k = 0; k < 3; k++) { const ph = (t * 0.7 + k / 3 + rnd(i + 9)) % 1, y0 = 330 - ph * 380, x0 = X + i * 120; if (ph > 0.97) continue; g.globalAlpha = (1 - ph) * f; g.beginPath(); g.moveTo(x0, y0); for (let j = 1; j <= 6; j++) g.lineTo(x0 + Math.sin(j * 1.6 + t * 6) * 12, y0 - j * 18); g.stroke(); }
+      g.restore(); }
+  }
+  g.restore();
+}
+// ------------------------------------------------------------------ givre : calque hors écran, percé (destination-out) par l'eau, le souffle, le grattoir
+function frost(X, erase) {
+  o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, 1080, 1920); o.setTransform(g.getTransform());
+  wsPath(o, X); o.fillStyle = 'rgba(226,236,244,0.97)'; o.fill();
+  o.save(); wsPath(o, X); o.clip();
+  for (let i = 0; i < 160; i++) { const x = X - 470 + rnd(i) * 940, y = -510 + rnd(i + 300) * 880, L = 30 + rnd(i + 600) * 110, a = rnd(i + 900) * Math.PI;
+    o.save(); o.translate(x, y); o.rotate(a); o.fillStyle = i % 3 ? 'rgba(255,255,255,0.55)' : 'rgba(190,212,228,0.6)'; o.beginPath(); o.ellipse(0, 0, L, 6 + rnd(i + 1200) * 6, 0, 0, TAU); o.fill(); o.restore(); }
+  for (let i = 0; i < 70; i++) { const x = X - 460 + rnd(i + 50) * 920, y = -500 + rnd(i + 350) * 860; o.fillStyle = 'rgba(255,255,255,0.9)'; o.beginPath(); o.arc(x, y, 2 + rnd(i + 77) * 3, 0, TAU); o.fill(); }
+  o.globalCompositeOperation = 'destination-out'; erase(o); o.globalCompositeOperation = 'source-over'; o.filter = 'none';
+  o.restore();
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(off, 0, 0); g.restore();
+}
+// la traînée d'eau sur la voiture 1 : flaque au point d'impact + coulée vers le bas (ligne de centre, largeur)
+function trail(t) { const r = 40 + 110 * ss(T.pour, T.pour + 0.8, t) + 30 * ss(T.pour + 0.8, T.pourEnd, t); const L = ss(T.pour + 0.1, T.pour + 1.1, t) * 600;
+  const pts = []; for (let i = 0; i <= 16; i++) { const u = i / 16; pts.push([IMP[0] + Math.sin(u * 5.2) * 26 - u * 40, IMP[1] + u * L, 60 + u * 100]); } return { r, L, pts }; }
+function trailPath(c, pts, k = 1) { const Lft = [], Rgt = []; for (let i = 0; i < pts.length; i++) { const [x, y, w] = pts[i], q = pts[Math.min(i + 1, pts.length - 1)], p = pts[Math.max(i - 1, 0)]; const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L; Lft.push([x + nx * w * k / 2, y + ny * w * k / 2]); Rgt.push([x - nx * w * k / 2, y - ny * w * k / 2]); }
+  c.beginPath(); c.moveTo(...Lft[0]); Lft.slice(1).forEach(p => c.lineTo(...p)); const e = pts[pts.length - 1]; c.arc(e[0], e[1], e[2] * k / 2, 0, Math.PI, false); Rgt.slice().reverse().forEach(p => c.lineTo(...p)); c.closePath(); }
+function eraseWater(c, t) { if (t < T.pour) return; const { r, L, pts } = trail(t);
+  c.filter = 'blur(9px)'; c.fillStyle = '#000'; c.beginPath(); c.ellipse(IMP[0], IMP[1], r, r * 0.8, 0, 0, TAU); c.fill();
+  if (L > 5) { trailPath(c, pts, 1.15); c.fill(); }
+}
+function water(t) {            // l'eau qui coule sur le verre dégagé (reflets qui descendent)
+  if (t < T.pour) return; const { r, L, pts } = trail(t); const a = 1 - 0.55 * ss(T.pourEnd, T.pourEnd + 2.5, t);
+  g.save(); wsPath(g, 0); g.clip(); g.globalAlpha = a;
+  g.fillStyle = 'rgba(165,205,235,0.35)'; g.beginPath(); g.ellipse(IMP[0], IMP[1], r * 0.95, r * 0.75, 0, 0, TAU); g.fill();
+  if (L > 5) { trailPath(g, pts, 0.9); g.fillStyle = 'rgba(165,205,235,0.3)'; g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 7; g.lineCap = 'round'; g.setLineDash([40, 90]); g.lineDashOffset = -t * 420; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0] - 22, p[1]) : g.moveTo(p[0] - 22, p[1])); g.stroke(); g.setLineDash([]); }
+  g.restore();
+}
+// ------------------------------------------------------------------ la bouilloire (rouge émail), tenue par une patte à manche
+function kettleAt(t) { const u = sm(T.kIn, T.kIn + 0.55, t), v = sm(T.kOut, T.kOut + 0.8, t); return { x: lerp(lerp(760, 330, u), 820, v), y: lerp(lerp(-870, -560, u), -1050, v), rot: -0.62 * sm(T.kTilt, T.kTilt + 0.35, t) * (1 - sm(T.kOut, T.kOut + 0.4, t)) }; }
+function spoutTip(t) { const k = kettleAt(t), c = Math.cos(k.rot), s = Math.sin(k.rot), lx = -238, ly = 28; return [k.x + lx * c - ly * s, k.y + lx * s + ly * c]; }
+function kettle(t, scale = 1) {
+  const k = kettleAt(t); if (k.y < -1200 || t > T.kOut + 0.9) return;
+  // manche (hors champ en haut à droite) et patte sur la poignée
+  g.save(); sleeve([k.x + 420, k.y - 520], [k.x + 10, k.y - 70], '#2F4A66'); g.restore();
+  g.save(); g.translate(k.x, k.y); g.rotate(k.rot); g.scale(scale, scale);
+  shadow(28, 'rgba(0,0,0,0.35)', 0, 14);
+  g.fillStyle = '#C8332A'; g.beginPath(); g.ellipse(0, 190, 170, 140, 0, 0, TAU); g.fill(); noShadow();
+  g.fillStyle = lin(-170, 0, 170, 0, [[0, '#A3261F'], [0.45, '#D6453A'], [1, '#8E1F19']]); g.beginPath(); g.ellipse(0, 190, 170, 140, 0, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.28)'; g.beginPath(); g.ellipse(-60, 120, 48, 26, -0.5, 0, TAU); g.fill();
+  rr(-120, 40, 240, 40, 16, '#9A2219'); rr(-60, 10, 120, 40, 14, '#2A2A2E'); g.fillStyle = '#2A2A2E'; g.beginPath(); g.arc(0, 8, 18, 0, TAU); g.fill();   // couvercle + bouton
+  g.strokeStyle = '#B12E25'; g.lineWidth = 58; g.lineCap = 'round'; g.beginPath(); g.moveTo(-150, 150); g.quadraticCurveTo(-240, 110, -238, 30); g.stroke();   // bec
+  g.strokeStyle = '#8E1F19'; g.lineWidth = 22; g.beginPath(); g.moveTo(-243, 28); g.lineTo(-233, 28); g.stroke();
+  g.strokeStyle = '#2A2A2E'; g.lineWidth = 36; g.beginPath(); g.moveTo(-95, 70); g.quadraticCurveTo(0, -60, 95, 70); g.stroke();   // poignée
+  g.restore();
+  handPaw(k.x, k.y - 34, 1.9);
+}
+function steam(t) {   // vapeur du bec, et de la flaque pendant la coulée
+  const tip = spoutTip(t), k = kettleAt(t); if (k.y < -1200 || t > T.kOut + 0.9) return; const base = 1 - sm(T.kOut + 0.2, T.kOut + 0.8, t);
+  const puff = (x0, y0, k2, inten, sz) => { for (let i = 0; i < 9; i++) { const ph = (t * 0.55 + rnd(i + k2)) % 1; const a = Math.sin(ph * Math.PI) * 0.32 * inten; if (a < 0.01) continue;
+    g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(x0 + Math.sin(ph * 6 + i) * 34 + (rnd(i + 40 + k2) - 0.5) * 50, y0 - ph * 230 - i * 4, sz * (0.45 + ph) , 0, TAU); g.fill(); } };
+  puff(tip[0] - 10, tip[1] - 20, 3, base, 34);
+  const p = ss(T.pour, T.pour + 0.4, t) * (1 - ss(T.pourEnd + 0.3, T.pourEnd + 2.2, t)); if (p > 0.01) puff(IMP[0], IMP[1] - 20, 17, p * 1.4, 60);
+}
+function stream(t) {   // le jet, du bec au verre
+  const a = ss(T.pour - 0.05, T.pour + 0.12, t) * (1 - ss(T.pourEnd, T.pourEnd + 0.3, t)); if (a < 0.01) return; const tip = spoutTip(t);
+  g.save(); g.globalAlpha = a; g.lineCap = 'round'; g.strokeStyle = 'rgba(185,222,245,0.9)'; g.lineWidth = 30; g.beginPath(); g.moveTo(...tip); g.quadraticCurveTo(tip[0] - 60, (tip[1] + IMP[1]) / 2 + 60, ...IMP); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 9; g.beginPath(); g.moveTo(tip[0] - 6, tip[1]); g.quadraticCurveTo(tip[0] - 66, (tip[1] + IMP[1]) / 2 + 60, IMP[0] - 8, IMP[1] - 10); g.stroke();
+  for (let i = 0; i < 8; i++) { const ph = (t * 2.2 + rnd(i + 70)) % 1; g.fillStyle = `rgba(220,240,255,${0.8 * (1 - ph)})`; g.beginPath(); g.arc(IMP[0] + Math.cos(i * 0.8) * (40 + ph * 120), IMP[1] + 10 - Math.sin(ph * Math.PI) * 90 + ph * 30, 7 * (1 - ph) + 3, 0, TAU); g.fill(); }
+  g.restore();
+}
+// ------------------------------------------------------------------ la fissure : polylignes déterministes qui s'allongent depuis l'éclat
+function crackPts(A, B, seed, n = 26) { const pts = []; const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L; let w = 0, v = 0;
+  for (let i = 0; i <= n; i++) { const u = i / n; v = v * 0.6 + (rnd(seed + i) - 0.5) * 22; w += v; const ww = w * Math.sin(Math.min(1, u * 4) * Math.PI / 2) * (1 - 0.3 * u); pts.push([A[0] + dx * u + nx * ww, A[1] + dy * u + ny * ww]); } return pts; }
+const CRACKS = [[crackPts(CHIP, [-478, 95], 11), T.crack, T.crackEnd], [crackPts(CHIP, [430, -445], 23), T.run2, T.crackEnd - 0.2], [crackPts(CHIP, [-10, 230], 37, 12), T.run3, T.run3 + 0.8], [crackPts([-250, 20], [-330, -140], 51, 8), T.run3 + 0.3, T.run3 + 0.9]];
+function drawCrack(pts, p, w = 1) { if (p <= 0) return; const n = (pts.length - 1) * p, i0 = Math.floor(n), f = n - i0; const last = i0 >= pts.length - 1 ? pts[pts.length - 1] : [lerp(pts[i0][0], pts[i0 + 1][0], f), lerp(pts[i0][1], pts[i0 + 1][1], f)];
+  const path = () => { g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i <= i0; i++) g.lineTo(...pts[i]); g.lineTo(...last); };
+  g.lineCap = 'round'; g.lineJoin = 'round'; path(); g.strokeStyle = 'rgba(15,25,40,0.8)'; g.lineWidth = 12 * w; g.stroke(); path(); g.strokeStyle = 'rgba(255,255,255,0.97)'; g.lineWidth = 5 * w; g.stroke();
+  for (let i = 3; i < i0; i += 4) { const a = rnd(i + 500) * TAU; g.beginPath(); g.moveTo(...pts[i]); g.lineTo(pts[i][0] + Math.cos(a) * 22 * w, pts[i][1] + Math.sin(a) * 22 * w); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 3 * w; g.stroke(); }
+  if (p < 1) { g.fillStyle = rad(last[0], last[1], 0, 28 * w, [[0, 'rgba(255,255,255,0.9)'], [1, 'rgba(255,255,255,0)']]); g.beginPath(); g.arc(last[0], last[1], 28 * w, 0, TAU); g.fill(); }
+}
+function cracks(t) {
+  g.save(); wsPath(g, 0); g.clip();
+  const c = ss(T.chip, T.chip + 0.2, t); if (c > 0.01) { g.save(); g.globalAlpha = c; g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 4; for (let i = 0; i < 5; i++) { const a = i * 1.26 + 0.4; g.beginPath(); g.moveTo(...CHIP); g.lineTo(CHIP[0] + Math.cos(a) * 14, CHIP[1] + Math.sin(a) * 14); g.stroke(); }
+    const pl = bump(t, T.chip, 0.5); if (pl > 0) { g.strokeStyle = `rgba(255,255,255,${0.8 * pl})`; g.lineWidth = 3; g.beginPath(); g.arc(CHIP[0], CHIP[1], 18 + 30 * (1 - pl), 0, TAU); g.stroke(); } g.restore(); }
+  for (const [pts, t0, t1] of CRACKS) { const u = cl((t - t0) / (t1 - t0)); drawCrack(pts, 1 - (1 - u) * (1 - u)); }
+  g.restore();
+}
+// ------------------------------------------------------------------ la loupe : coupe du verre (écran)
+function loupe(t) {
+  const a = ss(T.loupe, T.loupe + 0.35, t) * (1 - ss(T.loupeEnd, T.loupeEnd + 0.4, t)); if (a < 0.01) return;
+  const sc = 0.85 + 0.15 * sm(T.loupe, T.loupe + 0.5, t) + 0.25 * ss(T.loupeEnd, T.loupeEnd + 0.4, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540 + 4 * Math.sin(t * 1.3), 760 + 3 * Math.sin(t * 0.9)); g.scale(sc * (1 + 0.005 * Math.sin(t * 1.7)), sc * (1 + 0.005 * Math.sin(t * 1.7)));
+  g.beginPath(); g.arc(0, 0, 350, 0, TAU); g.fillStyle = 'rgba(14,22,33,0.95)'; g.fill(); g.lineWidth = 10; g.strokeStyle = ORANGE; g.stroke();
+  g.save(); g.beginPath(); g.arc(0, 0, 340, 0, TAU); g.clip();
+  const hot = ss(T.hot, T.hot + 1.0, t), st = ss(T.stretch, T.stretch + 1.4, t), fz = ss(T.frozen, T.frozen + 0.4, t), pull = ss(T.pull, T.pull + 0.5, t), jx = jolt(t, T.pull, 5, 30, 6);
+  // au-dessus : givre (blanc) qui fond au milieu sous l'eau chaude (cyan)
+  g.fillStyle = 'rgba(236,243,248,0.95)'; rr(-330, -120, 660, 50, 10, 'rgba(236,243,248,0.95)');
+  const melt = 90 + 200 * ss(T.loupe, T.hot + 0.8, t); g.fillStyle = 'rgba(14,22,33,1)'; g.beginPath(); g.ellipse(0, -95, melt, 36, 0, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(120,200,240,0.9)'; g.beginPath(); g.ellipse(0, -82, melt * 0.9, 20, 0, 0, TAU); g.fill();
+  g.save(); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.setLineDash([26, 40]); g.lineDashOffset = -t * 90; g.beginPath(); g.ellipse(0, -84, melt * 0.75, 12, 0, 0, TAU); g.stroke(); g.restore();
+  for (let i = 0; i < 6; i++) { const ph = (t * 0.6 + rnd(i + 5)) % 1; g.fillStyle = `rgba(255,255,255,${0.3 * (1 - ph)})`; g.beginPath(); g.arc(-120 + i * 48, -110 - ph * 120, 14 + ph * 22, 0, TAU); g.fill(); }
+  // la dalle de verre : couche du dessous (froide, bleue, immobile) puis peau du dessus (chaude, rouge, qui s'étire)
+  g.save(); g.translate(0, 0);
+  rr(-300, -10, 600, 150, 6, '#6F8FAE'); for (let i = 0; i < 9; i++) { const x = -270 + i * 68, y = 30 + rnd(i + 8) * 80; g.fillStyle = `rgba(255,255,255,${0.1 + 0.1 * Math.sin(t * 2.1 + i * 1.7)})`; g.save(); g.translate(x, y); for (let k = 0; k < 3; k++) { g.rotate(Math.PI / 3); g.fillRect(-2, -14, 4, 28); } g.restore(); }
+  const over = 36 * st; g.save(); g.translate(jx, 0); rr(-300 - over, -70, 600 + 2 * over, 62, 6, '#7D9CB8');
+  g.globalAlpha = hot; rr(-300 - over, -70, 600 + 2 * over, 62, 6, lin(-300, 0, 300, 0, [[0, '#D9542E'], [0.5, '#FF6B1A'], [1, '#D9542E']]));
+  if (hot > 0.01) { g.save(); g.beginPath(); g.rect(-300 - over, -70, 600 + 2 * over, 62); g.clip(); const sx = ((t * 160) % 900) - 450; g.fillStyle = lin(sx - 60, 0, sx + 60, 0, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,230,200,0.35)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(-340, -70, 680, 62); g.restore(); }
+  g.globalAlpha = 1; g.restore();
+  // flèches : la peau chaude s'étire vers l'extérieur ; le dessous tire vers l'intérieur (quand « pulling »)
+  const arrow = (x, y, dir, len, col, al) => { if (al < 0.01) return; g.save(); g.globalAlpha = al; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dir * len, y); g.stroke(); g.beginPath(); g.moveTo(x + dir * (len + 22), y); g.lineTo(x + dir * (len - 6), y - 20); g.lineTo(x + dir * (len - 6), y + 20); g.closePath(); g.fill(); g.restore(); };
+  arrow(60, -40, 1, 140 * st, CREAM, st); arrow(-60, -40, -1, 140 * st, CREAM, st);
+  arrow(230, 70, -1, 120 * pull, '#BFE3FF', pull); arrow(-230, 70, 1, 120 * pull, '#BFE3FF', pull);
+  // l'éclat ① à la surface, puis la fissure ② qui descend et file
+  const ch = ss(T.chipN, T.chipN + 0.25, t); if (ch > 0.01) { g.save(); g.globalAlpha = ch; g.fillStyle = '#0E1621'; g.beginPath(); g.moveTo(26, -72); g.lineTo(54, -72); g.lineTo(40, -40); g.closePath(); g.fill();
+    const pl = 0.5 + 0.5 * Math.sin(t * 7); g.strokeStyle = `rgba(255,255,255,${0.5 + 0.4 * pl})`; g.lineWidth = 4; g.beginPath(); g.arc(40, -62, 30 + 6 * pl, 0, TAU); g.stroke(); g.restore(); }
+  const c2 = cl((t - T.crack2) / 1.1); if (c2 > 0) { const pts = crackPts([40, -40], [-250, 135], 71, 14); g.save(); drawCrack(pts, 1 - (1 - c2) * (1 - c2), 1.1); const pts2 = crackPts([40, -40], [250, 120], 83, 12); drawCrack(pts2, Math.max(0, 1 - (1 - cl(c2 * 1.2 - 0.15)) ** 2), 1.0); g.restore(); }
+  g.restore();
+  if (!MUET) { pill('HOT', -170, -170 + 0, hot, '#FFB58A'); pill('FROZEN', 170, 190, fz, '#BFE3FF'); pill('①', 110, -140, ch, CREAM); pill('②', -130, 215, c2 > 0.2 ? 1 : 0, ORANGE);
+    const still = bump(t, T.still, 0.9); if (still > 0) { g.save(); g.globalAlpha = still; g.strokeStyle = '#BFE3FF'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(-290, 170); g.lineTo(-250, 170); g.moveTo(-270, 150); g.lineTo(-270, 190); g.stroke(); g.restore(); } }   // petit « + » d'ancrage : ça ne bouge pas
+  g.restore();
+  g.restore();
+}
+// ------------------------------------------------------------------ voiture 2 : le givre s'efface par le bas (souffle), puis le grattoir
+function meltFront(t) { return lerp(400, -170, sm(T.melt0, T.melt1, t)); }
+function scraperAt(t) {   // position de la lame (monde, voiture 2) ; deux passes de droite à gauche
+  const inA = sm(T.sIn, T.s1a, t), p1 = sm(T.s1a, T.s1b, t), lift = sm(T.s1b, T.s2a, t), p2 = sm(T.s2a, T.s2b, t), out = sm(T.sOut, T.sOut + 0.5, t);
+  const y = lerp(lerp(-400, -400, p1), -235, lift), x = p1 < 1 || lift < 0.01 ? lerp(420, -340, p1) : lerp(lerp(-340, 420, lift), -340, p2);
+  return { x: X2 + lerp(lerp(900, x, inA), 950, out), y: lerp(-900, y, inA) - 500 * out, p1, p2 };
+}
+function eraseCar2(c, t) {
+  const yf = meltFront(t); if (yf < 390) { c.filter = 'blur(14px)'; c.fillStyle = '#000'; c.beginPath(); c.moveTo(X2 - 520, 420); c.lineTo(X2 + 520, 420); c.lineTo(X2 + 520, yf + Math.sin(t * 2) * 10); for (let x = 500; x >= -500; x -= 50) c.lineTo(X2 + x, yf + Math.sin(x / 70 + t * 1.5) * 22); c.closePath(); c.fill(); }
+  const s = scraperAt(t); c.filter = 'none'; c.fillStyle = '#000';
+  if (s.p1 > 0) c.fillRect(Math.min(s.x, X2 + 420) - (s.p1 >= 1 ? 2000 : 0) * 0 - 0, -475, X2 + 440 - Math.min(s.x, X2 + 420) + (s.p1 >= 1 ? 800 : 0), 150);   // bande 1 (haut)
+  if (s.p1 >= 1) c.fillRect(X2 - 480, -475, 960, 150);
+  if (s.p2 > 0) c.fillRect(Math.min(s.x, X2 + 420), -325, X2 + 440 - Math.min(s.x, X2 + 420), 170);
+  if (s.p2 >= 1) c.fillRect(X2 - 480, -325, 960, 170);
+}
+function scraper(t) {
+  if (t < T.sIn - 0.05 || t > T.sOut + 0.6) return; const s = scraperAt(t);
+  g.save(); sleeve([s.x + 520, s.y - 560], [s.x + 60, s.y - 120], '#2F4A66'); g.restore();
+  g.save(); g.translate(s.x, s.y); g.rotate(-0.15);
+  shadow(18, 'rgba(0,0,0,0.3)', 0, 8); rr(-40, -150, 80, 150, 24, ORANGE); noShadow(); rr(-130, -20, 260, 46, 10, '#FF8A47'); rr(-130, 14, 260, 14, 4, '#E6E1D6');
+  g.restore(); handPaw(s.x + 10, s.y - 120, 1.9);
+  // copeaux de givre à la lame
+  const mv = (s.p1 > 0 && s.p1 < 1) || (s.p2 > 0 && s.p2 < 1); if (mv) for (let i = 0; i < 7; i++) { const ph = (t * 3 + rnd(i + 21)) % 1; g.fillStyle = `rgba(255,255,255,${0.8 * (1 - ph)})`; g.beginPath(); g.arc(s.x - 120 - ph * 60 + rnd(i) * 40, s.y + 20 + ph * 40 - 20 * Math.sin(ph * Math.PI), 5 + rnd(i + 3) * 6, 0, TAU); g.fill(); }
+}
+// ------------------------------------------------------------------ cartons, pastilles, fiche
+function priceCard(t) {
+  const a = ss(T.card, T.card + 0.3, t) * (1 - ss(T.cardEnd - 0.25, T.cardEnd, t)); if (a < 0.01) return; const p = 0.94 + 0.06 * sm(T.card, T.card + 0.45, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 430); g.scale(p, p);
+  rr(-430, -150, 860, 300, 44, 'rgba(14,22,33,0.93)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-430, -150, 860, 300, 44); g.stroke();
+  { g.save(); g.beginPath(); g.roundRect(-430, -150, 860, 300, 44); g.clip(); const sx = ((t - T.card) * 420) % 1400 - 700; g.fillStyle = lin(sx - 90, 0, sx + 90, 0, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,255,255,0.07)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(-430, -150, 860, 300); g.restore(); }
+  txt('NEW WINDSHIELD', 0, -70, 50, CREAM, 1, 800); const k = ss(T.cost, T.cost + 0.8, t); txt(k < 0.5 ? '$250' : '$250 → $1,500+', 0, 45, 88, ORANGE, 1, 900);
+  g.restore();
+}
+function iconScraperMetal(x, y) { g.save(); g.translate(x, y); rr(-14, -70, 28, 60, 10, '#2A2F36'); rr(-70, -14, 140, 26, 6, '#B9BFC7'); rr(-70, 6, 140, 8, 3, '#7D848D'); g.restore(); }
+function iconKettle(x, y) { g.save(); g.translate(x, y); g.fillStyle = '#C8332A'; g.beginPath(); g.ellipse(0, 10, 58, 46, 0, 0, TAU); g.fill(); g.strokeStyle = '#B12E25'; g.lineWidth = 20; g.lineCap = 'round'; g.beginPath(); g.moveTo(-50, 0); g.quadraticCurveTo(-85, -10, -82, -40); g.stroke(); g.strokeStyle = '#2A2A2E'; g.lineWidth = 12; g.beginPath(); g.moveTo(-30, -30); g.quadraticCurveTo(0, -75, 30, -30); g.stroke(); g.restore(); }
+function iconScraperPlastic(x, y) { g.save(); g.translate(x, y); rr(-14, -70, 28, 60, 10, ORANGE); rr(-70, -14, 140, 26, 6, '#FF8A47'); rr(-70, 6, 140, 8, 3, '#E6E1D6'); g.restore(); }
+function badge(icon, x, y, t0, t1, ok) {
+  const a = ss(t0, t0 + 0.25, t_) * (1 - ss(t1 - 0.2, t1, t_)); if (a < 0.01) return; const p = 0.9 + 0.1 * sm(t0, t0 + 0.4, t_);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(x, y); g.scale(p, p);
+  rr(-120, -120, 240, 240, 40, 'rgba(14,22,33,0.92)'); g.strokeStyle = ok ? '#7ED87E' : '#FF6B6B'; g.lineWidth = 7; g.beginPath(); g.roundRect(-120, -120, 240, 240, 40); g.stroke();
+  icon(0, 10); txt(ok ? '✓' : '✗', 80, -78, 72, ok ? '#7ED87E' : '#FF6B6B', 1, 900);
+  g.restore();
+}
+let t_ = 0;
+function pedagogy(t) {
+  t_ = t;
+  // repère $ sur la fissure quand la voix dit « cost you a windshield »
+  const d = ss(V.line + 0.3, V.line + 0.6, t) * (1 - ss(T.loupe - 0.2, T.loupe, t)); if (d > 0.01) { const [x, y] = toScreen(-230, 20); pill('$', x, y - 90, d, ORANGE); }
+  // horloge « a few minutes » sur la voiture 2
+  const ck = ss(T.clock, T.clock + 0.3, t) * (1 - ss(T.sIn, T.sIn + 0.3, t)); if (ck > 0.01) { const [x, y] = toScreen(X2 + 300, -300); g.save(); g.globalAlpha = ck; rr(x - 70, y - 70, 140, 140, 70, 'rgba(14,22,33,0.92)'); g.strokeStyle = CREAM; g.lineWidth = 6; g.beginPath(); g.arc(x, y, 50, 0, TAU); g.stroke();
+    const ang = -Math.PI / 2 + (t - T.clock) * 2.6; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ang) * 38, y + Math.sin(ang) * 38); g.stroke(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(-Math.PI / 2 + (t - T.clock) * 0.2) * 24, y + Math.sin(-Math.PI / 2 + (t - T.clock) * 0.2) * 24); g.stroke(); g.restore(); }
+  badge(iconScraperMetal, 300, 1230, T.crossMetal, T.fiche, false); badge(iconKettle, 780, 1230, T.crossKettle, T.fiche, false); badge(iconScraperPlastic, 540, 1000, T.okPlastic, T.fiche, true);
+}
+function fiche(t) {
+  const a = ss(T.fiche, T.fiche + 0.3, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * sm(T.fiche, T.fiche + 0.45, t) + 0.03 * cl((t - T.fiche) / (T.end - T.fiche));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 560); g.scale(sc, sc);
+  rr(-480, -200, 960, 400, 44, 'rgba(14,22,33,0.94)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, -200, 960, 400, 44); g.stroke();
+  txt('HOT WATER CAN CRACK IT', 0, -90, 64, CREAM, 1, 900); g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-380, -20); g.lineTo(380, -20); g.stroke();
+  txt('DEFROSTER + PLASTIC SCRAPER', 0, 70, 62, ORANGE, 1, 900);
+  g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 560, 1300, [[0, 'rgba(4,6,12,0)'], [1, 'rgba(4,6,12,0.5)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+// ------------------------------------------------------------------ caméra
+let camZ = 1, camC = [0, 0];
+function toScreen(x, y) { return [540 + camZ * (x - camC[0]), 1000 + camZ * (y - camC[1])]; }
+function camAt(t) {
+  const K = [[0, 1.3, 90, -230], [T.pour, 1.28, 80, -210], [T.crack, 1.22, 60, -170], [V.line, 0.98, 0, -60], [T.loupe - 0.3, 0.98, 0, -60], [T.loupe + 0.4, 1.5, CHIP[0], CHIP[1] + 160], [T.loupeEnd - 0.1, 1.5, CHIP[0], CHIP[1] + 160],
+    [T.loupeEnd + 0.6, 0.95, 0, -40], [T.pan0, 0.92, 25, -75], [T.pan1, 1.0, X2, -60], [T.sIn, 1.03, X2, -85], [T.s1a + 0.3, 1.1, X2, -180], [T.sOut, 1.1, X2, -180], [T.fiche, 0.96, X2, -60], [T.end, 0.94, X2, -60]];
+  let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const [t0, z0, x0, y0] = K[i - 1], [t1, z1, x1, y1] = K[i]; const u = sm(t0, t1, t);
+  return [lerp(z0, z1, u), lerp(x0, x1, u), lerp(y0, y1, u)];
+}
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  sky();
+  let [z, cx, cy] = camAt(t); z *= 1 + 0.007 * Math.sin(t * 0.8); cx += 4 * Math.sin(t * 0.6 + 1); cy += 3 * Math.sin(t * 0.45); camZ = z; camC = [cx, cy];
+  g.save(); cam(z, cx, cy);
+  const lit2 = ss(T.start, T.start + 0.3, t), j = jolt(t, T.start, 6, 30, 3) + (t > T.start ? 1.2 * Math.sin(t * 60) * ss(T.start, T.start + 0.3, t) * (1 - ss(T.fiche, T.fiche + 0.5, t)) : 0); 
+  // voiture 1 (et sa voisine) : carrosserie, habitacle, givre percé, eau, fissure
+  carBody(0, 0, t); cabin(0, t, false);
+  if (cx > 300) { g.save(); g.translate(0, j); carBody(X2, lit2, t); cabin(X2, t, true); g.restore(); }
+  frost(0, c => eraseWater(c, t));
+  if (cx > 300) { g.save(); g.translate(0, j); frost(X2, c => eraseCar2(c, t)); g.restore(); }
+  // reflet de vitre (froid) sur les deux pare-brise
+  for (const X of [0, X2]) { if (X === X2 && cx <= 300) continue; g.save(); wsPath(g, X); g.clip(); g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(X - 380, -520); g.lineTo(X - 120, -520); g.lineTo(X - 330, 380); g.lineTo(X - 480, 380); g.closePath(); g.fill(); g.restore(); }
+  water(t); cracks(t); stream(t); kettle(t); steam(t); scraper(t);
+  g.restore();
+  vignette();
+  loupe(t);
+  if (!MUET) { pedagogy(t); priceCard(t); }
+  fiche(t);
+  if (!MUET) SUBS.forEach(([a, b, l]) => caption(l, t, a, b, 1500, 56));
+}
+window.draw = draw; draw(0);
+</script></body></html>

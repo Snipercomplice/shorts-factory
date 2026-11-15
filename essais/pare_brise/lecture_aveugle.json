@@ -1,0 +1,30 @@
+{
+ "story": "A driver attempts to melt ice on a frozen windshield by pouring boiling water directly onto it from a red kettle. The sudden thermal shock causes the glass to crack severely. A diagram explains how rapid heat expansion on the outer layer creates extreme stress against the cold inner glass layer. Finally, the animation demonstrates the proper solution: using the car's built-in defroster along with a plastic scraper to clear the windshield safely.",
+ "problem": "The windshield is covered in ice, and pouring hot water onto it causes thermal shock that cracks the glass.",
+ "fix": "The driver turns on the car's defroster and uses a plastic scraper to clear the ice safely.",
+ "first_frame": "A kettle pouring hot water onto a frozen car windshield, which piques curiosity about whether it melts the ice or breaks the glass.",
+ "unclear": [
+  "The small text and subtle arrows inside the circular cross-section diagram",
+  "The exact thermal dynamics shown in the middle sequence without voiceover"
+ ],
+ "readable_on_phone": 7,
+ "one_fix": "Enlarge the labels and text in the technical cross-section diagram so it is easier to read on mobile screens.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1256,
+  "candidatesTokenCount": 251,
+  "totalTokenCount": 2162,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 176
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1080
+   }
+  ],
+  "thoughtsTokenCount": 655,
+  "serviceTier": "standard"
+ }
+}
