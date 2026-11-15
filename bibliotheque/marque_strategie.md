@@ -26,3 +26,4 @@
 | [Générateurs IA, niches, monétisation, plan 2e chaîne](/mnt/project-files/recherche/generateurs_ia_monetisation_2026-11-01.md) | 2-6 $/Short par API (Veo Lite, Kling, Hailuo, Seedance), tous commerciaux ; médianes de 24 chaînes IA : 2 > 1 M, 13 < 600 vues ; RPM Shorts 0,02-1,48 $, YPP 10 M→20 M/90 j ; espérance 2e chaîne ≈ −2 400 $/an : pas de 2e chaîne, viser FB CMP + vidéo longue (1/11) |
 | [Higgsfield / 2e chaîne IA](/mnt/project-files/recherche/higgsfield_2e_chaine_2026-10-31.md) | décision : pas de 2e chaîne IA |
 | [Contexte complet](/mnt/project-files/contexte/projet_shorts_contexte.md) | décisions fondatrices (19/10) |
+| [essais/identite_fr/README.md](../essais/identite_fr/README.md) | chaîne FR, 15/11 : 3 personnages papier découpé (Paul, Léa, Bob), 3 miniatures de l'ép. 1 à élément unique, duel de débit 2,7/3,0 mots/s ; à valider par h |

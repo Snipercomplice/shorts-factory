@@ -100,3 +100,18 @@ les jours… mais sais-tu ce que tu bois ? » (12 k) et « Alcool : ce que la sc
 **Ce qui ne se transpose pas** : la liste de conseils psychologiques indépendants pour un sujet danger à boucle
 unique comme le CO ; l'anecdote personnelle, les promesses non tenues, les exagérations, les photos de personnes
 réelles ; le conseil volontairement discutable pour faire réagir (sur la santé, c'est dangereux).
+
+## 6. Décisions de h (15/11, « ok go tous ») et suite
+
+Les quatre premiers points sont acceptés. Ce qui doit passer par l'œil ou l'oreille de h revient avant d'être généralisé :
+- **Débit** : duel dans `/mnt/project-files/voix/_duel_debit/` (c3p3 de l'ép. 1) : A = version actuelle (2,7), B = même
+  prise accélérée à 3,0 (+3 % seulement : Algieba dit ce paragraphe à 2,91 brut), C = nouvelle prise demandée à 3,0. Juge
+  Gemini (1 passage) : B 9,5/10 sans défaut ; C 7/10, fins de mots avalées et timbre plus synthétique. **Cause trouvée** :
+  la consigne de `voix_long.py` demande « about two and a half words per second » et l'assemblage ralentit à 2,7
+  (`DEBIT_POSE`). Si h choisit B : `DEBIT_POSE` passe à 3,0, la consigne à « about three », et `DEBIT` à (2,7-3,2).
+- **Personnage** : 3 propositions (`/mnt/project-files/identite_fr/personnage/`), dessinées dans le style papier de l'ép. 1.
+- **Miniatures de l'ép. 1** : 3 propositions (`/mnt/project-files/identite_fr/miniatures_ep1/`), chacune liée à un titre
+  de la liste du plan (§6) : « ELLE MARCHE BIEN… » ↔ « Ta chaudière marche bien. Elle peut quand même tuer »,
+  « SANS ODEUR » ↔ « Ce gaz n'a ni odeur ni couleur », « RIEN À SENTIR » ↔ « Le gaz que ton nez ne sentira jamais ».
+  Aucune ne montre la grille (la réponse de la grande boucle, `retention.md` §2).
+- **Ép. 2 en liste** : fil de production séparé (sources ADEME, plan en modules), qui attend le débit et le personnage.

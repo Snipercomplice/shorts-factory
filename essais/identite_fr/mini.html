@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+<script>
+const p={ink:"#2B3A4A",ink2:"#5E6E7E",paper:"#F3EADB",grey:"#8C939A",grey2:"#6F777F",night:"#1B2638",night2:"#24324A",warm:"#F6C46A",danger:"#D2452B",shadow:"#000",snow:"#fff",skin:"#E7C3A0"};
+const NS="http://www.w3.org/2000/svg";
+const S=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);par.appendChild(e);return e};
+const G=(par,tr)=>S("g",tr?{transform:tr}:{},par);
+const root=document.getElementById("s");
+function title(lines){ // texte : gros, majuscules, contour sombre
+  lines.forEach(([t,x,y,size,fill])=>{
+    for(const [w,c] of [[22,"#111"],[0,fill]]){const e=S("text",{x,y,"font-family":"Inter, Helvetica, Arial, sans-serif","font-weight":900,"font-size":size,"text-anchor":"middle",fill:c,stroke:w?"#111":"none","stroke-width":w,"stroke-linejoin":"round","letter-spacing":-1},root);e.textContent=t;}
+  });
+}
+function chaudiere(par,x,y,s,col,glow){
+  const g=G(par,`translate(${x} ${y}) scale(${s})`);
+  if(glow){S("circle",{cx:0,cy:-40,r:170,fill:"url(#gl)"},g);}
+  S("rect",{x:-14,y:-150,width:28,height:70,fill:col.dark},g);
+  S("rect",{x:-62,y:-90,width:124,height:170,rx:14,fill:col.body},g);
+  S("circle",{cx:0,cy:30,r:26,fill:col.dark},g);
+  S("path",{d:"M0 48 q-16 -14 0 -40 q16 26 0 40z",fill:glow?p.warm:col.dark},g);
+  S("rect",{x:-40,y:-70,width:80,height:20,rx:6,fill:col.dark},g);
+  return g;
+}
+const K=new URLSearchParams(location.search).get("k")||"1";
+const defs=S("defs",{},root);
+const rg=S("radialGradient",{id:"gl"},defs);S("stop",{offset:"0","stop-color":p.danger,"stop-opacity":.75},rg);S("stop",{offset:"1","stop-color":p.danger,"stop-opacity":0},rg);
+
+if(K==="1"){ // la foule d'appareils : une seule chaudière vivante
+  S("rect",{width:1280,height:720,fill:"#2A2F36"},root);
+  const g=G(root);
+  for(let r=0;r<4;r++)for(let c=0;c<9;c++){const x=70+c*142+(r%2)*40,y=250+r*150; if(r===1&&(c===4))continue;
+    chaudiere(g,x,y,.62,{body:"#59616A",dark:"#454C54"},false);}
+  // fumée rouge du conduit de la vivante
+  const v=G(root);S("path",{d:"M640 230 q-30 -40 0 -80 q30 -40 0 -80",stroke:p.danger,"stroke-width":26,fill:"none","stroke-linecap":"round",opacity:.55},v);
+  chaudiere(v,640,420,1.25,{body:p.paper,dark:p.ink},true);
+  title([["ELLE MARCHE",640,118,108,p.snow],["BIEN…",640,690,120,"#FFD23F"]]);
+}
+if(K==="2"){ // la rue de nuit : une seule maison rouge
+  S("rect",{width:1280,height:720,fill:"#16223A"},root);
+  for(let i=0;i<60;i++)S("circle",{cx:Math.random()*1280,cy:Math.random()*250,r:1.5,fill:"#fff",opacity:.6},root);
+  S("rect",{x:0,y:600,width:1280,height:120,fill:"#E8EEF3"},root);
+  const xs=[-90,150,390,890,1130,1370];
+  const house=(x,w,red)=>{const g=G(root,`translate(${x} 600)`);
+    S("path",{d:`M${-w/2} 0 V-180 L0 ${-180-w*0.45} L${w/2} -180 V0z`,fill:red?"#4A3434":"#2B3A4A"},g);
+    S("rect",{x:w*0.18,y:-180-w*0.45+40,width:26,height:70,fill:red?"#3B2A2A":"#2B3A4A"},g);
+    for(const [dx,dy] of [[-w/4,-130],[w/4,-130],[-w/4,-60]]) S("rect",{x:dx-26,y:dy-26,width:52,height:52,fill:red?p.danger:p.warm,opacity:red?1:.85},g);
+    S("rect",{x:w/4-22,y:-80,width:44,height:80,fill:red?"#2A1E1E":"#1B2638"},g);
+    if(red){S("ellipse",{cx:0,cy:-110,rx:w*0.9,ry:w*0.7,fill:"url(#gl)"},g);}
+  };
+  xs.forEach(x=>house(x,190,false)); house(640,260,true); S("path",{d:"M700 330 q-40 -50 0 -100 q40 -50 0 -100",stroke:p.danger,"stroke-width":30,fill:"none","stroke-linecap":"round",opacity:.6},root);
+  title([["SANS ODEUR",640,140,128,p.snow]]);
+}
+if(K==="3"){ // le nez seul, un nuage rouge passe dessous
+  S("rect",{width:1280,height:720,fill:"#E9DFCC"},root);
+  const g=G(root,"translate(470 380) scale(2.6)");
+  S("path",{d:"M-30 -90 q10 60 40 100 q20 26 -6 40 q-22 10 -40 -6 q-20 6 -30 -10",fill:p.skin,stroke:p.ink,"stroke-width":5,"stroke-linejoin":"round"},g);
+  S("ellipse",{cx:-14,cy:44,rx:7,ry:4,fill:p.ink},g);
+  const c=G(root,"translate(640 600)");
+  for(const [x,y,r] of [[-260,10,70],[-170,-20,90],[-60,0,100],[60,-10,85],[170,15,70],[250,5,55]]) S("circle",{cx:x,cy:y,r,fill:p.danger,opacity:.35},c);
+  S("text",{x:600,y:625,"font-family":"Inter, Helvetica, Arial, sans-serif","font-weight":900,"font-size":72,fill:p.snow,"text-anchor":"middle"},root).textContent="CO";
+  title([["RIEN",960,250,150,p.snow],["À SENTIR",960,400,120,"#FFD23F"]]);
+}
+</script></body></html>
