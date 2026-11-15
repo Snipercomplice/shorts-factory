@@ -1,4 +1,5 @@
 # Historique
+- 15/11 · Analyse du Reel « Stop at the first click » (@whatmakesitrun, 4,57 M vues) comparé au pare-brise : `recherche/reel_DeSv3h_Ct6A/` (analyse, transcription, planche). Rien produit.
 - 15/11 · Pare-brise (en_ep49_hotwater) publié sur « go publier » de h : bandeau-question calé sur la voix (1,4 s), sous-titres calés mot à mot sur voix/reperes.json et redessinés (très gras, contour sombre, mot clé en orange, sans boîte).
 - 15/11 · Pare-brise v5.1 (en_ep49_hotwater) sur l'audit DA de h : bandeau-question dès 0 s, « can top $1,500 », pare-brise visible derrière la tranche du verre, une seule cause (l'éclat), fin courte, fiche HOT WATER + HIDDEN CHIP = CRACK ; voix 23,2 s, film 23,5 s.
 - 15/11 · Pare-brise v5 (en_ep49_hotwater) sur le brief fusionné de h : hook « He's done this for years. So why did it crack today? » (3 matins, le 3e casse), zoom caméra dans la tranche du verre (éclat caché ou gel plus profond = tension sur un point), fissure à travers la caméra ADAS (recalibrage, jusqu'à 1 500 $), spray dégivrant + grattoir ; voix v5 28,2 s, film et son refaits, légendes et statut mis à jour ; ouvertures A/B/C marquées rejetées.
