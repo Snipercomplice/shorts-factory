@@ -30,3 +30,12 @@ Planche : `/mnt/project-files/videos/pare_brise/ouvertures_A_B_C.png` (lignes A,
 C'est la seule où la question du hook reste ouverte jusqu'au payoff final : c'est exactement sa grille (hook = question, buildup = la renforcer, payoff = y répondre à la fin).
 Elle reprend son format le plus vu (« Which one? »), et ajoute un renversement (A semble gagner). Ce qui la ferait perdre : des pare-brise trop petits ; parade : zoom sur A au crac, retour en écran partagé, zoom sur B à la fin.
 Base commune aux trois : voix v4 (milieu en une phrase « Boiling outside, frozen inside. One hidden chip, and the glass can crack. »), schéma refait en 2 couches BOILING / FROZEN lisibles d'un coup.
+
+## Verdict de h (15/11 19:40-19:48) : A, B et C rejetées
+Deux critiques collées par h : la grille y est appliquée en surface. B est un faux suspense (tout le monde sait que l'eau chaude est la mauvaise
+réponse) ; la réponse « choc thermique » est connue, donc le milieu explique ce que le spectateur sait déjà. Retenu : le **paradoxe de l'habitude**
+(« He's done this for years. So why did it crack today? »), dont la réponse (un éclat caché ou un gel plus profond concentre la tension) est
+réellement neuve pour qui le fait depuis des années, et le coût caché ADAS (caméra derrière le rétroviseur). Réalisé en v5 :
+`essais/pare_brise/PREPRODUCTION.md` § 5.
+**Leçon** : une question de hook vaut seulement si le spectateur ne connaît pas déjà la réponse ; vérifier « est-ce qu'il sait déjà ? » avant de
+compter les boucles.

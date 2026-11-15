@@ -18,9 +18,12 @@ choisi par h sur carte (18:35). Sélection : `editorial/selection/2026-11-15_par
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v1 | voix Kore (repli 2.5, 3e prise : 89 mots, 28,9 s), film un plan 29,3 s ; critique interne sur images : coulée en polygone continu, fissure en marche aléatoire lissée à halo sombre, bouilloire masquée après sa sortie, ② replacée, vagues de chaleur atténuées | h : — |
+| v1 | voix Kore (repli 2.5, 3e prise : 89 mots, 28,9 s), film un plan 29,3 s ; critique interne sur images : coulée en polygone continu, fissure en marche aléatoire lissée à halo sombre, bouilloire masquée après sa sortie, ② replacée, vagues de chaleur atténuées | h 19:25 : « le milieu est trop long pour quelque chose que les gens savent presque déjà, le schéma n'est pas clair au premier coup d'œil » |
+| ouvertures A/B/C | trois débuts passés à la grille McKeaveney (planche) | h 19:40-19:48 : rejetées sur deux critiques (grille en surface, faux suspense) |
+| v5 | brief fusionné : hook paradoxe de l'habitude (3 matins, le 3e casse) ; zoom caméra dans la tranche du verre (chaud/gelé, intact peut survivre, éclat ou gel plus profond → tension sur un point, rupture) ; fissure à travers la caméra ADAS, recalibrage, jusqu'à 1 500 $ ; voisine : spray + grattoir ; bouilloire dès 0 s, plus de bras ni de ① ② ; voix 28,2 s, film 28,6 s | h : — |
 
-## Hypothèses écrites avant publication
+## Hypothèses écrites avant publication (v5)
+- Hook v5 : « He's done this for years. So why did it crack today? » (question sur un paradoxe vécu, sans la réponse) ; mécanismes ajoutés : coût caché (ADAS), croyance « ça a toujours marché » renversée.
 - Mesure : H+3 (IG, depuis l'heure IG réelle) > 56 % regardé, > 2 400 comptes touchés, abandon < 3 s ≤ 25 % ; H+24 partages > 0,5 % et
   enregistrements > 0,5 % des comptes touchés ; H+72 ≥ 55 % regardé, ≥ 1 ‰ d'envois par vue.
 - Pourquoi ça devrait marcher : les trois critères des Reels > 10 k (geste de tous, dégât immédiat visible, geste utile) ; l'événement est à
