@@ -49,7 +49,7 @@ const carX = t => CAR.x - 1300 * ss(T.go, T.backEnd, t) - 700 * Math.pow(ss(T.ge
 const drowsy = t => 0.85 * ss(T.knock, T.forgood + 0.5, t) * (1 - ss(T.back, T.back + 0.15, t));   // paupières lourdes (jamais endormi pour de bon)
 const coLevel = t => ss(T.notall - 0.3, T.cdc, t) * (1 - ss(T.go + 0.3, T.backEnd + 1.0, t));      // accumulation dans le garage
 const smokeVis = t => 1 - 0.85 * ss(T.nocolor - 0.1, T.nocolor + 0.35, t);                      // « No color » : la fumée devient invisible
-const doorUp = t => ss(0.05, 1.0, t);                                                             // « Garage door wide open » : la porte se lève à 0 s
+const doorUp = t => ss(0.1, 1.15, t);                                                             // « Garage door wide open » : la porte se lève à 0 s
 const pipe = t => { const x = carX(t); return [x + CAR.s * -402, FLOOR - CAR.s * 46]; };          // pot d'échappement (monde)
 const outside = t => carX(t) < DOORX - 200;
 
@@ -80,15 +80,16 @@ function bg(t) {
   g.fillStyle = '#FFE7B0'; shadow(40, 'rgba(255,220,150,0.9)'); g.beginPath(); g.arc(150, CEIL + 145, 26, 0, TAU); g.fill(); noShadow();
   // montant de la porte ouverte (à gauche) et la porte sectionnelle relevée sous le plafond
   g.fillStyle = '#8B8375'; g.fillRect(DOORX - 60, DOORTOP - 40, 60, FLOOR - DOORTOP + 40); g.fillRect(DOORX - 60, CEIL - 60, 60, DOORTOP - CEIL + 20);
-  g.fillStyle = lin(0, DOORTOP - 30, 0, DOORTOP + 10, [[0, '#E8E2D6'], [1, '#CFC7B8']]); g.fillRect(DOORX, DOORTOP - 70, 640 * doorUp(t), 60);
-  g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 3; for (let i = 1; i < 6; i++) { if (i * 107 > 640 * doorUp(t)) break; g.beginPath(); g.moveTo(DOORX + i * 107, DOORTOP - 70); g.lineTo(DOORX + i * 107, DOORTOP - 10); g.stroke(); }
+  g.fillStyle = lin(0, DOORTOP - 30, 0, DOORTOP + 10, [[0, '#E8E2D6'], [1, '#CFC7B8']]); g.fillRect(DOORX, DOORTOP - 70, 0, 60);
+  g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 3; for (let i = 1; i < 0; i++) { g.beginPath(); g.moveTo(DOORX + i * 107, DOORTOP - 70); g.lineTo(DOORX + i * 107, DOORTOP - 10); g.stroke(); }
   house(t); roof();
 }
-function garageDoor(t) {                                                // la porte sectionnelle vue sur la tranche : elle descend de l'ouverture vers le plafond
-  const u = doorUp(t); if (u > 0.995) return; const h = (FLOOR - DOORTOP) * (1 - u);
-  g.fillStyle = lin(DOORX - 70, 0, DOORX + 10, 0, [[0, '#EDE6D8'], [1, '#C4BBAA']]); g.fillRect(DOORX - 70, DOORTOP, 70, h);
-  g.fillStyle = 'rgba(0,0,0,0.3)'; for (let k = 1; k < 5; k++) { const y = DOORTOP + k * (FLOOR - DOORTOP) / 5; if (y < DOORTOP + h) g.fillRect(DOORX - 70, y, 70, 6); }
-  g.fillStyle = '#3A3D44'; g.fillRect(DOORX - 70, DOORTOP + h - 10, 70, 10);
+function garageDoor(t) {                                                // h 14:36 : UN panneau rigide, épais, qui coulisse vers le haut le long de la façade ; on le voit monter en entier
+  const H = FLOOR - DOORTOP, y = DOORTOP - 640 * doorUp(t), x = DOORX - 118, W = 84;
+  shadow(18, 'rgba(0,0,0,0.45)', 0, 6); g.fillStyle = lin(x, 0, x + W, 0, [[0, '#F4EEE0'], [0.6, '#DCD4C3'], [1, '#B4AB9A']]); g.beginPath(); g.roundRect(x, y, W, H, 8); g.fill(); noShadow();
+  g.fillStyle = 'rgba(0,0,0,0.22)'; for (let k = 1; k < 6; k++) g.fillRect(x, y + k * H / 6 - 3, W, 6);                       // nervures
+  g.fillStyle = ORANGE; g.fillRect(x, y + H - 22, W, 22); g.fillStyle = '#3A3D44'; g.fillRect(x - 10, y + H - 150, 14, 70);    // bas de porte orange, poignée
+  g.fillStyle = '#5E6470'; g.fillRect(DOORX - 30, CEIL - 290, 12, FLOOR - CEIL + 290);                                          // rail
 }
 function roof() {                                                       // un seul toit, enneigé, sur le garage et la maison : on voit qu'ils sont collés
   g.fillStyle = '#3B2E28'; g.fillRect(DOORX - 120, CEIL - 360, HOUSEX + 1400 - DOORX + 120, 70);
@@ -179,7 +180,8 @@ function puffs(t) {
       const back = ss(T.notall - 0.6, T.notall + 0.8, born + age * 0.3) * (rnd(seed + 9) < 0.7 ? 1 : 0);
       x = lerp(x, px - 90 + age * (160 + 80 * rnd(seed + 2)) * u * 2.2, back); y = lerp(y, py - age * (170 + 90 * rnd(seed + 3)), back);
     } else { y = py - age * (110 + 50 * rnd(seed + 4)); }
-    const a = (1 - u) * (out ? 0.55 : 0.6) * vis * ss(0, 0.15, age) * (out ? 1 - ss(0.3, 0.9, u) : 1);
+    let a = (1 - u) * (out ? 0.55 : 0.6) * vis * ss(0, 0.15, age) * (out ? 1 - ss(0.3, 0.9, u) : 1);
+    if (!out && x < DOORX - 20) a *= doorUp(t);                      // porte fermée : rien ne sort encore
     if (a < 0.01) continue;
     g.fillStyle = `rgba(${C.smoke},${a})`; g.beginPath(); g.arc(x, y, 30 + age * 48, 0, TAU); g.fill();
   }
