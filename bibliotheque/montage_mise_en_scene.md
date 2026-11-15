@@ -69,6 +69,8 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 - [Rapport ép. 32 Parking Clunk](/mnt/project-files/videos/en_ep32_parkclunk/rapport_ep32.md) : rapport de production de l'ép. 32 (5/11).
 - Âge des pneus (ép. 47) : [préproduction](../essais/pneus_age/PREPRODUCTION.md) (version 1 puis défi A/B, trois ouvertures comparées), [contrôle](../essais/pneus_age/CONTROLE.md) (15/11).
 - Eau chaude sur pare-brise gelé (ép. 49) : [préproduction](../essais/pare_brise/PREPRODUCTION.md) (sources AAA/Safelite/Glass Doctor, un plan, fissure à 2,5 s, loupe en coupe, voisine), [contrôle](../essais/pare_brise/CONTROLE.md) (15/11).
+- Ceinture qui se bloque (ép. 50, refusée) : [contrôle](../essais/ceinture/CONTROLE.md) (15/11) ; [sélection côté recherche](/mnt/project-files/recherche/reel_DeSv3h_Ct6A/selection_ceinture.md).
+- Écrous avant le cric (ép. 51) : [contrôle](../essais/ecrous/CONTROLE.md) (15/11).
 - Phares fantômes (ép. 48, premier Reel en autonomie) : [préproduction](../essais/phares_fantomes/PREPRODUCTION.md) (sources, trois ouvertures, fiche rétention, un plan par la lunette), [contrôle](../essais/phares_fantomes/CONTROLE.md) (15/11).
 - Garage (ép. 46) : [préproduction V1](../essais/garage/PREPRODUCTION.md), [contrôle V1](../essais/garage/CONTROLE.md), [découpage V2](../essais/garage/v2/DECOUPAGE.md), [contrôle V2](../essais/garage/v2/CONTROLE.md) (15/11).
 - [Contrôle portière gelée](../essais/portiere/CONTROLE.md) (ép. 45, 15/11) ; [préproduction clé relayée](../essais/cle_relais/PREPRODUCTION.md) (en pause, 15/11).
