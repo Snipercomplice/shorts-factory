@@ -57,7 +57,8 @@ pourrait le surprendre ; la question à laquelle il voudrait connaître la répo
 cette réponse.
 **Si le sujet n'offre aucune tension intéressante, remettre en question le sujet plutôt que de lui fabriquer
 artificiellement un hook.** Écrire la croyance du spectateur en une phrase ; si on ne peut pas l'écrire, le sujet est
-faible (la portière gelée : utile, sans doute réel chez le spectateur).
+faible (la portière gelée : utile, sans doute réel chez le spectateur). Se demander aussi **qui est concerné** : un sujet qui
+ne parle pas à au moins trois spectateurs sur quatre (h 15/11 : tapis, poignée de coffre des seules berlines) passe après.
 
 ### Étape 2 — Explorer plusieurs angles
 Ne pas transformer automatiquement chaque sujet en question rhétorique (« …right? » n'est qu'un mécanisme parmi d'autres).
