@@ -18,7 +18,7 @@ Derniers mécanismes : croyance renversée (pince, portière, garage), A/B (pneu
 
 | | A · Tapis, mystère visuel | B · Passager arrière, conséquence inattendue | C · Vitre feuilletée, défi d'observation | D · Tapis, croyance renversée (témoin) |
 |---|---|---|---|---|
-| Mécanisme | 4, 5, 11, 12 | 4, 8, 13 | 3, 6, 12 | 1, 8 |
+| Mécanisme | 4, 5, 11, 12, 13 | 4, 8, 14 | 3, 6, 13 | 1, 8 |
 | Première image | gros plan du pédalier : le pied quitte l'accélérateur, la pédale **reste au fond**, l'aiguille du compte-tours monte | vue de dessus de l'habitacle : conductrice attachée, passager arrière détaché, téléphone en main | coin d'une vitre latérale, petite inscription gravée floue ; appui-tête brandi devant | deux tapis empilés, le raton tapote « double » |
 | Première phrase | « Foot's off the gas. So why is it still floored? » | « She's buckled up. So who's the danger in this car? » | « Your headrest can break this window. Unless it says one word. » | « Winter mat on top of the old one. Double protection… right? » |
 | Tension | contradiction physique visible : on doit expliquer | qui est le danger ? réponse contre-intuitive | quel mot ? est-ce que MA vitre l'a ? | doute moyen, croyance pas forte |

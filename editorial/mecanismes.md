@@ -4,7 +4,7 @@ Un **répertoire** d'angles et de procédés, pas un menu obligatoire. Chaque m�
 spectateur, où on l'a vu marcher, ce qu'on en a fait, ses limites et son **statut chez nous** :
 *observé ailleurs* → *essayé (n = 1)* → *tendance (n ≥ 2, même sens, comparé au même âge)* → *règle validée (h)*.
 On fusionne deux mécanismes voisins plutôt que d'en ajouter un ; un mécanisme peut redescendre. Sources détaillées en
-bas de page. Mise à jour : 15/11/2026.
+bas de page. Mise à jour : 15/11/2026 (chargeur électrique ajouté 17:05).
 
 ## A. Ouvrir : créer la question
 
@@ -83,34 +83,51 @@ bas de page. Mise à jour : 15/11/2026.
 - Limites : sur 25 s, deux questions complexes surchargent.
 - Statut : *observé ailleurs*, essayé partiellement.
 
-**11. Un lieu, une action continue, la caméra qui entre dans l'objet**
-- Tête : pas besoin de se réorienter ; le zoom promet un détail caché.
-- Chez nous : pince, portière v5, pneus (cylindre qui pivote, zoom dans l'ovale) ; échecs à plans multiples (jasmin, portière v1-v4).
-- Limites : un décor où rien ne vit reste un dézoom.
-- Statut : **tendance** (préférence répétée de h + pince).
+**11. Voyager dans l'objet : un lieu, une action continue, la caméra qui entre dans le problème**
+- Tête : pas besoin de se réorienter ; la caméra dit exactement où regarder, le zoom promet un détail caché, et chaque
+  passage suit la **chaîne de fonctionnement** (dehors → pièce → mécanisme → conséquence → retour dehors) : on a
+  l'impression de voyager à l'intérieur du problème au lieu de voir des illustrations successives.
+- Ailleurs : Reel du chargeur de voiture électrique sous la pluie (analyse de h, 15/11) : prise mouillée → zoom sur les
+  broches → circuit interne → contacteur → protection contre les fuites → retour à la prise, en 38 s, sans rupture.
+- Chez nous : pince, portière v5, pneus (cylindre qui pivote, zoom dans l'ovale) ; contre-exemple garage V2 (voiture →
+  gaz → molécules → maison → conducteur → solution : compréhensible, mais une suite de scènes). Échecs à plans multiples
+  (jasmin, portière v1-v4).
+- Limites : un décor où rien ne vit reste un dézoom ; la transition doit expliquer, pas décorer. Faisable en 2D/2,5D
+  (calques, parallaxe, zoom qui remplace l'objet par sa coupe) ; la 3D n'est pas la cause (h).
+- Statut : **tendance** (préférence répétée de h + pince) ; le passage « entrer dans l'objet puis ressortir » sans
+  rupture est à prouver sur un prototype de 6-8 s (demande de h).
+
+**12. Chaque action a une conséquence visible et audible**
+- Tête : quelque chose se produit, on le voit changer d'état et on l'entend au même instant ; l'événement a du poids.
+- Ailleurs : chargeur électrique (contacteur qui claque, courant qui circule, couleurs cyan/orange pour les états,
+  éclats aux contacts, annotation qui apparaît près de l'action).
+- Chez nous : son piloté par la timeline de la scène (pneus, `tools/son_canvas.py`) ; pince (claquement + étincelle à 0 s).
+- Limites : le bruitage fait entendre la conséquence, il ne couvre pas la voix ; deux mix à −14 LUFS peuvent offrir des
+  expériences opposées (le volume ne mesure pas la richesse). Pas d'effets cartoon ni de lumière surnaturelle.
+- Statut : *observé ailleurs*, essayé en partie.
 
 ## C. Récompenser et faire envoyer
 
-**12. Réponse tard, exacte, montrée par un geste**
+**13. Réponse tard, exacte, montrée par un geste**
 - Tête : la question du hook se ferme mot pour mot ; le geste se retient.
 - Chez nous : pince (solution à 74 %), portière (68 %), garage V2 (65 %), pneus (première révélation 43 %, puis relances).
 - Limites : retarder par une action, jamais par une attente vide ; trop tard = frustration.
 - Statut : **essayé**, non isolé (la pince le combine avec 1 et 8).
 
-**13. Un destinataire nommé** (« Send this to someone who… »)
+**14. Un destinataire nommé** (« Send this to someone who… »)
 - Tête : le spectateur pense à une personne précise ; envoyer = rendre service ou faire un clin d'œil.
 - Ailleurs : Mosseri (le Reel qu'on envoie à son frère) ; Berger (lien social, protéger un proche).
 - Chez nous : toutes les fins depuis le 14/11. Partages pince 0,4 % des comptes, portière 0,1 %, Anjela 2,3 %.
 - Limites : la phrase ne crée pas le motif d'envoyer ; c'est le sujet (danger pour un proche, découverte à montrer).
 - Statut : *essayé*, effet **non démontré**. Notre point faible n° 1 est l'envoi, pas la rétention.
 
-**14. Un objet à garder** (fiche finale en 3 cases, la ligne à répéter)
+**15. Un objet à garder** (fiche finale en 3 cases, la ligne à répéter)
 - Tête : « je l'enregistre pour le jour où » ; une phrase de 7 mots redisable comme si elle était de soi.
 - Ailleurs : Anjela (4 % d'enregistrements) ; Berger (paraître malin).
 - Chez nous : fiche finale garage, pneus.
 - Statut : *essayé*, en mesure (enregistrements pince 0,5 %).
 
-**15. Republier un gagnant avec une composante changée**
+**16. Republier un gagnant avec une composante changée**
 - Ailleurs : McKeaveney (22/09 → 11/11 : 2,3 M puis 1,8 M).
 - Chez nous : candidat ép. 29 (filet, record Shorts) vers le 4/12 ; la pince plus tard.
 - Statut : *observé ailleurs*.
@@ -136,3 +153,4 @@ commentaires transformées en sujet.
 - Grille rétention sourcée (Mosseri, Kang, Berger & Milkman, Leavitt, Cutting) : `/mnt/project-files/recherche/grille_retention_approfondie_2026-11-15.md`.
 - Moteurs du partage, Muller, Zack D Films : `/mnt/project-files/recherche/viralite_psychologie_exemples_2026-10-31.md`.
 - Sujets et angles : `recherche/selection_sujets_jesavaispas_2026-11-15.md`.
+- Reel chargeur électrique sous la pluie : analyse écrite par h le 15/11 (fil « Trouver les sujets qui font dire « je savais pas » ») ; vidéo non conservée.
