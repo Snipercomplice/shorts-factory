@@ -4,6 +4,8 @@ moteur au ralenti un matin froid (dehors en P1 et P5, étouffé dans l'habitacle
 (Mixkit 2585), le ventilateur de la clim (Mixkit 1833, déjà retenu pour le Reel clim) qui monte quand le chauffage passe à fond puis quand papa
 allume l'A/C, petit « tic » de case cochée (Mixkit 1120) sur le « ✓? » qui vacille, souffle (166) quand la vitre se dégage, et « Vastness »
 (Mixkit 292) en ambiance tout du long, niveau constant (h 14/11 15:12, comme la dernière pince) ; fin = ventilateur + moteur, pas d'envolée (h 14/11 01:35).
+MIX v2 (h 15/11 01:40 : « le mix, le ventilateur, la musique, l'ambiance ») : lits sonores alignés sur la pince : moteur étouffé −36 dB, ventilateur −38 dB
+sauf quand il raconte (molette −30, A/C −27 pendant 2 s), tout coupé sous la coupe (musique seule), moteur dehors −29 ; musique Vastness −31 inchangée.
 
   python3 essais/buee/son.py sortie.wav [--voix voix_cale.wav]
   ffmpeg -i image.mp4 -i sortie.wav -c:v copy -c:a aac -b:a 192k -shortest film.mp4
@@ -72,13 +74,14 @@ def main():
     rd = lire(f"{PN}/1621.wav"); rdl = boucle(rd, 0.4, 9.0, 0.5)
     dedans = bande(rdl, 40, 380); dedans /= rms(dedans)
     dehors = bande(rdl, 50, 1800); dehors /= rms(dehors)
-    amb += dehors * courbe([(0, -26), (4.85, -26), (4.95, -80), (27.85, -80), (27.95, -26), (31.0, -29), (31.6, -40)])[:, None]
-    amb += dedans * courbe([(0, -80), (4.85, -80), (4.95, -27), (8.55, -27), (8.65, -38), (13.25, -38), (13.35, -27), (27.85, -27), (27.95, -80)])[:, None]
+    amb += dehors * courbe([(0, -29), (4.85, -29), (4.95, -80), (27.85, -80), (27.95, -29), (31.0, -31), (31.6, -40)])[:, None]
+    amb += dedans * courbe([(0, -80), (4.85, -80), (4.95, -36), (8.55, -36), (8.65, -80), (13.25, -80), (13.35, -36), (27.85, -36), (27.95, -80)])[:, None]
 
-    # 2. le ventilateur (Mixkit 1833) : déjà en route doucement dans l'habitacle, monte quand la molette passe à fond (5,5-6,1),
-    #    reste bas sous la coupe, revient en P4, remonte quand papa allume l'A/C (25,35), s'entend encore dehors quand la vitre se dégage
+    # 2. le ventilateur (Mixkit 1833) : mix v2 (h 15/11 01:40 « le ventilateur, la musique, l'ambiance ») : il ne s'entend que quand il raconte
+    #    quelque chose : il monte à la molette (5,5-6,1) puis redescend, coupé sous la coupe, très bas pendant la buée totale, remonte 2 s quand papa
+    #    allume l'A/C (25,35), puis s'efface ; dehors on ne l'entend presque plus. Référence : la pince (vent −30 dB, coupé dans les inserts).
     fan = lire(f"{S}/clim/src/1833.wav"); fan = bande(boucle(fan, 1.0, 19.0, 0.8), 80, 7000); fan /= rms(fan)
-    amb += fan * courbe([(0, -80), (4.9, -80), (5.0, -34), (5.5, -34), (6.1, -25), (8.55, -25), (8.7, -33), (13.25, -33), (13.4, -26), (25.3, -26), (25.8, -21), (27.85, -21), (28.0, -24), (30.5, -25), (31.6, -36)])[:, None]
+    amb += fan * courbe([(0, -80), (4.9, -80), (5.0, -42), (5.5, -42), (6.1, -30), (7.0, -30), (8.0, -36), (8.55, -36), (8.65, -80), (13.25, -80), (13.4, -38), (25.3, -38), (25.7, -27), (27.3, -27), (27.85, -32), (28.0, -38), (31.6, -50)])[:, None]
 
     # 3. la molette (4 crans doux), les boutons : clic net de RECIRC (le spectateur l'allume), puis de papa : RECIRC off, A/C on ; petit cran sur la molette gardée au chaud
     ck = lire(f"{S}/retro/src/2585.wav"); ck /= np.abs(ck).max()
