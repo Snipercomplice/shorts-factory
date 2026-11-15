@@ -1,5 +1,7 @@
 # Sélection · prochain Reel auto (2e passage) · 15/11/2026 17:15
 
+> **Refusé par h (15/11 18:08)** : « le sujet est nul, il ne crée pas du tout d'urgence, il faut quelque chose dont tout le monde peut se servir ». Deuxième refus de suite : arrêt, critère revu à partir de nos Reels à plus de 10 k (`../experiences/INDEX.md`).
+
 Remplace `2026-11-15_prochain_reel.md` (tapis d'hiver). h 17:09 : « le sujet des tapis n'est pas bien ». Je suis d'accord en
 partie : danger rare, voisin de la « pédale coincée » refusée, et il ne surprend que par la peur alors que h demande aussi
 de « surprendre dans le bon sens ». Ce passage cherche d'abord la bonne surprise. **Rien n'est lancé.** Faits : § 6. **Choix final : § 8** (h 17:09 « pas trop intéressant pour les 3/4 des gens » : le critère de largeur fait tomber la poignée de coffre aussi).
