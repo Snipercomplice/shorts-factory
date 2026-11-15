@@ -62,12 +62,17 @@ bas de page. Mise à jour : 15/11/2026 (chargeur électrique ajouté 17:05).
 
 ## B. Tenir : rendre la question plus pressante
 
-**8. Escalade d'enjeu** (gêne → coût → danger ou surprise forte)
-- Tête : chaque phrase rend la réponse plus chère, jamais plus claire. Crainte et émerveillement font partager ;
-  l'utilité seule fait enregistrer sans porter (Berger & Milkman 2012).
-- Chez nous : pince (gaz → étincelle → « explode ») ; volant bloqué (utile seul : enregistrements, pas de portée).
-- Limites : enjeu vrai et sourcé ; un cas rare n'est pas la conséquence normale (leçon A5).
-- Statut : **tendance** (pince, freins, ép. 7 : le danger retient ; seul, il ne fait pas partager).
+**8. Urgence et escalade d'enjeu** (gêne → coût → « il faut agir maintenant »)
+- Tête : quelque chose est en train de mal tourner, sous ses yeux, et la suite coûte (panne, huile qui part, voiture
+  immobilisée, explosion) ; chaque phrase rend la réponse plus chère, jamais plus claire. h 15/11 : le bon critère est
+  l'**urgence**, pas le danger corporel. Crainte et émerveillement font partager ; l'utilité seule fait enregistrer
+  sans porter (Berger & Milkman 2012).
+- Chez nous : pince (gaz → étincelle → « explode ») ; ép. 29 filet de vidange arraché (un tour de trop, le bouchon tombe,
+  l'huile part → réparation par insert : 10 986 vues, 72 % de la voix, record des Shorts) ; volant bloqué (utile seul :
+  enregistrements, pas de portée).
+- Limites : enjeu vrai et sourcé ; un cas rare n'est pas la conséquence normale (leçon A5) ; une urgence lointaine
+  (tapis qui bloque la pédale « un jour ») ne presse pas.
+- Statut : **tendance** (pince, ép. 29, freins, ép. 7 : l'urgence retient ; seule, elle ne fait pas partager).
 
 **9. Information nouvelle toutes les 1-3 s, sans changer de plan**
 - Tête : quelque chose de neuf à comprendre, pas seulement à regarder. Information comprise ≠ information ajoutée (h 15/11).
