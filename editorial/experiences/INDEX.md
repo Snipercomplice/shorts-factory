@@ -25,6 +25,11 @@ Shorts EN ép. 25-33 : record ép. 29 (filet) 10 986 vues, 72 %, 1,55 ‰. Reels
 rétroviseur, clé morte, essence, freins, volant) : 1 600 à 2 900 vues, 44-56 % ; médiane IG 50 % regardé, 0,5 ‰ partages
 (n = 27). Détail : `../../mesures/stats_reels.csv`, `/mnt/project-files/recherche/grille_retention_approfondie_2026-11-15.md` § 8.
 
+## Refusés par h avant publication (contre-exemples)
+- Pédale coincée (`essais/pedale/`, 15/11 00:42) : urgence rare non vécue, 11 plans hachés, scénario en liste de « pas ça ».
+- Bouchon du radiateur (`essais/radiateur/`, 15/11 01:09) : son bricolé, validation sur 3 images sautée.
+- Portière v1-v4, garage V1 : voir leurs fiches.
+
 ## Où trouver les chiffres
 - Automatique : `tools/stats_reels.py` (tournée du Mac, toutes les heures pendant 8 jours) → `mesures/stats_reels.csv`
   sur main ; à relire depuis le cloud après `git pull`. Si le Mac n'a rien poussé : demander à h la capture « Ce qui influe
