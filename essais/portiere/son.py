@@ -78,24 +78,24 @@ def main():
     amb += w * courbe([(0, -31), (9.6, -31), (9.8, -70), (20.1, -70), (20.3, -31), (21.4, -33), (22.4, -31), (29.7, -31), (30.4, -27), (33.0, -30)])[:, None]
     # 2. pas dans la neige : le raton arrive (0 s), papa arrive (22,3-23,3)
     snow = norm(lire(f"{D}/539.wav"))
-    poser(fx, snow, 0.0, 0.0, 0.7, -8, fi=0.001, fo=0.2); poser(fx, snow, 22.3, 1.2, 1.9, -12, fo=0.2); poser(fx, snow, 22.85, 2.6, 3.3, -11, fo=0.2)
+    poser(fx, snow, 0.0, 0.0, 0.7, -5, fi=0.001, fo=0.2); poser(fx, snow, 22.3, 1.2, 1.9, -12, fo=0.2); poser(fx, snow, 22.85, 2.6, 3.3, -11, fo=0.2)
     # 3. la poignée : clic mécanique (1131) à chaque prise ; craquement (1163 court, 3076 long) à chaque traction, de plus en plus fort ; la caisse encaisse (1564 grave)
     clk = norm(lire(f"{D}/1131.wav")); crk = norm(lire(f"{D}/1163.wav")); hull = norm(lire(f"{D}/3076.wav")); slam = norm(bande(lire(f"{D}/1564.wav"), 35, 380))
     rub = norm(lire(f"{D}/1009.wav")); twig = norm(lire(f"{D}/2945.wav"))
-    poser(fx, clk, 0.02, 0.0, 0.25, -10, fi=0.001)
+    poser(fx, clk, 0.02, 0.0, 0.25, -5, fi=0.001)
     poser(fx, clk, 1.0, 0.0, 0.25, -8, fi=0.001); poser(fx, crk, 1.05, 0.0, 0.6, -16, fo=0.2)
     poser(fx, clk, 3.45, 0.0, 0.25, -9, fi=0.001)
     poser(fx, clk, 4.3, 0.0, 0.25, -7, fi=0.001); poser(fx, hull, 4.33, 0.4, 1.3, -12, fo=0.25); poser(fx, slam, 4.4, 0.0, 0.5, -16, fo=0.2)
     poser(fx, clk, 5.2, 0.0, 0.25, -11, fi=0.001)
-    poser(fx, hull, 5.5, 0.4, 1.6, -8, fo=0.3); poser(fx, rub, 5.6, 0.0, 0.8, -22, fo=0.3); poser(fx, slam, 5.55, 0.0, 0.5, -13, fo=0.2)
+    poser(fx, hull, 5.5, 0.4, 1.6, -8, fo=0.3); poser(fx, rub, 5.6, 0.0, 0.8, -17, fo=0.3); poser(fx, slam, 5.55, 0.0, 0.5, -13, fo=0.2)
     poser(fx, hull, 6.5, 2.0, 3.0, -12, fo=0.3)
-    poser(fx, hull, 7.6, 0.4, 1.8, -6, fo=0.3); poser(fx, rub, 7.7, 0.0, 1.0, -18, fo=0.3); poser(fx, slam, 7.65, 0.0, 0.5, -10, fo=0.2)
-    # 4. le petit « ✓? » : une case cochée (1120), douce
-    poser(fx, norm(lire(f"{D}/1120.wav")), 8.45, 0.0, None, -14, fi=0.001)
+    poser(fx, hull, 7.6, 0.4, 1.8, -6, fo=0.3); poser(fx, rub, 7.7, 0.0, 1.0, -13, fo=0.3); poser(fx, slam, 7.65, 0.0, 0.5, -10, fo=0.2)
+    # 4. le petit « ✓? » : une case cochée (1120), nette (−14 → −2 dB, filtrée > 1,2 kHz, le 15/11 04:15 : masquée par « right? » à l'écoute Gemini avant publication)
+    poser(fx, norm(bande(lire(f"{D}/1120.wav"), 1200, None)), 8.45, 0.0, None, -2, fi=0.001)  # aigu seulement : passe au-dessus du mot « right? »
     # 5. la coupe : traction douce (14,0) qui tient ; traction forte (16,6) : caoutchouc qui s'étire, craquement de coque, puis fente (19,0) et retour (20,15)
-    poser(fx, rub, 14.0, 0.0, 0.9, -20, fo=0.3); poser(fx, crk, 14.05, 0.0, 0.7, -18, fo=0.3)
-    poser(fx, rub, 16.6, 0.0, 1.6, -12, fo=0.4, vitesse=0.85); poser(fx, hull, 16.7, 0.4, 2.0, -11, fo=0.4)
-    poser(fx, rub, 18.0, 1.2, 2.6, -11, fo=0.4, vitesse=0.75); poser(fx, twig, 19.0, 0.0, 0.6, -3, fi=0.001, fo=0.2)
+    poser(fx, rub, 14.0, 0.0, 0.9, -16, fo=0.3); poser(fx, crk, 14.05, 0.0, 0.7, -18, fo=0.3)
+    poser(fx, rub, 16.6, 0.0, 1.6, -8, fo=0.4, vitesse=0.85); poser(fx, hull, 16.7, 0.4, 2.0, -11, fo=0.4)
+    poser(fx, rub, 18.0, 1.2, 2.6, -7, fo=0.4, vitesse=0.75); poser(fx, twig, 19.0, 0.0, 0.6, -3, fi=0.001, fo=0.2)
     poser(fx, slam, 20.15, 0.0, 0.5, -11, fo=0.2)
     # 6. la poignée plie puis fend : craquement de plancher (337) puis brindille (2945)
     poser(fx, norm(lire(f"{D}/337.wav")), 20.4, 0.0, None, -9, fo=0.2, vitesse=0.8); poser(fx, twig, 21.15, 0.0, 0.6, -5, fi=0.001, fo=0.2); poser(fx, slam, 21.17, 0.0, 0.4, -14, fo=0.2)
@@ -122,7 +122,7 @@ def main():
     voixm = np.stack([vx, vx], 1) / 2 ** 0.5 / rms(vx[np.abs(vx) > 0.01]) * db(-15)
     mix = amb + fx + voixm
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
-    for nom, a0, a1 in [("0 s pas+clic", 0.0, 0.4), ("pull2 4,3", 4.3, 5.0), ("pull4 7,6", 7.6, 8.4), ("✓? 8,45", 8.9, 9.2), ("étire 16,6", 16.6, 18.0), ("fente 19,0", 19.0, 19.5), ("poignée fend 21,15", 21.15, 21.6), ("push2 27,0", 27.0, 27.8), ("push3 28,4", 28.4, 29.2), ("porte 29,7", 29.7, 30.8)]:
+    for nom, a0, a1 in [("0 s pas+clic", 0.0, 0.4), ("pull2 4,3", 4.3, 5.0), ("pull4 7,6", 7.6, 8.4), ("✓? 8,45", 8.45, 8.75), ("étire 16,6", 16.6, 18.0), ("fente 19,0", 19.0, 19.5), ("poignée fend 21,15", 21.15, 21.6), ("push2 27,0", 27.0, 27.8), ("push3 28,4", 28.4, 29.2), ("porte 29,7", 29.7, 30.8)]:
         i, j = int(a0 * SR), int(a1 * SR)
         print(f"  {nom:20s} bruitages {20 * np.log10(rms(fx[i:j]) / vref + 1e-9):6.1f} dB · ambiance+musique {20 * np.log10(rms(amb[i:j]) / vref + 1e-9):6.1f} dB")
     if jusqua:
