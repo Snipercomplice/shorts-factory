@@ -2,6 +2,7 @@
 """Retouche phrase par phrase de la voix d'une vidéo longue déjà assemblée (chaîne FR), sans refaire les paragraphes.
   python3 tools/voix_retouche_long.py episodes_fr/<id> --ancien <ancien script.json> --sec   # montre le plan, n'appelle rien
   python3 tools/voix_retouche_long.py episodes_fr/<id> --ancien <ancien script.json>         # génère, recolle, écrit voix.mp3
+  … --prises 1 --prises-de c3p3=2   # une prise partout, deux pour un paragraphe dont la collure s'écartait
 
 Pourquoi (14/11, retouche rétention de l'ép. 1) : `voix_gemini.py --long --refaire cXpY` régénère un paragraphe entier
 (30-60 s) pour changer une phrase, et les morceaux en cache peuvent manquer (ils vivaient dans les fichiers d'un autre
@@ -104,6 +105,11 @@ def main(argv):
     old = json.load(open(argv[argv.index("--ancien") + 1], encoding="utf-8"))
     new = L.load(ep)
     prises = min(3, int(argv[argv.index("--prises") + 1])) if "--prises" in argv else 2
+    extra = {}   # --prises-de c3p3=2 : plus de prises pour un paragraphe dont la collure s'écarte
+    if "--prises-de" in argv:
+        for kv in argv[argv.index("--prises-de") + 1].split(","):
+            k, v = kv.split("=")
+            extra[k] = min(3, int(v))
     tl = {l["key"]: l for l in json.load(open(os.path.join(ep, "timeline.json"), encoding="utf-8"))["lines"]}
     morceaux = json.load(open(os.path.join(ep, "voix_morceaux.json"), encoding="utf-8"))["morceaux"]
     mo = {m["paragraphe"]: m for m in morceaux}
@@ -134,16 +140,21 @@ def main(argv):
                 "nouvelles": [p["dit"] for p in o["nouvelles"]], "coupe": [round(a, 3), round(b, 3)]}
         if o["nouvelles"]:
             ref = x[int(m["debut"] * SR_OUT):int(m["fin"] * SR_OUT)]
-            f0_ref, _ = A.f0_stats(ref, SR_OUT)
+            # hauteur visée : celle des phrases remplacées (la fin d'un paragraphe descend), sinon le paragraphe
+            vieux = x[int(a * SR_OUT):int(tl[o["anciennes"][-1]]["end"] * SR_OUT)] if o["anciennes"] else ref
+            f0_ref, _ = A.f0_stats(vieux, SR_OUT)
             lufs_ref = A.lufs(ref, SR_OUT)
             debit_ref = m["debit"]
             mots = sum(len(L.words(p["dit"])) for p in o["nouvelles"])
             p = {"contexte": o["contexte"], "profil": o["profil"], "cle_texte": None, "texte": ""}
             texte = V.consigne(p) + " ".join(V.a_dire(q["text"], rep) for q in o["nouvelles"])
             best = None
-            for k in range(prises):
+            for k in range(max(prises, extra.get(o["paragraphe"], 0))):
                 y = prise(texte, k, cache)
                 me = V.mesure(y, mots)
+                if me["debit"] and me["debit"] < 2.0:
+                    print(f"  prise {k + 1} : {me['duree']} s pour {mots} mots, Gemini a sans doute lu le texte deux fois : "
+                          "écouter, couper au silence du milieu dans le cache, ou refaire")
                 ecart = abs(A.semitones(me["f0"], f0_ref)) if me["f0"] else 99
                 print(f"  prise {k + 1} : {me['duree']} s, {me['debit']} mots/s, F0 {me['f0']} Hz (paragraphe {f0_ref:.1f}, écart {ecart:.2f} dt)")
                 if best is None or ecart < best[0]:
