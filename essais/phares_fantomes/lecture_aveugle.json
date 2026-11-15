@@ -1,0 +1,30 @@
+{
+ "story": "A car is driving down a dark road at night with its dashboard illuminated, but its exterior tail lights are completely off. The perspective shifts inside the cabin to reveal the driver's view and control panel. The driver reaches over to the headlight dial next to the steering wheel. They switch the headlight knob from the off position to 'AUTO'. Instantly, the car's rear tail lights light up red, making the vehicle visible to drivers behind it.",
+ "problem": "The car is driving at night with its headlights and tail lights turned off, even though the dashboard lights inside are turned on.",
+ "fix": "The driver turns the headlight control dial on the dashboard to the 'AUTO' setting to activate the exterior lights.",
+ "first_frame": "The first frame shows a white car driving on a dark two-lane road at night. It visually establishes a nighttime driving scenario, creating mild curiosity to see what happens next.",
+ "unclear": [
+  "Small text on the blue digital dashboard display screen",
+  "Whether the character driving is human or an animated animal paw/hand"
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Increase the contrast and text size on the light switch dial so the switch positions are immediately clear on a mobile device.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1256,
+  "candidatesTokenCount": 285,
+  "totalTokenCount": 2251,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 176
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1080
+   }
+  ],
+  "thoughtsTokenCount": 710,
+  "serviceTier": "standard"
+ }
+}
