@@ -19,7 +19,7 @@ Premier Reel produit en autonomie (sujet, hook, mise en scène choisis par Claud
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v1 | voix Kore (repli 2.5), film un plan 33,1 s ; critique interne sur images : compteurs agrandis, bras en bâton remplacé par une manche courte, conducteur effacé quand la caméra le dépasse, berline invisible au loin | h (film terminé) : à venir |
+| v1 | voix Kore (repli 2.5), film un plan 33,1 s ; critique interne sur images : compteurs agrandis, bras en bâton remplacé par une manche courte, conducteur effacé quand la caméra le dépasse, berline invisible au loin | h 15/11 18:08 : **refusé** : « c'est nul, le sujet est nul, il ne crée pas du tout d'urgence, il faut quelque chose dont tout le monde peut se servir » ; nos 3 Reels > 10 k vues touchent le maximum de monde |
 
 ## Hypothèses écrites avant publication
 - Mesure : H+3 (IG, depuis l'heure IG réelle) > 56 % regardé, > 2 400 comptes touchés, abandon < 3 s ≤ 25 % ; H+24 partages > 0,5 % et
@@ -44,4 +44,5 @@ conseillé 16/11, un seul Reel ce jour-là pour une mesure propre).
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend
-- (à remplir aux bilans)
+- **Doublon non vu** : `en_ep21_taillights` (1/11) traitait exactement ce sujet (phantom vehicles, Transport Canada, AUTO) et a fait 2 113 vues : la donnée existait avant la production. Le contrôle des doublons (fait pour la pédale) a été sauté ici.
+- Le critère de h : urgence vécue par tout le monde (pince, ép. 29 bouchon de vidange) ; « je ne savais pas » + loi étrangère ≠ urgence. Non publié.

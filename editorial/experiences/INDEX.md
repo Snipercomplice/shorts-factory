@@ -27,6 +27,7 @@ rétroviseur, clé morte, essence, freins, volant) : 1 600 à 2 900 vues, 44-56 
 
 ## Refusés par h avant publication (contre-exemples)
 - Pédale coincée (`essais/pedale/`, 15/11 00:42) : urgence rare non vécue, 11 plans hachés, scénario en liste de « pas ça ».
+- Phares fantômes (`essais/phares_fantomes/`, 15/11 18:08, premier Reel en autonomie) : « le sujet est nul, il ne crée pas d'urgence » ; doublon de l'ép. 21 (2 113 vues) non vu.
 - Bouchon du radiateur (`essais/radiateur/`, 15/11 01:09) : son bricolé, validation sur 3 images sautée.
 - Portière v1-v4, garage V1 : voir leurs fiches.
 
