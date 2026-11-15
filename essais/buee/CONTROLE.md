@@ -22,3 +22,21 @@
 # Buee_voix_v3.mp4 (14/11 13:15, h « TOP!! lesgo » + « à la fin elle doit dire send this to someone… »)
 - Phrase ajoutée (prise Kore séparée collée à voix.mp3) : « Now send this to someone whose windshield is always foggy. » à 23,3 s, sous-titrée en bas ; P4 allongé à 28,0 s (deuxième clignement, le raton regarde papa).
 - −14,2 LUFS, crête −2,9 dBFS. Exports `tmp/export-en_ep39_defog` (export.sh).
+
+# Buee_grille_v1.mp4 (15/11 ~01:40 Paris, 31,6 s, 1080×1920, 30 i/s, voix Kore réécrite selon la grille rétention ; fiche 8 points : PREPRODUCTION.md § 0)
+1. **Premières secondes** (fait, images 0-1 s) : voiture de face, deux visages, la buée gagne dès 0 s, « FOGGED UP. NOW WHAT? » ; léger travelling avant continu (plus d'image figée).
+2. **Sans son** (fait, planche 12 images + 4 images de contrôle) : buée → essuyage inutile → regard baissé → sa patte monte le chauffage, allume RECIRC, « ✓? » → coupe : souffle → gouttes → FOG → habitacle : anneau sur RECIRC, souffle qui monte, il essuie, le rond se rembue, buée totale → la patte de papa : RECIRC off, A/C on, la vitre se dégage en arche → face dégagée, carton « RECIRC OFF. A/C ON. / Fog gone, even in winter. »
+3. **Rythme** (fait) : molette sur « Heat all the way up » (5,55-6,06), RECIRC sur « recirculation on » (6,65), ✓? sur « right? » (7,5), anneau sur « traps » (13,8), essuyage sur « every breath adds more » (15,8), RECIRC off sur « recirc off » (24,45), A/C sur « the A/C on » (25,35), molette gardée sur « heat up » (26,45).
+4. **Raccords** (fait, `raccords_grille.jpg`) : 4,9 regard baissé → tableau de bord ; 8,6 vitre blanche → coupe (vitre en haut) ; 13,3 coupe → même tableau de bord ; 27,9 vitre qui se dégage (POV) → face, vitre à moitié dégagée. Sauts hors coupes = essuyages et pattes (voulus).
+5. **Identité** (fait) : une voiture, un matin, la série ; univers inchangé (test « même dessin »).
+6. **Récompense finale** (fait) : visages qui reviennent, papa hoche la tête, carton centré, phrase de partage sous-titrée.
+7. **Son** (mesuré, pas entendu ; écoute Gemini consultative faite) : −14,0 LUFS, crête −1,4 dBFS après AAC. Tableau dB vs voix dans `son.py` ; clics −9 dB, ventilateur −21 à −26 dB avant ducking, Vastness −31 dB constant.
+8. **Lecture continue** (contrôle_film) : images figées > 0,5 s seulement sur la tenue finale (31,0-31,6 s) après correction du hook (travelling) et de la coupe (zoom lent).
+
+## Défauts connus (hérités du dessin, conservés pour le test)
+- Le dessus du tableau de bord est un aplat sombre ; la coupe garde 3 étiquettes ; la buée totale (17,8-22,9 s) n'a qu'un événement lent (le rond qui se rembue) et le souffle qui monte.
+- Comparaison côte à côte avec la pince : `/mnt/project-files/videos/buee/comparaison_pince_grille.jpg` (la pince est plus riche : nuit, neige, lampadaire ; ici le dessin est celui du 14/11, c'est voulu).
+
+# Buee_grille_v2.mp4 (15/11 01:55 Paris, h 01:40 « oui le mix, le ventilateur, la musique, l'ambiance » ; même image que v1)
+- Lits sonores alignés sur la pince : ventilateur −38 dB sauf quand il raconte (molette −30 pendant 1 s, A/C −27 pendant 2 s), moteur étouffé −36 dB, tout coupé sous la coupe (musique seule), moteur dehors −29 dB ; Vastness −31 dB inchangé ; clics et tic inchangés (−9 / −13,6 dB).
+- −14,3 LUFS, crête −2,5 dBFS après AAC (limiteur à la sortie). Non entendu par Claude : l'oreille de h tranche ; écoute Gemini consultative refaite.
