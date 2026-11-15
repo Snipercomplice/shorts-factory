@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bande-son du Reel « eau chaude sur pare-brise gelé » (film.html v5, 28,6 s). Les instants viennent de la scène (window.timeline() → timeline.json) :
+"""Bande-son du Reel « eau chaude sur pare-brise gelé » (film.html v5.1, 23,5 s). Les instants viennent de la scène (window.timeline() → timeline.json) :
 chaque bruitage part d'un changement d'état dessiné, aucun temps posé à la main ici.
 Enregistrements réels Mixkit (licence lue le 12/11, son/jasmin/preuves/ ; manifeste son/pare_brise/MANIFEST.md) : bouilloire qui bout 1817 (vapeur, filtrée aiguë),
 eau versée 1324, éclaboussure 1311, verre 759 (le tintement après l'amorce, le thud coupé), vent 1175 très bas (v5 : démarrage et soufflerie retirés, la voisine dégivre au spray),
@@ -17,7 +17,7 @@ from son_canvas import *
 
 S = "/mnt/project-files/son"; H = os.path.dirname(os.path.abspath(__file__))
 EV = evenements(f"{H}/timeline.json")
-DUR = 28.6; N = int(SR * DUR); T = np.arange(N) / SR
+DUR = 23.5; N = int(SR * DUR); T = np.arange(N) / SR
 rng = np.random.default_rng(7)
 
 
@@ -58,10 +58,10 @@ def main():
     fiche, rip = EV["fiche"][0], EV["rip"][0]
     # 1. ambiance : vent d'hiver très bas, musique Vastness constante
     w = lire(f"{S}/demarrage/src/1175.wav"); w = bande(boucle(w, 0.5, 12.5, N, 0.8), 80, 4000); w /= rms(w)
-    amb += w * courbe([(0, -37), (27.9, -37), (28.6, -60)], T)[:, None]
+    amb += w * courbe([(0, -37), (DUR - 0.5, -37), (DUR, -60)], T)[:, None]
     mu = lire(f"{S}/essence/musique/292.mp3"); off = int(20.0 * SR)
     m = mu[off:off + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m)
-    amb += m * courbe([(0, -40), (0.5, -31), (rip - 0.9, -31), (rip - 0.45, -60), (rip + 0.4, -60), (rip + 1.2, -31), (27.9, -31), (28.6, -60)], T)[:, None]
+    amb += m * courbe([(0, -40), (0.5, -31), (rip - 0.9, -31), (rip - 0.45, -60), (rip + 0.4, -60), (rip + 1.2, -31), (DUR - 0.5, -31), (DUR, -60)], T)[:, None]
     # 2. la bouilloire : vapeur (1817 filtrée aiguë) de 0 s à sa sortie, plus forte pendant les trois coulées
     st = lire(f"{S}/pare_brise/src/1817.wav"); st = bande(st[int(3.0 * SR):int(7.0 * SR)], 1500, 9000); st /= rms(st)
     st = boucle(st, 0.0, 3.9, N, 0.5); amb += st * courbe([(0, -30), (kout, -32), (kout + 0.5, -60)], T)[:, None]
@@ -87,7 +87,7 @@ def main():
     for t in EV.get("notch", []): poser(fx, tock(1500, 0.06), t, 0, None, -14)
     for t in EV.get("deep", []): poser(fx, ping(160, 1.2, 3, 0.1), t, 0, None, -18)
     for t in EV.get("focus", []): poser(fx, gemit(0.75), t, 0, None, -12)
-    for t in EV.get("rip", []): poser(fx, crac(9, 2900, 0.5), t, 0, None, 0); poser(fx, crepite(31, 4, 0.6), t + 0.12, 0, None, -11); poser(fx, glass, t + 0.05, 0.06, 0.6, -15, fi=0.004, fo=0.25)
+    for t in EV.get("rip", []): poser(fx, crac(9, 2900, 0.5), t, 0, None, -3); poser(fx, crepite(31, 4, 0.6), t + 0.12, 0, None, -11); poser(fx, glass, t + 0.05, 0.06, 0.6, -15, fi=0.004, fo=0.25)
     # 6. ressortie : la fissure traverse la caméra ; pastille caméra, recalibrage, facture
     for t in EV.get("out", []): poser(fx, whoosh(0.8, 200, 2500, seed=4), t, 0, None, -20)
     for t in EV.get("camcrack", []): poser(fx, crepite(44, 4, 0.6), t, 0, None, -6)
