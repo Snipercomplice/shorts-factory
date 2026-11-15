@@ -89,3 +89,16 @@ avant la rupture (C3). Écart assumé : S1 demande ≤ 3 s après la dernière f
 | 18,2-22,4 | recul : la fissure file jusqu'au module caméra derrière le rétroviseur, objectif orange ; CAMERA, NEW GLASS + RECALIBRATION, UP TO $1,500 | `out`, `camcrack`, `campill`, `recal`, `bill` |
 | 22,4-26 | glissement vers la voisine : spray (bouteille, brume), le givre fond en ellipse, un passage de grattoir plastique, ✓ NO HEAT SHOCK | `pan`, `spray`, `scrape`, `tick_ok` |
 | 26-28,6 | fiche HOT WATER CAN CRACK IT · DE-ICER SPRAY + PLASTIC SCRAPER ; envoi en sous-titre | `fiche` |
+
+## 6. Version 5.1 (15/11 20:36) : audit DA de h, cible 22 s
+
+h a collé un audit de direction artistique : v5 « À CORRIGER », comparaison au Reel batterie (137 k vues : 22,2 % d'abandon, 22 s de durée moyenne sur 29 s).
+Appliqué :
+- **Bandeau-question en haut dès 0,0 s** : WHY DID IT CRACK TODAY?, jusqu'à la 2e question (3,6 s), pour qui scrolle son coupé (le mandat autorise une accroche écrite en haut au début).
+- **Coût** : la voix dit « And why can it top fifteen hundred dollars? » (AAA : 250 à 1 500 $ et plus) ; pastilles « $1,500+? » puis « CAN TOP $1,500 ».
+- **Tranche du verre ancrée** : le fond n'est plus noir opaque ; le pare-brise fendu et le module caméra restent visibles à ~20 % derrière les couches (la caméra s'arrête à ×2,4 au lieu de ×7).
+- **Une seule cause montrée** : « or a deeper freeze » et la pastille COLDER retirés ; l'éclat porte la rupture.
+- **Fin courte** : « In a rush? » et « No shock » retirés ; spray et grattoir se chevauchent ; fiche HOT WATER + HIDDEN CHIP = CRACK · DE-ICER SPRAY + PLASTIC SCRAPER.
+- Silence de voix 0,42 s avant « puts all that tension on one point » (C3), en plus de la musique coupée avant la rupture.
+Écarté de l'audit : la fiche « KETTLE + HIDDEN CHIP = $1,500+ » (certitude fausse : tous les remplacements ne coûtent pas 1 500 $) ; « fifteen hundred dollars or more » dit après le recalibrage (même raison).
+Voix 23,2 s (×1,2), film 23,5 s ; la dernière question se ferme vers 18,7 s (80 %), fin 4,8 s plus tard (S1 visé ≤ 3 s : spray, grattoir et envoi tiennent difficilement en moins).

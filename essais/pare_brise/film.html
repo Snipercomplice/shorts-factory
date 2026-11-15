@@ -16,27 +16,27 @@ const MUET = !!window.MUET || /muet/.test(location.search);
 const off = document.createElement('canvas'); off.width = 1080; off.height = 1920; const o = off.getContext('2d');
 const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
 const bump = (t, t0, d = 0.45) => t < t0 ? 0 : Math.sin(cl((t - t0) / d) * Math.PI);
-// ------------------------------------------------------------------ temps (voix/reperes.json, ×1,16)
-const V = { years: 0.0, why: 1.724, crackW: 2.75, cost: 3.731, boil: 6.616, frozen: 8.996, intact: 11.17, chip: 12.809, freeze: 15.2, point: 16.6, camera: 18.32, recal: 20.75,
-  rush: 22.77, spray: 23.498, scraperW: 24.4, noshock: 25.251, envoi: 26.02, end: 28.215 };   // crackW, freeze, point, scraperW : estimés dans leur segment
-const MORN = [[-0.3, 0.9], [0.95, 1.85], [1.9, 99]];               // trois matins : deux sans casse, le troisième ça fend
-const T = { chip: 2.45, crack: V.crackW - 0.1, run2: V.crackW + 0.3, run3: V.crackW + 0.7, crackEnd: V.crackW + 1.9, kOut: 3.4, price: V.cost + 0.1,
-  dive0: V.boil - 0.45, dive1: V.boil + 0.25, hot: V.boil + 0.1, stretch: V.boil + 0.8, frozen: V.frozen + 0.05, ok: V.intact + 0.4, notch: V.chip + 0.5, deep: V.freeze, focus: V.point - 0.2, rip: V.point + 0.75,
-  out0: V.camera - 0.15, out1: V.camera + 0.6, camCrack: V.camera + 0.5, camPill: V.camera + 1.2, recal: V.recal + 0.1, bill: V.recal + 0.9,
-  pan0: V.rush - 0.35, pan1: V.rush + 0.7, spray0: V.spray + 0.1, spray1: V.spray + 1.0, s1a: V.scraperW + 0.05, s1b: V.scraperW + 0.65, okShock: V.noshock + 0.05, fiche: V.envoi + 0.05, end: 28.6 };
+// ------------------------------------------------------------------ temps (voix/reperes.json v5.1, ×1,2)
+const V = { years: 0.0, why: 1.438, crackW: 2.3, cost: 3.571, boil: 5.66, frozen: 7.719, intact: 9.624, chip: 11.083, point: 13.575, camera: 15.745, recal: 17.928,
+  spray: 19.786, scraper: 20.541, envoi: 21.419, end: 23.199 };   // crackW : estimé dans son segment
+const MORN = [[-0.3, 0.72], [0.76, 1.5], [1.54, 99]];               // trois matins : deux sans casse, le troisième ça fend
+const T = { chip: V.crackW - 0.3, crack: V.crackW - 0.1, run2: V.crackW + 0.3, run3: V.crackW + 0.7, crackEnd: V.crackW + 1.6, kOut: 3.0, price: V.cost + 0.1,
+  dive0: V.boil - 0.45, dive1: V.boil + 0.25, hot: V.boil + 0.1, stretch: V.boil + 0.8, frozen: V.frozen + 0.05, ok: V.intact + 0.4, notch: V.chip + 0.4, deep: 999, focus: V.point, rip: V.point + 1.0,
+  out0: V.camera - 0.15, out1: V.camera + 0.6, camCrack: V.camera + 0.5, camPill: V.camera + 1.2, recal: V.recal + 0.05, bill: V.recal + 0.35,
+  pan0: V.spray - 0.3, pan1: V.spray + 0.45, spray0: V.spray + 0.3, spray1: V.spray + 1.0, s1a: V.scraper + 0.1, s1b: V.scraper + 0.65, okShock: 999, fiche: V.envoi + 0.05, end: 23.5 };
 window.DUR = T.end; window.SHOTS = [0, T.dive0, T.out0, T.pan0, T.fiche, T.end]; window.COUPES = [];
 // sous-titres par groupes de 2 à 5 mots (plus gros, en bas)
-const SUBS = [[0.05, 0.9, ["He's done this"]], [0.9, V.why - 0.05, ['for years.']], [V.why, V.cost - 0.06, ['So why did it', 'crack today?']],
-  [V.cost, V.boil - 0.08, ['And why up to', '$1,500?']], [V.boil, V.boil + 1.15, ['Boiling water stretches']], [V.boil + 1.15, V.frozen - 0.06, ['the outer glass.']],
-  [V.frozen, V.intact - 0.06, ['The frozen glass below', 'holds still.']], [V.intact, V.chip - 0.06, ['Intact glass', 'can survive it.']],
-  [V.chip, V.freeze - 0.06, ['But one tiny chip', 'under the frost,']], [V.freeze, V.point - 0.06, ['or a deeper freeze,']], [V.point, V.camera - 0.06, ['puts all that tension', 'on one point.']],
-  [V.camera, V.recal - 0.06, ['And this crack crossed', 'the camera behind the mirror.']], [V.recal, V.rush - 0.06, ['New glass,', 'plus recalibration.']],
-  [V.rush, V.spray - 0.04, ['In a rush?']], [V.spray, V.noshock - 0.05, ['De-icer spray,', 'plastic scraper.']], [V.noshock, V.envoi - 0.05, ['No shock.']],
+const SUBS = [[0.05, 0.75, ["He's done this"]], [0.75, V.why - 0.05, ['for years.']], [V.why, V.cost - 0.06, ['So why did it', 'crack today?']],
+  [V.cost, V.boil - 0.08, ['And why can it top', '$1,500?']], [V.boil, V.boil + 1.0, ['Boiling water stretches']], [V.boil + 1.0, V.frozen - 0.06, ['the outer glass.']],
+  [V.frozen, V.intact - 0.06, ['The frozen glass below', 'holds still.']], [V.intact, V.chip - 0.06, ['Intact glass', 'can survive that.']],
+  [V.chip, V.point - 0.06, ['But one tiny chip', 'under the frost']], [V.point, V.camera - 0.06, ['puts all that tension', 'on one point.']],
+  [V.camera, V.recal - 0.06, ['And this crack crossed', 'the camera behind the mirror.']], [V.recal, V.spray - 0.06, ['New glass,', 'plus recalibration.']],
+  [V.spray, V.envoi - 0.05, ['De-icer spray,', 'plastic scraper.']],
   [V.envoi, V.end, ['Send this to whoever', 'keeps a kettle by the door.']]];
 const EV = [['kettle', 0.0], ['pour', MORN[0][0]], ['splash', MORN[0][0] + 0.05], ['morning', MORN[1][0]], ['pour', MORN[1][0] + 0.1], ['morning', MORN[2][0]], ['pour', MORN[2][0] + 0.1],
   ['chip', T.chip], ['crack', T.crack], ['run', T.run2], ['run', T.run3], ['crack_end', T.crackEnd], ['kettle_out', T.kOut], ['price', T.price],
-  ['dive', T.dive0], ['hot', T.hot], ['stretch', T.stretch], ['frozen', T.frozen], ['ok', T.ok], ['notch', T.notch], ['deep', T.deep], ['focus', T.focus], ['rip', T.rip],
-  ['out', T.out0], ['camcrack', T.camCrack], ['campill', T.camPill], ['recal', T.recal], ['bill', T.bill], ['pan', T.pan0], ['spray', T.spray0], ['scrape', T.s1a], ['tick_ok', T.okShock], ['fiche', T.fiche]];
+  ['dive', T.dive0], ['hot', T.hot], ['stretch', T.stretch], ['frozen', T.frozen], ['ok', T.ok], ['notch', T.notch], ['focus', T.focus], ['rip', T.rip],
+  ['out', T.out0], ['camcrack', T.camCrack], ['campill', T.camPill], ['recal', T.recal], ['bill', T.bill], ['pan', T.pan0], ['spray', T.spray0], ['scrape', T.s1a], ['fiche', T.fiche]];
 window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })) });
 
 // ------------------------------------------------------------------ géométrie (monde ; voiture 1 à X=0, voisine à X2)
@@ -155,7 +155,7 @@ function cracks(t) {
 function slice(t) {
   const a = ss(T.dive0 + 0.35, T.dive1, t) * (1 - ss(T.out0, T.out0 + 0.35, t)); if (a < 0.01) return;
   const zin = 1.9 - 0.4 * sm(T.dive0 + 0.35, T.dive1 + 0.2, t) + 0.12 * lerp(0, 1, cl((t - T.frozen) / (T.rip - T.frozen))) + 0.9 * ss(T.out0, T.out0 + 0.35, t);    // poussée lente continue jusqu'à la rupture ; la tranche arrive de près, se pose, repart vers la caméra
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = '#0E1621'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = 'rgba(14,22,33,0.8)'; g.fillRect(0, 0, 1080, 1920);   // le pare-brise reste visible derrière la tranche (~20 %)
   g.translate(540 + 3 * Math.sin(t * 1.3), 860 + 3 * Math.sin(t * 0.9)); g.scale(zin, zin);
   const hot = ss(T.hot, T.hot + 0.5, t), st = ss(T.stretch, T.stretch + 0.9, t), fz = ss(T.frozen, T.frozen + 0.35, t), ok = bump(t, T.ok, 1.2), nt = ss(T.notch, T.notch + 0.3, t), deep = ss(T.deep, T.deep + 0.5, t), fo = ss(T.focus, T.focus + 0.7, t), rip = cl((t - T.rip) / 0.6);
   const W = 320, Y0 = -190, Y1 = -40, Y2 = 200, over = 30 * st, open = 16 * ss(T.rip + 0.3, T.rip + 0.7, t), jx = jolt(t, T.rip, 7, 34, 6) + (fo > 0 && rip <= 0 ? Math.sin(t * 70) * 2.2 * fo : 0);
@@ -201,28 +201,31 @@ function scraper(t) { if (t < T.s1a - 0.3 || t > T.s1b + 0.45) return; const s =
   handPaw(s.x + 10, s.y - 120, 1.9); }
 // ------------------------------------------------------------------ pastilles, fiche
 function pedagogy(t) {
-  const d = ss(T.price, T.price + 0.25, t) * (1 - ss(T.dive0, T.dive0 + 0.25, t)); if (d > 0.01) { const [x, y] = toScreen(-230, 40); pill('UP TO $1,500?', x + 40, y - 100, d, ORANGE); }
+  const d = ss(T.price, T.price + 0.25, t) * (1 - ss(T.dive0, T.dive0 + 0.25, t)); if (d > 0.01) { const [x, y] = toScreen(-230, 40); pill('$1,500+?', x + 40, y - 100, d, ORANGE); }
   const c = ss(T.camPill, T.camPill + 0.25, t) * (1 - ss(T.pan0, T.pan0 + 0.3, t)); if (c > 0.01) { const [x, y] = toScreen(CAMBOX[0], CAMBOX[1]); pill('CAMERA', x, y + 120, c, CREAM); }
   const r = ss(T.recal, T.recal + 0.25, t) * (1 - ss(T.pan0, T.pan0 + 0.3, t)); if (r > 0.01) { const [x, y] = toScreen(CAMBOX[0], CAMBOX[1]); pill('NEW GLASS + RECALIBRATION', x, y + 220, r, ORANGE); }
-  const b = ss(T.bill, T.bill + 0.25, t) * (1 - ss(T.pan0, T.pan0 + 0.3, t)); if (b > 0.01) { const [x, y] = toScreen(CAMBOX[0], CAMBOX[1]); txt('UP TO $1,500', x, y + 330, 84, ORANGE, b, 900); }
+  const b = ss(T.bill, T.bill + 0.25, t) * (1 - ss(T.pan0, T.pan0 + 0.3, t)); if (b > 0.01) { const [x, y] = toScreen(CAMBOX[0], CAMBOX[1]); txt('CAN TOP $1,500', x, y + 330, 84, ORANGE, b, 900); }
   const k = ss(T.okShock, T.okShock + 0.25, t) * (1 - ss(T.fiche, T.fiche + 0.3, t)); if (k > 0.01) { const [x, y] = toScreen(X2, -60); pill('✓ NO HEAT SHOCK', x, y, k, '#7ED87E'); }
 }
 function fiche(t) {
   const a = ss(T.fiche, T.fiche + 0.3, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * sm(T.fiche, T.fiche + 0.45, t) + 0.03 * cl((t - T.fiche) / (T.end - T.fiche));
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 560); g.scale(sc, sc);
   rr(-480, -200, 960, 400, 44, 'rgba(14,22,33,0.94)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, -200, 960, 400, 44); g.stroke();
-  txt('HOT WATER CAN CRACK IT', 0, -100, 64, CREAM, 1, 900); g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-380, -30); g.lineTo(380, -30); g.stroke();
-  txt('DE-ICER SPRAY', 0, 50, 60, ORANGE, 1, 900); txt('+ PLASTIC SCRAPER', 0, 130, 60, ORANGE, 1, 900);
+  txt('HOT WATER + HIDDEN CHIP', 0, -130, 60, CREAM, 1, 900); txt('= CRACK', 0, -62, 60, CREAM, 1, 900); g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-380, -10); g.lineTo(380, -10); g.stroke();
+  txt('DE-ICER SPRAY', 0, 65, 60, ORANGE, 1, 900); txt('+ PLASTIC SCRAPER', 0, 140, 60, ORANGE, 1, 900);
   g.restore();
 }
 function dayPill(t) { if (MUET || t > T.kOut + 0.3) return; const k = morning(t), lab = ['MON ✓', 'TUE ✓', 'WED'][k], a = ss(MORN[k][0], MORN[k][0] + 0.12, t) * (1 - ss(T.kOut, T.kOut + 0.3, t)); const [x, y] = toScreen(-200, -430);
   const ok = k < 2 ? ss(MORN[k][0] + 0.5, MORN[k][0] + 0.6, t) : 0; pill(k < 2 && ok < 0.5 ? lab.replace(' ✓', '') : lab, x, y, a, k < 2 ? (ok > 0.5 ? '#7ED87E' : CREAM) : CREAM); }
+function banner(t) { const a = 1 - ss(V.cost - 0.15, V.cost + 0.2, t); if (a < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(110, 150, 860, 130, 30, 'rgba(14,22,33,0.9)');
+  txt('WHY DID IT CRACK', 540, 196, 58, CREAM, 1, 900); txt('TODAY?', 540, 252, 58, ORANGE, 1, 900); g.restore(); }
 function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 560, 1300, [[0, 'rgba(4,6,12,0)'], [1, 'rgba(4,6,12,0.5)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
 // ------------------------------------------------------------------ caméra
 let camZ = 1, camC = [0, 0];
 function toScreen(x, y) { return [540 + camZ * (x - camC[0]), 1000 + camZ * (y - camC[1])]; }
 function camAt(t) {
-  const K = [[0, 1.12, 60, -220], [T.crack, 1.12, 60, -200], [T.crackEnd, 0.98, 0, -80], [T.dive0, 1.0, 20, -100], [T.dive1, 7.0, CHIP[0], CHIP[1]], [T.out0, 7.0, CHIP[0], CHIP[1]], [T.out1, 1.05, 0, -230],
+  const K = [[0, 1.12, 60, -220], [T.crack, 1.12, 60, -200], [T.crackEnd, 0.98, 0, -80], [T.dive0, 1.0, 20, -100], [T.dive1, 2.4, CHIP[0], CHIP[1] - 60], [T.out0, 2.5, CHIP[0], CHIP[1] - 60], [T.out1, 1.05, 0, -230],
     [T.pan0, 1.0, 20, -180], [T.pan1, 1.0, X2, -80], [T.s1b, 1.02, X2, -110], [T.fiche, 0.96, X2, -60], [T.end, 0.94, X2, -60]];
   let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const [t0, z0, x0, y0] = K[i - 1], [t1, z1, x1, y1] = K[i]; const u = sm(t0, t1, t);
   return [Math.exp(lerp(Math.log(z0), Math.log(z1), u)), lerp(x0, x1, u), lerp(y0, y1, u)];
@@ -236,7 +239,7 @@ function draw(t) {
   for (const X of [0, X2]) { if (X === X2 && cx <= 300) continue; g.save(); wsPath(g, X); g.clip(); g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(X - 380, -520); g.lineTo(X - 120, -520); g.lineTo(X - 330, 380); g.lineTo(X - 480, 380); g.closePath(); g.fill(); g.restore(); }
   cameraBox(t); water(t); cracks(t); stream(t); kettle(t); steam(t); sprayer(t); scraper(t);
   g.restore();
-  vignette(); dayPill(t);
+  vignette(); dayPill(t); banner(t);
   slice(t);
   if (!MUET) pedagogy(t);
   fiche(t);

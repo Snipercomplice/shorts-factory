@@ -1,4 +1,6 @@
-# Contrôle qualité · Reel « eau chaude sur pare-brise gelé » v5 (en_ep49_hotwater) · 15/11/2026
+# Contrôle qualité · Reel « eau chaude sur pare-brise gelé » v5 puis v5.1 (en_ep49_hotwater) · 15/11/2026
+
+**v5.1 (audit DA de h, 20:36)** : 23,5 s, 705 images ; `controle_film.py` : aucune image figée > 0,5 s (secondes calmes 8-9 et 12-13 s, dans la tranche, voix portante) ; export Instagram **−13,9 LUFS, crête −1,8 dBFS** (rupture baissée de 3 dB, la v5.1 première passe sortait à −0,9) ; bandeau WHY DID IT CRACK TODAY? lisible de 0 à 3,6 s ; « CAN TOP $1,500 » visible 18,3-19,5 s ; pare-brise et module caméra visibles derrière la tranche ; planche `videos/pare_brise/planche_v51_1ips.png`. Oreille et fluidité : **à h**. La v5 (28,6 s) est gardée dans `videos/pare_brise/v5/`. Le tableau ci-dessous décrit la v5.
 
 Fichier contrôlé : `/mnt/project-files/videos/pare_brise/final/PareBrise_Instagram.mp4` (28,6 s, 30 i/s, 1080×1920). Le contrôle de la v1 est dans l'historique git.
 Statut : **fait** (comment) / **non vérifié** (pourquoi).
