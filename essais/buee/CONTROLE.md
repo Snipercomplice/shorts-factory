@@ -36,3 +36,7 @@
 ## Défauts connus (hérités du dessin, conservés pour le test)
 - Le dessus du tableau de bord est un aplat sombre ; la coupe garde 3 étiquettes ; la buée totale (17,8-22,9 s) n'a qu'un événement lent (le rond qui se rembue) et le souffle qui monte.
 - Comparaison côte à côte avec la pince : `/mnt/project-files/videos/buee/comparaison_pince_grille.jpg` (la pince est plus riche : nuit, neige, lampadaire ; ici le dessin est celui du 14/11, c'est voulu).
+
+# Buee_grille_v2.mp4 (15/11 01:55 Paris, h 01:40 « oui le mix, le ventilateur, la musique, l'ambiance » ; même image que v1)
+- Lits sonores alignés sur la pince : ventilateur −38 dB sauf quand il raconte (molette −30 pendant 1 s, A/C −27 pendant 2 s), moteur étouffé −36 dB, tout coupé sous la coupe (musique seule), moteur dehors −29 dB ; Vastness −31 dB inchangé ; clics et tic inchangés (−9 / −13,6 dB).
+- −14,3 LUFS, crête −2,5 dBFS après AAC (limiteur à la sortie). Non entendu par Claude : l'oreille de h tranche ; écoute Gemini consultative refaite.
