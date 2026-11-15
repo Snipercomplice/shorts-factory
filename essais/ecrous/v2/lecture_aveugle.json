@@ -1,0 +1,30 @@
+{
+ "story": "A driver attempts to loosen lug nuts while the car is already jacked up off the ground, causing the wheel to spin and risking stability. The video rewinds to explain why this mistake happens and quotes the owner's manual about the car rolling off the jack. It shows that turning a lug nut on a lifted tire just spins the wheel. Finally, it demonstrates the correct order: loosen each nut half a turn while the tire is still on the ground, and only then jack the car up.",
+ "problem": "The car was jacked up before loosening the wheel's lug nuts, making the wheel spin freely in mid-air and risking knocking the car off the jack.",
+ "fix": "Slightly loosen all lug nuts (1/2 turn) while the wheel is resting on the ground so friction holds it, then raise the car with the jack.",
+ "first_frame": "It asks 'WHAT DID HE DO WRONG?' while showing a hand placing a wrench on a jacked-up wheel, which hooks attention and makes you curious to see the mistake.",
+ "unclear": [
+  "Sentence fragments cut off rapidly in the bottom captions",
+  "Small text inside the manual popup graphic"
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Keep the bottom text captions complete and readable rather than breaking them into rapid, cut-off single words.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1282,
+  "candidatesTokenCount": 308,
+  "totalTokenCount": 2934,
+  "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1106
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 176
+   }
+  ],
+  "thoughtsTokenCount": 1344,
+  "serviceTier": "standard"
+ }
+}

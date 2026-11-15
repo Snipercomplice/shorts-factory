@@ -15,6 +15,7 @@ comme nos 3 reels qui fonctionnent ». Sélection : `editorial/selection/2026-11
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
 | v1 | voix Kore (9 phrases, ×1,12 → 22,8 s) ; film un plan continu 23,6 s ; une passe de correction sur planche (pneu plus écrasé, caisse qui bouge plus, pastille recadrée, caméra un peu plus près) | h 23:26 : « top! on publie! » → **validé** |
+| v2 « commencer par la fin » | après la courbe IG (fuite 72 → 50 % entre 3 et 14 s) et la remarque de h sur le storytelling (carte « A », 16/11 00:33) : ouverture sur la voiture qui bouge sur le cric (« What did he do wrong? »), page du manuel Kia, retour en arrière, on lève, la roue tourne, 2e retour « Flip the order » (12,5 s), la route tient ; nuit et feux de détresse ; voix ×1,18, 22,0 s ; `essais/ecrous/v2/` ; lecture aveugle : histoire comprise | h : en attente |
 
 ## Hypothèses écrites avant publication
 - **H-A** : abandon < 3 s ≤ 25 % et ≥ 2 400 comptes touchés à H+3. > 30 % → geste trop rare pour un hook « you ».
@@ -36,6 +37,7 @@ Feu vert de h : 15/11 23:26 Bruxelles « top! on publie! » · publish_at 22:30Z
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend
+- Courbe IG à ~H+0,7 (capture de h, 16/11 00:31, effectif inconnu) : ~28 % partis à 3 s ; 72 → 50 % entre 3 et 14 s (partie « problème ») ; plat ~50 % de 14 à 22 s ; ~25 % à la fin ; 96 % onglet Reels. Lecture provisoire : la fuite principale est le temps avant la réponse, plus que l'accroche.
 - Hypothèse confirmée / infirmée : …
 - Facteurs confondus (heure, jour, autres Reels, saison) : …
 - Mécanismes dont le statut change dans `mecanismes.md` : …
