@@ -11,4 +11,5 @@ Décider quoi faire et pourquoi, avant le moteur et après la publication (manda
 | [Historique de nos expériences](../editorial/experiences/INDEX.md) | une ligne et une fiche par Reel publié depuis la grille (pince, portière, garage V2, âge des pneus) : hook, angle, versions, hypothèses, stats H+3/H+24/H+72 |
 | [Gabarit de fiche d'expérience](../editorial/experiences/GABARIT.md) | à copier avant chaque publication |
 | [Gabarit de sélection](../editorial/selection/GABARIT.md) | ≥ 3 concepts comparés (première image, première phrase, tension, potentiel visuel, promesse) et spectateur sceptique, avant toute voix |
-| [Sélection du prochain Reel (15/11)](../editorial/selection/2026-11-15_prochain_reel.md) | premier passage : tapis d'hiver en mystère visuel retenu contre passager arrière, vitre feuilletée, croyance renversée témoin |
+| [Sélection du prochain Reel (15/11)](../editorial/selection/2026-11-15_prochain_reel.md) | premier passage : tapis d'hiver, écarté par h (« pas intéressant pour les 3/4 des gens ») |
+| [Sélection du prochain Reel, 2e passage (15/11)](../editorial/selection/2026-11-15_prochain_reel_v2.md) | bonne surprise et largeur : phares « fantômes » retenus contre poignée de coffre, chauffage, clé au menton |

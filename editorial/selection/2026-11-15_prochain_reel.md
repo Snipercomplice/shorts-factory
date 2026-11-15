@@ -1,5 +1,7 @@
 # Sélection · prochain Reel auto · 15/11/2026
 
+> **Écarté par h (15/11 17:09)** : « pas trop intéressant pour les 3/4 des gens ». Remplacé par `2026-11-15_prochain_reel_v2.md`.
+
 Premier passage du processus, sur les sujets restants du top 5 de `recherche/selection_sujets_jesavaispas_2026-11-15.md`
 (âge des pneus est fait). **Rien n'est lancé** : la production attend la demande de h (gel). Faits non relus : § 6.
 
