@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- Reel auto « l'âge des pneus », version DÉFI A/B (ouverture choisie par h sur carte, 15/11 16:10) : « One of these tires is seven years older. Can you tell which? »
+     Fil « Produire le Reel âge des pneus », Fable. Remplace film.html (ouverture « plenty of tread » jugée trop sage par h : l'intérêt arrivait après 5 s ; film.html garde
+     les trois concepts d'ouverture, --set HOOK=A|B|C).
+     UN SEUL PLAN, sans coupe : deux roues identiques côte à côte, A et B, un soir, à la lampe du téléphone. Le spectateur choisit. La caméra entre dans le flanc de A
+     (ovale, quatre chiffres 2419, fiches WEEK 24 / 2019), glisse vers l'ovale de B (2626, NEW), ressort : A · 2019, B · 2026, la gomme de A se craquelle, frise
+     7 YEARS avec repères FORD 6 YRS / MICHELIN 10 MAX, fiche finale à enregistrer.
+     Faits (lus le 15/11) : 49 CFR 574.5 ; NHTSA ; Ford « more than six years old » (roue de secours comprise) ; Michelin « ten years after their date of manufacture ».
+     Voix : voix_ab/voix_montee.wav (repères voix_ab/reperes.json). Événements sonores : window.timeline() → timeline_ab.json → son_ab.py.
+     Rendu : node tools/rendu_html.mjs essais/pneus_age/film_ab.html sortie.mp4 --fps 30   (?muet : sans sous-titres) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const pop = u => 1 + 0.22 * Math.sin(Math.PI * cl(u)) * (1 - 0.5 * cl(u));
+const bump = (t, t0, d = 0.45) => t < t0 ? 0 : Math.sin(cl((t - t0) / d) * Math.PI);
+// ------------------------------------------------------------------ temps (voix_ab/reperes.json)
+const V = { which: 0.0, a: 2.203, b: 2.677, tread: 3.382, shine: 4.189, answer: 5.354, oval: 7.18, digits: 8.14, n2419: 9.294, week: 10.819, birthday: 12.77, andb: 14.103,
+  n2626: 14.804, isnew: 16.126, rubber: 16.846, ford: 19.076, find: 22.391, spare: 24.937, envoi: 26.437, end: 28.172 };   // oval, digits, birthday : estimés à l'intérieur d'un segment sans pause
+const T = { torch: 0.05, labA: -1, labB: -1, toB: 1.2, pickA: 2.2, pickB: 2.68,                 // 0 s : deux roues, A et B, la question écrite en haut et dite ; A puis B battent
+  okA: 3.4, okB: 3.75, shine: 4.2,                                                              // TREAD ✓ sur les deux, reflet
+  zoom0: 5.35, zoom1: 6.9, ring: 7.2, d1: 8.15, d2: 8.37, d3: 8.59, d4: 8.81,                   // la caméra entre dans le flanc de A : l'ovale, les quatre chiffres
+  p24: 9.32, p19: 9.95, lift: 10.82, week: 11.0, year: 11.9, born: 12.8,                        // 24 | 19 → WEEK 24, 2019, BORN JUNE 2019
+  pan0: 14.1, pan1: 14.7, e1: 14.82, e2: 14.97, e3: 15.3, e4: 15.45, isnew: 16.15,              // glisse vers l'ovale de B : 2626, NEW
+  out0: 16.85, out1: 17.6, tags: 17.65, crack0: 17.3, crack1: 20.5, gap: 18.0,                  // on ressort : A · 2019, B · 2026, la gomme de A se craquelle
+  bar0: 19.1, bar1: 19.7, ford: 20.3, cross: 21.2,                                              // frise, repère FORD 6 YRS, « AGE ? » sur A
+  fiche: 22.4, step2: 23.6, spare: 24.95, end: 28.8 };
+window.DUR = T.end; window.SHOTS = [0, T.zoom0, T.pan0, T.out0, T.fiche, T.end]; window.COUPES = [];
+const SUBS = [[0.05, V.a - 0.05, ['Which of these tires', 'is seven years older?']], [V.a, V.tread - 0.08, ['A… or B?']],
+  [V.tread, V.answer - 0.08, ['Same tread. Same shine.']],
+  [V.answer, V.oval - 0.05, ['The answer is stamped right here.']], [V.oval, V.n2419 - 0.08, ['A small oval, four digits.']],
+  [V.n2419, V.week - 0.08, ['24… 19.']], [V.week, V.birthday - 0.05, ['Week 24 of 2019.']], [V.birthday, V.andb - 0.08, ["That's its birthday."]],
+  [V.andb, V.n2626 - 0.05, ['And B?']], [V.n2626, V.isnew - 0.05, ['26… 26.']], [V.isnew, V.rubber - 0.05, ['Brand new.']],
+  [V.rubber, V.ford - 0.08, ['Rubber ages even parked.']], [V.ford, V.find - 0.08, ['Ford says replace at six years,', 'whatever the tread.']],
+  [V.find, V.spare - 0.05, ['So find your four digits,', 'and check your own manual.']], [V.spare, V.envoi - 0.05, ["And don't forget the spare."]], [V.envoi, V.end + 0.4, ['Send this to someone', 'driving on old tires.']]];
+const EV = [['torch', T.torch], ['pop', 0.02], ['beam', T.toB], ['pick', T.pickA], ['pick2', T.pickB], ['tick_ok', T.okA], ['tick_ok', T.okB], ['shine', T.shine],
+  ['zoom', T.zoom0], ['ring', T.ring], ['digit', T.d1], ['digit', T.d2], ['digit', T.d3], ['digit', T.d4], ['pulse', T.p24], ['pulse', T.p19], ['lift', T.lift], ['card', T.week], ['card', T.year], ['card', T.born],
+  ['pan', T.pan0], ['digit', T.e1], ['digit', T.e2], ['digit', T.e3], ['digit', T.e4], ['new', T.isnew], ['out', T.out0], ['card', T.tags], ['card', T.tags + 0.15], ['gap', T.gap],
+  ['crack', T.crack0 + 0.3], ['crack', T.crack0 + 1.3], ['crack', T.crack0 + 2.3], ['bar', T.bar0], ['marker', T.ford], ['cross', T.cross], ['fiche', T.fiche], ['card', T.step2], ['card', T.spare]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t })) });
+
+// ------------------------------------------------------------------ monde : deux roues à plat, A à gauche (−DX, 0), B à droite (+DX, 0)
+const R = 340, RIM = 215, GROUND = R + 6, DX = 372;
+const OVAL_A = 1.05, OVAL_R = 283, OVAL = [OVAL_R * Math.cos(OVAL_A), OVAL_R * Math.sin(OVAL_A)];
+const OA = [-DX + OVAL[0], OVAL[1]], OB = [DX + OVAL[0], OVAL[1]];
+const C = { rub: '#1B1D22', rubL: '#2E3139', rubD: '#0E0F13', rim: '#C9CDD3', rimD: '#8B9099', rimL: '#EEF0F3', letters: '#5A5E68', lettersL: '#8A8E98', phone: '#1A1F29' };
+const PHONE = [150, 1480];
+let camZ = 1, camC = [0, 0];
+const WIDE = [0.72, 0, 150];
+function camAt(t) {
+  const K = [[0, 0.97, 0, 40], [T.okA, 0.9, 0, 40], [T.zoom0, 0.95, 0, 40], [T.zoom1, 4.3, OA[0], OA[1]], [T.pan0, 4.55, OA[0] + 8, OA[1] - 8], [T.pan1, 4.3, OB[0], OB[1]], [T.out0, 4.5, OB[0] + 6, OB[1] - 6],
+    [T.out1, 0.86, 0, 120], [T.bar0, 0.9, -30, 120], [T.fiche, 1.02, -110, 110], [T.end, 1.04, -110, 110]];
+  let z = K[0][1], cx = K[0][2], cy = K[0][3];
+  for (let i = 1; i < K.length; i++) { const u = sm(K[i - 1][0], K[i][0], t); z = lerp(z, K[i][1], u); cx = lerp(cx, K[i][2], u); cy = lerp(cy, K[i][3], u); }
+  if (t > T.pan0 && t < T.pan1) { const u = (t - T.pan0) / (T.pan1 - T.pan0); z *= 1 - 0.45 * Math.sin(Math.PI * u); cy -= 60 * Math.sin(Math.PI * u); }   // le glissement de A vers B recule un peu : on voit qu'on change de roue
+  return [z, cx, cy];
+}
+const toScreen = (x, y) => [540 + (x - camC[0]) * camZ, 1000 + (y - camC[1]) * camZ];
+
+function back(t) {                                               // soir de banlieue : ciel, sol d'allée, ombres au sol
+  g.fillStyle = lin(0, -2600, 0, GROUND, [[0, '#141C34'], [0.55, '#2A3A5C'], [1, '#5A5570']]); g.fillRect(-4000, -3000, 8000, 3000 + GROUND);
+  g.fillStyle = lin(0, GROUND, 0, GROUND + 1200, [[0, '#575B66'], [1, '#2E313A']]); g.fillRect(-4000, GROUND, 8000, 2500);
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(-4000, GROUND, 8000, 22);
+  for (let i = 0; i < 110; i++) { const x = -1800 + rnd(i + 30) * 3600, y = GROUND + 40 + rnd(i + 70) * 1100; g.fillStyle = `rgba(255,255,255,${0.04 + 0.08 * rnd(i + 90)})`; g.beginPath(); g.arc(x, y, 3 + 5 * rnd(i + 91), 0, TAU); g.fill(); }
+  [-DX, DX].forEach(x => { g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.ellipse(x + 10, GROUND + 6, R * 0.9, 26, 0, 0, TAU); g.fill(); });
+}
+function arcText(s, r, a0, size, col, spacing = 1.0, flip = false) {   // texte le long d'un arc, centré sur l'angle a0 (y vers le bas : angle croissant = sens horaire)
+  g.save(); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col;
+  const widths = [...s].map(ch => g.measureText(ch).width * spacing), total = widths.reduce((p, q) => p + q, 0); let a = a0 - (flip ? -1 : 1) * total / 2 / r;
+  [...s].forEach((ch, i) => { a += (flip ? -1 : 1) * widths[i] / 2 / r; g.save(); g.translate(r * Math.cos(a), r * Math.sin(a)); g.rotate(a + (flip ? -Math.PI / 2 : Math.PI / 2)); g.fillText(ch, 0, 0); g.restore(); a += (flip ? -1 : 1) * widths[i] / 2 / r; });
+  g.restore();
+}
+function cracks(f) {                                             // fines craquelures qui gagnent la gomme autour de l'ovale (coordonnées locales de la roue)
+  if (f < 0.01) return; g.save(); g.lineCap = 'round';
+  for (let i = 0; i < 60; i++) {
+    const birth = rnd(i + 300) * 0.85; const k = cl((f - birth) / 0.15); if (k <= 0) continue;
+    const a = OVAL_A + (rnd(i) - 0.5) * 2.4, r = RIM + 14 + rnd(i + 50) * (R - RIM - 28); let x = r * Math.cos(a), y = r * Math.sin(a);
+    g.strokeStyle = `rgba(0,0,0,${0.8 * k})`; g.lineWidth = 2.6 + 2 * rnd(i + 70); g.beginPath(); g.moveTo(x, y);
+    const n = 3 + Math.floor(rnd(i + 90) * 3), len = (12 + 16 * rnd(i + 110)) * k; let d = rnd(i + 130) * TAU;
+    for (let j = 0; j < n; j++) { d += (rnd(i * 7 + j) - 0.5) * 1.6; x += len * Math.cos(d); y += len * Math.sin(d); g.lineTo(x, y); }
+    g.stroke(); g.strokeStyle = `rgba(255,255,255,${0.2 * k})`; g.lineWidth = 1.4; g.stroke();
+  }
+  g.restore();
+}
+function wheelSide(o) {                                          // o = { code, lit[4], pulse[2], gone, crack, ring, shine }
+  g.fillStyle = rad(-60, -80, R * 0.3, R, [[0, C.rubL], [0.75, C.rub], [1, C.rubD]]); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, R - 8, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, RIM + 42, 0, TAU); g.stroke();
+  for (let i = 0; i < 64; i++) { const a = i * TAU / 64; g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo((R - 16) * Math.cos(a), (R - 16) * Math.sin(a)); g.lineTo((R + 1) * Math.cos(a + 0.03), (R + 1) * Math.sin(a + 0.03)); g.stroke(); }   // pavés d'épaulement : la gomme est neuve sur les deux
+  const L = C.letters;
+  arcText('UNDERHOOD', 300, -Math.PI / 2, 44, L, 1.08);
+  arcText('205/55 R16 91V', 296, Math.PI * 1.17, 30, L, 1.05, true);
+  arcText('MAX. PRESS. 350 kPa (51 PSI)', 262, Math.PI * 1.35, 20, L, 1.0);
+  arcText('TUBELESS  RADIAL', 262, -Math.PI * 0.2, 22, L, 1.0);
+  arcText('DOT 7X9R LMLR', 285, OVAL_A - 0.66, 26, L, 1.05, true);
+  g.save(); g.translate(OVAL[0], OVAL[1]); g.rotate(OVAL_A - Math.PI / 2);
+  rr(-66, -20, 132, 40, 20, 'rgba(0,0,0,0.45)'); g.strokeStyle = o.ring > 0.01 ? `rgba(255,${Math.round(lerp(142, 200, o.ring))},${Math.round(lerp(152, 120, o.ring))},1)` : C.lettersL; g.lineWidth = 2.5 + 3 * o.ring;
+  if (o.ring > 0.01) shadow(20 * o.ring, 'rgba(255,160,70,0.9)'); g.beginPath(); g.roundRect(-66, -20, 132, 40, 20); g.stroke(); noShadow();
+  g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  [...o.code].forEach((ch, i) => { const k = o.lit[i], pulse = o.pulse[i < 2 ? 0 : 1];
+    g.save(); g.translate(-48 + i * 32, 0); g.scale(1 + 0.25 * pulse, 1 + 0.25 * pulse); g.globalAlpha = 1 - 0.75 * o.gone;
+    g.fillStyle = k > 0.01 ? `rgba(${lerp(90, 255, k)},${lerp(94, 180, k)},${lerp(104, 90, k)},1)` : '#6A6E78'; if (k > 0.5) shadow(18 * k, 'rgba(255,140,60,0.9)');
+    g.fillText(ch, 0, 1); noShadow(); g.restore(); });
+  g.restore();
+  cracks(o.crack);
+  g.fillStyle = rad(-40, -60, 20, RIM, [[0, C.rimL], [0.6, C.rim], [1, C.rimD]]); g.beginPath(); g.arc(0, 0, RIM, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(0,0,0,0.55)'; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * TAU / 5; g.beginPath(); g.ellipse(RIM * 0.58 * Math.cos(a), RIM * 0.58 * Math.sin(a), 48, 78, a, 0, TAU); g.fill(); }
+  g.fillStyle = rad(0, -10, 5, 70, [[0, C.rimL], [1, C.rimD]]); g.beginPath(); g.arc(0, 0, 66, 0, TAU); g.fill();
+  g.fillStyle = '#5A5F68'; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * TAU / 5; g.beginPath(); g.arc(40 * Math.cos(a), 40 * Math.sin(a), 8, 0, TAU); g.fill(); }
+  g.fillStyle = ORANGE; g.beginPath(); g.arc(0, 0, 14, 0, TAU); g.fill();
+  if (o.shine > 0.01) { g.save(); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.clip(); g.globalCompositeOperation = 'screen'; g.rotate(-0.5); const x = lerp(-R - 150, R + 150, o.shineU);   // reflet qui balaie : « same shine »
+    g.fillStyle = lin(x - 70, 0, x + 70, 0, [[0, 'rgba(255,255,255,0)'], [0.5, `rgba(255,255,255,${0.4 * o.shine})`], [1, 'rgba(255,255,255,0)']]); g.fillRect(x - 70, -R * 1.5, 140, R * 3); g.restore(); }
+}
+function stateA(t) { return { code: '2419', lit: [T.d1, T.d2, T.d3, T.d4].map(d => ss(d, d + 0.16, t)), pulse: [bump(t, T.p24), bump(t, T.p19)], gone: ss(T.lift, T.lift + 0.4, t) * (1 - ss(T.out0, T.out0 + 0.3, t)),
+  crack: ss(T.crack0, T.crack1, t), ring: bump(t, T.ring, 0.7), shine: bump(t, T.shine, 0.8), shineU: sm(T.shine, T.shine + 0.8, t) }; }
+function stateB(t) { return { code: '2626', lit: [T.e1, T.e2, T.e3, T.e4].map(d => ss(d, d + 0.12, t)), pulse: [bump(t, T.e1 + 0.05, 0.3), bump(t, T.e3 + 0.05, 0.3)], gone: 0, crack: 0, ring: 0,
+  shine: Math.max(bump(t, T.shine + 0.25, 0.8), bump(t, T.isnew, 0.6)), shineU: t < T.isnew ? sm(T.shine + 0.25, T.shine + 1.05, t) : sm(T.isnew, T.isnew + 0.6, t) }; }
+
+// ---- lampe du téléphone : tache en coordonnées monde, patte + téléphone orange en bas à gauche (écran)
+function spotW(t) {
+  const K = [[0, -DX, -10], [T.toB - 0.4, -DX, 20], [T.toB + 0.3, DX, -10], [T.pickA - 0.25, DX, 10], [T.pickA, -DX, 0], [T.pickB - 0.2, -DX, 0], [T.pickB, DX, 0], [T.okA - 0.15, DX, 0], [T.okA, -DX, 0], [T.okB, DX, 20], [T.zoom0, 0, 60], [T.zoom1, OA[0], OA[1]], [T.pan0, OA[0], OA[1]], [T.pan1, OB[0], OB[1]],
+    [T.out0, OB[0], OB[1]], [T.out1, -DX + 80, 80], [T.fiche, -DX + 120, 120], [T.end, 0, 0]];
+  let x = K[0][1], y = K[0][2]; for (let i = 1; i < K.length; i++) { const u = sm(K[i - 1][0], K[i][0], t); x = lerp(x, K[i][1], u); y = lerp(y, K[i][2], u); }
+  return [x + 6 * Math.sin(t * 2.3), y + 5 * Math.cos(t * 1.7)];
+}
+function light(t) {
+  const on = ss(T.torch, T.torch + 0.12, t), fiche = ss(T.fiche, T.fiche + 0.4, t);
+  const [wx, wy] = spotW(t), [sx, sy] = toScreen(wx, wy); const wide = cl((1.6 - camZ) / 0.8);
+  const rr0 = lerp(560, 330, wide), dark = lerp(0.5, lerp(0.78, 0.52, wide), on);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply';
+  g.fillStyle = rad(sx, sy, rr0 * 0.3, rr0 * (1.45 + 1.2 * wide), [[0, 'rgba(255,255,255,1)'], [0.5, 'rgba(205,208,222,1)'], [1, `rgb(${Math.round(255 * (1 - dark * 0.7))},${Math.round(255 * (1 - dark * 0.68))},${Math.round(255 * (1 - dark * 0.45))})`]]); g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'screen'; g.globalAlpha = on * (1 - 0.6 * fiche);
+  g.fillStyle = rad(sx, sy, 0, rr0 * 0.9, [[0, 'rgba(255,228,175,0.5)'], [0.55, 'rgba(255,205,140,0.13)'], [1, 'rgba(255,200,130,0)']]); g.fillRect(0, 0, 1080, 1920);
+  const pawA = ss(0, 0.4, t) * (1 - fiche);
+  if (pawA > 0.01) { g.globalAlpha = 0.10 * pawA * on; const ang = Math.atan2(sy - PHONE[1], sx - PHONE[0]);
+    g.fillStyle = lin(PHONE[0], PHONE[1], sx, sy, [[0, 'rgba(255,235,190,1)'], [1, 'rgba(255,235,190,0)']]); g.beginPath(); g.moveTo(PHONE[0] - 30, PHONE[1] - 48); g.lineTo(sx + rr0 * 0.7 * Math.cos(ang - Math.PI / 2), sy + rr0 * 0.7 * Math.sin(ang - Math.PI / 2)); g.lineTo(sx + rr0 * 0.7 * Math.cos(ang + Math.PI / 2), sy + rr0 * 0.7 * Math.sin(ang + Math.PI / 2)); g.lineTo(PHONE[0] + 30, PHONE[1] - 40); g.closePath(); g.fill(); }
+  g.restore();
+}
+function phone(t) {
+  const a = ss(0, 0.4, t) * (1 - ss(T.fiche, T.fiche + 0.3, t)); if (a < 0.01) return;
+  const [wx] = spotW(t), [sx] = toScreen(wx, 0), aim = cl((sx - 540) / 900, -0.25, 0.35);                      // le téléphone s'oriente vers la tache
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(PHONE[0] - 160 * (1 - a) + 4 * Math.sin(t * 2.3), PHONE[1] + 120 * (1 - a) + 3 * Math.cos(t * 1.7)); g.rotate(-0.55 + aim);
+  g.fillStyle = '#4A607B'; g.beginPath(); g.roundRect(-70, 60, 140, 520, 50); g.fill(); g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(-70, 60, 140, 26);
+  g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 30, 72, 66, 0, 0, TAU); g.fill(); g.fillStyle = FUR; g.beginPath(); g.ellipse(-6, 22, 50, 44, 0, 0, TAU); g.fill();
+  shadow(30, 'rgba(0,0,0,0.5)'); rr(-56, -214, 112, 238, 18, ORANGE); noShadow(); rr(-44, -200, 88, 210, 12, '#0A0D14');
+  shadow(26, 'rgba(255,240,200,1)'); g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(-22, -190, 6, 0, TAU); g.fill(); noShadow();
+  g.fillStyle = FUR_D; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(-50, -40 - i * 44, 22, 17, 0, 0, TAU); g.fill(); } g.beginPath(); g.ellipse(50, -60, 20, 24, 0, 0, TAU); g.fill();
+  g.fillStyle = '#3A3E45'; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(-60, -40 - i * 44, 9, 9, 0, 0, TAU); g.fill(); }
+  g.restore();
+}
+
+// ---- pédagogie (écran)
+function badge(l, x, y, a, sc, col = ORANGE, sub = null, subCol = CREAM) {   // pastille carrée A / B au-dessus d'une roue, avec l'année une fois révélée
+  if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(x, y); g.scale(sc, sc);
+  const w = sub ? 350 : 150; rr(-w / 2, -75, w, 150, 34, 'rgba(14,22,33,0.92)'); g.strokeStyle = col; g.lineWidth = 8; g.beginPath(); g.roundRect(-w / 2, -75, w, 150, 34); g.stroke();
+  if (sub) { txt(l, -w / 2 + 70, 6, 104, col, 1, 900); txt(sub, 62, 6, 78, subCol, 1, 900); } else txt(l, 0, 6, 110, col, 1, 900); g.restore();
+}
+function labels(t) {
+  const wide = cl((1.5 - camZ) / 0.5) * (1 - ss(T.fiche, T.fiche + 0.3, t)); if (wide < 0.01) return;
+  const [ax, ay] = toScreen(-DX, -R), [bx, by] = toScreen(DX, -R); const rev = ss(T.tags, T.tags + 0.25, t), revB = ss(T.tags + 0.15, T.tags + 0.4, t);
+  const scA = pop((t - T.labA) / 0.3) * (1 + 0.18 * bump(t, T.pickA, 0.4)) * pop((t - T.tags) / 0.3), scB = pop((t - T.labB) / 0.3) * (1 + 0.18 * bump(t, T.pickB, 0.4)) * pop((t - T.tags - 0.15) / 0.3);
+  badge('A', Math.max(ax, rev > 0.5 ? 215 : 190), ay - 105, wide * ss(T.labA, T.labA + 0.15, t), scA, rev > 0.5 ? '#FF8A5C' : ORANGE, rev > 0.5 ? '2019' : null);
+  badge('B', Math.min(bx, revB > 0.5 ? 865 : 890), by - 110, wide * ss(T.labB, T.labB + 0.15, t), scB, revB > 0.5 ? '#7EE0A0' : ORANGE, revB > 0.5 ? '2026' : null);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  const ti = (1 - ss(T.zoom0 - 0.1, T.zoom0 + 0.2, t)) * (t < T.out0 ? 1 : 0);                                      // la question écrite, grande, en haut, dès la première image (h 15/11 16:23) : le défi se comprend son coupé
+  if (ti > 0.01) { const p = 1 + 0.05 * bump(t, 0.0, 0.35); g.save(); g.translate(540, 290); g.scale(p, p); rr(-470, -125, 940, 250, 40, `rgba(14,22,33,${0.9 * ti})`); g.globalAlpha = ti; g.strokeStyle = ORANGE; g.lineWidth = 7; g.beginPath(); g.roundRect(-470, -125, 940, 250, 40); g.stroke();
+    txt('WHICH TIRE IS', 0, -52, 84, CREAM, ti, 900); txt('7 YEARS OLDER?', 0, 52, 96, ORANGE, ti, 900); g.restore(); }
+  const [, cy] = toScreen(0, 0);
+  const okA = ss(T.okA, T.okA + 0.2, t) * (1 - ss(T.zoom0 - 0.1, T.zoom0 + 0.2, t)), okB = ss(T.okB, T.okB + 0.2, t) * (1 - ss(T.zoom0 - 0.1, T.zoom0 + 0.2, t));
+  if (okA > 0.01) { const p = pop((t - T.okA) / 0.3); g.save(); g.translate(ax, cy + 330); g.scale(p, p); pill('TREAD ✓', 0, 0, okA, '#7EE0A0'); g.restore(); }
+  if (okB > 0.01) { const p = pop((t - T.okB) / 0.3); g.save(); g.translate(bx, cy + 330); g.scale(p, p); pill('TREAD ✓', 0, 0, okB, '#7EE0A0'); g.restore(); }
+  const gp = ss(T.gap, T.gap + 0.25, t) * wide * (t > T.out0 ? 1 : 0);                                              // « 7 YEARS » entre les deux pastilles
+  if (gp > 0.01) { const p = pop((t - T.gap) / 0.3), y = ay - 250; g.save(); g.globalAlpha = gp; g.strokeStyle = CREAM; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, y + 50); g.lineTo(ax, y); g.lineTo(bx, y); g.lineTo(bx, y + 50); g.stroke(); g.restore();
+    g.save(); g.translate(540, y); g.scale(p, p); pill('7 YEARS', 0, 0, gp, CREAM); g.restore(); }
+  const x = ss(T.cross, T.cross + 0.2, t) * wide * (t > T.out0 ? 1 : 0); if (x > 0.01) { const p = pop((t - T.cross) / 0.3); g.save(); g.translate(ax, cy + 20); g.scale(p, p); pill('TREAD ✓  AGE ?', 0, 0, x, '#FF8A5C'); g.restore(); }
+  g.restore();
+}
+function cards(t) {                                              // 24 et 19 montent de l'ovale de A vers deux fiches : WEEK (calendrier 52 cases) et YEAR 2019 ; puis BORN JUNE 2019
+  const a = ss(T.lift, T.lift + 0.4, t) * (1 - ss(T.pan0 - 0.1, T.pan0 + 0.15, t)); if (a < 0.01) return;
+  const [ox, oy] = toScreen(OA[0], OA[1]), u = sm(T.lift, T.lift + 0.45, t), P = [[330, 640], [760, 640]];
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  ['24', '19'].forEach((s, i) => { const x = lerp(ox + (i ? 60 : -60), P[i][0], u), y = lerp(oy, P[i][1] + 60, u); g.save(); g.translate(x, y); const sc = lerp(0.5, 1, u); g.scale(sc, sc); txt(s, 0, 0, 150, i ? CREAM : ORANGE, 1, 900); g.restore(); });
+  const wk = ss(T.week, T.week + 0.25, t), yr = ss(T.year, T.year + 0.25, t), bn = ss(T.born, T.born + 0.25, t);
+  if (wk > 0.01) { g.save(); g.globalAlpha = wk * a; { const p = pop((t - T.week) / 0.3); g.translate(P[0][0], P[0][1]); g.scale(p, p); g.translate(-P[0][0], -P[0][1]); }
+    rr(P[0][0] - 150, P[0][1] - 100, 300, 60, 16, 'rgba(14,22,33,0.9)'); txt('WEEK', P[0][0], P[0][1] - 70, 40, CREAM, 1, 900);
+    for (let i = 0; i < 52; i++) { const cx = P[0][0] - 140 + (i % 13) * 22.5, cy = P[0][1] + 150 + Math.floor(i / 13) * 24, lit = i === 23 ? ss(T.week + 0.25, T.week + 0.45, t) : 0;
+      g.fillStyle = lit ? ORANGE : 'rgba(244,241,234,0.35)'; g.beginPath(); g.roundRect(cx - 8, cy - 8, 16, 16, 3); g.fill(); if (lit) { shadow(16, 'rgba(255,107,26,0.9)'); g.fill(); noShadow(); } }
+    g.restore(); }
+  if (yr > 0.01) { g.save(); g.globalAlpha = yr * a; const sc = pop((t - T.year) / 0.3); g.translate(P[1][0], P[1][1] + 60); g.scale(sc, sc); txt('20', -170, 0, 150, CREAM, 1, 900); g.restore();
+    rr(P[1][0] - 235, P[1][1] - 100, 300, 60, 16, `rgba(14,22,33,${0.9 * yr})`); txt('YEAR', P[1][0] - 85, P[1][1] - 70, 40, CREAM, yr * a, 900); }
+  if (bn > 0.01) { const p = pop((t - T.born) / 0.3); g.save(); g.translate(540, 1290); g.scale(p * 1.5, p * 1.5); pill('BORN JUNE 2019', 0, 0, bn * a, ORANGE); g.restore(); }
+  g.restore();
+}
+function newTag(t) {
+  const a = ss(T.isnew, T.isnew + 0.2, t) * (1 - ss(T.out0, T.out0 + 0.2, t)); if (a < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const p = pop((t - T.isnew) / 0.3); g.translate(540, 640); g.scale(p * 1.6, p * 1.6); pill('JUNE 2026 · NEW', 0, 0, a, '#7EE0A0'); g.restore();
+  const b = ss(T.e2 + 0.1, T.e2 + 0.3, t) * (1 - ss(T.isnew - 0.1, T.isnew, t)); if (b > 0.01) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); txt('26', 330, 700, 150, ORANGE, b, 900); if (t > T.e4) txt('26', 760, 700, 150, CREAM, b * ss(T.e4, T.e4 + 0.15, t), 900); g.restore(); }
+}
+function bar(t) {                                                // frise 2019 → 2030 : remplie jusqu'à 2026, repères FORD 6 YRS et MICHELIN 10 MAX
+  const a = ss(T.bar0, T.bar0 + 0.25, t) * (1 - ss(T.fiche, T.fiche + 0.25, t)); if (a < 0.01) return;
+  const X0 = 170, X1 = 910, Y = 1300, px = y => X0 + (X1 - X0) * (y - 2019) / 11;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  rr(X0 - 60, Y - 70, X1 - X0 + 120, 210, 28, 'rgba(14,22,33,0.86)');
+  g.strokeStyle = 'rgba(244,241,234,0.35)'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(X0, Y); g.lineTo(X1, Y); g.stroke();
+  for (let y = 2019; y <= 2030; y++) { g.fillStyle = 'rgba(244,241,234,0.5)'; g.fillRect(px(y) - 2, Y - 14, 4, 28); }
+  txt('2019', X0, Y - 40, 30, CREAM, 0.8, 700); txt('2030', X1, Y - 40, 30, CREAM, 0.6, 700);
+  const f = sm(T.bar0, T.bar1, t), yrs = 7 * f;
+  g.strokeStyle = ORANGE; g.lineWidth = 12; g.beginPath(); g.moveTo(X0, Y); g.lineTo(px(2019 + yrs), Y); g.stroke(); g.fillStyle = ORANGE; g.beginPath(); g.arc(px(2019 + yrs), Y, 14, 0, TAU); g.fill();
+  if (f > 0.9) txt('A', px(2026), Y - 40, 34, ORANGE, 1, 900);
+  const mk = (x, label, t0) => { const k = ss(t0, t0 + 0.2, t); if (k < 0.01) return; const p = pop((t - t0) / 0.3); g.save(); g.globalAlpha = k * a; g.translate(x, Y); g.scale(p, p); g.fillStyle = '#FFB38A'; g.beginPath(); g.moveTo(0, 26); g.lineTo(-16, 48); g.lineTo(16, 48); g.closePath(); g.fill();
+    g.fillRect(-3, -20, 6, 40); label.split('|').forEach((l, i) => txt(l, Math.min(0, X1 - 80 - x), 70 + i * 34, 30, '#FFB38A', 1, 900)); g.restore(); };
+  mk(px(2025), 'FORD|6 YRS', T.ford);
+  g.restore();
+}
+function fiche(t) {                                              // fiche finale à enregistrer
+  const a = ss(T.fiche, T.fiche + 0.3, t); if (a < 0.01) return; const sc = 0.9 + 0.1 * sm(T.fiche, T.fiche + 0.45, t) + 0.035 * cl((t - T.fiche) / (T.end - T.fiche));   // la fiche avance lentement : jamais figée
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(8,12,20,${0.6 * a})`; g.fillRect(0, 0, 1080, 1920);
+  g.globalAlpha = a; g.translate(540, 880); g.scale(sc, sc);
+  rr(-480, -420, 960, 840, 48, 'rgba(14,22,33,0.95)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, -420, 960, 840, 48); g.stroke();
+  txt('HOW OLD ARE YOUR TIRES?', 0, -320, 60, CREAM, 1, 900);
+  { const u = ((t - T.fiche) % 2.2) / 2.2, x = lerp(-700, 700, u); g.save(); g.beginPath(); g.roundRect(-480, -420, 960, 840, 48); g.clip(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(x - 120, 0, x + 120, 0, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,200,150,0.10)'], [1, 'rgba(255,255,255,0)']]); g.transform(1, 0, -0.4, 1, 0, 0); g.fillRect(x - 120, -500, 240, 1000); g.restore(); }   // reflet lent qui traverse la fiche
+  g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-390, -250); g.lineTo(390, -250); g.stroke();
+  const row = (n, a, b, y, t0) => { const k = t0 ? ss(t0, t0 + 0.2, t) : 1, p = t0 ? pop((t - t0) / 0.3) : 1; g.save(); g.globalAlpha = a0 * (0.35 + 0.65 * k); g.translate(0, y); g.scale(p, p);
+    g.fillStyle = ORANGE; g.beginPath(); g.arc(-380, 0, 46, 0, TAU); g.fill(); txt(n, -380, 4, 60, NAVY, 1, 900);
+    g.textAlign = 'left'; g.font = '900 62px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.fillStyle = CREAM; g.fillText(a, -310, b ? -30 : 0); if (b) { g.font = '800 50px Inter, Arial, sans-serif'; g.fillStyle = ORANGE; g.fillText(b, -310, 36); } g.restore(); };
+  const a0 = a;
+  row('1', 'FIND THE 4 DIGITS', 'DOT ···· 2419 = week 24, 2019', -140, 0);
+  row('2', 'CHECK YOUR MANUAL', 'e.g. Ford: replace at 6 years', 60, T.step2);
+  row('3', 'CHECK THE SPARE TOO', null, 250, T.spare);
+  g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 520, 1300, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.55)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+
+
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  const [z, cx, cy] = camAt(t); camZ = z; camC = [cx, cy];
+  g.save(); cam(z, cx, cy); back(t);
+  g.save(); g.translate(-DX, 0); wheelSide(stateA(t)); g.restore();
+  g.save(); g.translate(DX, 0); wheelSide(stateB(t)); g.restore();
+  g.restore();
+  light(t); phone(t);
+  if (!MUET) { labels(t); cards(t); newTag(t); bar(t); }
+  vignette(); fiche(t);
+  if (!MUET) SUBS.forEach(([a, b, l]) => caption(l, t, a, b, 1500, 56));
+}
+window.draw = draw; draw(0);
+</script></body></html>
