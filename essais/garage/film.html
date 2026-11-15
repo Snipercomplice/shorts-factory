@@ -40,7 +40,7 @@ let camZ = 1;
 
 // ---- caméra (dans le plan)
 function camAt(t) {
-  const K = [[0, 1.22, -60, -60], [2.9, 1.22, -60, -60], [3.6, 1.0, -120, -80], [7.2, 1.0, -120, -80], [8.0, 1.12, 0, -160], [12.6, 1.12, 0, -160],
+  const K = [[0, 1.15, -190, -70], [2.9, 1.15, -170, -70], [3.6, 1.0, -120, -80], [7.2, 1.0, -120, -80], [8.0, 1.12, 0, -160], [12.6, 1.12, 0, -160],
     [13.2, 0.98, -130, -100], [15.6, 0.98, -130, -100], [16.4, 1.6, 300, -90], [18.4, 1.6, 300, -90], [19.2, 1.05, 60, -60],
     [T.back, 1.05, 60, -60], [T.backEnd + 0.4, 0.95, -1050, -80], [T.gently, 0.95, -1050, -80], [T.carton, 0.9, -1250, -100], [T.end, 0.9, -1250, -100]];
   let z = K[0][1], cx = K[0][2], cy = K[0][3];
@@ -60,12 +60,14 @@ const outside = t => carX(t) < DOORX - 200;
 // ---- décor
 function bg(t) {
   // dehors : ciel du petit matin, arbres nus, allée enneigée (tout ce qui est à gauche de la porte)
-  g.fillStyle = lin(0, -1400, 0, FLOOR, [[0, C.sky1], [0.7, C.sky0], [1, '#F6DCC4']]); g.fillRect(-4000, -2500, 5000, 2800);
-  g.fillStyle = 'rgba(255,240,215,0.7)'; g.beginPath(); g.arc(-1500, -330, 120, 0, TAU); g.fill();
-  for (let i = 0; i < 9; i++) { const x = -3200 + i * 330, h = 380 + 160 * rnd(i + 3); g.strokeStyle = '#5E6474'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, FLOOR - 120); g.lineTo(x, FLOOR - 120 - h); g.stroke();
+  g.fillStyle = lin(0, -1400, 0, FLOOR, [[0, '#0E1830'], [0.65, '#24365C'], [0.9, '#4B5C86'], [1, '#8A7E95']]); g.fillRect(-4000, -2500, 5000, 2800);
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + 0.5 * rnd(i + 70)})`; g.beginPath(); g.arc(-3900 + rnd(i + 50) * 3300, -2400 + rnd(i + 60) * 1500, 1.5 + 1.5 * rnd(i + 80), 0, TAU); g.fill(); }
+  g.strokeStyle = '#141C2E'; g.lineWidth = 18; g.beginPath(); g.moveTo(-1700, FLOOR - 120); g.lineTo(-1700, -620); g.quadraticCurveTo(-1700, -680, -1620, -680); g.stroke();
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(-1610, -655, 6, 520, [[0, 'rgba(255,190,110,0.85)'], [0.25, 'rgba(255,170,80,0.3)'], [1, 'rgba(255,170,80,0)']]); g.fillRect(-2200, -1200, 1200, 1500); g.restore();
+  for (let i = 0; i < 9; i++) { const x = -3200 + i * 330, h = 380 + 160 * rnd(i + 3); g.strokeStyle = '#1A2238'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, FLOOR - 120); g.lineTo(x, FLOOR - 120 - h); g.stroke();
     g.lineWidth = 6; for (let k = 0; k < 5; k++) { const y = FLOOR - 160 - h * (0.3 + 0.13 * k), s = k % 2 ? 1 : -1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + s * (60 + 30 * rnd(i + k)), y - 70); g.stroke(); } }
-  g.fillStyle = lin(0, FLOOR - 140, 0, FLOOR + 400, [[0, C.snow], [1, C.snowD]]); g.fillRect(-4000, FLOOR - 140, 5000, 1200);
-  g.fillStyle = '#B9C2CF'; g.fillRect(-4000, FLOOR, 5000, 26);
+  g.fillStyle = lin(0, FLOOR - 140, 0, FLOOR + 400, [[0, '#9FB0CC'], [1, '#5E7096']]); g.fillRect(-4000, FLOOR - 140, 5000, 1200);
+  g.fillStyle = '#7F8FAE'; g.fillRect(-4000, FLOOR, 5000, 26);
   for (let i = 0; i < 70; i++) { g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.arc(-3900 + rnd(i) * 3300, FLOOR + 40 + rnd(i + 9) * 300, 2 + 3 * rnd(i + 5), 0, TAU); g.fill(); }
   // garage : mur du fond, poutres, plafond, dalle
   g.fillStyle = lin(0, CEIL, 0, FLOOR, [[0, C.wallD], [0.25, C.wall], [1, '#B8B0A2']]); g.fillRect(DOORX, CEIL - 300, BACKW - DOORX + 400, FLOOR - CEIL + 300);
@@ -85,9 +87,28 @@ function bg(t) {
   g.fillStyle = lin(0, DOORTOP - 30, 0, DOORTOP + 10, [[0, '#E8E2D6'], [1, '#CFC7B8']]); g.fillRect(DOORX, DOORTOP - 70, 640, 60);
   g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 3; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(DOORX + i * 107, DOORTOP - 70); g.lineTo(DOORX + i * 107, DOORTOP - 10); g.stroke(); }
 }
-function light() {                                                     // l'ampoule réchauffe l'intérieur ; dehors, lumière froide du matin
+function light(t) {                                                    // avant l'aube : l'ampoule seule éclaire le garage, chaude ; le reste tombe dans la nuit bleue
   g.save(); g.globalCompositeOperation = 'multiply';
-  g.fillStyle = rad(150, CEIL + 145, 60, 1500, [[0, '#FFF4DE'], [0.5, '#E9DCC6'], [1, '#9B9384']]); g.fillRect(DOORX, CEIL - 300, 2000, FLOOR - CEIL + 900); g.restore();
+  g.fillStyle = rad(150, CEIL + 145, 60, 1450, [[0, '#FFF1D6'], [0.35, '#E2CDA8'], [0.7, '#7D7584'], [1, '#2C3350']]); g.fillRect(DOORX, CEIL - 300, 2400, FLOOR - CEIL + 900); g.restore();
+  g.save(); g.globalCompositeOperation = 'screen';
+  g.fillStyle = rad(150, CEIL + 145, 10, 520, [[0, 'rgba(255,200,120,0.35)'], [1, 'rgba(255,200,120,0)']]); g.fillRect(-500, CEIL - 300, 1400, 1300);
+  g.beginPath(); g.moveTo(130, CEIL + 150); g.lineTo(170, CEIL + 150); g.lineTo(560, FLOOR); g.lineTo(-260, FLOOR); g.closePath();
+  g.fillStyle = lin(0, CEIL + 150, 0, FLOOR, [[0, 'rgba(255,215,150,0.16)'], [1, 'rgba(255,215,150,0)']]); g.fill();
+  for (let i = 0; i < 40; i++) { const u = (rnd(i) + t * (0.01 + 0.02 * rnd(i + 3))) % 1, x = lerp(150, -240 + rnd(i + 9) * 760, u) + 12 * Math.sin(t * 0.7 + i), y = lerp(CEIL + 170, FLOOR, u);   // poussière dans le faisceau
+    g.fillStyle = `rgba(255,230,180,${0.35 * (1 - u)})`; g.beginPath(); g.arc(x, y, 2 + 2 * rnd(i + 5), 0, TAU); g.fill(); }
+  g.restore();
+}
+function snowOut(t) {                                                  // neige qui tombe dehors (monde, seulement hors du garage), trois profondeurs
+  g.save(); g.beginPath(); g.rect(-4200, -2600, 4200 + DOORX - 60, 3400); g.clip();
+  for (let i = 0; i < 260; i++) { const d = i % 3, sp = [55, 85, 130][d], r = [3, 5, 8][d], x = -3800 + ((rnd(i) * 3600 + t * (20 + 12 * d) + 30 * Math.sin(t * 0.8 + i)) % 3600), y = -1700 + ((rnd(i + 33) * 2100 + t * sp) % 2100);
+    g.fillStyle = `rgba(235,242,255,${0.35 + 0.2 * d})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  g.restore();
+}
+function flakes(t, a) {                                                // gros flocons flous au premier plan (écran), comme la pince
+  if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < 26; i++) { const x = (rnd(i + 3) * 1300 + t * (25 + 15 * rnd(i)) + 40 * Math.sin(t * 0.6 + i)) % 1300 - 110, y = (rnd(i + 41) * 2100 + t * (90 + 60 * rnd(i + 7))) % 2100 - 90, r = 7 + 10 * rnd(i + 5);
+    g.fillStyle = rad(x, y, 0, r * 1.6, [[0, `rgba(240,246,255,${0.55 * a})`], [1, 'rgba(240,246,255,0)']]); g.beginPath(); g.arc(x, y, r * 1.6, 0, TAU); g.fill(); }
+  g.restore();
 }
 
 // ---- la berline de profil (avant à droite), raton au volant dans la vitre avant
@@ -113,7 +134,7 @@ function car(t) {
   rr(-10, -220, 70, 18, 9, '#2A2F38'); rr(240, -220, 70, 18, 9, '#2A2F38');
   g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(-400, -150, 870, 12);
   g.fillStyle = '#FFF2CC'; rr(430, -210, 40, 48, 10, '#FFF2CC'); g.fillStyle = '#FF4A3A'; shadow(20, 'rgba(255,70,50,0.8)'); rr(-400, -210, 34, 48, 8, '#FF4A3A'); noShadow();
-  rr(-418, -58, 40, 22, 8, '#4A4D55');                                                                 // pot d'échappement
+  rr(-418, -58, 40, 22, 8, '#4A4D55'); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(-400, -186, 5, 260, [[0, 'rgba(255,60,40,0.35)'], [1, 'rgba(255,60,40,0)']]); g.fillRect(-700, -460, 600, 560); g.restore();                                                                 // pot d'échappement
   [-250, 300].forEach(wx => { const r = (carX(t) - CAR.x) / (95 * s) ; g.fillStyle = '#0B0E14'; g.beginPath(); g.arc(wx, -40, 95, 0, TAU); g.fill(); g.fillStyle = '#9A9FA8'; g.beginPath(); g.arc(wx, -40, 52, 0, TAU); g.fill();
     g.strokeStyle = '#5B6069'; g.lineWidth = 8; for (let k = 0; k < 5; k++) { const a = r + k * TAU / 5; g.beginPath(); g.moveTo(wx, -40); g.lineTo(wx + 44 * Math.cos(a), -40 + 44 * Math.sin(a)); g.stroke(); } });
   g.restore();
@@ -241,7 +262,7 @@ function dim(t) {                                                     // l'endor
   const d = drowsy(t); if (d < 0.01) return;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 300 - 120 * d, 1200 - 300 * d, [[0, 'rgba(10,8,14,0)'], [1, `rgba(10,8,14,${0.75 * d})`]]); g.fillRect(0, 0, 1080, 1920); g.restore();
 }
-function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 520, 1300, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.35)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 520, 1300, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.55)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
 
 
 const KEY = /^(where|garage|open,?|right\?|carbon|monoxide\.?|no|never,?|door|out…|good\.|back|first\.|thirty|gently\.|faster\.|garage\.)$/i;
@@ -269,9 +290,9 @@ function draw(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
   const cam = camAt(t); camZ = cam[0];
   g.save(); g.translate(540, 1000); g.scale(cam[0], cam[0]); g.translate(-cam[1], -cam[2]);
-  bg(t); light(); haze(t); car(t); puffs(t); molecules(t); dad(t);
+  bg(t); snowOut(t); light(t); haze(t); car(t); puffs(t); molecules(t); dad(t);
   g.restore();
-  vignette(); dim(t);
+  flakes(t, 0.35 + 0.65 * ss(T.back, T.backEnd, t)); vignette(); dim(t);
   checkBadge(t, cam); coLabel(t, cam); doorCross(t, cam);
   num(1, 'BACK IT OUT', carX(t) - 120, FLOOR - 620, t, T.back, T.thirty - 0.1, cam);
   timer(t, cam);
