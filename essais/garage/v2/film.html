@@ -35,7 +35,7 @@ let camZ = 1;
 
 // ---- caméra (dans le plan)
 function camAt(t) {
-  const K = [[0, 1.5, -430, 60], [1.5, 1.5, -430, 60], [2.6, 0.9, -60, -150], [6.0, 0.9, -60, -150], [6.9, 1.1, 780, -40], [8.1, 1.1, 780, -40],
+  const K = [[0, 0.68, -300, -150], [1.35, 0.68, -300, -150], [2.3, 1.3, -430, 40], [3.95, 1.3, -430, 40], [4.6, 0.9, -60, -150], [6.0, 0.9, -60, -150], [6.9, 1.25, 830, 230], [8.1, 1.25, 830, 230],
     [8.8, 1.1, 60, -220], [11.1, 1.1, 60, -220], [12.0, 0.6, 330, -260], [16.0, 0.6, 330, -260], [16.7, 2.1, 262, -95], [18.55, 2.1, 262, -95],
     [19.05, 1.0, 20, -90], [19.5, 1.0, 20, -90], [T.backEnd + 0.3, 0.95, -1050, -80], [T.gently, 0.95, -1050, -80], [T.carton, 0.9, -1250, -100], [T.end, 0.9, -1250, -100]];
   let z = K[0][1], cx = K[0][2], cy = K[0][3];
@@ -49,7 +49,7 @@ const carX = t => CAR.x - 1300 * ss(T.go, T.backEnd, t) - 700 * Math.pow(ss(T.ge
 const drowsy = t => 0.85 * ss(T.knock, T.forgood + 0.5, t) * (1 - ss(T.back, T.back + 0.15, t));   // paupières lourdes (jamais endormi pour de bon)
 const coLevel = t => ss(T.notall - 0.3, T.cdc, t) * (1 - ss(T.go + 0.3, T.backEnd + 1.0, t));      // accumulation dans le garage
 const smokeVis = t => 1 - 0.85 * ss(T.nocolor - 0.1, T.nocolor + 0.35, t);                      // « No color » : la fumée devient invisible
-const doorUp = t => ss(0.1, 1.25, t);                                                             // « Garage door wide open » : la porte se lève à 0 s
+const doorUp = t => ss(0.05, 1.0, t);                                                             // « Garage door wide open » : la porte se lève à 0 s
 const pipe = t => { const x = carX(t); return [x + CAR.s * -402, FLOOR - CAR.s * 46]; };          // pot d'échappement (monde)
 const outside = t => carX(t) < DOORX - 200;
 
@@ -108,7 +108,11 @@ function house(t) {                                                     // à dr
   // mur mitoyen et porte de service fermée, avec la fente en bas
   g.fillStyle = '#8B8375'; g.fillRect(HOUSEX - 40, CEIL - 300, 40, HDOORTOP - CEIL + 300 - 30); g.fillStyle = '#6E5A48'; g.fillRect(HOUSEX - 40, HDOORTOP - 30, 40, 30);
   g.fillStyle = lin(HOUSEX - 34, 0, HOUSEX - 6, 0, [[0, '#9C7656'], [1, '#7A5A40']]); g.fillRect(HOUSEX - 34, HDOORTOP, 28, FLOOR - HDOORTOP - 16);
-  g.fillStyle = '#D9B24A'; g.beginPath(); g.arc(HOUSEX - 20, (HDOORTOP + FLOOR) / 2, 7, 0, TAU); g.fill();
+  g.fillStyle = '#5A4332'; g.fillRect(HOUSEX - 52, HDOORTOP - 30, 64, 16);                                                             // linteau
+  g.fillStyle = '#D9B24A'; [[HOUSEX - 46, 1], [HOUSEX + 6, 1]].forEach(([x]) => { g.beginPath(); g.arc(x, (HDOORTOP + FLOOR) / 2, 13, 0, TAU); g.fill(); });   // poignées des deux côtés
+  g.fillStyle = '#3A3D44'; g.fillRect(HOUSEX - 34, (HDOORTOP + FLOOR) / 2 - 3, 28, 6);
+  rr(HOUSEX + 16, FLOOR - 9, 170, 9, 4, '#7C8A5A');                                                                                    // paillasson côté maison
+  g.fillStyle = '#14100E'; g.fillRect(HOUSEX - 40, FLOOR - 16, 40, 16);                                                                 // le jour sous la porte
 }
 function light(t) {
   g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = rad(1420, -460, 40, 1200, [[0, '#FFF3DC'], [0.5, '#D8C2A0'], [1, '#4A3E44']]); g.fillRect(HOUSEX, CEIL - 300, 1400, FLOOR - CEIL + 900); g.restore();                                                    // avant l'aube : l'ampoule seule éclaire le garage, chaude ; le reste tombe dans la nuit bleue
@@ -204,11 +208,22 @@ function molecules(t) {
   for (let i = 0; i < 6; i++) { const u = ss(T.carbon + 0.3 + i * 0.25, T.carbon + 2.5 + i * 0.25, t); if (u < 0.01) continue;   // celles qui sont passées sous la porte, dans le couloir
     molecule(HOUSEX + 60 + rnd(i + 3) * 520 + 20 * Math.sin(t + i), FLOOR - 40 - u * (120 + 260 * rnd(i + 8)), 0.9, on * u * (1 - ss(T.go + 0.3, T.backEnd, t)), t * 0.5 + i); }
 }
-function seep(t) {                                                   // « Some slip into the house » : des volutes rampent au sol et passent sous la porte
-  const a0 = ss(T.some - 0.4, T.some + 0.2, t) * smokeVis(t); if (a0 < 0.01) return;
-  for (let i = 0; i < 28; i++) { const u = ((t - T.some + 0.4) * 0.35 + rnd(i)) % 1; const x = lerp(HOUSEX - 380, HOUSEX + 380, u), y = FLOOR - 26 - 30 * Math.sin(u * 3 + i) * (Math.abs(x - HOUSEX + 20) / 380) - (x > HOUSEX ? (x - HOUSEX) * 0.25 : 0);
-    const a = a0 * 0.55 * Math.sin(u * Math.PI); g.fillStyle = `rgba(${C.smoke},${a})`; g.beginPath(); g.arc(x, y, 18 + 26 * Math.abs(x - HOUSEX + 20) / 380, 0, TAU); g.fill(); }
+const x0 = u => lerp(HOUSEX - 430, HOUSEX + 430, u);
+function seep(t) {                                                   // « Some slip into the house » : des molécules CO (pas la fumée) passent par le jour sous la porte
+  const a0 = ss(T.some - 0.3, T.some + 0.1, t) * (1 - ss(T.go + 0.3, T.backEnd, t)); if (a0 < 0.01) return;
+  for (let i = 0; i < 22; i++) { const u = ((t - T.some + 0.9) * 0.3 + i / 22 + 0.03 * rnd(i)) % 1; if (x0(u) > HOUSEX - 20 && (t - T.some + 0.9) * 0.3 + i / 22 < 1) continue;   // au premier passage, rien n'est encore dans la maison
+    const x = lerp(HOUSEX - 430, HOUSEX + 430, u), near = Math.min(1, Math.abs(x - (HOUSEX - 20)) / 300);
+    const y = x < HOUSEX ? FLOOR - 9 - near * near * (150 + 120 * rnd(i + 4)) : FLOOR - 9 - near * near * (260 + 200 * rnd(i + 6));
+    molecule(x, y + 6 * near * Math.sin(t * 2 + i), 0.5 + 0.4 * near, a0 * Math.sin(Math.min(1, u * 1.1) * Math.PI) ** 0.5, t * 0.8 + i); }
 }
+function gapMark(t, cam) {                                            // anneau pointillé sur le bas de la porte : c'est là que ça passe
+  const a = ss(T.some + 0.5, T.some + 0.75, t) * (1 - ss(T.carbon - 0.3, T.carbon, t)); if (a < 0.01) return;
+  const [sx, sy] = w2s(HOUSEX - 20, FLOOR - 8, cam), p = 1 + jolt(t, T.some + 0.5, 0.25, 20, 6);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(sx, sy); g.scale(p, p); g.globalAlpha = a; g.strokeStyle = ORANGE; g.lineWidth = 8; g.setLineDash([20, 14]); shadow(12, 'rgba(0,0,0,0.5)');
+  g.beginPath(); g.arc(0, 0, 105, 0, TAU); g.stroke(); g.setLineDash([]); noShadow(); g.restore();
+  const [dx, dy] = w2s(HOUSEX - 20, HDOORTOP + 120, cam); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); pill('HOUSE DOOR', dx, dy, a, CREAM); g.restore();
+}
+
 
 // ---- pédagogie : hook, ✓?, étiquette CO, ✗ sur la porte ouverte, pastilles ① ② ③, minuteur, carton
 function hookText(t) {
@@ -222,7 +237,7 @@ function checkBadge(t, cam) {
   const a = ss(T.right, T.right + 0.12, t) * (1 - ss(T.notall + 0.2, T.notall + 0.45, t)); if (a < 0.01) return;
   const u = t - T.right, sc = 1 + jolt(t, T.right, 0.35, 22, 6), rot = 0.12 * Math.sin(u * 16) * Math.exp(-u * 1.2);
   const [sx, sy] = w2s(DOORX + 60, DOORTOP + 140, cam);
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(sx, sy); g.scale(sc, sc); g.rotate(rot); g.globalAlpha = a;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(sx, sy); g.scale(sc * 1.7, sc * 1.7); g.rotate(rot); g.globalAlpha = a;
   shadow(14, 'rgba(0,0,0,0.5)'); rr(-70, -44, 140, 88, 44, 'rgba(14,22,33,0.9)'); noShadow(); g.strokeStyle = ORANGE; g.lineWidth = 5; g.beginPath(); g.roundRect(-70, -44, 140, 88, 44); g.stroke();
   txt('✓', -22, 2, 54, '#7BE08A', 1); txt('?', 26, 2, 60, ORANGE, 1); g.restore();
 }
@@ -242,6 +257,14 @@ function doorCross(t, cam) {                                          // « even
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(sx, sy); g.scale(p, p); g.globalAlpha = a;
   g.strokeStyle = '#E2493B'; g.lineWidth = 10; g.setLineDash([24, 16]); g.beginPath(); g.ellipse(0, 0, 120, 330, 0, 0, TAU); g.stroke(); g.setLineDash([]);
   shadow(14, 'rgba(0,0,0,0.5)'); g.fillStyle = '#E2493B'; g.beginPath(); g.arc(0, -380, 46, 0, TAU); g.fill(); noShadow(); txt('✗', 0, -376, 56, CREAM, 1, 900); g.restore();
+}
+function openMark(t, cam) {                                           // 0 s : double flèche sur toute la hauteur de l'ouverture + « OPEN »
+  const a = ss(0.75, 1.0, t) * (1 - ss(2.0, 2.3, t)); if (a < 0.01) return;
+  const [sx, y0] = w2s(DOORX - 170, DOORTOP + 20, cam), [, y1] = w2s(DOORX - 170, FLOOR - 20, cam), p = 1 + jolt(t, 0.75, 0.25, 20, 6);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.strokeStyle = ORANGE; g.fillStyle = ORANGE; g.lineWidth = 9; g.lineCap = 'round'; shadow(10, 'rgba(0,0,0,0.5)');
+  g.beginPath(); g.moveTo(sx, y0 + 14); g.lineTo(sx, y1 - 14); g.stroke();
+  [[y0, 1], [y1, -1]].forEach(([y, d]) => { g.beginPath(); g.moveTo(sx, y); g.lineTo(sx - 20, y + 30 * d); g.lineTo(sx + 20, y + 30 * d); g.closePath(); g.fill(); }); noShadow();
+  g.translate(sx, y0 + 90); g.scale(p, p); pill('OPEN', 0, 0, a, CREAM); g.restore();
 }
 function arrows(t, cam) {                                            // « Not all the fumes go out » : petite flèche qui sort, grosse qui revient sous le plafond
   const a = ss(T.notall, T.notall + 0.25, t) * (1 - ss(T.some - 0.1, T.some + 0.2, t)); if (a < 0.01) return; const k = ss(T.notall, T.out, t);
@@ -331,7 +354,7 @@ function draw(t) {
   bg(t); snowOut(t); light(t); garageDoor(t); haze(t); car(t); puffs(t); seep(t); molecules(t);
   g.restore();
   flakes(t, 0.35 + 0.65 * ss(T.go, T.backEnd, t)); vignette(); dim(t);
-  checkBadge(t, cam); arrows(t, cam); coLabel(t, cam); attachedWall(t, cam); doorCross(t, cam);
+  openMark(t, cam); checkBadge(t, cam); arrows(t, cam); coLabel(t, cam); gapMark(t, cam); attachedWall(t, cam); doorCross(t, cam);
   num(1, 'BACK IT OUT', carX(t) - 120, FLOOR - 620, t, T.back + 0.1, T.thirty - 0.1, cam);
   timer(t, cam);
   num(3, 'DRIVE GENTLY', carX(t) - 200, FLOOR - 620, t, T.gently, T.carton - 0.1, cam);
