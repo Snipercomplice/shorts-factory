@@ -9,6 +9,7 @@ Décider quoi faire et pourquoi, avant le moteur et après la publication (manda
 | [Audiences](../editorial/audiences.md) | ce que chaque chaîne sait de son spectateur (Reels EN, chaîne FR longue), faits et suppositions séparés |
 | [Méthode de rétention](../editorial/methode_retention.md) | check-list avant la voix, 10 points en 5 phases (image à 0 s, preuve-agitation-promesse, carte des boucles, donc/mais, relances, envoi, sortie), ce qu'on voit et entend en Canvas, adaptation vidéo longue (15/11) |
 | [Ingénierie de l'attention : le manuel passé au crible](../recherche/ingenierie_attention_2026-11-15.md) | verdict sourcé par affirmation (solide, plausible, douteux), ce que le manuel ajoute et contredit, arbitrages, démonstrations pare-brise et clé morte (15/11) |
+| [Copies lisibles dans le dossier du projet](/mnt/project-files/recherche/ingenierie_attention_2026-11-15.md) | le crible ci-dessus et [la check-list](/mnt/project-files/recherche/methode_retention_2026-11-15.md), copiés pour h (la version du dépôt fait foi) |
 | [Bibliothèque créative](../editorial/mecanismes.md) | 17 mécanismes (ouvrir, tenir, récompenser, faire envoyer) avec exemples, limites et statut chez nous ; ce qui a échoué |
 | [Historique de nos expériences](../editorial/experiences/INDEX.md) | une ligne et une fiche par Reel publié depuis la grille (pince, portière, garage V2, âge des pneus) : hook, angle, versions, hypothèses, stats H+3/H+24/H+72 |
 | [Gabarit de fiche d'expérience](../editorial/experiences/GABARIT.md) | à copier avant chaque publication |
