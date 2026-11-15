@@ -20,23 +20,22 @@ const off = document.createElement('canvas'); off.width = 1080; off.height = 192
 const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
 const bump = (t, t0, d = 0.45) => t < t0 ? 0 : Math.sin(cl((t - t0) / d) * Math.PI);
 // ------------------------------------------------------------------ temps (voix/reperes.json, ×1,08)
-const V = { hot: 0.0, watch: 1.843, line: 3.102, skin: 5.651, under: 8.3, move: 10.704, pull: 11.458, chip: 13.061, cancrack: 14.45, new: 16.132, cost: 16.819, safe: 19.616,
-  start: 20.599, defrost: 21.35, minutes: 22.787, scraper: 23.756, nometal: 25.293, nokettle: 26.124, envoi: 27.066, end: 28.919 };   // under, cancrack, defrost : estimés dans leur segment
+const V = { hot: 0.0, watch: 1.865, line: 3.354, boil: 5.247, outside: 5.698, frozen: 6.88, chip: 8.333, cancrack: 9.63, new: 10.655, cost: 11.327, safe: 13.882,
+  start: 14.65, defrost: 15.5, minutes: 17.059, scraper: 18.104, nometal: 19.464, nokettle: 20.076, envoi: 20.925, end: 22.687 };   // voix v4 (h 15/11 19:25 : milieu raccourci) ; cancrack : estimé dans le segment « chip »
 const T = { kIn: 0.05, kTilt: 0.6, pour: 0.85, pourEnd: 2.75, kOut: 3.0, chip: 2.25, crack: 2.55, run2: 2.95, run3: 3.4, crackEnd: 4.7,
-  loupe: V.skin + 0.05, hot: V.skin + 0.4, stretch: V.skin + 1.9, frozen: V.under + 0.2, still: V.move, pull: V.pull + 0.15, chipN: V.chip + 0.1, crack2: V.cancrack, loupeEnd: V.new,
-  card: V.new + 0.55, cardEnd: V.safe - 0.1, pan0: V.safe - 0.35, pan1: V.safe + 0.95, start: V.start + 0.1, fan: V.defrost + 0.1, melt0: V.defrost + 0.3, melt1: V.scraper - 0.2, clock: V.minutes + 0.1,
-  sIn: V.scraper - 0.1, s1a: V.scraper + 0.15, s1b: V.scraper + 0.75, s2a: V.scraper + 0.9, s2b: V.scraper + 1.45, sOut: V.nometal + 0.1,
-  crossMetal: V.nometal + 0.1, crossKettle: V.nokettle + 0.1, okPlastic: V.nokettle + 0.55, fiche: V.envoi + 0.1, end: 29.3 };
+  loupe: V.boil - 0.1, hot: V.boil + 0.05, stretch: V.outside + 0.25, frozen: V.frozen + 0.05, chipN: V.chip + 0.6, crack2: V.cancrack, loupeEnd: V.new,
+  card: V.new + 0.3, cardEnd: V.safe - 0.1, pan0: V.safe - 0.35, pan1: V.safe + 0.95, start: V.start + 0.1, fan: V.defrost + 0.1, melt0: V.defrost + 0.3, melt1: V.scraper - 0.2, clock: V.minutes + 0.1,
+  sIn: V.scraper - 0.1, s1a: V.scraper + 0.1, s1b: V.scraper + 0.6, s2a: V.scraper + 0.72, s2b: V.scraper + 1.2, sOut: V.nometal + 0.1,
+  crossMetal: V.nometal + 0.1, crossKettle: V.nokettle + 0.1, okPlastic: V.nokettle + 0.5, fiche: V.envoi + 0.1, end: 23.1 };
 window.DUR = T.end; window.SHOTS = [0, T.loupe, T.loupeEnd, T.pan0, T.sIn, T.fiche, T.end]; window.COUPES = [];
 const SUBS = [[0.05, V.watch - 0.06, ['Hot water on a frozen windshield.']], [V.watch, V.line - 0.08, ['Watch the glass.']],
-  [V.line, V.skin - 0.08, ['That line just cost you a windshield.']], [V.skin, V.under - 0.06, ['The outer skin met boiling water', 'and stretched.']],
-  [V.under, V.pull - 0.08, ['Underneath, still frozen,', "it didn't move."]], [V.pull, V.chip - 0.08, ['Hot pulling against cold.']],
-  [V.chip, V.new - 0.08, ['One tiny chip under the frost,', 'and the glass can crack.']], [V.new, V.safe - 0.08, ['A new one:', '$250 to over $1,500.']],
+  [V.line, V.boil - 0.08, ['That line just cost you a windshield.']], [V.boil, V.chip - 0.08, ['Boiling outside,', 'frozen inside.']],
+  [V.chip, V.new - 0.08, ['One hidden chip,', 'and the glass can crack.']], [V.new, V.safe - 0.08, ['A new one:', '$250 to over $1,500.']],
   [V.safe, V.start - 0.05, ['The safe way:']], [V.start, V.minutes - 0.06, ['start the car,', 'defroster on full heat,']], [V.minutes, V.scraper - 0.06, ['give it a few minutes,']],
   [V.scraper, V.nometal - 0.06, ['plastic scraper for the rest.']], [V.nometal, V.nokettle - 0.05, ['No metal.']], [V.nokettle, V.envoi - 0.06, ['No kettle.']],
   [V.envoi, V.end, ['Send this to whoever', 'keeps a kettle by the door.']]];
 const EV = [['kettle', T.kIn], ['pour', T.pour], ['splash', T.pour + 0.05], ['pour_end', T.pourEnd], ['chip', T.chip], ['crack', T.crack], ['run', T.run2], ['run', T.run3], ['crack_end', T.crackEnd],
-  ['kettle_out', T.kOut], ['loupe', T.loupe], ['hot', T.hot], ['stretch', T.stretch], ['frozen', T.frozen], ['pull', T.pull], ['chipnum', T.chipN], ['crack2', T.crack2], ['loupe_close', T.loupeEnd],
+  ['kettle_out', T.kOut], ['loupe', T.loupe], ['hot', T.hot], ['stretch', T.stretch], ['frozen', T.frozen], ['chipnum', T.chipN], ['crack2', T.crack2], ['loupe_close', T.loupeEnd],
   ['card', T.card], ['pan', T.pan0], ['start', T.start], ['fan', T.fan], ['melt', T.melt0], ['clock', T.clock], ['scrape', T.s1a], ['scrape', T.s2a], ['cross', T.crossMetal], ['cross', T.crossKettle],
   ['tick_ok', T.okPlastic], ['fiche', T.fiche]];
 window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t })) });
@@ -161,39 +160,39 @@ function cracks(t) {
   for (const [pts, t0, t1] of CRACKS) { const u = cl((t - t0) / (t1 - t0)); drawCrack(pts, 1 - (1 - u) * (1 - u)); }
   g.restore();
 }
-// ------------------------------------------------------------------ la loupe : coupe du verre (écran)
+// ------------------------------------------------------------------ le schéma (écran) : coupe du verre en deux couches, lisible d'un coup d'œil (h 15/11 19:25)
+// dessus BOILING (orange, vapeur, s'élargit ← →) · dessous FROZEN (bleu, cristaux, immobile) · l'éclat en haut · la fissure traverse et la dalle s'ouvre
 function loupe(t) {
-  const a = ss(T.loupe, T.loupe + 0.35, t) * (1 - ss(T.loupeEnd, T.loupeEnd + 0.4, t)); if (a < 0.01) return;
-  const sc = 0.85 + 0.15 * sm(T.loupe, T.loupe + 0.5, t) + 0.25 * ss(T.loupeEnd, T.loupeEnd + 0.4, t);
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540 + 4 * Math.sin(t * 1.3), 760 + 3 * Math.sin(t * 0.9)); g.scale(sc * (1 + 0.005 * Math.sin(t * 1.7)), sc * (1 + 0.005 * Math.sin(t * 1.7)));
-  g.beginPath(); g.arc(0, 0, 350, 0, TAU); g.fillStyle = 'rgba(14,22,33,0.95)'; g.fill(); g.lineWidth = 10; g.strokeStyle = ORANGE; g.stroke();
-  g.save(); g.beginPath(); g.arc(0, 0, 340, 0, TAU); g.clip();
-  const hot = ss(T.hot, T.hot + 1.0, t), st = ss(T.stretch, T.stretch + 1.4, t), fz = ss(T.frozen, T.frozen + 0.4, t), pull = ss(T.pull, T.pull + 0.5, t), jx = jolt(t, T.pull, 5, 30, 6);
-  // au-dessus : givre (blanc) qui fond au milieu sous l'eau chaude (cyan)
-  g.fillStyle = 'rgba(236,243,248,0.95)'; rr(-330, -120, 660, 50, 10, 'rgba(236,243,248,0.95)');
-  const melt = 90 + 200 * ss(T.loupe, T.hot + 0.8, t); g.fillStyle = 'rgba(14,22,33,1)'; g.beginPath(); g.ellipse(0, -95, melt, 36, 0, 0, TAU); g.fill();
-  g.fillStyle = 'rgba(120,200,240,0.9)'; g.beginPath(); g.ellipse(0, -82, melt * 0.9, 20, 0, 0, TAU); g.fill();
-  g.save(); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.setLineDash([26, 40]); g.lineDashOffset = -t * 90; g.beginPath(); g.ellipse(0, -84, melt * 0.75, 12, 0, 0, TAU); g.stroke(); g.restore();
-  for (let i = 0; i < 6; i++) { const ph = (t * 0.6 + rnd(i + 5)) % 1; g.fillStyle = `rgba(255,255,255,${0.3 * (1 - ph)})`; g.beginPath(); g.arc(-120 + i * 48, -110 - ph * 120, 14 + ph * 22, 0, TAU); g.fill(); }
-  // la dalle de verre : couche du dessous (froide, bleue, immobile) puis peau du dessus (chaude, rouge, qui s'étire)
-  g.save(); g.translate(0, 0);
-  rr(-300, -10, 600, 150, 6, '#6F8FAE'); for (let i = 0; i < 9; i++) { const x = -270 + i * 68, y = 30 + rnd(i + 8) * 80; g.fillStyle = `rgba(255,255,255,${0.1 + 0.1 * Math.sin(t * 2.1 + i * 1.7)})`; g.save(); g.translate(x, y); for (let k = 0; k < 3; k++) { g.rotate(Math.PI / 3); g.fillRect(-2, -14, 4, 28); } g.restore(); }
-  const over = 36 * st; g.save(); g.translate(jx, 0); rr(-300 - over, -70, 600 + 2 * over, 62, 6, '#7D9CB8');
-  g.globalAlpha = hot; rr(-300 - over, -70, 600 + 2 * over, 62, 6, lin(-300, 0, 300, 0, [[0, '#D9542E'], [0.5, '#FF6B1A'], [1, '#D9542E']]));
-  if (hot > 0.01) { g.save(); g.beginPath(); g.rect(-300 - over, -70, 600 + 2 * over, 62); g.clip(); const sx = ((t * 160) % 900) - 450; g.fillStyle = lin(sx - 60, 0, sx + 60, 0, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,230,200,0.35)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(-340, -70, 680, 62); g.restore(); }
-  g.globalAlpha = 1; g.restore();
-  // flèches : la peau chaude s'étire vers l'extérieur ; le dessous tire vers l'intérieur (quand « pulling »)
-  const arrow = (x, y, dir, len, col, al) => { if (al < 0.01) return; g.save(); g.globalAlpha = al; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dir * len, y); g.stroke(); g.beginPath(); g.moveTo(x + dir * (len + 22), y); g.lineTo(x + dir * (len - 6), y - 20); g.lineTo(x + dir * (len - 6), y + 20); g.closePath(); g.fill(); g.restore(); };
-  arrow(60, -40, 1, 140 * st, CREAM, st); arrow(-60, -40, -1, 140 * st, CREAM, st);
-  arrow(230, 70, -1, 120 * pull, '#BFE3FF', pull); arrow(-230, 70, 1, 120 * pull, '#BFE3FF', pull);
-  // l'éclat ① à la surface, puis la fissure ② qui descend et file
-  const ch = ss(T.chipN, T.chipN + 0.25, t); if (ch > 0.01) { g.save(); g.globalAlpha = ch; g.fillStyle = '#0E1621'; g.beginPath(); g.moveTo(26, -72); g.lineTo(54, -72); g.lineTo(40, -40); g.closePath(); g.fill();
-    const pl = 0.5 + 0.5 * Math.sin(t * 7); g.strokeStyle = `rgba(255,255,255,${0.5 + 0.4 * pl})`; g.lineWidth = 4; g.beginPath(); g.arc(40, -62, 30 + 6 * pl, 0, TAU); g.stroke(); g.restore(); }
-  const c2 = cl((t - T.crack2) / 1.1); if (c2 > 0) { const pts = crackPts([40, -40], [-250, 135], 71, 14); g.save(); drawCrack(pts, 1 - (1 - c2) * (1 - c2), 1.1); const pts2 = crackPts([40, -40], [250, 120], 83, 12); drawCrack(pts2, Math.max(0, 1 - (1 - cl(c2 * 1.2 - 0.15)) ** 2), 1.0); g.restore(); }
-  g.restore();
-  if (!MUET) { pill('HOT', -170, -170 + 0, hot, '#FFB58A'); pill('FROZEN', 170, 190, fz, '#BFE3FF'); pill('①', 110, -140, ch, CREAM); pill('②', -130, 215, c2 > 0.2 ? 1 : 0, ORANGE);
-    const still = bump(t, T.still, 0.9); if (still > 0) { g.save(); g.globalAlpha = still; g.strokeStyle = '#BFE3FF'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(-290, 170); g.lineTo(-250, 170); g.moveTo(-270, 150); g.lineTo(-270, 190); g.stroke(); g.restore(); } }   // petit « + » d'ancrage : ça ne bouge pas
-  g.restore();
+  const a = ss(T.loupe, T.loupe + 0.3, t) * (1 - ss(T.loupeEnd, T.loupeEnd + 0.35, t)); if (a < 0.01) return;
+  const sc = 0.9 + 0.1 * sm(T.loupe, T.loupe + 0.45, t) + 0.12 * ss(T.loupeEnd, T.loupeEnd + 0.35, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540 + 3 * Math.sin(t * 1.3), 800 + 3 * Math.sin(t * 0.9)); g.scale(sc, sc);
+  rr(-490, -330, 980, 640, 48, 'rgba(14,22,33,0.96)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-490, -330, 980, 640, 48); g.stroke();
+  const hot = ss(T.hot, T.hot + 0.5, t), st = ss(T.stretch, T.stretch + 0.9, t), fz = ss(T.frozen, T.frozen + 0.35, t), ch = ss(T.chipN, T.chipN + 0.25, t), c2 = cl((t - T.crack2) / 0.7), open = 14 * ss(T.crack2 + 0.4, T.crack2 + 0.8, t);
+  const W = 400, Y0 = -150, Y1 = 0, Y2 = 210, over = 34 * st, jx = jolt(t, T.crack2, 6, 34, 6);
+  // vapeur au-dessus du verre (l'eau bouillante)
+  for (let i = 0; i < 10; i++) { const ph = (t * 0.6 + rnd(i + 5)) % 1; g.fillStyle = `rgba(255,255,255,${0.32 * hot * Math.sin(ph * Math.PI)})`; g.beginPath(); g.arc(-360 + i * 80 + Math.sin(ph * 5 + i) * 14, Y0 - 30 - ph * 120, 18 + ph * 26, 0, TAU); g.fill(); }
+  const half = (side) => {                       // une moitié de la dalle (side −1 gauche / +1 droite) ; s'écarte quand la fissure s'ouvre
+    g.save(); g.translate(side * open + jx, 0); g.beginPath(); g.rect(side < 0 ? -W - over - 10 : 0, Y0 - 20, W + over + 10, Y2 - Y0 + 40); g.clip();
+    rr(-W, Y1, 2 * W, Y2 - Y1, 10, '#5E87B0');                                                   // dessous : gelé
+    for (let i = 0; i < 10; i++) { const x = -W + 40 + i * 80, y = Y1 + 50 + rnd(i + 8) * 110; g.save(); g.translate(x, y); g.strokeStyle = `rgba(255,255,255,${0.25 + 0.15 * Math.sin(t * 2.1 + i * 1.7)})`; g.lineWidth = 4; for (let k = 0; k < 3; k++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, -14); g.lineTo(0, 14); g.stroke(); } g.restore(); }
+    rr(-W - over, Y0, 2 * (W + over), Y1 - Y0, 10, '#8FA9C2');                                   // dessus : froid au départ…
+    g.globalAlpha = a * hot; rr(-W - over, Y0, 2 * (W + over), Y1 - Y0, 10, lin(-W, 0, W, 0, [[0, '#E0552A'], [0.5, '#FF6B1A'], [1, '#E0552A']]));   // …puis bouillant
+    if (hot > 0.01) { const sx = ((t * 160) % 1000) - 500; g.fillStyle = lin(sx - 60, 0, sx + 60, 0, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,230,200,0.35)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(-W - over, Y0, 2 * (W + over), Y1 - Y0); }
+    g.globalAlpha = a; g.restore(); };
+  half(-1); half(1);
+  // flèches d'étirement aux deux bouts de la couche chaude
+  if (st > 0.01) for (const sgn of [-1, 1]) { const x0 = sgn * (W + over + 18); g.save(); g.globalAlpha = a * st; g.fillStyle = CREAM; g.beginPath(); g.moveTo(x0 + sgn * 50, (Y0 + Y1) / 2); g.lineTo(x0, (Y0 + Y1) / 2 - 30); g.lineTo(x0, (Y0 + Y1) / 2 + 30); g.closePath(); g.fill(); g.restore(); }
+  // l'éclat en haut au centre
+  if (ch > 0.01) { g.save(); g.globalAlpha = a * ch; g.fillStyle = '#0E1621'; g.beginPath(); g.moveTo(-22, Y0); g.lineTo(22, Y0); g.lineTo(0, Y0 + 34); g.closePath(); g.fill();
+    if (c2 <= 0) { const pl = 0.5 + 0.5 * Math.sin(t * 7); g.strokeStyle = `rgba(255,255,255,${0.6 + 0.4 * pl})`; g.lineWidth = 5; g.beginPath(); g.arc(0, Y0 + 8, 40 + 8 * pl, 0, TAU); g.stroke(); } g.restore(); }
+  // la fissure : de l'éclat jusqu'en bas, à travers les deux couches
+  if (c2 > 0) { const pts = crackPts([0, Y0 + 30], [10, Y2], 71, 12); g.save(); g.translate(jx, 0); drawCrack(pts, 1 - (1 - c2) * (1 - c2), 1.6); g.restore(); }
+  if (!MUET) {
+    txt('BOILING', 0, (Y0 + Y1) / 2 + 2, 66, CREAM, hot, 900); txt('FROZEN', 0, (Y1 + Y2) / 2 + 2, 66, '#E6F3FF', fz, 900);
+    txt('HOT WATER', 0, -262, 44, 'rgba(244,241,234,0.85)', hot * 0.9, 800);
+    if (ch > 0.01) { g.save(); g.globalAlpha = a * ch * (1 - ss(T.crack2 + 0.5, T.crack2 + 0.8, t)); pill('CHIP', 150, Y0 - 50, 1, CREAM); g.restore(); }
+    const ck = ss(T.crack2 + 0.3, T.crack2 + 0.6, t); if (ck > 0.01) pill('CRACK', 0, Y2 + 62, ck, '#FF8A8A');
+  }
   g.restore();
 }
 // ------------------------------------------------------------------ voiture 2 : le givre s'efface par le bas (souffle), puis le grattoir

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Resserre les pauses de voix.mp3 (silencedetect −32 dB, 0,22 s) et accélère ×1,08 : voix_montee.wav + reperes.json (début de chaque segment parlé).
-Prise v3 (gemini-2.5-flash-preview-tts, Kore, 33,5 s) : 16 segments parlés, la prise commence et finit par de la parole (bornes [0]+silences+[dur]).
+Prise v4 (gemini-2.5-flash-preview-tts, Kore, 26,1 s, 72 mots : milieu réduit à une phrase, h 15/11 19:25) : 17 segments parlés, la prise commence et finit par de la parole (bornes [0]+silences+[dur]).
 Usage : python3 montage.py [atempo]"""
 import subprocess, json, sys, re
 AT = float(sys.argv[1]) if len(sys.argv) > 1 else 1.08
@@ -8,8 +8,8 @@ dur = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","for
 out = subprocess.run(["ffmpeg","-v","info","-i","voix.mp3","-af","silencedetect=n=-32dB:d=0.22","-f","null","-"],capture_output=True,text=True).stderr
 st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", out)]
 en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", out)]
-labels = ["hot","watch","line","skin","move","pull","chip","new","cost","safe","start","minutes","scraper","nometal","nokettle","envoi"]
-LONG = {"line","skin","pull","new","safe","envoi"}   # début de phrase : pause un peu plus longue
+labels = ["hot","watch","line","boil","outside","frozen","chip","new","cost","safe","start","defrost","minutes","scraper","nometal","nokettle","envoi"]
+LONG = {"line","boil","chip","new","safe","envoi"}   # début de phrase : pause un peu plus longue
 bounds = [0.0] + [v for p in zip(st, en) for v in p] + [dur]
 segs = [(max(0, bounds[2*i] - 0.04), min(dur, bounds[2*i+1] + 0.04)) for i in range(len(bounds)//2)]
 segs = [s for s in segs if s[1] - s[0] > 0.12]   # silence de tête ou de queue = segment vide
