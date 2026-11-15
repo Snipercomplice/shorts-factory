@@ -55,3 +55,37 @@ pour le grattoir → recul pour la fiche. Respiration de caméra permanente (jam
 - v0 : coulée en « chenille » (segments de largeurs différentes) → polygone à largeur continue, gommé avec flou ; fissure en zigzag régulier → marche aléatoire lissée,
   halo sombre plus fort pour qu'elle se lise aussi sur le givre blanc ; bouilloire qui restait visible après sa sortie (vue pendant le glissement) → masquée ;
   pastille ② coupée par le bord de la loupe → déplacée ; vagues de chaleur trop présentes (« vers ») → plus discrètes, limitées au bas du pare-brise.
+
+## 5. Version 5 (15/11 soir) : paradoxe de l'habitude, ADAS, spray
+
+**Pourquoi.** h (19:25) : « le milieu est trop long pour quelque chose que les gens savent presque déjà, le schéma n'est pas clair au premier coup d'œil ».
+Les trois ouvertures A/B/C (`editorial/selection/2026-11-15_pare_brise_ouvertures_grille.md`) ont été rejetées par h (19:40-19:48) sur deux critiques
+collées, qui disent que la grille McKeaveney y était appliquée en surface (faux suspense A/B, réponse connue). Brief fusionné retenu par h :
+1. hook du **paradoxe de l'habitude** : « He's done this for years. So why did it crack today? » (2 matins sans casse, le 3e casse) ;
+2. mécanique précise sans fausse certitude : le verre intact peut survivre ; un éclat caché ou un gel plus profond concentre la tension sur un point ;
+3. **ADAS** à la place du carton prix en double : la fissure traverse la caméra derrière le rétroviseur, recalibrage, jusqu'à 1 500 $ ; puis 3 s de spray dégivrant + grattoir ;
+4. nettoyage 2D : bouilloire visible à 0,0 s, plus de bras-tuyau, vrai zoom caméra dans la tranche du verre (pas de loupe plaquée), plus de pastilles ① ②.
+Écartés : l'astuce du pare-soleil (non prouvée), tout chiffre inventé (« 49/50 », « 1 mm »).
+
+**Sources ajoutées (lues le 15/11 avant la voix).** AAA (how-to-deice) : l'eau chaude « can crack glass by causing thermal shock » ; dégivrant maison alcool
+isopropylique + eau, outils plastique, jamais de métal. Safelite (de-icing-a-windshield) : spray alcool + eau, pare-brise dégagé « in a matter of seconds » ;
+les ratios AAA et Safelite diffèrent, donc la voix ne dit aucun ratio. AAA (coût) : remplacement 250 à 1 500 $ et plus ; recalibration ADAS « hundreds or
+thousands », typique 360 $. Safelite : le dommage existant est le point faible où la tension se libère (concentration de contrainte, principe de Griffith).
+**Limite assumée** : la voix dit « up to fifteen hundred dollars » alors qu'AAA écrit « 1 500 $ et plus » : sous-estimation, pas surestimation ; à corriger
+en une prise (« And why fifteen hundred dollars? ») si h le demande.
+
+**Carte des boucles (methode_retention C1).** Q1 « pourquoi aujourd'hui ? » ouverte 1,7 s, fermée à la rupture dans la tranche (≈ 17,4 s, 61 %) ;
+Q2 « pourquoi 1 500 $ ? » ouverte 3,7 s, fermée au recalibrage (≈ 21 s, 74 %) ; puis le geste (spray, grattoir) et l'envoi. Silence de musique 0,45 s
+avant la rupture (C3). Écart assumé : S1 demande ≤ 3 s après la dernière fermeture ; ici 7 s (geste de remplacement + envoi), parce qu'un Reel
+« ne fais pas ça » sans le geste à la place a été jugé plat par les deux critiques.
+
+**Déroulé (voix 28,2 s, film 28,6 s, un plan).**
+
+| s | image | événements son |
+|---|---|---|
+| 0-1,9 | bouilloire déjà à l'image, coulée ; pastilles MON ✓, TUE ✓, le givre se referme entre deux matins | `pour` ×3, `splash`, `morning` ×2 (souffle + ✓) |
+| 1,9-4,6 | WED : éclat dans la flaque, **la fissure part** et court ; bouilloire qui sort ; pastille « UP TO $1,500? » sur la fissure | `chip`, `crack`, `run` ×2, `crack_end`, `kettle_out`, `price` |
+| 6,2-18,2 | zoom caméra jusque dans la tranche (dalle plein écran) : couche BOILING orange qui s'étire, couche FROZEN bleue immobile, ✓ intact ; encoche CHIP, pastille COLDER ; lignes de tension qui convergent sur la pointe de l'éclat ; **rupture** qui ouvre la dalle | `dive`, `hot`, `stretch`, `frozen`, `ok`, `notch`, `deep`, `focus` (gémissement), silence, `rip` |
+| 18,2-22,4 | recul : la fissure file jusqu'au module caméra derrière le rétroviseur, objectif orange ; CAMERA, NEW GLASS + RECALIBRATION, UP TO $1,500 | `out`, `camcrack`, `campill`, `recal`, `bill` |
+| 22,4-26 | glissement vers la voisine : spray (bouteille, brume), le givre fond en ellipse, un passage de grattoir plastique, ✓ NO HEAT SHOCK | `pan`, `spray`, `scrape`, `tick_ok` |
+| 26-28,6 | fiche HOT WATER CAN CRACK IT · DE-ICER SPRAY + PLASTIC SCRAPER ; envoi en sous-titre | `fiche` |
