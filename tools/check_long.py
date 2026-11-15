@@ -28,7 +28,8 @@ docs/chaine_fr/checkpoints_qualite_2026-11-01.md :
        relances, ≤ 12 ailleurs (`"="` = l'image d'avant continue, ses mots s'ajoutent) ;
   2.14 BLOQUANT : aucune première personne du narrateur hors citation « … », aucune formule de persona
        (« je suis », « en tant que », « mon expérience », « je te conseille ») ; tout conseil (il faut, évite, installe,
-       fais vérifier, ne jamais…) nomme une autorité dans la même phrase (ARS, Santé publique France, ADEME, fabricant…).
+       fais vérifier, ne jamais…) nomme une autorité dans la même phrase (ARS, Santé publique France, ADEME, fabricant…) ;
+       ATTENTION si une même autorité est dite plus de 3 fois dans un chapitre (effet « brochure », 15/11).
 Le contrôle des sources (1.3, 5.6) est dans tools/lint_sources.py."""
 import os
 import re
@@ -88,7 +89,7 @@ def main(ep_dir):
     total = max(e for _, e in tm.values())
     say = R()
     print(f"\n{s.get('id', os.path.basename(os.path.abspath(ep_dir)))} : texte long ({len(s['chapitres'])} chapitres, "
-          f"{sum(len(L.words(p['dit'])) for p in ph)} mots, {L.mmss(total)}{', minutage ESTIMÉ à 2,6 mots/s' if est else ''})")
+          f"{sum(len(L.words(p['dit'])) for p in ph)} mots, {L.mmss(total)}{(', minutage ESTIMÉ à ' + str(s.get('debit_cible', L.DEBIT)).replace('.', ',') + ' mots/s') if est else ''})")
 
     def ref(name, k):
         if not k:
@@ -305,6 +306,16 @@ def main(ep_dir):
                 say("ALERTE", "2.14", f"{p['key']} : conseil sans autorité nommée dans la phrase (« l'ARS conseille… ») : {p['dit'][:70]}"
                     + ("" if p.get("conseil") else "  [détecté ; si ce n'est pas un conseil, mettre \"conseil\": false]"))
     say("", "2.14", f"{n_conseils} conseil(s) repéré(s), chacun doit nommer son autorité")
+    # 2.14 bis (15/11, ép. 2) : une seule autorité répétée dans chaque phrase sonne « brochure » (juges 3/3 : « l'ADEME »
+    # ≈ 35 fois en 15 min). Annoncer la source une fois, ne pas attribuer les faits, varier (« l'agence », « le guide »).
+    for ch in s["chapitres"]:
+        cnt = {}
+        for p in (q for q in ph if q["key"].startswith(ch["id"] + "p")):
+            for m in aut_re.finditer(hors_citations(p["dit"])):
+                cnt[m.group(1).lower()] = cnt.get(m.group(1).lower(), 0) + 1
+        for a, k in cnt.items():
+            if k > 3:
+                say("ATTENTION", "2.14", f"{ch['id']} : « {a} » dit {k} fois (au plus 3 par chapitre) : la source une fois, puis « l'agence », « le guide »…")
 
     n = len(say.alerts)
     print(f"{n} ALERTE, {len(say.warns)} ATTENTION" + (" : bon pour la relecture de h (2.12)" if not n else ""))

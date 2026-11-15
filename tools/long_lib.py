@@ -73,8 +73,10 @@ def lines(script):
     return [{"key": p["key"], "text": p["dit"]} for p in phrases(script)]
 
 
-def estimate(script, debit=DEBIT):
-    """Minutage estimé (sans voix) : {key: (début, fin)}, avec les pauses du montage de la voix."""
+def estimate(script, debit=None):
+    """Minutage estimé (sans voix) : {key: (début, fin)}, avec les pauses du montage de la voix.
+    Débit : `debit_cible` du script s'il existe (ép. 2 : 3,0 mots/s, référence « Cheat codes » du 15/11), sinon DEBIT."""
+    debit = debit or script.get("debit_cible", DEBIT)
     t, out, prev = 0.0, {}, None
     for p in phrases(script):
         if prev is not None:

@@ -26,3 +26,6 @@ Choisir quoi raconter. [← index](INDEX.md)
 | [Ép. 1 FR monoxyde : plan](/mnt/project-files/episodes/fr_long_01_monoxyde/plan.md) | angle, 7 chapitres, 30 titres → 5, 3 miniatures (chaîne FR, 2/11) |
 | [Ép. 1 FR monoxyde : sources](/mnt/project-files/episodes/fr_long_01_monoxyde/sources.md) | 30 citations officielles lues mot pour mot (SpF, ARS, INRS, Service-Public, 2/11) |
 | [Ép. 1 FR monoxyde : texte à relire](/mnt/project-files/episodes/fr_long_01_monoxyde/texte_a_relire.md) | texte dit (≈ 14 min 30), contrôles et juges (2/11) |
+| [Ép. 2 FR appareils : plan](/mnt/project-files/episodes/fr_long_02_appareils/plan.md) | format liste (référence « Cheat codes »), 8 modules, deux règles, 30 titres → 5, 3 miniatures « un élément qui tranche », ce que les juges ont changé (15/11) |
+| [Ép. 2 FR appareils : sources](/mnt/project-files/episodes/fr_long_02_appareils/sources.md) | 34 citations (guide ADEME déc. 2024, ministère, grille EDF 1/8/2026) ; euros recalculés à 0,2001 €/kWh (15/11) |
+| [Ép. 2 FR appareils : texte à relire](/mnt/project-files/episodes/fr_long_02_appareils/texte_a_relire.md) | texte dit (≈ 14:40 à 3,0 mots/s), contrôles et juges (15/11) |
