@@ -12,4 +12,5 @@ Décider quoi faire et pourquoi, avant le moteur et après la publication (manda
 | [Gabarit de fiche d'expérience](../editorial/experiences/GABARIT.md) | à copier avant chaque publication |
 | [Gabarit de sélection](../editorial/selection/GABARIT.md) | ≥ 3 concepts comparés (première image, première phrase, tension, potentiel visuel, promesse) et spectateur sceptique, avant toute voix |
 | [Sélection du prochain Reel (15/11)](../editorial/selection/2026-11-15_prochain_reel.md) | premier passage : tapis d'hiver, écarté par h (« pas intéressant pour les 3/4 des gens ») |
+| [Sélection · eau chaude sur pare-brise gelé (15/11)](../editorial/selection/2026-11-15_pare_brise_eau_chaude.md) | 3 angles (conséquence en direct sans question, croyance renversée, deux pare-brise), critique sceptique, angle A retenu, faits relus, progression |
 | [Sélection du prochain Reel, 2e passage (15/11)](../editorial/selection/2026-11-15_prochain_reel_v2.md) | bonne surprise et largeur : phares « fantômes » retenus contre poignée de coffre, chauffage, clé au menton |
