@@ -1,6 +1,9 @@
 <!doctype html>
 <!-- Reel auto « pare-brise embué » (astuce de papa : la clim allumée, même en hiver, et le recyclage coupé) : DESSIN DE PRODUCTION (skill film-canvas).
-     Film dessiné au niveau final, calé sur la voix (voix/script.json, voix/poser.py). Voiture, raton et papa repris de essais/retro/film.html (même série).
+     VERSION GRILLE RÉTENTION (15/11, fil « Refaire la voix du Reel buée selon la grille rétention ») : même sujet, mêmes faits, même dessin ;
+     voix réécrite (voix_grille/script.json, posée par voix_grille/poser.py) : hook = souvenir sans réponse, croyance validée puis renversée (« right? »),
+     geste de papa à 72 % de la durée. Les plans sont réordonnés sur la voix : le geste (ex-P2) passe après le mécanisme, la coupe garde sa phase A seule.
+     Version précédente (voix 14/11, geste à 4 s) : git, Buee_voix_v3.mp4 ; voix/script.json et voix/poser.py. Voiture, raton et papa repris de essais/retro/film.html (même série).
      Faits : manuel Mazda CX-5 2020 « Windshield Defrosting and Defogging » (A/C = chauffage déshumidifié ; air extérieur imposé ; jamais en position froide),
      manuel Hyundai (le dégivrage allume l'A/C et l'air extérieur), manuel Kia (chauffage en recyclage prolongé : buée sur le pare-brise et les vitres).
      Rendu : node tools/rendu_html.mjs essais/buee/film.html sortie.mp4 --fps 30
@@ -10,13 +13,16 @@
 <script>
 const cv = document.getElementById('c'); let g = cv.getContext('2d');
 const TAU = Math.PI * 2;
-// P1 0-4,0 la buée gagne (face) · P2 4,0-9,2 tableau de bord, la patte de papa · P3 9,2-19,4 coupe · P4 19,4-28,0 la vitre se dégage + carton, puis l'appel au partage (h 14/11 13:13)
-const SS = [0, 4.0, 9.2, 19.4, 28.0];
+// P1 0-4,9 la buée gagne (face), « FOGGED UP. NOW WHAT? » · P2 4,9-8,6 tableau de bord : LA croyance (chauffage à fond, RECIRC allumé, « ✓? »)
+// P3 8,6-13,3 coupe, phase A seule (le souffle devient de l'eau sur la vitre froide) · P4 13,3-27,9 tableau de bord, un seul plan : le souffle piégé,
+// l'essuyage qui revient, la buée totale, puis la patte de papa à 22,95 s (RECIRC off, A/C on, chauffage gardé), la vitre se dégage · P5 27,9-31,6 face : dégagé, carton, partage
+const SS = [0, 4.9, 8.6, 13.3, 27.9, 31.6];
 window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = SS.slice(1, -1);
 // sous-titres (temps film), en bas ; pas sur l'accroche ni sur le carton final, déjà écrits à l'image
-const SUBS = [[4.3, 5.95, ['Turn recirculation off.']], [6.4, 8.95, ['Then turn the A/C on,', 'with warm air.']],
-  [9.5, 12.55, ['Fog is your breath, turning', 'to drops on cold glass.']], [13.0, 15.8, ["The A/C's cold coil", 'pulls that water out.']],
-  [16.2, 19.3, ['The heater warms that dry air,', 'and it drinks the fog.']], [23.3, 27.6, ['Now send this to someone whose', 'windshield is always foggy.']]];
+const SUBS = [[5.05, 6.2, ['Heat all the way up,']], [6.4, 7.95, ['recirculation on... right?']],
+  [8.6, 13.1, ['But that fog is your own breath,', 'turning into water on the cold glass.']], [13.4, 17.5, ['Recirculation traps that breath inside,', 'so every breath adds more.']],
+  [17.85, 22.45, ['And car manuals warn: heat on', 'recirculation can fog up the windshield.']], [22.95, 25.75, ["Dad's trick: recirc off,", 'and the A/C on.']],
+  [25.9, 27.75, ['Even with the heat up.']], [28.05, 31.0, ['Now send this to someone whose', 'windshield is always foggy.']]];
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -342,7 +348,8 @@ function dashPOV(t, o) {
       g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 10 * Math.sin(ph * 6 + i), y + 90); g.quadraticCurveTo(x - 8, y + 45, x + 8 * Math.sin(ph * 5 + i), y); g.stroke(); }
   }
   g.restore();
-  fogOn({ amt: o.fog, clear: o.clear, y0: 1060, y1: 200 }, glass, [-80, -200, 1240, 1270]);
+  fogOn({ amt: o.fog, clear: o.clear, y0: 1060, y1: 200, wipe: o.wipe || null }, glass, [-80, -200, 1240, 1270]);
+  if (o.breath > 0.01) { g.save(); g.clip(glass); g.translate(540, 1050); g.scale(3.2, 3.2); g.translate(-540, -1050); breath(t, 525, 1050, 0, o.breath); breath(t, 560, 1050, 0.5, 0.8 * o.breath); g.restore(); }   // le souffle du conducteur monte sur la vitre
   g.fillStyle = '#1C2027'; g.beginPath(); g.moveTo(-200, -200); g.lineTo(1280, -200); g.lineTo(1280, 200); g.quadraticCurveTo(540, 140, -200, 200); g.closePath(); g.fill();   // pavillon
   for (const sd of [-1, 1]) { g.fillStyle = '#20252C'; g.beginPath(); const X = sd < 0 ? -80 : 1160; g.moveTo(X, 180); g.lineTo(X + sd * -110, 200); g.lineTo(X + sd * -10, 1080); g.lineTo(X + sd * 60, 1080); g.closePath(); g.fill(); }   // montants
   rr(452, 168, 176, 22, 8, '#262B33'); rr(380, 186, 320, 96, 22, '#2B3038'); rr(392, 198, 296, 72, 16, lin(0, 198, 0, 270, [[0, '#9EA9B8'], [1, '#6B7685']]));   // rétroviseur
@@ -358,7 +365,10 @@ function dashPOV(t, o) {
   g.fillStyle = '#0D0F12'; g.beginPath(); g.arc(dx, dy + 5, 84, 0, TAU); g.fill();
   g.fillStyle = rad(dx - 20, dy - 25, 6, 90, [[0, '#4A505A'], [1, '#22262D']]); g.beginPath(); g.arc(dx, dy, 80, 0, TAU); g.fill();
   const pa = lerp(-1.25, 1.75, o.dial) - Math.PI / 2; g.strokeStyle = '#F4F1EA'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(dx + Math.cos(pa) * 26, dy + Math.sin(pa) * 26); g.lineTo(dx + Math.cos(pa) * 66, dy + Math.sin(pa) * 66); g.stroke();
+  if (o.ring > 0.01) { const [rx, ry] = BTN.rec; g.save(); g.globalAlpha = 0.85 * o.ring * (1 - o.ringU); g.strokeStyle = 'rgba(255,140,40,1)'; g.lineWidth = 10 - 6 * o.ringU; g.beginPath(); g.roundRect(rx - 100 - 70 * o.ringU, ry - 74 - 70 * o.ringU, 200 + 140 * o.ringU, 140 + 140 * o.ringU, 40 + 30 * o.ringU); g.stroke(); g.restore(); }   // anneau qui pulse autour de RECIRC
+  if (o.rpaw) { g.save(); g.translate(o.rpaw.x, o.rpaw.y); g.scale(1.9, 1.9); g.translate(-o.rpaw.x, -o.rpaw.y); paw(o.rpaw.x, o.rpaw.y, o.rpaw.from); g.restore(); }   // la patte du raton (le spectateur)
   if (o.paw) dadPaw(o.paw.x, o.paw.y, o.paw.from);
+  if (o.tick > 0.01) { const [rx, ry] = BTN.rec; const w = 1 + jolt(t, o.tickT, 0.25, 20, 6); g.save(); g.translate(rx + 110, ry - 150); g.rotate(0.15 * Math.sin(t * 9)); g.scale(w, w); txt('✓?', 0, 0, 84, '#7ED957', o.tick, 900); g.restore(); }   // « ✓? » qui vacille (la dernière pince)
   g.restore();
 }
 
@@ -374,16 +384,16 @@ function dropShape(x, y, r, a, col = '#BFE3FF') { if (a < 0.01 || r < 0.5) retur
 function section(t, k) {
   g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
   g.strokeStyle = 'rgba(255,255,255,0.04)'; g.lineWidth = 2; for (let x = 0; x < 1080; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y < 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
-  const zoom = lerp(1.06, 1, ss(0, 1.2, k)); g.save(); g.translate(540, 900); g.scale(zoom, zoom); g.translate(-540, -900);
+  const zoom = lerp(1.08, 0.97, ss(0, 4.7, k)); g.save(); g.translate(540, 900); g.scale(zoom, zoom); g.translate(-540, -900);
   // dehors, au-dessus de la vitre : le froid
   g.fillStyle = 'rgba(150,190,255,0.08)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(1080, 0); g.lineTo(1080, GY(1080) - 34); g.lineTo(0, GY(0) - 34); g.fill();
   for (let i = 0; i < 7; i++) { const x = 120 + i * 140, y = 200 + 60 * Math.sin(i * 1.7) + 10 * Math.sin(t * 1.5 + i); g.save(); g.translate(x, y); g.rotate(t * 0.3 + i); g.strokeStyle = 'rgba(200,225,255,0.35)'; g.lineWidth = 4; for (let j = 0; j < 3; j++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(-18, 0); g.lineTo(18, 0); g.stroke(); } g.restore(); }
   // la vitre
   g.fillStyle = 'rgba(190,225,255,0.30)'; g.beginPath(); g.moveTo(0, GY(0) - 34); g.lineTo(1080, GY(1080) - 34); g.lineTo(1080, GY(1080)); g.lineTo(0, GY(0)); g.fill();
   g.strokeStyle = '#DCEEFF'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, GY(0)); g.lineTo(1080, GY(1080)); g.stroke(); g.strokeStyle = 'rgba(220,238,255,0.5)'; g.beginPath(); g.moveTo(0, GY(0) - 34); g.lineTo(1080, GY(1080) - 34); g.stroke();
-  pill('COLD GLASS', 300, GY(300) - 110, ss(0.3, 0.7, k) * (1 - ss(3.0, 3.4, k)), '#BFE3FF');
+  pill('COLD GLASS', 300, GY(300) - 110, ss(0.3, 0.7, k) * (1 - ss(4.2, 4.6, k)), '#BFE3FF');
   // A : le souffle humide monte et se pose en gouttes sur la vitre
-  const cA = ss(0.1, 0.6, k) * (1 - ss(3.2, 3.8, k));
+  const cA = ss(0.1, 0.6, k) * (1 - ss(4.2, 4.7, k));
   if (cA > 0.01) { for (let i = 0; i < 5; i++) { g.fillStyle = `rgba(235,242,250,${0.16 * cA})`; g.beginPath(); g.ellipse(170 + 40 * Math.sin(i * 2 + t), 860 - i * 22, 120 - i * 12, 60 - i * 6, 0, 0, TAU); g.fill(); } pill('YOUR BREATH', 210, 960, cA, CREAM); }
   for (const d of DROPS) {
     const fly = cl((k - d.t) / 1.1);
@@ -393,9 +403,9 @@ function section(t, k) {
     g.save(); g.translate(d.x, d.y); g.rotate(Math.atan2(-130, 960)); g.translate(-d.x, -d.y); g.save(); g.translate(d.x, d.y); g.scale(1, -1); g.translate(-d.x, -d.y); dropShape(d.x, d.y, r, 0.9); g.restore(); g.restore();
     if (gone > 0 && gone < 1) { g.fillStyle = `rgba(255,220,180,${0.35 * Math.sin(Math.PI * gone)})`; for (let j = 0; j < 3; j++) { g.beginPath(); g.arc(d.x + 8 * Math.sin(j * 2 + d.x), d.y + 10 - 50 * gone - j * 14, 4, 0, TAU); g.fill(); } }   // la goutte repart en vapeur
   }
-  pill('FOG', 640, GY(640) + 100, ss(2.4, 2.8, k) * (1 - ss(3.3, 3.7, k)), '#BFE3FF');
+  pill('FOG', 640, GY(640) + 100, ss(2.6, 3.0, k) * (1 - ss(4.3, 4.7, k)), '#BFE3FF');
   // B et C : la gaine de clim
-  const cD = ss(3.4, 3.9, k);
+  const cD = 0;   // version grille : phase A seule ; la gaine (B/C) ne se dessine plus (code gardé)
   if (cD > 0.01) {
     g.save(); g.globalAlpha = cD;
     g.fillStyle = 'rgba(255,255,255,0.05)'; g.strokeStyle = 'rgba(244,241,234,0.85)'; g.lineWidth = 6; g.lineJoin = 'round';
@@ -440,31 +450,48 @@ function pill(s, x, y, a, col) { if (a < 0.01) return; g.save(); g.globalAlpha =
 function wipeAt(k) { const a = 2.2, b = 3.5; if (k < a) return null; const u = cl((k - a) / (b - a)); const ang = u * TAU * 1.6; return { x: 120 + 46 * Math.cos(ang), y: -205 + 26 * Math.sin(ang), u }; }
 function drawS(i, k, t) {
   g.setTransform(1, 0, 0, 1, 0, 0); noShadow(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-  if (i === 0) {                                       // P1 : de face, la buée gagne le pare-brise ; il essuie un rond, ça ne sert à rien
-    const grow = ss(0.0, 2.1, k), push = ss(1.8, 4.0, k), w = wipeAt(k);
+  if (i === 0) {                                       // P1 : de face, la buée gagne le pare-brise ; il essuie un rond, ça ne sert à rien ; il baisse les yeux vers le tableau de bord
+    const grow = ss(0.0, 2.1, k), push = ss(1.8, 4.9, k), w = wipeAt(k);
     const fogFn = () => { breath(t, 130, -150, 0, 1 - ss(1.6, 2.2, k)); breath(t, -140, -150, 0.4, 1 - ss(1.4, 2.0, k));
       if (w) paw(w.x + 8, w.y + 14, [70, -20]);
-      fogOn({ amt: lerp(0.32, 0.95, grow), wipe: w ? { x: 120, y: -200, r: 70 + 30 * w.u, a: 0.9 * ss(0, 0.25, w.u) * (1 - 0.5 * ss(0.95, 1, w.u)) * (1 - ss(3.6, 4.0, k) * 0.5) } : null }, WS(), [-350, -330, 700, 260]); };
-    frontShot(t, { z: lerp(1.42, 2.15, push), cxc: lerp(540, 600, push), cyc: lerp(1050, 960, push), cx: 540, cy: 1180, s: 1.08, belt: { mode: 'on' }, fogFn,
-      eyes: 'open', brow: 0.6 * ss(1.0, 2.0, k), mouth: k < 2.4 ? 'flat' : 'grit', ears: 0.4 * ss(1.0, 2.0, k), lookY: -4, lookX: k < 1.2 ? 0 : -6, noHands: !!w,
-      dad: { eyes: 'open', mouth: k > 1.2 ? 'smile' : 'flat', lookX: 10 * ss(0.6, 1.0, k), brow: 0.2, ears: 0.1 } });
-    const a = ss(0.05, 0.3, k) * (1 - ss(3.6, 3.95, k)); g.fillStyle = lin(0, 200, 0, 560, [[0, `rgba(14,22,33,${0.45 * a})`], [1, 'rgba(14,22,33,0)']]); g.fillRect(0, 200, 1080, 360); txt('Fogged up again?', 540, 330, 70, CREAM, a); txt('The fix: a button you save for summer.', 540, 420, 52, ORANGE, a);
-  } else if (i === 1) {                                // P2 : la patte de papa : RECIRC éteint, A/C allumé, molette au chaud ; l'air monte, la buée recule
-    const K = [[0, [1300, 1950]], [0.4, [1300, 1950]], [1.1, [300, 1395]], [2.4, [300, 1395]], [2.9, [540, 1395]], [3.4, [540, 1395]], [3.8, [600, 1580]], [4.35, [600, 1580]], [5.2, [1300, 1950]]];
-    let px = 1300, py = 1950; for (let j = 1; j < K.length; j++) if (k <= K[j][0]) { const u = ss(K[j - 1][0], K[j][0], k); px = lerp(K[j - 1][1][0], K[j][1][0], u); py = lerp(K[j - 1][1][1], K[j][1][1], u); break; }
-    const pRec = Math.sin(Math.PI * cl((k - 1.15) / 0.35)), pAc = Math.sin(Math.PI * cl((k - 2.95) / 0.35)), dial = ss(3.85, 4.35, k);
-    if (k > 3.8 && k < 4.4) { const a = lerp(-0.3, 0.9, dial); px = 540 + 70 * Math.cos(a - Math.PI / 2 + 1.2); py = 1620 + 70 * Math.sin(a - Math.PI / 2 + 1.2); }
-    dashPOV(t, { fog: 0.95, clear: 0.32 * ss(3.7, 5.2, k), rec: k < 1.3 ? 1 : 0, ac: k > 3.1 ? 1 : 0, pRec, pAc, dial, vent: ss(3.1, 3.7, k), warm: dial, zoom: lerp(1.0, 1.05, ss(0, 5.2, k)),
-      paw: px < 1250 ? { x: px, y: py - 18 * Math.max(pRec, pAc), from: [px + 520, py + 720] } : null });
-  } else if (i === 2) {                                // P3 : la coupe
+      fogOn({ amt: lerp(0.32, 0.95, grow), wipe: w ? { x: 120, y: -200, r: 70 + 30 * w.u, a: 0.9 * ss(0, 0.25, w.u) * (1 - 0.5 * ss(0.95, 1, w.u)) * (1 - ss(3.9, 4.6, k) * 0.6) } : null }, WS(), [-350, -330, 700, 260]); };
+    frontShot(t, { z: lerp(1.42 + 0.09 * ss(0, 1.9, k), 2.15, push), cxc: lerp(540, 600, push), cyc: lerp(1050, 960, push), cx: 540, cy: 1180, s: 1.08, belt: { mode: 'on' }, fogFn,
+      eyes: 'open', brow: 0.6 * ss(1.0, 2.0, k), mouth: k < 2.4 ? 'flat' : 'grit', ears: 0.4 * ss(1.0, 2.0, k), lookY: k < 4.2 ? -4 : 10, lookX: k < 1.2 ? 0 : -6, noHands: !!w,
+      dad: { eyes: 'open', mouth: 'flat', lookX: 10 * ss(0.6, 1.0, k), brow: 0.2, ears: 0.1 } });
+    const a = ss(0.05, 0.3, k) * (1 - ss(4.3, 4.7, k)); g.fillStyle = lin(0, 200, 0, 560, [[0, `rgba(14,22,33,${0.45 * a})`], [1, 'rgba(14,22,33,0)']]); g.fillRect(0, 200, 1080, 360); txt('FOGGED UP.', 540, 330, 74, CREAM, a, 900); txt('NOW WHAT?', 540, 425, 74, ORANGE, a, 900);
+  } else if (i === 1) {                                // P2 : LA croyance du spectateur : sa patte monte le chauffage à fond, allume RECIRC ; « ✓? » vacille sur « right? »
+    const K = [[0, [1250, 1950]], [0.15, [1250, 1950]], [0.55, [610, 1640]], [1.25, [610, 1640]], [1.45, [300, 1400]], [1.95, [300, 1400]], [2.5, [1250, 1950]]];
+    let px = 1250, py = 1950; for (let j = 1; j < K.length; j++) if (k <= K[j][0]) { const u = ss(K[j - 1][0], K[j][0], k); px = lerp(K[j - 1][1][0], K[j][1][0], u); py = lerp(K[j - 1][1][1], K[j][1][1], u); break; }
+    const dial = lerp(0.35, 1.0, ss(0.6, 1.2, k)), pRec = Math.sin(Math.PI * cl((k - 1.6) / 0.35));
+    if (k > 0.55 && k < 1.25) { const a = lerp(-0.9, 1.75, ss(0.6, 1.2, k)) - Math.PI / 2; px = 540 + 72 * Math.cos(a + 1.2); py = 1620 + 72 * Math.sin(a + 1.2); }
+    const tick = k > 2.6 ? ss(2.6, 2.75, k) : 0;
+    dashPOV(t, { fog: 0.95, clear: 0, rec: k > 1.75 ? 1 : 0, ac: 0, pRec, dial, vent: ss(0.9, 1.4, k), warm: dial, zoom: lerp(1.0, 1.04, ss(0, 3.7, k)),
+      rpaw: px < 1200 ? { x: px, y: py - 14 * pRec, from: [px + 420, py + 620] } : null, tick, tickT: SS[1] + 2.6 });
+  } else if (i === 2) {                                // P3 : la coupe, phase A : le souffle devient de l'eau sur la vitre froide
     section(t, k);
-  } else {                                              // P4 : de face : la buée s'efface du bas vers le haut ; il sourit, papa hoche la tête ; carton au centre
-    const pull = ss(0, 2.6, k), clr = ss(0.1, 2.3, k);
+  } else if (i === 3) {                                // P4 : un seul plan : le souffle piégé (anneau RECIRC), on essuie, ça revient, buée totale ; puis la patte de papa : RECIRC off, A/C on, chauffage gardé
+    const fog = lerp(0.95, 1.0, ss(0, 4.5, k));
+    const ringU = cl((k - 0.5) / 1.1), ring = k > 0.5 && k < 1.6 ? 1 : (k > 1.7 && k < 2.8 ? 1 : 0), ringU2 = k > 1.7 ? cl((k - 1.7) / 1.1) : ringU;
+    // essuyage du raton (k 2,5-4,0), le rond se rembue (k 4,5-9)
+    const wu = cl((k - 2.5) / 1.5), wipeA = 0.9 * ss(0, 0.2, wu) * (1 - ss(4.5, 9.0, k)), ang = wu * TAU * 1.5;
+    const wx = 520 + 120 * Math.cos(ang) * Math.sin(Math.PI * wu), wy = 560 + 70 * Math.sin(ang) * Math.sin(Math.PI * wu);
+    let rpaw = null; if (k > 2.0 && k < 4.6) { const inn = ss(2.0, 2.5, k) * (1 - ss(4.0, 4.6, k)); const px = lerp(1250, wx + 20, inn), py = lerp(1950, wy + 30, inn); rpaw = { x: px, y: py, from: [px + 420, py + 620] }; }
+    // papa : entre à k 9,65 (22,95 s), RECIRC off à k 11,15 (24,45 s), A/C on à k 12,05 (25,35 s), molette gardée au chaud k 13,0-13,4, sort
+    const K = [[9.65, [1300, 1950]], [10.9, [300, 1395]], [11.5, [300, 1395]], [11.9, [540, 1395]], [12.45, [540, 1395]], [13.0, [600, 1580]], [13.45, [600, 1580]], [14.3, [1300, 1950]]];
+    let px = 1300, py = 1950; if (k > 9.65) for (let j = 1; j < K.length; j++) if (k <= K[j][0]) { const u = ss(K[j - 1][0], K[j][0], k); px = lerp(K[j - 1][1][0], K[j][1][0], u); py = lerp(K[j - 1][1][1], K[j][1][1], u); break; }
+    const pRec = Math.sin(Math.PI * cl((k - 11.0) / 0.35)), pAc = Math.sin(Math.PI * cl((k - 11.9) / 0.35));
+    const rec = k < 11.15 ? 1 : 0, ac = k > 12.05 ? 1 : 0, clear = 0.48 * ss(12.3, 14.6, k);
+    dashPOV(t, { fog, clear, rec, ac, pRec, pAc, dial: 1.0, vent: 1, warm: 1, zoom: lerp(1.0, 1.06, ss(0, 14.6, k)),
+      breath: (1 - ss(11.0, 12.6, k)) * ss(0, 0.8, k), ring: ring * (k < 1.6 ? 1 : 1), ringU: k < 1.65 ? ringU : ringU2,
+      wipe: wipeA > 0.01 ? { x: 520, y: 560, r: 170, a: wipeA } : null, rpaw,
+      paw: px < 1250 ? { x: px, y: py - 18 * Math.max(pRec, pAc), from: [px + 520, py + 720] } : null });
+  } else {                                              // P5 : de face : la buée s'efface du bas vers le haut ; il sourit, papa hoche la tête ; carton au centre ; partage
+    const pull = ss(0, 2.6, k), clr = lerp(0.48, 1, ss(0.0, 2.2, k));
     const fogFn = () => fogOn({ amt: 0.95, clear: clr, y0: -92, y1: -300 }, WS(), [-350, -330, 700, 260]);
     frontShot(t, { z: lerp(1.75, 1.5, pull), cxc: lerp(600, 540, pull), cyc: lerp(920, 880, pull), cx: 540, cy: 1180, s: 1.08, belt: { mode: 'on' }, fogFn,
-      eyes: ((k > 3.4 && k < 3.52) || (k > 6.3 && k < 6.42)) ? 'closed' : 'open', mouth: clr > 0.6 ? 'smile' : 'flat', ears: -0.1, brow: 0.5 * (1 - ss(0.8, 1.6, k)), eyeW: 1 + 0.12 * ss(0.9, 1.4, k), lookX: (k > 1.4 && k < 2.6) || (k > 4.2 && k < 5.6) ? -10 : 0,
-      dad: { eyes: k > 1.9 && k < 2.9 ? 'closed' : 'open', mouth: 'smile', lookX: 10, ears: 0, headDy: 8 * Math.sin(Math.PI * cl((k - 1.9) / 0.4)) + 8 * Math.sin(Math.PI * cl((k - 2.4) / 0.4)) } });
-    const c0 = 0.6; if (k > c0) { const a = ss(c0, c0 + 0.4, k); g.fillStyle = `rgba(14,22,33,${0.78 * a})`; g.fillRect(0, 690, 1080, 250); txt('A/C on. Recirc off.', 540, 770, 64, CREAM, a); txt('Yes, even in winter.', 540, 860, 60, ORANGE, a); }
+      eyes: ((k > 2.9 && k < 3.02)) ? 'closed' : 'open', mouth: clr > 0.75 ? 'smile' : 'flat', ears: -0.1, brow: 0.5 * (1 - ss(0.6, 1.4, k)), eyeW: 1 + 0.12 * ss(0.7, 1.2, k), lookX: (k > 1.2 && k < 2.4) ? -10 : 0,
+      dad: { eyes: k > 1.5 && k < 2.5 ? 'closed' : 'open', mouth: 'smile', lookX: 10, ears: 0, headDy: 8 * Math.sin(Math.PI * cl((k - 1.5) / 0.4)) + 8 * Math.sin(Math.PI * cl((k - 2.0) / 0.4)) } });
+    const c0 = 0.5; if (k > c0) { const a = ss(c0, c0 + 0.4, k); g.fillStyle = `rgba(14,22,33,${0.78 * a})`; g.fillRect(0, 690, 1080, 250); txt('RECIRC OFF. A/C ON.', 540, 770, 64, CREAM, a); txt('Fog gone, even in winter.', 540, 860, 58, ORANGE, a); }
   }
 }
 window.draw = function (tf) {

@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- Reel auto « le bouchon du radiateur » (moteur qui fume : ne pas ouvrir le bouchon chaud) : DESSIN DE PRODUCTION (skill film-canvas).
+     Voix Kore posée telle quelle (voix/voix.mp3 à 0 s, voix/envoi/voix.mp3 avec « Now » à ENVOI_AT) ; repères = SUBS (horodatage Whisper).
+     Un lieu, une caméra : le compartiment moteur vu de face, capot levé, au bord d'une route au crépuscule. La transparence (rayons X) se fait EN PLACE,
+     sans coupe ; une seule coupe aller-retour vers le visage du raton (20,0-21,0 s). Univers commun : tools/univers_canvas.js (raton, papa, pattes, manches).
+     Faits : Nissan Juke 2025, Honda, Natrad (PREPRODUCTION.md §2).
+     Rendu : node tools/rendu_html.mjs essais/radiateur/film.html sortie.mp4 --fps 30   (?muet : sans sous-titres) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+const ENVOI_AT = 27.40;
+const SS = [0, 20.0, 21.0, 30.9];
+window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = [20.0, 21.0];
+const SUBS = [[0.05, 1.95, ["Steam's pouring out", 'of your engine.']], [2.0, 5.2, ['So you grab some water…', 'and reach for this cap.']],
+  [5.5, 6.95, ["It's just hot water, right?"]], [7.3, 9.6, ["But in there,", "it's hotter than boiling…"]], [9.85, 11.6, ["and it isn't even bubbling."]],
+  [11.85, 13.5, ['The cap holds it', 'under pressure.']], [13.7, 15.4, ["That's all that keeps it calm."]],
+  [15.75, 17.55, ['Crack it open,', 'the pressure drops…']], [17.75, 19.65, ['and it all boils at once.']], [20.0, 21.2, ['Right at your face.']],
+  [21.8, 23.7, ["Dad's trick: hands off."]], [24.05, 25.6, ['Wait till the hissing stops,']], [25.6, 27.25, ['then just read', 'the see-through tank.']],
+  [ENVOI_AT, ENVOI_AT + 3.15, ['Now send this to someone', 'who drives an old car.']]];
+
+// ------------------------------------------------------------------ repères de l'histoire
+const T_TOUCH = 4.8, T_XRAY = 7.4, T_SPRING = 11.9, T_TWIST = 15.85, T_DROP = 16.9, T_BOIL = 17.85, T_JET = 18.95, T_DAD = 21.9, T_OFF = 22.95, T_WAIT = 24.1, T_TANK = 25.7, T_CARD = 27.3;
+const CAP = [540, 640], NECK_TOP = 668, TANK = [180, 700, 900, 820], CORE = [230, 820, 850, 1330], RES = [905, 880, 140, 300];
+const COOL_HOT = '#FF5A1F', COOL_HOT2 = '#FFB347';
+
+// ------------------------------------------------------------------ décor fixe (coordonnées monde, caméra cam(z, cx, cy))
+function sky(t) {
+  g.fillStyle = lin(0, -400, 0, 900, [[0, '#2B3557'], [0.45, '#C9705A'], [0.75, '#F2A65E'], [1, '#F6C27A']]); g.fillRect(-500, -500, 2100, 1500);
+}
+function hood(t) {                                         // dessous du capot levé (isolant gris, nervures) + béquille
+  g.fillStyle = lin(0, 0, 0, 420, [[0, '#4A4F57'], [1, '#33373E']]);
+  g.beginPath(); g.moveTo(-200, -300); g.lineTo(1280, -300); g.lineTo(1160, 420); g.quadraticCurveTo(540, 470, -80, 420); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 10; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(40 + i * 170, -300); g.lineTo(60 + i * 160, 420); g.stroke(); }
+  g.strokeStyle = '#EDE6D6'; g.lineWidth = 26; g.beginPath(); g.moveTo(-80, 420); g.quadraticCurveTo(540, 470, 1160, 420); g.stroke();          // bord du capot (crème)
+  g.strokeStyle = '#8A9098'; g.lineWidth = 12; g.beginPath(); g.moveTo(120, 440); g.lineTo(200, 900); g.stroke();                              // béquille
+}
+function bay(t, x) {                                       // compartiment : moteur au fond, durites, ailes crème, phares, calandre ; x = transparence 0..1
+  g.fillStyle = lin(0, 450, 0, 1500, [[0, '#14171C'], [1, '#0A0C10']]); g.fillRect(-200, 440, 1480, 1200);
+  g.fillStyle = '#23272E'; rr(260, 470, 560, 210, 30, '#23272E');                                                                                // cache-moteur au fond
+  g.fillStyle = 'rgba(255,255,255,0.06)'; for (let i = 0; i < 4; i++) rr(300 + i * 130, 500, 90, 26, 10, 'rgba(255,255,255,0.06)');
+  g.strokeStyle = '#1B1E23'; g.lineWidth = 46; g.lineCap = 'round'; g.beginPath(); g.moveTo(860, 760); g.quadraticCurveTo(930, 620, 820, 560); g.stroke();   // durite haute
+  for (const sd of [-1, 1]) {                                                                                                                     // ailes + phares
+    const x0 = sd < 0 ? -200 : 1080;
+    g.fillStyle = lin(x0, 0, x0 + sd * -240, 0, [[0, '#BDB6A6'], [1, '#F2EDE2']]);
+    g.beginPath(); g.moveTo(sd < 0 ? -200 : 1280, 520); g.lineTo(sd < 0 ? 90 : 990, 560); g.lineTo(sd < 0 ? 130 : 950, 1500); g.lineTo(sd < 0 ? -200 : 1280, 1500); g.fill();
+  }
+  g.fillStyle = '#101317'; rr(120, 1340, 840, 200, 30, '#101317');                                                                               // traverse / calandre
+  g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 6; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(150, 1370 + i * 34); g.lineTo(930, 1370 + i * 34); g.stroke(); }
+  hazard(t);
+}
+function hazard(t) {                                       // feux de détresse : clignotants orange sur les ailes (1,3 Hz)
+  const on = Math.floor(t * 2.6) % 2 === 0 ? 1 : 0; if (!on) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const x of [40, 1040]) { g.fillStyle = rad(x, 1250, 0, 220, [[0, 'rgba(255,170,40,0.85)'], [0.25, 'rgba(255,150,30,0.35)'], [1, 'rgba(255,140,20,0)']]); g.beginPath(); g.arc(x, 1250, 220, 0, TAU); g.fill(); }
+  g.restore();
+}
+function radiator(t, x, o) {                               // radiateur vu de face ; x = 0 opaque … 1 rayons X
+  const [tx0, ty0, tx1, ty1] = TANK, [cx0, cy0, cx1, cy1] = CORE;
+  // faisceau de tubes (ailettes)
+  g.fillStyle = lin(cx0, 0, cx1, 0, [[0, '#3C424A'], [0.5, '#59606A'], [1, '#3C424A']]); g.fillRect(cx0, cy0, cx1 - cx0, cy1 - cy0);
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 3; for (let y = cy0 + 8; y < cy1; y += 12) { g.beginPath(); g.moveTo(cx0, y); g.lineTo(cx1, y); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 2; for (let xx = cx0 + 20; xx < cx1; xx += 40) { g.beginPath(); g.moveTo(xx, cy0); g.lineTo(xx, cy1); g.stroke(); }
+  rr(tx0, ty0, tx1 - tx0, ty1 - ty0, 26, '#1E2228');                                                                                             // boîte à eau du haut
+  g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(tx0 + 30, ty0 + 12, tx1 - tx0 - 60, 10);
+  rr(cx0 - 40, cy1 - 10, cx1 - cx0 + 80, 70, 20, '#1E2228');                                                                                     // boîte du bas
+  rr(CAP[0] - 46, NECK_TOP - 4, 92, ty0 - NECK_TOP + 20, 10, '#2A2F36');                                                                         // goulot
+  if (x > 0.001) xray(t, x, o);
+}
+function coolantLevel(t) { return curve([[0, 0], [T_DROP, 0], [T_DROP + 0.5, 0.15], [T_BOIL, 0.25], [T_JET, 1]], t); }
+function bubbles(t) { return ss(T_BOIL - 0.1, T_BOIL + 0.9, t); }
+function xray(t, x, o) {                                   // l'intérieur se dévoile sous une bande de balayage (x = position 0..1 de la bande)
+  const [tx0, ty0, tx1, ty1] = TANK, [cx0, cy0, cx1, cy1] = CORE, yb = lerp(NECK_TOP - 40, cy1 + 80, x);
+  g.save(); g.beginPath(); g.rect(-200, NECK_TOP - 40, 1480, yb - NECK_TOP + 40); g.clip();
+  g.fillStyle = 'rgba(8,14,26,0.82)'; g.fillRect(tx0, ty0, tx1 - tx0, cy1 + 60 - ty0); g.fillRect(CAP[0] - 46, NECK_TOP - 4, 92, ty0 - NECK_TOP + 4);
+  const sh = 0.5 + 0.5 * Math.sin(t * 3);                                    // le liquide brûlant : orange incandescent, presque immobile
+  const surf = lerp(NECK_TOP + 46, NECK_TOP + 18, coolantLevel(t)) + 2 * Math.sin(t * 5) * ss(T_SPRING + 2, T_SPRING + 3, t);
+  g.fillStyle = lin(0, surf, 0, cy1 + 60, [[0, COOL_HOT2], [0.25, COOL_HOT], [1, '#B8320E']]);
+  g.globalAlpha = 0.92; g.fillRect(CAP[0] - 40, surf, 80, ty0 - surf + 4); g.fillRect(tx0 + 12, ty0 + 12, tx1 - tx0 - 24, ty1 - ty0 - 20);
+  for (let k = 0; k < 26; k++) { const y = cy0 + 14 + k * ((cy1 - cy0 - 20) / 26); g.fillRect(cx0 + 10, y, cx1 - cx0 - 20, 7); }   // tubes pleins
+  g.fillRect(cx0 - 28, cy1, cx1 - cx0 + 56, 46); g.globalAlpha = 1;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(540, 900, 50, 600, [[0, `rgba(255,120,40,${0.18 + 0.05 * sh})`], [1, 'rgba(255,120,40,0)']]); g.fillRect(-200, 400, 1480, 1200); g.restore();
+  // ébullition éclair : bulles partout, du bas vers le haut
+  const b = bubbles(t);
+  if (b > 0) for (let i = 0; i < 260; i++) {
+    const r0 = rnd(i), x0 = lerp(cx0 + 10, cx1 - 10, rnd(i + 11)), sp = 300 + 500 * rnd(i + 23), age = (t - T_BOIL) * sp + rnd(i + 5) * 600;
+    let y = cy1 + 40 - (age % (cy1 - ty0 + 60)); const vis = rnd(i + 7) < b ? 1 : 0; if (!vis) continue;
+    g.strokeStyle = 'rgba(255,240,220,0.85)'; g.lineWidth = 2.5; g.beginPath(); g.arc(x0 + 6 * Math.sin(t * 9 + i), y, 3 + 9 * r0, 0, TAU); g.stroke();
+  }
+  g.restore();
+  if (x < 0.999) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(0, yb - 30, 0, yb + 6, [[0, 'rgba(120,200,255,0)'], [1, 'rgba(160,220,255,0.75)']]); g.fillRect(-200, yb - 30, 1480, 36); g.restore(); }
+}
+function capPiece(t, o) {                                  // le bouchon : vu de face ; en coupe pendant la démonstration (ressort, joint)
+  const lift = o.lift || 0, rot = o.rot || 0, cut = o.cut || 0;
+  g.save(); g.translate(CAP[0], CAP[1] - lift);
+  if (cut > 0.01) {                                        // coupe : ressort qui écrase le joint sur le goulot
+    const comp = 1 - 0.55 * (o.release || 0);
+    g.save(); g.globalAlpha = cut;
+    g.strokeStyle = '#C9CFD6'; g.lineWidth = 7; g.beginPath(); const top = -26, bot = top + 64 * comp + lift * 0.4;
+    for (let k = 0; k <= 40; k++) { const u = k / 40, y = lerp(top, bot, u); const xx = 26 * Math.sin(u * TAU * 4); k ? g.lineTo(xx, y) : g.moveTo(xx, y); } g.stroke();
+    rr(-40, bot, 80, 16, 6, '#2B2F35'); g.restore();
+  }
+  shadow(20, 'rgba(0,0,0,0.6)', 0, 8);
+  g.fillStyle = lin(0, -60, 0, 30, [[0, '#C9CFD6'], [1, '#6E767E']]);
+  g.globalAlpha = 1 - 0.65 * cut; g.beginPath(); g.ellipse(0, 0, 74, 34, 0, 0, TAU); g.fill();
+  g.fillStyle = lin(0, -70, 0, 0, [[0, '#E3E7EB'], [1, '#8E959D']]); g.beginPath(); g.ellipse(0, -14, 70, 26, 0, 0, TAU); g.fill(); noShadow();
+  g.save(); g.translate(0, -16); g.scale(1, 0.38); g.rotate(rot);                    // les deux oreilles du bouchon : on les voit tourner
+  g.fillStyle = '#5B636C'; rr(-80, -16, 160, 32, 12, '#5B636C'); g.restore();
+  g.globalAlpha = 1;
+  txt('⚠', 0, -18, 22, '#1A1C20', 0.0);
+  g.restore();
+}
+function thermo(t, a) {                                    // thermomètre posé à côté (lisible sans son) : le liquide dépasse la ligne BOIL
+  if (a < 0.01) return; const x = 112, y0 = 1180, y1 = 700, v = curve([[T_XRAY + 0.8, 0.35], [9.3, 0.84], [11.5, 0.88], [T_BOIL, 0.9], [T_JET, 0.62], [21, 0.5]], t), yb = lerp(y0, y1, 0.66);
+  g.save(); g.globalAlpha = a;
+  rr(x - 34, y1 - 40, 68, y0 - y1 + 110, 34, 'rgba(14,22,33,0.9)');
+  rr(x - 12, y1 - 20, 24, y0 - y1 + 40, 12, '#E8E4DA');
+  g.fillStyle = '#E8392E'; g.beginPath(); g.arc(x, y0 + 30, 26, 0, TAU); g.fill(); g.fillRect(x - 8, lerp(y0, y1, v), 16, y0 + 30 - lerp(y0, y1, v));
+  g.strokeStyle = '#FFB21A'; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 30, yb); g.lineTo(x + 30, yb); g.stroke();
+  g.restore();
+  const flash = ss(9.2, 9.4, t) * (0.6 + 0.4 * Math.sin(t * 12));
+  txt('BOIL', x + 92, yb, 40, '#FFB21A', a * (0.7 + 0.3 * flash), 900);
+}
+function steamPuffs(t, amount, src, spread = 1, dir = -1) {   // vapeur : bouffées douces qui montent et ondulent
+  if (amount < 0.01) return;
+  g.save();
+  for (let i = 0; i < 70; i++) {
+    const life = 2.4 + 1.6 * rnd(i + 3), ph = rnd(i) * life, age = (t + ph) % life, u = age / life;
+    const [sx, sy] = src[i % src.length];
+    const x = sx + (rnd(i + 9) - 0.5) * 60 * spread + Math.sin(t * 1.3 + i) * 40 * u + 160 * (rnd(i + 17) - 0.5) * u * spread;
+    const y = sy + dir * (40 + 520 * u) * (0.7 + 0.6 * rnd(i + 21));
+    const r = 30 + 150 * u * (0.6 + 0.8 * rnd(i + 31)), al = amount * 0.32 * Math.sin(Math.PI * u) * (0.6 + 0.4 * rnd(i + 41));
+    g.fillStyle = rad(x, y, 0, r, [[0, `rgba(240,240,236,${al})`], [1, 'rgba(240,240,236,0)']]); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+  g.restore();
+}
+function jet(t) {                                          // le jet brûlant qui sort du goulot vers le visage (la caméra)
+  const a = ss(T_JET - 0.05, T_JET + 0.12, t) * (1 - ss(19.85, 20.0, t)); if (a < 0.01) return;
+  const k = t - T_JET;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 160; i++) {
+    const u = ((k * 1.8 + rnd(i)) % 1), ang = -Math.PI / 2 + (rnd(i + 3) - 0.5) * 0.9, d = u * (500 + 700 * rnd(i + 5));
+    const x = CAP[0] + Math.cos(ang) * d, y = NECK_TOP - 10 + Math.sin(ang) * d, r = 4 + 22 * u;
+    g.fillStyle = `rgba(255,${180 + 60 * u},${120 + 120 * u},${a * (1 - u) * 0.9})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+  g.restore();
+  steamPuffs(t, 2.2 * a, [[CAP[0], NECK_TOP - 40]], 2.2);
+  g.save(); g.fillStyle = `rgba(255,248,240,${0.55 * a * ss(T_JET + 0.25, T_JET + 0.9, t)})`; g.fillRect(-200, -200, 1480, 2400); g.restore();   // le blanc envahit le cadre
+}
+function bottlePaw(t, at, s = 1) {                         // patte du raton qui tient une bouteille d'eau
+  const [x, y] = at;
+  sleeve([x - 260, y + 700], [x - 10, y + 90], HOOD);
+  g.save(); g.translate(x, y); g.rotate(-0.25); g.scale(s, s);
+  g.fillStyle = 'rgba(200,225,240,0.55)'; rr(-40, -150, 80, 230, 26, 'rgba(200,225,240,0.55)');
+  g.fillStyle = 'rgba(120,180,220,0.45)'; rr(-34, -60, 68, 134, 20, 'rgba(120,180,220,0.45)');
+  rr(-20, -180, 40, 36, 8, '#3A7BD5'); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(-24, -120, 8, 160);
+  g.restore();
+  handPaw(x - 6, y + 40, 2.0);
+}
+function capPaw(t, pos, twist) {                           // l'autre patte, sur le bouchon (vient d'en bas à droite)
+  sleeve([1380, pos[1] + 330], [pos[0] + 40, pos[1] + 50], HOOD);
+  g.save(); g.translate(pos[0], pos[1]); g.rotate(twist * 0.5); handPaw(0, 0, 2.3); g.restore();
+}
+function plaidSleeve(from, to) {
+  sleeve(from, to, '#9A4A3A');
+  g.save(); g.strokeStyle = 'rgba(40,20,15,0.45)'; g.lineWidth = 6; g.setLineDash([14, 24]);
+  for (const o of [-18, 0, 18]) { g.beginPath(); g.moveTo(from[0], from[1] + o); g.quadraticCurveTo((from[0] + to[0]) / 2, Math.max(from[1], to[1]) + 50 + o, to[0], to[1] + o); g.stroke(); }
+  g.restore();
+}
+function reservoir(t, hi) {                                // vase d'expansion translucide : MIN / MAX, niveau sous MIN
+  const [x, y, w, h] = RES;
+  g.fillStyle = 'rgba(235,232,220,0.55)'; rr(x - w / 2, y, w, h, 24, 'rgba(235,232,220,0.55)');
+  const lvl = y + h * 0.82;
+  g.fillStyle = 'rgba(80,200,140,0.75)'; rr(x - w / 2 + 8, lvl, w - 16, y + h - 8 - lvl, 16, 'rgba(80,200,140,0.75)');
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 4; g.beginPath(); g.roundRect(x - w / 2, y, w, h, 24); g.stroke();
+  rr(x - 34, y - 38, 68, 44, 10, '#2A2E34');
+  for (const [lab, f] of [['MAX', 0.28], ['MIN', 0.7]]) { const yy = y + h * f; g.strokeStyle = `rgba(30,30,30,${0.8})`; g.lineWidth = 5; g.beginPath(); g.moveTo(x - w / 2 + 6, yy); g.lineTo(x - 10, yy); g.stroke(); txt(lab, x + 30, yy, 26, lab === 'MIN' && hi > 0.5 ? ORANGE : '#1E2228', 1, 800); }
+  if (hi > 0.01) { g.save(); g.globalAlpha = hi; g.strokeStyle = ORANGE; g.lineWidth = 7; g.setLineDash([16, 12]); g.beginPath(); g.roundRect(x - w / 2 - 22, y - 60, w + 44, h + 84, 34); g.stroke(); g.restore(); }
+}
+
+// ------------------------------------------------------------------ plans
+function engineShot(t) {
+  // caméra : plan d'ensemble → rapproché sur le goulot (rayons X) → retour → rapproché sur le vase
+  const z = curve([[0, 1.28], [2.6, 1.0], [T_XRAY, 1.0], [10.6, 1.22], [T_SPRING, 1.38], [15.6, 1.38], [T_JET, 1.18], [20, 1.1], [21, 1.0], [T_TANK, 1.0], [T_TANK + 0.9, 1.45], [T_CARD, 1.45], [T_CARD + 0.6, 1.4]], t);
+  const cx = curve([[0, 540], [T_XRAY, 540], [10.6, 520], [T_SPRING, 540], [15.6, 540], [T_JET, 540], [T_TANK, 560], [T_TANK + 0.9, 840], [T_CARD, 840], [T_CARD + 0.6, 760]], t);
+  const cy = curve([[0, 860], [2.6, 960], [T_XRAY, 960], [10.6, 900], [T_SPRING, 820], [15.6, 820], [T_JET, 880], [21, 960], [T_TANK, 960], [T_TANK + 0.9, 1040], [T_CARD, 1040], [T_CARD + 0.6, 880]], t);
+  const shake = jolt(t, T_JET, 14, 50, 4) + jolt(t, T_TOUCH, 3, 60, 10);
+  g.save(); cam(z, cx + shake, cy);
+  sky(t); hood(t); bay(t);
+  const xr = t < 20 ? ss(T_XRAY, T_XRAY + 1.0, t) : 0;
+  radiator(t, xr, {});
+  reservoir(t, ss(T_TANK + 0.5, T_TANK + 0.8, t));
+  const twist = ss(T_TWIST, T_TWIST + 0.45, t), lift = 22 * ss(T_DROP - 0.4, T_DROP + 0.1, t) + (t > T_JET ? 26 * ss(T_JET, T_JET + 0.2, t) : 0);
+  capPiece(t, { rot: twist * 1.2, lift: t < 21 ? lift : 0, cut: t < 20 ? ss(T_SPRING - 0.2, T_SPRING + 0.4, t) * (1 - ss(T_JET, T_JET + 0.3, t)) : 0, release: ss(T_TWIST + 0.2, T_DROP + 0.4, t) });
+  // flèches de pression (le ressort pousse sur le liquide) puis elles disparaissent
+  const pa = ss(12.6, 12.9, t) * (1 - ss(T_DROP, T_DROP + 0.25, t));
+  if (pa > 0.01) for (const dx of [-56, 56]) { g.save(); g.globalAlpha = pa; g.fillStyle = ORANGE; g.translate(CAP[0] + dx * 1.6, NECK_TOP + 10 + 8 * Math.sin(t * 6)); g.beginPath(); g.moveTo(-16, -30); g.lineTo(16, -30); g.lineTo(16, 0); g.lineTo(30, 0); g.lineTo(0, 30); g.lineTo(-30, 0); g.lineTo(-16, 0); g.fill(); g.restore(); }
+  // vapeur ambiante (avant), coupée par la panique, qui retombe pendant l'attente
+  const steamAmt = t < 21 ? 1.5 - 0.9 * xr : curve([[21, 1.3], [T_WAIT, 1.0], [25.4, 0.12], [27, 0.05]], t);
+  steamPuffs(t, steamAmt, [[CAP[0], NECK_TOP - 30], [300, 700], [800, 700]], 1);
+  // la patte avec la bouteille (entre à 1,0 s), l'autre sur le bouchon
+  if (t < 21 || t < T_OFF) {
+    const bIn = ss(0.9, 1.9, t), bOut = ss(6.6, 7.3, t);
+    if (bOut < 0.99) bottlePaw(t, [lerp(-120, 250, bIn) - 300 * bOut, lerp(1500, 1060, bIn) + 500 * bOut]);
+    const reach = ss(3.7, T_TOUCH, t), recoil = t > T_JET ? ss(T_JET, T_JET + 0.18, t) : 0;
+    const cp = [lerp(900, CAP[0] + 40, reach) + 380 * recoil, lerp(1550, CAP[1] - 10, reach) + 700 * recoil + 6 * jolt(t, T_TOUCH, 1, 50, 8)];
+    if (t < 21) capPaw(t, cp, ss(T_TWIST, T_TWIST + 0.45, t));
+  }
+  if (t >= 21) {                                            // après la panique : la patte du raton revient vers le bouchon, papa l'arrête
+    const back = ss(21.1, 21.9, t) * (1 - ss(T_OFF, T_OFF + 0.4, t));
+    const rp = [lerp(1100, CAP[0] + 80, back), lerp(1700, CAP[1] + 30, back)];
+    if (back > 0.01) capPaw(t, rp, 0);
+    const dIn = ss(T_DAD, T_DAD + 0.5, t), dx = lerp(-260, CAP[0] - 70, dIn), dy = lerp(900, CAP[1] + 50, dIn);
+    const toTank = ss(T_TANK + 0.2, T_TANK + 0.9, t), tap = Math.max(0, Math.sin((t - 26.4) * 14)) * ss(26.3, 26.4, t) * (1 - ss(27.0, 27.1, t));
+    const hand = [lerp(dx, RES[0] - 120, toTank) + 12 * tap, lerp(dy, RES[1] + RES[3] * 0.7, toTank)];
+    plaidSleeve([-300, 1700], [hand[0] - 30, hand[1] + 30]); handPaw(hand[0], hand[1], 2.2);
+    if (dIn > 0 && toTank < 0.5) { g.save(); g.globalAlpha = ss(T_OFF - 0.1, T_OFF + 0.1, t) * (1 - ss(T_WAIT, T_WAIT + 0.3, t)); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.arc(CAP[0], CAP[1] - 10, 120, 0, TAU); g.moveTo(CAP[0] - 85, CAP[1] - 95); g.lineTo(CAP[0] + 85, CAP[1] + 75); g.stroke(); g.restore(); }
+  }
+  jet(t);
+  g.restore();
+  thermo(t, t < 20 ? ss(T_XRAY + 0.6, T_XRAY + 1.0, t) * (1 - ss(T_JET, T_JET + 0.4, t)) : 0);
+}
+function hookText(t) {
+  const a = ss(0, 0.03, t) * (1 - ss(6.8, 7.2, t)); if (a < 0.01) return;
+  g.save(); g.globalAlpha = a; rr(170, 110, 740, 150, 34, 'rgba(14,22,33,0.88)'); g.restore();
+  txt('OPEN THIS CAP?', 540, 186, 86, CREAM, a, 900);
+  g.save(); g.globalAlpha = a * (0.7 + 0.3 * Math.sin(t * 6)); g.strokeStyle = ORANGE; g.lineWidth = 10; g.lineCap = 'round';                 // flèche vers le bouchon
+  g.beginPath(); g.moveTo(540, 280); g.lineTo(540, 470); g.moveTo(505, 430); g.lineTo(540, 475); g.lineTo(575, 430); g.stroke(); g.restore();
+}
+function faceShot(t) {                                      // « Right at your face. » : le raton, yeux plissés, la vapeur lui arrive dessus
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#C9705A'], [0.5, '#7C4A4A'], [1, '#2A2230']]); g.fillRect(0, 0, 1080, 1920);
+  const k = t - 20.0;
+  g.save(); g.translate(540 + jolt(t, 20.0, 18, 40, 6), 1030); g.scale(2.7, 2.7); g.translate(-130, 175);
+  raccoon(t, { eyes: 'squeeze', ears: -0.4, mouth: 'grit', worry: 1, headDx: -8 * ss(20.0, 20.25, t), tilt: -0.08 * ss(20.0, 20.25, t) });
+  g.restore();
+  steamPuffs(t + 3, 1.8, [[540, 1650], [300, 1700], [800, 1700]], 2.5);
+  for (let i = 0; i < 40; i++) { const u = (k * 1.5 + rnd(i)) % 1; g.fillStyle = `rgba(255,220,190,${0.8 * (1 - u)})`; g.beginPath(); g.arc(200 + rnd(i + 2) * 700, 1700 - u * 1200, 5 + 8 * rnd(i + 4), 0, TAU); g.fill(); }
+}
+function card(t) {
+  const a = ss(T_CARD, T_CARD + 0.25, t); if (a < 0.01) return;
+  g.save(); g.globalAlpha = a; rr(100, 470, 880, 420, 40, 'rgba(14,22,33,0.92)'); g.restore();
+  txt('ENGINE STEAMING?', 540, 570, 74, CREAM, a, 900);
+  txt('HANDS OFF THE CAP.', 540, 680, 82, ORANGE, a, 900);
+  txt('Wait. Read the tank.', 540, 800, 58, CREAM, a * ss(T_CARD + 0.5, T_CARD + 0.8, t), 800);
+}
+
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  if (t >= 20.0 && t < 21.0) faceShot(t); else { engineShot(t); hookText(t); card(t); }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!MUET) for (const [a, b, l] of SUBS) caption(l, t, a, b);
+}
+window.draw = draw;
+</script></body></html>

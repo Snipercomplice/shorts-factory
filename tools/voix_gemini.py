@@ -12,7 +12,8 @@ est mauvaise (contrôle : tools/qa_voice.py puis écoute). Quota gratuit caprici
 """
 import base64, io, json, os, subprocess, sys, tempfile, urllib.request, wave
 
-VOICE, MODEL = "Kore", "gemini-3.8-flash-tts"
+# VOIX_MODELE=gemini-2.5-flash-preview-tts : repli quand le quota gratuit du jour (10 requêtes/modèle) est épuisé (14/11)
+VOICE, MODEL = "Kore", os.environ.get("VOIX_MODELE", "gemini-3.8-flash-tts")
 PROFILE = """# AUDIO PROFILE
 A warm, confident American narrator for a viral car-explainer YouTube Short.
 ## THE SCENE
