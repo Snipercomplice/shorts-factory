@@ -16,3 +16,4 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Répondre « ok #30 » (partage + fin « send it to someone »), fil « Rendre les épisodes partageables »
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
+- Portière gelée v5 (PR #212, /mnt/project-files/videos/portiere/v5/Portiere_v5_Instagram.mp4) : regarder la vidéo entière avec le son, puis écrire dans le fil « Réaliser le Reel portière gelée sur le bord de porte » le feu vert de publication et le créneau (test 1 Reel/jour).
