@@ -17,7 +17,7 @@
 const MUET = /muet/.test(location.search);
 // ------------------------------------------------------------------ temps (calés sur voix/voix_montee.wav, silencedetect −32 dB, 15/11)
 const T = { grab: 0.0, pull1: 1.0, regrip: 3.45, pull2: 4.3,                       // P1 « Car door frozen shut? You know the move: grab it… and pull. »
-  paw2: 5.2, pull3: 5.5, lean: 6.5, pull4: 7.6, check: 8.9,                      // P2 « Pull harder, lean back… it always pops open, right? »
+  paw2: 5.2, pull3: 5.5, lean: 6.5, pull4: 7.6, check: 8.45,                      // P2 « Pull harder, lean back… it always pops open, right? »
   seal: 9.96, loupe: 10.2, ice: 12.3, soak: 13.6, froze: 14.6, pull0: 14.0, panelOut: 16.4,   // P3 « But look at that rubber seal. Melted snow soaked it, then froze it to the frame overnight. »
   pullX: 16.6, lift: 18.0, tear: 19.0, snap: 20.15, loupeOut: 20.15,             //    « Force it, the manuals warn, and you rip that seal loose… »
   bend: 20.4, crack: 21.15, release: 21.4,                                       // P4 « or snap the handle clean off. »
@@ -56,14 +56,14 @@ function pullF(t) {                                          // effort de tracti
   return cl(d);
 }
 function doorDy(t) {                                         // dans la loupe : déplacement de la porte (coupe) le long de y (+ = tirée vers dehors)
-  return 40 * pullF(t) * ss(T.loupe, T.loupe + 0.3, t) + 6 * jolt(t, T.snap + 0.12, 1, 30, 6);
+  return (40 + 2 * Math.sin(t * 46)) * pullF(t) * ss(T.loupe, T.loupe + 0.3, t) + 6 * jolt(t, T.snap + 0.12, 1, 30, 6);
 }
 const doorAng = () => 0;
 const shake = t => 3 * jolt(t, T.pull1 + 0.25, 1, 40, 8) + 5 * jolt(t, T.pull2 + 0.22, 1, 40, 8) + 6 * jolt(t, T.pull3 + 0.22, 1, 38, 8) + 8 * jolt(t, T.pull4 + 0.2, 1, 36, 7) + 5 * jolt(t, T.pullX + 0.55, 1, 30, 6) + 6 * jolt(t, T.snap + 0.12, 1, 30, 6) + 4 * jolt(t, T.release + 0.25, 1, 34, 7);
 const pressF = t => Math.max(0, ss(T.push1, T.push1 + 0.08, t) * (1 - ss(T.push1 + 0.4, T.push1 + 0.8, t)), ss(T.push2, T.push2 + 0.08, t) * (1 - ss(T.push2 + 0.4, T.push2 + 0.8, t)), ss(T.push3, T.push3 + 0.08, t) * (1 - ss(T.push3 + 0.5, T.push3 + 0.9, t)));
 const pushJolt = t => 4 * jolt(t, T.push1 + 0.08, 1, 44, 9) + 5 * jolt(t, T.push2 + 0.08, 1, 44, 9) + 6 * jolt(t, T.push3 + 0.08, 1, 44, 9);
 const openF = t => ss(T.open, T.opened + 0.3, t);           // la porte s'ouvre vers nous : elle se raccourcit (pivot charnière à gauche) et grandit un peu
-const handleTilt = t => 0.13 * pullF(t) + 0.05 * ss(T.bend, T.bend + 0.3, t) + 0.03 * ss(T.crack, T.crack + 0.05, t) + 0.06 * ss(T.open - 0.1, T.open + 0.2, t);
+const handleTilt = t => (0.13 + 0.01 * Math.sin(t * 46)) * pullF(t) + 0.05 * ss(T.bend, T.bend + 0.3, t) + 0.03 * ss(T.crack, T.crack + 0.05, t) + 0.06 * ss(T.open - 0.1, T.open + 0.2, t);
 const iceStage = t => t < T.push1 ? 0 : t < T.push2 ? 1 : t < T.push3 ? 2 : 3;
 
 // ---- caméra (dans le plan)
@@ -230,7 +230,8 @@ function ratonArms(t) {
   const grip = (1 - 0.6 * (1 - ss(-0.05, 0.12, t))) * (1 - 0.6 * (ss(T.regrip, T.regrip + 0.12, t) - ss(T.regrip + 0.2, T.regrip + 0.35, t))) * (1 - rel);
   const hy = (HY[0] + HY[1]) / 2 + 26;
   const rg = ss(T.regrip, T.regrip + 0.12, t) - ss(T.regrip + 0.2, T.regrip + 0.35, t);   // elle lâche, remonte, reprend
-  const p1 = [HX[1] - 70 + 34 * f + 160 * rel - 20 * rg, hy + 30 * f + 220 * rel - 26 * rg], p2 = [HX[0] + 110 + 34 * f + 160 * rel, hy + 30 * f + 220 * rel];
+  const tr = 3 * Math.sin(t * 46) * Math.max(0, f - 0.5) * 2;                                 // tremblement de l'effort quand elle tire fort
+  const p1 = [HX[1] - 70 + 34 * f + 160 * rel - 20 * rg + tr, hy + 30 * f + 220 * rel - 26 * rg + tr * 0.6], p2 = [HX[0] + 110 + 34 * f + 160 * rel - tr, hy + 30 * f + 220 * rel + tr * 0.6];
   const in2 = ss(T.paw2 - 0.35, T.paw2, t);
   sleeve([p1[0] + 520 - 140 * f - 90 * lean, p1[1] + 980 - 60 * f - 220 * lean], p1, C.jacket, C.jacketL, false); gripPaw(p1[0], p1[1], grip);
   if (in2 > 0.01) { const to = [lerp(p2[0] + 200, p2[0], in2), lerp(p2[1] + 300, p2[1], in2)]; sleeve([to[0] + 380 - 130 * f - 90 * lean, to[1] + 1000 - 60 * f - 220 * lean], to, C.jacket, C.jacketL, false); gripPaw(to[0], to[1], grip * in2, -0.15); }

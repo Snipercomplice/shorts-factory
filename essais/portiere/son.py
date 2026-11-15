@@ -13,7 +13,7 @@ puis la porte qui s'ouvre et le vent qui entre.
 Sources hors dépôt (licence Mixkit Sound Effects lue le 12/11, `son/jasmin/preuves/`) : son/portiere/src/<id>.wav (téléchargés 15/11) ;
 musique son/essence/musique/292.mp3. Voix : voix/voix_montee.wav (voix.mp3 dont les pauses après « Dad's trick » sont ramenées à 0,38 s) à 0 s ;
 voix/envoi/voix.mp3 (2e phrase, à partir de 5,5 s) à 30,5 s. Repères (= film.html, T) : grab 0,0 · pull1 1,0 · regrip 3,45 · pull2 4,3 · paw2 5,2 ·
-pull3 5,5 · lean 6,5 · pull4 7,6 · ✓? 8,9 · coupe 9,7 · glace 12,3 · pull0 14,0 · pullX 16,6 · lift 18,0 · tear 19,0 · snap 20,15 · bend 20,4 ·
+pull3 5,5 · lean 6,5 · pull4 7,6 · ✓? 8,45 · coupe 9,7 · glace 12,3 · pull0 14,0 · pullX 16,6 · lift 18,0 · tear 19,0 · snap 20,15 · bend 20,4 ·
 crack 21,15 · visage 21,4 · papa 22,46 · away 23,6 · palm 24,9 · push1 25,15 · push2 27,0 · push3 28,4 · grip 29,3 · open 29,7 · carton 31,0.
 """
 import subprocess, sys
@@ -91,7 +91,7 @@ def main():
     poser(fx, hull, 6.5, 2.0, 3.0, -12, fo=0.3)
     poser(fx, hull, 7.6, 0.4, 1.8, -6, fo=0.3); poser(fx, rub, 7.7, 0.0, 1.0, -18, fo=0.3); poser(fx, slam, 7.65, 0.0, 0.5, -10, fo=0.2)
     # 4. le petit « ✓? » : une case cochée (1120), douce
-    poser(fx, norm(lire(f"{D}/1120.wav")), 8.9, 0.0, None, -14, fi=0.001)
+    poser(fx, norm(lire(f"{D}/1120.wav")), 8.45, 0.0, None, -14, fi=0.001)
     # 5. la coupe : traction douce (14,0) qui tient ; traction forte (16,6) : caoutchouc qui s'étire, craquement de coque, puis fente (19,0) et retour (20,15)
     poser(fx, rub, 14.0, 0.0, 0.9, -20, fo=0.3); poser(fx, crk, 14.05, 0.0, 0.7, -18, fo=0.3)
     poser(fx, rub, 16.6, 0.0, 1.6, -12, fo=0.4, vitesse=0.85); poser(fx, hull, 16.7, 0.4, 2.0, -11, fo=0.4)
@@ -122,7 +122,7 @@ def main():
     voixm = np.stack([vx, vx], 1) / 2 ** 0.5 / rms(vx[np.abs(vx) > 0.01]) * db(-15)
     mix = amb + fx + voixm
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
-    for nom, a0, a1 in [("0 s pas+clic", 0.0, 0.4), ("pull2 4,3", 4.3, 5.0), ("pull4 7,6", 7.6, 8.4), ("✓? 8,9", 8.9, 9.2), ("étire 16,6", 16.6, 18.0), ("fente 19,0", 19.0, 19.5), ("poignée fend 21,15", 21.15, 21.6), ("push2 27,0", 27.0, 27.8), ("push3 28,4", 28.4, 29.2), ("porte 29,7", 29.7, 30.8)]:
+    for nom, a0, a1 in [("0 s pas+clic", 0.0, 0.4), ("pull2 4,3", 4.3, 5.0), ("pull4 7,6", 7.6, 8.4), ("✓? 8,45", 8.9, 9.2), ("étire 16,6", 16.6, 18.0), ("fente 19,0", 19.0, 19.5), ("poignée fend 21,15", 21.15, 21.6), ("push2 27,0", 27.0, 27.8), ("push3 28,4", 28.4, 29.2), ("porte 29,7", 29.7, 30.8)]:
         i, j = int(a0 * SR), int(a1 * SR)
         print(f"  {nom:20s} bruitages {20 * np.log10(rms(fx[i:j]) / vref + 1e-9):6.1f} dB · ambiance+musique {20 * np.log10(rms(amb[i:j]) / vref + 1e-9):6.1f} dB")
     if jusqua:
