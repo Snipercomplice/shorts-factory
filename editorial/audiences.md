@@ -20,7 +20,8 @@ pneus, voyants, garage, tapis, siège enfant, long trajet. Saison actuelle : hiv
 noir, tirer la portière, chauffer au garage porte ouverte, « il reste de la gomme donc ça va »). La pince, seule à valider
 puis renverser une croyance de ce type, a fait ×40 la médiane.
 
-**Ce qui les fait réagir** (observation) : un danger réel qu'ils ont frôlé sans le savoir (pince) ; un objet qu'ils
+**Ce qui les fait réagir** (observation) : une **urgence** plus qu'un danger (h 15/11 : quelque chose tourne mal
+maintenant et va coûter : pince, filet de vidange arraché de l'ép. 29, 11 k vues) ; un risque qu'ils ont frôlé sans le savoir ; un objet qu'ils
 touchent tous les jours qui cache quelque chose ; l'envie d'aller vérifier tout de suite ou de demander « je suis le seul ? ».
 Ce qui ne les retient pas : l'utile sans doute (portière), le mécanisme expliqué sans enjeu, une réponse donnée dans le hook.
 
