@@ -5,6 +5,8 @@ Fil « Refaire le Reel test rétention au niveau de la dernière pince », 15/11
 `essais/radiateur/`, contre-exemples). Étalon de qualité : **la dernière pince** (`essais/demarrage/`). Sujet choisi par Claude seul.
 Ordre imposé par h : 3 images au niveau final côte à côte avec la batterie + ~10 s de son → **GO écrit de h** → film complet.
 
+> **État au 15/11 02:26 : dessin REFUSÉ trois fois** (moufle ; main tendue « pas beau » ; v4 nuit/patte/pastilles : « l'idée du sujet est bonne, la réalisation non, revoir la direction, ne pas recopier la pince mais s'inspirer de ce qu'un humain a aimé »). Cause : voiture de côté, petite patte, petite poignée ; le joint gelé n'apparaît que dans une coupe. **Repris dans un fil neuf** : un seul plan 2D plat sur le bord de porte (joint, glace, poignée gros), mécanisme visible dès 0 s. Voix (`voix/`), son (`son.py`), sources (§2) et fiche (§3) restent valables ; `film.html` = contre-exemple.
+
 ## 0. Les quatre forces de la batterie, appliquées ici (vérifiées avant la fiche)
 | Force | La dernière pince | La portière gelée |
 |---|---|---|
