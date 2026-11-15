@@ -192,6 +192,22 @@ function dropsOn(k, a) {                      // gros plan : les gouttes naissen
   for (const d of DROPS) { const gr = ss(d.t, d.t + 0.5, k); if (gr < 0.01) continue; const r = d.r * gr;
     g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(200,225,255,0.85)'; g.beginPath(); g.ellipse(d.x, d.y, r, r * 1.25, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.ellipse(d.x - r * 0.3, d.y - r * 0.4, r * 0.3, r * 0.4, 0, 0, TAU); g.fill(); g.restore(); }
 }
+function badge(n, x, y, t, t0, col, a = 1) {       // pastille numérotée qui rebondit à son apparition (la dernière pince)
+  const u = t - t0; if (u < 0 || a < 0.01) return; const sc = (1 + jolt(t, t0, 0.35, 22, 7)) * ss(0, 0.12, u);
+  g.save(); g.translate(x, y); g.scale(sc, sc); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(0, 0, 34, 0, TAU); g.fill(); g.strokeStyle = CREAM; g.lineWidth = 5; g.stroke(); g.restore();
+  txt(String(n), x, y + 2, 40 * sc, CREAM, a, 900);
+}
+function arrowHead(x, y, ang, sz, col) { g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = col; g.beginPath(); g.moveTo(sz, 0); g.lineTo(-sz * 0.7, sz * 0.7); g.lineTo(-sz * 0.3, 0); g.lineTo(-sz * 0.7, -sz * 0.7); g.closePath(); g.fill(); g.restore(); }
+function snowflake(x, y, r, a) { g.save(); g.globalAlpha = a; g.translate(x, y); g.strokeStyle = '#BFE3FF'; g.lineWidth = 5; g.lineCap = 'round'; for (let j = 0; j < 3; j++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.stroke(); for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * r * 0.55, 0); g.lineTo(sd * r * 0.8, -r * 0.3); g.moveTo(sd * r * 0.55, 0); g.lineTo(sd * r * 0.8, r * 0.3); g.stroke(); } } g.restore(); }
+function loopSchema(t, a) {                  // petit schéma : la boucle du recyclage en pointillés qui avancent (souffle → reprise → fente → vitre)
+  if (a < 0.01) return;
+  g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(255,170,90,0.9)'; g.lineWidth = 6; g.lineCap = 'round'; g.setLineDash([14, 18]); g.lineDashOffset = -t * 120;
+  g.beginPath(); g.moveTo(300, 980); g.quadraticCurveTo(700, 1250, 560, 1690); g.stroke();                       // vers la reprise
+  g.beginPath(); g.moveTo(560, 1690); g.quadraticCurveTo(300, 1500, 250, 1080); g.stroke();                       // dans la gaine, jusqu'à la fente
+  g.beginPath(); g.moveTo(250, 1080); g.quadraticCurveTo(260, 850, 330, 720); g.stroke();                         // ressort sur la vitre
+  g.setLineDash([]); arrowHead(640, 1470, 1.85, 16, 'rgba(255,170,90,0.95)'); arrowHead(262, 1300, -1.75, 16, 'rgba(255,170,90,0.95)'); arrowHead(330, 720, -1.1, 16, 'rgba(255,170,90,0.95)');
+  g.restore();
+}
 function cabin(t, o) {
   g.save(); g.translate(540, 960); g.scale(o.z, o.z); g.translate(-o.cx, -o.cy);
   const glass = GLASS();
@@ -204,6 +220,8 @@ function cabin(t, o) {
   fogOn({ amt: o.fog, clear: o.clear, y0: 1040, y1: 260, wipe: o.wipe || null }, glass, [-60, 180, 1200, 900]);
   g.save(); g.clip(glass); const through = o.fog * (1 - 0.9 * (o.clear || 0)); if (through > 0.02) lampGlows(g, 0.75 * through, 0.9); g.restore();
   dropsOn(o.dropK || 0, o.drops || 0);
+  if (o.drops > 0.01) {                       // gros plan : flocon sur la vitre froide, flèche du souffle vers les gouttes
+    snowflake(590, 430, 30, o.drops * ss(0.6, 1.0, o.dropK)); g.save(); g.globalAlpha = o.drops * ss(0.2, 0.6, o.dropK); g.strokeStyle = 'rgba(244,241,234,0.9)'; g.lineWidth = 6; g.setLineDash([12, 14]); g.beginPath(); g.moveTo(300, 900); g.quadraticCurveTo(330, 760, 420, 690); g.stroke(); g.setLineDash([]); g.restore(); arrowHead(420, 690, -0.7, 16, 'rgba(244,241,234,0.95)'); }
   // le souffle du conducteur qui monte vers la vitre
   if (o.breath > 0.01) { g.save(); g.clip(glass); g.translate(230, 1036); g.scale(1.7, 1.7); g.translate(-230, -1036); breath(t, 225, 1036, 0, 0.8 * o.breath); breath(t, 262, 1030, 0.5, 0.6 * o.breath); g.restore(); }
   // pavillon, montants, rétroviseur
@@ -229,7 +247,7 @@ function cabin(t, o) {
   g.fillStyle = rad(dx - 20, dy - 25, 6, 90, [[0, '#4A505A'], [1, '#22262D']]); g.beginPath(); g.arc(dx, dy, 80, 0, TAU); g.fill();
   const pa = lerp(-1.25, 1.75, o.dial) - Math.PI / 2; g.strokeStyle = '#F4F1EA'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(dx + Math.cos(pa) * 26, dy + Math.sin(pa) * 26); g.lineTo(dx + Math.cos(pa) * 66, dy + Math.sin(pa) * 66); g.stroke();
   g.restore();
-  recircLoop(t, o.loop || 0);
+  loopSchema(t, o.schema || 0); recircLoop(t, o.loop || 0);
   // les sièges et les deux nuques
   seat(135, 1520, 400, 600); seat(950, 1540, 380, 600);
   g.fillStyle = '#3B4048'; g.beginPath(); g.ellipse(135, 1470, 210, 75, 0, Math.PI, TAU); g.fill();       // épaules du raton
@@ -243,6 +261,7 @@ function cabin(t, o) {
     g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 14; g.beginPath(); g.moveTo(sx + 20, sy - 10); g.lineTo(ex + 14, ey - 16); g.lineTo(lerp(ex, px, 0.75) + 10, lerp(ey, py, 0.75) - 10); g.stroke(); g.restore();
     g.save(); g.translate(px, py); g.scale(1.9, 1.9); g.translate(-px, -py); paw(px, py, [lerp(ex, px, 0.75), lerp(ey, py, 0.75)]); g.restore(); }
   if (o.paw) dadPaw(o.paw.x, o.paw.y, o.paw.from);
+  if (o.badges) for (const [n, x, y, t0, col, a] of o.badges) badge(n, x, y, t, t0, col, a);
   if (o.tick > 0.01) { const [rx, ry] = CS(BTN.rec); const w = 1 + jolt(t, o.tickT, 0.25, 20, 6); g.save(); g.translate(rx + 110, ry - 150); g.rotate(0.15 * Math.sin(t * 9)); g.scale(w, w); txt('✓?', 0, 0, 84, '#7ED957', o.tick, 900); g.restore(); }
   g.restore();
   // vignette
@@ -292,6 +311,11 @@ window.draw = function (t) {
   if (t > 22.95 && t < 28.3) { const K = [[22.95, [1250, 1750]], [24.2, CS([300, 1330])], [24.8, CS([300, 1330])], [25.1, CS([540, 1330])], [25.7, CS([540, 1330])], [26.2, CS([610, 1520])], [26.7, CS([610, 1520])], [27.6, [1250, 1750]]];
     let px = 1250, py = 1750; for (let j = 1; j < K.length; j++) if (t <= K[j][0]) { const u = ss(K[j - 1][0], K[j][0], t); px = lerp(K[j - 1][1][0], K[j][1][0], u); py = lerp(K[j - 1][1][1], K[j][1][1], u); break; }
     if (px < 1200) o.paw = { x: px, y: py - 18 * Math.max(o.pRec, o.pAc), from: [px + 480, py + 640] }; }
+  // pastilles numérotées (pédagogie, h 15/11) : sa croyance 1-2 (s'effacent avec le « ✓? »), le geste de papa 1-2 (restent jusqu'au carton)
+  const dl = CS([540 + 80, 1530 - 90]), rb = CS([300 - 70, 1330 - 95]), ab = CS([540 + 70, 1330 - 95]);
+  o.badges = [[1, dl[0], dl[1], 5.6, ORANGE, 1 - ss(8.3, 8.6, t)], [2, rb[0], rb[1], 6.7, ORANGE, 1 - ss(8.3, 8.6, t)],
+              [1, rb[0], rb[1], 24.5, '#2FA866', 1 - ss(28.2, 28.5, t)], [2, ab[0], ab[1], 25.4, '#2FA866', 1 - ss(28.2, 28.5, t)]];
+  o.schema = ss(14.6, 15.2, t) * (1 - ss(22.9, 23.6, t)) * (1 - ss(15.8, 16.0, t) * (1 - ss(17.3, 17.6, t)));   // s'efface pendant l'essuyage
   cabin(t, o);
   // hook (texte en haut, sur le pavillon) et carton final (centré)
   const ha = ss(0.05, 0.3, t) * (1 - ss(4.3, 4.7, t)); if (ha > 0.01) { txt('FOGGED UP.', 540, 120, 74, CREAM, ha, 900); txt('NOW WHAT?', 540, 210, 74, ORANGE, ha, 900); }
