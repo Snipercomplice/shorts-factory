@@ -157,16 +157,12 @@ function button(id, label, led, ledCol, press, icon) {
   icon(x, y + 12 + d);
   txt(label, x, y + 100, 32, '#AEB4BC', 1, 700);
 }
-function headBack(x, y, r, o) {               // nuque vue de dos : tête ronde, oreilles, lumière des voyants sur le pelage
+function headBack(x, y, r, o) {               // nuque à contre-jour : silhouette sombre, liseré de lumière du tableau de bord sur le haut du crâne et les oreilles
   g.save(); g.translate(x, y + (o.dy || 0));
-  for (const sd of [-1, 1]) { g.fillStyle = FUR_D; g.beginPath(); g.ellipse(sd * r * 0.78, -r * 0.72, r * 0.3, r * 0.36, sd * 0.35, 0, TAU); g.fill(); g.fillStyle = '#4A4F57'; g.beginPath(); g.ellipse(sd * r * 0.78, -r * 0.7, r * 0.16, r * 0.22, sd * 0.35, 0, TAU); g.fill(); }
-  g.fillStyle = rad(0, r * 0.35, r * 0.2, r * 1.15, [[0, o.col || FUR], [1, o.colD || '#4E535B']]); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
-  g.strokeStyle = 'rgba(20,24,30,0.55)'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke();
-  // pelage : mèches sombres en haut du crâne, bande plus claire dans la nuque
-  g.strokeStyle = 'rgba(60,64,72,0.55)'; g.lineWidth = 5; g.lineCap = 'round'; for (let i = 0; i < 14; i++) { const a = -Math.PI / 2 + (i - 6.5) * 0.17; g.beginPath(); g.moveTo(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55); g.lineTo(Math.cos(a) * r * 0.9, Math.sin(a) * r * 0.9); g.stroke(); }
-  g.fillStyle = 'rgba(196,200,206,0.35)'; g.beginPath(); g.ellipse(0, r * 0.62, r * 0.6, r * 0.22, 0, 0, TAU); g.fill();
-  g.fillStyle = 'rgba(255,170,90,' + (0.12 * (o.glow || 1)) + ')'; g.beginPath(); g.ellipse(0, r * 0.5, r * 0.9, r * 0.5, 0, 0, TAU); g.fill();   // reflet orangé du tableau de bord, en bas
-  if (o.cap) { g.fillStyle = '#6B3A2A'; g.beginPath(); g.arc(0, -r * 0.1, r * 0.98, Math.PI, TAU); g.fill(); g.fillStyle = '#4F291D'; g.fillRect(-r, -r * 0.14, 2 * r, r * 0.16); }
+  for (const sd of [-1, 1]) { g.fillStyle = '#2A2E35'; g.beginPath(); g.ellipse(sd * r * 0.78, -r * 0.72, r * 0.3, r * 0.36, sd * 0.35, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,190,120,0.45)'; g.lineWidth = 4; g.beginPath(); g.ellipse(sd * r * 0.78, -r * 0.72, r * 0.3, r * 0.36, sd * 0.35, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  g.fillStyle = rad(0, r * 0.4, r * 0.1, r * 1.2, [[0, o.col || '#3B4048'], [1, o.colD || '#1E2228']]); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+  g.save(); g.clip(); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.clip(); g.strokeStyle = 'rgba(255,190,120,0.35)'; g.lineWidth = 7; g.beginPath(); g.arc(0, 6, r - 3, Math.PI * 1.08, Math.PI * 1.92); g.stroke(); g.restore();   // liseré chaud
+  if (o.cap) { g.fillStyle = '#5A3024'; g.beginPath(); g.arc(0, -r * 0.1, r * 0.98, Math.PI, TAU); g.fill(); g.fillStyle = '#3E2016'; g.fillRect(-r, -r * 0.14, 2 * r, r * 0.16); g.strokeStyle = 'rgba(255,190,120,0.3)'; g.lineWidth = 5; g.beginPath(); g.arc(0, -r * 0.1, r * 0.95, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
   g.restore();
 }
 function seat(x, y, w, h) { rr(x - w / 2, y, w, h, 60, lin(0, y, 0, y + h, [[0, '#2B3038'], [1, '#161A20']])); rr(x - w / 2 + 24, y + 24, w - 48, h, 44, 'rgba(255,255,255,0.03)'); }
@@ -181,7 +177,7 @@ function recircLoop(t, a) {                  // le souffle repart par la reprise
   for (let i = 0; i < 4; i++) { const u = ((t * 0.28) + i / 4) % 1; let x, y, al = a;
     if (u < 0.45) { const v = u / 0.45; x = lerp(300, 560, v) + 160 * Math.sin(Math.PI * v); y = lerp(1000, 1720, v); al *= ss(0, 0.1, v) * (1 - ss(0.85, 1, v)); }       // descend vers la reprise
     else if (u < 0.6) continue;                                                                                                                         // dans la gaine
-    else { const v = (u - 0.6) / 0.4; x = lerp(260, 380, v); y = lerp(1050, 700, v); al *= ss(0, 0.15, v) * (1 - ss(0.8, 1, v)); }                   // ressort par la fente
+    else { const v = (u - 0.6) / 0.4; x = lerp(345, 400, v); y = lerp(1050, 700, v); al *= ss(0, 0.15, v) * (1 - ss(0.8, 1, v)); }                   // ressort par la fente
     g.fillStyle = rad(x, y, 0, 46, [[0, `rgba(248,250,255,${0.45 * al})`], [0.6, `rgba(225,232,242,${0.22 * al})`], [1, 'rgba(180,195,215,0)']]); g.beginPath(); g.ellipse(x, y, 52, 34, 0, 0, TAU); g.fill(); }
   // la grille de reprise
   g.save(); g.globalAlpha = 0.9; rr(470, 1690, 180, 80, 14, '#111419'); g.strokeStyle = '#2B3038'; g.lineWidth = 4; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(484, 1704 + i * 13); g.lineTo(636, 1704 + i * 13); g.stroke(); } g.restore();
@@ -203,10 +199,23 @@ function loopSchema(t, a) {                  // petit schéma : la boucle du rec
   if (a < 0.01) return;
   g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(255,170,90,0.9)'; g.lineWidth = 6; g.lineCap = 'round'; g.setLineDash([14, 18]); g.lineDashOffset = -t * 120;
   g.beginPath(); g.moveTo(300, 980); g.quadraticCurveTo(700, 1250, 560, 1690); g.stroke();                       // vers la reprise
-  g.beginPath(); g.moveTo(560, 1690); g.quadraticCurveTo(300, 1500, 250, 1080); g.stroke();                       // dans la gaine, jusqu'à la fente
-  g.beginPath(); g.moveTo(250, 1080); g.quadraticCurveTo(260, 850, 330, 720); g.stroke();                         // ressort sur la vitre
-  g.setLineDash([]); arrowHead(640, 1470, 1.85, 16, 'rgba(255,170,90,0.95)'); arrowHead(262, 1300, -1.75, 16, 'rgba(255,170,90,0.95)'); arrowHead(330, 720, -1.1, 16, 'rgba(255,170,90,0.95)');
+  g.beginPath(); g.moveTo(560, 1690); g.quadraticCurveTo(360, 1480, 340, 1080); g.stroke();                       // dans la gaine, jusqu'à la fente
+  g.beginPath(); g.moveTo(340, 1080); g.quadraticCurveTo(350, 850, 400, 720); g.stroke();                         // ressort sur la vitre
+  g.setLineDash([]); arrowHead(640, 1470, 1.85, 16, 'rgba(255,170,90,0.95)'); arrowHead(352, 1300, -1.75, 16, 'rgba(255,170,90,0.95)'); arrowHead(400, 720, -1.1, 16, 'rgba(255,170,90,0.95)');
   g.restore();
+}
+function limb(px, py, from, kind) {           // un bras qui entre par le bord du cadre : épais, galbé, patte large ; papa = manche à carreaux et poignet
+  const dad = kind === 'dad'; const ex = lerp(from[0], px, 0.5) + (dad ? 0 : 30), ey = lerp(from[1], py, 0.5) + 40;
+  const wx = lerp(ex, px, 0.78), wy = lerp(ey, py, 0.78);
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  g.strokeStyle = dad ? '#6E2F24' : '#5F646C'; g.lineWidth = 128; g.beginPath(); g.moveTo(from[0], from[1]); g.quadraticCurveTo(ex, ey, wx, wy); g.stroke();   // ombre
+  g.strokeStyle = dad ? '#7A3528' : FUR_D; g.lineWidth = 112; g.beginPath(); g.moveTo(from[0], from[1]); g.quadraticCurveTo(ex, ey, wx, wy); g.stroke();
+  if (dad) { g.setLineDash([18, 26]); g.strokeStyle = 'rgba(25,10,10,0.35)'; g.lineWidth = 112; g.beginPath(); g.moveTo(from[0], from[1]); g.quadraticCurveTo(ex, ey, wx, wy); g.stroke(); g.setLineDash([]); }
+  g.strokeStyle = dad ? 'rgba(255,200,150,0.22)' : 'rgba(255,255,255,0.14)'; g.lineWidth = 14; g.beginPath(); g.moveTo(from[0] - 30, from[1] - 20); g.quadraticCurveTo(ex - 30, ey - 24, wx - 22, wy - 18); g.stroke();   // lumière du dessus
+  if (dad) { g.fillStyle = '#EADFC8'; g.beginPath(); g.arc(wx, wy, 62, 0, TAU); g.fill(); g.fillStyle = 'rgba(0,0,0,0.12)'; g.beginPath(); g.arc(wx + 10, wy + 12, 62, 0, TAU); g.fill(); }   // poignet de chemise
+  g.restore();
+  g.save(); g.translate(px, py); g.scale(2.5, 2.5); g.translate(-px, -py); paw(px, py, [lerp(wx, px, 0.3), lerp(wy, py, 0.3)]); g.restore();
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(px, py - 20, 4, 110, [[0, 'rgba(255,230,200,0.22)'], [1, 'rgba(255,230,200,0)']]); g.fillRect(px - 120, py - 140, 240, 240); g.restore();
 }
 function cabin(t, o) {
   g.save(); g.translate(540, 960); g.scale(o.z, o.z); g.translate(-o.cx, -o.cy);
@@ -242,7 +251,7 @@ function cabin(t, o) {
   button('def', 'DEFROST', 1, 'rgba(255,140,40,1)', 0, (x, y) => iconDef(x, y, 1.15, '#E8E4DA'));
   const [dx, dy] = DIAL;
   for (let i = 0; i < 40; i++) { const u = i / 39, a = lerp(-2.4, 2.4, u) - Math.PI / 2; g.strokeStyle = `rgb(${Math.round(lerp(70, 240, u))},${Math.round(lerp(150, 80, u))},${Math.round(lerp(255, 60, u))})`; g.lineWidth = 14; g.beginPath(); g.arc(dx, dy, 104, a, a + 0.13); g.stroke(); }
-  if (o.dial > 0.8) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(dx + 70, dy - 40, 5, 150, [[0, `rgba(255,90,40,${0.35 * (o.dial - 0.8) / 0.2})`], [1, 'rgba(0,0,0,0)']]); g.fillRect(dx - 160, dy - 200, 400, 360); g.restore(); }
+  if (o.dial > 0.8) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(dx + 70, dy - 40, 5, 150, [[0, `rgba(255,90,40,${0.16 * (o.dial - 0.8) / 0.2})`], [1, 'rgba(0,0,0,0)']]); g.fillRect(dx - 160, dy - 200, 400, 360); g.restore(); }
   g.fillStyle = '#0D0F12'; g.beginPath(); g.arc(dx, dy + 5, 84, 0, TAU); g.fill();
   g.fillStyle = rad(dx - 20, dy - 25, 6, 90, [[0, '#4A505A'], [1, '#22262D']]); g.beginPath(); g.arc(dx, dy, 80, 0, TAU); g.fill();
   const pa = lerp(-1.25, 1.75, o.dial) - Math.PI / 2; g.strokeStyle = '#F4F1EA'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(dx + Math.cos(pa) * 26, dy + Math.sin(pa) * 26); g.lineTo(dx + Math.cos(pa) * 66, dy + Math.sin(pa) * 66); g.stroke();
@@ -256,11 +265,8 @@ function cabin(t, o) {
   g.save(); g.setLineDash([16, 22]); g.strokeStyle = 'rgba(25,10,10,0.35)'; g.lineWidth = 60; g.beginPath(); g.ellipse(950, 1500, 150, 40, 0, Math.PI, TAU); g.stroke(); g.restore();
   headBack(950, 1335, 120, { dy: o.dadDy || 0, cap: true, col: '#9A9FA8', colD: '#62676F', glow: 0.7 });
   if (o.ring > 0.01) { const [rx, ry] = CS(BTN.rec); g.save(); g.translate(rx, ry); g.scale(0.82, 0.82); g.translate(-rx, -ry); g.save(); g.globalAlpha = 0.85 * o.ring * (1 - o.ringU); g.strokeStyle = 'rgba(255,140,40,1)'; g.lineWidth = 10 - 6 * o.ringU; g.beginPath(); g.roundRect(rx - 100 - 70 * o.ringU, ry - 74 - 70 * o.ringU, 200 + 140 * o.ringU, 140 + 140 * o.ringU, 40 + 30 * o.ringU); g.stroke(); g.restore(); g.restore(); }
-  if (o.rpaw) { const [sx, sy] = o.rpaw.from, px = o.rpaw.x, py = o.rpaw.y; const ex = lerp(sx, px, 0.48) + 90, ey = lerp(sy, py, 0.48) + 40;   // coude décalé vers l'extérieur
-    g.save(); g.lineCap = 'round'; g.strokeStyle = FUR_D; g.lineWidth = 92; g.beginPath(); g.moveTo(sx, sy); g.lineTo(ex, ey); g.stroke(); g.lineWidth = 72; g.beginPath(); g.moveTo(ex, ey); g.lineTo(lerp(ex, px, 0.8), lerp(ey, py, 0.8)); g.stroke();
-    g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 14; g.beginPath(); g.moveTo(sx + 20, sy - 10); g.lineTo(ex + 14, ey - 16); g.lineTo(lerp(ex, px, 0.75) + 10, lerp(ey, py, 0.75) - 10); g.stroke(); g.restore();
-    g.save(); g.translate(px, py); g.scale(1.9, 1.9); g.translate(-px, -py); paw(px, py, [lerp(ex, px, 0.75), lerp(ey, py, 0.75)]); g.restore(); }
-  if (o.paw) dadPaw(o.paw.x, o.paw.y, o.paw.from);
+  if (o.rpaw) limb(o.rpaw.x, o.rpaw.y, o.rpaw.from, 'raccoon');
+  if (o.paw) limb(o.paw.x, o.paw.y, o.paw.from, 'dad');
   if (o.badges) for (const [n, x, y, t0, col, a] of o.badges) badge(n, x, y, t, t0, col, a);
   if (o.tick > 0.01) { const [rx, ry] = CS(BTN.rec); const w = 1 + jolt(t, o.tickT, 0.25, 20, 6); g.save(); g.translate(rx + 110, ry - 150); g.rotate(0.15 * Math.sin(t * 9)); g.scale(w, w); txt('✓?', 0, 0, 84, '#7ED957', o.tick, 900); g.restore(); }
   g.restore();
@@ -277,9 +283,9 @@ window.draw = function (t) {
   g.setTransform(1, 0, 0, 1, 0, 0); noShadow(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
   const o = { z: 1, cx: 540, cy: 960, fog: 0.5, clear: 0, rec: 0, ac: 0, dial: 0.35, vent: 0, warm: 0, dry: 0, breath: 0, loop: 0, ring: 0, ringU: 0, tick: 0, tickT: 0, drops: 0, dropK: 0, headDy: 0, dadDy: 0 };
   // caméra : plan large, poussée sur la console (croyance), poussée sur la vitre (gouttes), retour, lente poussée (angoisse), recul final
-  o.z = curve([[0, 1.0], [1.9, 1.04], [4.9, 1.0], [5.6, 1.18], [8.0, 1.18], [8.6, 1.0], [9.6, 1.0], [11.0, 2.1], [12.3, 2.1], [13.3, 1.0], [17.8, 1.0], [21.3, 1.08], [22.9, 1.0]], t);
-  o.cx = curve([[0, 540], [4.9, 540], [5.6, 500], [8.0, 500], [8.6, 540], [9.6, 540], [11.0, 450], [12.3, 450], [13.3, 540]], t);
-  o.cy = curve([[0, 960], [4.9, 960], [5.6, 1180], [8.0, 1180], [8.6, 960], [9.6, 960], [11.0, 650], [12.3, 650], [13.3, 960], [17.8, 960], [21.3, 900], [22.9, 960]], t);
+  o.z = curve([[0, 1.0], [1.7, 1.02], [2.3, 1.6], [3.6, 1.6], [4.4, 1.0], [4.9, 1.0], [5.5, 1.75], [7.9, 1.75], [8.6, 1.0], [9.6, 1.0], [11.0, 2.1], [12.3, 2.1], [13.3, 1.0], [15.3, 1.0], [15.9, 1.6], [17.3, 1.6], [18.0, 1.0], [21.3, 1.08], [22.5, 1.08], [23.1, 1.7], [27.5, 1.7], [28.3, 1.0]], t);
+  o.cx = curve([[0, 540], [1.7, 540], [2.3, 380], [3.6, 380], [4.4, 540], [4.9, 540], [5.5, 470], [7.9, 470], [8.6, 540], [9.6, 540], [11.0, 450], [12.3, 450], [13.3, 540], [15.3, 540], [15.9, 380], [17.3, 380], [18.0, 540], [22.5, 540], [23.1, 560], [27.5, 560], [28.3, 540]], t);
+  o.cy = curve([[0, 960], [1.7, 960], [2.3, 640], [3.6, 640], [4.4, 960], [4.9, 960], [5.5, 1380], [7.9, 1380], [8.6, 960], [9.6, 960], [11.0, 650], [12.3, 650], [13.3, 960], [15.3, 960], [15.9, 640], [17.3, 640], [18.0, 960], [21.3, 900], [22.5, 900], [23.1, 1370], [27.5, 1370], [28.3, 960]], t);
   // la buée : monte dès 0 s, totale vers 20 s, recule dès 25,6 s
   o.fog = curve([[0, 0.3], [1.2, 0.55], [3.0, 0.86], [4.9, 0.92], [13.3, 0.95], [21.0, 1.0]], t);
   o.clear = curve([[25.5, 0], [27.9, 0.72], [29.6, 1.0]], t);
@@ -301,16 +307,16 @@ window.draw = function (t) {
   const w1 = wipeAt(t, 2.2, 340, 560), w2 = wipeAt(t, 15.8, 340, 560);
   const a1 = t > 2.2 ? 0.9 * ss(2.2, 2.6, t) * (1 - ss(3.8, 5.6, t)) : 0, a2 = t > 15.8 ? 0.9 * ss(15.8, 16.2, t) * (1 - ss(17.6, 21.5, t)) : 0;
   if (a1 > 0.01 || a2 > 0.01) o.wipe = { x: 340, y: 560, r: 185, a: Math.max(a1, a2) };
-  const w = w1 || w2; if (w) o.rpaw = { x: w.x, y: w.y, from: [120, 1440] };
+  const w = w1 || w2; if (w) o.rpaw = { x: w.x, y: w.y, from: [o.cx - 540 / o.z - 80, o.cy + 960 / o.z + 80] };
   // sa patte sur la console (5,0-7,4)
-  if (t > 5.0 && t < 7.6) { const K = [[5.0, [120, 1440]], [5.4, CS([612, 1540])], [6.15, CS([612, 1540])], [6.4, CS([300, 1335])], [6.9, CS([300, 1335])], [7.5, [120, 1440]]];
+  if (t > 5.0 && t < 7.6) { const E = [o.cx - 540 / o.z - 80, o.cy + 960 / o.z + 80]; const K = [[5.0, E], [5.4, CS([612, 1540])], [6.15, CS([612, 1540])], [6.4, CS([300, 1335])], [6.9, CS([300, 1335])], [7.5, E]];
     let px = 250, py = 1420; for (let j = 1; j < K.length; j++) if (t <= K[j][0]) { const u = ss(K[j - 1][0], K[j][0], t); px = lerp(K[j - 1][1][0], K[j][1][0], u); py = lerp(K[j - 1][1][1], K[j][1][1], u); break; }
     if (t > 5.4 && t < 6.15) { const a = lerp(-0.9, 1.75, ss(5.5, 6.1, t)) - Math.PI / 2; [px, py] = CS([540 + 72 * Math.cos(a + 1.2), 1530 + 72 * Math.sin(a + 1.2)]); }
-    if (t < 7.45) o.rpaw = { x: px, y: py - 14 * Math.sin(Math.PI * cl((t - 6.5) / 0.35)), from: [120, 1440] }; }
+    if (t < 7.45) o.rpaw = { x: px, y: py - 14 * Math.sin(Math.PI * cl((t - 6.5) / 0.35)), from: E }; }
   // papa : entre à 22,95, RECIRC off 24,45, A/C 25,35, molette gardée 26,45, sort
-  if (t > 22.95 && t < 28.3) { const K = [[22.95, [1250, 1750]], [24.2, CS([300, 1330])], [24.8, CS([300, 1330])], [25.1, CS([540, 1330])], [25.7, CS([540, 1330])], [26.2, CS([610, 1520])], [26.7, CS([610, 1520])], [27.6, [1250, 1750]]];
-    let px = 1250, py = 1750; for (let j = 1; j < K.length; j++) if (t <= K[j][0]) { const u = ss(K[j - 1][0], K[j][0], t); px = lerp(K[j - 1][1][0], K[j][1][0], u); py = lerp(K[j - 1][1][1], K[j][1][1], u); break; }
-    if (px < 1200) o.paw = { x: px, y: py - 18 * Math.max(o.pRec, o.pAc), from: [px + 480, py + 640] }; }
+  if (t > 22.95 && t < 28.3) { const E = [o.cx + 540 / o.z + 80, o.cy + 960 / o.z * 0.55]; const K = [[22.95, E], [24.2, CS([300, 1330])], [24.8, CS([300, 1330])], [25.1, CS([540, 1330])], [25.7, CS([540, 1330])], [26.2, CS([610, 1520])], [26.7, CS([610, 1520])], [27.6, E]];
+    let px = E[0], py = E[1]; for (let j = 1; j < K.length; j++) if (t <= K[j][0]) { const u = ss(K[j - 1][0], K[j][0], t); px = lerp(K[j - 1][1][0], K[j][1][0], u); py = lerp(K[j - 1][1][1], K[j][1][1], u); break; }
+    if (t < 27.55) o.paw = { x: px, y: py - 18 * Math.max(o.pRec, o.pAc), from: E }; }
   // pastilles numérotées (pédagogie, h 15/11) : sa croyance 1-2 (s'effacent avec le « ✓? »), le geste de papa 1-2 (restent jusqu'au carton)
   const dl = CS([540 + 80, 1530 - 90]), rb = CS([300 - 70, 1330 - 95]), ab = CS([540 + 70, 1330 - 95]);
   o.badges = [[1, dl[0], dl[1], 5.6, ORANGE, 1 - ss(8.3, 8.6, t)], [2, rb[0], rb[1], 6.7, ORANGE, 1 - ss(8.3, 8.6, t)],
