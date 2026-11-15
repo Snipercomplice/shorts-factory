@@ -154,7 +154,7 @@ function cracks(t) {
 // ------------------------------------------------------------------ la plongée : la tranche du verre (écran plein), apparaît quand la caméra entre dans l'éclat
 function slice(t) {
   const a = ss(T.dive0 + 0.35, T.dive1, t) * (1 - ss(T.out0, T.out0 + 0.35, t)); if (a < 0.01) return;
-  const zin = 1.9 - 0.4 * sm(T.dive0 + 0.35, T.dive1 + 0.2, t) + 0.9 * ss(T.out0, T.out0 + 0.35, t);    // la tranche arrive de près, se pose, repart vers la caméra
+  const zin = 1.9 - 0.4 * sm(T.dive0 + 0.35, T.dive1 + 0.2, t) + 0.12 * lerp(0, 1, cl((t - T.frozen) / (T.rip - T.frozen))) + 0.9 * ss(T.out0, T.out0 + 0.35, t);    // poussée lente continue jusqu'à la rupture ; la tranche arrive de près, se pose, repart vers la caméra
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = '#0E1621'; g.fillRect(0, 0, 1080, 1920);
   g.translate(540 + 3 * Math.sin(t * 1.3), 860 + 3 * Math.sin(t * 0.9)); g.scale(zin, zin);
   const hot = ss(T.hot, T.hot + 0.5, t), st = ss(T.stretch, T.stretch + 0.9, t), fz = ss(T.frozen, T.frozen + 0.35, t), ok = bump(t, T.ok, 1.2), nt = ss(T.notch, T.notch + 0.3, t), deep = ss(T.deep, T.deep + 0.5, t), fo = ss(T.focus, T.focus + 0.7, t), rip = cl((t - T.rip) / 0.6);
@@ -211,8 +211,8 @@ function fiche(t) {
   const a = ss(T.fiche, T.fiche + 0.3, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * sm(T.fiche, T.fiche + 0.45, t) + 0.03 * cl((t - T.fiche) / (T.end - T.fiche));
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 560); g.scale(sc, sc);
   rr(-480, -200, 960, 400, 44, 'rgba(14,22,33,0.94)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, -200, 960, 400, 44); g.stroke();
-  txt('HOT WATER CAN CRACK IT', 0, -90, 64, CREAM, 1, 900); g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-380, -20); g.lineTo(380, -20); g.stroke();
-  txt('DE-ICER SPRAY + PLASTIC SCRAPER', 0, 70, 56, ORANGE, 1, 900);
+  txt('HOT WATER CAN CRACK IT', 0, -100, 64, CREAM, 1, 900); g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-380, -30); g.lineTo(380, -30); g.stroke();
+  txt('DE-ICER SPRAY', 0, 50, 60, ORANGE, 1, 900); txt('+ PLASTIC SCRAPER', 0, 130, 60, ORANGE, 1, 900);
   g.restore();
 }
 function dayPill(t) { if (MUET || t > T.kOut + 0.3) return; const k = morning(t), lab = ['MON ✓', 'TUE ✓', 'WED'][k], a = ss(MORN[k][0], MORN[k][0] + 0.12, t) * (1 - ss(T.kOut, T.kOut + 0.3, t)); const [x, y] = toScreen(-200, -430);

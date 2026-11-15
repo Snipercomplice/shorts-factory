@@ -4,7 +4,7 @@
 Même appel que essais/moustique/lecture_aveugle.py ; avis de lecture, pas un oracle (leçon A10)."""
 import base64, json, os, sys, urllib.request
 MODELS = os.environ.get("JUGE_MODELES", "gemini-3.6-flash,gemini-3.5-flash,gemini-3-flash-preview,gemini-3.8-flash,gemini-2.5-flash").split(",")
-PROMPT = """You are watching 24 frames, in reading order, from a 29-second vertical animated car video. You have NO script, NO sound, NO on-screen text.
+PROMPT = """You are watching 24 frames, in reading order, from a 28-second vertical animated car video. You have NO script, NO sound, NO on-screen text.
 Answer in JSON only:
 {"story": "what happens, in order, in 3-6 sentences",
  "problem": "what is wrong with the car shown, if you can tell",
