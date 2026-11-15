@@ -9,7 +9,7 @@ Mécanismes : numéros de `../mecanismes.md`. Comparer toujours **au même âge*
 | [en_ep45_frozendoor](en_ep45_frozendoor.md) · portière gelée | 15/11 04:17 / 22:17 | croyance renversée · 1 11 | « Car door frozen shut? You know the move… » | > 56 %, > 2 400 touchés (H+3) | ≈ H+9 : 2,6 k vues, ≈ 45 %, abandon 30,1 %, partages 0,1 % | **échec** : sujet sans doute réel, 0 s illisible |
 | [en_ep46_garagewarmup](en_ep46_garagewarmup.md) · garage V2 | 15/11 14:55 / 08:55 | croyance renversée · 1 5 8 9 15 | « Garage door wide open… so it's safe… right? » | > 56 %, > 2 400 (H+3) ; enreg. > 1 %, partages > 0,5 % (H+24) | à relever 17:55 | — |
 | [en_ep49_hotwater](en_ep49_hotwater.md) · eau chaude sur pare-brise | en attente de h (v5) | paradoxe de l'habitude · 4 8 11 12 13 14 15 | « He's done this for years. So why did it crack today? » | > 56 %, > 2 400 (H+3) ; partages et enreg. > 0,5 % (H+24) | — | — |
-| [en_ep50_beltlock](en_ep50_beltlock.md) · ceinture qui se bloque | en attente de h | mécanisme-découverte (recette « first click ») · 16 6 17 11 | « You grab your seatbelt, pull it across… and it stops dead. » | abandon < 3 s ≤ 25 % ; ≥ 45 % regardé et durée moy. ≥ 20 s (H+24) ; partages et enreg. ≥ 0,5 % | — | — |
+| [en_ep50_beltlock](en_ep50_beltlock.md) · ceinture qui se bloque | **refusé par h** 15/11 22:47 | mécanisme-découverte (recette « first click ») · 16 6 17 11 | « You grab your seatbelt, pull it across… and it stops dead. » | (non testées) | — | « horrible… nulle et trop connue » : le mécanisme de la ceinture est déjà deviné, pas de découverte ; la recette exige d'abord une belle idée |
 | [en_ep47_tireage](en_ep47_tireage.md) · âge des pneus | 15/11 16:45 / 10:45 | défi A/B · 2 3 10 11 15 | « Which of these tires is seven years older? » | > 56 %, > 2 400 (H+3) ; enreg. > 0,5 %, partages ≥ 1 ‰ | à relever 19:45 | — |
 
 ## Ce que le tableau dit à ce jour (15/11, n = 2 mesurés)
@@ -44,6 +44,7 @@ yeux), garage (CO lent et invisible), portière (conséquence faible), poignée 
 urgence) pèse plus que la structure du hook. **Limite** : n = 3 ; d'autres facteurs jouent (pince : saison, plan neuf ; ép. 29 : procédé satisfaisant à regarder).
 
 ## Refusés par h avant publication (contre-exemples)
+- Ceinture qui se bloque (`essais/ceinture/`, en_ep50_beltlock, 15/11 22:47, test de la recette « first click ») : « oulah horrible abandonne. tout part d'une belle idée. celle-là est nulle et trop connue » : mécanisme déjà deviné par le spectateur, la structure ne sauve pas le sujet.
 - Phares fantômes (sujet, 15/11 18:08) : « le sujet est nul, il ne crée pas du tout d'urgence ».
 - Pédale coincée (`essais/pedale/`, 15/11 00:42) : urgence rare non vécue, 11 plans hachés, scénario en liste de « pas ça ».
 - Phares fantômes (`essais/phares_fantomes/`, 15/11 18:08, premier Reel en autonomie) : « le sujet est nul, il ne crée pas d'urgence » ; doublon de l'ép. 21 (2 113 vues) non vu.
