@@ -1,0 +1,419 @@
+<!doctype html>
+<!-- Reel auto « la portière gelée » : DESSIN DE PRODUCTION v5 (skill film-canvas), fil « Réaliser le Reel portière gelée sur le bord de porte », 15/11/2026, Fable 5.1.
+     Remplace film.html (contre-exemple refusé trois fois : voiture de côté en plan large, patte et poignée petites, joint visible seulement dans une coupe séparée).
+     UN SEUL PLAN : la portière avant vue de côté, À PLAT (aucune perspective), de très près : bas de la vitre givrée, grosse poignée, et le jour de
+     porte avec sa croûte de glace bleu-blanc qui brille, la nuit sous la lampe du porche. La caméra avance et recule dans ce plan, jamais de coupe.
+     Pédagogie (h 15/11 : « petits schémas, numéros ») : une LOUPE ronde s'ouvre sur le jour de porte pendant « look at that rubber seal » et montre
+     la coupe (porte, joint caoutchouc, glace, montant) ; dedans, le joint s'étire quand on tire. Un petit schéma en 3 cases (neige → eau → glace)
+     pendant la phrase qui l'explique. Pastilles « ✓? », ① PUSH ② PULL. Voix Kore (voix/voix_montee.wav à 0 s, voix/envoi/voix.mp3 à 30,5 s).
+     Faits : manuels Honda 2019-2020, Subaru Legacy 2002 (forcer abîme ou décolle le joint), AAA Club Alliance 02/12/2025 (pousser puis tirer casse la glace ; forcer peut casser la poignée).
+     Rendu : node tools/rendu_html.mjs essais/portiere/film2.html sortie.mp4 --fps 30   (?muet : sans sous-titres)
+     Images : node tools/rendu_html.mjs essais/portiere/film2.html x --frames 0.3,17.2,28.6 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+// ------------------------------------------------------------------ temps (calés sur voix/voix_montee.wav, silencedetect −32 dB, 15/11)
+const T = { grab: 0.0, pull1: 1.0, regrip: 3.45, pull2: 4.3,                       // P1 « Car door frozen shut? You know the move: grab it… and pull. »
+  paw2: 5.2, pull3: 5.5, lean: 6.5, pull4: 7.6, check: 8.45,                      // P2 « Pull harder, lean back… it always pops open, right? »
+  seal: 9.96, loupe: 10.2, ice: 12.3, soak: 13.6, froze: 14.6, pull0: 14.0, panelOut: 16.4,   // P3 « But look at that rubber seal. Melted snow soaked it, then froze it to the frame overnight. »
+  pullX: 16.6, lift: 18.0, tear: 19.0, snap: 20.15, loupeOut: 20.15,             //    « Force it, the manuals warn, and you rip that seal loose… »
+  bend: 20.4, crack: 21.15, release: 21.4,                                       // P4 « or snap the handle clean off. »
+  dad: 22.46, nono: 23.6, palm: 24.9, push1: 25.15, push2: 27.0, push3: 28.4,    // P5 « Dad's trick: don't pull. Push. Palm flat, push the door in… hear the ice crack? »
+  grip: 29.3, open: 29.7, light: 29.95, opened: 30.6,                            //    « Now pull. »
+  carton: 31.0, end: 33.0 };
+const ENVOI_AT = 30.5;
+window.DUR = T.end; window.SHOTS = [0, T.paw2, T.seal, T.bend, T.dad, T.open, T.end]; window.COUPES = [];
+const SUBS = [[0.22, 1.9, ['Car door frozen shut?']], [2.13, 4.6, ['You know the move:', 'grab it… and pull.']],
+  [5.33, 7.25, ['Pull harder, lean back…']], [7.5, 9.25, ['it always pops open, right?']],
+  [9.96, 11.85, ['But look at that rubber seal.']], [12.24, 15.95, ['Melted snow soaked it, then froze it', 'to the frame overnight.']],
+  [16.5, 20.1, ['Force it, the manuals warn,', 'and you rip that seal loose…']], [20.27, 21.9, ['or snap the handle clean off.']],
+  [22.46, 23.2, ["Dad's trick:"]], [23.55, 24.5, ["don't pull."]], [24.87, 25.5, ['Push.']], [25.86, 27.9, ['Palm flat,', 'push the door in…']], [28.34, 29.3, ['hear the ice crack?']], [29.78, 30.4, ['Now pull.']],
+  [ENVOI_AT + 0.1, ENVOI_AT + 2.4, ['Now send this to someone', 'who parks outside.']]];
+
+// ------------------------------------------------------------------ monde (vue de côté, à plat) : avant de la voiture à GAUCHE. Bord arrière de la porte x = 0.
+const GAPW = 24, PIL = [GAPW, 150], BELT = -300, WINTOP = -1100, SILL = 720, HINGEX = -1250;
+const HX = [-430, -120], HY = [-94, -26], LOCK = [-62, -60];     // poignée : barre, et barillet de serrure derrière elle
+const C = { paint: '#EFE8D8', paintD: '#C9BFA9', paintL: '#FBF7EE', rub: '#17191E', rubL: '#3A3F48', glass: '#1B2A40', glassL: '#3A5272',
+  iceA: '#EEFBFF', iceB: '#8FD6F2', iceC: '#3FA6D6', pil: '#0F1319', pilL: '#2B323D', snow: '#F2F6FA',
+  core: '#E2DAC8', rim: '#FBF8F0', rimD: '#B8AE98', jacket: '#4A607B', jacketL: '#6E86A3', plaid: '#8E3F34', plaidL: '#B5604F', fur: '#6E737C', pad: '#3A3E45' };
+const SKIN = 24, THK = 150, GAP = 56, SEAL_Y = [-120, -40], LIP = [44, -80], HINGE = [-1150, 0];   // coupe (dans la loupe) : mêmes unités que l'essai vue de dessus
+let camZ = 1;
+
+// ---- états animés
+function pullF(t) {                                          // effort de traction 0..1 (pattes, manches, barre, secousses, poussière)
+  let d = 0;
+  d += 0.5 * ss(T.pull1, T.pull1 + 0.25, t) * (1 - 0.7 * ss(T.pull1 + 0.6, T.pull1 + 1.0, t));
+  d += 0.7 * ss(T.pull2, T.pull2 + 0.22, t) * (1 - 0.8 * ss(T.pull2 + 0.5, T.pull2 + 0.9, t));
+  d += 0.7 * ss(T.pull3, T.pull3 + 0.22, t) * (1 - 0.3 * ss(T.pull3 + 0.6, T.pull3 + 1.0, t)) * (1 - ss(8.3, 9.3, t));
+  d += 0.3 * ss(T.lean, T.lean + 0.6, t) * (1 - ss(8.3, 9.3, t));
+  d += 0.35 * ss(T.pull4, T.pull4 + 0.2, t) * (1 - ss(8.3, 9.3, t));
+  d += 0.3 * ss(T.pull0, T.pull0 + 0.4, t) * (1 - ss(T.pull0 + 1.0, T.pull0 + 1.5, t));
+  d += 1.0 * ss(T.pullX, T.pullX + 0.55, t) * (1 - ss(T.snap, T.snap + 0.12, t));
+  d += 0.8 * ss(T.bend, T.bend + 0.3, t) * (1 - ss(T.release, T.release + 0.25, t));
+  return cl(d);
+}
+function doorDy(t) {                                         // dans la loupe : déplacement de la porte (coupe) le long de y (+ = tirée vers dehors)
+  return (40 + 2 * Math.sin(t * 46)) * pullF(t) * ss(T.loupe, T.loupe + 0.3, t) + 6 * jolt(t, T.snap + 0.12, 1, 30, 6);
+}
+const doorAng = () => 0;
+const shake = t => 3 * jolt(t, T.pull1 + 0.25, 1, 40, 8) + 5 * jolt(t, T.pull2 + 0.22, 1, 40, 8) + 6 * jolt(t, T.pull3 + 0.22, 1, 38, 8) + 8 * jolt(t, T.pull4 + 0.2, 1, 36, 7) + 5 * jolt(t, T.pullX + 0.55, 1, 30, 6) + 6 * jolt(t, T.snap + 0.12, 1, 30, 6) + 4 * jolt(t, T.release + 0.25, 1, 34, 7);
+const pressF = t => Math.max(0, ss(T.push1, T.push1 + 0.08, t) * (1 - ss(T.push1 + 0.4, T.push1 + 0.8, t)), ss(T.push2, T.push2 + 0.08, t) * (1 - ss(T.push2 + 0.4, T.push2 + 0.8, t)), ss(T.push3, T.push3 + 0.08, t) * (1 - ss(T.push3 + 0.5, T.push3 + 0.9, t)));
+const pushJolt = t => 4 * jolt(t, T.push1 + 0.08, 1, 44, 9) + 5 * jolt(t, T.push2 + 0.08, 1, 44, 9) + 6 * jolt(t, T.push3 + 0.08, 1, 44, 9);
+const openF = t => ss(T.open, T.opened + 0.3, t);           // la porte s'ouvre vers nous : elle se raccourcit (pivot charnière à gauche) et grandit un peu
+const handleTilt = t => (0.13 + 0.01 * Math.sin(t * 46)) * pullF(t) + 0.05 * ss(T.bend, T.bend + 0.3, t) + 0.03 * ss(T.crack, T.crack + 0.05, t) + 0.06 * ss(T.open - 0.1, T.open + 0.2, t);
+const iceStage = t => t < T.push1 ? 0 : t < T.push2 ? 1 : t < T.push3 ? 2 : 3;
+
+// ---- caméra (dans le plan)
+function camAt(t) {
+  const K = [[0, 2.0, -200, -80], [5.0, 2.08, -205, -80], [5.9, 1.5, -230, -60], [9.6, 1.5, -230, -60], [10.4, 2.0, -70, -60], [20.1, 2.0, -70, -60],
+    [20.6, 2.3, -250, -60], [22.3, 2.3, -250, -60], [23.2, 1.6, -200, -10], [29.5, 1.6, -200, -10], [30.7, 1.05, -300, -60], [33, 1.05, -300, -60]];
+  let z = K[0][1], cx = K[0][2], cy = K[0][3];
+  for (let i = 1; i < K.length; i++) { const u = ss(K[i - 1][0], K[i][0], t); z = lerp(z, K[i][1], u); cx = lerp(cx, K[i][2], u); cy = lerp(cy, K[i][3], u); }
+  cy += 2 * jolt(t, T.pull4 + 0.2, 1, 30, 8) + 3 * jolt(t, T.push3 + 0.08, 1, 36, 9);
+  return [z, cx, cy];
+}
+
+// ---- décor fixe : montant, porte arrière, sol, lampe
+function porchLight() {                                      // lampe chaude du porche en haut à gauche ; nuit bleue ailleurs (coordonnées monde)
+  g.save(); g.globalCompositeOperation = 'multiply';
+  g.fillStyle = rad(-650, -900, 150, 2300, [[0, '#FFE8CC'], [0.35, '#E3CFB4'], [0.7, '#8C97B0'], [1, '#48557A']]); g.fillRect(-3000, -2500, 6000, 5000); g.restore();
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(-650, -900, 50, 1400, [[0, 'rgba(255,190,110,0.16)'], [1, 'rgba(255,190,110,0)']]); g.fillRect(-3000, -2500, 6000, 5000); g.restore();
+}
+function back(t) {
+  // sol enneigé sous la voiture (bas), montant noir brillant et porte arrière (droite)
+  g.fillStyle = lin(0, SILL, 0, SILL + 400, [[0, '#B9C8DB'], [1, '#7F93B2']]); g.fillRect(-3000, SILL, 6000, 1500);
+  g.fillStyle = 'rgba(15,22,40,0.55)'; g.fillRect(-3000, SILL, 6000, 60);
+  for (let i = 0; i < 60; i++) { const x = -2800 + rnd(i + 20) * 5600, y = SILL + 70 + rnd(i + 60) * 400; g.fillStyle = `rgba(255,255,255,${0.3 + 0.5 * rnd(i + 80)})`; g.beginPath(); g.arc(x, y, 2 + 3 * rnd(i + 90), 0, TAU); g.fill(); }
+  // habitacle derrière la porte (visible quand elle s'ouvre) : sombre, puis plafonnier
+  g.fillStyle = '#0D1420'; g.fillRect(HINGEX, WINTOP, -HINGEX + PIL[0], SILL - WINTOP);
+  rr(-700, -220, 620, 900, 60, '#222C3E'); rr(-660, -190, 540, 840, 50, '#2B3749');                                  // dossier du siège, de profil
+  g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 8; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(-640, -180 + i * 140); g.lineTo(-140, -180 + i * 140); g.stroke(); }
+  const L = ss(T.light, T.light + 0.35, t); if (L > 0) { g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = L;
+    g.fillStyle = rad(-400, -700, 60, 1500, [[0, 'rgba(255,205,140,0.7)'], [0.5, 'rgba(255,175,95,0.3)'], [1, 'rgba(255,150,70,0)']]); g.fillRect(HINGEX, WINTOP, -HINGEX + PIL[0], SILL - WINTOP); g.restore(); }
+  // montant central (noir laqué) et porte arrière crème avec sa vitre
+  g.fillStyle = lin(PIL[0], 0, PIL[1], 0, [[0, '#06080C'], [0.3, C.pilL], [0.5, '#171C25'], [1, C.pil]]); g.fillRect(PIL[0], WINTOP - 200, PIL[1] - PIL[0], SILL - WINTOP + 200);
+  g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(PIL[0] + 34, WINTOP - 200, 10, SILL - WINTOP + 200);
+  g.fillStyle = lin(0, BELT, 0, SILL, [[0, C.paintL], [0.5, C.paint], [1, C.paintD]]); g.fillRect(PIL[1], BELT, 2500, SILL - BELT);
+  g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(PIL[1], BELT - 22, 2500, 22);
+  glass(PIL[1] + 30, WINTOP, 2500, BELT - 22 - WINTOP, 77);
+}
+function glass(x, y, w, h, seed) {                           // vitre froide : bleu nuit, reflet, givre en plumes depuis les bords
+  g.fillStyle = lin(0, y, 0, y + h, [[0, C.glass], [0.6, '#22334D'], [1, C.glassL]]); g.fillRect(x, y, w, h);
+  g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(x, y, w, h * 0.45);
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.fillStyle = rad(x, y + h, 0, w * 0.9, [[0, 'rgba(230,242,255,0.75)'], [0.45, 'rgba(230,242,255,0.3)'], [1, 'rgba(230,242,255,0)']]); g.fillRect(x, y, w, h);
+  g.fillStyle = lin(0, y + h - 140, 0, y + h, [[0, 'rgba(240,248,255,0)'], [1, 'rgba(240,248,255,0.85)']]); g.fillRect(x, y + h - 140, w, 140);
+  g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 2; g.lineCap = 'round';
+  for (let i = 0; i < 90; i++) { const bx = x + rnd(seed + i) * w, by = y + h + 4, L = 40 + rnd(seed + i + 31) * 160, a = -TAU / 4 + (rnd(seed + i + 61) - 0.5) * 1.1;
+    fern(bx, by, L, a, 3, seed + i); }
+  for (let i = 0; i < 24; i++) { const by = y + rnd(seed + i + 200) * h, L = 30 + rnd(seed + i + 231) * 90; fern(x + w, by, L, Math.PI + (rnd(seed + i + 261) - 0.5) * 1.1, 2, seed + i + 300); }
+  g.restore();
+}
+function fern(x, y, L, a, depth, seed) {                     // plume de givre : tige + barbes alternées, récursif court
+  const ex = x + L * Math.cos(a), ey = y + L * Math.sin(a);
+  g.globalAlpha = 0.35 + 0.45 * rnd(seed + depth); g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
+  if (depth > 0) for (let k = 1; k <= 3; k++) { const u = k / 4, px = lerp(x, ex, u), py = lerp(y, ey, u), s = k % 2 ? 1 : -1; fern(px, py, L * 0.38 * (1 - u * 0.5), a + s * 0.9, depth - 1, seed + k * 7); }
+  g.globalAlpha = 1;
+}
+function frostSpecks(x0, x1, y0, y1, seed, n) {               // petits cristaux posés sur la peinture
+  for (let i = 0; i < n; i++) { const x = x0 + rnd(seed + i) * (x1 - x0), y = y0 + rnd(seed + i + 77) * (y1 - y0), r = 1.5 + rnd(seed + i + 150) * 4;
+    g.fillStyle = `rgba(255,255,255,${0.25 + 0.55 * rnd(seed + i + 9)})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+}
+
+// ---- la portière (dessinée dans son repère : secousses, poussée, ouverture)
+function doorXform(t) {
+  const o = openF(t), sh = shake(t), pj = pushJolt(t);
+  g.translate(HINGEX, -60); g.scale(1 - 0.34 * o - 0.006 * pressF(t), 1 + 0.07 * o); g.translate(-HINGEX, 60);
+  g.translate(sh * 0.6 - pj * 0.4, sh * 0.3 + pj * 0.5);
+}
+function doorPanel(t) {
+  // tôle crème : dégradé vertical, reflet oblique de la lampe, ombre vers le bas ; bord arrière arrondi
+  g.save(); g.beginPath(); g.roundRect(HINGEX, BELT - 30, -HINGEX, SILL - BELT + 30, [0, 18, 18, 0]); g.clip();
+  g.fillStyle = lin(0, BELT, 0, SILL, [[0, C.paintL], [0.35, C.paint], [1, C.paintD]]); g.fillRect(HINGEX, BELT - 30, -HINGEX, SILL - BELT + 30);
+  g.fillStyle = lin(-900, 0, 200, 0, [[0, 'rgba(255,255,255,0)'], [0.55, 'rgba(255,255,255,0.14)'], [0.75, 'rgba(255,255,255,0)']]); g.fillRect(HINGEX, BELT - 30, -HINGEX, SILL - BELT + 30);
+  g.fillStyle = lin(0, 160, 0, 240, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.07)']]); g.fillRect(HINGEX, 160, -HINGEX, 80);   // ligne de caisse
+  g.fillStyle = lin(-40, 0, 0, 0, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.22)']]); g.fillRect(-40, BELT - 30, 40, SILL - BELT + 30);
+  g.restore();
+  // ceinture de vitre : joint noir avec la neige posée dessus
+  rr(HINGEX, BELT - 26, -HINGEX + 4, 30, 4, C.rub); g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(HINGEX, BELT - 24, -HINGEX, 4);
+  g.save(); shadow(10, 'rgba(255,255,255,0.5)'); g.fillStyle = C.snow; g.beginPath(); g.moveTo(HINGEX, BELT - 26);
+  for (let x = HINGEX; x <= 4; x += 24) g.lineTo(x, BELT - 26 - 10 - 9 * Math.sin(x * 0.021) - 7 * rnd(x)); g.lineTo(4, BELT - 26); g.closePath(); g.fill(); g.restore();
+  glass(HINGEX, WINTOP, -HINGEX - 20, BELT - 26 - WINTOP, 11);
+  g.fillStyle = lin(-20, 0, 0, 0, [[0, C.rub], [1, '#2A2F38']]); g.fillRect(-20, WINTOP, 20, BELT - 26 - WINTOP);                      // montant de vitre côté arrière
+  frostSpecks(HINGEX, -8, BELT, SILL, 13, 160); frostSpecks(-120, -4, BELT, SILL, 17, 90);
+  // poignée : creux (coque sombre), barre noire à liseré chromé, barillet
+  g.fillStyle = lin(0, HY[0] - 14, 0, HY[1] + 10, [[0, '#B9AE98'], [0.5, '#8E8470'], [1, '#C8BEA8']]); g.beginPath(); g.roundRect(HX[0] - 16, HY[0] - 14, HX[1] - HX[0] + 32, HY[1] - HY[0] + 24, 30); g.fill();
+  g.fillStyle = lin(0, HY[0] - 10, 0, HY[1] + 6, [[0, '#2E2A24'], [1, '#6D6353']]); g.beginPath(); g.roundRect(HX[0] - 8, HY[0] - 8, HX[1] - HX[0] + 16, HY[1] - HY[0] + 12, 26); g.fill();
+  g.fillStyle = '#B4BAC4'; g.beginPath(); g.arc(LOCK[0], LOCK[1], 15, 0, TAU); g.fill(); g.fillStyle = '#2A2F38'; g.beginPath(); g.arc(LOCK[0], LOCK[1], 9, 0, TAU); g.fill(); g.fillStyle = '#B4BAC4'; g.fillRect(LOCK[0] - 1.5, LOCK[1] - 7, 3, 14);
+}
+function handleBar(t, cracked) {
+  g.save(); g.translate(HX[0], (HY[0] + HY[1]) / 2); g.rotate(-handleTilt(t)); g.translate(-HX[0], -(HY[0] + HY[1]) / 2);
+  shadow(16, 'rgba(0,0,0,0.55)', 0, 10); rr(HX[0], HY[0], HX[1] - HX[0], HY[1] - HY[0], 30, C.rub); noShadow();
+  g.fillStyle = lin(0, HY[0], 0, HY[1], [[0, '#555C68'], [0.3, '#262B33'], [1, '#0B0D11']]); g.beginPath(); g.roundRect(HX[0], HY[0], HX[1] - HX[0], HY[1] - HY[0], 30); g.fill();
+  g.strokeStyle = 'rgba(205,215,230,0.55)'; g.lineWidth = 3; g.beginPath(); g.roundRect(HX[0] + 2, HY[0] + 2, HX[1] - HX[0] - 4, HY[1] - HY[0] - 4, 28); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.3)'; g.beginPath(); g.roundRect(HX[0] + 24, HY[0] + 7, HX[1] - HX[0] - 48, 7, 4); g.fill();
+  frostSpecks(HX[0] + 10, HX[1] - 10, HY[0] - 2, HY[0] + 14, 31, 40);
+  if (cracked > 0) { g.save(); g.globalAlpha = cracked; g.lineJoin = 'round'; const cx = -300;
+    g.strokeStyle = '#DCE6F2'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx, HY[0] - 2); g.lineTo(cx + 10, HY[0] + 16); g.lineTo(cx - 4, HY[0] + 32); g.lineTo(cx + 8, HY[0] + 50); g.lineTo(cx + 2, HY[1] + 2); g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx + 3, HY[0] - 2); g.lineTo(cx + 13, HY[0] + 16); g.lineTo(cx - 1, HY[0] + 32); g.lineTo(cx + 11, HY[0] + 50); g.lineTo(cx + 5, HY[1] + 2); g.stroke(); g.restore(); }
+  g.restore();
+}
+
+// ---- la glace dans le jour de porte (fixe, côté montant) : croûte qui brille, cristaux sur les peintures, fissures, éclats
+function gapIce(t) {
+  const stage = iceStage(t), gone = ss(T.push3 + 0.08, T.push3 + 0.3, t); if (gone >= 1) return;
+  g.save(); g.globalAlpha = 1 - gone;
+  g.fillStyle = '#05070B'; g.fillRect(-2, BELT - 30, GAPW + 4, SILL - BELT + 30);                                                        // le jour, sombre
+  shadow(40, 'rgba(120,220,255,0.95)');
+  g.fillStyle = lin(-10, 0, GAPW + 14, 0, [[0, C.iceA], [0.35, C.iceB], [0.7, C.iceC], [1, C.iceB]]);
+  g.beginPath(); g.moveTo(-6, BELT - 20);
+  for (let y = BELT - 20; y <= SILL; y += 30) g.lineTo(GAPW + 6 + 9 * Math.sin(y * 0.03) + 6 * rnd(y), y);
+  for (let y = SILL; y >= BELT - 20; y -= 30) g.lineTo(-6 - 8 * Math.sin(y * 0.027 + 1) - 6 * rnd(y + 3), y); g.closePath(); g.fill(); noShadow();
+  g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 1.8; g.lineCap = 'round';
+  for (let i = 0; i < 70; i++) { const y = BELT + rnd(i + 600) * (SILL - BELT), side = i % 2 ? 1 : -1, L = 10 + rnd(i + 640) * 34;
+    fern(side > 0 ? GAPW + 2 : -2, y, L, side > 0 ? (rnd(i + 650) - 0.5) * 1.2 : Math.PI + (rnd(i + 650) - 0.5) * 1.2, 1, i + 700); }
+  for (let i = 0; i < 40; i++) { const y = BELT + rnd(i + 800) * (SILL - BELT), x = -2 + rnd(i + 810) * (GAPW + 4), tw = 0.5 + 0.5 * Math.sin(t * 5 + i * 1.7);
+    g.fillStyle = `rgba(255,255,255,${0.55 * tw})`; g.beginPath(); g.arc(x, y, 1.5 + 2 * tw, 0, TAU); g.fill(); }
+  // fissures (poussées 1 et 2), autour de la hauteur de la paume
+  const segs = [[[-4, 40], [6, 52], [2, 70], [14, 84], [28, 92]], [[-6, 150], [8, 142], [4, 128], [16, 116], [30, 110]], [[-2, -40], [10, -30], [6, -12], [18, 0], [28, 8]], [[0, 230], [12, 244], [6, 262], [26, 270]]];
+  const n = stage === 1 ? 1 : stage === 2 ? 4 : 0;
+  g.lineJoin = 'round';
+  for (let s = 0; s < n; s++) { const p = segs[s], k = stage === 1 ? 3 : p.length;
+    g.strokeStyle = 'rgba(15,55,95,0.9)'; g.lineWidth = 3; g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let i = 1; i < k; i++) g.lineTo(p[i][0], p[i][1]); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p[0][0] + 1.5, p[0][1] + 1.5); for (let i = 1; i < k; i++) g.lineTo(p[i][0] + 1.5, p[i][1] + 1.5); g.stroke(); }
+  g.restore();
+}
+function shards(t) {                                         // éclats qui tombent le long du jour de porte (vue de côté : gravité), et poussière de givre de la poignée
+  const burst = (t0, n, seed, big) => { const u = t - t0; if (u < 0) return;
+    for (let i = 0; i < n; i++) { const r = rnd(seed + i), q = rnd(seed + i + 40), y0 = BELT + 40 + q * (SILL - BELT - 80), vx = (r - 0.5) * 160 - 30, s = big * (4 + 6 * rnd(seed + i + 80));
+      const x = 8 + vx * u, y = y0 + 900 * u * u + 60 * u; if (y > SILL + 30) { g.fillStyle = 'rgba(225,245,255,0.85)'; g.beginPath(); g.arc(x, SILL + 20 + 6 * r, s * 0.7, 0, TAU); g.fill(); continue; }
+      g.save(); g.translate(x, y); g.rotate(u * (4 + 6 * r) * (r > 0.5 ? 1 : -1)); g.fillStyle = C.iceA; shadow(10, 'rgba(140,220,255,0.9)');
+      g.beginPath(); g.moveTo(-s, -s * 0.5); g.lineTo(s * 0.9, -s * 0.3); g.lineTo(s * 0.4, s); g.lineTo(-s * 0.6, s * 0.6); g.closePath(); g.fill(); g.restore(); } };
+  burst(T.push2 + 0.05, 6, 900, 0.8); burst(T.push3 + 0.08, 34, 1000, 1.2);
+  const dustAt = (t0, n, seed) => { const u = t - t0; if (u < 0 || u > 1.1) return; for (let i = 0; i < n; i++) { const x = HX[0] + 20 + rnd(seed + i) * (HX[1] - HX[0] - 40) + (rnd(seed + i + 1) - 0.5) * 40 * u, y = HY[0] + 20 + 700 * u * u * (0.5 + rnd(seed + i + 2));
+    g.fillStyle = `rgba(255,255,255,${0.85 * (1 - u / 1.1)})`; g.beginPath(); g.arc(x, y, 2.5, 0, TAU); g.fill(); } };
+  dustAt(T.pull1, 5, 50); dustAt(T.pull2, 8, 60); dustAt(T.pull4, 10, 70); dustAt(T.pullX, 10, 80); dustAt(T.crack, 12, 90);
+}
+
+// ---- bras et pattes (vue de côté : on voit le dos de la patte sur la barre ; la manche vient du bord de l'image)
+function sleeve(from, to, col, colL, plaid) {
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 92; g.beginPath(); g.moveTo(from[0] + 10, from[1] + 40); g.lineTo(to[0] + 10, to[1] + 40); g.stroke();
+  g.strokeStyle = col; g.lineWidth = 84; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(to[0], to[1]); g.stroke();
+  const d = Math.atan2(to[1] - from[1], to[0] - from[0]), nx = -Math.sin(d) * 24, ny = Math.cos(d) * 24;
+  if (plaid) { g.save(); g.strokeStyle = 'rgba(40,20,15,0.42)'; g.lineWidth = 12; g.setLineDash([18, 22]); g.beginPath(); g.moveTo(from[0] + nx, from[1] + ny); g.lineTo(to[0] + nx, to[1] + ny); g.moveTo(from[0] - nx, from[1] - ny); g.lineTo(to[0] - nx, to[1] - ny); g.stroke(); g.restore(); }
+  g.strokeStyle = colL; g.lineWidth = 12; g.globalAlpha = 0.45; g.beginPath(); g.moveTo(from[0] - nx * 1.25, from[1] - ny * 1.25); g.lineTo(to[0] - nx * 1.25, to[1] - ny * 1.25); g.stroke(); g.globalAlpha = 1;
+  g.save(); g.translate(to[0], to[1]); g.rotate(d); rr(-30, -46, 16, 92, 8, 'rgba(0,0,0,0.28)'); g.restore();   // poignet (bord de manche)
+}
+function gripPaw(px, py, grip, ang = -0.25) {                 // dos de la patte qui tient la barre : paume ronde, 4 doigts qui passent par-dessus la barre vers le creux
+  g.save(); g.translate(px, py); g.rotate(ang);
+  shadow(16, 'rgba(0,0,0,0.5)', 0, 10); g.fillStyle = C.fur; g.beginPath(); g.ellipse(0, 0, 64, 56, 0, 0, TAU); g.fill(); noShadow();
+  g.fillStyle = 'rgba(255,255,255,0.07)'; g.beginPath(); g.ellipse(-10, -14, 38, 26, 0, 0, TAU); g.fill();
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(-42 + i * 28, -40 + 12 * (1 - grip)); g.rotate((i - 1.5) * 0.1); rr(-12, -40, 24, 56, 12, C.fur); rr(-7, -36, 14, 14, 7, '#5E636C'); g.restore(); }
+  g.save(); g.translate(60, 10); g.rotate(-1.0 + 0.35 * (1 - grip)); rr(-11, -36, 22, 44, 11, C.fur); g.restore();   // pouce
+  g.restore();
+}
+function flatPalm(px, py, press) {                           // paume de papa à plat sur la tôle : dos de la patte, doigts écartés vers le haut
+  g.save(); g.translate(px, py); g.scale(1 + 0.04 * press, 1 + 0.04 * press);
+  shadow(18, 'rgba(0,0,0,0.5)', 0, 10); g.fillStyle = C.fur; g.beginPath(); g.ellipse(0, 0, 70, 62, 0, 0, TAU); g.fill(); noShadow();
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(-54 + i * 36, -44); g.rotate((i - 1.5) * 0.22); rr(-13, -52, 26, 70, 13, C.fur); rr(-8, -48, 16, 16, 8, '#5E636C'); g.restore(); }
+  g.save(); g.translate(76, 6); g.rotate(-1.15); rr(-12, -40, 24, 50, 12, C.fur); g.restore();
+  g.fillStyle = 'rgba(255,255,255,0.06)'; g.beginPath(); g.ellipse(-8, -10, 40, 30, 0, 0, TAU); g.fill();
+  g.restore();
+}
+function ratonArms(t) {
+  const rel = ss(T.release, T.release + 0.6, t); if (rel >= 1) return;
+  const f = pullF(t), lean = ss(T.lean, T.lean + 0.6, t) * (1 - ss(8.3, 9.3, t));
+  const grip = (1 - 0.6 * (1 - ss(-0.05, 0.12, t))) * (1 - 0.6 * (ss(T.regrip, T.regrip + 0.12, t) - ss(T.regrip + 0.2, T.regrip + 0.35, t))) * (1 - rel);
+  const hy = (HY[0] + HY[1]) / 2 + 26;
+  const rg = ss(T.regrip, T.regrip + 0.12, t) - ss(T.regrip + 0.2, T.regrip + 0.35, t);   // elle lâche, remonte, reprend
+  const tr = 3 * Math.sin(t * 46) * Math.max(0, f - 0.5) * 2;                                 // tremblement de l'effort quand elle tire fort
+  const p1 = [HX[1] - 70 + 34 * f + 160 * rel - 20 * rg + tr, hy + 30 * f + 220 * rel - 26 * rg + tr * 0.6], p2 = [HX[0] + 110 + 34 * f + 160 * rel - tr, hy + 30 * f + 220 * rel + tr * 0.6];
+  const in2 = ss(T.paw2 - 0.35, T.paw2, t);
+  sleeve([p1[0] + 520 - 140 * f - 90 * lean, p1[1] + 980 - 60 * f - 220 * lean], p1, C.jacket, C.jacketL, false); gripPaw(p1[0], p1[1], grip);
+  if (in2 > 0.01) { const to = [lerp(p2[0] + 200, p2[0], in2), lerp(p2[1] + 300, p2[1], in2)]; sleeve([to[0] + 380 - 130 * f - 90 * lean, to[1] + 1000 - 60 * f - 220 * lean], to, C.jacket, C.jacketL, false); gripPaw(to[0], to[1], grip * in2, -0.15); }
+}
+function dadArm(t) {
+  if (t < T.dad) return;
+  const arrive = ss(T.dad, T.dad + 0.7, t);
+  const nono = ss(T.nono, T.nono + 0.1, t) * (1 - ss(T.nono + 0.9, T.nono + 1.0, t)) * Math.sin((t - T.nono) * 14) * 34;
+  const toPalm = ss(T.palm - 0.35, T.palm, t), toGrip = ss(T.grip - 0.3, T.grip, t), press = pressF(t);
+  const hover = [lerp(-900, -300 + nono, arrive), lerp(700, 120, arrive)];
+  const palm = [-130, 170 - 6 * press], gp = [HX[1] - 90, (HY[0] + HY[1]) / 2 + 26];
+  let p = [lerp(hover[0], palm[0], toPalm), lerp(hover[1], palm[1], toPalm)];
+  p = [lerp(p[0], gp[0], toGrip), lerp(p[1], gp[1], toGrip)];
+  const o = openF(t); p = [p[0] - 300 * o, p[1] + 10 * o];
+  sleeve([p[0] - 520, p[1] + 980], p, C.plaid, C.plaidL, true);
+  if (toGrip > 0.5) gripPaw(p[0], p[1], 1, -0.2); else if (toPalm > 0.5) flatPalm(p[0], p[1], press);
+  else { g.save(); g.translate(p[0], p[1]); shadow(16, 'rgba(0,0,0,0.5)', 0, 10); g.fillStyle = C.fur; g.beginPath(); g.ellipse(0, 0, 60, 52, 0, 0, TAU); g.fill(); noShadow();
+    for (let i = 0; i < 4; i++) { g.save(); g.translate(-40 + i * 27, -46); g.rotate((i - 1.5) * 0.12); rr(-11, -30, 22, 52, 11, C.fur); g.restore(); } g.restore(); }
+}
+
+// ---- la loupe : coupe horizontale du bord de porte (porte | joint | glace | montant), vue de dessus, dans un rond
+function slab(x0, x1, y0, y1, openSide) {                    // tranche d'une pièce de carrosserie : peau crème (dehors), caisson sombre, tôle intérieure
+  shadow(70, 'rgba(10,15,30,0.6)', 16, 52); rr(x0, y0, x1 - x0, y1 - y0, 8, C.rim); noShadow();
+  g.fillStyle = lin(0, y1 - SKIN, 0, y1, [[0, '#E6DFCF'], [0.5, '#F3EEE2'], [1, C.rim]]); g.fillRect(x0, y1 - SKIN, x1 - x0, SKIN);      // peau extérieure
+  g.fillStyle = lin(0, y0 + 12, 0, y1 - SKIN, [[0, '#CFC6B1'], [0.5, '#DED6C3'], [1, '#D4CBB6']]); g.fillRect(x0 + (openSide === 'L' ? 12 : 0), y0 + 12, x1 - x0 - 12, y1 - y0 - SKIN - 12);   // caisson (tôle crème, un ton plus sombre)
+  g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(x0 + (openSide === 'L' ? 12 : 0), y1 - SKIN - 4, x1 - x0 - 12, 4);
+  g.fillStyle = C.rimD; g.fillRect(x0, y0, x1 - x0, 12);                                                                                 // tôle intérieure
+  if (openSide === 'R') { g.fillStyle = C.rim; g.fillRect(x1 - 12, y0, 12, y1 - y0); g.fillStyle = lin(x1 - 12, 0, x1, 0, [[0, '#DCD4C2'], [1, '#FBF8F0']]); g.fillRect(x1 - 12, y0, 12, y1 - y0); }
+  if (openSide === 'L') { g.fillStyle = lin(x0, 0, x0 + 12, 0, [[0, '#FBF8F0'], [1, '#DCD4C2']]); g.fillRect(x0, y0, 12, y1 - y0); }
+}
+function sealPts(t) {
+  const dy = doorDy(t), a = doorAng(t);
+  const D = p => [HINGE[0] + (p[0] - HINGE[0]) * Math.cos(a) - (p[1] + dy) * Math.sin(a), (p[0] - HINGE[0]) * Math.sin(a) + (p[1] + dy) * Math.cos(a)];   // point de la porte → monde
+  const stuck = 1 - ss(T.push3 + 0.1, T.push3 + 0.25, t);                                    // après la 3e poussée la lèvre est libre et suit la porte
+  const peel = ss(T.lift, T.tear, t) * (1 - ss(T.snap, T.snap + 0.15, t));                  // la base se décolle par le haut
+  let b1 = D([0, SEAL_Y[0]]), b2 = D([0, SEAL_Y[1]]);
+  const lipFree = D([LIP[0], LIP[1]]), lip = [lerp(lipFree[0], LIP[0], stuck), lerp(lipFree[1], LIP[1], stuck)];
+  b1 = [lerp(b1[0], (b1[0] + lip[0]) / 2 - 6, peel * 0.7), lerp(b1[1], (b1[1] + lip[1]) / 2 - 10, peel * 0.5)];
+  return { b1, b2, lip, peel };
+}
+function seal(t) {
+  const { b1, b2, lip, peel } = sealPts(t);
+  const nick = ss(T.tear, T.tear + 0.08, t);
+  g.save(); shadow(10, 'rgba(0,0,0,0.5)', 2, 6);
+  g.fillStyle = C.rub; g.beginPath(); g.moveTo(b1[0], b1[1]);
+  g.bezierCurveTo(lip[0] + 18, lip[1] - 54, lip[0] + 18, lip[1] + 54, b2[0], b2[1]); g.closePath(); g.fill(); noShadow();
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 3; g.beginPath(); g.moveTo(b1[0] + 4, b1[1] + 8); g.bezierCurveTo(lip[0] + 6, lip[1] - 42, lip[0] + 6, lip[1] + 42, b2[0] + 4, b2[1] - 8); g.stroke();
+  g.fillStyle = C.rubL; g.beginPath(); const h1 = [lerp(b1[0], lip[0], 0.3), lerp(b1[1], lip[1], 0.3) + 6], h2 = [lerp(b2[0], lip[0], 0.3), lerp(b2[1], lip[1], 0.3) - 6];
+  g.moveTo(h1[0], h1[1]); g.bezierCurveTo(lip[0] - 6, lip[1] - 26, lip[0] - 6, lip[1] + 26, h2[0], h2[1]); g.closePath(); g.fill();
+  if (peel > 0.05) { g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(b1[0] - 2, b1[1]); g.lineTo(b1[0] - 2, b1[1] + 20 * peel); g.stroke(); }
+  if (nick > 0) { g.strokeStyle = '#C9D4E2'; g.lineWidth = 2.5; g.globalAlpha = nick; g.beginPath(); const m = [(b1[0] + lip[0]) / 2, (b1[1] + lip[1]) / 2 - 8]; g.moveTo(m[0] - 6, m[1] - 6); g.lineTo(m[0] + 2, m[1] + 2); g.lineTo(m[0] - 3, m[1] + 9); g.stroke(); }
+  g.restore();
+}
+function cracksPath(stage) {                                 // fissures dans la croûte du jour de porte, depuis le bord de la porte
+  const segs = [[[0, -22], [12, -14], [19, -26], [31, -18], [40, -24]], [[0, -4], [10, 2], [22, -6], [40, 0]], [[14, -48], [20, -36], [16, -26]], [[26, -14], [30, 0], [36, 8]]];
+  const n = stage === 1 ? 1 : stage === 2 ? 4 : 0;
+  g.lineJoin = 'round'; for (let s = 0; s < n; s++) { const p = segs[s], k = stage === 1 ? 3 : p.length; g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let i = 1; i < k; i++) g.lineTo(p[i][0], p[i][1]); g.stroke(); }
+}
+function ice(t) {
+  const stage = 0, gone = 0;
+  g.save(); g.globalAlpha = 1 - gone;
+  // 1. croûte dans le jour de porte (dehors : entre la peau de la porte et celle du montant) ; 2. gaine autour de la lèvre du joint, contre le montant
+  shadow(44, 'rgba(120,220,255,0.9)');
+  g.fillStyle = lin(0, -52, 0, 10, [[0, C.iceC], [0.45, C.iceB], [1, C.iceA]]);
+  g.beginPath(); g.moveTo(-3, -50); g.lineTo(GAP + 3, -50); g.lineTo(GAP + 6, 2); g.lineTo(GAP + 26, 7); g.lineTo(GAP + 18, 12); g.lineTo(-20, 12); g.lineTo(-28, 6); g.lineTo(-6, 2); g.closePath(); g.fill();
+  g.fillStyle = lin(LIP[0] - 14, 0, GAP + 6, 0, [[0, 'rgba(234,251,255,0.2)'], [1, C.iceB]]);
+  g.beginPath(); g.moveTo(GAP + 6, SEAL_Y[0] - 10); g.lineTo(GAP - 6, SEAL_Y[0] - 4); g.bezierCurveTo(LIP[0] + 4, LIP[1] - 44, LIP[0] + 4, LIP[1] + 44, GAP - 6, SEAL_Y[1] + 4); g.lineTo(GAP + 6, SEAL_Y[1] + 10); g.closePath(); g.fill();
+  noShadow();
+  for (let i = 0; i < 16; i++) { const side = i % 2 ? 1 : -1, x = side > 0 ? GAP + 4 + rnd(i + 900) * 30 : -4 - rnd(i + 900) * 30, y = -16 + rnd(i + 950) * 24, l = 8 + rnd(i + 970) * 16;
+    g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + side * l, y - l * 0.4); g.moveTo(x, y); g.lineTo(x + side * l * 0.8, y + l * 0.5); g.stroke(); }
+  // plumes de givre et paillettes
+  g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 1.5;
+  for (let i = 0; i < 18; i++) { const x = 2 + rnd(i + 600) * (GAP - 4), y = -46 + rnd(i + 640) * 50, l = 5 + rnd(i + 680) * 8, a = rnd(i + 700) * TAU;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * Math.cos(a), y + l * Math.sin(a)); g.moveTo(x, y); g.lineTo(x - l * 0.6 * Math.cos(a + 1.2), y - l * 0.6 * Math.sin(a + 1.2)); g.stroke(); }
+  for (let i = 0; i < 12; i++) { const x = 2 + rnd(i + 800) * (GAP - 2), y = -46 + rnd(i + 840) * 52, tw = 0.5 + 0.5 * Math.sin(t * 5 + i * 1.7);
+    g.fillStyle = `rgba(255,255,255,${0.5 * tw})`; g.beginPath(); g.arc(x, y, 1.5 + 1.5 * tw, 0, TAU); g.fill(); }
+  // fissures (poussées 1 et 2)
+  g.strokeStyle = 'rgba(20,60,100,0.85)'; g.lineWidth = 2.2; cracksPath(stage); g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 1; g.save(); g.translate(1, 1); cracksPath(stage); g.restore();
+  g.restore();
+}
+function loupe(t) {
+  const a = ss(T.loupe, T.loupe + 0.45, t) * (1 - ss(T.loupeOut, T.loupeOut + 0.35, t)); if (a < 0.01) return;
+  const R = 340 * (0.3 + 0.7 * a), s = 2.5 * (0.6 + 0.4 * a);
+  const [z, cx, cy] = camAt(t); const sx = 540 + (GAPW / 2 - cx) * z, sy = 1000 + (-60 - cy) * z;   // centre : le jour de porte à hauteur de poignée
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  shadow(50, 'rgba(0,0,0,0.6)'); g.fillStyle = '#0E1621'; g.beginPath(); g.arc(sx, sy, R + 12, 0, TAU); g.fill(); noShadow();
+  g.save(); g.beginPath(); g.arc(sx, sy, R, 0, TAU); g.clip();
+  g.translate(sx, sy); g.scale(s, s); g.translate(-GAP / 2, 70);
+  g.fillStyle = lin(0, 0, 0, 300, [[0, '#DCE6F2'], [1, '#A9BBD3']]); g.fillRect(-600, 0, 1200, 600); g.fillStyle = '#1A2333'; g.fillRect(-600, -600, 1200, 600 - THK);
+  g.fillStyle = lin(0, -THK - 60, 0, -THK, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.45)']]); g.fillRect(-600, -THK - 60, 1200, 60);
+  g.save(); g.filter = 'blur(10px)'; g.fillStyle = 'rgba(20,30,55,0.5)'; g.fillRect(-600, 0, 600, 40); g.fillRect(GAP, 0, 600, 40); g.restore();
+  slab(GAP, 600, -THK, 0, 'L');
+  g.save(); g.translate(0, doorDy(t)); slab(-600, 0, -THK, 0, 'R'); rr(-600, -THK - 2, 600, 30, 4, '#39414E'); g.restore();
+  ice(t); seal(t);
+  g.restore();
+  g.lineWidth = 8; g.strokeStyle = CREAM; g.beginPath(); g.arc(sx, sy, R + 4, 0, TAU); g.stroke();
+  g.lineWidth = 3; g.strokeStyle = ORANGE; g.beginPath(); g.arc(sx, sy, R + 14, 0, TAU); g.stroke();
+  g.restore();
+}
+
+// ---- pédagogie : pastilles, étiquette, petit schéma, carton (taille écran constante)
+function num(n, word, x, y, t, t0, tEnd) {                    // pastille numérotée + mot (pas de flèche : le geste va vers l'écran, on le voit sur la porte)
+  const a = ss(t0, t0 + 0.15, t) * (1 - ss(tEnd, tEnd + 0.25, t)); if (a < 0.01) return;
+  const sc = (1 + jolt(t, t0, 0.3, 20, 6)) / camZ;
+  g.save(); g.translate(x, y); g.scale(sc, sc); g.globalAlpha = a;
+  shadow(14, 'rgba(0,0,0,0.5)'); g.fillStyle = ORANGE; g.beginPath(); g.arc(0, 0, 40, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = CREAM; g.lineWidth = 5; g.stroke(); txt(String(n), 0, 2, 44, CREAM, 1);
+  g.font = '800 42px Inter, Arial, sans-serif'; const w = g.measureText(word).width + 50; rr(52, -34, w, 68, 34, 'rgba(14,22,33,0.88)'); txt(word, 52 + w / 2, 2, 42, CREAM, 1);
+  g.restore();
+}
+function pressRings(t) {                                     // anneau qui s'élargit sur la tôle à chaque poussée de la paume
+  [T.push1, T.push2, T.push3].forEach((t0, i) => { const u = t - t0; if (u < 0 || u > 0.7) return; const k = u / 0.7;
+    g.save(); g.globalAlpha = (1 - k) * 0.8; g.strokeStyle = ORANGE; g.lineWidth = 6 - 3 * k; g.beginPath(); g.arc(-130, 170, 70 + (90 + 30 * i) * k, 0, TAU); g.stroke(); g.restore(); });
+}
+function checkBadge(x, y, t) {
+  const a = ss(T.check, T.check + 0.12, t) * (1 - ss(9.55, 9.8, t)); if (a < 0.01) return;
+  const u = t - T.check, sc = (1 + jolt(t, T.check, 0.35, 22, 6)) / camZ, rot = 0.12 * Math.sin(u * 16) * Math.exp(-u * 1.2);
+  g.save(); g.translate(x, y); g.scale(sc, sc); g.rotate(rot); g.globalAlpha = a;
+  shadow(14, 'rgba(0,0,0,0.5)'); rr(-70, -44, 140, 88, 44, 'rgba(14,22,33,0.9)'); noShadow(); g.strokeStyle = ORANGE; g.lineWidth = 5; g.beginPath(); g.roundRect(-70, -44, 140, 88, 44); g.stroke();
+  txt('✓', -22, 2, 54, '#7BE08A', 1); txt('?', 26, 2, 60, ORANGE, 1); g.restore();
+}
+function sealLabel(t) {                                      // « RUBBER SEAL », une fois, au-dessus de la loupe
+  const a = ss(T.seal + 0.3, T.seal + 0.45, t) * (1 - ss(11.9, 12.2, t)); if (a < 0.01) return;
+  const [z, cx, cy] = camAt(t); const sx = 540 + (GAPW / 2 - cx) * z, sy = 1000 + (-60 - cy) * z;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); pill('RUBBER SEAL', sx, sy - 410, a, CREAM); g.restore();
+}
+function panel(t) {                                          // petit schéma en 3 cases : neige qui fond → goutte qui imbibe le joint → glace entre joint et montant (lune)
+  const a = ss(T.ice - 0.25, T.ice, t) * (1 - ss(T.panelOut, T.panelOut + 0.25, t)); if (a < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 400 - 20 * (1 - a));
+  shadow(30, 'rgba(0,0,0,0.5)'); rr(-460, -140, 920, 280, 36, 'rgba(14,22,33,0.92)'); noShadow();
+  const tiles = [[-290, T.ice], [0, T.soak], [290, T.froze]];
+  tiles.forEach(([x, t0], i) => { const on = ss(t0, t0 + 0.2, t), pop = 1 + jolt(t, t0, 0.18, 20, 6);
+    g.save(); g.translate(x, 0); g.scale(pop, pop); g.globalAlpha = 0.3 + 0.7 * on;
+    rr(-125, -110, 250, 220, 28, 'rgba(244,241,234,0.05)'); g.strokeStyle = on > 0.5 ? ORANGE : 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.roundRect(-125, -110, 250, 220, 28); g.stroke();
+    rr(-110, 10, 84, 90, 8, C.core); rr(26, 10, 84, 90, 8, C.core); g.fillStyle = C.rub; g.beginPath(); g.moveTo(-28, 22); g.bezierCurveTo(34, 22, 34, 88, -28, 88); g.closePath(); g.fill();
+    if (i === 0) { for (let k = 0; k < 5; k++) { const fx = -80 + k * 40, fy = -85 + ((t * 40 + k * 23) % 80); txt('❄', fx, fy, 34, '#CFEFFF', 1, 400); } }
+    if (i === 1) { for (let k = 0; k < 3; k++) { const dy = ((t * 70 + k * 30) % 80); g.fillStyle = '#7CC4F0'; g.beginPath(); g.ellipse(-4 + k * 6, -70 + dy, 9, 14, 0, 0, TAU); g.fill(); } g.fillStyle = 'rgba(124,196,240,0.55)'; g.beginPath(); g.moveTo(-28, 22); g.bezierCurveTo(34, 22, 34, 88, -28, 88); g.closePath(); g.fill(); }
+    if (i === 2) { g.fillStyle = C.iceB; shadow(16, 'rgba(140,220,255,0.9)'); g.beginPath(); g.moveTo(-2, 16); g.lineTo(28, 16); g.lineTo(28, 96); g.lineTo(-2, 96); g.bezierCurveTo(26, 88, 26, 22, -2, 16); g.fill(); noShadow();
+      g.fillStyle = '#F4F1EA'; g.beginPath(); g.arc(70, -60, 28, 0, TAU); g.fill(); g.fillStyle = 'rgba(14,22,33,0.95)'; g.beginPath(); g.arc(84, -70, 26, 0, TAU); g.fill(); }
+    g.restore(); });
+  g.fillStyle = 'rgba(244,241,234,0.7)'; [-145, 145].forEach(x => { g.beginPath(); g.moveTo(x - 12, -14); g.lineTo(x + 12, 0); g.lineTo(x - 12, 14); g.closePath(); g.fill(); });
+  g.restore();
+}
+function hookText(t) {
+  const a = 1 - ss(4.6, 4.9, t); if (a < 0.01) return; const sc = 1 + jolt(t, 0.0, 0.08, 18, 6);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(540, 330); g.scale(sc, sc); g.globalAlpha = a;
+  g.font = '900 60px Inter, Arial, sans-serif'; const w = g.measureText('FROZEN SHUT. PULL HARDER?').width + 80;
+  rr(-w / 2, -54, w, 108, 30, 'rgba(14,22,33,0.9)'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(-w / 2, -54, w, 108, 30); g.stroke();
+  txt('FROZEN SHUT. PULL HARDER?', 0, 4, 60, CREAM, 1, 900); g.restore();
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * ss(T.carton, T.carton + 0.35, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 940); g.scale(sc, sc);
+  rr(-440, -150, 880, 300, 40, 'rgba(14,22,33,0.9)'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(-440, -150, 880, 300, 40); g.stroke();
+  txt("DON'T PULL.", 0, -60, 84, CREAM, 1, 900); txt('PUSH FIRST.', 0, 60, 96, ORANGE, 1, 900); g.restore();
+}
+function snow(t, n = 110) {
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < n; i++) { const sp = 40 + rnd(i) * 70, x = ((rnd(i + 7) * 1080 + Math.sin(t * 0.7 + i) * 40) % 1080 + 1080) % 1080, y = ((rnd(i + 3) * 1920 + t * sp) % 1920 + 1920) % 1920, r = 1.5 + rnd(i + 11) * 3;
+    g.fillStyle = `rgba(255,255,255,${0.35 + 0.5 * rnd(i + 13)})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 500, 1250, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.5)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+
+// ------------------------------------------------------------------ le plan unique
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0B1220'; g.fillRect(0, 0, 1080, 1920);
+  const [z, cx, cy] = camAt(t); camZ = z; cam(z, cx, cy);
+  back(t);
+  g.save(); doorXform(t); doorPanel(t); g.restore();
+  gapIce(t);
+  g.save(); doorXform(t); handleBar(t, ss(T.crack, T.crack + 0.05, t)); g.restore();
+  g.save(); doorXform(t); ratonArms(t); g.restore();
+  dadArm(t); shards(t);
+  porchLight();
+  checkBadge(HX[1] - 40 + 150 / z, HY[0] - 150 / z, t);
+  num(1, 'PUSH', -130 - 270 / z, 170 - 40 / z, t, T.palm, T.grip - 0.1);
+  pressRings(t);
+  num(2, 'PULL', HX[0] - 60 / z, HY[0] - 170 / z, t, T.grip + 0.2, T.carton);
+  vignette(); snow(t);
+  loupe(t); sealLabel(t); panel(t); hookText(t); carton(t);
+  if (!MUET) SUBS.forEach(s => caption(s[2], t, s[0], s[1]));
+}
+window.draw = draw;
+</script></body></html>

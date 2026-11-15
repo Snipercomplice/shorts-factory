@@ -5,7 +5,12 @@ Fil « Refaire le Reel test rétention au niveau de la dernière pince », 15/11
 `essais/radiateur/`, contre-exemples). Étalon de qualité : **la dernière pince** (`essais/demarrage/`). Sujet choisi par Claude seul.
 Ordre imposé par h : 3 images au niveau final côte à côte avec la batterie + ~10 s de son → **GO écrit de h** → film complet.
 
-> **État au 15/11 02:26 : dessin REFUSÉ trois fois** (moufle ; main tendue « pas beau » ; v4 nuit/patte/pastilles : « l'idée du sujet est bonne, la réalisation non, revoir la direction, ne pas recopier la pince mais s'inspirer de ce qu'un humain a aimé »). Cause : voiture de côté, petite patte, petite poignée ; le joint gelé n'apparaît que dans une coupe. **Repris dans un fil neuf** : un seul plan 2D plat sur le bord de porte (joint, glace, poignée gros), mécanisme visible dès 0 s. Voix (`voix/`), son (`son.py`), sources (§2) et fiche (§3) restent valables ; `film.html` = contre-exemple.
+> **État au 15/11 03:10 : v5 livrée pour GO** (fil « Réaliser le Reel portière gelée sur le bord de porte », Fable 5.1). Dessin : `film2.html`
+> (un seul plan, vue de côté de près, loupe-schéma) ; `film.html` = contre-exemple (v1-v4, refusé trois fois : voiture de côté en plan large, patte
+> et poignée petites, joint visible seulement dans une coupe séparée). Voix, son (`son.py`), sources (§2) et fiche (§3) inchangés. §7 : la grille
+> rétention et le skill relus, ce qu'ils changent ; §8 : le plan unique. Livré : `/mnt/project-files/videos/portiere/v5/` (3 comparaisons avec la
+> pince, extrait 0-10,6 s avec le son). Essai écarté en route : tout le film en coupe vue de dessus (3 rendus) : juste pour l'action, mais
+> méconnaissable à 0 s (une bande beige, pas une portière).
 
 ## 0. Les quatre forces de la batterie, appliquées ici (vérifiées avant la fiche)
 | Force | La dernière pince | La portière gelée |
@@ -56,7 +61,7 @@ poignée vient d'AAA. Si la poussée ne suffit pas : eau tiède sur les bords pu
 | 7 | Réponse reprend un mot du hook, se voit sans son | oui | « DON'T PULL. PUSH FIRST. » reprend « PULL » ; papa écarte la moufle, paume à plat, éclats de glace, porte qui s'ouvre ✔ |
 | 8 | Partage ≤ 2 s après la réponse | ≤ 2 s | « Now send this to someone who parks outside. » à 30,5 s, 0,5 s après « Now pull. » ✔ |
 
-## 4. Lieu, caméra, storyboard (33,0 s, voix posée telle quelle : `voix/voix_montee.wav`)
+## 4. (v1-v4, REFUSÉ) Lieu, caméra, storyboard à 7 plans
 Une caméra de côté pour P1, P2, P4a, P5, P6 (gros plan → plan moyen → retour) ; deux inserts (coupe du bord de porte, visage).
 
 | Plan | Temps | Image | Voix | Relances |
@@ -83,3 +88,41 @@ Repli de voix : quota gratuit gemini-3.8-flash-tts épuisé, voix Kore par gemin
 - Budget : type déjà fait ; cible ≤ 80 appels, contexte ≤ 250 k (comparaisons d'images en plus).
 - Hypothèse H+3 / H+72 (protocole §7 de la grille) : > 56 % regardé et > 2 400 personnes touchées à H+3 ; partages ≥ 1 ‰ à H+72. À surveiller :
   commentaires « I always yank it » / « warm water works too ».
+
+## 7. Relecture (h 15/11 02:30) : l'analyse du Reel rétention et le skill film-canvas appliqués à ce film : ce qui change, ce qui ne change pas
+**Ne change pas : la voix et la narration.** La fiche 8 points (§3) était déjà appliquée : hook = question sur un souvenir du spectateur sans la
+réponse (« Car door frozen shut? You know the move… ») ; croyance validée (« it always pops open, right? » + ✓?) puis renversée ; trois marches
+d'enjeu (le joint collé → il s'étire → la poignée) ; explication après 10 s ; solution à 22,46 s = 68 % (sous la cible 70 %, limite connue,
+voix Kore gardée) ; réponse qui reprend « PULL » et se voit sans son ; partage 0,5 s après. L'analyse de la pince n'ajoute rien au texte.
+
+**Change : les plans.** La grille dit « re-hook toutes les 2-3 s par un événement visuel, sans changer de plan » et le skill « un lieu, une
+caméra ; sujet lisible à 0,5 s ; faisabilité ; cause visible ». Le dossier v4 avait 7 plans dont deux inserts (coupe, visage) et une voiture
+entière vue de côté : le spectateur se réorientait trois fois et le joint n'existait que dans l'insert.
+- **Un seul plan**, à plat, de très près (la portière avant à hauteur de poignée) : l'image que le spectateur a dans la tête quand il tire sur sa
+  portière un matin d'hiver. Poignée ≥ moitié de la largeur à 0 s, vitre givrée, croûte de glace qui brille dans le jour de porte : l'enjeu est
+  visible dès 0 s, le geste (pousser) caché.
+- **Le mécanisme dans la même image** : une loupe ronde s'ouvre sur le jour de porte à « look at that rubber seal » et montre la coupe (porte,
+  joint, glace, montant) ; le joint s'y étire, se décolle et se fend pendant que les pattes tirent dans le plan principal. Pas de coupe.
+- **Pédagogie demandée par h** : étiquette « RUBBER SEAL » une fois ; petit schéma en 3 cases (neige qui fond → eau dans le joint → glace,
+  lune) pendant la phrase qui l'explique ; pastilles ① PUSH ② PULL ; anneaux d'appui à chaque poussée.
+- **Insert visage supprimé** : la réaction, c'est la poignée qui fend et les pattes qui la lâchent.
+- Événements visuels (relances ≤ 2 s) : prise 0,0 · traction 1,0 (poussière de givre) · reprise 3,45 · traction 4,3 · 2e patte 5,2 · traction 5,5 ·
+  recul caméra « lean back » 6,5 · traction 7,6 · ✓? 8,9 · poussée caméra 9,6 · loupe 10,2 · étiquette 10,3 · cases 12,3 / 13,6 / 14,6 · traction 14,0
+  · traction forte 16,6 (le joint se cisaille dans la loupe) · décollement 18,0 · fente 19,0 · retour sec 20,15 (loupe se ferme) · poignée plie 20,4 ·
+  fend 21,15 · lâcher 21,4 · papa 22,46 · « non » de la patte 23,6 · ① 24,9 · poussées 25,15 / 27,0 / 28,4 (fissures, éclats, la croûte tombe) ·
+  prise 29,3 · ② 29,5 · porte s'ouvre 29,7 · plafonnier 29,95 · carton 31,0.
+
+**Limites dites avant le GO** : tirer et pousser vont vers la caméra, donc se lisent par la patte qui se tend, la barre qui bascule, la secousse
+et la poussière de givre (subtil : à juger sur l'extrait) ; l'ouverture de la porte est une triche 2D (le panneau se raccourcit vers la charnière,
+l'habitacle s'allume), 1 s sous le carton ; la loupe est un encart, donc un schéma, pas un plan. Lumière : lampe du porche en haut à gauche,
+nuit bleue : choisie parce que la glace doit briller froid contre la tôle chaude, pas pour copier la pince.
+
+## 8. Le plan unique (v5, `film2.html`, 33,0 s)
+| Temps | Caméra (dans le plan) | Ce qu'on voit |
+|---|---|---|
+| 0-5,0 | serré (×2,0) sur poignée + jour de porte | la patte tient la barre, tire deux fois, reprend ; « FROZEN SHUT. PULL HARDER? » |
+| 5,0-9,6 | recul (×1,5) | 2e patte, grosses tractions, manches tendues, ✓? |
+| 9,6-20,2 | avance sur le jour de porte (×2,0) | loupe : coupe porte/joint/glace/montant ; étiquette ; 3 cases ; traction forte : le joint se cisaille, se décolle, se fend ; retour sec |
+| 20,2-22,4 | sur la poignée (×2,3) | la barre bascule, fend ; les pattes lâchent |
+| 22,4-29,5 | moyen (×1,6) | papa : « non », paume à plat ① PUSH, trois poussées (fissures, éclats, la croûte tombe), prise ② PULL |
+| 29,5-33,0 | recul (×1,05) | la porte s'ouvre vers nous, plafonnier, carton « DON'T PULL. PUSH FIRST. », phrase de partage |
