@@ -26,13 +26,35 @@ const T = { chip: V.crackW - 0.3, crack: V.crackW - 0.1, run2: V.crackW + 0.3, r
   pan0: V.spray - 0.3, pan1: V.spray + 0.45, spray0: V.spray + 0.3, spray1: V.spray + 1.0, s1a: V.scraper + 0.1, s1b: V.scraper + 0.65, okShock: 999, fiche: V.envoi + 0.05, end: 23.5 };
 window.DUR = T.end; window.SHOTS = [0, T.dive0, T.out0, T.pan0, T.fiche, T.end]; window.COUPES = [];
 // sous-titres par groupes de 2 à 5 mots (plus gros, en bas)
-const SUBS = [[0.05, 0.75, ["He's done this"]], [0.75, V.why - 0.05, ['for years.']], [V.why, V.cost - 0.06, ['So why did it', 'crack today?']],
-  [V.cost, V.boil - 0.08, ['And why can it top', '$1,500?']], [V.boil, V.boil + 1.0, ['Boiling water stretches']], [V.boil + 1.0, V.frozen - 0.06, ['the outer glass.']],
-  [V.frozen, V.intact - 0.06, ['The frozen glass below', 'holds still.']], [V.intact, V.chip - 0.06, ['Intact glass', 'can survive that.']],
-  [V.chip, V.point - 0.06, ['But one tiny chip', 'under the frost']], [V.point, V.camera - 0.06, ['puts all that tension', 'on one point.']],
-  [V.camera, V.recal - 0.06, ['And this crack crossed', 'the camera behind the mirror.']], [V.recal, V.spray - 0.06, ['New glass,', 'plus recalibration.']],
-  [V.spray, V.envoi - 0.05, ['De-icer spray,', 'plastic scraper.']],
-  [V.envoi, V.end, ['Send this to whoever', 'keeps a kettle by the door.']]];
+// sous-titres calés sur la voix (h 20:55) : chaque segment parlé de voix/reperes.json (début, _fin) découpé en groupes de 2-4 mots, au prorata des lettres
+const SUBS = [
+  [0.0, 0.743, ["He's done this"]],
+  [0.743, 1.438, ["for years."]],
+  [1.438, 2.426, ["So *why* did it"]],
+  [2.426, 3.475, ["*crack today?*"]],
+  [3.571, 4.592, ["And why can it"]],
+  [4.592, 5.563, ["top *$1,500?*"]],
+  [5.66, 6.32, ["*Boiling* water"]],
+  [6.32, 6.825, ["stretches"]],
+  [6.825, 7.719, ["the outer glass."]],
+  [7.719, 8.523, ["The *frozen* glass"]],
+  [8.523, 9.527, ["below holds still."]],
+  [9.624, 10.205, ["Intact glass"]],
+  [10.205, 11.083, ["can survive that."]],
+  [11.083, 12.172, ["But one *tiny chip*"]],
+  [12.172, 13.278, ["under the frost"]],
+  [13.575, 14.738, ["puts all that tension"]],
+  [14.738, 15.648, ["on *one point.*"]],
+  [15.745, 16.611, ["And this crack crossed"]],
+  [16.611, 17.078, ["the *camera*"]],
+  [17.078, 17.928, ["behind the mirror."]],
+  [17.928, 18.549, ["New glass,"]],
+  [18.549, 19.689, ["plus *recalibration.*"]],
+  [19.786, 20.541, ["*De-icer spray,*"]],
+  [20.541, 21.322, ["*plastic scraper.*"]],
+  [21.419, 22.156, ["Send this to whoever"]],
+  [22.156, 22.708, ["keeps a *kettle*"]],
+  [22.708, 23.319, ["by the door."]]];
 const EV = [['kettle', 0.0], ['pour', MORN[0][0]], ['splash', MORN[0][0] + 0.05], ['morning', MORN[1][0]], ['pour', MORN[1][0] + 0.1], ['morning', MORN[2][0]], ['pour', MORN[2][0] + 0.1],
   ['chip', T.chip], ['crack', T.crack], ['run', T.run2], ['run', T.run3], ['crack_end', T.crackEnd], ['kettle_out', T.kOut], ['price', T.price],
   ['dive', T.dive0], ['hot', T.hot], ['stretch', T.stretch], ['frozen', T.frozen], ['ok', T.ok], ['notch', T.notch], ['focus', T.focus], ['rip', T.rip],
@@ -217,9 +239,23 @@ function fiche(t) {
 }
 function dayPill(t) { if (MUET || t > T.kOut + 0.3) return; const k = morning(t), lab = ['MON ✓', 'TUE ✓', 'WED'][k], a = ss(MORN[k][0], MORN[k][0] + 0.12, t) * (1 - ss(T.kOut, T.kOut + 0.3, t)); const [x, y] = toScreen(-200, -430);
   const ok = k < 2 ? ss(MORN[k][0] + 0.5, MORN[k][0] + 0.6, t) : 0; pill(k < 2 && ok < 0.5 ? lab.replace(' ✓', '') : lab, x, y, a, k < 2 ? (ok > 0.5 ? '#7ED87E' : CREAM) : CREAM); }
-function banner(t) { const a = 1 - ss(V.cost - 0.15, V.cost + 0.2, t); if (a < 0.01) return;
+function banner(t) { const a = ss(V.why - 0.05, V.why + 0.15, t) * (1 - ss(V.cost - 0.15, V.cost + 0.2, t)); if (a < 0.01) return;   // apparaît quand la voix pose la question (h 20:55)
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(110, 150, 860, 130, 30, 'rgba(14,22,33,0.9)');
   txt('WHY DID IT CRACK', 540, 196, 58, CREAM, 1, 900); txt('TODAY?', 540, 252, 58, ORANGE, 1, 900); g.restore(); }
+// sous-titre (h 20:56 « le design des sous-titres ») : très gras, blanc à contour sombre épais, sans boîte, mot clé *entre étoiles* en orange (bleu clair pour le froid), petit pop à l'entrée
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pop = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1470, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pop, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? (/frozen/i.test(w) ? '#9FD4FF' : ORANGE) : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
 function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 560, 1300, [[0, 'rgba(4,6,12,0)'], [1, 'rgba(4,6,12,0.5)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
 // ------------------------------------------------------------------ caméra
 let camZ = 1, camC = [0, 0];
@@ -243,7 +279,7 @@ function draw(t) {
   slice(t);
   if (!MUET) pedagogy(t);
   fiche(t);
-  if (!MUET) SUBS.forEach(([a, b, l]) => caption(l, t, a, b, 1480, 64));
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l[0], t, a, b));
 }
 window.draw = draw; draw(0);
 </script></body></html>

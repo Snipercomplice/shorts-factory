@@ -17,7 +17,7 @@ assert len(segs) == len(labels), (len(segs), len(labels), segs)
 parts = []; t = 0.0; rep = {}
 for i, (a, b) in enumerate(segs):
     gap = 0 if i == 0 else (0.5 if labels[i] == "point" else 0.26 if labels[i] in LONG else 0.14)   # « point » = la réponse : silence avant (methode_retention C3)
-    t += gap; rep[labels[i]] = round(t / AT, 3); parts.append((a, b, gap)); t += b - a
+    t += gap; rep[labels[i]] = round(t / AT, 3); parts.append((a, b, gap)); t += b - a; rep[labels[i] + "_fin"] = round(t / AT, 3)   # fin du segment parlé (sous-titres)
 rep["end"] = round(t / AT, 3)
 filt = []; ins = []
 for i, (a, b, gap) in enumerate(parts):
