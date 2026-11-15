@@ -20,17 +20,19 @@
 <script src="../../tools/univers_canvas.js"></script>
 <script>
 const MUET = /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };   // smootherstep : départs et arrivées sans à-coup
+const pop = u => 1 + 0.22 * Math.sin(Math.PI * cl(u)) * (1 - 0.5 * cl(u));                            // petit rebond d'apparition
 // ------------------------------------------------------------------ temps (voix/reperes.json, 15/11)
 const V = { p1a: 0.0, p1b: 2.342, p2: 4.292, p3a: 7.144, p3b: 8.886, p3c: 9.955, p3d: 10.948, p4b: 12.43, p4c: 14.015, p4d: 16.399,
   p5a: 18.406, p5b: 20.229, p5c: 22.624, p6a: 24.682, p6b: 26.375, envoi: 27.378, end: 29.124 };
 const T = { torch: 0.12, tick: 2.55, quest: 3.65,                                   // p1 : la lampe s'allume sur la gomme, TREAD ✓, puis ?
-  turn0: 4.3, turn1: 8.6, sweep: 5.3, check: 6.65,                                  // p2 : le pneu pivote vers son flanc ; « right? » → ✓?
-  beam: 7.2, zoom0: 9.0, zoom1: 11.0,                                               // p3 : le faisceau court sur les inscriptions, s'arrête sur l'ovale, zoom
+  turn0: 4.3, turn1: 6.5, sweep: 5.0, check: 6.65,                                  // p2 : le pneu pivote vers son flanc ; « right? » → ✓?
+  beam: 6.6, zoom0: 8.9, zoom1: 10.1,                                               // p3 : le faisceau court sur les inscriptions, s'arrête sur l'ovale, zoom
   d1: 10.0, d2: 10.25, d3: 10.5, d4: 10.75, pulse24: 11.0, pulse19: 11.75,          //      les quatre chiffres s'allument, 24 puis 19 battent
-  lift: 12.5, week: 14.1, year: 15.7,                                                // p4 : 24 et 19 montent dans leurs fiches : WEEK 24, 2019
+  lift: 12.45, week: 14.05, year: 15.65,                                                // p4 : 24 et 19 montent dans leurs fiches : WEEK 24, 2019
   bar0: 16.5, bar1: 18.2, crack0: 16.6, crack1: 20.0,                                //      la frise 2019 → 2026 se remplit, la gomme se craquelle
   ford: 20.35, cross: 21.3, mich: 22.75,                                             // p5 : repère FORD 6 YRS, le ✓? devient ✗, repère MICHELIN 10 MAX
-  out0: 24.7, out1: 25.9, lid: 25.5, spot2: 26.4, spare: 26.9,                       // p6 : la caméra ressort et glisse vers le coffre, le coffre s'ouvre, la lampe trouve la roue de secours
+  out0: 24.6, out1: 25.5, lid: 25.3, spot2: 26.2, spare: 26.8,                       // p6 : la caméra ressort et glisse vers le coffre, le coffre s'ouvre, la lampe trouve la roue de secours
   fiche: 27.45, end: 30.6 };
 window.DUR = T.end; window.SHOTS = [0, T.turn0, T.zoom0, T.lift, T.bar0, T.out0, T.fiche, T.end]; window.COUPES = [];
 const SUBS = [[V.p1a + 0.1, V.p1b - 0.1, ['This tire has plenty of tread.']], [V.p1b, V.p2 - 0.1, ['So why might it need replacing?']],
@@ -59,13 +61,13 @@ let camZ = 1, camC = [0, 0];
 // ---- caméra (dans le plan) : [t, z, cx, cy]
 const OVAL = [OVAL_R * Math.cos(OVAL_A), OVAL_R * Math.sin(OVAL_A)];
 function camAt(t) {
-  const K = [[0, 3.1, 0, -30], [T.turn0, 2.8, 0, -30], [T.turn1, 1.5, 40, 30], [T.zoom0, 1.5, 40, 30], [T.zoom1, 4.3, OVAL[0], OVAL[1]], [T.p4dz = 16.3, 4.3, OVAL[0], OVAL[1]],
-    [17.6, 3.1, OVAL[0] - 20, OVAL[1] - 30], [T.out0, 3.1, OVAL[0] - 20, OVAL[1] - 30], [T.out1, 1.35, 560, -300], [T.spare, 1.75, 740, -330], [T.end, 1.78, 745, -332]];
+  const K = [[0, 3.15, 0, -30], [T.turn0, 2.85, 0, -40], [T.turn1, 1.55, 40, 30], [T.zoom0, 1.48, 60, 50], [T.zoom1, 4.3, OVAL[0], OVAL[1]], [16.3, 4.5, OVAL[0] + 10, OVAL[1] - 10],
+    [17.4, 3.1, OVAL[0] - 20, OVAL[1] - 30], [T.out0, 2.9, OVAL[0] - 40, OVAL[1] - 60], [T.out1, 1.35, 560, -300], [T.spare, 1.75, 740, -330], [T.end, 1.82, 750, -335]];
   let z = K[0][1], cx = K[0][2], cy = K[0][3];
-  for (let i = 1; i < K.length; i++) { const u = ss(K[i - 1][0], K[i][0], t); z = lerp(z, K[i][1], u); cx = lerp(cx, K[i][2], u); cy = lerp(cy, K[i][3], u); }
+  for (let i = 1; i < K.length; i++) { const u = sm(K[i - 1][0], K[i][0], t); z = lerp(z, K[i][1], u); cx = lerp(cx, K[i][2], u); cy = lerp(cy, K[i][3], u); }
   return [z, cx, cy];
 }
-const theta = t => (Math.PI / 2) * (1 - ss(T.turn0, T.turn1, t));            // 90° = bande de roulement de face ; 0 = flanc
+const theta = t => (Math.PI / 2) * (1 - sm(T.turn0, T.turn1, t));            // 90° = bande de roulement de face ; 0 = flanc
 const toScreen = (x, y) => [540 + (x - camC[0]) * camZ, 1000 + (y - camC[1]) * camZ];
 
 // ---- décor : crépuscule de banlieue, allée, bas de caisse de la berline crème
@@ -89,7 +91,7 @@ function body(t, a) {                                            // carrosserie 
   g.restore();
 }
 function trunk(t) {                                              // coffre : la caméra entre dans l'objet ; un iris s'ouvre dans la tôle et montre la cavité et la roue de secours, à la même échelle
-  const open = ss(T.lid, T.lid + 1.0, t); if (open < 0.01) return;
+  const open = sm(T.lid, T.lid + 0.8, t); if (open < 0.01) return;
   const [x0, x1, y0, y1] = TRUNK, IR = 40 + 600 * open;
   g.save(); g.beginPath(); g.arc(SPARE[0], SPARE[1] + 20, IR, 0, TAU); g.clip();
   g.fillStyle = lin(0, y0, 0, y1, [[0, '#0F131B'], [1, '#232A36']]); g.fillRect(x0 - 200, y0 - 300, x1 - x0 + 400, y1 - y0 + 600);                 // cavité
@@ -146,7 +148,7 @@ function wheelSide(sx, code, spare = false, t = 0) {             // disque du fl
   rr(-66, -20, 132, 40, 20, 'rgba(0,0,0,0.45)'); g.strokeStyle = C.lettersL; g.lineWidth = 2.5; g.beginPath(); g.roundRect(-66, -20, 132, 40, 20); g.stroke();
   const lit = spare ? [1, 1, 1, 1] : digitsLit(t); g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const p24 = spare ? 0 : Math.sin(cl((t - T.pulse24) / 0.5) * Math.PI) * (t >= T.pulse24 ? 1 : 0), p19 = spare ? 0 : Math.sin(cl((t - T.pulse19) / 0.5) * Math.PI) * (t >= T.pulse19 ? 1 : 0);
-  const gone = spare ? 0 : ss(T.lift, T.lift + 0.5, t);          // les chiffres montent dans leurs fiches : l'ovale garde une empreinte sombre
+  const gone = spare ? 0 : ss(T.lift, T.lift + 0.4, t);          // les chiffres montent dans leurs fiches : l'ovale garde une empreinte sombre
   [...code].forEach((ch, i) => { const x = -48 + i * 32, pulse = i < 2 ? p24 : p19, k = lit[i];
     g.save(); g.translate(x, 0); g.scale(1 + 0.25 * pulse, 1 + 0.25 * pulse); g.globalAlpha = 1 - 0.75 * gone;
     g.fillStyle = k > 0.01 ? `rgba(${lerp(90, 255, k)},${lerp(94, 180, k)},${lerp(104, 90, k)},1)` : C.lettersL; if (k > 0.5 && !spare) { shadow(18 * k, 'rgba(255,140,60,0.9)'); }
@@ -167,19 +169,20 @@ function tread(th) {                                             // la bande de 
   g.save(); g.beginPath();
   g.ellipse(-halfW, 0, Math.max(dx, 0.1), R, 0, Math.PI / 2, Math.PI * 1.5); g.ellipse(halfW, 0, Math.max(dx, 0.1), R, 0, -Math.PI / 2, Math.PI / 2); g.closePath(); g.clip();
   g.fillStyle = '#121419'; g.fillRect(X0 - 2, -R - 2, X1 - X0 + 4, 2 * R + 4);                                                             // fond des rainures
-  // pavés : 4 nervures (bords x en unités de largeur), 22 rangées, décalés d'une nervure à l'autre ; face claire, flanc sombre vers le bas
+  // pavés : 4 nervures, 22 rangées ; à chaque hauteur y = R·sin a, la bande visible va du bord de l'ellipse lointaine au bord de l'ellipse proche :
+  // elle est décalée de −dx·cos a (elle suit la courbe du disque), large de W·sin θ. Les rainures sont les vides entre nervures, donc courbes aussi.
   const ribs = [[-128, -72], [-58, -8], [8, 58], [72, 128]];
-  ribs.forEach(([xa, xb], ri) => { const off = ri % 2 ? 0.5 : 0, xa_ = xa * s, xb_ = xb * s;
+  ribs.forEach(([xa, xb], ri) => { const off = ri % 2 ? 0.5 : 0, edge = ri === 0 || ri === 3 ? 0.78 : 1;
     for (let i = -12; i <= 12; i++) { const a0 = (i + off - 0.42) * (TAU / 44), a1 = (i + off + 0.42) * (TAU / 44); if (a0 < -Math.PI / 2 || a1 > Math.PI / 2) continue;
       const y0 = R * Math.sin(a0), y1 = R * Math.sin(a1), k = Math.cos((a0 + a1) / 2), h = y1 - y0; if (h < 2) continue;
-      g.fillStyle = `rgb(${Math.round(lerp(30, 104, k))},${Math.round(lerp(32, 109, k))},${Math.round(lerp(38, 122, k))})`; g.beginPath(); g.roundRect(xa_, y0, xb_ - xa_, h, 4 * s); g.fill();   // face du pavé
-      g.fillStyle = `rgba(255,255,255,${0.22 * k})`; g.fillRect(xa_ + 2, y0 + 1, xb_ - xa_ - 4, 3 * k + 1);                                  // arête éclairée
+      const cx = -dx * k, xa_ = cx + xa * s, xb_ = cx + xb * s;                                                                                  // la rangée suit l'ellipse
+      g.fillStyle = `rgb(${Math.round(lerp(30, 104, k) * edge)},${Math.round(lerp(32, 109, k) * edge)},${Math.round(lerp(38, 122, k) * edge)})`; g.beginPath(); g.roundRect(xa_, y0, xb_ - xa_, h, 4 * s); g.fill();
+      g.fillStyle = `rgba(255,255,255,${0.22 * k * edge})`; g.fillRect(xa_ + 2, y0 + 1, xb_ - xa_ - 4, 3 * k + 1);                              // arête éclairée
       g.fillStyle = `rgba(0,0,0,${0.45 * k})`; g.fillRect(xa_, y1 - 5 * k - 1, xb_ - xa_, 5 * k + 1);                                            // flanc dans l'ombre
       g.strokeStyle = `rgba(0,0,0,${0.55 * k})`; g.lineWidth = 2.2 * k + 0.5; g.beginPath(); g.moveTo(xa_ + 10 * s, y0 + h * 0.7); g.lineTo(xb_ - 10 * s, y0 + h * 0.3); g.stroke();   // lamelle diagonale
     } });
-  // nervures d'épaulement : surface arrondie qui part dans l'ombre
-  g.fillStyle = lin(X0, 0, X0 + 50 * s, 0, [[0, 'rgba(0,0,0,0.85)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(X0, -R, 50 * s, 2 * R);
-  g.fillStyle = lin(X1 - 50 * s, 0, X1, 0, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.85)']]); g.fillRect(X1 - 50 * s, -R, 50 * s, 2 * R);
+  // épaulement lointain : la gomme s'arrondit vers le flanc caché (bord gauche de la bande, qui suit l'ellipse lointaine)
+  if (c > 0.02) { g.save(); g.translate(-halfW, 0); g.scale(dx, R); g.fillStyle = rad(0, 0, 0.78, 1.0, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.75)']]); g.beginPath(); g.arc(0, 0, 1.0, Math.PI / 2, Math.PI * 1.5); g.fill(); g.restore(); }
   // courbure du cylindre : plus sombre vers le haut et le bas
   g.fillStyle = lin(0, -R, 0, R, [[0, 'rgba(0,0,0,0.8)'], [0.3, 'rgba(0,0,0,0.05)'], [0.7, 'rgba(0,0,0,0.05)'], [1, 'rgba(0,0,0,0.8)']]); g.fillRect(X0 - 2, -R - 2, X1 - X0 + 4, 2 * R + 4);
   g.restore();
@@ -194,9 +197,9 @@ function wheel(t) {
 
 // ---- la lampe du téléphone : patte + téléphone en bas à gauche (écran), faisceau vers la tache lumineuse, tache en coordonnées monde
 function spotW(t) {                                              // centre de la tache (monde) : sur la gomme, balaie le flanc, s'arrête sur l'ovale, puis la roue de secours
-  const K = [[0, 0, -20], [T.turn0, 0, -20], [T.sweep, -110, -170], [T.beam, -250, 60], [T.beam + 0.5, -60, 300], [T.beam + 1.1, 290, 120], [T.zoom0, OVAL[0], OVAL[1]], [T.out0, OVAL[0], OVAL[1]],
+  const K = [[0, 0, -20], [T.turn0, 0, -20], [T.sweep, -110, -170], [T.turn1, -240, 40], [T.beam + 0.5, -110, -290], [T.beam + 1.2, 250, -190], [T.beam + 1.8, 300, 160], [T.zoom0, OVAL[0], OVAL[1]], [T.out0, OVAL[0], OVAL[1]],
     [T.spot2, SPARE[0] + 40, SPARE[1] + 60], [T.spare, SPARE[0] + 40 + 150 * Math.cos(OVAL_A) * 0.83 * 0.5, SPARE[1] + 150 * Math.sin(OVAL_A) * 0.83 * 0.5], [T.end, SPARE[0] + 60, SPARE[1] + 90]];
-  let x = K[0][1], y = K[0][2]; for (let i = 1; i < K.length; i++) { const u = ss(K[i - 1][0], K[i][0], t); x = lerp(x, K[i][1], u); y = lerp(y, K[i][2], u); }
+  let x = K[0][1], y = K[0][2]; for (let i = 1; i < K.length; i++) { const u = sm(K[i - 1][0], K[i][0], t); x = lerp(x, K[i][1], u); y = lerp(y, K[i][2], u); }
   x += 6 * Math.sin(t * 2.3) ; y += 5 * Math.cos(t * 1.7);        // la main qui tient le téléphone respire
   return [x, y];
 }
@@ -237,29 +240,30 @@ function phone(t) {                                              // la patte du 
 function pills(t) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
   const ok = ss(T.tick, T.tick + 0.25, t) * (1 - ss(T.check - 0.05, T.check + 0.15, t));
-  if (ok > 0.01) pill('TREAD  ✓', 540, 440 - 20 * (1 - ok), ok, '#7EE0A0');
+  const popAt = (t0, f) => { const u = cl((t - t0) / 0.3), p = pop(u); g.save(); g.translate(540, 440); g.scale(p, p); g.translate(-540, -440); f(); g.restore(); };
+  if (ok > 0.01) popAt(T.tick, () => pill('TREAD  ✓', 540, 440, ok, '#7EE0A0'));
   const q = ss(T.quest, T.quest + 0.25, t) * (1 - ss(T.check - 0.05, T.check + 0.15, t));
-  if (q > 0.01) { g.save(); g.globalAlpha = q; txt('?', 540, 580 + 10 * Math.sin(t * 5), 150, ORANGE, q, 900); g.restore(); }
-  const ck = ss(T.check, T.check + 0.25, t) * (1 - ss(T.cross, T.cross + 0.2, t)); if (ck > 0.01) pill('✓?', 540, 440, ck, '#7EE0A0');
-  const x = ss(T.cross, T.cross + 0.25, t) * (1 - ss(T.out0, T.out0 + 0.3, t)); if (x > 0.01) { pill('TREAD ✗  NOT ENOUGH', 540, 440, x, '#FF8A5C'); }
+  if (q > 0.01) { const p = pop(cl((t - T.quest) / 0.3)); g.save(); g.translate(540, 580); g.scale(p, p); txt('?', 0, 8 * Math.sin(t * 5), 150, ORANGE, q, 900); g.restore(); }
+  const ck = ss(T.check, T.check + 0.25, t) * (1 - ss(T.cross, T.cross + 0.2, t)); if (ck > 0.01) popAt(T.check, () => pill('✓?', 540, 440, ck, '#7EE0A0'));
+  const x = ss(T.cross, T.cross + 0.25, t) * (1 - ss(T.out0, T.out0 + 0.3, t)); if (x > 0.01) popAt(T.cross, () => pill('TREAD ✗  NOT ENOUGH', 540, 440, x, '#FF8A5C'));
   g.restore();
 }
 function cards(t) {                                              // 24 et 19 montent de l'ovale vers deux fiches : WEEK 24 (mini calendrier des 52 semaines) et 2019
-  const a = ss(T.lift, T.lift + 0.6, t) * (1 - ss(T.out0, T.out0 + 0.35, t)); if (a < 0.01) return;
+  const a = ss(T.lift, T.lift + 0.45, t) * (1 - ss(T.out0, T.out0 + 0.3, t)); if (a < 0.01) return;
   const [ox, oy] = toScreen(OVAL[0] * 1 + W / 2 * 0, OVAL[1]);  // l'ovale à l'écran (θ = 0 à ce moment)
-  const u = ss(T.lift, T.lift + 0.6, t);
+  const u = sm(T.lift, T.lift + 0.45, t);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
   const P = [[330, 640], [760, 640]];
   ['24', '19'].forEach((s, i) => { const x0 = ox + (i ? 40 : -40) * camZ / 4.3 * 4.3 * 0.25, y0 = oy, x = lerp(x0, P[i][0], u), y = lerp(y0, P[i][1] + 60, u);
     g.save(); const sc = lerp(0.5, 1, u); g.translate(x, y); g.scale(sc, sc); txt(s, 0, 0, 150, i ? CREAM : ORANGE, 1, 900); g.restore(); });
   // fiches
   const wk = ss(T.week, T.week + 0.3, t), yr = ss(T.year, T.year + 0.3, t);
-  if (wk > 0.01) { g.save(); g.globalAlpha = wk; rr(P[0][0] - 150, P[0][1] - 20, 300, 60, 16, 'rgba(14,22,33,0.9)'); txt('WEEK', P[0][0], P[0][1] + 10, 40, CREAM, 1, 900);
+  if (wk > 0.01) { g.save(); g.globalAlpha = wk; { const p = pop(cl((t - T.week) / 0.3)); g.translate(P[0][0], P[0][1]); g.scale(p, p); g.translate(-P[0][0], -P[0][1]); } rr(P[0][0] - 150, P[0][1] - 20, 300, 60, 16, 'rgba(14,22,33,0.9)'); txt('WEEK', P[0][0], P[0][1] + 10, 40, CREAM, 1, 900);
     // mini calendrier : 52 cases (4 × 13), la 24e en orange
     for (let i = 0; i < 52; i++) { const cx = P[0][0] - 140 + (i % 13) * 22.5, cy = P[0][1] + 150 + Math.floor(i / 13) * 24; const lit = i === 23 ? ss(T.week + 0.3, T.week + 0.5, t) : 0;
       g.fillStyle = lit ? ORANGE : 'rgba(244,241,234,0.35)'; g.beginPath(); g.roundRect(cx - 8, cy - 8, 16, 16, 3); g.fill(); if (lit) { shadow(16, 'rgba(255,107,26,0.9)'); g.fill(); noShadow(); } }
     g.restore(); }
-  if (yr > 0.01) { g.save(); g.globalAlpha = yr; const sc = 0.9 + 0.1 * yr; g.translate(P[1][0], P[1][1] + 60); g.scale(sc, sc); txt('20', -170, 0, 150, CREAM, 1, 900); g.restore();
+  if (yr > 0.01) { g.save(); g.globalAlpha = yr; const sc = pop(cl((t - T.year) / 0.3)); g.translate(P[1][0], P[1][1] + 60); g.scale(sc, sc); txt('20', -170, 0, 150, CREAM, 1, 900); g.restore();
     rr(P[1][0] - 235, P[1][1] - 20, 300, 60, 16, `rgba(14,22,33,${0.9 * yr})`); txt('YEAR', P[1][0] - 85, P[1][1] + 10, 40, CREAM, yr, 900); }
   g.restore();
 }
@@ -286,7 +290,7 @@ function spareTag(t) {                                           // près de la 
   const [x, y] = toScreen(SPARE[0], SPARE[1] - SPARE[2] - 40); pill('0613  →  WEEK 6 · 2013', x, y - 60, a, ORANGE);
 }
 function fiche(t) {                                              // fiche finale à enregistrer, grande, centrée
-  const a = ss(T.fiche, T.fiche + 0.35, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * ss(T.fiche, T.fiche + 0.4, t);
+  const a = ss(T.fiche, T.fiche + 0.3, t); if (a < 0.01) return; const sc = 0.9 + 0.1 * sm(T.fiche, T.fiche + 0.45, t);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(8,12,20,${0.55 * a})`; g.fillRect(0, 0, 1080, 1920);
   g.globalAlpha = a; g.translate(540, 900); g.scale(sc, sc);
   rr(-470, -400, 940, 800, 48, 'rgba(14,22,33,0.94)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-470, -400, 940, 800, 48); g.stroke();
