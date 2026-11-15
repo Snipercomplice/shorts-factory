@@ -1,5 +1,7 @@
 # Reel auto « la pédale coincée » (accélérateur bloqué → point mort) : dossier (skill film-canvas)
 
+> **REFUSÉ par h (15/11 00:42)** : « tu trouves vraiment que c'est de la même qualité que la vidéo de la batterie ? non. même l'idée du scénario ». Non publié ; remplacé par `essais/radiateur/` (diagnostic au §0 de son dossier). Gardé comme contre-exemple.
+
 Fil « Produire le Reel auto test de la fiche rétention », 14-15/11/2026. Reel 1 sur 3 du protocole de la grille approfondie
 (`recherche/grille_retention_approfondie_2026-11-15.md`, §6-7). Demande de h (15/11 00:10 Paris) : « lesgo prochain reel comme cela, applique toi ».
 Sujet choisi par Claude seul (direction h 13/11 22:13 et 14/11 00:15). Recette : voix Kore d'abord, film calé dessus, livré en une fois ;
