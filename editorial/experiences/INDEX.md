@@ -9,6 +9,7 @@ Mécanismes : numéros de `../mecanismes.md`. Comparer toujours **au même âge*
 | [en_ep45_frozendoor](en_ep45_frozendoor.md) · portière gelée | 15/11 04:17 / 22:17 | croyance renversée · 1 11 | « Car door frozen shut? You know the move… » | > 56 %, > 2 400 touchés (H+3) | ≈ H+9 : 2,6 k vues, ≈ 45 %, abandon 30,1 %, partages 0,1 % | **échec** : sujet sans doute réel, 0 s illisible |
 | [en_ep46_garagewarmup](en_ep46_garagewarmup.md) · garage V2 | 15/11 14:55 / 08:55 | croyance renversée · 1 5 8 9 15 | « Garage door wide open… so it's safe… right? » | > 56 %, > 2 400 (H+3) ; enreg. > 1 %, partages > 0,5 % (H+24) | à relever 17:55 | — |
 | [en_ep49_hotwater](en_ep49_hotwater.md) · eau chaude sur pare-brise | en attente de h (v5) | paradoxe de l'habitude · 4 8 11 12 13 14 15 | « He's done this for years. So why did it crack today? » | > 56 %, > 2 400 (H+3) ; partages et enreg. > 0,5 % (H+24) | — | — |
+| [en_ep50_beltlock](en_ep50_beltlock.md) · ceinture qui se bloque | en attente de h | mécanisme-découverte (recette « first click ») · 16 6 17 11 | « You grab your seatbelt, pull it across… and it stops dead. » | abandon < 3 s ≤ 25 % ; ≥ 45 % regardé et durée moy. ≥ 20 s (H+24) ; partages et enreg. ≥ 0,5 % | — | — |
 | [en_ep47_tireage](en_ep47_tireage.md) · âge des pneus | 15/11 16:45 / 10:45 | défi A/B · 2 3 10 11 15 | « Which of these tires is seven years older? » | > 56 %, > 2 400 (H+3) ; enreg. > 0,5 %, partages ≥ 1 ‰ | à relever 19:45 | — |
 
 ## Ce que le tableau dit à ce jour (15/11, n = 2 mesurés)
