@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Reel auto « pare-brise embué », VERSION GRILLE + DESSIN NEUF (15/11/2026, fil « Refaire la voix du Reel buée selon la grille rétention »,
      h 01:55 « redessiner tout de suite » au niveau de la dernière pince). Voix : voix_grille/ (posée par voix_grille/poser.py), son : son.py (repères identiques).
-     UN seul plan continu : depuis la banquette arrière, nuit d'hiver avant l'aube, la nuque du raton, le pare-brise qui s'embue, les lampadaires au sodium qui bavent
+     UN seul plan continu : depuis la banquette arrière, aube d'hiver (palette du Reel buée validé le 14/11 ; h 15/11 02:25 : ne pas recopier la pince), la nuque du raton, le pare-brise qui s'embue, les lampadaires au sodium qui bavent
      à travers la buée, le tableau de bord éclairé par ses voyants. Mécanisme montré sans étiquette : le souffle se dépose en gouttes sur la vitre froide (poussée
      caméra), l'air repart par la reprise et revient par la bouche (recyclage), papa coupe RECIRC et allume l'A/C : l'air redevient sec, la buée recule en arche,
      les halos redeviennent des lampadaires. Faits : manuels Kia CV1 2024, Mazda CX-5 2020, Hyundai 2026 (PREPRODUCTION.md § 2).
@@ -118,20 +118,21 @@ const LAMPS = [[262, 470, 0.9], [565, 560, 0.6], [905, 430, 1.0]];      // x, y 
 let NIGHT = null;
 function buildNight() {
   NIGHT = offscreen(x => {
-    x.fillStyle = lin.call(null, 0, 0, 0, 1040, [[0, '#070D1C'], [0.55, '#10203C'], [1, '#1B2E4E']]); x.fillRect(0, 0, 1080, 1100);
-    // étoiles rares
-    for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(220,230,255,${0.25 + 0.5 * rnd(i * 7)})`; x.beginPath(); x.arc(1080 * rnd(i * 3), 600 * rnd(i * 5), 1 + 1.5 * rnd(i * 11), 0, TAU); x.fill(); }
+    x.fillStyle = lin.call(null, 0, 0, 0, 1040, [[0, '#1B2A52'], [0.45, '#3E4A7A'], [0.72, '#B57A8C'], [0.82, '#F0B48E'], [1, '#F6CDA8']]); x.fillRect(0, 0, 1080, 1100);   // aube d'hiver : bleu nuit en haut, rose et pêche à l'horizon
+    x.fillStyle = rad.call(null, 700, 745, 10, 260, [[0, 'rgba(255,220,170,0.75)'], [1, 'rgba(255,220,170,0)']]); x.fillRect(400, 480, 600, 300);   // le soleil pas encore levé derrière les maisons
+    // deux ou trois étoiles qui s'éteignent
+    for (let i = 0; i < 6; i++) { x.fillStyle = `rgba(230,236,255,${0.2 + 0.3 * rnd(i * 7)})`; x.beginPath(); x.arc(1080 * rnd(i * 3), 260 * rnd(i * 5), 1.2 + 1.2 * rnd(i * 11), 0, TAU); x.fill(); }
     // maisons et arbres nus au loin
-    x.fillStyle = '#0B1427'; x.beginPath(); x.moveTo(0, 760); for (let px = 0; px <= 1080; px += 60) { const h = 700 - 40 * Math.abs(Math.sin(px * 0.021)) - 30 * rnd(px); x.lineTo(px, h); x.lineTo(px + 60, h); } x.lineTo(1080, 760); x.fill();
-    for (let i = 0; i < 9; i++) { const px = 60 + i * 125 + 30 * rnd(i), h = 120 + 60 * rnd(i * 3); x.strokeStyle = '#0A1222'; x.lineWidth = 6; x.beginPath(); x.moveTo(px, 760); x.lineTo(px, 760 - h); x.stroke(); for (let b = 0; b < 5; b++) { x.lineWidth = 3; x.beginPath(); x.moveTo(px, 760 - h * (0.4 + 0.12 * b)); x.lineTo(px + (b % 2 ? 1 : -1) * (30 + 20 * rnd(i + b)), 760 - h * (0.55 + 0.12 * b) - 20); x.stroke(); } }
+    x.fillStyle = '#2A2F4A'; x.beginPath(); x.moveTo(0, 760); for (let px = 0; px <= 1080; px += 60) { const h = 700 - 40 * Math.abs(Math.sin(px * 0.021)) - 30 * rnd(px); x.lineTo(px, h); x.lineTo(px + 60, h); } x.lineTo(1080, 760); x.fill();
+    for (let i = 0; i < 9; i++) { const px = 60 + i * 125 + 30 * rnd(i), h = 120 + 60 * rnd(i * 3); x.strokeStyle = '#242941'; x.lineWidth = 6; x.beginPath(); x.moveTo(px, 760); x.lineTo(px, 760 - h); x.stroke(); for (let b = 0; b < 5; b++) { x.lineWidth = 3; x.beginPath(); x.moveTo(px, 760 - h * (0.4 + 0.12 * b)); x.lineTo(px + (b % 2 ? 1 : -1) * (30 + 20 * rnd(i + b)), 760 - h * (0.55 + 0.12 * b) - 20); x.stroke(); } }
     // fenêtres allumées
     for (let i = 0; i < 6; i++) { x.fillStyle = 'rgba(255,205,130,0.75)'; x.fillRect(100 + i * 170 + 40 * rnd(i * 9), 715 - 30 * rnd(i * 4), 14, 18); }
     // la rue enneigée qui file
-    x.fillStyle = lin.call(null, 0, 740, 0, 1040, [[0, '#9AA9C2'], [1, '#D9E2EF']]); x.beginPath(); x.moveTo(0, 760); x.lineTo(1080, 760); x.lineTo(1080, 1040); x.lineTo(0, 1040); x.fill();
-    x.fillStyle = lin.call(null, 0, 760, 0, 1040, [[0, '#3A4458'], [1, '#55617A']]); x.beginPath(); x.moveTo(470, 762); x.lineTo(610, 762); x.lineTo(1000, 1040); x.lineTo(80, 1040); x.fill();   // chaussée
+    x.fillStyle = lin.call(null, 0, 740, 0, 1040, [[0, '#C9C4D6'], [1, '#EEE6E2']]);   // givre rosé par l'aube x.beginPath(); x.moveTo(0, 760); x.lineTo(1080, 760); x.lineTo(1080, 1040); x.lineTo(0, 1040); x.fill();
+    x.fillStyle = lin.call(null, 0, 760, 0, 1040, [[0, '#4A5068'], [1, '#6B6F86']]); x.beginPath(); x.moveTo(470, 762); x.lineTo(610, 762); x.lineTo(1000, 1040); x.lineTo(80, 1040); x.fill();   // chaussée
     for (let i = 0; i < 7; i++) { const u = i / 7, y0 = 790 + 250 * u * u, y1 = y0 + 12 + 30 * u; x.fillStyle = 'rgba(240,235,220,0.5)'; x.beginPath(); x.moveTo(540 - 3 - 8 * u, y0); x.lineTo(540 + 3 + 8 * u, y0); x.lineTo(540 + 5 + 14 * u, y1); x.lineTo(540 - 5 - 14 * u, y1); x.fill(); }
     // voiture garée à droite, feux arrière
-    x.fillStyle = '#121A2A'; x.beginPath(); x.roundRect(760, 700, 220, 110, 24); x.fill(); x.fillStyle = '#0D1420'; x.beginPath(); x.roundRect(790, 668, 150, 50, 18); x.fill();
+    x.fillStyle = '#2C3550'; x.beginPath(); x.roundRect(760, 700, 220, 110, 24); x.fill(); x.fillStyle = '#1E2639'; x.beginPath(); x.roundRect(790, 668, 150, 50, 18); x.fill();
     x.fillStyle = 'rgba(255,255,255,0.9)'; x.beginPath(); x.roundRect(760, 690, 230, 14, 6); x.fill();    // neige sur le toit
     x.fillStyle = '#FF4A3A'; x.beginPath(); x.roundRect(770, 740, 28, 12, 4); x.fill(); x.beginPath(); x.roundRect(942, 740, 28, 12, 4); x.fill();
     // lampadaires : mâts et têtes
@@ -221,13 +222,12 @@ function cabin(t, o) {
   g.save(); g.translate(540, 960); g.scale(o.z, o.z); g.translate(-o.cx, -o.cy);
   const glass = GLASS();
   // dehors
-  g.save(); g.clip(glass); if (!NIGHT) buildNight(); g.drawImage(NIGHT, 0, 0); lampGlows(g, 1, 0.1);
-  for (let i = 0; i < 90; i++) { const sp = 30 + rnd(i + 11) * 50, x = (rnd(i) * 1300 + t * (10 + rnd(i + 4) * 14)) % 1300 - 100, y = 240 + (rnd(i + 33) * 800 + t * sp) % 800; g.fillStyle = `rgba(240,245,255,${0.3 + rnd(i + 9) * 0.4})`; g.beginPath(); g.arc(x, y, 1.5 + 2.5 * rnd(i + 7), 0, TAU); g.fill(); }
+  g.save(); g.clip(glass); if (!NIGHT) buildNight(); g.drawImage(NIGHT, 0, 0); lampGlows(g, 0.85, 0.1);
   vents(t, o);
   g.restore();
   // la buée sur la vitre, puis les halos qui bavent à travers
   fogOn({ amt: o.fog, clear: o.clear, y0: 1040, y1: 260, wipe: o.wipe || null }, glass, [-60, 180, 1200, 900]);
-  g.save(); g.clip(glass); const through = o.fog * (1 - 0.9 * (o.clear || 0)); if (through > 0.02) lampGlows(g, 0.75 * through, 0.9); g.restore();
+  g.save(); g.clip(glass); const through = o.fog * (1 - 0.9 * (o.clear || 0)); if (through > 0.02) lampGlows(g, 0.62 * through, 0.9); g.restore();
   dropsOn(o.dropK || 0, o.drops || 0);
   if (o.drops > 0.01) {                       // gros plan : flocon sur la vitre froide, flèche du souffle vers les gouttes
     snowflake(590, 430, 30, o.drops * ss(0.6, 1.0, o.dropK)); g.save(); g.globalAlpha = o.drops * ss(0.2, 0.6, o.dropK); g.strokeStyle = 'rgba(244,241,234,0.9)'; g.lineWidth = 6; g.setLineDash([12, 14]); g.beginPath(); g.moveTo(300, 900); g.quadraticCurveTo(330, 760, 420, 690); g.stroke(); g.setLineDash([]); g.restore(); arrowHead(420, 690, -0.7, 16, 'rgba(244,241,234,0.95)'); }
