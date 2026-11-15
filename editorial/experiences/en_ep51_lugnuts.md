@@ -14,7 +14,7 @@ comme nos 3 reels qui fonctionnent ». Sélection : `editorial/selection/2026-11
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v1 | voix Kore (9 phrases, ×1,12 → 22,8 s) ; film un plan continu 23,6 s ; une passe de correction sur planche (pneu plus écrasé, caisse qui bouge plus, pastille recadrée, caméra un peu plus près) | h : en attente |
+| v1 | voix Kore (9 phrases, ×1,12 → 22,8 s) ; film un plan continu 23,6 s ; une passe de correction sur planche (pneu plus écrasé, caisse qui bouge plus, pastille recadrée, caméra un peu plus près) | h 23:26 : « top! on publie! » → **validé** |
 
 ## Hypothèses écrites avant publication
 - **H-A** : abandon < 3 s ≤ 25 % et ≥ 2 400 comptes touchés à H+3. > 30 % → geste trop rare pour un hook « you ».
@@ -26,7 +26,7 @@ comme nos 3 reels qui fonctionnent ». Sélection : `editorial/selection/2026-11
 - Question laissée ouverte (A2) : « et si l'écrou est trop serré ? » → manuels : appui du pied sur la clé, jamais sur la voiture levée.
 
 ## Publication
-Feu vert de h : — · FB — / IG — · autres Reels du même jour : —
+Feu vert de h : 15/11 23:26 Bruxelles « top! on publie! » · publish_at 22:30Z · FB — / IG — (à relever) · autres Reels du même jour : portière, garage, pneus, pare-brise
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
