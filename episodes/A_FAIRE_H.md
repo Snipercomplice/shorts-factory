@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel « âge des pneus » (15/11, `videos/pneus_age/` : compare_1-3 avec la pince, planche_4_images, `PneusAge_extrait_0-10s.mp4` avec son) : écrire « GO » ou « À CORRIGER » dans le fil « Produire le Reel âge des pneus » ; rien n'est rendu en entier ni publié avant
+- Reel « âge des pneus » (15/11) : choisir l'ouverture A, B ou C sur la carte du fil « Produire le Reel âge des pneus » (planche `videos/pneus_age/ouvertures_A_B_C.png`) ; rien n'est rendu en entier ni publié avant
 - Reel « portière gelée » (2 k vues) : envoyer les 3 captures IG du Reel (résumé, « ce qui influe » avec le taux d'abandon, courbe de rétention), comme pour la pince, pour trancher le diagnostic (fil « Comprendre l'échec du Reel portière gelée »)
 - Reel « buée » version grille (15/11, `videos/buee/Buee_grille_v1.mp4`, 31,6 s, voix réécrite, même dessin) : regarder, écouter, écrire « GO » + créneau (proposé dim 16/11 22 h Paris ; 1 Reel du test par jour) ; dire si la voix doit être regénérée sur le 3.8 (fil « Refaire la voix du Reel buée selon la grille rétention »)
 - Reel « flèche de la jauge » (14/11, `videos/jauge/Jauge_voix_v1.mp4`) : écouter et dire « GO » pour le créneau 15/11 13 h Paris (fil « Produire le prochain Reel auto en automatique »)

@@ -304,8 +304,43 @@ function fiche(t) {                                              // fiche finale
 }
 function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 520, 1300, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.55)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
 
+// ------------------------------------------------------------------ concepts d'ouverture (h 15/11 16:07 : trois ouvertures radicalement différentes, image + texte)
+// node tools/rendu_html.mjs essais/pneus_age/film.html x --frames 0.4 --out dossier/ --set HOOK=A   (A : défi A/B ; B : la roue de secours ; C : le nombre mystère)
+const HOOK = window.HOOK || 0;
+function hookA(t) {                                              // deux roues identiques côte à côte, A et B : « One of these tires is seven years older. Can you tell which? »
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  camZ = 0.74; camC = [0, -40]; g.save(); cam(camZ, camC[0], camC[1]);
+  back(t);
+  [-372, 372].forEach((x, i) => { g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.ellipse(x + 10, GROUND + 6, R * 0.9, 26, 0, 0, TAU); g.fill(); g.save(); g.translate(x, 0); wheelSide(1, i ? '2626' : '2419', false, 0); g.restore(); });   // codes éteints : la réponse ne se lit pas
+  g.restore();
+  // lumière : le soir, deux taches de lampe (une par roue) ; pas de patte, la question est l'image
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply';
+  const [ax, ay] = toScreen(-372, 0), [bx, by] = toScreen(372, 0);
+  g.fillStyle = rad(ax, ay, 150, 620, [[0, 'rgba(255,255,255,1)'], [1, 'rgba(120,124,150,1)']]); g.fillRect(0, 0, 540, 1920);
+  g.fillStyle = rad(bx, by, 150, 620, [[0, 'rgba(255,255,255,1)'], [1, 'rgba(120,124,150,1)']]); g.fillRect(540, 0, 540, 1920);
+  g.globalCompositeOperation = 'screen'; g.fillStyle = rad(ax, ay, 0, 330, [[0, 'rgba(255,228,175,0.35)'], [1, 'rgba(255,200,130,0)']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = rad(bx, by, 0, 330, [[0, 'rgba(255,228,175,0.35)'], [1, 'rgba(255,200,130,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  // étiquettes A / B, grandes, au-dessus de chaque roue
+  [['A', ax], ['B', bx]].forEach(([l, x]) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); rr(x - 80, ay - 420, 160, 160, 36, 'rgba(14,22,33,0.92)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(x - 80, ay - 420, 160, 160, 36); g.stroke(); txt(l, x, ay - 336, 120, ORANGE, 1, 900); g.restore(); });
+  vignette();
+  caption(['One of these tires is', 'seven years older.'], t, 0, 99, 1400, 58); caption(['Can you tell which?'], t, 0, 99, 1560, 58);
+}
+function hookB(t) {                                              // la roue de secours dans le coffre, à la lampe : « The one tire you never check is the oldest one you own. »
+  const tt = T.spare - 0.2; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  camZ = 1.95; camC = [790, -330]; g.save(); cam(camZ, camC[0], camC[1]); back(tt); body(tt, 1); rearGlass(); trunk(T.lid + 5); wheel(tt); g.restore();
+  light(tt); phone(tt); vignette();
+  caption(['The one tire you never check'], t, 0, 99, 1440, 56); caption(['might be the oldest one you own.'], t, 0, 99, 1540, 56);
+}
+function hookC(t) {                                              // le nombre moulé dans la gomme, très gros : « This number is on every tire. Almost nobody knows what it says. »
+  const tt = T.d4 + 0.2; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  camZ = 5.2; camC = [OVAL[0] + 6, OVAL[1] + 4]; g.save(); cam(camZ, camC[0], camC[1]); back(tt); body(tt, 1); wheel(tt); g.restore();
+  light(tt); phone(tt); vignette();
+  caption(['This number is on every tire.'], t, 0, 99, 1440, 56); caption(['Almost nobody knows what it says.'], t, 0, 99, 1540, 56);
+}
+
 // ------------------------------------------------------------------ le plan unique
 function draw(t) {
+  if (HOOK === 'A') return hookA(t); if (HOOK === 'B') return hookB(t); if (HOOK === 'C') return hookC(t);
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
   const [z, cx, cy] = camAt(t); camZ = z; camC = [cx, cy];
   g.save(); cam(z, cx, cy);
