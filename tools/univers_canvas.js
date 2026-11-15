@@ -14,6 +14,7 @@
 //   standing(x, hy, o, shirt)  raton en buste debout, de face (sweat bleu ; shirt 'plaid' = chemise à carreaux de papa)
 //   car(t, o)            la berline crème vue de FACE avec raton au volant (o.dad = papa passager), ceinture, rétroviseur
 //   carSide()            flanc arrière de la berline, trappe à carburant ouverte (FD)
+//   carRear(t, o)        arrière de la berline vu de derrière, à plat (lit = éclairée par les phares du suiveur, tail = feux arrière, win = lunette) — Reel phares fantômes
 //   road(scroll)         route en perspective (horizon HZ = 800) ; station(t), pump(prix, flash), nozzle(gâchette, choc)
 //   sleeve(de, à, couleur), handPaw(x, y), paw(x, y, from)   bras et pattes ; engineIcon(x, y, s, couleur)
 // Extraites de essais/retro/film.html et essais/essence/film.html (14/11). Couleurs de la série : NAVY, ORANGE, CREAM.
@@ -313,5 +314,36 @@ function engineIcon(x, y, s, col) {
   g.beginPath(); g.moveTo(-60, -20); g.lineTo(-30, -20); g.lineTo(-30, -36); g.lineTo(-44, -36); g.lineTo(-44, -48); g.lineTo(10, -48); g.lineTo(10, -36); g.lineTo(-4, -36); g.lineTo(-4, -20); g.lineTo(30, -20);
   g.lineTo(44, -6); g.lineTo(56, -6); g.lineTo(56, -24); g.lineTo(70, -24); g.lineTo(70, 30); g.lineTo(56, 30); g.lineTo(56, 14); g.lineTo(44, 14); g.lineTo(30, 40); g.lineTo(-40, 40); g.lineTo(-60, 20);
   g.lineTo(-74, 20); g.lineTo(-74, 34); g.lineTo(-86, 34); g.lineTo(-86, -24); g.lineTo(-74, -24); g.lineTo(-74, -8); g.lineTo(-60, -8); g.closePath(); g.fill();
+  g.restore();
+}
+
+// ---- arrière de la berline crème, vue de derrière à plat (phares fantômes, 15/11) : origine au centre de la plaque, sol à +290, lunette x ±270 y −350..−130
+function carRear(t, o) {                          // o = { lit 0..1 (éclairée par les phares de celui qui suit), tail 0..1 (feux arrière), ring (cadre autour des feux), plate, wobble [dx, dy], win {x0,x1,y0,y1}, ground }
+  const lit = o.lit ?? 1, [wx, wy] = o.wobble || [0, 0], W = o.win || { x0: -270, x1: 270, y0: -350, y1: -130 }, GRD = o.ground ?? 290, ring = o.ring || 0, tail = o.tail || 0; g.save(); g.translate(wx, wy);
+  g.fillStyle = `rgba(0,0,0,${0.6 * lit})`; g.beginPath(); g.ellipse(0, GRD + 4, 420, 30, 0, 0, TAU); g.fill();
+  for (const s of [-1, 1]) { rr(s * 310 - 62, 120, 124, 172, 28, '#15171B'); g.fillStyle = `rgba(255,255,255,${0.08 * lit})`; g.fillRect(s * 310 - 50, 136, 100, 8); }
+  const L = c => `rgba(${c},${lit})`;
+  // caisse : pavillon, lunette, malle, pare-chocs ; la lumière vient du bas (nos phares) : bas clair, haut sombre
+  g.fillStyle = lin(0, -430, 0, 230, [[0, `rgba(80,76,70,${lit})`], [0.35, `rgba(150,143,130,${lit})`], [0.7, `rgba(233,226,210,${lit})`], [1, `rgba(214,206,190,${lit})`]]);
+  g.beginPath(); g.moveTo(-390, 230); g.lineTo(-390, -60); g.quadraticCurveTo(-392, -150, -330, -170); g.lineTo(-300, -360); g.quadraticCurveTo(-290, -420, -230, -425); g.lineTo(230, -425); g.quadraticCurveTo(290, -420, 300, -360); g.lineTo(330, -170); g.quadraticCurveTo(392, -150, 390, -60); g.lineTo(390, 230); g.closePath(); g.fill();
+  g.fillStyle = `rgba(0,0,0,${0.08 * lit})`; g.fillRect(-392, -165, 784, 10);                                             // arête de la malle
+  g.fillStyle = lin(0, 60, 0, 230, [[0, `rgba(60,58,56,${lit})`], [1, `rgba(40,39,38,${lit})`]]); g.beginPath(); g.roundRect(-400, 60, 800, 170, 26); g.fill();   // pare-chocs
+  g.fillStyle = `rgba(255,255,255,${0.12 * lit})`; g.fillRect(-380, 70, 760, 6);
+  // lunette : vitre sombre où l'on voit l'habitacle (dessiné à part, par cabin) ; ici seulement son cadre
+  g.fillStyle = `rgba(20,24,34,${lit})`; g.beginPath(); g.roundRect(W.x0 - 14, W.y0 - 12, W.x1 - W.x0 + 28, W.y1 - W.y0 + 24, 36); g.fill();
+  // feux arrière : éteints = plastique grenat sombre ; allumés = rouge vif, halo, reflet au sol
+  for (const s of [-1, 1]) { const x = s * 270; g.save(); g.translate(x, -15);
+    g.fillStyle = `rgba(74,32,38,${lit})`; g.beginPath(); g.roundRect(-100, -42, 200, 84, 18); g.fill();
+    g.fillStyle = `rgba(255,255,255,${0.10 * lit})`; g.beginPath(); g.roundRect(-90, -34, 180, 16, 8); g.fill();
+    if (ring > 0.01) { g.strokeStyle = `rgba(255,150,120,${ring})`; g.lineWidth = 6 + 4 * ring; shadow(18 * ring, 'rgba(255,120,90,0.9)'); g.beginPath(); g.roundRect(-108, -50, 216, 100, 22); g.stroke(); noShadow(); }
+    if (tail > 0.01) { shadow(70 * tail, `rgba(255,40,40,${0.95 * tail})`); g.fillStyle = `rgba(${Math.round(255)},${Math.round(50 + 30 * (1 - tail))},${Math.round(50)},${tail})`; g.beginPath(); g.roundRect(-96, -38, 192, 76, 16); g.fill(); noShadow();
+      g.fillStyle = `rgba(255,220,220,${0.5 * tail})`; g.beginPath(); g.roundRect(-80, -28, 160, 18, 8); g.fill(); }
+    g.restore(); }
+  if (tail > 0.01) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(0, GRD + 30, 50, 700, [[0, `rgba(255,40,40,${0.35 * tail})`], [1, 'rgba(255,40,40,0)']]); g.beginPath(); g.ellipse(0, GRD + 30, 820, 330, 0, 0, TAU); g.fill(); g.restore(); }
+  // plaque
+  g.fillStyle = `rgba(232,230,220,${lit})`; g.beginPath(); g.roundRect(-115, -55, 230, 100, 10); g.fill();
+  if (tail > 0.01) { shadow(24 * tail, 'rgba(255,255,255,0.8)'); g.fillStyle = `rgba(255,255,255,${0.5 * tail})`; g.beginPath(); g.roundRect(-115, -55, 230, 100, 10); g.fill(); noShadow(); }
+  g.fillStyle = `rgba(30,40,70,${lit})`; g.font = '900 54px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.plate || 'UH 4820', 0, -3);
+  g.fillStyle = `rgba(0,0,0,${0.25 * lit})`; g.beginPath(); g.ellipse(300, 252, 40, 16, 0, 0, TAU); g.fill();                 // échappement
   g.restore();
 }
