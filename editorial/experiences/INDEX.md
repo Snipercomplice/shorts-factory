@@ -30,15 +30,16 @@ rétroviseur, clé morte, essence, freins, volant) : 1 600 à 2 900 vues, 44-56 
 |---|---|---|---|---|
 | Dernière pince (ép. 44) | 95,6 k à ≈ H+13 | brancher des câbles : presque tout conducteur l'a fait ou le fera | étincelle, la batterie peut exploser, à l'instant du geste | où mettre la dernière pince |
 | Filet de vidange (ép. 29) | 11,4 k à H+192 | serrer un bouchon « un tour de trop » : le réflexe de tout le monde avec une clé | le filet s'arrache, le bouchon tombe, l'huile part sur le sol | un procédé de réparation fascinant (percer plus gros, ressort d'acier) |
-| 3e Reel | à confirmer par h | | | |
+| Clé mains-libres morte (ép. 41, 14/11) | > 10 k (dit par h, relevé à faire) | démarrer avec sa clé : tous les conducteurs de voiture récente | la voiture ne démarre pas, on est bloqué tout de suite | poser la clé contre le bouton START |
 
-**Fait** : les deux à plus de 10 k combinent (1) un **geste que presque tout le monde fait ou fera de ses mains**, (2) une
+**Fait** : les trois à plus de 10 k combinent (1) un **geste que presque tout le monde fait ou fera de ses mains**, (2) une
 erreur qui a une **conséquence physique immédiate et visible** (étincelle, huile au sol) : c'est l'urgence, (3) un
 **geste ou un procédé utile** à la fin. Les meilleurs suivants plafonnent à 4,3 k (ép. 22, carburant premium : un mythe
 d'argent, sans urgence).
 **Ce qui a échoué au même filtre** : tapis (rare, conséquence lointaine), phares fantômes (rien ne se passe sous les
 yeux), garage (CO lent et invisible), portière (conséquence faible), poignée de coffre (berlines seulement).
-**Limite** : n = 2 ; d'autres facteurs jouent (pince : saison, plan neuf ; ép. 29 : procédé satisfaisant à regarder).
+**Observation** : la clé morte donnait la solution dès la 2e phrase et a quand même passé 10 k : le sujet (largeur +
+urgence) pèse plus que la structure du hook. **Limite** : n = 3 ; d'autres facteurs jouent (pince : saison, plan neuf ; ép. 29 : procédé satisfaisant à regarder).
 
 ## Refusés par h avant publication (contre-exemples)
 - Phares fantômes (sujet, 15/11 18:08) : « le sujet est nul, il ne crée pas du tout d'urgence ».

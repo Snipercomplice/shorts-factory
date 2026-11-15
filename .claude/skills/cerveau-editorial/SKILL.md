@@ -57,11 +57,13 @@ pourrait le surprendre ; la question à laquelle il voudrait connaître la répo
 cette réponse.
 **Si le sujet n'offre aucune tension intéressante, remettre en question le sujet plutôt que de lui fabriquer
 artificiellement un hook.** Écrire la croyance du spectateur en une phrase ; si on ne peut pas l'écrire, le sujet est
-faible (la portière gelée : utile, sans doute réel chez le spectateur). **Filtre de nos succès** (nos deux Reels à plus de 10 k, h 15/11 après deux sujets refusés) :
+faible (la portière gelée : utile, sans doute réel chez le spectateur). **Filtre de nos succès** (nos trois Reels à plus de 10 k : pince, filet de vidange, clé morte ; h 15/11 après deux sujets refusés) :
 (1) un geste que presque tout le monde fait ou fera de ses mains ; (2) une erreur à conséquence physique immédiate et
 visible (l'urgence : étincelle, huile au sol), pas un risque lointain ou invisible ; (3) un geste ou un procédé utile à
 emporter. Un sujet qui rate (1) ou (2) ne va pas en comparaison, même bien sourcé ou original (tapis, phares fantômes,
-poignée de coffre : refusés). Ce filtre est une observation (n = 2) : il se révise avec les stats.
+poignée de coffre : refusés). Ce filtre est une observation (n = 3) : il se révise avec les stats. Avant tout : chercher le sujet dans
+`episodes/CATALOGUE.md` et `mesures/stats_reels.csv` ; un sujet déjà publié sous 3 k vues sort, sauf angle neuf démontré
+(phares fantômes = doublon de l'ép. 21, 2,1 k).
 
 ### Étape 2 — Explorer plusieurs angles
 Ne pas transformer automatiquement chaque sujet en question rhétorique (« …right? » n'est qu'un mécanisme parmi d'autres).
