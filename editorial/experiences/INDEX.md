@@ -25,7 +25,23 @@ Shorts EN ép. 25-33 : record ép. 29 (filet) 10 986 vues, 72 %, 1,55 ‰. Reels
 rétroviseur, clé morte, essence, freins, volant) : 1 600 à 2 900 vues, 44-56 % ; médiane IG 50 % regardé, 0,5 ‰ partages
 (n = 27). Détail : `../../mesures/stats_reels.csv`, `/mnt/project-files/recherche/grille_retention_approfondie_2026-11-15.md` § 8.
 
+## Ce que disent nos Reels à plus de 10 k vues (15/11, h : « ça touche le maximum de monde »)
+| Reel | Vues IG | Le geste | Ce qui se passe tout de suite si on se trompe | Ce qu'on emporte |
+|---|---|---|---|---|
+| Dernière pince (ép. 44) | 95,6 k à ≈ H+13 | brancher des câbles : presque tout conducteur l'a fait ou le fera | étincelle, la batterie peut exploser, à l'instant du geste | où mettre la dernière pince |
+| Filet de vidange (ép. 29) | 11,4 k à H+192 | serrer un bouchon « un tour de trop » : le réflexe de tout le monde avec une clé | le filet s'arrache, le bouchon tombe, l'huile part sur le sol | un procédé de réparation fascinant (percer plus gros, ressort d'acier) |
+| 3e Reel | à confirmer par h | | | |
+
+**Fait** : les deux à plus de 10 k combinent (1) un **geste que presque tout le monde fait ou fera de ses mains**, (2) une
+erreur qui a une **conséquence physique immédiate et visible** (étincelle, huile au sol) : c'est l'urgence, (3) un
+**geste ou un procédé utile** à la fin. Les meilleurs suivants plafonnent à 4,3 k (ép. 22, carburant premium : un mythe
+d'argent, sans urgence).
+**Ce qui a échoué au même filtre** : tapis (rare, conséquence lointaine), phares fantômes (rien ne se passe sous les
+yeux), garage (CO lent et invisible), portière (conséquence faible), poignée de coffre (berlines seulement).
+**Limite** : n = 2 ; d'autres facteurs jouent (pince : saison, plan neuf ; ép. 29 : procédé satisfaisant à regarder).
+
 ## Refusés par h avant publication (contre-exemples)
+- Phares fantômes (sujet, 15/11 18:08) : « le sujet est nul, il ne crée pas du tout d'urgence ».
 - Pédale coincée (`essais/pedale/`, 15/11 00:42) : urgence rare non vécue, 11 plans hachés, scénario en liste de « pas ça ».
 - Bouchon du radiateur (`essais/radiateur/`, 15/11 01:09) : son bricolé, validation sur 3 images sautée.
 - Portière v1-v4, garage V1 : voir leurs fiches.
