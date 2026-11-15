@@ -69,7 +69,9 @@ if [ -n "${UPLOADPOST_API_KEY:-}" ]; then
   for ep in $eps; do python3 tools/youtube_uploadpost.py "$ep" || echec=1; done
 fi
 [ -f "$C/facebook_token.json" ] && { python3 tools/facebook_publish.py || echec=1; }
-[ -f "$C/instagram_token.json" ] && { python3 tools/instagram_publish.py || echec=1; }
+# --attendre-min 20 : GitHub ne lance qu'une petite partie des crons (3 sur ~30 le 15/11) ; un créneau Instagram à moins de
+# 30 min est donc attendu dans ce passage plutôt que laissé à un cron qui risque de sauter. À moins de 10 min : publié tout de suite.
+[ -f "$C/instagram_token.json" ] && { python3 tools/instagram_publish.py --attendre-min 20 || echec=1; }
 
 # Jeton Instagram : ici il n'est jamais renouvelé (secret figé) ; il meurt 60 jours après « renouvele ». Rappel à h 10 jours avant.
 [ -f "$C/instagram_token.json" ] && python3 - "$C/instagram_token.json" <<'PY'
