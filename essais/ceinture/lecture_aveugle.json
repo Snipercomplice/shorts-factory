@@ -1,0 +1,30 @@
+{
+ "story": "A passenger pulls out a seatbelt to fasten it in a vehicle. The video zooms into the internal retractor mechanism to visually demonstrate how the spool, gear teeth, and orange locking pawl interact. As the belt extends and retracts slightly, the locking mechanism engages to prevent further webbing from feeding out ('1 INCH LOCKED'). The clip finishes by showing the seatbelt held securely locked across the seat.",
+ "problem": "There is no defect shown; the video illustrates how an Automatic Locking Retractor (ALR) seatbelt mechanism operates under tension.",
+ "fix": "The seatbelt is pulled all the way out and allowed to retract slightly until the internal pawl locks the gear in place.",
+ "first_frame": "The first frame shows a person's hand pulling a seatbelt strap across a seat, making it immediately clear the video is about seatbelts and inviting curiosity about how they work.",
+ "unclear": [
+  "Specific mechanical terms for the internal retractor gears and levers",
+  "Small text callout reading '1 INCH LOCKED' in the lower-middle frames"
+ ],
+ "readable_on_phone": 7,
+ "one_fix": "Enlarge and brighten text callouts like '1 INCH LOCKED' so key technical moments are easier to read on small screens.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1256,
+  "candidatesTokenCount": 290,
+  "totalTokenCount": 2189,
+  "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1080
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 176
+   }
+  ],
+  "thoughtsTokenCount": 643,
+  "serviceTier": "standard"
+ }
+}
