@@ -9,7 +9,7 @@ ouverture choisie par h parmi trois.
   Dossier : `essais/pneus_age/PREPRODUCTION.md`.
 - **Spectateur** : juge un pneu à sa gomme ; n'a jamais lu le code ; ne pense pas à la roue de secours.
 - **Angle et mécanismes** : 2 prise de position A/B, 3 défi d'observation, 10 questions enchaînées, 11 la caméra entre
-  dans l'objet, 14 fiche finale.
+  dans l'objet, 15 fiche finale.
 - **Hook** : 0 s, deux roues A et B identiques ; question écrite en haut et dite : « Which of these tires is seven years
   older? A... or B? » (son coupé : le défi se comprend dès 0 s).
 - **Progression** : laquelle ? → « Same tread. Same shine. » → où est la réponse ? (zoom dans l'ovale) → 24 | 19 →

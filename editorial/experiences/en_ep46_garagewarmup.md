@@ -9,7 +9,7 @@ Test « mise en scène à sujet égal » : V1 rendue puis écartée, V2 publiée
 - **Spectateur** : croit que la porte ouverte suffit ; geste fait de ses mains par matin froid ; ignore que le gaz
   entre dans la maison. Passe le test des 3 questions (geste, danger, envie de vérifier).
 - **Angle et mécanismes** : 1 croyance renversée, 5 danger montré à 0 s, 8 escalade, 9 information nouvelle par fenêtre
-  de 3 s, 14 fiche finale à garder.
+  de 3 s, 15 fiche finale à garder.
 - **Hook** : 0 s, plan large : garage sous la neige, voiture qui fume, porte rigide qui monte en 1 s ; « Garage door wide
   open... so it's safe to warm up in here, right? »
 - **Progression** : « right? » → « Not all the fumes go out. Some slip into the house. » → CO sans couleur ni odeur →

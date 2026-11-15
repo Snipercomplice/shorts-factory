@@ -7,7 +7,7 @@ Référence de qualité de h (« étalon », 15/11). Fiche rétrospective : cons
   étincelle, manuels Mazda, Jeep, Kia). Choisi par Claude seul. Dossier : `essais/demarrage/PREPRODUCTION.md`.
 - **Spectateur** : croit « rouge, rouge, noir, noir » (noir sur noir) ; a déjà tenu ou regardé tenir ces pinces ; ignore le
   gaz et l'étincelle ; saison des batteries à plat.
-- **Angle et mécanismes** : 1 croyance renversée, 5 enjeu montré / geste caché, 8 escalade, 11 un lieu, 12 réponse tard.
+- **Angle et mécanismes** : 1 croyance renversée, 5 enjeu montré / geste caché, 8 escalade, 11 un lieu, 13 réponse tard.
 - **Hook** : 0 s, vue de dessus d'une batterie la nuit sous la neige, pince noire ouverte au-dessus de la borne −,
   claquement + étincelle réels ; texte « WHERE DOES THIS GO? » ; voix « Ever jump-started a car? Think about where your last
   clamp went. » (question sur un souvenir, sans réponse).
