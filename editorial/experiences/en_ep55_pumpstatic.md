@@ -14,7 +14,7 @@ Sélection : `editorial/selection/2026-11-16_statique_pompe.md`. Dossier : `essa
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v2 | ouverture « résultat d'abord avec fausse piste » : feu au goulot dès 0 s, téléphone à la main, ralenti, WHAT STARTED THIS?, PHONE?, ◀◀ sur « But » | attend h |
+| v2 | ouverture « résultat d'abord avec fausse piste » : feu au goulot dès 0 s, téléphone à la main, ralenti, WHAT STARTED THIS?, PHONE?, ◀◀ sur « But » | h 13:50 : « top publie » → **validé** |
 | v1 | 31,3 s, voix Kore ×1,12 (85 mots), 2 coupes + 1 souvenir encadré ; ouverture calme (pistolet, téléphone rangé) | h 13:33 : « bien mais le début n'est pas assez percutant » |
 
 ## Pronostics (règle 14)
@@ -28,7 +28,7 @@ Sélection : `editorial/selection/2026-11-16_statique_pompe.md`. Dossier : `essa
 - n = 1 ; publier seul dans son créneau ; comparer à la pédale, aux essuie-glaces et à la neige au même âge.
 
 ## Publication
-Feu vert de h : (à venir) · publish_at : (à venir)
+Feu vert de h : 16/11 13:50 Bruxelles « top publie » · publish_at 2026-11-16T12:58:00Z (13:58 Bruxelles) · 2e Reel de la journée NY (essuie-glaces 1 h 15 avant : comparer les deux au même âge en tenant compte de ce voisinage)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
