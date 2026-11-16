@@ -32,11 +32,14 @@ const KEY = /^(sink|why\?|can\.|sucks|air|press,?|rushes|diaphragm,|foot\.|off\?
 const T = { btn: 0.0, sink0: 0.12, sink1: 0.5, ban0: 1.35, ban1: 5.6, trav0: 3.2, rev: 4.5, dive0: 5.3, dive1: 6.9, suck0: 5.6, suck1: 7.25, med0: 7.1,
   press: 7.67, air: 8.6, hit: 8.86, tagD: 9.6, arr0: 10.15, rel: 11.3, off: 11.82, nosuck: 12.54, res0: 12.6, p: [13.4, 14.2, 15.0], stone: 16.47,
   on2: 16.98, drive: 17.25, dies: 17.95, pump: [19.55, 20.05], dont: 20.79, ghost: 22.15, rew: 23.22, hard: 24.62, holdTag: 25.5, stop0: 25.0, stop1: 26.0, card: 26.25, end: 27.6 };
-window.DUR = T.end; window.SHOTS = [0, T.end]; window.COUPES = [];
+// v2 (h 16/11 02:34 « la femme parle un peu trop vite ») : voix ×1,12 au lieu de ×1,253 ; tout le film est ralenti du même rapport (KT),
+// les temps ci-dessus restent ceux de la v1 (voix décalée de 0,45 s × KT = 0,50 s).
+const KT = 1.253 / 1.12;
+window.DUR = T.end * KT; window.SHOTS = [0, T.end * KT]; window.COUPES = [];
 const EV = [['start', T.btn], ['pshh0', T.sink0], ['banner', T.ban0], ['whoosh', T.trav0], ['dive', T.dive0], ['suck', T.suck0], ['press', T.press], ['air', T.air], ['hit', T.hit],
   ['release', T.rel], ['off', T.off], ['p1', T.p[0]], ['p2', T.p[1]], ['p3', T.p[2]], ['stone', T.stone], ['on2', T.on2], ['dies', T.dies], ['pump', T.pump[0]], ['pump', T.pump[1]],
   ['dont', T.dont], ['ghost', T.ghost], ['burn', 22.45], ['rew', T.rew], ['hard', T.hard], ['stop', T.stop1], ['card', T.card]];
-window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t })) });
+window.timeline = () => ({ dur: +(T.end * KT).toFixed(3), events: EV.map(([n, t]) => ({ name: n, t: +(t * KT).toFixed(3) })) });
 
 // ------------------------------------------------------------------ état du récit (courbes clés, interpolation douce)
 const K = (pts) => t => curve(pts, t);
@@ -356,5 +359,5 @@ function draw(t) {
   medallion(t); engineChip(t); reserve(t); rewindIcon(t); banner(t); finalCard(t);
   if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
 }
-window.draw = draw; draw(0);
+const drawV1 = draw; window.draw = t => drawV1(t / KT); window.draw(0);
 </script></body></html>
