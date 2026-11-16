@@ -72,7 +72,10 @@ def hot_shorts(channels):
                                  f"https://www.youtube.com/{handle}/shorts") or "{}")
         except json.JSONDecodeError:
             d = {}
-        vids = [e for e in d.get("entries") or [] if e.get("id") and e.get("view_count")]
+        if not isinstance(d, dict):   # chaîne introuvable ou refusée : yt-dlp --ignore-errors écrit « null » (16/11)
+            seen.append(f"{handle} : ignorée (yt-dlp n'a rien renvoyé)")
+            continue
+        vids = [e for e in d.get("entries") or [] if isinstance(e, dict) and e.get("id") and e.get("view_count")]
         if len(vids) < 6:
             seen.append(f"{handle} : ignorée ({len(vids)} Shorts lus)")
             continue
@@ -93,7 +96,7 @@ def hot_shorts(channels):
             if not (ts.isdigit() and views.isdigit()):
                 continue
             age = (now - int(ts)) / 86400
-            v = next(x for x in vids if x["id"] == vid)
+            v = next((x for x in vids if x["id"] == vid), {})
             if 1 <= age <= MAX_AGE:
                 rows.append({"x": int(views) / med, "views": int(views), "age": age, "id": vid,
                              "title": v.get("title") or "", "channel": d.get("channel") or handle, "tag": tag})
