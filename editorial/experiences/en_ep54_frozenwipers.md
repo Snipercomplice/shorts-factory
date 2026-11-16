@@ -14,11 +14,11 @@ Sélection : `editorial/selection/2026-11-16_essuie_glaces_givres.md`. Dossier :
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v2 | casse en gros plan (flèche d'effort, caoutchouc étiré puis arraché) ; ouverture racontée (voiture qu'on démarre, patte vers la commande, clic, la caméra fonce sur la lame) | attend h |
+| v2 | casse en gros plan (flèche d'effort, caoutchouc étiré puis arraché) ; ouverture racontée (voiture qu'on démarre, patte vers la commande, clic, la caméra fonce sur la lame) | h 12:37 : « top publie! » → **validé** |
 | v1 | 24,3 s, voix Kore ×1,12, un seul plan | h 12:14 : « bien », mais la casse « pas assez représentative » et « le storytelling du début aussi » |
 
 ## Pronostics (règle 14)
-- Claude : 3-10 k (≈ 30 % de passer 10 k). h : à écrire avant publication.
+- Claude : 3-10 k (≈ 30 % de passer 10 k). h : non écrit au feu vert (demandé à 12:45).
 
 ## Hypothèses écrites avant publication
 - **H-A** : abandon < 3 s ≤ 25 % et ≥ 2 400 comptes touchés à H+3. Au-delà de 30 % : une lame immobile n'arrête pas le défilement (l'action est un effort, pas un mouvement).
@@ -28,7 +28,7 @@ Sélection : `editorial/selection/2026-11-16_essuie_glaces_givres.md`. Dossier :
 - n = 1 ; publier seul dans son créneau ; comparer à la pédale, aux écrous et à la neige au même âge.
 
 ## Publication
-Feu vert de h : — · publish_at — · FB — / IG —
+Feu vert de h : 16/11 12:37 Bruxelles « top publie! » · publish_at 2026-11-16T11:42:00Z · FB — / IG — (à relever)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
