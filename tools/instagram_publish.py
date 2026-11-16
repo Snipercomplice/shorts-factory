@@ -183,7 +183,9 @@ def publier(tok, uid, ep, maintenant=False, attendre_min=0):
     if not os.path.exists(os.path.join(ep, "publication.json")):   # épisode arrêté avant l'étape 8 (ép. 27, 28 le 3/11) :
         return                                                     # ne doit pas faire tomber toute la tournée
     pub = load(ep, "publication.json")
-    if s.get("instagram_id") or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
+    # « abandonné… » dans plateformes.instagram : h a renoncé à cette plateforme pour l'épisode (ex. créneau raté)
+    abandon = (s.get("plateformes") or {}).get("instagram", "").startswith("abandonné")
+    if s.get("instagram_id") or abandon or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
         return
     if not maintenant:
         d, pause = echeance(s["publish_at"], datetime.now(timezone.utc), attendre_min)

@@ -78,6 +78,7 @@ def programmer(t, ep, rattrapage=False):
         return                                                     # ne doit pas faire tomber toute la tournée
     pub = load(ep, "publication.json")
     raison = ("déjà envoyé (facebook_id dans statut.json)" if s.get("facebook_id") else
+              "abandonné par h (plateformes.facebook)" if (s.get("plateformes") or {}).get("facebook", "").startswith("abandonné") else
               f"étape « {s['etape']} », vidéo pas encore validée" if s["etape"] not in ETAPES_VALIDEES else
               "pas de publish_at dans statut.json" if not s.get("publish_at") else None)
     if raison:
