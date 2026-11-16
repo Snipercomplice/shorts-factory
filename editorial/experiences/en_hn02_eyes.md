@@ -27,6 +27,7 @@ Dossier : `essais/yeux/` (film.html, son.py, voix/, CONTROLE.md).
 
 ## Publication
 Feu vert de h : 16/11 13:34Z (14:34 Bruxelles) « publie! » · compte : actuel (@underthehoodcars IG + FB, recommandation de Claude, non contredite) · publish_at : 2026-11-16T13:42:00Z · pronostic de h : non donné avant publication
+**PUBLIÉ** : FB 13:40Z (id 1504102478265697, https://www.facebook.com/reel/1504102478265697), IG 13:42Z (id 18127716920316951, https://www.instagram.com/reel/DfzfHj0gF_D/), question en commentaire. 3e Reel de la journée de New York. Jalons H+3 17:42, H+24 17/11 14:42, H+72 19/11 14:42 (Bruxelles).
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
