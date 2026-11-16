@@ -341,6 +341,29 @@ async function collecter($: EngineInterface, depot: string, journal: string): Pr
   return v
 }
 
+// Le même tableau en texte, pour /vue : il s'affiche dans la conversation même quand l'app ne montre pas le panneau.
+function resume(v: Vue): string {
+  if (v.erreur) return `Vue d'ensemble : ${v.erreur}`
+  const bloc = (titre: string, lignes: string[]) => (lignes.length ? [`**${titre}**`, ...lignes.map(l => `- ${l}`), ''] : [])
+  const enCours = v.episodes.filter(ep => ep.libelle !== 'publié' && ep.libelle !== 'programmé').map(ep => `${ep.serie} ${ep.numero} ${ep.sujet} · ${ep.libelle}`)
+  const prog = v.episodes
+    .filter(ep => ep.publishAt && Date.parse(ep.publishAt) > v.luA)
+    .sort((a, b) => Date.parse(a.publishAt!) - Date.parse(b.publishAt!))
+    .map(ep => `${ep.serie} ${ep.numero} ${ep.sujet} · ${paris(ep.publishAt!)}`)
+  return [
+    ...bloc('À surveiller', v.alertes.map(a => `⚠ ${a}`)),
+    ...bloc('Test A7-A9', v.testA7.length ? v.testA7 : ['pas encore de Reel A7-A9 publié']),
+    ...bloc('Décollage du dernier Reel', v.decollage),
+    ...bloc('Derniers Reels', v.stats),
+    ...bloc('Abonnés', v.abonnes),
+    ...bloc('En cours', enCours),
+    ...bloc('Prochaines publications (Paris)', prog),
+    ...bloc('Tournée du Mac', [...v.tournee, ...v.echeances]),
+    ...bloc('Attend h', v.attente.slice(0, 6)),
+    `_main du ${v.dernierCommit ? paris(v.dernierCommit) : '?'}, lu ${paris(new Date(v.luA).toISOString())}_`,
+  ].join('\n')
+}
+
 async function rafraichir($: EngineInterface, depot: string, journal: string): Promise<void> {
   const v = await collecter($, depot, journal)
   await update($, vue, () => v)
@@ -361,9 +384,11 @@ export const register: Register = (on, options) => {
   })
 
   on('command.run', { command: 'vue' }, async $ => {
-    await rafraichir($, depot, journal)
-    await $.ui.open({ id: PANE, title: TITRE })
-    return { text: "Vue d'ensemble ouverte." }
+    const v = await collecter($, depot, journal)
+    await update($, vue, () => v)
+    const r = await $.ui.open({ id: PANE, title: TITRE })
+    const ou = r.isPlaced ? '' : `\n\n_(panneau latéral non affiché par cette app${'reason' in r ? ` : ${String(r.reason)}` : ''})_`
+    return { text: resume(v) + ou }
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
