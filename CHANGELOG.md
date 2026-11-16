@@ -1,4 +1,5 @@
 # Historique
+- 17/11 · Analyse du format des Reels qui ont percé (demande de h) : `recherche/format_reels_perces_2026-11-17.md` ; proposition « format papa » figé + pitch pot d'échappement sous la neige (attend h).
 - 17/11 · Appui-tête (en_ep60_headrest) publié IG 23:55Z / FB 23:53Z sur « publie » de h ; nom court et durée ajoutés (vue_reels.py).
 - 17/11 · Reel appui-tête (en_ep60_headrest) v1 : film Canvas 32,9 s, accroche « Could you break out of your own car? », vitre A feuilletée qui tient / B trempée qui éclate en un plan, R1 4,75 s, R2 compteur 0/6 ; style pince (Vastness −19,8 dB sous la voix), sans métronome ni carton GUIDE ; contrôle `essais/appui_tete/CONTROLE.md` ; attend le feu vert de h.
 - 16/11 · Clés à la porte (en_ep59_keyrelay) publié IG 21:51Z / FB 21:50Z ; nom court et durée ajoutés (vue_reels.py).
