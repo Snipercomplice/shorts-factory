@@ -1,0 +1,359 @@
+<!doctype html>
+<!-- Reel « statique à la pompe » (en_ep55_pumpstatic), 3e Reel du gel du règlement (editorial/reglement.md), 1er avec les accents A1-A6.
+     Pitch accepté par h le 16/11/2026 12:00 UTC : editorial/selection/2026-11-16_statique_pompe.md.
+     Style pince (palette, gros plans d'objets, pastilles, sous-titres) ; la variable = le sujet. Station de nuit, froid sec.
+     A (côté, pompe) : pistolet dans la trappe, chiffres qui défilent, le raton range son téléphone (autocollant NO PHONES) ; WHAT STARTS PUMP FIRES?
+       → registre PEI : PHONE 0 / STATIC ~200 → « From you. » : charges sur le sweat
+     B (de face, au volant) : il se glisse dans le siège chaud ; loupe veste/siège (+ / −) ; compteur de tension 1 500 V → 18 000 V pendant que l'air sèche (80 % → 20 %)
+     C (souvenir encadré) : la portière qui pique en hiver
+     A (côté) : il ressort, prend le pistolet, l'étincelle saute dans les vapeurs, flamme → ◀◀ → rester dehors (0 V) ou toucher la portière d'abord → carton.
+     Faits (relus le 16/11) : PEI (aucun incident documenté dû à un téléphone ; près de 200 incidents liés à la décharge statique ; « Never re-enter your vehicle
+     while refueling ») ; Colorado OPS (risque le plus haut par temps froid et sec ; décharge au point de remplissage ; toucher une partie métallique, « such as the door »,
+     à main nue avant le pistolet) ; ESDA tableau 1 (chaise en mousse uréthane : 18 000 V à 10-25 % HR, 1 500 V à 65-90 % HR) = EXEMPLE affiché comme tel.
+     Voix : voix/voix_montee.wav (repères voix/reperes.json, ×1,12), décalée de VD. Événements sonores : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/statique/film.html sortie.mp4 --fps 30   (?muet : sans textes, lecture à l'aveugle) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>const pillU = pill;
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const bump = (t, t0, d = 0.45) => t < t0 ? 0 : Math.sin(cl((t - t0) / d) * Math.PI);
+const ICE = '#9FD4FF', GREEN = '#7ED87E';
+// ------------------------------------------------------------------ temps : voix/reperes.json (×1,12) + VD
+const VD = 0.4;
+const R = { hook: 0, hook_fin: 1.85, experts: 2.12, experts_fin: 5.52, rare: 5.79, rare_fin: 7.67, static: 8.03, static_fin: 8.75, you: 9.07, you_fin: 10.19,
+  seat: 10.59, seat_fin: 14.06, jacket: 14.33, jacket_fin: 15.55, dry: 15.78, dry_fin: 16.95, volts: 17.06, volts_fin: 18.68, door: 19.04, door_fin: 20.93,
+  step: 21.24, step_fin: 22.0, grab: 22.11, grab_fin: 23.06, spark: 23.24, spark_fin: 24.91, stay: 25.31, stay_fin: 26.63, touch: 26.85, touch_fin: 28.23 };
+const V = {}; for (const k in R) V[k] = R[k] + VD;
+const T = { pocket0: 0.25, pocket1: 1.1, sign: V.hook + 0.8, zero: V.experts + 1.6, count0: V.rare + 0.1, count1: V.rare_fin, plus: V.you + 0.05,
+  cutB: V.seat - 0.06, slide0: V.seat + 0.35, slide1: V.seat + 1.5, warm: V.seat + 1.4, rub0: V.jacket, loupe0: V.jacket - 0.15, loupe1: V.volts_fin + 0.25,
+  memo0: V.door - 0.12, zap: V.door + 1.0, memo1: V.door_fin + 0.12, cutA: V.step - 0.12,
+  reach0: V.step + 0.05, reach1: V.grab_fin + 0.1, spk: V.spark + 0.42, fumes: V.grab + 0.35, rew0: V.stay - 0.32, rew1: V.stay + 0.25,
+  ok0: V.stay + 0.3, charge2: V.touch, touch0: V.touch + 0.05, touch1: V.touch + 0.6, spk2: V.touch + 0.62, grab2a: V.touch_fin + 0.05, grab2b: V.touch_fin + 0.6 };
+T.card = T.grab2b + 0.45; T.end = T.card + 1.6;
+window.DUR = T.end; window.SHOTS = [0, T.cutB, T.memo0, T.memo1, T.cutA, T.card, T.end]; window.COUPES = [T.cutB, T.cutA];
+// sous-titres : segments de reperes.json coupés en groupes au prorata des lettres (« | ») ; *mot* = mot clé orange
+const SEGS = [[V.hook, V.hook_fin, 'At the pump, | that sign blames | *your phone.*'], [V.experts, V.experts_fin, 'But pump *experts* | have never traced | a single fire | to one.'],
+  [V.rare, V.rare_fin, 'Almost *two hundred* | rare fires?'], [V.static, V.static_fin, '*Static.*'], [V.you, V.you_fin, 'From *you.*'],
+  [V.seat, V.seat_fin, "It's *cold,* | so you slide back | into your *warm seat* | while it fills."], [V.jacket, V.jacket_fin, 'Your jacket | *rubs* the seat.'],
+  [V.dry, V.dry_fin, 'In *dry* winter air,'], [V.volts, V.volts_fin, "that's *thousands* | of volts."], [V.door, V.door_fin, "That's why | your car door | *zaps* you in winter."],
+  [V.step, V.step_fin, 'You step out,'], [V.grab, V.grab_fin, 'grab the *nozzle...*'], [V.spark, V.spark_fin, 'and the *spark* | jumps into | the fumes.'],
+  [V.stay, V.stay_fin, 'So *stay out* | while it pumps.'], [V.touch, V.touch_fin, 'Or touch | the *door metal* | first.']];
+const SUBS = []; for (const [a, b, s] of SEGS) { const parts = s.split('|').map(x => x.trim()); const L = parts.map(p => p.replace(/\*/g, '').length), tot = L.reduce((x, y) => x + y, 0); let u = a;
+  parts.forEach((p, i) => { const d = (b - a) * L[i] / tot; SUBS.push([u, u + d + (i === parts.length - 1 ? 0.12 : 0), p]); u += d; }); }
+
+// ------------------------------------------------------------------ état du monde
+const PRICE = t => 21.37 + 0.62 * t;                      // la pompe tourne pendant tout le film (le plein continue)
+function volts(t) {                                       // tension du spectateur (exemple ESDA chaise en mousse : 1 500 V humide, 18 000 V sec)
+  if (t < T.rub0) return 0;
+  if (t < T.cutA) return lerp(0, 1500, sm(T.rub0, V.jacket_fin, t)) + 16500 * sm(V.volts - 0.05, V.volts_fin + 0.15, t);
+  if (t < T.spk) return 18000;
+  if (t < T.rew0) return 0;
+  if (t < T.rew1) return 18000 * sm(T.rew0, T.rew1 - 0.1, t);
+  if (t < T.charge2) return 18000 * (1 - sm(T.rew1, T.ok0, t));
+  if (t < T.spk2) return 18000 * sm(T.charge2, T.charge2 + 0.25, t);
+  return 18000 * (1 - sm(T.spk2, T.spk2 + 0.12, t));
+}
+const humid = t => lerp(80, 20, sm(V.dry, V.dry_fin + 0.1, t));
+const flame = t => t < T.spk + 0.04 ? 0 : t < T.rew0 ? sm(T.spk + 0.04, T.spk + 0.3, t) : 1 - sm(T.rew0, T.rew1 - 0.1, t);
+
+// ------------------------------------------------------------------ décor A : station de nuit vue de côté (monde)
+function nightStation(t) {
+  g.fillStyle = lin(0, -400, 0, 760, [[0, '#070C16'], [1, '#18263A']]); g.fillRect(-900, -600, 3200, 1400);
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(230,240,255,${0.25 + 0.4 * rnd(i * 3)})`; g.beginPath(); g.arc(-900 + rnd(i) * 3200, -500 + rnd(i + 9) * 650, 1.5 + 2 * rnd(i + 4), 0, TAU); g.fill(); }
+  g.fillStyle = '#2A2F38'; g.fillRect(-900, 700, 3200, 230);                                                  // la boutique au fond
+  for (let i = 0; i < 12; i++) { const x = -860 + i * 280; rr(x, 745, 200, 110, 8, 'rgba(255,214,150,0.72)'); g.fillStyle = 'rgba(255,200,120,0.12)'; g.fillRect(x - 30, 735, 260, 140); }
+  g.fillStyle = '#20252C'; g.fillRect(-900, 905, 3200, 26);
+  g.fillStyle = lin(0, 0, 0, 230, [[0, '#1A222D'], [1, '#262F3B']]); g.fillRect(-900, 0, 3200, 215);         // auvent
+  g.fillStyle = ORANGE; g.fillRect(-900, 196, 3200, 14);
+  for (let i = 0; i < 11; i++) { const x = -800 + i * 300; rr(x, 214, 180, 18, 8, '#FFF8E6'); g.fillStyle = rad(x + 90, 224, 10, 360, [[0, 'rgba(255,248,225,0.30)'], [1, 'rgba(255,248,225,0)']]); g.fillRect(x - 280, 214, 740, 560); }
+  g.fillStyle = lin(0, 1380, 0, 1920, [[0, '#6E6C68'], [1, '#3E3D3B']]); g.fillRect(-900, 1380, 3200, 900);   // dalle de béton éclairée par l'auvent
+  g.strokeStyle = 'rgba(20,20,20,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-900, 1660); g.lineTo(2300, 1610); g.stroke();
+}
+function sticker(t) {                                     // l'autocollant de la pompe : téléphone barré
+  const p = bump(t, T.sign - 0.1, 0.9), x = 180, y = 905;
+  g.save(); g.translate(x, y); g.scale(1 + 0.12 * p, 1 + 0.12 * p);
+  if (p > 0.01) { g.fillStyle = `rgba(255,107,26,${0.45 * p})`; g.beginPath(); g.arc(0, 0, 92, 0, TAU); g.fill(); }
+  g.fillStyle = '#FAFAF7'; g.beginPath(); g.arc(0, 0, 66, 0, TAU); g.fill();
+  rr(-22, -40, 44, 80, 9, '#20252C'); rr(-16, -30, 32, 52, 4, '#6F8DA6');
+  g.strokeStyle = '#D93A2B'; g.lineWidth = 12; g.beginPath(); g.arc(0, 0, 58, 0, TAU); g.stroke(); g.beginPath(); g.moveTo(-41, -41); g.lineTo(41, 41); g.stroke();
+  g.restore();
+}
+// la berline crème de profil, nez à droite ; trappe à carburant FD (univers) sur l'aile arrière, côté pompe
+const DOOR = [[700, 905], [1130, 905]];                   // portière arrière (bord arrière x = 700)
+function carProfile(t, fl) {
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(1150, 1430, 950, 46, 0, 0, TAU); g.fill();
+  const body = new Path2D(); body.moveTo(360, 960); body.quadraticCurveTo(350, 900, 400, 890); body.lineTo(560, 880); body.quadraticCurveTo(650, 700, 860, 690); body.lineTo(1500, 690);
+  body.quadraticCurveTo(1620, 695, 1760, 860); body.quadraticCurveTo(2050, 880, 2100, 960); body.quadraticCurveTo(2120, 1250, 2080, 1330); body.lineTo(400, 1330); body.quadraticCurveTo(355, 1250, 360, 960); body.closePath();
+  g.fillStyle = lin(0, 690, 0, 1330, [[0, '#F7F2E7'], [0.42, '#FBF8F0'], [0.6, '#E9E2D2'], [1, '#C9C0AD']]); g.fill(body);
+  g.save(); g.clip(body); g.fillStyle = 'rgba(255,248,225,0.14)'; g.fillRect(300, 880, 1900, 60); g.restore();                  // reflet des néons de l'auvent
+  const win = new Path2D(); win.moveTo(610, 885); win.quadraticCurveTo(690, 735, 870, 722); win.lineTo(1480, 722); win.quadraticCurveTo(1580, 728, 1690, 868); win.lineTo(610, 885); win.closePath();
+  g.fillStyle = lin(0, 720, 0, 880, [[0, '#3B4E62'], [1, '#1A2532']]); g.fill(win);
+  g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.moveTo(800, 726); g.lineTo(880, 724); g.lineTo(820, 882); g.lineTo(740, 883); g.fill(); g.beginPath(); g.moveTo(1250, 723); g.lineTo(1290, 723); g.lineTo(1250, 876); g.lineTo(1210, 877); g.fill();
+  g.fillStyle = '#1E2732'; g.fillRect(1125, 722, 26, 165); g.fillRect(690, 730, 18, 160);                                   // montants
+  g.strokeStyle = 'rgba(120,110,95,0.55)'; g.lineWidth = 4;                                                                // portières
+  g.beginPath(); g.moveTo(700, 890); g.lineTo(700, 1180); g.quadraticCurveTo(705, 1300, 760, 1325); g.moveTo(1138, 890); g.lineTo(1138, 1325); g.moveTo(1640, 880); g.quadraticCurveTo(1660, 1100, 1630, 1325); g.stroke();
+  for (const x of [1060, 1570]) { rr(x - 50, 948, 100, 26, 12, '#D9D1C0'); rr(x - 42, 952, 84, 14, 7, '#B9B1A0'); }       // poignées
+  g.strokeStyle = 'rgba(150,140,120,0.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(370, 1010); g.lineTo(2100, 1010); g.stroke();
+  for (const [x, arch] of [[560, 1], [1850, 1]]) {
+    g.fillStyle = '#1E2126'; g.beginPath(); g.arc(x, 1385, 190, Math.PI, TAU); g.fill();
+    g.fillStyle = lin(0, 1230, 0, 1540, [[0, '#2A2A2C'], [1, '#111']]); g.beginPath(); g.arc(x, 1385, 158, 0, TAU); g.fill();
+    g.fillStyle = rad(x, 1385, 10, 92, [[0, '#E8EAEC'], [1, '#9DA4AB']]); g.beginPath(); g.arc(x, 1385, 90, 0, TAU); g.fill();
+    g.strokeStyle = '#7E868E'; g.lineWidth = 8; for (let i = 0; i < 5; i++) { const a = i * TAU / 5 - 0.3; g.beginPath(); g.moveTo(x + Math.cos(a) * 22, 1385 + Math.sin(a) * 22); g.lineTo(x + Math.cos(a) * 82, 1385 + Math.sin(a) * 82); g.stroke(); }
+  }
+  rr(2060, 1010, 50, 60, 14, '#FFE9B8'); rr(352, 960, 26, 70, 10, '#B83A2B');                                              // phare, feu arrière
+  g.save(); g.translate(FD[0] - 70, FD[1]); g.rotate(-0.9); rr(-8, -62, 16, 124, 8, '#E6DFD0'); g.restore();                   // volet ouvert
+  g.fillStyle = '#E2DACB'; g.beginPath(); g.arc(FD[0], FD[1], 66, 0, TAU); g.fill();
+  g.fillStyle = rad(FD[0], FD[1], 4, 56, [[0, '#0D0F12'], [1, '#2C3036']]); g.beginPath(); g.arc(FD[0], FD[1], 54, 0, TAU); g.fill();
+  if (fl > 0.01) { g.save(); g.clip(body); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(FD[0], FD[1], 20, 420, [[0, `rgba(255,120,40,${0.16 * fl})`], [1, 'rgba(255,120,40,0)']]); g.fillRect(-200, 300, 1800, 1300); g.restore(); }
+}
+function vapors(t, k) {                                   // vapeurs d'essence autour du goulot (invisibles en vrai : schéma)
+  if (k < 0.01) return;
+  g.save(); g.globalAlpha = k;
+  for (let i = 0; i < 9; i++) {
+    const ph = (t * 0.35 + rnd(i)) % 1, x = FD[0] - 70 + rnd(i + 3) * 120 + 26 * Math.sin(t * 1.6 + i), y = FD[1] + 10 - ph * 170;
+    const a = 0.28 * Math.sin(ph * Math.PI);
+    g.strokeStyle = `rgba(214,236,170,${a})`; g.lineWidth = 9 + 8 * ph; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x, y + 40); g.bezierCurveTo(x + 22, y + 22, x - 22, y + 10, x + 4 * Math.sin(t * 3 + i), y - 30); g.stroke();
+  }
+  g.restore();
+}
+function fire(t, k) {                                     // feu éclair au goulot : langues de flamme opaques (lisibles sur la caisse crème), halo chaud discret
+  if (k < 0.01) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  g.fillStyle = rad(FD[0], FD[1] - 60, 10, 320 * k, [[0, `rgba(255,150,50,${0.22 * k})`], [1, 'rgba(255,110,30,0)']]); g.fillRect(FD[0] - 400, FD[1] - 450, 800, 800);
+  g.restore();
+  const layer = (sc, c0, c1, c2, n, seed) => {
+    for (let i = 0; i < n; i++) {
+      const s = (0.55 + 0.6 * rnd(i + seed)) * k * sc * (0.8 + 0.2 * Math.sin(t * 21 + i * 2.3)), x = FD[0] - 70 + i * (140 / (n - 1)) + 7 * Math.sin(t * 15 + i), h = 260 * s, w = 34 * s, f = Math.sin(t * 27 + i * 1.9) * 26 * s;
+      g.fillStyle = lin(0, FD[1] + 40, 0, FD[1] + 40 - h, [[0, c0], [0.5, c1], [1, c2]]);
+      g.beginPath(); g.moveTo(x - w, FD[1] + 40); g.bezierCurveTo(x - w * 1.4, FD[1] - h * 0.3, x + f - w * 0.3, FD[1] - h * 0.7, x + f, FD[1] + 40 - h); g.bezierCurveTo(x + f + w * 0.3, FD[1] - h * 0.7, x + w * 1.4, FD[1] - h * 0.3, x + w, FD[1] + 40); g.closePath(); g.fill();
+    } };
+  g.save(); g.globalAlpha = cl(k * 1.3);
+  layer(1.0, 'rgba(214,64,20,0.95)', 'rgba(240,96,24,0.85)', 'rgba(200,50,20,0)', 9, 0);
+  layer(0.7, 'rgba(255,170,40,1)', 'rgba(255,140,30,0.9)', 'rgba(255,120,30,0)', 8, 20);
+  layer(0.4, 'rgba(255,240,170,1)', 'rgba(255,220,120,0.9)', 'rgba(255,200,90,0)', 6, 40);
+  g.restore();
+}
+function spark(a, b, t, k, seed, w = 1) {                // arc électrique en zigzag (nouveau tracé à chaque image)
+  if (k < 0.01) return; const f = Math.floor(t * 30);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.fillStyle = rad(b[0], b[1], 2, 140 * w, [[0, `rgba(190,225,255,${0.8 * k})`], [1, 'rgba(120,180,255,0)']]); g.fillRect(b[0] - 160 * w, b[1] - 160 * w, 320 * w, 320 * w);
+  for (const [lw, col] of [[16 * w, `rgba(120,180,255,${0.45 * k})`], [5 * w, `rgba(255,255,255,${k})`]]) {
+    g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(...a);
+    for (let i = 1; i < 7; i++) { const u = i / 7, j = (rnd(f * 13 + i + seed) - 0.5) * 34 * w; g.lineTo(lerp(a[0], b[0], u) + j, lerp(a[1], b[1], u) + j * 0.7); }
+    g.lineTo(...b); g.stroke();
+  }
+  g.restore();
+}
+function charges(cx, cy, w, h, k, sign = '+', t = 0) {  // signes + qui pétillent sur le sweat (charge du corps)
+  if (k < 0.01) return; g.save(); g.font = '900 44px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const n = Math.round(14 * k);
+  for (let i = 0; i < n; i++) { const x = cx + (rnd(i * 7 + 1) - 0.5) * w, y = cy + (rnd(i * 5 + 2) - 0.5) * h, a = 0.55 + 0.45 * Math.sin(t * 9 + i * 1.3);
+    g.fillStyle = `rgba(255,107,26,${a})`; g.shadowColor = 'rgba(255,107,26,0.8)'; g.shadowBlur = 14; g.fillText(sign, x, y); }
+  g.restore();
+}
+// le raton debout près de la voiture (buste de face, univers) ; bras gauche (côté pompe) et droit dessinés ici
+const RX = 1010, HY = 640, SHL = [RX - 150, HY + 205], SHR = [RX + 150, HY + 205];
+const GRIP = nz(-235, 30), DOORPT = [770, 1000];
+function breath(t, k) { if (k < 0.01) return; for (let i = 0; i < 3; i++) { const ph = ((t + i * 0.6) % 1.8) / 1.8; if (ph > 0.7) continue; const a = 0.35 * Math.sin(ph / 0.7 * Math.PI) * k;
+  g.fillStyle = `rgba(235,242,250,${a})`; g.beginPath(); g.ellipse(RX - 30 - ph * 110, HY + 70 - ph * 60, 20 + ph * 60, 12 + ph * 30, 0, 0, TAU); g.fill(); } }
+function raccoonA(t, o) {
+  g.save(); g.beginPath(); g.rect(RX - 400, 0, 800, HY + 575); g.clip();
+  standing(RX, HY, { eyes: o.eyes || 'open', mouth: o.mouth || 'flat', lookX: o.lookX || 0, lookY: o.lookY || 0, eyeW: o.eyeW || 1, ears: o.ears || 0, brow: o.brow || 0, s: 1.5, tilt: o.tilt || 0, headDx: o.dx || 0 });
+  g.restore();
+  for (const sd of [-1, 1]) { rr(RX + sd * 70 - 58, HY + 545, 116, 245, 26, lin(0, HY + 545, 0, HY + 790, [[0, '#2A3442'], [1, '#1D242E']])); g.fillStyle = '#15181D'; g.beginPath(); g.ellipse(RX + sd * 80, HY + 790, 82, 30, 0, 0, TAU); g.fill(); }   // jean, chaussures
+  rr(RX - 196, HY + 535, 392, 50, 22, HOOD_D);                                                                                // ourlet du sweat
+  g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 5; g.beginPath(); g.moveTo(RX - 110, HY + 450); g.quadraticCurveTo(RX, HY + 430, RX + 110, HY + 450); g.stroke();   // poche ventrale
+  charges(RX, HY + 380, 300, 330, o.charge || 0, '+', t);
+  if (o.left) { sleeve(SHL, [o.left[0] + 30, o.left[1] + 18], HOOD); handPaw(o.left[0], o.left[1]); if (o.phone) { g.save(); g.translate(o.left[0] + 4, o.left[1] - 44); g.rotate(0.12); rr(-36, -64, 72, 128, 12, '#15191F'); rr(-30, -56, 60, 106, 6, '#9CC7E8'); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-22, -44, 44, 10); g.restore(); handPaw(o.left[0], o.left[1] + 6); } }
+  if (o.right) { sleeve(SHR, [o.right[0] - 20, o.right[1] + 18], HOOD); handPaw(o.right[0], o.right[1]); if (o.phone) { g.save(); g.translate(o.right[0] - 6, o.right[1] - 40); g.rotate(-0.15); rr(-34, -62, 68, 124, 12, '#15191F'); rr(-28, -54, 56, 102, 6, o.phone > 0.5 ? '#9CC7E8' : '#2B3644'); g.restore(); handPaw(o.right[0], o.right[1] + 4); } }
+}
+function shotA(t) {
+  const fl = flame(t); nightStation(t); carProfile(t, fl); pump(PRICE(t), false); sticker(t);
+  const late = t > T.cutA;
+  vapors(t, late ? 0.5 + 0.5 * ss(T.fumes - 0.4, T.fumes, t) * (1 - ss(T.spk + 0.1, T.spk + 0.4, t)) + 0.5 * ss(T.rew1, T.ok0, t) * 0 : 0.5);
+  // pose du raton
+  const o = { mouth: 'flat', eyes: 'open' };
+  if (!late) {                                                  // A1 : il range son téléphone, puis les charges apparaissent sur « From you. »
+    const pk = sm(T.pocket0, T.pocket1, t); o.left = [lerp(770, RX - 80, pk), lerp(HY + 300, HY + 470, pk)]; o.phone = pk < 0.85 ? 1 : 0;
+    if (pk > 0.97) o.left = null; o.lookX = lerp(0, -8, pk); o.lookY = 6 * (1 - pk);
+    o.lookX = t > T.sign - 0.2 ? -9 : o.lookX;                   // il regarde l'autocollant
+    o.charge = ss(T.plus, T.plus + 0.5, t); if (t > T.plus) { o.lookX = 0; o.lookY = 9; o.eyeW = 1.15; }
+    if (t > T.zero - 0.3) o.brow = 0.25 * (1 - ss(T.plus - 0.2, T.plus, t));
+  } else {                                                       // A2 : il ressort ; le pistolet ; l'étincelle ; ◀◀ ; rester dehors ; toucher la portière
+    o.charge = volts(t) / 18000;
+    let L = null;
+    if (t < T.rew0) { const r = sm(T.reach0, T.reach1, t); L = [lerp(SHL[0] - 60, GRIP[0], r), lerp(SHL[1] + 330, GRIP[1] - 10, r) - 40 * Math.sin(r * Math.PI)];
+      if (t > T.spk) { const k = jolt(t, T.spk, 1, 30, 6); L = [L[0] + 140 * sm(T.spk, T.spk + 0.15, t) - 20 * k, L[1] - 60 * sm(T.spk, T.spk + 0.15, t)]; o.eyeW = 1.35; o.mouth = 'o'; o.ears = -0.25; }
+      else { o.lookX = -10; o.lookY = 8; } }
+    else if (t < T.rew1) { const r = 1 - sm(T.rew0, T.rew1, t); L = [lerp(SHL[0] - 60, GRIP[0], r), lerp(SHL[1] + 330, GRIP[1] - 10, r)]; }
+    else if (t < T.touch0) { L = null; o.mouth = 'smile'; }
+    else if (t < T.grab2a) { const r = sm(T.touch0, T.touch1, t); L = [lerp(SHL[0] - 60, DOORPT[0], r), lerp(SHL[1] + 330, DOORPT[1], r)]; o.lookX = -6; o.lookY = 5; }
+    else { const r = sm(T.grab2a, T.grab2b, t); L = [lerp(DOORPT[0], GRIP[0], r), lerp(DOORPT[1], GRIP[1] - 10, r) - 50 * Math.sin(r * Math.PI)]; o.mouth = 'smile'; o.lookX = -10; o.lookY = 8; }
+    o.left = L;
+  }
+  breath(t, 1);
+  raccoonA(t, o);
+  nozzle(1, jolt(t, T.spk, 1, 40, 8));
+  if (late && o.left) handPaw(o.left[0], o.left[1]);             // la patte passe devant le pistolet
+  fire(t, fl);
+  if (late) { spark([GRIP[0] + 40, GRIP[1] - 10], [GRIP[0] - 30, GRIP[1] - 40], t, (t > T.spk - 0.02 && t < T.spk + 0.22 ? 1 : 0), 3, 1.2);
+    spark([DOORPT[0] + 10, DOORPT[1] - 6], [DOORPT[0] - 28, DOORPT[1] - 2], t, (t > T.spk2 - 0.02 && t < T.spk2 + 0.12 ? 0.8 : 0), 7, 0.55); }
+}
+
+// ------------------------------------------------------------------ décor B : de face, au volant (berline crème de l'univers)
+function shotB(t) {
+  g.fillStyle = lin(0, -200, 0, 900, [[0, '#070C16'], [1, '#1B2A3E']]); g.fillRect(-600, -600, 2300, 1500);
+  g.fillStyle = '#2A2F38'; g.fillRect(-600, 640, 2300, 300); for (let i = 0; i < 9; i++) rr(-560 + i * 260, 690, 190, 120, 8, 'rgba(255,214,150,0.65)');
+  g.fillStyle = lin(0, 0, 0, 230, [[0, '#1A222D'], [1, '#262F3B']]); g.fillRect(-600, 60, 2300, 170); g.fillStyle = ORANGE; g.fillRect(-600, 216, 2300, 12);
+  for (let i = 0; i < 8; i++) { const x = -500 + i * 300; rr(x, 230, 160, 16, 8, '#FFF8E6'); g.fillStyle = rad(x + 80, 238, 10, 320, [[0, 'rgba(255,248,225,0.25)'], [1, 'rgba(255,248,225,0)']]); g.fillRect(x - 240, 230, 640, 520); }
+  g.fillStyle = lin(0, 930, 0, 1900, [[0, '#6E6C68'], [1, '#3A3937']]); g.fillRect(-600, 930, 2300, 1100);
+  // la pompe à gauche de la voiture : chiffres qui tournent encore (« while it fills »)
+  g.save(); g.translate(-150, 470); g.scale(0.7, 0.7); g.beginPath(); g.rect(20, 460, 320, 1000); g.clip(); pump(PRICE(t), false); g.restore();
+  const slide = sm(T.slide0, T.slide1, t), rub = t > T.rub0 && t < V.volts_fin ? 1 : 0;
+  const wig = rub * (Math.sin((t - T.rub0) * 15) * 14), shiver = (1 - ss(T.warm, T.warm + 0.4, t)) * Math.sin(t * 60) * 3;
+  const warm = ss(T.warm - 0.3, T.warm + 0.6, t);
+  const o = { s: 1.18, cx: 560, cy: 1210, headDx: lerp(330, 0, slide) + wig + shiver, headDy: lerp(-40, 0, slide) + 18 * bump(t, T.slide1 - 0.15, 0.4) + Math.abs(wig) * 0.3,
+    tilt: lerp(0.25, 0, slide) + wig * 0.004, eyes: warm > 0.5 && t < V.dry ? 'closed' : (slide < 0.98 ? 'squeeze' : 'open'), mouth: warm > 0.5 ? 'smile' : 'grit', noHands: slide < 0.9 };
+  if (t > V.dry) { o.eyes = 'open'; o.mouth = t > V.volts ? 'o' : 'flat'; o.eyeW = 1 + 0.25 * ss(V.volts, V.volts + 0.4, t); o.lookY = -10; o.lookX = -14; }
+  car(t, o);
+  if (warm > 0.01) { g.save(); g.translate(560, 1210); g.scale(1.18, 1.18); const ws = new Path2D(); ws.moveTo(-248, -288); ws.quadraticCurveTo(0, -314, 248, -288); ws.lineTo(296, -92); ws.lineTo(-296, -92); ws.closePath();
+    g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,140,50,${0.16 * warm})`; g.fill(ws); g.restore(); }
+  // charges sur l'épaule du conducteur pendant le frottement
+  g.save(); g.translate(560, 1210); g.scale(1.18, 1.18); const ws2 = new Path2D(); ws2.moveTo(-248, -288); ws2.quadraticCurveTo(0, -314, 248, -288); ws2.lineTo(296, -92); ws2.lineTo(-296, -92); ws2.closePath(); g.clip(ws2); charges(130 + o.headDx, -108, 260, 26, ss(T.rub0, V.volts_fin, t), '+', t); g.restore();
+  // dehors : il fait froid (buée qui sort de la bouche avant d'entrer)
+}
+function loupe(t) {                                      // macro : la veste frotte le tissu du siège ; + sur la veste, − sur le siège
+  const a = ss(T.loupe0, T.loupe0 + 0.25, t) * (1 - ss(T.loupe1, T.loupe1 + 0.25, t)); if (a < 0.01) return;
+  const C = [300, 1205], RAD = 190, k = ss(T.rub0, V.volts_fin, t), sl = Math.sin((t - T.rub0) * 15) * 26 * (t < V.volts_fin ? 1 : 0);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; shadow(30, 'rgba(0,0,0,0.5)', 0, 8);
+  g.beginPath(); g.arc(...C, RAD, 0, TAU); g.fillStyle = '#121A24'; g.fill(); noShadow(); g.save(); g.clip();
+  // siège (bas) : tissu gris tissé
+  g.fillStyle = '#4A505A'; g.fillRect(C[0] - RAD, C[1] + 8, 2 * RAD, RAD);
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 6; for (let i = -12; i < 12; i++) { g.beginPath(); g.moveTo(C[0] + i * 22, C[1] + 8); g.lineTo(C[0] + i * 22 + 60, C[1] + RAD); g.stroke(); }
+  // veste (haut) : sweat bleu matelassé qui glisse
+  g.fillStyle = HOOD; g.fillRect(C[0] - RAD, C[1] - RAD, 2 * RAD, RAD + 8);
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 5; for (let i = -14; i < 14; i++) { g.beginPath(); g.moveTo(C[0] + i * 26 + sl, C[1] - RAD); g.lineTo(C[0] + i * 26 + sl - 50, C[1] + 8); g.stroke(); }
+  g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(C[0] - RAD, C[1] + 2, 2 * RAD, 10);
+  g.font = '900 46px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const n = Math.round(9 * k);
+  for (let i = 0; i < n; i++) { const x = C[0] - 150 + (i % 5) * 75 + (i > 4 ? 36 : 0) + sl * 0.6, y = C[1] - 60 - (i > 4 ? 70 : 0); g.fillStyle = ORANGE; g.fillText('+', x, y); }
+  for (let i = 0; i < n; i++) { const x = C[0] - 150 + (i % 5) * 75 + (i > 4 ? 36 : 0), y = C[1] + 70 + (i > 4 ? 66 : 0); g.fillStyle = ICE; g.fillText('−', x, y); }
+  g.restore();
+  g.strokeStyle = CREAM; g.lineWidth = 7; g.beginPath(); g.arc(...C, RAD, 0, TAU); g.stroke();
+  if (!MUET) { pill('JACKET', C[0], C[1] - RAD - 8, 1, CREAM); pill('SEAT', C[0], C[1] + RAD + 8, 1, CREAM); }
+  g.restore();
+}
+// ------------------------------------------------------------------ C : souvenir encadré, la portière qui pique en hiver
+function memo(t) {
+  const a = ss(T.memo0, T.memo0 + 0.18, t) * (1 - ss(T.memo1 - 0.18, T.memo1, t)); if (a < 0.01) return;
+  const sc = 0.94 + 0.06 * sm(T.memo0, T.memo0 + 0.3, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = 'rgba(6,10,18,0.6)'; g.fillRect(0, 0, 1080, 1920);
+  g.translate(540, 900); g.scale(sc, sc); shadow(40, 'rgba(0,0,0,0.6)', 0, 12); rr(-430, -470, 860, 900, 40, '#F7F2E7'); noShadow();
+  const card = new Path2D(); card.roundRect(-410, -450, 820, 860, 30); g.save(); g.clip(card);
+  g.fillStyle = lin(0, -450, 0, 410, [[0, '#FBF8F0'], [0.55, '#EDE6D6'], [1, '#CFC6B3']]); g.fillRect(-410, -450, 820, 860);           // panneau de portière en gros plan
+  g.fillStyle = lin(0, -450, 0, -180, [[0, '#2C3B4C'], [1, '#18222E']]); g.fillRect(-410, -450, 820, 250);                               // bas de la vitre
+  g.fillStyle = '#1E2732'; g.fillRect(-410, -205, 820, 18);
+  g.strokeStyle = 'rgba(150,140,120,0.45)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-410, 60); g.lineTo(410, 60); g.stroke();
+  rr(-150, -110, 300, 80, 38, '#D9D1C0'); rr(-128, -98, 256, 50, 25, '#B9B1A0'); rr(-110, -88, 220, 34, 17, lin(0, -88, 0, -54, [[0, '#E8EBEE'], [1, '#9AA2AA']]));   // poignée
+  // la patte qui approche, l'étincelle, le recul
+  const r = sm(T.memo0 + 0.15, T.zap, t), back = sm(T.zap + 0.02, T.zap + 0.25, t), k = jolt(t, T.zap, 1, 34, 7);
+  const px = lerp(330, 40, r) + 120 * back, py = lerp(330, -20, r) + 150 * back + 20 * k;
+  sleeve([520, 520], [px + 50, py + 40], HOOD); handPaw(px, py, 2.6);
+  spark([px - 40, py - 40], [-20, -60], t, t > T.zap - 0.02 && t < T.zap + 0.14 ? 1 : 0, 11, 1.1);
+  g.restore();
+  if (!MUET) pill('EVERY WINTER', 0, -470, 1, ICE);
+  g.restore();
+}
+// ------------------------------------------------------------------ habillage : bandeau-question, registre PEI, compteur, pastilles, carton
+function banner(t) { const a = ss(0.1, 0.25, t) * (1 - ss(V.experts - 0.15, V.experts + 0.1, t)); if (a < 0.01 || MUET) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(100, 150, 880, 130, 32, 'rgba(14,22,33,0.92)'); txt('WHAT STARTS PUMP FIRES?', 540, 217, 66, ORANGE, 1, 900); g.restore(); }
+function ledger(t) {                                    // registre PEI : téléphone 0, statique ~200
+  const a = ss(V.experts, V.experts + 0.25, t) * (1 - ss(T.cutB - 0.2, T.cutB, t)); if (a < 0.01 || MUET) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  rr(90, 130, 900, 330, 30, 'rgba(14,22,33,0.92)'); txt('PUMP FIRES ON RECORD', 540, 180, 40, 'rgba(244,241,234,0.75)', 1, 800);
+  // téléphone
+  const b1 = ss(V.experts + 0.4, V.experts + 0.7, t);
+  g.globalAlpha = a * b1; rr(120, 220, 400, 210, 22, '#1D2836'); txt('PHONE', 320, 262, 44, CREAM, 1, 900);
+  txt('0', 320, 360, 120, t > T.zero ? GREEN : CREAM, ss(T.zero - 0.3, T.zero, t), 900);
+  // statique
+  const b2 = ss(V.rare - 0.1, V.rare + 0.2, t), n = Math.round(198 * sm(T.count0, T.count1, t)), hot = ss(V.static, V.static + 0.15, t);
+  g.globalAlpha = a * b2; rr(560, 220, 400, 210, 22, hot > 0.5 ? '#3A2214' : '#1D2836'); g.strokeStyle = `rgba(255,107,26,${hot})`; g.lineWidth = 6; g.beginPath(); g.roundRect(560, 220, 400, 210, 22); g.stroke();
+  txt('STATIC', 760, 262, 44, hot > 0.5 ? ORANGE : CREAM, 1, 900); txt((n >= 198 ? '~200' : String(n)), 760, 360, 120, ORANGE, 1, 900);
+  g.globalAlpha = a; txt('PEI incident reports', 540, 490, 32, 'rgba(244,241,234,0.6)', 1, 700);
+  g.restore(); }
+function meter(t) {                                     // chiffre vivant : tension du corps, humidité de l'air
+  const a = ss(T.rub0 - 0.1, T.rub0 + 0.15, t) * (1 - ss(T.memo0 - 0.1, T.memo0 + 0.05, t) + ss(T.memo1 - 0.05, T.memo1 + 0.1, t)) * (1 - ss(T.card - 0.2, T.card, t)); if (a < 0.01 || MUET) return;
+  const v = volts(t), h = humid(t), ok = t > T.ok0 && v < 50;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = cl(a);
+  rr(90, 130, 900, 210, 30, 'rgba(14,22,33,0.92)');
+  // éclair
+  g.fillStyle = ok ? GREEN : ORANGE; g.beginPath(); g.moveTo(170, 165); g.lineTo(135, 245); g.lineTo(165, 245); g.lineTo(150, 305); g.lineTo(205, 215); g.lineTo(172, 215); g.lineTo(190, 165); g.closePath(); g.fill();
+  g.font = '800 34px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(244,241,234,0.7)'; g.fillText('YOU', 230, 180);
+  g.font = '900 104px Inter, Arial, sans-serif'; g.fillStyle = ok ? GREEN : ORANGE; g.fillText((Math.round(v / 100) * 100).toLocaleString('en-US') + ' V', 225, 265);
+  if (t < T.cutA) {                                      // humidité (seulement pendant le frottement)
+    g.strokeStyle = 'rgba(244,241,234,0.2)'; g.lineWidth = 3; g.beginPath(); g.moveTo(740, 160); g.lineTo(740, 310); g.stroke();
+    g.font = '800 34px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(244,241,234,0.7)'; g.textAlign = 'center'; g.fillText('AIR', 860, 180);
+    g.font = '900 76px Inter, Arial, sans-serif'; g.fillStyle = ICE; g.fillText(Math.round(h) + '%', 860, 258);
+    g.font = '700 28px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(159,212,255,0.75)'; g.fillText(h > 50 ? 'humid' : 'dry', 860, 312);
+    g.font = '600 30px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(244,241,234,0.6)'; g.fillText('Example: foam chair (ESD Association)', 540, 372);
+  }
+  g.restore(); }
+function pills(t) { if (MUET) return; const pill = (s, x, y, a, c) => { g.save(); g.font = '800 44px Inter, Arial, sans-serif'; const w = g.measureText(s).width + 56; g.restore(); pillU(s, cl(x, 30 + w / 2, 1050 - w / 2), y, a, c); };
+  const f = ss(T.fumes - 0.15, T.fumes + 0.1, t) * (1 - ss(T.spk + 0.5, T.spk + 0.7, t)); if (f > 0.01) { const [x, y] = toScreen(FD[0] - 10, FD[1] - 230); pill('FUMES', x, y, f, '#D6ECAA'); }
+  const r = ss(T.rew0, T.rew0 + 0.1, t) * (1 - ss(T.rew1, T.rew1 + 0.15, t)); if (r > 0.01) txt('◀◀', 540, 560, 130, CREAM, r * (0.75 + 0.25 * Math.sin(t * 20)), 900);
+  const s1 = ss(T.ok0, T.ok0 + 0.2, t) * (1 - ss(T.charge2 - 0.1, T.charge2 + 0.1, t)); if (s1 > 0.01) { const [x, y] = toScreen(RX, HY - 200); pill('STAY OUT ✓', x, y, s1, GREEN); }
+  const s2 = ss(T.spk2 + 0.1, T.spk2 + 0.3, t) * (1 - ss(T.card - 0.2, T.card, t)); if (s2 > 0.01) { const [x, y] = toScreen(DOORPT[0] + 40, DOORPT[1] - 190); pill('TOUCH METAL ✓', x, y, s2, GREEN); }
+}
+function card(t) {
+  const a = ss(T.card, T.card + 0.3, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * sm(T.card, T.card + 0.45, t) + 0.03 * cl((t - T.card) / (T.end - T.card));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = 'rgba(6,10,18,0.35)'; g.fillRect(0, 0, 1080, 1920); g.translate(540, 820); g.scale(sc, sc);
+  rr(-480, -230, 960, 460, 44, 'rgba(14,22,33,0.95)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, -230, 960, 460, 44); g.stroke();
+  txt('FILLING UP IN WINTER?', 0, -150, 60, ICE, 1, 900); g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-380, -85); g.lineTo(380, -85); g.stroke();
+  txt('1  STAY OUT WHILE IT PUMPS', 0, -10, 54, CREAM, 1, 900); txt('2  OR TOUCH METAL FIRST ✓', 0, 90, 54, ORANGE, 1, 900);
+  txt('then grab the nozzle', 0, 165, 36, 'rgba(244,241,234,0.7)', 1, 700);
+  g.restore(); }
+function subCap(str, t, a, b) {       // sous-titres de la série : très gras, blanc à contour sombre, mot clé *entre étoiles* en orange (bleu clair pour le froid)
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pop = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1470, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pop, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? (/cold|dry/i.test(w) ? ICE : ORANGE) : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 560, 1300, [[0, 'rgba(4,6,12,0)'], [1, 'rgba(4,6,12,0.5)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+// ------------------------------------------------------------------ caméras
+let camZ = 1, camC = [0, 0];
+function toScreen(x, y) { return [540 + camZ * (x - camC[0]), 1000 + camZ * (y - camC[1])]; }
+function keyCam(K, t) { let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const [t0, z0, x0, y0] = K[i - 1], [t1, z1, x1, y1] = K[i]; const u = sm(t0, t1, t);
+  return [Math.exp(lerp(Math.log(z0), Math.log(z1), u)), lerp(x0, x1, u), lerp(y0, y1, u)]; }
+const KA1 = [[0, 1.55, 450, 1000], [T.sign - 0.3, 1.55, 450, 1000], [T.sign + 0.5, 1.45, 420, 1010], [V.experts + 0.3, 1.25, 560, 1060], [V.static, 1.08, 660, 1010], [T.plus, 1.08, 660, 1010], [T.plus + 0.6, 1.45, 960, 1000], [T.cutB, 1.5, 965, 1000]];
+const KB = [[T.cutB, 0.98, 380, 1010], [T.slide0 + 0.2, 1.05, 470, 990], [T.slide1 + 0.3, 1.62, 680, 900], [V.jacket, 1.62, 680, 900], [V.volts_fin, 1.78, 690, 900], [T.cutA, 1.8, 690, 900]];
+const KA2 = [[T.cutA, 1.3, 760, 1010], [T.reach1 - 0.3, 1.45, 560, 1050], [T.spk, 1.6, 520, 1040], [T.spk + 0.3, 1.5, 540, 1030], [T.rew0, 1.5, 540, 1030], [T.rew1 + 0.2, 1.12, 640, 1010],
+  [T.charge2, 1.12, 660, 1010], [T.touch1, 1.3, 720, 1030], [T.grab2b, 1.3, 600, 1040], [T.end, 1.25, 600, 1030]];
+const EV = [['pump', 0], ['pocket', T.pocket0 + 0.5], ['sign', T.sign], ['zero', T.zero], ['count', T.count0], ['static', V.static], ['plus', T.plus], ['cutB', T.cutB], ['seat', T.slide1 - 0.1],
+  ['rub', T.rub0], ['dry', V.dry], ['volts', V.volts], ['memo', T.memo0], ['zap', T.zap], ['cutA', T.cutA], ['spark', T.spk], ['fire', T.spk + 0.04], ['rew', T.rew0], ['ok', T.ok0],
+  ['charge2', T.charge2], ['spark2', T.spk2], ['grab2', T.grab2b], ['card', T.card]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })) });
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  const inB = t >= T.cutB && t < T.cutA;
+  let [z, cx, cy] = keyCam(inB ? KB : (t < T.cutB ? KA1 : KA2), t);
+  z *= 1 + 0.006 * Math.sin(t * 0.8); cx += 3 * Math.sin(t * 0.6 + 1) + jolt(t, T.spk, 14, 40, 7); cy += 3 * Math.sin(t * 0.45) + jolt(t, T.spk, 9, 33, 7);
+  camZ = z; camC = [cx, cy];
+  g.save(); cam(z, cx, cy); if (inB) shotB(t); else shotA(t); g.restore();
+  vignette();
+  if (inB) { loupe(t); memo(t); }
+  banner(t); ledger(t); meter(t); pills(t); card(t);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
