@@ -191,7 +191,7 @@ idée nouvelle ; elle se dit à h avec ce défaut.
    clés en tableau, **arcs** pour ce qui vit (un piston ou une machine peuvent aller droit), squash/stretch dosé, timing, overlap (la pointe suit en retard,
    dépassement), ressorts amortis après un choc, actions secondaires au service de l'action. Jeu d'acteur : regard,
    paupières, mains ou antennes ; une intention lisible dans le corps. S'il y a du comique, il vient d'une action subie,
-   jamais d'une échelle fausse. Un contact se **calcule** (point touché sur la forme, pose courante comprise). Une
+   jamais d'une échelle fausse. Un contact se **calcule** (point touché sur la forme, pose courante comprise). Un choc fort se **dose** (`techniques_canvas.md` § Impact) : un seul gros impact par film, les autres petits. Une
    transformation du sujet est mise en scène (plan rapproché, étapes asymétriques), pas un fondu.
 5. Pas d'architecture pour des besoins hypothétiques ; un film maîtrisé plutôt qu'une démonstration.
 6. Son **après** l'animation approuvée : il amplifie les actions et les changements d'émotion, il ne masque pas une
@@ -228,6 +228,13 @@ vérifié** (pourquoi). Pas de note sur 10.
 9. **Accents du règlement (h 16/11)** : à quelle seconde la voix parle au spectateur (« your ») ; combien de maillons
    question → réponse (≥ 3) ; quel « c'est pour ça que… » vécu, avec sa source ; quel chiffre s'anime (compteur, jauge,
    courbe). Un accent absent est écrit comme tel, avec la raison.
+10. **Impact (h 16/11 « l'impact est nul à 12 s, c'est plat »)** : le gros impact du film (un seul) passe
+   `python3 tools/mesure_impact.py <export.mp4> <t_contact> --mot <t_mot_suivant>` (consultatif, repères non validés) : surtout
+   **≥ 60 % de l'énergie du choc au-dessus de 300 Hz** (le téléphone ne rend pas le grave : pince 80-96 %, whump neige jugé plat
+   18 %), retombée sans mot ≥ 0,8 s, mouvement ≥ 10 × la médiane ; impact contre voix et creux avant affichés (la pince les rate).
+   À l'image, sur la planche à 10 i/s : anticipation, arrêt sur image, secousse de la caméra, enfoncement du receveur, éclat,
+   débris, réaction de celui qui subit. Valeurs et code : `techniques_canvas.md` § Impact, `tools/impact_canvas.js`. Un critère
+   manquant s'écrit, avec sa raison.
 
 Se juger comme h : une réussite technique n'est pas une réussite artistique ; dire les limites.
 

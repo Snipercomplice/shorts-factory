@@ -7,6 +7,7 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 | Document | Contenu |
 |---|---|
 | [Skill film-canvas](../.claude/skills/film-canvas/SKILL.md) | méthode de réalisation : fiche de production, hook, direction artistique, storyboard, raccords, animation, contrôle en mouvement, son, validation ; [techniques Canvas](../.claude/skills/film-canvas/techniques_canvas.md) |
+| [Impact : skills lus et calibrage](../recherche/skills_impact_emotion_2026-11-16.md) | comparaison point par point de film-canvas avec game-feel et animation-principles ; valeurs d'arrêt sur image, de secousse, d'éclat et de son ; mesure de l'avalanche du Reel neige sur le toit (16/11) |
 
 ## En production (flat2d, motion design 2D)
 
