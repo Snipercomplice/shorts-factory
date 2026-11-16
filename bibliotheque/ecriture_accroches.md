@@ -15,6 +15,7 @@ Le texte dit par la voix et les premières secondes. Règles en vigueur : brief 
 | [Écrire pour l'oreille](/mnt/project-files/recherche/ecriture_orale_2026-10-28.md) | pourquoi nos textes sonnaient mal : mot neuf en fin de phrase, bascule « but », grandeurs traduites pour « you » (28/10) |
 | [Science des accroches](/mnt/project-files/recherche/science_accroches_2026-10-28.md) | ce qui est prouvé ou non sur les hooks (28/10) |
 | [Accroches visuelles (ép. 6-7)](/mnt/project-files/recherche/accroches_hologramme_2026-10-28.md) | règles d'accroche à l'image, synthèse des recherches du 28/10 |
+| [Structures narratives : 10 squelettes](../recherche/structures_narratives_2026-11-16.md) | au-delà du « …right? » : suspense, compte à rebours, pari, enquête, personnage qui se trompe, fin d'abord, échelle, boucle, point de vue de l'objet, kishōtenketsu ; prouvé / folklore, exemple chiffré, minutage voiture, test S2 proposé sans casser le gel (16/11) |
 | [Scénario et plans : modèles](/mnt/project-files/recherche/scenarisation_modeles_2026-10-29.md) | structures de scénario T1-T7 pour explicatifs viraux (29/10) |
 | [La recette qui nous manque](/mnt/project-files/recette_ep10_2026-10-30.md) | recette des explicatifs qui cartonnent : scène en « you », échec montré d'abord (30/10) |
 | [Viralité : psychologie et exemples](/mnt/project-files/recherche/viralite_psychologie_exemples_2026-10-31.md) | Berger, idée fausse d'abord, mots moraux-émotionnels (voir aussi [Viralité](viralite.md)) |
