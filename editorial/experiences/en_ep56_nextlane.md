@@ -14,7 +14,7 @@ Dossier : `essais/file/` (film.html, sim.js, son.py, voix/, CONTROLE.md).
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v1 | 40,7 s, voix Kore ×1,12 (117 mots), 5 coupes + carton | attend h |
+| v1 | 40,7 s, voix Kore ×1,12 (117 mots), 5 coupes + carton | h : « publie » 16/11 15:57 |
 
 ## Pronostics
 - Claude : 4-25 k (≈ 40 % de passer 10 k, ≈ 5 % de passer 100 k). Raison : vécu par tous, réponse qui contredit l'intuition, chaîne de 5 maillons ; mais 40,7 s, pas de geste final, et le compte n'a que 76 abonnés. h : **à demander avant publication**.
@@ -26,7 +26,7 @@ Dossier : `essais/file/` (film.html, sim.js, son.py, voix/, CONTROLE.md).
 - Ce qui pourrait le faire échouer : explication jugée trop abstraite (compteurs), fin sans geste, durée.
 
 ## Publication
-Feu vert de h : — · compte : actuel (@underthehoodcars IG + FB) · publish_at : — · pronostic de h : —
+Feu vert de h : 16/11 14:57Z (15:57 Bruxelles) « publie » · compte : actuel (@underthehoodcars IG + FB) · publish_at : 2026-11-16T15:06:00Z · pronostic de h : non donné avant publication · 4e Reel du 16/11 (au-delà du plafond de 3, sur demande de h)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
