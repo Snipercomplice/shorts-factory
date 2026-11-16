@@ -19,6 +19,9 @@ export type Vue = {
   abonnes: string[]
   tournee: string[]
   alertes: string[]
+  testA7: string[]
+  decollage: string[]
+  echeances: string[]
   journal: string[]
 }
 

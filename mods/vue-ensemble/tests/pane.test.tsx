@@ -16,11 +16,18 @@ const SORTIE = [
   '@@@ statut episodes/en_ep09_heat/statut.json', '{"etape":"abandonne"}',
   '@@@ statut episodes/en_hn02_eyes/statut.json', '{"etape":"rendu"}',
   '@@@ statut episodes/fr_ep01_moteur/statut.json', '{"etape":"voix"}',
+  '@@@ statut episodes/en_ep57_handbrake/statut.json', '{"etape":"video_validee","publish_at":"2026-10-29T18:00:00Z","accents":"A1-A9"}',
   '@@@ attente', '# À faire', '- Répondre « ok #30 »',
   '@@@ stats', 'releve,episode,plateforme,heures,vues,portee,duree_moy_s,partages,enregistrements,likes,commentaires,erreur',
   '2026-10-29T18:00+00:00,en_ep07_pretensioner,instagram,40.0,2900,2000,10,3,1,50,2,',
   '2026-10-29T20:00+00:00,en_ep07_pretensioner,instagram,42.0,3006,2100,11,4,2,55,2,',
   '2026-10-29T20:00+00:00,en_ep06_ac,instagram,200.0,900,700,9,0,0,10,0,',
+  '2026-10-29T20:00+00:00,en_ep57_handbrake,instagram,2.6,5000,4000,15,10,4,80,9,',
+  '@@@ accroche', 'releve,episode,heures,metrique,valeur', '2026-10-29T20:00+00:00,en_ep57_handbrake,2.6,reels_skip_rate,24',
+  '@@@ references', 'releve,episode,plateforme,heures,vues,portee,duree_moy_s,partages,enregistrements,likes,commentaires,erreur',
+  '2026-11-14T22:00+00:00,en_ep44_jumpstart,instagram,2.5,3100,2500,22,1,1,40,1,',
+  '2026-11-15T00:00+00:00,en_ep44_jumpstart,instagram,4.5,9000,7000,22,5,5,90,3,',
+  '@@@ echeances', 'instagram 2026-09-01T00:00:00+00:00', 'audit 2026-10-27', 'uploadpost 2026-10-28T20:04:24.750634',
   '@@@ abonnes', 'releve,plateforme,abonnes,erreur',
   '2026-10-28T20:00+00:00,instagram,66,', '2026-10-29T20:00+00:00,instagram,82,', '2026-10-29T20:00+00:00,facebook,4,',
   '@@@ tournee', 'derniere 2026-10-29T20:28:00Z', 'tracebacks 0', 'synchro bloquee',
@@ -57,6 +64,13 @@ test('le panneau montre attente, en cours, programmé, stats, abonnés et tourn�
     expect((await ui.find({ type: 'Text', text: /Dernier passage/ }))?.text).toContain('il y a 12 min')
     expect((await ui.find({ type: 'Text', text: /^Clone/ }))?.text).toBe('Clone : 0 commit(s) à pousser, 2 en retard')
     expect((await ui.find({ type: 'Text', text: /^YouTube/ }))?.text).toContain('audit Google en attente')
+    // test A7-A9 : skip 24 ✓, partages 2,0 ‰ ✓, commentaires 9 / médiane 2 = ×4,5 ✓
+    expect((await ui.find({ type: 'Text', text: /ep57_handbrake \(/ }))?.text).toBe('ep57_handbrake (3 h, 5000 vues) · skip 24 % ✓ · partages 2.0 ‰ ✓ · commentaires ×4.5 ✓')
+    expect((await ui.find({ type: 'Text', text: /^ep57_handbrake : 5000 vues à 2.6 h/ }))).toBeDefined()
+    expect((await ui.find({ type: 'Text', text: /^la pince/ }))?.text).toBe('la pince en avait 3100 à 2.5 h → au-dessus')
+    expect((await ui.find({ type: 'Text', text: /Jeton Instagram/ }))?.text).toMatch(/^⚠ Jeton Instagram : expire le .* \(dans 1 j\)$/)
+    expect((await ui.find({ type: 'Text', text: /Audit YouTube/ }))?.text).toBe('Audit YouTube : envoyé il y a 2 j, réponse attendue par mail')
+    expect((await ui.find({ type: 'Text', text: /Upload-Post : quota/ }))?.text).toMatch(/28\/11 \(dans 30 j\)$/)
     await ui.unmount()
   }
 })
