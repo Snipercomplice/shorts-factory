@@ -18,7 +18,7 @@ Sélection : `editorial/selection/2026-11-16_essuie_glaces_givres.md`. Dossier :
 | v1 | 24,3 s, voix Kore ×1,12, un seul plan | h 12:14 : « bien », mais la casse « pas assez représentative » et « le storytelling du début aussi » |
 
 ## Pronostics (règle 14)
-- Claude : 3-10 k (≈ 30 % de passer 10 k). h : non écrit au feu vert (demandé à 12:45).
+- Claude : 3-10 k (≈ 30 % de passer 10 k). h : **3-10 k** (« je pense 3-10k mais il peut nous surprendre », 16/11 12:42 Bruxelles, au moment de la sortie, sans avoir vu de chiffre).
 
 ## Hypothèses écrites avant publication
 - **H-A** : abandon < 3 s ≤ 25 % et ≥ 2 400 comptes touchés à H+3. Au-delà de 30 % : une lame immobile n'arrête pas le défilement (l'action est un effort, pas un mouvement).
@@ -28,7 +28,7 @@ Sélection : `editorial/selection/2026-11-16_essuie_glaces_givres.md`. Dossier :
 - n = 1 ; publier seul dans son créneau ; comparer à la pédale, aux écrous et à la neige au même âge.
 
 ## Publication
-Feu vert de h : 16/11 12:37 Bruxelles « top publie! » · publish_at 2026-11-16T11:42:00Z · FB — / IG — (à relever)
+Feu vert de h : 16/11 12:37 Bruxelles « top publie! » · publish_at 2026-11-16T11:42:00Z · FB publié 11:41Z (12:41 Bruxelles), id 2557940168013683 · IG publié 11:43Z (12:43 Bruxelles), id 18075607532726981, https://www.instagram.com/reel/DfzRkKcCusQ/ ; question en commentaire « Ever left the wiper lever on overnight? 👇 ». Jalons : H+3 14:43Z, H+24 17/11 11:43Z, H+72 19/11 11:43Z
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
