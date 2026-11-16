@@ -31,9 +31,9 @@ Non vérifié (à lever par le premier essai) : qu'un message privé parte bien 
 - Repli sans API : `python3 tools/guide_dm.py liste` sort les commentaires GUIDE à traiter ; h répond depuis l'appli avec le texte de `config/guide.json`.
 - ManyChat (offre gratuite : 3 mots-clés, mention « Powered by Manychat », compte à créer par h) : inutile tant que l'API marche.
 
-## « comment GUIDE » et A9 (gel)
-Le test en cours juge le bloc A7-A9 sur les 3 premiers Reels (lavage, neige sur le toit, le prochain) avec, entre autres, « commentaires × 3 ». Des commentaires GUIDE gonfleraient ce critère et ajouteraient un signal d'engagement. Proposition :
-- la vidéo ne change pas : A9 reste la dernière phrase ;
-- la ligne « Free winter cheat sheet: comment GUIDE 👇 » va **dans la légende seulement**, à partir du Reel qui suit le 3e du bloc (un Reel d'attente) ;
-- au bilan, les commentaires GUIDE (comptés par média par `verifier`) sont retirés du total ;
-- en attendant, l'essai de h et, s'il le veut, un commentaire de notre compte sous 2-3 anciens Reels d'hiver hors bloc (essuie-glaces, statique, antipatinage) testent la demande sans toucher au bloc.
+## « comment GUIDE » et A9 (gel) : décidé par h le 16/11/2026 22:00
+Le prochain Reel (3e du bloc A7-A9) reste normal. Les suivants : après la question A9, carton final de 2 s sans voix
+« Comment GUIDE + follow / free Winter Driving Manual », même ligne en légende (`editorial/reglement.md`, section
+« Fin comment GUIDE »). Au bilan, les commentaires GUIDE comptés par `verifier` sont retirés du total des commentaires.
+Risque connu : Instagram a dit en 2024 que demander un mot en commentaire peut limiter la portée (usage façon ManyChat
+non visé) ; à surveiller sur le balayage 3 s et les vues des Reels à carton.

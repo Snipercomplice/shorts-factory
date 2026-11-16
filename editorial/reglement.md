@@ -110,6 +110,15 @@ Hypothèse (#121) : ≤ 15 points sur les **deux** Reels S2 (référence : médi
 ≈ 6 %). Garde-fou : balayage à 3 s ≤ 32,5 %. Conséquence acceptée par h : le bilan du bloc A7-A9 juge désormais
 « A7-A9 + S2 » pour ces Reels.
 
+## Fin « comment GUIDE » (h, 16/11/2026 22:00) : à partir du 4e Reel du bloc A7-A9
+h : « le prochain laissons le normal puis les suivants à la fin met commente guide et abonne-toi pour recevoir un guide ».
+- **Le prochain Reel** (3e du bloc A7-A9, après « neige sur le toit ») : fin normale, A9 en dernier, aucun appel GUIDE.
+- **Les suivants** : après la question A9, un carton final de 2 s, texte à l'écran centré, sans voix (la durée parlée ne
+  bouge pas) : « Comment **GUIDE** + follow » / « free Winter Driving Manual ». La légende porte la même ligne.
+  Le message privé part par `tools/guide_dm.py` (`docs/mini_guide.md`), réservé aux abonnés.
+- Mesure : les commentaires GUIDE (comptés par média par `guide_dm.py verifier`) sont **retirés du total** avant tout
+  critère « commentaires » ; le carton est une variable de plus à partir de ce Reel (règle 10), notée dans la fiche.
+
 ## Gabarit du pitch (règle 12)
 ```
 Sujet : …                    Archétype : piège d'habitude / mystère du quotidien / A ou B / autre
