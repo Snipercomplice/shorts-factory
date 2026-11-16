@@ -117,7 +117,7 @@ def attaques(mag, freqs):
     win = np.lib.stride_tricks.sliding_window_view(pad, w + 1)[:len(flux)]
     med = np.median(win, 1); mad = np.median(np.abs(win - med[:, None]), 1) + 1e-6
     z = (flux - med) / (1.4826 * mad)
-    pics = [i for i in range(2, len(z) - 2) if z[i] > 4 and z[i] == z[i - 3:i + 4].max()]
+    pics = [i for i in range(2, len(z) - 2) if z[i] > 4 and z[i] == z[max(0, i - 3):i + 4].max()]
     return np.array(pics) * HOP / SR, z[pics] if pics else np.array([]), z
 
 
@@ -413,10 +413,10 @@ def main():
         rapport["impacts"] = []
         voix_ref = np.percentile(Lt[Lt > -45], 90)
         for n in impacts:
-            t = nom_t[n]; i0, i1 = int((t - 0.05) * 100), int((t + 0.3) * 100); p0 = int((t - 0.45) * 100)
+            t = nom_t[n]; i0, i1 = max(0, int((t - 0.05) * 100)), int((t + 0.3) * 100); p0 = max(0, int((t - 0.45) * 100))
             pic = float(Lt[i0:i1].max()); ip = i0 + int(Lt[i0:i1].argmax())
             avant = float(20 * np.log10(np.mean(10 ** (Lt[max(0, ip - 45):max(1, ip - 5)] / 20))))
-            seg = x[int((t - 0.02) * SR):int((t + 0.3) * SR)]
+            seg = x[max(0, int((t - 0.02) * SR)):int((t + 0.3) * SR)]
             X = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))) ** 2; f = np.fft.rfftfreq(len(seg), 1 / SR)
             part_tel = float((X * telephone(f) ** 2).sum() / X.sum())
             base = Lf[ip - 45:ip - 5].mean() if ip > 45 else Lf[:max(1, ip)].mean()

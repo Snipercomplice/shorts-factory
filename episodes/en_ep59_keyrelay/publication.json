@@ -1,0 +1,23 @@
+{
+ "youtube": {
+  "title": "Do you leave your keys by the front door?",
+  "description": "Do you leave your keys by the front door? Keyless cars only listen for their key about 2 feet from the door handle (Toyota's manual says 2.3 ft / 0.7 m). That's why the door opens the second you grab it.\nA relay attack uses two boxes: one next to your car, one next to your house. The car's question reaches your key through the wall, your key answers, and the car thinks the key is right there. In an NICB test (2016), a relay device opened 19 of 35 vehicles and 18 were started and driven away.\nWhat helps: keep keys away from the front door, or in a signal-blocking pouch. Test the pouch: stand next to your car with the key inside. If the door opens, the pouch doesn't work (Thatcham Research). Many newer keys go to sleep when they don't move, and some can switch off their signal: check your manual.\nSources: Toyota owner's manual (Smart key system); NICB, Dec. 2016; PSNI \"Preventing keyless car theft\"; Thatcham Research via Auto Express, Apr. 2019.\nWhere are your keys right now?\n#cars #carsafety #keyless #cartips #shorts",
+  "tags": ["keyless car theft", "relay attack", "key fob", "faraday pouch", "car security", "car tips", "keyless entry"]
+ },
+ "commentaire": "Where are your keys right now? 👇",
+ "instagram": {
+  "caption": "Do you leave your keys by the front door?\nYour car only listens about 2 feet from the handle. Two boxes carry its question to your key, through the wall. Your key answers. The car opens.\nNICB test: 18 of 35 cars drove away.\nKeys away from the door, or in a pouch you've tested next to your car. Many newer keys sleep when still: check your manual.\nSources: Toyota manual · NICB 2016 · PSNI · Thatcham Research\nWhere are your keys right now? 👇\n#cars #carsafety #keyless #cartips #carhacks"
+ },
+ "credits": {
+  "note": "Aucun crédit : dessin Canvas maison (essais/cles_porte/film.html), voix Gemini TTS Kore, musique « Vastness » Mixkit n° 292, bruitages Mixkit 1131, 1539, 1538, 1559, 1566, 1558, 1490, 2356, 1175 (déjà au dépôt de sons, licence Mixkit sans attribution) ; bip, pings, blips et données en synthèse numpy (essais/cles_porte/son.py)."
+ },
+ "sources": "Manuel Toyota Prius 2018, Smart key system (« within about 2.3 ft. (0.7 m) of driver's door handle », « use weak radio waves », battery-saving mode) ; NICB 07/12/2016 via Claims Journal (35 véhicules, 19 ouverts, 18 démarrés et partis, tests « unscientific ») ; PSNI « Preventing keyless car theft » (« within a few metres of your car key… even if it's inside your home ») ; Thatcham Research via Auto Express / Express & Star 16/04/2019 (tester la pochette à côté de la voiture).",
+ "special": "film_canvas_auto ; pitch accepté par h ; variable : accroche à déclencheurs pré-attentifs + relances R1 (≈ 7 s) et R2 (≈ 17 s) ; A7-A9 ; structure S1",
+ "exceptions": [
+  {"texte": "« within two feet » / « 2.3 ft » : chiffre du manuel Toyota (portée autour de la poignée) ; d'autres marques diffèrent. La voix dit « is my key close? », l'écran 2.3 ft.", "source": "Manuel Toyota Prius 2018"},
+  {"texte": "« Investigators tried this on 35 cars. 18 drove away. » : test NICB de 2016 (19 ouverts, 18 démarrés et conduits), dit « unscientific » par le NICB ; l'écran dit NICB TEST · 2016. Beaucoup de clés récentes s'endorment immobiles (légende et description).", "source": "NICB 2016"},
+  {"texte": "« Keys away from the door » : PSNI (clés loin de la porte, des portes et fenêtres) ; « a pouch you've tested at your car » : Thatcham Research (tester la pochette à côté de la voiture).", "source": "PSNI, Thatcham"},
+  {"texte": "Le plan de la maison et le cercle de portée du boîtier sont un schéma (PSNI : « within a few metres of your car key ») ; aucune distance chiffrée n'est dite.", "source": "PSNI"},
+  {"texte": "« Your key's a golden retriever. It answers anyone. » : image (A8) ; la clé répond à toute question relayée de SA voiture.", "source": "mécanisme"}
+ ]
+}
