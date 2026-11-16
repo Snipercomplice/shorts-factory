@@ -38,9 +38,10 @@ Unités : % regardé et partages ‰ = API (`mesures/stats_reels.csv`, par vue) 
 
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages ‰ | Commentaires | Source |
 |---|---|---|---|---|---|---|---|---|---|
-| H+3 | | | | | | | | | |
+| H+3 (3,0 h) | 2 054 | 1 798 | 42 % / 13,4 s | n.d. (panneau IG, à lire par h) | 12 | 1 | 0,5 ‰ (1) | 1 (sans doute le nôtre, épinglé) | API 16/11 20:38Z |
 | H+24 | | | | | | | | | |
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend
-- …
+- **H+3 (observation, n = 1)** : vues au niveau de la file voisine (2 058 à 3,1 h), sous la pédale (3 081 à 4,9 h), la statique (3 500) et les essuie-glaces (7 289). **% regardé le plus bas du gel : 42 %** (pédale 57, essuie-glaces 58, statique 55, file voisine 49). J'aime 0,67 % des touchés (statique 1,7, file voisine 1,2). Partages 0,5 ‰ = médiane, loin du critère 1,5 ‰. Aucun commentaire d'inconnu.
+- Hypothèse à vérifier sur la courbe de rétention (panneau IG) : la fuite tient au thermomètre (7,3-13,8 s) ou au dessous sombre (13,8-22 s), risques écrits avant publication. Confiance faible : H+3 prédit mal (la pédale a eu une 2e vague), et c'est le 5e Reel du 16/11.
