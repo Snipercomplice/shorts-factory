@@ -2,7 +2,8 @@
 <!-- Reel « statique à la pompe » (en_ep55_pumpstatic), 3e Reel du gel du règlement (editorial/reglement.md), 1er avec les accents A1-A6.
      Pitch accepté par h le 16/11/2026 12:00 UTC : editorial/selection/2026-11-16_statique_pompe.md.
      Style pince (palette, gros plans d'objets, pastilles, sous-titres) ; la variable = le sujet. Station de nuit, froid sec.
-     A (côté, pompe) : pistolet dans la trappe, chiffres qui défilent, le raton range son téléphone (autocollant NO PHONES) ; WHAT STARTS PUMP FIRES?
+     A (côté, pompe) : v2 (h 13:33 « le début n'est pas assez percutant ») : 0 s, feu éclair au goulot, le raton a le téléphone à la main près de la trappe ; ralenti ;
+       WHAT STARTED THIS? ; « that sign blames your phone » (autocollant, PHONE?) → ◀◀ sur « But » ; il range son téléphone
        → registre PEI : PHONE 0 / STATIC ~200 → « From you. » : charges sur le sweat
      B (de face, au volant) : il se glisse dans le siège chaud ; loupe veste/siège (+ / −) ; compteur de tension 1 500 V → 18 000 V pendant que l'air sèche (80 % → 20 %)
      C (souvenir encadré) : la portière qui pique en hiver
@@ -27,7 +28,7 @@ const R = { hook: 0, hook_fin: 1.85, experts: 2.12, experts_fin: 5.52, rare: 5.7
   seat: 10.59, seat_fin: 14.06, jacket: 14.33, jacket_fin: 15.55, dry: 15.78, dry_fin: 16.95, volts: 17.06, volts_fin: 18.68, door: 19.04, door_fin: 20.93,
   step: 21.24, step_fin: 22.0, grab: 22.11, grab_fin: 23.06, spark: 23.24, spark_fin: 24.91, stay: 25.31, stay_fin: 26.63, touch: 26.85, touch_fin: 28.23 };
 const V = {}; for (const k in R) V[k] = R[k] + VD;
-const T = { pocket0: 0.25, pocket1: 1.1, sign: V.hook + 0.8, zero: V.experts + 1.6, count0: V.rare + 0.1, count1: V.rare_fin, plus: V.you + 0.05,
+const T = { slow: 0.7, hr0: V.experts - 0.08, hr1: V.experts + 0.42, pocket0: V.experts + 0.75, pocket1: V.experts + 1.5, sign: V.hook + 0.8, zero: V.experts + 1.6, count0: V.rare + 0.1, count1: V.rare_fin, plus: V.you + 0.05,
   cutB: V.seat - 0.06, slide0: V.seat + 0.35, slide1: V.seat + 1.5, warm: V.seat + 1.4, rub0: V.jacket, loupe0: V.jacket - 0.15, loupe1: V.volts_fin + 0.25,
   memo0: V.door - 0.12, zap: V.door + 1.0, memo1: V.door_fin + 0.12, cutA: V.step - 0.12,
   reach0: V.step + 0.05, reach1: V.grab_fin + 0.1, spk: V.spark + 0.42, fumes: V.grab + 0.35, rew0: V.stay - 0.32, rew1: V.stay + 0.25,
@@ -57,7 +58,9 @@ function volts(t) {                                       // tension du spectate
   return 18000 * (1 - sm(T.spk2, T.spk2 + 0.12, t));
 }
 const humid = t => lerp(80, 20, sm(V.dry, V.dry_fin + 0.1, t));
-const flame = t => t < T.spk + 0.04 ? 0 : t < T.rew0 ? sm(T.spk + 0.04, T.spk + 0.3, t) : 1 - sm(T.rew0, T.rew1 - 0.1, t);
+const tau = t => t < T.slow ? t : T.slow + (t - T.slow) * 0.15;          // ralenti de l'ouverture (le feu bouge encore, 15 %)
+const flameHook = t => t >= T.hr1 ? 0 : t < T.hr0 ? 0.6 + 0.4 * ss(0, 0.22, t) : 1 - sm(T.hr0, T.hr1 - 0.05, t);   // ouverture : le feu est déjà là, le téléphone à la main
+const flame = t => t < T.hr1 ? flameHook(t) : t < T.spk + 0.04 ? 0 : t < T.rew0 ? sm(T.spk + 0.04, T.spk + 0.3, t) : 1 - sm(T.rew0, T.rew1 - 0.1, t);
 
 // ------------------------------------------------------------------ décor A : station de nuit vue de côté (monde)
 function nightStation(t) {
@@ -156,7 +159,7 @@ function charges(cx, cy, w, h, k, sign = '+', t = 0) {  // signes + qui pétille
   g.restore();
 }
 // le raton debout près de la voiture (buste de face, univers) ; bras gauche (côté pompe) et droit dessinés ici
-const RX = 1010, HY = 640, SHL = [RX - 150, HY + 205], SHR = [RX + 150, HY + 205];
+let PH = null; const RX = 1010, HY = 640, SHL = [RX - 150, HY + 205], SHR = [RX + 150, HY + 205];
 const GRIP = nz(-235, 30), DOORPT = [770, 1000];
 function breath(t, k) { if (k < 0.01) return; for (let i = 0; i < 3; i++) { const ph = ((t + i * 0.6) % 1.8) / 1.8; if (ph > 0.7) continue; const a = 0.35 * Math.sin(ph / 0.7 * Math.PI) * k;
   g.fillStyle = `rgba(235,242,250,${a})`; g.beginPath(); g.ellipse(RX - 30 - ph * 110, HY + 70 - ph * 60, 20 + ph * 60, 12 + ph * 30, 0, 0, TAU); g.fill(); } }
@@ -174,13 +177,18 @@ function raccoonA(t, o) {
 function shotA(t) {
   const fl = flame(t); nightStation(t); carProfile(t, fl); pump(PRICE(t), false); sticker(t);
   const late = t > T.cutA;
-  vapors(t, late ? 0.5 + 0.5 * ss(T.fumes - 0.4, T.fumes, t) * (1 - ss(T.spk + 0.1, T.spk + 0.4, t)) + 0.5 * ss(T.rew1, T.ok0, t) * 0 : 0.5);
+  vapors(t, !late && t < T.hr1 ? 0.5 * ss(T.hr0, T.hr1, t) : late ? 0.5 + 0.5 * ss(T.fumes - 0.4, T.fumes, t) * (1 - ss(T.spk + 0.1, T.spk + 0.4, t)) + 0.5 * ss(T.rew1, T.ok0, t) * 0 : 0.5);
   // pose du raton
   const o = { mouth: 'flat', eyes: 'open' };
   if (!late) {                                                  // A1 : il range son téléphone, puis les charges apparaissent sur « From you. »
     const pk = sm(T.pocket0, T.pocket1, t); o.left = [lerp(770, RX - 80, pk), lerp(HY + 300, HY + 470, pk)]; o.phone = pk < 0.85 ? 1 : 0;
     if (pk > 0.97) o.left = null; o.lookX = lerp(0, -8, pk); o.lookY = 6 * (1 - pk);
-    o.lookX = t > T.sign - 0.2 ? -9 : o.lookX;                   // il regarde l'autocollant
+    if (t < T.hr1) {                                             // ouverture : feu au goulot, il a le téléphone à la main près de la trappe, il recule
+      const rec = sm(0, 0.35, tau(t)) * (1 - sm(T.hr0, T.hr1, t)), back = sm(T.hr0, T.hr1, t);
+      o.left = [lerp(lerp(705, 790, rec), 770, back), lerp(lerp(990, 930, rec), HY + 300, back)];
+      if (back < 0.5) { o.eyeW = 1.4; o.mouth = 'o'; o.ears = -0.3; o.lookX = -12; o.lookY = 8; o.dx = 14 * rec; }
+    }
+    PH = o.left ? [o.left[0] + 4, o.left[1] - 44] : null;
     o.charge = ss(T.plus, T.plus + 0.5, t); if (t > T.plus) { o.lookX = 0; o.lookY = 9; o.eyeW = 1.15; }
     if (t > T.zero - 0.3) o.brow = 0.25 * (1 - ss(T.plus - 0.2, T.plus, t));
   } else {                                                       // A2 : il ressort ; le pistolet ; l'étincelle ; ◀◀ ; rester dehors ; toucher la portière
@@ -199,7 +207,7 @@ function shotA(t) {
   raccoonA(t, o);
   nozzle(1, jolt(t, T.spk, 1, 40, 8));
   if (late && o.left) handPaw(o.left[0], o.left[1]);             // la patte passe devant le pistolet
-  fire(t, fl);
+  fire(t < T.hr1 ? tau(t) : t, fl);
   if (late) { spark([GRIP[0] + 40, GRIP[1] - 10], [GRIP[0] - 30, GRIP[1] - 40], t, (t > T.spk - 0.02 && t < T.spk + 0.22 ? 1 : 0), 3, 1.2);
     spark([DOORPT[0] + 10, DOORPT[1] - 6], [DOORPT[0] - 28, DOORPT[1] - 2], t, (t > T.spk2 - 0.02 && t < T.spk2 + 0.12 ? 0.8 : 0), 7, 0.55); }
 }
@@ -269,10 +277,10 @@ function memo(t) {
   g.restore();
 }
 // ------------------------------------------------------------------ habillage : bandeau-question, registre PEI, compteur, pastilles, carton
-function banner(t) { const a = ss(0.1, 0.25, t) * (1 - ss(V.experts - 0.15, V.experts + 0.1, t)); if (a < 0.01 || MUET) return;
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(100, 150, 880, 130, 32, 'rgba(14,22,33,0.92)'); txt('WHAT STARTS PUMP FIRES?', 540, 217, 66, ORANGE, 1, 900); g.restore(); }
+function banner(t) { const a = 1 - ss(V.experts - 0.2, V.experts + 0.02, t); if (a < 0.01 || MUET) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(100, 150, 880, 130, 32, 'rgba(14,22,33,0.92)'); txt('WHAT STARTED THIS?', 540, 217, 76, ORANGE, 1, 900); g.restore(); }
 function ledger(t) {                                    // registre PEI : téléphone 0, statique ~200
-  const a = ss(V.experts, V.experts + 0.25, t) * (1 - ss(T.cutB - 0.2, T.cutB, t)); if (a < 0.01 || MUET) return;
+  const a = ss(V.experts + 0.05, V.experts + 0.3, t) * (1 - ss(T.cutB - 0.2, T.cutB, t)); if (a < 0.01 || MUET) return;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
   rr(90, 130, 900, 330, 30, 'rgba(14,22,33,0.92)'); txt('PUMP FIRES ON RECORD', 540, 180, 40, 'rgba(244,241,234,0.75)', 1, 800);
   // téléphone
@@ -304,6 +312,8 @@ function meter(t) {                                     // chiffre vivant : tens
   g.restore(); }
 function pills(t) { if (MUET) return; const pill = (s, x, y, a, c) => { g.save(); g.font = '800 44px Inter, Arial, sans-serif'; const w = g.measureText(s).width + 56; g.restore(); pillU(s, cl(x, 30 + w / 2, 1050 - w / 2), y, a, c); };
   const f = ss(T.fumes - 0.15, T.fumes + 0.1, t) * (1 - ss(T.spk + 0.5, T.spk + 0.7, t)); if (f > 0.01) { const [x, y] = toScreen(FD[0] - 10, FD[1] - 230); pill('FUMES', x, y, f, '#D6ECAA'); }
+  const ph = ss(V.hook + 1.15, V.hook + 1.3, t) * (1 - ss(T.hr0 - 0.1, T.hr0 + 0.05, t)); if (ph > 0.01 && PH) { const [x, y] = toScreen(PH[0], PH[1] - 130); pill('PHONE?', x, y, ph, ORANGE); }
+  const rh = ss(T.hr0, T.hr0 + 0.08, t) * (1 - ss(T.hr1 - 0.05, T.hr1 + 0.1, t)); if (rh > 0.01) txt('◀◀', 540, 560, 130, CREAM, rh, 900);
   const r = ss(T.rew0, T.rew0 + 0.1, t) * (1 - ss(T.rew1, T.rew1 + 0.15, t)); if (r > 0.01) txt('◀◀', 540, 560, 130, CREAM, r * (0.75 + 0.25 * Math.sin(t * 20)), 900);
   const s1 = ss(T.ok0, T.ok0 + 0.2, t) * (1 - ss(T.charge2 - 0.1, T.charge2 + 0.1, t)); if (s1 > 0.01) { const [x, y] = toScreen(RX, HY - 200); pill('STAY OUT ✓', x, y, s1, GREEN); }
   const s2 = ss(T.spk2 + 0.1, T.spk2 + 0.3, t) * (1 - ss(T.card - 0.2, T.card, t)); if (s2 > 0.01) { const [x, y] = toScreen(DOORPT[0] + 40, DOORPT[1] - 190); pill('TOUCH METAL ✓', x, y, s2, GREEN); }
@@ -335,11 +345,11 @@ let camZ = 1, camC = [0, 0];
 function toScreen(x, y) { return [540 + camZ * (x - camC[0]), 1000 + camZ * (y - camC[1])]; }
 function keyCam(K, t) { let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const [t0, z0, x0, y0] = K[i - 1], [t1, z1, x1, y1] = K[i]; const u = sm(t0, t1, t);
   return [Math.exp(lerp(Math.log(z0), Math.log(z1), u)), lerp(x0, x1, u), lerp(y0, y1, u)]; }
-const KA1 = [[0, 1.55, 450, 1000], [T.sign - 0.3, 1.55, 450, 1000], [T.sign + 0.5, 1.45, 420, 1010], [V.experts + 0.3, 1.25, 560, 1060], [V.static, 1.08, 660, 1010], [T.plus, 1.08, 660, 1010], [T.plus + 0.6, 1.45, 960, 1000], [T.cutB, 1.5, 965, 1000]];
+const KA1 = [[0, 1.62, 640, 990], [T.slow + 0.2, 1.4, 520, 990], [T.hr0, 1.32, 490, 995], [T.hr1 + 0.1, 1.3, 500, 1010], [T.hr1 + 0.8, 1.25, 560, 1060], [V.static, 1.08, 660, 1010], [T.plus, 1.08, 660, 1010], [T.plus + 0.6, 1.45, 960, 1000], [T.cutB, 1.5, 965, 1000]];
 const KB = [[T.cutB, 0.98, 380, 1010], [T.slide0 + 0.2, 1.05, 470, 990], [T.slide1 + 0.3, 1.62, 680, 900], [V.jacket, 1.62, 680, 900], [V.volts_fin, 1.78, 690, 900], [T.cutA, 1.8, 690, 900]];
 const KA2 = [[T.cutA, 1.3, 760, 1010], [T.reach1 - 0.3, 1.45, 560, 1050], [T.spk, 1.6, 520, 1040], [T.spk + 0.3, 1.5, 540, 1030], [T.rew0, 1.5, 540, 1030], [T.rew1 + 0.2, 1.12, 640, 1010],
   [T.charge2, 1.12, 660, 1010], [T.touch1, 1.3, 720, 1030], [T.grab2b, 1.3, 600, 1040], [T.end, 1.25, 600, 1030]];
-const EV = [['pump', 0], ['pocket', T.pocket0 + 0.5], ['sign', T.sign], ['zero', T.zero], ['count', T.count0], ['static', V.static], ['plus', T.plus], ['cutB', T.cutB], ['seat', T.slide1 - 0.1],
+const EV = [['pump', 0], ['fire0', 0], ['rewh', T.hr0], ['pocket', T.pocket0 + 0.5], ['sign', T.sign], ['zero', T.zero], ['count', T.count0], ['static', V.static], ['plus', T.plus], ['cutB', T.cutB], ['seat', T.slide1 - 0.1],
   ['rub', T.rub0], ['dry', V.dry], ['volts', V.volts], ['memo', T.memo0], ['zap', T.zap], ['cutA', T.cutA], ['spark', T.spk], ['fire', T.spk + 0.04], ['rew', T.rew0], ['ok', T.ok0],
   ['charge2', T.charge2], ['spark2', T.spk2], ['grab2', T.grab2b], ['card', T.card]];
 window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })) });
@@ -347,7 +357,7 @@ function draw(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
   const inB = t >= T.cutB && t < T.cutA;
   let [z, cx, cy] = keyCam(inB ? KB : (t < T.cutB ? KA1 : KA2), t);
-  z *= 1 + 0.006 * Math.sin(t * 0.8); cx += 3 * Math.sin(t * 0.6 + 1) + jolt(t, T.spk, 14, 40, 7); cy += 3 * Math.sin(t * 0.45) + jolt(t, T.spk, 9, 33, 7);
+  z *= 1 + 0.006 * Math.sin(t * 0.8); cx += 3 * Math.sin(t * 0.6 + 1) + jolt(t, T.spk, 14, 40, 7) + jolt(t, 0, 12, 38, 6); cy += 3 * Math.sin(t * 0.45) + jolt(t, T.spk, 9, 33, 7);
   camZ = z; camC = [cx, cy];
   g.save(); cam(z, cx, cy); if (inB) shotB(t); else shotA(t); g.restore();
   vignette();

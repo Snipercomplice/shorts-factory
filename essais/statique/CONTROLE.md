@@ -4,10 +4,17 @@ Film : `film.html` (v1, 31,3 s, 30 i/s) · voix `voix/voix_montee.wav` (Kore « 
 son `son.py` (timeline.json) · exports `/mnt/project-files/videos/statique/final/Statique_{Instagram,YouTube_60fps,TikTok,Snapchat}.mp4`.
 Pitch accepté par h le 16/11 12:00 UTC, sans consigne de réalisation. Variable par rapport à la pince : le sujet. 1er Reel avec les accents A1-A6.
 
+## v2 (16/11 13:50, retour de h 13:33 : « bien mais le début n'est pas assez percutant »)
+Trois ouvertures comparées en image : (A) **résultat d'abord avec fausse piste** : le feu est déjà là à 0 s, le raton a son téléphone à la main près de la trappe, on croit que c'est le téléphone ; (B) gros plan sur l'écran du téléphone qui s'allume à côté des vapeurs : toujours statique, rien n'arrive ; (C) compteur « YOU 18 000 V » sur le raton dès 0 s : abstrait, et donne la réponse (la statique). **Retenue : A.** Elle met le danger et la question à la première image et laisse croire la mauvaise réponse, que la voix démonte dès 2,5 s. La cause (l'étincelle) reste cachée jusqu'à 24 s.
+- 0 s : feu éclair au goulot déjà allumé, le raton recule, téléphone allumé à la main, yeux écarquillés ; bandeau **WHAT STARTED THIS?** dès la première image ; souffle de flamme.
+- 0,7-2,5 s : ralenti (le feu bouge à 15 %) ; l'autocollant s'allume sur « that sign », pastille **PHONE?** sur « your phone ».
+- 2,4-2,9 s : ◀◀ sur « But », le feu rentre ; le registre PHONE 0 arrive ; il range ensuite son téléphone (3,3-4,0 s).
+- Le reste du film est inchangé (le feu de 24 s devient le rappel de l'ouverture : on comprend enfin ce qui l'a allumé).
+
 ## Déroulé (temps du film)
 | Temps | Image | Question ouverte |
 |---|---|---|
-| 0-2,4 s | gros plan côté pompe, de nuit : pistolet dans la trappe, chiffres qui défilent, vapeurs légères au goulot ; la patte range le téléphone ; l'autocollant « téléphone barré » s'allume sur « that sign » ; bandeau WHAT STARTS PUMP FIRES? | alors qu'est-ce qui met le feu ? |
+| 0-2,4 s | (v2) feu éclair au goulot, de nuit, le raton recule téléphone à la main ; ralenti ; autocollant « téléphone barré » sur « that sign », PHONE? sur « your phone » ; bandeau WHAT STARTED THIS? | c'est le téléphone ? |
 | 2,5-5,9 s | registre « PUMP FIRES ON RECORD » (PEI) : PHONE **0** ; la caméra recule, le raton apparaît | quoi, alors ? |
 | 6,2-9,2 s | STATIC qui compte de 0 à **~200**, la case s'allume en orange sur « Static. » | d'où vient la statique ? |
 | 9,5-10,9 s | « From you. » : poussée sur le raton, des + orange pétillent sur son sweat | comment je me charge ? |
@@ -24,14 +31,14 @@ Pitch accepté par h le 16/11 12:00 UTC, sans consigne de réalisation. Variable
 ## Mesures
 | Point | Résultat |
 |---|---|
-| Sonie / crête vraie (Instagram) | −14,2 LUFS, crête vraie −2,5 dBFS (31,27 s) |
-| Bruitages vs voix (dB, `son.py`) | station (néons + air) −29,7 ; portière −15,3 ; frottement −19,9 ; crépitements à sec −18,1 ; zap de la portière −13,8 ; étincelle au pistolet −11,4 ; feu −10,5 ; décharge sur la portière −19,8 ; pistolet repris −18,7 ; musique −27 à −42 (−64 sous le feu) |
+| Sonie / crête vraie (Instagram) | −14,1 LUFS, crête vraie −2,3 dBFS (31,27 s, v2) |
+| Bruitages vs voix (dB, `son.py`) | feu à 0 s (avant la voix) −15,6 ; feu étouffé sous la voix −19,2 ; station (néons + air) −29,7 ; portière −15,3 ; frottement −19,9 ; crépitements à sec −18,1 ; zap de la portière −13,8 ; étincelle au pistolet −11,4 ; feu −10,5 ; décharge sur la portière −19,8 ; pistolet repris −18,7 ; musique −27 à −42 (−64 sous le feu) |
 | Images figées > 0,5 s | aucune (freezedetect sur l'export Instagram) |
 | Coupes (export, image avant / après) | 10,90 → 10,97 s (registre + raton chargé → berline de face à la pompe) ; 21,49 → 21,56 s (au volant, 18 000 V → côté pompe, 18 000 V) : compteur identique des deux côtés |
 | Lecture aveugle (Gemini 3.6 flash, 31 images sans texte ni son) | 8/10, histoire et geste compris ; loupe +/− peu lisible sans texte |
 
 ## Fiche 9 points (skill film-canvas)
-1. **Premières secondes** — fait : à 0,3 s le pistolet et la trappe occupent ≈ 60 % de la largeur, les chiffres de la pompe défilent en haut à gauche, la patte tient le téléphone à droite ; bandeau dès 0,25 s ; autocollant mis en valeur à 1,2 s. Plus chargé que la pince (4 choses dans le cadre) : risque à surveiller (H-A).
+1. **Premières secondes** — fait (v2) : à 0 s le feu au goulot et le téléphone allumé dans la patte occupent le centre du cadre (trappe et flammes ≈ 30 % de la largeur), bandeau WHAT STARTED THIS? dès la première image ; la question (« c'est le téléphone ? ») est posée avant le premier mot.
 2. **Sans son** — fait : lecture à l'aveugle (Gemini 3.6 flash, 31 images à 1 i/s, **sans aucun texte ni son**, `lecture_aveugle.json`) : histoire comprise seule (il remonte dans la voiture, se charge, l'étincelle au pistolet allume les vapeurs ; il touche le métal de la voiture d'abord) ; lisibilité 8/10 ; seule difficulté : la loupe +/− sans texte (dans le film, elle porte JACKET / SEAT). L'option « rester dehors » n'est pas lue sans texte (pose immobile + pastille). Avis de lecture, pas oracle.
 3. **Rythme** — fait : une information neuve toutes les 1-3 s ; passage le plus calme : 10,9-12,4 s (nouveau décor, il entre dans la voiture ; la voix porte « It's cold, so you slide back »).
 4. **Raccords** — fait sur le fichier exporté (planche des coupes) : coupe 1 à 10,93 s (côté → face) : changement franc assumé, repères communs (berline crème, pompe aux chiffres qui tournent, auvent orange, nuit) ; coupe 2 à 21,52 s (face → côté) : on retrouve le cadrage du début du film, motivée par « You step out » ; le souvenir est encadré et posé sur l'image assombrie.
