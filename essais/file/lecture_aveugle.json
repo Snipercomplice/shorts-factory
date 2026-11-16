@@ -1,0 +1,30 @@
+{
+ "story": "The video uses a top-down animation to simulate two lanes of highway traffic. It tracks specific cars and uses vision cones to show what a driver sees while moving. Statistical overlays appear to compare the time spent passing other cars versus being passed. The final screens explain that the perception of a faster lane is a psychological illusion caused by observation time.",
+ "problem": "Drivers suffer from a bias where they believe the adjacent lane is faster because the act of being passed takes longer than the act of passing.",
+ "fix": "The viewer is encouraged to stop lane-weaving and accept that their current lane is likely just as efficient.",
+ "first_frame": "A simple top-down view of cars on a road; it is clear but lacks a strong immediate hook to keep watching.",
+ "unclear": [
+  "The meaning of the human icon grid",
+  "The specific trigger for the percentage shifts"
+ ],
+ "readable_on_phone": 7,
+ "one_fix": "Label the icon grid to clarify its connection to the traffic data.",
+ "_modele": "gemini-3-flash-preview",
+ "_usage": {
+  "promptTokenCount": 45284,
+  "candidatesTokenCount": 241,
+  "totalTokenCount": 46439,
+  "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 45100
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 184
+   }
+  ],
+  "thoughtsTokenCount": 914,
+  "serviceTier": "standard"
+ }
+}
