@@ -102,10 +102,48 @@ question fermée sans relance), on a un diagnostic actionnable ; si les courbes 
 compte et on concentre tout sur elle (changements 3 et 4).
 Ensuite : une capture par nouveau Reel à H+24, ajoutée à sa fiche d'expérience (30 s pour h).
 
+## Premières courbes (16/11 18:23, 5 Reels envoyés par h)
+Captures de l'appli numérisées par `tools/courbe_retention.py` (±2 points), calées sur les repères de la voix
+(`essais/<film>/voix/reperes.json`). Captures et chiffres : `/mnt/project-files/recherche/retention_2026-11-16/`,
+`mesures/retention/courbes_2026-11-16.json`. Ce sont 5 Reels moyens (2-11 k) : ils ne comparent pas forts et faibles.
+
+| Reel (vues) | % restant à 3 s | à 12 s | fin de voix | Plus grosse fuite après 3 s |
+|---|---|---|---|---|
+| Pare-brise (11 k) | 84 (meilleur départ) | 48 | 34 | **−31 entre 3,6 et 9,6 s** : « why can it top $1,500? », « Boiling water stretches the outer glass. The frozen glass below holds still. » |
+| Pédale dure (10,5 k) | 79 | 53 | 42 | **−21 entre 3,1 et 12,7 s** : « Behind it sits a big can. The engine sucks the air out… », « …behind a diaphragm… » |
+| Statique pompe (4,2 k) | 75 | 51 | 37 | **−21 entre 2,1 et 5,8 s** : « But pump experts have never traced a single fire to one. » |
+| Essuie-glaces (8 k) | 70 (pire départ) | 55 | 44 | −9 entre 2,8 et 5,5 s : « But overnight, that rubber froze to the glass. » |
+| File voisine (2 k à H+2) | 74 | 56 | 37 | −12 entre 3,3 et 6,6 s : « In one study, student drivers watched real traffic. » |
+
+Ce qu'on voit (observations) :
+1. **Entre 3 et 12 s, on perd encore 15 à 36 points**, au rythme de 2 à 6 points par seconde. **Après 12 s, presque
+   plus personne ne part** (0,3 à 1,4 point par seconde jusqu'à la fin de la voix) : qui passe 12 s regarde jusqu'au bout.
+2. Aux mêmes secondes, la fuite dépend de ce que dit la voix. Entre 5 et 10 s : essuie-glaces perd 0,8 pt/s sur une
+   tension (« The motor pulls anyway. The blade can't move… so something has to give »), file voisine 1-2 pt/s sur un
+   fait surprenant (« Seventy percent said… It was actually slower »), pédale 3 pt/s et pare-brise 5-6 pt/s quand
+   commence l'explication technique (bocal, membrane, verre extérieur). Statique perd 5,7 pt/s sur le démenti d'experts.
+3. **Les meilleurs départs fuient le plus ensuite** : pare-brise garde 84 % à 3 s et n'en a plus que 48 % à 12 s.
+4. Après la dernière phrase, le carton final coûte 5 à 11 points dans 4 films sur 5 (pas dans la pédale). Ces gens
+   ne comptent pas comme « regardé jusqu'au bout », un des signaux cités par Mosseri.
+
+Interprétation (≈ 55 %) : le spectateur reste tant qu'une tension est ouverte et part quand la voix commence à
+**expliquer** avec des mots de mécanique. L'autre lecture possible : toute courbe baisse plus vite au début. Elle
+n'explique pas les écarts de 1 à 6 aux mêmes secondes. Le règlement dit déjà « jamais sans question ouverte » (règle 6)
+et « l'image montre, le mot nomme » (règle 8) : les courbes montrent qu'on ne les tient pas entre 3 et 12 s.
+
+Hypothèse à écrire avant (#121), testable sur les 5 prochains Reels avec une capture à H+24 : « entre 3 et 12 s, une
+phrase de tension, de vécu ou de fait surprenant perd moins de 1,5 point par seconde ; une phrase qui commence
+l'explication technique en perd plus de 3 ». Ce qui la ferait tomber : 2 Reels qui mettent l'explication à 4-8 s et
+perdent moins de 1,5 pt/s.
+Manque pour conclure : les mêmes courbes sur les forts (pince, garage, clé morte) et deux faibles (rétroviseur,
+descente). Si les forts gardent leurs spectateurs entre 3 et 12 s, la fuite du milieu est la vraie cause, et pas
+seulement le départ.
+
 ## Changements proposés (h décide ; aucun ne touche au règlement gelé)
 1. **Afficher le balayage partout.** Fait dans cette PR pour `mesures/bilans_reels.md` (H+3, H+24, H+72, en-tête faux
    corrigé) ; le panneau vue d'ensemble l'affichait déjà pour A7-A9. À ajouter au tableau des Reels épinglé (une colonne « balayage 3 s »), si h veut.
-2. **Relever les 10 courbes** (procédure ci-dessus), puis une par Reel à H+24.
+2. **Relever les courbes** (procédure ci-dessus ; 5 faites le 16/11, restent pince, garage, clé morte, rétroviseur,
+   descente), puis une par Reel à H+24, numérisée par `tools/courbe_retention.py`.
 3. **Hypothèse écrite avant (#121), sans règle** : « Sur les 5 prochains Reels du gel, un balayage < 27 % à H+3 (le seuil déjà choisi pour A7-A9) donne
    > 10 k à H+72 dans au moins 3 cas sur 4 ; un balayage ≥ 30 % ne passe 10 k que si les partages atteignent 4 ‰. »
    Et dans chaque pitch, Claude écrit son pronostic de balayage à H+3 : on saura si on sait juger une ouverture avant de
