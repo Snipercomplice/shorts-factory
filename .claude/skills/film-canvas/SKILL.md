@@ -198,7 +198,9 @@ idée nouvelle ; elle se dit à h avec ce défaut.
    histoire illisible. Élégant, **jamais de bruitages enfantins** ; synthèse maison (numpy) ou Mixkit/CC0, aucun crédit.
    Réglé par la mesure (`ebur128` ≈ −14 LUFS, crête vraie ≤ −1 dB après AAC, deux passes ou gain fixe + limiteur pour
    des transitoires, coupe une image avant l'attaque, haut-parleur de téléphone simulé par deux `highpass=f=400`).
-   L'« écoute » d'un modèle ne règle pas un mixage ; l'oreille est celle de h.
+   Claude n'entend pas : il règle à l'aveugle tant qu'il n'a pas passé le **contrôle son** ci-dessous, qui transforme
+   le mix en chiffres et en carte lisibles. L'oreille de h reste le juge final, mais un film n'arrive plus chez lui plat
+   ou décalé sans que Claude l'ait vu dans la mesure.
 7. Habillage (carton, texte) seulement s'il apporte, dans la zone sûre, une phrase vraie. Export :
    `bash tools/export.sh muet.mp4 mix.wav Nom dossier`.
 
@@ -220,7 +222,8 @@ vérifié** (pourquoi). Pas de note sur 10.
    orientation des objets, lumière, tailles relatives, lieu, motivation du changement de plan.
 5. **Identité artistique** : une seule œuvre, ou plusieurs illustrations ?
 6. **Récompense finale** : plus forte que le début, et centrée sur le vrai sujet ?
-7. **Son** : suit les actions et les émotions ; mesures LUFS et crête relevées.
+7. **Son** : suit les actions et les émotions ; **contrôle son passé** (section suivante), son bilan recopié dans
+   `CONTROLE.md` avec, pour chaque point À REVOIR, « corrigé » ou la raison de le garder.
 8. **Lecture continue** : quand le MP4 ne peut pas être lu en continu dans l'environnement, utiliser des séquences à
    10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
    temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
@@ -231,12 +234,48 @@ vérifié** (pourquoi). Pas de note sur 10.
 
 Se juger comme h : une réussite technique n'est pas une réussite artistique ; dire les limites.
 
+## Contrôle son et temps forts (obligatoire avant de montrer un film à h)
+
+Sur le **fichier exporté** (pas le WAV de travail : l'export a déjà changé un mix), après chaque nouveau mix :
+
+```
+python3 tools/ecoute_mix.py export.mp4 --timeline essais/<film>/timeline.json --impacts <chocs> \
+        --sync <événements qui ont un son> --silences <a-b> --voix essais/<film>/voix/voix_montee.wav@<décalage> \
+        --carte /tmp/carte.png --json essais/<film>/ecoute.json
+```
+
+1. **Lire la carte** (Read sur le PNG) : spectrogramme, ligne des 300 Hz (sous elle, un haut-parleur de téléphone ne
+   joue presque rien), niveau plein contre niveau téléphone, voix contre fond, attaques détectées, zoom de 3 s par choc.
+   Écrire dans `CONTROLE.md` ce qu'on y voit pour chaque temps fort (« à 12,3 s le choc n'a d'énergie que sous 300 Hz »).
+2. **Traiter chaque point** : BLOQUANT (crête vraie > −1 dBTP, écrêtage) = corriger avant tout envoi ; À REVOIR =
+   corriger, ou écrire pourquoi on le garde. Les plus fréquents et leur remède :
+   - choc **mou** (attaque > 60 ms ou pas d'attaque détectée) ou **sourd** (moins de 50 % de son énergie au-dessus de
+     300 Hz) : poser un éclat net 1-5 kHz (craquement, claquement, verre) à l'image près sur le contact, le grave dessous ;
+   - son **décalé** (avance > 45 ms, retard > 125 ms, seuils ITU-R BT.1359 ; un choc : plus d'une image) : recaler sur
+     l'attaque réelle de l'enregistrement, pas sur le début du fichier ;
+   - **silence** qui ne s'entend pas (moins de 15 dB sous le niveau médian) : couper aussi ambiances et queues de sons ;
+   - **fond** trop fort (à moins de 6 dB de la voix sur une seconde où elle parle) ou trop faible (cibles de h :
+     ≈ −20 dB sous la voix, audible dans les respirations).
+   Le point 10 « Impact » (`tools/mesure_impact.py`) est appelé par l'outil pour chaque choc ; ses seuils vivent là-bas.
+3. **Écoute Gemini** quand un temps fort reste douteux après la mesure : ajouter `--gemini --reference <film aimé>:<t>`
+   (comparaison A/B des chocs contre un choc que h a aimé, la pince : `/mnt/project-files/videos/demarrage/Demarrage_voix_v1.mp4:16.35`).
+   ≈ 3,5 k tokens par appel, quota gratuit. Le jugement absolu de Gemini est instable (« plus fort / plus faible que la
+   voix » change d'une passe à l'autre sur un mix inchangé) ; seule la comparaison A/B et les réponses identiques sur
+   `--passes 2` comptent, comme indice.
+4. **Ce que l'outil ne sait pas** (à dire à h en livrant) : si un son est beau, juste pour l'histoire, reconnaissable ou
+   enfantin ; si la musique va avec l'émotion ; la fluidité perçue. Il dit où le son est faux ou plat, pas s'il est bon.
+
+Les seuils À REVOIR sont provisoires (calés le 16/11 sur la pince, aimée, contre le whump de la neige sur le toit, jugé
+plat) : chaque fois que h juge un son (« plat », « parfait »), relancer l'outil sur ce film et noter dans
+`lecons_archive.md` si la mesure était d'accord avec son oreille ; un seuil qui se trompe deux fois se corrige.
+
 ## Conditions de fin
 
 Le film n'est **pas** fini parce que le MP4 est exporté, que toutes les scènes existent, que le script est respecté ou que
 l'animation fonctionne. Il est livrable quand : l'intention de chaque plan est lisible ; le hook et la révélation
 fonctionnent ; les raccords sont cohérents ; l'esthétique est homogène ; l'action est réellement animée ; le rythme n'a
-pas de remplissage injustifié ; les défauts connus sont corrigés ou clairement signalés ; rien n'est publié sans h.
+pas de remplissage injustifié ; le contrôle son est passé sur l'export et chaque point À REVOIR est corrigé ou expliqué ;
+les défauts connus sont corrigés ou clairement signalés ; rien n'est publié sans h.
 
 ## Un univers, pas un copier-coller (h 14/11 15:37)
 
@@ -278,6 +317,7 @@ pas de remplissage injustifié ; les défauts connus sont corrigés ou clairemen
 | Personnages et décors de la série (raton, papa, berline, route, station, pompe) | `tools/univers_canvas.js`, inclus par `<script src="../../tools/univers_canvas.js">` ; contrôle : `essais/commun/essai_univers.html` |
 | Ciel de nuit, bloom, halo | `essais/style_nuit/nuit.js` |
 | Planche | `ffmpeg -i muet.mp4 -vf "fps=1,scale=270:-1,tile=6x4" -frames:v 1 planche.png` (adapter fps/tile) |
+| Contrôle son (oreilles de Claude) | `python3 tools/ecoute_mix.py export.mp4 --timeline … --impacts … --voix …@décalage --carte c.png` (section « Contrôle son et temps forts ») |
 | Son, export | script de son de l'essai (`essais/jasmin/cartoon/ambiance.py` : ambiance seule ; `essais/moustique/son.py`), `tools/export.sh` |
 | Médias réels (si un jour autorisés) | `tools/montage.py` + `bibliotheque/medias.csv` (droits contrôlés) |
 
