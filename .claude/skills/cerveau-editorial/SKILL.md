@@ -42,8 +42,8 @@ d'envoyer la vidéo ?*
 | Audience de la chaîne | `editorial/audiences.md` | étape 1 | quand un commentaire ou une stat révèle une croyance ou une inquiétude |
 | Bibliothèque créative | `editorial/mecanismes.md` | étape 2 (répertoire d'angles, pas un menu obligatoire) | étape 6 : mécanisme observé ailleurs, ou statut révisé par nos stats |
 | Historique de nos expériences | `editorial/experiences/` (INDEX + une fiche par contenu publié) | étapes 2 et 5 (qu'a-t-on déjà essayé, qu'est-ce qui a déçu ?) | avant publication (hypothèses), puis à H+3, H+24, H+72 |
-| Méthode de rétention | `editorial/methode_retention.md` (10 points, 5 phases) | étape 3, avant la voix | quand un bilan change le statut d'un point |
-| Sélection | `editorial/selection/<date>_<sujet>.md` (gabarit `GABARIT.md`) | — | à chaque nouveau contenu, avant toute voix |
+| Règlement éditorial | `editorial/reglement.md` (14 règles, gabarit du pitch) | étapes 1 à 3 | seulement à un bilan H+72 sur relevés, après 10 Reels mesurés (gel, règle 13) |
+| Pitch | `editorial/selection/<date>_<sujet>.md` (gabarit du pitch dans `reglement.md`) | — | à chaque nouveau contenu, avant tout dessin, voix ou son ; h l'accepte ou le tue |
 
 Lire l'INDEX des expériences et les mécanismes en entier (courts) ; une fiche d'expérience seulement quand elle sert.
 
@@ -58,35 +58,17 @@ pourrait le surprendre ; la question à laquelle il voudrait connaître la répo
 cette réponse.
 **Si le sujet n'offre aucune tension intéressante, remettre en question le sujet plutôt que de lui fabriquer
 artificiellement un hook.** Écrire la croyance du spectateur en une phrase ; si on ne peut pas l'écrire, le sujet est
-faible (la portière gelée : utile, sans doute réel chez le spectateur). **Filtre de nos succès** (nos trois Reels à plus de 10 k : pince, filet de vidange, clé morte ; h 15/11 après deux sujets refusés) :
-(1) un geste que presque tout le monde fait ou fera de ses mains ; (2) une erreur à conséquence physique immédiate et
-visible (l'urgence : étincelle, huile au sol), pas un risque lointain ou invisible ; (3) un geste ou un procédé utile à
-emporter. Un sujet qui rate (1) ou (2) ne va pas en comparaison, même bien sourcé ou original (tapis, phares fantômes,
-poignée de coffre : refusés). Ce filtre est une observation (n = 3) : il se révise avec les stats. Avant tout : chercher le sujet dans
-`episodes/CATALOGUE.md` et `mesures/stats_reels.csv` ; un sujet déjà publié sous 3 k vues sort, sauf angle neuf démontré
-(phares fantômes = doublon de l'ép. 21, 2,1 k).
+faible (la portière gelée : utile, sans doute réel chez le spectateur). **Règles de sujet** : `editorial/reglement.md`, règles 1-3 (vécu par le spectateur ; danger caché OU mécanisme étonnant ; pas de doublon sous 3 k vues : `episodes/CATALOGUE.md`, `mesures/stats_reels.csv`). Le filtre « conséquence physique immédiate et visible » est retiré (16/11). **Où chercher** plutôt que d'inventer de tête : encadrés NOTICE / CAUTION des manuels constructeurs, questions « is my car broken? » de r/MechanicAdvice ou r/Cartalk (le mécanisme normal qu'on prend pour une panne), équivalent auto des vidéos d'objets du quotidien les plus vues, boutons et icônes mal compris.
 
 ### Étape 2 — Explorer plusieurs angles
 Ne pas transformer automatiquement chaque sujet en question rhétorique (« …right? » n'est qu'un mécanisme parmi d'autres).
 Explorer : défi A/B, croyance renversée, mystère, démonstration, histoire, expérience, comparaison, erreur coûteuse, détail
-caché, conséquence inattendue ; en inventer d'autres. **Au moins trois concepts réellement différents** (pas trois
-formulations du même), dont **au moins un qui n'utilise pas le mécanisme de nos trois derniers contenus** : il peut perdre,
-il doit concourir. Varier aussi la **forme** de l'ouverture : pas toujours une question (une image impossible, un geste
-qui étonne, un résultat inattendu), et chercher à **surprendre dans le bon sens** (émerveillement, astuce qui fait
-plaisir, « c'est malin ») autant que par l'inquiétude (h 15/11 17:07). Comparer réellement leur **première image, première phrase, tension narrative, potentiel visuel,
-promesse**. Sélectionner le meilleur, **même s'il est plus difficile à produire** : la facilité de dessin ne choisit plus
-un sujet ni un angle (elle ne départage que deux concepts à égalité).
+caché, conséquence inattendue ; en inventer d'autres. Chercher plusieurs angles de tête, puis n'en présenter **qu'un** : le meilleur, défendu en une ligne. Varier la **forme** de l'ouverture (pas toujours une question : une image impossible, un geste qui étonne, un résultat inattendu) et surprendre dans le bon sens (émerveillement, « c'est malin ») autant que par l'inquiétude (h 15/11 17:07). La facilité de dessin ne choisit ni sujet ni angle.
 
 ### Étape 3 — Construire la progression
 Chaque phrase remplit une fonction narrative : créer une attente, ajouter un enjeu, fournir un indice, provoquer une
 surprise, faire progresser la démonstration ou résoudre. Une phrase qui ne fait rien avancer est remise en question.
-**Avant la voix, passer la check-list `editorial/methode_retention.md`** (image à 0 s ; preuve, agitation, promesse sans la
-réponse avant 5 s ; carte des boucles : jamais zéro question ouverte, la dernière se ferme après 65 % ; « donc / mais » entre
-chaque temps ; relances dont un silence avant la réponse ; motif d'envoi écrit ; sortie en 3 s). Elle remplace la fiche
-8 points de la grille approfondie et l'ancienne consigne « solution après 70 % » : le geste peut venir plus tôt si sa preuve
-ou son pourquoi reste ouvert (clé morte). Ses points sont des hypothèses ou des tendances, pas des règles validées. La structure
-hook → développement → payoff est un outil, pas un moule. Écrire, temps fort par temps fort, la question que se pose le
-spectateur (colonne « dans sa tête » de la fiche).
+**Avant tout dessin, écrire le pitch de 10 lignes** (`editorial/reglement.md`, règle 12 et gabarit) et le passer aux règles 4-8 (gros plan à 0 s, question sans la réponse, jamais un moment sans question ouverte, une information toutes les 2-3 s, l'image montre et le mot nomme). Aucun seuil en % de la durée. h accepte ou tue le pitch ; rien n'est dessiné avant. Les outils d'écriture (silence avant la réponse, « donc / mais », « …right? ») restent facultatifs.
 
 ### Étape 4 — Réaliser avec les images ET le son
 Pour chaque séquence : 1. que voit le spectateur ? 2. qu'entend-il ? 3. qu'apprend-il ou ressent-il de nouveau ?
@@ -112,7 +94,8 @@ et hypothèse.** Après publication, remplir la fiche d'expérience (H+3, H+24, 
 avant, en tenant compte de l'échantillon et de la variabilité de distribution (lot d'essai IG de 1 400 à 2 400 comptes,
 heure de sortie, Reels du même jour). Statuts dans `mecanismes.md` : *observé ailleurs* → *essayé chez nous (n = 1)* →
 *tendance (n ≥ 2, même sens, même âge comparé)* → *règle validée* (seulement par décision de h). Un mécanisme peut aussi
-descendre.
+descendre. **Le règlement (`editorial/reglement.md`) est gelé pendant 10 Reels mesurés** : un bilan nourrit les
+fiches et `mecanismes.md`, il ne réécrit une règle qu'au bilan H+72 du 10e Reel, sur relevés, avec l'accord de h.
 
 ## Autonomie
 
@@ -120,9 +103,9 @@ h ne veut plus inventer lui-même chaque hook ni chaque idée de mise en scène.
 critique, les améliore et **prend les décisions créatives ordinaires** : sujet dans la ligne éditoriale, angle, ouverture,
 structure, mise en scène, son, libellés. Il les dit après coup, en une ligne, avec la raison.
 
-GO de h avant le rendu **seulement** pour un arbitrage important : sujet hors de la ligne éditoriale ou sensible (santé,
-accident mortel, marque nommée), pari de format jamais testé qui engage plusieurs vidéos, changement d'identité de la
-chaîne, ou deux concepts de nature très différente que la critique ne départage pas. Sinon, h évalue le **film terminé**.
+**Le sujet passe par h** (règlement du 16/11, règle 12) : un pitch de 10 lignes, accepté ou tué par h, avant tout dessin,
+voix ou son. Ensuite Claude réalise seul, et h évalue le **film terminé**. Avant chaque publication, h écrit son pronostic
+(< 3 k, 3-10 k, > 10 k) dans la fiche d'expérience (règle 14).
 Ne pas chercher une perfection théorique qui bloque les publications : deux refus de h sur le même problème = arrêter et
 changer d'approche.
 
@@ -139,9 +122,8 @@ sans h ; rythme de publication décidé par h.
   (« quand… »). Un écart assumé et expliqué vaut mieux qu'une habitude appliquée à vide.
 
 ## Livrables
-1. **Fiche de sélection** (`editorial/selection/<date>_<sujet>.md`) : étape 1, ≥ 3 concepts comparés, critique sceptique,
-   choix défendu, progression avec la check-list de rétention, hypothèses chiffrées. Coût visé : un seul fichier, sans rendu (au plus une planche de trois
-   premières images si l'ouverture se joue à l'image).
+1. **Pitch** (`editorial/selection/<date>_<sujet>.md`, gabarit dans `editorial/reglement.md`) : 10 lignes, ≈ 2 k tokens,
+   sans rendu ; présenté à h avant tout dessin.
 2. **Fiche d'expérience** (`editorial/experiences/<id>.md`, gabarit `GABARIT.md`) créée avant publication, complétée aux
    bilans ; une ligne dans `editorial/experiences/INDEX.md`.
 3. Après un bilan qui change une intuition : une ligne datée dans `mecanismes.md` (statut révisé) et au journal.
@@ -149,5 +131,5 @@ sans h ; rythme de publication décidé par h.
 ## Réutilisable ailleurs
 Rien ici n'est propre à l'automobile. Pour une autre chaîne ou la chaîne FR longue : une section dans
 `editorial/audiences.md`, une fiche de sélection par vidéo (pour une vidéo longue : par chapitre, la question du spectateur
-remplace le hook ; adaptation de la check-list de rétention en bas de `methode_retention.md`), et les mêmes fiches d'expérience avec les mesures de la plateforme (rétention relative YouTube au lieu
+remplace le hook ; adaptation en bas de `editorial/reglement.md`), et les mêmes fiches d'expérience avec les mesures de la plateforme (rétention relative YouTube au lieu
 du % regardé IG).
