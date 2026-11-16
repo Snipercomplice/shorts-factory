@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · Reel « essuie-glaces collés par le givre » (en_ep54_frozenwipers), 2e pitch du règlement accepté par h : `essais/essuie_glaces/` (un seul plan de 24 s, coupe de la lame, moteur sous l'auvent, déchirure, ◀◀, dégivrage, coup propre ; voix Kore ×1,12 ; son calé sur l'image ; contrôle, lecture aveugle), fiche `editorial/experiences/en_ep54_frozenwipers.md`, `episodes/en_ep54_frozenwipers/` en attente de h. Exports `videos/essuie_glaces/final/`.
 - 16/11 · Pitch « essuie-glaces collés par le givre » accepté par h (10:38 UTC, « go voir ») ; production en fil neuf.
 - 16/11 · Pitch « essuie-glaces collés par le givre » (`editorial/selection/2026-11-16_essuie_glaces_givres.md`), 1er sujet du motif testé, sources Mazda CX-30 2024 et Kia K5 2026 ; attend h (A_FAIRE_H).
 - 16/11 · Analyse « ce qui sépare les Reels qui percent » (`recherche/motif_reels_percent_2026-11-16.md`) : l'hypothèse « objet en main + fonction cachée » et le filtre « conséquence immédiate » du 15/11 sont démentis par les données ; hypothèse « habitude qui coûte cher × situation du moment » écrite dans #121 avant la prochaine publication ; aucune règle changée.

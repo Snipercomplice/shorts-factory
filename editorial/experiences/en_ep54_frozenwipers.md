@@ -1,0 +1,40 @@
+# en_ep54_frozenwipers · Les essuie-glaces collés par le givre
+
+Créée avant publication (16/11/2026 ~12:30 Paris). 2e Reel produit sous le règlement du 16/11 (pitch de 10 lignes accepté par h, gel 10 Reels).
+Sélection : `editorial/selection/2026-11-16_essuie_glaces_givres.md`. Dossier : `essais/essuie_glaces/` (film.html, son.py, voix/, CONTROLE.md).
+
+## Concept
+- **Sujet** : lancer les essuie-glaces sur un pare-brise givré ; le caoutchouc a gelé sur la vitre pendant la nuit, le moteur tire quand même, quelque chose cède (Mazda : « could damage the wiper rubber and motor »). Geste : commande sur OFF, dégivrer ~10 min (Kia), laisser la chaleur libérer les lames, puis essuyer.
+- **Spectateur** : croit que les essuie-glaces aident à dégager le givre ; ignore que la lame est soudée au verre ; vit la situation ce mois-ci.
+- **Ce qui change par rapport à la pince (règle 10)** : le sujet seulement ; même palette, gros plan sur l'objet, étiquettes, sous-titres, bandeau-question.
+- **Hook** : 0 s, lame prise dans le givre, loupe sur la commande poussée sur ON, le moteur bourdonne et force, le bras se cambre, la lame ne bouge pas ; bandeau « WIPERS ON? ».
+- **Questions** : Q1 pourquoi la lame ne bouge pas (coupe : glace qui soude la lèvre au verre, 3,2-5,9 s) → Q2 qu'est-ce qui va céder (moteur, tension, déchirure à 9,8 s) → Q3 alors comment faire (◀◀, OFF, dégivrage, coup propre) → carton à 22,6 s.
+- **Hypothèse testée (#121)** : « habitude qui coûte cher × situation vécue en ce moment », dans sa version la plus faible (pas de danger corporel, aucun prix dit).
+
+## Versions
+| Version | Ce qui change | Qui juge, verdict |
+|---|---|---|
+| v1 | 24,0 s, voix Kore ×1,12, un seul plan | attend h |
+
+## Pronostics (règle 14)
+- Claude : 3-10 k (≈ 30 % de passer 10 k). h : à écrire avant publication.
+
+## Hypothèses écrites avant publication
+- **H-A** : abandon < 3 s ≤ 25 % et ≥ 2 400 comptes touchés à H+3. Au-delà de 30 % : une lame immobile n'arrête pas le défilement (l'action est un effort, pas un mouvement).
+- **H-B** : ≥ 60 % regardé à H+24 (24 s). Risque de décrochage pendant la coupe (3,2-5,9 s) ou le manuel (10,6-15 s).
+- **H-C** : partages ≥ 0,5 % des touchés et ≥ 10 commentaires à H+24 (« j'ai toujours fait ça », « mes balais tiennent »).
+- Ce qui pourrait le faire échouer : enjeu faible (des balais à 20 $), conseil déjà connu dans les pays froids, saison encore douce dans une partie du public US.
+- n = 1 ; publier seul dans son créneau ; comparer à la pédale, aux écrous et à la neige au même âge.
+
+## Publication
+Feu vert de h : — · publish_at — · FB — / IG —
+
+## Stats
+| Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| H+3 | | | | | | | | | |
+| H+24 | | | | | | | | | |
+| H+72 | | | | | | | | | |
+
+## Ce qu'on en apprend
+- …
