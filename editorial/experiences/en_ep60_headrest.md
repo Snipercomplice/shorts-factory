@@ -15,12 +15,12 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Accroche (variable testée) : balayage à 3 s ≤ 24 % (le choc + fissure plein écran à 0,25 s fait l'effet « écran cassé »). Infirmée si > 30 %.
 - Relance R1 à 4,75 s : perte 3-12 s ≤ 15 points sur la courbe IG (capture de h à H+24).
 - A9 vérifiable tout de suite (regarder le coin de sa vitre) : partages > 1,5 ‰, ≥ 3 commentaires d'inconnus « tempered / laminated ».
-- Pronostic Claude : P(> 10 k) ≈ 30 %, P(> 100 k) ≈ 7 % (confiance faible ; taux de base ≈ 8 %). Pronostic de h : à écrire avant publication.
+- Pronostic Claude : P(> 10 k) ≈ 30 %, P(> 100 k) ≈ 7 % (confiance faible ; taux de base ≈ 8 %). Pronostic de h : « vraiment pas ouf, on s'est éloigné de quelque chose » (16/11 23:52Z, sans chiffre).
 - Ce qui pourrait le faire échouer : geste moins quotidien que la pince (on ne se sert jamais de l'appui-tête pour casser) ; débat « mythe » déjà épuisé ailleurs ; 8e Reel en 26 h.
 - Ce qui ferait monter : débat « mythe ou vrai » en commentaires, vérification immédiate de sa propre vitre.
 
 ## Publication
-Feu vert de h : … · IG … / FB … (heure de Bruxelles) · autres Reels du même jour : …
+Feu vert de h : 16/11 23:52Z « publie » · publish_at 17/11 00:00Z · IG … / FB … (heure de Bruxelles) · autres Reels du même jour : …
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
