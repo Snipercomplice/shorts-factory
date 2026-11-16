@@ -2,7 +2,9 @@
 """Resserre les pauses de voix.mp3 (silencedetect −32 dB, 0,18 s), pose des silences choisis, accélère d'un facteur fixe :
 voix_montee.wav + reperes.json. Prise 1 « clés près de la porte » (Kore conteur, 34,2 s brut ; texte vérifié par
 transcription Gemini 3 Flash : conforme). reperes.json : <key> = début, <key>_fin = fin ; segments ; end.
-Usage : python3 montage.py [atempo=1.15]"""
+Usage : python3 montage.py [atempo=1.15]
+v5 (h 16/11 22:17, « décroché à 3 s ») : « Three a.m. » retiré (SKIP) ; pauses internes de chaque phrase (−32 dB, 35 ms)
+écrites dans reperes.json → les sous-titres coupent sur une vraie pause, pas au prorata des lettres."""
 import subprocess, json, sys, re
 AT = float(sys.argv[1]) if len(sys.argv) > 1 else 1.15
 dur = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","voix.mp3"]))
@@ -25,6 +27,9 @@ SEG = [("hook","Do you leave your keys by the front door?",0),
  ("retriever","Your key's a golden retriever.",0.5),("anyone","It answers anyone.",0.15),
  ("question","Where are your keys right now?",0.5)]
 assert len(segs) == len(SEG), (len(segs), len(SEG), segs)
+SKIP = {"am"}
+keep = [i for i, x in enumerate(SEG) if x[0] not in SKIP]; segs = [segs[i] for i in keep]; SEG = [SEG[i] for i in keep]
+SEG[1] = (SEG[1][0], SEG[1][1], 0.35)
 rep = {"segments": []}; t = 0.0
 for i, ((a, b), (key, txt, gap)) in enumerate(zip(segs, SEG)):
     t += gap; rep[key] = round(t / AT, 3)
@@ -38,6 +43,9 @@ for i, ((a, b), (_, _, gap)) in enumerate(zip(segs, SEG)):
     ins.append(f"[s{i}]")
 filt.append("".join(ins) + f"concat=n={len(ins)}:v=0:a=1,atempo={AT},aresample=48000[o]")
 subprocess.run(["ffmpeg","-v","error","-y","-i","voix.mp3","-filter_complex",";".join(filt),"-map","[o]","-ac","1","voix_montee.wav"],check=True)
+out = subprocess.run(["ffmpeg","-v","info","-i","voix_montee.wav","-af","silencedetect=n=-32dB:d=0.035","-f","null","-"],capture_output=True,text=True).stderr
+ps = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", out)]; pe = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", out)]
+for sg in rep["segments"]: sg["pauses"] = [round((x + y) / 2, 3) for x, y in zip(ps, pe) if sg["a"] + 0.15 < x and y < sg["b"] - 0.15]
 json.dump(rep, open("reperes.json","w"), indent=1)
-for s in rep["segments"]: print(f'{s["a"]:6.2f} {s["b"]:6.2f}  {s["key"]:9s} {s["text"]}')
+for s in rep["segments"]: print(f'{s["a"]:6.2f} {s["b"]:6.2f}  {s["key"]:9s} {s["text"]}  pauses {s["pauses"]}')
 print("end", rep["end"])

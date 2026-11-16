@@ -1,8 +1,26 @@
-# Contrôle qualité · en_ep59_keyrelay « Do you leave your keys by the front door? » (v4, 31,0 s)
+# Contrôle qualité · en_ep59_keyrelay « Do you leave your keys by the front door? » (v5, 29,7 s)
 
 Pitch accepté par h 16/11 20:17 UTC (O1+O2). Variable : l'accroche et ses relances. Fichier contrôlé :
 `/mnt/project-files/videos/cles_porte/final/ClesPorte_Instagram.mp4`.
 
+## v5 après le retour de h (16/11 22:17)
+h : « décroché à 3 s : pourquoi la voiture part et les clés sont là ? » ; sous-titres décalés ; explication et voiture brouillonnes.
+Diagnostic : la v4 montrait l'effet (la voiture qui fonce et part) sans la cause ; le voleur n'apparaissait qu'à 10 s. Les
+sous-titres étaient coupés au prorata des lettres (jusqu'à ≈ 0,3 s d'écart sur « Investigators tried this | on 35 cars »).
+- **Ouverture, un seul plan 0-5,6 s** : un voleur surgit et plaque son boîtier contre ta porte (choc à 0,2 s), ta clé au crochet
+  clignote derrière la vitre (0,42 s), bip-bip et clignotants de ta voiture, déjà dans le cadre à droite (0,62 / 0,82 s) ; recul :
+  la voiture part ; poussée vers ta clé restée au crochet. Question écrite = la phrase dite : KEYS BY THE FRONT DOOR?
+- **Un seul décor** pour l'explication et le geste (maison + allée, même cadrage) ; retour en arrière par un rembobinage (◀◀,
+  0,4 s) au lieu de l'horloge 3:07 → 3:05 ; voiture de face (R2) supprimée ; ta main nue sur la poignée (R1) au lieu du gant ;
+  « THAT'S ALL IT HEARS » → « ONLY 2.3 ft » ; « TEST IT AT YOUR CAR » retiré (la voix le dit) ; R2 = 35 voitures qui tombent.
+- **Sous-titres** : chaque morceau démarre sur une pause mesurée de la voix (silencedetect −32 dB, 35 ms, écrite dans reperes.json) ;
+  « Three a.m. » coupé au montage ; voix à 0,5 s au lieu de 0,9 s.
+- Contrôle son v5 : 0 bloquant, 6 à revoir. chirp −100 ms et grab +132 ms = le détecteur prend le blip de la clé (0,42-0,52 s)
+  et le souffle de la main (la section Impacts mesure grab à 30 ms, slam, unlock, pull à ± 2 ms) ; unlock « mou » = bip discret
+  volontaire ; fond proche de la voix à 0 s (choc + bip sous « Do you leave »), 16 s (départ de la voiture), 28 s (carton). −14,0 LUFS,
+  −1,8 dBTP. freezedetect : seule plage 27,43-28,50 s (carton, voulu). Lecture à l'aveugle non refaite sur la v5.
+
+## Historique v2-v4
 ## Changement après la courbe de la neige sur le toit (fil voisin, 16/11 21:37)
 La neige perdait 100 → 50 % entre 2 et 3 s, pile sur l'arrêt sur image + coupe vers un autre lieu. La v1 de ce film faisait
 pareil (gel, noir à 2,27 s, coupe vers la maison). **v2/v3 : un seul plan de 0 à 7 s** : la voiture fonce, fait un écart et
