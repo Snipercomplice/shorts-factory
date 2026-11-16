@@ -71,6 +71,7 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 - Eau chaude sur pare-brise gelé (ép. 49) : [préproduction](../essais/pare_brise/PREPRODUCTION.md) (sources AAA/Safelite/Glass Doctor, un plan, fissure à 2,5 s, loupe en coupe, voisine), [contrôle](../essais/pare_brise/CONTROLE.md) (15/11).
 - Ceinture qui se bloque (ép. 50, refusée) : [contrôle](../essais/ceinture/CONTROLE.md) (15/11) ; [sélection côté recherche](/mnt/project-files/recherche/reel_DeSv3h_Ct6A/selection_ceinture.md).
 - Écrous avant le cric (ép. 51) : [contrôle](../essais/ecrous/CONTROLE.md) (15/11).
+- Coincé dans la neige, antipatinage (ép. 52) : [contrôle](../essais/neige/CONTROLE.md) (16/11) ; blueprint de h suivi (poste de conduite → dézoom, zoom dans le moyeu, silence, manuel, moufle, sortie).
 - Phares fantômes (ép. 48, premier Reel en autonomie) : [préproduction](../essais/phares_fantomes/PREPRODUCTION.md) (sources, trois ouvertures, fiche rétention, un plan par la lunette), [contrôle](../essais/phares_fantomes/CONTROLE.md) (15/11).
 - Garage (ép. 46) : [préproduction V1](../essais/garage/PREPRODUCTION.md), [contrôle V1](../essais/garage/CONTROLE.md), [découpage V2](../essais/garage/v2/DECOUPAGE.md), [contrôle V2](../essais/garage/v2/CONTROLE.md) (15/11).
 - [Contrôle portière gelée](../essais/portiere/CONTROLE.md) (ép. 45, 15/11) ; [préproduction clé relayée](../essais/cle_relais/PREPRODUCTION.md) (en pause, 15/11).

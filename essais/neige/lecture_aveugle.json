@@ -1,0 +1,30 @@
+{
+ "story": "The video explains how vehicle traction control (VSC/TRAC) works when a car gets stuck in snow or mud. An owner's manual pop-up advises turning traction control off so the wheels can spin and rock the car free. A hand presses the button to disable traction control, allowing the tire to gain momentum and drive out of the snow bank. Once the vehicle is moving again, text prompts remind the driver to re-enable traction control for normal driving safety.",
+ "problem": "The vehicle is stuck in deep snow, and active traction control is restricting engine power to the spinning wheels, preventing the car from rocking free.",
+ "fix": "The driver turns off traction control to free the car from the snow, drives out, and then turns traction control back on once moving.",
+ "first_frame": "The first frame shows a dashboard metric display with green bars and a speedometer overlay on a snowy road graphic, which is somewhat abstract and doesn't immediately hook curiosity without context.",
+ "unclear": [
+  "Small text inside the technical gear diagrams is hard to read",
+  "Owner's manual text paragraph is small on vertical layout"
+ ],
+ "readable_on_phone": 6,
+ "one_fix": "Enlarge the highlighted text from the owner's manual and simplify the mechanical gear diagrams so key takeaways are readable on smaller screens.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1256,
+  "candidatesTokenCount": 301,
+  "totalTokenCount": 2006,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 176
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1080
+   }
+  ],
+  "thoughtsTokenCount": 449,
+  "serviceTier": "standard"
+ }
+}
