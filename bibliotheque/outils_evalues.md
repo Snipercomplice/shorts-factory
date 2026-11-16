@@ -9,6 +9,7 @@ Outils, dépôts et guides tiers déjà jugés : ne pas refaire l'évaluation. L
 | [OpenMontage, Muse, 5 plugins](/mnt/project-files/recherche/openmontage_muse_plugins.md) | écartés (23/10) |
 | [video-agent-skills (Melvynx)](/mnt/project-files/recherche/video_agent_skills_melvyn.md) | MIT, idées reprises (20/10) |
 | [claude-video /watch, skill-creator](/mnt/project-files/recherche/claude_video_gemini_skill_creator.md) | /watch retenu pour analyser des vidéos (22/10) |
+| [Skills « émotion du spectateur » et impact (animation-principles, orchestkit, game-feel, lottiefiles)](../recherche/skills_impact_emotion_2026-11-16.md) | rien à installer ; valeurs de game-feel (Apache 2.0) transposées dans `tools/impact_canvas.js` et le § Impact de film-canvas (16/11) |
 | [instagram-agent-skill](/mnt/project-files/recherche/instagram_agent_skill.md) | MIT, extrait copié dans [third_party](../third_party/instagram-agent-skill/README.md) (20/10) |
 | [Ruflo](/mnt/project-files/recherche/ruflo.md) | écarté (19/10) |
 | [MiniMax H3](/mnt/project-files/recherche/minimax_h3.md) | écarté : licence interdit UE/US (21/10) |

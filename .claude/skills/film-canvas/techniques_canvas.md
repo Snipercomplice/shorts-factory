@@ -39,6 +39,25 @@ Référence technique du skill `film-canvas`. À lire quand on code, pas avant. 
 - Tracer la trajectoire en mode DEBUG : des poses clés toutes alignées sur une droite se voient tout de suite (ajouter
   une flèche d'arc par segment).
 
+## Impact (16/11 : avalanche du Reel neige sur le toit jugée « plate » par h)
+Valeurs du skill game-feel (gamedev-skills, Apache 2.0) transposées à 1080×1920, 30 i/s ; code : `tools/impact_canvas.js`
+(`Impact.tier('gros')`, `gel`, `secousse`, `enfonce`, `eclat`, `debris`). Comparaison complète : `recherche/skills_impact_emotion_2026-11-16.md`.
+- **Un seul gros impact par film** ; le reste en petit (trauma 0,15, pas de gel) ou sans effet. Si tout secoue, plus rien ne frappe.
+- Anticipation en ease-in : contre-mouvement de 2-4 images, glissement lent de 0,3-0,5 s, puis chute rapide. Le poids se lit à la
+  distance de chute × la vitesse : une plaque qui tombe de 5 % de l'écran paraît légère.
+- Arrêt sur image : l'objet qui frappe reste 3-5 images (0,10-0,15 s) sur la pose de contact (`gel(t, tc, 0.12)`). La caméra et le
+  son continuent. Moyen : 0,05 s.
+- Secousse sur la **caméra** (tout le canevas), jamais sur un seul objet : trauma 0,8, décroissance linéaire 1,2 /s, amplitude =
+  trauma², 28 × 20 px, rotation 0,03 rad, sinus à fréquences sans rapport (pas de `random()` par image : ça grésille). Retour exact à 0.
+- Le receveur réagit : la caisse s'enfonce de 3-6 % en 1-2 images, puis remonte avec un dépassement d'environ 10 % en 0,24 s. La masse
+  qui frappe s'écrase (1,3 × 0,7). Quelqu'un qui subit montre sa réaction (yeux, bouche, recul) avant que la voix reprenne.
+- Éclat blanc de 2 images au contact (au plus 3 éclats par seconde) ; 20-40 débris projetés depuis le point de contact.
+- Son : creux avant (les 0,4 s d'avant ≥ 15 dB sous l'impact : silence ou craquement discret) ; impact ≥ voix + 3 dB en RMS sur 100 ms, avec une couche grave sous 120 Hz ; musique et ambiance
+  baissées sous l'impact. Si le limiteur écrase le pic, baisser la voix et la musique plutôt que pousser le limiteur. Ensuite, ≥ 0,8 s
+  sans mot (la secousse, la retombée, la réaction).
+- Contrôle : `python3 tools/mesure_impact.py export.mp4 <t> --mot <t_mot>`. Neige sur le toit, export du 16/11 18:53 à 12,4 s : impact
+  −1,3 dB par rapport à la voix, retombée 0,24 s, mouvement 5 × la médiane (la chute sur l'autoroute du même film : 80 ×).
+
 ## Rendu et poids
 - Rendu : `node tools/rendu_html.mjs` (Playwright + ffmpeg). Lancer un rendu long en tâche de fond
   (`run_in_background`), jamais avec `&` dans un appel (tué en fin d'appel).
