@@ -3,9 +3,6 @@
 name: Mini-guide (vérification)
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-c8e8p0]
-    paths: [tools/guide_dm.py, .github/workflows/guide.yml]
 permissions:
   contents: read
 jobs:

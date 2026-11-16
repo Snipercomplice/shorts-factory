@@ -85,8 +85,12 @@ def pages(chemin, **params):
         r = appel("GET", suite)
 
 
-def reglages():
-    return json.load(open(REGLAGES, encoding="utf-8"))
+def reglages(compte=None):
+    """Textes de config/guide.json ; {compte} = identifiant Instagram renvoyé par l'API (le guide ne doit pas citer un autre compte)."""
+    r = json.load(open(REGLAGES, encoding="utf-8"))
+    if compte:
+        r = {k: v.replace("{compte}", compte) if isinstance(v, str) else v for k, v in r.items()}
+    return r
 
 
 def lire_etat():
@@ -150,10 +154,12 @@ def verifier():
     except ErreurAPI as e:
         print(f"  compte : ÉCHEC {e}"); return 1
     try:
-        n_med, n_com = set(), 0
+        par_media = {}
         for med, _ in commentaires_guide(m, r["mot"]):
-            n_med.add(med["id"]); n_com += 1
-        print(f"  commentaires « {r['mot']} » de moins de 7 jours : {n_com} sur {len(n_med)} média(s) — OK (manage_comments)")
+            par_media[med["id"]] = par_media.get(med["id"], 0) + 1
+        print(f"  commentaires « {r['mot']} » de moins de 7 jours : {sum(par_media.values())} sur {len(par_media)} média(s) — OK (manage_comments)")
+        for mid, n in par_media.items():       # à retirer du total des commentaires au bilan A9 (critère « commentaires × 3 »)
+            print(f"    média {mid} : {n}")
     except ErreurAPI as e:
         print(f"  commentaires : ÉCHEC {e}")
     try:
@@ -166,7 +172,7 @@ def verifier():
 
 
 def liste():
-    r = reglages(); m = moi(); e = lire_etat()
+    m = moi(); r = reglages(m["username"]); e = lire_etat()
     lignes = []
     for med, c in commentaires_guide(m, r["mot"]):
         if c["id"] in e["commentaires"]:
@@ -188,7 +194,7 @@ def tourner():
     r = reglages()
     if not r.get("actif") or not r.get("url_guide"):
         print("Arrêt : config/guide.json > actif = false ou url_guide vide (h n'a pas lancé l'envoi)."); return 2
-    m = moi(); e = lire_etat(); relances = 0
+    m = moi(); r = reglages(m["username"]); e = lire_etat(); relances = 0
     # 1. relance privée sous chaque nouveau commentaire GUIDE
     for med, c in commentaires_guide(m, r["mot"]):
         if c["id"] in e["commentaires"] or relances >= MAX_RELANCES:
@@ -240,6 +246,7 @@ def essai(comment_id):
     r = reglages()
     if not r.get("actif"):
         print("Arrêt : config/guide.json > actif = false."); return 2
+    r = reglages(moi()["username"])
     rep = relance_privee(comment_id, r)
     e = lire_etat(); igsid = rep.get("recipient_id")
     e["commentaires"][comment_id] = {"igsid": igsid, "relance": maintenant().isoformat(), "essai": True}
