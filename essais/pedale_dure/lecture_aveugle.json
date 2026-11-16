@@ -1,0 +1,30 @@
+{
+ "story": "The video illustrates the internal mechanical and hydraulic processes that occur when pressing a vehicle's foot pedal. As the pedal depresses, it actuates a lever and piston mechanism inside a dual-chamber cylinder. The animated fluid dynamics show how hydraulic pressure transfers between orange and blue compartments, moving internal friction surfaces or valves back and forth. Small UI indicators at the top display power or pressure levels across different stages of pedal compression.",
+ "first_frame": "A close-up rendered image of an automotive foot pedal with glowing orange accents, which invites curiosity about car mechanics.",
+ "unclear": [
+  "The exact identity of the mechanical device (clutch, brake master cylinder, or valve)",
+  "The precise meaning of the blue bar indicators and small circular status icons at the top",
+  "Why a red X appears over the pedal icon in later frames"
+ ],
+ "readable_on_phone": 7,
+ "takeaway": "Understand how depressing a foot pedal generates hydraulic pressure to actuate internal vehicle components.",
+ "one_fix": "Add clear text labels identifying the mechanism name and onscreen icons so viewers understand what the system represents without needing audio.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1259,
+  "candidatesTokenCount": 232,
+  "totalTokenCount": 2576,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 170
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1089
+   }
+  ],
+  "thoughtsTokenCount": 1085,
+  "serviceTier": "standard"
+ }
+}
