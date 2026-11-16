@@ -1,6 +1,6 @@
 # Mini-guide « comment GUIDE » : envoi en message privé Instagram
 
-Décision de h (16/11/2026 21:24) : un guide gratuit envoyé en message privé à qui commente GUIDE, réservé aux abonnés, pour bâtir l'audience avant tout produit payant. Guide : `guides/winter_manual/` (« The Winter Driving Manual », 22 pages format téléphone, 7 chapitres, 4 listes à cocher, 19 sources officielles dans `SOURCES.md`). La v1 tirée de nos Reels a été refusée par h (« pas nos vidéos », « pro max », « réelle valeur »). Outil : `tools/guide_dm.py`, interrupteur `config/guide.json` (`actif: false` tant que h n'a pas dit go).
+Décision de h (16/11/2026 21:24) : un guide gratuit envoyé en message privé à qui commente GUIDE, réservé aux abonnés, pour bâtir l'audience avant tout produit payant. Guide : `guides/winter_manual/` (« The Winter Driving Manual », 22 pages format téléphone, 7 chapitres, 4 listes à cocher, 19 sources officielles dans `SOURCES.md`). La v1 tirée de nos Reels a été refusée par h (« pas nos vidéos », « pro max », « réelle valeur »). Outil : `tools/guide_dm.py`, interrupteur `config/guide.json`. **En service depuis le 16/11/2026 ~22:00** (go de h 21:53 : « top, il faut le convertir mtn ») : page publique https://snipercomplice.github.io/underthehood-site/manual/ (dépôt `underthehood-site`, PR #1), politique de confidentialité complétée (traces effacées après 90 jours, aucun nom), `tourner` lancé par chaque tournée du Mac (`tools/publier_au_creneau.sh`). La page est publique : le contrôle d'abonnement filtre l'envoi en message privé, pas l'accès au PDF (le partage est voulu, page 22).
 
 ## Ce que l'API officielle permet (pages Meta relues le 16/11/2026)
 | Point | Fait | Source |
@@ -26,8 +26,8 @@ Non vérifié (à lever par le premier essai) : qu'un message privé parte bien 
 État (identifiants de commentaires et IGSID, aucun nom) : `~/.config/shorts-factory/guide_etat.json` sur la machine qui tourne, hors git.
 
 ## Ce qui reste à la main
-- **Héberger le PDF** à une adresse publique (le site `snipercomplice.github.io/underthehood-site/`, après accord de h), puis la mettre dans `url_guide`.
-- **Lancer** : h met `actif: true` (ou le dit, Claude le fait) ; `tourner` s'ajoute à la tournée Mac toutes les 15 min. Délai de réponse = jusqu'à 15 min (ManyChat : instantané). Mac éteint = pas d'envoi ; les commentaires restent rattrapables 7 jours.
+- **Mettre à jour le PDF** : refaire le rendu, le copier dans `underthehood-site/manual/winter-driving-manual.pdf` (et les aperçus `cover.jpg`, `card.jpg`).
+- **Couper** : `actif: false` dans `config/guide.json` sur main. Délai de réponse = jusqu'à un passage de la tournée du Mac (ManyChat : instantané). Mac éteint = pas d'envoi ; les commentaires restent rattrapables 7 jours.
 - Repli sans API : `python3 tools/guide_dm.py liste` sort les commentaires GUIDE à traiter ; h répond depuis l'appli avec le texte de `config/guide.json`.
 - ManyChat (offre gratuite : 3 mots-clés, mention « Powered by Manychat », compte à créer par h) : inutile tant que l'API marche.
 

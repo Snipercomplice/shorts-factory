@@ -1,8 +1,8 @@
 {
-  "_usage": "Réglages de tools/guide_dm.py. actif reste false tant que h n'a pas dit go pour l'envoi ; url_guide = adresse publique du PDF (site GitHub Pages) une fois la mise en ligne validée.",
-  "actif": false,
+  "_usage": "Réglages de tools/guide_dm.py. actif = true depuis le go de h (16/11/2026 21:53, « top, il faut le convertir mtn ») ; false coupe tout envoi. url_guide = page publique du manuel (dépôt underthehood-site, manual/).",
+  "actif": true,
   "mot": "GUIDE",
-  "url_guide": "",
+  "url_guide": "https://snipercomplice.github.io/underthehood-site/manual/",
   "bouton": "Open the guide",
   "texte_relance": "Hey! 🦝 Your Winter Driving Manual is ready: 22 pages, 4 checklists, every fact sourced. It's free for followers of @{compte}: make sure you follow, then reply GO here and it's yours. (Automated message)",
   "texte_pas_abonne": "Almost there 🦝 The manual is for followers only. Tap Follow on @{compte}, then reply GO again. (Automated message)",

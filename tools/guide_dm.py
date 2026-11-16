@@ -21,7 +21,8 @@ Limites Meta (page « Messenger Platform rate limits », relue le 16/11/2026) : 
 l'API des conversations, 300 envois texte/s. Le script s'arrête à 200 relances par passage.
 
 Jeton : ~/.config/shorts-factory/instagram_token.json (celui de tools/instagram_publish.py), jamais dans git.
-État (identifiants de commentaires et IGSID, aucun nom d'utilisateur) : ~/.config/shorts-factory/guide_etat.json, hors git.
+État (identifiants de commentaires et IGSID, aucun nom d'utilisateur) : ~/.config/shorts-factory/guide_etat.json, hors git,
+effacé après 90 jours (promesse de site/privacy.html).
 Textes, mot-clé, lien du guide et interrupteur : config/guide.json. Rien ne part tant que h n'a pas mis "actif": true.
 """
 import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -100,6 +101,14 @@ def lire_etat():
         return {"commentaires": {}, "personnes": {}}
 
 
+def purger(e, jours=90):
+    """Politique de confidentialité du site : les traces d'envoi sont effacées après 90 jours."""
+    limite = (maintenant() - timedelta(days=jours)).isoformat()
+    e["commentaires"] = {k: v for k, v in e["commentaires"].items() if v.get("relance", "") >= limite}
+    e["personnes"] = {k: v for k, v in e["personnes"].items() if max(v.get("depuis", ""), v.get("envoye", "")) >= limite}
+    return e
+
+
 def ecrire_etat(e):
     os.makedirs(CONF, exist_ok=True)
     tmp = ETAT + ".tmp"
@@ -122,13 +131,13 @@ def commentaires_guide(moi, mot):
         for c in pages(f"{m['id']}/comments", fields="id,text,timestamp,username,from", limit=50):
             if date_ig(c["timestamp"]) < limite or not demande_guide(c.get("text"), mot):
                 continue
-            if (c.get("from") or {}).get("id") == moi["user_id"] or c.get("username") == moi["username"]:
+            if (c.get("from") or {}).get("id") in (moi["user_id"], moi.get("id")) or c.get("username") == moi["username"]:
                 continue
             yield m, c
 
 
 def moi():
-    return appel("GET", "me", fields="user_id,username")
+    return appel("GET", "me", fields="id,user_id,username")
 
 
 def envoyer_texte(igsid, texte):
@@ -187,14 +196,15 @@ def liste():
 
 def derniers_messages(conv_id):
     r = appel("GET", conv_id, fields="messages.limit(10){id,from,message,created_time}")
-    return r.get("messages", {}).get("data", [])
+    msgs = r.get("messages", {}).get("data", [])
+    return sorted(msgs, key=lambda x: x.get("created_time", ""), reverse=True)   # le plus récent d'abord
 
 
 def tourner():
     r = reglages()
     if not r.get("actif") or not r.get("url_guide"):
         print("Arrêt : config/guide.json > actif = false ou url_guide vide (h n'a pas lancé l'envoi)."); return 2
-    m = moi(); r = reglages(m["username"]); e = lire_etat(); relances = 0
+    m = moi(); r = reglages(m["username"]); e = purger(lire_etat()); relances = 0
     # 1. relance privée sous chaque nouveau commentaire GUIDE
     for med, c in commentaires_guide(m, r["mot"]):
         if c["id"] in e["commentaires"] or relances >= MAX_RELANCES:
@@ -217,7 +227,7 @@ def tourner():
         if date_ig(conv["updated_time"]) < maintenant() - timedelta(hours=24):
             break
         msgs = derniers_messages(conv["id"])
-        if not msgs or msgs[0].get("from", {}).get("id") in (m["user_id"], None):
+        if not msgs or msgs[0].get("from", {}).get("id") in (m["user_id"], m.get("id"), None):
             continue                                 # le dernier mot est déjà le nôtre
         dernier = msgs[0]; igsid = dernier["from"]["id"]
         p = e["personnes"].get(igsid)
