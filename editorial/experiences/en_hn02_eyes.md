@@ -26,7 +26,7 @@ Dossier : `essais/yeux/` (film.html, son.py, voix/, CONTROLE.md).
 - Ce qui pourrait le faire échouer : sujet déjà vu, schéma de la bande trop scolaire, compte perçu comme auto (public ciblé par l'algorithme d'après nos Reels précédents).
 
 ## Publication
-Feu vert de h : (à venir) · compte : (décision de h) · publish_at : (à venir)
+Feu vert de h : 16/11 13:34Z (14:34 Bruxelles) « publie! » · compte : actuel (@underthehoodcars IG + FB, recommandation de Claude, non contredite) · publish_at : 2026-11-16T13:42:00Z · pronostic de h : non donné avant publication
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
