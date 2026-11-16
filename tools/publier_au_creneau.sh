@@ -87,7 +87,8 @@ fi
 # Créneau avancé ou reculé sur main après programmation : déplacer YouTube, refaire Facebook (Instagram suit seul).
 python3 tools/reprogrammer.py
 
-if [ -f "$C/uploadpost_key.txt" ] || [ -n "$UPLOADPOST_API_KEY" ]; then
+# YouTube : Upload-Post, ou notre API une fois l'audit Google validé (interrupteur youtube_api_audite, tools/youtube_api.py)
+if [ -f "$C/uploadpost_key.txt" ] || [ -n "$UPLOADPOST_API_KEY" ] || { [ -f "$C/youtube_api_audite" ] && [ -f "$C/youtube_token.json" ]; }; then
   for ep in $(a_traiter); do
     python3 tools/youtube_uploadpost.py "$ep"   # un épisode à la fois : un échec n'arrête pas les autres
   done

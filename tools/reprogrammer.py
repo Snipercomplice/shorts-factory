@@ -58,7 +58,16 @@ def traiter(ep, essai):
         print(f"{eid} : {plat} programmé {etat.split(' ', 1)[1]} → nouveau créneau {cible}", flush=True)
         if essai:
             continue
-        if plat == "youtube":
+        if plat == "youtube" and s.get("youtube_api") and s.get("youtube_id"):   # envoyé par notre API (tools/youtube_api.py)
+            import youtube_api
+            cfg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config",
+                                              "publication.json"), encoding="utf-8"))["youtube"]
+            try:
+                youtube_api.reprogrammer(s["youtube_id"], cfg, neuf)
+            except youtube_api.Erreur as e:
+                print(f"{eid} : YouTube non reprogrammé ({e})"); continue
+            pl["youtube"] = f"programmé {neuf.isoformat(timespec='minutes')}"
+        elif plat == "youtube":
             k = cle_uploadpost()
             if not (k and s.get("youtube_job")):
                 print(f"{eid} : pas de clé Upload-Post ou de youtube_job, YouTube laissé tel quel"); continue
