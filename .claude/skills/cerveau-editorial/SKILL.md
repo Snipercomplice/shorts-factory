@@ -68,7 +68,7 @@ caché, conséquence inattendue ; en inventer d'autres. Chercher plusieurs angle
 ### Étape 3 — Construire la progression
 Chaque phrase remplit une fonction narrative : créer une attente, ajouter un enjeu, fournir un indice, provoquer une
 surprise, faire progresser la démonstration ou résoudre. Une phrase qui ne fait rien avancer est remise en question.
-**Avant tout dessin, écrire le pitch de 10 lignes** (`editorial/reglement.md`, règle 12 et gabarit) et le passer aux règles 4-8 (gros plan à 0 s, question sans la réponse, jamais un moment sans question ouverte, une information toutes les 2-3 s, l'image montre et le mot nomme). Aucun seuil en % de la durée. h accepte ou tue le pitch ; rien n'est dessiné avant. Les outils d'écriture (silence avant la réponse, « donc / mais », « …right? ») restent facultatifs.
+**Avant tout dessin, écrire le pitch de 10 lignes** (`editorial/reglement.md`, règle 12 et gabarit) et le passer aux règles 4-8 (gros plan à 0 s, question sans la réponse, jamais un moment sans question ouverte, une information toutes les 2-3 s, l'image montre et le mot nomme). Puis aux accents A1-A6 du 16/11 (spectateur héros au « your », ≥ 3 maillons, un « c'est pour ça que… » vécu et sourcé, un chiffre vivant, accroche paradoxe permise). Aucun seuil en % de la durée. h accepte ou tue le pitch ; rien n'est dessiné avant. Les outils d'écriture (silence avant la réponse, « donc / mais », « …right? ») restent facultatifs.
 
 ### Étape 4 — Réaliser avec les images ET le son
 Pour chaque séquence : 1. que voit le spectateur ? 2. qu'entend-il ? 3. qu'apprend-il ou ressent-il de nouveau ?

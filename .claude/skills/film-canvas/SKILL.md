@@ -225,6 +225,10 @@ vérifié** (pourquoi). Pas de note sur 10.
    10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
    temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
 
+9. **Accents du règlement (h 16/11)** : à quelle seconde la voix parle au spectateur (« your ») ; combien de maillons
+   question → réponse (≥ 3) ; quel « c'est pour ça que… » vécu, avec sa source ; quel chiffre s'anime (compteur, jauge,
+   courbe). Un accent absent est écrit comme tel, avec la raison.
+
 Se juger comme h : une réussite technique n'est pas une réussite artistique ; dire les limites.
 
 ## Conditions de fin

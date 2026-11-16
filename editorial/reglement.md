@@ -54,6 +54,25 @@ regardé seul, les partages seuls, le ratio vues ÷ portée (clic pompe 2,60, ja
     après un seul film, un refus ou une référence extérieure (audit, Gemini, compte concurrent).
 14. Avant chaque publication, h écrit son pronostic (< 3 k, 3-10 k, > 10 k) dans la fiche d'expérience.
 
+## Accents (h, 16/11/2026 12:41)
+Décision de h après l'analyse de deux Reels « mécanisme » à 770 k et 19 M (`recherche/reels_mecanisme_longs_2026-11-16/`) :
+« on garde notre durée mais on accentue tout le reste comme ils font […] on a les bons réflexes mais pas assez aiguisés ».
+Ces accents **aiguisent les règles 5-8** sans en changer aucune ; h les décide malgré le gel (règle 13), qui continue pour
+le reste. La durée (22-33 s), le débit de la voix et la fin (règle 11) ne changent pas. Contrôlés au pitch (gabarit) et
+au contrôle qualité de `film-canvas`. À partir du Reel suivant, la série des 10 mesure « règlement + accents ».
+
+- **A1 Le spectateur est le héros** : la voix lui parle dès la 1re phrase (« your car », « your hand ») et l'image montre
+  son geste à lui, pas celui d'un tiers.
+- **A2 Chaîne serrée** : au moins 3 maillons question → réponse qui ouvre la suivante (« mais… », « alors… ») dans la
+  durée habituelle ; une question neuve toutes les 5-8 s au plus.
+- **A3 « C'est pour ça que… »** : au moins un maillon se ferme sur une bizarrerie que le spectateur a déjà vue ou entendue
+  (un bruit, un voyant, un délai, un réglage), dite comme telle. Sourcée comme tout fait (A5 des leçons).
+- **A4 Chiffre vivant** : au moins un compteur, une jauge ou une courbe qui s'anime et raconte (effort, température,
+  tr/min, secondes, kg), de préférence à une étiquette fixe.
+- **A5 Accroche paradoxe** permise pour un mécanisme : « X fait Y, et il n'y a pas de Z dedans » (la règle 5 tient : pas
+  la réponse).
+- **A6 (facultatif) Objet-personnage** planté tôt qui crée le conflit plus tard (le sweat lourd de la machine à laver).
+
 ## Gabarit du pitch (règle 12)
 ```
 Sujet : …                    Archétype : piège d'habitude / mystère du quotidien / A ou B / autre
@@ -61,7 +80,9 @@ Le spectateur croit / ignore : … (une phrase)
 Danger caché ou mécanisme étonnant : …
 0 s : … (objet, action, son ; question écrite ≤ 5 mots ou aucune)
 Script (60-90 mots) : …
-Question ouverte à chaque instant : Q1 … → Q2 …
+Chaîne au « tu » (≥ 3 maillons, accent A2) : Q1 … → Q2 … → Q3 …
+« C'est pour ça que… » (bizarrerie déjà vue, accent A3) : … (source)
+Chiffre vivant (accent A4) : … (compteur, jauge ou courbe, ce qu'il raconte)
 Le geste ou la découverte qu'on emporte : …
 Sources primaires : …
 Doublon (catalogue, stats) : …
