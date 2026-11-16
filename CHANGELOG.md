@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · Expérience hors niche « In a mirror, your eyes never move » (en_hn02_eyes, carte blanche de h) : 34,8 s, voix Kore ×1,12, miroir → bandeaux THEY SEE / YOU SEE → bande de film (le cerveau efface le flou, compteur 100,000+, image antidatée) → horloge figée → caméra frontale ; `essais/yeux/`, fiche d'expérience, attend l'évaluation de h et son choix du compte. `tools/son_canvas.py` : moyenne glissante O(N) (`moyenne`) dans `ducking`.
 - 16/11 : statique à la pompe (en_ep55) : pronostic de h noté (5 k), fiche, index et statut.
 - 16/11 · Statique à la pompe (en_ep55_pumpstatic) : feu vert de h 13:50 (« top publie »), statut video_validee, publication immédiate (13:58 Bruxelles), exports sur tmp/export-en_ep55_pumpstatic.
 - 16/11 · Statique à la pompe v2 : ouverture sur le feu déjà allumé, téléphone à la main (fausse piste), ralenti, WHAT STARTED THIS?, ◀◀ sur « But » (retour de h « le début n'est pas assez percutant »).
