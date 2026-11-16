@@ -20,7 +20,7 @@ Créée avant publication (16/11/2026 ~19:50 Paris). Statuts : fait / observatio
 | v1 | 37,0 s, voix Kore ×1,15 (92 mots), 8 plans, son Mixkit audible | h : à évaluer |
 
 ## Pronostics (règle 14)
-- **h** : … (à écrire avant publication : < 3 k, 3-10 k, > 10 k)
+- **h** (16/11 20:53 Bruxelles, avant publication) : « Il a des chances de faire 10k même si je trouve que le hook est pas encore bien » → classé « autour de 10 k », réserve sur l'accroche.
 - **Claude** : P(> 10 k) ≈ 30-35 %, P(> 100 k) ≈ 5-7 % (taux de base ≈ 8 %). Pour : geste vécu par tout conducteur du nord des États-Unis, débat réel (« ça s'envole tout seul »), image de la plaque qui vole (la plus vue sur YouTube : ViralHog 322 k), raison d'envoyer (l'ami au chapeau de neige). Contre : saison encore précoce à la mi-novembre ; demande prouvée moyenne (aucune explication animée à plusieurs millions) ; 37 s.
 
 ## Hypothèses écrites avant publication
