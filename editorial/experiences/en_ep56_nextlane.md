@@ -32,9 +32,9 @@ Feu vert de h : 16/11 14:57Z (15:57 Bruxelles) « publie » · compte : actuel (
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
 |---|---|---|---|---|---|---|---|---|---|
-| H+3 | | | | | | | | | |
+| H+3,1 | 2 058 | 1 612 | 49 % / 20,1 s | — | 20 (1,2 %) | 3 | 1 | 3 | stats.yml 16/11 18:06Z |
 | H+24 | | | | | | | | | |
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend
-- …
+- H+3 (16/11 19:06 Bruxelles) : 2 058 vues, mais +128 seulement entre H+1,9 (1 930) et H+3,1 : le lot d'essai n'a pas été élargi. Au-dessus des yeux (1 690 à H+3,2), sous la statique (3 419 à H+2,7) et les essuie-glaces (7 295 à H+3,0). Rétention 49 % sur 40,7 s (20 s regardées, la plus longue durée moyenne du jour), 3 enregistrements, 1 partage, 3 commentaires. Pronostic de Claude révisé : ≈ 15 % de passer 10 k, sauf seconde vague comme la pédale.
