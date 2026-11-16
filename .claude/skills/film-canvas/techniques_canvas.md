@@ -52,11 +52,13 @@ Valeurs du skill game-feel (gamedev-skills, Apache 2.0) transposées à 1080×19
 - Le receveur réagit : la caisse s'enfonce de 3-6 % en 1-2 images, puis remonte avec un dépassement d'environ 10 % en 0,24 s. La masse
   qui frappe s'écrase (1,3 × 0,7). Quelqu'un qui subit montre sa réaction (yeux, bouche, recul) avant que la voix reprenne.
 - Éclat blanc de 2 images au contact (au plus 3 éclats par seconde) ; 20-40 débris projetés depuis le point de contact.
-- Son : creux avant (les 0,4 s d'avant ≥ 15 dB sous l'impact : silence ou craquement discret) ; impact ≥ voix + 3 dB en RMS sur 100 ms, avec une couche grave sous 120 Hz ; musique et ambiance
-  baissées sous l'impact. Si le limiteur écrase le pic, baisser la voix et la musique plutôt que pousser le limiteur. Ensuite, ≥ 0,8 s
-  sans mot (la secousse, la retombée, la réaction).
-- Contrôle : `python3 tools/mesure_impact.py export.mp4 <t> --mot <t_mot>`. Neige sur le toit, export du 16/11 18:53 à 12,4 s : impact
-  −1,3 dB par rapport à la voix, retombée 0,24 s, mouvement 5 × la médiane (la chute sur l'autoroute du même film : 80 ×).
+- Son : le téléphone ne rend presque rien sous 200 Hz. Un choc tout en grave (whump) y sonne plat : lui donner une couche d'attaque
+  et d'éclat (craquement, impact sec, 1-5 kHz) pour que ≥ 60 % de son énergie soit au-dessus de 300 Hz ; le grave s'ajoute pour
+  le casque. Musique et ambiance baissées sous l'impact ; ensuite ≥ 0,8 s sans mot (la secousse, la retombée, la réaction).
+  Impact ≥ voix + 3 dB et silence avant : repères seulement (les trois chocs de la pince, 150 k vues, les ratent).
+- Contrôle (consultatif) : `python3 tools/mesure_impact.py export.mp4 <t> --mot <t_mot>`. Neige sur le toit à 12,4 s : 18 % au-dessus
+  de 300 Hz, retombée 0,24 s ; mouvement 5 × la médiane en v1, 15 × en v2 (la chute sur l'autoroute : 74 % et 80 ×). Calibrage croisé
+  avec le fil « oreilles pour le son » (`tools/ecoute_mix.py`) sur la pince : n = 3 chocs aimés contre 1 plat, à revoir au prochain cas.
 
 ## Rendu et poids
 - Rendu : `node tools/rendu_html.mjs` (Playwright + ffmpeg). Lancer un rendu long en tâche de fond

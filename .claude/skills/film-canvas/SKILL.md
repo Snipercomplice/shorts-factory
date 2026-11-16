@@ -229,10 +229,12 @@ vérifié** (pourquoi). Pas de note sur 10.
    question → réponse (≥ 3) ; quel « c'est pour ça que… » vécu, avec sa source ; quel chiffre s'anime (compteur, jauge,
    courbe). Un accent absent est écrit comme tel, avec la raison.
 10. **Impact (h 16/11 « l'impact est nul à 12 s, c'est plat »)** : le gros impact du film (un seul) passe
-   `python3 tools/mesure_impact.py <export.mp4> <t_contact> --mot <t_mot_suivant>` : impact ≥ voix + 3 dB, creux avant
-   ≥ 15 dB, grave sous 120 Hz, retombée sans mot ≥ 0,8 s, mouvement ≥ 10 × la médiane. Et à l'image, sur la planche à 10 i/s :
-   anticipation, arrêt sur image, secousse de la caméra, enfoncement du receveur, éclat, débris, réaction de celui qui subit.
-   Valeurs et code : `techniques_canvas.md` § Impact, `tools/impact_canvas.js`. Un critère manquant s'écrit, avec sa raison.
+   `python3 tools/mesure_impact.py <export.mp4> <t_contact> --mot <t_mot_suivant>` (consultatif, repères non validés) : surtout
+   **≥ 60 % de l'énergie du choc au-dessus de 300 Hz** (le téléphone ne rend pas le grave : pince 80-96 %, whump neige jugé plat
+   18 %), retombée sans mot ≥ 0,8 s, mouvement ≥ 10 × la médiane ; impact contre voix et creux avant affichés (la pince les rate).
+   À l'image, sur la planche à 10 i/s : anticipation, arrêt sur image, secousse de la caméra, enfoncement du receveur, éclat,
+   débris, réaction de celui qui subit. Valeurs et code : `techniques_canvas.md` § Impact, `tools/impact_canvas.js`. Un critère
+   manquant s'écrit, avec sa raison.
 
 Se juger comme h : une réussite technique n'est pas une réussite artistique ; dire les limites.
 

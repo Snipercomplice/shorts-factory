@@ -10,13 +10,12 @@ Puis : « on les a déjà mais peut-être pas assez poussés ou pas bien calibr�
 - Sur les quatre skills lus, un seul apporte des valeurs : **game-feel** (Apache 2.0). Les autres répètent les 12 principes en
   phrases générales, ou visent des interfaces (boutons de 60 à 400 ms).
 - h a raison : film-canvas contient déjà les principes (anticipation, conséquence, ressort, son qui amplifie). Mais il ne les
-  chiffre pas, et il lui manque trois briques d'impact : l'arrêt sur image, la secousse de caméra et l'éclat. Il ne dit pas non
-  plus que l'impact doit être **plus fort que la voix**.
-- Mesure de l'export du 16/11 18:53 à 12,4 s (`tools/mesure_impact.py`) : l'impact est à −1,3 dB par rapport à la voix (cible
-  ≥ +3) ; le mot suivant tombe 0,24 s après le choc (cible ≥ 0,8) ; le mouvement à l'image vaut 5 × la médiane du film, contre 80 ×
-  pour la chute sur l'autoroute du même film. Seuls le silence avant (0,4 s) et le grave (76 % sous 120 Hz) sont bons. Export v2 de
-  19:09 (avalanche refaite à l'image) : mouvement 15 × la médiane (OK), mais l'impact reste à −1,3 dB par rapport à la voix et la
-  retombée à 0,24 s.
+  chiffre pas, et il lui manque trois briques d'impact : l'arrêt sur image, la secousse de caméra et l'éclat. Il ne dit rien non
+  plus de ce que le haut-parleur d'un téléphone rend d'un choc.
+- Mesure de l'avalanche à 12,4 s (`tools/mesure_impact.py`, consultatif) : 18 % de l'énergie du choc au-dessus de 300 Hz (pince
+  80-96 %), donc presque tout est dans un grave que le téléphone ne joue pas ; le mot suivant tombe 0,24 s après le choc (repère
+  ≥ 0,8) ; le mouvement à l'image vaut 5 × la médiane en v1 et 15 × en v2 de 19:09, contre 80 × pour la chute sur l'autoroute.
+  « Impact ≥ voix + 3 dB » (mesuré : −1,3 dB) ne sépare pas : la pince le rate aussi (voir « Calibrage croisé »).
 
 ## Ce qui a été lu (texte complet, licence dans le fichier LICENSE du dépôt)
 
@@ -41,9 +40,18 @@ Aucun de ces skills n'a été installé. Ce sont des fichiers texte, lus dans un
 | Écrasement, ressort | « squash/stretch dosé », « ressorts amortis après un choc », `jolt()` | 1,3 × 0,7 puis ease-out-back 0,18 s ; retour **exact** au repos | Le receveur s'enfonce de 3-6 % et remonte avec un dépassement d'environ 10 % en 0,24 s |
 | Éclat | absent | 1-3 images teintées en blanc ; au plus 3 éclats par seconde | 2 images pour un gros impact |
 | Débris | absent du skill (le film neige : 26) | 20-40 pour un gros impact, depuis le point de contact | 30, projetés vers le haut en éventail, avec gravité |
-| Son de l'impact | « le son amplifie », −14 LUFS, crête vraie ≤ −1 dB | il passe par une couche sonore à part ; on baisse la musique sous la voix **et sous les gros impacts** | **Impact ≥ voix + 3 dB** (RMS sur 100 ms), grave sous 120 Hz. Baisser la voix et la musique plutôt que pousser le limiteur |
+| Son de l'impact | « le son amplifie », −14 LUFS, crête vraie ≤ −1 dB | il passe par une couche sonore à part ; on baisse la musique sous la voix **et sous les gros impacts** | **≥ 60 % de l'énergie du choc au-dessus de 300 Hz** : un téléphone ne rend presque rien sous 200 Hz, un whump tout en grave y sonne plat. Ajouter une couche d'attaque ou d'éclat (1-5 kHz). « Impact ≥ voix + 3 dB » reste un simple repère |
 | Retombée | « réaction qui n'a pas le temps d'être lue ? » (contrôle 3) | « after a shock the body keeps processing » ; 4-8 images de suite après l'arrêt | **≥ 0,8 s sans mot** après un gros impact, avec la réaction visible de quelqu'un qui subit |
 | Émotion visée | cerveau-editorial, tests du payoff | « What does the audience need to feel right now? » | Déjà couvert |
+
+## Calibrage croisé (16/11 20:20, fil « Donner à Claude des oreilles pour le son »)
+
+Les trois chocs de la pince (150 k vues, aimée de h : 8,15 / 16,35 / 24,68 s) ratent « impact ≥ voix + 3 dB » et le creux avant, et
+deux sur trois ratent « grave ≥ 2 × la voix ». Ces trois critères ne séparent donc pas un choc aimé d'un choc plat, et le critère du
+grave poussait même dans le mauvais sens. Ce qui sépare les deux, c'est la part de l'énergie au-dessus de 300 Hz : pince 80-96 %,
+chute sur l'autoroute 74 %, whump neige 18 %. L'autre fil mesure aussi l'attaque (pince 10-40 ms, whump 110 ms) ; ma mesure de
+l'attaque est bruitée par la voix, donc je l'affiche pour information seulement. Le critère du grave est remplacé par « téléphone
+≥ 60 % au-dessus de 300 Hz », et l'outil devient consultatif. Réserve : n = 3 chocs aimés contre 1 plat, à revoir au prochain cas.
 
 ## Pourquoi ça peut ne pas suffire (confiance ≈ 60 %)
 
@@ -56,5 +64,5 @@ dosage.
 ## Ce qui entre dans le dépôt
 
 - `tools/impact_canvas.js` : arrêt sur image, secousse, enfoncement, éclat et débris, en fonctions pures du temps.
-- `tools/mesure_impact.py` : impact contre voix, creux avant, grave, retombée, mouvement à l'image ; `--json`, code de sortie 0 si tout est OK, 1 sinon.
+- `tools/mesure_impact.py` : part au-dessus de 300 Hz (téléphone), retombée, mouvement à l'image, plus impact contre voix et creux avant pour information ; consultatif, `--json`, code de sortie 0 si tout est OK, 1 sinon.
 - film-canvas : la section « Impact » de `techniques_canvas.md` et le point 10 du contrôle qualité.
