@@ -1,0 +1,51 @@
+{
+  "_usage": "Règles affichées par le tableau des Reels (tools/vue_reels.py). Résumé de editorial/reglement.md : à mettre à jour dans la même PR que toute décision de h qui change le règlement, les accents, le rythme, l'hypothèse ou l'objectif. Le gel (n/10) et le rythme du jour sont calculés depuis statut.json, pas écrits ici. « noms » : nom court affiché par Reel (sinon tiré de experiences/INDEX.md ou CATALOGUE.md, coupé à 26 signes).",
+  "artifact": "https://claude.ai/artifact/1hp9p8Pkc8NrSPxSoeWCWn",
+  "maj": "2026-11-16",
+  "regles": [
+    "Pitch de 10 lignes accepté par h avant tout dessin, voix ou son",
+    "0 s : objet en gros plan + question sans réponse ; une info neuve toutes les 2-3 s",
+    "Style pince = base fixe, une seule variable par Reel ; durée 22-33 s",
+    "A1-A6 : spectateur héros, ≥ 3 maillons, « c'est pour ça que… », chiffre vivant",
+    "A7-A9 (dès le prochain Reel) : accroche débat oui/non, chute drôle, question finale",
+    "Pronostic de h écrit avant chaque publication"
+  ],
+  "gel": {
+    "debut": "2026-11-16T01:46:00+00:00",
+    "taille": 10,
+    "texte": "règlement gelé jusqu'au bilan H+72 sur 10 Reels mesurés"
+  },
+  "rythme_max_jour": 3,
+  "hypothese": "Habitude qui coûte cher × situation du moment (#121)",
+  "objectif": "Cible : 1 Reel sur 5",
+  "noms": {
+    "en_ep04_braking": "Distance de freinage",
+    "en_ep06_ac_windows": "Clim ou vitres",
+    "en_ep11_airbag": "Pieds sur le tableau",
+    "en_ep13_tirelight": "Témoin pneus au froid",
+    "en_ep19_headlights": "Feux au changement d'heure",
+    "en_ep21_taillights": "Feux arrière éteints",
+    "en_ep22_premiumgas": "Essence premium",
+    "en_ep23_puffycoat": "Doudoune et ceinture",
+    "en_ep24_oil3000": "Vidange tous les 3 000 mi",
+    "en_ep25_newtires": "Pneus neufs à l'arrière",
+    "en_ep29_thread": "Filet de vidange",
+    "en_ep30_friction": "Soudage par friction",
+    "en_ep31_secondstart": "Moteur calé dans l'eau",
+    "en_ep32_parkclunk": "P avant le frein à main",
+    "en_ep35_acsmell": "Odeur de clim",
+    "en_ep36_tirepressure": "Pression des pneus",
+    "en_ep37_mirrortab": "Languette du rétro",
+    "en_ep38_fuelclick": "Clic de la pompe",
+    "en_ep41_deadfob": "Clé morte",
+    "en_ep42_downhill": "Descente",
+    "en_ep43_wheellock": "Volant bloqué",
+    "en_ep46_garagewarmup": "Garage (CO)",
+    "en_ep49_hotwater": "Eau chaude pare-brise",
+    "en_ep54_frozenwipers": "Essuie-glaces givrés",
+    "en_ep56_nextlane": "La file d'à côté",
+    "en_hn01_mosquito": "Moustique",
+    "en_hn02_eyes": "Yeux invisibles",
+    "en_hn02_jasmine_explainer": "Jasmin"
+  }
+}
