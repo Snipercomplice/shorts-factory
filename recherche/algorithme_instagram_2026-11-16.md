@@ -131,19 +131,39 @@ Interprétation (≈ 55 %) : le spectateur reste tant qu'une tension est ouverte
 n'explique pas les écarts de 1 à 6 aux mêmes secondes. Le règlement dit déjà « jamais sans question ouverte » (règle 6)
 et « l'image montre, le mot nomme » (règle 8) : les courbes montrent qu'on ne les tient pas entre 3 et 12 s.
 
+**Comparaison avec nos 3 forts (captures de h, 16/11 18:30)** : elle **dément en grande partie** l'interprétation ci-dessus.
+
+| Reel (vues) | à 3 s | à 12 s | perte 3 → 12 s | fin de voix | partages ‰ |
+|---|---|---|---|---|---|
+| Pince (154 k) | 82 | 67 | **−15** | 55 | 5,0 |
+| Garage (79 k) | 78 | 50 | −28 | ≈ 41 | 4,8 |
+| Clé morte (35 k) | 71 | 48 | −23 | ≈ 36, puis −27 sur le carton | 6,9 |
+| Les 5 moyens ci-dessus (2-11 k) | 70-84 | 48-56 | −15 à −36 | 34-44 | 0,2-1,5 |
+
+- Le garage et la clé morte fuient entre 3 et 12 s autant que les moyens, et la clé morte perd même un quart de ses
+  spectateurs sur sa fin. Leurs courbes sont ordinaires. **Ce qui les sépare, ce sont les envois** (4,8 et 6,9 ‰ contre
+  0,2-1,5 ‰).
+- Seule la pince a une courbe hors norme : elle ne perd que 15 points entre 3 et 12 s et garde 55 % jusqu'au bout. Son
+  texte de 3 à 12 s énonce la croyance du spectateur (« Red, red, black… the last black clamp goes on the dead battery,
+  right? ») avant le danger. C'est un seul cas.
+- Les trois forts ont le même squelette court : « you », croyance énoncée (« …right? »), « But » + danger pour le corps
+  ou la voiture, geste de papa (« Dad's trick »). Les trois ont été publiés avant le règlement du 16/11.
+
+Révision : la fuite entre 3 et 12 s est une perte de temps regardé qu'on peut réduire à bas coût, mais **elle n'explique
+pas nos succès** (≈ 30 % qu'elle soit une cause). Ce qui fait passer de 10 k à 35-150 k, sur nos chiffres, c'est le
+taux d'envoi, ce qui conforte la priorité donnée aux accents A7-A9 (chute et question qui font envoyer) et le motif
+« habitude qui coûte cher » (`motif_reels_percent`). Les courbes des 2 faibles ne sont plus nécessaires.
+
 Hypothèse à écrire avant (#121), testable sur les 5 prochains Reels avec une capture à H+24 : « entre 3 et 12 s, une
 phrase de tension, de vécu ou de fait surprenant perd moins de 1,5 point par seconde ; une phrase qui commence
 l'explication technique en perd plus de 3 ». Ce qui la ferait tomber : 2 Reels qui mettent l'explication à 4-8 s et
 perdent moins de 1,5 pt/s.
-Manque pour conclure : les mêmes courbes sur les forts (pince, garage, clé morte) et deux faibles (rétroviseur,
-descente). Si les forts gardent leurs spectateurs entre 3 et 12 s, la fuite du milieu est la vraie cause, et pas
-seulement le départ.
 
 ## Changements proposés (h décide ; aucun ne touche au règlement gelé)
 1. **Afficher le balayage partout.** Fait dans cette PR pour `mesures/bilans_reels.md` (H+3, H+24, H+72, en-tête faux
    corrigé) ; le panneau vue d'ensemble l'affichait déjà pour A7-A9. À ajouter au tableau des Reels épinglé (une colonne « balayage 3 s »), si h veut.
 2. **Relever les courbes** (procédure ci-dessus ; 5 faites le 16/11, restent pince, garage, clé morte, rétroviseur,
-   descente), puis une par Reel à H+24, numérisée par `tools/courbe_retention.py`.
+   descente ; les 3 forts reçus à 18:30 suffisent), puis une par Reel à H+24, numérisée par `tools/courbe_retention.py`.
 3. **Hypothèse écrite avant (#121), sans règle** : « Sur les 5 prochains Reels du gel, un balayage < 27 % à H+3 (le seuil déjà choisi pour A7-A9) donne
    > 10 k à H+72 dans au moins 3 cas sur 4 ; un balayage ≥ 30 % ne passe 10 k que si les partages atteignent 4 ‰. »
    Et dans chaque pitch, Claude écrit son pronostic de balayage à H+3 : on saura si on sait juger une ouverture avant de
