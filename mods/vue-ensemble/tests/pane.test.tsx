@@ -44,7 +44,11 @@ test('le panneau montre attente, en cours, programmé, stats, abonnés et tourn�
   on('process.run', () => ({ value: { exitCode: 0, stdout: SORTIE, stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
-  await $.command.run({ command: 'vue', args: '' })
+  const sortie = await $.command.run({ command: 'vue', args: '' })
+  const texte = JSON.stringify(sortie)
+  expect(texte).toContain('**Test A7-A9**')
+  expect(texte).toContain('Instagram : 82 (+16 en 24 h)')
+  expect(texte).toContain('⚠ Synchro bloquée')
 
   for (const surface of ['terminal', 'desktop'] as const) {
     const ui = await $.ui.mount({ ...PANE, surface })
