@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · Pitch « statique à la pompe » accepté par h (12:00 UTC) ; ancien ép. 26 flat2d remplacé (puce A_FAIRE_H retirée) ; production en fil neuf.
 - 16/11 · Essuie-glaces (en_ep54_frozenwipers) publié : FB 12:41, IG 12:43 Bruxelles (reel DfzRkKcCusQ) ; pronostic de h 3-10 k écrit dans la fiche d'expérience (règle 14), même fourchette que Claude.
 - 16/11 · Pitch « statique à la pompe » (`editorial/selection/2026-11-16_statique_pompe.md`), 1er pitch avec les accents A1-A6, choisi parmi 5 candidats (pneus froid exclu : doublon < 3 k) ; sources PEI, Colorado OPS, ESDA relues ; attend h (A_FAIRE_H).
 - 16/11 · Accents A1-A6 du règlement décidés par h (12:41) après les Reels machine à laver / mouton diesel : spectateur héros, ≥ 3 maillons, « c'est pour ça que… » vécu, chiffre vivant, accroche paradoxe ; durée inchangée. `editorial/reglement.md` (section + gabarit du pitch), contrôle qualité `film-canvas` point 9, `cerveau-editorial`, leçons actives.

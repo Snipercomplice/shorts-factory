@@ -45,3 +45,7 @@ Hypothèse #121 : l'habitude (remonter au chaud) a un coût pour le corps (feu, 
 (début du froid sec). Pronostic de Claude : 3-10 k (≈ 25 % de passer 10 k).
 Si h accepte : production en fil neuf (Opus, effort élevé, skill `film-canvas`) ; l'ancien ép. 26 flat2d sort de
 `A_FAIRE_H.md` (remplacé).
+
+## Accepté par h le 16/11 12:00 UTC (13:00 Bruxelles), sur la carte du fil
+Aucune consigne de réalisation ajoutée. Pronostic de h (règle 14) : à demander avant publication. Production en fil neuf
+(Opus, effort élevé, skill `film-canvas`, accents A1-A6, contrôle point 9). Pas un feu vert de publication.
