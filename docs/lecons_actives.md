@@ -37,4 +37,4 @@ Règles en vigueur au 16/11/2026, tirées de `lecons_archive.md` (historique int
 - Shorts EN à voix (format en réserve) : règles dans `plans/brief_episode_complet.md`, skill `script-short`, `tools/check_script.py` ; leçons voix, flat2d, juges : archive.
 
 ## D. Archive seulement (grep si on y retouche)
-holo3d / three.js, FLUX, HyperFrames et flat2d (zone sûre, découpage, `notes`, scènes), voix Chatterbox / ElevenLabs / Gemini TTS / Whisper, juges Gemini (planche, texte, vidéo), grille de sujets, essai accroche A/S, médias réels et morphing (jasmin V3-V5), TikTok sandbox, Metricool, Upload-Post, clés Meta, environnement Mac (zsh, veille, venv).
+holo3d, FLUX, HyperFrames, flat2d, voix (Chatterbox, ElevenLabs, Gemini TTS, Whisper), juges Gemini, grille de sujets, essai A/S, médias réels (jasmin), TikTok sandbox, Metricool, Upload-Post, clés Meta, environnement Mac.
