@@ -21,3 +21,6 @@ Limite : enjeu moins fort que la pince ou le garage (pas de danger corporel dire
 
 Pronostic de Claude : 3-10 k (≈ 30 % de passer 10 k).
 Sources : https://www.mazdausa.com/static/manuals/2024/cx-30/contents/65160200.html · https://ownersmanual.kia.com/full_webhelp/DL3/2026/en_US/topics/chapter4_19.html
+
+## Accepté par h le 16/11 10:38 UTC (11:38 Bruxelles) : « go voir »
+Aucune consigne de réalisation ajoutée. Pronostic de h (règle 14) : à demander avant publication. Production en fil neuf (Opus, effort élevé), même méthode que la pédale dure (skill `film-canvas`). Pas un feu vert de publication.
