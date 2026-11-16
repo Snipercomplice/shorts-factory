@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · Pitch « essuie-glaces collés par le givre » (`editorial/selection/2026-11-16_essuie_glaces_givres.md`), 1er sujet du motif testé, sources Mazda CX-30 2024 et Kia K5 2026 ; attend h (A_FAIRE_H).
 - 16/11 · Analyse « ce qui sépare les Reels qui percent » (`recherche/motif_reels_percent_2026-11-16.md`) : l'hypothèse « objet en main + fonction cachée » et le filtre « conséquence immédiate » du 15/11 sont démentis par les données ; hypothèse « habitude qui coûte cher × situation du moment » écrite dans #121 avant la prochaine publication ; aucune règle changée.
 - 16/11 · Routine : bloc analyste recalculé sur le relevé IG de 06:41Z (relevé lancé à la main : aucun cron horaire de stats.yml entre 01:48Z et 06:41Z, H+3 de neige et pédale perdus) ; delta R&D posté dans #121.
 - 16/11 · Pédale dure (en_ep53_hardpedal) : feu vert de h 02:43 (« publie! »), statut video_validee, publication immédiate, exports sur tmp/export-en_ep53_hardpedal.
