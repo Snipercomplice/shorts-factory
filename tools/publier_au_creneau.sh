@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tournée de publication du Mac, lancée toutes les 15 min par launchd (tools/com.underthehood.instagram.plist).
+# Tournée de publication du Mac, lancée toutes les heures par launchd (tools/com.underthehood.instagram.plist).
 # Elle publie seule ce qui arrive à son créneau : aucune commande de publication ne passe par Claude (le mode auto
 # de Claude sur le Mac refuse de publier, 29/10). Le « ok vidéo ép. N » de h, écrit dans statut.json sur main, suffit.
 #   bash tools/publier_au_creneau.sh            # une tournée (ce que fait launchd)
