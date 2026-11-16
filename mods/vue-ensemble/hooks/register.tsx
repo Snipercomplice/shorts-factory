@@ -13,7 +13,7 @@ import type { Episode, Vue } from '../types'
 
 const PANE = 'vue-ensemble'
 const TITRE = 'Under the Hood'
-const vue = atom({ plugin: 'vue-ensemble', key: 'vue' } as const, null, { shape: 'vue-2' })
+const vue = atom({ plugin: 'vue-ensemble', key: 'vue' } as const, null, { shape: 'vue-3' })
 
 const ORANGE = '#FF6B1A'
 const CREME = '#F4F1EA'
@@ -34,6 +34,14 @@ for f in $(git ls-tree -r --name-only $r episodes | grep -E '^episodes/(en|fr)_(
 done
 echo; echo "@@@ attente"; git show "$r:episodes/A_FAIRE_H.md" 2>/dev/null
 echo; echo "@@@ stats"; git show "$r:mesures/stats_reels.csv" 2>/dev/null | sed -n '1p'; git show "$r:mesures/stats_reels.csv" 2>/dev/null | tail -400
+echo; echo "@@@ accroche"; git show "$r:mesures/accroche_ig.csv" 2>/dev/null | sed -n '1p'; git show "$r:mesures/accroche_ig.csv" 2>/dev/null | tail -300
+echo; echo "@@@ references"; git show "$r:mesures/stats_reels.csv" 2>/dev/null | sed -n '1p'; git show "$r:mesures/stats_reels.csv" 2>/dev/null | grep -E '^[^,]*,(en_ep44_jumpstart|en_ep46_garagewarmup),instagram,'
+echo; echo "@@@ echeances"
+C="$HOME/.config/shorts-factory"
+[ -f "$C/instagram_token.json" ] && echo "instagram $(grep -o '"renouvele": *"[^"]*' "$C/instagram_token.json" | cut -d'"' -f4)"
+[ -f "$C/youtube_audit_envoye" ] && echo "audit $(head -1 "$C/youtube_audit_envoye")"
+L="$HOME/Library/Logs/underthehood-instagram.log"
+[ -f "$L" ] && echo "uploadpost $(grep -o 'last_reset":"[^"]*' "$L" | tail -1 | cut -d'"' -f3)"
 echo; echo "@@@ abonnes"; git show "$r:mesures/abonnes.csv" 2>/dev/null | sed -n '1p'; git show "$r:mesures/abonnes.csv" 2>/dev/null | tail -200
 echo; echo "@@@ tournee"
 L="$HOME/Library/Logs/underthehood-instagram.log"
@@ -202,9 +210,98 @@ function tournee(texte: string, maintenant: number): { lignes: string[]; alertes
   return { lignes, alertes }
 }
 
+// A7-A9 décidés par h le 16/11 vers 16 h : un Reel en fait partie si statut.json le dit (« accents » contient A7)
+// ou, à défaut, s'il est publié après la décision.
+const DEBUT_A7 = Date.parse('2026-11-16T15:30:00Z')
+const REFS: Record<string, string> = { en_ep44_jumpstart: 'la pince', en_ep46_garagewarmup: 'le garage' }
+
+type Releve = { episode: string; heures: number; vues: number; partages: number; commentaires: number }
+function releves(csv: string): Releve[] {
+  return table(csv)
+    .filter(l => l.plateforme === 'instagram' && !l.erreur && l.vues)
+    .map(l => ({ episode: l.episode ?? '', heures: Number(l.heures), vues: Number(l.vues), partages: Number(l.partages || 0), commentaires: Number(l.commentaires || 0) }))
+}
+function dernierParReel(r: Releve[]): Map<string, Releve> {
+  const m = new Map<string, Releve>()
+  for (const x of r) if ((m.get(x.episode)?.heures ?? -1) <= x.heures) m.set(x.episode, x)
+  return m
+}
+function mediane(xs: number[]): number {
+  const t = [...xs].sort((a, b) => a - b)
+  return t.length ? (t.length % 2 ? t[(t.length - 1) / 2]! : (t[t.length / 2 - 1]! + t[t.length / 2]!) / 2) : 0
+}
+const nom = (id: string) => id.replace(/^en_/, '')
+
+// Suivi du test A7-A9 : chaque Reel du bloc contre les critères du règlement (skip < 27 %, partages > 1,5 ‰,
+// commentaires ≥ 3 × la médiane des Reels récents).
+function testA7(stats: string, accroche: string, eps: { id: string; publishAt: string | null; accents: string }[]): string[] {
+  const der = dernierParReel(releves(stats))
+  const skip = new Map<string, number>()
+  for (const l of table(accroche)) if (l.metrique === 'reels_skip_rate' && l.valeur) skip.set(l.episode ?? '', Number(l.valeur))
+  const medCom = mediane([...der.values()].map(r => r.commentaires))
+  // « accents » : « A7 », « A7-A9 » ou une plage qui couvre A7 (« A1-A9 »)
+  const couvreA7 = (t: string) => /A7/.test(t) || [...t.matchAll(/A(\d+)\s*-\s*A?(\d+)/g)].some(m => Number(m[1]) <= 7 && Number(m[2]) >= 7)
+  const bloc = eps.filter(e => couvreA7(e.accents) || (e.publishAt && Date.parse(e.publishAt) >= DEBUT_A7))
+  if (bloc.length === 0) return []
+  return bloc.map(e => {
+    const r = der.get(e.id)
+    if (!r) return `${nom(e.id)} : pas encore de relevé Instagram`
+    const sk = skip.get(e.id)
+    const pm = r.vues ? (r.partages / r.vues) * 1000 : 0
+    const ratio = medCom ? r.commentaires / medCom : 0
+    const c = (ok: boolean) => (ok ? '✓' : '✗')
+    const tSkip = sk === undefined ? 'skip ?' : `skip ${sk} % ${c(sk < 27)}`
+    const age = r.heures < 48 ? `${Math.round(r.heures)} h` : `J+${Math.floor(r.heures / 24)}`
+    return `${nom(e.id)} (${age}, ${r.vues} vues) · ${tSkip} · partages ${pm.toFixed(1)} ‰ ${c(pm > 1.5)} · commentaires ×${ratio.toFixed(1)} ${c(ratio >= 3)}`
+  })
+}
+
+// Décollage : le Reel le plus jeune contre la pince et le garage au même âge (relevé le plus proche).
+function decollage(stats: string, refs: string): string[] {
+  const der = dernierParReel(releves(stats))
+  const jeune = [...der.values()].filter(r => !REFS[r.episode]).sort((a, b) => a.heures - b.heures)[0]
+  if (!jeune || jeune.heures > 72) return []
+  const lignes = [`${nom(jeune.episode)} : ${jeune.vues} vues à ${Math.round(jeune.heures * 10) / 10} h`]
+  const hist = releves(refs)
+  for (const [id, label] of Object.entries(REFS)) {
+    const pts = hist.filter(r => r.episode === id)
+    if (!pts.length) continue
+    const p = pts.reduce((a, b) => (Math.abs(b.heures - jeune.heures) < Math.abs(a.heures - jeune.heures) ? b : a))
+    if (Math.abs(p.heures - jeune.heures) > Math.max(1, jeune.heures * 0.25)) continue
+    const sens = jeune.vues >= p.vues ? 'au-dessus' : 'en dessous'
+    lignes.push(`${label} en avait ${p.vues} à ${Math.round(p.heures * 10) / 10} h → ${sens}`)
+  }
+  return lignes
+}
+
+// Échéances : jeton Instagram (60 jours après « renouvele »), audit YouTube (jours écoulés), quota Upload-Post (mensuel).
+function echeances(texte: string, maintenant: number): string[] {
+  const val = (cle: string) => texte.split('\n').find(l => l.startsWith(cle + ' '))?.slice(cle.length + 1).trim()
+  const jours = (t: number) => Math.round((t - maintenant) / 86400000)
+  const out: string[] = []
+  const ig = Date.parse(val('instagram') ?? '')
+  if (!Number.isNaN(ig)) {
+    const fin = ig + 60 * 86400000, j = jours(fin)
+    out.push(`${j <= 10 ? '⚠ ' : ''}Jeton Instagram : expire le ${paris(new Date(fin).toISOString()).replace(/ \d+ h \d+$/, '')} (dans ${j} j)`)
+  }
+  const au = Date.parse(val('audit') ?? '')
+  if (!Number.isNaN(au)) {
+    const n = Math.floor((maintenant - au) / 86400000)   // date du jour (minuit UTC) : 0 = aujourd'hui
+    out.push(`Audit YouTube : envoyé ${n <= 0 ? "aujourd'hui" : `il y a ${n} j`}, réponse attendue par mail`)
+  }
+  const up = Date.parse((val('uploadpost') ?? '') + (/(Z|[+-]\d\d:?\d\d)$/.test(val('uploadpost') ?? '') ? '' : 'Z'))
+  if (!Number.isNaN(up)) {
+    const d = new Date(up)
+    let suiv = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours())
+    while (suiv < maintenant) { const n = new Date(suiv); suiv = Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), n.getUTCHours()) }
+    out.push(`Upload-Post : quota remis à zéro le ${paris(new Date(suiv).toISOString()).replace(/ \d+ h \d+$/, '')} (dans ${jours(suiv)} j)`)
+  }
+  return out
+}
+
 async function collecter($: EngineInterface, depot: string, journal: string): Promise<Vue> {
   const maintenant = await $.clock.now()
-  const vide: Vue = { luA: maintenant, depot, dernierCommit: '', erreur: null, episodes: [], attente: [], stats: [], abonnes: [], tournee: [], alertes: [], journal: [] }
+  const vide: Vue = { luA: maintenant, depot, dernierCommit: '', erreur: null, episodes: [], attente: [], stats: [], abonnes: [], tournee: [], alertes: [], testA7: [], decollage: [], echeances: [], journal: [] }
   let sortie = ''
   try {
     const r = await $.process.run(['sh', '-c', COLLECTE, 'sh', depot, journal], { timeoutMs: 20000 })
@@ -213,7 +310,17 @@ async function collecter($: EngineInterface, depot: string, journal: string): Pr
     return { ...vide, erreur: `lecture impossible : ${String(err)}` }
   }
   const v = { ...vide }
+  const brut: Record<string, string> = {}
+  const accents: { id: string; publishAt: string | null; accents: string }[] = []
   for (const { nom, texte } of sections(sortie)) {
+    if (['stats', 'accroche', 'references', 'echeances'].includes(nom)) brut[nom] = texte
+    if (nom.startsWith('statut ')) {
+      try {
+        const j = JSON.parse(texte) as { accents?: unknown; publish_at?: string | null; etape?: string }
+        const id = nom.slice(7).split('/')[1] ?? ''
+        if (j.etape !== 'abandonne') accents.push({ id, publishAt: j.publish_at ?? null, accents: String(j.accents ?? '') })
+      } catch {}
+    }
     if (nom === 'erreur') v.erreur = texte.trim()
     else if (nom === 'depot') v.depot = texte.trim()
     else if (nom === 'commit') v.dernierCommit = texte.trim()
@@ -227,6 +334,9 @@ async function collecter($: EngineInterface, depot: string, journal: string): Pr
     else if (nom === 'tournee') ({ lignes: v.tournee, alertes: v.alertes } = tournee(texte, maintenant))
     else if (nom === 'journal') v.journal = texte.split('\n').filter(Boolean).map(l => l.replace(/^(## |- )/, '').slice(0, 120)).reverse()
   }
+  v.testA7 = testA7(brut.stats ?? '', brut.accroche ?? '', accents.filter(a => a.publishAt && Date.parse(a.publishAt) <= maintenant))
+  v.decollage = decollage(brut.stats ?? '', brut.references ?? '')
+  v.echeances = echeances(brut.echeances ?? '', maintenant)
   v.episodes.sort((a, b) => ORDRE.indexOf(a.serie) - ORDRE.indexOf(b.serie) || a.numero - b.numero || a.id.localeCompare(b.id))
   return v
 }
@@ -321,6 +431,17 @@ export const register: Register = (on, options) => {
           {v.stats.map(s => <Text>{s}</Text>)}
         </Box>
         <Box flexDirection="column">
+          {titre('Test A7-A9 (accroche débat, chute, question)')}
+          {v.testA7.length === 0 && <Text dimColor>Pas encore de Reel A7-A9 publié.</Text>}
+          {v.testA7.map(t => <Text>{t}</Text>)}
+        </Box>
+        {v.decollage.length > 0 && (
+          <Box flexDirection="column">
+            {titre('Décollage du dernier Reel')}
+            {v.decollage.map((t, k) => (k === 0 ? <Text>{t}</Text> : <Text dimColor>{t}</Text>))}
+          </Box>
+        )}
+        <Box flexDirection="column">
           {titre('Abonnés')}
           {v.abonnes.length === 0 && <Text dimColor>Aucun relevé dans mesures/abonnes.csv.</Text>}
           {v.abonnes.map(a => <Text>{a}</Text>)}
@@ -328,6 +449,7 @@ export const register: Register = (on, options) => {
         <Box flexDirection="column">
           {titre('Tournée du Mac')}
           {v.tournee.map(l => <Text dimColor>{l}</Text>)}
+          {v.echeances.map(l => (l.startsWith('⚠') ? <Text color={ORANGE}>{l}</Text> : <Text dimColor>{l}</Text>))}
         </Box>
         {v.journal.length > 0 && (
           <Box flexDirection="column">

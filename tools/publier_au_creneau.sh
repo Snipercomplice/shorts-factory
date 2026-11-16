@@ -61,11 +61,16 @@ if [ -z "$SANS_SYNC" ]; then
     [ -f mesures/accroche_ig.csv ] && git add mesures/accroche_ig.csv
     [ -f mesures/stats_reels.csv ] && git add mesures/stats_reels.csv
     [ -f mesures/abonnes.csv ] && git add mesures/abonnes.csv
+    # bilans_reels.md est recalculé à chaque passage (ici et par GitHub, stats.yml) : on jette la copie locale, sinon
+    # « cannot rebase: You have unstaged changes » bloque la synchro (16/11) ; stats_reels.py le refait plus bas.
+    git checkout -- mesures/bilans_reels.md 2>/dev/null
     git diff --cached --quiet || git commit -q -m "Tournée Mac : identifiants de publication"
     if git fetch -q origin main && git rebase -q origin/main; then
       git push -q origin HEAD:main || echo "push refusé, réessai à la tournée suivante"
     else
       git rebase --abort 2>/dev/null; echo "synchro impossible (conflit ?), on publie avec l'état local"
+      bloquants=$(git status --porcelain --untracked-files=no | grep -v '^[MA] ' | cut -c4- | tr '\n' ' ')
+      [ -n "$bloquants" ] && echo "synchro : fichiers modifiés non commités qui bloquent le rebase : $bloquants"
     fi
   fi
   for ep in $(a_traiter); do
