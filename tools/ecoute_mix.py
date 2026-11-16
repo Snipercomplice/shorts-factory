@@ -45,7 +45,8 @@ Gemini (--gemini) : envoie l'audio (MP3 mono 96 kb/s, inline) à gemini-3.5-flas
 film.mp4:t ajoute un 2e audio et demande une comparaison A/B des chocs (un jugement relatif est plus stable qu'une note).
 --passes 2 relance la même question pour mesurer l'accord. Consultatif : sur un mix inchangé, Gemini s'est contredit
 d'un passage à l'autre (13/11) ; seules les réponses identiques sur toutes les passes sont rapportées comme stables.
-Clé jamais dans le code : en-tête x-goog-api-key injecté par le proxy dans le cloud, ailleurs GEMINI_API_KEY.
+Quota gratuit : 20 requêtes/jour pour gemini-3.5-flash, partagées par tout le projet (lecture aveugle, juges) ; un 429
+« per day » ne se réessaie pas. Clé jamais dans le code : en-tête x-goog-api-key injecté par le proxy dans le cloud, ailleurs GEMINI_API_KEY.
 """
 import argparse, base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 import numpy as np
@@ -257,9 +258,12 @@ def gemini(parts, schema=None, modele="gemini-3.5-flash"):
             r = json.load(urllib.request.urlopen(req, timeout=150))
             return "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"]), r.get("usageMetadata", {})
         except urllib.error.HTTPError as e:
+            corps = e.read()
+            if e.code == 429 and b"PerDay" in corps:
+                raise SystemExit("Gemini : quota gratuit du jour épuisé (20 requêtes/jour/modèle) ; les mesures ci-dessus restent valables")
             if e.code in (429, 500, 502, 503) and essai < 4:
                 time.sleep(6 * (essai + 1)); continue
-            raise SystemExit(f"Gemini {e.code} : {e.read()[:300]!r}")
+            raise SystemExit(f"Gemini {e.code} : {corps[:300]!r}")
 
 
 def mp3_b64(f, tel=False):
