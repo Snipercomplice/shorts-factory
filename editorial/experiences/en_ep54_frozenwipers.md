@@ -7,14 +7,15 @@ Sélection : `editorial/selection/2026-11-16_essuie_glaces_givres.md`. Dossier :
 - **Sujet** : lancer les essuie-glaces sur un pare-brise givré ; le caoutchouc a gelé sur la vitre pendant la nuit, le moteur tire quand même, quelque chose cède (Mazda : « could damage the wiper rubber and motor »). Geste : commande sur OFF, dégivrer ~10 min (Kia), laisser la chaleur libérer les lames, puis essuyer.
 - **Spectateur** : croit que les essuie-glaces aident à dégager le givre ; ignore que la lame est soudée au verre ; vit la situation ce mois-ci.
 - **Ce qui change par rapport à la pince (règle 10)** : le sujet seulement ; même palette, gros plan sur l'objet, étiquettes, sous-titres, bandeau-question.
-- **Hook** : 0 s, lame prise dans le givre, loupe sur la commande poussée sur ON, le moteur bourdonne et force, le bras se cambre, la lame ne bouge pas ; bandeau « WIPERS ON? ».
+- **Hook (v2)** : 0 s, voiture givrée qu'on démarre (phares, tableau de bord derrière le givre) ; « First move? » la patte approche de la commande ; « Wipers on. » clic, le moteur force, la caméra fonce sur la lame qui ne bouge pas ; bandeau « WIPERS ON? ».
 - **Questions** : Q1 pourquoi la lame ne bouge pas (coupe : glace qui soude la lèvre au verre, 3,2-5,9 s) → Q2 qu'est-ce qui va céder (moteur, tension, déchirure à 9,8 s) → Q3 alors comment faire (◀◀, OFF, dégivrage, coup propre) → carton à 22,6 s.
 - **Hypothèse testée (#121)** : « habitude qui coûte cher × situation vécue en ce moment », dans sa version la plus faible (pas de danger corporel, aucun prix dit).
 
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v1 | 24,0 s, voix Kore ×1,12, un seul plan | attend h |
+| v2 | casse en gros plan (flèche d'effort, caoutchouc étiré puis arraché) ; ouverture racontée (voiture qu'on démarre, patte vers la commande, clic, la caméra fonce sur la lame) | attend h |
+| v1 | 24,3 s, voix Kore ×1,12, un seul plan | h 12:14 : « bien », mais la casse « pas assez représentative » et « le storytelling du début aussi » |
 
 ## Pronostics (règle 14)
 - Claude : 3-10 k (≈ 30 % de passer 10 k). h : à écrire avant publication.

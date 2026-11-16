@@ -1,18 +1,19 @@
 {
- "story": "A car windshield is covered in ice, and turning on the wipers causes the wiper motor to overheat while trying to scrape across the frozen glass. The driver turns the wiper lever off to prevent motor damage. The defroster is then activated, melting the ice into loose water droplets. Once melted, the driver turns the wipers back on to cleanly clear the windshield.",
- "problem": "The windshield wipers are frozen to the glass, causing the wiper motor to strain and risk burning out.",
- "fix": "The driver turns off the wiper lever, turns on the defroster to melt the ice into water, and then wipes the glass clean.",
- "first_frame": "The first frame shows an icy windshield with an inset diagram of a wiper control lever, suggesting a practical winter car tip that encourages watching further.",
+ "story": "A car windshield is completely frozen over with a thick layer of ice. The driver initially tries to turn on the wipers directly, which puts severe strain on the mechanical wiper linkages beneath the snow. The visual then demonstrates the proper solution: turning off the wiper lever and letting the defroster melt the ice first. As heat warms the glass, the ice melts into water droplets, allowing the wipers to smoothly and safely clear the windshield.",
+ "problem": "The windshield wipers are frozen stuck to the ice on the glass, which can burn out the wiper motor or break the wiper mechanism if operated directly.",
+ "fix": "Turn the wiper lever off, turn on the windshield defroster until the ice melts into water, and then activate the wipers.",
+ "first_frame": "The first frame shows a car windshield heavily coated in frost and ice, clearly conveying a severe winter driving obstacle and making me curious about the correct way to clear it.",
  "unclear": [
-  "The dark night cutaway in frames 5 and 6 is brief and somewhat hard to parse immediately."
+  "The cutaway diagram showing the wiper motor linkage inside the dashboard is a bit abstract to understand immediately",
+  "The small circular icon depicting the wiper control stalk is hard to discern without zooming in"
  ],
- "readable_on_phone": 8,
- "one_fix": "Replace frames 5-6 with a clearer close-up of the wiper motor straining to avoid breaking the visual continuity.",
+ "readable_on_phone": 7,
+ "one_fix": "Enlarge the circular icon callouts that show the wiper lever controls so the user can easily see which setting is being switched.",
  "_modele": "gemini-3.6-flash",
  "_usage": {
   "promptTokenCount": 1260,
-  "candidatesTokenCount": 233,
-  "totalTokenCount": 2728,
+  "candidatesTokenCount": 301,
+  "totalTokenCount": 2497,
   "promptTokensDetails": [
    {
     "modality": "IMAGE",
@@ -23,7 +24,7 @@
     "tokenCount": 180
    }
   ],
-  "thoughtsTokenCount": 1235,
+  "thoughtsTokenCount": 936,
   "serviceTier": "standard"
  }
 }
