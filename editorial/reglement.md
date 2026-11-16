@@ -73,6 +73,25 @@ au contrôle qualité de `film-canvas`. À partir du Reel suivant, la série des
   la réponse).
 - **A6 (facultatif) Objet-personnage** planté tôt qui crée le conflit plus tard (le sweat lourd de la machine à laver).
 
+## Accents A7-A9 (h, 16/11/2026 vers 16 h) : les trois à partir du prochain Reel
+Décision de h après `recherche/videos_similaires_viralite_2026-11-16.md` (les Shorts auto à 1-41 M tranchent un débat sur
+un geste du spectateur, en question oui/non dès la 1re seconde, et finissent sur une chute drôle ou une question ; notre
+point faible mesuré : ~0,5 ‰ de partages). h : « les 3 dans le prochain reel ». Ils s'ajoutent à A1-A6, **dans le prochain
+Reel et les suivants**, malgré le gel (règle 13) ; **A7 et A9 remplacent la fin de la règle 11** pour ces Reels. Les trois
+étant lancés ensemble, le bilan H+24/H+72 juge le bloc (on ne saura pas lequel des trois a joué).
+
+- **A7 Accroche « débat »** : la 1re phrase de la voix est une question oui/non sur un geste du spectateur
+  (« Should you…? », « Is it bad to…? », « Do you really need to…? »), et **le titre / la couverture la reprend mot pour
+  mot**. Pas de formule d'accueil avant. La règle 5 tient (pas la réponse dans l'accroche).
+- **A8 Chute drôle** : la dernière phrase (≈ 1,5 s, après la réponse) est un trait d'humour ou un retournement qui donne
+  envie de revoir ou d'envoyer (modèles : « …and now I just walk », « Grandma was right all along »). Ni moquerie du
+  spectateur, ni blague qui contredit le fait sourcé.
+- **A9 Question finale** : la toute fin (voix ou texte à l'écran, 1-2 s) demande au spectateur où il se situe
+  (« Do you do this? », « Team button or no button? »), pour les commentaires. Elle remplace « send this to… ».
+
+Critères de bilan (sur les 3 premiers Reels A7-A9, contre la médiane ère 2) : skip 3 s < 27 %, partages > 1,5 ‰,
+commentaires × 3. Le choix du sujet favorise un geste qui divise les conducteurs (pistes dans la recherche, à sourcer).
+
 ## Gabarit du pitch (règle 12)
 ```
 Sujet : …                    Archétype : piège d'habitude / mystère du quotidien / A ou B / autre
