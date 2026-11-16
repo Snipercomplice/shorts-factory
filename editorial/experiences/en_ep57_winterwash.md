@@ -31,6 +31,7 @@ Créée avant publication (16/11/2026 ~17:50 Paris). Statuts : fait / observatio
 
 ## Publication
 Feu vert de h : 16/11 17:59 Bruxelles « hmmmm publie » · puis « non maintenant » 17:00Z → publish_at 2026-11-16T17:28:00Z (18:28 Bruxelles, 12:28 New York ; 1er passage 17:02Z sans exports) · **5e Reel du 16/11** (plafond 3 dépassé, choix de h) : à comparer avec prudence (même jour que pédale, essuie-glaces, statique, file voisine).
+**Publié** : FB 16/11 17:34Z (1142934434900952), IG 16/11 17:36Z = 18:36 Bruxelles (17888887035690619), après un 1er passage 17:02Z sans exports (branche tmp/export absente). Jalons IG : H+3 16/11 21:36, H+24 17/11 18:36, H+72 19/11 18:36 Bruxelles.
 
 ## Stats
 Unités : % regardé et partages ‰ = API (`mesures/stats_reels.csv`, par vue) ; abandon = panneau IG (par compte touché).
