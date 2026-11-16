@@ -1,0 +1,99 @@
+# Règlement éditorial (en vigueur depuis le 16/11/2026)
+
+Accepté par h le 16/11/2026 01:46 (« ok! »), fil « Simplifier les règles éditoriales surapprises ». Il **remplace** le
+filtre de sujet (ancienne étape 1 de `cerveau-editorial`), la check-list 10 points (ancien `methode_retention.md`, dans
+l'historique git), la grille rétention et la grille approfondie (fiche 8 points), l'« étalon qualité » et la règle de fin
+de film. Les règles permanentes de `lecons_actives.md` (feu vert, droits, exactitude, gratuit, secrets, GitHub, outils,
+mesure honnête) ne changent pas. Proposition d'origine et critique de Gemini Pro :
+`/mnt/project-files/regles/proposition_reglement_2026-11-16.md`.
+
+## Pourquoi si court
+3 sorties de plafond sur ≈ 38 Reels voiture : **taux de base ≈ 8 %**. Avec ce taux, aucune règle de performance tirée de
+nos Reels ne peut être validée par les vues. Les règles 1-8 et 11 sont donc des **hypothèses** (confiance indiquée) ; les
+règles 9-10 sont le goût de h ; 12-14 sont la méthode. Ce qui ne sépare pas succès et flops sur nos chiffres : le %
+regardé seul, les partages seuls, le ratio vues ÷ portée (clic pompe 2,60, jasmin 1,47, moustique 1,45, prétensionneur
+1,43 sont des flops ; essence premium 1,24 a passé 4 k).
+
+## Les 14 règles
+
+**Sujet** (confiance ≈ 60 %)
+1. Le spectateur l'a vécu de ses mains ou le vivra cette semaine. Nécessaire, pas suffisant (« plein le matin »,
+   « batterie », « pneus usés » le remplissent et plafonnent).
+2. Il ignore quelque chose qu'il voudrait savoir : **un danger caché OU un mécanisme étonnant** (pince : danger ; « first
+   click » 4,6 M : mécanisme sans dégât). Si on ne sait pas écrire en une phrase ce qu'il croit à tort ou ignore, le
+   sujet est faible. Ton : émerveiller ou alerter, jamais le spot de sécurité routière qui gronde (hypothèse, ≈ 55 %).
+3. Pas de doublon d'un Reel publié sous 3 k vues (`episodes/CATALOGUE.md`, `mesures/stats_reels.csv`).
+
+**Ouverture** (confiance ≈ 65 %, la mieux étayée : pince, moustique −50 % à 3 s, portière 0 s illisible, jasmin)
+4. À 0 s : l'objet du sujet en gros plan (≥ la moitié de la largeur), beau, déjà en action, un vrai son.
+5. La première phrase ouvre une question **sans donner la réponse**. Une question écrite de ≤ 5 mots en haut est permise
+   pendant les premières secondes si le défi ne se comprend pas son coupé, puis elle part ; pas de titre permanent.
+
+**Corps** (confiance ≈ 55 %)
+6. Jamais un moment sans question ouverte. Une réponse peut venir tôt si elle en ouvre une autre (clé morte, neige à
+   3,9 s). Aucun seuil en % de la durée.
+7. Rien d'immobile plus de 2-3 s ; chaque nouveauté est une **information** (pièce qui s'ajoute au rythme de la voix,
+   flèche, numéro, loupe), pas un décor qui bouge. Géographie lisible : un changement de lieu est motivé (zoom dans
+   l'objet).
+8. L'image montre, le mot nomme : une étiquette de 1-2 mots sur ce que l'image montre déjà est permise (pince : HYDROGEN
+   GAS, BARE METAL) ; un texte qui remplace une image absente ne l'est pas. Schémas simples et numéros pour expliquer.
+
+**Forme** (goût de h)
+9. Beau, simple, lisible au téléphone ; plans que le code dessine bien (objets à plat, gros plans), pas de bras en bâton
+   ni de corps en perspective ratés. Sous-titres en bas. Son sobre : pas de fond continu, des sons quand ils racontent.
+10. **Le style de la pince est la base fixe** ; on change une seule chose par Reel (sujet, ou structure, ou durée).
+    Remplace « un lieu ou un angle neuf par film ».
+
+**Fin** (confiance ≈ 40 %)
+11. Finir peu après la dernière réponse, sans récapitulatif. La phrase d'envoi (« send this to… ») est facultative.
+
+**Méthode**
+12. Avant tout dessin, voix ou son : un **pitch de 10 lignes** (sujet, ce que le spectateur croit ou ignore, première
+    image, script, sources) que h accepte ou tue (≈ 2 k tokens au lieu de 60-95 k par film refusé).
+13. **Gel du règlement pendant 10 Reels mesurés.** Une règle ne change qu'à un bilan H+72 fait sur des relevés, jamais
+    après un seul film, un refus ou une référence extérieure (audit, Gemini, compte concurrent).
+14. Avant chaque publication, h écrit son pronostic (< 3 k, 3-10 k, > 10 k) dans la fiche d'expérience.
+
+## Gabarit du pitch (règle 12)
+```
+Sujet : …                    Archétype : piège d'habitude / mystère du quotidien / A ou B / autre
+Le spectateur croit / ignore : … (une phrase)
+Danger caché ou mécanisme étonnant : …
+0 s : … (objet, action, son ; question écrite ≤ 5 mots ou aucune)
+Script (60-90 mots) : …
+Question ouverte à chaque instant : Q1 … → Q2 …
+Le geste ou la découverte qu'on emporte : …
+Sources primaires : …
+Doublon (catalogue, stats) : …
+Ce qui change par rapport à la pince (une seule chose) : …
+```
+
+## Gardé comme hypothèse (outil, jamais case à cocher)
+Silence de 0,3-0,6 s avant la réponse ; « donc / mais » entre les phrases ; « X l'envoie à Y pour… » ; croyance validée
+puis renversée (« …right? ») ; personnage qui veut ; republier le bouchon de vidange vers le 4/12 (test à une variable) ;
+durée 22-33 s (45-65 s jamais testé en ligne). Répertoire : `mecanismes.md`.
+
+## Retiré le 16/11, et pourquoi
+| Règle | Pourquoi |
+|---|---|
+| Filtre « conséquence physique immédiate et visible » (urgence) éliminatoire | « first click » 4,6 M, essence premium 4,3 k sans dégât ; a fait refuser « topoff » le 3/11 |
+| H1 conséquence à 0-2 s, H2 coût avant 5 s | même contre-exemple ; remplacés par la règle 2 |
+| « Solution après 70 % », « dernière boucle ≥ 65 % » | la clé morte donnait le geste à 23 % et a passé 10 k |
+| Check-list 10 points, « case vide = voix bloquée » | 7/8 cases n'ont pas sauvé la pédale |
+| « …right? » comme structure-type | même structure : pince 145 k, portière 2,6 k |
+| Phrase d'envoi obligatoire | aucun effet mesuré (pince 0,4 % d'envois tôt) |
+| « Mécanisme visible sans étiquette » | la pince avait deux étiquettes ; règle 8 |
+| « Pas de titre statique » contre « accroche écrite en haut » | fusionnés dans la règle 5 |
+| « Personnage qui veut », « un lieu, une action continue » absolus | pince et first click sans personnage ; le blueprint neige de h zoome du poste au moyeu |
+| « Faire découvrir, jamais expliquer » | contredit « pédagogique, schémas, numéros » (h 15/11) ; devient « montrer avant de dire » |
+| « Un lieu ou un angle neuf par film » | empêche de changer une variable à la fois ; règle 10 |
+| ≥ 3 concepts dont 1 hors des 3 derniers mécanismes, sceptique écrit, carte des boucles | lourd ; remplacé par le pitch (règle 12) |
+| Baseline « 3 mauvais Reels font baisser la base » | pince 6e Reel du jour, bouchon après 19 flops |
+| Fiche 8 points, seuils « 56 % / 2 400 touchés à 3 h » | déjà remplacés, traînaient en mémoire |
+| « Hook qui contient la réponse = plafond (n = 4) » | la liste comptait la clé morte, qui a passé 10 k |
+| Mascotte récurrente pour faire des abonnés (Gemini 16/11) | non adopté : raton dans tous les Reels de l'ère 1, 17 abonnés ; pince sans mascotte, +42 |
+
+## Vidéo longue (chaîne FR, autres chaînes)
+Mêmes règles 1-8 à l'échelle d'un chapitre : la question de la vidéo se ferme à la fin, celle du chapitre au chapitre,
+la suivante s'ouvre avant que la précédente se ferme ; un changement de registre par minute (schéma, exemple, objection) ;
+la dernière phrase pose la question de la vidéo suivante.

@@ -16,15 +16,14 @@ sa réalisation ; les erreurs de scénario, de cadrage et de style se découvrai
 sa vision complète, en léger, avant de rendre. Claude y tient à la fois le rôle de réalisateur, de storyboarder, de
 directeur artistique et d'animateur ; le moteur est au service du film.
 
-**Entrée attendue** : la fiche de sélection de la phase 0 (skill `cerveau-editorial`, h 15/11 : « Claude explore,
-sélectionne, réalise ; nous évaluons ; Claude apprend »). Sujet, angle et ouverture viennent de là, pas d'un sujet donné
+**Entrée attendue** : le pitch accepté par h en phase 0 (skill `cerveau-editorial`, règlement `editorial/reglement.md`). Sujet, angle et ouverture viennent de là, pas d'un sujet donné
 puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le meilleur angle.
 
 | Phase | Livrable | Qui décide |
 |---|---|---|
-| 0. Éditorial | **fiche de sélection** : spectateur, ≥ 3 concepts comparés, critique sceptique, choix défendu, hypothèses (`editorial/selection/`) | Claude |
+| 0. Éditorial | **pitch de 10 lignes** (`editorial/reglement.md`, règle 12 ; `editorial/selection/`) | h l'accepte ou le tue, avant tout dessin |
 | 1. Préproduction | un **dossier unique** + un **animatic léger** | Claude |
-| 2. Validation | GO ou À CORRIGER, **seulement** si la phase 0 a relevé un arbitrage important ; sinon h évalue le film terminé | h |
+| 2. Validation | pas de GO intermédiaire : le pitch a été accepté ; h évalue le film terminé | h |
 | 3. Production | scènes séparées, rendu final | Claude, dans le cadre verrouillé |
 | 4. Contrôle qualité | fiche de contrôle (fait / non vérifié), une version | Claude, puis feu vert de publication par h |
 
@@ -52,14 +51,15 @@ l'enverrait-il à quelqu'un ? Il doit pouvoir **se reconnaître** (situation vé
 - L'histoire d'abord, la technique ensuite (jasmin V3-V5 : démonstrations parfaites sans raison de rester).
 - Test du déroulement : ce qu'on veut voir arriver → la difficulté → la résolution → le résultat visible. Si la dernière
   question se ferme avant la moitié du film, changer d'histoire, pas de réalisation.
-- **Faire découvrir, ne pas expliquer** : un personnage ou un objet **veut** quelque chose ; la cause d'un changement est
-  une **action visible du monde** (soleil qui descend derrière un arbre, pièce qui casse), jamais un fondu de couleur.
+- **Montrer avant de dire** : la cause d'un changement est une **action visible du monde** (pièce qui casse, clapet qui
+  se ferme), jamais un fondu de couleur ; un schéma qui se construit pièce par pièce au rythme de la voix explique sans
+  ennuyer (règlement, règles 7-8). Un personnage qui veut est un outil, pas une obligation.
 - **Muet, texte ou voix ?** Le muet convient quand l'action se lit seule ; un mécanisme abstrait (température, usure,
   argent) peut demander une jauge, un mot, une voix off (qui suit alors `script-short`). Un mot à l'écran est légitime
   quand il porte le sens ; une croyance montrée est étiquetée et démentie à l'image.
 - **Faits à vérifier** : tout ce que le film affirme ou laisse croire, avec sa source primaire. Un sujet « erreur
   courante » vit ou meurt là.
-- Le concept vient de la fiche de sélection (phase 0) ; le dossier la cite et ne la refait pas.
+- Le concept vient du pitch accepté (phase 0) ; le dossier le cite et ne le refait pas.
 
 ### 1.2 Carte spatiale (géographie)
 Un plan vu de dessus du lieu : positions du sujet, des personnages, des repères (horizon, astres, objets), et la
@@ -170,13 +170,11 @@ poétique, personnage qui sourit).
 nouveau sujet partage la cause qui l'a rendue nécessaire. Si non, la laisser et le dire dans le dossier (« pas de
 personnage : l'erreur se lit sur l'objet »). Un écart assumé et expliqué vaut mieux qu'une règle appliquée à vide.
 
-## Phase 2 — Validation (seulement pour un arbitrage important)
+## Phase 2 — Validation
 
-Par défaut (mandat du 15/11), pas de GO avant le rendu : Claude passe sa critique sceptique sur l'animatic et les images de
-qualité finale, corrige, rend, puis h **évalue le film terminé** et donne, s'il le veut, le feu vert de publication. Un GO
-avant rendu se demande seulement pour un arbitrage important (liste dans `cerveau-editorial`, § Autonomie) : alors
-présenter dossier et animatic comme **un seul livrable**, h répond **GO** ou **À CORRIGER**, sans validations
-intermédiaires.
+Depuis le 16/11, la validation de h se fait **sur le pitch** (phase 0), avant tout dessin. Ensuite pas de GO intermédiaire :
+Claude passe sa critique sur l'animatic et les images de qualité finale, corrige, rend, puis h **évalue le film terminé**
+et donne, s'il le veut, le feu vert de publication.
 
 Après le GO ou, sans GO, après la critique de l'animatic, les choix structurants sont **verrouillés** : histoire, storyboard, style, personnages, continuité,
 cadrages, rythme de l'animatic. Une modification importante ensuite se justifie par un **défaut observable**, pas par une
@@ -241,10 +239,9 @@ pas de remplissage injustifié ; les défauts connus sont corrigés ou clairemen
 « Avoir les bases mais pas uniquement les mêmes plans ; on reste dans un univers sans faire de copier-coller. »
 - **Les bases** viennent de `tools/univers_canvas.js` : raton, papa, berline crème (de face, flanc), route, station,
   pompe, pistolet, bras, pattes, aides de dessin, sous-titres. On les inclut, on ne les recopie pas dans le film.
-- **Les plans** sont neufs à chaque film : au moins un lieu ou un angle jamais vu dans les Reels précédents, des actions
-  propres au sujet, une lumière choisie pour lui. Ne pas reconduire la grille des films précédents (ouverture de face
-  qui pousse vers le pare-brise, coupe marine, retour de face + carton) : la reprendre seulement si le sujet l'exige,
-  et le dire dans le dossier.
+- **Le style de la pince est la base fixe** (règlement du 16/11, règle 10) : palette, gros plan sur l'objet, sous-titres,
+  sobriété du son. On change **une seule chose** par Reel (sujet, ou structure, ou durée) pour savoir ce qui a joué.
+  Remplace « un lieu ou un angle neuf par film » (h 14/11) ; les actions restent propres au sujet.
 - Une pièce nouvelle réussie (objet, décor, personnage) rejoint `tools/univers_canvas.js` dans la PR du film.
 
 ## Limiter les retouches et le coût

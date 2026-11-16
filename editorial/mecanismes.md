@@ -5,7 +5,7 @@ spectateur, où on l'a vu marcher, ce qu'on en a fait, ses limites et son **stat
 *observé ailleurs* → *essayé (n = 1)* → *tendance (n ≥ 2, même sens, comparé au même âge)* → *règle validée (h)*.
 On fusionne deux mécanismes voisins plutôt que d'en ajouter un ; un mécanisme peut redescendre. Sources détaillées en
 bas de page. Mise à jour : 15/11/2026 (chargeur électrique 17:05 ; manuel « rétention universelle » passé au crible 20:30 : 5, 9, 10, 13, 14 recalibrés, 17 ajouté).
-La check-list qui applique ces mécanismes avant la voix : `methode_retention.md`.
+Les règles en vigueur sont dans `reglement.md` (16/11, gelé pendant 10 Reels mesurés) ; ici, des outils facultatifs.
 
 ## A. Ouvrir : créer la question
 
@@ -92,7 +92,7 @@ La check-list qui applique ces mécanismes avant la voix : `methode_retention.md
 - Chez nous : pneus (laquelle ? → où est la date ? → et B ? → et la roue de secours ?).
 - Limites : sur 30 s, 2 boucles au plus ; l'imbrication à 3 niveaux sert la vidéo longue. Une boucle ouverte se ferme
   toujours. L'effet Zeigarnik qu'on cite pour ça ne tient pas en méta-analyse (Ghibellini & Meier 2025) ; le socle reste
-  l'écart d'information (Loewenstein, Kang). Outil : la carte des boucles de `methode_retention.md` (C1).
+  l'écart d'information (Loewenstein, Kang). Règle 6 de `reglement.md` : jamais un moment sans question ouverte.
 - Statut : *observé ailleurs*, essayé partiellement ; lit bien nos résultats a posteriori (clé morte, rétroviseur) : *hypothèse*.
 
 **11. Voyager dans l'objet : un lieu, une action continue, la caméra qui entre dans le problème**
@@ -135,8 +135,8 @@ La check-list qui applique ces mécanismes avant la voix : `methode_retention.md
   rétroviseur : geste à 24 %, plus rien d'ouvert ensuite (1,8 k).
 - Limites : retarder par une action, jamais par une attente vide ; trop tard = frustration. Après la dernière fermeture :
   3 s au plus, sans mot de fin (clé morte : 8 s). Le sujet de la clé explique peut-être tout.
-- Statut : **essayé**, non isolé. Recalibré le 15/11 : c'est la dernière fermeture qui compte (≥ 65 %), pas la première
-  phrase-solution (≥ 70 %) : *hypothèse, n = 3*.
+- Statut : **essayé**, non isolé. Les seuils « ≥ 70 % » puis « ≥ 65 % » sont **retirés** le 16/11 (la clé morte donnait le
+  geste à 23 % et a passé 10 k) : aucun seuil en % ; *hypothèse*.
 
 **14. Un destinataire nommé** (« Send this to someone who… »)
 - Tête : le spectateur pense à une personne précise ; envoyer = rendre service ou faire un clin d'œil.
@@ -144,7 +144,7 @@ La check-list qui applique ces mécanismes avant la voix : `methode_retention.md
 - Chez nous : toutes les fins depuis le 14/11. Partages pince 0,4 % des comptes, portière 0,1 %, Anjela 2,3 %.
 - Limites : la phrase ne crée pas le motif d'envoyer ; c'est le sujet (danger pour un proche, découverte à montrer).
   Piste du manuel : le Reel qui **tranche une dispute** (« je te l'avais dit ») ; jamais essayé, *hypothèse*.
-- Statut : *essayé*, effet **non démontré**. Notre point faible n° 1 est l'envoi, pas la rétention.
+- Statut : *essayé*, effet **non démontré**. Notre point faible n° 1 est l’envoi, pas la rétention. Facultative depuis le 16/11 (règle 11).
 
 **15. Un objet à garder** (fiche finale en 3 cases, la ligne à répéter)
 - Tête : « je l'enregistre pour le jour où » ; une phrase de 7 mots redisable comme si elle était de soi.
@@ -158,12 +158,12 @@ La check-list qui applique ces mécanismes avant la voix : `methode_retention.md
 - Statut : *observé ailleurs*.
 
 ## D. Ce qui a échoué chez nous (anti-mécanismes)
-- **Hook qui contient la réponse** : pression des pneus (« Don't fill to this number »), essence, rétroviseur, clé morte :
-  tous plafonnent à 1 600-2 900 vues. *Tendance (n = 4).*
+- **Hook qui contient la réponse** : pression des pneus (« Don't fill to this number »), essence, rétroviseur plafonnent à
+  1 600-2 900 vues. La clé morte, comptée ici d'abord, a passé 10 k : *observation (n = 3), pas une tendance* (16/11).
 - **Sujet choisi parce qu'il est facile à dessiner** : portière, buée. *Observation, h 15/11.*
 - **Utile sans doute ni enjeu** : portière (abandon 30 %, partage 0,1 %), volant. *Tendance.*
-- **Titre statique en haut** : jugé « pas esthétique » par h (15/11) ; remplacé par le sous-titre parlé, sauf un défi
-  qui doit se comprendre son coupé dès 0 s (pneus). *Préférence de h.*
+- **Titre permanent en haut** : jugé « pas esthétique » par h (15/11). Permis : une question de ≤ 5 mots les premières
+  secondes, qui part ensuite (règle 5 de `reglement.md`). *Préférence de h.*
 - **Mouvement décoratif pris pour du rythme** (molécules qui flottent, panoramique vide). *Observation.*
 - **Bras en bâton, plans en perspective mal dessinés** : « c'est pas beau ». *Préférence de h.*
 - **Erreur glissée exprès pour faire commenter** (« loi de Cunningham », un adage) : refusée, contraire à l'exactitude.
