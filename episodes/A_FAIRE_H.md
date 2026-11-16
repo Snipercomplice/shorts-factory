@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Expérience hors niche « In a mirror, your eyes never move » (16/11, `videos/yeux/final/Yeux_Instagram.mp4`, 35 s) : regarder, écouter, pronostic, et choisir où publier (compte actuel ou autre) (fil « Tester un sujet hors niche : yeux invisibles »)
 - Reel « statique à la pompe » (16/11, `videos/statique/final/Statique_Instagram.mp4`, 31 s) : regarder, écouter, donner ton pronostic de vues (règle 14), puis « publie » + heure ou ce qui cloche (fil « Produire le Reel statique à la pompe »)
 - Reel « portière gelée » (2 k vues) : envoyer les 3 captures IG du Reel (résumé, « ce qui influe » avec le taux d'abandon, courbe de rétention), comme pour la pince, pour trancher le diagnostic (fil « Comprendre l'échec du Reel portière gelée »)
 - Reel « buée » version grille (15/11, `videos/buee/Buee_grille_v1.mp4`, 31,6 s, voix réécrite, même dessin) : regarder, écouter, écrire « GO » + créneau (proposé dim 16/11 22 h Paris ; 1 Reel du test par jour) ; dire si la voix doit être regénérée sur le 3.8 (fil « Refaire la voix du Reel buée selon la grille rétention »)
