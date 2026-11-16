@@ -18,7 +18,7 @@ Sélection : `editorial/selection/2026-11-16_essuie_glaces_givres.md`. Dossier :
 | v1 | 24,3 s, voix Kore ×1,12, un seul plan | h 12:14 : « bien », mais la casse « pas assez représentative » et « le storytelling du début aussi » |
 
 ## Pronostics (règle 14)
-- Claude : 3-10 k (≈ 30 % de passer 10 k). h : non écrit au feu vert (demandé à 12:45).
+- Claude : 3-10 k (≈ 30 % de passer 10 k). h : **3-10 k** (« je pense 3-10k mais il peut nous surprendre », 16/11 12:42 Bruxelles, au moment de la sortie, sans avoir vu de chiffre).
 
 ## Hypothèses écrites avant publication
 - **H-A** : abandon < 3 s ≤ 25 % et ≥ 2 400 comptes touchés à H+3. Au-delà de 30 % : une lame immobile n'arrête pas le défilement (l'action est un effort, pas un mouvement).
