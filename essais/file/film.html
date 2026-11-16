@@ -1,0 +1,289 @@
+<!doctype html>
+<!-- Reel voiture hors « astuces/dangers » (h 16/11/2026 14:19 UTC : « un sujet qui touche à la voiture mais sans se renfermer dans les astuces/dangers »).
+     « In traffic, the other lane always moves faster. » Vue de dessus, deux files ; ta voiture = la berline crème « YOU ».
+     A  accroche : gros plan sur ta voiture à l'arrêt, les voitures de droite te dépassent ; WHY ALWAYS THAT LANE?
+     B  l'étude : écran (la route filmée) + 120 conducteurs ; 70 % deviennent orange « NEXT LANE FASTER » ; puis la vitesse moyenne réelle : NEXT LANE SLOWER
+     C  route : « So why does it feel faster? » ; D  la simulation tourne : bouchon (ta file tassée, l'autre te dépasse une voiture après l'autre), fluide (ta
+        file s'espace, tu passes le paquet tassé en une seconde et demie) ; compteurs PASSED YOU / YOU PASSED et chronos relevés sur la simulation (sim.js)
+     E  le regard : cône de vision vers l'avant, l'arrière sombre ; les voitures que tu passes disparaissent derrière, celles qui te passent restent devant
+     F  « the second you switch » : clignotant, tu changes de file, et la file que tu as quittée démarre
+     G  carton : The other lane isn't faster. You just watch it longer.
+     Faits (relus le 16/11) : Redelmeier & Tibshirani, Nature 401:35 (1999) : 120 élèves conducteurs, vidéo de trafic réel où la file d'à côté roule en moyenne
+     un peu moins vite ; 70 % la jugent plus rapide ; on passe plus de temps à être dépassé qu'à dépasser ; on regarde devant, pas derrière ; leur simulation =
+     deux files identiques. Voix : voix/voix_montee.wav (repères voix/reperes.json, ×1,12), décalée de VD. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/file/film.html sortie.mp4 --fps 30   (--set MUET=1 : sans textes, lecture à l'aveugle) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="sim.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const bump = (t, t0, d = 0.45) => t < t0 || t > t0 + d ? 0 : Math.sin(cl((t - t0) / d) * Math.PI);
+const GREEN = '#7ED87E', ASPH = '#343B44', GRASS = '#2E4733', GRASS_D = '#263C2B';
+// ------------------------------------------------------------------ temps : voix/reperes.json (×1,12) + VD
+const VD = 0.3;
+const R = /*REPERES*/{hook:0.0,hook_fin:0.697,hook2:0.804,hook2_fin:1.61,hook3:1.699,hook3_fin:2.924,study:3.326,study_fin:4.027,study2:4.161,study2_fin:6.294,seventy:6.607,seventy_fin:7.586,said:7.676,said_fin:9.274,slower:9.631,slower_fin:10.694,slower2:10.783,slower2_fin:11.171,why:11.573,why_fin:12.94,crawl:13.387,crawl_fin:14.345,bunch:14.479,bunch_fin:15.354,passslow:15.488,passslow_fin:16.765,onebyone:16.944,onebyone_fin:18.076,flow:18.523,flow_fin:21.096,same:21.542,same_fin:22.628,more:22.735,more_fin:25.466,ahead:25.912,ahead_fin:26.174,ahead2:26.308,ahead2_fin:26.936,vanish:27.248,vanish_fin:28.544,stay:28.856,stay_fin:31.083,thatswhy:31.529,thatswhy_fin:33.103,left:33.21,left_fin:35.173,verdict:35.664,verdict_fin:37.031,longer:37.299,longer_fin:38.426,end:38.426}/*FIN*/;
+const V = {}; for (const k in R) V[k] = R[k] + VD;
+V.spread = lerp(V.flow, V.flow_fin, 0.24); V.inseconds = lerp(V.flow, V.flow_fin, 0.52); V.switch = lerp(V.thatswhy, V.thatswhy_fin, 0.72);
+const T = { study: V.study - 0.12, why: V.why - 0.12, ahead: V.ahead - 0.12, tw: V.thatswhy - 0.12, card: V.verdict - 0.12 };
+T.end = V.longer_fin + 2.0;
+T.c0 = V.crawl - 0.1;                                  // début des relevés (compteurs)
+window.DUR = T.end; window.SHOTS = [0, T.study, T.why, T.ahead, T.tw, T.card, T.end]; window.COUPES = [T.study, T.why, T.ahead, T.tw, T.card];
+// sous-titres : segments coupés en groupes au prorata des lettres (« | ») ; *mot* = mot clé orange
+const SEGS = /*SEGS*/[
+  [R.hook, R.hook_fin, "In *traffic,*"],
+  [R.hook2, R.hook2_fin, "the other lane"],
+  [R.hook3, R.hook3_fin, "always moves *faster.*"],
+  [R.study, R.study_fin, "In one *study,*"],
+  [R.study2, R.study2_fin, "student drivers | watched *real traffic.*"],
+  [R.seventy, R.seventy_fin, "*70%*"],
+  [R.said, R.said_fin, "said the next lane | was *faster.*"],
+  [R.slower, R.slower_fin, "It was actually"],
+  [R.slower2, R.slower2_fin, "*slower.*"],
+  [R.why, R.why_fin, "So why does it | *feel* faster?"],
+  [R.crawl, R.crawl_fin, "When traffic *crawls,*"],
+  [R.bunch, R.bunch_fin, "cars *bunch up,*"],
+  [R.passslow, R.passslow_fin, "and they | pass you *slowly...*"],
+  [R.onebyone, R.onebyone_fin, "*one by one.*"],
+  [R.flow, R.flow_fin, "When it *flows,* | they *spread out,* | and you pass them | in *seconds.*"],
+  [R.same, R.same_fin, "*Same* number | of cars,"],
+  [R.more, R.more_fin, "but you spend | way *more time* | being *passed.*"],
+  [R.ahead, R.ahead_fin, "And"],
+  [R.ahead2, R.ahead2_fin, "you look *ahead.*"],
+  [R.vanish, R.vanish_fin, "The cars you pass | *vanish.*"],
+  [R.stay, R.stay_fin, "The ones passing you | stay *right there.*"],
+  [R.thatswhy, R.thatswhy_fin, "That's why, | the second | you *switch,*"],
+  [R.left, R.left_fin, "the lane you *left* | seems to | *take off.*"]]/*FIN*/;
+const SUBS = []; for (const [a, b, s] of SEGS) { const parts = s.split('|').map(x => x.trim()); const L = parts.map(p => p.replace(/\*/g, '').length), tot = L.reduce((x, y) => x + y, 0); let u = a;
+  parts.forEach((p, i) => { const d = (b - a) * L[i] / tot; SUBS.push([u + VD, u + VD + d + (i === parts.length - 1 ? 0.12 : 0), p]); u += d; }); }
+
+// ------------------------------------------------------------------ simulation (sim.js) et décalages de temps par plan
+const SIMT = { A: 1.9, C: 4.31, E: 5.715, F: 6.87 };          // temps simulé = temps du film + décalage du plan (choisis pour caler les phases sur la voix)
+SIM.build({ T1: 120 });
+const TS = 39.62;                                   // changement de file (temps simulé)
+SIM.switchAt(TS, 0.9);
+const LANE = [420, 660], ROAD = [300, 780], CW = 116, CL = SIM.L;
+const COLS = ['#5B7DA6', '#B8473E', '#6F8F72', '#C9A447', '#8A8F98', '#3E4A5C', '#D9D3C7', '#7A5C8E', '#2F6E73', '#A8653A'];
+SIM.cars.forEach((c, i) => { c.col = COLS[(i * 7 + (c.lane ? 3 : 0)) % COLS.length]; });
+// relevés du plan D : de T.c0 jusqu'à la fin du dernier dépassement du paquet
+const TAL = (() => { const a = T.c0 + SIMT.C, b = V.same + SIMT.C; const r = SIM.tally(a, b); r.a = a; r.b = b; return r; })();
+function tallyAt(st) { const r = { n1: 0, n2: 0, t1: 0, t2: 0 }; TAL.passedYou.forEach(x => { if (x <= st) r.n1++; }); TAL.youPassed.forEach(x => { if (x <= st) r.n2++; });
+  const ja = Math.round((TAL.a - SIM.t0) / SIM.DT), jb = Math.round((Math.min(st, TAL.b) - SIM.t0) / SIM.DT);
+  for (let j = ja; j < jb; j++) { const t = SIM.t0 + j * SIM.DT, vo = SIM.v(1, SIM.me.X[j], t); if (vo > SIM.me.V[j]) r.t1 += SIM.DT; else r.t2 += SIM.DT; }
+  return r; }
+
+// ------------------------------------------------------------------ dessin : voiture vue de dessus (le nez vers le haut), route
+function topCar(x, y, col, o = {}) {
+  const w = CW, h = CL - 18;
+  g.save(); g.translate(x, y); g.scale(CAM.z, CAM.z); if (o.rot) g.rotate(o.rot);   // la voiture suit le zoom de la caméra g.globalAlpha = o.a === undefined ? 1 : o.a;
+  g.fillStyle = 'rgba(0,0,0,0.32)'; g.beginPath(); g.roundRect(-w / 2 + 8, -h / 2 + 12, w, h, 34); g.fill();
+  g.fillStyle = lin(-w / 2, 0, w / 2, 0, [[0, shade(col, -0.28)], [0.18, col], [0.82, col], [1, shade(col, -0.28)]]); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, [40, 40, 30, 30]); g.fill();
+  // rétroviseurs
+  g.fillStyle = shade(col, -0.2); for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * (w / 2 + 6), -h * 0.13, 10, 7, 0, 0, TAU); g.fill(); }
+  // capot : deux nervures
+  g.strokeStyle = shade(col, -0.12); g.lineWidth = 3; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * w * 0.22, -h * 0.44); g.lineTo(s * w * 0.26, -h * 0.24); g.stroke(); }
+  // pare-brise, toit, lunette arrière
+  g.fillStyle = '#1B2631'; g.beginPath(); g.moveTo(-w * 0.4, -h * 0.2); g.lineTo(w * 0.4, -h * 0.2); g.lineTo(w * 0.34, -h * 0.04); g.lineTo(-w * 0.34, -h * 0.04); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.16)'; g.beginPath(); g.moveTo(-w * 0.3, -h * 0.185); g.lineTo(-w * 0.1, -h * 0.185); g.lineTo(-w * 0.2, -h * 0.06); g.lineTo(-w * 0.3, -h * 0.06); g.closePath(); g.fill();
+  g.fillStyle = shade(col, 0.1); g.beginPath(); g.roundRect(-w * 0.34, -h * 0.03, w * 0.68, h * 0.27, 12); g.fill();
+  g.fillStyle = '#1B2631'; g.beginPath(); g.moveTo(-w * 0.33, h * 0.26); g.lineTo(w * 0.33, h * 0.26); g.lineTo(w * 0.38, h * 0.36); g.lineTo(-w * 0.38, h * 0.36); g.closePath(); g.fill();
+  // phares, feux arrière (stop allumés au ralenti)
+  g.fillStyle = '#FFF4D6'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * w * 0.32, -h / 2 + 9, 13, 6, 0, 0, TAU); g.fill(); }
+  const br = o.brake || 0;
+  for (const s of [-1, 1]) { if (br > 0.05) { g.fillStyle = `rgba(255,40,30,${0.35 * br})`; g.beginPath(); g.arc(s * w * 0.32, h / 2 - 4, 26, 0, TAU); g.fill(); }
+    g.fillStyle = br > 0.05 ? '#FF3B30' : '#8E1F1A'; g.beginPath(); g.roundRect(s * w * 0.32 - 14, h / 2 - 9, 28, 9, 4); g.fill(); }
+  // clignotant droit
+  if (o.blink) { g.fillStyle = `rgba(255,170,40,${o.blink})`; for (const yy of [-h / 2 + 9, h / 2 - 5]) { g.beginPath(); g.arc(w / 2 - 6, yy, 11, 0, TAU); g.fill(); g.fillStyle = `rgba(255,170,40,${0.3 * o.blink})`; g.beginPath(); g.arc(w / 2 - 6, yy, 30, 0, TAU); g.fill(); g.fillStyle = `rgba(255,170,40,${o.blink})`; } }
+  if (o.ring) { g.strokeStyle = o.ringCol || ORANGE; g.lineWidth = 7; g.globalAlpha *= o.ring; g.beginPath(); g.roundRect(-w / 2 - 12, -h / 2 - 12, w + 24, h + 24, 46); g.stroke(); }
+  g.restore();
+}
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, gg = (n >> 8) & 255, b = n & 255;
+  const f = v => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); return `rgb(${f(r)},${f(gg)},${f(b)})`; }
+// la route défile : X du monde vers le haut ; caméra (z, Xc) ; ta voiture à l'écran en (xc, yc)
+let CAM = { z: 1, Xc: 0, yc: 1150, xc: 540 };
+const sy = X => CAM.yc - (X - CAM.Xc) * CAM.z, sx = x => CAM.xc + (x - 540) * CAM.z;
+function hash(i) { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+function roadDraw() {
+  const z = CAM.z; g.fillStyle = GRASS; g.fillRect(0, 0, 1080, 1920);
+  // touffes et buissons du bas-côté (repères de vitesse)
+  const X0 = CAM.Xc - (1920 - CAM.yc) / z - 200, X1 = CAM.Xc + CAM.yc / z + 200;
+  for (let k = Math.floor(X0 / 140); k < X1 / 140; k++) for (const side of [0, 1]) { const h = hash(k * 2 + side), X = k * 140 + h * 90;
+    const x = side ? ROAD[1] + 60 + h * 180 : ROAD[0] - 60 - h * 180, y = sy(X);
+    g.fillStyle = h > 0.7 ? '#3B5C3F' : GRASS_D; g.beginPath(); g.ellipse(sx(x), y, (18 + 30 * h) * z, (12 + 20 * h) * z, 0, 0, TAU); g.fill(); }
+  g.fillStyle = '#59626C'; g.fillRect(sx(ROAD[0] - 40), 0, (ROAD[1] - ROAD[0] + 80) * z, 1920);
+  g.fillStyle = ASPH; g.fillRect(sx(ROAD[0]), 0, (ROAD[1] - ROAD[0]) * z, 1920);
+  // grain de l'asphalte (taches fixes au sol : on voit la route défiler)
+  for (let k = Math.floor(X0 / 60); k < X1 / 60; k++) { const h = hash(k + 991), x = ROAD[0] + 20 + h * (ROAD[1] - ROAD[0] - 40);
+    g.fillStyle = h > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.08)'; g.beginPath(); g.ellipse(sx(x), sy(k * 60), (6 + 14 * h) * z, (10 + 20 * h) * z, 0, 0, TAU); g.fill(); }
+  g.fillStyle = 'rgba(244,241,234,0.85)'; g.fillRect(sx(ROAD[0] + 10), 0, 7 * z, 1920); g.fillRect(sx(ROAD[1] - 17), 0, 7 * z, 1920);
+  for (let k = Math.floor(X0 / 190); k < X1 / 190; k++) { const y = sy(k * 190); g.fillRect(sx(538), y - 90 * z, 8 * z, 90 * z); }
+}
+// une voiture de la simulation à l'instant simulé st ; o.me = trajectoire « toi »
+function drawSimCars(st, o = {}) {
+  const me = o.me || SIM.me, lat = o.lat || (() => 0);
+  const list = [];
+  for (const c of SIM.cars) { if (c.you || c.removed) continue; const X = SIM.at(c, st), y = sy(X); if (y < -200 || y > 2120) continue; list.push([c, X, y]); }
+  list.forEach(([c, X, y]) => { const v = SIM.vel(c, st), extra = o.style ? o.style(c, X, y, v) : {};
+    if (extra.skip) return; topCar(sx(LANE[c.lane]), y, c.col, Object.assign({ brake: cl((180 - v) / 110) }, extra)); });
+  const Xm = SIM.at(me, st), vm = SIM.vel(me, st), l = lat(st);
+  topCar(sx(lerp(LANE[0], LANE[1], l)), sy(Xm), CREAM, { brake: cl((180 - vm) / 110), rot: 0.22 * Math.sin(Math.PI * l) * (o.switching ? 1 : 0), blink: o.blink || 0, ring: o.ring || 0 });
+  if (!MUET && (o.tag === undefined || o.tag > 0)) { const a = o.tag === undefined ? 1 : o.tag; g.save(); g.globalAlpha = a; const x = sx(lerp(LANE[0], LANE[1], l)), y = sy(Xm);
+    g.translate(x, y); g.scale(Math.max(0.8, CAM.z), Math.max(0.8, CAM.z)); rr(-50, -24, 100, 48, 24, ORANGE); txt('YOU', 0, 1, 32, '#FFFFFF', 1, 900); g.restore(); }
+  return { Xm, vm };
+}
+function vignette(k = 0.45) { g.fillStyle = rad(540, 960, 520, 1250, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${k})`]]); g.fillRect(0, 0, 1080, 1920); }
+function bannerTop(s, a, col = ORANGE, y = 190, size = 60) { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.font = `900 ${size}px Inter, Arial, sans-serif`;
+  const w = Math.min(980, g.measureText(s).width + 80); rr(540 - w / 2, y - 66, w, 132, 32, 'rgba(14,22,33,0.92)'); g.restore(); txt(s, 540, y + 2, size, col, a, 900); }
+
+// ---- A : accroche
+function shotA(t) {
+  const st = t + SIMT.A, z = lerp(1.75, 1.0, sm(0.25, 1.9, t));
+  CAM = { z, Xc: SIM.at(SIM.me, st) + 120 * (1 - sm(0.25, 1.9, t)), yc: 1150, xc: 540 + 120 * (1 - sm(0.25, 1.9, t)) * z };
+  roadDraw(); drawSimCars(st); vignette(0.35);
+  bannerTop('WHY ALWAYS THAT LANE?', 1);
+}
+// ---- B : l'étude
+function shotB(t) {
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  const X = 90, Y = 200, W = 900, H = 540, st = t + SIMT.A;
+  // l'écran : la route filmée (même simulation, vue de plus haut)
+  g.save(); g.beginPath(); g.roundRect(X, Y, W, H, 26); g.clip();
+  CAM = { z: 0.8, Xc: SIM.at(SIM.me, st), yc: Y + H * 0.7, xc: 540 }; roadDraw(); drawSimCars(st, { tag: 0 });
+  // « It was actually slower » : vitesse moyenne de chaque file, sur l'écran
+  const sa = sm(V.slower - 0.15, V.slower + 0.35, t);
+  if (sa > 0.01) { g.fillStyle = `rgba(14,22,33,${0.72 * sa})`; g.fillRect(X, Y, W, H); g.globalAlpha = sa;
+    txt('AVERAGE SPEED', 540, Y + 80, 50, CREAM, sa, 900);
+    rr(X + 90, Y + 150, 720, 110, 24, 'rgba(244,241,234,0.12)'); rr(X + 90, Y + 150, 720 * 1.0, 110, 24, 'rgba(244,241,234,0.28)'); txt('YOUR LANE', X + 300, Y + 205, 46, CREAM, sa, 800);
+    rr(X + 90, Y + 300, 720, 110, 24, 'rgba(244,241,234,0.12)'); rr(X + 90, Y + 300, 720 * lerp(1, 0.93, sm(V.slower + 0.1, V.slower + 0.6, t)), 110, 24, 'rgba(255,107,26,0.55)'); txt('NEXT LANE', X + 300, Y + 355, 46, CREAM, sa, 800);
+    const pa = sm(V.slower + 0.35, V.slower + 0.55, t), pop = 1 + 0.25 * (1 - sm(V.slower + 0.35, V.slower + 0.6, t));
+    if (pa > 0.01) { g.save(); g.globalAlpha = pa; g.translate(X + 640, Y + 465); g.scale(pop, pop); g.rotate(-0.06); rr(-170, -48, 340, 96, 22, ORANGE); txt('SLOWER', 0, 3, 56, '#FFFFFF', 1, 900); g.restore(); }
+    g.globalAlpha = 1; }
+  g.restore();
+  g.strokeStyle = '#4A5868'; g.lineWidth = 14; g.beginPath(); g.roundRect(X - 7, Y - 7, W + 14, H + 14, 32); g.stroke();
+  g.fillStyle = '#FF3B30'; g.beginPath(); g.arc(X + 50, Y + 46, 13 * (0.6 + 0.4 * (Math.floor(t * 2) % 2)), 0, TAU); g.fill();
+  if (!MUET) { txt('REAL TRAFFIC', X + 210, Y + 48, 34, CREAM, 0.9 * (1 - sm(V.slower - 0.15, V.slower + 0.1, t)), 800); txt('STUDY · 120 STUDENT DRIVERS', 540, Y - 80, 44, 'rgba(244,241,234,0.85)', 1, 800); }
+  // 120 conducteurs : 70 % disent « la file d'à côté va plus vite »
+  const n0 = V.seventy - 0.05, n1 = V.seventy + 0.9, on = Math.round(84 * sm(n0, n1, t));
+  const gx = 160, gy = 1070, dx = 69, dy = 38;
+  for (let i = 0; i < 120; i++) { const r = Math.floor(i / 12), c = i % 12, x = gx + c * dx, y = gy + r * dy, lit = ORD[i] < on;
+    const a = ss(T.study + 0.1 + i * 0.004, T.study + 0.3 + i * 0.004, t);
+    g.globalAlpha = a; g.fillStyle = lit ? ORANGE : 'rgba(244,241,234,0.35)'; g.beginPath(); g.arc(x, y - 7, 10, 0, TAU); g.fill(); g.beginPath(); g.ellipse(x, y + 12, 15, 9, 0, Math.PI, TAU); g.fill(); }
+  g.globalAlpha = 1;
+  const ca = sm(n0 - 0.1, n0 + 0.15, t);
+  if (ca > 0.01) { txt(`${Math.round(70 * sm(n0, n1, t))}%`, 540, 860, 140, ORANGE, ca, 900); if (!MUET) txt('SAID: “NEXT LANE IS FASTER”', 540, 965, 46, CREAM, ca, 800); }
+}
+const ORD = (() => { const a = [...Array(120).keys()].map(i => [hash(i + 55), i]).sort((p, q) => p[0] - q[0]); const o = []; a.forEach(([, i], k) => o[i] = k); return o; })();
+// ---- C-D : la simulation, compteurs
+function panel(t, st) {
+  const a = sm(T.c0 - 0.2, T.c0 + 0.15, t); if (a < 0.01 || MUET) return;
+  const r = tallyAt(st), hiN = sm(V.same - 0.05, V.same + 0.25, t), hiT = sm(V.more + 0.3, V.more + 0.7, t);
+  g.save(); g.globalAlpha = a; rr(60, 90, 960, 330, 34, 'rgba(14,22,33,0.9)'); g.restore();
+  const row = (y, name, n, sec, col, frac) => {
+    txt(name, 250, y, 40, col, a, 900);
+    g.save(); g.globalAlpha = a; rr(430, y - 30, 320, 60, 14, 'rgba(244,241,234,0.1)'); rr(430, y - 30, Math.max(14, 320 * frac), 60, 14, col === ORANGE ? 'rgba(255,107,26,0.85)' : 'rgba(244,241,234,0.75)'); g.restore();
+    txt(`${sec.toFixed(1)} s`, 590, y + 1, 36, '#FFFFFF', a, 900);
+    const pop = 1 + 0.2 * hiN * bump(t, V.same, 0.5); g.save(); g.translate(890, y); g.scale(pop, pop); txt(`${n}`, -26, 0, 64, col, a, 900); txt(n === 1 ? 'car' : 'cars', 46, 6, 30, 'rgba(244,241,234,0.8)', a, 800); g.restore();
+  };
+  const tmax = Math.max(r.t1, r.t2, 4);
+  row(190, 'PASSED YOU', r.n1, r.t1, ORANGE, r.t1 / tmax); row(320, 'YOU PASSED', r.n2, r.t2, CREAM, r.t2 / tmax);
+  txt('TIME', 590, 128, 26, 'rgba(244,241,234,0.6)', a, 800); txt('CARS', 890, 128, 26, 'rgba(244,241,234,0.6)', a, 800);
+  if (hiN > 0.01) { g.save(); g.globalAlpha = hiN * (1 - hiT); g.strokeStyle = GREEN; g.lineWidth = 6; g.beginPath(); g.roundRect(800, 140, 190, 236, 24); g.stroke(); txt('=', 890, 256, 50, GREEN, hiN * (1 - hiT), 900); g.restore(); }
+  if (hiT > 0.01) { g.save(); g.globalAlpha = hiT; g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(415, 145, 350, 90, 22); g.stroke(); g.restore(); }
+}
+function shotCD(t) {
+  const st = t + SIMT.C; CAM = { z: 0.95, Xc: SIM.at(SIM.me, st), yc: 1250, xc: 540 };
+  roadDraw();
+  // dépassements : la voiture qui te double (ou que tu doubles) est entourée au moment du croisement
+  drawSimCars(st, { style: (c, X, y, v) => { const d = X - SIM.at(SIM.me, st); if (c.lane !== 1 || st < TAL.a || st > TAL.b + 0.3) return {};
+    return { ring: cl(1 - Math.abs(d) / 260) * 0.9, ringCol: v > SIM.vel(SIM.me, st) ? ORANGE : CREAM }; } });
+  vignette(0.3); panel(t, st);
+  bannerTop('WHY DOES IT FEEL FASTER?', sm(V.why, V.why + 0.15, t) * (1 - sm(T.c0 - 0.3, T.c0 - 0.1, t)), ORANGE, 260);
+  // étiquettes de phase
+  const ca = bump(t, V.bunch - 0.1, 1.6), fa = bump(t, V.spread - 0.1, 1.5);
+  if (!MUET && ca > 0.01) pill('BUNCHED UP', sx(LANE[0]) , 1660, ca, CREAM);
+  if (!MUET && fa > 0.01) pill('SPREAD OUT', sx(LANE[0]), 1660, fa, CREAM);
+}
+// ---- E : le regard vers l'avant
+function shotE(t) {
+  const st = t + SIMT.E, Xm = SIM.at(SIM.me, st); CAM = { z: 0.62, Xc: Xm, yc: 1380, xc: 540 };
+  roadDraw();
+  const yb = sy(Xm) + 40 * CAM.z;                        // au-delà : derrière toi, hors de ta vue
+  drawSimCars(st, { style: (c, X, y, v) => {
+    if (c.lane !== 1) return {}; const d = X - Xm;
+    if (d < -CL * 0.5) return { a: 0.25 + 0.75 * cl(1 + (d + CL * 0.5) / 300) };          // derrière : s'efface
+    if (d > 0 && SIM.at(c, T.ahead + SIMT.E) < SIM.at(SIM.me, T.ahead + SIMT.E) && st > V.stay + SIMT.E - 0.4) return { ring: 0.9 * sm(V.stay + SIMT.E - 0.4, V.stay + SIMT.E, st) };   // elle t'a doublé pendant ce plan et reste devant
+    return {}; } });
+  // le cône de vision depuis le pare-brise
+  const ca = sm(V.ahead + 0.2, V.ahead + 0.6, t), x0 = sx(LANE[0]), y0 = sy(Xm) - 50 * CAM.z;
+  g.save(); g.globalAlpha = ca; g.fillStyle = lin(0, y0, 0, 0, [[0, 'rgba(255,107,26,0.38)'], [1, 'rgba(255,107,26,0.03)']]);
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + 520, 0); g.lineTo(x0 - 520, 0); g.closePath(); g.fill(); g.restore();
+  g.save(); g.globalAlpha = ca * 0.72; g.fillStyle = NAVY; g.fillRect(0, yb, 1080, 1920 - yb); g.restore();
+  if (!MUET) { txt('YOU SEE THIS', 540, 300, 54, ORANGE, ca, 900); txt('BEHIND YOU: OUT OF SIGHT', 540, 1720, 40, 'rgba(244,241,234,0.85)', ca, 800); }
+  const va = bump(t, V.vanish + 0.2, 1.5), sa = sm(V.stay + 0.4, V.stay + 0.7, t);
+  if (!MUET && va > 0.01) pill('GONE', sx(LANE[1]) + 190, 1640, va, CREAM);
+  if (!MUET && sa > 0.01) pill('STILL IN VIEW', 540, 440, sa, ORANGE);
+}
+// ---- F : tu changes de file
+function shotF(t) {
+  const st = t + SIMT.F, me = SIM.me2, Xm = SIM.at(me, st), l = SIM.lat(st);
+  CAM = { z: 0.8, Xc: Xm, yc: 1250, xc: 540 - (lerp(LANE[0], LANE[1], l) - 540) * 0.0 };
+  roadDraw();
+  const blink = st > TS - 0.9 && st < TS + 0.9 ? (Math.floor((st - TS + 0.9) * 2.6) % 2 === 0 ? 1 : 0) : 0;
+  drawSimCars(st, { me, lat: SIM.lat, switching: true, blink, style: (c, X, y, v) => {
+    if (c.lane !== 0 || st < TS + 0.5) return {}; const d = X - Xm; return { ring: v > SIM.vel(me, st) && Math.abs(d) < 700 ? 0.85 * sm(TS + 0.5, TS + 0.9, st) : 0 }; } });
+  vignette(0.3);
+  const la = sm(V.left - 0.1, V.left + 0.2, t) * (1 - sm(T.card - 0.2, T.card, t));
+  if (!MUET && la > 0.01) { g.save(); g.globalAlpha = la; const x = sx(LANE[0]);
+    for (let k = 0; k < 3; k++) { const yy = 700 - k * 120 - ((t * 400) % 120); g.fillStyle = ORANGE; g.beginPath(); g.moveTo(x, yy - 40); g.lineTo(x + 34, yy + 10); g.lineTo(x - 34, yy + 10); g.closePath(); g.fill(); }
+    g.restore(); bannerTop('THE LANE YOU LEFT', la, ORANGE, 260, 58); }
+}
+// ---- G : carton
+function card(t) {
+  const a = ss(T.card, T.card + 0.25, t); if (a < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920); g.restore();
+  const b = sm(V.longer - 0.1, V.longer + 0.2, t), r = tallyAt(TAL.b);
+  txt('The other lane', 540, 600, 92, CREAM, a, 900); txt('isn’t faster.', 540, 710, 92, CREAM, a, 900);
+  txt('You just', 540, 900, 92, ORANGE, b, 900); txt('watch it longer.', 540, 1010, 92, ORANGE, b, 900);
+  if (b > 0.01) { g.save(); g.globalAlpha = b; const m = Math.max(r.t1, r.t2);
+    rr(150, 1160, 780, 70, 18, 'rgba(244,241,234,0.08)'); rr(150, 1160, 780 * r.t1 / m, 70, 18, 'rgba(255,107,26,0.8)'); txt(`PASSED YOU · ${r.n1} cars · ${r.t1.toFixed(1)} s`, 540, 1196, 34, '#FFFFFF', 1, 900);
+    rr(150, 1260, 780, 70, 18, 'rgba(244,241,234,0.08)'); rr(150, 1260, 780 * r.t2 / m, 70, 18, 'rgba(244,241,234,0.5)'); txt(`YOU PASSED · ${r.n2} cars · ${r.t2.toFixed(1)} s`, 540, 1296, 34, '#FFFFFF', 1, 900);
+    g.restore(); }
+}
+function subCap(str, t, a, b) {       // sous-titres de la série : très gras, blanc à contour sombre, mot clé *entre étoiles* en orange
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pop = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1520, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pop, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements sonores (relevés sur la simulation)
+const EV = [['study', T.study], ['why', T.why], ['ahead', T.ahead], ['tw', T.tw], ['card', T.card], ['seventy', V.seventy], ['slower', V.slower + 0.35], ['same', V.same], ['more', V.more + 0.3], ['longer', V.longer]];
+function passes(t0, t1, off, me, myLane) { for (const c of SIM.cars) { if (c.lane === myLane || c.removed) continue;
+  for (let t = t0; t < t1; t += 1 / 120) { const d0 = SIM.at(c, t + off) - SIM.at(me, t + off), d1 = SIM.at(c, t + off + 1 / 120) - SIM.at(me, t + off + 1 / 120);
+    if ((d0 < 0) !== (d1 < 0)) EV.push([d1 > d0 ? 'passedBy' : 'youPass', t, Math.abs(d1 - d0) * 120]); } } }
+passes(0, T.study, SIMT.A, SIM.me, 0); passes(T.why, T.ahead, SIMT.C, SIM.me, 0); passes(T.ahead, T.tw, SIMT.E, SIM.me, 0); passes(T.tw, T.card, SIMT.F, SIM.me2, -1);
+for (let k = 0; k < 6; k++) { const t = TS - 0.9 + k / 2.6 - SIMT.F; if (t > T.tw && t < T.card) EV.push(['blink', t]); }
+EV.push(['merge', TS - SIMT.F]);
+TAL.passedYou.forEach(x => EV.push(['count1', x - SIMT.C])); TAL.youPassed.forEach(x => EV.push(['count2', x - SIMT.C]));
+// vitesse de ta voiture (moteur) : un échantillon toutes les 0,1 s
+const SPEED = []; for (let t = 0; t < T.end; t += 0.1) { let v = 0;
+  if (t < T.study) v = SIM.vel(SIM.me, t + SIMT.A); else if (t < T.why) v = -1; else if (t < T.ahead) v = SIM.vel(SIM.me, t + SIMT.C); else if (t < T.tw) v = SIM.vel(SIM.me, t + SIMT.E); else if (t < T.card) v = SIM.vel(SIM.me2, t + SIMT.F); else v = -1;
+  SPEED.push(Math.round(v)); }
+window.timeline = () => ({ dur: T.end, speed: SPEED, events: EV.map(([n, t, x]) => ({ name: n, t: Math.max(0, t), x })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.study) shotA(t); else if (t < T.why) shotB(t); else if (t < T.ahead) shotCD(t); else if (t < T.tw) shotE(t); else if (t < T.card) shotF(t);
+  card(t);
+  if (!MUET && t < T.card) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
