@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · Accents A1-A6 du règlement décidés par h (12:41) après les Reels machine à laver / mouton diesel : spectateur héros, ≥ 3 maillons, « c'est pour ça que… » vécu, chiffre vivant, accroche paradoxe ; durée inchangée. `editorial/reglement.md` (section + gabarit du pitch), contrôle qualité `film-canvas` point 9, `cerveau-editorial`, leçons actives.
 - 16/11 · Essuie-glaces (en_ep54_frozenwipers) : feu vert de h 12:37 (« top publie! »), statut video_validee, publication immédiate, exports sur tmp/export-en_ep54_frozenwipers.
 - 16/11 · Analyse de deux Reels « mécanisme » longs envoyés par h (machine à laver @brainsnack.sience 770 k, mouton diesel @abiodun_studio 19 M) : `recherche/reels_mecanisme_longs_2026-11-16/` (minutage, règles contredites, comparaison pince/garage/essuie-glaces, transposable ou non) ; hypothèse « H-chaîne » dans #121 ; aucune règle changée.
 - 16/11 · Essuie-glaces v2 (retours de h) : casse en gros plan (flèche d'effort, caoutchouc étiré puis arraché, éclats de glace) ; ouverture racontée (voiture qu'on démarre, patte vers la commande, clic, la caméra fonce sur la lame) ; son recalé (démarreur) ; exports refaits.
