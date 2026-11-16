@@ -19,7 +19,7 @@ segs = [(max(0, a - 0.04), min(dur, b + 0.04)) for a, b in segs]
 SEG = [("hook","Do you really need to clear the snow off your roof?",0),("driveway","It started in your driveway.",0.3),
  ("did","You did the windshield.",0.3),("stays","The roof stays.",0.15),
  ("red1","First red light.",0.45),("moves","It moves.",0.45),("red2","Second.",0.4),("more","More.",0.4),
- ("red3","Third.",0.45),("why","That's why roof snow lands on your windshield the moment you brake.",1.15),
+ ("red3","Third.",0.45),("why","That's why roof snow lands on your windshield the moment you brake.",1.6),
  ("blind","Blind, mid-intersection.",0.22),("highway","And on the highway, it doesn't blow off in flakes.",0.4),
  ("chunks","It flies off in chunks.",0.2),("onto","Onto the car behind you.",0.12),
  ("roof1","Roof first.",0.42),("glass","Then the glass.",0.2),

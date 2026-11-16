@@ -1,6 +1,6 @@
 # Contrôle · Reel « Do you really need to clear the snow off your roof? » (en_ep58_roofsnow) · 16/11/2026
 
-Film : `film.html` (v1, 37,2 s, 30 i/s) · voix `voix/voix_montee.wav` (Kore « conteur », 92 mots, pauses resserrées, **×1,15**, décalée de 0,3 s ; texte vérifié par 3 transcriptions Gemini : Kore a dit « up to a thousand-dollar fine » au lieu de « a thousand dollars », gardé car exact) ·
+Film : `film.html` (v3, 37,6 s, 30 i/s) · voix `voix/voix_montee.wav` (Kore « conteur », 92 mots, pauses resserrées, **×1,15**, décalée de 0,3 s ; texte vérifié par 3 transcriptions Gemini : Kore a dit « up to a thousand-dollar fine » au lieu de « a thousand dollars », gardé car exact) ·
 son `son.py` (timeline.json) · exports `/mnt/project-files/videos/neige_toit/final/NeigeToit_{Instagram,YouTube_60fps,TikTok,Snapchat}.mp4`.
 Pitch accepté par h le 16/11 18:14 UTC (`/mnt/project-files/pitchs/2026-11-16_neige_toit.md`, ouverture O3, voix v2, son v2). Variable par rapport à la pince : la structure (S1 ironie dramatique, sans compteur). 2e Reel A7-A9.
 
@@ -44,6 +44,17 @@ Pitch accepté par h le 16/11 18:14 UTC (`/mnt/project-files/pitchs/2026-11-16_n
 
 ## Écarts assumés
 - Pas de juges flat2d (scène Canvas hors moteur). Pas de phrase d'envoi (A9 la remplace).
-- 37,2 s, plus long que le lavage (31,8 s) : la voix v2 du pitch fait 92 mots ; Kore à ×1,15, la limite fixée par h.
+- 37,6 s (37,2 s avant la reprise de l'impact), plus long que le lavage (31,8 s) : la voix v2 du pitch fait 92 mots ; Kore à ×1,15, la limite fixée par h.
 - 8 plans au lieu d'un plan unique : l'histoire est un trajet (autoroute → allée → ville → carrefour → autoroute → allée) ; la plaque est le repère commun, l'autoroute revient dans le même cadre.
 - La plaque en vol est une boîte 3D simple à bords duveteux : elle se lit comme un bloc de neige (lecture aveugle), pas comme une vraie avalanche.
+
+## Reprise de l'impact du carrefour (v3, 16/11 ~20:20 Bruxelles)
+
+Retour de h sur la v1 : « l'impact est nul à 12 secondes », « c'est plat ! ». Mesures de l'autre fil sur la v2 : choc −1,3 dB sous la voix, mot « why » 0,24 s après le choc.
+
+- Voix : écart avant « That's why… » passé de 1,15 à 1,6 s (`voix/montage.py`), toute la suite décalée de +0,4 s ; le plan D commence 0,15 s avant la fin de « Third. ».
+- Image (`tools/impact_canvas.js`, palier « gros ») : gel de 0,12 s sur l'image du contact, secousse de tout le cadre (trauma 0,8, 30 px, rotation 0,025 rad, léger zoom pour ne pas montrer les bords), caisse qui s'enfonce de 42 px puis remonte en dépassant, éclat blanc de 2 images, chute de la plaque en 0,17 s qui accélère, 50 blocs plus gros.
+- Son (`son.py`) : choc regroupé (chute de sable, couche grave 70 → 42 Hz, bois, craquement) puis saturé ensemble pour qu'il reste dense après le limiteur ; retombée en 0,1 s puis tassement.
+- Mesuré sur l'export Instagram (`tools/mesure_impact.py … 12.233 --mot 13.133`) : choc **+9,0 dB** sur la voix (cible ≥ +3) ; **+6,3 dB** en haut-parleur de téléphone simulé (deux passe-haut 400 Hz) ; creux avant 32 dB ; grave 76 % ; **0,93 s sans mot** après le choc ; mouvement 130 × la médiane ; 1 image figée (le gel). −14,3 LUFS, crête −1,1 dB.
+- Planche 10 i/s de 11,6 à 12,8 s : `/mnt/project-files/videos/neige_toit/avalanche_v3_10ips.png`.
+- **Non vérifié** : à l'oreille (la saturation peut sonner sale, h tranche) ; fluidité en lecture continue.

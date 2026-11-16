@@ -31,7 +31,7 @@ Créée avant publication (16/11/2026 ~19:50 Paris). Statuts : fait / observatio
 - Ce qui pourrait le faire échouer : la plaque en 3D simple peut se lire comme un panneau au lieu d'un bloc de neige ; la montée de la plaque par étapes est une mise en scène (AAA dit seulement qu'elle glisse au freinage) ; le spectateur hors des États enneigés.
 
 ## Publication
-Feu vert de h : 16/11 20:00 Bruxelles « ok go » · publish_at 2026-11-17T17:00:00Z (18:00 Bruxelles, 12:00 New York), 1er Reel du 17/11. Jalons IG : H+3 21:00, H+24 18/11 18:00, H+72 20/11 18:00 Bruxelles (à recaler sur l'heure IG réelle).
+« ok go » de h 16/11 20:00 Bruxelles sur la v1, retiré par sa critique de l'impact (« c'est plat ! ») ; v3 (37,6 s, impact refait) livrée ~20:25 Bruxelles, attend son feu vert. Créneau proposé : 17/11 18:00 Bruxelles (12:00 New York).
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | Perte 3-12 s | Partages ‰ | Commentaires | Source |

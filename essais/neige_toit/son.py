@@ -47,6 +47,10 @@ def poser_boucle(piste, x, a0, a1, gdb, lo=None, hi=None, fi=0.3, fo=0.3):
     i = int(a0 * SR); piste[i:i + n] += seg[:len(piste) - i] * (db(gdb) * env[:len(piste) - i])[:, None]
 
 
+TAU_ = 2 * np.pi
+IMP = [float(v) for v in os.environ.get('IMP', '-3 -12 -6 -6 4').split()]   # gains thud, grave, bois, craquement (dB) ; saturation
+
+
 def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else "mix.wav"
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
@@ -86,9 +90,23 @@ def main():
         poser(fx, tock(140, 0.18), e(n) - 0.02, 0, None, -24)            # la caisse qui plonge
     # 6. carrefour : silence, « whump » lourd et étouffé, essuie-glaces qui forcent ; la voiture qui croise klaxonne
     thud = norm(lire(f"{Q}/chute_sable.wav")); wood = norm(lire(f"{Q}/choc_bois.wav"))
-    poser(fx, bande(thud, 30, 2200), whump, 0, None, -6, fi=0.002, fo=0.2, vitesse=0.8)
-    poser(fx, bande(wood, 30, 260), whump + 0.01, 0, None, -12, fi=0.002, fo=0.1)
-    poser(fx, bande(crunch, 100, 4000), whump + 0.05, 1.0, 1.5, -18, fi=0.01, fo=0.2, vitesse=0.7)
+    # menace dans le silence : deux petits craquements de la lèvre, la masse qui part (souffle court)
+    poser(fx, bande(crunch, 300, 7000), e("slip1"), 1.05, 1.22, -21, fi=0.003, fo=0.05)
+    poser(fx, bande(crunch, 250, 7000), e("slip2"), 1.10, 1.30, -19, fi=0.003, fo=0.05, vitesse=0.9)
+    poser(fx, whoosh(0.14, 400, 6000, seed=11), e("drop"), 0, None, -17, fi=0.01, fo=0.01)
+    # le choc : couches regroupées puis saturées ensemble, pour un son dense (faible facteur de crête) qui passe au-dessus de la voix
+    # malgré le limiteur final et qui garde du corps au-dessus de 400 Hz (haut-parleur de téléphone)
+    imp = np.zeros((N, 2))
+    poser(imp, bande(thud, 30, 2200), whump, 0, None, IMP[0], fi=0.002, fo=0.2, vitesse=0.8)
+    ts_ = np.arange(int(0.55 * SR)) / SR; sub = np.sin(TAU_ * np.cumsum(70 - 28 * (1 - np.exp(-ts_ * 6))) / SR) * np.exp(-ts_ * 7) * np.minimum(1, ts_ / 0.003)
+    poser(imp, np.stack([sub, sub], 1), whump, 0, None, IMP[1], fi=0.001, fo=0.1)   # couche grave sous 120 Hz (70 → 42 Hz) : le poids de la plaque
+    poser(imp, bande(wood, 60, 1800), whump + 0.01, 0, None, IMP[2], fi=0.002, fo=0.1)
+    poser(imp, bande(crunch, 150, 5000), whump + 0.01, 1.0, 1.5, IMP[3], fi=0.01, fo=0.2, vitesse=0.7)
+    pk = np.abs(imp).max() or 1; imp = np.tanh(IMP[4] * imp / pk) / np.tanh(IMP[4]) * pk
+    ui = T - whump; imp *= np.where(ui < 0.1, 1.0, np.exp(-np.clip(ui - 0.1, 0, None) * 7))[:, None]   # le coup d'abord, puis la masse se tasse
+    fx += imp
+    poser(fx, whoosh(1.3, 1500, 10000, seed=12) * np.linspace(1, 0, int(1.3 * SR))[:, None] ** 2, whump + 0.02, 0, None, -19, fi=0.003, fo=0.2)   # poudre qui retombe
+    for k in range(6): poser(fx, bande(crunch, 200, 6000), whump + 0.35 + k * 0.11, 1.0 + 0.07 * k, 1.07 + 0.07 * k, -27 - k, fi=0.003, fo=0.03)   # blocs qui retombent sur le capot
     rub = norm(lire(f"{S}/essuie_glaces/src/1009.wav"))
     w0 = e("wipers"); per = np.pi / 1.6
     for k in range(int((E - w0) / per) + 1): poser(fx, bande(rub, 300, 6000), w0 + k * per, 0, 0.5, -15, fi=0.02, fo=0.1, vitesse=0.95 + 0.05 * (k % 2))
