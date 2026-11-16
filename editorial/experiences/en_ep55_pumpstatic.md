@@ -28,7 +28,7 @@ Sélection : `editorial/selection/2026-11-16_statique_pompe.md`. Dossier : `essa
 - n = 1 ; publier seul dans son créneau ; comparer à la pédale, aux essuie-glaces et à la neige au même âge.
 
 ## Publication
-Feu vert de h : 16/11 13:50 Bruxelles « top publie » · publish_at 2026-11-16T12:58:00Z (13:58 Bruxelles) · 2e Reel de la journée NY (essuie-glaces 1 h 15 avant : comparer les deux au même âge en tenant compte de ce voisinage)
+Feu vert de h : 16/11 13:50 Bruxelles « top publie » · publish_at 2026-11-16T12:58:00Z (13:58 Bruxelles) · 2e Reel de la journée NY (essuie-glaces 1 h 15 avant : comparer les deux au même âge en tenant compte de ce voisinage) · FB publié 12:52Z (13:52 Bruxelles), id 1490462489643764 · IG publié 12:54Z (13:54 Bruxelles), id 17960749269266648 (1 h 11 après les essuie-glaces). Jalons : H+3 15:54Z, H+24 17/11 12:54Z, H+72 19/11 12:54Z
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
