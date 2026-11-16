@@ -23,3 +23,10 @@ son `son.py` (timeline.json) · exports `/mnt/project-files/videos/neige/final/N
 - Pas de juges flat2d (scène Canvas hors moteur). Pas de phrase d'envoi (le blueprint finit sur le carton et le rebouclage).
 - Trois « …right? » de suite évités : ouverture par contradiction (« gives you less power »).
 - Claude n'entend pas : l'oreille de h tranche sur le moteur de synthèse, le silence, le clic et le double bip.
+
+## v1.1 (16/11 ~01:30, retours de h 01:19)
+- 0 s : tableau de bord réduit (×0,8) et remonté sous le bandeau : la roue dans la congère se voit dessous dès la première image (la lecture aveugle le trouvait « abstrait »).
+- 6,0-16,5 s : tableau de bord masqué pendant la coupe du moyeu ; « WHEEL SENSOR » et le mini-châssis ne sont plus recouverts (étiquette déplacée sous le capteur, titre du châssis au-dessus des roues).
+- Carton final : les deux encadrés sur fond opaque #090D16.
+- « ENGINE CUT » → « POWER CUT » (collé à la voix « cuts your power »).
+- Voix et mixage inchangés.

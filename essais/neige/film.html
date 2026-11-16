@@ -133,7 +133,7 @@ function hubCut(t, ca) {
   g.fillStyle = `rgba(255,107,26,${pulse * ca})`; g.beginPath(); g.arc(50, 0, 7, 0, TAU); g.fill();
   for (let k = 0; k < 3; k++) { g.strokeStyle = `rgba(255,107,26,${(0.7 - 0.2 * k) * pulse})`; g.lineWidth = 2.2; g.beginPath(); g.arc(50, 0, 12 + 7 * k, -0.8, 0.8); g.stroke(); }
   g.restore();
-  if (!MUET) { const la = ss(T.ring0 + 0.4, T.ring0 + 0.7, t) * (1 - ss(T.cal - 0.2, T.cal, t)); tag('WHEEL SENSOR', 62, -62, la, '#F59E0B', 9); }
+  if (!MUET) { const la = ss(T.ring0 + 0.4, T.ring0 + 0.7, t) * (1 - ss(T.cal - 0.2, T.cal, t)); tag('WHEEL SENSOR', 62, -36, la, '#F59E0B', 9); }
   // l'étrier (orange) : vient mordre le disque par le haut à T.cal ; traits de friction (petites étincelles)
   const cl0 = sm(T.cal, T.cal + 0.25, t) * (1 - sm(T.out0 - 0.3, T.out0, t)), gap = 34 * (1 - cl0);
   g.save(); g.translate(0, -112);
@@ -146,7 +146,7 @@ function hubCut(t, ca) {
   const pw = power(t), cutA = sm(T.cut, T.cut + 0.3, t) * (1 - sm(T.out0 - 0.3, T.out0, t));
   for (let k = 0; k < 4; k++) { const u = ((t * 1.6 + k / 4) % 1), x = -125 + 85 * u, a = (1 - cutA) * (0.25 + 0.75 * pw) * (x < -70 || cutA < 0.5 ? 1 : 0);
     if (a < 0.02) continue; g.fillStyle = `rgba(125,211,252,${a})`; g.beginPath(); g.moveTo(x, -10); g.lineTo(x + 22, 0); g.lineTo(x, 10); g.closePath(); g.fill(); }
-  if (cutA > 0.01) { g.save(); g.globalAlpha = cutA; g.strokeStyle = OR; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(-70, -28); g.lineTo(-70, 28); g.stroke(); g.beginPath(); g.moveTo(-88, -18); g.lineTo(-52, 18); g.moveTo(-52, -18); g.lineTo(-88, 18); g.stroke(); g.restore(); if (!MUET) tag('ENGINE CUT', -62, -46, cutA, OR, 11); }
+  if (cutA > 0.01) { g.save(); g.globalAlpha = cutA; g.strokeStyle = OR; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(-70, -28); g.lineTo(-70, 28); g.stroke(); g.beginPath(); g.moveTo(-88, -18); g.lineTo(-52, 18); g.moveTo(-52, -18); g.lineTo(-88, 18); g.stroke(); g.restore(); if (!MUET) tag('POWER CUT', -62, -46, cutA, OR, 11); }
   g.restore();
 }
 function tag(s, x, y, a, col, size) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.font = `900 ${size}px Inter, Arial, sans-serif`; const w = g.measureText(s).width + 16; rr(x - w / 2, y - size * 0.75, w, size * 1.5, 5, 'rgba(9,13,22,0.9)'); g.strokeStyle = col; g.lineWidth = 1.5; g.beginPath(); g.roundRect(x - w / 2, y - size * 0.75, w, size * 1.5, 5); g.stroke(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y + 1); g.restore(); }
@@ -196,7 +196,7 @@ function dash(t, X, Y, S, A) {   // tableau de bord noir mat : compte-tours (aig
 }
 function dashPlacement(t) {   // plein cadre (0-1 s) → médaillon en haut à droite (3,8 s) ; dézoom continu
   const u = sm(T.dash1, T.dash2, t), v = sm(T.sil, T.man0 + 0.3, t);
-  return [lerp(lerp(540, 760, u), 820, v), lerp(lerp(1040, 600, u), 1050, v), lerp(1.08, 0.5, u)];
+  return [lerp(lerp(540, 760, u), 820, v), lerp(lerp(690, 600, u), 1050, v), lerp(0.8, 0.5, u)];
 }
 // badge bouclier « ? » (l'équivalent du ✓? de la pince), sur le voyant du médaillon
 function shieldBadge(t) {
@@ -210,14 +210,14 @@ function shieldBadge(t) {
 function chassis(t) {
   const a = ss(T.chas0, T.chas0 + 0.3, t) * (1 - ss(T.cal - 0.2, T.cal, t)); if (a < 0.01) return;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 330);
-  shadow(30, 'rgba(0,0,0,0.5)', 0, 10); rr(-330, -150, 660, 300, 30, 'rgba(9,13,22,0.92)'); noShadow();
+  shadow(30, 'rgba(0,0,0,0.5)', 0, 10); rr(-330, -200, 660, 350, 30, 'rgba(9,13,22,0.92)'); noShadow();
   g.fillStyle = '#334155'; g.beginPath(); g.roundRect(-150, -95, 300, 190, 40); g.fill(); g.fillStyle = '#1E293B'; g.beginPath(); g.roundRect(-60, -70, 120, 140, 18); g.fill();   // caisse vue de dessus, roulant vers la droite
   g.fillStyle = '#475569'; g.beginPath(); g.moveTo(150, -40); g.lineTo(175, 0); g.lineTo(150, 40); g.fill();
   const W = [[110, -110, true], [110, 110, false], [-110, -110, false], [-110, 110, false]];
   W.forEach(([x, y, spin], i) => { const c = spin ? OR : ICE; g.save(); g.translate(x, y); if (spin) g.rotate(wheelRot(t) * 0.5);
     rr(-24, -40, 48, 80, 10, c); g.fillStyle = 'rgba(0,0,0,0.35)'; for (let k = -3; k <= 3; k++) g.fillRect(-24, k * 18 - 3, 48, 6); g.restore();
     if (!MUET) { g.fillStyle = c; g.font = '900 24px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(spin ? 'SPINNING' : '0 mph', x + (x > 0 ? 100 : -95), y + (spin ? 4 : 0)); if (spin) { g.font = '900 22px Inter, Arial'; g.fillText('↻ ↻ ↻', x + 100, y + 32); } } });
-  if (!MUET) { g.fillStyle = '#CBD5E1'; g.font = '900 26px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WHAT THE COMPUTER SEES', 0, -128); }
+  if (!MUET) { g.fillStyle = '#CBD5E1'; g.font = '900 26px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WHAT THE COMPUTER SEES', 0, -172); }
   g.restore();
 }
 // bulle de pensée au-dessus du calculateur : voiture qui dérape sur du verglas
@@ -283,10 +283,10 @@ function button(t) {   // le bouton physique TRAC OFF (icône + OFF), la moufle 
 function finalCard(t) {
   const a = ss(T.card, T.card + 0.3, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * sm(T.card, T.card + 0.45, t);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 560); g.scale(sc, sc);
-  shadow(30, 'rgba(0,0,0,0.5)', 0, 14); rr(-480, -170, 960, 150, 30, 'rgba(9,13,22,0.95)'); noShadow(); g.strokeStyle = OR; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, -170, 960, 150, 30); g.stroke();
+  shadow(30, 'rgba(0,0,0,0.5)', 0, 14); rr(-480, -170, 960, 150, 30, DASH); noShadow(); g.strokeStyle = OR; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, -170, 960, 150, 30); g.stroke();
   txt('STUCK IN SNOW:', 0, -125, 44, CREAM, 1, 900); txt('TRACTION OFF', 0, -65, 58, OR, 1, 900);
   const b = ss(T.card + 0.35, T.card + 0.6, t); g.globalAlpha = a * b;
-  shadow(30, 'rgba(0,0,0,0.5)', 0, 14); rr(-480, 10, 960, 150, 30, 'rgba(9,13,22,0.95)'); noShadow(); g.strokeStyle = GREEN; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, 10, 960, 150, 30); g.stroke();
+  shadow(30, 'rgba(0,0,0,0.5)', 0, 14); rr(-480, 10, 960, 150, 30, DASH); noShadow(); g.strokeStyle = GREEN; g.lineWidth = 8; g.beginPath(); g.roundRect(-480, 10, 960, 150, 30); g.stroke();
   txt('BACK MOVING:', 0, 55, 44, CREAM, 1, 900); txt('TURN IT BACK ON ✓', 0, 115, 58, GREEN, 1, 900);
   g.restore();
 }
@@ -328,7 +328,7 @@ function draw(t) {
   hubCut(t, ca);
   g.restore();
   vignette();
-  const dA = 1 - ss(T.z1 - 0.6, T.z1, t) * (1 - ss(T.btn0 - 0.4, T.btn0, t)) * 0;        // le médaillon reste visible tout le film (voyant → TRAC OFF → TRAC ON)
+  const dA = 1 - ss(5.7, 6.0, t) * (1 - ss(16.3, 16.6, t));        // le médaillon reste visible tout le film (voyant → TRAC OFF → TRAC ON)
   const [X, Y, S] = dashPlacement(t); dash(t, X, Y, S, dA * (1 - 0.0));
   shieldBadge(t); chassis(t); bubble(t); raccoonCameo(t); manual(t); button(t); banner(t); finalCard(t);
   if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
