@@ -22,6 +22,7 @@ jamais dans git ni dans le chat. Le profil Upload-Post utilisé est celui où la
 import argparse, glob, json, os, sys, time, uuid
 import urllib.error, urllib.request
 import verrou  # tools/verrou.py : un seul publieur (Mac ou GitHub Actions) par épisode
+import youtube_api  # notre API YouTube : prend le relais d'Upload-Post une fois l'audit Google validé (éteinte par défaut)
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -71,9 +72,56 @@ def load(ep, f):
 def save_statut(ep, s):
     json.dump(s, open(os.path.join(ep, "statut.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
+def commentaire_api(ep, s, pub, eid, deja_public=False):
+    """Envoi par notre API et programmé : la question part en 1er commentaire une fois la vidéo publique
+    (impossible avant, sur une vidéo privée). Une tournée de 15 à 30 min après le créneau s'en charge."""
+    if not (s.get("youtube_api") and s.get("youtube_id") and pub.get("commentaire") and not s.get("youtube_commentaire")):
+        return
+    if not deja_public and datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00")) > datetime.now(timezone.utc):
+        return
+    v = verrou.prendre(ep, s, "commentaire")   # le Mac et GitHub Actions ne le postent pas tous les deux
+    if v:
+        print(f"{eid} : 1er commentaire YouTube, rien posté, {v}.")
+        return
+    try:
+        youtube_api.commenter(s["youtube_id"], pub["commentaire"])
+    except youtube_api.Erreur as e:
+        verrou.liberer(verrou.cle(ep), "commentaire")
+        print(f"{eid} : 1er commentaire YouTube pas posté ({e}), réessai à la tournée suivante")
+        return
+    s["youtube_commentaire"] = pub["commentaire"]
+    save_statut(ep, s)
+    verrou.fait(ep, "commentaire", {"youtube_commentaire": pub["commentaire"]})
+    print(f"{eid} : 1er commentaire YouTube posté")
+
+def publier_api(ep, s, pub, eid, video, quand, programme):
+    """Même travail qu'Upload-Post, par notre API (appelé après verrou.prendre)."""
+    cfg = json.load(open(os.path.join(ROOT, "config", "publication.json"), encoding="utf-8"))["youtube"]
+    maintenant = datetime.now(timezone.utc)
+    print(f"{eid} : envoi de {os.path.basename(video)} vers YouTube (notre API)…", flush=True)
+    try:
+        vid, alerte = youtube_api.envoyer(video, pub["youtube"], cfg, quand if programme else None)
+    except youtube_api.Erreur as e:
+        verrou.liberer(verrou.cle(ep), "youtube")   # rien n'est parti : l'épisode reste à envoyer
+        sys.exit(f"{eid} : {e}")
+    etat = f"programmé {quand.isoformat(timespec='minutes')}" if programme else f"publié {maintenant.isoformat(timespec='minutes')}"
+    s.setdefault("plateformes", {})["youtube"] = etat
+    s.update(youtube_id=vid, youtube_url=f"https://youtube.com/shorts/{vid}", youtube_api=True)
+    if alerte:
+        s["youtube_alerte"] = alerte
+    save_statut(ep, s)
+    verrou.fait(ep, "youtube", {"youtube_id": vid, "youtube_url": s["youtube_url"], "youtube_api": True,
+                                "plateformes": {"youtube": etat}})
+    print(f"{eid} : YouTube {etat} → {s['youtube_url']}")
+    if alerte:
+        print(f"{eid} : ALERTE {alerte}. Passer la vidéo en public dans Studio et éteindre l'API (youtube_api.py).")
+    if not programme and not alerte:   # publiée tout de suite : la question part sans attendre le créneau
+        commentaire_api(ep, s, pub, eid, deja_public=True)
+
 def publier(ep, rattrapage, video=None):
     s, pub = load(ep, "statut.json"), load(ep, "publication.json")
     eid = os.path.basename(os.path.abspath(ep))
+    commentaire_api(ep, s, pub, eid)
     raison = ("déjà envoyé (youtube_url ou youtube_request dans statut.json)" if s.get("youtube_url") or s.get("youtube_request") else
               f"étape « {s['etape']} », vidéo pas encore validée" if s["etape"] not in ETAPES_VALIDEES else
               "pas de publish_at dans statut.json" if not s.get("publish_at") else None)
@@ -88,12 +136,15 @@ def publier(ep, rattrapage, video=None):
     video = video or next(iter(sorted(glob.glob(os.path.join(ROOT, "exports", eid, "*YouTube*.mp4")))), None)
     if not video or not os.path.exists(video):
         sys.exit(f"{eid} : pas d'export YouTube dans exports/{eid}/ (ou passer --video)")
-    user, _ = profil_youtube()
+    api = youtube_api.actif()
+    user = None if api else profil_youtube()[0]
     programme = not rattrapage and quand - maintenant > timedelta(minutes=10)
     v = verrou.prendre(ep, s, "youtube")
     if v:
         print(f"{eid} : YouTube, rien envoyé, {v}.")
         return
+    if api:
+        return publier_api(ep, s, pub, eid, video, quand, programme)
     yt, rid = pub["youtube"], f"{eid}-{uuid.uuid4().hex[:8]}"
     champs = [("user", user), ("platform[]", "youtube"), ("title", yt["title"]), ("description", yt["description"]),
               ("privacyStatus", "public"), ("categoryId", "2"), ("containsSyntheticMedia", "true"),
