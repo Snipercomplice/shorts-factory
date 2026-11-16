@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · File voisine (en_ep56_nextlane) : feu vert de h 15:57 (« publie »), compte actuel, statut video_validee, publication 2026-11-16T15:06:00Z, exports sur tmp/export-en_ep56_nextlane.
 - 16/11 · Créneaux ratés abandonnés par h : ep03 (Instagram, Facebook) et ep05 (Instagram) marqués « abandonné par h le 16/11 » dans plateformes ; instagram_publish.py et facebook_publish.py sautent une plateforme abandonnée (plus d'alerte à chaque tournée). @TinyWhyLab retiré du radar (chaîne introuvable).
 - 16/11 · `maj_descriptions.py` passe par `youtube_api.py` (sans dépendance) pour YouTube : depuis la création du jeton, la tournée échouait (« No module named 'google' ») et les descriptions des ép. 9 à 18 n'étaient pas mises à jour. Pas besoin de l'audit (nos propres vidéos).
 - 16/11 · Panneau vue d'ensemble 0.2.0 : stats des derniers Reels (mesures/stats_reels.csv au lieu de production/suivi_shorts.csv, figé depuis 4 semaines), épisodes en_hn et fr_ep, abonnés IG/FB avec écart sur 24 h, santé de la tournée du Mac et alertes « À surveiller » ; épisodes retirés ou refusés masqués.
