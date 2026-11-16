@@ -1,5 +1,9 @@
 # Contrôle · Reel « la pédale de frein dure » (en_ep53_hardpedal) · 16/11/2026
 
+## v2 (16/11 02:45, retour de h 02:34 : « la femme parle un peu trop vite »)
+- Voix ×1,12 au lieu de ×1,253 (même prise, mêmes pauses : `voix/montage.py 28.645`) ; tout le film ralenti du même rapport (`KT` dans film.html), donc calage voix / image / sous-titres / sons inchangé. Durée 30,9 s.
+- Mesures v2 : −14,0 LUFS, crête −2,9 → −3,4 dBFS ; image figée seulement sur le carton final (30,03-30,83 s) ; bruitages vs voix : pshh −6,3, butée −2,5, ralenti −18,1 dB. Les temps ci-dessous sont ceux de la v1 (× 1,119 pour la v2).
+
 Film : `film.html` (27,6 s, 30 i/s, **un seul plan, aucune coupe**) · voix `voix/voix_montee.wav` (Kore « conteur », 83 mots, pauses resserrées, ×1,253, décalée de 0,45 s) ·
 son `son.py` (timeline.json) · exports `/mnt/project-files/videos/pedale_dure/final/PedaleDure_{Instagram,YouTube_60fps,TikTok,Snapchat}.mp4`.
 

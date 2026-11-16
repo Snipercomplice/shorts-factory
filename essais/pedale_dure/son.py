@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bande-son du Reel « la pédale de frein dure » (film.html, 27,6 s). Instants = timeline.json exportée par la scène.
+"""Bande-son du Reel « la pédale de frein dure » (film.html, 30,9 s depuis la v2). Instants = timeline.json exportée par la scène.
 Consignes de h (16/11) : « pshh » pneumatique satisfaisant au premier appui (0 s) ; sur « turns to stone », le dernier appui fait une butée
 sourde, métallique et lourde (« thud ») : on doit entendre que la pédale est devenue du béton. Sons réels texturés, rien d'enfantin.
 Souffles pneumatiques : synthèse numpy (bruit filtré, attaque 4 ms, filtre qui se referme : l'air qui passe la valve), puisque Mixkit
@@ -15,7 +15,8 @@ from son_canvas import *
 
 S = "/mnt/project-files/son"; P2 = f"{S}/pack_v2/norm"; H = os.path.dirname(os.path.abspath(__file__))
 EV = evenements(f"{H}/timeline.json"); e = lambda k, i=0: EV[k][i]
-DUR = 27.6; N = int(SR * DUR); T = np.arange(N) / SR; VOIX_DECALAGE = 0.45
+import json as _j; DUR = _j.load(open(f"{H}/timeline.json"))["dur"]; N = int(SR * DUR); T = np.arange(N) / SR
+VOIX_DECALAGE = 0.45 * 1.253 / 1.12   # v2 : voix ×1,12, film ralenti du même rapport (film.html, KT)
 rng = np.random.default_rng(17)
 
 
