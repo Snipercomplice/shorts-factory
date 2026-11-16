@@ -30,7 +30,7 @@ Créée avant publication (16/11/2026 ~17:50 Paris). Statuts : fait / observatio
 - Ce qui pourrait le faire échouer : plan du thermomètre long (7,3-13,6 s) ; dessous de caisse sombre (13,8-22 s) ; le spectateur des États sans sel ne se sent pas concerné.
 
 ## Publication
-Feu vert de h : 16/11 17:59 Bruxelles « hmmmm publie » · puis « non maintenant » 17:00Z → publish_at 2026-11-16T17:05:00Z (18:05 Bruxelles, 12:05 New York) · **5e Reel du 16/11** (plafond 3 dépassé, choix de h) : à comparer avec prudence (même jour que pédale, essuie-glaces, statique, file voisine).
+Feu vert de h : 16/11 17:59 Bruxelles « hmmmm publie » · puis « non maintenant » 17:00Z → publish_at 2026-11-16T17:28:00Z (18:28 Bruxelles, 12:28 New York ; 1er passage 17:02Z sans exports) · **5e Reel du 16/11** (plafond 3 dépassé, choix de h) : à comparer avec prudence (même jour que pédale, essuie-glaces, statique, file voisine).
 
 ## Stats
 Unités : % regardé et partages ‰ = API (`mesures/stats_reels.csv`, par vue) ; abandon = panneau IG (par compte touché).
