@@ -10,8 +10,9 @@ Depuis le 16/11, lancé surtout par GitHub Actions (.github/workflows/stats.yml 
 après chaque tournée de publication), car le Mac n'a plus rien relevé du 14/11 19:37 au 16/11. La tournée du Mac le lance
 encore : le premier passage de l'heure relève, l'autre sort (relevé < 55 min dans le CSV de main).
 mesures/bilans_reels.md : pour chaque Reel, le relevé Instagram le plus proche de H+3 (2,5-4,5 h), H+24 (20-30 h) et
-H+72 (64-84 h), « — » si aucun relevé dans la fenêtre. L'API ne donne PAS la courbe de rétention ni le taux de balayage
-à 3 s : ces deux mesures restent à lire dans l'appli (Insights du Reel).
+H+72 (64-84 h), « — » si aucun relevé dans la fenêtre, avec le taux de balayage à 3 s (reels_skip_rate, relevé dans
+mesures/accroche_ig.csv depuis le 2/11) le plus proche du même âge. L'API ne donne PAS la courbe de rétention seconde par
+seconde : elle reste à lire dans l'appli (Insights du Reel), procédure dans recherche/algorithme_instagram_2026-11-16.md.
 
 Écrit une ligne par épisode et par plateforme dans mesures/stats_reels.csv (poussé sur main par la tournée) :
 heure du relevé, heures depuis la sortie, vues, portée, durée moyenne regardée, partages, enregistrements, j'aime,
@@ -217,6 +218,17 @@ def ecrire_bilans():
             except ValueError:
                 continue
             par_ep.setdefault(r["episode"], []).append(r)
+    skips = {}   # balayage 3 s (accroche_ig.csv) : [(âge h, %)] par épisode
+    if os.path.exists(SKIP_CSV):
+        with open(SKIP_CSV, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                try:
+                    skips.setdefault(r["episode"], []).append((float(r["heures"]), float(r["valeur"])))
+                except (KeyError, ValueError):
+                    continue
+    def balayage(eid, h):
+        proches = [x for x in skips.get(eid, []) if abs(x[0] - h) <= 1.5]
+        return f" · balayage 3 s {min(proches, key=lambda x: abs(x[0] - h))[1]:.0f} %" if proches else ""
     def n(x):
         try:
             return float(x)
@@ -229,12 +241,14 @@ def ecrire_bilans():
         pm = lambda v: f"{1000 * v / port:.1f}" if port and v is not None else "?"
         return (f"{int(n(r['vues']) or 0):,} v · {int(port or 0):,} t · {r['duree_moy_s'] or '?'} s · "
                 f"{int(part or 0)} part. ({pm(part)} ‰) · {int(enr or 0)} enr. ({pm(enr)} ‰) · "
-                f"{r['likes'] or 0} ♥ · {r['commentaires'] or 0} com. *(H+{r['_h']:.1f})*").replace(",", " ")
+                f"{r['likes'] or 0} ♥ · {r['commentaires'] or 0} com.{balayage(r['episode'], r['_h'])} "
+                f"*(H+{r['_h']:.1f})*").replace(",", " ")
     lignes = ["# Bilans Instagram H+3 / H+24 / H+72 (généré par tools/stats_reels.py, ne pas éditer)", "",
               f"Mis à jour {datetime.now(timezone.utc).isoformat(timespec='minutes')}. Relevé le plus proche de chaque "
               "jalon dans sa fenêtre (H+3 : 2,5-4,5 h ; H+24 : 20-30 h ; H+72 : 64-84 h), « — » = aucun relevé dans la "
               "fenêtre. Âge compté depuis l'heure IG réelle. v = vues, t = touchés (portée), s = durée moyenne regardée, "
-              "‰ = pour mille touchés. Pas de courbe de rétention ni de balayage à 3 s dans l'API : à lire dans l'appli. "
+              "‰ = pour mille touchés, balayage 3 s = part des vues quittées dans les 3 premières secondes (API reels_skip_rate, "
+              "plus bas = meilleure accroche). Pas de courbe de rétention seconde par seconde dans l'API : à lire dans l'appli. "
               "Dernier relevé = valeur cumulée au moment indiqué (rattrapage du 16/11 : un seul relevé, à l'âge réel).", "",
               "| Reel | " + " | ".join(j[0] for j in JALONS) + " | dernier relevé |", "|---|---|---|---|---|"]
     def cle(item):   # heure de sortie estimée = relevé − âge

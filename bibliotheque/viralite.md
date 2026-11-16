@@ -4,6 +4,7 @@ Pourquoi une vidéo est regardée jusqu'au bout et partagée. [← index](INDEX.
 
 | Document | Contenu |
 |---|---|
+| [Comment Instagram pousse un Reel (16/11)](../recherche/algorithme_instagram_2026-11-16.md) | sources classées officiel / étude / folklore (audition auprès de non-abonnés, « mieux que prévu », envois, originalité, Reels d'essai) ; le balayage à 3 s sépare le mieux nos succès (rang −0,61, n = 41 ; < 27 % : 4/7 > 10 k) ; procédure de relevé des courbes de rétention dans l'appli ; 4 changements proposés ([copie projet](/mnt/project-files/recherche/algorithme_instagram_2026-11-16.md)) |
 | [Grille rétention approfondie](/mnt/project-files/recherche/grille_retention_approfondie_2026-11-15.md) | hook / montée / réponse / envoi sourcés (Mosseri : temps regardé, envois par portée ; Kang : curiosité maximale à ~50 % de confiance ; Berger & Milkman : anxiété + utilité ; Leavitt : l'enjeu montré tôt ne gâche rien), fiche de contrôle en 8 points et protocole sur 3 Reels (15/11) |
 | [Viralité : concepts psychologiques et vrais exemples](/mnt/project-files/recherche/viralite_psychologie_exemples_2026-10-31.md) | six moteurs du partage (Berger), Muller, « sends per reach », Zack D Films (31/10) |
 | [Recherche approfondie viralité](/mnt/project-files/recherche/viralite_recherche_2026-10-28.md) | format, durée, plateformes, rétention 2-5 s, 3D (28/10) |
