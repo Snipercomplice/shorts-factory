@@ -1,0 +1,476 @@
+<!doctype html>
+<!-- Reel « Do you leave your keys by the front door? » (en_ep59_keyrelay), pitch accepté par h le 16/11/2026 20:17 UTC
+     (/mnt/project-files/pitchs/2026-11-16_cles_porte.md, ouverture O1+O2). Variable unique : l'accroche à déclencheurs pré-attentifs
+     + relances. Le reste est l'acquis : structure S1 (ironie dramatique), A1-A9, style de la pince (nuit, orange, sous-titres de la série).
+     A   0 s : nuit, ta voiture dans l'allée ; double bip + clignotants (O1), phares plein feux, elle fonce sur l'objectif (O2), gel, noir
+     B   3:07 AM, la maison de face : la voiture s'en va ; poussée dans la fenêtre de l'entrée : ta clé est au crochet, près de la porte
+     C   R1 (≈ 7 s) : une main gantée jaillit et empoigne la poignée ; la voiture demande « KEY? » ; recul : elle n'écoute qu'à 2.3 ft
+     D   3:05 AM, même cadre que B : un boîtier près de la voiture, un autre contre ta porte ; la question passe, ta clé répond, la voiture entend
+     R2  (≈ 17 s) : de face, les phares se rallument sur l'objectif
+     E   NICB 2016 : 35 voitures, 18 parties
+     F   plan de la maison : la clé loin de la porte ; puis la poignée : la clé dans une pochette, la voiture demande, rien ne répond
+     G   A8 : la clé au crochet, oreilles et queue de golden retriever, elle répond à tous les appels
+     H   A9 : carton WHERE ARE YOUR KEYS RIGHT NOW?
+     Voix : voix/voix_montee.wav (repères voix/reperes.json, ×1,15), décalée de VD. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/cles_porte/film.html sortie.mp4 --fps 30   (--set MUET=1 : sans textes) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="../../tools/impact_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const GREEN = '#7ED87E', RED = '#FF4A3A', CYAN = '#5CD1FF', AMBER = '#FFB23A';
+// ------------------------------------------------------------------ temps : voix/reperes.json (×1,15) + VD
+const VD = 0.9;
+const R = {hook:0.0,hook_fin:1.449,am:1.84,am_fin:2.46,leaving:2.677,leaving_fin:3.832,never:4.093,never_fin:5.834,why:6.182,why_fin:8.304,asks:8.434,asks_fin:10.174,box:10.522,box_fin:12.38,another:12.554,another_fin:13.869,answers:14.217,answers_fin:15.389,yes:15.563,yes_fin:17.03,nicb:17.682,nicb_fin:19.646,drove:19.819,drove_fin:21.387,door:21.822,door_fin:22.936,pouch:23.066,pouch_fin:24.678,retriever:25.113,retriever_fin:26.119,anyone:26.249,anyone_fin:27.325,question:27.76,question_fin:28.738};
+const V = {}; for (const k in R) V[k] = R[k] + VD;
+const T = {};
+T.blink = [0.0, 0.2];                  // A : double clignotement du déverrouillage (avec le bip)
+T.lights = 0.45;                       // A : phares plein feux
+T.roll = 0.72;                         // A : la voiture démarre vers l'objectif
+T.pass = V.hook_fin - 0.3;             // A : la voiture, au plus près, fait un écart et nous frôle (sort à droite) ; même plan jusqu'à 7 s
+T.gone = T.pass + 0.38;                // A : elle a quitté le cadre ; on voit la maison derrière elle (là où dort ta clé)
+T.B = T.gone; T.leave = V.leaving + 0.1; T.push = V.never - 0.15;
+T.C = V.why - 0.2; T.grab = V.why + 0.06; T.zoomOut = V.asks + 0.15;
+T.D = V.box - 0.3; T.th1 = V.box + 0.05; T.th2 = V.another - 0.05;
+T.q = V.answers - 0.1;                 // D : la question part de la voiture
+T.relay = [T.q, T.q + 0.3, T.q + 0.62, T.q + 1.0, T.q + 1.3, T.q + 1.62];   // voiture→①, ①→②, ②→clé, clé répond, ②→①, ①→voiture
+T.unlock = V.yes + 0.75;               // D : la voiture entend « oui » : clignotants
+T.R2 = V.yes_fin - 0.12; T.R2on = T.R2 + 0.06;
+T.E = V.nicb - 0.25; T.F = V.door - 0.2; T.F2 = V.pouch - 0.12; T.pull = V.pouch + 0.25;
+T.G = V.retriever - 0.2; T.H = V.question - 0.25;
+T.end = V.question_fin + 1.4;
+window.DUR = T.end; window.SHOTS = [0, T.C, T.D, T.R2, T.E, T.F, T.F2, T.G, T.H, T.end]; window.COUPES = [T.C, T.D, T.R2, T.E, T.F, T.F2, T.G, T.H];
+const SEGS = [
+  [R.hook, R.hook_fin, "Do you leave your keys | by the front *door?*"],
+  [R.am, R.am_fin, "*3 a.m.*"],
+  [R.leaving, R.leaving_fin, "Your car is *leaving.*"],
+  [R.never, R.never_fin, "Your key | never left the *house.*"],
+  [R.why, R.why_fin, "That's why your door opens | the second you *grab it:*"],
+  [R.asks, R.asks_fin, "the car asks, | is my key *close?*"],
+  [R.box, R.box_fin, "So one guy holds | a *box* by your car,"],
+  [R.another, R.another_fin, "another, | by your *door.*"],
+  [R.answers, R.answers_fin, "Your key answers | through the *wall.*"],
+  [R.yes, R.yes_fin, "The car | hears *yes.*"],
+  [R.nicb, R.nicb_fin, "Investigators tried this | on *35 cars.*"],
+  [R.drove, R.drove_fin, "*18* drove away."],
+  [R.door, R.door_fin, "Keys away | from the *door.*"],
+  [R.pouch, R.pouch_fin, "Or a *pouch* | you've tested at your car."],
+  [R.retriever, R.retriever_fin, "Your key's | a *golden retriever.*"],
+  [R.anyone, R.anyone_fin, "It answers *anyone.*"]];
+const SUBS = []; for (const [a, b, s] of SEGS) { const parts = s.split('|').map(x => x.trim()); const L = parts.map(p => p.replace(/\*/g, '').length), tot = L.reduce((x, y) => x + y, 0); let u = a;
+  parts.forEach((p, i) => { const d = (b - a) * L[i] / tot; SUBS.push([u + VD, u + VD + d + (i === parts.length - 1 ? 0.12 : 0), p]); u += d; }); }
+
+// ------------------------------------------------------------------ aides
+const C = { sky0: '#050A16', sky1: '#132341', wall: '#2A3448', wallL: '#36425A', roof: '#1A2030', door: '#22404F', doorL: '#2E5365', ground: '#1C2433', drive: '#262F40',
+  glove: '#121419', gloveL: '#2C3038', hall: '#5A4A3A', hallL: '#7A6650', wood: '#6E4A33', woodL: '#8C6246', brass: '#D9B36A', brassD: '#8E7033',
+  fob: '#15181E', fobL: '#2E333C', thief: '#05080E', thiefL: '#1A2332', gold: '#E2A94E', goldD: '#B37A2A' };
+function bannerTop(s, a, col = CREAM, y = 250, size = 70) { if (a < 0.01 || MUET) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.font = `900 ${size}px Inter, Arial, sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#0B1220'; g.strokeText(s, 540, y); g.fillStyle = col; g.fillText(s, 540, y); g.restore(); }
+function chip(s, x, y, a, col = CYAN, size = 44, fg = '#0B1220') { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.font = `900 ${size}px Inter, Arial, sans-serif`; const w = g.measureText(s).width + size * 1.1;
+  shadow(20, col); rr(x - w / 2, y - size * 0.8, w, size * 1.6, size * 0.8, col); noShadow(); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y + 2); g.restore(); }
+function ringsAt(x, y, t, t0, dur, rMax, col, lw = 8, n = 3, gap = 0.2, r0 = 20) {
+  for (let i = 0; i < n; i++) { const u = (t - t0 - i * gap) / dur; if (u < 0 || u > 1) continue;
+    g.save(); g.globalAlpha = (1 - u) * 0.95; g.strokeStyle = col; g.lineWidth = lw * (1 - 0.5 * u); shadow(18, col); g.beginPath(); g.arc(x, y, r0 + rMax * u, 0, TAU); g.stroke(); g.restore(); }
+}
+function beam(ax, ay, bx, by, t, t0, dur, col) {   // traits lumineux qui filent d'un boîtier à l'autre
+  const a = ss(t0, t0 + 0.06, t) * (1 - ss(t0 + dur, t0 + dur + 0.15, t)); if (a < 0.01) return;
+  g.save(); g.globalAlpha = a; g.lineCap = 'round'; g.strokeStyle = col; g.globalAlpha = a * 0.3; g.lineWidth = 6; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); g.globalAlpha = a;
+  for (let i = 0; i < 3; i++) { const u = cl((t - t0) / dur * 1.3 - i * 0.18); if (u <= 0 || u >= 1) continue; const px = lerp(ax, bx, u), py = lerp(ay, by, u);
+    shadow(16, col); g.lineWidth = 10; g.beginPath(); g.moveTo(px, py); g.lineTo(lerp(ax, bx, Math.max(0, u - 0.08)), lerp(ay, by, Math.max(0, u - 0.08))); g.stroke(); noShadow(); }
+  g.restore();
+}
+function stars(t) { g.save(); for (let i = 0; i < 60; i++) { const x = rnd(i) * 1080, y = rnd(i + 99) * 700, tw = 0.4 + 0.6 * Math.abs(Math.sin(t * (0.8 + rnd(i + 7)) + i));
+  g.globalAlpha = 0.25 + 0.5 * tw * rnd(i + 3); g.fillStyle = '#DCE6FF'; g.fillRect(x, y, 2.5, 2.5); } g.restore(); }
+function nightSky(t, hz = 1300) { g.fillStyle = lin(0, 0, 0, hz, [[0, C.sky0], [1, C.sky1]]); g.fillRect(-2000, -2000, 5080, hz + 2000); stars(t); }
+function vignette(k = 0.5) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 500, 1300, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+const blinkOn = (t, t0, dur = 0.12) => t >= t0 && t < t0 + dur;
+function clock(s, t, a) { if (a < 0.01 || MUET) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(390, 170, 300, 110, 22, 'rgba(5,10,20,0.75)');
+  g.strokeStyle = 'rgba(255,90,70,0.5)'; g.lineWidth = 3; g.beginPath(); g.roundRect(390, 170, 300, 110, 22); g.stroke();
+  g.font = '900 72px "Courier New", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = RED; shadow(18, 'rgba(255,60,40,0.8)'); g.fillText(s, 540, 228); noShadow(); g.restore(); }
+
+// ------------------------------------------------------------------ la voiture de face (A, R2) : berline de la série, de nuit, voleur au volant
+function frontCarNight(t, o) {
+  // o = { s, cx, cy, lights 0..1, blink 0/1, dome 0..1, glare }
+  car(t, { s: o.s, cx: o.cx, cy: o.cy, noHands: true, lights: 0 });
+  g.save(); g.translate(o.cx, o.cy); g.scale(o.s, o.s);
+  const ws = new Path2D(); ws.moveTo(-248, -288); ws.quadraticCurveTo(0, -314, 248, -288); ws.lineTo(296, -92); ws.lineTo(-296, -92); ws.closePath();
+  g.fillStyle = lin(0, -310, 0, -92, [[0, '#0E1828'], [1, '#070C16']]); g.fill(ws);
+  g.save(); g.clip(ws);
+  if (o.dome > 0.01) { g.fillStyle = rad(0, -300, 10, 360, [[0, `rgba(255,214,150,${0.55 * o.dome})`], [1, 'rgba(255,214,150,0)']]); g.fillRect(-300, -320, 600, 240); }
+  g.fillStyle = C.thief; g.beginPath(); g.ellipse(130, -168, 62, 74, 0, 0, TAU); g.fill();                        // capuche du voleur, côté volant
+  g.beginPath(); g.moveTo(40, -92); g.quadraticCurveTo(60, -128, 130, -120); g.quadraticCurveTo(200, -128, 222, -92); g.fill();
+  g.strokeStyle = `rgba(255,214,150,${0.5 * o.dome})`; g.lineWidth = 5; g.beginPath(); g.ellipse(130, -168, 62, 74, 0, -2.6, -0.6); g.stroke();
+  g.strokeStyle = '#05080E'; g.lineWidth = 16; g.beginPath(); g.ellipse(130, -60, 105, 40, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+  g.fillStyle = C.glove; for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(130 + sd * 92, -88, 22, 16, sd * 0.4, 0, TAU); g.fill(); }
+  g.fillStyle = 'rgba(160,190,230,0.10)'; g.beginPath(); g.moveTo(-210, -300); g.lineTo(-140, -300); g.lineTo(-250, -92); g.lineTo(-320, -92); g.fill();
+  g.restore();
+  g.restore();
+}
+function frontCarLights(o) {      // après l'assombrissement : clignotants, phares, halo (coordonnées écran)
+  const P = (x, y) => [o.cx + x * o.s, o.cy + y * o.s];
+  g.save(); g.globalCompositeOperation = 'screen';
+  if (o.blink) for (const sd of [-1, 1]) { const [x, y] = P(sd * 395, 40); g.fillStyle = rad(x, y, 4, 260 * o.s, [[0, 'rgba(255,170,60,0.95)'], [0.3, 'rgba(255,140,40,0.45)'], [1, 'rgba(255,120,30,0)']]); g.fillRect(x - 300 * o.s, y - 300 * o.s, 600 * o.s, 600 * o.s); }
+  if (o.lights > 0.01) for (const sd of [-1, 1]) { const [x, y] = P(sd * 270, 64); const L = o.lights;
+    g.fillStyle = rad(x, y, 2, 300 * o.s, [[0, `rgba(255,255,245,${L})`], [0.1, `rgba(255,250,225,${0.75 * L})`], [0.4, `rgba(255,245,215,${0.25 * L})`], [1, 'rgba(255,240,200,0)']]); g.fillRect(x - 500 * o.s, y - 500 * o.s, 1000 * o.s, 1000 * o.s);
+    g.fillStyle = lin(x - 900 * o.s, y, x + 900 * o.s, y, [[0, 'rgba(255,250,230,0)'], [0.5, `rgba(255,250,230,${0.55 * L})`], [1, 'rgba(255,250,230,0)']]); g.fillRect(x - 900 * o.s, y - 5 * o.s, 1800 * o.s, 10 * o.s); }   // aigrette
+  if (o.glare > 0.01) { g.fillStyle = `rgba(255,248,230,${o.glare})`; g.fillRect(-100, -100, 1280, 2120); }
+  g.restore();
+}
+function facadeA() {       // A, R2 : derrière la voiture, la maison endormie (porte de garage, lampe du porche), allée
+  g.fillStyle = C.wall; g.fillRect(-200, 520, 1480, 760); g.fillStyle = C.roof; g.beginPath(); g.moveTo(-260, 540); g.lineTo(540, 240); g.lineTo(1340, 540); g.closePath(); g.fill();
+  g.fillStyle = '#1E2738'; g.fillRect(200, 760, 680, 520); g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 4; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(200, 760 + i * 86); g.lineTo(880, 760 + i * 86); g.stroke(); }
+  for (const x of [-120, 940]) { g.fillStyle = '#0D1320'; g.fillRect(x, 640, 220, 200); g.strokeStyle = '#3A465E'; g.lineWidth = 8; g.strokeRect(x, 640, 220, 200); }
+  g.fillStyle = lin(0, 1280, 0, 1920, [[0, '#1A2232'], [1, '#2A3446']]); g.fillRect(-200, 1280, 1480, 700);
+}
+
+// ------------------------------------------------------------------ la voiture de profil (B, C, D) : unités du dessin, origine = milieu du bas des roues, avant à droite
+const HANDLE = [25, -213];
+function carProfile(t, o) {
+  // o = { head 0..1, tail 0..1, blink 0/1, interior 0..1, thief: bool, detail: bool }
+  if (o.head > 0.01) { g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = o.head; g.fillStyle = lin(460, 0, 1400, 0, [[0, 'rgba(255,240,200,0.6)'], [1, 'rgba(255,240,200,0)']]);
+    g.beginPath(); g.moveTo(460, -215); g.lineTo(1400, -430); g.lineTo(1400, 60); g.lineTo(460, -160); g.fill(); g.restore(); }
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(35, -10, 470, 34, 0, 0, TAU); g.fill();
+  g.fillStyle = lin(0, -525, 0, -40, [[0, '#F7F2E6'], [0.5, '#E8E0CE'], [1, '#B9AF9A']]);
+  g.beginPath(); g.moveTo(-400, -60); g.lineTo(-400, -230); g.quadraticCurveTo(-395, -290, -330, -300); g.lineTo(-220, -310); g.quadraticCurveTo(-120, -520, 60, -525); g.lineTo(170, -525); g.quadraticCurveTo(300, -520, 360, -330);
+  g.lineTo(420, -310); g.quadraticCurveTo(470, -290, 470, -220); g.lineTo(470, -60); g.quadraticCurveTo(470, -30, 440, -30); g.lineTo(-370, -30); g.quadraticCurveTo(-400, -30, -400, -60); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(-380, -290); g.lineTo(440, -300); g.lineTo(450, -284); g.lineTo(-380, -276); g.fill();       // ligne de lumière sur la ceinture de caisse
+  const glass = o.interior > 0.01 ? `rgba(255,${205 + 30 * (1 - o.interior)},${140 + 80 * (1 - o.interior)},${0.25 + 0.6 * o.interior})` : '#101A2C';
+  g.fillStyle = '#101A2C'; g.beginPath(); g.moveTo(-190, -312); g.quadraticCurveTo(-110, -488, 60, -490); g.lineTo(40, -490); g.lineTo(40, -312); g.fill();
+  g.beginPath(); g.moveTo(70, -490); g.lineTo(165, -490); g.quadraticCurveTo(270, -485, 325, -312); g.lineTo(70, -312); g.fill();
+  if (o.interior > 0.01) { g.fillStyle = glass; g.beginPath(); g.moveTo(-190, -312); g.quadraticCurveTo(-110, -488, 60, -490); g.lineTo(165, -490); g.quadraticCurveTo(270, -485, 325, -312); g.closePath(); g.fill(); }
+  if (o.thief) { g.save(); g.beginPath(); g.moveTo(70, -490); g.lineTo(165, -490); g.quadraticCurveTo(270, -485, 325, -312); g.lineTo(70, -312); g.clip();
+    g.fillStyle = C.thief; g.beginPath(); g.ellipse(180, -380, 58, 70, 0, 0, TAU); g.fill(); g.fillRect(110, -340, 140, 40); g.restore(); }
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-30, -300); g.lineTo(-30, -60); g.stroke(); g.beginPath(); g.moveTo(330, -300); g.lineTo(330, -60); g.stroke();
+  g.beginPath(); g.moveTo(-30, -60); g.lineTo(330, -60); g.stroke();
+  // poignées : creux sombre + levier chromé (lisible en très gros plan)
+  for (const hx of [HANDLE[0], 275]) { g.fillStyle = 'rgba(60,50,40,0.35)'; g.beginPath(); g.ellipse(hx, HANDLE[1] + 4, 44, 15, 0, 0, TAU); g.fill();
+    g.fillStyle = lin(0, HANDLE[1] - 9, 0, HANDLE[1] + 9, [[0, '#F2F4F7'], [0.45, '#AEB4BC'], [1, '#5E646C']]); g.beginPath(); g.roundRect(hx - 38, HANDLE[1] - 8, 76, 16, 8); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillRect(hx - 30, HANDLE[1] - 6, 46, 2.5); }
+  g.fillStyle = '#2A2F38'; g.beginPath(); g.moveTo(330, -330); g.lineTo(368, -345); g.lineTo(372, -318); g.lineTo(334, -312); g.fill();                     // rétroviseur
+  const bl = o.blink ? 1 : 0;
+  g.fillStyle = bl ? ORANGE : '#B88950'; shadow(bl ? 34 : 0, 'rgba(255,150,40,0.95)'); rr(430, -252, 40, 30, 8, g.fillStyle); rr(-400, -252, 40, 30, 8, g.fillStyle); noShadow();
+  g.fillStyle = o.head > 0.5 ? '#FFF6D8' : '#CFC8B8'; shadow(o.head > 0.5 ? 40 : 0, 'rgba(255,240,200,0.9)'); rr(430, -212, 40, 48, 10, g.fillStyle); noShadow();
+  g.fillStyle = o.tail > 0.5 ? '#FF4A3A' : '#8C3028'; shadow(o.tail > 0.5 ? 26 : 0, 'rgba(255,70,50,0.8)'); rr(-400, -212, 34, 48, 8, g.fillStyle); noShadow();
+  [-250, 300].forEach(wx => { g.fillStyle = '#0B0E14'; g.beginPath(); g.arc(wx, -40, 95, 0, TAU); g.fill(); g.fillStyle = '#9A9FA8'; g.beginPath(); g.arc(wx, -40, 52, 0, TAU); g.fill();
+    g.fillStyle = '#5B6069'; g.beginPath(); g.arc(wx, -40, 20, 0, TAU); g.fill(); });
+}
+function hooded(x, headY, s, glow, col, t, seed, face = 1) {  // silhouette à capuche, de profil ; boîtier à la poitrine (face = 1 : regarde à droite)
+  g.save(); g.translate(x, headY); g.scale(s * face, s);
+  const br = Math.sin(t * 2.2 + seed);
+  g.fillStyle = C.thief; g.beginPath(); g.moveTo(-80, 150); g.lineTo(-95, 560); g.lineTo(95, 560); g.lineTo(80, 150); g.quadraticCurveTo(60, 60, 0, 60); g.quadraticCurveTo(-60, 60, -80, 150); g.fill();
+  g.fillRect(-70, 560, 50, 120); g.fillRect(10, 560, 50, 120);
+  g.beginPath(); g.ellipse(0, 0, 78, 92 + br, 0, 0, TAU); g.fill();
+  g.fillStyle = '#0D1420'; g.beginPath(); g.ellipse(30, 10, 22, 36, -0.1, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(160,195,255,0.35)'; g.lineWidth = 6; g.beginPath(); g.ellipse(0, 0, 78, 92, 0, -2.6, -1.2); g.stroke();
+  g.fillStyle = C.thief; g.beginPath(); g.ellipse(70, 290, 34, 60, -0.5, 0, TAU); g.fill();
+  shadow(glow * 50, col); rr(15, 240, 90, 120, 14, '#1C2230'); noShadow();
+  g.fillStyle = glow > 0.05 ? col : '#243040'; g.globalAlpha = 0.35 + 0.65 * glow; rr(28, 255, 64, 70, 8, g.fillStyle); g.globalAlpha = 1;
+  g.fillStyle = '#3A4556'; g.fillRect(58, 180, 6, 60); g.fillStyle = col; g.globalAlpha = 0.6 * glow; g.fillRect(56, 176, 10, 10); g.globalAlpha = 1;
+  g.restore();
+}
+
+// ------------------------------------------------------------------ la clé mains-libres (crochet de l'entrée)
+function keyFob(t, x, y, s, led, sw = 0, dog = 0) {
+  g.save(); g.translate(x, y); g.scale(s, s); g.rotate(sw);
+  if (dog > 0.01) {     // queue de golden retriever qui remue derrière la clé
+    const wag = Math.sin(t * 22) * 0.6 * dog;
+    g.save(); g.translate(60, 300); g.rotate(0.5 + wag); g.globalAlpha = dog; g.fillStyle = C.gold; g.beginPath(); g.moveTo(-14, 0); g.quadraticCurveTo(70, -30, 150, -120); g.quadraticCurveTo(90, -10, 14, 22); g.closePath(); g.fill();
+    g.strokeStyle = C.goldD; g.lineWidth = 5; g.beginPath(); g.moveTo(10, 6); g.quadraticCurveTo(80, -20, 140, -110); g.stroke(); g.restore();
+  }
+  g.strokeStyle = C.brass; g.lineWidth = 12; g.beginPath(); g.arc(0, 18, 26, 0, TAU); g.stroke();
+  g.strokeStyle = '#2A2E36'; g.lineWidth = 10; g.beginPath(); g.moveTo(0, 44); g.lineTo(0, 90); g.stroke();
+  g.save(); g.rotate(0.28); shadow(14, 'rgba(0,0,0,0.35)', 0, 6); rr(-55, 60, 110, 240, 24, ORANGE); noShadow(); g.strokeStyle = '#C24F0E'; g.lineWidth = 4; g.setLineDash([10, 10]); g.strokeRect(-40, 78, 80, 206); g.setLineDash([]); g.restore();
+  const W = 200, Hh = 270;
+  shadow(22, 'rgba(0,0,0,0.45)', 0, 10); g.fillStyle = lin(-W / 2, 0, W / 2, 0, [[0, C.fobL], [0.35, C.fob], [1, '#0B0D11']]); g.beginPath(); g.roundRect(-W / 2, 90, W, Hh, 70); g.fill(); noShadow();
+  g.fillStyle = lin(0, 90, 0, 200, [[0, 'rgba(255,255,255,0.22)'], [1, 'rgba(255,255,255,0)']]); g.beginPath(); g.roundRect(-W / 2 + 14, 100, W - 28, 110, 60); g.fill();
+  const btn = (yy, icon) => { rr(-50, yy, 100, 56, 16, '#272C35'); g.strokeStyle = '#B9BFC8'; g.lineWidth = 4; icon(yy + 28); };
+  btn(150, yy => { g.strokeRect(-11, yy - 2, 22, 16); g.beginPath(); g.arc(0, yy - 4, 8, Math.PI, 0); g.stroke(); });
+  btn(220, yy => { g.strokeRect(-11, yy - 2, 22, 16); g.beginPath(); g.arc(-4, yy - 6, 8, Math.PI, 0); g.stroke(); });
+  btn(290, yy => { g.strokeRect(-14, yy - 6, 28, 18); g.beginPath(); g.moveTo(-14, yy); g.lineTo(14, yy); g.stroke(); });
+  g.fillStyle = led > 0.5 ? ORANGE : '#4A2A14'; shadow(led * 34, 'rgba(255,120,30,0.95)'); g.beginPath(); g.arc(0, 118, 10, 0, TAU); g.fill(); noShadow();
+  if (dog > 0.01) {     // oreilles tombantes de golden retriever
+    g.globalAlpha = dog; for (const sd of [-1, 1]) { g.save(); g.translate(sd * 92, 120); g.rotate(sd * (0.25 + 0.12 * Math.sin(t * 9))); g.fillStyle = C.gold;
+      g.beginPath(); g.moveTo(0, -20); g.quadraticCurveTo(sd * 70, 10, sd * 50, 130); g.quadraticCurveTo(sd * 10, 140, 0, 60); g.closePath(); g.fill(); g.fillStyle = C.goldD; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(sd * 45, 30, sd * 36, 110); g.quadraticCurveTo(sd * 12, 90, 0, 50); g.fill(); g.restore(); }
+    g.globalAlpha = 1;
+  }
+  g.restore();
+}
+function rackAt(x, y, s) {     // râtelier en bois, trois crochets de laiton ; (x, y) = crochet du milieu
+  g.save(); g.translate(x, y); g.scale(s, s);
+  shadow(18, 'rgba(0,0,0,0.35)', 0, 8); g.fillStyle = lin(0, -70, 0, 30, [[0, C.woodL], [1, C.wood]]); g.beginPath(); g.roundRect(-190, -70, 380, 100, 14); g.fill(); noShadow();
+  for (const hx of [-130, 0, 130]) { g.strokeStyle = C.brass; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx, 0); g.lineTo(hx, 32); g.arc(hx + 10, 32, 10, Math.PI, 0.3, true); g.stroke(); g.fillStyle = C.brassD; g.beginPath(); g.arc(hx, 0, 9, 0, TAU); g.fill(); }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ B, D : la maison de face, la nuit (monde = écran à z = 1)
+const DOOR = [330, 500, 1080, 1500], SIDE = [180, 300, 1080, 1430], FOBW = [240, 1150], CARW = { x: 800, y: 1500, s: 0.55 };
+const H_W = [CARW.x + HANDLE[0] * CARW.s, CARW.y + HANDLE[1] * CARW.s];     // poignée dans le monde
+const TH1X = 760, TH2X = 548, BOX1 = [TH1X + 60 * 0.5, 1500 - 600 * 0.5 + 290 * 0.5], BOX2 = [TH2X - 60 * 0.52, 1500 - 600 * 0.52 + 290 * 0.52];
+function house(t, ledK) {
+  nightSky(t, 1500);
+  g.fillStyle = 'rgba(255,255,255,0.9)'; shadow(40, 'rgba(220,230,255,0.8)'); g.beginPath(); g.arc(900, 260, 46, 0, TAU); g.fill(); noShadow(); g.fillStyle = C.sky1; g.beginPath(); g.arc(920, 248, 40, 0, TAU); g.fill();   // croissant
+  g.fillStyle = C.roof; g.beginPath(); g.moveTo(-60, 640); g.lineTo(290, 380); g.lineTo(700, 640); g.closePath(); g.fill();
+  g.fillStyle = lin(0, 640, 0, 1500, [[0, C.wallL], [1, C.wall]]); g.fillRect(-20, 640, 680, 860);
+  g.strokeStyle = 'rgba(255,255,255,0.04)'; g.lineWidth = 3; for (let y = 680; y < 1500; y += 46) { g.beginPath(); g.moveTo(-20, y); g.lineTo(660, y); g.stroke(); }
+  for (const x of [60, 400]) { g.fillStyle = '#0B1120'; g.fillRect(x, 760, 180, 200); g.strokeStyle = '#46526B'; g.lineWidth = 10; g.strokeRect(x, 760, 180, 200); g.beginPath(); g.moveTo(x + 90, 760); g.lineTo(x + 90, 960); g.stroke(); }
+  // fenêtre latérale de la porte : on voit l'entrée, une veilleuse, le râtelier et TA clé
+  const [x0, x1, y0, y1] = SIDE; g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip();
+  g.fillStyle = lin(0, y0, 0, y1, [[0, '#3A3024'], [1, '#2A2219']]); g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  g.fillStyle = rad(x0 + 20, y1 - 40, 4, 220, [[0, 'rgba(255,200,120,0.55)'], [1, 'rgba(255,200,120,0)']]); g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  rackAt(FOBW[0], FOBW[1] - 30, 0.3); keyFob(t, FOBW[0], FOBW[1], 0.3, ledK, 0.04 * Math.sin(t * 1.3));
+  g.fillStyle = 'rgba(170,200,240,0.12)'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + 50, y0); g.lineTo(x0, y0 + 160); g.fill(); g.restore();
+  g.strokeStyle = '#46526B'; g.lineWidth = 10; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+  // porte d'entrée
+  const [d0, d1, dy0, dy1] = DOOR; g.fillStyle = lin(d0, 0, d1, 0, [[0, C.doorL], [1, C.door]]); g.fillRect(d0, dy0, d1 - d0, dy1 - dy0);
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 6; g.strokeRect(d0 + 24, dy0 + 30, d1 - d0 - 48, 160); g.strokeRect(d0 + 24, dy0 + 220, d1 - d0 - 48, 170);
+  g.fillStyle = C.brass; g.beginPath(); g.arc(d1 - 30, 1300, 10, 0, TAU); g.fill(); g.fillStyle = '#1A2230'; g.fillRect(d0 + 50, 1210, 70, 14);       // poignée, fente à courrier
+  g.fillStyle = '#3A4458'; g.fillRect(-20, 1490, 560, 20);
+  // allée et sol
+  g.fillStyle = lin(0, 1500, 0, 1920, [[0, '#1B2332'], [1, '#283246']]); g.fillRect(-500, 1500, 2080, 600);
+  g.fillStyle = C.drive; g.beginPath(); g.moveTo(600, 1500); g.lineTo(1300, 1500); g.lineTo(1500, 1920); g.lineTo(520, 1920); g.fill();
+  // lampadaire
+  g.fillStyle = '#20283A'; g.fillRect(1020, 820, 14, 680); g.fillStyle = rad(1027, 830, 4, 300, [[0, 'rgba(160,190,255,0.45)'], [1, 'rgba(160,190,255,0)']]); g.fillRect(700, 520, 660, 640);
+}
+function wideShot(t, o) {      // o = { carX, head, tail, blink, interior, thief1, thief2, g1, g2, c1, c2, ledK, ring }
+  house(t, o.ledK);
+  if (o.ring > 0.01) { g.save(); g.globalAlpha = o.ring; g.setLineDash([12, 12]); g.strokeStyle = CYAN; g.lineWidth = 4; g.beginPath(); g.arc(H_W[0] + (o.carX - CARW.x), H_W[1], 132 * CARW.s, 0, TAU); g.stroke(); g.setLineDash([]); g.restore(); }
+  g.save(); g.translate(o.carX, CARW.y); g.scale(CARW.s, CARW.s); carProfile(t, { head: o.head, tail: o.tail, blink: o.blink, interior: o.interior, thief: o.thiefIn }); g.restore();
+  if (o.thief1 > 0.01) { g.save(); g.globalAlpha = o.thief1; hooded(TH1X, 1500 - 600 * 0.5, 0.5, o.g1, o.c1, t, 1); g.restore(); }
+  if (o.thief2 > 0.01) { g.save(); g.globalAlpha = o.thief2; hooded(TH2X, 1500 - 600 * 0.52, 0.52, o.g2, o.c2, t, 2, -1); g.restore(); }
+}
+
+function shotA(t) {             // O1 + O2, un seul plan jusqu'à 7 s : la voiture fonce, nous frôle, la maison reste ; 3:07 ; poussée vers ta clé
+  const z = curve([[T.push, 1.12], [T.push + 0.75, 2.6], [T.C, 2.95]], t), cx = curve([[T.push, 330], [T.push + 0.75, 240]], t), cy = curve([[T.push, 1185], [T.push + 0.75, 1160]], t);
+  const u = cl((t - T.roll) / (T.pass - T.roll)), k = Math.pow(u, 2.3), v = cl((t - T.pass) / (T.gone - T.pass));
+  const sh = Impact.secousse(t, T.lights, Impact.tier('petit')), sh2 = Impact.secousse(t, T.pass + 0.1, Impact.tier('moyen'));
+  const rum = u > 0 && v < 1 ? 3 * u * Math.sin(t * 70) : 0;
+  g.save(); g.translate(sh.x + sh2.x, sh.y + sh2.y + rum);
+  g.save(); cam(z, cx, cy); house(t, 0); g.restore();
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(150,160,190)'; g.fillRect(-100, -100, 1280, 2120); g.restore();
+  // feux arrière qui s'éloignent hors champ à droite, après le passage
+  const tl = ss(T.gone - 0.1, T.gone + 0.1, t) * (1 - ss(T.gone + 0.6, T.leave + 1.2, t)); if (tl > 0.01) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(1120, 1380, 10, 420, [[0, `rgba(255,60,40,${0.55 * tl})`], [1, 'rgba(255,60,40,0)']]); g.fillRect(600, 900, 600, 900); g.restore(); }
+  if (v < 1) {
+    const s = lerp(0.62, 1.6, k) * (1 + 0.35 * v), ccx = 540 + 1250 * Math.pow(v, 1.6), ccy = lerp(1330, 1150, k) + 60 * v, rot = 0.22 * v;
+    const dome = 1 - ss(0.0, 1.6, t), blink = blinkOn(t, T.blink[0]) || blinkOn(t, T.blink[1]);
+    g.save(); g.translate(ccx, ccy); g.rotate(rot); g.translate(-ccx, -ccy);
+    if (v > 0) for (let q = 2; q >= 1; q--) { g.save(); g.globalAlpha = 0.25; g.filter = 'brightness(0.6) saturate(0.85)'; frontCarNight(t, { s, cx: ccx - 90 * q * v, cy: ccy, dome }); g.restore(); }
+    g.save(); g.filter = 'brightness(0.62) saturate(0.85)'; frontCarNight(t, { s, cx: ccx, cy: ccy, dome }); g.restore();
+    frontCarLights({ s, cx: ccx, cy: ccy, lights: ss(T.lights, T.lights + 0.05, t), blink, glare: 0.18 * Math.pow(u, 5) * (1 - v) });
+    g.restore();
+  }
+  g.restore();
+  vignette(0.5);
+  const kb = ss(0.12, 0.3, t) * (1 - ss(V.am - 0.1, V.am + 0.1, t)); bannerTop('WHO UNLOCKED', kb, CREAM, 230, 74); bannerTop('YOUR CAR?', kb, ORANGE, 320, 92);
+  clock('3:07', t, ss(V.am - 0.05, V.am + 0.1, t));
+  const kk = ss(V.never + 0.5, V.never + 0.8, t); if (kk > 0.01 && !MUET) chip('YOUR KEY', 540, 640, kk, ORANGE, 46, '#0B1220');
+}
+function glove(x, y, s, a, rot) {     // main gantée vue de dos qui serre la poignée : dos, quatre doigts repliés sur le levier, pouce dessous, manchette
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); g.globalAlpha = a;
+  shadow(30, 'rgba(0,0,0,0.5)', 10, 16);
+  g.fillStyle = lin(0, -120, 0, 260, [[0, '#2A2E36'], [1, C.glove]]);
+  g.beginPath(); g.moveTo(-170, -10); g.quadraticCurveTo(-180, -110, -80, -120); g.lineTo(160, -110); g.quadraticCurveTo(230, -90, 220, 10); g.quadraticCurveTo(210, 120, 150, 170); g.lineTo(300, 520); g.lineTo(60, 600); g.lineTo(-60, 200); g.quadraticCurveTo(-170, 120, -170, -10); g.fill();
+  noShadow();
+  for (let i = 0; i < 4; i++) { const fx = -130 + i * 88; g.fillStyle = lin(fx, -150, fx, -60, [[0, '#3A3F48'], [1, '#16191F']]); g.beginPath(); g.roundRect(fx - 40, -170, 82, 120, 38); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.arc(fx, -140, 26, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 5; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-90 + i * 88, -40); g.lineTo(-60 + i * 88, 90); g.stroke(); }
+  g.fillStyle = '#0B0D11'; g.beginPath(); g.moveTo(40, 420); g.lineTo(290, 340); g.lineTo(360, 560); g.lineTo(100, 640); g.fill();          // manchette
+  g.restore();
+}
+function shotC(t) {             // R1 : la main gantée ; la voiture demande ; recul : 2.3 ft
+  const zo = sm(T.zoomOut, T.zoomOut + 1.25, t);
+  const z = lerp(6.2 + 0.7 * ss(T.grab + 0.2, T.zoomOut, t), 1.05, zo), fx = lerp(HANDLE[0] + 40, 40, zo), fy = lerp(HANDLE[1] + 20, -300, zo);
+  const I = Impact.tier('moyen'), sh = Impact.secousse(t, T.grab, I), dip = Impact.enfonce(t, T.grab, 0.02) * 400;
+  g.save(); g.translate(sh.x, sh.y); g.translate(540, 980); g.rotate(sh.rot); g.scale(z, z); g.translate(-fx, -fy);
+  g.fillStyle = lin(0, -1600, 0, 0, [[0, C.sky0], [1, '#1A2436']]); g.fillRect(-1400, -1800, 2800, 1800); g.fillStyle = '#1B2332'; g.fillRect(-1400, 0, 2800, 600);
+  g.fillStyle = 'rgba(160,190,255,0.08)'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(-900 + i * 360, -700 - 120 * rnd(i), 60 + 40 * rnd(i + 3), 0, TAU); g.fill(); }
+  carProfile(t, { head: 0, tail: 0, blink: 0, interior: 0 });
+  // la question : anneaux bleus depuis la poignée, et le rayon d'écoute qui se dessine (2.3 ft ≈ 0,7 m ; 870 unités ≈ 4,6 m)
+  const RR = 132, rg = ss(T.zoomOut + 0.2, T.zoomOut + 1.25, t);
+  ringsAt(HANDLE[0], HANDLE[1], t, T.grab + 0.06, 0.55, 60, CYAN, 3, 2, 0.18, 8);
+  ringsAt(HANDLE[0], HANDLE[1], t, V.asks, 0.6, RR - 8, CYAN, 5, 3, 0.25, 8);
+  ringsAt(HANDLE[0], HANDLE[1], t, V.asks + 1.0, 0.6, RR - 8, CYAN, 5, 2, 0.25, 8);
+  if (rg > 0.01) { g.save(); g.setLineDash([10, 9]); g.strokeStyle = CYAN; g.lineWidth = 6; g.globalAlpha = 0.9; g.beginPath(); g.arc(HANDLE[0], HANDLE[1], RR, -Math.PI / 2, -Math.PI / 2 + TAU * rg); g.stroke(); g.setLineDash([]);
+    g.fillStyle = `rgba(92,209,255,${0.16 * rg})`; g.beginPath(); g.arc(HANDLE[0], HANDLE[1], RR, 0, TAU); g.fill(); g.restore(); }
+  // la main : jaillit de très près (énorme, floue) puis serre le levier
+  const u = cl((t - T.C) / (T.grab - T.C)), e = 1 - Math.pow(1 - u, 3);
+  const gs = lerp(1.0, 0.16, e) * (1 - 0.15 * zo), gx = lerp(HANDLE[0] + 160, HANDLE[0] - 4, e), gy = lerp(HANDLE[1] + 120, HANDLE[1] + 19 + dip / z, e);
+  const ga = 1 - ss(T.zoomOut + 0.9, T.zoomOut + 1.25, t);
+  if (u < 1) for (let k = 3; k >= 1; k--) { const e2 = 1 - Math.pow(1 - cl(u - 0.06 * k), 3); glove(lerp(HANDLE[0] + 160, HANDLE[0] - 4, e2), lerp(HANDLE[1] + 120, HANDLE[1] + 19, e2), lerp(1.0, 0.16, e2), 0.18 * ga, -0.15); }
+  glove(gx, gy, gs, ga, -0.15);
+  g.restore();
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(112,122,160)'; g.fillRect(0, 0, 1080, 1920); g.restore();
+  Impact.eclat(g, t, T.grab, 1);
+  vignette(0.45);
+  if (!MUET) {
+    const k1 = ss(T.grab + 0.1, T.grab + 0.25, t) * (1 - ss(T.zoomOut + 1.1, T.zoomOut + 1.3, t)); chip('KEY?', 540 + 220 * (1 - zo), 640 + 120 * zo, k1, CYAN, 56);
+    if (rg > 0.05) { const ft = (2.3 * rg).toFixed(1); txt(`${ft} ft`, 540 + (HANDLE[0] - fx) * z + 0, 980 + (HANDLE[1] - fy) * z - RR * z - 170, 80, CYAN, ss(T.zoomOut + 0.3, T.zoomOut + 0.5, t), 900); }
+    const k2 = ss(T.zoomOut + 1.3, T.zoomOut + 1.5, t); txt('THAT’S ALL IT HEARS', 540, 420, 56, CREAM, k2, 900);
+  }
+}
+function shotD(t) {             // le relais : 3:05, deux boîtiers, la question passe, la clé répond, la voiture entend
+  const z = lerp(1.22, 1.3, ss(T.D, T.R2, t));
+  const [qa, qb, qc, qd, qe, qf] = T.relay;
+  const g1 = Math.max(ss(T.th1, T.th1 + 0.3, t) * (0.5 + 0.2 * Math.sin(t * 6)), ss(qa + 0.25, qa + 0.3, t)), c1 = t > qf - 0.05 ? ORANGE : CYAN;
+  const g2 = Math.max(ss(T.th2, T.th2 + 0.3, t) * (0.5 + 0.2 * Math.sin(t * 6 + 1)), ss(qb + 0.25, qb + 0.3, t)), c2 = t > qe - 0.1 ? ORANGE : CYAN;
+  const led = Math.max(blinkOn(t, qd, 0.18) ? 1 : 0, blinkOn(t, qd + 0.3, 0.18) ? 1 : 0);
+  g.save(); cam(z, 520, 1180);
+  wideShot(t, { carX: CARW.x, head: 0, tail: 0, blink: blinkOn(t, T.unlock) || blinkOn(t, T.unlock + 0.2), interior: ss(T.unlock, T.unlock + 0.3, t) * 0.6, thiefIn: false,
+    thief1: ss(T.th1 - 0.2, T.th1 + 0.2, t), thief2: ss(T.th2 - 0.2, T.th2 + 0.2, t), g1, g2, c1, c2, ledK: led, ring: 0.7 * ss(T.D, T.D + 0.4, t) });
+  // la chaîne : bleu = la question de la voiture, orange = la réponse de la clé
+  ringsAt(H_W[0], H_W[1], t, qa, 0.35, 70, CYAN, 5, 2, 0.15, 6);
+  beam(BOX1[0], BOX1[1], BOX2[0], BOX2[1], t, qb, 0.35, CYAN);
+  ringsAt(BOX2[0], BOX2[1], t, qc, 0.4, 330, CYAN, 6, 2, 0.15, 10);
+  ringsAt(FOBW[0], FOBW[1] + 35, t, qd, 0.45, 300, ORANGE, 6, 3, 0.15, 6);
+  beam(BOX2[0], BOX2[1], BOX1[0], BOX1[1], t, qe, 0.35, ORANGE);
+  ringsAt(BOX1[0], BOX1[1], t, qf, 0.4, 90, ORANGE, 5, 2, 0.15, 6);
+  g.restore();
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(150,160,190)'; g.fillRect(0, 0, 1080, 1920); g.restore();
+  vignette(0.45);
+  // horloge : 3:07 qui recule à 3:05 (retour en arrière)
+  const rw = ss(T.D, T.D + 0.35, t); clock(rw < 0.5 ? '3:07' : rw < 0.85 ? '3:06' : '3:05', t, 1);
+  if (!MUET) {
+    const S = (x, y) => [540 + (x - 520) * z, 1000 + (y - 1180) * z];
+    let [x, y] = S(BOX1[0], BOX1[1]); chip('BOX', x + 20, y - 230, ss(T.th1 + 0.2, T.th1 + 0.4, t) * (1 - ss(qa - 0.2, qa, t)), CYAN, 38);
+    [x, y] = S(BOX2[0], BOX2[1]); chip('BOX', x + 10, y - 230, ss(T.th2 + 0.2, T.th2 + 0.4, t) * (1 - ss(qa - 0.2, qa, t)), CYAN, 38);
+    [x, y] = S(FOBW[0], FOBW[1]); chip('YES!', x, y - 150, ss(qd, qd + 0.1, t) * (1 - ss(T.R2 - 0.1, T.R2, t)), ORANGE, 44);
+  }
+}
+function shotR2(t) {            // R2 : de face, les phares se rallument sur nous
+  const u = cl((t - T.R2on - 0.1) / (T.E - T.R2on - 0.1)), k = Math.pow(u, 1.8), s = 0.62 * (1 + 1.2 * k), cy = 1180 + 120 * k;
+  const sh = Impact.secousse(t, T.R2on, Impact.tier('moyen'));
+  g.save(); g.translate(sh.x, sh.y);
+  nightSky(t, 1280); facadeA();
+  frontCarNight(t, { s, cx: 540, cy, dome: 0.8 });
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(92,104,140)'; g.fillRect(-100, -100, 1280, 2120); g.restore();
+  frontCarLights({ s, cx: 540, cy, lights: ss(T.R2on, T.R2on + 0.04, t), blink: blinkOn(t, T.R2, 0.08), glare: 0.25 * (1 - ss(T.R2on, T.R2on + 0.25, t)) * ss(T.R2on, T.R2on + 0.02, t) });
+  g.restore();
+  vignette(0.55);
+}
+const PICK = (() => { const a = []; for (let i = 0; i < 35; i++) a.push([rnd(i * 13 + 5), i]); a.sort((x, y) => x[0] - y[0]); const s = new Set(a.slice(0, 18).map(p => p[1])); const order = [...s]; return { s, order }; })();
+function miniCar(x, y, s, lit, col = CREAM) { g.save(); g.translate(x, y); g.scale(s, s);
+  rr(-60, -30, 120, 60, 18, col); rr(-44, -62, 88, 40, 14, col); rr(-36, -56, 72, 28, 8, '#1A2532');
+  for (const sd of [-1, 1]) { g.fillStyle = lit ? '#FFF6D8' : '#9A9384'; if (lit) shadow(18, 'rgba(255,240,200,0.9)'); g.beginPath(); g.arc(sd * 38, -6, 10, 0, TAU); g.fill(); noShadow(); rr(sd * 44 - 12, 26, 24, 16, 5, '#0B0E14'); }
+  g.restore(); }
+function shotE(t) {             // NICB 2016 : 35 voitures, 18 parties
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = rad(540, 900, 50, 900, [[0, 'rgba(40,60,95,0.6)'], [1, 'rgba(14,22,33,0)']]); g.fillRect(0, 0, 1080, 1920);
+  let gone = 0;
+  for (let i = 0; i < 35; i++) { const c = i % 5, r = Math.floor(i / 5), x = 540 + (c - 2) * 185, y = 590 + r * 122;
+    const ap = sm(T.E + i * 0.035, T.E + 0.2 + i * 0.035, t); if (ap < 0.01) continue;
+    const j = PICK.order.indexOf(i), go = j >= 0 ? sm(V.drove + 0.05 + j * 0.07, V.drove + 0.45 + j * 0.07, t) : 0; if (go > 0.5) gone++;
+    g.save(); g.globalAlpha = ap * (1 - go); miniCar(x + 900 * go * go, y - 40 * go, 0.95 * (0.6 + 0.4 * ap) * (1 + 0.6 * go), go > 0.02, j >= 0 && go > 0.02 ? ORANGE : CREAM); g.restore(); }
+  if (!MUET) {
+    txt('NICB TEST · 2016', 540, 250, 50, 'rgba(244,241,234,0.8)', ss(T.E, T.E + 0.2, t), 800);
+    const n = Math.round(18 * ss(V.drove, V.drove + 0.05 + 17 * 0.07 + 0.4, t));
+    if (t < V.drove) txt('35 CARS', 540, 370, 96, CREAM, ss(V.nicb + 0.6, V.nicb + 0.9, t), 900);
+    else { txt(`${n} / 35`, 540, 365, 110, ORANGE, 1, 900); txt('DROVE AWAY', 540, 470, 56, CREAM, ss(V.drove + 0.3, V.drove + 0.5, t), 900); }
+  }
+}
+function shotF(t) {             // plan de la maison vu de dessus : la clé loin de la porte, hors de portée du boîtier
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(92,209,255,0.08)'; g.lineWidth = 2; for (let x = 0; x < 1080; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y < 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  const a = ss(T.F, T.F + 0.2, t);
+  g.save(); g.translate(0, -170); g.save(); g.globalAlpha = a; g.strokeStyle = CREAM; g.lineWidth = 14; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(640, 1240); g.lineTo(140, 1240); g.lineTo(140, 420); g.lineTo(940, 420); g.lineTo(940, 1240); g.lineTo(780, 1240); g.stroke();     // murs, porte entre 640 et 780
+  g.lineWidth = 8; g.beginPath(); g.moveTo(540, 420); g.lineTo(540, 760); g.moveTo(140, 820); g.lineTo(420, 820); g.moveTo(540, 900); g.lineTo(540, 1240); g.stroke();
+  g.strokeStyle = 'rgba(244,241,234,0.5)'; g.lineWidth = 4; g.beginPath(); g.arc(640, 1240, 140, -Math.PI / 2, 0); g.stroke();                              // battant de porte
+  g.restore();
+  // dehors : le boîtier contre la porte, sa portée (quelques mètres)
+  const bx = 710, by = 1330; g.save(); g.globalAlpha = a; g.setLineDash([14, 12]); g.strokeStyle = CYAN; g.lineWidth = 5; g.beginPath(); g.arc(bx, by, 290, 0, TAU); g.stroke(); g.setLineDash([]);
+  g.fillStyle = 'rgba(92,209,255,0.07)'; g.beginPath(); g.arc(bx, by, 290, 0, TAU); g.fill(); shadow(24, CYAN); rr(bx - 26, by - 20, 52, 40, 10, '#1C2230'); g.fillStyle = CYAN; rr(bx - 16, by - 12, 32, 24, 6, CYAN); noShadow(); g.restore();
+  ringsAt(bx, by, t, T.F + 0.3, 0.7, 270, CYAN, 4, 3, 0.3, 10);
+  // la clé : du crochet près de la porte vers le fond de la maison
+  const m = sm(V.door + 0.1, V.door + 0.9, t), kx = lerp(700, 300, m), ky = lerp(1150, 560, m);
+  if (m > 0.02 && m < 0.98) { g.save(); g.globalAlpha = 0.6; g.strokeStyle = ORANGE; g.lineWidth = 6; g.setLineDash([4, 14]); g.lineCap = 'round'; g.beginPath(); g.moveTo(700, 1150); g.lineTo(kx, ky); g.stroke(); g.setLineDash([]); g.restore(); }
+  g.save(); g.globalAlpha = a; keyFob(t, kx, ky - 60, 0.36, 0); g.restore();
+  g.restore();
+  if (!MUET) { const inR = Math.hypot(kx - bx, ky - by) < 290; chip(inR ? 'IN REACH' : 'OUT OF REACH', 540, 300, ss(T.F + 0.2, T.F + 0.4, t), inR ? RED : GREEN, 50); }
+}
+const POUCH_XY = [0, 0];
+function shotF2(t) {            // la poignée : la clé est dans la pochette ; la voiture demande, rien ne répond
+  const z = 5.0, fx = HANDLE[0] + 60, fy = HANDLE[1] + 40;
+  g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-fx, -fy);
+  g.fillStyle = lin(0, -1600, 0, 0, [[0, C.sky0], [1, '#1A2436']]); g.fillRect(-1400, -1800, 2800, 1800); g.fillStyle = '#1B2332'; g.fillRect(-1400, 0, 2800, 600);
+  carProfile(t, { head: 0, tail: 0, blink: 0, interior: 0 });
+  ringsAt(HANDLE[0], HANDLE[1], t, T.pull + 0.08, 0.55, 90, CYAN, 2.5, 3, 0.22, 6);
+  // main nue (manche crème) qui tire la poignée ; pochette grise qui pend au poignet
+  const u = sm(T.F2, T.pull, t), tug = Impact.enfonce(t, T.pull, 0.6, 0.3) * 6;
+  g.save(); g.translate(lerp(HANDLE[0] + 120, HANDLE[0] + 8, u) + tug, lerp(HANDLE[1] + 70, HANDLE[1] + 2, u)); g.scale(0.15, 0.15); g.rotate(-0.15);
+  shadow(30, 'rgba(0,0,0,0.4)', 10, 16); g.fillStyle = '#C99A78'; g.beginPath(); g.moveTo(-170, -10); g.quadraticCurveTo(-180, -110, -80, -120); g.lineTo(160, -110); g.quadraticCurveTo(230, -90, 220, 10); g.quadraticCurveTo(210, 120, 150, 170); g.lineTo(300, 520); g.lineTo(60, 600); g.lineTo(-60, 200); g.quadraticCurveTo(-170, 120, -170, -10); g.fill(); noShadow();
+  for (let i = 0; i < 4; i++) { const fx2 = -130 + i * 88; g.fillStyle = '#D8AA88'; g.beginPath(); g.roundRect(fx2 - 40, -170, 82, 120, 38); g.fill(); g.fillStyle = 'rgba(255,255,255,0.25)'; g.beginPath(); g.ellipse(fx2, -150, 18, 10, 0, 0, TAU); g.fill(); }
+  g.fillStyle = '#E8E0CE'; g.beginPath(); g.moveTo(40, 420); g.lineTo(290, 340); g.lineTo(400, 700); g.lineTo(130, 780); g.fill();                     // manche
+  // pochette : dragonne + pochette grise matelassée, la clé dedans (on voit son bout et l'étiquette orange)
+  const pend = Math.sin(t * 5) * 0.06 + Math.sin((t - T.pull) * 14) * 0.18 * Math.exp(-Math.max(0, t - T.pull) * 4);
+  g.save(); g.translate(150, 520); g.rotate(pend);
+  g.strokeStyle = '#2A2E36'; g.lineWidth = 14; g.beginPath(); g.moveTo(-40, -30); g.quadraticCurveTo(-70, 80, -10, 130); g.moveTo(40, -30); g.quadraticCurveTo(70, 80, 10, 130); g.stroke();   // dragonne
+  g.translate(0, 130); shadow(20, 'rgba(0,0,0,0.4)', 6, 10); rr(-170, 0, 340, 300, 46, '#5E656F'); noShadow();
+  g.fillStyle = 'rgba(255,255,255,0.10)'; for (let i = 0; i < 4; i++) g.fillRect(-150, 80 + i * 52, 300, 5);
+  g.fillStyle = '#4A5059'; g.beginPath(); g.moveTo(-170, 40); g.quadraticCurveTo(-170, 0, -124, 0); g.lineTo(124, 0); g.quadraticCurveTo(170, 0, 170, 40); g.lineTo(170, 90); g.lineTo(-170, 90); g.closePath(); g.fill();   // rabat
+  g.fillStyle = '#2E333B'; rr(-36, 60, 72, 26, 10, '#2E333B');
+  const M = g.getTransform(); POUCH_XY[0] = M.e; POUCH_XY[1] = M.f + 150 * M.d;
+  g.restore();
+  g.restore();
+  g.restore();
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(112,122,160)'; g.fillRect(0, 0, 1080, 1920); g.restore();
+  vignette(0.45);
+  if (!MUET) { chip('KEY?', 760, 520, ss(T.pull + 0.1, T.pull + 0.25, t) * (1 - ss(T.pull + 0.9, T.pull + 1.0, t)), CYAN, 52);
+    const k = ss(T.pull + 0.95, T.pull + 1.1, t); chip('NO ANSWER ✓', 540, 520, k, GREEN, 54); chip('KEY IN POUCH', POUCH_XY[0], POUCH_XY[1] - 150, ss(T.F2 + 0.15, T.F2 + 0.35, t), CREAM, 40); txt('TEST IT AT YOUR CAR', 540, 300, 54, CREAM, ss(T.F2 + 0.2, T.F2 + 0.4, t), 900); }
+}
+function shotG(t) {             // A8 : la clé golden retriever ; elle répond à tous les appels
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#3A3024'], [1, '#221B13']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = rad(200, 1600, 10, 900, [[0, 'rgba(255,200,120,0.35)'], [1, 'rgba(255,200,120,0)']]); g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 3; for (let x = 60; x < 1080; x += 120) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); }
+  const dog = ss(V.retriever + 0.7, V.retriever + 1.0, t);
+  const calls = [[V.retriever + 0.25, -200, 600], [V.anyone + 0.05, 1280, 500], [V.anyone + 0.45, -200, 1300], [V.anyone + 0.8, 1280, 1250]];
+  let led = 0; calls.forEach(([c, cx, cy]) => { ringsAt(cx, cy, t, c, 0.7, 700, CYAN, 7, 2, 0.2, 40); if (blinkOn(t, c + 0.45, 0.2)) led = 1; });
+  rackAt(540, 640, 1.0);
+  keyFob(t, 540, 690, 1.45, led, 0.06 * Math.sin(t * 2.4) + 0.08 * dog * Math.sin(t * 11), dog);
+  calls.forEach(([c]) => ringsAt(540, 690 + 118 * 1.45, t, c + 0.45, 0.5, 420, ORANGE, 7, 2, 0.15, 20));
+  vignette(0.5);
+}
+function card(t) {
+  const a = ss(T.H, T.H + 0.25, t); if (a < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920); g.restore();
+  if (MUET) { g.save(); g.globalAlpha = a; keyFob(t, 540, 760, 1.0, 0); g.restore(); return; }
+  txt('WHERE ARE', 540, 560, 104, CREAM, a, 900); txt('YOUR KEYS', 540, 690, 104, CREAM, a, 900); txt('RIGHT NOW?', 540, 830, 120, ORANGE, a, 900);
+  [['BY THE DOOR', 1040], ['FAR FROM IT', 1180], ['IN A POUCH', 1320]].forEach(([s, y], i) => { const b = sm(V.question_fin + 0.05 + i * 0.12, V.question_fin + 0.3 + i * 0.12, t);
+    g.save(); g.globalAlpha = b; g.translate(540, y); g.scale(0.85 + 0.15 * b, 0.85 + 0.15 * b); rr(-260, -52, 520, 104, 52, 'rgba(244,241,234,0.08)'); g.strokeStyle = CREAM; g.lineWidth = 5; g.beginPath(); g.roundRect(-260, -52, 520, 104, 52); g.stroke(); g.restore();
+    txt(s, 540, y + 2, 54, CREAM, b, 900); });
+}
+function subCap(str, t, a, b) {       // sous-titres de la série : très gras, blanc à contour sombre, mot clé *entre étoiles* en orange
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pop = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1500, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pop, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements sonores
+const EV = [['A', 0], ['chirp', 0.0], ['blink2', T.blink[1]], ['lights', T.lights], ['roll', T.roll], ['pass', T.pass], ['gone', T.gone],
+  ['B', T.B], ['leave', T.leave], ['push', T.push],
+  ['C', T.C], ['swoosh', T.C + 0.02], ['grab', T.grab], ['ask1', T.grab + 0.06], ['zoomOut', T.zoomOut], ['ask2', V.asks], ['ask3', V.asks + 1.0],
+  ['D', T.D], ['th1', T.th1], ['th2', T.th2], ['q', T.relay[0]], ['relay1', T.relay[1]], ['relay2', T.relay[2]], ['answer', T.relay[3]], ['answer2', T.relay[3] + 0.3], ['relay3', T.relay[4]], ['relay4', T.relay[5]], ['unlock', T.unlock],
+  ['R2', T.R2], ['R2on', T.R2on],
+  ['E', T.E], ['pop', V.nicb + 0.05], ['drove', V.drove + 0.05],
+  ['F', T.F], ['keymove', V.door + 0.1], ['F2', T.F2], ['pull', T.pull], ['ask4', T.pull + 0.08], ['ok', T.pull + 0.95],
+  ['G', T.G], ['call1', V.retriever + 0.25], ['dog', V.retriever + 0.7], ['call2', V.anyone + 0.05], ['call3', V.anyone + 0.45], ['call4', V.anyone + 0.8],
+  ['H', T.H], ['chips', V.question_fin + 0.05]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.C) shotA(t); else if (t < T.D) shotC(t); else if (t < T.R2) shotD(t); else if (t < T.E) shotR2(t);
+  else if (t < T.F) shotE(t); else if (t < T.F2) shotF(t); else if (t < T.G) shotF2(t); else if (t < T.H) shotG(t);
+  card(t);
+  if (!MUET && t < T.H) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
