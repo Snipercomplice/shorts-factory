@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · Clés à la porte (en_ep59_keyrelay) publié IG 21:51Z / FB 21:50Z ; nom court et durée ajoutés (vue_reels.py).
 - 16/11 · Pitch « Can your headrest break your car window? » (1er sujet hors hiver) : 3 candidats classés avec preuve de percée mesurée, S3 pari, ouverture « écran fissuré », repères sonores nets ; source AAA 2019 ; `editorial/selection/2026-11-16_appui_tete_vitre.md`.
 - 16/11 · fin « comment GUIDE » décidée par h (prochain Reel normal, puis carton de 2 s après A9 + légende) : `editorial/reglement.md`, `en_vigueur.json`, `docs/mini_guide.md`.
 - 16/11 · Entonnoir « comment GUIDE » en service : manuel en ligne (https://snipercomplice.github.io/underthehood-site/manual/), confidentialité complétée, `guide_dm.py tourner` dans la tournée du Mac, traces effacées après 90 jours ; `config/guide.json` actif.
