@@ -1,0 +1,17 @@
+{
+ "id": "essuie_glaces_v1",
+ "lang": "en",
+ "voice_style": "conteur",
+ "lines": [
+  {"key": "hook", "text": "Frosted windshield. First move? Wipers on."},
+  {"key": "froze", "text": "But overnight, that rubber froze to the glass."},
+  {"key": "pulls", "text": "The motor pulls anyway. The blade can't move... so something has to give."},
+  {"key": "mazda", "text": "Mazda's manual warns: run them frozen, and you can damage the rubber and the motor."},
+  {"key": "off", "text": "So before you start the car: wiper lever off."},
+  {"key": "defrost", "text": "Defrost about ten minutes. Let the heat free the blades."},
+  {"key": "wipe", "text": "Then wipe."}
+ ],
+ "ligne_cle": "so something has to give.",
+ "sources": "Mazda CX-30 2024 (https://www.mazdausa.com/static/manuals/2024/cx-30/contents/65160200.html, relu 16/11) : « the wiper rubber may freeze to the glass » ; « If the wipers are operated while frozen to the glass, it could damage the wiper rubber and motor. » ; « When removing ice or snow, or cleaning the windshield, always make sure the wiper lever is in the OFF position. » Kia K5 2026 (https://ownersmanual.kia.com/full_webhelp/DL3/2026/en_US/topics/chapter4_19.html, relu 16/11) : « defrost the windshield for about 10 minutes or until the snow and/or ice is removed before using the windshield wipers » ; « If you do not remove the snow and/or ice before using the wiper and washer, it may damage the wiper and washer system. » Écarts au pitch : « Then a torn blade smears your view all winter » retiré (non sourcé) ; « Lift the blades free » → « Let the heat free the blades » (aucun manuel ne dit de soulever une lame gelée, et l'arracher peut déchirer le caoutchouc) ; « Defrost first » → « Defrost about ten minutes » (Kia).",
+ "pitch": "/mnt/project-files/pitchs/2026-11-16_essuie_glaces_givres.md (accepté par h 16/11 10:38 UTC)"
+}

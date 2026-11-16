@@ -1,0 +1,29 @@
+{
+ "story": "A car windshield is covered in ice, and turning on the wipers causes the wiper motor to overheat while trying to scrape across the frozen glass. The driver turns the wiper lever off to prevent motor damage. The defroster is then activated, melting the ice into loose water droplets. Once melted, the driver turns the wipers back on to cleanly clear the windshield.",
+ "problem": "The windshield wipers are frozen to the glass, causing the wiper motor to strain and risk burning out.",
+ "fix": "The driver turns off the wiper lever, turns on the defroster to melt the ice into water, and then wipes the glass clean.",
+ "first_frame": "The first frame shows an icy windshield with an inset diagram of a wiper control lever, suggesting a practical winter car tip that encourages watching further.",
+ "unclear": [
+  "The dark night cutaway in frames 5 and 6 is brief and somewhat hard to parse immediately."
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Replace frames 5-6 with a clearer close-up of the wiper motor straining to avoid breaking the visual continuity.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1260,
+  "candidatesTokenCount": 233,
+  "totalTokenCount": 2728,
+  "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1080
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 180
+   }
+  ],
+  "thoughtsTokenCount": 1235,
+  "serviceTier": "standard"
+ }
+}
