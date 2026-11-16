@@ -439,7 +439,7 @@ def main():
                     j = json.loads(p.stdout.strip().splitlines()[-1]); r["mesure_impact"] = j
                     ko = [c for c, ok in j.get("criteres", {}).items() if not ok]
                     print(f"    mesure_impact.py (point 10 de film-canvas) : {'tout OK' if not ko else 'hors cible : ' + ', '.join(ko)}"
-                          f" — informatif : au 16/11 ces critères échouent aussi sur la pince, aimée de h, ils ne comptent pas dans le bilan")
+                          f" — affiché pour information, non compté dans le bilan (ses seuils vivent dans mesure_impact.py)")
                 except Exception:
                     print(f"    mesure_impact.py : pas de résultat lisible ({p.stderr.strip()[:120]})")
             rapport["impacts"].append(r)
