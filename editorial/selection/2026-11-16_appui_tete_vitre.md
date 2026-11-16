@@ -52,9 +52,18 @@ Chaîne au « tu » (A2) : ça casse ? → pourquoi pas celle-là ? → qu'y a-t
 Chiffre vivant (A4) : compteur des 6 outils qui frappent, 0/6 qui reste à 0 ; « 1 in 3 » qui se remplit sur 3 voitures
 Relances : R1 ≈ 6-7 s, la vitre B éclate en milliers de cubes qui volent vers l'objectif ; R2 ≈ 15-16 s, le marteau
   frappe A face caméra, le compteur claque, la vitre ne bouge pas
-Repères sonores nets : « tink » cristallin sur chaque choc ; pluie de cubes de verre (le son satisfaisant du film) ;
-  « tok » sourd sur le feuilleté (le contraste raconte) ; 6 clics nets du compteur ; « ding » de cloche quand l'étiquette
-  apparaît ; chocs mesurés (mesure_impact.py), mix contrôlé (ecoute_mix.py)
+Plan son (référence Pixiom « How many folds to reach Mars? », envoyée par h le 16/11, mesurée : 36 s sans voix,
+  pulsation 120 BPM dès la 1re image, une note par événement sur le temps, notes qui montent 392 → 1 566 Hz, deux
+  ruptures silence + montée puis gros coup à 14 s et 32 s) :
+  - métronome dès 0 s : musique à pulsation nette (Mixkit, tempo fixe), chaque choc d'appui-tête et chaque coup
+    d'outil tombe SUR un temps ; la voix reste devant (musique ≈ −20 dB sous la voix, mais pulsation audible)
+  - compteur sonore : les 6 coups d'outils jouent 6 notes qui montent (synthèse maison, sans licence) pendant que le
+    compteur reste à 0/6 ; la 6e note est coupée net par un « tok » sourd : on entend l'échec sans le lire
+  - « 1 in 3 » : trois « ding » de cloche nets, le 3e sur la voiture feuilletée
+  - deux ruptures : ≈ 0,4 s de silence + montée avant R1 (la vitre B éclate en cubes sur le temps fort) et avant R2
+    (le marteau) ; silence mesuré par ecoute_mix.py --silences, choc par mesure_impact.py
+  - « tink » cristallin sur chaque choc, pluie de cubes de verre, « tok » sourd sur le feuilleté, « ding » quand
+    l'étiquette apparaît
 A7 / A8 / A9 : « Can your headrest break your car window? » (= titre) / « Your headrest is a pillow. It was always a
   pillow. » / « What does your window say? » (le spectateur va regarder le coin de sa vitre, puis commente)
 Fin : carton 2 s « Comment GUIDE + follow / free Winter Driving Manual » + même ligne en légende
