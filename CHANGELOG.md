@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · Analyse « ce qui sépare les Reels qui percent » (`recherche/motif_reels_percent_2026-11-16.md`) : l'hypothèse « objet en main + fonction cachée » et le filtre « conséquence immédiate » du 15/11 sont démentis par les données ; hypothèse « habitude qui coûte cher × situation du moment » écrite dans #121 avant la prochaine publication ; aucune règle changée.
 - 16/11 · Routine : bloc analyste recalculé sur le relevé IG de 06:41Z (relevé lancé à la main : aucun cron horaire de stats.yml entre 01:48Z et 06:41Z, H+3 de neige et pédale perdus) ; delta R&D posté dans #121.
 - 16/11 · Pédale dure (en_ep53_hardpedal) : feu vert de h 02:43 (« publie! »), statut video_validee, publication immédiate, exports sur tmp/export-en_ep53_hardpedal.
 - 16/11 · Pédale dure v2 (retour de h : voix trop rapide) : voix ×1,12 au lieu de ×1,253, film ralenti du même rapport (30,9 s), exports refaits.
