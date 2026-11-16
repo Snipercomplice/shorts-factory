@@ -4,7 +4,14 @@ Demande de h (16/11 22:50) : « un sujet vraiment bien, pas forcément de la nei
 A1-A9, accroche qui déclenche en un plan sans coupe avant 4 s avec cause visible, relance après chaque temps fort,
 contexte par la voix, sous-titres sur les pauses, son audible contrôlé, carton GUIDE de 2 s après A9). Ajout de h 22:50 :
 repères sonores nets et satisfaisants (cloche, clic) sur les moments clés, en plus des chocs.
-Statut : **en attente de h**.
+Statut : **accepté par h le 16/11 23:04 UTC (« go fais tes trucs »), film v1 livré le 17/11 pour feu vert**.
+
+## Décisions finales (remplacent le gabarit ci-dessous là où ils diffèrent)
+- Accroche choisie par h : « Could you break out of your own car? » (A7 = titre) ; script final : `episodes/en_ep60_headrest/script.json`.
+- h (16/11, relayé) : style pince = base fixe, **une seule variable : l'accroche**. Retirés : S3 pari (la comparaison A/B reste,
+  c'est l'explication, dans le plan d'ouverture), musique métronome (Vastness seule ≈ −20 dB sous la voix), carton GUIDE (fin sur A9).
+  Gardés : repères sonores nets (cloches qui montent sur les 6 outils, « ding » des voitures et de l'étiquette, clacs du collage).
+- Contrôle : `essais/appui_tete/CONTROLE.md` ; fiche : `editorial/experiences/en_ep60_headrest.md`.
 
 ## 1. Trois sujets candidats, classés
 
