@@ -20,7 +20,7 @@ Créée avant publication (16/11/2026 ~17:50 Paris). Statuts : fait / observatio
 | v1 | 31,8 s, voix Kore ×1,12 (87 mots), 8 plans | h : à évaluer |
 
 ## Pronostics (règle 14)
-- **h** : … (à écrire avant publication : < 3 k, 3-10 k, > 10 k)
+- **h** : … (demandé le 16/11 18:00, à écrire avant la sortie du 17/11 18:00 : < 3 k, 3-10 k, > 10 k)
 - **Claude** : 3-15 k (≈ 35 % > 10 k, ≈ 5 % > 100 k). Pour : saison froide (médiane de nos Reels de saison 10,9 k), débat réel, enjeu freins, chute et question qui font commenter. Contre : sujet « entretien » moins urgent que la pince ; un 5e Reel en 24 h sur un compte de 84 abonnés.
 
 ## Hypothèses écrites avant publication (critères de h pour le bloc A7-A9)
@@ -30,7 +30,7 @@ Créée avant publication (16/11/2026 ~17:50 Paris). Statuts : fait / observatio
 - Ce qui pourrait le faire échouer : plan du thermomètre long (7,3-13,6 s) ; dessous de caisse sombre (13,8-22 s) ; le spectateur des États sans sel ne se sent pas concerné.
 
 ## Publication
-Feu vert de h : … · créneau proposé 17/11 18:00 Bruxelles (12:00 New York) · autres Reels du 16/11 : 4 (au-delà du plafond).
+Feu vert de h : 16/11 17:59 Bruxelles « hmmmm publie » · puis « non maintenant » 17:00Z → publish_at 2026-11-16T17:05:00Z (18:05 Bruxelles, 12:05 New York) · **5e Reel du 16/11** (plafond 3 dépassé, choix de h) : à comparer avec prudence (même jour que pédale, essuie-glaces, statique, file voisine).
 
 ## Stats
 Unités : % regardé et partages ‰ = API (`mesures/stats_reels.csv`, par vue) ; abandon = panneau IG (par compte touché).
