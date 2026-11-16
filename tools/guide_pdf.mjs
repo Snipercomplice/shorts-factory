@@ -14,6 +14,15 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, de
 await page.goto("file://" + path.resolve(src));
 await page.waitForFunction(() => window.PRET === true, null, { timeout: 20000 });
 await page.evaluate(() => document.fonts.ready);
+// contrôle : aucun élément ne doit passer sous le pied de page (bas de page − 100 px) ni sortir à droite
+const deb = await page.evaluate(() => [...document.querySelectorAll("section.page")].map((sec, i) => {
+  const r0 = sec.getBoundingClientRect(); let bas = 0, droite = 0;
+  sec.querySelectorAll("*").forEach(el => { if (el.closest(".ftr") || el.tagName === "CANVAS" && el.style.position === "absolute") return;
+    const r = el.getBoundingClientRect(); if (r.height && r.width) { bas = Math.max(bas, r.bottom - r0.top); droite = Math.max(droite, r.right - r0.left); } });
+  return { page: i + 1, bas: Math.round(bas), droite: Math.round(droite), haut: Math.round(r0.height) };
+}));
+for (const d of deb) if (d.bas > d.haut - 100 || d.droite > 1080) console.log(`DÉBORDEMENT page ${d.page} : bas ${d.bas}/${d.haut - 100}, droite ${d.droite}/1080`);
+console.log("remplissage (bas du contenu, px) : " + deb.map(d => `${d.page}:${d.bas}`).join(" "));
 await page.pdf({ path: out, width: "1080px", height: "1920px", printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
 if (pngDir) {
   fs.mkdirSync(pngDir, { recursive: true });

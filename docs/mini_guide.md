@@ -1,6 +1,6 @@
 # Mini-guide « comment GUIDE » : envoi en message privé Instagram
 
-Décision de h (16/11/2026 21:24) : un guide gratuit envoyé en message privé à qui commente GUIDE, réservé aux abonnés, pour bâtir l'audience avant tout produit payant. Guide : `guides/winter_cheat_sheet/` (« The Winter Car Cheat Sheet », 9 pages format téléphone, 10 gestes tirés des Reels publiés, `SOURCES.md`). Outil : `tools/guide_dm.py`, interrupteur `config/guide.json` (`actif: false` tant que h n'a pas dit go).
+Décision de h (16/11/2026 21:24) : un guide gratuit envoyé en message privé à qui commente GUIDE, réservé aux abonnés, pour bâtir l'audience avant tout produit payant. Guide : `guides/winter_manual/` (« The Winter Driving Manual », 22 pages format téléphone, 7 chapitres, 4 listes à cocher, 19 sources officielles dans `SOURCES.md`). La v1 tirée de nos Reels a été refusée par h (« pas nos vidéos », « pro max », « réelle valeur »). Outil : `tools/guide_dm.py`, interrupteur `config/guide.json` (`actif: false` tant que h n'a pas dit go).
 
 ## Ce que l'API officielle permet (pages Meta relues le 16/11/2026)
 | Point | Fait | Source |
