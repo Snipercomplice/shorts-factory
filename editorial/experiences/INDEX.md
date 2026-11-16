@@ -41,6 +41,8 @@ rétroviseur, clé morte, essence, freins, volant) : 1 600 à 2 900 vues, 44-56 
 erreur qui a une **conséquence physique immédiate et visible** (étincelle, huile au sol) : c'est l'urgence, (3) un
 **geste ou un procédé utile** à la fin. Les meilleurs suivants plafonnent à 4,3 k (ép. 22, carburant premium : un mythe
 d'argent, sans urgence).
+> **16/11 : filtre démenti.** Le garage, classé ci-dessous parmi les échecs (« CO lent et invisible »), a fait 43 k vues à H+19. Analyse et hypothèse à tester : `../../recherche/motif_reels_percent_2026-11-16.md`.
+
 **Ce qui a échoué au même filtre** : tapis (rare, conséquence lointaine), phares fantômes (rien ne se passe sous les
 yeux), garage (CO lent et invisible), portière (conséquence faible), poignée de coffre (berlines seulement).
 **Observation** : la clé morte donnait la solution dès la 2e phrase et a quand même passé 10 k : le sujet (largeur +
