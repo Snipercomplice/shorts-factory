@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · Tournée launchd du Mac toutes les heures au lieu de 15 min, en basse priorité (ProcessType Background, LowPriorityIO, Nice 10) : GitHub Actions publie déjà toutes les 30 min, le Mac reste en secours (stats, calage, radar). Créneau Instagram : au pire ~1 h de retard si GitHub saute un passage.
 - 16/11 · Yeux (en_hn02_eyes, hors niche) : feu vert de h 14:34 (« publie! »), compte actuel, statut video_validee, publication immédiate (2026-11-16T13:42:00Z), exports sur tmp/export-en_hn02_eyes.
 - 16/11 · Expérience hors niche « In a mirror, your eyes never move » (en_hn02_eyes, carte blanche de h) : 34,8 s, voix Kore ×1,12, miroir → bandeaux THEY SEE / YOU SEE → bande de film (le cerveau efface le flou, compteur 100,000+, image antidatée) → horloge figée → caméra frontale ; `essais/yeux/`, fiche d'expérience, attend l'évaluation de h et son choix du compte. `tools/son_canvas.py` : moyenne glissante O(N) (`moyenne`) dans `ducking`.
 - 16/11 : statique à la pompe (en_ep55) : pronostic de h noté (5 k), fiche, index et statut.
