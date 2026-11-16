@@ -38,6 +38,11 @@ def _jeton_brut():
     return None, None
 
 
+def jeton_present():
+    """Jeton présent : suffit pour modifier nos propres vidéos (descriptions), audit ou pas."""
+    return _jeton_brut()[0] is not None
+
+
 def actif():
     """True seulement si h a allumé l'interrupteur (audit validé) ET qu'un jeton existe."""
     allume = os.path.exists(INTERRUPTEUR) or os.environ.get("YOUTUBE_API_AUDITE") == "1"
@@ -136,6 +141,32 @@ def reprogrammer(video_id, cfg, quand):
     """Change la date de publication d'une vidéo programmée (status remplacé en entier : on renvoie tous ses champs)."""
     body = {"id": video_id, "status": _statut(cfg, quand)}
     _requete("PUT", f"{API}/videos?part=status", json.dumps(body).encode(), _auth({"Content-Type": "application/json"}))
+
+
+def maj_description(video_id, texte):
+    """Remplace la description d'une vidéo de la chaîne ; titre, catégorie, tags et langues sont renvoyés tels quels
+    (videos.update remplace tout le snippet)."""
+    _, _, r = _requete("GET", f"{API}/videos?part=snippet&id={urllib.parse.quote(video_id)}", headers=_auth())
+    items = r.get("items") or []
+    if not items:
+        raise Erreur(f"vidéo {video_id} introuvable sur la chaîne")
+    v = items[0]["snippet"]
+    sn = {k: v[k] for k in ("title", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in v}
+    sn["description"] = texte
+    _requete("PUT", f"{API}/videos?part=snippet", json.dumps({"id": video_id, "snippet": sn}).encode(),
+             _auth({"Content-Type": "application/json"}))
+
+
+def trouver_par_titre(titre):
+    """Identifiant d'une des 50 dernières vidéos de la chaîne dont le titre est exactement celui-ci, sinon None."""
+    _, _, r = _requete("GET", f"{API}/channels?part=contentDetails&mine=true", headers=_auth())
+    pl = r["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    _, _, r = _requete("GET", f"{API}/playlistItems?part=snippet&maxResults=50&playlistId={urllib.parse.quote(pl)}",
+                       headers=_auth())
+    for it in r.get("items") or []:
+        if it["snippet"]["title"].strip() == titre.strip():
+            return it["snippet"]["resourceId"]["videoId"]
+    return None
 
 
 if __name__ == "__main__":
