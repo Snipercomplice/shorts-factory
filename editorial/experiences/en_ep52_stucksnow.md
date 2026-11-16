@@ -14,7 +14,7 @@ Sélection : `editorial/selection/2026-11-15_coince_neige_antipatinage.md`. Doss
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v1.1 | retours de h 01:19 : roue visible à 0 s, tableau masqué dans le moyeu, carton opaque, POWER CUT | h : à venir |
+| v1.1 | retours de h 01:19 : roue visible à 0 s, tableau masqué dans le moyeu, carton opaque, POWER CUT | h 01:28 : « publie mtn » → **validé** |
 | v1 | voix Kore 7 phrases ×1,25 (21,8 s) ; film 22,0 s ; 2 planches de correction (jauges, étiquettes dans le cadre, zoom ×4, manuel compact, bouton à gauche, caméra qui suit la sortie) ; manuel agrandi après lecture aveugle | h : à venir |
 
 ## Hypothèses écrites avant publication
@@ -26,7 +26,7 @@ Sélection : `editorial/selection/2026-11-15_coince_neige_antipatinage.md`. Doss
 - Question laissée ouverte (A2) : « ça coupe tout ? » → appui bref = antipatinage seul ; > 3 s à l'arrêt (Toyota) = stabilité aussi ; tout se réactive au redémarrage (Honda).
 
 ## Publication
-Feu vert de h : — · publish_at — · FB — / IG —
+Feu vert de h : 16/11 01:28 Bruxelles « publie mtn » · publish_at à l'heure du merge · FB — / IG — (à relever)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
