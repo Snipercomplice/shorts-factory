@@ -1,5 +1,6 @@
 export type Episode = {
   id: string
+  serie: string
   numero: number
   sujet: string
   etape: string
@@ -15,6 +16,9 @@ export type Vue = {
   episodes: Episode[]
   attente: string[]
   stats: string[]
+  abonnes: string[]
+  tournee: string[]
+  alertes: string[]
   journal: string[]
 }
 
