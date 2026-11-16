@@ -16,3 +16,4 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Répondre « ok #30 » (partage + fin « send it to someone »), fil « Rendre les épisodes partageables »
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
+- Reel lavage en hiver (en_ep57_winterwash, 1er A7-A9) : regarder `/mnt/project-files/videos/lavage/final/Lavage_Instagram.mp4` (son : musique audible), écrire le pronostic (< 3 k, 3-10 k, > 10 k), puis feu vert ou corrections ; créneau proposé 17/11 18:00 Bruxelles (fil « Produire le Reel geste qui divise »)

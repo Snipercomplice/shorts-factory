@@ -1,0 +1,45 @@
+# en_ep57_winterwash · Should you wash your car in winter? (1er Reel A7-A9)
+
+Créée avant publication (16/11/2026 ~17:50 Paris). Statuts : fait / observation / hypothèse.
+
+## Concept
+- **Sujet** : laver sa voiture en hiver · **Sélection** : `/mnt/project-files/pitchs/2026-11-16_laver_hiver.md`, accepté par h 16/11 16:21 UTC (« c'est le pitch à avoir »).
+- **Spectateur** : croit « inutile, elle sera sale demain ; il gèle, donc rien ne rouille » ; vit la croûte blanche après chaque route salée ; découvre que l'eau salée ne gèle pas (jusqu'à −6 °F) et reste sur les conduites de frein.
+- **Hook (A7)** : 0 s, bas de portière crème couvert de croûte blanche, une gerbe de neige salée le frappe ; voix « Should you wash your car in winter? » = titre YouTube = 1re ligne de légende ; écrit en haut WASH IT IN WINTER? (≤ 5 mots, règle 5).
+- **Progression** : ça se resalit demain (coup d'éponge puis nouvelle gerbe) → la croûte, c'est du sel (loupe, A3) → il gèle, donc pas de rouille ? (thermomètre, A4 : WATER gèle à 32 °F, SALT WATER reste liquide jusqu'à −6 °F) → sous la voiture, sur les conduites de frein → NHTSA ×14 (3,0 contre 43,0) → « So yes: wash it. And rinse underneath. » à 77 % de la durée.
+- **Fin** : A8 « Your car isn't dirty. It's seasoned. » (salière géante) ; A9 « Be honest: do you wash yours in winter? » (carton YES / NO). Remplacent « send this to ».
+
+## Gel et bloc A7-A9 (à lire avant tout bilan)
+- 4e Reel des 10 du gel (après pédale, essuie-glaces, statique), **1er avec A7-A9**, ajoutés **pendant le gel sur décision de h** (16/11 vers 16 h, `editorial/reglement.md`). Le bilan sépare donc deux séries : Reels « règlement + A1-A6 » (pédale, essuie-glaces, statique) et Reels « règlement + A1-A9 » (à partir de celui-ci). Ne pas attribuer à A7-A9 un écart mesuré contre les Reels d'avant le 16/11.
+- Les trois accents étant lancés ensemble, le bilan juge le bloc, pas un accent.
+- Autre variable qui change en même temps (signalée) : **musique et ambiances audibles** (h 16/11 17:22 : « sons d'ambiance satisfaisants, sans saturer ») : musique ≈ −20 dB sous la voix au lieu de ≈ −34.
+
+## Versions
+| Version | Ce qui change | Qui juge, verdict |
+|---|---|---|
+| v1 | 31,8 s, voix Kore ×1,12 (87 mots), 8 plans | h : à évaluer |
+
+## Pronostics (règle 14)
+- **h** : … (à écrire avant publication : < 3 k, 3-10 k, > 10 k)
+- **Claude** : 3-15 k (≈ 35 % > 10 k, ≈ 5 % > 100 k). Pour : saison froide (médiane de nos Reels de saison 10,9 k), débat réel, enjeu freins, chute et question qui font commenter. Contre : sujet « entretien » moins urgent que la pince ; un 5e Reel en 24 h sur un compte de 84 abonnés.
+
+## Hypothèses écrites avant publication (critères de h pour le bloc A7-A9)
+- **Abandon < 3 s < 27 %** (médiane 32,5 %, top 24 %) : la question oui/non dite dès 0,4 s et la gerbe à 0,1 s.
+- **Partages > 1,5 ‰** des vues (médiane ≈ 0,5 ‰) : la chute « It's seasoned » et la question.
+- **Commentaires ≥ 3 × la médiane** : médiane IG à H+24 = **1** (36 Reels, `mesures/stats_reels.csv`, notre propre commentaire épinglé compris) → **≥ 3 commentaires d'inconnus**, hors le nôtre.
+- Ce qui pourrait le faire échouer : plan du thermomètre long (7,3-13,6 s) ; dessous de caisse sombre (13,8-22 s) ; le spectateur des États sans sel ne se sent pas concerné.
+
+## Publication
+Feu vert de h : … · créneau proposé 17/11 18:00 Bruxelles (12:00 New York) · autres Reels du 16/11 : 4 (au-delà du plafond).
+
+## Stats
+Unités : % regardé et partages ‰ = API (`mesures/stats_reels.csv`, par vue) ; abandon = panneau IG (par compte touché).
+
+| Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages ‰ | Commentaires | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| H+3 | | | | | | | | | |
+| H+24 | | | | | | | | | |
+| H+72 | | | | | | | | | |
+
+## Ce qu'on en apprend
+- …
