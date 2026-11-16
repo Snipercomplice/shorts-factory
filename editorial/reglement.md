@@ -92,6 +92,13 @@ Reel et les suivants**, malgré le gel (règle 13) ; **A7 et A9 remplacent la fi
 Critères de bilan (sur les 3 premiers Reels A7-A9, contre la médiane ère 2) : skip 3 s < 27 %, partages > 1,5 ‰,
 commentaires × 3. Le choix du sujet favorise un geste qui divise les conducteurs (pistes dans la recherche, à sourcer).
 
+## Mise à jour (h, 16/11/2026 19:03-19:14) : structure choisie selon le sujet, S1 pour le prochain Reel
+h : « t'es pas obligé de caler un compteur ». Le test porte sur **une structure neuve du catalogue** (une variable,
+règle 10), choisie après le sujet (leçon du 16/11 : les traits des succès d'abord, la structure ensuite). Prochain Reel :
+« neige sur le toit » (`/mnt/project-files/pitchs/2026-11-16_neige_toit.md`, accepté par h 19:14), structure **S1 ironie
+dramatique**. Critère et garde-fou inchangés (perte 3-12 s ≤ 15 points ; balayage à 3 s ≤ 32,5 %). La section S2
+ci-dessous reste comme option.
+
 ## Structure S2 « compte à rebours » (h, 16/11/2026 18:52) : dès le prochain Reel
 Décision de h sur `recherche/structures_narratives_2026-11-16.md` (carte « Quand tester la première structure neuve ? »,
 réponse « Dès le prochain Reel »). Usage de la règle 10 (une seule variable : la structure) ; aucune autre règle ni accent ne
