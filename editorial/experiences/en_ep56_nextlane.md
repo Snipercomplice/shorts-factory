@@ -27,6 +27,7 @@ Dossier : `essais/file/` (film.html, sim.js, son.py, voix/, CONTROLE.md).
 
 ## Publication
 Feu vert de h : 16/11 14:57Z (15:57 Bruxelles) « publie » · compte : actuel (@underthehoodcars IG + FB) · publish_at : 2026-11-16T15:06:00Z · pronostic de h : non donné avant publication · 4e Reel du 16/11 (au-delà du plafond de 3, sur demande de h)
+**PUBLIÉ** : FB 14:58Z (id 1513779620568703, https://www.facebook.com/reel/1513779620568703), IG 15:00Z (id 18157370521549205), question en commentaire. Jalons H+3 19:00, H+24 17/11 16:00, H+72 19/11 16:00 (Bruxelles).
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
