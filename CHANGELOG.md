@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · Statique à la pompe v2 : ouverture sur le feu déjà allumé, téléphone à la main (fausse piste), ralenti, WHAT STARTED THIS?, ◀◀ sur « But » (retour de h « le début n'est pas assez percutant »).
 - 16/11 · Reel « statique à la pompe » (en_ep55_pumpstatic) produit : 31,3 s, voix Kore ×1,12, 1er avec les accents A1-A6 (registre PEI PHONE 0 / STATIC ~200, compteur 1 500 → 18 000 V pendant que l'air sèche, portière qui pique) ; `essais/statique/`, fiche d'expérience, attend l'évaluation, le pronostic et le feu vert de h.
 - 16/11 · Pitch « statique à la pompe » accepté par h (12:00 UTC) ; ancien ép. 26 flat2d remplacé (puce A_FAIRE_H retirée) ; production en fil neuf.
 - 16/11 · Essuie-glaces (en_ep54_frozenwipers) publié : FB 12:41, IG 12:43 Bruxelles (reel DfzRkKcCusQ) ; pronostic de h 3-10 k écrit dans la fiche d'expérience (règle 14), même fourchette que Claude.

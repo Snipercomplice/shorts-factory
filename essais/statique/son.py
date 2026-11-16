@@ -2,7 +2,7 @@
 """Bande-son du Reel « statique à la pompe » (film.html). Instants = timeline.json exportée par la scène.
 Le son raconte la station de nuit (bourdon des néons, essence qui coule dans le réservoir pendant tout le film), l'intérieur chaud et étouffé
 (portière qui se ferme, souffle du chauffage, frottement du tissu, petits crépitements qui montent avec la tension), puis l'étincelle et
-le feu éclair au goulot, le retour arrière et le geste calme (petite décharge sur la portière, pistolet repris sans bruit d'arc).
+le feu éclair au goulot, le retour arrière et le geste calme. v2 : ouverture sur le feu déjà allumé (0 s), ralenti, ◀◀ sur « But » (petite décharge sur la portière, pistolet repris sans bruit d'arc).
 Enregistrements Mixkit (Mixkit Sound Effects Free License, sans crédit ; MANIFEST : /mnt/project-files/son/statique/MANIFEST.md) :
 statique/src/2967 « Electric static » (étincelles), 2939 « Static electric crackles » (charge qui monte), 1344 « Fast ignition fire »,
 817 « Car door close » ; réutilisés : essence/src/3140 (essence qui coule), essence/src/2858 (pistolet), clim/src/1833 (souffle),
@@ -54,6 +54,11 @@ def main():
     fl = lire(f"{S}/essence/src/3140.wav"); fl = bande(fl, 80, 2200); fl = np.resize(fl / rms(fl), (N, 2))
     flB = bande(fl, 60, 500)
     fx += fl * (db(-34) * (1 - inB))[:, None] + flB * (db(-40) * inB)[:, None]
+    # 3 bis. ouverture (v2) : le feu est déjà là à 0 s (souffle de flamme), ralenti, puis retour arrière sur « But »
+    fire0 = norm(lire(f"{Q}/1344.wav"))
+    poser(fx, bande(fire0, 60, 9000), 0.0, 0.05, 0.6, -8, fi=0.002, fo=0.2)
+    poser(fx, bande(fire0, 60, 3000), 0.45, 0.5, 0.5 + e("rewh") - 0.45, -25, fi=0.15, fo=0.4)   # sous la voix : feu étouffé (ralenti)
+    poser(fx, norm(bande(norm(lire(f"{P2}/trans_fast_whoosh.wav"))[::-1].copy(), 200, 5000)), e("rewh"), 0, 0.6, -15)
     # 4. A1 : téléphone en poche, autocollant, registre (comptage), « Static. », charges sur le sweat
     poser(fx, froissement(), e("pocket") - 0.3, 0, None, -24, fi=0.02, fo=0.1)
     poser(fx, tock(380, 0.1), e("sign"), 0, None, -20)
@@ -93,7 +98,7 @@ def main():
     mix = amb + fx + voixm
     mix[-int(0.04 * SR):] *= np.linspace(1, 0, int(0.04 * SR))[:, None]
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
-    for nom, a0, a1 in [("station", 2.0, 4.0), ("portière", e("seat"), e("seat") + 0.4), ("frottement", r0 + 0.2, e("dry")), ("crépit. sec", e("volts"), e("volts") + 1.2),
+    for nom, a0, a1 in [("feu 0 s", 0.0, 0.4), ("feu sous voix", 0.6, 2.0), ("station", 3.2, 5.0), ("portière", e("seat"), e("seat") + 0.4), ("frottement", r0 + 0.2, e("dry")), ("crépit. sec", e("volts"), e("volts") + 1.2),
                         ("zap portière", e("zap"), e("zap") + 0.25), ("étincelle", sp, sp + 0.25), ("feu", e("fire") + 0.2, e("rew")), ("décharge", e("spark2"), e("spark2") + 0.2), ("pistolet", e("grab2"), e("grab2") + 0.3)]:
         i, j = int(a0 * SR), int(a1 * SR)
         print(f"  {nom:13s} bruitages {20 * np.log10(rms(fx[i:j]) / vref + 1e-9):6.1f} dB · ambiance {20 * np.log10(rms(amb[i:j]) / vref + 1e-9):6.1f} dB")
