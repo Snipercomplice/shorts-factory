@@ -13,7 +13,7 @@ Sélection : `editorial/selection/2026-11-16_pedale_dure.md`. Dossier : `essais/
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v2 | voix ×1,12 (au lieu de ×1,253), film ralenti du même rapport : 30,9 s | h : à venir |
+| v2 | voix ×1,12 (au lieu de ×1,253), film ralenti du même rapport : 30,9 s | h 02:43 : « publie! bravo pour ce reel » → **validé** |
 | v1 | 27,6 s, voix ×1,253 | h 02:34 : « la femme parle un peu trop vite » |
 
 ## Pronostics (règle 14)
@@ -27,7 +27,7 @@ Sélection : `editorial/selection/2026-11-16_pedale_dure.md`. Dossier : `essais/
 - n = 1 ; publier seul dans son créneau ; comparer à la pince, aux écrous et à la neige au même âge.
 
 ## Publication
-Feu vert de h : — · publish_at : — · FB — / IG —
+Feu vert de h : 16/11 02:43 Bruxelles « publie! bravo pour ce reel » · publish_at 2026-11-16T01:46:00Z · FB — / IG — (à relever)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
