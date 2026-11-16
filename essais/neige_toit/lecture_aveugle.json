@@ -1,0 +1,31 @@
+{
+ "story": "A driver clears the windshield of a snow-covered car but leaves a thick layer of snow on the roof. While driving at night, the car stops or brakes, causing the roof snow to slide forward and completely bury the windshield. The wipers struggle and fail to clear the heavy blockage, leaving the driver blinded. The video then restarts the scene, showing the driver correctly brushing the snow off both the roof and the windshield. Finally, the car is shown as safe and ready for the road with an orange tag appearing as a sign of completion.",
+ "problem": "The danger of leaving snow on a vehicle's roof, which can slide down during braking and obstruct the driver's vision entirely.",
+ "fix": "The driver uses a long-handled brush to remove all snow from the roof of the car before beginning to drive.",
+ "first_frame": "The first frame shows the rear of a car with a large pile of snow on its roof at night. It immediately establishes a winter setting and makes me curious to see if the driver will clear the snow or if it will cause an accident.",
+ "unclear": [
+  "The specific meaning of the orange tag at the end",
+  "Whether the car is at a stoplight or a stop sign when the snow slides",
+  "The exact text on the license plate in all frames"
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Replace the orange tag at the end with a large green checkmark to more clearly signal that clearing the roof is the 'correct' safety action.",
+ "_modele": "gemini-3-flash-preview",
+ "_usage": {
+  "promptTokenCount": 1266,
+  "candidatesTokenCount": 342,
+  "totalTokenCount": 2592,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 181
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1085
+   }
+  ],
+  "thoughtsTokenCount": 984,
+  "serviceTier": "standard"
+ }
+}
