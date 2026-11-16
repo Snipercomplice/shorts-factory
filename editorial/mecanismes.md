@@ -174,6 +174,9 @@ Les règles en vigueur sont dans `reglement.md` (16/11, gelé pendant 10 Reels m
 Humour de reconnaissance (moustique à 3 h du matin, hors auto) ; histoire avec un personnage qui veut et échoue ;
 expérience filmée en direct (« on a testé ») transposée en Canvas ; comparaison chiffrée spectaculaire ; questions de
 commentaires transformées en sujet.
+Catalogue de 10 structures complètes (suspense par ironie dramatique, compteur-promesse, pari, enquête, personnage qui se
+trompe, fin d'abord, échelle, boucle, objet qui parle, retournement sans conflit) : `recherche/structures_narratives_2026-11-16.md`
+(16/11, outils facultatifs, aucune règle changée).
 
 ## Sources
 - McKeaveney : `/mnt/project-files/recherche/compte_robertmckeaveney/analyse_compte.md`, `/mnt/project-files/recherche/reel_DfrEJGFTZ7J/analyse.md`.
