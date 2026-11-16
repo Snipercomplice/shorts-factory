@@ -92,6 +92,17 @@ Reel et les suivants**, malgré le gel (règle 13) ; **A7 et A9 remplacent la fi
 Critères de bilan (sur les 3 premiers Reels A7-A9, contre la médiane ère 2) : skip 3 s < 27 %, partages > 1,5 ‰,
 commentaires × 3. Le choix du sujet favorise un geste qui divise les conducteurs (pistes dans la recherche, à sourcer).
 
+## Structure S2 « compte à rebours » (h, 16/11/2026 18:52) : dès le prochain Reel
+Décision de h sur `recherche/structures_narratives_2026-11-16.md` (carte « Quand tester la première structure neuve ? »,
+réponse « Dès le prochain Reel »). Usage de la règle 10 (une seule variable : la structure) ; aucune autre règle ni accent ne
+change, A1-A9 restent. **Pour les 2 prochains Reels** : dès ≤ 3 s, une jauge, un compteur ou deux barres qui se rapprochent
+annoncent **quand** l'issue arrive ; le corps suit sa progression, la voix commente la jauge au lieu d'expliquer le mécanisme.
+Au pitch, une ligne « Structure : S2 — jauge à ≤ 3 s, issue à X s, ce que la voix ne dit plus ».
+Mesure : perte de rétention entre 3 et 12 s sur la courbe Instagram (capture de h à H+24, `tools/courbe_retention.py`).
+Hypothèse (#121) : ≤ 15 points sur les **deux** Reels S2 (référence : médiane ≈ 24 sur 8 courbes, 2/8 à ≤ 15 ; par hasard
+≈ 6 %). Garde-fou : balayage à 3 s ≤ 32,5 %. Conséquence acceptée par h : le bilan du bloc A7-A9 juge désormais
+« A7-A9 + S2 » pour ces Reels.
+
 ## Gabarit du pitch (règle 12)
 ```
 Sujet : …                    Archétype : piège d'habitude / mystère du quotidien / A ou B / autre
@@ -106,6 +117,7 @@ Le geste ou la découverte qu'on emporte : …
 Sources primaires : …
 Doublon (catalogue, stats) : …
 Ce qui change par rapport à la pince (une seule chose) : …
+Structure (catalogue S1-S10) : … (S2 pour les 2 prochains Reels : jauge à ≤ 3 s, issue à X s)
 ```
 
 ## Gardé comme hypothèse (outil, jamais case à cocher)
