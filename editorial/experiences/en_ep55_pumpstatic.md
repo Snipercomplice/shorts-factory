@@ -18,7 +18,7 @@ Sélection : `editorial/selection/2026-11-16_statique_pompe.md`. Dossier : `essa
 | v1 | 31,3 s, voix Kore ×1,12 (85 mots), 2 coupes + 1 souvenir encadré ; ouverture calme (pistolet, téléphone rangé) | h 13:33 : « bien mais le début n'est pas assez percutant » |
 
 ## Pronostics (règle 14)
-- Claude : 3-10 k (≈ 25 % de passer 10 k). Raison : sujet à danger corporel et mythe renversé (le téléphone), ce qui manquait aux ratés ; mais le mythe du téléphone est déjà démenti par d'autres comptes et le feu est rare. h : **à demander avant publication**.
+- Claude : 3-10 k (≈ 25 % de passer 10 k). Raison : sujet à danger corporel et mythe renversé (le téléphone), ce qui manquait aux ratés ; mais le mythe du téléphone est déjà démenti par d'autres comptes et le feu est rare. h : **5 k** (16/11 14:23 Bruxelles, écrit ≈ 30 min après la sortie, avant tout chiffre ; règle 14 un peu tardive mais valide). Les deux pronostics se recouvrent : h au milieu de la fourchette de Claude.
 
 ## Hypothèses écrites avant publication
 - **H-A** : abandon < 3 s ≤ 25 % et ≥ 2 400 comptes touchés à H+3. Au-delà de 30 % : un feu montré d'emblée ne suffit pas, ou le mythe « téléphone » n'intrigue plus.

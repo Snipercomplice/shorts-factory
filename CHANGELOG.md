@@ -1,4 +1,5 @@
 # Historique
+- 16/11 : statique à la pompe (en_ep55) : pronostic de h noté (5 k), fiche, index et statut.
 - 16/11 · Statique à la pompe (en_ep55_pumpstatic) : feu vert de h 13:50 (« top publie »), statut video_validee, publication immédiate (13:58 Bruxelles), exports sur tmp/export-en_ep55_pumpstatic.
 - 16/11 · Statique à la pompe v2 : ouverture sur le feu déjà allumé, téléphone à la main (fausse piste), ralenti, WHAT STARTED THIS?, ◀◀ sur « But » (retour de h « le début n'est pas assez percutant »).
 - 16/11 · Notre API YouTube branchée dans la tournée (Mac et GitHub Actions), **éteinte** jusqu'à l'audit Google : `tools/youtube_api.py` (sans dépendance : envoi programmé privé + publishAt ou public, 1er commentaire après le créneau sous verrou, déplacement de date pour `reprogrammer.py`, `--test`), utilisé par `youtube_uploadpost.py` à la place d'Upload-Post (plafond gratuit de 10 envois/mois atteint) quand l'interrupteur `~/.config/shorts-factory/youtube_api_audite` (Mac) ou la variable `YOUTUBE_API_AUDITE=1` + secret `YOUTUBE_TOKEN_JSON` (cloud) est posé ; mêmes garde-fous (validation, 6 h, verrou, jamais deux fois) ; alerte si YouTube garde la vidéo privée.
