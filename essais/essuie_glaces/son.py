@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bande-son du Reel « essuie-glaces collés par le givre » (film.html). Instants = timeline.json exportée par la scène.
-Le son raconte l'effort : un petit moteur électrique bloqué qui bourdonne et force (synthèse numpy : bourdon grave + sifflement du
+Le son raconte le matin (démarrage, phares) puis l'effort : un petit moteur électrique bloqué qui bourdonne et force (synthèse numpy : bourdon grave + sifflement du
 réducteur, rugueux), le caoutchouc qui grince puis se déchire, le moteur qui repart à vide et racle, puis le calme : clic OFF, moteur qui
 s'éteint, souffle du dégivrage, craquements de la glace qui lâche, un seul coup d'essuie-glace propre.
 Enregistrements Mixkit (licence lue le 12/11, sans crédit) : clic de commande retro/src/2585 ; grincement de caoutchouc
@@ -61,20 +61,22 @@ def main():
     m = mu[o:o + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m)
     amb += m * courbe([(0, -50), (0.8, -40), (rip - 0.3, -40), (rip, -62), (rip + 0.8, -62), (rip + 1.6, -41), (DUR - 0.4, -39), (DUR, -60)], T)[:, None]
     # 2. le moteur : bloqué (grave, rugueux) jusqu'à la déchirure ; à vide ensuite ; bloqué de nouveau après ◀◀ ; coupé sur OFF ; un coup final
-    f0 = courbe([(0, 0), (0.1, 0), (0.15, 0)], T) * 0
-    f0 = np.interp(T, [0, 0.15, 0.4, rip - 0.01, rip + 0.15, rew0, rew1, offT, offT + 0.5, sw0, sw0 + 0.2, sw0 + 1.1, sw0 + 1.4],
+    s0 = e("strain")
+    f0 = np.interp(T, [0, s0, s0 + 0.25, rip - 0.01, rip + 0.15, rew0, rew1, offT, offT + 0.5, sw0, sw0 + 0.2, sw0 + 1.1, sw0 + 1.4],
                    [70, 70, 64, 52, 96, 96, 62, 60, 25, 90, 96, 96, 60])
-    charge = np.interp(T, [0, 0.4, e("out"), rip - 0.02, rip + 0.02, rew1 - 0.01, rew1 + 0.05, offT, sw0], [0.6, 0.6, 0.6, 1.0, 0.15, 0.15, 0.7, 0.7, 0.1])
-    vol = courbe([(0, -70), (0.12, -70), (0.3, -27), (e("dive") + 0.2, -27), (e("dive") + 0.5, -36), (e("out"), -36), (e("out") + 0.4, -26), (rip - 0.05, -22),
+    charge = np.interp(T, [0, s0 + 0.25, e("out"), rip - 0.02, rip + 0.02, rew1 - 0.01, rew1 + 0.05, offT, sw0], [0.6, 0.6, 0.6, 1.0, 0.15, 0.15, 0.7, 0.7, 0.1])
+    vol = courbe([(0, -70), (s0 - 0.03, -70), (s0 + 0.15, -27), (e("dive") + 0.2, -27), (e("dive") + 0.5, -36), (e("out"), -36), (e("out") + 0.4, -26), (rip - 0.05, -22),
                   (rip + 0.2, -28), (rew0 - 0.1, -30), (rew0 + 0.1, -60), (rew1, -60), (rew1 + 0.1, -27), (offT, -27), (offT + 0.45, -70), (sw0 - 0.15, -70),
                   (sw0, -24), (sw0 + 1.1, -24), (sw0 + 1.35, -70), (DUR, -70)], T)
-    mo = moteur(f0, charge); mo /= rms(mo[int(0.5 * SR):int(2.5 * SR)]); fx += mo * vol[:, None]
+    mo = moteur(f0, charge); mo /= rms(mo[int((s0 + 0.2) * SR):int((s0 + 0.6) * SR)]); fx += mo * vol[:, None]
+    # 2 bis. le matin : on démarre la voiture (phares à l'image)
+    poser(fx, norm(lire(f"{P2}/car_engine_start.wav")), e("start"), 0.0, 1.6, -18, fi=0.003, fo=0.5)
     # 3. clics de la commande (ON à 0 s, OFF, ON pour le coup final)
     clic = norm(lire(f"{S}/retro/src/2585.wav"))
     for k, g_ in (("click", -8), ("click_off", -8), ("click_on", -10)): poser(fx, clic, e(k), 0, 0.3, g_, fi=0.001)
     # 4. le caoutchouc grince sous l'effort, s'étire, puis se déchire
     sq = norm(lire(f"{E}/1009.wav"))
-    poser(fx, bande(sq, 400, 6000), 0.6, 0.3, 1.5, -26, fi=0.05, fo=0.3)
+    poser(fx, bande(sq, 400, 6000), s0 + 0.2, 0.3, 1.0, -26, fi=0.05, fo=0.3)
     poser(fx, bande(sq, 400, 6000), e("tension") - 0.4, 1.6, 3.2, -20, fi=0.1, fo=0.2)
     st = norm(lire(f"{E}/3097.wav")); poser(fx, bande(st, 150, 5000), rip - 1.0, 0.0, 1.0, -18, fi=0.2, fo=0.05)
     poser(fx, dechirure(), rip, 0, None, -2, fi=0.001, fo=0.1)
@@ -109,7 +111,7 @@ def main():
     mix = amb + fx + voixm
     mix[-int(0.04 * SR):] *= np.linspace(1, 0, int(0.04 * SR))[:, None]
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
-    for nom, a0, a1 in [("moteur 0 s", 0.3, 1.2), ("moteur tire", rip - 1.0, rip - 0.1), ("déchirure", rip, rip + 0.35), ("raclement", rip + 0.5, rip + 1.5),
+    for nom, a0, a1 in [("démarrage", 0.1, 1.0), ("moteur force", s0 + 0.2, s0 + 0.6), ("moteur tire", rip - 1.0, rip - 0.1), ("déchirure", rip, rip + 0.35), ("raclement", rip + 0.5, rip + 1.5),
                         ("clic OFF", offT, offT + 0.1), ("souffle", e("fan") + 1, e("fan") + 3), ("coup final", sw0, sw0 + 1.1)]:
         i, j = int(a0 * SR), int(a1 * SR)
         print(f"  {nom:12s} bruitages {20 * np.log10(rms(fx[i:j]) / vref + 1e-9):6.1f} dB · musique {20 * np.log10(rms(amb[i:j]) / vref + 1e-9):6.1f} dB")

@@ -26,7 +26,7 @@ const VD = 0.4;
 const R = { hook: 0, first: 1.12, on: 1.84, froze: 2.77, froze_fin: 5.24, pulls: 5.51, give: 6.62, give_fin: 9.74, mazda: 10.19, damage: 11.67, damage_fin: 13.78,
   motor: 13.87, motor_fin: 14.56, so: 14.91, before: 15.24, off: 16.31, off_fin: 17.02, defrost: 17.37, ten: 17.95, ten_fin: 19.10, heat: 19.32, heat_fin: 20.74, wipe: 21.14, end: 21.78 };
 const V = {}; for (const k in R) V[k] = R[k] + VD;
-const T = { lever: 0.05, strain0: 0.15, dive0: V.froze - 0.2, dive1: V.froze + 0.35, freeze0: V.froze + 0.45, freeze1: V.froze_fin - 0.1, labRub: V.froze + 0.85, labIce: V.froze + 1.6,
+const T = { start: 0.05, lever: V.on, strain0: V.on + 0.06, dive0: V.froze - 0.2, dive1: V.froze + 0.35, freeze0: V.froze + 0.45, freeze1: V.froze_fin - 0.1, labRub: V.froze + 0.85, labIce: V.froze + 1.6,
   out0: V.pulls - 0.25, out1: V.pulls + 0.05, xr0: V.pulls - 0.05, xr1: V.pulls + 0.45, labMot: V.pulls + 0.4, tension: V.give + 1.3, rip: V.give_fin - 0.3,
   manual: V.mazda, hl: V.damage + 0.1, pRub: V.damage + 1.55, pMot: V.motor + 0.3, rew0: V.so, rew1: V.so + 0.6, loupe2: V.before - 0.1, offT: V.off + 0.05,
   wide0: V.off_fin + 0.1, wide1: V.defrost + 0.45, fan: V.defrost, melt0: V.defrost + 0.15, melt1: V.heat_fin + 0.2, clock: V.ten, free0: V.heat, free1: V.heat_fin + 0.1,
@@ -54,7 +54,8 @@ const dir = th => [Math.cos(th), -Math.sin(th)];
 const at = (w, th, r) => { const d = dir(th); return [w.P[0] + d[0] * r * w.L, w.P[1] + d[1] * r * w.L]; };
 function wsPath(c, X = 0) { c.beginPath(); c.moveTo(X - 480, 380); c.lineTo(X + 480, 380); c.lineTo(X + 372, -470); c.quadraticCurveTo(X + 362, -520, X + 312, -520); c.lineTo(X - 312, -520); c.quadraticCurveTo(X - 362, -520, X - 372, -470); c.closePath(); }
 function sky() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = lin(0, 0, 0, 1920, [[0, '#101B2B'], [0.45, '#2A4258'], [0.7, '#8FA7B8'], [1, '#C9D6DE']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
-function carBody() {
+function carBody(t) {
+  const lit = ss(T.start, T.start + 0.2, t);
   g.fillStyle = 'rgba(20,30,45,0.35)'; g.beginPath(); g.ellipse(0, 830, 720, 70, 0, 0, TAU); g.fill();
   rr(-430, -690, 860, 230, 60, BODY_D); rr(-410, -680, 820, 150, 50, BODY);
   g.save(); wsPath(g); g.lineWidth = 46; g.strokeStyle = BODY_D; g.lineJoin = 'round'; g.stroke(); g.lineWidth = 26; g.strokeStyle = BODY; g.stroke(); g.restore();
@@ -64,7 +65,9 @@ function carBody() {
   g.fillStyle = 'rgba(255,255,255,0.4)'; g.beginPath(); g.moveTo(-480, 412); g.lineTo(480, 412); g.lineTo(490, 436); g.lineTo(-490, 436); g.closePath(); g.fill();   // givre sur le bord du capot
   rr(-640, 650, 1280, 130, 40, BODY_D); rr(-300, 672, 600, 86, 30, '#1C2733');
   for (let i = -2; i <= 2; i++) rr(i * 110 - 40, 690, 80, 50, 14, '#2E3B49');
-  for (const s of [-1, 1]) { g.fillStyle = '#D9DEE3'; g.beginPath(); g.ellipse(s * 490, 705, 100, 52, 0, 0, TAU); g.fill(); }
+  for (const s of [-1, 1]) { g.fillStyle = '#D9DEE3'; g.beginPath(); g.ellipse(s * 490, 705, 100, 52, 0, 0, TAU); g.fill();
+    if (lit > 0.01) { g.save(); g.globalAlpha = lit; g.fillStyle = rad(s * 490, 705, 10, 280, [[0, 'rgba(255,245,210,0.95)'], [0.3, 'rgba(255,235,180,0.45)'], [1, 'rgba(255,230,160,0)']]); g.beginPath(); g.ellipse(s * 490, 705, 280, 170, 0, 0, TAU); g.fill();
+      g.fillStyle = '#FFF4D0'; g.beginPath(); g.ellipse(s * 490, 705, 92, 46, 0, 0, TAU); g.fill(); g.restore(); } }
   rr(-660, 780, 1320, 60, 24, '#3A4350');
 }
 function cabin(t) {          // intérieur vu par le pare-brise (sous le givre) ; bouches de dégivrage qui soufflent à partir de T.fan
@@ -102,7 +105,9 @@ function sweepTh(t) {   // angle relatif (0 = repos ; > 0 = lame levée) et angl
   if (t >= T.sw0 && t <= T.sw1) { const u = (t - T.sw0) / (T.sw1 - T.sw0); const s = Math.sin(Math.PI * sm(0, 1, u)); return { s, reach: u > 0.5 ? 1 : s, ph: TAU * u }; }
   return { s: 0, reach: t > T.sw1 ? 1 : 0, ph: 0 };
 }
-function wiperTh(w, t) { const st = strain(t); return w.th0 - w.amp * sweepTh(t).s + st * 0.008 * Math.sin(t * 97 + w.seed); }
+function tension(t) { return t < T.rip && t > V.give ? sm(V.give + 0.4, T.rip, t) : 0; }
+function lift(w, t) { const k = tension(t); return k * (0.13 + 0.008 * Math.sin(t * 43 + w.seed)); }
+function wiperTh(w, t) { const st = strain(t); return w.th0 - w.amp * sweepTh(t).s - lift(w, t) + st * 0.008 * Math.sin(t * 97 + w.seed); }
 // ------------------------------------------------------------------ givre : calque hors écran, percé par la lame déchirée (traînées) et par la chaleur
 function frost(t) {
   o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, 1080, 1920); o.setTransform(g.getTransform());
@@ -122,6 +127,10 @@ function frost(t) {
   o.globalCompositeOperation = 'source-over'; o.filter = 'none'; o.restore();
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(off, 0, 0); g.restore();
 }
+function dashGlow(t) { const a = ss(T.start, T.start + 0.3, t) * (1 - ss(T.dive0, T.dive0 + 0.3, t)) * (1 - sm(T.melt0, T.melt1, t)); if (a < 0.01) return;
+  g.save(); wsPath(g); g.clip(); const fl = 0.85 + 0.15 * Math.sin(t * 3);
+  for (const [x, y, r, c] of [[-215, 150, 150, 'rgba(255,170,70,'], [0, 300, 260, 'rgba(255,140,50,'], [215, 160, 110, 'rgba(120,200,255,']]) { g.fillStyle = rad(x, y, 0, r, [[0, c + (0.45 * a * fl) + ')'], [1, c + '0)']]); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  g.restore(); }
 function meltEdge(top) { const p = []; for (let i = 0; i <= 40; i++) { const x = -520 + i * 26; p.push([x, top + Math.sin(i * 0.9 + 1) * 34 + rnd(i + 3) * 30 - (Math.abs(x) < 380 ? 50 : 0)]); } return p; }
 function meltRim(t) { const m = sm(T.melt0, T.melt1, t); if (m < 0.01 || m > 0.99) return; const top = 400 - 1000 * m;
   g.save(); wsPath(g); g.clip(); g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 7; g.lineJoin = 'round'; g.beginPath(); meltEdge(top).forEach(([x, y], i) => i ? g.lineTo(x, y + 6) : g.moveTo(x, y + 6)); g.stroke(); g.restore(); }
@@ -138,7 +147,7 @@ function drops(t) {
 }
 // ------------------------------------------------------------------ essuie-glaces : bras, lame (armature + caoutchouc), croûte de glace, déchirure
 function wiper(w, t) {
-  const th = wiperTh(w, t), st = strain(t), r = ripped(t), d = dir(th), n = [-d[1], d[0]];          // n : normale (vers le bas de l'écran pour θ ≈ π)
+  const th = wiperTh(w, t), st = strain(t), r = ripped(t), d = dir(th), n = [-d[1], d[0]];          // n : normale (vers le haut de l'écran pour θ ≈ π)
   const A = at(w, th, R0), B = at(w, th, R1), tip = at(w, th, 0.97);
   // le caoutchouc arraché, resté collé sur la vitre à la position de repos
   if (r > 0.01) { const a = at(w, w.th0, 0.47), b = at(w, w.th0, 0.92); g.save(); g.globalAlpha = r; g.strokeStyle = '#15181D'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(...a);
@@ -148,7 +157,19 @@ function wiper(w, t) {
   // caoutchouc (sous l'armature) : manquant sur la partie arrachée, un lambeau pend
   g.save(); g.strokeStyle = '#14171C'; g.lineWidth = 9; g.lineCap = 'round';
   const seg = (u0, u1) => { const p = at(w, th, u0), q = at(w, th, u1); g.beginPath(); g.moveTo(p[0] + n[0] * 9, p[1] + n[1] * 9); g.lineTo(q[0] + n[0] * 9, q[1] + n[1] * 9); g.stroke(); };
-  if (r > 0.5) { seg(R0, 0.47); seg(0.92, R1); const p = at(w, th, 0.47), sw = sweepTh(t), fl = 0.5 + 0.35 * Math.sin(sw.ph * 2 + 1); g.beginPath(); g.moveTo(p[0] + n[0] * 9, p[1] + n[1] * 9);
+  const k = tension(t);
+  if (k > 0.01) { const n0 = [-dir(w.th0)[1], dir(w.th0)[0]];
+    const base = u => { const p = at(w, w.th0, u); return [p[0] + n0[0] * 9, p[1] + n0[1] * 9]; }, top = u => { const p = at(w, th, u); return [p[0] + n[0] * 6, p[1] + n[1] * 6]; };
+    g.restore(); g.save();
+    // toile de caoutchouc étirée : plus claire là où elle s'amincit, fibres blanches de tension
+    g.fillStyle = `rgba(${48 + 40 * k},${52 + 40 * k},${60 + 40 * k},0.95)`; g.beginPath(); g.moveTo(...base(R0 + 0.06)); for (let i = 0; i <= 12; i++) g.lineTo(...base(lerp(R0 + 0.06, R1 - 0.02, i / 12)));
+    for (let i = 12; i >= 0; i--) g.lineTo(...top(lerp(R0 + 0.06, R1 - 0.02, i / 12))); g.closePath(); g.fill();
+    g.strokeStyle = `rgba(255,255,255,${0.7 * k})`; g.lineWidth = 3; for (let i = 0; i < 22; i++) { const u = lerp(R0 + 0.1, R1 - 0.05, i / 21) + 0.01 * Math.sin(t * 30 + i); const a = base(u + 0.02 * k), b = top(u - 0.02 * k); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+    // amorces de déchirure qui s'ouvrent au bord du caoutchouc
+    if (k > 0.5) { g.fillStyle = '#C9DCEB'; for (const u of [0.42, 0.6, 0.83]) { const a = base(u), b = top(u), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], sz = 10 * (k - 0.5) * 2; g.beginPath(); g.ellipse(m[0], m[1], sz * 1.8, sz * 0.7, -Math.atan2(d[1], d[0]), 0, TAU); g.fill(); } }
+    g.strokeStyle = '#14171C'; g.lineWidth = 9; g.beginPath(); g.moveTo(...base(R0)); g.lineTo(...base(R1)); g.stroke();
+    g.restore(); g.save(); g.strokeStyle = '#14171C'; g.lineWidth = 9; g.lineCap = 'round'; }
+  else if (r > 0.5) { seg(R0, 0.47); seg(0.92, R1); const p = at(w, th, 0.47), sw = sweepTh(t), fl = 0.5 + 0.35 * Math.sin(sw.ph * 2 + 1); g.beginPath(); g.moveTo(p[0] + n[0] * 9, p[1] + n[1] * 9);
     g.quadraticCurveTo(p[0] + n[0] * 30 - d[0] * 20, p[1] + n[1] * 30 - d[1] * 20, p[0] + (n[0] * Math.cos(fl) - d[0] * Math.sin(fl)) * 70, p[1] + (n[1] * Math.cos(fl) - d[1] * Math.sin(fl)) * 70); g.stroke(); }
   else seg(R0, R1);
   g.restore();
@@ -160,8 +181,15 @@ function wiper(w, t) {
   g.save(); g.lineCap = 'round'; g.strokeStyle = '#11151A'; g.lineWidth = 15; g.beginPath(); g.moveTo(...w.P); g.quadraticCurveTo(cx, cy, tip[0] - n[0] * 4, tip[1] - n[1] * 4); g.stroke();
   g.strokeStyle = 'rgba(120,140,160,0.55)'; g.lineWidth = 4; g.beginPath(); g.moveTo(w.P[0] - n[0] * 4, w.P[1] - n[1] * 4); g.quadraticCurveTo(cx - n[0] * 4, cy - n[1] * 4, tip[0] - n[0] * 8, tip[1] - n[1] * 8); g.stroke();
   g.fillStyle = '#11151A'; g.beginPath(); g.arc(...w.P, 19, 0, TAU); g.fill(); g.fillStyle = '#3B4652'; g.beginPath(); g.arc(...w.P, 8, 0, TAU); g.fill(); g.restore();
+  // flèche d'effort en gros plan : le moteur tire l'armature vers le haut, la lèvre reste
+  if (k > 0.05 && !MUET) { const p0 = at(w, th, 0.62), up = [d[1] * -1, -d[0] * -1]; const L = 60 + 90 * k, q = [p0[0] + n[0] * 40, p0[1] + n[1] * 40], e2 = [q[0] + n[0] * L, q[1] + n[1] * L];
+    g.save(); g.globalAlpha = Math.min(1, k * 2); g.strokeStyle = ORANGE; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(...q); g.lineTo(...e2); g.stroke();
+    g.fillStyle = ORANGE; g.beginPath(); g.moveTo(e2[0] + n[0] * 28, e2[1] + n[1] * 28); g.lineTo(e2[0] + d[0] * 18, e2[1] + d[1] * 18); g.lineTo(e2[0] - d[0] * 18, e2[1] - d[1] * 18); g.closePath(); g.fill(); g.restore(); }
+  // éclats de glace qui partent à la déchirure
+  if (t > T.rip && t < T.rip + 0.6) { const u = (t - T.rip) / 0.6; for (let i = 0; i < 18; i++) { const p = at(w, w.th0, lerp(0.35, 0.95, rnd(i + w.seed * 3))), ang = -Math.PI / 2 + (rnd(i + 50) - 0.5) * 2.2, v = 160 + 260 * rnd(i + 80);
+      g.fillStyle = `rgba(235,246,255,${1 - u})`; g.beginPath(); g.arc(p[0] + Math.cos(ang) * v * u, p[1] + Math.sin(ang) * v * u + 300 * u * u, 4 + 5 * rnd(i + 9), 0, TAU); g.fill(); } }
   // croûte de givre sur la lame (fond avec la chaleur)
-  const cr = (1 - sm(T.free0, T.free1, t)) * (1 - r);
+  const cr = (1 - sm(T.free0, T.free1, t)) * (1 - r) * (1 - 0.75 * tension(t));
   if (cr > 0.01) { g.save(); g.globalAlpha = cr; for (let i = 0; i < 26; i++) { const u = lerp(R0 + 0.02, R1 - 0.02, i / 25), p = at(w, w.th0, u), sz = 6 + rnd(i + w.seed * 31) * 8;
       g.fillStyle = i % 2 ? 'rgba(240,247,252,0.95)' : 'rgba(205,224,238,0.95)'; g.beginPath(); g.ellipse(p[0] + n[0] * (2 + rnd(i) * 6), p[1] + n[1] * (2 + rnd(i) * 6) - 13, sz * 1.6, sz * 0.8, -Math.atan2(d[1], d[0]), 0, TAU); g.fill(); }
     g.restore(); }
@@ -170,8 +198,9 @@ function wiper(w, t) {
     g.fillStyle = `rgba(245,250,255,${0.9 * st * (1 - ph)})`; g.beginPath(); g.arc(p[0] + (rnd(i + 5) - 0.5) * 50 * ph, p[1] - 30 * Math.sin(ph * Math.PI) + 40 * ph * ph, 3 + 3 * (1 - ph), 0, TAU); g.fill(); }
 }
 // ------------------------------------------------------------------ le moteur et la tringlerie, vus à travers l'auvent (radiographie)
+function closeup(t) { return ss(V.give + 0.1, V.give + 0.6, t) * (1 - ss(T.rip + 0.15, T.rip + 0.6, t)); }
 function xray(t) {
-  const a = ss(T.xr0, T.xr1, t) * (1 - ss(T.wide0 - 0.1, T.wide0 + 0.4, t)); if (a < 0.01) return;
+  const a = ss(T.xr0, T.xr1, t) * (1 - ss(T.wide0 - 0.1, T.wide0 + 0.4, t)) * (1 - closeup(t)); if (a < 0.01) return;
   g.save(); g.globalAlpha = a; rr(-470, 398, 980, 230, 34, 'rgba(10,18,30,0.86)'); g.strokeStyle = 'rgba(244,241,234,0.3)'; g.lineWidth = 4; g.setLineDash([18, 14]); g.beginPath(); g.roundRect(-470, 398, 980, 230, 34); g.stroke(); g.setLineDash([]);
   const sw = sweepTh(t), st = strain(t), h = heat(t), phi = -0.6 + (ripped(t) > 0 ? sw.ph : 0) + st * 0.09 * Math.sin(t * 60);
   const pin = [MOT[0] + Math.cos(phi) * 44, MOT[1] + Math.sin(phi) * 44];
@@ -231,7 +260,7 @@ function leverAng(t) {
   return lerp(OFF, ON, sm(T.wipeOn - 0.12, T.wipeOn + 0.04, t));
 }
 function loupe(t) {
-  const a = (1 - ss(2.4, 2.8, t)) + ss(T.loupe2, T.loupe2 + 0.3, t) * (1 - ss(T.wide0 + 0.1, T.wide0 + 0.4, t)) + ss(T.wipeOn - 0.45, T.wipeOn - 0.2, t) * (1 - ss(T.card - 0.4, T.card - 0.1, t)); if (a < 0.01) return;
+  const a = ss(V.first - 0.15, V.first + 0.1, t) * (1 - ss(V.on + 0.55, V.on + 0.85, t)) + ss(T.loupe2, T.loupe2 + 0.3, t) * (1 - ss(T.wide0 + 0.1, T.wide0 + 0.4, t)) + ss(T.wipeOn - 0.45, T.wipeOn - 0.2, t) * (1 - ss(T.card - 0.4, T.card - 0.1, t)); if (a < 0.01) return;
   const C = [215, 600], RAD = 172, ang = leverAng(t), onA = ang < 0;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = cl(a);
   shadow(30, 'rgba(0,0,0,0.5)', 0, 10); g.fillStyle = '#121A25'; g.beginPath(); g.arc(...C, RAD, 0, TAU); g.fill(); noShadow();
@@ -242,9 +271,9 @@ function loupe(t) {
   g.save(); g.translate(...pv); g.rotate(ang); g.fillStyle = lin(0, -18, 0, 18, [[0, '#5B6876'], [0.5, '#3A4552'], [1, '#232C36']]); g.beginPath(); g.roundRect(0, -20, 165, 40, 20); g.fill();
   rr(110, -24, 70, 48, 20, '#2C3642'); g.strokeStyle = onA ? ORANGE : '#7D8A97'; g.lineWidth = 5; g.beginPath(); g.moveTo(125, -8); g.quadraticCurveTo(145, -22, 165, -8); g.stroke(); g.restore();
   if (!MUET) { const pOn = [pv[0] + Math.cos(-0.34) * 225, pv[1] + Math.sin(-0.34) * 225], pOff = [pv[0] + Math.cos(0.3) * 225, pv[1] + Math.sin(0.3) * 225];
-    txt('ON', pOn[0], pOn[1] - 22, 42, onA ? ORANGE : 'rgba(244,241,234,0.4)', 1, 900); txt('OFF', pOff[0] - 6, pOff[1] + 22, 42, !onA ? (t > T.offT && t < T.wipeOn ? '#7ED87E' : CREAM) : 'rgba(244,241,234,0.4)', 1, 900); }
+    txt('ON', pOn[0], pOn[1] - 22, 42, onA ? ORANGE : 'rgba(244,241,234,0.4)', cl(a), 900); txt('OFF', pOff[0] - 6, pOff[1] + 22, 42, !onA ? (t > T.offT && t < T.wipeOn ? '#7ED87E' : CREAM) : 'rgba(244,241,234,0.4)', cl(a), 900); }
   const tipP = [pv[0] + Math.cos(ang) * 140, pv[1] + Math.sin(ang) * 140];
-  const push = t < 1 ? 1 - ss(0.35, 0.7, t) : (t < T.wipeOn - 0.5 ? ss(T.offT - 0.4, T.offT - 0.15, t) * (1 - ss(T.offT + 0.4, T.offT + 0.7, t)) : ss(T.wipeOn - 0.4, T.wipeOn - 0.15, t) * (1 - ss(T.wipeOn + 0.4, T.wipeOn + 0.7, t)));
+  const push = t < V.froze ? ss(V.first, V.first + 0.35, t) * (1 - ss(V.on + 0.25, V.on + 0.55, t)) : (t < T.wipeOn - 0.5 ? ss(T.offT - 0.4, T.offT - 0.15, t) * (1 - ss(T.offT + 0.4, T.offT + 0.7, t)) : ss(T.wipeOn - 0.4, T.wipeOn - 0.15, t) * (1 - ss(T.wipeOn + 0.4, T.wipeOn + 0.7, t)));
   const up = t > T.loupe2 && t < T.wipeOn - 0.5;                                          // pour OFF, la patte appuie par-dessus
   if (push > 0.01) handPaw(tipP[0] + 10, tipP[1] + (up ? -34 : 34) + (1 - push) * (up ? -80 : 80), 1.5);
   g.restore();
@@ -266,6 +295,7 @@ function pills(t) { if (MUET) return;
   const k = ripped(t) > 0.5 ? 1 : 0;
   const a1 = ss(T.pRub, T.pRub + 0.2, t) * (1 - ss(T.rew0, T.rew0 + 0.25, t)); if (a1 > 0.01) { const p = at(WIP[0], WIP[0].th0, 0.7), [x, y] = toScreen(p[0], p[1]); pill('RUBBER ✕', x + 40, y + 110, a1 * k + a1 * (1 - k), ORANGE); }
   const a2 = ss(T.pMot, T.pMot + 0.2, t) * (1 - ss(T.rew0, T.rew0 + 0.25, t)); if (a2 > 0.01) { const [x, y] = toScreen(MOT[0] + 30, MOT[1]); pill('MOTOR ✕', x, y - 130, a2, ORANGE); }
+  const a4 = ss(T.tension - 0.2, T.tension + 0.1, t) * (1 - ss(T.rip - 0.05, T.rip + 0.1, t)); if (a4 > 0.01) { const p = at(WIP[0], WIP[0].th0, 0.62), [x, y] = toScreen(p[0], p[1]); pill('RUBBER', x, y + 150, a4, CREAM); }
   const a3 = ss(T.labMot, T.labMot + 0.2, t) * (1 - ss(T.manual - 0.2, T.manual + 0.1, t)); if (a3 > 0.01) { const [x, y] = toScreen(MOT[0] + 30, MOT[1]); pill('MOTOR', x, y - 130, a3, CREAM); }
   const r = ss(T.rew0, T.rew0 + 0.1, t) * (1 - ss(T.rew1, T.rew1 + 0.2, t)); if (r > 0.01) { txt('◀◀', 540, 330, 120, CREAM, r * (0.75 + 0.25 * Math.sin(t * 20)), 900); }
   const ok = ss(T.offT + 0.1, T.offT + 0.3, t) * (1 - ss(T.wide0 + 0.1, T.wide0 + 0.4, t)); if (ok > 0.01) pill('MOTOR OFF ✓', 205, 790, ok, '#7ED87E');
@@ -301,23 +331,23 @@ function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 
 let camZ = 1, camC = [0, 0];
 function toScreen(x, y) { return [540 + camZ * (x - camC[0]), 1000 + camZ * (y - camC[1])]; }
 function camAt(t) {
-  const K = [[0, 1.95, -230, 272], [T.dive0, 2.05, -240, 285], [T.dive1, 5.5, -280, 367], [T.out0, 5.1, -280, 367], [T.out1 + 0.15, 2.6, -40, 400], [T.out1 + 0.7, 1.5, 120, 520],
-    [V.give, 1.5, 110, 515], [V.give + 0.7, 1.4, -40, 500], [T.rip, 1.5, -60, 490], [T.rip + 0.3, 1.42, -40, 480], [T.manual, 1.42, -40, 480], [T.manual + 0.6, 1.15, 0, 360],
+  const K = [[0, 1.12, 0, 250], [V.on, 1.2, -40, 230], [V.on + 0.55, 2.35, -230, 290], [T.dive0, 2.5, -245, 300], [T.dive1, 5.5, -280, 367], [T.out0, 5.1, -280, 367], [T.out1 + 0.15, 2.6, -40, 400], [T.out1 + 0.7, 1.5, 120, 520],
+    [V.give - 0.1, 1.5, 110, 515], [V.give + 0.8, 3.0, -285, 362], [T.rip, 3.35, -290, 360], [T.rip + 0.25, 3.1, -280, 340], [T.manual + 0.1, 1.42, -40, 470], [T.manual + 0.7, 1.15, 0, 360],
     [T.rew0, 1.15, 0, 360], [T.rew1 + 0.2, 1.3, -30, 420], [T.wide0, 1.3, -30, 420], [T.wide1, 0.95, 0, -40], [T.sw0 - 0.3, 0.95, 0, -40], [T.sw1, 1.12, 0, 60], [T.end, 1.08, 0, 50]];
   let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const [t0, z0, x0, y0] = K[i - 1], [t1, z1, x1, y1] = K[i]; const u = sm(t0, t1, t);
   return [Math.exp(lerp(Math.log(z0), Math.log(z1), u)), lerp(x0, x1, u), lerp(y0, y1, u)];
 }
-const EV = [['click', T.lever], ['strain', T.strain0], ['dive', T.dive0], ['freeze', T.freeze0], ['out', T.out0], ['motor_lab', T.labMot], ['tension', T.tension], ['rip', T.rip],
+const EV = [['start', T.start], ['click', T.lever], ['strain', T.strain0], ['dive', T.dive0], ['freeze', T.freeze0], ['out', T.out0], ['motor_lab', T.labMot], ['tension', T.tension], ['rip', T.rip],
   ['thunk', T.rip + PER / 2], ['thunk', T.rip + PER], ['thunk', T.rip + 1.5 * PER], ['thunk', T.rip + 2 * PER], ['manual', T.manual], ['rubber', T.pRub], ['motor', T.pMot],
   ['rew', T.rew0], ['restuck', T.rew1], ['click_off', T.offT], ['fan', T.fan], ['clock', T.clock], ['free', T.free0], ['click_on', T.wipeOn], ['sweep', T.sw0], ['card', T.card]];
 window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })) });
 window.ETATS = t => ({ running: running(t), strain: strain(t), ripped: ripped(t) });
 function draw(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920); sky();
-  let [z, cx, cy] = camAt(t); z *= 1 + 0.006 * Math.sin(t * 0.8); cx += 3 * Math.sin(t * 0.6 + 1) + jolt(t, T.rip, 9, 40, 7); cy += 3 * Math.sin(t * 0.45) + jolt(t, T.rip, 6, 33, 7);
+  let [z, cx, cy] = camAt(t); z *= 1 + 0.006 * Math.sin(t * 0.8); cx += 3 * Math.sin(t * 0.6 + 1) + jolt(t, T.rip, 9, 40, 7) + jolt(t, T.start, 9, 34, 5) + (t > T.start && t < T.dive0 ? 0.8 * Math.sin(t * 90) : 0); cy += 3 * Math.sin(t * 0.45) + jolt(t, T.rip, 6, 33, 7);
   const sh = strain(t) * 1.6; cx += sh * Math.sin(t * 71); cy += sh * Math.cos(t * 67); camZ = z; camC = [cx, cy];
   g.save(); cam(z, cx, cy);
-  carBody(); cabin(t); frost(t); meltRim(t); drops(t);
+  carBody(t); cabin(t); frost(t); dashGlow(t); meltRim(t); drops(t);
   g.save(); wsPath(g); g.fillStyle = 'rgba(255,255,255,0.07)'; g.beginPath(); g.moveTo(-380, -520); g.lineTo(-120, -520); g.lineTo(-330, 380); g.lineTo(-480, 380); g.closePath(); g.clip(); g.fill(); g.restore();
   xray(t); for (const w of [WIP[1], WIP[0]]) wiper(w, t);
   g.restore();
