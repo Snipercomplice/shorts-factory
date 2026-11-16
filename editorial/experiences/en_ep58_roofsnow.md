@@ -34,6 +34,8 @@ Créée avant publication (16/11/2026 ~19:50 Paris). Statuts : fait / observatio
 Feu vert de h sur la v3b (37,6 s) : 16/11 20:51 Bruxelles « Go publier », puis 20:56 « Non. Publie. » → publication immédiate (≈ 21:00 Bruxelles, 15:00 New York), 6e Reel du 16/11. Jalons IG à recaler sur l'heure IG réelle (H+3, H+24, H+72).
 
 ## Stats
+
+**Relevé de h à H+0,6 (16/11 21:36 Bruxelles, captures appli : /mnt/project-files/videos/neige_toit/stats_h_16-11_2136/)** — observation, n = 98 spectateurs (±5 pts) : 428 vues, 98 spectateurs, durée moyenne 10 s / 37,6 s (27 %), 6 j'aime, 1 commentaire (taux 0,3 % « supérieur »), 0 enregistrement, onglet Reels 72,7 %. Courbe : 100 → ~80 % à 2 s, ~50 % à 3 s (arrêt sur image + retour en arrière vers l'allée = changement de lieu), plateau ~45 % jusqu'à 7 s, ~35 % de 8 à 13 s (feux rouges), 35 → 18 % entre 13 et 16 s (explication après l'avalanche), ~18 % jusqu'à 25 s, ~10 % jusqu'à 31 s, ~3 % au carton. Hypothèse : la coupe vers un autre lieu à 2,5 s casse la promesse de l'accroche ; l'explication juste après le temps fort fait fuir. Critère S1 (perte 3-12 s ≤ 15 pts) : ~50 → ~35 = 15 pts, à la limite.
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | Perte 3-12 s | Partages ‰ | Commentaires | Source |
 |---|---|---|---|---|---|---|---|---|
 | H+3 | | | | | | | | |
