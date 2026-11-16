@@ -1,6 +1,6 @@
 # Contrôle · Reel « Do you really need to clear the snow off your roof? » (en_ep58_roofsnow) · 16/11/2026
 
-Film : `film.html` (v1, 37,2 s, 30 i/s) · voix `voix/voix_montee.wav` (Kore « conteur », 92 mots, pauses resserrées, **×1,15**, décalée de 0,3 s ; texte vérifié par 3 transcriptions Gemini : Kore a dit « up to a thousand-dollar fine » au lieu de « a thousand dollars », gardé car exact) ·
+Film : `film.html` (v3, 37,6 s, 30 i/s) · voix `voix/voix_montee.wav` (Kore « conteur », 92 mots, pauses resserrées, **×1,15**, décalée de 0,3 s ; texte vérifié par 3 transcriptions Gemini : Kore a dit « up to a thousand-dollar fine » au lieu de « a thousand dollars », gardé car exact) ·
 son `son.py` (timeline.json) · exports `/mnt/project-files/videos/neige_toit/final/NeigeToit_{Instagram,YouTube_60fps,TikTok,Snapchat}.mp4`.
 Pitch accepté par h le 16/11 18:14 UTC (`/mnt/project-files/pitchs/2026-11-16_neige_toit.md`, ouverture O3, voix v2, son v2). Variable par rapport à la pince : la structure (S1 ironie dramatique, sans compteur). 2e Reel A7-A9.
 
@@ -44,6 +44,18 @@ Pitch accepté par h le 16/11 18:14 UTC (`/mnt/project-files/pitchs/2026-11-16_n
 
 ## Écarts assumés
 - Pas de juges flat2d (scène Canvas hors moteur). Pas de phrase d'envoi (A9 la remplace).
-- 37,2 s, plus long que le lavage (31,8 s) : la voix v2 du pitch fait 92 mots ; Kore à ×1,15, la limite fixée par h.
+- 37,6 s (37,2 s avant la reprise de l'impact), plus long que le lavage (31,8 s) : la voix v2 du pitch fait 92 mots ; Kore à ×1,15, la limite fixée par h.
 - 8 plans au lieu d'un plan unique : l'histoire est un trajet (autoroute → allée → ville → carrefour → autoroute → allée) ; la plaque est le repère commun, l'autoroute revient dans le même cadre.
 - La plaque en vol est une boîte 3D simple à bords duveteux : elle se lit comme un bloc de neige (lecture aveugle), pas comme une vraie avalanche.
+
+## Reprise de l'impact du carrefour (v3, 16/11 ~20:20 Bruxelles)
+
+Retour de h sur la v1 : « l'impact est nul à 12 secondes », « c'est plat ! ». Mesures de l'autre fil sur la v2 : choc −1,3 dB sous la voix, mot « why » 0,24 s après le choc.
+
+- Voix : écart avant « That's why… » passé de 1,15 à 1,6 s (`voix/montage.py`), toute la suite décalée de +0,4 s ; le plan D commence 0,15 s avant la fin de « Third. ».
+- Image (`tools/impact_canvas.js`, palier « gros ») : gel de 0,12 s sur l'image du contact, secousse de tout le cadre (trauma 0,8, 30 px, rotation 0,025 rad, léger zoom pour ne pas montrer les bords), caisse qui s'enfonce de 42 px puis remonte en dépassant, éclat blanc de 2 images, chute de la plaque en 0,17 s qui accélère, 50 blocs plus gros.
+- Son (`son.py`, v3b après les mesures des fils « skill émotions » et « oreilles ») : choc regroupé (chute de sable, couche grave 70 → 42 Hz, bois, craquement, corps > 300 Hz) puis saturé ensemble et refiltré sous 7 kHz ; claquement net 1-6 kHz (attaque 2 ms) sur l'image du contact ; coup sec 15 ms puis tassement. Raison : la 1re version mettait 76 % de l'énergie sous 120 Hz, donc presque muette au haut-parleur d'un téléphone. Craquements de la lèvre et souffle de la chute baissés de 7-8 dB pour que le silence d'avant s'entende.
+- Mesuré sur l'export Instagram : `mesure_impact.py` tout OK : choc +5,0 dB sur la voix, creux avant 35 dB, 85 % de l'énergie au-dessus de 300 Hz, **0,93 s sans mot** après le choc, mouvement 130 × la médiane, 1 image figée (le gel). `ecoute_mix.py` : 0 bloquant ; bande téléphone : choc +8,7 dB sur la voix, contraste +40,9 dB, attaque 20 ms ; silence 11,79-12,21 s à −19,4 dB sous le film ; fond −17,5 dB sous la voix ; −14,4 LUFS, crête vraie −1,4 dBTP. Restent à revoir (hors critique de h) : brush4, ok_ws et brake2 décalés de 57-130 ms, attaques confondues avec le début de la voix (« Second. » commence à 9,28 s) ; chute de la plaque en F (attaque 80 ms).
+- Carte du son : `/mnt/project-files/videos/neige_toit/carte_son_v3.png`.
+- Planche 10 i/s de 11,6 à 12,8 s : `/mnt/project-files/videos/neige_toit/avalanche_v3_10ips.png`.
+- **Non vérifié** : à l'oreille (la saturation peut sonner sale, h tranche) ; fluidité en lecture continue.

@@ -47,6 +47,10 @@ def poser_boucle(piste, x, a0, a1, gdb, lo=None, hi=None, fi=0.3, fo=0.3):
     i = int(a0 * SR); piste[i:i + n] += seg[:len(piste) - i] * (db(gdb) * env[:len(piste) - i])[:, None]
 
 
+TAU_ = 2 * np.pi
+IMP = [float(v) for v in os.environ.get('IMP', '-14 -24 -4 -3 5 0 0 -8').split()]   # gains (dB) : chute de sable, grave, bois, craquement ; saturation ; attaque sèche, corps > 300 Hz, claquement
+
+
 def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else "mix.wav"
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
@@ -77,18 +81,38 @@ def main():
     for k in range(5): poser(fx, tock(900 - 120 * k, 0.05), rew + 0.02 + k * 0.03, 0, None, -26)
     # 4. l'allée : coups de brosse sur le verre (satisfaisants), ✓, la plaque qui scintille
     br = norm(lire(f"{Q}/brosse_sable.wav"))
-    for k, n in enumerate(["brush1", "brush2", "brush3", "brush4"]): poser(fx, bande(br, 300, 11000), e(n) - 0.05, 0.05, 0.75, -15 - k, fi=0.01, fo=0.12, vitesse=1.0 + 0.06 * k)
-    poser(fx, ping(880, 0.4, 9, 0.3), e("ok_ws"), 0, None, -21)
+    for k, n in enumerate(["brush1", "brush2", "brush3", "brush4"]): poser(fx, bande(br, 300, 11000), e(n) + [-0.05, 0.06, 0.0, 0.01][k], 0.05, 0.75, -15 - k, fi=0.01, fo=0.12, vitesse=1.0 + 0.06 * k)
+    poser(fx, ping(880, 0.4, 9, 0.3), e("ok_ws"), 0, None, -18)
     for k, dt in enumerate([0.0, 0.25, 0.5, 0.8]): poser(fx, tintement(10 + k, 4000, 6500), e("roof_q") + dt, 0, None, -27)
     # 5. trois feux rouges : la plaque crisse en glissant, plus long et plus grave à chaque freinage (compte à rebours sonore)
     for k, n in enumerate(["brake1", "brake2", "brake3"]):
-        poser(fx, bande(crunch, 80, 5000 - 1000 * k), e(n) + 0.03, 1.0, 1.0 + [0.45, 0.6, 0.58][k], -16 + 2 * k, fi=0.02, fo=0.15, vitesse=0.9 - 0.1 * k)
+        poser(fx, bande(crunch, 80, 5000 - 1000 * k), e(n) + [0.03, -0.09, 0.03][k], 1.0, 1.0 + [0.45, 0.6, 0.58][k], [-16, -21, -15][k], fi=0.02, fo=0.15, vitesse=0.9 - 0.1 * k)
         poser(fx, tock(140, 0.18), e(n) - 0.02, 0, None, -24)            # la caisse qui plonge
     # 6. carrefour : silence, « whump » lourd et étouffé, essuie-glaces qui forcent ; la voiture qui croise klaxonne
     thud = norm(lire(f"{Q}/chute_sable.wav")); wood = norm(lire(f"{Q}/choc_bois.wav"))
-    poser(fx, bande(thud, 30, 2200), whump, 0, None, -6, fi=0.002, fo=0.2, vitesse=0.8)
-    poser(fx, bande(wood, 30, 260), whump + 0.01, 0, None, -12, fi=0.002, fo=0.1)
-    poser(fx, bande(crunch, 100, 4000), whump + 0.05, 1.0, 1.5, -18, fi=0.01, fo=0.2, vitesse=0.7)
+    # menace dans le silence : deux petits craquements de la lèvre, la masse qui part (souffle court)
+    poser(fx, bande(crunch, 300, 7000), e("slip1"), 1.05, 1.22, -28, fi=0.003, fo=0.05)
+    poser(fx, bande(crunch, 250, 7000), e("slip2"), 1.10, 1.30, -26, fi=0.003, fo=0.05, vitesse=0.9)
+    poser(fx, whoosh(0.14, 400, 6000, seed=11), e("drop"), 0, None, -25, fi=0.01, fo=0.01)
+    # le choc : couches regroupées puis saturées ensemble, pour un son dense (faible facteur de crête) qui passe au-dessus de la voix
+    # malgré le limiteur final et qui garde du corps au-dessus de 400 Hz (haut-parleur de téléphone)
+    imp = np.zeros((N, 2))
+    poser(imp, bande(thud, 30, 2200), whump, 0, None, IMP[0], fi=0.002, fo=0.2, vitesse=0.8)
+    ts_ = np.arange(int(0.55 * SR)) / SR; sub = np.sin(TAU_ * np.cumsum(70 - 28 * (1 - np.exp(-ts_ * 6))) / SR) * np.exp(-ts_ * 7) * np.minimum(1, ts_ / 0.003)
+    poser(imp, np.stack([sub, sub], 1), whump, 0, None, IMP[1], fi=0.001, fo=0.1)   # couche grave sous 120 Hz (70 → 42 Hz) : le poids de la plaque
+    poser(imp, bande(wood, 60, 1800), whump + 0.01, 0, None, IMP[2], fi=0.002, fo=0.1)
+    poser(imp, bande(crunch, 150, 5000), whump + 0.01, 1.0, 1.5, IMP[3], fi=0.01, fo=0.2, vitesse=0.7)
+    poser(imp, bande(crunch, 1000, 6000), whump, 1.0, 1.25, IMP[5], fi=0.001, fo=0.08)   # attaque sèche 1-6 kHz : ce qu'entend un haut-parleur de téléphone
+    poser(imp, bande(thud, 300, 4000), whump, 0, None, IMP[6], fi=0.001, fo=0.15, vitesse=0.9)   # corps du choc au-dessus de 300 Hz
+    tc_ = np.arange(int(0.15 * SR)) / SR; crack = bande(np.random.default_rng(7).standard_normal(len(tc_)), 1200, 5500) * np.exp(-tc_ * 35) * np.minimum(1, tc_ / 0.002)
+    crack = bande(np.tanh(4 * crack / (np.abs(crack).max() or 1)) / np.tanh(4), 1000, 6000)   # saturé (facteur de crête bas) puis refiltré : sans harmoniques aiguës, pas de crête vraie qui déborde après AAC
+    poser(imp, np.stack([crack, crack * 0.9], 1), whump, 0, None, IMP[7], fi=0.0005, fo=0.03)   # claquement net (attaque 2 ms) sur l'image du contact
+    pk = np.abs(imp).max() or 1; imp = np.tanh(IMP[4] * imp / pk) / np.tanh(IMP[4]) * pk
+    imp = bande(imp, None, 7000)                         # la saturation crée des aigus qui font déborder la crête vraie : on les retire
+    ui = T - whump; imp *= np.where(ui < 0.015, 1.0, 0.25 + 0.75 * np.exp(-np.clip(ui - 0.015, 0, None) * 14))[:, None] * np.where(ui < 0.2, 1.0, np.exp(-np.clip(ui - 0.2, 0, None) * 6))[:, None]   # le coup sec d'abord, puis la masse qui se tasse
+    fx += imp
+    poser(fx, whoosh(1.3, 1500, 10000, seed=12) * np.linspace(1, 0, int(1.3 * SR))[:, None] ** 2, whump + 0.02, 0, None, -19, fi=0.003, fo=0.2)   # poudre qui retombe
+    for k in range(6): poser(fx, bande(crunch, 200, 6000), whump + 0.35 + k * 0.11, 1.0 + 0.07 * k, 1.07 + 0.07 * k, -27 - k, fi=0.003, fo=0.03)   # blocs qui retombent sur le capot
     rub = norm(lire(f"{S}/essuie_glaces/src/1009.wav"))
     w0 = e("wipers"); per = np.pi / 1.6
     for k in range(int((E - w0) / per) + 1): poser(fx, bande(rub, 300, 6000), w0 + k * per, 0, 0.5, -15, fi=0.02, fo=0.1, vitesse=0.95 + 0.05 * (k % 2))
