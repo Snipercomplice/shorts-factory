@@ -65,7 +65,8 @@ for ep in $eps; do
 done
 
 python3 tools/reprogrammer.py || echec=1
-if [ -n "${UPLOADPOST_API_KEY:-}" ]; then
+# YouTube : Upload-Post, ou notre API une fois l'audit validé (variable YOUTUBE_API_AUDITE=1 + secret YOUTUBE_TOKEN_JSON)
+if [ -n "${UPLOADPOST_API_KEY:-}" ] || { [ "${YOUTUBE_API_AUDITE:-}" = 1 ] && [ -n "${YOUTUBE_TOKEN_JSON:-}" ]; }; then
   for ep in $eps; do python3 tools/youtube_uploadpost.py "$ep" || echec=1; done
 fi
 [ -f "$C/facebook_token.json" ] && { python3 tools/facebook_publish.py || echec=1; }
