@@ -1,16 +1,23 @@
 # Contrôle · Reel « essuie-glaces collés par le givre » (en_ep54_frozenwipers) · 16/11/2026
 
-Film : `film.html` (24,3 s, 30 i/s, **un seul plan, aucune coupe**) · voix `voix/voix_montee.wav` (Kore « conteur », 61 mots, pauses resserrées, **×1,12**, décalée de 0,4 s) ·
+Film : `film.html` (v2, 24,3 s, 30 i/s, **un seul plan, aucune coupe**) · voix `voix/voix_montee.wav` (Kore « conteur », 61 mots, pauses resserrées, **×1,12**, décalée de 0,4 s) ·
 son `son.py` (timeline.json) · exports `/mnt/project-files/videos/essuie_glaces/final/EssuieGlaces_{Instagram,YouTube_60fps,TikTok,Snapchat}.mp4`.
 Pitch accepté par h le 16/11 10:38 UTC (« go voir »), sans consigne de réalisation. Variable par rapport à la pince : le sujet.
+
+## v2 (16/11 12:30, retours de h 12:14 : « l'illustration de l'essuie-glace qui va casser n'est pas assez représentative » ; « le storytelling du début aussi »)
+- **Casse** : sur « The blade can't move… so something has to give », la caméra quitte le moteur et passe en gros plan sur la lame (×3,3). Une flèche orange montre le moteur qui tire l'armature vers le haut. La lèvre reste soudée au verre et le caoutchouc s'étire en toile claire, avec des fibres blanches, des amorces de déchirure et l'étiquette RUBBER. Sur « give », il s'arrache : des éclats de glace partent, la bande reste collée sur la vitre et un lambeau pend. La caméra recule ensuite.
+- **Ouverture racontée** : à 0 s, plan moyen sur la voiture givrée qu'on démarre (phares, tableau de bord qui s'allume derrière le givre, secousse et bruit du démarreur). Sur « First move? », la loupe montre la patte qui approche de la commande. Sur « Wipers on. », clic : le moteur force et la caméra fonce sur la lame, qui tremble sans bouger. Le bandeau WIPERS ON? apparaît dès 0,2 s.
+- Les mesures ci-dessous sont celles de la v2.
 
 ## Déroulé (temps du film)
 | Temps | Image | Question ouverte |
 |---|---|---|
-| 0-3,0 s | gros plan sur la lame dans le givre (≈ 65 % de la largeur), loupe : la commande passe de OFF à ON (patte, clic) ; le moteur bourdonne, le bras se cambre et tremble, des miettes de givre sautent ; bandeau WIPERS ON? | pourquoi elle ne bouge pas ? |
+| 0-2,2 s | voiture givrée qu'on démarre : phares, tableau de bord qui s'allume derrière le givre, secousse ; loupe : la patte approche de la commande (« First move? ») ; bandeau WIPERS ON? | que va-t-il se passer ? |
+| 2,2-3,0 s | clic sur ON : le moteur bourdonne et force, la caméra fonce sur la lame qui tremble sans bouger, miettes de givre | pourquoi elle ne bouge pas ? |
 | 3,0-5,9 s | plongée dans la lame : coupe armature / caoutchouc / verre ; l'eau de la veille au pied de la lèvre devient glace sous un croissant de lune (RUBBER, ICE, GLASS) | qu'est-ce qui va se passer quand ça tire ? |
-| 5,9-9,8 s | la caméra ressort, glisse le long du bras jusqu'au pivot et passe sous l'auvent (radiographie) : moteur, manivelle, tringlerie ; MOTOR ; flèche d'effort ; le moteur chauffe (halo orange) | qu'est-ce qui va céder ? |
-| 9,8 s | déchirure : les lames s'arrachent, le caoutchouc reste collé sur la vitre, un lambeau pend ; les lames balaient mal (traînées) | — |
+| 5,9-7,0 s | la caméra ressort, glisse le long du bras jusqu'au pivot et passe sous l'auvent (radiographie) : moteur, manivelle, tringlerie ; MOTOR ; flèche d'effort ; le moteur chauffe (halo orange) | qu'est-ce qui va céder ? |
+| 7,0-9,8 s | gros plan sur la lame : flèche orange (le moteur tire), l'armature se lève, le caoutchouc s'étire en toile (RUBBER), amorces de déchirure | ça va lâcher ? |
+| 9,8 s | déchirure : éclats de glace, la bande de caoutchouc reste collée sur la vitre, un lambeau pend ; recul, les lames balaient mal (traînées) | — |
 | 10,6-15,3 s | manuel Mazda (citation surlignée sur « damage ») ; RUBBER ✕ sur le caoutchouc arraché, MOTOR ✕ sur le moteur | alors comment faire ? |
 | 15,3-17,6 s | ◀◀ : tout revient (lames collées, moteur qui force) ; loupe : la commande repasse sur OFF (clic), MOTOR OFF ✓ | — |
 | 17,7-21,2 s | pare-brise entier : bouches de dégivrage, air chaud, le givre fond du bas vers le haut, ~10 MIN (aiguille en accéléré), la croûte des lames fond, gouttes | — |
@@ -21,13 +28,13 @@ Pitch accepté par h le 16/11 10:38 UTC (« go voir »), sans consigne de réali
 | Point | Résultat |
 |---|---|
 | Sonie / crête vraie (Instagram) | −14,3 LUFS, crête −1,5 dBFS (24,29 s) |
-| Bruitages vs voix (dB, `son.py`) | moteur qui force à 0 s −12,0 ; moteur juste avant la déchirure −9,2 ; déchirure −7,8 ; raclement de la lame déchirée −11,8 ; clic OFF −11,2 ; souffle du dégivrage −19,8 ; coup final −7,6 ; musique −23 à −33, −53 sous la déchirure |
-| Images figées > 0,5 s | aucune ; aucune seconde presque immobile (le carton bouge en léger zoom) |
-| Sauts hors coupes | suites d'images pendant la plongée (3,3-3,5 s), la sortie de la coupe (5,7-6,5 s) et l'élargissement vers le pare-brise entier (17,7-18,0 s) : mouvements de caméra continus et fondus, aucun saut d'une seule image |
-| Lecture aveugle (Gemini 3.6 flash, 24 images à 1 i/s **sans aucun texte ni son**, `lecture_aveugle.json`, 2,7 k tokens) | comprend seul : essuie-glaces collés, moteur qui force et chauffe, commande sur OFF, dégivrage, puis coup propre ; lisibilité 8/10 ; la coupe « de nuit » (3-6 s) est « brève et dure à lire » sans les étiquettes ni la voix ; ne mentionne pas la déchirure. Avis de lecture, pas oracle |
+| Bruitages vs voix (dB, `son.py`) | démarrage −16,2 ; moteur qui force (2,3 s) −11,8 ; moteur juste avant la déchirure −9,1 ; déchirure −7,8 ; raclement de la lame déchirée −11,8 ; clic OFF −11,2 ; souffle du dégivrage −19,8 ; coup final −7,6 ; musique −23 à −33, −53 sous la déchirure |
+| Images figées > 0,5 s | aucune ; seconde presque immobile : 20-21 s (fin de la fonte du givre, mouvement lent voulu) |
+| Sauts hors coupes | suites d'images pendant la plongée (3,3-3,5 s), la sortie de la coupe (5,7-6,5 s) le passage en gros plan sur la lame (7,3-7,5 s), le recul après la déchirure (10,2-10,6 s) et l'élargissement vers le pare-brise entier (17,7-18,0 s) : mouvements de caméra continus et fondus, aucun saut d'une seule image |
+| Lecture aveugle v2 (Gemini 3.6 flash, 24 images à 1 i/s **sans aucun texte ni son**, `lecture_aveugle.json`) | comprend seul : pare-brise gelé, on lance les essuie-glaces, la tringlerie force ; commande sur OFF, dégivrage, gouttes, coup propre ; lisibilité 7/10 (v1 : 8/10) ; trouve la radiographie « un peu abstraite » et la loupe de la commande petite ; ne cite pas la déchirure (1 image par seconde, elle dure 0,3 s). Avis de lecture, pas oracle |
 
 ## Fiche 8 points (skill film-canvas)
-1. **Premières secondes** — fait : à 0,5 s la lame occupe ≈ 65 % de la largeur, au centre bas, hors du cinquième bas ; la commande vient de passer sur ON dans la loupe (ON orange) ; bandeau WIPERS ON? dès 0,2 s ; le moteur force dès 0,15 s.
+1. **Premières secondes** — fait : à 0,4 s le pare-brise givré occupe ≈ 90 % de la largeur, les deux lames au bas du pare-brise, le tableau de bord s'allume derrière le givre ; bandeau WIPERS ON? dès 0,2 s ; écart assumé à la règle 4 (l'objet n'est pas encore en gros plan à 0 s : la situation passe d'abord, demande de h) ; gros plan sur la lame dès 2,8 s.
 2. **Sans son** — fait (lecture aveugle ci-dessus, 8/10) ; dans le vrai film, la coupe porte RUBBER / ICE / GLASS.
 3. **Rythme** — fait : une information neuve toutes les 1-3 s ; passages les plus calmes : 10,6-12 s (manuel qui arrive, lames qui balaient) et 19-21 s (fonte).
 4. **Raccords** — sans objet (aucune coupe) ; continuité vérifiée à 10 i/s sur la plongée, la sortie vers le moteur, la déchirure, le retour arrière, OFF et le coup final.
