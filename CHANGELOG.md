@@ -1,4 +1,5 @@
 # Historique
+- 16/11 · `maj_descriptions.py` passe par `youtube_api.py` (sans dépendance) pour YouTube : depuis la création du jeton, la tournée échouait (« No module named 'google' ») et les descriptions des ép. 9 à 18 n'étaient pas mises à jour. Pas besoin de l'audit (nos propres vidéos).
 - 16/11 · Panneau vue d'ensemble 0.2.0 : stats des derniers Reels (mesures/stats_reels.csv au lieu de production/suivi_shorts.csv, figé depuis 4 semaines), épisodes en_hn et fr_ep, abonnés IG/FB avec écart sur 24 h, santé de la tournée du Mac et alertes « À surveiller » ; épisodes retirés ou refusés masqués.
 - 16/11 · Tournée launchd du Mac toutes les heures au lieu de 15 min, en basse priorité (ProcessType Background, LowPriorityIO, Nice 10) : GitHub Actions publie déjà toutes les 30 min, le Mac reste en secours (stats, calage, radar). Créneau Instagram : au pire ~1 h de retard si GitHub saute un passage.
 - 16/11 · Yeux (en_hn02_eyes, hors niche) : feu vert de h 14:34 (« publie! »), compte actuel, statut video_validee, publication immédiate (2026-11-16T13:42:00Z), exports sur tmp/export-en_hn02_eyes.
