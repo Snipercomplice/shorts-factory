@@ -4,7 +4,7 @@ Règle son de h (17/11 12:16) : une AMBIANCE de fond qui sublime + des sons NETS
   - ambiance : roulement d'habitacle d'autoroute de nuit (Mixkit 1621 « camion_roule », passe-bas 520 Hz) ; « Vastness » ≈ −20 dB
     sous la voix ; le souffle de la clim (Mixkit 1833, très bas, passe-bas) de l'appui sur A/C au geste ;
   - net 1 (0,03 s, avant la voix) : carillon d'alerte (Mixkit 1006 « Sound alert in hall », 1er coup seul, 565 Hz) ;
-  - net 2 (la révélation, « It's your heater ») : rien de plus que la musique qui s'ouvre (le circuit s'allume en silence relatif) ;
+  - net 2 (la révélation, « It's your heater ») : la route se retire, un souffle inversé (Mixkit 1490 retourné) monte jusqu'à « It's », la musique s'ouvre ;
   - net 3 (le résultat) : clic du bouton en butée sur le rouge, puis la ventilation part au maximum (souffle Mixkit 1833 + attaque
     Mixkit 1490 « fast whoosh ») ; la route revient, plus calme quand l'aiguille est sortie du rouge.
 Enregistrements (Mixkit Sound Effects Free License, sans crédit) : /mnt/project-files/son/en_ep71_heater/ (1006),
@@ -47,10 +47,15 @@ def main():
     poser(fx, haut(lire(f"{P61}/fast_whoosh.wav"), 500), e("fanMax") - 0.08, 0, None, -3, fi=0.002, fo=0.3)
     g_hot = courbe([(0, -80), (e("fan") + 0.1, -80), (e("fanMax") + 0.05, R0 + 11), (23.35, R0 - 2), (24.1, R0 - 3), (e("carton") + 0.4, R0 + 5), (DUR - 0.4, R0 + 3), (DUR, -60)], T)
     fx += bande(fan_st, 150, 6000) * g_hot[:, None]
+    # pic (« It's your heater », 19,56 s) : la route se retire dans le trou de voix 18,98-19,53, un souffle inversé monte et se
+    # termine sur « It's » ; la musique s'ouvre juste après (h 17/11 20:11 : le pic doit donner envie de partager)
+    wh = haut(lire(f"{P61}/fast_whoosh.wav"), 300)[::-1].copy(); fin = e("heater") - 0.06
+    poser(fx, wh, fin - len(wh) / SR, 0, None, -9, fi=0.05, fo=0.01)
+    amb *= db(courbe([(0, 0), (18.85, 0), (19.35, -7), (e("heater") + 0.15, -7), (e("heater") + 0.9, 0), (DUR, 0)], T))[:, None]
     # musique : Vastness en fond ; s'ouvre à la révélation et au carton
     nappe = lire(f"{S}/essence/musique/292.mp3"); o = int(20 * SR); m = nappe[o:o + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m)
     MB = -37
-    env = courbe([(0, -80), (0.7, -80), (2.2, MB), (e("C"), MB), (e("D"), MB - 1), (e("heater") - 0.3, MB - 1), (e("heater") + 0.5, MB + 2), (e("E"), MB),
+    env = courbe([(0, -80), (0.7, -80), (2.2, MB), (e("C"), MB), (e("D"), MB - 1), (e("heater") - 0.3, MB - 1), (e("heater") + 0.4, MB + 4), (e("E"), MB),
                   (e("carton") - 0.2, MB), (e("carton") + 0.6, MB + 3), (DUR - 0.5, MB + 3), (DUR, -55)], T)[:, None]
     musq = m * env
     vx = lire(f"{H}/voix/voix_montee.wav", mono=True); vx = np.pad(vx, (int(VOIX_DECALAGE * SR), 0))[:N]; vx = np.pad(vx, (0, N - len(vx)))

@@ -63,17 +63,25 @@ Reel 4 du test d'ouverture, bras **É** (énigme), **premier Reel en forme T1-T7
   mouvement continu dans la même coupe ; D→E (20,55 s) retour aux commandes, même cadre que B (givre et bouton bleu
   retrouvés) ; carton sur l'image finale (23,95 s).
 - **Corrigé** : la main sur les boutons tournait avec l'avant-bras (bloc noir qui couvrait le A/C) → rotation limitée à ±0,45 rad.
+- **Pic renforcé (h 17/11 20:11, « le pic d'excitation qui fait dire je vais partager ça »)** : à « It's your heater »
+  (19,56 s) la caméra pousse sur le radiateur de chauffage (×1,55 en 0,85 s), il passe du rose au rouge vif avec un halo et une
+  chaleur qui ondule, les durites s'allument jusqu'à lui ; dans le panneau du haut, la jauge baigne dans un voile rouge tant que
+  l'aiguille est dans le rouge, et ce voile s'éteint quand elle en sort (23,1 s). Vu sur une planche 5 i/s de l'export (18,6-20,6 s).
 - **Non vérifié** : fluidité en lecture continue (pas de lecteur ici) : à vérifier par h. **Lecture à l'aveugle non faite** :
   Gemini 503 sur les trois modèles (deux essais, 17/11 ≈ 19:07Z).
 
 ## Son (`tools/ecoute_mix.py`, `ecoute.json`, carte lue)
-- −14,0 LUFS, crête vraie −3,4 dBTP, 0 écrêtage ; **0 bloquant**, 3 À REVOIR (expliqués). Voix Kore féminine, médiane F0 170 Hz
+- −14,0 LUFS, crête vraie −3,4 dBTP, 0 écrêtage ; **0 bloquant**, 5 À REVOIR (expliqués). Voix Kore féminine, médiane F0 170 Hz
   (prise 2 ; prise 1 écartée : « froze » entendu « phrase » par trois modèles Whisper).
 - Fond : roulement d'habitacle d'autoroute (40-520 Hz), plus bas dans la coupe moteur ; souffle de clim très bas de l'appui
   sur A/C au geste ; Vastness −22,8 dB sous la voix, −20,5 dB dans les respirations.
 - Sons nets : carillon d'alerte (0,03 s, Mixkit 1006, coupé avant la voix) ; au résultat, cran du bouton en butée sur le rouge
   (22,18 s, dans le trou de voix après « up, », clic + cran métallique 1,5 kHz, 79 % de l'énergie jouée par un téléphone),
-  puis la ventilation part au maximum (crans 22,72 / 22,9 s + souffle). Révélation (19,6 s) : seulement la musique qui s'ouvre.
+  puis la ventilation part au maximum (crans 22,72 / 22,9 s + souffle). Révélation (19,6 s) : dans le trou de voix
+  18,98-19,53 s la route se retire (−7 dB), un souffle inversé (Mixkit 1490 retourné) monte et s'arrête sur « It's », puis la
+  musique s'ouvre (+5 dB).
+- À REVOIR « heater » (+40 ms, 53 % sous 300 Hz, attaque 130 ms) : gardé. Ce n'est pas un choc mais une montée qui se termine sur
+  la voix ; l'outil mesure l'attaque de « It's » et de la musique. Un claquement à cet endroit couvrirait le mot clé.
 - À REVOIR 22,18 « contraste +0,0 dB sur les 0,4 s d'avant » : gardé. La voix (« all the way up, ») occupe les 0,4 s d'avant ;
   le cran est au niveau des crêtes de la voix, attaque 0 ms, facteur de crête 25 dB (un claquement sec, visible en trait vertical
   sur la carte). La pince avait son claquement dans un silence.

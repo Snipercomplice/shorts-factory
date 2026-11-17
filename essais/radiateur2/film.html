@@ -324,18 +324,23 @@ function engineBay(t, heat, compK, loopK, coreK, flowK) {
   const ck = coreK; radiatorDraw(...CORE, Math.max(heat * 0.25 * ck, warmCore(t)));
   if (ck > 0.01) { g.save(); g.strokeStyle = `rgba(255,214,190,${0.9 * ck * (0.75 + 0.25 * Math.sin(t * 8))})`; g.lineWidth = 4; g.setLineDash([12, 8]); g.strokeRect(CORE[0] - 18, CORE[1] - 26, CORE[2] + 36, CORE[3] + 52); g.restore();
     glow(CORE[0] + CORE[2] / 2, CORE[1] + CORE[3] / 2, 230, 'rgba(255,120,90,0.6)', 0.4 * ck); }
+  const wc = warmCore(t); if (wc > 0.01) {   // chaleur qui sort du radiateur de chauffage vers la bouche d'aération
+    glow(CORE[0] + CORE[2] / 2, CORE[1] + CORE[3] / 2, 300, 'rgba(255,90,60,0.8)', 0.7 * wc * (0.85 + 0.15 * Math.sin(t * 9)));
+    g.save(); g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 9; k++) { const ph = ((t * 0.9 + k / 9) % 1), x = CORE[0] + 10 + k * 11, y0 = CORE[1] - 10 - ph * 120;
+      g.strokeStyle = `rgba(255,120,90,${0.6 * wc * (1 - ph)})`; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y0); g.quadraticCurveTo(x + 10, y0 - 20, x, y0 - 40); g.stroke(); } g.restore(); }
   g.save(); g.translate(...BLOW); g.fillStyle = '#14181D'; g.beginPath(); g.arc(0, 0, 70, 0, TAU); g.fill(); g.rotate(t * 9); g.fillStyle = 'rgba(90,99,110,0.6)'; for (let k = 0; k < 8; k++) { g.rotate(TAU / 8); g.fillRect(-6, -62, 12, 40); } g.restore();
   // conduit vers la bouche d'aération
   g.strokeStyle = 'rgba(169,178,189,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(CORE[0] + CORE[2] + 10, CORE[1] - 10); g.quadraticCurveTo(1160, 1020, 1260, 1000); g.stroke();
 }
-const warmCore = t => 0;
+const warmCore = t => ss(T.heater - 0.25, T.heater + 0.35, t);                 // la révélation : le liquide chaud entre dans le radiateur de chauffage
 function shotCD(t) {
   // C : vue du moteur ; D : la caméra glisse vers l'habitacle
   const pan = sm(...T.pan, t), heat = t < T.D ? lerp(0.45, 0.95, ss(T.comp, T.harder + 0.6, t)) : 0.95 + 0.04 * Math.sin(t * 5);
   const compK = ss(T.comp - 0.1, T.comp + 0.3, t), loopK = sm(...T.loop, t), coreK = ss(T.core - 0.1, T.core + 0.3, t);
-  const cx = lerp(540, 980, pan), z = lerp(1.0, 0.92, pan), cy = 1175;
+  const pk = sm(T.heater - 0.4, T.heater + 0.45, t);                       // poussée sur le radiateur de chauffage au mot « heater »
+  const cx = lerp(lerp(540, 980, pan), CORE[0] + CORE[2] / 2 + 60, pk), z = lerp(1.0, 0.92, pan) * lerp(1, 1.55, pk), cy = lerp(1175, CORE[1] + CORE[3] / 2 + 10, pk);
   panelClip(...P2); g.setTransform(z, 0, 0, z, 540 - cx * z, 1175 - cy * z);
-  engineBay(t, heat, compK, loopK, coreK, 0);
+  engineBay(t, heat, compK, loopK, coreK, warmCore(t));
   g.setTransform(1, 0, 0, 1, 0, 0);
   const S = p => [540 + (p[0] - cx) * z, 1175 + (p[1] - cy) * z];
   tag('A/C COMPRESSOR', ...S([COMP[0] + 70, COMP[1] - 56]), 760, 1000, ss(T.comp, T.comp + 0.35, t) * (1 - ss(T.D - 0.3, T.D, t)));
@@ -350,7 +355,9 @@ function shotCD(t) {
 
 // ------------------------------------------------------------------ plans
 function topPanel(t, a = 1) {
-  panelClip(...P1); g.save(); g.globalAlpha = a; gauge(540, 680, 300, t); streetlights(t, ...P1, 0.9); g.restore(); g.restore(); panelEdge(...P1, a);
+  panelClip(...P1); g.save(); g.globalAlpha = a; gauge(540, 680, 300, t); streetlights(t, ...P1, 0.9);
+  const rw = cl((temp(t) - 0.8) / 0.18); if (rw > 0.01) { g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(232,52,58,${0.10 * rw * (0.8 + 0.2 * Math.sin(t * 5))})`; g.fillRect(...P1); }   // le combiné rougit tant que l'aiguille est dans le rouge
+  g.restore(); g.restore(); panelEdge(...P1, a);
 }
 function shotA(t) {
   // la jauge plein cadre, qui rejoint le panneau du haut entre T.move[0] et T.move[1]
