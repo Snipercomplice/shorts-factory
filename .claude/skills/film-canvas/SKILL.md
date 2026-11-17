@@ -228,10 +228,22 @@ vérifié** (pourquoi). Pas de note sur 10.
    10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
    temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
 
-9. **Recette (h 17/11, `editorial/recette.md`)** : durée 27-29 s et 65-80 mots ; à quelle seconde tombe chacun des six
-   temps (situation au « you » + objet + vrai son à 0,0 s ; « …right? » ; « But » + danger montré ; autorité ; « Dad's
-   trick » + résultat visible ; envoi + carton ≤ 5 mots) ; aucun interdit du § 3 (accroche débat, métaphore ou question
-   finale, couches empilées, carton GUIDE). Un écart est écrit comme tel, avec la raison. Remplace les accents A1-A9.
+9. **Recette (`editorial/recette.md`, R1-R5)** : durée 27-29 s et 65-80 mots ; à quelle seconde tombe chacun des six
+   temps ; aucun interdit du § 3. Un écart est écrit comme tel, avec la raison.
+10. **Six questions sur le film lui-même (h 17/11 13:09)**. Une règle écrite dans la recette ne compte pas : on note ce
+   qu'on **voit dans l'export**, avec la seconde, et on compare au même point dans la pince ou le garage (niveau « bien
+   fait », pas seulement « présent »). Une réponse « non » se corrige avant l'envoi à h ou s'écrit avec sa raison.
+   1. **Sans le son, à 2 s** : sait-on de quoi on parle, sans que l'image donne la réponse ?
+   2. **Destinataire** : la phrase d'envoi nomme une personne qu'on se représente en train de faire le geste
+      (« someone who warms up in the garage » ; pas « someone who drives the highway »).
+   3. **Avant 8 s** : y a-t-il une deuxième raison de rester (nouvelle question, preuve, enjeu qui monte) ?
+   4. **Couleur** : l'orange n'est-il que sur l'élément critique (mot clé, pièce en cause) ?
+   5. **Mouvement** : chaque mouvement de caméra ou d'objet sert-il le récit (révéler, comparer, marquer une étape) ?
+   6. **Ce qui arrête le pouce entre 0 et 1,5 s** : nommer le mécanisme et la seconde où il agit. Rupture (image ou son
+      inattendu), trou de curiosité (question ou affirmation qu'on veut voir résolue) ou enjeu (danger, perte possible,
+      sans prêter de faute au spectateur). Au moins un des trois. Sources : réflexe d'orientation vers la nouveauté
+      (Sokolov 1963), théorie du trou d'information (Loewenstein 1994), aversion à la perte (Kahneman et Tversky 1979).
+      Leur effet sur l'abandon à 3 s des Reels n'est pas mesuré chez nous : on le juge sur l'abandon à 3 s à H+3.
 
 Se juger comme h : une réussite technique n'est pas une réussite artistique ; dire les limites.
 
