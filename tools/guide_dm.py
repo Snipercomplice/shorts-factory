@@ -6,6 +6,7 @@ Usage :
   python3 tools/guide_dm.py liste             # liste locale des commentaires GUIDE à traiter (envoi à la main) ; rien n'est envoyé
   python3 tools/guide_dm.py tourner           # envoie (relance privée, contrôle d'abonnement, guide) ; refuse si config/guide.json > actif = false
   python3 tools/guide_dm.py essai COMMENT_ID  # une seule relance privée sur un commentaire précis (test de h) ; refuse si actif = false
+  GUIDE_ETAT=/chemin/etat.json python3 tools/guide_dm.py tourner   # état ailleurs (GitHub Actions : restauré par actions/cache)
 
 Parcours (API officielle « Instagram API with Instagram Login », graph.instagram.com, aucun service tiers) :
   1. commentaire contenant le mot GUIDE sur un de nos médias de moins de 7 jours → une « private reply » (un seul message
@@ -14,7 +15,12 @@ Parcours (API officielle « Instagram API with Instagram Login », graph.instagr
   3. GET /{IGSID}?fields=is_user_follow_business → abonné : le guide (bouton vers le PDF) ; sinon : « abonne-toi puis
      réponds GO » (au plus 2 fois par personne). Un message direct « guide » sans commentaire suit la même voie.
   Pas de webhook (il exige l'accès avancé, donc un examen de l'app, et un serveur public) : on relit les commentaires et les
-  conversations à chaque passage (tournée Mac toutes les 15 min) ; délai de réponse = jusqu'à un passage.
+  conversations à chaque passage ; délai de réponse = jusqu'à un passage.
+  Où ça tourne (17/11/2026) : GitHub Actions, dans le workflow « Stats des Reels » (chaque push sur main, chaque tournée de
+  publication, cron horaire), sans le Mac ; la tournée launchd du Mac en secours (toutes les 15 min s'il est allumé).
+  Deux machines, deux états : l'étape 2 relit donc la conversation elle-même (dernier mot déjà le nôtre = rien à faire ;
+  guide déjà envoyé, relance reçue, rappels comptés d'après nos messages) et l'étape 1 compte sur la règle Meta d'un seul
+  message privé par commentaire (un second essai est refusé et noté).
 
 Permissions du jeton : instagram_business_basic, instagram_business_manage_comments, instagram_business_manage_messages.
 Limites Meta (page « Messenger Platform rate limits », relue le 16/11/2026) : 750 private replies par heure, 2 appels/s à
@@ -31,7 +37,7 @@ from datetime import datetime, timedelta, timezone
 API = "https://graph.instagram.com/v24.0"
 CONF = os.path.expanduser("~/.config/shorts-factory")
 TOKEN = os.path.join(CONF, "instagram_token.json")
-ETAT = os.path.join(CONF, "guide_etat.json")
+ETAT = os.environ.get("GUIDE_ETAT") or os.path.join(CONF, "guide_etat.json")
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGLAGES = os.path.join(RACINE, "config", "guide.json")
 MAX_RELANCES = 200
@@ -110,7 +116,7 @@ def purger(e, jours=90):
 
 
 def ecrire_etat(e):
-    os.makedirs(CONF, exist_ok=True)
+    os.makedirs(os.path.dirname(ETAT), exist_ok=True)
     tmp = ETAT + ".tmp"
     json.dump(e, open(tmp, "w"), indent=1)
     os.replace(tmp, ETAT)
@@ -200,6 +206,20 @@ def derniers_messages(conv_id):
     return sorted(msgs, key=lambda x: x.get("created_time", ""), reverse=True)   # le plus récent d'abord
 
 
+def lu_dans_conversation(msgs, ids_moi, r):
+    """Où en est la personne d'après nos propres messages de la conversation (indépendant de l'état local, que le Mac et
+    GitHub Actions ne partagent pas) : (étape, rappels). Étape : "envoye", "attente" ou None (aucun message du guide)."""
+    def debut(t):
+        return (t or "").strip()[:40]
+    nos = [x.get("message") or "" for x in msgs if (x.get("from") or {}).get("id") in ids_moi]
+    if any(debut(t) == debut(r["texte_guide"]) or r["url_guide"] in t for t in nos):
+        return "envoye", 0
+    rappels = sum(debut(t) == debut(r["texte_pas_abonne"]) for t in nos)
+    if rappels or any(debut(t) == debut(r["texte_relance"]) for t in nos):
+        return "attente", rappels
+    return None, 0
+
+
 def tourner():
     r = reglages()
     if not r.get("actif") or not r.get("url_guide"):
@@ -230,12 +250,17 @@ def tourner():
         if not msgs or msgs[0].get("from", {}).get("id") in (m["user_id"], m.get("id"), None):
             continue                                 # le dernier mot est déjà le nôtre
         dernier = msgs[0]; igsid = dernier["from"]["id"]
+        etape_lue, rappels_lus = lu_dans_conversation(msgs, (m["user_id"], m.get("id")), r)
         p = e["personnes"].get(igsid)
         if p is None:
-            if not demande_guide(dernier.get("message"), r["mot"]):
+            if etape_lue is None and not demande_guide(dernier.get("message"), r["mot"]):
                 continue                             # conversation sans rapport avec le guide : on n'y touche pas
             p = e["personnes"][igsid] = {"etape": "attente", "rappels": 0, "depuis": maintenant().isoformat()}
+        if etape_lue == "envoye":
+            p["etape"] = "envoye"                    # guide déjà parti (par l'autre machine)
+        p["rappels"] = max(p.get("rappels", 0), rappels_lus)
         if p["etape"] == "envoye" or p.get("dernier_vu") == dernier["id"]:
+            ecrire_etat(e)
             continue
         p["dernier_vu"] = dernier["id"]
         try:

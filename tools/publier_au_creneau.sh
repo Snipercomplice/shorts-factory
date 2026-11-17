@@ -102,7 +102,8 @@ fi
 # Facebook programme lui-même ; Instagram publie quand le créneau est passé.
 [ -f "$C/facebook_token.json" ] && python3 tools/facebook_publish.py
 [ -f "$C/instagram_token.json" ] && python3 tools/instagram_publish.py
-# Mini-guide « comment GUIDE » : relance privée sous les commentaires GUIDE, contrôle d'abonnement, lien du manuel
+# Mini-guide « comment GUIDE » (secours : GitHub Actions « Stats des Reels » le fait sans le Mac depuis le 17/11/2026) :
+# relance privée sous les commentaires GUIDE, contrôle d'abonnement, lien du manuel
 # (tools/guide_dm.py ; ne fait rien tant que config/guide.json > actif = false).
 [ -f "$C/instagram_token.json" ] && { python3 tools/guide_dm.py tourner || echo "mini-guide : rien envoyé ou échec, réessai à la tournée suivante"; }
 # publication.json corrigé sur main après l'envoi (ex. exceptions ajoutées) : description Facebook/YouTube remise à jour.

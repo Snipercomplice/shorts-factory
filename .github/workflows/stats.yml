@@ -52,3 +52,26 @@ jobs:
             sleep $((essai * 7))
           done
           exit 1
+      # Mini-guide « comment GUIDE » (tools/guide_dm.py tourner, docs/mini_guide.md) : même jeton, aucune exécution de plus.
+      # Relance privée sous les commentaires GUIDE, contrôle d'abonnement, lien du manuel ; config/guide.json > actif = false
+      # coupe tout. L'état (identifiants seulement, aucun nom, purgé à 90 jours) passe d'une exécution à l'autre par le cache
+      # GitHub, jamais par git ; la tournée du Mac garde le sien et tourne en secours.
+      - name: Mini-guide, état précédent
+        if: ${{ !cancelled() }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/guide_etat
+          key: guide-etat-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: guide-etat-
+      - name: Mini-guide, envoi
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$HOME/guide_etat"; export GUIDE_ETAT="$HOME/guide_etat/guide_etat.json"
+          python3 tools/guide_dm.py tourner || echo "::warning::mini-guide : rien envoyé ou échec, réessai au passage suivant"
+      - name: Mini-guide, état suivant
+        if: ${{ !cancelled() }}
+        continue-on-error: true   # pas d'état à garder (actif = false) : avertissement sans rougir le relevé
+        uses: actions/cache/save@v4
+        with:
+          path: ~/guide_etat
+          key: guide-etat-${{ github.run_id }}-${{ github.run_attempt }}
