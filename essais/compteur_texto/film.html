@@ -1,0 +1,186 @@
+<!doctype html>
+<!-- Reel muet à compteur « 5 secondes sur ton téléphone » (en_ep63_textblind), 2e des 5 Reels de la nuit du 17/11 (consigne de h
+     01:30Z, pitch et feu vert délégués). Forme : muet à compteur (référence aimée de h : pas de voix, pulsation 120 BPM dès 0 s,
+     une note qui monte par palier, silence puis gros coup). La structure 6 temps de la recette ne s'applique pas (voulu).
+     Fait : NHTSA, page « Distracted Driving » (lue le 17/11) : « Sending or reading a text takes your eyes off the road for
+     5 seconds. At 55 mph, that's like driving the length of an entire football field with your eyes closed. »
+     Distances = vitesse × 5 s (1 mph = 0,48889 yd/s) : 25 mph 61 yd, 45 mph 110 yd, 65 mph 159 yd. Terrain : 100 yd entre les
+     lignes de but + 2 zones d'en-but de 10 yd = 120 yd.
+     Un lieu, une caméra : la route vue de dessus, un terrain de football à côté qui sert de règle ; la caméra recule à mesure que
+     la distance grandit (comme les dézooms des Reels à compteur). Trois paliers de 5 s réelles (10 tics à 120 BPM) ; au 3e la
+     voiture arrêtée apparaît devant (le spectateur la voit, le raton non) ; il relève les yeux à 5,0 s : choc.
+     Couleurs : fond sombre, terrain vert, zones d'en-but bleues, voiture turquoise, voiture arrêtée rouge ; orange seulement sur
+     le mot clé. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/compteur_texto/film.html sortie.mp4 --fps 30 --timeline essais/compteur_texto/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const YEL = '#FFD23F', TEAL = '#21C7B8', TEAL_D = '#128C82', RED = '#E8413A', RED_D = '#A82A25', BLUE = '#2F6FE0', GRASS = '#1C5E35', GRASS2 = '#207040';
+// ------------------------------------------------------------------ temps
+const MPH = [25, 45, 65], YPS = MPH.map(m => m * 1760 / 3600), BLIND = 5, R = [0.4, 6.4, 12.4];
+const DIST = YPS.map(v => v * BLIND);                        // 61,1 · 110,0 · 158,9 yd
+const C = R[2] + BLIND;                                       // choc : le raton relève les yeux, la voiture arrêtée est là
+const STOP_Y = DIST[2];                                       // pare-chocs arrière de la voiture arrêtée (yd)
+const T = { look: C - 0.18, never: C + 0.7, send: C + 2.4, end: C + 5.0 };
+window.DUR = T.end; window.SHOTS = [0, T.end]; window.COUPES = [];
+const round = t => t < R[1] - 0.6 ? 0 : t < R[2] - 0.6 ? 1 : 2;
+// position du pare-chocs avant (yd) ; la voiture roule déjà quand elle entre dans le cadre
+function carPos(t) { const k = round(t); let p = YPS[k] * (t - R[k]); if (k === 2) p = Math.min(p, STOP_Y) + (t > C ? 4 * (1 - Math.exp(-(t - C) * 8)) : 0); return p; }
+// ------------------------------------------------------------------ caméra : départ à Y0 à l'écran, recule pour garder la voiture
+const Y0 = 1390, TOP = 500;
+function camera(t) {
+  let vis = curve([[0, 80], [R[0] + 4.2, 84], [R[1] + 1.2, 84], [R[1] + 4.6, 134], [R[2] + 0.6, 134], [R[2] + 3.0, 196], [C, 196]], t), base = 0;
+  base = 62 * ss(R[2] + 2.4, C, t);                            // 3e palier : la caméra suit, le choc tombe au milieu de l'écran
+  if (t > C) { const u = ss(C + 0.05, C + 0.9, t); vis = lerp(196, 52, u); base = lerp(62, STOP_Y - 24, u); }
+  return { s: (Y0 - TOP) / vis, base };
+}
+let CAM = { s: 12, base: 0 };
+const sy = yd => Y0 - (yd - CAM.base) * CAM.s;
+// ------------------------------------------------------------------ décor : route + terrain-règle
+const ROAD = [210, 430], LANE_R = 375, LANE_L = 265, FIELD = [500, 1030];
+function world(t) {
+  g.fillStyle = '#0B111A'; g.fillRect(0, 0, 1080, 1920);
+  // bas-côtés (herbe sombre) et route
+  g.fillStyle = '#101A16'; g.fillRect(0, 0, ROAD[0], 1920); g.fillRect(ROAD[1], 0, FIELD[0] - ROAD[1], 1920);
+  g.fillStyle = lin(ROAD[0], 0, ROAD[1], 0, [[0, '#262B33'], [0.5, '#30363F'], [1, '#262B33']]); g.fillRect(ROAD[0], 0, ROAD[1] - ROAD[0], 1920);
+  g.fillStyle = 'rgba(244,241,234,0.75)'; g.fillRect(ROAD[0] + 8, 0, 6, 1920); g.fillRect(ROAD[1] - 14, 0, 6, 1920);
+  // tirets jaunes au centre (tous les 4 yd)
+  g.fillStyle = YEL; const y0 = Math.floor((CAM.base - 40) / 4) * 4;
+  for (let yd = y0; yd < CAM.base + 260; yd += 4) { const a = sy(yd), b = sy(yd + 2); if (a < -20 || b > 1940) continue; g.fillRect(318, b, 8, Math.max(2, a - b)); }
+  // terrain : en-but bleu (-10..0 et 100..110), 100 yd vert rayé, lignes tous les 5 yd, chiffres tous les 10
+  const fx = FIELD[0], fw = FIELD[1] - FIELD[0];
+  g.fillStyle = '#0E2416'; g.fillRect(fx - 14, sy(124), fw + 28, sy(-14) - sy(124));
+  for (let yd = 0; yd < 100; yd += 10) { g.fillStyle = (yd / 10) % 2 ? GRASS2 : GRASS; g.fillRect(fx, sy(yd + 10), fw, sy(yd) - sy(yd + 10)); }
+  for (const [a, b] of [[-10, 0], [100, 110]]) { g.fillStyle = BLUE; g.fillRect(fx, sy(b), fw, sy(a) - sy(b)); }
+  g.strokeStyle = 'rgba(244,241,234,0.9)'; g.lineWidth = 5; g.strokeRect(fx, sy(110), fw, sy(-10) - sy(110));
+  for (let yd = 0; yd <= 100; yd += 5) { const y = sy(yd); g.fillStyle = `rgba(244,241,234,${yd % 10 ? 0.35 : 0.85})`; g.fillRect(fx, y - (yd % 50 ? 2 : 3), fw, yd % 50 ? 4 : 6); }
+  const px = CAM.s * 10;                                       // place entre deux chiffres, en pixels
+  if (px > 34) for (let yd = 10; yd <= 90; yd += 10) { const n = yd <= 50 ? yd : 100 - yd, y = sy(yd), sz = Math.min(64, px * 0.55);
+    for (const x of [fx + 70, fx + fw - 70]) { g.save(); g.translate(x, y); g.rotate(x < 760 ? Math.PI / 2 : -Math.PI / 2); g.font = `900 ${sz}px Inter, Arial, sans-serif`;
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(244,241,234,0.7)'; g.fillText(String(n), 0, 0); g.restore(); } }
+  const ez = CAM.s * 10;
+  if (ez > 40) for (const [a, b] of [[-10, 0], [100, 110]]) { const y = (sy(a) + sy(b)) / 2; if (y < 640) continue; g.font = `900 ${Math.min(50, ez * 0.45)}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(244,241,234,0.85)'; g.fillText('UNDER THE HOOD', fx + fw / 2, y + 2); }
+  // ligne de départ en travers de la route
+  g.fillStyle = 'rgba(244,241,234,0.55)'; g.fillRect(ROAD[0], sy(0) - 3, ROAD[1] - ROAD[0], 6);
+}
+// ------------------------------------------------------------------ voitures vues de dessus (taille d'icône constante, avant = position)
+function carTop(x, yFront, col, colD, o = {}) {
+  const L = 150, W = 82, k = cl(CAM.s / 9, 1, 2.3);              // icône à taille constante, grossie quand la caméra s'approche
+  g.save(); g.translate(x, yFront + L * k / 2); g.rotate(o.rot || 0); g.scale(k, k); g.translate(0, -L / 2);
+  if (o.lights) { g.fillStyle = rad(0, -10, 0, 240, [[0, 'rgba(255,244,200,0.30)'], [1, 'rgba(255,244,200,0)']]); g.beginPath(); g.moveTo(-30, 4); g.lineTo(-95, -230); g.lineTo(95, -230); g.lineTo(30, 4); g.fill(); }
+  shadow(22, 'rgba(0,0,0,0.6)', 0, 8); rr(-W / 2, 0, W, L, 26, col); noShadow();
+  g.fillStyle = colD; g.beginPath(); g.roundRect(-W / 2 + 7, 34, W - 14, 30, 10); g.fill();                 // pare-brise
+  g.fillStyle = '#1A2230'; g.beginPath(); g.roundRect(-W / 2 + 9, 36, W - 18, 26, 9); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.roundRect(-W / 2 + 12, 70, W - 24, 46, 10); g.fill();  // toit
+  g.fillStyle = '#1A2230'; g.beginPath(); g.roundRect(-W / 2 + 11, 120, W - 22, 16, 6); g.fill();              // lunette
+  g.fillStyle = '#FFF6D8'; rr(-W / 2 + 6, 2, 18, 9, 4, '#FFF6D8'); rr(W / 2 - 24, 2, 18, 9, 4, '#FFF6D8');       // phares
+  const br = o.brake || 0;
+  if (br > 0) { g.fillStyle = rad(0, L + 10, 0, 130, [[0, `rgba(255,40,30,${0.45 * br})`], [1, 'rgba(255,40,30,0)']]); g.fillRect(-140, L - 120, 280, 260); }
+  rr(-W / 2 + 5, L - 10, 20, 8, 3, br > 0 ? '#FF3B30' : '#8E1E1A'); rr(W / 2 - 25, L - 10, 20, 8, 3, br > 0 ? '#FF3B30' : '#8E1E1A');
+  g.restore();
+}
+function speedLines(x, yFront, k, a) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(244,241,234,0.5)'; g.lineWidth = 4; g.lineCap = 'round';
+  for (let i = 0; i < 3 + 2 * k; i++) { const dx = (i % 2 ? -1 : 1) * (22 + 9 * i), y = yFront + 170 + 18 * i, l = 60 + 45 * k; g.beginPath(); g.moveTo(x + dx, y); g.lineTo(x + dx, y + l); g.stroke(); }
+  g.restore();
+}
+// ------------------------------------------------------------------ HUD
+function rich(parts, x, y, size) {     // [texte, couleur] centrés sur une ligne
+  g.font = `900 ${size}px Inter, Arial, sans-serif`; const w = parts.reduce((s, [p]) => s + g.measureText(p).width, 0); let cx = x - w / 2;
+  g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineWidth = size * 0.18; g.strokeStyle = NAVY; g.lineJoin = 'round';
+  for (const [p, c] of parts) { g.strokeText(p, cx, y); g.fillStyle = c; g.fillText(p, cx, y); cx += g.measureText(p).width; }
+}
+function marker(k, t) {                // drapeau de fin de palier : trait en travers + étiquette
+  const t0 = R[k] + BLIND; if (t < t0 || (k === 2)) return; const a = ss(t0, t0 + 0.15, t), y = sy(DIST[k]);
+  g.save(); g.globalAlpha = a * (t > C + 0.3 ? 0.5 : 1); g.fillStyle = YEL; g.fillRect(ROAD[0] - 20, y - 4, FIELD[1] - ROAD[0] + 30, 8);
+  const lab = `${MPH[k]} MPH = ${Math.round(DIST[k])} YD`, sc = 1 + 0.25 * Math.exp(-(t - t0) * 10);
+  g.translate(FIELD[0] + (FIELD[1] - FIELD[0]) / 2, y - 44); g.scale(sc, sc); g.font = '900 44px Inter, Arial, sans-serif'; const w = g.measureText(lab).width + 44;
+  rr(-w / 2, -34, w, 68, 34, 'rgba(10,15,26,0.92)'); g.strokeStyle = YEL; g.lineWidth = 4; g.beginPath(); g.roundRect(-w / 2, -34, w, 68, 34); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = CREAM; g.fillText(lab, 0, 2); g.restore();
+}
+function counter(t) {
+  const k = round(t), live = cl((t - R[k]) / BLIND), shown = t < R[k] ? 0 : Math.min(carPos(t), DIST[k]);
+  const beat = t >= R[k] && t < R[k] + BLIND + 0.02 ? Math.exp(-(((t - R[k]) % 0.5)) * 9) : 0;
+  const end = t > R[k] + BLIND ? Math.exp(-(t - R[k] - BLIND) * 6) : 0;
+  g.save(); g.translate(540, 352); const sc = 1 + 0.035 * beat + 0.18 * end; g.scale(sc, sc);
+  txt(String(Math.round(shown)), 0, 0, 176, t > C - 0.02 && k === 2 ? RED : CREAM, 1, 900); g.restore();
+  txt('YARDS BLIND', 540, 470, 40, 'rgba(244,241,234,0.85)', 1, 800);
+  // vitesse (badge jaune, à gauche)
+  const pk = t > R[k] - 0.6 ? Math.exp(-(t - (R[k] - 0.6)) * 7) : 0;
+  g.save(); g.translate(150, 360); g.scale(1 + 0.25 * pk, 1 + 0.25 * pk); shadow(16); rr(-104, -88, 208, 176, 30, YEL); noShadow();
+  g.fillStyle = NAVY; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 96px Inter, Arial, sans-serif'; g.fillText(String(MPH[k]), 0, -14); g.font = '900 36px Inter, Arial, sans-serif'; g.fillText('MPH', 0, 54); g.restore();
+}
+// raton dans un médaillon (à droite) : il lit son téléphone, l'anneau = les 5 s yeux hors de la route
+function inset(t) {
+  const k = round(t), cx = 930, cy = 360, r = 112, onPhone = t > R[k] - 0.3 && t < R[k] + BLIND - (k === 2 ? 0.18 : 0);
+  const up = !onPhone, shock = t > T.look ? 1 : 0, sh = jolt(t, C, 14, 45, 6);
+  g.save(); g.translate(cx + sh, cy);
+  g.fillStyle = onPhone ? '#14243A' : '#1B2433'; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+  g.save(); g.beginPath(); g.arc(0, 0, r - 4, 0, TAU); g.clip();
+  if (onPhone) { g.fillStyle = rad(0, 40, 0, 160, [[0, 'rgba(120,190,255,0.45)'], [1, 'rgba(120,190,255,0)']]); g.fillRect(-r, -r, 2 * r, 2 * r); }
+  g.save(); g.scale(0.66, 0.66); g.translate(-130, 175 + 26);
+  raccoon(t, { eyes: 'open', lookY: up ? (shock ? -5 : -2) : 8, lookX: 0, mouth: shock ? 'o' : (onPhone ? 'flat' : 'smile'), mouthO: 1.3, eyeW: shock ? 1.35 : 1, pupil: shock ? 0.7 : 1, worry: shock ? 1 : 0, ears: shock ? 0.5 : 0 });
+  g.restore();
+  if (onPhone) { g.save(); g.translate(0, 96); shadow(10); rr(-38, -30, 76, 60, 10, '#20262F'); noShadow(); rr(-32, -24, 64, 48, 6, '#9FD3FF');
+    g.fillStyle = '#FFFFFF'; rr(-24, -14, 34, 10, 5, '#FFFFFF'); rr(-10, 2, 34, 10, 5, '#2F6FE0'); g.restore(); }
+  g.restore();
+  // anneau : se vide pendant les 5 s
+  const p = onPhone && t > R[k] ? cl((t - R[k]) / BLIND) : (t > R[k] + BLIND - 0.2 ? 1 : 0);
+  g.lineCap = 'round'; g.lineWidth = 14; g.strokeStyle = 'rgba(244,241,234,0.18)'; g.beginPath(); g.arc(0, 0, r + 14, 0, TAU); g.stroke();
+  if (t > R[k] - 0.3 && t < R[k] + BLIND) { g.strokeStyle = p > 0.75 ? '#FF4A3D' : YEL; g.beginPath(); g.arc(0, 0, r + 14, -Math.PI / 2 + TAU * p, -Math.PI / 2 + TAU); g.stroke(); }
+  g.restore();
+  const lab = onPhone ? 'ON PHONE' : 'EYES UP'; txt(lab, cx, cy + r + 52, 34, onPhone ? '#9FD3FF' : CREAM, 1, 900);
+}
+// éclats et étoile du choc
+function crash(t) {
+  if (t < C) return; const u = t - C, y = sy(STOP_Y), x = LANE_R;
+  if (u < 0.5) { g.save(); g.globalAlpha = 1 - u / 0.5; g.fillStyle = rad(x, y, 0, 360, [[0, 'rgba(255,255,240,0.95)'], [0.4, 'rgba(255,220,120,0.5)'], [1, 'rgba(255,220,120,0)']]); g.fillRect(x - 400, y - 400, 800, 800); g.restore(); }
+  for (let i = 0; i < 34; i++) { const a = rnd(i) * TAU, v = 260 + 520 * rnd(i + 50), d = v * (1 - Math.exp(-u * 3.2)) / 3.2, al = cl(1.6 - u * 0.6);
+    const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * 0.8; g.save(); g.globalAlpha = al; g.translate(px, py); g.rotate(a + u * 6 * (rnd(i + 9) - 0.5));
+    g.fillStyle = i % 3 ? '#CFE8FF' : (i % 2 ? RED : TEAL); g.beginPath(); g.moveTo(-9, -5); g.lineTo(11, -2); g.lineTo(-3, 8); g.closePath(); g.fill(); g.restore(); }
+}
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['C', C], ['look', T.look], ['never', T.never], ['send', T.send]];
+R.forEach((r, k) => { EV.push(['entry' + k, r - 0.6], ['notif' + k, r - 0.3], ['start' + k, r]); if (k < 2) EV.push(['end' + k, r + BLIND]);
+  for (let i = 0; i < 10; i++) if (!(k === 2 && i > 8)) EV.push(['tick', r + 0.5 * i]); });
+window.timeline = () => ({ dur: T.end, mph: MPH, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  CAM = camera(t); const k = round(t), shake = jolt(t, C, 26, 40, 5);
+  g.save(); g.translate(shake, -shake * 0.6);
+  world(t);
+  // voiture arrêtée (feux stop), toujours au même endroit ; poussée au choc
+  const push = t > C ? 10 * (1 - Math.exp(-(t - C) * 7)) : 0;
+  carTop(LANE_R, sy(STOP_Y + push) - 150 * cl(CAM.s / 9, 1, 2.3), RED, RED_D, { brake: t > C + 0.8 ? (Math.sin((t - C) * TAU * 1.6) > 0 ? 1 : 0.25) : 1, rot: t > C ? -0.12 * (1 - Math.exp(-(t - C) * 6)) : 0 });
+  for (let j = 0; j < 2; j++) marker(j, t);
+  // notre voiture : roule pendant le palier, puis file et s'efface (paliers 1-2) ; au 3e, elle percute
+  const p = carPos(t), fade = k < 2 ? 1 - ss(R[k] + BLIND + 0.1, R[k] + BLIND + 0.5, t) : 1, yF = sy(p);
+  if (t > R[k] - 0.6 && fade > 0.01) { g.save(); g.globalAlpha = fade; speedLines(LANE_R, yF, k, t < C ? 0.9 : 0); carTop(LANE_R, yF, TEAL, TEAL_D, { lights: true, rot: t > C ? 0.16 * (1 - Math.exp(-(t - C) * 6)) : 0 }); g.restore(); }
+  crash(t);
+  g.restore();
+  // HUD sur un dégradé sombre
+  g.fillStyle = lin(0, 0, 0, 560, [[0, 'rgba(8,12,19,0.97)'], [0.82, 'rgba(8,12,19,0.88)'], [1, 'rgba(8,12,19,0)']]); g.fillRect(0, 0, 1080, 560);
+  if (!MUET) {
+    const ta = 1 - ss(C + 0.3, C + 0.6, t);
+    g.save(); g.globalAlpha = ta; rich([['1 text = ', CREAM], ['5 seconds', ORANGE], [' eyes off the road', CREAM]], 540, 150, 50);
+    txt('NHTSA', 540, 210, 26, 'rgba(244,241,234,0.6)', 1, 700); g.restore();
+  }
+  counter(t); inset(t);
+  // 2e palier : la voiture traverse le terrain entier
+  if (!MUET && t > R[1] + BLIND && t < R[2] - 0.6) { const a = ss(R[1] + BLIND, R[1] + BLIND + 0.12, t) * (1 - ss(R[2] - 1.0, R[2] - 0.7, t)), sc = 1 + 0.3 * Math.exp(-(t - R[1] - BLIND) * 9);
+    g.save(); g.globalAlpha = a; g.translate(765, 1225); g.rotate(-0.06); g.scale(sc, sc); txt('THE WHOLE', 0, -46, 70, CREAM, 1, 900); txt('FIELD', 0, 34, 96, CREAM, 1, 900); g.restore(); }
+  // après le choc
+  if (!MUET && t > T.never) { const a = ss(T.never, T.never + 0.25, t) * (1 - ss(T.send - 0.2, T.send, t));
+    g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,12,19,0.55)'; g.fillRect(0, 1340, 1080, 190); rich([['You never ', CREAM], ['saw it.', ORANGE]], 540, 1435, 84); g.restore(); }
+  if (t > T.send) { const a = ss(T.send, T.send + 0.35, t);
+    g.save(); g.globalAlpha = a * 0.78; g.fillStyle = '#080C13'; g.fillRect(0, 560, 1080, 1360); g.restore();
+    if (!MUET) { g.save(); g.globalAlpha = a; const sc = 0.92 + 0.08 * ss(T.send, T.send + 0.4, t); g.translate(540, 1000); g.scale(sc, sc);
+      g.scale(1 + 0.015 * Math.sin((t - T.send) * TAU * 2), 1 + 0.015 * Math.sin((t - T.send) * TAU * 2)); txt('Send this to someone', 0, -70, 66, CREAM, 1, 900); rich([['who ', CREAM], ['texts and drives.', ORANGE]], 0, 30, 66); g.restore(); }
+  }
+}
+window.draw = draw; draw(0);
+</script></body></html>

@@ -86,5 +86,6 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 - Phares fantômes (ép. 48, premier Reel en autonomie) : [préproduction](../essais/phares_fantomes/PREPRODUCTION.md) (sources, trois ouvertures, fiche rétention, un plan par la lunette), [contrôle](../essais/phares_fantomes/CONTROLE.md) (15/11).
 - Garage (ép. 46) : [préproduction V1](../essais/garage/PREPRODUCTION.md), [contrôle V1](../essais/garage/CONTROLE.md), [découpage V2](../essais/garage/v2/DECOUPAGE.md), [contrôle V2](../essais/garage/v2/CONTROLE.md) (15/11).
 - [Contrôle portière gelée](../essais/portiere/CONTROLE.md) (ép. 45, 15/11) ; [préproduction clé relayée](../essais/cle_relais/PREPRODUCTION.md) (en pause, 15/11).
+- Reels de la recette et de la nuit du 17/11 : [contrôle pneu qui éclate](../essais/pneu_eclate/CONTROLE.md) (ép. 61), [contrôle bouchon de radiateur](../essais/bouchon_radiateur/CONTROLE.md) (ép. 62), [contrôle muet à compteur « un texto = 5 s à l'aveugle »](../essais/compteur_texto/CONTROLE.md) (ép. 63 : pulsation 120 BPM, paliers, silence puis choc ; réglage de la crête vraie des tics).
 
 Contrôles automatiques : `tools/lint_episode.py`, `tools/plans_vus.py`, `tools/planche.sh`, `tools/critique_planche.py`, `tools/qa_video.py` (voir [Automatisation](automatisation.md)). 3D hologramme : [Archives](archives.md).
