@@ -1,0 +1,22 @@
+# Test d'ouverture : tirage et suivi (décision de h 17/11 13:11, recette § « Comment on saura »)
+
+Variable unique : l'ouverture 0-4 s. **É** = énigme ; **N** = enjeu sans faute prêtée. Dix Reels, cinq par bras, par paires.
+
+## Tirage (fait une seule fois, avant l'écriture du 1er pitch)
+Tiré le **2026-11-17 13:46:01Z** par `secrets.choice` (Python), fil « Pitcher le 1er Reel du test d'ouverture ».
+Les cinq paires ont été tirées d'un coup pour qu'aucun tirage ne soit refait après coup.
+
+| Paire | Reel impair | Reel pair |
+|---|---|---|
+| 1 | Reel 1 = **N** | Reel 2 = **É** |
+| 2 | Reel 3 = **N** | Reel 4 = **É** |
+| 3 | Reel 5 = **N** | Reel 6 = **É** |
+| 4 | Reel 7 = **N** | Reel 8 = **É** |
+| 5 | Reel 9 = **É** | Reel 10 = **N** |
+
+Un pitch refusé par h ne consomme pas sa place : le pitch suivant reprend le même numéro et le même bras.
+
+## Suivi
+| # | Bras | Sujet | Épisode | Publié (UTC) | Abandon 3 s H+3 | % regardé H+24 | Partages H+1 / H+3 / H+24 | Vues H+24 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | N | bouton START en roulant (pitch du 17/11) | — | — | | | | |
