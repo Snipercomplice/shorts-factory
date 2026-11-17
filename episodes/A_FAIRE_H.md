@@ -3,7 +3,6 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Recette des Reels : lire `recherche/2026-11-17_debuts_reels_adultes.md` (débuts « pour adultes », R1-R5) et répondre sur la carte : valider R1-R5 et dire si le Reel plaquettes (18/11 13:00) est retenu (fil « Rendre les débuts de Reels accrocheurs pour adultes »)
 - Mini-guide « comment GUIDE » (en service) : depuis un compte perso, commenter GUIDE sous un Reel, attendre le message privé (jusqu'à un passage de la tournée du Mac), répondre GO ; dire si le lien du manuel arrive (fil « Lancer le mini-guide « commente GUIDE » »)
 - Reel « portière gelée » (2 k vues) : envoyer les 3 captures IG du Reel (résumé, « ce qui influe » avec le taux d'abandon, courbe de rétention), comme pour la pince, pour trancher le diagnostic (fil « Comprendre l'échec du Reel portière gelée »)
 - Reel « buée » version grille (15/11, `videos/buee/Buee_grille_v1.mp4`, 31,6 s, voix réécrite, même dessin) : regarder, écouter, écrire « GO » + créneau (proposé dim 16/11 22 h Paris ; 1 Reel du test par jour) ; dire si la voix doit être regénérée sur le 3.8 (fil « Refaire la voix du Reel buée selon la grille rétention »)
