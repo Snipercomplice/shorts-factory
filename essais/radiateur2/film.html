@@ -1,0 +1,431 @@
+<!doctype html>
+<!-- Reel « le second radiateur » (en_ep71_heater), Reel 4 du test d'ouverture (bras É), 1re forme T1-T7 (h 17/11 19:14).
+     Pitch accepté par h le 17/11 18:29Z : editorial/selection/2026-11-17_chauffage_surchauffe.md.
+     Sujet : moteur qui surchauffe sans vapeur → chauffage au maximum, ventilation à fond, puis se garer (manuel Chevrolet
+     Express 2024, p. 185-186). La narratrice avoue en « je » avoir mis la clim à fond.
+     Un lieu : le poste de conduite, de nuit, sur l'autoroute. Écran partagé à partir de 6 s : en HAUT la jauge de température
+     (la menace, T2) reste à l'écran jusqu'au résultat ; en BAS l'action.
+       A  0-6,0      la jauge plein cadre : l'aiguille entre dans le rouge, le voyant s'allume (carillon 0,03 s) ; un doigt
+                     ganté tapote la vitre ; la jauge remonte en haut de l'écran (raccord par l'objet)
+       B  6,0-11,75  bas : les commandes de clim ; la main tourne la température à fond sur le bleu, appuie sur A/C ; l'air
+                     froid sort, le givre gagne les ailettes ; en haut l'aiguille monte plus vite
+       C  11,75-16,2 bas : coupe du compartiment moteur ; le compresseur de clim tire sur la courroie, le moteur rougit,
+                     le liquide passe au rouge ; en haut l'aiguille touche le haut
+       D  16,2-20,55 la coupe glisse vers l'habitacle : le circuit se dessine jusqu'au petit radiateur caché derrière le
+                     tableau de bord, qui s'allume (« HEATER CORE ») ; étiquette de source
+       E  20,55-fin  bas : retour aux commandes (même cadre que B) ; la main tourne la température à fond sur le rouge, la
+                     ventilation au max ; l'air chaud fait fondre le givre ; en haut l'aiguille ressort du rouge, le voyant
+                     s'éteint, le clignotant droit bat (se garer) ; carton « HEAT ON FULL. / PULL OVER. »
+     Couleurs : nuit (#05070B → #0E1621), métal brossé, rétroéclairage blanc froid ; rouge = chaleur et alerte ; bleu froid =
+     clim ; l'orange reste au mot clé des sous-titres. Étiquettes techniques fines.
+     Voix : voix/voix_montee.wav (reperes.json), décalage 0. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/radiateur2/film.html sortie.mp4 --fps 30 --timeline essais/radiateur2/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const RED = '#E8343A', RED_D = '#8E1820', ICE = '#DCE6F2', ICE_D = '#8FA0B5', COLD = '#6FB7FF', STEEL = '#5B636E', STEEL_L = '#A9B2BD';
+const LINE = 'rgba(220,230,242,0.85)', GREEN = '#3DDC84';
+// ------------------------------------------------------------------ temps (voix/reperes.json, décalage 0)
+const T = {};
+T.ding = 0.03; T.taps = [0.62, 0.92];
+T.B = 6.0; T.move = [5.72, 6.28];                                        // la jauge monte en haut (raccord)
+T.handB = 6.35; T.coldTurn = [7.25, 8.0]; T.acPress = 8.28; T.frost = [8.9, 10.6];
+T.C = 11.75; T.comp = 12.05; T.harder = 13.58; T.climb = 15.2;
+T.D = 16.2; T.pan = [16.2, 17.1]; T.loop = [16.45, 17.7]; T.core = 16.85; T.dash = 18.2; T.heater = 19.6;
+T.E = 20.55; T.hotTurn = [20.95, 22.18]; T.drop = 21.6; T.fan = [22.55, 22.9]; T.settle = 23.95;
+T.carton = 23.95; T.end = 25.35;
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.E, T.end]; window.COUPES = [T.C, T.E];
+// sous-titres : [fin du segment, début, texte, début, texte…] ; mot clé *entre étoiles*
+const SEGS = [
+  [5.70, 0.38, "Your engine's", 1.13, "*overheating.*", 2.01, "There's a", 2.26, "*second radiator*", 2.94, "in your car,", 3.84, "and you probably", 4.72, "used it this morning."],
+  [11.41, 6.18, "When mine did this,", 7.21, "I cranked the AC.", 8.92, "I *froze* myself", 10.28, "trying to save that engine."],
+  [15.86, 11.84, "But the AC", 12.67, "makes the engine", 13.58, "work harder.", 14.83, "The needle", 15.20, "*kept climbing.*"],
+  [18.98, 16.29, "That second radiator", 17.29, "is behind", 18.21, "your dashboard."],
+  [20.38, 19.56, "It's your *heater.*"],
+  [24.09, 20.76, "Turn the heat", 21.24, "all the way up,", 22.59, "fan on max,", 23.46, "then *pull over.*"]];
+const SUBS = []; for (const s of SEGS) { const end = s[0]; for (let i = 1; i < s.length; i += 2) { const a = s[i], b = i + 2 < s.length ? s[i + 2] - 0.02 : end + 0.12; SUBS.push([a, b, s[i + 1]]); } }
+
+// ------------------------------------------------------------------ état du monde
+function spring(t, t0, d = 7, f = 16) { return t < t0 ? 0 : Math.exp(-(t - t0) * d) * Math.cos((t - t0) * f); }
+const RZ = 0.82;                                                          // début de la zone rouge (0 = C, 1 = H)
+function temp(t) {
+  let v;
+  if (t < 6.1) v = lerp(0.64, 0.865, sm(0.0, 2.7, t)) + 0.012 * ss(2.7, 6.1, t);
+  else if (t < T.C) v = 0.877 + 0.012 * ss(6.1, 8.3, t) + 0.05 * ss(8.4, 11.6, t);
+  else if (t < T.drop) v = 0.939 + 0.045 * ss(T.C, T.climb + 0.3, t);
+  else v = lerp(0.984, 0.788, sm(T.drop, T.settle - 0.15, t)) - 0.008 * spring(t, T.settle - 0.15, 6, 14) * (t > T.settle - 0.15 ? 1 : 0);
+  const shiver = t > 8.4 && t < T.drop + 0.2 ? 0.0025 * Math.sin(t * 31) * Math.sin(t * 7.7) : 0;   // l'aiguille tremble dans le rouge
+  return v + shiver;
+}
+const hot = t => temp(t) > RZ;
+let T_exit = T.settle; for (let t = T.drop; t < T.settle; t += 1 / 240) if (temp(t) <= RZ) { T_exit = t; break; }
+T.exit = T_exit;
+const tempKnob = t => t < T.coldTurn[0] ? 0.5 : t < T.hotTurn[0] ? lerp(0.5, 0.0, sm(...T.coldTurn, t)) : lerp(0.0, 1.0, sm(...T.hotTurn, t));   // 0 = bleu, 1 = rouge
+const fanKnob = t => t < T.fan[0] ? 2 : lerp(2, 4, sm(...T.fan, t));
+const acOn = t => t >= T.acPress && t < T.hotTurn[0] + 0.3;
+const coldAir = t => (t > T.acPress ? ss(T.acPress, T.acPress + 0.5, t) : 0) * (1 - ss(T.hotTurn[0], T.hotTurn[1], t));
+const warmAir = t => ss(T.hotTurn[0] + 0.3, T.hotTurn[1] + 0.3, t) * (0.55 + 0.45 * ss(...T.fan, t));
+const frostK = t => sm(...T.frost, t) * (1 - sm(T.hotTurn[1], T.settle + 0.5, t));
+function travel(t) { return t * 30; }
+
+// ------------------------------------------------------------------ aides
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.05) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(rnd(seed * 7 + i) * 1080, rnd(seed * 13 + i * 3.1) * 1920, 2, 2); } g.restore(); }
+function streetlights(t, x0, y0, w, h, k = 1) {
+  const ph = travel(t) * 0.028; g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.globalCompositeOperation = 'lighter';
+  for (let i = -2; i < 3; i++) { const u = ((ph + i * 1.0) % 3 + 3) % 3 / 3; const cx = lerp(x0 + w * 1.4, x0 - w * 0.6, u);
+    g.save(); g.translate(cx, y0 + h / 2); g.rotate(-0.42); g.fillStyle = lin(-260, 0, 260, 0, [[0, 'rgba(200,215,235,0)'], [0.5, `rgba(200,215,235,${0.10 * k})`], [1, 'rgba(200,215,235,0)']]);
+    g.fillRect(-260, -h * 1.2, 520, h * 2.4); g.restore(); }
+  g.restore(); }
+function tag(s, ax, ay, lx, ly, a, col = LINE, size = 32) {
+  if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2.5;
+  g.beginPath(); g.arc(ax, ay, 7, 0, TAU); g.stroke(); g.beginPath(); g.arc(ax, ay, 2.5, 0, TAU); g.fill();
+  const k = sm(0, 1, a); const ex = lerp(ax, lx, k), ey = lerp(ay, ly, k); g.beginPath(); g.moveTo(ax, ay); g.lineTo(ex, ey); g.stroke();
+  g.font = `600 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; const w = g.measureText(s).width; const left = lx < ax;
+  g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex + (left ? -1 : 1) * (w + 24) * k, ey); g.stroke();
+  g.letterSpacing = '4px'; g.textAlign = left ? 'right' : 'left'; g.fillText(s, ex + (left ? -12 : 12), ey - size * 0.75); g.restore(); }
+function panelClip(x, y, w, h) { g.save(); g.beginPath(); g.roundRect(x, y, w, h, 18); g.clip(); }
+function panelEdge(x, y, w, h, a = 1) { g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(169,178,189,0.18)'; g.lineWidth = 2; g.beginPath(); g.roundRect(x, y, w, h, 18); g.stroke(); g.restore(); }
+const P1 = [28, 300, 1024, 530], P2 = [28, 870, 1024, 610];             // panneaux haut (jauge) et bas (action)
+
+// ------------------------------------------------------------------ la jauge de température (C → H), voyant, clignotant
+const GA0 = Math.PI * 1.17, GA1 = Math.PI * 1.83;                         // arc supérieur, de gauche (C) à droite (H)
+const gang = v => lerp(GA0, GA1, v);
+function thermoIcon(x, y, s, col, a) {      // symbole de température du liquide : thermomètre planté dans des vagues
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(0, -34); g.lineTo(0, 6); g.stroke(); g.beginPath(); g.arc(0, 14, 10, 0, TAU); g.fill();
+  for (const yy of [-24, -12]) { g.beginPath(); g.moveTo(0, yy); g.lineTo(12, yy); g.stroke(); }
+  for (const yy of [28, 40]) { g.beginPath(); for (let k = -36; k <= 36; k += 2) g.lineTo(k, yy + 4 * Math.sin(k * 0.17)); g.stroke(); }
+  g.restore(); }
+function arrowIcon(x, y, s, col, a) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = col;
+  g.beginPath(); g.moveTo(34, 0); g.lineTo(4, -28); g.lineTo(4, -12); g.lineTo(-30, -12); g.lineTo(-30, 12); g.lineTo(4, 12); g.lineTo(4, 28); g.closePath(); g.fill(); g.restore(); }
+function gauge(cx, cy, R, t, tapJ = 0) {
+  const v = temp(t), warn = hot(t) ? 1 : 0;
+  // fond du combiné
+  g.fillStyle = rad(cx, cy - R * 0.3, R * 0.2, R * 1.9, [[0, '#111925'], [1, '#04070B']]); g.fillRect(cx - R * 2.6, cy - R * 1.7, R * 5.2, R * 2.9);
+  // lunette en métal brossé (demi-cadran)
+  g.save(); g.translate(0, tapJ);
+  const cg = g.createConicGradient(0.3, cx, cy); [[0, '#3A414B'], [0.12, '#B9C2CC'], [0.25, '#4A525C'], [0.45, '#8C96A2'], [0.6, '#2E343C'], [0.78, '#C8D0D9'], [1, '#3A414B']].forEach(([s, c]) => cg.addColorStop(s, c));
+  g.fillStyle = cg; g.beginPath(); g.arc(cx, cy, R * 1.1, Math.PI, 0); g.lineTo(cx + R * 1.1, cy + R * 0.22); g.lineTo(cx - R * 1.1, cy + R * 0.22); g.closePath(); g.fill();
+  g.fillStyle = rad(cx, cy - R * 0.3, 0, R * 1.1, [[0, '#101826'], [1, '#05080D']]); g.beginPath(); g.arc(cx, cy, R * 1.02, Math.PI, 0); g.lineTo(cx + R * 1.02, cy + R * 0.16); g.lineTo(cx - R * 1.02, cy + R * 0.16); g.closePath(); g.fill();
+  // zone rouge (H)
+  g.save(); g.lineCap = 'butt'; g.strokeStyle = warn ? '#FF3B3B' : '#B3262D'; g.lineWidth = R * 0.075; g.shadowColor = 'rgba(255,60,60,0.7)'; g.shadowBlur = warn ? 22 : 8;
+  g.beginPath(); g.arc(cx, cy, R * 0.86, gang(RZ), gang(1)); g.stroke(); g.restore();
+  // graduations
+  g.save(); g.shadowColor = 'rgba(200,220,255,0.6)'; g.shadowBlur = 10; g.strokeStyle = ICE; g.lineCap = 'butt';
+  for (let k = 0; k <= 8; k++) { const u = k / 8, a = gang(u), maj = k % 4 === 0; if (u > RZ + 0.01) continue; g.lineWidth = maj ? 7 : 4;
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * R * (maj ? 0.74 : 0.79), cy + Math.sin(a) * R * (maj ? 0.74 : 0.79)); g.lineTo(cx + Math.cos(a) * R * 0.9, cy + Math.sin(a) * R * 0.9); g.stroke(); }
+  g.fillStyle = ICE; g.font = `700 ${R * 0.17}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('C', cx + Math.cos(GA0) * R * 0.6, cy + Math.sin(GA0) * R * 0.6); g.fillStyle = '#FF6B6B'; g.fillText('H', cx + Math.cos(GA1) * R * 0.6, cy + Math.sin(GA1) * R * 0.6);
+  g.restore();
+  // voyant de température : rouge tant que l'aiguille est dans le rouge (clignote une fois au début)
+  const wa = warn * (t < 0.6 ? (Math.floor(t * 8) % 2 ? 0.35 : 1) : 1);
+  thermoIcon(cx, cy - R * 0.36, R * 0.0042 * 1.15, wa > 0.01 ? '#FF3B3B' : 'rgba(120,40,40,0.35)', wa > 0.01 ? wa : 1);
+  if (wa > 0.01) glow(cx, cy - R * 0.33, R * 0.42, 'rgba(232,52,58,0.6)', 0.6 * wa);
+  // aiguille
+  const a = gang(v); g.save(); g.translate(cx, cy); g.rotate(a); g.shadowColor = 'rgba(255,90,90,0.85)'; g.shadowBlur = 18;
+  g.fillStyle = lin(0, 0, R * 0.92, 0, [[0, '#B0202A'], [1, '#FF5A4A']]); g.beginPath(); g.moveTo(-R * 0.12, -R * 0.022); g.lineTo(R * 0.93, -R * 0.007); g.lineTo(R * 0.93, R * 0.007); g.lineTo(-R * 0.12, R * 0.022); g.closePath(); g.fill(); g.restore();
+  g.fillStyle = rad(cx - R * 0.02, cy - R * 0.03, 0, R * 0.09, [[0, '#D5DCE4'], [0.6, '#5B636E'], [1, '#1A1F26']]); g.beginPath(); g.arc(cx, cy, R * 0.085, 0, TAU); g.fill();
+  // clignotant droit (se garer)
+  if (t > T.exit + 0.15) { const on = Math.floor((t - T.exit - 0.15) / 0.38) % 2 === 0 ? 1 : 0.15; arrowIcon(cx + R * 1.45, cy - R * 0.42, R * 0.0045, on > 0.5 ? GREEN : 'rgba(61,220,132,0.25)', 1); if (on > 0.5) glow(cx + R * 1.45, cy - R * 0.42, R * 0.3, 'rgba(61,220,132,0.6)', 0.5); }
+  else arrowIcon(cx + R * 1.45, cy - R * 0.42, R * 0.0045, 'rgba(61,220,132,0.12)', 1);
+  arrowIcon(cx - R * 1.45, cy - R * 0.42, -R * 0.0045, 'rgba(61,220,132,0.12)', 1);
+  // vitre du cadran : reflet
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(cx - R, cy - R, cx + R * 0.2, cy, [[0, 'rgba(255,255,255,0.07)'], [0.5, 'rgba(255,255,255,0.0)'], [1, 'rgba(255,255,255,0)']]);
+  g.beginPath(); g.arc(cx, cy, R * 1.02, Math.PI, 0); g.closePath(); g.fill(); g.restore();
+  g.restore();
+}
+
+// ------------------------------------------------------------------ main gantée
+const GL = '#14161B', GL2 = '#262A31', GRIP = '#3B4048';
+function sleeveTo(x0, y0, x1, y1, w0, w1) {      // avant-bras (manche sombre) de (x0, y0) vers le poignet (x1, y1)
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  g.fillStyle = lin(x0 + nx * w0, y0 + ny * w0, x0 - nx * w0, y0 - ny * w0, [[0, '#0A0C0F'], [0.5, '#1C2027'], [1, '#0A0C0F']]);
+  g.beginPath(); g.moveTo(x0 + nx * w0, y0 + ny * w0); g.lineTo(x1 + nx * w1, y1 + ny * w1); g.lineTo(x1 - nx * w1, y1 - ny * w1); g.lineTo(x0 - nx * w0, y0 - ny * w0); g.fill(); }
+// index tendu : bout du doigt en (x, y), main qui vient d'en bas à droite (angle rot)
+function glovePoint(x, y, rot, k, a = 1) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.scale(k, k);
+  // repère : le doigt pointe vers -y ; poignet vers +y
+  sleeveTo(30, 760, 40, 330, 120, 95);
+  g.fillStyle = '#2B2F36'; g.beginPath(); g.moveTo(-58, 300); g.lineTo(140, 300); g.lineTo(142, 350); g.lineTo(-60, 350); g.fill();
+  g.fillStyle = lin(-80, 120, 160, 300, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-60, 300); g.bezierCurveTo(-90, 230, -80, 150, -30, 120); g.lineTo(110, 118); g.bezierCurveTo(160, 130, 170, 230, 140, 300); g.closePath(); g.fill();
+  // doigts repliés (jointures)
+  g.fillStyle = GRIP; for (const xx of [30, 72, 112]) { g.beginPath(); g.roundRect(xx - 18, 118, 36, 46, 14); g.fill(); }
+  // index tendu
+  g.fillStyle = lin(-30, 0, 20, 0, [[0, GL], [0.5, GL2], [1, GL]]); g.beginPath(); g.roundRect(-32, 0, 46, 150, 22); g.fill();
+  g.strokeStyle = 'rgba(160,170,184,0.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-18, 22); g.lineTo(-18, 120); g.stroke();
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(-28, 58, 38, 3); g.fillRect(-28, 100, 38, 3);
+  // pouce le long
+  g.fillStyle = lin(-110, 150, -40, 240, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-50, 170); g.bezierCurveTo(-100, 160, -122, 196, -110, 230); g.bezierCurveTo(-96, 262, -60, 262, -40, 250); g.fill();
+  g.restore(); }
+// main qui tient un bouton rond vu de face : les doigts pincent la jante, la main tourne avec le bouton
+function gloveKnob(cx, cy, R, ang, a = 1) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(cx, cy); g.rotate(ang);
+  // poignet et avant-bras (vers le bas)
+  sleeveTo(40, R * 5.2, 20, R * 1.75, R * 1.15, R * 0.92);
+  g.fillStyle = '#2B2F36'; g.beginPath(); g.moveTo(-R * 0.9, R * 1.6); g.lineTo(R * 0.95, R * 1.6); g.lineTo(R * 0.98, R * 1.95); g.lineTo(-R * 0.93, R * 1.95); g.fill();
+  // dos de la main
+  g.fillStyle = lin(-R, R * 0.6, R, R * 1.7, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-R * 0.95, R * 1.65); g.bezierCurveTo(-R * 1.2, R * 1.2, -R * 1.05, R * 0.75, -R * 0.65, R * 0.62); g.lineTo(R * 0.7, R * 0.62); g.bezierCurveTo(R * 1.1, R * 0.8, R * 1.2, R * 1.25, R * 0.95, R * 1.65); g.closePath(); g.fill();
+  // pouce à gauche et index à droite qui pincent la jante
+  for (const s of [-1, 1]) {
+    g.fillStyle = lin(s * R * 0.7, 0, s * R * 1.25, 0, [[0, GL2], [1, GL]]);
+    g.beginPath(); g.moveTo(s * R * 0.62, R * 0.7); g.bezierCurveTo(s * R * 1.25, R * 0.55, s * R * 1.22, -R * 0.2, s * R * 0.96, -R * 0.42);
+    g.bezierCurveTo(s * R * 0.86, -R * 0.55, s * R * 0.7, -R * 0.45, s * R * 0.74, -R * 0.25); g.bezierCurveTo(s * R * 0.84, R * 0.1, s * R * 0.7, R * 0.4, s * R * 0.3, R * 0.62); g.closePath(); g.fill();
+    g.fillStyle = GRIP; g.beginPath(); g.ellipse(s * R * 0.95, -R * 0.3, R * 0.13, R * 0.1, 0, 0, TAU); g.fill(); }
+  g.fillStyle = GRIP; for (const xx of [-0.35, 0, 0.35]) { g.beginPath(); g.roundRect(xx * R - R * 0.15, R * 0.66, R * 0.3, R * 0.2, R * 0.08); g.fill(); }
+  g.restore(); }
+
+// ------------------------------------------------------------------ commandes de clim (panneau bas, plans B et E)
+const TK = [300, 1250], FK = [780, 1250], KR = 112, ACB = [540, 1250];
+const knobAng = p => lerp(Math.PI * 0.75, Math.PI * 2.25, p);           // 0 → en bas à gauche (bleu), 1 → en bas à droite (rouge)
+function knobBody(cx, cy, R, ang) {
+  g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.arc(cx + 6, cy + 10, R * 1.02, 0, TAU); g.fill();
+  const cg = g.createConicGradient(ang, cx, cy); [[0, '#2A3038'], [0.2, '#8C96A2'], [0.35, '#2E343C'], [0.6, '#5B636E'], [0.8, '#1E232A'], [1, '#2A3038']].forEach(([s, c]) => cg.addColorStop(s, c));
+  g.fillStyle = cg; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = 3; for (let k = 0; k < 40; k++) { const a = ang + k / 40 * TAU; g.beginPath(); g.moveTo(cx + Math.cos(a) * R * 0.9, cy + Math.sin(a) * R * 0.9); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.stroke(); }
+  g.fillStyle = rad(cx - R * 0.2, cy - R * 0.25, 0, R * 0.85, [[0, '#2C323A'], [1, '#0E1115']]); g.beginPath(); g.arc(cx, cy, R * 0.82, 0, TAU); g.fill();
+  g.strokeStyle = '#F4F6F9'; g.lineWidth = 9; g.lineCap = 'round'; g.shadowColor = 'rgba(220,232,255,0.8)'; g.shadowBlur = 12;
+  g.beginPath(); g.moveTo(cx + Math.cos(ang) * R * 0.3, cy + Math.sin(ang) * R * 0.3); g.lineTo(cx + Math.cos(ang) * R * 0.72, cy + Math.sin(ang) * R * 0.72); g.stroke(); g.shadowBlur = 0; }
+function tempArc(cx, cy, R, p) {
+  const n = 36; g.lineCap = 'butt';
+  for (let k = 0; k < n; k++) { const u0 = k / n, u1 = (k + 1) / n, um = (u0 + u1) / 2; const lit = um <= p + 0.02 && Math.abs(um - p) < 0.12 ? 1 : 0.35;
+    const col = um < 0.5 ? `rgba(${lerp(70, 200, um * 2) | 0},${lerp(150, 200, um * 2) | 0},255,${lit})` : `rgba(255,${lerp(200, 60, (um - 0.5) * 2) | 0},${lerp(200, 60, (um - 0.5) * 2) | 0},${lit})`;
+    g.strokeStyle = col; g.lineWidth = 14; g.beginPath(); g.arc(cx, cy, R * 1.3, knobAng(u0) + 0.01, knobAng(u1) - 0.01); g.stroke(); } }
+function fanArc(cx, cy, R, f) {
+  g.fillStyle = ICE; for (let k = 0; k <= 4; k++) { const a = knobAng(k / 4), on = f >= k - 0.3; g.globalAlpha = on ? 1 : 0.35;
+    g.beginPath(); g.arc(cx + Math.cos(a) * R * 1.32, cy + Math.sin(a) * R * 1.32, 5 + k * 2.2, 0, TAU); g.fill(); }
+  g.globalAlpha = 1; g.save(); g.translate(cx, cy + R * 1.55); g.strokeStyle = 'rgba(220,230,242,0.6)'; g.lineWidth = 3;   // pictogramme ventilateur
+  for (let k = 0; k < 3; k++) { g.save(); g.rotate(k * TAU / 3); g.beginPath(); g.ellipse(0, -12, 7, 12, 0, 0, TAU); g.stroke(); g.restore(); } g.restore(); }
+function snowflake(x, y, s, col) { g.save(); g.translate(x, y); g.strokeStyle = col; g.lineWidth = 3.5; g.lineCap = 'round'; for (let k = 0; k < 3; k++) { g.save(); g.rotate(k * Math.PI / 3); g.beginPath(); g.moveTo(0, -s); g.lineTo(0, s); g.moveTo(-s * 0.3, -s * 0.7); g.lineTo(0, -s * 0.45); g.lineTo(s * 0.3, -s * 0.7); g.moveTo(-s * 0.3, s * 0.7); g.lineTo(0, s * 0.45); g.lineTo(s * 0.3, s * 0.7); g.stroke(); g.restore(); } g.restore(); }
+function vents(t, x0, y0, w, h) {
+  // bouche d'aération : ailettes horizontales chromées ; givre (froid) puis fonte (chaud)
+  g.fillStyle = '#05070A'; g.beginPath(); g.roundRect(x0, y0, w, h, 16); g.fill();
+  const fk = frostK(t), ca = coldAir(t), wa = warmAir(t);
+  for (let i = 0; i < 6; i++) { const y = y0 + 16 + i * (h - 32) / 5;
+    g.fillStyle = lin(0, y - 6, 0, y + 8, [[0, '#B9C2CC'], [0.5, '#5B636E'], [1, '#1A1F26']]); g.fillRect(x0 + 12, y - 5, w - 24, 12);
+    if (fk > 0.01) { g.save(); g.globalAlpha = fk; for (let k = 0; k < 46; k++) { const xx = x0 + 18 + rnd(i * 50 + k) * (w - 36), ww = 8 + rnd(i * 70 + k) * 26 * fk; g.fillStyle = `rgba(225,240,255,${0.5 + 0.4 * rnd(k * 3 + i)})`; g.fillRect(xx, y - 7, ww, 4 + rnd(k + i * 9) * 4); } g.restore(); } }
+  // souffle : traînées qui sortent vers le haut de la bouche (vers l'habitacle)
+  g.save(); g.beginPath(); g.rect(28, 870, 1024, 610); g.clip(); g.globalCompositeOperation = 'lighter';
+  const flow = (col, amt, sp) => { if (amt < 0.01) return; for (let k = 0; k < 26; k++) { const ph = ((t * sp + rnd(k) * 3) % 1 + 1) % 1, x = x0 + 30 + rnd(k * 7) * (w - 60) + Math.sin(t * 3 + k) * 14;
+      const y = y0 + h * 0.4 - ph * 190, a = amt * (1 - ph) * (0.3 + 0.4 * rnd(k * 11));
+      g.strokeStyle = col.replace('A', a.toFixed(3)); g.lineWidth = 3 + rnd(k * 5) * 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 18, y - 30, x + 4, y - 60); g.stroke(); } };
+  flow('rgba(150,205,255,A)', ca, 1.1); flow('rgba(255,120,90,A)', wa, 0.8 + 0.6 * ss(...T.fan, t));
+  if (wa > 0.01) glow(x0 + w / 2, y0 - 40, 420, 'rgba(255,90,60,0.5)', 0.35 * wa);
+  if (ca > 0.01) glow(x0 + w / 2, y0 - 40, 420, 'rgba(110,180,255,0.5)', 0.3 * ca);
+  g.restore();
+}
+function climatePanel(t) {
+  g.fillStyle = lin(0, 870, 0, 1480, [[0, '#0E1217'], [1, '#07090C']]); g.fillRect(28, 870, 1024, 610);
+  vents(t, 150, 905, 780, 150);
+  // façade des commandes (plastique grainé, filets chromés)
+  g.fillStyle = lin(0, 1090, 0, 1450, [[0, '#12161C'], [1, '#0A0C10']]); g.beginPath(); g.roundRect(70, 1085, 940, 360, 30); g.fill();
+  g.strokeStyle = lin(70, 0, 1010, 0, [[0, '#2A3038'], [0.5, '#B9C2CC'], [1, '#2A3038']]); g.lineWidth = 3; g.beginPath(); g.roundRect(70, 1085, 940, 360, 30); g.stroke();
+  // température
+  const p = tempKnob(t); tempArc(...TK, KR, p); knobBody(...TK, KR, knobAng(p));
+  // ventilation
+  const f = fanKnob(t); fanArc(...FK, KR, f); knobBody(...FK, KR, knobAng(f / 4));
+  // bouton A/C : flocon, témoin
+  const on = acOn(t), press = t > T.acPress - 0.08 && t < T.acPress + 0.12 ? 6 : 0;
+  g.fillStyle = '#1A1F26'; g.beginPath(); g.roundRect(ACB[0] - 70, ACB[1] - 48 + press, 140, 96, 18); g.fill(); g.strokeStyle = 'rgba(169,178,189,0.35)'; g.lineWidth = 2; g.stroke();
+  snowflake(ACB[0] - 24, ACB[1] + press, 20, on ? '#BFE3FF' : 'rgba(160,172,186,0.5)'); g.fillStyle = on ? '#BFE3FF' : 'rgba(160,172,186,0.5)'; g.font = '700 30px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('A/C', ACB[0] + 2, ACB[1] + press + 1);
+  g.fillStyle = on ? COLD : '#20262E'; g.fillRect(ACB[0] - 30, ACB[1] + 32 + press, 60, 6); if (on) glow(ACB[0], ACB[1] + 34, 60, 'rgba(111,183,255,0.8)', 0.6);
+}
+// la main sur le bouton de température (B : vers le bleu ; E : vers le rouge) ou sur la ventilation
+function handOnKnobs(t) {
+  let a = 0, kx = TK, ang = 0;
+  if (t < T.E) {   // plan B
+    const inA = ss(T.handB, T.handB + 0.5, t), outA = 1 - ss(T.acPress + 0.55, T.acPress + 0.95, t);
+    const onAC = ss(T.coldTurn[1] + 0.05, T.acPress - 0.1, t);                 // la main glisse du bouton au A/C
+    a = inA * outA; ang = (knobAng(tempKnob(t)) - knobAng(0.5)) * 0.2;
+    if (onAC > 0.01) { glovePoint(lerp(TK[0] + 40, ACB[0] - 10, onAC), lerp(TK[1] - 30, ACB[1] + 6, onAC) + (t > T.acPress - 0.08 && t < T.acPress + 0.12 ? 6 : 0), -0.35, 0.62, a * onAC); a *= 1 - onAC; }
+    gloveKnob(TK[0], TK[1] + 18 * (1 - inA), KR, ang, a);
+  } else {         // plan E
+    const inA = ss(T.E + 0.05, T.E + 0.38, t), toFan = ss(T.hotTurn[1] + 0.12, T.fan[0] - 0.05, t), out = 1 - ss(T.fan[1] + 0.35, T.fan[1] + 0.75, t);
+    const angT = -0.45 + 0.9 * tempKnob(t), angF = (knobAng(fanKnob(t) / 4) - knobAng(0.5)) * 0.2;
+    if (toFan < 0.5) gloveKnob(TK[0], TK[1] + 30 * (1 - inA), KR, angT, inA * (1 - ss(0.3, 0.5, toFan)));
+    else gloveKnob(FK[0], FK[1] + 30 * (1 - ss(0.5, 0.75, toFan)), KR, angF, ss(0.5, 0.7, toFan) * out);
+  }
+}
+
+// ------------------------------------------------------------------ coupe du compartiment moteur et du circuit (plans C, D)
+// repère « monde » : y comme l'écran (panneau bas 870-1480), x de 0 (calandre) à 1500 (habitacle)
+const RAD = [110, 990, 90, 380], ENG = [360, 1000, 340, 330], FW = 830, CORE = [930, 1090, 110, 150], BLOW = [1110, 1160];
+const PUMP = [395, 1300], CRANK = [520, 1380], COMP = [720, 1395], THERM = [400, 1030], HEAD_OUT = [690, 1035];
+function coolantCol(heat, a = 1) { const r = lerp(255, 255, heat) | 0, gg = lerp(150, 50, heat) | 0, b = lerp(90, 50, heat) | 0; return `rgba(${r},${gg},${b},${a})`; }
+function pipe(pts, w, col, flowT = null, flowCol = null) {
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#1A1F26'; g.lineWidth = w + 8; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();
+  g.strokeStyle = col; g.lineWidth = w; g.stroke();
+  if (flowT !== null) { g.setLineDash([10, 26]); g.lineDashOffset = -flowT * 90; g.strokeStyle = flowCol; g.lineWidth = w * 0.5; g.stroke(); }
+  g.restore(); }
+function radiatorDraw(x, y, w, h, heat, label = 0) {
+  g.fillStyle = '#0B0E12'; g.fillRect(x - 8, y - 14, w + 16, h + 28);
+  g.fillStyle = lin(x, 0, x + w, 0, [[0, '#2A3038'], [0.5, '#4A525C'], [1, '#2A3038']]); g.fillRect(x, y, w, h);
+  g.strokeStyle = 'rgba(20,24,30,0.9)'; g.lineWidth = 2; for (let yy = y + 8; yy < y + h; yy += 9) { g.beginPath(); g.moveTo(x, yy); g.lineTo(x + w, yy); g.stroke(); }
+  g.fillStyle = '#3A414B'; g.fillRect(x - 6, y - 16, w + 12, 18); g.fillRect(x - 6, y + h - 2, w + 12, 18);
+  if (heat > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,70,50,${0.32 * heat})`; g.fillRect(x, y, w, h); g.restore(); glow(x + w / 2, y + h / 2, Math.max(w, h) * 0.9, 'rgba(255,70,50,0.6)', 0.5 * heat); }
+}
+function engineBay(t, heat, compK, loopK, coreK, flowK) {
+  // fond : schéma technique sur nuit
+  g.fillStyle = lin(0, 870, 0, 1480, [[0, '#080B10'], [1, '#05070A']]); g.fillRect(-400, 860, 2400, 640);
+  g.strokeStyle = 'rgba(169,178,189,0.06)'; g.lineWidth = 1; for (let x = -400; x < 2000; x += 60) { g.beginPath(); g.moveTo(x, 870); g.lineTo(x, 1480); g.stroke(); } for (let y = 900; y < 1480; y += 60) { g.beginPath(); g.moveTo(-400, y); g.lineTo(2000, y); g.stroke(); }
+  // capot (ligne) et sol
+  g.strokeStyle = 'rgba(169,178,189,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(40, 950); g.quadraticCurveTo(400, 905, FW + 20, 925); g.stroke();
+  // condenseur de clim devant le radiateur : chauffe quand la clim tourne
+  const condH = compK; g.fillStyle = lin(60, 0, 95, 0, [[0, '#2E343C'], [1, '#1E232A']]); g.fillRect(58, RAD[1] + 20, 36, RAD[3] - 40);
+  g.strokeStyle = 'rgba(20,24,30,0.9)'; g.lineWidth = 2; for (let yy = RAD[1] + 28; yy < RAD[1] + RAD[3] - 24; yy += 9) { g.beginPath(); g.moveTo(58, yy); g.lineTo(94, yy); g.stroke(); }
+  if (condH > 0.01) { glow(76, RAD[1] + RAD[3] / 2, 200, 'rgba(255,90,60,0.6)', 0.45 * condH);
+    g.save(); g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 10; k++) { const ph = ((t * 0.9 + k * 0.1) % 1), yy = RAD[1] + 40 + k * 32; g.strokeStyle = `rgba(255,110,80,${0.35 * condH * (1 - ph)})`; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(96 + ph * 10, yy); g.bezierCurveTo(104 + ph * 14, yy - 8, 112 + ph * 14, yy + 8, 120 + ph * 16, yy); g.stroke(); } g.restore(); }
+  radiatorDraw(...RAD, heat);
+  // ventilateur derrière le radiateur
+  g.save(); g.translate(RAD[0] + RAD[2] + 48, RAD[1] + RAD[3] / 2); g.fillStyle = '#14181D'; g.fillRect(-14, -150, 28, 300);
+  g.rotate(t * 20); g.fillStyle = 'rgba(90,99,110,0.5)'; for (let k = 0; k < 5; k++) { g.rotate(TAU / 5); g.beginPath(); g.ellipse(0, -70, 12, 70, 0, 0, TAU); g.fill(); } g.restore();
+  // durites radiateur ↔ moteur
+  const cc = coolantCol(heat), fl = t * (1 + heat);
+  pipe([[RAD[0] + RAD[2] / 2, RAD[1] - 10], [RAD[0] + RAD[2] / 2 + 30, RAD[1] - 40], [THERM[0] - 40, THERM[1] - 30], THERM], 22, cc, fl, 'rgba(255,230,210,0.5)');
+  pipe([[RAD[0] + RAD[2] / 2, RAD[1] + RAD[3] + 10], [RAD[0] + RAD[2] / 2 + 40, RAD[1] + RAD[3] + 30], [PUMP[0] - 60, PUMP[1] + 20], PUMP], 22, cc, fl, 'rgba(255,230,210,0.5)');
+  // durites de chauffage moteur ↔ radiateur de chauffage (dessinées progressivement en D)
+  const hc = flowK > 0.01 ? coolantCol(heat, 1) : coolantCol(heat, 0.55);
+  const hp1 = [HEAD_OUT, [760, 1000], [FW, 1000], [CORE[0] - 30, 1000], [CORE[0] + 20, CORE[1] - 18]];
+  const hp2 = [[CORE[0] + 20, CORE[1] + CORE[3] + 18], [CORE[0] - 30, 1300], [FW, 1300], [600, 1300], [PUMP[0] + 30, PUMP[1] + 10]];
+  if (loopK > 0.01) { const cut = (pts, k) => { const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) tot += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      let left = tot * k; const out = [pts[0]]; for (let i = 1; i < pts.length && left > 0; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); const u = Math.min(1, left / d); out.push([lerp(pts[i - 1][0], pts[i][0], u), lerp(pts[i - 1][1], pts[i][1], u)]); left -= d; } return out; };
+    pipe(cut(hp1, loopK), 16, hc, flowK > 0.01 ? t * 1.5 : null, `rgba(255,235,215,${0.7 * flowK})`); pipe(cut(hp2, loopK), 16, hc, flowK > 0.01 ? -t * 1.5 : null, `rgba(255,235,215,${0.7 * flowK})`); }
+  // bloc moteur, culasse, poulies, compresseur de clim
+  const [ex, ey, ew, eh] = ENG;
+  g.fillStyle = lin(ex, ey, ex + ew, ey + eh, [[0, '#3A414B'], [0.5, '#2A3038'], [1, '#1A1F26']]); g.beginPath(); g.roundRect(ex, ey + 70, ew, eh - 70, 18); g.fill();
+  g.fillStyle = lin(ex, ey, ex, ey + 70, [[0, '#4A525C'], [1, '#2E343C']]); g.beginPath(); g.roundRect(ex + 20, ey, ew - 40, 80, 14); g.fill();
+  g.strokeStyle = 'rgba(169,178,189,0.25)'; g.lineWidth = 2; for (let k = 0; k < 4; k++) { g.beginPath(); g.roundRect(ex + 40 + k * 72, ey + 110, 56, 150, 10); g.stroke(); }   // cylindres (traits)
+  if (heat > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,60,40,${0.38 * heat})`; g.beginPath(); g.roundRect(ex, ey + 70, ew, eh - 70, 18); g.fill(); g.restore(); glow(ex + ew / 2, ey + eh / 2, 420, 'rgba(255,60,40,0.6)', 0.55 * heat * (0.85 + 0.15 * Math.sin(t * 6))); }
+  // poulies + courroie
+  const rot = t * (6 + 10 * compK);
+  const pulley = (c, r) => { g.fillStyle = rad(c[0] - r * 0.2, c[1] - r * 0.2, 0, r, [[0, '#8C96A2'], [1, '#262B32']]); g.beginPath(); g.arc(c[0], c[1], r, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(10,12,15,0.8)'; g.lineWidth = 4; for (let k = 0; k < 3; k++) { const a = rot + k * TAU / 3; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[0] + Math.cos(a) * r * 0.8, c[1] + Math.sin(a) * r * 0.8); g.stroke(); } };
+  g.strokeStyle = '#0D0F12'; g.lineWidth = 14; g.beginPath(); g.moveTo(CRANK[0], CRANK[1] - 46); g.lineTo(COMP[0], COMP[1] - 38); g.moveTo(CRANK[0], CRANK[1] + 46); g.lineTo(COMP[0], COMP[1] + 38); g.stroke();
+  if (compK > 0.01) { g.save(); g.setLineDash([14, 14]); g.lineDashOffset = -t * 260; g.strokeStyle = `rgba(220,230,242,${0.5 * compK})`; g.lineWidth = 4; g.beginPath(); g.moveTo(CRANK[0], CRANK[1] - 46); g.lineTo(COMP[0], COMP[1] - 38); g.stroke(); g.restore(); }
+  pulley(CRANK, 46); pulley(PUMP, 32);
+  // compresseur : corps + embrayage (s'allume en bleu quand la clim tourne)
+  g.fillStyle = lin(COMP[0], COMP[1] - 60, COMP[0] + 120, COMP[1] + 60, [[0, '#4A525C'], [1, '#1E232A']]); g.beginPath(); g.roundRect(COMP[0] + 10, COMP[1] - 56, 120, 112, 22); g.fill();
+  pulley(COMP, 38); if (compK > 0.01) glow(COMP[0], COMP[1], 90, 'rgba(111,183,255,0.7)', 0.5 * compK);
+  // thermostat (boîtier)
+  g.fillStyle = '#4A525C'; g.beginPath(); g.arc(THERM[0], THERM[1], 18, 0, TAU); g.fill();
+  // tablier (cloison moteur / habitacle) et tableau de bord
+  g.fillStyle = lin(FW - 14, 0, FW + 14, 0, [[0, '#1A1F26'], [0.5, '#3A414B'], [1, '#14181D']]); g.fillRect(FW - 12, 920, 24, 540);
+  const dk = 1;
+  g.fillStyle = lin(FW, 930, FW, 1060, [[0, '#12161C'], [1, '#090C10']]); g.beginPath(); g.moveTo(FW + 12, 930); g.lineTo(1560, 930); g.lineTo(1560, 1040); g.quadraticCurveTo(1300, 1060, 1160, 1050); g.lineTo(FW + 12, 1060); g.closePath(); g.fill();
+  g.strokeStyle = `rgba(220,230,242,${0.25 + 0.5 * coreK * 0})`; g.lineWidth = 2; g.stroke();
+  // radiateur de chauffage (petit) + pulseur, derrière le tableau de bord
+  const ck = coreK; radiatorDraw(...CORE, Math.max(heat * 0.25 * ck, warmCore(t)));
+  if (ck > 0.01) { g.save(); g.strokeStyle = `rgba(255,214,190,${0.9 * ck * (0.75 + 0.25 * Math.sin(t * 8))})`; g.lineWidth = 4; g.setLineDash([12, 8]); g.strokeRect(CORE[0] - 18, CORE[1] - 26, CORE[2] + 36, CORE[3] + 52); g.restore();
+    glow(CORE[0] + CORE[2] / 2, CORE[1] + CORE[3] / 2, 230, 'rgba(255,120,90,0.6)', 0.4 * ck); }
+  g.save(); g.translate(...BLOW); g.fillStyle = '#14181D'; g.beginPath(); g.arc(0, 0, 70, 0, TAU); g.fill(); g.rotate(t * 9); g.fillStyle = 'rgba(90,99,110,0.6)'; for (let k = 0; k < 8; k++) { g.rotate(TAU / 8); g.fillRect(-6, -62, 12, 40); } g.restore();
+  // conduit vers la bouche d'aération
+  g.strokeStyle = 'rgba(169,178,189,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(CORE[0] + CORE[2] + 10, CORE[1] - 10); g.quadraticCurveTo(1160, 1020, 1260, 1000); g.stroke();
+}
+const warmCore = t => 0;
+function shotCD(t) {
+  // C : vue du moteur ; D : la caméra glisse vers l'habitacle
+  const pan = sm(...T.pan, t), heat = t < T.D ? lerp(0.45, 0.95, ss(T.comp, T.harder + 0.6, t)) : 0.95 + 0.04 * Math.sin(t * 5);
+  const compK = ss(T.comp - 0.1, T.comp + 0.3, t), loopK = sm(...T.loop, t), coreK = ss(T.core - 0.1, T.core + 0.3, t);
+  const cx = lerp(540, 980, pan), z = lerp(1.0, 0.92, pan), cy = 1175;
+  panelClip(...P2); g.setTransform(z, 0, 0, z, 540 - cx * z, 1175 - cy * z);
+  engineBay(t, heat, compK, loopK, coreK, 0);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const S = p => [540 + (p[0] - cx) * z, 1175 + (p[1] - cy) * z];
+  tag('A/C COMPRESSOR', ...S([COMP[0] + 70, COMP[1] - 56]), 760, 1000, ss(T.comp, T.comp + 0.35, t) * (1 - ss(T.D - 0.3, T.D, t)));
+  tag('RADIATOR', ...S([RAD[0] + RAD[2] / 2, RAD[1] + 40]), 300, 925, ss(T.C + 0.3, T.C + 0.65, t) * (1 - ss(T.D - 0.3, T.D, t)), LINE, 28);
+  tag('HEATER CORE', ...S([CORE[0] + CORE[2] / 2, CORE[1] - 26]), 640, 940, ss(T.heater - 0.05, T.heater + 0.3, t), 'rgba(255,190,170,0.98)');
+  // étiquette de source (autorité en étiquette, T3)
+  if (!MUET) { const a = ss(T.D + 0.6, T.D + 1.0, t); if (a > 0.01) { g.save(); g.globalAlpha = a * 0.85; g.fillStyle = ICE_D; g.font = '600 24px Inter, Arial, sans-serif'; g.letterSpacing = '4px'; g.textAlign = 'left';
+      g.fillText("CHEVROLET OWNER'S MANUAL · ENGINE OVERHEATING", 60, 1450); g.restore(); } }
+  g.restore();
+  panelEdge(...P2);
+}
+
+// ------------------------------------------------------------------ plans
+function topPanel(t, a = 1) {
+  panelClip(...P1); g.save(); g.globalAlpha = a; gauge(540, 680, 300, t); streetlights(t, ...P1, 0.9); g.restore(); g.restore(); panelEdge(...P1, a);
+}
+function shotA(t) {
+  // la jauge plein cadre, qui rejoint le panneau du haut entre T.move[0] et T.move[1]
+  const m = sm(...T.move, t);
+  const R = lerp(360, 300, m), cx = 540, cy = lerp(1000, 680, m);
+  const tapJ = T.taps.reduce((s, tt) => s + (t > tt ? 4 * spring(t, tt, 14, 50) : 0), 0);
+  g.fillStyle = '#030508'; g.fillRect(0, 0, 1080, 1920);
+  const x0 = lerp(0, P1[0], m), y0 = lerp(0, P1[1], m), w = lerp(1080, P1[2], m), h = lerp(1920, P1[3], m);
+  g.save(); g.beginPath(); g.roundRect(x0, y0, w, h, 18 * m); g.clip();
+  gauge(cx, cy, R, t, tapJ); streetlights(t, 0, 0, 1080, 1920, 0.9);
+  // doigt ganté qui tapote la vitre (deux fois), puis se retire
+  const fin = ss(0.25, 0.5, t) * (1 - ss(1.25, 1.6, t));
+  const tap = T.taps.reduce((s, tt) => s + Math.max(0, 1 - Math.abs(t - tt) / 0.12), 0);
+  glovePoint(cx + R * 0.45, cy - R * 0.3 + 60 * (1 - tap) + 260 * (1 - fin), -0.55, 0.95, fin);
+  g.restore();
+  if (m > 0.01) panelEdge(...P1, m);
+  // le panneau du bas apparaît pendant la montée
+  if (m > 0.01) { g.save(); g.globalAlpha = m; panelClip(...P2); climatePanel(t); g.restore(); panelEdge(...P2); g.restore(); }
+  vignette(0.5 * (1 - m) + 0.35 * m); grain(Math.floor(t * 24), 0.035);
+}
+function shotB(t) {
+  g.fillStyle = '#030508'; g.fillRect(0, 0, 1080, 1920);
+  topPanel(t);
+  panelClip(...P2); climatePanel(t); handOnKnobs(t); g.restore(); panelEdge(...P2);
+  vignette(0.35); grain(Math.floor(t * 24), 0.035);
+}
+function shotC(t) {
+  g.fillStyle = '#030508'; g.fillRect(0, 0, 1080, 1920);
+  topPanel(t); shotCD(t);
+  if (t > T.climb - 0.1 && t < T.climb + 0.6) { const k = Math.max(0, 1 - Math.abs(t - T.climb - 0.15) / 0.4); glow(540, 520, 520, 'rgba(232,52,58,0.5)', 0.35 * k); }
+  vignette(0.35); grain(Math.floor(t * 24), 0.035);
+}
+function shotE(t) {
+  g.fillStyle = '#030508'; g.fillRect(0, 0, 1080, 1920);
+  topPanel(t);
+  panelClip(...P2); climatePanel(t); handOnKnobs(t);
+  const a = ss(T.carton, T.carton + 0.3, t);
+  if (a > 0.01) { g.fillStyle = `rgba(3,5,8,${0.72 * a})`; g.fillRect(28, 870, 1024, 610); }
+  g.restore(); panelEdge(...P2);
+  carton(t);
+  vignette(0.35); grain(Math.floor(t * 24), 0.035);
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.globalAlpha = a; g.translate(540, 1175); g.scale(sc, sc);
+  g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-400, -170); g.lineTo(400, -170); g.moveTo(-400, 170); g.lineTo(400, 170); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F4F1EA'; g.font = '800 104px Inter, Arial, sans-serif'; g.fillText('HEAT ON FULL.', 0, -70);
+  g.fillStyle = '#FFFFFF'; g.font = '900 112px Inter, Arial, sans-serif'; g.fillText('PULL OVER.', 0, 78);
+  g.restore(); }
+
+// ------------------------------------------------------------------ sous-titres (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1555, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 960 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore(); }
+
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['ding', T.ding], ['tap0', T.taps[0]], ['tap1', T.taps[1]], ['B', T.B], ['coldTurn', T.coldTurn[0]], ['ac', T.acPress], ['C', T.C], ['comp', T.comp],
+  ['harder', T.harder], ['climb', T.climb], ['D', T.D], ['core', T.core], ['heater', T.heater], ['E', T.E], ['hotTurn', T.hotTurn[0]], ['drop', T.drop],
+  ['fan', T.fan[0]], ['fanMax', T.fan[1]], ['exit', T.exit], ['settle', T.settle], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.E) shotC(t); else shotE(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
