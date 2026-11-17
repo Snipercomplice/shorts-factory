@@ -1,0 +1,1099 @@
+{
+ "note": "généré par decoupage.py (ne pas éditer à la main)",
+ "day": false,
+ "nouveaute": "le drap retiré du n° 1 et le robinet poussé côté froid",
+ "options": {
+  "overlays": []
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "classement",
+   "phrase": "c8p1s1",
+   "items": [
+    {
+     "icon": "frigo",
+     "label": "frigo combiné",
+     "euros": 65,
+     "at": 0.0
+    },
+    {
+     "icon": "plaques",
+     "label": "plaques",
+     "euros": 36,
+     "at": 0.0
+    },
+    {
+     "icon": "seche_linge",
+     "label": "sèche-linge",
+     "euros": 36,
+     "at": 0.0
+    },
+    {
+     "icon": "tele",
+     "label": "télé",
+     "euros": 30,
+     "at": 0.0
+    },
+    {
+     "icon": "lave_vaisselle",
+     "label": "lave-vaisselle",
+     "euros": 28,
+     "at": 0.0
+    },
+    {
+     "icon": "four",
+     "label": "four",
+     "euros": 27,
+     "at": 0.0
+    },
+    {
+     "icon": "box",
+     "label": "box internet",
+     "euros": 18,
+     "at": 0.0
+    }
+   ],
+   "max": 70,
+   "drape": {
+    "at": 0,
+    "label": "ballon d'eau chaude",
+    "icon": "ballon",
+    "euros": 250
+   },
+   "pulse": [
+    {
+     "i": 0,
+     "at": 2.674
+    }
+   ],
+   "cam": [
+    {
+     "at": 1.497,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 1.5470000000000002,
+     "x": 960,
+     "y": 520,
+     "s": 1.05,
+     "dur": 3.0
+    }
+   ]
+  },
+  {
+   "at": 4.287,
+   "scene": "appart",
+   "phrase": "c8p1s2",
+   "night": 1,
+   "lights": false,
+   "leds": true,
+   "cam": [
+    {
+     "at": 4.237,
+     "x": 960,
+     "y": 655,
+     "s": 1.35
+    },
+    {
+     "at": 4.287,
+     "x": 1525,
+     "y": 670,
+     "s": 1.9,
+     "dur": 2.96
+    }
+   ]
+  },
+  {
+   "at": 7.687,
+   "scene": "pictos",
+   "phrase": "c8p1s3",
+   "items": [
+    {
+     "icon": "porte",
+     "at": 7.937,
+     "label": "un placard"
+    },
+    {
+     "icon": "lave_linge",
+     "at": 9.933,
+     "label": "une buanderie"
+    },
+    {
+     "icon": "garage",
+     "at": 10.599,
+     "label": "un garage"
+    }
+   ],
+   "cam": [
+    {
+     "at": 7.637,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 7.686999999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.320000000000001
+    }
+   ]
+  },
+  {
+   "at": 11.747,
+   "scene": "appart",
+   "phrase": "c8p1s4",
+   "night": 0.6,
+   "placard_open_at": 12.297,
+   "heat": [
+    {
+     "id": "ballon",
+     "at": 14.332
+    }
+   ],
+   "cam": [
+    {
+     "at": 11.697,
+     "x": 1525,
+     "y": 670,
+     "s": 2.4
+    },
+    {
+     "at": 11.747,
+     "x": 1525,
+     "y": 660,
+     "s": 2.2,
+     "dur": 4.330000000000002
+    }
+   ]
+  },
+  {
+   "at": 15.817,
+   "scene": "classement",
+   "phrase": "c8p1s5",
+   "items": [
+    {
+     "icon": "frigo",
+     "label": "frigo combiné",
+     "euros": 65,
+     "at": 0.0
+    },
+    {
+     "icon": "plaques",
+     "label": "plaques",
+     "euros": 36,
+     "at": 0.0
+    },
+    {
+     "icon": "seche_linge",
+     "label": "sèche-linge",
+     "euros": 36,
+     "at": 0.0
+    },
+    {
+     "icon": "tele",
+     "label": "télé",
+     "euros": 30,
+     "at": 0.0
+    },
+    {
+     "icon": "lave_vaisselle",
+     "label": "lave-vaisselle",
+     "euros": 28,
+     "at": 0.0
+    },
+    {
+     "icon": "four",
+     "label": "four",
+     "euros": 27,
+     "at": 0.0
+    },
+    {
+     "icon": "box",
+     "label": "box internet",
+     "euros": 18,
+     "at": 0.0
+    }
+   ],
+   "max": 250,
+   "drape": {
+    "at": 0,
+    "label": "ballon d'eau chaude",
+    "icon": "ballon",
+    "euros": 250,
+    "reveal_at": 16.367
+   },
+   "cam": [
+    {
+     "at": 15.767,
+     "x": 960,
+     "y": 260,
+     "s": 1.4
+    },
+    {
+     "at": 15.817,
+     "x": 960,
+     "y": 520,
+     "s": 1.0,
+     "dur": 2.960000000000001
+    }
+   ]
+  },
+  {
+   "at": 18.817,
+   "scene": "balance",
+   "phrase": "c8p2s1",
+   "left": [
+    {
+     "icon": "ballon",
+     "at": 19.067
+    }
+   ],
+   "right": [
+    {
+     "icon": "pieces",
+     "at": 20.765
+    },
+    {
+     "icon": "pieces",
+     "at": 20.915
+    },
+    {
+     "icon": "pieces",
+     "at": 21.065
+    },
+    {
+     "icon": "pieces",
+     "at": 21.215
+    },
+    {
+     "icon": "pieces",
+     "at": 21.365
+    },
+    {
+     "icon": "pieces",
+     "at": 21.515
+    }
+   ],
+   "tilt": [
+    {
+     "at": 0,
+     "v": -0.6
+    },
+    {
+     "at": 21.065,
+     "v": 0.1,
+     "dur": 1.5
+    }
+   ],
+   "right_label": {
+    "text": "≈ 250 € / an",
+    "at": 22.265
+   },
+   "cam": [
+    {
+     "at": 18.767,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 18.817,
+     "x": 960,
+     "y": 560,
+     "s": 1.04,
+     "dur": 4.990000000000002
+    }
+   ]
+  },
+  {
+   "at": 23.547,
+   "scene": "balance",
+   "phrase": "c8p2s2",
+   "left": [
+    {
+     "icon": "box",
+     "at": 23.797
+    },
+    {
+     "icon": "tele",
+     "at": 24.764
+    },
+    {
+     "icon": "four",
+     "at": 25.409
+    },
+    {
+     "icon": "plaques",
+     "at": 26.053
+    },
+    {
+     "icon": "lave_vaisselle",
+     "at": 26.698
+    },
+    {
+     "icon": "seche_linge",
+     "at": 27.343
+    },
+    {
+     "icon": "frigo",
+     "at": 27.987
+    }
+   ],
+   "right": [
+    {
+     "icon": "ballon",
+     "at": 32.222,
+     "s": 1.3
+    }
+   ],
+   "tilt": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": 26.053,
+     "v": -0.6,
+     "dur": 2
+    },
+    {
+     "at": 32.822,
+     "v": 0.3,
+     "dur": 1.2
+    }
+   ],
+   "left_label": {
+    "text": "≈ 240 €",
+    "at": 30.244
+   },
+   "right_label": {
+    "text": "≈ 250 €",
+    "at": 32.822
+   },
+   "cam": [
+    {
+     "at": 23.497,
+     "x": 960,
+     "y": 560,
+     "s": 1.0
+    },
+    {
+     "at": 23.547,
+     "x": 960,
+     "y": 540,
+     "s": 1.04,
+     "dur": 9.629999999999999
+    }
+   ]
+  },
+  {
+   "at": 28.582,
+   "scene": "balance",
+   "phrase": "c8p2s2",
+   "left": [
+    {
+     "icon": "box",
+     "at": 23.797
+    },
+    {
+     "icon": "tele",
+     "at": 24.764
+    },
+    {
+     "icon": "four",
+     "at": 25.409
+    },
+    {
+     "icon": "plaques",
+     "at": 26.053
+    },
+    {
+     "icon": "lave_vaisselle",
+     "at": 26.698
+    },
+    {
+     "icon": "seche_linge",
+     "at": 27.343
+    },
+    {
+     "icon": "frigo",
+     "at": 27.987
+    }
+   ],
+   "right": [
+    {
+     "icon": "ballon",
+     "at": 32.222,
+     "s": 1.3
+    }
+   ],
+   "tilt": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": 26.053,
+     "v": -0.6,
+     "dur": 2
+    },
+    {
+     "at": 32.822,
+     "v": 0.3,
+     "dur": 1.2
+    }
+   ],
+   "left_label": {
+    "text": "≈ 240 €",
+    "at": 30.244
+   },
+   "right_label": {
+    "text": "≈ 250 €",
+    "at": 32.822
+   },
+   "from_at": 23.547,
+   "cam": [
+    {
+     "at": 28.582,
+     "x": 900,
+     "y": 540,
+     "s": 1.186
+    },
+    {
+     "at": 28.632,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.222,
+     "dur": 5.03
+    }
+   ]
+  },
+  {
+   "at": 33.617,
+   "scene": "regle",
+   "phrase": "c8p2s3",
+   "cards": [
+    {
+     "n": 1,
+     "text": "Ce qui ne s'arrête jamais coûte cher",
+     "icon": "horloge",
+     "at": 33.867
+    },
+    {
+     "n": 2,
+     "text": "Ce qui coûte, c'est la chaleur",
+     "icon": "ballon",
+     "at": 34.167
+    }
+   ],
+   "cam": [
+    {
+     "at": 33.567,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 33.617,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 6.329999999999998
+    }
+   ]
+  },
+  {
+   "at": 39.687,
+   "scene": "pictos",
+   "phrase": "c8p2s4",
+   "items": [
+    {
+     "icon": "douche",
+     "at": 39.937,
+     "label": "chaque douche"
+    },
+    {
+     "icon": "assiette",
+     "at": 41.601,
+     "label": "chaque vaisselle"
+    },
+    {
+     "icon": "mitigeur",
+     "at": 43.266,
+     "label": "chaque lavage de mains"
+    }
+   ],
+   "cam": [
+    {
+     "at": 39.637,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 39.687,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.32
+    }
+   ]
+  },
+  {
+   "at": 44.747,
+   "scene": "ballon",
+   "phrase": "c8p2s5",
+   "chauffe": [
+    {
+     "at": 0,
+     "v": 0.6
+    }
+   ],
+   "paul": {
+    "x": 1700,
+    "s": 1.0,
+    "at": 48.002,
+    "flip": true,
+    "expr": [
+     {
+      "at": 48.002,
+      "v": "inquiet"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 44.697,
+     "x": 960,
+     "y": 520,
+     "s": 1.1
+    },
+    {
+     "at": 44.747,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 5.0
+    }
+   ]
+  },
+  {
+   "at": 49.487,
+   "scene": "ballon",
+   "phrase": "c8p2s6",
+   "chauffe": [
+    {
+     "at": 0,
+     "v": 0.3
+    }
+   ],
+   "leak_at": 53.069,
+   "cam": [
+    {
+     "at": 49.437,
+     "x": 960,
+     "y": 400,
+     "s": 1.25
+    },
+    {
+     "at": 49.486999999999995,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 6.289999999999999
+    }
+   ]
+  },
+  {
+   "at": 56.817,
+   "scene": "pictos",
+   "phrase": "c8p3s1",
+   "title": "Peu cher, selon l'agence",
+   "title_at": 57.067,
+   "items": [
+    {
+     "icon": "mousseur",
+     "at": 60.591,
+     "label": "mousseur"
+    },
+    {
+     "icon": "douche",
+     "at": 62.193,
+     "label": "douchette économe"
+    },
+    {
+     "icon": "housse",
+     "at": 63.154,
+     "label": "couverture isolante"
+    }
+   ],
+   "cam": [
+    {
+     "at": 56.767,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 56.817,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 8.990000000000002
+    }
+   ]
+  },
+  {
+   "at": 61.182,
+   "scene": "pictos",
+   "phrase": "c8p3s1",
+   "title": "Peu cher, selon l'agence",
+   "title_at": 58.349,
+   "items": [
+    {
+     "icon": "mousseur",
+     "at": 60.591,
+     "label": "mousseur"
+    },
+    {
+     "icon": "douche",
+     "at": 62.193,
+     "label": "douchette économe"
+    },
+    {
+     "icon": "housse",
+     "at": 63.154,
+     "label": "couverture isolante"
+    }
+   ],
+   "from_at": 56.817,
+   "cam": [
+    {
+     "at": 61.182,
+     "x": 930,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 61.232,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.36
+    }
+   ]
+  },
+  {
+   "at": 65.547,
+   "scene": "pictos",
+   "phrase": "c8p3s2",
+   "items": [
+    {
+     "icon": "douche",
+     "at": 65.797,
+     "label": "douche courte"
+    },
+    {
+     "icon": "savon",
+     "at": 69.464,
+     "label": "eau coupée",
+     "check_at": 70.064
+    }
+   ],
+   "cam": [
+    {
+     "at": 65.497,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 65.547,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 70.947,
+   "scene": "pictos",
+   "phrase": "c8p3s3",
+   "title": "Au moment de le changer",
+   "title_at": 73.197,
+   "items": [
+    {
+     "icon": "ballon",
+     "at": 71.197,
+     "label": "vieux ballon"
+    },
+    {
+     "icon": "chauffe_eau",
+     "at": 74.864,
+     "label": "thermodynamique",
+     "check_at": 76.53
+    },
+    {
+     "icon": "pieces",
+     "at": 76.53,
+     "label": "beaucoup moins"
+    }
+   ],
+   "cam": [
+    {
+     "at": 70.897,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 70.947,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 8.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 75.147,
+   "scene": "pictos",
+   "phrase": "c8p3s3",
+   "title": "Au moment de le changer",
+   "title_at": 73.197,
+   "items": [
+    {
+     "icon": "ballon",
+     "at": 71.197,
+     "label": "vieux ballon"
+    },
+    {
+     "icon": "chauffe_eau",
+     "at": 74.864,
+     "label": "thermodynamique",
+     "check_at": 76.53
+    },
+    {
+     "icon": "pieces",
+     "at": 76.53,
+     "label": "beaucoup moins"
+    }
+   ],
+   "from_at": 70.947,
+   "cam": [
+    {
+     "at": 75.147,
+     "x": 930,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 75.197,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.2
+    }
+   ]
+  },
+  {
+   "at": 79.347,
+   "scene": "reaction",
+   "phrase": "c8p3s4",
+   "mot": "gratuit",
+   "mot_at": 83.599,
+   "paul": {
+    "x": 170,
+    "s": 1.6,
+    "at": 79.597,
+    "expr": [
+     {
+      "at": 79.597,
+      "v": "malin"
+     },
+     {
+      "at": 83.599,
+      "v": "content"
+     }
+    ],
+    "pose": [
+     {
+      "at": 79.897,
+      "v": "montre"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 79.297,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 79.347,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 6.329999999999998
+    }
+   ]
+  },
+  {
+   "at": 85.417,
+   "scene": "mitigeur",
+   "phrase": "c8p3s5",
+   "pos": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "open_at": 89.668,
+   "verre_at": 93.67,
+   "cam": [
+    {
+     "at": 85.367,
+     "x": 700,
+     "y": 450,
+     "s": 1.3
+    },
+    {
+     "at": 85.417,
+     "x": 960,
+     "y": 600,
+     "s": 1.0,
+     "dur": 9.629999999999995
+    }
+   ]
+  },
+  {
+   "at": 90.452,
+   "scene": "mitigeur",
+   "phrase": "c8p3s5",
+   "pos": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "open_at": 89.668,
+   "verre_at": 93.67,
+   "from_at": 85.417,
+   "cam": [
+    {
+     "at": 90.452,
+     "x": 900,
+     "y": 600,
+     "s": 1.14
+    },
+    {
+     "at": 90.502,
+     "x": 936.0,
+     "y": 600,
+     "s": 1.174,
+     "dur": 5.03
+    }
+   ]
+  },
+  {
+   "at": 95.487,
+   "scene": "mitigeur",
+   "phrase": "c8p3s6",
+   "pos": [
+    {
+     "at": 0,
+     "v": 0
+    }
+   ],
+   "open_at": 0,
+   "refroidit_at": 95.737,
+   "cold_in_at": 98.734,
+   "verre_at": 0,
+   "cam": [
+    {
+     "at": 95.437,
+     "x": 1100,
+     "y": 800,
+     "s": 1.2
+    },
+    {
+     "at": 95.487,
+     "x": 1300,
+     "y": 700,
+     "s": 1.1,
+     "dur": 6.6200000000000045
+    }
+   ]
+  },
+  {
+   "at": 102.547,
+   "scene": "mitigeur",
+   "phrase": "c8p3s7",
+   "pos": [
+    {
+     "at": 0,
+     "v": 0
+    },
+    {
+     "at": 104.097,
+     "v": 1,
+     "dur": 0.6
+    }
+   ],
+   "hand_at": 103.797,
+   "cam": [
+    {
+     "at": 102.497,
+     "x": 700,
+     "y": 400,
+     "s": 1.4
+    },
+    {
+     "at": 102.547,
+     "x": 700,
+     "y": 420,
+     "s": 1.5,
+     "dur": 4.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 106.947,
+   "scene": "appart",
+   "phrase": "c8p3s8",
+   "night": 0.5,
+   "placard_open": true,
+   "focus": [
+    {
+     "id": "ballon",
+     "at": 110.2
+    },
+    {
+     "id": "frigo",
+     "at": 111.735
+    },
+    {
+     "id": "box",
+     "at": 112.435
+    }
+   ],
+   "heat": [
+    {
+     "id": "ballon",
+     "at": 110.2
+    }
+   ],
+   "leds": true,
+   "cam": [
+    {
+     "at": 106.897,
+     "x": 960,
+     "y": 655,
+     "s": 1.3
+    },
+    {
+     "at": 106.947,
+     "x": 960,
+     "y": 650,
+     "s": 1.35,
+     "dur": 7.0
+    }
+   ]
+  },
+  {
+   "at": 113.687,
+   "scene": "pictos",
+   "phrase": "c8p3s9",
+   "items": [
+    {
+     "icon": "commentaire",
+     "at": 113.937,
+     "label": "quel appareil ?"
+    },
+    {
+     "icon": "mitigeur",
+     "at": 115.958,
+     "label": "quel geste ?"
+    }
+   ],
+   "paul": {
+    "x": 200,
+    "s": 1.0,
+    "at": 113.937,
+    "expr": [
+     {
+      "at": 113.937,
+      "v": "content"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 113.637,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 113.687,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.989999999999995
+    }
+   ]
+  },
+  {
+   "at": 118.417,
+   "scene": "reaction",
+   "phrase": "c8p3s10",
+   "mot": "abonne-toi",
+   "mot_at": 120.664,
+   "paul": {
+    "x": 170,
+    "s": 1.6,
+    "at": 118.667,
+    "expr": [
+     {
+      "at": 118.667,
+      "v": "content"
+     }
+    ],
+    "pose": [
+     {
+      "at": 120.664,
+      "v": "montre"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 118.367,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 118.417,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 2.989999999999995
+    }
+   ]
+  }
+ ],
+ "abonne": {
+  "every": 300,
+  "dur": 4,
+  "offset": 757.533,
+  "video_total": 880.0
+ }
+}

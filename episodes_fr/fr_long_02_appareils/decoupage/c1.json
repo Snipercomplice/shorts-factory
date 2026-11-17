@@ -1,0 +1,767 @@
+{
+ "note": "généré par decoupage.py (ne pas éditer à la main)",
+ "day": false,
+ "nouveaute": "le logement en coupe, voyants allumés dans le noir : fil rouge de la vidéo",
+ "options": {
+  "overlays": []
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "appart",
+   "phrase": "c1p1s1",
+   "lights_off_at": 0.967,
+   "leds": 2.333,
+   "night": 1,
+   "cam": [
+    {
+     "at": 0,
+     "x": 560,
+     "y": 700,
+     "s": 1.7
+    },
+    {
+     "at": 0.05,
+     "x": 620,
+     "y": 690,
+     "s": 1.9,
+     "dur": 5.36
+    }
+   ]
+  },
+  {
+   "at": 5.15,
+   "scene": "appart",
+   "phrase": "c1p1s2",
+   "lights": false,
+   "leds": true,
+   "night": 1,
+   "cam": [
+    {
+     "at": 5.1,
+     "x": 960,
+     "y": 655,
+     "s": 1.45
+    },
+    {
+     "at": 5.1499999999999995,
+     "x": 960,
+     "y": 655,
+     "s": 1.3,
+     "dur": 3.66
+    }
+   ]
+  },
+  {
+   "at": 8.55,
+   "scene": "appart",
+   "phrase": "c1p1s3",
+   "lights": false,
+   "leds": true,
+   "focus": [
+    {
+     "id": "box",
+     "at": 8.8,
+     "out": 9.801
+    },
+    {
+     "id": "tele",
+     "at": 9.801,
+     "out": 10.802
+    },
+    {
+     "id": "four",
+     "at": 10.802
+    }
+   ],
+   "cam": [
+    {
+     "at": 8.5,
+     "x": 560,
+     "y": 720,
+     "s": 2.2
+    },
+    {
+     "at": 8.55,
+     "x": 980,
+     "y": 660,
+     "s": 2.0,
+     "dur": 3.629999999999999
+    }
+   ]
+  },
+  {
+   "at": 12.62,
+   "scene": "appart",
+   "phrase": "c1p1s4",
+   "lights": false,
+   "leds": true,
+   "tags": [
+    {
+     "id": "box",
+     "at": 14.201,
+     "text": "18 €"
+    },
+    {
+     "id": "tele",
+     "at": 14.501,
+     "text": "30 €"
+    },
+    {
+     "id": "four",
+     "at": 14.801,
+     "text": "27 €"
+    },
+    {
+     "id": "frigo",
+     "at": 15.2,
+     "text": "65 €"
+    },
+    {
+     "id": "lave_linge",
+     "at": 15.5,
+     "text": "?"
+    }
+   ],
+   "cam": [
+    {
+     "at": 12.57,
+     "x": 960,
+     "y": 655,
+     "s": 1.3
+    },
+    {
+     "at": 12.620000000000001,
+     "x": 960,
+     "y": 650,
+     "s": 1.36,
+     "dur": 5.32
+    }
+   ]
+  },
+  {
+   "at": 17.68,
+   "scene": "reaction",
+   "phrase": "c1p1s5",
+   "mot": "combien ?",
+   "mot_at": 19.597,
+   "paul": {
+    "x": 170,
+    "s": 1.6,
+    "at": 18.03,
+    "expr": [
+     {
+      "at": 18.03,
+      "v": "malin"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 17.63,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 17.68,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 4.66
+    }
+   ]
+  },
+  {
+   "at": 22.08,
+   "scene": "pictos",
+   "phrase": "c1p1s6",
+   "title": "Bonjour à tous",
+   "title_at": 22.33,
+   "items": [
+    {
+     "icon": "maison",
+     "at": 22.33,
+     "s": 1.6
+    }
+   ],
+   "paul": {
+    "x": 1560,
+    "s": 1.1,
+    "at": 22.33,
+    "flip": true,
+    "expr": [
+     {
+      "at": 22.33,
+      "v": "content"
+     }
+    ],
+    "pose": [
+     {
+      "at": 22.33,
+      "v": "montre"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 22.03,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 22.080000000000002,
+     "x": 960,
+     "y": 540,
+     "s": 1.04,
+     "dur": 3.3299999999999983
+    }
+   ]
+  },
+  {
+   "at": 25.75,
+   "scene": "reaction",
+   "phrase": "c1p2s1",
+   "mot": "petit test",
+   "mot_at": 26.999,
+   "paul": {
+    "x": 170,
+    "s": 1.6,
+    "at": 26.0,
+    "expr": [
+     {
+      "at": 26.0,
+      "v": "malin"
+     }
+    ],
+    "pose": [
+     {
+      "at": 26.999,
+      "v": "montre"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 25.7,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 25.75,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 2.990000000000002
+    }
+   ]
+  },
+  {
+   "at": 28.48,
+   "scene": "appart",
+   "phrase": "c1p2s2",
+   "night": 0,
+   "leds": true,
+   "count": [
+    {
+     "id": "tele",
+     "at": 30.063
+    },
+    {
+     "id": "box",
+     "at": 30.563
+    },
+    {
+     "id": "console",
+     "at": 31.73
+    },
+    {
+     "id": "lampe",
+     "at": 32.23
+    },
+    {
+     "id": "chargeur",
+     "at": 32.73
+    },
+    {
+     "id": "four",
+     "at": 33.33
+    },
+    {
+     "id": "frigo",
+     "at": 33.83
+    }
+   ],
+   "paul": {
+    "x": 150,
+    "s": 1.0,
+    "at": 28.73,
+    "expr": [
+     {
+      "at": 28.73,
+      "v": "neutre"
+     }
+    ],
+    "pose": [
+     {
+      "at": 30.063,
+      "v": "montre"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 28.43,
+     "x": 560,
+     "y": 700,
+     "s": 1.6
+    },
+    {
+     "at": 28.48,
+     "x": 1200,
+     "y": 700,
+     "s": 1.6,
+     "dur": 4.959999999999997
+    }
+   ]
+  },
+  {
+   "at": 33.88,
+   "scene": "pictos",
+   "phrase": "c1p2s3",
+   "items": [
+    {
+     "icon": "chargeur",
+     "at": 34.13,
+     "label": "chargeurs"
+    },
+    {
+     "icon": "lampe",
+     "at": 35.465,
+     "label": "lampe de chevet"
+    },
+    {
+     "icon": "reveil",
+     "at": 36.8,
+     "label": "radio-réveil"
+    },
+    {
+     "icon": "brosse",
+     "at": 37.468,
+     "label": "brosse à dents"
+    }
+   ],
+   "cam": [
+    {
+     "at": 33.83,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 33.879999999999995,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 6.0
+    }
+   ]
+  },
+  {
+   "at": 39.67,
+   "scene": "citation",
+   "phrase": "c1p2s4",
+   "source": "ADEME, guide « Réduire sa facture d'électricité »",
+   "quote": "Les Français pensent posséder une trentaine d'appareils électriques.",
+   "sub": "enquête citée par l'agence, éd. déc. 2024",
+   "icon": "silhouettes",
+   "cam": [
+    {
+     "at": 39.57,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 39.62,
+     "x": 940,
+     "y": 560,
+     "s": 1.05,
+     "dur": 5.990000000000002
+    }
+   ]
+  },
+  {
+   "at": 45.35,
+   "scene": "appart",
+   "phrase": "c1p2s5",
+   "night": 0,
+   "leds": true,
+   "many_at": 46.267,
+   "label": {
+    "text": "PRÈS DE CENT",
+    "at": 47.269,
+    "x": 960,
+    "y": 330
+   },
+   "paul": {
+    "x": 150,
+    "s": 1.0,
+    "at": 45.6,
+    "expr": [
+     {
+      "at": 47.269,
+      "v": "surpris"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 45.3,
+     "x": 960,
+     "y": 655,
+     "s": 1.5
+    },
+    {
+     "at": 45.349999999999994,
+     "x": 960,
+     "y": 655,
+     "s": 1.3,
+     "dur": 3.3300000000000054
+    }
+   ]
+  },
+  {
+   "at": 48.42,
+   "scene": "appart",
+   "phrase": "c1p2s6",
+   "night": 0,
+   "leds": true,
+   "many_at": 0,
+   "dim_at": 49.27,
+   "paul": {
+    "x": 150,
+    "s": 1.0,
+    "expr": [
+     {
+      "at": 51.002,
+      "v": "inquiet"
+     }
+    ],
+    "pose": [
+     {
+      "at": 51.002,
+      "v": "tete"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 48.37,
+     "x": 960,
+     "y": 655,
+     "s": 1.3
+    },
+    {
+     "at": 48.419999999999995,
+     "x": 960,
+     "y": 650,
+     "s": 1.35,
+     "dur": 4.990000000000002
+    }
+   ]
+  },
+  {
+   "at": 53.75,
+   "scene": "classement",
+   "phrase": "c1p3s1",
+   "items": [
+    {
+     "icon": "question",
+     "label": "",
+     "at": 54.0
+    },
+    {
+     "icon": "question",
+     "label": "",
+     "at": 54.0
+    },
+    {
+     "icon": "question",
+     "label": "",
+     "at": 54.0
+    },
+    {
+     "icon": "question",
+     "label": "",
+     "at": 54.0
+    },
+    {
+     "icon": "question",
+     "label": "",
+     "at": 54.0
+    },
+    {
+     "icon": "question",
+     "label": "",
+     "at": 54.0
+    },
+    {
+     "icon": "question",
+     "label": "",
+     "at": 54.0
+    }
+   ],
+   "max": 70,
+   "drape": {
+    "at": 54.0,
+    "label": "ballon d'eau chaude",
+    "icon": "ballon",
+    "euros": 250
+   },
+   "title": "Du moins cher au plus cher",
+   "cam": [
+    {
+     "at": 53.7,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 53.75,
+     "x": 960,
+     "y": 540,
+     "s": 1.03,
+     "dur": 5.329999999999998
+    }
+   ]
+  },
+  {
+   "at": 58.82,
+   "scene": "appart",
+   "phrase": "c1p3s2",
+   "night": 0.4,
+   "leds": true,
+   "focus": [
+    {
+     "id": "placard",
+     "at": 62.068
+    }
+   ],
+   "paul": {
+    "x": 150,
+    "s": 1.0,
+    "at": 59.07,
+    "expr": [
+     {
+      "at": 60.403,
+      "v": "malin"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 58.77,
+     "x": 1300,
+     "y": 680,
+     "s": 1.6
+    },
+    {
+     "at": 58.82,
+     "x": 1525,
+     "y": 670,
+     "s": 2.3,
+     "dur": 5.289999999999999
+    }
+   ]
+  },
+  {
+   "at": 64.55,
+   "scene": "pictos",
+   "phrase": "c1p3s3",
+   "title": "Les mesures de l'ADEME",
+   "items": [
+    {
+     "icon": "batiment",
+     "at": 67.801,
+     "label": "l'agence"
+    },
+    {
+     "icon": "wattmetre",
+     "at": 70.802,
+     "label": "chaque appareil"
+    },
+    {
+     "icon": "maison",
+     "at": 72.47,
+     "label": "chez des Français"
+    }
+   ],
+   "cam": [
+    {
+     "at": 64.5,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 64.55,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 9.329999999999998
+    }
+   ]
+  },
+  {
+   "at": 69.085,
+   "scene": "pictos",
+   "phrase": "c1p3s3",
+   "title": "Les mesures de l'ADEME",
+   "items": [
+    {
+     "icon": "batiment",
+     "at": 67.801,
+     "label": "l'agence"
+    },
+    {
+     "icon": "wattmetre",
+     "at": 70.802,
+     "label": "chaque appareil"
+    },
+    {
+     "icon": "maison",
+     "at": 72.47,
+     "label": "chez des Français"
+    }
+   ],
+   "from_at": 64.55,
+   "cam": [
+    {
+     "at": 69.085,
+     "x": 930,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 69.13499999999999,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.54
+    }
+   ]
+  },
+  {
+   "at": 73.62,
+   "scene": "pictos",
+   "phrase": "c1p3s4",
+   "items": [
+    {
+     "icon": "eclair",
+     "at": 73.87,
+     "label": "kilowattheures"
+    },
+    {
+     "icon": "euro",
+     "at": 74.87,
+     "label": "en euros"
+    },
+    {
+     "icon": "facture",
+     "at": 76.203,
+     "label": "prix de 2026"
+    }
+   ],
+   "cam": [
+    {
+     "at": 73.57,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 73.61999999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.660000000000011
+    }
+   ]
+  },
+  {
+   "at": 78.02,
+   "scene": "pictos",
+   "phrase": "c1p3s5",
+   "items": [
+    {
+     "icon": "radiateur_elec",
+     "at": 78.27,
+     "label": "le chauffage"
+    },
+    {
+     "icon": "horloge",
+     "at": 78.936,
+     "label": "plus tard"
+    },
+    {
+     "icon": "maison",
+     "at": 80.933,
+     "label": "une installation"
+    }
+   ],
+   "cam": [
+    {
+     "at": 77.97,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 78.02,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.320000000000007
+    }
+   ]
+  },
+  {
+   "at": 83.08,
+   "scene": "appart",
+   "phrase": "c1p3s6",
+   "night": 1,
+   "lights": false,
+   "leds": true,
+   "focus": [
+    {
+     "id": "tele",
+     "at": 85.667
+    }
+   ],
+   "cam": [
+    {
+     "at": 83.03,
+     "x": 560,
+     "y": 720,
+     "s": 1.4
+    },
+    {
+     "at": 83.08,
+     "x": 560,
+     "y": 740,
+     "s": 2.4,
+     "dur": 4.299999999999997
+    }
+   ]
+  }
+ ],
+ "abonne": {
+  "every": 300,
+  "dur": 4,
+  "offset": 0.0,
+  "video_total": 880.0
+ }
+}

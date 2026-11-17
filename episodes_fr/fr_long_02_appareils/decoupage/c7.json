@@ -1,0 +1,720 @@
+{
+ "note": "généré par decoupage.py (ne pas éditer à la main)",
+ "day": false,
+ "nouveaute": "la maison d'hiver dont la fuite rétrécit d'un degré",
+ "options": {
+  "overlays": []
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "hiver",
+   "phrase": "c7p1s1",
+   "temp": [
+    {
+     "at": 0,
+     "v": 20
+    }
+   ],
+   "fuite_at": 99999,
+   "cam": [
+    {
+     "at": 1.5,
+     "x": 960,
+     "y": 560,
+     "s": 1.15
+    },
+    {
+     "at": 1.55,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 6.33
+    }
+   ]
+  },
+  {
+   "at": 7.62,
+   "scene": "pictos",
+   "phrase": "c7p1s2",
+   "items": [
+    {
+     "icon": "radiateur_elec",
+     "at": 7.87,
+     "label": "électrique"
+    },
+    {
+     "icon": "chaudiere",
+     "at": 9.202,
+     "label": "chaudière"
+    },
+    {
+     "icon": "poele",
+     "at": 9.702,
+     "label": "poêle"
+    }
+   ],
+   "cam": [
+    {
+     "at": 7.57,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 7.62,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 3.99
+    }
+   ]
+  },
+  {
+   "at": 11.35,
+   "scene": "pictos",
+   "phrase": "c7p1s3",
+   "items": [
+    {
+     "icon": "radiateur_elec",
+     "at": 11.6,
+     "s": 1.6
+    },
+    {
+     "icon": "question",
+     "at": 13.114,
+     "label": "combien ?"
+    }
+   ],
+   "cam": [
+    {
+     "at": 11.3,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 11.350000000000001,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 3.9899999999999984
+    }
+   ]
+  },
+  {
+   "at": 15.08,
+   "scene": "chiffre",
+   "phrase": "c7p1s4",
+   "value": "860 €",
+   "label": "par an, maison chauffée à l'électricité",
+   "bar": 1.0,
+   "fill_at": 18.331,
+   "cam": [
+    {
+     "at": 15.03,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 15.08,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 10.33
+    }
+   ]
+  },
+  {
+   "at": 20.415,
+   "scene": "chiffre",
+   "phrase": "c7p1s4",
+   "value": "860 €",
+   "label": "par an, maison chauffée à l'électricité",
+   "bar": 1.0,
+   "fill_at": 18.331,
+   "from_at": 15.08,
+   "cam": [
+    {
+     "at": 20.415,
+     "x": 930,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 20.465,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.33
+    }
+   ]
+  },
+  {
+   "at": 25.75,
+   "scene": "hiver",
+   "phrase": "c7p2s1",
+   "temp": [
+    {
+     "at": 0,
+     "v": 20
+    },
+    {
+     "at": 28.52,
+     "v": 19,
+     "dur": 1
+    }
+   ],
+   "fuite_at": 99999,
+   "paul": {
+    "x": 170,
+    "s": 1.0,
+    "at": 26.0,
+    "expr": [
+     {
+      "at": 29.78,
+      "v": "content"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 25.7,
+     "x": 1500,
+     "y": 420,
+     "s": 1.3
+    },
+    {
+     "at": 25.75,
+     "x": 1300,
+     "y": 480,
+     "s": 1.1,
+     "dur": 6.330000000000002
+    }
+   ]
+  },
+  {
+   "at": 31.82,
+   "scene": "balance",
+   "phrase": "c7p2s2",
+   "left": [
+    {
+     "icon": "thermostat",
+     "at": 33.402
+    }
+   ],
+   "right": [
+    {
+     "icon": "frigo",
+     "at": 35.733
+    }
+   ],
+   "tilt": [
+    {
+     "at": 0,
+     "v": -0.5
+    },
+    {
+     "at": 35.733,
+     "v": 0.05,
+     "dur": 1
+    }
+   ],
+   "left_label": {
+    "text": "1 degré",
+    "at": 33.902
+   },
+   "right_label": {
+    "text": "un frigo",
+    "at": 36.233
+   },
+   "cam": [
+    {
+     "at": 31.77,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 31.82,
+     "x": 960,
+     "y": 560,
+     "s": 1.04,
+     "dur": 8.320000000000004
+    }
+   ]
+  },
+  {
+   "at": 35.85,
+   "scene": "balance",
+   "phrase": "c7p2s2",
+   "left": [
+    {
+     "icon": "thermostat",
+     "at": 33.402
+    }
+   ],
+   "right": [
+    {
+     "icon": "frigo",
+     "at": 35.733
+    }
+   ],
+   "tilt": [
+    {
+     "at": 0,
+     "v": -0.5
+    },
+    {
+     "at": 35.733,
+     "v": 0.05,
+     "dur": 1
+    }
+   ],
+   "left_label": {
+    "text": "1 degré",
+    "at": 33.902
+   },
+   "right_label": {
+    "text": "un frigo",
+    "at": 36.233
+   },
+   "from_at": 31.82,
+   "cam": [
+    {
+     "at": 35.85,
+     "x": 900,
+     "y": 560,
+     "s": 1.186
+    },
+    {
+     "at": 35.9,
+     "x": 936.0,
+     "y": 560,
+     "s": 1.222,
+     "dur": 4.03
+    }
+   ]
+  },
+  {
+   "at": 39.88,
+   "scene": "hiver",
+   "phrase": "c7p2s3",
+   "temp": [
+    {
+     "at": 0,
+     "v": 20
+    }
+   ],
+   "fuite_at": 40.797,
+   "cam": [
+    {
+     "at": 39.83,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 39.879999999999995,
+     "x": 960,
+     "y": 540,
+     "s": 1.04,
+     "dur": 7.660000000000004
+    }
+   ]
+  },
+  {
+   "at": 47.28,
+   "scene": "hiver",
+   "phrase": "c7p2s4",
+   "temp": [
+    {
+     "at": 0,
+     "v": 20
+    },
+    {
+     "at": 47.53,
+     "v": 19,
+     "dur": 1
+    },
+    {
+     "at": 48.531,
+     "v": 15,
+     "dur": 1.5
+    },
+    {
+     "at": 51.201,
+     "v": 19,
+     "dur": 1
+    }
+   ],
+   "fuite_at": 0,
+   "cam": [
+    {
+     "at": 47.23,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 47.279999999999994,
+     "x": 960,
+     "y": 540,
+     "s": 1.04,
+     "dur": 6.0
+    }
+   ]
+  },
+  {
+   "at": 53.02,
+   "scene": "hiver",
+   "phrase": "c7p2s5",
+   "temp": [
+    {
+     "at": 0,
+     "v": 19
+    }
+   ],
+   "fuite_at": 0,
+   "humide_at": 57.935,
+   "courant_at": 60.6,
+   "paul": {
+    "x": 170,
+    "s": 1.0,
+    "at": 53.27,
+    "expr": [
+     {
+      "at": 53.27,
+      "v": "inquiet"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 52.97,
+     "x": 800,
+     "y": 560,
+     "s": 1.4
+    },
+    {
+     "at": 53.019999999999996,
+     "x": 800,
+     "y": 600,
+     "s": 1.2,
+     "dur": 8.990000000000002
+    }
+   ]
+  },
+  {
+   "at": 57.385,
+   "scene": "hiver",
+   "phrase": "c7p2s5",
+   "temp": [
+    {
+     "at": 0,
+     "v": 19
+    }
+   ],
+   "fuite_at": 0,
+   "humide_at": 57.935,
+   "courant_at": 60.6,
+   "paul": {
+    "x": 170,
+    "s": 1.0,
+    "at": 53.27,
+    "expr": [
+     {
+      "at": 53.27,
+      "v": "inquiet"
+     }
+    ]
+   },
+   "from_at": 53.02,
+   "cam": [
+    {
+     "at": 57.385,
+     "x": 740,
+     "y": 600,
+     "s": 1.032
+    },
+    {
+     "at": 57.434999999999995,
+     "x": 776.0,
+     "y": 600,
+     "s": 1.063,
+     "dur": 4.36
+    }
+   ]
+  },
+  {
+   "at": 61.75,
+   "scene": "hiver",
+   "phrase": "c7p2s6",
+   "temp": [
+    {
+     "at": 0,
+     "v": 19
+    },
+    {
+     "at": 62.947,
+     "v": 23,
+     "dur": 1.2
+    }
+   ],
+   "fuite_at": 0,
+   "humide_at": 0,
+   "courant_at": 0,
+   "coins_at": 65.158,
+   "cam": [
+    {
+     "at": 61.7,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 61.75,
+     "x": 960,
+     "y": 540,
+     "s": 1.04,
+     "dur": 6.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 68.75,
+   "scene": "pictos",
+   "phrase": "c7p3s1",
+   "title": "Le geste du jour",
+   "title_at": 69.0,
+   "items": [
+    {
+     "icon": "thermostat",
+     "at": 71.0,
+     "label": "un degré de moins"
+    },
+    {
+     "icon": "lune",
+     "at": 73.0,
+     "label": "la nuit, dans les chambres"
+    }
+   ],
+   "cam": [
+    {
+     "at": 68.7,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 68.75,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 6.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 75.15,
+   "scene": "hiver",
+   "phrase": "c7p3s2",
+   "temp": [
+    {
+     "at": 0,
+     "v": 19
+    }
+   ],
+   "fuite_at": 0,
+   "volets_at": 76.4,
+   "cam": [
+    {
+     "at": 75.1,
+     "x": 960,
+     "y": 520,
+     "s": 1.15
+    },
+    {
+     "at": 75.14999999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.0,
+     "dur": 8.330000000000013
+    }
+   ]
+  },
+  {
+   "at": 79.185,
+   "scene": "hiver",
+   "phrase": "c7p3s2",
+   "temp": [
+    {
+     "at": 0,
+     "v": 19
+    }
+   ],
+   "fuite_at": 0,
+   "volets_at": 76.4,
+   "from_at": 75.15,
+   "cam": [
+    {
+     "at": 79.185,
+     "x": 900,
+     "y": 540,
+     "s": 1.14
+    },
+    {
+     "at": 79.235,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.174,
+     "dur": 4.03
+    }
+   ]
+  },
+  {
+   "at": 83.22,
+   "scene": "pictos",
+   "phrase": "c7p3s3",
+   "items": [
+    {
+     "icon": "radiateur",
+     "at": 83.47,
+     "label": "vieux convecteur"
+    },
+    {
+     "icon": "thermometre",
+     "at": 84.803,
+     "label": "l'air monte"
+    },
+    {
+     "icon": "radiateur_elec",
+     "at": 87.803,
+     "label": "plus régulier",
+     "check_at": 88.603
+    }
+   ],
+   "cam": [
+    {
+     "at": 83.17,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 83.22,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 7.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 90.62,
+   "scene": "pictos",
+   "phrase": "c7p3s4",
+   "items": [
+    {
+     "icon": "document",
+     "at": 90.87,
+     "label": "le guide"
+    },
+    {
+     "icon": "radiateur_elec",
+     "at": 92.702,
+     "label": "chauffage"
+    },
+    {
+     "icon": "question",
+     "at": 94.867,
+     "label": "un autre poste"
+    }
+   ],
+   "paul": {
+    "x": 1720,
+    "s": 0.9,
+    "at": 96.532,
+    "flip": true,
+    "expr": [
+     {
+      "at": 96.532,
+      "v": "malin"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 90.57,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 90.61999999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 8.320000000000007
+    }
+   ]
+  },
+  {
+   "at": 94.577,
+   "scene": "pictos",
+   "phrase": "c7p3s4",
+   "items": [
+    {
+     "icon": "document",
+     "at": 90.87,
+     "label": "le guide"
+    },
+    {
+     "icon": "radiateur_elec",
+     "at": 92.702,
+     "label": "chauffage"
+    },
+    {
+     "icon": "question",
+     "at": 94.867,
+     "label": "un autre poste"
+    }
+   ],
+   "paul": {
+    "x": 1720,
+    "s": 0.9,
+    "at": 96.532,
+    "flip": true,
+    "expr": [
+     {
+      "at": 96.532,
+      "v": "malin"
+     }
+    ]
+   },
+   "from_at": 90.62,
+   "cam": [
+    {
+     "at": 94.577,
+     "x": 930,
+     "y": 540,
+     "s": 1.05
+    },
+    {
+     "at": 94.627,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.05,
+     "dur": 3.96
+    }
+   ]
+  }
+ ],
+ "abonne": {
+  "every": 300,
+  "dur": 4,
+  "offset": 659.0,
+  "video_total": 880.0
+ }
+}

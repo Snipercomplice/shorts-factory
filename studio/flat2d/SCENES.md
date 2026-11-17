@@ -449,6 +449,25 @@ Palette : `theme.fr_palette` = `papier` (défaut), `nuit`, `plan`. Paramètres c
 - Rappel « abonne-toi » : clé `abonne` en tête du découpage, `{every: 300, dur: 4, offset: <début du chapitre>, video_total}` ;
   pastille en bas à droite toutes les 5 min de la vidéo entière (h, 2/11).
 
+### §4 quinquies · Scènes de l'ép. 2 FR « appareils de la maison » (`studio/runtime/elements/flat2d_fr_appareils.js`, 17/11)
+Même style papier, mêmes coordonnées 1920 × 1080, clé `paul` acceptée partout. Le fichier ajoute aussi ~45 pictogrammes au
+catalogue `ICON` (utilisables dans `pictos`) : tele, box, multiprise, chargeur, lampe, reveil, brosse, ampoule, four, plaques,
+casserole, couvercle, frigo, congelateur, lave_linge, lave_vaisselle, seche_linge, ballon, mitigeur, douche, mousseur, euro,
+pieces, billet, facture, console, manette, decodeur, imprimante, enceinte, barre_son, expresso, prise_prog, ruban_led,
+thermostat, volet, piscine, aquarium, etendoir, wattmetre, ordinateur, telephone_fixe, magasin, housse, savon, valise,
+batiment, balance, radiateur_elec, lune_soleil, verre, drap, commentaire.
+- `appart` : le logement du fil rouge en coupe (salon, cuisine, buanderie, placard fermé du ballon) ; voyants de veille la
+  nuit, `focus` (halo), `tags` (ticket de prix), `heat`, `count`, `placard_open_at`, `off_at` (multiprise), `many_at`.
+  Plan large : caméra (960, 655, 1.3).
+- `classement` : la liste du plus cher (haut, n° 1 sous un drap rouge, `drape.reveal_at`) au moins cher, barres en €/an.
+- `balance` : deux plateaux, empilements `left`/`right`, `tilt`, étiquettes ; sert aussi à « X sur une balance ; pièces ».
+- `regle` : carton « RÈGLE N° 1/2 » (`flip_at` retourné, `blur`/`unblur_at` annoncé puis dit).
+- `veille` (télé en coupe, parties éveillées), `frigo` (chaleur qui sort par la grille, mur, givre, moteur), `machine`
+  (lave-linge : résistance selon la température, barres tambour/chaleur, essorage), `ballon` (eau chaude, fuites, housse,
+  tirage), `casserole` (couvercle, vapeur, jauge), `hiver` (fuite de chaleur selon l'écart, thermostat, volets), `ecran`
+  (diagonale × 2 = surface × 4), `mitigeur` (manette, tuyau jusqu'au ballon), `courbe` (pic du four contre ligne de la box).
+Paramètres complets : `schema.json` (`reperes` donne les coordonnées utiles de chaque scène).
+
 ### Indicateurs (au-dessus de tous les plans)
 - `watch` : `at`, `out`, `hide [[at, out]…]`, `keys [{at, x, y, s}]`, `runs [{at, from, to, dur, label, q, ok, color, ease}]`.
 - `brake` : `at`, `out`, `hide`, `keys`, `press` keys, `lift_at [t…]`, `lift_dur`, `buzz_at`, `label [{at, text}]`.

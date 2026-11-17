@@ -1,0 +1,646 @@
+{
+ "note": "généré par decoupage.py (ne pas éditer à la main)",
+ "day": false,
+ "nouveaute": "l'écran découpé en carreaux : diagonale × 2, surface × 4",
+ "options": {
+  "overlays": []
+ },
+ "plans": [
+  {
+   "at": 0,
+   "scene": "appart",
+   "phrase": "c4p1s1",
+   "night": 0.7,
+   "tv_on": true,
+   "focus": [
+    {
+     "id": "tele",
+     "at": 2.297
+    }
+   ],
+   "cam": [
+    {
+     "at": 1.497,
+     "x": 560,
+     "y": 700,
+     "s": 1.6
+    },
+    {
+     "at": 1.5470000000000002,
+     "x": 500,
+     "y": 690,
+     "s": 2.1,
+     "dur": 4.66
+    }
+   ]
+  },
+  {
+   "at": 5.947,
+   "scene": "appart",
+   "phrase": "c4p1s2",
+   "night": 0.9,
+   "tv_on": true,
+   "lights": false,
+   "paul": {
+    "x": 150,
+    "s": 1.0,
+    "at": 9.201,
+    "expr": [
+     {
+      "at": 9.201,
+      "v": "neutre"
+     }
+    ],
+    "bulle": [
+     {
+      "at": 9.201,
+      "text": "zzz…"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 5.897,
+     "x": 620,
+     "y": 720,
+     "s": 1.8
+    },
+    {
+     "at": 5.947,
+     "x": 620,
+     "y": 720,
+     "s": 1.6,
+     "dur": 6.0
+    }
+   ]
+  },
+  {
+   "at": 11.687,
+   "scene": "classement",
+   "phrase": "c4p1s3",
+   "items": [
+    {
+     "icon": "question",
+     "label": "",
+     "at": 11.937
+    },
+    {
+     "icon": "question",
+     "label": "",
+     "at": 11.937
+    },
+    {
+     "icon": "question",
+     "label": "",
+     "at": 11.937
+    },
+    {
+     "icon": "question",
+     "label": "",
+     "at": 11.937
+    },
+    {
+     "icon": "lave_vaisselle",
+     "label": "lave-vaisselle",
+     "euros": 28,
+     "at": 11.937
+    },
+    {
+     "icon": "four",
+     "label": "four",
+     "euros": 27,
+     "at": 11.937
+    },
+    {
+     "icon": "box",
+     "label": "box internet",
+     "euros": 18,
+     "at": 11.937
+    }
+   ],
+   "max": 70,
+   "drape": {
+    "at": 11.937,
+    "label": "ballon d'eau chaude",
+    "icon": "ballon",
+    "euros": 250
+   },
+   "pulse": [
+    {
+     "i": 0,
+     "at": 14.268
+    }
+   ],
+   "paul": {
+    "x": 1760,
+    "s": 0.8,
+    "at": 16.599,
+    "flip": true,
+    "expr": [
+     {
+      "at": 16.599,
+      "v": "malin"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 11.637,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 11.687000000000001,
+     "x": 960,
+     "y": 540,
+     "s": 1.03,
+     "dur": 7.32
+    }
+   ]
+  },
+  {
+   "at": 19.347,
+   "scene": "balance",
+   "phrase": "c4p2s1",
+   "left": [
+    {
+     "icon": "tele",
+     "at": 20.265
+    }
+   ],
+   "right": [
+    {
+     "icon": "pieces",
+     "at": 21.934
+    }
+   ],
+   "tilt": [
+    {
+     "at": 0,
+     "v": -0.6
+    },
+    {
+     "at": 21.934,
+     "v": 0.1,
+     "dur": 1
+    }
+   ],
+   "right_label": {
+    "text": "≈ 30 € / an",
+    "at": 22.934
+   },
+   "cam": [
+    {
+     "at": 19.297,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 19.347,
+     "x": 960,
+     "y": 560,
+     "s": 1.04,
+     "dur": 5.0
+    }
+   ]
+  },
+  {
+   "at": 24.087,
+   "scene": "classement",
+   "phrase": "c4p2s2",
+   "items": [
+    {
+     "icon": "tele",
+     "label": "télé",
+     "euros": 30,
+     "at": 24.337
+    },
+    {
+     "icon": "box",
+     "label": "box",
+     "euros": 18,
+     "at": 25.336
+    }
+   ],
+   "max": 40,
+   "title": "Plus que la box",
+   "title_at": 24.637,
+   "cam": [
+    {
+     "at": 24.037,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 24.087,
+     "x": 960,
+     "y": 540,
+     "s": 1.03,
+     "dur": 8.32
+    }
+   ]
+  },
+  {
+   "at": 28.117,
+   "scene": "classement",
+   "phrase": "c4p2s2",
+   "items": [
+    {
+     "icon": "tele",
+     "label": "télé",
+     "euros": 30,
+     "at": 24.337
+    },
+    {
+     "icon": "box",
+     "label": "box",
+     "euros": 18,
+     "at": 25.336
+    }
+   ],
+   "max": 40,
+   "title": "Plus que la box",
+   "title_at": 24.637,
+   "from_at": 24.087,
+   "cam": [
+    {
+     "at": 28.117,
+     "x": 900,
+     "y": 540,
+     "s": 1.174
+    },
+    {
+     "at": 28.167,
+     "x": 936.0,
+     "y": 540,
+     "s": 1.209,
+     "dur": 4.03
+    }
+   ]
+  },
+  {
+   "at": 32.147,
+   "scene": "pictos",
+   "phrase": "c4p2s3",
+   "items": [
+    {
+     "icon": "tele",
+     "at": 32.397,
+     "label": "petite",
+     "s": 0.9
+    },
+    {
+     "icon": "tele",
+     "at": 34.73,
+     "label": "immense",
+     "s": 2.0
+    }
+   ],
+   "paul": {
+    "x": 1680,
+    "s": 0.9,
+    "at": 32.397,
+    "flip": true,
+    "expr": [
+     {
+      "at": 34.73,
+      "v": "surpris"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 32.097,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 32.147,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 4.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 36.547,
+   "scene": "balance",
+   "phrase": "c4p2s4",
+   "left": [
+    {
+     "icon": "tele",
+     "at": 38.985,
+     "s": 1.4
+    }
+   ],
+   "right": [
+    {
+     "icon": "tele",
+     "at": 40.235
+    },
+    {
+     "icon": "tele",
+     "at": 40.535
+    },
+    {
+     "icon": "tele",
+     "at": 40.835
+    },
+    {
+     "icon": "tele",
+     "at": 41.135
+    }
+   ],
+   "tilt": [
+    {
+     "at": 0,
+     "v": -0.7
+    },
+    {
+     "at": 41.235,
+     "v": 0,
+     "dur": 1
+    }
+   ],
+   "cam": [
+    {
+     "at": 36.497,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 36.547,
+     "x": 960,
+     "y": 560,
+     "s": 1.04,
+     "dur": 5.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 42.547,
+   "scene": "ecran",
+   "phrase": "c4p3s1",
+   "big_at": 44.326,
+   "cam": [
+    {
+     "at": 42.497,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 42.547,
+     "x": 960,
+     "y": 520,
+     "s": 1.04,
+     "dur": 4.329999999999998
+    }
+   ]
+  },
+  {
+   "at": 46.617,
+   "scene": "ecran",
+   "phrase": "c4p3s2",
+   "big_at": 0,
+   "diag_at": 46.867,
+   "w_at": 48.534,
+   "h_at": 50.2,
+   "cam": [
+    {
+     "at": 46.567,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 46.617,
+     "x": 960,
+     "y": 520,
+     "s": 1.03,
+     "dur": 5.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 52.017,
+   "scene": "ecran",
+   "phrase": "c4p3s3",
+   "big_at": 0,
+   "grid_at": 53.402,
+   "fill_at": 54.002,
+   "cam": [
+    {
+     "at": 51.967,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 52.016999999999996,
+     "x": 960,
+     "y": 520,
+     "s": 1.04,
+     "dur": 3.3299999999999983
+    }
+   ]
+  },
+  {
+   "at": 55.087,
+   "scene": "ecran",
+   "phrase": "c4p3s4",
+   "big_at": 0,
+   "grid_at": 0,
+   "fill_at": 55.337,
+   "cam": [
+    {
+     "at": 55.037,
+     "x": 960,
+     "y": 470,
+     "s": 1.15
+    },
+    {
+     "at": 55.086999999999996,
+     "x": 960,
+     "y": 500,
+     "s": 1.05,
+     "dur": 5.990000000000002
+    }
+   ]
+  },
+  {
+   "at": 60.817,
+   "scene": "pictos",
+   "phrase": "c4p3s5",
+   "items": [
+    {
+     "icon": "tele",
+     "at": 61.067,
+     "label": "en double"
+    },
+    {
+     "icon": "ordinateur",
+     "at": 62.899
+    },
+    {
+     "icon": "tele",
+     "at": 65.398,
+     "label": "voire en triple"
+    },
+    {
+     "icon": "ordinateur",
+     "at": 65.798
+    }
+   ],
+   "cam": [
+    {
+     "at": 60.767,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 60.817,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 5.990000000000002
+    }
+   ]
+  },
+  {
+   "at": 67.147,
+   "scene": "appart",
+   "phrase": "c4p4s1",
+   "night": 0.9,
+   "tv_on": true,
+   "lights": false,
+   "cam": [
+    {
+     "at": 67.097,
+     "x": 500,
+     "y": 690,
+     "s": 2.4
+    },
+    {
+     "at": 67.14699999999999,
+     "x": 500,
+     "y": 690,
+     "s": 2.2,
+     "dur": 3.3300000000000125
+    }
+   ]
+  },
+  {
+   "at": 70.217,
+   "scene": "appart",
+   "phrase": "c4p4s2",
+   "night": 1,
+   "tv_on": true,
+   "lights": false,
+   "leds": true,
+   "off_at": 74.669,
+   "cam": [
+    {
+     "at": 70.167,
+     "x": 620,
+     "y": 720,
+     "s": 1.8
+    },
+    {
+     "at": 70.217,
+     "x": 560,
+     "y": 720,
+     "s": 2.0,
+     "dur": 6.329999999999998
+    }
+   ]
+  },
+  {
+   "at": 76.287,
+   "scene": "pictos",
+   "phrase": "c4p4s3",
+   "title": "Au moment d'en changer",
+   "title_at": 76.537,
+   "items": [
+    {
+     "icon": "magasin",
+     "at": 76.537
+    },
+    {
+     "icon": "tele",
+     "at": 78.202,
+     "label": "la taille",
+     "s": 1.6
+    },
+    {
+     "icon": "balance",
+     "at": 79.533,
+     "label": "pèse lourd"
+    }
+   ],
+   "cam": [
+    {
+     "at": 76.237,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 76.28699999999999,
+     "x": 960,
+     "y": 540,
+     "s": 1.05,
+     "dur": 6.320000000000007
+    }
+   ]
+  },
+  {
+   "at": 82.347,
+   "scene": "regle",
+   "phrase": "c4p4s4",
+   "cards": [
+    {
+     "n": 1,
+     "text": "Ce qui ne s'arrête jamais coûte cher",
+     "icon": "horloge",
+     "at": 82.597
+    },
+    {
+     "n": 2,
+     "text": "Ce qui coûte, c'est la chaleur",
+     "icon": "lave_linge",
+     "at": 82.997,
+     "blur": true
+    }
+   ],
+   "cam": [
+    {
+     "at": 82.297,
+     "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 82.347,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 7.659999999999997
+    }
+   ]
+  }
+ ],
+ "abonne": {
+  "every": 300,
+  "dur": 4,
+  "offset": 341.133,
+  "video_total": 880.0
+ }
+}
