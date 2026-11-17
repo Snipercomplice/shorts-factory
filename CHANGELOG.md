@@ -1,4 +1,5 @@
 # Historique
+- 17/11 · Recette : R1-R5 « animation pour adultes » appliqués sur décision de h (sujet que l'adulte se tromperait, début énigme ou gain, croyance « most people », geste dit par le narrateur et papa ponctuel, look où l'objet est le héros) ; Reel plaquettes (en_ep66) retenu, non publié, sujet à changer.
 - 17/11 · Diagnostic des débuts des Reels du 17/11 (critique de h : papa trop présent, sujet mal amené, look enfantin) et révision R1-R5 de la recette proposée, non appliquée : `recherche/2026-11-17_debuts_reels_adultes.md`.
 - 17/11 · Routine : analyste relancé (110 abonnés IG), `tools/etiquettes.py` ne plante plus sur un Reel sans texte parlé (muet), relevés H+24 écrits dans les fiches pare-brise, écrous, neige coincé, pédale dure ; delta R&D posté dans #121.
 - 17/11 · Texto à l'aveugle (en_ep63_textblind) publié IG 04:50Z / FB programmé 05:00Z ; durée ajoutée (vue_reels.py), fiche complétée.
