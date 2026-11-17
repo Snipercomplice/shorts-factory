@@ -46,11 +46,17 @@ reste sombre. Pourquoi : `../recherche/2026-11-17_debuts_reels_adultes.md`.
 - Empiler les couches : statistique + amende + « that's why » + relances + structure du catalogue.
 - Dépasser 80 mots ou 30 s ; ajouter un carton GUIDE dans la vidéo (la légende peut porter « comment GUIDE »).
 
-**Comment on saura.** Une seule variable : le sujet. Cinq Reels, un par jour au plus. On juge **à H+24, jamais avant** : à
-H+3 la clé morte avait 2,3 k vues, autant que nos flops, et 15,7 k à H+24. Verdict au H+24 du 5e : au moins 2 sur 5
-au-dessus de 10 k, on garde ; aucun, on revoit le sujet, puis la forme. Ce test est faible (à notre taux de base, 2 sur 5
-arrive par hasard environ 4 fois sur 10, 0 sur 5 environ 2 fois sur 10) : c'est un pari sur ce qui a déjà marché, pas
-une preuve.
+**Comment on saura (test d'ouverture, décision de h 17/11 13:11, remplace le verdict « 2 sur 5 > 10 k »).** Forme
+figée (R1-R5, six temps, son, look) ; **une seule variable : l'ouverture 0-4 s**, dans R2. Bras **É** = énigme (« There's
+a second brake. You touch it every day. ») ; bras **N** = enjeu sans faute prêtée (« Your brake pedal just hit the floor.
+You have 3 seconds. »). Dix Reels, cinq par bras, attribués par paires (dans chaque paire de Reels successifs, un É et un
+N, l'ordre tiré au sort avant l'écriture ; le bras est noté dans le pitch). Le frein de parking électrique, écrit avant
+la décision, sert de référence hors test. Mesures écrites d'avance : **abandon à 3 s à H+3** (critère principal) et
+**% regardé à H+24** ; en plus, partages à H+1, H+3 et H+24 pour savoir si les partages précoces annoncent la
+distribution de H+3 à H+72. Décision : un écart de moyenne d'**au moins 8 points** d'abandon à 3 s désigne la meilleure
+ouverture (écart-type ≈ 5,5 points entre nos Reels Canvas : 5 contre 5 rend un tel écart peu probable par hasard) ; en
+dessous, égalité, on garde les deux. Le sujet change forcément d'un Reel à l'autre : c'est le bruit du test. Vues : on
+juge à H+24, jamais avant (clé morte 2,3 k à H+3, 15,7 k à H+24) ; un Reel par jour proposé, deux au plus pendant le test.
 
 Gardé tel quel (règles hors écriture) : pitch accepté par h avant tout dessin (§ 5), pronostic de h avant publication,
 sources primaires, droits, feu vert écrit de h, un Reel par jour proposé (trois au plus).
@@ -80,6 +86,7 @@ et donné A7-A9.)
 Sujet : …                  Enjeu (corps / panne sur place / $) : …
 Le spectateur croit : « … » (pourquoi un adulte expérimenté se tromperait : R1)
 Le danger caché, montré : …
+Bras du test d'ouverture : É (énigme) ou N (enjeu sans faute), tiré au sort par paire
 0 s : objet + problème en cours + son réel ; question écrite ≤ 5 mots ou aucune
 Script (6 phrases, 65-80 mots) : …
 Le geste (UN, dit par le narrateur) et ce qu'on voit après : …
