@@ -1,8 +1,8 @@
 # Pitch Reel 4 du test d'ouverture (bras É), 1re forme T1-T7 · « Le second radiateur » (17/11/2026)
 
 Fil « Pitcher le Reel 4 transformation ». Recette : `editorial/recette.md` (R1-R5, T1-T7, § 5). Référence de forme : frein
-de secours v2 et sa notation (`recherche/2026-11-17_transformation_en_direct_revue.md` § 1). Statut : **attend le oui de h,
-rien n'est dessiné.**
+de secours v2 et sa notation (`recherche/2026-11-17_transformation_en_direct_revue.md` § 1). Statut : **accepté par h le 17/11 à 18:29Z** (« top! si tu trouves pas c'est pas grave », à propos de la
+phrase de manuel sur le radiateur de chauffage).
 
 ## Effet ressenti, écrit avant le script
 - **1 s** : peur concrète. Tableau de bord la nuit, sur l'autoroute, l'aiguille de température entre dans le rouge, un
@@ -72,8 +72,9 @@ du circuit qui s'allume fait le moment). Sons réels Mixkit, à trouver et mesur
   (GMC Jimmy 1995 : « Turn on your heater to full hot at the highest fan speed »).
 - **Kia (Sportage KA4 2024), « If the engine overheats »** : « If the air conditioning is on, turn it off » ; vapeur ou
   fuite = arrêter le moteur, ne pas ouvrir le capot. Kia ne cite pas le chauffage : la phrase « heater » s'appuie sur GM.
-- **À revérifier avant la voix** : « le chauffage est un petit radiateur alimenté par le liquide du moteur » (radiateur de
-  chauffage, *heater core*) ; je l'ai en source secondaire (Haynes), il me faut une page de manuel constructeur.
+- « Le chauffage est un petit radiateur alimenté par le liquide du moteur » (*heater core*) : source secondaire seulement
+  (Haynes, « a small radiator ») ; aucune page de manuel constructeur trouvée le 17/11. h 18:29Z : « si tu trouves pas c'est
+  pas grave ». La voix dit « It's your heater », l'autorité du geste reste le manuel GM.
 
 **Limites d'exactitude intégrées au film** : le geste vaut **sans vapeur** (avec vapeur : arrêter, s'éloigner, ne pas
 ouvrir, déjà dans nos Reels capot et radiateur) ; il **fait gagner du temps pour se garer**, il ne répare rien (la voix
