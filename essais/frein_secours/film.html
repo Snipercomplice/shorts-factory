@@ -164,12 +164,49 @@ function boot(rot) {
 const REST = -0.25, DOWN = 0.25;
 const pedalRot = t => lerp(REST, DOWN, sm(T.press, T.floor, t)) + (t > T.floor ? 0.012 * Math.exp(-(t - T.floor) * 10) * Math.sin((t - T.floor) * 40) : 0);
 
+
+// ------------------------------------------------------------------ DA 17/11 : pare-brise (bande haute) : la voiture de devant freine, ses feux stop se rapprochent
+// gap = distance relative (1 = loin, 0.1 = presque au contact) ; flare = feux stop qui s'allument fort
+const WS = [28, 150, 1024, 210];
+function windshield(t, gap, flare) {
+  const [x0, y0, w, h] = WS, hz = y0 + 70;
+  g.save(); g.beginPath(); g.roundRect(x0, y0, w, h, 18); g.clip();
+  g.fillStyle = lin(0, y0, 0, y0 + h, [[0, '#05070C'], [0.33, '#0B1018'], [1, '#07090D']]); g.fillRect(x0, y0, w, h);
+  // route qui file vers l'horizon, tirets qui défilent avec la distance parcourue
+  g.fillStyle = '#0D1117'; g.beginPath(); g.moveTo(520, hz); g.lineTo(560, hz); g.lineTo(980, y0 + h); g.lineTo(100, y0 + h); g.fill();
+  const ph = (travel(t) * 0.05) % 1;
+  g.fillStyle = 'rgba(200,210,225,0.35)';
+  for (let k = 0; k < 6; k++) { const u = ((k + ph) / 6) ** 2, y = lerp(hz, y0 + h, u), ww = lerp(2, 14, u), hh = lerp(2, 30, u); g.fillRect(540 - ww / 2, y, ww, hh); }
+  // la voiture de devant : grossit quand l'écart se réduit (elle vient vers nous)
+  const cw = 230 / gap ** 0.9, ch = cw * 0.55, cy = hz + 40 / gap ** 0.75, cx = 540;
+  g.fillStyle = lin(0, cy - ch, 0, cy, [[0, '#1A1F28'], [1, '#0B0E13']]); g.beginPath(); g.roundRect(cx - cw / 2, cy - ch, cw, ch, cw * 0.12); g.fill();
+  g.strokeStyle = `rgba(232,60,60,${0.25 + 0.4 * flare})`; g.lineWidth = 3; g.beginPath(); g.roundRect(cx - cw / 2, cy - ch, cw, ch, cw * 0.12); g.stroke();   // liseré rouge : la silhouette se lit dans le noir
+  g.fillStyle = '#05060A'; g.beginPath(); g.roundRect(cx - cw * 0.38, cy - ch * 0.95, cw * 0.76, ch * 0.38, cw * 0.06); g.fill();
+  const lw = cw * 0.16, lh = ch * 0.16, ly = cy - ch * 0.45, k = 0.55 + 0.45 * flare;
+  for (const sgn of [-1, 1]) { const lx = cx + sgn * cw * 0.36;
+    g.fillStyle = `rgba(255,${40 + 60 * flare},${40 + 40 * flare},${k})`; g.beginPath(); g.roundRect(lx - lw / 2, ly - lh / 2, lw, lh, lh * 0.4); g.fill();
+    glow(lx, ly, cw * 0.35, 'rgba(232,40,46,0.9)', 0.35 + 0.65 * flare); }
+  glow(cx, cy - ch * 0.62, cw * 0.06 + 6, 'rgba(255,60,60,0.9)', 0.5 * flare);                    // 3e feu stop
+  // reflet rouge sur la route et sur notre capot quand c'est proche
+  g.fillStyle = `rgba(232,40,46,${0.18 * flare * (1.1 - gap)})`; g.fillRect(x0, y0 + h - 40, w, 40);
+  // montants et bas du pare-brise
+  g.fillStyle = '#020306'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + 90, y0); g.lineTo(x0, y0 + h); g.fill(); g.beginPath(); g.moveTo(x0 + w, y0); g.lineTo(x0 + w - 90, y0); g.lineTo(x0 + w, y0 + h); g.fill();
+  g.fillStyle = lin(0, y0 + h - 22, 0, y0 + h, [[0, 'rgba(2,3,6,0)'], [1, '#020306']]); g.fillRect(x0, y0 + h - 22, w, 22);
+  g.restore(); panelEdge(x0, y0, w, h);
+}
+// écart et feux : plan A (la pédale lâche, la voiture de devant freine et grossit) ; plan E (on freine au bouton, elle s'arrête à un souffle)
+const gapA = t => lerp(1.0, 0.5, sm(0.3, T.B + 0.3, t));
+function gapE(t) { const a = travel(T.E), b = travel(T.stop), u = cl((travel(Math.min(t, T.stop)) - a) / (b - a)); return lerp(0.42, 0.22, u); }
+const redPulse = t => Math.exp(-Math.max(0, t - T.floor) * 2.2) * (t > T.floor ? 1 : 0);
+function redWash(a) { if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(540, 960, 300, 1300, [[0, 'rgba(232,40,46,0)'], [1, `rgba(232,40,46,${0.22 * a})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+
 // ------------------------------------------------------------------ plan A : écran partagé compteur / pédale
 function shotA(t) {
   g.fillStyle = '#030508'; g.fillRect(0, 0, 1080, 1920);
   // haut : compteur
-  panel(28, 150, 1024, 700); speedo(540, 520, 300, mph(t)); streetlights(t, 28, 150, 1024, 700, 0.8); g.restore(); panelEdge(28, 150, 1024, 700);
-  tag('50 MPH', 540 + Math.cos(ang(50)) * 250, 520 + Math.sin(ang(50)) * 250, 760, 245, ss(1.1, 1.5, t) * (MUET ? 0 : 1));
+  panel(28, 370, 1024, 480); speedo(540, 625, 215, mph(t)); streetlights(t, 28, 370, 1024, 480, 0.8); g.restore(); panelEdge(28, 370, 1024, 480);
+  windshield(t, gapA(t), 0.35 + 0.65 * ss(T.floor - 0.05, T.floor + 0.1, t));
+  tag('50 MPH', 540 + Math.cos(ang(50)) * 180, 625 + Math.sin(ang(50)) * 180, 800, 430, ss(1.1, 1.5, t) * (MUET ? 0 : 1));
   // bas : pédale
   panel(28, 870, 1024, 600); g.fillStyle = '#080B10'; g.fillRect(28, 870, 1024, 600);
   const r = pedalRot(t); brakePedal(r); boot(r);
@@ -180,7 +217,7 @@ function shotA(t) {
   tag('PEDAL: FLOOR', p1[0] - 30, FLOOR_Y - 8, 560, 940, ss(0.6, 1.0, t));
   g.restore(); panelEdge(28, 870, 1024, 600);
   // choc : léger tressaut de l'image au contact
-  vignette(0.5); grain(Math.floor(t * 24), 0.04);
+  vignette(0.5); redWash(redPulse(t)); grain(Math.floor(t * 24), 0.04);
 }
 
 // ------------------------------------------------------------------ la console centrale (vue de dessus, 3/4)
@@ -228,6 +265,7 @@ function shotB(t) {
   const push = sm(T.lit - 0.35, T.lit + 0.9, t), z = lerp(1.0, 1.08, sm(T.B, T.lit, t)) * lerp(1, 1.62, push), cy = lerp(lerp(800, 860, sm(T.B, T.lit, t)), EPB[1] - 60, push);
   g.save(); g.translate(540, 820); g.scale(z, z); g.translate(-540, -cy);
   console_(t, { lit: ss(T.lit - 0.1, T.lit + 0.3, t) });
+  { const hide = 0.9 * (1 - ss(T.lit - 0.25, T.lit, t)); if (hide > 0.01) { g.save(); g.globalAlpha = hide; g.fillStyle = rad(EPB[0] + 60, EPB[1] + 10, 60, 300, [[0, '#040508'], [0.7, 'rgba(4,5,8,0.9)'], [1, 'rgba(4,5,8,0)']]); g.fillRect(EPB[0] - 340, EPB[1] - 300, 680, 600); g.restore(); } }   // DA 17/11 : le bouton reste dans le noir jusqu'à « parking brake »
   // le lampadaire glisse sur les commandes (« you touch it every day »)
   const u = (t - T.sweep) / 1.6; if (u > 0 && u < 1) { g.save(); g.globalCompositeOperation = 'lighter'; g.translate(lerp(1300, -200, u), lerp(300, 1500, u)); g.rotate(-0.7);
     g.fillStyle = lin(-220, 0, 220, 0, [[0, 'rgba(210,222,240,0)'], [0.5, 'rgba(210,222,240,0.22)'], [1, 'rgba(210,222,240,0)']]); g.fillRect(-220, -1400, 440, 2800); g.restore(); }
@@ -361,8 +399,9 @@ function shotE(t) {
   g.fillStyle = '#030508'; g.fillRect(0, 0, 1080, 1920);
   const pj = PITCH(t);
   // haut : compteur (même cadre que le plan A)
-  panel(28, 150, 1024, 700); g.save(); g.translate(0, pj * 0.6); speedo(540, 520, 300, mph(t), { plamp: ss(T.pull, T.pull + 0.15, t) * (1 - ss(T.release, T.release + 0.2, t)) }); g.restore();
-  streetlights(t, 28, 150, 1024, 700, 0.8); g.restore(); panelEdge(28, 150, 1024, 700);
+  panel(28, 370, 1024, 480); g.save(); g.translate(0, pj * 0.6); speedo(540, 625, 215, mph(t), { plamp: ss(T.pull, T.pull + 0.15, t) * (1 - ss(T.release, T.release + 0.2, t)) }); g.restore();
+  streetlights(t, 28, 370, 1024, 480, 0.8); g.restore(); panelEdge(28, 370, 1024, 480);
+  g.save(); g.translate(0, pj * 0.4); windshield(t, gapE(t), 1 - 0.5 * ss(T.stop + 0.3, T.stop + 1.2, t)); g.restore();
   // bas : la main gantée tire le bouton et le tient
   panel(28, 870, 1024, 600); g.save(); g.translate(0, pj);
   const p = pullK(t), lit = ss(T.pull, T.pull + 0.15, t), ha = ss(T.E - 0.1, T.E + 0.3, t);
@@ -372,8 +411,8 @@ function shotE(t) {
   const hold = ss(T.pull, T.pull + 0.2, t) * (1 - ss(T.release - 0.2, T.release, t));
   tag('HOLD', 470 + 115, 1080 - 150, 800, 960, hold);
   g.restore(); panelEdge(28, 870, 1024, 600);
-  tag('EMERGENCY ONLY', 540, 520 - 300 * 0.4, 541, 205, ss(T.emerg, T.emerg + 0.3, t) * (1 - ss(T.F - 0.2, T.F, t)), 'rgba(232,52,58,0.95)', 30);
-  vignette(0.5); grain(Math.floor(t * 24), 0.04);
+  tag('EMERGENCY ONLY', 540, 625 - 215 * 0.4, 541, 410, ss(T.emerg, T.emerg + 0.3, t) * (1 - ss(T.F - 0.2, T.F, t)), 'rgba(232,52,58,0.95)', 30);
+  vignette(0.5); redWash(0.5 * ss(T.stop - 1.2, T.stop - 0.2, t) * (1 - ss(T.stop + 0.1, T.stop + 0.9, t))); grain(Math.floor(t * 24), 0.04);
 }
 
 // ------------------------------------------------------------------ fin : le bouton seul + carton
