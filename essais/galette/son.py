@@ -31,17 +31,26 @@ def main():
     dedans = bande(brut, 40, 520); dedans = boucle(dedans, 0.5, 9.5, N, xf=0.5); dedans /= rms(dedans)
     trafic = bande(lire(f"{P61}/road_traffic.wav"), 80, 4000); trafic = boucle(trafic, 2, 40, N, xf=1.0); trafic /= rms(trafic)
     R0 = VOIX_DB - 20
-    g_out = courbe([(0, R0 + 1), (e("B") - 0.02, R0 + 1), (e("B") + 0.02, -80), (e("D2") - 0.02, -80), (e("D2") + 0.05, R0), (e("fail"), R0 + 5),
+    g_out = courbe([(0, -80), (e("go"), -80), (e("go") + 1.6, R0 + 1), (e("B") - 0.02, R0 + 1), (e("B") + 0.02, -80), (e("D2") - 0.02, -80), (e("D2") + 0.05, R0), (e("fail"), R0 + 5),
                     (e("E"), R0 + 3), (e("under1"), R0 - 2), (DUR, R0 - 2)], T)
     g_in = courbe([(0, -80), (e("B") - 0.02, -80), (e("B") + 0.02, R0 + 1), (e("C") - 0.02, R0 + 1), (e("C") + 0.05, -80), (DUR, -80)], T)
-    g_tr = courbe([(0, R0 - 10), (e("B") - 0.02, R0 - 10), (e("B") + 0.02, -80), (e("D2") - 0.02, -80), (e("D2") + 0.05, R0 - 10), (DUR, R0 - 12)], T)
+    g_tr = courbe([(0, R0 - 3), (e("go"), R0 - 3), (e("go") + 1.5, R0 - 10), (e("B") - 0.02, R0 - 10), (e("B") + 0.02, -80), (e("D2") - 0.02, -80), (e("D2") + 0.05, R0 - 10), (DUR, R0 - 12)], T)
     amb += dehors * g_out[:, None] + dedans * g_in[:, None] + trafic * g_tr[:, None]
-    # net 1 : le joint de dilatation
-    poser(fx, haut(lire(f"{P67}/interrupteur_tap.wav"), 1200), e("joint") - 0.002, 0, 0.25, -2, fi=0.0003, fo=0.05)
-    poser(fx, lire(f"{P61}/impact_blow.wav"), e("joint") - 0.034, 0.15, None, -9, fi=0.0005, fo=0.12)
-    poser(fx, haut(lire(f"{P67}/verrou_metal.wav"), 900), e("joint") - 0.025, 0.2, 0.6, -2, fi=0.0005, fo=0.15)
-    poser(fx, haut(lire(f"{P67}/verrou_metal.wav"), 900), e("joint") + 0.11 - 0.025, 0.2, 0.6, -8, fi=0.0005, fo=0.15)   # la roue arrière du joint
-    # net 2 : coup dur au sommet de la vibration
+    # net 1 : les feux de détresse (relais) dès 0,08 s, voiture arrêtée ; ils se taisent au départ
+    k = 0; tk = e("haz")
+    while tk < e("go") + 0.3:
+        poser(fx, haut(lire(f"{P61}/click_check.wav"), 700), tk - 0.072, 0.03, None, -1 if k == 0 else -9, fi=0.0003, fo=0.04)
+        if tk + 0.38 < e("go") + 0.3: poser(fx, haut(lire(f"{P61}/click_check.wav"), 400), tk + 0.38 - 0.102, 0, None, -15, fi=0.0003, fo=0.04)
+        tk += 0.75; k += 1
+    # le joint de dilatation, une fois lancé (discret)
+    poser(fx, haut(lire(f"{P67}/interrupteur_tap.wav"), 1200), e("joint") - 0.002, 0, 0.25, -10, fi=0.0003, fo=0.05)
+    poser(fx, lire(f"{P61}/impact_blow.wav"), e("joint") - 0.034, 0.15, None, -16, fi=0.0005, fo=0.12)
+    poser(fx, haut(lire(f"{P67}/verrou_metal.wav"), 900), e("joint") - 0.025, 0.2, 0.6, -10, fi=0.0005, fo=0.15)
+    poser(fx, haut(lire(f"{P67}/verrou_metal.wav"), 900), e("joint") + 0.11 - 0.025, 0.2, 0.6, -16, fi=0.0005, fo=0.15)   # la roue arrière du joint
+    # net 2 : le pneu lâche (éclatement + jante sur le bitume)
+    poser(fx, haut(lire(f"{P61}/hard_pop.wav"), 300), e("fail") - 0.006, 0, 0.8, 1, fi=0.0003, fo=0.3)
+    poser(fx, bande(lire(f"{P61}/explosion_hit.wav"), None, 1500), e("fail") - 0.412, 0.3, 1.6, -10, fi=0.002, fo=0.6)
+    poser(fx, haut(lire(f"{P61}/shatter_shot.wav"), 2500), e("fail") + 0.02, 0, 0.9, -12, fi=0.002, fo=0.5)   # crissement métallique des étincelles
     poser(fx, haut(lire(f"{P67}/interrupteur_tap.wav"), 1200), e("fail") - 0.002, 0, 0.25, 2, fi=0.0003, fo=0.05)
     poser(fx, haut(lire(f"{P61}/wood_hit.wav"), 500), e("fail") - 0.017, 0.04, None, 0, fi=0.0005, fo=0.1)
     poser(fx, haut(lire(f"{P67}/verrou_metal.wav"), 700), e("fail") - 0.025, 0.2, 0.7, -1, fi=0.0005, fo=0.2)
