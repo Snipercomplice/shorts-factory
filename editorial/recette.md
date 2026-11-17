@@ -1,4 +1,4 @@
-# La recette des Reels (en vigueur depuis le 17/11/2026 01:32, « ok recette » de h ; R1-R5 « pour adultes » le 17/11 11:19 ; envoi sans consigne le 17/11 16:30 ; croyance en « je » le 17/11 17:29)
+# La recette des Reels (en vigueur depuis le 17/11/2026 01:32, « ok recette » de h ; R1-R5 « pour adultes » le 17/11 11:19 ; envoi sans consigne le 17/11 16:30 ; croyance en « je » le 17/11 17:29 ; transformation en direct T1-T7 le 17/11 19:15, appliquée à partir du Reel 4 du test d'ouverture, choix de h 17/11 19:14)
 
 > **Un adulte doit être pris pour un adulte** (h 17/11 11:20) : ton, formulation, visuel. R1-R5 en sont l'application.
 
@@ -17,20 +17,19 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
   plaquettes »). Modèle : la pince et la clé morte, « beaucoup de gens ne savaient pas » (h 11:20). Test du pitch : **si on
   connaît la réponse au bout de 2 s, le Reel n'a plus rien à offrir → sujet refusé**, quel que soit le suspense. L'enjeu
   (corps, panne sur place, centaines de $) vient en plus, jamais à la place.
-- **Un seul geste contre-intuitif** règle le problème. Ni débat, ni mise en garde sans solution, ni curiosité sans enjeu.
+- **T1 (17/11 19:15) : un seul geste contre-intuitif fait changer d'état un objet qu'on voit** : la menace avance, le geste la fait reculer jusqu'à l'état sûr. Pas d'objet qui change d'état (quiz, « attendre », « ne rien faire ») = sujet refusé. Ni débat, ni curiosité sans enjeu. Pourquoi : `../recherche/2026-11-17_transformation_en_direct_revue.md`.
 - Une source primaire le dit (manuel du constructeur, CDC, NHTSA). Pas de doublon d'un Reel publié.
 
-## 2. Le film : six temps, 24-27 s, 55-72 mots
+## 2. Le film : cinq temps, 24-27 s, 55-72 mots (T1-T7 à partir du Reel 4 du test, choix de h 17/11 19:14 ; Reels 1-3 : six temps, avec l'autorité dite)
 | Temps | Voix (Kore « conteur ») | Image et son |
 |---|---|---|
-| 0-4 s | **R1-R2 : une énigme ou un gain, jamais une faute.** Ce qu'il ne sait pas (« Ever jump-started a car? Think about where your last clamp went. ») ou ce qu'il va gagner (« Your key fob just died? Don't call a tow truck yet. »). Interdits : lui prêter un geste bête (« your hand goes for the cap »), un ordre (« Fix it now »), un quiz scolaire, le prix ou la réponse avant 10 s. | L'objet du geste en gros plan, **sous la main, le problème déjà en cours** (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **L'ambiance dès 0,0 s, et un son net si 0 s est un moment clé** (claquement + étincelle de la pince). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). **Rien à l'image ne donne la réponse** (pas d'étiquette NEVER OPEN sur le bouchon, pas de seul voyant rouge parmi des jaunes). |
-| 4-10 s | **R3 : la croyance, avouée par la narratrice en « je »** (h 17/11 17:29, touche perso ; remplace « most people… ») : « I slept like that on every road trip for years. » Elle a fait l'erreur, le spectateur se reconnaît sans qu'on la lui prête. La narratrice est un personnage ; une vraie anecdote de h passe avant | Même lieu, la caméra recule ; la croyance est jouée à l'image (la pince se pose sur la borne −, « ✓? »). |
-| 10-17 s | **« But » + le danger caché** | On entre dans l'objet (coupe de la batterie, de la clé, du garage) : on voit le gaz, la puce, le CO. Étiquette de 1-2 mots sur ce que l'image montre. |
-| 17-21 s | **Une autorité en une ligne** : « Car manuals warn… », « The CDC says never… » | Page surlignée, puis un visage inquiet : l'enjeu au plus haut. |
-| 21-26 s | **R4 : le geste, dit par le narrateur comme un mécanicien** (« Clip it on bare metal. ») | Une main gantée fait le geste et **le résultat se voit tout de suite** (le moteur part, la voiture sort). Papa : apparition ponctuelle, au plus un Reel sur trois, quelques secondes, jamais le sujet ni l'accroche. |
-| fin, 2-3 s | **Aucune consigne d'envoi** (h 17/11 16:30, remplace « Now send this to someone who… ») : ni dite, ni écrite, ni dans la légende. L'envie d'envoyer naît du film dès 3 s : le spectateur pense tout seul à quelqu'un qui fait exactement ça (ligne « à qui il pense » du pitch, § 5). La voix s'arrête sur le geste ou son résultat. | Carton centré de ≤ 5 mots qui répète le geste (« LAST CLAMP: BARE METAL. »). |
+| 0-4 s | **R1-R2 : une énigme ou un gain, jamais une faute.** Ce qu'il ne sait pas (« Ever jump-started a car? Think about where your last clamp went. ») ou ce qu'il va gagner (« Your key fob just died? Don't call a tow truck yet. »). Interdits : lui prêter un geste bête (« your hand goes for the cap »), un ordre (« Fix it now »), un quiz scolaire, le prix ou la réponse avant 10 s. | L'objet du geste en gros plan, **sous une main qui agit, le problème déjà en cours**, **et (T2) une jauge de menace vraie (distance qui fond, aiguille, gaz qui monte, chaleur) qui reste à l'écran, même en incrustation, jusqu'au résultat** ; chiffre seulement s'il est vrai (mph, °F) (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **L'ambiance dès 0,0 s, et un son net si 0 s est un moment clé** (claquement + étincelle de la pince). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). **Rien à l'image ne donne la réponse** (pas d'étiquette NEVER OPEN sur le bouchon, pas de seul voyant rouge parmi des jaunes). |
+| 4-10 s | **R3 : la croyance, avouée par la narratrice en « je »** (h 17/11 17:29, touche perso ; remplace « most people… ») : « I slept like that on every road trip for years. » Elle a fait l'erreur, le spectateur se reconnaît sans qu'on la lui prête. **T6 : sa phrase est la réplique citable du Reel** (une phrase de personne, jamais un slogan ni une formule nominale). La narratrice est un personnage ; une vraie anecdote de h passe avant | Même lieu, la caméra recule ; la croyance est jouée à l'image (la pince se pose sur la borne −, « ✓? »). |
+| 10-20 s | **T3 : « But » + deux changements d'état dans l'objet** : la fausse solution jouée, puis le vrai mécanisme, chacun fermé par une image. **L'autorité n'est plus dite** (remplace « une autorité en une ligne ») : étiquette fine dans le plan, source en légende. | On entre dans l'objet (coupe) : la croyance jouée à l'image (tête-à-queue attendu, pince sur la borne), puis ce qui se passe vraiment (l'étrier serre, le gaz monte). Étiquette fine « KIA OWNER'S MANUAL » sur le plan ; la jauge reste visible. |
+| 20-24 s | **R4 : le geste, dit par le narrateur comme un mécanicien** (« Clip it on bare metal. ») | Une main gantée fait le geste et **le résultat se voit tout de suite** (le moteur part, la voiture sort). Papa : apparition ponctuelle, au plus un Reel sur trois, quelques secondes, jamais le sujet ni l'accroche. |
+| fin, ≤ 1,5 s | **Aucune consigne d'envoi** (h 17/11 16:30, remplace « Now send this to someone who… ») : ni dite, ni écrite, ni dans la légende. L'envie d'envoyer naît du film dès 3 s : le spectateur pense tout seul à quelqu'un qui fait exactement ça (ligne « à qui il pense » du pitch, § 5). La voix s'arrête sur le geste ou son résultat. | **T4 : le résultat tombe après 82-88 % de la durée, la vidéo finit 1,5 s au plus après** : carton centré de ≤ 5 mots qui répète le geste (« PEDAL GONE? PULL. HOLD. »), posé sur l'image finale, pas un plan à part. |
 
-Fixe d'un Reel à l'autre : univers de la pince (`tools/univers_canvas.js`), un seul lieu, 5-6 plans, sous-titres en bas,
+Fixe d'un Reel à l'autre : univers de la pince (`tools/univers_canvas.js`), un seul lieu, **aucune fenêtre de 5 s sans changement d'état (T5 ; contrôle son coupé : chaque fenêtre se décrit par un verbe d'état, « tombe », « monte », « serre », « s'arrête », sinon elle se refait)**, sous-titres en bas,
 Vastness ≈ −20 dB sous la voix. **Son (h 17/11 12:16-12:17, mix des deux) : une ambiance de fond qui sublime (lieu, matière, nuit, musique) + des
 sons nets et forts réservés à 2-3 moments clés** (0 s, la révélation, le résultat), réels (Mixkit), calés à l'image dans
 un trou de voix, au niveau du claquement de la pince ; **jamais un bruitage qui répond à chaque geste**. **R5 (h 17/11 11:19, animation pour adultes ;
@@ -48,7 +47,7 @@ reste sombre. Pourquoi : `../recherche/2026-11-17_debuts_reels_adultes.md`.
 - Dépasser 72 mots ou 27 s ; ajouter un carton GUIDE dans la vidéo (la légende peut porter « comment GUIDE »).
 
 **Comment on saura (test d'ouverture, décision de h 17/11 13:11, remplace le verdict « 2 sur 5 > 10 k »).** Forme
-figée (R1-R5, six temps, son, look) ; **une seule variable : l'ouverture 0-4 s**, dans R2. Bras **É** = énigme (« There's
+figée (R1-R5, son, look ; T1-T7 entrent au Reel 4 sur choix de h : la paire 2, galette ancienne forme + Reel 4 nouvelle, mélange les formes et sort de la comparaison ; un Reel refait, comme le capot, prend la nouvelle forme et sa paire se lit à part) ; **une seule variable : l'ouverture 0-4 s**, dans R2. Bras **É** = énigme (« There's
 a second brake. You touch it every day. ») ; bras **N** = enjeu sans faute prêtée (« Your brake pedal just hit the floor.
 You have 3 seconds. »). Dix Reels, cinq par bras, attribués par paires (dans chaque paire de Reels successifs, un É et un
 N, l'ordre tiré au sort avant l'écriture ; le bras est noté dans le pitch). Le frein de parking électrique, écrit avant
@@ -87,7 +86,7 @@ et donné A7-A9.)
 ```
 Sujet : …                  Enjeu (corps / panne sur place / $) : …
 Le spectateur croit : « … » (pourquoi un adulte expérimenté se tromperait : R1) ; la narratrice l'avoue en « je » (R3)
-Le danger caché, montré : …
+L'objet qui change d'état, sa jauge de menace et ses 3-4 états visibles (T7) : …
 Bras du test d'ouverture : É (énigme) ou N (enjeu sans faute), tiré au sort par paire
 0 s : objet + problème en cours + son réel ; question écrite ≤ 5 mots ou aucune
 Script (6 phrases, 65-80 mots) : …
