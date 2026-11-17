@@ -15,7 +15,7 @@ Statut : **sujet accepté par h le 17/11 à 20:23Z** (« ok mais revisite le sc�
 | Pic = sortie, mais un creux peu préparé. | Creux de 4 s où la seule lumière est le rétroéclairage de l'interrupteur, puis le seul plein écran du film. |
 
 ## Effet ressenti, écrit avant le script
-- **1 s** : enfermé. La nuit, vue de la place du conducteur : l'eau noire monte contre la portière, les phares allumés sous l'eau et le tableau de bord se reflètent
+- **1 s** : enfermé. La nuit, vue de la place du conducteur : l'eau noire monte contre la portière, les phares allumés sous l'eau et le tableau de bord se reflètent et
   ondulent sur la vitre, un doigt ganté tape deux fois le bas de la vitre. « Je suis dedans. »
 - **3 s** : « Pourquoi là ? Il se passe quoi quand l'eau arrive là ? » Sa réponse toute prête (« je casserai la vitre »)
   est dite à 4 s par la narratrice : complicité, puis doute.
