@@ -19,4 +19,4 @@ Un pitch refusé par h ne consomme pas sa place : le pitch suivant reprend le m�
 ## Suivi
 | # | Bras | Sujet | Épisode | Publié (UTC) | Abandon 3 s H+3 | % regardé H+24 | Partages H+1 / H+3 / H+24 | Vues H+24 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | N | bouton START en roulant (pitch du 17/11) | — | — | | | | |
+| 1 | N | fumée sous le capot (pitch du 17/11 ; bouton START retiré, doublon d'un refusé) | — | — | | | | |

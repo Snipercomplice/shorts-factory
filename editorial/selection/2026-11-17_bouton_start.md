@@ -1,5 +1,8 @@
 # Pitch · bouton START en roulant (Reel 1 du test d'ouverture, bras N)
 
+> **Retiré le 17/11 avant accord** : doublon de « la pédale coincée » (`essais/pedale/`, refusée par h le 15/11 : même
+> accélérateur bloqué, même tap ignoré, même neutre). Remplacé par `2026-11-17_capot_fumee.md`.
+
 Fil « Pitcher le 1er Reel du test d'ouverture », 17/11/2026. Sujet n° 2 du classement
 `/mnt/project-files/pitchs/2026-11-17_sujets_ne_savaient_pas.md` (le n° 1, frein de parking, vient d'être publié).
 Bras tiré au sort : **N** (`editorial/test_ouverture.md`, tirage 13:46:01Z).
