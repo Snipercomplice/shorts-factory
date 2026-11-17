@@ -39,7 +39,7 @@ Objet, jauge, états (T7) : la vitre conducteur. Jauge vraie = l'écart entre l'
 Bras du test d'ouverture : N (enjeu sans faute prêtée), Reel 5, paire 3 (comparable au Reel 6, même forme).
 0 s : vitre conducteur de nuit, eau noire qui monte dehors, doigt ganté qui tape le bas de la vitre ; son net à 0,0 s :
   la voiture qui frappe l'eau (Mixkit), puis gargouillis contre la carrosserie. Aucun texte écrit.
-Script (5 phrases, 67 mots) : plus bas.
+Script (5 phrases, 68 mots) : plus bas.
 Le geste (UN) : baisser la vitre tout de suite (« Put the window down now, while the water's still below it. »). On voit :
   la boucle qui saute, le doigt sur l'interrupteur, la vitre qui descend, l'eau qui passe par-dessus, la sortie.
 À qui il pense à 3-4 s : au copain qui garde un marteau de secours sur son trousseau, ou à qui il en a offert un ; au proche
@@ -50,7 +50,7 @@ Sources : Giesbrecht G., « The Evidence Base for a New "Vehicle in Water" Emerg
   ép. 31 « moteur calé dans l'eau » = route inondée, autre sujet.
 ```
 
-## Script (Kore, narratrice, voix parlée, 67 mots)
+## Script (Kore, narratrice, voix parlée, 68 mots)
 | Temps | Voix | Image (objets réels, une seule coupe courte) | Son |
 |---|---|---|---|
 | 0-4 s | « Your car's in the water. You've got until it gets up to here. » | Gros plan de la vitre conducteur, la nuit. Dehors, l'eau noire monte sur la portière ; la lune se reflète et ondule sur le verre. Le doigt ganté tape deux fois le bas de la vitre. L'écart eau-vitre = la jauge, marqué d'un trait de cote fin, sans mot. | Impact dans l'eau à 0,0 s (son net 1), puis gargouillis, coque qui craque. Musique très basse. |
@@ -60,7 +60,7 @@ Sources : Giesbrecht G., « The Evidence Base for a New "Vehicle in Water" Emerg
 | 19-21,5 s | « Put the window down now, while the water's still below it. » | Gros plan : la boucle de ceinture saute, le doigt écrase l'interrupteur, la vitre descend, l'eau passe par-dessus le bord. | Moteur de vitre, puis l'eau qui s'engouffre (son net 3). |
 | 21,5-24 s, pic | — | **Seul plein écran du film** : vue subjective, les mains sur le cadre de la fenêtre, on remonte et on crève la surface. Bleu froid → lumière chaude d'un lampadaire du quai sur l'eau ; le toit de la voiture s'enfonce sous nous. Carton centré : « WINDOW DOWN. BEFORE THE WATER. » | Air libre, une inspiration ; la musique part pleinement. Fin 1,5 s après le carton. |
 
-Mots : 13 + 16 + 14 + 13 + 11 = 67 (55-72 du § 2 ; recompté par `lint_episode.py` au rendu). Durée visée : 24-25 s.
+Mots : 13 + 17 + 14 + 13 + 11 = 68 (55-72 du § 2 ; recompté par `lint_episode.py` au rendu). Durée visée : 24-25 s.
 
 ## Montage et contraste
 - Six plans, un lieu (l'habitacle), une seule coupe d'objet, courte. Le mécanisme se voit sur le vrai verre (« trop de schéma »,
