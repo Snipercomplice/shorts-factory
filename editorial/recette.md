@@ -8,7 +8,8 @@ Le détail des chiffres est en annexe : on peut s'arrêter à la fin du § 3.
 
 ## 1. Le sujet (c'est lui qui décide le plus)
 Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui sépare les trois des quatre autres : **l'enjeu**.
-- Un geste que le spectateur fait, ou un problème qu'il peut avoir **cette saison** (froid, batterie, givre, neige).
+- **Un geste que le spectateur fait de ses mains**, ou un problème qu'il peut avoir, de préférence **cette saison** (froid,
+  batterie, givre, neige).
 - Son habitude lui coûte **cher, tout de suite** : son corps (explosion, CO), une panne sur place (dépanneuse), des centaines de dollars.
 - **Un seul geste contre-intuitif** règle le problème. Ni débat, ni mise en garde sans solution, ni curiosité sans enjeu.
 - Une source primaire le dit (manuel du constructeur, CDC, NHTSA). Pas de doublon d'un Reel publié.
@@ -16,7 +17,7 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
 ## 2. Le film : six temps, 27-29 s, 65-80 mots
 | Temps | Voix (Kore « conteur ») | Image et son |
 |---|---|---|
-| 0-4 s | **Le spectateur dans la situation, au « you »**, sans la réponse : « Ever jump-started a car? Think about where your last clamp went. » / « Your key fob just died, and the car won't start? » | L'objet en gros plan, **le problème déjà en cours** (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **Un vrai son à 0,0 s** (claquement + étincelle, clic + bip d'erreur). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). |
+| 0-4 s | **Le spectateur dans la situation, au « you »**, sans la réponse : « Ever jump-started a car? Think about where your last clamp went. » / « Your key fob just died, and the car won't start? » | L'objet du geste en gros plan, **sous la main, le problème déjà en cours** (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **Un vrai son à 0,0 s** (claquement + étincelle, clic + bip d'erreur). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). |
 | 4-10 s | **La croyance, dite à voix haute** : « …right? » | Même lieu, la caméra recule ; la croyance est jouée à l'image (la pince se pose sur la borne −, « ✓? »). |
 | 10-17 s | **« But » + le danger caché** | On entre dans l'objet (coupe de la batterie, de la clé, du garage) : on voit le gaz, la puce, le CO. Étiquette de 1-2 mots sur ce que l'image montre. |
 | 17-21 s | **Une autorité en une ligne** : « Car manuals warn… », « The CDC says never… » | Page surlignée, puis un visage inquiet : l'enjeu au plus haut. |
@@ -46,10 +47,22 @@ sources primaires, droits, feu vert écrit de h, un Reel par jour proposé (troi
 ---
 
 ## 4. Les débuts qui donnent envie de partager : ce que disent les Shorts voiture à plus d'un million
-Relevé en cours (28 Shorts YouTube : 22 au-dessus d'un million, 6 contre-exemples des mêmes chaînes). Règle de tri fixée
-avant de lire les résultats : **ce qui revient chez eux ET dans nos trois succès entre dans la recette ; le reste reste
-hypothèse.** Le relevé du 16/11 (`recherche/videos_similaires_viralite_2026-11-16.md`) a fait l'inverse (il a pris chez eux
-la question débat et la chute, absentes de nos succès) et a donné les accents A7-A9.
+Relevé de 28 Shorts YouTube (22 au-dessus d'un million, 6 contre-exemples des mêmes chaînes) :
+`../recherche/ouvertures_shorts_1M_2026-11-17.md`. Règle fixée avant de lire : n'entre ici que ce qui revient chez eux ET
+dans nos trois succès. (Le relevé du 16/11 avait pris chez eux la question débat et la chute drôle, absentes de nos succès,
+et donné A7-A9.)
+- **Ne fait pas la différence** (fait) : la forme de la première phrase (question oui/non 2 sur 22 au-dessus, 1 sur 6
+  dessous), la chute drôle (7 sur 22 au-dessus, 3 sur 6 dessous), le texte écrit à 0 s. Aucun des 420 commentaires lus ne
+  tague quelqu'un ni ne dit « je l'envoie ».
+- **Revient chez eux et chez nous** (observation) : le sujet est **un geste que le spectateur fait de ses mains** (EE : 4 sur 5
+  au-dessus d'un million, 0 sur 3 dessous) et **l'objet de ce geste est à l'image dès 0 s, sous la main** (main sur le levier
+  chez EE ; pince au-dessus de la borne, doigt sur START chez nous). ChrisFix a publié deux fois le même sujet : la version
+  qui montre la roue et les outils à 3 s et attaque la méthode à 7 s a 10 fois plus de vues que celle qui montre des pneus
+  neufs et commence à 35 s (mais elle a 3 ans de plus et dure 60 s contre 178).
+- **Donc, pour le début** : la main (du raton) sur l'objet du geste à 0,0 s, le problème déjà en cours, un vrai son ; la
+  voix met le spectateur dans la situation. C'est ce que faisait la pince ; c'est déjà le temps 0-4 s du § 2.
+- **Ce qui donne envie d'envoyer** (hypothèse) : les commentaires des vidéos utiles disent « je ne savais pas » et citent un
+  proche (« my dad showed me »). « Dad's trick » + « send this to someone who… » visent exactement ça.
 
 ## 5. Gabarit du pitch (8 lignes, h l'accepte ou le tue)
 ```
