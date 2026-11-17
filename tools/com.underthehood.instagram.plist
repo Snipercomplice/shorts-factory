@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Lance tools/publier_au_creneau.sh toutes les 15 min (synchro main, puis YouTube, Facebook, Instagram) : seulement les
+<!-- Lance tools/publier_au_creneau.sh toutes les heures (synchro main, puis YouTube, Facebook, Instagram) : seulement les
      épisodes validés dont le créneau arrive. __REPO__ = clone dédié sur main (~/shorts-voix-test/tournee).
      Installation (une fois) : voir docs/instagram_api.md, étape 6. -->
 <plist version="1.0">
@@ -14,7 +14,12 @@
   <key>WorkingDirectory</key><string>__REPO__</string>
   <key>EnvironmentVariables</key>
   <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
-  <key>StartInterval</key><integer>900</integer>
+  <!-- 1 h (16/11) : GitHub Actions fait la même tournée toutes les 30 min, le Mac n'est qu'un secours (+ stats, calage, radar).
+       Basse priorité : ne ralentit plus le Mac pendant un jeu ou un montage. -->
+  <key>StartInterval</key><integer>3600</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
   <key>StandardOutPath</key><string>__HOME__/Library/Logs/underthehood-instagram.log</string>
   <key>StandardErrorPath</key><string>__HOME__/Library/Logs/underthehood-instagram.log</string>
 </dict>

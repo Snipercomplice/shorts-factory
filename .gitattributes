@@ -1,1 +1,6 @@
 episodes/*/statut.json merge=statut
+# journaux complétés à la fois par la tournée du Mac et par GitHub Actions : on garde les lignes des deux côtés
+# (sans ça, chaque synchro du Mac butait sur un conflit, 16/11)
+mesures/abonnes.csv merge=union
+mesures/accroche_ig.csv merge=union
+mesures/stats_reels.csv merge=union

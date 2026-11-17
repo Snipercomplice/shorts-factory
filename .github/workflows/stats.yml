@@ -1,0 +1,77 @@
+# Relevé des stats Instagram de chaque Reel sans le Mac (tools/stats_reels.py → mesures/stats_reels.csv, abonnes.csv,
+# bilans_reels.md poussés sur main). Le cron GitHub saute la plupart des exécutions (3/30 le 15/11) : on relance donc
+# aussi à chaque push sur main et après chaque tournée de publication. Le script sort tout de suite si le dernier relevé
+# de main a moins de 55 min : une exécution sans relevé coûte ~1 min de runner. Facebook exclu (read_insights refusé),
+# YouTube exclu (aucune sortie avant le 28/11). Jeton : secret INSTAGRAM_TOKEN_JSON, le même que la publication.
+name: Stats des Reels
+on:
+  schedule:
+    - cron: "23 * * * *"
+  push:
+    branches: [main]
+    paths-ignore: ["mesures/**"]
+  workflow_run:
+    workflows: ["Publication sans le Mac"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Relever tout de suite, même si le dernier relevé a moins d'une heure"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: stats
+  cancel-in-progress: false
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      INSTAGRAM_TOKEN_JSON: ${{ secrets.INSTAGRAM_TOKEN_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Relevé et push sur main
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '--force' || '' }}
+        run: |
+          if [ -z "$INSTAGRAM_TOKEN_JSON" ]; then echo "::error::secret INSTAGRAM_TOKEN_JSON absent"; exit 1; fi
+          C="$HOME/.config/shorts-factory"; mkdir -p "$C"; (umask 077; printf '%s' "$INSTAGRAM_TOKEN_JSON" > "$C/instagram_token.json")
+          git config user.name "Stats GitHub"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for essai in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            rc=0; python3 tools/stats_reels.py --plateformes instagram $FORCE || rc=$?
+            git add -A mesures/
+            git diff --cached --quiet && { echo "rien de neuf (relevé de moins de 55 min sur main)"; exit $rc; }
+            # rc = 2 : Instagram a refusé tous les Reels (jeton ou autorisation) ; l'erreur est poussée, puis l'exécution passe en rouge
+            git commit -qm "Stats Instagram $(date -u +%FT%H:%MZ)" && git push -q origin HEAD:main && exit $rc
+            sleep $((essai * 7))
+          done
+          exit 1
+      # Mini-guide « comment GUIDE » (tools/guide_dm.py tourner, docs/mini_guide.md) : même jeton, aucune exécution de plus.
+      # Relance privée sous les commentaires GUIDE, contrôle d'abonnement, lien du manuel ; config/guide.json > actif = false
+      # coupe tout. L'état (identifiants seulement, aucun nom, purgé à 90 jours) passe d'une exécution à l'autre par le cache
+      # GitHub, jamais par git ; la tournée du Mac garde le sien et tourne en secours.
+      - name: Mini-guide, état précédent
+        if: ${{ !cancelled() }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/guide_etat
+          key: guide-etat-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: guide-etat-
+      - name: Mini-guide, envoi
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$HOME/guide_etat"; export GUIDE_ETAT="$HOME/guide_etat/guide_etat.json"
+          python3 tools/guide_dm.py tourner || echo "::warning::mini-guide : rien envoyé ou échec, réessai au passage suivant"
+      - name: Mini-guide, état suivant
+        if: ${{ !cancelled() }}
+        continue-on-error: true   # pas d'état à garder (actif = false) : avertissement sans rougir le relevé
+        uses: actions/cache/save@v4
+        with:
+          path: ~/guide_etat
+          key: guide-etat-${{ github.run_id }}-${{ github.run_attempt }}

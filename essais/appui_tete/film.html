@@ -1,0 +1,436 @@
+<!doctype html>
+<!-- Reel « Could you break out of your own car? » (en_ep60_headrest), pitch accepté par h le 16/11/2026 23:04 UTC
+     (/mnt/project-files/pitchs/2026-11-16_appui_tete_vitre.md, accroche choisie par h). Structure S3 (A ou B) adaptée :
+     la même voiture a une vitre avant FEUILLETÉE (A, elle tient) et une vitre arrière TREMPÉE (B, elle éclate) : cas cité par
+     AAA Club Alliance. Les frappes tombent sur une grille de 0,5 s décalée de 0,25 s (une note qui monte par événement,
+     silence avant les relances). Style pince = base fixe, une variable (l'accroche) : pas de métronome ni de carton GUIDE (h 16/11).
+     A  0-7,9 s, un seul plan : l'appui-tête frappe la vitre vers l'objectif (étoile de fissure sur tout l'écran), elle tient ;
+        2e coup ; recul sans coupe : la portière, deux vitres ; R1 4,75 s : la vitre B éclate en cubes vers l'objectif ;
+        retour sur A : 3e coup, elle tient
+     B  coupe d'une vitre feuilletée : verre / film plastique / verre, qui se collent ; le verre se fend, le film tient
+     C  pare-brise vu du siège : un caillou, une étoile, rien ne tombe sur tes genoux (A3)
+     D  R2 : AAA, 6 outils frappent la même vitre (6 notes qui montent), compteur « GOT THROUGH 0 »
+     E  1 modèle 2018 sur 3 : trois voitures, trois « ding », la 3e a des vitres latérales feuilletées
+     F  l'étiquette dans le coin de la vitre : TEMPERED / LAMINATED
+     G  A8 : l'appui-tête retombe comme un oreiller ; H : A9 « What does your window say? », fin
+     Voix : voix/voix_montee.wav (repères + pauses voix/reperes.json, ×1,12), décalée de VD. Sous-titres coupés sur les
+     pauses réelles de la voix. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/appui_tete/film.html sortie.mp4 --fps 30   (--set MUET=1 : sans textes) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="../../tools/impact_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const CYAN = '#5CD1FF', GLASS = '#BFE6F2', AMBER = '#FFB23A';
+// ------------------------------------------------------------------ temps : voix/reperes.json (×1,12) + VD ; grille 120 BPM
+const VD = 0.45;
+const R = {hook:0.0,hook_fin:1.725,same:2.038,same_fin:2.837,hit:2.944,hit_fin:3.467,explodes:3.958,explodes_fin:4.825,holds:5.227,holds_fin:7.429,inside:7.831,inside_fin:8.872,plastic:9.14,plastic_fin:12.096,windshield:12.497,windshield_fin:14.594,aaa:14.996,aaa_fin:18.148,zero:18.416,zero_fin:19.547,onein3:19.993,onein3_fin:23.148,label:23.55,label_fin:24.976,tempered:25.155,tempered_fin:26.854,pillow:27.345,pillow_fin:28.751,always:28.885,always_fin:29.775,question:30.222,question_fin:31.051};
+const V = {}; for (const k in R) V[k] = R[k] + VD;
+const BEAT = k => 0.25 + 0.5 * k;                         // grille : 0,25 / 0,75 / 1,25 …
+const T = {};
+T.hit1 = BEAT(0); T.hit2 = BEAT(2);                        // A : deux coups sur la vitre feuilletée (0,25 s, 1,25 s)
+T.back = [V.same - 0.1, V.hit_fin + 0.15];                 // A : recul jusqu'à la portière entière
+T.boom = BEAT(9);                                          // A : R1, la vitre trempée éclate (4,75 s, sur « explodes »)
+T.toA = [V.holds - 0.05, V.holds + 0.9];                   // A : retour sur la vitre avant
+T.hit3 = BEAT(14);                                         // A : 3e coup sur A, sur « holds » (7,25 s)
+T.B = V.inside - 0.2;                                      // B : coupe de la vitre
+T.sep = V.plastic + 0.05; T.glue = [BEAT(21), BEAT(22)];   // B : les couches s'écartent, puis se collent (10,75 / 11,25)
+T.crackB = BEAT(23);                                       // B : le verre se fend, le film tient (11,75)
+T.C = V.windshield - 0.2; T.stone = BEAT(27);              // C : le caillou frappe le pare-brise (13,75)
+T.D = V.aaa - 0.25; T.tools = [0, 1, 2, 3, 4, 5].map(k => BEAT(31 + k));   // D : 6 outils, 15,75 → 18,25
+T.zero = BEAT(37);                                         // D : « GOT THROUGH 0 » (18,75)
+T.E = V.onein3 - 0.2; T.cars = [BEAT(41), BEAT(42), BEAT(43)];             // E : 20,75 / 21,25 / 21,75
+T.lam = BEAT(45) - 0.25;                                   // E : vitres de la 3e voiture (22,25)
+T.F = V.label - 0.2; T.labelOn = BEAT(48); T.temp = BEAT(51); T.lami = BEAT(53);   // F : 24,25 / 25,75 / 26,75
+T.G = V.pillow - 0.2; T.flop = BEAT(57);                   // G : l'appui-tête retombe (28,75)
+T.H = V.question - 0.25;
+T.end = V.question_fin + 1.4;
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.E, T.F, T.G, T.H, T.end]; window.COUPES = [T.B, T.C, T.D, T.E, T.F, T.G, T.H];
+// sous-titres : chaque morceau commence sur une vraie pause de la voix (reperes.json → pauses)
+const SEGS = [
+  [R.hook, R.hook_fin, ["Could you break out", 0.96, "of your *own car?*"]],
+  [R.same, R.same_fin, ["Same *headrest.*"]],
+  [R.hit, R.hit_fin, ["Same *hit.*"]],
+  [R.explodes, R.explodes_fin, ["This one", 4.4, "*explodes.*"]],
+  [R.holds, R.holds_fin, ["This one...", 5.866, "just", 6.646, "*holds.*"]],
+  [R.inside, R.inside_fin, ["So what's *inside?*"]],
+  [R.plastic, R.plastic_fin, ["A sheet of *plastic,*", 10.32, "glued between", 11.0, "two layers of *glass.*"]],
+  [R.windshield, R.windshield_fin, ["That's why", 13.235, "a cracked *windshield*", 13.95, "doesn't fall in your *lap.*"]],
+  [R.aaa, R.aaa_fin, ["*AAA* hit this glass", 16.628, "with *six* escape tools."]],
+  [R.zero, R.zero_fin, ["*Zero*", 19.003, "got through."]],
+  [R.onein3, R.onein3_fin, ["And *one in three*", 21.0, "2018 models", 22.229, "had it on the *side windows.*"]],
+  [R.label, R.label_fin, ["Check the little *label*", 24.35, "in the corner."]],
+  [R.tempered, R.tempered_fin, ["*Tempered,*", 25.834, "or *laminated.*"]],
+  [R.pillow, R.pillow_fin, ["Your headrest", 28.156, "is a *pillow.*"]],
+  [R.always, R.always_fin, ["It *always* was."]]];
+const SUBS = []; for (const [a, b, parts] of SEGS) { const cuts = [a, ...parts.filter(p => typeof p === 'number'), b], txts = parts.filter(p => typeof p === 'string');
+  txts.forEach((p, i) => SUBS.push([cuts[i] + VD, cuts[i + 1] + VD + (i === txts.length - 1 ? 0.12 : -0.02), p])); }
+
+// ------------------------------------------------------------------ aides
+const C = { sky0: '#1B2A47', sky1: '#E9925A', sky2: '#F6C27A', ground: '#20262F', body: '#EDE6D6', bodyD: '#C9C0AC', bodyL: '#FFFBF1', trim: '#141922',
+  inside0: '#151B27', inside1: '#2C3547', seat: '#333B4A', seatL: '#46506A', rest: '#6B7486', restL: '#9AA3B4', restD: '#424956', chrome0: '#8E98A6', chrome1: '#F2F6FA',
+  red: '#D8392B', redD: '#8E1F16', yellow: '#F2C230', steel: '#AEB7C2' };
+function chip(s, x, y, a, col = CYAN, size = 44, fg = '#0B1220') { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.font = `900 ${size}px Inter, Arial, sans-serif`; const w = g.measureText(s).width + size * 1.1;
+  shadow(20, col); rr(x - w / 2, y - size * 0.8, w, size * 1.6, size * 0.8, col); noShadow(); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y + 2); g.restore(); }
+function vignette(k = 0.5) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 500, 1300, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function poly(P) { g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); }
+function inPoly(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j];
+  if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+const pop = (t, t0, d = 0.22) => t < t0 ? 0 : t > t0 + d ? 1 : 1 + 0.25 * Math.sin((t - t0) / d * Math.PI) * (1 - (t - t0) / d) + 0 * 0 || cl((t - t0) / (d * 0.4));
+
+// ------------------------------------------------------------------ fissures (déterministes, dans le plan du verre)
+function crackGeo(seed, n = 15) {
+  const rays = [];
+  for (let i = 0; i < n; i++) { const a0 = (i + rnd(seed + i) * 0.7) / n * TAU, pts = [[0, 0]]; let a = a0, r = 0;
+    for (let k = 1; k <= 7; k++) { r += 0.08 + 0.12 * rnd(seed * 3 + i * 11 + k); a += (rnd(seed + i * 7 + k * 13) - 0.5) * 0.35; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    rays.push({ pts, len: r }); }
+  const rings = [0.12, 0.25, 0.42, 0.62].map((f, k) => ({ f, gaps: rays.map((_, i) => rnd(seed + k * 31 + i * 5) < 0.62) }));
+  return { rays, rings };
+}
+const GEO = {}; const geo = s => GEO[s] || (GEO[s] = crackGeo(s));
+// p : 0 → 1 (croissance), Rr : rayon en px du monde ; milk : voile blanc du feuilleté au point d'impact
+function crack(x, y, Rr, p, seed, lw = 3.2, milk = 0, alpha = 1) {
+  if (p <= 0) return; const G = geo(seed); g.save(); g.translate(x, y); g.globalAlpha = alpha; g.lineJoin = 'round'; g.lineCap = 'round';
+  if (milk > 0) { g.fillStyle = rad(0, 0, 0, Rr * 0.22, [[0, `rgba(255,255,255,${0.75 * milk})`], [1, 'rgba(255,255,255,0)']]); g.beginPath(); g.arc(0, 0, Rr * 0.22, 0, TAU); g.fill(); }
+  const pass = (col, w, dx) => { g.strokeStyle = col; g.lineWidth = w;
+    G.rays.forEach(rw => { g.beginPath(); let started = false; for (let k = 0; k < rw.pts.length; k++) { const [px, py] = rw.pts[k], rr0 = Math.hypot(px, py);
+        if (rr0 > p * 1.05) break; const X = px * Rr + dx, Y = py * Rr + dx; if (!started) { g.moveTo(X, Y); started = true; } else g.lineTo(X, Y); } g.stroke(); });
+    G.rings.forEach(rg => { if (rg.f > p) return; const rr1 = rg.f * Rr; for (let i = 0; i < G.rays.length; i++) { if (!rg.gaps[i]) continue; const a = G.rays[i], b = G.rays[(i + 1) % G.rays.length];
+        const pa = a.pts[Math.min(a.pts.length - 1, Math.max(1, Math.round(rg.f / a.len * (a.pts.length - 1))))], pb = b.pts[Math.min(b.pts.length - 1, Math.max(1, Math.round(rg.f / b.len * (b.pts.length - 1))))];
+        const na = Math.hypot(...pa) || 1, nb = Math.hypot(...pb) || 1; g.beginPath(); g.moveTo(pa[0] / na * rr1 + dx, pa[1] / na * rr1 + dx); g.lineTo(pb[0] / nb * rr1 + dx, pb[1] / nb * rr1 + dx); g.stroke(); } }); };
+  pass('rgba(10,16,28,0.55)', lw + 2.5, 2); pass('rgba(255,255,255,0.95)', lw, 0);
+  g.restore();
+}
+const grow = (t, t0, d = 0.09) => t < t0 ? 0 : 1 - Math.pow(1 - cl((t - t0) / d), 3);
+
+// ------------------------------------------------------------------ la portière (monde : 1080 × 1920 à z = 1)
+const WA = [[118, 1010], [262, 690], [526, 668], [526, 1010]];     // vitre avant, FEUILLETÉE
+const WB = [[574, 668], [828, 676], [962, 1010], [574, 1010]];      // vitre arrière, TREMPÉE
+const RA = [380, 830, 0.9, -0.06], RB = [800, 830, 0.85, 0.05];              // appui-tête avant / arrière : centre, échelle, inclinaison
+const HIT_A = tipOf(RA[0], RA[1], RA[2], 1, RA[3]), HIT_B = tipOf(RB[0], RB[1], RB[2], 1, RB[3]);   // la pointe touche la vitre
+function outside(t) {
+  g.fillStyle = lin(0, -400, 0, 640, [[0, C.sky0], [0.55, '#5B4A6A'], [0.85, C.sky1], [1, C.sky2]]); g.fillRect(-900, -900, 2880, 1560);
+  g.fillStyle = 'rgba(255,214,150,0.6)'; g.beginPath(); g.arc(900, 520, 70, 0, TAU); g.fill();
+  g.fillStyle = '#2A2F3D'; for (let i = 0; i < 9; i++) { const x = -300 + i * 210, h = 60 + 110 * rnd(i + 3); g.fillRect(x, 640 - h, 150 + 40 * rnd(i), h + 20); }
+  g.fillStyle = C.ground; g.fillRect(-900, 1520, 2880, 1300);
+  g.fillStyle = 'rgba(255,255,255,0.07)'; for (let i = 0; i < 6; i++) g.fillRect(-500 + i * 420, 1700, 220, 16);
+}
+function interior(P, rest, t) {   // l'habitacle vu à travers la vitre : sombre, un dossier, un appui-tête
+  g.save(); poly(P); g.clip();
+  g.fillStyle = lin(0, 640, 0, 1020, [[0, C.inside1], [1, C.inside0]]); g.fillRect(0, 600, 1080, 450);
+  g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(0, 700, 1080, 6);
+  if (rest) rest(); g.restore();
+}
+function glassOver(P, alpha = 1, shine = 0.5) {   // le verre : teinte, reflet du ciel, deux traits de lumière
+  g.save(); poly(P); g.clip(); g.globalAlpha = alpha;
+  g.fillStyle = lin(0, 660, 0, 1010, [[0, 'rgba(160,200,230,0.30)'], [0.6, 'rgba(120,160,200,0.16)'], [1, 'rgba(240,170,110,0.22)']]); g.fillRect(0, 600, 1080, 450);
+  g.globalAlpha = alpha * shine; g.fillStyle = 'rgba(255,255,255,0.20)'; g.beginPath(); g.moveTo(150, 1010); g.lineTo(330, 660); g.lineTo(390, 660); g.lineTo(210, 1010); g.fill();
+  g.beginPath(); g.moveTo(610, 1010); g.lineTo(780, 660); g.lineTo(805, 660); g.lineTo(635, 1010); g.fill();
+  g.restore();
+}
+function doorBody(t, holeB) {
+  g.fillStyle = lin(0, 560, 0, 1560, [[0, C.bodyL], [0.08, C.body], [0.5, C.body], [0.52, C.bodyD], [0.56, C.body], [1, C.bodyD]]);
+  g.beginPath(); g.moveTo(-200, 1560); g.lineTo(-200, 1060); g.quadraticCurveTo(40, 600, 300, 600); g.lineTo(840, 600); g.quadraticCurveTo(1020, 610, 1140, 1000); g.lineTo(1280, 1060); g.lineTo(1280, 1560); g.closePath();
+  // trous des vitres (sans beginPath : même chemin que la caisse)
+  [WA, WB].forEach(P => { P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); }); g.fill('evenodd');
+  g.strokeStyle = C.trim; g.lineWidth = 14; g.lineJoin = 'round'; poly(WA); g.stroke(); poly(WB); g.stroke();
+  g.fillStyle = C.trim; g.fillRect(526, 660, 48, 356);                              // montant B
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(550, 1016); g.lineTo(550, 1560); g.stroke();   // joint des portes
+  g.beginPath(); g.moveTo(-200, 1180); g.lineTo(1280, 1180); g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 3; g.stroke();
+  [[420, 1100], [870, 1100]].forEach(([x, y]) => { rr(x - 70, y - 16, 140, 32, 16, '#B8AE98'); rr(x - 60, y - 10, 120, 18, 9, '#D9D0BC'); });   // poignées
+  g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(-200, 1500, 1480, 60);
+}
+// appui-tête « en attaque » : coussin vu de face, deux tiges chromées vers l'objectif ; d = 0 (au fond) → 1 (contre la vitre)
+function headrestAttack(x, y, s, d, tilt = 0) {
+  const k = s * (0.62 + 0.5 * d);
+  g.save(); g.translate(x, y); g.rotate(tilt); g.scale(k, k);
+  // coussin
+  shadow(30, 'rgba(0,0,0,0.5)', 0, 10); rr(-150, -120, 300, 190, 70, C.rest); noShadow();
+  g.fillStyle = lin(0, -120, 0, 70, [[0, C.restL], [0.5, C.rest], [1, C.restD]]); g.beginPath(); g.roundRect(-150, -120, 300, 190, 70); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 4; g.setLineDash([10, 8]); g.beginPath(); g.roundRect(-128, -100, 256, 150, 56); g.stroke(); g.setLineDash([]);
+  // tiges : de la base du coussin vers l'objectif (pointes plus grosses : plus près)
+  [-1, 1].forEach(sd => { const bx = sd * 62, by = 60, tx = sd * (78 + 30 * d), ty = 40 + 30 * d, rT = 15 + 9 * d;
+    g.strokeStyle = lin(bx - 12, 0, bx + 12, 0, [[0, C.chrome0], [0.5, C.chrome1], [1, C.chrome0]]); g.lineWidth = 22 + 8 * d; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(bx, by); g.lineTo(tx, ty); g.stroke();
+    g.fillStyle = rad(tx - rT * 0.3, ty - rT * 0.3, 1, rT, [[0, '#FFFFFF'], [0.5, C.chrome1], [1, C.chrome0]]); g.beginPath(); g.arc(tx, ty, rT, 0, TAU); g.fill(); });
+  g.restore();
+}
+// pointe gauche de l'appui-tête (point de contact), mêmes formules que ci-dessus
+function tipOf(x, y, s, d, tilt = 0) { const k = s * (0.62 + 0.5 * d), tx = -(78 + 30 * d), ty = 40 + 30 * d;
+  return [x + k * (tx * Math.cos(tilt) - ty * Math.sin(tilt)), y + k * (tx * Math.sin(tilt) + ty * Math.cos(tilt))]; }
+// approche : le coussin recule (anticipation), fonce, touche à tc, rebondit
+function lunge(t, tc, back = 0.32) { if (t < tc - back - 0.25) return 0.15; if (t < tc - back) return 0.15 - 0.15 * ss(tc - back - 0.25, tc - back, t);
+  if (t < tc) return Math.pow((t - (tc - back)) / back, 2.2); const u = t - tc; return Math.max(0.12, 1 - 1.8 * u + 0.12 * Math.exp(-u * 9) * Math.sin(u * 40)); }
+function headrestSeat(x, y, s) {   // appui-tête au repos sur un dossier (vu de dos / de face, tiges vers le bas)
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = C.chrome0; g.fillRect(-70, 50, 16, 60); g.fillRect(54, 50, 16, 60);
+  g.fillStyle = lin(0, -110, 0, 70, [[0, C.restL], [0.5, C.rest], [1, C.restD]]); g.beginPath(); g.roundRect(-140, -110, 280, 170, 64); g.fill(); g.restore(); }
+function seatBack(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = lin(0, 0, 0, 400, [[0, C.seatL], [1, C.seat]]); g.beginPath(); g.roundRect(-190, 0, 380, 520, 90); g.fill(); g.restore(); }
+
+// cubes de la vitre trempée : une grille sur la vitre B, chaque cube part vers l'objectif depuis le point d'impact
+const CUBES = (() => { const out = [], s = 22; for (let y = 672; y < 1010; y += s) for (let x = 578; x < 962; x += s) { const cx = x + s / 2, cy = y + s / 2;
+  if (!inPoly(WB, cx, cy)) continue; const i = out.length; out.push({ x: cx, y: cy, s: s * (0.75 + 0.35 * rnd(i + 5)), r: rnd(i + 9), k: rnd(i + 17), sp: rnd(i + 23) }); } return out; })();
+function cubes(t, t0) {
+  const dt = t - t0; if (dt < 0) return;
+  g.save();
+  CUBES.forEach((c, i) => {
+    const dx = c.x - HIT_B[0], dy = c.y - HIT_B[1], dist = Math.hypot(dx, dy) || 1, delay = dist / 2600;   // l'onde part du point d'impact
+    const u = dt - delay; if (u < 0) { g.fillStyle = 'rgba(220,240,250,0.55)'; g.fillRect(c.x - c.s / 2, c.y - c.s / 2, c.s - 2, c.s - 2); return; }
+    const toCam = c.k < 0.45, v = 260 + 900 * c.sp, life = toCam ? 0.7 : 1.3; if (u > life) return;
+    const zz = toCam ? 1 + 5.5 * u * (0.6 + c.sp) : 1 + 0.4 * u;                               // vers l'objectif : grossit vite
+    const px = c.x + dx / dist * v * u * (toCam ? 1.6 : 0.6) + (toCam ? (c.x - 540) * (zz - 1) * 0.5 : 0), py = c.y + dy / dist * v * u * 0.5 + 0.5 * 2600 * u * u * (toCam ? 0.3 : 1) + (toCam ? (c.y - 960) * (zz - 1) * 0.5 : 0);
+    const a = 1 - Math.pow(u / life, 2), sz = c.s * zz;
+    g.save(); g.translate(px, py); g.rotate((c.r - 0.5) * 12 * u); g.globalAlpha = a;
+    g.fillStyle = lin(-sz / 2, -sz / 2, sz / 2, sz / 2, [[0, 'rgba(255,255,255,0.95)'], [0.5, 'rgba(170,220,240,0.75)'], [1, 'rgba(90,150,190,0.85)']]);
+    g.beginPath(); g.roundRect(-sz / 2, -sz / 2, sz, sz, sz * 0.18); g.fill();
+    if (c.r > 0.7) { g.fillStyle = 'rgba(255,255,255,0.95)'; g.fillRect(-sz * 0.3, -sz * 0.3, sz * 0.22, sz * 0.22); }
+    g.restore(); });
+  g.restore();
+}
+function crazing(t, t0) { const k = (t - t0) * 30; if (k < 0 || k > 3) return;   // 2-3 images : la vitre devient une mosaïque juste avant de partir
+  g.save(); poly(WB); g.clip(); g.globalAlpha = 1 - k / 3; g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 2.5;
+  for (let x = 578; x < 970; x += 22) { g.beginPath(); for (let y = 670; y < 1012; y += 11) g.lineTo(x + 5 * Math.sin(y * 0.09 + x), y); g.stroke(); }
+  for (let y = 672; y < 1012; y += 22) { g.beginPath(); for (let x = 574; x < 970; x += 11) g.lineTo(x, y + 5 * Math.sin(x * 0.08 + y)); g.stroke(); } g.restore(); }
+
+// ------------------------------------------------------------------ A : un seul plan, de 0 à T.B
+function camA(t) {   // z et centre : très près de la vitre A, recul sur la portière, retour sur A
+  const zb = ss(T.back[0], T.back[1], t), za = sm(T.toA[0], T.toA[1], t);
+  const z = lerp(lerp(3.3, 1.0, zb), 1.75, za), cx = lerp(lerp(HIT_A[0] + 60, 540, zb), 330, za), cy = lerp(lerp(HIT_A[1] - 70, 900, zb), 860, za);
+  return { z, cx, cy };
+}
+function shotA(t) {
+  const { z, cx, cy } = camA(t);
+  const I1 = Impact.tier('moyen'), IB = Impact.tier('gros'), I3 = Impact.tier('petit');
+  const s1 = Impact.secousse(t, T.hit1, I1), s2 = Impact.secousse(t, T.hit2, I1), sB = Impact.secousse(t, T.boom, IB), s3 = Impact.secousse(t, T.hit3, Impact.tier('moyen'));
+  const sx = s1.x + s2.x + sB.x + s3.x, sy = s1.y + s2.y + sB.y + s3.y, sr = s1.rot + s2.rot + sB.rot + s3.rot;
+  g.save(); g.translate(540 + sx, 960 + sy); g.rotate(sr); g.scale(z, z); g.translate(-cx, -cy);
+  outside(t);
+  // vitre A : l'appui-tête de devant frappe trois fois
+  const dA = t < T.hit2 - 0.6 ? lunge(t, T.hit1) : t < T.hit3 - 0.9 ? lunge(t, T.hit2) : lunge(t, T.hit3, 0.36);
+  const restA = () => { seatBack(330, 960, 0.9); headrestAttack(RA[0], RA[1], RA[2], dA, RA[3]); };
+  interior(WA, restA, t);
+  // vitre B : appui-tête arrière, qui attend puis fonce ; après l'éclatement, plus de verre
+  const dB = t < T.back[0] ? 0 : lunge(t, T.boom, 0.3);
+  const restB = () => { seatBack(760, 930, 0.85); headrestAttack(RB[0], RB[1], RB[2], t < T.boom + 0.5 ? dB : 0.15, RB[3]); };
+  interior(WB, restB, t);
+  // verre A + fissures
+  glassOver(WA, 1, 0.55);
+  g.save(); poly(WA); g.clip();
+  const bulge = 0.08 * grow(t, T.hit3, 0.2);
+  crack(HIT_A[0], HIT_A[1], 330, grow(t, T.hit1), 11, 2.6, 0.7 * grow(t, T.hit1));
+  crack(HIT_A[0] + 6, HIT_A[1] + 4, 420, grow(t, T.hit2) * 0.7, 23, 2.4, 0);
+  crack(HIT_A[0] - 4, HIT_A[1] - 2, 520, grow(t, T.hit3, 0.14) * 0.85, 37, 2.2, 0.9 * grow(t, T.hit3));
+  if (bulge > 0) { g.fillStyle = rad(HIT_A[0], HIT_A[1], 0, 200, [[0, `rgba(255,255,255,${bulge * 3})`], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, 600, 1080, 450); }
+  g.restore();
+  // verre B : intact, puis mosaïque, puis rien (les cubes partent)
+  if (t < T.boom) glassOver(WB, 1, 0.55); else crazing(t, T.boom);
+  doorBody(t);
+  cubes(t, T.boom);
+  // étiquettes (1 mot, ce que l'image montre déjà)
+  g.restore();
+  const tA = ss(T.hit3 + 0.15, T.hit3 + 0.35, t) * (1 - ss(T.B - 0.15, T.B, t)), tB = ss(T.boom + 0.35, T.boom + 0.55, t) * (1 - ss(T.toA[0], T.toA[0] + 0.3, t));
+  chip('TEMPERED', 540 + (HIT_B[0] - cx) * z, 960 + (640 - cy) * z, tB, CYAN, 46);
+  chip('LAMINATED', 540 + (HIT_A[0] - cx) * z, 960 + (640 - cy) * z, tA, ORANGE, 46);
+  vignette(0.45);
+  Impact.eclat(g, t, T.boom, IB.eclat);
+}
+
+// ------------------------------------------------------------------ B : coupe d'une vitre feuilletée
+function slab(x, y, w, h, col, edge, cracked = 0, seed = 1) {
+  g.save(); shadow(26, 'rgba(0,0,0,0.45)', 0, 12); rr(x - w / 2, y - h / 2, w, h, 10, col); noShadow();
+  g.fillStyle = lin(x - w / 2, 0, x + w / 2, 0, [[0, 'rgba(255,255,255,0.35)'], [0.3, 'rgba(255,255,255,0.05)'], [1, 'rgba(0,0,0,0.12)']]); g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, 10); g.fill();
+  g.strokeStyle = edge; g.lineWidth = 4; g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, 10); g.stroke();
+  if (cracked > 0) { g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, 10); g.clip(); g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 3.5;
+    for (let i = 0; i < 9; i++) { const yy = y - h / 2 + (i + 0.5) / 9 * h + (rnd(seed + i) - 0.5) * 50, p = cl(cracked * 1.6 - i * 0.07); if (p <= 0) continue;
+      g.beginPath(); g.moveTo(x - w / 2, yy); for (let k = 1; k <= 4; k++) g.lineTo(x - w / 2 + w * k / 4 * p, yy + (rnd(seed * 7 + i * 5 + k) - 0.5) * 60); g.stroke(); } }
+  g.restore();
+}
+function shotB(t) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#141C2B'], [1, NAVY]]); g.fillRect(0, 0, 1080, 1920);
+  const zin = 1.25 - 0.25 * sm(T.B, T.B + 0.6, t);                 // arrive en avançant
+  g.save(); g.translate(540, 900); g.scale(zin, zin); g.translate(-540, -900);
+  const ex = 1 - ss(T.glue[0] - 0.25, T.glue[1], t), sep = ss(T.sep - 0.2, T.sep + 0.3, t) * ex;   // écartement
+  const glueL = ss(T.glue[0] - 0.12, T.glue[0], t), glueR = ss(T.glue[1] - 0.12, T.glue[1], t);
+  const gx1 = lerp(lerp(450, 300, sep), 450, 0) - (1 - glueL) * 0 , gx2 = 630 + 150 * sep * (1 - glueR) + 0;
+  const xL = lerp(460, 300, sep * (1 - glueL)), xR = lerp(620, 780, sep * (1 - glueR)), H = 980, cr = grow(t, T.crackB, 0.25);
+  const bend = 14 * cr;
+  g.save(); g.translate(0, bend);
+  slab(xL, 900, 120, H, 'rgba(178,222,238,0.92)', '#E8FAFF', cr, 3);
+  slab(540, 900, 40, H, 'rgba(255,107,26,0.95)', '#FFC08F', 0);
+  slab(xR, 900, 120, H, 'rgba(178,222,238,0.92)', '#E8FAFF', cr, 9);
+  g.restore();
+  // la pointe d'un marteau frappe le verre de gauche ; il se fend, rien ne tombe
+  if (t > T.crackB - 0.4 && t < T.crackB + 0.8) { const d = t < T.crackB ? Math.pow((t - (T.crackB - 0.4)) / 0.4, 2) : Math.max(0, 1 - 2.5 * (t - T.crackB));
+    const hx = lerp(-60, xL - 70, d); g.save(); g.translate(hx, 900); g.fillStyle = C.steel; g.beginPath(); g.moveTo(10, -30); g.lineTo(10, 30); g.lineTo(0, 0); g.closePath(); g.fill();
+    rr(-160, -34, 170, 68, 12, C.steel); rr(-420, -22, 270, 44, 18, C.red); g.restore(); }
+  g.restore();
+  const la = ss(T.sep + 0.15, T.sep + 0.4, t) * (1 - ss(T.glue[0] - 0.2, T.glue[0], t));
+  chip('GLASS', xL, 330, la, GLASS, 42); chip('PLASTIC', 540, 1410, la, ORANGE, 42); chip('GLASS', xR, 330, la, GLASS, 42);
+  vignette(0.4);
+}
+
+// ------------------------------------------------------------------ C : le pare-brise vu du siège (A3)
+const WS = [[70, 360], [1010, 360], [1120, 1180], [-40, 1180]];
+function shotC(t) {
+  const I = Impact.tier('moyen'), s = Impact.secousse(t, T.stone, I);
+  g.save(); g.translate(s.x, s.y);
+  g.fillStyle = lin(0, 300, 0, 1200, [[0, '#3B4D74'], [0.6, '#E39A63'], [1, '#F3C786']]); g.fillRect(-100, 0, 1280, 1300);
+  // route qui file vers l'horizon
+  g.fillStyle = '#2B313C'; g.beginPath(); g.moveTo(470, 900); g.lineTo(610, 900); g.lineTo(1100, 1200); g.lineTo(-20, 1200); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.7)'; for (let i = 0; i < 6; i++) { const u = ((t * 1.2 + i / 6) % 1), y = 900 + 300 * u * u, w = 4 + 20 * u * u; g.fillRect(540 - w / 2, y, w, 8 + 40 * u * u); }
+  // le caillou qui arrive vers l'objectif
+  if (t < T.stone) { const u = cl((t - (T.stone - 0.45)) / 0.45); if (u > 0) { const r = 4 + 34 * u * u * u; g.fillStyle = '#6E6458'; g.beginPath(); g.arc(lerp(560, 430, u), lerp(905, 700, u), r, 0, TAU); g.fill(); } }
+  g.save(); poly(WS); g.clip(); g.fillStyle = 'rgba(150,190,230,0.12)'; g.fillRect(0, 0, 1080, 1300);
+  crack(430, 700, 620, grow(t, T.stone, 0.5), 51, 3.4, 0.8 * grow(t, T.stone)); g.restore();
+  // montants, tableau de bord, volant
+  g.fillStyle = '#0E121A'; g.beginPath(); g.moveTo(-100, 0); g.lineTo(1180, 0); g.lineTo(1180, 360); g.lineTo(-100, 360); g.fill();
+  g.beginPath(); g.moveTo(70, 360); g.lineTo(-40, 1180); g.lineTo(-100, 1180); g.lineTo(-100, 360); g.fill(); g.beginPath(); g.moveTo(1010, 360); g.lineTo(1120, 1180); g.lineTo(1180, 1180); g.lineTo(1180, 360); g.fill();
+  g.fillStyle = lin(0, 1160, 0, 1500, [[0, '#262C38'], [1, '#141821']]); g.beginPath(); g.moveTo(-100, 1240); g.quadraticCurveTo(540, 1130, 1180, 1240); g.lineTo(1180, 2000); g.lineTo(-100, 2000); g.fill();
+  g.strokeStyle = '#090C12'; g.lineWidth = 64; g.beginPath(); g.arc(540, 1700, 330, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
+  g.strokeStyle = '#1E232D'; g.lineWidth = 16; g.beginPath(); g.arc(540, 1700, 330, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+  g.restore();
+  vignette(0.45);
+}
+
+// ------------------------------------------------------------------ D : R2, les 6 outils d'AAA sur la même vitre
+const TOOLP = [[300, 800], [380, 900], [250, 920], [420, 760], [340, 960], [460, 880]];
+function hammerTool(x, y, s, rot, kind) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  if (kind === 0) { rr(-30, 0, 60, 300, 24, C.red); rr(-24, 10, 18, 260, 9, 'rgba(255,255,255,0.18)'); rr(-90, -46, 180, 60, 14, C.steel);
+    g.fillStyle = '#E9EEF3'; g.beginPath(); g.moveTo(-90, -46); g.lineTo(-120, -16); g.lineTo(-90, 14); g.fill(); g.beginPath(); g.moveTo(90, -46); g.lineTo(120, -16); g.lineTo(90, 14); g.fill(); }
+  else { rr(-34, -40, 68, 220, 30, C.yellow); rr(-26, -30, 16, 190, 8, 'rgba(255,255,255,0.3)'); rr(-10, -70, 20, 34, 6, C.steel); g.fillStyle = '#E9EEF3'; g.beginPath(); g.moveTo(-8, -70); g.lineTo(0, -84); g.lineTo(8, -70); g.fill(); }
+  g.restore(); }
+function shotD(t) {
+  const z = 1.75, cx = 330, cy = 845;
+  let sx = 0, sy = 0; T.tools.forEach(tc => { const s = Impact.secousse(t, tc, Impact.tier('petit')); sx += s.x; sy += s.y; });
+  const s0 = Impact.secousse(t, T.zero, Impact.tier('moyen')); sx += s0.x; sy += s0.y;
+  g.save(); g.translate(540 + sx, 960 + sy); g.scale(z, z); g.translate(-cx, -cy);
+  outside(t); interior(WA, () => seatBack(330, 930, 0.9), t); glassOver(WA, 1, 0.55);
+  g.save(); poly(WA); g.clip(); T.tools.forEach((tc, i) => crack(TOOLP[i][0], TOOLP[i][1], 95 + 25 * rnd(i + 3), grow(t, tc, 0.08), 61 + i * 7, 2.0, 0.6 * grow(t, tc))); g.restore();
+  doorBody(t);
+  // l'outil du moment : arrive de la droite vers la vitre, frappe, repart
+  T.tools.forEach((tc, i) => { if (t < tc - 0.3 || t > tc + 0.28) return; const d = t < tc ? Math.pow((t - (tc - 0.3)) / 0.3, 2) : Math.max(0, 1 - 4 * (t - tc));
+    const [px, py] = TOOLP[i], kind = i % 2 === 0 ? 0 : 1; hammerTool(lerp(px + 420, px + 40, d), lerp(py - 80, py + 30, d), lerp(1.25, 0.8, d) / 1.75 * 1.2, lerp(-0.7, 0.15, d) * (kind ? 0.5 : 1), kind); });
+  g.restore();
+  vignette(0.45);
+  // compteur : 6 outils, 0 à travers
+  if (!MUET) { const a = ss(T.D, T.D + 0.3, t); g.save(); g.globalAlpha = a; rr(130, 200, 820, 250, 36, 'rgba(10,16,28,0.82)'); g.restore();
+    txt('ESCAPE TOOLS', 540, 255, 44, CREAM, a, 900);
+    for (let i = 0; i < 6; i++) { const on = t >= T.tools[i], b = on ? 1 + 0.3 * Math.exp(-(t - T.tools[i]) * 10) : 1, x = 215 + i * 130;
+      g.save(); g.globalAlpha = a; g.translate(x, 345); g.scale(b * 0.95, b * 0.95); rr(-50, -50, 100, 100, 22, on ? ORANGE : 'rgba(244,241,234,0.15)'); g.restore();
+      if (on) hammerTool(x, 345 + 10, 0.2, 0.7, i % 2 === 0 ? 0 : 1); } }
+  const zs = t < T.zero ? 0 : 1 + 0.6 * Math.exp(-(t - T.zero) * 9) * Math.cos((t - T.zero) * 18);
+  if (zs > 0 && !MUET) { g.save(); g.translate(540, 820); g.scale(zs, zs); rr(-300, -170, 600, 340, 50, 'rgba(10,16,28,0.88)'); g.restore();
+    txt('0', 540, 790, 230 * zs, ORANGE, 1, 900); txt('GOT THROUGH', 540, 930, 54 * zs, CREAM, 1, 900); }
+}
+
+// ------------------------------------------------------------------ E : 1 modèle 2018 sur 3
+function miniCar(x, y, s, lam, t) { g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = '#0A0E15'; [[-170, 120], [170, 120]].forEach(([wx, wy]) => { g.beginPath(); g.arc(wx, wy, 58, 0, TAU); g.fill(); });
+  g.fillStyle = lin(0, -120, 0, 140, [[0, C.bodyL], [0.5, C.body], [1, C.bodyD]]); g.beginPath(); g.moveTo(-300, 120); g.lineTo(-300, 30); g.quadraticCurveTo(-260, -10, -160, -20);
+  g.lineTo(-90, -110); g.lineTo(110, -110); g.lineTo(200, -20); g.quadraticCurveTo(290, -10, 300, 30); g.lineTo(300, 120); g.closePath(); g.fill();
+  const win = [[[-150, -24], [-82, -96], [-8, -96], [-8, -24]], [[8, -24], [8, -96], [100, -96], [170, -24]]];
+  win.forEach(P => { poly(P); g.fillStyle = lam > 0 ? `rgba(${Math.round(lerp(40, 255, lam))},${Math.round(lerp(60, 107, lam))},${Math.round(lerp(90, 26, lam))},0.95)` : '#22304A'; g.fill(); });
+  g.fillStyle = '#0A0E15'; [[-170, 120], [170, 120]].forEach(([wx, wy]) => { g.beginPath(); g.arc(wx, wy, 52, 0, TAU); g.fill(); g.fillStyle = '#9AA3AF'; g.beginPath(); g.arc(wx, wy, 22, 0, TAU); g.fill(); g.fillStyle = '#0A0E15'; });
+  g.restore(); }
+function shotE(t) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#18233A'], [1, NAVY]]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(0, 1180, 1080, 6);
+  const xs = [200, 540, 880];
+  xs.forEach((x, i) => { const tc = T.cars[i]; if (t < tc) { g.save(); g.globalAlpha = 0.22; miniCar(x, 1080, 0.52, 0, t); g.restore(); return; } const p = 0.22 + 0.78 * Math.min(1, (t - tc) / 0.12), b = 1 + 0.18 * Math.exp(-(t - tc) * 8) * Math.cos((t - tc) * 20);
+    const lam = i === 2 ? ss(T.lam, T.lam + 0.25, t) : 0; g.save(); g.globalAlpha = p; miniCar(x, 1080, 0.52 * b, lam, t); g.restore(); });
+  const one = ss(T.cars[2] + 0.05, T.cars[2] + 0.3, t);
+  if (!MUET) { txt('1 IN 3', 540, 620, 190 * (0.85 + 0.15 * one), ORANGE, one, 900); txt('2018 MODELS', 540, 780, 64, CREAM, ss(T.cars[0], T.cars[0] + 0.3, t), 900); }
+  chip('LAMINATED', 880, 900, ss(T.lam + 0.1, T.lam + 0.35, t), ORANGE, 40);
+  vignette(0.4);
+}
+
+// ------------------------------------------------------------------ F : l'étiquette dans le coin de la vitre
+function shotF(t) {
+  const z = 1 + 0.25 * sm(T.F, T.labelOn + 0.3, t);
+  g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#6A84A6'], [0.6, '#A9BCD0'], [1, '#E9B486']]); g.fillRect(-200, -200, 1480, 2400);
+  g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.moveTo(-100, 1700); g.lineTo(500, -100); g.lineTo(620, -100); g.lineTo(20, 1700); g.fill();
+  // bande noire pointillée (sérigraphie) du bord de la vitre, en bas à gauche
+  g.fillStyle = '#0B0E14'; g.fillRect(-200, 1500, 1480, 500); g.fillRect(-200, -200, 160, 2400);
+  for (let i = 0; i < 26; i++) for (let j = 0; j < 4; j++) { const r = 12 - j * 3; if (r <= 0) continue; g.beginPath(); g.arc(-40 + i * 46, 1478 - j * 34, r, 0, TAU); g.fill(); g.beginPath(); g.arc(-20 + j * 34, 1450 - i * 46, r, 0, TAU); g.fill(); }
+  // l'étiquette gravée
+  const a = ss(T.labelOn - 0.05, T.labelOn + 0.2, t);
+  g.save(); g.globalAlpha = 0.85 * a; g.strokeStyle = '#FFFFFF'; g.fillStyle = '#FFFFFF'; g.lineWidth = 6;
+  g.beginPath(); g.arc(300, 980, 70, 0, TAU); g.stroke(); g.font = '900 64px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('UH', 300, 984);
+  g.font = '700 48px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.fillText('DOT 459  M123', 400, 960); g.fillText('AS2    43R-00098', 400, 1020);
+  g.restore();
+  const wT = ss(T.temp - 0.05, T.temp + 0.1, t) * (1 - ss(T.lami - 0.08, T.lami, t)), wL = ss(T.lami, T.lami + 0.12, t);
+  const word = (s, col, al, t0) => { if (al < 0.01) return; const b = 1 + 0.2 * Math.exp(-(t - t0) * 10); g.save(); g.globalAlpha = al; g.translate(560, 1170); g.scale(b, b); rr(-350, -80, 700, 160, 46, 'rgba(10,16,28,0.88)');
+    g.font = '900 92px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; shadow(30, col); g.fillStyle = col; g.fillText(s, 0, 0); noShadow(); g.restore(); };
+  if (!MUET) { word('TEMPERED', CYAN, wT, T.temp); word('LAMINATED', ORANGE, wL, T.lami);
+    if (t < T.temp) { g.save(); g.globalAlpha = 0.85 * a; rr(210, 1090, 700, 160, 46, 'rgba(10,16,28,0.88)'); g.fillStyle = '#FFFFFF'; g.font = '900 110px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('? ? ? ? ?', 560, 1170); g.restore(); } }
+  g.restore();
+  // une loupe qui arrive sur le coin (le geste du spectateur)
+  const la = ss(T.F, T.F + 0.35, t) * (1 - ss(T.labelOn, T.labelOn + 0.3, t));
+  if (la > 0) { g.save(); g.globalAlpha = la; g.strokeStyle = CREAM; g.lineWidth = 14; g.beginPath(); g.arc(560, 1060, 300, 0, TAU); g.stroke(); g.restore(); }
+  vignette(0.4);
+}
+
+// ------------------------------------------------------------------ G : A8, l'appui-tête est un oreiller
+function shotG(t) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#1A2232'], [1, '#0B0F17']]); g.fillRect(0, 0, 1080, 1920);
+  seatBack(540, 1000, 1.6);
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.roundRect(540 - 1.6 * 160, 1000 + 1.6 * 120, 1.6 * 320, 10, 5); g.fill();   // couture du dossier
+  g.fillStyle = '#0B0F17'; [-69, 69].forEach(dx => { g.beginPath(); g.roundRect(540 + 1.9 * dx - 22, 994, 44, 22, 8); g.fill(); });   // douilles des tiges
+  const tf = T.flop, fall = t < tf ? 1 - Math.pow(cl((t - (tf - 0.55)) / 0.55), 2) : 0;
+  const u = t - tf, sq = t < tf ? 0 : 0.28 * Math.exp(-u * 7) * Math.cos(u * 22);   // écrasement puis ressort
+  const y = 820 - 900 * fall + (t < tf ? 0 : 20 * sq);
+  g.save(); g.translate(540, y + 110); g.scale(1.9 * (1 + sq), 1.9 * (1 - sq)); g.translate(0, -110);
+  g.fillStyle = lin(-80, 0, 80, 0, [[0, C.chrome0], [0.5, '#F2F5F8'], [1, C.chrome0]]); g.fillRect(-78, 50, 18, 100); g.fillRect(60, 50, 18, 100);
+  g.fillStyle = lin(0, -110, 0, 70, [[0, C.restL], [0.5, C.rest], [1, C.restD]]); shadow(30, 'rgba(0,0,0,0.5)', 0, 14); g.beginPath(); g.roundRect(-150, -110, 300, 180, 70); g.fill(); noShadow();
+  g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 3; g.setLineDash([9, 7]); g.beginPath(); g.roundRect(-128, -90, 256, 140, 56); g.stroke(); g.setLineDash([]);
+  g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.ellipse(-40, -60, 80, 26, -0.1, 0, TAU); g.fill();
+  g.restore();
+  vignette(0.5);
+}
+
+// ------------------------------------------------------------------ H : A9, fin du film
+function shotH(t) {
+  const a = ss(T.H, T.H + 0.25, t);
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  if (MUET) return;
+  txt('WHAT DOES', 540, 600, 104, CREAM, a, 900); txt('YOUR WINDOW', 540, 730, 104, CREAM, a, 900); txt('SAY?', 540, 880, 150, ORANGE, a, 900);
+    [['TEMPERED', 1100, CYAN], ['LAMINATED', 1250, ORANGE]].forEach(([s, y, col], i) => { const b = sm(V.question + 0.35 + i * 0.15, V.question + 0.6 + i * 0.15, t);
+      g.save(); g.globalAlpha = b; g.translate(540, y); g.scale(0.85 + 0.15 * b, 0.85 + 0.15 * b); g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.roundRect(-270, -54, 540, 108, 54); g.stroke(); g.restore();
+      txt(s, 540, y + 2, 56, col, b, 900); });
+}
+
+function subCap(str, t, a, b) {       // sous-titres de la série : très gras, blanc à contour sombre, mot clé *entre étoiles* en orange
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1500, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements sonores (tous sur la grille sauf les coupes)
+const EV = [['A', 0], ['hit1', T.hit1], ['hit2', T.hit2], ['back', T.back[0]], ['preboom', T.boom - 0.45], ['boom', T.boom], ['toA', T.toA[0]], ['hit3', T.hit3],
+  ['B', T.B], ['sep', T.sep], ['glue1', T.glue[0]], ['glue2', T.glue[1]], ['crackB', T.crackB],
+  ['C', T.C], ['stone', T.stone],
+  ['D', T.D], ['pretools', T.tools[0] - 0.4], ...T.tools.map((x, i) => ['tool' + (i + 1), x]), ['zero', T.zero],
+  ['E', T.E], ['car1', T.cars[0]], ['car2', T.cars[1]], ['car3', T.cars[2]], ['lam', T.lam],
+  ['F', T.F], ['labelOn', T.labelOn], ['temp', T.temp], ['lami', T.lami],
+  ['G', T.G], ['flop', T.flop], ['H', T.H]];
+window.timeline = () => ({ dur: T.end, beat0: 0.25, bpm: 120, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.D) shotC(t); else if (t < T.E) shotD(t);
+  else if (t < T.F) shotE(t); else if (t < T.G) shotF(t); else if (t < T.H) shotG(t); else shotH(t);
+  if (!MUET && t < T.H) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>

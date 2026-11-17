@@ -1,0 +1,38 @@
+{
+ "id": "coince_neige_v1",
+ "lang": "en",
+ "voice_style": "conteur",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Stuck in snow, you floor the gas... and your car gives you less power."
+  },
+  {
+   "key": "protect",
+   "text": "It's not failing. It's trying to protect you."
+  },
+  {
+   "key": "sensor",
+   "text": "Inside the hub, sensors see three dead wheels and one spinning fast. Just like an icy highway spinout."
+  },
+  {
+   "key": "brake",
+   "text": "So the computer brakes that wheel, and cuts your power."
+  },
+  {
+   "key": "tell",
+   "text": "Tell it you've got this."
+  },
+  {
+   "key": "manual",
+   "text": "Even Toyota's manual says: you may need to turn traction control off to rock the vehicle free."
+  },
+  {
+   "key": "back",
+   "text": "Once you're moving, turn it right back on."
+  }
+ ],
+ "ligne_cle": "It's not failing. It's trying to protect you.",
+ "sources": "Toyota Tundra (manuel, manualslib p. 270-271, relu 15/11) : « If the vehicle gets stuck in fresh snow or mud, VSC and TRAC may reduce power from the engine to the wheels. You may need to turn the system off to enable you to rock the vehicle in order to free it. » ; appui bref = TRAC OFF, > 3 s à l'arrêt = VSC OFF aussi ; « Push the switch again to turn the system back on ». Honda (manuel 2018, honda.ca) : « It assists in maintaining traction on slippery surfaces by regulating engine output and selectively applying the brakes. » ; « Traction control stops functioning, which may make it easier when trying to free your vehicle if it is stuck in mud or snow. Immediately after freeing your vehicle, be sure to switch VSA on again. » Non dit : aucune autre marque, aucun chiffre ; « three standing still » = simplification du principe (comparaison des vitesses de roue).",
+ "blueprint": "h 16/11 00:39 : blueprint 22 s ; corrections : « cuts the engine » → « cuts your power » (Honda : regulating engine output) ; citation Toyota reprise mot pour mot (« may need to ») ; pas de phrase d'envoi (choix du blueprint : rebouclage)."
+}

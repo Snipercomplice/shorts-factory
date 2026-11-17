@@ -5,6 +5,8 @@ Usage :
   python3 tools/voix_gemini.py episodes/<id>             # → episodes/<id>/voix.mp3 (montage YouTube)
   python3 tools/voix_gemini.py episodes/<id> --tiktok    # → episodes/<id>/voix_tiktok.mp3 (lignes TikTok insérées)
   python3 tools/voix_gemini.py --long episodes_fr/<id>   # vidéo longue FR : voix Algieba par paragraphe (tools/voix_long.py)
+Dialogue à deux voix (17/11, Reel « ce que papa dit ») : dans script.json, "speakers": {"Narrator": "Kore", "Dad": "Algenib"}
+et "speaker" sur chaque ligne ; "voice_style": "dialogue" ; une seule requête multiSpeakerVoiceConfig (même API, même licence).
 
 La clé n'est jamais dans le code : depuis le cloud, le proxy injecte l'en-tête x-goog-api-key.
 Ailleurs, définir GEMINI_API_KEY. Pas de graine : chaque appel varie un peu, ne relancer que si la prise
@@ -37,6 +39,22 @@ key word at the end of each sentence. Warm, expressive, varied pitch, never flat
 Pace: lively, quick on the set-up, a touch slower on the reveal and the advice, short natural pauses between sentences.
 #### TRANSCRIPT
 """,
+# « confidence » (17/11, Reels siège couché et galette) : la narratrice parle en « je » à un ami et avoue une erreur
+# qu'elle faisait (touche perso, h 17/11 17:29). Voix de FEMME dite en toutes lettres : le profil « urgence » (vétéran
+# pompier, voix grave) a fait sonner Kore comme un homme sur le capot (h 17/11 17:01 « la voix c'est devenu un homme »).
+            "confidence": """# AUDIO PROFILE
+A young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch,
+telling a close friend something she learned the hard way. Keep her voice light and feminine throughout: never deep,
+never husky, never low, never whispered.
+## THE SCENE
+Daytime, chatting with one friend. Not a presenter, not an ad: a real person talking, slightly amused at herself.
+### DIRECTOR'S NOTES
+Style: conversational and intimate, like a voice note to a friend. The first sentence pulls the listener in with quiet
+intrigue. The "I" sentence is a small honest confession, with a hint of a self-aware smile. The sentence starting with
+"But" turns serious and plain, no drama. The last sentence is relaxed and friendly. Never a sales voice, never a lecture.
+Pace: natural speaking speed, small breaths between sentences, a short beat before "But".
+#### TRANSCRIPT
+""",
 # « nature » (12/11, Reel explicatif jasmin) : film d'animation poétique et botanique, la voix émerveille sans vendre
             "nature": """# AUDIO PROFILE
 A warm, gentle American narrator for a beautiful animated nature Short about a flower, close to a calm documentary storyteller.
@@ -45,6 +63,32 @@ Late evening in a quiet garden. Sharing a small secret of nature with one viewer
 ### DIRECTOR'S NOTES
 Style: intimate, warm, quietly amazed, a hint of a smile. Let the question land with real curiosity. Never a sales voice, never childish, never dramatic.
 Pace: natural and flowing, like a good short-video narrator: never slow, never rushed, only brief breaths between sentences, a short pause after the question.
+#### TRANSCRIPT
+""",
+# « urgence » (17/11, Reel capot qui fume) : narratrice qui prévient une amie, parlé naturel (v2 : la v1 « pompier vétéran » sonnait comme un homme)
+            "urgence": """# AUDIO PROFILE
+A woman in her thirties, the series narrator: warm, low-pitched but clearly female, American, close to the microphone.
+She talks like a real person warning a friend she cares about, not like a trailer, a firefighter or an announcer.
+## THE SCENE
+Night, roadside. Smoke is coming out of the hood and the listener's hand is already on the latch.
+### DIRECTOR'S NOTES
+Style: natural, conversational, quietly urgent; contractions sound relaxed ("Smoke's", "hand's", "can't"). Never shouting,
+never dramatic, never a sales voice. "Don't." is a calm, firm word on its own after a short pause. "I know. You just want a
+look." is understanding, almost gentle. The pan-fire image is said as something everyone already knows. The last line is
+plain and sincere, not a slogan.
+Pace: normal conversation, natural breaths between sentences. Read only the transcript, word for word, nothing added.
+#### TRANSCRIPT
+""",
+# « dialogue » (17/11, Reel « ce que papa dit ») : narratrice Kore + papa (voix d'homme) ; humour pince-sans-rire
+            "dialogue": """# AUDIO PROFILE
+Two voices for a funny animated car Short.
+Narrator: a warm, witty American female storyteller with dry humor and a slight smile, brisk and expressive.
+Dad: a gravelly American dad in the passenger seat, deadpan, unimpressed and completely sure of himself, saying each
+line flat and slow, like he has said it a thousand times.
+## DIRECTOR'S NOTES
+Sharp comedic timing, short natural pauses between speakers. The narrator confirms each dad line like a fact-checker
+who is slightly annoyed that he is right. "Annoying? Yes." playful, tiny pause, "Wrong? Never." Dad says "Told you."
+quietly and smug. Never robotic, never a sales voice. Read only the transcript, word for word, nothing added.
 #### TRANSCRIPT
 """}
 
@@ -60,7 +104,7 @@ def lignes(script, tiktok):
             ajouts.setdefault(k.removeprefix("lines_tiktok_apres_"), []).extend(v)
     out = []
     for l in script["lines"]:
-        out.append(l["text"])
+        out.append(f'{l["speaker"]}: {l["text"]}' if script.get("speakers") else l["text"])
         if tiktok:
             out += ajouts.get(l["key"], [])
     return out
@@ -80,9 +124,12 @@ def main():
             f'The ONE sentence the listener must remember is: "{script["ligne_cle"]}". Take a clear half-second breath '
             "right before it, then say it a little slower and lower, every word distinct, like a verdict. Do not stress "
             "the end of every other sentence: keep them light, so this one stands out.\n#### TRANSCRIPT"))
+    speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}
+    if script.get("speakers"):
+        speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+            {"speaker": n, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for n, v in script["speakers"].items()]}}
     body = {"contents": [{"parts": [{"text": profil + "\n".join(lignes(script, tiktok))}]}],
-            "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech}}
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
         data=json.dumps(body).encode(),

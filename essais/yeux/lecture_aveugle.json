@@ -1,0 +1,30 @@
+{
+ "story": "A young man looks at his reflection, but highlights show how his eyes shift around without him catching the movement. A filmstrip visualization explains that the brain temporarily disables visual perception during rapid eye movements (saccades). He then looks at a mirror where his eyes appear still despite moving them around. Next, he holds up his smartphone with the front camera turned on. Thanks to camera latency, he finally catches his own eyes moving on screen.",
+ "problem": "Your brain blocks visual perception while your eyes move so you can never see your own eyes shift in a mirror, but you can see it on a phone screen due to input lag.",
+ "fix": "Try looking at your eyes in a mirror versus on your phone's front camera to test saccadic masking yourself.",
+ "first_frame": "An animated avatar in an orange sweater stands looking straight ahead against a bathroom tile wall with a clock. It looks clean and simple, but doesn't instantly reveal the topic.",
+ "unclear": [
+  "The tiny labels and icons along the filmstrip timeline line in the middle section",
+  "Small subtitle text under 'TRY IT NOW' on the final screen"
+ ],
+ "readable_on_phone": 5,
+ "one_fix": "Increase the text size of the final explanatory labels and the timeline diagrams in the middle.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1257,
+  "candidatesTokenCount": 294,
+  "totalTokenCount": 2120,
+  "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1073
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 184
+   }
+  ],
+  "thoughtsTokenCount": 569,
+  "serviceTier": "standard"
+ }
+}

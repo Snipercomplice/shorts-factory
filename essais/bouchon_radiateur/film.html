@@ -1,0 +1,429 @@
+<!doctype html>
+<!-- Reel « bouchon de radiateur » (en_ep62_radiatorcap), format papa (recette 17/11/2026), pitch choisi par h sur carte le
+     17/11 01:21 UTC (/mnt/project-files/pitchs/2026-11-17_bouchon_radiateur.md). Reprise du sujet refusé le 15/11
+     (essais/radiateur : un seul cadre plat, objets petits, son bricolé) : ici gros plans sous la patte, coupe animée, sons réels.
+     Fait : manuel Kia Sportage 2024 « Checking the coolant level » (jamais ouvrir chaud ; serviette épaisse, tourner lentement
+     jusqu'au premier cran, reculer pendant que la pression s'échappe).
+     Un lieu : le compartiment moteur vu de dessus (comme la pince), le bouchon en gros plan ; une coupe du réservoir du radiateur ;
+     la page du manuel ; le raton de face. Objets colorés (liquide rose, culasse rouge, serviette bleue), fond sombre ; l'orange
+     reste réservé au mot clé des sous-titres (h 17/11).
+     A   0-6,05    vue de dessus : vapeur qui fuse au joint, jauge dans le rouge ; la patte du raton arrive et saisit le bouchon,
+                   commence à tourner (« ✓? » sur « right? »)
+     C   6,05-13,55 coupe : ressort, joint, liquide calme sous pression (manomètre haut, thermomètre au-dessus de BOIL) ; on ouvre :
+                   la pression tombe, tout bout d'un coup, geyser, éclaboussure sur l'objectif (« right into your face »)
+     D   13,55-16,75 page du manuel, surligneur sur « Never attempt to remove the radiator cap… hot »
+     D2  16,75-17,6 le raton, de face, inquiet
+     E   17,6-fin   même vue de dessus que A, pattes de papa : la jauge redescend, serviette, quart de tour jusqu'au cran (clic),
+                   la patte recule, la vapeur sort sur le côté ; bouchon retiré, liquide calme, ✓ ; carton
+     Voix : voix/voix_montee.wav (reperes.json) décalée de VD. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/bouchon_radiateur/film.html sortie.mp4 --fps 30 --timeline essais/bouchon_radiateur/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="../../tools/impact_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const PINK = '#FF4FA3', PINK_L = '#FF9CCB', PINK_D = '#C2266F', YEL = '#FFD23F', RED_L = '#FF3B3B', GREEN = '#5BD46A',
+      TOWEL = '#2F6FE0', TOWEL_L = '#7FA8F2', ENGINE = '#C8463C', ENGINE_D = '#8E2C26', TANK = '#34475F', TANK_D = '#24344A', CHROME = '#C9D1DA';
+// ------------------------------------------------------------------ temps (voix/reperes.json + VD)
+const VD = 0.3;
+const R = {hook:0,hook_fin:4.17,belief:4.39,belief_fin:5.41,but:5.86,but_fin:13.23,manual:13.65,manual_fin:16.85,trick:17.35,trick_fin:23.37,send:23.87,send_fin:26.48};
+const V = {}; for (const k in R) V[k] = R[k] + VD;
+const T = {};
+T.reach = 1.7; T.land = 3.95;                     // la patte part vers le bouchon et le saisit sur « radiator cap »
+T.twist = 4.75; T.check = 5.55;                   // elle commence à tourner, « ✓? » sur « right? »
+T.C = 6.05; T.press = 7.85; T.hot = 8.95;         // coupe : flèches de pression sur « under pressure », thermomètre au-dessus de BOIL
+T.open = 10.05; T.flash = 10.7; T.jet = 11.3;    // « Open it » : le bouchon se soulève, tout bout, geyser
+T.push = 12.5; T.face = 12.98;                   // la caméra fonce vers le jet, éclaboussure sur l'objectif sur « into your face »
+T.D = 13.55; T.hl = 15.72; T.D2 = 16.75;          // page du manuel, surligneur sur « never open it hot » ; raton inquiet
+T.E = 17.6; T.cool = [18.3, 19.35];               // papa : « let it cool » (la jauge redescend, la vapeur s'arrête)
+T.towel = 19.62; T.towelLand = 19.95;             // « wrap a towel »
+T.turn = [20.6, 22.48]; T.stop = 22.5;           // « turn slowly to the first stop » : quart de tour, clic au cran
+T.back = 23.02; T.puff = 23.18;                   // « and step back » : la patte recule, la vapeur s'échappe sur le côté
+T.lift = 24.15; T.ok = 24.85; T.carton = 25.3; T.end = V.send_fin + 1.8;
+window.DUR = T.end; window.SHOTS = [0, T.C, T.D, T.D2, T.E, T.end]; window.COUPES = [T.C, T.D, T.D2, T.E];
+// sous-titres coupés sur les pauses réelles de la voix (reperes.json, mots horodatés)
+const SEGS = [
+  [R.hook, R.hook_fin, ["Steam's pouring from your *hood,*", 2.3, "and your hand goes for the *radiator cap.*"]],
+  [R.belief, R.belief_fin, ["Just checking the coolant... *right?*"]],
+  [R.but, R.but_fin, ["But that cap holds the coolant", 7.6, "under *pressure,*", 8.35, "*hotter than boiling.*", 9.6, "*Open* it,", 10.17, "and it can boil *all at once,*", 11.82, "right into your *face.*"]],
+  [R.manual, R.manual_fin, ["Car manuals say it *plainly:*", 15.3, "never open it *hot.*"]],
+  [R.trick, R.trick_fin, ["*Dad's trick:*", 18.0, "let it *cool,*", 19.2, "wrap a *towel,*", 20.05, "turn *slowly*", 20.95, "to the *first stop,*", 22.5, "and step *back.*"]],
+  [R.send, R.send_fin, ["Now send this to someone", 25.2, "who checks their own *coolant.*"]]];
+const SUBS = []; for (const [a, b, parts] of SEGS) { const cuts = [a, ...parts.filter(p => typeof p === 'number'), b], txts = parts.filter(p => typeof p === 'string');
+  txts.forEach((p, i) => SUBS.push([cuts[i] + VD, cuts[i + 1] + VD + (i === txts.length - 1 ? 0.12 : -0.02), p])); }
+
+// ------------------------------------------------------------------ aides de dessin
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 500, 1250, [[0, 'rgba(6,9,16,0)'], [1, `rgba(6,9,16,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function plate(s, x, y, size, col, a, border = 'rgba(244,241,234,0.85)') {
+  if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.font = `900 ${size}px Inter, Arial, sans-serif`; const w = g.measureText(s).width + size * 1.1;
+  rr(x - w / 2, y - size * 0.85, w, size * 1.7, size * 0.5, 'rgba(10,15,26,0.9)'); g.strokeStyle = border; g.lineWidth = 5; g.beginPath(); g.roundRect(x - w / 2, y - size * 0.85, w, size * 1.7, size * 0.5); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y + 2); g.restore(); }
+function pop(t, t0, k = 0.2) { return 1 + (t > t0 ? k * Math.exp(-(t - t0) * 9) : 0); }
+function arrowLine(x0, y0, x1, y1, a, col = YEL, w = 18) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w; g.lineCap = 'round';
+  const d = Math.atan2(y1 - y0, x1 - x0); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - Math.cos(d) * w * 1.6, y1 - Math.sin(d) * w * 1.6); g.stroke();
+  g.translate(x1, y1); g.rotate(d); g.beginPath(); g.moveTo(0, 0); g.lineTo(-w * 2.6, -w * 1.8); g.lineTo(-w * 2.6, w * 1.8); g.closePath(); g.fill(); g.restore(); }
+// bouffée de vapeur douce
+function puff(x, y, r, a) { if (a < 0.005) return; g.fillStyle = rad(x, y, 0, r, [[0, `rgba(236,240,245,${a})`], [0.55, `rgba(225,231,238,${a * 0.55})`], [1, 'rgba(220,226,234,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+
+// ------------------------------------------------------------------ le compartiment moteur vu de dessus (coordonnées monde, bouchon en CAP)
+const CAP = [540, 960], RC = 150;
+function bay(t) {
+  g.fillStyle = '#121923'; g.fillRect(-900, -900, 2900, 3800);
+  // radiateur (faisceau alu) sous le réservoir
+  g.fillStyle = lin(0, 1100, 0, 1900, [[0, '#59636F'], [1, '#3A424C']]); g.fillRect(-200, 1100, 1480, 800);
+  g.fillStyle = 'rgba(20,26,34,0.55)'; for (let x = -200; x < 1300; x += 26) g.fillRect(x, 1100, 9, 800);
+  g.fillStyle = 'rgba(255,255,255,0.06)'; for (let y = 1120; y < 1900; y += 34) g.fillRect(-200, y, 1480, 4);
+  // culasse rouge (cache-culbuteurs) et ses vis
+  shadow(40, 'rgba(0,0,0,0.6)', 0, 20); rr(130, 120, 820, 560, 70, lin(0, 120, 0, 680, [[0, '#DC5A4E'], [0.5, ENGINE], [1, ENGINE_D]])); noShadow();
+  g.fillStyle = 'rgba(0,0,0,0.18)'; for (let k = 0; k < 6; k++) rr(210 + k * 112, 230, 70, 340, 30, 'rgba(0,0,0,0.16)');
+  for (const [bx, by] of [[190, 180], [890, 180], [190, 620], [890, 620], [540, 170], [540, 630]]) { g.fillStyle = '#E8E2D6'; g.beginPath(); g.arc(bx, by, 16, 0, TAU); g.fill(); g.fillStyle = '#9A948A'; g.fillRect(bx - 9, by - 2.5, 18, 5); }
+  rr(380, 330, 320, 120, 30, '#2A2F38'); txt('ENGINE', 540, 392, 44, 'rgba(244,241,234,0.55)', 1, 900);
+  // vase d'expansion translucide, liquide rose
+  rr(-80, 330, 230, 400, 40, 'rgba(230,240,250,0.18)'); rr(-62, 470, 194, 246, 30, 'rgba(255,79,163,0.75)');
+  g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 6; g.beginPath(); g.moveTo(-60, 440); g.lineTo(130, 440); g.moveTo(-60, 650); g.lineTo(130, 650); g.stroke();
+  // durite supérieure (caoutchouc noir) du réservoir vers le moteur
+  g.lineCap = 'round'; g.strokeStyle = '#0B0D11'; g.lineWidth = 110; g.beginPath(); g.moveTo(1010, 900); g.bezierCurveTo(1100, 760, 960, 700, 900, 600); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 18; g.beginPath(); g.moveTo(985, 880); g.bezierCurveTo(1070, 760, 935, 705, 880, 610); g.stroke();
+  for (const [hx, hy] of [[1000, 880], [905, 615]]) rr(hx - 70, hy - 18, 140, 36, 12, '#B8C0C8');
+  // réservoir supérieur du radiateur (plastique bleu ardoise, nervures)
+  shadow(40, 'rgba(0,0,0,0.6)', 0, 16); rr(-160, 790, 1400, 330, 50, lin(0, 790, 0, 1120, [[0, '#4A6080'], [0.5, TANK], [1, TANK_D]])); noShadow();
+  g.fillStyle = 'rgba(255,255,255,0.05)'; for (let x = -100; x < 1220; x += 90) if (Math.abs(x - CAP[0]) > 230) rr(x, 820, 34, 270, 14, 'rgba(255,255,255,0.05)');
+  // col de remplissage
+  g.fillStyle = '#1C2634'; g.beginPath(); g.arc(CAP[0], CAP[1], RC + 32, 0, TAU); g.fill();
+}
+// le bouchon vu de dessus : rot (rad), lift (0-1 : il monte vers la caméra et s'éloigne), o.gone (retiré)
+function capTop(rot, sc = 1) {
+  g.save(); g.translate(CAP[0], CAP[1]); g.scale(sc, sc); g.rotate(rot);
+  shadow(30, 'rgba(0,0,0,0.6)', 0, 14);
+  g.fillStyle = lin(-RC, -RC, RC, RC, [[0, '#EEF2F6'], [0.45, CHROME], [1, '#7E8893']]);
+  g.beginPath(); for (let k = 0; k < 48; k++) { const a = k * TAU / 48, r = RC + (k % 2 ? -7 : 0); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill(); noShadow();
+  for (const sd of [-1, 1]) { g.save(); g.rotate(sd > 0 ? 0 : Math.PI); rr(RC - 26, -46, 76, 92, 26, lin(0, -46, 0, 46, [[0, '#EEF2F6'], [1, '#8E98A3']])); g.restore(); }   // oreilles
+  g.fillStyle = lin(0, -110, 0, 110, [[0, '#B4BDC7'], [1, '#8A949F']]); g.beginPath(); g.arc(0, 0, 112, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 112, Math.PI * 1.1, Math.PI * 1.7); g.stroke();
+  // étiquette jaune moulée (comme sur les vrais bouchons)
+  rr(-92, -54, 184, 108, 16, YEL);
+  g.fillStyle = '#121822'; g.beginPath(); g.moveTo(-62, 10); g.lineTo(-40, -30); g.lineTo(-18, 10); g.closePath(); g.fill();
+  g.fillStyle = YEL; g.fillRect(-42, -16, 4, 14); g.fillRect(-42, 1, 4, 4);
+  g.font = '900 25px Inter, Arial, sans-serif'; g.fillStyle = '#121822'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('NEVER', -8, -14); g.fillText('OPEN', -8, 14);
+  g.font = '900 21px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('WHEN HOT', 0, 40);
+  g.restore();
+}
+// bras + patte vus de dessus : le poignet en (px, py), doigts vers la direction ang ; from = épaule hors champ
+function topPaw(px, py, ang, from, sleeveCols, grip = 0) {
+  const [c0, c1, c2] = sleeveCols;
+  const wx = px - Math.cos(ang) * 70, wy = py - Math.sin(ang) * 70, qx = (from[0] + wx) / 2 + 60, qy = (from[1] + wy) / 2 + 40;
+  g.save(); g.lineCap = 'round'; shadow(40, 'rgba(0,0,0,0.55)', 0, 22); g.strokeStyle = c0; g.lineWidth = 150; g.beginPath(); g.moveTo(from[0], from[1]); g.quadraticCurveTo(qx, qy, wx, wy); g.stroke(); noShadow();
+  g.lineWidth = 14; g.setLineDash([24, 26]);
+  for (const [col, dx] of [[c1, -40], [c2, 36]]) { g.strokeStyle = col; g.beginPath(); g.moveTo(from[0] + dx, from[1]); g.quadraticCurveTo(qx + dx * 0.7, qy, wx + dx * 0.8, wy); g.stroke(); }
+  g.setLineDash([]); g.restore();
+  g.save(); g.translate(px, py); g.rotate(ang + Math.PI / 2); g.scale(2.9, 2.9);
+  shadow(14, 'rgba(0,0,0,0.5)', 0, 6); g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 8, 30, 28, 0, 0, TAU); g.fill(); noShadow();
+  g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.ellipse(-8, 0, 12, 10, -0.4, 0, TAU); g.fill();
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(-19 + i * 12.7, -14); g.rotate(-0.28 + i * 0.19); rr(-6, -18 + 6 * grip, 12, 26 - 6 * grip, 6, '#3A3E45'); g.restore(); }
+  g.restore();
+}
+const SLEEVE_KID = ['#1FA9A0', 'rgba(255,255,255,0.22)', 'rgba(0,40,40,0.35)'];       // sweat turquoise du raton
+const SLEEVE_DAD = ['#D2453A', 'rgba(40,10,10,0.55)', 'rgba(255,236,200,0.55)'];      // chemise à carreaux rouge de papa
+// vapeur qui fuse au joint du bouchon (vue de dessus : elle monte vers la caméra, grossit et s'étale)
+function steamTop(t, k, side = null) {
+  if (k < 0.01) return;
+  for (let i = 0; i < 26; i++) {
+    const per = 1.1 + 0.6 * rnd(i + 3), ph = ((t / per + rnd(i)) % 1), an = side !== null ? side + (rnd(i + 9) - 0.5) * 0.7 : rnd(i + 5) * TAU;
+    const d = RC + 10 + 330 * ph * (0.6 + 0.6 * rnd(i + 7)), x = CAP[0] + Math.cos(an) * d, y = CAP[1] + Math.sin(an) * d - 120 * ph;
+    puff(x, y, 70 + 230 * ph, k * 0.5 * Math.sin(Math.PI * ph));
+  }
+}
+// jauge de température (écran) : n = 0 (froid) … 1 (rouge)
+function gauge(n, a, x = 860, y = 560, r = 118) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y);
+  shadow(30, 'rgba(0,0,0,0.6)', 0, 12); g.fillStyle = '#0B1018'; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = '#3A4252'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, r - 6, 0, TAU); g.stroke();
+  const a0 = Math.PI * 0.8, a1 = Math.PI * 2.2;
+  g.lineWidth = 16; g.strokeStyle = 'rgba(244,241,234,0.8)'; g.beginPath(); g.arc(0, 0, r - 34, a0, lerp(a0, a1, 0.72)); g.stroke();
+  g.strokeStyle = RED_L; g.beginPath(); g.arc(0, 0, r - 34, lerp(a0, a1, 0.76), a1); g.stroke();
+  g.font = '900 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(244,241,234,0.8)'; g.fillText('C', Math.cos(a0) * (r - 70), Math.sin(a0) * (r - 70)); g.fillStyle = RED_L; g.fillText('H', Math.cos(a1) * (r - 70), Math.sin(a1) * (r - 70));
+  const an = lerp(a0, a1, n); g.strokeStyle = '#FF6A3D'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(an) * (r - 30), Math.sin(an) * (r - 30)); g.stroke();
+  g.fillStyle = '#2A303A'; g.beginPath(); g.arc(0, 0, 16, 0, TAU); g.fill();
+  // témoin thermomètre (rouge clignotant quand chaud)
+  const lit = n > 0.8 && Math.floor(g.__t * 3) % 2 === 0; g.fillStyle = lit ? RED_L : '#4A2228';
+  g.beginPath(); g.arc(0, 52, 13, 0, TAU); g.fill(); g.fillRect(-5, 20, 10, 32);
+  if (lit) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(0, 45, 2, 70, [[0, 'rgba(255,60,60,0.6)'], [1, 'rgba(255,60,60,0)']]); g.fillRect(-70, -25, 140, 140); }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ A : la patte saisit le bouchon (vue de dessus)
+function pawA(t) {
+  // pose : le poignet hésite au bord du cadre, part vers le bouchon, se pose sur l'oreille droite, tourne avec lui
+  const m = sm(T.reach, T.land, t), hov = (1 - m) * (10 * Math.sin(t * 5.2));
+  const rot = capRotA(t), grab = [CAP[0] + Math.cos(rot - 0.5) * 150, CAP[1] + Math.sin(rot - 0.5) * 150];
+  const start = [820, 1190 + hov];
+  const px = lerp(start[0], grab[0], m), py = lerp(start[1], grab[1], m) - 40 * Math.sin(Math.PI * m);
+  const ang = lerp(Math.PI + 0.35, rot - 0.5 + Math.PI, m);
+  topPaw(px, py, ang, [1420, 1150], SLEEVE_KID, ss(T.land - 0.1, T.land + 0.1, t));
+}
+const capRotA = t => -0.42 * sm(T.twist, T.twist + 0.7, t) + jolt(t, T.land, 0.03, 30, 10);
+function shotA(t) {
+  const z = curve([[0, 1.62], [T.land, 1.4], [T.C, 1.3]], t), cx = curve([[0, 600], [T.land, 610], [T.C, 600]], t), cy = curve([[0, 990], [T.C, 980]], t);
+  const s = Impact.secousse(t, T.land, Impact.tier('petit'));
+  g.save(); g.translate(s.x, s.y); cam(z, cx, cy);
+  bay(t);
+  // vapeur sous le bouchon (le joint fuit sous la pression) : elle redouble quand on tourne
+  steamTop(t, 0.8 + 0.6 * ss(T.twist, T.twist + 0.4, t));
+  capTop(capRotA(t));
+  // jet net qui siffle sur le côté dès qu'on tourne (le bouchon se desserre)
+  const j = ss(T.twist + 0.15, T.twist + 0.4, t);
+  if (j > 0) for (let k = 0; k < 7; k++) { const ph = (t * 2.4 + k / 7) % 1; puff(CAP[0] - RC - 40 - 260 * ph, CAP[1] - 30 - 90 * ph, 50 + 140 * ph, 0.55 * j * (1 - ph)); }
+  pawA(t);
+  steamTop(t + 0.37, 0.35);                                                                        // voile au premier plan
+  g.restore();
+  g.__t = t; gauge(1 - 0.02 * Math.sin(t * 9), ss(0.0, 0.15, t));
+  vignette(0.5);
+  const a = ss(0.1, 0.28, t) * (1 - ss(T.twist - 0.3, T.twist, t)), b = 1 + 0.12 * Math.exp(-(t - 0.1) * 8) * Math.max(0, Math.sin((t - 0.1) * 18) + 0.2);
+  if (a > 0.01 && !MUET) { g.save(); g.translate(540, 300); g.scale(b, b); g.translate(-540, -300); plate('OPEN IT?', 540, 300, 92, CREAM, a, YEL); g.restore(); }
+  if (t > T.check && !MUET) { const a2 = ss(T.check, T.check + 0.12, t), w = 1 + jolt(t, T.check, 0.25, 20, 6);
+    g.save(); g.translate(330, 640); g.rotate(0.12 * Math.sin(t * 9)); g.scale(w, w); txt('✓?', 0, 0, 120, GREEN, a2, 900); g.restore(); }
+}
+
+// ------------------------------------------------------------------ C : la coupe du col et du réservoir
+const NECK = [470, 610], NECK_TOP = 700, SEAT = 770, TANK_Y = [990, 1340];
+function levelNeck(t) { return curve([[T.flash, 830], [T.flash + 0.25, 760], [T.jet, 700]], t); }
+function capLift(t) { return -46 * sm(T.open, T.open + 0.25, t) - (t > T.jet ? 1500 * (t - T.jet) ** 1.6 : 0); }
+function shotC(t) {
+  const u = t - T.C;
+  const shake = Impact.secousse(t, T.jet, Impact.tier('gros')), s2 = Impact.secousse(t, T.open, Impact.tier('petit'));
+  const z = curve([[T.C, 1.06], [T.open, 1.0], [T.jet, 0.97], [T.push, 0.97], [T.face, 1.45]], t), cy = curve([[T.C, 960], [T.push, 960], [T.face, 620]], t);
+  g.fillStyle = '#0D131D'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.translate(shake.x + s2.x, shake.y + s2.y); g.rotate(shake.rot || 0); cam(z, 540, cy);
+  // faisceau du radiateur sous le réservoir
+  g.fillStyle = '#4A535E'; g.fillRect(150, TANK_Y[1] - 10, 780, 560);
+  g.fillStyle = 'rgba(255,79,163,0.55)'; for (let x = 190; x < 920; x += 58) g.fillRect(x, TANK_Y[1], 22, 540);
+  g.fillStyle = 'rgba(20,26,34,0.6)'; for (let y = TANK_Y[1] + 14; y < TANK_Y[1] + 560; y += 22) g.fillRect(150, y, 780, 7);
+  // réservoir en coupe : paroi, liquide rose
+  rr(110, TANK_Y[0], 860, TANK_Y[1] - TANK_Y[0], 50, TANK);
+  rr(136, TANK_Y[0] + 26, 808, TANK_Y[1] - TANK_Y[0] - 26, 34, lin(0, TANK_Y[0], 0, TANK_Y[1], [[0, PINK_L], [0.3, PINK], [1, PINK_D]]));
+  // col en coupe (parois), liquide dans le col
+  g.fillStyle = TANK; g.fillRect(NECK[0] - 30, NECK_TOP, 30, TANK_Y[0] - NECK_TOP + 30); g.fillRect(NECK[1], NECK_TOP, 30, TANK_Y[0] - NECK_TOP + 30);
+  g.fillStyle = '#1A2230'; g.fillRect(NECK[0], NECK_TOP, NECK[1] - NECK[0], TANK_Y[0] + 26 - NECK_TOP);
+  const lv = levelNeck(t);
+  g.fillStyle = lin(0, lv, 0, TANK_Y[0] + 26, [[0, PINK_L], [1, PINK]]); g.fillRect(NECK[0], lv, NECK[1] - NECK[0], TANK_Y[0] + 30 - lv);
+  // reflet calme à la surface (tant que ça ne bout pas)
+  const calm = 1 - ss(T.flash - 0.05, T.flash + 0.1, t);
+  if (calm > 0) { g.strokeStyle = `rgba(255,255,255,${0.45 * calm})`; g.lineWidth = 5; g.beginPath(); for (let x = NECK[0] + 10; x < NECK[1] - 10; x += 8) g.lineTo(x, lv + 6 + 2 * Math.sin(x * 0.08 + t * 3)); g.stroke(); }
+  // siège du joint (rebord)
+  rr(NECK[0] - 4, SEAT, 26, 14, 4, '#1A2230'); rr(NECK[1] - 22, SEAT, 26, 14, 4, '#1A2230');
+  // bulles : la pression tombe, tout bout d'un coup
+  const fb = t - T.flash;
+  if (fb > 0) {
+    for (let i = 0; i < 170; i++) {
+      const born = 0.45 * rnd(i + 1), age = fb - born; if (age < 0) continue;
+      const inNeck = i % 5 === 0, x0 = inNeck ? NECK[0] + 15 + rnd(i + 2) * (NECK[1] - NECK[0] - 30) : 150 + rnd(i + 2) * 780;
+      const y0 = inNeck ? TANK_Y[0] + 20 : TANK_Y[0] + 60 + rnd(i + 3) * (TANK_Y[1] - TANK_Y[0] - 90);
+      const per = 0.5 + 0.4 * rnd(i + 4), a2 = (age % per) / per, top = inNeck ? lv : TANK_Y[0] + 30;
+      const y = lerp(y0, top, a2), r = (5 + 20 * rnd(i + 5)) * (0.5 + a2) * Math.min(1, age * 4);
+      g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 3.5; g.fillStyle = 'rgba(255,230,242,0.35)';
+      g.beginPath(); g.arc(x0 + 8 * Math.sin(age * 9 + i), y, r, 0, TAU); g.fill(); g.stroke();
+    }
+    g.fillStyle = `rgba(255,255,255,${0.12 * ss(0, 0.2, fb)})`; g.fillRect(136, TANK_Y[0] + 26, 808, TANK_Y[1] - TANK_Y[0] - 26);
+  }
+  // le bouchon en coupe : coque chromée, ressort, joint caoutchouc ; la patte turquoise le tient
+  const ly = capLift(t), crot = t > T.jet ? 3.5 * (t - T.jet) : 0.0;
+  g.save(); g.translate(540, ly); g.translate(0, 680); g.rotate(crot); g.translate(0, -680);
+  const comp = 1 - ss(T.open, T.open + 0.25, t);                                                   // ressort comprimé tant que le bouchon serre
+  rr(-150, 610, 300, 80, 26, lin(0, 610, 0, 690, [[0, '#EEF2F6'], [1, '#8E98A3']])); rr(-176, 640, 52, 40, 12, CHROME); rr(124, 640, 52, 40, 12, CHROME);
+  g.strokeStyle = '#E8E2D6'; g.lineWidth = 9; g.beginPath(); const sy0 = 690, sy1 = lerp(SEAT - 30, SEAT - 4 - 46 * (1 - comp) * 0, 1); for (let k = 0; k <= 8; k++) g.lineTo(k % 2 ? 40 : -40, lerp(sy0, sy1, k / 8)); g.stroke();
+  rr(-78, sy1, 156, 22, 8, '#1B1D22');                                                             // joint
+  g.restore();
+  // pression : flèches qui pressent le liquide, manomètre ; elles disparaissent quand on ouvre
+  const pa = ss(T.press, T.press + 0.3, t) * (1 - ss(T.open, T.open + 0.15, t));
+  if (pa > 0.01) { for (const [x0, y0, x1, y1] of [[540, SEAT + 22, 540, SEAT + 70], [210, TANK_Y[0] + 110, 290, TANK_Y[0] + 150], [870, TANK_Y[0] + 110, 790, TANK_Y[0] + 150], [210, TANK_Y[1] - 60, 290, TANK_Y[1] - 100], [870, TANK_Y[1] - 60, 790, TANK_Y[1] - 100]])
+      arrowLine(x0, y0, x1, y1, pa * (0.75 + 0.25 * Math.sin(t * 8)), '#FFFFFF', 14); }
+  // manomètre (à gauche) et thermomètre (à droite)
+  const pn = curve([[T.C, 0.86], [T.open, 0.88], [T.open + 0.35, 0.02]], t) + 0.015 * Math.sin(t * 13) * (1 - ss(T.open, T.open + 0.3, t));
+  g.save(); g.translate(200, 330); g.scale(0.85, 0.85);
+  shadow(30, 'rgba(0,0,0,0.6)', 0, 12); g.fillStyle = '#F4F1EA'; g.beginPath(); g.arc(0, 0, 130, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = '#2A303A'; g.lineWidth = 14; g.beginPath(); g.arc(0, 0, 124, 0, TAU); g.stroke();
+  for (let k = 0; k <= 10; k++) { const a = lerp(Math.PI * 0.75, Math.PI * 2.25, k / 10); g.strokeStyle = k > 7 ? RED_L : '#2A303A'; g.lineWidth = 7; g.beginPath(); g.moveTo(Math.cos(a) * 92, Math.sin(a) * 92); g.lineTo(Math.cos(a) * 110, Math.sin(a) * 110); g.stroke(); }
+  const pa2 = lerp(Math.PI * 0.75, Math.PI * 2.25, pn); g.strokeStyle = RED_L; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(pa2) * 96, Math.sin(pa2) * 96); g.stroke();
+  g.fillStyle = '#2A303A'; g.beginPath(); g.arc(0, 0, 16, 0, TAU); g.fill();
+  g.restore();
+  if (!MUET) txt('PRESSURE', 200, 470, 42, CREAM, ss(T.press, T.press + 0.25, t), 900);
+  const th = curve([[T.C, 0.55], [T.hot, 0.58], [T.hot + 0.6, 0.9]], t);
+  g.save(); g.translate(330, 0);
+  rr(-26, 560, 52, 330, 26, '#F4F1EA'); g.fillStyle = '#F4F1EA'; g.beginPath(); g.arc(0, 910, 52, 0, TAU); g.fill();
+  rr(-12, 560 + 330 * (1 - th), 24, 330 * th, 12, RED_L); g.fillStyle = RED_L; g.beginPath(); g.arc(0, 910, 36, 0, TAU); g.fill();
+  g.strokeStyle = '#F4F1EA'; g.lineWidth = 6; g.setLineDash([16, 10]); g.beginPath(); g.moveTo(-110, 650); g.lineTo(30, 650); g.stroke(); g.setLineDash([]);
+  g.restore();
+  if (!MUET) txt('BOIL', 170, 650, 44, CREAM, ss(T.hot - 0.2, T.hot + 0.1, t), 900);
+  // la patte du raton sur le bouchon ; elle est arrachée par le jet
+  const yank = t > T.jet ? sm(T.jet, T.jet + 0.35, t) : 0;
+  topPaw(760 + 500 * yank, 650 + ly * 0.15 - 300 * yank, Math.PI + 0.25, [1400, 1000 - 200 * yank], SLEEVE_KID, 1);
+  // le geyser : colonne rose + vapeur, gouttes
+  const jt = t - T.jet;
+  if (jt > 0) {
+    const H = 1100 * sm(0, 0.45, jt), w = 120 + 30 * Math.sin(t * 30);
+    g.fillStyle = lin(0, NECK_TOP - H, 0, NECK_TOP, [[0, 'rgba(255,156,203,0.2)'], [0.3, PINK_L], [1, PINK]]);
+    g.beginPath(); g.moveTo(540 - w * 0.6, NECK_TOP + 10); for (let y = NECK_TOP; y > NECK_TOP - H; y -= 30) g.lineTo(540 - w * (0.55 + 0.35 * (NECK_TOP - y) / 1100) + 14 * Math.sin(y * 0.05 + t * 20), y);
+    for (let y = NECK_TOP - H; y < NECK_TOP; y += 30) g.lineTo(540 + w * (0.55 + 0.35 * (NECK_TOP - y) / 1100) + 14 * Math.sin(y * 0.05 + t * 23), y); g.closePath(); g.fill();
+    for (let i = 0; i < 70; i++) { const b0 = 0.6 * rnd(i + 30), a3 = jt - b0; if (a3 < 0) continue; const an = -Math.PI / 2 + (rnd(i + 31) - 0.5) * 1.6, v = 1300 + 900 * rnd(i + 32);
+      const x = 540 + Math.cos(an) * v * a3, y = NECK_TOP - 200 * rnd(i + 33) + Math.sin(an) * v * a3 + 1400 * a3 * a3; const r = 8 + 16 * rnd(i + 34);
+      g.fillStyle = i % 3 ? PINK_L : '#FFFFFF'; g.beginPath(); g.ellipse(x, y, r, r * 1.4, an, 0, TAU); g.fill(); }
+    for (let i = 0; i < 18; i++) { const ph = ((jt * 0.9 + rnd(i + 50)) % 1); puff(540 + (rnd(i + 51) - 0.5) * (300 + 500 * ph), NECK_TOP - H * (0.4 + 0.6 * rnd(i + 52)) - 200 * ph, 160 + 260 * ph, 0.6 * Math.min(1, jt * 3) * (1 - 0.5 * ph)); }
+  }
+  // avant l'ouverture : quelques volutes sortent du joint
+  if (t < T.jet) for (let k = 0; k < 5; k++) { const ph = (t * 1.3 + k / 5) % 1; puff(540 + (k - 2) * 70, 600 - 260 * ph, 50 + 120 * ph, 0.35 * (1 - ph) * (1 - ss(T.open, T.jet, t)) + 0.5 * (1 - ph) * ss(T.open, T.jet, t)); }
+  g.restore();
+  vignette(0.45);
+  // l'éclaboussure sur l'objectif + voile de vapeur (« right into your face »)
+  const fa = t - T.face;
+  if (fa > 0) {
+    g.fillStyle = `rgba(255,40,60,${0.25 * Math.exp(-fa * 6)})`; g.fillRect(0, 0, 1080, 1920);
+    for (let i = 0; i < 9; i++) { const d0 = 0.06 * i * rnd(i + 70); if (fa < d0) continue; const x = 120 + rnd(i + 71) * 840, y = 300 + rnd(i + 72) * 1100, r = (110 + 170 * rnd(i + 73)) * Math.min(1, (fa - d0) * 12), dr = 60 * (fa - d0);
+      g.fillStyle = 'rgba(255,79,163,0.85)'; g.beginPath(); const pts = []; for (let k = 0; k < 12; k++) { const an = k * TAU / 12, rr2 = r * (0.85 + 0.25 * rnd(i * 20 + k)); pts.push([x + Math.cos(an) * rr2, y + Math.sin(an) * rr2]); }
+      for (let k = 0; k < 12; k++) { const p0 = pts[k], p1 = pts[(k + 1) % 12], mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2; if (k === 0) g.moveTo(mx, my); else g.quadraticCurveTo(p0[0], p0[1], mx, my); } g.quadraticCurveTo(pts[0][0], pts[0][1], (pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2); g.closePath(); g.fill();
+      for (let k = 0; k < 2; k++) { const dx = x + (k ? 0.35 : -0.25) * r; rr(dx - 16, y + r * 0.6, 32, 20 + dr * (1.5 + rnd(i + k)), 16, 'rgba(255,79,163,0.85)'); }
+      g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.ellipse(x - r * 0.3, y - r * 0.35, r * 0.22, r * 0.12, -0.6, 0, TAU); g.fill(); }
+    g.fillStyle = `rgba(232,236,242,${0.7 * ss(0.05, 0.5, fa)})`; g.fillRect(0, 0, 1080, 1920);
+  }
+}
+
+// ------------------------------------------------------------------ D : la page du manuel (texte réel du manuel Kia, sans logo)
+function shotD(t) {
+  const u = t - T.D;
+  g.fillStyle = '#0D131D'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.translate(540, 960); g.rotate(-0.022 + 0.004 * u); g.scale(0.95 + 0.016 * u, 0.95 + 0.016 * u); g.translate(-540, -960);
+  shadow(60, 'rgba(0,0,0,0.7)', 0, 30); rr(90, 380, 900, 1080, 30, '#F5F7FA'); noShadow();
+  rr(90, 380, 900, 110, [30, 30, 0, 0], '#23395E');
+  g.save(); g.font = '900 46px Inter, Arial, sans-serif'; g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.fillText("OWNER'S MANUAL", 140, 452); g.restore();
+  g.save(); g.font = '800 52px Inter, Arial, sans-serif'; g.fillStyle = '#121822'; g.textAlign = 'left'; g.fillText('Checking the coolant level', 140, 590); g.restore();
+  // encadré WARNING
+  g.strokeStyle = RED_L; g.lineWidth = 8; g.beginPath(); g.roundRect(130, 650, 820, 420, 20); g.stroke();
+  g.fillStyle = RED_L; g.beginPath(); g.moveTo(170, 728); g.lineTo(200, 676); g.lineTo(230, 728); g.closePath(); g.fill(); g.fillStyle = '#FFF'; g.fillRect(197, 692, 6, 20); g.fillRect(197, 716, 6, 6);
+  g.save(); g.font = '900 44px Inter, Arial, sans-serif'; g.fillStyle = RED_L; g.textAlign = 'left'; g.fillText('WARNING', 250, 718); g.restore();
+  const hl = ss(T.hl, T.hl + 0.6, t), L = ['Never attempt to remove the', 'radiator cap while the engine', 'is operating or hot.'];
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(255,224,70,0.95)';
+  L.forEach((l, i) => { const p = cl(hl * 3 - i); if (p > 0) g.fillRect(162, 768 + i * 66, [690, 700, 450][i] * p, 58); }); g.restore();
+  g.save(); g.font = '800 46px Inter, Arial, sans-serif'; g.fillStyle = '#121822'; g.textAlign = 'left'; L.forEach((l, i) => g.fillText(l, 170, 812 + i * 66)); g.restore();
+  g.save(); g.font = '500 34px Inter, Arial, sans-serif'; g.fillStyle = '#4A5360'; g.textAlign = 'left';
+  ['Doing so might lead to cooling system damage', 'and could result in serious personal injury.'].forEach((l, i) => g.fillText(l, 170, 1000 + i * 46)); g.restore();
+  g.save(); g.font = '500 34px Inter, Arial, sans-serif'; g.fillStyle = '#3A4350'; g.textAlign = 'left';
+  ['Wrap a thick towel around it, and turn it', 'counterclockwise slowly to the first stop.', 'Step back while the pressure is released.'].forEach((l, i) => g.fillText(l, 140, 1160 + i * 50)); g.restore();
+  g.fillStyle = 'rgba(40,50,60,0.16)'; for (let i = 0; i < 3; i++) g.fillRect(140, 1340 + i * 40, 760 - (i % 2) * 160, 14);
+  g.restore();
+  if (hl > 0 && hl < 1) { const i = Math.min(2, Math.floor(hl * 3)), p = hl * 3 - i, x = 162 + [690, 700, 450][i] * p; g.save(); g.translate(x, 792 + i * 66); g.rotate(-0.5); rr(-20, -150, 40, 150, 10, YEL); rr(-20, -12, 40, 24, 6, '#C9A21E'); g.restore(); }
+  vignette(0.4);
+}
+// D2 : le raton, de face, inquiet, des gouttes autour (l'enjeu au plus haut)
+function shotD2(t) {
+  const u = t - T.D2, sh = 4 * Math.sin(t * 29) + 3 * Math.sin(t * 17);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0F1724'], [1, '#141C2A']]); g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 7; i++) puff(150 + rnd(i + 90) * 780, 300 + rnd(i + 91) * 700 - 40 * u, 220, 0.18);
+  g.save(); g.translate(sh, sh * 0.5);
+  g.save(); g.translate(540, 1500); g.fillStyle = SLEEVE_KID[0]; g.beginPath(); g.ellipse(0, 260, 520, 560, 0, Math.PI, TAU); g.fill(); g.restore();
+  g.save(); g.translate(540, 1000); g.scale(3.1, 3.1); raccoon(t, { baseX: 0, headDy: 175, eyes: 'open', eyeW: 1.25, pupil: 0.6, worry: 1, ears: 0.55, mouth: 'o', mouthO: 0.55 + 0.1 * Math.sin(u * 6), lookX: 0, lookY: 2 }); g.restore();
+  g.restore();
+  for (let i = 0; i < 10; i++) { const y = (200 + rnd(i + 95) * 1200 + 900 * u * (0.6 + rnd(i))) % 1500; g.fillStyle = 'rgba(255,79,163,0.8)'; g.beginPath(); g.ellipse(120 + rnd(i + 96) * 840, y, 9, 14, 0, 0, TAU); g.fill(); }
+  vignette(0.5);
+}
+
+// ------------------------------------------------------------------ E : papa (même vue de dessus que A)
+const capRotE = t => -Math.PI / 2 * curve([[T.turn[0], 0], [T.turn[0] + 0.55, 0.3], [T.turn[0] + 0.75, 0.33], [T.turn[0] + 1.4, 0.72], [T.turn[0] + 1.55, 0.74], [T.turn[1], 1]], t) + jolt(t, T.stop, 0.04, 34, 9);
+function towelTop(t, rot, a, sc) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(CAP[0], CAP[1]); g.scale(sc, sc); g.rotate(0.3 + rot * 0.85);
+  shadow(40, 'rgba(0,0,0,0.6)', 0, 20);
+  g.beginPath(); g.moveTo(-235, -220); g.quadraticCurveTo(0, -250, 235, -225); g.quadraticCurveTo(255, 0, 230, 225); g.quadraticCurveTo(0, 250, -230, 230); g.quadraticCurveTo(-255, 0, -235, -220); g.closePath();
+  g.fillStyle = lin(-230, -230, 230, 230, [[0, TOWEL_L], [0.5, TOWEL], [1, '#1C4AA6']]); g.fill(); noShadow();
+  g.save(); g.clip(); g.fillStyle = 'rgba(244,241,234,0.85)'; for (const y of [-175, -140, 140, 175]) g.fillRect(-300, y, 600, 16); g.restore();
+  // plis qui tournent avec le bouchon
+  g.strokeStyle = 'rgba(10,30,80,0.45)'; g.lineWidth = 10; g.lineCap = 'round';
+  for (let k = 0; k < 6; k++) { const an = k * TAU / 6 + 0.4; g.beginPath(); g.moveTo(Math.cos(an) * 90, Math.sin(an) * 90); g.quadraticCurveTo(Math.cos(an + 0.5 + rot * 0.4) * 160, Math.sin(an + 0.5 + rot * 0.4) * 160, Math.cos(an + 0.3 + rot * 0.6) * 215, Math.sin(an + 0.3 + rot * 0.6) * 215); g.stroke(); }
+  g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.ellipse(-50, -60, 90, 50, -0.5, 0, TAU); g.fill();
+  g.restore();
+}
+function shotE(t) {
+  const z = curve([[T.E, 1.36], [T.lift, 1.3], [T.end, 1.22]], t), cx = curve([[T.E, 600], [T.end, 580]], t), cy = 980;
+  const s = Impact.secousse(t, T.stop, Impact.tier('petit'));
+  g.save(); g.translate(s.x, s.y); cam(z, cx, cy);
+  bay(t);
+  const hot = 1 - sm(T.cool[0], T.cool[1], t);
+  steamTop(t, 0.8 * hot);
+  // après le retrait : le col ouvert, liquide rose calme
+  const lift = sm(T.lift, T.lift + 0.6, t);
+  if (lift > 0) {
+    g.fillStyle = '#0D1218'; g.beginPath(); g.arc(CAP[0], CAP[1], 120, 0, TAU); g.fill();
+    g.fillStyle = rad(CAP[0], CAP[1], 10, 105, [[0, PINK_L], [1, PINK]]); g.beginPath(); g.arc(CAP[0], CAP[1], 102, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 6; g.beginPath(); g.arc(CAP[0], CAP[1], 60 + 8 * Math.sin(t * 2), Math.PI * 1.1, Math.PI * 1.6); g.stroke();
+  }
+  // bouchon + serviette (ils montent ensemble vers la caméra et sortent du cadre quand on les retire)
+  const rot = capRotE(t), tl = sm(T.towel, T.towelLand, t), up = lift;
+  g.save(); g.translate(0, -900 * up * up); g.translate(CAP[0], CAP[1]); g.scale(1 + 0.5 * up, 1 + 0.5 * up); g.translate(-CAP[0], -CAP[1]);
+  capTop(rot);
+  towelTop(t, rot, tl, 1.5 - 0.5 * tl + 0.04 * jolt(t, T.towelLand, 1, 26, 8));
+  g.restore();
+  // la vapeur s'échappe sur le côté, sous la serviette, une fois la patte reculée (elle ne touche personne)
+  const pf = ss(T.puff, T.puff + 0.2, t) * (1 - ss(T.puff + 0.9, T.lift, t));
+  if (pf > 0) for (let k = 0; k < 9; k++) { const ph = (t * 1.8 + k / 9) % 1; puff(CAP[0] - 230 - 330 * ph, CAP[1] + 40 - 150 * ph, 60 + 170 * ph, 0.6 * pf * (1 - ph)); }
+  // flèche du quart de tour (sens inverse des aiguilles)
+  const ta = ss(T.turn[0] - 0.1, T.turn[0] + 0.15, t) * (1 - ss(T.stop + 0.2, T.stop + 0.5, t));
+  if (ta > 0.01) { g.save(); g.globalAlpha = ta; g.strokeStyle = CREAM; g.lineWidth = 20; g.lineCap = 'round'; const a0 = -0.6, a1 = a0 - Math.PI / 2 * cl((t - T.turn[0]) / (T.turn[1] - T.turn[0]));
+    g.beginPath(); g.arc(CAP[0], CAP[1], 300, a0, a1, true); g.stroke(); g.fillStyle = CREAM; g.translate(CAP[0] + Math.cos(a1) * 300, CAP[1] + Math.sin(a1) * 300); g.rotate(a1 - Math.PI);
+    g.beginPath(); g.moveTo(0, -46); g.lineTo(-34, 0); g.lineTo(34, 0); g.closePath(); g.fill(); g.restore(); }
+  // les pattes de papa : arrivent avec la serviette, tournent, reculent
+  const inn = sm(T.towel + 0.1, T.towelLand + 0.25, t), out = sm(T.back, T.back + 0.38, t), pr = inn * (1 - out);
+  if (pr > 0.001) { const ga = rot - 0.5, gx = CAP[0] + Math.cos(ga) * 190, gy = CAP[1] + Math.sin(ga) * 190;
+    topPaw(lerp(1250, gx, pr), lerp(1150, gy, pr), lerp(Math.PI + 0.35, ga + Math.PI, pr), [1420, 1150], SLEEVE_DAD, ss(T.towelLand + 0.15, T.towelLand + 0.3, t)); }
+  steamTop(t + 0.37, 0.35 * hot);
+  g.restore();
+  g.__t = t; gauge(lerp(1, 0.5, sm(T.cool[0], T.cool[1], t)), 1 - ss(T.towel - 0.2, T.towel + 0.1, t));
+  // horloge accélérée pendant « let it cool »
+  const ca = ss(T.cool[0] - 0.1, T.cool[0] + 0.1, t) * (1 - ss(T.cool[1], T.cool[1] + 0.25, t));
+  if (ca > 0.01) { g.save(); g.globalAlpha = ca; g.translate(860, 820); g.fillStyle = '#F4F1EA'; g.beginPath(); g.arc(0, 0, 70, 0, TAU); g.fill(); g.strokeStyle = '#121822'; g.lineWidth = 8; g.stroke();
+    const an = (t - T.cool[0]) * 9; g.lineCap = 'round'; g.lineWidth = 9; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(an - 1.57) * 50, Math.sin(an - 1.57) * 50); g.stroke(); g.lineWidth = 11; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(an / 12 - 1.57) * 32, Math.sin(an / 12 - 1.57) * 32); g.stroke(); g.restore(); }
+  vignette(0.5);
+  if (!MUET) {
+    const b = pop(t, T.stop, 0.25); g.save(); g.translate(540, 330); g.scale(b, b); g.translate(-540, -330); plate('1ST STOP', 540, 330, 88, GREEN, ss(T.stop, T.stop + 0.1, t) * (1 - ss(T.lift - 0.3, T.lift, t)), GREEN); g.restore();
+    const ok = ss(T.ok, T.ok + 0.15, t), w = pop(t, T.ok, 0.3); if (ok > 0.01) { g.save(); g.translate(540, 1150); g.scale(w, w); txt('✓', 0, 0, 170, GREEN, ok, 900); g.restore(); }
+  }
+  carton(t);
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.9 + 0.1 * sm(T.carton, T.carton + 0.35, t);
+  g.save(); g.globalAlpha = a; g.translate(540, 480); g.scale(sc, sc);
+  rr(-440, -170, 880, 340, 44, 'rgba(10,15,26,0.92)'); g.strokeStyle = GREEN; g.lineWidth = 7; g.beginPath(); g.roundRect(-440, -170, 880, 340, 44); g.stroke();
+  g.restore();
+  txt('COOL. TOWEL.', 540, 410, 100 * sc, CREAM, a, 900); txt('FIRST STOP.', 540, 550, 92 * sc, GREEN, a, 900);
+}
+
+// ------------------------------------------------------------------ sous-titres de la série (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1500, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['land', T.land], ['twist', T.twist], ['check', T.check], ['C', T.C], ['press', T.press], ['hot', T.hot], ['open', T.open], ['flash', T.flash], ['jet', T.jet],
+  ['push', T.push], ['face', T.face], ['D', T.D], ['hl', T.hl], ['D2', T.D2], ['E', T.E], ['cool0', T.cool[0]], ['cool1', T.cool[1]], ['towel', T.towel], ['towelLand', T.towelLand],
+  ['turn0', T.turn[0]], ['turn1', T.turn[1]], ['stop', T.stop], ['back', T.back], ['puff', T.puff], ['lift', T.lift], ['ok', T.ok], ['carton', T.carton]];
+// petits crans pendant le quart de tour (là où la rotation reprend après chaque palier)
+[[T.turn[0] + 0.05], [T.turn[0] + 0.78], [T.turn[0] + 1.58]].forEach(([x], i) => EV.push(['cran' + i, x]));
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.C) shotA(t); else if (t < T.D) shotC(t); else if (t < T.D2) shotD(t); else if (t < T.E) shotD2(t); else shotE(t);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>

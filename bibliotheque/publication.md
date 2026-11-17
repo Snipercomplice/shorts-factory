@@ -12,6 +12,7 @@ Envoyer les vidéos sur YouTube, Instagram, Facebook (TikTok abandonné). [← i
 | [Audit YouTube API : réponses](/mnt/project-files/audit/youtube_audit_reponses.md) | formulaire prêt à copier ; preuves dans `/mnt/project-files/audit/youtube/` et `audit/site/` |
 | [YouTube à la main ép. 16-18](/mnt/project-files/publication/youtube_main_ep16-18.md) | publication manuelle de secours (31/10) |
 | [Skill metadonnees-short](../.claude/skills/metadonnees-short/SKILL.md) | titre, description, hashtags, exceptions |
+| [Mini-guide « comment GUIDE »](../docs/mini_guide.md) ([manuel](../guides/winter_manual/LISEZMOI.md), [sources du manuel](../guides/winter_manual/SOURCES.md)) | guide gratuit réservé aux abonnés envoyé en message privé : ce que l'API permet (private reply 7 j, consentement avant contrôle d'abonnement, pas d'examen en accès standard, webhooks = accès avancé), parcours, ce qui reste manuel, articulation avec A9 |
 | [Skill commentaires-short](../.claude/skills/commentaires-short/SKILL.md) | tri et réponses aux commentaires à J+1 / J+3 |
 | [docs/tiktok_api.md](../docs/tiktok_api.md), [docs/programmation_chrome.md](../docs/programmation_chrome.md) | TikTok brouillons et programmation par Chrome (23/10, dépassés) |
 

@@ -78,6 +78,8 @@ def _fin(s, publish_at):
         return s["fin"]
     if publish_at and publish_at < "2026-10-31":
         return "ancienne"
+    if not s.get("lines"):
+        return "?"
     last = s["lines"][-1]["text"].lower()
     return "explicite" if "send this" in last or "send it" in last else "implicite"
 
@@ -89,7 +91,9 @@ def etiquette(ep):
     types = types_sujets()
     typ = types.get(s.get("sujet_file") or "", types.get(eid, "?"))
     var = s.get("accroche_variante")
-    if var not in ("A", "S"):
+    if var not in ("A", "S") and not s.get("lines"):
+        var = "?"  # Reel muet ou sans texte parlé : pas d'accroche à classer
+    elif var not in ("A", "S"):
         v = accroche.verdict(accroche.premiere_phrase(s["lines"][0]["text"]))
         var = "S" if any(n == "ALERTE" for n, _ in v) else "A"
     return {"episode": eid, "publish_at": st.get("publish_at", ""), "creneau": creneau(st["publish_at"]) if st.get("publish_at") else "",

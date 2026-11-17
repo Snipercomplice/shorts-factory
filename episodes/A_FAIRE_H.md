@@ -3,13 +3,18 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Pitch du Reel 5 « la vitre, pas la porte » (voiture tombée à l'eau, bras N) : accepter ou tuer avant tout dessin (fil « Pitcher le Reel 5 accrocheur »)
+- Ligne T4 de la recette à trancher : « résultat à 82-88 % » et « fin ≤ 1,5 s après » ne tiennent pas ensemble sur 25 s (le radiateur a gardé la fin courte : résultat à 85-91 %) ; fil « Produire le Reel 4 second radiateur »
+- Reel « capot qui fume » v3 (`videos/capot/v3/Capot_Instagram.mp4`, 26,7 s) : narration parlée, voix de la narratrice, main vivante et capot qui saute sous « Don't » ; regarder, écouter, dire « publie » + créneau ou ce qui cloche (fil « Produire le Reel capot qui fume »)
+- Reel « siège couché » (publié 17/11 19:02) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres. Reel « galette » (`videos/galette/v1/`) : regarder, écouter, dire « publie » ou ce qui cloche (fil « Pitcher le prochain Reel du test »)
+- Reel frein de secours : envoyer la capture de la courbe de rétention (Reel → Statistiques), pour vérifier le décrochage vers 15-20 s (fil « Améliorer la recette transformation en direct »)
+- Mini-guide « comment GUIDE » (en service) : depuis un compte perso, commenter GUIDE sous un Reel, attendre le message privé (jusqu'au prochain passage, Mac allumé ou non), répondre GO ; dire si le lien du manuel arrive (fil « Lancer le mini-guide « commente GUIDE » »)
 - Reel « portière gelée » (2 k vues) : envoyer les 3 captures IG du Reel (résumé, « ce qui influe » avec le taux d'abandon, courbe de rétention), comme pour la pince, pour trancher le diagnostic (fil « Comprendre l'échec du Reel portière gelée »)
 - Reel « buée » version grille (15/11, `videos/buee/Buee_grille_v1.mp4`, 31,6 s, voix réécrite, même dessin) : regarder, écouter, écrire « GO » + créneau (proposé dim 16/11 22 h Paris ; 1 Reel du test par jour) ; dire si la voix doit être regénérée sur le 3.8 (fil « Refaire la voix du Reel buée selon la grille rétention »)
 - Reel « flèche de la jauge » (14/11, `videos/jauge/Jauge_voix_v1.mp4`) : écouter et dire « GO » pour le créneau 15/11 13 h Paris (fil « Produire le prochain Reel auto en automatique »)
 - Jasmin (12/11) : film de 17,6 s prêt avec la bande-son B (`videos/jasmin/final/Jasmin_Instagram.mp4`, fiche `PUBLICATION.md`, fichiers du projet) : donner ou non le feu vert de publication et le créneau (fil jasmin)
 - Chaîne FR (fil « Analyser la vidéo à 1M de vues ») : écouter le duel de débit (voix/_duel_debit, A 2,7 · B 3,0 même prise · C nouvelle prise), choisir un personnage (identite_fr/personnage, A Paul · B Léa · C Bob) et une miniature de l'ép. 1 (identite_fr/miniatures_ep1, 1 · 2 · 3) : répondre par trois lettres ou chiffres
 - Vidéo longue FR ép. 1 monoxyde, version corrigée pour la rétention (14:19, 1440p) : la regarder (`videos/fr_long_01_monoxyde/fr_long_01_monoxyde_v2_retention.mp4` dans les fichiers du projet), écouter surtout les phrases recollées (0:43, 1:08, 3:13, 5:05, 5:13, 10:18, 14:11) et dire « ok vidéo » ou ce qui cloche (fil « Appliquer la rétention à la chaîne FR longue »)
-- Ép. 26 « téléphone à la pompe » prêt pour 13 h (planche 8, vidéo 9, publication 9) mais juge texte jamais ok : dire oui ou non sur la carte du fil « Shorts du jour (Under the Hood) » du 3/11
 - Vidéo longue FR : créer la chaîne YouTube française (nom au choix, par ex. « Le Vrai Prix des choses ») puis donner son @ (fil « Préparer une vidéo longue de 15-20 min »)
 - Clé Gemini en payant (fin des 429 du juge) : AI Studio → projet de la clé → Set up billing → Prepay 10 $ → plafond du projet 15 $/mois, puis dire « fait » (fil « Analyser le doc et la chaîne techhacks_ai »)
 - YouTube bloqué jusqu'au 28/11 (quota gratuit Upload-Post épuisé) : choisir Basic 24 $/mois sur app.upload-post.com, ou mettre chaque Short en ligne à la main dans Studio
@@ -18,3 +23,4 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Répondre « ok #30 » (partage + fin « send it to someone »), fil « Rendre les épisodes partageables »
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
+- Reel lavage en hiver (en_ep57_winterwash, 1er A7-A9, publié 16/11 18:36 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k) dans la fiche avant de regarder les premiers chiffres (fil « Produire le Reel lavage en hiver »)

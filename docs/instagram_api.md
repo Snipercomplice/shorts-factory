@@ -2,7 +2,7 @@
 
 Décision du 23/10/2026 : Instagram passe par l'API (« Instagram API with Instagram Login ») plutôt que par Chrome, pour économiser des jetons. Pas de Page Facebook nécessaire, pas d'App Review : l'appli reste en accès standard et ne sert qu'à nos propres comptes (rôle « testeur »). Source : developers.facebook.com/docs/instagram-platform (aperçu + Content Publishing).
 
-L'API ne programme pas : `tools/instagram_publish.py` publie lui-même à l'heure du créneau, lancé toutes les 15 min par launchd sur le Mac. Il ne touche qu'aux épisodes validés (« ok vidéo ép. N ») dont `publish_at` est passé depuis moins de 6 h.
+L'API ne programme pas : `tools/instagram_publish.py` publie lui-même à l'heure du créneau, lancé toutes les heures par launchd sur le Mac (et toutes les 30 min par GitHub Actions). Il ne touche qu'aux épisodes validés (« ok vidéo ép. N ») dont `publish_at` est passé depuis moins de 6 h.
 
 ## Mise en place (une fois, ~10 min, par l'utilisateur)
 Les intitulés du tableau de bord Meta changent souvent : si un bouton a un autre nom, prendre le plus proche et le signaler.
@@ -24,7 +24,7 @@ Les intitulés du tableau de bord Meta changent souvent : si un bouton a un autr
    sed -e "s#__REPO__#$HOME/shorts-voix-test/tournee#" -e "s#__HOME__#$HOME#" tools/com.underthehood.instagram.plist > ~/Library/LaunchAgents/com.underthehood.instagram.plist
    launchctl load ~/Library/LaunchAgents/com.underthehood.instagram.plist
    ```
-   Journal : `~/Library/Logs/underthehood-instagram.log` (une ligne « == tournée » toutes les 15 min).
+   Journal : `~/Library/Logs/underthehood-instagram.log` (une ligne « == tournée » par heure).
    Ce dossier `tournee` ne sert qu'à la tournée : n'y rien modifier à la main. Les exports d'un épisode arrivent par
    la branche `tmp/export-<id>` (fichiers `exports/<id>/*.mp4`), les identifiants de publication repartent sur main.
    Claude ne lance plus aucune publication : il écrit `video_validee` et `publish_at` dans `statut.json` sur main

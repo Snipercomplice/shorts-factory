@@ -1,0 +1,29 @@
+{
+ "story": "A driver attempts to defrost an icy windshield by pouring boiling water from a red kettle onto it. The sudden heat causes thermal shock, creating a large crack across the windshield glass. The animation then warns against using hot water and demonstrates the safe alternative. Finally, de-icer spray is applied and a plastic scraper is used to clear the windshield properly.",
+ "problem": "The windshield is covered in ice, and pouring boiling water on it causes thermal shock that cracks the glass.",
+ "fix": "Spraying de-icer onto the frozen glass and using a plastic scraper to remove the ice safely.",
+ "first_frame": "A red kettle pouring hot water onto a frozen car windshield, making you want to see if the hot water melts the ice or breaks the glass.",
+ "unclear": [
+  "The exact meaning of the abstract orange and blue graphic bars shown in the middle sequence"
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Streamline the middle section's abstract graphics so the video transitions faster to the solution.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1256,
+  "candidatesTokenCount": 236,
+  "totalTokenCount": 2508,
+  "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1080
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 176
+   }
+  ],
+  "thoughtsTokenCount": 1016,
+  "serviceTier": "standard"
+ }
+}

@@ -7,14 +7,16 @@ Mode d'emploi : skill `.claude/skills/cerveau-editorial/SKILL.md` (mandat de h d
         ┌────────────── apprendre (H+3, H+24, H+72) ──────────────┐
         ▼                                                          │
  audiences.md ─► mecanismes.md ─► selection/<date>.md ─► film-canvas ─► h évalue ─► publication ─► experiences/<id>.md
- (qui regarde)   (répertoire       (≥ 3 concepts,         (moteur fiable)  (feu vert          (hypothèses écrites avant,
-                  d'angles)          critique sceptique)                     avec heure)        stats après)
+ (qui regarde)   (répertoire       (pitch 10 lignes,      (moteur fiable)  (feu vert          (hypothèses écrites avant,
+                  d'angles)          accepté par h)                          avec heure)        stats après)
 ```
 
 | Fichier | Rôle | Taille visée |
 |---|---|---|
 | [audiences.md](audiences.md) | ce que chaque chaîne sait de son spectateur : ce qu'il croit, vit, craint ; faits et suppositions séparés | 1 section par chaîne |
 | [mecanismes.md](mecanismes.md) | bibliothèque créative : mécanismes vus chez des créateurs performants, ce qu'ils font dans la tête du spectateur, exemples, limites, statut chez nous | ≤ 25 mécanismes ; on fusionne plutôt qu'on empile |
+| [recette.md](recette.md) | **la** règle d'écriture : sujet, six temps du film, ce qu'on ne fait plus, test sur 5 Reels, gabarit du pitch (17/11) | change seulement au verdict des 5 Reels, avec h ; une décision de h s'y recopie avec `en_vigueur.json` |
+| [archive/](archive/) | règlement du 16/11 (14 règles, A1-A9, S1/S2, carton GUIDE), remplacé par la recette | ne se relit pas pour produire |
 | [experiences/INDEX.md](experiences/INDEX.md) | tableau de tous nos essais publiés : angle, mécanismes, hypothèse, résultat | 1 ligne par contenu |
 | [experiences/](experiences/) | une fiche par contenu publié (gabarit `GABARIT.md`) | ≤ 4 Ko par fiche |
 | [selection/](selection/) | une fiche de sélection par contenu à produire (gabarit `GABARIT.md`) | 1 fichier, aucun rendu |

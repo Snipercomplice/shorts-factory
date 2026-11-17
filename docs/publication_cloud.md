@@ -2,6 +2,8 @@
 
 Depuis le 31/10, la publication YouTube + Facebook + Instagram tourne aussi sur GitHub (`.github/workflows/publier.yml` → `tools/publier_cloud.sh`), toutes les 30 min de 9 h à 23 h UTC et dès qu'un `statut.json` change sur main. La tournée launchd du Mac continue : le premier des deux qui passe publie, l'autre voit le verrou et s'abstient. Un Mac en veille ne fait donc plus rater de créneau.
 
+**Créneau proche (15/11).** GitHub ne lance qu'une petite partie des crons (3 passages planifiés sur ~30 le 15/11) : en pratique, c'est le push de `statut.json` qui publie. Pour qu'un Reel validé « maintenant » parte sur les deux plateformes dans le même passage, Instagram traite comme échu un `publish_at` à moins de 10 min, le seuil où Facebook publie tout de suite. La tournée GitHub attend en plus un créneau Instagram situé à moins de 30 min (`instagram_publish.py --attendre-min 20`) et relit `statut.json` sur main avant l'envoi (un « attends » de h l'arrête). Un envoi Instagram raté avant la publication est refait une fois, puis le verrou est libéré. Un créneau plus lointain reste à la merci d'un cron sauté : Mac allumé, ou push de `statut.json` à l'heure.
+
 ## À faire une fois par h : copier 3 jetons du Mac vers GitHub (5 min)
 
 Les jetons ne passent ni par le chat ni par git. Pour chacun des trois :
@@ -38,4 +40,4 @@ Le jeton Instagram de GitHub n'est pas renouvelé (un secret ne peut pas être r
 
 ## Coût
 
-~30 exécutions par jour à 1 min + ~5 min par épisode publié ≈ 1 300 min/mois, dans les 2 000 min gratuites d'un dépôt privé (GitHub Free). cloudflared (tunnel pour Instagram) : Apache 2.0.
+~30 exécutions par jour à 1 min + ~5 min par épisode publié (jusqu'à 20 min d'attente de plus pour un créneau Instagram proche) ≈ 1 300 min/mois, dans les 2 000 min gratuites d'un dépôt privé (GitHub Free). cloudflared (tunnel pour Instagram) : Apache 2.0.

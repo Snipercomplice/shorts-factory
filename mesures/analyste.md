@@ -1,8 +1,8 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (15/11 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (17/11 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
-Médianes : % regardé 50 %, partages 0.5 ‰ (n = 27).
-Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas encore à l'âge (ep37_mirrortab) ; données brutes intactes dans mesures/stats_reels.csv.
+Médianes : % regardé 50 %, partages 0.6 ‰ (n = 42).
+Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 5 pas encore à l'âge (ep56_nextlane, ep57_winterwash, ep58_roofsnow, ep59_keyrelay, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
 
 | Épisode | H+ | vues | % regardé | partages ‰ | enreg. ‰ | notes des juges |
 |---|---|---|---|---|---|---|
@@ -29,8 +29,23 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas enc
 | ep30_friction | 24 | 2,104 | 45 % | 0.0 | 0.5 | tex 6.5 vid 8.5 pub 8.5 sta 4.5 |
 | ep31_secondstart | 24 | 2,076 | 50 % | 0.0 | 0.0 | tex 6.5 vid 9 pub 8.5 sta 5 |
 | ep32_parkclunk | 24 | 3,109 | 51 % | 1.3 | 1.6 | tex 6 vid 6 pub 9 sta 5.1 |
-| ep35_acsmell | 22 | 1,849 |  | 0.5 | 1.1 |  |
-| ep36_tirepressure | 20 | 2,029 |  | 0.0 | 1.5 |  |
+| ep35_acsmell | 25 | 1,877 |  | 0.5 | 1.1 |  |
+| ep36_tirepressure | 24 | 2,062 |  | 0.0 | 1.5 |  |
+| ep37_mirrortab | 24 | 2,143 |  | 2.8 | 0.9 |  |
+| ep38_fuelclick | 24 | 4,068 |  | 3.2 | 0.7 |  |
+| ep41_deadfob | 24 | 13,870 |  | 3.3 | 3.5 |  |
+| ep42_downhill | 24 | 1,818 |  | 2.2 | 0.6 |  |
+| ep43_wheellock | 24 | 2,176 |  | 0.5 | 4.1 |  |
+| ep44_jumpstart | 24 | 143,470 |  | 3.1 | 3.8 |  |
+| ep45_frozendoor | 22 | 3,533 |  | 0.6 | 1.4 |  |
+| ep46_garagewarmup | 24 | 65,808 |  | 2.5 | 0.9 |  |
+| ep47_tireage | 24 | 2,324 |  | 0.0 | 0.0 |  |
+| ep49_hotwater | 24 | 11,063 |  | 0.2 | 0.1 |  |
+| ep51_lugnuts | 24 | 3,695 |  | 2.4 | 3.2 |  |
+| ep52_stucksnow | 24 | 2,817 |  | 0.7 | 0.7 |  |
+| ep53_hardpedal | 24 | 14,077 |  | 0.6 | 0.6 |  |
+| ep54_frozenwipers | 18 | 10,279 |  | 0.3 | 0.5 |  |
+| ep55_pumpstatic | 17 | 4,404 |  | 1.6 | 0.7 |  |
 | hn01_mosquito | 24 | 2,032 |  | 0.5 | 0.0 |  |
 | hn02_jasmine_explainer | 24 | 1,780 |  | 0.0 | 1.1 |  |
 
@@ -58,29 +73,29 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas enc
 
 | étiquette | n | % regardé médian | partages ‰ (total) | vues médianes |
 |---|---|---|---|---|
-| accroche = ? | 4 | | | |
-| accroche = A | 6 | 57 % | 1.0 | 2,763 |
-| accroche = S | 17 | 50 % | 1.0 | 2,082 |
-| mascotte = ? | 4 | | | |
-| mascotte = non | 15 | 47 % | 0.7 | 2,108 |
+| accroche = ? | 14 | | | |
+| accroche = A | 7 | 57 % | 1.0 | 2,817 |
+| accroche = S | 21 | 50 % | 0.9 | 2,108 |
+| mascotte = ? | 14 | | | |
+| mascotte = non | 20 | 47 % | 0.8 | 2,240 |
 | mascotte = oui | 8 | 53 % | 1.3 | 2,464 |
-| type = ? | 4 | | | |
+| type = ? | 19 | | | |
 | type = conseil_saison | 2 | 39 % | 0.8 | 1,884 |
 | type = curiosite | 2 | 45 % | 0.0 | 2,123 |
 | type = danger_corps | 10 | 54 % | 0.4 | 2,144 |
 | type = mythe_argent | 6 | 49 % | 1.9 | 2,250 |
 | type = usure_voiture | 3 | 51 % | 1.5 | 3,109 |
-| fin = ? | 4 | | | |
+| fin = ? | 14 | | | |
 | fin = ancienne | 9 | 46 % | 1.0 | 2,207 |
-| fin = explicite | 9 | 50 % | 1.0 | 2,104 |
-| fin = implicite | 5 | 55 % | 1.0 | 2,108 |
-| creneau = ? | 4 | | | |
-| creneau = A | 4 | 56 % | 0.5 | 2,481 |
+| fin = explicite | 10 | 50 % | 1.2 | 2,188 |
+| fin = implicite | 9 | 55 % | 0.8 | 2,817 |
+| creneau = ? | 14 | | | |
+| creneau = A | 6 | 56 % | 0.6 | 2,939 |
 | creneau = B | 4 | 45 % | 0.5 | 2,123 |
-| creneau = C | 4 | 49 % | 0.7 | 2,142 |
-| creneau = H | 11 | 55 % | 1.4 | 2,181 |
+| creneau = C | 5 | 49 % | 1.2 | 2,207 |
+| creneau = H | 13 | 55 % | 1.1 | 2,672 |
 
-**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 17 le 2026-11-14.
+**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 110 le 2026-11-17.
 - 2026-11-03 : +1 (total 14)
 - 2026-11-04 : +0 (total 14)
 - 2026-11-05 : +1 (total 15)
@@ -92,6 +107,9 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas enc
 - 2026-11-11 : +0 (total 16)
 - 2026-11-12 : +0 (total 16)
 - 2026-11-13 : +0 (total 16)
-- 2026-11-14 : +1 (total 17)
+- 2026-11-14 : +11 (total 27)
+- 2026-11-15 : +38 (total 65)
+- 2026-11-16 : +33 (total 98)
+- 2026-11-17 : +12 (total 110)
 
 <!-- analyste:fin -->

@@ -1,0 +1,29 @@
+{
+ "story": "A person tries to unscrew a hot radiator cap despite the warning label on it. A schematic diagram demonstrates how pressurized boiling coolant erupts violently once the cap is released, spraying scalding liquid everywhere. An owner's manual screen then highlights the danger and explains the proper safety steps. Following the instructions, the person waits for the engine to cool down and uses a thick towel to safely cover and remove the radiator cap.",
+ "problem": "Removing a radiator cap while the engine is hot, causing pressurized boiling coolant to erupt and spray, posing a burn risk.",
+ "fix": "Waits for the engine to cool down and covers the cap with a thick towel before carefully loosening it.",
+ "first_frame": "The first frame shows an engine bay with a high-temperature gauge and a cap marked 'NEVER OPEN WHEN HOT', which immediately hints at danger and makes you want to see what happens next.",
+ "unclear": [
+  "The fine print text inside the owner's manual card is difficult to read"
+ ],
+ "readable_on_phone": 7,
+ "one_fix": "Increase the font size of the owner's manual text so it can be easily read on a small mobile screen.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1270,
+  "candidatesTokenCount": 247,
+  "totalTokenCount": 2435,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 181
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1089
+   }
+  ],
+  "thoughtsTokenCount": 918,
+  "serviceTier": "standard"
+ }
+}

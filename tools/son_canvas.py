@@ -86,10 +86,17 @@ def evenements(timeline_json):
     return ev
 
 
+def moyenne(x, n):
+    """Moyenne glissante centrée (= np.convolve(x, ones(n)/n, "same")) par somme cumulée : O(N) au lieu de O(N·n) (16/11)."""
+    x = np.asarray(x, dtype=np.float64); c = np.concatenate([[0.0], np.cumsum(x)]); N = len(x)
+    i = np.arange(N); a = np.clip(i - n // 2, 0, N); b = np.clip(i - n // 2 + n, 0, N)
+    return (c[b] - c[a]) / n
+
+
 def ducking(amb, fx, vx, amb_db=-9, fx_db=-4, sr=SR):
     """Baisse ambiance et bruitages sous la voix (enveloppe de présence de voix lissée)."""
-    env = np.convolve(np.abs(vx) > 0.01, np.ones(int(0.25 * sr)) / int(0.25 * sr), "same"); env = np.clip(env * 4, 0, 1)
-    env = np.convolve(env, np.ones(int(0.15 * sr)) / int(0.15 * sr), "same")
+    env = moyenne(np.abs(vx) > 0.01, int(0.25 * sr)); env = np.clip(env * 4, 0, 1)
+    env = moyenne(env, int(0.15 * sr))
     amb *= (1 - env * (1 - db(amb_db)))[:, None]; fx *= (1 - env * (1 - db(fx_db)))[:, None]
 
 

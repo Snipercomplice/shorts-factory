@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Tableau des Reels : page d'une vue (meilleurs Reels, derniers sortis, règles en vigueur), lisible au téléphone.
+  python3 tools/vue_reels.py                       # écrit tmp/vue_reels.html (données intégrées dans la page)
+  python3 tools/vue_reels.py --sortie /chemin.html # ailleurs
+  python3 tools/vue_reels.py --json                # imprime seulement les données (contrôle)
+
+Sources, toutes sur main : mesures/stats_reels.csv (dernier relevé Instagram de chaque Reel, poussé par stats.yml),
+episodes/*/statut.json (heure IG réelle, vidéo), editorial/en_vigueur.json (règles résumées, à tenir à jour avec
+editorial/recette.md), editorial/experiences/INDEX.md et episodes/CATALOGUE.md (noms courts).
+% vu = durée moyenne regardée / durée de la vidéo (ffprobe sur le fichier de statut.json, gardé dans
+mesures/durees_reels.csv ; « — » si la vidéo n'est pas sur cette machine). Partages ‰ = partages / comptes touchés.
+Gel n/10 = Reels publiés sur IG après le début du gel, sauf ceux dont statut.json dit « hors gel ».
+Rythme = Reels publiés sur IG dans la journée de New York en cours (règle : 3 au plus).
+
+La page est un Artifact claude.ai épinglé (lien dans editorial/en_vigueur.json → "artifact") : une tâche planifiée
+Claude relance ce script et republie la page ; Instagram n'étant relevé que par GitHub Actions, la page affiche l'heure
+du dernier relevé et passe en orange s'il a plus de 2 h.
+"""
+import argparse, csv, glob, json, os, re, subprocess
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+NY = ZoneInfo("America/New_York")
+
+
+def heure_ig(s):
+    t = (s.get("plateformes") or {}).get("instagram", "")
+    if isinstance(t, str) and t.startswith("publié "):
+        try:
+            return datetime.fromisoformat(t.split()[1].replace("Z", "+00:00"))
+        except (ValueError, IndexError):
+            return None
+    return None
+
+
+def statuts():
+    out = {}
+    for f in glob.glob(P("episodes", "*", "statut.json")):
+        try:
+            out[os.path.basename(os.path.dirname(f))] = json.load(open(f, encoding="utf-8"))
+        except ValueError:
+            pass
+    return out
+
+
+def noms():
+    n = {}
+    try:
+        for ligne in open(P("episodes", "CATALOGUE.md"), encoding="utf-8"):
+            m = re.match(r"\|\s*\d+\s*\|\s*([^|`]+?)(?:\s*\([^)]*\))?\s*,\s*`(en_[a-z0-9_]+)`", ligne)
+            if m:
+                n[m.group(2)] = m.group(1).strip()
+    except OSError:
+        pass
+    try:
+        for ligne in open(P("editorial", "experiences", "INDEX.md"), encoding="utf-8"):
+            m = re.match(r"\|\s*\[(en_[a-z0-9_]+)\]\([^)]*\)\s*·\s*([^|]+?)\s*\|", ligne)
+            if m:
+                n[m.group(1)] = re.sub(r"\s*\(.*", "", m.group(2)).replace("hors niche : ", "")
+    except OSError:
+        pass
+    n = {k: (v[:1].upper() + v[1:]) for k, v in n.items()}
+    n = {k: (v if len(v) <= 26 else v[:25].rstrip(" ,") + "…") for k, v in n.items()}
+    n.update(json.load(open(P("editorial", "en_vigueur.json"), encoding="utf-8")).get("noms", {}))
+    return n
+
+
+def durees(st):
+    f = P("mesures", "durees_reels.csv")
+    d = {}
+    if os.path.exists(f):
+        d = {r["episode"]: float(r["duree_s"]) for r in csv.DictReader(open(f, encoding="utf-8")) if r.get("duree_s")}
+    neuf = False
+    for ep, s in st.items():
+        v = s.get("video")
+        if ep in d or not heure_ig(s) or not isinstance(v, str) or not os.path.exists(v):
+            continue
+        try:
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", v],
+                               capture_output=True, text=True, timeout=30)
+            d[ep] = round(float(r.stdout.strip()), 1)
+            neuf = True
+        except (OSError, ValueError, subprocess.SubprocessError):
+            pass
+    if neuf:
+        with open(f, "w", newline="", encoding="utf-8") as h:
+            w = csv.writer(h)
+            w.writerow(["episode", "duree_s"])
+            for k in sorted(d):
+                w.writerow([k, d[k]])
+    return d
+
+
+def num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def donnees(maintenant=None):
+    maintenant = maintenant or datetime.now(timezone.utc)
+    st, nm = statuts(), noms()
+    du = durees(st)
+    cfg = json.load(open(P("editorial", "en_vigueur.json"), encoding="utf-8"))
+    dernier = {}
+    for r in csv.DictReader(open(P("mesures", "stats_reels.csv"), encoding="utf-8")):
+        if r["plateforme"] != "instagram" or r.get("erreur") or num(r["vues"]) is None:
+            continue
+        if r["episode"] not in dernier or r["releve"] >= dernier[r["episode"]]["releve"]:
+            dernier[r["episode"]] = r
+    debut_gel = datetime.fromisoformat(cfg["gel"]["debut"])
+    gel = sorted((heure_ig(s), ep) for ep, s in st.items()
+                 if heure_ig(s) and heure_ig(s) >= debut_gel and "hors gel" not in json.dumps(s, ensure_ascii=False))
+    jour_ny = maintenant.astimezone(NY).date()
+    du_jour = sorted((heure_ig(s), ep) for ep, s in st.items() if heure_ig(s) and heure_ig(s).astimezone(NY).date() == jour_ny)
+
+    def ligne(ep):
+        r, s = dernier.get(ep), st.get(ep, {})
+        h = heure_ig(s)
+        out = {"id": ep, "nom": nm.get(ep, ep.split("_", 2)[-1]), "sortie": h.isoformat() if h else None,
+               "gel": any(e == ep for _, e in gel)}
+        if r:
+            port, moy, d = num(r["portee"]), num(r["duree_moy_s"]), du.get(ep)
+            out.update(vues=int(num(r["vues"])), releve=r["releve"], age_h=num(r["heures"]),
+                       pct=round(100 * moy / d) if moy and d else None, moy_s=moy,
+                       part_pm=round(1000 * (num(r["partages"]) or 0) / port, 1) if port else None,
+                       enr_pm=round(1000 * (num(r["enregistrements"]) or 0) / port, 1) if port else None)
+        return out
+
+    top = sorted((ligne(ep) for ep in dernier), key=lambda x: -x["vues"])[:8]
+    recents = sorted((ligne(ep) for ep, s in st.items() if heure_ig(s)), key=lambda x: x["sortie"], reverse=True)[:4]
+    abo = None
+    try:
+        rows = [r for r in csv.DictReader(open(P("mesures", "abonnes.csv"), encoding="utf-8"))
+                if r.get("plateforme") == "instagram" and not r.get("erreur")]
+        if rows:
+            r = rows[-1]
+            abo = int(num(r.get("abonnes")) or 0) or None
+    except (OSError, ValueError):
+        pass
+    return {"genere": maintenant.isoformat(timespec="minutes"),
+            "releve": max((r["releve"] for r in dernier.values()), default=None),
+            "abonnes": abo, "top": top, "recents": recents,
+            "gel": {"n": len(gel), "n100k": sum(1 for _, e in gel if num((dernier.get(e) or {}).get("vues")) and num(dernier[e]["vues"]) >= 100000), "taille": cfg["gel"]["taille"], "texte": cfg["gel"]["texte"],
+                    "reels": [nm.get(e, e) for _, e in gel]},
+            "rythme": {"n": len(du_jour), "max": cfg["rythme_max_jour"], "jour": jour_ny.isoformat()},
+            "regles": cfg["regles"], "hypothese": cfg["hypothese"], "objectif": cfg["objectif"], "regles_maj": cfg["maj"]}
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--sortie", default=P("tmp", "vue_reels.html"))
+    a.add_argument("--json", action="store_true")
+    o = a.parse_args()
+    d = donnees()
+    if o.json:
+        print(json.dumps(d, ensure_ascii=False, indent=1))
+        return
+    page = open(P("tools", "vue_reels.html"), encoding="utf-8").read()
+    page = page.replace("/*DONNEES*/null", json.dumps(d, ensure_ascii=False).replace("</", "<\\/"))
+    os.makedirs(os.path.dirname(os.path.abspath(o.sortie)), exist_ok=True)
+    open(o.sortie, "w", encoding="utf-8").write(page)
+    print(o.sortie, f"· {len(d['top'])} Reels · relevé {d['releve']} · gel {d['gel']['n']}/{d['gel']['taille']}")
+
+
+if __name__ == "__main__":
+    main()

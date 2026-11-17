@@ -1,5 +1,7 @@
 # Sélection · prochain Reel auto · 15/11/2026
 
+> **Écarté par h (15/11 17:09)** : « pas trop intéressant pour les 3/4 des gens ». Remplacé par `2026-11-15_prochain_reel_v2.md`.
+
 Premier passage du processus, sur les sujets restants du top 5 de `recherche/selection_sujets_jesavaispas_2026-11-15.md`
 (âge des pneus est fait). **Rien n'est lancé** : la production attend la demande de h (gel). Faits non relus : § 6.
 
@@ -25,7 +27,7 @@ Derniers mécanismes : croyance renversée (pince, portière, garage), A/B (pneu
 | Potentiel visuel | excellent : objet gros, coloré, mécanisme visible (le bord du tapis remonte sur la pédale) sans étiquette | fort mais le choc demande un corps qui part en avant | moyen : un mot gravé, une vitre qui ne casse pas | correct, statique au début |
 | Promesse | « tu vas comprendre et vérifier sous tes pieds » | « tu vas savoir qui risque quoi » | « tu vas savoir si tu peux sortir » | « tu vas savoir si c'est sûr » |
 | Motif d'envoi | proche qui vient de poser ses tapis | l'ami qui ne s'attache jamais derrière (protéger) | parents, conducteurs près de l'eau | idem A, plus faible |
-| Proche déjà essayé | aucun (premier mystère visuel) | aucun | pneus (défi) | portière, garage (même mécanisme, résultats faibles ou inconnus) |
+| Proche déjà essayé | « pédale coincée » (essais/pedale, refusé par h le 15/11 00:42 : réflexe d'urgence rare, 11 plans, liste de « pas ça ») ; premier mystère visuel | aucun | pneus (défi) | portière, garage (même mécanisme, résultats faibles ou inconnus) |
 
 ## 3. Le spectateur sceptique
 - **A** : « Une pédale qui reste coincée ? Ça n'arrive jamais. » → c'est rare : ne jamais dire « will », dire « it has
@@ -33,6 +35,7 @@ Derniers mécanismes : croyance renversée (pince, portière, garage), A/B (pneu
   down by itself », était **fausse** : le tapis retient une pédale déjà enfoncée, il ne l'enfonce pas. Corrigé en « still
   floored ». Risque de scroller avant 2 s : faible si le pied qui se lève et la pédale qui reste en bas se voient en
   0,5 s (son du moteur qui monte au lieu de baisser).
+- **A, suite (relu 15/11 17:10)** : un Reel voisin a déjà été refusé (« pédale coincée » : que faire si l'accélérateur bloque). Différence qui compte : il demandait de vivre une urgence rare et expliquait par étiquettes ; ici le spectateur a fait le geste (poser ses tapis) cette semaine, et la cause se voit sur l'objet. Garder de ce refus : un lieu, une action continue, pas de liste de « pas ça ». Ne pas réutiliser son film.
 - **B** : « Je ne regarde pas de crash. » La plus forte en envoi (protéger un proche), mais sujet d'accident mortel : GO
   de h requis avant rendu, chiffre « ×5 » à relire dans l'article (Ichikawa, Lancet 2002). Corps en mouvement difficile à
   bien dessiner : contournable par la vue de dessus. Gardé en tête pour le Reel suivant.

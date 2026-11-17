@@ -1,0 +1,1759 @@
+{
+ "id": "fr_long_02_appareils",
+ "lang": "fr",
+ "format": "long",
+ "note": "Épisode 2 de la chaîne FR (format liste, h 15/11). Source lisible : texte.txt (python3 tools/texte_long.py episodes_fr/fr_long_02_appareils). Plan : plan.md ; sources : sources.md.",
+ "adresse": "tu",
+ "ouverture": {
+  "consequence": "c1p1s1",
+  "promesse": "c1p1s5"
+ },
+ "boucle": {
+  "question": "Quel est l'appareil le plus cher de la plupart des maisons, celui qu'on ne voit jamais travailler ?",
+  "ouverte": "c1p3s2",
+  "rappel": "c4p1s3",
+  "fermee": "c8p1s5"
+ },
+ "relances": [
+  "c2p4s1",
+  "c2p4s6",
+  "c3p3s2",
+  "c4p2s4",
+  "c5p3s1",
+  "c6p4s1",
+  "c7p2s2",
+  "c8p2s2",
+  "c8p3s4"
+ ],
+ "ligne_cle": "c8p3s8",
+ "originalite": [
+  "Chaque coût recalculé au tarif réglementé du 1/8/2026 (EDF Tarif Bleu, 0,2001 €/kWh) à partir des mesures ADEME PANEL ELECDOM : les euros du guide ADEME (0,2516 €/kWh, 2024) sont périmés de 20 %",
+  "Deux règles qui expliquent tout le classement : ce qui ne s'arrête jamais (box, frigo) et ce qui chauffe de l'eau (machines, ballon)",
+  "Calcul fait pour le spectateur : le ballon de 200 litres (1 264 kWh) consomme plus que la box, la télé, le four, les plaques, le lave-vaisselle, le sèche-linge et le frigo combiné réunis (1 205 kWh)",
+  "Mécanisme de la télé : diagonale doublée = surface multipliée par quatre (ADEME : 160 cm = 3 ou 4 télés de 80 cm)",
+  "Geste gratuit et immédiat : le mitigeur fermé côté froid (ADEME)"
+ ],
+ "nombres_libres": {
+  "soixante": "température du programme comparé (réglage sur la machine, ADEME : « 2 x moins qu'un lavage à 60 °C »), pas une statistique ajoutée",
+  "quatre": "géométrie : diagonale doublée = surface multipliée par quatre (calcul, pas une statistique ; A24 confirme « 3 ou 4 téléviseurs »)"
+ },
+ "autorites": [
+  "l'ADEME",
+  "l'agence",
+  "le guide",
+  "son guide",
+  "elle conseille"
+ ],
+ "chapitres": [
+  {
+   "id": "c1",
+   "titre": "Combien d'appareils branchés chez toi, vraiment ?",
+   "image_mecanisme": "maison en coupe la nuit : des dizaines de petites lumières qui s'allument une à une, chacune avec un ticket de caisse",
+   "decor": "salon d'un appartement, soir d'automne, lumière éteinte",
+   "paragraphes": [
+    {
+     "id": "c1p1",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c1p1s1",
+       "text": "Ce soir, | quand tu éteindras la lumière, | tes appareils continueront | de te coûter de l'argent.",
+       "images": [
+        "main sur l'interrupteur",
+        "noir complet",
+        "voyants allumés",
+        "ticket de caisse qui s'imprime"
+       ]
+      },
+      {
+       "key": "c1p1s2",
+       "text": "Dans le noir, | des petites lumières | restent allumées partout.",
+       "images": [
+        "salon dans le noir",
+        "points rouges et verts",
+        "partout dans la pièce"
+       ]
+      },
+      {
+       "key": "c1p1s3",
+       "text": "La box clignote, | la télé attend, | et le four affiche l'heure.",
+       "images": [
+        "box qui clignote",
+        "voyant rouge de la télé",
+        "horloge verte du four"
+       ]
+      },
+      {
+       "key": "c1p1s4",
+       "text": "Chacune de ces lumières | a un prix, | et ce prix | tombe sur ta facture.",
+       "images": [
+        "ticket sous chaque voyant",
+        "tickets qui s'empilent",
+        "main qui ouvre une enveloppe",
+        "facture qui grossit"
+       ]
+      },
+      {
+       "key": "c1p1s5",
+       "text": "À la fin, | tu sauras | ce que chaque appareil | te coûte vraiment.",
+       "images": [
+        "titre de la vidéo",
+        "le personnage curieux",
+        "loupe sur les appareils",
+        "étiquette de prix"
+       ]
+      },
+      {
+       "key": "c1p1s6",
+       "text": "Bonjour à tous, | et bienvenue sur la chaîne.",
+       "images": [
+        "logo de la chaîne",
+        "titre de la vidéo"
+       ],
+       "rituel": "accueil",
+       "conseil": false
+      }
+     ]
+    },
+    {
+     "id": "c1p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c1p2s1",
+       "text": "Avant de commencer, | fais un petit test.",
+       "images": [
+        "le personnage, doigt levé",
+        "panneau « test »"
+       ]
+      },
+      {
+       "key": "c1p2s2",
+       "text": "Regarde autour de toi, | et compte les appareils branchés | dans la pièce | où tu es.",
+       "images": [
+        "le personnage regarde autour de lui",
+        "prises murales qui s'allument",
+        "compteur à l'écran",
+        "le personnage compte"
+       ]
+      },
+      {
+       "key": "c1p2s3",
+       "text": "N'oublie pas les chargeurs, | la lampe de chevet, | le radio-réveil | et la brosse à dents électrique.",
+       "images": [
+        "chargeurs",
+        "lampe de chevet",
+        "radio-réveil",
+        "brosse à dents sur son socle"
+       ],
+       "conseil": false
+      },
+      {
+       "key": "c1p2s4",
+       "text": "Selon une enquête citée par l'ADEME, | les Français pensent avoir chez eux | une trentaine d'appareils électriques.",
+       "images": [
+        "logo ADEME",
+        "foule de personnages qui comptent sur leurs doigts",
+        "bulle « une trentaine »"
+       ]
+      },
+      {
+       "key": "c1p2s5",
+       "text": "En réalité, | ils en ont | près de cent.",
+       "images": [
+        "rideau qui s'ouvre",
+        "maison remplie d'appareils jusqu'au plafond",
+        "le personnage bouche bée"
+       ]
+      },
+      {
+       "key": "c1p2s6",
+       "text": "C'est-à-dire que la plupart de nos appareils, | on oublie tout simplement qu'ils existent.",
+       "images": [
+        "la plupart des appareils deviennent gris",
+        "le personnage se gratte la tête"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c1p3",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c1p3s1",
+       "text": "Alors aujourd'hui, | on va les passer en revue, | du moins cher au plus cher.",
+       "images": [
+        "podium vide",
+        "appareils qui font la queue",
+        "flèche qui monte"
+       ]
+      },
+      {
+       "key": "c1p3s2",
+       "text": "Et le numéro un, | presque personne ne le soupçonne, | parce qu'on ne le voit jamais travailler.",
+       "images": [
+        "podium, première place sous un drap",
+        "le personnage plisse les yeux",
+        "porte de placard fermée"
+       ]
+      },
+      {
+       "key": "c1p3s3",
+       "text": "Tous les chiffres et les conseils de cette vidéo | viennent de l'ADEME, l'agence publique de la transition écologique, | qui a mesuré chaque appareil | chez des Français.",
+       "images": [
+        "logo ADEME",
+        "bâtiment de l'agence",
+        "wattmètre sur une prise",
+        "maisons françaises"
+       ]
+      },
+      {
+       "key": "c1p3s4",
+       "text": "Et on les a convertis en euros, | au prix actuel de l'électricité.",
+       "images": [
+        "kilowattheures qui deviennent des pièces",
+        "étiquette de prix"
+       ]
+      },
+      {
+       "key": "c1p3s5",
+       "text": "Le chauffage, | on le garde pour la fin, | parce que c'est toute une installation.",
+       "images": [
+        "radiateur rangé sur une étagère",
+        "panneau « plus tard »",
+        "plan de la maison avec radiateurs"
+       ]
+      },
+      {
+       "key": "c1p3s6",
+       "text": "Mais on commence par les plus petits, | ceux qui ne dorment jamais vraiment.",
+       "images": [
+        "zoom sur un voyant rouge",
+        "télé en veille, box qui clignote"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c1p2s5",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c2",
+   "titre": "Est-ce que la veille et la box te coûtent vraiment quelque chose ?",
+   "image_mecanisme": "appareil en veille en coupe : horloge, récepteur de télécommande et wifi encore allumés ; petite puissance multipliée par une horloge qui tourne toute l'année",
+   "decor": "meuble télé du salon, la nuit",
+   "paragraphes": [
+    {
+     "id": "c2p1",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c2p1s1",
+       "text": "Est-ce qu'une télé en veille | fait vraiment exploser la facture ?",
+       "images": [
+        "deux personnages qui discutent",
+        "facture qui explose"
+       ]
+      },
+      {
+       "key": "c2p1s2",
+       "text": "Certains le jurent, | et d'autres pensent | qu'une petite lumière rouge | ne coûte rien.",
+       "images": [
+        "premier personnage, sûr de lui",
+        "troisième personnage",
+        "voyant rouge",
+        "pièce barrée"
+       ]
+      },
+      {
+       "key": "c2p1s3",
+       "text": "En fait, | chacun | a à moitié raison.",
+       "images": [
+        "balance qui oscille",
+        "les personnages",
+        "="
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c2p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c2p2s1",
+       "text": "Prends une machine à expresso | qu'on ne débranche jamais.",
+       "images": [
+        "machine à expresso",
+        "prise branchée en gros plan"
+       ]
+      },
+      {
+       "key": "c2p2s2",
+       "text": "Elle ne fait pas de café, | et pourtant, | elle consomme jour et nuit.",
+       "images": [
+        "tasse vide",
+        "compteur qui tourne",
+        "lune puis soleil"
+       ]
+      },
+      {
+       "key": "c2p2s3",
+       "text": "Sur une année, | ça ne coûte que quelques euros.",
+       "images": [
+        "calendrier",
+        "quelques pièces"
+       ]
+      },
+      {
+       "key": "c2p2s4",
+       "text": "Une seule veille, | ça ne ruine personne. | Mais une maison | n'en compte jamais une seule.",
+       "images": [
+        "une machine",
+        "le personnage soulagé",
+        "plan large du salon",
+        "voyants partout"
+       ]
+      },
+      {
+       "key": "c2p2s5",
+       "text": "Il y a le décodeur, | la console, | l'imprimante, | la barre de son, | et les enceintes.",
+       "images": [
+        "décodeur",
+        "console",
+        "imprimante",
+        "barre de son",
+        "enceintes"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c2p3",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c2p3s1",
+       "text": "Additionnées, | dans les foyers les plus équipés, | les veilles peuvent coûter plus de quatre-vingts euros par an.",
+       "images": [
+        "voyants qui se rejoignent en un flux",
+        "maison pleine d'appareils",
+        "pile de pièces qui monte"
+       ]
+      },
+      {
+       "key": "c2p3s2",
+       "text": "Autrement dit, | un plein de courses | pour des appareils qui ne font rien.",
+       "images": [
+        "tranche de facture qui s'envole",
+        "appareils endormis",
+        "le personnage la regarde partir"
+       ]
+      },
+      {
+       "key": "c2p3s3",
+       "text": "La raison, | c'est qu'un appareil en veille | garde une partie de lui éveillée.",
+       "images": [
+        "le personnage se penche",
+        "télé en coupe",
+        "zone allumée à l'intérieur"
+       ]
+      },
+      {
+       "key": "c2p3s4",
+       "text": "Une horloge, | un récepteur pour la télécommande, | ou une connexion au réseau, | qui attendent ton signal.",
+       "images": [
+        "horloge interne",
+        "capteur infrarouge",
+        "antenne wifi",
+        "télécommande dans la main"
+       ]
+      },
+      {
+       "key": "c2p3s5",
+       "text": "Et les consoles récentes | vont encore plus loin : | elles restent prêtes à reprendre la partie, | et se mettent à jour toutes seules la nuit.",
+       "images": [
+        "console",
+        "=",
+        "le personnage manette en main",
+        "barre de téléchargement la nuit"
+       ]
+      },
+      {
+       "key": "c2p3s6",
+       "text": "Selon l'ADEME, | à cause de cette veille rapide, | la plus grande partie de l'énergie qu'elles consomment dans leur vie | part en veille ou à l'arrêt, | et pas pendant qu'on joue.",
+       "images": [
+        "logo ADEME",
+        "console en veille, voyant allumé",
+        "camembert presque entièrement « veille »",
+        "console éteinte mais allumée dedans",
+        "manette posée"
+       ]
+      },
+      {
+       "key": "c2p3s7",
+       "text": "Et il y a les appareils allumés pour rien, | comme les rubans de LED décoratifs | sous les meubles.",
+       "images": [
+        "le personnage montre la pièce",
+        "ruban de LED sous un meuble",
+        "LED colorées derrière la télé"
+       ]
+      },
+      {
+       "key": "c2p3s8",
+       "text": "Selon l'ADEME, | ils n'éclairent rien d'utile, | et consomment quand même.",
+       "images": [
+        "logo ADEME",
+        "pièce pas plus claire",
+        "compteur qui tourne"
+       ]
+      },
+      {
+       "key": "c2p3s9",
+       "text": "Le geste que conseille l'ADEME | est tout simple : | une multiprise à interrupteur.",
+       "images": [
+        "logo ADEME",
+        "le personnage tient une multiprise",
+        "doigt sur l'interrupteur"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c2p3s10",
+       "text": "Tu y branches la télé, | la console | et tout ce qui les entoure, | et un seul clic coupe tout le soir.",
+       "images": [
+        "télé branchée",
+        "console branchée",
+        "décodeur et enceintes",
+        "clic, tous les voyants s'éteignent"
+       ],
+       "conseil": false
+      }
+     ]
+    },
+    {
+     "id": "c2p4",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c2p4s1",
+       "text": "Mais il y a | un appareil | que presque personne n'éteint : | ta box internet.",
+       "images": [
+        "zoom arrière",
+        "le personnage se retourne",
+        "coin derrière la télé",
+        "box qui clignote"
+       ]
+      },
+      {
+       "key": "c2p4s2",
+       "text": "Un boîtier aussi petit, | on se dit qu'il ne consomme presque rien.",
+       "images": [
+        "le personnage tient la box dans sa main",
+        "bulle « presque rien »"
+       ]
+      },
+      {
+       "key": "c2p4s3",
+       "text": "Pourtant, | une fois mesurée, | une box coûte environ dix-huit euros par an.",
+       "images": [
+        "logo ADEME",
+        "box sur une balance",
+        "billet et pièces"
+       ]
+      },
+      {
+       "key": "c2p4s4",
+       "text": "Et ce chiffre | ne vient pas de sa puissance, | qui est minuscule, | à peu près celle d'une petite ampoule.",
+       "images": [
+        "compteur presque à zéro",
+        "=",
+        "box et petite ampoule côte à côte",
+        "même petite barre"
+       ]
+      },
+      {
+       "key": "c2p4s5",
+       "text": "Il vient du temps : | une box tourne toutes les heures de l'année, | même quand personne n'utilise internet.",
+       "images": [
+        "grosse horloge",
+        "calendrier qui défile",
+        "chambre vide, box allumée"
+       ],
+       "conseil": false
+      },
+      {
+       "key": "c2p4s6",
+       "text": "Retiens bien cette règle, | parce qu'elle va revenir : | ce qui ne s'arrête jamais | coûte plus | qu'on ne le croit.",
+       "images": [
+        "carton « règle numéro un »",
+        "le personnage acquiesce",
+        "horloge qui tourne",
+        "pièces qui grandissent",
+        "le personnage étonné"
+       ]
+      },
+      {
+       "key": "c2p4s7",
+       "text": "L'agence conseille de l'éteindre | quand on ne s'en sert pas, la nuit par exemple, | avec une prise programmable | si on a peur d'oublier.",
+       "images": [
+        "logo ADEME",
+        "main sur le bouton de la box, lune",
+        "prise programmable",
+        "box qui s'éteint puis se rallume"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c2p4s8",
+       "text": "Attention quand même, | si ton téléphone fixe passe par la box, | il sera coupé lui aussi pendant ce temps-là.",
+       "images": [
+        "panneau attention",
+        "téléphone fixe relié à la box",
+        "téléphone barré la nuit"
+       ]
+      },
+      {
+       "key": "c2p4s9",
+       "text": "Alors, | direction la cuisine, | où se cache l'appareil | que tout le monde accuse d'être le plus gourmand.",
+       "images": [
+        "le personnage se lève",
+        "couloir",
+        "porte de cuisine",
+        "four en contre-jour"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c2p3s1",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c3",
+   "titre": "Le four, est-ce vraiment l'ogre de la cuisine ?",
+   "image_mecanisme": "four en coupe : gros pic de puissance pendant une heure, puis une longue ligne plate ; casserole avec et sans couvercle, vapeur qui emporte la chaleur",
+   "decor": "cuisine d'une maison, dimanche midi",
+   "paragraphes": [
+    {
+     "id": "c3p1",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c3p1s1",
+       "text": "Un four, | ça chauffe très fort, | ça souffle, | et la chaleur arrive jusque dans le salon.",
+       "images": [
+        "four allumé",
+        "ventilateur du four",
+        "chaleur qui ondule",
+        "jusqu'au salon"
+       ]
+      },
+      {
+       "key": "c3p1s2",
+       "text": "Alors on l'imagine | tout en haut de la facture, | tu ne crois pas ?",
+       "images": [
+        "le personnage regarde le four",
+        "facture, le four tout en haut",
+        "le personnage hoche la tête"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c3p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c3p2s1",
+       "text": "Pourtant, | sur une année, | un four électrique coûte en moyenne environ vingt-sept euros.",
+       "images": [
+        "four sur une balance",
+        "logo ADEME",
+        "pièces"
+       ]
+      },
+      {
+       "key": "c3p2s2",
+       "text": "C'est le moins cher | de tous les gros appareils mesurés dans ce classement.",
+       "images": [
+        "rangée d'appareils",
+        "le four au bout, le plus petit tas"
+       ]
+      },
+      {
+       "key": "c3p2s3",
+       "text": "La raison, | c'est la règle de tout à l'heure, | à l'envers : il ne tourne presque jamais.",
+       "images": [
+        "le personnage réfléchit",
+        "carton « règle numéro un » retourné",
+        "box et four face à face"
+       ]
+      },
+      {
+       "key": "c3p2s4",
+       "text": "Le four tire beaucoup de puissance, | mais seulement quand on cuisine.",
+       "images": [
+        "compteur du four qui grimpe",
+        "plat qui cuit"
+       ]
+      },
+      {
+       "key": "c3p2s5",
+       "text": "Le reste de la semaine, | il ne consomme quasiment rien.",
+       "images": [
+        "calendrier, un seul jour coloré",
+        "four éteint, juste l'horloge"
+       ]
+      },
+      {
+       "key": "c3p2s6",
+       "text": "Autrement dit, | une grosse puissance pendant peu de temps | coûte moins cher qu'une petite puissance tout le temps.",
+       "images": [
+        "courbe : gros pic court",
+        "deux tas de pièces comparés",
+        "courbe basse sans fin"
+       ]
+      },
+      {
+       "key": "c3p2s7",
+       "text": "Pour le four, | le guide de l'ADEME donne une astuce : | lancer le nettoyage par pyrolyse | juste après une cuisson.",
+       "images": [
+        "logo ADEME",
+        "le personnage",
+        "bouton pyrolyse",
+        "four encore chaud"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c3p2s8",
+       "text": "Le four est déjà chaud, | alors il a moins de chemin à faire.",
+       "images": [
+        "thermomètre déjà haut",
+        "petite flèche qui monte"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c3p3",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c3p3s1",
+       "text": "Les plaques de cuisson, | elles, | servent presque tous les jours, | et coûtent déjà un peu plus.",
+       "images": [
+        "plaques",
+        "casserole",
+        "calendrier rempli",
+        "tas de pièces plus haut"
+       ]
+      },
+      {
+       "key": "c3p3s2",
+       "text": "Et là, | il existe un geste | que beaucoup de gens oublient.",
+       "images": [
+        "le personnage, doigt levé",
+        "casserole sans couvercle",
+        "couvercle posé à côté"
+       ]
+      },
+      {
+       "key": "c3p3s3",
+       "text": "Mettre un couvercle sur la casserole, | selon l'agence, | fait consommer un quart d'énergie en moins.",
+       "images": [
+        "logo ADEME",
+        "main qui pose le couvercle",
+        "jauge qui baisse"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c3p3s4",
+       "text": "C'est-à-dire le même plat, | pour nettement moins cher.",
+       "images": [
+        "plat fumant",
+        "pièces qui restent dans la poche"
+       ]
+      },
+      {
+       "key": "c3p3s5",
+       "text": "Sans couvercle, | une bonne partie de la chaleur | s'envole avec la vapeur, | et la plaque doit sans cesse la remplacer.",
+       "images": [
+        "casserole ouverte",
+        "flèches rouges dans la vapeur",
+        "vapeur au plafond",
+        "plaque rouge qui force"
+       ]
+      },
+      {
+       "key": "c3p3s6",
+       "text": "Et elle conseille aussi | de couper les plaques électriques | un peu avant la fin de la cuisson.",
+       "images": [
+        "logo ADEME",
+        "bouton tourné sur zéro",
+        "minuteur presque fini"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c3p3s7",
+       "text": "Et au moment d'en changer, | sache que l'induction | consomme moins que les plaques vitrocéramiques, | et qu'un four à catalyse consomme moins qu'un four à pyrolyse.",
+       "images": [
+        "magasin d'électroménager",
+        "logo ADEME, plaque à induction",
+        "plaque vitrocéramique plus gourmande",
+        "deux fours côte à côte"
+       ],
+       "conseil": false
+      },
+      {
+       "key": "c3p3s8",
+       "text": "Mais le vrai gourmand de la cuisine | n'est pas là, | et on le retrouvera plus haut dans le classement.",
+       "images": [
+        "le personnage regarde autour de lui",
+        "ombre d'un grand appareil au fond",
+        "flèche vers le haut du podium"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c3p2s6",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c4",
+   "titre": "Pourquoi une grande télé coûte autant que plusieurs petites ?",
+   "image_mecanisme": "écran découpé en carreaux lumineux : diagonale doublée, largeur et hauteur doublées, quatre fois plus de carreaux à éclairer",
+   "decor": "salon, soirée télé en famille",
+   "paragraphes": [
+    {
+     "id": "c4p1",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c4p1s1",
+       "text": "Et la télé du salon, | est-ce qu'elle pèse lourd sur la facture ?",
+       "images": [
+        "salon le soir",
+        "télé allumée"
+       ]
+      },
+      {
+       "key": "c4p1s2",
+       "text": "Le soir, | elle reste souvent allumée pendant des heures, | même quand personne ne la regarde vraiment.",
+       "images": [
+        "horloge qui avance",
+        "télé qui parle",
+        "famille sur son téléphone"
+       ]
+      },
+      {
+       "key": "c4p1s3",
+       "text": "On a passé la moitié du classement, | et toujours aucune trace du numéro un, | celui qu'on ne voit jamais travailler.",
+       "images": [
+        "podium à moitié rempli",
+        "première place sous son drap",
+        "porte de placard fermée"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c4p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c4p2s1",
+       "text": "En moyenne, | le téléviseur principal d'un foyer | coûte environ trente euros par an.",
+       "images": [
+        "logo ADEME",
+        "télé sur une balance",
+        "pièces"
+       ]
+      },
+      {
+       "key": "c4p2s2",
+       "text": "C'est déjà plus | que la box | qu'on accuse si souvent, | alors que la télé, elle, | reste éteinte une bonne partie de la journée.",
+       "images": [
+        "télé",
+        "box à côté",
+        "plus petit tas de pièces",
+        "télé éteinte",
+        "soleil, salon vide"
+       ]
+      },
+      {
+       "key": "c4p2s3",
+       "text": "Mais cette moyenne | cache une énorme différence | selon la taille de l'écran.",
+       "images": [
+        "le personnage soulève un rideau",
+        "petite télé",
+        "immense télé"
+       ]
+      },
+      {
+       "key": "c4p2s4",
+       "text": "Et l'ADEME | a fait le calcul : | une très grande télé | consomme autant que plusieurs petites.",
+       "images": [
+        "logo ADEME",
+        "le personnage écoute",
+        "grande télé sur la balance",
+        "petites télés en face"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c4p3",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c4p3s1",
+       "text": "La raison est simple : | un écran, | c'est une surface qui éclaire.",
+       "images": [
+        "le personnage devant l'écran",
+        "écran",
+        "lumière qui sort"
+       ]
+      },
+      {
+       "key": "c4p3s2",
+       "text": "Si tu doubles la diagonale, | tu doubles aussi la largeur, | et tu doubles la hauteur.",
+       "images": [
+        "flèche en diagonale qui double",
+        "largeur qui double",
+        "hauteur qui double"
+       ]
+      },
+      {
+       "key": "c4p3s3",
+       "text": "Alors la surface, | elle, | est multipliée par quatre.",
+       "images": [
+        "écran découpé en carreaux",
+        "la petite télé tient quatre fois dans la grande",
+        "carreaux qui s'allument"
+       ]
+      },
+      {
+       "key": "c4p3s4",
+       "text": "Et chaque morceau de cette surface | doit être éclairé, | du début à la fin du film.",
+       "images": [
+        "carreaux qui s'allument un à un",
+        "film qui défile",
+        "="
+       ]
+      },
+      {
+       "key": "c4p3s5",
+       "text": "Et beaucoup de foyers | ont aujourd'hui des télés et des ordinateurs en double, | voire en triple.",
+       "images": [
+        "logo ADEME",
+        "télé dans chaque pièce",
+        "ordinateurs empilés"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c4p4",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c4p4s1",
+       "text": "Un écran laissé en pause | consomme pour rien.",
+       "images": [
+        "télé en pause",
+        "personne devant"
+       ],
+       "conseil": false
+      },
+      {
+       "key": "c4p4s2",
+       "text": "Alors le soir, | si personne ne regarde, | l'agence conseille de l'éteindre vraiment, | avec la multiprise par exemple.",
+       "images": [
+        "salon vide",
+        "télé qui parle seule",
+        "main sur la multiprise",
+        "écran noir"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c4p4s3",
+       "text": "Et au moment d'en changer, | la taille de l'écran | pèse plus lourd que presque tout le reste.",
+       "images": [
+        "magasin de télés",
+        "mètre ruban sur la diagonale",
+        "balance qui penche"
+       ],
+       "conseil": false
+      },
+      {
+       "key": "c4p4s4",
+       "text": "Mais il y a une deuxième règle, | et elle se cache dans un autre appareil, | celui qui fait chauffer de l'eau.",
+       "images": [
+        "carton « règle numéro deux » flou",
+        "buanderie",
+        "hublot du lave-linge qui tourne"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c4p3s3",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c5",
+   "titre": "Qu'est-ce qui coûte vraiment, dans un lave-linge ?",
+   "image_mecanisme": "même tambour, même moteur ; seule la résistance qui chauffe l'eau change de taille entre trente et soixante degrés",
+   "decor": "buanderie, samedi matin",
+   "paragraphes": [
+    {
+     "id": "c5p1",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c5p1s1",
+       "text": "Un lave-linge, | ça tourne, | ça secoue, | et ça essore à toute vitesse.",
+       "images": [
+        "hublot",
+        "=",
+        "machine qui tremble",
+        "essorage, linge plaqué au tambour"
+       ]
+      },
+      {
+       "key": "c5p1s2",
+       "text": "Alors à ton avis, | qu'est-ce qui coûte le plus cher là-dedans, | le moteur ?",
+       "images": [
+        "le personnage tapote la machine",
+        "moteur en coupe",
+        "bulle « le moteur ? »"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c5p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c5p2s1",
+       "text": "D'après les mesures de l'ADEME, | laver son linge à trente degrés | consomme deux fois moins d'énergie | qu'à soixante degrés.",
+       "images": [
+        "logo ADEME",
+        "bouton sur trente",
+        "jauge coupée en deux",
+        "bouton sur soixante"
+       ]
+      },
+      {
+       "key": "c5p2s2",
+       "text": "Pourtant, | le tambour tourne exactement de la même façon.",
+       "images": [
+        "deux machines côte à côte",
+        "tambours synchrones"
+       ]
+      },
+      {
+       "key": "c5p2s3",
+       "text": "Ce qui change, | c'est seulement l'eau | qu'il faut faire chauffer.",
+       "images": [
+        "machine en coupe",
+        "eau froide qui entre",
+        "résistance qui rougit sous l'eau"
+       ],
+       "conseil": false
+      }
+     ]
+    },
+    {
+     "id": "c5p3",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c5p3s1",
+       "text": "Voilà la deuxième règle, | après celle de la box : | dans une machine, | ce qui coûte, | c'est la chaleur.",
+       "images": [
+        "carton « règle numéro deux »",
+        "box en petit",
+        "machine",
+        "flamme sur une goutte",
+        "pièces"
+       ]
+      },
+      {
+       "key": "c5p3s2",
+       "text": "Faire tourner un tambour | demande peu d'énergie. | Mais réchauffer des litres d'eau froide | en demande beaucoup.",
+       "images": [
+        "tambour, petite barre",
+        "=",
+        "seau d'eau froide",
+        "barre énorme"
+       ]
+      },
+      {
+       "key": "c5p3s3",
+       "text": "Et c'est la même chose | pour le lave-vaisselle.",
+       "images": [
+        "le personnage ouvre le lave-vaisselle",
+        "vapeur"
+       ]
+      },
+      {
+       "key": "c5p3s4",
+       "text": "Le programme éco | consomme nettement moins | qu'un programme intensif.",
+       "images": [
+        "bouton « éco »",
+        "=",
+        "programme intensif barré"
+       ]
+      },
+      {
+       "key": "c5p3s5",
+       "text": "Et l'agence conseille de ne lancer le lave-vaisselle que plein, | sans rincer la vaisselle à l'eau chaude avant : | une brosse suffit | pour enlever les restes.",
+       "images": [
+        "logo ADEME",
+        "vaisselle sous le robinet chaud, barrée",
+        "lave-vaisselle ouvert",
+        "brosse qui frotte une assiette"
+       ],
+       "conseil": true
+      }
+     ]
+    },
+    {
+     "id": "c5p4",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c5p4s1",
+       "text": "Le sèche-linge, | lui, | coche toutes les cases : | il chauffe, | et il tourne | longtemps.",
+       "images": [
+        "sèche-linge",
+        "le personnage devant",
+        "carton règle numéro un et deux",
+        "flamme",
+        "horloge",
+        "="
+       ]
+      },
+      {
+       "key": "c5p4s2",
+       "text": "Alors le conseil de l'ADEME | paraît évident, | mais il pèse lourd : | bien essorer le linge avant de le sécher.",
+       "images": [
+        "logo ADEME",
+        "le personnage hausse les épaules",
+        "balance qui penche",
+        "essorage à fond"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c5p4s3",
+       "text": "Parce que retirer l'eau en la secouant | coûte beaucoup moins | que la retirer en la faisant chauffer.",
+       "images": [
+        "tambour qui chasse l'eau, petite barre",
+        "=",
+        "vapeur, grosse barre"
+       ]
+      },
+      {
+       "key": "c5p4s4",
+       "text": "Et au moment d'en changer, | mieux vaut un sèche-linge à pompe à chaleur, | avec une sonde qui l'arrête dès que le linge est sec, | comme le recommande l'agence.",
+       "images": [
+        "magasin",
+        "sèche-linge à pompe à chaleur",
+        "sonde qui clignote, arrêt automatique",
+        "logo ADEME"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c5p4s5",
+       "text": "Le geste du jour, | selon le guide : | des machines pleines, | en programme éco ou à basse température, | et le linge à l'air libre quand c'est possible.",
+       "images": [
+        "logo ADEME",
+        "=",
+        "tambour rempli",
+        "bouton « éco »",
+        "étendoir au soleil"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c5p4s6",
+       "text": "Et si ton contrat a des heures creuses, | l'agence conseille d'en profiter pour les faire tourner, | parce que l'électricité y est moins chère.",
+       "images": [
+        "contrat d'électricité",
+        "logo ADEME, machine qui tourne la nuit",
+        "étiquette de prix plus petite"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c5p4s7",
+       "text": "Mais il y a un appareil | qui ne chauffe rien du tout, | qui fait même le contraire, | et qui coûte plus que tous ceux qu'on a vus.",
+       "images": [
+        "le personnage se retourne",
+        "flocon",
+        "porte du frigo qui s'entrouvre",
+        "pile de pièces très haute"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c5p3s1",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c6",
+   "titre": "Pourquoi ton frigo coûte plus que ton four ?",
+   "image_mecanisme": "frigo en coupe : la chaleur prise dans le frigo voyage dans un tuyau et ressort par la grille noire à l'arrière ; givre qui forme un manteau",
+   "decor": "cuisine d'un appartement, la nuit, seul le frigo éclairé",
+   "paragraphes": [
+    {
+     "id": "c6p1",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c6p1s1",
+       "text": "Il est dans ta cuisine, | il ronronne doucement, | et tu n'y penses jamais.",
+       "images": [
+        "cuisine la nuit",
+        "frigo éclairé",
+        "ronronnement dessiné"
+       ]
+      },
+      {
+       "key": "c6p1s2",
+       "text": "Alors, | combien il te coûte, | ce frigo ?",
+       "images": [
+        "le personnage devant le frigo",
+        "point d'interrogation",
+        "pièces"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c6p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c6p2s1",
+       "text": "Un réfrigérateur avec congélateur intégré | coûte en moyenne | environ soixante-cinq euros par an.",
+       "images": [
+        "logo ADEME",
+        "frigo combiné sur une balance",
+        "pièces"
+       ]
+      },
+      {
+       "key": "c6p2s2",
+       "text": "C'est bien plus que le four, | et un congélateur séparé | coûte presque autant.",
+       "images": [
+        "four et frigo côte à côte, le tas du frigo bien plus haut",
+        "congélateur coffre",
+        "tas presque aussi haut"
+       ]
+      },
+      {
+       "key": "c6p2s3",
+       "text": "La raison, | c'est la règle de la box : | un frigo | ne s'arrête jamais.",
+       "images": [
+        "le personnage réfléchit",
+        "carton « règle numéro un »",
+        "frigo",
+        "horloge"
+       ]
+      },
+      {
+       "key": "c6p2s4",
+       "text": "Ni le jour, | ni la nuit, | ni même pendant tes vacances.",
+       "images": [
+        "soleil",
+        "lune",
+        "valise sur le pas de la porte, frigo qui ronronne"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c6p3",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c6p3s1",
+       "text": "Et en plus, | un frigo ne fabrique pas du froid : | il fait sortir la chaleur.",
+       "images": [
+        "le personnage ouvre le frigo",
+        "flèches rouges qui sortent du frigo",
+        "="
+       ]
+      },
+      {
+       "key": "c6p3s2",
+       "text": "Il la prend à l'intérieur, | et la rejette à l'arrière, | par la grille noire qu'on ne regarde jamais.",
+       "images": [
+        "chaleur captée dans le frigo",
+        "tuyau qui la transporte",
+        "grille noire, chaleur qui s'échappe"
+       ]
+      },
+      {
+       "key": "c6p3s3",
+       "text": "C'est pour ça | que l'arrière d'un frigo est tiède.",
+       "images": [
+        "main près de l'arrière du frigo",
+        "petites ondes de chaleur"
+       ]
+      },
+      {
+       "key": "c6p3s4",
+       "text": "Et si cette grille est collée au mur, | ou si le frigo est juste à côté du four, | il doit forcer pour se débarrasser de sa chaleur.",
+       "images": [
+        "frigo collé au mur",
+        "frigo à côté du four",
+        "moteur du frigo qui transpire"
+       ],
+       "conseil": false
+      },
+      {
+       "key": "c6p3s5",
+       "text": "L'ADEME conseille donc | de laisser l'air circuler à l'arrière, | et de l'éloigner des sources de chaleur.",
+       "images": [
+        "logo ADEME",
+        "frigo décollé du mur, flèches d'air",
+        "four et radiateur à distance"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c6p3s6",
+       "text": "Et pour la même raison, | l'agence conseille de laisser refroidir les plats | avant de les mettre au frigo.",
+       "images": [
+        "casserole fumante",
+        "logo ADEME",
+        "plat posé sur le plan de travail"
+       ],
+       "conseil": true
+      }
+     ]
+    },
+    {
+     "id": "c6p4",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c6p4s1",
+       "text": "Alors voici un petit test, | à faire ce soir.",
+       "images": [
+        "le personnage, doigt levé",
+        "porte d'entrée"
+       ]
+      },
+      {
+       "key": "c6p4s2",
+       "text": "Ouvre ton congélateur, | et regarde la couche de glace sur les parois.",
+       "images": [
+        "main sur la porte du congélateur",
+        "givre en gros plan"
+       ]
+      },
+      {
+       "key": "c6p4s3",
+       "text": "Le guide de l'ADEME dit de le dégivrer | dès que cette couche dépasse trois millimètres, | un peu plus que l'épaisseur | d'une pièce de monnaie.",
+       "images": [
+        "logo ADEME",
+        "congélateur ouvert",
+        "règle contre le givre",
+        "pièce de monnaie posée à côté"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c6p4s4",
+       "text": "Parce que cette glace | fait comme un manteau : | le froid passe moins bien, | et le moteur tourne plus longtemps.",
+       "images": [
+        "givre épais",
+        "manteau dessiné sur la paroi",
+        "froid bloqué",
+        "moteur qui tourne"
+       ]
+      },
+      {
+       "key": "c6p4s5",
+       "text": "Et au moment d'en changer, | sache que les réfrigérateurs américains, | ceux qui distribuent des glaçons, | consomment beaucoup plus qu'un modèle classique.",
+       "images": [
+        "magasin",
+        "logo ADEME",
+        "frigo américain, glaçons qui tombent",
+        "tas de pièces qui monte"
+       ],
+       "conseil": false
+      },
+      {
+       "key": "c6p4s6",
+       "text": "Et qu'un frigo trop grand pour la famille | refroidit surtout du vide.",
+       "images": [
+        "immense frigo presque vide",
+        "une bouteille seule sur une étagère"
+       ]
+      },
+      {
+       "key": "c6p4s7",
+       "text": "Et il existe des appareils | que peu de foyers possèdent, | mais qui dépassent même le frigo.",
+       "images": [
+        "le personnage, sourcils levés",
+        "deux appareils dans l'ombre",
+        "frigo plus petit à côté"
+       ]
+      },
+      {
+       "key": "c6p4s8",
+       "text": "Une pompe de piscine, | par exemple, | ou un gros aquarium chauffé, | peuvent coûter plus qu'un frigo chaque année.",
+       "images": [
+        "logo ADEME",
+        "pompe de piscine",
+        "aquarium éclairé",
+        "frigo plus petit à côté"
+       ]
+      },
+      {
+       "key": "c6p4s9",
+       "text": "On arrive en haut du classement. | Mais avant le numéro un, | il faut parler du géant | qu'on a mis de côté depuis le début.",
+       "images": [
+        "podium presque complet",
+        "première place sous le drap",
+        "étagère",
+        "radiateur posé dessus"
+       ],
+       "conseil": false
+      }
+     ]
+    }
+   ],
+   "revelation": "c6p3s1",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c7",
+   "titre": "Et le chauffage, il pèse combien ?",
+   "image_mecanisme": "maison en coupe : la chaleur fuit d'autant plus vite que l'écart avec le froid du dehors est grand ; un degré de moins, la fuite rétrécit",
+   "decor": "maison individuelle, soir de janvier",
+   "paragraphes": [
+    {
+     "id": "c7p1",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c7p1s1",
+       "text": "Le chauffage, | on l'a mis à part, | parce qu'il n'est pas un appareil, | mais toute une installation.",
+       "images": [
+        "radiateur sur l'étagère",
+        "=",
+        "maison en coupe",
+        "radiateurs dans chaque pièce"
+       ]
+      },
+      {
+       "key": "c7p1s2",
+       "text": "Et tout le monde | ne se chauffe pas à l'électricité.",
+       "images": [
+        "maisons : radiateur électrique, chaudière, poêle",
+        "="
+       ]
+      },
+      {
+       "key": "c7p1s3",
+       "text": "Mais quand c'est le cas, | combien est-ce que ça représente ?",
+       "images": [
+        "radiateur électrique",
+        "tas de pièces qui monte hors du cadre"
+       ]
+      },
+      {
+       "key": "c7p1s4",
+       "text": "Dans les maisons chauffées à l'électricité mesurées par l'ADEME, | c'est en moyenne environ huit cent soixante euros par an, | de très loin le plus gros poste de la facture.",
+       "images": [
+        "logo ADEME",
+        "maison en coupe, radiateurs rouges",
+        "montagne de pièces"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c7p2",
+     "profil": "revelation",
+     "phrases": [
+      {
+       "key": "c7p2s1",
+       "text": "Et l'ADEME répète une règle | chaque hiver : | un degré de moins, | c'est environ sept pour cent d'économie.",
+       "images": [
+        "le personnage",
+        "logo ADEME",
+        "thermostat qui descend d'un cran",
+        "jauge qui baisse"
+       ]
+      },
+      {
+       "key": "c7p2s2",
+       "text": "Pour cette maison moyenne, | un seul degré | pèse donc presque autant | que le frigo | dont on vient de parler, | sur toute une année.",
+       "images": [
+        "maison en coupe",
+        "thermostat d'un cran",
+        "le personnage calcule",
+        "frigo",
+        "pile de pièces à côté",
+        "calendrier"
+       ]
+      },
+      {
+       "key": "c7p2s3",
+       "text": "La raison, | c'est que la chaleur s'échappe d'une maison | d'autant plus vite | que l'écart avec le froid du dehors est grand.",
+       "images": [
+        "le personnage près d'un mur",
+        "flèches rouges qui sortent par les murs",
+        "grosses flèches",
+        "dehors, neige"
+       ]
+      },
+      {
+       "key": "c7p2s4",
+       "text": "Baisser d'un degré, | c'est réduire cet écart, | et donc la fuite, | à chaque heure de l'hiver.",
+       "images": [
+        "thermostat",
+        "écart qui rétrécit",
+        "flèches plus fines",
+        "horloge et neige"
+       ]
+      },
+      {
+       "key": "c7p2s5",
+       "text": "Et si tu as froid | alors que le thermomètre dit qu'il fait assez chaud, | c'est sans doute que la maison est humide, | ou mal isolée.",
+       "images": [
+        "le personnage frissonne",
+        "thermomètre normal",
+        "logo ADEME, mur humide",
+        "courant d'air sous la porte"
+       ]
+      },
+      {
+       "key": "c7p2s6",
+       "text": "Dans ce cas, | monter le chauffage | ne règle rien : | on paie juste plus cher pour la même fuite.",
+       "images": [
+        "thermostat qu'on monte",
+        "=",
+        "flèches qui fuient toujours",
+        "pièces qui s'envolent"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c7p3",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c7p3s1",
+       "text": "Le geste du jour, | selon l'agence, | c'est donc de baisser d'un degré, | surtout la nuit dans les chambres.",
+       "images": [
+        "logo ADEME",
+        "=",
+        "thermostat",
+        "chambre la nuit"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c7p3s2",
+       "text": "L'agence conseille aussi | de fermer les volets la nuit, | et de ne rien mettre devant les radiateurs, | ni meuble, ni linge à sécher.",
+       "images": [
+        "logo ADEME",
+        "volets qui se ferment",
+        "radiateur dégagé",
+        "linge qui sèche dessus, barré"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c7p3s3",
+       "text": "Les vieux convecteurs, | eux, | soufflent de l'air chaud qui monte vers le plafond, | alors que les radiateurs récents chauffent plus régulièrement.",
+       "images": [
+        "vieux convecteur",
+        "logo ADEME",
+        "air chaud qui monte au plafond",
+        "radiateur moderne, chaleur homogène"
+       ]
+      },
+      {
+       "key": "c7p3s4",
+       "text": "Mais dans son guide, | l'ADEME range le chauffage avec un autre poste, | qui pèse lourd lui aussi, | et que presque personne ne surveille.",
+       "images": [
+        "logo ADEME",
+        "sac « chauffage »",
+        "sac « ? »",
+        "le personnage intrigué"
+       ]
+      }
+     ]
+    }
+   ],
+   "revelation": "c7p2s1",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  },
+  {
+   "id": "c8",
+   "titre": "Quel est l'appareil le plus cher de la plupart des maisons ?",
+   "image_mecanisme": "ballon en coupe : un grand réservoir d'eau gardé chaud jour et nuit, la chaleur qui fuit par la paroi ; robinet au milieu qui réveille le ballon",
+   "decor": "placard de l'entrée, puis cuisine",
+   "paragraphes": [
+    {
+     "id": "c8p1",
+     "profil": "recit",
+     "phrases": [
+      {
+       "key": "c8p1s1",
+       "text": "Alors, | c'est quoi, | ce fameux numéro un ?",
+       "images": [
+        "podium",
+        "drap sur la première place",
+        "le personnage s'approche"
+       ]
+      },
+      {
+       "key": "c8p1s2",
+       "text": "Le numéro un | travaille même | pendant que tu dors.",
+       "images": [
+        "maison endormie",
+        "compteur qui tourne dans le noir",
+        "chambre"
+       ]
+      },
+      {
+       "key": "c8p1s3",
+       "text": "Il est caché dans un placard, | une buanderie | ou un garage.",
+       "images": [
+        "porte de placard",
+        "buanderie",
+        "garage"
+       ]
+      },
+      {
+       "key": "c8p1s4",
+       "text": "Et il garde au chaud, | en permanence, | un grand réservoir d'eau.",
+       "images": [
+        "porte qui s'entrouvre",
+        "lueur chaude",
+        "eau qui fume"
+       ]
+      },
+      {
+       "key": "c8p1s5",
+       "text": "C'est le ballon | d'eau chaude | électrique.",
+       "images": [
+        "drap retiré de la première place",
+        "ballon blanc sur le podium",
+        "le personnage stupéfait"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c8p2",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c8p2s1",
+       "text": "Un ballon classique | coûte en moyenne | environ deux cent cinquante euros par an.",
+       "images": [
+        "logo ADEME",
+        "ballon sur une balance",
+        "grosse pile de pièces"
+       ]
+      },
+      {
+       "key": "c8p2s2",
+       "text": "Additionne la box, | la télé, | le four, | les plaques, | le lave-vaisselle, | le sèche-linge | et le frigo : | ça fait environ | deux cent quarante euros, | moins que le ballon, | tout seul.",
+       "images": [
+        "box",
+        "télé",
+        "four",
+        "plaques",
+        "lave-vaisselle",
+        "sèche-linge",
+        "frigo",
+        "tous sur un plateau",
+        "le personnage additionne",
+        "balance qui penche",
+        "ballon sur l'autre plateau"
+       ]
+      },
+      {
+       "key": "c8p2s3",
+       "text": "Parce qu'il coche toutes les cases | du classement : | il chauffe de l'eau, | et il ne s'arrête jamais.",
+       "images": [
+        "carton règle numéro un",
+        "carton règle numéro deux",
+        "flamme sur une goutte",
+        "horloge"
+       ]
+      },
+      {
+       "key": "c8p2s4",
+       "text": "Il chauffe pour chaque douche, | chaque vaisselle à la main, | chaque lavage de mains.",
+       "images": [
+        "douche",
+        "évier",
+        "mains sous le robinet"
+       ]
+      },
+      {
+       "key": "c8p2s5",
+       "text": "Et une partie de cette eau, | l'ADEME le dit, | est chauffée pour rien.",
+       "images": [
+        "logo ADEME",
+        "ballon en coupe",
+        "eau chaude qui attend sans servir"
+       ]
+      },
+      {
+       "key": "c8p2s6",
+       "text": "Et le reste du temps, | il garde son eau chaude, | pendant que la chaleur s'échappe doucement par sa paroi.",
+       "images": [
+        "ballon en coupe",
+        "eau orange",
+        "flèches de chaleur qui sortent"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c8p3",
+     "profil": "explication",
+     "phrases": [
+      {
+       "key": "c8p3s1",
+       "text": "Pour réduire sa consommation, | l'agence conseille des équipements peu chers : | un mousseur sur les robinets, | une douchette économe, | et une couverture isolante autour du ballon.",
+       "images": [
+        "petits objets sur la table",
+        "logo ADEME",
+        "mousseur vissé",
+        "pommeau de douche",
+        "housse isolante enfilée sur le ballon"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c8p3s2",
+       "text": "Et elle conseille de prendre des douches courtes, | en coupant l'eau | pendant qu'on se savonne.",
+       "images": [
+        "douche",
+        "robinet fermé",
+        "savon"
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c8p3s3",
+       "text": "Et si ton ballon est vieux, | au moment de le changer, | sache que les chauffe-eau thermodynamiques | consomment beaucoup moins que les modèles électriques classiques.",
+       "images": [
+        "vieux ballon rouillé",
+        "magasin",
+        "logo ADEME, chauffe-eau thermodynamique",
+        "pile de pièces qui fond"
+       ],
+       "conseil": false
+      },
+      {
+       "key": "c8p3s4",
+       "text": "Et il reste un geste, | le plus simple | de toute la vidéo, | et il ne coûte rien.",
+       "images": [
+        "le personnage, doigt levé",
+        "étoile qui brille",
+        "robinet de cuisine",
+        "main tendue"
+       ]
+      },
+      {
+       "key": "c8p3s5",
+       "text": "Regarde le robinet de ta cuisine. | Si la manette est au milieu, | chaque fois que tu l'ouvres, | tu tires de l'eau chaude du ballon, | même pour un verre d'eau.",
+       "images": [
+        "robinet",
+        "manette au milieu",
+        "main qui ouvre",
+        "eau chaude qui part du ballon",
+        "verre d'eau"
+       ]
+      },
+      {
+       "key": "c8p3s6",
+       "text": "Cette eau refroidit dans les tuyaux | avant même d'arriver, | et le ballon devra la remplacer | et la réchauffer pour rien.",
+       "images": [
+        "tuyau, l'eau chaude refroidit",
+        "robinet, eau encore froide",
+        "eau froide qui entre dans le ballon",
+        "résistance qui chauffe"
+       ]
+      },
+      {
+       "key": "c8p3s7",
+       "text": "L'ADEME conseille donc | de laisser les mitigeurs fermés côté froid, | à droite.",
+       "images": [
+        "logo ADEME",
+        "main qui pousse la manette à droite",
+        "="
+       ],
+       "conseil": true
+      },
+      {
+       "key": "c8p3s8",
+       "text": "Dans ta maison, | ce qui coûte le plus cher, | c'est ce qui chauffe, | et ce qui ne s'arrête jamais.",
+       "images": [
+        "maison en coupe",
+        "ballon, frigo, box qui s'allument",
+        "flamme",
+        "horloge"
+       ]
+      },
+      {
+       "key": "c8p3s9",
+       "text": "En commentaire : | quel appareil t'a surpris, | et quel geste tu fais ce soir ?",
+       "images": [
+        "bulle de commentaire",
+        "podium",
+        "robinet poussé à droite"
+       ]
+      },
+      {
+       "key": "c8p3s10",
+       "text": "Si cette vidéo t'a été utile, | abonne-toi.",
+       "images": [
+        "logo de la chaîne",
+        "bouton abonne-toi"
+       ],
+       "rituel": "outro",
+       "conseil": false
+      }
+     ]
+    }
+   ],
+   "revelation": "c8p2s2",
+   "musique": "music_mk168_staring_at_the_night_sky"
+  }
+ ],
+ "duree_cible": [
+  840,
+  960
+ ],
+ "debit_cible": 3.0
+}

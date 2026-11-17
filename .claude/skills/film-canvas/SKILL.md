@@ -16,15 +16,14 @@ sa réalisation ; les erreurs de scénario, de cadrage et de style se découvrai
 sa vision complète, en léger, avant de rendre. Claude y tient à la fois le rôle de réalisateur, de storyboarder, de
 directeur artistique et d'animateur ; le moteur est au service du film.
 
-**Entrée attendue** : la fiche de sélection de la phase 0 (skill `cerveau-editorial`, h 15/11 : « Claude explore,
-sélectionne, réalise ; nous évaluons ; Claude apprend »). Sujet, angle et ouverture viennent de là, pas d'un sujet donné
+**Entrée attendue** : le pitch accepté par h en phase 0 (skill `cerveau-editorial`, recette `editorial/recette.md`). Sujet, angle et ouverture viennent de là, pas d'un sujet donné
 puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le meilleur angle.
 
 | Phase | Livrable | Qui décide |
 |---|---|---|
-| 0. Éditorial | **fiche de sélection** : spectateur, ≥ 3 concepts comparés, critique sceptique, choix défendu, hypothèses (`editorial/selection/`) | Claude |
+| 0. Éditorial | **pitch de 8 lignes** (`editorial/recette.md` § 5 ; `editorial/selection/`) | h l'accepte ou le tue, avant tout dessin |
 | 1. Préproduction | un **dossier unique** + un **animatic léger** | Claude |
-| 2. Validation | GO ou À CORRIGER, **seulement** si la phase 0 a relevé un arbitrage important ; sinon h évalue le film terminé | h |
+| 2. Validation | pas de GO intermédiaire : le pitch a été accepté ; h évalue le film terminé | h |
 | 3. Production | scènes séparées, rendu final | Claude, dans le cadre verrouillé |
 | 4. Contrôle qualité | fiche de contrôle (fait / non vérifié), une version | Claude, puis feu vert de publication par h |
 
@@ -52,14 +51,15 @@ l'enverrait-il à quelqu'un ? Il doit pouvoir **se reconnaître** (situation vé
 - L'histoire d'abord, la technique ensuite (jasmin V3-V5 : démonstrations parfaites sans raison de rester).
 - Test du déroulement : ce qu'on veut voir arriver → la difficulté → la résolution → le résultat visible. Si la dernière
   question se ferme avant la moitié du film, changer d'histoire, pas de réalisation.
-- **Faire découvrir, ne pas expliquer** : un personnage ou un objet **veut** quelque chose ; la cause d'un changement est
-  une **action visible du monde** (soleil qui descend derrière un arbre, pièce qui casse), jamais un fondu de couleur.
+- **Montrer avant de dire** : la cause d'un changement est une **action visible du monde** (pièce qui casse, clapet qui
+  se ferme), jamais un fondu de couleur ; un schéma qui se construit pièce par pièce au rythme de la voix explique sans
+  ennuyer (règlement, règles 7-8). Un personnage qui veut est un outil, pas une obligation.
 - **Muet, texte ou voix ?** Le muet convient quand l'action se lit seule ; un mécanisme abstrait (température, usure,
   argent) peut demander une jauge, un mot, une voix off (qui suit alors `script-short`). Un mot à l'écran est légitime
   quand il porte le sens ; une croyance montrée est étiquetée et démentie à l'image.
 - **Faits à vérifier** : tout ce que le film affirme ou laisse croire, avec sa source primaire. Un sujet « erreur
   courante » vit ou meurt là.
-- Le concept vient de la fiche de sélection (phase 0) ; le dossier la cite et ne la refait pas.
+- Le concept vient du pitch accepté (phase 0) ; le dossier le cite et ne le refait pas.
 
 ### 1.2 Carte spatiale (géographie)
 Un plan vu de dessus du lieu : positions du sujet, des personnages, des repères (horizon, astres, objets), et la
@@ -170,13 +170,11 @@ poétique, personnage qui sourit).
 nouveau sujet partage la cause qui l'a rendue nécessaire. Si non, la laisser et le dire dans le dossier (« pas de
 personnage : l'erreur se lit sur l'objet »). Un écart assumé et expliqué vaut mieux qu'une règle appliquée à vide.
 
-## Phase 2 — Validation (seulement pour un arbitrage important)
+## Phase 2 — Validation
 
-Par défaut (mandat du 15/11), pas de GO avant le rendu : Claude passe sa critique sceptique sur l'animatic et les images de
-qualité finale, corrige, rend, puis h **évalue le film terminé** et donne, s'il le veut, le feu vert de publication. Un GO
-avant rendu se demande seulement pour un arbitrage important (liste dans `cerveau-editorial`, § Autonomie) : alors
-présenter dossier et animatic comme **un seul livrable**, h répond **GO** ou **À CORRIGER**, sans validations
-intermédiaires.
+Depuis le 16/11, la validation de h se fait **sur le pitch** (phase 0), avant tout dessin. Ensuite pas de GO intermédiaire :
+Claude passe sa critique sur l'animatic et les images de qualité finale, corrige, rend, puis h **évalue le film terminé**
+et donne, s'il le veut, le feu vert de publication.
 
 Après le GO ou, sans GO, après la critique de l'animatic, les choix structurants sont **verrouillés** : histoire, storyboard, style, personnages, continuité,
 cadrages, rythme de l'animatic. Une modification importante ensuite se justifie par un **défaut observable**, pas par une
@@ -200,7 +198,9 @@ idée nouvelle ; elle se dit à h avec ce défaut.
    histoire illisible. Élégant, **jamais de bruitages enfantins** ; synthèse maison (numpy) ou Mixkit/CC0, aucun crédit.
    Réglé par la mesure (`ebur128` ≈ −14 LUFS, crête vraie ≤ −1 dB après AAC, deux passes ou gain fixe + limiteur pour
    des transitoires, coupe une image avant l'attaque, haut-parleur de téléphone simulé par deux `highpass=f=400`).
-   L'« écoute » d'un modèle ne règle pas un mixage ; l'oreille est celle de h.
+   Claude n'entend pas : il règle à l'aveugle tant qu'il n'a pas passé le **contrôle son** ci-dessous, qui transforme
+   le mix en chiffres et en carte lisibles. L'oreille de h reste le juge final, mais un film n'arrive plus chez lui plat
+   ou décalé sans que Claude l'ait vu dans la mesure.
 7. Habillage (carton, texte) seulement s'il apporte, dans la zone sûre, une phrase vraie. Export :
    `bash tools/export.sh muet.mp4 mix.wav Nom dossier`.
 
@@ -222,29 +222,84 @@ vérifié** (pourquoi). Pas de note sur 10.
    orientation des objets, lumière, tailles relatives, lieu, motivation du changement de plan.
 5. **Identité artistique** : une seule œuvre, ou plusieurs illustrations ?
 6. **Récompense finale** : plus forte que le début, et centrée sur le vrai sujet ?
-7. **Son** : suit les actions et les émotions ; mesures LUFS et crête relevées.
+7. **Son** : suit les actions et les émotions ; **contrôle son passé** (section suivante), son bilan recopié dans
+   `CONTROLE.md` avec, pour chaque point À REVOIR, « corrigé » ou la raison de le garder.
 8. **Lecture continue** : quand le MP4 ne peut pas être lu en continu dans l'environnement, utiliser des séquences à
    10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
    temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
 
+9. **Recette (`editorial/recette.md`, R1-R5)** : durée 24-27 s et 55-72 mots ; à quelle seconde tombe chacun des six
+   temps ; aucun interdit du § 3. Un écart est écrit comme tel, avec la raison.
+10. **Six questions sur le film lui-même (h 17/11 13:09)**. Une règle écrite dans la recette ne compte pas : on note ce
+   qu'on **voit dans l'export**, avec la seconde, et on compare au même point dans la pince ou le garage (niveau « bien
+   fait », pas seulement « présent »). Une réponse « non » se corrige avant l'envoi à h ou s'écrit avec sa raison.
+   1. **Sans le son, à 2 s** : sait-on de quoi on parle, sans que l'image donne la réponse ?
+   2. **Destinataire, sans consigne** (h 17/11 16:30) : à 3 s, le spectateur pense-t-il tout seul à une personne
+      précise qui fait exactement ça (celle que nomme le pitch) ? Aucune phrase, aucun carton, aucune légende ne dit
+      d'envoyer ; s'il en reste une, elle sort.
+   3. **Avant 8 s** : y a-t-il une deuxième raison de rester (nouvelle question, preuve, enjeu qui monte) ?
+   4. **Couleur** : l'orange n'est-il que sur l'élément critique (mot clé, pièce en cause) ?
+   5. **Changement d'état** (T5, h 17/11 19:15, remplace « Mouvement ») : son coupé, chaque fenêtre de 5 s se décrit-elle par un verbe d'état sur l'objet ou la jauge (« tombe », « monte », « serre », « s'arrête ») ? Le résultat tombe-t-il à 82-88 % et la vidéo finit-elle 1,5 s au plus après ? Noter les fenêtres sans verbe.
+   6. **Ce qui arrête le pouce entre 0 et 1,5 s** : nommer le mécanisme et la seconde où il agit. Rupture (image ou son
+      inattendu), trou de curiosité (question ou affirmation qu'on veut voir résolue) ou enjeu (danger, perte possible,
+      sans prêter de faute au spectateur). Au moins un des trois. Sources : réflexe d'orientation vers la nouveauté
+      (Sokolov 1963), théorie du trou d'information (Loewenstein 1994), aversion à la perte (Kahneman et Tversky 1979).
+      Leur effet sur l'abandon à 3 s des Reels n'est pas mesuré chez nous : on le juge sur l'abandon à 3 s à H+3.
+
 Se juger comme h : une réussite technique n'est pas une réussite artistique ; dire les limites.
+
+## Contrôle son et temps forts (obligatoire avant de montrer un film à h)
+
+Sur le **fichier exporté** (pas le WAV de travail : l'export a déjà changé un mix), après chaque nouveau mix :
+
+```
+python3 tools/ecoute_mix.py export.mp4 --timeline essais/<film>/timeline.json --impacts <chocs> \
+        --sync <événements qui ont un son> --silences <a-b> --voix essais/<film>/voix/voix_montee.wav@<décalage> \
+        --carte /tmp/carte.png --json essais/<film>/ecoute.json
+```
+
+1. **Lire la carte** (Read sur le PNG) : spectrogramme, ligne des 300 Hz (sous elle, un haut-parleur de téléphone ne
+   joue presque rien), niveau plein contre niveau téléphone, voix contre fond, attaques détectées, zoom de 3 s par choc.
+   Écrire dans `CONTROLE.md` ce qu'on y voit pour chaque temps fort (« à 12,3 s le choc n'a d'énergie que sous 300 Hz »).
+2. **Traiter chaque point** : BLOQUANT (crête vraie > −1 dBTP, écrêtage) = corriger avant tout envoi ; À REVOIR =
+   corriger, ou écrire pourquoi on le garde. Les plus fréquents et leur remède :
+   - choc **mou** (attaque > 60 ms ou pas d'attaque détectée) ou **sourd** (moins de 50 % de son énergie au-dessus de
+     300 Hz) : poser un éclat net 1-5 kHz (craquement, claquement, verre) à l'image près sur le contact, le grave dessous ;
+   - son **décalé** (avance > 45 ms, retard > 125 ms, seuils ITU-R BT.1359 ; un choc : plus d'une image) : recaler sur
+     l'attaque réelle de l'enregistrement, pas sur le début du fichier ;
+   - **silence** qui ne s'entend pas (moins de 15 dB sous le niveau médian) : couper aussi ambiances et queues de sons ;
+   - **fond** trop fort (à moins de 6 dB de la voix sur une seconde où elle parle) ou trop faible (cibles de h :
+     ≈ −20 dB sous la voix, audible dans les respirations).
+   Le point 10 « Impact » (`tools/mesure_impact.py`) est appelé par l'outil pour chaque choc ; ses seuils vivent là-bas.
+   Le temps fort passe aussi `python3 tools/contraste_pic.py export.mp4 <pic> --timeline …` (h 17/11 : « la chute est au même niveau que le reste ») : le contraste vit dans l'image (pince : éclair ×1,66, plan entier qui change ×36), pas dans la sonie ; une pause juste avant ne suffit pas, il faut un creux de 3-5 s.
+3. **Écoute Gemini** quand un temps fort reste douteux après la mesure : ajouter `--gemini --reference <film aimé>:<t>`
+   (comparaison A/B des chocs contre un choc que h a aimé, la pince : `/mnt/project-files/videos/demarrage/Demarrage_voix_v1.mp4:16.35`).
+   ≈ 3,5 k tokens par appel, quota gratuit. Le jugement absolu de Gemini est instable (« plus fort / plus faible que la
+   voix » change d'une passe à l'autre sur un mix inchangé) ; seule la comparaison A/B et les réponses identiques sur
+   `--passes 2` comptent, comme indice.
+4. **Ce que l'outil ne sait pas** (à dire à h en livrant) : si un son est beau, juste pour l'histoire, reconnaissable ou
+   enfantin ; si la musique va avec l'émotion ; la fluidité perçue. Il dit où le son est faux ou plat, pas s'il est bon.
+
+Les seuils À REVOIR sont provisoires (calés le 16/11 sur la pince, aimée, contre le whump de la neige sur le toit, jugé
+plat) : chaque fois que h juge un son (« plat », « parfait »), relancer l'outil sur ce film et noter dans
+`lecons_archive.md` si la mesure était d'accord avec son oreille ; un seuil qui se trompe deux fois se corrige.
 
 ## Conditions de fin
 
 Le film n'est **pas** fini parce que le MP4 est exporté, que toutes les scènes existent, que le script est respecté ou que
 l'animation fonctionne. Il est livrable quand : l'intention de chaque plan est lisible ; le hook et la révélation
 fonctionnent ; les raccords sont cohérents ; l'esthétique est homogène ; l'action est réellement animée ; le rythme n'a
-pas de remplissage injustifié ; les défauts connus sont corrigés ou clairement signalés ; rien n'est publié sans h.
+pas de remplissage injustifié ; le contrôle son est passé sur l'export et chaque point À REVOIR est corrigé ou expliqué ;
+les défauts connus sont corrigés ou clairement signalés ; rien n'est publié sans h.
 
 ## Un univers, pas un copier-coller (h 14/11 15:37)
 
 « Avoir les bases mais pas uniquement les mêmes plans ; on reste dans un univers sans faire de copier-coller. »
 - **Les bases** viennent de `tools/univers_canvas.js` : raton, papa, berline crème (de face, flanc), route, station,
   pompe, pistolet, bras, pattes, aides de dessin, sous-titres. On les inclut, on ne les recopie pas dans le film.
-- **Les plans** sont neufs à chaque film : au moins un lieu ou un angle jamais vu dans les Reels précédents, des actions
-  propres au sujet, une lumière choisie pour lui. Ne pas reconduire la grille des films précédents (ouverture de face
-  qui pousse vers le pare-brise, coupe marine, retour de face + carton) : la reprendre seulement si le sujet l'exige,
-  et le dire dans le dossier.
+- **Le style de la pince est la base fixe** (règlement du 16/11, règle 10) : palette, gros plan sur l'objet, sous-titres,
+  sobriété du son. On change **une seule chose** par Reel (sujet, ou structure, ou durée) pour savoir ce qui a joué.
+  Remplace « un lieu ou un angle neuf par film » (h 14/11) ; les actions restent propres au sujet.
 - Une pièce nouvelle réussie (objet, décor, personnage) rejoint `tools/univers_canvas.js` dans la PR du film.
 
 ## Limiter les retouches et le coût
@@ -277,6 +332,7 @@ pas de remplissage injustifié ; les défauts connus sont corrigés ou clairemen
 | Personnages et décors de la série (raton, papa, berline, route, station, pompe) | `tools/univers_canvas.js`, inclus par `<script src="../../tools/univers_canvas.js">` ; contrôle : `essais/commun/essai_univers.html` |
 | Ciel de nuit, bloom, halo | `essais/style_nuit/nuit.js` |
 | Planche | `ffmpeg -i muet.mp4 -vf "fps=1,scale=270:-1,tile=6x4" -frames:v 1 planche.png` (adapter fps/tile) |
+| Contrôle son (oreilles de Claude) | `python3 tools/ecoute_mix.py export.mp4 --timeline … --impacts … --voix …@décalage --carte c.png` (section « Contrôle son et temps forts ») |
 | Son, export | script de son de l'essai (`essais/jasmin/cartoon/ambiance.py` : ambiance seule ; `essais/moustique/son.py`), `tools/export.sh` |
 | Médias réels (si un jour autorisés) | `tools/montage.py` + `bibliotheque/medias.csv` (droits contrôlés) |
 

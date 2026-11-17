@@ -1,0 +1,29 @@
+{
+ "story": "A raccoon pumps gas into a white car during cold weather, but gets back inside the vehicle where static electricity accumulates on their hoodie. When the raccoon steps out and touches the gas nozzle, static discharge ignites a sudden flash fire at the tank opening. The animation illustrates how sliding in and out of car seats builds dangerous static charge near fuel vapors. Finally, the video demonstrates the proper safety habit of touching the vehicle's metal body to discharge static before touching the fuel nozzle.",
+ "problem": "Static electricity built up from getting inside the car while fueling can create a spark that ignites gas vapors when grabbing the nozzle.",
+ "fix": "Touch the metal body of the vehicle first to safely discharge static electricity before touching the gas nozzle.",
+ "first_frame": "A white car is refueling at a gas pump with a 'no cell phone' safety symbol visible. It clearly sets a gas station context, prompting curiosity about potential gas station safety mistakes.",
+ "unclear": [
+  "The microscopic circle diagram showing positive and negative charges takes a moment to decipher without textual labels."
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Add short text captions to the static charge diagram to immediately explain static buildup.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 34281,
+  "candidatesTokenCount": 271,
+  "totalTokenCount": 35450,
+  "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 34100
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 181
+   }
+  ],
+  "thoughtsTokenCount": 898,
+  "serviceTier": "standard"
+ }
+}
