@@ -21,7 +21,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Pronostic de h : à demander avant publication.
 
 ## Publication
-Feu vert de h : « publie » 17/11 21:43Z (v4) · publish_at 2026-11-17T21:46:00Z (immédiat) · IG … / FB …
+Feu vert de h : « publie » 17/11 21:43Z (v4) · publish_at 2026-11-17T21:46:00Z (immédiat) · IG publié 21:47Z (17936971119145409) / FB publié 21:45Z (4556030011330069). H+1 22:47Z, H+3 18/11 00:47Z, H+24 18/11 21:47Z.
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
