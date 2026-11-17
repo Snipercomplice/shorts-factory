@@ -440,6 +440,12 @@ Palette : `theme.fr_palette` = `papier` (défaut), `nuit`, `plan`. Paramètres c
 - `molecules` : `mode` co2 | co | nom | balance. `sang` : globules navettes, `co_at`, `pale_at`.
 - `gaz` : odorisant, fuite, flamme (`drop_at`, `leak_at`, `burn_at`). `inversion` : couvercle d'air chaud `lid_at`.
 - `carte` : France (+ Belgique), points, région. `urgence` : numéros sur un téléphone (`numbers [{n, label, at}]`, `flag`).
+- **Paul** (personnage de la chaîne FR, h 17/11 « 2A ») : clé commune `paul` sur n'importe quel plan FR
+  `{x, s, at, out, flip, expr [{at, v}], pose [{at, v}], bulle [{at, out, text}], hide}` ; expressions `neutre`, `surpris`,
+  `inquiet`, `content`, `malin` ; poses `neutre`, `montre` (bras tendu vers la droite, `flip` pour la gauche), `tete` (main
+  à la tête) ; clignement et respiration automatiques ; buste posé sur le bas du cadre par défaut. Scène `reaction` : Paul
+  seul, grand, avec un mot-clé (`mot`, ≤ 3 mots). Une expression par phrase au plus, calée sur le mot qui la motive. Ne pas
+  confondre avec la clé `perso` (raton laveur des Shorts). Dessin d'origine : `essais/identite_fr/perso.html`.
 - Rappel « abonne-toi » : clé `abonne` en tête du découpage, `{every: 300, dur: 4, offset: <début du chapitre>, video_total}` ;
   pastille en bas à droite toutes les 5 min de la vidéo entière (h, 2/11).
 

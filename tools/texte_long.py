@@ -97,6 +97,7 @@ def main():
     s["relances"] = tags.get("relance", [])
     s["ligne_cle"] = un("cle")
     s["chapitres"] = chapitres
+    s.setdefault("debit_cible", 3.0)  # h, 17/11 : débit « B » (3,0 mots/s) pour tous les nouveaux épisodes
     json.dump(s, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     n = sum(len(p["phrases"]) for c in chapitres for p in c["paragraphes"])
     print(f"{sp} : {len(chapitres)} chapitres, {n} phrases")

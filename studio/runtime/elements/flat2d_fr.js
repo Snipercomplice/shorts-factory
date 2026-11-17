@@ -30,7 +30,8 @@
       paper: "#F3EADB", paper2: "#EADFCB", wall: "#C9B79A", wall2: "#B8A486", wood: "#7A5A44", wood2: "#A88F6E",
       sofa: "#8A6B5A", sofa2: "#9C7C68", warm: "#F6C46A", danger: "#D2452B", danger2: "#A8321D", cold: "#4F8FB0",
       cold2: "#2F6E91", ok: "#4E8F5A", snow: "#FFFFFF", night: "#2B3A4A", night2: "#3B4D60", skin: "#E7C3A0",
-      gas: "#D2452B", o2: "#4F8FB0", co: "#6E6A66", c: "#2B3A4A", shadow: "#5A4632" },
+      gas: "#D2452B", o2: "#4F8FB0", co: "#6E6A66", c: "#2B3A4A", shadow: "#5A4632",
+      skin2: "#D9A982", hair: "#4A3426", pull: "#F6C46A", pull2: "#E0AF55" },
   };
   PALS.nuit = { ...PALS.papier, bg: "#0E1621", bg2: "#16223A", paper: "#2E3E58", paper2: "#34465F", wall: "#24324A",
     wall2: "#1B2638", ink: "#F4F1EA", ink2: "#B9C2D0", danger: "#FF6B1A", cold: "#6FD3F7", shadow: "#05080D", grain: "#000000" };
@@ -737,8 +738,114 @@
     };
   }
 
-  HF.flat2dKinds = { ...(HF.flat2dKinds || {}), maison, pictos, citation, chiffre, flamme, molecules, sang, gaz, inversion, carte, urgence };
-  HF.flat2dFR = { ICON, P, paper };
+  // =====================================================================================================
+  // Paul, le personnage de la chaîne FR (h, 17/11 : « 2A » sur essais/identite_fr/perso.html) : le voisin de 30 ans qui
+  //   fait l'erreur, s'inquiète, découvre. Dessiné dans une boîte centrée sur le cou ; tête r 70, buste jusqu'à y 210.
+  //   o = {x, y, s, at, out, flip, expr: [{at, v}] (neutre | surpris | inquiet | content | malin),
+  //        pose: [{at, v}] (neutre | montre | tete), bulle: [{at, out, text}], hide: [[at, out]…]}
+  //   y par défaut : bas du buste sur le bas du cadre (1086 − 210 × s) ; un buste coupé en l'air = « objet qui flotte ».
+  //   Utilisable dans toute scène FR (clé `paul` du plan) ou seul (scène `reaction`).
+  // =====================================================================================================
+  const EXPRS = ["neutre", "surpris", "inquiet", "content", "malin"], POSES = ["neutre", "montre", "tete"];
+  function visage(g, e, p) {
+    const eyeY = -6, ex = 24, ink = p.ink;
+    const open = grp(g), shut = grp(g, { opacity: 0 });
+    for (const s of [-1, 1]) {
+      if (e === "content") S("path", { d: `M${s * ex - 8} ${eyeY + 3} q8 -10 16 0`, stroke: ink, "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, open);
+      else S("ellipse", { cx: s * ex, cy: eyeY, rx: e === "surpris" ? 7 : 6, ry: e === "surpris" ? 10 : 8, fill: ink }, open);
+      S("path", { d: `M${s * ex - 8} ${eyeY} h16`, stroke: ink, "stroke-width": 5, "stroke-linecap": "round" }, shut);
+      // sourcils : surpris = hauts ; inquiet = intérieurs relevés ; malin = un seul relevé
+      const y0 = eyeY - 26 + (e === "surpris" ? -14 : e === "inquiet" ? -6 : e === "content" ? -4 : e === "malin" && s < 0 ? 2 : e === "malin" ? -2 : 0);
+      const tilt = e === "inquiet" ? 16 * -s : e === "malin" ? (s < 0 ? 8 : -10) : 0;
+      S("path", { d: `M${s * ex - 13} ${y0 + tilt / 2} L${s * ex + 13} ${y0 - tilt / 2}`, stroke: ink, "stroke-width": 7, "stroke-linecap": "round" }, g);
+    }
+    if (e === "surpris") S("ellipse", { cx: 0, cy: 34, rx: 9, ry: 12, fill: ink }, g);
+    else if (e === "content") { S("path", { d: "M-20 26 q20 26 40 0z", fill: ink }, g); S("path", { d: "M-12 34 q12 8 24 0", stroke: p.danger, "stroke-width": 5, fill: "none" }, g); }
+    else S("path", { d: { neutre: "M-12 32 h24", inquiet: "M-16 36 q8 -8 16 0 q8 8 16 0", malin: "M-16 32 q18 10 30 -6" }[e], stroke: ink, "stroke-width": 6, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    if (e === "inquiet") S("path", { d: "M58 -40 q10 16 0 22 q-10 -6 0 -22z", fill: p.cold }, g);
+    if (e === "content") for (const s of [-1, 1]) S("ellipse", { cx: s * 44, cy: 18, rx: 10, ry: 6, fill: p.danger, opacity: 0.25 }, g);
+    return { open, shut };
+  }
+  function bras(g, pose, p) {
+    const c = p.pull, c2 = p.pull2, skin = p.skin;
+    if (pose === "montre") { cut(g, "path", { d: "M52 104 q60 -30 96 -86", stroke: c, "stroke-width": 30, fill: "none", "stroke-linecap": "round" }, { d: 0 }); S("circle", { cx: 150, cy: 16, r: 16, fill: skin }, g); }
+    else if (pose === "tete") { cut(g, "path", { d: "M52 104 q50 -10 40 -110", stroke: c, "stroke-width": 30, fill: "none", "stroke-linecap": "round" }, { d: 0 }); S("circle", { cx: 90, cy: -10, r: 16, fill: skin }, g); }
+    else S("path", { d: "M54 110 q14 50 8 90", stroke: c2, "stroke-width": 28, fill: "none", "stroke-linecap": "round" }, g);
+  }
+  const palier = (keys, t, def) => { let v = def, at = -1e9; for (const k of keys || []) if (t >= k.at) { v = k.v; at = k.at; } return [v, at]; };
+  function paul(parent, o = {}) {
+    const p = P(), root = grp(parent), g = grp(root);
+    cut(g, "path", { d: "M-62 210 V120 q0 -42 62 -42 q62 0 62 42 V210z", fill: p.pull });
+    S("path", { d: "M-20 80 q20 18 40 0", stroke: p.pull2, "stroke-width": 6, fill: "none" }, g);
+    S("path", { d: "M-54 110 q-14 50 -8 90", stroke: p.pull2, "stroke-width": 28, fill: "none", "stroke-linecap": "round" }, g);
+    const arms = Object.fromEntries(POSES.map((k) => { const a = grp(g, { opacity: 0 }); bras(a, k, p); return [k, a]; }));
+    const head = grp(g);
+    cut(head, "rect", { x: -14, y: 52, width: 28, height: 30, fill: p.skin2 }, { d: 0 });
+    cut(head, "circle", { cx: 0, cy: 0, r: 70, fill: p.skin });
+    for (const s of [-1, 1]) S("ellipse", { cx: s * 70, cy: 6, rx: 10, ry: 14, fill: p.skin2 }, head);
+    S("path", { d: "M-70 -14 q-4 -64 70 -64 q76 0 70 60 q-10 -22 -30 -34 q-34 12 -92 2 q-10 10 -18 36z", fill: p.hair }, head);
+    S("path", { d: "M-6 -70 q30 -30 54 -6 q-26 -10 -40 10z", fill: p.hair }, head);
+    S("path", { d: "M-4 8 q-8 14 2 18", stroke: p.skin2, "stroke-width": 5, fill: "none", "stroke-linecap": "round" }, head);
+    const faces = Object.fromEntries(EXPRS.map((k) => { const f = grp(head, { opacity: 0, transform: "translate(0 4)" }); return [k, { g: f, ...visage(f, k, p) }]; }));
+    // bulle : texte court (≤ 28 car.), au-dessus à droite de la tête, toujours lisible même si `flip`
+    const bulles = (o.bulle || []).map((b) => {
+      const e = grp(root, { opacity: 0 }), w = Math.max(160, b.text.length * 21 + 60);
+      cut(e, "rect", { x: 40, y: -230, width: w, height: 84, rx: 42, fill: p.snow }, { d: 5 });
+      S("path", { d: "M70 -150 l-26 40 l58 -40z", fill: p.snow }, e);
+      text(e, 40 + w / 2, -175, b.text, 38, p.ink, { w: 800 });
+      return { b, e };
+    });
+    const seed = (o.x || 0) * 0.013;
+    return (t) => {
+      const vis = (o.at == null ? 1 : prog(t, o.at, 0.35)) * (o.out == null ? 1 : 1 - prog(t, o.out, 0.3))
+        * ((o.hide || []).some(([a, b]) => t >= a && t < b) ? 0 : 1);
+      root.setAttribute("opacity", vis);
+      const enter = o.at == null ? 1 : pop(t, o.at, 0.5);
+      const breathe = Math.sin(t * 2.1 + seed) * 3;
+      root.setAttribute("transform", `translate(${o.x ?? 960} ${(o.y ?? 640) + (1 - clamp(enter)) * 40}) scale(${(o.s ?? 1) * Math.max(0.01, enter)})`);
+      g.setAttribute("transform", o.flip ? "scale(-1 1)" : "");
+      head.setAttribute("transform", `translate(0 ${breathe * 0.6}) rotate(${Math.sin(t * 0.9 + seed) * 2.5})`);
+      const [ex, exAt] = palier(o.expr, t, "neutre"), [po] = palier(o.pose, t, "neutre");
+      const u = prog(t, exAt, 0.15);
+      for (const k of EXPRS) faces[k].g.setAttribute("opacity", k === ex ? 1 : 0);
+      faces[ex].g.setAttribute("transform", `translate(0 4) scale(${0.85 + 0.15 * u})`);
+      // clignement toutes les ~3,7 s (0,12 s), jamais pendant « content » (yeux déjà fermés)
+      const blink = ex !== "content" && ((t + seed) % 3.7) < 0.12;
+      faces[ex].open.setAttribute("opacity", blink ? 0 : 1); faces[ex].shut.setAttribute("opacity", blink ? 1 : 0);
+      for (const k of POSES) arms[k].setAttribute("opacity", k === po ? 1 : 0);
+      for (const { b, e } of bulles) {
+        const a = pop(t, b.at, 0.4), out = b.out == null ? 1 : 1 - prog(t, b.out, 0.25);
+        e.setAttribute("opacity", t >= b.at ? out : 0);
+        e.setAttribute("transform", `translate(${o.flip ? -120 : 0} 0) scale(${Math.max(0.01, a)})`);
+      }
+    };
+  }
+
+  // reaction : Paul seul sur fond papier, avec un mot-clé facultatif (≤ 3 mots, rouge) ; l'image d'une réaction
+  //   paul {…} (voir ci-dessus, défaut au centre-gauche), mot, mot_at, mot_color (ink | danger)
+  function reaction(g, sh) {
+    const p = P();
+    paper(g, { seed: 23, fill: sh.bg ? p[sh.bg] || sh.bg : null });
+    const mot = sh.mot ? text(g, 1240, 860, sh.mot, sh.mot_size || 110, p[sh.mot_color || "danger"] || p.danger, { w: 900, ls: -2 }) : null;
+    const ps = (sh.paul && sh.paul.s) || 1.6;
+    const d = paul(g, { x: sh.mot ? 640 : 960, y: 1086 - 210 * ps, s: ps, ...(sh.paul || {}) });  // buste posé sur le bas du cadre
+    return (t) => {
+      d(t);
+      if (mot) { const u = pop(t, sh.mot_at ?? sh.at, 0.45); mot.setAttribute("opacity", clamp(u)); mot.setAttribute("transform", `translate(1240 830) scale(${Math.max(0.01, u)}) translate(-1240 -830)`); }
+    };
+  }
+  // clé `paul` sur n'importe quel plan FR : Paul par-dessus la scène (sauf `reaction`, qui le dessine déjà)
+  const avecPaul = (f) => (g, sh) => {
+    const d = f(g, sh);
+    if (!sh.paul || f === reaction) return d;
+    const ps = sh.paul.s || 1;
+    const dp = paul(g, { y: 1086 - 210 * ps, s: ps, ...sh.paul });  // par défaut le buste touche le bas du cadre (jamais en l'air)
+    return (t) => { d(t); dp(t); };
+  };
+
+  const FR = { maison, pictos, citation, chiffre, flamme, molecules, sang, gaz, inversion, carte, urgence, reaction };
+  HF.flat2dKinds = { ...(HF.flat2dKinds || {}), ...Object.fromEntries(Object.entries(FR).map(([k, f]) => [k, avecPaul(f)])) };
+  HF.flat2dFR = { ICON, P, paper, paul };
 
   // =====================================================================================================
   // rappel « abonne-toi » (h, 2/11 : « chaque 5 min une petite popup en bas ») : pastille en bas à droite,

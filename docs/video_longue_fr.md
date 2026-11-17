@@ -97,7 +97,10 @@ Règles qui en découlent :
   (S : doc Google Cloud), mais les prises longues accélèrent et articulent moins bien (M : 3,0 contre 2,7-2,8 mots/s,
   Whisper 95 % contre 97 %) et la voix dérive (S : forum Google, sept. 2026). Un morceau se régénère seul.
 - **Profil « documentaire posé »** (`tts.py` du dossier des prises) et non le profil « conteur » des Shorts : le
-  profil Short parle à 3,6 mots/s, intenable 15 min. Viser 2,6-2,9 mots/s ; 2,3 sur la phrase « à retenir ».
+  profil Short parle à 3,6 mots/s, intenable 15 min. **Débit : 3,0 mots/s** (h, 17/11, version « B » du duel
+  `voix/_duel_debit` : même consigne posée, prise amenée à 3,0 à l'assemblage ; remplace « viser 2,6-2,9 ») ; 2,8 sur le
+  paragraphe « à retenir ». Réglé par `debit_cible` dans script.json (défaut 3,0 depuis `texte_long.py` ; ép. 1 figé à l'ancien
+  réglage), contrôlé par `voix_long.py` (ALERTE si le débit médian reste sous la cible).
 - **Contrôle de couture, par le code** : chaque morceau mesuré (débit, F0 médiane, volume) ; régénérer si sa F0
   médiane s'écarte de plus d'1 demi-ton de la médiane de l'épisode ou si son débit sort de 2,5-3,0. Normaliser le volume
   par morceau avant l'assemblage. Le juge Gemini n'annonce aucun chiffre (leçon du 1/11).

@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>body{margin:0;background:#E9DFCC}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const p={bg:"#E9DFCC",ink:"#2B3A4A",ink2:"#5E6E7E",paper:"#F3EADB",paper2:"#EADFCB",warm:"#F6C46A",danger:"#D2452B",cold:"#4F8FB0",cold2:"#2F6E91",skin:"#E7C3A0",skin2:"#D9A982",shadow:"#5A4632",wood:"#7A5A44",snow:"#fff",hair:"#4A3426",hair2:"#8E4B2B",ok:"#4E8F5A",mist:"#A9B3BC"};
+const NS="http://www.w3.org/2000/svg";
+const S=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);par.appendChild(e);return e};
+const G=(par,tr)=>S("g",tr?{transform:tr}:{},par);
+function cut(par,t,a,d=7){S(t,{...a,fill:p.shadow,opacity:.22,stroke:"none",transform:`translate(${d*.6} ${d})${a.transform?" "+a.transform:""}`},par);return S(t,a,par)}
+function txt(par,x,y,s,size,fill,w=800,anchor="middle"){const e=S("text",{x,y,fill,"font-family":"Inter, Helvetica, Arial, sans-serif","font-weight":w,"font-size":size,"text-anchor":anchor},par);e.textContent=s;return e}
+const root=document.getElementById("s");
+// grain papier
+S("rect",{x:0,y:0,width:1920,height:1080,fill:p.bg},root);
+let seed=7;const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const gr=G(root);gr.setAttribute("opacity",.55);for(let i=0;i<700;i++)S("circle",{cx:r()*1920,cy:r()*1080,r:.8+r()*1.8,fill:"#8A7350",opacity:.05+r()*.09},gr);
+
+// ---- visage : expressions ----
+// e : neutre | surpris | inquiet | content | malin ; style : "point" (yeux points) ou "rond" (yeux blancs + pupilles)
+function face(g,e,st){
+  const eyeY=-6, ex=24;
+  const brow={neutre:[0,0],surpris:[-14,0],inquiet:[-6,16],content:[-4,0],malin:[-2,-12]}[e];
+  for(const s of [-1,1]){
+    if(st==="rond"){
+      const ry=e==="surpris"?17:e==="content"?6:14;
+      S("ellipse",{cx:s*ex,cy:eyeY,rx:13,ry,fill:p.snow,stroke:p.ink,"stroke-width":4},g);
+      if(e!=="content"){const px=e==="malin"?s*ex+5:e==="inquiet"?s*ex-3*s:s*ex; S("circle",{cx:px,cy:eyeY+(e==="inquiet"?3:1),r:e==="surpris"?5:6.5,fill:p.ink},g);}
+      else S("path",{d:`M${s*ex-11} ${eyeY+3} q11 -12 22 0`,stroke:p.ink,"stroke-width":5,fill:"none","stroke-linecap":"round"},g);
+    } else {
+      if(e==="content") S("path",{d:`M${s*ex-8} ${eyeY+3} q8 -10 16 0`,stroke:p.ink,"stroke-width":6,fill:"none","stroke-linecap":"round"},g);
+      else S("ellipse",{cx:s*ex,cy:eyeY,rx:e==="surpris"?7:6,ry:e==="surpris"?10:8,fill:p.ink},g);
+    }
+    // sourcils : angle selon l'expression (inquiet : intérieurs relevés ; malin : un seul relevé)
+    const by=eyeY-26+brow[0]*(e==="malin"&&s<0?0:1)*(e==="malin"?1:1);
+    let tilt=brow[1]*(-s);
+    if(e==="malin") tilt = s<0? 8 : -10;
+    const yb = e==="malin"&&s<0 ? eyeY-24 : by;
+    S("path",{d:`M${s*ex-13} ${yb+tilt/2} L${s*ex+13} ${yb-tilt/2}`,stroke:p.ink,"stroke-width":7,"stroke-linecap":"round"},g);
+  }
+  const m={neutre:"M-12 32 h24",surpris:null,inquiet:"M-16 36 q8 -8 16 0 q8 8 16 0",content:"M-20 26 q20 24 40 0",malin:"M-16 32 q18 10 30 -6"}[e];
+  if(e==="surpris") S("ellipse",{cx:0,cy:34,rx:9,ry:12,fill:p.ink},g);
+  else if(e==="content"){S("path",{d:"M-20 26 q20 26 40 0z",fill:p.ink},g);S("path",{d:"M-12 34 q12 8 24 0",stroke:p.danger,"stroke-width":5,fill:"none"},g);}
+  else S("path",{d:m,stroke:p.ink,"stroke-width":6,fill:"none","stroke-linecap":"round","stroke-linejoin":"round"},g);
+  if(e==="inquiet") S("path",{d:"M58 -40 q10 16 0 22 q-10 -6 0 -22z",fill:p.cold},g);
+  if(e==="content") for(const s of [-1,1]) S("ellipse",{cx:s*44,cy:18,rx:10,ry:6,fill:p.danger,opacity:.25},g);
+}
+
+// ---- personnage A : Paul (homme, mèche brune, pull moutarde) ----
+function paul(par,x,y,sc,e,pose="neutre"){
+  const g=G(par,`translate(${x} ${y}) scale(${sc})`);
+  // corps
+  const body=G(g);
+  cut(body,"path",{d:"M-62 210 V120 q0 -42 62 -42 q62 0 62 42 V210z",fill:p.warm});
+  S("path",{d:"M-20 80 q20 18 40 0",stroke:"#D9A54A","stroke-width":6,fill:"none"},body);
+  // bras
+  if(pose==="montre"){cut(body,"path",{d:"M52 104 q60 -30 96 -86",stroke:p.warm,"stroke-width":30,fill:"none","stroke-linecap":"round"},0);S("circle",{cx:150,cy:16,r:16,fill:p.skin},body);}
+  else if(pose==="tete"){cut(body,"path",{d:"M52 104 q50 -10 40 -110",stroke:p.warm,"stroke-width":30,fill:"none","stroke-linecap":"round"},0);S("circle",{cx:90,cy:-10,r:16,fill:p.skin},body);}
+  else {S("path",{d:"M54 110 q14 50 8 90",stroke:"#E0AF55","stroke-width":28,fill:"none","stroke-linecap":"round"},body);}
+  S("path",{d:"M-54 110 q-14 50 -8 90",stroke:"#E0AF55","stroke-width":28,fill:"none","stroke-linecap":"round"},body);
+  // tête
+  const h=G(g);
+  cut(h,"rect",{x:-14,y:52,width:28,height:30,fill:p.skin2},0);
+  cut(h,"circle",{cx:0,cy:0,r:70,fill:p.skin});
+  for(const s of[-1,1]) S("ellipse",{cx:s*70,cy:6,rx:10,ry:14,fill:p.skin2},h);
+  // cheveux : calotte + mèche
+  S("path",{d:"M-70 -14 q-4 -64 70 -64 q76 0 70 60 q-10 -22 -30 -34 q-34 12 -92 2 q-10 10 -18 36z",fill:p.hair},h);
+  S("path",{d:"M-6 -70 q30 -30 54 -6 q-26 -10 -40 10z",fill:p.hair},h);
+  const f=G(h,"translate(0 4)");face(f,e,"point");
+  S("path",{d:"M-4 4 q-8 14 2 18",stroke:p.skin2,"stroke-width":5,fill:"none","stroke-linecap":"round"},h);
+  return g;
+}
+// ---- personnage B : Léa (femme, chignon roux, pull bleu) ----
+function lea(par,x,y,sc,e,pose="neutre"){
+  const g=G(par,`translate(${x} ${y}) scale(${sc})`);
+  const body=G(g);
+  cut(body,"path",{d:"M-58 210 V122 q0 -44 58 -44 q58 0 58 44 V210z",fill:p.cold});
+  S("path",{d:"M-22 80 l22 26 l22 -26",stroke:p.cold2,"stroke-width":6,fill:"none"},body);
+  if(pose==="montre"){cut(body,"path",{d:"M50 104 q60 -30 96 -86",stroke:p.cold,"stroke-width":28,fill:"none","stroke-linecap":"round"},0);S("circle",{cx:148,cy:16,r:15,fill:p.skin},body);}
+  else if(pose==="tete"){cut(body,"path",{d:"M50 104 q50 -10 40 -110",stroke:p.cold,"stroke-width":28,fill:"none","stroke-linecap":"round"},0);S("circle",{cx:90,cy:-10,r:15,fill:p.skin},body);}
+  else S("path",{d:"M50 110 q14 50 8 90",stroke:"#5C9BBB","stroke-width":26,fill:"none","stroke-linecap":"round"},body);
+  S("path",{d:"M-50 110 q-14 50 -8 90",stroke:"#5C9BBB","stroke-width":26,fill:"none","stroke-linecap":"round"},body);
+  const h=G(g);
+  cut(h,"circle",{cx:6,cy:-84,r:30,fill:p.hair2});
+  cut(h,"rect",{x:-13,y:52,width:26,height:30,fill:p.skin2},0);
+  cut(h,"circle",{cx:0,cy:0,r:68,fill:p.skin});
+  S("path",{d:"M-70 14 q-12 -86 70 -82 q82 -2 70 82 q-6 -40 -26 -64 q-40 14 -88 0 q-22 20 -26 64z",fill:p.hair2},h);
+  for(const s of[-1,1]) S("circle",{cx:s*70,cy:24,r:5,fill:p.warm},h);
+  const f=G(h,"translate(0 6)");face(f,e,"point");
+  return g;
+}
+// ---- personnage C : Bob (bonhomme en papier, sans genre, gros yeux) ----
+function bob(par,x,y,sc,e,pose="neutre"){
+  const g=G(par,`translate(${x} ${y}) scale(${sc})`);
+  const body=G(g);
+  cut(body,"path",{d:"M-40 210 V110 q0 -30 40 -30 q40 0 40 30 V210z",fill:"#4C7A6E"});
+  if(pose==="montre"){cut(body,"path",{d:"M34 100 q60 -30 96 -86",stroke:"#4C7A6E","stroke-width":22,fill:"none","stroke-linecap":"round"},0);S("circle",{cx:132,cy:14,r:13,fill:p.paper},body);}
+  else if(pose==="tete"){cut(body,"path",{d:"M34 100 q46 -10 44 -110",stroke:"#4C7A6E","stroke-width":22,fill:"none","stroke-linecap":"round"},0);S("circle",{cx:78,cy:-12,r:13,fill:p.paper},body);}
+  else S("path",{d:"M36 104 q12 50 6 92",stroke:"#3C6459","stroke-width":20,fill:"none","stroke-linecap":"round"},body);
+  S("path",{d:"M-36 104 q-12 50 -6 92",stroke:"#3C6459","stroke-width":20,fill:"none","stroke-linecap":"round"},body);
+  const h=G(g);
+  cut(h,"rect",{x:-62,y:-70,width:124,height:140,rx:52,fill:p.paper},9);
+  S("rect",{x:-62,y:-70,width:124,height:140,rx:52,fill:"none",stroke:p.ink,"stroke-width":5},h);
+  S("path",{d:"M-30 -70 q10 -26 24 -6 q8 -22 22 2",stroke:p.ink,"stroke-width":5,fill:"none","stroke-linecap":"round"},h);
+  const f=G(h,"translate(0 -4) scale(1.15)");face(f,e,"rond");
+  return g;
+}
+
+// ---- planche ----
+const EXPR=[["neutre","neutre"],["surpris","surpris"],["inquiet","inquiet"],["content","content"],["malin","malin"]];
+const W=new URLSearchParams(location.search).get("p")||"A";
+const F={A:paul,B:lea,C:bob}[W];
+const NOM={A:"A · Paul, le voisin d'à côté",B:"B · Léa, la voisine d'à côté",C:"C · Bob, le bonhomme en papier"}[W];
+const SUB={A:"humain, 30 ans, mèche brune, pull moutarde : le spectateur qui fait l'erreur",B:"humaine, 30 ans, chignon roux, pull bleu : la spectatrice qui fait l'erreur",C:"sans âge ni genre, gros yeux lisibles en petit : plus cartoon, plus de marge pour l'humour"}[W];
+txt(root,80,96,NOM,52,p.ink,900,"start");
+txt(root,80,142,SUB,26,p.ink2,600,"start");
+EXPR.forEach(([e,l],i)=>{const x=210+i*300;F(root,x,330,1.0,e);txt(root,x,610,l,30,p.ink,700);});
+// situations
+const sit=G(root);
+cut(sit,"rect",{x:60,y:660,width:1800,height:380,rx:24,fill:p.paper2},6);
+txt(root,90,708,"en situation (même style que les scènes de l'ép. 1)",24,p.ink2,700,"start");
+// 1. devant la chaudière, inquiet
+const c=G(root,"translate(250 860)");cut(c,"rect",{x:-60,y:-90,width:124,height:170,rx:14,fill:p.ink});S("circle",{cx:2,cy:30,r:26,fill:"#3B4D60"},c);S("path",{d:"M2 48 q-16 -14 0 -40 q16 26 0 40z",fill:p.warm},c);
+F(root,400,800,0.62,"inquiet","tete");
+txt(root,330,1018,"« elle marche bien… non ? »",24,p.ink,700);
+// 2. montre la grille, malin
+const gr2=G(root,"translate(860 780)");cut(gr2,"rect",{x:-90,y:-60,width:180,height:120,rx:10,fill:p.paper});for(let i=0;i<6;i++)S("rect",{x:-70+i*25,y:-42,width:14,height:84,rx:6,fill:p.ink2},gr2);S("rect",{x:-100,y:-22,width:200,height:44,fill:"#D9C27A",transform:"rotate(-8)",opacity:.95},gr2);
+F(root,640,810,0.62,"malin","montre");
+txt(root,760,1018,"l'indice planté",24,p.ink,700);
+// 3. surpris devant un chiffre
+cut(root,"rect",{x:1180,y:720,width:260,height:140,rx:18,fill:p.danger});txt(root,1310,815,"x200",72,p.snow,900);
+F(root,1560,810,0.62,"surpris");
+txt(root,1400,1018,"la révélation",24,p.ink,700);
+</script></body></html>

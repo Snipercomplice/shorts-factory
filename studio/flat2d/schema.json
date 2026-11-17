@@ -150,6 +150,10 @@
     "perso": {
       "type": "object",
       "doc": "le personnage récurrent (raton laveur mécano, 1/11) sur n'importe quel plan : {at (défaut : début du plan), out, poses [{at, pose, dir left|right, dur}], actions [{at, action, dur, dir, dist, liquid, fail_at}], bubble [{at, out, text}], x, y, s, badge, in_scene, sit, seat, dir, coat, belt}. Doudoune `coat` et ceinture `belt` : voir la scène personnage (1/11, ép. 23). Médaillon (défaut, coordonnées écran : x 200, y 1150, s 0,34, rond nuit r 170 ; badge: false = posé sans rond) ou in_scene: true (1/11 soir : dessiné DANS la scène, coordonnées de scène, pieds en (x, y) sur le sol du décor, s à l'échelle du décor, zoomé par la caméra ; repères par scène dans SCENES.md §4). Poses : idle, point, shock, think, no, yes, wrench, facepalm, send, cheer, hips (fier), slump (dégonflé), panic, dazed (sonné), grit (dents serrées), reach (assis, tend la patte droite vers la molette de la scène heater ; 3/11), pour (verse un bidon d'huile tenu haut, filet doré de pour_len unités locales, 430 ; 2/11). Actions (le héros FAIT l'erreur et la SUBIT, h 1/11) : slip (glisse et tombe sur les fesses, poussière, étoiles, dur 2,2), smoke (bouffée noire au visage, suie, toux, dur 4), splash (gerbe depuis dir, liquid water|fuel|oil|gold (huile neuve)|mud|coffee, fourrure mouillée, frisson, dur 4), thrown (projeté de dist px (120) vers dir, arrêt sec, dur 1,6), sweat (sueur, mains aux joues, tremblement, dur 4), pride (fier mains sur les hanches puis choc et affaissement à fail_at (at + 1 s), dur 3). sweaty (3/11 : trempé de sueur sans changer de pose, nombre 0-1 ou keys [{at, v}]), sit_at (3/11 : reste assis par terre à partir de cette heure, après une chute slip). sit: true = assis par terre, seat: true = assis sur un siège (jambes qui pendent), dir = côté des jambes et de la glissade. Une pose ou une action par phrase au plus, calée sur le mot qui la motive."
+    },
+    "paul": {
+      "type": "object",
+      "doc": "scènes FR 16:9 : Paul, le personnage de la chaîne FR (h, 17/11), par-dessus la scène : {x, y, s, at, out, flip, expr [{at, v: neutre|surpris|inquiet|content|malin}], pose [{at, v: neutre|montre|tete}], bulle [{at, out, text ≤ 28 car.}], hide [[at, out]]} ; boîte centrée sur le cou, tête r 70 au-dessus, buste jusqu'à +210 (× s). Ne pas confondre avec `perso` (raton laveur des Shorts)."
     }
   },
   "scenes": {
@@ -1864,6 +1868,34 @@
         }
       },
       "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; téléphone (360, 540), numéros à droite"
+    },
+    "reaction": {
+      "verbe": "montrer la réaction de Paul (surpris, inquiet, content, malin), avec un mot-clé",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "mot": {
+          "type": "string",
+          "doc": "string ≤ 3 mots, à droite"
+        },
+        "mot_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "mot_size": {
+          "type": "number",
+          "doc": "number (défaut 110)"
+        },
+        "mot_color": {
+          "type": "string",
+          "doc": "ink | danger (défaut)"
+        },
+        "bg": {
+          "type": "string",
+          "doc": "string"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; Paul au centre (x 960, s 1,6), à x 640 s'il y a un mot (mot en bas à droite, y 860, sous la bulle) ; y par défaut : buste posé sur le bas du cadre ; paramètres de Paul dans la clé commune `paul`"
     }
   },
   "indicators": {

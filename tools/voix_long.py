@@ -18,7 +18,10 @@ Règles (guide docs/video_longue_fr.md §4, mesures du 1/11) :
   (`--essais`), on garde la meilleure, puis `atempo` dans ±6 % si le débit reste hors bornes ;
 - assemblage : chaque morceau normalisé à −16 LUFS, 0,4 s entre phrases (dans le morceau, laissé à Gemini),
   1,0 s entre paragraphes, 1,8 s entre chapitres ; chaque morceau y est ralenti à 2,7 mots/s au plus,
-  sauf le 1er chapitre, accéléré jusqu'à 3,0 (atempo total ≤ 6 %, le morceau en cache ne change pas ; h, 2/11) ; sorties `voix.mp3` (dans le dossier de l'épisode, à garder dans
+  sauf le 1er chapitre, accéléré jusqu'à 3,0 (atempo total ≤ 6 %, le morceau en cache ne change pas ; h, 2/11) ;
+  avec `debit_cible` dans script.json (h, 17/11 : version « B » du duel de débit, défaut des nouveaux épisodes à 3,0),
+  chaque morceau est amené à cette cible (atempo total ≤ 10 %), prises refaites sous cible − 0,25, consigne inchangée
+  (la consigne « plus vive », version C du duel, sonnait plus synthétique) ; ALERTE si le débit médian reste sous la cible ; sorties `voix.mp3` (dans le dossier de l'épisode, à garder dans
   git : la régénérer coûte) et `voix_morceaux.json` (début, fin, débit, F0, essais de chaque morceau).
 Les morceaux sont gardés dans /mnt/project-files/voix/<id>/morceaux/ (sinon build/<id>_long/voix/), avec l'empreinte du
 texte envoyé : relancer ne repaie jamais un morceau inchangé. Une prise ratée ne se relance pas en boucle : 3 essais,
@@ -50,7 +53,30 @@ ATEMPO_MAX = 0.06
 DEBIT_POSE = 2.7       # à l'assemblage, un morceau plus rapide est ralenti jusqu'ici (atempo total ≤ 6 %) ;
 DEBIT_OUVERTURE = 3.0  # … sauf le 1er chapitre, accéléré jusqu'ici. h, 2/11 : « j'aime vraiment bien la manière de
                        # parler, l'intonation […] juste le début je trouve ça trop lent » (Algieba seul : ~2,8 mots/s)
+# Mode « cible » (script.json `debit_cible`, h 17/11 : « 1 B » sur le duel voix/_duel_debit) : même consigne, même
+# prise, amenée à la cible à l'assemblage. ≤ 10 % d'atempo (B = +3 %) : au-delà la prise est refaite.
+ATEMPO_MAX_CIBLE = 0.10
 PAUSE_PARA, PAUSE_CHAP = L.PAUSE_PARAGRAPHE, L.PAUSE_CHAPITRE
+
+
+def bornes(p, cible):
+    """Bornes de débit d'une prise (avant assemblage)."""
+    if cible:
+        return (cible - 0.45, cible) if p["cle"] else (cible - 0.25, cible + 0.2)
+    return DEBIT_CLE if p["cle"] else DEBIT_C1 if p["ci"] == 0 else DEBIT
+
+
+def facteur_assemblage(p, m, cible):
+    """Atempo appliqué à l'assemblage (le morceau en cache ne change pas)."""
+    if cible:
+        want = cible - 0.2 if p["cle"] else cible
+        tot = max(1 - ATEMPO_MAX_CIBLE, min(1 + ATEMPO_MAX_CIBLE, m["atempo"] * want / m["debit"]))
+        return tot / m["atempo"]
+    if p["ci"] == 0 and m["debit"] < DEBIT_OUVERTURE:
+        return min((1 + ATEMPO_MAX) / m["atempo"], DEBIT_OUVERTURE / m["debit"])
+    if p["ci"] > 0 and m["debit"] > DEBIT_POSE:
+        return max((1 - ATEMPO_MAX) / m["atempo"], DEBIT_POSE / m["debit"])
+    return 1.0
 TARGET_LUFS = -16.0
 
 BASE = """# AUDIO PROFILE
@@ -176,6 +202,7 @@ def main(argv):
     refaire = {a for a in argv if re.fullmatch(r"c\d+p\d+", a)}
     essais = int(argv[argv.index("--essais") + 1]) if "--essais" in argv else 3
     s = L.load(ep_dir)
+    cible = s.get("debit_cible")
     rep = prononciation(ep_dir)
     paras = paragraphes(s, rep)
     # 3.1 refus avant de payer : un paragraphe estimé > 70 s se coupe en deux dans le texte
@@ -200,7 +227,7 @@ def main(argv):
             continue
         if only_assemble:
             raise SystemExit(f"{p['id']} : morceau absent ou texte changé, impossible d'assembler sans générer")
-        lo, hi = DEBIT_CLE if p["cle"] else DEBIT_C1 if p["ci"] == 0 else DEBIT
+        lo, hi = bornes(p, cible)
         ref_f0 = [v["f0"] for k, v in meta.items() if k != p["id"] and v.get("f0") == v.get("f0") and v.get("f0")]
         f0_ref = float(np.median(ref_f0)) if len(ref_f0) >= 2 else None
         best, best_score, tries = None, None, []
@@ -232,11 +259,7 @@ def main(argv):
     for i, p in enumerate(paras):
         y, _ = sf.read(os.path.join(md, f"{p['id']}.wav"), dtype="float32")
         m = meta[p["id"]]
-        fac2 = 1.0
-        if p["ci"] == 0 and m["debit"] < DEBIT_OUVERTURE:
-            fac2 = min((1 + ATEMPO_MAX) / m["atempo"], DEBIT_OUVERTURE / m["debit"])
-        elif p["ci"] > 0 and m["debit"] > DEBIT_POSE:
-            fac2 = max((1 - ATEMPO_MAX) / m["atempo"], DEBIT_POSE / m["debit"])
+        fac2 = facteur_assemblage(p, m, cible)
         if abs(fac2 - 1) > 0.001:
             y = atempo(y, fac2)
         else:
@@ -266,7 +289,8 @@ def main(argv):
     for o in out:
         o["ecart_f0_dt"] = round(A.semitones(o["f0"], med), 2) if o["f0"] == o["f0"] else None
         po = next(p for p in paras if p["id"] == o["paragraphe"])
-        lo, hi = DEBIT_CLE if po["cle"] else DEBIT_C1 if po["ci"] == 0 else DEBIT
+        lo, hi = (cible - 0.65, cible + 0.1) if cible and po["cle"] else (cible - 0.1, cible + 0.1) if cible else \
+            DEBIT_CLE if po["cle"] else DEBIT_C1 if po["ci"] == 0 else DEBIT
         flags = []
         if not lo <= o["debit"] <= hi:
             flags.append(f"débit {o['debit']} hors {lo}-{hi}")
@@ -279,7 +303,12 @@ def main(argv):
         if flags:
             alerts += 1
             print(f"  ALERTE    {o['paragraphe']} : {', '.join(flags)} → écouter, puis --refaire {o['paragraphe']}")
-    json.dump({"voix": VOICE, "modele": MODEL, "f0_mediane": round(med, 1), "total": round(len(voix) / SR, 2), "morceaux": out},
+    if cible:
+        med_debit = float(np.median([o["debit"] for o in out]))
+        if med_debit < cible - 0.05:
+            alerts += 1
+            print(f"  ALERTE    débit médian {med_debit:.2f} mots/s sous la cible {cible} (h, 17/11) : refaire les morceaux lents")
+    json.dump({"voix": VOICE, "modele": MODEL, "debit_cible": cible, "f0_mediane": round(med, 1), "total": round(len(voix) / SR, 2), "morceaux": out},
               open(os.path.join(ep_dir, "voix_morceaux.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"voix.mp3 : {L.mmss(len(voix) / SR)}, {len(out)} morceaux, F0 médiane {med:.0f} Hz, {alerts} ALERTE"
           + (" → qa_voice.py --long ensuite" if not alerts else ""))
