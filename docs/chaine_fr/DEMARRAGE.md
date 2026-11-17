@@ -38,7 +38,7 @@ Ce que h a dû corriger dans le projet anglais (à vérifier soi-même AVANT de 
 - Format : **vidéos longues 15-20 min**, 16:9, narration sans visage, 1er essai à 15 min.
 - Thème : **comment marchent les objets du quotidien, et ce qu'ils te coûtent ou risquent**. Sujets et portes :
   `sujets/longues_fr.md` (n° 1 recommandé : monoxyde de carbone).
-- Voix : **Gemini TTS `Algieba`**, homme, posée (~2,6 mots/s), modèle `gemini-3.8-flash-tts` seulement.
+- Voix : **Gemini TTS `Algieba`**, homme, posée, **3,0 mots/s** à l'assemblage (h, 17/11 ; ép. 1 à 2,7), modèle `gemini-3.8-flash-tts` seulement.
   Musique : Mixkit douce (`music_mk168_staring_at_the_night_sky`), adoucie, à −32 dB sous la voix.
 - Exigence : **« nickel du début à la fin »** : de vrais sujets, un vrai impact ou conseil, amené de la bonne manière.
   Rien ne sort sans tous les juges ok par chapitre, chaque chiffre sourcé et h qui a regardé la vidéo entière.
