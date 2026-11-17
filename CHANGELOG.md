@@ -1,4 +1,5 @@
 # Historique
+- 17/11 · Contrôle des films : six questions posées sur l'export avant envoi à h (sens à 2 s sans son, destinataire concret, 2e raison avant 8 s, orange sur l'élément critique, mouvement utile, mécanisme qui arrête le pouce à 0-1,5 s), skill `film-canvas` phase 4 ; décision de h 17/11 13:09.
 - 17/11 · Audit complet du 17/11 pour DeepSeek (`docs/revue_gpt/audit_complet_2026-11-17.md`, PDF dans les fichiers du projet) : historique, chaîne, 55 Reels IG chiffrés, analyses sur nous et sur d'autres comptes, 8 recettes successives, critique de h et R1-R5, hypothèses mesuré / probable / inconnu, blocages, coûts, 14 questions.
 - 17/11 · Recette : règle son « mix » de h (ambiance de fond + sons nets sur 2-3 moments clés, jamais un bruitage par geste) ; recherche de 10 sujets « les gens ne savaient pas » (`recherche/2026-11-17_sujets_ne_savaient_pas.md`).
 - 17/11 · Recette : R1-R5 « animation pour adultes » appliqués sur décision de h (sujet que l'adulte se tromperait, début énigme ou gain, croyance « most people », geste dit par le narrateur et papa ponctuel, look où l'objet est le héros) ; Reel plaquettes (en_ep66) retenu, non publié, sujet à changer.
