@@ -20,5 +20,5 @@ Un pitch refusé par h ne consomme pas sa place : le pitch suivant reprend le m�
 | # | Bras | Sujet | Épisode | Publié (UTC) | Abandon 3 s H+3 | % regardé H+24 | Partages H+1 / H+3 / H+24 | Vues H+24 |
 |---|---|---|---|---|---|---|---|---|
 | 1 | N | fumée sous le capot (pitch du 17/11 ; bouton START retiré, doublon d'un refusé) | en_ep68_hoodfire | — (retiré 17/11, ouverture à refaire) | | | | |
-| 2 | É | siège passager couché, la ceinture ne tient plus (pitch accepté 17/11 17:29 ; galette proposée d'abord, gardée pour le Reel 3) | en_ep69_reclined | 2026-11-17 18:04 | | | | |
+| 2 | É | siège passager couché, la ceinture ne tient plus (pitch accepté 17/11 17:29 ; galette proposée d'abord, gardée pour le Reel 3) | en_ep69_reclined | 2026-11-17 18:02 | | | | |
 | 3 | N | la galette a une vitesse maximale, 50 mph (accepté 17/11 17:29 avec le siège ; ouverture en enjeu sans faute) | en_ep70_spare | | | | | |
