@@ -18,7 +18,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Pronostic de h : non donné (consigne de la nuit : Claude vérifie à sa place et publie).
 
 ## Publication
-Feu vert de h : 17/11 01:30Z « cette nuit, crée 5 reels… publie-les à la fin à chaque fois, considère le bouchon radiateur comme le premier… tu dois pouvoir vérifier comme si c'était moi » · publish_at … · IG … / FB …
+Feu vert de h : 17/11 01:30Z « cette nuit, crée 5 reels… publie-les à la fin à chaque fois, considère le bouchon radiateur comme le premier… tu dois pouvoir vérifier comme si c'était moi » · publish_at 2026-11-17T02:15Z (push de statut.json, tournée GitHub) · FB publié 02:10Z (id 969809315867931) / IG publié 02:11Z (id 18122640976987289), soit 03:11 Bruxelles · H+3 ≈ 05:11Z, H+24 ≈ 18/11 02:11Z
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
