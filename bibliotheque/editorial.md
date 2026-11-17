@@ -5,6 +5,7 @@ Décider quoi faire et pourquoi, avant le moteur et après la publication (manda
 | Document | Contenu |
 |---|---|
 | [Skill cerveau-editorial](../.claude/skills/cerveau-editorial/SKILL.md) | le mandat de h presque mot pour mot : principe central, méthode en 6 étapes, autonomie, garde-fous, question permanente |
+| [Transformation en direct : frein noté, recherche revue, recette proposée (17/11)](../recherche/2026-11-17_transformation_en_direct_revue.md) | proposition, pas en vigueur : le frein de secours coche 3,5 critères sur 5 (creux 15-20 s, fin de 4,2 s, menace absente 16 s = rétention 51 %) ; 11 corrections de la recherche ; 7 lignes T1-T7 qui remplacent chacune une ligne de la recette (jauge de menace) ; test après le test d'ouverture |
 | [Le système en une page](../editorial/README.md) | les trois pièces (bibliothèque créative, historique, sélection) et comment elles se nourrissent |
 | [Audiences](../editorial/audiences.md) | ce que chaque chaîne sait de son spectateur (Reels EN, chaîne FR longue), faits et suppositions séparés |
 | [Recette des Reels](../editorial/recette.md) | **en vigueur (17/11, après « ok recette » de h)** : une page tirée de la pince, du garage et de la clé morte (sujet à fort enjeu, six temps, 27-29 s, Dad's trick, envoi) ; remplace le règlement du 16/11, A1-A9, S1-S10, accroche trigger, carton GUIDE |
