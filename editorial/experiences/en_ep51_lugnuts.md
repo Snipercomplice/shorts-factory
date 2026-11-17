@@ -33,7 +33,7 @@ Feu vert de h : 15/11 23:26 Bruxelles « top! on publie! » · publish_at 22:30Z
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | H+3 | | | | | | | | | |
-| H+24 | | | | | | | | | |
+| H+24 | 3 695 | 2 888 | 57 % / 13,5 s (23,6 s) | — | 59 | 12 | 9 | — | stats_reels.csv 16/11 22:31Z (H+23,7) |
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend

@@ -33,8 +33,10 @@ Feu vert de h : 16/11 02:43 Bruxelles « publie! bravo pour ce reel » · publis
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | H+3 | | | | | | | | | |
-| H+24 | | | | | | | | | |
+| H+24 | 14 077 | 9 467 | 63 % / 19,4 s (30,9 s) | — | 101 | 9 | 8 | 2 | stats_reels.csv 17/11 01:34Z (H+23,8) |
 | H+72 | | | | | | | | | |
+
+**Verdict H+24 (routine 17/11)** : 14 077 vues ; H-B validée (63 % regardé ≥ 55 %) ; H-C réfutée (partages 0,08 % des touchés, 2 commentaires). Pronostic h « > 10 k » juste, « 50 k+ » non atteint ; Claude « 3-10 k » faux (au-dessus). n = 1.
 
 ## Ce qu'on en apprend
 - …

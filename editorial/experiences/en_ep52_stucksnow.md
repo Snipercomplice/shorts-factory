@@ -32,8 +32,10 @@ Feu vert de h : 16/11 01:28 Bruxelles « publie mtn » · publish_at à l'heure 
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | H+3 | | | | | | | | | |
-| H+24 | | | | | | | | | |
+| H+24 | 2 817 | 1 949 | 61 % / 13,5 s (22,0 s) | — | 18 | 2 | 2 | 1 | stats_reels.csv 17/11 00:33Z (H+24,0) |
 | H+72 | | | | | | | | | |
+
+**Verdict H+24 (routine 17/11)** : 2 817 vues ; H-B validée (61 % regardé ≥ 60 %) ; H-C réfutée (partages 0,1 %, enregistrements 0,1 % des touchés, 1 commentaire). n = 1.
 
 ## Ce qu'on en apprend
 - Hypothèse confirmée / infirmée : …

@@ -43,7 +43,7 @@ Reel du jour pour une mesure propre).
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | H+3 | | | | | | | | | |
-| H+24 | | | | | | | | | |
+| H+24 | 11 063 | 8 338 | 57 % / 13,3 s (23,5 s) | — | 50 | 1 | 2 | — | stats_reels.csv 16/11 20:29Z (H+24,0) |
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend
