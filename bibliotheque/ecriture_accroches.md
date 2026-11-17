@@ -4,6 +4,7 @@ Le texte dit par la voix et les premières secondes. Règles en vigueur : brief 
 
 | Document | Contenu |
 |---|---|
+| [Débuts des Reels pour adultes (17/11)](../recherche/2026-11-17_debuts_reels_adultes.md) ([copie du projet](/mnt/project-files/analyses/2026-11-17_debuts_reels_adultes.md)) | critique de h 17/11 11:07 : pourquoi les Reels du 17/11 ne donnent pas envie à 0-3 s (sujet de prévention connu, faute prêtée au spectateur, look jeunesse) ; révision R1-R5 de la recette proposée ; attend h |
 | [Vidéo longue FR : recherche et chiffrage](/mnt/project-files/recherche/video_longue_fr_2026-11-01.md) (copie dans le dépôt : [docs/chaine_fr](../docs/chaine_fr/recherche_video_longue_2026-11-01.md)) | 10 chaînes sans visage mesurées (FR 14-37 min), test Kore FR, état du moteur, coût du 1er essai (0,65-0,95 M jetons, < 5 $) (1/11) |
 | [Rétention d'une vidéo longue FR](../docs/chaine_fr/retention.md) | grille hook / montée / réponse traduite pour 15 min (hypothèses), diagnostic et réécritures de l'ép. 1 monoxyde, prédictions de courbe (14/11) |
 | [Guide vidéo longue en français](../docs/video_longue_fr.md) | 15-20 min sans visage : structure (ouverture à froid, boucle, chapitres en « mais », relances 3 et 6 min), écriture pour l'oreille en français, diction Kore par morceaux (1/11) |
