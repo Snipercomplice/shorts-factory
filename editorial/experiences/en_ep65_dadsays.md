@@ -20,7 +20,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Balayage à 3 s ≤ 30 % (papa qui tressaute au claquement de portière à 0,0 s, sous-titre dès 0,3 s).
 
 ## Publication
-Feu vert de h : 17/11 01:30Z (consigne des 5 Reels de la nuit, déléguée) · publish_at 2026-11-17T08:00:00Z (09:00 Bruxelles,
+Feu vert de h : 17/11 01:30Z (consigne des 5 Reels de la nuit, déléguée) · publish_at 2026-11-17T08:30:00Z (sortie IG entre 08:00 et 08:30Z, la tournée publiant jusqu’à 30 min avant ;
 3e et dernier de la journée de New York du 17/11) · IG … / FB …
 
 ## Stats
