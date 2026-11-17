@@ -228,14 +228,15 @@ vérifié** (pourquoi). Pas de note sur 10.
    10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
    temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
 
-9. **Recette (`editorial/recette.md`, R1-R5)** : durée 27-29 s et 65-80 mots ; à quelle seconde tombe chacun des six
+9. **Recette (`editorial/recette.md`, R1-R5)** : durée 24-27 s et 55-72 mots ; à quelle seconde tombe chacun des six
    temps ; aucun interdit du § 3. Un écart est écrit comme tel, avec la raison.
 10. **Six questions sur le film lui-même (h 17/11 13:09)**. Une règle écrite dans la recette ne compte pas : on note ce
    qu'on **voit dans l'export**, avec la seconde, et on compare au même point dans la pince ou le garage (niveau « bien
    fait », pas seulement « présent »). Une réponse « non » se corrige avant l'envoi à h ou s'écrit avec sa raison.
    1. **Sans le son, à 2 s** : sait-on de quoi on parle, sans que l'image donne la réponse ?
-   2. **Destinataire** : la phrase d'envoi nomme une personne qu'on se représente en train de faire le geste
-      (« someone who warms up in the garage » ; pas « someone who drives the highway »).
+   2. **Destinataire, sans consigne** (h 17/11 16:30) : à 3 s, le spectateur pense-t-il tout seul à une personne
+      précise qui fait exactement ça (celle que nomme le pitch) ? Aucune phrase, aucun carton, aucune légende ne dit
+      d'envoyer ; s'il en reste une, elle sort.
    3. **Avant 8 s** : y a-t-il une deuxième raison de rester (nouvelle question, preuve, enjeu qui monte) ?
    4. **Couleur** : l'orange n'est-il que sur l'élément critique (mot clé, pièce en cause) ?
    5. **Mouvement** : chaque mouvement de caméra ou d'objet sert-il le récit (révéler, comparer, marquer une étape) ?
