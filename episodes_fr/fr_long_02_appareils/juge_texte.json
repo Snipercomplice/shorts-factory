@@ -1,0 +1,338 @@
+{
+ "clarte": {
+  "c1": [
+   {
+    "note": 6,
+    "p0": [],
+    "p1": [
+     "Supprimer les tics de YouTubeur comme 'Bonjour à tous, et bienvenue sur la chaîne' qui arrivent en plein milieu et cassent le rythme",
+     "Arrêter de teaser le 'numéro un' et entrer immédiatement dans le concret avec le premier appareil"
+    ],
+    "phrase_faible": "Bonjour à tous, et bienvenue sur la chaîne.",
+    "a_retenu": "On a en moyenne près de cent appareils électriques chez soi sans s'en rendre compte.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 5,
+    "p0": [],
+    "p1": [
+     "Supprimer les formules creuses de youtubeur comme 'Bonjour à tous, et bienvenue sur la chaîne' qui cassent le rythme au milieu de l'accroche.",
+     "Arrêter d'empiler le teasing ('à la fin', 'le numéro un', 'on le garde pour la fin') et entrer directement dans le vif du sujet avec des chiffres concrets."
+    ],
+    "phrase_faible": "Bonjour à tous, et bienvenue sur la chaîne.",
+    "a_retenu": "On sous-estime largement le nombre d'appareils branchés chez soi : on pense en avoir une trentaine alors qu'on en a près de cent selon l'ADEME.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 4,
+    "p0": [
+     "Formule creuse de bienvenue placée en plein milieu du texte ('Bonjour à tous, et bienvenue sur la chaîne') qui casse le rythme et sonne comme du remplissage générique.",
+     "Promesses et teasing à répétition sans aucune donnée concrète délivrée dans tout le chapitre (on annonce le numéro un, le chauffage à la fin, le classement, mais rien ne commence)."
+    ],
+    "p1": [
+     "Supprimer les formules d'accueil YouTube et le teasing excessif pour donner immédiatement le coût d'au moins un appareil en veille.",
+     "Adapter pour l'audio : demander de 'regarder autour de toi' ne fonctionne pas pour quelqu'un qui écoute en déplacement."
+    ],
+    "phrase_faible": "Bonjour à tous, et bienvenue sur la chaîne.",
+    "a_retenu": "On sous-estime largement le nombre d'appareils branchés chez soi (près de 100 au lieu de 30 selon l'ADEME), mais le chapitre s'arrête avant de donner le moindre chiffre de consommation.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c2": [
+   {
+    "note": 6,
+    "p0": [],
+    "p1": [
+     "Arrêter de répéter 'selon l'ADEME' trois fois en quatre phrases, ça casse le rythme à l'oral.",
+     "Actualiser le coût de la box internet : 18 € par an correspond à un ancien tarif de l'électricité, aujourd'hui c'est plutôt le double.",
+     "Traduire concrètement ce que représentent 18 € par an (ex. un abonnement streaming ou 1,50 € par mois), comme cela a été fait pour les 80 €."
+    ],
+    "phrase_faible": "Même chose pour les rubans de LED décoratifs : allumés sous les meubles ou derrière la télé, ils n'éclairent rien d'utile, selon l'ADEME, et consomment quand même.",
+    "a_retenu": "Isolée, une veille ne coûte rien, mais l'accumulation et les appareils allumés en continu comme la box peuvent grimper à une centaine d'euros par an.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 6,
+    "p0": [
+     "Confusion entre veille et appareil allumé avec l'exemple des rubans LED : un ruban allumé n'est pas en veille, cela embrouille l'argument."
+    ],
+    "p1": [
+     "Arrêter de répéter 'l'ADEME' trois fois en quatre phrases, ça alourdit l'écoute.",
+     "Actualiser le coût de la box internet : 18 euros par an est sous-évalué avec les tarifs actuels de l'électricité."
+    ],
+    "phrase_faible": "Même chose pour les rubans de LED décoratifs : allumés sous les meubles ou derrière la télé, ils n'éclairent rien d'utile, selon l'ADEME, et consomment quand même.",
+    "a_retenu": "Prises isolément, les veilles et la box ne coûtent presque rien, mais cumulées 24h/24, elles représentent une centaine d'euros par an pour du vent.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Retirer l'exemple des rubans LED qui sont des éclairages allumés et non des appareils en veille, ce qui brouille le propos.",
+     "Supprimer la répétition rapprochée de 'selon l'ADEME'.",
+     "Mentionner les vrais freins modernes à l'extinction de la box (domotique, sauvegardes nocturnes, alarmes) plutôt que le téléphone fixe qui ne parle plus à un trentenaire."
+    ],
+    "phrase_faible": "Même chose pour les rubans de LED décoratifs : allumés sous les meubles ou derrière la télé, ils n'éclairent rien d'utile, selon l'ADEME, et consomment quand même.",
+    "a_retenu": "Une veille isolée ne coûte presque rien, mais l'accumulation et les appareils branchés en continu comme la box finissent par peser lourd sur l'année.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c3": [
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Recadrer le propos : le titre promet le four, mais la moitié du chapitre bifurque subitement sur les plaques de cuisson et les couvercles de casserole.",
+     "Éviter le catalogue de conseils empilés à toute vitesse en fin de chapitre (couper les plaques, induction, catalyse vs pyrolyse) qui sature l'attention sans être développé."
+    ],
+    "phrase_faible": "Le four est déjà chaud, alors il a moins de chemin à faire.",
+    "a_retenu": "Le four ne coûte qu'environ vingt-sept euros par an parce qu'il tourne très peu, contrairement aux plaques qui consomment bien plus au quotidien.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Recadrer le chapitre ou changer son titre : la moitié du texte bascule sur les plaques de cuisson alors qu'on nous a vendu un sujet sur le four.",
+     "Varier les transitions en fin de texte pour éviter d'enchaîner trois phrases d'affilée qui commencent par 'Et'."
+    ],
+    "phrase_faible": "Et elle conseille aussi de couper les plaques électriques un peu avant la fin de la cuisson.",
+    "a_retenu": "Le four ne coûte qu'une trentaine d'euros par an car il tourne peu, mais le texte dérive vite sur des astuces pour plaques de cuisson.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Recentrer sur le four ou renommer le chapitre : la moitié du temps est passée sur les plaques de cuisson, ce qui disperse l'attention.",
+     "Éviter l'enfilade de phrases qui commencent par 'Et' à la fin, qui fait catalogue de trucs et astuces."
+    ],
+    "phrase_faible": "Et elle conseille aussi de couper les plaques électriques un peu avant la fin de la cuisson.",
+    "a_retenu": "Le four ne coûte qu'environ vingt-sept euros par an car il tourne très peu, contrairement à ce qu'on imagine.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c4": [
+   {
+    "note": 5,
+    "p0": [
+     "Rupture logique et référence obscure à l'écoute : 'C'est pour ça qu'une télé moyenne (...) coûte déjà plus que la box qu'on accuse' arrive comme un cheveu sur la soupe juste après la géométrie de la surface d'écran."
+    ],
+    "p1": [
+     "Donner le coût en euros d'une très grande télé (on a les 30 euros de moyenne, mais pas le chiffre d'une télé géante)",
+     "Nettoyer le remplissage méta ('On a passé la moitié du classement...', 'celui qui fait chauffer de l'eau') pour aller droit au but"
+    ],
+    "phrase_faible": "C'est pour ça qu'une télé moyenne, allumée chaque soir, coûte déjà plus que la box qu'on accuse.",
+    "a_retenu": "Doubler la diagonale d'un téléviseur quadruple sa surface d'éclairage et fait flamber sa facture d'électricité.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Donner le coût annuel en euros d'un très grand écran pour le comparer directement aux 30 euros de la moyenne",
+     "Supprimer la transition de remplissage sur le classement ('On a passé la moitié...') qui fait perdre le fil à l'écoute"
+    ],
+    "phrase_faible": "On a passé la moitié du classement, et toujours aucune trace du numéro un, celui qu'on ne voit jamais travailler.",
+    "a_retenu": "Doubler la diagonale d'un écran quadruple sa surface à éclairer, ce qui fait exploser sa consommation électrique bien au-delà des 30 euros annuels habituels.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 6,
+    "p0": [
+     "Tu me donnes le chiffre pour la moyenne (30 euros par an), mais tu ne traduis jamais en euros ce que coûte réellement une très grande télé à l'année, ce qui laisse la promesse du titre incomplète."
+    ],
+    "p1": [
+     "Préciser dans le titre qu'on parle de facture d'électricité et non du prix d'achat en magasin.",
+     "Donner un ordre de grandeur concret en euros pour le grand écran au lieu de me forcer à multiplier par quatre dans ma tête."
+    ],
+    "phrase_faible": "C'est pour ça qu'une télé moyenne, allumée chaque soir, coûte déjà plus que la box qu'on accuse.",
+    "a_retenu": "Doubler la diagonale d'un écran quadruple sa surface à éclairer et fait exploser sa consommation électrique.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c5": [
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Arrêter de répéter 'l'ADEME', 'l'agence' ou 'le guide' toutes les deux phrases : on a compris la source dès la première fois, là ça ressemble à la lecture d'un tract",
+     "Donner un chiffre concret en euros par an plutôt que juste 'deux fois moins', pour que je mesure ce que j'économise vraiment",
+     "Recadrer le titre ou le contenu : la moitié du chapitre parle du lave-vaisselle et du sèche-linge alors que le titre n'annonce que le lave-linge"
+    ],
+    "phrase_faible": "Et au moment d'en changer, mieux vaut un sèche-linge à pompe à chaleur, avec une sonde qui l'arrête dès que le linge est sec, comme le recommande l'agence.",
+    "a_retenu": "Dans l'électroménager, c'est chauffer l'eau ou l'air qui plombe la facture, pas faire tourner le moteur.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Arrêter de répéter 'l'ADEME', 'l'agence' et 'le guide' à presque chaque phrase (quatre fois en un court paragraphe).",
+     "Donner un montant en euros plutôt que juste 'deux fois moins', pour qu'on sache ce qu'on gagne concrètement sur la facture à l'année.",
+     "Recentrer ou renommer le chapitre : le titre annonce le lave-linge, mais la moitié du texte bascule sur le lave-vaisselle et le sèche-linge."
+    ],
+    "phrase_faible": "Et au moment d'en changer, mieux vaut un sèche-linge à pompe à chaleur, avec une sonde qui l'arrête dès que le linge est sec, comme le recommande l'agence.",
+    "a_retenu": "Dans l'électroménager, c'est la chauffe de l'eau ou de l'air qui plombe la facture, pas les moteurs qui tournent.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 6,
+    "p0": [],
+    "p1": [
+     "Recentrer sur le sujet ou modifier le titre : le chapitre s'appelle 'lave-linge' mais dérive rapidement sur le lave-vaisselle et le sèche-linge.",
+     "Arrêter de répéter 'l'ADEME' ou 'l'agence' à presque chaque phrase, c'est très lourd à l'écoute.",
+     "Donner une estimation concrète en euros plutôt que des notions vagues comme 'deux fois moins' ou 'nettement moins'."
+    ],
+    "phrase_faible": "Et au moment d'en changer, mieux vaut un sèche-linge à pompe à chaleur, avec une sonde qui l'arrête dès que le linge est sec, comme le recommande l'agence.",
+    "a_retenu": "Dans l'électroménager, c'est chauffer l'eau ou l'air qui coûte cher, pas faire tourner le moteur.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c6": [
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Donner le coût annuel moyen du four pour comparer concrètement aux soixante-cinq euros du frigo, au lieu de juste dire 'c'est bien plus'.",
+     "Arrêter d'enchaîner six phrases d'affilée qui commencent par 'Et', cela rend l'écoute monotone et hachée."
+    ],
+    "phrase_faible": "Et qu'un frigo trop grand pour la famille refroidit surtout du vide.",
+    "a_retenu": "Le frigo coûte cher (environ 65 € par an) parce qu'il tourne en continu, et il faut vite dégivrer dès que la couche dépasse l'épaisseur d'une pièce de monnaie.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Donner le coût annuel moyen du four pour honorer précisément la promesse du titre, au lieu d'un simple 'c'est bien plus que le four'.",
+     "Supprimer ou expliciter l'expression 'la règle de la box', parachutée et déroutante si on écoute ce passage seul.",
+     "Varier les transitions : l'enfilade de six phrases commençant par 'Et' donne une impression de liste scolaire à l'oral."
+    ],
+    "phrase_faible": "La raison, c'est la règle de la box : ce qui ne s'arrête jamais coûte plus qu'on ne le croit.",
+    "a_retenu": "Le frigo coûte environ 65 euros par an parce qu'il tourne sans interruption, et sa consommation explose dès qu'il est collé au mur ou couvert de givre.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Donner le coût annuel moyen du four pour comparer concrètement avec les soixante-cinq euros du frigo promis dans le titre.",
+     "Supprimer la digression sur les piscines et aquariums qui n'a rien à voir avec l'électroménager de cuisine."
+    ],
+    "phrase_faible": "La raison, c'est la règle de la box : ce qui ne s'arrête jamais coûte plus qu'on ne le croit.",
+    "a_retenu": "Le frigo coûte cher parce qu'il tourne 24h/24 et surconsomme dès qu'il est mal ventilé ou plein de givre.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c7": [
+   {
+    "note": 6,
+    "p0": [
+     "« Sur cette maison, un seul degré pèse donc presque autant que le frigo pendant toute une année » : de quelle maison parle-t-on ? On parlait d'une moyenne juste avant, et la comparaison avec le frigo sort de nulle part sans chiffre clair à l'oreille."
+    ],
+    "p1": [
+     "Donner directement l'économie en euros pour un degré de moins (environ 60 euros) plutôt que de faire une comparaison abstraite avec un frigo.",
+     "Éviter l'effet catalogue de conseils en fin de chapitre (fermer les volets, dégager les radiateurs, changer de convecteur) débités trop vite à l'écoute."
+    ],
+    "phrase_faible": "Le chauffage, on l'a mis à part, parce qu'il n'est pas un appareil, mais toute une installation.",
+    "a_retenu": "Le chauffage électrique coûte environ 860 euros par an et baisser d'un degré permet d'économiser 7 % d'énergie.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [
+     "L'économie réelle d'un degré de moins n'est pas chiffrée en euros (7 % de 860 €, soit environ 60 €) : la comparaison avec le frigo sort de nulle part à l'oral sans rappel de son coût."
+    ],
+    "p1": [
+     "Donner directement le montant en euros économisé par degré (environ 60 €/an) plutôt qu'une analogie abstraite avec le frigo.",
+     "Rendre l'amorce plus parlée ('ce n'est pas un simple appareil' plutôt que 'il n'est pas un appareil, mais toute une installation')."
+    ],
+    "phrase_faible": "Sur cette maison, un seul degré pèse donc presque autant que le frigo pendant toute une année.",
+    "a_retenu": "Le chauffage électrique coûte en moyenne 860 euros par an, et baisser la température d'un seul degré fait économiser environ 7 %.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 7,
+    "p0": [],
+    "p1": [
+     "Donner directement le montant en euros économisé avec un degré en moins (environ 60 euros par an) plutôt que de renvoyer au frigo sans rappeler ce qu'il coûte.",
+     "Rendre la première phrase plus naturelle à l'oral : « parce que ce n'est pas un simple appareil » au lieu de « parce qu'il n'est pas un appareil, mais toute une installation »."
+    ],
+    "phrase_faible": "Sur cette maison, un seul degré pèse donc presque autant que le frigo pendant toute une année.",
+    "a_retenu": "Le chauffage électrique coûte en moyenne 860 euros par an et baisser d'un seul degré permet d'économiser environ 7 % sur la facture.",
+    "modele": "gemini-3.8-flash"
+   }
+  ],
+  "c8": [
+   {
+    "note": 6,
+    "p0": [
+     "L'addition de sept appareils majeurs (box, télé, four, plaques, lave-vaisselle, sèche-linge et frigo) pour seulement 240 euros par an est irréaliste avec les tarifs actuels de l'électricité : les chiffres sont artificiellement écrasés pour forcer le contraste."
+    ],
+    "p1": [
+     "Remplacer 'Regarde le robinet' par une tournure adaptée à l'audio pur, comme 'Pense au robinet de ta cuisine'.",
+     "Fluidifier la transition 'Pour la réduire', bancale à l'oreille car elle renvoie maladroitement à 'la chaleur' au lieu des pertes thermiques."
+    ],
+    "phrase_faible": "Pour la réduire, l'agence conseille des équipements peu chers : un mousseur sur les robinets, une douchette économe, et une couverture isolante autour du ballon.",
+    "a_retenu": "Le chauffe-eau électrique est le premier gouffre financier de la maison, et laisser son mitigeur tourné à droite permet d'économiser facilement.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 6,
+    "p0": [
+     "L'affirmation que l'ensemble box + télé + four + plaques + lave-vaisselle + sèche-linge + frigo ne coûte que 240 euros par an est totalement sous-évaluée et fausse aux tarifs actuels de l'électricité."
+    ],
+    "p1": [
+     "Clarifier d'où sort cette estimation de 240 euros pour sept appareils gourmands, car cela détruit la crédibilité de la comparaison.",
+     "Remplacer l'injonction visuelle 'Regarde le robinet' par une formulation adaptée à l'écoute seule (ex. : 'Pense au robinet de ta cuisine')."
+    ],
+    "phrase_faible": "Additionne la box, la télé, le four, les plaques, le lave-vaisselle, le sèche-linge et le frigo : ça fait environ deux cent quarante euros, moins que le ballon, tout seul.",
+    "a_retenu": "Le chauffe-eau électrique est le plus gros poste de dépense de la maison et il faut laisser son mitigeur tourné à fond vers le froid pour ne pas tirer d'eau chaude inutilement.",
+    "modele": "gemini-3.8-flash"
+   },
+   {
+    "note": 6,
+    "p0": [
+     "Les chiffres annoncés sont très douteux : 250 € par an pour un ballon d'eau chaude et 240 € pour l'ensemble box, télé, four, plaques, lave-vaisselle, sèche-linge et frigo, c'est largement sous-évalué par rapport aux tarifs réels de l'électricité pour un foyer moyen."
+    ],
+    "p1": [
+     "Arrêter d'enchaîner six phrases consécutives qui commencent par 'Et', ça donne une impression de récitation scolaire à l'oreille.",
+     "Préciser pour quelle taille de foyer ces montants s'appliquent pour que l'auditeur puisse vraiment se projeter."
+    ],
+    "phrase_faible": "Pour la réduire, l'agence conseille des équipements peu chers : un mousseur sur les robinets, une douchette économe, et une couverture isolante autour du ballon.",
+    "a_retenu": "Le chauffe-eau électrique est le plus gros poste de dépense de la maison, et laisser le mitigeur tourné vers le froid évite de tirer inutilement de l'eau tiède.",
+    "modele": "gemini-3.8-flash"
+   }
+  ]
+ },
+ "contradicteur": [
+  {
+   "note": 9,
+   "p0": [],
+   "p1": [
+    "« à peu près celle d'une petite ampoule » → La comparaison avec 10,5 W équivaut à une ampoule LED moderne, mais l'absence de mention du terme « LED » peut induire en erreur les spectateurs pensant aux anciennes ampoules incandescentes (40-60 W).",
+    "« Additionne la box, la télé, le four... ça fait environ deux cent quarante euros » → Additionner les consommations moyennes d'appareils issus du panneau ELECDOM simule un foyer fictif cumulé, bien que les calculs en kWh et en euros soient mathématiquement exacts et rigoureusement étayés par la table des sources."
+   ],
+   "ecart_reference": "Le script fait preuve d'une rigueur exceptionnelle avec un ajustement explicite au tarif d'électricité 2026 et un sourçage ADEME irréprochable. L'écart principal avec des chaînes de référence comme Science Étonnante réside dans le niveau de profondeur théorique : la vidéo privilégie un format dynamique de classement et de conseils pratiques sans expliciter les principes physiques de base (cycle thermodynamique du réfrigérateur/pompe à chaleur, effet Joule, équation de transfert thermique expliquant les 7 % par degré).",
+   "modele": "gemini-3.6-flash"
+  },
+  {
+   "note": 9,
+   "p0": [],
+   "p1": [],
+   "ecart_reference": "Le script est d'une excellente rigueur factuelle et pédagogique : tous les chiffres sont actualisés avec précision selon le tarif régulé de l'électricité et les mécanismes physiques (puissance vs durée, surface proportionnelle au carré de la diagonale, différence d'énergie entre travail mécanique et thermique) sont très clairement expliqués. L'écart principal avec des chaînes comme Science Étonnante réside dans l'absence de prise en compte de l'énergie grise (analyse du cycle de vie) : se focaliser uniquement sur la consommation électrique en phase d'usage masque le fait que pour l'électronique (téléviseurs, box), la majeure parte de l'empreinte énergétique globale provient de la fabrication.",
+   "modele": "gemini-3.6-flash"
+  },
+  {
+   "note": 9,
+   "p0": [],
+   "p1": [
+    "La comparaison additionnant plusieurs appareils (box + télé + four + plaques + lave-vaisselle + sèche-linge + frigo = ~240 €) cumule des consommations moyennes d'appareils mesurés dans des foyers équipés distincts (panel ElecDom), et non les consommations mesurées au sein d'un seul et même foyer type.",
+    "La démonstration sur la surface de l'écran (diagonale doublée → surface quadruplée) est exacte sur le plan géométrique, mais néglige l'impact des technologies de dalles (LCD, OLED, rétroéclairage dynamique) qui font varier la consommation par unité de surface."
+   ],
+   "ecart_reference": "Contrairement aux chaînes de référence comme Science Étonnante, le script reste axé sur la vulgarisation pratique et comportementale (format guide ADEME) sans expliciter les principes physiques sous-jacents (effet Joule vs pompes à chaleur/cycle de Carnot, équations de déperdition thermique, ou fonctionnement de l'électronique de puissance en veille).",
+   "modele": "gemini-3.6-flash"
+  }
+ ]
+}
