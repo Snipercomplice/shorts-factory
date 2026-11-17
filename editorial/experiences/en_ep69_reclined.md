@@ -20,7 +20,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Pronostic de h : à demander avant publication.
 
 ## Publication
-Feu vert de h : « publie » 17/11 17:57Z puis « non maintenant » 17:58Z (« le siege est beaucoup mieux ») · publication immédiate · IG … / FB …
+Feu vert de h : « publie » 17/11 17:57Z puis « non maintenant » 17:58Z (« le siege est beaucoup mieux ») · publié 17/11 18:02Z (19:02 Bruxelles) · IG https://www.instagram.com/reel/Df2hx7Zkqiw/ · FB https://www.facebook.com/reel/4092286747739803
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
