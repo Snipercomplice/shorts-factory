@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Reel « capot qui fume » v3 (`videos/capot/v3/Capot_Instagram.mp4`, 26,7 s) : narration parlée, voix de la narratrice, main vivante et capot qui saute sous « Don't » ; regarder, écouter, dire « publie » + créneau ou ce qui cloche (fil « Produire le Reel capot qui fume »)
 - Reel « siège couché » (publié 17/11 19:02) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres. Reel « galette » (`videos/galette/v1/`) : regarder, écouter, dire « publie » ou ce qui cloche (fil « Pitcher le prochain Reel du test »)
 - Recette « transformation en direct » (`recherche/2026-11-17_transformation_en_direct_revue.md`) : dire oui, non ou « à modifier » pour chaque ligne T1-T7, et envoyer la capture de la courbe de rétention du Reel frein de secours (fil « Améliorer la recette transformation en direct »)
 - Mini-guide « comment GUIDE » (en service) : depuis un compte perso, commenter GUIDE sous un Reel, attendre le message privé (jusqu'à un passage de la tournée du Mac), répondre GO ; dire si le lien du manuel arrive (fil « Lancer le mini-guide « commente GUIDE » »)

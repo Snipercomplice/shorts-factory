@@ -1,37 +1,35 @@
 {
- "story": "A car begins to smoke, and a hand reaches to open the hood latch. The video warns that opening the hood is like lifting a lid off a grease fire, providing oxygen that makes the fire explode toward you. It cites the U.S. Fire Administration's official advice to keep the hood closed. The video then outlines the correct emergency steps: turn off the engine, evacuate everyone, move 100 feet away, and call 911. It concludes by reminding the viewer that while a car is replaceable, a human life is not.",
- "problem": "The dangerous instinct to open a car's hood when smoke is present, which feeds oxygen to a fire and causes it to flare up into the person's face.",
- "action": "Do not open the hood or trunk if you suspect a fire. Instead, turn off the engine, get everyone out of the car, move at least 100 feet away, and call 911.",
- "adult": "Adults. The content focuses on driving safety, emergency response, and vehicle management, which are responsibilities of adult drivers.",
+ "story": "A driver notices smoke coming out from under their car hood and prepares to open the latch. The animation demonstrates that opening the hood during an engine fire is like lifting a lid off a pan fire, feeding fresh air into the flames and causing a flare-up toward the user. Citing the U.S. Fire Administration, the video explicitly advises keeping the hood shut. It instructs drivers to shut off the engine, get everyone out of the vehicle, stand at least 100 feet away, and call 911. It concludes by reminding viewers that cars are replaceable, but people are not.",
+ "problem": "Opening the hood or trunk when a car engine is on fire, which feeds fresh oxygen to the flames and creates a dangerous flare-up.",
+ "action": "Do not open the hood or trunk if smoke or fire is present. Do turn off the engine, evacuate all passengers, stand at least 100 feet back, and call 911 immediately.",
+ "adult": "It is made for adults because it targets drivers and deals with real-world automotive safety, emergency response, and property damage vs. human life.",
  "facts": [
-  "Opening a hood during a fire introduces fresh air that causes the fire to grow rapidly.",
-  "The U.S. Fire Administration officially advises against opening the hood or trunk during a vehicle fire.",
-  "You should maintain a minimum distance of 100 feet from a burning vehicle.",
-  "A car hood acts like a lid on a pan; keeping it shut helps contain the fire."
+  "Lifting a car hood during an engine fire supplies fresh oxygen, causing the fire to instantly grow and burst toward you.",
+  "The U.S. Fire Administration explicitly warns never to open the hood or trunk if you suspect a fire.",
+  "Bystanders and passengers should move at least 100 feet away from a burning vehicle.",
+  "Turning off the engine stops fuel/power flow before calling emergency services."
  ],
- "share": "Yes, I would send this to new drivers or friends who do their own car maintenance, as the instinct to 'check the engine' is very strong and dangerous in this specific scenario.",
- "first_frame": "The first frame shows smoke coming from a car and a hand reaching for the latch; it creates immediate suspense and makes me want to see if the person is making a mistake.",
- "unclear": [
-  "The small grey text on the U.S. Fire Administration document is hard to read in the wide shots."
- ],
+ "share": "Yes, I would share it with drivers and family members to ensure they know the crucial safety mistake of opening a smoking car hood.",
+ "first_frame": "The first frame shows smoke rising around car headlights with a hand reaching toward the front grille, signaling an emergency and creating tension that encourages watching further.",
+ "unclear": [],
  "readable_on_phone": 9,
- "one_fix": "Increase the font size of the official document text so the context of the U.S. Fire Administration letter is clearer without needing the highlight.",
- "_modele": "gemini-3-flash-preview",
+ "one_fix": "Increase the font size on the U.S. Fire Administration document page so viewers don't have to strain to read the small paragraph text.",
+ "_modele": "gemini-3.6-flash",
  "_usage": {
-  "promptTokenCount": 1325,
-  "candidatesTokenCount": 506,
-  "totalTokenCount": 2604,
+  "promptTokenCount": 1320,
+  "candidatesTokenCount": 463,
+  "totalTokenCount": 2433,
   "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1075
+   },
    {
     "modality": "TEXT",
     "tokenCount": 245
-   },
-   {
-    "modality": "IMAGE",
-    "tokenCount": 1080
    }
   ],
-  "thoughtsTokenCount": 773,
+  "thoughtsTokenCount": 650,
   "serviceTier": "standard"
  }
 }

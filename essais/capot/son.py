@@ -5,7 +5,7 @@ Règle son de h (17/11 12:16) : une AMBIANCE de fond qui sublime + des sons NETS
     (Mixkit 1329) + le moteur qui tourne au ralenti (moteur_hum, déjà au dépôt) + circulation lointaine (road_traffic) ;
     « Vastness » ≈ −20 dB sous la voix ;
   - « Don't. » : tout se tait d'un coup (l'image se fige) : le silence est l'accent, il repart au dégel ;
-  - net 1 (0,0 s) : un éclat sec du feu (hard_pop) dans le crépitement ;
+  - net 1 (0,0 s) : un éclat sec du feu (hard_pop) dans le crépitement ; v3 : le capot qui saute (claquement + bouffée) juste avant « Don't. », coupé net par le silence ;
   - net 2 (la flamme double, dans le trou de voix après « fresh air ») : souffle de feu (Mixkit 1348) + le feu qui grandit ;
   - net 3 (le bouton START, dans le trou après « Engine off ») : clic (Mixkit 2585) et le moteur se tait.
 Enregistrements (Mixkit Sound Effects Free License, sans crédit) : /mnt/project-files/son/en_ep68_hoodfire/ (provenance :
@@ -52,13 +52,20 @@ def main():
     poser(fx, craq, 0.0, 1.242, 1.42, 14, fi=0.0003, fo=0.06)
     poser(fx, haut(lire(f"{S}/en_ep62_radiatorcap/hard_pop.wav"), 600), 0.02 - 0.005, 0, None, 0, fi=0.0003, fo=0.08)
     poser(fx, haut(lire(f"{S}/en_ep62_radiatorcap/dry_pop.wav"), 1500), 0.32 - 0.037, 0, None, -6, fi=0.0003, fo=0.05)
+    # v3 : le capot saute d'un cran (manette tirée) juste avant « Don't. » : claquement métallique + bouffée de feu, coupés net par le gel
+    latch = e("latch")
+    poser(fx, haut(lire(f"{S}/en_ep67_epbbrake/verrou_metal.wav"), 400), latch - 0.225, 0.2, 0.6, 12, fi=0.0005, fo=0.05)
+    poser(fx, son("souffle_feu"), latch - 0.101, 0.85, 1.25, -5, fi=0.005, fo=0.1)
+    poser(fx, haut(lire(f"{S}/en_ep62_radiatorcap/hard_pop.wav"), 700), latch - 0.005, 0, None, 6, fi=0.0003, fo=0.06)
+    poser(fx, haut(son("crepitement"), 1200), latch - 0.04, 1.242, 1.42, 10, fi=0.0003, fo=0.06)
     # net 2 : la flamme double (pic calé sur l'instant)
-    poser(fx, son("souffle_feu"), e("flare") - 0.101, 0.85, None, 4, fi=0.01, fo=0.3)
+    poser(fx, son("souffle_feu"), e("flare") - 0.101, 0.85, 1.25, 4, fi=0.01, fo=0.15)   # v3 : coupé avant « right at you »
     poser(fx, haut(lire(f"{S}/en_ep62_radiatorcap/hard_pop.wav"), 700), e("flare") - 0.005, 0, None, 10, fi=0.0003, fo=0.08)
     poser(fx, craq, e("flare") - 0.04, 1.242, 1.42, 16, fi=0.0003, fo=0.06)
     # net 3 : le bouton START, le moteur se tait
     poser(fx, haut(lire(f"{S}/en_ep67_epbbrake/interrupteur_tap.wav"), 400), press - 0.001, 0, 0.4, 18, fi=0.0003, fo=0.08)
     poser(fx, haut(lire(f"{S}/en_ep67_epbbrake/verrou_metal.wav"), 500), press - 0.225, 0.2, 0.6, 4, fi=0.0005, fo=0.12)
+    fx *= gel[:, None]          # le gel coupe aussi les bruitages (la bouffée du capot s'arrête net sur « Don't. »)
     # musique : Vastness en fond ; absente pendant le gel ; se retire sous la page ; revient au carton
     nappe = lire(f"{S}/essence/musique/292.mp3"); o = int(20 * SR); m = nappe[o:o + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m)
     MB = -35
