@@ -47,7 +47,8 @@
   // =====================================================================================================
   // Pictogrammes des appareils (boîte 200 × 200 centrée sur 0, 0)
   // =====================================================================================================
-  const ic = (name, f) => { ICON[name] = f; };
+  // le texte dessiné sur un objet (horloge du four, « € » des pièces) est décor : data-deco le sort du contrôle de zone sûre
+  const ic = (name, f) => { ICON[name] = (g, p) => { f(g, p); g.querySelectorAll("text").forEach((e) => e.setAttribute("data-deco", 1)); }; };
   ic("tele", (g, p) => { cut(g, "rect", { x: -95, y: -70, width: 190, height: 120, rx: 8, fill: p.ink }); S("rect", { x: -84, y: -60, width: 168, height: 100, rx: 4, fill: p.cold, opacity: 0.55 }, g); S("rect", { x: -12, y: 50, width: 24, height: 24, fill: p.ink2 }, g); S("rect", { x: -50, y: 72, width: 100, height: 10, rx: 5, fill: p.ink2 }, g); S("circle", { cx: 80, cy: 44, r: 5, fill: p.danger, "data-led": 1 }, g); });
   ic("box", (g, p) => { cut(g, "rect", { x: -80, y: -30, width: 160, height: 70, rx: 14, fill: p.paper }); S("rect", { x: -80, y: -30, width: 160, height: 70, rx: 14, fill: "none", stroke: p.ink2, "stroke-width": 6 }, g); for (let i = 0; i < 4; i++) S("circle", { cx: -50 + i * 22, cy: 6, r: 6, fill: i < 3 ? p.ok : p.cold, "data-led": 1 }, g); for (const x of [-50, 50]) S("path", { d: `M${x} -30 v-50`, stroke: p.ink2, "stroke-width": 8, "stroke-linecap": "round" }, g); });
   ic("multiprise", (g, p) => { cut(g, "rect", { x: -95, y: -28, width: 170, height: 56, rx: 12, fill: p.snow }); for (let i = 0; i < 3; i++) { S("circle", { cx: -66 + i * 46, cy: 0, r: 16, fill: p.paper2 }, g); S("circle", { cx: -72 + i * 46, cy: 0, r: 3, fill: p.ink2 }, g); S("circle", { cx: -60 + i * 46, cy: 0, r: 3, fill: p.ink2 }, g); } S("rect", { x: 70, y: -16, width: 22, height: 32, rx: 5, fill: p.danger, "data-led": 1 }, g); S("path", { d: "M-95 0 q-30 0 -30 40", stroke: p.ink2, "stroke-width": 8, fill: "none" }, g); });
@@ -165,7 +166,7 @@
     const LED = [[580, 727, p.danger, "tele", 0], [592, 756, p.ok, "box", 1], [604, 756, p.ok, "box", 1.7], [616, 756, p.ok, "box", 2.3], [474, 817, p.cold, "console", 0],
       [1030, 622, p.ok, "four", 0], [759, 813, p.ok, "chargeur", 0], [1410, 742, p.ok, "lave_linge", 0], [1410, 612, p.ok, "seche_linge", 0], [870, 851, p.danger, "multi", 0]];
     const leds = LED.map(([x, y, c, id, bl]) => ({ x, y, id, bl, glow: S("circle", { cx: x, cy: y, r: 16, fill: c, opacity: 0 }, B), dot: S("circle", { cx: x, cy: y, r: 5, fill: c, opacity: 0 }, B) }));
-    const clock = text(B, 1030, 628, "12:00", 15, p.ok, { w: 900 }); clock.setAttribute("opacity", 0);
+    const clock = text(B, 1030, 628, "12:00", 15, p.ok, { w: 900 }); clock.setAttribute("opacity", 0); clock.setAttribute("data-deco", 1);
     // voile de nuit sur les pièces (sous les voyants)
     const dark = S("rect", { x: 320, y: 440, width: 1280, height: 430, fill: "#0E1621", opacity: 0 }, B);
     for (const l of leds) { B.appendChild(l.glow); B.appendChild(l.dot); }
@@ -245,7 +246,7 @@
     const p = P();
     paper(g, { seed: 61 });
     const rows = [...(sh.drape ? [{ ...sh.drape, drape: true }] : []), ...(sh.items || [])];
-    const n = rows.length + (sh.hors ? 1 : 0), top = sh.title ? 230 : 150, h = Math.min(110, (960 - top) / Math.max(1, n));
+    const n = rows.length + (sh.hors ? 1 : 0), top = sh.title ? 230 : 150, h = Math.min(110, (880 - top) / Math.max(1, n));
     const title = sh.title ? text(g, 960, 150, sh.title, 60, p.ink, { w: 900, ls: -1 }) : null;
     const max = sh.max || Math.max(1, ...rows.map((r) => r.euros || 0));
     const R = rows.map((r, i) => {
@@ -255,15 +256,15 @@
       let dr = null;
       if (r.drape) { dr = grp(e); ICON.drap(dr, p); place(dr, 430, y, s * 1.15); }
       const lab = text(e, 510, y + 14, r.label || "", (r.label || "").length > 14 ? 30 : 38, p.ink, { anchor: "start", w: 800 });
-      cut(e, "rect", { x: 830, y: y - h * 0.28, width: 800, height: h * 0.56, rx: h * 0.28, fill: p.paper2 }, { d: 3 });
-      const bar = S("rect", { x: 830, y: y - h * 0.28, width: 0, height: h * 0.56, rx: h * 0.28, fill: r.drape ? p.danger : p.warm }, e);
-      const val = text(e, 1660, y + 14, r.euros != null ? `≈ ${r.euros} €` : "", 38, p.ink, { anchor: "start", w: 900 });
+      cut(e, "rect", { x: 800, y: y - h * 0.28, width: 700, height: h * 0.56, rx: h * 0.28, fill: p.paper2 }, { d: 3 });
+      const bar = S("rect", { x: 800, y: y - h * 0.28, width: 0, height: h * 0.56, rx: h * 0.28, fill: r.drape ? p.danger : p.warm }, e);
+      const val = text(e, 1530, y + 14, r.euros != null ? `≈ ${r.euros} €` : "", 38, p.ink, { anchor: "start", w: 900 });
       return { r, e, ic0, dr, lab, bar, val, y, s };
     });
     let H = null;
     if (sh.hors) {
       const y = top + h * (rows.length + 0.5), e = grp(g, { opacity: 0 });
-      S("path", { d: `M300 ${y - h * 0.5} H1800`, stroke: p.ink2, "stroke-width": 3, "stroke-dasharray": "12 10" }, e);
+      S("path", { d: `M300 ${y - h * 0.5} H1700`, stroke: p.ink2, "stroke-width": 3, "stroke-dasharray": "12 10" }, e);
       icon(e, sh.hors.icon, 430, y, Math.min(0.5, h / 230));
       text(e, 510, y + 14, sh.hors.label || "", 38, p.ink2, { anchor: "start", w: 800 });
       text(e, 1640, y + 14, "hors classement", 34, p.ink2, { anchor: "end", w: 800 });
@@ -283,10 +284,10 @@
           q.ic0.setAttribute("opacity", rv);
           q.lab.textContent = rv > 0.5 ? q.r.label || "" : "???";
           q.val.setAttribute("opacity", rv);
-          q.bar.setAttribute("width", 800 * clamp((q.r.euros || 0) / max) * prog(t, q.r.reveal_at ?? 1e9, 1.2, ease.io));
+          q.bar.setAttribute("width", 700 * clamp((q.r.euros || 0) / max) * prog(t, q.r.reveal_at ?? 1e9, 1.2, ease.io));
           q.bar.setAttribute("opacity", rv > 0 ? 1 : 0);
         } else {
-          q.bar.setAttribute("width", 800 * clamp((q.r.euros || 0) / max) * prog(t, at + 0.2, 1.0, ease.io));
+          q.bar.setAttribute("width", 700 * clamp((q.r.euros || 0) / max) * prog(t, at + 0.2, 1.0, ease.io));
           q.val.setAttribute("opacity", prog(t, at + 0.8, 0.4));
         }
       });
@@ -325,7 +326,7 @@
         pan.items.push({ it, e, x, y: 250 - 100 * s - row * (m > 4 ? 105 : 120), s });
       });
     });
-    const labs = [sh.left_label, sh.right_label].map((l, k) => l ? { l, e: lisere(text(g, k ? 1520 : 400, 1010, l.text, 64, p.danger, { w: 900 }), p) } : null);
+    const labs = [sh.left_label, sh.right_label].map((l, k) => l ? { l, e: lisere(text(g, k ? 1520 : 400, 870, l.text, 64, p.danger, { w: 900 }), p) } : null);
     return (t) => {
       if (title) title.setAttribute("opacity", prog(t, sh.title_at ?? sh.at, 0.5));
       const tilt = clamp(kv(sh.tilt, t, 0), -1, 1) * 9 + Math.sin(t * 1.3) * 0.6;
@@ -678,15 +679,15 @@
   function ecran(g, sh) {
     const p = P();
     paper(g, { seed: 103 });
-    const X = 540, Y = 230, W = 840, Hh = 480;
+    const X = 540, Y = 200, W = 840, Hh = 480;
     const big = grp(g); cut(big, "rect", { x: X - 20, y: Y - 20, width: W + 40, height: Hh + 40, rx: 16, fill: p.ink }, { d: 12 }); S("rect", { x: X, y: Y, width: W, height: Hh, fill: "#1B2638" }, big); S("rect", { x: X + W / 2 - 30, y: Y + Hh + 20, width: 60, height: 70, fill: p.ink2 }, big);
     const tiles = [0, 1, 2, 3].map((i) => S("rect", { x: X + (i % 2) * W / 2 + 6, y: Y + Math.floor(i / 2) * Hh / 2 + 6, width: W / 2 - 12, height: Hh / 2 - 12, rx: 6, fill: p.cold, opacity: 0 }, g));
     const grid = S("path", { d: `M${X + W / 2} ${Y} V${Y + Hh} M${X} ${Y + Hh / 2} H${X + W}`, stroke: p.warm, "stroke-width": 8, "stroke-dasharray": "18 12", opacity: 0 }, g);
     const small = grp(g); cut(small, "rect", { x: -10, y: -10, width: W / 2 + 20, height: Hh / 2 + 20, rx: 10, fill: p.ink }, { d: 8 }); S("rect", { x: 0, y: 0, width: W / 2, height: Hh / 2, fill: p.cold, opacity: 0.6 }, small);
     const arr = (d, c) => S("path", { d, stroke: c, "stroke-width": 12, fill: "none", "stroke-linecap": "round", opacity: 0 }, g);
-    const diag = arr(`M${X} ${Y + Hh} L${X + W} ${Y}`, p.danger), wA = arr(`M${X} ${Y + Hh + 110} H${X + W}`, p.ink), hA = arr(`M${X - 70} ${Y} V${Y + Hh}`, p.ink);
+    const diag = arr(`M${X} ${Y + Hh} L${X + W} ${Y}`, p.danger), wA = arr(`M${X} ${Y + Hh + 100} H${X + W}`, p.ink), hA = arr(`M${X - 70} ${Y} V${Y + Hh}`, p.ink);
     const lab = (x, y, s, c) => { const e = lisere(text(g, x, y, s, 56, c, { w: 900 }), p); e.setAttribute("opacity", 0); return e; };
-    const dL = lab(X + W / 2 + 80, Y + Hh / 2 - 30, "× 2", p.danger), wL = lab(X + W / 2, Y + Hh + 180, "× 2", p.ink), hL = lab(X - 160, Y + Hh / 2 + 20, "× 2", p.ink), gL = lab(1600, 520, "× 4", p.danger);
+    const dL = lab(X + W / 2 + 80, Y + Hh / 2 - 30, "× 2", p.danger), wL = lab(X + W / 2, Y + Hh + 165, "× 2", p.ink), hL = lab(X - 160, Y + Hh / 2 + 20, "× 2", p.ink), gL = lab(1600, 520, "× 4", p.danger);
     gL.setAttribute("font-size", 140);
     return (t) => {
       const bv = sh.big_at != null ? prog(t, sh.big_at, 0.6) : 1;
@@ -755,9 +756,9 @@
   function courbe(g, sh) {
     const p = P();
     paper(g, { seed: 109 });
-    const X0 = 260, X1 = 1660, Y0 = 860, Ymax = 200;
+    const X0 = 260, X1 = 1560, Y0 = 860, Ymax = 200;
     S("path", { d: `M${X0} ${Ymax - 20} V${Y0} H${X1 + 40}`, stroke: p.ink, "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, g);
-    lisere(text(g, X1 + 10, Y0 + 70, "temps", 40, p.ink2, { w: 800, anchor: "end" }), p);
+    lisere(text(g, X1 + 50, Y0 + 14, "temps", 40, p.ink2, { w: 800, anchor: "start" }), p);
     lisere(text(g, X0 + 10, Ymax - 40, "puissance", 40, p.ink2, { w: 800, anchor: "start" }), p);
     const sx = X0 + 0.42 * (X1 - X0), sw = 34;
     const spikeA = S("path", { d: `M${sx} ${Y0} V${Ymax + 40} h${sw} V${Y0}z`, fill: p.danger, opacity: 0 }, g);

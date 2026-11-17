@@ -161,7 +161,7 @@ P(k, "pictos", cam(k, Z, PUSH(960, 540, 1.04)), title="Bonjour à tous", title_a
 k = "c1p2s1"
 P(k, "reaction", cam(k, Z, PUSH()), mot="petit test", mot_at=T(k, 1), paul=PA(at=T(k, 0), expr=[(T(k, 0), "malin")], pose=[(T(k, 1), "montre")], s=1.6))
 k = "c1p2s2"
-P(k, "appart", cam(k, (560, 700, 1.6), (1200, 700, 1.6), d=END(k) - T(k, 0)), night=0, leds=True,
+P(k, "appart", cam(k, (700, 700, 1.2), (1000, 700, 1.2), d=END(k) - T(k, 0)), night=0, leds=True,
   count=[{"id": "tele", "at": T(k, 1)}, {"id": "box", "at": T(k, 1, 0.5)}, {"id": "console", "at": T(k, 2)}, {"id": "lampe", "at": T(k, 2, 0.5)},
          {"id": "chargeur", "at": T(k, 3)}, {"id": "four", "at": T(k, 3, 0.6)}, {"id": "frigo", "at": T(k, 3, 1.1)}],
   paul=PA(at=T(k, 0), expr=[(T(k, 0), "neutre")], pose=[(T(k, 1), "montre")], x=150, s=1.0))
@@ -171,7 +171,7 @@ k = "c1p2s4"
 P(k, "citation", cam(k, Z, PUSH(940, 560, 1.05)), at=T(k, 0, -0.2), source="ADEME, guide « Réduire sa facture d'électricité »",
   quote="Les Français pensent posséder une trentaine d'appareils électriques.", sub="enquête citée par l'agence, éd. déc. 2024", icon="silhouettes")
 k = "c1p2s5"
-P(k, "appart", cam(k, (960, 655, 1.5), (960, 655, 1.3)), night=0, leds=True, many_at=T(k, 1), label={"text": "PRÈS DE CENT", "at": T(k, 2), "x": 960, "y": 330},
+P(k, "appart", cam(k, (960, 655, 1.5), (960, 655, 1.3)), night=0, leds=True, many_at=T(k, 1), label={"text": "PRÈS DE CENT", "at": T(k, 2), "x": 960, "y": 460},
   paul=PA(at=T(k, 0), expr=[(T(k, 2), "surpris")], x=150, s=1.0))
 k = "c1p2s6"
 P(k, "appart", cam(k, WIDE, (960, 650, 1.35)), night=0, leds=True, many_at=0, dim_at=T(k, 0, 0.6),
@@ -212,17 +212,17 @@ P(k, "appart", cam(k, (960, 655, 1.4), (960, 655, 1.3)), night=1, lights=False, 
 k = "c2p2s5"
 P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("decodeur", "décodeur", 0), ("console", "console", 1), ("imprimante", "imprimante", 2), ("barre_son", "barre de son", 3), ("enceinte", "enceintes", 4)))
 k = "c2p3s1"
-P(k, "chiffre", cam(k, Z, PUSH()), value="80 €", label="par an, dans les foyers les plus équipés", bar=0.32, fill_at=T(k, 2))
+P(k, "chiffre", cam(k, Z, PUSH()), value="80 €", label="par an, foyers très équipés", bar=0.32, fill_at=T(k, 2))
 k = "c2p3s2"
 P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("facture", "un plein de courses", 1, {"s": 1.6})), paul=PA(at=T(k, 2), expr=[(T(k, 2), "inquiet")], x=1640, s=1.0, flip=True))
 k = "c2p3s3"
 P(k, "veille", cam(k, (870, 520, 1.1), (870, 520, 1.0)), flux_at=T(k, 1), parts_at=[T(k, 2, 0.2), T(k, 2, 0.5), T(k, 2, 0.8)])
 k = "c2p3s4"
-P(k, "veille", cam(k, (620, 480, 1.6), (1120, 480, 1.6), d=END(k) - T(k, 0)), flux_at=0, parts_at=[T(k, 0), T(k, 1), T(k, 2)], remote_at=T(k, 3))
+P(k, "veille", cam(k, (700, 480, 1.3), (1050, 480, 1.3), d=END(k) - T(k, 0)), flux_at=0, parts_at=[T(k, 0), T(k, 1), T(k, 2)], remote_at=T(k, 3))
 k = "c2p3s5"
 P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("console", "prête à jouer", 2), ("manette", None, 2, {"at": T(k, 2, 0.5)}), ("lune", "mise à jour la nuit", 3)))
 k = "c2p3s6"
-P(k, "chiffre", cam(k, Z, PUSH()), value="veille", label="la plus grande part de l'énergie d'une console", pie=0.7, fill_at=T(k, 2), size=170)
+P(k, "chiffre", cam(k, Z, PUSH()), value="veille", label="de l'énergie d'une console", pie=0.7, fill_at=T(k, 2), size=170)
 k = "c2p3s7"
 P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("ruban_led", "rubans de LED", 1, {"s": 1.8})), paul=PA(at=T(k, 0), pose=[(T(k, 0), "montre")], x=200, s=1.0))
 k = "c2p3s8"
@@ -244,7 +244,7 @@ P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("box", "la box", 2), ("ampoule
 k = "c2p4s5"
 P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("horloge", "toutes les heures", 0, {"spin": 2.0}), ("calendrier", "toute l'année", 1), ("box", "même la nuit", 2)))
 k = "c2p4s6"
-P(k, "regle", cam(k, Z, PUSH(960, 560, 1.04)), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais coûte cher", "icon": "horloge", "at": T(k, 0)}],
+P(k, "regle", cam(k, Z, PUSH(960, 560, 1.04)), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais", "icon": "horloge", "at": T(k, 0)}],
   paul=PA(at=T(k, 2), expr=[(T(k, 2), "surpris")], x=1720, s=0.9, flip=True))
 k = "c2p4s7"
 P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("box", "éteinte la nuit", 1, {"bar_at": T(k, 1, 0.8)}), ("lune", None, 1, {"at": T(k, 1, 0.4)}), ("prise_prog", "prise programmable", 2)))
@@ -266,12 +266,12 @@ P(k, "balance", cam(k, Z, PUSH(960, 560, 1.04)), left=[{"icon": "four", "at": T(
 k = "c3p2s2"
 P(k, "classement", cam(k, Z, PUSH(960, 540, 1.03)), **rang(["four"], T(k, 0)), pulse=[{"i": 6, "at": T(k, 0, 0.6)}])
 k = "c3p2s3"
-P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais coûte cher", "icon": "horloge", "at": T(k, 1), "flip_at": T(k, 2)}],
+P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais", "icon": "horloge", "at": T(k, 1), "flip_at": T(k, 2)}],
   paul=PA(at=T(k, 0), expr=[(T(k, 0), "malin")], x=1720, s=0.9, flip=True))
 k = "c3p2s4"
 P(k, "courbe", cam(k, Z, PUSH(960, 540, 1.04)), spike_at=T(k, 0, 0.2))
 k = "c3p2s5"
-P(k, "courbe", cam(k, (900, 560, 1.1), (960, 540, 1.0)), spike_at=0, line_at=None if False else None)
+P(k, "courbe", cam(k, (930, 550, 1.06), (960, 540, 1.0)), spike_at=0, line_at=None if False else None)
 k = "c3p2s6"
 P(k, "courbe", cam(k, Z, PUSH(960, 540, 1.05)), spike_at=0, line_at=T(k, 2), aire_at=T(k, 2, 1.4))
 k = "c3p2s7"
@@ -335,11 +335,11 @@ P(k, "appart", cam(k, (620, 720, 1.8), (560, 720, 2.0)), night=1, tv_on=True, li
 k = "c4p4s3"
 P(k, "pictos", cam(k, Z, PUSH()), title="Au moment d'en changer", title_at=T(k, 0), items=items(k, ("magasin", None, 0), ("tele", "la taille", 1, {"s": 1.6}), ("balance", "pèse lourd", 2)))
 k = "c4p4s4"
-P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais coûte cher", "icon": "horloge", "at": T(k, 0)}, {"n": 2, "text": "Ce qui coûte, c'est la chaleur", "icon": "lave_linge", "at": T(k, 0, 0.4), "blur": True}])
+P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais", "icon": "horloge", "at": T(k, 0)}, {"n": 2, "text": "Ce qui coûte, c'est la chaleur", "icon": "lave_linge", "at": T(k, 0, 0.4), "blur": True}])
 
 # ================================================================ c5 : les machines
 k = "c5p1s1"
-P(k, "machine", cam(k, (720, 590, 1.3), (720, 590, 1.0)), spin=[{"at": 0, "v": 0.5}, {"at": T(k, 2), "v": 1.5}, {"at": T(k, 3), "v": 4, "dur": 1}], water=True, temp=[{"at": 0, "v": 30}])
+P(k, "machine", cam(k, (720, 590, 1.15), (720, 590, 1.0)), spin=[{"at": 0, "v": 0.5}, {"at": T(k, 2), "v": 1.5}, {"at": T(k, 3), "v": 4, "dur": 1}], water=True, temp=[{"at": 0, "v": 30}])
 k = "c5p1s2"
 P(k, "machine", cam(k, (900, 760, 1.6), (900, 760, 1.8)), spin=[{"at": 0, "v": 0.5}], temp=[{"at": 0, "v": 30}],
   paul=PA(at=T(k, 0), expr=[(T(k, 2), "malin")], x=1700, s=1.0, flip=True, bulle=[(T(k, 2), "le moteur ?", None)]))
@@ -351,7 +351,7 @@ P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("lave_linge", "30°", 1), ("la
 k = "c5p2s3"
 P(k, "machine", cam(k, (720, 740, 1.4), (720, 700, 1.25)), spin=[{"at": 0, "v": 0.5}], water_at=T(k, 0), temp=[{"at": 0, "v": 20}, {"at": T(k, 1), "v": 60, "dur": 2}])
 k = "c5p3s1"
-P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais coûte cher", "icon": "horloge", "at": T(k, 0)}, {"n": 2, "text": "Ce qui coûte, c'est la chaleur", "icon": "lave_linge", "at": T(k, 0, 0.3), "blur": True, "unblur_at": T(k, 3)}])
+P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais", "icon": "horloge", "at": T(k, 0)}, {"n": 2, "text": "Ce qui coûte, c'est la chaleur", "icon": "lave_linge", "at": T(k, 0, 0.3), "blur": True, "unblur_at": T(k, 3)}])
 k = "c5p3s2"
 P(k, "machine", cam(k, (1100, 560, 1.0), (1000, 560, 1.06)), spin=[{"at": 0, "v": 0.8}], temp=[{"at": 0, "v": 60}], bars_at=T(k, 0), bars2_at=T(k, 2))
 k = "c5p3s3"
@@ -389,7 +389,7 @@ k = "c6p2s2"
 P(k, "classement", cam(k, Z, PUSH(960, 540, 1.03)), items=[{"icon": "frigo", "label": "frigo combiné", "euros": 65, "at": T(k, 0)}, {"icon": "congelateur", "label": "congélateur", "euros": 59, "at": T(k, 1)},
   {"icon": "four", "label": "four", "euros": 27, "at": T(k, 0, 0.4)}], max=70)
 k = "c6p2s3"
-P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais coûte cher", "icon": "frigo", "at": T(k, 1)}], paul=PA(at=T(k, 0), expr=[(T(k, 0), "malin")], x=1720, s=0.9, flip=True))
+P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais", "icon": "frigo", "at": T(k, 1)}], paul=PA(at=T(k, 0), expr=[(T(k, 0), "malin")], x=1720, s=0.9, flip=True))
 k = "c6p2s4"
 P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("lune_soleil", "ni le jour, ni la nuit", 0), ("valise", "ni en vacances", 2), ("frigo", None, 2, {"at": T(k, 2, 0.5)})))
 k = "c6p3s1"
@@ -445,7 +445,7 @@ P(k, "hiver", cam(k, Z, PUSH(960, 540, 1.04)), temp=[{"at": 0, "v": 20}], fuite_
 k = "c7p2s4"
 P(k, "hiver", cam(k, Z, PUSH(960, 540, 1.04)), temp=[{"at": 0, "v": 20}, {"at": T(k, 0), "v": 19, "dur": 1}, {"at": T(k, 1), "v": 15, "dur": 1.5}, {"at": T(k, 3), "v": 19, "dur": 1}], fuite_at=0)
 k = "c7p2s5"
-P(k, "hiver", cam(k, (800, 560, 1.4), (800, 600, 1.2)), temp=[{"at": 0, "v": 19}], fuite_at=0, humide_at=T(k, 2), courant_at=T(k, 3),
+P(k, "hiver", cam(k, (760, 560, 1.4), (760, 600, 1.2)), temp=[{"at": 0, "v": 19}], fuite_at=0, humide_at=T(k, 2), courant_at=T(k, 3),
   paul=PA(at=T(k, 0), expr=[(T(k, 0), "inquiet")], x=170, s=1.0))
 k = "c7p2s6"
 P(k, "hiver", cam(k, Z, PUSH(960, 540, 1.04)), temp=[{"at": 0, "v": 19}, {"at": T(k, 1), "v": 23, "dur": 1.2}], fuite_at=0, humide_at=0, courant_at=0, coins_at=T(k, 3))
@@ -469,7 +469,7 @@ P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("porte", "un placard", 0), ("l
 k = "c8p1s4"
 P(k, "appart", cam(k, (1525, 670, 2.4), (1525, 660, 2.2)), night=0.6, placard_open_at=T(k, 0, 0.3), heat=[{"id": "ballon", "at": T(k, 2)}])
 k = "c8p1s5"
-P(k, "classement", cam(k, (960, 260, 1.4), (960, 520, 1.0), d=END(k) - T(k, 0) + 1.0), **rang(["four", "box", "lave_vaisselle", "tele", "plaques", "seche_linge", "frigo"], 0, max_=250, reveal_at=T(k, 0, 0.3)))
+P(k, "classement", cam(k, (960, 510, 1.06), (960, 520, 1.0), d=END(k) - T(k, 0) + 1.0), **rang(["four", "box", "lave_vaisselle", "tele", "plaques", "seche_linge", "frigo"], 0, max_=250, reveal_at=T(k, 0, 0.3)))
 k = "c8p2s1"
 P(k, "balance", cam(k, Z, PUSH(960, 560, 1.04)), left=[{"icon": "ballon", "at": T(k, 0)}], right=[{"icon": "pieces", "at": T(k, 2, -0.3 + 0.15 * j)} for j in range(6)],
   tilt=[{"at": 0, "v": -0.6}, {"at": T(k, 2), "v": 0.1, "dur": 1.5}], right_label={"text": "≈ 250 € / an", "at": T(k, 2, 1.2)})
@@ -480,7 +480,7 @@ P(k, "balance", cam(k, (960, 560, 1.0), (960, 540, 1.04), d=END(k) - T(k, 0)),
   tilt=[{"at": 0, "v": 0}, {"at": T(k, 3), "v": -0.6, "dur": 2}, {"at": T(k, 10), "v": 0.3, "dur": 1.2}],
   left_label={"text": "≈ 240 €", "at": T(k, 8)}, right_label={"text": "≈ 250 €", "at": T(k, 10)})
 k = "c8p2s3"
-P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais coûte cher", "icon": "horloge", "at": T(k, 0)}, {"n": 2, "text": "Ce qui coûte, c'est la chaleur", "icon": "ballon", "at": T(k, 0, 0.3)}])
+P(k, "regle", cam(k, Z, PUSH()), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais", "icon": "horloge", "at": T(k, 0)}, {"n": 2, "text": "Ce qui coûte, c'est la chaleur", "icon": "ballon", "at": T(k, 0, 0.3)}])
 k = "c8p2s4"
 P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("douche", "chaque douche", 0), ("assiette", "chaque vaisselle", 1), ("mitigeur", "chaque lavage de mains", 2)))
 k = "c8p2s5"
@@ -498,7 +498,7 @@ P(k, "reaction", cam(k, Z, PUSH()), mot="gratuit", mot_at=T(k, 3), paul=PA(at=T(
 k = "c8p3s5"
 P(k, "mitigeur", cam(k, (700, 450, 1.3), (960, 600, 1.0), d=END(k) - T(k, 0)), pos=[{"at": 0, "v": 0}], open_at=T(k, 2), verre_at=T(k, 4))
 k = "c8p3s6"
-P(k, "mitigeur", cam(k, (1100, 800, 1.2), (1300, 700, 1.1), d=END(k) - T(k, 0)), pos=[{"at": 0, "v": 0}], open_at=0, refroidit_at=T(k, 0), cold_in_at=T(k, 2), verre_at=0)
+P(k, "mitigeur", cam(k, (1050, 600, 1.1), (1200, 600, 1.0), d=END(k) - T(k, 0)), pos=[{"at": 0, "v": 0}], open_at=0, refroidit_at=T(k, 0), cold_in_at=T(k, 2), verre_at=0)
 k = "c8p3s7"
 P(k, "mitigeur", cam(k, (700, 400, 1.4), (700, 420, 1.5)), pos=[{"at": 0, "v": 0}, {"at": T(k, 1, 0.3), "v": 1, "dur": 0.6}], hand_at=T(k, 1))
 k = "c8p3s8"
@@ -560,6 +560,12 @@ for cid, plans in CH.items():
             for kk in pl.get("cam", []):
                 kk["s"] = round(min(kk.get("s", 1), 1.05), 3)
                 kk["x"] = 960 + max(-30, min(30, kk.get("x", 960) - 960))
+                kk["y"] = 540 + max(-20, min(20, kk.get("y", 540) - 540))
+        # graphes plein cadre (classement, balance, courbe, écran) : texte jusqu'aux bords, caméra ≤ 1,08 et presque centrée
+        if pl["scene"] in ("classement", "balance", "courbe", "ecran"):
+            for kk in pl.get("cam", []):
+                kk["s"] = round(min(kk.get("s", 1), 1.08), 3)
+                kk["x"] = 960 + max(-60, min(60, kk.get("x", 960) - 960))
                 kk["y"] = 540 + max(-20, min(20, kk.get("y", 540) - 540))
     out = {"note": "généré par decoupage.py (ne pas éditer à la main)", "day": False, "nouveaute": NOUV[cid],
            "options": {"overlays": []}, "plans": plans,
