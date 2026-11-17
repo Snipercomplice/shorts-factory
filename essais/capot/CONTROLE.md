@@ -1,8 +1,20 @@
-# Contrôle · « Capot qui fume » (en_ep68_hoodfire), v3, 17/11/2026
+# Contrôle · « Capot qui fume » (en_ep68_hoodfire), v4, 17/11/2026
 
 Reel 1 du test d'ouverture, bras **N** (enjeu sans faute prêtée ; tirage `editorial/test_ouverture.md`).
-Export contrôlé : **v3** `/mnt/project-files/videos/capot/v3/Capot_Instagram.mp4` (26,7 s, 30 i/s, 1080×1920) ; planches
-dans `v3/controle/` (1 i/s, séquence 10 i/s du capot qui saute, carte du son).
+Export contrôlé : **v4** `/mnt/project-files/videos/capot/v4/Capot_Instagram.mp4` (26,7 s, 30 i/s, 1080×1920) ; planches
+dans `v4/controle/` (1 i/s, carte du son, `contraste_pic.json`) et `v3/controle/` (séquence 10 i/s du capot qui saute).
+
+## v4 : les trois traits des Reels qui ont percé (h 17/11 22:05)
+- **Nuit éclairée par l'objet** : oui. Ouverture de nuit, la lumière vient du feu sous le capot (et des phares) ; le halo du
+  lampadaire est réduit à un souffle (0,04).
+- **Coupe de l'intérieur de l'objet vers 7-14 s** : oui, 7,4-13,3 s. La coupe du compartiment moteur occupe tout le cadre
+  (capot, moteur, feu dessous, main devant) ; la poêle n'est plus qu'un médaillon le temps de « like a lid on a pan fire ».
+- **Aucune tête de raton ni décor de jour avant 3 s** : oui (aucun raton dans le film).
+- **Contraste du pic** (`tools/contraste_pic.py`, flamme à 11,89 s) : la flamme jaillit vers la caméra et l'éclair remplit le
+  plan ; luminance ×6,49 sur la médiane (repère ≥ ×1,4), mouvement ×63,9 (repère ≥ ×15), son +2,6 dB : 0 À REVOIR.
+  En v3, au même instant : luminance ×1,27 et mouvement ×2,8 (la flamme restait dans un petit panneau).
+- Lecture à l'aveugle v4 : histoire comprise en entier (« a flash fire aimed right at you »), lisibilité 8/10, même reproche
+  (petit texte de la page).
 
 Historique : v1 (29,4 s, phrase d'envoi) ; v2 (27,0 s, sans phrase d'envoi) ; h 17/11 17:01-17:02 : « l'image d'entrée ne
 donne pas envie de rester, la main inanimée non plus », « la voix c'est devenu un homme », « The car? replaceable. You? not.
