@@ -5,6 +5,8 @@ Usage :
   python3 tools/voix_gemini.py episodes/<id>             # → episodes/<id>/voix.mp3 (montage YouTube)
   python3 tools/voix_gemini.py episodes/<id> --tiktok    # → episodes/<id>/voix_tiktok.mp3 (lignes TikTok insérées)
   python3 tools/voix_gemini.py --long episodes_fr/<id>   # vidéo longue FR : voix Algieba par paragraphe (tools/voix_long.py)
+Dialogue à deux voix (17/11, Reel « ce que papa dit ») : dans script.json, "speakers": {"Narrator": "Kore", "Dad": "Algenib"}
+et "speaker" sur chaque ligne ; "voice_style": "dialogue" ; une seule requête multiSpeakerVoiceConfig (même API, même licence).
 
 La clé n'est jamais dans le code : depuis le cloud, le proxy injecte l'en-tête x-goog-api-key.
 Ailleurs, définir GEMINI_API_KEY. Pas de graine : chaque appel varie un peu, ne relancer que si la prise
@@ -46,6 +48,18 @@ Late evening in a quiet garden. Sharing a small secret of nature with one viewer
 Style: intimate, warm, quietly amazed, a hint of a smile. Let the question land with real curiosity. Never a sales voice, never childish, never dramatic.
 Pace: natural and flowing, like a good short-video narrator: never slow, never rushed, only brief breaths between sentences, a short pause after the question.
 #### TRANSCRIPT
+""",
+# « dialogue » (17/11, Reel « ce que papa dit ») : narratrice Kore + papa (voix d'homme) ; humour pince-sans-rire
+            "dialogue": """# AUDIO PROFILE
+Two voices for a funny animated car Short.
+Narrator: a warm, witty American female storyteller with dry humor and a slight smile, brisk and expressive.
+Dad: a gravelly American dad in the passenger seat, deadpan, unimpressed and completely sure of himself, saying each
+line flat and slow, like he has said it a thousand times.
+## DIRECTOR'S NOTES
+Sharp comedic timing, short natural pauses between speakers. The narrator confirms each dad line like a fact-checker
+who is slightly annoyed that he is right. "Annoying? Yes." playful, tiny pause, "Wrong? Never." Dad says "Told you."
+quietly and smug. Never robotic, never a sales voice. Read only the transcript, word for word, nothing added.
+#### TRANSCRIPT
 """}
 
 
@@ -60,7 +74,7 @@ def lignes(script, tiktok):
             ajouts.setdefault(k.removeprefix("lines_tiktok_apres_"), []).extend(v)
     out = []
     for l in script["lines"]:
-        out.append(l["text"])
+        out.append(f'{l["speaker"]}: {l["text"]}' if script.get("speakers") else l["text"])
         if tiktok:
             out += ajouts.get(l["key"], [])
     return out
@@ -80,9 +94,12 @@ def main():
             f'The ONE sentence the listener must remember is: "{script["ligne_cle"]}". Take a clear half-second breath '
             "right before it, then say it a little slower and lower, every word distinct, like a verdict. Do not stress "
             "the end of every other sentence: keep them light, so this one stands out.\n#### TRANSCRIPT"))
+    speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}
+    if script.get("speakers"):
+        speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+            {"speaker": n, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for n, v in script["speakers"].items()]}}
     body = {"contents": [{"parts": [{"text": profil + "\n".join(lignes(script, tiktok))}]}],
-            "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech}}
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
         data=json.dumps(body).encode(),

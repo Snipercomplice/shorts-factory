@@ -32,13 +32,10 @@ def chercher(mot):
             t = get(url).decode("utf-8", "ignore")
         except Exception:
             continue
-        # chaque carte : l'aperçu (…/sfx/<id>/<id>-preview.mp3) vient AVANT son titre
-        found = []
-        for bloc in t.split("data-audio-player-preview-url-value=")[1:]:
-            i = re.match(r'"[^"]*/sfx/(\d+)/', bloc)
-            n = re.search(r'item-grid-card__title">\s*([^<]+)<', bloc)
-            if i and n:
-                found.append((int(i.group(1)), html.unescape(n.group(1).strip())))
+        # 17/11 : le titre n'est plus dans le bloc qui suit l'aperçu ; ids d'aperçu et titres de carte se suivent dans le même ordre
+        ids = re.findall(r'/sfx/(\d+)/\1-preview', t)
+        tit = [html.unescape(x) for x in re.findall(r'item-grid-card__title">\s*([^<]+?)\s*<', t)]
+        found = list(zip(map(int, ids), tit)) if len(ids) == len(tit) else []
         if found:
             return found
     return []
