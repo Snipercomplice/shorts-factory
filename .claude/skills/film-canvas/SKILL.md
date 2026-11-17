@@ -16,12 +16,12 @@ sa réalisation ; les erreurs de scénario, de cadrage et de style se découvrai
 sa vision complète, en léger, avant de rendre. Claude y tient à la fois le rôle de réalisateur, de storyboarder, de
 directeur artistique et d'animateur ; le moteur est au service du film.
 
-**Entrée attendue** : le pitch accepté par h en phase 0 (skill `cerveau-editorial`, règlement `editorial/reglement.md`). Sujet, angle et ouverture viennent de là, pas d'un sujet donné
+**Entrée attendue** : le pitch accepté par h en phase 0 (skill `cerveau-editorial`, recette `editorial/recette.md`). Sujet, angle et ouverture viennent de là, pas d'un sujet donné
 puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le meilleur angle.
 
 | Phase | Livrable | Qui décide |
 |---|---|---|
-| 0. Éditorial | **pitch de 10 lignes** (`editorial/reglement.md`, règle 12 ; `editorial/selection/`) | h l'accepte ou le tue, avant tout dessin |
+| 0. Éditorial | **pitch de 8 lignes** (`editorial/recette.md` § 5 ; `editorial/selection/`) | h l'accepte ou le tue, avant tout dessin |
 | 1. Préproduction | un **dossier unique** + un **animatic léger** | Claude |
 | 2. Validation | pas de GO intermédiaire : le pitch a été accepté ; h évalue le film terminé | h |
 | 3. Production | scènes séparées, rendu final | Claude, dans le cadre verrouillé |
@@ -228,9 +228,10 @@ vérifié** (pourquoi). Pas de note sur 10.
    10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
    temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
 
-9. **Accents du règlement (h 16/11)** : à quelle seconde la voix parle au spectateur (« your ») ; combien de maillons
-   question → réponse (≥ 3) ; quel « c'est pour ça que… » vécu, avec sa source ; quel chiffre s'anime (compteur, jauge,
-   courbe). Un accent absent est écrit comme tel, avec la raison.
+9. **Recette (h 17/11, `editorial/recette.md`)** : durée 27-29 s et 65-80 mots ; à quelle seconde tombe chacun des six
+   temps (situation au « you » + objet + vrai son à 0,0 s ; « …right? » ; « But » + danger montré ; autorité ; « Dad's
+   trick » + résultat visible ; envoi + carton ≤ 5 mots) ; aucun interdit du § 3 (accroche débat, métaphore ou question
+   finale, couches empilées, carton GUIDE). Un écart est écrit comme tel, avec la raison. Remplace les accents A1-A9.
 
 Se juger comme h : une réussite technique n'est pas une réussite artistique ; dire les limites.
 

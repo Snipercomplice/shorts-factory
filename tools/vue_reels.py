@@ -6,7 +6,7 @@
 
 Sources, toutes sur main : mesures/stats_reels.csv (dernier relevé Instagram de chaque Reel, poussé par stats.yml),
 episodes/*/statut.json (heure IG réelle, vidéo), editorial/en_vigueur.json (règles résumées, à tenir à jour avec
-editorial/reglement.md), editorial/experiences/INDEX.md et episodes/CATALOGUE.md (noms courts).
+editorial/recette.md), editorial/experiences/INDEX.md et episodes/CATALOGUE.md (noms courts).
 % vu = durée moyenne regardée / durée de la vidéo (ffprobe sur le fichier de statut.json, gardé dans
 mesures/durees_reels.csv ; « — » si la vidéo n'est pas sur cette machine). Partages ‰ = partages / comptes touchés.
 Gel n/10 = Reels publiés sur IG après le début du gel, sauf ceux dont statut.json dit « hors gel ».

@@ -1,0 +1,131 @@
+# La recette des Reels (en vigueur depuis le 17/11/2026 01:32, « ok recette » de h)
+
+Une seule page. Elle **remplace toutes les règles d'écriture** empilées jusqu'au 16/11 (règlement en 14 règles, accents
+A1-A9, structures S1-S10, accroche « trigger », carton GUIDE en fin) : archivées dans
+`archive/reglement_2026-11-16.md`. Tirée image par image de nos trois Reels qui ont percé (pince 154 k vues, garage 85 k,
+clé morte 36 k) et confrontée à nos 20 autres Reels et à des Shorts voiture à plus d'un million de vues (§ 4).
+Le détail des chiffres est en annexe : on peut s'arrêter à la fin du § 3.
+
+## 1. Le sujet (c'est lui qui décide le plus)
+Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui sépare les trois des quatre autres : **l'enjeu**.
+- **Un geste que le spectateur fait de ses mains**, ou un problème qu'il peut avoir, de préférence **cette saison** (froid,
+  batterie, givre, neige).
+- Son habitude lui coûte **cher, tout de suite** : son corps (explosion, CO), une panne sur place (dépanneuse), des centaines de dollars.
+- **Un seul geste contre-intuitif** règle le problème. Ni débat, ni mise en garde sans solution, ni curiosité sans enjeu.
+- Une source primaire le dit (manuel du constructeur, CDC, NHTSA). Pas de doublon d'un Reel publié.
+
+## 2. Le film : six temps, 27-29 s, 65-80 mots
+| Temps | Voix (Kore « conteur ») | Image et son |
+|---|---|---|
+| 0-4 s | **Le spectateur dans la situation, au « you »**, sans la réponse : « Ever jump-started a car? Think about where your last clamp went. » / « Your key fob just died, and the car won't start? » | L'objet du geste en gros plan, **sous la main, le problème déjà en cours** (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **Un vrai son à 0,0 s** (claquement + étincelle, clic + bip d'erreur). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). |
+| 4-10 s | **La croyance, dite à voix haute** : « …right? » | Même lieu, la caméra recule ; la croyance est jouée à l'image (la pince se pose sur la borne −, « ✓? »). |
+| 10-17 s | **« But » + le danger caché** | On entre dans l'objet (coupe de la batterie, de la clé, du garage) : on voit le gaz, la puce, le CO. Étiquette de 1-2 mots sur ce que l'image montre. |
+| 17-21 s | **Une autorité en une ligne** : « Car manuals warn… », « The CDC says never… » | Page surlignée, puis un visage inquiet : l'enjeu au plus haut. |
+| 21-26 s | **« Dad's trick: » + UN geste** | Papa fait le geste et **le résultat se voit tout de suite** (le moteur part, la voiture sort). |
+| 26-29 s | **« Now send this to someone who… »** (quelqu'un de précis : « with jumper cables ») | Carton centré de ≤ 5 mots qui répète le geste (« LAST CLAMP: BARE METAL. »). |
+
+Fixe d'un Reel à l'autre : univers de la pince (`tools/univers_canvas.js`), raton et papa, un seul lieu, 5-6 plans,
+sous-titres en bas, sons réels Mixkit quand ils racontent, Vastness ≈ −20 dB sous la voix. **Couleurs (h 17/11 01:18) :
+l'orange ne reste que sur le mot clé des sous-titres ; le fond reste sombre ; objets et personnages plus colorés,
+visuel plus vivant** (même univers, pas de nouvelle palette).
+
+## 3. Ce qu'on ne fait plus (ajouté le 16/11, présent dans aucun de nos succès)
+- Ouvrir par une question débat « Should you…? », « Do you…? », « Could you…? ».
+- Finir par une métaphore (« It's seasoned », « golden retriever », « pillow ») ou par « Be honest: do you…? ».
+- Empiler les couches : statistique + amende + « that's why » + relances + structure du catalogue.
+- Dépasser 80 mots ou 30 s ; ajouter un carton GUIDE dans la vidéo (la légende peut porter « comment GUIDE »).
+
+**Comment on saura.** Une seule variable : le sujet. Cinq Reels, un par jour au plus. On juge **à H+24, jamais avant** : à
+H+3 la clé morte avait 2,3 k vues, autant que nos flops, et 15,7 k à H+24. Verdict au H+24 du 5e : au moins 2 sur 5
+au-dessus de 10 k, on garde ; aucun, on revoit le sujet, puis la forme. Ce test est faible (à notre taux de base, 2 sur 5
+arrive par hasard environ 4 fois sur 10, 0 sur 5 environ 2 fois sur 10) : c'est un pari sur ce qui a déjà marché, pas
+une preuve.
+
+Gardé tel quel (règles hors écriture) : pitch accepté par h avant tout dessin (§ 5), pronostic de h avant publication,
+sources primaires, droits, feu vert écrit de h, un Reel par jour proposé (trois au plus).
+
+---
+
+## 4. Les débuts qui donnent envie de partager : ce que disent les Shorts voiture à plus d'un million
+Relevé de 28 Shorts YouTube (22 au-dessus d'un million, 6 contre-exemples des mêmes chaînes) :
+`../recherche/ouvertures_shorts_1M_2026-11-17.md`. Règle fixée avant de lire : n'entre ici que ce qui revient chez eux ET
+dans nos trois succès. (Le relevé du 16/11 avait pris chez eux la question débat et la chute drôle, absentes de nos succès,
+et donné A7-A9.)
+- **Ne fait pas la différence** (fait) : la forme de la première phrase (question oui/non 2 sur 22 au-dessus, 1 sur 6
+  dessous), la chute drôle (7 sur 22 au-dessus, 3 sur 6 dessous), le texte écrit à 0 s. Aucun des 420 commentaires lus ne
+  tague quelqu'un ni ne dit « je l'envoie ».
+- **Revient chez eux et chez nous** (observation) : le sujet est **un geste que le spectateur fait de ses mains** (EE : 4 sur 5
+  au-dessus d'un million, 0 sur 3 dessous) et **l'objet de ce geste est à l'image dès 0 s, sous la main** (main sur le levier
+  chez EE ; pince au-dessus de la borne, doigt sur START chez nous). ChrisFix a publié deux fois le même sujet : la version
+  qui montre la roue et les outils à 3 s et attaque la méthode à 7 s a 10 fois plus de vues que celle qui montre des pneus
+  neufs et commence à 35 s (mais elle a 3 ans de plus et dure 60 s contre 178).
+- **Donc, pour le début** : la main (du raton) sur l'objet du geste à 0,0 s, le problème déjà en cours, un vrai son ; la
+  voix met le spectateur dans la situation. C'est ce que faisait la pince ; c'est déjà le temps 0-4 s du § 2.
+- **Ce qui donne envie d'envoyer** (hypothèse) : les commentaires des vidéos utiles disent « je ne savais pas » et citent un
+  proche (« my dad showed me »). « Dad's trick » + « send this to someone who… » visent exactement ça.
+
+## 5. Gabarit du pitch (8 lignes, h l'accepte ou le tue)
+```
+Sujet : …                  Enjeu (corps / panne sur place / $) : …
+Le spectateur croit : « … » (la phrase du « …right? »)
+Le danger caché, montré : …
+0 s : objet + problème en cours + son réel ; question écrite ≤ 5 mots ou aucune
+Script (6 phrases, 65-80 mots) : …
+Dad's trick (UN geste) et ce qu'on voit après : …
+Send this to someone who… : …
+Sources primaires ; doublon vérifié : …
+```
+
+## 6. Annexe : d'où vient chaque ligne
+Données : `mesures/stats_reels.csv` (relevé 16/11 23:32Z), `mesures/accroche_ig.csv`, `mesures/retention/courbes_2026-11-16.json`,
+scripts `essais/*/voix/script*.json`, dossiers `essais/demarrage`, `essais/cle`, `essais/garage/v2`. Analyse des scripts
+reprise de `/mnt/project-files/analyses/2026-11-17_format_reels_perces.md` et de `recherche/motif_reels_percent_2026-11-16.md`.
+Niveaux : **fait** = lu dans les données ; **observation** = régularité sur peu de cas ; **hypothèse** = à tester.
+
+**Vues Instagram au même âge (fait).**
+| Reel | Script | H+3 | H+12 | H+24 | Dernier relevé | % regardé |
+|---|---|---|---|---|---|---|
+| Pince (ép. 44) | 6 phrases, 68 mots, Dad's trick | 19 528 | 79 227 | 145 675 | 154 115 (H+50) | 78 % |
+| Garage (ép. 46) | 5 phrases, 66 mots, Dad's trick | — | 9 164 | 65 808 | 84 523 (H+34) | 58 % |
+| Clé morte (ép. 41) | 6 phrases, 70 mots, Dad's rule | 2 313 | 4 122 | 15 662 | 36 343 (H+55) | 50 % |
+| Pédale dure (ép. 53) | 6 phrases, 83 mots, geste | — | 6 636 | 13 523 | (H+22) | 62 % |
+| Pare-brise (ép. 49) | 7 phrases, 85 mots, envoi | — | 9 705 | 11 063 | (H+27) | 57 % |
+| Essuie-glaces (ép. 54) | 7 phrases, 63 mots | 7 295 | 9 152 | — | (H+12) | 57 % |
+| Statique pompe (ép. 55) | 8 phrases, 87 mots | 3 500 | 4 345 | — | (H+11) | 53 % |
+| File voisine (ép. 56) | 10 phrases, 112 mots | 2 074 | — | — | 2 210 (H+8) | 48 % |
+| Lavage (ép. 57, A7-A9) | 10 phrases, 86 mots | 2 026 | — | — | 2 454 (H+6) | 42 % |
+| Neige sur le toit (ép. 58, A7-A9) | 11 phrases, 98 mots | (1 761 à H+3,6) | — | — | | 58 % |
+| Clés à la porte (ép. 59, A7-A9) | 9 phrases, 97 mots | (1 819 à H+1,7) | — | — | | 48 % |
+
+- **Fait** : à H+3, seule la pince se distinguait. La clé morte avait 2,3 k vues, comme les Reels du 16/11 au soir ; elle a
+  décollé entre H+12 et H+24 (2e vague). Les Reels du 16/11 au soir ne sont donc **pas encore jugeables** ; on les relit à H+24.
+- **Fait** : les trois succès ont 5-6 phrases et 66-70 mots, ouvrent sur la situation du spectateur, finissent sur « Dad's
+  trick / rule » + un geste + la phrase d'envoi. Les Reels A7-A9 ont 9-11 phrases et 86-98 mots, ouvrent sur une question
+  débat et finissent sur une métaphore et une question.
+- **Fait** : les quatre autres Reels « Dad's trick » publiés ont fait 1,9-4,2 k (essence, descente, volant, portière). Le
+  format ne suffit pas ; ce qui les sépare des trois succès est l'enjeu (voyant moteur, freins en descente régionale, volant
+  bloqué, joint de portière contre explosion, CO, dépanneuse). **Observation** (n = 7) ; d'où le § 1.
+- **Fait** : la pédale dure (situation rare) a passé 10 k à H+22. La prédiction du 16/11 « pédale < 10 k à H+72 » est
+  démentie : le critère « situation de ce mois-ci » s'affaiblit, l'enjeu (freins) reste. La recette dit « de saison » comme
+  préférence, pas comme filtre.
+- **Ne sépare pas** (fait) : le balayage à 3 s (pince 22 %, garage 28 %, clé morte 34 % ; neige sur le toit 24 %, lavage
+  35 %) ; la perte 3-12 s (pince 15 points, clé morte 20, garage 25 ; essuie-glaces 15) ; le % regardé seul.
+- **Image et son des trois succès** (fait, dossiers de production) : 0 s = l'objet et le problème déjà en cours, avec un son
+  réel à 0,0 s (claquement de pince + étincelle ; clics sur START + « KEY NOT DETECTED » ; porte qui monte, pot qui fume) ;
+  un lieu ; 5-6 plans ; raton inquiet puis papa qui fait le geste ; résultat visible (le moteur part, la voiture sort) ;
+  carton centré qui répète le geste. Vastness en fond, sons Mixkit.
+- **Limite** : trois succès, tous publiés du 14 au 15/11 ; un effet de période (audition de l'algorithme sur un compte neuf)
+  n'est pas exclu. Confiance que la recette remonte le taux de Reels > 10 k : ≈ 55 %. Ce qui la ferait baisser : 0 sur 5
+  au-dessus de 10 k à H+24 sur des sujets à fort enjeu.
+
+**Contradictions résolues par cette page.**
+| Contradiction (règles du 16/11) | Résolution |
+|---|---|
+| « Gel : 1 variable, rien ne change avant H+72 » contre A1-A6, A7-A9, S1/S2, accroche trigger, carton GUIDE ajoutés le même jour | une seule page ; une règle nouvelle remplace une ligne ou n'entre pas ; une variable : le sujet |
+| « Style pince = base fixe » contre A7-A9 qui changent ouverture et fin de la pince | la base fixe est écrite (§ 2) : ouverture et fin de la pince comprises |
+| « Phrase d'envoi facultative » puis remplacée par A9 « Be honest » | l'envoi revient, il est dans les trois succès |
+| « Objet en main + fonction cachée démenti » contre la clé morte, succès de ce type | le critère n'est plus le type d'objet mais l'enjeu (§ 1) |
+| « Lisible sans voix » (direction artistique) contre des Reels portés par la voix (appui-tête 5/10 muet) | le temps 0-4 s montre le problème en cours avec un son réel ; la question écrite de ≤ 5 mots est permise |
+| Rythme « 3 Reels/jour au plus » contre 8 publiés le 16/11 | 1 par jour proposé pendant le test (5 Reels), 3 au plus |
+| Bilans lus à H+3 et Reels jugés ratés à H+2-6 | verdict à H+24 au plus tôt |
+| Carton GUIDE en fin contre phrase d'envoi | pas de carton GUIDE dans la vidéo ; la légende peut garder la ligne |
