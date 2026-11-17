@@ -1,4 +1,4 @@
-# La recette des Reels (en vigueur depuis le 17/11/2026 01:32, « ok recette » de h ; R1-R5 « pour adultes » le 17/11 11:19 ; envoi sans consigne le 17/11 16:30)
+# La recette des Reels (en vigueur depuis le 17/11/2026 01:32, « ok recette » de h ; R1-R5 « pour adultes » le 17/11 11:19 ; envoi sans consigne le 17/11 16:30 ; croyance en « je » le 17/11 17:29)
 
 > **Un adulte doit être pris pour un adulte** (h 17/11 11:20) : ton, formulation, visuel. R1-R5 en sont l'application.
 
@@ -24,7 +24,7 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
 | Temps | Voix (Kore « conteur ») | Image et son |
 |---|---|---|
 | 0-4 s | **R1-R2 : une énigme ou un gain, jamais une faute.** Ce qu'il ne sait pas (« Ever jump-started a car? Think about where your last clamp went. ») ou ce qu'il va gagner (« Your key fob just died? Don't call a tow truck yet. »). Interdits : lui prêter un geste bête (« your hand goes for the cap »), un ordre (« Fix it now »), un quiz scolaire, le prix ou la réponse avant 10 s. | L'objet du geste en gros plan, **sous la main, le problème déjà en cours** (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **L'ambiance dès 0,0 s, et un son net si 0 s est un moment clé** (claquement + étincelle de la pince). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). **Rien à l'image ne donne la réponse** (pas d'étiquette NEVER OPEN sur le bouchon, pas de seul voyant rouge parmi des jaunes). |
-| 4-10 s | **R3 : la croyance, dite comme ce que fait la plupart des gens** (« Most people clip it on the dead battery. ») ; « …right? » au plus un Reel sur trois | Même lieu, la caméra recule ; la croyance est jouée à l'image (la pince se pose sur la borne −, « ✓? »). |
+| 4-10 s | **R3 : la croyance, avouée par la narratrice en « je »** (h 17/11 17:29, touche perso ; remplace « most people… ») : « I slept like that on every road trip for years. » Elle a fait l'erreur, le spectateur se reconnaît sans qu'on la lui prête. La narratrice est un personnage ; une vraie anecdote de h passe avant | Même lieu, la caméra recule ; la croyance est jouée à l'image (la pince se pose sur la borne −, « ✓? »). |
 | 10-17 s | **« But » + le danger caché** | On entre dans l'objet (coupe de la batterie, de la clé, du garage) : on voit le gaz, la puce, le CO. Étiquette de 1-2 mots sur ce que l'image montre. |
 | 17-21 s | **Une autorité en une ligne** : « Car manuals warn… », « The CDC says never… » | Page surlignée, puis un visage inquiet : l'enjeu au plus haut. |
 | 21-26 s | **R4 : le geste, dit par le narrateur comme un mécanicien** (« Clip it on bare metal. ») | Une main gantée fait le geste et **le résultat se voit tout de suite** (le moteur part, la voiture sort). Papa : apparition ponctuelle, au plus un Reel sur trois, quelques secondes, jamais le sujet ni l'accroche. |
@@ -86,7 +86,7 @@ et donné A7-A9.)
 ## 5. Gabarit du pitch (8 lignes, h l'accepte ou le tue)
 ```
 Sujet : …                  Enjeu (corps / panne sur place / $) : …
-Le spectateur croit : « … » (pourquoi un adulte expérimenté se tromperait : R1)
+Le spectateur croit : « … » (pourquoi un adulte expérimenté se tromperait : R1) ; la narratrice l'avoue en « je » (R3)
 Le danger caché, montré : …
 Bras du test d'ouverture : É (énigme) ou N (enjeu sans faute), tiré au sort par paire
 0 s : objet + problème en cours + son réel ; question écrite ≤ 5 mots ou aucune

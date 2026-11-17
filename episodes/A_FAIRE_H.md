@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Reels « siège couché » et « galette » (Reels 2 et 3 du test, `videos/siege/v1/`, `videos/galette/v1/`) : regarder, écouter, écrire « publie » + ton pronostic + le créneau de chacun (≤ 2 Reels/jour pendant le test) (fil « Pitcher le prochain Reel du test »)
 - Reel « capot qui fume » (Reel 1 du test, publié 18/11 13:00) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant 13:00, avant de voir les chiffres (fil « Produire le Reel capot qui fume »)
 - Mini-guide « comment GUIDE » (en service) : depuis un compte perso, commenter GUIDE sous un Reel, attendre le message privé (jusqu'à un passage de la tournée du Mac), répondre GO ; dire si le lien du manuel arrive (fil « Lancer le mini-guide « commente GUIDE » »)
 - Reel « portière gelée » (2 k vues) : envoyer les 3 captures IG du Reel (résumé, « ce qui influe » avec le taux d'abandon, courbe de rétention), comme pour la pince, pour trancher le diagnostic (fil « Comprendre l'échec du Reel portière gelée »)

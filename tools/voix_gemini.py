@@ -39,6 +39,22 @@ key word at the end of each sentence. Warm, expressive, varied pitch, never flat
 Pace: lively, quick on the set-up, a touch slower on the reveal and the advice, short natural pauses between sentences.
 #### TRANSCRIPT
 """,
+# « confidence » (17/11, Reels siège couché et galette) : la narratrice parle en « je » à un ami et avoue une erreur
+# qu'elle faisait (touche perso, h 17/11 17:29). Voix de FEMME dite en toutes lettres : le profil « urgence » (vétéran
+# pompier, voix grave) a fait sonner Kore comme un homme sur le capot (h 17/11 17:01 « la voix c'est devenu un homme »).
+            "confidence": """# AUDIO PROFILE
+A young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch,
+telling a close friend something she learned the hard way. Keep her voice light and feminine throughout: never deep,
+never husky, never low, never whispered.
+## THE SCENE
+Daytime, chatting with one friend. Not a presenter, not an ad: a real person talking, slightly amused at herself.
+### DIRECTOR'S NOTES
+Style: conversational and intimate, like a voice note to a friend. The first sentence pulls the listener in with quiet
+intrigue. The "I" sentence is a small honest confession, with a hint of a self-aware smile. The sentence starting with
+"But" turns serious and plain, no drama. The last sentence is relaxed and friendly. Never a sales voice, never a lecture.
+Pace: natural speaking speed, small breaths between sentences, a short beat before "But".
+#### TRANSCRIPT
+""",
 # « nature » (12/11, Reel explicatif jasmin) : film d'animation poétique et botanique, la voix émerveille sans vendre
             "nature": """# AUDIO PROFILE
 A warm, gentle American narrator for a beautiful animated nature Short about a flower, close to a calm documentary storyteller.

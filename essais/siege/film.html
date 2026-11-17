@@ -1,0 +1,428 @@
+<!doctype html>
+<!-- Reel « le siège couché » (en_ep69_reclined), Reel 2 du test d'ouverture (bras É), pitch accepté par h le 17/11 17:29.
+     Sujet : dossier incliné en roulant, la ceinture ne tient plus ; au choc, les hanches glissent sous la sangle ventrale, qui
+     appuie sur le ventre (manuels Nissan Leaf 2023, Kia). Touche perso : la narratrice dit « je » et avoue (h 17/11 17:27-17:29).
+     Un lieu, un angle : l'habitacle en coupe, vu de profil depuis le côté conducteur, de nuit ; l'avant est à gauche.
+     L'acteur : un mannequin d'essai (matière réelle, ton adulte) qui porte un coussin de voyage (le passager qui dort).
+       A  0-5,4      le dossier tombe d'un coup (clac 0,22 s), le mannequin part avec ; la sangle d'épaule reste tendue dans le vide
+       B  5,4-10     plus près : la tête dodeline, l'horloge du tableau de bord à 2:14 ; cote « GAP » entre la sangle et l'épaule
+       C  10-15,4    large : phares en face, choc (trou de voix) ; puis vue « rayons X » du bassin : la sangle quitte l'os et
+                     monte sur le ventre, « ABDOMEN » en rouge sur « stomach »
+       D  15,4-19,5  page du manuel à la lampe (phrases exactes Nissan), surligneur sur « reclined »
+       E  19,5-fin   large : il dort couché ; sa main tire le levier, le dossier remonte (clic), la sangle se pose sur l'épaule ;
+                     sa tête se pose dans le coussin ; carton « NAP WITH / THE SEAT UP. »
+     Couleurs : nuit (#05070B → #0E1621), cuir anthracite, mannequin gris chaud, cibles jaune et noir, coussin lie-de-vin ;
+     rouge seulement pour le ventre ; orange au mot clé des sous-titres. Étiquettes techniques fines.
+     Voix : voix/voix_montee.wav (reperes.json) décalée de VD. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/siege/film.html sortie.mp4 --fps 30 --timeline essais/siege/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const RED = '#E8343A', ICE = '#DCE6F2', ICE_D = '#8FA0B5', LINE = 'rgba(220,230,242,0.85)';
+const DUM = '#B9B3A6', DUM_L = '#DAD5CA', DUM_D = '#7E786C', JOINT = '#2E3238', PIL = '#6E2A35', PIL_L = '#93424F';
+const LEATHER = '#1B1F25', LEATHER_L = '#2C323A', BELT = '#3A3F47', BELT_L = '#6C737D';
+const D2R = Math.PI / 180;
+// ------------------------------------------------------------------ temps (voix/reperes.json + VD)
+const VD = 0.78, V = x => x + VD;
+const T = {};
+T.drop = 0.10;                                                      // le dossier lâche (clac)
+T.B = V(4.98) - 0.12; T.gapTag = V(7.42); T.clock = V(6.4);
+T.C = V(9.48) - 0.08; T.flare = V(10.05); T.impact = V(10.62) + 0.12; T.X = V(11.39) - 0.12;
+T.under = [V(11.74), V(13.04)]; T.stomach = V(14.15);
+T.D = V(15.11) - 0.25; T.hl = [V(17.46), V(18.07) + 0.4];
+T.E = V(19.21) - 0.25; T.reach = V(20.5); T.pull = V(21.3); T.up = [T.pull + 0.06, T.pull + 0.62]; T.back = T.pull + 0.9;
+T.nod = V(22.1); T.carton = V(22.59) + 0.35; T.end = T.carton + 2.55;
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.X, T.D, T.E, T.end]; window.COUPES = [T.B, T.C, T.X, T.D, T.E];
+const SEGS = [
+  [0.0, 4.28, ["There's one way", 1.08, "to sit in a car", 1.87, "where your *seatbelt*", 2.98, "barely does its job."]],
+  [4.98, 8.86, ["I slept like that", 5.83, "on every road trip", 6.86, "for years,", 7.42, "with the seat", 8.11, "*all the way back.*"]],
+  [9.48, 10.62, ["But in a *crash,*"]],
+  [11.17, 14.49, ["your hips slide", 12.38, "*under the lap belt,*", 13.26, "right into", 13.98, "your *stomach.*"]],
+  [15.11, 18.66, ["Kia and Nissan", 15.75, "both say it", 16.40, "in the manual:", 17.46, "*don't ride reclined.*"]],
+  [19.21, 22.59, ["So nap", 19.99, "all you want.", 20.80, "Just bring", 21.53, "*the seat back up*", 22.27, "first."]]];
+const SUBS = []; for (const [a, b, parts] of SEGS) { const cuts = [a, ...parts.filter(p => typeof p === 'number'), b], txts = parts.filter(p => typeof p === 'string');
+  txts.forEach((p, i) => SUBS.push([cuts[i] + VD, cuts[i + 1] + VD + (i === txts.length - 1 ? 0.12 : -0.02), p])); }
+
+// ------------------------------------------------------------------ état du monde en fonction du temps
+const UP = 12, DOWN = 52;                                           // angle du dossier depuis la verticale (degrés)
+function spring(t, t0, d = 7, f = 16) { return t < t0 ? 0 : Math.exp(-(t - t0) * d) * Math.cos((t - t0) * f); }
+function seatAngle(t) {
+  if (t < T.drop) return UP;
+  if (t < T.up[0]) { const u = cl((t - T.drop) / 0.30); const fall = UP + (DOWN - UP) * (u * u);   // chute qui accélère
+    return t < T.drop + 0.30 ? fall : DOWN - 3.2 * spring(t, T.drop + 0.30, 6, 19); }        // butée, rebond amorti
+  const u = sm(T.up[0], T.up[1], t); return lerp(DOWN, UP, u) + (t > T.up[1] ? 1.6 * spring(t, T.up[1], 6, 17) : 0);
+}
+const slideK = t => (t >= T.impact && t < T.D) ? (t < T.X ? 0.5 * ss(T.impact, T.impact + 0.45, t) : 0.5 + 0.5 * sm(T.under[0], T.under[1], t)) : 0;   // sous-marinage : amorcé au choc, achevé dans la radio
+const bump = t => 2.2 * Math.sin(t * 7.3) * Math.sin(t * 1.1) + 1.4 * Math.sin(t * 13.7 + 1);  // petites secousses de route (px)
+function travel(t) { return t * 18; }
+
+// ------------------------------------------------------------------ géométrie (repère monde 1080 × 1920)
+const HG = [575, 1190];                     // charnière du dossier
+const BACK_L = 520, FLOOR = 1440;
+const DRING = [690, 760], BUCKLE = [598, 1168], LAP_A = [672, 1236], LEVER = [610, 1226];
+const dirOf = a => [Math.sin(a * D2R), -Math.cos(a * D2R)];          // le long du dossier, vers le haut
+const nrmOf = a => [-Math.cos(a * D2R), -Math.sin(a * D2R)];         // vers l'avant (et un peu vers le haut)
+const add = (p, v, k = 1) => [p[0] + v[0] * k, p[1] + v[1] * k];
+function ik(a, b, l1, l2, bendSign) {          // deux segments de longueurs l1, l2 entre a et b : renvoie le coude
+  const dx = b[0] - a[0], dy = b[1] - a[1]; let d = Math.hypot(dx, dy); d = Math.min(d, l1 + l2 - 0.01);
+  const ca = cl((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), base = Math.atan2(dy, dx), ang = base + bendSign * Math.acos(ca);
+  return [a[0] + Math.cos(ang) * l1, a[1] + Math.sin(ang) * l1]; }
+function pose(t) {
+  const th = seatAngle(t), sl = slideK(t);
+  const phi = th + 3 + 10 * sl;                                     // au choc le buste bascule encore en arrière
+  const H = [HG[0] - 52 - 112 * sl, HG[1] - 56 + 26 * sl];           // le bassin glisse vers l'avant et vers le bas
+  const d = dirOf(phi), n = nrmOf(phi);
+  const S = add(H, d, 285);
+  const nodK = t > T.nod ? ss(T.nod, T.nod + 1.0, t) : 0;
+  const sleepy = (t > T.B && t < T.C) || (t > T.E && t < T.reach) ? 1 : 0;
+  const headTilt = -24 * nodK + sleepy * 4 * Math.sin(t * 1.6) + (t > T.drop && t < T.drop + 1.2 ? 9 * spring(t, T.drop + 0.3, 5, 14) : 0)
+                   + (t > T.impact && t < T.X ? -18 * spring(t, T.impact, 5, 12) : 0);
+  const ha = phi + headTilt;
+  const neck = add(S, d, 34), hd = dirOf(ha), Hc = add(neck, hd, 70);
+  const F = [HG[0] - 290 - 30 * sl, FLOOR - 10];
+  const K = ik(H, F, 225, 238, 1);
+  // bras proche : main sur la cuisse, ou vers le levier
+  const rest = add(add(H, [-1, 0], 120), [0, -1], 18 + 0 * sl);
+  const reachK = (t > T.E ? ss(T.reach, T.pull - 0.05, t) * (1 - ss(T.back, T.back + 0.6, t)) : 0);
+  const lever = add(LEVER, [0, -1], 14 * (t > T.pull ? ss(T.pull, T.pull + 0.08, t) * (1 - ss(T.up[1], T.up[1] + 0.3, t)) : 0));
+  const W = [lerp(rest[0], lever[0] - 8, reachK), lerp(rest[1], lever[1] - 6, reachK)];
+  const sh = add(S, n, -10), E = ik(sh, W, 150, 145, 1);
+  return { th, phi, H, S, d, n, neck, Hc, ha, K, F, W, E, sh, sl, leverUp: lever[1] - LEVER[1] };
+}
+// point d'appui de la sangle d'épaule (haut de l'épaule) ; si elle est sous la droite anneau-boucle, la sangle flotte
+function shoulderTop(p) { return add(add(p.S, p.d, 30), p.n, 32); }
+const side = (a, b, q) => (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]);
+function beltWraps(p) { return side(DRING, BUCKLE, shoulderTop(p)) > 0; }
+
+// ------------------------------------------------------------------ aides de dessin
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.05) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(rnd(seed * 7 + i) * 1080, rnd(seed * 13 + i * 3.1) * 1920, 2, 2); } g.restore(); }
+function cap(a, b, r, fill) { g.save(); g.lineCap = 'round'; g.strokeStyle = fill; g.lineWidth = 2 * r; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.restore(); }
+function capShade(a, b, r, c0, c1) {           // segment arrondi avec dégradé transversal (volume)
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  g.save(); g.lineCap = 'round'; g.lineWidth = 2 * r; g.strokeStyle = lin(a[0] + nx * r, a[1] + ny * r, a[0] - nx * r, a[1] - ny * r, [[0, c1], [0.45, c0], [1, c1]]);
+  g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.restore(); }
+function tag(s, ax, ay, lx, ly, a, col = LINE, size = 34) {
+  if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2.5;
+  g.beginPath(); g.arc(ax, ay, 7, 0, TAU); g.stroke(); g.beginPath(); g.arc(ax, ay, 2.5, 0, TAU); g.fill();
+  const k = sm(0, 1, a); const ex = lerp(ax, lx, k), ey = lerp(ay, ly, k); g.beginPath(); g.moveTo(ax, ay); g.lineTo(ex, ey); g.stroke();
+  g.font = `600 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; const w = g.measureText(s).width; const left = lx < ax;
+  g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex + (left ? -1 : 1) * (w + 24) * k, ey); g.stroke();
+  g.letterSpacing = '4px'; g.textAlign = left ? 'right' : 'left'; g.fillText(s, ex + (left ? -12 : 12), ey - size * 0.75); g.restore(); }
+function target(x, y, r, rot = 0) {           // cible de mannequin d'essai : quartiers jaune / noir
+  g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = '#E9C53A'; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+  g.fillStyle = '#121418'; for (const q of [0, 2]) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, r, q * Math.PI / 2, (q + 1) * Math.PI / 2); g.fill(); }
+  g.strokeStyle = '#121418'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); g.restore(); }
+
+// ------------------------------------------------------------------ décor : l'habitacle en coupe, de nuit
+function cabin(t) {
+  // fond : garnissage de la portière passager et pavillon
+  g.fillStyle = lin(0, 300, 0, 1500, [[0, '#06080C'], [0.45, '#0B0F15'], [1, '#07090C']]); g.fillRect(-200, 0, 1480, 1920);
+  // vitre latérale (derrière le passager) : nuit qui défile
+  const WX0 = 40, WX1 = 1120, WY0 = 470, WY1 = 900;
+  g.save(); g.beginPath(); g.moveTo(WX0 + 120, WY0); g.lineTo(WX1, WY0 - 30); g.lineTo(WX1, WY1); g.lineTo(WX0, WY1); g.closePath(); g.clip();
+  g.fillStyle = lin(0, WY0, 0, WY1, [[0, '#0A1220'], [0.7, '#111B2A'], [1, '#18222F']]); g.fillRect(WX0, WY0 - 40, WX1 - WX0, WY1 - WY0 + 40);
+  // horizon : lignes de lumières lointaines (parallaxe lente) et lampadaires proches (rapides)
+  const s = travel(t);
+  for (let i = 0; i < 26; i++) { const x = ((rnd(i) * 1400 + s * 0.12) % 1400) - 160, y = 820 + rnd(i * 3.7) * 30; g.fillStyle = `rgba(255,${200 + rnd(i) * 40 | 0},150,${0.35 + 0.4 * rnd(i * 9)})`; g.fillRect(x, y, 3 + rnd(i * 5) * 3, 2); }
+  g.fillStyle = '#05080D'; g.beginPath(); g.moveTo(WX0, 860); for (let x = WX0; x <= WX1; x += 40) g.lineTo(x, 845 + 12 * Math.sin((x + s * 0.12) * 0.012) + 8 * Math.sin((x + s * 0.12) * 0.031)); g.lineTo(WX1, WY1); g.lineTo(WX0, WY1); g.fill();
+  for (let i = -1; i < 4; i++) { const per = 520, x = ((s * 1.6 + i * per) % (per * 4)) - 300;   // poteaux de lampadaires qui passent
+    g.fillStyle = 'rgba(20,26,34,0.95)'; g.fillRect(x, WY0 - 30, 16, WY1 - WY0 + 30);
+    glow(x + 8, WY0 + 20, 120, 'rgba(255,214,150,0.9)', 0.5); }
+  g.restore();
+  // cadre de la vitre (joints) et montant B avec l'anneau de la ceinture
+  g.strokeStyle = '#1A1F26'; g.lineWidth = 16; g.beginPath(); g.moveTo(WX0 + 120, WY0); g.lineTo(WX1, WY0 - 30); g.stroke();
+  g.fillStyle = lin(0, WY1, 0, WY1 + 40, [[0, '#1E242C'], [1, '#0B0E12']]); g.fillRect(-200, WY1, 1480, 36);
+  g.fillStyle = lin(640, 0, 760, 0, [[0, '#0E1217'], [0.5, '#1A2028'], [1, '#0B0E12']]); g.beginPath(); g.moveTo(648, WY0 - 14); g.lineTo(742, WY0 - 20); g.lineTo(752, 1250); g.lineTo(656, 1250); g.fill();   // montant B
+  g.fillStyle = '#2A3038'; g.beginPath(); g.roundRect(DRING[0] - 22, DRING[1] - 30, 44, 56, 10); g.fill();               // anneau (D-ring)
+  g.fillStyle = '#5B636E'; g.beginPath(); g.roundRect(DRING[0] - 14, DRING[1] - 6, 28, 12, 5); g.fill();
+  // portière : garnissage, accoudoir, poignée
+  g.fillStyle = lin(0, 936, 0, 1450, [[0, '#0D1116'], [1, '#080A0D']]); g.fillRect(-200, 936, 860, 520);
+  g.fillStyle = '#141920'; g.beginPath(); g.roundRect(60, 1010, 520, 50, 22); g.fill();
+  g.strokeStyle = 'rgba(169,178,189,0.12)'; g.lineWidth = 2; g.beginPath(); g.moveTo(60, 1012); g.lineTo(580, 1012); g.stroke();
+  // tableau de bord à gauche : planche, écran de navigation, horloge
+  g.fillStyle = lin(0, 880, 300, 880, [[0, '#0A0D11'], [1, '#12171D']]); g.beginPath(); g.moveTo(-200, 830); g.lineTo(290, 850); g.quadraticCurveTo(360, 890, 340, 990); g.lineTo(230, 1100); g.lineTo(-200, 1140); g.fill();
+  if (false) {   // écran de navigation retiré : coupé au bord gauche par le cadrage A/E
+  g.save(); g.translate(250, 900); g.rotate(0.12);
+  g.fillStyle = '#04070B'; g.beginPath(); g.roundRect(-70, -50, 140, 100, 10); g.fill();
+  g.fillStyle = rad(0, 0, 0, 90, [[0, 'rgba(70,110,170,0.55)'], [1, 'rgba(20,40,70,0.2)']]); g.beginPath(); g.roundRect(-62, -42, 124, 84, 7); g.fill();
+  g.strokeStyle = 'rgba(160,200,255,0.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-40, 30); g.bezierCurveTo(-10, 10, 0, -10, 40, -30); g.stroke();
+  const mins = 14 + (t > T.clock ? 1 : 0); g.fillStyle = '#EAF2FF'; g.font = '700 26px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText(`2:${mins} AM`, 0, 4);
+  g.restore(); glow(250, 900, 180, 'rgba(90,140,220,0.6)', 0.35);
+  }
+  // plancher
+  g.fillStyle = lin(0, FLOOR - 6, 0, 1520, [[0, '#14181D'], [1, '#050608']]); g.fillRect(-200, FLOOR - 6, 1480, 400);
+  g.strokeStyle = 'rgba(169,178,189,0.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-200, FLOOR - 6); g.lineTo(1280, FLOOR - 6); g.stroke();
+}
+// bandes de lumière des lampadaires qui balaient l'habitacle (de gauche à droite : la voiture roule vers la gauche)
+function sweeps(t, k = 1) {
+  const ph = travel(t) * 0.0031; g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = -1; i < 2; i++) { const u = ((ph + i) % 2 + 2) % 2 / 2; const cx = lerp(-500, 1600, u);
+    g.save(); g.translate(cx, 1000); g.rotate(0.38); g.fillStyle = lin(-230, 0, 230, 0, [[0, 'rgba(255,220,170,0)'], [0.5, `rgba(255,220,170,${0.10 * k})`], [1, 'rgba(255,220,170,0)']]);
+    g.fillRect(-230, -1300, 460, 2600); g.restore(); }
+  g.restore(); }
+
+// ------------------------------------------------------------------ le siège passager (dossier, appui-tête, assise, levier)
+function seatBack(p) {
+  const d = dirOf(p.th), n = nrmOf(p.th), top = add(HG, d, BACK_L);
+  g.save(); g.translate(HG[0], HG[1]); g.rotate(p.th * D2R);
+  g.fillStyle = lin(-70, 0, 70, 0, [[0, LEATHER_L], [0.55, LEATHER], [1, '#101318']]); g.beginPath(); g.roundRect(-62, -BACK_L, 122, BACK_L + 30, [46, 46, 26, 26]); g.fill();
+  g.strokeStyle = 'rgba(169,178,189,0.16)'; g.lineWidth = 2; g.setLineDash([6, 7]); g.beginPath(); g.moveTo(-40, -BACK_L + 50); g.lineTo(-40, -30); g.stroke(); g.setLineDash([]);   // surpiqûre
+  // appui-tête sur ses tiges
+  g.strokeStyle = '#5B636E'; g.lineWidth = 6; g.beginPath(); g.moveTo(-10, -BACK_L + 4); g.lineTo(-10, -BACK_L - 36); g.stroke();
+  g.fillStyle = lin(-60, 0, 60, 0, [[0, LEATHER_L], [1, '#101318']]); g.beginPath(); g.roundRect(-58, -BACK_L - 140, 104, 112, 34); g.fill();
+  g.restore();
+}
+function seatCushion(p) {
+  g.fillStyle = lin(0, 1140, 0, 1240, [[0, LEATHER_L], [0.5, LEATHER], [1, '#0E1115']]);
+  g.beginPath(); g.moveTo(HG[0] + 40, 1180); g.lineTo(HG[0] + 30, 1232); g.lineTo(HG[0] - 300, 1222); g.quadraticCurveTo(HG[0] - 345, 1214, HG[0] - 342, 1170);
+  g.quadraticCurveTo(HG[0] - 330, 1142, HG[0] - 280, 1146); g.lineTo(HG[0] - 20, 1156); g.quadraticCurveTo(HG[0] + 30, 1160, HG[0] + 40, 1180); g.fill();
+  g.strokeStyle = 'rgba(169,178,189,0.15)'; g.lineWidth = 2; g.setLineDash([6, 7]); g.beginPath(); g.moveTo(HG[0] - 300, 1170); g.lineTo(HG[0], 1180); g.stroke(); g.setLineDash([]);
+  // pied du siège et glissières
+  g.fillStyle = '#0B0D10'; g.fillRect(HG[0] - 290, 1226, 300, 70); g.fillStyle = '#20252C'; g.fillRect(HG[0] - 320, FLOOR - 26, 380, 20);
+  g.fillStyle = '#16191E'; g.beginPath(); g.moveTo(HG[0] - 260, 1290); g.lineTo(HG[0] - 220, FLOOR - 26); g.lineTo(HG[0] - 190, FLOOR - 26); g.lineTo(HG[0] - 230, 1290); g.fill();
+  g.beginPath(); g.moveTo(HG[0] - 20, 1290); g.lineTo(HG[0] + 10, FLOOR - 26); g.lineTo(HG[0] + 40, FLOOR - 26); g.lineTo(HG[0] + 10, 1290); g.fill();
+  // charnière
+  g.fillStyle = rad(HG[0] - 4, HG[1] - 4, 0, 26, [[0, '#8C96A2'], [1, '#1A1F26']]); g.beginPath(); g.arc(HG[0], HG[1], 22, 0, TAU); g.fill();
+  // levier d'inclinaison (sur le flanc de l'assise)
+  const lu = p.leverUp; g.save(); g.translate(LEVER[0] - 40, LEVER[1] + 6); g.rotate(-0.08 - lu * 0.02);
+  g.fillStyle = lin(0, -10, 0, 14, [[0, '#4A525C'], [1, '#1E232A']]); g.beginPath(); g.roundRect(-70, -12, 110, 24, 12); g.fill();
+  g.fillStyle = 'rgba(220,230,242,0.25)'; g.fillRect(-60, -10, 90, 3); g.restore();
+}
+
+// ------------------------------------------------------------------ le mannequin d'essai, de profil, tourné vers la gauche
+function dummy(p, t, xray = 0) {
+  const { H, S, d, n, neck, Hc, ha, K, F, W, E, sh } = p;
+  // jambe lointaine (un peu décalée, plus sombre)
+  const Hf = add(H, [14, -6]), Kf = add(K, [26, -8]), Ff = add(F, [40, 0]);
+  capShade(Hf, Kf, 46, '#6E695F', '#3A3731'); capShade(Kf, Ff, 36, '#6E695F', '#3A3731');
+  // bras lointain (posé, sombre)
+  const shf = add(S, n, 6), Wf = add(add(H, [-1, 0], 100), [0, -1], 30), Ef = ik(shf, Wf, 150, 145, 1);
+  capShade(shf, Ef, 30, '#5E594F', '#33302B'); capShade(Ef, Wf, 26, '#5E594F', '#33302B');
+  // bassin et cuisse proche
+  capShade(H, K, 50, DUM, DUM_D); capShade(K, F, 38, DUM, DUM_D);
+  g.fillStyle = JOINT; g.beginPath(); g.arc(K[0], K[1], 24, 0, TAU); g.fill();                                   // genou
+  // chaussure
+  g.save(); g.translate(F[0], F[1]); g.fillStyle = '#16191D'; g.beginPath(); g.roundRect(-78, -22, 110, 40, [18, 10, 6, 6]); g.fill(); g.restore();
+  // buste (veste du mannequin) : capsule épaisse le long du dossier
+  const chestA = add(H, d, 40), chestB = add(H, d, 250);
+  capShade(add(chestA, n, 4), add(chestB, n, 2), 62, DUM, DUM_D);
+  capShade(add(H, n, 8), add(H, d, 70), 56, DUM, DUM_D);                                                     // bassin
+  // côtes / plaques (lignes fines de l'armature du buste)
+  g.save(); g.strokeStyle = 'rgba(60,56,48,0.35)'; g.lineWidth = 2.5; for (let k = 0; k < 4; k++) { const c = add(add(H, d, 140 + k * 26), n, 10);
+    g.beginPath(); g.moveTo(...add(c, n, 48)); g.quadraticCurveTo(...add(add(c, n, 10), d, 8), ...add(c, n, -40)); g.stroke(); } g.restore();
+  target(...add(add(H, d, 30), n, -2), 21, p.phi * D2R);                                                       // cible sur la hanche
+  if (xray > 0.01) xrayPelvis(p, t, xray);
+  // cou (disques de caoutchouc) et coussin de voyage
+  const ncA = add(S, d, 8), ncB = add(neck, dirOf(ha), 20);
+  capShade(ncA, ncB, 24, '#4A4E55', '#25282D');
+  for (let k = 0; k < 3; k++) { const c = [lerp(ncA[0], ncB[0], 0.2 + k * 0.3), lerp(ncA[1], ncB[1], 0.2 + k * 0.3)]; g.save(); g.translate(...c); g.rotate(ha * D2R); g.fillStyle = '#1C1F23'; g.fillRect(-26, -2, 52, 4); g.restore(); }
+  // tête : ovale, visage plat vers l'avant, menton
+  g.save(); g.translate(Hc[0], Hc[1]); g.rotate(ha * D2R);
+  g.fillStyle = lin(-70, 0, 60, 0, [[0, DUM_L], [0.5, DUM], [1, DUM_D]]); g.beginPath(); g.ellipse(4, 0, 62, 72, 0, 0, TAU); g.fill();
+  g.beginPath(); g.moveTo(-50, 20); g.quadraticCurveTo(-62, 56, -30, 70); g.lineTo(10, 70); g.lineTo(10, 30); g.fill();      // mâchoire
+  g.strokeStyle = 'rgba(60,56,48,0.35)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-60, -6); g.quadraticCurveTo(-66, 10, -58, 22); g.stroke();   // nez discret
+  target(14, -6, 19, 0);
+  g.restore();
+  // coussin de voyage : boudin en U autour du cou, tricot lie-de-vin
+  g.save(); g.translate(...add(neck, dirOf(ha), -6)); g.rotate(ha * D2R);
+  g.fillStyle = lin(0, -30, 0, 34, [[0, PIL_L], [0.5, PIL], [1, '#4A1C24']]); g.beginPath(); g.ellipse(14, 6, 74, 42, -0.1, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(-34, 4, 20, 26, 0, 0, TAU); g.fill();               // l'ouverture du U, à l'avant
+  g.strokeStyle = 'rgba(255,220,225,0.10)'; g.lineWidth = 2; for (let k = -4; k < 5; k++) { g.beginPath(); g.moveTo(14 + k * 15, -32); g.quadraticCurveTo(19 + k * 15, 6, 14 + k * 15, 44); g.stroke(); }
+  g.restore();
+  // bras proche : épaule, coude, main
+  capShade(sh, E, 34, DUM, DUM_D); capShade(E, W, 29, DUM, DUM_D);
+  g.fillStyle = JOINT; g.beginPath(); g.arc(E[0], E[1], 18, 0, TAU); g.fill(); g.beginPath(); g.arc(sh[0], sh[1], 26, 0, TAU); g.fill();
+  g.fillStyle = DUM_D; g.beginPath(); g.ellipse(W[0] - 6, W[1] + 4, 30, 22, 0.3, 0, TAU); g.fill();                // main
+}
+
+// repère du bassin : u vers l'avant (n), v vers le haut le long du buste (d) ; origine un peu au-dessus de la hanche
+const PO = p => add(p.H, p.d, 25);
+const PL = (p, u, v) => add(add(PO(p), p.n, u), p.d, v);
+// ------------------------------------------------------------------ les sangles
+function belts(p, t, xray = 0) {
+  // sangle ventrale : de l'ancrage bas, sur le devant du bassin (ou du ventre au sous-marinage), jusqu'à la boucle
+  const onBone = PL(p, 66, 38), onBelly = PL(p, 72, 128);
+  const lp = [lerp(onBone[0], onBelly[0], beltRide(t)), lerp(onBone[1], onBelly[1], beltRide(t))];
+  const band = (a, b, w, c0, c1) => { capShade(a, b, w, c0, c1); };
+  band(LAP_A, lp, 15, BELT_L, BELT); band(lp, BUCKLE, 15, BELT_L, BELT);
+  // boucle
+  g.save(); g.translate(...BUCKLE); g.rotate(-0.6); g.fillStyle = '#20252C'; g.beginPath(); g.roundRect(-20, -34, 40, 68, 10); g.fill(); g.fillStyle = RED; g.globalAlpha = 0.85; g.fillRect(-10, -26, 20, 10); g.restore();
+  // sangle d'épaule : passe par le haut de l'épaule si elle touche, sinon tendue dans le vide
+  const q = shoulderTop(p), wrap = beltWraps(p);
+  if (wrap) { const chest = add(add(p.H, p.d, 120), p.n, 66); g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 30; g.strokeStyle = BELT;
+      g.beginPath(); g.moveTo(...DRING); g.lineTo(...q); g.quadraticCurveTo(...add(chest, p.n, 6), ...BUCKLE); g.stroke();
+      g.lineWidth = 4; g.strokeStyle = 'rgba(200,210,222,0.35)'; g.beginPath(); g.moveTo(DRING[0] - 8, DRING[1]); g.lineTo(q[0] - 8, q[1]); g.quadraticCurveTo(...add(chest, p.n, -2), BUCKLE[0] - 8, BUCKLE[1]); g.stroke(); g.restore(); }
+  else { const ga = gapLight(t); if (ga > 0.01) { const cut = [lerp(DRING[0], BUCKLE[0], 0.62), lerp(DRING[1], BUCKLE[1], 0.62)], top = add(q, p.d, 40);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(DRING[0], DRING[1], q[0], q[1], [[0, `rgba(200,220,255,${0.05 * ga})`], [0.6, `rgba(200,220,255,${0.22 * ga})`], [1, 'rgba(200,220,255,0)']]);
+      g.beginPath(); g.moveTo(...DRING); g.lineTo(...top); g.lineTo(...q); g.lineTo(...cut); g.closePath(); g.fill(); g.restore(); }
+    const vib = (t > T.drop + 0.2 && t < T.drop + 1.5 ? 6 * spring(t, T.drop + 0.3, 5, 30) : 0);
+    const mid = [(DRING[0] + BUCKLE[0]) / 2 + vib, (DRING[1] + BUCKLE[1]) / 2];
+    g.save(); g.lineCap = 'round'; g.lineWidth = 30; g.strokeStyle = BELT; g.beginPath(); g.moveTo(...DRING); g.quadraticCurveTo(...mid, ...BUCKLE); g.stroke();
+    g.lineWidth = 4; g.strokeStyle = 'rgba(200,210,222,0.4)'; g.beginPath(); g.moveTo(DRING[0] - 8, DRING[1]); g.quadraticCurveTo(mid[0] - 8, mid[1], BUCKLE[0] - 8, BUCKLE[1]); g.stroke(); g.restore(); }
+}
+const gapLight = t => (t < T.C ? ss(T.drop + 0.6, T.drop + 1.4, t) * (0.6 + 0.4 * ss(T.B, T.gapTag + 0.4, t)) : t > T.E && t < T.up[0] ? 0.6 : 0);
+const beltRide = t => (t >= T.impact && t < T.D) ? (t < T.X ? 0.35 * ss(T.impact, T.impact + 0.5, t) : 0.35 + 0.65 * sm(T.under[0], T.under[1], t)) : 0;
+
+// ------------------------------------------------------------------ rayons X du bassin (plan C2)
+function xrayPelvis(p, t, a) {
+  g.save(); g.globalAlpha = a;
+  const red = sm(T.stomach - 0.25, T.stomach + 0.2, t), belly = PL(p, 34, 132);
+  g.fillStyle = `rgba(232,52,58,${0.06 + 0.5 * red})`; g.beginPath(); g.ellipse(belly[0], belly[1], 70, 52, p.phi * D2R, 0, TAU); g.fill();
+  if (red > 0.01) glow(belly[0], belly[1], 190, 'rgba(232,52,58,0.7)', 0.55 * red * (0.8 + 0.2 * Math.sin(t * 9)));
+  // os iliaque de profil : crête en haut, épine antérieure (ASIS) devant, cotyle, ischion
+  const P = (u, v) => PL(p, u, v);
+  g.strokeStyle = 'rgba(232,240,250,0.95)'; g.fillStyle = 'rgba(220,232,250,0.16)'; g.lineWidth = 4; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(...P(-46, 70)); g.bezierCurveTo(...P(-30, 100), ...P(20, 104), ...P(56, 64));          // crête
+  g.bezierCurveTo(...P(50, 52), ...P(46, 44), ...P(48, 34)); g.bezierCurveTo(...P(44, 18), ...P(34, 8), ...P(26, 2));  // bord avant
+  g.bezierCurveTo(...P(14, -20), ...P(8, -40), ...P(-6, -52)); g.bezierCurveTo(...P(-22, -50), ...P(-34, -30), ...P(-36, -6));  // ischion
+  g.bezierCurveTo(...P(-50, 20), ...P(-58, 46), ...P(-46, 70)); g.fill(); g.stroke();
+  const ac = P(16, -4); g.beginPath(); g.arc(ac[0], ac[1], 17, 0, TAU); g.stroke();                                 // cotyle
+  const fm = P(10, -14), fk = add(fm, sub(p.K, p.H), 0.32); g.lineWidth = 3; g.beginPath(); g.moveTo(...fm); g.lineTo(...fk); g.stroke();   // col du fémur
+  // vertèbres lombaires dans l'axe du buste
+  for (let k = 0; k < 4; k++) { const v = P(-24, 112 + k * 30); g.save(); g.translate(...v); g.rotate(p.phi * D2R); g.beginPath(); g.roundRect(-18, -11, 36, 22, 6); g.stroke(); g.restore(); }
+  g.restore();
+}
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+// ------------------------------------------------------------------ plans
+function camera(cx, cy, z, sx = 0, sy = 0) { g.setTransform(z, 0, 0, z, 540 - cx * z + sx, 900 - cy * z + sy); }
+function world(t, p, xray = 0) {
+  cabin(t); seatBack(p); dummy(p, t, xray); seatCushionFront(p); belts(p, t, xray); sweeps(t, 0.9);
+}
+function seatCushionFront(p) { seatCushion(p); }
+function shotA(t) {
+  const p = pose(t), by = bump(t) * 0.4;
+  const z = lerp(1.52, 1.6, sm(0.6, T.B, t)), cx = lerp(628, 665, sm(0.6, T.B, t)), cy = lerp(1000, 975, sm(0.6, T.B, t));
+  const sh = t > T.drop + 0.28 && t < T.drop + 1 ? 7 * spring(t, T.drop + 0.3, 8, 40) : 0;
+  camera(cx, cy, z, 0, sh + by); world(t, p);
+  g.setTransform(1, 0, 0, 1, 0, 0); vignette(0.55); grain(Math.floor(t * 24), 0.035);
+}
+function shotB(t) {
+  const p = pose(t), by = bump(t) * 0.6;
+  const z = lerp(1.9, 2.0, sm(T.B, T.C, t)), cx = 735, cy = 930;
+  camera(cx, cy, z, 0, by); world(t, p);
+  // cote : l'écart entre la sangle et l'épaule
+  const q = shoulderTop(p); const u = ((q[1] - DRING[1]) / (BUCKLE[1] - DRING[1])); const onLine = [lerp(DRING[0], BUCKLE[0], u), q[1]];
+  const a = ss(T.gapTag, T.gapTag + 0.35, t);
+  if (a > 0.01 && !MUET) { g.save(); g.globalAlpha = a; g.strokeStyle = LINE; g.lineWidth = 2.5 / z;
+    const yy = q[1] - 6; g.beginPath(); g.moveTo(onLine[0] + 18, yy); g.lineTo(lerp(onLine[0] + 18, q[0] - 18, sm(T.gapTag, T.gapTag + 0.5, t)), yy); g.stroke();
+    for (const x of [onLine[0] + 18, q[0] - 18]) { g.beginPath(); g.moveTo(x, yy - 14); g.lineTo(x, yy + 14); g.stroke(); }
+    g.fillStyle = LINE; g.font = `700 ${46 / z}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.letterSpacing = '4px'; g.fillText('GAP', (onLine[0] + q[0]) / 2, yy - 22); g.restore(); }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  tag('SHOULDER BELT', ...toScreen([lerp(DRING[0], BUCKLE[0], 0.28), lerp(DRING[1], BUCKLE[1], 0.28)], cx, cy, z), 560, 380, ss(T.B + 0.6, T.B + 1.0, t));
+  vignette(0.5); grain(Math.floor(t * 24), 0.035);
+}
+const toScreen = (pt, cx, cy, z) => [540 + (pt[0] - cx) * z, 900 + (pt[1] - cy) * z];
+function shotC(t) {
+  const p = pose(t);
+  const sh = t > T.impact ? 26 * spring(t, T.impact, 6, 34) : 0;
+  const z = 1.5 + 0.08 * ss(T.impact, T.X, t), cx = 640, cy = 1000;
+  camera(cx, cy, z, sh, -sh * 0.5); world(t, p);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // phares en face : la lumière monte par la gauche, flash blanc au choc
+  const fl = ss(T.flare, T.impact, t) * (t < T.impact + 0.2 ? 1 : Math.exp(-(t - T.impact - 0.2) * 7));
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(-80, 860, 0, 1100, [[0, `rgba(255,250,235,${0.9 * fl})`], [0.4, `rgba(220,230,255,${0.35 * fl})`], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  const flash = t > T.impact ? Math.exp(-(t - T.impact) * 14) : 0; if (flash > 0.01) { g.fillStyle = `rgba(255,255,255,${0.75 * flash})`; g.fillRect(0, 0, 1080, 1920); }
+  vignette(0.55); grain(Math.floor(t * 24), 0.04);
+}
+function shotX(t) {                                 // rayons X : gros plan sur le bassin, la sangle monte sur le ventre
+  const p = pose(t);
+  const H = p.H, c = PL(p, 20, 60);
+  const z = lerp(2.2, 2.32, sm(T.X, T.D, t)), cx = c[0], cy = c[1];
+  camera(cx, cy, z); world(t, p, 1);
+  // voile bleu « radio » sur tout le plan, le mannequin devient translucide
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(70,95,135,1)'; g.fillRect(0, 0, 1080, 1920); g.restore();
+  { g.save(); camera(cx, cy, z); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(150,190,240,0.35)'; g.lineWidth = 3 / z;
+    const A = add(p.H, p.d, 40), B = add(p.H, p.d, 250); for (const s of [1, -1]) { g.beginPath(); g.moveTo(...add(A, p.n, 62 * s + 2)); g.lineTo(...add(B, p.n, 62 * s + 2)); g.stroke(); }
+    g.beginPath(); g.moveTo(...add(p.H, p.n, 56)); g.lineTo(...add(p.K, sub(p.H, p.K), 0)); g.stroke(); g.restore(); }
+  g.save(); camera(cx, cy, z); g.globalCompositeOperation = 'lighter'; xrayPelvis(p, t, 0.9); g.restore();
+  { g.save(); camera(cx, cy, z); const r = beltRide(t), lp = [lerp(PL(p, 66, 38)[0], PL(p, 72, 128)[0], r), lerp(PL(p, 66, 38)[1], PL(p, 72, 128)[1], r)];
+    const red = sm(0.75, 1, r), col = `rgba(${lerp(235, 240, red) | 0},${lerp(245, 70, red) | 0},${lerp(255, 76, red) | 0},0.9)`;
+    g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = 22; g.shadowColor = col; g.shadowBlur = 24;
+    const cv = lerp(38, 128, r), a0 = PL(p, -44, cv - 10), a1 = PL(p, 22, cv - 2), a2 = PL(p, 74, cv + 4);   // la sangle vue de côté : bande qui passe sur la hanche
+    g.beginPath(); g.moveTo(...a0); g.quadraticCurveTo(...a1, ...a2); g.stroke(); g.restore(); }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 260, 760, [[0, 'rgba(3,5,8,0)'], [1, 'rgba(3,5,8,0.85)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const bone = toScreen(PL(p, -10, 30), cx, cy, z), belly = toScreen(PL(p, 34, 132), cx, cy, z);
+  tag('PELVIS', bone[0], bone[1], 800, 1300, ss(T.X + 0.15, T.X + 0.5, t) * (1 - ss(T.stomach - 0.6, T.stomach - 0.3, t)));
+  tag('LAP BELT', ...toScreen(PL(p, 66, 38 + 90 * beltRide(t)), cx, cy, z), 250, 1250, ss(T.X + 0.3, T.X + 0.7, t) * (1 - ss(T.stomach - 0.6, T.stomach - 0.3, t)));
+  tag('ABDOMEN', belly[0], belly[1], 250, 470, ss(T.stomach - 0.1, T.stomach + 0.25, t), 'rgba(232,52,58,0.98)');
+  vignette(0.5); grain(Math.floor(t * 24), 0.05);
+}
+function wrapLines(s, maxW) { const out = []; let cur = ''; for (const w of s.split(' ')) { const tryS = cur ? cur + ' ' + w : w; if (g.measureText(tryS).width > maxW && cur) { out.push(cur); cur = w; } else cur = tryS; } out.push(cur); return out; }
+function shotD(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#05070A'; g.fillRect(0, 0, 1080, 1920);
+  const z = lerp(1.0, 1.08, sm(T.D, T.E, t));
+  g.save(); g.translate(540, 820); g.scale(z, z); g.rotate(-0.03); g.translate(-540, -820);
+  g.fillStyle = lin(150, 200, 950, 1400, [[0, '#EDE8DC'], [1, '#D9D2C2']]); g.fillRect(110, 190, 860, 1250);
+  g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(110, 190, 26, 1250);
+  g.fillStyle = '#5B636E'; g.font = '600 26px Inter, Arial, sans-serif'; g.letterSpacing = '5px'; g.fillText("OWNER'S MANUAL  ·  SEATS", 180, 270); g.letterSpacing = '0px';
+  g.fillStyle = '#1A1F26'; g.font = '800 54px Inter, Arial, sans-serif'; g.fillText('Front seats', 180, 370);
+  g.font = '500 40px Georgia, serif'; g.fillStyle = '#2A3038';
+  const l1 = ['Do not ride in a moving vehicle', 'when the seatback is reclined.'], y1 = 470;
+  const hl = sm(T.hl[0], T.hl[1], t); { const w = g.measureText(l1[1]).width; g.fillStyle = 'rgba(255,214,80,0.55)'; g.fillRect(172, y1 + 58 - 40, (w + 16) * hl, 52); g.fillRect(172, y1 - 40, (g.measureText(l1[0]).width + 16) * hl, 52); }
+  g.fillStyle = '#2A3038'; g.fillText(l1[0], 180, y1); g.fillText(l1[1], 180, y1 + 58);
+  g.fillText('This can be dangerous.', 180, y1 + 116);
+  const y3 = y1 + 200; g.strokeStyle = '#1A1F26'; g.lineWidth = 3; g.strokeRect(170, y3, 740, 300);
+  g.fillStyle = '#1A1F26'; g.fillRect(170, y3, 740, 62); g.fillStyle = '#EDE8DC'; g.font = '800 32px Inter, Arial, sans-serif'; g.letterSpacing = '6px'; g.fillText('WARNING', 200, y3 + 43); g.letterSpacing = '0px';
+  g.fillStyle = '#2A3038'; g.font = '500 34px Georgia, serif'; wrapLines('You could also slide under the lap belt and receive serious internal injuries.', 680).forEach((l, i) => g.fillText(l, 200, y3 + 120 + i * 48));
+  g.fillStyle = 'rgba(42,48,56,0.35)'; for (let i = 0; i < 5; i++) g.fillRect(180, y3 + 370 + i * 52, 700 - (i % 3) * 120, 18);
+  g.restore();
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = rad(560, 700, 120, 820, [[0, 'rgba(255,255,255,1)'], [0.55, 'rgba(190,196,206,1)'], [1, 'rgba(10,12,16,1)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  vignette(0.5); grain(Math.floor(t * 24), 0.04);
+}
+function shotE(t) {
+  const p = pose(t), by = bump(t) * 0.4;
+  const z = lerp(1.6, 1.52, sm(T.E, T.pull, t)), cx = 640, cy = lerp(990, 880, sm(T.carton - 0.6, T.carton + 0.3, t));
+  const thud = t > T.up[1] ? 5 * spring(t, T.up[1], 9, 36) : 0;
+  camera(cx, cy, z, 0, by + thud); world(t, p);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // le carton : le haut s'assombrit, deux lignes centrées
+  const a = ss(T.carton, T.carton + 0.3, t);
+  if (a > 0.01) { g.fillStyle = lin(0, 100, 0, 700, [[0, `rgba(3,5,8,${0.85 * a})`], [0.65, `rgba(3,5,8,${0.6 * a})`], [1, 'rgba(3,5,8,0)']]); g.fillRect(0, 0, 1080, 700); carton(t); }
+  vignette(0.55); grain(Math.floor(t * 24), 0.035);
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.globalAlpha = a; g.translate(540, 330); g.scale(sc, sc);
+  g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-380, -175); g.lineTo(380, -175); g.moveTo(-380, 175); g.lineTo(380, 175); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F4F1EA'; g.font = '800 104px Inter, Arial, sans-serif'; g.fillText('NAP WITH', 0, -72);
+  g.fillStyle = '#FFFFFF'; g.font = '900 112px Inter, Arial, sans-serif'; g.fillText('THE SEAT UP.', 0, 78);
+  g.restore(); }
+
+// ------------------------------------------------------------------ sous-titres (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1530, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+
+// ------------------------------------------------------------------ événements pour le son (son.py)
+function beltLandT() { for (let t = T.up[0]; t < T.up[1] + 0.3; t += 1 / 240) if (beltWraps(pose(t))) return t; return T.up[1]; }
+T.land = beltLandT();
+const EV = [['drop', T.drop], ['stop', T.drop + 0.30], ['B', T.B], ['gap', T.gapTag], ['C', T.C], ['flare', T.flare], ['impact', T.impact], ['X', T.X],
+  ['under0', T.under[0]], ['stomach', T.stomach], ['D', T.D], ['hl0', T.hl[0]], ['E', T.E], ['pull', T.pull], ['land', T.land], ['up', T.up[1]], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.X) shotC(t); else if (t < T.D) shotX(t); else if (t < T.E) shotD(t); else shotE(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
