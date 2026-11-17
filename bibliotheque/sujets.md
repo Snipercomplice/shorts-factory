@@ -4,6 +4,8 @@ Choisir quoi raconter. [← index](INDEX.md)
 
 | Document | Contenu |
 |---|---|
+| [Pitch clé cachée (17/11)](/mnt/project-files/pitchs/2026-11-17_cle_cachee.md) | télécommande morte + serrure cachée (manuel Hyundai 2026) ; jugé trop faible par h |
+| [Sujets « les gens ne savaient pas » (17/11)](../recherche/2026-11-17_sujets_ne_savaient_pas.md) ([copie du projet](/mnt/project-files/pitchs/2026-11-17_sujets_ne_savaient_pas.md)) | 10 sujets classés (vues YouTube tierces, sources primaires des 3 premiers) : frein de parking électrique = frein de secours, bouton START en roulant, voiture qui coule ; analyse du Reel Math Mellow ; attend h |
 | [Sélection de sujets « je savais pas »](../recherche/selection_sujets_jesavaispas_2026-11-15.md) | 15/11, demande de h : 30 candidats notés sur ses 4 questions (qui se reconnaît, ce qu'il croit savoir, ce qu'il attend, pourquoi il partage) + test geste/danger/vérifier ; 20 écartés ; top 5 (tapis empilés, âge des pneus, passager arrière sans ceinture, vitre feuilletée, rétroviseurs) avec 3 angles chacun ; copie [projet](/mnt/project-files/recherche/selection_sujets_jesavaispas_2026-11-15.md) |
 | [Sujets des vidéos longues FR](../sujets/longues_fr.md) | chaîne française « comment marchent les objets, et ce qu'ils te coûtent » : 5 portes, classement (n° 1 monoxyde de carbone), écartés (1/11) |
 | [Préproduction ép. 34 compteur trafiqué](../recherche/preproduction_ep34_compteur_2026-11-05.md) | 5/11, concept E choisi par h : faits NHTSA / 49 U.S.C. § 32704 / limites Carfax, soupçon ≠ incohérence ≠ fraude, déroulé 28 s (48,000 vs autocollant 151,000), faisabilité (scènes `usedlot`, `cluster`), coût, hypothèses ; copie [projet](/mnt/project-files/recherche/preproduction_ep34_compteur_2026-11-05.md) |

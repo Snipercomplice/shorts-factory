@@ -23,7 +23,7 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
 ## 2. Le film : six temps, 27-29 s, 65-80 mots
 | Temps | Voix (Kore « conteur ») | Image et son |
 |---|---|---|
-| 0-4 s | **R1-R2 : une énigme ou un gain, jamais une faute.** Ce qu'il ne sait pas (« Ever jump-started a car? Think about where your last clamp went. ») ou ce qu'il va gagner (« Your key fob just died? Don't call a tow truck yet. »). Interdits : lui prêter un geste bête (« your hand goes for the cap »), un ordre (« Fix it now »), un quiz scolaire, le prix ou la réponse avant 10 s. | L'objet du geste en gros plan, **sous la main, le problème déjà en cours** (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **Un vrai son à 0,0 s** (claquement + étincelle, clic + bip d'erreur). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). **Rien à l'image ne donne la réponse** (pas d'étiquette NEVER OPEN sur le bouchon, pas de seul voyant rouge parmi des jaunes). |
+| 0-4 s | **R1-R2 : une énigme ou un gain, jamais une faute.** Ce qu'il ne sait pas (« Ever jump-started a car? Think about where your last clamp went. ») ou ce qu'il va gagner (« Your key fob just died? Don't call a tow truck yet. »). Interdits : lui prêter un geste bête (« your hand goes for the cap »), un ordre (« Fix it now »), un quiz scolaire, le prix ou la réponse avant 10 s. | L'objet du geste en gros plan, **sous la main, le problème déjà en cours** (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **L'ambiance dès 0,0 s, et un son net si 0 s est un moment clé** (claquement + étincelle de la pince). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). **Rien à l'image ne donne la réponse** (pas d'étiquette NEVER OPEN sur le bouchon, pas de seul voyant rouge parmi des jaunes). |
 | 4-10 s | **R3 : la croyance, dite comme ce que fait la plupart des gens** (« Most people clip it on the dead battery. ») ; « …right? » au plus un Reel sur trois | Même lieu, la caméra recule ; la croyance est jouée à l'image (la pince se pose sur la borne −, « ✓? »). |
 | 10-17 s | **« But » + le danger caché** | On entre dans l'objet (coupe de la batterie, de la clé, du garage) : on voit le gaz, la puce, le CO. Étiquette de 1-2 mots sur ce que l'image montre. |
 | 17-21 s | **Une autorité en une ligne** : « Car manuals warn… », « The CDC says never… » | Page surlignée, puis un visage inquiet : l'enjeu au plus haut. |
@@ -31,7 +31,9 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
 | 26-29 s | **« Now send this to someone who… »** (quelqu'un de précis : « with jumper cables ») | Carton centré de ≤ 5 mots qui répète le geste (« LAST CLAMP: BARE METAL. »). |
 
 Fixe d'un Reel à l'autre : univers de la pince (`tools/univers_canvas.js`), un seul lieu, 5-6 plans, sous-titres en bas,
-sons réels Mixkit quand ils racontent, Vastness ≈ −20 dB sous la voix. **R5 (h 17/11 11:19, animation pour adultes ;
+Vastness ≈ −20 dB sous la voix. **Son (h 17/11 12:16-12:17, mix des deux) : une ambiance de fond qui sublime (lieu, matière, nuit, musique) + des
+sons nets et forts réservés à 2-3 moments clés** (0 s, la révélation, le résultat), réels (Mixkit), calés à l'image dans
+un trou de voix, au niveau du claquement de la pince ; **jamais un bruitage qui répond à chaque geste**. **R5 (h 17/11 11:19, animation pour adultes ;
 remplace « objets et personnages plus colorés » du 17/11 01:18) : l'objet est le héros** : nuit, matières réelles (métal,
 vapeur, étincelle), la lumière vient de l'objet ; mains = gants de mécanicien, plus de bras turquoise ni de moufles ; le
 raton en clin d'œil seulement. Étiquettes techniques fines (trait de cote, petites capitales) au lieu des pastilles arrondies
