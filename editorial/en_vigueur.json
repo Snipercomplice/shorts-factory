@@ -1,19 +1,22 @@
 {
   "_usage": "Règles affichées par le tableau des Reels (tools/vue_reels.py). Résumé de editorial/reglement.md : à mettre à jour dans la même PR que toute décision de h qui change le règlement, les accents, le rythme, l'hypothèse ou l'objectif. Le gel (n/10) et le rythme du jour sont calculés depuis statut.json, pas écrits ici. « noms » : nom court affiché par Reel (sinon tiré de experiences/INDEX.md ou CATALOGUE.md, coupé à 26 signes).",
   "artifact": "https://claude.ai/artifact/1hp9p8Pkc8NrSPxSoeWCWn",
-  "maj": "2026-11-17",
+  "maj": "2026-11-16",
   "regles": [
-    "Pitch accepté par h avant tout dessin, voix ou son",
-    "FORMAT PAPA (h 17/11, 3 prochains Reels) : 6 phrases, 65-80 mots, ≤ 30 s : situation vécue → « …right? » → « But » + danger montré → autorité 1 ligne → « Dad's trick: » un geste → « Now send this to someone who… »",
-    "Sujet : enjeu lourd (corps, feu, explosion, dépanneuse, centaines de $) dans une situation de la semaine, réglé par un geste ; preuve de percée ailleurs + source primaire",
-    "Style pince = base fixe (image, voix Kore, sous-titres, Vastness ≈ −20 dB, repères sonores nets) ; une seule variable : le sujet",
-    "Retirés pour ce test : A7-A9, structures S1-S10, relances imposées, carton GUIDE",
-    "Pronostic de h écrit avant chaque publication"
+    "Pitch de 10 lignes accepté par h avant tout dessin, voix ou son",
+    "0 s : objet en gros plan + question sans réponse ; une info neuve toutes les 2-3 s",
+    "Style pince = base fixe, une seule variable par Reel ; durée 22-33 s",
+    "A1-A6 : spectateur héros, ≥ 3 maillons, « c'est pour ça que… », chiffre vivant",
+    "A7-A9 (dès le prochain Reel) : accroche débat oui/non, chute drôle, question finale",
+    "Structure neuve du catalogue, choisie après le sujet (h 16/11 19:03) : S1 ironie dramatique au prochain Reel ; critère perte 3-12 s ≤ 15 points",
+    "Pronostic de h écrit avant chaque publication",
+    "Dès le prochain Reel (h 16/11 21:02-21:07) : tout l'acquis reste (règlement, A1-A9, structure, son audible, impact mesuré) ; l'accroche est accentuée (elle déclenche le spectateur sans qu'il s'en rende compte, ni par l'information ni par l'image seule) ET relancée dans le film à chaque fois (ex. un objet qui se jette vers le spectateur), surtout vers 5-8 s",
+    "Fin GUIDE (h 16/11 22:00) : le prochain Reel reste normal ; les suivants finissent, après A9, sur un carton de 2 s « Comment GUIDE + follow / free Winter Driving Manual » (et la légende) ; commentaires GUIDE retirés du total au bilan"
   ],
   "gel": {
-    "debut": "2026-11-17T00:16:00+00:00",
-    "taille": 3,
-    "texte": "test du format papa sur 3 Reels (gel de 10 levé par h le 17/11)"
+    "debut": "2026-11-16T01:46:00+00:00",
+    "taille": 10,
+    "texte": "règlement gelé jusqu'au bilan H+72 sur 10 Reels mesurés"
   },
   "rythme_max_jour": 3,
   "hypothese": "Habitude qui coûte cher × situation du moment (#121)",
@@ -49,7 +52,7 @@
     "en_hn02_jasmine_explainer": "Jasmin",
     "en_ep57_winterwash": "Laver en hiver",
     "en_ep58_roofsnow": "Neige sur le toit",
-    "en_ep59_keyrelay": "Clés à la porte",
+  "en_ep59_keyrelay": "Clés à la porte",
     "en_ep60_headrest": "Appui-tête et vitre"
   }
 }
