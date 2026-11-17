@@ -18,7 +18,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Abandon à 3 s ≈ 25-28 % (aiguille qui entre dans le rouge + carillon dès 0 s, énigme dite à 2 s).
 - Rétention : T1-T7 doivent remonter le % regardé au-dessus de 55 % (frein 51 %) ; ce qui le démentirait : < 50 %.
 - Partages : à qui on pense à 3 s = la personne à la vieille voiture qui chauffe ou aux longs trajets d'autoroute.
-- Pronostic de h : à demander avant publication.
+- Pronostic de h : non donné. Remarque au feu vert (17/11 19:37Z) : « je pense qu'il y a trop de schéma, mais on publie comme ça ». À confronter au % regardé entre 10 et 20 s (coupe moteur et circuit).
 
 ## Publication
 (à remplir)
