@@ -21,7 +21,7 @@ Un pitch refusé par h ne consomme pas sa place : le pitch suivant reprend le m�
 |---|---|---|---|---|---|---|---|---|
 | 1 | N | fumée sous le capot (pitch du 17/11 ; bouton START retiré, doublon d'un refusé) | en_ep68_hoodfire | — (retiré 17/11, ouverture à refaire) | | | | |
 | 2 | É | siège passager couché, la ceinture ne tient plus (pitch accepté 17/11 17:29 ; galette proposée d'abord, gardée pour le Reel 3) | en_ep69_reclined | 2026-11-17 18:02 | | | | |
-| 3 | N | la galette a une vitesse maximale, 50 mph (accepté 17/11 17:29 avec le siège ; ouverture en enjeu sans faute) | en_ep70_spare | | | | | |
+| 3 | N | la galette a une vitesse maximale, 50 mph (accepté 17/11 17:29 avec le siège ; ouverture en enjeu sans faute) | en_ep70_spare | prévu 2026-11-17 22:15 | | | | |
 | 5 | N | voiture tombée à l'eau : baisser la vitre avant que l'eau l'atteigne (v2 acceptée 17/11 21:06Z ; film v1 prêt, attend h) | en_ep72_sinking | | | | | |
 
 **17/11 19:14 (h) : recette T1-T7 appliquée dès le Reel 4** (`../recherche/2026-11-17_transformation_en_direct_revue.md`). Paire 2 (galette, ancienne forme ; Reel 4, nouvelle) : formes mélangées, hors comparaison. Paire 1 : si le capot est refait dans la nouvelle forme, elle se lit à part. Comparaison propre : paires 3-5 (et celles dont les deux Reels ont la même forme).
