@@ -25,7 +25,10 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
 | 26-29 s | **« Now send this to someone who… »** (quelqu'un de précis : « with jumper cables ») | Carton centré de ≤ 5 mots qui répète le geste (« LAST CLAMP: BARE METAL. »). |
 
 Fixe d'un Reel à l'autre : univers de la pince (`tools/univers_canvas.js`), raton et papa, un seul lieu, 5-6 plans,
-sous-titres en bas, sons réels Mixkit quand ils racontent, Vastness ≈ −20 dB sous la voix. **Couleurs (h 17/11 01:18) :
+sous-titres en bas, Vastness ≈ −20 dB sous la voix. **Sons des moments clés (h 17/11 : « nos tink sont faibles »)** :
+chaque geste qui compte (pince, clic, étincelle, démarrage) a son son réel Mixkit, calé à l'image, dans un trou de voix
+de ≥ 0,3 s, aussi fort et aigu que le claquement de la pince à 0 s (crête ≥ −3 dBFS, ≥ 60 % de l'énergie au-dessus de
+2 kHz dans les 150 ms : `tools/ecoute_mix.py`, consultatif) ; pas de son décoratif. **Couleurs (h 17/11 01:18) :
 l'orange ne reste que sur le mot clé des sous-titres ; le fond reste sombre ; objets et personnages plus colorés,
 visuel plus vivant** (même univers, pas de nouvelle palette).
 
