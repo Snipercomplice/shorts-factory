@@ -16,7 +16,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Ce qui pourrait le faire échouer : ton « campagne de prévention » ; yards peu parlants hors des États-Unis ; le choc dessiné en vue de dessus moins viscéral qu'une vraie vidéo.
 
 ## Publication
-Feu vert de h : 17/11 01:30Z (consigne des 5 Reels de la nuit, déléguée) · publish_at 2026-11-17T05:00:00Z (06:00 Bruxelles, 1er de la journée de New York du 17/11) · IG … / FB …
+Feu vert de h : 17/11 01:30Z (consigne des 5 Reels de la nuit, déléguée) · publish_at 2026-11-17T05:00:00Z · **IG publié 04:50Z** (18134884384820937 ; la tournée GitHub publie IG jusqu'à 30 min avant publish_at, donc 23:50 New York = 4e Reel de la journée NY du 16/11, écart à la règle 3/jour) · FB programmé 05:00Z (1169219702442851)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
