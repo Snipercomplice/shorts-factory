@@ -1,24 +1,26 @@
 {
- "story": "A driver notices smoke coming out from under their car hood and prepares to open the latch. The animation demonstrates that opening the hood during an engine fire is like lifting a lid off a pan fire, feeding fresh air into the flames and causing a flare-up toward the user. Citing the U.S. Fire Administration, the video explicitly advises keeping the hood shut. It instructs drivers to shut off the engine, get everyone out of the vehicle, stand at least 100 feet away, and call 911. It concludes by reminding viewers that cars are replaceable, but people are not.",
- "problem": "Opening the hood or trunk when a car engine is on fire, which feeds fresh oxygen to the flames and creates a dangerous flare-up.",
- "action": "Do not open the hood or trunk if smoke or fire is present. Do turn off the engine, evacuate all passengers, stand at least 100 feet back, and call 911 immediately.",
- "adult": "It is made for adults because it targets drivers and deals with real-world automotive safety, emergency response, and property damage vs. human life.",
+ "story": "A driver notices smoke pouring from under their car hood and considers opening the latch to look. The video uses a pan-fire analogy to explain that lifting the hood introduces fresh air, causing a flash fire aimed right at you. According to the U.S. Fire Administration, drivers should never open a burning hood or trunk. Instead, kill the engine, get all passengers out, back off at least 100 feet, and call 911. The message concludes by reminding viewers that cars are replaceable, but human lives are not.",
+ "problem": "Opening the hood of a car when smoke or fire is present under it, which feeds oxygen to the fire and causes a dangerous flare-up.",
+ "action": "Do NOT open the hood or trunk if you suspect a fire. DO kill the engine, get everyone out of the car, move at least 100 feet away, and call 911.",
+ "adult": "It feels made for adults and teenage drivers, as it addresses vehicle operation, safety decisions behind the wheel, and emergency protocols.",
  "facts": [
-  "Lifting a car hood during an engine fire supplies fresh oxygen, causing the fire to instantly grow and burst toward you.",
-  "The U.S. Fire Administration explicitly warns never to open the hood or trunk if you suspect a fire.",
+  "Lifting a car hood during a fire feeds fresh air to the flames, making it explode open like a pan fire.",
+  "The U.S. Fire Administration recommends never opening the hood or trunk during a vehicle fire.",
   "Bystanders and passengers should move at least 100 feet away from a burning vehicle.",
-  "Turning off the engine stops fuel/power flow before calling emergency services."
+  "You should immediately turn off the engine and call 911 when a vehicle fire occurs."
  ],
- "share": "Yes, I would share it with drivers and family members to ensure they know the crucial safety mistake of opening a smoking car hood.",
- "first_frame": "The first frame shows smoke rising around car headlights with a hand reaching toward the front grille, signaling an emergency and creating tension that encourages watching further.",
- "unclear": [],
- "readable_on_phone": 9,
- "one_fix": "Increase the font size on the U.S. Fire Administration document page so viewers don't have to strain to read the small paragraph text.",
- "_modele": "gemini-3.6-flash",
+ "share": "Yes, I would send it to friends, family, and new drivers because car fires are scary and counterintuitive actions like opening the hood can be fatal.",
+ "first_frame": "The first frame shows a glowing front grill of a vehicle with smoke, creating tension and curiosity about what is happening under the hood.",
+ "unclear": [
+  "The fine print text on the U.S. Fire Administration document document is too small to read fully without zooming in."
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Increase the text size of the U.S. Fire Administration document graphic so it is easier to read quickly on mobile screens.",
+ "_modele": "gemini-3.5-flash",
  "_usage": {
   "promptTokenCount": 1320,
-  "candidatesTokenCount": 463,
-  "totalTokenCount": 2433,
+  "candidatesTokenCount": 490,
+  "totalTokenCount": 2456,
   "promptTokensDetails": [
    {
     "modality": "IMAGE",
@@ -29,7 +31,7 @@
     "tokenCount": 245
    }
   ],
-  "thoughtsTokenCount": 650,
+  "thoughtsTokenCount": 646,
   "serviceTier": "standard"
  }
 }
