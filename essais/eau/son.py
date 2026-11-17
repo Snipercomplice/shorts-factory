@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bande-son du Reel « jusqu'ici » (film.html, en_ep72_sinking). Instants = timeline.json exportée par la scène.
+"""Bande-son du Reel « jusqu'ici » (film.html, en_ep72_sinking), v3 (deux lieux, retour en arrière). Instants = timeline.json exportée par la scène.
 Règle son de h (17/11 12:16) : une AMBIANCE de fond qui sublime + des sons NETS sur 2-3 moments clés, jamais un bruitage par geste.
   - ambiance : l'eau contre la carrosserie (Mixkit 1323, passe-bas), bulles basses (Mixkit 3017) ; dans le creux (12,9-17,6 s)
     tout passe « sous l'eau » (Mixkit 1209, passe-bas 400 Hz), la musique se retire ; on entend la respiration (Mixkit 2232, très bas) ;
@@ -38,7 +38,7 @@ def main():
     sl = bande(lire(f"{P}/sous_leau.wav"), 40, 420); sl = boucle(sl, 0.3, 4.8, N, xf=0.6); sl /= rms(sl)
     amb += sl * courbe([(0, -80), (e("D") - 0.2, -80), (e("D") + 0.5, R0 - 3), (e("E") + 0.3, R0 - 4), (e("press") - 0.4, R0 - 10), (e("press") - 0.1, -80), (e("F"), -80), (DUR, -80)], T)[:, None]
     br = bande(lire(f"{P}/respiration.wav"), 150, 3000)
-    poser(amb, br, e("D") + 0.2, 0.0, 4.6, -9, fi=0.3, fo=0.6)
+    poser(amb, br, e("D") + 0.7, 0.0, 4.6, -9, fi=0.3, fo=0.6)
     # net 1 : la voiture frappe l'eau
     poser(fx, lire(f"{P}/plongeon.wav"), e("splash"), 0.0, 1.0, 2, fi=0.001, fo=0.35)
     poser(fx, claque(), e("splash"), 0, None, -4, fi=0.0005, fo=0.05)
@@ -48,6 +48,10 @@ def main():
     # net 2 : le coup du marteau sur le verre (sec, sans casse)
     poser(fx, haut(lire(f"{P}/verre_marteau.wav"), 400), e("hit") - 0.004, 0.0, 0.2, 0, fi=0.0003, fo=0.08)
     poser(fx, haut(lire(f"{P}/verre_metal.wav"), 1200), e("hit") - 0.006, 0.0, 0.5, -3, fi=0.0003, fo=0.2)
+    # l'eau monte sur la vitre (« up here ») : grondement sourd ; retour en arrière : souffle d'eau inversé, puis tout s'étouffe
+    poser(amb, bande(lire(f"{P}/bulles_profondes.wav"), 60, 900), e("rise"), 0.0, 1.6, R0 + 4, fi=0.15, fo=0.4)
+    rv = haut(lire(f"{P}/eau_qui_coule.wav"), 400)[int(2.0 * SR):int(2.7 * SR)][::-1].copy()
+    poser(fx, rv, e("rew"), 0, None, -8, fi=0.25, fo=0.06)
     # net 3 : clic de l'interrupteur, moteur de vitre, l'eau qui s'engouffre
     clic = haut(lire(f"{S}/en_ep67_epbbrake/interrupteur_tap.wav"), 900)
     poser(fx, clic, e("press") - 0.002, 0, 0.3, 9, fi=0.0003, fo=0.06)
