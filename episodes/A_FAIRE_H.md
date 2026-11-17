@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel 5 (voiture tombée à l'eau, sujet accepté) : scénario v2 « jusqu'ici » à accepter ou corriger avant tout dessin (fil « Pitcher le Reel 5 accrocheur »)
+- Reel 5 « jusqu'ici » (voiture tombée à l'eau, `videos/eau/v1/Eau_Instagram.mp4`, 23,3 s) : regarder, écouter, dire « publie » + créneau (18/11 au plus tôt) + pronostic, ou ce qui cloche (fil « Produire le Reel voiture tombée à l'eau »)
 - Ligne T4 de la recette à trancher : « résultat à 82-88 % » et « fin ≤ 1,5 s après » ne tiennent pas ensemble sur 25 s (le radiateur a gardé la fin courte : résultat à 85-91 %) ; fil « Produire le Reel 4 second radiateur »
 - Reel « capot qui fume » v3 (`videos/capot/v3/Capot_Instagram.mp4`, 26,7 s) : narration parlée, voix de la narratrice, main vivante et capot qui saute sous « Don't » ; regarder, écouter, dire « publie » + créneau ou ce qui cloche (fil « Produire le Reel capot qui fume »)
 - Reel « siège couché » (publié 17/11 19:02) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres. Reel « galette » (`videos/galette/v1/`) : regarder, écouter, dire « publie » ou ce qui cloche (fil « Pitcher le prochain Reel du test »)
