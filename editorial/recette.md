@@ -1,4 +1,4 @@
-# La recette des Reels (proposée le 17/11/2026, en vigueur dès « ok recette » de h)
+# La recette des Reels (en vigueur depuis le 17/11/2026 01:32, « ok recette » de h)
 
 Une seule page. Elle **remplace toutes les règles d'écriture** empilées jusqu'au 16/11 (règlement en 14 règles, accents
 A1-A9, structures S1-S10, accroche « trigger », carton GUIDE en fin) : archivées dans
