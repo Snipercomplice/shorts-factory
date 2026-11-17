@@ -14,11 +14,11 @@ Le danger caché, montré : en roulant, la pression brève est ignorée exprès 
 Bras du test d'ouverture : N (enjeu sans faute prêtée), tiré au sort le 17/11 13:46Z
 0 s : gros plan pédale d'accélérateur coincée au plancher (tapis replié dessus), compte-tours qui grimpe, rugissement
   moteur réel ; le pouce ganté presse START, clic net, rien ne change. Pas de question écrite ; étiquette fine « 60 MPH ».
-Script (6 phrases, 77 mots) :
+Script (6 phrases, 78 mots) :
   1 Your gas pedal just jammed at sixty. You press the engine button. Nothing.
   2 Most people think one tap shuts it off, like in the driveway.
   3 But at speed, a tap is ignored on purpose, so a stray finger can't kill your engine.
-  4 NASA engineers found many owners don't know this.
+  4 U.S. safety regulators say panicked drivers just keep tapping.
   5 Brake with both feet, shift to neutral. If it won't shift, hold the button and count to three.
   6 Now send this to someone with a push-button start.
 Le geste (UN, dit par le narrateur) et ce qu'on voit après : tenir le bouton 3 s (l'anneau se remplit) → aiguille
@@ -58,8 +58,11 @@ Sources primaires ; doublon vérifié : ci-dessous ; aucun Reel publié sur ce s
    pitch 2, manuel Toyota, Zack D. 10,6 M) disait « ne coupez pas le moteur, passez au neutre ». Celui-ci garde cet ordre
    et ajoute ce que personne ne sait : si le neutre refuse, le bouton se tient, il ne se tape pas. Les deux ne se
    produiront pas tous les deux.
-5. **Autorité à revérifier avant la voix** : la phrase NASA vient d'une note citée par la NHTSA ; je la relis dans le
-   rapport NESC (2011) lui-même, sinon la phrase devient « Federal regulators found drivers didn't know. » (bloquant).
+5. **Autorité (phrase 4) remplacée le 17/11** : « NASA engineers found many owners don't know this » reposait sur la
+   note 9 de la NHTSA citant le rapport NESC (p. 44, « many owners are not even aware of this 'hold the button'
+   requirement ») : une affirmation de la NASA, pas un constat mesuré, et lue de seconde main. Nouvelle phrase, dans les
+   mots de la NHTSA elle-même (§ V.B) : « The drivers' accustomed tap motion does not have the expected effect in a moving
+   vehicle in a panic situation » ; « When it does not work, s/he tries it again. »
 
 ## Pronostic de Claude
 Abandon à 3 s : ≈ 25-30 % (ouverture enjeu + son moteur à 0 s, comme la pince). Vues H+24 > 10 k : ≈ 35 % ; > 100 k :
