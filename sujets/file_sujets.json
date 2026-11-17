@@ -455,6 +455,74 @@
       "proche_de": [
         16
       ]
+    },
+    {
+      "id": "beltlock",
+      "statut": "libre",
+      "type": "curiosite",
+      "titre": "Your seatbelt jams on purpose: the weight that decides",
+      "mecanisme": "Enrouleur à blocage d'urgence : un poids monté sur la bobine prend du retard quand la sangle part vite et pousse un linguet dans des dents ; une bille d'acier (ou un pendule) verrouille au freinage",
+      "fausse_intuition": "La ceinture se coince parce qu'elle est usée ou capricieuse",
+      "preuve_croyance": "Tout le monde a tiré plus fort sur une ceinture bloquée ; manuels Mazda/Hyundai : laisser remonter, tirer doucement",
+      "perte": {
+        "nature": "aucune",
+        "chiffre": "—",
+        "a_0s": false
+      },
+      "destinataire": "celui qui se bat avec sa ceinture tous les matins",
+      "erreur_raton": "—",
+      "action": null,
+      "scenes": [
+        "cabin"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "49 CFR 571.209",
+        "brevet US 5 014 926",
+        "manuels Mazda CX-5 et Hyundai"
+      ],
+      "S": 3,
+      "E": 1,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        7
+      ]
+    },
+    {
+      "id": "lugnuts",
+      "statut": "pris",
+      "type": "geste_utile",
+      "titre": "Flat tire? Loosen the nuts before you jack it up",
+      "mecanisme": "En l'air, une roue libre tourne avec la clé ; au sol, le frottement du pneu sur la route la tient : desserrer chaque écrou ½ tour avant de lever (Volvo, Lexus, Kia, Haynes)",
+      "fausse_intuition": "Roue crevée : on lève d'abord, on dévisse ensuite",
+      "preuve_croyance": "Ordre spontané de la plupart ; manuels qui doivent l'écrire en avertissement",
+      "perte": {
+        "nature": "sécurité",
+        "chiffre": "—",
+        "a_0s": false
+      },
+      "destinataire": "quelqu'un qui n'a jamais changé une roue",
+      "erreur_raton": "—",
+      "action": "Desserrer ½ tour chaque écrou au sol, puis lever",
+      "scenes": [
+        "cabin"
+      ],
+      "scene_manquante": null,
+      "sources": [
+        "49 CFR 571.209",
+        "brevet US 5 014 926",
+        "manuels Mazda CX-5 et Hyundai"
+      ],
+      "S": 3,
+      "E": 1,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        7
+      ]
     }
   ]
 }

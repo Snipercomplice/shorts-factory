@@ -1,0 +1,30 @@
+{
+ "story": "A car is parked outside a house at night while the key fob hangs near the front door. Two thieves arrive and use a relay device to intercept the signal from the fob inside the house. They transmit this signal to the car, tricking it into unlocking so they can steal it. The video demonstrates how the signal travels through walls to reach the vehicle. Finally, the owner prevents this by placing the key fob into a signal-blocking Faraday pouch.",
+ "problem": "Keyless car theft via relay attacks, where criminals exploit the signal of a fob kept too close to the front door.",
+ "fix": "Store the car key fob in a signal-blocking pouch or container to prevent the signal from being intercepted.",
+ "first_frame": "A car is parked in front of a house at night with its headlights on. It sets a quiet, suburban scene but leaves me curious about why the car is the focus.",
+ "unclear": [
+  "The specific function of the grid of car icons in the middle frames",
+  "The exact nature of the handheld devices used by the thieves"
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Label the signal-blocking pouch to clearly identify it as a security measure.",
+ "_modele": "gemini-3-flash-preview",
+ "_usage": {
+  "promptTokenCount": 1281,
+  "candidatesTokenCount": 276,
+  "totalTokenCount": 2517,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 181
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1100
+   }
+  ],
+  "thoughtsTokenCount": 960,
+  "serviceTier": "standard"
+ }
+}

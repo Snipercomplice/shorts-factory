@@ -12,7 +12,7 @@ Ce qu'il refuse (ALERTE) :
   - indicateur absent, apparu après 5 s ou visible moins de 40 % du temps ;
   - deux courbes orange dans un graphe ; courbe pointillée sans étiquette ou tracée > 0,4 s avant elle ; deux voies orange dans une vue de dessus (une chose orange par plan) ;
   - musique hors licence Mixkit (h : aucun crédit) ou identique au dernier épisode publié ;
-  - carton final hors 1-2 s ; dernière phrase sans « send … to someone » ;
+  - carton final hors 1-2 s ; consigne d'envoi « send … to someone » dans le script (interdite depuis le 17/11, h) ;
   - texte : hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; check_script.py en alerte (hors accroche/durée) ;
   - sous-titres : un groupe plus long que max_chars (18) ;
   - variété (h 31/10) : moins de 4 plans pas vus dans les 5 épisodes précédents (tools/plans_vus.py) ; `flip` sur
@@ -268,11 +268,13 @@ def check_text(script, words, voice_end, ep_dir, R, run_script=True):
     buts = len(re.findall(r"\bbut\b", text, re.I))
     if buts > 1:
         R.alert("texte", f"{buts} « but » (une seule bascule)")
-    last = script["lines"][-1]["text"]
-    if script.get("fin") == "implicite":
-        R.ok("texte", "fin implicite (brief §2 bis, test A/B 31/10) : la dernière phrase donne un rôle au spectateur ou retombe sur la personne")
-    elif not re.search(r"\bsend (it|this)\b.*\bto (someone|anyone|a friend|your)\b", last, re.I):
-        R.alert("texte", f"dernière phrase sans appel au partage « send it to someone who… » (ou script.json fin: \"implicite\") : « {last} »")
+    # h 17/11 16:30 : l'envie d'envoyer vient du film, jamais d'une consigne (recette § 2-3).
+    consigne = [l["text"] for l in script["lines"]
+                if re.search(r"\b(send|share|tag|forward)\b.*\b(someone|anyone|a friend|your|this)\b", l["text"], re.I)]
+    if consigne:
+        R.alert("texte", f"consigne d'envoi dans le script (interdite, recette § 3) : « {consigne[-1]} »")
+    else:
+        R.ok("texte", "aucune consigne d'envoi")
     if run_script:
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "check_script.py"), ep_dir], capture_output=True, text=True)
         for line in r.stdout.splitlines():

@@ -23,16 +23,19 @@ concurrency:
 jobs:
   publier:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60   # attente d'un créneau Instagram proche (≤ 20 min) + traitement + second essai
     env:
       UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
       FACEBOOK_TOKEN_JSON: ${{ secrets.FACEBOOK_TOKEN_JSON }}
       INSTAGRAM_TOKEN_JSON: ${{ secrets.INSTAGRAM_TOKEN_JSON }}
+      # notre API YouTube (tools/youtube_api.py) : n'est utilisée que si la variable vaut 1, après l'audit Google
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+      YOUTUBE_API_AUDITE: ${{ vars.YOUTUBE_API_AUDITE }}
     steps:
       - name: Rien à faire sans jeton
         id: jetons
         run: |
-          if [ -z "$UPLOADPOST_API_KEY$FACEBOOK_TOKEN_JSON$INSTAGRAM_TOKEN_JSON" ]; then
+          if [ -z "$UPLOADPOST_API_KEY$FACEBOOK_TOKEN_JSON$INSTAGRAM_TOKEN_JSON$YOUTUBE_TOKEN_JSON" ]; then
             echo "Aucun secret de publication : la tournée du Mac publie seule (docs/publication_cloud.md)."; echo "ok=0" >> "$GITHUB_OUTPUT"
           else echo "ok=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
@@ -53,6 +56,7 @@ jobs:
           [ -n "$INSTAGRAM_TOKEN_JSON" ] && printf '%s' "$INSTAGRAM_TOKEN_JSON" > "$C/instagram_token.json"
           export INSTAGRAM_SANS_RENOUVELLEMENT=1
           [ -n "$UPLOADPOST_API_KEY" ] && { python3 tools/youtube_uploadpost.py --test || true; }
+          [ -n "$YOUTUBE_TOKEN_JSON" ] && { python3 tools/youtube_api.py --test || true; }
           [ -f "$C/facebook_token.json" ] && { python3 tools/facebook_publish.py --test || true; }
           [ -f "$C/instagram_token.json" ] && { python3 tools/instagram_publish.py --test || true; }
           true

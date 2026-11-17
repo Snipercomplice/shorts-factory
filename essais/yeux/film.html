@@ -1,0 +1,396 @@
+<!doctype html>
+<!-- Expérience hors niche (h 16/11/2026 12:43 UTC, carte blanche) : « In a mirror, your eyes never move. » Hors gel du règlement auto.
+     Un lieu : la salle de bains, le miroir vu par « toi » (l'écran du téléphone = le miroir). Le personnage est le reflet du spectateur, de face.
+     A  miroir : regard fixe, banderole CAN YOU SEE THEM MOVE? ; « left eye / right » : anneau orange, les iris sautent d'un coup (aucune image entre deux) ;
+        « nothing in between » : positions fantômes en pointillé et « ? »
+     B  deux bandeaux : THEY SEE (ralenti : l'iris glisse, traînée) / YOU SEE (l'iris saute)
+     C  bande de film : les images partent des yeux (à droite), passent la porte BRAIN, arrivent à « YOU SEE » (à gauche) ; « deletes the blur » : les images
+        floues deviennent des trous ; compteur EYE JUMPS A DAY 0 → 100,000+ (la bande accélère) ; arrêt sur un trou « ? » ; l'image suivante recule et s'étire
+        dans le trou (◀ BACK IN TIME)
+     D  miroir : l'horloge plantée depuis 0 s ; le regard saute sur l'horloge, poussée ; la trotteuse reste figée sur la 1re seconde (barres 1 > 2 = 3)
+     E  vue subjective : le téléphone en main, caméra frontale : les yeux glissent, visibles (◀ PAST) ; « Look left / Then right » ; CAUGHT ✓
+     F  carton : TRY IT NOW / MIRROR / FRONT CAMERA.
+     Faits (relus le 16/11) : Yarrow et al., Nature 414:302 (2001) (horloge figée ; 880 ms vues = 1 s jugée ; antidatage de l'image d'après) ;
+     Binda & Morrone, Annu. Rev. Vis. Sci. 4:193 (2018) (2-3 saccades par seconde ; le mouvement de l'image rétinienne échappe complètement) ;
+     Mathôt, cogsci.nl (miroir : on ne voit pas ses yeux bouger ; caméra frontale : léger retard, on voit les saccades). 2-3/s × 16 h = 115-173 k/jour.
+     Voix : voix/voix_montee.wav (repères voix/reperes.json, ×1,12), décalée de VD. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/yeux/film.html sortie.mp4 --fps 30   (?muet ou --set MUET=1 : sans textes, lecture à l'aveugle) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const bump = (t, t0, d = 0.45) => t < t0 || t > t0 + d ? 0 : Math.sin(cl((t - t0) / d) * Math.PI);
+const SKIN = '#E7B48D', SKIN_D = '#C98C66', SKIN_L = '#F3C9A4', HAIR = '#2A1D17', HAIR_L = '#47332A', IRIS = '#8A5A2E', IRIS_D = '#3F2614', SCLERA = '#FAF6F0';
+const TILE = '#22364B', TILE_L = '#2B4560', GROUT = '#162434', GREEN = '#7ED87E';
+// ------------------------------------------------------------------ temps : voix/reperes.json (×1,12) + VD
+const VD = 0.3;
+const R = {hook: 0.0, hook_fin: 1.813, left: 2.126, left_fin: 2.982, right: 3.25, right_fin: 3.901, jump: 4.259, jump_fin: 4.697, nothing: 4.876, nothing_fin: 6.818, friend: 7.175, friend_fin: 8.345, cant: 8.613, cant_fin: 9.209, because: 9.566, because_fin: 11.071, blur: 11.205, blur_fin: 12.765, count: 13.123, count_fin: 15.123, gaps: 15.525, gaps_fin: 16.983, fills: 17.251, fills_fin: 19.197, stretch: 19.331, stretch_fin: 20.479, clock: 20.881, clock_fin: 24.49, camera: 24.936, camera_fin: 26.724, late: 26.831, late_fin: 28.048, open: 28.45, open_fin: 28.84, lookleft: 29.108, lookleft_fin: 29.674, thenright: 29.897, thenright_fin: 30.347, catch: 30.615, catch_fin: 31.971};
+const V = {}; for (const k in R) V[k] = R[k] + VD;
+const T = { split: V.friend - 0.12, strip: V.because - 0.12, gate: V.blur + 0.35, cnt0: V.count + 0.15, cnt1: V.count_fin - 0.15, stop: V.gaps + 0.55,
+  fill0: V.fills + 0.35, fill1: V.fills + 1.25, next: V.fills + 1.0, str0: V.stretch, str1: V.stretch + 0.7, clockCut: V.clock - 0.1, glance: V.clock + 0.95,
+  camCut: V.camera - 0.12, past: V.camera + 1.15, sw1: V.late + 0.1, sw2: V.late + 0.75, swL: V.lookleft + 0.12, swR: V.thenright + 0.08, caught: V.catch + 0.25 };
+T.card = V.catch_fin + 0.4; T.end = T.card + 2.1;
+window.DUR = T.end; window.SHOTS = [0, T.split, T.strip, T.clockCut, T.camCut, T.card, T.end]; window.COUPES = [T.split, T.strip, T.clockCut, T.camCut, T.card];
+// sous-titres : segments coupés en groupes au prorata des lettres (« | ») ; *mot* = mot clé orange
+const SEGS = [[V.hook, V.hook_fin, 'In a *mirror,* | your eyes | *never move.*'], [V.left, V.left_fin, 'Look at your | *left* eye...'], [V.right, V.right_fin, 'now your *right.*'],
+  [V.jump, V.jump_fin, 'They *jump,*'], [V.nothing, V.nothing_fin, 'and you see | *nothing* | in between.'], [V.friend, V.friend_fin, 'Your *friend* | sees them move.'], [V.cant, V.cant_fin, "You *can't.*"],
+  [V.because, V.because_fin, 'Because every time | your eyes *jump,*'], [V.blur, V.blur_fin, 'your brain | *deletes* the blur.'], [V.count, V.count_fin, 'And they jump | over a *hundred* | *thousand* times | a day.'],
+  [V.gaps, V.gaps_fin, "So why don't you | see the *gaps?*"], [V.fills, V.fills_fin, 'Your brain *fills* them | with what | comes *next,*'], [V.stretch, V.stretch_fin, 'stretched | *back in time.*'],
+  [V.clock, V.clock_fin, "That's why, | when you glance | at a *clock,* | the first second | lasts *too long.*"], [V.camera, V.camera_fin, 'But your | *front camera* | shows you | the *past,*'],
+  [V.late, V.late_fin, 'a split | second *late.*'], [V.open, V.open_fin, '*Open* it.'], [V.lookleft, V.lookleft_fin, 'Look *left.*'], [V.thenright, V.thenright_fin, 'Then *right.*'],
+  [V.catch, V.catch_fin, 'And *catch* | your eyes *moving.*']];
+const SUBS = []; for (const [a, b, s] of SEGS) { const parts = s.split('|').map(x => x.trim()); const L = parts.map(p => p.replace(/\*/g, '').length), tot = L.reduce((x, y) => x + y, 0); let u = a;
+  parts.forEach((p, i) => { const d = (b - a) * L[i] / tot; SUBS.push([u, u + d + (i === parts.length - 1 ? 0.12 : 0), p]); u += d; }); }
+
+// ------------------------------------------------------------------ regard : sauts (saccades)
+// SNAP : la position change d'un coup (ce que TU vois dans le miroir) ; GLIDE : l'iris glisse (ralenti, ou caméra en retard), traînée.
+const GA = [[0, 0, 0], [0.55, -0.5, 0], [1.15, 0.5, 0], [1.7, 0, 0], [V.left + 0.62, -0.62, 0], [V.right + 0.32, 0.62, 0], [V.jump + 0.08, -0.62, 0], [V.nothing + 0.45, 0.62, 0], [V.nothing + 1.05, -0.62, 0], [V.nothing + 1.6, 0.62, 0]];
+const GB = [[0, 0.62, 0], [T.split + 0.35, -0.62, 0], [T.split + 1.25, 0.62, 0], [T.split + 2.1, -0.62, 0]];
+const GD = [[0, 0, 0], [T.glance, 0.78, -0.62]];
+const GE = [[0, 0, 0], [T.sw1, -0.62, 0], [T.sw2, 0.3, 0], [T.swL, -0.7, 0], [T.swR, 0.7, 0], [T.caught, -0.7, 0], [T.caught + 0.5, 0.55, 0]];
+function gazeSnap(G, t) { let k = 0; while (k + 1 < G.length && t >= G[k + 1][0]) k++; return [G[k][1], G[k][2]]; }
+function gazeGlide(G, t, d) { let k = 0; while (k + 1 < G.length && t >= G[k + 1][0]) k++; if (k === 0) return [G[0][1], G[0][2]];
+  const u = sm(G[k][0], G[k][0] + d, t); return [lerp(G[k - 1][1], G[k][1], u), lerp(G[k - 1][2], G[k][2], u)]; }
+function trailOf(G, t, d) { const tr = []; for (let i = 1; i <= 6; i++) { const [x, y] = gazeGlide(G, t - i * d * 0.12, d); tr.push([x, y, 0.32 * (1 - i / 7)]); } return tr; }
+// ------------------------------------------------------------------ horloge (plantée au mur dès 0 s)
+const TICKS = []; for (let s = 0.5; s < T.split; s += 1) TICKS.push(s); for (let s = T.clockCut + 0.25; s < T.glance; s += 1) TICKS.push(s);
+TICKS.push(T.glance + 1.35, T.glance + 2.3, T.glance + 3.25);
+function secHand(t) { let n = 0, last = -9; for (const s of TICKS) if (s <= t) { n++; last = s; } return 6 * (n + 37) + jolt(t, last, 2.2, 55, 14); }
+
+// ------------------------------------------------------------------ dessin : un œil, le visage, la salle de bains
+function eye(x, y, s, gx, gy, o = {}) {      // amande ; gx, gy ∈ [-1, 1] ; o.trail = [[gx, gy, alpha]] ; o.blink 0..1 ; o.streak (bande floue)
+  const w = 78 * s, h = 46 * s;
+  g.save(); g.beginPath(); g.moveTo(x - w, y); g.bezierCurveTo(x - w * 0.45, y - h * 1.32, x + w * 0.45, y - h * 1.32, x + w, y + h * 0.02);
+  g.bezierCurveTo(x + w * 0.45, y + h * 0.98, x - w * 0.45, y + h * 0.98, x - w, y); g.closePath();
+  g.fillStyle = SCLERA; g.fill(); g.save(); g.clip();
+  g.fillStyle = 'rgba(160,110,90,0.18)'; g.fillRect(x - w, y - h * 1.4, w * 2, h * 0.75);
+  const ir = 34 * s, ix = gx * 40 * s, iy = gy * 15 * s;
+  if (o.streak) { g.globalAlpha = o.streak; g.fillStyle = lin(x - w, 0, x + w, 0, [[0, 'rgba(138,90,46,0)'], [0.5, 'rgba(110,70,36,0.85)'], [1, 'rgba(138,90,46,0)']]);
+    g.beginPath(); g.ellipse(x, y + iy, w * 0.9, ir * 0.95, 0, 0, TAU); g.fill(); g.globalAlpha = 1; }
+  (o.trail || []).forEach(([tx, ty, a]) => { g.globalAlpha = a; g.fillStyle = IRIS; g.beginPath(); g.arc(x + tx * 40 * s, y + ty * 15 * s, ir, 0, TAU); g.fill(); });
+  g.globalAlpha = o.irisA === undefined ? 1 : o.irisA;
+  g.fillStyle = rad(x + ix, y + iy, ir * 0.2, ir, [[0, '#B9853F'], [0.55, IRIS], [0.92, IRIS_D], [1, '#2A190D']]); g.beginPath(); g.arc(x + ix, y + iy, ir, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(60,35,15,0.35)'; g.lineWidth = 1.6 * s; for (let k = 0; k < 14; k++) { const a = k / 14 * TAU; g.beginPath(); g.moveTo(x + ix + Math.cos(a) * ir * 0.45, y + iy + Math.sin(a) * ir * 0.45); g.lineTo(x + ix + Math.cos(a) * ir * 0.85, y + iy + Math.sin(a) * ir * 0.85); g.stroke(); }
+  g.fillStyle = '#120B07'; g.beginPath(); g.arc(x + ix, y + iy, ir * 0.42, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.92)'; g.beginPath(); g.arc(x + ix - ir * 0.32, y + iy - ir * 0.36, ir * 0.2, 0, TAU); g.fill();
+  g.globalAlpha = 1;
+  // ombre de la paupière
+  g.fillStyle = lin(0, y - h, 0, y - h * 0.2, [[0, 'rgba(90,50,40,0.35)'], [1, 'rgba(90,50,40,0)']]); g.fillRect(x - w, y - h * 1.4, w * 2, h * 1.2);
+  // clignement : la paupière descend
+  const b = o.blink || 0; if (b > 0) { g.fillStyle = SKIN; g.fillRect(x - w, y - h * 1.4, w * 2, h * 1.4 + h * 2.2 * b - h * 0.4); }
+  g.restore();
+  g.lineCap = 'round'; g.strokeStyle = '#2B1A14'; g.lineWidth = 6 * s;
+  g.beginPath(); g.moveTo(x - w * 1.02, y + 2 * s); g.bezierCurveTo(x - w * 0.45, y - h * 1.34 + h * 2.2 * b, x + w * 0.45, y - h * 1.34 + h * 2.2 * b, x + w * 1.04, y - 2 * s); g.stroke();
+  g.strokeStyle = 'rgba(150,95,70,0.55)'; g.lineWidth = 2.5 * s; g.beginPath(); g.moveTo(x - w * 0.8, y - h * 1.3); g.quadraticCurveTo(x, y - h * 1.75, x + w * 0.85, y - h * 1.25); g.stroke();
+  g.restore();
+}
+const EYE_Y = -30, EYE_X = 108;
+function face(o) {                                // le reflet de « toi », de face, tête centrée en (0,0) ; demi-largeur ≈ 250
+  const [gx, gy] = o.gaze || [0, 0];
+  // capuche / épaules
+  g.fillStyle = '#D9551A'; g.beginPath(); g.ellipse(0, 330, 230, 90, 0, 0, TAU); g.fill();
+  g.fillStyle = lin(0, 300, 0, 900, [[0, ORANGE], [1, '#C9500F']]); g.beginPath(); g.moveTo(-470, 900); g.bezierCurveTo(-450, 520, -330, 400, -140, 360);
+  g.lineTo(140, 360); g.bezierCurveTo(330, 400, 450, 520, 470, 900); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(120,40,0,0.35)'; g.lineWidth = 6; g.beginPath(); g.moveTo(-60, 420); g.lineTo(-70, 560); g.moveTo(60, 420); g.lineTo(70, 560); g.stroke();
+  // cou
+  g.fillStyle = SKIN_D; g.beginPath(); g.moveTo(-85, 190); g.lineTo(-90, 375); g.quadraticCurveTo(0, 410, 90, 375); g.lineTo(85, 190); g.fill();
+  // oreilles
+  [-1, 1].forEach(sd => { g.fillStyle = SKIN_D; g.beginPath(); g.ellipse(sd * 246, 10, 40, 62, sd * 0.12, 0, TAU); g.fill();
+    g.fillStyle = SKIN; g.beginPath(); g.ellipse(sd * 242, 8, 28, 48, sd * 0.12, 0, TAU); g.fill(); });
+  // visage
+  g.fillStyle = rad(-60, -80, 40, 360, [[0, SKIN_L], [0.6, SKIN], [1, SKIN_D]]);
+  g.beginPath(); g.moveTo(0, -315); g.bezierCurveTo(150, -315, 252, -230, 254, -60); g.bezierCurveTo(256, 80, 220, 200, 120, 270);
+  g.bezierCurveTo(70, 305, -70, 305, -120, 270); g.bezierCurveTo(-220, 200, -256, 80, -254, -60); g.bezierCurveTo(-252, -230, -150, -315, 0, -315); g.fill();
+  // joues
+  [-1, 1].forEach(sd => { g.fillStyle = rad(sd * 150, 90, 5, 70, [[0, 'rgba(230,120,100,0.28)'], [1, 'rgba(230,120,100,0)']]); g.fillRect(sd * 150 - 80, 10, 160, 160); });
+  // cheveux
+  g.fillStyle = HAIR; g.beginPath(); g.moveTo(-262, -20); g.bezierCurveTo(-300, -220, -190, -370, 0, -372); g.bezierCurveTo(190, -372, 300, -220, 262, -20);
+  g.bezierCurveTo(250, -120, 230, -170, 190, -200); g.bezierCurveTo(140, -165, 70, -215, 20, -190); g.bezierCurveTo(-30, -225, -110, -170, -160, -210);
+  g.bezierCurveTo(-220, -170, -245, -110, -262, -20); g.fill();
+  g.strokeStyle = HAIR_L; g.lineWidth = 7; g.lineCap = 'round'; [[-150, -320, -60, -250], [-40, -345, 30, -270], [90, -330, 150, -250]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo((a + c) / 2 + 20, (b + d) / 2 - 20, c, d); g.stroke(); });
+  // sourcils
+  const br = o.brow || 0; g.strokeStyle = HAIR; g.lineWidth = 17; g.lineCap = 'round';
+  [-1, 1].forEach(sd => { g.beginPath(); g.moveTo(sd * 50, -112 - br * 18); g.quadraticCurveTo(sd * 110, -140 - br * 26, sd * 172, -118 - br * 14); g.stroke(); });
+  // yeux
+  const tr = o.trail || [], bl = o.blink || 0;
+  eye(-EYE_X, EYE_Y, 1, gx, gy, { trail: tr, blink: bl, streak: o.streak, irisA: o.irisA });
+  eye(EYE_X, EYE_Y, 1, gx, gy, { trail: tr, blink: bl, streak: o.streak, irisA: o.irisA });
+  // nez
+  g.strokeStyle = 'rgba(170,105,75,0.75)'; g.lineWidth = 6; g.beginPath(); g.moveTo(10, 10); g.quadraticCurveTo(30, 75, 8, 96); g.stroke();
+  g.fillStyle = 'rgba(160,95,70,0.45)'; [-1, 1].forEach(sd => { g.beginPath(); g.ellipse(sd * 24, 100, 12, 7, 0, 0, TAU); g.fill(); });
+  // bouche
+  const m = o.mouth || 'flat'; g.strokeStyle = '#9A4B3C'; g.lineWidth = 9;
+  if (m === 'o') { g.fillStyle = '#5A2420'; g.beginPath(); g.ellipse(0, 172, 24, 30, 0, 0, TAU); g.fill(); }
+  else if (m === 'smile') { g.beginPath(); g.moveTo(-62, 160); g.quadraticCurveTo(0, 205, 62, 160); g.stroke(); }
+  else { g.beginPath(); g.moveTo(-48, 170); g.quadraticCurveTo(0, 180, 48, 168); g.stroke(); }
+}
+function clockAt(x, y, r, t) {
+  g.save(); shadow(18, 'rgba(0,0,0,0.4)', 0, 8); g.fillStyle = '#E9E2D4'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); noShadow();
+  g.lineWidth = r * 0.12; g.strokeStyle = '#1A2533'; g.stroke();
+  for (let k = 0; k < 60; k++) { const a = k / 60 * TAU, big = k % 5 === 0; g.strokeStyle = big ? '#1A2533' : 'rgba(26,37,51,0.45)'; g.lineWidth = big ? r * 0.05 : r * 0.018;
+    g.beginPath(); g.moveTo(x + Math.sin(a) * r * (big ? 0.72 : 0.8), y - Math.cos(a) * r * (big ? 0.72 : 0.8)); g.lineTo(x + Math.sin(a) * r * 0.86, y - Math.cos(a) * r * 0.86); g.stroke(); }
+  const hand = (deg, len, wdt, col, back = 0.12) => { const a = deg * Math.PI / 180; g.strokeStyle = col; g.lineWidth = wdt; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x - Math.sin(a) * r * back, y + Math.cos(a) * r * back); g.lineTo(x + Math.sin(a) * r * len, y - Math.cos(a) * r * len); g.stroke(); };
+  hand(305, 0.48, r * 0.08, '#1A2533'); hand(52, 0.7, r * 0.055, '#1A2533'); hand(secHand(t), 0.8, r * 0.025, ORANGE, 0.22);
+  g.fillStyle = ORANGE; g.beginPath(); g.arc(x, y, r * 0.06, 0, TAU); g.fill();
+  g.restore();
+}
+function bathroom(t, light = 1) {                 // le mur derrière toi, vu dans le miroir (coordonnées du monde, tête en (540, 900))
+  g.fillStyle = TILE; g.fillRect(-600, -400, 2300, 2800);
+  g.strokeStyle = GROUT; g.lineWidth = 6; for (let x = -600; x < 1700; x += 130) { g.beginPath(); g.moveTo(x, -400); g.lineTo(x, 2400); g.stroke(); }
+  for (let y = -400; y < 2400; y += 130) { g.beginPath(); g.moveTo(-600, y); g.lineTo(1700, y); g.stroke(); }
+  g.fillStyle = rad(560, 380, 60, 900, [[0, `rgba(255,214,160,${0.32 * light})`], [1, 'rgba(255,214,160,0)']]); g.fillRect(-600, -400, 2300, 2800);
+  // étagère + gobelet (à gauche), serviette (à droite, sous l'horloge)
+  g.fillStyle = '#C7BBA6'; g.fillRect(70, 640, 230, 18); g.fillStyle = '#7FB2C9'; rr(150, 560, 62, 82, 10, '#7FB2C9');
+  g.strokeStyle = CREAM; g.lineWidth = 8; g.beginPath(); g.moveTo(168, 565); g.lineTo(150, 500); g.moveTo(192, 565); g.lineTo(206, 492); g.stroke();
+  rr(880, 700, 160, 300, 18, '#B9C7B0'); g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(880, 760, 160, 14);
+  clockAt(840, 450, 92, t);
+}
+function mirrorFrame(a = 1) {                     // cadre du miroir (écran) + reflets diagonaux
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.moveTo(120, 0); g.lineTo(300, 0); g.lineTo(-60, 700); g.lineTo(-60, 350); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.035)'; g.beginPath(); g.moveTo(1080, 1050); g.lineTo(1080, 1250); g.lineTo(760, 1920); g.lineTo(620, 1920); g.fill();
+  g.lineWidth = 26; g.strokeStyle = '#CDBF9F'; g.beginPath(); g.roundRect(13, 13, 1054, 1894, 46); g.stroke();
+  g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,0.45)'; g.beginPath(); g.roundRect(28, 28, 1024, 1864, 34); g.stroke();
+  g.restore();
+}
+function vignette(k = 0.45) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 520, 1250, [[0, 'rgba(4,6,12,0)'], [1, `rgba(4,6,12,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+// ------------------------------------------------------------------ caméra
+function keyCam(K, t) { let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const [t0, z0, x0, y0] = K[i - 1], [t1, z1, x1, y1] = K[i]; const u = sm(t0, t1, t);
+  return [Math.exp(lerp(Math.log(z0), Math.log(z1), u)), lerp(x0, x1, u), lerp(y0, y1, u)]; }
+const KA = [[0, 1.42, 540, 880], [V.left, 1.5, 540, 875], [V.jump, 1.9, 540, 870], [T.split, 2.05, 540, 870]];
+const KD = [[T.clockCut, 1.05, 620, 760], [T.glance + 0.05, 1.05, 620, 760], [T.glance + 0.65, 2.7, 840, 490], [T.camCut, 2.8, 840, 490]];
+
+// ------------------------------------------------------------------ plans
+function shotMirror(t, K, G, o = {}) {
+  let [z, cx, cy] = keyCam(K, t); z *= 1 + 0.004 * Math.sin(t * 0.9); cx += 2.5 * Math.sin(t * 0.7); cy += 2 * Math.sin(t * 0.5 + 1);
+  g.save(); cam(z, cx, cy); bathroom(t);
+  g.translate(540, 900); const gz = gazeSnap(G, t);
+  face({ gaze: gz, blink: o.blink ? o.blink(t) : 0, brow: o.brow ? o.brow(t) : 0, mouth: o.mouth ? o.mouth(t) : 'flat' });
+  if (o.extra) o.extra(t);
+  g.restore();
+  return [z, cx, cy];
+}
+const blinkA = t => bump(t, V.left - 0.25, 0.2);
+function ringsA(t) {                              // anneaux orange (œil gauche, puis droit) ; positions fantômes « nothing in between »
+  const aL = ss(V.left + 0.2, V.left + 0.4, t) * (1 - ss(V.right + 0.2, V.right + 0.35, t)), aR = ss(V.right + 0.15, V.right + 0.3, t) * (1 - ss(V.jump - 0.05, V.jump + 0.1, t));
+  g.lineWidth = 9; g.strokeStyle = ORANGE;
+  if (aL > 0.01) { g.globalAlpha = aL; g.beginPath(); g.ellipse(-EYE_X, EYE_Y, 112 + 8 * bump(t, V.left + 0.2, 0.3), 80, 0, 0, TAU); g.stroke(); }
+  if (aR > 0.01) { g.globalAlpha = aR; g.beginPath(); g.ellipse(EYE_X, EYE_Y, 112 + 8 * bump(t, V.right + 0.15, 0.3), 80, 0, 0, TAU); g.stroke(); }
+  g.globalAlpha = 1;
+  const aG = ss(V.nothing + 0.15, V.nothing + 0.4, t) * (1 - ss(T.split - 0.2, T.split, t));
+  if (aG > 0.01 && !MUET) { g.globalAlpha = aG; g.setLineDash([10, 9]); g.lineWidth = 5; g.strokeStyle = ORANGE;
+    [-EYE_X, EYE_X].forEach(ex => { [-1, 1].forEach(sd => { g.beginPath(); g.arc(ex + sd * 0.62 * 40, EYE_Y, 34, 0, TAU); g.stroke(); }); });
+    g.setLineDash([]); g.globalAlpha = 1;
+    g.save(); g.globalAlpha = aG; g.translate(0, -230); g.scale(1 + 0.15 * bump(t, V.nothing + 0.15, 0.35), 1 + 0.15 * bump(t, V.nothing + 0.15, 0.35));
+    g.fillStyle = 'rgba(14,22,33,0.9)'; g.beginPath(); g.arc(0, 0, 50, 0, TAU); g.fill(); txt('?', 0, 4, 70, ORANGE, 1, 900); g.restore(); }
+}
+function panel(t, y, h, lab, glide) {             // B : bandeau des yeux, ralenti (glide) ou miroir (snap)
+  const op = sm(T.split, T.split + 0.25, t), hh = h * op, yy = y + (h - hh) / 2;
+  g.save(); g.beginPath(); g.roundRect(40, yy, 1000, hh, 34); g.clip();
+  g.translate(540, yy + hh / 2); g.scale(2.35, 2.35); g.translate(-540, -870);
+  bathroom(t); g.translate(540, 900);
+  const d = 0.42, gz = glide ? gazeGlide(GB, t, d) : gazeSnap(GB, t);
+  face({ gaze: gz, trail: glide ? trailOf(GB, t, d) : [], blink: 0, mouth: 'flat' });
+  g.restore();
+  g.save(); g.lineWidth = 5; g.strokeStyle = glide ? 'rgba(244,241,234,0.6)' : ORANGE; g.beginPath(); g.roundRect(40, yy, 1000, hh, 34); g.stroke(); g.restore();
+  if (!MUET && op > 0.9) { pillL(lab, 90, yy + 62, 1, glide ? CREAM : ORANGE); }
+  if (!glide && !MUET) { const a = bump(t, V.cant + 0.05, 0.9); if (a > 0.01) { g.save(); g.globalAlpha = a; txt('NO MOVE', 820, yy + 62, 50, ORANGE, 1, 900); g.restore(); } }
+}
+function pillL(s, x, y, a, col, size = 42) { g.save(); g.globalAlpha = a; g.font = `800 ${size}px Inter, Arial, sans-serif`; const w = g.measureText(s).width + 52; rr(x - 10, y - size * 0.85, w, size * 1.7, size * 0.85, 'rgba(14,22,33,0.88)');
+  g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x + 16, y + 2); g.restore(); }
+function shotSplit(t) {
+  g.fillStyle = '#0E1621'; g.fillRect(0, 0, 1080, 1920);
+  panel(t, 300, 540, 'THEY SEE · slow-mo', true);
+  panel(t, 880, 540, 'YOU SEE', false);
+}
+// ---- C : bande de film
+const FW = 250, FH = 168, STEP = 272, SY = 930;
+const PAT = ['L', 'L', 'B', 'R', 'R', 'B'];
+function speed(t) { if (t < T.cnt0) return 300; if (t < T.cnt1) return lerp(300, 2600, sm(T.cnt0, T.cnt0 + 0.8, t)); return lerp(2600, 0, sm(T.cnt1, T.stop, t)); }
+const SCR = (() => { const arr = []; let s = 0; for (let t = T.strip; t <= T.clockCut + 0.05; t += 1 / 240) { arr.push(s); s += speed(t) / 240; } return arr; })();
+const scroll = t => SCR[Math.max(0, Math.min(SCR.length - 1, Math.round((t - T.strip) * 240)))];
+const S_STOP = scroll(T.stop + 0.01);
+const HOLE_X = 380;                               // à l'arrêt, un trou (image floue supprimée) en x = 380, l'image suivante (R) en 652
+const N_HOLE = 6 * 40 + 2;                        // indice d'une image B
+const X0 = HOLE_X + S_STOP - N_HOLE * STEP;
+function frameX(n, t) { return X0 - scroll(t) + n * STEP; }
+function miniEyes(cx, cy, s, kind, dir) {         // une image de la bande : bandeau des yeux, regard L / R, ou flou (B)
+  g.save(); g.beginPath(); g.roundRect(cx - FW / 2 * s, cy - FH / 2 * s, FW * s, FH * s, 14 * s); g.clip();
+  g.fillStyle = SKIN; g.fillRect(cx - FW, cy - FH, FW * 2, FH * 2);
+  g.translate(cx, cy + 6 * s); g.scale(0.92 * s, 0.92 * s); g.translate(0, -EYE_Y);
+  g.strokeStyle = HAIR; g.lineWidth = 15; g.lineCap = 'round'; [-1, 1].forEach(sd => { g.beginPath(); g.moveTo(sd * 50, -112); g.quadraticCurveTo(sd * 110, -140, sd * 172, -118); g.stroke(); });
+  if (kind === 'B') { [-EYE_X, EYE_X].forEach(ex => eye(ex, EYE_Y, 1, 0, 0, { irisA: 0, streak: 1, trail: [[-0.6, 0, 0.25], [-0.3, 0, 0.3], [0, 0, 0.3], [0.3, 0, 0.3], [0.6, 0, 0.25]] })); }
+  else { const gx = kind === 'L' ? -0.62 : 0.62; [-EYE_X, EYE_X].forEach(ex => eye(ex, EYE_Y, 1, gx, 0)); }
+  g.restore();
+}
+function brainIcon(x, y, r, glow) {
+  g.save(); g.translate(x, y);
+  if (glow > 0) { g.fillStyle = rad(0, 0, r * 0.5, r * 2.2, [[0, `rgba(255,107,26,${0.45 * glow})`], [1, 'rgba(255,107,26,0)']]); g.fillRect(-r * 2.5, -r * 2.5, r * 5, r * 5); }
+  g.fillStyle = '#F2B7B0'; g.strokeStyle = '#B8616A'; g.lineWidth = r * 0.07;
+  const lobes = [[-0.45, -0.25, 0.48], [0, -0.42, 0.5], [0.45, -0.25, 0.48], [-0.5, 0.2, 0.45], [0.5, 0.2, 0.45], [0, 0.12, 0.5]];
+  g.beginPath(); lobes.forEach(([a, b, c]) => { g.moveTo(a * r + c * r, b * r); g.arc(a * r, b * r, c * r, 0, TAU); }); g.fill();
+  lobes.forEach(([a, b, c]) => { g.beginPath(); g.arc(a * r, b * r, c * r, 0, TAU); g.stroke(); });
+  g.fillStyle = '#F2B7B0'; g.beginPath(); g.ellipse(0, -0.05 * r, 0.82 * r, 0.6 * r, 0, 0, TAU); g.fill();
+  g.strokeStyle = '#B8616A'; g.lineWidth = r * 0.06; g.lineCap = 'round';
+  [[-0.6, -0.2, -0.2, 0.0, -0.4, 0.3], [0.6, -0.2, 0.2, 0.0, 0.4, 0.3], [-0.2, -0.5, 0, -0.2, 0.2, -0.5], [-0.1, 0.25, 0.1, 0.45, 0.15, 0.2]].forEach(([a, b, c, d, e, f]) => {
+    g.beginPath(); g.moveTo(a * r, b * r); g.quadraticCurveTo(c * r, d * r, e * r, f * r); g.stroke(); });
+  g.beginPath(); g.moveTo(0, -0.62 * r); g.lineTo(0, 0.5 * r); g.stroke();
+  g.restore();
+}
+function shotStrip(t) {
+  g.fillStyle = '#0E1621'; g.fillRect(0, 0, 1080, 1920);
+  // fond : léger quadrillage de carrelage, la salle de bains reste là
+  g.strokeStyle = 'rgba(255,255,255,0.03)'; g.lineWidth = 4; for (let x = 0; x < 1080; x += 130) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y < 1920; y += 130) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  const intro = sm(T.strip, T.strip + 0.45, t), gateA = ss(T.strip + 0.2, T.strip + 0.5, t) * (1 - ss(T.stop - 0.2, T.stop + 0.2, t));
+  const act = ss(T.gate - 0.05, T.gate + 0.15, t);
+  // pellicule
+  const sc = lerp(1.7, 1, intro);
+  g.save(); g.translate(540, SY); g.scale(sc, sc); g.translate(-540, -SY);
+  g.fillStyle = '#05080D'; g.fillRect(-200, SY - FH / 2 - 46, 1480, FH + 92);
+  g.fillStyle = 'rgba(244,241,234,0.22)'; const off = -(scroll(t) % 68); for (let x = off - 68; x < 1180; x += 68) { rr(x, SY - FH / 2 - 34, 30, 20, 5, 'rgba(244,241,234,0.22)'); rr(x, SY + FH / 2 + 14, 30, 20, 5, 'rgba(244,241,234,0.22)'); }
+  const nA = Math.floor((scroll(t) - X0 - 400) / STEP), nB = nA + 10;
+  for (let n = nA; n <= nB; n++) {
+    const x = frameX(n, t); if (x < -FW || x > 1080 + FW) continue;
+    const kind = PAT[((n % 6) + 6) % 6];
+    const passed = x < 540 - 4, deleted = kind === 'B' && passed && act > 0.5;
+    if (deleted) {
+      g.fillStyle = '#000'; g.beginPath(); g.roundRect(x - FW / 2, SY - FH / 2, FW, FH, 14); g.fill();
+      g.setLineDash([12, 10]); g.lineWidth = 4; g.strokeStyle = 'rgba(255,107,26,0.8)'; g.stroke(); g.setLineDash([]);
+      const fl = cl(1 - (540 - x) / 120); if (fl > 0) { g.fillStyle = `rgba(255,140,60,${0.8 * fl})`; g.beginPath(); g.roundRect(x - FW / 2, SY - FH / 2, FW, FH, 14); g.fill(); }
+    } else { miniEyes(x, SY, 1, kind); g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.roundRect(x - FW / 2, SY - FH / 2, FW, FH, 14); g.stroke(); }
+  }
+  g.restore();
+  // la porte BRAIN
+  if (gateA > 0.01) { g.save(); g.globalAlpha = gateA;
+    g.lineWidth = 10; g.strokeStyle = act > 0.5 ? ORANGE : 'rgba(244,241,234,0.75)'; g.beginPath(); g.roundRect(540 - 22, SY - FH / 2 - 70, 44, FH + 140, 22); g.stroke();
+    brainIcon(540, SY - FH / 2 - 160, 72, act * (0.6 + 0.4 * Math.sin(t * 9)));
+    if (!MUET) { txt('BRAIN', 540, SY - FH / 2 - 255, 46, act > 0.5 ? ORANGE : CREAM, 1, 900);
+      txt('FROM YOUR EYES', 830, SY + FH / 2 + 100, 44, CREAM, 0.9, 800); txt('YOU SEE', 250, SY + FH / 2 + 100, 44, act > 0.5 ? ORANGE : CREAM, 0.9, 800);
+      g.globalAlpha = gateA * ss(T.strip + 0.3, T.strip + 0.7, t) * (1 - ss(T.cnt0 - 0.2, T.cnt0, t));
+      txt('◀ ◀ ◀', 540, SY + FH / 2 + 180, 40, 'rgba(244,241,234,0.5)', 1, 800); }
+    g.restore(); }
+  // compteur de sauts (chiffre vivant)
+  const ca = ss(T.cnt0 - 0.2, T.cnt0 + 0.1, t) * (1 - ss(T.fill0 - 0.1, T.fill0 + 0.3, t));
+  if (ca > 0.01 && !MUET) { const u = sm(T.cnt0, T.cnt1, t), n = Math.round(100000 * Math.pow(u, 1.6));
+    g.save(); g.globalAlpha = ca; rr(130, 300, 820, 300, 36, 'rgba(14,22,33,0.94)');
+    txt('EYE JUMPS A DAY', 540, 360, 44, 'rgba(244,241,234,0.8)', 1, 800);
+    const s = n.toLocaleString('en-US') + (u >= 1 ? '+' : ''); txt(s, 540, 470, 120 * (1 + 0.06 * bump(t, T.cnt1, 0.3)), ORANGE, 1, 900);
+    txt('2 to 3 every second', 540, 560, 36, 'rgba(244,241,234,0.6)', 1, 700); g.restore(); }
+  // arrêt : le trou, la question, l'image suivante qui recule et s'étire
+  const qa = ss(T.stop - 0.1, T.stop + 0.15, t) * (1 - ss(T.fill0, T.fill0 + 0.2, t));
+  if (qa > 0.01) { g.save(); g.globalAlpha = qa; g.translate(HOLE_X, SY); const p = 1 + 0.18 * bump(t, T.stop - 0.1, 0.4); g.scale(p, p); txt('?', 0, 6, 150, ORANGE, 1, 900); g.restore(); }
+  const nx = HOLE_X + STEP, glowN = ss(T.next - 0.2, T.next + 0.1, t) * (1 - ss(T.str1 + 0.6, T.str1 + 1, t));
+  if (glowN > 0.01) { g.save(); g.globalAlpha = glowN; g.lineWidth = 9; g.strokeStyle = ORANGE; g.beginPath(); g.roundRect(nx - FW / 2 - 8, SY - FH / 2 - 8, FW + 16, FH + 16, 18); g.stroke(); g.restore();
+    if (!MUET) pill('NEXT', nx, SY - FH / 2 - 70, glowN, ORANGE); }
+  const fu = sm(T.fill0, T.fill1, t);
+  if (fu > 0) { const x = lerp(nx, HOLE_X, fu); g.save(); g.globalAlpha = 0.95; miniEyes(x, SY, 1, 'R'); g.restore();
+    const st = sm(T.str0, T.str1, t);
+    if (st > 0) { // une seule image étirée sur les deux cases
+      const x0 = HOLE_X - FW / 2, x1 = lerp(HOLE_X + FW / 2, nx + FW / 2, st);
+      g.save(); g.beginPath(); g.roundRect(x0, SY - FH / 2, x1 - x0, FH, 14); g.clip(); g.translate(x0, 0); g.scale((x1 - x0) / FW, 1); g.translate(-x0, 0); miniEyes(HOLE_X, SY, 1, 'R'); g.restore();
+      g.save(); g.lineWidth = 8; g.strokeStyle = ORANGE; g.beginPath(); g.roundRect(x0 - 6, SY - FH / 2 - 6, x1 - x0 + 12, FH + 12, 18); g.stroke(); g.restore();
+      if (!MUET) { g.save(); g.globalAlpha = st; g.strokeStyle = ORANGE; g.lineWidth = 9; g.lineCap = 'round'; const ay = SY + FH / 2 + 70;
+        g.beginPath(); g.moveTo(nx + 60, ay); g.lineTo(HOLE_X - 90, ay); g.moveTo(HOLE_X - 90, ay); g.lineTo(HOLE_X - 60, ay - 22); g.moveTo(HOLE_X - 90, ay); g.lineTo(HOLE_X - 60, ay + 22); g.stroke();
+        txt('BACK IN TIME', (HOLE_X + nx) / 2, ay + 70, 52, ORANGE, 1, 900); g.restore(); } } }
+}
+// ---- D : l'horloge ; barres de durée perçue
+function bars(t) {
+  const a = ss(T.glance + 0.5, T.glance + 0.8, t); if (a < 0.01 || MUET) return;
+  const y = 1300, x0 = 140, unit = 230, d1 = 1.35, d2 = 0.95;
+  g.save(); g.globalAlpha = a; rr(100, y - 95, 880, 200, 30, 'rgba(14,22,33,0.9)');
+  const seg = [[T.glance, d1, unit * 1.32, ORANGE, '1'], [T.glance + d1, d2, unit, CREAM, '2'], [T.glance + d1 + d2, d2, unit, CREAM, '3']];
+  let x = x0; seg.forEach(([t0, d, w, col, l]) => { const u = cl((t - t0) / d); rr(x, y - 22, w - 14, 44, 22, 'rgba(244,241,234,0.15)'); if (u > 0) rr(x, y - 22, (w - 14) * u, 44, 22, col);
+    txt(l, x + (w - 14) / 2, y - 60, 40, col, 1, 900); x += w; });
+  txt('feels longer · Nature, 2001', 540, y + 62, 32, 'rgba(244,241,234,0.6)', 1, 700);
+  g.restore();
+}
+// ---- E : le téléphone en main, caméra frontale
+function phone(t) {
+  const up = sm(T.camCut, T.camCut + 0.45, t), py = lerp(1300, 0, up);
+  const X = 215, Y = 300 + py, W = 650, H = 1110;
+  g.save();
+  g.fillStyle = lin(0, Y + H - 120, 0, 1920, [[0, SKIN], [1, SKIN_D]]); g.beginPath(); g.moveTo(X + W * 0.3, 1920 + py); g.quadraticCurveTo(X + W * 0.22, Y + H + 40, X + W * 0.32, Y + H - 70);
+  g.quadraticCurveTo(X + W * 0.6, Y + H - 110, X + W * 0.86, Y + H - 50); g.quadraticCurveTo(X + W * 0.95, Y + H + 80, X + W * 0.86, 1920 + py); g.closePath(); g.fill();
+  shadow(40, 'rgba(0,0,0,0.6)', 0, 20); rr(X, Y, W, H, 76, '#0C0F14'); noShadow();
+  g.save(); g.beginPath(); g.roundRect(X + 20, Y + 20, W - 40, H - 40, 58); g.clip();
+  g.fillStyle = '#D9CFC0'; g.fillRect(X, Y, W, H);
+  g.fillStyle = 'rgba(0,0,0,0.05)'; for (let k = 0; k < 8; k++) g.fillRect(X + k * 90, Y, 4, H);
+  g.translate(X + W / 2, Y + H * 0.47); g.scale(1.12, 1.12);
+  const d = 0.26, gz = gazeGlide(GE, t, d);
+  face({ gaze: gz, trail: trailOf(GE, t, d), mouth: t > T.caught + 0.1 ? 'smile' : (t > T.swR ? 'o' : 'flat'), brow: ss(T.swL, T.swL + 0.2, t) * 0.8 });
+  g.restore();
+  // interface caméra
+  g.fillStyle = '#05070A'; rr(X + W / 2 - 70, Y + 34, 140, 36, 18, '#05070A');
+  if (!MUET) { const pa = ss(T.past - 0.1, T.past + 0.15, t) * (1 - ss(V.open - 0.2, V.open, t)); if (pa > 0.01) pillL('◀ PAST', X + 50, Y + 130, pa, ORANGE, 44);
+    const ca = ss(T.caught - 0.05, T.caught + 0.12, t); if (ca > 0.01) { g.save(); g.translate(X + W / 2, Y + H - 170); const p = 1 + 0.2 * bump(t, T.caught - 0.05, 0.35); g.scale(p, p);
+      rr(-210, -56, 420, 112, 56, ORANGE); txt('CAUGHT ✓', 0, 3, 62, '#FFFFFF', 1, 900); g.restore(); }
+    const la = bump(t, T.swL - 0.05, 0.75), ra = bump(t, T.swR - 0.05, 0.6);
+    if (la > 0.01) txt('◀ LEFT', X + W / 2, Y + 210, 60, ORANGE, la, 900); if (ra > 0.01) txt('RIGHT ▶', X + W / 2, Y + 210, 60, ORANGE, ra, 900); }
+  g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.arc(X + W / 2, Y + H - 70, 0, 0, TAU); g.fill();
+  // la main qui tient le téléphone (doigts sur les bords)
+  g.fillStyle = SKIN; g.strokeStyle = SKIN_D; g.lineWidth = 4;
+  [[X - 6, Y + H * 0.62], [X - 10, Y + H * 0.71], [X - 8, Y + H * 0.8], [X - 2, Y + H * 0.88]].forEach(([fx, fy]) => { g.beginPath(); g.ellipse(fx, fy, 38, 30, -0.15, 0, TAU); g.fill(); g.stroke(); });
+  g.beginPath(); g.ellipse(X + W + 4, Y + H * 0.74, 34, 66, 0.35, 0, TAU); g.fill(); g.stroke();
+  g.restore();
+}
+function shotPhone(t) {
+  // fond : le miroir, flou et sombre
+  g.save(); g.filter = 'blur(10px) brightness(0.45)'; cam(1.2, 560, 860); bathroom(t, 0.6); g.translate(540, 900); face({ gaze: [0, 0] }); g.restore(); g.filter = 'none';
+  mirrorFrame(0.4); phone(t);
+}
+// ---- F : carton
+function card(t) {
+  const a = ss(T.card, T.card + 0.25, t); if (a < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = '#0E1621'; g.fillRect(0, 0, 1080, 1920);
+  const yy = 640;
+  txt('TRY IT NOW', 540, yy, 104, ORANGE, 1, 900);
+  rr(110, yy + 120, 860, 170, 34, 'rgba(244,241,234,0.08)'); txt('MIRROR', 540, yy + 170, 58, CREAM, 1, 900); txt('your eyes never move', 540, yy + 240, 44, 'rgba(244,241,234,0.75)', 1, 700);
+  rr(110, yy + 320, 860, 170, 34, 'rgba(255,107,26,0.16)'); txt('FRONT CAMERA', 540, yy + 370, 58, CREAM, 1, 900); txt('you catch them ✓', 540, yy + 440, 44, GREEN, 1, 800);
+  g.restore();
+}
+function banner(t) { const a = ss(0.12, 0.3, t) * (1 - ss(V.jump - 0.1, V.jump + 0.15, t)); if (a < 0.01 || MUET) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(100, 120, 880, 130, 32, 'rgba(14,22,33,0.92)'); txt('CAN YOU SEE THEM MOVE?', 540, 187, 60, ORANGE, 1, 900); g.restore(); }
+function subCap(str, t, a, b) {       // sous-titres de la série : très gras, blanc à contour sombre, mot clé *entre étoiles* en orange
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pop = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1520, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pop, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements sonores
+const EV = [['snapL', 0.55], ['snapR', 1.15], ['snapB', 1.7], ['snapL', V.left + 0.62], ['snapR', V.right + 0.32], ['snapL', V.jump + 0.08], ['snapR', V.nothing + 0.45], ['snapL', V.nothing + 1.05], ['snapR', V.nothing + 1.6], ['ghost', V.nothing + 0.15],
+  ['split', T.split], ['slow', T.split + 0.35], ['snapB', T.split + 0.35], ['slow', T.split + 1.25], ['snapB', T.split + 1.25], ['slow', T.split + 2.1], ['snapB', T.split + 2.1],
+  ['strip', T.strip], ['gate', T.gate], ['cnt0', T.cnt0], ['cnt1', T.cnt1], ['stop', T.stop], ['next', T.next], ['fill', T.fill0], ['stretch', T.str0],
+  ['clockCut', T.clockCut], ['glance', T.glance], ['phone', T.camCut], ['past', T.past], ['sweep', T.sw1], ['sweep', T.sw2], ['sweep', T.swL], ['sweep', T.swR], ['sweep', T.caught], ['caught', T.caught], ['sweep', T.caught + 0.5], ['card', T.card]];
+TICKS.forEach(s => EV.push(['tick', s]));
+// suppressions : instants où une image floue passe la porte une fois activée
+for (let n = -50; n < 400; n++) { if (PAT[((n % 6) + 6) % 6] !== 'B') continue; for (let k = 0; k < SCR.length - 1; k++) { const t = T.strip + k / 240; if (t < T.gate) continue; if (t > T.stop) break;
+  const x0 = X0 - SCR[k] + n * STEP, x1 = X0 - SCR[k + 1] + n * STEP; if (x0 >= 536 && x1 < 536) { EV.push(['del', t]); break; } } }
+// passages d'images devant la porte (cliquetis de projecteur qui suit la vitesse)
+for (let n = -50; n < 400; n++) for (let k = 0; k < SCR.length - 1; k++) { const t = T.strip + k / 240; if (t > T.stop) break;
+  const x0 = X0 - SCR[k] + n * STEP, x1 = X0 - SCR[k + 1] + n * STEP; if (x0 >= 540 && x1 < 540) { EV.push(['pass', t]); break; } }
+{ const xs = []; for (let n = -50; n < 400; n++) if (PAT[((n % 6) + 6) % 6] === 'B') { const x = X0 - scroll(T.gate) + n * STEP; if (x < 536 && x > -FW) xs.push(n); } if (xs.length) EV.push(['delAll', T.gate]); }
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.split) { shotMirror(t, KA, GA, { blink: blinkA, extra: ringsA, brow: tt => ss(V.cant - 0.2, V.cant, tt) }); mirrorFrame(); vignette(); }
+  else if (t < T.strip) shotSplit(t);
+  else if (t < T.clockCut) shotStrip(t);
+  else if (t < T.camCut) { shotMirror(t, KD, GD, { brow: tt => 0.4 * ss(T.glance, T.glance + 0.2, tt) }); mirrorFrame(); vignette(0.35); bars(t); }
+  else if (t < T.card) shotPhone(t);
+  banner(t); card(t);
+  if (!MUET && t < T.card) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>

@@ -1,0 +1,543 @@
+<!doctype html>
+<!-- Reel « Do you really need to clear the snow off your roof? » (en_ep58_roofsnow), pitch accepté par h le 16/11/2026 18:14 UTC
+     (/mnt/project-files/pitchs/2026-11-16_neige_toit.md : ouverture O3, voix v2, son v2). Structure S1 ironie dramatique : le spectateur
+     voit la plaque avancer à chaque freinage, le conducteur non. Accents A7-A9. Style de la pince (base fixe) : fond nuit, orange,
+     sous-titres de la série. Variable par rapport à la pince : la structure.
+     A  0 s, O3 : sur l'autoroute, vue de la voiture qui suit ; la plaque de neige se soulève du toit de la berline crème et fonce sur nous
+        (A7 « Do you really need to clear the snow off your roof? ») ; CLEAR YOUR ROOF? ; arrêt sur image avant l'impact, retour en arrière
+     B  ce matin, dans l'allée, de face : la brosse dégage le pare-brise (le raton apparaît), WINDSHIELD ✓ ; la plaque reste : THE ROOF?
+     C  de profil, en ville : trois feux rouges ; à chaque freinage la plaque glisse vers l'avant, le raton sourit (ironie dramatique)
+     D  de face au carrefour : silence, puis la plaque tombe sur le pare-brise (AAA), BLIND, une voiture croise
+     E  retour sur l'autoroute (même cadre que A) : des flocons ? non, la plaque part d'un bloc, impact sur NOTRE pare-brise
+     F  l'allée, de face : la brosse pousse la plaque du toit (ROOF ✓), puis le pare-brise (GLASS ✓)
+     G  A8 : la plaque tombée par terre = le chapeau ; étiquette de prix qui monte jusqu'à $1,000 (New Jersey, si elle touche une voiture)
+     H  A9 : carton centré DO YOU CLEAR YOURS? YES / NO
+     Voix : voix/voix_montee.wav (repères voix/reperes.json, ×1,15), décalée de VD. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/neige_toit/film.html sortie.mp4 --fps 30   (--set MUET=1 : sans textes, lecture à l'aveugle) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2; let BULGE = 0;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="../../tools/impact_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const GREEN = '#7ED87E', SNOW = '#F4F7FB', SNOW_S = '#C9D6E6', SNOW_D = '#9DB0C8', RED = '#FF3B30';
+// ------------------------------------------------------------------ temps : voix/reperes.json (×1,15) + VD
+const VD = 0.3;
+const R = {hook:0.0,hook_fin:2.256,driveway:2.517,driveway_fin:4.337,did:4.597,did_fin:5.539,stays:5.669,stays_fin:6.352,red1:6.743,red1_fin:7.654,moves:8.045,moves_fin:8.632,red2:8.98,red2_fin:9.564,more:9.912,more_fin:10.419,red3:10.81,red3_fin:11.442,why:12.833,why_fin:16.775,blind:16.966,blind_fin:18.717,highway:19.064,highway_fin:21.522,chunks:21.696,chunks_fin:23.43,onto:23.534,onto_fin:24.587,roof1:24.952,roof1_fin:25.57,glass:25.743,glass_fin:26.403,hat:26.768,hat_fin:28.594,nj:28.855,nj_fin:33.678,question:34.157,question_fin:34.777,clear:34.882,clear_fin:35.809};
+const V = {}; for (const k in R) V[k] = R[k] + VD;
+const T = { B: V.driveway - 0.1, C: V.red1 - 0.5, D: V.red3_fin - 0.15, E: V.highway - 0.15, F: V.roof1 - 0.25, G: V.hat - 0.15, H: V.question - 0.25 };
+T.end = V.clear_fin + 1.5;
+T.freeze = T.B - 0.2;                                   // A : arrêt sur image avant l'impact, puis retour en arrière
+T.br = [V.red1 + 0.3, V.red2 - 0.12, V.red3 - 0.05];    // C : les trois freinages
+T.whump = V.why - 0.9;                                  // D : la plaque tombe (≈ 0,5 s de silence avant, 0,9 s sans mot après)
+T.lift = V.chunks - 0.1; T.hit = V.onto + 0.3;          // E : la plaque part, impact sur notre pare-brise
+T.push = T.F + 0.1; T.pushEnd = V.roof1_fin - 0.05;     // F : la brosse pousse la plaque du toit
+T.ws1 = V.glass - 0.15;                                 // F : deux coups de brosse sur le pare-brise
+T.tag = V.nj + 1.0;                                     // G : l'étiquette de prix
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.E, T.F, T.H, T.end]; window.COUPES = [T.B, T.C, T.D, T.E, T.F, T.H];
+const SEGS = [
+  [R.hook, R.hook_fin, "Do you really need | to clear the snow | off your *roof?*"],
+  [R.driveway, R.driveway_fin, "It started | in your *driveway.*"],
+  [R.did, R.did_fin, "You did the *windshield.*"],
+  [R.stays, R.stays_fin, "The *roof* stays."],
+  [R.red1, R.red1_fin, "First *red light.*"],
+  [R.moves, R.moves_fin, "It *moves.*"],
+  [R.red2, R.red2_fin, "*Second.*"],
+  [R.more, R.more_fin, "*More.*"],
+  [R.red3, R.red3_fin, "*Third.*"],
+  [R.why, R.why_fin, "That's why roof snow | lands on your *windshield* | the moment | you *brake.*"],
+  [R.blind, R.blind_fin, "*Blind,* | mid-intersection."],
+  [R.highway, R.highway_fin, "And on the highway, | it doesn't blow off | in *flakes.*"],
+  [R.chunks, R.chunks_fin, "It flies off | in *chunks.*"],
+  [R.onto, R.onto_fin, "Onto the car | *behind you.*"],
+  [R.roof1, R.roof1_fin, "*Roof* first."],
+  [R.glass, R.glass_fin, "Then the *glass.*"],
+  [R.hat, R.hat_fin, "Your car was | wearing a *hat.*"],
+  [R.nj, R.nj_fin, "In *New Jersey,* | if it hits another car, | that hat costs up to | a *thousand-dollar* fine."]];
+const SUBS = []; for (const [a, b, s] of SEGS) { const parts = s.split('|').map(x => x.trim()); const L = parts.map(p => p.replace(/\*/g, '').length), tot = L.reduce((x, y) => x + y, 0); let u = a;
+  parts.forEach((p, i) => { const d = (b - a) * L[i] / tot; SUBS.push([u + VD, u + VD + d + (i === parts.length - 1 ? 0.12 : 0), p]); u += d; }); }
+
+// ------------------------------------------------------------------ aides
+function vignette(k = 0.45) { g.fillStyle = rad(540, 960, 520, 1250, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${k})`]]); g.fillRect(0, 0, 1080, 1920); }
+function bannerTop(s, a, col = ORANGE, y = 230, size = 70) { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.font = `900 ${size}px Inter, Arial, sans-serif`;
+  const w = Math.min(1000, g.measureText(s).width + 90); rr(540 - w / 2, y - 72, w, 144, 36, 'rgba(14,22,33,0.92)'); g.restore(); txt(s, 540, y + 2, size, col, a, 900); }
+function tag(s, x, y, a, col = CREAM, size = 46) { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.font = `900 ${size}px Inter, Arial, sans-serif`;
+  const w = g.measureText(s).width + 56, sc = 0.85 + 0.15 * a; g.translate(x, y); g.scale(sc, sc); rr(-w / 2, -size * 0.85, w, size * 1.7, size * 0.85, 'rgba(14,22,33,0.9)');
+  g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); g.roundRect(-w / 2, -size * 0.85, w, size * 1.7, size * 0.85); g.stroke(); g.restore(); txt(s, x, y + 2, size * (0.85 + 0.15 * a), col, a, 900); }
+function arrow(x0, y0, x1, y1, a, col = ORANGE) { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 10; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); const an = Math.atan2(y1 - y0, x1 - x0); g.translate(x1, y1); g.rotate(an);
+  g.beginPath(); g.moveTo(12, 0); g.lineTo(-28, -22); g.lineTo(-28, 22); g.closePath(); g.fill(); g.restore(); }
+function snowfall(t, k = 1, seed = 0, n = 70) { g.save(); for (let i = 0; i < n; i++) { const r = rnd(i * 3 + seed), r2 = rnd(i * 7 + 1 + seed), sp = 60 + 90 * r2;
+  const y = ((r * 1920 + t * sp) % 2000) - 40, x = (r2 * 1180 + 30 * Math.sin(t * 0.8 + i)) % 1080; g.globalAlpha = k * (0.25 + 0.5 * r);
+  g.fillStyle = CREAM; g.beginPath(); g.arc(x, y, 2 + 4 * r2, 0, TAU); g.fill(); } g.restore(); }
+function sparkle(x, y, a, s = 1) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = '#FFFFFF'; shadow(16, 'rgba(255,255,255,0.9)');
+  g.beginPath(); g.moveTo(0, -22); g.lineTo(4, -4); g.lineTo(22, 0); g.lineTo(4, 4); g.lineTo(0, 22); g.lineTo(-4, 4); g.lineTo(-22, 0); g.lineTo(-4, -4); g.closePath(); g.fill(); noShadow(); g.restore(); }
+// bord de neige « duveteux » : bosses régulières le long d'un segment (pour plaques et tas)
+function fluffTop(x0, x1, y, amp, seed, step = 26) { for (let x = x0; x <= x1 + 0.1; x += step) { const yy = y - amp * (0.55 + 0.45 * rnd(seed + Math.round(x / step))); g.lineTo(Math.min(x, x1), yy); } }
+function snowFill(y0, y1) { return lin(0, y0, 0, y1, [[0, SNOW], [0.6, '#E6EDF6'], [1, SNOW_S]]); }
+
+// ------------------------------------------------------------------ ciels et décors
+function dawnSky(hz = 1250) {
+  g.fillStyle = lin(0, 0, 0, hz, [[0, '#0E1621'], [0.55, '#1E3150'], [0.85, '#45577A'], [1, '#8C7E86']]); g.fillRect(0, 0, 1080, hz + 10);
+  g.fillStyle = rad(820, hz, 40, 600, [[0, 'rgba(255,170,110,0.35)'], [1, 'rgba(255,170,110,0)']]); g.fillRect(0, hz - 600, 1080, 620);
+}
+function driveway(t) {                                   // l'allée : façade, porte de garage, lampe du porche, neige au sol
+  dawnSky(980);
+  g.fillStyle = '#2A3446'; g.fillRect(0, 520, 1080, 520);                                    // façade
+  g.fillStyle = '#323D52'; for (let i = 0; i < 9; i++) g.fillRect(0, 540 + i * 56, 1080, 4);   // bardage
+  g.fillStyle = '#1F2737'; g.beginPath(); g.moveTo(-40, 540); g.lineTo(540, 330); g.lineTo(1120, 540); g.closePath(); g.fill();   // pignon
+  g.fillStyle = SNOW; g.beginPath(); g.moveTo(-40, 540); g.lineTo(540, 330); g.lineTo(1120, 540); g.lineTo(1120, 556); g.lineTo(540, 352); g.lineTo(-40, 556); g.closePath(); g.fill();   // neige sur le toit de la maison
+  rr(170, 640, 740, 420, 10, '#4A5568'); for (let i = 0; i < 4; i++) rr(186, 656 + i * 102, 708, 90, 6, '#56627A');   // porte de garage
+  g.fillStyle = rad(990, 640, 4, 260, [[0, 'rgba(255,214,150,0.65)'], [1, 'rgba(255,214,150,0)']]); g.fillRect(730, 380, 520, 520); rr(978, 612, 24, 40, 8, '#FFE2A8');   // lampe du porche
+  g.fillStyle = lin(0, 1020, 0, 1920, [[0, '#C9D5E4'], [0.4, '#DCE5F0'], [1, '#AEBDD0']]); g.fillRect(0, 1020, 1080, 900);   // neige au sol
+  g.fillStyle = 'rgba(255,214,150,0.12)'; g.beginPath(); g.ellipse(900, 1080, 420, 80, 0, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(120,140,170,0.35)'; for (const x of [300, 780]) { g.beginPath(); g.moveTo(x - 60, 1920); g.lineTo(x - 30, 1040); g.lineTo(x + 30, 1040); g.lineTo(x + 60, 1920); g.fill(); }   // traces de pneus
+}
+
+// ------------------------------------------------------------------ berline crème DE FACE (univers) + neige : pare-brise, capot, plaque du toit
+const CF = { cx: 540, cy: 1080, s: 1.0 };                 // cadre commun des plans de face (B, D, F, G)
+const WS = () => { const p = new Path2D(); p.moveTo(-248, -288); p.quadraticCurveTo(0, -314, 248, -288); p.lineTo(296, -92); p.lineTo(-296, -92); p.closePath(); return p; };
+const wsSnow = document.createElement('canvas'); wsSnow.width = 1080; wsSnow.height = 1920; const ws2 = wsSnow.getContext('2d');
+// couche de neige du pare-brise (repère de la voiture) ; strokes = coups de brosse déjà passés [[x0,y0,x1,y1,largeur], …]
+function hoodSnow(k = 1) {                               // couche sur le capot (repère de la voiture, déjà transformé)
+  if (k < 0.01) return; g.save(); g.globalAlpha = k; g.beginPath(); g.moveTo(-318, -76); fluffTop(-318, 318, -70, 14, 300, 30); g.lineTo(330, -40); g.quadraticCurveTo(0, -22, -330, -40); g.closePath();
+  g.fillStyle = snowFill(-90, -30); g.fill(); g.restore(); }
+// la plaque du toit vue de face : un « chapeau » posé sur le pavillon. h = hauteur (90 = pleine), dx = décalage latéral, rot, lip = lèvre qui pend sur le pare-brise (0..1)
+function roofSlabFront(o) {
+  const h = o.h ?? 90, dx = o.dx || 0, lip = o.lip || 0;
+  g.save(); g.translate(dx, 0); g.rotate(o.rot || 0);
+  g.beginPath(); g.moveTo(-282, -298); g.quadraticCurveTo(-292, -300 - h * 0.6, -262, -305 - h);
+  fluffTop(-262, 262, -305 - h * 0.92, h * 0.12, 500, 34); g.quadraticCurveTo(292, -300 - h * 0.6, 282, -298); g.quadraticCurveTo(0, -330, -282, -298); g.closePath();
+  g.fillStyle = snowFill(-305 - h, -300); g.fill();
+  g.fillStyle = 'rgba(150,170,200,0.35)'; g.beginPath(); g.moveTo(-282, -298); g.quadraticCurveTo(0, -330, 282, -298); g.lineTo(276, -298 - h * 0.25); g.quadraticCurveTo(0, -330 - h * 0.22, -276, -298 - h * 0.25); g.fill();   // ombre de la tranche
+  g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.ellipse(-120, -300 - h * 0.85, 90, 10, -0.05, 0, TAU); g.fill();
+  if (lip > 0.01) {                                      // la lèvre qui a glissé : un rideau qui pend sur le haut du pare-brise
+    const L = 170 * lip; g.beginPath(); g.moveTo(-262, -300); g.quadraticCurveTo(0, -330, 262, -300);
+    for (let x = 262; x >= -262; x -= 30) { const k = rnd(700 + Math.round(x / 30)); g.lineTo(x, -300 + L * (0.75 + 0.25 * k) - 12 * Math.cos(x / 262 * 1.4)); }
+    g.closePath(); g.fillStyle = lin(0, -310, 0, -300 + L, [[0, '#FFFFFF'], [1, '#D0DCE9']]); g.fill();
+    g.fillStyle = 'rgba(140,160,190,0.35)'; g.fillRect(-262, -300 + L * 0.7, 524, 6);
+  }
+  g.restore();
+}
+// la voiture de face, avec neige : opts = { o (raton), strokes, wsK, hood, slab {h,dx,rot,lip}, heap (0..1 avalanche sur le pare-brise), wiper (angle), bob, cam {z, cy} }
+function frontCar(t, opt) {
+  g.save(); if (opt.cam) cam(opt.cam.z, 540, opt.cam.cy);
+  car(t, { s: CF.s, cx: CF.cx, cy: CF.cy, ...opt.o });
+  g.save(); g.translate(CF.cx, CF.cy); g.scale(CF.s, CF.s);
+  hoodSnow(opt.hood ?? 1);
+  if (opt.heap) avalancheFront(t, opt.heap, opt.wiper);
+  g.restore();
+  if (opt.strokes) { g.save(); windshieldSnowCam(opt); g.restore(); }
+  g.save(); g.translate(CF.cx, CF.cy); g.scale(CF.s, CF.s);
+  if (opt.slab) roofSlabFront(opt.slab);
+  g.restore();
+  g.restore();
+}
+function windshieldSnowCam(opt) {                        // la couche de neige suit la caméra du plan : on la dessine via un canevas transformé
+  const m = g.getTransform(); g.save(); g.setTransform(m); g.globalAlpha = opt.wsK ?? 1;
+  // on rejoue la couche dans le repère courant (CF puis caméra) : canevas hors écran dessiné en coordonnées de l'image
+  windshieldSnowLocal(opt.strokes); g.restore(); }
+function windshieldSnowLocal(strokes) {
+  const m = g.getTransform();
+  ws2.setTransform(1, 0, 0, 1, 0, 0); ws2.clearRect(0, 0, 1080, 1920);
+  ws2.setTransform(m.a * CF.s, m.b, m.c, m.d * CF.s, m.e + m.a * CF.cx, m.f + m.d * CF.cy);
+  ws2.save(); ws2.clip(WS()); const gr = ws2.createLinearGradient(0, -320, 0, -90); gr.addColorStop(0, '#FFFFFF'); gr.addColorStop(1, '#D3DEEA'); ws2.fillStyle = gr; ws2.fillRect(-320, -330, 640, 260);
+  ws2.fillStyle = 'rgba(160,180,205,0.35)'; for (let i = 0; i < 26; i++) { ws2.beginPath(); ws2.ellipse(-280 + rnd(i + 40) * 560, -300 + rnd(i + 60) * 200, 30 + 40 * rnd(i), 8 + 8 * rnd(i + 2), 0, 0, TAU); ws2.fill(); }
+  ws2.globalCompositeOperation = 'destination-out'; ws2.lineCap = 'round';
+  for (const [x0, y0, x1, y1, w] of strokes) { ws2.lineWidth = w; ws2.beginPath(); ws2.moveTo(x0, y0); ws2.lineTo(x1, y1); ws2.stroke(); }
+  ws2.globalCompositeOperation = 'source-over'; ws2.strokeStyle = 'rgba(255,255,255,0.95)'; ws2.lineWidth = 7;
+  for (const [x0, y0, x1, y1, w] of strokes) { ws2.beginPath(); ws2.moveTo(x0, y0 - w / 2); ws2.lineTo(x1, y1 - w / 2); ws2.stroke(); ws2.beginPath(); ws2.moveTo(x0, y0 + w / 2); ws2.lineTo(x1, y1 + w / 2); ws2.stroke(); }
+  ws2.restore();
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(wsSnow, 0, 0); g.restore();
+}
+// coups de brosse : chaque coup = [t0, t1, y, largeur, sens] ; renvoie les passages faits à l'instant t et la position de la brosse
+function brushPasses(t, passes) {
+  const done = []; let pos = null;
+  for (const [t0, t1, y, w, dir] of passes) { if (t < t0) break; const u = sm(t0, t1, t); const xa = dir > 0 ? -300 : 300, xb = lerp(xa, -xa, u);
+    done.push([xa, y, xb, y + (xb - xa) * 0.04, w]); if (t < t1 + 0.12) pos = [xb, y + (xb - xa) * 0.04, dir]; }
+  return { done, pos };
+}
+function brush(x, y, a, ang = -0.5) {                    // brosse à neige : tête noire à poils, manche orange qui sort du cadre à droite (repère voiture)
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(ang);
+  rr(-10, -14, 620, 28, 14, ORANGE); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(0, -10, 600, 6);
+  rr(-40, -60, 40, 120, 10, '#1E242C'); g.fillStyle = '#2E3640'; for (let i = 0; i < 12; i++) g.fillRect(-64, -56 + i * 10, 26, 5);
+  g.restore(); }
+// D : l'avalanche sur le pare-brise, vue de face ; k = 0..1 (chute), wiper = angle des essuie-glaces qui forcent
+function avalancheFront(t, k, wiper) {
+  const fall = sm(0, 0.35, k);
+  g.save(); g.clip(WS());
+  const yb = lerp(-300, -80, fall);
+  g.beginPath(); g.moveTo(-320, -330); g.lineTo(320, -330); for (let x = 320; x >= -320; x -= 28) g.lineTo(x, yb - 18 * rnd(800 + Math.round(x / 28)) * fall); g.closePath();
+  g.fillStyle = lin(0, -320, 0, -80, [[0, '#FFFFFF'], [1, '#CDD9E7']]); g.fill();
+  g.fillStyle = 'rgba(150,170,200,0.3)'; for (let i = 0; i < 14; i++) { g.beginPath(); g.ellipse(-260 + rnd(i + 900) * 520, -280 + rnd(i + 910) * 170 * fall, 40, 12, 0, 0, TAU); g.fill(); }
+  g.restore();
+  if (fall > 0.6) {                                      // le tas qui déborde sur le capot
+    g.beginPath(); g.moveTo(-300, -92); fluffTop(-300, 300, -96 - 40 * BULGE, 26 + 50 * BULGE, 950, 30); g.lineTo(316, -40); g.quadraticCurveTo(0, -20, -316, -40); g.closePath(); g.fillStyle = snowFill(-130, -30); g.fill(); }
+  if (wiper !== undefined) for (const [px, sd] of [[-230, 1], [40, 1]]) {   // essuie-glaces qui forcent sous la neige (bras sombres)
+    g.save(); g.translate(px, -88); g.rotate(-wiper); g.strokeStyle = '#151A20'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.lineTo(230, -14); g.stroke(); g.restore();
+    g.save(); g.translate(px, -88); g.fillStyle = 'rgba(40,52,66,0.85)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 210, -wiper - 0.05, -0.02, false); g.closePath(); g.fill(); g.restore();   // la petite zone dégagée sous le bras
+    g.save(); g.translate(px, -88); g.rotate(-wiper); g.fillStyle = SNOW; g.beginPath(); g.ellipse(200, -36, 50, 26, 0, 0, TAU); g.fill(); g.restore();   // bourrelet poussé devant le balai
+  }
+}
+
+// ------------------------------------------------------------------ berline crème DE PROFIL (dessinée ici : vers la droite, sol y = 0)
+function carProfile(t, o) {
+  g.save(); g.translate(o.x, o.y); g.scale(o.s, o.s);
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(0, 4, 520, 26, 0, 0, TAU); g.fill();
+  g.save(); g.translate(0, 0); g.rotate(o.pitch || 0);        // la caisse plonge vers l'avant au freinage
+  const body = new Path2D();
+  body.moveTo(-470, -66); body.lineTo(-482, -196); body.quadraticCurveTo(-480, -246, -440, -250); body.lineTo(-332, -258); body.lineTo(-215, -392);
+  body.quadraticCurveTo(-200, -410, -170, -411); body.lineTo(40, -411); body.quadraticCurveTo(70, -409, 86, -392); body.lineTo(216, -262);
+  body.lineTo(432, -232); body.quadraticCurveTo(480, -226, 488, -180); body.lineTo(484, -82); body.quadraticCurveTo(480, -60, 452, -58); body.lineTo(-440, -58); body.closePath();
+  g.fillStyle = lin(0, -411, 0, -58, [[0, '#FFFDF6'], [0.42, '#F6F1E5'], [0.55, '#E7E0D0'], [1, '#CFC7B5']]); g.fill(body);
+  g.fillStyle = 'rgba(255,214,160,0.16)'; g.fill(body);
+  // vitres latérales + raton conducteur (vu de face, regard vers la route)
+  const wf = new Path2D(); wf.moveTo(-40, -384); wf.lineTo(62, -384); wf.lineTo(180, -270); wf.lineTo(-40, -270); wf.closePath();
+  const wr = new Path2D(); wr.moveTo(-196, -384); wr.lineTo(-62, -384); wr.lineTo(-62, -270); wr.lineTo(-300, -270); wr.closePath();
+  for (const w of [wr, wf]) { g.fillStyle = lin(0, -384, 0, -270, [[0, '#3D5166'], [1, '#1E2A37']]); g.fill(w); }
+  if (o.racc) { g.save(); g.clip(wf); g.translate(60, -300); g.scale(0.62, 0.62); raccoon(t, { baseX: 0, headDy: 175, lookX: 6, ...o.racc }); g.restore(); }
+  g.fillStyle = 'rgba(255,255,255,0.14)'; g.beginPath(); g.moveTo(-10, -384); g.lineTo(30, -384); g.lineTo(-20, -270); g.lineTo(-60, -270); g.fill();
+  g.strokeStyle = '#D9D1C0'; g.lineWidth = 8; g.stroke(wf); g.stroke(wr);
+  g.strokeStyle = 'rgba(150,140,120,0.55)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-470, -200); g.lineTo(484, -196); g.moveTo(-52, -270); g.lineTo(-58, -70); g.moveTo(200, -258); g.lineTo(196, -70); g.stroke();
+  rr(110, -226, 56, 14, 7, '#C8C0AE'); rr(-170, -226, 56, 14, 7, '#C8C0AE');                       // poignées
+  g.save(); g.translate(150, -392); rr(-6, -4, 70, 40, 12, '#E2DBCC'); g.restore();                 // rétroviseur
+  rr(452, -200, 34, 46, 10, '#FFF6D8'); rr(-486, -206, 24, 54, 8, o.brake > 0.01 ? `rgba(255,${60 - 30 * o.brake},50,1)` : '#7A2C30');   // phare, feu arrière
+  if (o.brake > 0.01) { g.fillStyle = rad(-490, -180, 4, 220, [[0, `rgba(255,40,40,${0.6 * o.brake})`], [1, 'rgba(255,40,40,0)']]); g.fillRect(-720, -400, 460, 440); }
+  // pare-brise vu par la tranche : une bande de verre le long du montant
+  g.strokeStyle = '#4A6178'; g.lineWidth = 14; g.beginPath(); g.moveTo(90, -388); g.lineTo(214, -264); g.stroke();
+  if (o.hood) { g.beginPath(); g.moveTo(222, -262); fluffTop(222, 430, -240, 10, 330, 26); g.lineTo(430, -232); g.closePath(); g.fillStyle = SNOW; g.fill(); }
+  if (o.slab) slabProfile(o.slab);
+  g.restore();
+  for (const wx of [-300, 312]) {                       // roues (ne plongent pas)
+    g.fillStyle = '#20252B'; g.beginPath(); g.arc(wx, -62, 112, Math.PI, TAU); g.fill();
+    g.fillStyle = lin(0, -150, 0, 30, [[0, '#2A2A2C'], [1, '#111']]); g.beginPath(); g.arc(wx, -62, 92, 0, TAU); g.fill();
+    g.fillStyle = rad(wx, -62, 8, 56, [[0, '#E8EAEC'], [1, '#9DA4AB']]); g.beginPath(); g.arc(wx, -62, 52, 0, TAU); g.fill();
+    g.save(); g.translate(wx, -62); g.rotate(o.wheel || 0); g.strokeStyle = '#7E868E'; g.lineWidth = 7; for (let i = 0; i < 5; i++) { const a = i * TAU / 5; g.beginPath(); g.moveTo(Math.cos(a) * 14, Math.sin(a) * 14); g.lineTo(Math.cos(a) * 48, Math.sin(a) * 48); g.stroke(); } g.restore();
+  }
+  g.restore();
+}
+// la plaque de profil : posée sur le pavillon (y = −411), glisse vers l'avant de `slide` ; la partie qui dépasse l'arête (x = 84) plie et pend sur le pare-brise
+function slabProfile(sl) {
+  const x0 = -196 + sl.slide, x1 = 78 + sl.slide, H = sl.h ?? 100, E = 84;
+  const over = Math.max(0, x1 - E), droop = Math.min(0.95, over / 190);
+  const bend = (x, y) => { if (x <= E) return [x, y]; const u = (x - E) / Math.max(1, over), a = droop * u * 0.9 + droop * 0.25; const dx = x - E, dy = y + 411;
+    const c = Math.cos(a), s = Math.sin(a); return [E + dx * c - dy * s, -411 + dx * s + dy * c + 6 * u * droop]; };
+  const top = [], bot = [];
+  for (let x = x0; x <= x1 + 0.1; x += 12) { const k = rnd(1200 + Math.round((x - sl.slide) / 12)); const yt = -411 - H * (0.88 + 0.12 * k) * cl((x - x0) / 30) * cl((x1 - x) / 30 + 0.25); top.push(bend(x, yt)); bot.push(bend(x, -411)); }
+  g.beginPath(); top.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); for (let i = bot.length - 1; i >= 0; i--) g.lineTo(bot[i][0], bot[i][1]); g.closePath();
+  g.fillStyle = lin(0, -411 - H, 0, -411, [[0, '#FFFFFF'], [0.7, '#E8EEF6'], [1, SNOW_S]]); g.fill();
+  g.strokeStyle = 'rgba(140,160,190,0.5)'; g.lineWidth = 4; g.beginPath(); bot.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.ellipse(lerp(x0, Math.min(x1, E), 0.4), -411 - H * 0.8, 70, 8, 0, 0, TAU); g.fill();
+}
+function street(t, scroll, lights) {                     // C : rue d'hiver à l'aube, défilement horizontal (scroll en px du monde)
+  dawnSky(1120);
+  for (let i = -2; i < 14; i++) { const w = 220 + 90 * rnd(i + 50), x = ((i * 260 - scroll * 0.35) % 3640 + 3640) % 3640 - 400, h = 300 + 260 * rnd(i + 70);   // immeubles lointains
+    g.fillStyle = '#18233A'; g.fillRect(x, 1120 - h, w, h);
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) if (rnd(i * 31 + r * 7 + c) > 0.55) { g.fillStyle = 'rgba(255,205,130,0.55)'; g.fillRect(x + 22 + c * (w - 40) / 4, 1120 - h + 30 + r * 46, 22, 26); }
+    g.fillStyle = SNOW_S; g.fillRect(x - 6, 1120 - h - 10, w + 12, 12); }
+  g.fillStyle = '#3A4558'; g.fillRect(0, 1120, 1080, 140);                                    // trottoir
+  g.fillStyle = SNOW; g.beginPath(); g.moveTo(0, 1150); for (let x = 0; x <= 1080; x += 40) g.lineTo(x, 1130 - 22 * rnd(Math.round((x + scroll) / 40))); g.lineTo(1080, 1200); g.lineTo(0, 1200); g.fill();   // congère
+  g.fillStyle = lin(0, 1250, 0, 1920, [[0, '#59606B'], [1, '#3C424C']]); g.fillRect(0, 1250, 1080, 670);   // chaussée
+  g.fillStyle = 'rgba(244,241,234,0.8)'; for (let i = -1; i < 8; i++) { const x = ((i * 300 - scroll) % 2400 + 2400) % 2400 - 300; g.fillRect(x, 1620, 160, 14); }
+  g.fillStyle = 'rgba(220,228,238,0.35)'; for (let i = 0; i < 40; i++) { const x = ((rnd(i) * 3000 - scroll) % 3000 + 3000) % 3000 - 200; g.fillRect(x, 1270 + rnd(i + 9) * 600, 40 + 60 * rnd(i + 3), 5); }   // traînées de neige
+  for (const L of lights) {                               // feux suspendus à une potence (à l'américaine), au-dessus du carrefour qui arrive
+    const x = L.x - scroll; if (x < -400 || x > 1500) continue;
+    g.fillStyle = 'rgba(244,241,234,0.9)'; g.fillRect(x + 120, 1300, 16, 330);                 // ligne d'arrêt
+    rr(x + 330, 260, 26, 1060, 8, '#232A33'); rr(x - 60, 268, 410, 20, 8, '#232A33');           // mât et potence
+    rr(x - 50, 288, 100, 250, 18, '#1A1F26');
+    const cols = [['red', 340, RED], ['amber', 413, '#FFB020'], ['green', 486, '#4CE07A']];
+    for (const [k, y, c] of cols) { const on = L.state === k; g.fillStyle = on ? c : 'rgba(80,80,80,0.6)'; if (on) shadow(60, c); g.beginPath(); g.arc(x, y, 30, 0, TAU); g.fill(); noShadow(); }
+    if (L.state === 'red') { g.fillStyle = rad(x, 340, 10, 320, [[0, 'rgba(255,60,50,0.28)'], [1, 'rgba(255,60,50,0)']]); g.fillRect(x - 320, 20, 640, 640); }
+    if (L.n && !MUET) { g.save(); g.globalAlpha = L.na; rr(x - 200, 360, 96, 96, 48, 'rgba(14,22,33,0.92)'); g.restore(); txt(L.n, x - 152, 410, 64, ORANGE, L.na, 900); }
+  }
+}
+
+// ------------------------------------------------------------------ autoroute (A, E) : vue depuis la voiture qui suit
+const SL = { W: 480, H: 120, D: 520 };                     // la plaque restante (unités du dessin de carRear)
+const CS = 0.9, CY = 1060, HY = 300;                     // berline de dos à l'échelle CS, origine en CY ; HY = horizon de la plaque (œil un peu plus haut que le toit)
+const proj = (x, y, Z) => [540 + CS * x / Z, HY + (CY + CS * y - HY) / Z];
+function highway(t, speed) {
+  g.fillStyle = lin(0, 0, 0, 800, [[0, '#0E1621'], [0.6, '#22344F'], [1, '#56607A']]); g.fillRect(0, 0, 1080, 830);
+  g.fillStyle = rad(540, 790, 20, 520, [[0, 'rgba(255,180,120,0.3)'], [1, 'rgba(255,180,120,0)']]); g.fillRect(0, 300, 1080, 520);
+  g.fillStyle = '#1A2436'; for (let i = 0; i < 12; i++) { const x = i * 100 - 20, h = 30 + 50 * rnd(i + 3); g.beginPath(); g.moveTo(x, 800); g.lineTo(x + 50, 800 - h); g.lineTo(x + 100, 800); g.fill(); }   // sapins lointains
+  road(t * speed);
+  g.fillStyle = SNOW_S; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(roadX(sd * 0.56, ROAD_TOP), ROAD_TOP); g.lineTo(roadX(sd * 0.56, 1920), 1920); g.lineTo(sd < 0 ? -10 : 1090, 1920); g.lineTo(sd < 0 ? -10 : 1090, ROAD_TOP - 20); g.closePath(); g.fill(); }   // talus de neige
+  g.save(); g.globalAlpha = 0.5; g.strokeStyle = CREAM; g.lineWidth = 3; for (let i = 0; i < 40; i++) {     // neige qui file vers nous
+    const ph = (t * 0.9 + rnd(i + 300)) % 1, a = rnd(i + 310) * TAU, r0 = 40 + 900 * ph * ph, x = 540 + Math.cos(a) * r0, y = 790 + Math.sin(a) * r0 * 0.8;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 30 * ph, y + Math.sin(a) * 24 * ph); g.stroke(); } g.restore();
+}
+function ourHood(t, shake) {                             // notre voiture : capot sombre en bas, montants du pare-brise sur les bords (on est dans la voiture qui suit)
+  g.save(); g.translate(shake * 0.5, 0);
+  g.fillStyle = '#0B1017'; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(540 + sd * 560, -10); g.lineTo(540 + sd * 470, -10); g.lineTo(540 + sd * 400, 1720); g.lineTo(540 + sd * 560, 1720); g.closePath(); g.fill(); }
+  g.fillStyle = 'rgba(255,255,255,0.06)'; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(540 + sd * 470, -10); g.lineTo(540 + sd * 458, -10); g.lineTo(540 + sd * 388, 1720); g.lineTo(540 + sd * 400, 1720); g.fill(); }
+  g.fillStyle = lin(0, 1640, 0, 1920, [[0, '#2B3442'], [1, '#141A22']]); g.beginPath(); g.moveTo(-20, 1920); g.lineTo(-20, 1700); g.quadraticCurveTo(540, 1610, 1100, 1700); g.lineTo(1100, 1920); g.fill();
+  g.fillStyle = 'rgba(255,190,130,0.12)'; g.beginPath(); g.ellipse(540, 1660, 420, 30, 0, 0, TAU); g.fill();
+  g.restore();
+}
+// la plaque en 3D simple : centre (x, y, Z), tangage (rotation autour de l'axe x, avant qui se lève), roulis ; faces dessinées de la plus lointaine à la plus proche
+function slab3D(c, pitch, roll, alpha = 1, scale = 1) {
+  const { W, H, D } = SL, hw = W / 2 * scale, hh = H / 2 * scale, hd = D / 2 * scale, K = 1 / 6800;
+  const P = (x, y, z) => { let y1 = y * Math.cos(pitch) - z * Math.sin(pitch), z1 = y * Math.sin(pitch) + z * Math.cos(pitch);
+    const x2 = x * Math.cos(roll) - y1 * Math.sin(roll), y2 = x * Math.sin(roll) + y1 * Math.cos(roll); return proj(c.x + x2, c.y + y2, c.Z + z1 * K); };
+  const v = {}; for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) v[`${sx}${sy}${sz}`] = P(sx * hw, sy * hh, sz * hd);
+  const faces = [['top', ['-1-1-1', '1-1-1', '1-11', '-1-11'], '#FFFFFF'], ['bot', ['-11-1', '11-1', '111', '-111'], '#C3D0E0'], ['back', ['-1-1-1', '1-1-1', '11-1', '-11-1'], '#DCE5F0'],
+    ['front', ['-1-11', '1-11', '111', '-111'], '#DCE5F0'], ['l', ['-1-1-1', '-1-11', '-111', '-11-1'], '#CBD7E6'], ['r', ['1-1-1', '1-11', '111', '11-1'], '#CBD7E6']];
+  // visibilité : face orientée vers la caméra (aire signée du polygone projeté)
+  g.save(); g.globalAlpha = alpha;
+  for (const [n, ids, col] of faces) { const p = ids.map(k => v[k]); let A = 0; for (let i = 0; i < 4; i++) { const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % 4]; A += x0 * y1 - x1 * y0; }
+    const front = n === 'top' || n === 'back' || n === 'r' ? A < 0 : A > 0; if (!front) continue;
+    g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fillStyle = col; g.fill();
+    const r0 = 15 * CS / c.Z * scale; g.fillStyle = col;                       // bord duveteux : bosses le long des arêtes
+    for (let e = 0; e < 4; e++) { const [x0, y0] = p[e], [x1, y1] = p[(e + 1) % 4]; for (let j = 0; j < 6; j++) { const u = (j + 0.5) / 6, k = rnd(e * 17 + j + (n.length * 31));
+      g.beginPath(); g.arc(lerp(x0, x1, u), lerp(y0, y1, u), r0 * (0.6 + 0.8 * k), 0, TAU); g.fill(); } }
+    if (n === 'top' || n === 'bot') { g.fillStyle = n === 'top' ? 'rgba(160,180,205,0.35)' : 'rgba(90,110,140,0.35)'; for (let j = 0; j < 7; j++) { const a = rnd(j + 2100), b = rnd(j + 2110);
+      const x = lerp(lerp(p[0][0], p[1][0], a), lerp(p[3][0], p[2][0], a), b), y = lerp(lerp(p[0][1], p[1][1], a), lerp(p[3][1], p[2][1], a), b); g.beginPath(); g.ellipse(x, y, r0 * 3, r0, 0, 0, TAU); g.fill(); } } }
+  g.restore();
+}
+// trajectoire de la plaque (A et E) : u = 0 posée → 1 sur nous ; renvoie centre, tangage, roulis
+function slabPath(u) {
+  const lift = sm(0, 0.28, u), fly = sm(0.22, 1, u);
+  const Z = lerp(1.04, 0.3, Math.pow(fly, 1.6)), y = lerp(-425 - SL.H / 2, -560, sm(0.12, 0.4, u)) * (1 - sm(0.4, 1, u)) + (-640) * sm(0.4, 1, u);
+  return { c: { x: 30 * Math.sin(u * 3), y, Z }, pitch: 0.05 + 0.35 * lift + 0.75 * fly, roll: 0.22 * fly };
+}
+function powder(t, sp) {                                // traînée de poudre derrière la plaque qui se décolle
+  const [x, y] = proj(sp.c.x, sp.c.y - 40, sp.c.Z + 0.04), sc = CS / sp.c.Z;
+  g.save(); for (let i = 0; i < 26; i++) { const r = rnd(i + 2300), ph = (t * 1.7 + r) % 1; g.globalAlpha = 0.75 * (1 - ph);
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(x + (rnd(i + 2310) - 0.5) * 520 * sc * (0.4 + ph), y - 60 * sc * ph - 30 * sc, (5 + 9 * r) * sc * (0.6 + ph), 0, TAU); g.fill(); } g.restore();
+}
+function chunks(u, k, seed) {                            // petits blocs qui se détachent pendant le vol
+  if (k < 0.01) return; const sp = slabPath(u);
+  for (let i = 0; i < 9; i++) { const r = rnd(seed + i), r2 = rnd(seed + i + 20), dz = 0.06 + 0.25 * r * u;
+    const [x, y] = proj(sp.c.x + (r - 0.5) * 900 * u, sp.c.y - 120 * r2 + 260 * u * u, Math.max(0.2, sp.c.Z + dz)); const s = 0.7 * (14 + 26 * r2) / Math.max(0.2, sp.c.Z + dz);
+    g.save(); g.globalAlpha = k; g.translate(x, y); g.rotate(u * 6 * (r - 0.5)); g.fillStyle = i % 2 ? '#FFFFFF' : SNOW_S; g.fillRect(-s / 2, -s / 2, s, s * 0.7); g.restore(); }
+}
+function rearCarAhead(t, slab, bob) {                    // la berline crème de dos, plaque (ou ce qui en reste) sur le toit
+  g.save(); g.translate(540, CY + bob); g.scale(CS, CS); carRear(t, { lit: 1, tail: 0.75, plate: 'UH 4820' });
+  g.fillStyle = lin(0, -362, 0, -118, [[0, '#2C3A4C'], [1, '#141B25']]); g.beginPath(); g.roundRect(-270, -350, 540, 220, 30); g.fill();   // lunette : habitacle sombre, deux appuie-tête
+  for (const x of [-120, 120]) rr(x - 60, -300, 120, 110, 30, '#0D1219'); g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.moveTo(-200, -350); g.lineTo(-120, -350); g.lineTo(-200, -130); g.lineTo(-280, -130); g.fill(); g.restore();
+  if (slab) slab();
+}
+function splat(t, t0) {                                  // impact sur notre pare-brise : éclaboussure blanche, morceaux qui collent, glissent
+  const u = t - t0; if (u < 0) return; const a = cl(u / 0.06);
+  g.save(); g.globalAlpha = a;
+  g.fillStyle = lin(0, 0, 0, 1700, [[0, '#FFFFFF'], [1, '#D7E1EE']]);
+  g.beginPath(); for (let i = 0; i <= 40; i++) { const an = i / 40 * TAU, r = (620 + 260 * rnd(i + 1400)) * (1 + 0.05 * Math.sin(u * 3)); const x = 540 + Math.cos(an) * r * 1.1, y = 820 + Math.sin(an) * r * 0.95 + u * 40; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); g.fill();
+  g.fillStyle = 'rgba(150,170,200,0.4)'; for (let i = 0; i < 22; i++) { g.beginPath(); g.ellipse(100 + rnd(i + 1500) * 880, 300 + rnd(i + 1510) * 1100 + u * 60 * rnd(i), 50 + 60 * rnd(i + 2), 14, rnd(i) - 0.5, 0, TAU); g.fill(); }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ plans
+function shotA(t) {                                      // O3 : la plaque fonce sur nous ; arrêt sur image puis retour en arrière
+  const tt = Math.min(t, T.freeze), u = 0.17 + cl(tt / T.freeze) * 0.67, rew = sm(T.freeze, T.B, t);
+  const shake = 6 * Math.sin(tt * 37) * sm(1.2, 2.3, tt);
+  g.save(); g.translate(shake, 0);
+  highway(tt, 2.6);
+  rearCarAhead(tt, null, 2 * Math.sin(tt * 9));
+  chunks(u, sm(0.35, 0.5, u), 40);
+  const sp = slabPath(u); powder(tt, sp); slab3D(sp.c, sp.pitch, sp.roll);
+  g.restore();
+  ourHood(tt, shake);
+  bannerTop('CLEAR YOUR ROOF?', 1);
+  if (rew > 0) { g.save(); g.globalAlpha = 0.25 + 0.5 * rew; g.fillStyle = '#0E1621'; g.fillRect(0, 0, 1080, 1920); g.restore();
+    g.fillStyle = `rgba(244,241,234,${0.25 * rew})`; for (let i = 0; i < 26; i++) g.fillRect(0, (i * 83 + t * 3000) % 1920, 1080, 6);
+    if (!MUET) txt('◀◀', 540, 960, 140, CREAM, rew, 900); }
+}
+function shotB(t) {                                      // l'allée, de face : on dégage le pare-brise, la plaque reste
+  driveway(t);
+  const passes = [[V.driveway + 0.35, V.driveway + 0.95, -250, 70, 1], [V.driveway + 1.05, V.driveway + 1.65, -190, 74, -1], [V.did - 0.1, V.did + 0.5, -135, 76, 1], [V.did + 0.6, V.did + 1.05, -110, 60, -1]];
+  const bp = brushPasses(t, passes);
+  const push = sm(V.stays - 0.1, V.stays + 0.7, t);
+  const z = 1 + 0.18 * push, cy = lerp(1000, 900, push);
+  frontCar(t, { o: { lookX: 0, mouth: t > V.did ? 'smile' : 'flat', eyes: 'open' }, strokes: bp.done, hood: 1, slab: { h: 115 }, cam: { z, cy } });
+  if (bp.pos) { g.save(); cam(z, 540, cy); g.translate(CF.cx, CF.cy); g.scale(CF.s, CF.s); brush(bp.pos[0], bp.pos[1], 1, -0.42); g.restore();
+    g.save(); g.globalAlpha = 0.8; g.fillStyle = SNOW; cam(z, 540, cy); g.translate(CF.cx, CF.cy); for (let i = 0; i < 8; i++) { const r = rnd(i + Math.floor(t * 20)); g.beginPath(); g.arc(bp.pos[0] - bp.pos[2] * 50 + (r - 0.5) * 60, bp.pos[1] - 40 - 80 * r, 5 + 6 * r, 0, TAU); g.fill(); } g.restore(); }
+  snowfall(t, 0.6, 1);
+  if (!MUET) { const a = sm(T.B, T.B + 0.2, t) * (1 - sm(V.did - 0.3, V.did, t)); tag('THIS MORNING', 540, 300, a, CREAM, 50); }
+  tag('WINDSHIELD ✓', 540, 300, sm(V.did_fin - 0.2, V.did_fin + 0.05, t) * (1 - sm(V.stays - 0.05, V.stays + 0.1, t)), GREEN, 52);
+  const ra = sm(V.stays + 0.25, V.stays + 0.5, t);
+  if (ra > 0) { tag('THE ROOF?', 540, 330, ra, ORANGE, 60); arrow(540, 400, 540, 520, ra); for (let i = 0; i < 4; i++) sparkle(330 + i * 140, 600 + 30 * Math.sin(i * 2), 0.8 * ra * (0.5 + 0.5 * Math.sin(t * 6 + i * 1.7)), 0.8); }
+  vignette(0.3);
+}
+// C : position du monde (px) et état des feux en fonction du temps
+const LX = [900, 900 + 1500, 900 + 3000];
+function worldC(t) { const [b1, b2, b3] = T.br; return curve([[T.C, -1200], [b1, 0], [b1 + 0.55, 0], [b2, 1500], [b2 + 0.5, 1500], [b3, 3000]], t); }
+function shotC(t) {
+  const sc = worldC(t), sc2 = worldC(t + 1 / 30), v = (sc2 - sc) * 30;
+  const brk = T.br.map(b => t > b - 0.25 && t < b + 0.6 ? sm(b - 0.25, b, t) * (1 - sm(b + 0.4, b + 0.6, t)) : 0).reduce((a, b) => Math.max(a, b), 0);
+  const pitch = T.br.reduce((p, b) => p + jolt(t, b - 0.04, 0.028, 16, 5.5), 0);
+  const slide = curve([[T.C, 0], [T.br[0] - 0.02, 0], [T.br[0] + 0.45, 58], [T.br[1] - 0.02, 58], [T.br[1] + 0.45, 122], [T.br[2] - 0.02, 122], [T.br[2] + 0.5, 190]], t);
+  const lights = LX.map((x, i) => { const b = T.br[i]; const state = i < 2 && t > b + 0.45 ? 'green' : (t < b - 1.4 ? 'green' : t < b - 0.9 ? 'amber' : 'red');
+    return { x: x + 40, state, n: ['1', '2', '3'][i], na: sm(b - 0.3, b, t) * (i < 2 ? 1 - sm(b + 0.6, b + 0.9, t) : 1) }; });
+  street(t, sc, lights);
+  carProfile(t, { x: 430, y: 1430, s: 1.2, pitch, brake: brk, wheel: sc / 110, slab: { slide }, hood: true, racc: { mouth: 'smile', eyes: t % 2.2 < 0.12 ? 'closed' : 'open' } });
+  // l'ironie : le spectateur suit l'avancée de la plaque (repère orange sur l'arête du toit)
+  const ia = sm(T.br[0] + 0.2, T.br[0] + 0.5, t);
+  if (ia > 0 && !MUET) { g.save(); g.translate(430, 1430); g.scale(1.2, 1.2); g.globalAlpha = ia; g.strokeStyle = ORANGE; g.lineWidth = 6; g.setLineDash([14, 12]);
+    g.beginPath(); g.moveTo(84, -540); g.lineTo(84, -380); g.stroke(); g.setLineDash([]); g.restore(); }
+  snowfall(t, 0.5, 2);
+  vignette(0.3);
+}
+const ID = Impact.tier('gros', { maxX: 30, maxY: 22, maxRot: 0.025 });   // D : l'avalanche, seul gros impact du film
+const ein = (a, b, t) => { const x = cl((t - a) / (b - a)); return x * x * x; };   // chute qui accélère (ease-in)
+function shotD(t0) {                                     // de face au carrefour : silence, puis la plaque tombe ; essuie-glaces qui forcent
+  const t = Impact.gel(t0, T.whump, ID.gel);              // l'image se fige 0,12 s sur le contact ; caméra, tags et neige restent en temps réel
+  dawnSky(800);
+  for (let i = 0; i < 6; i++) { const x = i * 200 - 40, h = 260 + 200 * rnd(i + 90); g.fillStyle = '#18233A'; g.fillRect(x, 800 - h, 180, h); for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) if (rnd(i * 13 + r * 5 + c) > 0.5) { g.fillStyle = 'rgba(255,205,130,0.5)'; g.fillRect(x + 20 + c * 55, 800 - h + 30 + r * 44, 22, 26); } }
+  road(0);
+  g.fillStyle = SNOW_S; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(roadX(sd * 0.56, ROAD_TOP), ROAD_TOP); g.lineTo(roadX(sd * 0.56, 1920), 1920); g.lineTo(sd < 0 ? -10 : 1090, 1920); g.lineTo(sd < 0 ? -10 : 1090, ROAD_TOP - 20); g.closePath(); g.fill(); }
+  g.fillStyle = 'rgba(244,241,234,0.85)'; for (let i = 0; i < 7; i++) { const x0 = roadX(-0.45 + i * 0.15, 1560); g.fillRect(x0 - 40, 1560, 80, 70); }   // passage piéton
+  rr(470, 120, 140, 330, 22, '#1A1F26'); g.fillStyle = RED; shadow(60, RED); g.beginPath(); g.arc(540, 190, 40, 0, TAU); g.fill(); noShadow();   // feu suspendu
+  g.fillStyle = 'rgba(80,80,80,0.6)'; for (const y of [285, 380]) { g.beginPath(); g.arc(540, y, 40, 0, TAU); g.fill(); }
+  const W = T.whump, u = t - W, hit = t >= W, k = hit ? 1 : 0;
+  // menace : deux petites glissades de la lèvre (W−0,45 et W−0,2), puis la masse tombe en 0,1 s
+  const lip = 0.55 + 0.09 * sm(W - 0.47, W - 0.4, t) + 0.11 * sm(W - 0.24, W - 0.19, t) + 0.5 * ein(W - 0.17, W, t) + 0.015 * Math.sin(t * 3);
+  const slipJ = jolt(t, W - 0.43, 5, 40, 12) + jolt(t, W - 0.21, 6, 40, 12);
+  // contact : secousse forte qui s'amortit, poussée de caméra d'un coup, la caisse plonge et rebondit, le tas déborde puis se tasse
+  const sk = Impact.secousse(t0, W, ID), ka = Math.max(0, ID.trauma - ID.decay * (t0 - W)) ** 2 * (t0 >= W);
+  const sq = hit ? Impact.enfonce(t0, W, 42, 0.3) : slipJ * 0.4;   // la caisse s'enfonce (≈ 5 %) puis remonte en dépassant
+  BULGE = hit ? Math.max(0, 1.1 * Math.exp(-u * 5) * Math.cos(u * 14)) : 0;
+  const wip = t > W + 0.9 ? 0.15 + 0.75 * Math.abs(Math.sin((t - W - 0.9) * 1.6)) : undefined;
+  const pz = sm(W + 0.4, T.E, t), dcam = hit ? { z: 1.42 - 0.24 * sm(0, 1.1, u) + 0.08 * pz, cy: lerp(840, 880, sm(0, 1.1, u)) } : { z: 1 + 0.06 * sm(W - 0.45, W, t), cy: 1000 - 40 * sm(W - 0.45, W, t) };   // coup de zoom au contact, puis on se détend
+  g.save(); g.translate(540 + sk.x, 960 + sk.y); g.rotate(sk.rot); g.scale(1 + 0.12 * ka, 1 + 0.12 * ka); g.translate(-540, -960);   // secousse de tout le cadre
+  frontCar(t, { o: { lookX: 0, lookY: t > W - 0.2 ? -7 : 0, mouth: t > W - 0.2 ? 'o' : 'smile', eyes: 'open', eyeW: t > W - 0.2 ? 1.35 : 1, bob: 0, dip: sq }, hood: 1,
+    slab: hit ? { h: lerp(115, 40, sm(0, 0.12, u)), lip: 0 } : { h: 115 - 30 * ein(W - 0.17, W, t), lip }, heap: k, wiper: wip, cam: dcam });
+  g.save(); cam(dcam.z, 540, dcam.cy); g.translate(CF.cx, CF.cy + sq);
+  if (!hit && t > W - 0.45) { g.fillStyle = SNOW; for (let i = 0; i < 10; i++) { const ph = ((t - W + 0.45) * 2.2 + rnd(i + 2400)) % 1; g.globalAlpha = 0.9 * (1 - ph);   // miettes qui tombent de la lèvre
+    g.beginPath(); g.arc(-240 + rnd(i + 2410) * 480, -300 + 170 * lip + 260 * ph * ph, 5 + 5 * rnd(i + 2420), 0, TAU); g.fill(); } g.globalAlpha = 1; }
+  if (t > W - 0.17 && !hit) { g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 10; for (let i = 0; i < 9; i++) { const x = -250 + i * 62; g.beginPath(); g.moveTo(x, -330); g.lineTo(x, -330 + 200 * ein(W - 0.17, W, t)); g.stroke(); } }   // traînées de la chute
+  if (hit && u < 1.6) {
+    for (let i = 0; i < 50; i++) {                         // blocs projetés : partent du bas du pare-brise et des côtés, gravité, rebond sur le capot puis au sol
+      const r = rnd(i + 2500), r2 = rnd(i + 2510), side = i % 3 === 0 ? (r < 0.5 ? -1 : 1) : 0;
+      const x0 = side ? side * 300 : -280 + r * 560, y0 = side ? -200 + 100 * r2 : -100;
+      const vx = side ? side * (500 + 700 * r2) : (r - 0.5) * 1300, vy = -(600 + 900 * r2), gr = 2800;
+      let x = x0 + vx * u, y = y0 + vy * u + 0.5 * gr * u * u; if (y > 330) y = 330 - Math.abs((y - 330) * 0.25);
+      const sz = (18 + 46 * r2) * (1 - 0.3 * sm(0.6, 1.6, u)); g.globalAlpha = 1 - sm(0.9, 1.6, u);
+      g.save(); g.translate(x, y); g.rotate(u * 8 * (r - 0.5)); g.fillStyle = i % 4 ? SNOW : SNOW_S; g.beginPath(); g.ellipse(0, 0, sz, sz * 0.7, 0, 0, TAU); g.fill(); g.restore(); }
+    g.globalAlpha = 1;
+    const cr = lerp(200, 900, 1 - Math.exp(-u * 4)), ca2 = 1.0 * (1 - sm(0.1, 1.6, u));   // nuage de poudre qui gonfle et retombe
+    g.fillStyle = rad(0, -170 + 140 * u, 20, cr, [[0, `rgba(255,255,255,${ca2})`], [0.5, `rgba(245,248,252,${0.6 * ca2})`], [1, 'rgba(245,248,252,0)']]); g.fillRect(-1200, -1300, 2400, 2400);
+    g.save(); g.translate(0, -90); g.scale(2.2, 0.45); const cr2 = lerp(120, 520, 1 - Math.exp(-u * 6));    // gerbe à plat qui file sur le capot et sur les côtés
+    g.fillStyle = rad(0, 0, 10, cr2, [[0, `rgba(255,255,255,${ca2})`], [1, 'rgba(255,255,255,0)']]); g.fillRect(-700, -700, 1400, 1400); g.restore();
+  }
+  g.restore();
+  g.restore();
+  Impact.eclat(g, t0, W, 2);                               // éclat blanc de 2 images au contact
+  const ca = sm(V.blind + 0.75, V.blind + 1.0, t0) * (1 - sm(V.blind_fin - 0.1, V.blind_fin + 0.3, t0));     // une voiture croise devant : ses phares balaient
+  if (ca > 0) { const x = lerp(-300, 1400, sm(V.blind + 0.7, V.blind_fin + 0.2, t0)); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(x, 1400, 20, 520, [[0, `rgba(255,248,220,${0.6 * ca})`], [1, 'rgba(255,248,220,0)']]); g.fillRect(0, 900, 1080, 1000); g.restore(); }
+  tag('AAA', 860, 600, sm(V.why + 1.0, V.why + 1.3, t0) * (1 - sm(V.blind - 0.2, V.blind, t0)), CREAM, 44);
+  tag('BLIND', 540, 600, sm(V.blind - 0.05, V.blind + 0.2, t0), RED, 64);
+  snowfall(t0, 0.45, 3);
+  vignette(0.32);
+}
+function shotE(t) {                                      // retour sur l'autoroute : flocons ? non, d'un bloc, sur nous
+  const u = cl((t - T.lift) / (T.hit - T.lift)) * 1.0, hit = t > T.hit;
+  const shake = hit ? 26 * Math.exp(-(t - T.hit) * 6) * Math.sin((t - T.hit) * 50) : 4 * Math.sin(t * 37) * sm(T.lift + 0.6, T.hit, t);
+  g.save(); g.translate(shake, hit ? shake * 0.4 : 0);
+  highway(t, 2.6);
+  rearCarAhead(t, null, 2 * Math.sin(t * 9));
+  if (t < T.lift + 0.2) {                                // quelques flocons qui s'envolent du dessus de la plaque (ce qu'on croit)
+    g.save(); g.fillStyle = SNOW; for (let i = 0; i < 18; i++) { const ph = (t * 0.8 + rnd(i + 1700)) % 1; const [x, y] = proj((rnd(i + 1710) - 0.5) * 400, -520 - 60 * ph, lerp(1.08, 0.7, ph)); g.globalAlpha = (1 - ph) * 0.9; g.beginPath(); g.arc(x, y, 3 + 5 * ph, 0, TAU); g.fill(); } g.restore(); }
+  if (!hit) { chunks(u, sm(0.35, 0.5, u), 60); const sp = slabPath(u); if (u > 0.05) powder(t, sp); slab3D(sp.c, sp.pitch, sp.roll); }
+  g.restore();
+  if (hit) splat(t, T.hit);
+  ourHood(t, shake);
+  if (hit) {
+    const w = sm(T.hit + 0.45, T.hit + 1.0, t);                                               // nos essuie-glaces forcent
+    if (w > 0) for (const px of [200, 620]) { g.save(); g.translate(px, 1700); g.rotate(-0.15 - 1.0 * w * (0.7 + 0.3 * Math.sin(t * 5))); g.strokeStyle = '#11161C'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.lineTo(420, 0); g.stroke(); g.restore(); } }
+  const fa = sm(V.highway + 1.2, V.highway + 1.5, t) * (1 - sm(T.lift - 0.1, T.lift + 0.1, t));
+  tag('FLAKES?', 540, 330, fa, CREAM, 56);
+  tag('CHUNKS', 540, 330, sm(T.lift + 0.1, T.lift + 0.35, t) * (1 - sm(T.hit - 0.1, T.hit, t)), ORANGE, 64);
+  tag('THE CAR BEHIND YOU', 540, 330, sm(T.hit + 0.05, T.hit + 0.3, t), RED, 54);
+}
+function shotFG(t) {                                     // l'allée, de face : on pousse la plaque (ROOF ✓), puis le pare-brise (GLASS ✓) ; la plaque par terre = le chapeau
+  const gz = sm(T.G + 0.3, T.H, t); g.save(); g.translate(250, 1250); g.scale(1 + 0.14 * gz, 1 + 0.14 * gz); g.translate(-250, -1250);   // la caméra s'approche du chapeau
+  driveway(t);
+  const p = sm(T.push, T.pushEnd, t), fall = sm(T.pushEnd - 0.1, T.pushEnd + 0.4, t);
+  const passes = [[T.ws1, T.ws1 + 0.35, -250, 74, 1], [T.ws1 + 0.4, T.ws1 + 0.75, -175, 78, -1], [T.ws1 + 0.78, T.ws1 + 1.05, -115, 76, 1]];
+  const bp = brushPasses(t, passes);
+  // la plaque : poussée vers la gauche sur le toit, puis bascule et tombe au sol à gauche de la voiture
+  const onRoof = fall < 0.01;
+  frontCar(t, { o: { lookX: 0, mouth: 'smile', eyes: 'open' }, strokes: bp.done, hood: 1, slab: onRoof ? { h: 115, dx: -330 * p } : null });
+  if (!onRoof) {                                          // en chute puis par terre, à gauche : le « chapeau » posé dans la neige
+    g.save(); g.translate(CF.cx + lerp(-330, -350, fall), CF.cy + 600 * fall * fall); g.rotate(-0.8 * Math.sin(fall * Math.PI));
+    if (fall < 1) roofSlabFront({ h: 115 });
+    g.restore();
+    if (fall >= 1) hatOnGround(t);
+    if (fall > 0.9 && fall < 1) { g.save(); g.fillStyle = SNOW; for (let i = 0; i < 20; i++) { const r = rnd(i + 1800); g.beginPath(); g.arc(200 + (r - 0.5) * 300, 1400 - 80 * rnd(i + 1810), 6 + 8 * r, 0, TAU); g.fill(); } g.restore(); }
+  }
+  if (t < T.pushEnd + 0.1) { const bx = lerp(300, -300 + 40, p); g.save(); g.translate(CF.cx, CF.cy); brush(bx, -360, sm(T.F, T.F + 0.1, t), -0.25); g.restore(); }
+  if (bp.pos) { g.save(); g.translate(CF.cx, CF.cy); brush(bp.pos[0], bp.pos[1], 1, -0.42); g.restore(); }
+  snowfall(t, 0.5, 4);
+  priceTag(t); g.restore();
+  tag('ROOF ✓', 540, 300, sm(V.roof1_fin - 0.25, V.roof1_fin, t) * (1 - sm(V.glass - 0.1, V.glass, t)), GREEN, 56);
+  tag('GLASS ✓', 540, 300, sm(V.glass_fin - 0.15, V.glass_fin + 0.05, t) * (1 - sm(V.hat - 0.1, V.hat + 0.05, t)), GREEN, 56);
+  // A8 : le chapeau ; étiquette de prix qui monte
+  tag('HAT', 250, 1040, sm(V.hat + 1.2, V.hat + 1.45, t) * (1 - sm(T.tag - 0.3, T.tag, t)), ORANGE, 52);
+  njLabel(t);
+  vignette(0.3);
+}
+function hatOnGround(t) {                                 // la plaque tombée, posée dans la neige à gauche de la voiture (bord retourné = un chapeau)
+  g.save(); g.translate(215, 1330); g.scale(0.62, 0.62); g.rotate(-0.04);
+  g.fillStyle = 'rgba(70,90,120,0.35)'; g.beginPath(); g.ellipse(0, 18, 300, 30, 0, 0, TAU); g.fill();
+  g.beginPath(); g.moveTo(-290, 10); g.quadraticCurveTo(-300, -10, -250, -16); g.lineTo(-170, -18); g.quadraticCurveTo(-190, -150, -120, -168); fluffTop(-120, 120, -168, 16, 1900, 30); g.quadraticCurveTo(190, -150, 170, -18);
+  g.lineTo(250, -16); g.quadraticCurveTo(300, -10, 290, 10); g.quadraticCurveTo(0, 30, -290, 10); g.closePath(); g.fillStyle = snowFill(-180, 20); g.fill();
+  g.fillStyle = 'rgba(150,170,200,0.4)'; g.fillRect(-172, -40, 344, 16);
+  g.restore();
+}
+function priceTag(t) {                                    // G : étiquette de prix accrochée au chapeau, montant qui monte $0 → $1,000 (N.J.S.A. 39:4-77.1)
+  const a = sm(T.tag - 0.2, T.tag + 0.15, t); if (a < 0.01) return;
+  const sw = 0.18 * Math.exp(-(t - T.tag) * 1.6) * Math.sin((t - T.tag) * 6);
+  const n = Math.round(curve([[T.tag, 0], [T.tag + 2.9, 1000]], t) / 10) * 10;
+  g.save(); g.globalAlpha = a; g.translate(250, 1250); g.rotate(sw);
+  g.strokeStyle = CREAM; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -120); g.stroke();
+  g.translate(0, -360); g.rotate(-0.08);
+  g.beginPath(); g.moveTo(-170, -100); g.lineTo(130, -100); g.lineTo(190, 0); g.lineTo(130, 100); g.lineTo(-170, 100); g.closePath(); g.fillStyle = ORANGE; shadow(30, 'rgba(0,0,0,0.4)', 0, 8); g.fill(); noShadow();
+  g.fillStyle = NAVY; g.beginPath(); g.arc(140, 0, 14, 0, TAU); g.fill();
+  if (!MUET) { g.fillStyle = NAVY; g.font = '900 96px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$' + n.toLocaleString('en-US'), -20, 6); }
+  g.restore();
+}
+function njLabel(t) { if (MUET) return; const b = sm(T.tag + 0.2, T.tag + 0.5, t); tag('NEW JERSEY', 540, 300, b, CREAM, 52); txt('if it hits another car · N.J.S.A. 39:4-77.1', 540, 390, 30, 'rgba(244,241,234,0.75)', b, 700); }
+function card(t) {
+  const a = ss(T.H, T.H + 0.25, t); if (a < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920); g.restore();
+  if (MUET) return;
+  txt('Be honest:', 540, 640, 64, 'rgba(244,241,234,0.75)', a, 800);
+  txt('DO YOU CLEAR', 540, 780, 96, CREAM, a, 900); txt('YOURS?', 540, 900, 120, ORANGE, a, 900);
+  const b = sm(V.clear + 0.6, V.clear + 0.9, t);
+  for (const [s, x, col] of [['YES', 340, GREEN], ['NO', 740, CREAM]]) { g.save(); g.globalAlpha = b; g.translate(x, 1120); g.scale(0.8 + 0.2 * b, 0.8 + 0.2 * b);
+    rr(-150, -70, 300, 140, 70, 'rgba(244,241,234,0.08)'); g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.roundRect(-150, -70, 300, 140, 70); g.stroke(); g.restore(); txt(s, x, 1122, 72, col, b, 900); }
+  const c = sm(V.clear_fin, V.clear_fin + 0.3, t); txt('TELL ME BELOW ↓', 540, 1340, 54, CREAM, c, 900);
+}
+function subCap(str, t, a, b) {       // sous-titres de la série : très gras, blanc à contour sombre, mot clé *entre étoiles* en orange
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pop = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1500, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pop, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements sonores
+const EV = [['A', 0], ['lift0', 0.05], ['fly0', T.freeze * 0.25], ['rewind', T.freeze], ['B', T.B],
+  ['brush1', V.driveway + 0.35], ['brush2', V.driveway + 1.05], ['brush3', V.did - 0.1], ['brush4', V.did + 0.6], ['ok_ws', V.did_fin], ['roof_q', V.stays + 0.3],
+  ['C', T.C], ['brake1', T.br[0]], ['brake2', T.br[1]], ['brake3', T.br[2]], ['green1', T.br[0] + 0.45], ['green2', T.br[1] + 0.45],
+  ['D', T.D], ['slip1', T.whump - 0.45], ['slip2', T.whump - 0.23], ['drop', T.whump - 0.17], ['whump', T.whump], ['wipers', T.whump + 0.9], ['aaa', V.why + 1.0], ['blind', V.blind], ['cross', V.blind + 0.75],
+  ['E', T.E], ['flakes', V.highway + 1.2], ['lift', T.lift], ['hit', T.hit], ['wipersE', T.hit + 0.45],
+  ['F', T.F], ['push', T.push], ['fall', T.pushEnd + 0.3], ['ok_roof', V.roof1_fin], ['ws1', T.ws1], ['ws2', T.ws1 + 0.4], ['ws3', T.ws1 + 0.78], ['ok_glass', V.glass_fin],
+  ['hat', V.hat + 1.2], ['tag', T.tag], ['tag_end', T.tag + 2.9], ['H', T.H], ['yesno', V.clear + 0.6]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.D) shotC(t); else if (t < T.E) shotD(t); else if (t < T.F) shotE(t); else if (t < T.H) shotFG(t);
+  card(t);
+  if (!MUET && t < T.H) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>

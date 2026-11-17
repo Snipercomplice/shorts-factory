@@ -1,0 +1,30 @@
+{
+ "story": "A car drives through winter conditions where road salt is present in the slush. A magnifying glass shows the salt crystals, and a thermometer illustrates how salt prevents freezing but encourages chemical reactions. The video then reveals the car's undercarriage, where salt and moisture cause rust spots to form on metal parts. To prevent damage, the car is shown being sprayed clean with water. The animation concludes with a salt shaker metaphor, reminding viewers of the constant presence of road salt in winter.",
+ "problem": "The video is about the danger of road salt causing rust and corrosion on a car's undercarriage during winter.",
+ "fix": "The car is washed with a high-pressure water spray to remove the salt and prevent further rusting.",
+ "first_frame": "The first frame shows a car driving through white debris, which looks like snow or slush. It makes me want to see the next frame to understand if the car is in danger or just driving.",
+ "unclear": [
+  "The exact purpose of the salt shaker at the end",
+  "Whether the thermometer is meant to show freezing point or reaction speed"
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Add a text overlay like 'Wash away road salt' to clarify the solution.",
+ "_modele": "gemini-3-flash-preview",
+ "_usage": {
+  "promptTokenCount": 35381,
+  "candidatesTokenCount": 282,
+  "totalTokenCount": 36806,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 181
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 35200
+   }
+  ],
+  "thoughtsTokenCount": 1143,
+  "serviceTier": "standard"
+ }
+}

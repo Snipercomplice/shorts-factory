@@ -1,0 +1,30 @@
+{
+ "story": "A car windshield is completely frozen over with a thick layer of ice. The driver initially tries to turn on the wipers directly, which puts severe strain on the mechanical wiper linkages beneath the snow. The visual then demonstrates the proper solution: turning off the wiper lever and letting the defroster melt the ice first. As heat warms the glass, the ice melts into water droplets, allowing the wipers to smoothly and safely clear the windshield.",
+ "problem": "The windshield wipers are frozen stuck to the ice on the glass, which can burn out the wiper motor or break the wiper mechanism if operated directly.",
+ "fix": "Turn the wiper lever off, turn on the windshield defroster until the ice melts into water, and then activate the wipers.",
+ "first_frame": "The first frame shows a car windshield heavily coated in frost and ice, clearly conveying a severe winter driving obstacle and making me curious about the correct way to clear it.",
+ "unclear": [
+  "The cutaway diagram showing the wiper motor linkage inside the dashboard is a bit abstract to understand immediately",
+  "The small circular icon depicting the wiper control stalk is hard to discern without zooming in"
+ ],
+ "readable_on_phone": 7,
+ "one_fix": "Enlarge the circular icon callouts that show the wiper lever controls so the user can easily see which setting is being switched.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1260,
+  "candidatesTokenCount": 301,
+  "totalTokenCount": 2497,
+  "promptTokensDetails": [
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1080
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 180
+   }
+  ],
+  "thoughtsTokenCount": 936,
+  "serviceTier": "standard"
+ }
+}

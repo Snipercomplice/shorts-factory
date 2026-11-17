@@ -3,6 +3,16 @@
   python3 tools/stats_reels.py            # relève les épisodes publiés depuis 1 h à 8 jours, au plus une fois par heure
   python3 tools/stats_reels.py --force    # relève tout de suite, même si le dernier relevé a moins d'une heure
   python3 tools/stats_reels.py --test     # dit, plateforme par plateforme, si l'accès aux stats marche ; n'écrit rien
+  python3 tools/stats_reels.py --plateformes instagram   # GitHub Actions (.github/workflows/stats.yml) : Instagram seul
+  python3 tools/stats_reels.py --bilans   # réécrit seulement mesures/bilans_reels.md (tableau H+3 / H+24 / H+72)
+
+Depuis le 16/11, lancé surtout par GitHub Actions (.github/workflows/stats.yml : chaque heure, à chaque push sur main et
+après chaque tournée de publication), car le Mac n'a plus rien relevé du 14/11 19:37 au 16/11. La tournée du Mac le lance
+encore : le premier passage de l'heure relève, l'autre sort (relevé < 55 min dans le CSV de main).
+mesures/bilans_reels.md : pour chaque Reel, le relevé Instagram le plus proche de H+3 (2,5-4,5 h), H+24 (20-30 h) et
+H+72 (64-84 h), « — » si aucun relevé dans la fenêtre, avec le taux de balayage à 3 s (reels_skip_rate, relevé dans
+mesures/accroche_ig.csv depuis le 2/11) le plus proche du même âge. L'API ne donne PAS la courbe de rétention seconde par
+seconde : elle reste à lire dans l'appli (Insights du Reel), procédure dans recherche/algorithme_instagram_2026-11-16.md.
 
 Écrit une ligne par épisode et par plateforme dans mesures/stats_reels.csv (poussé sur main par la tournée) :
 heure du relevé, heures depuis la sortie, vues, portée, durée moyenne regardée, partages, enregistrements, j'aime,
@@ -12,6 +22,8 @@ commentaires. Taux de balayage dans les 3 premières s (accroche), si l'API le d
 CORRECTION DE MESURE EN ATTENTE (« C », différée par h le 4/11, à faire avant toute analyse des premières heures) :
 « heures » est compté depuis `publish_at` (heure PLANIFIÉE), pas depuis l'heure réelle de la plateforme
 (`statut.json` → `plateformes.<plateforme>`). Écart : ép. 29 +5 min, ép. 30 −29 min ; négligeable à H+24 ± 8 h, pas à H+1.
+FAIT le 16/11 : « heures » part de l'heure réelle de la plateforme (« publié 2026-11-16T00:32+00:00 ») quand statut.json
+la donne, sinon de publish_at.
 
 Abonnés (2/11, regard extérieur : 13 abonnés pour 42 600 vues/30 j, jamais mesurés) : à chaque passage, le nombre
 d'abonnés du compte Instagram (et de la Page Facebook si le jeton le permet) → mesures/abonnes.csv. Lecture par jour, pour
@@ -116,7 +128,7 @@ def abonnes():
         r, err = get("https://graph.instagram.com/v24.0/me", fields="followers_count,media_count", access_token=tok)
         out.append({"plateforme": "instagram", "abonnes": (r or {}).get("followers_count"), "erreur": err or ""})
     f = os.path.join(CONF, "facebook_token.json")
-    if os.path.exists(f):
+    if os.path.exists(f) and "facebook" in PLATEFORMES:
         t = json.load(open(f))
         if t.get("page_id"):
             r, err = get(f"https://graph.facebook.com/v24.0/{t['page_id']}", fields="followers_count,fan_count", access_token=t["access_token"])
@@ -140,26 +152,40 @@ def youtube(titre, url):
             return {"views": e.get("view_count"), "likes": e.get("like_count"), "comments": e.get("comment_count")}, ""
     return {}, "short introuvable sur la page Shorts (pas encore en ligne ?)"
 
+def sortie(s, plat=None):
+    """Heure réelle de mise en ligne sur la plateforme (statut.json → plateformes), sinon publish_at."""
+    txt = (s.get("plateformes") or {}).get(plat or "", "")
+    if isinstance(txt, str) and txt.startswith("publié "):
+        try:
+            return datetime.fromisoformat(txt.split()[1].replace("Z", "+00:00"))
+        except (ValueError, IndexError):
+            pass
+    return datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
+
 def episodes(maintenant):
     for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json"))):
         s = json.load(open(f, encoding="utf-8"))
         if not s.get("publish_at"):
             continue
-        age = maintenant - datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
+        age = maintenant - sortie(s)
         if timedelta(hours=1) <= age <= timedelta(days=8):
             pub = os.path.join(os.path.dirname(f), "publication.json")
-            titre = json.load(open(pub, encoding="utf-8"))["youtube"]["title"] if os.path.exists(pub) else ""
-            yield os.path.basename(os.path.dirname(f)), s, age.total_seconds() / 3600, titre
+            try:
+                titre = json.load(open(pub, encoding="utf-8"))["youtube"]["title"] if os.path.exists(pub) else ""
+            except (KeyError, TypeError, ValueError):
+                titre = ""
+            yield os.path.basename(os.path.dirname(f)), s, titre
 
 skips = []
 
 def releve(maintenant):
     lignes = []
-    for eid, s, h, titre in episodes(maintenant):
+    for eid, s, titre in episodes(maintenant):
         for plat, ok in (("instagram", s.get("instagram_id")), ("facebook", s.get("facebook_id")),
                          ("youtube", s.get("youtube_url") or s.get("youtube_request"))):
-            if not ok:
+            if not ok or plat not in PLATEFORMES:
                 continue
+            h = (maintenant - sortie(s, plat)).total_seconds() / 3600
             v, err = (instagram(s["instagram_id"]) if plat == "instagram" else facebook(s["facebook_id"]) if plat == "facebook"
                       else youtube(titre, s.get("youtube_url")))
             avg = v.get("ig_reels_avg_watch_time") if plat == "instagram" else v.get("avg_ms")
@@ -175,11 +201,79 @@ def releve(maintenant):
                                   "heures": f"{h:.1f}", "metrique": nom, "valeur": val})
     return lignes
 
+BILANS_MD = os.path.join(ROOT, "mesures", "bilans_reels.md")
+JALONS = [("H+3", 3, 2.5, 4.5), ("H+24", 24, 20, 30), ("H+72", 72, 64, 84)]
+
+def ecrire_bilans():
+    """mesures/bilans_reels.md : relevé Instagram le plus proche de chaque jalon, par Reel (les plus récents d'abord)."""
+    if not os.path.exists(CSV):
+        return
+    par_ep = {}
+    with open(CSV, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["plateforme"] != "instagram" or r["erreur"] or not r["vues"]:
+                continue
+            try:
+                r["_h"] = float(r["heures"])
+            except ValueError:
+                continue
+            par_ep.setdefault(r["episode"], []).append(r)
+    skips = {}   # balayage 3 s (accroche_ig.csv) : [(âge h, %)] par épisode
+    if os.path.exists(SKIP_CSV):
+        with open(SKIP_CSV, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                try:
+                    skips.setdefault(r["episode"], []).append((float(r["heures"]), float(r["valeur"])))
+                except (KeyError, ValueError):
+                    continue
+    def balayage(eid, h):
+        proches = [x for x in skips.get(eid, []) if abs(x[0] - h) <= 1.5]
+        return f" · balayage 3 s {min(proches, key=lambda x: abs(x[0] - h))[1]:.0f} %" if proches else ""
+    def n(x):
+        try:
+            return float(x)
+        except (TypeError, ValueError):
+            return None
+    def cellule(r):
+        if not r:
+            return "—"
+        port, part, enr = n(r["portee"]), n(r["partages"]), n(r["enregistrements"])
+        pm = lambda v: f"{1000 * v / port:.1f}" if port and v is not None else "?"
+        return (f"{int(n(r['vues']) or 0):,} v · {int(port or 0):,} t · {r['duree_moy_s'] or '?'} s · "
+                f"{int(part or 0)} part. ({pm(part)} ‰) · {int(enr or 0)} enr. ({pm(enr)} ‰) · "
+                f"{r['likes'] or 0} ♥ · {r['commentaires'] or 0} com.{balayage(r['episode'], r['_h'])} "
+                f"*(H+{r['_h']:.1f})*").replace(",", " ")
+    lignes = ["# Bilans Instagram H+3 / H+24 / H+72 (généré par tools/stats_reels.py, ne pas éditer)", "",
+              f"Mis à jour {datetime.now(timezone.utc).isoformat(timespec='minutes')}. Relevé le plus proche de chaque "
+              "jalon dans sa fenêtre (H+3 : 2,5-4,5 h ; H+24 : 20-30 h ; H+72 : 64-84 h), « — » = aucun relevé dans la "
+              "fenêtre. Âge compté depuis l'heure IG réelle. v = vues, t = touchés (portée), s = durée moyenne regardée, "
+              "‰ = pour mille touchés, balayage 3 s = part des vues quittées dans les 3 premières secondes (API reels_skip_rate, "
+              "plus bas = meilleure accroche). Pas de courbe de rétention seconde par seconde dans l'API : à lire dans l'appli. "
+              "Dernier relevé = valeur cumulée au moment indiqué (rattrapage du 16/11 : un seul relevé, à l'âge réel).", "",
+              "| Reel | " + " | ".join(j[0] for j in JALONS) + " | dernier relevé |", "|---|---|---|---|---|"]
+    def cle(item):   # heure de sortie estimée = relevé − âge
+        return min(datetime.fromisoformat(r["releve"]) - timedelta(hours=r["_h"]) for r in item[1])
+    for eid, rs in sorted(par_ep.items(), key=cle, reverse=True):
+        cells = []
+        for _, cible, lo, hi in JALONS:
+            dans = [r for r in rs if lo <= r["_h"] <= hi]
+            cells.append(cellule(min(dans, key=lambda r: abs(r["_h"] - cible)) if dans else None))
+        lignes.append(f"| {eid} | " + " | ".join(cells) + f" | {cellule(max(rs, key=lambda r: r['_h']))} |")
+    os.makedirs(os.path.dirname(BILANS_MD), exist_ok=True)
+    open(BILANS_MD, "w", encoding="utf-8").write("\n".join(lignes) + "\n")
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--force", action="store_true")
 ap.add_argument("--test", action="store_true")
+ap.add_argument("--plateformes", default="instagram,facebook,youtube", help="liste séparée par des virgules")
+ap.add_argument("--bilans", action="store_true", help="réécrit seulement mesures/bilans_reels.md")
 a = ap.parse_args()
+PLATEFORMES = set(a.plateformes.split(","))
+CODE_SORTIE = 0
 now = datetime.now(timezone.utc)
+if a.bilans:
+    ecrire_bilans()
+    sys.exit()
 if a.test:
     for l in releve(now):
         print(l["episode"], l["plateforme"], "OK" if not l["erreur"] else f"ERREUR {l['erreur']}", l["vues"])
@@ -202,6 +296,11 @@ if lignes:
             w.writeheader()
         w.writerows({k: ("" if v is None else v) for k, v in l.items()} for l in lignes)
     print(f"stats : {len(lignes)} lignes ajoutées à mesures/stats_reels.csv")
+    ecrire_bilans()
+    ig = [l for l in lignes if l["plateforme"] == "instagram"]
+    if ig and all(l["erreur"] for l in ig):   # GitHub Actions passe en rouge et prévient h ; le message Meta est dans le CSV
+        print(f"ERREUR Instagram sur tous les Reels : {ig[0]['erreur']}")
+        CODE_SORTIE = 2
 try:        # abonnés du compte : jamais bloquant (2/11)
     ab = abonnes()
     if ab:
@@ -222,3 +321,4 @@ if skips:
             w.writeheader()
         w.writerows(skips)
     print(f"accroche : {len(skips)} lignes ajoutées à mesures/accroche_ig.csv ({skips[0]['metrique']})")
+sys.exit(CODE_SORTIE)

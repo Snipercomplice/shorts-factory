@@ -1,0 +1,246 @@
+<!doctype html>
+<!-- Reel auto « écrous avant le cric » (en_ep51_lugnuts). Fil « Produire le Reel écrous avant le cric », 15/11/2026, sujet choisi par h sur carte (22:50).
+     Fiche : editorial/selection/2026-11-15_ecrous_avant_cric.md. Grille de la pince : question sur un geste vécu SANS la réponse (« jack the car up… right? »),
+     croyance validée puis renversée, conséquence visible sous les yeux (la roue tourne avec la clé, la voiture bouge sur le cric), réponse vers 60 %,
+     mécanisme visible (la route tient la roue : flèches au contact), geste en pastilles ① à ⑤, fiche finale, phrase d'envoi.
+     Un seul plan : la roue avant gauche vue de côté, en gros ; le cric à droite sous le bas de caisse ; la clé et la patte à gauche.
+     Faits (relus le 15/11) : Volvo (desserrer ½ à 1 tour, véhicule au sol), Lexus (« Always loosen the wheel nuts before raising the vehicle… about one-half turn »),
+     Kia (« one turn each » ; « the vehicle can easily roll off the jack »), Haynes. Exactitude : la roue ne tourne librement que si ni le frein à main ni la
+     transmission ne la tient ; on dessine une roue avant et la voix dit « the wheel just turns » sur CETTE roue ; pour le cric, « can ».
+     Voix : voix/voix_montee.wav (repères voix/reperes.json, ×1,12, 22,8 s). Événements sonores : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/ecrous/film.html sortie.mp4 --fps 30   (--set MUET=1 : sans textes) -->
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+// ------------------------------------------------------------------ temps (voix/reperes.json)
+const SEG = [[0.0, 0.561, "Flat tire."], [0.686, 1.241, "First move:"], [1.366, 2.068, "jack the car up..."], [2.193, 2.534, "right?"], [2.784, 4.236, "Then you put the wrench"], [4.361, 5.351, "on the nut, and push."], [5.529, 6.195, "And the wheel"], [6.32, 6.551, "just"], [6.676, 7.391, "turns with you."], [7.641, 8.74, "So you push harder..."], [8.865, 10.844, "on a car sitting on one little jack."], [11.094, 13.489, "Kia's manual warns it can easily roll off."], [13.936, 14.712, "Flip the order."], [15.024, 18.092, "With the tire still on the ground, the road holds the wheel for you."], [18.342, 19.956, "Loosen every nut half a turn."], [20.081, 20.77, "Then jack it up."], [21.037, 22.8, "Send this to someone who's never changed a tire."]];
+const KEY = /^(flat|jack|right\?|push\.?|turns|harder\.*|jack\.|roll|off\.|flip|ground,|holds|half|turn\.|jack|never)$/i;
+const T = { lift0: 0.15, lift1: 2.3, wIn0: 2.85, wIn1: 3.7, push1: 4.55, spin0: 5.55, spin1: 7.35, hard0: 7.7, rock0: 8.6, rock1: 13.6, manual0: 11.0, manual1: 13.7,
+  rew0: 13.75, rew1: 14.75, wIn2: 15.0, wIn2b: 15.55, grip: 15.8, crack: 16.85, half1: 17.6, n2: 18.55, n3: 18.95, n4: 19.35, n5: 19.75, lift2a: 20.1, lift2b: 21.1, ok: 21.05, fiche: 21.1, end: 23.6 };
+window.DUR = T.end; window.SHOTS = [0, T.rew0, T.fiche, T.end]; window.COUPES = [];
+const EV = [['crank', T.lift0], ['wrench', T.wIn1], ['push', T.push1], ['spin', T.spin0], ['hard', T.hard0], ['rock', T.rock0], ['rock', T.rock0 + 1.3], ['manual', T.manual0], ['rewind', T.rew0], ['drop', T.rew1 - 0.15],
+  ['wrench', T.wIn2b], ['grip', T.grip], ['crack', T.crack], ['half', T.half1], ['nut', T.n2], ['nut', T.n3], ['nut', T.n4], ['nut', T.n5], ['crank', T.lift2a], ['ok', T.ok], ['fiche', T.fiche]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })) });
+
+// ------------------------------------------------------------------ géométrie
+const W0 = [420, 1060], RT = 300, RR = 175, GROUND = W0[1] + RT;   // roue au sol : centre, rayon pneu, rayon jante ; ligne de la route
+const JX = 880;                                                    // le cric, sous le bas de caisse, à droite de la roue
+const LIFT = 95;                                                   // hauteur de levage (px)
+function liftAt(t) {
+  if (t < T.rew0) return sm(T.lift0, T.lift1, t);
+  if (t < T.lift2a) return 1 - sm(T.rew0 + 0.2, T.rew1, t);
+  return sm(T.lift2a, T.lift2b, t);
+}
+// la roue tourne avec la clé quand elle est en l'air ; au sol, la route la tient et c'est l'écrou qui tourne
+function wheelRot(t) {
+  if (t < T.rew0) return -0.08 * sm(T.wIn1, T.push1 - 0.1, t) - 0.47 * sm(T.push1 - 0.1, T.push1 + 0.6, t) - 0.95 * sm(T.spin0, T.spin1, t) - 0.5 * sm(T.hard0, T.hard0 + 0.7, t) - 0.25 * sm(T.rock0 + 1.2, T.rock0 + 1.8, t);
+  return lerp(-2.25, 0, sm(T.rew0, T.rew1, t)) * (t < T.rew1 + 0.01 ? 1 : 0);
+}
+function nutTurn(t) { return t < T.wIn2 ? 0 : -Math.PI * sm(T.crack, T.half1, t); }          // ½ tour de l'écrou n° 1 (au sol)
+function rockAt(t) {   // la caisse bouge sur le cric quand on force (rotation autour de la tête du cric, en radians)
+  if (t < T.hard0 || t > T.rew0 + 0.3) return 0;
+  const a = 0.05 * sm(T.hard0, T.rock0, t) * (1 - sm(T.rew0 - 0.2, T.rew0 + 0.2, t));
+  return a * Math.sin((t - T.hard0) * 9) + 0.025 * jolt(t, T.rock0, 1, 16, 3) + 0.025 * jolt(t, T.rock0 + 1.3, 1, 16, 3);
+}
+function slideAt(t) { return (22 * sm(T.rock0, T.rock0 + 0.4, t) + 18 * sm(T.rock0 + 1.3, T.rock0 + 1.7, t)) * (1 - sm(T.rew0, T.rew1, t)); }   // la tête du cric glisse un peu
+function grounded(t) { return 1 - cl(liftAt(t) * 6); }
+
+// ------------------------------------------------------------------ décor
+function scene(t) {
+  g.fillStyle = lin(0, 0, 0, 1100, [[0, '#9CC3E0'], [0.6, '#D7E4E6'], [1, '#EFE6CF']]); g.fillRect(-400, -400, 1900, 1600);
+  g.fillStyle = 'rgba(255,248,225,0.6)'; g.beginPath(); g.arc(880, 260, 150, 0, TAU); g.fill();
+  g.fillStyle = '#9DB48B'; ridgeOn(g, 980, 40, 3, '#9DB48B'); g.fillStyle = '#7F9A70'; g.fillRect(-400, 1000, 1900, 400);   // talus herbeux, flou lointain
+  g.fillStyle = 'rgba(255,255,255,0.15)'; for (let i = 0; i < 14; i++) rr(-300 + i * 140, 1010 + 10 * rnd(i), 90, 10, 5, 'rgba(255,255,255,0.18)');
+  g.strokeStyle = '#B9BEC3'; g.lineWidth = 16; g.beginPath(); g.moveTo(-400, 1080); g.lineTo(1500, 1070); g.stroke();             // glissière
+  for (let i = 0; i < 9; i++) { g.fillStyle = '#8E959C'; g.fillRect(-300 + i * 220, 1080, 14, 120); }
+  // la route (asphalte), bande blanche du bas-côté
+  g.fillStyle = lin(0, GROUND - 160, 0, 1920, [[0, '#4A4F57'], [1, '#2C3036']]); g.fillRect(-400, GROUND - 170, 1900, 1200);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${rnd(i) > 0.5 ? '255,255,255' : '0,0,0'},${0.05 + 0.05 * rnd(i * 3)})`; g.fillRect(-300 + 1600 * rnd(i * 7), GROUND - 160 + 700 * rnd(i * 11), 3, 3); }
+  g.fillStyle = '#E9E3D3'; g.fillRect(-400, GROUND + 150, 1900, 16);
+}
+// ------------------------------------------------------------------ la voiture (bas de caisse + passage de roue), la roue, le cric
+const BODY = '#E9E3D3';
+function carBody(t, L) {
+  g.save(); g.translate(0, -L);
+  g.fillStyle = 'rgba(0,0,0,0.0)';
+  g.beginPath(); g.moveTo(-400, 560); g.lineTo(1500, 560); g.lineTo(1500, GROUND - 120); g.lineTo(W0[0] + RT + 70, GROUND - 120);
+  g.arc(W0[0], W0[1], RT + 70, -0.08, Math.PI + 0.08, true); g.lineTo(-400, GROUND - 120); g.closePath();
+  g.fillStyle = lin(0, 560, 0, GROUND - 120, [[0, '#F7F2E7'], [0.55, '#FBF8F0'], [1, '#D3CBB9']]); shadow(30, 'rgba(0,0,0,0.3)', 0, 12); g.fill(); noShadow();
+  g.strokeStyle = 'rgba(150,140,120,0.5)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-400, 720); g.lineTo(1500, 715); g.stroke();
+  g.beginPath(); g.moveTo(W0[0] + RT + 150, 600); g.lineTo(W0[0] + RT + 150, GROUND - 130); g.stroke();                                     // joint de portière
+  rr(W0[0] + RT + 210, 760, 120, 30, 15, '#CFC6B3');                                                                                     // poignée
+  g.fillStyle = '#2B2F35'; g.beginPath(); g.arc(W0[0], W0[1], RT + 52, Math.PI, TAU); g.lineTo(W0[0] + RT + 52, W0[1] + 30); g.lineTo(W0[0] - RT - 52, W0[1] + 30); g.fill();   // passage de roue
+  g.fillStyle = '#C9C0AC'; g.fillRect(W0[0] + RT + 70, GROUND - 140, 1500, 40);                                                         // bas de caisse
+  g.strokeStyle = '#8F887A'; g.lineWidth = 6; g.beginPath(); g.moveTo(JX - 60, GROUND - 98); g.lineTo(JX + 60, GROUND - 98); g.stroke();      // point de levage (pince)
+  g.restore();
+}
+function tirePath(cx, cy, squash) {   // pneu crevé : écrasé en bas quand il touche la route
+  g.beginPath(); const n = 72;
+  for (let i = 0; i <= n; i++) { const a = i / n * TAU, r = RT, x = cx + Math.cos(a) * (r + (Math.sin(a) > 0.6 ? 34 * squash * (Math.sin(a) - 0.6) : 0)), y = cy + Math.min(Math.sin(a) * r, RT - 72 * squash); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.closePath();
+}
+function wheel(t, L) {
+  const cx = W0[0], cy = W0[1] - L, rot = wheelRot(t), sq = grounded(t);
+  // ombre au sol
+  g.fillStyle = `rgba(0,0,0,${0.35 - 0.2 * (L / LIFT)})`; g.beginPath(); g.ellipse(cx, GROUND + 6, RT * (1 - 0.15 * L / LIFT), 24, 0, 0, TAU); g.fill();
+  tirePath(cx, cy, sq); g.fillStyle = lin(0, cy - RT, 0, cy + RT, [[0, '#2E3034'], [1, '#141518']]); g.fill();
+  g.save(); tirePath(cx, cy, sq); g.clip(); g.translate(cx, cy); g.rotate(rot);
+  for (let i = 0; i < 48; i++) { g.save(); g.rotate(i / 48 * TAU); rr(RT - 26, -10, 26, 20, 4, '#0E0F11'); g.restore(); }            // sculpture du pneu (on voit la roue tourner)
+  g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.arc(0, 0, RT - 50, 0, TAU); g.fill();
+  g.restore();
+  g.save(); g.translate(cx, cy); g.rotate(rot);
+  g.fillStyle = 'rgba(255,255,255,0.12)'; g.font = '800 30px Inter, Arial'; g.textAlign = 'center'; for (let i = 0; i < 2; i++) { g.save(); g.rotate(i * Math.PI - 0.6); g.fillText('ALL SEASON  205/55 R16', 0, -RT + 70); g.restore(); }
+  // jante : bord, 5 branches, moyeu, 5 écrous
+  g.fillStyle = rad(-40, -50, 10, RR, [[0, '#F2F4F6'], [0.7, '#B9C0C7'], [1, '#7D858D']]); g.beginPath(); g.arc(0, 0, RR, 0, TAU); g.fill();
+  g.fillStyle = '#4A5058'; for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.save(); g.rotate(a + TAU / 10); g.beginPath(); g.moveTo(40, -22); g.lineTo(RR - 18, -48); g.quadraticCurveTo(RR - 4, 0, RR - 18, 48); g.lineTo(40, 22); g.closePath(); g.fill(); g.restore(); }   // ajours
+  g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, RR - 6, Math.PI * 1.1, Math.PI * 1.6); g.stroke();
+  g.fillStyle = rad(-10, -10, 4, 60, [[0, '#E3E7EA'], [1, '#8E979F']]); g.beginPath(); g.arc(0, 0, 58, 0, TAU); g.fill();
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i / 5 * TAU; nut(Math.cos(a) * 92, Math.sin(a) * 92, i === 0 ? nutTurn(t) : nutTurnN(t, i), i); }
+  g.restore();
+}
+function nutTurnN(t, i) { const t0 = [0, T.n2, T.n3, T.n4, T.n5][i]; return -Math.PI * sm(t0, t0 + 0.3, t); }
+function nut(x, y, turn, i) {
+  g.save(); g.translate(x, y); g.rotate(turn);
+  g.fillStyle = '#5D646C'; g.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; g.lineTo(Math.cos(a) * 24, Math.sin(a) * 24); } g.closePath(); g.fill();
+  g.fillStyle = rad(-6, -6, 2, 20, [[0, '#E6EAEE'], [1, '#9AA3AB']]); g.beginPath(); g.arc(0, 0, 16, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(20,22,26,0.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-10, 0); g.lineTo(10, 0); g.stroke();    // repère : on voit l'écrou tourner
+  g.restore();
+}
+function jack(t, L) {   // cric losange (ciseaux) : base au sol, tête sous le point de levage, vis horizontale
+  const sl = slideAt(t), rk = rockAt(t), top = GROUND - 98 - L, base = GROUND, hgt = base - top, half = 110 * Math.sqrt(Math.max(0.05, 1 - (hgt / 260) ** 2)) + 40;
+  const hot = cl(sm(T.hard0, T.hard0 + 0.3, t) * (1 - sm(T.rew0, T.rew0 + 0.3, t)));
+  const col = hot > 0.01 ? `rgb(${lerp(196, 255, hot) | 0},${lerp(56, 107, hot) | 0},${lerp(30, 26, hot) | 0})` : '#C4381E';
+  g.save(); g.translate(JX + sl, 0);
+  rr(-90, base - 22, 180, 22, 6, '#3A3F45');
+  const mid = (top + base) / 2;
+  g.strokeStyle = col; g.lineWidth = 22; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(0, base - 22); g.lineTo(-half, mid); g.lineTo(0, top + 16); g.lineTo(half, mid); g.closePath(); g.stroke();
+  g.strokeStyle = '#9AA3AB'; g.lineWidth = 8; g.beginPath(); g.moveTo(-half - 40, mid); g.lineTo(half + 80, mid); g.stroke();      // vis
+  g.fillStyle = '#9AA3AB'; g.beginPath(); g.arc(half + 80, mid, 12, 0, TAU); g.fill();
+  rr(-50, top - 4, 100, 22, 6, '#3A3F45');                                                                                        // tête
+  if (hot > 0.3 && Math.abs(rk) > 0.004) { g.strokeStyle = `rgba(255,107,26,${hot})`; g.lineWidth = 6; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 70, top - 30); g.lineTo(s * 100, top - 50); g.moveTo(s * 80, top - 4); g.lineTo(s * 115, top - 10); g.stroke(); } }
+  g.restore();
+}
+// ------------------------------------------------------------------ la clé et la patte
+function wrenchAt(t) {   // présence (0-1) et angle de la clé ; la clé est sur l'écrou n° 1 (en haut du moyeu)
+  if (t < T.rew0) { const inn = sm(T.wIn0, T.wIn1, t); return { a: inn * (1 - sm(T.rew0 - 0.15, T.rew0 + 0.2, t)), ang: wheelRot(t), push: 0.25 * sm(T.wIn1 - 0.1, T.push1 - 0.3, t) + 0.75 * sm(T.push1 - 0.2, T.push1, t) + 0.6 * sm(T.hard0, T.hard0 + 0.3, t), out: 1 - inn }; }
+  const inn = sm(T.wIn2, T.wIn2b, t), outA = sm(T.half1 + 0.25, T.half1 + 0.7, t);
+  return { a: inn * (1 - outA), ang: nutTurn(t) * 0.33, push: sm(T.grip - 0.2, T.grip + 0.2, t) * (1 - sm(T.half1, T.half1 + 0.3, t)), out: Math.max(1 - inn, outA) };
+}
+function wrench(t, L) {
+  const w = wrenchAt(t); if (w.a < 0.01) return;
+  const cx = W0[0], cy = W0[1] - L, nx = cx + Math.cos(-Math.PI / 2 + w.ang) * 92, ny = cy + Math.sin(-Math.PI / 2 + w.ang) * 92;
+  const eff = w.push * (0.5 + 0.5 * Math.abs(Math.sin(t * 30))) * (t > T.hard0 && t < T.rew0 ? 1.6 : 1) * (t > T.grip && t < T.crack ? 1.4 : 0.6);
+  g.save(); g.globalAlpha = w.a; g.translate(nx - 200 * w.out, ny - 300 * w.out); g.rotate(w.ang + 0.08 * w.out);
+  // clé en L : douille sur l'écrou, manche vers la gauche
+  g.strokeStyle = '#6E767F'; g.lineWidth = 30; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.lineTo(-380, 0); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 8; g.beginPath(); g.moveTo(-10, -8); g.lineTo(-370, -8); g.stroke();
+  g.fillStyle = '#4B525A'; g.beginPath(); g.arc(0, 0, 34, 0, TAU); g.fill(); g.fillStyle = '#2B3036'; g.beginPath(); g.arc(0, 0, 16, 0, TAU); g.fill();
+  // la patte appuie sur le bout du manche (bras qui vient d'en haut à gauche)
+  const hx = -350 + Math.sin(t * 31) * eff * 2, hy = -6 + eff * 4;
+  g.strokeStyle = '#3E5A73'; g.lineWidth = 120; g.beginPath(); g.moveTo(hx - 120, hy - 520); g.quadraticCurveTo(hx - 140, hy - 220, hx - 10, hy - 60); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 24; g.beginPath(); g.moveTo(hx - 150, hy - 500); g.quadraticCurveTo(hx - 170, hy - 230, hx - 40, hy - 80); g.stroke();
+  g.strokeStyle = '#2E465C'; g.lineWidth = 135; g.beginPath(); g.moveTo(hx - 20, hy - 95); g.lineTo(hx - 12, hy - 75); g.stroke();
+  g.strokeStyle = FUR_D; g.lineWidth = 80; g.beginPath(); g.moveTo(hx - 15, hy - 80); g.lineTo(hx, hy - 30); g.stroke();
+  handPaw(hx, hy - 20, 2.8);
+  if (eff > 0.9) { g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 5; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(hx - 110 - 20 * k, hy - 170 + 25 * k); g.lineTo(hx - 150 - 20 * k, hy - 190 + 25 * k); g.stroke(); } }   // traits d'effort
+  g.restore();
+}
+// ------------------------------------------------------------------ pédagogie : flèches, pastilles, page du manuel, fiche
+function arcArrow(cx, cy, r, a0, a1, col, w, al) {
+  if (al < 0.01) return; g.save(); g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, r, a0, a1, a1 < a0); g.stroke();
+  const ex = cx + Math.cos(a1) * r, ey = cy + Math.sin(a1) * r, dir = a1 < a0 ? -1 : 1, tx = -Math.sin(a1) * dir, ty = Math.cos(a1) * dir;
+  g.fillStyle = col; g.beginPath(); g.moveTo(ex + tx * 34, ey + ty * 34); g.lineTo(ex - ty * 22 - tx * 6, ey + tx * 22 - ty * 6); g.lineTo(ex + ty * 22 - tx * 6, ey - tx * 22 - ty * 6); g.closePath(); g.fill(); g.restore();
+}
+function pedagogy(t, L) {
+  const cx = W0[0], cy = W0[1] - L;
+  // la roue tourne : grande flèche orange autour du pneu
+  const sp = ss(T.spin0, T.spin0 + 0.3, t) * (1 - ss(T.rew0 - 0.2, T.rew0, t)); arcArrow(cx, cy, RT + 40, -0.4, -0.4 - 1.6 * sm(T.spin0, T.spin0 + 0.6, t), ORANGE, 16, sp);
+  if (!MUET) { pill('THE WHEEL SPINS', cx + 90, cy - RT - 130, ss(T.spin0 + 0.2, T.spin0 + 0.45, t) * (1 - ss(T.hard0 + 0.6, T.hard0 + 0.9, t)), ORANGE); }
+  // le jeu sous le pneu : il ne touche plus la route
+  const gap = ss(T.lift1 - 0.3, T.lift1, t) * (1 - ss(T.wIn1, T.wIn1 + 0.4, t)); if (gap > 0.01) { g.save(); g.globalAlpha = gap; g.strokeStyle = CREAM; g.lineWidth = 5; g.setLineDash([12, 10]); g.beginPath(); g.moveTo(cx - 120, GROUND - 4); g.lineTo(cx + 120, GROUND - 4); g.stroke(); g.setLineDash([]); g.restore(); }
+  // au sol : la route tient la roue (flèches de frottement au contact) ; l'écrou casse ½ tour
+  const gr = ss(T.grip, T.grip + 0.3, t) * (1 - ss(T.n2 - 0.2, T.n2 + 0.1, t));
+  if (gr > 0.01) { g.save(); g.globalAlpha = gr; const glow = 0.6 + 0.4 * Math.sin(t * 8);
+    g.fillStyle = `rgba(255,107,26,${0.35 * glow})`; g.beginPath(); g.ellipse(cx, GROUND - 6, 150, 26, 0, 0, TAU); g.fill();
+    g.strokeStyle = ORANGE; g.lineWidth = 12; g.lineCap = 'round'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 40, GROUND + 40); g.lineTo(cx + s * 150, GROUND + 40); g.stroke(); g.beginPath(); g.moveTo(cx + s * 150, GROUND + 40); g.lineTo(cx + s * 125, GROUND + 22); g.moveTo(cx + s * 150, GROUND + 40); g.lineTo(cx + s * 125, GROUND + 58); g.stroke(); }
+    g.restore(); if (!MUET) pill('THE ROAD HOLDS IT', cx, GROUND + 130, gr, ORANGE); }
+  const hf = ss(T.crack, T.crack + 0.2, t) * (1 - ss(T.n2 - 0.1, T.n2 + 0.2, t)); arcArrow(cx, cy - 92, 52, -Math.PI / 2 + 0.3, -Math.PI / 2 + 0.3 - Math.PI * sm(T.crack, T.half1, t), CREAM, 9, hf);
+  if (!MUET && hf > 0.01) pill('½ TURN', cx + 150, cy - 230, ss(T.half1 - 0.4, T.half1 - 0.1, t) * (1 - ss(T.n2 - 0.1, T.n2 + 0.2, t)), CREAM);
+  // les 5 écrous : pastilles ① à ⑤ quand chacun prend son ½ tour
+  const T5 = [T.half1, T.n2, T.n3, T.n4, T.n5], LBL = ['1', '2', '3', '4', '5'];
+  for (let i = 0; i < 5; i++) { const a = ss(T5[i], T5[i] + 0.15, t) * (1 - ss(T.fiche + 0.1, T.fiche + 0.4, t)) * (t > T.n2 - 0.4 ? 1 : 0); if (a < 0.01) continue;
+    const an = -Math.PI / 2 + i / 5 * TAU, px = cx + Math.cos(an) * 92 * 2.05, py = cy + Math.sin(an) * 92 * 2.05, pop = 1 + 0.25 * (1 - sm(T5[i], T5[i] + 0.2, t));
+    g.save(); g.globalAlpha = a; g.translate(px, py); g.scale(pop, pop); g.fillStyle = ORANGE; g.beginPath(); g.arc(0, 0, 34, 0, TAU); g.fill(); g.restore(); txt(LBL[i], px, py + 2, 42 * pop, NAVY, a, 900); }
+  // la caisse bouge : pastille sur le cric
+  if (!MUET) pill('ONE LITTLE JACK', JX, GROUND - 330 - L, ss(T.rock0 - 0.5, T.rock0 - 0.2, t) * (1 - ss(T.manual0, T.manual0 + 0.3, t)), ORANGE);
+  // ✓ on lève maintenant
+  if (!MUET) pill('✓ NOW JACK IT UP', JX - 120, GROUND - 330 - L, ss(T.lift2a + 0.1, T.lift2a + 0.35, t) * (1 - ss(T.fiche, T.fiche + 0.3, t)), '#7ED87E');
+}
+function manual(t) {   // la page du manuel (citation exacte)
+  const a = ss(T.manual0, T.manual0 + 0.3, t) * (1 - ss(T.manual1, T.manual1 + 0.3, t)); if (a < 0.01) return;
+  const sc = 0.9 + 0.1 * sm(T.manual0, T.manual0 + 0.4, t);
+  g.save(); g.globalAlpha = a; g.translate(560, 520); g.scale(sc, sc); g.rotate(-0.025);
+  shadow(30, 'rgba(0,0,0,0.4)', 0, 14); rr(-460, -190, 920, 380, 18, '#F8F5EC'); noShadow();
+  g.fillStyle = '#C9C2B2'; g.fillRect(-460, -190, 920, 76); txt("OWNER'S MANUAL · JACKING", 0, -150, 38, NAVY, 1, 900);
+  g.fillStyle = 'rgba(255,107,26,0.35)'; g.fillRect(-420, 18, 840 * sm(T.manual0 + 0.6, T.manual0 + 1.6, t), 66);
+  g.font = '700 56px Georgia, serif'; g.fillStyle = '#2A2E35'; g.textAlign = 'center'; g.fillText('“…the vehicle can easily', 0, -24); g.fillText('roll off the jack.”', 0, 70);
+  g.restore();
+}
+function fiche(t) {
+  const a = ss(T.fiche, T.fiche + 0.3, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * sm(T.fiche, T.fiche + 0.45, t) + 0.03 * cl((t - T.fiche) / (T.end - T.fiche));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 520); g.scale(sc, sc);
+  rr(-470, -190, 940, 380, 44, 'rgba(14,22,33,0.94)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-470, -190, 940, 380, 44); g.stroke();
+  txt('① LOOSEN ON THE GROUND', 0, -95, 60, CREAM, 1, 900); txt('½ TURN EACH NUT', 0, -25, 46, ORANGE, 1, 900);
+  g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-380, 25); g.lineTo(380, 25); g.stroke();
+  txt('② THEN JACK IT UP', 0, 100, 60, CREAM, 1, 900);
+  g.restore();
+}
+function banner(t) {   // le défi lisible son coupé dès 0 s, puis disparaît quand la voix passe à la suite
+  if (MUET) return; const a = ss(0, 0.15, t) * (1 - ss(T.wIn0 - 0.2, T.wIn0 + 0.2, t)); if (a < 0.01) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(150, 150, 780, 130, 30, 'rgba(14,22,33,0.9)');
+  txt('JACK IT UP', 540, 196, 58, CREAM, 1, 900); txt('FIRST?', 540, 252, 58, ORANGE, 1, 900); g.restore();
+}
+// sous-titres (style du pare-brise, h 20:56) : très gras, contour sombre, mot clé orange, petit pop ; groupes de 2-4 mots au prorata des lettres
+const SUBS = []; SEG.forEach(([a, b, s]) => { const w = s.split(' '), n = Math.ceil(w.length / 3.2), per = Math.ceil(w.length / n), L = s.length; let t0 = a, k = 0;
+  for (let i = 0; i < n; i++) { const part = w.slice(k, k + per); k += per; const d = (b - a) * part.join(' ').length / L; SUBS.push([t0, t0 + d + (i === n - 1 ? 0.12 : 0), part.map(x => KEY.test(x) ? '*' + x + '*' : x).join(' ').replace(/\* \*/g, ' ')]); t0 += d; } });
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pop = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 82, y = 1560, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pop, 960 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12; each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 600, 1300, [[0, 'rgba(4,6,12,0)'], [1, 'rgba(4,6,12,0.45)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+// ------------------------------------------------------------------ caméra (dérives lentes ; poussée sur la roue au moment de la route)
+function camAt(t) {
+  const K = [[0, 1.050, 580, 1000], [T.wIn1, 1.092, 560, 990], [T.hard0, 1.050, 620, 1000], [T.rock1, 1.029, 640, 1000], [T.rew1, 1.050, 580, 1010], [T.grip, 1.176, 490, 1080], [T.half1, 1.197, 480, 1080],
+    [T.n2, 1.050, 540, 1020], [T.lift2b, 1.029, 600, 1000], [T.end, 1.071, 580, 990]];
+  let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const [t0, z0, x0, y0] = K[i - 1], [t1, z1, x1, y1] = K[i]; const u = sm(t0, t1, t);
+  return [lerp(z0, z1, u), lerp(x0, x1, u), lerp(y0, y1, u)];
+}
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  let [z, cx, cy] = camAt(t); z *= 1 + 0.005 * Math.sin(t * 0.8); cx += 4 * Math.sin(t * 0.6 + 1); cy += 3 * Math.sin(t * 0.45);
+  cx += 6 * jolt(t, T.crack, 1, 30, 8);
+  g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-cx, -cy);
+  scene(t);
+  const L = LIFT * liftAt(t), rk = rockAt(t);
+  jack(t, L);
+  g.save(); g.translate(JX, GROUND - 98 - L); g.rotate(rk); g.translate(-JX, -(GROUND - 98 - L));   // la caisse (et la roue) pivote sur la tête du cric
+  carBody(t, L); wheel(t, L); wrench(t, L); pedagogy(t, L);
+  g.restore();
+  g.restore();
+  vignette(); manual(t); banner(t); fiche(t);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body>

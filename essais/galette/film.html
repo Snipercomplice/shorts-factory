@@ -1,0 +1,341 @@
+<!doctype html>
+<!-- Reel « la galette a une limite » (en_ep70_spare), Reel 3 du test d'ouverture (bras N : enjeu sans faute), pitch accepté par
+     h le 17/11 17:29 avec la touche perso (la narratrice dit « je » et avoue).
+     Sujet : la roue de secours compacte ne se roule pas au-delà de 50 mph (manuels Toyota Prius 2016 US, Kia 2024, Nissan Juke 2025).
+       A  0-5,7      gros plan de côté, de nuit : la galette tourne sous un passage de roue trop grand ; le texte du flanc file
+                     en traînée, un effet stroboscopique le fige à moitié (« TEMPORARY USE ON… ») ; « 2 H 04 MIN » s'affiche
+       B  5,7-9,1    le compteur à 70 ; à travers le pare-brise, le jour et la nuit défilent sept fois : une semaine
+       C  9,1-13     les deux pneus vus de face : le plein, large ; la galette, étroite ; « TO THE SHOP »
+       D  13-16      page du manuel à la lampe (phrases exactes Toyota), surligneur sur « 50 mph (80 km/h) »
+       D2 16-18,7    retour sur la galette : l'aiguille passe 50, la roue vibre de plus en plus, l'arête du pneu rougit sur « fail »
+       E  18,7-fin   écran partagé : l'aiguille redescend sous 50, la galette se calme ; puis la vraie roue reprend sa place ;
+                     carton « ON THE SPARE: / UNDER 50. »
+     Couleurs : nuit, carrosserie anthracite métallisée, caoutchouc, acier noir, lettrage gris clair ; rouge seulement pour
+     l'aiguille et la contrainte ; orange au mot clé des sous-titres.
+     Voix : voix/voix_montee.wav (reperes.json) décalée de VD. Sons : window.timeline() → timeline.json → son.py.
+     Source : film_src.html + speedo de essais/frein_secours/film.html → film.html (python3 essais/galette/assemble.py).
+     Rendu : node tools/rendu_html.mjs essais/galette/film.html sortie.mp4 --fps 30 --timeline essais/galette/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const RED = '#E8343A', ICE = '#DCE6F2', ICE_D = '#8FA0B5', LINE = 'rgba(220,230,242,0.85)';
+// ------------------------------------------------------------------ temps (voix/reperes.json + VD)
+const VD = 0.6, V = x => x + VD;
+const T = {};
+T.joint = 0.25; T.strobe = [0.3, V(2.5)]; T.eta = V(2.66);
+T.B = V(5.28) - 0.15; T.week = [V(6.31), V(7.6)];
+T.C = V(8.57) - 0.1; T.little = V(9.56); T.shop = V(10.57);
+T.D = V(12.55) - 0.2; T.hl = [V(13.51), V(14.9)];
+T.D2 = V(15.59) - 0.2; T.fail = V(16.71);
+T.E = V(18.30) - 0.2; T.under = [V(19.70), V(20.85)]; T.swap = V(22.36); T.carton = V(23.68) + 0.3; T.end = T.carton + 2.3;
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.D2, T.E, T.end]; window.COUPES = [T.B, T.C, T.D, T.D2, T.E];
+const SEGS = [
+  [0.0, 4.73, ["You just put", 0.77, "the *spare* on,", 1.82, "and you've still got", 2.66, "*two hours* of highway", 4.24, "ahead."]],
+  [5.28, 7.97, ["I drove mine", 5.80, "at *seventy*", 6.31, "for a whole week", 7.47, "once."]],
+  [8.57, 12.15, ["But that *little tire*", 10.11, "is only built", 10.81, "to get you", 11.38, "to a shop."]],
+  [12.55, 15.27, ["Toyota's manual says", 13.51, "*fifty miles an hour,*", 14.89, "max."]],
+  [15.59, 17.75, ["Go faster", 16.09, "and it can *fail* on you."]],
+  [18.30, 23.68, ["So on the spare,", 19.70, "*stay under fifty,*", 21.63, "and get the real tire", 22.90, "fixed first thing."]]];
+const SUBS = []; for (const [a, b, parts] of SEGS) { const cuts = [a, ...parts.filter(p => typeof p === 'number'), b], txts = parts.filter(p => typeof p === 'string');
+  txts.forEach((p, i) => SUBS.push([cuts[i] + VD, cuts[i + 1] + VD + (i === txts.length - 1 ? 0.12 : -0.02), p])); }
+
+// ------------------------------------------------------------------ vitesse affichée, rotation des roues
+function mph(t) {
+  if (t < T.D2) return 70 + 0.7 * Math.sin(t * 1.7);
+  if (t < T.E) return lerp(48, 74, sm(T.D2, T.fail, t)) + 0.6 * Math.sin(t * 2.3);
+  return lerp(74, 45, sm(T.under[0] - 0.2, T.under[1], t)) + 0.5 * Math.sin(t * 1.9);
+}
+// vitesse angulaire apparente (rad/s) : très rapide (flou) sauf pendant l'effet stroboscopique où elle tombe presque à zéro
+function omega(t) { const strobe = ss(T.strobe[0], T.strobe[0] + 0.35, t) * (1 - ss(T.strobe[1] - 0.35, T.strobe[1], t)); return lerp(34 * mph(t) / 70, 0.35, strobe); }
+function integ(f, t, n = 120) { let s = 0; for (let i = 0; i < n; i++) s += f(t * (i + 0.5) / n) * t / n; return s; }
+const wheelAng = t => integ(omega, t);
+const roadS = t => integ(u => mph(u) * 11, t);           // défilement du bitume (px)
+function wobble(t) { if (t < T.D2 || t > T.E + 2.6) return 0; const k = t < T.E ? sm(T.D2 + 0.4, T.fail + 0.4, t) : 1 - sm(T.under[0], T.under[1], t); return k * (6 * Math.sin(t * 47) + 4 * Math.sin(t * 29 + 1)); }
+
+// ------------------------------------------------------------------ aides
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.05) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(rnd(seed * 7 + i) * 1080, rnd(seed * 13 + i * 3.1) * 1920, 2, 2); } g.restore(); }
+function tag(s, ax, ay, lx, ly, a, col = LINE, size = 34) {
+  if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2.5;
+  g.beginPath(); g.arc(ax, ay, 7, 0, TAU); g.stroke(); g.beginPath(); g.arc(ax, ay, 2.5, 0, TAU); g.fill();
+  const k = sm(0, 1, a); const ex = lerp(ax, lx, k), ey = lerp(ay, ly, k); g.beginPath(); g.moveTo(ax, ay); g.lineTo(ex, ey); g.stroke();
+  g.font = `600 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; const w = g.measureText(s).width; const left = lx < ax;
+  g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex + (left ? -1 : 1) * (w + 24) * k, ey); g.stroke();
+  g.letterSpacing = '4px'; g.textAlign = left ? 'right' : 'left'; g.fillText(s, ex + (left ? -12 : 12), ey - size * 0.75); g.restore(); }
+function sweeps(t, x0, y0, w, h, k = 1) {      // reflets des lampadaires qui glissent sur la carrosserie (de gauche à droite)
+  const ph = roadS(t) * 0.0016; g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.globalCompositeOperation = 'lighter';
+  for (let i = -1; i < 2; i++) { const u = ((ph + i) % 2 + 2) % 2 / 2; const cx = lerp(x0 - 500, x0 + w + 500, u);
+    g.save(); g.translate(cx, y0 + h / 2); g.rotate(0.3); g.fillStyle = lin(-180, 0, 180, 0, [[0, 'rgba(255,220,170,0)'], [0.5, `rgba(255,220,170,${0.16 * k})`], [1, 'rgba(255,220,170,0)']]);
+    g.fillRect(-180, -h, 360, h * 2); g.restore(); }
+  g.restore(); }
+
+// compteur repris de essais/frein_secours/film.html (assemble.py)
+const A0 = Math.PI * 0.75, A1 = Math.PI * 2.25, MAXV = 160;
+const ang = v => lerp(A0, A1, v / MAXV);
+function pIcon(x, y, r, col, a, lw = 5) {     // symbole du frein de parking : (P) entre parenthèses
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw; g.lineCap = 'round';
+  g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
+  for (const s of [-1, 1]) { g.beginPath(); g.arc(x, y, r * 1.45, s > 0 ? -0.75 : Math.PI - 0.75, s > 0 ? 0.75 : Math.PI + 0.75); g.stroke(); }
+  g.font = `800 ${r * 1.25}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P', x, y + r * 0.06); g.restore(); }
+function speedo(cx, cy, R, v, o = {}) {
+  // fond du combiné
+  g.fillStyle = rad(cx, cy, R * 0.2, R * 1.5, [[0, '#121A26'], [1, '#05080D']]); g.fillRect(cx - R * 2, cy - R * 1.6, R * 4, R * 3.2);
+  // lunette en métal brossé
+  const cg = g.createConicGradient(0.3, cx, cy); [[0, '#3A414B'], [0.12, '#B9C2CC'], [0.25, '#4A525C'], [0.45, '#8C96A2'], [0.6, '#2E343C'], [0.78, '#C8D0D9'], [1, '#3A414B']].forEach(([s, c]) => cg.addColorStop(s, c));
+  g.fillStyle = cg; g.beginPath(); g.arc(cx, cy, R * 1.08, 0, TAU); g.fill();
+  g.fillStyle = '#04070B'; g.beginPath(); g.arc(cx, cy, R * 1.0, 0, TAU); g.fill();
+  g.fillStyle = rad(cx, cy - R * 0.2, 0, R, [[0, '#101826'], [1, '#060A10']]); g.beginPath(); g.arc(cx, cy, R * 0.98, 0, TAU); g.fill();
+  // graduations
+  g.save(); g.shadowColor = 'rgba(200,220,255,0.6)'; g.shadowBlur = 10; g.strokeStyle = ICE; g.fillStyle = ICE; g.lineCap = 'butt';
+  for (let k = 0; k <= MAXV; k += 5) { const a = ang(k), maj = k % 20 === 0, mid = k % 10 === 0; const r0 = R * (maj ? 0.8 : mid ? 0.85 : 0.88);
+    g.lineWidth = maj ? 6 : 3; g.globalAlpha = k > 100 ? 0.65 : 1; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * R * 0.93, cy + Math.sin(a) * R * 0.93); g.stroke();
+    if (maj) { g.font = `600 ${R * 0.13}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(k), cx + Math.cos(a) * R * 0.66, cy + Math.sin(a) * R * 0.66); } }
+  g.restore(); g.globalAlpha = 1;
+  // arc lumineux jusqu'à l'aiguille
+  g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(160,190,230,0.22)'; g.lineWidth = R * 0.05; g.beginPath(); g.arc(cx, cy, R * 0.955, A0, ang(v)); g.stroke(); g.restore();
+  // lecture numérique
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F4F6F9'; g.font = `700 ${R * 0.34}px Inter, Arial, sans-serif`;
+  g.fillText(String(Math.round(v)), cx, cy + R * 0.42); g.font = `600 ${R * 0.09}px Inter, Arial, sans-serif`; g.fillStyle = ICE_D; g.letterSpacing = '5px'; g.fillText('MPH', cx, cy + R * 0.66); g.restore();
+  // voyant (P)
+  const pl = o.plamp || 0; pIcon(cx, cy - R * 0.4, R * 0.075, pl > 0.01 ? RED : 'rgba(120,40,40,0.35)', 1, R * 0.015); if (pl > 0.01) glow(cx, cy - R * 0.4, R * 0.3, 'rgba(232,52,58,0.55)', pl);
+  // aiguille
+  const a = ang(v); g.save(); g.translate(cx, cy); g.rotate(a); g.shadowColor = 'rgba(255,60,60,0.8)'; g.shadowBlur = 18;
+  g.fillStyle = lin(0, 0, R * 0.92, 0, [[0, '#B0202A'], [1, '#FF4A4A']]); g.beginPath(); g.moveTo(-R * 0.14, -R * 0.022); g.lineTo(R * 0.92, -R * 0.007); g.lineTo(R * 0.92, R * 0.007); g.lineTo(-R * 0.14, R * 0.022); g.closePath(); g.fill();
+  g.restore();
+  g.fillStyle = rad(cx - R * 0.02, cy - R * 0.03, 0, R * 0.09, [[0, '#D5DCE4'], [0.6, '#5B636E'], [1, '#1A1F26']]); g.beginPath(); g.arc(cx, cy, R * 0.085, 0, TAU); g.fill();
+}
+
+
+
+// ------------------------------------------------------------------ la roue vue de côté (galette ou vraie roue)
+const WC = [540, 1010];                    // centre de la roue (plan A / D2 / E bas)
+const R_ARCH = 372, R_FULL = 336, R_SPARE = 312;
+function ringText(str, r, size, a0, col, copies = 1, spread = 0) {
+  g.save(); g.font = `700 ${size}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const chars = [...str]; const widths = chars.map(c => g.measureText(c).width + 3); const total = widths.reduce((s, w) => s + w, 0);
+  for (let c = 0; c < copies; c++) { const off = copies > 1 ? (c / (copies - 1) - 0.5) * spread : 0; g.globalAlpha = (copies > 1 ? 1.6 / copies : 1);
+    let acc = 0; for (let i = 0; i < chars.length; i++) { const th = a0 + off + (acc + widths[i] / 2) / r; acc += widths[i];
+      g.save(); g.rotate(th); g.translate(0, -r); g.fillStyle = col; g.fillText(chars[i], 0, 0); g.restore(); } }
+  g.restore(); return total / r; }
+function spareWheel(t, cx, cy, A, om, heat = 0) {
+  const R = R_SPARE, blur = cl((om - 2) / 14);                 // flou de rotation : 0 net, 1 très flou
+  g.save(); g.translate(cx, cy);
+  // pneu : flanc étroit et haut, caoutchouc
+  g.fillStyle = rad(0, 0, R * 0.55, R, [[0, '#1B1E22'], [0.8, '#2A2E34'], [1, '#0E1012']]); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(200,210,224,0.22)'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, R * 0.97, Math.PI * 1.05, Math.PI * 1.7); g.stroke();
+  g.strokeStyle = 'rgba(200,210,224,0.12)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, R * 0.64, Math.PI * 1.05, Math.PI * 1.7); g.stroke();
+  // bande de roulement (crans sur l'arête), floue en rotation
+  g.save(); g.rotate(A); const n = 64; for (let i = 0; i < n; i++) { const th = i / n * TAU; g.save(); g.rotate(th); g.fillStyle = `rgba(40,44,50,${1 - 0.8 * blur})`; g.fillRect(-6, -R, 12, 14); g.restore(); } g.restore();
+  if (heat > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(232,52,58,${0.55 * heat})`; g.lineWidth = 16; g.shadowColor = 'rgba(232,52,58,0.9)'; g.shadowBlur = 30 * heat; g.beginPath(); g.arc(0, 0, R - 7, 0, TAU); g.stroke(); g.restore(); }
+  // lettrage moulé sur le flanc : deux fois autour
+  const copies = blur > 0.02 ? Math.round(2 + 22 * blur) : 1, spread = blur * 1.2;
+  g.save(); g.rotate(A); ringText('TEMPORARY USE ONLY', R * 0.80, 34, -0.9, 'rgba(206,212,220,0.92)', copies, spread); ringText('T155/70 D17  ·  MAX 420 KPA', R * 0.80, 26, Math.PI - 0.95, 'rgba(160,168,178,0.75)', copies, spread); g.restore();
+  // jante en acier noir : petite, à trous ronds
+  const RJ = R * 0.6; g.fillStyle = rad(-RJ * 0.3, -RJ * 0.3, RJ * 0.1, RJ, [[0, '#3A3F46'], [1, '#121418']]); g.beginPath(); g.arc(0, 0, RJ, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(160,170,184,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, RJ - 6, 0, TAU); g.stroke();
+  g.save(); g.rotate(A); for (let i = 0; i < 6; i++) { const th = i / 6 * TAU; g.save(); g.rotate(th); g.globalAlpha = 1 - 0.7 * blur; g.fillStyle = '#05070A'; g.beginPath(); g.ellipse(0, -RJ * 0.62, 30, 22, 0, 0, TAU); g.fill(); g.restore(); }
+  for (let i = 0; i < 5; i++) { const th = i / 5 * TAU; g.save(); g.rotate(th); g.globalAlpha = 1 - 0.6 * blur; g.fillStyle = '#8C96A2'; g.beginPath(); g.arc(0, -RJ * 0.3, 10, 0, TAU); g.fill(); g.restore(); } g.restore();
+  g.globalAlpha = 1; g.fillStyle = rad(-8, -8, 0, 46, [[0, '#7D8794'], [1, '#20252C']]); g.beginPath(); g.arc(0, 0, 40, 0, TAU); g.fill();
+  if (blur > 0.02) { g.globalAlpha = 0.35 * blur; g.fillStyle = 'rgba(60,66,74,1)'; g.beginPath(); g.arc(0, 0, RJ * 0.9, 0, TAU); g.fill(); }
+  g.restore();
+}
+function fullWheel(t, cx, cy, A, om) {
+  const R = R_FULL, blur = cl((om - 2) / 14);
+  g.save(); g.translate(cx, cy);
+  g.fillStyle = rad(0, 0, R * 0.62, R, [[0, '#17191C'], [1, '#0B0C0E']]); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  const RJ = R * 0.72; g.fillStyle = rad(-RJ * 0.3, -RJ * 0.4, RJ * 0.1, RJ, [[0, '#D9DEE4'], [0.6, '#8C96A2'], [1, '#3A3F46']]); g.beginPath(); g.arc(0, 0, RJ, 0, TAU); g.fill();
+  g.fillStyle = '#0A0C0F'; g.beginPath(); g.arc(0, 0, RJ * 0.92, 0, TAU); g.fill();
+  g.save(); g.rotate(A); for (let i = 0; i < 5; i++) { g.save(); g.rotate(i / 5 * TAU); g.globalAlpha = 1 - 0.75 * blur; g.fillStyle = lin(-30, 0, 30, 0, [[0, '#6E7782'], [0.5, '#D0D6DD'], [1, '#6E7782']]);
+    g.beginPath(); g.moveTo(-22, -40); g.lineTo(22, -40); g.lineTo(46, -RJ * 0.9); g.lineTo(-46, -RJ * 0.9); g.closePath(); g.fill(); g.restore(); } g.restore();
+  if (blur > 0.02) { g.globalAlpha = 0.5 * blur; g.fillStyle = 'rgba(150,158,168,1)'; g.beginPath(); g.arc(0, 0, RJ * 0.9, 0, TAU); g.fill(); g.globalAlpha = 1; }
+  g.fillStyle = rad(-8, -8, 0, 50, [[0, '#E4E8EC'], [1, '#5B636E']]); g.beginPath(); g.arc(0, 0, 44, 0, TAU); g.fill();
+  g.restore();
+}
+// carrosserie autour du passage de roue + bitume
+function bodyAndRoad(t, cx, cy, Rw, shakeY = 0) {
+  const groundY = cy + Rw;
+  // bitume qui défile vers la droite (la voiture roule vers la gauche)
+  g.fillStyle = lin(0, groundY - 10, 0, 1920, [[0, '#1A1D21'], [1, '#08090B']]); g.fillRect(0, groundY - 4, 1080, 1920 - groundY + 4);
+  const s = roadS(t); g.save(); for (let i = 0; i < 160; i++) { const x = ((rnd(i) * 1400 + s) % 1400) - 160, y = groundY + 6 + rnd(i * 3.3) * 380; const k = (y - groundY) / 380;
+    g.fillStyle = i % 3 ? `rgba(90,96,104,${0.35 - 0.2 * k})` : `rgba(4,5,6,0.6)`; g.fillRect(x, y, 40 + 60 * (1 - k), 2 + 2 * (1 - k)); } g.restore();
+  const dash = ((s * 1.0) % 900) - 300; g.fillStyle = 'rgba(230,226,214,0.75)'; g.fillRect(dash, groundY + 300, 360, 16);   // marquage
+  // ombre sous la roue
+  g.fillStyle = rad(cx, groundY, 20, Rw, [[0, 'rgba(0,0,0,0.7)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(cx - Rw * 1.2, groundY - 40, Rw * 2.4, 80);
+  // carrosserie (anthracite métallisé) avec le passage de roue découpé
+  g.save(); g.translate(0, shakeY);
+  g.fillStyle = lin(0, 0, 0, cy + 60, [[0, '#1C222B'], [0.55, '#262E39'], [0.8, '#151A21'], [1, '#0C0F14']]);
+  const bodyPath = () => { g.beginPath(); g.moveTo(-20, 0); g.lineTo(1100, 0); g.lineTo(1100, cy + 40); g.lineTo(cx + R_ARCH + 34, cy + 40);
+    g.lineTo(cx + R_ARCH + 34, cy); g.arc(cx, cy, R_ARCH + 34, 0, Math.PI, true); g.lineTo(cx - R_ARCH - 34, cy + 40); g.lineTo(-20, cy + 40); g.closePath(); };
+  bodyPath(); g.fill();
+  // lèvre du passage de roue, intérieur noir
+  g.fillStyle = '#030405'; g.beginPath(); g.arc(cx, cy, R_ARCH + 34, Math.PI, 0); g.lineTo(cx + R_ARCH, cy); g.arc(cx, cy, R_ARCH, 0, Math.PI, true); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(190,200,214,0.35)'; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R_ARCH + 34, Math.PI, 0); g.stroke();
+  // ligne de caisse, bas de porte, reflets
+  g.strokeStyle = 'rgba(190,200,214,0.22)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-20, 360); g.bezierCurveTo(300, 350, 800, 345, 1100, 352); g.stroke();
+  g.save(); bodyPath(); g.clip(); sweeps(t, -20, 0, 1120, cy + 40, 1); g.restore();
+  g.restore();
+  // fond du passage de roue (sombre) : derrière la roue, déjà noir ; ajout d'un halo froid de lampadaire sur le bas
+}
+function archInner(cx, cy) { g.fillStyle = rad(cx, cy - 60, 80, R_ARCH, [[0, '#0B0D11'], [1, '#020304']]); g.beginPath(); g.arc(cx, cy, R_ARCH, Math.PI, 0); g.lineTo(cx + R_ARCH, cy + R_ARCH); g.lineTo(cx - R_ARCH, cy + R_ARCH); g.fill(); }
+function wheelScene(t, o = {}) {
+  const sy = (o.shake || 0), wy = wobble(t), cy = WC[1] + (o.dy || 0), cx = WC[0];
+  const full = o.full || 0, Rw = lerp(R_SPARE, R_FULL, full);
+  // la roue touche le sol : la caisse est à hauteur fixe, une petite roue laisse plus d'air sous l'arche
+  const wcY = cy + (R_FULL - Rw) * 0.0;           // centre de moyeu fixe (la caisse tient) : l'écart se voit en haut de l'arche
+  archInner(cx, cy);
+  const A = wheelAng(t), om = omega(t);
+  if (full < 1) { g.save(); g.globalAlpha = 1 - full; g.translate(0, wy * 0.6); spareWheel(t, cx, wcY + (R_FULL - R_SPARE), A, om, o.heat || 0); g.restore(); }
+  if (full > 0) { g.save(); g.globalAlpha = full; fullWheel(t, cx, wcY, A * R_SPARE / R_FULL, om); g.restore(); }
+  { g.save(); g.beginPath(); g.arc(cx, cy, R_ARCH, 0, TAU); g.clip(); sweeps(t, cx - R_ARCH, cy - R_ARCH, 2 * R_ARCH, 2 * R_ARCH, 0.9); g.restore(); }
+  bodyAndRoad(t, cx, cy, R_FULL, sy + wy * 0.25);
+}
+
+// ------------------------------------------------------------------ plans
+function shotA(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const joint = t > T.joint ? 10 * Math.exp(-(t - T.joint) * 9) * Math.sin((t - T.joint) * 40) : 0;
+  const z = lerp(1.0, 1.06, sm(0, T.B, t)); g.translate(540, 1010); g.scale(z, z); g.translate(-540, -1010);
+  wheelScene(t, { shake: joint });
+  // la gauge d'air au-dessus de la galette : cote fine
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const etaA = ss(T.eta, T.eta + 0.3, t);
+  if (etaA > 0.01 && !MUET) { g.save(); g.globalAlpha = etaA; g.fillStyle = 'rgba(6,9,14,0.75)'; g.beginPath(); g.roundRect(300, 250, 480, 120, 22); g.fill();
+    g.strokeStyle = 'rgba(160,190,230,0.35)'; g.lineWidth = 2; g.beginPath(); g.roundRect(300, 250, 480, 120, 22); g.stroke();
+    g.fillStyle = '#EAF2FF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 64px Inter, Arial, sans-serif'; g.fillText('2 H 04 MIN', 540, 300);
+    g.font = '600 26px Inter, Arial, sans-serif'; g.letterSpacing = '5px'; g.fillStyle = ICE_D; g.fillText('HIGHWAY · 128 MI', 540, 345); g.restore(); }
+  vignette(0.5); grain(Math.floor(t * 24), 0.035);
+}
+function shotB(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#030508'; g.fillRect(0, 0, 1080, 1920);
+  // pare-brise : le jour et la nuit passent sept fois
+  const u = cl((t - T.week[0]) / (T.week[1] - T.week[0])), day = t > T.week[0] && t < T.week[1] + 0.3 ? 0.5 - 0.5 * Math.cos(u * 7 * TAU) : 0;
+  g.fillStyle = lin(0, 160, 0, 720, [[0, `rgb(${lerp(8, 120, day) | 0},${lerp(12, 160, day) | 0},${lerp(22, 205, day) | 0})`], [1, `rgb(${lerp(14, 210, day) | 0},${lerp(20, 190, day) | 0},${lerp(32, 160, day) | 0})`]]);
+  g.beginPath(); g.moveTo(-20, 160); g.lineTo(1100, 160); g.lineTo(1100, 700); g.lineTo(-20, 700); g.fill();
+  // la route devant (lignes qui arrivent), collines
+  const s = roadS(t); g.fillStyle = `rgba(${lerp(5, 60, day) | 0},${lerp(7, 70, day) | 0},${lerp(10, 60, day) | 0},1)`; g.beginPath(); g.moveTo(-20, 620); for (let x = -20; x <= 1100; x += 40) g.lineTo(x, 600 + 14 * Math.sin(x * 0.01 + 1) + 8 * Math.sin(x * 0.027)); g.lineTo(1100, 700); g.lineTo(-20, 700); g.fill();
+  for (let i = 0; i < 6; i++) { const k = ((s * 0.004 + i / 6) % 1); const y = lerp(640, 720, k * k), w = lerp(6, 40, k * k); g.fillStyle = `rgba(230,226,214,${0.3 + 0.5 * k})`; g.fillRect(540 - w / 2, y, w, lerp(2, 18, k * k)); }
+  // planche de bord, compteur
+  g.fillStyle = lin(0, 680, 0, 1500, [[0, '#0C1016'], [1, '#05070A']]); g.beginPath(); g.moveTo(-20, 700); g.quadraticCurveTo(540, 640, 1100, 700); g.lineTo(1100, 1920); g.lineTo(-20, 1920); g.fill();
+  speedo(540, 1060, 300, mph(t), {});
+  // compteur kilométrique qui roule
+  if (!MUET || true) { const miles = 48210 + Math.floor(integ(mph, t) / 3600 * 70 + 1200 * cl((t - T.week[0]) / (T.week[1] - T.week[0]))); g.save(); g.fillStyle = '#04070B'; g.beginPath(); g.roundRect(400, 1250, 280, 64, 10); g.fill();
+    g.fillStyle = ICE; g.font = '700 40px "Courier New", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(miles).padStart(6, '0') + ' mi', 540, 1283); g.restore(); }
+  glow(540, 420, 700, 'rgba(255,240,210,0.6)', 0.25 * day);
+  vignette(0.55); grain(Math.floor(t * 24), 0.035);
+}
+function treadFront(cx, cy, w, h, t, col, groove) {   // un pneu vu de face (bande de roulement), qui roule vers nous
+  g.save(); g.beginPath(); g.roundRect(cx - w / 2, cy - h / 2, w, h, w * 0.32); g.clip();
+  g.fillStyle = lin(cx - w / 2, 0, cx + w / 2, 0, [[0, '#0A0B0D'], [0.25, col], [0.75, col], [1, '#0A0B0D']]); g.fillRect(cx - w / 2, cy - h / 2, w, h);
+  const s = roadS(t) * 0.5; const pitch = 38;
+  for (let y = -h / 2 - pitch + (s % pitch); y < h / 2 + pitch; y += pitch) { const k = Math.cos((y / (h / 2)) * Math.PI / 2); g.fillStyle = `rgba(0,0,0,${0.55 * k})`;
+    for (let gx = 1; gx < groove; gx++) g.fillRect(cx - w / 2 + gx * w / groove - 5, cy + y, 10, pitch * 0.7);
+    g.fillRect(cx - w / 2 + 10, cy + y + pitch * 0.35, w - 20, 5); }
+  g.fillStyle = lin(0, cy - h / 2, 0, cy + h / 2, [[0, 'rgba(0,0,0,0.85)'], [0.3, 'rgba(0,0,0,0)'], [0.7, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.85)']]); g.fillRect(cx - w / 2, cy - h / 2, w, h);
+  g.restore(); }
+function shotC(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#05070A'; g.fillRect(0, 0, 1080, 1920);
+  // sol, lumière d'atelier froide
+  g.fillStyle = lin(0, 1240, 0, 1920, [[0, '#15181C'], [1, '#07080A']]); g.fillRect(0, 1240, 1080, 680);
+  glow(540, 700, 760, 'rgba(200,215,235,0.5)', 0.35);
+  const H = 780, a1 = ss(T.C, T.C + 0.3, t), a2 = ss(T.little - 0.3, T.little, t);
+  // largeurs à l'échelle : 215 mm contre 155 mm
+  g.save(); g.globalAlpha = a1; treadFront(320, 900, 360, H, t, '#666D77', 5); g.restore();
+  g.save(); g.globalAlpha = a2; treadFront(770, 916, 260, H - 32, t, '#5F666F', 3); g.restore();
+  glow(320, 640, 260, 'rgba(220,230,245,0.6)', 0.25 * a1); glow(770, 650, 220, 'rgba(220,230,245,0.6)', 0.25 * a2);
+  tag('FULL SIZE', 320, 500, 380, 380, a1 * ss(T.C + 0.2, T.C + 0.6, t));
+  tag('SPARE', 770, 520, 900, 400, a2);
+  // l'itinéraire : la galette mène à l'atelier, pas au bout de l'autoroute
+  const r = ss(T.shop - 0.2, T.shop + 0.6, t);
+  if (r > 0.01 && !MUET) { g.save(); g.globalAlpha = r; const y = 1380; g.strokeStyle = 'rgba(220,230,242,0.25)'; g.setLineDash([14, 12]); g.lineWidth = 4; g.beginPath(); g.moveTo(160, y); g.lineTo(920, y); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = ICE; g.lineWidth = 8; g.beginPath(); g.moveTo(160, y); g.lineTo(lerp(160, 420, sm(T.shop - 0.1, T.shop + 0.6, t)), y); g.stroke();
+    g.fillStyle = ICE; g.beginPath(); g.arc(160, y, 14, 0, TAU); g.fill(); g.beginPath(); g.arc(420, y, 18, 0, TAU); g.fill();
+    g.font = '600 30px Inter, Arial, sans-serif'; g.letterSpacing = '4px'; g.textAlign = 'center'; g.fillText('SHOP', 420, y - 48); g.fillStyle = 'rgba(220,230,242,0.4)'; g.fillText('2 H OF HIGHWAY', 760, y - 48); g.restore(); }
+  vignette(0.5); grain(Math.floor(t * 24), 0.04);
+}
+function wrapLines(s, maxW) { const out = []; let cur = ''; for (const w of s.split(' ')) { const tryS = cur ? cur + ' ' + w : w; if (g.measureText(tryS).width > maxW && cur) { out.push(cur); cur = w; } else cur = tryS; } out.push(cur); return out; }
+function shotD(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#05070A'; g.fillRect(0, 0, 1080, 1920);
+  const z = lerp(1.0, 1.08, sm(T.D, T.D2, t));
+  g.save(); g.translate(540, 820); g.scale(z, z); g.rotate(-0.03); g.translate(-540, -820);
+  g.fillStyle = lin(150, 200, 950, 1400, [[0, '#EDE8DC'], [1, '#D9D2C2']]); g.fillRect(110, 190, 860, 1250);
+  g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(110, 190, 26, 1250);
+  g.fillStyle = '#5B636E'; g.font = '600 26px Inter, Arial, sans-serif'; g.letterSpacing = '5px'; g.fillText("OWNER'S MANUAL  ·  IF YOU HAVE A FLAT TIRE", 180, 270); g.letterSpacing = '0px';
+  g.fillStyle = '#1A1F26'; g.font = '800 54px Inter, Arial, sans-serif'; g.fillText('Compact spare tire', 180, 370);
+  g.font = '500 40px Georgia, serif'; g.fillStyle = '#2A3038';
+  const L = ['Do not drive at speeds in excess', 'of 50 mph (80 km/h) when a', 'compact spare tire is installed', 'on the vehicle.'], y1 = 470;
+  const hl = sm(T.hl[0], T.hl[1], t); { const pre = g.measureText('of ').width, w = g.measureText('50 mph (80 km/h)').width; g.fillStyle = 'rgba(255,214,80,0.6)'; g.fillRect(180 + pre - 6, y1 + 58 - 40, (w + 12) * hl, 52); }
+  g.fillStyle = '#2A3038'; L.forEach((l, i) => g.fillText(l, 180, y1 + i * 58));
+  const y3 = y1 + 290; g.strokeStyle = '#1A1F26'; g.lineWidth = 3; g.strokeRect(170, y3, 740, 300);
+  g.fillStyle = '#1A1F26'; g.fillRect(170, y3, 740, 62); g.fillStyle = '#EDE8DC'; g.font = '800 32px Inter, Arial, sans-serif'; g.letterSpacing = '6px'; g.fillText('WARNING', 200, y3 + 43); g.letterSpacing = '0px';
+  g.fillStyle = '#2A3038'; g.font = '500 34px Georgia, serif'; wrapLines('The compact spare tire is not designed for driving at high speeds. Failure to observe this precaution may lead to an accident causing death or serious injury.', 680).forEach((l, i) => g.fillText(l, 200, y3 + 112 + i * 44));
+  g.fillStyle = 'rgba(42,48,56,0.35)'; for (let i = 0; i < 4; i++) g.fillRect(180, y3 + 360 + i * 52, 700 - (i % 3) * 120, 18);
+  g.restore();
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = rad(560, 700, 120, 820, [[0, 'rgba(255,255,255,1)'], [0.55, 'rgba(190,196,206,1)'], [1, 'rgba(10,12,16,1)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  vignette(0.5); grain(Math.floor(t * 24), 0.04);
+}
+function miniSpeedo(t, a) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(820, 300); g.scale(0.42, 0.42); g.translate(-540, -625); speedo(540, 625, 300, mph(t), {}); g.restore(); }
+function shotD2(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const z = 1.12; g.translate(540, 1010); g.scale(z, z); g.translate(-540, -1010);
+  const heat = sm(T.fail - 0.4, T.fail + 0.2, t) * (0.75 + 0.25 * Math.sin(t * 18));
+  wheelScene(t, { heat });
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // le compteur en incrustation, l'aiguille passe 50
+  g.save(); g.beginPath(); g.arc(820, 300, 150, 0, TAU); g.clip(); g.fillStyle = '#05080D'; g.fillRect(660, 140, 330, 330); miniSpeedo(t, 1); g.restore();
+  g.strokeStyle = 'rgba(169,178,189,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(820, 300, 150, 0, TAU); g.stroke();
+  redWash(0.6 * sm(T.fail - 0.3, T.fail + 0.3, t));
+  vignette(0.55); grain(Math.floor(t * 24), 0.04);
+}
+function redWash(a) { if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(540, 960, 300, 1300, [[0, 'rgba(232,40,46,0)'], [1, `rgba(232,40,46,${0.2 * a})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function shotE(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#030508'; g.fillRect(0, 0, 1080, 1920);
+  const full = sm(T.swap, T.swap + 0.5, t);
+  // bas : la roue (plein cadre élargi), haut : compteur
+  g.save(); g.translate(540, 1010); g.scale(1.0, 1.0); g.translate(-540, -1010); wheelScene(t, { full, dy: 120 }); g.restore();
+  g.save(); g.fillStyle = lin(0, 0, 0, 620, [[0, 'rgba(3,5,8,0.95)'], [0.8, 'rgba(3,5,8,0.8)'], [1, 'rgba(3,5,8,0)']]); g.fillRect(0, 0, 1080, 620); g.restore();
+  const ca = ss(T.carton - 0.2, T.carton + 0.2, t);
+  if (t < T.carton - 0.05) { g.save(); g.beginPath(); g.arc(540, 360, 205, 0, TAU); g.clip(); g.translate(540, 360); g.scale(0.62, 0.62); g.translate(-540, -625); speedo(540, 625, 300, mph(t), {}); g.restore(); }
+  // éclair de la roue qui change (balayage lumineux)
+  const sw = t > T.swap - 0.05 && t < T.swap + 0.6 ? Math.sin(cl((t - T.swap + 0.05) / 0.65) * Math.PI) : 0;
+  if (sw > 0.01) glow(540, 1130, 520, 'rgba(230,238,250,0.9)', 0.45 * sw);
+  carton(t); vignette(0.55); grain(Math.floor(t * 24), 0.035);
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.globalAlpha = a; g.translate(540, 340); g.scale(sc, sc);
+  g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-380, -175); g.lineTo(380, -175); g.moveTo(-380, 175); g.lineTo(380, 175); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F4F1EA'; g.font = '800 96px Inter, Arial, sans-serif'; g.fillText('ON THE SPARE:', 0, -72);
+  g.fillStyle = '#FFFFFF'; g.font = '900 128px Inter, Arial, sans-serif'; g.fillText('UNDER 50.', 0, 80);
+  g.restore(); }
+
+// ------------------------------------------------------------------ sous-titres (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1530, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['joint', T.joint], ['strobe0', T.strobe[0]], ['eta', T.eta], ['B', T.B], ['week0', T.week[0]], ['C', T.C], ['little', T.little], ['shop', T.shop],
+  ['D', T.D], ['hl0', T.hl[0]], ['D2', T.D2], ['fail', T.fail], ['E', T.E], ['under0', T.under[0]], ['under1', T.under[1]], ['swap', T.swap], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.D) shotC(t); else if (t < T.D2) shotD(t); else if (t < T.E) shotD2(t); else shotE(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>

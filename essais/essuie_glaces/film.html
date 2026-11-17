@@ -1,0 +1,360 @@
+<!doctype html>
+<!-- Reel « essuie-glaces collés par le givre » (en_ep54_frozenwipers), 2e Reel du gel du règlement (editorial/reglement.md).
+     Pitch accepté par h le 16/11/2026 10:38 UTC (« go voir ») : editorial/selection/2026-11-16_essuie_glaces_givres.md.
+     Un seul plan continu, style pince (palette, gros plan sur l'objet, étiquettes, sous-titres) ; la variable = le sujet.
+     0 s : lame prise dans le givre, la commande vient d'être poussée, le moteur force, la lame ne bouge pas ; WIPERS ON?
+     → plongée dans la lame (coupe : caoutchouc soudé au verre par la glace) → glissement le long du bras jusqu'au moteur sous l'auvent
+     → le moteur tire, le caoutchouc se déchire (« something has to give ») → manuel Mazda → ◀◀ commande sur OFF → dégivrage ~10 min
+     → les lames se libèrent → un seul coup d'essuie-glace sur une vitre propre → carton.
+     Faits (relus le 16/11) : Mazda CX-30 2024 (« the wiper rubber may freeze to the glass » ; « If the wipers are operated while frozen to
+     the glass, it could damage the wiper rubber and motor » ; lever OFF when removing ice or snow) ; Kia K5 2026 (« defrost the windshield
+     for about 10 minutes or until the snow and/or ice is removed before using the windshield wipers »).
+     Décor : pare-brise et capot repris de essais/pare_brise/film.html (même berline crème).
+     Voix : voix/voix_montee.wav (repères voix/reperes.json, ×1,12), décalée de VD. Événements sonores : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/essuie_glaces/film.html sortie.mp4 --fps 30   (?muet : sans textes, lecture à l'aveugle) -->
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const off = document.createElement('canvas'); off.width = 1080; off.height = 1920; const o = off.getContext('2d');
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const bump = (t, t0, d = 0.45) => t < t0 ? 0 : Math.sin(cl((t - t0) / d) * Math.PI);
+const ICE = '#BFE3FF';
+// ------------------------------------------------------------------ temps : voix/reperes.json (×1,12) + VD
+const VD = 0.4;
+const R = { hook: 0, first: 1.12, on: 1.84, froze: 2.77, froze_fin: 5.24, pulls: 5.51, give: 6.62, give_fin: 9.74, mazda: 10.19, damage: 11.67, damage_fin: 13.78,
+  motor: 13.87, motor_fin: 14.56, so: 14.91, before: 15.24, off: 16.31, off_fin: 17.02, defrost: 17.37, ten: 17.95, ten_fin: 19.10, heat: 19.32, heat_fin: 20.74, wipe: 21.14, end: 21.78 };
+const V = {}; for (const k in R) V[k] = R[k] + VD;
+const T = { start: 0.05, lever: V.on, strain0: V.on + 0.06, dive0: V.froze - 0.2, dive1: V.froze + 0.35, freeze0: V.froze + 0.45, freeze1: V.froze_fin - 0.1, labRub: V.froze + 0.85, labIce: V.froze + 1.6,
+  out0: V.pulls - 0.25, out1: V.pulls + 0.05, xr0: V.pulls - 0.05, xr1: V.pulls + 0.45, labMot: V.pulls + 0.4, tension: V.give + 1.3, rip: V.give_fin - 0.3,
+  manual: V.mazda, hl: V.damage + 0.1, pRub: V.damage + 1.55, pMot: V.motor + 0.3, rew0: V.so, rew1: V.so + 0.6, loupe2: V.before - 0.1, offT: V.off + 0.05,
+  wide0: V.off_fin + 0.1, wide1: V.defrost + 0.45, fan: V.defrost, melt0: V.defrost + 0.15, melt1: V.heat_fin + 0.2, clock: V.ten, free0: V.heat, free1: V.heat_fin + 0.1,
+  wipeOn: V.wipe, sw0: V.wipe + 0.1, sw1: V.wipe + 1.2, card: V.wipe + 1.35, end: V.wipe + 2.75 };
+const PER = 1.9;                       // une course aller-retour du moteur après la déchirure
+window.DUR = T.end; window.SHOTS = [0, T.dive0, T.out0, T.wide0, T.card, T.end]; window.COUPES = [];
+// sous-titres calés sur la voix (segments de reperes.json, coupés en groupes de 2-4 mots au prorata des lettres ou des silences)
+const SUBS = [
+  [V.hook, V.hook + 0.99, 'Frosted *windshield.*'], [V.first, V.first + 0.61, 'First move?'], [V.on, V.on + 0.62, '*Wipers on.*'],
+  [V.froze, V.froze + 0.75, 'But *overnight,*'], [V.froze + 0.75, V.froze + 1.72, 'that *rubber* froze'], [V.froze + 1.72, V.froze_fin + 0.0, 'to the glass.'],
+  [V.pulls, V.pulls + 0.98, 'The *motor* pulls anyway.'],
+  [V.give, V.give + 1.1, "The blade can't move..."], [V.give + 1.28, V.give + 2.13, 'so something'], [V.give + 2.27, V.give_fin, 'has to *give.*'],
+  [V.mazda, V.mazda + 1.37, "*Mazda's manual* warns:"], [V.damage, V.damage + 0.85, 'run them *frozen,*'], [V.damage + 0.93, V.damage + 1.66, 'and you can damage'], [V.damage + 1.66, V.damage_fin, 'the *rubber*'],
+  [V.motor, V.motor_fin, 'and the *motor.*'],
+  [V.so, V.before + 0.31, 'So before you'], [V.before + 0.31, V.off - 0.06, 'start the car:'], [V.off, V.off_fin, 'wiper lever *off.*'],
+  [V.defrost, V.defrost + 0.51, '*Defrost*'], [V.ten, V.ten_fin, 'about *ten minutes.*'], [V.heat, V.heat + 0.63, 'Let the *heat*'], [V.heat + 0.63, V.heat_fin, 'free the blades.'],
+  [V.wipe, V.wipe + 0.64, 'Then *wipe.*']];
+
+// ------------------------------------------------------------------ géométrie (monde ; berline crème de face, comme le pare-brise)
+const BODY = '#E9E3D3', BODY_D = '#CFC8B6', BODY_L = '#F7F3E8';
+const WIP = [{ P: [10, 392], L: 485, th0: Math.PI - 0.085, amp: 1.55, seed: 3 }, { P: [450, 392], L: 470, th0: Math.PI - 0.14, amp: 1.25, seed: 9 }];
+const R0 = 0.22, R1 = 1.03;                      // lame de 22 % à 103 % de la longueur du bras ; amp : balayage de chaque bras (rad)
+const MOT = [190, 522];                           // réducteur du moteur, sous l'auvent
+const dir = th => [Math.cos(th), -Math.sin(th)];
+const at = (w, th, r) => { const d = dir(th); return [w.P[0] + d[0] * r * w.L, w.P[1] + d[1] * r * w.L]; };
+function wsPath(c, X = 0) { c.beginPath(); c.moveTo(X - 480, 380); c.lineTo(X + 480, 380); c.lineTo(X + 372, -470); c.quadraticCurveTo(X + 362, -520, X + 312, -520); c.lineTo(X - 312, -520); c.quadraticCurveTo(X - 362, -520, X - 372, -470); c.closePath(); }
+function sky() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = lin(0, 0, 0, 1920, [[0, '#101B2B'], [0.45, '#2A4258'], [0.7, '#8FA7B8'], [1, '#C9D6DE']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function carBody(t) {
+  const lit = ss(T.start, T.start + 0.2, t);
+  g.fillStyle = 'rgba(20,30,45,0.35)'; g.beginPath(); g.ellipse(0, 830, 720, 70, 0, 0, TAU); g.fill();
+  rr(-430, -690, 860, 230, 60, BODY_D); rr(-410, -680, 820, 150, 50, BODY);
+  g.save(); wsPath(g); g.lineWidth = 46; g.strokeStyle = BODY_D; g.lineJoin = 'round'; g.stroke(); g.lineWidth = 26; g.strokeStyle = BODY; g.stroke(); g.restore();
+  g.fillStyle = lin(0, 380, 0, 660, [[0, BODY_L], [1, BODY]]); g.beginPath(); g.moveTo(-500, 380); g.lineTo(500, 380); g.lineTo(620, 650); g.lineTo(-620, 650); g.closePath(); g.fill();
+  rr(-490, 380, 980, 30, 8, '#2A333E');                                                     // auvent (grille d'aération sous le pare-brise)
+  for (let i = 0; i < 22; i++) rr(-470 + i * 43, 388, 26, 14, 4, '#1A212A');
+  g.fillStyle = 'rgba(255,255,255,0.4)'; g.beginPath(); g.moveTo(-480, 412); g.lineTo(480, 412); g.lineTo(490, 436); g.lineTo(-490, 436); g.closePath(); g.fill();   // givre sur le bord du capot
+  rr(-640, 650, 1280, 130, 40, BODY_D); rr(-300, 672, 600, 86, 30, '#1C2733');
+  for (let i = -2; i <= 2; i++) rr(i * 110 - 40, 690, 80, 50, 14, '#2E3B49');
+  for (const s of [-1, 1]) { g.fillStyle = '#D9DEE3'; g.beginPath(); g.ellipse(s * 490, 705, 100, 52, 0, 0, TAU); g.fill();
+    if (lit > 0.01) { g.save(); g.globalAlpha = lit; g.fillStyle = rad(s * 490, 705, 10, 280, [[0, 'rgba(255,245,210,0.95)'], [0.3, 'rgba(255,235,180,0.45)'], [1, 'rgba(255,230,160,0)']]); g.beginPath(); g.ellipse(s * 490, 705, 280, 170, 0, 0, TAU); g.fill();
+      g.fillStyle = '#FFF4D0'; g.beginPath(); g.ellipse(s * 490, 705, 92, 46, 0, 0, TAU); g.fill(); g.restore(); } }
+  rr(-660, 780, 1320, 60, 24, '#3A4350');
+}
+function cabin(t) {          // intérieur vu par le pare-brise (sous le givre) ; bouches de dégivrage qui soufflent à partir de T.fan
+  g.save(); wsPath(g); g.clip();
+  g.fillStyle = lin(0, -520, 0, 380, [[0, '#2A3A4E'], [0.6, '#34465B'], [1, '#1A2433']]); g.fillRect(-500, -540, 1000, 940);
+  rr(-85, -480, 170, 70, 18, '#0E141C');
+  for (const s of [-1, 1]) rr(s * 215 - 85, -160, 170, 150, 40, '#4A586A');
+  rr(-500, 230, 1000, 160, 0, '#0F161F');
+  g.strokeStyle = '#2B3745'; g.lineWidth = 28; g.beginPath(); g.arc(-215, 150, 108, 0, TAU); g.stroke();
+  const f = ss(T.fan, T.fan + 0.5, t);
+  for (let i = -3; i <= 3; i++) { rr(i * 120 - 42, 330, 84, 22, 8, '#232E3B'); if (f > 0.01) rr(i * 120 - 42, 330, 84, 22, 8, `rgba(255,120,40,${0.4 * f})`); }
+  if (f > 0.01) { g.lineCap = 'round'; g.lineWidth = 7;
+    for (let i = -3; i <= 3; i++) for (let k = 0; k < 4; k++) { const ph = (t * 0.55 + k / 4 + rnd(i + 9)) % 1, y0 = 330 - ph * 520, x0 = i * 120; g.strokeStyle = `rgba(255,170,90,${0.28 * (1 - ph) * f})`; g.beginPath(); g.moveTo(x0, y0); for (let j = 1; j <= 6; j++) g.lineTo(x0 + Math.sin(j * 0.8 + t * 3 + i) * 7, y0 - j * 22); g.stroke(); } }
+  g.restore();
+}
+// ------------------------------------------------------------------ état mécanique
+function ripped(t) { return t >= T.rip && t < T.rew1 ? 1 - sm(T.rew0, T.rew1, t) : 0; }   // la déchirure, défaite par le retour arrière
+function running(t) {                       // moteur sous tension (bourdonne) : commande sur ON
+  if (t < T.offT) return t >= T.strain0 ? 1 : 0;
+  return t >= T.sw0 - 0.1 && t < T.sw1 + 0.1 ? 1 : 0;
+}
+function strain(t) {                        // effort contre une lame collée : 0 → 1
+  if (t < T.strain0 || (t > T.offT + 0.15 && t < T.sw0)) return 0;
+  if (t < T.out1) return 0.55 * ss(T.strain0, T.strain0 + 0.3, t);
+  if (t < T.rip) return 0.55 + 0.45 * sm(T.out1, T.rip, t);
+  if (t < T.rew1) return 0;
+  if (t < T.offT + 0.15) return 0.6 * (1 - ss(T.offT, T.offT + 0.15, t));
+  return 0;
+}
+function heat(t) { if (t < T.out1) return 0.25 * ss(T.strain0, 2, t); if (t < T.rew0) return 0.25 + 0.75 * ss(T.out1, T.pMot, t); if (t < T.offT) return lerp(1, 0.6, ss(T.rew0, T.rew1, t)); return 0.6 * (1 - ss(T.offT, T.offT + 0.6, t)); }
+function sweepTh(t) {   // angle relatif (0 = repos ; > 0 = lame levée) et angle maxi atteint
+  const r = ripped(t);
+  if (r > 0) { const u = t - T.rip, k = Math.min(u, T.rew0 - T.rip); const ph = TAU * k / PER, s = (1 - Math.cos(ph)) / 2 + 0.05 * Math.min(1, u * 12) * (1 - Math.min(1, k / 0.3));
+    const reach = k >= PER / 2 ? 1 : s; return { s: s * r, reach: reach * r, ph }; }
+  if (t >= T.sw0 && t <= T.sw1) { const u = (t - T.sw0) / (T.sw1 - T.sw0); const s = Math.sin(Math.PI * sm(0, 1, u)); return { s, reach: u > 0.5 ? 1 : s, ph: TAU * u }; }
+  return { s: 0, reach: t > T.sw1 ? 1 : 0, ph: 0 };
+}
+function tension(t) { return t < T.rip && t > V.give ? sm(V.give + 0.4, T.rip, t) : 0; }
+function lift(w, t) { const k = tension(t); return k * (0.13 + 0.008 * Math.sin(t * 43 + w.seed)); }
+function wiperTh(w, t) { const st = strain(t); return w.th0 - w.amp * sweepTh(t).s - lift(w, t) + st * 0.008 * Math.sin(t * 97 + w.seed); }
+// ------------------------------------------------------------------ givre : calque hors écran, percé par la lame déchirée (traînées) et par la chaleur
+function frost(t) {
+  o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, 1080, 1920); o.setTransform(g.getTransform());
+  wsPath(o); o.fillStyle = 'rgba(226,236,244,0.97)'; o.fill();
+  o.save(); wsPath(o); o.clip();
+  for (let i = 0; i < 170; i++) { const x = -470 + rnd(i) * 940, y = -510 + rnd(i + 300) * 880, L = 30 + rnd(i + 600) * 110, a = rnd(i + 900) * Math.PI;
+    o.save(); o.translate(x, y); o.rotate(a); o.fillStyle = i % 3 ? 'rgba(255,255,255,0.55)' : 'rgba(190,212,228,0.6)'; o.beginPath(); o.ellipse(0, 0, L, 6 + rnd(i + 1200) * 6, 0, 0, TAU); o.fill(); o.restore(); }
+  for (let i = 0; i < 80; i++) { const x = -460 + rnd(i + 50) * 920, y = -500 + rnd(i + 350) * 860; o.fillStyle = 'rgba(255,255,255,0.9)'; o.beginPath(); o.arc(x, y, 2 + rnd(i + 77) * 3, 0, TAU); o.fill(); }
+  o.globalCompositeOperation = 'destination-out';
+  const r = ripped(t), sw = sweepTh(t);
+  if (r > 0.01 && sw.reach > 0.01) for (const w of WIP) {      // lame déchirée : elle balaie mal, laisse des traînées
+    o.save(); o.globalAlpha = 0.3 * r; o.fillStyle = '#000'; o.beginPath(); o.arc(w.P[0], w.P[1], R1 * w.L, -w.th0, -w.th0 + sw.reach * w.amp); o.arc(w.P[0], w.P[1], R0 * w.L, -w.th0 + sw.reach * w.amp, -w.th0, true); o.closePath(); o.fill();
+    o.globalAlpha = 0.6 * r; o.strokeStyle = '#000'; for (let k = 0; k < 16; k++) { const rr_ = (R0 + (R1 - R0) * rnd(k + w.seed * 7)) * w.L; o.lineWidth = 6 + 14 * rnd(k + 40); if (rr_ > 0.45 * w.L && rr_ < 0.95 * w.L) continue; o.beginPath(); o.arc(w.P[0], w.P[1], rr_, -w.th0, -w.th0 + sw.reach * w.amp); o.stroke(); }
+    o.restore(); }
+  const m = sm(T.melt0, T.melt1, t);
+  if (m > 0.001) { const top = 400 - 1000 * m; o.save(); o.filter = 'blur(7px)'; o.fillStyle = '#000'; o.beginPath(); o.moveTo(-520, 420); for (const [x, y] of meltEdge(top)) o.lineTo(x, y); o.lineTo(520, 420); o.closePath(); o.fill(); o.restore(); }
+  o.globalCompositeOperation = 'source-over'; o.filter = 'none'; o.restore();
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(off, 0, 0); g.restore();
+}
+function dashGlow(t) { const a = ss(T.start, T.start + 0.3, t) * (1 - ss(T.dive0, T.dive0 + 0.3, t)) * (1 - sm(T.melt0, T.melt1, t)); if (a < 0.01) return;
+  g.save(); wsPath(g); g.clip(); const fl = 0.85 + 0.15 * Math.sin(t * 3);
+  for (const [x, y, r, c] of [[-215, 150, 150, 'rgba(255,170,70,'], [0, 300, 260, 'rgba(255,140,50,'], [215, 160, 110, 'rgba(120,200,255,']]) { g.fillStyle = rad(x, y, 0, r, [[0, c + (0.45 * a * fl) + ')'], [1, c + '0)']]); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  g.restore(); }
+function meltEdge(top) { const p = []; for (let i = 0; i <= 40; i++) { const x = -520 + i * 26; p.push([x, top + Math.sin(i * 0.9 + 1) * 34 + rnd(i + 3) * 30 - (Math.abs(x) < 380 ? 50 : 0)]); } return p; }
+function meltRim(t) { const m = sm(T.melt0, T.melt1, t); if (m < 0.01 || m > 0.99) return; const top = 400 - 1000 * m;
+  g.save(); wsPath(g); g.clip(); g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 7; g.lineJoin = 'round'; g.beginPath(); meltEdge(top).forEach(([x, y], i) => i ? g.lineTo(x, y + 6) : g.moveTo(x, y + 6)); g.stroke(); g.restore(); }
+// gouttes après la fonte, effacées par le coup d'essuie-glace final
+const DROPS = []; for (let i = 0; i < 150; i++) DROPS.push([-450 + rnd(i + 2000) * 900, -490 + rnd(i + 2100) * 860, 5 + rnd(i + 2200) * 9]);
+function inSwept(x, y, reach) { for (const w of WIP) { const dx = x - w.P[0], dy = -(y - w.P[1]), r = Math.hypot(dx, dy) / w.L, a = Math.atan2(dy, dx); if (r > R0 - 0.03 && r < R1 + 0.03 && a <= w.th0 + 0.04 && a >= w.th0 - reach * w.amp) return true; } return false; }
+function drops(t) {
+  const m = sm(T.melt0, T.melt1, t); if (m < 0.05) return; const top = 400 - 1000 * m, reach = t >= T.sw0 ? sweepTh(t).reach : 0;
+  g.save(); wsPath(g); g.clip();
+  for (const [x, y, r] of DROPS) { if (y < top + 40) continue; if (reach > 0 && inSwept(x, y, reach)) continue; const a = cl((y - top - 40) / 120);
+    g.fillStyle = `rgba(200,225,245,${0.35 * a})`; g.beginPath(); g.ellipse(x, y, r, r * 1.15, 0, 0, TAU); g.fill(); g.fillStyle = `rgba(255,255,255,${0.75 * a})`; g.beginPath(); g.arc(x - r * 0.3, y - r * 0.35, r * 0.3, 0, TAU); g.fill(); }
+  const gl = ss(T.sw1 - 0.1, T.sw1 + 0.6, t); if (gl > 0.01 && gl < 0.99) { const x = lerp(-700, 700, gl); g.fillStyle = lin(x - 120, 0, x + 120, 0, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,255,255,0.22)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(-500, -540, 1000, 940); }
+  g.restore();
+}
+// ------------------------------------------------------------------ essuie-glaces : bras, lame (armature + caoutchouc), croûte de glace, déchirure
+function wiper(w, t) {
+  const th = wiperTh(w, t), st = strain(t), r = ripped(t), d = dir(th), n = [-d[1], d[0]];          // n : normale (vers le haut de l'écran pour θ ≈ π)
+  const A = at(w, th, R0), B = at(w, th, R1), tip = at(w, th, 0.97);
+  // le caoutchouc arraché, resté collé sur la vitre à la position de repos
+  if (r > 0.01) { const a = at(w, w.th0, 0.47), b = at(w, w.th0, 0.92); g.save(); g.globalAlpha = r; g.strokeStyle = '#15181D'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(...a);
+    for (let i = 1; i <= 10; i++) { const p = at(w, w.th0, lerp(0.47, 0.92, i / 10)); g.lineTo(p[0] + n[0] * 5, p[1] + n[1] * 5 + (rnd(i + w.seed) - 0.5) * 3); } g.stroke(); g.restore(); }
+  // ombre portée sur le verre
+  g.save(); g.strokeStyle = 'rgba(10,20,35,0.25)'; g.lineWidth = 22; g.lineCap = 'round'; g.beginPath(); g.moveTo(A[0] + 6, A[1] + 12); g.lineTo(B[0] + 6, B[1] + 12); g.stroke(); g.restore();
+  // caoutchouc (sous l'armature) : manquant sur la partie arrachée, un lambeau pend
+  g.save(); g.strokeStyle = '#14171C'; g.lineWidth = 9; g.lineCap = 'round';
+  const seg = (u0, u1) => { const p = at(w, th, u0), q = at(w, th, u1); g.beginPath(); g.moveTo(p[0] + n[0] * 9, p[1] + n[1] * 9); g.lineTo(q[0] + n[0] * 9, q[1] + n[1] * 9); g.stroke(); };
+  const k = tension(t);
+  if (k > 0.01) { const n0 = [-dir(w.th0)[1], dir(w.th0)[0]];
+    const base = u => { const p = at(w, w.th0, u); return [p[0] + n0[0] * 9, p[1] + n0[1] * 9]; }, top = u => { const p = at(w, th, u); return [p[0] + n[0] * 6, p[1] + n[1] * 6]; };
+    g.restore(); g.save();
+    // toile de caoutchouc étirée : plus claire là où elle s'amincit, fibres blanches de tension
+    g.fillStyle = `rgba(${48 + 40 * k},${52 + 40 * k},${60 + 40 * k},0.95)`; g.beginPath(); g.moveTo(...base(R0 + 0.06)); for (let i = 0; i <= 12; i++) g.lineTo(...base(lerp(R0 + 0.06, R1 - 0.02, i / 12)));
+    for (let i = 12; i >= 0; i--) g.lineTo(...top(lerp(R0 + 0.06, R1 - 0.02, i / 12))); g.closePath(); g.fill();
+    g.strokeStyle = `rgba(255,255,255,${0.7 * k})`; g.lineWidth = 3; for (let i = 0; i < 22; i++) { const u = lerp(R0 + 0.1, R1 - 0.05, i / 21) + 0.01 * Math.sin(t * 30 + i); const a = base(u + 0.02 * k), b = top(u - 0.02 * k); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+    // amorces de déchirure qui s'ouvrent au bord du caoutchouc
+    if (k > 0.5) { g.fillStyle = '#C9DCEB'; for (const u of [0.42, 0.6, 0.83]) { const a = base(u), b = top(u), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], sz = 10 * (k - 0.5) * 2; g.beginPath(); g.ellipse(m[0], m[1], sz * 1.8, sz * 0.7, -Math.atan2(d[1], d[0]), 0, TAU); g.fill(); } }
+    g.strokeStyle = '#14171C'; g.lineWidth = 9; g.beginPath(); g.moveTo(...base(R0)); g.lineTo(...base(R1)); g.stroke();
+    g.restore(); g.save(); g.strokeStyle = '#14171C'; g.lineWidth = 9; g.lineCap = 'round'; }
+  else if (r > 0.5) { seg(R0, 0.47); seg(0.92, R1); const p = at(w, th, 0.47), sw = sweepTh(t), fl = 0.5 + 0.35 * Math.sin(sw.ph * 2 + 1); g.beginPath(); g.moveTo(p[0] + n[0] * 9, p[1] + n[1] * 9);
+    g.quadraticCurveTo(p[0] + n[0] * 30 - d[0] * 20, p[1] + n[1] * 30 - d[1] * 20, p[0] + (n[0] * Math.cos(fl) - d[0] * Math.sin(fl)) * 70, p[1] + (n[1] * Math.cos(fl) - d[1] * Math.sin(fl)) * 70); g.stroke(); }
+  else seg(R0, R1);
+  g.restore();
+  // armature de la lame
+  g.save(); g.lineCap = 'round'; g.strokeStyle = '#1E242C'; g.lineWidth = 20; g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.stroke();
+  g.strokeStyle = '#3B4652'; g.lineWidth = 8; g.beginPath(); g.moveTo(A[0] - n[0] * 4, A[1] - n[1] * 4); g.lineTo(B[0] - n[0] * 4, B[1] - n[1] * 4); g.stroke(); g.restore();
+  // bras : du pivot à l'extrémité, il se courbe sous l'effort
+  const bend = 24 * st + (st > 0 ? 7 * Math.sin(t * 33 + w.seed) * st : 0), mid = at(w, th, 0.5), cx = mid[0] - n[0] * (26 + bend), cy = mid[1] - n[1] * (26 + bend);
+  g.save(); g.lineCap = 'round'; g.strokeStyle = '#11151A'; g.lineWidth = 15; g.beginPath(); g.moveTo(...w.P); g.quadraticCurveTo(cx, cy, tip[0] - n[0] * 4, tip[1] - n[1] * 4); g.stroke();
+  g.strokeStyle = 'rgba(120,140,160,0.55)'; g.lineWidth = 4; g.beginPath(); g.moveTo(w.P[0] - n[0] * 4, w.P[1] - n[1] * 4); g.quadraticCurveTo(cx - n[0] * 4, cy - n[1] * 4, tip[0] - n[0] * 8, tip[1] - n[1] * 8); g.stroke();
+  g.fillStyle = '#11151A'; g.beginPath(); g.arc(...w.P, 19, 0, TAU); g.fill(); g.fillStyle = '#3B4652'; g.beginPath(); g.arc(...w.P, 8, 0, TAU); g.fill(); g.restore();
+  // flèche d'effort en gros plan : le moteur tire l'armature vers le haut, la lèvre reste
+  if (k > 0.05 && !MUET) { const p0 = at(w, th, 0.62), up = [d[1] * -1, -d[0] * -1]; const L = 60 + 90 * k, q = [p0[0] + n[0] * 40, p0[1] + n[1] * 40], e2 = [q[0] + n[0] * L, q[1] + n[1] * L];
+    g.save(); g.globalAlpha = Math.min(1, k * 2); g.strokeStyle = ORANGE; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(...q); g.lineTo(...e2); g.stroke();
+    g.fillStyle = ORANGE; g.beginPath(); g.moveTo(e2[0] + n[0] * 28, e2[1] + n[1] * 28); g.lineTo(e2[0] + d[0] * 18, e2[1] + d[1] * 18); g.lineTo(e2[0] - d[0] * 18, e2[1] - d[1] * 18); g.closePath(); g.fill(); g.restore(); }
+  // éclats de glace qui partent à la déchirure
+  if (t > T.rip && t < T.rip + 0.6) { const u = (t - T.rip) / 0.6; for (let i = 0; i < 18; i++) { const p = at(w, w.th0, lerp(0.35, 0.95, rnd(i + w.seed * 3))), ang = -Math.PI / 2 + (rnd(i + 50) - 0.5) * 2.2, v = 160 + 260 * rnd(i + 80);
+      g.fillStyle = `rgba(235,246,255,${1 - u})`; g.beginPath(); g.arc(p[0] + Math.cos(ang) * v * u, p[1] + Math.sin(ang) * v * u + 300 * u * u, 4 + 5 * rnd(i + 9), 0, TAU); g.fill(); } }
+  // croûte de givre sur la lame (fond avec la chaleur)
+  const cr = (1 - sm(T.free0, T.free1, t)) * (1 - r) * (1 - 0.75 * tension(t));
+  if (cr > 0.01) { g.save(); g.globalAlpha = cr; for (let i = 0; i < 26; i++) { const u = lerp(R0 + 0.02, R1 - 0.02, i / 25), p = at(w, w.th0, u), sz = 6 + rnd(i + w.seed * 31) * 8;
+      g.fillStyle = i % 2 ? 'rgba(240,247,252,0.95)' : 'rgba(205,224,238,0.95)'; g.beginPath(); g.ellipse(p[0] + n[0] * (2 + rnd(i) * 6), p[1] + n[1] * (2 + rnd(i) * 6) - 13, sz * 1.6, sz * 0.8, -Math.atan2(d[1], d[0]), 0, TAU); g.fill(); }
+    g.restore(); }
+  // miettes de givre qui sautent sous l'effort
+  if (st > 0.05) for (let i = 0; i < 10; i++) { const ph = (t * 1.7 + rnd(i + w.seed)) % 1, u = lerp(R0, R1, rnd(i + 70 + w.seed)), p = at(w, w.th0, u);
+    g.fillStyle = `rgba(245,250,255,${0.9 * st * (1 - ph)})`; g.beginPath(); g.arc(p[0] + (rnd(i + 5) - 0.5) * 50 * ph, p[1] - 30 * Math.sin(ph * Math.PI) + 40 * ph * ph, 3 + 3 * (1 - ph), 0, TAU); g.fill(); }
+}
+// ------------------------------------------------------------------ le moteur et la tringlerie, vus à travers l'auvent (radiographie)
+function closeup(t) { return ss(V.give + 0.1, V.give + 0.6, t) * (1 - ss(T.rip + 0.15, T.rip + 0.6, t)); }
+function xray(t) {
+  const a = ss(T.xr0, T.xr1, t) * (1 - ss(T.wide0 - 0.1, T.wide0 + 0.4, t)) * (1 - closeup(t)); if (a < 0.01) return;
+  g.save(); g.globalAlpha = a; rr(-470, 398, 980, 230, 34, 'rgba(10,18,30,0.86)'); g.strokeStyle = 'rgba(244,241,234,0.3)'; g.lineWidth = 4; g.setLineDash([18, 14]); g.beginPath(); g.roundRect(-470, 398, 980, 230, 34); g.stroke(); g.setLineDash([]);
+  const sw = sweepTh(t), st = strain(t), h = heat(t), phi = -0.6 + (ripped(t) > 0 ? sw.ph : 0) + st * 0.09 * Math.sin(t * 60);
+  const pin = [MOT[0] + Math.cos(phi) * 44, MOT[1] + Math.sin(phi) * 44];
+  const lev = w => { const th = wiperTh(w, t); return [w.P[0] + Math.cos(th + 1.9) * 52, w.P[1] + 40 + Math.abs(Math.sin(th + 1.9)) * 30]; };
+  g.lineCap = 'round';
+  for (const w of WIP) { const L = lev(w); g.strokeStyle = '#9FB4C8'; g.lineWidth = 12; g.beginPath(); g.moveTo(...pin); g.lineTo(...L); g.stroke(); g.strokeStyle = '#C9D7E3'; g.lineWidth = 10; g.beginPath(); g.moveTo(w.P[0], w.P[1] + 14); g.lineTo(...L); g.stroke();
+    g.fillStyle = '#C9D7E3'; g.beginPath(); g.arc(...L, 9, 0, TAU); g.fill(); g.fillStyle = '#6F8294'; g.beginPath(); g.arc(w.P[0], w.P[1] + 14, 14, 0, TAU); g.fill(); }
+  // moteur (corps cylindrique) + réducteur
+  if (h > 0.01) { g.fillStyle = rad(MOT[0] + 70, MOT[1], 10, 190, [[0, `rgba(255,107,26,${0.55 * h * (0.8 + 0.2 * Math.sin(t * 9))})`], [1, 'rgba(255,107,26,0)']]); g.beginPath(); g.arc(MOT[0] + 70, MOT[1], 190, 0, TAU); g.fill(); }
+  const jx = st * 2.5 * Math.sin(t * 83);
+  g.save(); g.translate(jx, 0); rr(MOT[0] + 20, MOT[1] - 40, 190, 80, 26, '#7F8C99'); rr(MOT[0] + 30, MOT[1] - 30, 170, 16, 8, 'rgba(255,255,255,0.25)');
+  for (let i = 0; i < 5; i++) rr(MOT[0] + 60 + i * 28, MOT[1] - 40, 8, 80, 3, 'rgba(20,30,40,0.35)');
+  if (h > 0.01) rr(MOT[0] + 20, MOT[1] - 40, 190, 80, 26, `rgba(255,107,26,${0.35 * h})`);
+  rr(MOT[0] + 200, MOT[1] - 22, 30, 44, 10, '#5D6A77');
+  g.fillStyle = '#93A1AE'; g.beginPath(); g.arc(...MOT, 52, 0, TAU); g.fill(); g.fillStyle = '#5D6A77'; g.beginPath(); g.arc(...MOT, 30, 0, TAU); g.fill();
+  g.strokeStyle = '#E6EDF3'; g.lineWidth = 16; g.beginPath(); g.moveTo(...MOT); g.lineTo(...pin); g.stroke(); g.fillStyle = '#E6EDF3'; g.beginPath(); g.arc(...pin, 11, 0, TAU); g.fill();
+  g.restore();
+  // flèche d'effort : le moteur tire, la lame ne suit pas
+  const fa = st * ss(T.out1, T.out1 + 0.4, t) * (t < T.rip ? 1 : 0);
+  if (fa > 0.01 && !MUET) { const w = WIP[0], L = lev(w); g.globalAlpha = a * fa; g.strokeStyle = ORANGE; g.lineWidth = 12; g.beginPath(); g.moveTo(pin[0] - 40, pin[1] - 70); g.lineTo(L[0] + 60, L[1] - 60); g.stroke();
+    g.fillStyle = ORANGE; g.beginPath(); g.moveTo(L[0] + 40, L[1] - 60); g.lineTo(L[0] + 76, L[1] - 82); g.lineTo(L[0] + 76, L[1] - 38); g.closePath(); g.fill(); }
+  g.restore();
+}
+// ------------------------------------------------------------------ la coupe de la lame (plongée) : caoutchouc soudé au verre par la glace
+function section(t) {
+  const a = ss(T.dive0 + 0.3, T.dive1, t) * (1 - ss(T.out0, T.out1, t)); if (a < 0.01) return;
+  const z = 1.85 - 0.5 * sm(T.dive0 + 0.3, T.dive1 + 0.25, t) + 0.05 * cl((t - T.dive1) / 2.2) + 0.8 * ss(T.out0, T.out1, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = 'rgba(12,20,31,0.9)'; g.fillRect(0, 0, 1080, 1920);
+  g.translate(540, 960); g.scale(z, z);
+  const fz = sm(T.freeze0, T.freeze1, t), Y = 170;            // Y : surface du verre
+  // verre
+  rr(-560, Y, 1120, 64, 0, '#8FB6D3'); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-560, Y, 1120, 7); g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(-560, Y + 30, 1120, 5);
+  // armature métallique et caoutchouc (base, col, lèvre effilée posée sur le verre)
+  rr(-300, -230, 600, 90, 22, '#7D8894'); rr(-300, -230, 600, 20, 10, 'rgba(255,255,255,0.25)'); rr(-80, -150, 160, 26, 8, '#5D6873');
+  g.fillStyle = '#23272E'; rr(-75, -130, 150, 62, 14, '#23272E'); g.beginPath(); g.moveTo(-20, -70); g.lineTo(20, -70); g.lineTo(16, -30); g.lineTo(-16, -30); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(-60, -30); g.lineTo(60, -30); g.lineTo(9, Y); g.lineTo(-9, Y); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(-60, -30); g.lineTo(-30, -30); g.lineTo(-6, Y); g.lineTo(-9, Y); g.closePath(); g.fill();
+  // eau de la veille au pied de la lèvre → glace qui pousse en cristaux et soude la lèvre au verre
+  const wa = 1 - fz;
+  if (wa > 0.01) { g.fillStyle = `rgba(120,175,220,${0.8 * wa})`; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 40, Y - 10, 46, 16, 0, Math.PI, TAU); g.fill(); } }
+  if (fz > 0.01) { for (const s of [-1, 1]) { const hgt = 185 * fz, wid = 80 + 170 * fz;
+      g.fillStyle = 'rgba(205,232,252,0.92)'; g.beginPath(); g.moveTo(s * 9, Y); g.lineTo(s * (9 + 51 * hgt / 200), Y - hgt); g.quadraticCurveTo(s * (wid * 0.5), Y - hgt * 0.45, s * wid, Y); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 3; for (let i = 0; i < 7; i++) { const u = rnd(i + (s > 0 ? 40 : 10)), x = s * (14 + u * (wid - 30) * 0.8), y = Y - 12 - rnd(i + 70) * hgt * (1 - u) * 0.8; if (y < Y - hgt) continue;
+        g.save(); g.translate(x, y); for (let k = 0; k < 3; k++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, -10 * fz); g.lineTo(0, 10 * fz); g.stroke(); } g.restore(); } }
+    for (let i = 0; i < 18; i++) { const x = -260 + rnd(i + 500) * 520; if (Math.abs(x) < 70) continue; g.fillStyle = 'rgba(225,240,252,0.9)'; g.beginPath(); g.ellipse(x, Y - 4, 14 * fz, 6 * fz, 0, Math.PI, TAU); g.fill(); } }
+  // « overnight » : un croissant de lune traverse le haut
+  const mo = ss(T.dive1 - 0.1, T.dive1 + 0.2, t) * (1 - ss(T.freeze1 - 0.2, T.freeze1 + 0.2, t)); if (mo > 0.01) { const x = lerp(-300, 300, sm(T.dive1, T.freeze1, t)), y = -470 - 60 * Math.sin(sm(T.dive1, T.freeze1, t) * Math.PI);
+    g.save(); g.globalAlpha = a * mo; g.fillStyle = '#F4F1EA'; g.beginPath(); g.arc(x, y, 40, 0, TAU); g.fill(); g.fillStyle = '#0F1824'; g.beginPath(); g.arc(x + 18, y - 10, 34, 0, TAU); g.fill(); g.restore(); }
+  if (!MUET) { pill('RUBBER', -250, -50, ss(T.labRub, T.labRub + 0.2, t), CREAM); pill('ICE', 250, Y - 70, ss(T.labIce, T.labIce + 0.2, t), ICE); txt('GLASS', 0, Y + 34, 40, '#1D2A3A', ss(T.labIce + 0.4, T.labIce + 0.6, t), 900); }
+  g.restore();
+}
+// ------------------------------------------------------------------ la commande d'essuie-glace (loupe) : OFF / ON, poussée par une patte
+function leverAng(t) {
+  const ON = -0.34, OFF = 0.3;
+  if (t < T.offT) return t < T.lever ? OFF : lerp(OFF, ON, sm(T.lever - 0.05, T.lever + 0.1, t));
+  if (t < T.wipeOn) return lerp(ON, OFF, sm(T.offT - 0.12, T.offT + 0.04, t));
+  return lerp(OFF, ON, sm(T.wipeOn - 0.12, T.wipeOn + 0.04, t));
+}
+function loupe(t) {
+  const a = ss(V.first - 0.15, V.first + 0.1, t) * (1 - ss(V.on + 0.55, V.on + 0.85, t)) + ss(T.loupe2, T.loupe2 + 0.3, t) * (1 - ss(T.wide0 + 0.1, T.wide0 + 0.4, t)) + ss(T.wipeOn - 0.45, T.wipeOn - 0.2, t) * (1 - ss(T.card - 0.4, T.card - 0.1, t)); if (a < 0.01) return;
+  const C = [215, 600], RAD = 172, ang = leverAng(t), onA = ang < 0;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = cl(a);
+  shadow(30, 'rgba(0,0,0,0.5)', 0, 10); g.fillStyle = '#121A25'; g.beginPath(); g.arc(...C, RAD, 0, TAU); g.fill(); noShadow();
+  g.save(); g.beginPath(); g.arc(...C, RAD, 0, TAU); g.clip();
+  g.fillStyle = lin(0, C[1] - RAD, 0, C[1] + RAD, [[0, '#1E2B3B'], [1, '#0D141D']]); g.fillRect(C[0] - RAD, C[1] - RAD, 2 * RAD, 2 * RAD);
+  rr(C[0] - RAD - 20, C[1] - 30, 90, 110, 24, '#26313E');                                 // colonne de direction
+  const pv = [C[0] - 128, C[1] + 20];
+  g.save(); g.translate(...pv); g.rotate(ang); g.fillStyle = lin(0, -18, 0, 18, [[0, '#5B6876'], [0.5, '#3A4552'], [1, '#232C36']]); g.beginPath(); g.roundRect(0, -20, 165, 40, 20); g.fill();
+  rr(110, -24, 70, 48, 20, '#2C3642'); g.strokeStyle = onA ? ORANGE : '#7D8A97'; g.lineWidth = 5; g.beginPath(); g.moveTo(125, -8); g.quadraticCurveTo(145, -22, 165, -8); g.stroke(); g.restore();
+  if (!MUET) { const pOn = [pv[0] + Math.cos(-0.34) * 225, pv[1] + Math.sin(-0.34) * 225], pOff = [pv[0] + Math.cos(0.3) * 225, pv[1] + Math.sin(0.3) * 225];
+    txt('ON', pOn[0], pOn[1] - 22, 42, onA ? ORANGE : 'rgba(244,241,234,0.4)', cl(a), 900); txt('OFF', pOff[0] - 6, pOff[1] + 22, 42, !onA ? (t > T.offT && t < T.wipeOn ? '#7ED87E' : CREAM) : 'rgba(244,241,234,0.4)', cl(a), 900); }
+  const tipP = [pv[0] + Math.cos(ang) * 140, pv[1] + Math.sin(ang) * 140];
+  const push = t < V.froze ? ss(V.first, V.first + 0.35, t) * (1 - ss(V.on + 0.25, V.on + 0.55, t)) : (t < T.wipeOn - 0.5 ? ss(T.offT - 0.4, T.offT - 0.15, t) * (1 - ss(T.offT + 0.4, T.offT + 0.7, t)) : ss(T.wipeOn - 0.4, T.wipeOn - 0.15, t) * (1 - ss(T.wipeOn + 0.4, T.wipeOn + 0.7, t)));
+  const up = t > T.loupe2 && t < T.wipeOn - 0.5;                                          // pour OFF, la patte appuie par-dessus
+  if (push > 0.01) handPaw(tipP[0] + 10, tipP[1] + (up ? -34 : 34) + (1 - push) * (up ? -80 : 80), 1.5);
+  g.restore();
+  g.strokeStyle = onA ? ORANGE : 'rgba(244,241,234,0.7)'; g.lineWidth = 7; g.beginPath(); g.arc(...C, RAD, 0, TAU); g.stroke();
+  g.restore();
+}
+// ------------------------------------------------------------------ habillage : bandeau-question, manuel, pastilles, minuteur, carton
+function banner(t) { const a = ss(0.12, 0.3, t) * (1 - ss(V.froze - 0.2, V.froze + 0.1, t)); if (a < 0.01 || MUET) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(390, 150, 590, 130, 32, 'rgba(14,22,33,0.9)'); txt('WIPERS ON?', 685, 217, 76, ORANGE, 1, 900); g.restore(); }
+function manual(t) {
+  const a = ss(T.manual, T.manual + 0.3, t) * (1 - ss(T.rew0 - 0.1, T.rew0 + 0.2, t)); if (a < 0.01 || MUET) return; const y = 150 + 40 * (1 - sm(T.manual, T.manual + 0.4, t));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; shadow(30, 'rgba(0,0,0,0.45)', 0, 10); rr(90, y, 900, 330, 26, '#F4F1EA'); noShadow();
+  rr(90, y, 900, 74, 26, '#1D2A3A'); rr(90, y + 48, 900, 26, 0, '#1D2A3A'); txt("MAZDA OWNER'S MANUAL", 540, y + 39, 40, CREAM, 1, 900);
+  const hl = sm(T.hl, T.hl + 0.9, t); g.fillStyle = 'rgba(255,107,26,0.35)'; g.fillRect(130, y + 222, 820 * hl, 60);
+  g.font = '600 40px Georgia, serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1D2A3A';
+  g.fillText('"If the wipers are operated while', 130, y + 128); g.fillText('frozen to the glass, it could', 130, y + 186); g.font = '800 40px Georgia, serif'; g.fillText('damage the wiper rubber and motor."', 130, y + 252);
+  g.restore(); }
+function pills(t) { if (MUET) return;
+  const k = ripped(t) > 0.5 ? 1 : 0;
+  const a1 = ss(T.pRub, T.pRub + 0.2, t) * (1 - ss(T.rew0, T.rew0 + 0.25, t)); if (a1 > 0.01) { const p = at(WIP[0], WIP[0].th0, 0.7), [x, y] = toScreen(p[0], p[1]); pill('RUBBER ✕', x + 40, y + 110, a1 * k + a1 * (1 - k), ORANGE); }
+  const a2 = ss(T.pMot, T.pMot + 0.2, t) * (1 - ss(T.rew0, T.rew0 + 0.25, t)); if (a2 > 0.01) { const [x, y] = toScreen(MOT[0] + 30, MOT[1]); pill('MOTOR ✕', x, y - 130, a2, ORANGE); }
+  const a4 = ss(T.tension - 0.2, T.tension + 0.1, t) * (1 - ss(T.rip - 0.05, T.rip + 0.1, t)); if (a4 > 0.01) { const p = at(WIP[0], WIP[0].th0, 0.62), [x, y] = toScreen(p[0], p[1]); pill('RUBBER', x, y + 150, a4, CREAM); }
+  const a3 = ss(T.labMot, T.labMot + 0.2, t) * (1 - ss(T.manual - 0.2, T.manual + 0.1, t)); if (a3 > 0.01) { const [x, y] = toScreen(MOT[0] + 30, MOT[1]); pill('MOTOR', x, y - 130, a3, CREAM); }
+  const r = ss(T.rew0, T.rew0 + 0.1, t) * (1 - ss(T.rew1, T.rew1 + 0.2, t)); if (r > 0.01) { txt('◀◀', 540, 330, 120, CREAM, r * (0.75 + 0.25 * Math.sin(t * 20)), 900); }
+  const ok = ss(T.offT + 0.1, T.offT + 0.3, t) * (1 - ss(T.wide0 + 0.1, T.wide0 + 0.4, t)); if (ok > 0.01) pill('MOTOR OFF ✓', 205, 790, ok, '#7ED87E');
+}
+function timer(t) {          // dégivrage : ~10 MIN, aiguille en accéléré
+  const a = ss(T.clock, T.clock + 0.25, t) * (1 - ss(T.melt1, T.melt1 + 0.3, t)); if (a < 0.01 || MUET) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; rr(300, 160, 480, 130, 65, 'rgba(14,22,33,0.9)');
+  const C = [385, 225]; g.strokeStyle = CREAM; g.lineWidth = 7; g.beginPath(); g.arc(...C, 42, 0, TAU); g.stroke();
+  const an = -Math.PI / 2 + TAU * 2.2 * cl((t - T.clock) / (T.melt1 - T.clock)); g.strokeStyle = ORANGE; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(...C); g.lineTo(C[0] + Math.cos(an) * 32, C[1] + Math.sin(an) * 32); g.stroke();
+  txt('~10 MIN', 590, 228, 70, CREAM, 1, 900); g.restore(); }
+function card(t) {
+  const a = ss(T.card, T.card + 0.3, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * sm(T.card, T.card + 0.45, t) + 0.03 * cl((t - T.card) / (T.end - T.card));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 760); g.scale(sc, sc);
+  rr(-470, -230, 940, 460, 44, 'rgba(14,22,33,0.94)'); g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(-470, -230, 940, 460, 44); g.stroke();
+  txt('FROZEN WIPERS?', 0, -150, 66, ICE, 1, 900); g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-370, -85); g.lineTo(370, -85); g.stroke();
+  txt('1  LEVER OFF', 0, -15, 64, CREAM, 1, 900); txt('2  DEFROST', 0, 65, 64, CREAM, 1, 900); txt('3  THEN WIPE ✓', 0, 145, 64, ORANGE, 1, 900);
+  g.restore(); }
+function subCap(str, t, a, b) {       // sous-titres de la série : très gras, blanc à contour sombre, mot clé *entre étoiles* en orange (bleu clair pour le froid)
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pop = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1470, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pop, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? (/frozen|overnight|windshield/i.test(w) ? '#9FD4FF' : ORANGE) : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 560, 1300, [[0, 'rgba(4,6,12,0)'], [1, 'rgba(4,6,12,0.5)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+// ------------------------------------------------------------------ caméra : un seul plan continu
+let camZ = 1, camC = [0, 0];
+function toScreen(x, y) { return [540 + camZ * (x - camC[0]), 1000 + camZ * (y - camC[1])]; }
+function camAt(t) {
+  const K = [[0, 1.12, 0, 250], [V.on, 1.2, -40, 230], [V.on + 0.55, 2.35, -230, 290], [T.dive0, 2.5, -245, 300], [T.dive1, 5.5, -280, 367], [T.out0, 5.1, -280, 367], [T.out1 + 0.15, 2.6, -40, 400], [T.out1 + 0.7, 1.5, 120, 520],
+    [V.give - 0.1, 1.5, 110, 515], [V.give + 0.8, 3.0, -285, 362], [T.rip, 3.35, -290, 360], [T.rip + 0.25, 3.1, -280, 340], [T.manual + 0.1, 1.42, -40, 470], [T.manual + 0.7, 1.15, 0, 360],
+    [T.rew0, 1.15, 0, 360], [T.rew1 + 0.2, 1.3, -30, 420], [T.wide0, 1.3, -30, 420], [T.wide1, 0.95, 0, -40], [T.sw0 - 0.3, 0.95, 0, -40], [T.sw1, 1.12, 0, 60], [T.end, 1.08, 0, 50]];
+  let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const [t0, z0, x0, y0] = K[i - 1], [t1, z1, x1, y1] = K[i]; const u = sm(t0, t1, t);
+  return [Math.exp(lerp(Math.log(z0), Math.log(z1), u)), lerp(x0, x1, u), lerp(y0, y1, u)];
+}
+const EV = [['start', T.start], ['click', T.lever], ['strain', T.strain0], ['dive', T.dive0], ['freeze', T.freeze0], ['out', T.out0], ['motor_lab', T.labMot], ['tension', T.tension], ['rip', T.rip],
+  ['thunk', T.rip + PER / 2], ['thunk', T.rip + PER], ['thunk', T.rip + 1.5 * PER], ['thunk', T.rip + 2 * PER], ['manual', T.manual], ['rubber', T.pRub], ['motor', T.pMot],
+  ['rew', T.rew0], ['restuck', T.rew1], ['click_off', T.offT], ['fan', T.fan], ['clock', T.clock], ['free', T.free0], ['click_on', T.wipeOn], ['sweep', T.sw0], ['card', T.card]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })) });
+window.ETATS = t => ({ running: running(t), strain: strain(t), ripped: ripped(t) });
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920); sky();
+  let [z, cx, cy] = camAt(t); z *= 1 + 0.006 * Math.sin(t * 0.8); cx += 3 * Math.sin(t * 0.6 + 1) + jolt(t, T.rip, 9, 40, 7) + jolt(t, T.start, 9, 34, 5) + (t > T.start && t < T.dive0 ? 0.8 * Math.sin(t * 90) : 0); cy += 3 * Math.sin(t * 0.45) + jolt(t, T.rip, 6, 33, 7);
+  const sh = strain(t) * 1.6; cx += sh * Math.sin(t * 71); cy += sh * Math.cos(t * 67); camZ = z; camC = [cx, cy];
+  g.save(); cam(z, cx, cy);
+  carBody(t); cabin(t); frost(t); dashGlow(t); meltRim(t); drops(t);
+  g.save(); wsPath(g); g.fillStyle = 'rgba(255,255,255,0.07)'; g.beginPath(); g.moveTo(-380, -520); g.lineTo(-120, -520); g.lineTo(-330, 380); g.lineTo(-480, 380); g.closePath(); g.clip(); g.fill(); g.restore();
+  xray(t); for (const w of [WIP[1], WIP[0]]) wiper(w, t);
+  g.restore();
+  vignette(); banner(t); loupe(t);
+  section(t);
+  pills(t); manual(t); timer(t); card(t);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>

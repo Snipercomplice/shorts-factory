@@ -11,6 +11,8 @@ Mesurer ce qui marche. [← index](INDEX.md)
 | [Bilan à 2 semaines](/mnt/project-files/strategie/bilan_2_semaines.md) | critères fixés avant de publier ; bilan prévu le 06/11 |
 | [Skill analyse-shorts](../.claude/skills/analyse-shorts/SKILL.md) | bilan, diagnostic d'un short faible |
 | [Journal des corrections](../production/analyses/journal_corrections.md) | une ligne par diagnostic et son résultat |
+| [Bilans des Reels](../mesures/bilans_reels.md) | tableau H+3 / H+24 / H+72 de chaque Reel Instagram, régénéré à chaque relevé automatique (`.github/workflows/stats.yml`) |
+| [Motif des Reels qui percent](../recherche/motif_reels_percent_2026-11-16.md) | 16/11 : 16 Reels Canvas + filet comparés (coût, moment, % regardé, partages, 0 s) ; hypothèse coordinateur démentie ; hypothèse « habitude qui coûte cher × situation du moment » et 3 sujets ; [copie](/mnt/project-files/recherche/motif_reels_percent_2026-11-16.md) |
 | [Analyste](../mesures/analyste.md) | `tools/analyste.py` : % regardé et partages ‰ par épisode à H+24, calibrage des juges (leur note prédit-elle le % regardé ?) ; même bloc dans la vue d'ensemble |
 | `mesures/chaine.csv` | coût (tokens, temps, reprises) par épisode |
 | `production/suivi_shorts.csv`, `tools/analyse_suivi.py` | suivi des chiffres |

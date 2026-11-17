@@ -30,6 +30,7 @@ TOKEN = os.path.join(CONF, "facebook_token.json")
 API = "https://graph.facebook.com/v24.0"
 RUPLOAD = "https://rupload.facebook.com/video-upload/v24.0"
 RETARD_MAX_H = 6
+AVANCE_MIN = 10  # créneau à moins de 10 min : publié tout de suite (Meta refuse une programmation < 10 min) ; même seuil dans instagram_publish.py
 ETAPES_VALIDEES = ("video_validee", "programme", "publie")
 
 def appel(methode, chemin, data=None, headers=None, **params):
@@ -77,6 +78,7 @@ def programmer(t, ep, rattrapage=False):
         return                                                     # ne doit pas faire tomber toute la tournée
     pub = load(ep, "publication.json")
     raison = ("déjà envoyé (facebook_id dans statut.json)" if s.get("facebook_id") else
+              "abandonné par h (plateformes.facebook)" if (s.get("plateformes") or {}).get("facebook", "").startswith("abandonné") else
               f"étape « {s['etape']} », vidéo pas encore validée" if s["etape"] not in ETAPES_VALIDEES else
               "pas de publish_at dans statut.json" if not s.get("publish_at") else None)
     if raison:
@@ -107,7 +109,7 @@ def programmer(t, ep, rattrapage=False):
     texte = pub.get("facebook", pub["instagram"])["caption"]
     fin = dict(upload_phase="finish", video_id=v["video_id"], description=texte, is_ai_generated="true",
                access_token=tok)
-    if quand - maintenant > timedelta(minutes=10):
+    if quand - maintenant > timedelta(minutes=AVANCE_MIN):
         fin.update(video_state="SCHEDULED", scheduled_publish_time=str(int(quand.timestamp())))
     else:
         fin.update(video_state="PUBLISHED")

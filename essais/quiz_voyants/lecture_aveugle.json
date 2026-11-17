@@ -1,0 +1,31 @@
+{
+ "story": "The video begins with a car dashboard displaying several warning lights, focusing specifically on the red oil pressure indicator. It references the owner's manual, which warns that driving with low oil pressure causes immediate and serious mechanical damage. An animation illustrates this by showing engine components grinding and sparking against each other. A raccoon character reacts with alarm to the visual of the engine being destroyed. Finally, the engine is shut off, and a dipstick is pulled out to check the oil level.",
+ "problem": "The danger is ignoring a red oil pressure warning light, which can lead to catastrophic engine failure due to a lack of lubrication.",
+ "fix": "The driver turns off the engine and checks the oil level using the dipstick to investigate the cause of the warning.",
+ "first_frame": "The first frame shows a stylized car dashboard with multiple warning lights illuminated. It clearly signals a video about vehicle diagnostics or maintenance, which makes me want to see which specific issue is the focus.",
+ "unclear": [
+  "The specific reason for the traction control light being on",
+  "Why a raccoon is the chosen character for the reaction",
+  "The small text at the very bottom of the manual page"
+ ],
+ "readable_on_phone": 7,
+ "one_fix": "Enlarge the text on the owner's manual graphic to make the specific warning easier to read on mobile devices.",
+ "_modele": "gemini-3-flash-preview",
+ "_usage": {
+  "promptTokenCount": 1273,
+  "candidatesTokenCount": 306,
+  "totalTokenCount": 2487,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 188
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1085
+   }
+  ],
+  "thoughtsTokenCount": 908,
+  "serviceTier": "standard"
+ }
+}

@@ -1,506 +1,306 @@
 <!doctype html>
-<!-- Reel auto « Your seatbelt jams on purpose » (ceinture qui se bloque) : DESSIN DE PRODUCTION (skill film-canvas).
-     Le film entier est dessiné au niveau final dès la préproduction (règle du 13/11) ; pas d'animatic en aplats.
-     Rendu : node tools/rendu_html.mjs essais/ceinture/film.html sortie.mp4 --fps 30
-     Images : node tools/rendu_html.mjs essais/ceinture/film.html x --frames 1.5,7.0,20.5 --out dossier/
-     window.draw(t) fonction pure du temps ; 1080×1920. Un lieu (route au bord d'un étang, matin), un axe de caméra
-     (voiture vue de face), plus l'intérieur du montant de porte (l'enrouleur) en coupe. -->
-<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<!-- Reel auto « la ceinture qui se bloque » (en_ep50_beltlock) : test de la recette du Reel « first click » (@whatmakesitrun, 4,5 M).
+     Fil « Produire le Reel ceinture qui se bloque », 15/11/2026. Fiche : editorial/selection/2026-11-15_ceinture_recette_first_click.md.
+     Recette : « you » + le geste exact à 0 s (la sangle tirée s'arrête net, vrai clac) ; pas de dégât ni de coût avant 5 s ; UN schéma en coupe qui se
+     construit pièce par pièce (bobine → poids → lent/vif → retard → linguet → couronne → stop) fermé par l'émerveillement (« just a weight ») ;
+     boucle 2 en « donc » (la bille, le freinage, la norme dite à voix haute) ; fin = rappel du hook. Texte 2-6 mots en haut à gauche, mot clé orange,
+     toute la vidéo ; pas de sous-titres en bas (choix de la recette). Un seul plan continu : la caméra descend dans le montant (coupe) et remonte.
+     Faits (relus le 15/11) : 49 CFR 571.209 S3 et S4.3(j)(2) (0,7 g → verrou avant 25 mm ≈ 1 in ; ≤ 0,3 g → pas de verrou avant 51 mm) ; brevet
+     US 5 014 926 (TRW : flyweight qui prend du retard, linguet qui sort ; bille d'acier, levier) ; manuels Mazda (laisser remonter, tirer doucement) et
+     Hyundai (se pencher vite = blocage ; choc = blocage). Dessin simplifié : le linguet mord une couronne fixe ; temps étiré (ralenti) pendant le tirage vif.
+     Voix : voix/voix_montee.wav (repères voix/reperes.json, ×1,1, 52,5 s). Événements sonores : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/ceinture/film.html sortie.mp4 --fps 30   (--set MUET=1 : sans textes, lecture à l'aveugle) -->
 <body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
 <script>
-const cv = document.getElementById('c'), g = cv.getContext('2d');
-const TAU = Math.PI * 2;
-const SS = [0, 3.4, 5.4, 10.0, 12.6, 15.3, 17.5, 23.0];     // plans (temps de l'histoire)
-window.DUR = SS[SS.length - 1];
-window.SHOTS = SS;
-window.COUPES = SS.slice(1, -1);
-const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const lerp = (a, b, t) => a + (b - a) * t;
-const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-const curve = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], ss(pts[i - 1][0], pts[i][0], x)); return pts[pts.length - 1][1]; };
-const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-const jolt = (t, t0, amp = 1, f = 38, d = 9) => t < t0 ? 0 : amp * Math.exp(-(t - t0) * d) * Math.sin((t - t0) * f);   // ressort amorti après un choc
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+// ------------------------------------------------------------------ temps (voix/reperes.json, ×1,1)
+const V = { grab: 0.0, glitch: 3.228, spool: 6.285, weight: 8.828, slow: 10.585, yank: 13.457, lag: 16.695, stop: 19.868, wonder: 21.398, so: 26.03,
+  ball: 29.53, brake: 32.772, rule: 36.778, hold: 41.785, hurry: 43.605, gesture: 46.611, echo: 49.848, end: 52.507 };
+const T = { pull0: 0.0, stop1: 2.45, release: 3.4, dive0: V.glitch + 0.5, dive1: V.spool - 0.1, spoolIn: V.spool + 0.25, weightIn: V.weight + 0.55,
+  slow0: V.slow + 0.25, slow1: V.yank - 0.35, yank0: V.yank + 0.05, ghost: V.yank + 1.85, pawl0: V.lag + 0.7, pawl1: V.lag + 1.55, ring: V.lag + 1.7,
+  lock1: V.stop + 0.05, wonder: V.wonder, w1: V.wonder + 0.1, w2: V.wonder + 1.08, w3: V.wonder + 1.8,
+  so: V.so + 0.1, unlock: V.so + 0.35, cup0: V.ball + 0.3, ball0: V.ball + 1.75, brake0: V.brake + 0.15, roll0: V.brake + 0.7, roll1: V.brake + 1.5,
+  lever0: V.brake + 1.75, lever1: V.brake + 2.5, lock2: V.brake + 3.35, rule0: V.rule + 1.1, replay0: V.rule + 1.8, replay1: V.rule + 2.95, inch: V.rule + 2.75,
+  hold: V.hold + 0.1, tug1: V.hurry + 1.35, tug2: V.hurry + 2.05, rise0: V.hurry - 0.2, rise1: V.hurry + 1.3, back0: V.gesture + 0.55, back1: V.gesture + 1.6, slowpull0: V.gesture + 2.05, slowpull1: V.echo + 1.4,
+  done: V.echo + 0.6, end: 53.4 };
+window.DUR = T.end; window.SHOTS = [0, T.dive0, T.cup0, T.rule0, T.rise0, T.end]; window.COUPES = [];
+// texte du haut : un carton de 2-6 mots par segment parlé (voix/reperes.json → segments), mot clé *entre étoiles* en orange
+const TOP = [
+  [0.0, 0.916, 'YOU *GRAB* IT'], [1.043, 1.795, 'PULL IT ACROSS…'], [1.922, 3.1, 'IT *STOPS DEAD*'],
+  [3.228, 4.5, 'NOT A *GLITCH*'], [4.628, 6.15, 'NOTHING IS *WATCHING* YOU'], [6.285, 8.7, 'THE *SPOOL*'], [8.828, 10.45, 'A SMALL *WEIGHT*'],
+  [10.585, 13.3, '*SLOW:* IT KEEPS UP'], [13.457, 16.55, '*YANK:* IT CAN\'T FOLLOW'], [16.695, 19.55, 'THE LAG FLIPS A *PAWL*'], [19.868, 21.2, '*EVERYTHING STOPS*'],
+  [21.398, 22.4, 'NO *SENSOR*'], [22.475, 23.15, 'NO *WIRE*'], [23.203, 25.9, 'JUST A *WEIGHT*'], [26.03, 29.4, 'YOU MOVED LIKE A *CRASH*'],
+  [29.53, 32.65, 'A *STEEL BALL*'], [32.772, 36.65, '*BRAKE HARD*'], [36.778, 41.65, 'STANDARD 209: *ONE INCH*'], [41.785, 43.45, 'IT *HOLDS* YOU'],
+  [43.605, 46.45, 'YOU WERE IN A *HURRY*'], [46.611, 48.65, 'LET IT *SLIDE BACK*'], [48.717, 49.7, 'PULL IT *SLOW*'], [49.848, 52.9, 'IT WASN\'T *BROKEN*']];
+const EV = [['pull', T.pull0], ['stop', T.stop1], ['release', T.release], ['dive', T.dive0], ['spool', T.spoolIn], ['weight', T.weightIn], ['slow', T.slow0],
+  ['yank', T.yank0], ['ghost', T.ghost], ['pawl', T.pawl0], ['ring', T.ring], ['lock', T.lock1], ['w1', T.w1], ['w2', T.w2], ['w3', T.w3], ['so', T.so], ['unlock', T.unlock],
+  ['cup', T.cup0], ['ball', T.ball0], ['brake', T.brake0], ['roll', T.roll0], ['lever', T.lever0], ['lock', T.lock2], ['rule', T.rule0], ['replay', T.replay0], ['inch', T.inch],
+  ['hold', T.hold], ['tug', T.tug1], ['tug', T.tug2], ['rise', T.rise0], ['back', T.back0], ['slowpull', T.slowpull0], ['done', T.done]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })) });
 
-const NAVY = '#0E1621', ORANGE = '#FF6B1A', CREAM = '#F4F1EA';
-const FUR = '#8E939C', FUR_D = '#6E737C', FUR_L = '#C4C8CE', MASK = '#25282E';
-const STRAP = '#5E646D', STRAP_L = '#8F959D';
+// ------------------------------------------------------------------ géométrie (monde) : montant à gauche, boucle de renvoi en haut, enrouleur en bas
+const PX0 = -430, PX1 = -110;                  // le montant (habillage plastique)
+const DR = [-270, -480];                       // boucle de renvoi (D-ring)
+const RC = [-570, 2400], R1 = 300;             // enrouleur : axe de la bobine ; la sangle monte à x = RC[0] + R1 = -270
+const PDIR = [1500, 1250];                     // direction de la sangle tirée (de la boucle vers la boucle de ceinture, en bas à droite)
+const pawAt = u => [DR[0] + PDIR[0] * u, DR[1] + PDIR[1] * u];
+const BODY = '#E9E3D3';
 
-function lin(x0, y0, x1, y1, stops) { const gr = g.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, c]) => gr.addColorStop(o, c)); return gr; }
-function rad(x, y, r0, r1, stops) { const gr = g.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(([o, c]) => gr.addColorStop(o, c)); return gr; }
-function rr(x, y, w, h, r, fill) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); }
-function shadow(blur, col = 'rgba(0,0,0,0.35)', dx = 0, dy = 0) { g.shadowBlur = blur; g.shadowColor = col; g.shadowOffsetX = dx; g.shadowOffsetY = dy; }
-function noShadow() { g.shadowBlur = 0; g.shadowColor = 'transparent'; g.shadowOffsetX = 0; g.shadowOffsetY = 0; }
-function txt(s, x, y, size, col = CREAM, al = 1, weight = 800) {
-  g.save(); g.globalAlpha = al; g.font = `${weight} ${size}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.lineWidth = size * 0.16; g.strokeStyle = NAVY; g.lineJoin = 'round'; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore();
+// --- état de la sangle (combien est sortie : « slide », en px de sangle), de la patte (u) et de la bobine (phi)
+function pawU(t) {   // position de la patte le long de la sangle
+  let u = 0.40 + 0.17 * sm(T.pull0, T.stop1, t) + 0.012 * jolt(t, T.stop1, 1, 30, 7);
+  u += 0.008 * (jolt(t, T.tug1, 1, 30, 7) + jolt(t, T.tug2, 1, 30, 7));                       // deux petits coups : toujours bloquée
+  u -= 0.07 * sm(T.back0, T.back1, t);                                       // laisse remonter
+  u += 0.26 * sm(T.slowpull0, T.slowpull1, t);                               // tire doucement, jusqu'au bord
+  return u;
 }
-function label(s, y, a) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.font = '800 46px Inter, Arial, sans-serif'; const w = g.measureText(s).width + 70; rr(540 - w / 2, y - 40, w, 80, 40, 'rgba(14,22,33,0.82)'); g.restore(); txt(s, 540, y + 2, 46, CREAM, a); }
+function slideTop(t) {   // glissement de la trame en haut (px) : suit la patte
+  return (pawU(t) - 0.40) * Math.hypot(PDIR[0], PDIR[1]);
+}
+function omega(t) {   // vitesse de la bobine (rad/s) ; temps étiré pendant le tirage vif (ralenti)
+  if (t >= T.spoolIn && t < T.slow0) return -0.16 * ss(T.spoolIn, T.spoolIn + 0.5, t) * (1 - ss(T.slow0 - 0.4, T.slow0, t));   // « winds onto a spool » : elle enroule doucement
+  if (t >= T.slow0 && t < T.slow1) return 1.25 * ss(T.slow0, T.slow0 + 0.3, t) * (1 - ss(T.slow1 - 0.3, T.slow1, t));
+  if (t >= T.yank0 && t < T.lock1) return 4.2 * ss(T.yank0, T.yank0 + 0.25, t) * (1 - 0.35 * ss(T.pawl0, T.pawl1, t));
+  if (t >= T.unlock && t < T.unlock + 0.5) return -1.2;                         // la sangle remonte un peu : déverrouillage
+  if (t >= T.brake0 + 0.3 && t < T.lock2) return 0.55;                           // freinage (ralenti) : la sangle commence à sortir
+  if (t >= T.replay0 && t < T.replay1) return 0.22;                               // la règle : un pouce de sangle, puis clac
+  return 0;
+}
+let PHI = null;
+function phiAt(t) {   // intégrale de omega, tabulée au 1/120 s
+  if (!PHI) { PHI = [0]; for (let i = 1; i <= Math.ceil(T.end * 120) + 2; i++) PHI.push(PHI[i - 1] + omega((i - 0.5) / 120) / 120); }
+  const k = cl(t * 120, 0, PHI.length - 2), i = Math.floor(k); return lerp(PHI[i], PHI[i + 1], k - i);
+}
+function lagAt(t) {   // retard du poids sur la roue (rad)
+  const up = 0.34 * ss(T.yank0 + 0.15, T.yank0 + 1.0, t), down = 1 - ss(T.unlock, T.unlock + 0.4, t);
+  const brake = 0.0;   // au freinage, c'est la bille qui agit, pas le poids
+  return up * down + brake + 0.012 * jolt(t, T.lock1, 1, 40, 8);
+}
+function pawlAt(t) { return ss(T.pawl0, T.pawl1, t) * (1 - ss(T.unlock, T.unlock + 0.4, t)); }
+function ballAt(t) { return ss(T.roll0, T.roll1, t) * (1 - ss(T.hold + 1.2, T.hold + 1.9, t)); }
+function leverAt(t) { return ss(T.lever0, T.lever1, t) * (1 - ss(T.rule0 + 0.6, T.rule0 + 0.9, t)) + ss(T.inch - 0.08, T.inch + 0.04, t) * (1 - ss(T.hold + 1.2, T.hold + 1.9, t)); }
+function lockedAt(t) { return Math.max(ss(T.lock1 - 0.05, T.lock1, t) * (1 - ss(T.unlock, T.unlock + 0.3, t)), ss(T.lock2 - 0.05, T.lock2, t) * (1 - ss(T.rule0 + 0.6, T.rule0 + 0.9, t)), ss(T.inch - 0.03, T.inch, t) * (1 - ss(T.rise0, T.rise0 + 0.3, t))); }
 
-// =====================================================================================================
-// DÉCOR : petite route de campagne au bord d'un étang, matin doré. Couches lointaines pré-rendues avec un léger flou
-// (profondeur de champ), l'eau, les roseaux et la route dessinés à chaque image.
-// =====================================================================================================
-const HZ = 800;                                   // horizon
-function offscreen(draw, blur = 0) { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d'); const keep = g; draw(x); if (!blur) return c;
-  const d = document.createElement('canvas'); d.width = 1080; d.height = 1920; const y = d.getContext('2d'); y.filter = `blur(${blur}px)`; y.drawImage(c, 0, 0); return d; }
-function ridgeOn(x, y, amp, seed, col, step = 14) {
-  x.fillStyle = col; x.beginPath(); x.moveTo(-20, 1920);
-  for (let px = -20; px <= 1100; px += step) x.lineTo(px, y - amp * (0.55 * Math.sin(px * 0.006 + seed) + 0.3 * Math.sin(px * 0.017 + seed * 2.1) + 0.15 * Math.sin(px * 0.041 + seed * 3.7)));
-  x.lineTo(1100, 1920); x.fill();
+// ------------------------------------------------------------------ dessin : l'habitacle (haut)
+function interior(t) {
+  // vitre et portière à gauche du montant, habitacle arrière à droite dans l'ombre ; le matin dehors, flou
+  // vitre : matin doré, lointains flous ; sous la vitre, le panneau de portière
+  g.fillStyle = lin(0, -1300, 0, 300, [[0, '#F3DFB4'], [0.5, '#E6CFA0'], [1, '#B9C9A3']]); g.fillRect(-1600, -1300, 1200, 1600);
+  g.fillStyle = 'rgba(120,150,110,0.45)'; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(-1300 + 300 * i, 120 + 90 * rnd(i), 240, 110 + 60 * rnd(i * 3), 0, 0, TAU); g.fill(); }
+  g.fillStyle = 'rgba(255,245,215,0.5)'; for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(-1000 + 320 * rnd(i), -900 + 330 * i, 220, 60, 0, 0, TAU); g.fill(); }
+  g.fillStyle = lin(-1600, 0, -430, 0, [[0, 'rgba(40,46,54,0)'], [1, 'rgba(40,46,54,0.25)']]); g.fillRect(-1600, -1300, 1200, 1600);
+  g.fillStyle = lin(0, 300, 0, 3400, [[0, '#3A414B'], [1, '#1B2129']]); g.fillRect(-1600, 300, 1200, 3100);                  // panneau de porte
+  g.fillStyle = '#2A3039'; g.fillRect(-1600, 300, 1200, 40);
+  g.fillStyle = lin(PX1, 0, PX1 + 1400, 0, [[0, '#2E3640'], [1, '#161B23']]); g.fillRect(PX1, -1300, 2400, 4700);
+  // appui-tête et dossier du siège (derrière la sangle), bleu nuit
+  g.fillStyle = '#1F2836'; g.beginPath(); g.roundRect(60, -520, 520, 1500, 90); g.fill();
+  g.fillStyle = '#28334A'; g.beginPath(); g.roundRect(120, -470, 400, 1400, 70); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 3; for (let y = -400; y < 900; y += 120) { g.beginPath(); g.moveTo(140, y); g.lineTo(500, y); g.stroke(); }
+  g.fillStyle = 'rgba(255,220,160,0.10)'; g.fillRect(PX1, -1300, 700, 1600);                                                   // la lumière du matin frôle le siège
 }
-function canopyOn(x, cx, by, w, h, dark, mid, light, seed) {     // houppier organique : grappes de disques, ombre en bas, lumière en haut à gauche
-  for (let i = 0; i < 26; i++) { const a = rnd(seed + i) * TAU, r = Math.sqrt(rnd(seed + i * 3)) ; const px = cx + Math.cos(a) * r * w * 0.5, py = by - h * 0.5 + Math.sin(a) * r * h * 0.45;
-    x.fillStyle = py > by - h * 0.45 ? dark : mid; x.beginPath(); x.arc(px, py, (0.16 + 0.12 * rnd(seed + i * 7)) * w, 0, TAU); x.fill(); }
-  for (let i = 0; i < 9; i++) { const px = cx - w * 0.22 + w * 0.3 * rnd(seed + i * 11), py = by - h * 0.78 + h * 0.3 * rnd(seed + i * 13);
-    x.fillStyle = light; x.beginPath(); x.arc(px, py, (0.08 + 0.07 * rnd(seed + i * 5)) * w, 0, TAU); x.fill(); }
-}
-let FAR = null, MIDL = null;
-function buildLayers() {
-  FAR = offscreen(x => {
-    x.fillStyle = (() => { const gr = x.createLinearGradient(0, 0, 0, HZ); [[0, '#6FA9DA'], [0.55, '#BFDDEF'], [0.86, '#F6E9CF'], [1, '#FCE3B8']].forEach(([o, c]) => gr.addColorStop(o, c)); return gr; })();
-    x.fillRect(0, 0, 1080, HZ + 60);
-    const sun = x.createRadialGradient(250, 560, 10, 250, 560, 700); [[0, 'rgba(255,248,220,0.95)'], [0.1, 'rgba(255,236,190,0.6)'], [1, 'rgba(255,230,190,0)']].forEach(([o, c]) => sun.addColorStop(o, c));
-    x.fillStyle = sun; x.fillRect(0, 0, 1080, HZ + 60);
-    for (let i = 0; i < 4; i++) { const cx = 120 + i * 290 + 60 * rnd(i), cy = 220 + 120 * rnd(i + 5); x.fillStyle = 'rgba(255,255,255,0.75)';
-      for (let k = 0; k < 6; k++) { x.beginPath(); x.ellipse(cx + k * 40 - 100, cy + (k % 2) * 10 - 6 * Math.abs(k - 2.5), 64 - Math.abs(k - 2.5) * 10, 28, 0, 0, TAU); x.fill(); }
-      x.fillStyle = 'rgba(255,226,190,0.35)'; x.beginPath(); x.ellipse(cx - 10, cy + 20, 120, 12, 0, 0, TAU); x.fill(); }
-    ridgeOn(x, HZ - 70, 70, 1.2, '#A9BFD0'); ridgeOn(x, HZ - 34, 46, 3.1, '#8DAAB4');
-    for (let i = 0; i < 14; i++) canopyOn(x, -40 + i * 86 + 30 * rnd(i), HZ + 6, 110 + 40 * rnd(i + 3), 120 + 40 * rnd(i + 4), '#4F7A5E', '#5F8C68', '#86AE7C', 100 + i * 37);
-    x.fillStyle = 'rgba(250,236,210,0.35)'; x.fillRect(0, HZ - 30, 1080, 50);               // brume de matin sur la lisière
-  }, 2.5);
-  MIDL = offscreen(x => {                         // berges, prés, gros arbres de bord de route (droite) — moins flous
-    const gr = x.createLinearGradient(0, HZ, 0, 1920); [[0, '#93B26F'], [0.4, '#7EA05E'], [1, '#5E8048']].forEach(([o, c]) => gr.addColorStop(o, c));
-    x.fillStyle = gr; x.fillRect(0, HZ, 1080, 1920 - HZ);
-    for (let i = 0; i < 900; i++) { const px = 1080 * rnd(i * 3), py = HZ + (1920 - HZ) * Math.pow(rnd(i * 5), 1.4); x.strokeStyle = rnd(i) > 0.5 ? 'rgba(170,200,120,0.5)' : 'rgba(60,90,50,0.35)'; x.lineWidth = 1 + 2 * rnd(i * 7) * (py - HZ) / 1100;
-      x.beginPath(); x.moveTo(px, py); x.lineTo(px + 3 * (rnd(i * 9) - 0.5), py - (4 + 14 * (py - HZ) / 1100)); x.stroke(); }
-  }, 1.2);
-}
-// eau de l'étang (à gauche) : reflet du ciel, rides, roseaux qui ondulent
-const POND = { x0: -40, x1: 470, y0: HZ + 8, y1: HZ + 120 };
-function pond(t) {
-  g.save(); g.beginPath(); g.ellipse(200, HZ + 64, 300, 62, 0, 0, TAU); g.clip();
-  g.fillStyle = lin(0, HZ, 0, HZ + 130, [[0, '#F3E3C4'], [0.3, '#BBD7E4'], [1, '#6E9AB4']]); g.fillRect(-120, HZ, 700, 140);
-  g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 2;
-  for (let i = 0; i < 16; i++) { const y = HZ + 14 + i * 7, x = 200 + 260 * (rnd(i) - 0.5) + 20 * Math.sin(t * 0.8 + i); g.beginPath(); g.moveTo(x - 30 - i * 2, y); g.lineTo(x + 30 + i * 2, y); g.stroke(); }
-  g.restore();
-  g.lineCap = 'round';
-  for (let i = 0; i < 46; i++) { const bx = -10 + 470 * rnd(i * 3 + 9), by = HZ + 112 + 18 * rnd(i * 5), h = 50 + 70 * rnd(i * 7), sw = 6 * Math.sin(t * 1.3 + i * 0.7);
-    g.strokeStyle = i % 3 ? '#5C7E45' : '#7C9A52'; g.lineWidth = 3 + 2 * rnd(i); g.beginPath(); g.moveTo(bx, by); g.quadraticCurveTo(bx + sw * 0.3, by - h * 0.6, bx + sw, by - h); g.stroke();
-    if (i % 5 === 0) { g.fillStyle = '#6B4A30'; g.beginPath(); g.ellipse(bx + sw, by - h - 10, 5, 14, sw * 0.02, 0, TAU); g.fill(); } }     // massettes
-}
-// route en perspective ; scroll = distance parcourue (les tirets filent vers l'horizon quand la voiture avance vers nous)
-const VP = [540, HZ - 8];
-const ROAD_TOP = HZ + 22;                          // la route passe une légère bosse : on ne la voit pas filer jusqu'à l'horizon
-const roadX = (sx, y) => { const u = cl((y - VP[1]) / (1920 - VP[1])); return VP[0] + sx * 1500 * u; };
-function road(scroll) {
-  const wB = 1500;                                   // demi-largeur au bas de l'image
-  const X = (sx, y) => roadX(sx, y);
-  g.fillStyle = lin(0, HZ, 0, 1920, [[0, '#A39E95'], [0.3, '#7F7C78'], [1, '#55565A']]);
-  g.beginPath(); g.moveTo(X(-0.55, ROAD_TOP), ROAD_TOP); g.quadraticCurveTo(540, ROAD_TOP - 10, X(0.55, ROAD_TOP), ROAD_TOP); g.lineTo(X(0.55, 1920), 1920); g.lineTo(X(-0.55, 1920), 1920); g.fill();
-  for (let i = 0; i < 300; i++) { const y = HZ + (1920 - HZ) * Math.pow(rnd(i * 5), 1.5), sx = (rnd(i * 3) - 0.5) * 1.05; g.fillStyle = `rgba(255,255,255,${0.03 + 0.05 * rnd(i)})`; g.fillRect(X(sx, y), y, 2 + 3 * rnd(i) * (y - HZ) / 1100, 2); }
-  g.strokeStyle = 'rgba(240,236,224,0.85)';
-  for (const sx of [-0.5, 0.5]) { g.beginPath(); g.moveTo(X(sx, ROAD_TOP + 2), ROAD_TOP + 2); g.lineTo(X(sx, 1920), 1920); g.lineWidth = 10; g.stroke(); }
-  // tirets centraux : profondeur z (1 = bas de l'image), y = VP + (1920-VP)/z
-  for (let i = 0; i < 14; i++) {
-    const z0 = 1 + ((i * 2.2 + scroll) % 30.8), z1 = z0 + 1.1;
-    const y0 = VP[1] + (1920 - VP[1]) / z0, y1 = Math.max(ROAD_TOP + 3, VP[1] + (1920 - VP[1]) / z1); if (y0 < ROAD_TOP + 4) continue;
-    const w0 = 0.012 * wB / z0 * 1.2, w1 = 0.012 * wB / z1 * 1.2;
-    const c0 = roadX(0, y0), c1 = roadX(0, y1);
-    g.fillStyle = '#F2D36B'; g.beginPath(); g.moveTo(c0 - w0, y0); g.lineTo(c0 + w0, y0); g.lineTo(c1 + w1, y1); g.lineTo(c1 - w1, y1); g.fill();
-  }
-}
-// poteaux et arbres du bord droit, qui défilent vers l'horizon quand on roule
-function roadside(scroll) {
-  for (let i = 0; i < 6; i++) {
-    const z = 1.6 + ((i * 5.1 + scroll) % 12); const y = VP[1] + (1920 - VP[1]) / z, s = 1 / z; if (y < ROAD_TOP) continue;
-    const x = roadX(0.75, y);
-    g.fillStyle = '#E9E3D5'; g.fillRect(x - 16 * s * 3, y - 260 * s * 3, 32 * s * 3, 260 * s * 3);       // borne blanche
-    g.fillStyle = ORANGE; g.fillRect(x - 16 * s * 3, y - 240 * s * 3, 32 * s * 3, 30 * s * 3);          // catadioptre
-  }
-}
-function scene(t, scroll = 0) {
-  if (!FAR) buildLayers();
-  g.drawImage(FAR, 0, 0); g.drawImage(MIDL, 0, 0);
-  pond(t);
-  road(scroll); roadside(scroll);
-  g.fillStyle = rad(250, 560, 50, 1400, [[0, 'rgba(255,236,200,0.18)'], [1, 'rgba(255,236,200,0)']]); g.fillRect(0, 0, 1080, 1920);   // voile de lumière du soleil bas
-}
-
-// ---------- canards : une cane et ses canetons (posés sur l'étang au début, ils traversent ensuite) ----------
-function duck(x, y, s, ph, baby, dir = 1) {
-  g.save(); g.translate(x, y); g.scale(s * dir, s);
-  const bob = Math.abs(Math.sin(ph)) * 4, tilt = 0.08 * Math.sin(ph);
-  g.fillStyle = 'rgba(0,0,0,0.22)'; g.beginPath(); g.ellipse(0, 4, 46, 9, 0, 0, TAU); g.fill();
-  g.save(); g.translate(0, -bob); g.rotate(tilt);
-  if (!baby) {
-    for (const k of [-1, 1]) { g.strokeStyle = '#E58A2E'; g.lineWidth = 5; g.beginPath(); g.moveTo(k * 8, -14); g.lineTo(k * 8 + 6 * Math.sin(ph + (k > 0 ? Math.PI : 0)), 0); g.stroke(); }
-    g.fillStyle = lin(0, -60, 0, -10, [[0, '#A88458'], [1, '#7A5A3A']]); g.beginPath(); g.ellipse(0, -30, 44, 24, -0.1, 0, TAU); g.fill();         // corps de cane (brun moucheté)
-    for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(70,48,28,0.55)'; g.beginPath(); g.ellipse(-30 + 56 * rnd(i), -40 + 22 * rnd(i * 3), 6, 3, -0.4, 0, TAU); g.fill(); }
-    g.fillStyle = '#3E5E8C'; g.fillRect(-6, -34, 18, 6);                                                                                          // miroir bleu de l'aile
-    g.fillStyle = '#5A3E26'; g.beginPath(); g.moveTo(-44, -34); g.quadraticCurveTo(-62, -44, -56, -30); g.fill();                              // queue
-    g.fillStyle = '#9C7A50'; g.beginPath(); g.moveTo(26, -40); g.quadraticCurveTo(36, -62, 34, -74); g.lineTo(46, -72); g.quadraticCurveTo(44, -50, 40, -36); g.fill();   // cou
-    g.fillStyle = '#9A7850'; g.beginPath(); g.ellipse(40, -80, 16, 14, 0, 0, TAU); g.fill();
-    g.fillStyle = '#E08A30'; g.beginPath(); g.moveTo(52, -84); g.quadraticCurveTo(72, -82, 70, -76); g.quadraticCurveTo(60, -72, 52, -76); g.fill();
-    g.fillStyle = '#1B1B1B'; g.beginPath(); g.arc(44, -84, 3, 0, TAU); g.fill();
-  } else {
-    for (const k of [-1, 1]) { g.strokeStyle = '#E58A2E'; g.lineWidth = 4; g.beginPath(); g.moveTo(k * 5, -8); g.lineTo(k * 5 + 5 * Math.sin(ph * 1.3 + (k > 0 ? Math.PI : 0)), 0); g.stroke(); }
-    g.fillStyle = rad(-6, -26, 2, 30, [[0, '#FFE58A'], [1, '#E9B93C']]); g.beginPath(); g.ellipse(0, -18, 22, 15, 0, 0, TAU); g.fill();
-    g.fillStyle = '#8A6A2A'; g.beginPath(); g.ellipse(-6, -24, 10, 5, -0.3, 0, TAU); g.fill();
-    g.fillStyle = '#F6CF55'; g.beginPath(); g.arc(16, -36, 12, 0, TAU); g.fill();
-    g.fillStyle = '#E08A30'; g.beginPath(); g.moveTo(25, -38); g.lineTo(36, -35); g.lineTo(25, -32); g.fill();
-    g.fillStyle = '#1B1B1B'; g.beginPath(); g.arc(19, -39, 2.4, 0, TAU); g.fill();
-  }
-  g.restore(); g.restore();
-}
-function swimmingDucks(t) {                        // sur l'étang, au loin (P1, P4) : petits, on les remarque à peine
-  const x0 = 150 + 6 * t;
-  [[0, 0.32, false], [-34, 0.2, true], [-58, 0.2, true], [-80, 0.2, true]].forEach(([dx, s, b], i) => {
-    g.save(); g.beginPath(); g.ellipse(200, HZ + 64, 300, 62, 0, 0, TAU); g.clip();
-    duck(x0 + dx, HZ + 60 + (i ? 3 : 0) + 1.5 * Math.sin(t * 2 + i), s, 0, b); g.restore(); });
-}
-
-// =====================================================================================================
-// LA VOITURE vue de face (berline crème de la série) et LE RATON derrière le pare-brise, avec sa ceinture
-// =====================================================================================================
-function car(t, o) {
-  const bob = (o.bob || 0) * Math.sin(t * 11) * 3 + (o.dip || 0);
-  g.save(); g.translate(o.cx || 540, (o.cy || 1180) + bob); g.scale(o.s, o.s);
-  g.fillStyle = rad(0, 345 - bob, 40, 520, [[0, 'rgba(0,0,0,0.45)'], [1, 'rgba(0,0,0,0)']]); g.beginPath(); g.ellipse(0, 345 - bob, 520, 70, 0, 0, TAU); g.fill();
-  for (const sd of [-1, 1]) { rr(sd * 345 - 60, 220 - bob, 120, 140, 26, lin(0, 220, 0, 360, [[0, '#2A2A2C'], [1, '#111']])); g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(sd * 345 - 48, 236 - bob, 14, 110); }
-  g.save(); g.translate(0, o.pitch || 0);           // la caisse plonge au freinage, les roues restent au sol
-  g.beginPath(); g.moveTo(-430, 30); g.quadraticCurveTo(-440, 270, -400, 300); g.lineTo(400, 300); g.quadraticCurveTo(440, 270, 430, 30); g.closePath();
-  g.fillStyle = lin(-440, 0, 440, 0, [[0, '#CFC8B8'], [0.18, '#F3EEE2'], [0.5, '#FBF8F0'], [0.82, '#F3EEE2'], [1, '#C8C1B1']]); g.fill();
-  g.beginPath(); g.moveTo(-330, -70); g.lineTo(330, -70); g.quadraticCurveTo(420, -20, 432, 40); g.lineTo(-432, 40); g.quadraticCurveTo(-420, -20, -330, -70); g.closePath();
-  g.fillStyle = lin(0, -70, 0, 40, [[0, '#FFFDF7'], [1, '#E9E3D5']]); g.fill();
-  g.fillStyle = 'rgba(255,214,160,0.18)'; g.fill();                                                  // reflet chaud du matin sur le capot
-  g.strokeStyle = 'rgba(160,150,130,0.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-120, -60); g.quadraticCurveTo(-140, 0, -170, 36); g.moveTo(120, -60); g.quadraticCurveTo(140, 0, 170, 36); g.stroke();
-  g.beginPath(); g.moveTo(-262, -300); g.quadraticCurveTo(0, -330, 262, -300); g.lineTo(312, -80); g.lineTo(-312, -80); g.closePath();
-  g.fillStyle = '#EDE7DA'; g.fill();
-  for (const sd of [-1, 1]) { g.save(); g.translate(sd * 335, -110); g.rotate(sd * 0.15); rr(-40, -26, 80, 52, 18, '#E2DBCC'); rr(sd > 0 ? -2 : -36, -20, 38, 40, 12, '#3B4A57'); g.restore(); }
-  const ws = new Path2D(); ws.moveTo(-248, -288); ws.quadraticCurveTo(0, -314, 248, -288); ws.lineTo(296, -92); ws.lineTo(-296, -92); ws.closePath();
-  g.fillStyle = lin(0, -310, 0, -92, [[0, '#33465A'], [1, '#1A2532']]); g.fill(ws);
-  g.save(); g.clip(ws);
-  rr(-200, -250, 110, 90, 30, '#2A3644');                                     // appui-tête passager
-  g.fillStyle = '#26313D'; g.fillRect(222, -300, 80, 220);                    // montant de porte côté conducteur (là d'où sort la ceinture)
-  rr(222, -266, 34, 40, 10, '#6A7280');                                       // boucle de renvoi (D-ring)
-  raccoon(t, o);
-  belt(o);
-  g.strokeStyle = '#11161C'; g.lineWidth = 16; g.beginPath(); g.ellipse(130, -60 + (o.wheelDy || 0), 105, 40, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();   // volant
-  if (!o.noHands) for (const sd of [-1, 1]) { g.fillStyle = FUR_D; g.beginPath(); g.ellipse(130 + sd * 92, -88 + (o.wheelDy || 0), 22, 16, sd * 0.4, 0, TAU); g.fill(); }
-  rr(-56, -296, 112, 30, 10, '#1E2630');                                      // rétroviseur intérieur
-  if (o.paw) paw(o.paw.x, o.paw.y, o.paw.from);
-  g.fillStyle = 'rgba(255,255,255,0.16)'; g.beginPath(); g.moveTo(-210, -300); g.lineTo(-140, -300); g.lineTo(-250, -92); g.lineTo(-320, -92); g.fill();
-  g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(-90, -300); g.lineTo(-60, -300); g.lineTo(-150, -92); g.lineTo(-180, -92); g.fill();
-  g.fillStyle = 'rgba(255,226,180,0.10)'; g.fill(ws);                         // le matin dans la vitre
-  g.restore();
-  g.strokeStyle = '#D6CFC0'; g.lineWidth = 10; g.stroke(ws);
-  for (const sd of [-1, 1]) {
-    g.save(); g.translate(sd * 300, 70);
-    g.beginPath(); g.moveTo(-95, -30); g.quadraticCurveTo(0, -55, 95, -30); g.quadraticCurveTo(100, 30, 60, 40); g.lineTo(-60, 40); g.quadraticCurveTo(-100, 30, -95, -30);
-    g.fillStyle = '#B9C3CC'; g.fill(); g.fillStyle = rad(sd * -20, 0, 4, 80, [[0, '#FFFFFF'], [0.5, '#F2F6FA'], [1, '#9AA7B3']]); g.fill();
-    g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.ellipse(sd * -30, -6, 26, 18, 0, 0, TAU); g.fill();
-    if (o.lights) { g.fillStyle = rad(sd * -20, 0, 10, 160, [[0, `rgba(255,250,225,${0.55 * o.lights})`], [1, 'rgba(255,250,225,0)']]); g.fillRect(-200, -160, 400, 320); }
-    g.restore();
-  }
-  g.beginPath(); g.moveTo(-180, 50); g.lineTo(180, 50); g.quadraticCurveTo(200, 120, 160, 150); g.lineTo(-160, 150); g.quadraticCurveTo(-200, 120, -180, 50);
-  g.fillStyle = lin(0, 50, 0, 150, [[0, '#3A4049'], [1, '#1C2026']]); g.fill();
-  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-165, 68 + i * 18); g.lineTo(165, 68 + i * 18); g.stroke(); }
-  g.beginPath(); g.moveTo(-420, 180); g.quadraticCurveTo(0, 168, 420, 180); g.lineTo(410, 260); g.quadraticCurveTo(0, 276, -410, 260); g.closePath();
-  g.fillStyle = lin(0, 170, 0, 270, [[0, '#F6F2E8'], [1, '#D3CCBC']]); g.fill();
-  rr(-90, 196, 180, 58, 8, '#FAFAF7'); g.strokeStyle = '#9BA3AB'; g.lineWidth = 3; g.strokeRect(-84, 202, 168, 46);
-  for (const sd of [-1, 1]) { g.fillStyle = '#2B3036'; g.beginPath(); g.ellipse(sd * 300, 222, 46, 18, 0, 0, TAU); g.fill(); }
-  g.restore();
-  g.restore();
-}
-// la ceinture : du renvoi (montant, à droite de l'image = épaule gauche du conducteur) jusqu'à la patte ou en travers du torse
-const D_RING = [238, -246];
-function belt(o) {
-  const b = o.belt; if (!b) return;
-  const hx = 130 + (o.headDx || 0), hy = -175 + (o.headDy || 0);
-  let pts;
-  if (b.mode === 'hang') pts = [D_RING, [250, -150], [254, -80]];
-  else if (b.mode === 'pull') pts = [D_RING, [lerp(250, b.x, 0.35), lerp(-200, b.y, 0.35)], [b.x, b.y]];
-  else { const sh = [hx + 74, hy + 72]; pts = [D_RING, sh, [hx - 30, hy + 140], [hx - 120, hy + 210]]; }    // bouclée : passe sur l'épaule, descend en travers du torse
-  g.save(); g.lineJoin = 'round'; g.lineCap = 'butt';
-  const path = () => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); if (pts.length === 3) g.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); else { g.lineTo(pts[1][0], pts[1][1]); g.quadraticCurveTo(pts[2][0], pts[2][1], pts[3][0], pts[3][1]); } };
-  shadow(8, 'rgba(0,0,0,0.45)', -3, 4); g.strokeStyle = STRAP; g.lineWidth = 36; path(); g.stroke(); noShadow();
-  g.strokeStyle = STRAP_L; g.lineWidth = 27; path(); g.stroke();
-  g.setLineDash([7, 9]); g.lineDashOffset = -(b.slide || 0); g.strokeStyle = 'rgba(30,33,38,0.7)'; g.lineWidth = 2; g.save(); g.translate(0, 0); path(); g.stroke(); g.restore(); g.setLineDash([]);   // couture qui glisse avec la sangle
-  if (b.taut) { g.strokeStyle = `rgba(255,214,170,${0.55 * b.taut})`; g.lineWidth = 4; path(); g.stroke(); }    // sangle tendue : un liseré de lumière
-  g.restore();
-}
-// patte du raton (vue de face) : avant-bras qui part du bas du cadre, main sombre qui tient la sangle
-function paw(x, y, from = [40, -20]) {
-  g.save(); g.translate(x, y); g.scale(1.35, 1.35); g.translate(-x, -y);
-  g.strokeStyle = FUR_D; g.lineWidth = 30; g.lineCap = 'round'; g.beginPath(); g.moveTo(from[0], from[1]); g.quadraticCurveTo((from[0] + x) / 2 + 20, Math.max(from[1], y) + 30, x + 6, y + 18); g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 6; g.beginPath(); g.moveTo(from[0] + 10, from[1] - 8); g.quadraticCurveTo((from[0] + x) / 2 + 30, Math.max(from[1], y) + 24, x + 14, y + 22); g.stroke();
-  g.fillStyle = '#3A3E45'; g.beginPath(); g.ellipse(x, y + 6, 21, 18, -0.3, 0, TAU); g.fill();
-  for (let i = 0; i < 4; i++) { g.save(); g.translate(x - 13 + i * 8.5, y - 6); g.rotate(-0.25 + i * 0.16); rr(-4, -12, 8, 15, 4, '#3A3E45'); g.restore(); }
-  g.restore();
-}
-function raccoon(t, o) {
-  const hx = 130 + (o.headDx || 0), hy = -175 + (o.headDy || 0), ears = o.ears || 0, hs = o.headS || 1;
-  g.save(); g.translate(hx, hy); g.rotate(o.tilt || 0); g.scale(hs, hs);
-  g.fillStyle = lin(0, 40, 0, 160, [[0, FUR_D], [1, '#565B63']]); g.beginPath(); g.ellipse(0, 150, 150, 90, 0, Math.PI, TAU); g.fill();
-  for (const sd of [-1, 1]) { g.save(); g.translate(sd * 58, -62); g.rotate(sd * (0.25 + 1.0 * ears));
-    g.fillStyle = FUR; g.beginPath(); g.moveTo(-30, 18); g.quadraticCurveTo(-8, -50, 6, -52); g.quadraticCurveTo(26, -30, 30, 18); g.fill();
-    g.fillStyle = '#4A4E56'; g.beginPath(); g.moveTo(-16, 10); g.quadraticCurveTo(-4, -30, 4, -32); g.quadraticCurveTo(16, -16, 16, 10); g.fill();
-    g.fillStyle = FUR_L; g.beginPath(); g.moveTo(-30, 18); g.quadraticCurveTo(-26, 4, -20, 0); g.lineTo(-14, 16); g.fill(); g.restore(); }
-  g.beginPath(); g.moveTo(-88, -10);
-  g.quadraticCurveTo(-86, -78, 0, -80); g.quadraticCurveTo(86, -78, 88, -10);
-  g.lineTo(104, 14); g.lineTo(86, 22); g.lineTo(98, 40); g.lineTo(70, 44); g.quadraticCurveTo(40, 74, 0, 76); g.quadraticCurveTo(-40, 74, -70, 44);
-  g.lineTo(-98, 40); g.lineTo(-86, 22); g.lineTo(-104, 14); g.closePath();
-  g.fillStyle = rad(-20, -40, 10, 130, [[0, '#A7ACB4'], [1, FUR]]); g.fill();
-  g.fillStyle = 'rgba(255,220,170,0.10)'; g.fill();                          // lumière chaude du matin sur le pelage
-  g.fillStyle = FUR_D; g.beginPath(); g.moveTo(-14, -78); g.quadraticCurveTo(0, -30, 14, -78); g.fill();
-  g.beginPath(); g.moveTo(-92, -4); g.quadraticCurveTo(-60, -40, -12, -18); g.quadraticCurveTo(0, -10, 12, -18); g.quadraticCurveTo(60, -40, 92, -4); g.quadraticCurveTo(60, 20, 20, 8); g.quadraticCurveTo(0, 16, -20, 8); g.quadraticCurveTo(-60, 20, -92, -4);
-  g.fillStyle = lin(0, -40, 0, 20, [[0, '#33373E'], [1, MASK]]); g.fill();
-  const worry = o.worry || 0, eyes = o.eyes || 'open', brow = o.brow || 0;     // brow > 0 : sourcils froncés (agacement)
-  for (const sd of [-1, 1]) { g.save(); g.translate(sd * 40, -40 + (eyes === 'squeeze' ? 6 : 0) + 6 * brow); g.rotate(sd * (-0.15 + 0.45 * worry - 0.55 * brow + (eyes === 'squeeze' ? 0.35 : 0))); g.fillStyle = FUR_L; g.beginPath(); g.ellipse(0, 0, 26, 7, 0, 0, TAU); g.fill(); g.restore(); }
-  g.fillStyle = rad(0, 30, 4, 60, [[0, '#FAF9F6'], [1, '#DCDAD5']]); g.beginPath(); g.ellipse(0, 34, 46, 34, 0, 0, TAU); g.fill();
-  if (eyes === 'open') for (const sd of [-1, 1]) {
-    const eo = (o.eyeO || 1) * (1 - 0.35 * brow);
-    g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(sd * 38, -6, 15 * (o.eyeW || 1), 15 * eo * (o.eyeW || 1), 0, 0, TAU); g.fill();
-    g.fillStyle = '#1A1C20'; g.beginPath(); g.arc(sd * 38 + (o.lookX || 0), -6 + (o.lookY || 0), 9 * (o.pupil || 1), 0, TAU); g.fill();
-    g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(sd * 38 + (o.lookX || 0) + 3, -10 + (o.lookY || 0), 3.2, 0, TAU); g.fill();
-    if (brow > 0.05) { g.fillStyle = MASK; g.beginPath(); g.ellipse(sd * 38, -6 - 15 * eo - 2, 18, 9 * brow, sd * -0.35, 0, TAU); g.fill(); }   // paupière qui tombe
-  } else {
-    g.strokeStyle = '#F4F2EE'; g.lineWidth = 5; g.lineCap = 'round';
-    for (const sd of [-1, 1]) { g.beginPath();
-      if (eyes === 'squeeze') { g.moveTo(sd * 50, -14); g.lineTo(sd * 32, -6); g.lineTo(sd * 50, 2); }
-      else { g.moveTo(sd * 52, -4); g.quadraticCurveTo(sd * 38, -18, sd * 24, -4); }
-      g.stroke(); }
-  }
-  g.fillStyle = lin(0, 12, 0, 34, [[0, '#3A3D44'], [1, '#121316']]); g.beginPath(); g.ellipse(0, 22, 15, 11, 0, 0, TAU); g.fill();
-  g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.ellipse(-4, 18, 5, 3, 0, 0, TAU); g.fill();
-  g.strokeStyle = '#2A2C31'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath();
-  const m = o.mouth || 'smile';
-  if (m === 'smile') { g.moveTo(0, 33); g.lineTo(0, 40); g.moveTo(-22, 40); g.quadraticCurveTo(-10, 54, 0, 42); g.quadraticCurveTo(10, 54, 22, 40); g.stroke(); }
-  else if (m === 'flat') { g.moveTo(0, 33); g.lineTo(0, 42); g.moveTo(-16, 48); g.quadraticCurveTo(0, 44, 16, 48); g.stroke(); }
-  else if (m === 'grit') { g.moveTo(0, 33); g.lineTo(0, 40); g.stroke(); rr(-20, 42, 40, 14, 5, '#F6F4EF'); g.strokeStyle = '#2A2C31'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(-20, 42, 40, 14, 5); g.moveTo(-20, 49); g.lineTo(20, 49); for (const x of [-10, 0, 10]) { g.moveTo(x, 42); g.lineTo(x, 56); } g.stroke(); }
-  else if (m === 'puff') { g.moveTo(0, 33); g.lineTo(0, 40); g.stroke(); g.fillStyle = '#3A2226'; g.beginPath(); g.ellipse(0, 50, 6, 5, 0, 0, TAU); g.fill(); }
-  else { g.moveTo(0, 33); g.lineTo(0, 40); g.ellipse(0, 52, 9 * (o.mouthO || 1), 11 * (o.mouthO || 1), 0, 0, TAU); g.stroke(); g.fillStyle = '#3A2226'; g.fill(); }
-  g.restore();
-}
-
-// =====================================================================================================
-// GROS PLAN : le montant de porte, la boucle de renvoi et la fente d'où sort la sangle (vu de l'intérieur)
-// =====================================================================================================
-function pillar(t, o) {
-  const z = o.zoom || 1, fx = o.fx || 540, fy = o.fy || 960, sh = o.shake || 0;
-  g.save(); g.translate(540 + sh * 6, 960 + sh * 3); g.scale(z, z); g.translate(-fx, -fy);
-  // à gauche la vitre de la portière (dehors : le matin, l'étang flou), à droite l'habitacle arrière dans l'ombre
-  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#E8D9BC'], [0.45, '#BFD3C8'], [1, '#7E9E7A']]); g.fillRect(-400, -400, 760, 2700);
-  g.fillStyle = 'rgba(255,240,210,0.5)'; for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(80 + 60 * rnd(i), 500 + 260 * i, 160, 70, 0, 0, TAU); g.fill(); }
-  g.fillStyle = lin(720, 0, 1480, 0, [[0, '#2D333B'], [1, '#161A1F']]); g.fillRect(720, -400, 760, 2700);
-  // le montant (plastique beige-gris, moulé), ombre portée vers la droite
+const CUT = 1150;   // sous cette hauteur, l'habillage se découpe (coupe) quand la caméra descend
+function pillarCover(t, a) {   // l'habillage plastique du montant ; a = opacité de la partie basse (la partie haute reste toujours couverte)
+  for (const [y0, y1, al] of [[-1400, CUT, 1], [CUT, 3500, a]]) { if (al < 0.01) continue; g.save(); g.beginPath(); g.rect(-1200, y0, 1400, y1 - y0); g.clip(); g.globalAlpha = al;
   shadow(40, 'rgba(0,0,0,0.5)', 14, 0);
-  g.beginPath(); g.moveTo(340, -400); g.lineTo(760, -400); g.quadraticCurveTo(790, 900, 770, 2300); g.lineTo(330, 2300); g.quadraticCurveTo(310, 900, 340, -400); g.closePath();
-  g.fillStyle = lin(330, 0, 780, 0, [[0, '#A9A397'], [0.25, '#CFC9BC'], [0.7, '#C2BCAF'], [1, '#8F897E']]); g.fill(); noShadow();
-  for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${rnd(i) > 0.5 ? '255,255,255' : '0,0,0'},${0.03 + 0.03 * rnd(i * 3)})`; g.fillRect(340 + 420 * rnd(i * 7), -300 + 2500 * rnd(i * 11), 2, 2); }   // grain du plastique
-  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(352, -400); g.quadraticCurveTo(332, 900, 344, 2300); g.stroke();
-  // fente basse d'où sort la sangle (elle descend dans le montant, vers l'enrouleur)
-  rr(470, 1300, 140, 34, 14, '#2A2E34'); rr(476, 1306, 128, 22, 10, '#0B0D10');
-  // la sangle verticale, de la fente à la boucle de renvoi
-  const slide = o.slide || 0;
-  g.fillStyle = lin(480, 0, 600, 0, [[0, '#2F343B'], [0.5, '#4D545E'], [1, '#2F343B']]); g.fillRect(483, 640, 114, 680);
-  g.save(); g.beginPath(); g.rect(483, 640, 114, 680); g.clip();
-  g.strokeStyle = 'rgba(20,22,26,0.7)'; g.lineWidth = 2; for (let y = -40; y < 760; y += 18) { const yy = 640 + ((y - slide) % 720 + 720) % 720; g.beginPath(); g.moveTo(490, yy); g.lineTo(590, yy + 6); g.stroke(); }   // trame tissée qui glisse
-  g.setLineDash([10, 10]); g.lineDashOffset = slide; g.strokeStyle = 'rgba(200,205,212,0.45)'; for (const x of [494, 586]) { g.beginPath(); g.moveTo(x, 640); g.lineTo(x, 1320); g.stroke(); } g.setLineDash([]);
-  g.restore();
-  // la boucle de renvoi (D-ring) : pièce moulée, vis cachée sous un cache
-  shadow(24, 'rgba(0,0,0,0.5)', 8, 10);
-  rr(430, 520, 220, 170, 46, lin(0, 520, 0, 690, [[0, '#59606B'], [1, '#2D3239']])); noShadow();
-  rr(470, 600, 140, 30, 14, '#0E1013');
-  g.fillStyle = lin(0, 540, 0, 590, [[0, '#7A828E'], [1, '#4A515B']]); g.beginPath(); g.arc(540, 566, 26, 0, TAU); g.fill();
-  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(540, 566, 26, Math.PI * 1.1, Math.PI * 1.7); g.stroke();
-  // la sangle repart de la boucle vers le conducteur (en bas à gauche, hors champ), tenue par sa patte
-  const P = o.pull || [260, 900];
-  g.lineCap = 'butt'; shadow(14, 'rgba(0,0,0,0.45)', -6, 10);
-  g.strokeStyle = '#3B4048'; g.lineWidth = 112; g.beginPath(); g.moveTo(540, 615); g.quadraticCurveTo(470, 640, P[0], P[1]); g.lineTo(P[0] - 300, P[1] + 600); g.stroke(); noShadow();
-  g.strokeStyle = '#4D545E'; g.lineWidth = 96; g.beginPath(); g.moveTo(540, 615); g.quadraticCurveTo(470, 640, P[0], P[1]); g.lineTo(P[0] - 300, P[1] + 600); g.stroke();
-  g.setLineDash([10, 10]); g.lineDashOffset = -slide; g.strokeStyle = 'rgba(200,205,212,0.45)'; g.lineWidth = 2;
-  for (const off of [-42, 42]) { g.save(); g.translate(off * 0.8, off * 0.45); g.beginPath(); g.moveTo(540, 615); g.quadraticCurveTo(470, 640, P[0], P[1]); g.lineTo(P[0] - 300, P[1] + 600); g.stroke(); g.restore(); }
-  g.setLineDash([]);
-  if (o.taut) { g.strokeStyle = `rgba(255,214,170,${0.5 * o.taut})`; g.lineWidth = 5; g.beginPath(); g.moveTo(560, 600); g.quadraticCurveTo(500, 600, P[0] + 40, P[1] - 30); g.stroke(); }
-  // la main du raton qui serre la sangle (grande, sombre, doigts autour)
-  if (o.hand) { const [x, y] = P;
-    g.fillStyle = lin(x - 300, y + 400, x, y, [[0, '#5E636B'], [1, FUR_D]]); g.beginPath(); g.moveTo(x - 470, y + 900); g.lineTo(x - 80, y + 40); g.lineTo(x + 40, y + 110); g.lineTo(x - 300, y + 960); g.fill();   // avant-bras
-    g.fillStyle = '#34383F'; g.beginPath(); g.ellipse(x - 10, y + 20, 92, 76, -0.6, 0, TAU); g.fill();
-    for (let i = 0; i < 4; i++) { g.save(); g.translate(x - 50 + i * 34, y - 40 + i * 18); g.rotate(-0.6); rr(-17, -44, 34, 64, 17, i % 2 ? '#30343A' : '#3A3E45'); g.restore(); }
-    g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.ellipse(x - 30, y - 10, 40, 20, -0.6, 0, TAU); g.fill(); }
+  g.beginPath(); g.moveTo(PX0 + 10, -1300); g.lineTo(PX1, -1300); g.lineTo(PX1, 1500); g.lineTo(PX1, 3400); g.lineTo(PX0 - 560, 3400); g.lineTo(PX0 - 560, 1900); g.quadraticCurveTo(PX0 - 300, 1250, PX0, 1100); g.closePath();
+  g.fillStyle = lin(PX0, 0, PX1 + 40, 0, [[0, '#A9A397'], [0.25, '#CFC9BC'], [0.7, '#C2BCAF'], [1, '#8F897E']]); g.fill(); noShadow();
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(PX0 + 22, -1300); g.lineTo(PX0 + 22, 1100); g.stroke();
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${rnd(i) > 0.5 ? '255,255,255' : '0,0,0'},${0.03 + 0.03 * rnd(i * 3)})`; g.fillRect(PX0 + 320 * rnd(i * 7), -1300 + 2400 * rnd(i * 11), 2, 2); }
+  g.restore(); }
+  // bord de la découpe : tôle coupée, liseré clair
+  if (a < 0.99) { g.save(); g.globalAlpha = 1 - a; g.strokeStyle = 'rgba(244,241,234,0.5)'; g.lineWidth = 6; g.beginPath(); g.moveTo(PX0 - 40, CUT + 30); g.lineTo(PX0 + 120, CUT - 25); g.lineTo(PX0 + 220, CUT + 20); g.lineTo(PX1, CUT - 10); g.stroke(); g.restore(); }
+}
+function dring(t) {
+  g.save(); g.translate(DR[0], DR[1]);
+  shadow(24, 'rgba(0,0,0,0.5)', 8, 10); rr(-110, -95, 220, 170, 46, lin(0, -95, 0, 75, [[0, '#59606B'], [1, '#2D3239']])); noShadow();
+  rr(-70, 0, 140, 30, 14, '#0E1013');
+  g.fillStyle = lin(0, -50, 0, 0, [[0, '#7A828E'], [1, '#4A515B']]); g.beginPath(); g.arc(0, -36, 26, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(0, -36, 26, Math.PI * 1.1, Math.PI * 1.7); g.stroke();
   g.restore();
 }
-
-// =====================================================================================================
-// EN COUPE : l'enrouleur, au pied du montant. Bobine de sangle, roue dentée (tourne avec la bobine), couronne fixe à
-// dents intérieures (le châssis), linguet à masselotte posé sur la roue (capteur « sangle tirée vite »), bille d'acier
-// dans sa coupelle sous la roue (capteur « freinage brutal ») et son levier qui vient mordre les dents extérieures.
-// Sources : brevet US 5 014 926 (flyweight qui prend du retard, linguet qui sort ; bille qui roule, levier qui monte).
-// =====================================================================================================
-const RC = [540, 1000];
-function retractor(t, o) {
-  const z = o.zoom || 1, cx = o.camX || 540, cy = o.camY || 1000, phi = o.phi || 0, pe = o.pawl || 0, be = o.ball || 0;
-  g.save(); g.translate(540 + (o.shake || 0) * 5, 960); g.scale(z, z); g.translate(-cx, -cy);
-  // intérieur du montant : tôle sombre, coupe hachurée
-  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#121A23'], [0.5, '#1A2430'], [1, '#0E141B']]); g.fillRect(-500, -500, 2080, 2920);
-  g.strokeStyle = 'rgba(255,255,255,0.025)'; g.lineWidth = 3; for (let i = -40; i < 60; i++) { g.beginPath(); g.moveTo(i * 60, -500); g.lineTo(i * 60 + 1400, 2400); g.stroke(); }
-  // la sangle monte de la bobine vers la boucle de renvoi (en haut, hors champ)
-  const R1 = 300 - 18 * (o.out || 0);                                         // la bobine maigrit quand la sangle sort
-  g.fillStyle = lin(RC[0] + R1 - 60, 0, RC[0] + R1 + 60, 0, [[0, '#2F343B'], [0.5, '#555D68'], [1, '#2F343B']]); g.fillRect(RC[0] + R1 - 58, -600, 116, 1600 - 600 + 0);
-  g.save(); g.beginPath(); g.rect(RC[0] + R1 - 58, -600, 116, 1600); g.clip();
-  g.strokeStyle = 'rgba(20,22,26,0.65)'; g.lineWidth = 2; const sl = phi * R1; for (let y = -620; y < 1010; y += 18) { const yy = y - (sl % 18); g.beginPath(); g.moveTo(RC[0] + R1 - 54, yy); g.lineTo(RC[0] + R1 + 54, yy + 6); g.stroke(); }
+function webbingPath(pts) { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); }
+function strap(pts, slide, w, taut, speedCol) {   // une longueur de sangle : tissage qui glisse (slide, px), liseré si tendue
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'butt';
+  shadow(14, 'rgba(0,0,0,0.45)', -6, 10); g.strokeStyle = '#3B4048'; g.lineWidth = w; webbingPath(pts); g.stroke(); noShadow();
+  g.strokeStyle = '#4D545E'; g.lineWidth = w * 0.86; webbingPath(pts); g.stroke();
+  g.setLineDash([10, 10]); g.lineDashOffset = -slide; g.strokeStyle = 'rgba(200,205,212,0.45)'; g.lineWidth = 2;
+  const [ax, ay] = pts[0], [bx, by] = pts[pts.length - 1], L = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / L * w * 0.36, ny = (bx - ax) / L * w * 0.36;
+  for (const s of [-1, 1]) { g.save(); g.translate(nx * s, ny * s); webbingPath(pts); g.stroke(); g.restore(); }
+  g.setLineDash([16, 12]); g.lineDashOffset = -slide * 1.0; g.strokeStyle = 'rgba(20,22,26,0.55)'; g.lineWidth = w * 0.5; g.globalAlpha = 0.35; webbingPath(pts); g.stroke(); g.globalAlpha = 1; g.setLineDash([]);
+  if (taut > 0.01) { g.strokeStyle = `rgba(255,214,170,${0.55 * taut})`; g.lineWidth = 5; g.save(); g.translate(nx * 0.9, ny * 0.9); webbingPath(pts); g.stroke(); g.restore(); }
   g.restore();
-  // flèches de traction sur la sangle (vitesse de la sangle)
-  if (o.arrows > 0.01) { const sp = o.speed || 1; g.save(); g.globalAlpha = o.arrows; g.strokeStyle = sp > 1.5 ? ORANGE : '#E8F2FF'; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round';
-    for (let i = 0; i < 3; i++) { const y = 560 - ((t * 260 * sp + i * 150) % 450); const x = RC[0] + R1; g.beginPath(); g.moveTo(x - 30, y + 26); g.lineTo(x, y); g.lineTo(x + 30, y + 26); g.stroke(); } g.restore(); }
-  // bobine (sangle enroulée, spirale)
-  g.save(); g.translate(RC[0], RC[1]);
+}
+function topBelt(t) {   // la sangle de la boucle de renvoi vers la patte, puis vers la boucle (hors champ)
+  const u = pawU(t), P = pawAt(u), end = pawAt(1.15), sl = slideTop(t);
+  const taut = Math.max(lockedAt(t) * ss(T.lock1 - 0.1, T.lock1 + 0.2, t) * 0, ss(T.stop1, T.stop1 + 0.15, t) * (1 - ss(T.release, T.release + 0.6, t)) + ss(T.rise1 - 0.4, T.rise1, t) * (1 - ss(T.back0, T.back0 + 0.5, t)) + 0.5 * (Math.abs(jolt(t, T.tug1, 1, 30, 7)) + Math.abs(jolt(t, T.tug2, 1, 30, 7))));
+  const j = jolt(t, T.stop1, 14, 34, 8) + jolt(t, T.release, 6, 26, 6);
+  const q = [DR[0] + 10, DR[1] + 20], mid = [(q[0] + P[0]) / 2 + j * 0.6, (q[1] + P[1]) / 2 - j];
+  strap([q, mid, P], sl, 110, taut, null);
+  strap([P, end], sl, 110, taut * 0.6, null);
+  // la patte serre la sangle, l'avant-bras vient du bas à droite
+  const arm = [P[0] + 520, P[1] + 760];
+  const hold = 1 - ss(T.done, T.done + 0.5, t);   // à la fin la patte s'en va
+  if (hold > 0.01) { g.save(); g.translate((1 - hold) * 400, (1 - hold) * 600);
+    g.strokeStyle = '#3E5A73'; g.lineWidth = 170; g.lineCap = 'round'; g.beginPath(); g.moveTo(arm[0], arm[1]); g.quadraticCurveTo((arm[0] + P[0]) / 2 + 60, (arm[1] + P[1]) / 2 + 90, P[0] + 40, P[1] + 60); g.stroke();   // manche du sweat
+    g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 30; g.beginPath(); g.moveTo(arm[0] - 30, arm[1] - 50); g.quadraticCurveTo((arm[0] + P[0]) / 2 + 20, (arm[1] + P[1]) / 2 + 30, P[0] + 30, P[1] + 10); g.stroke();
+    g.strokeStyle = '#2E465C'; g.lineWidth = 190; g.beginPath(); g.moveTo(P[0] + 150, P[1] + 215); g.lineTo(P[0] + 190, P[1] + 275); g.stroke();                                                                           // poignet du sweat
+    g.strokeStyle = FUR_D; g.lineWidth = 120; g.beginPath(); g.moveTo(P[0] + 150, P[1] + 215); g.lineTo(P[0] + 50, P[1] + 70); g.stroke();                                                                                  // le poignet du raton
+    handPaw(P[0], P[1], 3.4); g.restore(); }
+}
+// ------------------------------------------------------------------ dessin : l'enrouleur en coupe (bas)
+function housingInterior(a) {   // intérieur du montant (tôle sombre) sous l'habillage, révélé par la coupe
+  if (a < 0.01) return; g.save(); g.globalAlpha = a;
+  g.beginPath(); g.moveTo(PX0 + 10, CUT); g.lineTo(PX1, CUT); g.lineTo(PX1, 3400); g.lineTo(PX0 - 560, 3400); g.lineTo(PX0 - 560, 1900); g.quadraticCurveTo(PX0 - 300, 1250, PX0, CUT); g.closePath();
+  g.fillStyle = lin(0, CUT, 0, 3400, [[0, '#121A23'], [0.5, '#1A2430'], [1, '#0E141B']]); g.fill();
+  g.save(); g.clip(); g.strokeStyle = 'rgba(255,255,255,0.03)'; g.lineWidth = 3; for (let i = -30; i < 40; i++) { g.beginPath(); g.moveTo(PX0 - 600 + i * 60, CUT); g.lineTo(PX0 - 600 + i * 60 + 1400, 3500); g.stroke(); } g.restore();
+  g.restore();
+}
+function retractor(t, show) {   // show : alphas d'apparition des pièces (bobine, poids, couronne, linguet, bille, levier)
+  const phi = phiAt(t), lag = lagAt(t), pe = pawlAt(t), be = ballAt(t), le = leverAt(t), lk = lockedAt(t);
+  const jl = jolt(t, T.lock1, 1, 40, 8) + jolt(t, T.lock2, 1, 40, 8) + jolt(t, T.inch, 0.7, 40, 8);
+  // la sangle monte de la bobine vers la boucle de renvoi, dans le montant
+  const payout = phi * R1;
+  strap([[RC[0] + R1, RC[1] - 40], [RC[0] + R1, DR[1] + 80]], -(payout + slideTop(t) * 0), 116, lk * 0.9, null);
+  g.save(); g.translate(RC[0] + jl * 4, RC[1] + jl * 3);
+  // bobine : sangle enroulée
+  g.save(); g.globalAlpha = show.spool;
   shadow(40, 'rgba(0,0,0,0.6)', 0, 16); g.fillStyle = '#3A4049'; g.beginPath(); g.arc(0, 0, R1, 0, TAU); g.fill(); noShadow();
-  for (let r = 160; r < R1; r += 13) { g.strokeStyle = r % 26 < 13 ? 'rgba(20,23,28,0.85)' : 'rgba(110,118,130,0.5)'; g.lineWidth = 2.5; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); }
+  g.save(); g.rotate(phi); for (let r = 150; r < R1; r += 13) { g.strokeStyle = r % 26 < 13 ? 'rgba(20,23,28,0.85)' : 'rgba(110,118,130,0.5)'; g.lineWidth = 2.5; g.beginPath(); g.arc(0, 0, r, 0.1 * r, 0.1 * r + TAU * 0.985); g.stroke(); } g.restore();
   g.fillStyle = rad(-80, -90, 20, R1, [[0, 'rgba(255,230,190,0.18)'], [1, 'rgba(0,0,0,0)']]); g.beginPath(); g.arc(0, 0, R1, 0, TAU); g.fill();
-  // couronne fixe (châssis) : anneau d'acier à dents intérieures, ouvert en bas pour le levier de la bille
+  g.restore();
+  // couronne fixe (châssis) à dents intérieures, ouverte en bas pour le levier de la bille ; sombre tant qu'elle n'est pas nommée
   const NIn = 22, Rt = 200, Rb = 222, Ro = 262;
+  g.save(); g.globalAlpha = show.spool * lerp(0.22, 1, show.ring);
   g.fillStyle = lin(0, -Ro, 0, Ro, [[0, '#9AA4AF'], [0.5, '#6C7682'], [1, '#4A535D']]);
   g.beginPath(); g.arc(0, 0, Ro, Math.PI * 0.62, Math.PI * 2.38);
-  for (let i = NIn; i >= 0; i--) { const a0 = Math.PI * 0.62 + (Math.PI * 1.76) * i / NIn; const a1 = a0 - (Math.PI * 1.76) / NIn * 0.5;
-    g.lineTo(Math.cos(a0) * Rb, Math.sin(a0) * Rb); if (i > 0) { g.lineTo(Math.cos(a1) * Rt, Math.sin(a1) * Rt); } }
+  for (let i = NIn; i >= 0; i--) { const a0 = Math.PI * 0.62 + (Math.PI * 1.76) * i / NIn; const a1 = a0 - (Math.PI * 1.76) / NIn * 0.5; g.lineTo(Math.cos(a0) * Rb, Math.sin(a0) * Rb); if (i > 0) g.lineTo(Math.cos(a1) * Rt, Math.sin(a1) * Rt); }
   g.closePath(); shadow(16, 'rgba(0,0,0,0.55)', 0, 6); g.fill(); noShadow();
-  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, Ro - 2, Math.PI * 1.05, Math.PI * 1.6); g.stroke();
-  for (const a of [Math.PI * 0.85, Math.PI * 1.5, Math.PI * 2.15]) { g.fillStyle = '#2E353D'; g.beginPath(); g.arc(Math.cos(a) * 243, Math.sin(a) * 243, 9, 0, TAU); g.fill(); }   // rivets
-  // roue dentée (tourne avec la bobine), dents extérieures
-  g.save(); g.rotate(phi);
+  if (show.ring > 0.01) { g.strokeStyle = `rgba(255,140,60,${0.9 * show.ring * (0.5 + 0.5 * lk)})`; g.lineWidth = 6 + 6 * lk * (0.8 + 0.2 * Math.sin(t * 9)); g.beginPath(); g.arc(0, 0, Rt + 4, Math.PI * 0.62, Math.PI * 2.38); g.stroke(); }   // les dents s'allument quand on les nomme / quand ça mord
+  for (const a of [Math.PI * 0.85, Math.PI * 1.5, Math.PI * 2.15]) { g.fillStyle = '#2E353D'; g.beginPath(); g.arc(Math.cos(a) * 243, Math.sin(a) * 243, 9, 0, TAU); g.fill(); }
+  g.restore();
+  // roue dentée (tourne avec la bobine) : dents extérieures (pour le levier de la bille), linguet porté par la roue
+  g.save(); g.globalAlpha = show.spool; g.rotate(phi);
   const NE = 18, Re = 168, Rr = 150;
   g.beginPath(); for (let i = 0; i < NE; i++) { const a = i / NE * TAU, d = TAU / NE; g.lineTo(Math.cos(a) * Rr, Math.sin(a) * Rr); g.lineTo(Math.cos(a + d * 0.15) * Re, Math.sin(a + d * 0.15) * Re); g.lineTo(Math.cos(a + d * 0.55) * Re, Math.sin(a + d * 0.55) * Re); g.lineTo(Math.cos(a + d * 0.6) * Rr, Math.sin(a + d * 0.6) * Rr); }
   g.closePath(); g.fillStyle = lin(-Re, -Re, Re, Re, [[0, '#D5DCE3'], [0.5, '#9AA4AF'], [1, '#6A747F']]); shadow(14, 'rgba(0,0,0,0.5)', 0, 6); g.fill(); noShadow();
   g.fillStyle = lin(0, -130, 0, 130, [[0, '#7D8792'], [1, '#56606B']]); g.beginPath(); g.arc(0, 0, 128, 0, TAU); g.fill();
   g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 128, Math.PI * 1.1, Math.PI * 1.6); g.stroke();
-  // masselotte (disque lourd) et linguet : au repos le linguet est couché sur la roue ; quand la sangle part trop vite, la
-  // masselotte prend du retard et pousse le linguet vers l'extérieur, dans une dent de la couronne fixe
-  g.fillStyle = '#3A424C'; g.beginPath(); g.arc(0, 0, 70, 0, TAU); g.fill();
-  g.fillStyle = '#4C5560'; g.beginPath(); g.arc(-18, -18, 36, 0, TAU); g.fill();
-  g.fillStyle = '#2B3138'; g.beginPath(); g.arc(0, 0, 18, 0, TAU); g.fill();
-  const pv = [70, -96];                                                       // pivot du linguet
-  const ang = lerp(0.0, -0.62, pe);                                           // le linguet pivote, sa pointe sort
-  g.save(); g.translate(pv[0], pv[1]); g.rotate(ang);
-  g.beginPath(); g.moveTo(-14, -12); g.lineTo(86, -20); g.lineTo(104, -6); g.lineTo(86, 12); g.lineTo(-14, 14); g.closePath();
-  g.fillStyle = o.active === 'pawl' ? lin(0, -20, 0, 14, [[0, '#FFA266'], [1, '#D9530E']]) : lin(0, -20, 0, 14, [[0, '#B9C1CA'], [1, '#6E7883']]);
-  if (pe > 0.5) shadow(18 * pe, 'rgba(255,120,40,0.9)'); g.fill(); noShadow();
-  g.fillStyle = '#2B3138'; g.beginPath(); g.arc(0, 0, 9, 0, TAU); g.fill();
+  for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.fillStyle = '#2E353D'; g.beginPath(); g.arc(Math.cos(a) * 108, Math.sin(a) * 108, 7, 0, TAU); g.fill(); }   // rivets : on voit la roue tourner
+  // le poids : secteur lourd monté libre sur l'axe, en retard de « lag » sur la roue ; sa bosse pousse la queue du linguet
+  g.save(); g.rotate(-lag); g.globalAlpha = show.weight;
+  const wcol = show.weightHi > 0.01 ? lin(-90, -90, 90, 90, [[0, '#FFB27A'], [1, '#D9530E']]) : lin(-90, -90, 90, 90, [[0, '#5C6670'], [1, '#2E353D']]);
+  g.beginPath(); g.arc(0, 0, 92, -2.35, 0.55); g.lineTo(Math.cos(0.55) * 46, Math.sin(0.55) * 46); g.arc(0, 0, 46, 0.55, -2.35, true); g.closePath();
+  g.fillStyle = wcol; shadow(18, show.weightHi > 0.01 ? 'rgba(255,120,40,0.8)' : 'rgba(0,0,0,0.5)', 0, 4); g.fill(); noShadow();
+  g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.arc(0, 0, 80, -2.2, -1.2); g.arc(0, 0, 60, -1.2, -2.2, true); g.fill();
+  g.fillStyle = '#2B3138'; g.beginPath(); g.arc(0, 0, 22, 0, TAU); g.fill();
+  g.fillStyle = show.weightHi > 0.01 ? '#FFD2B0' : '#7D8792'; g.beginPath(); g.arc(Math.cos(0.3) * 92, Math.sin(0.3) * 92, 16, 0, TAU); g.fill();   // la bosse qui pousse le linguet
   g.restore();
-  g.restore();                                                                 // fin rotation phi
-  // capteur de freinage : coupelle, bille d'acier, levier (pivot fixe) qui vient sous la roue par l'ouverture de la couronne
-  const cupY = 360, ballX = lerp(0, 34, be), ballY = cupY - 30 - 16 * Math.sin(Math.PI * 0.5 * be);
-  g.fillStyle = lin(-80, cupY - 40, 80, cupY + 30, [[0, '#7D8792'], [1, '#3E464F']]);
-  g.beginPath(); g.moveTo(-82, cupY - 46); g.quadraticCurveTo(0, cupY + 40, 82, cupY - 46); g.lineTo(96, cupY - 40); g.quadraticCurveTo(0, cupY + 64, -96, cupY - 40); g.closePath(); g.fill();
-  rr(-110, cupY + 18, 220, 26, 8, '#2E353D');
-  g.fillStyle = rad(ballX - 10, ballY - 12, 3, 34, [[0, '#FFFFFF'], [0.25, '#D9DFE5'], [0.7, '#8E98A3'], [1, '#4E5761']]); shadow(10, 'rgba(0,0,0,0.5)', 0, 5); g.beginPath(); g.arc(ballX, ballY, 32, 0, TAU); g.fill(); noShadow();
-  const lev = lerp(0, -0.30, be);                                             // le levier se soulève quand la bille roule
-  g.save(); g.translate(-120, cupY - 70); g.rotate(lev);
-  g.beginPath(); g.moveTo(0, -10); g.lineTo(150, -16); g.quadraticCurveTo(168, -40, 160, -150); g.lineTo(140, -150); g.quadraticCurveTo(146, -50, 130, -30); g.lineTo(0, 12); g.closePath();
-  g.fillStyle = o.active === 'ball' ? lin(0, -150, 0, 10, [[0, '#FFA266'], [1, '#D9530E']]) : lin(0, -150, 0, 10, [[0, '#B9C1CA'], [1, '#6E7883']]);
-  if (be > 0.5) shadow(18 * be, 'rgba(255,120,40,0.9)'); g.fill(); noShadow();
-  g.fillStyle = '#2B3138'; g.beginPath(); g.arc(0, 0, 11, 0, TAU); g.fill();
-  g.restore();
-  g.restore();                                                                 // fin translate RC
-  // boîtier de l'enrouleur (tôle pliée, vis) autour de tout
-  g.strokeStyle = '#38424D'; g.lineWidth = 26; g.beginPath(); g.roundRect(RC[0] - 380, RC[1] - 360, 760, 830, 40); g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 3; g.beginPath(); g.roundRect(RC[0] - 392, RC[1] - 372, 784, 854, 46); g.stroke();
-  for (const [x, y] of [[-350, -330], [350, -330], [-350, 440], [350, 440]]) { g.fillStyle = '#4A5560'; g.beginPath(); g.arc(RC[0] + x, RC[1] + y, 14, 0, TAU); g.fill(); g.fillStyle = '#222A32'; g.fillRect(RC[0] + x - 9, RC[1] + y - 2, 18, 4); }
+  // fantôme : où le poids « devrait » être (suit la roue), pour lire le retard
+  if (show.ghost > 0.01) { g.save(); g.globalAlpha = show.ghost * show.weight; g.setLineDash([12, 9]); g.strokeStyle = '#FFD2B0'; g.lineWidth = 9;
+    g.beginPath(); g.arc(0, 0, 92, -2.35, 0.55); g.lineTo(Math.cos(0.55) * 46, Math.sin(0.55) * 46); g.arc(0, 0, 46, 0.55, -2.35, true); g.closePath(); g.stroke(); g.setLineDash([]);
+    g.fillStyle = 'rgba(255,107,26,0.55)'; g.beginPath(); g.arc(0, 0, 112, 0.55 - lag, 0.55); g.arc(0, 0, 40, 0.55, 0.55 - lag, true); g.closePath(); g.fill();   // l'écart = le retard
+    g.restore(); }
+  // linguet : pivot sur la roue ; sa pointe sort radialement vers la couronne quand le poids prend du retard
+  g.save(); g.globalAlpha = show.spool * lerp(0.35, 1, show.pawl); g.translate(Math.cos(-1.0) * 118, Math.sin(-1.0) * 118); g.rotate(-1.0 + Math.PI / 2 - 0.55 * pe);
+  g.beginPath(); g.moveTo(-14, -14); g.lineTo(80, -22); g.lineTo(100, -4); g.lineTo(80, 14); g.lineTo(-14, 16); g.lineTo(-44, 10); g.lineTo(-44, -8); g.closePath();
+  g.fillStyle = show.pawl > 0.01 ? lin(0, -20, 0, 14, [[0, '#FFA266'], [1, '#D9530E']]) : lin(0, -20, 0, 14, [[0, '#B9C1CA'], [1, '#6E7883']]);
+  if (pe > 0.3) shadow(18 * pe, 'rgba(255,120,40,0.9)'); g.fill(); noShadow(); g.fillStyle = '#2B3138'; g.beginPath(); g.arc(0, 0, 9, 0, TAU); g.fill(); g.restore();
+  g.restore();   // fin rotation phi
+  // capteur du véhicule : coupelle, bille d'acier, levier qui vient sous la roue par l'ouverture de la couronne
+  if (show.cup > 0.01) { g.save(); g.globalAlpha = show.cup; const cupY = 400, ballX = lerp(0, -44, be) + 7 * jolt(t, T.ball0 + 0.25, 1, 22, 4), ballY = cupY - 30 - 22 * Math.sin(Math.PI * 0.5 * be);
+    g.fillStyle = lin(-80, cupY - 40, 80, cupY + 30, [[0, '#7D8792'], [1, '#3E464F']]);
+    g.beginPath(); g.moveTo(-82, cupY - 46); g.quadraticCurveTo(0, cupY + 40, 82, cupY - 46); g.lineTo(96, cupY - 40); g.quadraticCurveTo(0, cupY + 64, -96, cupY - 40); g.closePath(); g.fill();
+    rr(-110, cupY + 18, 220, 26, 8, '#2E353D');
+    g.save(); g.globalAlpha = show.ball; g.fillStyle = rad(ballX - 10, ballY - 12, 3, 34, [[0, '#FFFFFF'], [0.25, '#D9DFE5'], [0.7, '#8E98A3'], [1, '#4E5761']]); shadow(10, 'rgba(0,0,0,0.5)', 0, 5); g.beginPath(); g.arc(ballX, ballY, 32, 0, TAU); g.fill(); noShadow();
+    if (show.ballHi > 0.01) { g.strokeStyle = `rgba(255,107,26,${show.ballHi})`; g.lineWidth = 5; g.beginPath(); g.arc(ballX, ballY, 40, 0, TAU); g.stroke(); } g.restore();
+    // levier : pivot à droite de la coupelle, la bille qui roule vers l'avant (gauche) soulève son bras, sa pointe monte dans les dents extérieures de la roue
+    g.save(); g.translate(150, cupY - 62); g.rotate(0.26 * le);
+    g.beginPath(); g.moveTo(0, -12); g.lineTo(-120, -14); g.lineTo(-150, -150); g.lineTo(-196, -150); g.lineTo(-210, -14); g.lineTo(-250, -8); g.lineTo(-250, 12); g.lineTo(0, 14); g.closePath();   // bras + dent qui monte vers la roue
+    g.fillStyle = show.leverHi > 0.01 ? lin(0, -150, 0, 14, [[0, '#FFA266'], [1, '#D9530E']]) : lin(0, -150, 0, 14, [[0, '#B9C1CA'], [1, '#6E7883']]);
+    if (le > 0.5) shadow(18 * le, 'rgba(255,120,40,0.9)'); g.fill(); noShadow(); g.fillStyle = '#2B3138'; g.beginPath(); g.arc(0, 0, 11, 0, TAU); g.fill(); g.restore();
+    g.restore(); }
+  g.restore();   // fin translate RC
+  // boîtier (tôle pliée, vis)
+  g.save(); g.globalAlpha = show.spool;
+  g.strokeStyle = '#38424D'; g.lineWidth = 26; g.beginPath(); g.roundRect(RC[0] - 380, RC[1] - 370, 760, 870, 40); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 3; g.beginPath(); g.roundRect(RC[0] - 392, RC[1] - 382, 784, 894, 46); g.stroke();
+  for (const [x, y] of [[-350, -340], [350, -340], [-350, 470], [350, 470]]) { g.fillStyle = '#4A5560'; g.beginPath(); g.arc(RC[0] + x, RC[1] + y, 14, 0, TAU); g.fill(); g.fillStyle = '#222A32'; g.fillRect(RC[0] + x - 9, RC[1] + y - 2, 18, 4); }
   g.restore();
 }
-
-// =====================================================================================================
-// MONTAGE
-// =====================================================================================================
-function cam(z, cx, cy) { g.translate(540, 1000); g.scale(z, z); g.translate(-cx, -cy); }
-const PARK = { cx: 540, cy: 1180, s: 1.08 };
-function drawS(t) {
-  g.setTransform(1, 0, 0, 1, 0, 0); noShadow();
-  const S = SS;
-  if (t < S[1]) {                                       // P1 : garé au bord de l'étang ; il tire sa ceinture, elle se bloque, deux fois
-    const z = lerp(1.46, 1.58, ss(0, 3.4, t)) + 0.012 * jolt(t, 2.05, 1, 30, 7);
-    g.save(); cam(z, 540, 1000); scene(t); swimmingDucks(t);
-    // 1er coup 0,55-0,95 : la patte va chercher la sangle et tire ; blocage à 0,95. Lâche un peu, 2e coup plus fort 1,75-2,05, blocage sec.
-    const reach = ss(0.15, 0.55, t);
-    let px, py, mode = 'pull', taut = 0, brow = 0, eyes = 'open', mouth = 'flat', ears = 0.1, headDx = 0, headDy = 0, tilt = 0, lookX = 0, lookY = 0;
-    const startP = [262, -150];
-    if (t < 0.55) { px = lerp(160, startP[0], reach); py = lerp(-60, startP[1], reach); mode = t > 0.5 ? 'pull' : 'hang'; }
-    else if (t < 1.6) { const k = ss(0.55, 0.92, t); px = lerp(startP[0], 196, k); py = lerp(startP[1], -114, k); taut = ss(0.88, 0.95, t);
-      px += 6 * jolt(t, 0.93, 1, 40, 10); headDy = 8 * jolt(t, 0.93, 1, 30, 8); brow = ss(1.0, 1.3, t) * 0.6; lookX = 6 * ss(1.0, 1.3, t); }
-    else { const back = ss(1.6, 1.75, t), k = ss(1.75, 2.02, t); px = lerp(lerp(196, 226, back), 186, k); py = lerp(lerp(-114, -130, back), -110, k); taut = ss(1.98, 2.05, t);
-      px += 9 * jolt(t, 2.03, 1, 42, 9); headDy = 14 * jolt(t, 2.03, 1, 30, 7); tilt = -0.05 * jolt(t, 2.03, 1, 26, 6);
-      brow = 0.6 + 0.4 * ss(2.05, 2.3, t); mouth = t > 2.05 ? 'grit' : 'flat'; ears = 0.1 + 0.6 * ss(2.05, 2.3, t);
-      lookX = lerp(6, 14, ss(2.4, 2.7, t)); lookY = lerp(0, -8, ss(2.4, 2.7, t)); headDx = 6 * ss(2.4, 2.8, t); }     // il fusille du regard le montant d'où sort la sangle
-    car(t, { ...PARK, belt: mode === 'hang' ? { mode } : { mode, x: px, y: py, taut, slide: (py + 150) * 3 }, paw: t > 0.15 ? { x: px - 4, y: py - 2, from: [30, -40] } : null,
-      brow, eyes, mouth, ears, headDx, headDy, tilt, lookX, lookY });
-    g.restore();
-    const a = ss(0.05, 0.3, t) * (1 - ss(3.1, 3.38, t)); txt('Your seatbelt jams', 540, 250, 72, CREAM, a); txt('on purpose.', 540, 340, 72, ORANGE, a);
-  } else if (t < S[2]) {                                // P2 : gros plan sur le montant : il tire, la sangle glisse puis s'arrête net ; la caméra plonge dans la fente
-    const k = t - S[1];
-    const pullK = ss(0.15, 0.55, k), slide = 120 * pullK;
-    const P = [lerp(300, 236, pullK), lerp(860, 900, pullK)];
-    const push = ss(1.15, 2.0, k);
-    const z = lerp(1.0, 7.5, push * push), fx = lerp(540, 540, push), fy = lerp(960, 1317, ss(1.15, 1.6, k));
-    pillar(t, { zoom: z, fx, fy, slide, pull: [P[0] + 8 * jolt(t, S[1] + 0.55, 1, 44, 10), P[1]], hand: true, taut: ss(0.5, 0.58, k) * (1 - ss(1.1, 1.3, k)), shake: jolt(t, S[1] + 0.55, 1, 40, 8) });
-    g.fillStyle = `rgba(0,0,0,${0.85 * ss(1.75, 2.0, k)})`; g.fillRect(0, 0, 1080, 1920);
-  } else if (t < S[3]) {                                // P3 : dans le montant, l'enrouleur. Tirée vite : le linguet sort, mord la couronne, tout s'arrête. Rendue, puis tirée doucement : elle sort.
-    const k = t - S[2];
-    // phi : angle de la bobine. 0-0,6 arrivée (descente le long de la sangle) ; 0,9-1,35 tirée vite ; blocage à 1,35 ; 1,9-2,3 la sangle rentre un peu ; 2,5-4,4 tirée lentement.
-    const fast = ss(0.9, 1.35, k), back = ss(1.9, 2.3, k), slow = cl((k - 2.5) / 1.9);
-    const phi = 6.55 * fast * fast - 0.5 * back + 0.9 * slow;
-    const pawl = ss(1.15, 1.33, k) * (1 - ss(1.9, 2.15, k));
-    const z = curve([[0, 2.2], [0.75, 1.45], [4.6, 1.38]], k), camY = curve([[0, 120], [0.75, 1010], [4.6, 1030]], k), camX = curve([[0, RC[0] + 300], [0.75, 600], [4.6, 590]], k);
-    const sh = jolt(t, S[2] + 1.35, 1, 40, 9);
-    retractor(t, { zoom: z, camX, camY, phi: phi + 0.01 * sh, pawl, out: fast * 0.4 + slow * 0.6, arrows: Math.max(ss(0.85, 0.95, k) * (1 - ss(1.3, 1.4, k)), ss(2.5, 2.7, k) * (1 - ss(4.3, 4.6, k))), speed: k < 2 ? 3 : 0.5, shake: sh, active: 'pawl' });
-    g.fillStyle = `rgba(0,0,0,${0.85 * (1 - ss(0.0, 0.14, k))})`; g.fillRect(0, 0, 1080, 1920);
-    label('Inside the pillar', 260, ss(0.6, 0.9, k) * (1 - ss(4.2, 4.6, k)));
-  } else if (t < S[4]) {                                // P4 : dehors, plus près : il la laisse remonter, la tire doucement, elle passe sur son épaule ; il sourit, démarre
-    const k = t - S[3];
-    const z = lerp(2.05, 2.0, ss(0, 2.6, k));
-    g.save(); cam(z, 540, 980); scene(t); swimmingDucks(t);
-    const pullK = ss(0.2, 1.7, k);                       // tirage lent et régulier (la sangle suit sans à-coup)
-    let belt, pw = null;
-    if (k < 1.75) { const px = curve([[0, 262], [0.45, 200], [1, 40]], pullK), py = curve([[0, -150], [0.45, -114], [1, -94]], pullK); belt = { mode: 'pull', x: px, y: py, slide: pullK * 400 }; pw = { x: px - 4, y: py - 2, from: [px < 120 ? -20 : 30, -40] }; }
-    else belt = { mode: 'on' };
-    const happy = ss(1.9, 2.1, k);
-    car(t, { ...PARK, belt, paw: pw, eyes: happy > 0.5 ? 'closed' : 'open', mouth: k > 1.5 ? 'smile' : 'flat', ears: -0.1 * happy, brow: 0.3 * (1 - ss(0, 0.6, k)), lookX: lerp(8, -6, pullK) * (1 - happy), lookY: lerp(4, 10, pullK) * (1 - happy), headDy: -6 * happy * Math.sin(Math.PI * cl((k - 1.9) / 0.7)), noHands: k < 1.8 });
-    g.restore();
-  } else if (t < S[5]) {                                // P5 : il roule ; les canards traversent ; il freine fort : la voiture plonge, il part en avant, la ceinture le retient
-    const k = t - S[4];
-    const v = 1 - ss(1.75, 2.15, k);                     // vitesse : roule jusqu'à 1,75, freinage jusqu'à 2,15
-    const pos = k < 1.75 ? 0.82 * k / 1.75 : 0.82 + 0.18 * (1 - (1 - cl((k - 1.75) / 0.4)) ** 2);   // vitesse constante puis freinage
-    const cs = lerp(0.5, 0.92, pos), yb = VP[1] + (1467 - VP[1]) * cs / 0.92;                          // roues posées sur la route en perspective
-    const brake = ss(1.75, 1.95, k) * (1 - ss(2.3, 2.8, k)), rebound = jolt(t, S[4] + 2.0, 1, 18, 4);
-    g.save(); cam(lerp(1.18, 1.26, ss(0, 3.8, k)) + 0.01 * jolt(t, S[4] + 1.95, 1, 30, 7), 540, 1190); scene(t, 0);
-    const lurch = ss(1.8, 1.97, k) * (1 - ss(2.0, 2.6, k)) + 0.15 * rebound;
-    car(t, { cx: 540, cy: yb - 345 * cs, s: cs, bob: v, pitch: 26 * brake + 6 * rebound, belt: { mode: 'on', taut: ss(1.9, 2.0, k) * (1 - ss(2.6, 3.0, k)) }, headDy: 42 * lurch, headS: 1 + 0.08 * lurch, wheelDy: 0,
-      eyes: 'open', eyeW: 1 + 0.35 * ss(1.45, 1.6, k), pupil: 1 - 0.3 * ss(1.45, 1.6, k), mouth: k > 1.5 ? 'o' : 'smile', mouthO: 1.2, ears: k > 1.5 ? 0.7 : 0, lookY: k > 1.4 ? 10 : 0, lights: 0.0 });
-    // la cane sort des roseaux à gauche, les canetons suivent ; ils traversent devant la voiture
-    const ducks = [[0, false], [1, true], [2, true], [3, true]];
-    ducks.forEach(([i, baby]) => { const tk = k - 0.85 - i * 0.22; if (tk < 0) return; const x = -150 + 330 * tk, y = 1565 - 4 * i; duck(x, y, baby ? 1.8 : 2.3, tk * 13, baby); });
-    g.restore();
-  } else if (t < S[6]) {                                // P6 : dans l'enrouleur : la bille roule vers l'avant, soulève le levier, la roue est bloquée
-    const k = t - S[5];
-    const be = ss(0.25, 0.65, k), phi = 0.6 * ss(0, 0.62, k);
-    const sh = jolt(t, S[5] + 0.62, 1, 40, 9);
-    retractor(t, { zoom: lerp(1.75, 1.65, ss(0, 2.2, k)), camX: 540, camY: lerp(1250, 1235, ss(0, 2.2, k)), phi: 4.1 + phi, pawl: 0, ball: be, out: 1, arrows: 0, shake: sh, active: 'ball' });
-    label('Brake hard', 300, ss(0.1, 0.35, k) * (1 - ss(1.9, 2.2, k)));
-  } else {                                              // P7 : arrêté ; les canetons finissent de traverser ; il souffle, tapote sa ceinture ; carton au centre
-    const k = t - S[6];
-    const z = lerp(1.9, 1.62, ss(0.9, 1.8, k)) - 0.05 * ss(1.8, 5.4, k), cy = lerp(980, 820, ss(0.9, 1.8, k)) - 20 * ss(1.8, 5.4, k);   // la caméra continue de monter doucement (pas d'image figée sous le carton)
-    g.save(); cam(z, 540, cy); scene(t, 4.0);
-    const pat = k > 1.3 && k < 2.6 ? 1 : 0, patY = Math.abs(Math.sin((k - 1.3) * 7)) * 18;
-    const blink = (k > 3.1 && k < 3.22) || (k > 4.5 && k < 4.62);
-    car(t, { ...PARK, belt: { mode: 'on', taut: 0.4 * (1 - ss(0, 1, k)) }, eyes: k < 0.35 ? 'open' : k < 1.2 || blink ? 'closed' : 'open', tilt: 0.04 * ss(2.8, 3.6, k) * Math.sin((k - 2.8) * 2.2), mouth: k < 0.35 ? 'o' : k < 1.2 ? 'puff' : 'smile', eyeW: 1 + 0.3 * (1 - ss(0, 0.35, k)),
-      ears: lerp(0.7, -0.1, ss(0.3, 1.0, k)), headDy: 8 * Math.sin(Math.PI * cl((k - 0.4) / 0.8)), lookY: k > 1.2 ? 12 : 0, lookX: k > 1.2 ? 10 : 0,
-      paw: pat ? { x: 222, y: -118 - patY + 12 * ss(1.3, 1.5, k), from: [30, -40] } : null, noHands: !!pat });
-    // le dernier caneton se dépêche de rejoindre les autres (bord droit)
-    if (k < 1.6) duck(lerp(640, 1180, k / 1.6), 1500, 1.3, k * 16, true);
-    g.restore();
-    if (k > 1.6) { const a = ss(1.6, 2.0, k); g.fillStyle = `rgba(14,22,33,${0.74 * a})`; g.fillRect(0, 800, 1080, 250); txt('Jammed? Let it slide back.', 540, 880, 60, CREAM, a); txt('Then pull slowly.', 540, 970, 60, ORANGE, a); }
-  }
+function arrows(t, a, speed, col) {   // flèches de traction sur la sangle au-dessus de la bobine
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 10; g.lineCap = 'round'; g.lineJoin = 'round';
+  const x = RC[0] + R1; for (let i = 0; i < 4; i++) { const y = RC[1] - 420 - ((t * 260 * speed + i * 140) % 560); g.beginPath(); g.moveTo(x - 34, y + 30); g.lineTo(x, y); g.lineTo(x + 34, y + 30); g.stroke(); }
+  g.restore();
 }
-window.draw = function (tf) { tf = cl(tf, 0, window.DUR - 1e-4); drawS(tf); };
-window.draw(0);
-</script></body></html>
+function ruler(t) {   // STANDARD 209 : un pouce de sangle sort avant le clac
+  const a = ss(T.rule0, T.rule0 + 0.3, t) * (1 - ss(T.hold - 0.35, T.hold + 0.05, t)); if (a < 0.01) return;
+  const x = RC[0] + R1, y0 = RC[1] - 700, inch = 60 * 2.2;     // 1 in ≈ 25 mm ; la sangle fait 48 mm = 116 px → 1 in ≈ 60 px ; grossi ×2,2 pour la lecture (règle à part)
+  const out = Math.min(inch, (phiAt(t) - phiAt(T.replay0)) * R1 * 2.2 * (t >= T.replay0 ? 1 : 0));
+  g.save(); g.globalAlpha = a;
+  const rx = x - 120;
+  g.strokeStyle = CREAM; g.lineWidth = 6; g.beginPath(); g.moveTo(rx - 20, y0); g.lineTo(rx + 20, y0); g.moveTo(rx, y0); g.lineTo(rx, y0 - inch); g.moveTo(rx - 20, y0 - inch); g.lineTo(rx + 20, y0 - inch); g.stroke();
+  g.strokeStyle = ORANGE; g.lineWidth = 14; g.lineCap = 'butt'; g.beginPath(); g.moveTo(rx, y0); g.lineTo(rx, y0 - out); g.stroke();
+  const [sx, sy] = toScreen(rx - 40, y0 - inch / 2); g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = 'right';
+  g.font = '900 64px Inter, Arial, sans-serif'; g.lineWidth = 12; g.strokeStyle = '#0B1220'; g.lineJoin = 'round'; g.strokeText('1 INCH', sx, sy); g.fillStyle = ORANGE; g.fillText('1 INCH', sx, sy);
+  if (lockedAt(t) > 0.5) { g.font = '900 48px Inter, Arial, sans-serif'; g.strokeText('LOCKED', sx, sy + 70); g.fillStyle = CREAM; g.fillText('LOCKED', sx, sy + 70); }
+  g.restore();
+}
+function wonderTags(t) {   // trois pastilles pendant l'émerveillement : NO SENSOR · NO WIRE · A WEIGHT (sur la pièce)
+  if (MUET) return; const fade = 1 - ss(V.so - 0.2, V.so, t);
+  const p = (lab, wx, wy, t0, col) => { const a = ss(t0, t0 + 0.2, t) * fade; if (a < 0.01) return; const [x, y] = toScreen(wx, wy); pill(lab, x, y, a, col); };
+  p('NO SENSOR', RC[0] + 40, RC[1] - 480, T.w1, CREAM); p('NO WIRE', RC[0] + 40, RC[1] + 480, T.w2, CREAM); p('A WEIGHT', RC[0] - 300, RC[1] - 40, T.w3, ORANGE);
+}
+// ------------------------------------------------------------------ texte du haut (recette : 2-6 mots, mot clé orange, toute la vidéo)
+function topText(str, t, a, b) {
+  const al = ss(a, a + 0.06, t) * (1 - ss(b - 0.06, b, t)); if (al < 0.01) return;
+  const pop = 1 + 0.08 * (1 - sm(a, a + 0.18, t)), size = 74, y = 250, gap = size * 0.28;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pop, 940 / W);
+  g.translate(70, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = 0; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 22; g.shadowOffsetY = 6; g.strokeStyle = '#0B1220'; g.lineWidth = 13; each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 560, 1300, [[0, 'rgba(4,6,12,0)'], [1, 'rgba(4,6,12,0.5)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+// ------------------------------------------------------------------ caméra
+let camZ = 1, camC = [0, 0];
+function toScreen(x, y) { return [540 + camZ * (x - camC[0]), 1000 + camZ * (y - camC[1])]; }
+const K0 = [1.0, 150, -40], KR = [1.25, -560, 2230];
+function camAt(t) {
+  const K = [[0, ...K0], [T.dive0, ...K0], [T.dive1, ...KR], [T.wonder - 0.3, ...KR], [V.so, 1.36, -560, 2240], [T.cup0 - 0.2, 1.3, -560, 2280], [T.cup0 + 0.7, 1.15, -560, 2470], [T.rule0 - 0.4, 1.15, -560, 2470], [T.rule0 + 0.4, 1.35, -380, 1850],
+    [T.hold - 0.3, 1.42, -370, 1830], [T.hold + 0.5, 1.05, -540, 2330], [T.rise0, 1.1, -545, 2310], [T.rise1, ...K0], [T.done, 1.0, 160, -50], [T.end, 1.07, 200, -20]];
+  let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const [t0, z0, x0, y0] = K[i - 1], [t1, z1, x1, y1] = K[i]; const u = sm(t0, t1, t);
+  return [Math.exp(lerp(Math.log(z0), Math.log(z1), u)), lerp(x0, x1, u), lerp(y0, y1, u)];
+}
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  let [z, cx, cy] = camAt(t); z *= 1 + 0.006 * Math.sin(t * 0.8); cx += 4 * Math.sin(t * 0.6 + 1); cy += 3 * Math.sin(t * 0.45);
+  const brakeJ = jolt(t, T.brake0, 1, 18, 4); cx -= 70 * brakeJ; cy += 20 * brakeJ;                          // freinage : tout le cadre part en avant
+  cx += 10 * jolt(t, T.stop1, 1, 34, 8); camZ = z; camC = [cx, cy];
+  const reveal = ss(T.dive0, T.dive0 + 1.2, t);
+  const show = { spool: ss(T.spoolIn, T.spoolIn + 0.4, t), weight: ss(T.weightIn, T.weightIn + 0.35, t), weightHi: ss(T.weightIn, T.weightIn + 0.3, t) * (1 - ss(T.pawl0 - 0.2, T.pawl0 + 0.2, t)) + ss(T.w3, T.w3 + 0.2, t) * (1 - ss(V.so, V.so + 0.3, t)),
+    ghost: ss(T.ghost, T.ghost + 0.3, t) * (1 - ss(T.pawl1 + 0.2, T.pawl1 + 0.6, t)), pawl: ss(T.pawl0 - 0.3, T.pawl0, t) * (1 - ss(V.so, V.so + 0.3, t)), ring: ss(T.ring, T.ring + 0.3, t),
+    cup: ss(T.cup0, T.cup0 + 0.4, t), ball: ss(T.ball0, T.ball0 + 0.3, t), ballHi: ss(T.ball0, T.ball0 + 0.3, t) * (1 - ss(T.roll1 + 0.3, T.roll1 + 0.7, t)), leverHi: ss(T.lever0, T.lever0 + 0.2, t) * (1 - ss(T.rule0, T.rule0 + 0.3, t)) };
+  g.save(); cam(z, cx, cy);
+  interior(t);
+  housingInterior(reveal);
+  if (reveal > 0.01) retractor(t, show);
+  pillarCover(t, 1 - reveal);
+  // sangle dans le montant au-dessus de la coupe (sous l'habillage : on la voit par la fente de la boucle de renvoi seulement) ; sangle du haut, boucle, patte
+  dring(t); topBelt(t);
+  // flèches sur la sangle : blanches (lent), orange (vif, puis « like a crash »)
+  arrows(t, ss(T.slow0, T.slow0 + 0.3, t) * (1 - ss(T.slow1 - 0.2, T.slow1, t)), 1, '#E8F2FF');
+  arrows(t, ss(T.yank0, T.yank0 + 0.15, t) * (1 - ss(T.lock1 - 0.1, T.lock1, t)), 3.2, ORANGE);
+  arrows(t, ss(T.so, T.so + 0.2, t) * (1 - ss(T.unlock + 2.4, T.unlock + 2.8, t)), 3.2, ORANGE);
+  ruler(t);
+  g.restore();
+  vignette();
+  if (!MUET) { wonderTags(t); TOP.forEach(([a, b, s]) => topText(s, t, a, b)); }
+}
+window.draw = draw; draw(0);
+</script></body>

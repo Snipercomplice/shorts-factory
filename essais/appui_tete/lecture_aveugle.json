@@ -1,0 +1,31 @@
+{
+ "story": "The video opens with close-ups of car side windows cracking and shattering into small fragments. It transitions to technical diagrams illustrating the multi-layer construction of laminated safety glass. A driver's perspective then contrasts a clear road view against a shattered windshield that obstructs vision. Finally, the video shows safety standards graphics displaying glass certification codes and interior seating components.",
+ "problem": "Car window glass shattering unexpectedly or cracking in ways that obstruct the driver's view and pose a safety risk.",
+ "fix": "The video highlights the importance of laminated safety glass with standard safety certification codes that prevent dangerous glass fragmentation.",
+ "first_frame": "The first frame shows a heavily cracked car window up close, which creates immediate curiosity about what caused the damage.",
+ "unclear": [
+  "The abstract vertical bars illustrating glass layers lack context without text",
+  "The purpose of the small car lineup graphic in the middle section is unclear",
+  "The transition to headrest icons at the very end feels disconnected from the glass topic"
+ ],
+ "readable_on_phone": 5,
+ "one_fix": "Add text labels to explain the technical glass layer diagrams and safety code numbers.",
+ "_modele": "gemini-3.5-flash",
+ "_usage": {
+  "promptTokenCount": 1254,
+  "candidatesTokenCount": 262,
+  "totalTokenCount": 2230,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 181
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1073
+   }
+  ],
+  "thoughtsTokenCount": 714,
+  "serviceTier": "standard"
+ }
+}

@@ -1,0 +1,145 @@
+<title>Tableau des Reels</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Mise en page : une colonne étroite façon widget ; tableaux denses, état en pastilles. Couleurs de la marque UH. */
+:root {
+  --bg: #F4F1EA; --surface: #FFFFFF; --ink: #0E1621; --muted: #5D6672; --line: #DDD7CB;
+  --accent: #E8590C; --accent-soft: #FFE3D1; --ok: #1F7A4D; --warn: #B45309; --bad: #B42318;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1621; --surface: #16212F; --ink: #F4F1EA; --muted: #9AA4B1; --line: #263345;
+  --accent: #FF6B1A; --accent-soft: #3A2414; --ok: #4CC38A; --warn: #F5A524; --bad: #FF6B6B; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E1621; --surface: #16212F; --ink: #F4F1EA; --muted: #9AA4B1; --line: #263345;
+  --accent: #FF6B1A; --accent-soft: #3A2414; --ok: #4CC38A; --warn: #F5A524; --bad: #FF6B6B; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 14px; line-height: 1.4; }
+.wrap { max-width: 560px; margin: 0 auto; padding-block: 16px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px; }
+header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.eyebrow { font: 600 11px/1 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 24px/1.1 var(--display); margin: 6px 0 0; text-wrap: balance; }
+.fresh { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.fresh.stale .dot { background: var(--warn); }
+.fresh.stale { color: var(--warn); }
+.abo { font: 700 18px/1 var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+.abo small { display: block; font: 500 11px/1.4 var(--text); color: var(--muted); }
+h2 { font: 700 13px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 8px; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { font: 600 10.5px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  text-align: right; padding: 10px 8px 6px; white-space: nowrap; }
+th:nth-child(2), td:nth-child(2) { text-align: left; }
+td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: top; }
+td.rang { color: var(--muted); width: 1.2em; padding-right: 0; }
+td.nom { white-space: normal; min-width: 0; }
+.nom b { font-weight: 600; }
+.bar { height: 3px; border-radius: 2px; background: var(--accent); margin-top: 4px; opacity: .85; }
+.vues { font-weight: 600; }
+.sub { color: var(--muted); font-size: 12px; }
+.chip { display: inline-block; font: 600 9.5px/1 var(--text); letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 5px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); vertical-align: 1px; margin-left: 4px; }
+.hi { color: var(--ok); font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 4px; align-content: start; }
+.tile .k { font: 600 10.5px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tile .v { font: 700 20px/1 var(--display); font-variant-numeric: tabular-nums; }
+.tile .v.over { color: var(--bad); }
+.tile .d { font-size: 11.5px; color: var(--muted); }
+.pips { display: flex; gap: 3px; flex-wrap: wrap; }
+.pip { width: 9px; height: 9px; border-radius: 2px; background: var(--line); }
+.pip.on { background: var(--accent); }
+.hyp { font-size: 13px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); }
+.hyp b { color: var(--accent); }
+ul.regles { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+ul.regles li { display: grid; grid-template-columns: 14px 1fr; gap: 6px; font-size: 13px; }
+ul.regles li::before { content: ""; width: 6px; height: 6px; margin-top: 6px; border-radius: 1px; background: var(--accent); }
+footer { font-size: 11.5px; color: var(--muted); }
+@media (max-width: 420px) { td, th { padding-left: 6px; padding-right: 6px; } .tile .v { font-size: 18px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Under the Hood · Instagram</div>
+      <h1>Tableau des Reels</h1>
+      <div class="fresh" id="fresh"><span class="dot"></span><span id="fresh-t">…</span></div>
+    </div>
+    <div class="abo" id="abo"></div>
+  </header>
+
+  <section>
+    <h2>Les plus forts</h2>
+    <div class="card"><table id="top"></table></div>
+  </section>
+
+  <section>
+    <h2>Derniers sortis</h2>
+    <div class="card"><table id="recents"></table></div>
+  </section>
+
+  <section>
+    <h2>En vigueur</h2>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <div class="hyp" id="hyp"></div>
+  <ul class="regles" id="regles"></ul>
+
+  <footer id="pied"></footer>
+</div>
+
+<script>
+const D = /*DONNEES*/null;
+const TZ = "Europe/Brussels";
+const fmtN = n => n == null ? "—" : n >= 10000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(".", ",") + " k" : n.toLocaleString("fr-FR");
+const fmtAge = h => h == null ? "—" : h < 48 ? "H+" + Math.round(h) : "J+" + Math.floor(h / 24);
+const heure = iso => new Date(iso.replace(/\+00:00$/, "Z")).toLocaleString("fr-FR", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function table(el, rows, rang) {
+  const max = Math.max(...rows.map(r => r.vues || 0), 1);
+  el.innerHTML = `<thead><tr><th></th><th>Reel</th><th>Vues</th><th>% vu</th><th>Part. ‰</th></tr></thead><tbody>` +
+    rows.map((r, i) => `<tr>
+      <td class="rang">${rang ? i + 1 : ""}</td>
+      <td class="nom"><b>${esc(r.nom)}</b>${r.gel ? '<span class="chip">gel</span>' : ""}
+        <div class="sub">${rang ? "à " + fmtAge(r.age_h) : (r.sortie ? "sorti " + heure(r.sortie) : "") + (r.age_h != null ? " · relevé à " + fmtAge(r.age_h) : "")}</div>
+        ${rang ? `<div class="bar" style="width:${Math.max(2, 100 * (r.vues || 0) / max).toFixed(1)}%"></div>` : ""}</td>
+      <td class="vues">${fmtN(r.vues)}</td>
+      <td>${r.pct == null ? '<span class="sub">—</span>' : r.pct + " %"}</td>
+      <td class="${r.part_pm >= 3 ? "hi" : ""}">${r.part_pm == null ? '<span class="sub">—</span>' : r.part_pm.toFixed(1).replace(".", ",")}</td>
+    </tr>`).join("") + "</tbody>";
+}
+
+function rendu() {
+  if (!D) return;
+  const rel = D.releve ? new Date(D.releve.replace(/\+00:00$/, "Z")) : null;
+  const min = rel ? Math.round((Date.now() - rel) / 60000) : null;
+  const f = document.getElementById("fresh");
+  f.classList.toggle("stale", min == null || min > 120);
+  document.getElementById("fresh-t").textContent = rel
+    ? `Relevé IG ${heure(D.releve)} · il y a ${min < 90 ? min + " min" : Math.round(min / 60) + " h"}` : "Aucun relevé";
+  document.getElementById("abo").innerHTML = D.abonnes ? `${D.abonnes}<small>abonnés</small>` : "";
+  table(document.getElementById("top"), D.top, true);
+  table(document.getElementById("recents"), D.recents, false);
+  const g = D.gel, r = D.rythme;
+  document.getElementById("tiles").innerHTML = `
+    <div class="tile"><span class="k">Gel</span><span class="v">${g.n}/${g.taille}</span>
+      <div class="pips">${Array.from({ length: g.taille }, (_, i) => `<span class="pip${i < g.n ? " on" : ""}"></span>`).join("")}</div></div>
+    <div class="tile"><span class="k">Aujourd'hui</span><span class="v${r.n > r.max ? " over" : ""}">${r.n}/${r.max}</span>
+      <span class="d">Reels publiés, journée de New York (max ${r.max})</span></div>
+    <div class="tile"><span class="k">&gt; 100 k</span><span class="v">${g.n100k}/${g.n}</span><span class="d">${esc(D.objectif)}</span></div>`;
+  document.getElementById("hyp").innerHTML = `<b>Hypothèse en test</b> · ${esc(D.hypothese)}`;
+  document.getElementById("regles").innerHTML = D.regles.map(x => `<li>${esc(x)}</li>`).join("");
+  document.getElementById("pied").textContent =
+    `Vues au dernier relevé de chaque Reel (H+ = heures après la sortie IG, J+ = jours). % vu = durée moyenne / durée de la vidéo. Partages pour mille comptes touchés. ` +
+    `${g.texte[0].toUpperCase() + g.texte.slice(1)}. Règles au ${D.regles_maj.split("-").reverse().join("/")}. Page générée ${heure(D.genere)}.`;
+}
+rendu();
+setInterval(rendu, 60000);
+</script>

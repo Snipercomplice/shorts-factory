@@ -5,9 +5,15 @@
   python3 tools/instagram_publish.py                # publie les Reels dont le créneau est passé (au plus RETARD_MAX_H)
   python3 tools/instagram_publish.py episodes/en_ep04_braking   # idem, pour cet épisode seulement
   python3 tools/instagram_publish.py --maintenant episodes/en_ep03_speed   # rattrapage : tout de suite, hors créneau
+  python3 tools/instagram_publish.py --attendre-min 20   # tournée GitHub : un créneau proche est attendu dans ce passage
 
 Garde-fous :
-  - ne publie que si statut.json a dépassé "video_validee" (validation écrite de l'utilisateur) et que publish_at est passé :
+  - ne publie que si statut.json a dépassé "video_validee" (validation écrite de l'utilisateur) et que publish_at est passé
+    ou tombe dans moins de AVANCE_MIN minutes, le même seuil que Facebook, qui publie alors tout de suite : un Reel
+    validé « maintenant » part sur les deux plateformes dans le même passage (15/11 : IG 18-22 min en retard) ;
+    --attendre-min N : un créneau un peu plus lointain est attendu dans ce passage, statut relu sur main avant l'envoi
+    (GitHub ne lance qu'une petite partie des crons) ;
+  - vidéo refusée ou pas prête : un second essai dans le même passage, puis verrou libéré (rien n'a été publié) ;
     l'API Instagram ne sait pas programmer, c'est ce script lancé à l'heure (launchd, voir docs/instagram_api.md) qui publie ;
   - un créneau raté de plus de RETARD_MAX_H heures n'est pas rattrapé en silence : le script le signale et s'arrête ;
   - étiquette IA (is_ai_generated) toujours envoyée, et la question du public postée en commentaire.
@@ -34,6 +40,7 @@ CONF = os.path.expanduser("~/.config/shorts-factory")
 TOKEN = os.path.join(CONF, "instagram_token.json")
 API = "https://graph.instagram.com/v24.0"
 RETARD_MAX_H = 6
+AVANCE_MIN = 10   # même seuil que facebook_publish.py : créneau à moins de 10 min = échu
 ETAPES_VALIDEES = ("video_validee", "programme", "publie")
 
 def appel(methode, chemin, **params):
@@ -134,20 +141,67 @@ class Tunnel:
         self.http.shutdown()
         shutil.rmtree(self.dir, ignore_errors=True)
 
-def publier(tok, uid, ep, maintenant=False):
+def echeance(publish_at, now, attendre_min=0):
+    """("publier", 0) | ("attendre", secondes) | ("pas_encore", 0) | ("rate", 0) pour un créneau publish_at (ISO, Z)."""
+    avance = datetime.fromisoformat(publish_at.replace("Z", "+00:00")) - now
+    if avance <= timedelta(minutes=AVANCE_MIN):
+        return ("rate", 0) if -avance > timedelta(hours=RETARD_MAX_H) else ("publier", 0)
+    if avance <= timedelta(minutes=AVANCE_MIN + attendre_min):
+        return "attendre", (avance - timedelta(minutes=AVANCE_MIN)).total_seconds()
+    return "pas_encore", 0
+
+def statut_main(ep):
+    """statut.json tel qu'il est sur origin/main maintenant ; None si git est injoignable (on garde la copie locale)."""
+    rel = os.path.relpath(os.path.join(os.path.abspath(ep), "statut.json"), ROOT)
+    try:
+        subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", "main"], check=True, timeout=60)
+        r = subprocess.run(["git", "-C", ROOT, "show", f"origin/main:{rel}"], check=True, capture_output=True, text=True)
+        return json.loads(r.stdout)
+    except Exception:
+        return None
+
+def conteneur(tok, uid, eid, video, caption):
+    """Envoie la vidéo (tunnel) et attend qu'Instagram l'ait traitée ; renvoie le conteneur prêt à publier."""
+    t = Tunnel(video)
+    try:
+        c = appel("POST", f"{uid}/media", media_type="REELS", video_url=t.url, caption=caption,
+                  share_to_feed="true", is_ai_generated="true", access_token=tok)
+        for _ in range(60):  # traitement de la vidéo par Instagram : souvent 30 s à 2 min
+            st = appel("GET", c["id"], fields="status_code,status", access_token=tok)
+            if st["status_code"] == "FINISHED":
+                return c
+            if st["status_code"] in ("ERROR", "EXPIRED"):
+                sys.exit(f"{eid} : Instagram a refusé la vidéo : {st.get('status')}")
+            time.sleep(10)
+        sys.exit(f"{eid} : vidéo toujours en traitement après 10 min, rien publié")
+    finally:
+        t.fermer()
+
+def publier(tok, uid, ep, maintenant=False, attendre_min=0):
     s = load(ep, "statut.json")
     eid = os.path.basename(os.path.abspath(ep))
     if not os.path.exists(os.path.join(ep, "publication.json")):   # épisode arrêté avant l'étape 8 (ép. 27, 28 le 3/11) :
         return                                                     # ne doit pas faire tomber toute la tournée
     pub = load(ep, "publication.json")
-    if s.get("instagram_id") or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
+    # « abandonné… » dans plateformes.instagram : h a renoncé à cette plateforme pour l'épisode (ex. créneau raté)
+    abandon = (s.get("plateformes") or {}).get("instagram", "").startswith("abandonné")
+    if s.get("instagram_id") or abandon or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
         return
-    retard = datetime.now(timezone.utc) - datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
-    if retard < timedelta(0) and not maintenant:
-        return
-    if retard > timedelta(hours=RETARD_MAX_H) and not maintenant:
-        print(f"{eid} : créneau {s['publish_at']} raté de {retard}, non publié. Réassigner un créneau puis relancer.")
-        return
+    if not maintenant:
+        d, pause = echeance(s["publish_at"], datetime.now(timezone.utc), attendre_min)
+        if d == "pas_encore":
+            return
+        if d == "rate":
+            print(f"{eid} : créneau {s['publish_at']} raté de plus de {RETARD_MAX_H} h, non publié. Réassigner un créneau puis relancer.")
+            return
+        if d == "attendre":
+            print(f"{eid} : créneau {s['publish_at']}, attente de {int(pause)} s dans ce passage", flush=True)
+            time.sleep(pause)
+            frais = statut_main(ep)   # h a pu dire « attends » ou déplacer le créneau pendant l'attente
+            if frais is not None and (frais.get("instagram_id") or frais.get("etape") not in ETAPES_VALIDEES
+                                      or frais.get("publish_at") != s["publish_at"]):
+                print(f"{eid} : statut.json changé sur main pendant l'attente, rien publié ici")
+                return
     video = glob.glob(os.path.join(ROOT, "exports", eid, "*Instagram*.mp4"))
     if not video:
         sys.exit(f"{eid} : pas d'export Instagram dans exports/{eid}/")
@@ -155,21 +209,16 @@ def publier(tok, uid, ep, maintenant=False):
     if v:
         print(f"{eid} : Instagram, rien publié, {v}.")
         return
-    t = Tunnel(video[0])
-    try:
-        c = appel("POST", f"{uid}/media", media_type="REELS", video_url=t.url, caption=pub["instagram"]["caption"],
-                  share_to_feed="true", is_ai_generated="true", access_token=tok)
-        for _ in range(60):  # traitement de la vidéo par Instagram : souvent 30 s à 2 min
-            st = appel("GET", c["id"], fields="status_code,status", access_token=tok)
-            if st["status_code"] == "FINISHED":
-                break
-            if st["status_code"] in ("ERROR", "EXPIRED"):
-                sys.exit(f"{eid} : Instagram a refusé la vidéo : {st.get('status')}")
-            time.sleep(10)
-        else:
-            sys.exit(f"{eid} : vidéo toujours en traitement après 10 min, rien publié")
-    finally:
-        t.fermer()
+    for essai in (1, 2):   # avant media_publish rien n'est visible : un second essai ne fait pas de doublon
+        try:
+            c = conteneur(tok, uid, eid, video[0], pub["instagram"]["caption"])
+            break
+        except SystemExit as e:
+            if essai == 2:
+                verrou.liberer(verrou.cle(ep), "instagram")   # rien publié : le passage suivant peut réessayer
+                raise
+            print(f"{eid} : essai Instagram 1 raté ({e}), nouvel essai dans 30 s", flush=True)
+            time.sleep(30)
     m = appel("POST", f"{uid}/media_publish", creation_id=c["id"], access_token=tok)
     etat = f"publié {datetime.now(timezone.utc).isoformat(timespec='minutes')}"
     verrou.fait(ep, "instagram", {"instagram_id": m["id"], "plateformes": {"instagram": etat}})
@@ -186,23 +235,26 @@ def publier(tok, uid, ep, maintenant=False):
         except SystemExit as e:
             print(f"  question non postée ({e}) ; elle reste dans la légende : « {q} »")
 
-ap = argparse.ArgumentParser()
-ap.add_argument("episodes", nargs="*")
-ap.add_argument("--jeton", action="store_true", help="enregistrer le jeton (saisie masquée)")
-ap.add_argument("--test", action="store_true", help="vérifier le jeton sans rien publier")
-ap.add_argument("--maintenant", action="store_true",
-                help="publier tout de suite les épisodes nommés, sans attendre ni vérifier le créneau (rattrapage)")
-a = ap.parse_args()
-if a.jeton:
-    ecrire_jeton(getpass.getpass("Coller le jeton Instagram (rien ne s'affiche) puis Entrée : ").strip())
-    print(f"Jeton enregistré dans {TOKEN}")
-    a.test = True
-tok = jeton()
-me = appel("GET", "me", fields="user_id,username,account_type", access_token=tok)
-if a.test:
-    lim = appel("GET", "me/content_publishing_limit", fields="quota_usage,config", access_token=tok)
-    print(f"Compte @{me['username']} ({me.get('account_type')}), publications API sur 24 h : {lim['data'][0]}")
-    sys.exit()
-eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
-for ep in eps:
-    publier(tok, me["user_id"], ep, a.maintenant and bool(a.episodes))
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("episodes", nargs="*")
+    ap.add_argument("--jeton", action="store_true", help="enregistrer le jeton (saisie masquée)")
+    ap.add_argument("--test", action="store_true", help="vérifier le jeton sans rien publier")
+    ap.add_argument("--maintenant", action="store_true",
+                    help="publier tout de suite les épisodes nommés, sans attendre ni vérifier le créneau (rattrapage)")
+    ap.add_argument("--attendre-min", type=int, default=0,
+                    help="attendre dans ce passage un créneau situé jusqu'à AVANCE_MIN + N minutes (tournée GitHub)")
+    a = ap.parse_args()
+    if a.jeton:
+        ecrire_jeton(getpass.getpass("Coller le jeton Instagram (rien ne s'affiche) puis Entrée : ").strip())
+        print(f"Jeton enregistré dans {TOKEN}")
+        a.test = True
+    tok = jeton()
+    me = appel("GET", "me", fields="user_id,username,account_type", access_token=tok)
+    if a.test:
+        lim = appel("GET", "me/content_publishing_limit", fields="quota_usage,config", access_token=tok)
+        print(f"Compte @{me['username']} ({me.get('account_type')}), publications API sur 24 h : {lim['data'][0]}")
+        sys.exit()
+    eps = a.episodes or sorted(os.path.dirname(f) for f in glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json")))
+    for ep in eps:
+        publier(tok, me["user_id"], ep, a.maintenant and bool(a.episodes), a.attendre_min)

@@ -1,0 +1,26 @@
+# Test d'ouverture : tirage et suivi (décision de h 17/11 13:11, recette § « Comment on saura »)
+
+Variable unique : l'ouverture 0-4 s. **É** = énigme ; **N** = enjeu sans faute prêtée. Dix Reels, cinq par bras, par paires.
+
+## Tirage (fait une seule fois, avant l'écriture du 1er pitch)
+Tiré le **2026-11-17 13:46:01Z** par `secrets.choice` (Python), fil « Pitcher le 1er Reel du test d'ouverture ».
+Les cinq paires ont été tirées d'un coup pour qu'aucun tirage ne soit refait après coup.
+
+| Paire | Reel impair | Reel pair |
+|---|---|---|
+| 1 | Reel 1 = **N** | Reel 2 = **É** |
+| 2 | Reel 3 = **N** | Reel 4 = **É** |
+| 3 | Reel 5 = **N** | Reel 6 = **É** |
+| 4 | Reel 7 = **N** | Reel 8 = **É** |
+| 5 | Reel 9 = **É** | Reel 10 = **N** |
+
+Un pitch refusé par h ne consomme pas sa place : le pitch suivant reprend le même numéro et le même bras.
+
+## Suivi
+| # | Bras | Sujet | Épisode | Publié (UTC) | Abandon 3 s H+3 | % regardé H+24 | Partages H+1 / H+3 / H+24 | Vues H+24 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | N | fumée sous le capot (pitch du 17/11 ; bouton START retiré, doublon d'un refusé) | en_ep68_hoodfire | — (retiré 17/11, ouverture à refaire) | | | | |
+| 2 | É | siège passager couché, la ceinture ne tient plus (pitch accepté 17/11 17:29 ; galette proposée d'abord, gardée pour le Reel 3) | en_ep69_reclined | 2026-11-17 18:02 | | | | |
+| 3 | N | la galette a une vitesse maximale, 50 mph (accepté 17/11 17:29 avec le siège ; ouverture en enjeu sans faute) | en_ep70_spare | | | | | |
+
+**17/11 19:14 (h) : recette T1-T7 appliquée dès le Reel 4** (`../recherche/2026-11-17_transformation_en_direct_revue.md`). Paire 2 (galette, ancienne forme ; Reel 4, nouvelle) : formes mélangées, hors comparaison. Paire 1 : si le capot est refait dans la nouvelle forme, elle se lit à part. Comparaison propre : paires 3-5 (et celles dont les deux Reels ont la même forme).

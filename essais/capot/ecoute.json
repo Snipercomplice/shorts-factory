@@ -1,0 +1,437 @@
+{
+ "fichier": "/mnt/project-files/videos/capot/v3/Capot_Instagram.mp4",
+ "duree_s": 26.69,
+ "fps": 30.0,
+ "alertes": [
+  "4.35 : 60% de l'énergie du choc est sous ≈ 300 Hz, presque muette au téléphone (ajouter le claquement, le craquement, l'éclat 1-5 kHz)",
+  "11.89 : 64% de l'énergie du choc est sous ≈ 300 Hz, presque muette au téléphone (ajouter le claquement, le craquement, l'éclat 1-5 kHz)",
+  "à 4 s le fond (-7 dB) est à moins de 6 dB de la voix (-4) : risque de masquer les mots",
+  "à 11 s le fond (-4 dB) est à moins de 6 dB de la voix (-2) : risque de masquer les mots",
+  "à 18 s le fond (-12 dB) est à moins de 6 dB de la voix (-7) : risque de masquer les mots"
+ ],
+ "bloquants": [],
+ "global": {
+  "lufs": -14.9,
+  "lra": 3.2,
+  "crete_vraie_dbtp": -2.4,
+  "echantillons_ecretes": 0,
+  "perte_au_telephone_db": -3.0
+ },
+ "attaques": [
+  0.02,
+  0.32,
+  0.41,
+  0.48,
+  0.72,
+  0.91,
+  1.13,
+  1.34,
+  1.88,
+  2.15,
+  2.63,
+  2.95,
+  3.39,
+  3.91,
+  4.13,
+  4.25,
+  4.35,
+  4.53,
+  4.9,
+  5.55,
+  5.72,
+  6.25,
+  6.43,
+  6.55,
+  7.15,
+  7.58,
+  7.69,
+  8.04,
+  8.3,
+  8.4,
+  8.51,
+  8.67,
+  8.82,
+  8.92,
+  9.19,
+  9.72,
+  9.79,
+  10.03,
+  10.21,
+  10.46,
+  10.58,
+  10.97,
+  11.06,
+  11.44,
+  11.57,
+  11.79,
+  11.89,
+  12.59,
+  12.66,
+  12.86,
+  13.49,
+  13.85,
+  14.32,
+  14.38,
+  14.43,
+  14.63,
+  14.82,
+  14.98,
+  15.5,
+  15.66,
+  15.94,
+  16.17,
+  16.25,
+  16.42,
+  16.54,
+  16.68,
+  16.82,
+  17.18,
+  17.38,
+  17.65,
+  17.85,
+  18.01,
+  18.21,
+  18.56,
+  18.66,
+  18.82,
+  19.3,
+  19.35,
+  19.58,
+  19.91,
+  20.1,
+  20.24,
+  20.51,
+  20.62,
+  20.87,
+  21.11,
+  21.37,
+  22.39,
+  22.44,
+  22.58,
+  22.83,
+  22.94,
+  23.15,
+  23.35,
+  23.46,
+  23.99,
+  24.27,
+  24.69,
+  24.95,
+  25.04,
+  25.65,
+  25.94
+ ],
+ "sync": [
+  {
+   "t": 0.02,
+   "nom": "0.02",
+   "ecart_ms": 0,
+   "images": 0.0,
+   "force": 183.8
+  },
+  {
+   "t": 4.35,
+   "nom": "4.35",
+   "ecart_ms": 0,
+   "images": 0.0,
+   "force": 10.1
+  },
+  {
+   "t": 11.89,
+   "nom": "11.89",
+   "ecart_ms": 0,
+   "images": 0.0,
+   "force": 7.2
+  },
+  {
+   "t": 18.21,
+   "nom": "18.21",
+   "ecart_ms": 0,
+   "images": 0.0,
+   "force": 32.2
+  }
+ ],
+ "impacts": [
+  {
+   "nom": "0.02",
+   "t": 0.02,
+   "pic_tel_db": -11.1,
+   "contraste_tel_db": 48.5,
+   "pic_sur_voix_tel_db": 4.9,
+   "part_jouee_au_telephone": 0.97,
+   "attaque_ms": 20,
+   "crete_dbfs": -3.6,
+   "plafond_fichier_dbfs": -2.7,
+   "facteur_crete_db": 19.9,
+   "mesure_impact": {
+    "voix_db": -13.3,
+    "impact_db": -15.4,
+    "impact_t": 0.0,
+    "creux_avant_db": 0.0,
+    "grave_impact": 0.0,
+    "part_300hz": 1.0,
+    "attaque_ms": 10.0,
+    "retombee_s": 0.7,
+    "mot_estime": true,
+    "mouvement_max": 2.9,
+    "mouvement_mediane": 0.37,
+    "images_gelees": 0,
+    "criteres": {
+     "impact_sur_voix": false,
+     "creux_avant": false,
+     "telephone": true,
+     "retombee": false,
+     "mouvement": false
+    },
+    "ok": false
+   }
+  },
+  {
+   "nom": "4.35",
+   "t": 4.35,
+   "pic_tel_db": -13.1,
+   "contraste_tel_db": 11.4,
+   "pic_sur_voix_tel_db": 2.9,
+   "part_jouee_au_telephone": 0.4,
+   "attaque_ms": 30,
+   "crete_dbfs": -3.8,
+   "plafond_fichier_dbfs": -2.7,
+   "facteur_crete_db": 12.7,
+   "mesure_impact": {
+    "voix_db": -13.3,
+    "impact_db": -11.9,
+    "impact_t": 4.5,
+    "creux_avant_db": 5.7,
+    "grave_impact": 0.0,
+    "part_300hz": 0.66,
+    "attaque_ms": 45.0,
+    "retombee_s": 1.1,
+    "mot_estime": true,
+    "mouvement_max": 10.9,
+    "mouvement_mediane": 0.37,
+    "images_gelees": 0,
+    "criteres": {
+     "impact_sur_voix": false,
+     "creux_avant": false,
+     "telephone": true,
+     "retombee": true,
+     "mouvement": true
+    },
+    "ok": false
+   }
+  },
+  {
+   "nom": "11.89",
+   "t": 11.89,
+   "pic_tel_db": -12.7,
+   "contraste_tel_db": 9.0,
+   "pic_sur_voix_tel_db": 3.3,
+   "part_jouee_au_telephone": 0.36,
+   "attaque_ms": -80,
+   "crete_dbfs": -2.7,
+   "plafond_fichier_dbfs": -2.7,
+   "facteur_crete_db": 15.8,
+   "mesure_impact": {
+    "voix_db": -13.3,
+    "impact_db": -9.4,
+    "impact_t": 11.8,
+    "creux_avant_db": 7.0,
+    "grave_impact": 0.13,
+    "part_300hz": 0.45,
+    "attaque_ms": 100.0,
+    "retombee_s": 0.4,
+    "mot_estime": true,
+    "mouvement_max": 2.2,
+    "mouvement_mediane": 0.37,
+    "images_gelees": 1,
+    "criteres": {
+     "impact_sur_voix": true,
+     "creux_avant": false,
+     "telephone": false,
+     "retombee": false,
+     "mouvement": false
+    },
+    "ok": false
+   }
+  },
+  {
+   "nom": "18.21",
+   "t": 18.21,
+   "pic_tel_db": -14.7,
+   "contraste_tel_db": 15.4,
+   "pic_sur_voix_tel_db": 1.3,
+   "part_jouee_au_telephone": 0.79,
+   "attaque_ms": 10,
+   "crete_dbfs": -2.7,
+   "plafond_fichier_dbfs": -2.7,
+   "facteur_crete_db": 26.3,
+   "mesure_impact": {
+    "voix_db": -13.3,
+    "impact_db": -16.3,
+    "impact_t": 18.6,
+    "creux_avant_db": 9.9,
+    "grave_impact": 0.0,
+    "part_300hz": 0.65,
+    "attaque_ms": 55.0,
+    "retombee_s": 0.2,
+    "mot_estime": true,
+    "mouvement_max": 5.9,
+    "mouvement_mediane": 0.37,
+    "images_gelees": 2,
+    "criteres": {
+     "impact_sur_voix": false,
+     "creux_avant": false,
+     "telephone": true,
+     "retombee": false,
+     "mouvement": true
+    },
+    "ok": false
+   }
+  }
+ ],
+ "voix_fond": {
+  "recalage": "0.602 s (gain 1.12)",
+  "fond_sous_voix_db": -16.2,
+  "fond_dans_respirations_db": -9.4,
+  "par_seconde": [
+   {
+    "s": 0,
+    "voix": -0.6,
+    "fond": -8.4
+   },
+   {
+    "s": 1,
+    "voix": 1.6,
+    "fond": -11.9
+   },
+   {
+    "s": 2,
+    "voix": -4.5,
+    "fond": -19.2
+   },
+   {
+    "s": 3,
+    "voix": 0.2,
+    "fond": -17.3
+   },
+   {
+    "s": 4,
+    "voix": -3.7,
+    "fond": -6.9
+   },
+   {
+    "s": 5,
+    "voix": -1.3,
+    "fond": -27.2
+   },
+   {
+    "s": 6,
+    "voix": -1.4,
+    "fond": -16.3
+   },
+   {
+    "s": 7,
+    "voix": -2.9,
+    "fond": -20.8
+   },
+   {
+    "s": 8,
+    "voix": 1.6,
+    "fond": -14.0
+   },
+   {
+    "s": 9,
+    "voix": -0.8,
+    "fond": -21.9
+   },
+   {
+    "s": 10,
+    "voix": 0.4,
+    "fond": -20.2
+   },
+   {
+    "s": 11,
+    "voix": -2.1,
+    "fond": -3.7
+   },
+   {
+    "s": 12,
+    "voix": -1.9,
+    "fond": -11.1
+   },
+   {
+    "s": 13,
+    "voix": -0.5,
+    "fond": -14.1
+   },
+   {
+    "s": 14,
+    "voix": -0.5,
+    "fond": -13.3
+   },
+   {
+    "s": 15,
+    "voix": -2.4,
+    "fond": -19.5
+   },
+   {
+    "s": 16,
+    "voix": -3.8,
+    "fond": -19.0
+   },
+   {
+    "s": 17,
+    "voix": 1.0,
+    "fond": -19.3
+   },
+   {
+    "s": 18,
+    "voix": -6.8,
+    "fond": -12.2
+   },
+   {
+    "s": 19,
+    "voix": 0.1,
+    "fond": -20.8
+   },
+   {
+    "s": 20,
+    "voix": -2.6,
+    "fond": -21.6
+   },
+   {
+    "s": 21,
+    "voix": -1.5,
+    "fond": -22.5
+   },
+   {
+    "s": 22,
+    "voix": -1.4,
+    "fond": -20.9
+   },
+   {
+    "s": 23,
+    "voix": -8.1,
+    "fond": -19.9
+   },
+   {
+    "s": 24,
+    "voix": -1.2,
+    "fond": -19.4
+   },
+   {
+    "s": 25,
+    "voix": -162.8,
+    "fond": -13.4
+   }
+  ]
+ },
+ "silences": [
+  {
+   "de": 5.0,
+   "a": 5.4,
+   "niveau_db": -89.5,
+   "sous_mediane_db": -64.4
+  }
+ ]
+}

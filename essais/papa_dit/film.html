@@ -1,0 +1,426 @@
+<!doctype html>
+<!-- Reel « ce que papa dit quand tu conduis » (en_ep65_dadsays), 4e des 5 Reels « radicalement différents » de la nuit du
+     17/11/2026 (consigne de h 01:30Z, contrôle délégué à Claude). Forme : HUMOUR à deux voix. Papa, sur le siège passager,
+     de face (on est le conducteur), dit trois répliques ; la narratrice confirme chacune par sa source primaire, avec l'objet
+     en gros plan :
+       - rétros tournés vers l'extérieur (NHTSA, fiche « Blindzone Glare Elimination Mirror Method ») : la voiture cachée apparaît ;
+       - pas de régulateur sur la neige (manuel Mazda3 2026 : « slippery roads such as icy or snow-covered roads… may result in
+         an accident ») : papa écarte la patte du bouton CRUISE ; page du manuel surlignée ;
+       - la vitesse coûte de l'essence (FuelEconomy.gov : chaque 5 mph au-dessus de 50 ≈ +0,21 $/gal) : l'aiguille fait tomber des pièces.
+     Chute : le raton lève les yeux au ciel (« Annoying? Yes. »), trois coches à côté de papa (« Wrong? Never. »), « Told you. »
+     Couleurs : fond sombre (habitacle de nuit), objets colorés (voiture rouge dans le rétro, bouton vert, pièces dorées, cadran
+     cyan, chemise rouge de papa) ; l'orange reste au mot clé des sous-titres (h 17/11).
+     D1 0-3,4     papa : la portière claque (vrai son à 0,0 s), il lève l'index, « Turn your mirrors out »
+     M  3,4-8,95  rétro gauche en gros plan : sa propre voiture prend un tiers de la glace (« YOUR CAR ») ; tampon NHTSA ;
+                  le rétro tourne (moteur), la voiture rouge cachée apparaît, klaxon, « BLIND SPOT »
+     D2 8,95-9,85 papa, la neige se met à tomber derrière la vitre : « Snow? »
+     W  9,85-11,25 branche du volant : la patte du raton va vers CRUISE, la patte de papa l'écarte (« No cruise control »)
+     P  11,25-14,6 page du manuel, surligneur
+     D3 14,6-16,85 papa frotte ses doigts : « Slow down. You're burning money. »
+     S  16,85-21,6 compteur : l'aiguille monte de 50 à 70, une pièce et +21 ¢ à chaque tranche de 5 mph ; tampon FUELECONOMY.GOV
+     K  21,6-23,0 le raton au volant lève les yeux au ciel
+     D4 23,0-fin  papa, trois coches ; « Told you. » ; carton « SEND THIS TO YOUR DAD »
+     Voix : voix/voix_montee.wav (reperes.json) décalée de VD. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/papa_dit/film.html sortie.mp4 --fps 30 --timeline essais/papa_dit/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const RED_C = '#E8343A', RED_CD = '#9E1622', GREEN = '#5BD46A', CYAN = '#38C6F4', YEL = '#FFD23F', GOLD = '#F5C033', GOLD_D = '#B07D12', STAMP = '#6BE07A';
+const SLEEVE_KID = ['#1FA9A0', 'rgba(255,255,255,0.22)', 'rgba(0,40,40,0.35)'];
+const SLEEVE_DAD = ['#D2453A', 'rgba(40,10,10,0.55)', 'rgba(255,236,200,0.55)'];
+// ------------------------------------------------------------------ temps (voix/reperes.json + VD)
+const VD = 0.3, V = x => x + VD;
+const T = {};
+T.door = 0.0; T.finger = V(1.3);
+T.M = 3.4; T.yourcar = 3.75;                                   // « You don't need to see your own car » (3,46-5,02)
+T.stamp1 = V(6.05); T.turn = [V(6.53), V(7.15)];               // « NHTSA agrees: » / « angled out »
+T.redcar = V(7.6); T.honk = V(7.85); T.blind = V(7.9);         // « they cover your blind spots »
+T.D2 = 8.95; T.snow = V(8.84);                                  // « Snow? »
+T.W = 9.85; T.reach = [9.9, 10.35]; T.slap = V(10.08); T.wag = V(10.35);   // « No cruise control »
+T.P = 11.25; T.hl1 = V(12.25); T.hl2 = V(13.2);                // « Car manuals warn: on ice, it can cause a crash »
+T.D3 = 14.6; T.rub = V(15.46);                                  // « Slow down. You're burning money. »
+T.S = 16.85; T.fifty = V(16.95); T.climb = [V(17.58), V(19.5)]; // « Past fifty, every five miles an hour costs you »
+T.stamp3 = V(19.93); T.rate = V(20.11);                         // « about twenty cents a gallon »
+T.K = 21.6; T.roll = V(21.5); T.sigh = V(22.17);                // « Annoying? Yes. »
+T.D4 = 23.0; T.checks = [V(22.89), V(23.15), V(23.41)];         // « Wrong? Never. »
+T.told = V(24.27);                                              // « Told you. »
+T.carton = V(25.14); T.end = V(26.17) + 1.3;
+window.DUR = T.end; window.SHOTS = [0, T.M, T.D2, T.W, T.P, T.D3, T.S, T.K, T.D4, T.end]; window.COUPES = [T.M, T.D2, T.W, T.P, T.D3, T.S, T.K, T.D4];
+const MOTS_D = [[2.0, 2.12], [2.12, 2.33], [2.33, 2.63], [2.63, 2.95], [3.19, 3.35], [3.35, 3.47], [3.47, 3.62], [3.62, 3.76], [3.76, 3.92], [3.92, 4.04], [4.04, 4.21], [4.21, 4.69], [8.84, 9.33], [9.61, 10.08], [10.08, 10.3], [10.3, 10.63], [14.46, 14.87], [14.87, 15.2], [15.46, 15.82], [15.82, 16.0], [16.0, 16.35], [24.27, 24.63], [24.63, 24.73]].map(([a, b]) => [a + VD, b + VD]);
+// la bouche de papa s'ouvre sur ses mots
+function talk(t) { for (const [a, b] of MOTS_D) if (t > a - 0.02 && t < b + 0.04) { const u = (t - a) / Math.max(0.08, b - a); return 0.35 + 0.65 * Math.sin(Math.PI * cl(u)); } return 0; }
+// sous-titres : [début, fin, texte] (temps de la voix montée) ; papa en crème, narratrice en blanc ; mot clé *entre étoiles*
+const SEGS = [
+  [0.0, 1.65, ["Every time you drive", 0.86, "with your *dad...*"]],
+  [1.97, 2.98, ["“Turn your *mirrors out.*"]],
+  [3.16, 4.72, ["You don't need to see", 3.92, "your *own car.*”"]],
+  [5.04, 6.41, ["*NHTSA* agrees:"]],
+  [6.53, 8.47, ["angled out,", 7.22, "they cover your *blind spots.*"]],
+  [8.81, 10.66, ["“*Snow?*", 9.58, "No *cruise control.*”"]],
+  [10.98, 14.09, ["Car manuals *warn:*", 12.25, "on *ice,*", 12.86, "it can cause a *crash.*"]],
+  [14.43, 16.38, ["“*Slow down.*", 15.43, "You're *burning money.*”"]],
+  [16.70, 21.03, ["Past *fifty,*", 17.55, "every *5 mph*", 19.13, "costs you", 19.9, "about *20 cents a gallon.*"]],
+  [21.45, 22.54, ["*Annoying?* Yes."]],
+  [22.86, 23.80, ["*Wrong?* Never."]],
+  [24.25, 24.75, ["“*Told you.*”"]],
+  [25.14, 26.17, ["Now send this", 25.69, "to your *dad.*"]]];
+const SUBS = []; for (const [a, b, parts] of SEGS) { const cuts = [a, ...parts.filter(p => typeof p === 'number'), b], txts = parts.filter(p => typeof p === 'string');
+  txts.forEach((p, i) => SUBS.push([cuts[i] + VD, cuts[i + 1] + VD + (i === txts.length - 1 ? 0.12 : -0.02), p])); }
+
+// ------------------------------------------------------------------ aides
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 500, 1250, [[0, 'rgba(6,9,16,0)'], [1, `rgba(6,9,16,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function pop(t, t0, k = 0.2) { return 1 + (t > t0 ? k * Math.exp(-(t - t0) * 9) : 0); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function plate(s, x, y, size, col, a, border = 'rgba(244,241,234,0.85)') {
+  if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.font = `900 ${size}px Inter, Arial, sans-serif`; const w = g.measureText(s).width + size * 1.1;
+  rr(x - w / 2, y - size * 0.85, w, size * 1.7, size * 0.5, 'rgba(10,15,26,0.92)'); g.strokeStyle = border; g.lineWidth = 5; g.beginPath(); g.roundRect(x - w / 2, y - size * 0.85, w, size * 1.7, size * 0.5); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y + 2); g.restore(); }
+// tampon « ✓ SOURCE » qui tombe et s'écrase (échelle 1,6 → 1, léger rebond)
+function stamp(s, x, y, t, t0, rot = -0.1) {
+  if (t < t0 || MUET) return; const u = t - t0, k = u < 0.12 ? lerp(1.7, 0.94, sm(0, 0.12, u)) : 1 - 0.06 * Math.exp(-(u - 0.12) * 14) * Math.cos((u - 0.12) * 40);
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.globalAlpha = cl(u / 0.06);
+  g.font = '900 58px Inter, Arial, sans-serif'; const w = g.measureText(s).width + 150;
+  rr(-w / 2, -62, w, 124, 22, 'rgba(8,24,14,0.88)'); g.strokeStyle = STAMP; g.lineWidth = 9; g.beginPath(); g.roundRect(-w / 2 + 8, -54, w - 16, 108, 16); g.stroke();
+  g.fillStyle = STAMP; g.beginPath(); g.arc(-w / 2 + 62, 0, 30, 0, TAU); g.fill();
+  g.strokeStyle = '#0A1A10'; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-w / 2 + 47, 2); g.lineTo(-w / 2 + 58, 14); g.lineTo(-w / 2 + 78, -12); g.stroke();
+  g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#EFFFF1'; g.fillText(s, -w / 2 + 108, 3); g.restore();
+}
+
+// ------------------------------------------------------------------ PAPA (siège passager, de face ; on est au volant)
+function cabin(t, snow, tint = 0) {
+  // fond : habitacle de nuit, vitre passager derrière papa, lampadaires qui défilent, neige
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#121A28'], [1, '#0A0F18']]); g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.beginPath(); g.moveTo(60, 330); g.quadraticCurveTo(80, 230, 260, 220); g.lineTo(1080, 205); g.lineTo(1080, 1080); g.lineTo(60, 1080); g.closePath(); g.clip();
+  g.fillStyle = lin(0, 220, 0, 1080, [[0, '#1C2C48'], [0.6, '#2B3E5E'], [1, '#3A3A4A']]); g.fillRect(0, 200, 1080, 900);
+  for (let i = 0; i < 4; i++) { const x = 1300 - ((t * 520 + i * 420) % 1680); glow(x, 420, 210, 'rgba(255,196,110,0.9)', 0.55); g.fillStyle = 'rgba(255,230,180,0.9)'; g.beginPath(); g.arc(x, 420, 14, 0, TAU); g.fill(); }
+  g.fillStyle = '#0E1522'; g.fillRect(0, 860, 1080, 240);                                                     // talus sombre qui défile
+  for (let i = 0; i < 8; i++) { const x = 1200 - ((t * 900 + i * 260) % 1400); g.fillStyle = '#152033'; g.beginPath(); g.ellipse(x, 880, 120, 60, 0, Math.PI, TAU); g.fill(); }
+  if (snow > 0) for (let i = 0; i < 90; i++) { const x = (rnd(i) * 1300 - ((t * (380 + 260 * rnd(i + 3))) % 1300) + 1300) % 1300 - 100, y = 210 + ((rnd(i + 7) * 900 + t * (160 + 90 * rnd(i + 9))) % 880);
+    g.fillStyle = `rgba(240,246,255,${0.85 * snow})`; g.beginPath(); g.arc(x, y, 4 + 6 * rnd(i + 11), 0, TAU); g.fill(); }
+  g.fillStyle = 'rgba(140,180,230,0.07)'; g.beginPath(); g.moveTo(300, 220); g.lineTo(520, 220); g.lineTo(260, 1080); g.lineTo(40, 1080); g.fill();   // reflet sur la vitre
+  g.restore();
+  // montant, cadre de portière, appui-tête
+  g.strokeStyle = '#1D2533'; g.lineWidth = 46; g.beginPath(); g.moveTo(60, 340); g.quadraticCurveTo(80, 220, 260, 210); g.lineTo(1100, 195); g.stroke();
+  rr(-40, 1060, 1160, 900, 40, lin(0, 1060, 0, 1920, [[0, '#1A2230'], [1, '#0D121B']]));                          // bas de portière
+  if (tint) { g.fillStyle = `rgba(255,190,60,${tint})`; g.fillRect(0, 0, 1080, 1920); }
+}
+function dadShot(t, o) {
+  cabin(t, o.snow || 0);
+  const bob = 4 * Math.sin(t * 2.1) + (o.jolt || 0), m = talk(t);
+  g.save(); g.translate(540, 1020 + bob); g.scale(o.z || 1.75, o.z || 1.75); g.rotate(o.tilt || 0);
+  standing(0, -60, { isDad: true, s: 1.5, eyes: o.eyes || 'open', brow: o.brow ?? 0.35, mouth: m > 0.05 ? 'o' : (o.mouth || 'flat'), mouthO: 0.35 + 0.5 * m,
+    lookX: o.lookX || 0, lookY: o.lookY || 0, ears: o.ears || 0, tilt: o.headTilt || 0 }, 'plaid');
+  // ceinture passager en diagonale
+  g.strokeStyle = STRAP; g.lineWidth = 34; g.beginPath(); g.moveTo(-170, 70); g.lineTo(150, 700); g.stroke();
+  g.strokeStyle = STRAP_L; g.lineWidth = 6; g.beginPath(); g.moveTo(-180, 72); g.lineTo(140, 702); g.stroke();
+  g.restore();
+  if (o.hand) dadHand(o.hand);
+  // reflet chaud du tableau de bord sur le bas du visage
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(540, 1500, 50, 900, [[0, 'rgba(60,140,200,0.10)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 700, 1080, 1220); g.restore();
+}
+// la patte de papa (manche à carreaux rouge) : index levé, pointé, ou doigts qui frottent
+function dadHand(h) {
+  const [x, y] = h.at, ang = h.ang || 0;
+  g.save(); g.lineCap = 'round'; shadow(30, 'rgba(0,0,0,0.5)', 0, 14);
+  g.strokeStyle = SLEEVE_DAD[0]; g.lineWidth = 120; g.beginPath(); g.moveTo(h.from[0], h.from[1]); g.quadraticCurveTo((h.from[0] + x) / 2 + 60, y + 220, x, y + 60); g.stroke(); noShadow();
+  g.lineWidth = 12; g.setLineDash([22, 24]); for (const [col, dx] of [[SLEEVE_DAD[1], -34], [SLEEVE_DAD[2], 30]]) { g.strokeStyle = col; g.beginPath(); g.moveTo(h.from[0] + dx, h.from[1]); g.quadraticCurveTo((h.from[0] + x) / 2 + 60 + dx, y + 220, x + dx * 0.8, y + 60); g.stroke(); }
+  g.setLineDash([]); g.restore();
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(2.4, 2.4);
+  shadow(12, 'rgba(0,0,0,0.5)', 0, 5); g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 10, 30, 26, 0, 0, TAU); g.fill(); noShadow();
+  g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.ellipse(-8, 2, 12, 9, -0.4, 0, TAU); g.fill();
+  if (h.pose === 'rub') {                                       // pouce qui frotte les doigts : « l'argent »
+    const r = 4 * Math.sin((h.t || 0) * 26);
+    for (let i = 0; i < 3; i++) { g.save(); g.translate(-12 + i * 12, -14); g.rotate(-0.2 + i * 0.15); rr(-6, -18, 12, 24, 6, '#3A3E45'); g.restore(); }
+    g.save(); g.translate(18 + r, -10); g.rotate(-0.9); rr(-6, -20, 12, 26, 6, '#4A4E56'); g.restore();
+  } else {                                                      // index levé (pose « finger »)
+    for (let i = 0; i < 3; i++) { g.save(); g.translate(-4 + i * 11, -6); g.rotate(0.3 + i * 0.1); rr(-6, -8, 12, 16, 6, '#3A3E45'); g.restore(); }
+    g.save(); g.translate(-14, -12); shadow(8, 'rgba(0,0,0,0.5)'); rr(-8, -62, 16, 68, 8, '#5A5F68'); noShadow(); g.fillStyle = '#2F3238'; g.beginPath(); g.ellipse(0, -57, 6, 4.5, 0, 0, TAU); g.fill(); g.restore();
+  }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ M : rétro gauche, vu par la vitre conducteur
+function mirrorWorld(pan, t, redIn) {
+  // ce que montre la glace : route derrière, voie de gauche, flanc de notre voiture (à droite) ; pan = rotation vers l'extérieur
+  g.fillStyle = lin(0, -330, 0, 330, [[0, '#2C3F66'], [0.45, '#4A5C80'], [0.46, '#3A3F4C'], [1, '#2A2E38']]); g.fillRect(-600, -400, 1200, 800);
+  const ox = pan * 330;                                                                     // le monde glisse vers la droite
+  g.save(); g.translate(ox, 0);
+  for (let i = 0; i < 5; i++) { const x = -700 + i * 260 + ((t * 40) % 260); glow(x, -60, 90, 'rgba(255,200,120,0.8)', 0.4); }
+  g.fillStyle = '#3B4150'; g.beginPath(); g.moveTo(-40, -20); g.lineTo(60, -20); g.lineTo(640, 340); g.lineTo(-900, 340); g.closePath(); g.fill();     // chaussée
+  g.strokeStyle = 'rgba(240,240,230,0.85)'; g.lineWidth = 10; g.setLineDash([40, 50]); g.lineDashOffset = -t * 260; g.beginPath(); g.moveTo(10, -20); g.lineTo(-330, 340); g.stroke(); g.setLineDash([]);
+  // la voiture rouge, voie de gauche, juste derrière nous : dans l'angle mort tant que le rétro regarde notre flanc
+  const ry = 40 + 6 * Math.sin(t * 3), rs = 1.0 + 0.04 * redIn;
+  g.save(); g.translate(-660 + 40 * redIn, ry); g.scale(rs, rs); redCar(t); g.restore();
+  g.restore();
+  // notre flanc (crème) : ancré à la glace, il sort à droite quand le rétro tourne
+  g.save(); g.translate(250 + pan * 420, 0);
+  g.fillStyle = lin(-80, 0, 220, 0, [[0, '#E9E2D2'], [1, '#B9B09C']]); g.beginPath(); g.moveTo(-60, -260); g.quadraticCurveTo(-110, 0, -80, 360); g.lineTo(400, 360); g.lineTo(400, -260); g.closePath(); g.fill();
+  g.fillStyle = '#C9C0AC'; g.fillRect(-40, -40, 60, 14);                                    // poignée de portière arrière
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(-50, -230); g.quadraticCurveTo(-90, 0, -66, 330); g.lineTo(-52, 330); g.quadraticCurveTo(-76, 0, -38, -230); g.fill();
+  g.fillStyle = '#16181C'; g.beginPath(); g.ellipse(60, 360, 130, 110, 0, Math.PI, TAU); g.fill();    // passage de roue
+  g.restore();
+}
+function redCar(t) {                                         // voiture rouge vue de face (elle nous suit)
+  g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.ellipse(0, 150, 230, 30, 0, 0, TAU); g.fill();
+  g.beginPath(); g.moveTo(-210, 20); g.quadraticCurveTo(-220, 130, -190, 150); g.lineTo(190, 150); g.quadraticCurveTo(220, 130, 210, 20); g.quadraticCurveTo(160, -10, 0, -12); g.quadraticCurveTo(-160, -10, -210, 20);
+  g.fillStyle = lin(0, -20, 0, 150, [[0, '#FF5A5F'], [1, RED_CD]]); g.fill();
+  g.beginPath(); g.moveTo(-150, 0); g.quadraticCurveTo(-120, -110, 0, -116); g.quadraticCurveTo(120, -110, 150, 0); g.closePath(); g.fillStyle = lin(0, -116, 0, 0, [[0, '#8FB4D8'], [1, '#3E5A7A']]); g.fill();
+  g.fillStyle = RED_C; g.beginPath(); g.moveTo(-160, 4); g.quadraticCurveTo(-125, -124, 0, -130); g.quadraticCurveTo(125, -124, 160, 4); g.lineTo(150, 0); g.quadraticCurveTo(120, -110, 0, -116); g.quadraticCurveTo(-120, -110, -150, 0); g.fill();
+  for (const sd of [-1, 1]) { glow(sd * 140, 60, 120, 'rgba(255,250,220,0.9)', 0.75); rr(sd * 140 - 42, 44, 84, 34, 14, '#FFF8DC'); }
+  rr(-70, 80, 140, 40, 10, '#2A1015');
+}
+function shotM(t) {
+  const u = t - T.M;
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#101826'], [1, '#0B1019']]); g.fillRect(0, 0, 1080, 1920);
+  // dehors, par la vitre conducteur
+  g.fillStyle = lin(0, 300, 0, 1500, [[0, '#1B2A44'], [1, '#2A3550']]); g.fillRect(0, 280, 1080, 1260);
+  for (let i = 0; i < 3; i++) { const x = (1400 - ((t * 700 + i * 560) % 1700)); glow(x, 420, 200, 'rgba(255,196,110,0.9)', 0.45); }
+  g.fillStyle = '#0E1522'; g.fillRect(0, 1160, 1080, 400);
+  // cadre de la vitre
+  g.strokeStyle = '#1A2130'; g.lineWidth = 70; g.strokeRect(-20, 270, 1140, 1290);
+  // le rétro : coque crème, glace qui tourne vers l'extérieur
+  const pan = sm(T.turn[0], T.turn[1], t), z = 1 + 0.02 * u, red = sm(T.redcar - 0.2, T.redcar + 0.35, t);
+  const shake = 3 * Math.sin(t * 60) * (t > T.turn[0] && t < T.turn[1] ? 1 : 0);
+  g.save(); g.translate(560 + shake, 900); g.scale(z, z); g.rotate(-0.04);
+  shadow(60, 'rgba(0,0,0,0.6)', 0, 30);
+  g.fillStyle = lin(0, -380, 0, 380, [[0, '#F2EBDC'], [1, '#B8AE98']]); g.beginPath(); g.roundRect(-450, -360, 900, 720, 150); g.fill(); noShadow();
+  g.fillStyle = '#C5BBA5'; g.beginPath(); g.moveTo(450, -200); g.lineTo(560, -120); g.lineTo(560, 160); g.lineTo(450, 220); g.fill();            // pied du rétro
+  // glace : légère perspective quand elle tourne
+  g.save(); g.transform(1 - 0.06 * pan, 0.03 * pan, 0, 1, 0, 0);
+  g.beginPath(); g.roundRect(-410, -320, 820, 640, 120); g.save(); g.clip();
+  mirrorWorld(pan, t, red);
+  g.fillStyle = 'rgba(200,225,255,0.10)'; g.beginPath(); g.moveTo(-410, -320); g.lineTo(-150, -320); g.lineTo(-410, 0); g.fill();
+  g.restore();
+  g.strokeStyle = '#2A2F38'; g.lineWidth = 12; g.beginPath(); g.roundRect(-410, -320, 820, 640, 120); g.stroke();
+  g.restore();
+  g.restore();
+  vignette(0.45);
+  if (!MUET) {
+    const a1 = ss(T.yourcar, T.yourcar + 0.15, t) * (1 - ss(T.turn[0] - 0.2, T.turn[0], t)), w = pop(t, T.yourcar, 0.3);
+    if (a1 > 0.01) { g.save(); g.translate(800, 520); g.scale(w, w); plate('YOUR CAR', 0, 0, 58, '#FFFFFF', a1); g.restore();
+      g.save(); g.globalAlpha = a1; g.strokeStyle = '#FFFFFF'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(820, 580); g.lineTo(850, 700); g.moveTo(820, 690); g.lineTo(850, 700); g.lineTo(870, 670); g.stroke(); g.restore(); }
+    const a2 = ss(T.blind, T.blind + 0.12, t), w2 = pop(t, T.blind, 0.35);
+    if (a2 > 0.01) { g.save(); g.translate(330, 520); g.scale(w2, w2); plate('BLIND SPOT', 0, 0, 58, '#FFFFFF', a2, RED_C); g.restore(); }
+    stamp('NHTSA', 540, 1380, t, T.stamp1, -0.08);
+  }
+  if (t > T.honk && t < T.honk + 0.5) glow(330, 960, 300, 'rgba(255,250,220,0.8)', 0.4 * (1 - (t - T.honk) / 0.5));   // appel de phares avec le klaxon
+}
+
+// ------------------------------------------------------------------ W : branche gauche du volant, bouton CRUISE
+function shotW(t) {
+  const u = t - T.W;
+  // pare-brise : route de nuit, neige qui vient vers nous
+  g.fillStyle = lin(0, 0, 0, 900, [[0, '#1A2840'], [1, '#2E3A52']]); g.fillRect(0, 0, 1080, 900);
+  g.fillStyle = '#E6ECF4'; g.beginPath(); g.moveTo(460, 520); g.lineTo(620, 520); g.lineTo(1200, 900); g.lineTo(-120, 900); g.closePath(); g.fill();   // route enneigée
+  g.fillStyle = 'rgba(160,180,210,0.6)'; g.beginPath(); g.moveTo(520, 520); g.lineTo(560, 520); g.lineTo(640, 900); g.lineTo(440, 900); g.fill();
+  for (let i = 0; i < 70; i++) { const k = ((rnd(i) + t * (0.5 + 0.4 * rnd(i + 2))) % 1), x = 540 + (rnd(i + 5) - 0.5) * 1400 * k, y = 520 + (rnd(i + 8) - 0.6) * 700 * k;
+    g.fillStyle = `rgba(240,246,255,${0.9 * k})`; g.beginPath(); g.arc(x, y, 3 + 12 * k, 0, TAU); g.fill(); }
+  // tableau de bord et volant en gros plan (branche gauche)
+  rr(-40, 860, 1160, 1100, 0, lin(0, 860, 0, 1920, [[0, '#1C2330'], [1, '#0B1018']]));
+  g.save(); g.translate(540, 1240); g.scale(1 + 0.015 * u, 1 + 0.015 * u);
+  g.strokeStyle = '#151A22'; g.lineWidth = 150; g.beginPath(); g.ellipse(250, 260, 780, 760, 0, Math.PI * 0.85, Math.PI * 1.45); g.stroke();    // jante
+  g.fillStyle = lin(0, -200, 0, 400, [[0, '#2A3240'], [1, '#1A1F28']]); g.beginPath(); g.roundRect(-480, -150, 760, 420, 90); g.fill();        // branche
+  // boutons
+  const btn = (x, y, w, h, lab, col, lit, press) => { g.save(); g.translate(x, y + 8 * press);
+    shadow(14, 'rgba(0,0,0,0.6)', 0, 8 * (1 - press)); rr(-w / 2, -h / 2, w, h, 26, lin(0, -h / 2, 0, h / 2, [[0, '#3C4556'], [1, '#262D3A']])); noShadow();
+    g.font = '900 46px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = lit ? col : '#9AA6B6'; g.fillText(lab, 0, 4);
+    if (lit) glow(0, 0, 140, col, 0.35); g.restore(); };
+  const near = sm(T.reach[0], T.reach[1], t) * (1 - sm(T.slap, T.slap + 0.12, t));
+  btn(-250, -30, 300, 120, 'CRUISE', GREEN, near > 0.6 && t < T.slap ? 1 : 0, 0);
+  btn(100, -30, 240, 120, 'RES +', CYAN, 0, 0); btn(-250, 140, 300, 110, 'SET −', CYAN, 0, 0); btn(100, 140, 240, 110, 'CANCEL', CYAN, 0, 0);
+  // pictogramme régulateur sur CRUISE
+  g.restore();
+  // la patte du raton monte vers CRUISE ; la patte de papa l'écarte
+  const kx = lerp(120, 300, near) - 140 * sm(T.slap, T.slap + 0.15, t), ky = lerp(1900, 1270, near) + 260 * sm(T.slap, T.slap + 0.2, t) + 30 * jolt(t, T.slap, 1, 30, 8);
+  pawOnKid(kx, ky, -0.3, [-120, 2100]);
+  const da = sm(T.slap - 0.25, T.slap, t);
+  if (da > 0.01) { const sx = lerp(1250, 470, da) + 18 * Math.sin((t - T.wag) * 22) * (t > T.wag ? Math.exp(-(t - T.wag) * 2) : 0), sy = lerp(1050, 1060, da);
+    dadHand({ at: [sx, sy], from: [1300, 1500], ang: -0.25 }); }
+  vignette(0.4);
+  if (!MUET && t > T.slap) { const a = ss(T.slap, T.slap + 0.1, t); g.save(); g.globalAlpha = a; g.translate(290, 1210); g.strokeStyle = '#FF4A4A'; g.lineWidth = 22; g.lineCap = 'round';
+    const k = pop(t, T.slap, 0.3); g.scale(k, k); g.beginPath(); g.arc(0, 0, 200, 0, TAU); g.moveTo(-140, -140); g.lineTo(140, 140); g.stroke(); g.restore(); }
+}
+function pawOnKid(px, py, ang, from) {
+  const [c0, c1, c2] = SLEEVE_KID; g.save(); g.lineCap = 'round'; shadow(30, 'rgba(0,0,0,0.5)', 0, 16); g.strokeStyle = c0; g.lineWidth = 130;
+  g.beginPath(); g.moveTo(from[0], from[1]); g.quadraticCurveTo((from[0] + px) / 2, py + 160, px, py + 70); g.stroke(); noShadow();
+  g.lineWidth = 12; g.setLineDash([22, 24]); for (const [col, dx] of [[c1, -36], [c2, 32]]) { g.strokeStyle = col; g.beginPath(); g.moveTo(from[0] + dx, from[1]); g.quadraticCurveTo((from[0] + px) / 2 + dx, py + 160, px + dx * 0.8, py + 70); g.stroke(); }
+  g.setLineDash([]); g.restore();
+  g.save(); g.translate(px, py); g.rotate(ang); g.scale(2.6, 2.6); shadow(12, 'rgba(0,0,0,0.5)', 0, 5); g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 8, 30, 27, 0, 0, TAU); g.fill(); noShadow();
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(-19 + i * 12.7, -16); g.rotate(-0.28 + i * 0.19); rr(-6, -16, 12, 24, 6, '#3A3E45'); g.restore(); }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ P : page du manuel (texte exact du manuel Mazda3 2026, sans marque ni logo)
+function shotP(t) {
+  const u = t - T.P;
+  g.fillStyle = '#0D131D'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.translate(540, 960); g.rotate(0.02 - 0.004 * u); g.scale(0.95 + 0.016 * u, 0.95 + 0.016 * u); g.translate(-540, -960);
+  shadow(60, 'rgba(0,0,0,0.7)', 0, 30); rr(90, 360, 900, 1110, 30, '#F5F7FA'); noShadow();
+  rr(90, 360, 900, 110, [30, 30, 0, 0], '#23395E');
+  g.save(); g.font = '900 46px Inter, Arial, sans-serif'; g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.fillText("OWNER'S MANUAL", 140, 432); g.restore();
+  // pictogramme du régulateur (compteur + flèche) et titre
+  g.save(); g.translate(190, 560); g.strokeStyle = '#1E8A3A'; g.lineWidth = 9; g.beginPath(); g.arc(0, 10, 40, Math.PI * 0.85, Math.PI * 2.15); g.stroke(); g.beginPath(); g.moveTo(0, 10); g.lineTo(22, -14); g.stroke(); g.restore();
+  g.save(); g.font = '800 50px Inter, Arial, sans-serif'; g.fillStyle = '#121822'; g.textAlign = 'left'; g.fillText('Cruise Control', 260, 578); g.restore();
+  g.strokeStyle = '#E8343A'; g.lineWidth = 8; g.beginPath(); g.roundRect(130, 650, 820, 640, 20); g.stroke();
+  g.fillStyle = '#E8343A'; g.beginPath(); g.moveTo(170, 728); g.lineTo(200, 676); g.lineTo(230, 728); g.closePath(); g.fill(); g.fillStyle = '#FFF'; g.fillRect(197, 692, 6, 20); g.fillRect(197, 716, 6, 6);
+  g.save(); g.font = '900 44px Inter, Arial, sans-serif'; g.fillStyle = '#E8343A'; g.textAlign = 'left'; g.fillText('WARNING', 250, 718); g.restore();
+  const L = [['Do not use the cruise control under', 0], ['the following conditions. Otherwise,', 0], ['it may result in an accident.', 2], ['', 0],
+             ['• The vehicle is driven on slippery', 0], ['roads such as icy or snow-covered', 1], ['roads, and unpaved roads.', 0]];
+  const h1 = ss(T.hl1, T.hl1 + 0.7, t), h2 = ss(T.hl2, T.hl2 + 0.6, t);
+  const rows = L.map(([s, k], i) => ({ s, k, y: 800 + i * 64 }));
+  // surligneur : 1 = « icy or snow-covered roads » (sur « on ice »), 2 = « it may result in an accident » (sur « crash »)
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(255,224,70,0.95)';
+  rows.forEach(r => { if (r.k === 1) g.fillRect(160, r.y - 44, 690 * h1, 58); if (r.k === 2) g.fillRect(160, r.y - 44, 560 * h2, 58); });
+  if (h1 > 0) { g.fillRect(160, rows[4].y - 44, 690 * cl(h1 * 2), 58); }
+  g.restore();
+  g.save(); g.font = '800 44px Inter, Arial, sans-serif'; g.fillStyle = '#121822'; g.textAlign = 'left'; rows.forEach(r => g.fillText(r.s, 170, r.y)); g.restore();
+  g.fillStyle = 'rgba(40,50,60,0.16)'; for (let i = 0; i < 4; i++) g.fillRect(140, 1340 + i * 30, 760 - (i % 2) * 160, 14);
+  g.restore();
+  const hp = t < T.hl2 ? h1 : h2, row = t < T.hl2 ? 5 : 2, wl = t < T.hl2 ? 690 : 560;
+  if (hp > 0 && hp < 1) { g.save(); g.translate(160 + wl * hp, 800 + row * 64 - 20); g.rotate(-0.5); rr(-20, -150, 40, 150, 10, YEL); rr(-20, -12, 40, 24, 6, '#C9A21E'); g.restore(); }
+  vignette(0.4);
+}
+
+// ------------------------------------------------------------------ S : compteur, l'aiguille qui fait tomber des pièces
+const STEPS = [55, 60, 65, 70];
+const mphAt = t => t < T.climb[0] ? 50 : lerp(50, 70, sm(T.climb[0], T.climb[1], t));
+const stepT = STEPS.map(v => { let lo = T.climb[0], hi = T.climb[1]; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (mphAt(m) < v) lo = m; else hi = m; } return lo; });
+function shotS(t) {
+  const u = t - T.S, v = mphAt(t);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0B111B'], [1, '#121A27']]); g.fillRect(0, 0, 1080, 1920);
+  const cx = 540, cy = 860, R = 420, a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, ang = x => lerp(a0, a1, x / 120);
+  g.save(); g.translate(cx, cy); const z = 1 + 0.025 * u; g.scale(z, z); g.translate(-cx, -cy);
+  shadow(80, 'rgba(0,0,0,0.8)'); g.fillStyle = rad(cx, cy, 40, R + 60, [[0, '#1A2333'], [1, '#0C121C']]); g.beginPath(); g.arc(cx, cy, R + 50, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = '#2E3A4E'; g.lineWidth = 14; g.beginPath(); g.arc(cx, cy, R + 44, 0, TAU); g.stroke();
+  // zone au-dessus de 50 : elle se colore à mesure que l'aiguille y entre
+  g.lineWidth = 30; g.strokeStyle = 'rgba(60,200,120,0.55)'; g.beginPath(); g.arc(cx, cy, R - 20, ang(0), ang(50)); g.stroke();
+  g.strokeStyle = 'rgba(245,192,51,0.85)'; g.beginPath(); g.arc(cx, cy, R - 20, ang(50), ang(Math.max(50.01, v))); g.stroke();
+  for (let k = 0; k <= 120; k += 5) { const a = ang(k), big = k % 10 === 0, r0 = R - (big ? 70 : 50);
+    g.strokeStyle = k === 50 ? GOLD : '#C8D6E8'; g.lineWidth = big ? 10 : 5; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * (R - 36), cy + Math.sin(a) * (R - 36)); g.stroke();
+    if (big && k % 20 === 0 || k === 50) { g.font = `900 ${k === 50 ? 64 : 50}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = k === 50 ? GOLD : '#E6EEF8'; g.fillText(String(k), cx + Math.cos(a) * (R - 125), cy + Math.sin(a) * (R - 125)); } }
+  if (t > T.fifty) glow(cx + Math.cos(ang(50)) * (R - 125), cy + Math.sin(ang(50)) * (R - 125), 120, 'rgba(245,192,51,0.9)', 0.5 * pop(t, T.fifty, 1) - 0.2);
+  g.font = '800 40px Inter, Arial, sans-serif'; g.fillStyle = '#8FA3BC'; g.textAlign = 'center'; g.fillText('MPH', cx, cy + 150);
+  // aiguille (léger tremblement)
+  const na = ang(v + 0.4 * Math.sin(t * 40)); g.save(); g.translate(cx, cy); g.rotate(na); shadow(20, 'rgba(255,60,40,0.6)');
+  g.fillStyle = '#FF4A3A'; g.beginPath(); g.moveTo(-30, -12); g.lineTo(R - 40, -4); g.lineTo(R - 40, 4); g.lineTo(-30, 12); g.closePath(); g.fill(); noShadow(); g.restore();
+  g.fillStyle = '#2A3446'; g.beginPath(); g.arc(cx, cy, 46, 0, TAU); g.fill(); g.fillStyle = '#56647A'; g.beginPath(); g.arc(cx, cy, 20, 0, TAU); g.fill();
+  g.restore();
+  // pièces : une volée à chaque tranche de 5 mph, elles jaillissent de la pointe et tombent
+  stepT.forEach((ts, k) => { if (t < ts) return; const tip = [cx + Math.cos(ang(STEPS[k])) * (R - 60) * z, cy + Math.sin(ang(STEPS[k])) * (R - 60) * z];
+    for (let i = 0; i < 7; i++) { const s = t - ts, vx = (rnd(k * 9 + i) - 0.5) * 900, vy = -500 - 500 * rnd(k * 9 + i + 4), x = tip[0] + vx * s, y = tip[1] + vy * s + 1600 * s * s;
+      if (y > 2000) continue; coin(x, y, 34 + 10 * rnd(i + k), t * 9 + i); } });
+  // compteur d'argent : +21 ¢ par tranche
+  const n = stepT.filter(ts => t >= ts).length, last = n ? stepT[n - 1] : 1e9;
+  if (!MUET) {
+    const k = pop(t, last, 0.25); g.save(); g.translate(540, 1300); g.scale(k, k);
+    rr(-300, -80, 600, 160, 40, 'rgba(10,15,26,0.92)'); g.strokeStyle = GOLD; g.lineWidth = 6; g.beginPath(); g.roundRect(-300, -80, 600, 160, 40); g.stroke();
+    g.font = '900 84px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = GOLD; g.fillText(`+$${(0.21 * n).toFixed(2)}/gal`, 0, 4); g.restore();
+    const ra = ss(T.rate, T.rate + 0.15, t), w = pop(t, T.rate, 0.3);
+    if (ra > 0.01) { g.save(); g.translate(540, 300); g.scale(w, w); plate('EVERY +5 MPH = +21¢', 0, 0, 60, '#FFFFFF', ra, GOLD); g.restore(); }
+    stamp('FUELECONOMY.GOV', 540, 1100 + 0 * u, t, T.stamp3, 0.06);
+  }
+  vignette(0.45);
+}
+function coin(x, y, r, spin) {
+  const w = Math.abs(Math.cos(spin)) * 0.85 + 0.15;
+  g.save(); g.translate(x, y); g.scale(w, 1); shadow(10, 'rgba(0,0,0,0.5)', 0, 6);
+  g.fillStyle = lin(-r, -r, r, r, [[0, '#FFE58A'], [0.5, GOLD], [1, GOLD_D]]); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = GOLD_D; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, r * 0.75, 0, TAU); g.stroke();
+  g.font = `900 ${r}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = GOLD_D; g.fillText('$', 0, 2); g.restore();
+}
+
+// ------------------------------------------------------------------ K : le raton au volant lève les yeux au ciel
+function shotK(t) {
+  const u = t - T.K;
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#121A28'], [1, '#0A0F18']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = lin(0, 200, 0, 1100, [[0, '#1C2C48'], [1, '#2B3E5E']]); g.fillRect(0, 220, 1080, 860);
+  for (let i = 0; i < 3; i++) { const x = (t * 520 + i * 500) % 1500 - 200; glow(x, 420, 200, 'rgba(255,196,110,0.9)', 0.5); }
+  for (let i = 0; i < 60; i++) { const x = (rnd(i) * 1300 + t * (300 + 200 * rnd(i + 3))) % 1300 - 100, y = 220 + ((rnd(i + 7) * 860 + t * 160) % 860); g.fillStyle = 'rgba(240,246,255,0.7)'; g.beginPath(); g.arc(x, y, 4 + 5 * rnd(i + 11), 0, TAU); g.fill(); }
+  g.strokeStyle = '#1D2533'; g.lineWidth = 46; g.beginPath(); g.moveTo(1020, 340); g.quadraticCurveTo(1000, 220, 820, 210); g.lineTo(-20, 195); g.stroke();
+  rr(-40, 1060, 1160, 900, 40, lin(0, 1060, 0, 1920, [[0, '#1A2230'], [1, '#0D121B']]));
+  const roll = sm(T.roll, T.roll + 0.35, t) * (1 - sm(T.sigh + 0.3, T.sigh + 0.6, t)), sighK = Math.sin(Math.PI * cl((t - T.sigh) / 0.5));
+  g.save(); g.translate(540, 1500); g.fillStyle = SLEEVE_KID[0]; g.beginPath(); g.ellipse(0, 300, 560, 600, 0, Math.PI, TAU); g.fill(); g.restore();
+  g.save(); g.translate(540, 1010 + 10 * sighK); g.scale(3.0, 3.0);
+  raccoon(t, { baseX: 0, headDy: 175, eyes: 'open', eyeO: 1 - 0.35 * roll, lookY: -9 * roll, lookX: 3 * roll, brow: 0.25 * roll, mouth: t > T.sigh ? 'puff' : 'flat', ears: -0.1 * roll, tilt: -0.08 * roll });
+  g.restore();
+  vignette(0.5);
+}
+// papa final : trois coches, « Told you. », carton
+function badges(t) {
+  if (MUET) return;
+  const icons = ['mirror', 'cruise', 'money'];
+  icons.forEach((ic, i) => { const t0 = T.checks[i]; if (t < t0) return; const k = pop(t, t0, 0.4), a = ss(t0, t0 + 0.1, t), x = 160, y = 760 + i * 210;
+    g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(k, k); shadow(20, 'rgba(0,0,0,0.6)'); rr(-95, -85, 190, 170, 40, 'rgba(10,15,26,0.92)'); noShadow();
+    g.strokeStyle = STAMP; g.lineWidth = 6; g.beginPath(); g.roundRect(-95, -85, 190, 170, 40); g.stroke();
+    if (ic === 'mirror') { rr(-48, -42, 96, 70, 22, '#E9E2D2'); rr(-38, -32, 76, 50, 16, '#4A5C80'); g.fillStyle = RED_C; g.beginPath(); g.arc(-14, -6, 12, 0, TAU); g.fill(); }
+    if (ic === 'cruise') { g.strokeStyle = GREEN; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 36, Math.PI * 0.85, Math.PI * 2.15); g.stroke(); g.beginPath(); g.moveTo(0, 0); g.lineTo(20, -22); g.stroke();
+      g.strokeStyle = '#FF4A4A'; g.lineWidth = 8; g.beginPath(); g.moveTo(-44, -44); g.lineTo(44, 44); g.stroke(); }
+    if (ic === 'money') coin(0, -6, 40, 0);
+    g.fillStyle = STAMP; g.beginPath(); g.arc(70, 62, 30, 0, TAU); g.fill(); g.strokeStyle = '#0A1A10'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(56, 64); g.lineTo(66, 74); g.lineTo(84, 50); g.stroke();
+    g.restore(); });
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.9 + 0.1 * sm(T.carton, T.carton + 0.35, t);
+  g.save(); g.globalAlpha = a; g.translate(540, 420); g.scale(sc, sc);
+  rr(-440, -170, 880, 340, 44, 'rgba(10,15,26,0.93)'); g.strokeStyle = STAMP; g.lineWidth = 7; g.beginPath(); g.roundRect(-440, -170, 880, 340, 44); g.stroke();
+  g.restore();
+  txt('SEND THIS', 540, 350, 104 * sc, '#F4F1EA', a, 900); txt('TO YOUR DAD.', 540, 490, 104 * sc, STAMP, a, 900);
+}
+
+// ------------------------------------------------------------------ plans de papa
+function shotD1(t) {
+  const j = 26 * jolt(t, 0.02, 1, 34, 7);                       // la portière claque : tout tressaute
+  const up = sm(T.finger - 0.25, T.finger + 0.1, t), point = sm(V(1.97) - 0.1, V(2.3), t);
+  const hand = up > 0.01 ? { at: [lerp(980, 830, up) - 320 * point, lerp(1700, 960, up) - 40 * point], from: [1150, 1950], ang: lerp(0.2, -0.05, up) - 0.9 * point } : null;
+  const turnHead = 1 - sm(0.3, 0.65, t);                      // il regardait dehors ; la portière claque, il se tourne vers nous
+  dadShot(t, { jolt: j, brow: 0.35 + 0.25 * up, lookX: 12 * turnHead - 6 * point, headTilt: 0.07 * turnHead, hand, z: 1.75 + 0.05 * sm(0, 3.4, t) });
+}
+function shotD2(t) { const sn = ss(T.snow - 0.2, T.snow + 0.5, t); dadShot(t, { snow: sn, brow: 0.5, lookX: 8 * sn, headTilt: 0.05 * sn, z: 1.85 }); }
+function shotD3(t) { const r = sm(T.rub - 0.25, T.rub, t);
+  dadShot(t, { snow: 1, brow: 0.7, lookY: 4, z: 1.9, hand: r > 0.01 ? { at: [lerp(1000, 760, r), lerp(1750, 1080, r)], from: [1150, 1950], ang: -0.2, pose: 'rub', t } : null }); }
+function shotD4(t) {
+  const sm2 = sm(T.told - 0.15, T.told + 0.15, t), glint = t > T.told + 0.15 && t < T.told + 0.6;
+  dadShot(t, { snow: 1, brow: lerp(0.4, -0.1, sm2), eyes: sm2 > 0.5 ? 'closed' : 'open', mouth: 'smile', z: 1.95 + 0.04 * sm(T.D4, T.end, t), headTilt: 0.06 * sm2 });
+  if (glint) { const k = Math.sin(Math.PI * (t - T.told - 0.15) / 0.45); g.save(); g.translate(470, 790); g.rotate(0.6); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,255,230,${0.9 * k})`;
+    g.beginPath(); g.moveTo(0, -60 * k); g.lineTo(8, 0); g.lineTo(0, 60 * k); g.lineTo(-8, 0); g.closePath(); g.moveTo(-60 * k, 0); g.lineTo(0, 8); g.lineTo(60 * k, 0); g.lineTo(0, -8); g.closePath(); g.fill(); g.restore(); }
+  badges(t); carton(t);
+  vignette(0.35);
+}
+
+// ------------------------------------------------------------------ sous-titres de la série (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.12 * (1 - sm(a, a + 0.16, t)), size = 80, y = 1500, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['door', T.door], ['finger', T.finger], ['M', T.M], ['yourcar', T.yourcar], ['stamp1', T.stamp1], ['turn0', T.turn[0]], ['turn1', T.turn[1]],
+  ['redcar', T.redcar], ['honk', T.honk], ['blind', T.blind], ['D2', T.D2], ['snow', T.snow], ['W', T.W], ['slap', T.slap], ['wag', T.wag],
+  ['P', T.P], ['hl1', T.hl1], ['hl2', T.hl2], ['D3', T.D3], ['rub', T.rub], ['S', T.S], ['fifty', T.fifty], ['climb0', T.climb[0]],
+  ['stamp3', T.stamp3], ['rate', T.rate], ['K', T.K], ['roll', T.roll], ['sigh', T.sigh], ['D4', T.D4], ['told', T.told], ['carton', T.carton]];
+stepT.forEach((ts, k) => EV.push(['coin' + k, ts]));
+T.checks.forEach((ts, k) => EV.push(['check' + k, ts]));
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.M) shotD1(t); else if (t < T.D2) shotM(t); else if (t < T.W) shotD2(t); else if (t < T.P) shotW(t); else if (t < T.D3) shotP(t);
+  else if (t < T.S) shotD3(t); else if (t < T.K) shotS(t); else if (t < T.D4) shotK(t); else shotD4(t);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
