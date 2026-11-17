@@ -39,9 +39,11 @@ Unités : % regardé et partages ‰ = API (`mesures/stats_reels.csv`, par vue) 
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages ‰ | Commentaires | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | H+3 (3,0 h) | 2 054 | 1 798 | 42 % / 13,4 s | 33,4 % (API, `mesures/accroche_ig.csv`) | 12 | 1 | 0,5 ‰ (1) | 1 (sans doute le nôtre, épinglé) | API 16/11 20:38Z |
-| H+24 | | | | | | | | | |
+| H+24 (23,6 h) | 6 383 | 5 672 | 46 % / 14,6 s | 34,0 % | 40 | 10 | 1,25 ‰ (8) | 5 (dont le nôtre épinglé ≈ 4 d'inconnus, à vérifier) | API 17/11 17:14Z |
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend
 - **H+3 (observation, n = 1)** : vues au niveau de la file voisine (2 058 à 3,1 h), sous la pédale (3 081 à 4,9 h), la statique (3 500) et les essuie-glaces (7 289). **% regardé le plus bas du gel : 42 %** (pédale 57, essuie-glaces 58, statique 55, file voisine 49). J'aime 0,67 % des touchés (statique 1,7, file voisine 1,2). Partages 0,5 ‰ = médiane, loin du critère 1,5 ‰. Aucun commentaire d'inconnu. **Abandon < 3 s : 33,4 %** (critère < 27 %, médiane 32,5 %) : l'accroche débat ne retient pas mieux que la médiane ; à ce même relevé, pédale 26,1 %, statique 28,0 %, file voisine 31,3 %, essuie-glaces 35,3 % (âges différents).
 - Hypothèse à vérifier sur la courbe de rétention (panneau IG) : la fuite tient au thermomètre (7,3-13,8 s) ou au dessous sombre (13,8-22 s), risques écrits avant publication. Confiance faible : H+3 prédit mal (la pédale a eu une 2e vague), et c'est le 5e Reel du 16/11.
+- **H+24 (observation)** : 2e vague (2 054 → 6 383 vues entre H+3 et H+24). Au même âge : pédale 14 077, essuie-glaces 11 006, **lavage 6 383**, statique 4 432, file voisine 2 284 (3e sur 5). Commentaires 5 et enregistrements 10 = les plus hauts du gel à H+24 (pédale 2 et 9, essuie-glaces 3 et 6). Partages 1,25 ‰ (pédale 0,57, statique 1,6, essuie-glaces 0,27).
+- **Critères A7-A9 à H+24** : abandon < 3 s 34,0 % ✗ (< 27 %) ; partages 1,25 ‰ ✗ de peu (> 1,5 ‰) ; commentaires ≈ 4 d'inconnus ✓ (≥ 3), à confirmer en lisant les commentaires. Lecture provisoire : la question finale (A9) semble faire commenter ; l'accroche débat (A7) ne retient pas mieux à 3 s. n = 1, bloc jugé ensemble, verdict à H+72.
