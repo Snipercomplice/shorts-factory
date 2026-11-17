@@ -15,10 +15,10 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Partages > 3 ‰ (« send this to someone who drives the highway » vise un proche précis, comme la pince).
 - Ce qui pourrait le faire échouer : situation rare (personne ne l'a vécue cette semaine) ; vue de dessus moins vécue que la main sur la pince ; débat en commentaires sur « stay on the gas » (c'est pourtant ce que dit Michelin).
 - Ce qui ferait monter : « my dad told me this » en commentaires ; envoi aux jeunes conducteurs.
-- Pronostic de h : à écrire avant publication.
+- Pronostic de h : non chiffré ; 17/11 02:10 « c'est le moteur de réalisation qui n'arrive pas à bien interpréter » (la scène d'action vue de dessus rend mal), « publie tel quel ».
 
 ## Publication
-Feu vert de h : … · publish_at … · IG … / FB … (heure de Bruxelles)
+Feu vert de h : 17/11 01:13Z « publie tel quel » · publish_at 17/11 01:17Z · IG … / FB … (heure de Bruxelles)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
