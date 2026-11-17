@@ -49,6 +49,21 @@ Style: intimate, warm, quietly amazed, a hint of a smile. Let the question land 
 Pace: natural and flowing, like a good short-video narrator: never slow, never rushed, only brief breaths between sentences, a short pause after the question.
 #### TRANSCRIPT
 """,
+# « urgence » (17/11, Reel capot qui fume) : avertissement grave d'adulte à adulte, phrases nominales, pas de sourire
+            "urgence": """# AUDIO PROFILE
+A low, steady, deadly serious American narrator for a tense animated Short about a car fire. Think of a veteran
+firefighter talking one adult out of a fatal mistake, close to the microphone.
+## THE SCENE
+Night, roadside. Smoke is coming out of the hood and the listener's hand is already on the latch.
+### DIRECTOR'S NOTES
+Style: controlled urgency, never shouting, never a sales voice, never a smile. Short noun phrases land like snapshots,
+each followed by a small beat. The word "Don't." is a hard, quiet command on its own, after a clear pause. The image
+"a lid on a pan fire" is said plainly, as something everyone already knows. "The car: replaceable. You: not." is slow,
+dry and final, with a beat at each colon. The last line is lighter, with a hint of dry humor.
+Pace: measured, slightly slower than conversation, natural breaths between sentences. Read only the transcript, word
+for word, nothing added.
+#### TRANSCRIPT
+""",
 # « dialogue » (17/11, Reel « ce que papa dit ») : narratrice Kore + papa (voix d'homme) ; humour pince-sans-rire
             "dialogue": """# AUDIO PROFILE
 Two voices for a funny animated car Short.
