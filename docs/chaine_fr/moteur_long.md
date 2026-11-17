@@ -62,7 +62,8 @@ Chaque faute entendue par h = une entrée dans le fichier commun, le jour même.
 ```bash
 python3 tools/long_lib.py episodes_fr/<id> --plat build/<id>_long/script_plat.json
 WHISPER_MODEL=small python3 tools/align_voice.py build/<id>_long/script_plat.json episodes_fr/<id>/voix.mp3 episodes_fr/<id>
-#   (avant la voix : python3 tools/chapitres_long.py episodes_fr/<id> estimer, minutage à 2,6 mots/s)
+#   (avant la voix : python3 tools/chapitres_long.py episodes_fr/<id> estimer, minutage à 2,6 mots/s,
+#    ou au `debit_cible` du script.json s'il existe : ép. 2 = 3,0, référence « Cheat codes » du 15/11)
 #   l'IA écrit episodes_fr/<id>/decoupage/c1.json … c7.json (scènes de studio/flat2d/SCENES.md, heures relatives au chapitre)
 python3 tools/chapitres_long.py episodes_fr/<id> preparer   # un projet flat2d 16:9 par chapitre, chapitres.json/.txt
 python3 tools/lint_episode.py --long episodes_fr/<id>       # 5.2, 5.3, 5.5, score « risque diaporama » (B2)

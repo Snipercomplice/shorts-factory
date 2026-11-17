@@ -271,6 +271,7 @@ python3 tools/ecoute_mix.py export.mp4 --timeline essais/<film>/timeline.json --
    - **fond** trop fort (à moins de 6 dB de la voix sur une seconde où elle parle) ou trop faible (cibles de h :
      ≈ −20 dB sous la voix, audible dans les respirations).
    Le point 10 « Impact » (`tools/mesure_impact.py`) est appelé par l'outil pour chaque choc ; ses seuils vivent là-bas.
+   Le temps fort passe aussi `python3 tools/contraste_pic.py export.mp4 <pic> --timeline …` (h 17/11 : « la chute est au même niveau que le reste ») : le contraste vit dans l'image (pince : éclair ×1,66, plan entier qui change ×36), pas dans la sonie ; une pause juste avant ne suffit pas, il faut un creux de 3-5 s.
 3. **Écoute Gemini** quand un temps fort reste douteux après la mesure : ajouter `--gemini --reference <film aimé>:<t>`
    (comparaison A/B des chocs contre un choc que h a aimé, la pince : `/mnt/project-files/videos/demarrage/Demarrage_voix_v1.mp4:16.35`).
    ≈ 3,5 k tokens par appel, quota gratuit. Le jugement absolu de Gemini est instable (« plus fort / plus faible que la
