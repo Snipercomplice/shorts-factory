@@ -20,7 +20,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Pronostic de h : à demander avant publication.
 
 ## Publication
-Feu vert de h : en attente.
+Feu vert de h : « le reste, publie! » 17/11 21:43Z · publish_at 2026-11-17T22:20:00Z (23:20 Bruxelles, 30 min après le capot) · IG … / FB …
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
