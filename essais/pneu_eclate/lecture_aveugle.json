@@ -1,0 +1,30 @@
+{
+ "story": "A car suffers a front tire blowout while driving at night, causing violent steering wheel vibration. The driver panics and slams on the brakes, causing the vehicle to spin out of control across skid marks. An instructional overlay explains why hard braking during a blowout is dangerous. The video then demonstrates the proper technique: hold the wheel firmly, refrain from hard braking, steer smoothly against the pull, and turn on hazard lights to safely stabilize the vehicle.",
+ "problem": "Slamming on the brakes during a sudden tire blowout, which causes severe instability and spins the car out of control.",
+ "fix": "The driver holds the steering wheel firmly with both hands, avoids hard braking, counter-steers gently, and turns on hazard lights to maintain control.",
+ "first_frame": "The driver's arms and steering wheel are shaking violently, clearly signaling a sudden driving emergency and making the viewer want to see what caused it.",
+ "unclear": [
+  "Fine print body text on the Michelin tip card",
+  "Split steering wheel graphic in frame 17"
+ ],
+ "readable_on_phone": 7,
+ "one_fix": "Increase the text size on the Michelin advice card to make the explanation readable on small screens.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 1270,
+  "candidatesTokenCount": 274,
+  "totalTokenCount": 2968,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 181
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1089
+   }
+  ],
+  "thoughtsTokenCount": 1424,
+  "serviceTier": "standard"
+ }
+}

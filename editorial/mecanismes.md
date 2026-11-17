@@ -5,7 +5,7 @@ spectateur, où on l'a vu marcher, ce qu'on en a fait, ses limites et son **stat
 *observé ailleurs* → *essayé (n = 1)* → *tendance (n ≥ 2, même sens, comparé au même âge)* → *règle validée (h)*.
 On fusionne deux mécanismes voisins plutôt que d'en ajouter un ; un mécanisme peut redescendre. Sources détaillées en
 bas de page. Mise à jour : 15/11/2026 (chargeur électrique 17:05 ; manuel « rétention universelle » passé au crible 20:30 : 5, 9, 10, 13, 14 recalibrés, 17 ajouté).
-Les règles en vigueur sont dans `reglement.md` (16/11, gelé pendant 10 Reels mesurés) ; ici, des outils facultatifs.
+La règle en vigueur est `recette.md` (17/11, une page) ; ici, des outils facultatifs, à ne pas ajouter à un Reel de la recette.
 
 ## A. Ouvrir : créer la question
 
@@ -92,7 +92,7 @@ Les règles en vigueur sont dans `reglement.md` (16/11, gelé pendant 10 Reels m
 - Chez nous : pneus (laquelle ? → où est la date ? → et B ? → et la roue de secours ?).
 - Limites : sur 30 s, 2 boucles au plus ; l'imbrication à 3 niveaux sert la vidéo longue. Une boucle ouverte se ferme
   toujours. L'effet Zeigarnik qu'on cite pour ça ne tient pas en méta-analyse (Ghibellini & Meier 2025) ; le socle reste
-  l'écart d'information (Loewenstein, Kang). Règle 6 de `reglement.md` : jamais un moment sans question ouverte.
+  l'écart d'information (Loewenstein, Kang). Ancienne règle 6 (`archive/reglement_2026-11-16.md`) : jamais un moment sans question ouverte.
 - Statut : *observé ailleurs*, essayé partiellement ; lit bien nos résultats a posteriori (clé morte, rétroviseur) : *hypothèse*.
 
 **11. Voyager dans l'objet : un lieu, une action continue, la caméra qui entre dans le problème**
@@ -163,7 +163,7 @@ Les règles en vigueur sont dans `reglement.md` (16/11, gelé pendant 10 Reels m
 - **Sujet choisi parce qu'il est facile à dessiner** : portière, buée. *Observation, h 15/11.*
 - **Utile sans doute ni enjeu** : portière (abandon 30 %, partage 0,1 %), volant. *Tendance.*
 - **Titre permanent en haut** : jugé « pas esthétique » par h (15/11). Permis : une question de ≤ 5 mots les premières
-  secondes, qui part ensuite (règle 5 de `reglement.md`). *Préférence de h.*
+  secondes, qui part ensuite (recette, temps 0-4 s). *Préférence de h.*
 - **Mouvement décoratif pris pour du rythme** (molécules qui flottent, panoramique vide). *Observation.*
 - **Bras en bâton, plans en perspective mal dessinés** : « c'est pas beau ». *Préférence de h.*
 - **Erreur glissée exprès pour faire commenter** (« loi de Cunningham », un adage) : refusée, contraire à l'exactitude.

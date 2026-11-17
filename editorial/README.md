@@ -15,7 +15,8 @@ Mode d'emploi : skill `.claude/skills/cerveau-editorial/SKILL.md` (mandat de h d
 |---|---|---|
 | [audiences.md](audiences.md) | ce que chaque chaîne sait de son spectateur : ce qu'il croit, vit, craint ; faits et suppositions séparés | 1 section par chaîne |
 | [mecanismes.md](mecanismes.md) | bibliothèque créative : mécanismes vus chez des créateurs performants, ce qu'ils font dans la tête du spectateur, exemples, limites, statut chez nous | ≤ 25 mécanismes ; on fusionne plutôt qu'on empile |
-| [reglement.md](reglement.md) | règlement éditorial en 14 règles (sujet, ouverture, corps, forme, fin, méthode), gabarit du pitch, ce qui a été retiré le 16/11 et pourquoi | gelé pendant 10 Reels mesurés ; ne change qu'au bilan H+72, avec h |
+| [recette.md](recette.md) | **la** règle d'écriture : sujet, six temps du film, ce qu'on ne fait plus, test sur 5 Reels, gabarit du pitch (17/11) | change seulement au verdict des 5 Reels, avec h ; une décision de h s'y recopie avec `en_vigueur.json` |
+| [archive/](archive/) | règlement du 16/11 (14 règles, A1-A9, S1/S2, carton GUIDE), remplacé par la recette | ne se relit pas pour produire |
 | [experiences/INDEX.md](experiences/INDEX.md) | tableau de tous nos essais publiés : angle, mécanismes, hypothèse, résultat | 1 ligne par contenu |
 | [experiences/](experiences/) | une fiche par contenu publié (gabarit `GABARIT.md`) | ≤ 4 Ko par fiche |
 | [selection/](selection/) | une fiche de sélection par contenu à produire (gabarit `GABARIT.md`) | 1 fichier, aucun rendu |

@@ -33,7 +33,7 @@ Non vérifié (à lever par le premier essai) : qu'un message privé parte bien 
 
 ## « comment GUIDE » et A9 (gel) : décidé par h le 16/11/2026 22:00
 Le prochain Reel (3e du bloc A7-A9) reste normal. Les suivants : après la question A9, carton final de 2 s sans voix
-« Comment GUIDE + follow / free Winter Driving Manual », même ligne en légende (`editorial/reglement.md`, section
+« Comment GUIDE + follow / free Winter Driving Manual », même ligne en légende (décision archivée le 17/11 : la recette retire le carton de la vidéo, la légende peut garder la ligne ; `editorial/archive/reglement_2026-11-16.md`, section
 « Fin comment GUIDE »). Au bilan, les commentaires GUIDE comptés par `verifier` sont retirés du total des commentaires.
 Risque connu : Instagram a dit en 2024 que demander un mot en commentaire peut limiter la portée (usage façon ManyChat
 non visé) ; à surveiller sur le balayage 3 s et les vues des Reels à carton.

@@ -1,4 +1,8 @@
-# Règlement éditorial (en vigueur depuis le 16/11/2026)
+# Règlement éditorial du 16/11/2026 (ARCHIVÉ)
+
+> **Archivé le 17/11/2026** : remplacé par `../recette.md` (demande de h, 17/11 00:52-00:54 : « on s'est éloigné de
+> quelque chose […] reprends les formats des reels qui ont percé » ; « le but étant de trouver la recette »). Gardé pour
+> l'historique : ses règles d'écriture, les accents A1-A9, la structure S1/S2 et le carton GUIDE ne s'appliquent plus.
 
 Accepté par h le 16/11/2026 01:46 (« ok! »), fil « Simplifier les règles éditoriales surapprises ». Il **remplace** le
 filtre de sujet (ancienne étape 1 de `cerveau-editorial`), la check-list 10 points (ancien `methode_retention.md`, dans

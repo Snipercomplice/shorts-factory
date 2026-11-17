@@ -1,6 +1,6 @@
 # Leçons actives (contexte de démarrage)
 
-Règles en vigueur au 16/11/2026, tirées de `lecons_archive.md` (historique intégral, par `grep` seulement). Plafond 8 Ko. Copie versionnée : `docs/lecons_actives.md`, recopiée à chaque modification. Conception : skill `cerveau-editorial` et `editorial/reglement.md` ; réalisation : skill `film-canvas`.
+Règles en vigueur au 17/11/2026, tirées de `lecons_archive.md` (historique intégral, par `grep` seulement). Plafond 8 Ko. Copie versionnée : `docs/lecons_actives.md`, recopiée à chaque modification. Conception : skill `cerveau-editorial` et `editorial/recette.md` ; réalisation : skill `film-canvas`.
 - Nouvelle erreur : ligne datée en fin de `lecons_archive.md` + entrée « LEÇON » au journal. Elle n'entre ici que si elle vaut pour tous les fils, et en disant ce qu'elle remplace.
 - Une règle dépassée sort d'ici (elle reste dans l'archive).
 
@@ -13,8 +13,8 @@ Règles en vigueur au 16/11/2026, tirées de `lecons_archive.md` (historique int
 6. **Payant.** Aucun générateur ni service payant (direction du 11/11 : pas de Gemini image, Canva IA, FLUX, ElevenLabs). Jamais de relance facturée « pour réessayer ».
 7. **GitHub = Claude seul.** Claude fusionne et ferme ses PR ; ne jamais demander à h de le faire. Chaque fil fusionne ou ferme sa PR avant de se clore.
 8. **Outils : stabilisation, pas interdiction** (h 12/11). Pas d'outil nouveau par curiosité ; un outil nouveau seulement pour un problème précis, avec un avantage démontré vite sur un cas réel, licence vérifiée.
-9. **Règlement éditorial** (h 16/11 01:46 ; remplace « Claude décide seul », le filtre des succès, la check-list 10 points, les grilles et l'étalon du 15/11) : `editorial/reglement.md`, 14 règles. Avant tout dessin, voix ou son : un pitch de 10 lignes que h accepte ou tue ; ensuite Claude réalise seul et h évalue le film fini. Accents A1-A6 décidés par h le 16/11 12:41 (spectateur héros, ≥ 3 maillons, « c'est pour ça que… », chiffre vivant ; même durée). Règlement **gelé pendant 10 Reels mesurés** : il ne change qu'à un bilan H+72 sur relevés, jamais après un film, un refus ou une référence extérieure. Gel : `plans/routine_consigne.md`.
-10. **Mesure honnête.** Juger sur les stats (H+24, H+72), pas sur l'avis d'un juge IA (corrélation ≈ 0). Trois Reels mesurent la stabilité du processus, pas la viralité d'un format. Deux tableaux séparés : productivité du studio (tokens par film, temps, retours de h, défauts trouvés avant livraison) et performance du contenu (% regardé, durée moyenne, partages ‰, abonnés). Un constat sur 2 jours = « règle provisoire ».
+9. **Recette des Reels** (h 17/11 ; remplace le règlement du 16/11, ses accents A1-A9, les structures S1-S10, l'accroche « trigger » et le carton GUIDE, archivés dans `editorial/archive/`) : `editorial/recette.md`, une page tirée de la pince, du garage et de la clé morte. Sujet à fort enjeu réglé par UN geste ; six temps, 27-29 s, 65-80 mots ; « Dad's trick » et phrase d'envoi. Pitch de 8 lignes accepté par h avant tout dessin. **Une règle d'écriture nouvelle remplace une ligne de la recette ou n'entre pas** ; la recette ne change qu'à son verdict (H+24 du 5e Reel), avec h.
+10. **Mesure honnête.** Juger sur les stats (H+24, H+72), pas sur l'avis d'un juge IA (corrélation ≈ 0). Jamais de verdict avant H+24 (clé morte : 2,3 k à H+3, 15,7 k à H+24 ; garage : 9 k à H+12, 66 k à H+24). Deux tableaux séparés : productivité du studio (tokens par film, temps, retours de h, défauts trouvés avant livraison) et performance du contenu (% regardé, durée moyenne, partages ‰, abonnés). Un constat sur 2 jours = « règle provisoire ».
 
 ## B. Conventions de travail
 - Heures en heure de Paris pour h ; créneaux de publication comptés en journée de New York (3 Reels/jour au plus).
