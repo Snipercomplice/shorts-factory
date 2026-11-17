@@ -79,6 +79,23 @@ plain and sincere, not a slogan.
 Pace: normal conversation, natural breaths between sentences. Read only the transcript, word for word, nothing added.
 #### TRANSCRIPT
 """,
+# « confidence_nuit » (17/11, Reel 5 « jusqu'ici », voiture tombée à l'eau) : même narratrice que « confidence », voix
+# féminine claire, mais situation grave de nuit : ni sourire ni amusement, calme et proche ; la phrase du creux plus basse
+            "confidence_nuit": """# AUDIO PROFILE
+A young American woman, late twenties, with a clear, light female voice, telling a close friend something that could
+save her life. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.
+## THE SCENE
+Night. She is quietly walking her friend through a car going into dark water, as if it were happening right now.
+### DIRECTOR'S NOTES
+Style: natural, conversational, calm and close, like a real person talking, never a trailer, never an announcer, never
+a sales voice, no smile. First sentence: plain and steady, with a small pause before "You've got until it gets up to
+here." The "I" sentence is a small honest confession. The sentence starting with "But" is plain and serious. The
+sentence starting with "What actually" is quieter, slower and closer, almost confidential. The last sentence is firm
+and warm, like telling a friend exactly what to do.
+Pace: normal speaking speed, small breaths between sentences, a short beat before "But" and before "What actually".
+Read only the transcript, word for word, nothing added.
+#### TRANSCRIPT
+""",
 # « dialogue » (17/11, Reel « ce que papa dit ») : narratrice Kore + papa (voix d'homme) ; humour pince-sans-rire
             "dialogue": """# AUDIO PROFILE
 Two voices for a funny animated car Short.
