@@ -28,8 +28,8 @@ Bras du test d'ouverture : N (enjeu sans faute prêtée), Reel 5, paire 3 (compa
 0 s : habitacle de nuit, l'eau noire monte contre la vitre conducteur éclairée par le tableau de bord, une main gantée
   serrée sur le volant puis qui lâche (main qui agit) ; son net à 0,0 s : impact dans l'eau (éclaboussure Mixkit),
   ambiance : eau qui gargouille contre la carrosserie. Aucun texte écrit.
-Script (5 temps, 60 mots) : voir plus bas.
-Le geste (UN, dit par le narrateur) : « Seatbelt off. Window down. Let the water in. » On voit : le doigt sur
+Script (5 temps, 71 mots) : voir plus bas.
+Le geste (UN, dit par la narratrice) : « So get that belt off and put the window down right now, even with the water pouring in. That's how you get out. » On voit : le doigt sur
   l'interrupteur, la vitre qui descend, l'eau qui entre, puis la sortie à l'air libre (plein écran).
 À qui il pense à 3 s : le proche qui roule tous les jours le long d'un canal, d'un fleuve, d'un quai ; l'ado qui vient
   d'avoir son permis ; le copain sûr de « casser la vitre ». Pourquoi : rendre service (la vie) et avoir raison contre le
@@ -38,17 +38,17 @@ Sources : Giesbrecht G., « The Evidence Base for a New "Vehicle in Water" Emerg
   le 17/11). Doublon : aucun Reel publié sur l'eau ; ép. 31 « moteur calé dans l'eau » = route inondée, autre sujet.
 ```
 
-## Script (Kore, narratrice, 60 mots)
+## Script (Kore, narratrice, 71 mots)
 | Temps | Voix | Image (objet réel, schéma réduit à une étiquette) |
 |---|---|---|
 | 0-4 s | « Your car just went into a lake. You've got about a minute. » | Vitre conducteur, l'eau noire monte dessous ; tableau allumé ; impact dans l'eau à 0,0 s. Ligne d'eau = jauge. |
 | 4-10 s | « I always thought you just wait till it fills up, then open the door. » | La caméra recule : habitacle, la main ouvre la ceinture à moitié puis s'arrête, on « attend ». (réplique citable, T6) |
 | 10-16 s | « But that door's not moving. All that water outside is pressing it shut. » | L'épaule et la main sur la poignée poussent : la porte ne bouge pas ; à travers la vitre, l'eau dehors plus haute que dedans. Une étiquette fine « WATER PRESSURE » sur le joint de porte, rien d'autre. Étiquette source « GIESBRECHT, 2016 » dans le plan. |
 | 16-20 s (creux) | « Your window switch still works. But not for long. » (voix plus basse, proche) | Plan plus sombre et plus froid : le tableau de bord vacille, l'eau à deux doigts du haut de la vitre, son étouffé, musique retirée, presque immobile. |
-| 20-22 s | « Seatbelt off. Window down. Let the water in. That's your way out. » | Gros plan : la boucle saute, le doigt écrase l'interrupteur, la vitre descend, l'eau s'engouffre (son net). |
+| 20-22 s | « So get that belt off and put the window down right now, even with the water pouring in. That's how you get out. » (dit comme à une amie, pas en ordres) | Gros plan : la boucle saute, le doigt écrase l'interrupteur, la vitre descend, l'eau s'engouffre (son net). |
 | 22-24,5 s (pic) | — | **Seul plein écran du film** : sortie par la fenêtre, on crève la surface ; froid bleu → lumière chaude d'un lampadaire sur l'eau, la musique part pleinement, le toit de la voiture s'enfonce sous nous. Carton centré : « WINDOW. NOT DOOR. » Fin 1,5 s après. |
 
-Mots : 12 + 14 + 13 + 9 + 12 = 60 (dans 55-72 du § 2 ; recompté par `lint_episode.py` au rendu).
+Mots : 12 + 14 + 13 + 9 + 23 = 71 (dans 55-72 du § 2 ; recompté par `lint_episode.py` au rendu). Ligne du geste réécrite le 17/11 21:25 : plus de formules nominales (« Seatbelt off. Window down. »), rejetées par h sur le capot.
 
 ## Contraste (règle T5 sur main, PR #360)
 - Creux de 4 s (16-20 s) : moins de mouvement, image plus sombre et plus froide (lumière du tableau qui vacille), son
