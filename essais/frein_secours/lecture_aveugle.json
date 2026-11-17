@@ -1,0 +1,37 @@
+{
+ "story": "The video starts with a car driving at 50 mph while the main brake pedal is pushed all the way to the floor. It addresses the common belief that engaging the electronic parking brake at high speeds will instantly lock the rear wheels and cause a crash. The animation explains that electronic parking brakes have a built-in emergency braking feature described in car manuals. To use it during brake failure, drivers must pull up and hold the EPB switch continuously until the vehicle comes to a complete stop. The video ends with a summary prompt to share this tip with new drivers.",
+ "problem": "Brake pedal failure while driving at speed, and the common misconception that using the electronic parking brake switch will lock up the wheels violently.",
+ "button": "The Electronic Parking Brake (EPB) button marked with a '(P)'. In an emergency, you should pull up and hold the switch continuously until the vehicle stops completely.",
+ "adult": "It is made for adults and teenage drivers because it deals with vehicle mechanics, emergency driving techniques, and car manual instructions.",
+ "facts": [
+  "The Electronic Parking Brake (EPB) serves as an emergency braking system if main brakes fail.",
+  "Using the EPB at speed does not lock wheels uncontrollably; it initiates controlled emergency deceleration.",
+  "Emergency EPB braking functions only while holding/pulling the switch continuously.",
+  "Releasing the EPB switch stops the emergency braking action."
+ ],
+ "share": "Yes, to family members and new drivers who drive modern vehicles with electronic parking brakes so they know what to do in case of brake failure.",
+ "first_frame": "It shows a speedometer at 50 MPH and a foot pressing a brake pedal. It raises immediate curiosity about braking at high speed, making you want to watch the next frame.",
+ "unclear": [
+  "The small body text on the owner's manual page in frames 17-20 is difficult to read on smaller displays."
+ ],
+ "readable_on_phone": 8,
+ "one_fix": "Enlarge and zoom in on the excerpt text from the owner's manual to make it easier to read quickly on mobile screens.",
+ "_modele": "gemini-3.5-flash",
+ "_usage": {
+  "promptTokenCount": 1339,
+  "candidatesTokenCount": 476,
+  "totalTokenCount": 2633,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 250
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 1089
+   }
+  ],
+  "thoughtsTokenCount": 818,
+  "serviceTier": "standard"
+ }
+}
