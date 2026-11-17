@@ -239,7 +239,7 @@ vérifié** (pourquoi). Pas de note sur 10.
       d'envoyer ; s'il en reste une, elle sort.
    3. **Avant 8 s** : y a-t-il une deuxième raison de rester (nouvelle question, preuve, enjeu qui monte) ?
    4. **Couleur** : l'orange n'est-il que sur l'élément critique (mot clé, pièce en cause) ?
-   5. **Mouvement** : chaque mouvement de caméra ou d'objet sert-il le récit (révéler, comparer, marquer une étape) ?
+   5. **Changement d'état** (T5, h 17/11 19:15, remplace « Mouvement ») : son coupé, chaque fenêtre de 5 s se décrit-elle par un verbe d'état sur l'objet ou la jauge (« tombe », « monte », « serre », « s'arrête ») ? Le résultat tombe-t-il à 82-88 % et la vidéo finit-elle 1,5 s au plus après ? Noter les fenêtres sans verbe.
    6. **Ce qui arrête le pouce entre 0 et 1,5 s** : nommer le mécanisme et la seconde où il agit. Rupture (image ou son
       inattendu), trou de curiosité (question ou affirmation qu'on veut voir résolue) ou enjeu (danger, perte possible,
       sans prêter de faute au spectateur). Au moins un des trois. Sources : réflexe d'orientation vers la nouveauté
