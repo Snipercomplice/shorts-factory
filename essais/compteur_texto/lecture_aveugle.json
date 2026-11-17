@@ -1,0 +1,30 @@
+{
+ "story": "An animated video illustrates how far a driver travels blindly during a typical 5-second text message at various speeds. At 25 mph, taking your eyes off the road covers 61 yards blind, while at 45 mph it expands to 110 yards—the entire length of a football field. At 65 mph, the blind distance reaches 159 yards, leaving the driver completely unaware of a stopped car ahead. The driver rear-ends the vehicle at full speed before looking up. The video ends by reminding viewers that the driver never saw the obstacle and urging them to share the message.",
+ "message": "Never text and drive because looking away for just five seconds blinds you for huge distances, making crashes unavoidable.",
+ "numbers": "1 text equals 5 seconds with eyes off the road; 25 MPH results in 61 yards blind; 45 MPH results in 110 yards blind (the full football field); 65 MPH results in 159 yards blind.",
+ "first_frame": "The opening frame states that 1 text equals 5 seconds of driving blind and sets up a visual comparison with a football field at 25 MPH, which makes you want to see how the distance expands at higher speeds.",
+ "unclear": [
+  "The small text logo at the top reading 'NHTSA' is easy to miss on small screens."
+ ],
+ "readable_on_phone": 9,
+ "would_send": "I would send this to friends or family members who check their phones behind the wheel to give them a clear visual representation of how far they drive blindly.",
+ "one_fix": "Add a more impactful crash graphic or bold red warning highlight immediately before the collision to heighten the dramatic urgency.",
+ "_modele": "gemini-3.6-flash",
+ "_usage": {
+  "promptTokenCount": 24411,
+  "candidatesTokenCount": 390,
+  "totalTokenCount": 25713,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 211
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 24200
+   }
+  ],
+  "thoughtsTokenCount": 912,
+  "serviceTier": "standard"
+ }
+}
