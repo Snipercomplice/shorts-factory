@@ -54,6 +54,23 @@ regardé seul, les partages seuls, le ratio vues ÷ portée (clic pompe 2,60, ja
     après un seul film, un refus ou une référence extérieure (audit, Gemini, compte concurrent).
 14. Avant chaque publication, h écrit son pronostic (< 3 k, 3-10 k, > 10 k) dans la fiche d'expérience.
 
+## Format papa (h, 17/11/2026 01:15 Bruxelles) : pour les 3 prochains Reels, remplace A7-A9, S1-S10 et la fin GUIDE
+Décision de h sur carte (« Format papa, autre sujet ») après « on s'est éloigné de quelque chose, reprends les formats des
+reels qui ont percé » (17/11 00:52). Analyse : `recherche/format_reels_perces_2026-11-17.md`. Le gel de 10 Reels est levé
+par cette décision ; nouveau test : 3 Reels au format papa, une seule variable = le sujet.
+- **Script figé, 6 phrases, 65-80 mots, ≤ 30 s** (pince 68 mots / 29 s, garage 78 / 28,6 s, clé morte 70 / 27,4 s) :
+  1. 0 s : une situation que tu vis ou un problème que tu as maintenant (« Ever jump-started a car? », « Your key fob just died? ») ;
+  2. la croyance dite à voix haute (« …right? ») ;
+  3. « But » + le danger caché, montré à l'image ;
+  4. une autorité en une ligne (manuel du constructeur, CDC, NHTSA) ;
+  5. « Dad's trick: » + UN geste qui règle le problème, et son résultat ;
+  6. « Now send this to someone who… ».
+- **Sujet** : enjeu lourd (corps, feu, explosion, dépanneuse ou centaines de $) dans une situation de la semaine, réglé par un
+  geste contre-intuitif ; preuve de percée ailleurs et source primaire au pitch (le format seul a fait 3/9).
+- **Retirés pour ce test** : A7 (question débat oui/non), A8 (métaphore drôle), A9 (« Be honest… »), structures du
+  catalogue, relances imposées, carton GUIDE. Gardés : style pince (image, voix Kore conteur, sous-titres, Vastness
+  ≈ −20 dB sous la voix, repères sonores nets), pitch accepté par h, pronostic de h, feu vert de h.
+
 ## Accents (h, 16/11/2026 12:41)
 Décision de h après l'analyse de deux Reels « mécanisme » à 770 k et 19 M (`recherche/reels_mecanisme_longs_2026-11-16/`) :
 « on garde notre durée mais on accentue tout le reste comme ils font […] on a les bons réflexes mais pas assez aiguisés ».
