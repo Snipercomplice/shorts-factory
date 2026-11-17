@@ -14,7 +14,7 @@
        E1 18,95-20,0 le bouton START : le pouce ganté presse, l'anneau s'éteint (le moteur se tait)
        E2 20,0-26,4  plan large depuis 100 pieds : la voiture au loin, la cote « 100 FT » au sol, le téléphone « 911 » en main ;
                      sur « replaceable » le feu sort par les jointures, capot toujours fermé ; on est loin
-       F  26,4-fin   carton « SMOKE UNDER THE HOOD? / KEEP IT SHUT. »
+       F  26,6-28,6  carton « SMOKE UNDER THE HOOD? / KEEP IT SHUT. » (aucune phrase d'envoi : h 17/11 16:30)
      Couleurs : nuit (#05080D → #0E1621), métal graphite, lumière froide d'un lampadaire ; l'orange n'est que dans le feu
      (l'élément critique) et le mot clé des sous-titres. Étiquettes techniques fines. Ni raton ni papa.
      Voix : voix/voix_montee.wav (reperes.json) décalée de VD. Sons : window.timeline() → timeline.json → son.py.
@@ -29,13 +29,15 @@ const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u
 const ICE = '#DCE6F2', ICE_D = '#8FA0B5', LINE = 'rgba(220,230,242,0.85)';
 const FIRE = '#FF7A1F', FIRE_L = '#FFC266', FIRE_D = '#B8380F';
 // ------------------------------------------------------------------ temps (voix/reperes.json + VD)
-const VD = 0.6, V = x => x + VD;
+// les nombres ci-dessous sont les temps de la 1re version du montage ; VMAP les envoie sur le montage resserré (17/11 16:40, 24-27 s)
+const VMAP = [[0.0, 0.0], [1.194, 1.194], [1.494, 1.394], [2.874, 2.774], [3.324, 3.224], [3.815, 3.715], [4.365, 4.265], [6.402, 6.302], [6.752, 6.552], [9.159, 8.959], [9.459, 9.159], [9.894, 9.594], [10.094, 9.794], [11.807, 11.507], [12.357, 12.007], [13.987, 13.637], [14.337, 13.887], [15.707, 15.257], [15.907, 15.457], [16.694, 16.244], [16.944, 16.494], [18.361, 17.911], [18.811, 18.211], [19.394, 18.794], [19.794, 19.094], [20.443, 19.743], [20.693, 19.893], [21.637, 20.837], [21.887, 20.987], [22.943, 22.043], [23.293, 22.293], [23.709, 22.709], [23.909, 22.909], [24.474, 23.474], [24.874, 23.774], [25.161, 24.061], [25.361, 24.261], [25.676, 24.576]];
+const VD = 0.6, V = x => { const m = VMAP; if (x <= m[0][0]) return x + VD; for (let i = 1; i < m.length; i++) if (x <= m[i][0]) { const [a0, b0] = m[i - 1], [a1, b1] = m[i]; return b0 + (a1 > a0 ? (x - a0) / (a1 - a0) : 0) * (b1 - b0) + VD; } const l = m[m.length - 1]; return x - l[0] + l[1] + VD; };
 const T = {};
 T.handIn = 0.35; T.under = V(1.68); T.dont = V(3.32); T.B = V(4.37) - 0.22; T.thaw = V(4.37); T.peek = V(5.71);
 T.C = V(6.75) - 0.2; T.pan = V(8.07); T.lift = V(9.49); T.air = V(10.30); T.flare = V(11.81) + 0.06; T.front = V(12.74); T.recoil = V(13.30);
 T.D = V(14.34) - 0.25; T.hl = [V(16.97), V(17.97) + 0.35];
 T.E1 = V(18.81) - 0.25; T.press = V(19.45); T.E2 = V(19.79) + 0.25; T.feet = [V(20.72), V(21.64)]; T.phone = V(21.92);
-T.burst = V(23.91); T.F = V(25.68) + 0.3; T.carton = T.F + 0.15; T.end = V(28.01) + 0.75;
+T.burst = V(23.91); T.F = V(25.68) + 0.3; T.carton = T.F + 0.15; T.end = V(25.68) + 1.8;   // h 17/11 16:30 : plus de phrase d'envoi ; le carton tient 1,35 s
 window.DUR = T.end; window.SHOTS = [0, T.C, T.D, T.E1, T.E2, T.F, T.end]; window.COUPES = [T.C, T.D, T.E1, T.E2, T.F];
 const SEGS = [
   [0.00, 1.19, ["Smoke", 0.60, "under the hood."]],
@@ -50,10 +52,9 @@ const SEGS = [
   [18.81, 20.44, ["Engine off.", 19.79, "Everyone out."]],
   [20.69, 22.94, ["*A hundred feet* away,", 21.89, "phone to 911."]],
   [23.29, 24.47, ["The car:", 23.91, "replaceable."]],
-  [24.87, 25.68, ["You: *not.*"]],
-  [26.13, 28.01, ["Send this to the friend", 27.12, "who'd peek anyway."]]];
+  [24.87, 25.68, ["You: *not.*"]]];
 const SUBS = []; for (const [a, b, parts] of SEGS) { const cuts = [a, ...parts.filter(p => typeof p === 'number'), b], txts = parts.filter(p => typeof p === 'string');
-  txts.forEach((p, i) => SUBS.push([cuts[i] + VD, cuts[i + 1] + VD + (i === txts.length - 1 ? 0.12 : -0.02), p])); }
+  txts.forEach((p, i) => SUBS.push([V(cuts[i]), V(cuts[i + 1]) + (i === txts.length - 1 ? 0.12 : -0.02), p])); }
 
 // le temps du monde s'arrête sur « Don't. » et repart au plan B
 const tw = t => t < T.dont ? t : t < T.thaw ? T.dont : t - (T.thaw - T.dont);
