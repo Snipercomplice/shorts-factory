@@ -1,4 +1,5 @@
 # Historique
+- 17/11 · Moteur à sujets (`tools/moteur_sujets.py`, `sujets/moteur/`) : demande prouvée (Shorts qui battent leur chaîne) + preuve de partage (partages TikTok lus sur le Mac), note sur 14 partage d'abord, portes source / vrai / pas déjà fait ; calage sur 9 de nos Reels (ρ = −0,08 : le partage d'une vidéo isolée ne prédit rien) ; test à l'aveugle moteur contre Claude écrit d'avance ; premier lot de 16 sujets ; attend h.
 - 17/11 : capot v4 (en_ep68_hoodfire) en ligne, IG 21:47Z, FB 21:45Z (Reel 1 du test d'ouverture).
 - 17/11 · Reel 5 « jusqu'ici » (en_ep72_sinking, bras N) produit : voix Kore (nouveau profil `confidence_nuit` dans `tools/voix_gemini.py`), film Canvas 23,3 s (`essais/eau/`), creux à l'interrupteur puis pic plein écran (luminance ×5,9, mouvement ×68 à `contraste_pic.py`), son 0 bloquant ; attend h.
 - 17/11 · Galette (en_ep70_spare) v2 aux trois traits des gagnants (h 21:05) : nuit éclairée par les feux de détresse dès 0,08 s, coupe des deux pneus (Michelin), pneu qui lâche dans un éclair d'étincelles ; `contraste_pic.py` ×4,0 / ×16,7 ; en attente de h.

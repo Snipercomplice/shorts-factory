@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Moteur à sujets : lire le lot (`sujets/moteur/lot_2026-11-17.md`) et dire si on lance le test à l'aveugle moteur contre Claude, puis si le moteur tourne chaque lundi (fil « Construire le moteur à sujets »)
 - Reel 5 « jusqu'ici » (voiture tombée à l'eau, `videos/eau/v1/Eau_Instagram.mp4`, 23,3 s) : regarder, écouter, dire « publie » + créneau (18/11 au plus tôt) + pronostic, ou ce qui cloche (fil « Produire le Reel voiture tombée à l'eau »)
 - Ligne T4 de la recette à trancher : « résultat à 82-88 % » et « fin ≤ 1,5 s après » ne tiennent pas ensemble sur 25 s (le radiateur a gardé la fin courte : résultat à 85-91 %) ; fil « Produire le Reel 4 second radiateur »
 - Reel « capot qui fume » (en ligne 17/11 22:47 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire le Reel capot qui fume »)
