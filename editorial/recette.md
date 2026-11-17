@@ -23,8 +23,10 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
 | 21-26 s | **« Dad's trick: » + UN geste** | Papa fait le geste et **le résultat se voit tout de suite** (le moteur part, la voiture sort). |
 | 26-29 s | **« Now send this to someone who… »** (quelqu'un de précis : « with jumper cables ») | Carton centré de ≤ 5 mots qui répète le geste (« LAST CLAMP: BARE METAL. »). |
 
-Fixe d'un Reel à l'autre : palette nuit de la pince (`tools/univers_canvas.js`), raton et papa, un seul lieu,
-5-6 plans, sous-titres en bas, sons réels Mixkit quand ils racontent, Vastness ≈ −20 dB sous la voix.
+Fixe d'un Reel à l'autre : univers de la pince (`tools/univers_canvas.js`), raton et papa, un seul lieu, 5-6 plans,
+sous-titres en bas, sons réels Mixkit quand ils racontent, Vastness ≈ −20 dB sous la voix. **Couleurs (h 17/11 01:18) :
+l'orange ne reste que sur le mot clé des sous-titres ; fonds et objets plus clairs et plus colorés, visuel plus vivant**
+(même univers, pas de nouvelle palette).
 
 ## 3. Ce qu'on ne fait plus (ajouté le 16/11, présent dans aucun de nos succès)
 - Ouvrir par une question débat « Should you…? », « Do you…? », « Could you…? ».
