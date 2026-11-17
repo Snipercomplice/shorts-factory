@@ -33,8 +33,9 @@ Feu vert de h : 16/11 13:34Z (14:34 Bruxelles) « publie! » · compte : actuel 
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Commentaires | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | H+3,2 | 1 690 | 1 305 | 50 % / 17,4 s | — | 10 (0,8 %) | 0 | 0 | 1 | stats.yml 16/11 16:51Z |
-| H+24 | | | | | | | | | |
+| H+24 | — | — | — | — | — | — | — | — | Reel inaccessible par l'API depuis 16/11 21:30Z (« Object … does not exist ») ; dernier relevé H+7,5 : 2 023 vues, 1 639 touchés, 17,4 s, 1 partage, 13 j'aime |
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend
 - H+3 (16/11 17:51 Bruxelles) : 1 690 vues, au niveau des deux hors-niche précédents au même âge (moustique 1 328, jasmin 1 572), loin des Reels auto (essuie-glaces 7 295 à H+3,0, statique 3 419 à H+2,7). Rétention correcte (50 %), aucun partage ni enregistrement : le défi « essaie-le » ne s'est pas transformé en envois. Lecture (confiance moyenne) : le compte voiture plafonne le hors-niche ; le sujet seul ne l'a pas débloqué. Un test de niche propre demande un compte dédié.
+- 17/11 : l'API Instagram répond « l'objet n'existe pas » depuis 16/11 21:30Z : Reel supprimé ou archivé à la main (non vérifié). Dernière mesure 2 023 vues à H+7,5, au niveau des autres hors-niche.
