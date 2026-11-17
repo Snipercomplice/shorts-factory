@@ -1,35 +1,37 @@
 {
- "fichier": "/tmp/claude-0/galette/v1/Galette_Instagram.mp4",
+ "fichier": "/tmp/claude-0/galette/v2/Galette_Instagram.mp4",
  "duree_s": 26.86,
  "fps": 30.0,
  "alertes": [
-  "joint : 52% de l'énergie du choc est sous ≈ 300 Hz, presque muette au téléphone (ajouter le claquement, le craquement, l'éclat 1-5 kHz)",
-  "fail : choc mou, attaque 140 ms (provisoire : ≤ 60 ms ; pince 10-40 ms, whump jugé plat 110 ms)",
-  "à 5 s le fond (-16 dB) est à moins de 6 dB de la voix (-11) : risque de masquer les mots"
+  "fail : 54% de l'énergie du choc est sous ≈ 300 Hz, presque muette au téléphone (ajouter le claquement, le craquement, l'éclat 1-5 kHz)",
+  "à 5 s le fond (-16 dB) est à moins de 6 dB de la voix (-11) : risque de masquer les mots",
+  "à 17 s le fond (-3 dB) est à moins de 6 dB de la voix (-2) : risque de masquer les mots"
  ],
  "bloquants": [],
  "global": {
-  "lufs": -14.4,
-  "lra": 2.7,
+  "lufs": -14.5,
+  "lra": 2.6,
   "crete_vraie_dbtp": -3.5,
   "echantillons_ecretes": 0,
-  "perte_au_telephone_db": -3.6
+  "perte_au_telephone_db": -3.7
  },
  "attaques": [
-  0.22,
-  0.36,
+  0.08,
+  0.46,
   0.61,
   0.8,
   1.02,
   1.17,
   1.39,
+  1.96,
   2.07,
   2.53,
   2.67,
   2.86,
   3.06,
   3.11,
-  3.58,
+  3.55,
+  3.66,
   4.27,
   4.86,
   4.91,
@@ -58,9 +60,7 @@
   13.45,
   13.62,
   13.82,
-  14.02,
   14.22,
-  14.36,
   14.72,
   14.89,
   15.1,
@@ -71,16 +71,13 @@
   16.23,
   16.28,
   16.37,
+  16.51,
   16.67,
-  16.94,
   17.04,
   17.15,
   17.31,
-  17.64,
-  17.82,
-  17.95,
-  18.06,
-  18.95,
+  17.97,
+  18.96,
   19.13,
   19.28,
   19.47,
@@ -92,7 +89,6 @@
   20.56,
   21.03,
   21.23,
-  21.49,
   21.65,
   21.7,
   21.82,
@@ -108,56 +104,56 @@
   24.01,
   24.12,
   24.26,
-  25.09,
-  26.78
+  26.7,
+  26.81
  ],
  "sync": [
   {
-   "t": 0.25,
-   "nom": "joint",
-   "ecart_ms": -30,
-   "images": -0.9,
-   "force": 14.5
+   "t": 0.08,
+   "nom": "haz",
+   "ecart_ms": 0,
+   "images": 0.0,
+   "force": 14.1
   },
   {
    "t": 17.310000000000002,
    "nom": "fail",
    "ecart_ms": 0,
    "images": -0.0,
-   "force": 9.4
+   "force": 13.7
   }
  ],
  "impacts": [
   {
-   "nom": "joint",
-   "t": 0.25,
-   "pic_tel_db": -16.3,
-   "contraste_tel_db": 27.4,
-   "pic_sur_voix_tel_db": 0.0,
-   "part_jouee_au_telephone": 0.48,
-   "attaque_ms": 50,
-   "crete_dbfs": -4.2,
-   "plafond_fichier_dbfs": -3.7,
-   "facteur_crete_db": 21.0,
+   "nom": "haz",
+   "t": 0.08,
+   "pic_tel_db": -18.7,
+   "contraste_tel_db": 40.1,
+   "pic_sur_voix_tel_db": -2.2,
+   "part_jouee_au_telephone": 0.77,
+   "attaque_ms": 20,
+   "crete_dbfs": -11.6,
+   "plafond_fichier_dbfs": -3.5,
+   "facteur_crete_db": 20.1,
    "mesure_impact": {
-    "voix_db": -13.0,
-    "impact_db": -7.6,
-    "impact_t": 0.7,
-    "creux_avant_db": 9.3,
+    "voix_db": -13.2,
+    "impact_db": -25.0,
+    "impact_t": 0.0,
+    "creux_avant_db": 0.0,
     "grave_impact": 0.0,
-    "part_300hz": 0.23,
-    "attaque_ms": 25.0,
-    "retombee_s": 0.3,
+    "part_300hz": 0.99,
+    "attaque_ms": 10.0,
+    "retombee_s": 0.6,
     "mot_estime": true,
-    "mouvement_max": 3.5,
-    "mouvement_mediane": 2.17,
-    "images_gelees": 0,
+    "mouvement_max": 19.3,
+    "mouvement_mediane": 1.64,
+    "images_gelees": 5,
     "criteres": {
-     "impact_sur_voix": true,
+     "impact_sur_voix": false,
      "creux_avant": false,
-     "telephone": false,
+     "telephone": true,
      "retombee": false,
-     "mouvement": false
+     "mouvement": true
     },
     "ok": false
    }
@@ -165,76 +161,76 @@
   {
    "nom": "fail",
    "t": 17.310000000000002,
-   "pic_tel_db": -12.6,
-   "contraste_tel_db": 12.7,
-   "pic_sur_voix_tel_db": 3.7,
-   "part_jouee_au_telephone": 0.53,
-   "attaque_ms": 140,
-   "crete_dbfs": -3.9,
-   "plafond_fichier_dbfs": -3.7,
-   "facteur_crete_db": 10.3,
+   "pic_tel_db": -13.5,
+   "contraste_tel_db": 11.8,
+   "pic_sur_voix_tel_db": 3.0,
+   "part_jouee_au_telephone": 0.46,
+   "attaque_ms": 60,
+   "crete_dbfs": -4.1,
+   "plafond_fichier_dbfs": -3.5,
+   "facteur_crete_db": 11.8,
    "mesure_impact": {
-    "voix_db": -13.0,
-    "impact_db": -9.5,
-    "impact_t": 17.4,
-    "creux_avant_db": 10.4,
-    "grave_impact": 0.02,
-    "part_300hz": 0.83,
-    "attaque_ms": 40.0,
-    "retombee_s": 1.6,
+    "voix_db": -13.2,
+    "impact_db": -11.0,
+    "impact_t": 17.5,
+    "creux_avant_db": 4.1,
+    "grave_impact": 0.3,
+    "part_300hz": 0.63,
+    "attaque_ms": 70.0,
+    "retombee_s": 1.5,
     "mot_estime": true,
-    "mouvement_max": 6.2,
-    "mouvement_mediane": 2.17,
+    "mouvement_max": 140.7,
+    "mouvement_mediane": 1.64,
     "images_gelees": 0,
     "criteres": {
-     "impact_sur_voix": true,
+     "impact_sur_voix": false,
      "creux_avant": false,
      "telephone": true,
      "retombee": true,
-     "mouvement": false
+     "mouvement": true
     },
     "ok": false
    }
   }
  ],
  "voix_fond": {
-  "recalage": "0.602 s (gain 1.16)",
-  "fond_sous_voix_db": -16.8,
-  "fond_dans_respirations_db": -14.7,
+  "recalage": "0.602 s (gain 1.13)",
+  "fond_sous_voix_db": -13.6,
+  "fond_dans_respirations_db": -15.5,
   "par_seconde": [
    {
     "s": 0,
-    "voix": 0.1,
-    "fond": -12.2
+    "voix": 0.5,
+    "fond": -16.5
    },
    {
     "s": 1,
-    "voix": -0.4,
-    "fond": -17.1
+    "voix": -0.2,
+    "fond": -16.9
    },
    {
     "s": 2,
-    "voix": -0.3,
-    "fond": -16.2
+    "voix": -0.4,
+    "fond": -17.2
    },
    {
     "s": 3,
-    "voix": 1.5,
-    "fond": -17.0
+    "voix": 1.3,
+    "fond": -15.0
    },
    {
     "s": 4,
-    "voix": -3.2,
-    "fond": -18.9
+    "voix": -3.4,
+    "fond": -19.0
    },
    {
     "s": 5,
-    "voix": -10.7,
-    "fond": -16.0
+    "voix": -10.8,
+    "fond": -16.2
    },
    {
     "s": 6,
-    "voix": 1.1,
+    "voix": 1.0,
     "fond": -17.8
    },
    {
@@ -254,82 +250,82 @@
    },
    {
     "s": 10,
-    "voix": 2.1,
+    "voix": 2.2,
     "fond": -22.2
    },
    {
     "s": 11,
-    "voix": -0.6,
-    "fond": -22.7
+    "voix": -0.5,
+    "fond": -22.5
    },
    {
     "s": 12,
-    "voix": -6.1,
+    "voix": -6.0,
     "fond": -19.8
    },
    {
     "s": 13,
-    "voix": 2.8,
+    "voix": 3.0,
     "fond": -20.2
    },
    {
     "s": 14,
-    "voix": -0.2,
-    "fond": -17.4
+    "voix": -0.0,
+    "fond": -17.3
    },
    {
     "s": 15,
-    "voix": -3.8,
-    "fond": -20.1
+    "voix": -3.7,
+    "fond": -19.9
    },
    {
     "s": 16,
-    "voix": -2.6,
-    "fond": -16.1
+    "voix": -3.6,
+    "fond": -10.7
    },
    {
     "s": 17,
-    "voix": -0.9,
-    "fond": -11.7
+    "voix": -2.0,
+    "fond": -3.3
    },
    {
     "s": 18,
-    "voix": -19.6,
+    "voix": -19.9,
     "fond": -15.1
    },
    {
     "s": 19,
-    "voix": -0.1,
-    "fond": -13.7
+    "voix": -0.0,
+    "fond": -13.8
    },
    {
     "s": 20,
-    "voix": -2.2,
-    "fond": -19.1
+    "voix": -2.1,
+    "fond": -19.2
    },
    {
     "s": 21,
-    "voix": -3.7,
-    "fond": -19.5
+    "voix": -3.6,
+    "fond": -19.6
    },
    {
     "s": 22,
-    "voix": 0.0,
-    "fond": -17.6
+    "voix": 0.1,
+    "fond": -17.7
    },
    {
     "s": 23,
-    "voix": 1.8,
-    "fond": -12.3
+    "voix": 1.9,
+    "fond": -12.2
    },
    {
     "s": 24,
-    "voix": -6.7,
+    "voix": -6.6,
     "fond": -14.7
    },
    {
     "s": 25,
-    "voix": -163.2,
+    "voix": -163.0,
     "fond": -13.7
    }
   ]
