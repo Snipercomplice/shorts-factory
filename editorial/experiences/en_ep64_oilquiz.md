@@ -15,7 +15,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Ce qui pourrait le faire échouer : 30,9 s (au-dessus des 27-29 s de la recette, à cause du trou de 2 s) ; une révélation jugée évidente.
 
 ## Publication
-Feu vert de h : 17/11 01:30Z (consigne des 5 Reels de la nuit, déléguée) · publish_at 2026-11-17T06:30:00Z (07:30 Bruxelles, 2e de la journée de New York du 17/11) · IG … / FB …
+Feu vert de h : 17/11 01:30Z (consigne des 5 Reels de la nuit, déléguée) · publish_at 2026-11-17T07:00:00Z (IG sort jusqu'à 30 min avant ; FB programmé 06:30Z ; 2e de la journée de New York du 17/11) · IG … / FB …
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
