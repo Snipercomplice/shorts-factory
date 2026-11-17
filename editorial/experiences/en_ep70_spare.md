@@ -20,7 +20,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Pronostic de h : à demander avant publication.
 
 ## Publication
-Feu vert de h : « le reste, publie! » 17/11 21:43Z · publish_at 2026-11-17T22:20:00Z (23:20 Bruxelles, 30 min après le capot) · IG … / FB …
+Feu vert de h : « le reste, publie! » 17/11 21:43Z · IG publié 2026-11-17T22:10:48Z (23:10 Bruxelles, la tournée avance de 10 min : 23 min après le capot) https://www.instagram.com/reel/Df2-LL8nNko/ · FB programmé 22:20Z https://www.facebook.com/reel/1445394330491061
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
