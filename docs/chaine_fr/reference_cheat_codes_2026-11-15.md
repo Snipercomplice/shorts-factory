@@ -115,3 +115,13 @@ Les quatre premiers points sont acceptés. Ce qui doit passer par l'œil ou l'or
   « SANS ODEUR » ↔ « Ce gaz n'a ni odeur ni couleur », « RIEN À SENTIR » ↔ « Le gaz que ton nez ne sentira jamais ».
   Aucune ne montre la grille (la réponse de la grande boucle, `retention.md` §2).
 - **Ép. 2 en liste** : fil de production séparé (sources ADEME, plan en modules), qui attend le débit et le personnage.
+
+## 7. Choix de h (17/11 : « 1 B 2A 3 2 ») et ce qui est appliqué
+
+- **Débit B** : `debit_cible` dans script.json (3,0 par défaut depuis `texte_long.py`), même consigne posée, prise amenée
+  à la cible à l'assemblage (`voix_long.py`, atempo ≤ 10 %, prise refaite sous 2,75), ALERTE si le débit médian reste
+  sous la cible. Ép. 1 figé (`debit_cible: null`, voix déjà validée).
+- **Paul** : `flat2d_fr.js`, clé commune `paul` sur tout plan FR et scène `reaction` (SCENES.md §4 quater) ; buste
+  toujours posé sur le bas du cadre.
+- **Miniature 2** « SANS ODEUR » : `episodes_fr/fr_long_01_monoxyde/miniatures/1_sans_odeur.png` (les deux autres
+  pour le test A/B), titre associé « Ce gaz n'a ni odeur ni couleur » dans `publication.json`.
