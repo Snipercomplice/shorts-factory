@@ -59,13 +59,13 @@ def main():
     for t, g_ in ((C, -20), (D, -26), (E, -24)): poser(fx, fw, t - 0.72 + 0.05, 0.4, 1.2, g_, fi=0.02, fo=0.15)
     poser(fx, haut(son("gear_lock"), 400), op - 0.04, 0.0, 0.5, 0, fi=0.0005, fo=0.08); poser(fx, haut(son("hard_pop"), 600), op, 0.0, 0.09, -3, fi=0.0002, fo=0.03); poser(fx, haut(son("dry_pop"), 400), op, 0.1, 0.3, -2, fi=0.0005, fo=0.04)
     poser(fx, son("pot_lid_open"), op + 0.05, 0.15, None, 8, fi=0.002, fo=0.1)
-    poser(fx, son("deep_bubbles"), fl - 0.01, 0.0, 1.6, -9, fi=0.002, fo=0.5)
-    poser(fx, haut(son("lava_bubbling"), 200), fl, 0.7, 3.4, -9, fi=0.01, fo=0.6)
+    poser(fx, son("deep_bubbles"), fl - 0.01, 0.0, 1.6, -11, fi=0.002, fo=0.5)
+    poser(fx, haut(son("lava_bubbling"), 200), fl, 0.7, 3.4, -13, fi=0.01, fo=0.6)
     poser(fx, son("hard_pop"), jet, 0.0, 0.09, -2, fi=0.0002, fo=0.03)                                       # le bouchon saute
-    poser(fx, son("steam_swoosh"), jet - 0.3, 0.0, 1.68, -4, fi=0.02, fo=0.4)
+    poser(fx, son("steam_swoosh"), jet - 0.3, 0.0, 1.68, -7, fi=0.02, fo=0.4)
     poser(fx, son("water_splash"), jet - 0.34, 0.0, None, -3, fi=0.002, fo=0.3)
-    poser(fx, son("air_whooshes"), jet - 0.08, 0.0, 1.5, -8, fi=0.005, fo=0.4)
-    kb = son("kettle_boiling"); poser(fx, haut(kb, 300), jet + 0.1, 50.0, 50.0 + (D - jet), -14, fi=0.2, fo=0.3)
+    poser(fx, son("air_whooshes"), jet - 0.08, 0.0, 1.5, -11, fi=0.005, fo=0.4)
+    kb = son("kettle_boiling"); poser(fx, haut(kb, 300), jet + 0.1, 50.0, 50.0 + (D - jet), -18, fi=0.2, fo=0.3)
     poser(fx, son("sea_splash"), face - 0.39, 0.0, None, 3, fi=0.002, fo=0.3)
     poser(fx, son("water_splash"), face - 0.34 + 0.05, 0.0, None, -5, fi=0.002, fo=0.3)
     # 5. page du manuel, raton inquiet
