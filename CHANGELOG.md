@@ -1,4 +1,5 @@
 # Historique
+- 17/11 · Reel 5 : sujet « voiture tombée à l'eau » accepté par h ; scénario, narration et montage refaits (v2 « jusqu'ici » : une seule croyance, le marteau ; jauge = écart entre l'eau et le bas de la vitre ; creux à l'interrupteur puis pic plein écran) ; attend h.
 - 17/11 · Chaîne FR, choix de h « 1 B 2A 3 2 » : voix longue à 3,0 mots/s (`debit_cible`, `voix_long.py`, ép. 1 figé), personnage Paul dans `flat2d_fr.js` (clé `paul`, scène `reaction`), miniature « SANS ODEUR » et titre de l'ép. 1.
 - 15/11 · Chaîne FR : analyse de la vidéo de référence « Les Cheat Codes de la vraie vie » (1 M vues, Le Labo de la Curiosité) : chiffres de la chaîne, structure, image, voix, écart à l'ép. 1, changements classés par impact (`docs/chaine_fr/reference_cheat_codes_2026-11-15.md`). Puis (h : « ok go tous ») propositions à valider : duel de débit 2,7/3,0 mots/s, 3 personnages papier découpé, 3 miniatures de l'ép. 1 (`essais/identite_fr/`).
 - 17/11 · Reel « le second radiateur » publié sur IG (19:50Z), Facebook programmé 20:00Z ; durée dans `mesures/durees_reels.csv`, nom court dans `en_vigueur.json`.
