@@ -1,4 +1,4 @@
-# La recette des Reels (en vigueur depuis le 17/11/2026 01:32, « ok recette » de h ; R1-R5 « pour adultes » le 17/11 11:19)
+# La recette des Reels (en vigueur depuis le 17/11/2026 01:32, « ok recette » de h ; R1-R5 « pour adultes » le 17/11 11:19 ; envoi sans consigne le 17/11 16:30)
 
 > **Un adulte doit être pris pour un adulte** (h 17/11 11:20) : ton, formulation, visuel. R1-R5 en sont l'application.
 
@@ -20,7 +20,7 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
 - **Un seul geste contre-intuitif** règle le problème. Ni débat, ni mise en garde sans solution, ni curiosité sans enjeu.
 - Une source primaire le dit (manuel du constructeur, CDC, NHTSA). Pas de doublon d'un Reel publié.
 
-## 2. Le film : six temps, 27-29 s, 65-80 mots
+## 2. Le film : six temps, 24-27 s, 55-72 mots
 | Temps | Voix (Kore « conteur ») | Image et son |
 |---|---|---|
 | 0-4 s | **R1-R2 : une énigme ou un gain, jamais une faute.** Ce qu'il ne sait pas (« Ever jump-started a car? Think about where your last clamp went. ») ou ce qu'il va gagner (« Your key fob just died? Don't call a tow truck yet. »). Interdits : lui prêter un geste bête (« your hand goes for the cap »), un ordre (« Fix it now »), un quiz scolaire, le prix ou la réponse avant 10 s. | L'objet du geste en gros plan, **sous la main, le problème déjà en cours** (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **L'ambiance dès 0,0 s, et un son net si 0 s est un moment clé** (claquement + étincelle de la pince). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). **Rien à l'image ne donne la réponse** (pas d'étiquette NEVER OPEN sur le bouchon, pas de seul voyant rouge parmi des jaunes). |
@@ -28,7 +28,7 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
 | 10-17 s | **« But » + le danger caché** | On entre dans l'objet (coupe de la batterie, de la clé, du garage) : on voit le gaz, la puce, le CO. Étiquette de 1-2 mots sur ce que l'image montre. |
 | 17-21 s | **Une autorité en une ligne** : « Car manuals warn… », « The CDC says never… » | Page surlignée, puis un visage inquiet : l'enjeu au plus haut. |
 | 21-26 s | **R4 : le geste, dit par le narrateur comme un mécanicien** (« Clip it on bare metal. ») | Une main gantée fait le geste et **le résultat se voit tout de suite** (le moteur part, la voiture sort). Papa : apparition ponctuelle, au plus un Reel sur trois, quelques secondes, jamais le sujet ni l'accroche. |
-| 26-29 s | **« Now send this to someone who… »** (quelqu'un de précis : « with jumper cables ») | Carton centré de ≤ 5 mots qui répète le geste (« LAST CLAMP: BARE METAL. »). |
+| fin, 2-3 s | **Aucune consigne d'envoi** (h 17/11 16:30, remplace « Now send this to someone who… ») : ni dite, ni écrite, ni dans la légende. L'envie d'envoyer naît du film dès 3 s : le spectateur pense tout seul à quelqu'un qui fait exactement ça (ligne « à qui il pense » du pitch, § 5). La voix s'arrête sur le geste ou son résultat. | Carton centré de ≤ 5 mots qui répète le geste (« LAST CLAMP: BARE METAL. »). |
 
 Fixe d'un Reel à l'autre : univers de la pince (`tools/univers_canvas.js`), un seul lieu, 5-6 plans, sous-titres en bas,
 Vastness ≈ −20 dB sous la voix. **Son (h 17/11 12:16-12:17, mix des deux) : une ambiance de fond qui sublime (lieu, matière, nuit, musique) + des
@@ -44,7 +44,8 @@ reste sombre. Pourquoi : `../recherche/2026-11-17_debuts_reels_adultes.md`.
 - Ouvrir par une question débat « Should you…? », « Do you…? », « Could you…? ».
 - Finir par une métaphore (« It's seasoned », « golden retriever », « pillow ») ou par « Be honest: do you…? ».
 - Empiler les couches : statistique + amende + « that's why » + relances + structure du catalogue.
-- Dépasser 80 mots ou 30 s ; ajouter un carton GUIDE dans la vidéo (la légende peut porter « comment GUIDE »).
+- Dire au spectateur d'envoyer, de partager, de taguer ou de commenter, dans la vidéo comme dans la légende (h 17/11 16:30).
+- Dépasser 72 mots ou 27 s ; ajouter un carton GUIDE dans la vidéo (la légende peut porter « comment GUIDE »).
 
 **Comment on saura (test d'ouverture, décision de h 17/11 13:11, remplace le verdict « 2 sur 5 > 10 k »).** Forme
 figée (R1-R5, six temps, son, look) ; **une seule variable : l'ouverture 0-4 s**, dans R2. Bras **É** = énigme (« There's
@@ -79,7 +80,8 @@ et donné A7-A9.)
 - **Donc, pour le début** : la main (du raton) sur l'objet du geste à 0,0 s, le problème déjà en cours, un vrai son ; la
   voix met le spectateur dans la situation. C'est ce que faisait la pince ; c'est déjà le temps 0-4 s du § 2.
 - **Ce qui donne envie d'envoyer** (hypothèse) : les commentaires des vidéos utiles disent « je ne savais pas » et citent un
-  proche (« my dad showed me »). « Dad's trick » + « send this to someone who… » visent exactement ça.
+  proche (« my dad showed me »). « Dad's trick » + « send this to someone who… » visaient ça ; depuis le 17/11 16:30 (h), l'envoi
+  n'est plus demandé : le film doit faire penser à la personne dès 3 s (`../recherche/2026-11-17_pack_content_skills.md`).
 
 ## 5. Gabarit du pitch (8 lignes, h l'accepte ou le tue)
 ```
@@ -90,7 +92,7 @@ Bras du test d'ouverture : É (énigme) ou N (enjeu sans faute), tiré au sort p
 0 s : objet + problème en cours + son réel ; question écrite ≤ 5 mots ou aucune
 Script (6 phrases, 65-80 mots) : …
 Le geste (UN, dit par le narrateur) et ce qu'on voit après : …
-Send this to someone who… : …
+À qui il pense à 3 s, et pourquoi il l'enverrait (rendre service / avoir raison / chambrer), sans qu'on le lui dise : …
 Sources primaires ; doublon vérifié : …
 ```
 
@@ -141,9 +143,9 @@ Niveaux : **fait** = lu dans les données ; **observation** = régularité sur p
 |---|---|
 | « Gel : 1 variable, rien ne change avant H+72 » contre A1-A6, A7-A9, S1/S2, accroche trigger, carton GUIDE ajoutés le même jour | une seule page ; une règle nouvelle remplace une ligne ou n'entre pas ; une variable : le sujet |
 | « Style pince = base fixe » contre A7-A9 qui changent ouverture et fin de la pince | la base fixe est écrite (§ 2) : ouverture et fin de la pince comprises |
-| « Phrase d'envoi facultative » puis remplacée par A9 « Be honest » | l'envoi revient, il est dans les trois succès |
+| « Phrase d'envoi facultative » puis remplacée par A9 « Be honest » | l'envoi revenait (trois succès) ; retiré le 17/11 16:30 par h : l'envie d'envoyer doit venir du film, sans consigne |
 | « Objet en main + fonction cachée démenti » contre la clé morte, succès de ce type | le critère n'est plus le type d'objet mais l'enjeu (§ 1) |
 | « Lisible sans voix » (direction artistique) contre des Reels portés par la voix (appui-tête 5/10 muet) | le temps 0-4 s montre le problème en cours avec un son réel ; la question écrite de ≤ 5 mots est permise |
 | Rythme « 3 Reels/jour au plus » contre 8 publiés le 16/11 | 1 par jour proposé pendant le test (5 Reels), 3 au plus |
 | Bilans lus à H+3 et Reels jugés ratés à H+2-6 | verdict à H+24 au plus tôt |
-| Carton GUIDE en fin contre phrase d'envoi | pas de carton GUIDE dans la vidéo ; la légende peut garder la ligne |
+| Carton GUIDE en fin contre phrase d'envoi | ni carton GUIDE ni phrase d'envoi ; aucune consigne d'action dans la légende non plus (h 17/11 16:30) |

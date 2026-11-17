@@ -72,7 +72,7 @@ caché, conséquence inattendue ; en inventer d'autres. Chercher plusieurs angle
 ### Étape 3 — Construire la progression
 Chaque phrase remplit une fonction narrative : créer une attente, ajouter un enjeu, fournir un indice, provoquer une
 surprise, faire progresser la démonstration ou résoudre. Une phrase qui ne fait rien avancer est remise en question.
-**Avant tout dessin, écrire le pitch de 8 lignes** (`editorial/recette.md` § 5) et vérifier les six temps de la recette (situation au « you » sans réponse à 0 s avec l'objet et un vrai son, « …right? », « But » + danger montré, autorité en une ligne, « Dad's trick: » + UN geste au résultat visible, « Now send this to someone who… ») et ses interdits (accroche débat, métaphore ou question finale, couches empilées, > 80 mots). h accepte ou tue le pitch ; rien n'est dessiné avant.
+**Avant tout dessin, écrire le pitch de 8 lignes** (`editorial/recette.md` § 5) et vérifier les six temps de la recette (situation au « you » sans réponse à 0 s avec l'objet et un vrai son, « …right? », « But » + danger montré, autorité en une ligne, geste dit par le narrateur au résultat visible, carton du geste, **aucune consigne d'envoi** : le pitch nomme à qui le spectateur pense à 3 s) et ses interdits (accroche débat, métaphore ou question finale, couches empilées, consigne d'envoi ou de commentaire, > 72 mots). h accepte ou tue le pitch ; rien n'est dessiné avant.
 
 ### Étape 4 — Réaliser avec les images ET le son
 Pour chaque séquence : 1. que voit le spectateur ? 2. qu'entend-il ? 3. qu'apprend-il ou ressent-il de nouveau ?
