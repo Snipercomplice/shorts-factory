@@ -22,11 +22,12 @@ const FINIS_H = 6 // fils finis gardés 6 h
 
 const VIDE: Tableau = { fils: [], majA: '', erreur: '' }
 const tableau = atom({ plugin: 'fils-du-projet', key: 'tableau' } as const, VIDE, {
-  shape: 'tableau-1',
+  shape: 'tableau-2',
 })
 
-// Dernier message déjà lu, par fil et par activité : on ne relit que ce qui a bougé.
-const attentes = new Map<string, string>()
+// Fiche déjà lue, par fil et par activité : on ne relit que ce qui a bougé.
+type Fiche = { attend: string; tokens: number; contexte: number; limite?: Record<string, unknown> }
+const fiches = new Map<string, Fiche>()
 
 type Brut = {
   thread_id?: string
@@ -89,29 +90,51 @@ async function lireAttente($: EngineInterface, id: string): Promise<string> {
   return dernier?.body ? premierePhrase(dernier.body) : ''
 }
 
-// « Ce qu'il attend » tel que la session du fil le résume (post_turn_summary.needs_action).
-async function resumeSession($: EngineInterface, cse: string): Promise<string> {
-  if (!cse) return ''
+// Fiche de la session du fil : « ce qu'il attend » (post_turn_summary.needs_action),
+// tokens consommés, contexte rempli, limite d'usage du compte.
+async function ficheSession($: EngineInterface, cse: string): Promise<Fiche> {
+  const vide: Fiche = { attend: '', tokens: 0, contexte: 0 }
+  if (!cse) return vide
   const r = await appel($, 'mcp__claude-code-remote__get_session', {
     session_id: cse.replace(/^cse_/, 'session_'),
   })
-  const j = jsonDe(r) as { ccr?: { post_turn_summary?: Record<string, string> } } | undefined
-  const p = j?.ccr?.post_turn_summary ?? {}
-  return p.needs_action || p.status_detail || ''
+  type Ccr = {
+    post_turn_summary?: Record<string, string>
+    external_metadata?: {
+      usage?: Record<string, number>
+      context_usage?: { max_tokens?: number; used_tokens?: number }
+      rate_limit_info?: Record<string, unknown>
+    }
+  }
+  const c = (jsonDe(r) as { ccr?: Ccr } | undefined)?.ccr
+  if (!c) return vide
+  const p = c.post_turn_summary ?? {}
+  const u = c.external_metadata?.usage ?? {}
+  const cu = c.external_metadata?.context_usage ?? {}
+  const tokens = ['input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens'].reduce(
+    (n, k) => n + (typeof u[k] === 'number' ? u[k]! : 0),
+    0,
+  )
+  return {
+    attend: p.needs_action || p.status_detail || '',
+    tokens,
+    contexte: cu.max_tokens ? Math.round((100 * (cu.used_tokens ?? 0)) / cu.max_tokens) : 0,
+    limite: c.external_metadata?.rate_limit_info,
+  }
 }
 
 // La page « Fils du projet » (artefact) lit ce document : le panneau ne s'affiche pas
 // dans les fils de projet de l'app, la page si.
 const PAGE = 'https://claude.ai/artifact/CCaKqC1GCuirasgNH5wKfu'
 let versionPage: number | undefined
-async function versLaPage($: EngineInterface, fils: Fil[], majA: string) {
+async function versLaPage($: EngineInterface, fils: Fil[], majA: string, limite: Record<string, unknown> | null) {
   const ecrire = (v: number | undefined) =>
     appel($, 'ArtifactData', {
       action: 'set',
       url: PAGE,
       collection: 'fils',
       doc_id: 'etat',
-      data: { majA, fils },
+      data: { majA, fils, limite },
       ...(v ? { if_version: v } : {}),
     })
   const lireVersion = async () => {
@@ -139,27 +162,31 @@ async function rafraichir($: EngineInterface) {
     if (!j) throw new Error('réponse illisible')
     const bruts = ((j.sessions ?? j.threads ?? []) as Brut[]).filter(b => b.thread_id)
     const fils: Fil[] = []
+    let limite: Record<string, unknown> | null = null
+    let plusRecente = ''
     for (const b of bruts) {
       const derniere = b.last_activity_at ?? ''
       const age = maintenant - Date.parse(derniere)
       if (b.state === 'done' && age > FINIS_H * 3600e3) continue
-      let attend = ''
-      if (b.state === 'blocked' || b.state === 'review_ready') {
-        const cle = `${b.thread_id}@${derniere}`
-        if (!attentes.has(cle)) {
-          let texte = ''
+      const cle = `${b.thread_id}@${derniere}`
+      if (!fiches.has(cle)) {
+        let f: Fiche = { attend: '', tokens: 0, contexte: 0 }
+        try {
+          f = await ficheSession($, b.session_id ?? '')
+        } catch {}
+        if (!f.attend && (b.state === 'blocked' || b.state === 'review_ready')) {
           try {
-            texte = await resumeSession($, b.session_id ?? '')
+            f.attend = await lireAttente($, b.thread_id!)
           } catch {}
-          if (!texte) {
-            try {
-              texte = await lireAttente($, b.thread_id!)
-            } catch {}
-          }
-          attentes.set(cle, texte)
         }
-        attend = attentes.get(cle) ?? ''
+        fiches.set(cle, f)
       }
+      const fiche = fiches.get(cle)!
+      if (fiche.limite && (!plusRecente || derniere > plusRecente)) {
+        plusRecente = derniere
+        limite = fiche.limite
+      }
+      const attend = b.state === 'done' ? '' : fiche.attend
       fils.push({
         id: b.thread_id!,
         titre: b.title ?? '(sans titre)',
@@ -167,6 +194,8 @@ async function rafraichir($: EngineInterface) {
         derniere,
         resolu: b.resolved === true,
         attend,
+        tokens: fiche.tokens,
+        contexte: fiche.contexte,
       })
     }
     await update($, tableau, () => ({
@@ -174,7 +203,7 @@ async function rafraichir($: EngineInterface) {
       majA: new Date(maintenant).toISOString(),
       erreur: '',
     }))
-    await versLaPage($, fils, new Date(maintenant).toISOString()).catch(() => {
+    await versLaPage($, fils, new Date(maintenant).toISOString(), limite).catch(() => {
       versionPage = undefined
     })
   } catch (err) {

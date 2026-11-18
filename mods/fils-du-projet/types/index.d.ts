@@ -5,6 +5,8 @@ export type Fil = {
   derniere: string
   resolu: boolean
   attend: string
+  tokens: number
+  contexte: number
 }
 
 export type Tableau = {
