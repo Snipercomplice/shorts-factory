@@ -201,6 +201,10 @@ ferait changer d'avis : une courbe de rétention qui décroche net vers 25-30 s,
   pince, 130-300 k tokens générés par film (estimation à partir de nos films de 25 s).
 - L'hypothèse est recopiée dans l'issue #121 (registre R&D) au oui de h.
 
-## 6. Ce qu'il faut de h
+## 6. Décision de h
+**18/11 02:00 (Bruxelles) : « Alternateur puis pot catalytique »** (A + B). Production d'A après le Reel 10 du test
+d'ouverture, puis B. H-pièce recopiée dans l'issue #121.
+
+Avant la décision :
 Un choix : A + B (recommandé), A + C, ou autre pièce. Avec le oui, la production d'A démarre après le Reel 10 :
 vérification des sources de chaque maillon, script, voix, puis film.
