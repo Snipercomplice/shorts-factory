@@ -4,7 +4,7 @@ Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une ac
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
 - Reel 6 « lecteur de carte de la pompe » v1 (`videos/pompe/v1/Pompe_Instagram.mp4`, 24,0 s) : regarder, écouter les 3 prises de voix (`videos/pompe/v1/voix_prise*.mp3`, la 2 est montée), dire « publie » + créneau + pronostic, ou ce qui cloche ; dire aussi si le moteur tourne chaque lundi (fil « Construire le moteur à sujets »)
-- Reel 5 « jusqu'ici » v3 (voiture tombée à l'eau, `videos/eau/v3/Eau_Instagram.mp4`, 24,25 s ; v1 refusée) : regarder, écouter, dire « publie » + créneau (18/11 au plus tôt) + pronostic, ou ce qui cloche (fil « Produire le Reel voiture tombée à l'eau »)
+- Reel 5 « jusqu'ici » v3 (voiture tombée à l'eau, `videos/eau/v3/Eau_Instagram.mp4`) : bloqué jusqu'aux nouvelles règles (sujets, scripts, « Voir et entendre ») ; rien à faire pour h avant la revérification
 - Ligne T4 de la recette à trancher : « résultat à 82-88 % » et « fin ≤ 1,5 s après » ne tiennent pas ensemble sur 25 s (le radiateur a gardé la fin courte : résultat à 85-91 %) ; fil « Produire le Reel 4 second radiateur »
 - Reel « capot qui fume » (en ligne 17/11 22:47 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire le Reel capot qui fume »)
 - Reel « siège couché » (publié 17/11 19:02) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres. Reel « galette » v2 (publié 17/11 23:10) : pronostic aussi, avant les chiffres (fil « Pitcher le prochain Reel du test »)
