@@ -6,7 +6,8 @@ const GAS = { x: 700, y: 455, w: 112, h: 250 }, BRK = { x: 330, y: 520, w: 230, 
 let S = null;                                           // état courant (pedals/boot le lisent)
 const creepY = s => MAT0 - (MAT0 - (GAS_BOT - 60)) * s.menace;     // bord avant du tapis du dessus
 const pedalDown = () => S.phase === 'montee' && S.pic > 0 ? 1 : 0;
-const brakePress = () => (S.phase === 'ouverture' || S.phase === 'montee') ? ss(0, 0.08, S.depuisPas) * (1 - ss(0.45, 0.75, S.depuisPas)) : 0;
+const bump = k => ss(0, 0.15, k) * (1 - ss(0.5, 1, k));
+const brakePress = () => (S.phase === 'ouverture' || S.phase === 'montee') ? Math.max(ss(0, 0.08, S.depuisPas) * (1 - ss(0.45, 0.75, S.depuisPas)), bump(S.k('act_brake', 0, 0.9))) : 0;
 function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
 function carpetTex(x, y, w, h, base, seed, a = 0.18) {
   g.fillStyle = base; g.fillRect(x, y, w, h); g.save(); g.globalAlpha = a;
@@ -125,24 +126,29 @@ const OBJET = {
     resultatTexte: s => s.resultat > 0.95 ? 'LOCKED' : 'POST',
   },
   cadres: { ouverture: [600, 900], croyance: [540, 1000], mecanisme: [540, 960], montee: [600, 860], geste: [500, 1000] },
-  etiquettes: [{ texte: 'FACTORY MAT', ax: 330, ay: 1280, lx: 430, ly: 1360, phase: 'croyance' }, { texte: 'POST', ax: 284, ay: 924, lx: 130, ly: 760, phase: 'croyance' }],
+  ancres: {                                             // où est chaque chose nommée (le chef y pose l'étiquette, au mot)
+    mat: (s, ph) => [ph === 'croyance' ? 760 : 700, creepY(s) + 300],
+    post: (s, ph) => ph === 'mecanisme' ? [330, 924] : ph === 'geste' ? [270, creepY(s) + 84] : [284, 924],
+    pedal: () => [756, 560],
+    factory: (s, ph) => ph === 'geste' ? [430 - 820 * s.k('act_pull', 0, 0.8), 1650] : [430, 1650],
+  },
   exterieur(t, s) {
     S = s;
     if (s.phase === 'croyance') {                       // la croyance jouée : on soulève le tapis d'hiver, l'ancien est dessous, on repose
-      const lift = Math.sin(Math.PI * cl(s.croyance * 1.15)) * (s.croyance < 0.87 ? 1 : 0);
+      const lift = 1 - s.k('act_lay', 0, 0.9);          // « I'd lay my rubber mat right over the old one » : il se pose sur le mot
       plancher(s, { fa: 1, matY: creepY(s), lift, dirt: sm(0.85, 1, s.croyance), boot: 0 });
     } else if (s.phase === 'geste') {                   // la main sort l'ancien tapis, le caoutchouc retombe et se verrouille
-      const out = sm(0.05, 0.45, s.geste), lift = sm(0, 0.12, s.geste) * (1 - sm(0.45, 0.6, s.geste));
-      plancher(s, { fa: 1 - sm(0.4, 0.5, s.geste), fdx: -820 * out, matY: creepY(s), lift, dirt: 1, lockTurn: s.geste > 0.6 ? s.resultat : undefined, postLit: s.resultat * (1 - ss(0.9, 1, s.resultat) * 0.5) });
-      gloveFlat(lerp(330, -490, out), 1300, -1.35, 1, ss(0, 0.06, s.geste) * (1 - ss(0.4, 0.48, s.geste)));
-      gloveFlat(310, creepY(s) + 234, -0.15 + 0.5 * s.resultat, 0.8, ss(0.6, 0.7, s.geste) * (1 - ss(0.98, 1, s.resultat)));
+      const out = s.k('act_pull', 0, 0.8), lift = sm(0, 0.12, s.geste) * (1 - s.k('act_hook', 0, 0.25));
+      plancher(s, { fa: 1 - sm(0.4, 0.5, s.geste), fdx: -820 * out, matY: creepY(s), lift, dirt: 1, lockTurn: s.k('act_hook', 0, 0.1) > 0 ? s.resultat : undefined, postLit: s.resultat * (1 - ss(0.9, 1, s.resultat) * 0.5) });
+      gloveFlat(lerp(330, -490, out), 1300, -1.35, 1, ss(0, 0.06, s.geste) * (1 - ss(0.85, 1, out)));
+      gloveFlat(310, creepY(s) + 234, -0.15 + 0.5 * s.resultat, 0.8, s.k('act_hook', 0, 0.2) * (1 - ss(0.98, 1, s.resultat)));
     } else {
       plancher(s, { fa: 1, matY: creepY(s), lip: sm(0.85, 1, s.menace), boot: 1 });
     }
     gapGauge(s, s.phase === 'geste' ? 1 - s.resultat : 1);
   },
   coupe(t, s) {                                         // coupe du plancher vue de côté : la goupille ne tient qu'un tapis
-    const cy = 1000, px = 330, post = s.revele;
+    const cy = 1000, px = 330, post = Math.max(s.revele, s.k('act_hold', 0, 0.3));
     glow(540, 300, 900, 'rgba(150,180,230,0.5)', 0.35);
     g.save(); g.translate(540, cy); g.scale(1, 1.9); g.translate(-540, -cy);
     g.fillStyle = lin(0, cy + 60, 0, cy + 140, [[0, '#6C747F'], [1, '#2A2F36']]); g.fillRect(40, cy + 60, 1000, 60);
@@ -159,10 +165,9 @@ const OBJET = {
     g.save(); g.translate(1000, cy - 250); g.rotate(-0.25); g.fillStyle = '#3A3F47'; g.fillRect(-8, -200, 16, 200); rr(-18, -6, 36, 110, 10, '#5B636E'); g.restore();
     g.restore();
     glow(px, cy - 70, 150, 'rgba(230,240,255,0.9)', 0.55 * post);
-    const tg = (txt, ax, ay, lx, ly, a) => { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = LINE; g.fillStyle = LINE; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(ax, ay); g.lineTo(lx, ly); g.stroke(); g.beginPath(); g.arc(ax, ay, 5, 0, TAU); g.fill();
-      g.font = '600 30px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(txt, lx + 12, ly); g.restore(); };
-    tg('RETENTION POST', px, cy - 60, 470, cy - 330, post);
-    tg('HOLDS ONE MAT', px, cy + 10, 470, cy + 210, s.k('appui_mecanisme'));
+    // la cote du coup, dans la coupe : le jeu entre le bord du tapis et la pédale (détail du montage à la main, perdu en v1)
+    const x1 = 950 + dx, x2 = 1000, yc = cy + (-190) * 1.9;
+    if (x2 - x1 > 4) { g.save(); g.strokeStyle = s.menace > 0.75 ? RED : LINE; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x1 + 2, yc); g.lineTo(x2, yc); g.moveTo(x1 + 2, yc - 20); g.lineTo(x1 + 2, yc + 20); g.moveTo(x2, yc - 20); g.lineTo(x2, yc + 20); g.stroke();
+      g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = g.strokeStyle; g.textAlign = 'right'; g.fillText('GAP', x1 - 10, yc + 8); g.restore(); }
   },
 };

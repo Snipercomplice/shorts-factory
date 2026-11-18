@@ -77,20 +77,32 @@ def silences(mp3, seuil=-32, duree=0.1):
 SOUFFLE = {"ouverture": 0.06, "croyance": 0.75, "mecanisme": 0.55, "montee": 0.45, "geste": 1.0}
 
 
-def roles(lignes):
-    """Rôle de chaque phrase dans le film : ouverture, croyance, mécanisme (« But »…), montée vers le pic, geste."""
+IMPERATIFS = {"rest", "turn", "pull", "push", "press", "put", "hold", "set", "tilt", "move", "open", "close", "unplug", "plug", "take",
+              "keep", "leave", "lift", "slide", "tap", "check", "grab", "hook", "flip", "switch", "wait", "shut", "start", "stop", "use",
+              "clip", "pop", "twist", "drop", "lean", "crack", "roll", "back", "step", "give", "let", "try", "just", "pump", "rock"}
+
+
+def roles(lignes, force=None):
+    """Rôle de chaque phrase : ouverture, croyance, mécanisme (« But »…), puis deux structures possibles :
+    - montée vers le pic, puis geste (le tapis : « So the top one slides… », « Pull the old mat out… ») ;
+    - geste dès la phrase qui suit le mécanisme (elle commence par un impératif), puis résultat (le rétroviseur :
+      « Rest your head… turn the mirror out », « Now the car slides… ») : le pic tombe alors dans la coupe.
+    `force` (fiche « roles ») remplace la détection."""
+    if force: return list(force)
     n = len(lignes); r = ["mecanisme"] * n
     r[0] = "ouverture"; r[-1] = "geste"
-    if n >= 3: r[-2] = "montee"
     but = next((i for i, l in enumerate(lignes) if re.match(r"\s*but\b", l["text"], re.I)), None)
     for i in range(1, (but if but else 2)): r[i] = "croyance"
+    debut_imp = lambda l: norm(l["text"].split()[0]) in IMPERATIFS
+    if n >= 4 and debut_imp(lignes[-2]) and not debut_imp(lignes[-1]): r[-2] = "geste"; r[-1] = "resultat"
+    elif n >= 3: r[-2] = "montee"
     return r
 
 
 def voix(f):
     v = f["voix"]; lignes = f["_script"]["lines"]; ch = f["_chemin"]
     mp3 = ch(v["mp3"]); mots = json.load(open(ch(v["mots"])))
-    sil = silences(mp3); rl = roles(lignes)
+    sil = silences(mp3); rl = roles(lignes, f.get("roles"))
     # attribuer les mots reconnus aux phrases, dans l'ordre, par le nombre de mots de chaque phrase
     i = 0; segs = []
     for k, l in enumerate(lignes):
@@ -102,6 +114,7 @@ def voix(f):
         av = [s for s in sil if s[1] <= a + 0.05 and s[1] >= a - 0.45]; a0 = av[-1][1] - 0.03 if av else a - 0.08
         ap = [s for s in sil if s[0] >= b - 0.2 and s[0] <= b + 0.5]; b0 = ap[0][0] + 0.05 if ap else b + 0.12
         segs.append((l.get("key", f"l{k}"), rl[k], max(0, a0), b0, ws))
+    SOUFFLE.setdefault("resultat", 0.6)
     rep = {"segments": []}; t = 0.0; filt = []; ins = []
     for j, (key, role, a, b, ws) in enumerate(segs):
         gap = SOUFFLE[role] + float(lignes[j].get("ton", {}).get("pause_avant_s", 0) or 0) * 0.25 if j else SOUFFLE["ouverture"]
@@ -123,9 +136,98 @@ def voix(f):
 def reperes(f):
     v = f["voix"]; ch = f["_chemin"]
     p = ch(v["reperes"]) if v.get("reperes") else os.path.join(f["_dir"], "reperes.json")
-    rep = json.load(open(p)); rl = roles(f["_script"]["lines"])
+    rep = json.load(open(p)); rl = roles(f["_script"]["lines"], f.get("roles"))
     for s, r in zip(rep["segments"], rl): s.setdefault("role", r)
     return rep
+
+
+
+# ------------------------------------------------------------------ 2 bis. le chef : ce que le script oblige à MONTRER
+# h 18/11 17:07 (paire 1 perdue) : « il faut pas quelque chose qui recopie un script, il faut un véritable chef qui sait lui-même
+# quoi ajouter et où ». Le chef lit chaque phrase (spaCy, en_core_web_sm, licence MIT) et en tire les détails obligatoires,
+# chacun calé sur son mot : chaque chose nommée → une étiquette fine sur l'objet au moment où elle est dite (ou la preuve
+# qu'elle est déjà nommée, ou une raison écrite de ne pas la montrer) ; chaque verbe d'action → un mouvement de l'objet sur
+# le mot et son bruit ; une conséquence dangereuse → un insert de la conséquence au pic ; la source → l'étiquette d'autorité.
+# Il REFUSE le film tant qu'un mot concret n'a pas de décision dans la fiche (« vocabulaire »). Cas d'école : le tapis remonté
+# avait perdu l'étiquette WINTER MAT à 0-3 s ; le chef l'exige (« second mat » sans image).
+SANS_IMAGE = {"anything", "something", "nothing", "everything", "time", "way", "thing", "years", "year", "lot", "bit", "one"}
+DETS = {"the", "a", "an", "that", "this", "these", "those", "your", "my", "our", "their", "his", "her", "its", "every"}
+VERBES_VIDES = {"be", "have", "do", "get", "can", "will", "would", "could", "should", "let", "go", "know", "think", "want", "need", "use", "make", "say"}
+
+
+def chef(f, segs, lignes):
+    """Le carnet du chef : pour chaque chose nommée et chaque verbe d'action, la décision prise et où elle tombe.
+    Décisions par défaut (le chef décide seul quand il sait où est la chose dans le dessin, fiche « ancres ») :
+      chose dite pour la 1re fois dans un plan où elle est dessinée → étiquette sur elle, au mot (texte = les mots dits, ou
+      fiche « textes » pour un nom plus juste) ; redite dans le même plan → rien ; « one » renvoie à la dernière chose nommée ;
+      verbe d'action que l'objet sait jouer (fiche « actions ») → mouvement sur le mot + son bruit ;
+      sinon → EXIGÉ : dessiner la chose (ancre) ou l'action, ou écrire dans « vocabulaire » pourquoi on ne la montre pas."""
+    try:
+        import spacy
+        nlp = spacy.load("en_core_web_sm")
+    except Exception as e:
+        return [], [f"chef indisponible ({e}) : pip install spacy && python3 -m spacy download en_core_web_sm"]
+    voc = {k.lower(): v for k, v in f.get("vocabulaire", {}).items()}
+    ancres = {k.lower(): v for k, v in f.get("ancres", {}).items()}; textes = {k.lower(): v for k, v in f.get("textes", {}).items()}
+    actions = {k.lower(): v for k, v in (f.get("actions") or {}).items()} if isinstance(f.get("actions"), dict) else {k: k for k in f.get("actions", [])}
+    carnet = []; exige = []; derniere = None; nommees = set()
+    for seg, l in zip(segs, lignes):
+        doc = nlp(l["text"]); mots = seg["mots"]; role = seg["role"]; phase = role          # « resultat » reste une phase : la même chose peut y porter un autre nom
+        bornes = []; pos = 0
+        for w in l["text"].split():
+            i = l["text"].index(w, pos); bornes.append((i, i + len(w))); pos = i + len(w)
+        def mot_de(tok):
+            for k, (a, b) in enumerate(bornes):
+                if a <= tok.idx < b: return mots[min(k, len(mots) - 1)]
+            return mots[-1]
+        items = []
+        for c in doc.noun_chunks:
+            if c.root.pos_ not in ("NOUN", "PROPN"): continue
+            dit = " ".join(t.text.lower() for t in c if t.text.lower() not in DETS and t.pos_ != "PRON").strip(" ,.")
+            lem = c.root.lemma_.lower()
+            if lem == "one" and derniere: lem = derniere
+            if not dit or lem in SANS_IMAGE: continue
+            items.append((c.root.idx, "chose", lem, dit, mot_de(c.root))); derniere = lem
+        for tok in doc:
+            if tok.pos_ == "VERB" and tok.lemma_.lower() not in VERBES_VIDES:
+                items.append((tok.idx, "action", tok.lemma_.lower(), tok.text.lower(), mot_de(tok)))
+        for _, typ, lem, dit, m in sorted(items):
+            d = {"type": typ, "cle": lem, "dit": dit, "mot": m["w"], "t": round(m["t"], 3), "role": role}
+            v = voc.get(dit) if dit in voc else voc.get(lem)
+            if isinstance(v, str) and v.startswith("ignorer"): d["decision"] = v
+            elif isinstance(v, dict) and "ancre" in v:            # la fiche précise de quoi il s'agit (« old one » = l'ancien tapis)
+                k = (v["ancre"], phase, v.get("texte"))
+                d["decision"] = "déjà nommée dans ce plan" if k in nommees else {"ancre": v["ancre"], "texte": v.get("texte", dit.upper())}; nommees.add(k)
+            elif isinstance(v, dict) and "action" in v: d["decision"] = v
+            elif typ == "chose" and lem in ancres and phase in ancres[lem]:
+                tx = textes.get(lem, dit.upper()); tx = tx.get(phase, tx.get("*", dit.upper())) if isinstance(tx, dict) else tx
+                if (lem, phase, tx) in nommees: d["decision"] = "déjà nommée dans ce plan"
+                else: d["decision"] = {"ancre": lem, "texte": tx}; nommees.add((lem, phase, tx))
+            elif typ == "chose" and lem in ancres: d["decision"] = f"dessinée, pas dans ce plan ({phase}) : dite sans étiquette"
+            elif typ == "action" and lem in actions: d["decision"] = {"action": actions[lem]}
+            else: d["decision"] = None; exige.append(f"{lem} ({'chose' if typ == 'chose' else 'action'}, {d['t']:.1f} s)")
+            carnet.append(d)
+    if any(DANGER_EN.search(l["text"]) for l in lignes) and not f.get("insert_pic"):
+        exige.append("conséquence dite sans insert au pic (fiche insert_pic + OBJET.inserts.pic)")
+    if not f.get("autorite"): exige.append("aucune source à l'écran (fiche autorite)")
+    return carnet, exige
+
+
+DANGER_EN = re.compile(r"\b(slide\w*|crash\w*|stuck|hidden|gap|against|fire|burn\w*|dead|dies|fail\w*|leak\w*|lose|lost|hit\w*|blind|break\w*|crack\w*)\b", re.I)
+
+
+def etiquettes(carnet, plans):
+    """Étiquettes que le moteur pose lui-même : à la 1re mention, sur le mot, 1,8 s, jamais au-delà du plan, 2 à la fois au plus."""
+    out = []
+    for d in carnet:
+        v = d["decision"]
+        if d["type"] != "chose" or not isinstance(v, dict) or "ancre" not in v: continue
+        p = next((p for p in plans if p["a"] <= d["t"] < p["b"]), plans[-1])
+        a = d["t"] - 0.05; b = min(d["t"] + 1.8, p["b"] - 0.05)
+        vis = [e for e in out if e["a"] < b and e["b"] > a]
+        if len(vis) >= 2: vis[0]["b"] = a
+        out.append({"ancre": v["ancre"], "texte": v.get("texte", d["cle"].upper()), "a": round(a, 3), "b": round(b, 3), "phase": p["type"]})
+    return out
 
 
 # ------------------------------------------------------------------ 2. découpage
@@ -178,26 +280,42 @@ def decouper(f, rep=None, ecrire=True):
     sc, lc = un("mecanisme"); ic = appuis(lc, sc); sc_fin = R["mecanisme"][-1][0]["b"]
     rev = [debut(sc) + 0.6, sc["mots"][ic[0]]["t"] + 0.2]
     E("coupe", debut(sc) - 0.08, kind="volet"); E("revele", rev[0], kind="etat"); tc = sc["mots"][ic[0]]["t"] - 0.04
-    E("appui_mecanisme", tc, kind="cran", mot=sc["mots"][ic[0]]["w"]); crans.append({"t": tc, "d": 0.08})
-    # montée : crans sur les mots pleins, pic sur le mot appuyé
-    sd, ld = un("montee"); idd = appuis(ld, sd)
-    pic = sd["mots"][idd[0]]["t"] - 0.04
-    pleins = [m for m in sd["mots"] if m["t"] < pic - 0.5 and norm(m["w"]) not in VIDES and len(norm(m["w"])) > 3]
-    espaces = []
-    for m in pleins:                                     # crans espacés d'au moins 0,7 s : chacun doit se voir
-        if not espaces or m["t"] - espaces[-1]["t"] >= 0.7: espaces.append(m)
-    pleins = espaces[:3]
-    reste = 1.0 - (m0 + sum(c["d"] for c in crans)); part = reste * 0.6 / max(1, len(pleins))
-    for j, m in enumerate(pleins): E(f"monte{j + 1}", m["t"] - 0.04, kind="cran", mot=m["w"]); crans.append({"t": m["t"] - 0.04, "d": round(part, 3)})
-    crans.append({"t": pic - 0.25, "d": round(reste * 0.4, 3)}); E("touche", pic - 0.25, kind="cran"); E("pic", pic, kind="net")
-    creux_a = max(pic - 5.0, min(debut(sd) - 0.1, pic - 3.0))
+    def crans_vers_pic(seg, apres, pic, nom):
+        """Crans sur les mots pleins avant le pic, espacés d'au moins 0,7 s (chacun doit se voir), puis le contact et le pic."""
+        pleins = [m for m in seg["mots"] if apres < m["t"] < pic - 0.5 and norm(m["w"]) not in VIDES and len(norm(m["w"])) > 3]
+        espaces = []
+        for m in pleins:
+            if not espaces or m["t"] - espaces[-1]["t"] >= 0.7: espaces.append(m)
+        pleins = espaces[:3]
+        reste = 1.0 - (m0 + sum(c["d"] for c in crans)); part = reste * 0.6 / max(1, len(pleins))
+        for j, m in enumerate(pleins): E(f"{nom}{j + 1}", m["t"] - 0.04, kind="cran", mot=m["w"]); crans.append({"t": m["t"] - 0.04, "d": round(part, 3)})
+        crans.append({"t": pic - 0.25, "d": round(reste * 0.4, 3)}); E("touche", pic - 0.25, kind="cran"); E("pic", pic, kind="net")
+    if un("montee"):
+        E("appui_mecanisme", tc, kind="cran", mot=sc["mots"][ic[0]]["w"]); crans.append({"t": tc, "d": 0.08})
+        sd, ld = un("montee"); idd = appuis(ld, sd)
+        pic = sd["mots"][idd[0]]["t"] - 0.04
+        crans_vers_pic(sd, -1, pic, "monte")
+        creux_a = max(pic - 5.0, min(debut(sd) - 0.1, pic - 3.0))
+    else:                                                 # pas de montée : le pic tombe dans la coupe, sur le mot appuyé du mécanisme
+        sl, ll = R["mecanisme"][-1]; il = appuis(ll, sl)
+        pic = sl["mots"][il[0]]["t"] - 0.04; rev[1] = min(rev[1], pic - 0.3)
+        crans_vers_pic(sl, rev[0], pic, "monte")
+        creux_a = max(pic - 5.0, min(debut(sc) - 0.1, pic - 3.0))
     E("creux", creux_a, kind="ambiance")
     # geste et résultat
     se, le = un("geste"); ie = appuis(le, se)
     ge_a = debut(se) - 0.08
-    r1 = max(se["mots"][ie[-1]]["f"] + 0.25, fin_voix - 1.1); r0 = ge_a + 0.25
-    dur = round(max(fin_voix + 0.45, r1 + 0.6), 2); r1 = max(r1, dur - 1.5)
+    if un("resultat"):                                    # le geste a sa phrase, le résultat la sienne : il se fait pendant qu'elle est dite
+        sr, lr = un("resultat"); ir = appuis(lr, sr)
+        r0 = debut(sr) - 0.08; r1 = max(sr["mots"][ir[-1]]["f"] + 0.25, fin_voix - 1.1)
+        geste = [ge_a + 0.1, r0]; anim = [r0 + 0.25, r1]
+    else:
+        r1 = max(se["mots"][ie[-1]]["f"] + 0.25, fin_voix - 1.1); r0 = ge_a + 0.25
+        geste = [ge_a + 0.1, r1]; anim = [r1 - 0.4, r1]
+    dur = round(max(fin_voix + 0.45, r1 + 0.6), 2)
+    if r1 < dur - 1.5: anim[1] = r1 = dur - 1.5
     E("geste", ge_a + 0.1, kind="etat"); E("resultat", r1, kind="net"); E("carton", r1 + 0.05, kind="texte")
+    if un("resultat"): E("resultat_debut", anim[0], kind="etat")
     # T5 : une fenêtre de 5 s sans changement d'état reçoit un cran discret (le mot le plus long de la fenêtre)
     etats = lambda: sorted(e["t"] for e in ev if e["kind"] in ("cran", "etat", "net", "volet"))
     tous = [m for s in segs for m in s["mots"]]
@@ -214,11 +332,13 @@ def decouper(f, rep=None, ecrire=True):
     cut = lambda s: round(debut(s) - 0.08, 3)
     plans = [{"id": "A", "type": "ouverture", "a": 0.0}]
     if un("croyance"): plans.append({"id": "B", "type": "croyance", "a": cut(R["croyance"][0][0])})
-    plans += [{"id": "C", "type": "mecanisme", "a": cut(sc)}, {"id": "D", "type": "montee", "a": cut(sd)}, {"id": "E", "type": "geste", "a": ge_a}]
+    plans.append({"id": "C", "type": "mecanisme", "a": cut(sc)})
+    if un("montee"): plans.append({"id": "D", "type": "montee", "a": cut(un("montee")[0])})
+    plans.append({"id": "E", "type": "geste", "a": ge_a})
     for p, q in zip(plans, plans[1:] + [{"a": dur}]): p["b"] = q["a"]
     Z = {"ouverture": lambda p: [[p["a"], 1.06], [p["b"], 1.13]],
          "croyance": lambda p: [[p["a"], 1.0], [p["a"] + 1.2, 0.9], [p["b"], 0.9]],
-         "mecanisme": lambda p: [[p["a"], 1.0], [p["b"], 1.05]],
+         "mecanisme": lambda p: [[p["a"], 1.0], [p["b"], 1.05]] if un("montee") else [[p["a"], 1.0], [pic - 0.1, 1.08], [p["b"], 1.08]],
          "montee": lambda p: [[p["a"], 1.0], [max(p["a"], creux_a + 0.8), 1.02], [pic - 0.1, 1.14], [p["b"], 1.14]],
          "geste": lambda p: [[p["a"], 1.06], [r1, 1.0], [p["b"], 0.98]]}
     for p in plans: p["zoom"] = [[round(t, 3), z] for t, z in Z[p["type"]](p)]
@@ -227,15 +347,21 @@ def decouper(f, rep=None, ecrire=True):
     q = f.get("question"); sb0 = next((p["a"] for p in plans if p["type"] == "croyance"), plans[1]["a"])
     D = {"id": f.get("id"), "dur": dur, "plans": plans, "coupes": [p["a"] for p in plans[1:]], "events": sorted(ev, key=lambda e: e["t"]),
          "menace": {"depart": m0, "crans": crans}, "lumiere": [[round(a, 3), b] for a, b in lumiere], "pic": round(pic, 3),
-         "apres_pic": ge_a, "creux": [round(creux_a, 3), round(pic, 3)], "resultat": [round(r0, 3), round(r1, 3)],
-         "croyance": [round(x, 3) for x in croy] if croy else None, "revele": [round(x, 3) for x in rev], "geste": [round(ge_a + 0.1, 3), round(r1, 3)],
+         "apres_pic": ge_a, "creux": [round(creux_a, 3), round(pic, 3)], "resultat": [round(r0, 3), round(r1, 3)], "resultat_anim": [round(anim[0], 3), round(anim[1], 3)],
+         "croyance": [round(x, 3) for x in croy] if croy else None, "revele": [round(x, 3) for x in rev], "geste": [round(geste[0], 3), round(geste[1], 3)],
          "jauge": {"nom": J.get("nom", "DANGER"), "a": 0.1, "b": round(r1 + 0.3, 3), "seuil": float(J.get("seuil", 0.25))},
          "textes": {"question": {"texte": q, "a": 0.15, "b": round(sb0 + 0.2, 3)} if q else None,
                     "autorite": {"texte": f["autorite"], "a": round(plans[[p["type"] for p in plans].index("mecanisme")]["a"] + 0.6, 3),
                                  "b": round(plans[[p["type"] for p in plans].index("mecanisme")]["b"], 3)} if f.get("autorite") else None,
                     "carton": {"lignes": f["carton"], "a": round(r1 + 0.05, 3)} if f.get("carton") else None,
                     "sous_titres": sous_titres(segs, lignes)},
-         "voix_fin": fin_voix, "ajouts_t5": ajouts}
+         "voix_fin": fin_voix, "ajouts_t5": ajouts, "nuit_forte": bool(f.get("nuit_forte"))}
+    carnet, exige = chef(f, segs, lignes)
+    for d in carnet:                                      # chaque verbe d'action devient un événement sur son mot (mouvement + bruit)
+        if d["type"] == "action" and isinstance(d["decision"], dict) and d["decision"].get("action"):
+            D["events"].append({"name": "act_" + d["decision"]["action"], "t": round(d["t"] - 0.04, 3), "kind": "action", "mot": d["mot"]})
+    D["events"].sort(key=lambda e: e["t"])
+    D["carnet"] = carnet; D["exige"] = exige; D["textes"]["etiquettes"] = etiquettes(carnet, plans)
     D["controles"] = controles(D, f)
     if ecrire:
         json.dump(D, open(os.path.join(f["_dir"], "decoupage.json"), "w"), indent=1, ensure_ascii=False)
@@ -257,6 +383,7 @@ def controles(D, f):
     ok("R-jauge", D["jauge"]["a"] <= 0.1 and D["jauge"]["b"] >= r1, f"jauge {D['jauge']['a']}-{D['jauge']['b']} s")
     q = D["textes"]["question"]; ok("R-textes", (not q or len(q["texte"].split()) <= 5) and all(len(s[2].replace('*', '')) <= 28 for s in D["textes"]["sous_titres"]),
                                     f"question {len(q['texte'].split()) if q else 0} mots ; sous-titre le plus long {max(len(s[2].replace('*', '')) for s in D['textes']['sous_titres'])} car.")
+    ok("Chef", not D.get("exige"), "chaque mot concret a son image" if not D.get("exige") else f"{len(D['exige'])} détail(s) exigé(s) : " + " ; ".join(D["exige"]))
     ok("Recette durée", 24 <= dur <= 27, f"{dur:.1f} s (24-27 ; écart signalé, pas bloquant)")
     return c
 
@@ -265,6 +392,9 @@ def imprimer(D):
     print(f"== découpage {D['id']} · {D['dur']:.2f} s")
     for p in D["plans"]: print(f"  plan {p['id']} {p['type']:9s} {p['a']:6.2f}-{p['b']:6.2f}  zoom {p['zoom'][0][1]}→{p['zoom'][-1][1]}")
     for e in D["events"]: print(f"    {e['t']:6.2f} {e['kind']:8s} {e['name']}" + (f"  « {e['mot']} »" if e.get("mot") else ""))
+    for d in D.get("carnet", []):
+        v = d["decision"]; v = v if isinstance(v, str) else (f"étiquette « {v.get('texte')} »" if v and "ancre" in v else (f"action {v.get('action')}" if v else "— EXIGÉ"))
+        print(f"    chef {d['t']:6.2f} {d['type']:6s} {d['dit']:18s} → {v}")
     for r, b, s in D["controles"]: print(f"  {'ok  ' if b else 'ÉCHEC'} {r:14s} {s}")
 
 
@@ -308,34 +438,48 @@ def son(f, sortie=None):
     t = {e["name"]: e["t"] for e in D["events"]}; pic = D["pic"]; ca = D["creux"][0]; r1 = D["resultat"][1]; ge = D["apres_pic"]
     VOIX_DB = -15; R0 = VOIX_DB - 21
     bruit = np.zeros((N, 2))                               # bruitages discrets : baissés sous la voix, contrairement aux sons nets
-    def net(spec, at, gain, hp=None, piste=None):
-        piste = fx if piste is None else piste
+    vx = lire(os.path.join(f["_dir"], "voix_montee.wav") if not f["voix"].get("montee") else f["_chemin"](f["voix"]["montee"]), mono=True)[:N]
+    vx = np.pad(vx, (0, N - len(vx)))
+    def plafond(x, cap_db=-10, libre=None):
+        """Un son net ne couvre jamais un mot : trame par trame (50 ms), pendant que la voix parle, il reste ≥ 10 dB sous elle,
+        sauf dans la fenêtre `libre` (l'éclat du pic). Paire 2 : le souffle de voiture d'ouverture à −3 dB masquait « but a car »."""
+        h = int(0.05 * SR); n = len(x) // h; gs = np.ones(n)
+        seuil = 0.1 * np.sqrt(np.mean(vx[np.abs(vx) > 0.01] ** 2))
+        for i in range(n):
+            if libre and libre[0] <= i * h / SR < libre[1]: continue
+            v = np.sqrt(np.mean(vx[i * h:(i + 1) * h] ** 2)); l = np.sqrt(np.mean(x[i * h:(i + 1) * h] ** 2))
+            if v > seuil and l > 0: gs[i] = min(1.0, v / rms(vx[np.abs(vx) > 0.01]) * db(VOIX_DB) * db(cap_db) / l)
+        gs = np.minimum(gs, np.minimum(np.r_[gs[1:], 1], np.r_[1, gs[:-1]]))   # descend une trame avant le mot, remonte une trame après
+        return x * np.interp(np.arange(len(x)), np.arange(n) * h + h / 2, gs)[:, None]
+    def net(spec, at, gain, hp=None, piste=None, libre=None):
+        cible = fx if piste is None else piste; tmp = np.zeros_like(cible)
         x, a, b, att = source(spec)
         if hp: x = bande(x, hp, None)
-        if a: poser(piste, x, at, a, b, gain, fi=0.55, fo=0.6); return       # plage choisie à la main (une montée) : entrée lente, le mot passe d'abord
-        a0 = max(0.0, att - 0.03); depart = at - (att - a0)                   # 30 ms avant l'attaque, pas la longue entrée du fichier
-        if depart < 0: a0 -= depart; depart = 0.0
-        poser(piste, x, depart, a0, b, gain, fi=0.003, fo=0.1)
+        if a: poser(tmp, x, at, a, b, gain, fi=0.55, fo=0.6)                 # plage choisie à la main (une montée) : entrée lente, le mot passe d'abord
+        else:
+            a0 = max(0.0, att - 0.03); depart = at - (att - a0)               # 30 ms avant l'attaque, pas la longue entrée du fichier
+            if depart < 0: a0 -= depart; depart = 0.0
+            poser(tmp, x, depart, a0, b, gain, fi=0.003, fo=0.1)
+        cible += plafond(tmp, libre=libre) if piste is None else tmp
     # ambiance : dès 0,0 s, baisse dans le creux, revient au pic
     x, a, b, _ = source(S.get("ambiance", "moteur_hum")); x = bande(x, 35, 400)
     lg = len(x) / SR; hum = boucle(x, min(2.0, lg * 0.1), min(lg, 30.0), N, xf=0.5); hum /= rms(hum)
     amb += hum * courbe([(0, R0), (ca, R0), (ca + 0.6, R0 - 6), (pic - 0.05, R0 - 8), (pic + 0.1, R0 - 2), (D["dur"] - 0.4, R0 - 4), (D["dur"], -60)], T)[:, None]
     # nets : 2-3 moments clés
     if S.get("ouverture"): net(S["ouverture"], t["ouverture"], -3, 250)
-    for spec in S.get("pic", ["impact_blow", "gear_lock_tap"]): net(spec, pic, 4 if "@" not in spec else -6, None if "@" in spec else 900)
+    for spec in S.get("pic", ["impact_blow", "gear_lock_tap"]): net(spec, pic, 4 if "@" not in spec else -6, None if "@" in spec else 900, libre=(pic - 0.1, pic + 0.45))
     for spec in S.get("resultat", ["gear_lock", "gear_lock_tap"]): net(spec, r1, 4, 700)
     # bruitages discrets sur les autres crans, souffle sur le volet de la coupe
     for e in D["events"]:
-        if e["kind"] in ("cran", "etat") and e["name"] not in ("croyance",) and abs(e["t"] - pic) > 0.4:
-            net(S.get("pas", "cloth_slide"), e["t"], -16 if e["kind"] == "cran" else -13, 250, bruit)
+        if e["kind"] in ("cran", "etat", "action") and e["name"] not in ("croyance",) and abs(e["t"] - pic) > 0.4:
+            spec = S.get("actions", {}).get(e["name"][4:]) if e["kind"] == "action" else None
+            net(spec or S.get("pas", "cloth_slide"), e["t"], -16 if e["kind"] == "cran" else -13, 250, bruit)
     if S.get("revele"): net(S["revele"], t["revele"], -8, 400, bruit)
     if "coupe" in t: net(S.get("volet", "fast_whoosh"), t["coupe"] - 0.25, -20, 600, bruit)
     # musique : Vastness ≈ −20 dB sous la voix, se retire dans le creux, coupée au pic, revient au carton
     m = lire(MUSIQUE); o = int(20 * SR); m = m[o:o + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m); MB = VOIX_DB - 22   # −22 avant le ducking de −4 sous la voix : ≈ −20 mesuré dans les respirations
     musq = m * courbe([(0, -80), (0.5, -80), (2.0, MB), (ca, MB), (ca + 0.8, MB - 6), (pic - 0.1, MB - 8), (pic + 0.2, -80), (ge, -80),
                        (ge + 0.8, MB), (r1 + 0.3, MB), (r1 + 0.9, MB + 4), (D["dur"] - 0.5, MB + 4), (D["dur"], -55)], T)[:, None]
-    vx = lire(os.path.join(f["_dir"], "voix_montee.wav") if not f["voix"].get("montee") else f["_chemin"](f["voix"]["montee"]), mono=True)[:N]
-    vx = np.pad(vx, (0, N - len(vx)))
     ducking(musq, amb, vx, amb_db=-5, fx_db=-6)
     ducking(bruit, np.zeros_like(bruit), vx, amb_db=-6, fx_db=0); fx += bruit
     voixm = np.stack([vx, vx], 1) / 2 ** 0.5 / rms(vx[np.abs(vx) > 0.01]) * db(VOIX_DB)
@@ -395,7 +539,8 @@ def test():
     verif("pic sur « gas »", abs(D["pic"] - (segs[3]["mots"][16]["t"] - 0.04)) < 1e-6)
     verif("coupe sur « But »", abs(D["plans"][2]["a"] - (8.9 - 0.08)) < 1e-6 and D["plans"][2]["type"] == "mecanisme")
     verif("menace atteint 1 au pic", abs(D["menace"]["depart"] + sum(c["d"] for c in D["menace"]["crans"] if c["t"] <= D["pic"]) - 1.0) < 0.05)
-    verif("toutes les règles du découpage passent", all(b for r, b, s in D["controles"] if r != "Recette durée"))
+    verif("toutes les règles du découpage passent (hors chef)", all(b for r, b, s in D["controles"] if r not in ("Recette durée", "Chef")))
+    verif("sans ancres, le chef refuse : « mat » exige une image", any("mat" in e for e in D.get("exige", [])))
     verif("mot appuyé en orange", any("*locked*" in s[2] for s in D["textes"]["sous_titres"]))
     verif("question ≤ 5 mots", len(D["textes"]["question"]["texte"].split()) <= 5)
     print(f"== {echecs} échec(s)"); return echecs

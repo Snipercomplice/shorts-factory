@@ -12,6 +12,8 @@
 //   danger            {x, y} : d'où part l'éclat du pic (facultatif, défaut = lumiere)
 //   cadres            {ouverture, croyance, montee, geste, coupe} : [cx, cy] où regarde la caméra (facultatif)
 //   etiquettes        [{texte, ax, ay, lx, ly, phase}] étiquettes fines en coordonnées monde (facultatif)
+//   ancres            {nom: (s, phase) => [x, y] | null} : où est chaque chose nommée, pour les étiquettes du chef
+//   jauge(t, s, a)    la jauge propre au sujet (vue de dessus + %, …), en coordonnées écran, alpha a (facultatif)
 //   points            {resultat: [x, y]} : point du geste qui conclut (loupe ou poussée de caméra) (facultatif)
 //   inserts           {pic(t, s, R), resultat(t, s, R), resultatTexte(s)} : la CONSÉQUENCE au pic (compte-tours qui
 //                     s'emballe…) et le détail du résultat (goupille qui se verrouille), dessinés en (0, 0) dans un
@@ -39,7 +41,8 @@
     let m = D.menace.depart;
     for (const p of D.menace.crans) m += p.d * sm(p.t - 0.04, p.t + 0.28, t);
     const [r0, r1] = D.resultat;
-    return cl(m) * (1 - sm(r1 - 0.45, r1, t));
+    const ra = D.resultat_anim || [r1 - 0.45, r1];
+    return cl(m) * (1 - sm(ra[0], ra[1], t));
   }
   function etat(t) {
     const p = plan(t), passes = D.menace.crans.filter(c => c.t <= t);
@@ -48,7 +51,7 @@
     const picK = t < D.pic - 0.02 || t >= D.apres_pic ? 0 : Math.exp(-(t - D.pic) * 1.6) * 0.8 + 0.2 * (0.5 + 0.5 * Math.sin((t - D.pic) * 9));
     return {
       t, phase: p.type, plan: p.id, menace: menace(t), pas: passes.length, depuisPas: t - last, ressortPas: ressort(t, last),
-      croyance: span('croyance'), revele: span('revele'), geste: span('geste'), resultat: sm(D.resultat[1] - 0.4, D.resultat[1], t),
+      croyance: span('croyance'), revele: span('revele'), geste: span('geste'), resultat: sm(...(D.resultat_anim || [D.resultat[1] - 0.4, D.resultat[1]]), t),
       pic: picK, depuisPic: t - D.pic, lumiere: courbe(D.lumiere, t),
       k: (nom, i = 0, d = 0.3) => ev[nom] ? sm(ev[nom][i] - 0.04, ev[nom][i] + d, t) : 0,
       ressort: (nom, i = 0) => ev[nom] ? ressort(t, ev[nom][i]) : 0,
@@ -78,7 +81,7 @@
     const L = OBJET.lumiere(s); if (!nuitCv) { nuitCv = document.createElement('canvas'); nuitCv.width = W; nuitCv.height = H; }
     const n = nuitCv.getContext('2d'), m = g.getTransform();
     const p = m.transformPoint(new DOMPoint(L.x, L.y)), r = L.r * Math.hypot(m.a, m.b);
-    const lum = s.lumiere, k = (0.78 - 0.18 * lum) * fort;
+    const lum = s.lumiere, k = (D.nuit_forte ? (0.78 - 0.18 * lum) : 0.5 * (1 - lum)) * fort;   // h 17:07 « pas assez éveillé » : on n'assombrit plus le dessin, seul le creux baisse la lumière
     n.setTransform(1, 0, 0, 1, 0, 0); n.globalCompositeOperation = 'source-over'; n.clearRect(0, 0, W, H);
     n.fillStyle = `rgba(2,3,6,${k})`; n.fillRect(0, 0, W, H);
     n.globalCompositeOperation = 'destination-out';
@@ -121,6 +124,7 @@
   // ---------------------------------------------------------------- jauge de menace (T2)
   function jauge(t, s) {
     const J = D.jauge, a = sm(J.a, J.a + 0.35, t) * (1 - sm(J.b, J.b + 0.4, t)); if (a < 0.01) return;
+    if (OBJET.jauge) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); OBJET.jauge(t, s, a); g.restore(); return; }   // l'objet dessine sa jauge, le moteur décide quand
     const ins = OBJET.inserts && OBJET.inserts.pic ? sm(D.pic - 0.02, D.pic + 0.06, t) * (t < D.apres_pic ? 1 : 0) : 0;   // l'insert du pic prend le haut : la jauge descend sous lui
     const marge = 1 - s.menace, x = 300, y = 330 + 160 * ins, w = 480, rouge = marge < J.seuil;
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
@@ -177,6 +181,21 @@
     g.save(); camera(t, p, s);
     if (quoi === 'coupe') OBJET.coupe(t, s); else OBJET.exterieur(t, s);
     (OBJET.etiquettes || []).filter(e => e.phase === p.type).forEach(e => tag(e, sm(p.a + 0.5, p.a + 0.9, t) * (1 - sm(p.b - 0.35, p.b, t))));
+    // étiquettes décidées par le chef : sur la chose, au mot qui la nomme (OBJET.ancres[nom](s) → [x, y] ou null)
+    (D.textes.etiquettes || []).forEach(e => {
+      if (t < e.a - 0.01 || t > e.b + 0.3) return;
+      const f = OBJET.ancres && OBJET.ancres[e.ancre]; if (!f) throw new Error(`ancre manquante : ${e.ancre}`);
+      const xy = f(s, p.type); if (!xy) return;
+      // côté de l'étiquette : celui où le texte tient dans l'écran (la caméra peut zoomer : on mesure en coordonnées écran)
+      const m = g.getTransform(), z = Math.hypot(m.a, m.b); g.save(); g.font = '600 30px Inter, Arial, sans-serif'; const tw = (g.measureText(e.texte).width + 12) * z; g.restore();
+      const tient = dx => { const q = m.transformPoint(new DOMPoint(xy[0] + dx, xy[1])); return dx > 0 ? q.x + tw < 1040 : q.x - tw > 40; };
+      let gauche = xy[0] > 560; if (!tient(gauche ? -170 : 170) && tient(gauche ? 170 : -170)) gauche = !gauche;
+      const lx = xy[0] + (gauche ? -170 : 170);
+      // l'étiquette évite le haut (question, jauge, insert : y < 520) et la bande des sous-titres et le cinquième bas (y > 1330)
+      let ly = xy[1] - 130; if (ly < 520) ly = xy[1] + 130; if (ly > 1330) ly = Math.min(1300, xy[1] - 60);
+      const carton = D.textes.carton ? sm(D.textes.carton.a - 0.1, D.textes.carton.a + 0.1, t) : 0;
+      tag({ texte: e.texte, ax: xy[0], ay: xy[1], lx, ly }, sm(e.a, e.a + 0.2, t) * (1 - sm(e.b - 0.2, e.b, t)) * (1 - carton));
+    });
     nuit(s, quoi === 'coupe' ? 0.7 : 1);
     pic(t, s);
     g.restore();

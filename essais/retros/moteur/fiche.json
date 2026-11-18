@@ -1,0 +1,106 @@
+{
+ "id": "en_ep75_mirrorout",
+ "nom_export": "Retros_moteur",
+ "script": "essais/retros/moteur/script.json",
+ "voix": {
+  "mp3": "essais/retros/moteur/voix/voix.mp3",
+  "mots": "essais/retros/moteur/voix/mots_bruts.json"
+ },
+ "objet": "essais/retros/moteur/objet.js",
+ "sortie": "essais/retros/moteur",
+ "jauge": {
+  "nom": "IN YOUR MIRRORS",
+  "depart": 0.3,
+  "seuil": 0.25
+ },
+ "autorite": "NHTSA · BLINDZONE MIRROR METHOD",
+ "carton": [
+  "MIRROR OUT.",
+  "NO GAP."
+ ],
+ "insert_pic": true,
+ "ancres": {
+  "mirror": [
+   "ouverture",
+   "croyance",
+   "geste",
+   "resultat"
+  ],
+  "car": [
+   "ouverture",
+   "croyance",
+   "mecanisme",
+   "geste",
+   "resultat"
+  ],
+  "strip": [
+   "mecanisme"
+  ],
+  "lane": [
+   "mecanisme"
+  ],
+  "gap": [
+   "mecanisme"
+  ],
+  "head": [
+   "geste"
+  ]
+ },
+ "textes": {
+  "mirror": {
+   "ouverture": "SIDE MIRROR",
+   "croyance": "TURNED IN",
+   "geste": "TURNED OUT",
+   "resultat": "INSIDE MIRROR"
+  },
+  "car": {
+   "ouverture": "CAR BESIDE YOU",
+   "croyance": "YOUR OWN CAR",
+   "mecanisme": "WHOLE CAR",
+   "geste": "YOUR CAR",
+   "resultat": "PASSING CAR"
+  },
+  "strip": "YOUR DOOR",
+  "lane": "NEXT LANE",
+  "gap": "BLIND ZONE",
+  "head": "HEAD ON THE WINDOW"
+ },
+ "actions": {
+  "set": "set",
+  "eat": "eat",
+  "fit": "fit",
+  "rest": "rest",
+  "turn": "turn",
+  "disappear": "disappear",
+  "slide": "slide"
+ },
+ "vocabulaire": {
+  "door": "ignorer: même chose que « strip » (« strip of door »), étiquette YOUR DOOR",
+  "window": "ignorer: dans l'étiquette HEAD ON THE WINDOW, posée sur « head »",
+  "see": "ignorer: ce qu'on voit (« own car ») a son étiquette au mot suivant",
+  "lose": "ignorer: réplique d'autodérision, aucun geste à montrer",
+  "one": "ignorer: « this one » = le rétro à l'écran, le carton est déjà là"
+ },
+ "son": {
+  "ambiance": "en_ep61_blowout/road_traffic.wav",
+  "ouverture": "en_ep61_blowout/engine_slow_whoosh.wav",
+  "pas": "en_ep62_radiatorcap/clock_tick.wav",
+  "volet": "en_ep61_blowout/fast_whoosh.wav",
+  "pic": [
+   "neige_toit/klaxon_double.wav",
+   "en_ep61_blowout/impact_blow.wav"
+  ],
+  "resultat": [
+   "en_ep61_blowout/fast_whoosh.wav"
+  ],
+  "actions": {
+   "set": "en_ep67_epbbrake/interrupteur_tap.wav",
+   "turn": "en_ep67_epbbrake/interrupteur_tap.wav",
+   "disappear": "en_ep67_epbbrake/interrupteur_tap.wav",
+   "rest": "en_ep62_radiatorcap/cloth_slide.wav",
+   "eat": "en_ep61_blowout/whoosh_impact.wav",
+   "fit": "en_ep62_radiatorcap/clock_tick.wav",
+   "slide": "en_ep61_blowout/engine_slow_whoosh.wav"
+  }
+ }
+}

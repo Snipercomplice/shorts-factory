@@ -123,6 +123,12 @@
    "kind": "etat"
   },
   {
+   "name": "act_lay",
+   "t": 5.246,
+   "kind": "action",
+   "mot": "lay"
+  },
+  {
    "name": "appui_croyance",
    "t": 6.106,
    "kind": "etat",
@@ -137,6 +143,12 @@
    "name": "revele",
    "t": 10.329,
    "kind": "etat"
+  },
+  {
+   "name": "act_hold",
+   "t": 11.869,
+   "kind": "action",
+   "mot": "hold"
   },
   {
    "name": "appui_mecanisme",
@@ -162,6 +174,12 @@
    "mot": "brake,"
   },
   {
+   "name": "act_brake",
+   "t": 16.354,
+   "kind": "action",
+   "mot": "brake,"
+  },
+  {
    "name": "touche",
    "t": 17.664,
    "kind": "cran"
@@ -172,9 +190,21 @@
    "kind": "net"
   },
   {
+   "name": "act_pull",
+   "t": 19.625,
+   "kind": "action",
+   "mot": "Pull"
+  },
+  {
    "name": "geste",
    "t": 19.685,
    "kind": "etat"
+  },
+  {
+   "name": "act_hook",
+   "t": 21.185,
+   "kind": "action",
+   "mot": "hook"
   },
   {
    "name": "resultat",
@@ -252,6 +282,10 @@
   19.835,
   21.88
  ],
+ "resultat_anim": [
+  21.433,
+  21.88
+ ],
  "croyance": [
   4.506,
   7.066
@@ -262,7 +296,7 @@
  ],
  "geste": [
   19.685,
-  21.88
+  21.833
  ],
  "jauge": {
   "nom": "GAP TO GAS PEDAL",
@@ -424,10 +458,287 @@
     23.053,
     "that post."
    ]
+  ],
+  "etiquettes": [
+   {
+    "ancre": "mat",
+    "texte": "WINTER MAT",
+    "a": 0.87,
+    "b": 2.72,
+    "phase": "ouverture"
+   },
+   {
+    "ancre": "mat",
+    "texte": "WINTER MAT",
+    "a": 5.796,
+    "b": 7.646,
+    "phase": "croyance"
+   },
+   {
+    "ancre": "factory",
+    "texte": "FACTORY MAT",
+    "a": 7.056,
+    "b": 8.906,
+    "phase": "croyance"
+   },
+   {
+    "ancre": "post",
+    "texte": "RETENTION POST",
+    "a": 10.359,
+    "b": 12.209,
+    "phase": "mecanisme"
+   },
+   {
+    "ancre": "post",
+    "texte": "HOLDS ONE MAT",
+    "a": 12.359,
+    "b": 13.464,
+    "phase": "mecanisme"
+   },
+   {
+    "ancre": "mat",
+    "texte": "WINTER MAT",
+    "a": 14.404,
+    "b": 16.254,
+    "phase": "montee"
+   },
+   {
+    "ancre": "pedal",
+    "texte": "GAS PEDAL",
+    "a": 18.084,
+    "b": 19.535,
+    "phase": "montee"
+   },
+   {
+    "ancre": "factory",
+    "texte": "OLD MAT",
+    "a": 20.355,
+    "b": 22.205,
+    "phase": "geste"
+   },
+   {
+    "ancre": "post",
+    "texte": "POST",
+    "a": 22.435,
+    "b": 23.33,
+    "phase": "geste"
+   }
   ]
  },
  "voix_fin": 22.933,
  "ajouts_t5": [],
+ "nuit_forte": false,
+ "carnet": [
+  {
+   "type": "chose",
+   "cle": "mat",
+   "dit": "second mat",
+   "mot": "mat",
+   "t": 0.92,
+   "role": "ouverture",
+   "decision": {
+    "ancre": "mat",
+    "texte": "WINTER MAT"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "lock",
+   "dit": "locked",
+   "mot": "locked",
+   "t": 1.58,
+   "role": "ouverture",
+   "decision": "ignorer: « isn't locked » : rien ne verrouille, c'est le problème montré par la cote"
+  },
+  {
+   "type": "chose",
+   "cle": "floor",
+   "dit": "floor",
+   "mot": "floor.",
+   "t": 2.68,
+   "role": "ouverture",
+   "decision": "ignorer: le plancher est tout le décor ; l'étiqueter n'apprend rien"
+  },
+  {
+   "type": "action",
+   "cle": "lay",
+   "dit": "lay",
+   "mot": "lay",
+   "t": 5.286,
+   "role": "croyance",
+   "decision": {
+    "action": "lay"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "mat",
+   "dit": "rubber mat",
+   "mot": "mat",
+   "t": 5.846,
+   "role": "croyance",
+   "decision": {
+    "ancre": "mat",
+    "texte": "WINTER MAT"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "mat",
+   "dit": "old one",
+   "mot": "one,",
+   "t": 7.106,
+   "role": "croyance",
+   "decision": {
+    "ancre": "factory",
+    "texte": "FACTORY MAT"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "carpet",
+   "dit": "carpet",
+   "mot": "carpet",
+   "t": 7.766,
+   "role": "croyance",
+   "decision": "ignorer: la moquette est sous les deux tapis, déjà visible"
+  },
+  {
+   "type": "action",
+   "cle": "stay",
+   "dit": "stayed",
+   "mot": "stayed",
+   "t": 8.026,
+   "role": "croyance",
+   "decision": "ignorer: « stayed clean » : un état, pas un geste"
+  },
+  {
+   "type": "chose",
+   "cle": "post",
+   "dit": "little post",
+   "mot": "post",
+   "t": 10.409,
+   "role": "mecanisme",
+   "decision": {
+    "ancre": "post",
+    "texte": "RETENTION POST"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "floor",
+   "dit": "floor",
+   "mot": "floor",
+   "t": 11.029,
+   "role": "mecanisme",
+   "decision": "ignorer: le plancher est tout le décor ; l'étiqueter n'apprend rien"
+  },
+  {
+   "type": "action",
+   "cle": "hold",
+   "dit": "hold",
+   "mot": "hold",
+   "t": 11.909,
+   "role": "mecanisme",
+   "decision": {
+    "action": "hold"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "mat",
+   "dit": "one mat",
+   "mot": "mat.",
+   "t": 12.409,
+   "role": "mecanisme",
+   "decision": {
+    "ancre": "post",
+    "texte": "HOLDS ONE MAT"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "mat",
+   "dit": "top one",
+   "mot": "one",
+   "t": 14.454,
+   "role": "montee",
+   "decision": {
+    "ancre": "mat",
+    "texte": "WINTER MAT"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "brake",
+   "dit": "brake",
+   "mot": "brake,",
+   "t": 16.394,
+   "role": "montee",
+   "decision": {
+    "action": "brake"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "pedal",
+   "dit": "gas pedal",
+   "mot": "pedal.",
+   "t": 18.134,
+   "role": "montee",
+   "decision": {
+    "ancre": "pedal",
+    "texte": "GAS PEDAL"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "pull",
+   "dit": "pull",
+   "mot": "Pull",
+   "t": 19.665,
+   "role": "geste",
+   "decision": {
+    "action": "pull"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "mat",
+   "dit": "old mat",
+   "mot": "mat",
+   "t": 20.405,
+   "role": "geste",
+   "decision": {
+    "ancre": "factory",
+    "texte": "OLD MAT"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "hook",
+   "dit": "hook",
+   "mot": "hook",
+   "t": 21.225,
+   "role": "geste",
+   "decision": {
+    "action": "hook"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "post",
+   "dit": "post",
+   "mot": "post.",
+   "t": 22.485,
+   "role": "geste",
+   "decision": {
+    "ancre": "post",
+    "texte": "POST"
+   }
+  }
+ ],
+ "exige": [],
  "controles": [
   [
    "R-coupe",
@@ -463,6 +774,11 @@
    "R-textes",
    true,
    "question 4 mots ; sous-titre le plus long 16 car."
+  ],
+  [
+   "Chef",
+   true,
+   "chaque mot concret a son image"
   ],
   [
    "Recette durée",
