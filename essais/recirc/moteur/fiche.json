@@ -1,0 +1,123 @@
+{
+ "id": "en_ep76_recirc",
+ "nom_export": "Recirc_moteur",
+ "script": "essais/recirc/moteur/script.json",
+ "voix": {
+  "mp3": "essais/recirc/moteur/voix/voix.mp3",
+  "mots": "essais/recirc/moteur/voix/mots_bruts.json"
+ },
+ "objet": "essais/recirc/moteur/objet.js",
+ "sortie": "essais/recirc/moteur",
+ "jauge": {
+  "nom": "CABIN AIR",
+  "depart": 0.3,
+  "seuil": 0.5
+ },
+ "autorite": "KIA · HYUNDAI OWNER'S MANUALS",
+ "carton": [
+  "SLEEPY?",
+  "FRESH AIR. PULL OVER."
+ ],
+ "insert_pic": true,
+ "ancres": {
+  "eye": [
+   "ouverture"
+  ],
+  "highway": [
+   "ouverture"
+  ],
+  "button": [
+   "ouverture",
+   "croyance",
+   "geste"
+  ],
+  "car": [
+   "croyance",
+   "mecanisme"
+  ],
+  "arrow": [
+   "croyance"
+  ],
+  "smell": [
+   "croyance"
+  ],
+  "air": [
+   "mecanisme",
+   "geste"
+  ]
+ },
+ "textes": {
+  "eye": "EYES CLOSING",
+  "highway": "HIGHWAY · 70 MPH",
+  "button": {
+   "ouverture": "?",
+   "croyance": "RECIRCULATED AIR",
+   "geste": "OFF"
+  },
+  "car": {
+   "croyance": "CAR + ARROW",
+   "mecanisme": "YOUR CABIN"
+  },
+  "arrow": "LOOP",
+  "smell": "OUTSIDE SMELLS",
+  "air": {
+   "mecanisme": "SAME AIR, AGAIN",
+   "geste": "OUTSIDE AIR"
+  }
+ },
+ "actions": {
+  "close": "close",
+  "touch": "touch",
+  "breathe": "breathe",
+  "tap": "tap",
+  "let": "let",
+  "pull": "pull"
+ },
+ "vocabulaire": {
+  "day": "ignorer: « every day » se joue par le lampadaire qui glisse sur la console (act_touch)",
+  "people": "ignorer: croyance prêtée à la plupart des gens, dite par la voix (gabarit § 2)",
+  "mile": "ignorer: « mile after mile » = la boucle qui tourne, déjà à l'image",
+  "manual": "ignorer: l'autorité est l'étiquette KIA · HYUNDAI OWNER'S MANUALS posée par le moteur",
+  "drowsiness": "ignorer: la conséquence est l'insert du pic (la voiture qui quitte la route)",
+  "loss": "ignorer: insert du pic",
+  "vehicle": "ignorer: insert du pic",
+  "control": "ignorer: insert du pic",
+  "someone": "ignorer: phrase d'envoi, le résultat se joue dessous (gabarit § 7)",
+  "home": "ignorer: phrase d'envoi ; l'aire de repos approche à l'image",
+  "send": "ignorer: phrase d'envoi",
+  "drive": "ignorer: phrase d'envoi",
+  "say": "ignorer: autorité en étiquette",
+  "cause": "ignorer: insert du pic",
+  "think": "ignorer: croyance dite",
+  "keep": "ignorer: verbe d'état, la boucle et les yeux le montrent déjà",
+  "do": "ignorer: « can do this » renvoie aux yeux qui se ferment",
+  "sleepy": "ignorer: l'alerte TAKE A BREAK, déjà à l'image",
+  "smell": "ignorer: les fumées du camion qui butent sur la console, déjà à l'image (plan B)"
+ },
+ "son": {
+  "ambiance": "en_ep67_epbbrake/camion_roule.wav",
+  "ouverture": "en_ep71_heater/1006.wav",
+  "pas": "en_ep62_radiatorcap/clock_tick.wav",
+  "volet": "en_ep61_blowout/fast_whoosh.wav",
+  "pic": [
+   "en_ep61_blowout/impact_blow.wav"
+  ],
+  "resultat": [
+   "clim/src/1833.wav"
+  ],
+  "actions": {
+   "tap": "en_ep67_epbbrake/interrupteur_tap.wav",
+   "let": "clim/src/1833.wav",
+   "pull": "en_ep67_epbbrake/interrupteur_tap.wav",
+   "touch": "en_ep62_radiatorcap/cloth_slide.wav"
+  }
+ },
+ "roles": [
+  "ouverture",
+  "croyance",
+  "mecanisme",
+  "mecanisme",
+  "geste",
+  "resultat"
+ ]
+}
