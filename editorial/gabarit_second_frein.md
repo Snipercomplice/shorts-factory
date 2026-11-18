@@ -133,4 +133,7 @@ montage, ce sont les règles du moteur réalisateur qui s'appliquent (ci-dessous
 - Relevés à noter aussi (pas de verdict sur eux) : partages IG, vues FB, abandon à 3 s, % regardé.
 
 ## Après le gabarit (idées notées pendant les 5 Reels, appliquées seulement après le verdict)
-- …
+- 18/11 · Reel « How much time does speeding actually save you? » (@neuronvisuals, 1,29 M à J+8 ; analyse
+  `recherche/reel_DfkP-8PRko8/analyse.md`) : 1 M sans objet, sans enjeu corps à 0 s (danger en chute à 84 %), sans geste
+  ni autorité dite ; à tester après le verdict : sujets « calcul caché d'une décision de conduite », quiz à deux options
+  + « Most people guess the opposite », danger en chute qui renvoie au chiffre du début, ~60 s à une révélation / 8-10 s.
