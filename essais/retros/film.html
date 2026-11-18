@@ -229,16 +229,32 @@ function neighbor(t, k) {                                 // la voiture d'à cô
   g.fillStyle = '#111419'; g.beginPath(); g.arc(150, 1412, 98, Math.PI, TAU); g.fill();
   g.strokeStyle = 'rgba(200,210,225,0.25)'; g.lineWidth = 4; g.beginPath(); g.arc(150, 1412, 60, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
   g.restore(); }
-function shotA(t) {
-  const k = sm(T.reveal - 0.04, T.reveal + 0.22, t), hit = Math.exp(-Math.max(0, t - T.reveal) * 5) * (t >= T.reveal ? 1 : 0);
-  const spill = k * (0.85 + 0.15 * Math.sin(t * 5));
-  g.save(); if (hit > 0.02) g.translate(Math.sin(t * 91) * hit * 16, Math.cos(t * 77) * hit * 10);
-  mirror(t, { a: 0, spill, z: lerp(1.04, 1, sm(0, 3.5, t)), behind: () => neighbor(t, k) });
+function shotA(t) {                                      // v3 (h 18/11 18:24) : sur « but a car », coupe sur la vue de dessus (même langage qu'au milieu)
+  const hit = t >= T.reveal ? Math.exp(-(t - T.reveal) * 5) : 0;
+  if (t < T.reveal) {                                     // le miroir vide, rien d'autre
+    mirror(t, { a: 0, spill: 0, z: lerp(1.04, 1, sm(0, 3.5, t)) });
+    vignette(); grain(Math.floor(t * 12)); return;
+  }
+  g.fillStyle = '#05070A'; g.fillRect(0, 0, 1080, 1920);
+  const s = lerp(104, 92, sm(T.reveal, T.reveal + 0.5, t)), cx = 690, cy = 470;
+  g.save(); if (hit > 0.02) g.translate(Math.sin(t * 91) * hit * 22, Math.cos(t * 77) * hit * 14);
+  topView(t, cx, cy, s, { a: 0, off: 4.2, vis: 0, cones: 1, drift: 0 });
+  // le klaxon de la voisine : ondes qui partent de son avant
+  const nx = cx + (-3.7 + 0.9) * s, ny = cy + (4.2 - 0.9 - 1.6) * s;
+  const hornEnd = 3.8; for (let i = 0; i < 12; i++) { const t0 = T.reveal + i * (i < 3 ? 0.12 : 0.24) + (i >= 3 ? -0.36 : 0), u = (t - t0) / 0.7; if (u < 0 || u > 1 || t0 > hornEnd - 0.2) continue;
+    g.save(); g.globalAlpha = (1 - u) * 0.8; g.strokeStyle = RED; g.lineWidth = 6; g.beginPath(); g.arc(nx, ny, 60 + u * 260, -Math.PI * 0.95, -Math.PI * 0.05); g.stroke(); g.restore(); }
+  glow(nx, ny + 2.2 * s, 3.4 * s, 'rgba(232,52,58,1)', 0.35 + 0.4 * hit);
   g.restore();
-  if (hit > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(120, 1150, 0, 1300, [[0, `rgba(255,248,235,${0.9 * hit})`], [1, 'rgba(255,220,190,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
-  tag('NOT IN YOUR MIRROR', 330, 1235, 560, 1290, ss(2.3, 2.6, t) * (1 - ss(3.9, 4.2, t)));
-  gauge(t, ss(T.reveal, T.reveal + 0.3, t), { vis: 0, off: 4.2, a: 0 });
-  vignette(); grain(Math.floor(t * 12));
+  if (hit > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,250,245,${0.75 * Math.max(0, 1 - (t - T.reveal) / 0.1)})`; g.fillRect(0, 0, 1080, 1920);
+    g.fillStyle = `rgba(232,52,58,${0.3 * hit})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  const la = ss(T.reveal + 0.35, T.reveal + 0.65, t);
+  if (la > 0.01) { const ay = cy + (4.2 - 0.9 + 2.6) * s, ax = nx - 0.95 * s; g.save(); g.globalAlpha = la; g.strokeStyle = RED; g.fillStyle = RED; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(ax, ay); g.lineTo(90, 1160); g.stroke(); g.beginPath(); g.arc(ax, ay, 5, 0, TAU); g.fill();
+    g.font = '600 34px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('NOT IN', 70, 1205); g.fillText('YOUR MIRROR', 70, 1248); g.restore(); }
+  tag('YOU', cx + 0.9 * s + 0.95 * s, cy + 1.2 * s, 960, cy + 1.2 * s - 150, la * 0.9);
+  g.save(); g.globalAlpha = ss(T.reveal + 0.1, T.reveal + 0.4, t); g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'left'; g.fillText('IN YOUR MIRRORS', 90, 130);
+  g.font = '800 96px Inter, Arial, sans-serif'; g.fillStyle = RED; g.fillText('0 %', 84, 230); g.restore();
+  vignette(0.55); grain(Math.floor(t * 12));
 }
 function shotB(t) {
   const z = lerp(1, 0.9, sm(T.B, T.B + 1.0, t));

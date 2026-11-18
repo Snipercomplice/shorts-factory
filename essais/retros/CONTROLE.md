@@ -21,3 +21,8 @@ le 18/11 à 15:34Z. Montré à h avant publication ; c'est lui qui juge l'oreill
 | Son (ecoute_mix) | −14,0 LUFS, crête −3,7 dBTP, 0 bloquant. À REVOIR gardés : attaque du klaxon 150 ms (attaque propre au klaxon) ; le passage à 20,75 s tombe sur la voix (« slides »), d'où un contraste de +4 dB seulement ; fond à 14 s proche de la voix (le pic, entre deux phrases, voulu) ; le décalage de +70 ms vient de l'attaque de la voix, pas du souffle | fait, 4 points expliqués |
 | Spectateur | entendu à 2 s : « Your mirror's empty, but a car » ; étendue 0-2 s 11,1 dt (cible 10 atteinte) ; fins : 2 tenues sur 5 (« lose it » remonte, c'est une blague ; le geste remonte un peu) ; texte hors du cinquième bas (sous-titres à y = 1440) | fait |
 | Fluidité, beauté du son, voix naturelle | non vérifiable par Claude | à l'œil et à l'oreille de h |
+
+## v3 (h 18/11 18:24 et 18:27)
+- h : la voiture de la v2 n'était « ni dans le rétroviseur ni rien » (forme noire sans repère). Correction : sur « but a car », coupe sur la vue de dessus du milieu du film (même langage) : nous, la voisine en rouge hors des cônes des deux miroirs, « NOT IN YOUR MIRROR », « IN YOUR MIRRORS 0 % ».
+- h : « un klaxon prolongé » : klaxon.wav bouclé sur une période mesurée (0,1012 s, corrélation 0,997), tenu de 1,15 s à 3,8 s (fin de « beside you. »), attaque pleine puis −5 dB ; ondes rouges visibles tant qu'il sonne. Enveloppe stable à −12 dBFS sur 2,3 s, sans creux.
+- Export : −14,1 LUFS intégré, crête −3,4 dBFS. Pic (13,95 s) inchangé.

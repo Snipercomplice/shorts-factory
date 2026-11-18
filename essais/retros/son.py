@@ -22,6 +22,18 @@ haut = lambda x, f=300: bande(x, f, None)
 def st(x): return np.stack([x, x], 1)
 
 
+def klaxon_tenu(duree, a=0.16, L=0.10121, xf=0.012):
+    """Klaxon tenu (h 18/11 18:27 « juste un klaxon prolongé ») : le corps stable de klaxon.wav (0,66 s) bouclé sur une période
+    mesurée (L = 0,1012 s, corrélation 0,997 entre a et a+L), fondus linéaires courts : pas de battement ni de clic."""
+    x = lire(f"{S}/en_ep65_dadsays/klaxon.wav"); ia, il, f = int(a * SR), int(L * SR), int(xf * SR)
+    corps = x[ia:ia + il]; tete, queue = x[:ia + il], x[ia + il:]
+    n_tours = max(0, int(np.ceil((duree - len(tete) / SR - len(queue) / SR) / L)))
+    out = tete.copy(); r = np.linspace(0, 1, f)[:, None]
+    for _ in range(n_tours):                              # la fin de out vaut x[ia+il-f:ia+il] ; on la fond vers x[ia-f:ia], qui précède le corps
+        out[-f:] = out[-f:] * (1 - r) + x[ia - f:ia] * r; out = np.concatenate([out, corps])
+    return np.concatenate([out, queue])
+
+
 def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else "mix.wav"
     fx = np.zeros((N, 2)); amb = np.zeros((N, 2))
@@ -33,7 +45,10 @@ def main():
     # net 1 : la voiture d'à côté, dès 0 s
     poser(fx, bande(lire(f"{S}/en_ep61_blowout/engine_slow_whoosh.wav"), 60, 6000), 0.0, 0.6, 4.8, -16, fi=0.004, fo=1.4)   # le roulement de la voisine, discret avant la surprise
     # surprise (idée de h 18/11 17:03) : klaxon quand elle dit « but a car », la voiture surgit à côté du miroir
-    poser(fx, lire(f"{S}/en_ep65_dadsays/klaxon.wav"), e("reveal") - 0.075, 0, 0.66, -3, fi=0.002, fo=0.12)
+    k_t0 = e("reveal") - 0.075; k_fin = 3.80                                                            # tenu jusqu'à « beside you. »
+    kl = klaxon_tenu(k_fin - k_t0); u = np.arange(len(kl)) / SR
+    kl *= courbe([(0, 0), (0.4, 0), (0.7, -5), (len(kl) / SR, -5)], u)[:, None]                           # attaque pleine puis tenu un cran sous la voix
+    poser(fx, kl, k_t0, 0, None, -3, fi=0.002, fo=0.15)
     poser(fx, haut(lire(f"{S}/en_ep61_blowout/impact_blow.wav"), 900), e("reveal") - 0.07, 0, 0.4, -2, fi=0.0003, fo=0.1)
     poser(fx, bande(lire(f"{S}/en_ep61_blowout/fast_whoosh.wav"), 70, 9000), e("reveal") - 0.12, 0, 1.0, -14, fi=0.01, fo=0.3)
     # clignotant (creux)
