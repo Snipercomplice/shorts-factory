@@ -1,0 +1,115 @@
+{
+ "id": "ceinture_cou",
+ "lang": "en",
+ "voice_style": "moteur",
+ "moteur": {
+  "modele": "gemini-3.5-flash-lite",
+  "pitch": "scripts/moteur/pitchs/ceinture_cou.json"
+ },
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Your seatbelt is cutting right into your throat every time we hit a bump.",
+   "ton": {
+    "emotion": "quietly concerned, close, never dramatic",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "cutting"
+   }
+  },
+  {
+   "key": "belief",
+   "text": "I used to slip the strap behind my back when it got annoying.",
+   "ton": {
+    "emotion": "small honest confession, a self-aware smile",
+    "eveil": "moyen",
+    "pause_avant_s": 0.4,
+    "fin": "descendante",
+    "appui": "strap"
+   }
+  },
+  {
+   "key": "but",
+   "text": "But in a crash, a misplaced belt can't protect us like it's supposed to.",
+   "ton": {
+    "emotion": "plain and serious, no drama",
+    "eveil": "moyen",
+    "pause_avant_s": 0.45,
+    "fin": "descendante",
+    "appui": "crash"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "The shoulder strap actually belongs across the middle of your chest, away from your neck.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "middle of your chest"
+   }
+  },
+  {
+   "key": "geste",
+   "text": "Just squeeze the adjuster on the door pillar and drop it down.",
+   "ton": {
+    "emotion": "firm and warm, telling a friend exactly what to do",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "squeeze"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, talking to one close friend. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nNight, inside a car lit by the dashboard. The seat belt is rubbing against her neck.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"Your seatbelt is cutting…\": quietly concerned, close, never dramatic; high energy; stress the word \"cutting\"; falling ending.\n2. \"I used to slip…\": small honest confession, a self-aware smile; medium energy; stress the word \"strap\"; falling ending. A short breath (0.4 s) before it.\n3. \"But in a crash,…\": plain and serious, no drama; medium energy; stress the word \"crash\"; falling ending. A short breath (0.5 s) before it.\n4. \"The shoulder strap actually…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"middle of your chest\"; falling ending. A short breath (0.3 s) before it.\n5. \"Just squeeze the adjuster…\": firm and warm, telling a friend exactly what to do; medium energy; stress the word \"squeeze\"; falling ending. A short breath (0.3 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added.\n#### TRANSCRIPT\n",
+ "variantes_ecartees": [
+  {
+   "lignes": [
+    "That seatbelt rubbing against your neck is going to hurt if we crash.",
+    "I used to tuck the strap under my arm because it bothered me so much.",
+    "But if we hit something, that position doesn't hold our upper body right.",
+    "The NHTSA says the belt has to cross the middle of your chest.",
+    "Just press the button on the pillar and slide it down a notch."
+   ],
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [],
+   "mots": 67
+  },
+  {
+   "lignes": [
+    "That seatbelt strap is choking your neck while you drive down the highway.",
+    "I used to shove the belt under my arm to stop the rubbing.",
+    "But that leaves your upper body totally unsecured if we stop short.",
+    "Most cars have a height adjuster right there on the door pillar.",
+    "Just press the slider button and move it down a couple of notches."
+   ],
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [],
+   "mots": 63
+  },
+  {
+   "lignes": [
+    "That seatbelt rubbing against your neck is going to hurt if we crash.",
+    "I used to tuck that annoying strap under my arm all the time.",
+    "But a belt under your arm won't hold you back in a hard collision.",
+    "The strap needs to sit right across the middle of your chest.",
+    "Just click the adjuster on the pillar and slide it down."
+   ],
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [],
+   "mots": 63
+  }
+ ]
+}

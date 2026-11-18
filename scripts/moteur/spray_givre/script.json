@@ -1,0 +1,176 @@
+{
+ "id": "spray_givre",
+ "lang": "en",
+ "voice_style": "moteur",
+ "moteur": {
+  "modele": "gemini-3.5-flash-lite",
+  "pitch": "scripts/moteur/pitchs/spray_givre.json"
+ },
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "That frosted glass isn't going to budge with just your wipers.",
+   "ton": {
+    "emotion": "knowing, a friend who has been there",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "frosted"
+   }
+  },
+  {
+   "key": "belief",
+   "text": "I used to pour hot water right on it every freezing morning.",
+   "ton": {
+    "emotion": "small honest confession, a self-aware smile",
+    "eveil": "moyen",
+    "pause_avant_s": 0.4,
+    "fin": "descendante",
+    "appui": "hot"
+   }
+  },
+  {
+   "key": "but",
+   "text": "But that thermal shock's how you'll crack your glass.",
+   "ton": {
+    "emotion": "plain and serious, no drama",
+    "eveil": "moyen",
+    "pause_avant_s": 0.45,
+    "fin": "descendante",
+    "appui": "crack"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "Isopropyl alcohol stays liquid below zero, so mixing two parts alcohol with one part water melts ice safely.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "two parts"
+   }
+  },
+  {
+   "key": "geste",
+   "text": "Just spray it on and wipe it clean in seconds.",
+   "ton": {
+    "emotion": "firm and warm, telling a friend exactly what to do",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "spray"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, talking to one close friend. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nA winter morning, still dark, porch light on. The windshield is white with ice and she's late.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"That frosted glass isn't…\": knowing, a friend who has been there; high energy; stress the word \"frosted\"; falling ending.\n2. \"I used to pour…\": small honest confession, a self-aware smile; medium energy; stress the word \"hot\"; falling ending. A short breath (0.4 s) before it.\n3. \"But that thermal shock's…\": plain and serious, no drama; medium energy; stress the word \"crack\"; falling ending. A short breath (0.5 s) before it.\n4. \"Isopropyl alcohol stays liquid…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"two parts\"; falling ending. A short breath (0.3 s) before it.\n5. \"Just spray it on…\": firm and warm, telling a friend exactly what to do; medium energy; stress the word \"spray\"; falling ending. A short breath (0.3 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added.\n#### TRANSCRIPT\n",
+ "variantes_ecartees": [
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to pour hot water right on it every single freezing morning.",
+    "But that terrible thermal shock is how you crack your glass.",
+    "Rubbing alcohol stays liquid way below zero, so mixing two parts alcohol with one part water melts the ice safely.",
+    "Just spray it on and wipe it clean in seconds."
+   ],
+   "echecs": [
+    "phrase 4 : 20 mots (> 18)",
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [],
+   "mots": 65,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "Your windshield's frozen solid, and you're already running late for work.",
+    "I used to spend ten exhausting minutes outside scraping away at that hard ice.",
+    "But you'll just ruin your scraper or scratch the glass.",
+    "Isopropyl alcohol has a very low freezing point, and mixing two-thirds alcohol with one-third water dissolves frost without any heat.",
+    "Just spray the mixture on and run your wipers."
+   ],
+   "echecs": [
+    "phrase 4 : 20 mots (> 18)",
+    "chiffre absent du pitch : « ten » (A5, exactitude)"
+   ],
+   "avertissements": [],
+   "mots": 64,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to dump boiling water on my iced windscreen to save time.",
+    "But sudden heat can shatter your glass instantly.",
+    "Since rubbing alcohol doesn't freeze easily, combining two-thirds alcohol and one-third water in a bottle melts the frost on contact.",
+    "Just spray it across the windshield and wipe the slush away."
+   ],
+   "echecs": [
+    "phrase 4 : 20 mots (> 18)"
+   ],
+   "avertissements": [],
+   "mots": 63,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "Your windshield's frozen solid, and you're already running late for work.",
+    "I used to stand out there scraping that thick frost for ages.",
+    "But forcing it only damages your glass.",
+    "A simple mix of two-thirds rubbing alcohol and one-third water lowers the freezing point and breaks the ice bond right away.",
+    "Just spray the bottle and watch the frost disappear."
+   ],
+   "echecs": [
+    "phrase 4 : 21 mots (> 18)"
+   ],
+   "avertissements": [],
+   "mots": 60,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "Your windshield's frozen solid, and you're already running late for work.",
+    "I used to spend precious minutes outside scraping away at that hard ice.",
+    "But you'll just ruin your scraper or scratch the glass.",
+    "Isopropyl alcohol's freezing point is very low, so mixing two-thirds alcohol with one-third water dissolves frost.",
+    "Just spray the mixture on and run your wipers."
+   ],
+   "echecs": [],
+   "avertissements": [],
+   "mots": 59,
+   "tour": 2
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to dump hot water on my iced windscreen to save time.",
+    "But sudden heat can shatter your glass instantly.",
+    "Since rubbing alcohol doesn't freeze easily, combining two-thirds alcohol and one-third water melts frost on contact.",
+    "Just spray it across the windshield and wipe the slush away."
+   ],
+   "echecs": [],
+   "avertissements": [],
+   "mots": 59,
+   "tour": 2
+  },
+  {
+   "lignes": [
+    "Your windshield's frozen solid, and you're already running late for work.",
+    "I used to stand out there scraping that thick frost.",
+    "But forcing it only damages your glass.",
+    "A simple mix of two-thirds rubbing alcohol and one-third water lowers the freezing point and breaks the ice bond.",
+    "Just spray the bottle and watch the frost disappear."
+   ],
+   "echecs": [
+    "phrase 4 : 19 mots (> 18)"
+   ],
+   "avertissements": [],
+   "mots": 56,
+   "tour": 2
+  }
+ ]
+}

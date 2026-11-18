@@ -5,6 +5,8 @@ Usage :
   python3 tools/voix_gemini.py episodes/<id>             # → episodes/<id>/voix.mp3 (montage YouTube)
   python3 tools/voix_gemini.py episodes/<id> --tiktok    # → episodes/<id>/voix_tiktok.mp3 (lignes TikTok insérées)
   python3 tools/voix_gemini.py --long episodes_fr/<id>   # vidéo longue FR : voix Algieba par paragraphe (tools/voix_long.py)
+Script du moteur (tools/moteur_scripts.py, 18/11) : "direction" dans script.json remplace le profil (intonation et
+émotion phrase par phrase, écrites depuis le champ "ton" de chaque ligne).
 Dialogue à deux voix (17/11, Reel « ce que papa dit ») : dans script.json, "speakers": {"Narrator": "Kore", "Dad": "Algenib"}
 et "speaker" sur chaque ligne ; "voice_style": "dialogue" ; une seule requête multiSpeakerVoiceConfig (même API, même licence).
 
@@ -135,7 +137,8 @@ def main():
     ep = sys.argv[1].rstrip("/")
     tiktok = "--tiktok" in sys.argv
     script = json.load(open(f"{ep}/script.json"))
-    profil = PROFILES.get(script.get("voice_style"), PROFILE)
+    # "direction" : consignes écrites par tools/moteur_scripts.py à partir du `ton` de chaque phrase (18/11)
+    profil = script.get("direction") or PROFILES.get(script.get("voice_style"), PROFILE)
     if script.get("ligne_cle"):   # brief §2 ter C6 (1/11) : une seule phrase appuyée, respiration avant, plus lente
         profil = profil.replace("#### TRANSCRIPT", (
             f'The ONE sentence the listener must remember is: "{script["ligne_cle"]}". Take a clear half-second breath '

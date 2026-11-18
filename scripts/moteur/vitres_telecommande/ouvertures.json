@@ -1,0 +1,149 @@
+{
+ "pitch": "scripts/moteur/pitchs/vitres_telecommande.json",
+ "modele": "gemini-3.5-flash-lite",
+ "retenues": [
+  {
+   "texte": "Your car is a boiling sauna right now, and you're dreading touching that wheel.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.3,
+   "mots": 14,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "Your car's basically an oven right now, and you're about to climb inside.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.96,
+   "mots": 13,
+   "approche": "the problem already happening to you"
+  }
+ ],
+ "eliminees": [
+  {
+   "texte": "You're wasting precious minutes standing outside while your car bakes in the sun.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 13,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "Most people never notice their key fob can actually control the windows.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 12,
+   "approche": "a true detail you'd never notice"
+  },
+  {
+   "texte": "I used to just open the doors and wait ten minutes in the heat.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais",
+    "chiffre absent du pitch : « ten » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 14,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "The cabin temperature is already past fifty degrees, and your seats are scorching.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais",
+    "chiffre absent du pitch : « fifty » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 13,
+   "approche": "a true number"
+  },
+  {
+   "texte": "You've got a baking hot steering wheel waiting for you the second you open that door.",
+   "portes": [
+    "pas compris en 2 s : objet entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 16,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "You're burning your hands on the steering wheel every time you leave it parked outside.",
+   "portes": [
+    "pas compris en 2 s : objet entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 15,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "There's a hidden button combo on your key that nobody reads in the manual.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 14,
+   "approche": "a true detail you'd never notice"
+  },
+  {
+   "texte": "I used to blast the AC with the doors shut like it would actually work faster.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 16,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "Your car's sitting at over fifty degrees in that parking lot.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais",
+    "chiffre absent du pitch : « fifty » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 11,
+   "approche": "a true number"
+  },
+  {
+   "texte": "You're sweating before you even put the key in the ignition on days like this.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 15,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "I used to think letting the heat out meant standing there with all four doors wide open.",
+   "portes": [
+    "pas compris en 2 s : objet entendu trop tard ou jamais",
+    "chiffre absent du pitch : « four » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 17,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "That metal steering wheel is over fifty degrees right this second.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais",
+    "chiffre absent du pitch : « fifty » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 11,
+   "approche": "a true number"
+  }
+ ]
+}
