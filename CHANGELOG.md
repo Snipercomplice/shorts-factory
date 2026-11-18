@@ -1,4 +1,5 @@
 # Historique
+- 18/11 · Voiture dans l'eau v2 par le moteur (`essais/eau/moteur/v2/`) : ouverture « …up to here to get out » (h), nouvelle prise Kore ; le moteur répartit les mots par fins de phrase quand Whisper n'en entend pas le même nombre (« car is » pour « car's »).
 - 18/11 · Moteur réalisateur : h préfère le moteur en paire 3 (voiture dans l'eau) ; 2 paires sur 3, le moteur passe le critère et monte les Reels suivants.
 - 18/11 · Reel 8 rétroviseur publié (IG 19:06Z, FB 19:04Z) : durée ajoutée à `mesures/durees_reels.csv`, nom court « Rétroviseur angle mort ».
 - 18/11 · Moteur réalisateur, paire 3 : voiture dans l'eau portée (`essais/eau/moteur/`, dessins de la v3 de Claude) ; mots coupés par Whisper recollés (« drive-through ») ; carton qui rapetisse au lieu de déborder ; spectateur lancé sans torch. Paire A/B prête pour h.
