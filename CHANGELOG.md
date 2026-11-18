@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Recherche « méthode de la période pince » (`recherche/2026-11-18_methode_pince.md`) : méthode retracée avec sources, dérives, écarts avec le gabarit second frein, 4 échantillons à valider par h.
 - 19/11 · Reel 2 (roues droites) v3 : choc d'ouverture allongé et violent (~1,4 s, voiture d'en face qui remplit l'écran, second impact), h « on dirait il est timide ».
 - 18/11 · Reel « volant bloqué v2 » (en_ep78_wheellock2, transformation en direct, hors test) fini : voix Kore montée, film recalé (résultat à 84,5 %, 22,5 s), son 3 temps nets, contrôles passés (`essais/volant_v2/CONTROLE.md`) ; programmé 19/11 19:00Z sur feu vert de h.
 - 18/11 · Reel 2 (roues droites) v2 : l'ouverture montre la conséquence (phares dans le rétro, choc, glissade vers la file d'en face, noir, bruit d'accident), idée de h ; jauge rouge dès 0 s.
