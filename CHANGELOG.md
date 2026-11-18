@@ -1,4 +1,5 @@
 # Historique
+- 18/11 · Reel 8 « rétroviseur qui montre sa propre voiture » : lot 4 du moteur à sujets (`sujets/moteur/lot_2026-11-18d.md`, demande mesurée par recherche YouTube, n° 1 à 11/14), script du moteur (0/14 ouvertures aux 2 s, ouverture de Claude passée par `noter`), pitch accepté par h (bras N, paire 4 rééquilibrée).
 - 18/11 · Routine du jour : gel de production de la consigne en vigueur, rien produit ; analyste et étiquettes relancés (n = 52) ; delta R&D posté dans #121.
 - 18/11 · Reel 7 « tapis d'hiver » (en_ep74_floormat), premier Reel entier sorti des moteurs, sur mandat de nuit de h : condition froid du frein à main fausse (`meteo_public.py`), lot 3 du moteur à sujets (`sujets/moteur/lot_2026-11-18c.md`, toutes portes), script du moteur relu, voix choisie par `spectateur.py`, film `essais/tapis/` (pic ×4,6 lum. / ×205 mouv.) ; programmé 18/11 13:45Z.
 - 18/11 · Spectateur `externe` : 100 Shorts du corpus commun (10 chaînes, 5 haut / 5 bas) comparés dans chaque chaîne sur musique, montage, bruitages ; aucune mesure ne sépare (`mesures/spectateur_externe.json`, `recherche/spectateur_2026-11-18.md`).
