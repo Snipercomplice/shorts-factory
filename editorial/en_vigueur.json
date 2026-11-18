@@ -1,7 +1,7 @@
 {
  "_usage": "Règles affichées par le tableau des Reels (tools/vue_reels.py). Résumé de editorial/recette.md (le règlement du 16/11 est archivé) : à mettre à jour dans la même PR que toute décision de h qui change la recette, le rythme, l'hypothèse ou l'objectif. Le gel (n/10) et le rythme du jour sont calculés depuis statut.json, pas écrits ici. « noms » : nom court affiché par Reel (sinon tiré de experiences/INDEX.md ou CATALOGUE.md, coupé à 26 signes).",
  "artifact": "https://claude.ai/artifact/1hp9p8Pkc8NrSPxSoeWCWn",
- "maj": "2026-11-17 (h 21:11 : creux + pic qui casse le cadre, T5)",
+ "maj": "2026-11-18 (h 02:31 : condition de sortie météo, seulement quand le sujet s'y prête)",
  "regles": [
   "Principe (h 17/11 11:20) : un adulte doit être pris pour un adulte (ton, formulation, visuel) ; sujet : « les gens ne savaient pas », si on connaît la réponse à 2 s le Reel n'offre rien → refusé",
   "Envoi (h 17/11 16:30) : l'envie d'envoyer vient du film dès 3 s, sans jamais dire d'envoyer ; le pitch nomme à qui le spectateur pense et pourquoi il l'enverrait",
@@ -14,7 +14,8 @@
   "Interdits : accroche débat « Should you / Do you », métaphore ou « Be honest » en fin, couches empilées, > 72 mots, consigne d'envoi / partage / commentaire (vidéo et légende), carton GUIDE dans la vidéo",
   "Pitch de 8 lignes accepté par h avant tout dessin ; pronostic de h avant publication",
   "Contrôle (h 17/11 13:09) : six questions sur l'export avant envoi à h (film-canvas phase 4 point 10) : sens à 2 s sans son, le spectateur pense tout seul à quelqu'un à 3 s, 2e raison avant 8 s, orange sur l'élément critique, mouvement utile, mécanisme qui arrête le pouce à 0-1,5 s",
-  "Test d'ouverture (h 17/11 13:11) : forme figée, 10 Reels, 5 énigme contre 5 enjeu sans faute, par paires tirées au sort ; abandon 3 s à H+3 (écart ≥ 8 pts) et % regardé à H+24 ; partages H+1/H+3/H+24 ; vues jugées à H+24, jamais avant"
+  "Test d'ouverture (h 17/11 13:11) : forme figée, 10 Reels, 5 énigme contre 5 enjeu sans faute, par paires tirées au sort ; abandon 3 s à H+3 (écart ≥ 8 pts) et % regardé à H+24 ; partages H+1/H+3/H+24 ; vues jugées à H+24, jamais avant",
+  "Moment (h 18/11 02:31, « pas que se baser sur la météo, quand cela s'y prête ») : le pitch note la condition de sortie du sujet (froid, neige, pluie, chaleur ou aucune) ; un sujet à condition sort un jour où elle touche ≥ 40 % du public (tools/meteo_public.py) ; la météo ne choisit jamais un sujet ; un sujet sans condition sort quand il est prêt"
  ],
  "gel": {
   "debut": "2026-11-17T12:11:00+00:00",
