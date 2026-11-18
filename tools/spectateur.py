@@ -15,6 +15,9 @@ Usage :
       → classe des prises de voix d'un même texte : mots manquants, débit, étendue de hauteur, pauses, fin de chaque
         phrase (montante / descendante / plate) contre le « ton » demandé dans script.json (moteur à scripts),
         éveil / valence / dominance ; distance à une prise aimée de h si --reference.
+  python3 tools/spectateur.py externe echantillon.csv dossier_mp4/ [--json mesures/spectateur_externe.json]
+      → Shorts d'autres chaînes (colonnes id, chaine, classe haut/bas, ratio ; corpus commun corpus_shorts) : voix, montage,
+        bande-son, puis haut contre bas DANS chaque chaîne (signe par chaîne + permutation des étiquettes dans la chaîne).
   python3 tools/spectateur.py corpus [--json mesures/spectateur_corpus.json]
       → passe nos Reels publiés (episodes/*/statut.json → vidéo, mesures/accroche_ig.csv → balayage 3 s) et dit quelles
         mesures de l'ouverture séparent les Reels (Spearman + test de permutation). Long (≈ 1 min par Reel).
@@ -321,7 +324,7 @@ def mots_entre(phrases, a, b):
     return [m for p in phrases for m in p["mots"] if a <= (m["t0"] + m["t1"]) / 2 < b]
 
 
-def analyser(f, voix=None, script=None, sortie=None, emo=True, ev=True, planches=True, bavard=True):
+def analyser(f, voix=None, script=None, sortie=None, emo=True, ev=True, planches=True, bavard=True, ocr=True):
     dur = duree(f); x = audio(f); xv = audio(voix) if voix else x
     log = (lambda *a: print(*a, file=sys.stderr)) if bavard else (lambda *a: None)
     log("· transcription"); phrases = transcrire(xv)
@@ -345,7 +348,7 @@ def analyser(f, voix=None, script=None, sortie=None, emo=True, ev=True, planches
     sec = np.arange(int(math.ceil(dur)))
     niv = [round(float(10 * np.log10(np.mean(x[i * SR:(i + 1) * SR] ** 2) + 1e-10)), 1) for i in sec]
     log("· image"); fr, ser, coupes = mesures_image(f)
-    log("· texte à l'écran"); txt = texte_ecran(f, dur)
+    log("· texte à l'écran"); txt = texte_ecran(f, dur) if ocr else []
     lis = {f"{t}s": lisibilite(fr[min(len(fr) - 1, int(t * 10))]) for t in (0, 1, 2)}
 
     # ouverture : ce que le spectateur reçoit avant de décider de rester
@@ -612,7 +615,73 @@ def rapport_corpus(d):
     return out
 
 
+def externe(csv_path, dossier, sortie_json):
+    """Shorts d'autres chaînes (corpus commun) : mesures sans émotion ni OCR, puis haut contre bas DANS chaque chaîne."""
+    rows = [r for r in csv.DictReader(open(csv_path)) if r.get("classe") in ("haut", "bas")]
+    deja = json.load(open(sortie_json)) if os.path.exists(sortie_json) else {}
+    for r in rows:
+        f = os.path.join(dossier, r["id"] + ".mp4")
+        if r["id"] in deja or not os.path.exists(f):
+            continue
+        print(f"== {r['chaine']} {r['classe']} {r['id']}", file=sys.stderr)
+        try:
+            R = analyser(f, emo=False, ev=True, planches=False, bavard=False, ocr=False)
+        except Exception as ex:
+            print(f"  {r['id']} : {ex}", file=sys.stderr); continue
+        o = R["ouverture"]; ph = R["phrases"]
+        mots = sum(len(p["mots"]) for p in ph)
+        deja[r["id"]] = {"chaine": r["chaine"], "classe": r["classe"], "ratio": float(r["ratio"]), "duree_s": R["duree_s"],
+                         "premier_mot_s": o["premier_mot_s"], "syllabes_0_2s": o["syllabes_0_2s"], "etendue_0_2s_st": o["etendue_0_2s_st"],
+                         "son_avant_voix": int(o["son_avant_voix"]), "coupes_0_3s": o["coupes_0_3s"], "mouvement_0_3s": o["mouvement_0_3s"],
+                         "debit_syll_s": R["debit_syll_s"], "mots_par_s": round(mots / max(1, R["duree_s"]), 2),
+                         "part_parole": round(sum(p["t1"] - p["t0"] for p in ph) / max(1, R["duree_s"]), 2),
+                         "coupes_par_10s": R["montage"]["coupes_par_10s"], "plan_median_s": R["montage"]["plan_median_s"],
+                         "part_musique": R["bande_son"]["part_musique"], "sons_hors_parole_par_10s": R["bande_son"]["sons_hors_parole_par_10s"],
+                         "plage_niveau_db": R["bande_son"]["plage_niveau_db"], "mouvement_film": o["mouvement_film"],
+                         "luminance_film": o["luminance_film"], "aire_objet_0s": o["lisibilite"]["0s"]["aire_objet_pct"],
+                         "sons_0_2s": o["sons_0_2s"]}
+        json.dump(deja, open(sortie_json, "w"), ensure_ascii=False, indent=1)
+    rapport_externe(deja)
+
+
+def rapport_externe(d):
+    from scipy.stats import rankdata
+    cles = ["duree_s", "premier_mot_s", "syllabes_0_2s", "etendue_0_2s_st", "son_avant_voix", "coupes_0_3s", "mouvement_0_3s",
+            "debit_syll_s", "mots_par_s", "part_parole", "coupes_par_10s", "plan_median_s", "part_musique", "sons_hors_parole_par_10s",
+            "plage_niveau_db", "mouvement_film", "luminance_film", "aire_objet_0s"]
+    ch = sorted({v["chaine"] for v in d.values()}); rng = np.random.default_rng(1)
+    print(f"\n{len(d)} Shorts, {len(ch)} chaînes. Par mesure : chaînes où la médiane « haut » dépasse « bas » (égalités à part), "
+          f"écart moyen des rangs dans la chaîne (+ = plus haut chez ceux qui explosent), p par permutation des étiquettes DANS chaque chaîne.")
+    out = {}
+    for k in cles:
+        gr = []
+        for c in ch:
+            it = [(v[k], v["classe"]) for v in d.values() if v["chaine"] == c and v.get(k) is not None]
+            if sum(1 for _, cl in it if cl == "haut") >= 2 and sum(1 for _, cl in it if cl == "bas") >= 2:
+                x = np.array([a for a, _ in it], float); y = np.array([cl == "haut" for _, cl in it])
+                gr.append((rankdata(x) / len(x), y, x))
+        if not gr:
+            continue
+        stat = lambda G: np.mean([r[y].mean() - r[~y].mean() for r, y, _ in G])
+        s0 = stat(gr); perm = [stat([(r, rng.permutation(y), x) for r, y, x in gr]) for _ in range(4000)]
+        p = (sum(abs(t) >= abs(s0) for t in perm) + 1) / 4001
+        plus = sum(np.median(x[y]) > np.median(x[~y]) for _, y, x in gr); moins = sum(np.median(x[y]) < np.median(x[~y]) for _, y, x in gr)
+        mh = np.median([v[k] for v in d.values() if v["classe"] == "haut" and v.get(k) is not None])
+        mb = np.median([v[k] for v in d.values() if v["classe"] == "bas" and v.get(k) is not None])
+        out[k] = {"chaines_haut_plus": int(plus), "chaines_haut_moins": int(moins), "ecart_rangs": round(float(s0), 3), "p": round(p, 4),
+                  "mediane_haut": float(mh), "mediane_bas": float(mb)}
+        print(f"{k:26s} haut>bas dans {plus:2d} chaînes, < dans {moins:2d} · écart de rangs {s0:+.2f} · p {p:.3f} · médianes haut {mh:.2f} / bas {mb:.2f}")
+    return out
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "externe":
+        ap = argparse.ArgumentParser(prog="spectateur.py externe"); ap.add_argument("x"); ap.add_argument("csv"); ap.add_argument("dossier")
+        ap.add_argument("--json", default=os.path.join(RACINE, "mesures/spectateur_externe.json")); ap.add_argument("--rapport", action="store_true")
+        a = ap.parse_args()
+        if a.rapport:
+            rapport_externe(json.load(open(a.json))); return
+        externe(a.csv, a.dossier, a.json); return
     if len(sys.argv) > 1 and sys.argv[1] == "prises":
         ap = argparse.ArgumentParser(prog="spectateur.py prises"); ap.add_argument("x"); ap.add_argument("fichiers", nargs="+")
         ap.add_argument("--script"); ap.add_argument("--reference"); ap.add_argument("--json"); a = ap.parse_args()

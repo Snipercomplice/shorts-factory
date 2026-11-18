@@ -53,6 +53,36 @@ hors moustique et jasmin. Spearman, p par permutation ; 18 mesures, donc ≈ 1 �
   d'avis : un corpus plus grand (le corpus commun de Shorts voiture comparés dans leur chaîne) où une mesure garde le
   même sens dans la plupart des chaînes.
 
+## Musique, montage, bruitages : 100 Shorts d'autres chaînes (18/11 02:45)
+
+Demande de h (01:44) : chercher les patterns aussi dans « les musiques, le montage, les bruitages » ; priorité de h
+(01:45) : sujet et script d'abord. Échantillon du corpus commun (`corpus_shorts/corpus_2026-11-18.csv`, fil « moteur à
+scripts ») : 10 chaînes voiture, 5 Shorts « haut » (≥ 2× la médiane locale de la chaîne) et 5 « bas » (≤ 0,5×) chacune,
+tirés au sort (graine 18). Téléchargés en 480p par le Mac, proxys 270×480 ramenés dans le cloud, mesurés par
+`python3 tools/spectateur.py externe` (`mesures/spectateur_externe.json`). Comparaison DANS chaque chaîne (même public,
+même style), p par permutation des étiquettes à l'intérieur des chaînes ; 18 mesures, donc ≈ 1 « p < 0,05 » par hasard.
+
+| mesure | chaînes où « haut » > « bas » / < | écart de rangs | p |
+|---|---|---|---|
+| plan médian (s) | 8 / 2 (plans plus longs chez ceux qui explosent dans 8 chaînes ; toutes chaînes confondues, l'inverse : 9,0 contre 10,4 s) | +0,10 | 0,09 |
+| part des secondes avec musique | 5 / 4 | +0,12 | 0,035 |
+| syllabes 0-2 s | 4 / 2 | +0,09 | 0,12 |
+| mouvement 0-3 s | 4 / 6 | −0,08 | 0,19 |
+| coupes par 10 s, sons hors parole, plage de niveau, débit, durée, étendue 0-2 s, luminance, aire de l'objet | partagé | \|écart\| ≤ 0,06 | ≥ 0,27 |
+
+- Aucune mesure ne garde le même sens dans une nette majorité de chaînes avec un p convaincant. La musique (p = 0,035)
+  ne va dans le bon sens que dans 5 chaînes sur 9 et ces chaînes en mettent très peu (médiane 3-4 % des secondes) :
+  c'est le faux positif attendu, pas un pattern. Le plan médian se contredit (8 chaînes sur 10, mais médianes
+  globales dans l'autre sens).
+- Conclusion (confiance moyenne) : à forme égale de chaîne, ce n'est ni le rythme de coupe, ni la musique, ni les
+  bruitages qui séparent ceux qui explosent ; même conclusion que sur nos 26 Reels. Le sujet et le script restent la
+  variable qui compte, comme le dit h.
+- Limites : 5 contre 5 par chaîne ne voit qu'un effet fort (≈ 0,25 d'écart de rangs) ; ces chaînes sont surtout des
+  tutoriels filmés ou face caméra, loin de nos films d'animation ; le détecteur de coupes, vérifié à l'œil sur un Short
+  de FortNine (6 coupes trouvées sur 7 en 20 s), rate les coupes entre deux plans aux mêmes couleurs ; AST repère mal
+  une musique très basse sous la voix. Ce qui ferait changer d'avis : un trait qui tient dans ≥ 8 chaînes sur 10 sur
+  un échantillon double.
+
 ## Limites
 
 Ce sont des mesures. L'outil ne sait pas si une voix sonne naturelle, si une émotion est juste, si c'est drôle, clair ou
