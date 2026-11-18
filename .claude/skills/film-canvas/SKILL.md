@@ -246,6 +246,14 @@ vérifié** (pourquoi). Pas de note sur 10.
       (Sokolov 1963), théorie du trou d'information (Loewenstein 1994), aversion à la perte (Kahneman et Tversky 1979).
       Leur effet sur l'abandon à 3 s des Reels n'est pas mesuré chez nous : on le juge sur l'abandon à 3 s à H+3.
 
+11. **Voir et entendre en spectateur (h 18/11 01:20)** : `python3 tools/spectateur.py export.mp4 --voix essais/<film>/voix/voix.mp3
+   --script episodes/<id>/script.json --sortie essais/<film>/spectateur` (≈ 1 min, local, sans Gemini). Lire
+   `compte_rendu.md`, puis `planche_0-3s.jpg` (5 i/s, mots entendus sous chaque image) et `planche_film.jpg` (1 i/s, mots
+   et sons de chaque seconde). Recopier dans `CONTROLE.md` : ce qui est entendu et lu à 2 s (objet + problème + enjeu ?),
+   l'étendue de hauteur et les syllabes de 0-2 s, chaque fin de phrase mesurée contre le `ton.fin` demandé, le texte à
+   l'écran tombé dans le cinquième bas. Ce sont des mesures : la voix « naturelle », l'émotion juste, le rythme senti
+   restent à l'oreille de h.
+
 Se juger comme h : une réussite technique n'est pas une réussite artistique ; dire les limites.
 
 ## Contrôle son et temps forts (obligatoire avant de montrer un film à h)
@@ -333,6 +341,7 @@ les défauts connus sont corrigés ou clairement signalés ; rien n'est publié 
 | Ciel de nuit, bloom, halo | `essais/style_nuit/nuit.js` |
 | Planche | `ffmpeg -i muet.mp4 -vf "fps=1,scale=270:-1,tile=6x4" -frames:v 1 planche.png` (adapter fps/tile) |
 | Contrôle son (oreilles de Claude) | `python3 tools/ecoute_mix.py export.mp4 --timeline … --impacts … --voix …@décalage --carte c.png` (section « Contrôle son et temps forts ») |
+| Voir et entendre en spectateur | `python3 tools/spectateur.py export.mp4 --voix … --script …` (Phase 4, point 11) ; prises de voix : `python3 tools/spectateur.py prises p1.wav p2.wav --script script.json [--reference aimee.wav]` |
 | Son, export | script de son de l'essai (`essais/jasmin/cartoon/ambiance.py` : ambiance seule ; `essais/moustique/son.py`), `tools/export.sh` |
 | Médias réels (si un jour autorisés) | `tools/montage.py` + `bibliotheque/medias.csv` (droits contrôlés) |
 
