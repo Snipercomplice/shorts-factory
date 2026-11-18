@@ -1,27 +1,38 @@
 {
- "etape": "en_attente_h",
+ "etape": "video_validee",
  "special": "film_canvas_auto",
- "essai": "capot_v1",
+ "essai": "capot_v4",
  "gel": "test d'ouverture (PR #341, editorial/test_ouverture.md) : Reel 1/10, bras N (enjeu sans faute prêtée), tirage 2026-11-17 13:46:01Z",
  "recette": "R1-R5 ; ouverture = scène et ordre « Don't. » (image figée, silence) décidée par h 17/11 15:32-15:36 ; v3 : narration en anglais parlé, narratrice, main vivante, capot qui saute sous « Don't » ; 26,7 s, 71 mots, sans consigne d'envoi",
  "variable": "l'ouverture 0-4 s (bras N : enjeu sans faute, fumée + main sur la manette)",
  "hors_essai_accroche": "Pitch editorial/selection/2026-11-17_capot_fumee.md réécrit en scène sur la critique de h 17/11 15:29-15:37 ; GO de h 15:36 ; contrôle essais/capot/CONTROLE.md ; fiche editorial/experiences/en_ep68_hoodfire.md",
- "validation": "v3 (narration parlée, narratrice, ouverture vivante) en attente de h ; aucune publication programmée",
- "video": "/mnt/project-files/videos/capot/v3/Capot_Instagram.mp4",
+ "validation": "h a validé la v4 (trois traits des gagnants) : « publie » 17/11 21:43Z",
+ "video": "/mnt/project-files/videos/capot/v4/Capot_Instagram.mp4",
  "youtube": "quota Upload-Post épuisé jusqu'au 28/11",
  "objectifs": {
-  "hypothese": "voir editorial/experiences/en_ep68_hoodfire.md ; pronostic de Claude P(> 10 k à H+24) ≈ 35 %, P(> 100 k) ≈ 8 %, abandon 3 s ≈ 25-30 % ; pronostic de h : demandé, non donné au « publie » ; n = 1"
+  "hypothese": "voir editorial/experiences/en_ep68_hoodfire.md ; pronostic de Claude P(> 10 k à H+24) ≈ 35 %, P(> 100 k) ≈ 8 %, abandon 3 s ≈ 25-30 % ; pronostic de h : à donner à son retour (sorti au « publie ») ; n = 1"
  },
- "creneau": "aucun : retiré le 17/11 16:01Z",
- "feu_vert_h": "h 17/11 15:53Z (16:53 Bruxelles), fil « Produire le Reel capot qui fume » : « publie », en réponse à « J'attends toujours ton « publie », ton pronostic et le créneau (je propose demain 13:00) » → créneau proposé retenu",
- "exports": "pour la tournée GitHub : branche tmp/export-en_ep68_hoodfire, fichier exports/en_ep68_hoodfire/Capot_Instagram.mp4 (v2) ; tous formats dans /mnt/project-files/videos/capot/v2/",
- "plateformes": {
-  "facebook": "programmation v2 du 2026-11-18T12:00Z supprimée 2026-11-17T18:14Z (tools/retirer.py) ; jamais publié nulle part"
- },
- "publish_at_annule": "2026-11-18T12:00:00Z",
+ "creneau": "publication immédiate demandée par h 17/11 21:43Z (1er de la série, puis un Reel toutes les 30 min)",
+ "feu_vert_h": "h 17/11 21:43Z (22:43 Bruxelles) : « ok ils sont bien sauf la voiture dans l'eau [...] le reste, publie! commence par le capot mtn tout de suite merci! » → v4 publiée immédiatement",
+ "exports": "branche tmp/export-en_ep68_hoodfire (commit f92d199), fichier exports/en_ep68_hoodfire/Capot_Instagram.mp4 (v4) ; tous formats dans /mnt/project-files/videos/capot/v4/",
  "retenu": "h 17/11 16:01Z « pas convaincu » : publication du 18/11 retirée ; mais la tournée GitHub avait déjà programmé le Reel v2 sur Facebook pour 2026-11-18T12:00Z (facebook_id) entre la fusion de #345 (15:56Z) et celle de #349 (16:02Z). Étape « retire » le temps que tools/retirer.py supprime cette programmation ; la v3 repassera en attente de h ensuite. Supprimée le 17/11 18:14Z. Avant une future publication : le verrou verrou/en_ep68_hoodfire/facebook existe encore (python3 tools/verrou.py liberer en_ep68_hoodfire facebook, depuis le Mac ou la tournée).",
  "suppression": {
   "facebook": "supprimé 2026-11-17T18:14Z"
  },
- "facebook_id_supprime": "2641507716258951"
+ "facebook_id_supprime": "2641507716258951",
+ "publish_at": "2026-11-17T21:46:00Z",
+ "version_publication": 2,
+ "historique_facebook_v2": {
+  "facebook": "programmation v2 du 2026-11-18T12:00Z supprimée 2026-11-17T18:14Z (tools/retirer.py) ; jamais publié nulle part"
+ },
+ "plateformes": {
+  "facebook": "publié 2026-11-17T21:45+00:00",
+  "instagram": "publié 2026-11-17T21:47+00:00"
+ },
+ "facebook_id": "4556030011330069",
+ "instagram_id": "17936971119145409",
+ "descriptions_envoyees": {
+  "facebook": "378340f39574",
+  "instagram": "non modifiable par l'API"
+ }
 }

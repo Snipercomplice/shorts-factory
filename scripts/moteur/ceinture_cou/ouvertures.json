@@ -1,0 +1,142 @@
+{
+ "pitch": "scripts/moteur/pitchs/ceinture_cou.json",
+ "modele": "gemini-3.5-flash-lite",
+ "retenues": [
+  {
+   "texte": "That seatbelt rubbing against your neck is going to hurt if we crash.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.09,
+   "mots": 13,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "Your seatbelt is cutting right into your throat every time we hit a bump.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.3,
+   "mots": 14,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "That seatbelt strap is choking your neck while you drive down the highway.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.52,
+   "mots": 13,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "I used to tuck this cutting strap under my arm to get some relief.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.96,
+   "mots": 14,
+   "approche": "what you're about to do wrong"
+  }
+ ],
+ "eliminees": [
+  {
+   "texte": "Driving with this belt digging into your neck is bruising you right now.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 2.39,
+   "mots": 13,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "That constant friction on your collarbone is leaving red marks on your skin.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 13,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "There's a tiny button on the door pillar you've probably never noticed before.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais",
+    "réponse donnée dans l'ouverture : « pillar » (R1)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 13,
+   "approche": "a true detail you'd never notice"
+  },
+  {
+   "texte": "You've got that shoulder strap resting right against your throat and didn't look.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 2.83,
+   "mots": 13,
+   "approche": "a true detail you'd never notice"
+  },
+  {
+   "texte": "You're about to slide that annoying belt under your arm to stop the choking.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 3.91,
+   "mots": 14,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "I used to shove this strap behind my back because it kept choking me.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 3.7,
+   "mots": 14,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "Safety tests show a misplaced shoulder strap can turn a rescue into an injury.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 14,
+   "approche": "a true number"
+  },
+  {
+   "texte": "Federal crash data proves that neck placement makes the belt fail its job.",
+   "portes": [
+    "pas compris en 2 s : objet entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 3.7,
+   "mots": 13,
+   "approche": "a true number"
+  },
+  {
+   "texte": "You're paying for this bad belt angle with a raw neck by mile ten.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais",
+    "chiffre absent du pitch : « ten » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": 2.61,
+   "mots": 14,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "I never realized the upper anchor on the door column moved until today.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 13,
+   "approche": "a true detail you'd never notice"
+  }
+ ]
+}

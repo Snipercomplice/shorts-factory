@@ -1,0 +1,182 @@
+{
+ "id": "en_ep74_floormat",
+ "lang": "en",
+ "voice_style": "moteur",
+ "moteur": {
+  "modele": "gemini-3.1-flash-lite",
+  "pitch": "scripts/moteur/pitchs/tapis_empiles.json"
+ },
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "That second mat isn't locked to anything on your floor.",
+   "ton": {
+    "emotion": "quietly concerned, close, never dramatic",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "locked"
+   }
+  },
+  {
+   "key": "belief",
+   "text": "Every winter, I'd lay my rubber mat right over the old one, so the carpet stayed clean.",
+   "ton": {
+    "emotion": "small honest confession, a self-aware smile",
+    "eveil": "moyen",
+    "pause_avant_s": 0.4,
+    "fin": "descendante",
+    "appui": "right over"
+   }
+  },
+  {
+   "key": "but",
+   "text": "But that little post on the floor can only hold one mat.",
+   "ton": {
+    "emotion": "plain and serious, no drama",
+    "eveil": "moyen",
+    "pause_avant_s": 0.45,
+    "fin": "descendante",
+    "appui": "one"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "So the top one slides a bit every time you brake, until it's up against the gas pedal.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "gas pedal"
+   }
+  },
+  {
+   "key": "geste",
+   "text": "Pull the old mat out, and hook the winter one on that post.",
+   "ton": {
+    "emotion": "calm and sure, like a mechanic friend showing you, warm",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "hook"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, talking to one close friend. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nNight, the driver's footwell lit by the dashboard. A thick rubber winter mat sits on top of the carpet mat, its front edge creeping toward the gas pedal.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"That second mat isn't…\": quietly concerned, close, never dramatic; high energy; stress the word \"locked\"; falling ending.\n2. \"Every winter, I'd lay…\": small honest confession, a self-aware smile; medium energy; stress the word \"right over\"; falling ending. A short breath (0.4 s) before it.\n3. \"But that little post…\": plain and serious, no drama; medium energy; stress the word \"one\"; falling ending. A short breath (0.5 s) before it.\n4. \"So the top one…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"gas pedal\"; falling ending. A short breath (0.3 s) before it.\n5. \"Pull the old mat…\": calm and sure, like a mechanic friend showing you, warm; medium energy; stress the word \"hook\"; falling ending. A short breath (0.3 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added.\n#### TRANSCRIPT\n",
+ "variantes_ecartees": [
+  {
+   "lignes": [
+    "That second mat isn't locked to anything on your floor.",
+    "I used to layer my rubber winter mat right on top of the original carpet to protect it.",
+    "But the floor pin only catches one mat.",
+    "Every time I hit the brakes, the loose top mat slides forward.",
+    "Take the original out and hook the winter mat straight to the floor pin."
+   ],
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [],
+   "mots": 62,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "That second mat isn't locked to anything on your floor.",
+    "I used to stack my rubber mats right over the factory ones to keep everything clean.",
+    "But that retention hook can't hold both.",
+    "The top mat creeps closer to the pedals with every stop I make.",
+    "Just remove the original carpet mat and snap the rubber one onto the pin."
+   ],
+   "echecs": [
+    "réponse « retention » dite avant 10 s (phrase 3, ~9.87 s)"
+   ],
+   "avertissements": [],
+   "mots": 60,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "That second mat isn't locked to anything on your floor.",
+    "I used to leave my original carpet mat in and just throw the winter mat on top.",
+    "But the floor hook only secures one.",
+    "That unanchored top mat slowly slides forward and catches under the pedals.",
+    "Take the original mat out so you can hook the rubber one securely."
+   ],
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)",
+    "réponse « hook » dite avant 10 s (phrase 3, ~9.44 s)"
+   ],
+   "avertissements": [],
+   "mots": 59,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "That second mat isn't locked to anything on your floor.",
+    "I used to put my all-weather mats right over the factory ones.",
+    "But the retention pin only goes through a single mat.",
+    "The loose rubber mat slides a little bit forward every time you brake.",
+    "Pull the original out and hook the winter mat directly to the floor pin."
+   ],
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)",
+    "réponse « retention » dite avant 10 s (phrase 3, ~8.57 s)"
+   ],
+   "avertissements": [],
+   "mots": 59,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "That second mat isn't locked to anything on your floor.",
+    "I used to think it's smarter to leave the carpet mat under my new rubber one.",
+    "But that's dangerous because the floor's hook can't hold both mats at once.",
+    "The top one creeps forward each time you're braking until it hits the pedals.",
+    "You've got to take the original out and snap the winter one onto the pin."
+   ],
+   "echecs": [
+    "réponse « hook » dite avant 10 s (phrase 3, ~9.01 s)"
+   ],
+   "avertissements": [],
+   "mots": 68,
+   "tour": 2
+  },
+  {
+   "lignes": [
+    "That second mat isn't locked to anything on your floor.",
+    "I used to just stack my winter mat on top of the factory carpet.",
+    "But the pin's only designed to secure one mat, not two at the same time.",
+    "That loose top layer keeps sliding up toward the pedals while you're driving around.",
+    "It's safer to pull the carpet out and lock the rubber one to that pin."
+   ],
+   "echecs": [
+    "chiffre absent du pitch : « two » (A5, exactitude)",
+    "réponse « one mat » dite avant 10 s (phrase 3, ~8.57 s)"
+   ],
+   "avertissements": [],
+   "mots": 68,
+   "tour": 2
+  },
+  {
+   "lignes": [
+    "That second mat isn't locked to anything on your floor.",
+    "I'd always leave my old mats in, thinking it's better to protect the car floor.",
+    "But that little hook won't hold both mats in place while you're on the road.",
+    "The top mat slides up a little bit more every time you're hitting the brakes.",
+    "You should take the bottom one out and clip the winter mat to the floor."
+   ],
+   "echecs": [
+    "réponse « hook » dite avant 10 s (phrase 3, ~8.87 s)"
+   ],
+   "avertissements": [],
+   "mots": 70,
+   "tour": 2
+  }
+ ],
+ "relu_par_claude": "18/11 : phrases 2-5 réécrites (parlé, fait exact Mazda « can only keep one floor mat », geste dit comme un mécanicien) ; ouverture du moteur gardée"
+}

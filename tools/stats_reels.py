@@ -3,7 +3,7 @@
   python3 tools/stats_reels.py            # relève les épisodes publiés depuis 1 h à 8 jours, au plus une fois par heure
   python3 tools/stats_reels.py --force    # relève tout de suite, même si le dernier relevé a moins d'une heure
   python3 tools/stats_reels.py --test     # dit, plateforme par plateforme, si l'accès aux stats marche ; n'écrit rien
-  python3 tools/stats_reels.py --plateformes instagram   # GitHub Actions (.github/workflows/stats.yml) : Instagram seul
+  python3 tools/stats_reels.py --plateformes instagram,facebook   # GitHub Actions (.github/workflows/stats.yml)
   python3 tools/stats_reels.py --bilans   # réécrit seulement mesures/bilans_reels.md (tableau H+3 / H+24 / H+72)
 
 Depuis le 16/11, lancé surtout par GitHub Actions (.github/workflows/stats.yml : chaque heure, à chaque push sur main et
@@ -110,7 +110,13 @@ def facebook(video):
         return {}, "pas de jeton Facebook"
     r, err = get(f"https://graph.facebook.com/v24.0/{video}/video_insights", access_token=tok)
     if err:
-        return {}, err
+        # 18/11 (sonde Meta) : sans read_insights, les champs de la vidéo donnent quand même vues, j'aime, commentaires
+        r2, err2 = get(f"https://graph.facebook.com/v24.0/{video}",
+                       fields="views,likes.summary(true).limit(0),comments.summary(true).limit(0)", access_token=tok)
+        if err2:
+            return {}, err
+        return {"views": r2.get("views"), "likes": (r2.get("likes") or {}).get("summary", {}).get("total_count"),
+                "comments": (r2.get("comments") or {}).get("summary", {}).get("total_count")}, ""
     v = {d["name"]: d["values"][0]["value"] for d in r.get("data", []) if d.get("values")}
     actions = v.get("post_video_social_actions") or {}
     return {"views": v.get("blue_reels_play_count"), "reach": v.get("post_impressions_unique"),
