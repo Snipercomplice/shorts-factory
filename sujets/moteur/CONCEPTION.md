@@ -14,7 +14,7 @@ Outil : `tools/moteur_sujets.py`. Premier lot : [`lot_2026-11-17.md`](lot_2026-1
 3. **Filtrer et noter** (`classer`) : note sur 14, partage d'abord.
    - PE partages ailleurs (0-3), DE vues ailleurs (0-3) : mesurés, calculés par l'outil.
    - GE geste de tous les jours (0-2), DS destinataire immédiat à protéger ou dépanner (0-2), NS « je ne savais pas » (0-2), DV gros plan + coupe + nuit éclairée par l'objet (0-2) : jugés, sur des critères tirés de nos 7 Reels qui ont percé.
-   - Portes bloquantes : source primaire lue, vrai (pas un canular), pas déjà fait.
+   - Portes bloquantes : source primaire lue, vrai (pas un canular), pas déjà fait ; surprise (inversion, 18/11) ; universel (h 18/11 02:53 : le geste vaut partout où l'on conduit, sans loi, paiement, marque ni convention propres à un pays ; public touché à 67 % hors des États-Unis).
    - Retiré : la menace pour le corps dès 0 s (réfutée le 17/11).
 4. **Sortir** une liste classée : preuves (liens, vues, partages), source primaire, note par critère, risques.
 

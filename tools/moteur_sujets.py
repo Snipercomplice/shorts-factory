@@ -37,7 +37,18 @@ Note d'un sujet (sur 14), PARTAGE D'ABORD (h 17/11 22:38) :
          0 = connu. NS < 2 BLOQUE (porte « logique »), quel que soit le reste ;
   DV dessin : gros plan d'objet + coupe possible + nuit éclairée par l'objet (patterns du 17/11) 0-2.
 Portes bloquantes : source primaire lue (`source_lue`), vrai (`canular` faux), pas déjà fait (`deja_fait` vide),
-surprise (NS = 2, avec `inversion` : « on fait X, il faut Y » en une ligne).
+surprise (NS = 2, avec `inversion` : « on fait X, il faut Y » en une ligne), UNIVERSEL (`universel` = true, raison dans
+`universel_pourquoi`) : h 18/11 02:53, « pas que dans ces pays, on s'est compris ». Le geste, l'objet et l'erreur
+existent partout où l'on conduit ; ils ne dépendent ni d'une loi ou d'un code de la route national, ni d'un système
+de paiement, ni d'une marque, ni d'une convention locale (sens des appels de phares, fermeture éclair, détresse sous la
+pluie). Une source nationale est permise si le fait vaut partout (physique, mécanique, manuel constructeur général).
+ENJEU (`enjeu` = panne / corps / argent, jamais vide) et pas d'avis ni d'actualité (`type` différent de "avis_actualite") :
+corpus du 18/11 (`recherche/corpus_shorts/RESULTATS.md`, 671 Shorts de 20 chaînes voiture, chaque vidéo comparée à sa
+propre chaîne) : sans enjeu 33 % des Shorts qui explosent contre 47 % des flops ; avis/actualité 28 % contre 39 % ;
+enjeu panne 30 % contre 19 %, problème de toutes les semaines 42 % contre 33 % (tous p < 0,01).
+Pourquoi : public touché le 18/11 = États-Unis 33 %, Inde 16 %, Canada 6 %, Royaume-Uni 6 %, Australie 5 %, reste du
+monde ; seuls la pince et le frein, deux gestes valables partout, ont percé sur Instagram ET Facebook. Sens de
+circulation : écrire « en traversant la circulation » plutôt que « à gauche ».
 Le moteur ne remplace pas le pitch : h accepte ou tue chaque sujet ; la recette (editorial/recette.md) écrit le Reel."""
 import argparse, csv, datetime as dt, json, os, random, re, statistics, subprocess, sys, urllib.parse, urllib.request
 
@@ -168,6 +179,16 @@ def evaluer(s):
         portes.append(f"déjà fait ({s['deja_fait']})")
     if int(j.get("NS", 0)) < 2 or not s.get("inversion"):
         portes.append("logique (« bah oui »)")
+    if not s.get("enjeu"):
+        portes.append("enjeu à juger (panne / corps / argent / aucun)")
+    elif s["enjeu"].lower() in ("aucun", "none"):
+        portes.append("sans enjeu (corpus 18/11 : 47 % des flops, 33 % des Shorts qui explosent)")
+    if s.get("type") == "avis_actualite":
+        portes.append("avis ou actualité (corpus 18/11 : 39 % des flops, 28 % des Shorts qui explosent)")
+    if s.get("universel") is None:
+        portes.append("universel à juger")
+    elif not s.get("universel"):
+        portes.append(f"pas universel ({s.get('universel_pourquoi', '')})")
     return {"PE": pe, "PE_txt": pe_txt, "DE": de, "total": total, "portes": portes}
 
 
@@ -191,6 +212,7 @@ def classer(a):
     for i, (ok, tot, s, e) in enumerate(rows, 1):
         out += [f"## {i}. {s['titre']} ({tot}/14)", "", f"- **Geste** : {s.get('geste','')}",
                 f"- **Inversion** (on fait / il faut) : {s.get('inversion') or '— aucune : logique'}",
+                f"- **Universel** : {'oui' if s.get('universel') else 'non' if s.get('universel') is False else 'à juger'} · {s.get('universel_pourquoi', '')}",
                 f"- **Ce que l'adulte ignore** : {s.get('ignore','')}",
                 f"- **À qui il pense à 3 s** (cible d'écriture, jamais dite) : {s.get('destinataire','')}",
                 f"- **Source primaire** : {s.get('source','')} {'(lue)' if s.get('source_lue') else '(À LIRE avant pitch)'}",

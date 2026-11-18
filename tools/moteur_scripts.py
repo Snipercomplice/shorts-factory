@@ -279,7 +279,48 @@ Good: "The card reader on this pump is fake, and you'd never know by looking." /
 until it gets up to here." / "Ever jump-started a car? Think about where your last clamp went."
 Bad: "Should you wash your car in winter?" (debate) / "Frosted windshield. First move? Wipers on." (fragments) /
 "Steam's pouring from your hood, and your hand goes for the radiator cap." (blames the viewer) /
-"Three warning lights just lit up your dash. Only one means: stop the car now." (quiz)."""
+"Three warning lights just lit up your dash. Only one means: stop the car now." (quiz).
+What our corpus of 671 car Shorts says (each compared with its own channel): the voice starts on the first frame
+(87 % of winners vs 79 % of flops); a direct question about the viewer's own situation works (19 % vs 11 %), a debate
+question ("Should you...?") does not; no lists; a breakdown or body stake beats "no stake"."""
+
+
+CORPUS = os.path.join(ROOT, "recherche", "corpus_shorts")
+
+
+def exemples(pitch, k=8):
+    """Ouvertures (≈ 4 premières secondes dites) de Shorts voiture qui ont fait ≥ 2x la médiane de leur chaîne
+    (corpus du 18/11), les plus proches du pitch par mots communs. Servent de modèle de ton au générateur."""
+    try:
+        import csv
+        classes = {r["id"]: r for r in csv.DictReader(open(os.path.join(CORPUS, "corpus_2026-11-18.csv")))}
+        subs = json.load(open(os.path.join(CORPUS, "sous_titres_2026-11-18.json")))
+        codes = json.load(open(os.path.join(CORPUS, "codes_scripts_2026-11-18.json")))
+    except (OSError, ValueError):
+        return []
+    cles = set(re.findall(r"[a-z]{4,}", " ".join(pitch.get("objet", []) + pitch.get("probleme", [])).lower()))
+    cands = []
+    for i, v in subs.items():
+        if classes.get(i, {}).get("classe") != "haut" or not v.get("segments"):
+            continue
+        c = codes.get(i, {})   # gestes, pannes, mythes : pas d'avis, de liste ni d'actualité
+        if c.get("structure") not in ("problem_solution", "demo_howto", "myth_bust"):
+            continue
+        o = " ".join(x[2] for x in v["segments"] if x[0] < 4).replace("\n", " ").strip()
+        if len(o.split()) < 5:
+            continue
+        bonus = int(c.get("open_question") in (1, "1")) + int(c.get("open_you") in (1, "1"))
+        cands.append((len(cles & set(re.findall(r"[a-z]{4,}", o.lower()))) + bonus, random.Random(i).random(), o))
+    return [o for _, _, o in sorted(cands, reverse=True)[:k]]
+
+
+def bloc_exemples(pitch):
+    ex = exemples(pitch)
+    if not ex:
+        return ""
+    return ("\nOpenings of car Shorts that beat their own channel's median at least 2x (auto-captions, no punctuation). "
+            "Learn the tone (spoken, direct, starts on the first word, a real question to the viewer is fine), never copy:\n- "
+            + "\n- ".join(ex) + "\n")
 
 
 def pitch_texte(p):
@@ -289,7 +330,7 @@ def pitch_texte(p):
 def cmd_ouvertures(a):
     p = json.load(open(a.pitch))
     prompt = (f"You write the first spoken sentence of a 25-second animated car Reel.\n{VOIX_H}\n{OUVERTURE_H}\n\nPitch "
-              f"(facts, partly in French):\n{pitch_texte(p)}\n\nWrite {a.n} different opening sentences (one or two short "
+              f"(facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}\nWrite {a.n} different opening sentences (one or two short "
               "spoken sentences, at most 16 words in total), varying the approach: the problem already happening to "
               "you; what it costs you right now; a true detail you'd never notice; what you're about to do wrong "
               "(without blaming); a true number. Never give away the solution or its words. Return JSON: "
@@ -326,7 +367,7 @@ def cmd_ecrire(a):
         if not ouv:
             sys.exit("aucune ouverture ne passe les portes : relancer `ouvertures` ou en écrire une (--ouverture)")
     prompt = (f"You write the full voice-over of a 24-27 second animated car Reel (55-72 words, exactly 5 sentences).\n"
-              f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p)}\n\nStructure, one sentence each:\n"
+              f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}\nStructure, one sentence each:\n"
               "1 hook: use one of the given openings word for word.\n"
               "2 belief: the narrator admits in \"I\" what she used to do (the common wrong move), a sentence a real person says.\n"
               "3 but: starts with \"But\", why that wrong move fails or what's really going on (no solution yet).\n"

@@ -74,7 +74,10 @@
    ],
    "risques": "véhicules en mouvement : le code les dessine mal (garder la vue conducteur, lumières seulement). Sujet de dispute (les commentaires s'écharpent) : bon pour les envois, risque de commentaires agressifs. Règle américaine (MnDOT, plusieurs États) : dire « in heavy traffic ».",
    "deja_fait": "",
-   "canular": false
+   "canular": false,
+   "universel": false,
+   "universel_pourquoi": "règle de fusion et panneaux différents selon le pays (loi en Allemagne, État par État aux États-Unis)",
+   "enjeu": "aucun"
   },
   {
    "id": "frozenbrake",
@@ -102,7 +105,10 @@
    ],
    "risques": "aucune vidéo TikTok trouvée : partage non mesuré. Déjà pitché le 17/11 (format papa), jamais tranché par h. Les freins de parking électriques changent la réponse selon le modèle.",
    "deja_fait": "",
-   "canular": false
+   "canular": false,
+   "universel": true,
+   "universel_pourquoi": "câble de frein à main et gel partout où il gèle (condition froid)",
+   "enjeu": "panne"
   },
   {
    "id": "wheelsstraight",
@@ -123,7 +129,10 @@
    "preuves": [],
    "risques": "aucune preuve de demande ni de partage trouvée le 18/11.",
    "deja_fait": "",
-   "canular": false
+   "canular": false,
+   "universel": true,
+   "universel_pourquoi": "même physique partout ; dire « en traversant la circulation » (à droite au Royaume-Uni, en Inde, en Australie)",
+   "enjeu": "corps"
   },
   {
    "id": "backin",
@@ -161,7 +170,10 @@
    ],
    "risques": "sujet de dispute, preuve de sécurité à trouver.",
    "deja_fait": "",
-   "canular": false
+   "canular": false,
+   "universel": true,
+   "universel_pourquoi": "se garer : même geste partout",
+   "enjeu": "corps"
   },
   {
    "id": "fog",
@@ -199,7 +211,10 @@
    ],
    "risques": "partages faibles ailleurs (0,1 ‰ sur la vidéo ≥ 100 k).",
    "deja_fait": "",
-   "canular": false
+   "canular": false,
+   "universel": true,
+   "universel_pourquoi": "brouillard et phares : même optique partout",
+   "enjeu": "corps"
   }
  ]
 }
