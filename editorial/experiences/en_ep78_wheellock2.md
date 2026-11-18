@@ -18,7 +18,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
   la forme « transformation en direct » retient mieux à sujet égal (n = 1, signal anecdotique, à confirmer sur une autre paire).
   Limites : public et algorithme différents du 14/11, film plus court (22,5 s contre 28,6 s), donc un % regardé plus haut est en partie
   mécanique ; comparer aussi la durée moyenne regardée (s).
-- **Pronostic de h** : à demander APRÈS qu'il a vu le film et AVANT qu'il voie les vues.
+- **Pronostic de h** : 3 à 10 k vues à H+24 (écrit le 18/11 à 23:39Z, 28 min après la sortie Instagram).
 
 ## Publication
 - Créneau : 18/11 23:16Z, tout de suite sur demande de h (23:08Z) ; 4e Reel du 18/11 (journée de New York), 1 h 38 après l'air recyclé (Reel 1 du gabarit) : les deux Reels peuvent se gêner dans la distribution, à garder en tête aux bilans.
