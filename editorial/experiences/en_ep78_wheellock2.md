@@ -21,7 +21,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - **Pronostic de h** : à demander APRÈS qu'il a vu le film et AVANT qu'il voie les vues.
 
 ## Publication
-- Créneau : 19/11 19:00Z (20:00 Bruxelles, 14:00 New York) ; 18/11 déjà à 3 Reels ; à plus de 5 h du Reel du gabarit (13:40Z).
+- Créneau : 18/11 23:16Z, tout de suite sur demande de h (23:08Z) ; 4e Reel du 18/11 (journée de New York), 1 h 38 après l'air recyclé (Reel 1 du gabarit) : les deux Reels peuvent se gêner dans la distribution, à garder en tête aux bilans.
 - Instagram + Facebook par la tournée ; YouTube bloqué (quota jusqu'au 28/11).
 
 ## Stats
