@@ -372,6 +372,13 @@ def analyser(f, voix=None, script=None, sortie=None, emo=True, ev=True, planches
          "pauses": pauses, "coupes_s": coupes, "texte_ecran": txt, "niveau_db_par_s": niv, "sons_par_s": sons,
          "image_par_s": {k: [round(float(v[i * 10:(i + 1) * 10].mean()), 1) for i in sec] for k, v in ser.items()},
          "debit_syll_s": round(sum(syllabes(m["mot"]) for m in tous) / max(0.5, sum(p["t1"] - p["t0"] for p in phrases)), 1) if tous else None}
+    bornes = [0.0] + coupes + [dur]; plans = np.diff(bornes)
+    R["montage"] = {"coupes": len(coupes), "coupes_par_10s": round(10 * len(coupes) / max(dur, 1), 1),
+                    "plan_median_s": round(float(np.median(plans)), 1), "plan_max_s": round(float(plans.max()), 1)}
+    if sons:
+        R["bande_son"] = {"part_musique": round(float(np.mean([z["musique"] >= 0.2 for z in sons])), 2),
+                          "sons_hors_parole_par_10s": round(10 * sum(1 for z in sons if z["sons"]) / max(dur, 1), 1),
+                          "plage_niveau_db": round(float(np.percentile(niv, 90) - np.percentile(niv, 10)), 1)}
     if script:
         R["contre_script"] = contre_script(phrases, script)
     if sortie:
@@ -431,6 +438,10 @@ def compte_rendu(R, tp, f0, plancher):
              f"luminance à 0 s {o['luminance_0s']} (film {o['luminance_film']}).")
     L.append("- Objet détaché du fond : " + " · ".join(f"{k} aire {v['aire_objet_pct']} %, contraste {v['contraste']}, {v['elements']} élément(s)" for k, v in li.items()))
     L.append(f"- Texte à l'écran à 0 s : {', '.join(o['texte_ecran_0s']) or 'aucun'}.\n")
+    mo = R.get("montage", {}); bs = R.get("bande_son")
+    L.append(f"## Montage et bande-son\n- {mo.get('coupes')} coupe(s), {mo.get('coupes_par_10s')} par 10 s ; plan médian {mo.get('plan_median_s')} s, "
+             f"le plus long {mo.get('plan_max_s')} s." + (f"\n- Musique audible {int(100 * bs['part_musique'])} % des secondes ; secondes avec un son hors "
+             f"parole : {bs['sons_hors_parole_par_10s']} par 10 s ; écart de niveau p10-p90 {bs['plage_niveau_db']} dB." if bs else "") + "\n")
     L.append("## Phrases")
     L.append("| t | texte | syll/s | étendue dt | fin | éveil / dom. / val. |\n|---|---|---|---|---|---|")
     for p in R["phrases"]:
