@@ -1,6 +1,9 @@
 # Villes du public pour tools/meteo_public.py : nom ; latitude ; longitude ; poids (part du public, en %).
-# Provisoire (18/11) : 10 grandes métropoles des États-Unis à poids égaux, en attendant la géographie réelle de nos
-# abonnés (mesures/sonde_meta.json, follower_demographics/city). api.weather.gov ne couvre que les États-Unis.
+# Sonde Meta du 18/11 (mesures/sonde_meta.json) : public touché ce mois-ci = États-Unis 33 %, Inde 16 %, Canada 6 %,
+# Royaume-Uni 6 %, Australie 5 % ; abonnés États-Unis 39 %. Les villes de nos spectateurs sont trop dispersées pour
+# être pondérées (la 1re ville américaine, New York, = 278 comptes touchés) : 10 métropoles à poids égaux.
+# « % du public » dans meteo_public.py = % du public AMÉRICAIN, soit un tiers de nos spectateurs. api.weather.gov ne
+# couvre que les États-Unis.
 New York ; 40.71 ; -74.01 ; 10
 Chicago ; 41.88 ; -87.63 ; 10
 Los Angeles ; 34.05 ; -118.24 ; 10
