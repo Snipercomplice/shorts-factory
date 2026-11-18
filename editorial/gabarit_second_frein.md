@@ -109,8 +109,8 @@ montage, ce sont les règles du moteur réalisateur qui s'appliquent (ci-dessous
 - **Moteur à sujets** : peut proposer des candidats ; seuls les six critères du § 1 décident.
 - **Moteur à scripts** : peut remplir les six phrases du § 2 ; ses portes ne réécrivent rien.
 - **Moteur réalisateur : il monte les 5 Reels** (choix de h, 18/11 19:24Z), avec ses propres règles (R-coupe, R-jauge,
-  R-creux, R-fin, R-son, le chef), **dans la version de `main` au commit `846ac89`** (`tools/moteur_realisateur.py` et
-  `tools/realisateur_canvas.js` tels qu'au commit `b0223b3`). Aucune modification du moteur pendant les 5 Reels, sauf un
+  R-creux, R-fin, R-son, le chef), **dans la version de `main` au commit `61d21f7`** (`tools/moteur_realisateur.py` et
+  `tools/realisateur_canvas.js` tels qu'au commit `3b4b663`). Aucune modification du moteur pendant les 5 Reels, sauf un
   bogue qui empêche le rendu (noté ici). Il reçoit le script, la voix et les dessins du gabarit et ne les modifie pas.
 - Comment le script du § 2 tient dans R-fin (résultat à 82-88 %, fin ≤ 1,5 s après) : le résultat se joue **sous la
   phrase d'envoi** (l'aiguille descend de ≈ 24 s à ≈ 27 s), il est acquis à la fin de la phrase, le carton suit. On ne
