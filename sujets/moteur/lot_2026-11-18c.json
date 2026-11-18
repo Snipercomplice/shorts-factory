@@ -1,0 +1,102 @@
+{
+ "date": "2026-11-18",
+ "note": "Lot 3 (fil « Produire et publier le Reel de la nuit », mandat de h 18/11 01:59Z). Condition froid du frein à main fausse (meteo_public.py 18/11 : 0-30 % du public, aucun jour favorable sur 7). Candidats tirés du corpus du 18/11 (classe haut, enjeu panne/corps) et de la saison (tapis d'hiver). Preuves TikTok non mesurées (Mac indisponible la nuit) : PE = « ? ».",
+ "sujets": [
+  {
+   "id": "tapis_empiles",
+   "titre": "Le tapis d'hiver posé sur le tapis d'origine",
+   "geste": "poser le tapis caoutchouc d'hiver par-dessus le tapis d'origine, côté conducteur",
+   "inversion": "on empile le tapis d'hiver sur l'original (double protection) → la goupille ne retient qu'UN tapis : celui du dessus glisse vers les pédales ; on retire l'original",
+   "ignore": "Mazda : « the retention pins can only keep one floor mat from sliding forward » ; « If using an all-weather mat for winter use always remove the original floor mat » ; un tapis libre gêne l'accélérateur et le frein",
+   "destinataire": "celui qui vient de mettre les tapis d'hiver dans la voiture (parent, conjoint)",
+   "source": "Manuel Mazda CX-5 (owners-manual.mazda.com, section Floor Mat, lue le 18/11) ; NHTSA, communiqué du 29/09/2009 (tapis non fixés, pédale bloquée en pleine charge)",
+   "source_lue": true,
+   "image": "nuit, plancher conducteur éclairé par le tableau de bord ; coupe du plancher : goupille à travers le tapis d'origine seulement, le tapis caoutchouc glisse à chaque freinage ; jauge = écart entre le bord du tapis et la pédale qui fond ; pic = le bord coince la pédale",
+   "juge": {
+    "GE": 2,
+    "DS": 2,
+    "NS": 2,
+    "DV": 2
+   },
+   "preuves": [
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=eMEytyS_4KY",
+     "vues": 63666,
+     "titre": "Floor Mats Behind Toyota Recall"
+    }
+   ],
+   "risques": "demande peu mesurée (63 k sur YouTube, recherche cloud bloquée par YouTube) ; les freins à override récents limitent l'accélération bloquée : dire « gêne les pédales », sans promettre un emballement",
+   "universel": true,
+   "universel_pourquoi": "tapis, goupille et pédales : même montage partout où l'on conduit",
+   "enjeu": "corps",
+   "type": "astuce",
+   "deja_fait": "",
+   "canular": false
+  },
+  {
+   "id": "aquaplaning",
+   "titre": "Freiner quand la voiture aquaplane",
+   "geste": "lever le pied, ne pas freiner, volant droit",
+   "inversion": "on freine fort et on braque → pied levé, volant droit jusqu'à ce que les pneus reprennent la route",
+   "ignore": "le pneu flotte sur un coin d'eau ; freiner ou braquer à ce moment fait partir la voiture quand l'adhérence revient",
+   "destinataire": "le jeune conducteur, le soir de pluie",
+   "source": "à lire (manuel de conduite d'un État, NHTSA)",
+   "source_lue": false,
+   "image": "nuit de pluie, phares sur l'eau ; coupe du pneu sur le coin d'eau",
+   "juge": {
+    "GE": 1,
+    "DS": 2,
+    "NS": 1,
+    "DV": 2
+   },
+   "preuves": [
+    {
+     "plateforme": "youtube",
+     "url": "",
+     "vues": 1964806,
+     "titre": "What to do If you hydroplane"
+    }
+   ],
+   "risques": "message de prévention en partie connu (« ne freine pas ») : R1 douteux ; geste proche de « ne rien faire » (T1)",
+   "universel": true,
+   "universel_pourquoi": "physique de l'eau sous le pneu",
+   "enjeu": "corps",
+   "type": "astuce",
+   "deja_fait": "",
+   "canular": false
+  },
+  {
+   "id": "accelerateur_bloque",
+   "titre": "L'accélérateur qui reste coincé",
+   "geste": "passer au point mort et freiner",
+   "inversion": "on coupe le contact → volant qui se bloque / assistances perdues ; point mort, freinage ferme, puis arrêt",
+   "ignore": "bouton START : il faut le tenir 3 s pour couper en roulant",
+   "destinataire": "celui qui conduit une voiture à bouton START",
+   "source": "à lire (NHTSA, Edmunds)",
+   "source_lue": false,
+   "image": "nuit, levier de vitesses éclairé, compteur qui grimpe",
+   "juge": {
+    "GE": 1,
+    "DS": 1,
+    "NS": 2,
+    "DV": 2
+   },
+   "preuves": [
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=yFm047FUifQ",
+     "vues": 97748,
+     "titre": "What to do in a Stuck Throttle Situation | Edmunds.com"
+    }
+   ],
+   "risques": "problème rare (pas « de la semaine ») ; proche du Reel second frein",
+   "universel": true,
+   "universel_pourquoi": "point mort et pédales partout",
+   "enjeu": "corps",
+   "type": "astuce",
+   "deja_fait": "",
+   "canular": false
+  }
+ ]
+}

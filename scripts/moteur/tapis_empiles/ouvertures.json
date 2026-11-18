@@ -1,0 +1,155 @@
+{
+ "pitch": "scripts/moteur/pitchs/tapis_empiles.json",
+ "modele": "gemini-3.5-flash-lite",
+ "retenues": [
+  {
+   "texte": "That second mat isn't locked to anything on your floor.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.52,
+   "mots": 10,
+   "approche": "a true detail you'd never notice"
+  }
+ ],
+ "eliminees": [
+  {
+   "texte": "Do you put your winter mats right over the old ones? I used to do that.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais",
+    "question débat (recette § 3)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 16,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "Have you ever felt your floor mat sliding forward while you're braking?",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 2.17,
+   "mots": 12,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "Your winter mat is creeping toward the pedals every time you stop.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 2.61,
+   "mots": 12,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "That factory floor hook only holds one mat, and you've got two there.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais",
+    "réponse donnée dans l'ouverture : « one mat » (R1)",
+    "chiffre absent du pitch : « two » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 13,
+   "approche": "a true detail you'd never notice"
+  },
+  {
+   "texte": "Did you know stacking your winter mats leaves only one held by the pin?",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais",
+    "réponse donnée dans l'ouverture : « only one » (R1)",
+    "question débat (recette § 3)",
+    "quiz (R2)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 14,
+   "approche": "a true number"
+  },
+  {
+   "texte": "Are your rubber floor mats sliding up against your gas pedal?",
+   "portes": [
+    "question débat (recette § 3)"
+   ],
+   "notes": [],
+   "t_compris": 1.74,
+   "mots": 11,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "I used to stack my rubber mats right over the carpet ones without thinking.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 14,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "Can you feel your floor mat creeping up when you take your foot off the brake?",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais",
+    "question débat (recette § 3)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 16,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "Do you leave your original floor mats in when you put the winter ones down?",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais",
+    "question débat (recette § 3)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 15,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "Your floor retention hook can't catch both of those mats at once.",
+   "portes": [
+    "pas compris en 2 s : objet entendu trop tard ou jamais",
+    "réponse donnée dans l'ouverture : « retention » (R1)"
+   ],
+   "notes": [],
+   "t_compris": 2.61,
+   "mots": 12,
+   "approche": "a true detail you'd never notice"
+  },
+  {
+   "texte": "Ever notice your winter mat slowly sliding under your brake pedal?",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 2.61,
+   "mots": 11,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "I used to leave both mats in for winter until I saw where they end up.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 16,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "That loose winter mat keeps creeping an inch closer every time you drive.",
+   "portes": [
+    "pas compris en 2 s : problème entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 13,
+   "approche": "what it costs you right now"
+  }
+ ]
+}
