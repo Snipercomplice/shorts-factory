@@ -280,9 +280,9 @@ until it gets up to here." / "Ever jump-started a car? Think about where your la
 Bad: "Should you wash your car in winter?" (debate) / "Frosted windshield. First move? Wipers on." (fragments) /
 "Steam's pouring from your hood, and your hand goes for the radiator cap." (blames the viewer) /
 "Three warning lights just lit up your dash. Only one means: stop the car now." (quiz).
-What our corpus of 671 car Shorts says (each compared with its own channel): the voice starts on the first frame
-(87 % of winners vs 79 % of flops); a direct question about the viewer's own situation works (19 % vs 11 %), a debate
-question ("Should you...?") does not; no lists; a breakdown or body stake beats "no stake"."""
+What our corpus of car Shorts says (550 scripts, each compared with its own channel): a direct question about the
+viewer's own situation works (15 % of winners vs 9 % of flops), a debate question ("Should you...?") does not; busting a
+common belief helps (9 % vs 4 %); start talking on the first frame; a breakdown or body stake beats "no stake"."""
 
 
 CORPUS = os.path.join(ROOT, "recherche", "corpus_shorts")
