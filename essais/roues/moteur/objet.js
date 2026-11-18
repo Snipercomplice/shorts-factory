@@ -15,6 +15,12 @@ const T_TURN_CROY = EVTS('act_turn').find(x => x > DK.croyance[0] - 0.6 && x < D
 const T_SEND = EVTS('act_send').find(x => x < PIC) ?? PIC - 0.6;
 const T_HIT = EVT('act_hit') ?? PIC - 1.9;
 const T_SLOW = EVT('act_slow');
+// h 18/11 22:41Z « tu ne montres pas la conséquence du tout au début » : de 0 s à « The car behind », la conséquence vue de
+// dessus (on attend roues braquées, on est percuté, on part dans la file d'en face), puis retour au siège.
+const ST_ = DK.textes.sous_titres, stDe = (re, d) => (ST_.find(x => re.test(x[2])) || [d])[0];
+const AP_HIT = 0, AP_PUSH = [0, 0];                                 // (aperçu vue de dessus essayé puis retiré : un schéma, pas une scène)
+const T_CRASH = stDe(/^down/, 3.48) + 0.05;                         // « …isn't slowing down. » : le choc
+const T_NOIR1 = stDe(/^Where/, 4.36), T_NOIR0 = T_NOIR1 - 0.35;     // 0,35 s de noir, puis retour au volant (« Where you end up… »)
 const bump = (k, a = 0.2, b = 0.75) => ss(0, a, k) * (1 - ss(b, 1, k));
 function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
 function tagTxt(s, x, y, size, col = LINE, al = 1, align = 'center', w = 700) { if (al < 0.01) return; g.save(); g.globalAlpha = al; g.font = `${w} ${size}px Inter, Arial, sans-serif`; g.fillStyle = col; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
@@ -29,7 +35,8 @@ function monde(t, s) {
   if (res) braque = lerp(0, -0.95, sm(T_TURN_RES + 0.1, T_TURN_RES + 1.4, t)) * (1 - sm(R1 - 0.6, R1, t));
   const roues = braque * 0.55;
   let near = cl(0.25 + 0.75 * s.menace + (T_SLOW != null ? 0.12 * bump(cl((t - T_SLOW) / 0.9)) : 0));
-  if (ph === 'ouverture') near = Math.max(near, lerp(0.22, 0.8, sm(T_SLOW ?? 2, DK.plans[0].b, t)));   // « isn't slowing down » : les phares grossissent pendant tout le plan
+  if (ph === 'ouverture') near = t < T_NOIR1 ? lerp(0.22, 1, sm(1.6, T_CRASH, t))                     // « isn't slowing down » : les phares foncent jusqu'au choc
+                                             : lerp(0.45, 0.8, sm(T_NOIR1, DK.plans[0].b, t));      // après le noir : la menace revient, plus lente
   return { braque, roues, near, res };
 }
 
@@ -134,16 +141,18 @@ function intersection(t) {
 // position de notre voiture et de celle de derrière, selon la phase (coupe = avant/après le choc ; résultat = virage)
 function topScene(t, s, w, mode) {
   intersection(t);
-  const kPush = mode === 'coupe' ? sm(PIC - 0.02, PIC + 0.7, t) : 0;
+  const ap = mode === 'apercu';
+  const kPush = mode === 'coupe' ? sm(PIC - 0.02, PIC + 0.7, t) : ap ? sm(AP_PUSH[0], AP_PUSH[1], t) : 0;
   // la file d'en face : une voiture qui arrive (phares), plus proche au pic
-  const oy = mode === 'coupe' ? lerp(-150, 600, sm(DK.plans[2].a, PIC + 0.6, t)) : lerp(260, 1900, sm(R0 - 0.6, T_TURN_RES + 0.2, t));
-  if (mode === 'coupe' || t < T_TURN_RES + 0.3) carTop(TOP.opp, oy, Math.PI, '#3A3024', { head: 0.9 });
+  const oy = mode === 'coupe' ? lerp(-150, 600, sm(DK.plans[2].a, PIC + 0.6, t)) : ap ? lerp(250, 640, sm(0, AP_PUSH[1], t)) : lerp(260, 1900, sm(R0 - 0.6, T_TURN_RES + 0.2, t));
+  if (mode === 'coupe' || ap || t < T_TURN_RES + 0.3) carTop(TOP.opp, oy, Math.PI, '#3A3024', { head: 0.9 });
   // la voiture de derrière : approche jusqu'au contact au pic
-  const by = mode === 'coupe' ? lerp(2050, TOP.stop + 205, sm(DK.plans[2].a, PIC, t)) - (kPush * 40) : TOP.stop + 260;
-  carTop(TOP.lane, by, 0, '#262B33', { head: mode === 'coupe' ? 0.9 : 0.5, brake: mode === 'coupe' ? 0 : 1 });
+  const by = mode === 'coupe' ? lerp(2050, TOP.stop + 205, sm(DK.plans[2].a, PIC, t)) - (kPush * 40)
+           : ap ? lerp(1750, TOP.stop + 205, sm(0, AP_HIT, t)) - (kPush * 40) : TOP.stop + 260;
+  carTop(TOP.lane, by, 0, '#262B33', { head: mode !== 'resultat' ? 0.9 : 0.5, brake: mode !== 'resultat' ? 0 : 1 });
   // nous : roues braquées ; poussés dans l'axe des roues (vers la file d'en face) au pic ; virage au résultat quand c'est dégagé
   let x = TOP.lane, y = TOP.stop, rot = 0, tires = w.roues;
-  if (mode === 'coupe') { const dir = -0.62; x = lerp(TOP.lane, TOP.opp + 40, kPush); y = TOP.stop - 330 * kPush; rot = dir * kPush * 0.7; tires = -0.5; }
+  if (mode === 'coupe' || ap) { const dir = -0.62; x = lerp(TOP.lane, TOP.opp + 40, kPush); y = TOP.stop - 330 * kPush; rot = dir * kPush * 0.7; tires = -0.5; }
   else { const k = sm(T_TURN_RES + 0.2, R1 - 0.2, t); const a = -Math.PI / 2 * k; x = TOP.lane - 260 * (1 - Math.cos(-a)) * 1.2; y = TOP.stop - 330 * Math.sin(-a) - 120 * k; rot = a; tires = k > 0.02 && k < 0.95 ? -0.5 : w.roues; }
   carTop(x, y, rot, '#4A5361', { tires, blink: 1, t });
   return { x, y };
@@ -192,8 +201,9 @@ const OBJET = {
     manual: (s) => s.phase === 'geste' ? [MANU.x - 70, MANU.y] : null,
   },
   jauge(t, s, al) {                                                 // T2 : où un choc par l'arrière vous envoie, sans chiffre
-    let v = cl(s.menace);                                           // roues redressées (act_keep) : le choc vous enverrait tout droit, la jauge retombe
-    if (s.phase === 'geste') v *= 1 - 0.8 * sm(T_KEEP + 0.2, T_KEEP + 1.2, t);
+    const w = monde(t, s);                                          // roues braquées = un choc vous envoie dans la file d'en face : rouge dès 0 s
+    let v = w.res ? cl(s.menace) : Math.max(cl(s.menace), 0.85 * cl(Math.abs(w.braque) / 0.85));
+    if (s.phase === 'geste' && !w.res) v = Math.min(v, 1 - 0.8 * sm(T_KEEP + 0.2, T_KEEP + 1.2, t));   // roues redressées (act_keep) : la jauge retombe
     g.save(); g.globalAlpha = al;
     g.fillStyle = 'rgba(4,6,9,0.78)'; g.beginPath(); g.roundRect(150, 70, 780, 120, 18); g.fill();
     g.strokeStyle = 'rgba(220,230,242,0.28)'; g.lineWidth = 2; g.stroke();
@@ -206,9 +216,12 @@ const OBJET = {
   exterieur(t, s) {
     const w = monde(t, s);
     g.fillStyle = lin(0, 0, 0, 1920, [[0, '#04060A'], [0.5, '#070A0F'], [1, '#030406']]); g.fillRect(-400, -400, 1880, 2720);
-    if (w.res) { topScene(t, s, w, 'resultat'); return; }          // « Turn when it's clear » : la file d'en face passe, on tourne
+    if (w.res) { topScene(t, s, w, 'resultat'); return; }
+    const crash = s.phase === 'ouverture' && t >= T_CRASH && t < T_NOIR1;   // h 22:41Z : le choc en vue du siège, puis noir
+    const kS = crash ? sm(T_CRASH, T_NOIR0, t) : 0;
+    if (crash) { const e = Math.exp(-(t - T_CRASH) * 5) * 34; g.save(); g.translate(540, 600); g.rotate(0.07 * kS); g.translate(-540 + e * Math.sin(t * 95) + 140 * kS, -600 + e * Math.cos(t * 71)); }
     windshield(t, { oncoming: s.phase === 'croyance' ? 0.5 : 1 });
-    mirror(t, w, s.phase === 'ouverture' && T_SLOW != null ? 0.3 * bump(cl((t - T_SLOW) / 0.8)) : 0);
+    mirror(t, w, crash ? 1.2 * (1 - cl((t - T_CRASH) / 0.5)) : s.phase === 'ouverture' && T_SLOW != null ? 0.3 * bump(cl((t - T_SLOW) / 0.8)) : 0);
     blinker(t, 540, 830, 0.9);
     if (s.phase === 'croyance' || s.phase === 'geste') {           // les roues avant, reliées au volant (le volant tourne, elles aussi)
       g.save(); g.globalAlpha = 0.85; g.fillStyle = '#030405'; g.fillRect(WS.x + 120, WS.y + 205, WS.w - 240, WS.h - 215); g.restore();
@@ -218,6 +231,15 @@ const OBJET = {
     if (s.phase === 'geste') manualBook(t);
     wheel(t, SW.cx, SW.cy, SW.R, w.braque);
     if (s.phase === 'ouverture') { const ta = EVT('appui_ouverture'); if (ta != null) { const [hx, hy] = handPos(SW.cx, SW.cy, SW.R, w.braque); glow(hx, hy, 200, 'rgba(255,225,190,1)', 0.35 * bump(cl((t - ta) / 1.4))); } }
+    if (crash) {
+      g.restore();
+      const k2 = kS * kS;                                           // poussés dans la file d'en face : ses phares en pleine face
+      for (const d of [-1, 1]) { glow(470 + d * lerp(50, 240, k2), lerp(430, 520, kS), lerp(90, 760, k2), 'rgba(255,242,220,1)', 0.5 + 0.5 * kS);
+        g.fillStyle = 'rgba(255,250,240,0.98)'; g.beginPath(); g.arc(470 + d * lerp(50, 240, k2), lerp(430, 520, kS), lerp(6, 60, k2), 0, TAU); g.fill(); }
+      g.fillStyle = `rgba(232,52,58,${0.22 * kS})`; g.fillRect(-400, -400, 1880, 2720);
+      const fl = 1 - cl((t - T_CRASH) / 0.2); if (fl > 0) { g.fillStyle = `rgba(255,250,240,${0.75 * fl})`; g.fillRect(-400, -400, 1880, 2720); }
+      const nb = sm(T_NOIR0 - 0.06, T_NOIR0 + 0.04, t); if (nb > 0) { g.fillStyle = `rgba(0,0,0,${nb})`; g.fillRect(-400, -400, 1880, 2720); }
+    }
   },
   coupe(t, s) {
     const w = monde(t, s);

@@ -1,4 +1,5 @@
 # Historique
+- 18/11 · Reel 2 (roues droites) v2 : l'ouverture montre la conséquence (phares dans le rétro, choc, glissade vers la file d'en face, noir, bruit d'accident), idée de h ; jauge rouge dès 0 s.
 - 18/11 · Reel 2 du gabarit « second frein » (roues droites, en_ep77_wheelsstraight) produit : moteur verrouillé + son au mix exact du second frein (`essais/roues/moteur/`), contrôle 0 point à revoir ; attend le pronostic et le feu vert de h.
 - 18/11 · Bilan H+24 de la galette (Reel 3) : 1 976 vues, abandon 3 s 33,5 %, 57 % regardé, 1 partage ; les trois traits des gagnants ne suffisent pas (galette et capot v4 sous 2,5 k).
 - 18/11 · Air recyclé publié IG 21:34Z (Facebook resté programmé au 19/11 13:40Z) ; durée et nom court ajoutés.
