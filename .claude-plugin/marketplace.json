@@ -1,5 +1,16 @@
 {
   "name": "shorts-factory",
-  "owner": { "name": "Snipercomplice" },
-  "plugins": [{ "name": "vue-ensemble", "source": "./mods/vue-ensemble" }]
+  "owner": {
+    "name": "Snipercomplice"
+  },
+  "plugins": [
+    {
+      "name": "vue-ensemble",
+      "source": "./mods/vue-ensemble"
+    },
+    {
+      "name": "fils-du-projet",
+      "source": "./mods/fils-du-projet"
+    }
+  ]
 }

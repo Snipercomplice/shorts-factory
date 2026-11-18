@@ -47,7 +47,7 @@ config/           créneaux et cadence de publication (publication.json)
 docs/             modes d'emploi : routine quotidienne, API Instagram/Facebook/TikTok, programmation Chrome, guide de la vidéo longue en français (`docs/video_longue_fr.md`, avant le 1er essai), revue critique Claude × GPT (`docs/revue_gpt/` : audit, réponses, règles ; discussion en issue)
 episodes/<id>/    un dossier par épisode : script.json, episode.json, words.json, timeline.json, statut.json, voix.mp3
 episodes_fr/<id>/ chaîne FR (vidéos longues 16:9) : script.json long, sources.md, decoupage/<cN>.json, publication.json ; _gabarit/, _demo_moteur/ (banc d'essai)
-mods/             panneau « vue d'ensemble » pour Claude (mods/vue-ensemble), listé par .claude-plugin/marketplace.json
+mods/             panneaux pour Claude : « vue d'ensemble » (mods/vue-ensemble), « fils du projet » (mods/fils-du-projet), listés par .claude-plugin/marketplace.json
 marque/           identité visuelle (photo de profil, bannière, réglages YouTube Studio)
 production/       profil de la chaîne (chaine.md), suivi des chiffres, analyses, commentaires
 site/             pages publiques exigées par les API (confidentialité, conditions)
@@ -110,6 +110,8 @@ Ordre des commandes, du texte au kit de mise en ligne : [docs/chaine_fr/moteur_l
 
 `mods/vue-ensemble` : un panneau Claude qui relit `origin/main` toutes les 5 min et affiche ce qui attend h (`episodes/A_FAIRE_H.md`), les épisodes en cours et leur étape (`statut.json`), les prochaines publications en heure de Paris, les stats de `production/suivi_shorts.csv` et la fin du journal. Commande `/vue` pour le rouvrir.
 Installation (app Claude du Mac, onglet Code) : + à côté du champ de saisie → Plugins → Add marketplace `Snipercomplice/shorts-factory` → Add plugin `vue-ensemble`. En terminal : `claude plugin install vue-ensemble --marketplace Snipercomplice/shorts-factory`. Réglage `depot` : clone lu (par défaut le dossier de la session, sinon `~/shorts-voix-test/tournee`) ; le panneau ne fait jamais de `git fetch`, la tournée s'en charge.
+
+`mods/fils-du-projet` (18/11) : un panneau qui liste les fils du projet actifs ces 24 h, rangés par état (attend h, prêt à revoir, en cours, fini depuis moins de 6 h), avec leur dernière activité en heure de Bruxelles et, pour ceux qui attendent, la première phrase du dernier message de Claude. Il lit les outils du projet (`list_threads`, `read_thread`) toutes les 2 min ou sur « Rafraîchir » ; commande `/fils`. Il ne marche que dans une session d'un fil du projet (ces outils n'existent pas ailleurs) et y dit sinon qu'il ne peut rien lire. Tests : `claude plugin test mods/fils-du-projet`.
 
 ## Licences des briques
 
