@@ -9,7 +9,8 @@ Usage :
 Conditions (seuils sur la prévision officielle, par ville) :
   froid   minimale ≤ 0 °C (32 °F)          neige   « Snow » prévu, probabilité ≥ 40 %
   pluie   pluie ou averses, probabilité ≥ 50 %   chaleur  maximale ≥ 32 °C (90 °F)
-Un jour est « favorable » quand la condition touche au moins 40 % du public (somme des poids des villes concernées).
+Un jour est « favorable » quand la condition touche au moins 40 % du public américain (somme des poids des villes
+concernées) ; les États-Unis = un tiers de nos spectateurs (sonde Meta du 18/11).
 
 Règle (h 18/11 02:31, « pas que se baser sur la météo, quand cela s'y prête ») : la météo ne choisit jamais un sujet.
 Elle dit seulement QUAND sortir un sujet déjà accepté dont le pitch porte une condition (gabarit, editorial/recette.md
