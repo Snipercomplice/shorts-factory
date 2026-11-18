@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Échantillons « comme la pince » : choisir le 1er sujet sur la carte (lave-glace à l'eau recommandé) ; `recherche/2026-11-18_methode_pince.md` ; fil « Retrouver la recette de la période pince »
 - Reel « volant bloqué v2 » (`videos/volant_v2/VolantV2_Instagram.mp4`, publié 19/11 00:11 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Finir le Reel volant bloqué v2 »
 - Reel 2 du gabarit « second frein » (roues droites, `videos/roues/Roues_Instagram.mp4`) : regarder, écouter, écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24), puis « ok go » + créneau (proposé 19/11 14:40 Bruxelles) ; fil « Reproduire la recette du second frein »
 - Reel 1 du gabarit « second frein » (air recyclé, publié 18/11 vers 22:35 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Reproduire la recette du second frein »
