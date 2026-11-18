@@ -25,3 +25,4 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
 - Reel lavage en hiver (en_ep57_winterwash, 1er A7-A9, publié 16/11 18:36 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k) dans la fiche avant de regarder les premiers chiffres (fil « Produire le Reel lavage en hiver »)
+- Chaîne FR : créer la chaîne YouTube depuis le compte Google de Under the Hood (youtube.com/account → « Créer une chaîne », puis youtube.com/verify), déposer la vidéo v2 de l'ép. 1 dans les fichiers du projet si elle n'y est pas (fil « Analyser la vidéo à 1M de vues »)
