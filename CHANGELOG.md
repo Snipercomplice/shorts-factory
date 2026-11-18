@@ -1,5 +1,5 @@
 # Historique
-- 18/11 · Reel 1 du gabarit : son corrigé (alarme et tic d'horloge joués en entier → un seul coup chacun).
+- 18/11 · Reel 1 du gabarit : son corrigé, puis remplacé par le mix exact du second frein (`essais/recirc/moteur/son_gabarit.py`, h : « à l'opposé de satisfaisant »).
 - 18/11 · Reel 1 du gabarit second frein produit (air recyclé, `episodes/en_ep76_recirc`) : script au moule, voix Kore, monté par le moteur verrouillé (`essais/recirc/moteur/`), toutes ses règles passent ; contrôle `essais/recirc/moteur/CONTROLE.md` ; attend le pronostic et le « publie » de h.
 - 18/11 · Gabarit second frein révisé (h 19:53Z, d'après le Reel « speeding » à 1,29 M) : sujet « décision de conduite » admis, enjeu temps/argent à 0 s avec danger en chute, conclusion chiffrée au lieu du geste, calcul sourcé comme preuve, variante de script « décision » (§ 2 bis), voix ≤ 0,4 s ; points confirmés gardés.
 - 18/11 · Pitch Reel 1 du gabarit « second frein » : le bouton d'air recyclé (somnolence, manuels Kia et Hyundai), `editorial/selection/2026-11-18_air_recycle.md` ; attend h.
