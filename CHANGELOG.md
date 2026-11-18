@@ -1,4 +1,12 @@
 # Historique
+- 18/11 · Reel 2 (roues droites) v2 : l'ouverture montre la conséquence (phares dans le rétro, choc, glissade vers la file d'en face, noir, bruit d'accident), idée de h ; jauge rouge dès 0 s.
+- 18/11 · Reel 2 du gabarit « second frein » (roues droites, en_ep77_wheelsstraight) produit : moteur verrouillé + son au mix exact du second frein (`essais/roues/moteur/`), contrôle 0 point à revoir ; attend le pronostic et le feu vert de h.
+- 18/11 · Bilan H+24 de la galette (Reel 3) : 1 976 vues, abandon 3 s 33,5 %, 57 % regardé, 1 partage ; les trois traits des gagnants ne suffisent pas (galette et capot v4 sous 2,5 k).
+- 18/11 · Air recyclé publié IG 21:34Z (Facebook resté programmé au 19/11 13:40Z) ; durée et nom court ajoutés.
+- 18/11 · Pitch Reel 2 du gabarit « second frein » : les roues braquées en attendant de tourner (manuels de conduite NY et Californie), `editorial/selection/2026-11-18_roues_droites.md` ; attend h.
+- 18/11 · Reel 1 du gabarit (air recyclé) publié tout de suite (h 21:32Z « non maintenant », après « ok go ») ; exports sur tmp/export-en_ep76_recirc.
+- 18/11 · Reel 1 du gabarit : son corrigé, puis remplacé par le mix exact du second frein (`essais/recirc/moteur/son_gabarit.py`, h : « à l'opposé de satisfaisant »).
+- 18/11 · Reel 1 du gabarit second frein produit (air recyclé, `episodes/en_ep76_recirc`) : script au moule, voix Kore, monté par le moteur verrouillé (`essais/recirc/moteur/`), toutes ses règles passent ; contrôle `essais/recirc/moteur/CONTROLE.md` ; attend le pronostic et le « publie » de h.
 - 18/11 · Gabarit second frein révisé (h 19:53Z, d'après le Reel « speeding » à 1,29 M) : sujet « décision de conduite » admis, enjeu temps/argent à 0 s avec danger en chute, conclusion chiffrée au lieu du geste, calcul sourcé comme preuve, variante de script « décision » (§ 2 bis), voix ≤ 0,4 s ; points confirmés gardés.
 - 18/11 · Pitch Reel 1 du gabarit « second frein » : le bouton d'air recyclé (somnolence, manuels Kia et Hyundai), `editorial/selection/2026-11-18_air_recycle.md` ; attend h.
 - 18/11 · Analyse du Reel « speeding » (@neuronvisuals, 1,29 M) contre le gabarit second frein : `recherche/reel_DfkP-8PRko8/analyse.md` ; idées rangées dans « Après le gabarit », aucune règle changée.

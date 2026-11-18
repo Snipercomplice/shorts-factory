@@ -26,6 +26,11 @@ Feu vert de h : « le reste, publie! » 17/11 21:43Z · IG publié 2026-11-17T22
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
 | H+1 | | | | | | | | | | |
-| H+3 | | | | | | | | | | |
-| H+24 | | | | | | | | | | |
+| H+3 (2,8 h) | 1 743 | 1 386 | 15,6 s / 26,9 s (58 %) | 32,4 % | 19 | 0 | 2 | 1 | | mesures/stats_reels.csv, accroche_ig.csv 18/11 00:58Z |
+| H+24 (23,4 h) | 1 976 (+274 FB) | 1 565 | 15,3 s / 26,9 s (57 %) | 33,5 % | 19 | 0 | 3 | 1 | | mesures/stats_reels.csv, accroche_ig.csv 18/11 21:33Z |
 | H+72 | | | | | | | | | | |
+
+## Bilan H+24 (18/11)
+- Observation : 2,0 k vues, abandon 3 s 33,5 % (32,4 % à H+3), 57 % regardé, 1 partage, 3 enregistrements. 1 743 vues à H+2,8 puis +233 en 20 h : la diffusion s'arrête après la première vague. Sous 10 k (pronostic P ≈ 30 %) : raté.
+- Observation : la v2 portait les trois traits des gagnants (nuit éclairée par l'objet, coupe à 9-13 s, ni mascotte ni jour avant 3 s) et passait contraste_pic (×4,04 / ×16,65). Le capot v4, qui les portait aussi, fait 894 vues et 44 % d'abandon. Deux Reels sur deux avec les traits restent sous 2,5 k : les traits ne suffisent pas (n = 2, confiance moyenne), ce qui va dans le sens du corpus (le sujet sépare, la forme peu).
+- Hypothèse : la galette ne concerne que ceux qui en ont une et viennent de crever ; le sujet n'est pas universel au sens du 18/11 (porte UNIVERSEL).
