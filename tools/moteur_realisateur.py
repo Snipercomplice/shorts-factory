@@ -107,9 +107,17 @@ def voix(f):
         else: mots.append(dict(w))
     sil = silences(mp3); rl = roles(lignes, f.get("roles"))
     # attribuer les mots reconnus aux phrases, dans l'ordre, par le nombre de mots de chaque phrase
+    # (si Whisper entend autrement le nombre de mots — « car is » pour « car's » — on coupe aux fins de phrase qu'il ponctue)
+    fins = lambda txt: len(re.findall(r"[.?!]+(?=\s|$)", txt))
+    par_ponct = sum(fins(l["text"]) for l in lignes) == sum(1 for w in mots if re.search(r"[.?!]$", w["w"]))
+    par_compte = sum(len([w for w in l["text"].split() if norm(w)]) for l in lignes) == len(mots)
     i = 0; segs = []
     for k, l in enumerate(lignes):
         n = len([w for w in l["text"].split() if norm(w)])
+        if not par_compte and par_ponct:
+            j, vus = i, 0
+            while j < len(mots) and vus < fins(l["text"]): vus += bool(re.search(r"[.?!]$", mots[j]["w"])); j += 1
+            n = j - i
         ws = mots[i:i + n] if k < len(lignes) - 1 else mots[i:]; i += n
         jetons = [w for w in l["text"].split() if norm(w)]
         if len(jetons) == len(ws): ws = [{**w, "w": j} for w, j in zip(ws, jetons)]   # sous-titres = texte du script, pas l'oreille de Whisper
