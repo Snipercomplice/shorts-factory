@@ -76,7 +76,7 @@ Ce que Claude écrit pour un sujet : `objet.js` (dessins, `ancres`, réactions a
 | Paire | Sujet | Montage Claude | Montage moteur | Limite |
 |---|---|---|---|---|
 | 1 | tapis d'hiver (Reel 7) | `videos/tapis/v1/Tapis_Instagram.mp4` (publié) | `videos/tapis/moteur/Tapis_moteur_Instagram.mp4` | h a déjà vu la version publiée : la paire 1 est la moins aveugle. **Verdict h (18/11 17:05) : B = montage Claude (publié). Paire perdue par le moteur.** |
-| 2 | rétroviseur (Reel 8) | `videos/retros/v1/Retros_Instagram.mp4` (fil « Produire le prochain Reel avec les moteurs ») | `essais/retros/moteur/` (avec le chef : 25 décisions, 0 exigé) | même prise de voix, respirations remontées par le moteur ; montrée à h seulement après son avis sur la version du fil : comme la paire 1, h aura vu le montage Claude avant. Paire : `videos/aveugle_realisateur/paire2/A.mp4`, `B.mp4` ; clé `docs/aveugle_realisateur/paire2_cle.json` |
+| 2 | rétroviseur (Reel 8) | `videos/retros/v1/Retros_Instagram.mp4` (fil « Produire le prochain Reel avec les moteurs ») | `essais/retros/moteur/` (avec le chef : 25 décisions, 0 exigé) | même prise de voix, respirations remontées par le moteur ; montrée à h seulement après son avis sur la version du fil : comme la paire 1, h aura vu le montage Claude avant. Paire : `videos/aveugle_realisateur/paire2/A.mp4`, `B.mp4` ; clé `docs/aveugle_realisateur/paire2_cle.json`. **Verdict h (18/11 18:29 Bruxelles) : B = moteur, de peu (« très dur à dire ; la deuxième klaxonne au bon moment, en effet de crash »). Moteur 1/2 : la paire 3 décide.** |
 | 3 | un Reel jamais publié (lecteur de carte ou voiture dans l'eau, gelés) | film existant | version moteur | à faire |
 
 ## Ce que le moteur ne sait pas faire
