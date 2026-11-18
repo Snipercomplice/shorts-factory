@@ -1,4 +1,5 @@
 # Historique
+- 18/11 · Chaîne FR ép. 1 : description de publication remplie (enjeu, promesse, bon à savoir avec la norme NF EN 50291 annoncée dans la vidéo, question, tags, 8 musiques Mixkit licence relue le 18/11) ; `kit_publication.py --lint` : seule la vidéo finale manque.
 - 17/11 · Chaîne FR : miniatures et titres de l'ép. 1 refaits (fonds 3D générés, texte Anton, 3 titres « tu » à retournement) ; nouveaux outils `image_gemini.py` et `miniature_fil.py` (richesse ≥ 1 000 couleurs, fil d'accueil simulé) ; `docs/chaine_fr/miniatures.md`. Validé par h le 18/11 : miniature « ÇA SENT / ÇA, NON » + « Ton Nez Te Protège du Gaz… Sauf de Celui-Là ».
 - 18/11 · Reel 8 « rétroviseur qui montre sa propre voiture » : lot 4 du moteur à sujets (`sujets/moteur/lot_2026-11-18d.md`, demande mesurée par recherche YouTube, n° 1 à 11/14), script du moteur (0/14 ouvertures aux 2 s, ouverture de Claude passée par `noter`), pitch accepté par h (bras N, paire 4 rééquilibrée).
 - 18/11 · Routine du jour : gel de production de la consigne en vigueur, rien produit ; analyste et étiquettes relancés (n = 52) ; delta R&D posté dans #121.
