@@ -1,0 +1,697 @@
+{
+ "id": "en_ep72_sinking",
+ "dur": 21.23,
+ "plans": [
+  {
+   "id": "A",
+   "type": "ouverture",
+   "a": 0.0,
+   "b": 5.09,
+   "zoom": [
+    [
+     0.0,
+     1.06
+    ],
+    [
+     5.09,
+     1.13
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "type": "croyance",
+   "a": 5.09,
+   "b": 7.912,
+   "zoom": [
+    [
+     5.09,
+     1.0
+    ],
+    [
+     6.29,
+     0.9
+    ],
+    [
+     7.912,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "type": "mecanisme",
+   "a": 7.912,
+   "b": 13.083,
+   "zoom": [
+    [
+     7.912,
+     1.0
+    ],
+    [
+     13.083,
+     1.05
+    ]
+   ]
+  },
+  {
+   "id": "D",
+   "type": "montee",
+   "a": 13.083,
+   "b": 17.911,
+   "zoom": [
+    [
+     13.083,
+     1.0
+    ],
+    [
+     13.083,
+     1.02
+    ],
+    [
+     15.083,
+     1.14
+    ],
+    [
+     17.911,
+     1.14
+    ]
+   ]
+  },
+  {
+   "id": "E",
+   "type": "geste",
+   "a": 17.911,
+   "b": 21.23,
+   "zoom": [
+    [
+     17.911,
+     1.06
+    ],
+    [
+     19.73,
+     1.0
+    ],
+    [
+     21.23,
+     0.98
+    ]
+   ]
+  }
+ ],
+ "coupes": [
+  5.09,
+  7.912,
+  13.083,
+  17.911
+ ],
+ "events": [
+  {
+   "name": "ouverture",
+   "t": 0.25,
+   "kind": "net"
+  },
+  {
+   "name": "appui_ouverture",
+   "t": 3.5,
+   "kind": "cran",
+   "mot": "here"
+  },
+  {
+   "name": "act_keep",
+   "t": 5.252,
+   "kind": "action",
+   "mot": "kept"
+  },
+  {
+   "name": "croyance",
+   "t": 5.47,
+   "kind": "etat"
+  },
+  {
+   "name": "appui_croyance",
+   "t": 5.931,
+   "kind": "etat",
+   "mot": "hammer"
+  },
+  {
+   "name": "coupe",
+   "t": 7.912,
+   "kind": "volet"
+  },
+  {
+   "name": "revele",
+   "t": 8.592,
+   "kind": "etat"
+  },
+  {
+   "name": "act_push",
+   "t": 10.217,
+   "kind": "action",
+   "mot": "pushes"
+  },
+  {
+   "name": "appui_mecanisme",
+   "t": 11.677,
+   "kind": "cran",
+   "mot": "barely"
+  },
+  {
+   "name": "act_break",
+   "t": 11.997,
+   "kind": "action",
+   "mot": "breaks."
+  },
+  {
+   "name": "creux",
+   "t": 12.183,
+   "kind": "ambiance"
+  },
+  {
+   "name": "monte1",
+   "t": 13.123,
+   "kind": "cran",
+   "mot": "What"
+  },
+  {
+   "name": "monte2",
+   "t": 14.003,
+   "kind": "cran",
+   "mot": "gets"
+  },
+  {
+   "name": "touche",
+   "t": 14.933,
+   "kind": "cran"
+  },
+  {
+   "name": "pic",
+   "t": 15.183,
+   "kind": "net"
+  },
+  {
+   "name": "act_put",
+   "t": 17.951,
+   "kind": "action",
+   "mot": "Put"
+  },
+  {
+   "name": "geste",
+   "t": 18.011,
+   "kind": "etat"
+  },
+  {
+   "name": "resultat",
+   "t": 19.73,
+   "kind": "net"
+  },
+  {
+   "name": "carton",
+   "t": 19.78,
+   "kind": "texte"
+  }
+ ],
+ "menace": {
+  "depart": 0.3,
+  "crans": [
+   {
+    "t": 0.25,
+    "d": 0.07
+   },
+   {
+    "t": 3.5,
+    "d": 0.07
+   },
+   {
+    "t": 11.677000000000001,
+    "d": 0.08
+   },
+   {
+    "t": 13.123000000000001,
+    "d": 0.144
+   },
+   {
+    "t": 14.003,
+    "d": 0.144
+   },
+   {
+    "t": 14.933000000000002,
+    "d": 0.192
+   }
+  ]
+ },
+ "lumiere": [
+  [
+   0,
+   1
+  ],
+  [
+   12.183,
+   1
+  ],
+  [
+   12.983,
+   0.62
+  ],
+  [
+   15.133,
+   0.5
+  ],
+  [
+   15.203,
+   1
+  ],
+  [
+   21.23,
+   1
+  ]
+ ],
+ "pic": 15.183,
+ "apres_pic": 17.911,
+ "creux": [
+  12.183,
+  15.183
+ ],
+ "resultat": [
+  18.161,
+  19.73
+ ],
+ "resultat_anim": [
+  19.283,
+  19.73
+ ],
+ "croyance": [
+  5.47,
+  6.531
+ ],
+ "revele": [
+  8.592,
+  11.917
+ ],
+ "geste": [
+  18.011,
+  19.683
+ ],
+ "jauge": {
+  "nom": "WATER TO WINDOW",
+  "a": 0.1,
+  "b": 20.03,
+  "seuil": 0.25
+ },
+ "textes": {
+  "question": null,
+  "autorite": {
+   "texte": "GIESBRECHT, 2016",
+   "a": 8.512,
+   "b": 13.083
+  },
+  "carton": {
+   "lignes": [
+    "WINDOW DOWN.",
+    "BEFORE THE WATER."
+   ],
+   "a": 19.78
+  },
+  "sous_titres": [
+   [
+    0.06,
+    0.8,
+    "Your car is"
+   ],
+   [
+    0.82,
+    2.18,
+    "in the water."
+   ],
+   [
+    2.2,
+    2.88,
+    "You've got until"
+   ],
+   [
+    2.9,
+    3.36,
+    "it gets up"
+   ],
+   [
+    3.38,
+    3.94,
+    "to *here* to"
+   ],
+   [
+    3.96,
+    4.54,
+    "get out."
+   ],
+   [
+    5.17,
+    5.831,
+    "I kept a"
+   ],
+   [
+    5.851,
+    6.431,
+    "little *hammer* on"
+   ],
+   [
+    6.451,
+    7.031,
+    "my keys for"
+   ],
+   [
+    7.051,
+    7.562,
+    "this."
+   ],
+   [
+    7.992,
+    8.877,
+    "But once the"
+   ],
+   [
+    8.897,
+    10.037,
+    "water's up here,"
+   ],
+   [
+    10.057,
+    10.977,
+    "it pushes so"
+   ],
+   [
+    10.997,
+    11.697,
+    "hard the glass"
+   ],
+   [
+    11.717,
+    12.753,
+    "*barely breaks.*"
+   ],
+   [
+    13.163,
+    14.303,
+    "What actually gets"
+   ],
+   [
+    14.323,
+    15.003,
+    "you out is"
+   ],
+   [
+    15.023,
+    15.643,
+    "the *switch* you"
+   ],
+   [
+    15.663,
+    16.383,
+    "use at every"
+   ],
+   [
+    16.403,
+    17.094,
+    "drive-through."
+   ],
+   [
+    17.991,
+    18.571,
+    "Put the *window*"
+   ],
+   [
+    18.591,
+    19.211,
+    "*down* now,"
+   ],
+   [
+    19.231,
+    20.111,
+    "while the water's"
+   ],
+   [
+    20.131,
+    20.903,
+    "still below it."
+   ]
+  ],
+  "etiquettes": [
+   {
+    "ancre": "car",
+    "texte": "BOTTOM OF THE WINDOW",
+    "a": 0.41,
+    "b": 2.26,
+    "phase": "ouverture"
+   },
+   {
+    "ancre": "hammer",
+    "texte": "RESCUE HAMMER",
+    "a": 5.921,
+    "b": 7.771,
+    "phase": "croyance"
+   },
+   {
+    "ancre": "water",
+    "texte": "WATER ON THE GLASS",
+    "a": 8.847,
+    "b": 10.697,
+    "phase": "mecanisme"
+   },
+   {
+    "ancre": "glass",
+    "texte": "SIDE GLASS",
+    "a": 11.467,
+    "b": 13.033,
+    "phase": "mecanisme"
+   },
+   {
+    "ancre": "switch",
+    "texte": "WINDOW SWITCH",
+    "a": 15.173,
+    "b": 17.023,
+    "phase": "montee"
+   },
+   {
+    "ancre": "window",
+    "texte": "WINDOW",
+    "a": 18.321,
+    "b": 20.171,
+    "phase": "geste"
+   },
+   {
+    "ancre": "water",
+    "texte": "STILL BELOW",
+    "a": 19.741,
+    "b": 21.18,
+    "phase": "geste"
+   }
+  ]
+ },
+ "voix_fin": 20.783,
+ "ajouts_t5": [],
+ "nuit_forte": false,
+ "carnet": [
+  {
+   "type": "chose",
+   "cle": "car",
+   "dit": "car",
+   "mot": "car",
+   "t": 0.46,
+   "role": "ouverture",
+   "decision": {
+    "ancre": "car",
+    "texte": "BOTTOM OF THE WINDOW"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "water",
+   "dit": "water",
+   "mot": "the",
+   "t": 0.92,
+   "role": "ouverture",
+   "decision": "dessinée, pas dans ce plan (ouverture) : dite sans étiquette"
+  },
+  {
+   "type": "action",
+   "cle": "keep",
+   "dit": "kept",
+   "mot": "kept",
+   "t": 5.292,
+   "role": "croyance",
+   "decision": {
+    "action": "keep"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "hammer",
+   "dit": "little hammer",
+   "mot": "hammer",
+   "t": 5.971,
+   "role": "croyance",
+   "decision": {
+    "ancre": "hammer",
+    "texte": "RESCUE HAMMER"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "key",
+   "dit": "keys",
+   "mot": "keys",
+   "t": 6.611,
+   "role": "croyance",
+   "decision": "ignorer: le trousseau est au premier plan, l'étiquette RESCUE HAMMER est dessus"
+  },
+  {
+   "type": "chose",
+   "cle": "water",
+   "dit": "water",
+   "mot": "water's",
+   "t": 8.897,
+   "role": "mecanisme",
+   "decision": {
+    "ancre": "water",
+    "texte": "WATER ON THE GLASS"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "push",
+   "dit": "pushes",
+   "mot": "pushes",
+   "t": 10.257,
+   "role": "mecanisme",
+   "decision": {
+    "action": "push"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "glass",
+   "dit": "glass",
+   "mot": "glass",
+   "t": 11.517,
+   "role": "mecanisme",
+   "decision": {
+    "ancre": "glass",
+    "texte": "SIDE GLASS"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "break",
+   "dit": "breaks",
+   "mot": "breaks.",
+   "t": 12.037,
+   "role": "mecanisme",
+   "decision": {
+    "action": "break"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "switch",
+   "dit": "switch",
+   "mot": "switch",
+   "t": 15.223,
+   "role": "montee",
+   "decision": {
+    "ancre": "switch",
+    "texte": "WINDOW SWITCH"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "through",
+   "dit": "drive - through",
+   "mot": "drive-through.",
+   "t": 16.403,
+   "role": "montee",
+   "decision": "ignorer: image mentale (le drive), pas un objet du film"
+  },
+  {
+   "type": "action",
+   "cle": "put",
+   "dit": "put",
+   "mot": "Put",
+   "t": 17.991,
+   "role": "geste",
+   "decision": {
+    "action": "put"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "window",
+   "dit": "window",
+   "mot": "window",
+   "t": 18.371,
+   "role": "geste",
+   "decision": {
+    "ancre": "window",
+    "texte": "WINDOW"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "water",
+   "dit": "water",
+   "mot": "water's",
+   "t": 19.791,
+   "role": "geste",
+   "decision": {
+    "ancre": "water",
+    "texte": "STILL BELOW"
+   }
+  }
+ ],
+ "exige": [],
+ "controles": [
+  [
+   "R-coupe",
+   true,
+   "coupe de l'objet à 7.91 s"
+  ],
+  [
+   "R-nuit",
+   true,
+   "aucune mascotte"
+  ],
+  [
+   "R-cran",
+   true,
+   "un changement d'état par fenêtre de 5 s"
+  ],
+  [
+   "R-creux",
+   true,
+   "creux 3.0 s avant le pic à 15.18 s (3-5 s)"
+  ],
+  [
+   "R-fin",
+   true,
+   "résultat commence à 86 % (82-88), acquis à 19.73 s, fin 1.50 s après (≤ 1,5)"
+  ],
+  [
+   "R-jauge",
+   true,
+   "jauge 0.1-20.03 s"
+  ],
+  [
+   "R-textes",
+   true,
+   "question 0 mots ; sous-titre le plus long 18 car."
+  ],
+  [
+   "Chef",
+   true,
+   "chaque mot concret a son image"
+  ],
+  [
+   "Recette durée",
+   false,
+   "21.2 s (24-27 ; écart signalé, pas bloquant)"
+  ]
+ ]
+}
