@@ -27,3 +27,6 @@ Premier mot à 0,0 s ; 7 mots en 2 s ; étendue 11 demi-tons ; chaque mot du scr
 - « Pull over. » rattaché à la phrase d'envoi pour tenir R-fin (82-88 %).
 - Bruitages discrets du moteur en plus des 3 sons nets (ouverture, pic, résultat) : c'est le mix du moteur verrouillé.
 - Fluidité : vue sur planches à 1 i/s seulement ; à vérifier par h en lecture continue.
+
+## Son v3 (h 21:13Z « à l'opposé de satisfaisant »)
+Mix du moteur remplacé par celui du second frein (`son_gabarit.py`, mêmes fichiers et niveaux que `essais/frein_secours/son.py`) : roulement 1621, verrou 2858 + interrupteur 2585 + coup sourd au pic, clic + moteur de volet au tap, claquement au résultat, Vastness −34 dB. −14,4 LUFS, crête −3,9 dBTP, 0 bloquant ; synchro ≤ 5 ms sur les 3 sons nets. À revoir (mesure) : clic du tap à attaque lente (210 ms, le moteur électrique qui suit), résultat surtout grave, fond proche de la voix à 14 s et 24-25 s (voix basse sur « mile » et « Pull over »). Oreille de h.
