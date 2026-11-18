@@ -42,6 +42,10 @@ surprise (NS = 2, avec `inversion` : « on fait X, il faut Y » en une ligne), U
 existent partout où l'on conduit ; ils ne dépendent ni d'une loi ou d'un code de la route national, ni d'un système
 de paiement, ni d'une marque, ni d'une convention locale (sens des appels de phares, fermeture éclair, détresse sous la
 pluie). Une source nationale est permise si le fait vaut partout (physique, mécanique, manuel constructeur général).
+ENJEU (`enjeu` = panne / corps / argent, jamais vide) et pas d'avis ni d'actualité (`type` différent de "avis_actualite") :
+corpus du 18/11 (`recherche/corpus_shorts/RESULTATS.md`, 671 Shorts de 20 chaînes voiture, chaque vidéo comparée à sa
+propre chaîne) : sans enjeu 33 % des Shorts qui explosent contre 47 % des flops ; avis/actualité 28 % contre 39 % ;
+enjeu panne 30 % contre 19 %, problème de toutes les semaines 42 % contre 33 % (tous p < 0,01).
 Pourquoi : public touché le 18/11 = États-Unis 33 %, Inde 16 %, Canada 6 %, Royaume-Uni 6 %, Australie 5 %, reste du
 monde ; seuls la pince et le frein, deux gestes valables partout, ont percé sur Instagram ET Facebook. Sens de
 circulation : écrire « en traversant la circulation » plutôt que « à gauche ».
@@ -175,6 +179,12 @@ def evaluer(s):
         portes.append(f"déjà fait ({s['deja_fait']})")
     if int(j.get("NS", 0)) < 2 or not s.get("inversion"):
         portes.append("logique (« bah oui »)")
+    if not s.get("enjeu"):
+        portes.append("enjeu à juger (panne / corps / argent / aucun)")
+    elif s["enjeu"].lower() in ("aucun", "none"):
+        portes.append("sans enjeu (corpus 18/11 : 47 % des flops, 33 % des Shorts qui explosent)")
+    if s.get("type") == "avis_actualite":
+        portes.append("avis ou actualité (corpus 18/11 : 39 % des flops, 28 % des Shorts qui explosent)")
     if s.get("universel") is None:
         portes.append("universel à juger")
     elif not s.get("universel"):
