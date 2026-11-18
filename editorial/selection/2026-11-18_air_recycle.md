@@ -1,7 +1,7 @@
 # Pitch · Reel 1 du gabarit « second frein » : le bouton d'air recyclé (18/11)
 
 Gabarit : `editorial/gabarit_second_frein.md` (validé par h 18/11 19:24Z, monté par le moteur réalisateur). Seul le sujet
-change ; tout le reste est copié du second frein. **Attend le oui ou le non de h.**
+change ; tout le reste est copié du second frein. **Attend le oui ou le non de h.** Sujet « objet » (§ 1 et § 2 du gabarit révisé le 18/11 19:53Z) ; il remplit aussi les critères assouplis.
 
 ```
 Sujet : le bouton d'air recyclé (voiture + flèche en boucle), laissé allumé sur un long trajet.   Enjeu : le corps (somnolence au volant).
@@ -11,6 +11,7 @@ La fonction cachée, montrée : l'habitacle refait respirer le même air (manuel
 0 s : écran partagé. En haut, l'autoroute de nuit à travers le pare-brise, les lignes qui dérivent vers le bord, et au tableau
         de bord l'alerte tasse de café « TAKE A BREAK » avec son carillon. En bas, une main gantée qui se frotte les yeux
         au-dessus de la console (la jauge du moteur : « AIR » qui passe de frais à vicié, sans chiffre).
+        Voix dès 0,0-0,4 s, sur le carillon de l'alerte (révision du gabarit 19:53Z).
 Script (6 phrases, 73 mots) :
   « Your eyes keep closing on the highway. There's a button that can do this. You touch it every day. »
   « Most people think that car-with-an-arrow button just keeps smells out. »
@@ -21,7 +22,8 @@ Script (6 phrases, 73 mots) :
 Le geste (UN, dit par la narratrice) et ce qu'on voit après : le doigt ganté éteint le témoin vert du bouton, le témoin
         « air extérieur » s'allume, des filets d'air froid entrent par les grilles, la jauge AIR redescend vers « frais »
         et l'alerte tasse de café s'éteint (sans dire que la fatigue disparaît : « Still sleepy? Pull over. »).
-Send this to someone who… : « drives home late » (le conjoint ou le parent qui rentre de nuit).
+Send this to someone who… : « drives home late » (le conjoint ou le parent qui rentre de nuit), dit à la fin et repris
+        dans la légende (« Send this to the friend who always drives home late »).
 Sources primaires ; doublon vérifié : voir plus bas.
 ```
 
