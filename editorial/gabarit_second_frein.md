@@ -7,6 +7,13 @@ nouveautés reçues et sur des constats des Reels percés »). Ce fichier fige *
 `en_ep67_epbbrake` (« le second frein », IG 17/11 13:43Z), relu dans le dépôt, la PR #343 et le journal. Il ne
 reprend pas la recette telle qu'elle est écrite aujourd'hui.
 
+**Révision du 18/11 19:53Z (h : « applique les confirmations et corrige/bouge les contradictions qui nous brident »)**,
+d'après le Reel « speeding » à 1,29 M (`recherche/reel_DfkP-8PRko8/analyse.md`), avant tout Reel produit au gabarit :
+le sujet s'élargit aux décisions de conduite (§ 1, critères 2 à 5 assouplis), une variante de script « décision »
+s'ajoute (§ 2 bis), la voix entre dès 0,4 s (§ 2). Les points confirmés restent tels quels et ne se retirent plus sans
+h : « les gens ne savaient pas », croyance prêtée à « most people », envoi à quelqu'un de précis dans la légende, pas
+de « je », nuit + rouge réservé au danger.
+
 ## 0. Pourquoi ce gabarit (faits, relevé du 18/11 19:04Z)
 | Reel (sortie IG, heure UTC) | Vues IG | Vues FB | Partages IG | Ce qui change par rapport au second frein |
 |---|---|---|---|---|
@@ -47,10 +54,18 @@ Un sujet passe s'il remplit les six critères suivants, comme le second frein :
 1. **Les gens ne savaient pas** (R1 du 17/11 11:19) : un adulte qui conduit depuis dix ans se tromperait ; la réponse
    ne se devine ni à 2 s ni à l'image.
 2. **Un objet que le spectateur touche ou voit tous les jours** a une fonction ou un réglage caché (« You touch it
-   every day »).
-3. **Enjeu immédiat** : le corps ou une panne sur place, en cours dès 0 s (plus de freins à 50 mph).
-4. **Un seul geste**, dit à l'impératif en ≤ 10 mots, au résultat visible en < 4 s.
-5. **Au moins deux manuels constructeurs** (ou CDC / NHTSA) lus le jour même, citations dans `script.json`.
+   every day »), **ou une décision qu'il prend à chaque trajet** (vitesse, distance, ralenti, clim…) dont le calcul est
+   caché (révision 19:53Z : le Reel à 1,29 M n'a aucun objet).
+3. **Enjeu concret et chiffrable** : le corps, une panne, de l'argent ou du temps. Pour un sujet « objet », en cours dès
+   0 s comme le second frein ; pour un sujet « décision », l'enjeu promis à 0 s peut être un gain (minutes, dollars) et
+   le danger arriver en chute vers 80-88 %, en renvoyant au chiffre du début (révision 19:53Z).
+4. **Un seul geste**, dit à l'impératif en ≤ 10 mots, au résultat visible en < 4 s ; **ou, pour un sujet « décision », une
+   conclusion chiffrée** qui fait comprendre le geste sans l'ordonner (« All that for 6 minutes »), le geste allant
+   dans la légende (révision 19:53Z).
+5. **Deux sources primaires** lues le jour même, citations dans `script.json` : manuels constructeurs, CDC, NHTSA, ou
+   un calcul physique dont chaque donnée d'entrée (temps de réaction, décélération…) vient d'une telle source et que le
+   film montre à l'écran ; Claude refait le calcul (révision 19:53Z : le Reel à 1,29 M ne cite aucun manuel, sa preuve
+   est le calcul montré).
 6. **Demande prouvée** : des vidéos tierces sur la même question, de l'ordre du million de vues ; pas de doublon d'un
    Reel publié.
 Les portes ajoutées depuis (universel, surprise, météo, « titre-paradoxe ») ne retirent pas un sujet qui remplit les
@@ -66,7 +81,23 @@ six critères. Pitch au gabarit du § 5 de la recette du 17/11 13:12 (commit `dc
 | 15,7 s | **autorité dite** : « Car manuals say: … » | « Car manuals say: it brakes only while you hold the switch. » |
 | 20,3 s | geste à l'impératif, phrases de 2-4 mots, limite | « Pull it up. Hold it until you stop. Emergency only. » |
 | 24,8 s | **envoi à quelqu'un de précis** (prise séparée) | « Now send this to someone who just started driving. » |
-Durée totale 28,5 s ± 0,5 ; la voix entre à 0,9 s, après le son net de 0,4 s.
+Durée totale 28,5 s ± 0,5 ; la voix entre **au plus tard à 0,4 s**, sur le son net (révision 19:53Z : voix à 0,0 s
+dans le Reel à 1,29 M, et « voix dès 0 s » sépare dans le corpus du 18/11 ; le second frein entrait à 0,9 s).
+
+## 2 bis. Variante « décision » (révision 19:53Z), quand le sujet est une décision et non un objet
+Même ordre, mêmes points confirmés ; ce qui change est en gras.
+| Temps | Phrase | Reel « speeding », mot pour mot |
+|---|---|---|
+| ≤ 0,4 s | **question chiffrée au « you »** sur la décision, image lisible en 1 s (deux cas côte à côte, chiffres écrits) | « How much time does speeding actually save you? » |
+| ~3 s | première réponse chiffrée + sa limite | « 30 miles at 60 takes 30 minutes. At 75, 24, that's 6 minutes. And only if you never slow down. » |
+| ~11 s | **quiz à deux options** à l'écran, réponse 1-2 s après | « So which saves more time? Going from 25 to 30 or from 60 to 90? 25 to 30. » |
+| ~18 s | croyance prêtée à **la plupart des gens** | « Most people guess the opposite. » |
+| ~20 s | « Here's why » + le calcul caché montré (preuve, § 1.5) | « Travel time is distance divided by speed… » |
+| ~80-88 % | **le danger en chute**, montré sur le cadre de l'ouverture | « …where the 60 car stops, the 75 car is still doing 50. » |
+| fin | conclusion qui renvoie au chiffre du début, ≤ 1,5 s de fin | « All that for 6 minutes. » |
+Une révélation chiffrée toutes les 8-10 s ; 28-60 s ; même débit (≈ 2,6 mots/s). Pas de phrase d'envoi dite : l'envoi
+nommé va dans la légende (« Send this to the friend who… »), comme dans le Reel à 1,29 M. R-fin du moteur : le
+« résultat » est le danger en chute.
 
 ## 3. La voix
 Gemini TTS Kore, style « conteur » (débit posé d'adulte), ralentie à **0,92** ; la phrase d'envoi est une prise à part
@@ -107,7 +138,9 @@ dans une liste « après le gabarit » en bas de ce fichier. Suspendus pour ces 
 sujets ; et aussi le test d'ouverture (reprend après) et le gel du 18/11 02:57 pour les Reels faits au gabarit. Côté
 montage, ce sont les règles du moteur réalisateur qui s'appliquent (ci-dessous).
 - **Moteur à sujets** : peut proposer des candidats ; seuls les six critères du § 1 décident.
-- **Moteur à scripts** : peut remplir les six phrases du § 2 ; ses portes ne réécrivent rien.
+- **Moteur à scripts** : peut remplir les six phrases du § 2 (ou la variante § 2 bis) ; ses portes ne réécrivent rien.
+- Variante § 2 bis : si le moteur réalisateur verrouillé ne sait pas rendre un film de plus de 30 s, c'est un bogue qui
+  empêche le rendu (correction permise, notée ici).
 - **Moteur réalisateur : il monte les 5 Reels** (choix de h, 18/11 19:24Z), avec ses propres règles (R-coupe, R-jauge,
   R-creux, R-fin, R-son, le chef), **dans la version de `main` au commit `61d21f7`** (`tools/moteur_realisateur.py` et
   `tools/realisateur_canvas.js` tels qu'au commit `3b4b663`). Aucune modification du moteur pendant les 5 Reels, sauf un
@@ -131,9 +164,11 @@ montage, ce sont les règles du moteur réalisateur qui s'appliquent (ci-dessous
 - Limite due au montage du moteur : si le verdict est bon, c'est « gabarit + moteur » qui a marché ; s'il est mauvais,
   on ne saura pas séparer le gabarit du montage. On l'accepte (choix de h).
 - Relevés à noter aussi (pas de verdict sur eux) : partages IG, vues FB, abandon à 3 s, % regardé.
+- Limite de la révision du 19:53Z : si des Reels « décision » entrent dans les 5, le sujet n'est plus la seule variable
+  (le script change avec lui). Le critère ≥ 1 sur 5 > 10 k reste ; on notera séparément les Reels « objet » et
+  « décision », sans conclure sur un groupe de moins de 3.
 
 ## Après le gabarit (idées notées pendant les 5 Reels, appliquées seulement après le verdict)
 - 18/11 · Reel « How much time does speeding actually save you? » (@neuronvisuals, 1,29 M à J+8 ; analyse
   `recherche/reel_DfkP-8PRko8/analyse.md`) : 1 M sans objet, sans enjeu corps à 0 s (danger en chute à 84 %), sans geste
-  ni autorité dite ; à tester après le verdict : sujets « calcul caché d'une décision de conduite », quiz à deux options
-  + « Most people guess the opposite », danger en chute qui renvoie au chiffre du début, ~60 s à une révélation / 8-10 s.
+  ni autorité dite. **Appliqué dès le 18/11 19:53Z sur demande de h** (§ 1, § 2, § 2 bis) au lieu d'attendre le verdict.
