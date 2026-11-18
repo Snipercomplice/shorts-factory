@@ -121,7 +121,7 @@ function rendu() {
   const rel = D.releve ? new Date(D.releve.replace(/\+00:00$/, "Z")) : null;
   const min = rel ? Math.round((Date.now() - rel) / 60000) : null;
   const f = document.getElementById("fresh");
-  f.classList.toggle("stale", min == null || min > 120);
+  f.classList.toggle("stale", min == null || min > 1560);
   document.getElementById("fresh-t").textContent = rel
     ? `Relevé IG ${heure(D.releve)} · il y a ${min < 90 ? min + " min" : Math.round(min / 60) + " h"}` : "Aucun relevé";
   document.getElementById("abo").innerHTML = D.abonnes ? `${D.abonnes}<small>abonnés</small>` : "";
