@@ -104,9 +104,17 @@ def facebook(t):
     out = {"page": {}, "videos": {}}
     tok, page = t.get("access_token"), t.get("page_id")
     if page:
-        r, err = get(f"{FB}/{page}/video_reels", fields="id,description,created_time,views,length", limit=50,
-                     access_token=tok)
-        out["page"]["video_reels"] = {"n": len(r.get("data", [])), "exemple": r.get("data", [])[:3]} if r else {"erreur": err}
+        tous, url, params, err = [], f"{FB}/{page}/video_reels", {"fields": "id,created_time,views,length", "limit": 100}, None
+        for _ in range(10):   # pagination : toutes les vidéos Reels de la Page, avec leurs vues
+            r, err = get(url, access_token=tok, **params)
+            if not r:
+                break
+            tous += r.get("data", [])
+            nxt = (r.get("paging") or {}).get("cursors", {}).get("after")
+            if not nxt or not (r.get("paging") or {}).get("next"):
+                break
+            params["after"] = nxt
+        out["page"]["video_reels"] = {"n": len(tous), "videos": tous} if tous else {"erreur": err}
     for eid in REELS:
         _, fb = ids(eid)
         if not fb:
