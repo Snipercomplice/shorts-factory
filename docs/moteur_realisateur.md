@@ -38,6 +38,30 @@ fait bouger l'objet, la jauge et la caméra 0,04 s avant d'être dit ; le pic to
 montée ; le creux dure 3 à 5 s ; tout son est calé sur son attaque mesurée ; les sous-titres reprennent le texte du
 script (Whisper entend « break » pour « brake »).
 
+## Le chef (ajouté après la paire 1 perdue, h 18/11 17:07)
+
+h : « il faut pas quelque chose qui recopie un script, il faut un véritable chef qui sait lui-même quoi ajouter et où ».
+Le moteur v1 répartissait dans le temps des éléments déjà fournis ; il avait perdu des détails du montage à la main
+(étiquette WINTER MAT à 0-3 s, cote GAP dans la coupe) et assombrissait le dessin.
+
+Le chef (`chef()` dans `tools/moteur_realisateur.py`, spaCy `en_core_web_sm`, licence MIT) lit chaque phrase et décide, mot
+par mot :
+
+| Ce que le script dit | Ce que le chef pose, calé sur le mot |
+|---|---|
+| une chose nommée pour la 1re fois dans un plan où elle est dessinée (`ancres`) | une étiquette sur elle (texte de `textes`, qui peut changer par phase : la même voiture est CAR BESIDE YOU, puis YOUR OWN CAR, puis WHOLE CAR) |
+| un verbe que l'objet sait jouer (`actions`) | un événement `act_<verbe>` : l'objet bouge sur le mot, avec son bruit (`son.actions`) |
+| « one » | la dernière chose nommée |
+| une conséquence dangereuse | exige l'insert du pic (`insert_pic` + `OBJET.inserts.pic`) |
+| — | exige la source à l'écran (`autorite`) |
+| tout autre mot concret | **refus du film** tant que la fiche ne dit pas où il est (`ancres`) ou pourquoi on ne le montre pas (`vocabulaire` : « ignorer: raison ») |
+
+Le carnet des décisions est imprimé par `decouper` et écrit dans `decoupage.json` (`carnet`, `exige`). Les étiquettes
+changent de côté si leur texte sortirait de l'écran. L'image n'est plus assombrie : seule la lumière du creux baisse.
+
+Ce que Claude écrit pour un sujet : `objet.js` (dessins, `ancres`, réactions aux `act_*`) et la fiche (`ancres`, `textes`,
+`actions`, `vocabulaire`, sons). Le chef dit ce qui manque ; le film ne sort pas tant que tout mot concret n'a pas sa décision.
+
 ## Test à l'aveugle (critère écrit avant de voir les résultats)
 
 - **Question** : à scénario, voix et dessin d'objet égaux, le montage du moteur est-il préféré au montage de Claude ?
@@ -52,7 +76,7 @@ script (Whisper entend « break » pour « brake »).
 | Paire | Sujet | Montage Claude | Montage moteur | Limite |
 |---|---|---|---|---|
 | 1 | tapis d'hiver (Reel 7) | `videos/tapis/v1/Tapis_Instagram.mp4` (publié) | `videos/tapis/moteur/Tapis_moteur_Instagram.mp4` | h a déjà vu la version publiée : la paire 1 est la moins aveugle. **Verdict h (18/11 17:05) : B = montage Claude (publié). Paire perdue par le moteur.** |
-| 2 | Reel du fil « Produire le prochain Reel avec les moteurs » | son montage | version moteur tirée de son script, sa voix, son dessin | à faire quand ce film est exporté |
+| 2 | rétroviseur (Reel 8) | `videos/retros/v1/Retros_Instagram.mp4` (fil « Produire le prochain Reel avec les moteurs ») | `essais/retros/moteur/` (avec le chef : 25 décisions, 0 exigé) | même prise de voix, respirations remontées par le moteur ; montrée à h seulement après son avis sur la version du fil : comme la paire 1, h aura vu le montage Claude avant. Paire : `videos/aveugle_realisateur/paire2/A.mp4`, `B.mp4` ; clé `docs/aveugle_realisateur/paire2_cle.json` |
 | 3 | un Reel jamais publié (lecteur de carte ou voiture dans l'eau, gelés) | film existant | version moteur | à faire |
 
 ## Ce que le moteur ne sait pas faire

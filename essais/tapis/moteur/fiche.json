@@ -2,18 +2,91 @@
  "id": "en_ep74_floormat",
  "nom_export": "Tapis_moteur",
  "script": "episodes/en_ep74_floormat/script.json",
- "voix": {"mp3": "essais/tapis/voix/voix.mp3", "mots": "essais/tapis/voix/mots_bruts.json"},
+ "voix": {
+  "mp3": "essais/tapis/voix/voix.mp3",
+  "mots": "essais/tapis/voix/mots_bruts.json"
+ },
  "objet": "essais/tapis/moteur/objet.js",
  "sortie": "essais/tapis/moteur",
- "jauge": {"nom": "GAP TO GAS PEDAL", "depart": 0.3, "seuil": 0.25},
+ "jauge": {
+  "nom": "GAP TO GAS PEDAL",
+  "depart": 0.3,
+  "seuil": 0.25
+ },
  "question": "WHAT HOLDS THIS MAT?",
  "autorite": "MAZDA OWNER’S MANUAL",
- "carton": ["ONE MAT.", "HOOKED."],
+ "carton": [
+  "ONE MAT.",
+  "HOOKED."
+ ],
  "son": {
   "ambiance": "en_ep65_dadsays/moteur_hum.wav",
   "ouverture": "en_ep62_radiatorcap/cloth_slide.wav",
   "pas": "en_ep62_radiatorcap/cloth_slide.wav",
-  "pic": ["descente/src/1561.wav@6.95-8.9", "en_ep61_blowout/impact_blow.wav", "en_ep64_oilquiz/gear_lock_tap.wav"],
-  "resultat": ["en_ep67_epbbrake/verrou_metal.wav", "en_ep64_oilquiz/gear_lock_tap.wav", "en_ep67_epbbrake/interrupteur_tap.wav"]
+  "pic": [
+   "descente/src/1561.wav@6.95-8.9",
+   "en_ep61_blowout/impact_blow.wav",
+   "en_ep64_oilquiz/gear_lock_tap.wav"
+  ],
+  "resultat": [
+   "en_ep67_epbbrake/verrou_metal.wav",
+   "en_ep64_oilquiz/gear_lock_tap.wav",
+   "en_ep67_epbbrake/interrupteur_tap.wav"
+  ]
+ },
+ "insert_pic": true,
+ "ancres": {
+  "mat": [
+   "ouverture",
+   "croyance",
+   "montee",
+   "geste"
+  ],
+  "post": [
+   "croyance",
+   "mecanisme",
+   "geste"
+  ],
+  "pedal": [
+   "ouverture",
+   "montee"
+  ],
+  "factory": [
+   "croyance",
+   "geste"
+  ]
+ },
+ "textes": {
+  "mat": "WINTER MAT",
+  "post": {
+   "mecanisme": "RETENTION POST",
+   "*": "POST"
+  },
+  "pedal": "GAS PEDAL"
+ },
+ "actions": {
+  "lay": "lay",
+  "brake": "brake",
+  "pull": "pull",
+  "hook": "hook",
+  "hold": "hold"
+ },
+ "vocabulaire": {
+  "floor": "ignorer: le plancher est tout le décor ; l'étiqueter n'apprend rien",
+  "lock": "ignorer: « isn't locked » : rien ne verrouille, c'est le problème montré par la cote",
+  "stay": "ignorer: « stayed clean » : un état, pas un geste",
+  "carpet": "ignorer: la moquette est sous les deux tapis, déjà visible",
+  "old one": {
+   "ancre": "factory",
+   "texte": "FACTORY MAT"
+  },
+  "old mat": {
+   "ancre": "factory",
+   "texte": "OLD MAT"
+  },
+  "one mat": {
+   "ancre": "post",
+   "texte": "HOLDS ONE MAT"
+  }
  }
 }
