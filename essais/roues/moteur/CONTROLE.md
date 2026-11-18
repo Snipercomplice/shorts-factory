@@ -31,3 +31,8 @@ Premier mot à 0,0 s ; 7 mots en 2 s ; étendue 10,8 demi-tons. Pauses longues :
 - « Turn when it's clear. » rattaché à la phrase d'envoi pour tenir R-fin (82-88 %), comme « Pull over. » dans l'air recyclé.
 - Le pitch prévoyait de rejouer le choc roues droites ; le résultat montre plutôt l'attente roues droites puis le virage une fois la voie libre (le film ne dit pas qu'un choc roues droites est sans danger).
 - Fluidité vue sur planches seulement ; lecture continue par h.
+
+## v2 · ouverture en scène (h 18/11 22:41Z « tu ne montres pas la conséquence du tout au début » ; « une vraie voiture… des phares qui approchent, un bruit d'accident, une voiture qui bouge avec des voitures qui viennent en face, puis un écran noir »)
+- Essai écarté : la collision vue de dessus de 0 à 1,8 s (un schéma, pas une scène).
+- Retenu : la jauge IF YOU'RE HIT est rouge (ONCOMING LANE) dès 0 s, tant que les roues sont braquées ; les phares foncent dans le rétro jusqu'à « down » (3,5 s) ; choc (secousse, éclair, rétro aveuglé), le pare-brise glisse vers les phares d'en face qui remplissent l'écran, voile rouge ; 0,35 s de noir et de silence ; retour au volant sur « Where you end up depends on one thing ». La cause (les roues) reste cachée jusqu'au « But ».
+- Son : coup sourd 2150 −6 + verrou 2858 + verre 1693 + klaxon 718, coupés au noir ; route et musique coupées pendant le noir. −14,4 LUFS, crête −1,3 dBTP, 0 bloquant.
