@@ -24,7 +24,7 @@ son = lambda n: lire(f"{P}/{n}.wav")
 haut = lambda x, f=300: bande(x, f, None)
 PIC, KEEP, RES, COUPE, APRES = D["pic"], t["act_keep"], D["resultat"][1], t["coupe"], D["apres_pic"]
 ST = D["textes"]["sous_titres"]; stde = lambda p, d: next((x[0] for x in ST if x[2].startswith(p)), d)
-CRASH = stde("down", 3.48) + 0.05; NOIR1 = stde("Where", 4.36); NOIR0 = NOIR1 - 0.35   # objet.js : choc, puis 0,35 s de noir (h 22:41Z)
+CRASH = stde("down", 3.48) + 0.05; NOIR0 = stde("up depends", 4.79) + 0.1; NOIR1 = NOIR0 + 0.35   # objet.js : choc ~1,4 s, second impact, 0,35 s de noir (h 22:41Z, 23:07Z)
 TAP = KEEP + 0.9                                   # fin du redressement du volant (objet.js : sm(T_KEEP − 0,05, T_KEEP + 0,9))
 
 
@@ -43,10 +43,13 @@ def main():
     # « Your hands are on it » : le verrou léger (la pédale qui part, dans le second frein)
     poser(fx, haut(son("verrou_metal"), 250), t["appui_ouverture"] - 0.025, 0.2, 0.5, -24, fi=0.0005, fo=0.1)
     # ouverture (h 22:41Z « un bruit d'accident ») : coup sourd + verre + klaxon de la file d'en face, coupés net au noir
-    poser(fx, lire(f"{S}/en_ep61_blowout/impact_blow.wav"), CRASH - 0.119, 0, None, -6, fi=0.0005, fo=0.12)
+    poser(fx, lire(f"{S}/en_ep61_blowout/impact_blow.wav"), CRASH - 0.119, 0, None, -2, fi=0.0005, fo=0.12)
     poser(fx, haut(son("verrou_metal"), 250), CRASH - 0.017, 0.2, 0.75, -4, fi=0.0005, fo=0.15)
-    poser(fx, haut(lire(f"{S}/en_ep61_blowout/shatter_shot.wav"), 400), CRASH, 0, NOIR0 - CRASH, -14, fi=0.0005, fo=0.04)
-    poser(fx, lire(f"{S}/en_ep65_dadsays/klaxon.wav"), CRASH + 0.18, 0, NOIR0 - CRASH - 0.18, -10, fi=0.005, fo=0.03)
+    poser(fx, haut(lire(f"{S}/en_ep61_blowout/shatter_shot.wav"), 400), CRASH, 0, NOIR0 - CRASH, -9, fi=0.0005, fo=0.04)
+    poser(fx, lire(f"{S}/en_ep65_dadsays/klaxon.wav"), CRASH + 0.35, 0, None, -7, fi=0.005, fo=0.05)          # klaxon d'en face, long
+    poser(fx, lire(f"{S}/en_ep65_dadsays/klaxon.wav"), CRASH + 0.95, 0, NOIR0 - CRASH - 0.95 - 0.1, -5, fi=0.005, fo=0.03)
+    poser(fx, lire(f"{S}/en_ep61_blowout/impact_blow.wav"), NOIR0 - 0.12 - 0.119, 0, None, -2, fi=0.0005, fo=0.1)   # second impact, puis noir
+    poser(fx, haut(son("verrou_metal"), 250), NOIR0 - 0.12 - 0.017, 0.2, 0.75, -3, fi=0.0005, fo=0.1)
     # net 1 : le choc, la voiture part dans la file d'en face
     poser(fx, haut(son("verrou_metal"), 250), PIC - 0.025 + 0.008, 0.2, 0.75, -1, fi=0.0005, fo=0.15)
     poser(fx, son("interrupteur_tap"), PIC - 0.001, 0, 0.3, -2, fi=0.0003, fo=0.06)
