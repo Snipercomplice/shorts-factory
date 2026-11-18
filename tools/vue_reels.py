@@ -14,7 +14,7 @@ Rythme = Reels publiés sur IG dans la journée de New York en cours (règle : 3
 
 La page est un Artifact claude.ai épinglé (lien dans editorial/en_vigueur.json → "artifact") : une tâche planifiée
 Claude relance ce script et republie la page ; Instagram n'étant relevé que par GitHub Actions, la page affiche l'heure
-du dernier relevé et passe en orange s'il a plus de 2 h.
+du dernier relevé et passe en orange s'il a plus de 26 h (page republiée une fois par jour, 8 h 44 Bruxelles).
 """
 import argparse, csv, glob, json, os, re, subprocess
 from datetime import datetime, timedelta, timezone
