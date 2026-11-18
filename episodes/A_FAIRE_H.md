@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Moteur à scripts : lire les 3 paires A/B de `scripts/moteur/test_2026-11-18/feuille.md` et dire laquelle tu gardes pour chaque sujet (vitres, givre, ceinture), sans ouvrir `cle.json` (fil « Construire le moteur à scripts »)
 - Reel 6 « lecteur de carte de la pompe » (1er sujet du moteur) : accepter ou tuer le pitch `editorial/selection/2026-11-18_lecteur_pompe.md` ; dire aussi si le moteur tourne chaque lundi (fil « Construire le moteur à sujets »)
 - Reel 5 « jusqu'ici » v3 (voiture tombée à l'eau, `videos/eau/v3/Eau_Instagram.mp4`, 24,25 s ; v1 refusée) : regarder, écouter, dire « publie » + créneau (18/11 au plus tôt) + pronostic, ou ce qui cloche (fil « Produire le Reel voiture tombée à l'eau »)
 - Ligne T4 de la recette à trancher : « résultat à 82-88 % » et « fin ≤ 1,5 s après » ne tiennent pas ensemble sur 25 s (le radiateur a gardé la fin courte : résultat à 85-91 %) ; fil « Produire le Reel 4 second radiateur »
