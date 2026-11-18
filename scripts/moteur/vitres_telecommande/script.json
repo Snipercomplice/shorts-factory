@@ -1,0 +1,173 @@
+{
+ "id": "vitres_telecommande",
+ "lang": "en",
+ "voice_style": "moteur",
+ "moteur": {
+  "modele": "gemini-3.5-flash-lite",
+  "pitch": "scripts/moteur/pitchs/vitres_telecommande.json"
+ },
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Your car is a boiling sauna right now, and you're dreading touching that wheel.",
+   "ton": {
+    "emotion": "playful, sharing a small secret",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "boiling"
+   }
+  },
+  {
+   "key": "belief",
+   "text": "I used to blast the AC with the doors shut hoping it wouldn't burn me.",
+   "ton": {
+    "emotion": "small honest confession, a self-aware smile",
+    "eveil": "moyen",
+    "pause_avant_s": 0.4,
+    "fin": "descendante",
+    "appui": "burn"
+   }
+  },
+  {
+   "key": "but",
+   "text": "But that baking steering wheel stays hot while you're sitting there.",
+   "ton": {
+    "emotion": "plain and serious, no drama",
+    "eveil": "moyen",
+    "pause_avant_s": 0.45,
+    "fin": "descendante",
+    "appui": "baking"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "There's a hidden feature on your key that lets you vent the cabin.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "key"
+   }
+  },
+  {
+   "key": "geste",
+   "text": "Just click unlock, then press and hold it down till they open.",
+   "ton": {
+    "emotion": "firm and warm, telling a friend exactly what to do",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "click"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, talking to one close friend. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nA sunny parking lot. Her car has been baking all afternoon; she's walking up to it with the key in her hand.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"Your car is a…\": playful, sharing a small secret; high energy; stress the word \"boiling\"; falling ending.\n2. \"I used to blast…\": small honest confession, a self-aware smile; medium energy; stress the word \"burn\"; falling ending. A short breath (0.4 s) before it.\n3. \"But that baking steering…\": plain and serious, no drama; medium energy; stress the word \"baking\"; falling ending. A short breath (0.5 s) before it.\n4. \"There's a hidden feature…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"key\"; falling ending. A short breath (0.3 s) before it.\n5. \"Just click unlock, then…\": firm and warm, telling a friend exactly what to do; medium energy; stress the word \"click\"; falling ending. A short breath (0.3 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added.\n#### TRANSCRIPT\n",
+ "variantes_ecartees": [
+  {
+   "lignes": [
+    "Your car is a boiling sauna right now, and you're dreading touching that wheel.",
+    "I used to just open the doors and stand outside waiting for it to cool down.",
+    "But that trapped heat doesn't go anywhere fast when you're just standing there.",
+    "You can actually use your key fob to roll the windows down before you even get close.",
+    "Just press unlock once, then press it again and hold it until the windows slide down."
+   ],
+   "echecs": [
+    "76 mots (recette : 55-72)"
+   ],
+   "avertissements": [],
+   "mots": 76,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "Your car is a boiling sauna right now, and you're dreading touching that wheel.",
+    "I used to blast the AC with the doors shut hoping it wouldn't burn my skin.",
+    "But that baking steering wheel stays hot forever while you're sitting in the heat.",
+    "There's a hidden feature on your key that lets you vent the cabin from a distance.",
+    "Just click unlock, then press and hold it down until all four windows open completely."
+   ],
+   "echecs": [
+    "75 mots (recette : 55-72)",
+    "chiffre absent du pitch : « four » (A5, exactitude)"
+   ],
+   "avertissements": [],
+   "mots": 75,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "Your car's basically an oven right now, and you're about to climb inside.",
+    "I used to suffer through the burning seats because I didn't know what else to do.",
+    "But waiting outside in the parking lot doesn't really cool down a scorching interior.",
+    "Your key fob has a shortcut built right in to dump that trapped hot air instantly.",
+    "Just hit the unlock button, then press it right back down and hold it till they drop."
+   ],
+   "echecs": [
+    "76 mots (recette : 55-72)"
+   ],
+   "avertissements": [],
+   "mots": 76,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "Your car's basically an oven right now, and you're about to climb inside.",
+    "I used to crack my windows open and hope for a breeze that never came.",
+    "But sitting on a blazing hot seat is just miserable when the car is that hot.",
+    "Your remote can actually make all the windows drop before you even touch the door handle.",
+    "Just press unlock, and within ten seconds press it again and hold it till they're down."
+   ],
+   "echecs": [
+    "76 mots (recette : 55-72)"
+   ],
+   "avertissements": [],
+   "mots": 76,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "Your car is a boiling sauna right now, and you're dreading touching that wheel.",
+    "I used to just open the doors and wait for it to cool down.",
+    "But that trapped heat doesn't leave fast when you're standing outside.",
+    "You can actually use your key fob to roll the windows down remotely.",
+    "Just press unlock once, then press it again and hold it."
+   ],
+   "echecs": [],
+   "avertissements": [],
+   "mots": 63,
+   "tour": 2
+  },
+  {
+   "lignes": [
+    "Your car's basically an oven right now, and you're about to climb inside.",
+    "I used to suffer through the burning seats because I didn't know better.",
+    "But waiting outside in the parking lot doesn't cool a scorching interior.",
+    "Your key fob has a shortcut built right in to dump that hot air.",
+    "Just hit unlock, then press it right back down and hold it."
+   ],
+   "echecs": [],
+   "avertissements": [],
+   "mots": 64,
+   "tour": 2
+  },
+  {
+   "lignes": [
+    "Your car's basically an oven right now, and you're about to climb inside.",
+    "I used to crack my windows open and hope for a breeze.",
+    "But sitting on a blazing hot seat is just miserable.",
+    "Your remote can actually make the windows drop before you touch the door.",
+    "Just press unlock, and within ten seconds press it again and hold."
+   ],
+   "echecs": [],
+   "avertissements": [],
+   "mots": 60,
+   "tour": 2
+  }
+ ]
+}
