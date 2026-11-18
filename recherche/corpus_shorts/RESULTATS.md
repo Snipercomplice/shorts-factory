@@ -28,7 +28,22 @@ Demande de h (18/11 01:44-01:45) : « on a un échantillon infini de reels qui f
 | Enjeu corps | 14 % | 10 % | 0,11 |
 | Enjeu argent, question dans le titre, fonction cachée | = | = | > 0,2 |
 
-## Scripts (281 sous-titres)
+## Scripts, corpus complet (550 sous-titres, relu le 18/11 05:10)
+Le Mac a fini : 607 Shorts lus sur 673 (66 freinés par YouTube, à relancer), 550 avec sous-titres anglais.
+| Trait | Explosent | Flops | p |
+|---|---|---|---|
+| 1re phrase = question au spectateur sur sa situation | 15 % | 9 % | 0,014 |
+| Structure « idée reçue démentie » | 9 % | 4 % | 0,044 |
+| Démonstration / comment faire | 30 % | 22 % | 0,08 |
+| La voix commence avant 0,5 s | 84 % | 82 % | 0,08 (était 0,012 sur 281 : effet affaibli) |
+| Appel à s'abonner en fin | 9 % | 15 % | 0,12 |
+| Objet, problème, objet + problème nommés tôt ; réponse tôt ; « but » ; chiffre ; « je » ; histoire ; liste | = | = | ≥ 0,2 |
+
+Volet forme (fil « Voir et entendre », 100 Shorts, 10 chaînes, `mesures/spectateur_externe.json`, PR #394) : coupes,
+musique, bruitages, débit, durée, étendue de la voix 0-2 s ne séparent rien (meilleur p 0,035 sur 18 mesures, 5 chaînes
+sur 9). Le sujet et le texte restent ce qui compte.
+
+## Scripts, premier passage (281 sous-titres)
 | Trait | Explosent | Flops | p |
 |---|---|---|---|
 | La voix commence avant 0,5 s | 87 % | 79 % | 0,012 |
@@ -44,9 +59,9 @@ Demande de h (18/11 01:44-01:45) : « on a un échantillon infini de reels qui f
 1. **Le sujet pèse plus que le script.** Les écarts de sujet sont grands et nets (p < 0,01 sur 5 traits) ; ceux du
    script sont petits (2 traits à p ≈ 0,01-0,02). Confiance 75 %. Conséquence : portes « enjeu » et « pas d'avis ni
    d'actualité » ajoutées au moteur à sujets.
-2. **Ouverture** : la voix dès la 1re image ; une vraie question au spectateur sur sa situation (« Do you notice your car
+2. **Ouverture** (corpus complet) : une vraie question au spectateur sur sa situation (« Do you notice your car
    keeps shuddering when you move off? ») marche plus souvent ; la question débat (« Should you…? ») reste interdite
-   (nos 5 débats : balayage 34 % contre 30 %). Confiance 60 %.
+   (nos 5 débats : balayage 34 % contre 30 %). La voix dès la 1re image ne garde qu'un effet faible (p 0,08). Démentir une idée reçue aide (9 % contre 4 %). Confiance 60 %.
 3. **La règle « objet + problème nommés dans les premiers mots » n'a aucun appui ici** (ni dans nos 36 Reels). Elle
    reste une porte du moteur parce que c'est la règle de h et qu'elle ne nuit pas ; elle n'explique pas la réussite.
 4. **Limites** : chaînes de démonstration filmée surtout (pas d'animation) ; codage par un petit modèle (des « 0 »
