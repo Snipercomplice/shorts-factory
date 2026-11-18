@@ -30,6 +30,7 @@ const attentes = new Map<string, string>()
 
 type Brut = {
   thread_id?: string
+  session_id?: string
   title?: string
   state?: string
   last_activity_at?: string
@@ -88,6 +89,47 @@ async function lireAttente($: EngineInterface, id: string): Promise<string> {
   return dernier?.body ? premierePhrase(dernier.body) : ''
 }
 
+// « Ce qu'il attend » tel que la session du fil le résume (post_turn_summary.needs_action).
+async function resumeSession($: EngineInterface, cse: string): Promise<string> {
+  if (!cse) return ''
+  const r = await appel($, 'mcp__claude-code-remote__get_session', {
+    session_id: cse.replace(/^cse_/, 'session_'),
+  })
+  const j = jsonDe(r) as { ccr?: { post_turn_summary?: Record<string, string> } } | undefined
+  const p = j?.ccr?.post_turn_summary ?? {}
+  return p.needs_action || p.status_detail || ''
+}
+
+// La page « Fils du projet » (artefact) lit ce document : le panneau ne s'affiche pas
+// dans les fils de projet de l'app, la page si.
+const PAGE = 'https://claude.ai/artifact/CCaKqC1GCuirasgNH5wKfu'
+let versionPage: number | undefined
+async function versLaPage($: EngineInterface, fils: Fil[], majA: string) {
+  const ecrire = (v: number | undefined) =>
+    appel($, 'ArtifactData', {
+      action: 'set',
+      url: PAGE,
+      collection: 'fils',
+      doc_id: 'etat',
+      data: { majA, fils },
+      ...(v ? { if_version: v } : {}),
+    })
+  const lireVersion = async () => {
+    const g = texteDe(await appel($, 'ArtifactData', { action: 'get', url: PAGE, collection: 'fils', doc_id: 'etat' }))
+    const m = g.match(/"version"\s*:\s*(\d+)/) ?? g.match(/version\D{0,3}(\d+)/i)
+    return m ? Number(m[1]) : undefined
+  }
+  if (versionPage === undefined) versionPage = await lireVersion()
+  let t = texteDe(await ecrire(versionPage))
+  let m = t.match(/version\D{0,3}(\d+)/i)
+  if (!/set "fils"\/"etat"|committed|written|\(version/i.test(t)) {
+    versionPage = await lireVersion()
+    t = texteDe(await ecrire(versionPage))
+    m = t.match(/version\D{0,3}(\d+)/i)
+  }
+  versionPage = m ? Number(m[1]) : undefined
+}
+
 async function rafraichir($: EngineInterface) {
   const maintenant = await $.clock.now()
   const depuis = new Date(maintenant - FENETRE_H * 3600e3).toISOString()
@@ -105,11 +147,16 @@ async function rafraichir($: EngineInterface) {
       if (b.state === 'blocked' || b.state === 'review_ready') {
         const cle = `${b.thread_id}@${derniere}`
         if (!attentes.has(cle)) {
+          let texte = ''
           try {
-            attentes.set(cle, await lireAttente($, b.thread_id!))
-          } catch {
-            attentes.set(cle, '')
+            texte = await resumeSession($, b.session_id ?? '')
+          } catch {}
+          if (!texte) {
+            try {
+              texte = await lireAttente($, b.thread_id!)
+            } catch {}
           }
+          attentes.set(cle, texte)
         }
         attend = attentes.get(cle) ?? ''
       }
@@ -127,6 +174,9 @@ async function rafraichir($: EngineInterface) {
       majA: new Date(maintenant).toISOString(),
       erreur: '',
     }))
+    await versLaPage($, fils, new Date(maintenant).toISOString()).catch(() => {
+      versionPage = undefined
+    })
   } catch (err) {
     const msg = String((err as Error)?.message ?? err)
     await update($, tableau, t => ({
