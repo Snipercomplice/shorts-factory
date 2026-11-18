@@ -51,7 +51,7 @@ script (Whisper entend « break » pour « brake »).
 
 | Paire | Sujet | Montage Claude | Montage moteur | Limite |
 |---|---|---|---|---|
-| 1 | tapis d'hiver (Reel 7) | `videos/tapis/v1/Tapis_Instagram.mp4` (publié) | `videos/tapis/moteur/Tapis_moteur_Instagram.mp4` | h a déjà vu la version publiée : la paire 1 est la moins aveugle |
+| 1 | tapis d'hiver (Reel 7) | `videos/tapis/v1/Tapis_Instagram.mp4` (publié) | `videos/tapis/moteur/Tapis_moteur_Instagram.mp4` | h a déjà vu la version publiée : la paire 1 est la moins aveugle. **Verdict h (18/11 17:05) : B = montage Claude (publié). Paire perdue par le moteur.** |
 | 2 | Reel du fil « Produire le prochain Reel avec les moteurs » | son montage | version moteur tirée de son script, sa voix, son dessin | à faire quand ce film est exporté |
 | 3 | un Reel jamais publié (lecteur de carte ou voiture dans l'eau, gelés) | film existant | version moteur | à faire |
 
