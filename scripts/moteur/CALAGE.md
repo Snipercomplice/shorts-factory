@@ -45,6 +45,12 @@ dans nos chiffres, et sur quoi le moteur doit-il appuyer : le texte de la 1re ph
 4. D'où le moteur : portes de texte = règles de h codées (pas de pari sur une tournure) ; consigne de voix par phrase
    avec, pour l'ouverture, attaque dès la 1re syllabe et mélodie large ; cible de prise `plage_2s_st_min = 10`.
 
+## Contre-mesure Praat (fil « Voir et entendre », 18/11 01:58, `tools/spectateur.py`, 26 Reels voiture)
+Étendue p10-p90 0-2 s sur voix.mp3 : rho −0,29 (p 0,14) ; sur l'export mixé : −0,14 (p 0,48) ; ≥ 10 demi-tons : médiane
+29,0 % (8 Reels) contre 32,4 % (18). Syllabes 0-2 s : −0,14 à −0,16 (p ≈ 0,45). **Même sens pour l'étendue, plus faible et
+non significatif ; les syllabes ne tiennent pas.** Confiance dans le point 3 ramenée à ≈ 40 % : `cibles_voix` reste un
+repère pour choisir entre deux prises (`spectateur.py prises`), jamais une porte.
+
 ## Débit de Kore (pour le test des 2 s)
 14 prises alignées (`mots_bruts.json`) : 4,6 syllabes/s en parole (4,0 à 5,8), ~0,3 s par virgule, ~0,7 s par point,
 1er mot à 0,0 s. Dans 2 s, Kore dit 8 à 10 syllabes, soit 6 à 8 mots courts.
