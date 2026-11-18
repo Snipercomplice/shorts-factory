@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Reel « volant bloqué v2 » (en_ep76_wheellock2), format « transformation en direct » (recette narrative du 17/11, § 5 ;
+<!-- Reel « volant bloqué v2 » (en_ep78_wheellock2), format « transformation en direct » (recette narrative du 17/11, § 5 ;
      pitch accepté par h le 18/11 : editorial/selection/2026-11-17_volant_v2.md). Hors test d'ouverture É/N.
      Un seul objet : la colonne de direction. Une seule jauge : la charge sur le pêne (barre à crans, sans unité).
      Nuit, gants de mécanicien, l'objet éclaire la scène (R5). Pas de raton ni de papa.
@@ -50,7 +50,7 @@ T.bump = [0.06, 0.42, R.turn + 0.05];                     // la clé bute trois 
 T.toWheel = R.wheel - 0.35; T.pull = [R.wheel + 0.1, R.budge + 0.05];     // la main passe au volant, tire deux fois
 T.back = R.car - 0.1; T.teaser = R.steal - 0.15;           // recul ; lueur rouge au cœur du moyeu sur « stealing »
 T.dive = [R.hookEnd - 0.05, R.pinA + 0.55];               // plongée dans le moyeu, sans coupe
-T.rewind = R.pinA; T.keyOut = [R.pulled + 0.05, R.out + 0.05]; T.drop = R.out + 0.12;   // la clé sort, le pêne claque
+T.rewind = R.pinA; T.keyOut = [R.pulled + 0.05, R.out + 0.05]; T.drop = Math.max(R.out + 0.12, (R.pinEnd || 0) + 0.1);   // la clé sort, le pêne claque (dans le silence après « out », 18/11)
 T.turnW = [R.shifted - 0.05, R.hair + 0.15];              // le volant tourne de 7°, le cran appuie
 T.jam = R.jammed - 0.05;
 T.tries = [R.cant, R.back];                              // la clé tente : le barillet tire, le pêne ne bouge pas
