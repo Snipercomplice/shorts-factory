@@ -44,7 +44,9 @@
    "risques": "« skimmer » est connu en principe : l'angle doit être le geste (tirer) et ce qu'on voit dedans. La demande la plus partagée du lot est le canular de la vis (112 ‰, Snopes : aucun cas vérifié) : une ouverture « la vis, c'est faux ; ça, c'est vrai » capte cette demande sans mentir. Débit/crédit : vérifier le chiffre de protection (Reg E / Reg Z) avant de le dire. Pitché le 18/11 pour le Reel 6 : editorial/selection/2026-11-18_lecteur_pompe.md. Re-noté 18/11 : NS 1 (« bah oui » au sens strict) ; choisi par h le 18/11 malgré tout, la v3 « this reader is fake, you'd never know » porte la surprise.",
    "deja_fait": "",
    "canular": false,
-   "inversion": ""
+   "inversion": "",
+   "universel": false,
+   "universel_pourquoi": "payer à la pompe par carte est surtout américain ; ailleurs pompiste ou caisse"
   },
   {
    "id": "fobwindows",
@@ -90,7 +92,9 @@
    "risques": "dépend de la marque et du réglage (désactivable) : dire « sur beaucoup de voitures » et montrer le geste exact Honda. Saison : plus utile l'été. Même famille que la clé morte (13 ‰, notre record de partage) : fonction cachée d'un objet qu'on a en main.",
    "deja_fait": "",
    "canular": false,
-   "inversion": ""
+   "inversion": "",
+   "universel": false,
+   "universel_pourquoi": "fonction propre à certaines marques (Honda…)"
   },
   {
    "id": "flash",
@@ -128,7 +132,9 @@
    "risques": "règle britannique : si notre public est surtout américain, trouver la règle d'un manuel d'État (ou dire « au Royaume-Uni »). Ne pas dire « amende » sans la source : la vidéo source parle d'amende « possible ».",
    "deja_fait": "",
    "canular": false,
-   "inversion": "on fait un appel de phares pour dire « passe » → le code dit de ne flasher que pour signaler sa présence, et de ne jamais prendre un appel pour une invitation"
+   "inversion": "on fait un appel de phares pour dire « passe » → le code dit de ne flasher que pour signaler sa présence, et de ne jamais prendre un appel pour une invitation",
+   "universel": false,
+   "universel_pourquoi": "le sens d'un appel de phares change selon le pays"
   },
   {
    "id": "deicer",
@@ -182,7 +188,9 @@
    "risques": "voisin de l'eau chaude (ep49, 0,2 ‰ de partages) : ne publier que si l'ouverture est le geste nouveau, pas l'interdit. Un spray de commerce fait la même chose : le gain est « tu l'as déjà sous l'évier ».",
    "deja_fait": "",
    "canular": false,
-   "inversion": ""
+   "inversion": "",
+   "universel": true,
+   "universel_pourquoi": "givre et alcool : même chimie partout où il gèle (condition froid)"
   },
   {
    "id": "start",
@@ -226,7 +234,9 @@
    "risques": "déjà pitché le 17/11 (pitchs/2026-11-17_bouton_start.md), jamais produit. Partage ailleurs moyen (1,9 ‰) : beaucoup de vues, peu d'envois.",
    "deja_fait": "pitch refusé par h le 17/11 (doublon d'un refusé, editorial/test_ouverture.md)",
    "canular": false,
-   "inversion": "on appuie sur START pour couper → une pression ne fait rien en roulant, il faut tenir 2 s"
+   "inversion": "on appuie sur START pour couper → une pression ne fait rien en roulant, il faut tenir 2 s",
+   "universel": true,
+   "universel_pourquoi": "bouton START présent sur les voitures du monde entier"
   },
   {
    "id": "beltheight",
@@ -256,7 +266,9 @@
    "risques": "aucune vidéo ≥ 100 k trouvée : demande non prouvée. Beaucoup de voitures récentes n'ont plus ce réglage à l'avant : vérifier la part avant pitch.",
    "deja_fait": "",
    "canular": false,
-   "inversion": ""
+   "inversion": "",
+   "universel": true,
+   "universel_pourquoi": "ceinture et réglage de hauteur partout"
   },
   {
    "id": "handbrake",
@@ -308,7 +320,9 @@
    "risques": "CAS D'ÉCOLE : 56 M de vues cumulées mais 0,5 ‰ de partages. Regardé, pas envoyé. Levier rare aux États-Unis.",
    "deja_fait": "",
    "canular": false,
-   "inversion": "on tire le levier sans toucher au bouton → tenir le bouton en tirant (thèse à vérifier : des vidéos disent l'inverse)"
+   "inversion": "on tire le levier sans toucher au bouton → tenir le bouton en tirant (thèse à vérifier : des vidéos disent l'inverse)",
+   "universel": true,
+   "universel_pourquoi": "frein à main partout"
   },
   {
    "id": "costco",
@@ -338,7 +352,9 @@
    "risques": "31 ‰ de partages (très haut), mais Costco seulement et ce n'est pas un geste de voiture.",
    "deja_fait": "",
    "canular": false,
-   "inversion": ""
+   "inversion": "",
+   "universel": false,
+   "universel_pourquoi": "enseigne américaine"
   },
   {
    "id": "redlightphone",
@@ -376,7 +392,9 @@
    "risques": "la règle change d'un État à l'autre : exactitude difficile.",
    "deja_fait": "",
    "canular": false,
-   "inversion": ""
+   "inversion": "",
+   "universel": false,
+   "universel_pourquoi": "la règle dépend de la loi de chaque pays"
   },
   {
    "id": "dooring",
@@ -406,7 +424,9 @@
    "risques": "partages faibles ailleurs (1,3 ‰).",
    "deja_fait": "",
    "canular": false,
-   "inversion": ""
+   "inversion": "",
+   "universel": true,
+   "universel_pourquoi": "portière et cycliste partout"
   },
   {
    "id": "hazardrain",
@@ -444,7 +464,9 @@
    "risques": "déjà classé « attend scène » au CATALOGUE (hazards).",
    "deja_fait": "",
    "canular": false,
-   "inversion": "on allume les warnings sous l'averse pour être vu → interdit en roulant (UK) et ça masque les clignotants"
+   "inversion": "on allume les warnings sous l'averse pour être vu → interdit en roulant (UK) et ça masque les clignotants",
+   "universel": false,
+   "universel_pourquoi": "permis dans certains pays, interdit dans d'autres"
   },
   {
    "id": "smoothstop",
@@ -490,7 +512,9 @@
    "risques": "partages faibles ailleurs (0,7 ‰).",
    "deja_fait": "",
    "canular": false,
-   "inversion": "on garde la pédale enfoncée jusqu'à l'arrêt → on la relâche un peu dans le dernier mètre"
+   "inversion": "on garde la pédale enfoncée jusqu'à l'arrêt → on la relâche un peu dans le dernier mètre",
+   "universel": true,
+   "universel_pourquoi": "freinage : même physique partout"
   },
   {
    "id": "tiresidewall",
@@ -519,7 +543,9 @@
    ],
    "risques": "CAS DE CALAGE : 7,7 ‰ ailleurs, 0 partage chez nous (format raton laveur du 13/11). Le sujet ne suffit pas.",
    "deja_fait": "en_ep36_tirepressure, 0 partage",
-   "canular": false
+   "canular": false,
+   "universel": true,
+   "universel_pourquoi": "pneus et étiquette de portière partout"
   },
   {
    "id": "wipersup",
@@ -556,7 +582,9 @@
    ],
    "risques": "",
    "deja_fait": "en_ep54_frozenwipers, 0,3 ‰",
-   "canular": false
+   "canular": false,
+   "universel": true,
+   "universel_pourquoi": "essuie-glaces et gel partout où il gèle (condition froid)"
   },
   {
    "id": "headrestwindow",
@@ -585,7 +613,9 @@
    ],
    "risques": "CAS DE CALAGE : 20 M de vues, 0,18 ‰ de partages ailleurs ; chez nous 0,7 ‰ et « pas ouf » de h. Le moteur l'aurait écarté.",
    "deja_fait": "en_ep60_headrest, 0,7 ‰",
-   "canular": false
+   "canular": false,
+   "universel": true,
+   "universel_pourquoi": "vitres feuilletées et appuie-tête partout"
   },
   {
    "id": "pumpscrew",
@@ -614,7 +644,9 @@
    ],
    "risques": "112 ‰ de partages : la plus forte preuve de partage du lot, sur un FAUX. Le partage ne prouve pas la vérité ; la porte d'exactitude reste bloquante.",
    "deja_fait": "",
-   "canular": true
+   "canular": true,
+   "universel": true,
+   "universel_pourquoi": "canular de toute façon"
   }
  ]
 }
