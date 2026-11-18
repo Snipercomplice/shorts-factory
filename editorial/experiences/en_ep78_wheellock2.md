@@ -22,7 +22,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 
 ## Publication
 - Créneau : 18/11 23:16Z, tout de suite sur demande de h (23:08Z) ; 4e Reel du 18/11 (journée de New York), 1 h 38 après l'air recyclé (Reel 1 du gabarit) : les deux Reels peuvent se gêner dans la distribution, à garder en tête aux bilans.
-- Instagram + Facebook par la tournée ; YouTube bloqué (quota jusqu'au 28/11).
+- Publié par la tournée GitHub : Facebook 18/11 23:09Z (2324947738262401), Instagram 23:11Z (18102724301412599) ; YouTube bloqué (quota jusqu'au 28/11). H+3 = 19/11 02:11Z, H+24 = 19/11 23:11Z.
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
