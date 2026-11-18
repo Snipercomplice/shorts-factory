@@ -1,4 +1,8 @@
-# Contrôle · Reel « le rétroviseur qui montre sa propre voiture » (en_ep75_mirrorout), v1, 18/11/2026
+# Contrôle · Reel « le rétroviseur qui montre sa propre voiture » (en_ep75_mirrorout), v1 puis v2, 18/11/2026
+
+**v2 (idée de h, 18/11 17:03 : « si au début on montrait la voiture dans l'angle mort avec le klaxon… quand elle dit a car is right beside you »)** : export /mnt/project-files/videos/retros/v2/Retros_Instagram.mp4. Le miroir reste vide pendant « Your mirror's empty, » ; à 1,22 s, klaxon (attaque 30 ms, réelle à +28 ms de l'image ; le détecteur d'ecoute_mix accroche la fin de « empty » et annonce −100 ms) + secousse + éclat, et la voisine surgit à côté du miroir, phare allumé, derrière le boîtier, hors de la glace (« NOT IN YOUR MIRROR ») ; jauge à 0 % dès cet instant (avant : dès 0 s ; écart T2 de 1,2 s pour garder la surprise). Spectateur 0-2 s : klaxon reconnu (« Vehicle horn, car horn »), mouvement 0-3 s 5,9 contre 1,2 en v1. Pic 13,95 s inchangé (×10,2 / ×85). Écoute : −13,9 LUFS, 0 bloquant, 8 à revoir (dont fond à −11,8 dB sous la voix : le klaxon couvre « but a car », voulu).
+
+## v1
 
 Export : /mnt/project-files/videos/retros/v1/Retros_Instagram.mp4 (24,3 s, 30 i/s ; TikTok à côté). Pitch accepté par h
 le 18/11 à 15:34Z. Montré à h avant publication ; c'est lui qui juge l'oreille et l'œil.

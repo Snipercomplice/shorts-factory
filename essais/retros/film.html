@@ -7,8 +7,9 @@
      du rétro intérieur au rétro extérieur sans trou.
      Un objet : le rétroviseur conducteur, de nuit, éclairé par les phares. Jauge (T2) : « IN YOUR MIRRORS » = part de la voiture
      voisine visible dans un rétro, sur une vue de dessus en incrustation, jusqu'au résultat.
-       A  0-4,2     gros plan du rétro (réglage « on voit sa portière ») : bande de portière, voie d'à côté vide ; à 1,8 s les
-                    phares d'une voiture qu'aucun miroir ne montre éclairent le boîtier ; jauge 0 %
+       A  0-4,2     gros plan du rétro (réglage « on voit sa portière ») : bande de portière, voie d'à côté vide ; à 1,22 s
+                    (« …empty, | but a car ») klaxon : la voiture surgit à côté du miroir, phare allumé, hors de la glace (idée de
+                    h, 18/11 17:03) ; jauge 0 % dès cet instant
        B  4,2-9,15  la croyance jouée : la main gantée règle le miroir vers l'intérieur, la portière grossit (« YOUR OWN CAR »)
        C  9,15-14,4 coupe vue de dessus : cônes des deux rétros, la portière mange le cône ; la voiture remonte du rétro intérieur
                     dans le trou (0 %) ; creux : clignotant, la voiture dérive ; PIC 13,95 (klaxon, phares plein cadre, secousse)
@@ -26,7 +27,7 @@ const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u
 const RED = '#E8343A', LINE = 'rgba(220,230,242,0.85)', ICE = '#DCE6F2', HEAD = '#FFF6E6';
 // ------------------------------------------------------------------ temps (voix/mots.json, décalage 0)
 const T = {};
-T.glare = 1.8; T.B = 4.2; T.adjIn = [4.9, 5.9]; T.own = 6.2; T.lose = 8.05;
+T.glare = 1.22; T.reveal = 1.22; T.B = 4.2; T.adjIn = [4.9, 5.9]; T.own = 6.2; T.lose = 8.05;
 T.C = 9.15; T.cones = 9.45; T.door = 9.75; T.eats = 10.5; T.slide = [11.9, 13.0]; T.blinks = [12.95, 13.35, 13.75]; T.drift = 13.45; T.pic = 13.95;
 T.D = 14.4; T.head = 14.85; T.adjOut = [16.0, 18.9]; T.gone = 18.6;
 T.E = 19.9; T.enter = [20.75, 21.9]; T.full = 21.9; T.carton = 22.4; T.end = 24.3;
@@ -125,6 +126,7 @@ function mirror(t, o = {}) {
   // nuit hors du miroir : vitre latérale, montant, route floue
   g.fillStyle = lin(0, 0, 0, 1920, [[0, '#04060A'], [0.5, '#070A0F'], [1, '#030406']]); g.fillRect(-400, -400, 1880, 2720);
   for (let i = 0; i < 4; i++) { const k = ((t * 0.35 + i / 4) % 1); glow(1200 - k * 1700, 520 + 260 * Math.sin(i * 2.1), 160, 'rgba(255,190,120,0.7)', 0.18 * (1 - Math.abs(k - 0.5) * 2)); }
+  if (o.behind) o.behind();                              // ce qui est derrière le rétro (la voisine), caché par le boîtier
   // bras du rétro, vers la portière (droite)
   g.fillStyle = '#0C0F14'; g.beginPath(); g.moveTo(M.cx + M.w / 2 - 20, M.cy - 40); g.lineTo(1180, M.cy - 140); g.lineTo(1180, M.cy + 170); g.lineTo(M.cx + M.w / 2 - 20, M.cy + 120); g.closePath(); g.fill();
   // boîtier
@@ -215,11 +217,27 @@ function gloveSide(x, y, rot, s = 1, a = 1) {            // main gantée, paume 
   g.restore(); }
 
 // ------------------------------------------------------------------ plans
+function neighbor(t, k) {                                 // la voiture d'à côté, hors du miroir : avant gauche, phare allumé
+  if (k < 0.01) return; const dx = lerp(-460, 0, k) + 6 * Math.sin(t * 2.3);
+  g.save(); g.translate(dx, 0);
+  glow(330, 1235, 520, 'rgba(255,244,225,1)', 0.85 * k);
+  g.fillStyle = '#07090C'; g.beginPath(); g.moveTo(-200, 1105); g.lineTo(300, 1130); g.quadraticCurveTo(400, 1150, 420, 1250); g.lineTo(400, 1355); g.lineTo(-200, 1385); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(120,140,170,0.22)'; g.beginPath(); g.moveTo(-200, 1035); g.lineTo(200, 1052); g.lineTo(300, 1128); g.lineTo(-200, 1104); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(210,222,238,0.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-200, 1106); g.lineTo(300, 1131); g.quadraticCurveTo(398, 1152, 418, 1250); g.stroke();
+  g.fillStyle = HEAD; g.beginPath(); g.ellipse(335, 1235, 62, 22, -0.12, 0, TAU); g.fill();
+  g.fillStyle = '#030405'; g.beginPath(); g.arc(150, 1400, 120, Math.PI, TAU); g.fill();                 // passage de roue
+  g.fillStyle = '#111419'; g.beginPath(); g.arc(150, 1412, 98, Math.PI, TAU); g.fill();
+  g.strokeStyle = 'rgba(200,210,225,0.25)'; g.lineWidth = 4; g.beginPath(); g.arc(150, 1412, 60, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+  g.restore(); }
 function shotA(t) {
-  const spill = (0.55 * ss(0.0, 0.5, t) + 0.45 * ss(T.glare - 0.25, T.glare + 0.35, t)) * (0.85 + 0.15 * Math.sin(t * 5));
-  mirror(t, { a: 0, spill, z: lerp(1.04, 1, sm(0, 3.5, t)) });
-  tag('LANE BESIDE YOU', 300, 1060, 400, 1250, ss(2.3, 2.7, t) * (1 - ss(3.9, 4.2, t)));
-  gauge(t, ss(0.05, 0.4, t), { vis: 0, off: 4.2, a: 0 });
+  const k = sm(T.reveal - 0.04, T.reveal + 0.22, t), hit = Math.exp(-Math.max(0, t - T.reveal) * 5) * (t >= T.reveal ? 1 : 0);
+  const spill = k * (0.85 + 0.15 * Math.sin(t * 5));
+  g.save(); if (hit > 0.02) g.translate(Math.sin(t * 91) * hit * 16, Math.cos(t * 77) * hit * 10);
+  mirror(t, { a: 0, spill, z: lerp(1.04, 1, sm(0, 3.5, t)), behind: () => neighbor(t, k) });
+  g.restore();
+  if (hit > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(120, 1150, 0, 1300, [[0, `rgba(255,248,235,${0.9 * hit})`], [1, 'rgba(255,220,190,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  tag('NOT IN YOUR MIRROR', 330, 1235, 560, 1290, ss(2.3, 2.6, t) * (1 - ss(3.9, 4.2, t)));
+  gauge(t, ss(T.reveal, T.reveal + 0.3, t), { vis: 0, off: 4.2, a: 0 });
   vignette(); grain(Math.floor(t * 12));
 }
 function shotB(t) {
@@ -319,7 +337,7 @@ function subCap(str, t, a, b) {
   g.restore(); }
 
 // ------------------------------------------------------------------ événements pour le son (son.py)
-const EV = [['glare', T.glare], ['B', T.B], ['adjIn', T.adjIn[0]], ['own', T.own], ['C', T.C], ['cones', T.cones], ['slide', T.slide[0]],
+const EV = [['reveal', T.reveal], ['B', T.B], ['adjIn', T.adjIn[0]], ['own', T.own], ['C', T.C], ['cones', T.cones], ['slide', T.slide[0]],
   ['b1', T.blinks[0]], ['b2', T.blinks[1]], ['b3', T.blinks[2]], ['pic', T.pic], ['D', T.D], ['adjOut', T.adjOut[0]], ['gone', T.gone],
   ['E', T.E], ['enter', T.enter[0]], ['full', T.full], ['carton', T.carton]];
 window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });

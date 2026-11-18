@@ -1,5 +1,5 @@
 {
- "fichier": "/mnt/project-files/videos/retros/v1/Retros_Instagram.mp4",
+ "fichier": "/mnt/project-files/videos/retros/v2/Retros_Instagram.mp4",
  "duree_s": 24.3,
  "mediane_voix_hz": 192,
  "ouverture": {
@@ -13,15 +13,26 @@
   "phrase_1": "Your mirror's empty, but a car is right beside you.",
   "phrase_1_fin": "descendante",
   "son_avant_voix": false,
-  "sons_0_2s": [],
-  "coupes_0_3s": 0,
-  "mouvement_0_3s": 1.2,
+  "sons_0_2s": [
+   [
+    "Thunder",
+    0.23
+   ],
+   [
+    "Vehicle horn, car horn, honking",
+    0.34
+   ],
+   [
+    "Vehicle",
+    0.14
+   ]
+  ],
+  "coupes_0_3s": 1,
+  "mouvement_0_3s": 5.9,
   "mouvement_film": 0.9,
-  "luminance_0s": 14.9,
-  "luminance_film": 19.0,
+  "luminance_0s": 15.0,
+  "luminance_film": 18.8,
   "texte_ecran_0s": [
-   "INYOURMIRRORS",
-   "0%",
    "Your mirror's empty."
   ],
   "lisibilite": {
@@ -32,16 +43,16 @@
     "centre_dx": 0.13
    },
    "1s": {
-    "aire_objet_pct": 17.0,
-    "contraste": 43.0,
+    "aire_objet_pct": 9.4,
+    "contraste": 43.5,
     "elements": 2,
-    "centre_dx": -0.06
+    "centre_dx": 0.13
    },
    "2s": {
-    "aire_objet_pct": 19.1,
-    "contraste": 50.6,
+    "aire_objet_pct": 25.0,
+    "contraste": 54.8,
     "elements": 2,
-    "centre_dx": -0.1
+    "centre_dx": -0.11
    }
   }
  },
@@ -589,26 +600,11 @@
   }
  ],
  "coupes_s": [
+  1.2,
   13.9,
   14.4
  ],
  "texte_ecran": [
-  {
-   "texte": "INYOURMIRRORS",
-   "haut_pct": 1.4,
-   "bas_interface": false,
-   "y_pct": 11,
-   "t0": 0.0,
-   "t1": 9.0
-  },
-  {
-   "texte": "0%",
-   "haut_pct": 6.1,
-   "bas_interface": false,
-   "y_pct": 17,
-   "t0": 0.0,
-   "t1": 3.5
-  },
   {
    "texte": "Your mirror's empty.",
    "haut_pct": 5.0,
@@ -618,8 +614,24 @@
    "t1": 1.5
   },
   {
+   "texte": "INYOURMIRRORS",
+   "haut_pct": 1.4,
+   "bas_interface": false,
+   "y_pct": 11,
+   "t0": 1.5,
+   "t1": 9.0
+  },
+  {
+   "texte": "0 %",
+   "haut_pct": 6.4,
+   "bas_interface": false,
+   "y_pct": 17,
+   "t0": 1.5,
+   "t1": 9.0
+  },
+  {
    "texte": "but a car",
-   "haut_pct": 3.5,
+   "haut_pct": 4.1,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 1.5,
@@ -627,27 +639,19 @@
   },
   {
    "texte": "is right beside you.",
-   "haut_pct": 4.5,
+   "haut_pct": 4.3,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 2.0,
    "t1": 4.0
   },
   {
-   "texte": "LANEBESIDEYOU",
-   "haut_pct": 1.4,
+   "texte": "NOTINYOURMIRROR",
+   "haut_pct": 1.2,
    "bas_interface": false,
-   "y_pct": 65,
+   "y_pct": 67,
    "t0": 2.5,
    "t1": 4.0
-  },
-  {
-   "texte": "0 %",
-   "haut_pct": 6.4,
-   "bas_interface": false,
-   "y_pct": 17,
-   "t0": 4.0,
-   "t1": 9.0
   },
   {
    "texte": "I set my mirrors",
@@ -666,28 +670,28 @@
    "t1": 6.0
   },
   {
-   "texte": "my own car,",
-   "haut_pct": 3.8,
+   "texte": "my",
+   "haut_pct": 3.3,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 6.0,
    "t1": 6.5
   },
   {
+   "texte": "own car",
+   "haut_pct": 3.4,
+   "bas_interface": false,
+   "y_pct": 75,
+   "t0": 6.0,
+   "t1": 7.0
+  },
+  {
    "texte": "YOUROWNCAR",
-   "haut_pct": 1.8,
+   "haut_pct": 1.7,
    "bas_interface": false,
    "y_pct": 27,
    "t0": 6.5,
    "t1": 9.0
-  },
-  {
-   "texte": "own car,",
-   "haut_pct": 3.4,
-   "bas_interface": false,
-   "y_pct": 75,
-   "t0": 6.5,
-   "t1": 7.0
   },
   {
    "texte": "as if I'd lose it.",
@@ -699,7 +703,7 @@
   },
   {
    "texte": "INYOURMIRRORS",
-   "haut_pct": 1.6,
+   "haut_pct": 1.5,
    "bas_interface": false,
    "y_pct": 6,
    "t0": 9.5,
@@ -715,7 +719,7 @@
   },
   {
    "texte": "But that strip of door",
-   "haut_pct": 3.8,
+   "haut_pct": 3.5,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 9.5,
@@ -778,7 +782,7 @@
    "t1": 12.5
   },
   {
-   "texte": "47 %",
+   "texte": "47%",
    "haut_pct": 5.0,
    "bas_interface": false,
    "y_pct": 10,
@@ -799,7 +803,7 @@
    "bas_interface": false,
    "y_pct": 10,
    "t0": 13.0,
-   "t1": 16.0
+   "t1": 13.5
   },
   {
    "texte": "fits in the gap.",
@@ -808,6 +812,14 @@
    "y_pct": 75,
    "t0": 13.0,
    "t1": 14.0
+  },
+  {
+   "texte": "0%",
+   "haut_pct": 5.0,
+   "bas_interface": false,
+   "y_pct": 10,
+   "t0": 14.0,
+   "t1": 16.0
   },
   {
    "texte": "Rest your head",
@@ -947,47 +959,61 @@
   }
  ],
  "niveau_db_par_s": [
-  -11.9,
-  -14.8,
-  -15.1,
-  -16.9,
+  -12.3,
+  -14.0,
+  -15.2,
+  -17.0,
   -14.3,
   -15.2,
   -19.1,
-  -13.5,
-  -14.2,
-  -14.0,
-  -12.2,
-  -15.3,
-  -12.6,
-  -16.0,
+  -13.4,
+  -14.1,
+  -13.9,
+  -12.1,
+  -15.2,
   -12.5,
+  -15.9,
+  -12.3,
   -13.9,
   -13.4,
-  -15.7,
+  -15.6,
   -13.7,
-  -22.4,
-  -14.4,
-  -13.2,
+  -22.3,
+  -14.3,
+  -13.1,
   -14.7,
   -14.5,
-  -39.4
+  -39.3
  ],
  "sons_par_s": [
   {
-   "musique": 0.17,
-   "sons": []
+   "musique": 0.03,
+   "sons": [
+    [
+     "Thunder",
+     0.23
+    ]
+   ]
   },
   {
-   "musique": 0.11,
-   "sons": []
+   "musique": 0.4,
+   "sons": [
+    [
+     "Vehicle horn, car horn, honking",
+     0.34
+    ],
+    [
+     "Vehicle",
+     0.14
+    ]
+   ]
   },
   {
-   "musique": 0.42,
+   "musique": 0.36,
    "sons": [
     [
      "Quack",
-     0.49
+     0.43
     ],
     [
      "Duck",
@@ -996,11 +1022,11 @@
    ]
   },
   {
-   "musique": 0.11,
+   "musique": 0.1,
    "sons": []
   },
   {
-   "musique": 0.11,
+   "musique": 0.1,
    "sons": []
   },
   {
@@ -1008,11 +1034,11 @@
    "sons": []
   },
   {
-   "musique": 0.03,
+   "musique": 0.02,
    "sons": []
   },
   {
-   "musique": 0.22,
+   "musique": 0.28,
    "sons": []
   },
   {
@@ -1020,11 +1046,11 @@
    "sons": []
   },
   {
-   "musique": 0.24,
+   "musique": 0.25,
    "sons": []
   },
   {
-   "musique": 0.06,
+   "musique": 0.05,
    "sons": []
   },
   {
@@ -1036,40 +1062,36 @@
    "sons": []
   },
   {
-   "musique": 0.14,
+   "musique": 0.12,
    "sons": []
   },
   {
-   "musique": 0.39,
+   "musique": 0.33,
    "sons": [
     [
      "Vehicle horn, car horn, honking",
-     0.19
+     0.2
     ],
     [
      "Vehicle",
-     0.18
+     0.19
+    ],
+    [
+     "Car",
+     0.13
     ]
    ]
   },
   {
-   "musique": 0.26,
+   "musique": 0.27,
+   "sons": []
+  },
+  {
+   "musique": 0.27,
    "sons": []
   },
   {
    "musique": 0.26,
-   "sons": []
-  },
-  {
-   "musique": 0.23,
-   "sons": []
-  },
-  {
-   "musique": 0.39,
-   "sons": []
-  },
-  {
-   "musique": 0.28,
    "sons": []
   },
   {
@@ -1077,15 +1099,23 @@
    "sons": []
   },
   {
-   "musique": 0.21,
+   "musique": 0.26,
    "sons": []
   },
   {
-   "musique": 0.38,
+   "musique": 0.37,
    "sons": []
   },
   {
-   "musique": 0.31,
+   "musique": 0.24,
+   "sons": []
+  },
+  {
+   "musique": 0.45,
+   "sons": []
+  },
+  {
+   "musique": 0.3,
    "sons": []
   },
   {
@@ -1100,11 +1130,11 @@
  ],
  "image_par_s": {
   "luminance": [
-   18.7,
-   19.8,
-   21.9,
-   21.9,
-   20.0,
+   15.1,
+   41.8,
+   26.5,
+   26.2,
+   20.9,
    19.2,
    18.8,
    19.2,
@@ -1127,19 +1157,19 @@
    20.7
   ],
   "saturation": [
-   8.6,
+   8.4,
+   6.3,
    8.0,
-   8.6,
-   8.6,
-   7.5,
-   7.5,
+   8.2,
+   7.4,
+   7.4,
    8.1,
-   7.9,
+   7.8,
    8.0,
    5.8,
    6.5,
    6.1,
-   7.2,
+   7.1,
    12.0,
    16.5,
    8.2,
@@ -1154,11 +1184,11 @@
    5.6
   ],
   "mouvement": [
-   1.2,
-   1.2,
-   1.1,
+   0.7,
+   15.0,
+   1.5,
    1.0,
-   2.0,
+   2.5,
    1.0,
    0.8,
    0.6,
@@ -1183,15 +1213,15 @@
  },
  "debit_syll_s": 4.1,
  "montage": {
-  "coupes": 2,
-  "coupes_par_10s": 0.8,
-  "plan_median_s": 9.9,
-  "plan_max_s": 13.9
+  "coupes": 3,
+  "coupes_par_10s": 1.2,
+  "plan_median_s": 5.5,
+  "plan_max_s": 12.7
  },
  "bande_son": {
-  "part_musique": 0.6,
-  "sons_hors_parole_par_10s": 1.2,
-  "plage_niveau_db": 5.7
+  "part_musique": 0.64,
+  "sons_hors_parole_par_10s": 2.1,
+  "plage_niveau_db": 5.9
  },
  "contre_script": [
   {

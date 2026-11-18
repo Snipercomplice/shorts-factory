@@ -3,7 +3,8 @@
 Règle son de h (17/11 12:16) : une AMBIANCE de fond qui sublime + des sons NETS sur 2-3 moments clés.
   - ambiance : roulement d'autoroute de nuit (son/en_ep61_blowout/road_traffic.wav, passe-bas) + « Vastness » (Mixkit 292)
     ≈ −20 dB sous la voix ; le creux (clignotant) baisse ambiance et musique ;
-  - net 1 (0 s) : une voiture qui roule tout près, à côté, son souffle monte (son/en_ep61_blowout/engine_slow_whoosh.wav) ;
+  - net 1 (1,22 s, idée de h) : klaxon (son/en_ep65_dadsays/klaxon.wav) quand la voiture surgit à côté du miroir, sur un
+    roulement discret dès 0 s (son/en_ep61_blowout/engine_slow_whoosh.wav) ;
   - net 2 (PIC, 13,95 s) : le klaxon de la voiture cachée (son/neige_toit/klaxon_double.wav) + souffle d'impact ;
   - net 3 (résultat) : elle passe, nette, dans le miroir (son/en_ep61_blowout/fast_whoosh.wav) ;
   - clignotant du creux : son/en_ep62_radiatorcap/clock_tick.wav, discret.
@@ -30,7 +31,11 @@ def main():
                   (e("E"), R0 - 2), (DUR - 0.4, R0 - 4), (DUR, -60)], T)
     amb += road * g_r[:, None] * ss(0, 0.02, T)[:, None]
     # net 1 : la voiture d'à côté, dès 0 s
-    poser(fx, bande(lire(f"{S}/en_ep61_blowout/engine_slow_whoosh.wav"), 60, 6000), 0.0, 1.4, 4.8, -12, fi=0.004, fo=1.4)
+    poser(fx, bande(lire(f"{S}/en_ep61_blowout/engine_slow_whoosh.wav"), 60, 6000), 0.0, 0.6, 4.8, -16, fi=0.004, fo=1.4)   # le roulement de la voisine, discret avant la surprise
+    # surprise (idée de h 18/11 17:03) : klaxon quand elle dit « but a car », la voiture surgit à côté du miroir
+    poser(fx, lire(f"{S}/en_ep65_dadsays/klaxon.wav"), e("reveal") - 0.075, 0, 0.66, -3, fi=0.002, fo=0.12)
+    poser(fx, haut(lire(f"{S}/en_ep61_blowout/impact_blow.wav"), 900), e("reveal") - 0.07, 0, 0.4, -2, fi=0.0003, fo=0.1)
+    poser(fx, bande(lire(f"{S}/en_ep61_blowout/fast_whoosh.wav"), 70, 9000), e("reveal") - 0.12, 0, 1.0, -14, fi=0.01, fo=0.3)
     # clignotant (creux)
     tick = haut(lire(f"{S}/en_ep62_radiatorcap/clock_tick.wav"), 900)
     for k in ("b1", "b2", "b3"): poser(fx, tick, e(k), 0.0, 0.12, -10, fi=0.0005, fo=0.05)
@@ -58,7 +63,7 @@ def main():
     mix[-int(0.04 * SR):] *= np.linspace(1, 0, int(0.04 * SR))[:, None]
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
     def mes(a0, a1, x): i, j = int(a0 * SR), int(a1 * SR); return 20 * np.log10(rms(x[i:j]) / vref + 1e-9)
-    for nom, a0, a1 in [("voiture 0 s", 0.0, 0.5), ("pic", e("pic"), e("pic") + 0.6), ("passage", e("enter"), e("enter") + 0.6), ("ambiance A", 1, 3)]:
+    for nom, a0, a1 in [("surprise", e("reveal"), e("reveal") + 0.5), ("pic", e("pic"), e("pic") + 0.6), ("passage", e("enter"), e("enter") + 0.6), ("ambiance A", 1, 3)]:
         print(f"  {nom:12s} fx {mes(a0, a1, fx):6.1f} · amb {mes(a0, a1, amb):6.1f} · mus {mes(a0, a1, musq):6.1f} dB / voix")
     ecrire(mix, sortie)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sortie, "-af", "aresample=192000,alimiter=limit=0.6:attack=0.5:release=40:level=disabled,aresample=48000", sortie + ".lim.wav"], check=True)
