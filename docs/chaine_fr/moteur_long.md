@@ -88,6 +88,8 @@ que le chapitre 4.
 
 ## 5. Kit de mise en ligne (h envoie lui-même)
 
+Avant le kit : miniatures et titres selon [miniatures.md](miniatures.md) (`tools/miniature_fil.py` à 0 ALERTE, fil simulé regardé).
+
 ```bash
 python3 tools/kit_publication.py episodes_fr/<id>           # 8.1, 8.4, 6.4, 9.1 → /mnt/project-files/videos/<id>/kit/
 ```

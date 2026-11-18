@@ -1,0 +1,225 @@
+{
+ "date": "2026-11-18",
+ "note": "Lot 4 (fil « Produire le prochain Reel avec les moteurs », 18/11 après-midi). Lot 3 épuisé (tapis produit ; aquaplaning et accélérateur bloqués). Candidats : corpus du 18/11 (classe haut) + sujets de la semaine ; demande mesurée par recherche YouTube (yt-dlp, 20 résultats par requête, 2 requêtes par sujet, scratch demande.json). Partages TikTok non mesurés (calage rho = −0,08 : PE = « ? »). Doublons vérifiés contre episodes/ et editorial/selection/.",
+ "sujets": [
+  {
+   "id": "retros_angle_mort",
+   "titre": "Le rétroviseur réglé pour voir le flanc de sa voiture",
+   "geste": "régler le rétroviseur extérieur, tête contre la vitre, jusqu'à ne plus voir le flanc de sa voiture",
+   "inversion": "on règle le rétro pour voir un bout de sa propre voiture (repère) → ce bout de carrosserie cache la file d'à côté, une voiture entière y disparaît ; il faut le tourner vers l'extérieur (≈ 15°) jusqu'à ne plus voir sa voiture",
+   "ignore": "NHTSA (méthode BGE) : réglage habituel = « blindzones capable of hiding a vehicle still exist » ; tourné de 15° vers l'extérieur, il ne reste que de petites zones où aucune voiture ne tient ; contrôle : la voiture qui double apparaît dans le rétro extérieur avant de quitter le rétro intérieur",
+   "destinataire": "le jeune conducteur de la famille, le conjoint qui change de file sans tourner la tête",
+   "source": "NHTSA, « Blindzone Glare Elimination Mirror Method » (nhtsa.gov/node/7491, relue le 18/11/2026)",
+   "source_lue": true,
+   "image": "nuit, autoroute, gros plan du rétro extérieur éclairé par les phares qui suivent ; vue de dessus (coupe) des cônes de vision : le cône du rétro mord sur sa propre portière, une voiture entière roule dans le vide entre les cônes ; jauge = distance entre la voiture cachée et sa propre aile ; pic = phares qui surgissent sur le côté au moment où le clignotant part ; geste = rétro qui pivote, les phares cachés apparaissent dans le miroir",
+   "juge": {
+    "GE": 2,
+    "DS": 2,
+    "NS": 2,
+    "DV": 2
+   },
+   "preuves": [
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=6f-e8zsazE4",
+     "vues": 4770358,
+     "titre": "How to use side mirrors when changing lanes (Kia Iraq)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=kkQX2gkwJoE",
+     "vues": 2135243,
+     "titre": "How to Properly Set Your Side Mirrors (Cars.com)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=QIkodlp8HMM",
+     "vues": 1974626,
+     "titre": "How To Adjust Your Car Mirrors To Eliminate Blind Spots SAE (Stan Cravens)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=KwzUE6PHk4U",
+     "vues": 1766454,
+     "titre": "AutoFocus - How to adjust your car's mirrors (DaytimeTVshow)"
+    }
+   ],
+   "risques": "dit en une réplique dans « Ce que papa dit » (en_ep65, 17/11, 2,8 k à H+20, format humour) : sujet jamais traité seul, mais vu par ~3 k comptes ; méthode connue des moniteurs (Car and Driver, SAE) : R1 tient pour la majorité des conducteurs (le flanc visible est ce qu'enseignent la plupart des auto-écoles), à confirmer par h ; les rétros intérieurs/caméras d'angle mort récents ne changent pas le réglage",
+   "universel": true,
+   "universel_pourquoi": "rétroviseurs extérieurs et changement de file partout ; dire « tête contre la vitre côté conducteur », jamais gauche/droite",
+   "enjeu": "corps",
+   "type": "astuce",
+   "deja_fait": "",
+   "canular": false
+  },
+  {
+   "id": "huile_a_chaud",
+   "titre": "La jauge d'huile lue juste après avoir coupé le moteur",
+   "geste": "attendre 5 minutes moteur coupé, sur sol plat, avant de tirer la jauge",
+   "inversion": "on tire la jauge dès qu'on coupe le moteur, elle lit bas, on rajoute de l'huile → l'huile est encore dans le haut du moteur ; le carter se remplit en quelques minutes et on se retrouve en trop-plein ; il faut attendre 5 min",
+   "ignore": "Mazda : « Turn it off and wait at least 5 minutes for the oil to return to the sump » ; « Do not overfill the engine oil. This may cause engine damage. »",
+   "destinataire": "celui qui fait lui-même ses niveaux (parent, conjoint)",
+   "source": "Manuel Mazda CX-9, Inspecting Engine Oil Level (owners-manual.mazda.com, lu le 18/11/2026)",
+   "source_lue": true,
+   "image": "nuit, garage, capot éclairé par une baladeuse ; coupe du moteur : l'huile ruisselle de la culasse vers le carter ; jauge = trait d'huile sur la jauge qui remonte de MIN à FULL ; pic = vilebrequin qui fouette l'huile en mousse (trop-plein)",
+   "juge": {
+    "GE": 1,
+    "DS": 1,
+    "NS": 2,
+    "DV": 2
+   },
+   "preuves": [
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=VaTbfvzNbxQ",
+     "vues": 8274121,
+     "titre": "What actually happens when you overfill your motor oil? (w/ transparent oil pan) (Garage 54)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=d4U6jT4YWYY",
+     "vues": 1088273,
+     "titre": "Checking Your Engine Oil? You’re Doing It Wrong (Scotty Kilmer)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=uBENbaCnLiM",
+     "vues": 646242,
+     "titre": "How To Remove Engine Oil if Overfilled? EASY DIY FIX! (breakaway2x)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=SbzxZrGT_RE",
+     "vues": 465697,
+     "titre": "Overfilled Motor Oil! What Happens & Engine Damage Done - Fix & Avoid Too Much Oil Problems (TorqueCars)"
+    }
+   ],
+   "risques": "beaucoup ne vérifient plus l'huile eux-mêmes (GE 1) ; certains moteurs n'ont plus de jauge ; ne pas chiffrer l'écart de lecture (varie par moteur)",
+   "universel": true,
+   "universel_pourquoi": "jauge et carter : même principe partout",
+   "enjeu": "argent",
+   "type": "astuce",
+   "deja_fait": "",
+   "canular": false
+  },
+  {
+   "id": "bouchon_essence",
+   "titre": "Le voyant moteur après le plein : le bouchon pas cliqué",
+   "geste": "tourner le bouchon jusqu'au clic",
+   "inversion": "voyant moteur → on prend rendez-vous au garage → souvent le bouchon mal serré ; le serrer jusqu'au clic, le voyant s'éteint après quelques trajets",
+   "ignore": "le système de vapeurs (EVAP) détecte la fuite au bouchon",
+   "destinataire": "celui qui vient d'avoir le voyant",
+   "source": "à lire (manuel constructeur)",
+   "source_lue": false,
+   "image": "nuit, trappe à carburant éclairée",
+   "juge": {
+    "GE": 2,
+    "DS": 1,
+    "NS": 1,
+    "DV": 1
+   },
+   "preuves": [
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=qh44Mo3mRzg",
+     "vues": 1345619,
+     "titre": "Why does a loose gas cap turn on the check engine light? (Technology Connections)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=Dl9Bi_kuWkY",
+     "vues": 1062159,
+     "titre": "Check Gas Cap Light Fix (ChrisFix)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=t5y0DzMFhyM",
+     "vues": 884489,
+     "titre": "Gas Cap Solves Check Engine Light (ItsFixable)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=j3nzvzKUICA",
+     "vues": 817589,
+     "titre": "Doing This to Your Gas Cap Will Make Your Engine Run Like New Again (Mechanical Special)"
+    }
+   ],
+   "risques": "pas de changement d'état immédiat (le voyant s'éteint après plusieurs trajets) : T1 raté ; assez connu aux États-Unis",
+   "universel": false,
+   "universel_pourquoi": "le voyant au bouchon dépend des normes de diagnostic (OBD américain) ; souvent absent ailleurs",
+   "enjeu": "argent",
+   "type": "astuce",
+   "deja_fait": "",
+   "canular": false
+  },
+  {
+   "id": "neige_brosse",
+   "titre": "La brosse à neige qui raye la peinture",
+   "geste": "envelopper la brosse d'une microfibre ou souffler la neige",
+   "inversion": "on balaie la neige avec la brosse vendue pour ça → les poils traînent les grains sur le vernis (micro-rayures)",
+   "ignore": "",
+   "destinataire": "celui qui déneige la voiture le matin",
+   "source": "à trouver (aucune source primaire ; ChrisFix 27 M vues)",
+   "source_lue": false,
+   "image": "matin de neige",
+   "juge": {
+    "GE": 2,
+    "DS": 1,
+    "NS": 2,
+    "DV": 1
+   },
+   "preuves": [
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/shorts/",
+     "vues": 27000000,
+     "titre": "How to Remove Snow WITHOUT Scratching your Car (ChrisFix, corpus 18/11)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=fhV3U3TeV3g",
+     "vues": 3915179,
+     "titre": "SECRET to de-ice Iced Car Windows in SECONDS WITHOUT Scratching 💥  (Ingenious TRICK) (Smart Fox)"
+    },
+    {
+     "plateforme": "youtube",
+     "url": "https://www.youtube.com/watch?v=HP1L79DvN1c",
+     "vues": 121825,
+     "titre": "Keep Your Car Scratch Free (TrueTemperTools)"
+    }
+   ],
+   "risques": "condition neige (redoux US 19-22/11) ; enjeu esthétique",
+   "universel": true,
+   "universel_pourquoi": "partout où il neige",
+   "enjeu": "argent",
+   "type": "astuce",
+   "deja_fait": "",
+   "canular": false
+  },
+  {
+   "id": "regulateur_pluie",
+   "titre": "Le régulateur de vitesse sur route glissante",
+   "geste": "couper le régulateur quand la route est mouillée ou gelée",
+   "inversion": "le régulateur garde une allure calme → sur route glissante il remet du gaz quand la roue patine",
+   "ignore": "Mazda3 2026 : pas de régulateur sur « slippery roads »",
+   "destinataire": "",
+   "source": "Mazda3 2026, Warnings and Cautions for Using the Cruise Control (lu le 17/11)",
+   "source_lue": true,
+   "image": "",
+   "juge": {
+    "GE": 2,
+    "DS": 1,
+    "NS": 1,
+    "DV": 1
+   },
+   "preuves": [],
+   "risques": "aucune vidéo ≥ 100 k trouvée ; le mythe « la voiture décolle en aquaplaning » est démenti ; dit en une réplique dans « Ce que papa dit » (en_ep65), comme les rétros",
+   "universel": true,
+   "universel_pourquoi": "",
+   "enjeu": "corps",
+   "type": "astuce",
+   "deja_fait": "",
+   "canular": false
+  }
+ ]
+}
