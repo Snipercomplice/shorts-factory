@@ -1,0 +1,128 @@
+# Gabarit « second frein » : 5 Reels, le sujet est la seule variable
+
+**Statut : PROPOSÉ, attend la validation de h.** Rien n'est produit avant son accord.
+Demande de h (18/11 19:13Z) : refaire la recette de la pédale de frein qui a fait 34 k (« on l'avait faite sur des
+nouveautés reçues et sur des constats des Reels percés »). Ce fichier fige **ce qui a été fait** pour
+`en_ep67_epbbrake` (« le second frein », IG 17/11 13:43Z), relu dans le dépôt, la PR #343 et le journal. Il ne
+reprend pas la recette telle qu'elle est écrite aujourd'hui.
+
+## 0. Pourquoi ce gabarit (faits, relevé du 18/11 19:04Z)
+| Reel (sortie IG, heure UTC) | Vues IG | Vues FB | Partages IG | Ce qui change par rapport au second frein |
+|---|---|---|---|---|
+| **Second frein** (17/11 13:43, H+29) | **34 931** | **60 388** | **100** | la référence |
+| Siège couché (17/11 18:02, H+25) | 2 289 | 314 | 2 | croyance en « je », pas d'envoi, 5 phrases |
+| Radiateur (17/11 19:50, H+23) | 3 295 | 348 | 3 | + T1-T7 (autorité non dite, fin ≤ 1,5 s, 25,4 s) |
+| Capot (17/11 21:47, H+21) | 893 | 240 | 2 | ouverture-ordre « Don't. », image figée |
+| Galette (17/11 22:10, H+21) | 1 962 | 274 | 1 | croyance en « je », pas d'envoi |
+| Tapis (18/11 13:36, H+5,5) | 2 390 | 264 | 3 | + contraste du pic, moteurs à sujets et à scripts, pas d'autorité |
+| Rétroviseur (18/11 19:06) | trop tôt | | | idem tapis, pas d'autorité |
+
+Avant le second frein, nos Reels Canvas passaient 10 k une fois sur quatre (6 sur 23, ép. 41-66 : clé morte, pince,
+garage, pare-brise, pédale dure, essuie-glaces). Depuis : 0 sur 4 à H+21-25 (le tapis, à H+5,5, n'est pas encore jugeable).
+
+**Ce qui a dérivé depuis (dates des décisions) :**
+1. **La phrase d'envoi** « Now send this to someone who just started driving. » (vidéo + légende) : retirée le 17/11
+   16:30. Elle était dans les quatre Reels au-dessus de 30 k (pince, garage, clé morte, second frein).
+2. **La croyance** « Most people think… » est devenue « I… » (narratrice qui avoue, 17/11 17:29).
+3. **L'autorité dite** « Car manuals say: … » est devenue une étiquette muette (T3, 17/11 19:15) ; le tapis et le
+   rétroviseur n'en ont plus du tout.
+4. **La forme** : six temps, 28,5 s, 73 mots, puis cinq temps, 23-27 s, 55-72 mots, fin ≤ 1,5 s, jauge de menace,
+   un changement d'état toutes les 5 s, pic qui casse le cadre (T1-T7 17/11 19:15, contraste 21:00). La revue T1-T7
+   reprochait justement au second frein ses 4,2 s de fin et son creux à 15-20 s.
+5. **La voix** : Kore « conteur » ralentie à 0,92 ; ensuite « confidence », « urgence », « moteur ».
+6. **Le rythme** : le second frein est sorti seul (5 h après le Reel d'avant) un matin à New York. Le soir même,
+   quatre Reels sont sortis en 4 h 10 (18:02, 19:50, 21:47, 22:10Z), pendant qu'il montait encore.
+7. **Le choix du sujet** : « les gens ne savaient pas » + fonction cachée d'un objet touché tous les jours + enjeu
+   maximal + demande prouvée (vidéos tierces à 0,9-1,3 M sur la même question). Ensuite sont venues les portes du moteur
+   à sujets (universel, surprise, météo) et la règle des 2 s.
+
+Avec un seul Reel, rien ne dit lequel de ces sept écarts compte (confiance faible sur chacun pris seul). Le corpus de
+20 chaînes dit que le sujet sépare le plus (p < 0,01) ; l'envoi est le seul écart qui vise directement les partages
+(100 contre 1 à 3), le rythme touche la diffusion. D'où le principe : on fige **les sept**, on ne fait varier
+que le sujet.
+
+## 1. Le sujet (la seule variable) : les critères du pitch n° 1 du 17/11
+Un sujet passe s'il remplit les six critères suivants, comme le second frein :
+1. **Les gens ne savaient pas** (R1 du 17/11 11:19) : un adulte qui conduit depuis dix ans se tromperait ; la réponse
+   ne se devine ni à 2 s ni à l'image.
+2. **Un objet que le spectateur touche ou voit tous les jours** a une fonction ou un réglage caché (« You touch it
+   every day »).
+3. **Enjeu immédiat** : le corps ou une panne sur place, en cours dès 0 s (plus de freins à 50 mph).
+4. **Un seul geste**, dit à l'impératif en ≤ 10 mots, au résultat visible en < 4 s.
+5. **Au moins deux manuels constructeurs** (ou CDC / NHTSA) lus le jour même, citations dans `script.json`.
+6. **Demande prouvée** : des vidéos tierces sur la même question, de l'ordre du million de vues ; pas de doublon d'un
+   Reel publié.
+Les portes ajoutées depuis (universel, surprise, météo, « titre-paradoxe ») ne retirent pas un sujet qui remplit les
+six critères. Pitch au gabarit du § 5 de la recette du 17/11 13:12 (commit `dc43aeb`), h l'accepte ou le tue.
+
+## 2. Le script : six phrases, 70-75 mots, dans cet ordre
+| Début (temps du film) | Phrase | Second frein, mot pour mot |
+|---|---|---|
+| 0,9 s | situation au « you », problème en cours | « Your brake pedal just went to the floor. » |
+| 3,8 s | énigme en deux phrases courtes | « There's a second brake. You touch it every day. » |
+| 7,0 s | croyance prêtée à **la plupart des gens** | « Most people think that parking brake button would lock the wheels at this speed. » |
+| 11,1 s | « But » + la fonction cachée | « But that button has a second job, built for exactly this moment. » |
+| 15,7 s | **autorité dite** : « Car manuals say: … » | « Car manuals say: it brakes only while you hold the switch. » |
+| 20,3 s | geste à l'impératif, phrases de 2-4 mots, limite | « Pull it up. Hold it until you stop. Emergency only. » |
+| 24,8 s | **envoi à quelqu'un de précis** (prise séparée) | « Now send this to someone who just started driving. » |
+Durée totale 28,5 s ± 0,5 ; la voix entre à 0,9 s, après le son net de 0,4 s.
+
+## 3. La voix
+Gemini TTS Kore, style « conteur » (débit posé d'adulte), ralentie à **0,92** ; la phrase d'envoi est une prise à part
+au tempo 1,0. Pas de « je », pas de narratrice-personnage.
+
+## 4. L'image : six plans, base `essais/frein_secours/film.html` (v2, PR #343)
+- **A (0-3,6 s)** : écran partagé. En haut, la menace vue à travers le pare-brise (la voiture de devant freine, ses feux
+  stop grossissent) au-dessus du cadran qui la mesure (aiguille immobile à 50) ; en bas, l'objet du problème (pédale qui
+  part au tapis à 0,1-0,42 s). Lueur rouge brève au choc. Étiquettes fines « 50 MPH », « PEDAL: FLOOR ».
+- **B (3,6-10,8 s)** : l'objet héros dans son décor (console de nuit), **laissé dans le noir jusqu'à ce que la voix le
+  nomme** ; un lampadaire glisse dessus sur « every day » ; poussée de caméra au nom ; la croyance jouée (roues bloquées,
+  tête-à-queue).
+- **C (10,8-15,5 s)** : coupe de l'objet, le mécanisme caché en marche (signal du bouton vers l'étrier qui pince).
+- **D (15,5-20 s)** : la page du manuel, la phrase utile surlignée pendant qu'elle est dite.
+- **E (20-24,8 s)** : retour au cadre du plan A ; main gantée qui fait le geste et le tient ; le résultat se voit
+  (aiguille 50 → 0 en 3,3 s, feux stop qui s'arrêtent à un souffle, la caisse se pose).
+- **F (24,8-28,5 s)** : l'objet seul, plus grand, carton centré de 4 mots qui répète le geste (« PEDAL GONE? PULL. HOLD. »).
+- Fixe : nuit, matières réelles, ni raton ni papa ni visage, étiquettes à trait de cote, rouge seulement pour le danger,
+  orange seulement sur le mot clé des sous-titres, sous-titres à y = 1530, grain et vignette.
+
+## 5. Le son
+Roulement d'habitacle (Mixkit 1621 filtré) en continu + **trois sons nets**, chacun dans un trou de voix, attaque 20 ms :
+le problème (0,42 s), le geste (≈ 20,8 s), le résultat (≈ 24,3 s, suivi de 0,65 s sans route ni musique). Musique
+« Vastness » à −20 dB sous la voix. `son.py` du second frein comme base, `tools/ecoute_mix.py` : 0 bloquant.
+
+## 6. Légende et publication
+- Légende IG au moule de `episodes/en_ep67_epbbrake/publication.json` : situation + 😶 / fonction cachée / ce que disent
+  les manuels, avec leur limite / « Emergency only » ou équivalent + « check your manual » / phrase d'envoi + 🚗 / 5
+  hashtags. Commentaire épinglé : « Did you know …? Check your manual and tell us your car 👇 ».
+- **Un Reel par jour**, vers 13:40Z (8 h 40 à New York), **aucun autre Reel dans les 5 h avant ni après**.
+- Pitch accepté par h, pronostic de h avant les vues, publication sur son « publie ».
+
+## 7. Ce qui n'entre pas pendant les 5 Reels
+Aucune règle nouvelle, même de h, sauf une erreur de fait ou de droits (bloquante comme toujours). Une idée nouvelle va
+dans une liste « après le gabarit » en bas de ce fichier. Suspendus pour ces 5 Reels : T1-T7, contraste du pic, règle
+des 2 s, croyance en « je », envoi subtil, test d'ouverture (reprend après), gel du 18/11 02:57 pour les Reels faits au
+gabarit.
+- **Moteur à sujets** : peut proposer des candidats ; seuls les six critères du § 1 décident.
+- **Moteur à scripts** : peut remplir les six phrases du § 2 ; ses portes ne réécrivent rien.
+- **Moteur réalisateur** : **non** pour ces 5 Reels. Ses règles (fin ≤ 1,5 s, un changement d'état toutes les 5 s,
+  creux puis pic, résultat à 82-88 %, image exigée pour chaque mot) sont précisément des règles venues après le second
+  frein ; il ne peut pas respecter le gabarit tel quel. Montage d'origine : copie de `film.html`, nouveaux objets dans
+  les mêmes six plans. Il a gagné le test à l'aveugle 2 paires sur 3 : on le reprend après le verdict, ou plus tôt sur
+  décision de h.
+- Contrôles du 17/11 seulement : six questions (film-canvas phase 4, point 10), `ecoute_mix.py`, lecture à l'aveugle.
+  `contraste_pic.py`, `spectateur.py` et le chef peuvent tourner pour information, sans jamais faire modifier le film.
+
+## 8. Le verdict, écrit avant le premier Reel
+- Mesure : vues Instagram à H+24 de chacun des 5 Reels ; jugement une fois le 5e à H+24, sur l'ensemble.
+- **Critère : au moins 1 Reel sur 5 au-dessus de 10 k** → le gabarit bat les règles d'aujourd'hui (0 sur 4 jugeables depuis
+  le 17/11). Sous ce taux, une série de 5 n'aurait qu'environ 23 % de chances de le passer par hasard (si p ≈ 5 %).
+- Limite écrite d'avance : au taux d'avant le 17/11 (6 sur 23 ≈ 26 %), une série de 5 passe ce critère 78 fois sur
+  100 par hasard. **1 sur 5 dit donc « mieux qu'aujourd'hui », pas « aussi bon que le second frein »** ; 2 sur 5 ou plus
+  dirait qu'on retrouve le niveau d'avant (≈ 39 % par hasard).
+- 0 sur 5 : ce n'était pas la forme ; on regarde le sujet et la période, et on ne change pas de recette pour autant
+  sans h.
+- Relevés à noter aussi (pas de verdict sur eux) : partages IG, vues FB, abandon à 3 s, % regardé.
+
+## Après le gabarit (idées notées pendant les 5 Reels, appliquées seulement après le verdict)
+- …
