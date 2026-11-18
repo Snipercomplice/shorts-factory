@@ -399,7 +399,7 @@ function carton(t) {
 // ------------------------------------------------------------------ sous-titres (mot clé *entre étoiles* en orange)
 function subCap(str, t, a, b) {
   const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
-  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1580, gp = size * 0.3;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1440, gp = size * 0.3;
   const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
   const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gp * (words.length - 1), sc = Math.min(pp, 960 / W);

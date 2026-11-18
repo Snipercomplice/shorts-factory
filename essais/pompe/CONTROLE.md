@@ -9,7 +9,12 @@ Export contrôlé : `/mnt/project-files/videos/pompe/v1/Pompe_Instagram.mp4` (24
 - Mesures (F0 médian par phrase, autocorrélation) : prise 1 accroche 158 Hz / « je » 174 / fin 167 ; **prise 2 accroche
   160 / « je » 229 (p10-p90 157-281) / fin 168** ; prise 3 accroche 165 / « je » 180 / fin 158.
 - **Prise 2 montée** : plus grand écart entre le secret (bas) et le regret (vivant), « never the thing » étiré. Prise 3
-  écartée : « It clips » avalé (lu « Eclipse » par Whisper), pause à contre-sens « pay / Grab ». Prise 1 en réserve.
+  écartée : « It clips » avalé (lu « Eclipse » par Whisper), pause à contre-sens « pay / Grab ».
+- **Sauf la dernière phrase, prise 1** : `tools/spectateur.py` (fins de phrase, Praat) mesure « If it moves, go pay inside. »
+  **montante (+4,2 dt) dans la prise 2**, contraire à la consigne « fin posée » ; **descendante (−4,3 dt) dans la prise 1**.
+  Raccord dans le blanc de 0,9 s après le pic (même voix, même profil ; prise 1 un peu plus grave, médiane 161 contre 178 Hz).
+  **Non vérifié** : que le raccord ne s'entende pas ; à l'oreille de h.
+- Whisper entend « paid up pumps » au lieu de « paid at pumps » dans les prises 2 et 3 (« at » avalé ?) : à l'oreille de h.
 - **Non vérifié** : Claude n'entend pas. L'émotion se juge à l'oreille de h ; les 3 prises sont dans `videos/pompe/v1/`.
 
 ## Le film
@@ -56,6 +61,14 @@ Un lieu, une caméra qui ne coupe jamais (petit moteur 3D maison en Canvas, faç
   arrêt selon la règle des deux tentatives. Le contraste du pic vit dans l'image (×2,9 / ×32).
 - Fond pendant la voix −14,3 dB ; musique sous la voix −26,8 dB, −20,7 dB dans les respirations (cible ≈ −20 ✓).
 - Bip à 0 s : non mesuré comme choc (son tonal, au tout début du fichier, aucune fenêtre avant) ; raccourci à 0,14 s pour finir avant « The ».
+
+## Spectateur (`tools/spectateur.py`, point 11 ; sans les modèles d'émotion et d'événements, non installables ici)
+- À 2 s : entendu « The card reader on this pump is fake » (8 mots, 9 syllabes) et lu dans le sous-titre ; objet (lecteur) +
+  problème (faux) + enjeu (la carte, implicite) ✓. Voix 0-2 s : médiane −1,6 dt sous la médiane de la narratrice (le secret,
+  plus bas), étendue 6,2 dt ; 1re phrase finit descendante.
+- Fins de phrase sur l'export : accroche descendante (−2,8), « je » descendante (−5,2), fin du film descendante (−4,3) ✓.
+- Texte dans le cinquième bas : les sous-titres (y = 1580) y tombaient → remontés à y = 1440 ; 0 texte dans la zone de l'interface.
+- Luminance à 0 s 27 (film 44) : l'ouverture est sombre (nuit), l'écran s'allume à 0,1 s.
 
 ## Lecture à l'aveugle (Gemini, planche 1 i/s avec sous-titres, sans son ; lecture_aveugle.json)
 - Histoire, danger (skimmer), geste (tirer, sinon payer à l'intérieur) compris ; « pour adultes » ; lisible 9/10.
