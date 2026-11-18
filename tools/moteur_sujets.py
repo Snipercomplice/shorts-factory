@@ -30,9 +30,14 @@ Note d'un sujet (sur 14), PARTAGE D'ABORD (h 17/11 22:38) :
   GE geste que tout le monde fait, souvent, objet sous la main 0-2 ;
   DS destinataire immédiat (le spectateur pense à quelqu'un qu'il veut protéger ou dépanner : trait commun de nos 3 Reels
      à 5-13 ‰, clé morte, garage, pince) 0-2 ;
-  NS « je ne savais pas » (R1 : un adulte se tromperait ; « tout le monde sait » = 0) 0-2 ;
+  NS surprise 0-2 (h 18/11 01:40, vitres/spray/ceinture notés B : « trop bah oui, logique ») :
+     2 = INVERSION : le bon geste est l'inverse de ce qu'un adulte fait spontanément, ou la croyance que presque tout
+         le monde a est fausse (pince : pas sur la borne −, garage : chauffer tue, clé morte : la télécommande contre le
+         bouton) ; 1 = info nouvelle mais logique dès qu'on l'entend (« bah oui ») : fonction cachée, recette, réglage ;
+         0 = connu. NS < 2 BLOQUE (porte « logique »), quel que soit le reste ;
   DV dessin : gros plan d'objet + coupe possible + nuit éclairée par l'objet (patterns du 17/11) 0-2.
-Portes bloquantes : source primaire lue (`source_lue`), vrai (`canular` faux), pas déjà fait (`deja_fait` vide).
+Portes bloquantes : source primaire lue (`source_lue`), vrai (`canular` faux), pas déjà fait (`deja_fait` vide),
+surprise (NS = 2, avec `inversion` : « on fait X, il faut Y » en une ligne).
 Le moteur ne remplace pas le pitch : h accepte ou tue chaque sujet ; la recette (editorial/recette.md) écrit le Reel."""
 import argparse, csv, datetime as dt, json, os, random, re, statistics, subprocess, sys, urllib.parse, urllib.request
 
@@ -161,6 +166,8 @@ def evaluer(s):
         portes.append("canular")
     if s.get("deja_fait"):
         portes.append(f"déjà fait ({s['deja_fait']})")
+    if int(j.get("NS", 0)) < 2 or not s.get("inversion"):
+        portes.append("logique (« bah oui »)")
     return {"PE": pe, "PE_txt": pe_txt, "DE": de, "total": total, "portes": portes}
 
 
@@ -183,6 +190,7 @@ def classer(a):
     out.append("")
     for i, (ok, tot, s, e) in enumerate(rows, 1):
         out += [f"## {i}. {s['titre']} ({tot}/14)", "", f"- **Geste** : {s.get('geste','')}",
+                f"- **Inversion** (on fait / il faut) : {s.get('inversion') or '— aucune : logique'}",
                 f"- **Ce que l'adulte ignore** : {s.get('ignore','')}",
                 f"- **À qui il pense à 3 s** (cible d'écriture, jamais dite) : {s.get('destinataire','')}",
                 f"- **Source primaire** : {s.get('source','')} {'(lue)' if s.get('source_lue') else '(À LIRE avant pitch)'}",

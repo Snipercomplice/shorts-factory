@@ -3,7 +3,7 @@
 Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts : fait / observation / hypothèse.
 
 ## Concept
-- **Provenance : moteur à sujets** (`tools/moteur_sujets.py`, `sujets/moteur/lot_2026-11-17.md`, n° 1, 13/14) : 1er Reel dont
+- **Provenance : moteur à sujets** (`tools/moteur_sujets.py`, `sujets/moteur/lot_2026-11-17.md`, n° 1, 13/14 au pitch ; re-noté n° 3 le 18/11 avec la porte « bah oui logique », choisi par h quand même) : 1er Reel dont
   le sujet vient du moteur et pas de Claude. Il compte dans le bras « moteur » du test à l'aveugle écrit d'avance
   (`sujets/moteur/CONCEPTION.md` § 5 : > 10 k à H+24 sur 5 + 5).
 - **Sujet** : un faux lecteur se clipse sur le vrai et copie la carte au passage ; tirer sur le lecteur avant de payer, et payer
