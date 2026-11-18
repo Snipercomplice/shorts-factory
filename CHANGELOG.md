@@ -1,5 +1,7 @@
 # Historique
-- 18/11 · Gabarit « second frein » proposé (`editorial/gabarit_second_frein.md`) : ce qui a été fait pour le Reel à 34 k (script mot à mot, six plans, voix 0,92, 3 sons nets, envoi, légende, heure) et les sept dérives depuis ; 5 Reels où seul le sujet change, moteur réalisateur exclu, verdict à H+24 sur les 5. Attend h.
+- 18/11 · Gabarit « second frein » validé par h (carte, 19:24Z : « Oui, monté par le moteur ») : `editorial/gabarit_second_frein.md` fige pour 5 Reels le sujet (6 critères), le script (six phrases, « Most people », « Car manuals say », phrase d'envoi), la voix (Kore conteur 0,92), la légende et le rythme du Reel à 34 k ; montage par le moteur réalisateur verrouillé à la version du 18/11 ; verdict H+24 sur les 5 (≥ 1 sur 5 > 10 k).
+- 18/11 · Moteur réalisateur : h préfère le moteur en paire 3 (voiture dans l'eau) ; 2 paires sur 3, le moteur passe le critère et monte les Reels suivants.
+- 18/11 · Reel 8 rétroviseur publié (IG 19:06Z, FB 19:04Z) : durée ajoutée à `mesures/durees_reels.csv`, nom court « Rétroviseur angle mort ».
 - 18/11 · Moteur réalisateur, paire 3 : voiture dans l'eau portée (`essais/eau/moteur/`, dessins de la v3 de Claude) ; mots coupés par Whisper recollés (« drive-through ») ; carton qui rapetisse au lieu de déborder ; spectateur lancé sans torch. Paire A/B prête pour h.
 - 18/11 · Reel 8 rétroviseur v3 (vue de dessus + klaxon tenu, retours de h) publié sur « publie » de h ; légende et sources dans episodes/en_ep75_mirrorout/publication.json
 - 18/11 · Reel 8 « rétroviseur » v1 (en_ep75_mirrorout) : voix Kore (prise 3 sur 3, choisie par `spectateur.py`, coupée sur le texte exact), film `essais/retros/` (24,3 s, pic ×10 lum. / ×88 mouv., mix 0 bloquant) ; attend le pronostic et le « publie » de h.

@@ -1,6 +1,7 @@
 # Gabarit « second frein » : 5 Reels, le sujet est la seule variable
 
-**Statut : PROPOSÉ, attend la validation de h.** Rien n'est produit avant son accord.
+**Statut : VALIDÉ par h le 18/11 19:24Z** (carte « Valider le gabarit second frein pour les 5 prochains Reels ? », réponse
+« Oui, monté par le moteur ») : tout ce qui suit est figé, et le **montage est fait par le moteur réalisateur** (§ 7).
 Demande de h (18/11 19:13Z) : refaire la recette de la pédale de frein qui a fait 34 k (« on l'avait faite sur des
 nouveautés reçues et sur des constats des Reels percés »). Ce fichier fige **ce qui a été fait** pour
 `en_ep67_epbbrake` (« le second frein », IG 17/11 13:43Z), relu dans le dépôt, la PR #343 et le journal. Il ne
@@ -71,7 +72,8 @@ Durée totale 28,5 s ± 0,5 ; la voix entre à 0,9 s, après le son net de 0,4 s
 Gemini TTS Kore, style « conteur » (débit posé d'adulte), ralentie à **0,92** ; la phrase d'envoi est une prise à part
 au tempo 1,0. Pas de « je », pas de narratrice-personnage.
 
-## 4. L'image : six plans, base `essais/frein_secours/film.html` (v2, PR #343)
+## 4. L'image : ce que Claude dessine et donne au moteur (`objet.js`, `fiche.json`), d'après les six plans du second frein (`essais/frein_secours/film.html` v2, PR #343)
+Le moteur décide des coupes, du rythme et du son (§ 7) ; les dessins, décors et étiquettes suivent ces six plans.
 - **A (0-3,6 s)** : écran partagé. En haut, la menace vue à travers le pare-brise (la voiture de devant freine, ses feux
   stop grossissent) au-dessus du cadran qui la mesure (aiguille immobile à 50) ; en bas, l'objet du problème (pédale qui
   part au tapis à 0,1-0,42 s). Lueur rouge brève au choc. Étiquettes fines « 50 MPH », « PEDAL: FLOOR ».
@@ -87,7 +89,7 @@ au tempo 1,0. Pas de « je », pas de narratrice-personnage.
   orange seulement sur le mot clé des sous-titres, sous-titres à y = 1530, grain et vignette.
 
 ## 5. Le son
-Roulement d'habitacle (Mixkit 1621 filtré) en continu + **trois sons nets**, chacun dans un trou de voix, attaque 20 ms :
+Matière donnée au moteur, qui place et mixe lui-même : roulement d'habitacle (Mixkit 1621 filtré) en continu + **trois sons nets**, chacun dans un trou de voix, attaque 20 ms :
 le problème (0,42 s), le geste (≈ 20,8 s), le résultat (≈ 24,3 s, suivi de 0,65 s sans route ni musique). Musique
 « Vastness » à −20 dB sous la voix. `son.py` du second frein comme base, `tools/ecoute_mix.py` : 0 bloquant.
 
@@ -100,18 +102,22 @@ le problème (0,42 s), le geste (≈ 20,8 s), le résultat (≈ 24,3 s, suivi de
 
 ## 7. Ce qui n'entre pas pendant les 5 Reels
 Aucune règle nouvelle, même de h, sauf une erreur de fait ou de droits (bloquante comme toujours). Une idée nouvelle va
-dans une liste « après le gabarit » en bas de ce fichier. Suspendus pour ces 5 Reels : T1-T7, contraste du pic, règle
-des 2 s, croyance en « je », envoi subtil, test d'ouverture (reprend après), gel du 18/11 02:57 pour les Reels faits au
-gabarit.
+dans une liste « après le gabarit » en bas de ce fichier. Suspendus pour ces 5 Reels, côté sujet, script et voix : T1-T7
+(cinq temps, autorité muette, 55-72 mots), règle des 2 s, croyance en « je », envoi subtil, portes ajoutées du moteur à
+sujets ; et aussi le test d'ouverture (reprend après) et le gel du 18/11 02:57 pour les Reels faits au gabarit. Côté
+montage, ce sont les règles du moteur réalisateur qui s'appliquent (ci-dessous).
 - **Moteur à sujets** : peut proposer des candidats ; seuls les six critères du § 1 décident.
 - **Moteur à scripts** : peut remplir les six phrases du § 2 ; ses portes ne réécrivent rien.
-- **Moteur réalisateur** : **non** pour ces 5 Reels. Ses règles (fin ≤ 1,5 s, un changement d'état toutes les 5 s,
-  creux puis pic, résultat à 82-88 %, image exigée pour chaque mot) sont précisément des règles venues après le second
-  frein ; il ne peut pas respecter le gabarit tel quel. Montage d'origine : copie de `film.html`, nouveaux objets dans
-  les mêmes six plans. Il a gagné le test à l'aveugle 2 paires sur 3 : on le reprend après le verdict, ou plus tôt sur
-  décision de h.
-- Contrôles du 17/11 seulement : six questions (film-canvas phase 4, point 10), `ecoute_mix.py`, lecture à l'aveugle.
-  `contraste_pic.py`, `spectateur.py` et le chef peuvent tourner pour information, sans jamais faire modifier le film.
+- **Moteur réalisateur : il monte les 5 Reels** (choix de h, 18/11 19:24Z), avec ses propres règles (R-coupe, R-jauge,
+  R-creux, R-fin, R-son, le chef), **dans la version de `main` au commit `846ac89`** (`tools/moteur_realisateur.py` et
+  `tools/realisateur_canvas.js` tels qu'au commit `b0223b3`). Aucune modification du moteur pendant les 5 Reels, sauf un
+  bogue qui empêche le rendu (noté ici). Il reçoit le script, la voix et les dessins du gabarit et ne les modifie pas.
+- Comment le script du § 2 tient dans R-fin (résultat à 82-88 %, fin ≤ 1,5 s après) : le résultat se joue **sous la
+  phrase d'envoi** (l'aiguille descend de ≈ 24 s à ≈ 27 s), il est acquis à la fin de la phrase, le carton suit. On ne
+  coupe pas la phrase d'envoi pour lui.
+- Contrôles : six questions (film-canvas phase 4, point 10), `ecoute_mix.py`, lecture à l'aveugle, plus ceux du moteur.
+  Les contrôles du moteur (`controle`, le chef, `contraste_pic.py`) font partie du montage ; `spectateur.py` ne sert
+  qu'à titre d'information et ne fait modifier ni le script ni la voix.
 
 ## 8. Le verdict, écrit avant le premier Reel
 - Mesure : vues Instagram à H+24 de chacun des 5 Reels ; jugement une fois le 5e à H+24, sur l'ensemble.
@@ -122,6 +128,8 @@ gabarit.
   dirait qu'on retrouve le niveau d'avant (≈ 39 % par hasard).
 - 0 sur 5 : ce n'était pas la forme ; on regarde le sujet et la période, et on ne change pas de recette pour autant
   sans h.
+- Limite due au montage du moteur : si le verdict est bon, c'est « gabarit + moteur » qui a marché ; s'il est mauvais,
+  on ne saura pas séparer le gabarit du montage. On l'accepte (choix de h).
 - Relevés à noter aussi (pas de verdict sur eux) : partages IG, vues FB, abandon à 3 s, % regardé.
 
 ## Après le gabarit (idées notées pendant les 5 Reels, appliquées seulement après le verdict)

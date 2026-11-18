@@ -77,7 +77,13 @@ Ce que Claude écrit pour un sujet : `objet.js` (dessins, `ancres`, réactions a
 |---|---|---|---|---|
 | 1 | tapis d'hiver (Reel 7) | `videos/tapis/v1/Tapis_Instagram.mp4` (publié) | `videos/tapis/moteur/Tapis_moteur_Instagram.mp4` | h a déjà vu la version publiée : la paire 1 est la moins aveugle. **Verdict h (18/11 17:05) : B = montage Claude (publié). Paire perdue par le moteur.** |
 | 2 | rétroviseur (Reel 8) | `videos/retros/v1/Retros_Instagram.mp4` (fil « Produire le prochain Reel avec les moteurs ») | `essais/retros/moteur/` (avec le chef : 25 décisions, 0 exigé) | même prise de voix, respirations remontées par le moteur ; montrée à h seulement après son avis sur la version du fil : comme la paire 1, h aura vu le montage Claude avant. Paire : `videos/aveugle_realisateur/paire2/A.mp4`, `B.mp4` ; clé `docs/aveugle_realisateur/paire2_cle.json`. **Verdict h (18/11 18:29 Bruxelles) : B = moteur, de peu (« très dur à dire ; la deuxième klaxonne au bon moment, en effet de crash »). Moteur 1/2 : la paire 3 décide.** |
-| 3 | voiture dans l'eau (Reel 5, gelé, jamais publié) | `videos/eau/v3/Eau_Instagram.mp4` (24,3 s, finit sur la remontée à la surface) | `essais/eau/moteur/` (20,7 s : le moteur ne sait pas ajouter un plan après le résultat ; 14 décisions du chef, 0 exigé) | h a vu la v3 la veille. Paire : `videos/aveugle_realisateur/paire3/A.mp4`, `B.mp4` ; clé `docs/aveugle_realisateur/paire3_cle.json` |
+| 3 | voiture dans l'eau (Reel 5, gelé, jamais publié) | `videos/eau/v3/Eau_Instagram.mp4` (24,3 s, finit sur la remontée à la surface) | `essais/eau/moteur/` (20,7 s : le moteur ne sait pas ajouter un plan après le résultat ; 14 décisions du chef, 0 exigé) | h a vu la v3 la veille. Paire : `videos/aveugle_realisateur/paire3/A.mp4`, `B.mp4` ; clé `docs/aveugle_realisateur/paire3_cle.json` **Verdict h (18/11 20:14 Bruxelles) : A = moteur.** |
+
+## Résultat du test (18/11)
+
+**Moteur 2 paires sur 3 : il passe le critère.** Paire 1 perdue (avant le chef), paires 2 et 3 gagnées (avec le chef ; la 2 de
+peu). Limites : h avait vu chaque sujet avant, et en paire 3 les durées différaient (24,3 s contre 20,7 s). Conséquence : les
+Reels suivants sont montés par le moteur ; le montage à la main de Claude reste un témoin.
 
 ## Ce que le moteur ne sait pas faire
 

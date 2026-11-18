@@ -1,8 +1,9 @@
 {
  "_usage": "Règles affichées par le tableau des Reels (tools/vue_reels.py). Résumé de editorial/recette.md (le règlement du 16/11 est archivé) : à mettre à jour dans la même PR que toute décision de h qui change la recette, le rythme, l'hypothèse ou l'objectif. Le gel (n/10) et le rythme du jour sont calculés depuis statut.json, pas écrits ici. « noms » : nom court affiché par Reel (sinon tiré de experiences/INDEX.md ou CATALOGUE.md, coupé à 26 signes).",
  "artifact": "https://claude.ai/artifact/1hp9p8Pkc8NrSPxSoeWCWn",
- "maj": "2026-11-18 (h 02:53 : sujet universel ; 02:31 : condition de sortie météo)",
+ "maj": "2026-11-18 (h 19:24Z : gabarit second frein, 5 Reels, monté par le moteur)",
  "regles": [
+  "GABARIT SECOND FREIN (h 18/11 19:24Z, editorial/gabarit_second_frein.md) : pour les 5 prochains Reels, seul le sujet change ; sujet, script (six phrases, « Most people », « Car manuals say », phrase d'envoi), voix Kore conteur 0,92, légende et rythme (1 Reel/jour ~13:40Z, seul ±5 h) copiés du second frein ; montage par le moteur réalisateur verrouillé (commit 846ac89) ; T1-T7 côté script, règle des 2 s, « je » et envoi subtil suspendus ; verdict H+24 sur les 5 : ≥ 1 sur 5 > 10 k",
   "Principe (h 17/11 11:20) : un adulte doit être pris pour un adulte (ton, formulation, visuel) ; sujet : « les gens ne savaient pas », si on connaît la réponse à 2 s le Reel n'offre rien → refusé",
   "Envoi (h 17/11 16:30) : l'envie d'envoyer vient du film dès 3 s, sans jamais dire d'envoyer ; le pitch nomme à qui le spectateur pense et pourquoi il l'enverrait",
   "Touche perso (h 17/11 17:27-17:29) : la narratrice (voix Kore de femme) dit « je » et avoue l'erreur ; narration parlée comme à un ami, sans slogan ni phrase nominale (h 17/11 17:03) ; « il faut tout maxer, c'est de l'art qu'on fait »",
@@ -19,12 +20,12 @@
   "Universel (h 18/11 02:53, « pas que dans ces pays, on s'est compris ») : le geste, l'objet et l'erreur existent partout où l'on conduit, sans loi, code de la route, paiement, marque ni convention propres à un pays ; porte bloquante du moteur à sujets (public touché : 67 % hors des États-Unis)"
  ],
  "gel": {
-  "debut": "2026-11-17T12:11:00+00:00",
-  "taille": 10,
-  "texte": "test d'ouverture : forme figée jusqu'au 10e Reel (5 énigme / 5 enjeu)"
+  "debut": "2026-11-18T19:24:00+00:00",
+  "taille": 5,
+  "texte": "gabarit second frein : rien ne change sauf le sujet jusqu'au 5e Reel"
  },
  "rythme_max_jour": 2,
- "hypothese": "Ouverture énigme contre enjeu sans faute (R1-R5 figés) : écart d'abandon à 3 s ≥ 8 points sur 5 contre 5",
+ "hypothese": "Gabarit second frein, sujet seule variable, monté par le moteur : ≥ 1 Reel sur 5 > 10 k à H+24 (test d'ouverture suspendu après 8 Reels)",
  "objectif": "Cible : 1 Reel sur 5",
  "noms": {
   "en_ep04_braking": "Distance de freinage",
@@ -69,6 +70,7 @@
   "en_ep69_reclined": "Siège couché",
   "en_ep70_spare": "Galette sous 50",
   "en_ep71_heater": "Second radiateur",
-  "en_ep74_floormat": "Tapis d'hiver empilé"
+  "en_ep74_floormat": "Tapis d'hiver empilé",
+  "en_ep75_mirrorout": "Rétroviseur angle mort"
  }
 }
