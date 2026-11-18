@@ -14,7 +14,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Pronostic de h : à demander APRÈS qu'il a vu le film et AVANT qu'il voie les vues.
 
 ## Publication
-- Créneau : à fixer par h (« publie » + heure). Gabarit : 1 Reel par jour vers 13:40Z, aucun autre Reel ±5 h.
+- Feu vert : h 18/11 21:22Z « ok go » sur la v3 (son du second frein). Créneau : 19/11 13:40Z (gabarit). v1 et v2 rejetées pour le son (alarme et tic joués en entier, puis « à l'opposé de satisfaisant »).
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
