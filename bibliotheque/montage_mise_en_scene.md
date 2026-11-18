@@ -6,6 +6,7 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 
 | Document | Contenu |
 |---|---|
+| [Moteur réalisateur : mode d'emploi et test à l'aveugle (18/11)](../docs/moteur_realisateur.md) | h : « un bon scénario avec un bon montage pète plus qu'avec un mauvais » ; script dit → découpage, mise en images, bande-son par règles écrites (`tools/moteur_realisateur.py`, `tools/realisateur_canvas.js`) ; Claude ne dessine que l'objet ; test : même voix et même dessin, montage Claude contre moteur, verdict à 2 paires sur 3 |
 | [Skill film-canvas](../.claude/skills/film-canvas/SKILL.md) | méthode de réalisation : fiche de production, hook, direction artistique, storyboard, raccords, animation, contrôle en mouvement, son, validation ; [techniques Canvas](../.claude/skills/film-canvas/techniques_canvas.md) |
 
 ## En production (flat2d, motion design 2D)
