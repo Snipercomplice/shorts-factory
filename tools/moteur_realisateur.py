@@ -101,7 +101,10 @@ def roles(lignes, force=None):
 
 def voix(f):
     v = f["voix"]; lignes = f["_script"]["lines"]; ch = f["_chemin"]
-    mp3 = ch(v["mp3"]); mots = json.load(open(ch(v["mots"])))
+    mp3 = ch(v["mp3"]); mots = []
+    for w in json.load(open(ch(v["mots"]))):           # Whisper coupe parfois un mot composé (« drive » + « -thru ») : on le recolle
+        if mots and (w["w"].startswith("-") or not norm(w["w"])): mots[-1] = {**mots[-1], "w": mots[-1]["w"] + w["w"], "e": w["e"]}
+        else: mots.append(dict(w))
     sil = silences(mp3); rl = roles(lignes, f.get("roles"))
     # attribuer les mots reconnus aux phrases, dans l'ordre, par le nombre de mots de chaque phrase
     i = 0; segs = []
@@ -502,6 +505,8 @@ def controle(f, export):
         import faster_whisper  # noqa: F401
         sp = [sys.executable, f"{RACINE}/tools/spectateur.py", export, "--voix", os.path.join(f["_dir"], "voix_montee.wav"),
               "--script", f["_chemin"](f["script"]), "--sortie", os.path.join(f["_dir"], "spectateur"), "--sans-emotion"]
+        try: import torch  # noqa: F401
+        except ImportError: sp.append("--sans-evenements")   # détecteur de sons absent (torch) : le reste du spectateur tourne
         subprocess.run(sp)
     except ImportError: print("  spectateur.py : dépendances absentes (pip install faster-whisper soundfile), non lancé")
     return res

@@ -1,4 +1,5 @@
 # Historique
+- 18/11 · Moteur réalisateur, paire 3 : voiture dans l'eau portée (`essais/eau/moteur/`, dessins de la v3 de Claude) ; mots coupés par Whisper recollés (« drive-through ») ; carton qui rapetisse au lieu de déborder ; spectateur lancé sans torch. Paire A/B prête pour h.
 - 18/11 · Reel 8 rétroviseur v3 (vue de dessus + klaxon tenu, retours de h) publié sur « publie » de h ; légende et sources dans episodes/en_ep75_mirrorout/publication.json
 - 18/11 · Reel 8 « rétroviseur » v1 (en_ep75_mirrorout) : voix Kore (prise 3 sur 3, choisie par `spectateur.py`, coupée sur le texte exact), film `essais/retros/` (24,3 s, pic ×10 lum. / ×88 mouv., mix 0 bloquant) ; attend le pronostic et le « publie » de h.
 - 18/11 · Moteur réalisateur, paire 2 (rétroviseur) : h préfère le montage du moteur, de peu (klaxon calé sur le pic) ; 1 partout, la paire 3 décide.
