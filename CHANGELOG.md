@@ -1,4 +1,5 @@
 # Historique
+- 18/11 · Air recyclé publié IG 21:34Z (Facebook resté programmé au 19/11 13:40Z) ; durée et nom court ajoutés.
 - 18/11 · Pitch Reel 2 du gabarit « second frein » : les roues braquées en attendant de tourner (manuels de conduite NY et Californie), `editorial/selection/2026-11-18_roues_droites.md` ; attend h.
 - 18/11 · Reel 1 du gabarit (air recyclé) publié tout de suite (h 21:32Z « non maintenant », après « ok go ») ; exports sur tmp/export-en_ep76_recirc.
 - 18/11 · Reel 1 du gabarit : son corrigé, puis remplacé par le mix exact du second frein (`essais/recirc/moteur/son_gabarit.py`, h : « à l'opposé de satisfaisant »).
