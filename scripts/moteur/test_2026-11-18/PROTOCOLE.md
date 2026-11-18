@@ -16,3 +16,10 @@
 - **Voix (étape suivante, 2 prises Kore)** : un même script dit avec `direction` (consignes par phrase du moteur) et
   avec le profil « confidence » ; h écoute à l'aveugle, l'outil du fil « Voir et entendre » mesure l'étendue 0-2 s.
   Pas lancé cette nuit pour ne pas manger le quota de 10 voix/jour du Reel 6.
+
+## Résultat (h, 18/11 01:40 Paris)
+h : « vitre B spray B ceinture B, mais les sujets sont un peu trop "bah oui logique" ». Clé : vitres B = Claude, spray B =
+Claude, ceinture B = moteur. **Claude 2, moteur 1 : le moteur ne bat pas Claude** (seuil écrit d'avance : 2 sur 3).
+Pronostic confirmé. Conséquence : le moteur sert de filtre (portes) et de directeur de voix sur des scripts écrits à la
+main ; son générateur reste en secours. Remarque de h sur les sujets : ils échouent à R1 (un adulte devinerait la réponse),
+défaut du choix de sujet en amont, que ni le moteur à sujets ni le moteur à scripts ne contrôlent par le code.
