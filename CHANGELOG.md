@@ -1,4 +1,5 @@
 # Historique
+- 18/11 · Pitch Reel 1 du gabarit « second frein » : le bouton d'air recyclé (somnolence, manuels Kia et Hyundai), `editorial/selection/2026-11-18_air_recycle.md` ; attend h.
 - 18/11 · Gabarit « second frein » validé par h (carte, 19:24Z : « Oui, monté par le moteur ») : `editorial/gabarit_second_frein.md` fige pour 5 Reels le sujet (6 critères), le script (six phrases, « Most people », « Car manuals say », phrase d'envoi), la voix (Kore conteur 0,92), la légende et le rythme du Reel à 34 k ; montage par le moteur réalisateur verrouillé à la version du 18/11 ; verdict H+24 sur les 5 (≥ 1 sur 5 > 10 k).
 - 18/11 · Voiture dans l'eau v2 par le moteur (`essais/eau/moteur/v2/`) : ouverture « …up to here to get out » (h), nouvelle prise Kore ; le moteur répartit les mots par fins de phrase quand Whisper n'en entend pas le même nombre (« car is » pour « car's »).
 - 18/11 · Moteur réalisateur : h préfère le moteur en paire 3 (voiture dans l'eau) ; 2 paires sur 3, le moteur passe le critère et monte les Reels suivants.
