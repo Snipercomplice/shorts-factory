@@ -96,18 +96,18 @@
  },
  "son": {
   "ambiance": "en_ep67_epbbrake/camion_roule.wav",
-  "ouverture": "en_ep71_heater/1006.wav",
-  "pas": "en_ep62_radiatorcap/clock_tick.wav",
+  "ouverture": "en_ep76_recirc/alerte_1coup.wav",
+  "pas": "en_ep76_recirc/tic_1coup.wav",
   "volet": "en_ep61_blowout/fast_whoosh.wav",
   "pic": [
    "en_ep61_blowout/impact_blow.wav"
   ],
   "resultat": [
-   "clim/src/1833.wav"
+   "en_ep76_recirc/souffle_3s.wav"
   ],
   "actions": {
    "tap": "en_ep67_epbbrake/interrupteur_tap.wav",
-   "let": "clim/src/1833.wav",
+   "let": "en_ep76_recirc/souffle_3s.wav",
    "pull": "en_ep67_epbbrake/interrupteur_tap.wav",
    "touch": "en_ep62_radiatorcap/cloth_slide.wav"
   }

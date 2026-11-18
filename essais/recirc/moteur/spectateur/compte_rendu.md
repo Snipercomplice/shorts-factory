@@ -37,33 +37,33 @@ Débit moyen 4.3 syll/s. Pauses ≥ 0,15 s : 1.98 s (0.46), 3.86 s (0.16), 5.1 s
 ## Seconde par seconde
 | s | entendu | voix (dt / médiane) | son | niveau dB | lum. | mouv. | coupe | texte à l'écran |
 |---|---|---|---|---|---|---|---|---|
-| 0 | Your eyes keep | 5 (±3) |  | -14.0 | 17.4 | 1.1 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « Your eyes keep » |
-| 1 | closing on the highway, | -1 (±2) |  | -12.3 | 14.9 | 2.6 |  | « CABIN AIR »; « FRESH »; « EYESCLOSING »; « closing on the » |
+| 0 | Your eyes keep | 5 (±3) |  | -13.7 | 17.4 | 1.1 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « Your eyes keep » |
+| 1 | closing on the highway, | -1 (±2) |  | -12.2 | 14.9 | 2.6 |  | « CABIN AIR »; « FRESH »; « EYESCLOSING »; « closing on the » |
 | 2 | there's a | -2 (±5) |  | -17.7 | 17.0 | 1.3 |  | « CABIN AIR »; « FRESH »; « HIGHWAY·7QMPH »; « TAKEABREAK »; « highway. » |
-| 3 | button that can do this. | -3 (±3) |  | -16.1 | 18.7 | 1.5 |  | « CABIN AIR »; « FRESH »; « HIGHWAY·7QMPH »; « TAKEABREAK »; « A/C »; « that can do » |
-| 4 | You touch it every day. | -2 (±2) |  | -14.6 | 24.2 | 4.9 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « You touch it » |
-| 5 |  |  |  | -16.9 | 19.3 | 1.4 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « every day » |
+| 3 | button that can do this. | -3 (±3) |  | -16.0 | 18.7 | 1.5 |  | « CABIN AIR »; « FRESH »; « HIGHWAY·7QMPH »; « TAKEABREAK »; « A/C »; « that can do » |
+| 4 | You touch it every day. | -2 (±2) |  | -14.3 | 24.2 | 4.9 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « You touch it » |
+| 5 |  |  |  | -29.5 | 19.3 | 1.4 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « every day » |
 | 6 | Most people think | 4 (±4) |  | -12.8 | 17.9 | 2.1 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C » |
-| 7 | that car with | 0 (±3) |  | -13.6 | 16.3 | 0.9 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « that car with » |
-| 8 | an arrow button just | 3 (±4) |  | -14.2 | 16.5 | 1.1 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « CAR +ARROW »; « an arrow button » |
-| 9 | keeps smells out. | 4 (±3) |  | -15.2 | 15.9 | 0.5 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « RECIRCULATEDAIR »; « just keeps smells » |
-| 10 | But | 2 (±1) |  | -16.1 | 14.2 | 1.8 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C » |
-| 11 | it keeps you breathing | 3 (±4) |  | -14.7 | 15.0 | 1.0 |  | « CABIN AIR »; « FRESH »; « But it keeps » |
-| 12 | the same air, | -1 (±3) |  | -15.1 | 14.3 | 0.9 |  | « CABIN AIR »; « FRESH »; « KIA ·HYUNDAIOWNER'S MANUALS » |
-| 13 | mile after | -1 (±2) |  | -14.5 | 14.8 | 1.0 |  | « CABIN AIR »; « FRESH »; « KIA ·HYUNDAIOWNER'S MANUALS »; « SAMEAIR,AGAIN »; « mile after mile. » |
-| 14 | mile. |  |  | -24.7 | 13.4 | 0.8 |  | « CABIN AIR »; « FRESH »; « KIA ·HYUNDAIOWNER'S MANUALS »; « SAMEAIR,AGAIN »; « mile after mile. » |
-| 15 | Car manuals say | 5 (±4) |  | -13.1 | 13.9 | 1.1 |  | « CABIN AIR »; « FRESH »; « KIA ·HYUNDAIOWNER'S MANUALS »; « Car manuals say: » |
-| 16 | it can | 7 (±2) |  | -14.9 | 14.0 | 1.1 |  | « CABIN AIR »; « KIA ·HYUNDAIOWNER'S MANUALS »; « STALE »; « it can cause » |
-| 17 | cause drowsiness | -3 (±3) |  | -15.9 | 14.4 | 1.0 |  | « CABIN AIR »; « KIA ·HYUNDAIOWNER'S MANUALS »; « STALE »; « drowsiness » |
-| 18 | and loss of | -1 (±3) |  | -18.8 | 58.4 | 32.7 | 18.4 | « CABIN AIR »; « KIA ·HYUNDAIOWNER'S MANUALS »; « STALE »; « and loss of » |
-| 19 | vehicle control. | -2 (±4) |  | -17.5 | 39.2 | 5.9 | 19.5 | « CABIN AIR »; « KIA ·HYUNDAIOWNER'S MANUALS »; « STALE »; « OFFTHEROAD »; « vehicle control » |
-| 20 |  |  |  | -31.2 | 28.3 | 5.9 | 20.2, 20.9 | « CABIN AIR »; « KIA ·HYUNDAIOWNER'S MANUALS »; « STALE »; « OFFTHEROAD » |
-| 21 | Tap it off, let | 4 (±2) |  | -13.4 | 17.8 | 2.0 |  | « CABIN AIR »; « STALE »; « A/C »; « Tap it off. » |
-| 22 | outside air in. | 0 (±3) |  | -15.4 | 18.1 | 0.8 |  | « CABIN AIR »; « STALE »; « A/C »; « Let outside air » |
-| 23 | Still sleepy? | -1 (±2) |  | -18.6 | 18.3 | 0.7 |  | « CABIN AIR »; « STALE »; « A/C »; « OUTSIDEAIR »; « in. » |
-| 24 | Pull | 7 (±4) |  | -20.7 | 18.0 | 1.1 |  | « CABIN AIR »; « STALE »; « A/C »; « Still sleepy? » |
-| 25 | over. | -5 (±2) |  | -19.7 | 18.7 | 0.4 |  | « CABIN AIR »; « STALE »; « A/C »; « Pull over. » |
-| 26 | Now, send | 4 (±4) |  | -13.3 | 18.9 | 0.7 |  | « CABIN AIR »; « STALE »; « A/C »; « 1M »; « Now send this » |
-| 27 | this to someone who drives | -1 (±3) |  | -13.3 | 18.7 | 1.4 |  | « CABIN AIR »; « A/C »; « RESTAREA »; « FRESH »; « 1MI »; « to someone who » |
+| 7 | that car with | 0 (±3) |  | -13.0 | 16.3 | 0.9 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « that car with » |
+| 8 | an arrow button just | 3 (±4) |  | -13.7 | 16.5 | 1.1 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « CAR +ARROW »; « an arrow button » |
+| 9 | keeps smells out. | 4 (±3) |  | -15.6 | 15.9 | 0.5 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C »; « RECIRCULATEDAIR »; « just keeps smells » |
+| 10 | But | 2 (±1) |  | -19.1 | 14.2 | 1.8 |  | « CABIN AIR »; « FRESH »; « TAKEABREAK »; « A/C » |
+| 11 | it keeps you breathing | 3 (±4) |  | -14.2 | 15.0 | 1.0 |  | « CABIN AIR »; « FRESH »; « But it keeps » |
+| 12 | the same air, | -1 (±3) |  | -14.7 | 14.3 | 0.9 |  | « CABIN AIR »; « FRESH »; « KIA · HYUNDAIOWNER'S MANUALS » |
+| 13 | mile after | -1 (±2) |  | -14.1 | 14.8 | 1.0 |  | « CABIN AIR »; « FRESH »; « KIA · HYUNDAIOWNER'S MANUALS »; « SAMEAIR,AGAIN »; « mile after mile. » |
+| 14 | mile. |  |  | -24.6 | 13.4 | 0.8 |  | « CABIN AIR »; « FRESH »; « KIA · HYUNDAIOWNER'S MANUALS »; « SAMEAIR,AGAIN »; « mile after mile. » |
+| 15 | Car manuals say | 5 (±4) |  | -12.8 | 13.9 | 1.1 |  | « CABIN AIR »; « FRESH »; « KIA · HYUNDAIOWNER'S MANUALS »; « Car manuals say: » |
+| 16 | it can | 7 (±2) |  | -14.6 | 14.0 | 1.1 |  | « CABIN AIR »; « KIA · HYUNDAIOWNER'S MANUALS »; « STALE »; « it can cause » |
+| 17 | cause drowsiness | -3 (±3) |  | -15.6 | 14.4 | 1.0 |  | « CABIN AIR »; « KIA · HYUNDAIOWNER'S MANUALS »; « STALE »; « drowsiness » |
+| 18 | and loss of | -1 (±3) |  | -18.5 | 58.4 | 32.7 | 18.4 | « CABIN AIR »; « KIA · HYUNDAIOWNER'S MANUALS »; « STALE »; « and loss of » |
+| 19 | vehicle control. | -2 (±4) |  | -17.4 | 39.2 | 5.9 | 19.5 | « CABIN AIR »; « KIA · HYUNDAIOWNER'S MANUALS »; « STALE »; « OFFTHEROAD »; « vehicle control » |
+| 20 |  |  |  | -32.8 | 28.3 | 5.9 | 20.2, 20.9 | « CABIN AIR »; « KIA · HYUNDAIOWNER'S MANUALS »; « STALE »; « OFFTHEROAD » |
+| 21 | Tap it off, let | 4 (±2) |  | -13.3 | 17.8 | 2.0 |  | « CABIN AIR »; « STALE »; « A/C »; « Tap it off. » |
+| 22 | outside air in. | 0 (±3) |  | -15.2 | 18.1 | 0.8 |  | « CABIN AIR »; « STALE »; « A/C »; « Let outside air » |
+| 23 | Still sleepy? | -1 (±2) |  | -18.4 | 18.3 | 0.7 |  | « CABIN AIR »; « STALE »; « A/C »; « OUTSIDEAIR »; « in. » |
+| 24 | Pull | 7 (±4) |  | -20.6 | 18.0 | 1.1 |  | « CABIN AIR »; « STALE »; « A/C »; « Still sleepy? » |
+| 25 | over. | -5 (±2) |  | -19.8 | 18.7 | 0.4 |  | « CABIN AIR »; « STALE »; « A/C »; « Pull over. » |
+| 26 | Now, send | 4 (±4) |  | -13.2 | 18.9 | 0.7 |  | « CABIN AIR »; « STALE »; « A/C »; « 1M »; « Now send this » |
+| 27 | this to someone who drives | -1 (±3) |  | -13.2 | 18.7 | 1.4 |  | « CABIN AIR »; « A/C »; « RESTAREA »; « FRESH »; « 1MI »; « to someone who » |
 | 28 | home late. | -4 (±2) |  | -19.7 | 19.4 | 1.1 |  | « CABIN AIR »; « A/C »; « RESTAREA »; « FRESH »; « 1MI »; « OUTSIDEAIR »; « drives home late » |
-| 29 |  |  |  | -33.4 | 17.2 | 3.7 |  | « CABIN AIR »; « A/C »; « RESTAREA »; « FRESH »; « 1MI »; « SLEEPY? »; « FRESH AIR.PULL OVER. » |
+| 29 |  |  |  | -34.9 | 17.2 | 3.7 |  | « CABIN AIR »; « A/C »; « RESTAREA »; « FRESH »; « 1MI »; « SLEEPY? »; « FRESH AIR.PULL OVER. » |
