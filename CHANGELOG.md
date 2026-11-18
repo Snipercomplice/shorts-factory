@@ -1,4 +1,5 @@
 # Historique
+- 18/11 · Reel 8 « rétroviseur » v1 (en_ep75_mirrorout) : voix Kore (prise 3 sur 3, choisie par `spectateur.py`, coupée sur le texte exact), film `essais/retros/` (24,3 s, pic ×10 lum. / ×88 mouv., mix 0 bloquant) ; attend le pronostic et le « publie » de h.
 - 18/11 · Reel 8 « rétroviseur qui montre sa propre voiture » : lot 4 du moteur à sujets (`sujets/moteur/lot_2026-11-18d.md`, demande mesurée par recherche YouTube, n° 1 à 11/14), script du moteur (0/14 ouvertures aux 2 s, ouverture de Claude passée par `noter`), pitch accepté par h (bras N, paire 4 rééquilibrée).
 - 18/11 · Routine du jour : gel de production de la consigne en vigueur, rien produit ; analyste et étiquettes relancés (n = 52) ; delta R&D posté dans #121.
 - 18/11 · Reel 7 « tapis d'hiver » (en_ep74_floormat), premier Reel entier sorti des moteurs, sur mandat de nuit de h : condition froid du frein à main fausse (`meteo_public.py`), lot 3 du moteur à sujets (`sujets/moteur/lot_2026-11-18c.md`, toutes portes), script du moteur relu, voix choisie par `spectateur.py`, film `essais/tapis/` (pic ×4,6 lum. / ×205 mouv.) ; programmé 18/11 13:45Z.
