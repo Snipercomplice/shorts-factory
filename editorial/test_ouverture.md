@@ -25,6 +25,6 @@ Un pitch refusé par h ne consomme pas sa place : le pitch suivant reprend le m�
 | 6 | É | lecteur de carte de la pompe : tirer avant de payer (1er sujet du moteur à sujets ; pitch v3 accepté 18/11 00:17Z ; film v1 prêt ; bloqué par h 18/11 01:57Z jusqu'aux nouvelles règles) | en_ep73_skimmer | | | | | |
 | 5 | N | voiture tombée à l'eau : baisser la vitre avant que l'eau l'atteigne (v2 acceptée 17/11 21:06Z ; film v1 refusé par h, v3 prête, attend h) | en_ep72_sinking | | | | | |
 | 7 | É | tapis d'hiver posé sur le tapis d'origine (mandat de nuit ; publié en É alors que le tirage donnait N : tirage refait la nuit, graine 20261118) | en_ep74_floormat | 2026-11-18 13:36 (IG) | | | | |
-| 8 | N | rétroviseur qui montre sa propre voiture (pitch du 18/11 après-midi ; N au lieu de É pour que la paire 4 garde un É et un N) | | | | | | |
+| 8 | N | rétroviseur qui montre sa propre voiture (pitch accepté 18/11 15:34Z ; N au lieu de É pour que la paire 4 garde un É et un N ; film v1 prêt) | en_ep75_mirrorout | | | | | |
 
 **17/11 19:14 (h) : recette T1-T7 appliquée dès le Reel 4** (`../recherche/2026-11-17_transformation_en_direct_revue.md`). Paire 2 (galette, ancienne forme ; Reel 4, nouvelle) : formes mélangées, hors comparaison. Paire 1 : si le capot est refait dans la nouvelle forme, elle se lit à part. Comparaison propre : paires 3-5 (et celles dont les deux Reels ont la même forme).

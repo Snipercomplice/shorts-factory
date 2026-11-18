@@ -1,0 +1,368 @@
+<!doctype html>
+<!-- Reel « le rétroviseur qui montre sa propre voiture » (en_ep75_mirrorout), Reel 8 du test d'ouverture (bras N).
+     Sujet : moteur à sujets, lot 4 (sujets/moteur/lot_2026-11-18d.md, n° 1, toutes portes) ; pitch accepté par h le 18/11 15:34Z.
+     Script : moteur à scripts (ouverture de Claude passée par `noter`, phrases 2-5 relues), episodes/en_ep75_mirrorout/script.json.
+     Fait : NHTSA, « Blindzone Glare Elimination Mirror Method » (nhtsa.gov/node/7491) : réglage habituel, « blindzones capable
+     of hiding a vehicle still exist » ; tête contre la vitre, rétro tourné vers l'extérieur (~15°) ; la voiture qui double passe
+     du rétro intérieur au rétro extérieur sans trou.
+     Un objet : le rétroviseur conducteur, de nuit, éclairé par les phares. Jauge (T2) : « IN YOUR MIRRORS » = part de la voiture
+     voisine visible dans un rétro, sur une vue de dessus en incrustation, jusqu'au résultat.
+       A  0-4,2     gros plan du rétro (réglage « on voit sa portière ») : bande de portière, voie d'à côté vide ; à 1,22 s
+                    (« …empty, | but a car ») klaxon : la voiture surgit à côté du miroir, phare allumé, hors de la glace (idée de
+                    h, 18/11 17:03) ; jauge 0 % dès cet instant
+       B  4,2-9,15  la croyance jouée : la main gantée règle le miroir vers l'intérieur, la portière grossit (« YOUR OWN CAR »)
+       C  9,15-14,4 coupe vue de dessus : cônes des deux rétros, la portière mange le cône ; la voiture remonte du rétro intérieur
+                    dans le trou (0 %) ; creux : clignotant, la voiture dérive ; PIC 13,95 (klaxon, phares plein cadre, secousse)
+       D  14,4-19,9 gros plan : tête contre la vitre, la main tourne le miroir vers l'extérieur, la portière sort du cadre
+       E  19,9-fin  rétro intérieur en haut : les phares en sortent et entrent dans ce miroir (100 % à 21,9) ; carton
+     Voix : voix/voix.mp3 → voix_montee.wav (prise 3 coupée sur le texte exact, mots_bruts.json), décalage 0. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/retros/film.html sortie.mp4 --fps 30 --timeline essais/retros/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const RED = '#E8343A', LINE = 'rgba(220,230,242,0.85)', ICE = '#DCE6F2', HEAD = '#FFF6E6';
+// ------------------------------------------------------------------ temps (voix/mots.json, décalage 0)
+const T = {};
+T.glare = 1.22; T.reveal = 1.22; T.B = 4.2; T.adjIn = [4.9, 5.9]; T.own = 6.2; T.lose = 8.05;
+T.C = 9.15; T.cones = 9.45; T.door = 9.75; T.eats = 10.5; T.slide = [11.9, 13.0]; T.blinks = [12.95, 13.35, 13.75]; T.drift = 13.45; T.pic = 13.95;
+T.D = 14.4; T.head = 14.85; T.adjOut = [16.0, 18.9]; T.gone = 18.6;
+T.E = 19.9; T.enter = [20.75, 21.9]; T.full = 21.9; T.carton = 22.4; T.end = 24.3;
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.E, T.end]; window.COUPES = [T.C, T.D, T.E];
+const SEGS = [
+  [3.78, 0.00, "Your mirror's *empty,*", 1.38, "but a car", 2.12, "is right *beside you.*"],
+  [8.86, 4.38, "I set my mirrors", 5.60, "so I could see", 6.02, "my *own car,*", 7.02, "as if I'd *lose it.*"],
+  [13.70, 9.26, "But that *strip of door*", 10.44, "eats the next lane,", 11.92, "and a *whole car*", 12.84, "fits in the gap."],
+  [19.16, 14.54, "Rest your head", 15.00, "on the window", 15.54, "and turn the mirror *out*", 17.06, "until your car", 17.90, "just *disappears.*"],
+  [23.80, 20.18, "Now the car *slides*", 21.20, "from your inside mirror", 22.68, "*straight* into this one."]];
+const SUBS = []; for (const s of SEGS) { const end = s[0]; for (let i = 1; i < s.length; i += 2) { const a = s[i], b = i + 2 < s.length ? s[i + 2] - 0.02 : end + 0.12; SUBS.push([a, b, s[i + 1]]); } }
+
+// ------------------------------------------------------------------ état du monde
+// réglage du miroir : 0 = « on voit sa portière » (habituel), −0,35 = encore plus vers l'intérieur (croyance), 1 = BGE (tourné dehors)
+function setting(t) {
+  if (t < T.B) return 0;
+  if (t < T.C) return -0.35 * sm(T.adjIn[0], T.adjIn[1], t);
+  if (t < T.D) return 0;
+  if (t < T.E) return sm(T.adjOut[0], T.adjOut[1], t);
+  return 1;
+}
+// voisine : position derrière notre rétro (m, + = derrière) ; visible ou non
+function rearOff(t) {
+  if (t >= T.C && t < T.D) return lerp(16, 4.2, sm(T.slide[0], T.slide[1], t));            // elle remonte du rétro intérieur dans le trou
+  if (t >= T.E) return lerp(15, 4.6, sm(T.E + 0.3, T.full, t));                           // résultat : elle remonte, vue en continu
+  return 4.2;
+}
+function drift(t) { return t >= T.C && t < T.D ? 0.9 * sm(T.drift, T.pic, t) * (1 - sm(T.pic + 0.05, T.pic + 0.4, t)) : 0; }
+// part visible (jauge) : 0 dans le trou, 1 dans un des deux miroirs
+function vis(t) {
+  if (t < T.C) return 0;
+  if (t < T.D) return 1 - sm(T.slide[0] + 0.55, T.slide[1], t);
+  if (t < T.E) return 0;
+  return 1;                                                                               // vue dans le rétro intérieur puis dans celui-ci
+}
+function picK(t) { return t < T.pic - 0.02 || t >= T.D ? 0 : Math.exp(-(t - T.pic) * 3.2); }
+
+// ------------------------------------------------------------------ aides
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function vignette(k = 0.6) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 380, 1250, [[0, 'rgba(3,5,8,0)'], [1, `rgba(3,5,8,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function grain(seed, a = 0.045) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(rnd(seed * 7 + i) * 1080, rnd(seed * 13 + i * 3.1) * 1920, 2, 2); } g.restore(); }
+function tag(s, ax, ay, lx, ly, a, col = LINE, size = 28) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(ax, ay); g.lineTo(lx, ly); g.stroke();
+  g.fillStyle = col; g.beginPath(); g.arc(ax, ay, 5, 0, TAU); g.fill();
+  g.font = `600 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = lx < ax ? 'right' : 'left';
+  g.fillText(s, lx + (lx < ax ? -12 : 12), ly); g.restore(); }
+
+// ------------------------------------------------------------------ le rétroviseur en gros plan
+const M = { cx: 560, cy: 900, w: 820, h: 560 };
+function housingPath(x, y, w, h) {                      // boîtier : trapèze arrondi, plus haut côté portière (droite)
+  g.beginPath(); g.moveTo(x + 70, y + 40); g.lineTo(x + w - 40, y); g.quadraticCurveTo(x + w, y, x + w, y + 50); g.lineTo(x + w, y + h - 40);
+  g.quadraticCurveTo(x + w, y + h, x + w - 50, y + h); g.lineTo(x + 90, y + h - 30); g.quadraticCurveTo(x, y + h - 40, x + 10, y + h * 0.55);
+  g.lineTo(x + 20, y + 110); g.quadraticCurveTo(x + 24, y + 46, x + 70, y + 40); g.closePath(); }
+// image réfléchie : la route derrière nous, vers l'extérieur (gauche) ; a = réglage ; off = voisine (m derrière) ; seen = voisine dans ce miroir
+function reflection(t, gx, gy, gw, gh, a, o = {}) {
+  const pan = a * gw * 0.42;                             // tourner dehors = l'image glisse vers la droite (on voit plus à gauche)
+  const vpx = gx + gw * 0.70 + pan, vpy = gy + gh * 0.40;
+  g.fillStyle = lin(0, gy, 0, gy + gh, [[0, '#0A1019'], [0.4, '#121A26'], [0.41, '#0B0E13'], [1, '#07090C']]); g.fillRect(gx, gy, gw, gh);
+  // lueur d'horizon (ville au loin) et réverbères qui défilent
+  glow(vpx - 120, vpy - 10, 420, 'rgba(120,150,200,0.35)', 0.5);
+  for (let i = 0; i < 5; i++) { const k = ((t * 0.55 + i / 5) % 1), px = vpx - 40 - k * k * gw * 1.4, py = vpy - 30 - k * k * 260; glow(px, py, 30 + k * 80, 'rgba(255,190,120,0.8)', 0.6 * (1 - k)); }
+  // voies : notre voie (à droite, sous la portière) et la voie d'à côté (à gauche)
+  const yB = gy + gh + 40;
+  const lineAt = (u) => [vpx + (gx + gw * u - vpx), yB];  // pied d'une ligne de voie
+  g.fillStyle = '#101317'; g.beginPath(); g.moveTo(vpx, vpy); g.lineTo(gx - 600, yB); g.lineTo(gx + gw + 400, yB); g.closePath(); g.fill();
+  const dash = (u, w) => { const [bx, by] = lineAt(u); for (let i = 0; i < 9; i++) { const k0 = ((i / 9 + t * 1.6) % 1), k1 = k0 + 0.045; const p0 = k0 * k0, p1 = Math.min(1, k1 * k1);
+      g.strokeStyle = `rgba(220,226,232,${0.15 + 0.6 * p0})`; g.lineWidth = 1 + w * p0; g.beginPath(); g.moveTo(lerp(vpx, bx, p0), lerp(vpy, by, p0)); g.lineTo(lerp(vpx, bx, p1), lerp(vpy, by, p1)); g.stroke(); } };
+  dash(-0.55, 10); dash(0.35, 14);
+  g.strokeStyle = 'rgba(220,226,232,0.35)'; g.lineWidth = 4; { const [bx, by] = lineAt(-1.6); g.beginPath(); g.moveTo(vpx, vpy); g.lineTo(bx, by); g.stroke(); }
+  // la voisine, quand ce miroir la voit : phares, calandre, pare-brise
+  if (o.seen > 0.01) {
+    const k = cl(1 - (o.off - 4) / 12);                  // 0 loin, 1 tout près
+    const x = lerp(vpx - 40, gx + gw * (o.xEnd ?? 0.30), Math.pow(k, 1.4)), y = lerp(vpy + 8, gy + gh * 0.76, Math.pow(k, 1.5)), s = lerp(0.12, 1.25, Math.pow(k, 1.6));
+    g.save(); g.globalAlpha = o.seen;
+    g.fillStyle = '#05070A'; g.beginPath(); g.roundRect(x - 210 * s, y - 120 * s, 420 * s, 190 * s, 40 * s); g.fill();
+    g.fillStyle = 'rgba(120,140,170,0.25)'; g.beginPath(); g.moveTo(x - 150 * s, y - 120 * s); g.lineTo(x + 150 * s, y - 120 * s); g.lineTo(x + 115 * s, y - 200 * s); g.lineTo(x - 115 * s, y - 200 * s); g.closePath(); g.fill();
+    g.restore();
+    for (const sx of [-1, 1]) { glow(x + sx * 140 * s, y - 30 * s, 260 * s, 'rgba(255,246,230,1)', 0.9 * o.seen); g.save(); g.globalAlpha = o.seen; g.fillStyle = HEAD; g.beginPath(); g.ellipse(x + sx * 140 * s, y - 30 * s, 46 * s, 20 * s, 0, 0, TAU); g.fill(); g.restore(); }
+    glow(x, y + 60 * s, 520 * s, 'rgba(255,240,215,0.6)', 0.5 * o.seen);
+  }
+  // notre portière, sur le bord intérieur (droite) : sa largeur dépend du réglage
+  const door = Math.max(0, gw * (0.20 - 0.24 * a));      // 0 → 20 % du miroir ; tourné dehors → 0
+  if (door > 1) {
+    const x0 = gx + gw - door;
+    g.fillStyle = lin(x0, 0, gx + gw, 0, [[0, '#2C3440'], [0.35, '#3E4856'], [1, '#1A2028']]); g.fillRect(x0, gy, door + 2, gh);
+    g.fillStyle = 'rgba(200,215,235,0.25)'; g.fillRect(x0, gy, 4, gh);                    // arête de la tôle
+    g.fillStyle = '#12161C'; g.fillRect(x0 + door * 0.35, gy + gh * 0.52, door * 0.5, 16); // poignée
+    glow(x0 + door * 0.4, gy + gh * 0.3, 140, 'rgba(255,190,120,0.5)', 0.25);               // reflet d'un réverbère sur la tôle
+    if (o.doorHi > 0.01) { g.save(); g.globalAlpha = o.doorHi; g.strokeStyle = LINE; g.lineWidth = 3; g.setLineDash([12, 10]); g.strokeRect(x0 + 6, gy + 6, door - 12, gh - 12); g.restore(); }
+  }
+  return { doorX: gx + gw - door, door };
+}
+function mirror(t, o = {}) {
+  const a = o.a ?? setting(t), z = o.z ?? 1, sh = o.shake || 0;
+  g.save(); g.translate(M.cx + sh * Math.sin(t * 91), M.cy + sh * 0.7 * Math.cos(t * 77)); g.scale(z, z); g.translate(-M.cx, -M.cy);
+  // nuit hors du miroir : vitre latérale, montant, route floue
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#04060A'], [0.5, '#070A0F'], [1, '#030406']]); g.fillRect(-400, -400, 1880, 2720);
+  for (let i = 0; i < 4; i++) { const k = ((t * 0.35 + i / 4) % 1); glow(1200 - k * 1700, 520 + 260 * Math.sin(i * 2.1), 160, 'rgba(255,190,120,0.7)', 0.18 * (1 - Math.abs(k - 0.5) * 2)); }
+  if (o.behind) o.behind();                              // ce qui est derrière le rétro (la voisine), caché par le boîtier
+  // bras du rétro, vers la portière (droite)
+  g.fillStyle = '#0C0F14'; g.beginPath(); g.moveTo(M.cx + M.w / 2 - 20, M.cy - 40); g.lineTo(1180, M.cy - 140); g.lineTo(1180, M.cy + 170); g.lineTo(M.cx + M.w / 2 - 20, M.cy + 120); g.closePath(); g.fill();
+  // boîtier
+  const x = M.cx - M.w / 2, y = M.cy - M.h / 2;
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 40; housingPath(x - 26, y - 26, M.w + 52, M.h + 52);
+  g.fillStyle = lin(x, y, x, y + M.h, [[0, '#2A303A'], [0.5, '#161A21'], [1, '#0B0D11']]); g.fill(); g.restore();
+  g.strokeStyle = 'rgba(190,205,225,0.22)'; g.lineWidth = 3; housingPath(x - 26, y - 26, M.w + 52, M.h + 52); g.stroke();
+  // glace (pivote : léger trapèze selon le réglage)
+  g.save(); housingPath(x, y, M.w, M.h); g.clip();
+  const r = reflection(t, x, y, M.w, M.h, a, o);
+  // reflets de la glace
+  g.fillStyle = lin(x, y, x + M.w, y + M.h, [[0, 'rgba(255,255,255,0.06)'], [0.45, 'rgba(255,255,255,0)'], [0.55, 'rgba(255,255,255,0.03)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(x, y, M.w, M.h);
+  g.restore();
+  g.strokeStyle = '#05070A'; g.lineWidth = 10; housingPath(x, y, M.w, M.h); g.stroke();
+  // lumière d'une voiture qu'aucun miroir ne montre : elle balaie le boîtier par la gauche
+  if (o.spill > 0.01) {
+    glow(x - 120, M.cy + 120, 520, 'rgba(255,244,225,1)', 0.75 * o.spill);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.5 * o.spill; g.strokeStyle = 'rgba(255,240,220,0.9)'; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(x - 10, y + 120); g.quadraticCurveTo(x - 20, M.cy + 60, x + 60, y + M.h - 40); g.stroke(); g.restore();
+    glow(x - 260, M.cy + 420, 380, 'rgba(255,236,210,0.8)', 0.4 * o.spill);                // sur l'asphalte, sous le rétro
+  }
+  g.restore();
+  return r;
+}
+
+// ------------------------------------------------------------------ la vue de dessus (coupe) : jauge en petit, plan C en grand
+// repère : origine = notre rétro conducteur ; x vers la gauche de l'écran = vers l'extérieur ; y vers le bas = vers l'arrière ; 1 m = s px
+function topView(t, cx, cy, s, o = {}) {
+  const a = o.a ?? setting(t), off = o.off ?? rearOff(t), dr = o.drift ?? 0, LW = 3.7;
+  g.save(); g.translate(cx, cy);
+  // route
+  g.fillStyle = '#0B0E12'; g.fillRect(-LW * 1.9 * s, -6 * s, LW * 3.0 * s, 26 * s);
+  const dashes = (x) => { for (let i = -3; i < 10; i++) { const yy = ((i * 3.2 + t * 9) % 32) - 6; g.fillStyle = 'rgba(220,226,232,0.55)'; g.fillRect(x * s - 2, yy * s, 4, 1.4 * s); } };
+  dashes(-LW * 0.62);
+  g.fillStyle = 'rgba(220,226,232,0.35)'; g.fillRect(-LW * 1.62 * s - 2, -6 * s, 4, 26 * s); g.fillRect(LW * 0.95 * s, -6 * s, 4, 26 * s);
+  const ox = dr * LW * 0.45;                            // dérive de notre voiture (pic)
+  // cônes : rétro intérieur (depuis le centre, vers l'arrière) et rétro conducteur
+  const cone = (px, py, a0, a1, col, al) => { g.save(); g.globalAlpha = al; g.fillStyle = col; g.beginPath(); g.moveTo(px * s, py * s);
+    g.lineTo((px - Math.sin(a0) * 30) * s, (py + Math.cos(a0) * 30) * s); g.lineTo((px - Math.sin(a1) * 30) * s, (py + Math.cos(a1) * 30) * s); g.closePath(); g.fill(); g.restore(); };
+  const ca = o.cones ?? 1;
+  if (ca > 0.01) {
+    g.save(); g.beginPath(); g.rect(-LW * 1.9 * s, -6 * s, LW * 3.0 * s, 26 * s); g.clip();
+    cone(0.9 + ox, 0.5, -0.19, 0.19, 'rgba(190,210,240,0.22)', ca);                       // rétro intérieur
+    const deg = Math.PI / 180, i0 = lerp(-2, 16, a) * deg, i1 = lerp(16, 36, a) * deg;     // rétro conducteur : habituel 0-16°, dehors 16-36°
+    cone(ox, 0, i0, i1, 'rgba(190,210,240,0.30)', ca);
+    // la part du cône que mange notre portière (habituel) : hachurée
+    if (a < 0.6 && (o.doorHi ?? 0) > 0.01) { g.save(); g.globalAlpha = (o.doorHi) * (1 - a / 0.6); g.beginPath(); g.moveTo(ox * s, 0); g.lineTo((ox - Math.sin(i0) * 30) * s, Math.cos(i0) * 30 * s);
+      g.lineTo((ox - Math.sin(Math.max(i0, 5 * deg)) * 30) * s, Math.cos(5 * deg) * 30 * s); g.closePath(); g.fillStyle = 'rgba(232,52,58,0.35)'; g.fill(); g.restore(); }
+    g.restore();
+  }
+  // notre voiture (vue de dessus) : capot vers le haut
+  const car = (x, y, col, line, lit) => { g.save(); g.translate(x * s, y * s);
+    g.fillStyle = col; g.beginPath(); g.roundRect(-0.95 * s, -1.6 * s, 1.9 * s, 4.6 * s, 0.45 * s); g.fill();
+    g.strokeStyle = line; g.lineWidth = Math.max(1.5, s * 0.06); g.stroke();
+    g.fillStyle = 'rgba(120,140,170,0.35)'; g.beginPath(); g.roundRect(-0.75 * s, -0.7 * s, 1.5 * s, 0.9 * s, 0.2 * s); g.fill();
+    g.fillStyle = 'rgba(120,140,170,0.25)'; g.beginPath(); g.roundRect(-0.72 * s, 1.8 * s, 1.44 * s, 0.6 * s, 0.2 * s); g.fill();
+    if (lit) { glow(-0.55 * s, -1.75 * s, 2.6 * s, 'rgba(255,246,230,1)', 0.35); glow(0.55 * s, -1.75 * s, 2.6 * s, 'rgba(255,246,230,1)', 0.35); }
+    g.restore(); };
+  car(0.9 + ox, 0.9, '#2B323D', 'rgba(220,230,242,0.6)', true);                          // nous (rétro conducteur à x = 0, y = 0)
+  // clignotant gauche (creux)
+  if (o.blink > 0.01) { g.save(); g.globalAlpha = o.blink; g.fillStyle = '#FFB13B'; g.beginPath(); g.arc((0.05 + ox) * s, -1.5 * s, 0.22 * s, 0, TAU); g.arc((0.05 + ox) * s, 3.4 * s, 0.22 * s, 0, TAU); g.fill(); g.restore(); glow((0.05 + ox) * s, -1.5 * s, 1.4 * s, 'rgba(255,177,59,1)', 0.6 * o.blink); }
+  // la voisine, voie de gauche
+  const v = o.vis ?? vis(t), vc = v > 0.5 ? 'rgba(220,230,242,0.85)' : RED;
+  car(-LW + 0.9, off - 0.9, v > 0.5 ? '#2B323D' : '#3A1C20', vc, true);
+  if (o.miniTag) { g.save(); g.font = `600 ${Math.max(18, s * 0.42)}px Inter, Arial, sans-serif`; g.fillStyle = vc; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(v > 0.5 ? 'SEEN' : 'HIDDEN', (-LW - 0.4) * s, (off + 1.2) * s); g.restore(); }
+  g.restore();
+}
+function gauge(t, a = 1, o = {}) {                         // T2 : incrustation en haut, vue de dessus + pourcentage
+  if (a < 0.01) return; const v = o.vis ?? vis(t);
+  g.save(); g.globalAlpha = a;
+  g.fillStyle = 'rgba(4,6,9,0.78)'; g.beginPath(); g.roundRect(130, 120, 820, 330, 18); g.fill();
+  g.strokeStyle = 'rgba(220,230,242,0.28)'; g.lineWidth = 2; g.stroke();
+  g.save(); g.beginPath(); g.roundRect(150, 140, 380, 290, 12); g.clip(); topView(t, 400, 190, 22, { ...o, cones: 1 }); g.restore();
+  g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('IN YOUR MIRRORS', 570, 210);
+  g.font = '800 120px Inter, Arial, sans-serif'; g.fillStyle = v > 0.5 ? ICE : RED; g.fillText(`${Math.round(v * 100)} %`, 565, 330);
+  g.restore(); }
+
+// ------------------------------------------------------------------ gants
+function gloveSide(x, y, rot, s = 1, a = 1) {            // main gantée, paume vers le miroir, doigts vers le haut
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 30; g.shadowOffsetY = 14;
+  g.fillStyle = '#1C1F25'; g.fillRect(-72, 70, 144, 600);
+  g.fillStyle = '#2F343C'; g.beginPath(); g.ellipse(0, 20, 82, 96, 0, 0, TAU); g.fill();
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(-70 + i * 37, -118 + Math.abs(i - 1.5) * 12, 32, 116, 16); g.fill(); }
+  g.beginPath(); g.roundRect(-124, -8, 34, 90, 16); g.fill();
+  g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(190,200,215,0.2)'; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 20, 62, 72, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  glow(-30, -40, 160, 'rgba(255,200,140,0.6)', 0.12);
+  g.restore(); }
+
+// ------------------------------------------------------------------ plans
+function neighbor(t, k) {                                 // la voiture d'à côté, hors du miroir : avant gauche, phare allumé
+  if (k < 0.01) return; const dx = lerp(-460, 0, k) + 6 * Math.sin(t * 2.3);
+  g.save(); g.translate(dx, 0);
+  glow(330, 1235, 520, 'rgba(255,244,225,1)', 0.85 * k);
+  g.fillStyle = '#07090C'; g.beginPath(); g.moveTo(-200, 1105); g.lineTo(300, 1130); g.quadraticCurveTo(400, 1150, 420, 1250); g.lineTo(400, 1355); g.lineTo(-200, 1385); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(120,140,170,0.22)'; g.beginPath(); g.moveTo(-200, 1035); g.lineTo(200, 1052); g.lineTo(300, 1128); g.lineTo(-200, 1104); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(210,222,238,0.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-200, 1106); g.lineTo(300, 1131); g.quadraticCurveTo(398, 1152, 418, 1250); g.stroke();
+  g.fillStyle = HEAD; g.beginPath(); g.ellipse(335, 1235, 62, 22, -0.12, 0, TAU); g.fill();
+  g.fillStyle = '#030405'; g.beginPath(); g.arc(150, 1400, 120, Math.PI, TAU); g.fill();                 // passage de roue
+  g.fillStyle = '#111419'; g.beginPath(); g.arc(150, 1412, 98, Math.PI, TAU); g.fill();
+  g.strokeStyle = 'rgba(200,210,225,0.25)'; g.lineWidth = 4; g.beginPath(); g.arc(150, 1412, 60, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+  g.restore(); }
+function shotA(t) {                                      // v3 (h 18/11 18:24) : sur « but a car », coupe sur la vue de dessus (même langage qu'au milieu)
+  const hit = t >= T.reveal ? Math.exp(-(t - T.reveal) * 5) : 0;
+  if (t < T.reveal) {                                     // le miroir vide, rien d'autre
+    mirror(t, { a: 0, spill: 0, z: lerp(1.04, 1, sm(0, 3.5, t)) });
+    vignette(); grain(Math.floor(t * 12)); return;
+  }
+  g.fillStyle = '#05070A'; g.fillRect(0, 0, 1080, 1920);
+  const s = lerp(104, 92, sm(T.reveal, T.reveal + 0.5, t)), cx = 690, cy = 470;
+  g.save(); if (hit > 0.02) g.translate(Math.sin(t * 91) * hit * 22, Math.cos(t * 77) * hit * 14);
+  topView(t, cx, cy, s, { a: 0, off: 4.2, vis: 0, cones: 1, drift: 0 });
+  // le klaxon de la voisine : ondes qui partent de son avant
+  const nx = cx + (-3.7 + 0.9) * s, ny = cy + (4.2 - 0.9 - 1.6) * s;
+  const hornEnd = 3.8; for (let i = 0; i < 12; i++) { const t0 = T.reveal + i * (i < 3 ? 0.12 : 0.24) + (i >= 3 ? -0.36 : 0), u = (t - t0) / 0.7; if (u < 0 || u > 1 || t0 > hornEnd - 0.2) continue;
+    g.save(); g.globalAlpha = (1 - u) * 0.8; g.strokeStyle = RED; g.lineWidth = 6; g.beginPath(); g.arc(nx, ny, 60 + u * 260, -Math.PI * 0.95, -Math.PI * 0.05); g.stroke(); g.restore(); }
+  glow(nx, ny + 2.2 * s, 3.4 * s, 'rgba(232,52,58,1)', 0.35 + 0.4 * hit);
+  g.restore();
+  if (hit > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,250,245,${0.75 * Math.max(0, 1 - (t - T.reveal) / 0.1)})`; g.fillRect(0, 0, 1080, 1920);
+    g.fillStyle = `rgba(232,52,58,${0.3 * hit})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  const la = ss(T.reveal + 0.35, T.reveal + 0.65, t);
+  if (la > 0.01) { const ay = cy + (4.2 - 0.9 + 2.6) * s, ax = nx - 0.95 * s; g.save(); g.globalAlpha = la; g.strokeStyle = RED; g.fillStyle = RED; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(ax, ay); g.lineTo(90, 1160); g.stroke(); g.beginPath(); g.arc(ax, ay, 5, 0, TAU); g.fill();
+    g.font = '600 34px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('NOT IN', 70, 1205); g.fillText('YOUR MIRROR', 70, 1248); g.restore(); }
+  tag('YOU', cx + 0.9 * s + 0.95 * s, cy + 1.2 * s, 960, cy + 1.2 * s - 150, la * 0.9);
+  g.save(); g.globalAlpha = ss(T.reveal + 0.1, T.reveal + 0.4, t); g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'left'; g.fillText('IN YOUR MIRRORS', 90, 130);
+  g.font = '800 96px Inter, Arial, sans-serif'; g.fillStyle = RED; g.fillText('0 %', 84, 230); g.restore();
+  vignette(0.55); grain(Math.floor(t * 12));
+}
+function shotB(t) {
+  const z = lerp(1, 0.9, sm(T.B, T.B + 1.0, t));
+  const r = mirror(t, { z, spill: 0.55, doorHi: ss(T.own - 0.1, T.own + 0.3, t) * (1 - ss(T.C - 0.4, T.C, t)) });
+  // la main règle la glace vers l'intérieur (pousse le bord extérieur)
+  const push = sm(T.adjIn[0] - 0.5, T.adjIn[0], t) * (1 - sm(T.adjIn[1] + 0.2, T.adjIn[1] + 0.8, t));
+  gloveSide(lerp(300, 260, sm(T.adjIn[0], T.adjIn[1], t)) , lerp(1500, 1010, push), -0.25, 0.8, push);
+  const dx = M.cx + (r.doorX + r.door / 2 - M.cx) * z;
+  tag('YOUR OWN CAR', dx, M.cy - 120 * z, 720, 520, ss(T.own, T.own + 0.3, t) * (1 - ss(T.C - 0.4, T.C, t)));
+  gauge(t, 1, { vis: 0, off: 4.2, a: -0.35 * sm(T.adjIn[0], T.adjIn[1], t) });
+  vignette(); grain(Math.floor(t * 12));
+}
+function shotC(t) {
+  const p = picK(t), dark = lerp(1, 0.55, sm(T.slide[1], T.blinks[0], t));
+  const blink = T.blinks.reduce((m, b) => Math.max(m, ss(b - 0.02, b + 0.03, t) * (1 - ss(b + 0.18, b + 0.26, t))), 0);
+  g.fillStyle = '#05070A'; g.fillRect(0, 0, 1080, 1920);
+  const wipe = sm(T.C, T.C + 0.45, t);
+  g.save(); if (p) g.translate(Math.sin(t * 91) * p * 22, Math.cos(t * 77) * p * 14);
+  g.beginPath(); g.rect(0, 0, 1080, 1920 * wipe + 2); g.clip();
+  topView(t, 690, 470, 92, { cones: ss(T.cones - 0.1, T.cones + 0.4, t), doorHi: ss(T.door, T.door + 0.3, t), blink, drift: drift(t), miniTag: true });
+  g.restore();
+  if (dark < 1) { g.save(); g.fillStyle = `rgba(0,0,0,${1 - dark})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  // étiquettes fines
+  const la = 1 - ss(T.blinks[0] - 0.3, T.blinks[0], t);
+  tag('YOUR DOOR', 655, 640, 900, 420, ss(T.door, T.door + 0.3, t) * la);
+  tag('SIDE MIRROR SEES', 470, 1150, 340, 1290, ss(T.cones + 0.3, T.cones + 0.6, t) * la);
+  tag('INSIDE MIRROR', 760, 1560, 820, 1700, ss(T.cones + 0.5, T.cones + 0.8, t) * la * 0.9);
+  { const off = rearOff(t), y = 470 + (off - 0.9) * 92; tag('BLIND ZONE', 150, Math.min(1500, y), 120, Math.min(1500, y) - 160, ss(T.slide[1] - 0.2, T.slide[1] + 0.2, t) * la, RED); }
+  g.save(); g.globalAlpha = ss(T.C + 0.6, T.C + 1.0, t) * 0.7 * la; g.font = '600 26px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'center'; g.fillText('NHTSA · BLINDZONE MIRROR METHOD', 540, 1820); g.restore();
+  // jauge seule en haut (le plan est la vue de dessus) : le pourcentage
+  g.save(); g.globalAlpha = ss(T.C + 0.2, T.C + 0.5, t); g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'left'; g.fillText('IN YOUR MIRRORS', 90, 130);
+  const v = vis(t); g.font = '800 96px Inter, Arial, sans-serif'; g.fillStyle = v > 0.5 ? ICE : RED; g.fillText(`${Math.round(v * 100)} %`, 84, 230); g.restore();
+  if (t >= T.pic - 0.02) {                               // PIC : ses phares en plein cadre, le klaxon ; tout le cadre change
+    g.save(); g.globalCompositeOperation = 'lighter';
+    g.fillStyle = rad(160, 980, 0, 1500, [[0, `rgba(255,248,235,${0.98 * p})`], [0.35, `rgba(255,236,210,${0.7 * p})`], [1, 'rgba(255,200,160,0)']]); g.fillRect(0, 0, 1080, 1920);
+    g.fillStyle = `rgba(232,52,58,${0.35 * p})`; g.fillRect(0, 0, 1080, 1920);
+    const fl = Math.max(0, 1 - (t - T.pic) / 0.12); g.fillStyle = `rgba(255,250,245,${0.9 * fl})`; g.fillRect(0, 0, 1080, 1920);
+    g.restore();
+  }
+  vignette(0.55 + 0.25 * (1 - dark)); grain(Math.floor(t * 12));
+}
+function shotD(t) {
+  const a = setting(t);
+  const r = mirror(t, { a, z: lerp(0.94, 1, sm(T.D, T.D + 0.8, t)) });
+  // tête contre la vitre : repère au bord gauche du cadre (la vitre conducteur)
+  const ha = ss(T.head - 0.1, T.head + 0.3, t) * (1 - ss(T.adjOut[0] + 0.6, T.adjOut[0] + 1.0, t));
+  if (ha > 0.01) { g.save(); g.globalAlpha = ha; g.font = '600 30px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'center'; g.fillText('HEAD AGAINST THE WINDOW', 540, 560);
+    g.strokeStyle = 'rgba(220,230,242,0.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(330, 590); g.lineTo(750, 590); g.stroke(); g.restore(); }
+  // la main pousse le bord intérieur : la glace tourne vers l'extérieur
+  const push = ss(T.adjOut[0] - 0.4, T.adjOut[0], t) * (1 - ss(T.adjOut[1] - 0.1, T.adjOut[1] + 0.4, t));
+  gloveSide(lerp(860, 900, sm(T.adjOut[0], T.adjOut[1], t)), lerp(1560, 1060, push), 0.22, 0.8, push);
+  // arc de rotation (sens)
+  const ra = ss(T.adjOut[0], T.adjOut[0] + 0.3, t) * (1 - ss(T.adjOut[1] - 0.3, T.adjOut[1], t));
+  if (ra > 0.01) { g.save(); g.globalAlpha = ra; g.strokeStyle = LINE; g.lineWidth = 3; g.beginPath(); g.arc(M.cx, M.cy - 380, 220, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+    g.fillStyle = LINE; g.beginPath(); const ex = M.cx + Math.cos(Math.PI * 1.15) * 220, ey = M.cy - 380 + Math.sin(Math.PI * 1.15) * 220; g.moveTo(ex - 6, ey - 14); g.lineTo(ex - 20, ey + 10); g.lineTo(ex + 10, ey + 6); g.fill(); g.restore();
+    g.save(); g.globalAlpha = ra; g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'center'; g.fillText('OUT', M.cx - 250, M.cy - 520); g.restore(); }
+  gauge(t, 1, { vis: 0, off: 4.2, a });
+  vignette(); grain(Math.floor(t * 12));
+}
+function shotE(t) {
+  const off = rearOff(t), k = sm(T.enter[0], T.enter[1], t);
+  mirror(t, { a: 1, seen: k, off: lerp(9, 4.4, k), xEnd: 0.35, z: 1 + 0.03 * sm(T.enter[1], T.carton, t) });
+  // rétro intérieur, en haut : les phares y sont, puis en sortent par la gauche
+  const ia = ss(T.E, T.E + 0.3, t) * (1 - ss(T.carton - 0.2, T.carton + 0.1, t));
+  if (ia > 0.01) { g.save(); g.globalAlpha = ia; const x = 300, y = 520, w = 480, h = 120;
+    g.fillStyle = '#0B0D11'; g.beginPath(); g.roundRect(x - 14, y - 14, w + 28, h + 28, 40); g.fill();
+    g.save(); g.beginPath(); g.roundRect(x, y, w, h, 30); g.clip(); g.fillStyle = lin(0, y, 0, y + h, [[0, '#0F1520'], [1, '#06080B']]); g.fillRect(x, y, w, h);
+    const px = lerp(x + w * 0.55, x - 120, sm(T.E + 0.4, T.enter[0] + 0.45, t)), sc = lerp(0.5, 1.1, sm(T.E, T.enter[0] + 0.45, t));
+    for (const sx of [-1, 1]) { glow(px + sx * 50 * sc, y + h * 0.62, 90 * sc, 'rgba(255,246,230,1)', 0.9); g.fillStyle = HEAD; g.beginPath(); g.ellipse(px + sx * 50 * sc, y + h * 0.62, 16 * sc, 7 * sc, 0, 0, TAU); g.fill(); }
+    g.restore(); g.strokeStyle = 'rgba(190,205,225,0.3)'; g.lineWidth = 3; g.beginPath(); g.roundRect(x, y, w, h, 30); g.stroke();
+    g.font = '600 26px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'center'; g.fillText('INSIDE MIRROR', x + w / 2, y - 38); g.restore(); }
+  gauge(t, 1 - ss(T.carton - 0.1, T.carton + 0.2, t), { vis: k, off, a: 1 });
+  carton(t);
+  vignette(); grain(Math.floor(t * 12));
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.fillStyle = `rgba(4,6,9,${0.45 * a})`; g.fillRect(0, 0, 1080, 1920); g.globalAlpha = a; g.translate(540, 900); g.scale(sc, sc);
+  g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-400, -170); g.lineTo(400, -170); g.moveTo(-400, 170); g.lineTo(400, 170); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F4F1EA'; g.font = '800 110px Inter, Arial, sans-serif'; g.fillText('MIRROR OUT.', 0, -70);
+  g.fillStyle = '#FFFFFF'; g.font = '900 116px Inter, Arial, sans-serif'; g.fillText('NO GAP.', 0, 78);
+  g.restore(); }
+
+// ------------------------------------------------------------------ sous-titres (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1440, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 960 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore(); }
+
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['reveal', T.reveal], ['B', T.B], ['adjIn', T.adjIn[0]], ['own', T.own], ['C', T.C], ['cones', T.cones], ['slide', T.slide[0]],
+  ['b1', T.blinks[0]], ['b2', T.blinks[1]], ['b3', T.blinks[2]], ['pic', T.pic], ['D', T.D], ['adjOut', T.adjOut[0]], ['gone', T.gone],
+  ['E', T.E], ['enter', T.enter[0]], ['full', T.full], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.D) shotC(t); else if (t < T.E) shotD(t); else shotE(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
