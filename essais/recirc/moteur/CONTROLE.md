@@ -16,7 +16,8 @@ Contraste du pic (18,41 s) : luminance ×5,0, mouvement ×131 sur la médiane ; 
 6. **0-1,5 s** : enjeu (alerte rouge pulsée + « Your eyes keep closing on the highway », voix à 0,0 s) et rupture (paupières noires à 0,9 s).
 
 ## Son (`tools/ecoute_mix.py`, sans Gemini)
-−14,3 LUFS, crête −3,4 dBTP, 0 écrêtage : 0 bloquant. 7 points à revoir, tous dans le mix du moteur verrouillé (pas modifiable pendant le gabarit) : pic 45 ms en avance, attaques molles (pic 80 ms, tap 110 ms), fond à moins de 6 dB de la voix à 6, 9 et 10 s (souffle du volet et coupe), fond moyen −11,8 dB sous la voix (cible ≈ −20). L'oreille de h tranche.
+v1 (rejetée par h 21:02Z « c'est quoi ce son en arrière-plan ») : l'alarme Mixkit 1006 (13,8 s, un bip toutes les 1,2 s) et le tic d'horloge (11,7 s) jouaient en entier, car le moteur pose un son jusqu'à la fin du fichier ; fond à −11,8 dB sous la voix.
+v2 : un seul bip (`son/en_ep76_recirc/alerte_1coup.wav`), un seul tic par cran (`tic_1coup.wav`), souffle de 3 s (`souffle_3s.wav`). −14,2 LUFS, crête −3,8 dBTP, 0 bloquant ; fond à −15 dB sous la voix pendant qu'elle parle, −16 dans les respirations ; plus aucun masquage. Restent 2 points du mix verrouillé : attaques molles du pic (80 ms) et du tap (110 ms). L'oreille de h tranche.
 
 ## Spectateur (`tools/spectateur.py`)
 Premier mot à 0,0 s ; 7 mots en 2 s ; étendue 11 demi-tons ; chaque mot du script entendu. Pauses longues : 1,24 s à 5,1 s, 1,12 s à 14,2 s, 1,48 s au pic (19,8 s). Compte rendu : `spectateur/compte_rendu.md`.

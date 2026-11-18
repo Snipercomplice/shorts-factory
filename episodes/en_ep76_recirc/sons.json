@@ -1,6 +1,6 @@
 {
  "licence": "Mixkit Sound Effects Free License — https://mixkit.co/license/#sfxFree",
- "note": "Sons repris des épisodes cités (déjà téléchargés et vérifiés) ; rôle de chacun dans essais/recirc/moteur/fiche.json → sons.",
+ "note": "Sons repris des épisodes cités (déjà téléchargés et vérifiés) ; rôle de chacun dans essais/recirc/moteur/fiche.json → sons. Extraits d'un coup coupés dans /mnt/project-files/son/en_ep76_recirc/ (le moteur joue un fichier jusqu'au bout).",
  "sons": {
   "camion_roule": {
    "id": 1621,
@@ -68,5 +68,10 @@
    "fichier": "/mnt/project-files/son/clim/src/1833.wav",
    "manifeste": "/mnt/project-files/son/clim/MANIFEST.md"
   }
+ },
+ "extraits": {
+  "alerte_1coup.wav": "1006, 0-0,62 s",
+  "tic_1coup.wav": "1059, 0,05-0,42 s",
+  "souffle_3s.wav": "1833, 0,4-3,4 s"
  }
 }
