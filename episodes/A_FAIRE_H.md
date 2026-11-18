@@ -3,7 +3,9 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel 5 « jusqu'ici » (voiture tombée à l'eau, `videos/eau/v1/Eau_Instagram.mp4`, 23,3 s) : regarder, écouter, dire « publie » + créneau (18/11 au plus tôt) + pronostic, ou ce qui cloche (fil « Produire le Reel voiture tombée à l'eau »)
+- Reel 8 « rétroviseur qui montre sa propre voiture » : dire oui ou non au pitch (`editorial/selection/2026-11-18_retros_angle_mort.md`) ; si non, le n° 2 est la jauge d'huile (fil « Produire le prochain Reel avec les moteurs »)
+- Reel 7 « tapis d'hiver » (publié 18/11 14:36 Bruxelles, mandat de nuit) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire et publier le Reel de la nuit »)
+- Reel 5 « jusqu'ici » v3 (voiture tombée à l'eau, `videos/eau/v3/Eau_Instagram.mp4`) : bloqué jusqu'aux nouvelles règles (sujets, scripts, « Voir et entendre ») ; rien à faire pour h avant la revérification
 - Ligne T4 de la recette à trancher : « résultat à 82-88 % » et « fin ≤ 1,5 s après » ne tiennent pas ensemble sur 25 s (le radiateur a gardé la fin courte : résultat à 85-91 %) ; fil « Produire le Reel 4 second radiateur »
 - Reel « capot qui fume » (en ligne 17/11 22:47 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire le Reel capot qui fume »)
 - Reel « siège couché » (publié 17/11 19:02) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres. Reel « galette » v2 (publié 17/11 23:10) : pronostic aussi, avant les chiffres (fil « Pitcher le prochain Reel du test »)
@@ -23,4 +25,3 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
 - Reel lavage en hiver (en_ep57_winterwash, 1er A7-A9, publié 16/11 18:36 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k) dans la fiche avant de regarder les premiers chiffres (fil « Produire le Reel lavage en hiver »)
-- Vidéo longue FR ép. 1 : choisir la miniature et le titre sur le fil simulé (`videos/fr_long_01_monoxyde/fil_miniatures.png` dans les fichiers du projet) ; proposition : « ÇA SENT / ÇA, NON » + « Ton Nez Te Protège du Gaz… Sauf de Celui-Là » (fil « Analyser la vidéo de référence »)

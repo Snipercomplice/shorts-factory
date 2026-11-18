@@ -5,6 +5,8 @@ Usage :
   python3 tools/voix_gemini.py episodes/<id>             # → episodes/<id>/voix.mp3 (montage YouTube)
   python3 tools/voix_gemini.py episodes/<id> --tiktok    # → episodes/<id>/voix_tiktok.mp3 (lignes TikTok insérées)
   python3 tools/voix_gemini.py --long episodes_fr/<id>   # vidéo longue FR : voix Algieba par paragraphe (tools/voix_long.py)
+Script du moteur (tools/moteur_scripts.py, 18/11) : "direction" dans script.json remplace le profil (intonation et
+émotion phrase par phrase, écrites depuis le champ "ton" de chaque ligne).
 Dialogue à deux voix (17/11, Reel « ce que papa dit ») : dans script.json, "speakers": {"Narrator": "Kore", "Dad": "Algenib"}
 et "speaker" sur chaque ligne ; "voice_style": "dialogue" ; une seule requête multiSpeakerVoiceConfig (même API, même licence).
 
@@ -96,6 +98,26 @@ Pace: normal speaking speed, small breaths between sentences, a short beat befor
 Read only the transcript, word for word, nothing added.
 #### TRANSCRIPT
 """,
+# « secret_pompe » (18/11, Reel 6 lecteur de carte de la pompe ; h 18/11 01:18 « il faut aussi l'intonation, l'émotion ») :
+# même narratrice ; 0-2 s plus bas et tendu (un secret), le « je » avec un vrai regret, la fin posée comme un mécanicien
+            "secret_pompe": """# AUDIO PROFILE
+A young American woman, late twenties, with a clear, light female voice, telling a close friend something she wishes
+someone had told her. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.
+## THE SCENE
+Night, an empty gas station, only the pump screen glowing. She leans in close to her friend, standing right at the pump.
+### DIRECTOR'S NOTES
+Style: a real person talking, never a trailer, never an announcer, never a sales voice, no smile.
+First sentence: quieter and tense, close, as if sharing a secret she does not want anyone else at the station to hear;
+a little slower on "fake", a small held beat before "and you'd never know by looking", which drops lower.
+The "I" sentences: genuine regret, a small breath before them, a bit annoyed at herself; slower and heavier on
+"and never the thing I stuck my card in", like she still can't believe it.
+"It clips right over the real one": plain and matter-of-fact, a touch of quiet disbelief on "copies your card".
+Last sentence: calm, grounded and unhurried, like a mechanic who has seen this a hundred times telling a friend exactly
+what to do; falling, settled intonation on "pull" and on "go pay inside".
+Pace: normal speaking speed, small natural breaths between sentences.
+Read only the transcript, word for word, nothing added.
+#### TRANSCRIPT
+""",
 # « dialogue » (17/11, Reel « ce que papa dit ») : narratrice Kore + papa (voix d'homme) ; humour pince-sans-rire
             "dialogue": """# AUDIO PROFILE
 Two voices for a funny animated car Short.
@@ -135,7 +157,8 @@ def main():
     ep = sys.argv[1].rstrip("/")
     tiktok = "--tiktok" in sys.argv
     script = json.load(open(f"{ep}/script.json"))
-    profil = PROFILES.get(script.get("voice_style"), PROFILE)
+    # "direction" : consignes écrites par tools/moteur_scripts.py à partir du `ton` de chaque phrase (18/11)
+    profil = script.get("direction") or PROFILES.get(script.get("voice_style"), PROFILE)
     if script.get("ligne_cle"):   # brief §2 ter C6 (1/11) : une seule phrase appuyée, respiration avant, plus lente
         profil = profil.replace("#### TRANSCRIPT", (
             f'The ONE sentence the listener must remember is: "{script["ligne_cle"]}". Take a clear half-second breath '

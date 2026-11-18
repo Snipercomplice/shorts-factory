@@ -1,0 +1,345 @@
+<!doctype html>
+<!-- Reel « le tapis d'hiver » (en_ep74_floormat), Reel 7 du test d'ouverture (bras É, tiré au sort graine 20261118).
+     Sujet venu du moteur à sujets (lot 3, sujets/moteur/lot_2026-11-18c.md, toutes portes passées) ; script : ouverture du
+     moteur à scripts, phrases 2-5 relues par Claude (episodes/en_ep74_floormat/script.json).
+     Fait : manuel Mazda (Floor Mat) « the retention pins can only keep one floor mat from sliding forward » ; « If using an
+     all-weather mat for winter use always remove the original floor mat » ; tapis libre = gêne l'accélérateur et le frein.
+     Un lieu : le plancher conducteur, de nuit, vu de dessus, éclairé par le tableau de bord. Jauge (T2) : la cote « GAP »
+     entre le bord du tapis et la pédale d'accélérateur, à l'écran jusqu'au résultat.
+       A  0-3,6      plancher : deux tapis empilés ; la botte freine, le tapis du dessus avance d'un cran ; la cote fond
+       B  3,6-9,05   la croyance jouée : le tapis caoutchouc se soulève (le tapis d'origine et sa goupille dessous) puis
+                     retombe dessus ; une goutte de neige salée tombe de la botte sur le caoutchouc
+       C  9,05-12,75 coupe du plancher : la goupille traverse le tapis d'origine seulement ; le tapis du dessus glisse
+       D  12,75-18,95 même cadre que A, plus sombre (creux) : trois freinages, trois crans ; le bord touche la pédale :
+                     PIC 17,38 (la pédale s'enfonce, le rouge du compte-tours envahit le cadre, éclair, secousse)
+       E  18,95-fin  la main gantée sort le tapis d'origine ; le caoutchouc retombe, sa goupille tourne et se verrouille
+                     (loupe, clic 21,45) ; la cote revient ; carton « ONE MAT. HOOKED. »
+     Voix : voix/voix_montee.wav (reperes.json), décalage 0. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/tapis/film.html sortie.mp4 --fps 30 --timeline essais/tapis/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const RED = '#E8343A', LINE = 'rgba(220,230,242,0.85)', ICE = '#DCE6F2';
+// ------------------------------------------------------------------ temps (voix/reperes.json, décalage 0)
+const T = {};
+T.press0 = 0.25; T.B = 3.6; T.lift = [4.0, 4.9]; T.drop = 6.12; T.slush = 7.45;
+T.C = 9.05; T.post = 9.95; T.slideC = 11.62;
+T.D = 12.75; T.presses = [13.55, 14.75, 15.62]; T.touch = 16.95; T.pic = 17.38;
+T.E = 18.95; T.pullOut = [19.15, 20.05]; T.dropE = 20.45; T.align = [20.6, 21.2]; T.lock = 21.45; T.settle = 21.9;
+T.carton = 21.95; T.end = 23.4;
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.E, T.end]; window.COUPES = [T.C, T.D, T.E];
+const SEGS = [
+  [3.11, 0.06, "That second mat", 0.98, "isn't *locked*", 1.68, "to anything", 2.12, "on your floor."],
+  [8.68, 3.93, "Every winter,", 4.83, "I'd lay my *rubber mat*", 5.89, "right over", 6.51, "the old one,", 7.11, "so the carpet", 7.77, "stayed clean."],
+  [12.42, 9.23, "But that little", 9.89, "*post* on the floor", 10.77, "can only hold", 11.63, "*one mat.*"],
+  [18.06, 12.92, "So the top one", 14.00, "*slides* a bit", 14.80, "every time you brake,", 15.90, "until it's", 16.66, "up against", 17.02, "the *gas pedal.*"],
+  [22.26, 19.06, "Pull the old mat out,", 20.28, "and *hook* the winter one", 21.44, "on that post."]];
+const SUBS = []; for (const s of SEGS) { const end = s[0]; for (let i = 1; i < s.length; i += 2) { const a = s[i], b = i + 2 < s.length ? s[i + 2] - 0.02 : end + 0.12; SUBS.push([a, b, s[i + 1]]); } }
+
+// ------------------------------------------------------------------ état du monde
+function spring(t, t0, d = 7, f = 16) { return t < t0 ? 0 : Math.exp(-(t - t0) * d) * Math.cos((t - t0) * f); }
+const GAS = { x: 700, y: 455, w: 112, h: 250 };       // pédale d'accélérateur (vue de dessus, bas du patin à y + h)
+const BRK = { x: 330, y: 520, w: 230, h: 150 };
+const GAS_BOT = GAS.y + GAS.h;                         // 705
+const MAT0 = 905;                                      // bord avant du tapis caoutchouc, à sa place
+// bord avant du tapis du dessus (y écran ; plus petit = plus près de la pédale)
+function creep(t) {
+  const step = (t0, d) => d * sm(t0 + 0.05, t0 + 0.32, t);
+  let y = MAT0 - 18;                                   // déjà un peu avancé au début
+  y -= step(T.press0, 34);                             // A : un cran
+  if (t >= T.B && t < T.C) return MAT0 - 52;           // B : la croyance, l'état est rejoué
+  y -= step(T.presses[0], 42) + step(T.presses[1], 44) + step(T.presses[2], 46);
+  y -= 88 * sm(T.presses[2] + 0.4, T.touch, t);        // dernière glissade jusqu'au patin
+  y -= 70 * sm(T.touch, T.pic, t);                     // le bord remonte sur le patin
+  if (t >= T.E) y = lerp(GAS_BOT + 12, MAT0, sm(T.align[0], T.align[1], t));
+  return y;
+}
+function gapK(t) { return cl((creep(t) - GAS_BOT) / (MAT0 - GAS_BOT)); }   // 1 = sûr, 0 = touche
+function pedalDown(t) { if (t < T.pic - 0.06 || t >= T.E) return 0; return sm(T.pic - 0.06, T.pic + 0.1, t); }
+function brakePress(t) {
+  const ps = t < T.B ? [T.press0] : (t >= T.D && t < T.E ? T.presses : []);
+  let k = 0; for (const p of ps) k = Math.max(k, ss(p - 0.12, p + 0.05, t) * (1 - ss(p + 0.45, p + 0.75, t)));
+  return k;
+}
+function picK(t) { return t < T.pic - 0.02 || t >= T.E ? 0 : Math.exp(-(t - T.pic) * 1.6) * 0.75 + 0.25 * (0.5 + 0.5 * Math.sin((t - T.pic) * 9)); }
+
+// ------------------------------------------------------------------ aides
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function vignette(k = 0.6) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 760, 380, 1250, [[0, 'rgba(3,5,8,0)'], [1, `rgba(3,5,8,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function grain(seed, a = 0.045) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(rnd(seed * 7 + i) * 1080, rnd(seed * 13 + i * 3.1) * 1920, 2, 2); } g.restore(); }
+function tag(s, ax, ay, lx, ly, a, col = LINE, size = 30) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(ax, ay); g.lineTo(lx, ly); g.stroke();
+  g.fillStyle = col; g.beginPath(); g.arc(ax, ay, 5, 0, TAU); g.fill();
+  g.font = `600 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = lx < ax ? 'right' : 'left';
+  g.fillText(s, lx + (lx < ax ? -12 : 12), ly); g.restore(); }
+function carpetTex(x, y, w, h, base, seed, a = 0.18) {
+  g.fillStyle = base; g.fillRect(x, y, w, h); g.save(); g.globalAlpha = a;
+  for (let i = 0; i < 900; i++) { const px = x + rnd(seed + i) * w, py = y + rnd(seed + i * 1.7) * h; g.fillStyle = i % 3 ? '#000' : '#9AA3AE'; g.fillRect(px, py, 2, 2); }
+  g.restore(); }
+
+// ------------------------------------------------------------------ le plancher vu de dessus
+function grommet(x, y, s, locked, turn = 0, lit = 0) {
+  g.save(); g.translate(x, y);
+  g.fillStyle = '#1A1D22'; g.beginPath(); g.ellipse(0, 0, 30 * s, 30 * s, 0, 0, TAU); g.fill();
+  g.strokeStyle = '#7C8590'; g.lineWidth = 6 * s; g.beginPath(); g.ellipse(0, 0, 27 * s, 27 * s, 0, 0, TAU); g.stroke();
+  if (locked !== null) {                                // tête de goupille quart de tour
+    g.rotate(turn * Math.PI / 2); g.fillStyle = '#C9D0D8'; rr(-20 * s, -7 * s, 40 * s, 14 * s, 6 * s, '#C9D0D8');
+    g.fillStyle = '#5B636E'; g.beginPath(); g.arc(0, 0, 5 * s, 0, TAU); g.fill();
+  }
+  g.restore(); glow(x, y, 70 * s, 'rgba(230,240,255,0.9)', lit * 0.5); }
+function factoryMat(dx = 0, a = 1) {                    // tapis d'origine (moquette grise) sur sa goupille
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(dx, 0);
+  g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 18;
+  g.beginPath(); g.roundRect(210, 840, 660, 900, 34); g.fillStyle = '#545A62'; g.fill(); g.shadowColor = 'transparent';
+  g.save(); g.clip(); carpetTex(210, 840, 660, 900, '#545A62', 31, 0.22); g.restore();
+  g.strokeStyle = '#737A84'; g.lineWidth = 8; g.beginPath(); g.roundRect(222, 852, 636, 876, 28); g.stroke();
+  g.restore(); }
+function rubberMat(yTop, lift = 0, dirt = 0, lip = 0, grom = 1) {   // tapis caoutchouc : nervures, rebord
+  const h = 640, x = 196 - lift * 18 + lift * 420, w = 688 + lift * 36, y = yTop - lift * 30;
+  g.save();
+  g.shadowColor = `rgba(0,0,0,${0.55 + lift * 0.3})`; g.shadowBlur = 16 + lift * 50; g.shadowOffsetY = 6 + lift * 40;
+  g.beginPath(); g.roundRect(x, y, w, h, 30); g.fillStyle = '#16181C'; g.fill(); g.shadowColor = 'transparent';
+  g.save(); g.clip();
+  g.fillStyle = lin(0, y, 0, y + h, [[0, '#24272D'], [0.25, '#1A1C21'], [1, '#121418']]); g.fillRect(x, y, w, h);
+  for (let i = 0; i < 7; i++) {                         // nervures
+    const yy = y + 120 + i * 62; g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(x + 70, yy, w - 140, 14);
+    g.fillStyle = 'rgba(170,185,205,0.22)'; g.fillRect(x + 70, yy - 3, w - 140, 3); }
+  if (dirt > 0.01) {                                    // neige salée fondue, sur le caoutchouc
+    g.globalAlpha = dirt; g.fillStyle = 'rgba(205,212,220,0.55)';
+    for (let i = 0; i < 26; i++) { const px = x + 300 + (rnd(i * 3) - 0.5) * 260, py = y + 470 + (rnd(i * 7) - 0.5) * 170, r = 6 + rnd(i * 11) * 22; g.beginPath(); g.ellipse(px, py, r * 1.4, r, 0, 0, TAU); g.fill(); }
+    g.globalAlpha = 1; }
+  g.restore();
+  // rebord avant : il se relève quand il bute sur la pédale
+  g.strokeStyle = `rgba(150,165,185,${0.35 + 0.4 * lip})`; g.lineWidth = 6 + 6 * lip; g.beginPath(); g.moveTo(x + 40, y + 6 - lip * 10); g.lineTo(x + w - 40, y + 6 - lip * 10); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = 10; g.beginPath(); g.roundRect(x + 14, y + 14, w - 28, h - 28, 24); g.stroke();
+  if (grom) grommet(x + 74, y + 84, 0.9, null);         // œillet du tapis caoutchouc (vide)
+  g.restore(); }
+function pedals(t, dim = 1) {
+  const pd = pedalDown(t), bp = brakePress(t);
+  // bras des pédales, depuis le dessous du tableau de bord
+  g.save();
+  g.fillStyle = '#0B0D11'; g.fillRect(BRK.x + BRK.w / 2 - 18, 300, 36, BRK.y - 300 + 20 + bp * 30);
+  // patin de frein
+  const by = BRK.y + bp * 34, bs = 1 - bp * 0.06;
+  g.translate(BRK.x + BRK.w / 2, by + BRK.h / 2); g.scale(bs, bs);
+  rr(-BRK.w / 2, -BRK.h / 2, BRK.w, BRK.h, 22, '#2A2E35');
+  g.fillStyle = 'rgba(0,0,0,0.5)'; for (let i = 0; i < 5; i++) g.fillRect(-BRK.w / 2 + 22, -BRK.h / 2 + 22 + i * 24, BRK.w - 44, 9);
+  g.restore();
+  // accélérateur (pédale suspendue longue) ; enfoncée : elle s'éloigne (plus petite, plus sombre)
+  g.save(); const s = 1 - 0.13 * pd; g.translate(GAS.x + GAS.w / 2, GAS.y + GAS.h); g.scale(s, s);
+  g.fillStyle = '#0B0D11'; g.fillRect(-14, -GAS.h - 160, 28, 170);
+  rr(-GAS.w / 2, -GAS.h, GAS.w, GAS.h, 18, pd > 0.5 ? '#3A2224' : '#2A2E35');
+  g.fillStyle = 'rgba(0,0,0,0.5)'; for (let i = 0; i < 8; i++) g.fillRect(-GAS.w / 2 + 16, -GAS.h + 18 + i * 28, GAS.w - 32, 10);
+  g.restore();
+  g.restore(); }
+function boot(t, k) {                                    // botte du conducteur, du bas vers le frein
+  const bp = brakePress(t); if (k < 0.01) return;
+  const x = BRK.x + BRK.w / 2 - 10, y = lerp(1500, 560, k) + bp * 36;
+  g.save(); g.globalAlpha = Math.min(1, k * 1.4);
+  g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 30; g.shadowOffsetY = 18;
+  g.fillStyle = lin(x - 80, 0, x + 80, 0, [[0, '#15171B'], [0.5, '#3A3E46'], [1, '#15171B']]);
+  g.beginPath(); g.moveTo(x - 66, y + 420); g.lineTo(x - 76, y + 110); g.quadraticCurveTo(x - 72, y - 16, x, y - 24); g.quadraticCurveTo(x + 72, y - 16, x + 76, y + 110); g.lineTo(x + 66, y + 420); g.closePath(); g.fill();
+  g.shadowColor = 'transparent'; g.fillStyle = lin(0, y + 180, 0, y + 430, [[0, 'rgba(14,16,20,0)'], [1, 'rgba(14,16,20,1)']]); g.fillRect(x - 90, y + 180, 180, 260);
+  g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(150,160,175,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 70, y + 120); g.quadraticCurveTo(x, y + 90, x + 70, y + 120); g.stroke();
+  g.restore(); }
+function gloveFlat(x, y, rot, s = 1, a = 1) {           // main gantée vue de dessus, doigts vers le haut
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 24; g.shadowOffsetY = 12;
+  g.fillStyle = '#1C1F25'; g.fillRect(-70, 60, 140, 520);                       // manche
+  g.fillStyle = '#2F343C'; g.beginPath(); g.ellipse(0, 20, 78, 92, 0, 0, TAU); g.fill();
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(-66 + i * 35, -110 + Math.abs(i - 1.5) * 12, 30, 110, 15); g.fill(); }
+  g.beginPath(); g.roundRect(-118, -10, 32, 86, 15); g.fill();
+  g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(190,200,215,0.18)'; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 20, 60, 70, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  g.restore(); }
+function gapGauge(t, a = 1) {                            // T2 : la cote entre le bord du tapis et la pédale
+  if (a < 0.01) return; const y1 = GAS_BOT + 8, y2 = Math.max(y1, creep(t) - 6), x = GAS.x + GAS.w + 50, k = gapK(t);
+  const col = k < 0.25 ? RED : LINE;
+  g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 2.5;
+  g.beginPath(); g.moveTo(x - 22, y1); g.lineTo(x + 22, y1); g.moveTo(x - 22, y2); g.lineTo(x + 22, y2); g.moveTo(x, y1); g.lineTo(x, y2); g.stroke();
+  if (y2 - y1 > 26) { g.fillStyle = col; g.beginPath(); g.moveTo(x, y1); g.lineTo(x - 9, y1 + 16); g.lineTo(x + 9, y1 + 16); g.fill(); g.beginPath(); g.moveTo(x, y2); g.lineTo(x - 9, y2 - 16); g.lineTo(x + 9, y2 - 16); g.fill(); }
+  g.font = '600 30px Inter, Arial, sans-serif'; g.fillStyle = col; g.textBaseline = 'middle'; g.textAlign = 'left';
+  g.fillText('GAP', x + 34, (y1 + y2) / 2);
+  g.restore(); }
+function dashGlow(t, dim) {                              // la lumière vient du tableau de bord, au-dessus
+  g.save(); g.fillStyle = lin(0, 0, 0, 380, [[0, '#07090D'], [1, '#0C0F14']]); g.fillRect(0, 0, 1080, 380);
+  g.fillStyle = '#05070A'; g.fillRect(0, 300, 1080, 70);
+  g.restore();
+  glow(540, 250, 900, 'rgba(150,180,230,0.6)', 0.7 * dim);
+  glow(540, 330, 420, 'rgba(210,225,255,0.6)', 0.25 * dim); }
+function floorScene(t, o = {}) {
+  const dim = o.dim ?? 1, z = o.z ?? 1, lift = o.lift ?? 0, dirt = o.dirt ?? 0;
+  g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-540, -900);
+  carpetTex(-200, 300, 1480, 1900, '#1E2126', 7, 0.25);                  // moquette du plancher
+  g.fillStyle = lin(0, 340, 0, 700, [[0, 'rgba(0,0,0,0.65)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(-200, 340, 1480, 360);   // tablier incliné
+  dashGlow(t, dim);
+  // goupille du plancher (sous le tapis d'origine)
+  if (o.factory !== false) { factoryMat(o.fdx || 0, o.fa ?? 1); grommet(284 + (o.fdx || 0), 924, 0.9, true, 0, o.postLit || 0); }
+  if (o.bareP) grommet(284, 924, 0.9, true, o.turn || 0, o.postLit || 0);
+  pedals(t, dim);
+  const lip = o.lip ?? 0;
+  rubberMat(o.matY ?? creep(t), lift, dirt, lip, 1);
+  if (o.lockTurn !== undefined) grommet(196 + 74, (o.matY ?? creep(t)) + 84, 0.9, true, o.lockTurn, o.postLit || 0);
+  if (o.boot) boot(t, o.boot);
+  g.restore();
+  // ombre de nuit : tout est plus sombre loin du tableau de bord
+  g.save(); g.fillStyle = lin(0, 700, 0, 1920, [[0, 'rgba(2,3,5,0)'], [1, `rgba(2,3,5,${0.55 + (1 - dim) * 0.3})`]]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  if (dim < 1) { g.save(); g.fillStyle = `rgba(0,0,0,${(1 - dim) * 0.5})`; g.fillRect(0, 0, 1080, 1920); g.restore(); } }
+function question(t, a) {
+  if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '700 50px Inter, Arial, sans-serif'; g.fillStyle = ICE; g.fillText('WHAT HOLDS THIS MAT?', 540, 190);
+  g.strokeStyle = 'rgba(220,230,242,0.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(300, 236); g.lineTo(780, 236); g.stroke(); g.restore(); }
+
+// ------------------------------------------------------------------ plans
+function shotA(t) {
+  const lip = 0;
+  floorScene(t, { boot: 1 - ss(2.9, 3.5, t) * 0.0, lip });
+  gapGauge(t, ss(0.1, 0.5, t));
+  tag('WINTER MAT', 700, creep(t) + 260, 860, creep(t) + 200, ss(1.0, 1.4, t) * (1 - ss(3.3, 3.6, t)), LINE, 28);
+  question(t, ss(0.15, 0.45, t) * (1 - ss(3.2, 3.6, t)));
+  vignette(); grain(Math.floor(t * 12));
+}
+function shotB(t) {
+  const z = lerp(1, 0.9, sm(T.B, T.B + 1.2, t));
+  const lift = sm(T.lift[0], T.lift[1], t) * (1 - sm(T.drop - 0.25, T.drop, t)) + 0.06 * spring(t, T.drop, 9, 20) * (t > T.drop ? 1 : 0);
+  const dirt = sm(T.slush + 0.2, T.slush + 0.6, t);
+  floorScene(t, { z, lift: Math.max(0, lift), dirt, boot: t > T.slush - 0.8 ? sm(T.slush - 0.8, T.slush - 0.2, t) * 0.75 : 0 });
+  // goutte de neige salée qui tombe de la botte
+  if (t > T.slush - 0.1 && t < T.slush + 0.4) { const k = ss(T.slush - 0.1, T.slush + 0.25, t); g.save(); g.fillStyle = 'rgba(215,222,230,0.8)'; g.beginPath(); g.ellipse(560, lerp(980, 1290, k), 14 + k * 12, 18 - k * 6, 0, 0, TAU); g.fill(); g.restore(); }
+  const S = (x, y) => [540 + (x - 540) * z, 900 + (y - 900) * z];
+  const fa = sm(T.lift[0] + 0.3, T.lift[1], t) * (1 - ss(T.drop - 0.2, T.drop, t));
+  { const [ax, ay] = S(330, 1250), [lx, ly] = S(420, 1330); tag('FACTORY MAT', ax, ay, lx, ly, fa, LINE, 28); }
+  { const [ax, ay] = S(284, 924), [lx, ly] = S(130, 760); tag('POST', ax, ay, lx, ly, fa, LINE, 28); }
+  { const my = creep(t); const [ax, ay] = S(700, my + 300), [lx, ly] = S(860, my + 230); tag('WINTER MAT', ax, ay, lx, ly, ss(T.drop + 0.2, T.drop + 0.6, t), LINE, 28); }
+  gapGauge(t, 0.9);
+  vignette(); grain(Math.floor(t * 12));
+}
+function shotC(t) {                                      // coupe du plancher (vue de côté), même lumière
+  g.fillStyle = '#06080B'; g.fillRect(0, 0, 1080, 1920);
+  glow(540, 300, 900, 'rgba(150,180,230,0.5)', 0.35);
+  const wipe = sm(T.C, T.C + 0.5, t), cy = 1000;
+  g.save(); g.beginPath(); g.rect(0, 0, 1080 * wipe + 2, 1920); g.clip(); g.translate(540, cy); g.scale(1, 1.9); g.translate(-540, -cy);
+  // tôle du plancher
+  g.fillStyle = lin(0, cy + 60, 0, cy + 140, [[0, '#6C747F'], [1, '#2A2F36']]); g.fillRect(40, cy + 60, 1000, 60);
+  // moquette
+  carpetTex(40, cy + 20, 1000, 40, '#2A2D33', 3, 0.3);
+  // goupille (vissée dans le plancher)
+  const px = 330, post = sm(T.post - 0.2, T.post + 0.2, t);
+  g.fillStyle = '#C9D0D8'; g.fillRect(px - 12, cy - 34, 24, 100); rr(px - 34, cy - 46, 68, 18, 6, '#DDE3EA');
+  // tapis d'origine (traversé par la goupille, tenu)
+  carpetTex(60, cy - 22, 900, 42, '#3B3F45', 9, 0.25); g.fillStyle = '#06080B'; g.fillRect(px - 16, cy - 22, 32, 42); g.fillStyle = '#C9D0D8'; g.fillRect(px - 12, cy - 22, 24, 42); rr(px - 34, cy - 46, 68, 18, 6, '#DDE3EA');
+  // tapis caoutchouc, posé dessus, libre ; il glisse vers la pédale sur « one mat »
+  const dx = 70 * sm(T.slideC, T.slideC + 0.5, t) + 6 * Math.sin(t * 3) * 0;
+  g.save(); g.translate(dx, 0);
+  g.fillStyle = '#17191D'; g.beginPath(); g.roundRect(50, cy - 70, 860, 48, 10); g.fill();
+  g.fillStyle = 'rgba(160,175,195,0.18)'; g.fillRect(60, cy - 70, 840, 4);
+  for (let i = 0; i < 12; i++) { g.fillStyle = '#0D0E11'; g.fillRect(110 + i * 64, cy - 70, 22, 12); }
+  g.fillStyle = '#17191D'; g.beginPath(); g.moveTo(905, cy - 70); g.quadraticCurveTo(940, cy - 72, 948, cy - 120); g.lineTo(932, cy - 122); g.quadraticCurveTo(926, cy - 86, 900, cy - 84); g.fill();   // rebord avant
+  g.restore();
+  // pédale d'accélérateur, à droite
+  g.save(); g.translate(1000, cy - 250); g.rotate(-0.25); g.fillStyle = '#3A3F47'; g.fillRect(-8, -200, 16, 200); rr(-18, -6, 36, 110, 10, '#5B636E'); g.restore();
+  // cote GAP (horizontale ici)
+  const x1 = 950 + dx, x2 = 1000; if (x2 - x1 > 4) { g.save(); g.strokeStyle = LINE; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x1 + 2, cy - 190); g.lineTo(x2, cy - 190); g.moveTo(x1 + 2, cy - 210); g.lineTo(x1 + 2, cy - 170); g.moveTo(x2, cy - 210); g.lineTo(x2, cy - 170); g.stroke(); g.restore(); }
+  g.restore();
+  glow(px, cy - 70, 150, 'rgba(230,240,255,0.9)', 0.55 * post);
+  tag('RETENTION POST', px, cy - 60, 470, cy - 330, ss(T.post, T.post + 0.3, t), LINE, 30);
+  tag('HOLDS ONE MAT', px, cy + 10, 470, cy + 300, ss(T.slideC - 0.3, T.slideC, t), LINE, 30);
+  g.save(); g.globalAlpha = ss(T.C + 0.6, T.C + 1.0, t) * 0.7; g.font = '600 26px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'center';
+  g.fillText('MAZDA OWNER’S MANUAL', 540, cy + 380); g.restore();
+  // jauge en incrustation, en haut
+  topGap(t, ss(T.C + 0.3, T.C + 0.6, t), 0.55 - 0.09 * sm(T.slideC, T.slideC + 0.5, t));
+  vignette(0.5); grain(Math.floor(t * 12));
+}
+function topGap(t, a, k) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; const x = 300, y = 300, w = 480;
+  g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('GAP TO GAS PEDAL', x, y - 40);
+  g.strokeStyle = 'rgba(220,230,242,0.4)'; g.lineWidth = 2; g.strokeRect(x, y, w, 18); g.fillStyle = k < 0.25 ? RED : ICE; g.fillRect(x + 3, y + 3, (w - 6) * k, 12); g.restore(); }
+function shotD(t) {
+  const dim = lerp(1, 0.62, sm(T.D, T.D + 0.8, t)) * (t > T.touch ? lerp(1, 1.1, ss(T.touch, T.pic, t)) : 1);
+  const p = picK(t), shake = p > 0 ? p * 14 : 0;
+  g.save(); if (shake) g.translate(Math.sin(t * 91) * shake, Math.cos(t * 77) * shake * 0.7);
+  floorScene(t, { dim, boot: 1, lip: sm(T.touch, T.pic, t) });
+  g.restore();
+  if (t >= T.pic - 0.02) {                               // PIC : le compte-tours s'emballe, son rouge envahit le cadre
+    g.save(); g.globalCompositeOperation = 'lighter';
+    g.fillStyle = rad(540, 200, 0, 1500, [[0, `rgba(255,60,50,${0.95 * p})`], [0.5, `rgba(200,30,30,${0.55 * p})`], [1, 'rgba(120,0,0,0)']]); g.fillRect(0, 0, 1080, 1920);
+    const fl = Math.max(0, 1 - (t - T.pic) / 0.12); g.fillStyle = `rgba(255,240,235,${0.85 * fl})`; g.fillRect(0, 0, 1080, 1920);
+    g.restore();
+    tachInset(t, p);
+  }
+  gapGauge(t, 1);
+  vignette(0.65); grain(Math.floor(t * 12));
+}
+function tachInset(t, p) {                               // le compte-tours, en haut : l'aiguille saute au rouge
+  const a = ss(T.pic - 0.02, T.pic + 0.06, t), cx = 540, cy = 250, R = 150, v = lerp(0.12, 0.93, sm(T.pic - 0.02, T.pic + 0.35, t)) + 0.015 * Math.sin(t * 40);
+  g.save(); g.globalAlpha = a;
+  g.fillStyle = 'rgba(8,4,4,0.85)'; g.beginPath(); g.arc(cx, cy, R + 16, 0, TAU); g.fill();
+  const A0 = Math.PI * 0.75, A1 = Math.PI * 2.25;
+  for (let i = 0; i <= 8; i++) { const an = lerp(A0, A1, i / 8); g.strokeStyle = i >= 6 ? RED : ICE; g.lineWidth = 5; g.beginPath(); g.moveTo(cx + Math.cos(an) * (R - 26), cy + Math.sin(an) * (R - 26)); g.lineTo(cx + Math.cos(an) * R, cy + Math.sin(an) * R); g.stroke(); }
+  g.strokeStyle = RED; g.lineWidth = 10; g.beginPath(); g.arc(cx, cy, R - 8, lerp(A0, A1, 0.75), A1); g.stroke();
+  const an = lerp(A0, A1, v); g.strokeStyle = '#FFF2EE'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(an) * (R - 20), cy + Math.sin(an) * (R - 20)); g.stroke();
+  g.font = '600 24px Inter, Arial, sans-serif'; g.fillStyle = ICE; g.textAlign = 'center'; g.fillText('RPM', cx, cy + 70);
+  g.restore(); }
+function shotE(t) {
+  // la main sort le tapis d'origine (vers la gauche) pendant que le caoutchouc est soulevé
+  const lift = sm(T.E, T.E + 0.25, t) * (1 - sm(T.dropE - 0.2, T.dropE, t));
+  const out = sm(T.pullOut[0], T.pullOut[1], t), fdx = -820 * out;
+  const lockTurn = sm(T.lock - 0.18, T.lock, t), postLit = ss(T.lock - 0.05, T.lock + 0.05, t) * (1 - ss(T.lock + 0.4, T.lock + 1.0, t));
+  const my = creep(t);
+  floorScene(t, { lift, fdx, fa: 1, boot: 0, matY: t < T.dropE ? GAS_BOT + 12 : my, lockTurn: t > T.align[1] - 0.05 ? lockTurn : undefined, postLit, dirt: 1 });
+  // main gantée : saisit le tapis d'origine à gauche et le tire hors du cadre, puis tourne la goupille
+  const hx1 = lerp(330, 330 - 820, out), hy1 = 1300;
+  gloveFlat(hx1, hy1, -1.35, 1, ss(T.E, T.E + 0.2, t) * (1 - ss(T.pullOut[1] - 0.1, T.pullOut[1], t)));
+  const ga = ss(T.align[1] - 0.45, T.align[1] - 0.2, t) * (1 - ss(T.settle + 0.15, T.settle + 0.5, t));
+  gloveFlat(270 + 40, my + 84 + 150, -0.15 + 0.5 * lockTurn, 0.8, ga);
+  // loupe sur la goupille qui se verrouille
+  const la = ss(T.align[1] - 0.2, T.align[1] + 0.1, t) * (1 - ss(T.carton - 0.1, T.carton + 0.2, t));
+  if (la > 0.01) { g.save(); g.globalAlpha = la; const cx = 800, cy = 1110, R = 140;
+    g.fillStyle = '#0B0D11'; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.save(); g.beginPath(); g.arc(cx, cy, R - 4, 0, TAU); g.clip();
+    g.fillStyle = '#17191D'; g.fillRect(cx - R, cy - R, 2 * R, 2 * R); grommet(cx, cy, 2.6, true, lockTurn, 0); g.restore();
+    g.strokeStyle = LINE; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
+    g.strokeStyle = 'rgba(220,230,242,0.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - R * 0.7, cy - R * 0.7); g.lineTo(270 + 30, my + 84 + 30); g.stroke();
+    g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = LINE; g.textAlign = 'center'; g.fillText(lockTurn > 0.95 ? 'LOCKED' : 'POST', cx, cy + R + 40); g.restore(); }
+  gapGauge(t, 1 - ss(T.carton + 0.2, T.carton + 0.5, t));
+  carton(t);
+  vignette(); grain(Math.floor(t * 12));
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.fillStyle = `rgba(4,6,9,${0.45 * a})`; g.fillRect(0, 0, 1080, 1920); g.globalAlpha = a; g.translate(540, 1000); g.scale(sc, sc);
+  g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-400, -170); g.lineTo(400, -170); g.moveTo(-400, 170); g.lineTo(400, 170); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F4F1EA'; g.font = '800 110px Inter, Arial, sans-serif'; g.fillText('ONE MAT.', 0, -70);
+  g.fillStyle = '#FFFFFF'; g.font = '900 116px Inter, Arial, sans-serif'; g.fillText('HOOKED.', 0, 78);
+  g.restore(); }
+
+// ------------------------------------------------------------------ sous-titres (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1440, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 960 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore(); }
+
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['press0', T.press0], ['B', T.B], ['lift', T.lift[0]], ['drop', T.drop], ['slush', T.slush], ['C', T.C], ['post', T.post], ['slideC', T.slideC],
+  ['D', T.D], ['p1', T.presses[0]], ['p2', T.presses[1]], ['p3', T.presses[2]], ['touch', T.touch], ['pic', T.pic], ['E', T.E], ['pullOut', T.pullOut[0]],
+  ['dropE', T.dropE], ['lock', T.lock], ['settle', T.settle], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.D) shotC(t); else if (t < T.E) shotD(t); else shotE(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>

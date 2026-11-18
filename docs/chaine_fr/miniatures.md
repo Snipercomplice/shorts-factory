@@ -38,7 +38,7 @@ envie de cliquer. Le jugement reste l'œil sur le fil, puis le taux de clic rée
 
 | | Miniature | Titre |
 |---|---|---|
-| 1 (recommandée) | `1_ca_sent.jpg` : à gauche un homme se pince le nez devant une odeur de gaz, à droite le même dort près d'une chaudière rougeoyante ; « ÇA SENT » / « ÇA, NON » | Ton Nez Te Protège du Gaz… Sauf de Celui-Là |
+| 1 (**retenue par h le 18/11**) | `1_ca_sent.jpg` : à gauche un homme se pince le nez devant une odeur de gaz, à droite le même dort près d'une chaudière rougeoyante ; « ÇA SENT » / « ÇA, NON » | Ton Nez Te Protège du Gaz… Sauf de Celui-Là |
 | 2 | `2_sans_odeur.jpg` : famille endormie sur le canapé, brume rouge, chaudière cerclée de rouge ; « SANS ODEUR » | Ce Gaz Sans Odeur Tue Près de 100 Français par An |
 | 3 | `3_ils_ne_sentent_rien.jpg` : rue enneigée la nuit, une seule maison aux fenêtres rouges ; « ILS NE SENTENT / RIEN » | Ta Chaudière Marche Bien… Et Pourtant Elle Peut Te Tuer |
 

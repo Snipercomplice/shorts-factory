@@ -1,0 +1,470 @@
+<!doctype html>
+<!-- Reel 6 du test d'ouverture (bras É), forme T1-T7 : « le lecteur de carte de la pompe » (en_ep73_skimmer).
+     Pitch v3 accepté par h le 18/11 00:17Z (« oui ! ») : editorial/selection/2026-11-18_lecteur_pompe.md. 1er sujet du moteur à sujets.
+     Sujet : un faux lecteur se clipse sur le vrai et copie la carte ; tirer sur le lecteur avant de payer (FTC, Consumer Alert
+     « Watch out for card skimming at the gas pump », 7/8/2018 : « wiggle the card reader before you put in your card » ;
+     « pay inside rather than at the pump »).
+     Un lieu, une caméra qui ne coupe jamais : la façade d'une pompe, la nuit, vue de trois quarts droite (petit moteur 3D maison,
+     unités en mm, façade dans le plan z = 0). Toute la lumière vient de l'écran de la pompe (froid) et de l'afficheur du prix (ambre).
+       A  0-4,85     gros plan du lecteur ; une main gantée approche la carte (jauge : distance carte-fente, 40 mm) ; l'écran
+                     s'allume au bip (0 s) ; sur « fake » un liseré orange court autour du lecteur ; la caméra s'approche : rien à voir
+       B  4,85-11,4  la caméra recule : afficheur du prix, écran, clavier, lecteur ; « price » allume le prix, « screen » l'écran,
+                     le lecteur reste dans l'ombre ; « never the thing I stuck my card in » : retour sur le lecteur, la carte avance
+       C  11,4-16,4  on voit au travers du faux lecteur (il devient translucide) : « clips right over the real one » = il se soulève,
+                     le vrai est dessous, il se reclipse ; « copies your card on the way in » = la carte entre, la tête cachée
+                     s'allume au passage de la bande, les chiffres se recopient
+       R  16,4-17,3  retour en arrière : la carte ressort, le faux redevient opaque
+       D  17,3-19,6  creux : écran en veille, tout se tait ; la main ressort la carte, s'arrête ; l'autre main saisit le lecteur
+       F  19,6-20,9  PIC : elle tire, la coque s'arrache vers la caméra dans un éclair ; le vrai lecteur, nu, sous l'écran rallumé
+       G  20,9-fin   la main montre la coque retournée (tête de lecture, puce) ; étiquette FTC ; carton
+     Voix : voix/voix_montee.wav (reperes.json), décalage 0. Sons : window.timeline() → timeline.json → son.py.
+     Rendu : node tools/rendu_html.mjs essais/pompe/film.html sortie.mp4 --fps 30 --timeline essais/pompe/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const GL = '#1E2025', GL2 = '#2C2F35', GRIP = '#15171B';
+const SCREEN_L = [200, 228, 255];                                          // lumière de l'écran (froide)
+const AMB = '#FFB347';                                                     // afficheur du prix
+// ------------------------------------------------------------------ temps (voix/reperes.json, décalage 0)
+const T = {};
+T.beep = 0.0; T.fake = 1.65; T.B = 4.85; T.price = 7.66; T.screen = 8.48; T.never = 9.0;
+T.C = 11.4; T.clips = 11.95; T.lift = [12.05, 12.55]; T.snap = 13.86; T.insert = 14.05; T.copy = [14.30, 15.85];
+T.rew = [16.4, 17.25]; T.D = 17.3; T.out = [17.45, 18.2]; T.grab = [18.85, 19.62]; T.pull = 20.02;
+T.reveal = 20.4; T.G = 21.05; T.ftc = 21.1; T.carton = 22.72; T.end = 24.01;
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.rew[0], T.D, T.pull, T.G, T.end]; window.COUPES = [];
+// sous-titres : [fin du segment, début, texte, début, texte…] ; mot clé *entre étoiles*
+const SEGS = [
+  [4.35, 0.15, "The card reader", 0.69, "on this pump", 1.25, "is *fake,*", 2.63, "and you'd never know", 3.59, "by looking."],
+  [6.95, 5.10, "I paid at pumps", 5.74, "like this every week."],
+  [11.17, 7.24, "I checked the price", 7.98, "and the screen,", 8.76, "and never", 9.38, "the thing I stuck", 10.22, "my card in."],
+  [16.14, 11.87, "It clips right over", 13.15, "the real one,", 14.05, "and it *copies*", 14.71, "your card", 15.21, "on the way in."],
+  [20.03, 17.68, "So before you pay,", 18.58, "grab the reader", 19.26, "and *pull.*"],
+  [22.61, 20.93, "If it moves,", 21.87, "go *pay inside.*"]];
+const SUBS = []; for (const s of SEGS) { const end = s[0]; for (let i = 1; i < s.length; i += 2) { const a = s[i], b = i + 2 < s.length ? s[i + 2] - 0.02 : end + 0.12; SUBS.push([a, b, s[i + 1]]); } }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.05) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(rnd(seed * 7 + i) * 1080, rnd(seed * 13 + i * 3.1) * 1920, 2, 2); } g.restore(); }
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 860, 380, 1250, [[0, 'rgba(2,4,8,0)'], [1, `rgba(2,4,8,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+const mix3 = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+// ------------------------------------------------------------------ caméra et projection (mm ; façade z = 0, x à droite, y en haut, z vers nous)
+const KEYS = [   // [t, yaw°, pitch°, distance, cible x, y, z]
+  [0.0, 33, 8, 500, 0, -4, 96], [T.B, 36, 8, 430, 0, -6, 92],
+  [6.7, 26, 6, 1280, 0, 150, 0], [T.never, 28, 6, 1180, 0, 140, 0], [11.2, 40, 8, 560, 0, 0, 60],
+  [T.clips, 52, 11, 430, 0, 4, 66], [16.35, 55, 11, 410, 0, 4, 62],
+  [T.rew[1], 35, 8, 500, 0, 0, 92], [T.pull - 0.05, 35, 8, 460, 0, 4, 84],
+  [T.reveal + 0.5, 34, 8, 520, 0, 6, 30], [T.end, 31, 8, 610, 0, 14, 20]];
+let CAM = null;
+function camAt(t) {
+  let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++;
+  const a = KEYS[i], b = KEYS[i + 1], u = sm(a[0], b[0], t);
+  const k = a.map((v, j) => j ? lerp(v, b[j], u) : t);
+  // la distance s'interpole en log (un recul garde une vitesse perçue régulière)
+  k[3] = Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u));
+  return k;
+}
+function setCam(t) {
+  const [, yaw, pitch, D, tx, ty, tz] = camAt(t);
+  const sh = jolt(t, T.pull, 1, 34, 7);                                    // secousse du pic
+  const y = (yaw + 1.2 * sh) * Math.PI / 180, p = (pitch + 0.9 * sh) * Math.PI / 180;
+  const cx = tx + D * Math.sin(y) * Math.cos(p), cy = ty + D * Math.sin(p), cz = tz + D * Math.cos(y) * Math.cos(p);
+  let f = [tx - cx, ty - cy, tz - cz]; const fl = Math.hypot(...f); f = f.map(v => v / fl);
+  let r = [f[1] * 0 - f[2] * 1, f[2] * 0 - f[0] * 0, f[0] * 1 - f[1] * 0]; const rl = Math.hypot(...r); r = r.map(v => v / rl);  // f × (0,1,0)
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  CAM = { pos: [cx, cy, cz], f, r, u, foc: 2.35 * 1080, cy0: 860, D };
+}
+function P(x, y, z) {
+  const v = [x - CAM.pos[0], y - CAM.pos[1], z - CAM.pos[2]];
+  const zc = v[0] * CAM.f[0] + v[1] * CAM.f[1] + v[2] * CAM.f[2];
+  const xc = v[0] * CAM.r[0] + v[1] * CAM.r[1] + v[2] * CAM.r[2];
+  const yc = v[0] * CAM.u[0] + v[1] * CAM.u[1] + v[2] * CAM.u[2];
+  const zz = Math.max(zc, 8);
+  return [540 + CAM.foc * xc / zz, CAM.cy0 - CAM.foc * yc / zz, zc];
+}
+const depth = p => { const v = [p[0] - CAM.pos[0], p[1] - CAM.pos[1], p[2] - CAM.pos[2]]; return v[0] * CAM.f[0] + v[1] * CAM.f[1] + v[2] * CAM.f[2]; };
+function path(pts) { g.beginPath(); pts.forEach((p, i) => { const q = P(...p); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.closePath(); }
+// dessiner en 2D dans un plan 3D (origine o, axes ex, ey en mm) : transformation affine locale (perspective approchée)
+function inPlane(o, ex, ey, fn) {
+  const p0 = P(...o), p1 = P(o[0] + ex[0], o[1] + ex[1], o[2] + ex[2]), p2 = P(o[0] + ey[0], o[1] + ey[1], o[2] + ey[2]);
+  g.save(); g.transform(p1[0] - p0[0], p1[1] - p0[1], p2[0] - p0[0], p2[1] - p0[1], p0[0], p0[1]); fn(); g.restore();
+}
+// une transformation d'objet (la coque arrachée) : rotation autour de x puis y, puis translation
+function xf(o) { if (!o) return p => p; const cx = Math.cos(o.rx || 0), sx = Math.sin(o.rx || 0), cy = Math.cos(o.ry || 0), sy = Math.sin(o.ry || 0), pv = o.pv || [0, 0, 0], d = o.d || [0, 0, 0];
+  return p => { let x = p[0] - pv[0], y = p[1] - pv[1], z = p[2] - pv[2];
+    let y2 = y * cx - z * sx, z2 = y * sx + z * cx; y = y2; z = z2;
+    let x2 = x * cy + z * sy; z2 = -x * sy + z * cy; x = x2; z = z2;
+    return [x + pv[0] + d[0], y + pv[1] + d[1], z + pv[2] + d[2]]; }; }
+// boîte : faces visibles seulement, ombrées par la lumière de l'écran (au-dessus, devant)
+function box(x0, x1, y0, y1, z0, z1, base, o = {}) {
+  const T_ = xf(o.xf), a = o.alpha ?? 1; if (a < 0.01) return;
+  const V = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]].map(T_);
+  const F = [[4, 5, 6, 7, 'f'], [1, 2, 6, 5, 'r'], [0, 4, 7, 3, 'l'], [3, 7, 6, 2, 't'], [0, 1, 5, 4, 'b'], [0, 3, 2, 1, 'k']];
+  const faces = [];
+  for (const [i0, i1, i2, i3, n] of F) {
+    if (o.skip && o.skip.includes(n)) continue;
+    const A = V[i0], B = V[i1], C = V[i2];
+    const e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
+    const nn = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    const ctr = [0, 1, 2].map(j => (V[i0][j] + V[i1][j] + V[i2][j] + V[i3][j]) / 4);
+    const tc = [CAM.pos[0] - ctr[0], CAM.pos[1] - ctr[1], CAM.pos[2] - ctr[2]];
+    const vis = nn[0] * tc[0] + nn[1] * tc[1] + nn[2] * tc[2] > 0;
+    if (!vis && !o.both) continue;
+    const nl = Math.hypot(...nn); const L = [0, 0.75, 0.66];               // lumière : de l'écran, au-dessus et devant
+    const lam = Math.max(0, (nn[0] * L[0] + nn[1] * L[1] + nn[2] * L[2]) / nl);
+    faces.push({ q: [V[i0], V[i1], V[i2], V[i3]], d: depth(ctr), lam, n, vis });
+  }
+  faces.sort((p, q) => q.d - p.d);
+  g.save(); g.globalAlpha = a;
+  for (const fc of faces) {
+    const k = (o.amb ?? 0.28) + (o.lit ?? 1) * 0.72 * fc.lam;
+    const c = base.map(v => Math.min(255, Math.round(v * k)));
+    const top = P(...fc.q[3]), bot = P(...fc.q[0]);
+    path(fc.q); g.fillStyle = lin(top[0], top[1], bot[0], bot[1], [[0, rgb(mix3(c, [255, 255, 255], 0.06))], [1, rgb(c.map(v => v * 0.78))]]); g.fill();
+    if (o.edge) { g.strokeStyle = o.edge; g.lineWidth = o.ew || 1.5; g.stroke(); }
+    if (o.onFace) o.onFace(fc.n, fc);
+  }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ géométrie (mm)
+const SHELL = [-54, 54, -50, 50, 0, 44];       // la coque du faux lecteur, clipsée sur le vrai
+const REAL = [-40, 40, -42, 42, 0, 33];        // le vrai lecteur (bec)
+const MOUTH = 44, SLOT_H = 34;                 // face avant de la coque ; demi-hauteur de la fente (verticale)
+const CARD_L = 85.6, CARD_H = 54;
+const DIGITS = '4000 1234 5678 9010';
+// position du bord avant de la carte (z, mm) ; la jauge = z − MOUTH
+function cardZ(t) {
+  return curve([[0, 84], [T.B, 74], [T.never, 72], [11.17, 56], [T.insert, 56], [15.95, -6], [T.rew[0], -6], [T.rew[1], 74], [T.out[0], 74], [T.out[1], 84], [T.end, 84]], t);
+}
+// la coque : soulevée pendant « clips right over the real one », arrachée au pic
+function shellXf(t) {
+  let dz = 0;
+  if (t < T.pull) {
+    const up = ss(T.lift[0], T.lift[1], t) * (1 - ss(T.snap - 0.12, T.snap, t));   // soulevée vers le haut, au-dessus de la carte
+    dz = 26 * up + (t > T.snap ? -3 * jolt(t, T.snap, 1, 40, 12) : 0);
+    dz += 3.5 * sm(T.grab[1] - 0.25, T.grab[1], t);                           // la main serre, la coque bouge d'un poil
+    return { d: [0, 92 * up, dz] };
+  }
+  const u = t - T.pull;                                                     // arrachée vers l'objectif
+  const s = 1 - Math.exp(-u * 5.5);
+  const dir = [CAM.pos[0], CAM.pos[1] - 10, CAM.pos[2] - 22]; const dl = Math.hypot(...dir);
+  const k = s * (dl - 40);
+  return { d: [dir[0] / dl * k - 30 * s, dir[1] / dl * k - 60 * s, dir[2] / dl * k], rx: -0.9 * s, ry: 0.5 * s, pv: [0, 0, 22] };
+}
+function shellAlpha(t) { return 1 - 0.72 * ss(T.C, T.clips - 0.05, t) * (1 - ss(T.rew[0] + 0.15, T.rew[1] - 0.05, t)); }
+
+// ------------------------------------------------------------------ décor : la façade de la pompe
+function lightLevel(t) {          // niveau de l'écran : allumé au bip, en veille dans le creux, plein au pic
+  let L = 0.25 + 0.75 * ss(0.0, 0.12, t);
+  L *= 1 - 0.62 * ss(T.D - 0.2, T.D + 0.5, t) * (1 - ss(T.pull - 0.02, T.pull + 0.04, t));
+  L += 0.9 * Math.max(0, 1 - Math.abs(t - T.pull - 0.05) / 0.35) * (t > T.pull - 0.02 ? 1 : 0);
+  return L;
+}
+function backdrop(t, L) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#060A12'], [0.6, '#0A1220'], [1, '#04070C']]); g.fillRect(0, 0, 1080, 1920);
+  // au loin : la station vide (lueurs floues de l'auvent et de la route)
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 9; i++) { const q = P(-2600 + 650 * i + 90 * rnd(i), 1400 + 300 * rnd(i * 3), -2600); glow(q[0], q[1], 60 + 50 * rnd(i * 5), i % 3 ? 'rgba(255,190,120,0.35)' : 'rgba(170,200,255,0.3)', 0.5); }
+  g.restore();
+}
+function pumpFace(t, L) {
+  const lit = L;
+  // façade peinte (bordeaux), assez grande pour remplir le cadre en plan large
+  const FX = [-300, 300], FY = [-520, 520];
+  path([[FX[0], FY[0], 0], [FX[1], FY[0], 0], [FX[1], FY[1], 0], [FX[0], FY[1], 0]]);
+  const sA = P(0, 260, 0), sB = P(0, -520, 0);
+  g.fillStyle = lin(sA[0], sA[1], sB[0], sB[1], [[0, rgb([104, 26, 34].map(v => v * (0.55 + 0.45 * lit)))], [0.45, rgb([70, 16, 24].map(v => v * (0.5 + 0.5 * lit)))], [1, '#12060A']]); g.fill();
+  // bord de la façade (tranche) côté droit
+  box(FX[1], FX[1] + 6, FY[0], FY[1], -60, 0, [90, 22, 30], { lit: lit * 0.6 });
+  // platine inox autour du lecteur et du clavier
+  box(-120, 120, -330, 95, 0, 2, [150, 156, 166], { lit, amb: 0.22, onFace: (n) => { if (n !== 'f') return;
+    inPlane([-120, 95, 2], [1, 0, 0], [0, -1, 0], () => { g.globalAlpha = 0.10; for (let i = 0; i < 90; i++) { g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(0, i * 4.7, 240, 1); } }); } });
+  // vis de la platine
+  for (const [x, y] of [[-110, 85], [110, 85], [-110, -320], [110, -320]]) { const q = P(x, y, 2.5); g.fillStyle = 'rgba(30,32,36,0.9)'; g.beginPath(); g.arc(q[0], q[1], 7 * CAM.foc / CAM.D / 2.35 / 10, 0, TAU); g.fill(); }
+  // clavier (sous le lecteur)
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+    const x = -66 + c * 46, y = -120 - r * 50;
+    box(x - 18, x + 18, y - 18, y + 18, 2, 8, [120, 126, 136], { lit: lit * 0.9, amb: 0.25, onFace: (n) => { if (n !== 'f') return;
+      inPlane([x, y, 8.1], [1, 0, 0], [0, -1, 0], () => { g.globalAlpha = 0.5; g.fillStyle = '#1C1F24'; g.font = '700 16px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('123456789*0#'[r * 3 + c], 0, 1); }); } });
+  }
+  // écran
+  box(-130, 130, 125, 330, -4, 3, [36, 40, 46], { lit: 0.6 });
+  inPlane([-118, 318, 3.2], [1, 0, 0], [0, -1, 0], () => screenContent(t, L));
+  // afficheur du prix (ambre)
+  box(-130, 130, 360, 450, -2, 3, [26, 28, 32], { lit: 0.5 });
+  inPlane([-118, 442, 3.2], [1, 0, 0], [0, -1, 0], () => priceContent(t));
+}
+function screenContent(t, L) {
+  const W = 236, H = 182, hi = 0.25 * ss(T.screen - 0.1, T.screen + 0.15, t) * (1 - ss(T.screen + 0.9, T.screen + 1.5, t));
+  const k = Math.min(1.3, L + hi);
+  g.fillStyle = lin(0, 0, 0, H, [[0, rgb([22, 40, 64].map(v => v * (0.4 + 0.8 * k)))], [1, rgb([10, 20, 36].map(v => v * (0.4 + 0.8 * k)))]]); g.fillRect(0, 0, W, H);
+  g.globalAlpha = Math.min(1, 0.25 + 0.75 * k); g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#E8F2FF'; g.font = '800 30px Inter, Arial'; g.fillText(t > T.D + 0.4 && t < T.pull ? '' : 'INSERT CARD', W / 2, 62);
+  g.font = '600 16px Inter, Arial'; g.fillStyle = 'rgba(232,242,255,0.7)'; g.fillText(t > T.D + 0.4 && t < T.pull ? 'TOUCH TO START' : 'PAY AT PUMP', W / 2, 98);
+  // petite carte qui entre (pictogramme)
+  g.strokeStyle = 'rgba(232,242,255,0.75)'; g.lineWidth = 3; const yy = 132 + 6 * Math.sin(t * 4); g.strokeRect(W / 2 - 22, yy, 44, 28); g.globalAlpha = 1;
+  g.globalAlpha = 0.18; g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(0, 0); g.lineTo(W * 0.55, 0); g.lineTo(W * 0.2, H); g.lineTo(0, H); g.fill(); g.globalAlpha = 1;
+}
+function priceContent(t) {
+  const hi = ss(T.price - 0.1, T.price + 0.12, t) * (1 - ss(T.price + 1.0, T.price + 1.6, t));
+  g.fillStyle = '#0B0B0D'; g.fillRect(0, 0, 236, 74);
+  g.textBaseline = 'middle'; g.textAlign = 'left';
+  g.fillStyle = 'rgba(255,179,71,0.65)'; g.font = '700 15px Inter, Arial'; g.fillText('REGULAR  $ / GAL', 12, 18);
+  g.save(); g.shadowColor = AMB; g.shadowBlur = 10 + 26 * hi; g.fillStyle = hi > 0.05 ? '#FFD08A' : AMB; g.font = '900 46px "Courier New", monospace'; g.fillText('3.49', 70, 50); g.font = '900 22px "Courier New", monospace'; g.fillText('9', 192, 40); g.restore();
+}
+
+// ------------------------------------------------------------------ le lecteur (vrai, faux) et la carte
+function realReader(t, L) {
+  box(...REAL, [40, 43, 49], { lit: L, amb: 0.3 });
+  // la fente du vrai lecteur, LED verte
+  path([[-9, -SLOT_H, 33.2], [9, -SLOT_H, 33.2], [9, SLOT_H, 33.2], [-9, SLOT_H, 33.2]]); g.fillStyle = '#A9B0BA'; g.fill();            // bague chromée
+  path([[-5.5, -SLOT_H + 3, 33.3], [5.5, -SLOT_H + 3, 33.3], [5.5, SLOT_H - 3, 33.3], [-5.5, SLOT_H - 3, 33.3]]); g.fillStyle = t > T.reveal ? 'rgba(70,230,130,0.95)' : 'rgba(40,120,70,0.9)'; g.fill();
+  path([[-3, -SLOT_H + 5, 33.4], [3, -SLOT_H + 5, 33.4], [3, SLOT_H - 5, 33.4], [-3, SLOT_H - 5, 33.4]]); g.fillStyle = '#050608'; g.fill();
+  if (t > T.reveal) { const sq = P(0, 0, 34); glow(sq[0], sq[1], 160, 'rgba(70,230,130,0.6)', 0.5); }
+  const led = P(30, 28, 33.5), on = t > T.reveal ? 1 : 0.4;
+  g.fillStyle = `rgba(90,255,150,${0.5 + 0.5 * on})`; g.beginPath(); g.arc(led[0], led[1], 6 * CAM.foc / CAM.D / 2.35 / 2.2, 0, TAU); g.fill();
+  glow(led[0], led[1], 40 * on + 10, 'rgba(90,255,150,0.6)', 0.6 * on);
+}
+// l'intérieur caché du faux lecteur : tête de lecture à l'entrée, petite carte électronique, pile
+function shellInside(t, X, alpha, copied) {
+  const o = { xf: X, alpha, lit: 1, amb: 0.4 };
+  box(5, 13, -12, 12, 36, 43, [170, 176, 186], o);                          // tête de lecture (contre la fente)
+  box(16, 48, -40, 40, 8, 12, [24, 92, 52], { ...o, amb: 0.5 });             // carte électronique
+  box(22, 38, -10, 6, 12, 15, [18, 18, 20], o);                             // la puce mémoire
+  box(-46, -16, -40, -14, 6, 16, [150, 150, 140], o);                       // pile
+  const T_ = xf(X), hp = P(...T_([9, 0, 44])), chip = P(...T_([30, -2, 15]));
+  const reading = t > T.copy[0] && t < T.copy[1] + 0.2 && t < T.rew[0] ? 1 : 0;
+  if (alpha > 0.05) {
+    glow(hp[0], hp[1], 90, 'rgba(255,107,26,0.9)', alpha * (0.15 + 0.85 * reading * (0.75 + 0.25 * Math.sin(t * 60))));
+    const led = P(...T_([44, 34, 12.5])); g.fillStyle = `rgba(255,60,40,${alpha * (0.4 + 0.6 * (Math.sin(t * 18) > 0 ? 1 : 0))})`; g.beginPath(); g.arc(led[0], led[1], 5, 0, TAU); g.fill();
+    // les chiffres filent de la tête vers la puce
+    if (reading && copied < 16) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#FF8A3D'; g.font = '800 26px "Courier New", monospace';
+      for (let i = 0; i < 5; i++) { const u = (t * 2.4 + i / 5) % 1; g.globalAlpha = alpha * Math.sin(u * Math.PI); g.fillText(DIGITS.replace(/ /g, '')[(copied + i) % 16], lerp(hp[0], chip[0], u), lerp(hp[1], chip[1], u) - 30 * Math.sin(u * Math.PI)); } g.restore(); }
+  }
+}
+function shell(t, L, X, alpha, seam) {
+  box(...SHELL, [46, 49, 56], { xf: X, alpha, lit: L, amb: 0.3, skip: alpha < 0.9 ? [] : ['k'],
+    edge: alpha < 0.9 ? `rgba(244,241,234,${0.75 * (1 - alpha)})` : null, ew: 2.5 });
+  const T_ = xf(X);
+  // bouche évasée + fente + LED imprimée (le faux copie le vrai)
+  g.save(); g.globalAlpha = alpha;
+  path([[-10, -SLOT_H - 2, MOUTH + 0.2], [10, -SLOT_H - 2, MOUTH + 0.2], [10, SLOT_H + 2, MOUTH + 0.2], [-10, SLOT_H + 2, MOUTH + 0.2]].map(T_)); g.fillStyle = '#9FA6B0'; g.fill();          // bague chromée imitée
+  path([[-6, -SLOT_H + 1, MOUTH + 0.3], [6, -SLOT_H + 1, MOUTH + 0.3], [6, SLOT_H - 1, MOUTH + 0.3], [-6, SLOT_H - 1, MOUTH + 0.3]].map(T_)); g.fillStyle = 'rgba(40,120,70,0.9)'; g.fill();
+  path([[-3.5, -SLOT_H, MOUTH + 0.4], [3.5, -SLOT_H, MOUTH + 0.4], [3.5, SLOT_H, MOUTH + 0.4], [-3.5, SLOT_H, MOUTH + 0.4]].map(T_)); g.fillStyle = '#030405'; g.fill();
+  const led = P(...T_([36, 34, MOUTH + 0.4])); g.fillStyle = 'rgba(90,255,150,0.7)'; g.beginPath(); g.arc(led[0], led[1], 5, 0, TAU); g.fill();
+  glow(led[0], led[1], 26, 'rgba(90,255,150,0.5)', 0.5 * alpha);
+  // flèche gravée « carte » au-dessus de la fente
+  inPlane(T_([-20, 46, MOUTH + 0.4]), [1, 0, 0], [0, -1, 0], () => { g.fillStyle = 'rgba(190,196,206,0.55)'; g.font = '800 7px Inter, Arial'; g.textAlign = 'left'; g.fillText('INSERT ▼', 0, 0); });
+  g.restore();
+  // liseré : la jointure entre la coque et la façade (orange = l'élément en cause)
+  if (seam > 0.01) {
+    const pts = [[SHELL[0], SHELL[2], 0.5], [SHELL[1], SHELL[2], 0.5], [SHELL[1], SHELL[3], 0.5], [SHELL[0], SHELL[3], 0.5], [SHELL[0], SHELL[3], MOUTH], [SHELL[1], SHELL[3], MOUTH], [SHELL[1], SHELL[2], MOUTH], [SHELL[1], SHELL[2], 0.5]].map(T_).map(p => P(...p));
+    g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const [w, a] of [[22, 0.2], [8, 0.6], [3, 1]]) {
+      g.strokeStyle = `rgba(255,107,26,${a * seam})`; g.lineWidth = w; g.setLineDash([520, 1600]); g.lineDashOffset = -((t - T.fake) * 2100);
+      g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+    }
+    g.restore();
+  }
+}
+function card(t, L, zc, alpha = 1) {
+  if (alpha < 0.01) return;
+  const zClip = 33;                                                         // le vrai lecteur, opaque, cache la carte qui y entre
+  const z0 = Math.max(zc, zClip), z1 = zc + CARD_L;
+  if (z1 <= z0) return;
+  // la tranche et la face visible (x = +0,4)
+  g.save(); g.globalAlpha = alpha;
+  path([[0.4, -CARD_H / 2, z0], [0.4, -CARD_H / 2, z1], [0.4, CARD_H / 2, z1], [0.4, CARD_H / 2, z0]]);
+  const A = P(0.4, CARD_H / 2, z1), B = P(0.4, -CARD_H / 2, z0);
+  g.fillStyle = lin(A[0], A[1], B[0], B[1], [[0, rgb([40, 70, 128].map(v => v * (0.55 + 0.6 * L)))], [1, rgb([14, 26, 56].map(v => v * (0.55 + 0.6 * L)))]]); g.fill();
+  g.save(); path([[0.4, -CARD_H / 2, z0], [0.4, -CARD_H / 2, z1], [0.4, CARD_H / 2, z1], [0.4, CARD_H / 2, z0]]); g.clip();
+  // la face de la carte, dessinée dans son plan (u = z vers nous, v = y vers le bas), origine au coin avant-haut
+  inPlane([0.5, CARD_H / 2, zc + CARD_L], [0, 0, -1], [0, -1, 0], () => {
+    g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(CARD_L * 0.55, 0); g.lineTo(CARD_L * 0.25, CARD_H); g.lineTo(0, CARD_H); g.fill();
+    const cx0 = CARD_L - 24; g.fillStyle = lin(cx0, 18, cx0 + 12, 30, [[0, '#F2D58A'], [1, '#B48A3A']]); g.beginPath(); g.roundRect(cx0, 17, 13, 10, 2); g.fill();        // puce (côté qui entre)
+    g.strokeStyle = 'rgba(90,60,20,0.6)'; g.lineWidth = 0.5; g.beginPath(); g.moveTo(cx0 + 6.5, 17); g.lineTo(cx0 + 6.5, 27); g.moveTo(cx0, 22); g.lineTo(cx0 + 13, 22); g.stroke();
+    g.fillStyle = 'rgba(235,240,250,0.92)'; g.font = '700 5.6px "Courier New", monospace'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(DIGITS, 8, 38);
+    g.font = '600 3.4px Inter, Arial'; g.fillStyle = 'rgba(235,240,250,0.7)'; g.fillText('VALID THRU 08/29', 8, 45);
+    g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = '900 italic 7px Inter, Arial'; g.textAlign = 'left'; g.fillText('DEBIT', 7, 9);
+  });
+  g.restore();
+  // la tranche du dessus (fine), lumière de l'écran
+  path([[-0.4, CARD_H / 2, z0], [0.4, CARD_H / 2, z0], [0.4, CARD_H / 2, z1], [-0.4, CARD_H / 2, z1]]); g.strokeStyle = 'rgba(220,232,255,0.55)'; g.lineWidth = 1.5; g.stroke();
+  g.restore();
+}
+// la main gantée qui tient la carte par son bout (dessinée dans le plan de la carte)
+function cardHand(t, zc, alpha = 1) {
+  if (alpha < 0.01) return;
+  g.save(); g.globalAlpha = alpha;
+  inPlane([0.6, CARD_H / 2, zc + CARD_L], [0, 0, 1], [0, -1, 0], () => {
+    // poing sous le bout de la carte, poignet qui sort du cadre en bas à droite
+    g.fillStyle = '#16181C'; g.beginPath(); g.moveTo(-6, 52); g.lineTo(30, 46); g.lineTo(150, 230); g.lineTo(60, 260); g.fill();          // manche
+    g.fillStyle = lin(-20, 20, 40, 70, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-22, 18); g.bezierCurveTo(-30, 40, -10, 66, 22, 62); g.bezierCurveTo(46, 56, 50, 30, 38, 14); g.bezierCurveTo(22, 4, -8, 6, -22, 18); g.fill();
+    g.fillStyle = GRIP; for (let i = 0; i < 3; i++) { g.beginPath(); g.roundRect(-24 + i * 1.5, 20 + i * 12, 16, 10, 4); g.fill(); }
+    // le pouce posé sur la face de la carte
+    g.fillStyle = lin(-30, 0, 0, 20, [[0, '#33373F'], [1, GL]]); g.beginPath(); g.moveTo(4, 26); g.bezierCurveTo(-8, 18, -18, 10, -16, 2); g.bezierCurveTo(-14, -6, -2, -6, 6, 2); g.bezierCurveTo(12, 8, 14, 18, 4, 26); g.fill();
+    g.strokeStyle = 'rgba(190,200,214,0.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-12, 0); g.bezierCurveTo(-6, -3, 2, -2, 5, 3); g.stroke();
+  });
+  g.restore();
+}
+// la main qui saisit le lecteur : poing gainé posé sur le haut de la coque, doigts repliés sur l'avant
+function grabHand(t, X, alpha) {
+  if (alpha < 0.01) return; const T_ = xf(X);
+  g.save(); g.globalAlpha = alpha;
+  inPlane(T_([-58, 62, MOUTH + 2]), T_([1, 62, MOUTH + 2]).map((v, i) => v - T_([0, 62, MOUTH + 2])[i]), T_([-58, 61, MOUTH + 2]).map((v, i) => v - T_([-58, 62, MOUTH + 2])[i]), () => {
+    g.fillStyle = '#16181C'; g.beginPath(); g.moveTo(10, -30); g.lineTo(96, -34); g.lineTo(40, -330); g.lineTo(-90, -300); g.fill();      // manche (vient d'en haut)
+    g.fillStyle = lin(0, -40, 0, 4, [[0, GL], [1, GL2]]); g.beginPath(); g.moveTo(10, -40); g.bezierCurveTo(40, -48, 84, -48, 104, -38); g.bezierCurveTo(114, -24, 114, -6, 110, 4); g.lineTo(2, 6); g.bezierCurveTo(-4, -10, -2, -30, 10, -40); g.fill();   // dos de la main
+    g.fillStyle = 'rgba(190,200,214,0.12)'; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(19 + i * 26, -2, 10, 5, 0, 0, TAU); g.fill(); }        // jointures
+    g.fillStyle = lin(-20, 0, 10, 40, [[0, '#33373F'], [1, GL]]); g.beginPath(); g.moveTo(4, -20); g.bezierCurveTo(-16, -10, -18, 22, -6, 44); g.bezierCurveTo(0, 52, 10, 48, 10, 38); g.bezierCurveTo(6, 20, 10, 0, 4, -20); g.fill();   // pouce
+    for (let i = 0; i < 4; i++) {                                           // quatre doigts repliés sur l'avant de la coque
+      const x = 8 + i * 26, L = [30, 36, 34, 26][i];
+      g.fillStyle = lin(x, 0, x + 22, 0, [[0, GL], [0.5, '#33373F'], [1, GL]]); g.beginPath(); g.roundRect(x, -2, 23, L, [4, 4, 11, 11]); g.fill();
+      g.fillStyle = GRIP; g.beginPath(); g.roundRect(x + 2, L - 14, 19, 12, 6); g.fill();
+      g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 2, 12); g.lineTo(x + 21, 12); g.stroke(); }
+    g.strokeStyle = 'rgba(190,200,214,0.25)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(8, -30); g.lineTo(100, -34); g.stroke();
+  });
+  g.restore();
+}
+// une main qui tient la coque par le bas (vue de dos, manche vers le bas à droite)
+function holdHand(x, y, a) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y);
+  g.fillStyle = '#16181C'; g.beginPath(); g.moveTo(-40, 40); g.lineTo(70, 20); g.lineTo(420, 700); g.lineTo(200, 760); g.fill();
+  g.fillStyle = lin(-80, -40, 80, 80, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-90, -10); g.bezierCurveTo(-90, -60, 40, -70, 90, -30); g.bezierCurveTo(120, 0, 100, 60, 60, 70); g.lineTo(-50, 70); g.bezierCurveTo(-90, 50, -96, 20, -90, -10); g.fill();
+  g.fillStyle = GRIP; for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(-92 + i * 4, -40 + i * 26, 46, 24, 10); g.fill(); }
+  g.restore(); }
+// la jauge : trait de cote sous la carte, de la fente au bord avant de la carte
+function gauge(t, zc, alpha) {
+  if (alpha < 0.01 || MUET) return;
+  const mm = Math.max(0, zc - MOUTH), y = -CARD_H / 2 - 9;
+  const a = P(0, y, MOUTH), b = P(0, y, Math.max(MOUTH, zc));
+  const hot = 1 - ss(6, 16, mm), col = hot > 0.5 ? '#FF6B1A' : 'rgba(244,241,234,0.9)';
+  g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 3;
+  const n = [b[1] - a[1], a[0] - b[0]], nl = Math.hypot(...n) || 1, nx = n[0] / nl * 16, ny = n[1] / nl * 16;
+  g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.moveTo(a[0] - nx, a[1] - ny); g.lineTo(a[0] + nx, a[1] + ny); g.moveTo(b[0] - nx, b[1] - ny); g.lineTo(b[0] + nx, b[1] + ny); g.stroke();
+  g.font = '800 46px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const s = `${Math.round(mm)} mm`, mx = (a[0] + b[0]) / 2 - nx * 3.2, my = (a[1] + b[1]) / 2 - ny * 3.2 + 8;
+  g.strokeStyle = 'rgba(5,8,12,0.85)'; g.lineWidth = 9; g.strokeText(s, mx, my); g.fillStyle = col; g.fillText(s, mx, my);
+  if (mm > 0.5) { g.font = '700 26px Inter, Arial, sans-serif'; g.lineWidth = 6; g.strokeText('TO THE SLOT', mx, my + 38); g.fillText('TO THE SLOT', mx, my + 38); }
+  g.restore();
+}
+// les chiffres recopiés (dans le plan C) : ligne fine au-dessus du lecteur, sans cadre
+function copiedReadout(t, copied, alpha) {
+  if (alpha < 0.01 || MUET) return;
+  const q = P(0, 92, 30); let s = ''; const d = DIGITS.replace(/ /g, '');
+  for (let i = 0; i < 16; i++) { s += i < copied ? d[i] : '•'; if (i % 4 === 3 && i < 15) s += ' '; }
+  g.save(); g.globalAlpha = alpha; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '700 26px Inter, Arial'; g.fillStyle = 'rgba(244,241,234,0.75)'; g.fillText('COPIED', q[0], q[1] - 54);
+  g.font = '800 54px "Courier New", monospace'; g.shadowColor = 'rgba(255,107,26,0.8)'; g.shadowBlur = 18; g.fillStyle = '#FF8A3D'; g.fillText(s, q[0], q[1]);
+  g.restore();
+}
+
+// ------------------------------------------------------------------ le pic : éclair, éclats
+function burst(t) {
+  const u = t - T.pull; if (u < -0.02 || u > 0.9) return;
+  const c = P(0, 0, 30);
+  glow(c[0], c[1], 1400, 'rgba(255,236,210,1)', 1.0 * Math.max(0, 1 - u / 0.22));
+  glow(c[0], c[1], 700, 'rgba(255,107,26,0.9)', 0.9 * Math.max(0, 1 - u / 0.45));
+  // éclats de plastique (les clips arrachés)
+  g.save();
+  for (let i = 0; i < 14; i++) { const a0 = rnd(i * 3.3) * TAU, v = 900 + 1500 * rnd(i * 1.7), d = Math.max(0, u);
+    const x = c[0] + Math.cos(a0) * v * d, y = c[1] + Math.sin(a0) * v * d + 1800 * d * d, r = 6 + 14 * rnd(i * 5.1);
+    g.globalAlpha = Math.max(0, 1 - d * 1.4); g.fillStyle = i % 4 ? '#2E3137' : '#FF6B1A'; g.save(); g.translate(x, y); g.rotate(d * 12 * (rnd(i) - 0.5)); g.fillRect(-r, -r * 0.4, 2 * r, r * 0.8); g.restore(); }
+  g.restore();
+}
+function streaks(t, a) {                                                     // retour en arrière : traînées horizontales
+  if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 26; i++) { const y = rnd(i * 2.7) * 1920, w = 200 + 600 * rnd(i * 4.1), x = ((rnd(i) * 1600 - t * 4200 * (0.6 + rnd(i * 9))) % 1600 + 1600) % 1600 - 300;
+    g.globalAlpha = a * 0.25 * rnd(i * 6); g.fillStyle = '#C8DCFF'; g.fillRect(x, y, w, 2 + 3 * rnd(i * 8)); }
+  g.restore();
+}
+function ftcLabel(t) {
+  const a = ss(T.ftc, T.ftc + 0.4, t); if (a < 0.01 || MUET) return;
+  g.save(); g.globalAlpha = a * 0.85; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#F4F1EA'; g.font = '800 50px Inter, Arial, sans-serif';
+  g.fillText('FTC CONSUMER ALERT', 70, 250); g.fillStyle = 'rgba(244,241,234,0.78)'; g.font = '600 38px Inter, Arial, sans-serif'; g.fillText('“Wiggle the card reader', 70, 310); g.fillText('before you put in your card.”', 70, 360);
+  g.restore();
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.globalAlpha = a; g.translate(540, 980); g.scale(sc, sc);
+  g.fillStyle = 'rgba(4,8,12,0.55)'; g.fillRect(-470, -190, 940, 380);
+  g.strokeStyle = 'rgba(244,241,234,0.6)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-420, -170); g.lineTo(420, -170); g.moveTo(-420, 170); g.lineTo(420, 170); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF'; g.font = '900 120px Inter, Arial, sans-serif'; g.fillText('PULL IT.', 0, -62);
+  g.fillStyle = '#F4F1EA'; g.font = '800 92px Inter, Arial, sans-serif'; g.fillText('THEN PAY.', 0, 78);
+  g.restore(); }
+
+// ------------------------------------------------------------------ sous-titres (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1440, gp = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gp * (words.length - 1), sc = Math.min(pp, 960 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gp; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore(); }
+
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['beep', T.beep], ['fake', T.fake], ['B', T.B], ['price', T.price], ['screen', T.screen], ['C', T.C], ['lift', T.lift[0]], ['snap', T.snap],
+  ['insert', T.insert], ['copy', T.copy[0]], ['copyEnd', T.copy[1]], ['rew', T.rew[0]], ['D', T.D], ['grab', T.grab[1]], ['pull', T.pull], ['reveal', T.reveal],
+  ['G', T.G], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  setCam(t);
+  const L = lightLevel(t);
+  backdrop(t, L); pumpFace(t, L);
+  const zc = cardZ(t);
+  // la lumière de l'écran sur la façade, sous l'écran (plus forte au pic)
+  const sc = P(0, 200, 30); glow(sc[0], sc[1] + 120, 900, `rgba(${SCREEN_L.join(',')},0.5)`, 0.35 * L);
+  { const c = P(0, 120, 20), k = 0.5 + 0.38 * (1 - Math.min(1, L)) - 0.3 * Math.min(1, Math.max(0, L - 1));
+    g.fillStyle = rad(c[0], c[1] + 80, 260, 1150, [[0, 'rgba(3,5,10,0)'], [0.55, `rgba(3,5,10,${k * 0.6})`], [1, `rgba(3,5,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); }
+  const X = shellXf(t), al = shellAlpha(t);
+  const off = t >= T.pull;                                                   // la coque est arrachée
+  if (al < 0.999 || off || (t > T.lift[0] && t < T.snap + 0.1)) realReader(t, L);
+  const copied = t < T.rew[1] ? Math.floor(16 * cl((40 - zc) / 44)) : 0;
+  if (!off) {
+    if (al < 0.98) shellInside(t, X, 1 - al, copied);
+    // carte d'abord quand la coque est translucide (on la voit au travers) ; sinon par-dessus (elle est devant)
+    if (al < 0.98) { card(t, L, zc); shell(t, L, X, al, 0); }
+    else { shell(t, L, X, al, ss(T.fake - 0.05, T.fake + 0.1, t) * (1 - ss(T.fake + 0.9, T.fake + 1.5, t))); card(t, L, zc); }
+  } else {
+    card(t, L, zc, 1 - ss(T.pull, T.pull + 0.25, t));
+  }
+  const handA = 1 - ss(T.pull, T.pull + 0.2, t);
+  cardHand(t, zc, handA);
+  gauge(t, zc, 1 - ss(T.pull - 0.05, T.pull + 0.05, t));
+  copiedReadout(t, copied, ss(T.copy[0] - 0.1, T.copy[0] + 0.2, t) * (1 - ss(T.rew[0] + 0.1, T.rew[0] + 0.5, t)));
+  // la main qui saisit puis tire (elle part avec la coque)
+  const ga = ss(T.grab[0], T.grab[0] + 0.3, t);
+  if (!off) grabHand(t, { d: [0, 18 * (1 - sm(T.grab[0], T.grab[1], t)), 30 * (1 - sm(T.grab[0], T.grab[1], t))] }, ga);
+  if (off) {   // la coque arrachée vole vers l'objectif, la main avec
+    const fly = 1 - ss(T.pull + 0.25, T.pull + 0.4, t);
+    shell(t, L, X, fly, 0); grabHand(t, X, fly);
+    burst(t);
+  }
+  // G : la main revient et montre la coque retournée (dedans : tête de lecture, puce)
+  if (t > T.G - 0.3) {
+    const a = ss(T.G - 0.3, T.G + 0.2, t), slide = 1 - sm(T.G - 0.3, T.G + 0.35, t);
+    const tg = [0, 6, 30], off3 = [0, 1, 2].map(j => tg[j] + CAM.r[j] * (72 + 60 * slide) - CAM.u[j] * (48 + 140 * slide) - CAM.f[j] * 150);
+    const yawC = Math.atan2(CAM.pos[0] - off3[0], CAM.pos[2] - off3[2]);
+    const H = { d: [off3[0], off3[1], off3[2] - 22], ry: Math.PI + yawC - 0.35, rx: 0.35, pv: [0, 0, 22] };
+    box(...SHELL, [46, 49, 56], { xf: H, alpha: a, lit: L, amb: 0.35, skip: ['k'], both: true });
+    shellInside(t, H, a, 16);
+    const hp = P(...xf(H)([SHELL[1], SHELL[2] + 10, 10])); holdHand(hp[0], hp[1], a);
+  }
+  streaks(t, Math.sin(Math.PI * cl((t - T.rew[0]) / (T.rew[1] - T.rew[0]))));
+  g.setTransform(1, 0, 0, 1, 0, 0); g.shadowBlur = 0; g.shadowColor = 'transparent';
+  vignette(t > T.D && t < T.pull ? 0.72 : 0.45); grain(Math.floor(t * 24), 0.03);
+  ftcLabel(t); carton(t);
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
