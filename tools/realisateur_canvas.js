@@ -159,7 +159,9 @@
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(4,6,9,${0.45 * a})`; g.fillRect(0, 0, W, H); g.globalAlpha = a; g.translate(540, 1000); g.scale(sc, sc);
     g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-400, -170); g.lineTo(400, -170); g.moveTo(-400, 170); g.lineTo(400, 170); g.stroke();
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    C.lignes.forEach((l, i) => { g.fillStyle = i ? '#FFFFFF' : CREAM; g.font = `${i ? 900 : 800} ${i ? 116 : 110}px Inter, Arial, sans-serif`; g.fillText(l, 0, C.lignes.length === 1 ? 0 : (i ? 78 : -70)); });
+    C.lignes.forEach((l, i) => { g.fillStyle = i ? '#FFFFFF' : CREAM; let px = i ? 116 : 110; g.font = `${i ? 900 : 800} ${px}px Inter, Arial, sans-serif`;
+      const w = g.measureText(l).width; if (w > 880) { px = Math.floor(px * 880 / w); g.font = `${i ? 900 : 800} ${px}px Inter, Arial, sans-serif`; }   // une ligne longue rapetisse, elle ne sort jamais du cadre
+      g.fillText(l, 0, C.lignes.length === 1 ? 0 : (i ? 78 : -70)); });
     g.restore();
   }
   function sousTitre(str, t, a, b) {

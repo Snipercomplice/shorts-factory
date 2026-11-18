@@ -1,0 +1,86 @@
+{
+ "id": "en_ep72_sinking",
+ "nom_export": "Eau_moteur",
+ "script": "essais/eau/moteur/script.json",
+ "voix": {
+  "mp3": "essais/eau/moteur/voix/voix.mp3",
+  "mots": "essais/eau/moteur/voix/mots_bruts.json"
+ },
+ "objet": "essais/eau/moteur/objet.js",
+ "sortie": "essais/eau/moteur",
+ "jauge": {
+  "nom": "WATER TO WINDOW",
+  "depart": 0.3,
+  "seuil": 0.25
+ },
+ "autorite": "GIESBRECHT, 2016",
+ "carton": [
+  "WINDOW DOWN.",
+  "BEFORE THE WATER."
+ ],
+ "insert_pic": true,
+ "ancres": {
+  "car": [
+   "ouverture"
+  ],
+  "water": [
+   "mecanisme",
+   "geste"
+  ],
+  "hammer": [
+   "croyance"
+  ],
+  "glass": [
+   "mecanisme"
+  ],
+  "switch": [
+   "montee"
+  ],
+  "window": [
+   "geste"
+  ]
+ },
+ "textes": {
+  "car": "BOTTOM OF THE WINDOW",
+  "water": {
+   "mecanisme": "WATER ON THE GLASS",
+   "geste": "STILL BELOW"
+  },
+  "hammer": "RESCUE HAMMER",
+  "glass": "SIDE GLASS",
+  "switch": "WINDOW SWITCH",
+  "window": "WINDOW"
+ },
+ "actions": {
+  "keep": "keep",
+  "push": "push",
+  "break": "break",
+  "put": "put"
+ },
+ "vocabulaire": {
+  "keys": "ignorer: le trousseau est au premier plan, l'étiquette RESCUE HAMMER est dessus",
+  "through": "ignorer: image mentale (le drive), pas un objet du film",
+  "drive - through": "ignorer: image mentale (le drive), pas un objet du film"
+ },
+ "son": {
+  "ambiance": "en_ep72_sinking/sous_leau.wav",
+  "ouverture": "en_ep72_sinking/plongeon.wav",
+  "pas": "en_ep72_sinking/bulles_profondes.wav",
+  "volet": "en_ep72_sinking/eau_qui_coule.wav",
+  "revele": "en_ep72_sinking/bulles_profondes.wav",
+  "pic": [
+   "en_ep72_sinking/vague_eclabousse.wav",
+   "en_ep67_epbbrake/interrupteur_tap.wav"
+  ],
+  "resultat": [
+   "en_ep72_sinking/vitre_electrique.wav@0.15-1.15",
+   "en_ep72_sinking/eclabousse.wav"
+  ],
+  "actions": {
+   "keep": "en_ep72_sinking/cles.wav",
+   "push": "en_ep72_sinking/bulles_profondes.wav",
+   "break": "en_ep72_sinking/verre_marteau.wav",
+   "put": "en_ep67_epbbrake/interrupteur_tap.wav"
+  }
+ }
+}
