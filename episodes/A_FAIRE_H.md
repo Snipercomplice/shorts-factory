@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Test « forme volant v2 » sur 3 anciens sujets : valider les règles F1-F10 et les 3 sujets (rétro jour/nuit, antipatinage dans la neige, galette), `editorial/forme_volant_v2.md` ; fil « Tester la forme du volant v2 sur anciens sujets »
 - Reel « lave-glace à l'eau » (validé, sort lundi 24/11 à 23:30 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant la sortie ; fil « Retrouver la recette de la période pince »
 - Reel 2 du gabarit « second frein » : noter le pitch « ceinture tirée à fond qui ne fait plus que serrer » (< 3 k, 3-10 k, > 10 k ; < 3 k le tue), `editorial/selection/2026-11-19_ceinture_mode_enfant.md` ; fil « Reproduire la recette du second frein »
 - Reel 1 du gabarit « second frein » (air recyclé, publié 18/11 vers 22:35 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Reproduire la recette du second frein »
