@@ -14,9 +14,12 @@ Usage :
 
 Parcours (API officielle « Instagram API with Instagram Login », graph.instagram.com, aucun service tiers) :
   1. commentaire contenant le mot GUIDE sur un de nos médias de moins de 7 jours → une « private reply » (un seul message
-     permis par commentaire, dans les 7 jours) qui demande de s'abonner puis de répondre GO ;
+     permis par commentaire, dans les 7 jours) qui demande de s'abonner puis de répondre GO, et, si elle passe, une réponse
+     publique sous le commentaire (« Hi @x! Check your DMs », texte tiré de reponses_commentaire, h 19/11/2026).
+     Le like du commentaire est impossible : l'API ne propose que répondre, masquer, supprimer (doc Meta relue le 19/11) ;
   2. la personne répond : c'est son consentement (sans lui, l'API de profil refuse) et la fenêtre de 24 h s'ouvre ;
-  3. GET /{IGSID}?fields=is_user_follow_business → abonné : le guide (bouton vers le PDF) ; sinon : « abonne-toi puis
+  3. GET /{IGSID}?fields=is_user_follow_business → abonné : le guide (texte, puis le PDF lui-même en pièce jointe « file »,
+     bouton vers la page du manuel si la pièce jointe est refusée) ; sinon : « abonne-toi puis
      réponds GO » (au plus 2 fois par personne). Un message direct « guide » sans commentaire suit la même voie.
   Pas de webhook (il exige l'accès avancé, donc un examen de l'app, et un serveur public) : on relit les commentaires et les
   conversations à chaque passage ; délai de réponse = jusqu'à un passage.
@@ -156,10 +159,35 @@ def envoyer_texte(igsid, texte):
     return appel("POST", "me/messages", {"recipient": {"id": igsid}, "message": {"text": texte}})
 
 
-def envoyer_guide(igsid, r):
+def envoyer_bouton(igsid, r):
     return appel("POST", "me/messages", {"recipient": {"id": igsid}, "message": {"attachment": {
         "type": "template", "payload": {"template_type": "button", "text": r["texte_guide"],
                                         "buttons": [{"type": "web_url", "url": r["url_guide"], "title": r["bouton"]}]}}}})
+
+
+def envoyer_guide(igsid, r):
+    """Le texte du guide, puis le PDF directement dans la conversation (pièce jointe « file » : pdf, 25 Mo max, URL
+    publique). Si Meta refuse la pièce jointe, repli sur l'ancien bouton vers la page du manuel."""
+    if not r.get("url_pdf"):
+        return envoyer_bouton(igsid, r)
+    envoyer_texte(igsid, r["texte_guide"])
+    try:
+        return appel("POST", "me/messages", {"recipient": {"id": igsid}, "message": {"attachment": {
+            "type": "file", "payload": {"url": r["url_pdf"]}}}})
+    except ErreurAPI as err:
+        print(f"  PDF refusé ({err}) : envoi du lien à la place")
+        return envoyer_texte(igsid, f"{r['bouton']}: {r['url_guide']}")
+
+
+def repondre_commentaire(c, r):
+    """Réponse publique sous le commentaire, après une relance privée réussie. Texte tourné parmi reponses_commentaire
+    pour ne pas poster cent fois la même phrase (Instagram masque les réponses identiques répétées)."""
+    textes = r.get("reponses_commentaire") or []
+    if not textes:
+        return None
+    t = textes[sum(map(ord, c["id"])) % len(textes)].replace("{user}", c.get("username") or "")
+    t = t.replace("@ ", "").replace("  ", " ")
+    return appel("POST", f"{c['id']}/replies", {"message": t})
 
 
 def relance_privee(comment_id, r):
@@ -282,7 +310,7 @@ def lu_dans_conversation(msgs, ids_moi, r):
     def debut(t):
         return (t or "").strip()[:40]
     nos = [x.get("message") or "" for x in msgs if (x.get("from") or {}).get("id") in ids_moi]
-    if any(debut(t) == debut(r["texte_guide"]) or r["url_guide"] in t for t in nos):
+    if any(debut(t) == debut(r["texte_guide"]) or r["url_guide"] in t or (r.get("url_pdf") and r["url_pdf"] in t) for t in nos):
         return "envoye", 0
     rappels = sum(debut(t) == debut(r["texte_pas_abonne"]) for t in nos)
     if rappels or any(debut(t) == debut(r["texte_relance"]) for t in nos):
@@ -357,6 +385,11 @@ def _tourner():
             if igsid:
                 e["personnes"].setdefault(igsid, {"etape": "attente", "rappels": 0, "depuis": maintenant().isoformat()})
             relances += 1
+            try:
+                if repondre_commentaire(c, r):
+                    e["commentaires"][c["id"]]["repondu"] = maintenant().isoformat()
+            except ErreurAPI as err:
+                print(f"  réponse publique refusée ({err})")
         except ErreurAPI as err:
             e["commentaires"][c["id"]] = {"erreur": str(err)[:200], "relance": maintenant().isoformat()}
             print(f"  relance refusée ({err})")
