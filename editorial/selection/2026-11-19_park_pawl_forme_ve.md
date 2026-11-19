@@ -17,30 +17,30 @@ Jauge chiffrée permanente (écart 4) : une horloge 22:00 → 07:00 et une barre
   texte en haut ≤ 5 mots : « STUCK IN PARK? » ; vrai son de moteur et de levier.
 Image (écart 1) : décors de jour en couleur (rue résidentielle en pente, ciel), coupe de la boîte très dessinée
   (le verrou : une tige d'acier dans une roue dentée), médaillon zoomé sur le geste ; sous-titres dans le tiers haut (écart 10).
-Script v3 (10 phrases, ~115 mots, ≈ 36-38 s à ≥ 3,5 mots/s, silences ≤ 0,25 s) :
+Script v4 (10 phrases, ~125 mots, ≈ 36-38 s à ≥ 3,5 mots/s, silences ≤ 0,25 s) ; fonction de chaque phrase en § v4 :
   1. A GM manual warns: your car may need a push, just to get out of Park.   (0 s : preuve + image d'une voiture
      poussée en montée par une autre)
   2. Because Park isn't a brake.                            (≤ 4 s)
   3. It's one steel pin, hooked into a notched wheel.        (plan serré sur la tige)
-  4. Park on a hill, lift your foot, and the car's weight settles on that pin. All night.
-     (vers 9 s : carton « THE FIX: 3 MOVES » affiché flou, en haut, jusqu'à la phrase 7)
-  5. In the morning, Park fights you. That clunk when it finally lets go? That can be the pin.   (plan serré + vrai son)
-  6. Some mornings, it won't let go at all. GM calls it torque lock, and that's when another car has to push yours uphill.   (relance vers 20 s)
-  7. The fix is three moves: foot on the brake, parking brake, then Park.   (≈ 30 s : le carton se révèle, 3 cases vertes)
-  8. Now lift your foot. The brakes hold the car. The pin holds nothing.
-  9. Send this to someone who parks on a hill.
-  10. And follow for more car stuff nobody tells you.
+  4. Park on a hill, lift your foot, and the whole car settles on that pin. All night.
+     (vers 9 s : carton « GM'S ORDER: 3 MOVES » affiché flou, en haut, jusqu'à la phrase 7)
+  5. In the morning, the lever fights you. That clunk when it finally lets go? That can be the pin.   (plan serré + vrai son)
+  6. Some mornings, it won't let go at all. GM calls it torque lock. That's the push.   (relance vers 20 s, retour à l'image de 0 s)
+  7. GM's order: foot on the brake, parking brake, and only then Park.   (≈ 30 s : le carton se révèle, 3 cases vertes)
+  8. Now lift your foot. The car leans on its brakes. The pin carries nothing.
+  9. In freezing weather, there's one exception. Comment GUIDE and I'll send it to you.
+  10. Follow, and send this to someone who parks on a hill.
 Réalisation v2 : quelque chose bouge chaque seconde (aiguille, barre, horloge, caméra) ; gros plans sur pin, clunk,
   torque lock.
 Le geste (UN) : frein tenu → frein de stationnement → P ; après : la barre tombe à 0, la voiture ne bouge pas.
-Fin (écarts 8-9) : feuille de partage montrée pendant la phrase 10, page du profil et bouton « Follow » pendant la 11.
+Fin (écarts 8-9) : feuille de partage montrée pendant la phrase 9, page du profil et bouton « Follow » pendant la 10.
 Couverture dessinée (écart 7) : « PARK FIRST? » en grand sur la vue du siège.
 À qui il pense à 3 s : le conjoint ou l'ado qui se gare dans l'allée en pente (rendre service / avoir raison).
 Sources primaires (lues le 19/11) : Chevrolet Equinox 2010 Owner's Manual (GM), « Torque Lock » : « the weight of the
   vehicle puts too much force on the parking pawl… To prevent torque lock, set the parking brake and then shift into
   P (Park)… the vehicle may need to be pushed uphill by another vehicle to relieve the parking pawl pressure » →
-  phrases 3, 4, 7, 8 ; Toyota Yaris Owner's Manual p. 206 : « depress the brake pedal. Set the parking brake. Shift
-  the shift lever to P » → phrase 8 (2e constructeur). Description : certaines voitures serrent le frein seules en P ;
+  phrases 1, 3, 4, 6, 7, 8 ; Toyota Yaris Owner's Manual p. 206 : « depress the brake pedal. Set the parking brake. Shift
+  the shift lever to P » → phrase 7 (2e constructeur). Description : certaines voitures serrent le frein seules en P ;
   tous les bruits ne viennent pas du verrou ; suivre son manuel. Aucun chiffre inventé (l'horloge illustre « all night »).
 Doublon : volontaire (`en_ep32_parkclunk`, même sujet), c'est la variable du test. Condition de sortie : aucune.
 ```
@@ -66,3 +66,40 @@ h (15:44Z, fil rétention) : « …right? / But » n'est qu'une tournure parmi d
 l'image d'une voiture poussée en montée ; le retournement « Park isn't a brake » reste avant 4 s. Aucune tournure déjà
 entendue dans nos Reels (« right? », « But », « Most people think », « Dad's trick »). La croyance du spectateur n'est
 plus dite : l'image de la voiture garée en P la porte. Écart assumé avec @voiture.expliquee, qui ouvrait sur la croyance.
+
+**Correction (v4)** : la phrase « Aucune tournure déjà entendue dans nos Reels » de la v3 était une règle de trop. h
+(15:46Z) : une même accroche peut servir deux Reels de suite si le sujet le demande ; rien n'est interdit, on choisit ce
+qui sert ce sujet-là.
+
+## v4 (19/11 16:55 Bruxelles), écrire en fonctions (h 15:45Z)
+h : « toi tu copies des formules, moi je parle en fonctions ». Chaque phrase part de sa fonction, puis de ce que CE
+sujet offre pour la remplir. Revue phrase par phrase :
+
+| # | Fonction | Ce que ce sujet offre | Tournure retenue |
+|---|---|---|---|
+| 1 | Objet + problème + enjeu en 2 s | Un fait que personne ne croit : le manuel GM dit qu'il faut parfois POUSSER la voiture pour sortir de P. L'image se dessine seule. | Gardée (v3). « Done, right? » ou le clunk auraient aussi pu ouvrir ; la poussée est plus forte ici parce qu'elle montre l'enjeu, et le clunk sert mieux en 5 comme reconnaissance. |
+| 2 | Casser la croyance avant 4 s | La croyance tient en un mot (P = frein) : la nier en 4 mots. | Gardée. |
+| 3-4 | Mécanisme visible + pourquoi ça s'accumule | Une tige, une roue dentée, et le poids d'une nuit. | « the car's weight » → « the whole car » (plus concret à l'image). |
+| 5 | Le spectateur se reconnaît | Le son que tous les gens garés en pente entendent le matin. | « Park fights you » → « the lever fights you » : c'est le levier que la main sent. |
+| 6 | Relance vers 20 s | Boucler sur l'image de 0 s : on comprend enfin la poussée. | « that's when another car has to push yours uphill » → « That's the push. » (la boucle remplace la répétition, −9 mots). |
+| 7 | Solution, un geste, autorité | Le constructeur donne lui-même l'ordre ; le carton flou depuis 9 s le promettait. | « The fix is three moves » (générique) → « GM's order » ; « then Park » → « and only then Park » (l'ordre EST le geste). |
+| 8 | Résultat visible | La barre « LOAD ON THE PIN » tombe à 0. | « The brakes hold the car. The pin holds nothing. » → « The car leans on its brakes. The pin carries nothing. » (le verbe suit le poids qu'on voit passer). |
+| 9 | Raison de commenter GUIDE (h 15:47Z : les 3 demandes) | Ce sujet a une vraie exception que 37 s ne peuvent pas porter : par grand froid, le frein de stationnement peut geler serré (manuel Kia). Le guide la donne. | « In freezing weather, there's one exception. Comment GUIDE and I'll send it to you. » La demande répond à un manque réel, et protège l'exactitude. |
+| 10 | S'abonner + envoyer, ≤ 3 s | Celui qui se gare en pente est le destinataire évident de ce sujet. | « Follow, and send this to someone who parks on a hill. » (11 mots ≈ 3 s). « follow for more car stuff nobody tells you » (formule de compte) retiré. |
+
+Fin (h 15:47Z, « on peut faire les 3 ») : commenter GUIDE, s'abonner, envoyer ; levée du « carton GUIDE » interdit par
+la recette, pour ce Reel. Fin = phrases 9-10, ≈ 5,5 s ; les 3 demandes tiennent en 3 s seulement si l'on coupe la raison
+de commenter, qui est ce qui fait commenter : je la garde.
+
+**Le guide et le mot-clé.** Le mot GUIDE déclenche déjà l'envoi sur tout Reel de moins de 7 jours (`tools/guide_dm.py`,
+`config/guide.json`, agent Mac 60 s + GitHub Actions) : rien à régler. Mais le guide envoyé (The Winter Driving Manual)
+ne parle ni de P ni du stationnement en pente. À faire avant publication : une page « Parking on a hill » (les 3 gestes,
+torque lock, l'exception du gel) ajoutée au manuel, PDF refait (`tools/guide_pdf.mjs`) puis copié dans
+`underthehood-site/manual/` (autre dépôt, poussé depuis le Mac).
+
+**Exception du gel (source primaire lue le 19/11)** : Kia Owner's Manual (2024, « Don't let your parking brake
+freeze ») : « Under some conditions your parking brake can freeze in the engaged position… most likely to happen when
+there is an accumulation of snow or ice around or near the rear brakes… temporarily apply it with the shift lever in P…
+block the rear wheels in advance… Then, release the parking brake. » → phrase 9, page du guide, description.
+
+Seuils de l'hypothèse inchangés. Aucun autre fait nouveau (phrase 6 : « torque lock » et la poussée, manuel GM).
