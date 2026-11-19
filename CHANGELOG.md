@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Lave-glace (en_ep79_washerwater) : sortie choisie par h lundi 24/11 au soir (froid chez la moitié du public US) ; attend encore pronostic et « publie ».
 <<<<<<< HEAD
 - 19/11 · Chaîne FR : recherche « ce qui fait percer une vidéo longue FR » (`docs/chaine_fr/percer_longue_fr_2026-11-19.md`) : 16 vidéos mesurées + 684 titres ; nouvel outil `tools/reference_longue.py` ; contrôles 2.15 (le spectateur agit), 2.16 (liste : 1er élément avant 35 s), B4 (couleurs, débit entendu, écran de fin), B5 (visage, pictos, plan moyen), ATTENTION titres ; plan de l'ép. 2.
 =======
