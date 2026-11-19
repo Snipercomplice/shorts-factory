@@ -42,3 +42,41 @@ lit la session Instagram du Chrome de h.
   sont surtout des sujets d'actualité ou d'avis (notre corpus les classe en perdants).
 
 Aucune règle changée.
+
+## Suite : le récolteur est construit (h 19/11 11:59Z « Oui, maintenant »)
+`tools/outliers_ig.py` + `config/ig_comptes.txt` (12 comptes de 8 k à 77 k abonnés). Contrôle : sur la grille de
+@voiture.expliquee lue à la main, il sort « Une voiture te suit » et « Plus de freins ». Première récolte sur le Mac
+(Chrome par AppleScript, 5-12 min) : `recherche/outliers_ig/2026-11-19.md`, `sujets/moteur/recolte_ig_2026-11-19.json`,
+28 outliers. Défauts trouvés au premier passage et corrigés : défilement trop court (12 Reels lus sur 36), une
+publicité payée comptée comme succès (@ericthecarguy, Prestone), comptes peu actifs ignorés (fenêtre élargie à 365 j).
+
+### Ce que la récolte dit
+1. **La liste de comptes est faible.** Les comptes anglophones trouvés sont surtout des auto-écoles UK/AU (examen,
+   heures de conduite) et de la mécanique de garage : sujets non universels ou sans enjeu. La qualité de la récolte
+   dépend de la liste ; il manque des comptes anglophones du même genre que @voiture.expliquee.
+2. **@voiture.expliquee, lu en entier (36 Reels), est le résultat capital** : compte ouvert début novembre, médiane
+   226 500 lectures pour 36 k abonnés. **5 de ses 7 plus gros Reels sont des sujets que nous avons déjà faits ou pitchés :**
+
+| Sujet | Lui (lectures de la grille, date) | Nous (vues IG, date) |
+|---|---|---|
+| Point mort en descente pour économiser | 3,7 M (06/11, 30 s) | `en_ep14_coasting` 1,8 k (30/10) |
+| Buée : la clim assèche l'air, même en hiver | 924 k (06/11) | pare-brise 10 k |
+| Le P ou le frein à main en premier | 744 k (13/11, « Réponds avant de regarder ») | `en_ep32_parkclunk` 3,1 k (05/11) |
+| Pneu qui éclate à 130 | 742 k (07/11, « tu fais quoi ? ») | éclatement (ep61) |
+| Chauffage à fond au démarrage qui souffle froid | 516 k (08/11) | pitch chauffage (17/11) |
+
+   Même semaine de départ, même famille d'image (2D de nuit faite avec l'IA), mêmes sujets : un écart de 100 à 1 000
+   fois (lectures de grille ≈ ×2,5 nos vues : l'écart reste de 40 à 800 fois). La taille du compte n'explique pas
+   l'écart (il partait de zéro comme nous). Restent la langue et le marché (français), la forme (question au
+   spectateur sur son propre geste, « réponds avant de regarder », « tu fais quoi ? », 30-70 s, 3-4 mots/s) et nos
+   versions de fin octobre-début novembre. **C'est l'appui le plus fort à ce que h dit depuis ce matin : la forme
+   compte en plus du sujet** (confiance moyenne : n = 5 paires, langue différente).
+3. Son 2e plus gros Reel (2 M, 08/11) est la **fusion en fermeture éclair** (« il remonte la voie vide… resquilleur ? »).
+   Notre moteur à sujets l'avait trouvée (lot du 18/11, MnDOT, 28,6 ‰ de partages sur TikTok) et l'avait bloquée à la
+   porte UNIVERSEL (règle différente selon le pays). Fait à peser par h ; aucune règle changée.
+
+### Ce que ça permet (propositions, décision de h)
+- Refaire nos anciens sujets prouvés par lui (point mort, P / frein à main, clim contre buée) dans la forme du moment :
+  c'est le test « forme volant v2 sur anciens sujets » déjà en cours, avec des sujets mieux prouvés.
+- Enrichir `config/ig_comptes.txt` en comptes anglophones de conseils au conducteur (5-100 k) ; relancer chaque semaine.
+- Jamais traduire ni revoicer ses scripts : on reprend un sujet prouvé et on écrit notre propre film.
