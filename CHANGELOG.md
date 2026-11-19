@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Reel « P avant le frein à main » (en_ep81_parkpawl) : feu vert de h (« publie! top »), publication 19/11 18:25 Bruxelles ; fin refaite (téléphone, Follow, avion en papier, Send).
 - 19/11 · Reel « P avant le frein à main » v1 (en_ep81_parkpawl, forme @voiture.expliquee) : voix, film de jour, son, contrôle, comparaison avec ep32 ; page « Parking on a hill » ajoutée au Winter Driving Manual (23 pages, PDF refait).
 - 19/11 · Recherche : carrousel @kallawaymarketing « Triple Hook Framework » décortiqué (`recherche/carrousel_Df6MmMcDuFz/analyse.md`) : redéclinaison de son Reel à 332 k, 4 points nouveaux, test « carrousel de la pince » proposé. Aucune règle changée.
 - 19/11 · Ceinture « nouvelle forme » (v2, `essais/ceinture_enfant/v2/`) : script en fonctions (preuve à 0 s, relance, règle à répéter, abonnement + envoi montrés), 35,8 s à 3,9 mots/s, décor de jour, sous-titres en haut ; vidéos côte à côte avec la v1 pour h. Moteur : clés de fiche facultatives `jour`, `sous_titres_y`, `souffles`.

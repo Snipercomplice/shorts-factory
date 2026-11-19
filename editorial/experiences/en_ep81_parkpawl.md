@@ -13,3 +13,6 @@
   nuancé ensuite) : un mauvais score peut venir de là.
 - Pronostic de Claude : P(≥ 15,5 k) ≈ 30 %, P(> 10 k) ≈ 25 % (pronostics 3-4× trop hauts, Brier 0,124 : un plafond).
 - Pronostic de h : à écrire avant publication.
+- Avis de h sur le film (19/11 17:15Z, avant publication) : « ça ressemble beaucoup plus à un Reel que je pourrais regarder
+  moi-même » ; « l'exception de l'hiver avec la passe D de comment GUIDE and I send it to you, j'ai aimé, c'était smooth ».
+- Feu vert : « publie! top » (17:14Z). Publication 19/11 17:25Z.

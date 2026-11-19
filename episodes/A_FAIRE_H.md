@@ -24,5 +24,5 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
 - Reel lavage en hiver (en_ep57_winterwash, 1er A7-A9, publié 16/11 18:36 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k) dans la fiche avant de regarder les premiers chiffres (fil « Produire le Reel lavage en hiver »)
-- 19/11 · Reel « P avant le frein à main » v1 (test forme @voiture.expliquee) : regarder `/mnt/project-files/videos/park/Park_v1_Instagram.mp4`, puis feu vert + pronostic (< 3 k / 3-10 k / > 10 k) + créneau ; la page « Parking on a hill » du guide part sur le site avant la publication.
+- 19/11 · Reel « P avant le frein à main » (en_ep81_parkpawl, publié 18:25 Bruxelles) : écrire ton pronostic (< 3 k / 3-10 k / > 10 k) avant de voir les vues.
 - 19/11 · Ceinture : regarder les deux versions côte à côte (`/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`) et dire laquelle sort, ou quoi changer ; pronostic avant publication — fil « Produire la ceinture en mode siège enfant »
