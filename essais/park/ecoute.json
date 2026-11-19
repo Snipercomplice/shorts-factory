@@ -3,6 +3,7 @@
  "duree_s": 36.8,
  "fps": 30.0,
  "alertes": [
+  "0.0 (0.00 s) : aucun son ne démarre sur l'image",
   "0.0 : 61% de l'énergie du choc est sous ≈ 300 Hz, presque muette au téléphone (ajouter le claquement, le craquement, l'éclat 1-5 kHz)",
   "0.0 : au téléphone le choc est -3.5 dB sous la voix",
   "0.0 : choc mou, attaque 120 ms, aucune attaque détectée (provisoire : ≤ 60 ms ; pince 10-40 ms, whump jugé plat 110 ms)",
@@ -192,6 +193,27 @@
   35.89,
   36.08,
   36.14
+ ],
+ "sync": [
+  {
+   "t": 0.0,
+   "nom": "0.0",
+   "ecart_ms": null
+  },
+  {
+   "t": 15.22,
+   "nom": "15.22",
+   "ecart_ms": 0,
+   "images": 0.0,
+   "force": 5.3
+  },
+  {
+   "t": 20.86,
+   "nom": "20.86",
+   "ecart_ms": 0,
+   "images": 0.0,
+   "force": 22.6
+  }
  ],
  "impacts": [
   {

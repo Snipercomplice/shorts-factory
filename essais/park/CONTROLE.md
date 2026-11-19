@@ -29,7 +29,7 @@ blancs resserrés par `voix/montage.py` ; la prise 1 avait lu les consignes à v
 5. **Changement d'état par fenêtre de 5 s** : 0-5 la voiture est poussée / 5-10 la tige s'allume, le pied se lève /
    10-15 la barre monte à 100 %, la nuit passe / 15-20 la tige saute (CLUNK), le levier se bloque / 20-25 TORQUE LOCK,
    les cases se cochent / 25-30 la barre passe aux freins / 30-35 la neige tombe, le guide apparaît, Follow se presse /
-   35-36,8 l'envoi part. Résultat visible à 28,3-30,5 s (77-83 %, cible 82-88 %) ; fin 6 s après (au-delà de 1,5 s :
+   35-36,8 dans un téléphone : Follow touché (34,5 s), l'avion en papier touché (34,9 s), la feuille monte, un contact coché (35,6 s), Send → Sent (36,0 s) ; refait après la remarque de h sur le send de la ceinture (16:51Z). Résultat visible à 28,3-30,5 s (77-83 %, cible 82-88 %) ; fin 6 s après (au-delà de 1,5 s :
    c'est la fin GUIDE + abonnement + envoi demandée par h).
 6. **Ce qui arrête le pouce (0-1,5 s)** : enjeu + trou de curiosité à 0 s : une voiture qu'une autre pousse pour sortir
    de P, et « A GM manual warns » (une preuve qu'on veut voir finie). Rupture sonore : le levier cogne à 0 s.
