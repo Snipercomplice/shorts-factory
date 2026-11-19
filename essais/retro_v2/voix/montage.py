@@ -24,7 +24,7 @@ for i, (k, a, b, gap) in enumerate(SEG):
     ins.append(f"[s{i}]"); t += d
 rep["end"] = round(t, 3)
 filt.append("".join(ins) + f"concat=n={len(ins)}:v=0:a=1,aresample=48000[o]")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "prise1.mp3", "-filter_complex", ";".join(filt), "-map", "[o]", "-ac", "1", "voix_montee.wav"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "../../../episodes/en_ep81_mirrortab2/voix.mp3", "-filter_complex", ";".join(filt), "-map", "[o]", "-ac", "1", "voix_montee.wav"], check=True)
 json.dump(rep, open("reperes.json", "w"), indent=1)
 TXT = [m["w"].strip(".,:?!").lower() for m in mots_all]
 def at(word, after=0.0):
