@@ -22,3 +22,10 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 | H+1 | | | | | | | | | | |
 | H+3 | | | | | | | | | | |
 | H+24 | | | | | | | | | | |
+
+## v2 « nouvelle forme » (19/11 ~17:15 Bruxelles)
+Même sujet refait en fonctions à la demande de h (15:53Z, go 16:02Z) : `essais/ceinture_enfant/v2/` (35,8 s, 138 mots,
+3,9 mots/s, 8 % de blancs contre 27 % ; preuve Toyota à 0 s, relance 13-22 s, règle à répéter, abonnement + envoi montrés,
+décor de jour). Vidéos côte à côte : `/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`. Attend h :
+laquelle sort (ou quoi changer), puis pronostic. Si la v2 sort, c'est une comparaison de forme sur le même sujet, n = 1, sans
+témoin publié (la v1 n'est pas sortie).
