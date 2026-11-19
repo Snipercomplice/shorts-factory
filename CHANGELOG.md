@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · en_ep57_winterwash H+72 : 7 719 vues, partages 1,30 ‰, 5 commentaires, abandon 3 s 34,1 % → bloc A7-A9 : 1 critère sur 3 (commentaires) ; verdict dans la fiche d'expérience.
 - 19/11 · Diagnostic de l'ouverture du Reel P (essais/park/ouverture/) : plan large immobile, objet en médaillon, voix qui ouvre sur l'autorité ; corrections en fonctions ; leçon en archive.
 - 19/11 · Reel P avant le frein à main publié IG+FB 17:17Z (durée 36,8 s dans durees_reels.csv, nom court dans en_vigueur.json).
 - 19/11 · Guide : PDF 23 pages en ligne (underthehood-site e414e00) ; textes des messages privés passés à « 23 pages » et « page 21 » (anciens gardés).
