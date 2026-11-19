@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Bilan H+24 du volant bloqué v2 : 73,5 k vues IG à H+22,8, 70 % regardé, 96 enregistrements (ép. 43, même sujet : 2,4 k, 50 %) ; fiche editorial/experiences/en_ep78_wheellock2.md.
 - 19/11 · Analyse du Reel Kallaway « ultimate scriptwriting format » (recherche/reel_DfzlY0XMeeN/) ; correction du Triple Hook (1,1 M lectures, son plus gros succès). Aucune règle changée.
 - 19/11 · Reel P à H+2,5 : balayage 3 s 27,3 % (médiane ≈ 29 %, ep32 40 %) : diagnostic d'ouverture non confirmé, noté dans essais/park/ouverture/DIAGNOSTIC.md.
 - 19/11 : ceinture v3 publiée IG 19:28Z ; nom court et durée ajoutés (vue_reels).
