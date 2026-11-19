@@ -1,5 +1,6 @@
 # Historique
 - 19/11 · Recherche : carrousel @kallawaymarketing « Triple Hook Framework » décortiqué (`recherche/carrousel_Df6MmMcDuFz/analyse.md`) : redéclinaison de son Reel à 332 k, 4 points nouveaux, test « carrousel de la pince » proposé. Aucune règle changée.
+- 19/11 · Ceinture « nouvelle forme » (v2, `essais/ceinture_enfant/v2/`) : script en fonctions (preuve à 0 s, relance, règle à répéter, abonnement + envoi montrés), 35,8 s à 3,9 mots/s, décor de jour, sous-titres en haut ; vidéos côte à côte avec la v1 pour h. Moteur : clés de fiche facultatives `jour`, `sous_titres_y`, `souffles`.
 - 19/11 · Recherche : fonctions du corps et de la fin d'un Reel (`recherche/2026-11-19_fonctions_corps_fin_reel.md`) : Kallaway, Hoyos, Scott, Galloway + nos 7 courbes ; 6 fonctions convergentes à lire selon la situation ; mot-clé GUIDE ramené à « à tester ». Aucune règle changée.
 - 19/11 · Pitch P v4.1 : attente tenue jusqu'à ~80 %, 3 marches, longueurs de phrases variées (recherche corps et fin).
 - 19/11 · Roues archivées par h sur Instagram (15:52Z) ; ceinture suspendue (même forme) en attendant h.
