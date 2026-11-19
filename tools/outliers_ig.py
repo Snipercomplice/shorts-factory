@@ -207,7 +207,7 @@ def main():
     out_md = a.out or os.path.join(ROOT, "recherche", "outliers_ig", f"{date}.md")
     out_js = a.json or os.path.join(ROOT, "sujets", "moteur", f"recolte_ig_{date}.json")
     for f in (out_md, out_js):
-        os.makedirs(os.path.dirname(f), exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.abspath(f)), exist_ok=True)
     json.dump({"date": date, "source": "instagram", "seuils": {"x": MIN_X, "xa": MIN_XA, "age_j": AGE},
                "chaines": etats, "explosent": rows}, open(out_js, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     L = [f"# Petits comptes Instagram qui percent ({date})", "",
@@ -228,7 +228,7 @@ def main():
         L.append(f"| @{e['compte']} | {e.get('abonnes') or '?'} | {e.get('reels', '-')} | {e.get('base', '-')} | "
                  f"{e.get('mediane', '-')} | {e.get('outliers', '-')} | {e.get('note', '')} |")
     open(out_md, "w", encoding="utf-8").write("\n".join(L) + "\n")
-    print(f"-> {os.path.relpath(out_md, ROOT)}\n-> {os.path.relpath(out_js, ROOT)}  "
+    print(f"-> {out_md}\n-> {out_js}  "
           "(étape suivante : sourcer chaque sujet, puis `moteur_sujets.py classer`)")
 
 
