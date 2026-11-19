@@ -2,7 +2,7 @@
 """Bande-son de la ceinture « nouvelle forme » (en_ep80_childbelt_v2), même mix que la v1 (essais/ceinture_enfant/moteur/
 son_gabarit.py : ambiance d'habitacle Mixkit 1621 à −32 dB de la voix, sons nets Mixkit 2857/2858/2585, « Vastness » à −34 dB).
 Tous les temps viennent de decoupage.json et des mêmes formules qu'objet.js :
-  - 0 s : la sangle bloquée frotte, les ciseaux se referment à moitié sur « scissors » ; croyance : la main tire, rien ne vient ;
+  - ouverture : la sangle rentre, un cliquet par « click », verrou sur « won't let go », ciseaux sur « scissors » ; croyance : la main tire, rien ne vient ;
   - coupe : la bobine se vide, le cliquet bascule, puis un cliquet par cran qui rentre, un clic net sur « In. » ;
   - relance : la sangle vide file à fond, butée, un cliquet par cran jusqu'au pic (verrou + interrupteur + coup sourd),
     la main tire en vain, les ciseaux ;
@@ -27,7 +27,8 @@ PL = D["plans"]; pa = lambda ty: next(p for p in PL if p["type"] == ty)
 PIC, GESTE, COUPE, APRES = D["pic"], D["geste"][0], t["coupe"], D["apres_pic"]
 COUPE_A, MONTEE_A = pa("mecanisme")["a"], pa("montee")["a"]
 pull = lambda a, b, d: next((x for x in ev("act_pull") if a - 0.1 <= x < b), d)
-T_SCI0 = t.get("appui_ouverture", 3.3); T_TUG0 = PL[1]["a"] + 0.12
+T_LACHE = t.get("appui_ouverture", 3.6); T_SCI0 = mot(r"scissors", 0, 6.4); T_TUG0 = PL[1]["a"] + 0.12
+T_WIND = mot(r"winds", 0, 1.1); CLICS0 = [a for a, b, l in ST if a < T_LACHE and l.replace("*", "").lower().startswith("click")]   # ouverture refaite (h 19/11 17:31Z)
 T_UNW = pull(COUPE_A, MONTEE_A, COUPE_A + 0.2); T_SW = (ev("act_switch") or [COUPE_A + 2])[0]
 RENTRE = [T_SW + 0.8 + 0.32 * k for k in range(1, 7)]
 T_ONE = mot(r"one way|only goes", COUPE_A, MONTEE_A - 1.6); T_IN = mot(r"^In\.?$", T_ONE, MONTEE_A - 0.6)
@@ -51,8 +52,11 @@ def main():
     amb += rl * g[:, None]
     clic = haut(rad_("gear_lock_tap"), 400)[:int(0.19 * SR)]
     cs = lambda f=300: haut(rad_("cloth_slide"), f)
-    # 0 s : la sangle bloquée frotte ; les ciseaux sur « scissors »
-    poser(fx, cs(), 0.2, 0.2, 0.5, -15, fi=0.02, fo=0.15)
+    # ouverture : la sangle rentre (« winds back in »), un cliquet par « click », puis le verrou sur « won't let go » ; les ciseaux sur « scissors »
+    c0 = CLICS0[0] if CLICS0 else T_LACHE - 1
+    poser(fx, cs(), T_WIND, 0.1, max(0.3, c0 - T_WIND), -9, fi=0.03, fo=0.12)
+    for i, c in enumerate(CLICS0): poser(fx, clic, c - 0.01, 0, None, -6 + i * 0.8, fi=0.0003, fo=0.03)
+    poser(fx, haut(son("verrou_metal"), 250), T_LACHE - 0.025, 0.2, 0.5, -10, fi=0.0005, fo=0.1)
     poser(fx, haut(rad_("gear_lock_tap"), 600), T_SCI0 - 0.01, 0, 0.19, -5, fi=0.0003, fo=0.04)
     # croyance : la main tire, rien ne vient
     poser(fx, cs(), T_TUG0 - 0.05, 0.3, 0.35, -9, fi=0.01, fo=0.1); poser(fx, clic, T_TUG0 + 0.17, 0, None, -5, fi=0.0003, fo=0.03)
@@ -93,7 +97,7 @@ def main():
     vref = rms(voixm[np.abs(voixm[:, 0]) > 0.003])
     def mes(a0, a1, x): i, j = int(a0 * SR), int(a1 * SR); return 20 * np.log10(rms(x[i:j]) / vref + 1e-9)
     print("  niveaux (dB par rapport à la voix) : bruitages · ambiance · musique")
-    for nom, a0, a1 in [("ciseaux 0 s", T_SCI0, T_SCI0 + 0.15), ("sangle file", T_OUT, T_OUT + 0.8), ("pic", PIC, PIC + 0.2), ("clac boucle", T_CLAC, T_CLAC + 0.15),
+    for nom, a0, a1 in [("cran 1", CLICS0[0], CLICS0[0] + 0.1), ("ciseaux", T_SCI0, T_SCI0 + 0.15), ("sangle file", T_OUT, T_OUT + 0.8), ("pic", PIC, PIC + 0.2), ("clac boucle", T_CLAC, T_CLAC + 0.15),
                         ("remise", T_RESET, T_RESET + 0.3), ("route 0,5-3 s", 0.5, 3.0), ("route coupe", COUPE + 0.5, MONTEE_A - 0.5)]:
         print(f"  {nom:15s} {mes(a0, a1, fx):6.1f} · {mes(a0, a1, amb):6.1f} · {mes(a0, a1, musq):6.1f}")
     ecrire(mix, sortie)

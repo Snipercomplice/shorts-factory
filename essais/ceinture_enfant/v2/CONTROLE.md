@@ -40,3 +40,15 @@ contournée), `sous_titres_y` (sous-titres à la hauteur voulue, étiquettes des
   (1080×1080, v1 à gauche figée sur sa dernière image après 28,6 s).
 
 Rien ne se publie sans feu vert écrit de h pour cette vidéo.
+
+## Ouverture refaite (19/11 17:40Z, h 17:31Z « applique ce changement… si tu penses qu'il n'est pas quali »)
+Diagnostic (`essais/park/ouverture/DIAGNOSTIC.md`) : la voix ouvrait sur une autorité (« A Toyota manual says… »), l'enjeu
+n'arrivait qu'à 2,5 s. Nouvelle ouverture, en fonctions :
+1. 0-4,3 s, ce que vit le spectateur, sur l'objet en gros plan : « Your kid's seatbelt winds back in, click, click, click,
+   and now it won't let go. » La sangle tirée à fond rentre dès 1,1 s, un cran par « click » (2,2 / 2,5 / 2,6 s), puis serre
+   en rouge sur « won't let go » (3,6 s) ; jauge WINDING IN → WON'T LET GO.
+2. 4,4-7,1 s, la preuve : « Toyota's manual says you may need scissors. » ; ciseaux et médaillon du manuel.
+Voix : nouvelle prise Kore pour ces deux phrases (accélérée ×1,08, niveau égalisé à 0,1 dB près), le corps reste la prise
+de 16:00 que h a vue. Durée 39,0 s. Contrôles moteur ok ; luminance du pic ×2,0, mouvement ×105.
+Épisode : `en_ep85_childbelt3` (nouvel id : le Mac garde en cache les exports d'un épisode) ; `en_ep84_childbelt2` retirée
+avant sortie. Avant/après de l'ouverture : `/mnt/project-files/videos/ceinture_enfant/Ceinture_ouverture_avant_apres.mp4`.

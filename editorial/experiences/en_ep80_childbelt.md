@@ -29,3 +29,4 @@ Même sujet refait en fonctions à la demande de h (15:53Z, go 16:02Z) : `essais
 décor de jour). Vidéos côte à côte : `/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`. Attend h :
 laquelle sort (ou quoi changer), puis pronostic. Si la v2 sort, c'est une comparaison de forme sur le même sujet, n = 1, sans
 témoin publié (la v1 n'est pas sortie).
+Ouverture refaite 19/11 17:40Z (h 17:31Z) : « Your kid's seatbelt winds back in, click, click, click, and now it won't let go. Toyota's manual says you may need scissors. » → épisode en_ep85_childbelt3, 39,0 s, 19/11 23:10Z.
