@@ -14,7 +14,13 @@ Contrôles (carte des checkpoints) :
   B2 score « risque diaporama » (0 = vivant, 100 = diaporama) : 30 % plans qui reprennent la scène du plan d'avant,
       30 % plans longs (> 8 s) sans mouvement, 10 % plans de texte ou de graphe, 30 % durée moyenne des plans
       (6 s → 0, 20 s → 1). Le seuil se fixe sur la 1re vidéo validée par h (`episodes_fr/seuils.json`,
-      `risque_diaporama_max`) ; tant qu'il est null, le score est seulement affiché."""
+      `risque_diaporama_max`) ; tant qu'il est null, le score est seulement affiché ;
+  B5 personnes et pictogrammes (recherche du 19/11, docs/chaine_fr/percer_longue_fr_2026-11-19.md §3), en part de la
+      durée : visage expressif à l'écran ≥ 30 % du temps, visé 40 % (plan avec `paul`, `"visage": true`, ou scène de
+      `scenes_humaines` dans seuils.json ; références : 50-62 % des plans au juge, notre ép. 1 : 0 %, ép. 2 v1 : 24 % des
+      plans) ; pictogrammes, chiffres ou schémas (`scenes_pictos`) ≤ 35 % du temps, visé 25 % (ép. 2 v1 : 35 % des
+      plans en `pictos`) ; plan moyen visé ≤ 4 s (ATTENTION) ; aucun couple scène + décor sur plus de 10 % du temps
+      (ATTENTION ; « la même maison en coupe quinze fois »)."""
 import glob
 import json
 import os
@@ -140,6 +146,34 @@ def main(ep_dir):
         say("ALERTE", "B2", f"risque diaporama {detail} > {lim}")
     else:
         print(f"  {'':<9} B2   risque diaporama {detail} ≤ {lim}")
+    # ---- B5 personnes et pictogrammes
+    se = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
+    tot = sum(p["d"] for p in plans) or 1
+    hum = set(se.get("scenes_humaines", ["reaction", "illustration"]))
+    pic = set(se.get("scenes_pictos", ["pictos", "chiffre", "regle", "classement", "balance", "graph", "flow", "phone"]))
+    visage = sum(p["d"] for p in plans if p["raw"].get("paul") or p["raw"].get("visage") or p["kind"] in hum) / tot
+    pictos = sum(p["d"] for p in plans if p["kind"] in pic and not p["raw"].get("visage")) / tot
+    vmin, vvise = se.get("part_plans_visage_min", 0.3), se.get("part_plans_visage_vise", 0.4)
+    pmax, pvise = se.get("part_plans_pictos_max", 0.35), se.get("part_plans_pictos_vise", 0.25)
+    cmax, mvise = se.get("part_couple_max", 0.1), se.get("plan_moyen_vise", 4.0)
+    if visage < vmin:
+        say("ALERTE", "B5", f"visage expressif à l'écran {100 * visage:.0f} % du temps (≥ {100 * vmin:.0f} %, visé {100 * vvise:.0f} %) : Paul ou une personne en situation")
+    elif visage < vvise:
+        say("ATTENTION", "B5", f"visage expressif à l'écran {100 * visage:.0f} % du temps (visé ≥ {100 * vvise:.0f} %)")
+    if pictos > pmax:
+        say("ALERTE", "B5", f"pictogrammes, chiffres ou schémas {100 * pictos:.0f} % du temps (≤ {100 * pmax:.0f} %, visé {100 * pvise:.0f} %) : montrer la situation, pas l'icône")
+    elif pictos > pvise:
+        say("ATTENTION", "B5", f"pictogrammes, chiffres ou schémas {100 * pictos:.0f} % du temps (visé ≤ {100 * pvise:.0f} %)")
+    if mean > mvise:
+        say("ATTENTION", "B5", f"plan moyen {mean:.1f} s (visé ≤ {mvise:.0f} s : les références coupent ≈ 25 % plus souvent que nous au même juge)")
+    couples = {}
+    for p in plans:
+        couples[(p["kind"], p["decor"])] = couples.get((p["kind"], p["decor"]), 0) + p["d"]
+    (k, v), = sorted(couples.items(), key=lambda kv: -kv[1])[:1] or [((None, None), 0)]
+    if v / tot > cmax:
+        say("ATTENTION", "B5", f"scène {k[0]} (décor {k[1]}) sur {100 * v / tot:.0f} % du temps (≤ {100 * cmax:.0f} %)")
+    if visage >= vmin and pictos <= pmax:
+        print(f"  {'':<9} B5   visage {100 * visage:.0f} % du temps, pictogrammes {100 * pictos:.0f} %")
     json.dump({"score": score, "reprises": rep, "statiques": static, "texte": textual, "plan_moyen": mean, "plans": len(plans)},
               open(os.path.join(ep_dir, "risque_diaporama.json"), "w", encoding="utf-8"), indent=1)
     print(f"{len(alerts)} ALERTE, {len(warns)} ATTENTION" + (" : bon pour la planche" if not alerts else ""))

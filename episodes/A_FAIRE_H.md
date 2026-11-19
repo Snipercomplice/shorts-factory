@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Vidéo longue FR ép. 2 : choisir le style d'image (scènes 3D avec Paul comme les miniatures, ou papier enrichi) ; essai dans `recherche/percer_longue_fr/essai_image/` (fichiers du projet), raisons dans `docs/chaine_fr/percer_longue_fr_2026-11-19.md` §5.2 ; fil « Rechercher ce qui fait percer une vidéo longue FR »
 - Échantillon pince n° 1 (lave-glace à l'eau) : accepter ou tuer le pitch, avec ses 3 conditions (envoi dit, scène faite main, créneau du soir) ; `editorial/selection/2026-11-19_lave_glace_eau.md` ; `recherche/2026-11-18_methode_pince.md` ; fil « Retrouver la recette de la période pince »
 - Reel 2 du gabarit « second frein » (roues droites, `videos/roues/Roues_Instagram.mp4`) : regarder, écouter, écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24), puis « ok go » + créneau (proposé 19/11 14:40 Bruxelles) ; fil « Reproduire la recette du second frein »
 - Reel 1 du gabarit « second frein » (air recyclé, publié 18/11 vers 22:35 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Reproduire la recette du second frein »

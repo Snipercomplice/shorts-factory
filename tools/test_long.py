@@ -73,6 +73,9 @@ def script_valide(n_ch=6, par=3, ph_par=9):
          "ligne_cle": f"c{n_ch}p{par}s{ph_par - 1}", "originalite": ["a", "b", "c"], "chapitres": chapitres}
     s["chapitres"][-1]["paragraphes"][-1]["phrases"][-1]["text"] = "La flamme bleue | ne prévient jamais personne."
     s["chapitres"][-1]["paragraphes"][-1]["phrases"][-1]["images"] = ["flamme", "maison"]
+    for c in (1, 3, 5):   # 2.15 : trois moments où le spectateur agit
+        ph = s["chapitres"][c - 1]["paragraphes"][1]["phrases"][4]
+        ph["text"] = "Regarde, " + ph["text"][0].lower() + ph["text"][1:]
     tm = L.estimate(s)
     total = max(e for _, e in tm.values())
     keys = [p["key"] for p in L.phrases(s)]
@@ -161,6 +164,9 @@ def test_texte():
     case("2.10 durée trop longue", c, mut(s, lambda x: x.__setitem__("duree_cible", [600, 700])), "2.10", extra=e)
     case("2.13 image manquante", c, mut(s, lambda x: ph_(x, "c3p1s3").__setitem__("images", ["une seule"])), "2.13", extra=e)
     case("2.13 trop de mots sur une image", c, mut(s, lambda x: ph_(x, "c3p3s3").update(text="La vieille chaudière brûle mal pendant toute la longue nuit d'hiver sans personne autour.", images=["a"])), "2.13", extra=e)
+    case("2.15 aucun moment où le spectateur agit", c, mut(s, lambda x: [ph_(x, f"c{k}p2s5").__setitem__("text", ph_(x, f"c{k}p2s5")["text"][len("Regarde, "):]) for k in (1, 3, 5)]), "2.15", extra=e)
+    case("2.16 liste : 1er élément trop tard", c, mut(s, lambda x: x.update(structure="liste") or x["ouverture"].__setitem__("premier_element", "c2p1s1")), "2.16", extra=e)
+    case("2.16 liste : 1er élément à l'ouverture", c, mut(s, lambda x: x.update(structure="liste") or x["ouverture"].__setitem__("premier_element", "c1p1s3")), "2.16", want=False, extra=e)
     case("5.3 même décor deux fois", c, mut(s, lambda x: x["chapitres"][3].__setitem__("decor", "décor 1")), "5.3", extra=e)
 
 
@@ -359,7 +365,29 @@ def test_wav_gemini():
     expect("0,13 s de bruit blanc injecté : trouvé", len(A.bruits(sale, 24000)) == 1, str(A.bruits(sale, 24000)))
 
 
+def test_vivant():
+    print("qa_video_long B4 : image vivante et débit entendu (recherche du 19/11)")
+    import tempfile
+    import qa_video_long as Q
+    d = tempfile.mkdtemp(prefix="vivant_")
+    plat, riche = os.path.join(d, "plat.mp4"), os.path.join(d, "riche.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0xE8DDC8:s=320x180:d=20", "-vf",
+                    "drawbox=x=140:y=70:w=40:h=40:color=0x2B3A4A:t=fill", plat], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "mandelbrot=s=320x180:r=30", "-t", "20", riche], check=True)
+    srt = os.path.join(d, "s.srt")
+    with open(srt, "w") as f:   # 8 mots toutes les 2 s = 4 mots/s
+        for i in range(8):
+            f.write(f"{i + 1}\n00:00:{2 * i + 1:02d},000 --> 00:00:{2 * i + 3:02d},000\nun deux trois quatre cinq six sept huit\n\n")
+    for video, attendu in ((plat, 2), (riche, 1)):
+        R = Q.Report()
+        Q.controle_vivant(video, srt, R)
+        n = sum(1 for it in R.items if it[0] == "ALERTE" and it[1] == "image vivante")
+        expect(f"{os.path.basename(video)} : {'alerte' if attendu == 2 else 'pas d alerte'} image vivante", n == (1 if attendu == 2 else 0), str(R.items))
+        expect(f"{os.path.basename(video)} : débit 3,2 accepté", not any(it[1] == "débit entendu" and it[0] != "ok" for it in R.items), str(R.items))
+
+
 if __name__ == "__main__":
+    test_vivant()
     test_nombres()
     test_wav_gemini()
     test_texte()

@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Chaîne FR : recherche « ce qui fait percer une vidéo longue FR » (`docs/chaine_fr/percer_longue_fr_2026-11-19.md`) : 16 vidéos mesurées + 684 titres ; nouvel outil `tools/reference_longue.py` ; contrôles 2.15 (le spectateur agit), 2.16 (liste : 1er élément avant 35 s), B4 (couleurs, débit entendu, écran de fin), B5 (visage, pictos, plan moyen), ATTENTION titres ; plan de l'ép. 2.
 - 19/11 · Audit complet du 19/11 (`docs/revue_gpt/audit_complet_2026-11-19.md`, PDF dans les fichiers du projet) : mesures de 63 Reels IG + FB, tests et p, contrôles par Reel, chaîne de A à Z, idées et tournures, règles, 18 contradictions, obsolète, 10 actions.
 - 19/11 · Pitch échantillon pince n° 1 : lave-glace à l'eau (`editorial/selection/2026-11-19_lave_glace_eau.md`), attend le oui de h.
 - 19/11 · Recherche « méthode de la période pince » (`recherche/2026-11-18_methode_pince.md`) : méthode retracée avec sources, dérives, écarts avec le gabarit second frein, 4 échantillons à valider par h.
