@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Leçons actives : « Fonctions, pas formules » précisée (h 15:46Z) : la tournure se choisit selon ce que le Reel demande, la même peut revenir ; contrôle anti-répétition retiré.
 - 19/11 · Leçons actives : « Fonctions, pas formules » (h 19/11 15:45Z) : une consigne, une recette ou une méthode tierce se lit en fonctions ; chaque Reel invente sa tournure. Recette inchangée.
 - 19/11 · Recherche : correction (h) : l'accroche de Kallaway = 3 fonctions à mille tournures ; nous recopions une seule tournure (écart n° 0 ajouté). Aucune règle changée.
 - 19/11 · Recherche : Reel @kallawaymarketing « Triple Hook Method » décortiqué seconde par seconde (`recherche/reel_De_5mQ0R8PE/analyse.md`) et mesuré contre 4 de nos Reels : 9 mécanismes classés (mot-clé à commenter, structure visible, relances croissantes, voix sans silence, plan serré sur les mots-chocs…), 7 points pour le pitch P / frein à main. Aucune règle changée.
