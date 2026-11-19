@@ -21,7 +21,7 @@ Règles en vigueur au 18/11/2026. Plafond 8 000 octets. Historique : `lecons_arc
 - Juger son propre travail comme h : une réussite technique n'est pas une réussite artistique. Mon autoévaluation est trop haute ; une lecture à l'aveugle trouve le défaut principal (la lancer quand le montage est jugé prêt).
 - Laisser h finir d'évaluer (toutes les prises, toute la vidéo) avant de réécrire.
 - Ne pas rejeter une idée de h sur sa forme : chercher sa version honnête et testable (rejet seulement pour CGU ou tromperie).
-- **Fonctions, pas formules** (h 19/11, 3e rappel ; remplace les grilles lues comme cases à cocher) : consigne, recette ou méthode tierce se lisent en fonctions (ce que la phrase ou l'image fait au spectateur) ; la tournure se choisit selon ce que ce Reel demande (même qu'avant si elle sert), jamais par règle.
+- **Fonctions, pas formules** (h 19/11, 3e rappel ; remplace les grilles lues comme cases à cocher) : consigne, recette ou méthode tierce se lisent en fonctions (ce que la phrase ou l'image fait au spectateur) ; la tournure suit ce que ce Reel demande (la même si elle sert), sans règle.
 - Une règle de h non contrôlée par un outil ou une checklist n'est pas appliquée : la rattacher à un contrôle.
 - Vérifier un outil neuf sur un cas connu avant de s'y fier ; vérifier qu'il fait ce que son README promet. Un fichier renvoyé par une API se décode selon son type déclaré.
 - Machines : lectures YouTube en volume, Whisper et rendu WebGL lourd = Mac ; voix, son, rendu Canvas, juges = cloud. Un fil Remote Control ne peut pas écrire dans les sous-dossiers de `/mnt/project-files/`.
