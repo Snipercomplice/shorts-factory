@@ -19,7 +19,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - **Pronostic de h** : « 10k » (19/11 09:52:45Z, avant toute vue), lu comme > 10 k à H+24.
 
 ## Publication
-- Sortie avancée par h le 19/11 09:52Z (« sors le lave glace maintenant ») : publish_at 19/11 10:00Z, prochain passage de la tournée ; moins de 5 h avant les roues (gabarit) et froid chez ~10 % du public US seulement : à garder en tête au bilan.
+- Publié FB 19/11 09:53Z (1838018010571573), IG 09:56Z (17898710700681696), tournée du Mac, sur « sors le lave glace maintenant » de h (09:52Z) ; décalage à 14:40 accepté ensuite par h mais trop tard. 04:56 à New York (heure creuse US) ; H+3 = 12:56Z, H+24 = 20/11 09:56Z ; moins de 5 h avant les roues (gabarit) et froid chez ~10 % du public US seulement : à garder en tête au bilan.
 - Feu vert de h 19/11 09:48Z (« le lave glace sont OK … ça passe »). Créneau : lundi 24/11 22:30Z (h 19/11 01:28Z) ; 50 % du public US sous 40 °F prévus ce jour-là.
 
 ## Stats
