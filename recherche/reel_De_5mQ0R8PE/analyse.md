@@ -23,8 +23,12 @@ Vidéo non conservée (contenu d'autrui) ; ne jamais revoicer ni traduire son sc
 3. **Son premier moteur de rétention est un visage humain qui parle en face**, que notre direction (2D, pas de visage
    à 0-3 s) n'a pas. Tout le reste est transposable.
 
-Son sujet (accroche = contexte + « lean » + « contrarian snapback ») décrit une structure que notre ouverture
-« situation + …right? + But » suit déjà. **L'écart avec nous se trouve dans le corps du film**, de 5 s à la fin.
+Son sujet (accroche = contexte + « lean » + « contrarian snapback ») décrit **trois fonctions**, chacune avec mille
+tournures possibles ; pour le seul « lean », il en cite quatre familles (preuve ou chiffre, douleur reconnue, bénéfice
+voulu, surprise). **Correction après h (19/11 15:44Z, « il n'y a pas que cette tournure de phrase, il y en a des
+milliers ») :** nous n'en couvrons qu'une variante, toujours dans les mêmes mots (« …right? », « But », « Most people
+think » figé dans le gabarit second frein) : une formule recopiée là où il donne des fonctions. Écart n° 0 ci-dessous.
+Les autres écarts se trouvent dans le corps du film, de 5 s à la fin.
 
 ## Seconde par seconde
 | s | Voix | Image | Mécanisme |
@@ -67,6 +71,15 @@ notre « Vastness ».
 
 ## Ce qu'il fait et que nous ne faisons pas, classé
 Poids = effet probable sur la rétention ou la diffusion d'un de nos Reels. Confiance entre parenthèses.
+
+### 0. Des fonctions d'accroche, pas une phrase (poids moyen, confiance moyenne)
+- **Lui** : contexte, lean, snapback écrits différemment à chaque film ; le lean change de famille selon le sujet.
+- **Nous** : un seul lean (valider la croyance) et les mêmes mots d'un Reel à l'autre. h l'avait déjà dit le 15/11
+  (« la phrase avec right n'est pas obligatoire ») et le 16/11 (« ça fige le scénario ») ; la règle n'est rattachée à
+  aucun contrôle, donc elle revient.
+- **Automatisable** : `tools/moteur_scripts.py` choisit la famille de lean d'après le sujet et refuse une tournure
+  d'accroche déjà utilisée dans les 5 derniers Reels (proposition, décision de h ; le gabarit second frein fige
+  « Most people think » par décision de h jusqu'au bout de ses 10 Reels).
 
 ### 1. Un mot-clé à commenter, dit et écrit dans la vidéo, seule demande du film (poids fort sur la diffusion, confiance moyenne)
 - **Lui** : « Comment hooks and I'll send it to you » + « Over 700,000 people have watched this » (121-134 s), mot
@@ -123,8 +136,7 @@ Poids = effet probable sur la rétention ou la diffusion d'un de nos Reels. Conf
   l'exactitude (A5). Version honnête : l'enjeu concret le plus fort, chiffré et sourcé, dans la première phrase.
 
 ### Ce que nous faisons déjà comme lui
-Contexte dans la première phrase (règle des 2 s), voix dès 0 s, croyance puis retournement (son « snapback » = notre
-« …right? / But »), autorité, cas montré au moment où il est dit (coupe technique), musique continue sous la voix.
+Contexte dans la première phrase (règle des 2 s), voix dès 0 s, un retournement (une seule de ses variantes, voir n° 0), autorité, cas montré au moment où il est dit (coupe technique), musique continue sous la voix.
 
 ## Croisement avec @voiture.expliquee (`recherche/voiture_expliquee_ecarts_2026-11-19.md`)
 - **Écart 2 (45 s avec mécanisme)** : Kallaway montre **comment** une durée longue tient : structure annoncée +
@@ -142,8 +154,9 @@ Contexte dans la première phrase (règle des 2 s), voix dès 0 s, croyance puis
   éviter.
 
 ## Pour le pitch « P avant le frein à main » (`editorial/selection/2026-11-19_park_pawl_forme_ve.md`)
-1. **Retournement plus tôt** : « Park isn't a brake » à 4 s au plus (aujourd'hui phrase 3, vers 7-8 s), juste après
-   « Done, right? ». « Look what's actually holding your car. » peut sortir.
+1. **Retournement plus tôt** : « Park isn't a brake » à 4 s au plus (aujourd'hui phrase 3, vers 7-8 s). « Done, right? »
+   n'est qu'une façon de faire pencher : le clunk du matin (douleur reconnue, point 2) ou le manuel GM (preuve) en sont
+   d'autres. « Look what's actually holding your car. » peut sortir.
 2. **Variante d'ouverture par la douleur reconnue** : le « clunk » du matin en vrai son à 0 s, que le spectateur a déjà
    entendu (lean « pain point »). À tester contre l'ouverture actuelle, au choix du fil.
 3. **Structure visible** : « The fix: 3 moves » affiché flou vers 8-10 s (frein tenu · frein de stationnement · P),
