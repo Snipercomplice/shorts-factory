@@ -19,7 +19,9 @@ const R0 = DK.resultat[0], R1 = DK.resultat[1], PIC = DK.pic, GESTE = DK.geste[0
 const PL = DK.plans, P = n => PL.find(p => p.type === n), COUPE_A = P('mecanisme').a, MONTEE_A = P('montee').a;
 const pullDans = (a, b, d) => EVTS('act_pull').find(x => x >= a - 0.1 && x < b) ?? d;
 // plan A, la preuve
-const T_MANU = tMot(/manual/) ?? 0.8, T_SCI0 = DK.events.find(e => e.name === 'appui_ouverture')?.t ?? 3.3;
+const T_MANU = tMot(/manual/) ?? 4.6, T_SCI0 = tMot(/scissors/) ?? 6.4, T_LACHE = DK.events.find(e => e.name === 'appui_ouverture')?.t ?? 3.6;
+// ouverture refaite (h 19/11 17:31Z) : la sangle sortie rentre (« winds back in »), un cran par « click », puis serre sur « won't let go »
+const T_WIND = tMot(/winds/) ?? 1.1, CLICS0 = ST.filter(([a, , l]) => a < T_LACHE && /^click/i.test(l.replace(/\*/g, ''))).map(x => x[0]);
 // plan B
 const T_TUG0 = PL[1].a + 0.12, T_JAM = tMot(/jammed/, PL[1].a - 0.2) ?? PL[1].a + 0.3, T_JOB = tMot(/job/, PL[1].a) ?? PL[1].a + 1.3;
 // coupe
@@ -194,7 +196,13 @@ const P_SORTI = [[160, 352], [205, 640], [255, 1000], [335, 1390], [470, 1760], 
 const P_REPOS = [[160, 352], [215, 520], [320, 690], [470, 800], [590, 900], [725, 1045], [835, 1205], [905, 1335], [935, 1460]];
 function monde(t, s) {
   const ph = s.phase; let mou = 0, serre = 0, alr = 1, tire = 0;
-  if (ph === 'ouverture') serre = 1;                                     // la preuve : la sangle bloquée serre déjà
+  if (ph === 'ouverture') {                                             // la sangle tirée à fond rentre, cran par cran, puis ne lâche plus
+    const c0 = CLICS0.length ? CLICS0[0] : T_LACHE - 1;
+    mou = lerp(1, 0.78, sm(T_WIND, c0 - 0.05, t));
+    CLICS0.forEach((c, i) => { if (t >= c - 0.03) mou = Math.min(mou, 0.78 * (1 - (i + 1) / CLICS0.length) + 0.04 * Math.exp(-(t - c) * 12)); });
+    if (CLICS0.length && t >= CLICS0[CLICS0.length - 1]) mou = Math.max(0, mou);
+    serre = sm(T_LACHE - 0.1, T_LACHE + 0.6, t);
+  }
   else if (ph === 'croyance') { serre = 0.8; tire = bump(cl((t - T_TUG0) / 0.9), 0.25, 0.6); }
   else if (ph === 'montee') {                                           // la scène : tirée à fond, elle revient cran par cran, puis serre
     alr = 0; mou = lerp(0.12, 1, sm(T_OUT, T_OUT + 0.85, t));
@@ -318,7 +326,7 @@ function scene(t, s) {
   const sci = (a0, a1) => { const al = sm(a0, a0 + 0.35, t) * (1 - sm(a1 - 0.3, a1, t)); if (al < 0.01) return; const p = C[Math.floor(C.length * 0.62)];
     const ouv = 1 - 0.45 * sm(T_SCI0 - 0.05, T_SCI0 + 0.15, t) * (s.phase === 'ouverture' ? 1 : 0) - 0.45 * sm(T_SCI1 - 0.05, T_SCI1 + 0.15, t) * (s.phase === 'montee' ? 1 : 0);
     g.save(); g.globalAlpha = al; ciseaux(p[0] + 230 - 60 * al, p[1] - 20, ouv, 2.9); g.restore(); };
-  if (s.phase === 'ouverture') { sci(0.35, PL[0].b + 0.3); manuel(sm(T_MANU - 0.15, T_MANU + 0.2, t)); }
+  if (s.phase === 'ouverture') { sci(T_MANU - 0.5, PL[0].b + 0.3); manuel(sm(T_MANU - 0.15, T_MANU + 0.2, t)); }
   if (s.phase === 'montee') { sci(T_SCI1 - 0.6, P('montee').b + 0.3); manuel(sm(T_SCI1 - 0.8, T_SCI1 - 0.5, t)); }
   return m;
 }
@@ -399,7 +407,7 @@ const OBJET = {
   jauge(t, s, al) {                                                     // ce que fait la sangle, en permanence en haut
     if (t > FIN_A || (t >= PIC - 0.02 && t < GESTE)) return;            // l'insert du pic prend le haut ; la fin prend l'écran
     const ph = s.phase; let v = 0.3, txt = 'NORMAL', col = '#9CC8F0';
-    if (ph === 'ouverture') { v = 1; txt = 'ONLY TIGHTENS'; col = RED; }
+    if (ph === 'ouverture') { if (t < T_LACHE - 0.05) { v = lerp(0.3, 0.6, sm(T_WIND, T_LACHE, t)); txt = 'WINDING IN'; col = '#FFFFFF'; } else { v = 1; txt = 'WON\'T LET GO'; col = RED; } }
     else if (ph === 'croyance') { v = 0.9; txt = t < T_JOB - 0.05 ? 'NOT JAMMED' : 'LOCKED BY DESIGN'; col = '#FFFFFF'; }
     else if (ph === 'mecanisme') { if (t >= T_SW) { v = 0.8; txt = t >= T_ONE ? 'ONE WAY: IN' : 'CHILD-SEAT LOCK'; col = RED; } }
     else if (ph === 'montee') { if (t >= T_OUT + 0.85) { v = 0.65; txt = 'CHILD-SEAT LOCK'; col = RED; } }

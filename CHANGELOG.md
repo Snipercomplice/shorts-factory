@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Ceinture : ouverture refaite (geste du spectateur d'abord, Toyota en preuve, sangle qui rentre cran par cran avant 3 s) ; en_ep85_childbelt3 programmée 19/11 23:10Z à la place de en_ep84 (retirée avant sortie, Facebook supprimé par la tournée).
 - 19/11 · en_ep57_winterwash H+72 : 7 719 vues, partages 1,30 ‰, 5 commentaires, abandon 3 s 34,1 % → bloc A7-A9 : 1 critère sur 3 (commentaires) ; verdict dans la fiche d'expérience.
 - 19/11 · Diagnostic de l'ouverture du Reel P (essais/park/ouverture/) : plan large immobile, objet en médaillon, voix qui ouvre sur l'autorité ; corrections en fonctions ; leçon en archive.
 - 19/11 · Reel P avant le frein à main publié IG+FB 17:17Z (durée 36,8 s dans durees_reels.csv, nom court dans en_vigueur.json).
