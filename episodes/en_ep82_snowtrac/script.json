@@ -1,0 +1,82 @@
+{
+ "id": "en_ep82_snowtrac",
+ "lang": "en",
+ "voice_style": "moteur",
+ "format": "forme « volant v2 » (editorial/forme_volant_v2.md, F1-F10) ; test sur anciens sujets < 3 k, 2/3 ; refonte de en_ep52_stucksnow",
+ "pitch": "editorial/forme_volant_v2.md § 4, sujet 2",
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Stuck in snow. You floor it. Your car thinks you're skidding.",
+   "ton": {
+    "emotion": "tense, frustrated, close; the last sentence with a dry hint of a smile",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "skidding"
+   }
+  },
+  {
+   "key": "spin",
+   "text": "One wheel spins fast. The other three barely move at all.",
+   "ton": {
+    "emotion": "plain and clear, letting the viewer in on the secret",
+    "eveil": "moyen",
+    "pause_avant_s": 0.35,
+    "fin": "descendante",
+    "appui": "spins"
+   }
+  },
+  {
+   "key": "cut",
+   "text": "So traction control brakes that wheel and cuts the engine.",
+   "ton": {
+    "emotion": "the plot thickens, a little lower and slower",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "cuts"
+   }
+  },
+  {
+   "key": "floor",
+   "text": "Floor it harder, and it cuts the power even more.",
+   "ton": {
+    "emotion": "serious, a small warning, never dramatic",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "even more"
+   }
+  },
+  {
+   "key": "geste",
+   "text": "Press the traction control button off. Then rock it, gently.",
+   "ton": {
+    "emotion": "calm and sure, like a mechanic friend showing you, warm",
+    "eveil": "moyen",
+    "pause_avant_s": 0.5,
+    "fin": "descendante",
+    "appui": "off"
+   }
+  },
+  {
+   "key": "resultat",
+   "text": "Wheel bites. Car climbs out. Button back on.",
+   "ton": {
+    "emotion": "quiet satisfaction, three short beats, each one a small release",
+    "eveil": "moyen",
+    "pause_avant_s": 0.4,
+    "fin": "descendante",
+    "appui": "climbs out"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, telling one close friend a tense little story that is happening to them right now. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nNight, deep snow. A car is stuck; one front wheel spins and throws snow.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"Stuck in snow…\": tense, frustrated, close; the last sentence with a dry hint of a smile; stress \"skidding\"; falling ending.\n2. \"One wheel spins fast…\": plain and clear, letting the viewer in on the secret; stress \"spins\"; falling ending. A short breath (0.35 s) before it.\n3. \"So traction control brakes that wheel and cuts the engine…\": the plot thickens, a little lower and slower; stress \"cuts\"; falling ending. A short breath (0.3 s) before it.\n4. \"Floor it harder, and it cuts the power even more…\": serious, a small warning, never dramatic; stress \"even more\"; falling ending. A short breath (0.3 s) before it.\n5. \"Press the traction control button off…\": calm and sure, like a mechanic friend showing you, warm; stress \"off\"; falling ending. A short breath (0.5 s) before it.\n6. \"Wheel bites…\": quiet satisfaction, three short beats, each one a small release; stress \"climbs out\"; falling ending. A short breath (0.4 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added. Do not read these notes aloud.\n#### TRANSCRIPT\n",
+ "sources": "Toyota Tundra, manuel du propriétaire, « If the vehicle becomes stuck » (« If the vehicle gets stuck in fresh snow or mud, VSC and TRAC may reduce power from the engine to the wheels. You may need to turn the system off to enable you to rock the vehicle in order to free it. ») ; Honda (manuel 2018, honda.ca), « VSA System » (« regulating engine output and selectively applying the brakes ») et « Turning VSA On or Off » (« may make it easier when trying to free your vehicle if it is stuck in mud or snow. Immediately after freeing your vehicle, be sure to switch VSA on again. ») ; relus le 15/11 (editorial/selection/2026-11-15_coince_neige_antipatinage.md § 6). « Floor it harder… even more » : déduction (plus de patinage, plus d'intervention), pas une citation.",
+ "ligne_cle": "Press the traction control button off. Then rock it, gently."
+}

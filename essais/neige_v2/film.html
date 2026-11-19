@@ -1,0 +1,328 @@
+<!doctype html>
+<!-- Reel « coincé dans la neige v2 » (en_ep82_snowtrac), forme « volant v2 » (editorial/forme_volant_v2.md, F1-F10).
+     Test sur anciens sujets < 3 k, 2/3 (h 19/11, carte « Rétro, neige, galette ») ; refonte de en_ep52_stucksnow (2 817 à H+24).
+     Un seul objet : la roue avant dans la neige. Jauge : la puissance coupée par l'ordinateur (monte = menace).
+     Nuit, gant de mécanicien, la lumière vient de la voiture (phares sur la neige, témoin orange). Ni raton ni papa, aucun visage.
+       A   0 → dive      gros plan roue dans l'ornière, la nuit : à 0,06 s elle patine (rugissement, gerbe de neige) ;
+                         « skidding » : le témoin d'antipatinage clignote
+       B   dive          sans coupe : la caméra plonge dans le moyeu → la coupe (disque, couronne dentée, capteur, étrier)
+       C   coupe         quatre cadrans de roue (une folle, trois à zéro) ; l'étrier serre, le papillon se ferme, la jauge monte ;
+                         on écrase l'accélérateur : la roue s'emballe, l'étrier serre plus, la jauge au maximum
+       D   écran partagé haut : le gant presse TRAC OFF ; bas : l'étrier s'ouvre, la jauge tombe, le disque se balance
+       E   sortie        la roue mord, la voiture sort de l'ornière, les phares balaient la neige (pic) ; le témoin OFF s'éteint
+     Faits : manuel Toyota Tundra (« VSC and TRAC may reduce power… turn the system off to… rock the vehicle ») ; Honda VSA (moteur
+     régulé, freinage sélectif ; « switch VSA on again »). Pièces schématiques (principe exact, géométrie stylisée).
+     Rendu : node tools/rendu_html.mjs essais/neige_v2/film.html sortie.mp4 --fps 30 --timeline essais/neige_v2/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js" onerror="void 0"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const RED = '#E8343A', AMBER = '#FFB020', LINE = 'rgba(220,230,242,0.85)', WARM = '255,214,160', SNOW = '214,226,242';
+// ------------------------------------------------------------------ repères de voix (provisoires tant que reperes.js n'existe pas)
+const R = Object.assign({
+  stuck: 0.1, floor: 1.2, car: 2.05, skid: 2.85, hookEnd: 3.6,
+  spinA: 3.95, spins: 4.45, other: 5.3, barely: 5.95, spinEnd: 6.8,
+  cutA: 7.1, brakes: 8.25, cuts: 9.1, engine: 9.6, cutEnd: 10.2,
+  floorA: 10.5, harder: 11.05, cuts2: 11.9, more: 12.8, floorEnd: 13.25,
+  gesteA: 13.75, button: 15.1, off: 15.5, rock: 16.25, gently: 16.8, gesteEnd: 17.35,
+  bites: 17.75, climbs: 18.6, back: 19.8, fin: 20.6 }, window.VOIX || {});
+const SEGS = window.SEGS || [
+  [0.1, 0.95, ["*Stuck* in snow."]], [1.2, 1.85, ["You floor it."]], [2.05, 3.6, ["Your car thinks", 2.85, "you're *skidding.*"]],
+  [3.95, 6.8, ["One wheel *spins* fast.", 5.3, "The other three", 5.95, "barely move at all."]],
+  [7.1, 10.2, ["So traction control", 8.25, "brakes that wheel", 9.1, "and *cuts* the engine."]],
+  [10.5, 13.25, ["Floor it harder,", 11.9, "and it cuts the power", 12.8, "*even more.*"]],
+  [13.75, 15.95, ["Press the traction", 15.1, "control button *off.*"]], [16.1, 17.35, ["Then *rock* it,", 16.8, "gently."]],
+  [17.75, 18.35, ["*Wheel bites.*"]], [18.6, 19.5, ["Car *climbs out.*"]], [19.8, 20.6, ["Button back on."]]];
+const SUBS = []; for (const [a, b, parts] of SEGS) { const cuts = [a, ...parts.filter(p => typeof p === 'number'), b], txts = parts.filter(p => typeof p === 'string');
+  txts.forEach((p, i) => SUBS.push([cuts[i], cuts[i + 1] + (i === txts.length - 1 ? 0.12 : -0.02), p])); }
+
+// ------------------------------------------------------------------ temps
+const T = {};
+T.gas = 0.06;                                              // on écrase : la roue patine (gerbe)
+T.lamp = R.skid - 0.1;                                     // le témoin clignote
+T.dive = [R.hookEnd - 0.05, R.spinA + 0.55];
+T.dials = R.spins - 0.1;                                   // quatre cadrans
+T.clamp = R.brakes; T.throttle = R.cuts;                   // l'étrier serre ; le papillon se ferme
+T.floor = R.floorA; T.more = R.cuts2;                      // accélérateur écrasé ; coupe encore plus
+T.split = R.gesteA - 0.1; T.press = R.off - 0.05;          // le gant presse TRAC OFF
+T.rock = R.rock;                                           // on balance
+T.E = R.bites - 0.25; T.exit = [R.bites + 0.05, R.climbs - 0.1];
+T.pic = R.climbs;                                          // la voiture sort, les phares balaient la neige
+T.on = R.back + 0.2;                                       // le témoin OFF s'éteint (clic)
+T.carton = R.fin + 0.3; T.end = R.fin + 1.25;
+window.DUR = T.end; window.SHOTS = [0, T.dive[0], T.split, T.E, T.end]; window.COUPES = [T.split, T.E];
+
+// puissance coupée (0 → 1) : 0 tant qu'on n'a pas écrasé ; l'ordinateur coupe ; plus encore quand on insiste ; tombe à OFF
+function cutK(t) {
+  let c = 0.55 * ss(T.gas + 0.25, T.gas + 1.0, t);
+  c += 0.15 * ss(T.clamp, T.throttle + 0.4, t) + 0.25 * ss(T.more - 0.2, T.more + 0.4, t);
+  return cl(c * (1 - ss(T.press, T.press + 0.6, t)));
+}
+// vitesse de la roue folle (tours/s, visuels) et frein
+function wheelSpin(t) {
+  if (t < T.gas) return 0;
+  let s = 7 * ss(T.gas, T.gas + 0.25, t);
+  s *= 1 - 0.55 * ss(T.clamp, T.clamp + 0.4, t);            // l'étrier freine la roue folle
+  s += 6 * ss(T.floor, T.floor + 0.4, t) * (1 - ss(T.more, T.more + 0.5, t)) - 1.5 * ss(T.more, T.more + 0.5, t);
+  s *= 1 - ss(T.press - 0.1, T.press + 0.4, t);             // OFF : on lève le pied, on se balance
+  return Math.max(0, s);
+}
+function wheelAngle(t) {   // intégrale de la vitesse (pas fin, déterministe) + balancement + sortie
+  let a = 0; const dt = 1 / 120; for (let x = 0; x < Math.min(t, T.press + 0.4); x += dt) a += wheelSpin(x) * dt * TAU;
+  if (t > T.rock) a += 0.55 * Math.sin((t - T.rock) * 4.4) * (1 - ss(T.E, T.E + 0.4, t));
+  if (t > T.E) a += 3.2 * ss(T.E, T.end, t) * TAU * 0.35;
+  return a;
+}
+const clampK = t => ss(T.clamp - 0.1, T.clamp + 0.25, t) * (1 - ss(T.press, T.press + 0.35, t)) * (1 + 0.6 * ss(T.more, T.more + 0.3, t));
+const lampK = t => t < T.lamp ? 0 : (t < T.press ? (Math.sin((t - T.lamp) * TAU * 2.2) > -0.2 ? 1 : 0.15) : 0);
+const offK = t => ss(T.press, T.press + 0.08, t) * (1 - ss(T.on, T.on + 0.08, t));
+
+// ------------------------------------------------------------------ aides (communes à la série)
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.045) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { const x = rnd(seed * 7 + i) * 1080, y = rnd(seed * 13 + i * 3.1) * 1920; g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function tag(s, ax, ay, lx, ly, a, col = LINE, size = 34) {
+  if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2.5;
+  g.beginPath(); g.arc(ax, ay, 7, 0, TAU); g.stroke(); g.beginPath(); g.arc(ax, ay, 2.5, 0, TAU); g.fill();
+  const k = sm(0, 1, a); const ex = lerp(ax, lx, k), ey = lerp(ay, ly, k); g.beginPath(); g.moveTo(ax, ay); g.lineTo(ex, ey); g.stroke();
+  g.font = `600 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; const w = g.measureText(s).width; const left = lx < ax;
+  g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex + (left ? -1 : 1) * (w + 24) * k, ey); g.stroke();
+  g.letterSpacing = '4px'; g.textAlign = left ? 'right' : 'left'; g.fillText(s, ex + (left ? -12 : 12), ey - size * 0.75); g.restore(); }
+function smallCaps(s, x, y, size, col, a, align = 'center') { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `600 ${size}px Inter, Arial, sans-serif`; g.letterSpacing = '5px'; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
+const GL = '#15171C', GL2 = '#282C33', GRIP = '#3B4048';
+function fist(x, y, ang, s, from) {
+  const wx = x - Math.cos(ang) * 120 * s, wy = y - Math.sin(ang) * 120 * s;
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = '#0B0D11'; g.lineWidth = 150 * s; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wx, wy); g.stroke();
+  g.strokeStyle = '#1A1D23'; g.lineWidth = 128 * s; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wx, wy); g.stroke();
+  g.restore();
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
+  g.fillStyle = '#2B2F36'; g.beginPath(); g.roundRect(-150, -66, 46, 132, 12); g.fill();
+  g.fillStyle = lin(-100, -60, 60, 60, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-108, -60); g.bezierCurveTo(-40, -76, 30, -72, 56, -58); g.bezierCurveTo(78, -30, 80, 30, 58, 60); g.bezierCurveTo(20, 74, -50, 74, -108, 60); g.closePath(); g.fill();
+  for (let i = 1; i < 4; i++) { const yy = -48 + i * 32;
+    g.fillStyle = lin(40, yy, 100, yy, [[0, GL2], [1, GL]]); g.beginPath(); g.roundRect(34, yy - 15, 62 - i * 3, 30, 15); g.fill();
+    g.fillStyle = GRIP; g.beginPath(); g.roundRect(30, yy - 11, 22, 22, 7); g.fill(); }
+  g.fillStyle = lin(60, -70, 160, -70, [[0, GL2], [1, GL]]); g.beginPath(); g.roundRect(50, -66, 118, 30, 15); g.fill();   // index tendu
+  g.fillStyle = GRIP; g.beginPath(); g.ellipse(156, -51, 12, 11, 0, 0, TAU); g.fill();
+  g.restore();
+}
+function tcIcon(x, y, s, col, a, off = 0) {   // témoin d'antipatinage : voiture vue de derrière + deux traces ondulées
+  if (a < 0.01) return; g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha = a;
+  glow(0, 0, 90, col.replace('1)', '0.6)'), a);
+  g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 6; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-38, -6); g.lineTo(-30, -30); g.lineTo(30, -30); g.lineTo(38, -6); g.lineTo(44, -6); g.lineTo(44, 14); g.lineTo(-44, 14); g.lineTo(-44, -6); g.closePath(); g.fill();
+  g.fillRect(-40, 14, 14, 10); g.fillRect(26, 14, 14, 10);
+  for (const sd of [-1, 1]) { g.beginPath(); for (let k = 0; k <= 12; k++) { const yy = 34 + k * 3.5, xx = sd * 26 + 6 * Math.sin(k * 0.9); k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); }
+  if (off > 0.01) { g.font = '900 28px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('OFF', 0, 96); }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ la roue dans l'ornière, la nuit (vue de côté)
+const WC = [540, 1000], WR = 300;
+function wheelScene(t, o) {
+  const lift = o.lift || 0, ang = o.ang || 0, spin = o.spin || 0, beams = o.beams || 0;
+  const cx = WC[0] + 240 * lift, cy = WC[1] - 150 * lift;
+  // ciel et neige au loin, éclairée par nos phares (à droite)
+  g.fillStyle = lin(0, 0, 0, 1100, [[0, '#03050A'], [1, '#0B1222']]); g.fillRect(-400, -300, 1880, 1600);
+  for (let i = 0; i < 120; i++) { const x = rnd(i * 3.3) * 1600 - 260, y = ((rnd(i * 7.1) * 1300 + t * (60 + 60 * rnd(i))) % 1300) - 100;   // flocons
+    g.fillStyle = `rgba(${SNOW},${0.25 + 0.4 * rnd(i * 1.7)})`; g.beginPath(); g.arc(x + 20 * Math.sin(t + i), y, 1.5 + 2.5 * rnd(i * 2.9), 0, TAU); g.fill(); }
+  glow(1250, 1150, 900, `rgba(${WARM},${0.35 + 0.5 * beams})`, 1);
+  // sol de neige avec l'ornière creusée par la roue
+  const rut = o.rut ?? 1;
+  g.fillStyle = lin(0, 1150, 0, 1900, [[0, '#C7D3E6'], [0.4, '#8E9DB6'], [1, '#2A3446']]);
+  const rx = WC[0]; g.beginPath(); g.moveTo(-400, 1220); g.lineTo(rx - WR - 70, 1215); g.quadraticCurveTo(rx, 1215 + 170 * rut, rx + WR + 70, 1215); g.lineTo(1480, 1210); g.lineTo(1480, 2300); g.lineTo(-400, 2300); g.fill();
+  // carrosserie : passage de roue (arc sombre, rien d'autre de la voiture)
+  g.fillStyle = '#0B0E14'; g.beginPath(); g.moveTo(-400, 520); g.lineTo(1480, 520); g.lineTo(1480, 900); g.lineTo(cx + WR + 110, 900);
+  g.arc(cx, cy + 40, WR + 90, 0, Math.PI, true); g.lineTo(-400, 900); g.closePath(); g.fill();
+  g.strokeStyle = `rgba(${WARM},0.18)`; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy + 40, WR + 92, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+  g.strokeStyle = 'rgba(160,175,200,0.18)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-400, 600); g.lineTo(1480, 600); g.stroke();
+  // pneu + jante, rotation ang ; flou de vitesse quand ça patine
+  g.save(); g.translate(cx, cy);
+  g.fillStyle = '#0D0F12'; g.beginPath(); g.arc(0, 0, WR, 0, TAU); g.fill();
+  g.strokeStyle = '#1C2026'; g.lineWidth = 6; for (let k = 0; k < 36; k++) { const a = ang + k * TAU / 36; g.beginPath(); g.moveTo(Math.cos(a) * (WR - 6), Math.sin(a) * (WR - 6)); g.lineTo(Math.cos(a) * (WR - 40), Math.sin(a) * (WR - 40)); g.stroke(); }   // pavés
+  g.fillStyle = rad(-40, -50, 20, 190, [[0, '#9AA3AE'], [0.7, '#5B636D'], [1, '#30353C']]); g.beginPath(); g.arc(0, 0, 190, 0, TAU); g.fill();
+  const blur = cl(spin / 6);
+  for (let k = 0; k < 5; k++) { const a = ang + k * TAU / 5;
+    g.save(); g.rotate(a); g.fillStyle = '#20252C'; g.beginPath(); g.moveTo(40, -26); g.lineTo(178, -40); g.lineTo(178, 40); g.lineTo(40, 26); g.closePath(); g.fill(); g.restore(); }
+  if (blur > 0.02) { g.fillStyle = `rgba(120,130,142,${0.75 * blur})`; g.beginPath(); g.arc(0, 0, 182, 0, TAU); g.fill();
+    g.strokeStyle = `rgba(200,210,222,${0.25 * blur})`; g.lineWidth = 3; for (let r = 60; r < 180; r += 16) { g.beginPath(); g.arc(0, 0, r, ang, ang + 2.2); g.stroke(); } }
+  g.fillStyle = '#3B424B'; g.beginPath(); g.arc(0, 0, 44, 0, TAU); g.fill();
+  g.fillStyle = '#15181D'; for (let k = 0; k < 5; k++) { const a = ang + k * TAU / 5 + 0.6; g.beginPath(); g.arc(Math.cos(a) * 26, Math.sin(a) * 26, 6, 0, TAU); g.fill(); }
+  g.restore();
+  // neige devant la roue (cache le bas du pneu)
+  { const fy = 1262 + 30 * rut; g.fillStyle = lin(0, fy - 20, 0, 1900, [[0, '#D3DDEC'], [0.25, '#9AA8BF'], [1, '#2A3446']]);
+    g.beginPath(); g.moveTo(rx - WR - 260, 1330); g.bezierCurveTo(rx - WR, fy - 10, rx + WR, fy - 10, rx + WR + 260, 1330); g.lineTo(rx + WR + 260, 2300); g.lineTo(rx - WR - 260, 2300); g.fill();
+    g.strokeStyle = `rgba(${WARM},0.22)`; g.lineWidth = 3; g.beginPath(); g.moveTo(rx - WR - 200, 1318); g.bezierCurveTo(rx - WR, fy - 8, rx + WR, fy - 8, rx + WR + 200, 1318); g.stroke(); }
+  // gerbe de neige projetée vers l'arrière (gauche) quand la roue patine
+  if (spin > 0.2) { const k = cl(spin / 7);
+    for (let i = 0; i < 90; i++) { const life = ((t * 2.4 + rnd(i * 5.1)) % 1), sp = 0.6 + rnd(i * 2.3);
+      const x = cx - 120 - life * 640 * sp, y = cy + WR - 40 - life * 380 * sp + life * life * 420;
+      g.fillStyle = `rgba(${SNOW},${(1 - life) * 0.85 * k})`; g.beginPath(); g.arc(x, y, (3 + 9 * rnd(i)) * (0.6 + life), 0, TAU); g.fill(); } }
+  // sortie : neige poussée en avant, la roue mord
+  if (lift > 0.01) { for (let i = 0; i < 40; i++) { const life = ((t * 1.6 + rnd(i * 3.7)) % 1);
+      g.fillStyle = `rgba(${SNOW},${(1 - life) * 0.7 * (1 - lift * 0.6)})`; g.beginPath(); g.arc(cx + WR * 0.7 + life * 160, 1250 - life * 60, 4 + 6 * rnd(i), 0, TAU); g.fill(); } }
+}
+
+// ------------------------------------------------------------------ la coupe : dans le moyeu (disque, couronne dentée, capteur, étrier)
+const HC = [540, 1010], DR = 280;
+function hub(t, o) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0A1019'], [1, '#05080D']]); g.fillRect(-900, -900, 2880, 3720);
+  g.strokeStyle = 'rgba(220,230,242,0.035)'; g.lineWidth = 2; for (let x = 0; x <= 1080; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y <= 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  smallCaps('FRONT WHEEL · CUTAWAY', 540, 640, 28, 'rgba(220,230,242,0.6)', o.title ?? 1);
+  const ang = o.ang || 0, ck = o.clamp || 0;
+  // disque de frein (tourne), couronne dentée du capteur
+  g.save(); g.translate(HC[0], HC[1]); g.rotate(ang);
+  g.fillStyle = rad(-60, -80, 20, DR, [[0, '#C9D0D8'], [0.7, '#8B949E'], [1, '#5A616A']]); g.beginPath(); g.arc(0, 0, DR, 0, TAU); g.fill();
+  for (let i = 0; i < 30; i++) { g.strokeStyle = `rgba(255,255,255,${0.04 + 0.04 * rnd(i)})`; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 140 + i * 4.5, 0, TAU); g.stroke(); }
+  if (ck > 0.02) { g.strokeStyle = `rgba(232,52,58,${0.35 * cl(ck)})`; g.lineWidth = 40; g.beginPath(); g.arc(0, 0, DR - 34, 0, TAU); g.stroke(); }   // disque qui chauffe
+  g.fillStyle = '#0A0E14'; for (let k = 0; k < 6; k++) { g.save(); g.rotate(k * TAU / 6); g.beginPath(); g.arc(0, 88, 14, 0, TAU); g.fill(); g.restore(); }
+  g.fillStyle = '#2C333C'; g.beginPath(); g.arc(0, 0, 120, 0, TAU); g.fill();
+  g.fillStyle = '#5A636E'; for (let k = 0; k < 44; k++) { g.save(); g.rotate(k * TAU / 44); g.fillRect(-5, 100, 10, 18); g.restore(); }   // couronne dentée
+  g.fillStyle = '#1A1F26'; g.beginPath(); g.arc(0, 0, 60, 0, TAU); g.fill();
+  g.restore();
+  // capteur de vitesse (fixe) et ses impulsions
+  g.fillStyle = '#39424D'; g.beginPath(); g.roundRect(HC[0] - 18, HC[1] + 126, 36, 90, 8); g.fill();
+  if ((o.pulse || 0) > 0.01) { g.save(); g.globalAlpha = o.pulse; g.strokeStyle = 'rgba(150,200,245,0.9)'; g.lineWidth = 3;
+    const rate = (o.spin || 0) * 2; for (let i = 0; i < 4; i++) { const ph = ((t * rate * 0.5 + i / 4) % 1); g.beginPath(); g.arc(HC[0], HC[1] + 230, 20 + ph * 70, 0.3, Math.PI - 0.3); g.stroke(); } g.restore(); }
+  // étrier (en haut) : plaquettes qui serrent
+  g.save(); g.translate(HC[0], HC[1] - DR + 30);
+  g.fillStyle = '#1B2129'; g.beginPath(); g.roundRect(-120, -70, 240, 120, 30); g.fill();
+  g.strokeStyle = ck > 0.05 ? `rgba(232,52,58,${0.5 + 0.5 * cl(ck)})` : 'rgba(220,230,242,0.4)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-120, -70, 240, 120, 30); g.stroke();
+  const pad = 6 + 18 * cl(ck);
+  g.fillStyle = ck > 0.05 ? RED : '#8B949E'; g.fillRect(-90, 50 - 30 + pad * 0.2, 180, 10); g.fillRect(-90, 50 + 26 - pad, 180, 10);
+  if (ck > 0.05) glow(0, 60, 160 + 80 * ck, `rgba(232,52,58,0.8)`, cl(ck) * (0.8 + 0.2 * Math.sin(t * 14)));
+  g.restore();
+  // papillon des gaz (à droite) : ouvert / fermé par l'ordinateur ; accélérateur écrasé (à gauche)
+  const th = o.throttle ?? 1;
+  g.save(); g.translate(935, 1130); g.strokeStyle = 'rgba(220,230,242,0.5)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 66, 0, TAU); g.stroke();
+  g.rotate(lerp(Math.PI / 2, 0.15, th)); g.fillStyle = th < 0.6 ? RED : '#B9C2CD'; g.fillRect(-60, -6, 120, 12); g.restore();
+  smallCaps('ENGINE', 935, 1240, 24, 'rgba(220,230,242,0.6)', o.title ?? 1);
+  const fl = o.floored || 0;
+  g.save(); g.translate(140, 1120); g.scale(0.85, 0.85); g.rotate(-0.4 + 0.35 * fl); g.fillStyle = '#2B323B'; g.beginPath(); g.roundRect(-36, -90, 72, 180, 18); g.fill();
+  g.strokeStyle = fl > 0.1 ? 'rgba(255,107,26,0.9)' : 'rgba(220,230,242,0.4)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-36, -90, 72, 180, 18); g.stroke();
+  for (let k = 0; k < 5; k++) { g.fillStyle = '#1A1F26'; g.fillRect(-24, -70 + k * 30, 48, 10); } g.restore();
+  smallCaps('GAS', 140, 1240, 24, 'rgba(220,230,242,0.6)', o.title ?? 1);
+  // quatre cadrans de roue (FL FR RL RR) : une folle, trois presque à zéro
+  const da = o.dials || 0;
+  if (da > 0.01) { const sp = o.spin || 0;
+    [['FL', sp], ['FR', 0.15], ['RL', 0.1], ['RR', 0.12]].forEach(([lab, v], i) => { const x = 240 + i * 200, y = 470;
+      g.save(); g.globalAlpha = da; g.fillStyle = 'rgba(4,6,10,0.75)'; g.beginPath(); g.arc(x, y, 72, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(220,230,242,0.5)'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 62, Math.PI * 0.75, Math.PI * 2.25); g.stroke();
+      const vv = cl(v / 12), na = Math.PI * (0.75 + 1.5 * vv) + (i === 0 ? 0.08 * Math.sin(t * 40) * cl(sp / 6) : 0);
+      g.strokeStyle = i === 0 && sp > 1 ? RED : '#DCE6F2'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(na) * 52, y + Math.sin(na) * 52); g.stroke();
+      smallCaps(lab, x, y + 40, 20, 'rgba(220,230,242,0.7)', 1); g.restore(); }); }
+  tag('AUTO BRAKE', HC[0] + 100, HC[1] - DR + 10, 800, 770, o.lBrake || 0, 'rgba(232,52,58,0.95)', 28);
+  tag('POWER CUT', 935, 1196, 880, 1345, o.lCut || 0, 'rgba(232,52,58,0.95)', 28);
+  tag('FLOORED', 150, 1200, 200, 1345, o.lFloor || 0, 'rgba(255,107,26,0.95)', 28);
+  tag('WHEEL SENSOR', HC[0] - 18, HC[1] + 190, 420, 1345, o.lSensor || 0, LINE, 28);
+}
+function hubState(t) {
+  return { ang: wheelAngle(t) * 0.35, spin: wheelSpin(t), clamp: clampK(t), throttle: 1 - 0.85 * ss(T.throttle, T.throttle + 0.4, t) * (1 - ss(T.press, T.press + 0.5, t)) * (1 + 0 * t),
+    floored: ss(T.floor, T.floor + 0.25, t) * (1 - ss(T.split - 0.3, T.split, t)), dials: ss(T.dials, T.dials + 0.4, t) * (1 - ss(T.clamp + 0.6, T.clamp + 1.0, t)),
+    pulse: ss(T.dials, T.dials + 0.3, t) * (1 - ss(T.clamp, T.clamp + 0.4, t)),
+    lSensor: ss(T.dials + 0.2, T.dials + 0.5, t) * (1 - ss(T.clamp - 0.3, T.clamp, t)),
+    lBrake: ss(T.clamp + 0.05, T.clamp + 0.35, t) * (1 - ss(T.split - 0.3, T.split, t)),
+    lCut: ss(T.throttle + 0.1, T.throttle + 0.4, t) * (1 - ss(T.split - 0.3, T.split, t)),
+    lFloor: ss(T.floor + 0.05, T.floor + 0.3, t) * (1 - ss(T.split - 0.3, T.split, t)), title: 1 };
+}
+
+// ------------------------------------------------------------------ jauge : puissance coupée par l'ordinateur
+function gauge(t, a) {
+  if (a < 0.01) return; const L = cutK(t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 210);
+  g.fillStyle = 'rgba(4,6,10,0.78)'; g.beginPath(); g.roundRect(-345, -84, 690, 122, 16); g.fill();
+  smallCaps('ENGINE POWER CUT', 0, -50, 26, 'rgba(220,230,242,0.8)', 1);
+  const N = 12, w = 40, gap = 10, W = N * w + (N - 1) * gap; const on = L * N;
+  for (let i = 0; i < N; i++) { const x0 = -W / 2 + i * (w + gap), f = cl(on - i);
+    g.fillStyle = 'rgba(220,230,242,0.10)'; g.fillRect(x0, -14, w, 28);
+    if (f > 0) { const hot = i >= N * 0.5; g.fillStyle = hot ? RED : '#B9C2CD'; g.globalAlpha = a * (0.35 + 0.65 * f); g.fillRect(x0, -14, w, 28); g.globalAlpha = a; } }
+  g.strokeStyle = 'rgba(220,230,242,0.35)'; g.lineWidth = 2; g.strokeRect(-W / 2 - 8, -22, W + 16, 44);
+  g.restore();
+}
+
+// ------------------------------------------------------------------ les plans
+function camAt(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); }
+function shotA(t) {
+  const dv = sm(T.dive[0], T.dive[1], t), jolt = t > T.gas ? Math.exp(-(t - T.gas) * 5) : 0, sp = wheelSpin(t);
+  const z = lerp(1.35, 1.25, ss(0, T.dive[0], t)) * (1 + 3.4 * dv * dv);
+  g.save(); camAt(z, WC[0] + Math.sin(t * 87) * 6 * cl(sp / 7), WC[1] - 60 + Math.cos(t * 73) * 5 * cl(sp / 7) + 60 * dv);
+  wheelScene(t, { ang: wheelAngle(t), spin: sp });
+  g.restore();
+  // témoin d'antipatinage qui clignote (orange), en haut à droite, sous la jauge
+  { const la = ss(T.lamp - 0.05, T.lamp + 0.1, t) * (1 - ss(T.dive[0], T.dive[0] + 0.3, t)); if (la > 0.01) { g.save(); g.globalAlpha = la; g.fillStyle = 'rgba(4,6,10,0.8)'; g.beginPath(); g.roundRect(440, 350, 200, 190, 28); g.fill(); g.strokeStyle = 'rgba(220,230,242,0.25)'; g.lineWidth = 2; g.stroke(); g.restore(); }
+    tcIcon(540, 430, 1.35, 'rgba(255,176,32,1)', lampK(t) * la); }
+  if (dv > 0.01) {
+    g.save(); const r = lerp(0, 1500, sm(0.15, 1, dv)); const p = new Path2D(); p.arc(540, 960, r, 0, TAU); g.clip(p);
+    g.save(); camAt(lerp(2.0, 1.0, sm(0.15, 1, dv)), HC[0], HC[1]); hub(t, hubState(t)); g.restore(); g.restore();
+  }
+  vignette(0.55); grain(Math.floor(t * 24));
+}
+function shotC(t) { g.save(); camAt(lerp(1.0, 1.04, sm(T.dive[1], T.split, t)), 540, 1010); hub(t, hubState(t)); g.restore(); vignette(0.5); grain(Math.floor(t * 24)); }
+function dash(t, o) {          // le bouton TRAC OFF sur la planche, la nuit
+  g.fillStyle = lin(0, 0, 0, 1200, [[0, '#151A21'], [1, '#090B0F']]); g.fillRect(0, 0, 1080, 1200);
+  g.strokeStyle = 'rgba(169,178,189,0.18)'; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.roundRect(240 + k * 220, 460, 180, 150, 26); g.stroke(); }
+  const pr = o.press || 0;
+  g.fillStyle = '#20262E'; g.beginPath(); g.roundRect(460, 460 + 6 * pr, 180, 150, 26); g.fill();
+  tcIcon(550, 520 + 6 * pr, 0.75, o.lit > 0.5 ? 'rgba(255,176,32,1)' : 'rgba(150,160,172,1)', 1, 1);
+  if (o.hand > 0.01) fist(560 + 30, 640 + 220 * (1 - o.hand) + 8 * pr, -Math.PI / 2 - 0.2, 0.95, [900, 1500]);
+}
+function shotD(t) {
+  g.save(); camAt(0.78, 540, 766); hub(t, Object.assign(hubState(t), { title: 0 })); g.restore();
+  const a = sm(T.split, T.split + 0.35, t), R0 = 255, cx = 540, cy = 545;
+  g.save(); g.globalAlpha = a; const p = new Path2D(); p.arc(cx, cy, R0 * (0.85 + 0.15 * a), 0, TAU); g.save(); g.clip(p);
+  g.translate(cx, cy); g.scale(1.2, 1.2); g.translate(-550, -560);
+  dash(t, { press: bursts(t, [T.press], 0.3), lit: offK(t), hand: sm(T.split + 0.2, T.press - 0.1, t) * (1 - ss(T.press + 0.6, T.press + 1.0, t)) });
+  g.restore(); g.strokeStyle = 'rgba(220,230,242,0.5)'; g.lineWidth = 3; g.stroke(p); g.restore();
+  vignette(0.45); grain(Math.floor(t * 24));
+}
+const bursts = (t, list, dur = 0.3) => list.reduce((m, a) => Math.max(m, Math.sin(Math.PI * cl((t - a) / dur))), 0);
+function shotE(t) {
+  const ex = sm(T.exit[0], T.exit[1], t);
+  if (ex < 0.999) { g.save(); camAt(lerp(1.04, 2.6, ex * ex), HC[0], HC[1]); hub(t, hubState(t)); g.restore(); }
+  if (ex > 0.01) {
+    const lift = ss(T.pic - 0.3, T.pic + 0.9, t), beams = ss(T.pic - 0.1, T.pic + 0.4, t);
+    g.save(); const r = lerp(0, 1500, ex); const p = new Path2D(); p.arc(540, 960, r, 0, TAU); g.clip(p);
+    g.save(); camAt(lerp(3.0, 1.2, sm(0, 1, ex)) - 0.08 * ss(T.pic, T.end, t), WC[0] + 70 * lift, WC[1] - 60 - 30 * lift);
+    wheelScene(t, { ang: wheelAngle(t), spin: 0.5, lift, beams });
+    g.restore(); g.restore();
+    const pk = t > T.pic ? Math.exp(-(t - T.pic) * 3.5) : 0;
+    if (pk > 0.01) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(${WARM},${0.35 * pk})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+    { const la = offK(t); if (la > 0.01) { g.save(); g.globalAlpha = la; g.fillStyle = 'rgba(4,6,10,0.8)'; g.beginPath(); g.roundRect(440, 350, 200, 220, 28); g.fill(); g.restore(); } tcIcon(540, 430, 1.35, 'rgba(255,176,32,1)', la, 1); }
+  }
+  carton(t); vignette(0.5); grain(Math.floor(t * 24));
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(3,5,8,${0.55 * a})`; g.fillRect(0, 1020, 1080, 300);
+  g.globalAlpha = a; g.translate(540, 1170); g.scale(sc, sc);
+  g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-380, -110); g.lineTo(380, -110); g.moveTo(-380, 110); g.lineTo(380, 110); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF'; g.font = '900 110px Inter, Arial, sans-serif'; g.fillText('OFF · ROCK · ON', 0, 6);
+  g.restore(); }
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1450, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), Wd = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / Wd);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -Wd / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+const EV = [['gas', T.gas], ['lamp', T.lamp], ['dive', T.dive[0]], ['dials', T.dials], ['clamp', T.clamp], ['throttle', T.throttle], ['floor', T.floor],
+  ['more', T.more], ['split', T.split], ['press', T.press], ['rock', T.rock], ['E', T.E], ['pic', T.pic], ['on', T.on], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.dive[1]) shotA(t); else if (t < T.split) shotC(t); else if (t < T.E) shotD(t); else shotE(t);
+  gauge(t, ss(0.0, 0.1, t) * (1 - ss(T.carton - 0.2, T.carton + 0.2, t)));
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
