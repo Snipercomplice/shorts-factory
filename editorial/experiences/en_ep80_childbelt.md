@@ -14,6 +14,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 
 ## Publication
 - Feu vert de h 19/11 10:37Z (« Top! La c'est bien », film vu) → programmé 20/11 13:40Z (14:40 Bruxelles). Pronostic de h : 3-10 k (note du pitch, inchangée).
+- 19/11 15:55Z : sortie suspendue après l'archivage des roues par h (même forme), en attente de h.
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
