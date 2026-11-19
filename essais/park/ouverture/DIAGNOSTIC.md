@@ -35,3 +35,7 @@ La ceinture v2 (00:10 Bruxelles) n'a pas les défauts 1 et 2. Elle partage en pa
 
 ## Preuve attendue
 À H+3 (19/11 vers 21:20 Bruxelles), l'abandon à 3 s du Reel P se compare à la médiane de nos Reels (siège 28 %, galette 34 %, capot 44 %). Au-dessus de ~35 %, le diagnostic se confirme. En dessous de 27 %, l'ouverture n'était pas le problème, et la remarque de h se discute sur d'autres critères. Confiance dans le diagnostic : moyenne-haute pour l'image (écart net avec les 3 Reels percés comparés), moyenne pour la voix.
+
+## Mesure à H+2,5 (19/11 19:46Z) : diagnostic NON confirmé
+Balayage à 3 s (reels_skip_rate) : **27,3 %**, entre les deux seuils fixés ci-dessus (> 35 % confirmé, < 27 % pas le problème) et tout près du second. Comparaison sur 42 Reels relevés entre H+1,5 et H+4,5 : la médiane est d'environ 29 %, et le Reel P se classe 18e sur 42. Le même sujet en ep32 faisait 40,0 %. Nos Reels percés font : second frein 23,5 %, volant v2 24,5 %, lave-glace 24,6 %. Durée moyenne regardée : 17,2 s (47 % des 36,8 s), dans le haut de nos Reels en secondes.
+Conclusion : l'ouverture ne fait pas fuir plus que la moyenne. Elle fait 13 points de mieux que l'ancienne version du même sujet et 3 points de moins que nos meilleurs. Les défauts décrits plus haut existent (plan large immobile, autorité d'abord), mais ils ne pèsent qu'environ 3 points sur ce chiffre. Si le Reel reste bas à H+24, la cause est à chercher après 3 s ou dans le sujet. La confiance dans le diagnostic passe de moyenne-haute à faible pour l'image.
