@@ -1,4 +1,6 @@
 # Historique
+- 19/11 · Reel « P avant le frein à main » (en_ep81_parkpawl) : feu vert de h (« publie! top »), publication 19/11 18:25 Bruxelles ; fin refaite (téléphone, Follow, avion en papier, Send).
+- 19/11 · Reel « P avant le frein à main » v1 (en_ep81_parkpawl, forme @voiture.expliquee) : voix, film de jour, son, contrôle, comparaison avec ep32 ; page « Parking on a hill » ajoutée au Winter Driving Manual (23 pages, PDF refait).
 - 19/11 · Ceinture v2 (en_ep84_childbelt2) programmée 19/11 23:10Z (feu vert de h 16:59Z) ; ancienne ceinture retirée de Facebook par la tournée : `tools/reprogrammer.py` lit la clé `facebook_annuler` de statut.json et supprime le Reel programmé.
 - 19/11 · Ceinture v2 : envoi de fin refait (feuille de partage, contact coché, SEND) ; épisode en_ep84_childbelt2 prêt (feu vert de h 16:54Z), attend le pronostic ; l'ancienne reste programmée sur Facebook le 20/11, à supprimer.
 - 19/11 · Recherche : carrousel @kallawaymarketing « Triple Hook Framework » décortiqué (`recherche/carrousel_Df6MmMcDuFz/analyse.md`) : redéclinaison de son Reel à 332 k, 4 points nouveaux, test « carrousel de la pince » proposé. Aucune règle changée.
