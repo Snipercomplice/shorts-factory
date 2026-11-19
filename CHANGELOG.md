@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Recherche : Reel @danishmoosaa « The story loop » décortiqué (`recherche/reel_DfK4mPfNNPC/analyse.md`) : même DA que nous, ne perce pas (24,9 k, 38 k abonnés) ; 7 points nouveaux (image avant le mot, retournement visible, coût borné, exemple-gagnant, couleur par couche, voix à 18 % de silence, Reel d'essai + légende de recherche). Aucune règle changée.
 - 19/11 · Ceinture : ouverture refaite (geste du spectateur d'abord, Toyota en preuve, sangle qui rentre cran par cran avant 3 s) ; en_ep85_childbelt3 programmée 19/11 23:10Z à la place de en_ep84 (retirée avant sortie, Facebook supprimé par la tournée).
 - 19/11 · en_ep57_winterwash H+72 : 7 719 vues, partages 1,30 ‰, 5 commentaires, abandon 3 s 34,1 % → bloc A7-A9 : 1 critère sur 3 (commentaires) ; verdict dans la fiche d'expérience.
 - 19/11 · Diagnostic de l'ouverture du Reel P (essais/park/ouverture/) : plan large immobile, objet en médaillon, voix qui ouvre sur l'autorité ; corrections en fonctions ; leçon en archive.
