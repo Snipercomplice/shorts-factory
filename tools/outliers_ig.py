@@ -8,7 +8,7 @@ prouve le SUJET : il n'a ni audience ni marque pour porter la vidéo.
   python3 tools/outliers_ig.py config/ig_comptes.txt --grille g.json  # partout : grilles déjà lues (voir --js)
   python3 tools/outliers_ig.py --js                                   # imprime le code JS qui lit une grille
   options : --out recherche/outliers_ig/<date>.md (défaut), --json sujets/moteur/recolte_ig_<date>.json (défaut),
-            --defile 8 (défilements par grille), --sans-legendes (pas de lecture des légendes des outliers)
+            --defile 12 (défilements au plus par grille ; arrêt quand la grille ne grandit plus), --sans-legendes (pas de lecture des légendes des outliers)
 
 config/ig_comptes.txt : un compte par ligne (`@nom` ou `nom`), commentaire après `#`. Viser 10-15 comptes voiture
 de 5 000 à 100 000 abonnés (hors de cette plage : signalé, gardé).
@@ -26,7 +26,9 @@ Lecture :
   que des lectures de grille entre elles.
 
 Calcul, par compte :
-  - référence = médiane des lectures des Reels de 2 à 180 jours (au moins 6, sinon compte ignoré) ;
+  - référence = médiane des lectures des Reels de 2 à 180 jours (au moins 6 ; sinon fenêtre élargie à 365 j,
+    puis compte ignoré) ;
+  - sponsorisés écartés (#ad, sponsored, paid partnership, code promo… dans la légende) : vues achetées ;
   - x = lectures ÷ référence ; xa = lectures ÷ abonnés ;
   - OUTLIER = x ≥ 2 ET xa ≥ 3 (le sujet a porté au-delà du public du compte) ; un Reel de moins de 2 jours qui
     passe déjà ces seuils est listé « jeune ».
@@ -41,6 +43,8 @@ UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.
       "Version/17.0 Mobile/15E148 Safari/604.1")
 B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
 MIN_X, MIN_XA, AGE, MIN_BASE = 2.0, 3.0, (2, 180), 6
+AGE_LARGE = 365   # compte qui publie peu : fenêtre élargie si < MIN_BASE Reels sur 2-180 j
+SPONSOR = re.compile(r"#ad\b|#sponsored|sponsored|paid partnership|partenariat|#pub\b|#collab|code promo|promo code|use code", re.I)
 PLAGE = (5_000, 100_000)
 
 JS = ("window.__g=window.__g||{};document.querySelectorAll('a[href*=\"/reel/\"]').forEach(a=>{"
@@ -115,14 +119,19 @@ def grille_chrome(nom, defile):
     tid = osa('tell application "Google Chrome"\nif (count of windows) = 0 then make new window\n'
               f'set t to make new tab at end of tabs of front window with properties {{URL:"https://www.instagram.com/{nom}/reels/"}}\n'
               'return id of t\nend tell')
-    time.sleep(6)
-    res = "{}"
+    time.sleep(8)
+    res, avant, stable = "{}", -1, 0
     try:
         for _ in range(defile):
             res = osa('tell application "Google Chrome"\nrepeat with w in windows\nrepeat with t in tabs of w\n'
                       f'if (id of t as text) is "{tid}" then return execute t javascript "{q(JS)}"\n'
                       'end repeat\nend repeat\nend tell') or res
-            time.sleep(2.5)
+            n = len(json.loads(res or "{}"))
+            stable = stable + 1 if n == avant else 0
+            if stable >= 2:
+                break
+            avant = n
+            time.sleep(3)
     finally:
         osa('tell application "Google Chrome"\nrepeat with w in windows\nrepeat with t in tabs of w\n'
             f'if (id of t as text) is "{tid}" then close t\nend repeat\nend repeat\nend tell')
@@ -139,18 +148,24 @@ def analyser(nom, grille, ab, maintenant):
         code = m.group(1)
         d = date_reel(code)
         reels.append({"code": code, "lectures": v, "date": d, "age_j": (maintenant - d).total_seconds() / 86400})
-    base = [r["lectures"] for r in reels if AGE[0] <= r["age_j"] <= AGE[1]]
-    etat = {"compte": nom, "abonnes": ab, "reels": len(reels), "base": len(base)}
+    fin = AGE[1]
+    base = [r["lectures"] for r in reels if AGE[0] <= r["age_j"] <= fin]
     if len(base) < MIN_BASE:
-        etat["note"] = f"ignoré : {len(base)} Reels de {AGE[0]}-{AGE[1]} j (< {MIN_BASE})"
+        fin = AGE_LARGE
+        base = [r["lectures"] for r in reels if AGE[0] <= r["age_j"] <= fin]
+    etat = {"compte": nom, "abonnes": ab, "reels": len(reels), "base": len(base)}
+    if fin != AGE[1]:
+        etat["note"] = f"fenêtre élargie à {fin} j"
+    if len(base) < MIN_BASE:
+        etat["note"] = f"ignoré : {len(base)} Reels de {AGE[0]}-{fin} j (< {MIN_BASE})"
         return etat, []
     med = statistics.median(base)
     etat["mediane"] = int(med)
     if ab and not PLAGE[0] <= ab <= PLAGE[1]:
-        etat["note"] = f"hors plage {PLAGE[0]:,}-{PLAGE[1]:,} abonnés"
+        etat["note"] = (etat.get("note", "") + " ; " if etat.get("note") else "") + f"hors plage {PLAGE[0]:,}-{PLAGE[1]:,} abonnés"
     out = []
     for r in reels:
-        if r["age_j"] > AGE[1]:
+        if r["age_j"] > fin:
             continue
         x = r["lectures"] / med
         xa = r["lectures"] / ab if ab else None
@@ -169,7 +184,7 @@ def main():
     p.add_argument("--chrome", action="store_true")
     p.add_argument("--grille")
     p.add_argument("--js", action="store_true")
-    p.add_argument("--defile", type=int, default=8)
+    p.add_argument("--defile", type=int, default=12)
     p.add_argument("--sans-legendes", action="store_true")
     p.add_argument("--out")
     p.add_argument("--json")
@@ -202,7 +217,15 @@ def main():
             if f:
                 r.update(f)
                 r["titre"] = next((l.strip() for l in f["legende"].splitlines() if l.strip()), "")[:140]
+                r["sponsorise"] = bool(SPONSOR.search(f["legende"]))
             time.sleep(2)
+        ecartes = [r for r in rows if r.get("sponsorise")]
+        rows = [r for r in rows if not r.get("sponsorise")]
+        for e in etats:
+            k = sum(1 for r in ecartes if r["chaine"] == e["compte"])
+            if k:
+                e["outliers"] = e.get("outliers", 0) - k
+                e["note"] = (e.get("note", "") + " ; " if e.get("note") else "") + f"{k} sponsorisé(s) écarté(s)"
     date = maintenant.date().isoformat()
     out_md = a.out or os.path.join(ROOT, "recherche", "outliers_ig", f"{date}.md")
     out_js = a.json or os.path.join(ROOT, "sujets", "moteur", f"recolte_ig_{date}.json")
