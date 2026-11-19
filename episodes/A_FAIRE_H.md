@@ -3,7 +3,6 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel 3 du gabarit (ceinture en mode siège enfant) : regarder le film `videos/ceinture_enfant/Ceinture_Instagram.mp4`, confirmer ou changer ton pronostic (3-10 k), puis feu vert et créneau (proposé 20/11 14:40 Bruxelles) ; fil « Reproduire la recette du second frein »
 - Reel 1 du gabarit « second frein » (air recyclé, publié 18/11 vers 22:35 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Reproduire la recette du second frein »
 - Reel 7 « tapis d'hiver » (publié 18/11 14:36 Bruxelles, mandat de nuit) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire et publier le Reel de la nuit »)
 - Reel 5 « jusqu'ici » v3 (voiture tombée à l'eau, `videos/eau/v3/Eau_Instagram.mp4`) : bloqué jusqu'aux nouvelles règles (sujets, scripts, « Voir et entendre ») ; rien à faire pour h avant la revérification
