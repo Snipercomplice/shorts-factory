@@ -24,10 +24,10 @@ Script v4 (10 phrases, ~125 mots, ≈ 36-38 s à ≥ 3,5 mots/s, silences ≤ 0,
   3. It's one steel pin, hooked into a notched wheel.        (plan serré sur la tige)
   4. Park on a hill, lift your foot, and the whole car settles on that pin. All night.
      (vers 9 s : carton « GM'S ORDER: 3 MOVES » affiché flou, en haut, jusqu'à la phrase 7)
-  5. In the morning, the lever fights you. That clunk when it finally lets go? That can be the pin.   (plan serré + vrai son)
-  6. Some mornings, it won't let go at all. GM calls it torque lock. That's the push.   (relance vers 20 s, retour à l'image de 0 s)
+  5. So in the morning, the lever fights you. That clunk when it finally lets go? That can be the pin.   (plan serré + vrai son)
+  6. And some mornings it won't let go at all, and GM has a name for that: torque lock. That's the push.   (relance vers 20 s, retour à l'image de 0 s)
   7. GM's order: foot on the brake, parking brake, and only then Park.   (≈ 30 s : le carton se révèle, 3 cases vertes)
-  8. Now lift your foot. The car leans on its brakes. The pin carries nothing.
+  8. Now lift your foot, and the car leans on its brakes while the pin carries nothing.
   9. In freezing weather, there's one exception. Comment GUIDE and I'll send it to you.
   10. Follow, and send this to someone who parks on a hill.
 Réalisation v2 : quelque chose bouge chaque seconde (aiguille, barre, horloge, caméra) ; gros plans sur pin, clunk,
@@ -103,3 +103,14 @@ there is an accumulation of snow or ice around or near the rear brakes… tempor
 block the rear wheels in advance… Then, release the parking brake. » → phrase 9, page du guide, description.
 
 Seuils de l'hypothèse inchangés. Aucun autre fait nouveau (phrase 6 : « torque lock » et la poussée, manuel GM).
+
+## v4.1 (19/11 17:00 Bruxelles), recherche corps et fin (`recherche/2026-11-19_fonctions_corps_fin_reel.md`)
+- Attente tenue jusqu'à ~80 % : la question ouverte à 0 s (comment éviter la poussée ?) et le carton flou (vers 9 s)
+  ne sont payés qu'à la phrase 7 (≈ 30 s sur 37). La recherche demande ≥ ~70 % (pince : 74 %).
+- Marches dans le corps : 3 (tige → « So in the morning » → « And some mornings… torque lock »), l'enjeu monte du bruit à
+  la panne.
+- Longueurs variées : phrases 6 et 8 allongées (19 et 15 mots) à côté de « Because Park isn't a brake. » (5) et
+  « That's the push. » (3) ; moyenne ≈ 9 mots au lieu de 7.
+- Dernière phrase écrite en premier (« Follow, and send this to someone who parks on a hill. »), coupe nette après.
+- Mot-clé GUIDE : la recherche le classe « à tester » ; h l'a demandé pour ce Reel (15:47Z), il reste. Les commentaires
+  GUIDE à H+24 seront notés dans le bilan.
