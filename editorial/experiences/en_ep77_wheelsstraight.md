@@ -14,7 +14,8 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Pronostic de h : à demander APRÈS qu'il a vu le film et AVANT qu'il voie les vues.
 
 ## Publication
-- Feu vert : en attente. Créneau proposé : 19/11 13:40Z (gabarit).
+- **Abandonné** par h le 19/11 01:44Z (« Suivant, l'illustration n'est pas assez qualitative »), après trois versions de l'ouverture (v2 : la conséquence dès le début, idée de h ; v3 : choc plus long). Jamais publié ; hors des 10 du gabarit.
+- Leçon : un sujet dont l'image repose sur des véhicules et des mains (volant ganté, voitures vues de dessus) sort en dessous du niveau attendu ; choisir des sujets d'objets en gros plan.
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
