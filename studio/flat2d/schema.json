@@ -1896,6 +1896,498 @@
         }
       },
       "reperes": "scène FR 16:9 (flat2d_fr.js), coordonnées natives 1920 × 1080 ; Paul au centre (x 960, s 1,6), à x 640 s'il y a un mot (mot en bas à droite, y 860, sous la bulle) ; y par défaut : buste posé sur le bas du cadre ; paramètres de Paul dans la clé commune `paul`"
+    },
+    "appart": {
+      "verbe": "le logement du fil rouge en coupe (salon, cuisine, buanderie, placard du ballon) : voyants de veille, tickets de prix, focus, chaleur",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "night": {
+          "type": "keys",
+          "doc": "bool ou number ou [{at, v}] 0 jour → 1 nuit (défaut 1)"
+        },
+        "lights": {
+          "type": "bool",
+          "doc": "false : lampe éteinte"
+        },
+        "lights_off_at": {
+          "type": "time",
+          "doc": "la lampe s'éteint"
+        },
+        "leds": {
+          "type": "number|bool",
+          "doc": "true ou heure : voyants de veille allumés (défaut : la nuit)"
+        },
+        "off_at": {
+          "type": "time",
+          "doc": "multiprise : télé, console, multiprise s'éteignent"
+        },
+        "box_off_at": {
+          "type": "time",
+          "doc": "la box s'éteint"
+        },
+        "box_on_at": {
+          "type": "time",
+          "doc": "la box se rallume"
+        },
+        "focus": {
+          "type": "array",
+          "doc": "[{id, at, out}] halo + autres atténués"
+        },
+        "tags": {
+          "type": "array",
+          "doc": "[{id, at, out, text}] ticket de prix au-dessus de l'appareil"
+        },
+        "heat": {
+          "type": "array",
+          "doc": "[{id, at, out}] ondes de chaleur"
+        },
+        "count": {
+          "type": "array",
+          "doc": "[{id, at, n}] pastilles numérotées"
+        },
+        "placard_open_at": {
+          "type": "time",
+          "doc": "porte du placard qui s'ouvre sur le ballon"
+        },
+        "placard_open": {
+          "type": "bool",
+          "doc": "porte déjà ouverte"
+        },
+        "dim_at": {
+          "type": "time",
+          "doc": "tout grisé sauf keep"
+        },
+        "undim_at": {
+          "type": "time",
+          "doc": "fin du gris"
+        },
+        "keep": {
+          "type": "list",
+          "doc": "ids gardés en couleur"
+        },
+        "many_at": {
+          "type": "time",
+          "doc": "des dizaines de petits appareils entrent"
+        },
+        "tv_on": {
+          "type": "bool",
+          "doc": "écran allumé"
+        },
+        "oven_on": {
+          "type": "bool",
+          "doc": "four allumé"
+        },
+        "hob_on": {
+          "type": "bool",
+          "doc": "plaques rouges"
+        },
+        "wash_on": {
+          "type": "bool",
+          "doc": "tambour qui tourne"
+        },
+        "label": {
+          "type": "object",
+          "doc": "{text, at, x, y, size}"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; ids : tele (490, 690), box (610, 752), console (440, 812), lampe (860, 640), chargeur (760, 812), four (1000, 700), plaques (1120, 700), frigo (1225, 685), lave_linge (1375, 790), seche_linge (1375, 668), placard/ballon (1525, 650) ; logement x 300-1620 y 420-890"
+    },
+    "classement": {
+      "verbe": "le classement des appareils, du plus cher (haut, n° 1 sous un drap rouge) au moins cher, barres en euros par an",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "items": {
+          "type": "array",
+          "doc": "[{icon, label, euros, at, out, rank}] haut → bas"
+        },
+        "max": {
+          "type": "number",
+          "doc": "euros de la barre pleine"
+        },
+        "drape": {
+          "type": "object",
+          "doc": "{at, reveal_at, icon, label, euros} première place sous le drap"
+        },
+        "pulse": {
+          "type": "array",
+          "doc": "[{i, at}]"
+        },
+        "title": {
+          "type": "string",
+          "doc": "string"
+        },
+        "title_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "hors": {
+          "type": "object",
+          "doc": "{icon, label, at} ligne « hors classement »"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; lignes x 300-1800, barres x 830-1630"
+    },
+    "balance": {
+      "verbe": "peser : balance à deux plateaux, appareils et pièces qui s'empilent, fléau qui penche",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "left": {
+          "type": "array",
+          "doc": "[{icon, at, s}]"
+        },
+        "right": {
+          "type": "array",
+          "doc": "[{icon, at, s}]"
+        },
+        "tilt": {
+          "type": "array",
+          "doc": "[{at, v}] −1 gauche en bas … +1 droite en bas"
+        },
+        "left_label": {
+          "type": "object",
+          "doc": "{text, at}"
+        },
+        "right_label": {
+          "type": "object",
+          "doc": "{text, at}"
+        },
+        "title": {
+          "type": "string",
+          "doc": "string"
+        },
+        "title_at": {
+          "type": "time",
+          "doc": "time"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; plateaux (440, 680) et (1480, 680), fléau y 420"
+    },
+    "regle": {
+      "verbe": "le carton d'une règle (n° 1 ce qui ne s'arrête jamais, n° 2 la chaleur), retourné ou flou",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "cards": {
+          "type": "array",
+          "doc": "[{n, text ≤ 5 mots, icon, at, flip_at, blur, unblur_at}]"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; 1 carton au centre ou 2 côte à côte (530, 1390)"
+    },
+    "veille": {
+      "verbe": "une télé en coupe : horloge, récepteur, réseau restent éveillés ; la télécommande envoie son signal",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "parts_at": {
+          "type": "times",
+          "doc": "[t1, t2, t3]"
+        },
+        "remote_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "flux_at": {
+          "type": "time",
+          "doc": "énergie qui arrive par la prise"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; télé x 420-1320 y 230-770, parties (620, 480) (870, 520) (1120, 470)"
+    },
+    "frigo": {
+      "verbe": "le frigo en coupe : la chaleur sort par la grille noire à l'arrière ; givre, mur, four, moteur",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "flow_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "grille_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "wall": {
+          "type": "array",
+          "doc": "[{at, v}] 0 loin, 1 collé"
+        },
+        "four_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "givre": {
+          "type": "array",
+          "doc": "[{at, v}] 0-1"
+        },
+        "manteau_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "moteur": {
+          "type": "array",
+          "doc": "[{at, v}] 0-1"
+        },
+        "open_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "hand_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "air_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "plat_at": {
+          "type": "time",
+          "doc": "time"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; frigo x 620-1100 y 140-900, congélateur y 170-370, grille x 1130-1230, mur x 1230-1360"
+    },
+    "machine": {
+      "verbe": "le lave-linge en coupe : tambour, eau, résistance qui grandit avec la température, barres d'énergie",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "spin": {
+          "type": "array",
+          "doc": "[{at, v}] tours/s"
+        },
+        "water_at": {
+          "type": "time",
+          "doc": "eau froide qui entre"
+        },
+        "water": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "temp": {
+          "type": "array",
+          "doc": "[{at, v}] degrés 20-60"
+        },
+        "bars_at": {
+          "type": "time",
+          "doc": "barre tambour"
+        },
+        "bars2_at": {
+          "type": "time",
+          "doc": "barre chaleur"
+        },
+        "essorage_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "vapeur_at": {
+          "type": "time",
+          "doc": "time"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; machine x 420-1020 y 160-920, tambour (720, 590), barres x 1200-1560"
+    },
+    "ballon": {
+      "verbe": "le ballon d'eau chaude en coupe : eau chaude en haut, résistance, fuites par la paroi, housse, tirage",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "chauffe": {
+          "type": "array",
+          "doc": "[{at, v}] 0-1"
+        },
+        "leak_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "housse_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "tirage_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "tirage_out": {
+          "type": "time",
+          "doc": "time"
+        },
+        "rechauffe": {
+          "type": "number",
+          "doc": "s"
+        },
+        "compteur": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "placard": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "night": {
+          "type": "bool",
+          "doc": "bool"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; ballon x 760-1160 y 150-850"
+    },
+    "casserole": {
+      "verbe": "une casserole sur une plaque : vapeur et chaleur qui s'envolent, couvercle, jauge d'énergie, plaque coupée",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "lid_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "lid": {
+          "type": "bool",
+          "doc": "bool"
+        },
+        "off_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "arrows_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "gauge": {
+          "type": "bool",
+          "doc": "false : sans jauge"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; casserole x 560-1040 y 450-720, jauge x 1480-1590"
+    },
+    "hiver": {
+      "verbe": "la maison d'hiver en coupe : la chaleur fuit par les murs selon l'écart avec le dehors ; thermostat, volets, humidité",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "temp": {
+          "type": "array",
+          "doc": "[{at, v}] degrés intérieurs"
+        },
+        "ext": {
+          "type": "number",
+          "doc": "degrés dehors (0)"
+        },
+        "fuite_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "humide_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "courant_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "volets_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "coins_at": {
+          "type": "time",
+          "doc": "time"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; maison x 560-1360 y 120-880, thermostat (1640, 360)"
+    },
+    "ecran": {
+      "verbe": "la surface d'un écran : diagonale doublée, largeur et hauteur doublées, quatre carreaux",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "big_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "diag_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "w_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "h_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "grid_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "fill_at": {
+          "type": "time",
+          "doc": "time"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; grand écran x 540-1380 y 230-710"
+    },
+    "mitigeur": {
+      "verbe": "le robinet mitigeur et le tuyau jusqu'au ballon : manette au milieu ou côté froid, eau chaude tirée pour rien",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "pos": {
+          "type": "array",
+          "doc": "[{at, v}] −1 chaud … +1 froid"
+        },
+        "open_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "close_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "refroidit_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "cold_in_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "verre_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "hand_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "labels": {
+          "type": "bool",
+          "doc": "bool"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; robinet (660, 330-700), ballon (1500, 600), tuyau y 980"
+    },
+    "courbe": {
+      "verbe": "puissance au fil du temps : le pic court du four contre la ligne sans fin de la box ; aires remplies",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "spike_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "line_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "aire_at": {
+          "type": "time",
+          "doc": "time"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; axes x 260-1660, y 200-860"
     }
   },
   "indicators": {

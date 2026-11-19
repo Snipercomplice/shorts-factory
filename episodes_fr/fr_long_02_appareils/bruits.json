@@ -1,0 +1,671 @@
+{
+ "ambiances": [
+  {
+   "son": "ebullition",
+   "a": 282.4297,
+   "b": 291.6497,
+   "db": -33
+  },
+  {
+   "son": "ebullition",
+   "a": 295.5897,
+   "b": 306.5697,
+   "db": -33
+  },
+  {
+   "son": "fond_piece",
+   "a": 0.0,
+   "b": 17.01,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 26.31,
+   "b": 30.43,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 41.89,
+   "b": 49.57,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 54.71,
+   "b": 60.45,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 78.05,
+   "b": 81.7,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 103.59,
+   "b": 108.17,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 169.07,
+   "b": 179.57,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 219.35000000000002,
+   "b": 233.68970000000002,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 315.54970000000003,
+   "b": 331.48999999999995,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 383.95,
+   "b": 394.65,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 500.0897,
+   "b": 513.77,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 720.95,
+   "b": 723.6700000000001,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 727.15,
+   "b": 730.91,
+   "db": -36
+  },
+  {
+   "son": "fond_piece",
+   "a": 822.1700000000001,
+   "b": 827.07,
+   "db": -36
+  },
+  {
+   "son": "frigo",
+   "a": 534.51,
+   "b": 570.09,
+   "db": -30
+  },
+  {
+   "son": "frigo",
+   "a": 573.33,
+   "b": 578.0500000000001,
+   "db": -30
+  },
+  {
+   "son": "frigo",
+   "a": 585.07,
+   "b": 591.1700000000001,
+   "db": -30
+  },
+  {
+   "son": "vent_hiver",
+   "a": 621.6333,
+   "b": 629.4303,
+   "db": -31
+  },
+  {
+   "son": "vent_hiver",
+   "a": 646.3503,
+   "b": 654.1703,
+   "db": -31
+  },
+  {
+   "son": "vent_hiver",
+   "a": 661.9902999999999,
+   "b": 687.4902999999999,
+   "db": -31
+  },
+  {
+   "son": "vent_hiver",
+   "a": 693.7502999999999,
+   "b": 701.2103,
+   "db": -31
+  }
+ ],
+ "bruitages": [
+  {
+   "son": "clic",
+   "at": 1.44,
+   "db": -22,
+   "dur": 1.0,
+   "why": "c1 appart lights_off_at"
+  },
+  {
+   "son": "pieces",
+   "at": 13.88,
+   "db": -27,
+   "dur": 1.0,
+   "why": "c1 appart pièces"
+  },
+  {
+   "son": "pieces",
+   "at": 14.18,
+   "db": -27,
+   "dur": 1.0,
+   "why": "c1 appart pièces"
+  },
+  {
+   "son": "pop",
+   "at": 20.84,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c1 picto maison"
+  },
+  {
+   "son": "pop",
+   "at": 30.68,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c1 picto chargeur"
+  },
+  {
+   "son": "pop",
+   "at": 60.7,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c1 picto batiment"
+  },
+  {
+   "son": "pop",
+   "at": 69.78,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c1 picto eclair"
+  },
+  {
+   "son": "pop",
+   "at": 73.92,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c1 picto radiateur_elec"
+  },
+  {
+   "son": "souffle_transition",
+   "at": 81.8,
+   "db": -22,
+   "dur": 2.0,
+   "why": "chapitre c2"
+  },
+  {
+   "son": "pop",
+   "at": 83.3,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto tele"
+  },
+  {
+   "son": "pop",
+   "at": 89.16,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto tele"
+  },
+  {
+   "son": "pop",
+   "at": 94.7,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto expresso"
+  },
+  {
+   "son": "pop",
+   "at": 99.6,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto horloge"
+  },
+  {
+   "son": "pop",
+   "at": 108.42,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto decodeur"
+  },
+  {
+   "son": "pop",
+   "at": 122.52000000000001,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto facture"
+  },
+  {
+   "son": "pop",
+   "at": 141.36,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto console"
+  },
+  {
+   "son": "pop",
+   "at": 156.16,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto ruban_led"
+  },
+  {
+   "son": "pop",
+   "at": 161.4,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto ruban_led"
+  },
+  {
+   "son": "pop",
+   "at": 167.46,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto multiprise"
+  },
+  {
+   "son": "clic",
+   "at": 172.46,
+   "db": -20,
+   "dur": 1.0,
+   "why": "c2 appart off_at"
+  },
+  {
+   "son": "pieces",
+   "at": 185.62,
+   "db": -27,
+   "dur": 1.0,
+   "why": "c2 balance pièces"
+  },
+  {
+   "son": "pop",
+   "at": 190.46,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto box"
+  },
+  {
+   "son": "pop",
+   "at": 195.06,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto calendrier"
+  },
+  {
+   "son": "pop",
+   "at": 206.96,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto box"
+  },
+  {
+   "son": "pop",
+   "at": 214.18,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c2 picto exclamation"
+  },
+  {
+   "son": "souffle_transition",
+   "at": 225.4667,
+   "db": -22,
+   "dur": 2.0,
+   "why": "chapitre c3"
+  },
+  {
+   "son": "pieces",
+   "at": 240.4197,
+   "db": -27,
+   "dur": 1.0,
+   "why": "c3 balance pièces"
+  },
+  {
+   "son": "pop",
+   "at": 269.5097,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c3 picto four"
+  },
+  {
+   "son": "pop",
+   "at": 274.3197,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c3 picto check"
+  },
+  {
+   "son": "pop",
+   "at": 278.6397,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c3 picto calendrier"
+  },
+  {
+   "son": "souffle_transition",
+   "at": 286.9597,
+   "db": -23,
+   "dur": 2.0,
+   "why": "c3 casserole lid_at"
+  },
+  {
+   "son": "pop",
+   "at": 291.8997,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c3 picto casserole"
+  },
+  {
+   "son": "clic",
+   "at": 303.5797,
+   "db": -22,
+   "dur": 1.0,
+   "why": "c3 casserole off_at"
+  },
+  {
+   "son": "pop",
+   "at": 308.3597,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c3 picto plaques"
+  },
+  {
+   "son": "souffle_transition",
+   "at": 320.5,
+   "db": -22,
+   "dur": 2.0,
+   "why": "chapitre c4"
+  },
+  {
+   "son": "pieces",
+   "at": 341.82,
+   "db": -27,
+   "dur": 1.0,
+   "why": "c4 balance pièces"
+  },
+  {
+   "son": "pop",
+   "at": 350.59999999999997,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c4 picto tele"
+  },
+  {
+   "son": "pop",
+   "at": 379.24,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c4 picto tele"
+  },
+  {
+   "son": "clic",
+   "at": 392.59999999999997,
+   "db": -20,
+   "dur": 1.0,
+   "why": "c4 appart off_at"
+  },
+  {
+   "son": "pop",
+   "at": 394.9,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c4 picto magasin"
+  },
+  {
+   "son": "souffle_transition",
+   "at": 405.2667,
+   "db": -22,
+   "dur": 2.0,
+   "why": "chapitre c5"
+  },
+  {
+   "son": "pop",
+   "at": 423.0597,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c5 picto lave_linge"
+  },
+  {
+   "son": "pop",
+   "at": 442.5397,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c5 picto lave_vaisselle"
+  },
+  {
+   "son": "pop",
+   "at": 447.0397,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c5 picto lave_vaisselle"
+  },
+  {
+   "son": "pop",
+   "at": 451.7797,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c5 picto mitigeur"
+  },
+  {
+   "son": "pop",
+   "at": 456.5197,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c5 picto seche_linge"
+  },
+  {
+   "son": "pop",
+   "at": 477.2197,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c5 picto seche_linge"
+  },
+  {
+   "son": "pop",
+   "at": 486.3397,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c5 picto lave_linge"
+  },
+  {
+   "son": "pop",
+   "at": 493.49969999999996,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c5 picto document"
+  },
+  {
+   "son": "souffle_transition",
+   "at": 507.70000000000005,
+   "db": -22,
+   "dur": 2.0,
+   "why": "chapitre c6"
+  },
+  {
+   "son": "pieces",
+   "at": 520.48,
+   "db": -27,
+   "dur": 1.0,
+   "why": "c6 balance pièces"
+  },
+  {
+   "son": "pop",
+   "at": 531.0400000000001,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c6 picto lune_soleil"
+  },
+  {
+   "son": "placard",
+   "at": 534.76,
+   "db": -26,
+   "dur": 1.5,
+   "why": "c6 frigo open_at"
+  },
+  {
+   "son": "placard",
+   "at": 573.58,
+   "db": -26,
+   "dur": 1.5,
+   "why": "c6 frigo open_at"
+  },
+  {
+   "son": "pop",
+   "at": 593.14,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c6 picto frigo"
+  },
+  {
+   "son": "pop",
+   "at": 599.64,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c6 picto frigo"
+  },
+  {
+   "son": "pop",
+   "at": 603.9200000000001,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c6 picto question"
+  },
+  {
+   "son": "pop",
+   "at": 608.74,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c6 picto piscine"
+  },
+  {
+   "son": "souffle_transition",
+   "at": 621.7333,
+   "db": -22,
+   "dur": 2.0,
+   "why": "chapitre c7"
+  },
+  {
+   "son": "pop",
+   "at": 629.6803,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c7 picto radiateur_elec"
+  },
+  {
+   "son": "pop",
+   "at": 633.8003,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c7 picto question"
+  },
+  {
+   "son": "pop",
+   "at": 689.9003,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c7 picto thermostat"
+  },
+  {
+   "son": "pop",
+   "at": 701.4603,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c7 picto radiateur"
+  },
+  {
+   "son": "pop",
+   "at": 708.8602999999999,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c7 picto document"
+  },
+  {
+   "son": "souffle_transition",
+   "at": 716.2,
+   "db": -22,
+   "dur": 2.0,
+   "why": "chapitre c8"
+  },
+  {
+   "son": "pop",
+   "at": 723.9200000000001,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c8 picto porte"
+  },
+  {
+   "son": "placard",
+   "at": 727.7,
+   "db": -22,
+   "dur": 2.0,
+   "why": "c8 appart placard_open_at"
+  },
+  {
+   "son": "souffle_transition",
+   "at": 731.46,
+   "db": -22,
+   "dur": 2.0,
+   "why": "c8 classement reveal_at"
+  },
+  {
+   "son": "pieces",
+   "at": 735.58,
+   "db": -27,
+   "dur": 1.0,
+   "why": "c8 balance pièces"
+  },
+  {
+   "son": "pop",
+   "at": 755.96,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c8 picto douche"
+  },
+  {
+   "son": "pop",
+   "at": 775.2,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c8 picto mousseur"
+  },
+  {
+   "son": "pop",
+   "at": 782.4,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c8 picto douche"
+  },
+  {
+   "son": "pop",
+   "at": 788.4,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c8 picto ballon"
+  },
+  {
+   "son": "eau",
+   "at": 808.0,
+   "db": -26,
+   "dur": 4.0,
+   "why": "c8 mitigeur open_at"
+  },
+  {
+   "son": "pop",
+   "at": 827.32,
+   "db": -27,
+   "dur": 0.6,
+   "why": "c8 picto commentaire"
+  }
+ ],
+ "absents": [],
+ "sortie": "/home/user/shorts-factory/build/fr_long_02_appareils_long/bruits.wav"
+}

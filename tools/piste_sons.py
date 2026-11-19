@@ -40,6 +40,11 @@ AMB = {
     "flamme": [("feu", -33)],
     "inversion": [("vent_hiver", -31)],
     "gaz": [("chaudiere", -36)],
+    # ép. 2 « appareils de la maison » (17/11)
+    "appart": [("fond_piece", -36)],
+    "frigo": [("frigo", -30)],
+    "hiver": [("vent_hiver", -31)],
+    "casserole": [("ebullition", -33)],
 }
 # paramètre daté → [(son, db, décalage s, durée max s)]
 ONE = {
@@ -56,6 +61,18 @@ ONE = {
     "lid_at": [("souffle_transition", -23, 0.0, 2.0)],
     "co_at": [("coeur_moyen", -26, 0.0, 4.0)],
     "power_cut_at": [("horloge", -30, 0.0, 3.0)],
+    # ép. 2 (17/11)
+    "lights_off_at": [("clic", -22, 0.0, 1.0)],
+    "off_at": [("clic", -20, 0.0, 1.0)],
+    "box_off_at": [("clic", -22, 0.0, 1.0)],
+    "placard_open_at": [("placard", -22, 0.0, 2.0)],
+    "reveal_at": [("souffle_transition", -22, 0.0, 2.0)],
+}
+# (scène, paramètre) → même forme que ONE, prioritaire : un même nom de clé n'a pas le même son partout
+ONE_SCENE = {
+    ("frigo", "open_at"): [("placard", -26, 0.0, 1.5)],
+    ("mitigeur", "open_at"): [("eau", -26, 0.0, 4.0)],
+    ("casserole", "off_at"): [("clic", -22, 0.0, 1.0)],
 }
 POP_DB, POP_GAP = -27, 4.0
 
@@ -78,8 +95,11 @@ def cues(ep_dir):
                 amb.append({"son": son, "a": s, "b": e, "db": db})
             if "from_at" in p:   # suite d'un plan coupé : ses actions sont déjà posées
                 continue
-            for key, lst in ONE.items():
+            for key, lst in list(ONE.items()) + [(k2, v) for (sc, k2), v in ONE_SCENE.items() if sc == p["scene"] and k2 not in ONE]:
+                lst = ONE_SCENE.get((p["scene"], key), lst)
                 t = p.get(key)
+                if key == "reveal_at":
+                    t = (p.get("drape") or {}).get("reveal_at")
                 if isinstance(t, (int, float)) and t > 0 and p["at"] - 0.5 <= t < (e - a0):
                     for son, db, off, dur in lst:
                         one.append({"son": son, "at": a0 + t + off, "db": db, "dur": dur, "why": f"{c['id']} {p['scene']} {key}"})
@@ -89,6 +109,9 @@ def cues(ep_dir):
                     one.append({"son": "pop", "at": a0 + t, "db": POP_DB, "dur": 0.6, "why": f"{c['id']} picto {it.get('icon')}"})
                     last_pop = t
                     break
+            coins = [tg.get("at") for tg in p.get("tags", [])] + [it.get("at") for it in p.get("right", []) if it.get("icon") == "pieces"][:1]
+            for t in [x for x in coins if isinstance(x, (int, float)) and x >= p["at"]][:2]:
+                one.append({"son": "pieces", "at": a0 + t, "db": -27, "dur": 1.0, "why": f"{c['id']} {p['scene']} pièces"})
             if p["scene"] == "urgence" and i and pl[i - 1]["scene"] != "urgence":
                 one.append({"son": "sirene", "at": s + 0.3, "db": -33, "dur": 5.0, "why": f"{c['id']} urgence"})
     # ambiances : fusionner les plans contigus d'un même son

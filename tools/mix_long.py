@@ -13,7 +13,7 @@ Ce que fait le mixage :
   avec des rampes de 0,4 s, puis redescend avant le premier mot (6.3) ;
 - bruitages éventuels (`--sfx`, déjà calés sur la vidéo) à −9 dB sous la crête de la voix ;
 - ambiances et bruitages déjà dosés par `tools/piste_sons.py` (`--bruits`, référence voix à −16 LUFS) : ajoutés tels quels ;
-- gain final pour −14 LUFS intégrés, puis limiteur à −1,5 dBFS (alimiter, ffmpeg) : crête vraie ≤ −1 dBTP (6.2) ;
+- gain final pour −14 LUFS intégrés, puis limiteur à −2,5 dBFS (alimiter, ffmpeg ; −1,5 laissait passer −0,8 dBTP de crête vraie, ép. 2 FR 17/11) : crête vraie ≤ −1 dBTP (6.2) ;
   mesure finale ebur128 ; ALERTE si hors −14 ± 0,5 LUFS ou crête > −1 dBTP.
 Écrit `mix.wav` (48 kHz stéréo, dans build/<id>_long/) et `mix_rapport.json` dans l'épisode : niveaux mesurés, rapport
 musique/voix sur 3 fenêtres de 10 s par chapitre (écart ≤ 2 dB à la consigne), montées présentes."""
@@ -159,7 +159,7 @@ def main(argv):
     with tempfile.TemporaryDirectory() as td:
         sf.write(f"{td}/a.wav", np.stack([mix, mix], 1).astype(np.float32), SR, subtype="FLOAT")
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{td}/a.wav", "-af",
-                        "alimiter=limit=0.84:attack=5:release=60:level=disabled", "-c:a", "pcm_s24le", out], check=True)
+                        "alimiter=limit=0.75:attack=5:release=60:level=disabled", "-c:a", "pcm_s24le", out], check=True)
     lu, tp = ebur128(out)
     # ---- rapport musique / voix (6.3) : 3 fenêtres de 10 s par chapitre, pendant la parole
     rap = []
