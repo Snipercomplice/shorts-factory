@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Ceinture (en_ep80_childbelt) validée par h (« Top! La c'est bien ») : programmée 20/11 13:40Z (14:40 Bruxelles), exports sur tmp/export-en_ep80_childbelt.
 - 19/11 · Ceinture en mode siège enfant (en_ep80_childbelt, Reel 3 du gabarit second frein) produite par le moteur réalisateur : 28,6 s, attend h (film, pronostic, feu vert). Marques de fusion retirées de cet historique.
 - 19/11 : roues droites (Reel 2 du gabarit) : pronostic de h 3-10 k inscrit ; sortie maintenue à 15:15Z (16:15 Bruxelles).
 - 19/11 · Lave-glace (en_ep79_washerwater) publié : FB 09:53Z, IG 09:56Z ; nom court et durée ajoutés (vue_reels).
