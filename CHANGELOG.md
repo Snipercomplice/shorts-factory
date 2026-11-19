@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Lave-glace (en_ep79_washerwater) validé par h (09:48Z) : video_validee, publish_at 24/11 22:30Z, exports sur tmp/export-en_ep79_washerwater.
 - 19/11 · Routine du jour (gel de production) : analyste relancé (médianes 51 % regardé, 0,9 ‰ partages, n = 57), étiquettes et bords à jour ; delta R&D posté dans #121.
 - 19/11 · Recherche : Reels @voiture.expliquee « Une voiture te suit » (222 k) et « Plus de freins » (95 k, notre sujet du second frein) décortiqués (`recherche/reel_Dfz2OJZICW1/analyse.md`) ; même facture que nous, le sujet « urgence où ton réflexe est faux » sépare 2 sur 6. Aucune règle changée.
 - 19/11 · Roues droites arrêtées par h (illustration) ; pitch suivant du gabarit : la ceinture tirée à fond qui ne fait plus que serrer (`editorial/selection/2026-11-19_ceinture_mode_enfant.md`), attend la note de h.

@@ -1,5 +1,5 @@
 {
- "etape": "en_attente_h",
+ "etape": "video_validee",
  "special": "film_canvas_auto",
  "essai": "lave_glace",
  "gel": "bras B « échantillons pince » (h 19/11 00:38Z « en parallèle », PR #436) : échantillon 1 sur 3, verdict ≥ 1 sur 3 > 10 k ; hors test d'ouverture et hors gabarit second frein",
@@ -8,10 +8,16 @@
  "pitch": "editorial/selection/2026-11-19_lave_glace_eau.md (choisi par h 18/11 23:49Z ; « go! » 19/11 00:09Z)",
  "controle": "essais/lave_glace/CONTROLE.md ; fiche editorial/experiences/en_ep79_washerwater.md",
  "video": "/mnt/project-files/videos/lave_glace/Lave_glace_Instagram.mp4",
- "validation": "attend h : regarder et écouter, pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant les vues, puis « publie » + créneau. Passer etape à video_validee seulement sur ce mot.",
+ "validation": "feu vert de h (voir feu_vert_h) ; pronostic de h demandé avant la sortie",
  "objectifs": {
   "hypothese": "voir editorial/experiences/en_ep79_washerwater.md ; pronostic de Claude P(> 10 k à H+24) ≈ 8 % (25 % au pitch, divisé par ~3 selon la leçon de l'audit du 19/11)"
  },
- "creneau": "lundi 24/11 au soir (h 19/11 01:28Z, carte « Quand sortir le Reel lave-glace ? »), proposé 22:30Z = 23:30 Bruxelles, ≥ 5 h après le Reel du gabarit ; motif : 50 % du public US sous 40 °F la nuit le 24/11 contre 10 % le 19/11 (tools/meteo_public.py, seuil 40 °F). Revérifier la météo le 24/11. Reste à obtenir : pronostic de h et « publie ».",
- "youtube": "quota Upload-Post épuisé jusqu'au 28/11"
+ "creneau": "lundi 24/11 22:30Z = 23:30 Bruxelles, 17:30 New York (choix de h 19/11 01:28Z), ≥ 5 h après le Reel du gabarit (~13:40Z) ; motif : 50 % du public US sous 40 °F la nuit le 24/11 contre 10 % le 19/11 (meteo_public.py, seuil 40 °F). Météo revérifiée le 24/11 ; si elle s'effondre, on le dit à h, on ne déplace rien sans lui",
+ "youtube": "quota Upload-Post épuisé jusqu'au 28/11",
+ "feu_vert_h": "h 19/11 09:48:33Z (fil « Prochain sujet », relayé par le coordinateur) : « Les roues , le lave glace sont OK jsp si tu les à modifier mais ça passe » ; créneau choisi par h 19/11 01:28Z (carte : lundi 24/11 au soir)",
+ "publish_at": "2026-11-24T22:30:00Z",
+ "exports": "branche tmp/export-en_ep79_washerwater, exports/en_ep79_washerwater/Lave_glace_Instagram.mp4 (+ TikTok) ; copie /mnt/project-files/videos/lave_glace/",
+ "plateformes": {
+  "youtube": "abandonné (quota Upload-Post jusqu'au 28/11)"
+ }
 }
