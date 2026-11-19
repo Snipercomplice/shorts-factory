@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Reel P à H+2,5 : balayage 3 s 27,3 % (médiane ≈ 29 %, ep32 40 %) : diagnostic d'ouverture non confirmé, noté dans essais/park/ouverture/DIAGNOSTIC.md.
 - 19/11 : ceinture v3 publiée IG 19:28Z ; nom court et durée ajoutés (vue_reels).
 - 19/11 : ceinture en_ep85 avancée à 19:38Z sur demande de h (« publie mtn »).
 - 19/11 · Test « forme volant v2 » ARCHIVÉ, EN PAUSE (h 18:15Z « focus sur les nouveaux ») : règles F1-F10 (`editorial/forme_volant_v2.md`, pas en vigueur), rétro v2 (en_ep81_mirrortab2, film contrôlé) et neige v2 (en_ep82_snowtrac, script + images clés) gardés pour trace, statut en_pause, jamais publiés.
