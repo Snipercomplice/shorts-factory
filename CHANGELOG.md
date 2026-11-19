@@ -1,4 +1,5 @@
 # Historique
+- 19/11 : ceinture en_ep85 avancée à 19:38Z sur demande de h (« publie mtn »).
 - 19/11 · Test « forme volant v2 » ARCHIVÉ, EN PAUSE (h 18:15Z « focus sur les nouveaux ») : règles F1-F10 (`editorial/forme_volant_v2.md`, pas en vigueur), rétro v2 (en_ep81_mirrortab2, film contrôlé) et neige v2 (en_ep82_snowtrac, script + images clés) gardés pour trace, statut en_pause, jamais publiés.
 - 19/11 · Recherche : Reel @danishmoosaa « The story loop » décortiqué (`recherche/reel_DfK4mPfNNPC/analyse.md`) : même DA que nous, ne perce pas (24,9 k, 38 k abonnés) ; 7 points nouveaux (image avant le mot, retournement visible, coût borné, exemple-gagnant, couleur par couche, voix à 18 % de silence, Reel d'essai + légende de recherche). Aucune règle changée.
 - 19/11 · Bras B « échantillons pince » arrêté (h 18:15Z, focus sur les nouveaux) ; lave-glace déjà publié le matin, échantillons 2-3 non produits.
