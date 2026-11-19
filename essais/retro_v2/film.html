@@ -1,0 +1,406 @@
+<!doctype html>
+<!-- Reel « rétroviseur jour/nuit v2 » (en_ep81_mirrortab2), forme « volant v2 » (editorial/forme_volant_v2.md, F1-F10).
+     Test sur anciens sujets < 3 k (h 19/11, carte « Rétro, neige, galette ») ; refonte de en_ep37_mirrortab (2 143 à H+24).
+     Un seul objet : le rétroviseur intérieur. Jauge : l'éblouissement + « la voiture de derrière » (vue / perdue).
+     Nuit, gant de mécanicien, la lumière vient de l'objet. Ni raton ni papa, aucun visage.
+       A   0 → dive      gros plan rétro la nuit ; à 0,06 s les phares de derrière l'allument en blanc (éclat + souffle) ;
+                         « on their side » : le rétro renvoie deux faisceaux droit sur nous
+       B   dive          sans coupe : la caméra plonge dans la tranche du miroir, on est dans la coupe de côté
+       C   coupe         le verre en coin, le dos argenté ; le gros faisceau (argent) dans l'œil, le mince (verre) ailleurs ;
+                         on pousse le rétro : les faisceaux partent, la voiture de derrière disparaît (CAR BEHIND ✗) ; retour
+       D   écran partagé haut : le gant tire la languette ; bas : le coin bascule, le gros faisceau part au plafond, le mince
+                         arrive dans l'œil ; l'éblouissement tombe
+       E   sortie        la caméra ressort : le rétro est sombre, deux petits phares calmes ; le voile se lève, la route
+                         apparaît devant (pic) ; carton « FLIP THE TAB »
+     Faits : FMVSS 111 S4, S11 (nuit ≥ 4 %) ; brevet US 4 679 906 (face avant ≈ 4 %, dos ≈ 90 %) ; manuel Kia Sportage 2026
+     (levier tiré vers soi la nuit ; ne pas régler le rétroviseur en roulant). Angles des faisceaux exagérés (schéma).
+     Temps : window.VOIX (reperes de la voix montée) ; sans voix, repères provisoires estimés (4,5 syllabes/s).
+     Rendu : node tools/rendu_html.mjs essais/retro_v2/film.html sortie.mp4 --fps 30 --timeline essais/retro_v2/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js" onerror="void 0"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const RED = '#E8343A', LINE = 'rgba(220,230,242,0.85)', WARM = '255,214,160', HOT = '255,252,240';
+// ------------------------------------------------------------------ repères de voix (provisoires tant que reperes.js n'existe pas)
+const R = Object.assign({
+  head: 0.1, mirror: 1.45, white: 2.1, side: 3.15, hookEnd: 3.95,
+  wedgeA: 4.3, wedge: 5.25, silverBack: 6.4, wedgeEnd: 7.1,
+  silverA: 7.4, throws: 7.95, atYou: 9.2, glassA: 9.85, barely: 10.55, silverEnd: 11.45,
+  shoveA: 11.75, mirrorAway: 12.2, carBehind: 13.1, vanishes: 13.9, shoveEnd: 14.85,
+  gesteA: 15.35, flip: 16.45, tab: 17.15, gesteEnd: 18.0,
+  tilts: 18.4, gone: 19.25, still: 20.1, fin: 21.0 }, window.VOIX || {});
+const SEGS = window.SEGS || [
+  [0.1, 1.25, ["*Headlights* behind you."]], [1.45, 2.75, ["Your mirror", 2.0, "turns *white.*"]], [3.0, 3.95, ["It's on *their side.*"]],
+  [4.3, 7.1, ["That mirror is", 5.05, "a *wedge* of glass", 6.1, "with a silver back."]],
+  [7.4, 9.6, ["The silver throws", 8.55, "*almost all* that light", 9.2, "at you."]], [9.85, 11.45, ["The glass,", 10.55, "*barely any.*"]],
+  [11.75, 13.0, ["Shove the", 12.2, "mirror away,"]], [13.0, 14.85, ["and the car behind you", 13.9, "*vanishes* too."]],
+  [15.35, 16.2, ["Leave it there."]], [16.3, 18.0, ["Just *flip*", 16.95, "the little tab underneath."]],
+  [18.4, 19.0, ["Glass tilts."]], [19.25, 19.85, ["*Glare's gone.*"]], [20.1, 21.0, ["Car's *still there.*"]]];
+const SUBS = []; for (const [a, b, parts] of SEGS) { const cuts = [a, ...parts.filter(p => typeof p === 'number'), b], txts = parts.filter(p => typeof p === 'string');
+  txts.forEach((p, i) => SUBS.push([cuts[i], cuts[i + 1] + (i === txts.length - 1 ? 0.12 : -0.02), p])); }
+
+// ------------------------------------------------------------------ temps des plans et des événements
+const T = {};
+T.on = 0.06;                                              // les phares de derrière frappent le rétro
+T.teaser = R.side - 0.1;                                  // le rétro renvoie deux faisceaux sur nous
+T.dive = [R.hookEnd - 0.05, R.wedgeA + 0.55];             // plongée dans la tranche, sans coupe
+T.silver = R.throws - 0.05; T.thin = R.barely - 0.2;      // gros faisceau dans l'œil ; le mince apparaît
+T.shove = [R.mirrorAway - 0.1, R.mirrorAway + 0.35];      // on pousse le rétro (choc)
+T.lost = R.vanishes - 0.1; T.back = [R.gesteA - 0.25, R.gesteA + 0.25];   // la voiture disparaît ; le rétro revient
+T.split = R.gesteA - 0.1;
+T.flip = R.flip + 0.05;                                   // le gant tire la languette (clic)
+T.E = R.tilts - 0.25; T.exit = [R.tilts + 0.1, R.gone - 0.05];
+T.pic = R.gone;                                           // le voile se lève, la route apparaît
+T.carton = R.still + 0.55; T.end = R.fin + 1.25;
+window.DUR = T.end; window.SHOTS = [0, T.dive[0], T.split, T.E, T.end]; window.COUPES = [T.split, T.E];
+
+// angles du miroir (radians) : W = coin du verre (exagéré), S = poussé à la main
+const W = 0.27, SH = 0.30;
+function tilt(t) {   // + : position nuit (languette tirée) ; − : poussé
+  const shove = -SH * sm(T.shove[0], T.shove[1], t) * (1 - sm(T.back[0], T.back[1], t));
+  const fl = t > T.flip ? W * (1 - Math.exp(-(t - T.flip) * 22) * Math.cos((t - T.flip) * 30)) : 0;
+  return shove + fl;
+}
+const night = t => sm(T.flip, T.flip + 0.12, t);
+const lostK = t => ss(T.shove[1] - 0.1, T.lost + 0.1, t) * (1 - ss(T.back[0], T.back[1], t));
+function glare(t) {
+  if (t < T.on) return 0;
+  const g0 = ss(T.on, T.on + 0.08, t);
+  const a = tilt(t); const k = Math.exp(-Math.pow(a / 0.07, 2));   // le gros faisceau touche l'œil quand le miroir est droit
+  return g0 * (0.06 + 0.94 * k);
+}
+const bursts = (t, list, dur = 0.3) => list.reduce((m, a) => Math.max(m, Math.sin(Math.PI * cl((t - a) / dur))), 0);
+
+// ------------------------------------------------------------------ aides
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.045) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { const x = rnd(seed * 7 + i) * 1080, y = rnd(seed * 13 + i * 3.1) * 1920; g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function tag(s, ax, ay, lx, ly, a, col = LINE, size = 34) {
+  if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2.5;
+  g.beginPath(); g.arc(ax, ay, 7, 0, TAU); g.stroke(); g.beginPath(); g.arc(ax, ay, 2.5, 0, TAU); g.fill();
+  const k = sm(0, 1, a); const ex = lerp(ax, lx, k), ey = lerp(ay, ly, k); g.beginPath(); g.moveTo(ax, ay); g.lineTo(ex, ey); g.stroke();
+  g.font = `600 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; const w = g.measureText(s).width; const left = lx < ax;
+  g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex + (left ? -1 : 1) * (w + 24) * k, ey); g.stroke();
+  g.letterSpacing = '4px'; g.textAlign = left ? 'right' : 'left'; g.fillText(s, ex + (left ? -12 : 12), ey - size * 0.75); g.restore(); }
+function smallCaps(s, x, y, size, col, a, align = 'center') { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `600 ${size}px Inter, Arial, sans-serif`; g.letterSpacing = '5px'; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
+const rot = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
+const nrm = v => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+const refl = (d, n) => { const k = 2 * (d[0] * n[0] + d[1] * n[1]); return [d[0] - k * n[0], d[1] - k * n[1]]; };
+
+// ------------------------------------------------------------------ gant de mécanicien (poing vu de dos), avant-bras venant de `from`
+const GL = '#15171C', GL2 = '#282C33', GRIP = '#3B4048';
+function fist(x, y, ang, s, from) {
+  const wx = x - Math.cos(ang) * 120 * s, wy = y - Math.sin(ang) * 120 * s;
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = '#0B0D11'; g.lineWidth = 150 * s; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wx, wy); g.stroke();
+  g.strokeStyle = '#1A1D23'; g.lineWidth = 128 * s; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wx, wy); g.stroke();
+  g.restore();
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
+  g.fillStyle = '#2B2F36'; g.beginPath(); g.roundRect(-150, -66, 46, 132, 12); g.fill();
+  g.fillStyle = lin(-100, -60, 60, 60, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-108, -60); g.bezierCurveTo(-40, -76, 30, -72, 56, -58); g.bezierCurveTo(78, -30, 80, 30, 58, 60); g.bezierCurveTo(20, 74, -50, 74, -108, 60); g.closePath(); g.fill();
+  g.strokeStyle = `rgba(${WARM},0.16)`; g.lineWidth = 3; g.beginPath(); g.moveTo(-90, -46); g.bezierCurveTo(-30, -60, 30, -56, 54, -40); g.stroke();
+  for (let i = 0; i < 4; i++) { const yy = -48 + i * 32;
+    g.fillStyle = lin(40, yy, 100, yy, [[0, GL2], [1, GL]]); g.beginPath(); g.roundRect(34, yy - 15, 62 - i * 3, 30, 15); g.fill();
+    g.fillStyle = GRIP; g.beginPath(); g.roundRect(30, yy - 11, 22, 22, 7); g.fill(); }
+  // index tendu (crochet sous la languette)
+  g.fillStyle = lin(60, -70, 160, -70, [[0, GL2], [1, GL]]); g.beginPath(); g.roundRect(50, -66, 118, 30, 15); g.fill();
+  g.fillStyle = GRIP; g.beginPath(); g.ellipse(156, -51, 12, 11, 0, 0, TAU); g.fill();
+  g.restore();
+}
+
+// ------------------------------------------------------------------ l'habitacle de nuit, vu du siège : pare-brise, route, rétro
+const MC = [540, 640], MW = 640, MH = 210;           // centre et taille du rétro (monde)
+function road(t, o) {
+  const veil = o.veil || 0, lit = o.lit ?? 1;
+  // ciel et horizon (silhouettes d'arbres)
+  g.fillStyle = lin(0, 0, 0, 900, [[0, '#04060B'], [1, '#0D1424']]); g.fillRect(-400, -200, 1880, 1200);
+  g.fillStyle = '#05070C'; g.beginPath(); g.moveTo(-400, 905);
+  for (let x = -400; x <= 1480; x += 40) g.lineTo(x, 880 - 26 * rnd(x * 0.37) - (Math.abs(x - 540) < 120 ? 0 : 18 * rnd(x)));
+  g.lineTo(1480, 1000); g.lineTo(-400, 1000); g.fill();
+  // la route devant, éclairée par nos phares (chaud) ; les traits défilent
+  g.fillStyle = '#07090D'; g.fillRect(-400, 900, 1880, 700);
+  g.fillStyle = lin(0, 900, 0, 1500, [[0, `rgba(${WARM},${0.04 * lit})`], [1, `rgba(${WARM},${0.30 * lit})`]]);
+  g.beginPath(); g.moveTo(500, 905); g.lineTo(580, 905); g.lineTo(1500, 1600); g.lineTo(-420, 1600); g.closePath(); g.fill();
+  g.strokeStyle = `rgba(240,236,220,${0.55 * lit})`; g.lineWidth = 6; g.beginPath(); g.moveTo(520, 905); g.lineTo(-300, 1600); g.moveTo(560, 905); g.lineTo(1380, 1600); g.stroke();
+  const sp = (t * 1.6) % 1;
+  for (let i = 0; i < 7; i++) { const u = (i + sp) / 7, y0 = 905 + 700 * u * u, y1 = 905 + 700 * Math.pow(u + 0.06, 2); if (y0 > 1600) continue;
+    g.fillStyle = `rgba(255,200,90,${(0.25 + 0.6 * u) * lit})`; const w0 = 2 + 26 * u, w1 = 2 + 26 * (u + 0.06);
+    g.beginPath(); g.moveTo(540 - w0 / 2, y0); g.lineTo(540 + w0 / 2, y0); g.lineTo(540 + w1 / 2, Math.min(1600, y1)); g.lineTo(540 - w1 / 2, Math.min(1600, y1)); g.fill(); }
+  // panneau réfléchissant au loin (accroche la lumière quand le voile se lève)
+  g.fillStyle = `rgba(255,214,120,${0.75 * lit})`; g.beginPath(); g.roundRect(880, 860, 34, 24, 4); g.fill();
+  g.fillStyle = '#0B0E13'; g.fillRect(894, 884, 6, 30);
+  // le voile de l'éblouissement : l'œil ne voit plus la route
+  if (veil > 0.01) { g.fillStyle = `rgba(214,222,236,${0.55 * veil})`; g.fillRect(-400, -200, 1880, 1900); }
+}
+function mirrorView(t, o, x, y, w, h) {   // ce que montre le verre (coordonnées du verre)
+  const gl = o.glare || 0, nt = o.night || 0, sv = o.shove || 0;
+  g.save(); g.beginPath(); g.roundRect(x, y, w, h, 46); g.clip();
+  // lunette arrière, appuie-têtes, route derrière
+  const dim = 1 - 0.7 * nt;
+  g.fillStyle = `rgb(${10 * dim},${12 * dim},${18 * dim})`; g.fillRect(x, y, w, h);
+  g.fillStyle = `rgba(30,44,70,${0.9 * dim})`; g.beginPath(); g.roundRect(x + 60, y + 22, w - 120, h - 70, 30); g.fill();
+  g.fillStyle = '#05070A'; for (const hx of [x + 150, x + w - 150]) { g.beginPath(); g.roundRect(hx - 62, y + h - 78, 124, 96, 26); g.fill(); }
+  // la voiture de derrière : deux phares (éblouissants en jour, petits et calmes en nuit)
+  const cx = x + w / 2, cy = y + h * 0.5;
+  const car = 1 - sv;
+  g.fillStyle = `rgba(20,24,32,${0.9 * car})`; g.beginPath(); g.roundRect(cx - 120, cy - 34, 240, 60, 18); g.fill();
+  for (const sd of [-1, 1]) { const lx = cx + sd * 78;
+    glow(lx, cy, lerp(26, 18, nt) + 30 * gl, `rgba(${HOT},${car * lerp(1, 0.75, nt)})`, car * (0.35 + 0.65 * Math.max(gl, 0.25)));
+    g.fillStyle = `rgba(${HOT},${car * lerp(1, 0.55, nt)})`; g.beginPath(); g.ellipse(lx, cy, lerp(16, 9, nt), lerp(10, 6, nt), 0, 0, TAU); g.fill(); }
+  // éblouissement : le verre blanchit, deux cœurs brûlés
+  if (gl > 0.01) {
+    g.fillStyle = `rgba(${HOT},${0.62 * gl * car})`; g.fillRect(x, y, w, h);
+    for (const sd of [-1, 1]) glow(cx + sd * 78, cy, 260, `rgba(${HOT},1)`, gl * car);
+  }
+  // poussé : on voit le pavillon (tissu sombre), plus la route
+  if (sv > 0.01) { g.fillStyle = `rgba(26,28,33,${sv})`; g.fillRect(x, y, w, h);
+    g.strokeStyle = `rgba(60,64,72,${0.5 * sv})`; g.lineWidth = 2; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(x, y + 20 + i * 22); g.lineTo(x + w, y + 10 + i * 22); g.stroke(); } }
+  // reflet du verre
+  g.fillStyle = lin(x, y, x + w, y + h, [[0, 'rgba(255,255,255,0.06)'], [0.45, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,0.03)']]); g.fillRect(x, y, w, h);
+  g.restore();
+}
+function mirror(t, o) {      // le rétro dans le monde (centre MC), avec sa tige et sa languette
+  const [cx, cy] = MC, sv = o.shove || 0, tb = o.tab || 0;
+  // tige depuis le pavillon
+  g.fillStyle = '#101317'; g.beginPath(); g.roundRect(cx - 26, 0, 52, cy - MH / 2 + 30, 10); g.fill();
+  g.save(); g.translate(cx, cy); g.rotate(-0.10 * sv); g.translate(-cx, -cy);
+  shadow(30, 'rgba(0,0,0,0.7)', 0, 14);
+  rr(cx - MW / 2, cy - MH / 2, MW, MH, 62, lin(0, cy - MH / 2, 0, cy + MH / 2, [[0, '#23272E'], [1, '#121418']])); noShadow();
+  g.strokeStyle = `rgba(${WARM},0.18)`; g.lineWidth = 3; g.beginPath(); g.roundRect(cx - MW / 2 + 2, cy - MH / 2 + 2, MW - 4, MH - 4, 60); g.stroke();
+  mirrorView(t, o, cx - MW / 2 + 22, cy - MH / 2 + 20, MW - 44, MH - 40);
+  // languette sous le boîtier : vers l'arrière (jour) / tirée vers nous (nuit)
+  g.save(); g.translate(cx, cy + MH / 2 - 6);
+  const ty = lerp(10, 34, tb), tw = lerp(92, 104, tb);
+  g.fillStyle = lin(0, 0, 0, ty + 30, [[0, '#2A2F37'], [1, '#14171B']]); g.beginPath(); g.moveTo(-tw / 2, 0); g.lineTo(tw / 2, 0); g.lineTo(tw / 2 - 10, ty + 24); g.lineTo(-tw / 2 + 10, ty + 24); g.closePath(); g.fill();
+  g.strokeStyle = o.tabHi > 0.01 ? `rgba(255,107,26,${o.tabHi})` : `rgba(${WARM},0.25)`; g.lineWidth = 4; g.beginPath(); g.moveTo(-tw / 2 + 10, ty + 24); g.lineTo(tw / 2 - 10, ty + 24); g.stroke();
+  g.restore();
+  g.restore();
+  // lumière renvoyée par le rétro : halo sur le pavillon et sur la planche
+  const gl = (o.glare || 0) * (1 - sv);
+  if (gl > 0.01) { glow(cx, cy, 900, `rgba(${HOT},0.55)`, gl); glow(cx, cy, 420, `rgba(${HOT},0.9)`, gl);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.35 * gl; g.fillStyle = `rgba(${HOT},1)`; g.fillRect(-400, cy - 3, 1880, 6); g.restore(); }
+}
+function cabin(t, o) {
+  road(t, o);
+  // montants et pavillon (cadre du pare-brise)
+  g.fillStyle = '#07090C'; g.beginPath(); g.moveTo(-400, -200); g.lineTo(1480, -200); g.lineTo(1480, 230); g.quadraticCurveTo(540, 140, -400, 230); g.fill();
+  g.fillStyle = '#0A0C10'; g.beginPath(); g.moveTo(-400, 200); g.lineTo(-40, 230); g.lineTo(-260, 1700); g.lineTo(-400, 1700); g.fill();
+  g.beginPath(); g.moveTo(1480, 200); g.lineTo(1120, 230); g.lineTo(1340, 1700); g.lineTo(1480, 1700); g.fill();
+  // planche de bord et haut du volant
+  g.fillStyle = lin(0, 1480, 0, 2000, [[0, '#14181E'], [1, '#07090C']]); g.beginPath(); g.moveTo(-400, 1560); g.quadraticCurveTo(540, 1440, 1480, 1560); g.lineTo(1480, 2400); g.lineTo(-400, 2400); g.fill();
+  glow(330, 1620, 160, 'rgba(200,220,255,0.25)', 0.8);
+  g.strokeStyle = '#1C2027'; g.lineWidth = 70; g.beginPath(); g.arc(330, 2150, 520, Math.PI * 1.2, Math.PI * 1.8); g.stroke();
+  g.strokeStyle = `rgba(${WARM},0.10)`; g.lineWidth = 8; g.beginPath(); g.arc(330, 2150, 545, Math.PI * 1.25, Math.PI * 1.7); g.stroke();
+  mirror(t, o);
+  // le rétro « vise » : deux faisceaux qui reviennent droit sur nous (teaser)
+  if (o.beam > 0.01) { g.save(); g.globalCompositeOperation = 'lighter';
+    for (const sd of [-1, 1]) { const x0 = MC[0] + sd * 78, y0 = MC[1];
+      g.fillStyle = lin(x0, y0, x0 + sd * 120, 1900, [[0, `rgba(${HOT},${0.55 * o.beam})`], [1, 'rgba(255,255,255,0)']]);
+      g.beginPath(); g.moveTo(x0 - 16, y0); g.lineTo(x0 + 16, y0); g.lineTo(x0 + sd * 120 + 260, 1900); g.lineTo(x0 + sd * 120 - 260, 1900); g.closePath(); g.fill(); }
+    g.restore(); }
+  // le gant (D, E) : l'index sous la languette
+  if (o.hand > 0.01) { const k = o.hand, pull = o.tab || 0;
+    fist(MC[0] + 70 - 40 * (1 - k), MC[1] + MH / 2 + 80 + 260 * (1 - k) + 18 * pull, -Math.PI / 2 - 0.35, 0.9, [1300, 2300]); }
+}
+
+// ------------------------------------------------------------------ la coupe de côté : phares derrière, œil, rétro en coin
+const H0 = [160, 1185], E0 = [430, 930], M0 = [842, 800], PIV = [842, 655];
+const roofY = x => 690 - (x - 200) * 50 / 780;
+const NS0 = nrm([nrm([H0[0] - M0[0], H0[1] - M0[1]])[0] + nrm([E0[0] - M0[0], E0[1] - M0[1]])[0], nrm([H0[0] - M0[0], H0[1] - M0[1]])[1] + nrm([E0[0] - M0[0], E0[1] - M0[1]])[1]]);
+const DIN = nrm([M0[0] - H0[0], M0[1] - H0[1]]);
+function ray(p, d, len, col, w, a, glowA = 0) {
+  if (a < 0.01) return; const q = [p[0] + d[0] * len, p[1] + d[1] * len];
+  g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+  if (glowA > 0) { g.strokeStyle = col.replace('A', String(0.18 * a * glowA)); g.lineWidth = w * 4; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
+  g.strokeStyle = col.replace('A', String(a)); g.lineWidth = w; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
+  // pointe de flèche
+  const an = Math.atan2(d[1], d[0]); g.fillStyle = col.replace('A', String(a)); g.beginPath();
+  g.moveTo(q[0] + Math.cos(an) * w * 1.6, q[1] + Math.sin(an) * w * 1.6); g.lineTo(q[0] + Math.cos(an + 2.5) * w * 1.6, q[1] + Math.sin(an + 2.5) * w * 1.6); g.lineTo(q[0] + Math.cos(an - 2.5) * w * 1.6, q[1] + Math.sin(an - 2.5) * w * 1.6); g.fill();
+  g.restore(); return q;
+}
+function hitLen(p, d, target, maxL) {   // longueur jusqu'à la cible si le rayon y passe (à 40 px près), sinon jusqu'au bord (pavillon/planche)
+  const v = [target[0] - p[0], target[1] - p[1]], u = v[0] * d[0] + v[1] * d[1];
+  if (u > 0) { const off = Math.abs(v[0] * d[1] - v[1] * d[0]); if (off < 40) return [u - 30, true]; }
+  for (let L = 20; L < maxL; L += 6) { const x = p[0] + d[0] * L, y = p[1] + d[1] * L; if (y < roofY(x) || y > 1300 || x < 40) return [L, false]; }
+  return [maxL, false];
+}
+function eye(x, y, shut, lit) {   // œil schématique de profil (regarde à droite) ; pas de visage
+  g.save(); g.translate(x, y); g.scale(1.35, 1.35);
+  if (lit > 0.01) glow(20, 0, 170, `rgba(${HOT},0.9)`, lit);
+  const op = 1 - shut;
+  g.strokeStyle = 'rgba(220,230,242,0.9)'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-70, 0); g.quadraticCurveTo(0, -60 * op - 6, 70, 0); g.stroke();
+  g.beginPath(); g.moveTo(-70, 0); g.quadraticCurveTo(0, 60 * op + 6, 70, 0); g.stroke();
+  if (op > 0.15) { g.save(); g.beginPath(); g.moveTo(-70, 0); g.quadraticCurveTo(0, -60 * op, 70, 0); g.quadraticCurveTo(0, 60 * op, -70, 0); g.clip();
+    g.fillStyle = 'rgba(120,150,190,0.9)'; g.beginPath(); g.arc(30, 0, 30, 0, TAU); g.fill(); g.fillStyle = '#05080C'; g.beginPath(); g.arc(38, 0, 13, 0, TAU); g.fill(); g.restore(); }
+  if (shut > 0.4) { g.strokeStyle = `rgba(220,230,242,${shut})`; g.lineWidth = 4; for (const a of [-0.9, -0.5, -0.1]) { g.beginPath(); g.moveTo(Math.cos(a) * 92 - 10, Math.sin(a) * 92 - 10); g.lineTo(Math.cos(a) * 118 - 10, Math.sin(a) * 118 - 10); g.stroke(); } }
+  g.restore();
+}
+function cutaway(t, o) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0A1019'], [1, '#05080D']]); g.fillRect(-400, -400, 1880, 2720);
+  g.strokeStyle = 'rgba(220,230,242,0.035)'; g.lineWidth = 2; for (let x = 0; x <= 1080; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y <= 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  smallCaps('REARVIEW MIRROR · SIDE CUTAWAY', 520, 585, 28, 'rgba(220,230,242,0.6)', o.title ?? 1);
+  // habitacle au trait : pavillon, lunette arrière, pare-brise
+  g.strokeStyle = 'rgba(220,230,242,0.28)'; g.lineWidth = 3; g.beginPath(); g.moveTo(40, 1100); g.lineTo(200, 690); g.lineTo(980, 640); g.lineTo(1080, 900); g.stroke();
+  smallCaps('ROOF', 420, 650, 22, 'rgba(220,230,242,0.35)', o.title ?? 1);
+  // la voiture de derrière (nez + phare), derrière la lunette ; grisée quand on ne la voit plus
+  const lost = o.lost || 0, gl = o.glareOn ?? 1;
+  g.save(); g.globalAlpha = 1 - 0.6 * lost; g.fillStyle = '#1A2230'; g.beginPath(); g.moveTo(-60, 990); g.quadraticCurveTo(60, 985, 96, 1040); g.lineTo(100, 1140); g.lineTo(-60, 1140); g.fill();
+  glow(H0[0], H0[1], 150, `rgba(${HOT},0.9)`, gl * (1 - 0.6 * lost)); g.fillStyle = `rgba(${HOT},0.95)`; g.beginPath(); g.ellipse(H0[0] - 12, H0[1], 14, 22, 0, 0, TAU); g.fill(); g.restore();
+  if (lost > 0.01 && !MUET) { g.save(); g.globalAlpha = lost; g.strokeStyle = RED; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(H0[0] - 50, H0[1] - 50); g.lineTo(H0[0] + 30, H0[1] + 30); g.moveTo(H0[0] + 30, H0[1] - 50); g.lineTo(H0[0] - 50, H0[1] + 30); g.stroke(); g.restore(); }
+  // le miroir : boîtier (pivot sur la tige), verre en coin, dos argenté, languette
+  const a = tilt(t), ns = rot(NS0, a), nf = rot(NS0, a - W);
+  const tg = [-ns[1], ns[0]];                     // le long du verre
+  g.strokeStyle = '#3B4450'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(PIV[0], 640); g.lineTo(PIV[0], PIV[1]); g.stroke();
+  g.save(); g.translate(M0[0], M0[1]); g.rotate(Math.atan2(ns[1], ns[0]) + Math.PI); g.scale(1.45, 1.45);   // repère local : +x = vers le dos (à l'opposé de la face)
+  // boîtier
+  g.fillStyle = '#1A2029'; g.beginPath(); g.roundRect(10, -120, 70, 240, 26); g.fill();
+  g.strokeStyle = 'rgba(220,230,242,0.35)'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(10, -120, 70, 240, 26); g.stroke();
+  // verre en coin : épais d'un côté, mince de l'autre (exagéré) ; face avant inclinée de W par rapport au dos
+  const L = 104, back = 30;
+  const fT = [back - 2 * L * Math.tan(W) * 0.5 - 6, -L], fB = [back - 6, L];
+  g.fillStyle = 'rgba(150,200,235,0.18)'; g.beginPath(); g.moveTo(back, -L); g.lineTo(back, L); g.lineTo(fB[0], fB[1]); g.lineTo(fT[0] - 26, fT[1]); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(190,225,250,0.8)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(fB[0], fB[1]); g.lineTo(fT[0] - 26, fT[1]); g.stroke();
+  g.strokeStyle = '#E8ECF0'; g.lineWidth = 9; g.beginPath(); g.moveTo(back + 4, -L); g.lineTo(back + 4, L); g.stroke();      // dos argenté
+  // languette (en bas du boîtier, côté face)
+  const tb = o.tab || 0; g.save(); g.translate(30, L + 22); g.rotate(lerp(0.15, -0.75, tb));
+  g.fillStyle = '#3B4450'; g.beginPath(); g.roundRect(-70, -10, 76, 20, 8); g.fill();
+  g.strokeStyle = o.tabHi > 0.01 ? `rgba(255,107,26,${o.tabHi})` : 'rgba(220,230,242,0.4)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-70, -10, 76, 20, 8); g.stroke();
+  g.restore();
+  g.restore();
+  // rayons : phares → miroir ; reflet du dos (gros, chaud) ; reflet de la face (mince, froid)
+  const rA = o.rays || 0, thinA = o.thinA || 0;
+  if (rA > 0.01) {
+    const pin = [M0[0] - DIN[0] * 6, M0[1] - DIN[1] * 6];
+    ray(H0, DIN, Math.hypot(M0[0] - H0[0], M0[1] - H0[1]) - 16, `rgba(${HOT},A)`, 22, rA * gl, 1);
+    const rs = nrm(refl(DIN, ns)), [ls, hitS] = hitLen(pin, rs, E0, 900);
+    ray(pin, rs, ls * sm(0, 1, rA), `rgba(${HOT},A)`, 22, rA * gl, 1);
+    const rf = nrm(refl(DIN, nf)), [lf] = hitLen(pin, rf, E0, 900);
+    ray(pin, rf, lf * sm(0, 1, thinA), 'rgba(150,200,245,A)', 6, thinA * gl);
+    if (!hitS && rs[1] < 0) glow(pin[0] + rs[0] * ls, pin[1] + rs[1] * ls, 160, `rgba(${HOT},0.8)`, rA * gl);   // tache au plafond
+  }
+  // ligne de vue (poussé) : l'œil voit le plafond au lieu de la voiture
+  if (o.sight > 0.01 && !MUET) { const d0 = nrm([M0[0] - E0[0], M0[1] - E0[1]]), r0 = nrm(refl(d0, ns));
+    g.save(); g.globalAlpha = o.sight; g.strokeStyle = 'rgba(220,230,242,0.8)'; g.lineWidth = 3; g.setLineDash([12, 12]);
+    const [l2] = hitLen(M0, r0, H0, 700); g.beginPath(); g.moveTo(E0[0] + 70, E0[1]); g.lineTo(M0[0], M0[1]); g.lineTo(M0[0] + r0[0] * l2, M0[1] + r0[1] * l2); g.stroke(); g.restore(); }
+  eye(E0[0], E0[1], o.shut || 0, o.eyeLit || 0);
+  tag('SILVER BACK', M0[0] + 50, M0[1] - 90, 700, 500, o.lSilver || 0, LINE, 30);
+  tag('WEDGE OF GLASS', M0[0] - 10, M0[1] + 110, 620, 1240, o.lWedge || 0, LINE, 30);
+  tag('CAR BEHIND: GONE', H0[0] + 20, H0[1] + 60, 260, 1260, o.lLost || 0, 'rgba(232,52,58,0.95)', 30);
+  tag('TAB', M0[0] + 20, M0[1] + 190, 960, 1120, o.lTab || 0, 'rgba(255,107,26,0.95)', 32);
+}
+function cutState(t) {
+  const lk = lostK(t), gl = glare(t);
+  return { rays: ss(T.silver, T.silver + 0.45, t), thinA: ss(T.thin, T.thin + 0.4, t), glareOn: 1, lost: lk,
+    sight: ss(T.shove[1], T.shove[1] + 0.3, t) * (1 - ss(T.back[0], T.back[0] + 0.2, t)),
+    shut: t < T.silver ? 0.15 : 0.15 + 0.65 * gl * ss(T.silver + 0.2, T.silver + 0.5, t), eyeLit: gl * ss(T.silver + 0.2, T.silver + 0.5, t),
+    tab: night(t), tabHi: ss(T.flip - 0.6, T.flip - 0.3, t) * (1 - ss(T.flip + 0.8, T.flip + 1.2, t)),
+    lWedge: ss(R.wedge, R.wedge + 0.3, t) * (1 - ss(T.silver - 0.2, T.silver, t)),
+    lSilver: ss(R.silverBack - 0.1, R.silverBack + 0.2, t) * (1 - ss(T.shove[0] - 0.4, T.shove[0], t)),
+    lLost: ss(T.lost, T.lost + 0.3, t) * (1 - ss(T.back[0], T.back[0] + 0.2, t)),
+    lTab: ss(R.tab - 0.15, R.tab + 0.15, t) * (1 - ss(T.E - 0.3, T.E, t)) };
+}
+
+// ------------------------------------------------------------------ la jauge : éblouissement + la voiture de derrière
+function gauge(t, a) {
+  if (a < 0.01) return; const Lg = glare(t), lost = lostK(t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.translate(540, 200);
+  g.fillStyle = 'rgba(4,6,10,0.80)'; g.beginPath(); g.roundRect(-345, -84, 690, 178, 16); g.fill();
+  smallCaps('GLARE IN YOUR EYES', 0, -50, 26, 'rgba(220,230,242,0.8)', 1);
+  const N = 12, w = 40, gap = 10, Wd = N * w + (N - 1) * gap; const on = Lg * N;
+  for (let i = 0; i < N; i++) { const x0 = -Wd / 2 + i * (w + gap), f = cl(on - i);
+    g.fillStyle = 'rgba(220,230,242,0.10)'; g.fillRect(x0, -14, w, 28);
+    if (f > 0) { const hot = i >= N * 0.5; g.fillStyle = hot ? RED : '#B9C2CD'; g.globalAlpha = a * (0.35 + 0.65 * f); g.fillRect(x0, -14, w, 28); g.globalAlpha = a; } }
+  g.strokeStyle = 'rgba(220,230,242,0.35)'; g.lineWidth = 2; g.strokeRect(-Wd / 2 - 8, -22, Wd + 16, 44);
+  // deuxième ligne : voit-on la voiture de derrière ?
+  smallCaps('CAR BEHIND', -60, 58, 26, 'rgba(220,230,242,0.8)', 1, 'right');
+  const ok = 1 - lost; g.font = '800 34px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillStyle = lost > 0.5 ? RED : '#DCE6F2'; g.fillText(lost > 0.5 ? '✗  GONE' : '✓  IN VIEW', -30, 58);
+  g.restore();
+}
+
+// ------------------------------------------------------------------ les plans
+function camAt(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); }
+function shotA(t) {            // gros plan rétro : les phares l'allument, il renvoie la lumière sur nous ; plongée dans la tranche
+  const gl = glare(t), dv = sm(T.dive[0], T.dive[1], t), jolt = t > T.on ? Math.exp(-(t - T.on) * 7) : 0;
+  const z = lerp(1.55, 1.42, ss(0, T.dive[0], t)) * (1 + 3.4 * dv * dv) + 0.05 * jolt;
+  const cx = lerp(540, MC[0] - MW / 2 + 40, dv) + Math.sin(t * 83) * 5 * jolt, cy = lerp(720, MC[1], dv) + Math.cos(t * 71) * 4 * jolt;
+  g.save(); camAt(z, cx, cy);
+  cabin(t, { glare: gl, veil: 0.55 * gl, lit: 1 - 0.7 * gl, beam: ss(T.teaser, T.teaser + 0.3, t) * (1 - ss(T.dive[0], T.dive[0] + 0.4, t)) });
+  g.restore();
+  if (jolt > 0.01) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(${HOT},${0.5 * jolt})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  if (dv > 0.01) {
+    g.save(); const r = lerp(0, 1500, sm(0.15, 1, dv)); const p = new Path2D(); p.arc(540, 960, r, 0, TAU); g.clip(p);
+    g.save(); camAt(lerp(2.0, 1.1, sm(0.15, 1, dv)), M0[0] - 120, 920); cutaway(t, cutState(t)); g.restore(); g.restore();
+  }
+  vignette(0.6); grain(Math.floor(t * 24));
+}
+function camC(t) { return [lerp(1.1, 1.14, sm(T.dive[1], T.split, t)), lerp(M0[0] - 120, 575, sm(T.dive[1], T.dive[1] + 1.2, t)), 920]; }
+function shotC(t) {
+  const [z, x, y] = camC(t); g.save(); camAt(z, x, y); cutaway(t, cutState(t)); g.restore();
+  vignette(0.5); grain(Math.floor(t * 24));
+}
+function shotD(t) {            // la coupe (bas) + en médaillon, le gant tire la languette
+  g.save(); camAt(0.95, 560, 860); cutaway(t, Object.assign(cutState(t), { title: 0 })); g.restore();
+  const a = sm(T.split, T.split + 0.35, t), R0 = 180, cx = 540, cy = 500;
+  g.save(); g.globalAlpha = a; const p = new Path2D(); p.arc(cx, cy, R0 * (0.85 + 0.15 * a), 0, TAU); g.save(); g.clip(p);
+  g.fillStyle = '#05070A'; g.fillRect(cx - R0, cy - R0, 2 * R0, 2 * R0);
+  g.translate(cx, cy); g.scale(0.62, 0.62); g.translate(-MC[0] + 30, -(MC[1] + 120));
+  const gl = glare(t); cabin(t, { glare: gl, night: night(t), tab: night(t), tabHi: ss(T.flip - 0.6, T.flip - 0.3, t), hand: sm(T.split + 0.2, T.flip - 0.15, t), veil: 0.3 * gl, lit: 1 - 0.6 * gl });
+  g.restore();
+  g.strokeStyle = 'rgba(220,230,242,0.5)'; g.lineWidth = 3; g.stroke(p);
+  g.restore();
+  vignette(0.45); grain(Math.floor(t * 24));
+}
+function shotE(t) {            // sortie : le rétro sombre, la voiture toujours là ; le voile se lève, la route apparaît
+  const ex = sm(T.exit[0], T.exit[1], t);
+  if (ex < 0.999) { g.save(); camAt(lerp(1.14, 2.8, ex * ex), lerp(575, M0[0], ex), lerp(920, M0[1], ex)); cutaway(t, cutState(t)); g.restore(); }
+  if (ex > 0.01) {
+    const pk = t > T.pic ? Math.exp(-(t - T.pic) * 3.5) : 0, open = ss(T.pic - 0.15, T.pic + 0.35, t);
+    g.save(); const r = lerp(0, 1500, ex); const p = new Path2D(); p.arc(540, 960, r, 0, TAU); g.clip(p);
+    g.save(); camAt(lerp(3.0, 1.18, sm(0, 1, ex)) - 0.04 * ss(T.pic, T.end, t), lerp(MC[0], 540, ex), lerp(MC[1], 860, ex));
+    cabin(t, { glare: glare(t), night: 1, tab: 1, veil: 0.3 * (1 - open), lit: lerp(0.35, 1.25, open) });
+    g.restore(); g.restore();
+    if (pk > 0.01) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(${WARM},${0.22 * pk})`; g.fillRect(0, 900, 1080, 1020); g.restore(); }
+  }
+  carton(t); vignette(0.5); grain(Math.floor(t * 24));
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(3,5,8,${0.55 * a})`; g.fillRect(0, 1020, 1080, 300);
+  g.globalAlpha = a; g.translate(540, 1170); g.scale(sc, sc);
+  g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-380, -110); g.lineTo(380, -110); g.moveTo(-380, 110); g.lineTo(380, 110); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF'; g.font = '900 118px Inter, Arial, sans-serif'; g.fillText('FLIP THE TAB', 0, 6);
+  g.restore(); }
+// ------------------------------------------------------------------ sous-titres de la série (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1450, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), Wd = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / Wd);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -Wd / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['on', T.on], ['teaser', T.teaser], ['dive', T.dive[0]], ['silver', T.silver], ['thin', T.thin], ['shove', T.shove[0]], ['lost', T.lost],
+  ['back', T.back[0]], ['split', T.split], ['flip', T.flip], ['E', T.E], ['pic', T.pic], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.dive[1]) shotA(t); else if (t < T.split) shotC(t); else if (t < T.E) shotD(t); else shotE(t);
+  gauge(t, ss(0.0, 0.1, t) * (1 - ss(T.carton - 0.2, T.carton + 0.2, t)));
+  if (!MUET) SUBS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>
