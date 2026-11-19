@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Mini-guide : un message à nous sans texte (bouton ou PDF du guide, rendu vide par l'API) compte comme guide envoyé ; le père avait reçu le guide une seconde fois (en PDF) à 11:54Z.
 - 19/11 · Mini-guide (h 11:50Z) : réponse publique sous chaque commentaire GUIDE (« Hi @x! Check your DMs », 4 tournures), le PDF part en pièce jointe dans la conversation (lien en secours), « (Automated message) » retiré ; décision tirée de la conversation seule (`decision()`), une nouvelle demande plus tard reçoit sa relance. Pas de like possible par l'API.
 - 19/11 · Mini-guide réparé après l'essai de h (relance reçue deux fois, GO sans réponse) : le Mac et GitHub Actions ne relancent plus deux fois la même personne (lecture des conversations), un GO arrivé avant un doublon est lu ; commande `diagnostic` en lecture seule (aussi dans le workflow « Mini-guide (vérification) »).
 - 19/11 · Mini-guide : réponse en moins d'une minute quand le Mac est allumé (h, carte « Mac toutes les 60 s ») : `tools/guide_dm.py tourner --rapide` + verrou, agent `tools/com.underthehood.guide.plist`, installeur `tools/installer_guide_rapide.sh`.
