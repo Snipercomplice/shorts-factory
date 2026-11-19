@@ -5,6 +5,8 @@ Usage :
   python3 tools/guide_dm.py verifier          # lecture seule : compte, Reels < 7 j, commentaires GUIDE, accès messagerie
   python3 tools/guide_dm.py liste             # liste locale des commentaires GUIDE à traiter (envoi à la main) ; rien n'est envoyé
   python3 tools/guide_dm.py tourner           # envoie (relance privée, contrôle d'abonnement, guide) ; refuse si config/guide.json > actif = false
+  python3 tools/guide_dm.py tourner --rapide  # même chose, médias de moins de 7 jours seulement (agent Mac toutes les 60 s,
+                                              # tools/com.underthehood.guide.plist ; le passage complet reste horaire)
   python3 tools/guide_dm.py essai COMMENT_ID  # une seule relance privée sur un commentaire précis (test de h) ; refuse si actif = false
   GUIDE_ETAT=/chemin/etat.json python3 tools/guide_dm.py tourner   # état ailleurs (GitHub Actions : restauré par actions/cache)
 
@@ -41,6 +43,8 @@ ETAT = os.environ.get("GUIDE_ETAT") or os.path.join(CONF, "guide_etat.json")
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGLAGES = os.path.join(RACINE, "config", "guide.json")
 MAX_RELANCES = 200
+RAPIDE = "--rapide" in sys.argv     # passage léger toutes les 60 s (h 19/11 : « le message doit arriver directement après »)
+VERROU = ETAT + ".verrou"           # deux passages du Mac (agent 60 s + tournée horaire) ne tournent jamais en même temps
 MAX_RAPPELS = 2
 
 
@@ -130,7 +134,7 @@ def commentaires_guide(moi, mot):
     """Commentaires GUIDE sur nos médias de moins de 7 jours (la private reply n'est plus permise au-delà)."""
     limite = maintenant() - timedelta(days=7)
     for m in pages("me/media", fields="id,timestamp,comments_count", limit=25):
-        if date_ig(m["timestamp"]) < limite - timedelta(days=60):
+        if date_ig(m["timestamp"]) < limite - timedelta(days=0 if RAPIDE else 60):
             break                                   # médias anciens : leurs commentaires récents sont rares, on s'arrête
         if not m.get("comments_count"):
             continue
@@ -220,7 +224,27 @@ def lu_dans_conversation(msgs, ids_moi, r):
     return None, 0
 
 
+def verrou():
+    """Verrou par répertoire (atomique, sans dépendance) ; un verrou de plus de 10 min est jugé abandonné."""
+    try:
+        os.mkdir(VERROU); return True
+    except FileExistsError:
+        if time.time() - os.path.getmtime(VERROU) > 600:
+            os.rmdir(VERROU); os.mkdir(VERROU); return True
+        return False
+
+
 def tourner():
+    os.makedirs(os.path.dirname(VERROU), exist_ok=True)
+    if not verrou():
+        print("Un autre passage du mini-guide tourne déjà : rien à faire."); return 0
+    try:
+        return _tourner()
+    finally:
+        os.rmdir(VERROU)
+
+
+def _tourner():
     r = reglages()
     if not r.get("actif") or not r.get("url_guide"):
         print("Arrêt : config/guide.json > actif = false ou url_guide vide (h n'a pas lancé l'envoi)."); return 2
@@ -273,7 +297,8 @@ def tourner():
             print(f"  conversation : {err}")
         ecrire_etat(e)
         time.sleep(0.6)
-    print(f"Passage : {relances} relance(s) privée(s), {envoyes} guide(s) envoyé(s), {rappels} rappel(s) « abonne-toi ».")
+    if not RAPIDE or relances or envoyes or rappels:
+        print(f"Passage : {relances} relance(s) privée(s), {envoyes} guide(s) envoyé(s), {rappels} rappel(s) « abonne-toi ».")
     return 0
 
 

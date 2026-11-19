@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Mini-guide « comment GUIDE » : passage léger toutes les 60 s (h 19/11/2026, carte « Mac toutes les 60 s »), pour que
+     le message privé parte moins d'une minute après le commentaire quand le Mac est allumé.
+     Lance `python3 tools/guide_dm.py tourner, option rapide` (médias de moins de 7 jours ; verrou partagé avec la tournée horaire).
+     __REPO__ = clone de la tournée sur main (~/shorts-voix-test/tournee), mis à jour par la tournée horaire.
+     Installation / retrait : bash tools/installer_guide_rapide.sh (argument retirer pour l’enlever). Couper l'envoi : config/guide.json > actif = false. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.underthehood.guide</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string><string>python3</string><string>tools/guide_dm.py</string><string>tourner</string><string>--rapide</string>
+  </array>
+  <key>WorkingDirectory</key><string>__REPO__</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
+  <key>StartInterval</key><integer>60</integer>
+  <key>RunAtLoad</key><true/>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/underthehood-guide.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/underthehood-guide.log</string>
+</dict>
+</plist>
