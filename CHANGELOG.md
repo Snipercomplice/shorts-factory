@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Recette : gabarit second frein des 10 Reels LEVÉ (h 15:49Z « chaque Reel doit avoir son niveau de flexibilité ») : recette.md, en_vigueur.json (gel à 0, hypothèse), gabarit_second_frein.md (statut), CLAUDE.md, leçons actives. Les Reels déjà validés gardent leur film.
 - 19/11 · Pitch P v4 : écrit en fonctions (h), fin GUIDE + abonnement + envoi, exception du gel (manuel Kia).
 - 19/11 · Leçons actives : « Fonctions, pas formules » précisée (h 15:46Z) : la tournure se choisit selon ce que le Reel demande, la même peut revenir ; contrôle anti-répétition retiré.
 - 19/11 · Leçons actives : « Fonctions, pas formules » (h 19/11 15:45Z) : une consigne, une recette ou une méthode tierce se lit en fonctions ; chaque Reel invente sa tournure. Recette inchangée.
