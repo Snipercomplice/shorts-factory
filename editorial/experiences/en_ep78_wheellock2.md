@@ -27,8 +27,12 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
+| H+2 h 15 | 5 009 | 2 997 spectateurs | 62 % (14 s / 22,5 s) | ≈ 20 % (lu sur la courbe) | 55 | 1 | 13 | « -- » (1 republication) | 0 | captures IG de h, 19/11 01:27Z ; 92,8 % onglet Reels, 7,0 % Découvrir |
 | H+3 | | | | | | | | | | |
 | H+24 | | | | | | | | | | |
 | H+72 | | | | | | | | | | |
+
+## Observations (pas de verdict avant H+24)
+- H+2 h 15 (observation) : la courbe perd ~50 % entre 0 et ~11 s (explication du pêne, jusqu'à « jammed »), puis reste plate (~48 %) jusqu'à 21 s et finit vers 35 %. Qui reste après « jammed » va au bout. Déjà 2 fois les vues totales de l'ép. 43 (2,4 k à H+72). 62 % regardé : au-dessus du pronostic de Claude (> 60 %), à confirmer à H+24 (film plus court que l'ép. 43, voir Limites).
 
 ## Verdict (à H+24, pas avant)
