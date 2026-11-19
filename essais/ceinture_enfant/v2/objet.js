@@ -338,21 +338,44 @@ function remise(t, s) {
 function fin(t) {
   const a = sm(FIN_A, FIN_A + 0.25, t); if (a < 0.01) return;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = 'rgba(8,12,18,0.82)'; g.fillRect(0, 0, 1080, 1920);
-  const y0 = 960 + 30 * (1 - sm(FIN_A, FIN_A + 0.35, t));
+  // 1. s'abonner : le profil, le bouton touché sur « Follow »
+  const T_SH = T_SEND - 0.2, up = sm(T_SH, T_SH + 0.35, t);              // la feuille de partage monte sur « send » et pousse le profil
+  const y0 = 960 + 30 * (1 - sm(FIN_A, FIN_A + 0.35, t)) - 150 * up;
+  g.save(); g.globalAlpha = a * (1 - up);                               // l'avatar s'efface quand la feuille monte (place des sous-titres)
   g.fillStyle = '#0E1621'; g.beginPath(); g.arc(540, y0 - 160, 92, 0, TAU); g.fill(); g.strokeStyle = ORANGE_; g.lineWidth = 9; g.stroke();
-  g.save(); g.translate(540, y0 - 160); g.scale(0.42, 0.42); g.translate(-LANG.x, -LANG.y + 30); languette(LANG.x, LANG.y, 0); g.restore();
+  g.save(); g.translate(540, y0 - 160); g.scale(0.42, 0.42); g.translate(-LANG.x, -LANG.y + 30); languette(LANG.x, LANG.y, 0); g.restore(); g.restore();
   tagTxt('@underthehood1.cars', 540, y0 - 20, 44, '#F4F1EA', 1, 'center', 800);
-  const tapF = T_FOLLOW + 0.12, fo = t >= tapF + 0.08;
-  g.fillStyle = fo ? '#2A3340' : ORANGE_; g.beginPath(); g.roundRect(290, y0 + 40, 500, 116, 58); g.fill();
+  const tapF = T_FOLLOW + 0.12, fo = t >= tapF + 0.08, pf = 1 - 0.06 * bump(cl((t - tapF) / 0.25));
+  g.save(); g.translate(540, y0 + 98); g.scale(pf, pf); g.fillStyle = fo ? '#2A3340' : ORANGE_; g.beginPath(); g.roundRect(-250, -58, 500, 116, 58); g.fill(); g.restore();
   tagTxt(fo ? 'FOLLOWING ✓' : 'FOLLOW', 540, y0 + 98, 50, '#FFFFFF', 1, 'center', 900);
-  const onde = (x, y, t0) => { if (t < t0 || t > t0 + 0.5) return; const k = (t - t0) / 0.5; g.save(); g.globalAlpha = a * (1 - k); g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.arc(x, y, 30 + 110 * k, 0, TAU); g.fill(); g.restore(); };
-  onde(600, y0 + 98, tapF);
-  const as = sm(T_SEND - 0.25, T_SEND + 0.05, t), tapS = T_SEND + 0.22;
-  if (as > 0.01) { g.save(); g.globalAlpha = a * as; const y1 = y0 + 230;
-    g.fillStyle = t >= tapS ? '#F4F1EA' : 'rgba(244,241,234,0.14)'; g.strokeStyle = '#F4F1EA'; g.lineWidth = 4; g.beginPath(); g.roundRect(290, y1, 500, 116, 58); g.fill(); g.stroke();
-    const fly = sm(tapS, tapS + 0.6, t), px = 350 + 560 * fly, py = y1 + 58 - 380 * fly;            // l'avion en papier part
-    g.save(); g.translate(px, py); g.rotate(-0.5); g.fillStyle = t >= tapS ? '#0E1621' : '#F4F1EA'; g.beginPath(); g.moveTo(-30, -24); g.lineTo(34, 0); g.lineTo(-30, 24); g.lineTo(-18, 0); g.closePath(); g.fill(); g.restore();
-    tagTxt('SEND', 590, y1 + 58, 50, t >= tapS ? '#0E1621' : '#FFFFFF', 1, 'center', 900); g.restore(); onde(600, y0 + 288, tapS); }
+  const doigt = (x, y, t0) => { const k = cl((t - t0 + 0.35) / 0.35), al = sm(t0 - 0.35, t0 - 0.2, t) * (1 - sm(t0 + 0.25, t0 + 0.45, t)); if (al < 0.01) return;   // le doigt arrive, appuie, repart
+    g.save(); g.globalAlpha = a * al; g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.arc(x + 40 * (1 - k), y + 60 * (1 - k), t >= t0 ? 30 : 36, 0, TAU); g.fill(); g.restore();
+    if (t >= t0 && t < t0 + 0.5) { const q = (t - t0) / 0.5; g.save(); g.globalAlpha = a * (1 - q) * 0.7; g.strokeStyle = '#FFFFFF'; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 34 + 70 * q, 0, TAU); g.stroke(); g.restore(); } };
+  doigt(720, y0 + 98, tapF);
+  // 2. envoyer : la feuille de partage, un contact coché, puis SEND ; l'avion part du bouton
+  if (up > 0.01) {
+    const sy = 1920 - 760 * up;                                           // haut de la feuille (≈ 1160 une fois montée)
+    g.fillStyle = '#F4F1EA'; g.beginPath(); g.roundRect(40, sy, 1000, 900, 44); g.fill();
+    g.fillStyle = 'rgba(14,22,33,0.25)'; g.beginPath(); g.roundRect(480, sy + 22, 120, 10, 5); g.fill();
+    g.font = '800 36px Inter, Arial, sans-serif'; g.fillStyle = '#0E1621'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Send to', 540, sy + 80);
+    const T_PICK = T_SH + 0.55, T_GO = T_PICK + 0.55, pris = t >= T_PICK;
+    const COUL = ['#3B82A0', '#C7835F', '#6FA06A', '#8A6FB0'];
+    for (let i = 0; i < 4; i++) { const x = 205 + i * 223, y = sy + 210, sel = i === 1 && pris;
+      g.fillStyle = COUL[i]; g.beginPath(); g.arc(x, y, 70, 0, TAU); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.arc(x, y - 16, 24, 0, TAU); g.fill(); g.beginPath(); g.ellipse(x, y + 38, 40, 26, 0, Math.PI, 0); g.fill();   // silhouette neutre
+      g.fillStyle = 'rgba(14,22,33,0.18)'; g.beginPath(); g.roundRect(x - 60, y + 92, 120, 18, 9); g.fill();
+      if (sel) { const k = sm(T_PICK, T_PICK + 0.15, t); g.strokeStyle = ORANGE_; g.lineWidth = 9; g.beginPath(); g.arc(x, y, 80, 0, TAU); g.stroke();
+        g.save(); g.translate(x + 52, y - 52); g.scale(k, k); g.fillStyle = ORANGE_; g.beginPath(); g.arc(0, 0, 28, 0, TAU); g.fill();
+        g.strokeStyle = '#FFFFFF'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-12, 1); g.lineTo(-3, 10); g.lineTo(13, -8); g.stroke(); g.restore(); } }
+    doigt(428, sy + 210, T_PICK);
+    const env = t >= T_GO + 0.08, pb = 1 - 0.06 * bump(cl((t - T_GO) / 0.25)), by = sy + 410;
+    g.save(); g.translate(540, by); g.scale(pb, pb); g.fillStyle = pris ? ORANGE_ : 'rgba(14,22,33,0.2)'; if (env) g.fillStyle = '#2A3340'; g.beginPath(); g.roundRect(-300, -60, 600, 120, 60); g.fill(); g.restore();
+    const avion = (x, y, sc, col) => { g.save(); g.translate(x, y); g.rotate(-0.45); g.scale(sc, sc); g.fillStyle = col; g.beginPath(); g.moveTo(-26, -20); g.lineTo(30, 0); g.lineTo(-26, 20); g.lineTo(-15, 0); g.closePath(); g.fill(); g.restore(); };
+    if (!env) { avion(445, by, 1, '#FFFFFF'); tagTxt('SEND', 575, by, 50, '#FFFFFF', 1, 'center', 900); }
+    else { tagTxt('SENT ✓', 540, by, 50, '#FFFFFF', 1, 'center', 900);
+      const f = sm(T_GO, T_GO + 0.7, t); if (f < 1) { g.save(); g.globalAlpha = a * (1 - sm(0.8, 1, f)); avion(445 + 560 * f, by - 600 * f + 120 * Math.sin(f * Math.PI), 1 + 0.6 * f, ORANGE_); g.restore(); } }
+    doigt(700, by, T_GO);
+  }
   g.restore();
 }
 
