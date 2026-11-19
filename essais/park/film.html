@@ -1,0 +1,412 @@
+<!doctype html>
+<!-- Reel « P avant le frein à main » (en_ep81_parkpawl), test de la forme @voiture.expliquee (pitch v4.1 :
+     editorial/selection/2026-11-19_park_pawl_forme_ve.md ; go de h 19/11 16:02Z « ok go … pour voir la diff »).
+     Ce qui change par rapport à nos Reels : décor de JOUR en couleur, 36,8 s, voix rapide sans blancs, jauge chiffrée
+     permanente (horloge + barre de charge), sous-titres dans le tiers haut, carton de structure flou puis révélé,
+     fin GUIDE + abonnement + envoi montrés à l'écran.
+       S1 0 → 4,35      rue en pente de jour : une voiture en pousse une autre en montée ; médaillon : levier bloqué sur P
+       S2 4,35 → 9,15   coupe de la boîte : P ≠ frein ; la tige (pawl, orange) dans la roue dentée
+       S3 9,15 → 13,15  la voiture seule garée en pente, nuit 22:00 → 07:00 ; le pied se lève, la charge monte sur la tige
+       S4 13,15 → 17,9  le matin : le levier résiste ; CLUNK : la tige saute hors du cran
+       S5 17,9 → 21,85  un autre matin : bloqué, TORQUE LOCK ; « That's the push » = retour à l'image de 0 s (S1b)
+       S6 22,75 → 26,95 carton « GM'S ORDER » révélé, trois cases vertes au rythme de la voix
+       S7 26,95 → 30,7  le pied se lève : la charge passe aux freins, la tige ne porte rien
+       S8 30,7 → 34,3   neige : l'exception du gel → « comment GUIDE » (couverture du manuel)
+       S9 34,3 → fin    page du compte (Follow) puis feuille d'envoi
+     Faits : manuel GM (Equinox 2010, « Torque Lock »), Toyota Yaris p. 206 (ordre des gestes), Kia 2024 (frein qui gèle).
+     Rendu : node tools/rendu_html.mjs essais/park/film.html sortie.mp4 --fps 30 --timeline essais/park/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const RED = '#E8343A', GREEN = '#33C46B', STEEL = '#AEB8C4', INK = '#0B111A';
+const F = (w, s) => `${w} ${s}px Inter, Arial, sans-serif`;
+// ------------------------------------------------------------------ repères de la voix montée (essais/park/voix/mots.json)
+const R = { gm: 0.12, push: 2.36, parkA: 3.94, because: 4.40, isnt: 4.98, its: 6.26, steel: 6.68, notched: 8.48, wheelEnd: 8.96,
+  hill: 9.22, foot: 10.26, whole: 10.82, settles: 11.28, allnight: 12.44, nightEnd: 12.96, morning: 13.22, fights: 14.20,
+  clunk: 15.22, letsgo: 16.06, canbe: 16.82, pinEnd: 17.84, some: 17.94, wont: 18.68, allEnd: 19.48, name: 19.66, torque: 21.00,
+  thats: 21.88, pushEnd: 22.52, order: 22.82, footB: 23.68, pbrake: 24.78, only: 25.68, thenPark: 26.48, now: 27.08, lift: 27.26,
+  leans: 28.34, carries: 29.76, nothingEnd: 30.52, freezing: 30.86, exception: 31.78, comment: 32.40, guide: 32.86, send1: 33.68,
+  follow: 34.38, send2: 34.96, hillEnd: 36.44 };
+const DUR = 36.8; window.DUR = DUR;
+const SEGS = [[0.0, 1.2, "A *GM manual* warns:"], [1.2, 2.68, "your car may need a *push,*"], [2.68, 4.3, "just to get out of Park."],
+  [4.4, 5.95, "Because Park *isn't a brake.*"], [6.26, 7.56, "It's one *steel pin,*"], [7.56, 9.0, "hooked into a notched wheel."],
+  [9.22, 10.5, "Park on a hill, lift your foot,"], [10.62, 12.44, "and the whole car settles on that pin."], [12.44, 13.1, "*All night.*"],
+  [13.22, 14.98, "So in the morning, the lever fights you."], [15.1, 16.62, "That *clunk* when it finally lets go?"], [16.82, 17.88, "That can be the pin."],
+  [17.94, 19.5, "And some mornings it won't let go at all,"], [19.66, 20.8, "and GM has a name for that:"], [21.0, 21.7, "*torque lock.*"], [21.88, 22.6, "That's the *push.*"],
+  [22.82, 23.5, "GM's order:"], [23.68, 24.62, "foot on the brake,"], [24.78, 25.5, "parking brake,"], [25.62, 26.85, "and only then *Park.*"],
+  [27.08, 27.8, "Now lift your foot,"], [27.8, 29.2, "and the car leans on its *brakes*"], [29.2, 30.6, "while the pin carries *nothing.*"],
+  [30.82, 32.15, "In freezing weather, there's one exception."], [32.4, 34.28, "Comment *GUIDE* and I'll send it to you."],
+  [34.38, 35.0, "Follow,"], [35.0, 36.75, "and send this to someone who parks on a hill."]];
+// ------------------------------------------------------------------ plans
+const S = { s2: 4.35, s3: 9.15, s4: 13.15, clunkCut: R.clunk - 0.12, s5: 17.9, s1b: 21.82, s6: 22.75, s7: 26.95, s8: 30.7, s9: 34.3 };
+const SLOPE = -0.16;                                       // pente de la rue (rad, monte vers la droite)
+const roadY = x => 1290 + Math.tan(SLOPE) * (x - 540);
+// ------------------------------------------------------------------ outils de dessin
+function vignette(k = 0.4) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 520, 1300, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function camAt(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); }
+function chip(s, x, y, a, bg = 'rgba(11,17,26,0.86)', fg = '#FFFFFF', size = 40, hi = null) {
+  if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.font = F(800, size);
+  const w = g.measureText(s).width + size * 1.2, h = size * 1.6; g.translate(x, y); g.scale(0.9 + 0.1 * a, 0.9 + 0.1 * a);
+  rr(-w / 2, -h / 2, w, h, h / 2, bg); if (hi) { g.strokeStyle = hi; g.lineWidth = 4; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.stroke(); }
+  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 2); g.restore(); }
+// ------------------------------------------------------------------ décor de jour : ciel, collines, maisons, rue en pente
+function sky(day) {                                        // day 0 = nuit, 1 = plein jour
+  const top = mix3([16, 24, 46], [74, 146, 222], day), bot = mix3([40, 52, 84], [190, 222, 246], day);
+  g.fillStyle = lin(0, 0, 0, 1300, [[0, rgb(top)], [1, rgb(bot)]]); g.fillRect(-400, -400, 1900, 2000);
+  if (day > 0.3) { g.save(); g.globalAlpha = cl((day - 0.3) / 0.5); g.fillStyle = rad(830, 330, 10, 260, [[0, 'rgba(255,250,225,1)'], [0.25, 'rgba(255,240,200,0.6)'], [1, 'rgba(255,240,200,0)']]);
+    g.fillRect(500, 0, 700, 700); g.restore(); }
+  if (day < 0.6) { g.save(); g.globalAlpha = 1 - day / 0.6; for (let i = 0; i < 60; i++) { g.fillStyle = '#FFFFFF'; g.globalAlpha = (1 - day / 0.6) * (0.3 + 0.7 * rnd(i * 3.3)); g.fillRect(rnd(i) * 1080, rnd(i * 7.1) * 700, 3, 3); } g.restore(); }
+  for (let i = 0; i < 4; i++) {                            // nuages
+    const cx = (rnd(i * 5) * 1300 + 8 * i) - 100, cy = 180 + rnd(i * 2.2) * 380; g.fillStyle = `rgba(255,255,255,${0.75 * day})`;
+    for (let k = 0; k < 5; k++) { g.beginPath(); g.ellipse(cx + k * 46, cy - Math.sin(k * 1.3) * 22, 70, 40, 0, 0, TAU); g.fill(); } }
+}
+const mix3 = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
+const rgb = c => `rgb(${c.map(v => Math.round(v)).join(',')})`;
+function hillsBack(day) {
+  g.fillStyle = rgb(mix3([30, 44, 60], [118, 170, 120], day)); g.beginPath(); g.moveTo(-200, 1000);
+  for (let x = -200; x <= 1300; x += 40) g.lineTo(x, 760 - 140 * Math.sin(x / 300) - 80 * Math.sin(x / 130 + 1) - 0.18 * x); g.lineTo(1300, 1600); g.lineTo(-200, 1600); g.fill();
+  g.fillStyle = rgb(mix3([24, 36, 50], [86, 140, 96], day)); g.beginPath(); g.moveTo(-200, 1100);
+  for (let x = -200; x <= 1300; x += 40) g.lineTo(x, 900 - 70 * Math.sin(x / 210 + 2) - 0.2 * x); g.lineTo(1300, 1600); g.lineTo(-200, 1600); g.fill();
+}
+const HOUSES = [[-120, '#E9B872', '#9C4F3A'], [120, '#8FB8D8', '#3F4E66'], [360, '#F2E3C6', '#A1503C'], [600, '#C9DDB0', '#55634A'], [840, '#F0C9B8', '#7A3B36'], [1080, '#B9C4E8', '#4A4E7A']];
+function houses(day, lamps) {
+  const sh = 0.45 + 0.55 * day;
+  for (const [x, wall, roof] of HOUSES) {
+    const base = roadY(x + 110) - 150, w = 230, h = 260;
+    g.fillStyle = shade(wall, sh); g.fillRect(x, base - h, w, h + 160);
+    g.fillStyle = shade(roof, sh); g.beginPath(); g.moveTo(x - 22, base - h); g.lineTo(x + w / 2, base - h - 120); g.lineTo(x + w + 22, base - h); g.fill();
+    for (const [wx, wy] of [[x + 30, base - h + 50], [x + 140, base - h + 50], [x + 30, base - h + 150]]) {
+      g.fillStyle = lamps > 0.01 ? `rgba(255,214,140,${0.25 + 0.7 * lamps})` : shade('#5F7FA3', sh); g.fillRect(wx, wy, 60, 70);
+      g.strokeStyle = shade('#FFFFFF', sh * 0.9); g.lineWidth = 5; g.strokeRect(wx, wy, 60, 70); }
+    g.fillStyle = shade('#6B4A36', sh); g.fillRect(x + 145, base - h + 150, 56, 110);
+  }
+  g.fillStyle = shade('#3E7A4A', sh);                        // haies
+  for (let x = -100; x < 1200; x += 120) { g.beginPath(); g.ellipse(x, roadY(x) - 175, 80, 46, 0, 0, TAU); g.fill(); }
+}
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255]; return rgb(c.map(v => v * k)); }
+function street(day) {
+  const sh = 0.45 + 0.55 * day;
+  g.fillStyle = shade('#C9C3B6', sh); g.beginPath(); g.moveTo(-300, roadY(-300) - 175); g.lineTo(1400, roadY(1400) - 175); g.lineTo(1400, roadY(1400) - 20); g.lineTo(-300, roadY(-300) - 20); g.fill(); // trottoir
+  g.fillStyle = shade('#8D8679', sh); g.beginPath(); g.moveTo(-300, roadY(-300) - 30); g.lineTo(1400, roadY(1400) - 30); g.lineTo(1400, roadY(1400) - 5); g.lineTo(-300, roadY(-300) - 5); g.fill();   // bordure
+  g.fillStyle = lin(0, 1100, 0, 1900, [[0, shade('#5A5F68', sh)], [1, shade('#363A42', sh)]]); g.beginPath(); g.moveTo(-500, roadY(-500) - 5); g.lineTo(1400, roadY(1400) - 5); g.lineTo(1400, 2800); g.lineTo(-500, 2800); g.fill();
+  g.strokeStyle = shade('#E9D88A', sh); g.lineWidth = 10; g.setLineDash([70, 60]); g.beginPath(); g.moveTo(-300, roadY(-300) + 230); g.lineTo(1400, roadY(1400) + 230); g.stroke(); g.setLineDash([]);
+}
+function lamp(x, on) {
+  const y0 = roadY(x) - 170; g.strokeStyle = '#2B313A'; g.lineWidth = 12; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y0 - 430); g.lineTo(x + 70, y0 - 450); g.stroke();
+  if (on > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(x + 75, y0 - 440, 5, 380, [[0, `rgba(255,214,150,${0.8 * on})`], [1, 'rgba(255,214,150,0)']]); g.fillRect(x - 330, y0 - 820, 800, 820); g.restore(); }
+  g.fillStyle = on > 0.01 ? '#FFE3A8' : '#59616C'; g.beginPath(); g.ellipse(x + 75, y0 - 444, 30, 12, 0, 0, TAU); g.fill();
+}
+// voiture de profil (face à droite) : origine = milieu, au sol ; o.col, o.wr (rotation des roues), o.brake (0..1 étriers verts),
+// o.night (phares, intérieur), o.squash
+function carProfile(o) {
+  const col = o.col || '#2F7FC1', dk = shade(col, 0.62), lt = shade(col, 1.25);
+  g.save(); g.scale(1, 1 - (o.squash || 0) * 0.03);
+  g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.ellipse(0, 6, 300, 18, 0, 0, TAU); g.fill();
+  const body = new Path2D(); body.moveTo(-295, -70); body.quadraticCurveTo(-300, -138, -258, -148); body.lineTo(-170, -156); body.quadraticCurveTo(-120, -246, -40, -250);
+  body.lineTo(70, -250); body.quadraticCurveTo(140, -246, 190, -166); body.lineTo(268, -152); body.quadraticCurveTo(306, -140, 300, -92); body.lineTo(296, -58); body.quadraticCurveTo(290, -40, 270, -40);
+  body.lineTo(-272, -40); body.quadraticCurveTo(-294, -42, -295, -70); body.closePath();
+  g.fillStyle = lin(0, -250, 0, -40, [[0, lt], [0.45, col], [1, dk]]); g.fill(body);
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 3; g.stroke(body);
+  const win = new Path2D(); win.moveTo(-150, -160); win.quadraticCurveTo(-108, -232, -40, -234); win.lineTo(62, -234); win.quadraticCurveTo(124, -230, 166, -166); win.closePath();
+  g.fillStyle = o.night ? '#1A2333' : lin(-150, -234, 166, -160, [[0, '#BFD8EE'], [0.5, '#7FA6CC'], [1, '#D6E8F6']]); g.fill(win);
+  g.fillStyle = dk; g.fillRect(4, -236, 12, 74);              // montant central
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-262, -120); g.lineTo(270, -112); g.stroke();   // ligne de caisse
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(-60, -152, 4, 100); g.fillRect(150, -152, 4, 100);    // portes
+  g.fillStyle = '#20262E'; g.fillRect(-30, -128, 40, 8); g.fillRect(170, -126, 36, 8);                  // poignées
+  rr(274, -128, 26, 22, 6, o.night ? '#FFF2C4' : '#F4F1EA'); rr(-298, -126, 18, 26, 5, '#C8323A');     // phare, feu
+  for (const wx of [-178, 182]) {                             // roues
+    g.fillStyle = '#15191F'; g.beginPath(); g.arc(wx, -62, 64, 0, TAU); g.fill();
+    g.fillStyle = lin(wx, -110, wx, -14, [[0, '#E3E8EE'], [1, '#8D97A3']]); g.beginPath(); g.arc(wx, -62, 38, 0, TAU); g.fill();
+    if (o.brake) { g.fillStyle = `rgba(51,196,107,${o.brake})`; g.beginPath(); g.arc(wx, -62, 44, -2.4, -0.7); g.lineTo(wx, -62); g.fill(); }
+    g.save(); g.translate(wx, -62); g.rotate(o.wr || 0); g.strokeStyle = '#59636F'; g.lineWidth = 7;
+    for (let k = 0; k < 5; k++) { g.rotate(TAU / 5); g.beginPath(); g.moveTo(8, 0); g.lineTo(34, 0); g.stroke(); } g.restore();
+    g.fillStyle = '#39414B'; g.beginPath(); g.arc(wx, -62, 9, 0, TAU); g.fill(); }
+  g.restore();
+}
+function onRoad(x, f) { g.save(); g.translate(x, roadY(x) + 60); g.rotate(SLOPE); f(); g.restore(); }
+// ------------------------------------------------------------------ médaillon du levier (console vue de dessus)
+function lever(cx, cy, r, st) {                            // st.pos 0 = P, 1 = R ; st.jit ; st.lock (rouge) ; st.a
+  if (st.a < 0.01) return; g.save(); g.globalAlpha = st.a; g.translate(cx, cy);
+  shadow(30, 'rgba(0,0,0,0.5)', 0, 10); g.fillStyle = '#F4F1EA'; g.beginPath(); g.arc(0, 0, r + 10, 0, TAU); g.fill(); noShadow();
+  g.save(); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.clip();
+  g.fillStyle = lin(0, -r, 0, r, [[0, '#2C333D'], [1, '#14181E']]); g.fillRect(-r, -r, 2 * r, 2 * r);
+  const s = r / 170; g.scale(s, s);
+  rr(-46, -120, 92, 260, 30, '#0B0E12');                    // fente
+  g.font = F(900, 40); g.textAlign = 'center'; g.textBaseline = 'middle';
+  ['P', 'R', 'N', 'D'].forEach((L, i) => { g.fillStyle = i === 0 ? (st.lock > 0.05 ? `rgba(232,52,58,${0.6 + 0.4 * st.lock})` : '#FFFFFF') : '#6E7884'; g.fillText(L, 92, -96 + i * 64); });
+  const y = -96 + 64 * (st.pos || 0) + (st.jit || 0);
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(6, y + 14, 58, 50, 0, 0, TAU); g.fill();
+  g.fillStyle = rad(-14, y - 18, 4, 70, [[0, '#5A6470'], [1, '#1B2027']]); g.beginPath(); g.ellipse(0, y, 56, 50, 0, 0, TAU); g.fill();
+  g.fillStyle = '#9AA4AF'; g.fillRect(-26, y - 4, 52, 8);
+  if (st.lock > 0.02) { g.globalAlpha = st.a * st.lock; g.strokeStyle = RED; g.lineWidth = 12; g.beginPath(); g.arc(0, y, 74, 0, TAU); g.stroke(); }
+  g.restore(); g.restore();
+}
+// ------------------------------------------------------------------ coupe de la boîte : roue de stationnement + tige (pawl)
+// st.pawl 0 = engagée, 1 = sortie ; st.wheel = angle ; st.glow (orange : la tige nommée) ; st.ring (roue nommée) ; st.stress (rouge) ;
+// st.weight (flèche du poids) ; st.free (vert)
+const NT = 14, GR = 250;
+function gearbox(st) {
+  g.save();
+  g.fillStyle = lin(0, -700, 0, 700, [[0, '#1B2430'], [1, '#0D131B']]); g.fillRect(-1400, -1400, 2800, 2800);
+  g.strokeStyle = 'rgba(120,150,180,0.10)'; g.lineWidth = 2;   // trame d'atelier
+  for (let x = -1380; x < 1400; x += 60) { g.beginPath(); g.moveTo(x, -1400); g.lineTo(x, 1400); g.stroke(); g.beginPath(); g.moveTo(-1400, x); g.lineTo(1400, x); g.stroke(); }
+  // carter coupé
+  g.fillStyle = lin(-500, -500, 500, 500, [[0, '#8C97A4'], [1, '#56606C']]); g.beginPath(); g.roundRect(-470, -470, 940, 900, 80); g.fill();
+  g.fillStyle = '#161D26'; g.beginPath(); g.roundRect(-430, -430, 860, 820, 60); g.fill();
+  g.save(); g.beginPath(); g.roundRect(-470, -470, 940, 900, 80); g.roundRect(-430, -430, 860, 820, 60); g.clip('evenodd');
+  g.strokeStyle = 'rgba(30,38,48,0.6)'; g.lineWidth = 6; for (let k = -1000; k < 1000; k += 26) { g.beginPath(); g.moveTo(k, -500); g.lineTo(k + 900, 500); g.stroke(); } g.restore();
+  for (const [bx, by] of [[-420, -420], [420, -420], [-420, 380], [420, 380]]) { g.fillStyle = '#C7CFD8'; g.beginPath(); g.arc(bx, by, 16, 0, TAU); g.fill(); }
+  // arbre de sortie + roue dentée (le cran est en haut, côté tige)
+  const wc = [35, 120];
+  g.save(); g.translate(wc[0], wc[1]); g.rotate(-Math.PI / 2 - 0.57 * TAU / NT + (st.wheel || 0));
+  const gear = new Path2D(); for (let i = 0; i < NT; i++) { const a0 = i / NT * TAU, a1 = a0 + TAU / NT * 0.32, a2 = a0 + TAU / NT * 0.5, a3 = a0 + TAU / NT * 0.82;
+    const P = (a, rr_) => [Math.cos(a) * rr_, Math.sin(a) * rr_]; const pts = [P(a0, GR), P(a1, GR), P(a1 + 0.02, GR - 52), P(a3 - 0.02, GR - 52), P(a3, GR), P(a0 + TAU / NT, GR)];
+    if (i === 0) gear.moveTo(...pts[0]); pts.forEach(p => gear.lineTo(...p)); }
+  gear.closePath();
+  g.fillStyle = rad(-60, -80, 20, GR, [[0, '#E8EDF2'], [0.6, '#A9B4C0'], [1, '#6C7783']]); g.fill(gear);
+  g.strokeStyle = st.ring > 0.02 ? `rgba(255,255,255,${0.4 + 0.6 * st.ring})` : 'rgba(0,0,0,0.4)'; g.lineWidth = st.ring > 0.02 ? 8 : 3; g.stroke(gear);
+  g.fillStyle = '#56606C'; g.beginPath(); g.arc(0, 0, 90, 0, TAU); g.fill(); g.fillStyle = '#2A313A'; g.beginPath(); g.arc(0, 0, 50, 0, TAU); g.fill();
+  for (let k = 0; k < 6; k++) { g.fillStyle = '#B7C0CA'; g.beginPath(); g.arc(Math.cos(k * TAU / 6) * 70, Math.sin(k * TAU / 6) * 70, 9, 0, TAU); g.fill(); }
+  g.restore();
+  // la tige (pawl) : pivot à gauche, dent qui entre dans le cran du haut
+  const pv = [-300, -174], ang = lerp(0.0, -0.32, st.pawl || 0);
+  g.save(); g.translate(pv[0], pv[1]); g.rotate(ang);
+  const L = 370, pw = new Path2D(); pw.moveTo(-34, -30); pw.lineTo(L - 20, -30); pw.quadraticCurveTo(L + 10, -28, L + 14, 0); pw.lineTo(L + 4, 34); pw.lineTo(L - 8, 34); pw.lineTo(L - 20, 92); pw.lineTo(L - 50, 92); pw.lineTo(L - 62, 34);
+  pw.lineTo(-20, 34); pw.quadraticCurveTo(-50, 30, -50, 0); pw.quadraticCurveTo(-50, -28, -34, -30); pw.closePath();
+  const gl = st.glow || 0, srs = st.stress || 0, fr = st.free || 0;
+  g.fillStyle = lin(0, -30, 0, 92, [[0, gl > 0.02 ? '#FFB27A' : '#DDE3EA'], [1, gl > 0.02 ? '#E0560F' : '#8A95A1']]); g.fill(pw);
+  if (gl > 0.02) { g.save(); g.globalAlpha = gl; g.shadowColor = ORANGE; g.shadowBlur = 50; g.fillStyle = ORANGE; g.fill(pw); g.restore(); }
+  if (srs > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(L - 35, 70, 4, 140, [[0, `rgba(255,60,50,${0.9 * srs})`], [1, 'rgba(255,60,50,0)']]); g.fillRect(L - 200, -100, 330, 330); g.restore(); }
+  if (fr > 0.02) { g.save(); g.globalAlpha = fr * 0.8; g.strokeStyle = GREEN; g.lineWidth = 8; g.stroke(pw); g.restore(); }
+  g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 3; g.stroke(pw);
+  g.fillStyle = '#2A313A'; g.beginPath(); g.arc(0, 0, 26, 0, TAU); g.fill(); g.fillStyle = '#C7CFD8'; g.beginPath(); g.arc(0, 0, 12, 0, TAU); g.fill();
+  g.restore();
+  // ressort de rappel
+  g.strokeStyle = '#C9A24A'; g.lineWidth = 6; g.beginPath(); const sx = pv[0] + 120, sy0 = pv[1] - 34 - (st.pawl || 0) * 40, sy1 = -420;
+  for (let k = 0; k <= 12; k++) g.lineTo(sx + (k % 2 ? 18 : -18), lerp(sy0, sy1, k / 12)); g.stroke();
+  // flèche du poids de la voiture (sur la roue, sens du recul)
+  if (st.weight > 0.02) { g.save(); g.globalAlpha = st.weight; g.strokeStyle = '#FFFFFF'; g.lineWidth = 16; g.lineCap = 'round';
+    g.beginPath(); g.arc(wc[0], wc[1], GR + 70, -0.9, 0.5); g.stroke(); const a = -0.9, ex = wc[0] + Math.cos(a) * (GR + 70), ey = wc[1] + Math.sin(a) * (GR + 70);
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(ex - 40, ey - 6); g.lineTo(ex + 22, ey - 40); g.lineTo(ex + 20, ey + 34); g.fill();
+    g.font = F(900, 46); g.textAlign = 'right'; g.fillText('CAR WEIGHT', 420, 330); g.restore(); }
+  g.restore();
+}
+// ------------------------------------------------------------------ jauge permanente : horloge + barre de charge
+function hud(t, a) {
+  if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  rr(40, 90, 1000, 170, 34, 'rgba(11,17,26,0.82)');
+  // horloge
+  const hrs = clockH(t), hh = Math.floor(hrs) % 24, mm = Math.floor((hrs % 1) * 60);
+  g.fillStyle = '#FFFFFF'; g.font = F(900, 78); g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillText(`${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`, 80, 180);
+  // barre
+  const ld = load(t), onBr = brakes(t), bx = 380, bw = 620;
+  g.font = F(800, 34); g.fillStyle = '#C9D3DE'; g.textAlign = 'left';
+  const lab = onBr > 0.5 ? 'LOAD ON THE BRAKES' : 'LOAD ON THE PIN'; g.fillText(lab, bx, 140);
+  rr(bx, 168, bw, 56, 14, '#1E2834');
+  const fill = Math.max(ld, onBr), col = onBr > 0.5 ? GREEN : (ld > 0.98 && t > R.some && t < S.s6 ? RED : ORANGE);
+  if (fill > 0.005) rr(bx, 168, bw * fill, 56, 14, col);
+  for (let k = 1; k < 10; k++) { g.fillStyle = 'rgba(11,17,26,0.7)'; g.fillRect(bx + bw * k / 10 - 2, 168, 4, 56); }
+  g.fillStyle = '#FFFFFF'; g.font = F(900, 40); g.textAlign = 'right'; g.fillText(`${Math.round(fill * 100)}%`, bx + bw - 14, 198);
+  g.restore();
+}
+function clockH(t) {                                       // 22:00 → 07:00 pendant « all night » ; un autre matin à S5
+  if (t < S.s5) return curve([[S.s3, 22.0], [R.allnight - 0.2, 23.4], [R.morning - 0.05, 31.0], [S.s5, 31.2]], t);
+  if (t < S.s6) return 31.0 + 0.002 * (t - S.s5);
+  return 31.0 + curve([[S.s6, 0.15], [DUR, 0.2]], t);
+}
+function load(t) {                                         // charge portée par la tige (0..1)
+  return curve([[S.s3, 0], [R.foot + 0.05, 0], [R.settles + 0.25, 1], [R.clunk, 1], [R.clunk + 0.1, 0], [R.some + 0.05, 0], [R.some + 0.35, 1],
+    [S.s6 + 0.2, 1], [R.footB + 0.2, 1], [R.footB + 0.6, 0], [DUR, 0]], t);
+}
+function brakes(t) { return curve([[R.lift, 0], [R.leans + 0.25, 1], [DUR, 1]], t); }
+// ------------------------------------------------------------------ carton de structure « GM'S ORDER: 3 MOVES »
+function orderCard(t) {
+  const a0 = ss(S.s3 + 0.3, S.s3 + 0.7, t), rev = sm(R.order - 0.1, R.order + 0.35, t), out = 1 - ss(S.s7 + 0.05, S.s7 + 0.35, t);
+  const a = a0 * out; if (a < 0.01 || MUET) return;
+  const small = [870, 640, 0.36], big = [540, 1010, 1.0], x = lerp(small[0], big[0], rev), y = lerp(small[1], big[1], rev), sc = lerp(small[2], big[2], rev);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  if (rev > 0.01) { g.fillStyle = `rgba(6,10,16,${0.5 * rev})`; g.fillRect(0, 0, 1080, 1920); }
+  g.translate(x, y); g.scale(sc, sc); if (rev < 0.99) g.filter = `blur(${(1 - rev) * 9}px)`;
+  shadow(40, 'rgba(0,0,0,0.5)', 0, 14); rr(-440, -330, 880, 660, 40, '#F4F1EA'); noShadow();
+  g.fillStyle = INK; g.font = F(900, 70); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText("GM'S ORDER", -380, -240);
+  g.fillStyle = '#6E7884'; g.font = F(800, 40); g.fillText('3 MOVES', 150, -236);
+  const rows = [['FOOT ON THE BRAKE', R.footB], ['PARKING BRAKE', R.pbrake], ['THEN P', R.only]];
+  rows.forEach(([s, tt], i) => { const yy = -110 + i * 150, ck = sm(tt, tt + 0.22, t) * rev;
+    g.fillStyle = '#E2DED4'; g.beginPath(); g.roundRect(-380, yy - 52, 104, 104, 22); g.fill();
+    if (ck > 0.01) { g.fillStyle = GREEN; g.globalAlpha = a * ck; g.beginPath(); g.roundRect(-380, yy - 52, 104, 104, 22); g.fill(); g.globalAlpha = a;
+      g.strokeStyle = '#FFFFFF'; g.lineWidth = 14; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-354, yy); g.lineTo(-334, yy + 22 * ck); g.lineTo(-300, yy - 26 * ck); g.stroke(); }
+    g.fillStyle = INK; g.font = F(900, 58); g.fillText(`${i + 1}  ${s}`, -246, yy + 2); });
+  g.filter = 'none'; g.restore();
+}
+// ------------------------------------------------------------------ plans
+function streetScene(t, o) {                               // o.day, o.push (0..1 : la voiture rouge pousse), o.parked, o.lamps, o.snow
+  sky(o.day); hillsBack(o.day); houses(o.day, o.lamps || 0); lamp(930, o.lamps || 0); street(o.day);
+  const s = o.drive || 0;
+  if (o.push) {
+    onRoad(560 + s, () => carProfile({ col: '#2F7FC1', wr: -s / 64 }));
+    onRoad(560 + s - 594, () => carProfile({ col: '#C8433C', wr: -s / 64 }));
+  } else onRoad(o.x || 560, () => carProfile({ col: '#2F7FC1', brake: o.brake || 0, night: o.lamps > 0.5, squash: o.squash || 0 }));
+}
+function s1(t, back) {                                     // la rue : une voiture en pousse une autre en montée
+  const t0 = back ? S.s1b : 0, u = t - t0, z = back ? 0.98 - 0.02 * u : 0.98 - 0.015 * u;
+  g.save(); camAt(z, 250 + 26 * u, 1150); streetScene(t, { day: 1, push: 1, drive: 26 * u }); g.restore();
+  const shake = Math.sin(t * 40) * 6 * (0.5 + 0.5 * Math.sin(t * 7));
+  lever(860, 1385, 140, { a: ss(t0 + 0.0, t0 + 0.15, t), pos: 0.08 + 0.08 * Math.max(0, Math.sin(t * 17)), jit: shake, lock: 1 });
+  if (!back && !MUET) {
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = F(900, 108); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    const pp = 1 + 0.12 * (1 - sm(0, 0.25, t)); g.translate(540, 250); g.scale(pp, pp);
+    g.strokeStyle = INK; g.lineWidth = 18; g.strokeText('STUCK IN PARK?', 0, 0); g.fillStyle = '#FFFFFF'; g.fillText('STUCK IN PARK?', 0, 0); g.restore();
+    chip("GM OWNER'S MANUAL", 290, 1400, ss(R.gm, R.gm + 0.2, t) * (1 - ss(S.s2 - 0.2, S.s2, t)), '#F4F1EA', INK, 38);
+  }
+}
+function s2(t) {                                           // coupe de la boîte
+  const u = t - S.s2, z = 0.9 + 0.025 * u;
+  g.save(); camAt(z, 0, 0); g.translate(-540 + 540, 0); g.restore();
+  g.save(); g.translate(540, 1000); g.scale(z, z);
+  const glow = ss(R.steel, R.steel + 0.2, t), ring = ss(R.notched, R.notched + 0.2, t) * (1 - ss(S.s3 - 0.3, S.s3, t));
+  gearbox({ pawl: 0, wheel: 0.03 * Math.sin(t * 3), glow, ring });
+  g.restore();
+  const flash = 1 - sm(S.s2, S.s2 + 0.25, t); if (flash > 0.01) { g.fillStyle = `rgba(255,255,255,${0.6 * flash})`; g.fillRect(0, 0, 1080, 1920); }
+  chip('P  ≠  BRAKE', 540, 1500, ss(R.isnt - 0.1, R.isnt + 0.1, t) * (1 - ss(R.its - 0.1, R.its + 0.1, t)), RED, '#FFFFFF', 64);
+  chip('PARKING PAWL', 720, 640, ss(R.steel + 0.1, R.steel + 0.3, t), 'rgba(11,17,26,0.9)', ORANGE, 42, ORANGE);
+  chip('PARKING GEAR', 540, 1480, ring, 'rgba(11,17,26,0.9)', '#FFFFFF', 42);
+}
+function s3(t) {                                           // la voiture seule garée en pente, la nuit passe
+  const u = t - S.s3, dayk = curve([[S.s3, 0.12], [R.allnight, 0.12], [R.morning, 0.85], [S.s4, 0.9]], t);
+  const lampOn = 1 - ss(R.allnight + 0.3, R.morning, t);
+  const roll = -10 * sm(R.foot, R.foot + 0.3, t) + jolt(t, R.foot + 0.3, 4, 26, 7);
+  g.save(); camAt(1.25 - 0.02 * u, 700, 1150); streetScene(t, { day: dayk, x: 560 + roll, lamps: lampOn, squash: ss(R.foot, R.foot + 0.3, t) }); g.restore();
+  // médaillon : la tige sous charge
+  const a = ss(R.foot - 0.2, R.foot + 0.1, t); if (a > 0.01) {
+    g.save(); g.globalAlpha = a; g.translate(810, 1335); g.beginPath(); g.arc(0, 0, 200, 0, TAU); g.fillStyle = '#F4F1EA'; g.fill();
+    g.beginPath(); g.arc(0, 0, 190, 0, TAU); g.clip(); g.scale(0.62, 0.62); g.translate(-10, 80);
+    gearbox({ pawl: 0, wheel: -0.04 * load(t), glow: 1, stress: load(t) * (0.6 + 0.4 * Math.sin(t * 6)), weight: ss(R.settles - 0.2, R.settles + 0.2, t) });
+    g.restore(); }
+  chip('FOOT OFF', 260, 1390, ss(R.foot, R.foot + 0.15, t) * (1 - ss(R.allnight - 0.2, R.allnight, t)), 'rgba(11,17,26,0.9)', '#FFFFFF', 40);
+}
+function s4(t) {                                           // le matin : le levier résiste, puis CLUNK
+  if (t < S.clunkCut) {
+    g.save(); camAt(1.2, 560, 1080); streetScene(t, { day: 0.92, x: 550 }); g.restore();
+    g.fillStyle = 'rgba(6,10,16,0.35)'; g.fillRect(0, 0, 1080, 1920);
+    const tug = t > R.fights - 0.1 ? Math.max(0, Math.sin((t - R.fights) * 9)) : 0;
+    lever(540, 1050, 330, { a: ss(S.s4, S.s4 + 0.15, t), pos: 0.12 * tug, jit: Math.sin(t * 50) * 5 * tug, lock: 0.4 * tug });
+    chip('7:00 AM', 540, 1470, ss(S.s4, S.s4 + 0.2, t), 'rgba(11,17,26,0.9)', '#FFFFFF', 42);
+  } else {
+    const k = t - R.clunk, pk = k > 0 ? Math.exp(-k * 5) : 0;
+    g.save(); g.translate(540 + Math.sin(t * 90) * 14 * pk, 1010 + Math.cos(t * 70) * 10 * pk); g.scale(1.15, 1.15);
+    gearbox({ pawl: sm(R.clunk - 0.02, R.clunk + 0.06, t), wheel: -0.04 + 0.13 * sm(R.clunk, R.clunk + 0.12, t) + jolt(t, R.clunk + 0.12, 0.02, 30, 6),
+      glow: ss(R.canbe - 0.1, R.canbe + 0.15, t), stress: 1 - ss(R.clunk - 0.02, R.clunk + 0.05, t) });
+    g.restore();
+    if (pk > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,240,220,${0.35 * pk})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+    chip('CLUNK', 760, 1440, ss(R.clunk, R.clunk + 0.06, t) * (1 - ss(R.canbe, R.canbe + 0.2, t)), '#FFFFFF', INK, 70);
+    chip('= THE PIN', 760, 1440, ss(R.canbe, R.canbe + 0.2, t), 'rgba(11,17,26,0.9)', ORANGE, 60, ORANGE);
+  }
+}
+function s5(t) {                                           // un autre matin : bloqué, TORQUE LOCK
+  const half = t < R.name;
+  if (half) {
+    g.save(); camAt(1.2, 560, 1080); streetScene(t, { day: 0.92, x: 550 }); g.restore();
+    g.fillStyle = 'rgba(6,10,16,0.35)'; g.fillRect(0, 0, 1080, 1920);
+    const tug = t > R.wont - 0.1 ? Math.abs(Math.sin((t - R.wont) * 10)) : 0;
+    lever(540, 1050, 330, { a: 1, pos: 0.04 * tug, jit: Math.sin(t * 60) * 8 * tug, lock: ss(R.wont, R.wont + 0.2, t) });
+    chip('ANOTHER MORNING', 540, 1470, ss(S.s5, S.s5 + 0.2, t), 'rgba(11,17,26,0.9)', '#FFFFFF', 42);
+  } else {
+    g.save(); g.translate(540 + Math.sin(t * 40) * 4, 1010); g.scale(1.15, 1.15);
+    gearbox({ pawl: 0, wheel: -0.05 + 0.006 * Math.sin(t * 30), glow: 1, stress: 0.7 + 0.3 * Math.sin(t * 8), weight: 1 });
+    g.restore();
+    chip('TORQUE LOCK', 540, 1470, ss(R.torque - 0.16, R.torque - 0.04, t), RED, '#FFFFFF', 76);
+  }
+}
+function s6(t) {                                           // le carton se révèle sur la rue de jour
+  g.save(); camAt(1.15, 560, 1080); streetScene(t, { day: 1, x: 560 }); g.restore();
+  lever(860, 1450, 100, { a: ss(R.only, R.only + 0.2, t), pos: 1 - sm(R.only, R.thenPark + 0.2, t), lock: 0 });
+}
+function s7(t) {                                           // le pied se lève : les freins tiennent, la tige ne porte rien
+  const u = t - S.s7;
+  g.save(); camAt(1.22 - 0.015 * u, 700, 1150); streetScene(t, { day: 1, x: 560, brake: brakes(t) }); g.restore();
+  chip('FOOT OFF', 260, 1390, ss(R.lift, R.lift + 0.15, t), 'rgba(11,17,26,0.9)', '#FFFFFF', 40);
+  const a = ss(R.leans - 0.3, R.leans, t); if (a > 0.01) {
+    g.save(); g.globalAlpha = a; g.translate(810, 1335); g.beginPath(); g.arc(0, 0, 200, 0, TAU); g.fillStyle = '#F4F1EA'; g.fill();
+    g.beginPath(); g.arc(0, 0, 190, 0, TAU); g.clip(); g.scale(0.62, 0.62); g.translate(-10, 80);
+    gearbox({ pawl: 0, wheel: 0, glow: 1, free: ss(R.carries - 0.2, R.carries + 0.1, t) }); g.restore(); }
+  chip('PIN: 0%', 810, 1170, ss(R.carries, R.carries + 0.15, t), GREEN, '#FFFFFF', 46);
+}
+function s8(t) {                                           // l'exception du gel → comment GUIDE
+  const u = t - S.s8, sn = ss(S.s8, S.s8 + 0.4, t);
+  g.save(); camAt(1.2, 560, 1080); streetScene(t, { day: 0.8, x: 560, brake: 1 }); g.restore();
+  g.fillStyle = `rgba(200,220,240,${0.25 * sn})`; g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 140; i++) { const x = (rnd(i) * 1200 + 30 * Math.sin(u * 1.5 + i)) % 1080, y = (rnd(i * 3.7) * 1920 + u * (160 + 120 * rnd(i * 1.3))) % 1920;
+    g.fillStyle = `rgba(255,255,255,${0.85 * sn})`; g.beginPath(); g.arc(x, y, 3 + 5 * rnd(i * 9.1), 0, TAU); g.fill(); }
+  chip('❄  ONE EXCEPTION', 540, 700, ss(R.exception - 0.25, R.exception, t) * (1 - ss(R.comment - 0.1, R.comment + 0.1, t)), '#DCEBF7', INK, 58);
+  const ga = ss(R.comment - 0.15, R.comment + 0.15, t); if (ga > 0.01) {
+    g.save(); g.globalAlpha = ga; g.translate(540, 1000 + 60 * (1 - ga)); shadow(40, 'rgba(0,0,0,0.5)', 0, 14);
+    rr(-300, -380, 600, 760, 30, '#0E1621'); noShadow();
+    g.fillStyle = '#FFFFFF'; g.font = F(900, 74); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('THE WINTER', 0, -250); g.fillText('DRIVING', 0, -160); g.fillStyle = ORANGE; g.fillText('MANUAL', 0, -70);
+    g.fillStyle = '#9AA6B4'; g.font = F(800, 34); g.fillText('FREE · EVERY FACT SOURCED', 0, 20);
+    g.save(); g.translate(0, 300); g.scale(0.85, 0.85); carProfile({ col: '#2F7FC1', brake: 1 }); g.restore();
+    g.restore();
+    const pp = 1 + 0.08 * Math.max(0, Math.sin((t - R.guide) * 9)) * (t > R.guide ? Math.exp(-(t - R.guide) * 2) : 0);
+    chip('COMMENT  "GUIDE"', 540, 1470, ga, ORANGE, '#FFFFFF', 64 * pp); }
+}
+function s9(t) {                                           // page du compte (Follow) puis feuille d'envoi
+  g.fillStyle = '#F4F1EA'; g.fillRect(0, 0, 1080, 1920);
+  const sh = sm(R.send2 - 0.15, R.send2 + 0.25, t);
+  // page du compte
+  g.save(); g.translate(0, -80 * sh);
+  g.fillStyle = NAVY; g.beginPath(); g.arc(220, 720, 120, 0, TAU); g.fill(); g.fillStyle = ORANGE; g.font = F(900, 70); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('UTH', 220, 724);
+  g.fillStyle = INK; g.font = F(900, 50); g.textAlign = 'left'; g.fillText('underthehood1.cars', 380, 680);
+  g.fillStyle = '#6E7884'; g.font = F(700, 36); g.fillText('Car stuff, with the source.', 380, 750);
+  const pr = sm(R.follow + 0.1, R.follow + 0.3, t), btn = pr > 0.5;
+  g.save(); g.translate(540, 930); g.scale(1 - 0.06 * Math.sin(pr * Math.PI), 1 - 0.06 * Math.sin(pr * Math.PI));
+  rr(-440, -60, 880, 120, 24, btn ? '#E2DED4' : '#2F7FC1'); g.fillStyle = btn ? INK : '#FFFFFF'; g.font = F(900, 52); g.textAlign = 'center'; g.fillText(btn ? 'Following ✓' : 'Follow', 0, 4); g.restore();
+  for (let i = 0; i < 6; i++) { const x = 40 + (i % 3) * 340, y = 1070 + Math.floor(i / 3) * 440; rr(x, y, 320, 420, 14, ['#2F7FC1', '#C8433C', '#3E7A4A', '#E9B872', '#4A4E7A', '#8FB8D8'][i]); }
+  g.restore();
+  // feuille d'envoi
+  if (sh > 0.01) { g.fillStyle = `rgba(6,10,16,${0.4 * sh})`; g.fillRect(0, 0, 1080, 1920);
+    const y0 = lerp(1920, 1060, sh); rr(0, y0, 1080, 1000, 40, '#FFFFFF'); rr(470, y0 + 24, 140, 12, 6, '#D0D4DA');
+    g.fillStyle = INK; g.font = F(900, 48); g.textAlign = 'center'; g.fillText('Send to', 540, y0 + 110);
+    const names = ['Dad', 'Sam', 'Mia', 'Alex'];
+    names.forEach((n, i) => { const x = 170 + i * 248, y = y0 + 300; g.fillStyle = ['#C8433C', '#3E7A4A', '#E9B872', '#4A4E7A'][i]; g.beginPath(); g.arc(x, y, 86, 0, TAU); g.fill();
+      g.fillStyle = '#FFFFFF'; g.font = F(900, 60); g.fillText(n[0], x, y + 4); g.fillStyle = INK; g.font = F(700, 36); g.fillText(n, x, y + 140);
+      const tap = i === 0 ? sm(R.send2 + 0.7, R.send2 + 0.9, t) : 0; if (tap > 0.01) { g.strokeStyle = '#2F7FC1'; g.lineWidth = 10; g.beginPath(); g.arc(x, y, 98, 0, TAU * tap); g.stroke(); } });
+    const sd = sm(R.send2 + 0.9, R.send2 + 1.1, t); rr(80, y0 + 560, 920, 120, 24, sd > 0.5 ? '#2F7FC1' : '#E2DED4');
+    g.fillStyle = sd > 0.5 ? '#FFFFFF' : '#6E7884'; g.font = F(900, 52); g.fillText(sd > 0.5 ? 'Sent ✓' : 'Send', 540, y0 + 624); }
+}
+// ------------------------------------------------------------------ sous-titres du tiers haut (mot clé *entre étoiles* en orange)
+function subCap(str, t, a, b) {
+  const al = ss(a, a + 0.05, t) * (1 - ss(b - 0.05, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.08 * (1 - sm(a, a + 0.14, t)), size = 66, y = t < S.s2 ? 440 : 400, gap = size * 0.28;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = F(900, size); g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  // coupe en deux lignes si trop long
+  const ws = words.map(([w]) => g.measureText(w).width), tot = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1);
+  let lines = [words.map((w, i) => i)]; if (tot > 940) { let acc = 0, k = 0; for (; k < words.length; k++) { acc += ws[k] + gap; if (acc > tot / 2) break; } lines = [[...Array(k + 1).keys()], [...Array(words.length - k - 1).keys()].map(i => i + k + 1)]; }
+  g.translate(540, y); g.scale(pp, pp); g.globalAlpha = al;
+  lines.forEach((idx, li) => { const W = idx.reduce((s, i) => s + ws[i], 0) + gap * (idx.length - 1), yy = (li - (lines.length - 1) / 2) * size * 1.18;
+    let x = -W / 2; for (const i of idx) { g.strokeStyle = INK; g.lineWidth = 14; g.strokeText(words[i][0], x, yy); g.fillStyle = words[i][1] ? ORANGE : '#FFFFFF'; g.fillText(words[i][0], x, yy); x += ws[i] + gap; } });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['push', 0.0], ['s2', S.s2], ['steel', R.steel], ['s3', S.s3], ['foot', R.foot + 0.3], ['morning', R.morning], ['fights', R.fights],
+  ['clunk', R.clunk], ['s5', S.s5], ['wont', R.wont], ['torque', R.torque], ['s1b', S.s1b], ['s6', S.s6], ['ck1', R.footB], ['ck2', R.pbrake], ['ck3', R.only],
+  ['s7', S.s7], ['brakes', R.leans], ['s8', S.s8], ['guide', R.guide], ['s9', S.s9], ['follow', R.follow + 0.2], ['sent', R.send2 + 1.0]];
+window.timeline = () => ({ dur: DUR, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, t) })).sort((a, b) => a.t - b.t) });
+window.SHOTS = S;
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < S.s2) s1(t, false); else if (t < S.s3) s2(t); else if (t < S.s4) s3(t); else if (t < S.s5) s4(t);
+  else if (t < S.s1b) s5(t); else if (t < S.s6) s1(t, true); else if (t < S.s7) s6(t); else if (t < S.s8) s7(t); else if (t < S.s9) s8(t); else s9(t);
+  hud(t, ss(S.s3, S.s3 + 0.25, t) * (1 - ss(S.s8 - 0.1, S.s8 + 0.2, t)) * (t < S.s1b || t > S.s6 ? 1 : 0.0));
+  orderCard(t);
+  if (t < S.s9) vignette(0.35);
+  if (!MUET) SEGS.forEach(([a, b, l]) => subCap(l, t, a, b));
+}
+window.draw = draw; draw(0);
+</script></body></html>

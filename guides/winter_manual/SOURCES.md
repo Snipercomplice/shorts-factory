@@ -25,3 +25,6 @@ Numéros = renvois [n] du manuel. Citations relevées à la source le 16/11/2026
 | 19 | FMVSS n° 138, 49 CFR 571.138 S4.2(a) | témoin au plus tard à 25 % sous la pression conseillée |
 
 Formulations propres au manuel, sans chiffre : « Grip » (titres), « Find your traction-control button tonight », « A blanket per child » (conseils de bon sens appuyés sur 2, 15 et 16), « Count it » (méthode de comptage des 5-6 s de 2). Aucun fait tiré de nos Reels n'y est présenté comme tel.
+| 20 | Chevrolet Equinox 2010 Owner's Manual (GM), « Torque Lock » (lu le 19/11/2026) | « the weight of the vehicle puts too much force on the parking pawl… To prevent torque lock, set the parking brake and then shift into P (Park)… the vehicle may need to be pushed uphill by another vehicle to relieve the parking pawl pressure » |
+| 21 | Toyota Yaris Owner's Manual, p. 206 (lu le 19/11/2026) | « depress the brake pedal. Set the parking brake. Shift the shift lever to P » |
+| 22 | Kia Owner's Manual 2024, « Don't let your parking brake freeze » — https://ownersmanual.kia.com/full_webhelp/BDm/2024/en_US/topics/t00431.html (lu le 19/11/2026) | « Under some conditions your parking brake can freeze in the engaged position… snow or ice around or near the rear brakes… temporarily apply it with the shift lever in P… block the rear wheels in advance… Then, release the parking brake » |

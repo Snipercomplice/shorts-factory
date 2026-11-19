@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Reel « P avant le frein à main » v1 (en_ep81_parkpawl, forme @voiture.expliquee) : voix, film de jour, son, contrôle, comparaison avec ep32 ; page « Parking on a hill » ajoutée au Winter Driving Manual (23 pages, PDF refait).
 - 19/11 · Recherche : fonctions du corps et de la fin d'un Reel (`recherche/2026-11-19_fonctions_corps_fin_reel.md`) : Kallaway, Hoyos, Scott, Galloway + nos 7 courbes ; 6 fonctions convergentes à lire selon la situation ; mot-clé GUIDE ramené à « à tester ». Aucune règle changée.
 - 19/11 · Pitch P v4.1 : attente tenue jusqu'à ~80 %, 3 marches, longueurs de phrases variées (recherche corps et fin).
 - 19/11 · Roues archivées par h sur Instagram (15:52Z) ; ceinture suspendue (même forme) en attendant h.
