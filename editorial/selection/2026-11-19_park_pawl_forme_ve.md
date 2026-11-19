@@ -13,8 +13,8 @@ Sujet : se garer en pente, mettre P puis lâcher la pédale.   Enjeu : panne sur
 Le spectateur croit : « P, c'est ce qui freine ma voiture garée. » Un adulte se trompe parce que ça marche tous les jours.
 Jauge chiffrée permanente (écart 4) : une horloge 22:00 → 07:00 et une barre « LOAD ON THE PIN » pleine toute la nuit,
   qui tombe à 0 et bascule sur « BRAKES » au bon geste.
-0 s (écart 3) : vue du siège, rue en pente de jour, panneau de pente ; main qui pose le levier sur P et pied qui se lève ;
-  question en haut ≤ 5 mots : « PARK = PARKED? » ; vrai son de levier.
+0 s (v3) : rue en pente de jour, une voiture poussée en montée par une autre, levier bloqué sur P en médaillon ;
+  texte en haut ≤ 5 mots : « STUCK IN PARK? » ; vrai son de moteur et de levier.
 Image (écart 1) : décors de jour en couleur (rue résidentielle en pente, ciel), coupe de la boîte très dessinée
   (le verrou : une tige d'acier dans une roue dentée), médaillon zoomé sur le geste ; sous-titres dans le tiers haut (écart 10).
 Script v3 (10 phrases, ~115 mots, ≈ 36-38 s à ≥ 3,5 mots/s, silences ≤ 0,25 s) :
