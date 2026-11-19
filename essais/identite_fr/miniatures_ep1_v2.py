@@ -1,5 +1,5 @@
 # Miniatures v2 de l'ép. 1 (17/11) : texte Anton posé sur les images générées (tools/image_gemini.py, consignes dans miniatures_ep1_v2.md).
-# Usage : depuis un dossier contenant c1b.png c2.png (= c2_v2.png depuis le 18/11 : dormeur inconscient, plus souriant) c4.png : python3 essais/identite_fr/miniatures_ep1_v2.py
+# Usage : depuis un dossier contenant c1b.png c2.png (= c2_v3.png depuis le 19/11 : dormeur inconscient, gaz visible qui sort de la chaudière) c4.png : python3 essais/identite_fr/miniatures_ep1_v2.py
 
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
