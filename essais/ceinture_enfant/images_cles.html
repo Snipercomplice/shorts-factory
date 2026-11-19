@@ -1,0 +1,250 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const MODE = location.hash.slice(1) || 'ouverture';
+const c = document.getElementById('c'), g = c.getContext('2d');
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, TAU = Math.PI * 2;
+const lin = (x0, y0, x1, y1, s) => { const r = g.createLinearGradient(x0, y0, x1, y1); s.forEach(([o, k]) => r.addColorStop(o, k)); return r; };
+const rad = (x, y, r0, r1, s) => { const r = g.createRadialGradient(x, y, r0, x, y, r1); s.forEach(([o, k]) => r.addColorStop(o, k)); return r; };
+function glow(x, y, r, col, a) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- textures (petits canevas répétés)
+function texture(w, h, draw) { const k = document.createElement('canvas'); k.width = w; k.height = h; const q = k.getContext('2d'); draw(q, w, h); return g.createPattern(k, 'repeat'); }
+const TWILL = texture(24, 24, (q, w, h) => {            // sergé de sangle : diagonales serrées, deux tons
+  q.fillStyle = '#272C34'; q.fillRect(0, 0, w, h);
+  for (let i = -h; i < w + h; i += 4) { q.strokeStyle = 'rgba(255,255,255,0.075)'; q.lineWidth = 1.5; q.beginPath(); q.moveTo(i, 0); q.lineTo(i + h, h); q.stroke();
+    q.strokeStyle = 'rgba(0,0,0,0.28)'; q.lineWidth = 1; q.beginPath(); q.moveTo(i + 2, 0); q.lineTo(i + 2 + h, h); q.stroke(); }
+});
+const GRAIN = texture(160, 160, (q, w, h) => { q.fillStyle = 'rgba(0,0,0,0)'; q.fillRect(0, 0, w, h); for (let i = 0; i < 1400; i++) { const v = Math.random() < 0.5 ? 255 : 0; q.fillStyle = `rgba(${v},${v},${v},${0.025 + Math.random() * 0.03})`; q.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); } });
+const FABRIC = texture(18, 18, (q, w, h) => { q.fillStyle = '#16191E'; q.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 3) { q.fillStyle = y % 6 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.25)'; q.fillRect(0, y, w, 1.5); } for (let x = 0; x < w; x += 3) { q.fillStyle = 'rgba(0,0,0,0.12)'; q.fillRect(x, 0, 1, h); } });
+
+// ---------- sangle : ruban le long d'une courbe, sergé, reflet, bords roulés, ombre portée
+function catmull(P, n = 18) { const out = []; for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+  for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t; out.push([0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+    0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]); } } out.push(P[P.length - 1]); return out; }
+function ribbon(P, w, light) {
+  const C = catmull(P), L = [], R = [], N = [];
+  for (let i = 0; i < C.length; i++) { const a = C[Math.max(0, i - 1)], b = C[Math.min(C.length - 1, i + 1)]; let dx = b[0] - a[0], dy = b[1] - a[1]; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
+    const nx = -dy, ny = dx; N.push([nx, ny, dx, dy]); L.push([C[i][0] + nx * w / 2, C[i][1] + ny * w / 2]); R.push([C[i][0] - nx * w / 2, C[i][1] - ny * w / 2]); }
+  const poly = () => { g.beginPath(); g.moveTo(L[0][0], L[0][1]); L.forEach(p => g.lineTo(p[0], p[1])); for (let i = R.length - 1; i >= 0; i--) g.lineTo(R[i][0], R[i][1]); g.closePath(); };
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.75)'; g.shadowBlur = 38; g.shadowOffsetX = 10; g.shadowOffsetY = 22; poly(); g.fillStyle = '#1E2229'; g.fill(); g.restore();
+  g.save(); poly(); g.clip();
+  g.fillStyle = TWILL; g.fillRect(0, 0, 1080, 1920);
+  // reflet : la lumière accroche les tronçons tournés vers elle
+  for (let i = 0; i < C.length - 1; i++) { const [nx, ny, tx, ty] = N[i]; const face = cl(0.5 + 0.5 * (tx * light.dx + ty * light.dy)), a = 0.32 * Math.pow(face, 3);
+    if (a < 0.01) continue; g.beginPath(); g.moveTo(L[i][0], L[i][1]); g.lineTo(L[i + 1][0], L[i + 1][1]); g.lineTo(R[i + 1][0], R[i + 1][1]); g.lineTo(R[i][0], R[i][1]); g.closePath();
+    g.fillStyle = `rgba(190,215,240,${a})`; g.fill(); }
+  // relief : bords roulés plus clairs, creux sombre au centre
+  const edge = (S, col, lw) => { g.beginPath(); g.moveTo(S[0][0], S[0][1]); S.forEach(p => g.lineTo(p[0], p[1])); g.strokeStyle = col; g.lineWidth = lw; g.stroke(); };
+  edge(L, 'rgba(220,232,245,0.30)', 4); edge(R, 'rgba(0,0,0,0.6)', 6); edge(C, 'rgba(0,0,0,0.10)', w * 0.35);
+  const off = (S, k) => S.map((p, i) => [lerp(C[i][0], p[0], k), lerp(C[i][1], p[1], k)]);
+  edge(off(L, 0.78), 'rgba(200,215,232,0.16)', 2); edge(off(R, 0.78), 'rgba(200,215,232,0.10)', 2);
+  g.fillStyle = GRAIN; g.fillRect(0, 0, 1080, 1920);
+  g.restore();
+  return C;
+}
+
+// ---------- fond commun : habitacle de nuit, lumière froide d'un lampadaire LED par la vitre
+const LIGHT = { x: 980, y: 140, dx: -0.55, dy: 0.83 };
+function backdrop() {
+  g.fillStyle = '#0B111A'; g.fillRect(0, 0, 1080, 1920);
+  // banquette floue (profondeur de champ)
+  g.save(); g.filter = 'blur(14px)';
+  g.fillStyle = FABRIC; g.beginPath(); g.moveTo(-50, 980); g.quadraticCurveTo(540, 900, 1130, 1000); g.lineTo(1130, 1980); g.lineTo(-50, 1980); g.fill();
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(-50, 960, 1180, 1000);
+  // rehausseur vide, flou, à droite : coque gris foncé, aile éclairée
+  g.fillStyle = lin(560, 0, 1100, 0, [[0, '#2B313A'], [1, '#14181D']]); g.beginPath(); g.moveTo(600, 1980); g.lineTo(640, 1060); g.bezierCurveTo(650, 900, 760, 820, 900, 820); g.bezierCurveTo(1040, 820, 1110, 900, 1120, 1000); g.lineTo(1120, 1980); g.fill();
+  g.fillStyle = 'rgba(160,190,220,0.18)'; g.beginPath(); g.ellipse(700, 1060, 40, 220, 0.08, 0, TAU); g.fill();
+  g.fillStyle = '#5A2024'; g.beginPath(); g.roundRect(640, 1320, 90, 40, 12); g.fill();          // guide de ceinture rouge du siège
+  g.restore();
+  // vitre et lampadaire
+  g.save(); g.filter = 'blur(6px)'; g.fillStyle = lin(0, 0, 0, 700, [[0, '#101B2B'], [1, '#0A0F17']]); g.beginPath(); g.moveTo(560, -20); g.lineTo(1100, -20); g.lineTo(1100, 560); g.lineTo(700, 640); g.closePath(); g.fill(); g.restore();
+  glow(LIGHT.x, LIGHT.y, 520, 'rgba(170,205,255,1)', 0.35); glow(LIGHT.x, LIGHT.y, 120, 'rgba(235,245,255,1)', 0.8);
+  for (let i = 0; i < 40; i++) { const x = 600 + rnd() * 480, y = rnd() * 600, r = 3 + rnd() * 9; g.fillStyle = `rgba(200,225,255,${0.05 + rnd() * 0.12})`; g.beginPath(); g.ellipse(x, y, r * 0.8, r, 0, 0, TAU); g.fill(); g.fillStyle = `rgba(255,255,255,${0.15 + rnd() * 0.2})`; g.beginPath(); g.arc(x - r * 0.25, y - r * 0.3, r * 0.22, 0, TAU); g.fill(); }
+  // montant B net, garniture plastique grainée, ombre propre
+  g.save(); g.fillStyle = lin(0, 0, 560, 0, [[0, '#1B2027'], [0.7, '#141820'], [1, '#0C0F14']]); g.beginPath(); g.moveTo(-20, -20); g.lineTo(520, -20); g.bezierCurveTo(470, 500, 400, 900, 300, 1980); g.lineTo(-20, 1980); g.closePath(); g.fill();
+  g.clip(); g.fillStyle = GRAIN; g.fillRect(0, 0, 1080, 1920); g.fillStyle = lin(380, 0, 520, 0, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(160,190,230,0.10)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  g.strokeStyle = 'rgba(170,200,235,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(520, -20); g.bezierCurveTo(470, 500, 400, 900, 300, 1980); g.stroke();
+}
+
+// ---------- renvoi de sangle (anneau en D) vissé dans le montant
+function dRing(x, y, a) {
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(0.62, 0.62);
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 30; g.shadowOffsetY = 14;
+  g.fillStyle = lin(-120, -70, 120, 90, [[0, '#3A414B'], [0.5, '#232830'], [1, '#14181D']]); g.beginPath(); g.roundRect(-120, -78, 240, 156, 46); g.fill(); g.restore();
+  g.strokeStyle = 'rgba(190,210,235,0.35)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-118, -76, 236, 152, 44); g.stroke();
+  g.fillStyle = '#07090C'; g.beginPath(); g.roundRect(-92, 6, 184, 30, 15); g.fill();                     // fente
+  g.fillStyle = lin(-92, 0, 92, 0, [[0, '#59616C'], [0.5, '#D7DEE6'], [1, '#4A515B']]); g.fillRect(-92, 34, 184, 5); // lèvre métal
+  // vis
+  g.fillStyle = rad(-6, -40, 2, 30, [[0, '#E8EEF4'], [0.5, '#8E98A4'], [1, '#3A414A']]); g.beginPath(); g.arc(0, -34, 26, 0, TAU); g.fill();
+  g.strokeStyle = '#2A3038'; g.lineWidth = 6; g.beginPath(); g.moveTo(-14, -34); g.lineTo(14, -34); g.moveTo(0, -48); g.lineTo(0, -20); g.stroke();
+  g.restore();
+}
+
+// ---------- pêne (languette) métallique
+function latch(x, y, a) {
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(0.72, 0.72);
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 24; g.shadowOffsetY = 12;
+  g.fillStyle = lin(-70, 0, 70, 0, [[0, '#20252C'], [1, '#0E1115']]); g.beginPath(); g.roundRect(-74, -150, 148, 120, 26); g.fill(); g.restore();   // plastique
+  g.fillStyle = lin(-48, 0, 48, 0, [[0, '#5D6672'], [0.35, '#F2F6FA'], [0.5, '#B8C2CD'], [0.75, '#7E8894'], [1, '#3E454E']]);
+  g.beginPath(); g.moveTo(-46, -40); g.lineTo(46, -40); g.lineTo(46, 90); g.quadraticCurveTo(46, 112, 24, 112); g.lineTo(-24, 112); g.quadraticCurveTo(-46, 112, -46, 90); g.closePath(); g.fill();
+  g.fillStyle = '#0A0C0F'; g.beginPath(); g.roundRect(-22, 30, 44, 34, 8); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.65)'; g.fillRect(-30, -36, 6, 120);
+  g.restore();
+}
+
+
+function booster(X) {                                   // rehausseur à dossier, vide, de face (tissu, coutures, guides rouges)
+  const shade = (x0, x1) => lin(x0, 0, x1, 0, [[0, 'rgba(170,200,235,0.16)'], [0.45, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.45)']]);
+  const part = (path, base, x0, x1) => { g.save(); g.shadowColor = 'rgba(0,0,0,0.75)'; g.shadowBlur = 40; g.shadowOffsetY = 18; path(); g.fillStyle = base; g.fill(); g.restore();
+    g.save(); path(); g.clip(); g.fillStyle = FABRIC; g.globalAlpha = 0.9; g.fillRect(0, 0, 1080, 1920); g.globalAlpha = 1; g.fillStyle = shade(x0, x1); g.fillRect(0, 0, 1080, 1920); g.fillStyle = GRAIN; g.fillRect(0, 0, 1080, 1920); g.restore(); };
+  // coque arrière qui dépasse (ailes)
+  part(() => { g.beginPath(); g.moveTo(X - 260, 1560); g.lineTo(X - 280, 760); g.bezierCurveTo(X - 290, 520, X - 200, 450, X, 450); g.bezierCurveTo(X + 200, 450, X + 290, 520, X + 280, 760); g.lineTo(X + 260, 1560); g.closePath(); }, '#20252D', X - 290, X + 290);
+  // appui-tête rembourré
+  part(() => { g.beginPath(); g.roundRect(X - 190, 500, 380, 280, 70); }, '#2A3039', X - 190, X + 190);
+  // dossier
+  part(() => { g.beginPath(); g.moveTo(X - 200, 840); g.lineTo(X + 200, 840); g.quadraticCurveTo(X + 225, 840, X + 228, 870); g.lineTo(X + 240, 1330); g.lineTo(X - 240, 1330); g.lineTo(X - 228, 870); g.quadraticCurveTo(X - 225, 840, X - 200, 840); g.closePath(); }, '#262B33', X - 240, X + 240);
+  // assise et accoudoirs
+  part(() => { g.beginPath(); g.roundRect(X - 250, 1330, 500, 230, 50); }, '#2A3039', X - 250, X + 250);
+  for (const d of [-1, 1]) part(() => { g.beginPath(); g.roundRect(X + d * 250 - 70, 1250, 140, 180, 40); }, '#1D2128', X + d * 250 - 70, X + d * 250 + 70);
+  // coutures
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 2.5; g.setLineDash([9, 8]);
+  g.beginPath(); g.roundRect(X - 170, 520, 340, 240, 58); g.stroke(); g.beginPath(); g.moveTo(X - 175, 880); g.lineTo(X - 185, 1300); g.moveTo(X + 175, 880); g.lineTo(X + 185, 1300); g.stroke(); g.setLineDash([]);
+  // guides de ceinture rouges : épaule (sous l'appui-tête) et bassin (sous les accoudoirs)
+  const clip = (x, y, w, h, a) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = lin(0, -h / 2, 0, h / 2, [[0, '#E2484D'], [1, '#7A1C20']]); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 12); g.fill(); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(-w / 2 + 8, -h / 2 + 5, w - 16, 4); g.restore(); };
+  clip(X + 205, 800, 92, 40, -0.15); clip(X + 250, 1400, 110, 42, 0);
+  return { guides: () => { clip(X - 205, 806, 104, 46, 0.35); clip(X - 250, 1402, 120, 46, 0.03); } };
+}
+
+// ---------- enrouleur vu par une découpe dans la garniture du montant : bobine, roue à rochet, cliquet rouge engagé
+function retracteurCoupe(x, y) {
+  const R = 150;
+  g.save(); g.beginPath(); g.roundRect(x - R, y - R * 1.15, 2 * R, 2.3 * R, 40); g.clip();
+  g.fillStyle = rad(x, y, 10, R * 1.6, [[0, '#0F151E'], [1, '#05070A']]); g.fillRect(x - R, y - 2 * R, 2 * R, 4 * R);
+  // carter en U, tôle
+  g.fillStyle = lin(x - R, 0, x + R, 0, [[0, '#2C333D'], [0.5, '#4A5360'], [1, '#232931']]); g.fillRect(x - R + 18, y - 70, 2 * R - 36, 210);
+  g.fillStyle = '#0A0D11'; g.fillRect(x - R + 34, y - 54, 2 * R - 68, 178);
+  // sangle enroulée : spirale serrée de sergé
+  const cx = x, cy = y + 30;
+  g.save(); g.beginPath(); g.arc(cx, cy, 92, 0, TAU); g.clip(); g.fillStyle = TWILL; g.fillRect(cx - 100, cy - 100, 200, 200); g.restore();
+  for (let r = 30; r < 92; r += 6) { g.strokeStyle = r % 12 ? 'rgba(0,0,0,0.45)' : 'rgba(200,220,240,0.10)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke(); }
+  g.fillStyle = rad(cx - 6, cy - 6, 2, 30, [[0, '#E6ECF2'], [1, '#56606C']]); g.beginPath(); g.arc(cx, cy, 26, 0, TAU); g.fill();
+  // roue à rochet (dents) sur la joue avant
+  g.save(); g.translate(cx, cy); g.fillStyle = lin(-110, 0, 110, 0, [[0, '#6B7480'], [0.45, '#D9E0E8'], [1, '#4A525C']]); g.beginPath();
+  const n = 18; for (let i = 0; i < n; i++) { const a0 = i / n * TAU, a1 = (i + 0.62) / n * TAU, a2 = (i + 1) / n * TAU; g.lineTo(Math.cos(a0) * 98, Math.sin(a0) * 98); g.lineTo(Math.cos(a1) * 112, Math.sin(a1) * 112); g.lineTo(Math.cos(a2) * 98, Math.sin(a2) * 98); }
+  g.closePath(); g.globalAlpha = 0.35; g.fill(); g.globalAlpha = 1; g.strokeStyle = 'rgba(220,230,240,0.55)'; g.lineWidth = 3; g.stroke(); g.restore();
+  // la sangle quitte la bobine et monte vers le renvoi
+  g.save(); g.beginPath(); g.rect(cx + 40, y - R * 1.2, 52, cy - y + R * 1.2); g.fillStyle = TWILL; g.fill(); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fill(); g.restore();
+  // cliquet rouge engagé dans une dent, lueur
+  g.save(); g.translate(cx - 70, cy - 104); g.rotate(0.5);
+  glow(0, 0, 70, 'rgba(255,60,60,1)', 0.45);
+  g.fillStyle = lin(0, -20, 0, 20, [[0, '#FF5A5F'], [1, '#9A1E22']]); g.beginPath(); g.moveTo(-46, -12); g.lineTo(30, -16); g.lineTo(46, 8); g.lineTo(-46, 14); g.closePath(); g.fill();
+  g.fillStyle = '#D9E0E8'; g.beginPath(); g.arc(-36, 0, 8, 0, TAU); g.fill(); g.restore();
+  g.fillStyle = GRAIN; g.fillRect(x - R, y - 2 * R, 2 * R, 4 * R);
+  g.restore();
+  // bord de découpe net (garniture tranchée) et épaisseur
+  g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 14; g.beginPath(); g.roundRect(x - R, y - R * 1.15, 2 * R, 2.3 * R, 40); g.stroke();
+  g.strokeStyle = 'rgba(190,212,236,0.55)'; g.lineWidth = 3; g.beginPath(); g.roundRect(x - R - 7, y - R * 1.15 - 7, 2 * R + 14, 2.3 * R + 14, 46); g.stroke();
+}
+function scene() {
+  g.fillStyle = '#0B111A'; g.fillRect(0, 0, 1080, 1920);
+  // banquette (tissu) et lunette arrière, flous légers
+  g.save(); g.filter = 'blur(5px)';
+  g.fillStyle = FABRIC; g.beginPath(); g.moveTo(-50, 420); g.quadraticCurveTo(540, 360, 1130, 420); g.lineTo(1130, 1980); g.lineTo(-50, 1980); g.fill();
+  g.fillStyle = lin(0, 380, 0, 1980, [[0, 'rgba(0,0,0,0.15)'], [1, 'rgba(0,0,0,0.6)']]); g.fillRect(-50, 360, 1180, 1640);
+  g.fillStyle = lin(0, -20, 0, 420, [[0, '#0F1A2A'], [1, '#0A1018']]); g.beginPath(); g.moveTo(-50, -20); g.lineTo(1130, -20); g.lineTo(1130, 400); g.quadraticCurveTo(540, 340, -50, 400); g.fill();
+  g.restore();
+  glow(LIGHT.x, LIGHT.y, 600, 'rgba(170,205,255,1)', 0.3); glow(LIGHT.x, LIGHT.y, 110, 'rgba(235,245,255,1)', 0.75);
+  for (let i = 0; i < 34; i++) { const x = 520 + rnd() * 560, y = rnd() * 380, r = 3 + rnd() * 8; g.fillStyle = `rgba(200,225,255,${0.06 + rnd() * 0.12})`; g.beginPath(); g.ellipse(x, y, r * 0.8, r, 0, 0, TAU); g.fill(); }
+  // montant à gauche, net
+  g.save(); g.filter = 'blur(3px) brightness(0.8)'; const B = booster(690); g.restore();
+  // montant B, garniture basse plus large, net
+  const pil = () => { g.beginPath(); g.moveTo(-20, -20); g.lineTo(250, -20); g.bezierCurveTo(250, 600, 260, 1000, 345, 1980); g.lineTo(-20, 1980); g.closePath(); };
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 50; g.shadowOffsetX = 18; pil(); g.fillStyle = lin(0, 0, 340, 0, [[0, '#1A1F26'], [0.8, '#12161C'], [1, '#0D1015']]); g.fill(); g.restore();
+  g.save(); pil(); g.clip(); g.fillStyle = GRAIN; g.fillRect(0, 0, 1080, 1920); g.restore();
+  g.strokeStyle = 'rgba(170,200,235,0.22)'; g.lineWidth = 3; g.beginPath(); g.moveTo(250, -20); g.bezierCurveTo(250, 600, 260, 1000, 345, 1980); g.stroke();
+  // lumière froide rasante sur l'aile droite du siège
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(LIGHT.x, LIGHT.y, 200, 1500, [[0, 'rgba(150,190,240,0.18)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  dRing(160, 335, 0.08);
+  // la ceinture : du renvoi, par le guide d'épaule, en travers du dossier, jusqu'à la boucle en bas à droite ; sortie à fond, tendue
+  ribbon([[160, 352], [215, 520], [330, 700], [485, 806], [600, 900], [730, 1040], [840, 1200], [910, 1330], [935, 1460]], 66, LIGHT);
+  ribbon([[250, 1430], [440, 1402], [620, 1410], [780, 1420], [905, 1440]], 64, LIGHT);
+  B.guides();
+  // boucle (côté droit, sous l'accoudoir) et pêne enclenché
+  g.save(); g.translate(950, 1495); g.rotate(-0.2); g.scale(0.72, 0.72); g.fillStyle = lin(-60, 0, 60, 0, [[0, '#2A3038'], [1, '#101318']]); g.beginPath(); g.roundRect(-62, -40, 124, 180, 30); g.fill();
+  g.fillStyle = '#B4262C'; g.beginPath(); g.roundRect(-40, -10, 80, 40, 10); g.fill(); g.fillStyle = 'rgba(255,255,255,0.3)'; g.fillRect(-32, -6, 64, 4); g.restore();
+  latch(915, 1430, -0.25);
+  // un cran : la sangle a reculé d'une dent vers le renvoi (brefs traits froids le long de la sangle)
+  g.strokeStyle = 'rgba(220,235,250,0.5)'; g.lineWidth = 4; g.lineCap = 'round';
+  for (const [x, y, dx, dy] of [[232, 560, -18, -62], [270, 625, -18, -62]]) { g.beginPath(); g.moveTo(x + 40, y); g.lineTo(x + 40 + dx, y + dy); g.stroke(); }
+  g.fillStyle = rad(560, 960, 520, 1300, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.6)']]); g.fillRect(0, 0, 1080, 1920);
+}
+
+// ---------- coupe de l'enrouleur, planche technique éclairée
+function coupe() {
+  g.fillStyle = '#0B111A'; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = rad(540, 900, 0, 1100, [[0, '#142033'], [1, '#070A10']]); g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(120,160,210,0.07)'; g.lineWidth = 1; for (let x = 0; x < 1080; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y < 1920; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  const X = 540, Y = 860;
+  // carter en U, acier embouti
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 50; g.shadowOffsetY = 24;
+  g.fillStyle = lin(X - 330, Y - 330, X + 330, Y + 330, [[0, '#4B5561'], [0.5, '#2A313A'], [1, '#171B21']]); g.beginPath(); g.roundRect(X - 330, Y - 330, 660, 680, 40); g.fill(); g.restore();
+  g.fillStyle = '#0D1117'; g.beginPath(); g.roundRect(X - 300, Y - 300, 600, 620, 30); g.fill();
+  for (const [x, y] of [[X - 300, Y - 300], [X + 270, Y - 300], [X - 300, Y + 290], [X + 270, Y + 290]]) { g.fillStyle = rad(x + 15, y + 15, 1, 16, [[0, '#DDE4EC'], [1, '#4B535D']]); g.beginPath(); g.arc(x + 15, y + 15, 12, 0, TAU); g.fill(); }
+  // ressort spiral de rappel (derrière, bleuté)
+  g.strokeStyle = 'rgba(127,182,232,0.55)'; g.lineWidth = 5; g.beginPath(); for (let a = 0; a < 7 * TAU; a += 0.05) { const r = 40 + a * 9.5; g.lineTo(X - 170 + Math.cos(a) * r * 0.3, Y + 220 + Math.sin(a) * r * 0.3); } g.stroke();
+  g.font = '700 26px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(160,200,240,0.7)'; g.textAlign = 'center'; g.fillText('REWIND SPRING', X - 170, Y + 360);
+  // bobine : couches de sangle enroulées, sergé, reflet circulaire
+  const RS = 200, CX = X + 40, CY = Y - 60, NT = 24, RO = RS + 34, RI = RS + 8;
+  // flasque de la bobine = roue à rochet, dents usinées tout autour
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.75)'; g.shadowBlur = 30; g.beginPath();
+  for (let i = 0; i < NT; i++) { const a0 = i / NT * TAU, a1 = (i + 0.8) / NT * TAU; g.lineTo(CX + Math.cos(a0) * RI, CY + Math.sin(a0) * RI); g.lineTo(CX + Math.cos(a1) * RO, CY + Math.sin(a1) * RO); g.lineTo(CX + Math.cos(a1 + 0.02) * RI, CY + Math.sin(a1 + 0.02) * RI); }
+  g.closePath(); g.fillStyle = lin(CX - RO, CY - RO, CX + RO, CY + RO, [[0, '#EEF2F6'], [0.4, '#9CA6B1'], [1, '#3F4750']]); g.fill(); g.restore();
+  g.save(); g.beginPath(); g.beginPath(); g.arc(CX, CY, RS, 0, TAU); g.clip(); g.fillStyle = TWILL; g.fillRect(0, 0, 1080, 1920);
+  for (let r = 60; r < RS; r += 13) { g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = 2.5; g.beginPath(); g.arc(X + 40, Y - 60, r, 0, TAU); g.stroke(); g.strokeStyle = 'rgba(200,220,245,0.07)'; g.lineWidth = 2; g.beginPath(); g.arc(X + 40, Y - 60, r + 3, 0, TAU); g.stroke(); }
+  g.fillStyle = rad(X - 40, Y - 160, 10, RS * 1.2, [[0, 'rgba(190,215,240,0.22)'], [1, 'rgba(0,0,0,0.35)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  // la sangle quitte la bobine vers le haut (vers le montant)
+  g.fillStyle = TWILL; g.beginPath(); g.moveTo(CX + RS - 4, CY); g.lineTo(CX + RS + 106, CY); g.lineTo(CX + RS + 106, -20); g.lineTo(CX + RS - 4, -20); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(220,232,245,0.25)'; g.lineWidth = 5; g.beginPath(); g.moveTo(CX + RS + 104, CY); g.lineTo(CX + RS + 104, -20); g.stroke();
+  const RW = { x: CX, y: CY, r: 60 };
+  g.fillStyle = rad(RW.x - 8, RW.y - 8, 2, 30, [[0, '#2B3138'], [1, '#0B0E12']]); g.beginPath(); g.arc(RW.x, RW.y, 26, 0, TAU); g.fill();
+  // cliquet ALR engagé, rouge (verrouillé), axe et came
+  const AT = (19 + 0.6) / NT * TAU, TIP = { x: CX + Math.cos(AT) * (RI + 6), y: CY + Math.sin(AT) * (RI + 6) };
+  const PV = { x: CX + Math.cos(AT - 0.42) * (RO + 120), y: CY + Math.sin(AT - 0.42) * (RO + 120) };
+  const pa = Math.atan2(TIP.y - PV.y, TIP.x - PV.x), pl = Math.hypot(TIP.x - PV.x, TIP.y - PV.y);
+  glow(TIP.x, TIP.y, 150, 'rgba(255,70,70,1)', 0.5);
+  g.save(); g.translate(PV.x, PV.y); g.rotate(pa); g.shadowColor = 'rgba(232,52,58,0.7)'; g.shadowBlur = 30;
+  g.fillStyle = lin(0, -24, 0, 24, [[0, '#FF6A6E'], [0.5, '#E8343A'], [1, '#8C1C21']]);
+  g.beginPath(); g.moveTo(0, -26); g.lineTo(pl - 30, -16); g.lineTo(pl + 4, 4); g.lineTo(pl - 34, 22); g.lineTo(0, 26); g.arc(0, 0, 26, Math.PI / 2, -Math.PI / 2); g.fill();
+  g.shadowBlur = 0; g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(10, -20, pl - 50, 4); g.restore();
+  g.fillStyle = rad(PV.x - 4, PV.y - 4, 2, 22, [[0, '#E9EEF3'], [1, '#535B65']]); g.beginPath(); g.arc(PV.x, PV.y, 16, 0, TAU); g.fill();
+  // flèches : la sangle rentre (oui), elle ne ressort plus (non)
+  const arrow = (x0, y0, x1, y1, col) => { g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); const a = Math.atan2(y1 - y0, x1 - x0); g.beginPath(); g.moveTo(x1 + Math.cos(a) * 18, y1 + Math.sin(a) * 18); g.lineTo(x1 + Math.cos(a + 2.5) * 30, y1 + Math.sin(a + 2.5) * 30); g.lineTo(x1 + Math.cos(a - 2.5) * 30, y1 + Math.sin(a - 2.5) * 30); g.fill(); };
+  const BX = CX + RS + 55;
+  arrow(BX + 150, 330, BX + 150, 500, '#7FB6E8');
+  arrow(BX + 150, 760, BX + 150, 590, 'rgba(232,52,58,0.9)'); g.strokeStyle = '#E8343A'; g.lineWidth = 9; g.beginPath(); g.moveTo(BX + 122, 650); g.lineTo(BX + 178, 706); g.moveTo(BX + 178, 650); g.lineTo(BX + 122, 706); g.stroke();
+  // étiquettes (style du moteur : petites, fines)
+  const tag = (s, x, y, tx, ty, col = 'rgba(220,230,242,0.9)') => { g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(tx, ty); g.lineTo(x, y + 10); g.stroke(); g.fillStyle = 'rgba(220,230,242,1)'; g.beginPath(); g.arc(tx, ty, 5, 0, TAU); g.fill(); g.font = '700 30px Inter, Arial, sans-serif'; g.fillStyle = col; g.textAlign = 'center'; g.fillText(s, x, y); };
+  tag('CHILD-SEAT LOCK', PV.x + 40, PV.y - 90, PV.x + 30, PV.y + 10, '#FF8A8E');
+  tag('SPOOL', CX + 60, Y + 300, CX + 40, CY + 150);
+  // jauge et sous-titre (dessinés par le moteur dans le film), pour juger la page entière
+  g.fillStyle = 'rgba(4,6,9,0.78)'; g.beginPath(); g.roundRect(150, 70, 780, 120, 18); g.fill(); g.strokeStyle = 'rgba(220,230,242,0.28)'; g.lineWidth = 2; g.stroke();
+  g.textAlign = 'left'; g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(220,230,242,0.85)'; g.fillText('BELT', 190, 116);
+  g.textAlign = 'right'; g.font = '800 30px Inter, Arial, sans-serif'; g.fillStyle = '#E8343A'; g.fillText('ONLY TIGHTENS', 890, 116);
+  g.fillStyle = 'rgba(220,230,242,0.12)'; g.beginPath(); g.roundRect(190, 136, 700, 26, 13); g.fill();
+  g.fillStyle = lin(190, 0, 890, 0, [[0, '#7FB6E8'], [0.55, '#C9A0A0'], [1, '#E8343A']]); g.beginPath(); g.roundRect(190, 136, 600, 26, 13); g.fill();
+  g.textAlign = 'center'; g.font = '800 62px Inter, Arial, sans-serif'; g.lineWidth = 10; g.strokeStyle = 'rgba(0,0,0,0.6)';
+  g.textAlign = 'right'; g.strokeText('Now it only ', 600, 1560); g.fillStyle = '#F4F1EA'; g.fillText('Now it only ', 600, 1560); g.textAlign = 'left'; g.strokeText('tightens.', 600, 1560); g.textAlign = 'left'; g.fillStyle = '#FF6B1A'; g.fillText('tightens.', 600, 1560);
+}
+
+function subOpen() {
+  g.fillStyle = 'rgba(4,6,9,0.78)'; g.beginPath(); g.roundRect(150, 70, 780, 120, 18); g.fill(); g.strokeStyle = 'rgba(220,230,242,0.28)'; g.lineWidth = 2; g.stroke();
+  g.textAlign = 'left'; g.font = '600 28px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(220,230,242,0.85)'; g.fillText('BELT', 190, 116);
+  g.textAlign = 'right'; g.font = '800 30px Inter, Arial, sans-serif'; g.fillStyle = '#9CC8F0'; g.fillText('NORMAL', 890, 116);
+  g.fillStyle = 'rgba(220,230,242,0.12)'; g.beginPath(); g.roundRect(190, 136, 700, 26, 13); g.fill();
+  g.fillStyle = lin(190, 0, 890, 0, [[0, '#7FB6E8'], [0.55, '#C9A0A0'], [1, '#E8343A']]); g.beginPath(); g.roundRect(190, 136, 260, 26, 13); g.fill();
+  g.textAlign = 'center'; g.font = '800 62px Inter, Arial, sans-serif'; g.lineWidth = 10; g.strokeStyle = 'rgba(0,0,0,0.6)'; g.strokeText('click by click,', 540, 1560); g.fillStyle = '#F4F1EA'; g.fillText('click by click,', 540, 1560);
+}
+if (MODE === 'coupe') coupe(); else { scene(); subOpen(); }
+</script></body></html>

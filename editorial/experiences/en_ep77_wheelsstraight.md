@@ -14,7 +14,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Pronostic de h : 3-10 k (« Les roues je dirais 3k », 19/11 09:56:51Z, film v3 vu, avant les vues).
 
 ## Publication
-- Arrêté par h le 19/11 01:44Z (« Suivant, l'illustration n'est pas assez qualitative »), après trois versions de l'ouverture (v2 : la conséquence dès le début, idée de h ; v3 : choc plus long). Puis repris : h 19/11 09:48Z « Les roues … sont OK … ça passe » → Reel 2 des 10, programmé 19/11 13:40Z.
+- Arrêté par h le 19/11 01:44Z (« Suivant, l'illustration n'est pas assez qualitative »), après trois versions de l'ouverture (v2 : la conséquence dès le début, idée de h ; v3 : choc plus long). Puis repris : h 19/11 09:48Z « Les roues … sont OK … ça passe » → Reel 2 des 10, programmé 19/11 15:15Z (16:15 Bruxelles, FB déjà programmé).
 - Leçon : un sujet dont l'image repose sur des véhicules et des mains (volant ganté, voitures vues de dessus) sort en dessous du niveau attendu ; choisir des sujets d'objets en gros plan.
 
 ## Stats

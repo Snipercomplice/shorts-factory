@@ -1,0 +1,93 @@
+{
+ "id": "en_ep80_childbelt",
+ "nom_export": "Ceinture_moteur",
+ "script": "essais/ceinture_enfant/moteur/script.json",
+ "voix": {
+  "mp3": "essais/ceinture_enfant/moteur/voix/voix_lente.mp3",
+  "mots": "essais/ceinture_enfant/moteur/voix/mots_lente.json"
+ },
+ "objet": "essais/ceinture_enfant/moteur/objet.js",
+ "sortie": "essais/ceinture_enfant/moteur",
+ "jauge": {
+  "nom": "BELT",
+  "depart": 0.3,
+  "seuil": 0.5
+ },
+ "autorite": "HYUNDAI · TOYOTA OWNER'S MANUALS",
+ "carton": [
+  "BUCKLE THE EMPTY BELTS.",
+  "EVERY RIDE."
+ ],
+ "insert_pic": true,
+ "roles": [
+  "ouverture",
+  "croyance",
+  "mecanisme",
+  "geste",
+  "geste",
+  "resultat"
+ ],
+ "ancres": {
+  "seatbelt": [
+   "ouverture"
+  ],
+  "belt": [
+   "mecanisme",
+   "geste"
+  ],
+  "mode": [
+   "mecanisme"
+  ],
+  "manual": [
+   "geste"
+  ],
+  "buckle": [
+   "geste"
+  ]
+ },
+ "textes": {
+  "seatbelt": "PULLED ALL THE WAY",
+  "belt": {
+   "mecanisme": "SPOOL",
+   "geste": "EMPTY BELT"
+  },
+  "mode": "CHILD-SEAT LOCK",
+  "manual": "OWNER'S MANUALS",
+  "buckle": "BUCKLE"
+ },
+ "actions": {
+  "pull": "pull",
+  "wind": "wind",
+  "switch": "switch",
+  "tighten": "tighten",
+  "cut": "cut",
+  "buckle": "buckle",
+  "send": "send",
+  "let": "let"
+ },
+ "vocabulaire": {
+  "kid": "ignorer: l'enfant n'est jamais dessiné (ni visage ni corps, gabarit § 4) ; sa place est le rehausseur vide",
+  "click": {
+   "action": "wind"
+  },
+  "people": "ignorer: croyance prêtée à la plupart des gens, dite par la voix (gabarit § 2)",
+  "manual": "ignorer: autorité en étiquette (OWNER'S MANUALS) et page du manuel à l'image",
+  "warn": "ignorer: autorité en étiquette",
+  "strangle": "ignorer: la conséquence se joue par l'insert du pic (sangle qui serre, ONLY TIGHTENS), sans corps dessiné",
+  "unbuckle": "ignorer: « if it won't unbuckle » = la boucle reste fermée, puis les ciseaux (act_cut)",
+  "belt": "ignorer: la sangle est l'objet héros, à l'image dans chaque plan",
+  "ride": "ignorer: « every ride » = répétition du geste, carton",
+  "seat": "ignorer: phrase d'envoi, le résultat se joue dessous (gabarit § 7)",
+  "back": "ignorer: phrase d'envoi",
+  "mode": "ignorer: étiquette CHILD-SEAT LOCK posée sur le cliquet dans la coupe"
+ },
+ "son": {
+  "ambiance": "en_ep67_epbbrake/camion_roule.wav",
+  "pic": [
+   "en_ep61_blowout/impact_blow.wav"
+  ],
+  "resultat": [
+   "en_ep67_epbbrake/verrou_metal.wav"
+  ]
+ }
+}
