@@ -300,7 +300,9 @@ def genre(t, r):
     restent reconnus (config/guide.json > anciens), sinon une conversation en cours serait relue comme neuve."""
     t = (t or "").strip()
     if not t:
-        return None
+        # Nos seuls messages sans texte lisible sont des pièces jointes du guide (bouton de l'ancienne version, PDF) :
+        # l'API des conversations rend le bouton comme un message vide (vu le 19/11 : guide renvoyé au père).
+        return "guide"
     if r["url_guide"] in t or (r.get("url_pdf") and r["url_pdf"] in t):
         return "guide"
     for g, cle in (("guide", "texte_guide"), ("rappel", "texte_pas_abonne"), ("relance", "texte_relance")):
