@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Lave-glace (en_ep79_washerwater) publié : FB 09:53Z, IG 09:56Z ; nom court et durée ajoutés (vue_reels).
 - 19/11 · Roues droites (v3) reprises sur « ça passe » de h : Reel 2 du gabarit, programmé 19/11 15:15Z (≥ 5 h après le lave-glace) (tmp/export-en_ep77_wheelsstraight). Pitch ceinture noté 3-10 k par h : production lancée.
 - 19/11 · Lave-glace (en_ep79_washerwater) avancé par h : sortie au prochain passage (publish_at 19/11 10:00Z) ; pronostic de h « 10k ».
 - 19/11 · Lave-glace (en_ep79_washerwater) validé par h (09:48Z) : video_validee, publish_at 24/11 22:30Z, exports sur tmp/export-en_ep79_washerwater.
