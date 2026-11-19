@@ -25,7 +25,8 @@
 //   s.croyance 0→1 (la croyance jouée, plan B) · s.revele 0→1 (le mécanisme montré, plan C)
 //   s.geste 0→1 (le geste, plan E) · s.resultat 0→1 (l'état sûr) · s.pic 0→1 (éclat du temps fort, décroît)
 //   s.lumiere 0→1 (creux : baisse) · s.k(nom) progression 0→1 d'un événement nommé du découpage (ressort compris)
-// RÈGLES tenues ici, pas dans chaque film : aucun décor de jour (la nuit recouvre tout sauf la lumière de l'objet),
+// Fiche « jour » / « sous_titres_y » (facultatives, nouvelle forme h 19/11) : pas de nuit, vignette légère, sous-titres à y donné.
+// RÈGLES tenues ici, pas dans chaque film (recette du 17/11) : aucun décor de jour (la nuit recouvre tout sauf la lumière de l'objet),
 // aucune mascotte dessinée par le moteur, jauge visible de 0,1 s au résultat, orange seulement sur le mot appuyé,
 // textes hors du cinquième bas (y < 1536), au plus deux choses à lire à la fois.
 (function () {
@@ -78,6 +79,7 @@
   // ---------------------------------------------------------------- nuit éclairée par l'objet
   let nuitCv = null;
   function nuit(s, fort = 1) {
+    if (D.jour) return;                                     // fiche « jour » : décor de jour, l'objet n'éclaire plus la nuit (nouvelle forme, h 19/11)
     const L = OBJET.lumiere(s); if (!nuitCv) { nuitCv = document.createElement('canvas'); nuitCv.width = W; nuitCv.height = H; }
     const n = nuitCv.getContext('2d'), m = g.getTransform();
     const p = m.transformPoint(new DOMPoint(L.x, L.y)), r = L.r * Math.hypot(m.a, m.b);
@@ -145,7 +147,8 @@
   function question(t) {
     const Q = D.textes.question; if (!Q || MUET) return; const a = sm(Q.a, Q.a + 0.3, t) * (1 - sm(Q.b - 0.4, Q.b, t)); if (a < 0.01) return;
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '700 50px Inter, Arial, sans-serif'; g.fillStyle = ICE; g.fillText(Q.texte, 540, 190);
+    g.font = '700 50px Inter, Arial, sans-serif'; if (D.jour) { g.lineJoin = 'round'; g.strokeStyle = 'rgba(5,8,12,0.8)'; g.lineWidth = 11; g.strokeText(Q.texte, 540, 190); }   // de jour, sur le ciel : contour sombre
+    g.fillStyle = ICE; g.fillText(Q.texte, 540, 190);
     g.strokeStyle = 'rgba(220,230,242,0.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(300, 236); g.lineTo(780, 236); g.stroke(); g.restore();
   }
   function autorite(t) {
@@ -166,7 +169,7 @@
   }
   function sousTitre(str, t, a, b) {
     const al = sm(a, a + 0.05, t) * (1 - sm(b - 0.05, b, t)); if (al < 0.01) return;
-    const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = 1440, gap = size * 0.3;
+    const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 76, y = D.sous_titres_y || 1440, gap = size * 0.3;
     const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
     const ws = words.map(([w]) => g.measureText(w).width), Wd = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 960 / Wd);
@@ -194,7 +197,8 @@
       let gauche = xy[0] > 560; if (!tient(gauche ? -170 : 170) && tient(gauche ? 170 : -170)) gauche = !gauche;
       const lx = xy[0] + (gauche ? -170 : 170);
       // l'étiquette évite le haut (question, jauge, insert : y < 520) et la bande des sous-titres et le cinquième bas (y > 1330)
-      let ly = xy[1] - 130; if (ly < 520) ly = xy[1] + 130; if (ly > 1330) ly = Math.min(1300, xy[1] - 60);
+      const haut = D.sous_titres_y ? D.sous_titres_y + 100 : 520;   // sous-titres en haut : les étiquettes passent dessous
+      let ly = xy[1] - 130; if (ly < haut) ly = xy[1] + 130; if (ly > 1330) ly = Math.min(1300, xy[1] - 60);
       const carton = D.textes.carton ? sm(D.textes.carton.a - 0.1, D.textes.carton.a + 0.1, t) : 0;
       tag({ texte: e.texte, ax: xy[0], ay: xy[1], lx, ly }, sm(e.a, e.a + 0.2, t) * (1 - sm(e.b - 0.2, e.b, t)) * (1 - carton));
     });
@@ -212,7 +216,7 @@
       if (w > 0 && w < 1) { g.save(); g.fillStyle = 'rgba(230,240,255,0.55)'; g.fillRect(W * w - 2, 0, 4, H); g.restore(); }
     } else vue(t, p, s, 'exterieur');
     inserts(t, s); jauge(t, s); question(t); autorite(t); carton(t);
-    vignette(0.6); grain(Math.floor(t * 12));
+    vignette(D.jour ? 0.25 : 0.6); grain(Math.floor(t * 12));
     if (!MUET) D.textes.sous_titres.forEach(([a, b, l]) => sousTitre(l, t, a, b));
   }
 
