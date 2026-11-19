@@ -16,3 +16,4 @@
 - Avis de h sur le film (19/11 17:15Z, avant publication) : « ça ressemble beaucoup plus à un Reel que je pourrais regarder
   moi-même » ; « l'exception de l'hiver avec la passe D de comment GUIDE and I send it to you, j'ai aimé, c'était smooth ».
 - Feu vert : « publie! top » (17:14Z). Publication 19/11 17:25Z.
+- Biais connu : h l'envoie à son père (« qui avant parquait en P ») dès la sortie : au moins 1 partage hors algorithme.
