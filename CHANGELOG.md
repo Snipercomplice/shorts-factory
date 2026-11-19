@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Pitch P v4 : écrit en fonctions (h), fin GUIDE + abonnement + envoi, exception du gel (manuel Kia).
 - 19/11 · Leçons actives : « Fonctions, pas formules » précisée (h 15:46Z) : la tournure se choisit selon ce que le Reel demande, la même peut revenir ; contrôle anti-répétition retiré.
 - 19/11 · Leçons actives : « Fonctions, pas formules » (h 19/11 15:45Z) : une consigne, une recette ou une méthode tierce se lit en fonctions ; chaque Reel invente sa tournure. Recette inchangée.
 - 19/11 · Recherche : correction (h) : l'accroche de Kallaway = 3 fonctions à mille tournures ; nous recopions une seule tournure (écart n° 0 ajouté). Aucune règle changée.
