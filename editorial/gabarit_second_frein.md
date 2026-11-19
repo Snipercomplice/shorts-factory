@@ -1,7 +1,10 @@
-# Gabarit « second frein » : 5 Reels, le sujet est la seule variable
+# Gabarit « second frein » : 10 Reels, le sujet est la seule variable
 
 **Statut : VALIDÉ par h le 18/11 19:24Z** (carte « Valider le gabarit second frein pour les 5 prochains Reels ? », réponse
 « Oui, monté par le moteur ») : tout ce qui suit est figé, et le **montage est fait par le moteur réalisateur** (§ 7).
+**Étendu à 10 Reels par h le 19/11 01:30Z** (carte « Gabarit à 10 Reels, pince continue ») après une critique externe :
+verdict sur 10 (§ 8), note de h sur chaque pitch avant le script (§ 6 bis), mesures ajoutées (§ 8). Partout où ce
+fichier dit « les 5 Reels », lire « les 10 Reels ».
 Demande de h (18/11 19:13Z) : refaire la recette de la pédale de frein qui a fait 34 k (« on l'avait faite sur des
 nouveautés reçues et sur des constats des Reels percés »). Ce fichier fige **ce qui a été fait** pour
 `en_ep67_epbbrake` (« le second frein », IG 17/11 13:43Z), relu dans le dépôt, la PR #343 et le journal. Il ne
@@ -131,9 +134,17 @@ le problème (0,42 s), le geste (≈ 20,8 s), le résultat (≈ 24,3 s, suivi de
 - **Un Reel par jour**, vers 13:40Z (8 h 40 à New York), **aucun autre Reel dans les 5 h avant ni après**.
 - Pitch accepté par h, pronostic de h avant les vues, publication sur son « publie ».
 
-## 7. Ce qui n'entre pas pendant les 5 Reels
+## 6 bis. Porte humaine sur le pitch (h 19/11 01:30Z)
+- Avant d'écrire le script, h note chaque pitch du gabarit : **< 3 k**, **3-10 k** ou **> 10 k** (vues Instagram à H+24).
+- Une note **< 3 k tue le pitch** : pas de script, pas de voix, on passe au candidat suivant. Les autres notes passent.
+- La note est écrite dans `mesures/bilans_reels.md` (ligne du Reel) avant tout relevé ; elle sert aussi de pronostic de h
+  au sens du § 6 et sera comparée aux vues au verdict (h est-il meilleur prédicteur que les portes ? n ≈ 10, indicatif).
+- Pourquoi : nos juges IA ne prédisent rien (ρ ≈ 0) et h n'a donné de note chiffrée avant les vues que pour 4 Reels ;
+  la critique suppose que h prédit mieux, le test le mesure au lieu de le supposer.
+
+## 7. Ce qui n'entre pas pendant les 10 Reels
 Aucune règle nouvelle, même de h, sauf une erreur de fait ou de droits (bloquante comme toujours). Une idée nouvelle va
-dans une liste « après le gabarit » en bas de ce fichier. Suspendus pour ces 5 Reels, côté sujet, script et voix : T1-T7
+dans une liste « après le gabarit » en bas de ce fichier. Suspendus pour ces 10 Reels, côté sujet, script et voix : T1-T7
 (cinq temps, autorité muette, 55-72 mots), règle des 2 s, croyance en « je », envoi subtil, portes ajoutées du moteur à
 sujets ; et aussi le test d'ouverture (reprend après) et le gel du 18/11 02:57 pour les Reels faits au gabarit. Côté
 montage, ce sont les règles du moteur réalisateur qui s'appliquent (ci-dessous).
@@ -141,9 +152,9 @@ montage, ce sont les règles du moteur réalisateur qui s'appliquent (ci-dessous
 - **Moteur à scripts** : peut remplir les six phrases du § 2 (ou la variante § 2 bis) ; ses portes ne réécrivent rien.
 - Variante § 2 bis : si le moteur réalisateur verrouillé ne sait pas rendre un film de plus de 30 s, c'est un bogue qui
   empêche le rendu (correction permise, notée ici).
-- **Moteur réalisateur : il monte les 5 Reels** (choix de h, 18/11 19:24Z), avec ses propres règles (R-coupe, R-jauge,
+- **Moteur réalisateur : il monte les 10 Reels** (choix de h, 18/11 19:24Z), avec ses propres règles (R-coupe, R-jauge,
   R-creux, R-fin, R-son, le chef), **dans la version de `main` au commit `61d21f7`** (`tools/moteur_realisateur.py` et
-  `tools/realisateur_canvas.js` tels qu'au commit `3b4b663`). Aucune modification du moteur pendant les 5 Reels, sauf un
+  `tools/realisateur_canvas.js` tels qu'au commit `3b4b663`). Aucune modification du moteur pendant les 10 Reels, sauf un
   bogue qui empêche le rendu (noté ici). Il reçoit le script, la voix et les dessins du gabarit et ne les modifie pas.
 - Comment le script du § 2 tient dans R-fin (résultat à 82-88 %, fin ≤ 1,5 s après) : le résultat se joue **sous la
   phrase d'envoi** (l'aiguille descend de ≈ 24 s à ≈ 27 s), il est acquis à la fin de la phrase, le carton suit. On ne
@@ -152,24 +163,41 @@ montage, ce sont les règles du moteur réalisateur qui s'appliquent (ci-dessous
   Les contrôles du moteur (`controle`, le chef, `contraste_pic.py`) font partie du montage ; `spectateur.py` ne sert
   qu'à titre d'information et ne fait modifier ni le script ni la voix.
 
-## 8. Le verdict, écrit avant le premier Reel
-- Mesure : vues Instagram à H+24 de chacun des 5 Reels ; jugement une fois le 5e à H+24, sur l'ensemble.
-- **Critère : au moins 1 Reel sur 5 au-dessus de 10 k** → le gabarit bat les règles d'aujourd'hui (0 sur 4 jugeables depuis
-  le 17/11). Sous ce taux, une série de 5 n'aurait qu'environ 23 % de chances de le passer par hasard (si p ≈ 5 %).
-- Limite écrite d'avance : au taux d'avant le 17/11 (6 sur 23 ≈ 26 %), une série de 5 passe ce critère 78 fois sur
-  100 par hasard. **1 sur 5 dit donc « mieux qu'aujourd'hui », pas « aussi bon que le second frein »** ; 2 sur 5 ou plus
-  dirait qu'on retrouve le niveau d'avant (≈ 39 % par hasard).
-- 0 sur 5 : ce n'était pas la forme ; on regarde le sujet et la période, et on ne change pas de recette pour autant
-  sans h.
+## 8. Le verdict, écrit avant le premier Reel (porté à 10 Reels le 19/11 01:30Z, avant le Reel 2)
+- Mesure : vues Instagram à H+24 de chacun des 10 Reels ; jugement une fois le 10e à H+24, sur l'ensemble. Le Reel 1
+  (air recyclé, sorti avant l'extension) compte.
+- **Validé : au moins 3 Reels sur 10 au-dessus de 10 k, ou médiane des 10 au-dessus de 5 000 vues.** Au taux d'après
+  le 16/11 midi (1 sur 16 ≈ 6 %), 3 sur 10 n'arrivent par hasard que 2 fois sur 100 ; au taux historique (8 sur 59 ≈
+  14 %), 14 fois sur 100. La médiane > 5 000 est plus de deux fois la médiane historique (2 298 vues).
+- **Zone grise : exactement 2 sur 10 au-dessus de 10 k, ou percée seulement sur Facebook** (≥ 10 k FB, < 10 k IG) :
+  on ne conclut pas, h décide de prolonger ou d'arrêter.
+- **Réfuté : au plus 1 sur 10 au-dessus de 10 k et médiane sous 3 500** : la forme du second frein ne remonte pas le
+  taux ; avec 10 sujets différents passés par la note de h, la cause la plus probable devient le format lui-même
+  (film Canvas, sujet d'astuce), et le chantier suivant est de tester un autre format, pas une autre règle de script.
+- Limites écrites d'avance : si le vrai taux du gabarit est 30 %, le critère « 3 sur 10 » ne le voit que 62 fois sur
+  100 (puissance faible) ; au taux d'avant le 17/11 (≈ 26 %), une série de 10 le passerait une fois sur deux par
+  hasard. « Validé » dit donc « mieux qu'aujourd'hui », pas « aussi bon que la période pince ».
 - Limite due au montage du moteur : si le verdict est bon, c'est « gabarit + moteur » qui a marché ; s'il est mauvais,
   on ne saura pas séparer le gabarit du montage. On l'accepte (choix de h).
-- Relevés à noter aussi (pas de verdict sur eux) : partages IG, vues FB, abandon à 3 s, % regardé.
-- Limite de la révision du 19:53Z : si des Reels « décision » entrent dans les 5, le sujet n'est plus la seule variable
-  (le script change avec lui). Le critère ≥ 1 sur 5 > 10 k reste ; on notera séparément les Reels « objet » et
-  « décision », sans conclure sur un groupe de moins de 3.
+- Relevés à noter pour chaque Reel (pas de verdict sur eux, mais rapportés au verdict) : partages IG, **enregistrements
+  ‰ vues** (colonne `enregistrements` de `stats_reels.csv`), vues FB, abandon à 3 s, % regardé, note de h (§ 6 bis).
+- **Courbe de rétention à H+24** : l'API ne la donne pas ; h fait une capture de l'écran « Statistiques » du Reel dans
+  l'appli Instagram et la dépose dans le fil ; Claude note où la courbe tombe (s) dans le bilan.
+- **Commentaires** : dès qu'un Reel passe 10 k, on relève le texte des 20 premiers commentaires (skill
+  `commentaires-short`, ou capture de h tant que la lecture par l'API n'est pas outillée) et on note ce qu'ils disent du
+  sujet (surprise, désaccord, personne citée).
+- Limite de la révision du 19:53Z : si des Reels « décision » entrent dans les 10, le sujet n'est plus la seule variable
+  (le script change avec lui). Le critère reste ; on notera séparément les Reels « objet » et « décision », sans
+  conclure sur un groupe de moins de 3.
+- Ancien critère (18/11 19:24Z, remplacé) : ≥ 1 sur 5 > 10 k ; il passait 78 fois sur 100 par hasard au taux d'avant le
+  17/11, d'où l'extension.
 
-## Après le gabarit (idées notées pendant les 5 Reels, appliquées seulement après le verdict)
+## Après le gabarit (idées notées pendant les 10 Reels, appliquées seulement après le verdict)
 - 18/11 · Reel « How much time does speeding actually save you? » (@neuronvisuals, 1,29 M à J+8 ; analyse
   `recherche/reel_DfkP-8PRko8/analyse.md`) : 1 M sans objet, sans enjeu corps à 0 s (danger en chute à 84 %), sans geste
   ni autorité dite. **Appliqué dès le 18/11 19:53Z sur demande de h** (§ 1, § 2, § 2 bis) au lieu d'attendre le verdict.
-- 19/11 00:38Z (h, « en parallèle ») : les échantillons de la méthode pince tournent en bras séparé, le soir, au moins 5 h après le Reel du gabarit ; ils ne comptent pas dans les 5 et ne changent rien au gabarit. Écart déjà noté : le Reel 1 (air recyclé) est sorti 2 h 28 après le rétroviseur, sur décision de h (biais à rappeler au verdict).
+- 19/11 00:38Z (h, « en parallèle ») : les échantillons de la méthode pince tournent en bras séparé, le soir, au moins 5 h après le Reel du gabarit ; ils ne comptent pas dans les 10 et ne changent rien au gabarit. Écart déjà noté : le Reel 1 (air recyclé) est sorti 2 h 28 après le rétroviseur, sur décision de h (biais à rappeler au verdict).
+- 19/11 01:30Z (h, carte « Gabarit à 10 Reels, pince continue », après une critique externe collée par h) : série
+  portée à 10, verdict § 8 réécrit, note de h sur chaque pitch (§ 6 bis), enregistrements, courbe de rétention et
+  commentaires relevés. Non retenus de la critique : filtre « panique + fonction cachée » à 5 portes (ajusté sur 4 cas,
+  les critères du § 1 restent), pause de la pince (h la garde le soir). Audit : `audit/audit_complet_2026-11-19.md` § 9.
