@@ -247,7 +247,7 @@ def diagnostic():
                 nous = (x.get("from") or {}).get("id") in ids_moi
                 print(f"  {niveau} {x['id']} de {court((x.get('from') or {}).get('id'))} {x['timestamp'][:16]}Z {age} « {t[:30]} » regex={demande_guide(t, r['mot'])} "
                       f"masqué={c.get('hidden')} de_nous={nous} vu_par_tourner={niveau == 'commentaire'} "
-                      f"état={e['commentaires'].get(x['id'], '-')}")
+                      f"état={ {k: (court(v) if k == 'igsid' else v) for k, v in e['commentaires'].get(x['id'], {}).items()} or '-'}")
     print("\nconversations des 48 dernières heures :")
     for conv in pages("me/conversations", platform="instagram", fields="id,updated_time", limit=25):
         if date_ig(conv["updated_time"]) < maintenant() - timedelta(hours=48):
