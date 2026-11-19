@@ -11,7 +11,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 ## Hypothèses écrites avant publication
 - Pronostic Claude : P(> 10 k à H+24) ≈ 25 %, P(> 100 k) ≈ 4 %. Raisons : enjeu corps fort et geste fait à chaque carrefour, autorité forte ; mais demande faible (aucune vidéo au million sur la question exacte, moteur à sujets « aucune preuve de demande ») et l'objet se voit moins qu'une pédale (on montre une habitude, pas une panne).
 - Compte pour le verdict du gabarit : ≥ 1 des 5 > 10 k à H+24.
-- Pronostic de h : à demander APRÈS qu'il a vu le film et AVANT qu'il voie les vues.
+- Pronostic de h : 3-10 k (« Les roues je dirais 3k », 19/11 09:56:51Z, film v3 vu, avant les vues).
 
 ## Publication
 - Arrêté par h le 19/11 01:44Z (« Suivant, l'illustration n'est pas assez qualitative »), après trois versions de l'ouverture (v2 : la conséquence dès le début, idée de h ; v3 : choc plus long). Puis repris : h 19/11 09:48Z « Les roues … sont OK … ça passe » → Reel 2 des 10, programmé 19/11 13:40Z.
