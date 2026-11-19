@@ -1,0 +1,434 @@
+<!doctype html>
+<!-- Échantillon pince n° 1 « lave-glace à l'eau » : DESSIN DE PRODUCTION (skill film-canvas, méthode de la pince : recherche/2026-11-18_methode_pince.md § 1).
+     Pitch accepté par h (editorial/selection/2026-11-19_lave_glace_eau.md, « go! » 19/11 00:09Z, « il faut donner le sentiment d'urgence »).
+     Voix Kore montée (voix/voix_montee.wav à 0 s ; repères voix/reperes.json). Ouverture = la conséquence d'abord (vitre qui blanchit sur l'autoroute),
+     puis le réservoir qu'on remplit d'eau (« What's in your washer tank right now? »).
+     Deux lieux reliés : le poste de conduite (vue du siège, même cadre en P0, P2, P5) et le compartiment moteur vu de dessus (P1, P4) ; un insert manuel (P3).
+     Faits : Mazda3 2018 « Owner Maintenance Precautions » ; Kia MQ4a 2026 ; Hyundai LX3 2026 (voir PREPRODUCTION.md).
+     Rendu : node tools/rendu_html.mjs essais/lave_glace/film.html sortie.mp4 --fps 30   (?muet : sans sous-titres)
+     Images : node tools/rendu_html.mjs essais/lave_glace/film.html x --frames 0.6,13.6,27.5 --out dossier/ -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const MUET = /muet/.test(location.search);
+// coupes : P0 vitre qui blanchit · P1 réservoir (eau) · P2 la route, le jet gèle · P3 manuel · P4 réservoir (liquide) · P5 route nette
+const SS = [0, 2.32, 7.2, 15.62, 21.25, 25.98, 29.7];
+window.DUR = SS[SS.length - 1]; window.SHOTS = SS; window.COUPES = SS.slice(1, -1);
+const SUBS = [[0.27, 1.45, ['What\'s in your washer tank']], [1.48, 2.25, ['right now?']], [2.48, 3.2, ['Plain water?']],
+  [3.44, 4.55, ['It\'s forty out.']], [4.66, 5.68, ['Way above freezing…']], [5.72, 6.95, ['so it\'s fine, right?']],
+  [7.3, 8.45, ['But on cold glass,']], [8.51, 9.88, ['that spray can freeze']], [9.93, 11.65, ['right where you look.']],
+  [11.89, 12.68, ['And your wipers']], [12.71, 13.72, ['smear it white.']], [13.79, 15.4, ['At highway speed.']],
+  [15.97, 17.45, ['Mazda\'s manual warns:']], [17.57, 18.42, ['below forty degrees,']], [18.45, 19.42, ['it can blur your view']], [19.45, 20.95, ['and cause an accident.']],
+  [21.45, 22.35, ["Dad's trick:"]], [22.43, 23.45, ['when it\'s cold,']], [23.57, 25.25, ['washer fluid with antifreeze.']], [25.37, 26.05, ['Nothing else.']],
+  [26.33, 27.6, ['Now send this to someone']], [27.62, 29.2, ['who still fills it with water.']]];
+
+// ------------------------------------------------------------------ poste de conduite (vue du siège, de nuit, autoroute)
+const HOR = 780, VPX = 560;                                // horizon, point de fuite
+const GL = { top: 240, bot: 1395 };                         // pare-brise visible
+const JETS = [[370, 1290], [730, 1290]];                    // gicleurs (sur le capot, au pied de la vitre)
+const HIT = [[400, 960], [700, 950]];                       // où le jet touche la vitre
+const PIV = [[230, 1395], [640, 1395]], BLADE = [640, 600]; // essuie-glaces : pivots, longueurs
+let FROST = null;
+
+function makeFrost() {                                      // givre : voile laiteux en plaques + fines fougères, calculé une fois
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1200; const q = c.getContext('2d');
+  let k = 0; const R = () => rnd(++k * 1.37);
+  q.fillStyle = 'rgba(214,226,238,0.42)'; q.fillRect(0, 0, 1080, 1200);
+  for (let i = 0; i < 900; i++) { const x = R() * 1080, y = R() * 1200, r = 10 + R() * 60;
+    q.fillStyle = rad(x, y, 0, r, [[0, `rgba(236,244,252,${0.10 + R() * 0.22})`], [1, 'rgba(236,244,252,0)']]); q.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  function branch(x, y, a, len, w, depth) {
+    if (depth > 3 || len < 6) return;
+    let px = x, py = y; const n = Math.ceil(len / 7);
+    q.strokeStyle = `rgba(248,252,255,${0.16 + 0.08 * (3 - depth)})`; q.lineWidth = w; q.beginPath(); q.moveTo(px, py);
+    for (let i = 0; i < n; i++) {
+      a += (R() - 0.5) * 0.18; px += Math.cos(a) * 7; py += Math.sin(a) * 7; q.lineTo(px, py);
+      if (i % 2 === 0) { for (const sd of [-1, 1]) { const b = a + sd * 1.0, l = (len - i * 7) * 0.22; q.moveTo(px, py); q.lineTo(px + Math.cos(b) * l, py + Math.sin(b) * l); q.moveTo(px, py); } }
+      if (R() < 0.08) { q.stroke(); branch(px, py, a + (R() < 0.5 ? -1 : 1) * 0.8, len * 0.5, w * 0.7, depth + 1); q.beginPath(); q.moveTo(px, py); }
+    }
+    q.stroke();
+  }
+  for (let i = 0; i < 70; i++) branch(R() * 1080, R() * 1200, R() * TAU, 80 + R() * 160, 1.6, 0);
+  for (let i = 0; i < 3000; i++) { q.fillStyle = `rgba(250,253,255,${0.12 + R() * 0.35})`; q.fillRect(R() * 1080, R() * 1200, 1 + R() * 2, 1 + R() * 2); }
+  return c;
+}
+let FMASK = null;
+let TMP = null;
+
+function sky() {
+  g.fillStyle = lin(0, GL.top, 0, HOR, [[0, '#070B14'], [1, '#1A2234']]); g.fillRect(0, 0, 1080, HOR + 2);
+  for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(230,236,250,${0.15 + rnd(i + 3) * 0.4})`; g.fillRect(rnd(i) * 1080, GL.top + rnd(i + 9) * (HOR - GL.top - 120), 2, 2); }
+  g.fillStyle = rad(VPX, HOR, 10, 520, [[0, 'rgba(120,135,170,0.22)'], [1, 'rgba(120,135,170,0)']]); g.fillRect(0, GL.top, 1080, HOR - GL.top + 40);
+}
+function trees(scroll) {                                    // silhouettes de sapins le long de la route, qui défilent
+  for (const sd of [-1, 1]) for (let i = 0; i < 14; i++) {
+    const z = ((i / 14 + scroll * 0.9 + (sd > 0 ? 0.035 : 0)) % 1), d = Math.pow(z, 2.2);
+    const x = VPX + sd * (150 + 1700 * d), y = HOR + 6 + 900 * d, h = 60 + 1500 * d;
+    g.fillStyle = `rgba(6,9,14,${0.75 + 0.25 * z})`; g.beginPath(); g.moveTo(x, y - h); g.lineTo(x - h * 0.28, y); g.lineTo(x + h * 0.28, y); g.fill();
+  }
+}
+function road(scroll, lights) {
+  g.fillStyle = lin(0, HOR, 0, 1400, [[0, '#1C222C'], [1, '#2A303A']]);
+  g.beginPath(); g.moveTo(VPX - 24, HOR); g.lineTo(VPX + 24, HOR); g.lineTo(1500, 1420); g.lineTo(-420, 1420); g.fill();
+  g.fillStyle = 'rgba(205,214,228,0.75)';                    // congères grises sur les bas-côtés
+  g.beginPath(); g.moveTo(VPX - 30, HOR); g.lineTo(-420, 1420); g.lineTo(-600, 1420); g.lineTo(VPX - 60, HOR); g.fill();
+  g.beginPath(); g.moveTo(VPX + 30, HOR); g.lineTo(1500, 1420); g.lineTo(1700, 1420); g.lineTo(VPX + 60, HOR); g.fill();
+  const P = (u, z) => { const d = Math.pow(z, 2.1); return [VPX + (u) * (20 + 1800 * d), HOR + 640 * d]; };
+  for (let i = 0; i < 9; i++) {                             // pointillés de voie qui viennent vers nous
+    const z0 = (i / 9 + scroll) % 1, z1 = z0 + 0.035; if (z1 > 1) continue;
+    const a = P(-0.12, z0), b = P(-0.12, z1), w0 = 2 + 26 * Math.pow(z0, 2.1), w1 = 2 + 26 * Math.pow(z1, 2.1);
+    g.fillStyle = `rgba(240,236,220,${0.5 + 0.4 * z0})`; g.beginPath(); g.moveTo(a[0] - w0, a[1]); g.lineTo(a[0] + w0, a[1]); g.lineTo(b[0] + w1, b[1]); g.lineTo(b[0] - w1, b[1]); g.fill();
+  }
+  g.strokeStyle = 'rgba(232,200,90,0.8)'; g.lineWidth = 7; g.beginPath(); g.moveTo(VPX - 32, HOR); g.lineTo(-300, 1420); g.stroke();   // ligne jaune (bord de la chaussée en face)
+  g.save(); g.globalCompositeOperation = 'screen';         // nos phares sur la route
+  g.fillStyle = rad(VPX + 60, 1180, 30, 700, [[0, `rgba(255,236,200,${0.30 * lights})`], [1, 'rgba(255,236,200,0)']]);
+  g.beginPath(); g.moveTo(VPX - 40, HOR + 60); g.lineTo(VPX + 160, HOR + 60); g.lineTo(1300, 1400); g.lineTo(-100, 1400); g.fill(); g.restore();
+}
+function oncoming(z, glare) {                               // phares d'en face : z 0 (loin) → 1 (près)
+  const d = Math.pow(z, 2.0), x = VPX - 70 - 760 * d, y = HOR + 8 + 360 * d, sp = 10 + 210 * d, r = 6 + 70 * d;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const sd of [-1, 1]) {
+    g.fillStyle = rad(x + sd * sp, y, 0, r * (3 + 5 * glare), [[0, 'rgba(255,252,240,0.95)'], [0.18, 'rgba(255,245,215,0.55)'], [1, 'rgba(255,240,200,0)']]);
+    g.beginPath(); g.arc(x + sd * sp, y, r * (3 + 5 * glare), 0, TAU); g.fill();
+  }
+  g.restore();
+  return [x, y];
+}
+function cabin(speed) {                                     // cadre de l'habitacle : montants, pavillon, capot, tableau de bord, volant
+  g.fillStyle = '#0B0E13';
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(1080, 0); g.lineTo(1080, 240); g.quadraticCurveTo(540, 205, 0, 240); g.fill();
+  g.beginPath(); g.moveTo(0, 220); g.lineTo(140, 240); g.lineTo(-10, 1410); g.fill();     // montant A gauche
+  g.beginPath(); g.moveTo(1080, 220); g.lineTo(940, 240); g.lineTo(1090, 1410); g.fill(); // montant A droit
+  g.fillStyle = lin(0, 1290, 0, 1400, [[0, '#2C3440'], [1, '#161B22']]);                  // capot (bord arrière)
+  g.beginPath(); g.moveTo(-10, 1395); g.quadraticCurveTo(540, 1270, 1090, 1395); g.lineTo(1090, 1420); g.lineTo(-10, 1420); g.fill();
+  for (const [x, y] of JETS) { g.fillStyle = '#0A0C10'; g.beginPath(); g.ellipse(x, y + 22, 16, 7, 0, 0, TAU); g.fill(); }
+  g.fillStyle = lin(0, 1400, 0, 1920, [[0, '#151A21'], [1, '#07090C']]); g.beginPath(); g.moveTo(-10, 1420); g.quadraticCurveTo(540, 1385, 1090, 1420); g.lineTo(1090, 1920); g.lineTo(-10, 1920); g.fill();
+  g.strokeStyle = 'rgba(120,140,170,0.18)'; g.lineWidth = 3; g.beginPath(); g.moveTo(40, 1428); g.quadraticCurveTo(540, 1394, 1040, 1428); g.stroke();
+  g.fillStyle = rad(540, 1760, 40, 420, [[0, 'rgba(90,160,230,0.10)'], [1, 'rgba(90,160,230,0)']]); g.fillRect(0, 1450, 1080, 470);   // lueur du combiné
+  g.strokeStyle = '#030406'; g.lineWidth = 78; g.beginPath(); g.arc(540, 2330, 680, Math.PI * 1.18, Math.PI * 1.82); g.stroke();   // jante du volant
+  g.strokeStyle = 'rgba(160,175,195,0.14)'; g.lineWidth = 6; g.beginPath(); g.arc(540, 2330, 708, Math.PI * 1.2, Math.PI * 1.8); g.stroke();
+  rr(430, 1404, 220, 62, 14, '#05070A'); g.strokeStyle = 'rgba(90,110,140,0.35)'; g.lineWidth = 2; g.beginPath(); g.roundRect(430, 1404, 220, 62, 14); g.stroke();
+  txt(String(Math.round(speed)), 515, 1436, 48, '#BFE3FF', 0.95, 800); txt('MPH', 596, 1440, 24, '#7FA4C4', 0.9, 700);
+}
+function spray(t, t0, blue) {                               // le jet part des gicleurs et frappe la vitre
+  const u = t - t0; if (u < 0 || u > 0.7) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let j = 0; j < 2; j++) for (let i = 0; i < 46; i++) {
+    const p = cl(u * 3.2 - rnd(i + j * 50) * 0.9); if (p <= 0 || p >= 1) continue;
+    const [x0, y0] = JETS[j], [x1, y1] = HIT[j], sx = (rnd(i + 7 + j) - 0.5) * 170, sy = (rnd(i + 19 + j) - 0.5) * 120;
+    const x = lerp(x0, x1 + sx, p), y = lerp(y0, y1 + sy, p) - 120 * Math.sin(p * Math.PI);
+    g.fillStyle = blue ? `rgba(120,190,255,${0.9 - 0.4 * p})` : `rgba(225,238,250,${0.9 - 0.4 * p})`; g.beginPath(); g.arc(x, y, 3 + 3 * p, 0, TAU); g.fill();
+  }
+  g.restore();
+}
+function drops(cx, cy, n, a, seed, blue) {                  // gouttes posées sur la vitre
+  if (a < 0.01) return;
+  for (let i = 0; i < n; i++) { const x = cx + (rnd(i + seed) - 0.5) * 360, y = cy + (rnd(i + seed + 70) - 0.5) * 260, r = 4 + rnd(i + seed + 9) * 9;
+    g.fillStyle = blue ? `rgba(110,170,240,${0.35 * a})` : `rgba(200,220,240,${0.30 * a})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    g.fillStyle = `rgba(255,255,255,${0.55 * a})`; g.beginPath(); g.arc(x - r * 0.35, y - r * 0.35, r * 0.3, 0, TAU); g.fill(); }
+}
+const wAng = (t, t0, dur) => { if (t < t0) return 0; const p = cl((t - t0) / dur); return Math.sin(p * Math.PI) * 1.72; };   // aller-retour d'un balai (rad)
+function frostLayer(rFrost, smear, maxSweep) {              // givre qui part des points d'impact (bord doux) + voile étalé par les balais
+  if (rFrost < 1 && smear < 0.01) return;
+  if (!FROST) FROST = makeFrost();
+  if (!TMP) { TMP = document.createElement('canvas'); TMP.width = 1080; TMP.height = 1200; FMASK = document.createElement('canvas'); FMASK.width = 1080; FMASK.height = 1200; }
+  const m = FMASK.getContext('2d'); m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, 1080, 1200); m.globalCompositeOperation = 'lighter';
+  for (const [x, y] of HIT) { const r = Math.max(1, rFrost); m.fillStyle = rad(x, y - 200, r * 0.55, r, [[0, 'rgba(0,0,0,1)'], [1, 'rgba(0,0,0,0)']]); m.fillRect(x - r, y - 200 - r, 2 * r, 2 * r); m.fillStyle = 'rgba(0,0,0,1)'; m.beginPath(); m.arc(x, y - 200, r * 0.55, 0, TAU); m.fill(); }
+  const q = TMP.getContext('2d'); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, 1080, 1200);
+  q.drawImage(FROST, 0, 0); q.globalCompositeOperation = 'destination-in'; q.drawImage(FMASK, 0, 0);
+  g.save(); g.beginPath(); g.moveTo(140, 240); g.lineTo(940, 240); g.lineTo(1090, 1400); g.lineTo(-10, 1400); g.clip();
+  g.drawImage(TMP, 0, 200);
+  if (smear > 0.01) {
+    g.beginPath(); for (let j = 0; j < 2; j++) { const [px, py] = PIV[j]; g.moveTo(px, py); g.arc(px, py, BLADE[j] + 30, -0.02, -0.02 - maxSweep, true); g.lineTo(px, py); }
+    g.clip();
+    g.fillStyle = `rgba(212,222,232,${0.9 * smear})`; g.fillRect(0, 200, 1080, 1220);
+    for (let j = 0; j < 2; j++) for (let k = 0; k < 26; k++) { const r = 90 + k * (BLADE[j] / 26); g.strokeStyle = `rgba(${k % 3 ? 240 : 160},${k % 3 ? 246 : 175},${k % 3 ? 252 : 192},${0.32 * smear})`; g.lineWidth = 2 + (k % 4) * 2;
+      g.beginPath(); g.arc(PIV[j][0], PIV[j][1], r, -0.02, -0.02 - maxSweep, true); g.stroke(); }
+  }
+  g.restore();
+}
+function wipers(a1) {                                       // deux balais ; angle 0 = au repos, à plat vers la droite
+  for (let j = 0; j < 2; j++) {
+    const [px, py] = PIV[j], L = BLADE[j], ang = -0.04 - a1, ex = px + Math.cos(ang) * L, ey = py + Math.sin(ang) * L;
+    g.strokeStyle = '#05070A'; g.lineCap = 'round'; g.lineWidth = 16; g.beginPath(); g.moveTo(px, py); g.lineTo(ex, ey); g.stroke();
+    g.strokeStyle = '#1D232C'; g.lineWidth = 6; g.beginPath(); g.moveTo(px, py); g.lineTo(ex, ey); g.stroke();
+    g.fillStyle = '#05070A'; g.beginPath(); g.arc(px, py, 18, 0, TAU); g.fill();
+  }
+}
+// une prise de vue de la route : o = { spray, freeze, freezeDur, wipe, clean, blue, oncomingT, speed }
+function roadShot(t, o) {
+  const scroll = t * 0.55;
+  sky(); trees(scroll * 0.6); road(scroll, 1);
+  const oz = o.oncoming ? cl(o.oncoming(t)) : -1;
+  const frostR = o.freeze != null ? 900 * Math.pow(ss(o.freeze, o.freeze + o.freezeDur, t), 0.8) : 0;
+  const sweepMax = o.wipe != null ? (t < o.wipe ? 0 : Math.min(1.72, 1.72 * cl((t - o.wipe) / 0.42))) : 0;
+  const smear = o.blind ? ss(o.wipe, o.wipe + 0.35, t) : 0;
+  const glare = o.blind ? cl(frostR / 600 + smear) : 0;
+  if (oz >= 0) oncoming(oz, glare);
+  // gouttes avant le gel
+  if (o.spray != null && t > o.spray + 0.25) { const a = o.blind ? 1 - ss(o.freeze, o.freeze + 0.6, t) : 1 - ss(o.wipe, o.wipe + 0.3, t); for (let j = 0; j < 2; j++) drops(HIT[j][0], HIT[j][1], 26, a, 40 + j * 31, o.blue); }
+  if (o.blind) frostLayer(frostR, smear, sweepMax);
+  if (o.blind && smear > 0.01 && oz >= 0) {                  // derrière le voile, les phares d'en face deviennent une grande lueur diffuse
+    const d = Math.pow(oz, 2.0), x = VPX - 70 - 760 * d, y = HOR + 8 + 360 * d;
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(x, y, 10, 260 + 500 * d, [[0, `rgba(255,248,225,${0.55 * smear})`], [1, 'rgba(255,248,225,0)']]); g.fillRect(0, 200, 1080, 1130); g.restore();
+  }
+  spray(t, o.spray, o.blue);
+  wipers((o.wipes || (o.wipe != null ? [o.wipe] : [])).reduce((acc, w) => acc + wAng(t, w, 0.9), 0));
+  cabin(o.speed || 65);
+}
+
+// ------------------------------------------------------------------ compartiment moteur vu de dessus, de nuit, lampe de garage
+const TANK = [640, 1010];                                   // centre du réservoir de lave-glace (monde)
+function engineBay(t, o) {
+  g.fillStyle = '#0C1017'; g.fillRect(-800, -800, 2700, 3600);
+  g.fillStyle = lin(0, 300, 0, 1700, [[0, '#161B23'], [1, '#0F131A']]); g.beginPath(); g.roundRect(60, 330, 960, 1300, 40); g.fill();   // baie
+  // bord du capot levé (en haut) + traverse avant (en bas)
+  g.fillStyle = lin(0, 160, 0, 330, [[0, '#E7E1D3'], [1, '#B9B2A2']]); g.beginPath(); g.moveTo(20, 330); g.lineTo(1060, 330); g.lineTo(1000, 180); g.lineTo(80, 180); g.fill();
+  rr(40, 1620, 1000, 120, 20, '#2A2F37'); g.strokeStyle = 'rgba(150,160,172,0.35)'; g.lineWidth = 3; for (let x = 60; x < 1030; x += 16) { g.beginPath(); g.moveTo(x, 1630); g.lineTo(x, 1730); g.stroke(); }
+  // bloc moteur et couvre-culasse à gauche
+  shadow(30, 'rgba(0,0,0,0.6)', 8, 12); rr(120, 520, 400, 720, 30, '#4B5159'); noShadow();
+  rr(150, 560, 340, 640, 24, lin(150, 0, 490, 0, [[0, '#3A3F47'], [1, '#2C3037']]));
+  g.strokeStyle = 'rgba(120,128,138,0.45)'; g.lineWidth = 7; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(190 + i * 44, 600); g.lineTo(190 + i * 44, 1160); g.stroke(); }
+  g.fillStyle = '#D9A93A'; g.beginPath(); g.arc(320, 640, 26, 0, TAU); g.fill(); g.fillStyle = '#9C7623'; g.beginPath(); g.arc(320, 640, 14, 0, TAU); g.fill();   // bouchon d'huile
+  // durites
+  g.strokeStyle = '#1A1D22'; g.lineWidth = 34; g.lineCap = 'round'; g.beginPath(); g.moveTo(520, 700); g.bezierCurveTo(620, 690, 700, 560, 860, 520); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 8; g.beginPath(); g.moveTo(520, 690); g.bezierCurveTo(620, 680, 700, 550, 860, 510); g.stroke();
+  // batterie en haut à droite
+  shadow(20, 'rgba(0,0,0,0.5)', 6, 10); rr(700, 400, 260, 190, 16, '#1C1F24'); noShadow(); rr(712, 412, 236, 166, 12, '#2A2E34');
+  for (const [px, c] of [[760, '#B8352C'], [900, '#33373D']]) { g.fillStyle = c; g.beginPath(); g.arc(px, 440, 22, 0, TAU); g.fill(); }
+  // réservoir de lave-glace : plastique blanc translucide, niveau visible, bouchon bleu au pictogramme pare-brise
+  const [X, Y] = TANK, W = 300, H = 420;
+  g.save(); shadow(30, 'rgba(0,0,0,0.6)', 8, 14); g.beginPath(); g.roundRect(X - W / 2, Y - H / 2, W, H, 46); g.fillStyle = 'rgba(214,220,224,0.92)'; g.fill(); noShadow();
+  g.clip();
+  const lvl = o.level, liq = o.liquid;                      // niveau 0-1, couleur du liquide
+  const ly = Y + H / 2 - H * 0.92 * lvl + 6 * Math.sin(t * 7) * o.slosh;
+  g.fillStyle = liq; g.fillRect(X - W / 2, ly, W, H);
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(X - W / 2, ly - 2, W, 5);
+  g.fillStyle = lin(X - W / 2, 0, X + W / 2, 0, [[0, 'rgba(255,255,255,0.25)'], [0.3, 'rgba(255,255,255,0)'], [1, 'rgba(0,0,0,0.25)']]); g.fillRect(X - W / 2, Y - H / 2, W, H);
+  g.strokeStyle = 'rgba(80,90,100,0.45)'; g.lineWidth = 3; for (const f of [0.25, 0.5, 0.75]) { g.beginPath(); g.moveTo(X + W / 2 - 50, Y + H / 2 - H * 0.92 * f); g.lineTo(X + W / 2 - 14, Y + H / 2 - H * 0.92 * f); g.stroke(); }
+  g.restore();
+  g.strokeStyle = 'rgba(70,78,88,0.8)'; g.lineWidth = 4; g.beginPath(); g.roundRect(X - W / 2, Y - H / 2, W, H, 46); g.stroke();
+  // goulot + bouchon bleu (ouvert ou fermé)
+  const NX = X - 40, NY = Y - H / 2 - 20;
+  rr(NX - 50, NY - 10, 100, 70, 14, '#C9CED2');
+  g.fillStyle = '#06080B'; g.beginPath(); g.arc(NX, NY + 18, 38, 0, TAU); g.fill();
+  const cap = o.capOpen;                                    // 0 fermé, 1 ouvert (posé à côté)
+  const cx = lerp(NX, NX - 160, cap), cy = lerp(NY + 18, NY + 70, cap);
+  shadow(14, 'rgba(0,0,0,0.5)', 4, 6); g.fillStyle = '#2F7FD6'; g.beginPath(); g.arc(cx, cy, 52, 0, TAU); g.fill(); noShadow();
+  g.fillStyle = '#4C9BEF'; g.beginPath(); g.arc(cx - 6, cy - 6, 40, 0, TAU); g.fill();
+  washerIcon(cx, cy + 4, 1);
+  if (o.ring > 0.01) { g.strokeStyle = `rgba(255,107,26,${o.ring})`; g.lineWidth = 7; g.setLineDash([16, 12]); g.beginPath(); g.arc(cx, cy, 78 + 8 * Math.sin(t * 8), 0, TAU); g.stroke(); g.setLineDash([]); }
+  return [NX, NY + 18];
+}
+function washerIcon(x, y, s) {                              // pictogramme lave-glace : pare-brise + jet
+  g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = '#F4F1EA'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-26, 10); g.quadraticCurveTo(0, -18, 26, 10); g.stroke();
+  for (const a of [-0.5, 0, 0.5]) { g.beginPath(); g.moveTo(0, 18); g.lineTo(Math.sin(a) * 14, 18 - Math.cos(a) * 20); g.stroke(); }
+  g.restore();
+}
+function jug(t, o) {                                        // bidon tenu par une main gantée ; o.kind 'water' (eau du robinet) / 'fluid' (bleu, flocon)
+  const tilt = o.tilt, [mx, my] = o.mouth;                  // goulot du bidon au-dessus du réservoir
+  g.save(); g.translate(mx, my); g.rotate(-0.25 - 1.15 * tilt);
+  const W = 260, H = 380;
+  shadow(30, 'rgba(0,0,0,0.55)', 10, 18);
+  g.beginPath(); g.roundRect(-W / 2, 40, W, H, 40); g.fillStyle = o.kind === 'water' ? 'rgba(225,235,242,0.55)' : '#2F7FD6'; g.fill(); noShadow();
+  if (o.kind === 'water') {
+    g.save(); g.beginPath(); g.roundRect(-W / 2, 40, W, H, 40); g.clip();
+    g.fillStyle = 'rgba(190,215,235,0.35)'; g.fillRect(-W / 2, 40 + H * (0.15 + 0.6 * tilt), W, H);
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-W / 2, 40, W, H, 40); g.stroke();
+    rr(-90, 200, 180, 90, 12, 'rgba(255,255,255,0.75)'); txt('TAP', 0, 232, 34, '#4A5A6A', 1, 900); txt('WATER', 0, 268, 30, '#4A5A6A', 1, 800);
+  } else {
+    g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(-W / 2 + 18, 60, 30, H - 40);
+    rr(-104, 170, 208, 170, 14, '#F4F1EA');
+    snowflake(0, 215, 30, '#2F7FD6'); txt('WASHER', 0, 276, 30, '#1C2A3A', 1, 900); txt('−20°F', 0, 316, 34, '#2F7FD6', 1, 900);
+  }
+  rr(-36, -10, 72, 60, 10, o.kind === 'water' ? 'rgba(225,235,242,0.8)' : '#2569B5');     // goulot
+  g.restore();
+  // main gantée (et manche, à carreaux pour papa) qui tient la poignée, en haut à droite du bidon
+  const hx = mx + Math.cos(-0.25 - 1.15 * tilt + 1.2) * 300, hy = my + Math.sin(-0.25 - 1.15 * tilt + 1.2) * 300;
+  if (o.plaid) { plaidSleeve([1240, hy - 260], [hx + 40, hy - 20]); }
+  else { g.strokeStyle = '#2B3138'; g.lineWidth = 92; g.lineCap = 'round'; g.beginPath(); g.moveTo(1240, hy - 300); g.lineTo(hx + 40, hy - 20); g.stroke(); }
+  g.save(); g.translate(hx, hy); g.rotate(-0.6);
+  shadow(18, 'rgba(0,0,0,0.5)', 4, 8); g.fillStyle = '#1E1F22'; g.beginPath(); g.ellipse(0, 0, 70, 56, 0, 0, TAU); g.fill(); noShadow();
+  for (let i = 0; i < 4; i++) { g.fillStyle = '#26282C'; g.beginPath(); g.ellipse(-48 + i * 32, -46, 16, 26, 0, 0, TAU); g.fill(); }
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.ellipse(0, 0, 54, 40, 0, 3.6, 5.2); g.stroke();
+  g.restore();
+}
+function plaidSleeve(from, to) {                            // manche en flanelle à carreaux (papa, seule apparition)
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = '#7E2F27'; g.lineWidth = 100; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(to[0], to[1]); g.stroke();
+  const dx = to[0] - from[0], dy = to[1] - from[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+  g.strokeStyle = 'rgba(20,14,12,0.45)'; g.lineWidth = 9;
+  for (let k = 0; k < L; k += 46) { const x = from[0] + dx * k / L, y = from[1] + dy * k / L; g.beginPath(); g.moveTo(x + nx * 48, y + ny * 48); g.lineTo(x - nx * 48, y - ny * 48); g.stroke(); }
+  for (const o of [-26, 0, 26]) { g.strokeStyle = o ? 'rgba(20,14,12,0.4)' : 'rgba(230,190,120,0.35)'; g.lineWidth = o ? 8 : 4; g.beginPath(); g.moveTo(from[0] + nx * o, from[1] + ny * o); g.lineTo(to[0] + nx * o, to[1] + ny * o); g.stroke(); }
+  g.restore();
+}
+function snowflake(x, y, r, col) {
+  g.save(); g.translate(x, y); g.strokeStyle = col; g.lineWidth = 5; g.lineCap = 'round';
+  for (let i = 0; i < 6; i++) { g.rotate(TAU / 6); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -r); g.moveTo(0, -r * 0.55); g.lineTo(-r * 0.25, -r * 0.8); g.moveTo(0, -r * 0.55); g.lineTo(r * 0.25, -r * 0.8); g.stroke(); }
+  g.restore();
+}
+function stream(from, to, col, a) {                         // filet de liquide du bidon au goulot
+  if (a < 0.01) return;
+  g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineCap = 'round';
+  for (let k = 0; k < 3; k++) { g.lineWidth = 22 - k * 6; g.beginPath(); g.moveTo(from[0] + k * 3, from[1]); g.quadraticCurveTo(from[0] - 20, (from[1] + to[1]) / 2, to[0] + 4 * Math.sin(performanceT * 30 + k), to[1]); g.stroke(); }
+  g.restore();
+}
+let performanceT = 0;
+function lamp() {                                           // lampe baladeuse en haut à gauche
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(260, 380, 30, 1200, [[0, 'rgba(255,214,160,0.32)'], [0.5, 'rgba(255,190,120,0.08)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 520, 1250, [[0, 'rgba(6,9,15,0)'], [1, 'rgba(6,9,15,0.62)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function pills(t, list) {                                   // pastilles numérotées de la croyance
+  for (const [n, str, x, y, t0, col] of list) {
+    const u = t - t0; if (u < 0) continue; const sc = 1 + jolt(t, t0, 0.3, 22, 7), a = Math.min(1, u * 8);
+    g.save(); g.font = '800 48px Inter, Arial, sans-serif'; const w = g.measureText(str).width + 130; g.restore();
+    g.save(); g.translate(x, y); g.scale(sc, sc); g.globalAlpha = a;
+    shadow(16, 'rgba(0,0,0,0.5)'); rr(-w / 2, -44, w, 88, 44, 'rgba(14,22,33,0.92)'); noShadow();
+    g.fillStyle = col; g.beginPath(); g.arc(-w / 2 + 44, 0, 30, 0, TAU); g.fill(); g.restore();
+    txt(String(n), x + (-w / 2 + 44) * sc, y + 2, 38 * sc, CREAM, a, 900);
+    txt(str, x + 36 * sc, y + 2, 48 * sc, CREAM, a, 800);
+  }
+}
+function hookText(t) {                                      // 3 mots dès la 1re image, en haut, gardés à travers la coupe vers le réservoir
+  const a = 1 - ss(4.0, 4.3, t); if (a < 0.01) return;
+  const sc = 1 + jolt(t, 0.0, 0.08, 18, 6) + jolt(t, 2.32, 0.06, 18, 6);
+  g.save(); g.translate(540, 330); g.scale(sc, sc); g.globalAlpha = a;
+  g.font = '900 80px Inter, Arial, sans-serif'; const w = g.measureText('WATER IN THERE?').width + 90;
+  rr(-w / 2, -64, w, 128, 32, 'rgba(14,22,33,0.92)'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(-w / 2, -64, w, 128, 32); g.stroke();
+  g.restore(); txt('WATER IN THERE?', 540, 334, 80 * sc, CREAM, a, 900);
+}
+function arrowTo(x0, y0, x1, y1, a) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = ORANGE; g.lineWidth = 10; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 - 140, (y0 + y1) / 2, x1, y1); g.stroke();
+  const d = Math.atan2(y1 - (y0 + y1) / 2, x1 - (x0 - 140)); g.translate(x1, y1); g.rotate(d); g.fillStyle = ORANGE; g.beginPath(); g.moveTo(10, 0); g.lineTo(-28, -20); g.lineTo(-28, 20); g.fill(); g.restore();
+}
+
+// ------------------------------------------------------------------ loupe : coupe de la vitre, la goutte qui gèle
+function loupe(t, t0, t1) {
+  const a = ss(t0, t0 + 0.25, t) * (1 - ss(t1 - 0.25, t1, t)); if (a < 0.01) return;
+  const X = 540, Y = 560, R = 250 * (0.85 + 0.15 * ss(t0, t0 + 0.3, t));
+  g.save(); g.globalAlpha = a;
+  shadow(40, 'rgba(0,0,0,0.7)'); g.fillStyle = '#0B1220'; g.beginPath(); g.arc(X, Y, R, 0, TAU); g.fill(); noShadow();
+  g.save(); g.beginPath(); g.arc(X, Y, R - 6, 0, TAU); g.clip();
+  g.fillStyle = lin(0, Y - R, 0, Y + R, [[0, '#0E1828'], [1, '#132036']]); g.fillRect(X - R, Y - R, 2 * R, 2 * R);
+  // la vitre en coupe : une épaisse bande bleutée froide
+  g.fillStyle = lin(0, Y + 40, 0, Y + 130, [[0, 'rgba(150,190,225,0.55)'], [1, 'rgba(90,130,170,0.65)']]); g.fillRect(X - R, Y + 40, 2 * R, 90);
+  g.strokeStyle = 'rgba(210,235,255,0.7)'; g.lineWidth = 3; g.beginPath(); g.moveTo(X - R, Y + 40); g.lineTo(X + R, Y + 40); g.stroke();
+  for (let i = 0; i < 7; i++) {                             // gouttes qui arrivent, s'écrasent, puis gèlent en cristaux
+    const tl = t0 + 0.15 + i * 0.12, u = t - tl; if (u < 0) continue;
+    const x = X - 190 + i * 64, fall = cl(u / 0.25), y = lerp(Y - 200, Y + 40, fall);
+    const fz = ss(tl + 0.5, tl + 1.1, t);
+    if (fall < 1) { g.fillStyle = 'rgba(190,220,250,0.9)'; g.beginPath(); g.ellipse(x, y - 14, 12, 18, 0, 0, TAU); g.fill(); continue; }
+    const w = 34 + 10 * fz, h = 18 - 4 * fz;
+    g.fillStyle = `rgba(${lerp(170, 240, fz)},${lerp(210, 248, fz)},${lerp(245, 255, fz)},0.95)`; g.beginPath(); g.ellipse(x, Y + 40 - h * 0.6, w, h, 0, Math.PI, TAU); g.fill();
+    if (fz > 0.05) { g.save(); g.globalAlpha = a * fz; g.strokeStyle = '#FFFFFF'; g.lineWidth = 3;
+      for (let k = 0; k < 6; k++) { const an = Math.PI + (k + 0.5) * Math.PI / 6; g.beginPath(); g.moveTo(x, Y + 36); g.lineTo(x + Math.cos(an) * (w + 6) * fz, Y + 36 + Math.sin(an) * (h + 22) * fz); g.stroke(); }
+      g.restore(); }
+  }
+  txt('COLD GLASS', X, Y + 175, 40, '#BFD9F2', 0.95 * a, 900);
+  g.restore();
+  g.strokeStyle = 'rgba(244,241,234,0.9)'; g.lineWidth = 8; g.beginPath(); g.arc(X, Y, R, 0, TAU); g.stroke();
+  g.restore();
+}
+
+// ------------------------------------------------------------------ P3 : le manuel
+function manual(t) {
+  const u = t - SS[3];
+  g.fillStyle = '#0F141C'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.translate(540, 960); g.rotate(-0.03 + 0.008 * u); g.scale(1.0 + 0.012 * u, 1.0 + 0.012 * u); g.translate(-540, -960);
+  shadow(60, 'rgba(0,0,0,0.7)', 0, 30); rr(70, 330, 940, 1220, 18, '#EDE7DA'); noShadow();
+  g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(535, 330, 10, 1220);
+  g.save(); g.font = '900 40px Inter, Arial, sans-serif'; g.fillStyle = '#1C1C1C'; g.textAlign = 'left'; g.fillText('MAINTENANCE', 110, 420); g.restore();
+  g.fillStyle = 'rgba(40,40,40,0.25)'; for (let i = 0; i < 14; i++) g.fillRect(110, 470 + i * 46, 380 - (i % 3) * 50, 14);
+  washerIcon(300, 1260, 2.2); g.save(); g.strokeStyle = '#2A2A2A'; g.globalAlpha = 0.9; g.restore();
+  g.save(); g.font = '900 38px Inter, Arial, sans-serif'; g.fillStyle = '#1C1C1C'; g.textAlign = 'left'; g.fillText('WASHER FLUID', 590, 420); g.restore();
+  g.fillStyle = 'rgba(40,40,40,0.25)'; for (let i = 0; i < 3; i++) g.fillRect(594, 470 + i * 40, 360 - (i % 2) * 60, 12);
+  g.strokeStyle = ORANGE; g.lineWidth = 7; g.strokeRect(580, 630, 410, 640);
+  g.fillStyle = ORANGE; g.beginPath(); g.moveTo(630, 700); g.lineTo(666, 638); g.lineTo(702, 700); g.closePath(); g.fill(); txt('!', 666, 678, 40, '#1C1C1C', 1, 900);
+  g.save(); g.font = '900 42px Inter, Arial, sans-serif'; g.fillStyle = '#1C1C1C'; g.textAlign = 'left'; g.fillText('WARNING', 718, 686); g.restore();
+  const L = ['Below 40°F (4°C),', 'washer fluid without', 'anti-freeze is', 'dangerous: it could', 'cause impaired', 'windshield vision and', 'result in an accident.'];
+  const hl = ss(18.5, 20.4, t);                              // surligneur sur « impaired windshield vision … accident »
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(255,214,60,0.95)';
+  const ws = [250, 330, 330]; for (let k = 0; k < 3; k++) { const w = ws[k] * cl(hl * 3 - k); if (w > 0) g.fillRect(596, 986 + k * 56, w, 46); } g.restore();
+  g.save(); g.font = '600 32px Inter, Arial, sans-serif'; g.fillStyle = '#1C1C1C'; g.textAlign = 'left'; L.forEach((s, i) => g.fillText(s, 600, 780 + i * 56)); g.restore();
+  g.restore();
+  g.fillStyle = rad(700, 1000, 100, 900, [[0, 'rgba(255,200,120,0.10)'], [1, 'rgba(0,0,0,0.45)']]); g.fillRect(0, 0, 1080, 1920);
+}
+
+// ------------------------------------------------------------------ carton final
+function carton(t) {
+  const a = ss(26.9, 27.2, t); if (a < 0.01) return; const sc = 0.92 + 0.08 * ss(26.9, 27.25, t);
+  g.save(); g.globalAlpha = a; g.translate(540, 900); g.scale(sc, sc);
+  rr(-420, -150, 840, 300, 40, 'rgba(14,22,33,0.9)'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(-420, -150, 840, 300, 40); g.stroke();
+  g.restore();
+  txt('COLD OUT?', 540, 840, 84 * sc, CREAM, a, 900); txt('NO WATER.', 540, 960, 100 * sc, ORANGE, a, 900);
+}
+
+function bayCam(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); }
+
+function draw(t) {
+  performanceT = t;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  if (t < SS[1]) {
+    // P0 : la conséquence d'abord. Jet à 0,0 s, givre qui part des impacts, balais qui étalent un voile blanc, phares d'en face noyés, klaxon.
+    const sh = jolt(t, 1.55, 10, 40, 7);
+    g.save(); g.translate(sh, 0);
+    roadShot(t, { spray: 0.0, freeze: 0.22, freezeDur: 0.75, wipe: 0.85, wipes: [0.85, 1.75], blind: true, oncoming: u => 0.45 + 0.35 * ss(0, 2.3, u), speed: 65 });
+    g.restore();
+    vignette(); hookText(t);
+  } else if (t < SS[2]) {
+    // P1 : le réservoir qu'on remplit d'eau du robinet, vu de dessus ; P1b croyance ① JUST WATER ② 40°F, « ✓? »
+    const z = curve([[SS[1], 1.5], [3.4, 1.42], [7.2, 1.36]], t), cx = curve([[SS[1], 650], [7.2, 640]], t), cy = curve([[SS[1], 860], [7.2, 900]], t);
+    g.save(); bayCam(z, cx, cy);
+    const tilt = ss(2.35, 2.7, t) * (1 - ss(4.6, 5.1, t));
+    const mouth = engineBay(t, { level: 0.12 + 0.6 * ss(2.6, 4.7, t), liquid: 'rgba(170,200,225,0.55)', slosh: ss(2.6, 3.0, t) * (1 - ss(5.0, 6.0, t)), capOpen: 1, ring: 0 });
+    const jm = [mouth[0] + 160, mouth[1] - 170 - 260 * (1 - tilt)];
+    stream([jm[0] - 30, jm[1] + 10], [mouth[0], mouth[1]], 'rgba(200,225,245,0.8)', ss(2.6, 2.75, t) * (1 - ss(4.5, 4.7, t)));
+    jug(t, { kind: 'water', tilt, mouth: jm });
+    lamp();
+    g.restore();
+    vignette();
+    hookText(t);
+    if (t < 4.2) arrowTo(330, 430, 470, 610, ss(2.4, 2.6, t) * (1 - ss(3.95, 4.2, t)));
+    pills(t, [[1, 'JUST WATER', 420, 1290, 4.0, '#4C9BEF'], [2, '40°F', 420, 1400, 4.66, '#4C9BEF']]);
+    if (t > 6.5) { const a = ss(6.5, 6.62, t), w = 1 + jolt(t, 6.54, 0.25, 20, 6);   // « ✓? » qui vacille
+      g.save(); g.translate(800, 1345); g.rotate(0.15 * Math.sin(t * 9)); g.scale(w, w); txt('✓?', 0, 0, 96, '#7ED957', a, 900); g.restore(); }
+  } else if (t < SS[3]) {
+    // P2 : même cadre que P0, au calme ; le jet (8,8) gèle sur la vitre (9,4), loupe, les balais étalent (11,9), voile blanc (13,35), phares noyés, klaxon
+    const sh = jolt(t, 13.35, 12, 42, 6) + jolt(t, 15.30, 9, 40, 7);
+    g.save(); g.translate(sh, 0);
+    roadShot(t, { spray: 8.78, freeze: 9.4, freezeDur: 2.2, wipe: 11.95, wipes: [11.95, 12.95, 13.95, 14.95], blind: true, oncoming: u => 0.05 + 0.75 * ss(7.2, 15.4, u), speed: 65 });
+    g.restore();
+    loupe(t, 9.35, 11.75);
+    { const gb = ss(13.3, 15.5, t) * (1 - ss(15.45, 15.62, t)); if (gb > 0.01) { g.save(); g.beginPath(); g.moveTo(140, 240); g.lineTo(940, 240); g.lineTo(1090, 1395); g.lineTo(-10, 1395); g.clip(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(300, 880, 20, 300 + 520 * gb, [[0, `rgba(255,250,232,${0.75 * gb})`], [1, 'rgba(255,250,232,0)']]); g.fillRect(0, 230, 1080, 1180); g.restore(); }
+      const rp = Math.exp(-Math.max(0, t - 15.30) * 3.0) * (t > 15.30 ? 1 : 0); if (rp > 0.01) { g.fillStyle = rad(540, 900, 300, 1100, [[0, 'rgba(200,20,20,0)'], [1, `rgba(200,20,20,${0.5 * rp})`]]); g.fillRect(0, 0, 1080, 1920); } }
+    vignette();
+    if (t > 13.7) { const a = ss(13.75, 13.9, t) * (1 - ss(15.3, 15.6, t)); g.save(); g.translate(540, 1435); g.scale(1 + jolt(t, 13.79, 0.2, 20, 7), 1 + jolt(t, 13.79, 0.2, 20, 7)); g.strokeStyle = `rgba(255,70,60,${a})`; g.lineWidth = 6; g.beginPath(); g.roundRect(-126, -40, 252, 80, 18); g.stroke(); g.restore(); }
+  } else if (t < SS[4]) {
+    manual(t);
+  } else if (t < SS[5]) {
+    // P4 : même réservoir ; la manche à carreaux de papa verse le bidon bleu au flocon, le liquide devient bleu
+    const z = curve([[SS[4], 1.48], [25.98, 1.38]], t), cx = curve([[SS[4], 650], [25.98, 640]], t), cy = curve([[SS[4], 860], [25.98, 900]], t);
+    g.save(); bayCam(z, cx, cy);
+    const tilt = ss(22.35, 22.75, t) * (1 - ss(24.9, 25.4, t)), mix = ss(22.8, 24.6, t);
+    const mouth = engineBay(t, { level: 0.25 + 0.6 * ss(22.7, 24.9, t), liquid: `rgba(${lerp(170, 47, mix)},${lerp(200, 127, mix)},${lerp(225, 214, mix)},${lerp(0.55, 0.9, mix)})`, slosh: ss(22.7, 23.0, t) * (1 - ss(25.3, 25.9, t)), capOpen: 1, ring: 0 });
+    const jm = [mouth[0] + 160, mouth[1] - 170 - 300 * (1 - ss(21.3, 22.4, t))];
+    stream([jm[0] - 30, jm[1] + 10], [mouth[0], mouth[1]], 'rgba(60,140,230,0.9)', ss(22.7, 22.85, t) * (1 - ss(24.8, 25.0, t)));
+    jug(t, { kind: 'fluid', tilt, mouth: jm, plaid: true });
+    lamp();
+    g.restore();
+    vignette();
+  } else {
+    // P5 : même cadre que P0 et P2 : jet bleu, un coup de balai, vitre nette, phares d'en face nets ; carton
+    roadShot(t, { spray: 26.05, freeze: null, wipe: 26.45, blind: false, blue: true, oncoming: u => 0.25 + 0.5 * ss(26, 29.7, u), speed: 65 });
+    vignette();
+    carton(t);
+  }
+  if (!MUET) for (const [a, b, l] of SUBS) caption(l, t, a, b);
+}
+window.draw = draw;
+</script></body></html>
