@@ -14,6 +14,10 @@ Vidéo non conservée (contenu d'autrui) ; ne jamais revoicer ni traduire son sc
   (`Df5p9doiapx`, 30,8 k à l'embed), air recyclé (`Df5e2rimWN4`, 2,2 k), lave-glace (`Df6ztu6H0YH`, 1,8 k) et sur les
   `voix.mp3` du lave-glace et du second frein.
 
+> **Correction 19/11 22:20Z** (`../reel_DfzlY0XMeeN/analyse.md`) : la grille du compte donne **1,1 M lectures** pour ce Reel,
+> 16 fois sa médiane (67 k) : c'était son plus gros succès des 3 derniers mois, pas « son niveau ordinaire ». La limite 1
+> ci-dessous est fausse ; les observations de structure restent valables.
+
 ## Trois limites avant de lire
 1. **Ses vues valent 1,3 fois ses abonnés : c'est son niveau ordinaire**, un compte rodé, sans coup viral. Les
    mécanismes ci-dessous expliquent comment il tient 134 s, pas pourquoi un Reel explose.
