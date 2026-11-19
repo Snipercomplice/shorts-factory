@@ -77,9 +77,10 @@ Poids = effet probable sur la rétention ou la diffusion d'un de nos Reels. Conf
 - **Nous** : un seul lean (valider la croyance) et les mêmes mots d'un Reel à l'autre. h l'avait déjà dit le 15/11
   (« la phrase avec right n'est pas obligatoire ») et le 16/11 (« ça fige le scénario ») ; la règle n'est rattachée à
   aucun contrôle, donc elle revient.
-- **Automatisable** : `tools/moteur_scripts.py` choisit la famille de lean d'après le sujet et refuse une tournure
-  d'accroche déjà utilisée dans les 5 derniers Reels (proposition, décision de h ; le gabarit second frein fige
-  « Most people think » par décision de h jusqu'au bout de ses 10 Reels).
+- **Ce qu'il faut** (h 19/11 15:46Z : « si ça se trouve 2 Reels de suite ont besoin de la même accroche et celui
+  d'après a besoin de quelque chose de différent… c'est un besoin d'adaptabilité ») : choisir la fonction puis la
+  tournure d'après ce que ce sujet et ce spectateur demandent, la même deux fois de suite si elle sert. Aucun quota ni
+  interdit de répétition (proposition retirée).
 
 ### 1. Un mot-clé à commenter, dit et écrit dans la vidéo, seule demande du film (poids fort sur la diffusion, confiance moyenne)
 - **Lui** : « Comment hooks and I'll send it to you » + « Over 700,000 people have watched this » (121-134 s), mot
