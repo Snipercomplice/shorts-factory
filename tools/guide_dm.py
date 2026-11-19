@@ -192,6 +192,12 @@ def verifier():
     return 0
 
 
+def court(i):
+    """Empreinte courte d'un identifiant (comparer sans l'afficher)."""
+    import hashlib
+    return hashlib.sha256(str(i).encode()).hexdigest()[:8] if i else "-"
+
+
 def diagnostic():
     """Lecture seule, sans nom d'utilisateur : pourquoi un commentaire ou un GO n'a rien déclenché."""
     m = moi(); r = reglages(m["username"]); e = lire_etat(); ids_moi = (m["user_id"], m.get("id"))
@@ -216,7 +222,7 @@ def diagnostic():
                     continue
                 age = "< 7 j" if date_ig(x["timestamp"]) >= limite else "> 7 j"
                 nous = (x.get("from") or {}).get("id") in ids_moi
-                print(f"  {niveau} {x['id']} {x['timestamp'][:16]}Z {age} « {t[:30]} » regex={demande_guide(t, r['mot'])} "
+                print(f"  {niveau} {x['id']} de {court((x.get('from') or {}).get('id'))} {x['timestamp'][:16]}Z {age} « {t[:30]} » regex={demande_guide(t, r['mot'])} "
                       f"masqué={c.get('hidden')} de_nous={nous} vu_par_tourner={niveau == 'commentaire'} "
                       f"état={e['commentaires'].get(x['id'], '-')}")
     print("\nconversations des 48 dernières heures :")
@@ -231,7 +237,7 @@ def diagnostic():
         print(f"  {conv['updated_time'][:16]}Z · {len(msgs)} message(s) · étape lue {etape} · rappels {rap} · dernier mot "
               f"{'nous' if de_nous else 'eux'} « {(dernier.get('message') or '')[:25]} »")
         for x in msgs[:4]:
-            qui = "nous" if (x.get("from") or {}).get("id") in ids_moi else "eux"
+            qui = "nous" if (x.get("from") or {}).get("id") in ids_moi else f"eux {court((x.get('from') or {}).get('id'))}"
             print(f"      {x.get('created_time', '')[:16]} {qui} « {(x.get('message') or '(pièce jointe)')[:40]} »")
         if not de_nous:
             igsid = dernier["from"]["id"]
