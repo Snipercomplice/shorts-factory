@@ -22,6 +22,9 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Publié FB 19/11 09:53Z (1838018010571573), IG 09:56Z (17898710700681696), tournée du Mac, sur « sors le lave glace maintenant » de h (09:52Z) ; décalage à 14:40 accepté ensuite par h mais trop tard. 04:56 à New York (heure creuse US) ; H+3 = 12:56Z, H+24 = 20/11 09:56Z ; moins de 5 h avant les roues (gabarit) et froid chez ~10 % du public US seulement : à garder en tête au bilan.
 - Feu vert de h 19/11 09:48Z (« le lave glace sont OK … ça passe »). Créneau : lundi 24/11 22:30Z (h 19/11 01:28Z) ; 50 % du public US sous 40 °F prévus ce jour-là.
 
+## Suite
+- h 19/11 18:15Z : on ne publie plus l'ancienne forme, méthode pince comprise ; bras B arrêté après cet échantillon (n = 1, pas de verdict ≥ 1 sur 3). Les stats de ce Reel restent une donnée pour les nouveaux.
+
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
