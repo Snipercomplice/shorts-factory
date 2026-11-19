@@ -265,9 +265,15 @@ def liste():
 
 
 def derniers_messages(conv_id):
-    r = appel("GET", conv_id, fields="messages.limit(10){id,from,message,created_time}")
+    r = appel("GET", conv_id, fields="messages.limit(10){id,from,to,message,created_time}")
     msgs = r.get("messages", {}).get("data", [])
     return sorted(msgs, key=lambda x: x.get("created_time", ""), reverse=True)   # le plus récent d'abord
+
+
+def est_reponse(t, r):
+    """Notre message est-il le guide ou un rappel « abonne-toi » (et non la relance sous le commentaire) ?"""
+    t = (t or "").strip()
+    return t[:40] in (r["texte_guide"].strip()[:40], r["texte_pas_abonne"].strip()[:40]) or r["url_guide"] in t
 
 
 def lu_dans_conversation(msgs, ids_moi, r):
@@ -282,6 +288,25 @@ def lu_dans_conversation(msgs, ids_moi, r):
     if rappels or any(debut(t) == debut(r["texte_relance"]) for t in nos):
         return "attente", rappels
     return None, 0
+
+
+def deja_servis(ids_moi, r):
+    """IGSID des personnes dont une conversation des 7 derniers jours contient déjà notre relance ou le guide. Le Mac et
+    GitHub Actions n'ont pas le même état local : sans ce contrôle, chacun relançait le même commentaire (essai de h,
+    19/11 : relance reçue deux fois, et le doublon masquait le GO)."""
+    vus = set()
+    for conv in pages("me/conversations", platform="instagram", fields="id,updated_time", limit=25):
+        if date_ig(conv["updated_time"]) < maintenant() - timedelta(days=7):
+            break
+        msgs = derniers_messages(conv["id"])
+        if lu_dans_conversation(msgs, ids_moi, r)[0] is None:
+            continue
+        for x in msgs:                               # la personne, qu'elle ait répondu (from) ou non (to)
+            for q in [x.get("from") or {}] + (x.get("to") or {}).get("data", []):
+                if q.get("id") and q["id"] not in ids_moi:
+                    vus.add(q["id"])
+        time.sleep(0.2)
+    return vus
 
 
 def verrou():
@@ -309,14 +334,26 @@ def _tourner():
     if not r.get("actif") or not r.get("url_guide"):
         print("Arrêt : config/guide.json > actif = false ou url_guide vide (h n'a pas lancé l'envoi)."); return 2
     m = moi(); r = reglages(m["username"]); e = purger(lire_etat()); relances = 0
+    ids_moi = (m["user_id"], m.get("id"))
+    deja = None                                      # personnes qui ont déjà notre relance ou le guide (lu à la demande)
     # 1. relance privée sous chaque nouveau commentaire GUIDE
     for med, c in commentaires_guide(m, r["mot"]):
         if c["id"] in e["commentaires"] or relances >= MAX_RELANCES:
+            continue
+        auteur = (c.get("from") or {}).get("id")
+        if deja is None:
+            deja = deja_servis(ids_moi, r)
+        if auteur and auteur in deja:
+            # Relance déjà partie (autre machine, ou un autre commentaire GUIDE de la même personne) : l'identifiant du
+            # commentaire est celui de la messagerie (vérifié le 19/11), on n'en renvoie pas une seconde.
+            e["commentaires"][c["id"]] = {"igsid": auteur, "relance": maintenant().isoformat(), "deja": True}
+            ecrire_etat(e)
             continue
         try:
             rep = relance_privee(c["id"], r)
             igsid = rep.get("recipient_id")
             e["commentaires"][c["id"]] = {"igsid": igsid, "relance": maintenant().isoformat()}
+            deja.update(x for x in (igsid, auteur) if x)
             if igsid:
                 e["personnes"].setdefault(igsid, {"etape": "attente", "rappels": 0, "depuis": maintenant().isoformat()})
             relances += 1
@@ -331,10 +368,16 @@ def _tourner():
         if date_ig(conv["updated_time"]) < maintenant() - timedelta(hours=24):
             break
         msgs = derniers_messages(conv["id"])
-        if not msgs or msgs[0].get("from", {}).get("id") in (m["user_id"], m.get("id"), None):
-            continue                                 # le dernier mot est déjà le nôtre
-        dernier = msgs[0]; igsid = dernier["from"]["id"]
-        etape_lue, rappels_lus = lu_dans_conversation(msgs, (m["user_id"], m.get("id")), r)
+        eux = [x for x in msgs if (x.get("from") or {}).get("id") not in ids_moi + (None,)]
+        if not eux:
+            continue
+        dernier = eux[0]; igsid = dernier["from"]["id"]
+        # Le dernier mot peut être une relance (doublon d'une autre machine) arrivée après leur GO : on ne regarde que nos
+        # réponses (guide ou rappel) postérieures à leur dernier message (essai réel de h, 19/11 : GO masqué par un doublon).
+        if any(est_reponse(x.get("message"), r) for x in msgs
+               if (x.get("from") or {}).get("id") in ids_moi and x.get("created_time", "") > dernier.get("created_time", "")):
+            continue
+        etape_lue, rappels_lus = lu_dans_conversation(msgs, ids_moi, r)
         p = e["personnes"].get(igsid)
         if p is None:
             if etape_lue is None and not demande_guide(dernier.get("message"), r["mot"]):
