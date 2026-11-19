@@ -3,6 +3,8 @@
 
 Usage :
   python3 tools/guide_dm.py verifier          # lecture seule : compte, Reels < 7 j, commentaires GUIDE, accès messagerie
+  python3 tools/guide_dm.py diagnostic        # lecture seule : ce que l'API voit (commentaires et réponses « guide »,
+                                              # conversations des 48 h, décision que prendrait « tourner ») ; n'envoie rien
   python3 tools/guide_dm.py liste             # liste locale des commentaires GUIDE à traiter (envoi à la main) ; rien n'est envoyé
   python3 tools/guide_dm.py tourner           # envoie (relance privée, contrôle d'abonnement, guide) ; refuse si config/guide.json > actif = false
   python3 tools/guide_dm.py tourner --rapide  # même chose, médias de moins de 7 jours seulement (agent Mac toutes les 60 s,
@@ -190,6 +192,58 @@ def verifier():
     return 0
 
 
+def diagnostic():
+    """Lecture seule, sans nom d'utilisateur : pourquoi un commentaire ou un GO n'a rien déclenché."""
+    m = moi(); r = reglages(m["username"]); e = lire_etat(); ids_moi = (m["user_id"], m.get("id"))
+    print(f"Diagnostic (lecture seule) · compte @{m['username']} · mot {r['mot']} · état local : "
+          f"{len(e['commentaires'])} commentaire(s), {len(e['personnes'])} personne(s)")
+    limite = maintenant() - timedelta(days=7)
+    for i, med in enumerate(pages("me/media", fields="id,timestamp,comments_count,media_product_type,caption", limit=25)):
+        if i >= 8:
+            break
+        print(f"\nmédia {med['id']} {med['timestamp'][:16]}Z {med.get('media_product_type')} "
+              f"commentaires={med.get('comments_count')} « {(med.get('caption') or '')[:40]!s} »")
+        try:
+            coms = list(pages(f"{med['id']}/comments", fields="id,text,timestamp,from,hidden,replies{id,text,timestamp,from}", limit=50))
+        except ErreurAPI as err:
+            print(f"  (champs replies/hidden refusés : {err} ; lecture simple)")
+            coms = list(pages(f"{med['id']}/comments", fields="id,text,timestamp,from", limit=50))
+        print(f"  commentaires lus par l'API : {len(coms)}")
+        for c in coms:
+            for x, niveau in [(c, "commentaire")] + [(y, "  réponse") for y in (c.get("replies") or {}).get("data", [])]:
+                t = x.get("text") or ""
+                if "guide" not in t.lower():
+                    continue
+                age = "< 7 j" if date_ig(x["timestamp"]) >= limite else "> 7 j"
+                nous = (x.get("from") or {}).get("id") in ids_moi
+                print(f"  {niveau} {x['id']} {x['timestamp'][:16]}Z {age} « {t[:30]} » regex={demande_guide(t, r['mot'])} "
+                      f"masqué={c.get('hidden')} de_nous={nous} vu_par_tourner={niveau == 'commentaire'} "
+                      f"état={e['commentaires'].get(x['id'], '-')}")
+    print("\nconversations des 48 dernières heures :")
+    for conv in pages("me/conversations", platform="instagram", fields="id,updated_time", limit=25):
+        if date_ig(conv["updated_time"]) < maintenant() - timedelta(hours=48):
+            break
+        msgs = derniers_messages(conv["id"])
+        if not msgs:
+            print(f"  {conv['updated_time'][:16]}Z : aucun message lisible"); continue
+        etape, rap = lu_dans_conversation(msgs, ids_moi, r)
+        dernier = msgs[0]; de_nous = (dernier.get("from") or {}).get("id") in ids_moi
+        print(f"  {conv['updated_time'][:16]}Z · {len(msgs)} message(s) · étape lue {etape} · rappels {rap} · dernier mot "
+              f"{'nous' if de_nous else 'eux'} « {(dernier.get('message') or '')[:25]} »")
+        for x in msgs[:4]:
+            qui = "nous" if (x.get("from") or {}).get("id") in ids_moi else "eux"
+            print(f"      {x.get('created_time', '')[:16]} {qui} « {(x.get('message') or '(pièce jointe)')[:40]} »")
+        if not de_nous:
+            igsid = dernier["from"]["id"]
+            try:
+                ab = appel("GET", igsid, fields="is_user_follow_business").get("is_user_follow_business")
+                print(f"      abonné : {ab} → tourner enverrait {'le guide' if ab else 'le rappel « abonne-toi »'}"
+                      f"{'' if etape or demande_guide(dernier.get('message'), r['mot']) or igsid in e['personnes'] else ' (NON : conversation jugée sans rapport)'}")
+            except ErreurAPI as err:
+                print(f"      contrôle d'abonnement refusé : {err}")
+    return 0
+
+
 def liste():
     m = moi(); r = reglages(m["username"]); e = lire_etat()
     lignes = []
@@ -319,9 +373,9 @@ def essai(comment_id):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("verifier", "liste", "tourner", "essai"):
+    if not a or a[0] not in ("verifier", "diagnostic", "liste", "tourner", "essai"):
         print(__doc__); sys.exit(1)
     try:
-        sys.exit({"verifier": verifier, "liste": liste, "tourner": tourner}[a[0]]() if a[0] != "essai" else essai(a[1]))
+        sys.exit({"verifier": verifier, "diagnostic": diagnostic, "liste": liste, "tourner": tourner}[a[0]]() if a[0] != "essai" else essai(a[1]))
     except ErreurAPI as err:
         print(f"Erreur API : {err}"); sys.exit(1)
