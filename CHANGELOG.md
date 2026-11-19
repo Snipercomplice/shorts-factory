@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Guide : PDF 23 pages en ligne (underthehood-site e414e00) ; textes des messages privés passés à « 23 pages » et « page 21 » (anciens gardés).
 - 19/11 · Reel « P avant le frein à main » (en_ep81_parkpawl) : feu vert de h (« publie! top »), publication 19/11 18:25 Bruxelles ; fin refaite (téléphone, Follow, avion en papier, Send).
 - 19/11 · Reel « P avant le frein à main » v1 (en_ep81_parkpawl, forme @voiture.expliquee) : voix, film de jour, son, contrôle, comparaison avec ep32 ; page « Parking on a hill » ajoutée au Winter Driving Manual (23 pages, PDF refait).
 - 19/11 · Ceinture v2 (en_ep84_childbelt2) programmée 19/11 23:10Z (feu vert de h 16:59Z) ; ancienne ceinture retirée de Facebook par la tournée : `tools/reprogrammer.py` lit la clé `facebook_annuler` de statut.json et supprime le Reel programmé.
