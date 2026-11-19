@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Mini-guide réparé après l'essai de h (relance reçue deux fois, GO sans réponse) : le Mac et GitHub Actions ne relancent plus deux fois la même personne (lecture des conversations), un GO arrivé avant un doublon est lu ; commande `diagnostic` en lecture seule (aussi dans le workflow « Mini-guide (vérification) »).
 - 19/11 · Mini-guide : réponse en moins d'une minute quand le Mac est allumé (h, carte « Mac toutes les 60 s ») : `tools/guide_dm.py tourner --rapide` + verrou, agent `tools/com.underthehood.guide.plist`, installeur `tools/installer_guide_rapide.sh`.
 - 19/11 · Recherche : carrousel @liz.on.the.web « I gave my Instagram to Claude » décortiqué (`recherche/carrousel_DfOL1KdCOwG/analyse.md`) : prompts sans apport, format carrousel « mot à commenter » noté pour après les tests. Aucune règle changée.
 - 19/11 · Ceinture (en_ep80_childbelt) validée par h (« Top! La c'est bien ») : programmée 20/11 13:40Z (14:40 Bruxelles), exports sur tmp/export-en_ep80_childbelt.
