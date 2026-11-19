@@ -3,9 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Test « forme volant v2 » sur 3 anciens sujets : valider les règles F1-F10 et les 3 sujets (rétro jour/nuit, antipatinage dans la neige, galette), `editorial/forme_volant_v2.md` ; fil « Tester la forme du volant v2 sur anciens sujets »
-- Reel « lave-glace à l'eau » (validé, sort lundi 24/11 à 23:30 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant la sortie ; fil « Retrouver la recette de la période pince »
-- Reel 2 du gabarit « second frein » : noter le pitch « ceinture tirée à fond qui ne fait plus que serrer » (< 3 k, 3-10 k, > 10 k ; < 3 k le tue), `editorial/selection/2026-11-19_ceinture_mode_enfant.md` ; fil « Reproduire la recette du second frein »
+- Reel 3 du gabarit (ceinture en mode siège enfant) : regarder le film `videos/ceinture_enfant/Ceinture_Instagram.mp4`, confirmer ou changer ton pronostic (3-10 k), puis feu vert et créneau (proposé 20/11 14:40 Bruxelles) ; fil « Reproduire la recette du second frein »
 - Reel 1 du gabarit « second frein » (air recyclé, publié 18/11 vers 22:35 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Reproduire la recette du second frein »
 - Reel 7 « tapis d'hiver » (publié 18/11 14:36 Bruxelles, mandat de nuit) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire et publier le Reel de la nuit »)
 - Reel 5 « jusqu'ici » v3 (voiture tombée à l'eau, `videos/eau/v3/Eau_Instagram.mp4`) : bloqué jusqu'aux nouvelles règles (sujets, scripts, « Voir et entendre ») ; rien à faire pour h avant la revérification
