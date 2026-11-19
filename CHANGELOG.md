@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Recherche : fonctions du corps et de la fin d'un Reel (`recherche/2026-11-19_fonctions_corps_fin_reel.md`) : Kallaway, Hoyos, Scott, Galloway + nos 7 courbes ; 6 fonctions convergentes à lire selon la situation ; mot-clé GUIDE ramené à « à tester ». Aucune règle changée.
 - 19/11 · Roues archivées par h sur Instagram (15:52Z) ; ceinture suspendue (même forme) en attendant h.
 - 19/11 · Ceinture : sortie du 20/11 13:40Z confirmée par h après la levée du gabarit des 10.
 - 19/11 · Recette : gabarit second frein des 10 Reels LEVÉ (h 15:49Z « chaque Reel doit avoir son niveau de flexibilité ») : recette.md, en_vigueur.json (gel à 0, hypothèse), gabarit_second_frein.md (statut), CLAUDE.md, leçons actives. Les Reels déjà validés gardent leur film.

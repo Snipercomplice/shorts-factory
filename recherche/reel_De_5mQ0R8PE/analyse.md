@@ -82,7 +82,7 @@ Poids = effet probable sur la rétention ou la diffusion d'un de nos Reels. Conf
   tournure d'après ce que ce sujet et ce spectateur demandent, la même deux fois de suite si elle sert. Aucun quota ni
   interdit de répétition (proposition retirée).
 
-### 1. Un mot-clé à commenter, dit et écrit dans la vidéo, seule demande du film (poids fort sur la diffusion, confiance moyenne)
+### 1. Un mot-clé à commenter, dit et écrit dans la vidéo, seule demande du film (à tester, confiance faible ; d'abord noté « poids fort », corrigé le 19/11 : Scott déconseille toute demande, Galloway ne voit pas de lien engagement-vues, voir `../2026-11-19_fonctions_corps_fin_reel.md`)
 - **Lui** : « Comment hooks and I'll send it to you » + « Over 700,000 people have watched this » (121-134 s), mot
   écrit à l'écran ; légende identique ; abonnement seulement dans la légende. Résultat : 12 922 commentaires, 3,9 % des
   vues ; chaque commentaire est un signal d'engagement et ouvre une conversation privée.
