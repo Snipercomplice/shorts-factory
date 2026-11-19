@@ -14,17 +14,20 @@ Usage :
 
 Parcours (API officielle « Instagram API with Instagram Login », graph.instagram.com, aucun service tiers) :
   1. commentaire contenant le mot GUIDE sur un de nos médias de moins de 7 jours → une « private reply » (un seul message
-     permis par commentaire, dans les 7 jours) qui demande de s'abonner puis de répondre GO ;
+     permis par commentaire, dans les 7 jours) qui demande de s'abonner puis de répondre GO, puis une réponse publique
+     sous le commentaire (« Hi @x! Check your DMs », reponses_commentaire, h 19/11/2026). Pas de like : l'API ne permet
+     que répondre, masquer, supprimer (doc Meta relue le 19/11) ;
   2. la personne répond : c'est son consentement (sans lui, l'API de profil refuse) et la fenêtre de 24 h s'ouvre ;
-  3. GET /{IGSID}?fields=is_user_follow_business → abonné : le guide (bouton vers le PDF) ; sinon : « abonne-toi puis
+  3. GET /{IGSID}?fields=is_user_follow_business → abonné : le guide (texte puis le PDF en pièce jointe, bouton vers la
+     page si la pièce jointe est refusée) ; sinon : « abonne-toi puis
      réponds GO » (au plus 2 fois par personne). Un message direct « guide » sans commentaire suit la même voie.
   Pas de webhook (il exige l'accès avancé, donc un examen de l'app, et un serveur public) : on relit les commentaires et les
   conversations à chaque passage ; délai de réponse = jusqu'à un passage.
   Où ça tourne (17/11/2026) : GitHub Actions, dans le workflow « Stats des Reels » (chaque push sur main, chaque tournée de
   publication, cron horaire), sans le Mac ; la tournée launchd du Mac en secours (toutes les 15 min s'il est allumé).
-  Deux machines, deux états : l'étape 2 relit donc la conversation elle-même (dernier mot déjà le nôtre = rien à faire ;
-  guide déjà envoyé, relance reçue, rappels comptés d'après nos messages) et l'étape 1 compte sur la règle Meta d'un seul
-  message privé par commentaire (un second essai est refusé et noté).
+  Deux machines, deux états : tout se décide d'après la conversation elle-même (decision() : réponse déjà faite à son
+  dernier message, guide déjà envoyé pour cette demande, rappels comptés d'après nos messages) ; l'étape 1 saute un
+  commentaire si notre relance est déjà partie après lui (deja_servis(), essai réel de h du 19/11 : relance en double).
 
 Permissions du jeton : instagram_business_basic, instagram_business_manage_comments, instagram_business_manage_messages.
 Limites Meta (page « Messenger Platform rate limits », relue le 16/11/2026) : 750 private replies par heure, 2 appels/s à
@@ -157,9 +160,29 @@ def envoyer_texte(igsid, texte):
 
 
 def envoyer_guide(igsid, r):
+    """Texte puis le PDF en pièce jointe (type file, pdf ≤ 25 Mo, doc Meta « Send Messages » lue le 19/11/2026 ; h 19/11 :
+    « vérifier qu'on puisse envoyer un pdf direct »). Si la pièce jointe est refusée : bouton vers la page du guide."""
+    if r.get("url_pdf"):
+        envoyer_texte(igsid, r["texte_guide"])
+        try:
+            return appel("POST", "me/messages", {"recipient": {"id": igsid}, "message": {"attachment": {
+                "type": "file", "payload": {"url": r["url_pdf"]}}}})
+        except ErreurAPI as err:
+            print(f"  PDF refusé ({err}) : envoi du lien")
     return appel("POST", "me/messages", {"recipient": {"id": igsid}, "message": {"attachment": {
         "type": "template", "payload": {"template_type": "button", "text": r["texte_guide"],
                                         "buttons": [{"type": "web_url", "url": r["url_guide"], "title": r["bouton"]}]}}}})
+
+
+def reponse_publique(c, r, n):
+    """Réponse visible sous le commentaire (h 19/11 : « une réponse à son commentaire en mode Hi! Check your DMs »).
+    Plusieurs tournures en alternance : la même phrase collée sous des dizaines de commentaires ressemble à du spam.
+    Le like d'un commentaire n'existe pas dans l'API (pages Comment Moderation et IG Comment, 19/11/2026)."""
+    textes = r.get("reponses_commentaire") or []
+    if not textes:
+        return None
+    t = textes[n % len(textes)].replace("{user}", c.get("username") or "").replace("@ ", "").replace("  ", " ").strip()
+    return appel("POST", f"{c['id']}/replies", {"message": t})
 
 
 def relance_privee(comment_id, r):
@@ -239,12 +262,14 @@ def diagnostic():
         for x in msgs[:4]:
             qui = "nous" if (x.get("from") or {}).get("id") in ids_moi else f"eux {court((x.get('from') or {}).get('id'))}"
             print(f"      {x.get('created_time', '')[:16]} {qui} « {(x.get('message') or '(pièce jointe)')[:40]} »")
-        if not de_nous:
-            igsid = dernier["from"]["id"]
+        cible, info = decision(msgs, ids_moi, r)
+        if cible is None:
+            print(f"      tourner ne fait rien : {info}")
+        else:
             try:
-                ab = appel("GET", igsid, fields="is_user_follow_business").get("is_user_follow_business")
-                print(f"      abonné : {ab} → tourner enverrait {'le guide' if ab else 'le rappel « abonne-toi »'}"
-                      f"{'' if etape or demande_guide(dernier.get('message'), r['mot']) or igsid in e['personnes'] else ' (NON : conversation jugée sans rapport)'}")
+                ab = appel("GET", cible["from"]["id"], fields="is_user_follow_business").get("is_user_follow_business")
+                print(f"      abonné : {ab} → tourner enverrait "
+                      f"{'le guide' if ab else ('le rappel « abonne-toi »' if info < MAX_RAPPELS else 'rien (2 rappels faits)')}")
             except ErreurAPI as err:
                 print(f"      contrôle d'abonnement refusé : {err}")
     return 0
@@ -270,43 +295,74 @@ def derniers_messages(conv_id):
     return sorted(msgs, key=lambda x: x.get("created_time", ""), reverse=True)   # le plus récent d'abord
 
 
-def est_reponse(t, r):
-    """Notre message est-il le guide ou un rappel « abonne-toi » (et non la relance sous le commentaire) ?"""
+def genre(t, r):
+    """Lequel de nos messages : "relance", "rappel", "guide" ou None. Les textes changent (h 19/11) : les anciens débuts
+    restent reconnus (config/guide.json > anciens), sinon une conversation en cours serait relue comme neuve."""
     t = (t or "").strip()
-    return t[:40] in (r["texte_guide"].strip()[:40], r["texte_pas_abonne"].strip()[:40]) or r["url_guide"] in t
+    if not t:
+        return None
+    if r["url_guide"] in t or (r.get("url_pdf") and r["url_pdf"] in t):
+        return "guide"
+    for g, cle in (("guide", "texte_guide"), ("rappel", "texte_pas_abonne"), ("relance", "texte_relance")):
+        debuts = [r[cle]] + (r.get("anciens") or {}).get(cle, [])
+        if any(t[:40] == d.strip()[:40] for d in debuts):
+            return g
+    return None
+
+
+def decision(msgs, ids_moi, r):
+    """Faut-il répondre dans cette conversation ? Tout se lit dans la conversation (le Mac et GitHub Actions n'ont pas le
+    même état local). Renvoie (dernier message de la personne, rappels déjà faits dans ce cycle) ou (None, raison).
+    Cycle = depuis notre dernière relance (ou depuis un « guide » écrit en message direct)."""
+    def nous(x):
+        return (x.get("from") or {}).get("id") in ids_moi
+    eux = [x for x in msgs if not nous(x) and (x.get("from") or {}).get("id")]
+    if not eux:
+        return None, "pas de réponse de la personne"
+    dernier = eux[0]; t0 = dernier.get("created_time", "")
+    nos = [(genre(x.get("message"), r), x.get("created_time", "")) for x in msgs if nous(x)]
+    if any(g in ("guide", "rappel") and t > t0 for g, t in nos):
+        return None, "déjà répondu à son dernier message"
+    demande = demande_guide(dernier.get("message"), r["mot"])
+    relances = [t for g, t in nos if g == "relance"]
+    if not relances and not demande:
+        return None, "conversation sans rapport avec le guide"
+    debut_cycle = t0 if demande else max(relances)
+    if not demande and any(g == "guide" and t >= debut_cycle for g, t in nos):
+        return None, "guide déjà envoyé pour cette demande"
+    return dernier, sum(g == "rappel" and t >= debut_cycle for g, t in nos)
 
 
 def lu_dans_conversation(msgs, ids_moi, r):
-    """Où en est la personne d'après nos propres messages de la conversation (indépendant de l'état local, que le Mac et
-    GitHub Actions ne partagent pas) : (étape, rappels). Étape : "envoye", "attente" ou None (aucun message du guide)."""
-    def debut(t):
-        return (t or "").strip()[:40]
-    nos = [x.get("message") or "" for x in msgs if (x.get("from") or {}).get("id") in ids_moi]
-    if any(debut(t) == debut(r["texte_guide"]) or r["url_guide"] in t for t in nos):
-        return "envoye", 0
-    rappels = sum(debut(t) == debut(r["texte_pas_abonne"]) for t in nos)
-    if rappels or any(debut(t) == debut(r["texte_relance"]) for t in nos):
-        return "attente", rappels
+    """(étape, rappels) pour le diagnostic : "envoye", "attente" ou None."""
+    nos = [genre(x.get("message"), r) for x in msgs if (x.get("from") or {}).get("id") in ids_moi]
+    if "guide" in nos:
+        return "envoye", nos.count("rappel")
+    if nos.count("rappel") or "relance" in nos:
+        return "attente", nos.count("rappel")
     return None, 0
 
 
 def deja_servis(ids_moi, r):
-    """IGSID des personnes dont une conversation des 7 derniers jours contient déjà notre relance ou le guide. Le Mac et
-    GitHub Actions n'ont pas le même état local : sans ce contrôle, chacun relançait le même commentaire (essai de h,
-    19/11 : relance reçue deux fois, et le doublon masquait le GO)."""
-    vus = set()
+    """{IGSID: heure de notre dernière relance ou guide} sur les conversations des 7 derniers jours. Le Mac et GitHub
+    Actions n'ont pas le même état local : sans ce contrôle, chacun relançait le même commentaire (essai de h, 19/11 :
+    relance reçue deux fois, et le doublon masquait le GO). Une relance postérieure au commentaire = déjà servi ; un
+    nouveau commentaire GUIDE plus tard (autre vidéo, nouvel essai) reçoit sa relance."""
+    vus = {}
     for conv in pages("me/conversations", platform="instagram", fields="id,updated_time", limit=25):
         if date_ig(conv["updated_time"]) < maintenant() - timedelta(days=7):
             break
         msgs = derniers_messages(conv["id"])
-        if lu_dans_conversation(msgs, ids_moi, r)[0] is None:
+        heures = [x.get("created_time", "") for x in msgs if (x.get("from") or {}).get("id") in ids_moi
+                  and genre(x.get("message"), r) in ("relance", "guide")]
+        if not heures:
             continue
         for x in msgs:                               # la personne, qu'elle ait répondu (from) ou non (to)
             for q in [x.get("from") or {}] + (x.get("to") or {}).get("data", []):
                 if q.get("id") and q["id"] not in ids_moi:
-                    vus.add(q["id"])
+                    vus[q["id"]] = max(vus.get(q["id"], ""), max(heures))
         time.sleep(0.2)
-    return vus
+    return {k: date_ig(v) for k, v in vus.items()}
 
 
 def verrou():
@@ -343,9 +399,9 @@ def _tourner():
         auteur = (c.get("from") or {}).get("id")
         if deja is None:
             deja = deja_servis(ids_moi, r)
-        if auteur and auteur in deja:
-            # Relance déjà partie (autre machine, ou un autre commentaire GUIDE de la même personne) : l'identifiant du
-            # commentaire est celui de la messagerie (vérifié le 19/11), on n'en renvoie pas une seconde.
+        if auteur and auteur in deja and deja[auteur] >= date_ig(c["timestamp"]):
+            # Relance déjà partie après ce commentaire (autre machine, ou un autre commentaire GUIDE de la même personne
+            # dans ce passage) : l'identifiant du commentaire est celui de la messagerie (vérifié le 19/11).
             e["commentaires"][c["id"]] = {"igsid": auteur, "relance": maintenant().isoformat(), "deja": True}
             ecrire_etat(e)
             continue
@@ -353,10 +409,15 @@ def _tourner():
             rep = relance_privee(c["id"], r)
             igsid = rep.get("recipient_id")
             e["commentaires"][c["id"]] = {"igsid": igsid, "relance": maintenant().isoformat()}
-            deja.update(x for x in (igsid, auteur) if x)
-            if igsid:
-                e["personnes"].setdefault(igsid, {"etape": "attente", "rappels": 0, "depuis": maintenant().isoformat()})
+            for x in (igsid, auteur):
+                if x:
+                    deja[x] = maintenant()
             relances += 1
+            try:
+                reponse_publique(c, r, relances + len(e["commentaires"]))
+                e["commentaires"][c["id"]]["publique"] = True
+            except ErreurAPI as err:
+                print(f"  réponse publique refusée ({err})")
         except ErreurAPI as err:
             e["commentaires"][c["id"]] = {"erreur": str(err)[:200], "relance": maintenant().isoformat()}
             print(f"  relance refusée ({err})")
@@ -368,34 +429,20 @@ def _tourner():
         if date_ig(conv["updated_time"]) < maintenant() - timedelta(hours=24):
             break
         msgs = derniers_messages(conv["id"])
-        eux = [x for x in msgs if (x.get("from") or {}).get("id") not in ids_moi + (None,)]
-        if not eux:
+        dernier, rappels_faits = decision(msgs, ids_moi, r)
+        if dernier is None:
             continue
-        dernier = eux[0]; igsid = dernier["from"]["id"]
-        # Le dernier mot peut être une relance (doublon d'une autre machine) arrivée après leur GO : on ne regarde que nos
-        # réponses (guide ou rappel) postérieures à leur dernier message (essai réel de h, 19/11 : GO masqué par un doublon).
-        if any(est_reponse(x.get("message"), r) for x in msgs
-               if (x.get("from") or {}).get("id") in ids_moi and x.get("created_time", "") > dernier.get("created_time", "")):
-            continue
-        etape_lue, rappels_lus = lu_dans_conversation(msgs, ids_moi, r)
-        p = e["personnes"].get(igsid)
-        if p is None:
-            if etape_lue is None and not demande_guide(dernier.get("message"), r["mot"]):
-                continue                             # conversation sans rapport avec le guide : on n'y touche pas
-            p = e["personnes"][igsid] = {"etape": "attente", "rappels": 0, "depuis": maintenant().isoformat()}
-        if etape_lue == "envoye":
-            p["etape"] = "envoye"                    # guide déjà parti (par l'autre machine)
-        p["rappels"] = max(p.get("rappels", 0), rappels_lus)
-        if p["etape"] == "envoye" or p.get("dernier_vu") == dernier["id"]:
-            ecrire_etat(e)
-            continue
+        igsid = dernier["from"]["id"]
+        p = e["personnes"].setdefault(igsid, {"rappels": 0, "depuis": maintenant().isoformat()})
+        if p.get("dernier_vu") == dernier["id"]:
+            continue                                 # déjà traité par cette machine (rappel épuisé, erreur…)
         p["dernier_vu"] = dernier["id"]
         try:
             abonne = appel("GET", igsid, fields="is_user_follow_business").get("is_user_follow_business")
             if abonne:
                 envoyer_guide(igsid, r); p["etape"] = "envoye"; p["envoye"] = maintenant().isoformat(); envoyes += 1
-            elif p["rappels"] < MAX_RAPPELS:
-                envoyer_texte(igsid, r["texte_pas_abonne"]); p["rappels"] += 1; rappels += 1
+            elif rappels_faits < MAX_RAPPELS:
+                envoyer_texte(igsid, r["texte_pas_abonne"]); p["rappels"] = rappels_faits + 1; rappels += 1
         except ErreurAPI as err:
             print(f"  conversation : {err}")
         ecrire_etat(e)
