@@ -1,0 +1,296 @@
+{
+ "fichier": "essais/retros/moteur/export/Retros_moteur_Instagram.mp4",
+ "duree_s": 25.45,
+ "fps": 30.0,
+ "alertes": [
+  "pic : contraste au téléphone +6.5 dB sur les 0,4 s d'avant (provisoire : ≥ 8 dB ; la pince, aimée, fait 10 à 16)",
+  "à 13 s le fond (-2 dB) est à moins de 6 dB de la voix (-1) : risque de masquer les mots"
+ ],
+ "bloquants": [],
+ "global": {
+  "lufs": -14.0,
+  "lra": 2.7,
+  "crete_vraie_dbtp": -3.5,
+  "echantillons_ecretes": 0,
+  "perte_au_telephone_db": -2.2
+ },
+ "attaques": [
+  0.29,
+  0.57,
+  0.82,
+  0.93,
+  1.18,
+  1.42,
+  1.75,
+  1.88,
+  1.93,
+  2.31,
+  2.8,
+  3.16,
+  3.61,
+  3.92,
+  4.42,
+  4.75,
+  4.82,
+  5.34,
+  5.42,
+  5.71,
+  5.93,
+  6.05,
+  6.14,
+  6.42,
+  6.73,
+  6.79,
+  6.93,
+  7.33,
+  7.42,
+  7.5,
+  7.8,
+  8.3,
+  8.35,
+  8.42,
+  8.48,
+  8.63,
+  9.04,
+  9.3,
+  9.42,
+  9.51,
+  9.78,
+  9.92,
+  10.12,
+  10.3,
+  10.61,
+  10.76,
+  10.83,
+  11.21,
+  11.42,
+  11.93,
+  12.42,
+  12.47,
+  12.59,
+  12.68,
+  12.77,
+  13.48,
+  13.6,
+  13.72,
+  13.9,
+  14.05,
+  14.3,
+  14.39,
+  14.47,
+  14.67,
+  14.72,
+  14.78,
+  14.89,
+  14.97,
+  16.59,
+  17.97,
+  18.48,
+  18.8,
+  19.17,
+  19.8,
+  20.13,
+  20.42,
+  20.67,
+  20.89,
+  20.97,
+  21.15,
+  21.37,
+  21.6,
+  21.71,
+  21.91,
+  22.41,
+  22.91,
+  22.95,
+  23.42,
+  23.46,
+  23.54,
+  23.71,
+  23.91,
+  23.95,
+  24.13,
+  24.2,
+  24.35,
+  24.46,
+  24.91,
+  24.95,
+  25.2
+ ],
+ "sync": [
+  {
+   "t": 12.766,
+   "nom": "pic",
+   "ecart_ms": 4,
+   "images": 0.1,
+   "force": 4.2
+  }
+ ],
+ "impacts": [
+  {
+   "nom": "pic",
+   "t": 12.766,
+   "pic_tel_db": -12.0,
+   "contraste_tel_db": 6.5,
+   "pic_sur_voix_tel_db": 2.3,
+   "part_jouee_au_telephone": 0.7,
+   "attaque_ms": -110,
+   "crete_dbfs": -4.4,
+   "plafond_fichier_dbfs": -3.6,
+   "facteur_crete_db": 11.5,
+   "mesure_impact": {
+    "voix_db": -12.1,
+    "impact_db": -9.8,
+    "impact_t": 13.1,
+    "creux_avant_db": 2.5,
+    "grave_impact": 0.0,
+    "part_300hz": 0.95,
+    "attaque_ms": 45.0,
+    "retombee_s": 0.5,
+    "mot_estime": true,
+    "mouvement_max": 170.4,
+    "mouvement_mediane": 0.58,
+    "images_gelees": 1,
+    "criteres": {
+     "impact_sur_voix": false,
+     "creux_avant": false,
+     "telephone": true,
+     "retombee": false,
+     "mouvement": true
+    },
+    "ok": false
+   }
+  }
+ ],
+ "voix_fond": {
+  "recalage": "0.002 s (gain 1.13)",
+  "fond_sous_voix_db": -12.2,
+  "fond_dans_respirations_db": -16.8,
+  "par_seconde": [
+   {
+    "s": 0,
+    "voix": 1.6,
+    "fond": -17.6
+   },
+   {
+    "s": 1,
+    "voix": -0.9,
+    "fond": -9.5
+   },
+   {
+    "s": 2,
+    "voix": -1.2,
+    "fond": -11.4
+   },
+   {
+    "s": 3,
+    "voix": -3.1,
+    "fond": -9.9
+   },
+   {
+    "s": 4,
+    "voix": -6.2,
+    "fond": -15.5
+   },
+   {
+    "s": 5,
+    "voix": 1.5,
+    "fond": -19.0
+   },
+   {
+    "s": 6,
+    "voix": -5.0,
+    "fond": -18.8
+   },
+   {
+    "s": 7,
+    "voix": -2.4,
+    "fond": -17.3
+   },
+   {
+    "s": 8,
+    "voix": 1.5,
+    "fond": -17.2
+   },
+   {
+    "s": 9,
+    "voix": -7.9,
+    "fond": -15.1
+   },
+   {
+    "s": 10,
+    "voix": 2.6,
+    "fond": -16.2
+   },
+   {
+    "s": 11,
+    "voix": 0.1,
+    "fond": -14.6
+   },
+   {
+    "s": 12,
+    "voix": -1.7,
+    "fond": -10.0
+   },
+   {
+    "s": 13,
+    "voix": -0.8,
+    "fond": -2.5
+   },
+   {
+    "s": 14,
+    "voix": -7.2,
+    "fond": -19.1
+   },
+   {
+    "s": 15,
+    "voix": -3.6,
+    "fond": -17.5
+   },
+   {
+    "s": 16,
+    "voix": 0.8,
+    "fond": -20.0
+   },
+   {
+    "s": 17,
+    "voix": 0.4,
+    "fond": -20.6
+   },
+   {
+    "s": 18,
+    "voix": -1.1,
+    "fond": -20.0
+   },
+   {
+    "s": 19,
+    "voix": 0.7,
+    "fond": -17.8
+   },
+   {
+    "s": 20,
+    "voix": -7.1,
+    "fond": -18.4
+   },
+   {
+    "s": 21,
+    "voix": -0.3,
+    "fond": -16.9
+   },
+   {
+    "s": 22,
+    "voix": -0.1,
+    "fond": -17.5
+   },
+   {
+    "s": 23,
+    "voix": 0.7,
+    "fond": -14.1
+   },
+   {
+    "s": 24,
+    "voix": -0.2,
+    "fond": -14.7
+   }
+  ]
+ }
+}

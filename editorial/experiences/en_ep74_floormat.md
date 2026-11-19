@@ -30,6 +30,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 ## Publication
 - Créneau : 2026-11-18 13:45Z (08:45 New York, 14:45 Bruxelles), comme le garage (13:52Z) et le second frein (13:40Z) ;
   1er Reel du jour new-yorkais 18/11. h peut l'arrêter d'un « attends » avant.
+- Publié : Instagram 2026-11-18 13:36Z (id 18419661211095806, tournée GitHub lancée à la main à 13:25Z : créneau < 10 min avancé) ; Facebook programmé 13:45Z (id 1683633780061189) ; YouTube abandonné (quota).
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |

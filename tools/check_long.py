@@ -30,6 +30,13 @@ docs/chaine_fr/checkpoints_qualite_2026-11-01.md :
        (« je suis », « en tant que », « mon expérience », « je te conseille ») ; tout conseil (il faut, évite, installe,
        fais vérifier, ne jamais…) nomme une autorité dans la même phrase (ARS, Santé publique France, ADEME, fabricant…) ;
        ATTENTION si une même autorité est dite plus de 3 fois dans un chapitre (effet « brochure », 15/11).
+  2.15 le spectateur agit (recherche du 19/11, docs/chaine_fr/percer_longue_fr_2026-11-19.md §3) : au moins 3 phrases où
+       la voix lui demande de faire, chercher ou deviner quelque chose (« regarde autour de toi », « compte… », « devine… »,
+       « pose ta main… ») et jamais plus de 5 min sans (ATTENTION) ;
+  2.16 format liste (`"structure": "liste"` dans script.json) : le 1er élément promis par le titre (`ouverture.premier_element`)
+       commence avant 35 s (les « Chaque X expliqué » qui percent entrent dans l'élément 1 dès la 1re seconde ; ép. 2 v1 :
+       vers 1:25) ; chaque chapitre après le 1er dit où on en est dans ses 2 premières phrases (numéro, rang, « la moitié »,
+       « le dernier ») (ATTENTION).
 Le contrôle des sources (1.3, 5.6) est dans tools/lint_sources.py."""
 import os
 import re
@@ -60,6 +67,13 @@ AUTORITES = ["ARS", "agence régionale de santé", "Santé publique France", "Sp
              "Anses", "ANSES", "INC", "Institut national de la consommation", "arrêté", "la loi", "la norme", "OMS",
              "Haute Autorité de santé", "HAS", "CNIL", "DGCCRF", "Enedis", "GRDF", "Qualigaz"]
 TU_RE = re.compile(r"(?<![\w])(tu|toi|ton|ta|tes|te|t'|t’)(?![\w])", re.I)
+AGIT_RE = re.compile(r"(?:^|[,:;.!?]\s*|\bet\s|\balors\s)(regarde|regardez|compte|comptez|devine|devinez|imagine|imaginez|essaie|essayez|lève|levez|pose|posez|"
+                     r"touche|touchez|ouvre|ouvrez|écoute|écoutez|réponds|répondez|choisis|choisissez|parie|pariez|note|notez|"
+                     r"jette un œil|jette un oeil|va voir|allez voir|fais le test|faites le test|fais un petit test|"
+                     r"mets ta main|mettez votre main|cherche|cherchez|retourne|retournez)\b", re.I)
+REPERE_RE = re.compile(r"\b(numéro|n°|premier|première|deuxième|troisième|quatrième|cinquième|sixième|septième|huitième|"
+                       r"dernier|dernière|moitié|classement|rang|podium|suivant|on passe|encore \w+ (?:appareils|objets|étapes)|"
+                       r"plus que \w+)\b", re.I)
 VOUS_RE = re.compile(r"(?<![\w])(vous|votre|vos)(?![\w])", re.I)
 
 
@@ -316,6 +330,28 @@ def main(ep_dir):
         for a, k in cnt.items():
             if k > 3:
                 say("ATTENTION", "2.14", f"{ch['id']} : « {a} » dit {k} fois (au plus 3 par chapitre) : la source une fois, puis « l'agence », « le guide »…")
+
+    # ---- 2.15 le spectateur agit
+    agit = [p for p in ph if AGIT_RE.search(hors_citations(p["dit"])) and not p.get("rituel")]
+    if len(agit) < 3:
+        say("ALERTE", "2.15", f"{len(agit)} moment(s) où le spectateur agit (au moins 3 : « regarde autour de toi… », « devine… »)")
+    else:
+        say("", "2.15", f"{len(agit)} moments où le spectateur agit ({', '.join(p['key'] for p in agit[:6])}…)")
+    bornes = [0] + sorted(tm[p["key"]][0] for p in agit) + [total]
+    trou = max(b - a for a, b in zip(bornes, bornes[1:]))
+    if trou > 300:
+        say("ATTENTION", "2.15", f"{trou / 60:.1f} min sans que le spectateur ait rien à faire (au plus 5)")
+    # ---- 2.16 format liste
+    if s.get("structure") == "liste":
+        pe = ref("ouverture.premier_element", o.get("premier_element"))
+        if pe and tm[pe["key"]][0] > 35:
+            say("ALERTE", "2.16", f"1er élément de la liste à {tm[pe['key']][0]:.0f} s (au plus 35 s) : entrer dans le sujet du titre tout de suite")
+        elif pe:
+            say("", "2.16", f"1er élément à {tm[pe['key']][0]:.0f} s")
+        for ch in s["chapitres"][1:]:
+            deux = [q for q in ph if q["key"].startswith(ch["id"] + "p")][:2]
+            if deux and not any(REPERE_RE.search(q["dit"]) for q in deux):
+                say("ATTENTION", "2.16", f"{ch['id']} : aucun repère « où on en est » dans les 2 premières phrases (numéro, rang, moitié…)")
 
     n = len(say.alerts)
     print(f"{n} ALERTE, {len(say.warns)} ATTENTION" + (" : bon pour la relecture de h (2.12)" if not n else ""))

@@ -1,0 +1,835 @@
+{
+ "id": "en_ep77_wheelsstraight",
+ "dur": 29.5,
+ "plans": [
+  {
+   "id": "A",
+   "type": "ouverture",
+   "a": 0.0,
+   "b": 8.657,
+   "zoom": [
+    [
+     0.0,
+     1.06
+    ],
+    [
+     8.657,
+     1.13
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "type": "croyance",
+   "a": 8.657,
+   "b": 11.986,
+   "zoom": [
+    [
+     8.657,
+     1.0
+    ],
+    [
+     9.857,
+     0.9
+    ],
+    [
+     11.986,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "type": "mecanisme",
+   "a": 11.986,
+   "b": 16.978,
+   "zoom": [
+    [
+     11.986,
+     1.0
+    ],
+    [
+     14.449,
+     1.08
+    ],
+    [
+     16.978,
+     1.08
+    ]
+   ]
+  },
+  {
+   "id": "E",
+   "type": "geste",
+   "a": 16.978,
+   "b": 29.5,
+   "zoom": [
+    [
+     16.978,
+     1.06
+    ],
+    [
+     28.9,
+     1.0
+    ],
+    [
+     29.5,
+     0.98
+    ]
+   ]
+  }
+ ],
+ "coupes": [
+  8.657,
+  11.986,
+  16.978
+ ],
+ "events": [
+  {
+   "name": "ouverture",
+   "t": 0.25,
+   "kind": "net"
+  },
+  {
+   "name": "act_wait",
+   "t": 0.338,
+   "kind": "action",
+   "mot": "waiting"
+  },
+  {
+   "name": "act_turn",
+   "t": 0.786,
+   "kind": "action",
+   "mot": "turn"
+  },
+  {
+   "name": "act_slow",
+   "t": 3.104,
+   "kind": "action",
+   "mot": "slowing"
+  },
+  {
+   "name": "appui_ouverture",
+   "t": 6.973,
+   "kind": "cran",
+   "mot": "Your"
+  },
+  {
+   "name": "croyance",
+   "t": 9.037,
+   "kind": "etat"
+  },
+  {
+   "name": "act_turn",
+   "t": 9.108,
+   "kind": "action",
+   "mot": "turn"
+  },
+  {
+   "name": "appui_croyance",
+   "t": 9.65,
+   "kind": "etat",
+   "mot": "early,"
+  },
+  {
+   "name": "creux",
+   "t": 11.549,
+   "kind": "ambiance"
+  },
+  {
+   "name": "coupe",
+   "t": 11.986,
+   "kind": "volet"
+  },
+  {
+   "name": "act_hit",
+   "t": 12.605,
+   "kind": "action",
+   "mot": "hit,"
+  },
+  {
+   "name": "revele",
+   "t": 12.666,
+   "kind": "etat"
+  },
+  {
+   "name": "monte1",
+   "t": 13.334,
+   "kind": "cran",
+   "mot": "those"
+  },
+  {
+   "name": "act_send",
+   "t": 13.895,
+   "kind": "action",
+   "mot": "send"
+  },
+  {
+   "name": "touche",
+   "t": 14.299,
+   "kind": "cran"
+  },
+  {
+   "name": "pic",
+   "t": 14.549,
+   "kind": "net"
+  },
+  {
+   "name": "geste",
+   "t": 17.078,
+   "kind": "etat"
+  },
+  {
+   "name": "act_keep",
+   "t": 18.028,
+   "kind": "action",
+   "mot": "keep"
+  },
+  {
+   "name": "act_wait",
+   "t": 22.717,
+   "kind": "action",
+   "mot": "Wait."
+  },
+  {
+   "name": "act_turn",
+   "t": 24.292,
+   "kind": "action",
+   "mot": "Turn"
+  },
+  {
+   "name": "resultat_debut",
+   "t": 24.502,
+   "kind": "etat"
+  },
+  {
+   "name": "act_send",
+   "t": 26.423,
+   "kind": "action",
+   "mot": "send"
+  },
+  {
+   "name": "resultat",
+   "t": 28.9,
+   "kind": "net"
+  },
+  {
+   "name": "carton",
+   "t": 28.95,
+   "kind": "texte"
+  }
+ ],
+ "menace": {
+  "depart": 0.3,
+  "crans": [
+   {
+    "t": 0.25,
+    "d": 0.07
+   },
+   {
+    "t": 6.973,
+    "d": 0.07
+   },
+   {
+    "t": 13.334000000000001,
+    "d": 0.336
+   },
+   {
+    "t": 14.299000000000001,
+    "d": 0.224
+   }
+  ]
+ },
+ "lumiere": [
+  [
+   0,
+   1
+  ],
+  [
+   11.549,
+   1
+  ],
+  [
+   12.349,
+   0.62
+  ],
+  [
+   14.499,
+   0.5
+  ],
+  [
+   14.569,
+   1
+  ],
+  [
+   29.5,
+   1
+  ]
+ ],
+ "pic": 14.549,
+ "apres_pic": 16.978,
+ "creux": [
+  11.549,
+  14.549
+ ],
+ "resultat": [
+  24.252,
+  28.9
+ ],
+ "resultat_anim": [
+  24.502,
+  28.9
+ ],
+ "croyance": [
+  9.037,
+  10.551
+ ],
+ "revele": [
+  12.666,
+  14.249
+ ],
+ "geste": [
+  17.078,
+  24.252
+ ],
+ "jauge": {
+  "nom": "BEHIND YOU",
+  "a": 0.1,
+  "b": 29.2,
+  "seuil": 0.5
+ },
+ "textes": {
+  "question": null,
+  "autorite": {
+   "texte": "NEW YORK · CALIFORNIA DRIVER'S MANUALS",
+   "a": 12.586,
+   "b": 16.978
+  },
+  "carton": {
+   "lignes": [
+    "WHEELS STRAIGHT.",
+    "TURN WHEN IT'S CLEAR."
+   ],
+   "a": 28.95
+  },
+  "sous_titres": [
+   [
+    0.06,
+    0.806,
+    "You're waiting to"
+   ],
+   [
+    0.826,
+    1.797,
+    "turn left."
+   ],
+   [
+    1.817,
+    2.302,
+    "The car behind"
+   ],
+   [
+    2.322,
+    3.461,
+    "you isn't slowing"
+   ],
+   [
+    3.481,
+    4.339,
+    "down."
+   ],
+   [
+    4.359,
+    4.769,
+    "Where you end"
+   ],
+   [
+    4.789,
+    5.853,
+    "up depends on"
+   ],
+   [
+    5.873,
+    6.993,
+    "one thing."
+   ],
+   [
+    7.013,
+    7.517,
+    "*Your hands are*"
+   ],
+   [
+    7.537,
+    8.075,
+    "*on it.*"
+   ],
+   [
+    8.737,
+    9.39,
+    "Most people turn"
+   ],
+   [
+    9.41,
+    10.231,
+    "the wheel *early,*"
+   ],
+   [
+    10.251,
+    11.246,
+    "to be ready."
+   ],
+   [
+    12.066,
+    12.494,
+    "But if you"
+   ],
+   [
+    12.514,
+    13.354,
+    "get hit,"
+   ],
+   [
+    13.374,
+    14.232,
+    "those wheels send"
+   ],
+   [
+    14.252,
+    15.167,
+    "you into *oncoming*"
+   ],
+   [
+    15.187,
+    16.098,
+    "*traffic.*"
+   ],
+   [
+    17.058,
+    18.048,
+    "Driver's manuals say:"
+   ],
+   [
+    18.068,
+    18.908,
+    "keep your wheels"
+   ],
+   [
+    18.928,
+    20.067,
+    "*straight* until you"
+   ],
+   [
+    20.087,
+    20.975,
+    "start your turn."
+   ],
+   [
+    21.935,
+    22.737,
+    "*Wheels straight.*"
+   ],
+   [
+    22.757,
+    23.772,
+    "Wait."
+   ],
+   [
+    24.332,
+    25.434,
+    "Turn when it's"
+   ],
+   [
+    25.454,
+    26.256,
+    "clear."
+   ],
+   [
+    26.276,
+    26.929,
+    "Now send this"
+   ],
+   [
+    26.949,
+    27.471,
+    "to someone who"
+   ],
+   [
+    27.491,
+    28.971,
+    "*just started driving.*"
+   ]
+  ],
+  "etiquettes": [
+   {
+    "ancre": "car",
+    "texte": "NOT SLOWING DOWN",
+    "a": 1.804,
+    "b": 3.654,
+    "phase": "ouverture"
+   },
+   {
+    "ancre": "hand",
+    "texte": "YOUR HANDS",
+    "a": 7.094,
+    "b": 8.607,
+    "phase": "ouverture"
+   },
+   {
+    "ancre": "wheel",
+    "texte": "TURNED EARLY",
+    "a": 9.491,
+    "b": 11.341,
+    "phase": "croyance"
+   },
+   {
+    "ancre": "wheel",
+    "texte": "TURNED LEFT",
+    "a": 13.586,
+    "b": 15.436,
+    "phase": "mecanisme"
+   },
+   {
+    "ancre": "traffic",
+    "texte": "ONCOMING",
+    "a": 15.137,
+    "b": 16.928,
+    "phase": "mecanisme"
+   },
+   {
+    "ancre": "manual",
+    "texte": "DRIVER'S MANUALS",
+    "a": 17.382,
+    "b": 19.232,
+    "phase": "geste"
+   },
+   {
+    "ancre": "wheel",
+    "texte": "STRAIGHT",
+    "a": 18.672,
+    "b": 20.522,
+    "phase": "geste"
+   }
+  ]
+ },
+ "voix_fin": 28.851,
+ "ajouts_t5": [],
+ "nuit_forte": false,
+ "carnet": [
+  {
+   "type": "action",
+   "cle": "wait",
+   "dit": "waiting",
+   "mot": "waiting",
+   "t": 0.378,
+   "role": "ouverture",
+   "decision": {
+    "action": "wait"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "turn",
+   "dit": "turn",
+   "mot": "turn",
+   "t": 0.826,
+   "role": "ouverture",
+   "decision": {
+    "action": "turn"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "car",
+   "dit": "car",
+   "mot": "car",
+   "t": 1.854,
+   "role": "ouverture",
+   "decision": {
+    "ancre": "car",
+    "texte": "NOT SLOWING DOWN"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "slow",
+   "dit": "slowing",
+   "mot": "slowing",
+   "t": 3.144,
+   "role": "ouverture",
+   "decision": {
+    "action": "slow"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "end",
+   "dit": "end",
+   "mot": "end",
+   "t": 4.583,
+   "role": "ouverture",
+   "decision": "ignorer: « where you end up » se joue par la jauge IF YOU'RE HIT"
+  },
+  {
+   "type": "action",
+   "cle": "depend",
+   "dit": "depends",
+   "mot": "depends",
+   "t": 4.957,
+   "role": "ouverture",
+   "decision": "ignorer: l'enjeu est porté par la jauge et les mains sur le volant"
+  },
+  {
+   "type": "chose",
+   "cle": "hand",
+   "dit": "hands",
+   "mot": "hands",
+   "t": 7.144,
+   "role": "ouverture",
+   "decision": {
+    "ancre": "hand",
+    "texte": "YOUR HANDS"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "people",
+   "dit": "most people",
+   "mot": "people",
+   "t": 8.905,
+   "role": "croyance",
+   "decision": "ignorer: croyance prêtée à la plupart des gens, dite par la voix (gabarit § 2)"
+  },
+  {
+   "type": "action",
+   "cle": "turn",
+   "dit": "turn",
+   "mot": "turn",
+   "t": 9.148,
+   "role": "croyance",
+   "decision": {
+    "action": "turn"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "wheel",
+   "dit": "wheel",
+   "mot": "wheel",
+   "t": 9.541,
+   "role": "croyance",
+   "decision": {
+    "ancre": "wheel",
+    "texte": "TURNED EARLY"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "hit",
+   "dit": "hit",
+   "mot": "hit,",
+   "t": 12.645,
+   "role": "mecanisme",
+   "decision": {
+    "action": "hit"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "wheel",
+   "dit": "wheels",
+   "mot": "wheels",
+   "t": 13.636,
+   "role": "mecanisme",
+   "decision": {
+    "ancre": "wheel",
+    "texte": "TURNED LEFT"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "send",
+   "dit": "send",
+   "mot": "send",
+   "t": 13.935,
+   "role": "mecanisme",
+   "decision": {
+    "action": "send"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "traffic",
+   "dit": "oncoming traffic",
+   "mot": "traffic.",
+   "t": 15.187,
+   "role": "mecanisme",
+   "decision": {
+    "ancre": "traffic",
+    "texte": "ONCOMING"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "manual",
+   "dit": "driver 's manuals",
+   "mot": "manuals",
+   "t": 17.432,
+   "role": "geste",
+   "decision": {
+    "ancre": "manual",
+    "texte": "DRIVER'S MANUALS"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "keep",
+   "dit": "keep",
+   "mot": "keep",
+   "t": 18.068,
+   "role": "geste",
+   "decision": {
+    "action": "keep"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "wheel",
+   "dit": "wheels",
+   "mot": "wheels",
+   "t": 18.722,
+   "role": "geste",
+   "decision": {
+    "ancre": "wheel",
+    "texte": "STRAIGHT"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "start",
+   "dit": "start",
+   "mot": "start",
+   "t": 20.087,
+   "role": "geste",
+   "decision": "ignorer: « until you start your turn » = le volant reste droit jusqu'au feu (act_keep)"
+  },
+  {
+   "type": "chose",
+   "cle": "turn",
+   "dit": "turn",
+   "mot": "turn.",
+   "t": 20.479,
+   "role": "geste",
+   "decision": {
+    "action": "turn"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "wheel",
+   "dit": "wheels",
+   "mot": "Wheels",
+   "t": 21.935,
+   "role": "geste",
+   "decision": "déjà nommée dans ce plan"
+  },
+  {
+   "type": "action",
+   "cle": "wait",
+   "dit": "wait",
+   "mot": "Wait.",
+   "t": 22.757,
+   "role": "geste",
+   "decision": {
+    "action": "wait"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "turn",
+   "dit": "turn",
+   "mot": "Turn",
+   "t": 24.332,
+   "role": "resultat",
+   "decision": {
+    "action": "turn"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "send",
+   "dit": "send",
+   "mot": "send",
+   "t": 26.463,
+   "role": "resultat",
+   "decision": {
+    "action": "send"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "start",
+   "dit": "started",
+   "mot": "started",
+   "t": 27.884,
+   "role": "resultat",
+   "decision": "ignorer: « until you start your turn » = le volant reste droit jusqu'au feu (act_keep)"
+  },
+  {
+   "type": "action",
+   "cle": "drive",
+   "dit": "driving",
+   "mot": "driving.",
+   "t": 28.37,
+   "role": "resultat",
+   "decision": "ignorer: phrase d'envoi"
+  }
+ ],
+ "exige": [],
+ "controles": [
+  [
+   "R-coupe",
+   true,
+   "coupe de l'objet à 11.99 s"
+  ],
+  [
+   "R-nuit",
+   true,
+   "aucune mascotte"
+  ],
+  [
+   "R-cran",
+   true,
+   "un changement d'état par fenêtre de 5 s"
+  ],
+  [
+   "R-creux",
+   true,
+   "creux 3.0 s avant le pic à 14.55 s (3-5 s)"
+  ],
+  [
+   "R-fin",
+   true,
+   "résultat commence à 82 % (82-88), acquis à 28.90 s, fin 0.60 s après (≤ 1,5)"
+  ],
+  [
+   "R-jauge",
+   true,
+   "jauge 0.1-29.2 s"
+  ],
+  [
+   "R-textes",
+   true,
+   "question 0 mots ; sous-titre le plus long 21 car."
+  ],
+  [
+   "Chef",
+   true,
+   "chaque mot concret a son image"
+  ],
+  [
+   "Recette durée",
+   false,
+   "29.5 s (24-27 ; écart signalé, pas bloquant)"
+  ]
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "en_ep77_wheelsstraight",
+ "nom_export": "Roues_moteur",
+ "script": "essais/roues/moteur/script.json",
+ "voix": {
+  "mp3": "essais/roues/moteur/voix/voix.mp3",
+  "mots": "essais/roues/moteur/voix/mots_bruts.json"
+ },
+ "objet": "essais/roues/moteur/objet.js",
+ "sortie": "essais/roues/moteur",
+ "jauge": {
+  "nom": "BEHIND YOU",
+  "depart": 0.3,
+  "seuil": 0.5
+ },
+ "autorite": "NEW YORK · CALIFORNIA DRIVER'S MANUALS",
+ "carton": [
+  "WHEELS STRAIGHT.",
+  "TURN WHEN IT'S CLEAR."
+ ],
+ "insert_pic": true,
+ "roles": [
+  "ouverture",
+  "croyance",
+  "mecanisme",
+  "geste",
+  "geste",
+  "resultat"
+ ],
+ "ancres": {
+  "car": [
+   "ouverture",
+   "mecanisme"
+  ],
+  "hand": [
+   "ouverture"
+  ],
+  "wheel": [
+   "croyance",
+   "mecanisme",
+   "geste"
+  ],
+  "traffic": [
+   "mecanisme"
+  ],
+  "manual": [
+   "geste"
+  ]
+ },
+ "textes": {
+  "car": "NOT SLOWING DOWN",
+  "hand": "YOUR HANDS",
+  "wheel": {
+   "croyance": "TURNED EARLY",
+   "mecanisme": "TURNED LEFT",
+   "geste": "STRAIGHT"
+  },
+  "traffic": "ONCOMING",
+  "manual": "DRIVER'S MANUALS"
+ },
+ "actions": {
+  "wait": "wait",
+  "turn": "turn",
+  "slow": "slow",
+  "hit": "hit",
+  "send": "send",
+  "keep": "keep"
+ },
+ "vocabulaire": {
+  "end": "ignorer: « where you end up » se joue par la jauge IF YOU'RE HIT",
+  "depend": "ignorer: l'enjeu est porté par la jauge et les mains sur le volant",
+  "people": "ignorer: croyance prêtée à la plupart des gens, dite par la voix (gabarit § 2)",
+  "start": "ignorer: « until you start your turn » = le volant reste droit jusqu'au feu (act_keep)",
+  "be": "ignorer: verbe d'état",
+  "ready": "ignorer: « to be ready » = le volant déjà braqué, à l'image",
+  "someone": "ignorer: phrase d'envoi, le résultat se joue dessous (gabarit § 7)",
+  "drive": "ignorer: phrase d'envoi",
+  "say": "ignorer: autorité en étiquette",
+  "get": "ignorer: « get hit » = act_hit",
+  "clear": "ignorer: « when it's clear » = la voie d'en face se vide à l'image (résultat)",
+  "one": "ignorer: « one thing » = les mains sur le volant, déjà ancrées",
+  "thing": "ignorer: idem, les mains",
+  "turn": {
+   "action": "turn"
+  }
+ },
+ "son": {
+  "ambiance": "en_ep67_epbbrake/camion_roule.wav",
+  "pic": [
+   "en_ep61_blowout/impact_blow.wav"
+  ],
+  "resultat": [
+   "en_ep67_epbbrake/verrou_metal.wav"
+  ]
+ }
+}

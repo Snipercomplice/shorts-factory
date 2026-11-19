@@ -1,0 +1,133 @@
+{
+ "id": "retros_angle_mort",
+ "lang": "en",
+ "voice_style": "moteur",
+ "moteur": {
+  "modele": "gemini-3.5-flash-lite",
+  "pitch": "scripts/moteur/pitchs/retros_angle_mort.json",
+  "reecriture": "ouverture : Claude, passée par `noter` (moteur 0/14) ; phrases 2-5 : Claude sur la base du moteur"
+ },
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Your mirror's empty, but a car is right beside you.",
+   "ton": {
+    "emotion": "calm but alert, like pointing out something to a friend in the passenger seat",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "empty"
+   }
+  },
+  {
+   "key": "belief",
+   "text": "I set my mirrors so I could see my own car. As if I'd lose it.",
+   "ton": {
+    "emotion": "small honest confession, then a dry self-aware laugh on the last four words",
+    "eveil": "moyen",
+    "pause_avant_s": 0.4,
+    "fin": "descendante",
+    "appui": "lose it"
+   }
+  },
+  {
+   "key": "but",
+   "text": "But that strip of door eats the next lane, and a whole car fits in the gap.",
+   "ton": {
+    "emotion": "plain and serious, no drama",
+    "eveil": "moyen",
+    "pause_avant_s": 0.45,
+    "fin": "descendante",
+    "appui": "whole car"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "Rest your head on the window and turn the mirror out until your car just disappears.",
+   "ton": {
+    "emotion": "calm and precise, like a mechanic showing a friend, slower on 'until your car just disappears'",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "disappears"
+   }
+  },
+  {
+   "key": "geste",
+   "text": "Now the car slides from your inside mirror straight into this one.",
+   "ton": {
+    "emotion": "quiet satisfaction, the problem is solved, warm and settled",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "straight"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, talking to one close friend. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nNight on a highway. Close-up of the driver's side mirror: a strip of our own car's door fills its inner edge, the lane beside looks empty and dark, while a pair of headlights glides right next to us, in neither mirror.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"Your mirror's empty, but…\": calm but alert, like pointing out something to a friend in the passenger seat; high energy; stress the word \"empty\"; falling ending.\n2. \"I set my mirrors…\": small honest confession, then a dry self-aware laugh on the last four words; medium energy; stress the word \"lose it\"; falling ending. A short breath (0.4 s) before it.\n3. \"But that strip of…\": plain and serious, no drama; medium energy; stress the word \"whole car\"; falling ending. A short breath (0.5 s) before it.\n4. \"Rest your head on…\": calm and precise, like a mechanic showing a friend, slower on 'until your car just disappears'; low energy; stress the word \"disappears\"; falling ending. A short breath (0.3 s) before it.\n5. \"Now the car slides…\": quiet satisfaction, the problem is solved, warm and settled; medium energy; stress the word \"straight\"; falling ending. A short breath (0.3 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added.\n#### TRANSCRIPT\n",
+ "variantes_ecartees": [
+  {
+   "lignes": [
+    "Your mirror's empty, but a car is right beside you.",
+    "I always set my mirrors to catch a glimpse of my car's body.",
+    "But keeping that visible ate up the exact space where a whole car hides.",
+    "Put your head against the window and push the mirror out until your car disappears from it.",
+    "Then cars passing you just glide smoothly from the rear view into the side mirror."
+   ],
+   "echecs": [
+    "version retenue par le moteur (69 mots) ; phrases 2-5 réécrites par Claude : réplique citable en « je » (R3/T6), mécanisme concret (bande de portière, voiture entière dans le trou), geste en mots de mécanicien"
+   ]
+  },
+  {
+   "lignes": [
+    "Your mirror's empty, but a car is right beside you.",
+    "I used to adjust my side mirrors so I could still see my own car.",
+    "But that bit of my own car blocked the view and left a huge blind spot.",
+    "Lean your head against the window and tilt the mirror outward until you stop seeing your car.",
+    "Now a car passing you moves straight from the inside mirror into the side one."
+   ],
+   "echecs": [
+    "73 mots (recette : 55-72)",
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [],
+   "mots": 73,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "Your mirror's empty, but a car is right beside you.",
+    "I used to line up my mirrors to show a piece of my own doors.",
+    "But that habit created a blind zone large enough to swallow an entire car.",
+    "Press your head against the glass and turn the mirror outward until your car is gone.",
+    "That simple adjustment leaves no gap between what your mirrors show you."
+   ],
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [],
+   "mots": 67,
+   "tour": 1
+  },
+  {
+   "lignes": [
+    "Your mirror's empty, but a car is right beside you.",
+    "I used to keep my side mirrors turned inward to spot my own car.",
+    "But that chunk of car body created a dangerous hole in my field of vision.",
+    "Just lean your head against the driver window and push the mirror out until you can't see your car.",
+    "Now you'll see cars transfer from your inside mirror right into your side mirror without vanishing."
+   ],
+   "echecs": [
+    "74 mots (recette : 55-72)",
+    "phrase 4 : 19 mots (> 18)"
+   ],
+   "avertissements": [],
+   "mots": 74,
+   "tour": 1
+  }
+ ]
+}

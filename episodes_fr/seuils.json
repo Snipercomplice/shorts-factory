@@ -1,1 +1,32 @@
-{"note": "Seuils fixés sur la 1re vidéo longue validée par h (null = pas encore fixé : le score est seulement affiché).", "risque_diaporama_max": null}
+{
+ "note": "Seuils fixés sur la 1re vidéo longue validée par h (null = pas encore fixé : le score est seulement affiché).",
+ "risque_diaporama_max": null,
+ "couleurs_min": 500,
+ "fond_dominant_max": 0.45,
+ "debit_entendu_min": 3.0,
+ "debit_entendu_vise": 3.2,
+ "part_plans_visage_min": 0.3,
+ "part_plans_pictos_max": 0.35,
+ "part_couple_max": 0.1,
+ "scenes_pictos": [
+  "pictos",
+  "chiffre",
+  "regle",
+  "classement",
+  "balance",
+  "graph",
+  "flow",
+  "phone",
+  "citation",
+  "carte"
+ ],
+ "scenes_humaines": [
+  "reaction",
+  "illustration"
+ ],
+ "note_19_11": "Seuils de la recherche du 19/11 (docs/chaine_fr/percer_longue_fr_2026-11-19.md) : mesurés sur 16 vidéos FR qui percent (tools/reference_longue.py).",
+ "couleurs_vise": 700,
+ "part_plans_visage_vise": 0.4,
+ "part_plans_pictos_vise": 0.25,
+ "plan_moyen_vise": 4.0
+}

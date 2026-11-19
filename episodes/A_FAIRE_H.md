@@ -3,7 +3,11 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel 7 « tapis d'hiver » (mandat de nuit, `videos/tapis/v1/Tapis_Instagram.mp4`) : programmé 18/11 14:45 Bruxelles ; écrire « attends » pour l'arrêter, sinon ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant les chiffres (fil « Produire et publier le Reel de la nuit »)
+- Vidéo longue FR ép. 2 : choisir le style d'image (scènes 3D avec Paul comme les miniatures, ou papier enrichi) ; essai dans `recherche/percer_longue_fr/essai_image/` (fichiers du projet), raisons dans `docs/chaine_fr/percer_longue_fr_2026-11-19.md` §5.2 ; fil « Rechercher ce qui fait percer une vidéo longue FR »
+- Échantillon pince n° 1 « lave-glace à l'eau » (`videos/lave_glace/Lave_glace_Instagram.mp4`, 29,7 s) : regarder, écouter, écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24), puis « publie » + créneau (soir, ≥ 5 h après le Reel du gabarit ; météo : 10 % du public US sous 40 °F le 19/11, 50 % le 24/11) ; fil « Retrouver la recette de la période pince »
+- Reel 2 du gabarit « second frein » (roues droites, `videos/roues/Roues_Instagram.mp4`) : regarder, écouter, écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24), puis « ok go » + créneau (proposé 19/11 14:40 Bruxelles) ; fil « Reproduire la recette du second frein »
+- Reel 1 du gabarit « second frein » (air recyclé, publié 18/11 vers 22:35 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Reproduire la recette du second frein »
+- Reel 7 « tapis d'hiver » (publié 18/11 14:36 Bruxelles, mandat de nuit) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire et publier le Reel de la nuit »)
 - Reel 5 « jusqu'ici » v3 (voiture tombée à l'eau, `videos/eau/v3/Eau_Instagram.mp4`) : bloqué jusqu'aux nouvelles règles (sujets, scripts, « Voir et entendre ») ; rien à faire pour h avant la revérification
 - Ligne T4 de la recette à trancher : « résultat à 82-88 % » et « fin ≤ 1,5 s après » ne tiennent pas ensemble sur 25 s (le radiateur a gardé la fin courte : résultat à 85-91 %) ; fil « Produire le Reel 4 second radiateur »
 - Reel « capot qui fume » (en ligne 17/11 22:47 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire le Reel capot qui fume »)

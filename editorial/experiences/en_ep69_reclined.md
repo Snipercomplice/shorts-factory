@@ -27,5 +27,8 @@ Feu vert de h : « publie » 17/11 17:57Z puis « non maintenant » 17:58Z (« l
 |---|---|---|---|---|---|---|---|---|---|---|
 | H+1 | | | | | | | | | | |
 | H+3 | | | | | | | | | | |
-| H+24 | | | | | | | | | | |
+| H+24 (23,3 h) | 2 281 (+314 FB) | 1 842 | 14,8 s / 26,3 s (56 %) | 28,3 % | 20 | 0 | 4 | 0 | | mesures/stats_reels.csv, accroche_ig.csv 18/11 17:22-17:30Z |
 | H+72 | | | | | | | | | | |
+
+## Bilan H+24 (18/11)
+- Observation : 2,3 k vues, abandon 3 s 28,3 % (pronostic 25 %), 56 % regardé, 0 partage, 4 enregistrements. Sous 10 k (pronostic P ≈ 40 %) : raté. Même étage que les Reels sans les trois traits (pas de coupe d'objet éclairée la nuit au sens du 17/11 21:05 ; radiographie = coupe, mais intérieur clair). Le « je » ne produit aucun partage à H+24.
