@@ -19,7 +19,7 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - **Pronostic de h** : à demander avant les vues.
 
 ## Publication
-- Créneau : à décider par h (soir, ≥ 5 h après le Reel du gabarit).
+- Créneau : lundi 24/11 au soir (h 19/11 01:28Z), proposé 22:30Z ; 50 % du public US sous 40 °F prévus ce jour-là.
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |

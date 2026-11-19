@@ -381,8 +381,8 @@ def test_vivant():
     for video, attendu in ((plat, 2), (riche, 1)):
         R = Q.Report()
         Q.controle_vivant(video, srt, R)
-        n = sum(1 for it in R.items if it[0] == "ALERTE" and it[1] == "image vivante")
-        expect(f"{os.path.basename(video)} : {'alerte' if attendu == 2 else 'pas d alerte'} image vivante", n == (1 if attendu == 2 else 0), str(R.items))
+        n = sum(1 for it in R.items if it[0] != "ok" and it[1] == "image vivante")
+        expect(f"{os.path.basename(video)} : {'signalée' if attendu == 2 else 'pas de signal'} image vivante", (n > 0) == (attendu == 2), str(R.items))
         expect(f"{os.path.basename(video)} : débit 3,2 accepté", not any(it[1] == "débit entendu" and it[0] != "ok" for it in R.items), str(R.items))
 
 

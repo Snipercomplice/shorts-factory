@@ -1,7 +1,7 @@
 {
  "note": "Seuils fixés sur la 1re vidéo longue validée par h (null = pas encore fixé : le score est seulement affiché).",
  "risque_diaporama_max": null,
- "couleurs_min": 500,
+ "couleurs_min": null,
  "fond_dominant_max": 0.45,
  "debit_entendu_min": 3.0,
  "debit_entendu_vise": 3.2,
@@ -28,5 +28,6 @@
  "couleurs_vise": 700,
  "part_plans_visage_vise": 0.4,
  "part_plans_pictos_vise": 0.25,
- "plan_moyen_vise": 4.0
+ "plan_moyen_vise": 4.0,
+ "note_style": "19/11 : h garde le style papier enrichi pour l'ép. 2 (pas de scènes 3D) : couleurs_min = null (ATTENTION seule sous couleurs_vise) ; visage et pictos (B5) restent bloquants."
 }
