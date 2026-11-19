@@ -1,11 +1,9 @@
 # Historique
+- 19/11 · Décision de h (01:30Z, carte « Gabarit à 10 Reels, pince continue ») : gabarit second frein porté à 10 Reels (`editorial/gabarit_second_frein.md` § 6 bis et § 8) : note de h sur chaque pitch (< 3 k = pitch tué), verdict validé à ≥ 3 sur 10 > 10 k ou médiane > 5 000, zone grise à 2, réfuté à ≤ 1 et médiane < 3 500 ; enregistrements, courbe de rétention (capture de h) et 20 premiers commentaires relevés ; la pince garde le soir. Marqueurs de conflit laissés dans ce fichier par une fusion précédente retirés.
 - 19/11 · Lave-glace (en_ep79_washerwater) : sortie choisie par h lundi 24/11 au soir (froid chez la moitié du public US) ; attend encore pronostic et « publie ».
-<<<<<<< HEAD
 - 19/11 · Chaîne FR : recherche « ce qui fait percer une vidéo longue FR » (`docs/chaine_fr/percer_longue_fr_2026-11-19.md`) : 16 vidéos mesurées + 684 titres ; nouvel outil `tools/reference_longue.py` ; contrôles 2.15 (le spectateur agit), 2.16 (liste : 1er élément avant 35 s), B4 (couleurs, débit entendu, écran de fin), B5 (visage, pictos, plan moyen), ATTENTION titres ; plan de l'ép. 2.
-=======
 - 19/11 · Échantillon pince n° 1 « lave-glace à l'eau » produit (`essais/lave_glace/`, épisode `en_ep79_washerwater` en attente de h) : voix Kore conteur + envoi dit, scène Canvas faite main, son Mixkit mesuré, contrôles dans `essais/lave_glace/CONTROLE.md` ; vidéo `videos/lave_glace/`.
 - 19/11 · Décision de h (00:38Z, « en parallèle ») : deux bras d'écriture, gabarit second frein et échantillons pince, écrits en tête de `editorial/recette.md`, dans CLAUDE.md, lecons_actives A9 et en_vigueur.json (2 Reels/jour, un par bras).
->>>>>>> origin/main
 - 19/11 · Audit complet du 19/11 (`docs/revue_gpt/audit_complet_2026-11-19.md`, PDF dans les fichiers du projet) : mesures de 63 Reels IG + FB, tests et p, contrôles par Reel, chaîne de A à Z, idées et tournures, règles, 18 contradictions, obsolète, 10 actions.
 - 19/11 · Pitch échantillon pince n° 1 : lave-glace à l'eau (`editorial/selection/2026-11-19_lave_glace_eau.md`), attend le oui de h.
 - 19/11 · Recherche « méthode de la période pince » (`recherche/2026-11-18_methode_pince.md`) : méthode retracée avec sources, dérives, écarts avec le gabarit second frein, 4 échantillons à valider par h.
