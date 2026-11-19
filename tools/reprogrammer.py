@@ -12,6 +12,10 @@ Facebook : l'API ne change pas l'heure d'un Reel programmé ; on supprime le Ree
   puis on retire facebook_id du statut et le verrou facebook (tools/verrou.py) : facebook_publish.py, lancé juste après, le reprogramme au nouveau créneau.
 Instagram n'a rien à faire : instagram_publish.py lit publish_at à chaque tournée.
 
+Annulation (19/11) : "facebook_annuler": "<raison>" dans statut.json supprime le Reel Facebook programmé (DELETE /<facebook_id>),
+  quelle que soit l'étape, puis marque plateformes.facebook « abandonné par h … » : facebook_publish.py ne le renvoie plus.
+  Seulement un Reel « programmé » (jamais « publié ») ; la clé reste tant que la suppression n'a pas réussi.
+
 Garde-fous : seulement une plateforme marquée « programmé <heure> » (jamais « publié ») ; nouveau créneau à plus
 de 2 min ; facebook_id retiré seulement si la suppression a réussi (sinon le Reel pourrait sortir deux fois)."""
 import argparse, glob, json, os, sys
@@ -43,6 +47,9 @@ def traiter(ep, essai):
     f = os.path.join(ep, "statut.json")
     s = json.load(open(f, encoding="utf-8"))
     eid, cible = os.path.basename(ep), s.get("publish_at")
+    if s.get("facebook_annuler"):
+        annuler_facebook(ep, f, s, eid, essai)
+        return
     if not cible or s.get("etape") not in ("video_validee", "programme"):
         return
     neuf = heure(cible)
@@ -92,6 +99,26 @@ def traiter(ep, essai):
     if change:
         s["plateformes"] = pl
         json.dump(s, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+def annuler_facebook(ep, f, s, eid, essai):
+    etat = s.get("plateformes", {}).get("facebook", "")
+    if not (s.get("facebook_id") and etat.startswith("programmé ")):
+        print(f"{eid} : annulation Facebook demandée mais rien de programmé ({etat or 'aucun Reel'}), clé laissée")
+        return
+    print(f"{eid} : annulation du Reel Facebook {etat} ({s['facebook_annuler']})", flush=True)
+    if essai:
+        return
+    tf = os.path.join(CONF, "facebook_token.json")
+    if not os.path.exists(tf):
+        print(f"{eid} : pas de jeton Facebook ici, annulation laissée à la tournée suivante"); return
+    tok = json.load(open(tf))["access_token"]
+    code, txt = requete("DELETE", f"{FB}/{s['facebook_id']}?" + urllib.parse.urlencode({"access_token": tok}))
+    if code != 200:
+        print(f"{eid} : Reel Facebook programmé NON supprimé ({code} {txt}), nouvel essai à la tournée suivante"); return
+    s.setdefault("facebook_ancien", []).append(s.pop("facebook_id"))
+    s.setdefault("plateformes", {})["facebook"] = f"abandonné par h ({s.pop('facebook_annuler')}) ; Reel programmé supprimé le {datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ}"
+    json.dump(s, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{eid} : Reel Facebook programmé supprimé")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("episodes", nargs="*")

@@ -1,5 +1,7 @@
 # en_ep81_mirrortab2 · Rétroviseur jour/nuit v2, forme « volant v2 »
 
+> **ARCHIVÉ, EN PAUSE (h 19/11 18:15Z) : jamais publié, pas de bilan.**
+
 Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts : fait / observation / hypothèse.
 
 ## Concept

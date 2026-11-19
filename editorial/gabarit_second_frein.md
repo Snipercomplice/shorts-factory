@@ -1,5 +1,7 @@
 # Gabarit « second frein » : 10 Reels, le sujet est la seule variable
 
+**LEVÉ par h le 19/11 15:49Z** : « alors retire les 10, car je suis sûr que chaque Reel doit avoir son niveau de flexibilité » (fil « Décortiquer la rétention d'un Reel envoyé », après « toi tu copies des formules, moi je parle en FONCTIONS »). Ce fichier reste comme trace de ce qui a fait le second frein ; aucun Reel n'est plus tenu de le suivre. Reels sortis ou validés sous ce gabarit : air recyclé, roues droites, ceinture mode siège enfant (lus un par un, sans verdict de série).
+
 **Statut : VALIDÉ par h le 18/11 19:24Z** (carte « Valider le gabarit second frein pour les 5 prochains Reels ? », réponse
 « Oui, monté par le moteur ») : tout ce qui suit est figé, et le **montage est fait par le moteur réalisateur** (§ 7).
 **Étendu à 10 Reels par h le 19/11 01:30Z** (carte « Gabarit à 10 Reels, pince continue ») après une critique externe :

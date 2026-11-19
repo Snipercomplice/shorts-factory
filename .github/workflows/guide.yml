@@ -1,4 +1,4 @@
-# Contrôle en lecture seule de l'envoi du mini-guide (tools/guide_dm.py verifier) : compte, commentaires GUIDE de moins de
+# Contrôle en lecture seule de l'envoi du mini-guide (tools/guide_dm.py verifier, puis diagnostic) : compte, commentaires GUIDE de moins de
 # 7 jours, accès à la messagerie. N'envoie rien. Jeton : secret INSTAGRAM_TOKEN_JSON (le même que la publication).
 name: Mini-guide (vérification)
 on:
@@ -14,3 +14,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/guide_dm.py verifier
+      - run: python3 tools/guide_dm.py diagnostic

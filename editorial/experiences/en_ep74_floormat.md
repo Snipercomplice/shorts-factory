@@ -37,5 +37,12 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 |---|---|---|---|---|---|---|---|---|---|---|
 | H+1 | | | | | | | | | | |
 | H+3 | | | | | | | | | | |
-| H+24 | | | | | | | | | | |
+| H+2 | ≈ 2 000 | | | | | | | | | h 18/11 15:20Z (IG) |
+| H+24 (H+22,9) | 3 236 IG + 384 FB | 2 285 | 13,7 s (≈ 58 % de 23,4 s) | | 27 | 0 | 2 | 4 | | stats.yml 19/11 12:32Z |
 | H+72 | | | | | | | | | | |
+
+## Verdict H+24 (19/11)
+- **H-moteur réfutée, de peu** : 3 236 vues IG à H+22,9, sur un plateau (3 235 puis 3 236), sous la médiane post-pince (3 744). Un sujet qui passe toutes les portes sans forte demande prouvée ne suffit pas. Sur n = 1, c'est une règle provisoire.
+- Pronostic de Claude : P(> 10 k) 20 %, non arrivé ; fourchette 3-5 k, atteinte par le bas. Pronostic de h : non donné. h a vu « 2 k en 2 h » avant tout pronostic, qui n'aurait donc plus été aveugle.
+- Ce qui va bien : durée moyenne 13,7 s sur 23,4 s (≈ 58 %, au-dessus des 51 % du frein) : le film retient ceux qui restent. Ce qui manque : la diffusion (4 partages, 1,2 ‰). La faible demande du sujet était le point faible annoncé avant publication.
+- Proposition à h (pas appliquée) : dans `tools/moteur_sujets.py`, faire de la demande prouvée une porte (DE ≥ 1 : au moins une vidéo à 100 k vues ou plus sur le sujet) au lieu d'un simple point du barème.

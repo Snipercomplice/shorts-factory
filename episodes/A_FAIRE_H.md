@@ -3,15 +3,13 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel 3 du gabarit (ceinture en mode siège enfant) : regarder le film `videos/ceinture_enfant/Ceinture_Instagram.mp4`, confirmer ou changer ton pronostic (3-10 k), puis feu vert et créneau (proposé 20/11 14:40 Bruxelles) ; fil « Reproduire la recette du second frein »
 - Reel 1 du gabarit « second frein » (air recyclé, publié 18/11 vers 22:35 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Reproduire la recette du second frein »
-- Reel 7 « tapis d'hiver » (publié 18/11 14:36 Bruxelles, mandat de nuit) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire et publier le Reel de la nuit »)
 - Reel 5 « jusqu'ici » v3 (voiture tombée à l'eau, `videos/eau/v3/Eau_Instagram.mp4`) : bloqué jusqu'aux nouvelles règles (sujets, scripts, « Voir et entendre ») ; rien à faire pour h avant la revérification
 - Ligne T4 de la recette à trancher : « résultat à 82-88 % » et « fin ≤ 1,5 s après » ne tiennent pas ensemble sur 25 s (le radiateur a gardé la fin courte : résultat à 85-91 %) ; fil « Produire le Reel 4 second radiateur »
 - Reel « capot qui fume » (en ligne 17/11 22:47 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres (fil « Produire le Reel capot qui fume »)
 - Reel « siège couché » (publié 17/11 19:02) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres. Reel « galette » v2 (publié 17/11 23:10) : pronostic aussi, avant les chiffres (fil « Pitcher le prochain Reel du test »)
 - Reel frein de secours : envoyer la capture de la courbe de rétention (Reel → Statistiques), pour vérifier le décrochage vers 15-20 s (fil « Améliorer la recette transformation en direct »)
-- Mini-guide « comment GUIDE » (en service) : depuis un compte perso, commenter GUIDE sous un Reel, attendre le message privé (jusqu'au prochain passage, Mac allumé ou non), répondre GO ; dire si le lien du manuel arrive (fil « Lancer le mini-guide « commente GUIDE » »)
+- Mini-guide « comment GUIDE » : 1) refaire l'essai depuis un compte qui n'a encore rien reçu (commentaire GUIDE → réponse « Check your DMs » + message privé → GO → texte + PDF) ; 2) liker les commentaires GUIDE à la main (impossible par l'API) (fil « Décortiquer le Reel Instagram envoyé »)
 - Reel « portière gelée » (2 k vues) : envoyer les 3 captures IG du Reel (résumé, « ce qui influe » avec le taux d'abandon, courbe de rétention), comme pour la pince, pour trancher le diagnostic (fil « Comprendre l'échec du Reel portière gelée »)
 - Reel « buée » version grille (15/11, `videos/buee/Buee_grille_v1.mp4`, 31,6 s, voix réécrite, même dessin) : regarder, écouter, écrire « GO » + créneau (proposé dim 16/11 22 h Paris ; 1 Reel du test par jour) ; dire si la voix doit être regénérée sur le 3.8 (fil « Refaire la voix du Reel buée selon la grille rétention »)
 - Reel « flèche de la jauge » (14/11, `videos/jauge/Jauge_voix_v1.mp4`) : écouter et dire « GO » pour le créneau 15/11 13 h Paris (fil « Produire le prochain Reel auto en automatique »)
@@ -25,4 +23,5 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Répondre « ok #30 » (partage + fin « send it to someone »), fil « Rendre les épisodes partageables »
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
-- Reel lavage en hiver (en_ep57_winterwash, 1er A7-A9, publié 16/11 18:36 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k) dans la fiche avant de regarder les premiers chiffres (fil « Produire le Reel lavage en hiver »)
+- 19/11 · Reel « P avant le frein à main » (en_ep81_parkpawl, publié 18:25 Bruxelles) : écrire ton pronostic (< 3 k / 3-10 k / > 10 k) avant de voir les vues.
+- 19/11 · Ceinture : regarder les deux versions côte à côte (`/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`) et dire laquelle sort, ou quoi changer ; pronostic avant publication — fil « Produire la ceinture en mode siège enfant »

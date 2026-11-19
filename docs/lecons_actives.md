@@ -11,7 +11,7 @@ Règles en vigueur au 18/11/2026. Plafond 8 000 octets. Historique : `lecons_arc
 6. **Payant.** Aucun générateur ni service payant (direction du 11/11 : pas de Gemini image, Canva IA, FLUX, ElevenLabs). Jamais de relance facturée « pour réessayer ».
 7. **GitHub = Claude seul.** Claude fusionne et ferme ses PR ; ne jamais demander à h de le faire. Chaque fil fusionne ou ferme sa PR avant de se clore.
 8. **Outils : stabilisation, pas interdiction** (h 12/11). Pas d'outil nouveau par curiosité ; un outil nouveau seulement pour un problème précis, avec un avantage démontré vite sur un cas réel, licence vérifiée.
-9. **Recette des Reels** (h 17/11 ; deux bras en parallèle depuis le 19/11 00:38Z, gabarit second frein et échantillons pince, en tête de `editorial/recette.md`, qui priment pour leurs Reels) : `editorial/recette.md`, une page, règle d'écriture hors des deux bras (R1-R5, T1-T7 ; résumé dans `editorial/en_vigueur.json`) ; réalisation : skill `film-canvas`. **Aucune consigne d'envoi.** Pitch accepté par h avant tout dessin. **Une règle nouvelle remplace une ligne ou n'entre pas.** Test d'ouverture : `editorial/test_ouverture.md`.
+9. **Recette des Reels** (h 17/11 ; gabarit second frein levé 19/11 15:49Z, échantillons pince en tête de `editorial/recette.md`) : `editorial/recette.md`, une page, lue en fonctions (R1-R5, T1-T7 ; résumé dans `editorial/en_vigueur.json`) ; réalisation : skill `film-canvas`. **Aucune consigne d'envoi.** Pitch accepté par h avant tout dessin. **Une règle nouvelle remplace une ligne ou n'entre pas.** Test d'ouverture : `editorial/test_ouverture.md`.
 10. **Mesure honnête.** Juger sur les stats (H+24, H+72), pas sur l'avis d'un juge IA (corrélation ≈ 0). Jamais de verdict avant H+24. Deux tableaux séparés : productivité du studio (tokens par film, temps, retours de h, défauts trouvés avant livraison) et performance du contenu (% regardé, durée moyenne, partages ‰, abonnés). Un constat sur 2 jours = « règle provisoire ».
 
 ## B. Conventions de travail
@@ -21,6 +21,7 @@ Règles en vigueur au 18/11/2026. Plafond 8 000 octets. Historique : `lecons_arc
 - Juger son propre travail comme h : une réussite technique n'est pas une réussite artistique. Mon autoévaluation est trop haute ; une lecture à l'aveugle trouve le défaut principal (la lancer quand le montage est jugé prêt).
 - Laisser h finir d'évaluer (toutes les prises, toute la vidéo) avant de réécrire.
 - Ne pas rejeter une idée de h sur sa forme : chercher sa version honnête et testable (rejet seulement pour CGU ou tromperie).
+- **Fonctions, pas formules** (h 19/11 ; remplace les grilles en cases à cocher) : consigne, recette, méthode tierce se lisent en fonctions (ce que la phrase ou l'image fait au spectateur) ; la tournure suit ce que ce Reel demande (la même si elle sert), sans règle.
 - Une règle de h non contrôlée par un outil ou une checklist n'est pas appliquée : la rattacher à un contrôle.
 - Vérifier un outil neuf sur un cas connu avant de s'y fier ; vérifier qu'il fait ce que son README promet. Un fichier renvoyé par une API se décode selon son type déclaré.
 - Machines : lectures YouTube en volume, Whisper et rendu WebGL lourd = Mac ; voix, son, rendu Canvas, juges = cloud. Un fil Remote Control ne peut pas écrire dans les sous-dossiers de `/mnt/project-files/`.

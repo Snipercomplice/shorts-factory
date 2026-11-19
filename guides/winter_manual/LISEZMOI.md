@@ -1,6 +1,6 @@
 # Mini-guide « comment GUIDE » : The Winter Driving Manual (v2)
 
-- `manual.html` : source, 22 pages 1080×1920 (format téléphone) ; 7 chapitres, 4 listes à cocher, carte « boîte à gants », 19 sources ; illustrations Canvas (papa raton et berline de `tools/univers_canvas.js`), police Inter (SIL OFL).
+- `manual.html` : source, 23 pages 1080×1920 (format téléphone) ; 7 chapitres, 4 listes à cocher, carte « boîte à gants », 22 sources ; page 13 « Parking on a hill » ajoutée le 19/11 pour le Reel « P avant le frein à main » ; illustrations Canvas (papa raton et berline de `tools/univers_canvas.js`), police Inter (SIL OFL).
 - Rendu et contrôle des débordements : `node tools/guide_pdf.mjs guides/winter_manual/manual.html guides/winter_manual/winter_driving_manual.pdf --png /tmp/pages`
 - `SOURCES.md` : la source de chaque renvoi [n].
 - Envoi en message privé : `tools/guide_dm.py`, `docs/mini_guide.md`.

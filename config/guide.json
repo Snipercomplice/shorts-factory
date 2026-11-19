@@ -1,10 +1,29 @@
 {
-  "_usage": "Réglages de tools/guide_dm.py. actif = true depuis le go de h (16/11/2026 21:53, « top, il faut le convertir mtn ») ; false coupe tout envoi. url_guide = page publique du manuel (dépôt underthehood-site, manual/).",
+  "_usage": "Réglages de tools/guide_dm.py. actif = true depuis le go de h (16/11/2026 21:53, « top, il faut le convertir mtn ») ; false coupe tout envoi. url_guide = page publique du manuel (dépôt underthehood-site, manual/). url_pdf = le PDF envoyé en pièce jointe (h 19/11/2026). reponses_commentaire = réponse publique sous le commentaire GUIDE ({user} = son identifiant), en alternance. « (Automated message) » retiré à la demande de h (19/11/2026). anciens = débuts des textes précédents, reconnus dans les conversations en cours.",
   "actif": true,
   "mot": "GUIDE",
   "url_guide": "https://snipercomplice.github.io/underthehood-site/manual/",
   "bouton": "Open the guide",
-  "texte_relance": "Hey! 🦝 Your Winter Driving Manual is ready: 22 pages, 4 checklists, every fact sourced. It's free for followers of @{compte}: make sure you follow, then reply GO here and it's yours. (Automated message)",
-  "texte_pas_abonne": "Almost there 🦝 The manual is for followers only. Tap Follow on @{compte}, then reply GO again. (Automated message)",
-  "texte_guide": "Here it is 🔧 The Winter Driving Manual. Short on time? Do Chapter 1 this weekend and save the glovebox card on page 20. Which chapter surprised you most?"
+  "texte_relance": "Hey! 🦝 Your Winter Driving Manual is ready: 23 pages, 4 checklists, every fact sourced. It's free for followers of @{compte}. Hit Follow, then reply GO right here and I'll send you the PDF.",
+  "texte_pas_abonne": "Almost there 🦝 The manual is for followers only. Tap Follow on @{compte}, then reply GO again and it's yours.",
+  "texte_guide": "Here it is 🔧 The Winter Driving Manual. Short on time? Do Chapter 1 this weekend and save the glovebox card on page 21. Which chapter surprised you most?",
+  "url_pdf": "https://snipercomplice.github.io/underthehood-site/manual/winter-driving-manual.pdf",
+  "reponses_commentaire": [
+    "Hi @{user}! Check your DMs 📩",
+    "Hey @{user}, just sent it to your DMs 🦝",
+    "@{user} check your DMs, the manual is waiting 🔧",
+    "Sent! Check your DMs @{user} 📩"
+  ],
+  "anciens": {
+    "texte_relance": [
+      "Hey! 🦝 Your Winter Driving Manual is ready: 22 pages, 4 checklists, every fact sourced. It's free for followers of @{compte}: make sure you follow, then reply GO here and it's yours. (Automated message)",
+      "Hey! 🦝 Your Winter Driving Manual is ready: 22 pages, 4 checklists, every fact sourced. It's free for followers of @{compte}. Hit Follow, then reply GO right here and I'll send you the PDF."
+    ],
+    "texte_pas_abonne": [
+      "Almost there 🦝 The manual is for followers only. Tap Follow on @{compte}, then reply GO again. (Automated message)"
+    ],
+    "texte_guide": [
+      "Here it is 🔧 The Winter Driving Manual. Short on time? Do Chapter 1 this weekend and save the glovebox card on page 20. Which chapter surprised you most?"
+    ]
+  }
 }

@@ -1,0 +1,103 @@
+{
+ "id": "en_ep80_childbelt_v2",
+ "nom_export": "Ceinture_v2",
+ "script": "essais/ceinture_enfant/v2/script.json",
+ "voix": {
+  "mp3": "essais/ceinture_enfant/v2/voix.mp3",
+  "mots": "essais/ceinture_enfant/v2/voix/mots.json"
+ },
+ "objet": "essais/ceinture_enfant/v2/objet.js",
+ "sortie": "essais/ceinture_enfant/v2",
+ "jour": true,
+ "sous_titres_y": 560,
+ "souffles": {
+  "croyance": 0.12,
+  "mecanisme": 0.14,
+  "montee": 0.14,
+  "geste": 0.2,
+  "resultat": 0.14
+ },
+ "question": "SCISSORS FOR A SEATBELT?",
+ "jauge": {
+  "nom": "BELT",
+  "depart": 0.3,
+  "seuil": 0.5
+ },
+ "autorite": "TOYOTA · HYUNDAI · KIA OWNER'S MANUALS",
+ "insert_pic": true,
+ "roles": [
+  "ouverture",
+  "ouverture",
+  "croyance",
+  "mecanisme",
+  "mecanisme",
+  "montee",
+  "montee",
+  "geste",
+  "geste",
+  "resultat",
+  "resultat"
+ ],
+ "ancres": {
+  "belt": [
+   "mecanisme",
+   "montee",
+   "geste"
+  ],
+  "mode": [
+   "mecanisme"
+  ]
+ },
+ "textes": {
+  "belt": {
+   "mecanisme": "SPOOL",
+   "montee": "EMPTY BELT",
+   "geste": "EMPTY BELT"
+  },
+  "mode": "CHILD-SEAT LOCK"
+ },
+ "actions": {
+  "pull": "pull",
+  "switch": "switch",
+  "wrap": "wrap",
+  "buckle": "buckle",
+  "roll": "roll",
+  "reset": "reset",
+  "follow": "follow",
+  "send": "send"
+ },
+ "vocabulaire": {
+  "manual": "ignorer: le manuel Toyota est dessiné en médaillon avec son titre (0 s, puis à la relance)",
+  "toyota manual": "ignorer: médaillon TOYOTA OWNER'S MANUAL",
+  "trap": "ignorer: la sangle bloquée serre déjà à 0 s (traits rouges, tremblement), jauge ONLY TIGHTENS",
+  "kid": "ignorer: l'enfant n'est jamais dessiné (ni visage ni corps) ; sa place est le rehausseur",
+  "scissor": "ignorer: les ciseaux ouverts sont dessinés à côté de la sangle, et sur la page du manuel",
+  "scissors": "ignorer: les ciseaux ouverts sont dessinés à côté de la sangle, et sur la page du manuel",
+  "job": "ignorer: « doing its job » : jauge LOCKED BY DESIGN et étiquette BY DESIGN sur la main qui tire",
+  "lock": "ignorer: « made to lock car seats in » : le cliquet bascule, la sangle rentre cran par cran (coupe)",
+  "seat": "ignorer: siège enfant dit, pas redessiné dans la coupe ; phrase de fin : écran S'ABONNER / ENVOYER",
+  "car seats": "ignorer: dit dans la coupe : le cliquet qui rentre cran par cran montre le serrage",
+  "car seat": "ignorer: phrase de fin : écran S'ABONNER / ENVOYER",
+  "play": "ignorer: la sangle vide tirée à fond (act_pull) joue le jeu de l'enfant, sans corps dessiné",
+  "neck": "ignorer: jamais de corps : la sangle qui revient et serre (crans puis pic) porte la conséquence ; insert ONLY TIGHTENS",
+  "give": "ignorer: la main tire, rien ne vient : WON'T GIVE AN INCH",
+  "inch": "ignorer: étiquette WON'T GIVE AN INCH",
+  "fix": "ignorer: « The fix » : la languette part vers la boucle sur « buckle »",
+  "ride": "ignorer: « every ride » = répétition du geste, dite",
+  "stick": "ignorer: « Already stuck in that mode? » : le médaillon de la bobine s'ouvre",
+  "rule": "ignorer: la règle : la place vide bouclée, coche verte, jauge BUCKLED",
+  "leave": "ignorer: dit dans la règle",
+  "unbuckle": "ignorer: dit dans la règle ; coche verte sur la boucle",
+  "unbuckled": "ignorer: dit dans la règle",
+  "back": "ignorer: phrase de fin",
+  "back seat": "ignorer: la banquette arrière est le décor de tout le film",
+  "seatbelt": "ignorer: la sangle en gros plan dès 0 s, elle rentre cran par cran puis serre",
+  "click": "ignorer: chaque « click » = un cran de la sangle qui rentre, avec son cliquet",
+  "wind": "ignorer: la sangle rentre cran par cran à l'image (0,8-3 s)",
+  "toyota": "ignorer: médaillon TOYOTA OWNER'S MANUAL",
+  "let": "ignorer: « won't let go » : la sangle serre, traits rouges, jauge ONLY TIGHTENS"
+ },
+ "son": {
+  "note": "bande-son : essais/ceinture_enfant/v2/son_v2.py (mix maison sur le modèle de la v1)"
+ }
+}

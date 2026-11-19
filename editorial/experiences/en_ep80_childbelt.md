@@ -13,7 +13,8 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Note de h sur le pitch (gabarit § 6 bis) : 3-10 k, qui vaut pronostic ; à confirmer après le film.
 
 ## Publication
-- (à remplir : feu vert de h, créneau, heures IG/FB)
+- Feu vert de h 19/11 10:37Z (« Top! La c'est bien », film vu) → programmé 20/11 13:40Z (14:40 Bruxelles). Pronostic de h : 3-10 k (note du pitch, inchangée).
+- 19/11 15:55Z : sortie suspendue après l'archivage des roues par h (même forme), en attente de h.
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
@@ -21,3 +22,11 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 | H+1 | | | | | | | | | | |
 | H+3 | | | | | | | | | | |
 | H+24 | | | | | | | | | | |
+
+## v2 « nouvelle forme » (19/11 ~17:15 Bruxelles)
+Même sujet refait en fonctions à la demande de h (15:53Z, go 16:02Z) : `essais/ceinture_enfant/v2/` (35,8 s, 138 mots,
+3,9 mots/s, 8 % de blancs contre 27 % ; preuve Toyota à 0 s, relance 13-22 s, règle à répéter, abonnement + envoi montrés,
+décor de jour). Vidéos côte à côte : `/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`. Attend h :
+laquelle sort (ou quoi changer), puis pronostic. Si la v2 sort, c'est une comparaison de forme sur le même sujet, n = 1, sans
+témoin publié (la v1 n'est pas sortie).
+Ouverture refaite 19/11 17:40Z (h 17:31Z) : « Your kid's seatbelt winds back in, click, click, click, and now it won't let go. Toyota's manual says you may need scissors. » → épisode en_ep85_childbelt3, 39,0 s, 19/11 23:10Z.

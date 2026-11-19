@@ -1,5 +1,7 @@
 # Contrôle · rétroviseur jour/nuit v2 (en_ep81_mirrortab2) · 19/11/2026
 
+> **ARCHIVÉ, EN PAUSE (h 19/11 18:15Z) : ne pas publier.**
+
 Export contrôlé : `/mnt/project-files/videos/retro_v2/RetroV2_Instagram.mp4` (1080×1920, 30 i/s, 22,87 s).
 Chaîne : voix `episodes/en_ep81_mirrortab2/voix.mp3` → `voix/montage.py` → `reperes.js` → `film.html` (rendu_html.mjs, timeline.json)
 → `son.py` → `tools/export.sh`. Forme : `editorial/forme_volant_v2.md` (F1-F10). Script et images clés validés par h (19/11 11:20Z).

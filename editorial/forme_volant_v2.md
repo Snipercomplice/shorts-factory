@@ -1,5 +1,9 @@
 # Forme « volant v2 » : règles extraites et test sur 3 anciens sujets (19/11/2026)
 
+> **ARCHIVÉ, EN PAUSE : PAS EN VIGUEUR.** h, 19/11 18:15Z : « Ne publie pas … focus sur les nouveaux ». Aucun fil n'applique
+> F1-F10 ni ne publie les films de ce test (rétro v2 `en_ep81_mirrortab2`, neige v2 `en_ep82_snowtrac`, statut `en_pause`).
+> Gardé pour trace ; une reprise demande une nouvelle décision de h (et renuméroter : en_ep81 est aussi `en_ep81_parkpawl`).
+
 Fil « Tester la forme du volant v2 sur anciens sujets ». Demande de h (19/11 09:51Z, « Oui tu peux ! ») : refaire 2-3 sujets
 restés sous 3 k à H+24 avec exactement la forme du volant v2, pour savoir si cette forme est une recette.
 Sources lues : `episodes/en_ep78_wheellock2/` (script, légende), `essais/volant_v2/` (CONTROLE.md, timeline.json),

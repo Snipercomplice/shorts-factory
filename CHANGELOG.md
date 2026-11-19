@@ -1,13 +1,40 @@
 # Historique
-<<<<<<< HEAD
-- 19/11 · Forme « volant v2 » extraite en 10 règles (F1-F10) et test proposé sur 3 sujets restés sous 3 k (`editorial/forme_volant_v2.md`) ; attend h.
-=======
+- 19/11 · Test « forme volant v2 » ARCHIVÉ, EN PAUSE (h 18:15Z « focus sur les nouveaux ») : règles F1-F10 (`editorial/forme_volant_v2.md`, pas en vigueur), rétro v2 (en_ep81_mirrortab2, film contrôlé) et neige v2 (en_ep82_snowtrac, script + images clés) gardés pour trace, statut en_pause, jamais publiés.
+- 19/11 · Ceinture : ouverture refaite (geste du spectateur d'abord, Toyota en preuve, sangle qui rentre cran par cran avant 3 s) ; en_ep85_childbelt3 programmée 19/11 23:10Z à la place de en_ep84 (retirée avant sortie, Facebook supprimé par la tournée).
+- 19/11 · en_ep57_winterwash H+72 : 7 719 vues, partages 1,30 ‰, 5 commentaires, abandon 3 s 34,1 % → bloc A7-A9 : 1 critère sur 3 (commentaires) ; verdict dans la fiche d'expérience.
+- 19/11 · Diagnostic de l'ouverture du Reel P (essais/park/ouverture/) : plan large immobile, objet en médaillon, voix qui ouvre sur l'autorité ; corrections en fonctions ; leçon en archive.
+- 19/11 · Reel P avant le frein à main publié IG+FB 17:17Z (durée 36,8 s dans durees_reels.csv, nom court dans en_vigueur.json).
+- 19/11 · Guide : PDF 23 pages en ligne (underthehood-site e414e00) ; textes des messages privés passés à « 23 pages » et « page 21 » (anciens gardés).
+- 19/11 · Reel « P avant le frein à main » (en_ep81_parkpawl) : feu vert de h (« publie! top »), publication 19/11 18:25 Bruxelles ; fin refaite (téléphone, Follow, avion en papier, Send).
+- 19/11 · Reel « P avant le frein à main » v1 (en_ep81_parkpawl, forme @voiture.expliquee) : voix, film de jour, son, contrôle, comparaison avec ep32 ; page « Parking on a hill » ajoutée au Winter Driving Manual (23 pages, PDF refait).
+- 19/11 · Ceinture v2 (en_ep84_childbelt2) programmée 19/11 23:10Z (feu vert de h 16:59Z) ; ancienne ceinture retirée de Facebook par la tournée : `tools/reprogrammer.py` lit la clé `facebook_annuler` de statut.json et supprime le Reel programmé.
+- 19/11 · Ceinture v2 : envoi de fin refait (feuille de partage, contact coché, SEND) ; épisode en_ep84_childbelt2 prêt (feu vert de h 16:54Z), attend le pronostic ; l'ancienne reste programmée sur Facebook le 20/11, à supprimer.
+- 19/11 · Recherche : carrousel @kallawaymarketing « Triple Hook Framework » décortiqué (`recherche/carrousel_Df6MmMcDuFz/analyse.md`) : redéclinaison de son Reel à 332 k, 4 points nouveaux, test « carrousel de la pince » proposé. Aucune règle changée.
+- 19/11 · Ceinture « nouvelle forme » (v2, `essais/ceinture_enfant/v2/`) : script en fonctions (preuve à 0 s, relance, règle à répéter, abonnement + envoi montrés), 35,8 s à 3,9 mots/s, décor de jour, sous-titres en haut ; vidéos côte à côte avec la v1 pour h. Moteur : clés de fiche facultatives `jour`, `sous_titres_y`, `souffles`.
+- 19/11 · Recherche : fonctions du corps et de la fin d'un Reel (`recherche/2026-11-19_fonctions_corps_fin_reel.md`) : Kallaway, Hoyos, Scott, Galloway + nos 7 courbes ; 6 fonctions convergentes à lire selon la situation ; mot-clé GUIDE ramené à « à tester ». Aucune règle changée.
+- 19/11 · Pitch P v4.1 : attente tenue jusqu'à ~80 %, 3 marches, longueurs de phrases variées (recherche corps et fin).
+- 19/11 · Roues archivées par h sur Instagram (15:52Z) ; ceinture suspendue (même forme) en attendant h.
+- 19/11 · Ceinture : sortie du 20/11 13:40Z confirmée par h après la levée du gabarit des 10.
+- 19/11 · Recette : gabarit second frein des 10 Reels LEVÉ (h 15:49Z « chaque Reel doit avoir son niveau de flexibilité ») : recette.md, en_vigueur.json (gel à 0, hypothèse), gabarit_second_frein.md (statut), CLAUDE.md, leçons actives. Les Reels déjà validés gardent leur film.
+- 19/11 · Pitch P v4 : écrit en fonctions (h), fin GUIDE + abonnement + envoi, exception du gel (manuel Kia).
+- 19/11 · Leçons actives : « Fonctions, pas formules » précisée (h 15:46Z) : la tournure se choisit selon ce que le Reel demande, la même peut revenir ; contrôle anti-répétition retiré.
+- 19/11 · Leçons actives : « Fonctions, pas formules » (h 19/11 15:45Z) : une consigne, une recette ou une méthode tierce se lit en fonctions ; chaque Reel invente sa tournure. Recette inchangée.
+- 19/11 · Recherche : correction (h) : l'accroche de Kallaway = 3 fonctions à mille tournures ; nous recopions une seule tournure (écart n° 0 ajouté). Aucune règle changée.
+- 19/11 · Recherche : Reel @kallawaymarketing « Triple Hook Method » décortiqué seconde par seconde (`recherche/reel_De_5mQ0R8PE/analyse.md`) et mesuré contre 4 de nos Reels : 9 mécanismes classés (mot-clé à commenter, structure visible, relances croissantes, voix sans silence, plan serré sur les mots-chocs…), 7 points pour le pitch P / frein à main. Aucune règle changée.
+- 19/11 · Recherche : @voiture.expliquee comparé point par point à nous (`recherche/voiture_expliquee_ecarts_2026-11-19.md`) : 11 écarts classés, la forme fixe le niveau du compte, le sujet fait varier autour ; test proposé. Aucune règle changée.
+- 19/11 · Outil : `tools/outliers_ig.py` (h « Oui, maintenant ») : petits comptes Instagram qui percent (lectures ≥ 2× la médiane du compte et ≥ 3× ses abonnés), grille lue dans Chrome du Mac, liste `config/ig_comptes.txt`, première récolte `recherche/outliers_ig/2026-11-19.md` : 5 des 7 plus gros Reels de @voiture.expliquee sont des sujets déjà faits chez nous, 100 à 1 000 fois plus vus. Aucune règle changée.
+- 19/11 · Recherche : Reel @shirley.contenu (« 1 000 abonnées en un jour ») lu pour la méthode de sa légende (`recherche/reel_DfsIMU4oofm/analyse.md`) : le trou est l'étude des petits comptes Instagram qui percent (nos récolteurs ne lisent que de grosses chaînes YouTube). Aucune règle changée.
+- 19/11 · Mini-guide : un message à nous sans texte (bouton ou PDF du guide, rendu vide par l'API) compte comme guide envoyé ; le père avait reçu le guide une seconde fois (en PDF) à 11:54Z.
+- 19/11 · Mini-guide (h 11:50Z) : réponse publique sous chaque commentaire GUIDE (« Hi @x! Check your DMs », 4 tournures), le PDF part en pièce jointe dans la conversation (lien en secours), « (Automated message) » retiré ; décision tirée de la conversation seule (`decision()`), une nouvelle demande plus tard reçoit sa relance. Pas de like possible par l'API.
+- 19/11 · Mini-guide réparé après l'essai de h (relance reçue deux fois, GO sans réponse) : le Mac et GitHub Actions ne relancent plus deux fois la même personne (lecture des conversations), un GO arrivé avant un doublon est lu ; commande `diagnostic` en lecture seule (aussi dans le workflow « Mini-guide (vérification) »).
+- 19/11 · Mini-guide : réponse en moins d'une minute quand le Mac est allumé (h, carte « Mac toutes les 60 s ») : `tools/guide_dm.py tourner --rapide` + verrou, agent `tools/com.underthehood.guide.plist`, installeur `tools/installer_guide_rapide.sh`.
+- 19/11 · Recherche : carrousel @liz.on.the.web « I gave my Instagram to Claude » décortiqué (`recherche/carrousel_DfOL1KdCOwG/analyse.md`) : prompts sans apport, format carrousel « mot à commenter » noté pour après les tests. Aucune règle changée.
+- 19/11 · Ceinture (en_ep80_childbelt) validée par h (« Top! La c'est bien ») : programmée 20/11 13:40Z (14:40 Bruxelles), exports sur tmp/export-en_ep80_childbelt.
 - 19/11 · Ceinture en mode siège enfant (en_ep80_childbelt, Reel 3 du gabarit second frein) produite par le moteur réalisateur : 28,6 s, attend h (film, pronostic, feu vert). Marques de fusion retirées de cet historique.
 - 19/11 : roues droites (Reel 2 du gabarit) : pronostic de h 3-10 k inscrit ; sortie maintenue à 15:15Z (16:15 Bruxelles).
 - 19/11 · Lave-glace (en_ep79_washerwater) publié : FB 09:53Z, IG 09:56Z ; nom court et durée ajoutés (vue_reels).
 - 19/11 · Roues droites (v3) reprises sur « ça passe » de h : Reel 2 du gabarit, programmé 19/11 15:15Z (≥ 5 h après le lave-glace) (tmp/export-en_ep77_wheelsstraight). Pitch ceinture noté 3-10 k par h : production lancée.
 - 19/11 · Lave-glace (en_ep79_washerwater) avancé par h : sortie au prochain passage (publish_at 19/11 10:00Z) ; pronostic de h « 10k ».
->>>>>>> origin/main
 - 19/11 · Lave-glace (en_ep79_washerwater) validé par h (09:48Z) : video_validee, publish_at 24/11 22:30Z, exports sur tmp/export-en_ep79_washerwater.
 - 19/11 · Routine du jour (gel de production) : analyste relancé (médianes 51 % regardé, 0,9 ‰ partages, n = 57), étiquettes et bords à jour ; delta R&D posté dans #121.
 - 19/11 · Recherche : Reels @voiture.expliquee « Une voiture te suit » (222 k) et « Plus de freins » (95 k, notre sujet du second frein) décortiqués (`recherche/reel_Dfz2OJZICW1/analyse.md`) ; même facture que nous, le sujet « urgence où ton réflexe est faux » sépare 2 sur 6. Aucune règle changée.
