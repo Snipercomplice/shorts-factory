@@ -137,7 +137,7 @@ le problème (0,42 s), le geste (≈ 20,8 s), le résultat (≈ 24,3 s, suivi de
 ## 6 bis. Porte humaine sur le pitch (h 19/11 01:30Z)
 - Avant d'écrire le script, h note chaque pitch du gabarit : **< 3 k**, **3-10 k** ou **> 10 k** (vues Instagram à H+24).
 - Une note **< 3 k tue le pitch** : pas de script, pas de voix, on passe au candidat suivant. Les autres notes passent.
-- La note est écrite dans `mesures/bilans_reels.md` (ligne du Reel) avant tout relevé ; elle sert aussi de pronostic de h
+- La note est écrite dans `mesures/notes_h_pitchs.csv` (`bilans_reels.md` est régénéré par `stats_reels.py` et effacerait une note écrite à la main) avant tout relevé ; elle sert aussi de pronostic de h
   au sens du § 6 et sera comparée aux vues au verdict (h est-il meilleur prédicteur que les portes ? n ≈ 10, indicatif).
 - Pourquoi : nos juges IA ne prédisent rien (ρ ≈ 0) et h n'a donné de note chiffrée avant les vues que pour 4 Reels ;
   la critique suppose que h prédit mieux, le test le mesure au lieu de le supposer.
