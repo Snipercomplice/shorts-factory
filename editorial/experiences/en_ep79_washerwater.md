@@ -16,9 +16,10 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
   geste, conséquence immédiate », pas la forme. Verdict du bras : ≥ 1 échantillon sur 3 > 10 k à H+24.
 - **Pronostic de Claude** : écrit au pitch à 25 % ; ramené à **≈ 8 %** après la leçon de l'audit du 19/11 (pronostics P(> 10 k) de Claude 3 à 4 fois trop hauts, n = 11). Monte si l'abandon à 3 s à H+3 est < 25 % (pince).
   Baisse si le Reel sort quand peu du public américain a moins de 40 °F (météo : 10 % le 19/11, 50 % le 24/11, 60 % le 25/11).
-- **Pronostic de h** : à demander avant les vues.
+- **Pronostic de h** : « 10k » (19/11 09:52:45Z, avant toute vue), lu comme > 10 k à H+24.
 
 ## Publication
+- Sortie avancée par h le 19/11 09:52Z (« sors le lave glace maintenant ») : publish_at 19/11 10:00Z, prochain passage de la tournée ; moins de 5 h avant les roues (gabarit) et froid chez ~10 % du public US seulement : à garder en tête au bilan.
 - Feu vert de h 19/11 09:48Z (« le lave glace sont OK … ça passe »). Créneau : lundi 24/11 22:30Z (h 19/11 01:28Z) ; 50 % du public US sous 40 °F prévus ce jour-là.
 
 ## Stats
