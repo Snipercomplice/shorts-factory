@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Chaîne FR ép. 2 : regarder c2 refait en papier enrichi, côte à côte avec l'actuel (`videos/fr_long_02_appareils/c2_v2/c2_cote_a_cote.mp4`) et dire si la v2 bat la v1 avant que les 7 autres modules soient refaits (fil « Produire l'épisode 2 sur les appareils de la maison »)
 - Échantillon pince n° 1 « lave-glace à l'eau » (`videos/lave_glace/Lave_glace_Instagram.mp4`, 29,7 s), sortie choisie lundi 24/11 au soir : regarder, écouter, écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24), puis « publie » ; fil « Retrouver la recette de la période pince »
 - Reel 2 du gabarit « second frein » (roues droites, `videos/roues/Roues_Instagram.mp4`) : regarder, écouter, écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24), puis « ok go » + créneau (proposé 19/11 14:40 Bruxelles) ; fil « Reproduire la recette du second frein »
 - Reel 1 du gabarit « second frein » (air recyclé, publié 18/11 vers 22:35 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Reproduire la recette du second frein »
