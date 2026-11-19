@@ -16,11 +16,16 @@ Contrôles (ALERTE = ne pas montrer à h) :
   - richesse d'image : au moins 1 000 couleurs distinctes (320 × 180, 5 bits par canal). Les références du créneau en ont
     1 600 à 4 800 ; nos premières miniatures en aplats SVG en avaient 250 à 350 (refusées par h le 17/11) ;
   - titre de 20 à 60 caractères, un titre par miniature, aucun titre-gabarit (« Titre 1 de … »).
+ATTENTION (recherche du 19/11, 684 vidéos longues de 8 chaînes du créneau, docs/chaine_fr/percer_longue_fr_2026-11-19.md §2) :
+  - titre qui commence par « Pourquoi » ou « Comment » : 0,86 × la médiane de sa chaîne, 6 % de coups ≥ 3x (n = 47),
+    contre 1,7 × et 35-37 % pour « Chaque / Tous les … (expliqué en N minutes) » (n = 62) ;
+  - titre sans majuscule à chaque mot important (les titres qui percent dans le créneau l'ont presque tous).
 Le fil met chaque miniature avec son titre au milieu de 9 références, à la taille réelle de l'accueil (360 × 202) :
 c'est ce fil qu'on regarde (et que h regarde) avant de retenir une miniature, jamais la miniature seule en grand.
 """
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -128,6 +133,11 @@ def main(argv):
         t = titres[i] if i < len(titres) else "(sans titre)"
         if not 20 <= len(t) <= 60 or t.startswith("Titre "):
             alerte(f"titre {i + 1} « {t} » : {len(t)} caractères (20-60, pas de gabarit)")
+        if re.match(r"(?i)\s*(pourquoi|comment)\b", t):
+            print(f"  ATTENTION titre {i + 1} « {t} » commence par « {t.split()[0]} » : 0,86 × la médiane, 6 % de coups (préférer « Chaque… », « Tous les… », « Ton/Ta… »)")
+        mots_t = [w for w in re.findall(r"[A-Za-zÀ-ÿ'’]+", t) if len(w) > 3]
+        if mots_t and sum(w[0].isupper() for w in mots_t) / len(mots_t) < 0.6:
+            print(f"  ATTENTION titre {i + 1} « {t} » : majuscule à chaque mot important (« Chaque Appareil de Ta Maison… »)")
         if alertes == avant:
             print(f"  ok        {f} : {c} couleurs · « {t} » ({len(t)} car.)")
         nos.append((p, t, "Ta chaîne · nouvelle vidéo", True))

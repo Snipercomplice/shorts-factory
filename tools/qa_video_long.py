@@ -13,6 +13,14 @@ Ce qu'il vérifie (carte des checkpoints) :
   4.2-4.4 sous_titres.srt présent, conforme (srt_long.py --lint), texte = texte validé, fini avant la fin de la vidéo ;
   5.4 zone sûre 16:9 : rendu de contrôle SAFE_ZONE=1 de chaque chapitre (1 image / 2 s), aucun texte dans les 5 % du
       bord ni dans le bas 15 % (sous-titres YouTube) ;
+  B4 image vivante et voix (recherche du 19/11, docs/chaine_fr/percer_longue_fr_2026-11-19.md §3) : vignettes 160 × 90
+      toutes les 5 s, mesurées comme les 16 vidéos de référence (tools/reference_longue.py) : couleurs distinctes
+      médianes ≥ 500, ATTENTION sous 700 (références : 506 à 2 140, médiane 925 ; notre ép. 1 : 300) ; fond uni
+      (couleur la plus fréquente) ≤ 45 % de l'image, ATTENTION (13 références sur 16, médiane 7 % ; ép. 1 : 67-76 %) ;
+      débit ENTENDU (mots du SRT ÷ durée parlée, blancs compris) ≥ 3,0 mots/s (choix de h du 17/11 ; ép. 2 v1 : 2,85 ;
+      références : médiane 3,27), ATTENTION sous 3,2 ; fin : 10 à 20 s d'image après le dernier mot (écran de fin
+      YouTube : 9 références sur 16 finissent sur des vidéos suggérées) ;
+      seuils dans episodes_fr/seuils.json ;
   B3 échantillons : 1 image / 30 s + 4 positions fixes (début, 1/3, 2/3, fin) → build/<id>_long/qa/echantillons.png,
       chacune ni noire ni identique à la précédente. C'est cette planche que la session regarde, pas la vidéo entière."""
 import argparse
@@ -128,6 +136,37 @@ def check_safezone(ep_dir, s, R, work):
         R.ok("zone sûre", f"{n} images de contrôle, aucun texte dans les 5 % du bord ni dans le bas 15 %")
 
 
+def controle_vivant(video, srt, R):
+    import glob, tempfile
+    from PIL import Image
+    import reference_longue as RL
+    se = json.load(open(os.path.join(ROOT, "episodes_fr", "seuils.json"), encoding="utf-8"))
+    cmin, cvise, fmax = se.get("couleurs_min", 500), se.get("couleurs_vise", 700), se.get("fond_dominant_max", 0.45)
+    dmin, dvise = se.get("debit_entendu_min", 3.0), se.get("debit_entendu_vise", 3.2)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", "fps=1/5,scale=160:90", os.path.join(tmp, "f%05d.png")], check=True)
+        m = RL.mesures_images([Image.open(f).copy() for f in sorted(glob.glob(os.path.join(tmp, "*.png")))])
+    if m:
+        c, f = m["couleurs_med"], m["fond_dominant_med"]
+        if c < cmin:
+            R.alert("image vivante", f"{c} couleurs distinctes en médiane (≥ {cmin} ; les 16 références : 506 à 2 140, médiane 925) : écran de pictogrammes")
+        elif c < cvise:
+            R.warn("image vivante", f"{c} couleurs distinctes en médiane (visé ≥ {cvise})")
+        if f > fmax:
+            R.warn("image vivante", f"fond uni sur {100 * f:.0f} % de l'image en médiane (≤ {100 * fmax:.0f} % : 13 références sur 16, médiane 7 %)")
+        if c >= cvise and f <= fmax:
+            R.ok("image vivante", f"{c} couleurs, fond uni {100 * f:.0f} % ({m['vignettes']} vignettes)")
+    if os.path.exists(srt):
+        v = RL.voix(RL.srt_segs(srt), None)
+        d = v.get("debit") or 0
+        if d < dmin:
+            R.alert("débit entendu", f"{d:.2f} mots/s sur toute la vidéo, blancs compris (≥ {dmin} ; références 3,27) : resserrer les blancs ou accélérer à l'assemblage")
+        elif d < dvise:
+            R.warn("débit entendu", f"{d:.2f} mots/s (visé ≥ {dvise})")
+        else:
+            R.ok("débit entendu", f"{d:.2f} mots/s")
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
@@ -186,6 +225,11 @@ def main(argv):
         last = json.load(open(mor_p, encoding="utf-8"))["morceaux"][-1]["fin"]
         if last > dur - VOICE_MARGIN:
             R.alert("durée", f"la voix finit à {last:.1f} s pour une vidéo de {dur:.1f} s (marge {VOICE_MARGIN} s)")
+        queue = dur - last
+        if not 10 <= queue <= 20:
+            R.alert("écran de fin", f"{queue:.1f} s d'image après le dernier mot (10 à 20 s : place de l'écran de fin YouTube, vidéo suivante + abonnement)")
+        else:
+            R.ok("écran de fin", f"{queue:.1f} s après le dernier mot")
     # ---- 6.2 / 6.3 son
     log = ffmpeg_log(["-i", video, "-vn", "-af", "ebur128=peak=true"])
     m = re.search(r"Integrated loudness:\s*I:\s*(-?[\d.]+) LUFS", log)
@@ -266,6 +310,8 @@ def main(argv):
             R.warn("échantillons", f"image à {L.mmss(t)} identique à la précédente (30 s plus tôt) : plan qui dure ?")
         prev = px
     R.ok("échantillons", f"{len(smp)} images → {os.path.join(work, 'qa', 'echantillons.png')}")
+    # ---- B4 image vivante + débit entendu
+    controle_vivant(video, srt, R)
     # ---- zone sûre
     if not a.no_safezone:
         check_safezone(a.episode, s, R, work)
