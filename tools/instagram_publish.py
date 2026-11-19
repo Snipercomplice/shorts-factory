@@ -83,13 +83,15 @@ def save_statut(ep, s):
     json.dump(s, open(os.path.join(ep, "statut.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 class Tunnel:
-    """Sert un seul fichier en local et l'expose par un tunnel Cloudflare éphémère."""
-    def __init__(self, fichier):
+    """Sert la vidéo (et sa couverture s'il y en a une) en local et l'expose par un tunnel Cloudflare éphémère."""
+    def __init__(self, fichier, couverture=None):
         if not shutil.which("cloudflared"):
             sys.exit("cloudflared manquant : brew install cloudflared")
         self.dir = tempfile.mkdtemp()
         self.nom = "reel.mp4"
         os.symlink(os.path.abspath(fichier), os.path.join(self.dir, self.nom))
+        if couverture:   # tools/couverture.mjs → episodes/<id>/images/couverture.jpg, envoyée en cover_url
+            os.symlink(os.path.abspath(couverture), os.path.join(self.dir, "cover.jpg"))
         self.http = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=self.dir))
         threading.Thread(target=self.http.serve_forever, daemon=True).start()
         port = self.http.server_address[1]
@@ -105,6 +107,7 @@ class Tunnel:
             self.fermer()
             sys.exit("Le tunnel Cloudflare n'a pas donné d'adresse en 60 s")
         self.url = f"{self.base}/{self.nom}"
+        self.url_couverture = f"{self.base}/cover.jpg" if couverture else None
         # Vérification hors du DNS du Mac : interroger le nom trop tôt y met en cache un « nom inconnu »
         # pendant plusieurs minutes (cause de l'échec du 23/10), alors que les serveurs de Meta le voient bien.
         hote = self.base.split("//")[1]
@@ -160,12 +163,14 @@ def statut_main(ep):
     except Exception:
         return None
 
-def conteneur(tok, uid, eid, video, caption):
-    """Envoie la vidéo (tunnel) et attend qu'Instagram l'ait traitée ; renvoie le conteneur prêt à publier."""
-    t = Tunnel(video)
+def conteneur(tok, uid, eid, video, caption, couverture=None):
+    """Envoie la vidéo (tunnel) et attend qu'Instagram l'ait traitée ; renvoie le conteneur prêt à publier.
+    couverture : image JPEG 1080×1920 (tools/couverture.mjs) envoyée en cover_url ; sans elle, Instagram prend la 1re image."""
+    t = Tunnel(video, couverture)
     try:
+        extra = {"cover_url": t.url_couverture} if t.url_couverture else {}
         c = appel("POST", f"{uid}/media", media_type="REELS", video_url=t.url, caption=caption,
-                  share_to_feed="true", is_ai_generated="true", access_token=tok)
+                  share_to_feed="true", is_ai_generated="true", access_token=tok, **extra)
         for _ in range(60):  # traitement de la vidéo par Instagram : souvent 30 s à 2 min
             st = appel("GET", c["id"], fields="status_code,status", access_token=tok)
             if st["status_code"] == "FINISHED":
@@ -176,6 +181,11 @@ def conteneur(tok, uid, eid, video, caption):
         sys.exit(f"{eid} : vidéo toujours en traitement après 10 min, rien publié")
     finally:
         t.fermer()
+
+def couverture(ep):
+    """episodes/<id>/images/couverture.jpg si elle existe (tools/couverture.mjs), sinon None."""
+    f = os.path.join(ep, "images", "couverture.jpg")
+    return f if os.path.exists(f) else None
 
 def publier(tok, uid, ep, maintenant=False, attendre_min=0):
     s = load(ep, "statut.json")
@@ -211,7 +221,7 @@ def publier(tok, uid, ep, maintenant=False, attendre_min=0):
         return
     for essai in (1, 2):   # avant media_publish rien n'est visible : un second essai ne fait pas de doublon
         try:
-            c = conteneur(tok, uid, eid, video[0], pub["instagram"]["caption"])
+            c = conteneur(tok, uid, eid, video[0], pub["instagram"]["caption"], couverture(ep))
             break
         except SystemExit as e:
             if essai == 2:

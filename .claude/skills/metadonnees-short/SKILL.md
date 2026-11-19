@@ -27,7 +27,7 @@ Ne publie rien : ce skill produit un fichier `episodes/<id>/publication.md` que 
 |---|---|---|---|---|
 | YouTube Shorts | titre = question (≤ 100 caractères, viser ≤ 60) | 2-3 phrases : la réponse en une ligne, le chiffre clé avec sa source courte, la question pour les commentaires | 3 au plus en fin de description (`#cars #howcarswork #shorts`) | Contenu modifié ou synthétique : oui ; « conçu pour les enfants » : non ; catégorie Autos & Vehicles |
 | TikTok | légende = question + chiffre clé (≤ 150 caractères visibles) | rien de plus | 3 à 5, niche d'abord | Étiquette « contenu généré par IA » ; compte personnel (pas Business) |
-| Instagram Reels | les ~125 premiers caractères portent l'accroche (contrôle : `caption.py --truncate 125`) | 1-2 phrases + la question | 5 au plus | Étiquette IA ; couverture = image de l'accroche |
+| Instagram Reels | les ~125 premiers caractères portent l'accroche (contrôle : `caption.py --truncate 125`) | 1-2 phrases + la question | 5 au plus | Étiquette IA ; couverture : bloc `couverture` de `publication.json` (question que le spectateur se pose devant l'objet, mot clé `*…*`, seconde du film où objet et enjeu se voient) puis `node tools/couverture.mjs episodes/<id>` → `images/couverture.jpg` (0 ALERTE), envoyée seule par les publieurs IG et FB |
 | Snapchat Spotlight | question courte | — | 1 à 3 `#` | Profil public ; longueur maximale à vérifier dans l'app (non vérifiée) |
 
 ## Contrôles avant de rendre

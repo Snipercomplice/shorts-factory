@@ -1,4 +1,5 @@
 # Historique
+- 19/11 · Couvertures des Reels : `tools/couverture.mjs` (Canvas sur une image du film, question + mot clé orange, contrôles grille 3:4 et ≥ 96 px) ; `instagram_publish.py` envoie `cover_url`, `facebook_publish.py` pose la vignette ; inerte sans `episodes/<id>/images/couverture.jpg`. Exemples ceinture et P montrés à h.
 - 19/11 · Reel P à H+2,5 : balayage 3 s 27,3 % (médiane ≈ 29 %, ep32 40 %) : diagnostic d'ouverture non confirmé, noté dans essais/park/ouverture/DIAGNOSTIC.md.
 - 19/11 : ceinture v3 publiée IG 19:28Z ; nom court et durée ajoutés (vue_reels).
 - 19/11 : ceinture en_ep85 avancée à 19:38Z sur demande de h (« publie mtn »).
