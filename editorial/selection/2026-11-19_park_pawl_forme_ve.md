@@ -13,24 +13,23 @@ Sujet : se garer en pente, mettre P puis lâcher la pédale.   Enjeu : panne sur
 Le spectateur croit : « P, c'est ce qui freine ma voiture garée. » Un adulte se trompe parce que ça marche tous les jours.
 Jauge chiffrée permanente (écart 4) : une horloge 22:00 → 07:00 et une barre « LOAD ON THE PIN » pleine toute la nuit,
   qui tombe à 0 et bascule sur « BRAKES » au bon geste.
-0 s (écart 3) : vue du siège, rue en pente de jour, panneau de pente ; main qui pose le levier sur P et pied qui se lève ;
-  question en haut ≤ 5 mots : « PARK = PARKED? » ; vrai son de levier.
+0 s (v3) : rue en pente de jour, une voiture poussée en montée par une autre, levier bloqué sur P en médaillon ;
+  texte en haut ≤ 5 mots : « STUCK IN PARK? » ; vrai son de moteur et de levier.
 Image (écart 1) : décors de jour en couleur (rue résidentielle en pente, ciel), coupe de la boîte très dessinée
   (le verrou : une tige d'acier dans une roue dentée), médaillon zoomé sur le geste ; sous-titres dans le tiers haut (écart 10).
-Script v2 (12 phrases, ~115 mots, ≈ 36-38 s à ≥ 3,5 mots/s, silences ≤ 0,25 s) :
-  1. Parked on a hill: shift into Park, foot off the brake. Done, right?
-  2. Park isn't a brake.                                   (≤ 4 s)
-  3. It's one steel pin, hooked into a notched wheel.       (plan serré sur la tige)
-  4. Lift your foot, the car rolls a little, and its weight settles on that pin. All night.
-     (vers 9 s : carton « THE FIX: 3 MOVES » affiché flou, en haut, jusqu'à la phrase 9)
-  5. In the morning, Park fights you.
-  6. That clunk when it finally lets go? That can be the pin.   (plan serré + vrai son)
-  7. And it gets worse.                                    (relance vers 20 s)
-  8. GM calls it torque lock. Their manual says the car may need another vehicle to push it uphill, just to get out of Park.
-  9. The fix is three moves: foot on the brake, parking brake, then Park.   (≈ 30 s : le carton se révèle, 3 cases vertes)
-  10. Now lift your foot. The brakes hold the car. The pin holds nothing.
-  11. Send this to someone who parks on a hill.
-  12. And follow for more car stuff nobody tells you.
+Script v3 (10 phrases, ~115 mots, ≈ 36-38 s à ≥ 3,5 mots/s, silences ≤ 0,25 s) :
+  1. A GM manual warns: your car may need a push, just to get out of Park.   (0 s : preuve + image d'une voiture
+     poussée en montée par une autre)
+  2. Because Park isn't a brake.                            (≤ 4 s)
+  3. It's one steel pin, hooked into a notched wheel.        (plan serré sur la tige)
+  4. Park on a hill, lift your foot, and the car's weight settles on that pin. All night.
+     (vers 9 s : carton « THE FIX: 3 MOVES » affiché flou, en haut, jusqu'à la phrase 7)
+  5. In the morning, Park fights you. That clunk when it finally lets go? That can be the pin.   (plan serré + vrai son)
+  6. Some mornings, it won't let go at all. GM calls it torque lock, and that's when another car has to push yours uphill.   (relance vers 20 s)
+  7. The fix is three moves: foot on the brake, parking brake, then Park.   (≈ 30 s : le carton se révèle, 3 cases vertes)
+  8. Now lift your foot. The brakes hold the car. The pin holds nothing.
+  9. Send this to someone who parks on a hill.
+  10. And follow for more car stuff nobody tells you.
 Réalisation v2 : quelque chose bouge chaque seconde (aiguille, barre, horloge, caméra) ; gros plans sur pin, clunk,
   torque lock.
 Le geste (UN) : frein tenu → frein de stationnement → P ; après : la barre tombe à 0, la voiture ne bouge pas.
@@ -60,3 +59,10 @@ Reprise des points de `recherche/reel_De_5mQ0R8PE/analyse.md` § « Pour le pitc
 plans sur les mots-chocs ; 7 une seule fin (envoi + abonnement). **Écarté : 2** (ouvrir sur le claquement du matin) :
 c'est l'ouverture de notre ep32 (« CLUNK! » à 0,5 s, 3,1 k) ; on garde la croyance posée en question, qui est la
 variable du test. Seuils de l'hypothèse inchangés.
+
+## v3 (19/11 16:50 Bruxelles), remarque de h sur les tournures
+h (15:44Z, fil rétention) : « …right? / But » n'est qu'une tournure parmi des milliers. Ouverture changée : plus de
+« Done, right? » ; on ouvre sur la **preuve** (le manuel GM : une voiture qu'il faut pousser pour sortir de P), avec
+l'image d'une voiture poussée en montée ; le retournement « Park isn't a brake » reste avant 4 s. Aucune tournure déjà
+entendue dans nos Reels (« right? », « But », « Most people think », « Dad's trick »). La croyance du spectateur n'est
+plus dite : l'image de la voiture garée en P la porte. Écart assumé avec @voiture.expliquee, qui ouvrait sur la croyance.
