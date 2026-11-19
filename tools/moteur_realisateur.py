@@ -126,9 +126,10 @@ def voix(f):
         ap = [s for s in sil if s[0] >= b - 0.2 and s[0] <= b + 0.5]; b0 = ap[0][0] + 0.05 if ap else b + 0.12
         segs.append((l.get("key", f"l{k}"), rl[k], max(0, a0), b0, ws))
     SOUFFLE.setdefault("resultat", 0.6)
+    souffle = {**SOUFFLE, **f.get("souffles", {})}          # fiche « souffles » (facultatif) : voix sans silences de la nouvelle forme (h 19/11)
     rep = {"segments": []}; t = 0.0; filt = []; ins = []
     for j, (key, role, a, b, ws) in enumerate(segs):
-        gap = SOUFFLE[role] + float(lignes[j].get("ton", {}).get("pause_avant_s", 0) or 0) * 0.25 if j else SOUFFLE["ouverture"]
+        gap = souffle[role] + float(lignes[j].get("ton", {}).get("pause_avant_s", 0) or 0) * 0.25 if j else souffle["ouverture"]
         t += gap; d = b - a
         rep["segments"].append({"key": key, "role": role, "a": round(t, 3), "b": round(t + d, 3),
                                 "mots": [{"w": w["w"], "t": round(t + max(0, w["s"] - a), 3), "f": round(t + min(d, w["e"] - a), 3)} for w in ws]})
@@ -366,7 +367,8 @@ def decouper(f, rep=None, ecrire=True):
                                  "b": round(plans[[p["type"] for p in plans].index("mecanisme")]["b"], 3)} if f.get("autorite") else None,
                     "carton": {"lignes": f["carton"], "a": round(r1 + 0.05, 3)} if f.get("carton") else None,
                     "sous_titres": sous_titres(segs, lignes)},
-         "voix_fin": fin_voix, "ajouts_t5": ajouts, "nuit_forte": bool(f.get("nuit_forte"))}
+         "voix_fin": fin_voix, "ajouts_t5": ajouts, "nuit_forte": bool(f.get("nuit_forte")),
+         "jour": bool(f.get("jour")), "sous_titres_y": f.get("sous_titres_y")}   # facultatifs (nouvelle forme, h 19/11) : décor de jour sans nuit, sous-titres dans le tiers haut
     carnet, exige = chef(f, segs, lignes)
     for d in carnet:                                      # chaque verbe d'action devient un événement sur son mot (mouvement + bruit)
         if d["type"] == "action" and isinstance(d["decision"], dict) and d["decision"].get("action"):

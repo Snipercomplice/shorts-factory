@@ -1,0 +1,1131 @@
+{
+ "id": "en_ep80_childbelt_v2",
+ "dur": 35.79,
+ "plans": [
+  {
+   "id": "A",
+   "type": "ouverture",
+   "a": 0.0,
+   "b": 4.073,
+   "zoom": [
+    [
+     0.0,
+     1.06
+    ],
+    [
+     4.073,
+     1.13
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "type": "croyance",
+   "a": 4.073,
+   "b": 5.99,
+   "zoom": [
+    [
+     4.073,
+     1.0
+    ],
+    [
+     5.273,
+     0.9
+    ],
+    [
+     5.99,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "type": "mecanisme",
+   "a": 5.99,
+   "b": 13.454,
+   "zoom": [
+    [
+     5.99,
+     1.0
+    ],
+    [
+     13.454,
+     1.05
+    ]
+   ]
+  },
+  {
+   "id": "D",
+   "type": "montee",
+   "a": 13.454,
+   "b": 22.632,
+   "zoom": [
+    [
+     13.454,
+     1.0
+    ],
+    [
+     14.234,
+     1.02
+    ],
+    [
+     17.314,
+     1.14
+    ],
+    [
+     22.632,
+     1.14
+    ]
+   ]
+  },
+  {
+   "id": "E",
+   "type": "geste",
+   "a": 22.632,
+   "b": 35.79,
+   "zoom": [
+    [
+     22.632,
+     1.06
+    ],
+    [
+     34.29,
+     1.0
+    ],
+    [
+     35.79,
+     0.98
+    ]
+   ]
+  }
+ ],
+ "coupes": [
+  4.073,
+  5.99,
+  13.454,
+  22.632
+ ],
+ "events": [
+  {
+   "name": "ouverture",
+   "t": 0.25,
+   "kind": "net"
+  },
+  {
+   "name": "appui_ouverture",
+   "t": 3.36,
+   "kind": "cran",
+   "mot": "scissors."
+  },
+  {
+   "name": "croyance",
+   "t": 4.453,
+   "kind": "etat"
+  },
+  {
+   "name": "appui_croyance",
+   "t": 5.153,
+   "kind": "etat",
+   "mot": "its"
+  },
+  {
+   "name": "coupe",
+   "t": 5.99,
+   "kind": "volet"
+  },
+  {
+   "name": "act_pull",
+   "t": 6.03,
+   "kind": "action",
+   "mot": "Pull"
+  },
+  {
+   "name": "revele",
+   "t": 6.67,
+   "kind": "etat"
+  },
+  {
+   "name": "act_switch",
+   "t": 7.97,
+   "kind": "action",
+   "mot": "switches"
+  },
+  {
+   "name": "appui_mecanisme",
+   "t": 8.73,
+   "kind": "cran",
+   "mot": "second"
+  },
+  {
+   "name": "creux",
+   "t": 13.434,
+   "kind": "ambiance"
+  },
+  {
+   "name": "monte1",
+   "t": 13.734,
+   "kind": "cran",
+   "mot": "plays"
+  },
+  {
+   "name": "monte2",
+   "t": 14.474,
+   "kind": "cran",
+   "mot": "belt,"
+  },
+  {
+   "name": "act_pull",
+   "t": 14.874,
+   "kind": "action",
+   "mot": "pulls"
+  },
+  {
+   "name": "monte3",
+   "t": 15.994,
+   "kind": "cran",
+   "mot": "wraps"
+  },
+  {
+   "name": "act_wrap",
+   "t": 15.994,
+   "kind": "action",
+   "mot": "wraps"
+  },
+  {
+   "name": "touche",
+   "t": 17.164,
+   "kind": "cran"
+  },
+  {
+   "name": "pic",
+   "t": 17.414,
+   "kind": "net"
+  },
+  {
+   "name": "act_pull",
+   "t": 18.791,
+   "kind": "action",
+   "mot": "Pull"
+  },
+  {
+   "name": "geste",
+   "t": 22.732,
+   "kind": "etat"
+  },
+  {
+   "name": "act_buckle",
+   "t": 23.392,
+   "kind": "action",
+   "mot": "buckle"
+  },
+  {
+   "name": "cran_t5_5",
+   "t": 26.659,
+   "kind": "cran",
+   "mot": "Already"
+  },
+  {
+   "name": "act_roll",
+   "t": 28.099,
+   "kind": "action",
+   "mot": "roll"
+  },
+  {
+   "name": "act_reset",
+   "t": 29.479,
+   "kind": "action",
+   "mot": "resets."
+  },
+  {
+   "name": "resultat_debut",
+   "t": 30.378,
+   "kind": "etat"
+  },
+  {
+   "name": "act_follow",
+   "t": 32.769,
+   "kind": "action",
+   "mot": "Follow,"
+  },
+  {
+   "name": "act_send",
+   "t": 33.509,
+   "kind": "action",
+   "mot": "send"
+  },
+  {
+   "name": "resultat",
+   "t": 34.29,
+   "kind": "net"
+  },
+  {
+   "name": "carton",
+   "t": 34.34,
+   "kind": "texte"
+  }
+ ],
+ "menace": {
+  "depart": 0.3,
+  "crans": [
+   {
+    "t": 0.25,
+    "d": 0.07
+   },
+   {
+    "t": 3.36,
+    "d": 0.07
+   },
+   {
+    "t": 8.73,
+    "d": 0.08
+   },
+   {
+    "t": 13.734,
+    "d": 0.096
+   },
+   {
+    "t": 14.474,
+    "d": 0.096
+   },
+   {
+    "t": 15.994,
+    "d": 0.096
+   },
+   {
+    "t": 17.164,
+    "d": 0.192
+   },
+   {
+    "t": 26.659000000000002,
+    "d": 0.03
+   }
+  ]
+ },
+ "lumiere": [
+  [
+   0,
+   1
+  ],
+  [
+   13.434,
+   1
+  ],
+  [
+   14.234,
+   0.62
+  ],
+  [
+   17.364,
+   0.5
+  ],
+  [
+   17.434,
+   1
+  ],
+  [
+   35.79,
+   1
+  ]
+ ],
+ "pic": 17.414,
+ "apres_pic": 22.632,
+ "creux": [
+  13.434,
+  17.414
+ ],
+ "resultat": [
+  30.128,
+  34.29
+ ],
+ "resultat_anim": [
+  30.378,
+  34.29
+ ],
+ "croyance": [
+  4.453,
+  6.093
+ ],
+ "revele": [
+  6.67,
+  8.97
+ ],
+ "geste": [
+  22.732,
+  30.128
+ ],
+ "jauge": {
+  "nom": "BELT",
+  "a": 0.1,
+  "b": 34.59,
+  "seuil": 0.5
+ },
+ "textes": {
+  "question": {
+   "texte": "SCISSORS FOR A SEATBELT?",
+   "a": 0.15,
+   "b": 4.273
+  },
+  "autorite": {
+   "texte": "TOYOTA · HYUNDAI · KIA OWNER'S MANUALS",
+   "a": 6.59,
+   "b": 13.454
+  },
+  "carton": null,
+  "sous_titres": [
+   [
+    0.06,
+    1.1,
+    "A Toyota manual"
+   ],
+   [
+    1.12,
+    1.9,
+    "says if this"
+   ],
+   [
+    1.92,
+    2.58,
+    "belt traps your"
+   ],
+   [
+    2.6,
+    2.94,
+    "kid,"
+   ],
+   [
+    2.96,
+    3.38,
+    "you may need"
+   ],
+   [
+    3.4,
+    4.035,
+    "*scissors.*"
+   ],
+   [
+    4.153,
+    4.813,
+    "It isn't jammed."
+   ],
+   [
+    4.833,
+    5.393,
+    "It's doing *its*"
+   ],
+   [
+    5.413,
+    5.971,
+    "*job.*"
+   ],
+   [
+    6.07,
+    6.79,
+    "Pull a back-seat"
+   ],
+   [
+    6.81,
+    7.37,
+    "belt all the"
+   ],
+   [
+    7.39,
+    7.71,
+    "way out,"
+   ],
+   [
+    7.73,
+    8.25,
+    "and it switches"
+   ],
+   [
+    8.27,
+    9.03,
+    "to a *second*"
+   ],
+   [
+    9.05,
+    9.61,
+    "*mode,*"
+   ],
+   [
+    9.63,
+    10.03,
+    "made to lock"
+   ],
+   [
+    10.05,
+    11.127,
+    "car seats in."
+   ],
+   [
+    11.177,
+    11.677,
+    "From then on,"
+   ],
+   [
+    11.697,
+    12.117,
+    "it only goes"
+   ],
+   [
+    12.137,
+    12.857,
+    "one way."
+   ],
+   [
+    12.877,
+    13.28,
+    "*In.*"
+   ],
+   [
+    13.534,
+    13.994,
+    "A kid plays"
+   ],
+   [
+    14.014,
+    14.494,
+    "with the empty"
+   ],
+   [
+    14.514,
+    14.894,
+    "belt,"
+   ],
+   [
+    14.914,
+    15.314,
+    "pulls it all"
+   ],
+   [
+    15.334,
+    15.914,
+    "the way out,"
+   ],
+   [
+    15.934,
+    16.534,
+    "it wraps their"
+   ],
+   [
+    16.554,
+    16.694,
+    "neck,"
+   ],
+   [
+    16.714,
+    17.434,
+    "and now it"
+   ],
+   [
+    17.454,
+    18.774,
+    "*only tightens.*"
+   ],
+   [
+    18.831,
+    19.151,
+    "Pull as hard"
+   ],
+   [
+    19.171,
+    19.851,
+    "as you want."
+   ],
+   [
+    19.871,
+    20.271,
+    "It won't give"
+   ],
+   [
+    20.291,
+    20.951,
+    "an inch."
+   ],
+   [
+    20.971,
+    21.491,
+    "That's why the"
+   ],
+   [
+    21.511,
+    22.603,
+    "manual says *scissors.*"
+   ],
+   [
+    22.712,
+    23.412,
+    "The fix:"
+   ],
+   [
+    23.432,
+    24.272,
+    "*buckle* every empty"
+   ],
+   [
+    24.292,
+    24.812,
+    "belt next to"
+   ],
+   [
+    24.832,
+    25.332,
+    "your kid."
+   ],
+   [
+    25.352,
+    26.598,
+    "Every ride."
+   ],
+   [
+    26.699,
+    27.299,
+    "Already stuck in"
+   ],
+   [
+    27.319,
+    27.659,
+    "that mode?"
+   ],
+   [
+    27.679,
+    28.259,
+    "Let it roll"
+   ],
+   [
+    28.279,
+    28.779,
+    "all the way"
+   ],
+   [
+    28.799,
+    29.399,
+    "back in."
+   ],
+   [
+    29.419,
+    30.099,
+    "It *resets.*"
+   ],
+   [
+    30.208,
+    31.168,
+    "Back seat rule:"
+   ],
+   [
+    31.188,
+    31.808,
+    "no empty belt"
+   ],
+   [
+    31.828,
+    32.742,
+    "left *unbuckled.*"
+   ],
+   [
+    32.809,
+    33.009,
+    "Follow,"
+   ],
+   [
+    33.029,
+    33.849,
+    "and send this"
+   ],
+   [
+    33.869,
+    34.389,
+    "to someone with"
+   ],
+   [
+    34.409,
+    34.849,
+    "a *car seat*"
+   ],
+   [
+    34.869,
+    35.457,
+    "in the back."
+   ]
+  ],
+  "etiquettes": [
+   {
+    "ancre": "belt",
+    "texte": "SPOOL",
+    "a": 6.76,
+    "b": 8.61,
+    "phase": "mecanisme"
+   },
+   {
+    "ancre": "mode",
+    "texte": "CHILD-SEAT LOCK",
+    "a": 9.0,
+    "b": 10.85,
+    "phase": "mecanisme"
+   },
+   {
+    "ancre": "belt",
+    "texte": "EMPTY BELT",
+    "a": 14.464,
+    "b": 16.314,
+    "phase": "montee"
+   },
+   {
+    "ancre": "belt",
+    "texte": "EMPTY BELT",
+    "a": 24.242,
+    "b": 26.092,
+    "phase": "geste"
+   }
+  ]
+ },
+ "voix_fin": 35.337,
+ "ajouts_t5": [
+  "25-30 s : cran ajouté sur « Already »"
+ ],
+ "nuit_forte": false,
+ "jour": true,
+ "sous_titres_y": 560,
+ "carnet": [
+  {
+   "type": "chose",
+   "cle": "manual",
+   "dit": "toyota manual",
+   "mot": "manual",
+   "t": 0.8,
+   "role": "ouverture",
+   "decision": "ignorer: médaillon TOYOTA OWNER'S MANUAL"
+  },
+  {
+   "type": "chose",
+   "cle": "belt",
+   "dit": "belt",
+   "mot": "belt",
+   "t": 1.92,
+   "role": "ouverture",
+   "decision": "dessinée, pas dans ce plan (ouverture) : dite sans étiquette"
+  },
+  {
+   "type": "action",
+   "cle": "trap",
+   "dit": "traps",
+   "mot": "traps",
+   "t": 2.14,
+   "role": "ouverture",
+   "decision": "ignorer: la sangle bloquée serre déjà à 0 s (traits rouges, tremblement), jauge ONLY TIGHTENS"
+  },
+  {
+   "type": "chose",
+   "cle": "kid",
+   "dit": "kid",
+   "mot": "kid,",
+   "t": 2.6,
+   "role": "ouverture",
+   "decision": "ignorer: l'enfant n'est jamais dessiné (ni visage ni corps) ; sa place est le rehausseur"
+  },
+  {
+   "type": "chose",
+   "cle": "scissor",
+   "dit": "scissors",
+   "mot": "scissors.",
+   "t": 3.4,
+   "role": "ouverture",
+   "decision": "ignorer: les ciseaux ouverts sont dessinés à côté de la sangle, et sur la page du manuel"
+  },
+  {
+   "type": "chose",
+   "cle": "job",
+   "dit": "job",
+   "mot": "job.",
+   "t": 5.413,
+   "role": "croyance",
+   "decision": "ignorer: « doing its job » : jauge LOCKED BY DESIGN et étiquette BY DESIGN sur la main qui tire"
+  },
+  {
+   "type": "action",
+   "cle": "pull",
+   "dit": "pull",
+   "mot": "Pull",
+   "t": 6.07,
+   "role": "mecanisme",
+   "decision": {
+    "action": "pull"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "belt",
+   "dit": "back - seat belt",
+   "mot": "belt",
+   "t": 6.81,
+   "role": "mecanisme",
+   "decision": {
+    "ancre": "belt",
+    "texte": "SPOOL"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "switch",
+   "dit": "switches",
+   "mot": "switches",
+   "t": 8.01,
+   "role": "mecanisme",
+   "decision": {
+    "action": "switch"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "mode",
+   "dit": "second mode",
+   "mot": "mode,",
+   "t": 9.05,
+   "role": "mecanisme",
+   "decision": {
+    "ancre": "mode",
+    "texte": "CHILD-SEAT LOCK"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "lock",
+   "dit": "lock",
+   "mot": "lock",
+   "t": 9.87,
+   "role": "mecanisme",
+   "decision": "ignorer: « made to lock car seats in » : le cliquet bascule, la sangle rentre cran par cran (coupe)"
+  },
+  {
+   "type": "chose",
+   "cle": "seat",
+   "dit": "car seats",
+   "mot": "seats",
+   "t": 10.25,
+   "role": "mecanisme",
+   "decision": "ignorer: dit dans la coupe : le cliquet qui rentre cran par cran montre le serrage"
+  },
+  {
+   "type": "chose",
+   "cle": "kid",
+   "dit": "kid",
+   "mot": "kid",
+   "t": 13.634,
+   "role": "montee",
+   "decision": "ignorer: l'enfant n'est jamais dessiné (ni visage ni corps) ; sa place est le rehausseur"
+  },
+  {
+   "type": "action",
+   "cle": "play",
+   "dit": "plays",
+   "mot": "plays",
+   "t": 13.774,
+   "role": "montee",
+   "decision": "ignorer: la sangle vide tirée à fond (act_pull) joue le jeu de l'enfant, sans corps dessiné"
+  },
+  {
+   "type": "chose",
+   "cle": "belt",
+   "dit": "empty belt",
+   "mot": "belt,",
+   "t": 14.514,
+   "role": "montee",
+   "decision": {
+    "ancre": "belt",
+    "texte": "EMPTY BELT"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "pull",
+   "dit": "pulls",
+   "mot": "pulls",
+   "t": 14.914,
+   "role": "montee",
+   "decision": {
+    "action": "pull"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "wrap",
+   "dit": "wraps",
+   "mot": "wraps",
+   "t": 16.034,
+   "role": "montee",
+   "decision": {
+    "action": "wrap"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "neck",
+   "dit": "neck",
+   "mot": "neck,",
+   "t": 16.554,
+   "role": "montee",
+   "decision": "ignorer: jamais de corps : la sangle qui revient et serre (crans puis pic) porte la conséquence ; insert ONLY TIGHTENS"
+  },
+  {
+   "type": "action",
+   "cle": "pull",
+   "dit": "pull",
+   "mot": "Pull",
+   "t": 18.831,
+   "role": "montee",
+   "decision": {
+    "action": "pull"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "give",
+   "dit": "give",
+   "mot": "give",
+   "t": 20.151,
+   "role": "montee",
+   "decision": "ignorer: la main tire, rien ne vient : WON'T GIVE AN INCH"
+  },
+  {
+   "type": "chose",
+   "cle": "inch",
+   "dit": "inch",
+   "mot": "inch.",
+   "t": 20.411,
+   "role": "montee",
+   "decision": "ignorer: étiquette WON'T GIVE AN INCH"
+  },
+  {
+   "type": "chose",
+   "cle": "manual",
+   "dit": "manual",
+   "mot": "manual",
+   "t": 21.511,
+   "role": "montee",
+   "decision": "ignorer: le manuel Toyota est dessiné en médaillon avec son titre (0 s, puis à la relance)"
+  },
+  {
+   "type": "chose",
+   "cle": "scissor",
+   "dit": "scissors",
+   "mot": "scissors.",
+   "t": 22.031,
+   "role": "montee",
+   "decision": "ignorer: les ciseaux ouverts sont dessinés à côté de la sangle, et sur la page du manuel"
+  },
+  {
+   "type": "chose",
+   "cle": "fix",
+   "dit": "fix",
+   "mot": "fix:",
+   "t": 22.812,
+   "role": "geste",
+   "decision": "ignorer: « The fix » : la languette part vers la boucle sur « buckle »"
+  },
+  {
+   "type": "action",
+   "cle": "buckle",
+   "dit": "buckle",
+   "mot": "buckle",
+   "t": 23.432,
+   "role": "geste",
+   "decision": {
+    "action": "buckle"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "belt",
+   "dit": "empty belt",
+   "mot": "belt",
+   "t": 24.292,
+   "role": "geste",
+   "decision": {
+    "ancre": "belt",
+    "texte": "EMPTY BELT"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "kid",
+   "dit": "kid",
+   "mot": "kid.",
+   "t": 24.952,
+   "role": "geste",
+   "decision": "ignorer: l'enfant n'est jamais dessiné (ni visage ni corps) ; sa place est le rehausseur"
+  },
+  {
+   "type": "chose",
+   "cle": "ride",
+   "dit": "ride",
+   "mot": "ride.",
+   "t": 25.732,
+   "role": "geste",
+   "decision": "ignorer: « every ride » = répétition du geste, dite"
+  },
+  {
+   "type": "action",
+   "cle": "stick",
+   "dit": "stuck",
+   "mot": "stuck",
+   "t": 26.939,
+   "role": "geste",
+   "decision": "ignorer: « Already stuck in that mode? » : le médaillon de la bobine s'ouvre"
+  },
+  {
+   "type": "chose",
+   "cle": "mode",
+   "dit": "mode",
+   "mot": "mode?",
+   "t": 27.439,
+   "role": "geste",
+   "decision": "dessinée, pas dans ce plan (geste) : dite sans étiquette"
+  },
+  {
+   "type": "action",
+   "cle": "roll",
+   "dit": "roll",
+   "mot": "roll",
+   "t": 28.139,
+   "role": "geste",
+   "decision": {
+    "action": "roll"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "reset",
+   "dit": "resets",
+   "mot": "resets.",
+   "t": 29.519,
+   "role": "geste",
+   "decision": {
+    "action": "reset"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "rule",
+   "dit": "back seat rule",
+   "mot": "rule:",
+   "t": 30.488,
+   "role": "resultat",
+   "decision": "ignorer: la règle : la place vide bouclée, coche verte, jauge BUCKLED"
+  },
+  {
+   "type": "chose",
+   "cle": "belt",
+   "dit": "no empty belt",
+   "mot": "belt",
+   "t": 31.628,
+   "role": "resultat",
+   "decision": "dessinée, pas dans ce plan (resultat) : dite sans étiquette"
+  },
+  {
+   "type": "action",
+   "cle": "leave",
+   "dit": "left",
+   "mot": "left",
+   "t": 31.828,
+   "role": "resultat",
+   "decision": "ignorer: dit dans la règle"
+  },
+  {
+   "type": "action",
+   "cle": "unbuckle",
+   "dit": "unbuckled",
+   "mot": "unbuckled.",
+   "t": 32.048,
+   "role": "resultat",
+   "decision": "ignorer: dit dans la règle"
+  },
+  {
+   "type": "action",
+   "cle": "follow",
+   "dit": "follow",
+   "mot": "Follow,",
+   "t": 32.809,
+   "role": "resultat",
+   "decision": {
+    "action": "follow"
+   }
+  },
+  {
+   "type": "action",
+   "cle": "send",
+   "dit": "send",
+   "mot": "send",
+   "t": 33.549,
+   "role": "resultat",
+   "decision": {
+    "action": "send"
+   }
+  },
+  {
+   "type": "chose",
+   "cle": "seat",
+   "dit": "car seat",
+   "mot": "seat",
+   "t": 34.669,
+   "role": "resultat",
+   "decision": "ignorer: phrase de fin : écran S'ABONNER / ENVOYER"
+  },
+  {
+   "type": "chose",
+   "cle": "back",
+   "dit": "back",
+   "mot": "back.",
+   "t": 35.049,
+   "role": "resultat",
+   "decision": "ignorer: phrase de fin"
+  }
+ ],
+ "exige": [],
+ "controles": [
+  [
+   "R-coupe",
+   true,
+   "coupe de l'objet à 5.99 s"
+  ],
+  [
+   "R-nuit",
+   true,
+   "aucune mascotte"
+  ],
+  [
+   "R-cran",
+   true,
+   "un changement d'état par fenêtre de 5 s ; 1 ajouté(s)"
+  ],
+  [
+   "R-creux",
+   true,
+   "creux 4.0 s avant le pic à 17.41 s (3-5 s)"
+  ],
+  [
+   "R-fin",
+   true,
+   "résultat commence à 84 % (82-88), acquis à 34.29 s, fin 1.50 s après (≤ 1,5)"
+  ],
+  [
+   "R-jauge",
+   true,
+   "jauge 0.1-34.59 s"
+  ],
+  [
+   "R-textes",
+   true,
+   "question 4 mots ; sous-titre le plus long 21 car."
+  ],
+  [
+   "Chef",
+   true,
+   "chaque mot concret a son image"
+  ],
+  [
+   "Recette durée",
+   false,
+   "35.8 s (24-27 ; écart signalé, pas bloquant)"
+  ]
+ ]
+}
