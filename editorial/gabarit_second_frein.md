@@ -172,3 +172,4 @@ montage, ce sont les règles du moteur réalisateur qui s'appliquent (ci-dessous
 - 18/11 · Reel « How much time does speeding actually save you? » (@neuronvisuals, 1,29 M à J+8 ; analyse
   `recherche/reel_DfkP-8PRko8/analyse.md`) : 1 M sans objet, sans enjeu corps à 0 s (danger en chute à 84 %), sans geste
   ni autorité dite. **Appliqué dès le 18/11 19:53Z sur demande de h** (§ 1, § 2, § 2 bis) au lieu d'attendre le verdict.
+- 19/11 00:38Z (h, « en parallèle ») : les échantillons de la méthode pince tournent en bras séparé, le soir, au moins 5 h après le Reel du gabarit ; ils ne comptent pas dans les 5 et ne changent rien au gabarit. Écart déjà noté : le Reel 1 (air recyclé) est sorti 2 h 28 après le rétroviseur, sur décision de h (biais à rappeler au verdict).
