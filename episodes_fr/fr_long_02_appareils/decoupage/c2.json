@@ -8,70 +8,84 @@
  "plans": [
   {
    "at": 0,
-   "scene": "pictos",
+   "scene": "situation",
    "phrase": "c2p1s1",
-   "items": [
+   "decor": "salon",
+   "light": "nuit",
+   "tv_on": true,
+   "tv_off_at": 2.5,
+   "props": [
     {
      "icon": "tele",
-     "at": 1.6,
-     "label": "en veille",
-     "pulse_at": 2.1
-    },
-    {
-     "icon": "facture",
-     "at": 3.02,
-     "pulse_at": 3.42
+     "anchor": "tele",
+     "s": 0.001,
+     "led": true,
+     "led_dx": 0,
+     "led_dy": 0,
+     "at": 0,
+     "dx": 175,
+     "dy": 105
     }
    ],
    "paul": {
-    "x": 1640,
-    "s": 1.0,
-    "at": 1.6,
+    "x": 1250,
+    "s": 1.15,
     "flip": true,
     "expr": [
      {
-      "at": 1.6,
+      "at": 0,
+      "v": "neutre"
+     },
+     {
+      "at": 3.02,
       "v": "inquiet"
      }
-    ]
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "tend"
+     }
+    ],
+    "tient": {
+     "icon": "telecommande",
+     "at": 0,
+     "s": 0.35
+    }
    },
    "cam": [
     {
      "at": 1.3,
      "x": 960,
-     "y": 540,
+     "y": 560,
      "s": 1.0
     },
     {
      "at": 1.35,
-     "x": 960,
-     "y": 540,
-     "s": 1.05,
+     "x": 900,
+     "y": 560,
+     "s": 1.08,
      "dur": 4.6000000000000005
     }
    ]
   },
   {
    "at": 5.25,
-   "scene": "pictos",
+   "scene": "reaction",
    "phrase": "c2p1s2",
-   "items": [
-    {
-     "icon": "exclamation",
-     "at": 5.5,
-     "label": "ça ruine"
-    },
-    {
-     "icon": "tele",
-     "at": 7.46
-    },
-    {
-     "icon": "euro",
-     "at": 8.56,
-     "label": "rien du tout",
-     "bar_at": 9.06
-    }
-   ],
+   "mot": "ça ruine !",
+   "mot_at": 5.8,
+   "paul": {
+    "x": 170,
+    "s": 1.6,
+    "at": 5.5,
+    "expr": [
+     {
+      "at": 5.5,
+      "v": "surpris"
+     }
+    ]
+   },
    "cam": [
     {
      "at": 5.2,
@@ -83,52 +97,74 @@
      "at": 5.25,
      "x": 960,
      "y": 540,
-     "s": 1.05,
+     "s": 1.08,
+     "dur": 4.56
+    }
+   ]
+  },
+  {
+   "at": 6.4,
+   "scene": "situation",
+   "phrase": "c2p1s2",
+   "decor": "salon",
+   "light": "nuit",
+   "tv_on": false,
+   "props": [
+    {
+     "icon": "tele",
+     "anchor": "tele",
+     "s": 0.001,
+     "led": true,
+     "at": 0,
+     "dx": 175,
+     "dy": 105
+    }
+   ],
+   "tags": [
+    {
+     "text": "rien ?",
+     "x": 600,
+     "y": 520,
+     "at": 8.56
+    }
+   ],
+   "cam": [
+    {
+     "at": 5.2,
+     "x": 680,
+     "y": 590,
+     "s": 2.2
+    },
+    {
+     "at": 5.25,
+     "x": 680,
+     "y": 590,
+     "s": 2.4,
      "dur": 4.56
     }
    ]
   },
   {
    "at": 9.83,
-   "scene": "balance",
+   "scene": "reaction",
    "phrase": "c2p1s3",
-   "left": [
-    {
-     "icon": "exclamation",
-     "at": 10.08
-    }
-   ],
-   "right": [
-    {
-     "icon": "euro",
-     "at": 10.38
-    }
-   ],
-   "tilt": [
-    {
-     "at": 0,
-     "v": -0.8
-    },
-    {
-     "at": 10.68,
-     "v": 0.8,
-     "dur": 0.7
-    },
-    {
-     "at": 11.02,
-     "v": 0,
-     "dur": 1.0
-    }
-   ],
+   "mot": "à moitié",
+   "mot_at": 11.02,
+   "mot_color": "ink",
    "paul": {
-    "x": 1700,
-    "s": 0.9,
-    "at": 11.02,
-    "flip": true,
+    "x": 620,
+    "s": 1.6,
+    "at": 10.08,
     "expr": [
      {
-      "at": 11.02,
+      "at": 10.08,
       "v": "malin"
+     }
+    ],
+    "pose": [
+     {
+      "at": 10.68,
+      "v": "tete"
      }
     ]
    },
@@ -141,73 +177,122 @@
     },
     {
      "at": 9.83,
-     "x": 960,
-     "y": 560,
-     "s": 1.04,
+     "x": 900,
+     "y": 540,
+     "s": 1.06,
      "dur": 2.6800000000000015
     }
    ]
   },
   {
    "at": 12.75,
-   "scene": "pictos",
+   "scene": "situation",
    "phrase": "c2p2s1",
-   "items": [
+   "decor": "cuisine",
+   "light": "jour",
+   "props": [
     {
      "icon": "expresso",
-     "at": 13.0,
-     "label": "jamais débranchée",
-     "s": 1.8
+     "anchor": "expresso",
+     "s": 0.75,
+     "led": "#4E8F5A",
+     "led_dx": 40,
+     "led_dy": -70,
+     "at": 0,
+     "dy": -10
     }
    ],
+   "paul": {
+    "x": [
+     {
+      "at": 0,
+      "v": 1300,
+      "dur": 0.01
+     },
+     {
+      "at": 13.1,
+      "v": 980,
+      "dur": 1.6
+     }
+    ],
+    "s": 1.15,
+    "flip": true,
+    "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     },
+     {
+      "at": 14.46,
+      "v": "malin"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     },
+     {
+      "at": 14.26,
+      "v": "montre"
+     }
+    ]
+   },
    "cam": [
     {
      "at": 12.7,
-     "x": 960,
-     "y": 540,
+     "x": 900,
+     "y": 560,
      "s": 1.0
     },
     {
      "at": 12.75,
-     "x": 960,
-     "y": 540,
-     "s": 1.05,
+     "x": 760,
+     "y": 600,
+     "s": 1.12,
      "dur": 3.2600000000000016
     }
    ]
   },
   {
    "at": 15.87,
-   "scene": "pictos",
+   "scene": "situation",
    "phrase": "c2p2s2",
-   "items": [
+   "decor": "cuisine",
+   "light": "jour",
+   "dark_at": 17.8,
+   "props": [
     {
      "icon": "expresso",
-     "at": 16.12
-    },
+     "anchor": "expresso",
+     "s": 0.75,
+     "led": "#4E8F5A",
+     "led_dx": 40,
+     "led_dy": -70,
+     "at": 0,
+     "dy": -10
+    }
+   ],
+   "tags": [
     {
-     "icon": "horloge",
-     "at": 17.9,
-     "label": "jour et nuit",
-     "spin": 0.6
-    },
-    {
-     "icon": "lune_soleil",
-     "at": 18.5
+     "text": "jour et nuit",
+     "x": 640,
+     "y": 330,
+     "at": 17.9
     }
    ],
    "cam": [
     {
      "at": 15.82,
-     "x": 960,
-     "y": 540,
-     "s": 1.0
+     "x": 640,
+     "y": 580,
+     "s": 1.5
     },
     {
      "at": 15.870000000000001,
-     "x": 960,
-     "y": 540,
-     "s": 1.05,
+     "x": 620,
+     "y": 600,
+     "s": 1.7,
      "dur": 3.6000000000000014
     }
    ]
@@ -238,23 +323,19 @@
   },
   {
    "at": 21.89,
-   "scene": "appart",
+   "scene": "reaction",
    "phrase": "c2p2s4",
-   "night": 1,
-   "lights": false,
-   "leds": true,
+   "mot": "pas ruiné",
+   "mot_at": 23.06,
+   "mot_color": "ink",
    "paul": {
-    "x": 150,
-    "s": 1.0,
+    "x": 170,
+    "s": 1.6,
     "at": 22.14,
     "expr": [
      {
       "at": 22.14,
       "v": "content"
-     },
-     {
-      "at": 25.04,
-      "v": "inquiet"
      }
     ]
    },
@@ -262,121 +343,245 @@
     {
      "at": 21.84,
      "x": 960,
+     "y": 540,
+     "s": 1.0
+    },
+    {
+     "at": 21.89,
+     "x": 960,
+     "y": 540,
+     "s": 1.08,
+     "dur": 5.280000000000001
+    }
+   ]
+  },
+  {
+   "at": 24.84,
+   "scene": "appart",
+   "phrase": "c2p2s4",
+   "night": 1,
+   "lights": false,
+   "leds": true,
+   "cam": [
+    {
+     "at": 21.84,
+     "x": 960,
      "y": 655,
-     "s": 1.4
+     "s": 1.35
     },
     {
      "at": 21.89,
      "x": 960,
      "y": 655,
-     "s": 1.3,
+     "s": 1.25,
      "dur": 5.280000000000001
     }
    ]
   },
   {
    "at": 26.47,
-   "scene": "pictos",
+   "scene": "situation",
    "phrase": "c2p2s5",
-   "items": [
+   "decor": "meuble_tv",
+   "light": "soir",
+   "props": [
     {
      "icon": "decodeur",
+     "anchor": "decodeur",
+     "s": 0.9,
      "at": 26.72,
-     "label": "décodeur"
+     "led": true,
+     "led_dx": 70,
+     "led_dy": 0
     },
     {
      "icon": "console",
-     "at": 28.98,
-     "label": "console"
+     "anchor": "console",
+     "s": 0.001,
+     "at": 28.98
+    }
+   ],
+   "count": [
+    {
+     "x": 1420,
+     "y": 650,
+     "n": 1,
+     "at": 26.92
     },
+    {
+     "x": 490,
+     "y": 650,
+     "n": 2,
+     "at": 29.08
+    }
+   ],
+   "paul": {
+    "x": 960,
+    "s": 1.15,
+    "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     },
+     {
+      "at": 26.72,
+      "v": "tend"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 26.42,
+     "x": 960,
+     "y": 560,
+     "s": 1.0
+    },
+    {
+     "at": 26.470000000000002,
+     "x": 960,
+     "y": 560,
+     "s": 1.04,
+     "dur": 7.420000000000002
+    }
+   ]
+  },
+  {
+   "at": 30.08,
+   "scene": "situation",
+   "phrase": "c2p2s5",
+   "decor": "bureau",
+   "light": "soir",
+   "props": [
     {
      "icon": "imprimante",
-     "at": 30.28,
-     "label": "imprimante"
+     "anchor": "imprimante",
+     "s": 0.8,
+     "at": 0,
+     "led": "#4E8F5A",
+     "led_dx": 66,
+     "led_dy": -10
+    }
+   ],
+   "count": [
+    {
+     "x": 1330,
+     "y": 440,
+     "n": 3,
+     "at": 30.38
+    }
+   ],
+   "cam": [
+    {
+     "at": 26.42,
+     "x": 1250,
+     "y": 600,
+     "s": 1.3
     },
     {
+     "at": 26.470000000000002,
+     "x": 1300,
+     "y": 600,
+     "s": 1.35,
+     "dur": 7.420000000000002
+    }
+   ]
+  },
+  {
+   "at": 31.18,
+   "scene": "situation",
+   "phrase": "c2p2s5",
+   "decor": "meuble_tv",
+   "light": "soir",
+   "props": [
+    {
      "icon": "barre_son",
-     "at": 31.38,
-     "label": "barre de son"
+     "anchor": "barre_son",
+     "s": 1.6,
+     "at": 0,
+     "led": "#FFFFFF",
+     "led_dx": 86,
+     "led_dy": 0
     },
     {
      "icon": "enceinte",
-     "at": 32.1,
-     "label": "enceintes"
+     "anchor": "enceinte_g",
+     "s": 0.9,
+     "at": 32.1
+    },
+    {
+     "icon": "enceinte",
+     "anchor": "enceinte_d",
+     "s": 0.9,
+     "at": 32.25
+    }
+   ],
+   "count": [
+    {
+     "x": 960,
+     "y": 560,
+     "n": 4,
+     "at": 31.48
+    },
+    {
+     "x": 330,
+     "y": 600,
+     "n": 5,
+     "at": 32.3
     }
    ],
    "cam": [
     {
      "at": 26.42,
      "x": 960,
-     "y": 540,
-     "s": 1.0
+     "y": 640,
+     "s": 1.15
     },
     {
      "at": 26.470000000000002,
      "x": 960,
-     "y": 540,
-     "s": 1.05,
+     "y": 640,
+     "s": 1.2,
      "dur": 7.420000000000002
     }
    ]
   },
   {
-   "at": 30.38,
-   "scene": "pictos",
-   "phrase": "c2p2s5",
-   "items": [
-    {
-     "icon": "decodeur",
-     "at": 26.72,
-     "label": "décodeur"
-    },
-    {
-     "icon": "console",
-     "at": 28.98,
-     "label": "console"
-    },
-    {
-     "icon": "imprimante",
-     "at": 30.28,
-     "label": "imprimante"
-    },
-    {
-     "icon": "barre_son",
-     "at": 31.38,
-     "label": "barre de son"
-    },
-    {
-     "icon": "enceinte",
-     "at": 32.1,
-     "label": "enceintes"
-    }
-   ],
-   "from_at": 26.47,
+   "at": 34.29,
+   "scene": "appart",
+   "phrase": "c2p3s1",
+   "night": 1,
+   "lights": false,
+   "leds": true,
    "cam": [
     {
-     "at": 30.38,
-     "x": 930,
-     "y": 540,
-     "s": 1.05
+     "at": 34.24,
+     "x": 960,
+     "y": 655,
+     "s": 1.3
     },
     {
-     "at": 30.43,
-     "x": 936.0,
-     "y": 540,
-     "s": 1.05,
-     "dur": 3.91
+     "at": 34.29,
+     "x": 960,
+     "y": 655,
+     "s": 1.4,
+     "dur": 6.3799999999999955
     }
    ]
   },
   {
-   "at": 34.29,
+   "at": 37.16,
    "scene": "chiffre",
    "phrase": "c2p3s1",
    "value": "80 €",
    "label": "par an, foyers très équipés",
    "bar": 0.32,
-   "fill_at": 37.36,
+   "fill_at": 37.96,
    "cam": [
     {
      "at": 34.24,
@@ -395,40 +600,73 @@
   },
   {
    "at": 40.57,
-   "scene": "pictos",
+   "scene": "situation",
    "phrase": "c2p3s2",
-   "items": [
-    {
-     "icon": "facture",
-     "at": 40.82,
-     "label": "un plein de courses",
-     "s": 1.6
-    }
-   ],
+   "decor": "entree",
+   "light": "jour",
    "paul": {
-    "x": 1640,
-    "s": 1.0,
-    "at": 42.84,
+    "x": [
+     {
+      "at": 0,
+      "v": 1700,
+      "dur": 0.01
+     },
+     {
+      "at": 40.82,
+      "v": 1100,
+      "dur": 1.4
+     }
+    ],
+    "s": 1.15,
     "flip": true,
     "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     },
      {
       "at": 42.84,
       "v": "inquiet"
      }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "tient"
+     }
+    ],
+    "tient": {
+     "icon": "magasin",
+     "at": 0,
+     "s": 0.4
+    },
+    "bulle": [
+     {
+      "at": 41.98,
+      "text": "un plein de courses"
+     }
     ]
    },
+   "tags": [
+    {
+     "text": "≈ 80 €",
+     "x": 620,
+     "y": 360,
+     "at": 42.28
+    }
+   ],
    "cam": [
     {
      "at": 40.52,
-     "x": 960,
-     "y": 540,
+     "x": 1000,
+     "y": 560,
      "s": 1.0
     },
     {
      "at": 40.57,
-     "x": 960,
-     "y": 540,
-     "s": 1.05,
+     "x": 1040,
+     "y": 560,
+     "s": 1.06,
      "dur": 4.559999999999995
     }
    ]
@@ -488,48 +726,219 @@
   },
   {
    "at": 56.97,
-   "scene": "pictos",
+   "scene": "situation",
    "phrase": "c2p3s5",
-   "items": [
+   "decor": "salon",
+   "light": "soir",
+   "tv_on": true,
+   "props": [
     {
      "icon": "console",
-     "at": 59.66,
-     "label": "prête à jouer"
-    },
-    {
+     "anchor": "console",
+     "s": 0.45,
+     "at": 0,
+     "led": "#4F8FB0",
+     "led_dx": 16,
+     "led_dy": -70
+    }
+   ],
+   "paul": {
+    "x": 1260,
+    "s": 1.05,
+    "assis": true,
+    "expr": [
+     {
+      "at": 0,
+      "v": "content"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "tient"
+     }
+    ],
+    "tient": {
      "icon": "manette",
-     "at": 60.16
+     "at": 0,
+     "s": 0.4
+    }
+   },
+   "cam": [
+    {
+     "at": 56.92,
+     "x": 1100,
+     "y": 600,
+     "s": 1.1
     },
     {
-     "icon": "lune",
-     "at": 61.66,
-     "label": "mise à jour la nuit"
+     "at": 56.97,
+     "x": 1140,
+     "y": 600,
+     "s": 1.15,
+     "dur": 7.159999999999997
+    }
+   ]
+  },
+  {
+   "at": 59.46,
+   "scene": "situation",
+   "phrase": "c2p3s5",
+   "decor": "salon",
+   "light": "soir",
+   "tv_on": true,
+   "tv_off_at": 60.66,
+   "props": [
+    {
+     "icon": "console",
+     "anchor": "console",
+     "s": 0.45,
+     "at": 0,
+     "led": "#4F8FB0",
+     "led_dx": 16,
+     "led_dy": -70
+    }
+   ],
+   "paul": {
+    "x": [
+     {
+      "at": 0,
+      "v": 1200,
+      "dur": 0.01
+     },
+     {
+      "at": 60.26,
+      "v": 1500,
+      "dur": 1.4
+     }
+    ],
+    "s": 1.15,
+    "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     },
+     {
+      "at": 60.26,
+      "v": "content"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     }
+    ]
+   },
+   "tags": [
+    {
+     "text": "prête à reprendre",
+     "x": 360,
+     "y": 560,
+     "at": 60.06
     }
    ],
    "cam": [
     {
      "at": 56.92,
-     "x": 960,
-     "y": 540,
-     "s": 1.0
+     "x": 800,
+     "y": 600,
+     "s": 1.05
     },
     {
      "at": 56.97,
-     "x": 960,
-     "y": 540,
-     "s": 1.05,
+     "x": 760,
+     "y": 600,
+     "s": 1.1,
+     "dur": 7.159999999999997
+    }
+   ]
+  },
+  {
+   "at": 61.46,
+   "scene": "situation",
+   "phrase": "c2p3s5",
+   "decor": "salon",
+   "light": "nuit",
+   "props": [
+    {
+     "icon": "console",
+     "anchor": "console",
+     "s": 0.45,
+     "at": 0,
+     "led": "#4F8FB0",
+     "led_dx": 16,
+     "led_dy": -70,
+     "glow": "#4F8FB0",
+     "pulse_at": 61.96
+    }
+   ],
+   "tags": [
+    {
+     "text": "mise à jour",
+     "x": 380,
+     "y": 520,
+     "at": 62.16
+    }
+   ],
+   "cam": [
+    {
+     "at": 56.92,
+     "x": 420,
+     "y": 640,
+     "s": 1.6
+    },
+    {
+     "at": 56.97,
+     "x": 380,
+     "y": 660,
+     "s": 1.75,
      "dur": 7.159999999999997
     }
    ]
   },
   {
    "at": 64.55,
+   "scene": "situation",
+   "phrase": "c2p3s6",
+   "decor": "meuble_tv",
+   "light": "nuit",
+   "props": [
+    {
+     "icon": "console",
+     "anchor": "console",
+     "s": 0.9,
+     "at": 0,
+     "led": "#4F8FB0",
+     "led_dx": 16,
+     "led_dy": -70,
+     "glow": "#4F8FB0"
+    }
+   ],
+   "cam": [
+    {
+     "at": 64.5,
+     "x": 560,
+     "y": 700,
+     "s": 1.4
+    },
+    {
+     "at": 64.55,
+     "x": 520,
+     "y": 720,
+     "s": 1.55,
+     "dur": 9.760000000000005
+    }
+   ]
+  },
+  {
+   "at": 67.72,
    "scene": "chiffre",
    "phrase": "c2p3s6",
    "value": "veille",
    "label": "de l'énergie d'une console",
    "pie": 0.7,
-   "fill_at": 67.92,
+   "fill_at": 68.32,
    "size": 170,
    "cam": [
     {
@@ -548,128 +957,146 @@
    ]
   },
   {
-   "at": 69.38,
-   "scene": "chiffre",
+   "at": 72.64,
+   "scene": "reaction",
    "phrase": "c2p3s6",
-   "value": "veille",
-   "label": "de l'énergie d'une console",
-   "pie": 0.7,
-   "fill_at": 67.92,
-   "size": 170,
-   "from_at": 64.55,
-   "cam": [
-    {
-     "at": 69.38,
-     "x": 930,
-     "y": 540,
-     "s": 1.05
-    },
-    {
-     "at": 69.42999999999999,
-     "x": 936.0,
-     "y": 540,
-     "s": 1.05,
-     "dur": 4.83
-    }
-   ]
-  },
-  {
-   "at": 74.21,
-   "scene": "pictos",
-   "phrase": "c2p3s7",
-   "items": [
-    {
-     "icon": "ruban_led",
-     "at": 74.46,
-     "label": "rubans de LED",
-     "s": 1.8
-    }
-   ],
+   "mot": "pas en jouant",
+   "mot_at": 73.04,
    "paul": {
-    "x": 200,
-    "s": 1.0,
-    "at": 74.46,
-    "pose": [
+    "x": 170,
+    "s": 1.6,
+    "at": 72.64,
+    "expr": [
      {
-      "at": 74.46,
-      "v": "montre"
+      "at": 72.84,
+      "v": "surpris"
      }
     ]
    },
    "cam": [
     {
-     "at": 74.16,
+     "at": 64.5,
      "x": 960,
      "y": 540,
      "s": 1.0
     },
     {
-     "at": 74.21,
+     "at": 64.55,
      "x": 960,
      "y": 540,
-     "s": 1.05,
+     "s": 1.08,
+     "dur": 9.760000000000005
+    }
+   ]
+  },
+  {
+   "at": 74.21,
+   "scene": "situation",
+   "phrase": "c2p3s7",
+   "decor": "meuble_tv",
+   "light": "soir",
+   "ruban_at": 76.54,
+   "paul": {
+    "x": 1720,
+    "s": 1.15,
+    "flip": true,
+    "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     },
+     {
+      "at": 76.44,
+      "v": "malin"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     },
+     {
+      "at": 76.44,
+      "v": "appuie"
+     }
+    ]
+   },
+   "tags": [
+    {
+     "text": "rubans de LED",
+     "x": 960,
+     "y": 560,
+     "at": 76.84
+    }
+   ],
+   "cam": [
+    {
+     "at": 74.16,
+     "x": 960,
+     "y": 600,
+     "s": 1.0
+    },
+    {
+     "at": 74.21,
+     "x": 960,
+     "y": 640,
+     "s": 1.08,
      "dur": 5.320000000000007
     }
    ]
   },
   {
    "at": 79.45,
-   "scene": "pictos",
+   "scene": "situation",
    "phrase": "c2p3s8",
-   "items": [
+   "decor": "meuble_tv",
+   "light": "jour",
+   "ruban_at": 0,
+   "tags": [
     {
-     "icon": "ruban_led",
-     "at": 79.7
-    },
-    {
-     "icon": "lampe",
-     "at": 80.527,
-     "label": "rien d'utile",
-     "bar_at": 81.027
-    },
-    {
-     "icon": "horloge",
-     "at": 82.04,
-     "label": "consomme quand même",
-     "spin": 0.5
+     "text": "rien d'utile",
+     "x": 960,
+     "y": 650,
+     "at": 80.527
     }
    ],
    "cam": [
     {
      "at": 79.4,
      "x": 960,
-     "y": 540,
-     "s": 1.0
+     "y": 760,
+     "s": 1.5
     },
     {
      "at": 79.45,
      "x": 960,
-     "y": 540,
-     "s": 1.05,
+     "y": 780,
+     "s": 1.6,
      "dur": 4.0
     }
    ]
   },
   {
    "at": 83.21,
-   "scene": "pictos",
+   "scene": "reaction",
    "phrase": "c2p3s9",
-   "items": [
-    {
-     "icon": "multiprise",
-     "at": 85.76,
-     "label": "multiprise à interrupteur",
-     "s": 2.0
-    }
-   ],
+   "mot": "tout simple",
+   "mot_at": 84.74,
+   "mot_color": "ink",
    "paul": {
-    "x": 200,
-    "s": 1.0,
+    "x": 170,
+    "s": 1.6,
     "at": 83.46,
     "expr": [
      {
-      "at": 85.76,
-      "v": "content"
+      "at": 83.46,
+      "v": "malin"
+     }
+    ],
+    "pose": [
+     {
+      "at": 84.74,
+      "v": "montre"
      }
     ]
    },
@@ -684,182 +1111,381 @@
      "at": 83.21,
      "x": 960,
      "y": 540,
-     "s": 1.05,
+     "s": 1.08,
+     "dur": 4.320000000000007
+    }
+   ]
+  },
+  {
+   "at": 85.56,
+   "scene": "situation",
+   "phrase": "c2p3s9",
+   "decor": "meuble_tv",
+   "light": "soir",
+   "props": [
+    {
+     "icon": "multiprise",
+     "anchor": "multiprise",
+     "s": 1.0,
+     "at": 0,
+     "led": true,
+     "led_dx": 81,
+     "led_dy": 0,
+     "pulse_at": 85.96
+    }
+   ],
+   "cam": [
+    {
+     "at": 83.16,
+     "x": 1180,
+     "y": 860,
+     "s": 1.8
+    },
+    {
+     "at": 83.21,
+     "x": 1180,
+     "y": 870,
+     "s": 1.9,
      "dur": 4.320000000000007
     }
    ]
   },
   {
    "at": 87.37,
-   "scene": "appart",
+   "scene": "situation",
    "phrase": "c2p3s10",
-   "night": 1,
-   "lights": false,
-   "leds": true,
-   "off_at": 90.76,
-   "focus": [
+   "decor": "meuble_tv",
+   "light": "soir",
+   "tv_on": true,
+   "tv_off_at": 90.76,
+   "dark_at": 90.76,
+   "props": [
     {
-     "id": "tele",
-     "at": 87.62,
-     "out": 88.72
+     "icon": "multiprise",
+     "anchor": "multiprise",
+     "s": 0.8,
+     "at": 0,
+     "led": true,
+     "led_dx": 81,
+     "led_dy": 0,
+     "led_off_at": 90.76
     },
     {
-     "id": "console",
-     "at": 88.72,
-     "out": 89.14
+     "icon": "console",
+     "anchor": "console",
+     "s": 0.001,
+     "at": 0,
+     "led": "#4F8FB0",
+     "led_off_at": 90.76
+    },
+    {
+     "icon": "decodeur",
+     "anchor": "decodeur",
+     "s": 0.9,
+     "at": 0,
+     "led": true,
+     "led_dx": 70,
+     "led_off_at": 90.76
     }
    ],
+   "paul": {
+    "x": [
+     {
+      "at": 0,
+      "v": 1600,
+      "dur": 0.01
+     },
+     {
+      "at": 87.62,
+      "v": 1330,
+      "dur": 1.0
+     }
+    ],
+    "s": 1.15,
+    "flip": true,
+    "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     },
+     {
+      "at": 90.86,
+      "v": "content"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     },
+     {
+      "at": 90.36,
+      "v": "appuie"
+     }
+    ]
+   },
    "cam": [
     {
      "at": 87.32,
-     "x": 560,
-     "y": 740,
-     "s": 2.0
+     "x": 1000,
+     "y": 620,
+     "s": 1.0
     },
     {
      "at": 87.36999999999999,
-     "x": 560,
-     "y": 740,
-     "s": 1.8,
+     "x": 1040,
+     "y": 640,
+     "s": 1.05,
      "dur": 5.400000000000006
     }
    ]
   },
   {
    "at": 93.11,
-   "scene": "appart",
+   "scene": "situation",
    "phrase": "c2p4s1",
-   "night": 1,
-   "lights": false,
-   "leds": true,
-   "off_at": 0,
-   "focus": [
+   "decor": "entree",
+   "light": "nuit",
+   "props": [
     {
-     "id": "box",
-     "at": 96.28
+     "icon": "box",
+     "anchor": "box",
+     "s": 0.7,
+     "at": 0,
+     "led": "#4E8F5A",
+     "led_dx": -14,
+     "led_dy": 6
     }
    ],
+   "paul": {
+    "x": [
+     {
+      "at": 0,
+      "v": 1500,
+      "dur": 0.01
+     },
+     {
+      "at": 93.56,
+      "v": 1100,
+      "dur": 2.2
+     }
+    ],
+    "s": 1.15,
+    "out": 94.4,
+    "flip": true,
+    "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     }
+    ]
+   },
    "cam": [
     {
      "at": 93.06,
-     "x": 560,
-     "y": 740,
-     "s": 1.8
+     "x": 900,
+     "y": 560,
+     "s": 1.0
     },
     {
      "at": 93.11,
-     "x": 610,
-     "y": 750,
-     "s": 3.0,
+     "x": 560,
+     "y": 600,
+     "s": 1.35,
      "dur": 3.519999999999996
     }
    ]
   },
   {
    "at": 97.87,
-   "scene": "reaction",
+   "scene": "situation",
    "phrase": "c2p4s2",
-   "mot": "presque rien ?",
-   "mot_at": 99.44,
+   "decor": "entree",
+   "light": "jour",
    "paul": {
-    "x": 170,
-    "s": 1.6,
-    "at": 98.12,
+    "x": 760,
+    "s": 1.15,
+    "flip": true,
     "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     },
      {
       "at": 99.44,
       "v": "malin"
      }
     ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "tient"
+     }
+    ],
+    "tient": {
+     "icon": "box",
+     "at": 0,
+     "s": 0.4
+    },
     "bulle": [
      {
-      "at": 98.32,
-      "text": "si petit…",
-      "out": 99.44
+      "at": 99.74,
+      "text": "presque rien ?"
      }
     ]
    },
    "cam": [
     {
      "at": 97.82,
-     "x": 960,
-     "y": 540,
-     "s": 1.0
+     "x": 620,
+     "y": 560,
+     "s": 1.15
     },
     {
      "at": 97.86999999999999,
-     "x": 960,
-     "y": 540,
-     "s": 1.08,
+     "x": 640,
+     "y": 560,
+     "s": 1.2,
      "dur": 3.780000000000001
     }
    ]
   },
   {
    "at": 101.71,
-   "scene": "balance",
+   "scene": "situation",
    "phrase": "c2p4s3",
-   "left": [
+   "decor": "entree",
+   "light": "jour",
+   "props": [
     {
      "icon": "box",
-     "at": 101.96
-    }
-   ],
-   "right": [
-    {
-     "icon": "pieces",
-     "at": 103.92
-    }
-   ],
-   "tilt": [
-    {
+     "anchor": "box",
+     "s": 0.7,
      "at": 0,
-     "v": -0.6
+     "led": "#4E8F5A",
+     "led_dx": -14,
+     "led_dy": 6
     },
     {
-     "at": 103.92,
-     "v": 0.1,
-     "dur": 1
+     "icon": "wattmetre",
+     "anchor": "prise",
+     "s": 0.6,
+     "at": 102.78
     }
    ],
-   "right_label": {
-    "text": "≈ 18 € / an",
-    "at": 104.42
+   "tags": [
+    {
+     "text": "≈ 18 € / an",
+     "x": 520,
+     "y": 380,
+     "at": 104.52
+    }
+   ],
+   "paul": {
+    "x": 860,
+    "s": 1.15,
+    "flip": true,
+    "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     },
+     {
+      "at": 104.52,
+      "v": "surpris"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     },
+     {
+      "at": 102.78,
+      "v": "appuie"
+     }
+    ]
    },
    "cam": [
     {
      "at": 101.66,
-     "x": 960,
-     "y": 540,
-     "s": 1.0
+     "x": 560,
+     "y": 600,
+     "s": 1.2
     },
     {
      "at": 101.71,
-     "x": 960,
-     "y": 560,
-     "s": 1.04,
+     "x": 560,
+     "y": 600,
+     "s": 1.25,
      "dur": 4.560000000000002
     }
    ]
   },
   {
    "at": 106.25,
+   "scene": "situation",
+   "phrase": "c2p4s4",
+   "decor": "entree",
+   "light": "soir",
+   "props": [
+    {
+     "icon": "box",
+     "anchor": "box",
+     "s": 0.8,
+     "at": 0,
+     "led": "#4E8F5A",
+     "led_dx": -14,
+     "led_dy": 6,
+     "glow": true
+    }
+   ],
+   "tags": [
+    {
+     "text": "minuscule",
+     "x": 480,
+     "y": 420,
+     "at": 108.76
+    }
+   ],
+   "cam": [
+    {
+     "at": 106.2,
+     "x": 500,
+     "y": 580,
+     "s": 1.6
+    },
+    {
+     "at": 106.25,
+     "x": 480,
+     "y": 580,
+     "s": 1.7,
+     "dur": 5.359999999999999
+    }
+   ]
+  },
+  {
+   "at": 109.72,
    "scene": "pictos",
    "phrase": "c2p4s4",
    "items": [
     {
      "icon": "box",
-     "at": 108.76,
+     "at": 109.92,
      "label": "la box"
     },
     {
      "icon": "ampoule",
-     "at": 109.92,
+     "at": 110.32,
      "label": "une petite ampoule"
     }
    ],
-   "title": "Une puissance minuscule",
-   "title_at": 106.5,
    "cam": [
     {
      "at": 106.2,
@@ -891,11 +1517,6 @@
      "icon": "calendrier",
      "at": 113.36,
      "label": "toute l'année"
-    },
-    {
-     "icon": "box",
-     "at": 115.66,
-     "label": "même la nuit"
     }
    ],
    "cam": [
@@ -910,6 +1531,48 @@
      "x": 960,
      "y": 540,
      "s": 1.05,
+     "dur": 6.0
+    }
+   ]
+  },
+  {
+   "at": 115.46,
+   "scene": "situation",
+   "phrase": "c2p4s5",
+   "decor": "entree",
+   "light": "nuit",
+   "props": [
+    {
+     "icon": "box",
+     "anchor": "box",
+     "s": 0.7,
+     "at": 0,
+     "led": "#4E8F5A",
+     "led_dx": -14,
+     "led_dy": 6,
+     "glow": "#4E8F5A"
+    }
+   ],
+   "tags": [
+    {
+     "text": "même la nuit",
+     "x": 520,
+     "y": 400,
+     "at": 115.96
+    }
+   ],
+   "cam": [
+    {
+     "at": 111.54,
+     "x": 700,
+     "y": 580,
+     "s": 1.05
+    },
+    {
+     "at": 111.59,
+     "x": 600,
+     "y": 590,
+     "s": 1.15,
      "dur": 6.0
     }
    ]
@@ -956,96 +1619,258 @@
   },
   {
    "at": 125.01,
-   "scene": "pictos",
+   "scene": "situation",
    "phrase": "c2p4s7",
-   "items": [
+   "decor": "entree",
+   "light": "nuit",
+   "props": [
     {
      "icon": "box",
-     "at": 125.26,
-     "label": "éteinte la nuit",
-     "bar_at": 127.52
+     "anchor": "box",
+     "s": 0.7,
+     "at": 0,
+     "led": "#4E8F5A",
+     "led_dx": -14,
+     "led_dy": 6,
+     "led_off_at": 127.32
+    }
+   ],
+   "paul": {
+    "x": 780,
+    "s": 1.15,
+    "flip": true,
+    "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     },
+     {
+      "at": 127.42,
+      "v": "content"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     },
+     {
+      "at": 126.72,
+      "v": "appuie"
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 124.96,
+     "x": 640,
+     "y": 580,
+     "s": 1.1
     },
     {
-     "icon": "lune",
-     "at": 127.12
-    },
+     "at": 125.00999999999999,
+     "x": 620,
+     "y": 590,
+     "s": 1.15,
+     "dur": 7.000000000000014
+    }
+   ]
+  },
+  {
+   "at": 129.36,
+   "scene": "situation",
+   "phrase": "c2p4s7",
+   "decor": "entree",
+   "light": "soir",
+   "props": [
     {
      "icon": "prise_prog",
+     "anchor": "prise",
+     "s": 0.7,
      "at": 129.56,
-     "label": "prise programmable"
+     "pulse_at": 130.74
+    }
+   ],
+   "tags": [
+    {
+     "text": "prise programmable",
+     "x": 580,
+     "y": 560,
+     "at": 129.96
     }
    ],
    "cam": [
     {
      "at": 124.96,
-     "x": 960,
-     "y": 540,
-     "s": 1.0
+     "x": 580,
+     "y": 720,
+     "s": 1.5
     },
     {
      "at": 125.00999999999999,
-     "x": 960,
-     "y": 540,
-     "s": 1.05,
+     "x": 580,
+     "y": 730,
+     "s": 1.6,
      "dur": 7.000000000000014
     }
    ]
   },
   {
    "at": 132.23,
-   "scene": "pictos",
+   "scene": "situation",
    "phrase": "c2p4s8",
-   "items": [
+   "decor": "entree",
+   "light": "jour",
+   "props": [
     {
-     "icon": "exclamation",
-     "at": 132.48,
-     "label": "attention"
+     "icon": "box",
+     "anchor": "box",
+     "s": 0.7,
+     "at": 0
     },
     {
      "icon": "telephone_fixe",
-     "at": 133.56,
-     "label": "fixe par la box"
+     "anchor": "telephone_fixe",
+     "s": 0.55,
+     "at": 0,
+     "pulse_at": 133.56
+    }
+   ],
+   "paul": {
+    "x": 1000,
+    "s": 1.15,
+    "flip": true,
+    "expr": [
+     {
+      "at": 0,
+      "v": "inquiet"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     },
+     {
+      "at": 133.56,
+      "v": "montre"
+     }
+    ],
+    "bulle": [
+     {
+      "at": 132.68,
+      "text": "attention",
+      "out": 134.16
+     }
+    ]
+   },
+   "cam": [
+    {
+     "at": 132.18,
+     "x": 700,
+     "y": 560,
+     "s": 1.15
     },
     {
-     "icon": "lune",
-     "at": 135.14,
-     "label": "coupé la nuit"
+     "at": 132.23000000000002,
+     "x": 720,
+     "y": 560,
+     "s": 1.2,
+     "dur": 5.659999999999997
+    }
+   ]
+  },
+  {
+   "at": 134.94,
+   "scene": "situation",
+   "phrase": "c2p4s8",
+   "decor": "entree",
+   "light": "nuit",
+   "props": [
+    {
+     "icon": "box",
+     "anchor": "box",
+     "s": 0.7,
+     "at": 0
+    },
+    {
+     "icon": "telephone_fixe",
+     "anchor": "telephone_fixe",
+     "s": 0.55,
+     "at": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "coupé aussi",
+     "x": 620,
+     "y": 420,
+     "at": 135.44
     }
    ],
    "cam": [
     {
      "at": 132.18,
-     "x": 960,
-     "y": 540,
-     "s": 1.0
+     "x": 620,
+     "y": 560,
+     "s": 1.7
     },
     {
      "at": 132.23000000000002,
-     "x": 960,
-     "y": 540,
-     "s": 1.05,
+     "x": 620,
+     "y": 560,
+     "s": 1.8,
      "dur": 5.659999999999997
     }
    ]
   },
   {
    "at": 137.65,
-   "scene": "appart",
+   "scene": "situation",
    "phrase": "c2p4s9",
-   "night": 0,
-   "focus": [
+   "decor": "cuisine",
+   "light": "jour",
+   "props": [
     {
-     "id": "four",
-     "at": 140.02
+     "icon": "four",
+     "anchor": "four",
+     "s": 0.55,
+     "at": 140.02,
+     "glow": true,
+     "glow_at": 140.02
     }
    ],
    "paul": {
-    "x": 150,
-    "s": 1.0,
-    "at": 137.9,
-    "pose": [
+    "x": [
+     {
+      "at": 0,
+      "v": 250,
+      "dur": 0.01
+     },
      {
       "at": 138.12,
+      "v": 800,
+      "dur": 2.2
+     }
+    ],
+    "s": 1.15,
+    "expr": [
+     {
+      "at": 0,
+      "v": "neutre"
+     },
+     {
+      "at": 141.3,
+      "v": "malin"
+     }
+    ],
+    "arm": [
+     {
+      "at": 0,
+      "v": "repos"
+     },
+     {
+      "at": 140.42,
       "v": "montre"
      }
     ]
@@ -1053,15 +1878,15 @@
    "cam": [
     {
      "at": 137.6,
-     "x": 560,
-     "y": 700,
-     "s": 1.5
+     "x": 700,
+     "y": 560,
+     "s": 1.0
     },
     {
      "at": 137.65,
      "x": 1000,
-     "y": 690,
-     "s": 2.0,
+     "y": 580,
+     "s": 1.1,
      "dur": 5.719999999999999
     }
    ]

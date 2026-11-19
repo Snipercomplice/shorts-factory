@@ -2388,6 +2388,82 @@
         }
       },
       "reperes": "scène FR 16:9 (flat2d_fr_appareils.js, ép. 2), coordonnées natives 1920 × 1080 ; caméra en coordonnées natives (défaut x 960 y 540 s 1) ; axes x 260-1660, y 200-860"
+    },
+    "situation": {
+      "verbe": "papier enrichi (h, 19/11) : une pièce pleine (salon, cuisine, bureau, entrée) au moment de la journée, Paul en pied qui fait l'action de la phrase, appareils posés avec voyants, étiquettes de prix",
+      "bouge_seul": true,
+      "format": "16x9",
+      "params": {
+        "decor": {
+          "type": "enum",
+          "values": [
+            "salon",
+            "cuisine",
+            "bureau",
+            "entree",
+            "meuble_tv"
+          ],
+          "doc": "la pièce (compte comme décor pour B5)"
+        },
+        "light": {
+          "type": "enum",
+          "values": [
+            "jour",
+            "soir",
+            "nuit"
+          ],
+          "doc": "ciel de la fenêtre, lampe chaude le soir, voile bleu la nuit"
+        },
+        "dark_at": {
+          "type": "time",
+          "doc": "la pièce s'éteint (voile de nuit)"
+        },
+        "light_at": {
+          "type": "time",
+          "doc": "la lumière revient"
+        },
+        "tv_on": {
+          "type": "bool",
+          "doc": "écran allumé (salon)"
+        },
+        "tv_on_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "tv_off_at": {
+          "type": "time",
+          "doc": "time"
+        },
+        "props": {
+          "type": "list",
+          "doc": "[{icon, anchor (point de la pièce) ou x, y, dx, dy, s, at, out, led (couleur ou true), led_dx, led_dy, led_off_at, glow, glow_at, pulse_at}]"
+        },
+        "tags": {
+          "type": "list",
+          "doc": "[{text, x, y, at, out, color (danger | ok)}] étiquette de prix"
+        },
+        "count": {
+          "type": "list",
+          "doc": "[{x, y, n, at}] pastilles numérotées"
+        },
+        "title": {
+          "type": "object",
+          "doc": "{text, at} pastille de titre en haut"
+        },
+        "paul": {
+          "type": "object",
+          "doc": "Paul en pied : {x (nombre ou [{at, v, dur}]), y (sol, défaut 860), s (défaut 1,15), at, out, flip, expr [{at, v}], bulle [{at, out, text}], assis, arm (nom ou [{at, v}] : repos | tend | haut | appuie | montre | tient | pense | [épaule, coude]), tient {icon, at, out, s, r}}"
+        },
+        "ruban_at": {
+          "type": "time",
+          "doc": "ruban de LED sous le meuble (meuble_tv) qui s'allume"
+        },
+        "ruban_off_at": {
+          "type": "time",
+          "doc": "time"
+        }
+      },
+      "reperes": "scène FR 16:9 (flat2d_fr_situation.js), coordonnées natives 1920 × 1080, sol à y 860 ; points : salon tele (500, 550) box (640, 690) console (360, 690) canape (1260, 760) ; cuisine expresso (620, 620) plan (960, 700) ; bureau ordinateur (960, 560) imprimante (1330, 590) console (760, 590) ; entree box (480, 580) telephone_fixe (640, 590) prise (560, 760) ; meuble_tv tele (960, 450) barre_son (960, 640) enceinte_g (200, 760) enceinte_d (1720, 760) console (490, 770) decodeur (1420, 770) multiprise (1180, 930)"
     }
   },
   "indicators": {

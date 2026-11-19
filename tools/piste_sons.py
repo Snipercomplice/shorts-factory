@@ -45,6 +45,7 @@ AMB = {
     "frigo": [("frigo", -30)],
     "hiver": [("vent_hiver", -31)],
     "casserole": [("ebullition", -33)],
+    "situation": [("fond_piece", -36)],   # pièces pleines du papier enrichi (19/11)
 }
 # paramètre daté → [(son, db, décalage s, durée max s)]
 ONE = {
@@ -67,6 +68,8 @@ ONE = {
     "box_off_at": [("clic", -22, 0.0, 1.0)],
     "placard_open_at": [("placard", -22, 0.0, 2.0)],
     "reveal_at": [("souffle_transition", -22, 0.0, 2.0)],
+    "dark_at": [("clic", -22, 0.0, 1.0)],
+    "tv_off_at": [("clic", -24, 0.0, 1.0)],
 }
 # (scène, paramètre) → même forme que ONE, prioritaire : un même nom de clé n'a pas le même son partout
 ONE_SCENE = {

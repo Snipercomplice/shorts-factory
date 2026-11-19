@@ -468,6 +468,20 @@ batiment, balance, radiateur_elec, lune_soleil, verre, drap, commentaire.
   (diagonale × 2 = surface × 4), `mitigeur` (manette, tuyau jusqu'au ballon), `courbe` (pic du four contre ligne de la box).
 Paramètres complets : `schema.json` (`reperes` donne les coordonnées utiles de chaque scène).
 
+### §4 sexies · Papier enrichi : `situation` (`studio/runtime/elements/flat2d_fr_situation.js`, 19/11)
+
+Choix de h du 19/11 (docs/chaine_fr/percer_longue_fr_2026-11-19.md §5.2) : des pièces pleines au lieu du papier nu, et
+Paul **en pied** qui fait l'action de la phrase. Compte comme « visage » pour B5 dès qu'il porte `paul`.
+
+| scène | ce qu'elle montre | paramètres |
+|---|---|---|
+| `situation` | une pièce (`decor` : salon, meuble_tv, cuisine, bureau, entree) au moment de la journée (`light` : jour, soir, nuit) ; appareils posés avec voyants qui restent visibles dans le noir ; étiquettes de prix ; pastilles numérotées | `decor`, `light`, `dark_at`, `light_at`, `tv_on` / `tv_on_at` / `tv_off_at`, `ruban_at` (meuble_tv), `props [{icon, anchor, dx, dy, s, at, out, led, led_dx, led_dy, led_off_at, glow, glow_at, pulse_at}]`, `tags [{text, x, y, at, out, color}]`, `count`, `title`, `paul` |
+
+`paul` en pied : `{x (nombre ou [{at, v, dur}] : il marche), s (1,15), flip, expr [{at, v}], bulle, assis, arm (repos,
+tend, haut, appuie, montre, tient, pense ou [épaule, coude], en paliers [{at, v}]), tient {icon, at, out, s}}`. Sol à
+y 860 ; points d'ancrage par pièce dans `schema.json` (`reperes`). Varier les pièces : B5 refuse un couple
+scène + décor sur plus de 10 % du temps de la vidéo.
+
 ### Indicateurs (au-dessus de tous les plans)
 - `watch` : `at`, `out`, `hide [[at, out]…]`, `keys [{at, x, y, s}]`, `runs [{at, from, to, dur, label, q, ok, color, ease}]`.
 - `brake` : `at`, `out`, `hide`, `keys`, `press` keys, `lift_at [t…]`, `lift_dur`, `buzz_at`, `label [{at, text}]`.

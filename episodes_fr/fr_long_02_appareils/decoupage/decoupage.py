@@ -191,68 +191,158 @@ k = "c1p3s6"
 P(k, "appart", cam(k, (560, 720, 1.4), (560, 740, 2.4), d=END(k) - T(k, 0)), night=1, lights=False, leds=True, focus=[{"id": "tele", "at": T(k, 1)}])
 
 # ================================================================ c2 : la veille et la box
-k = "c2p1s1"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("tele", "en veille", 0, {"pulse_at": T(k, 0, 0.5)}), ("facture", None, 1, {"pulse_at": T(k, 1, 0.4)})),
-  paul=PA(at=T(k, 0), expr=[(T(k, 0), "inquiet")], x=1640, s=1.0, flip=True))
+# v2 « papier enrichi » (h, 19/11 ; docs/chaine_fr/percer_longue_fr_2026-11-19.md §5.2) : pièces pleines (scène
+# `situation`) et Paul en pied qui fait l'action ; pictos ≤ 25 %, plan ≤ 4 s
+def SIT(key, decor, light, c=None, at=None, **kw):
+    return P(key, "situation", c, at=at, decor=decor, light=light, **kw)
+
+
+def PP(x, at=None, expr=None, arm=None, tient=None, bulle=None, s=1.15, flip=False, assis=None, out=None):
+    """Paul en pied : x nombre ou [(heure, x)…] ; expr/arm = [(heure, valeur)…] ; tient = (icône, heure[, fin, échelle])."""
+    d = {"x": x if not isinstance(x, list) else [{"at": a, "v": v, "dur": du} for a, v, du in x], "s": s}
+    for kk, vv in (("at", at), ("out", out), ("assis", assis)):
+        if vv is not None:
+            d[kk] = vv
+    if flip:
+        d["flip"] = True
+    if expr:
+        d["expr"] = [{"at": a, "v": v} for a, v in expr]
+    if arm:
+        d["arm"] = [{"at": a, "v": v} for a, v in arm]
+    if tient:
+        d["tient"] = {"icon": tient[0], "at": tient[1], **({"out": tient[2]} if len(tient) > 2 and tient[2] is not None else {}), **({"s": tient[3]} if len(tient) > 3 else {})}
+    if bulle:
+        d["bulle"] = [{"at": a, "text": tx, **({"out": o} if o is not None else {})} for a, tx, o in bulle]
+    return d
+
+
+k = "c2p1s1"   # la télé qu'on éteint à la télécommande : le voyant rouge reste
+SIT(k, "salon", "nuit", cam(k, (960, 560, 1.0), (900, 560, 1.08)), tv_on=True, tv_off_at=T(k, 0, 0.9),
+    props=[{"icon": "tele", "anchor": "tele", "s": 0.001, "led": True, "led_dx": 0, "led_dy": 0, "at": 0, "dx": 175, "dy": 105}],
+    paul=PP(1250, expr=[(0, "neutre"), (T(k, 1), "inquiet")], arm=[(0, "tend")], tient=("telecommande", 0, None, 0.35), flip=True))
 k = "c2p1s2"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("exclamation", "ça ruine", 0), ("tele", None, 2), ("euro", "rien du tout", 3, {"bar_at": T(k, 3, 0.5)})))
+P(k, "reaction", cam(k, Z, PUSH()), mot="ça ruine !", mot_at=T(k, 0, 0.3), paul=PA(at=T(k, 0), expr=[(T(k, 0), "surpris")], s=1.6))
+SIT(k, "salon", "nuit", cam(k, (680, 590, 2.2), (680, 590, 2.4)), at=T(k, 1, -0.2), tv_on=False,
+    props=[{"icon": "tele", "anchor": "tele", "s": 0.001, "led": True, "at": 0, "dx": 175, "dy": 105}],
+    tags=[{"text": "rien ?", "x": 600, "y": 520, "at": T(k, 3)}])
 k = "c2p1s3"
-P(k, "balance", cam(k, Z, PUSH(960, 560, 1.04)), left=[{"icon": "exclamation", "at": T(k, 0)}], right=[{"icon": "euro", "at": T(k, 0, 0.3)}],
-  tilt=[{"at": 0, "v": -0.8}, {"at": T(k, 1), "v": 0.8, "dur": 0.7}, {"at": T(k, 2), "v": 0, "dur": 1.0}],
-  paul=PA(at=T(k, 2), expr=[(T(k, 2), "malin")], x=1700, s=0.9, flip=True))
-k = "c2p2s1"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("expresso", "jamais débranchée", 0, {"s": 1.8})))
+P(k, "reaction", cam(k, Z, PUSH(900, 540, 1.06)), mot="à moitié", mot_at=T(k, 2), mot_color="ink",
+  paul=PA(at=T(k, 0), expr=[(T(k, 0), "malin")], pose=[(T(k, 1), "tete")], x=620, s=1.6))
+k = "c2p2s1"   # la machine à expresso jamais débranchée
+SIT(k, "cuisine", "jour", cam(k, (900, 560, 1.0), (760, 600, 1.12)),
+    props=[{"icon": "expresso", "anchor": "expresso", "s": 0.75, "led": "#4E8F5A", "led_dx": 40, "led_dy": -70, "at": 0, "dy": -10}],
+    paul=PP([(0, 1300, 0.01), (T(k, 0, 0.1), 980, 1.6)], expr=[(0, "neutre"), (T(k, 1), "malin")], arm=[(0, "repos"), (T(k, 1, -0.2), "montre")], flip=True))
 k = "c2p2s2"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("expresso", None, 0), ("horloge", "jour et nuit", 2, {"spin": 0.6}), ("lune_soleil", None, 2, {"at": T(k, 2, 0.6)})))
+SIT(k, "cuisine", "jour", cam(k, (640, 580, 1.5), (620, 600, 1.7)), dark_at=T(k, 2, -0.1),
+    props=[{"icon": "expresso", "anchor": "expresso", "s": 0.75, "led": "#4E8F5A", "led_dx": 40, "led_dy": -70, "at": 0, "dy": -10}],
+    tags=[{"text": "jour et nuit", "x": 640, "y": 330, "at": T(k, 2)}])
 k = "c2p2s3"
 P(k, "chiffre", cam(k, Z, PUSH()), value="quelques €", label="par an, pour une veille seule", bar=0.05, fill_at=T(k, 1))
 k = "c2p2s4"
-P(k, "appart", cam(k, (960, 655, 1.4), (960, 655, 1.3)), night=1, lights=False, leds=True,
-  paul=PA(at=T(k, 0), expr=[(T(k, 0), "content"), (T(k, 2), "inquiet")], x=150, s=1.0))
-k = "c2p2s5"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("decodeur", "décodeur", 0), ("console", "console", 1), ("imprimante", "imprimante", 2), ("barre_son", "barre de son", 3), ("enceinte", "enceintes", 4)))
+P(k, "reaction", cam(k, Z, PUSH()), mot="pas ruiné", mot_at=T(k, 1), mot_color="ink", paul=PA(at=T(k, 0), expr=[(T(k, 0), "content")], s=1.6))
+P(k, "appart", cam(k, (960, 655, 1.35), (960, 655, 1.25), key2=k), at=T(k, 2, -0.2), night=1, lights=False, leds=True)
+k = "c2p2s5"   # le décodeur, la console, l'imprimante, la barre de son, les enceintes
+SIT(k, "meuble_tv", "soir", cam(k, (960, 560, 1.0), (960, 560, 1.04)),
+    props=[{"icon": "decodeur", "anchor": "decodeur", "s": 0.9, "at": T(k, 0), "led": True, "led_dx": 70, "led_dy": 0},
+           {"icon": "console", "anchor": "console", "s": 0.001, "at": T(k, 1)}],
+    count=[{"x": 1420, "y": 650, "n": 1, "at": T(k, 0, 0.2)}, {"x": 490, "y": 650, "n": 2, "at": T(k, 1, 0.1)}],
+    paul=PP(960, expr=[(0, "neutre")], arm=[(0, "repos"), (T(k, 0), "tend")]))
+SIT(k, "bureau", "soir", cam(k, (1250, 600, 1.3), (1300, 600, 1.35)), at=T(k, 2, -0.2),
+    props=[{"icon": "imprimante", "anchor": "imprimante", "s": 0.8, "at": 0, "led": "#4E8F5A", "led_dx": 66, "led_dy": -10}],
+    count=[{"x": 1330, "y": 440, "n": 3, "at": T(k, 2, 0.1)}])
+SIT(k, "meuble_tv", "soir", cam(k, (960, 640, 1.15), (960, 640, 1.2)), at=T(k, 3, -0.2),
+    props=[{"icon": "barre_son", "anchor": "barre_son", "s": 1.6, "at": 0, "led": "#FFFFFF", "led_dx": 86, "led_dy": 0},
+           {"icon": "enceinte", "anchor": "enceinte_g", "s": 0.9, "at": T(k, 4)}, {"icon": "enceinte", "anchor": "enceinte_d", "s": 0.9, "at": T(k, 4, 0.15)}],
+    count=[{"x": 960, "y": 560, "n": 4, "at": T(k, 3, 0.1)}, {"x": 330, "y": 600, "n": 5, "at": T(k, 4, 0.2)}])
 k = "c2p3s1"
-P(k, "chiffre", cam(k, Z, PUSH()), value="80 €", label="par an, foyers très équipés", bar=0.32, fill_at=T(k, 2))
-k = "c2p3s2"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("facture", "un plein de courses", 1, {"s": 1.6})), paul=PA(at=T(k, 2), expr=[(T(k, 2), "inquiet")], x=1640, s=1.0, flip=True))
+P(k, "appart", cam(k, (960, 655, 1.3), (960, 655, 1.4)), night=1, lights=False, leds=True)
+P(k, "chiffre", cam(k, Z, PUSH()), at=T(k, 2, -0.2), value="80 €", label="par an, foyers très équipés", bar=0.32, fill_at=T(k, 2, 0.6))
+k = "c2p3s2"   # un plein de courses
+SIT(k, "entree", "jour", cam(k, (1000, 560, 1.0), (1040, 560, 1.06)),
+    paul=PP([(0, 1700, 0.01), (T(k, 0), 1100, 1.4)], expr=[(0, "neutre"), (T(k, 2), "inquiet")], arm=[(0, "tient")], tient=("magasin", 0, None, 0.4), flip=True,
+            bulle=[(T(k, 1), "un plein de courses", None)]),
+    tags=[{"text": "≈ 80 €", "x": 620, "y": 360, "at": T(k, 1, 0.3)}])
 k = "c2p3s3"
 P(k, "veille", cam(k, (870, 520, 1.1), (870, 520, 1.0)), flux_at=T(k, 1), parts_at=[T(k, 2, 0.2), T(k, 2, 0.5), T(k, 2, 0.8)])
 k = "c2p3s4"
 P(k, "veille", cam(k, (700, 480, 1.3), (1050, 480, 1.3), d=END(k) - T(k, 0)), flux_at=0, parts_at=[T(k, 0), T(k, 1), T(k, 2)], remote_at=T(k, 3))
-k = "c2p3s5"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("console", "prête à jouer", 2), ("manette", None, 2, {"at": T(k, 2, 0.5)}), ("lune", "mise à jour la nuit", 3)))
-k = "c2p3s6"
-P(k, "chiffre", cam(k, Z, PUSH()), value="veille", label="de l'énergie d'une console", pie=0.7, fill_at=T(k, 2), size=170)
-k = "c2p3s7"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("ruban_led", "rubans de LED", 1, {"s": 1.8})), paul=PA(at=T(k, 0), pose=[(T(k, 0), "montre")], x=200, s=1.0))
+k = "c2p3s5"   # la console : la partie, puis la mise à jour la nuit
+SIT(k, "salon", "soir", cam(k, (1100, 600, 1.1), (1140, 600, 1.15)), tv_on=True,
+    props=[{"icon": "console", "anchor": "console", "s": 0.45, "at": 0, "led": "#4F8FB0", "led_dx": 16, "led_dy": -70}],
+    paul=PP(1260, assis=True, expr=[(0, "content")], arm=[(0, "tient")], tient=("manette", 0, None, 0.4), s=1.05))
+SIT(k, "salon", "soir", cam(k, (800, 600, 1.05), (760, 600, 1.1)), at=T(k, 2, -0.2), tv_on=True, tv_off_at=T(k, 2, 1.0),
+    props=[{"icon": "console", "anchor": "console", "s": 0.45, "at": 0, "led": "#4F8FB0", "led_dx": 16, "led_dy": -70}],
+    paul=PP([(0, 1200, 0.01), (T(k, 2, 0.6), 1500, 1.4)], expr=[(0, "neutre"), (T(k, 2, 0.6), "content")], arm=[(0, "repos")]),
+    tags=[{"text": "prête à reprendre", "x": 360, "y": 560, "at": T(k, 2, 0.4)}])
+SIT(k, "salon", "nuit", cam(k, (420, 640, 1.6), (380, 660, 1.75)), at=T(k, 3, -0.2),
+    props=[{"icon": "console", "anchor": "console", "s": 0.45, "at": 0, "led": "#4F8FB0", "led_dx": 16, "led_dy": -70, "glow": "#4F8FB0", "pulse_at": T(k, 3, 0.3)}],
+    tags=[{"text": "mise à jour", "x": 380, "y": 520, "at": T(k, 3, 0.5)}])
+k = "c2p3s6"   # la plus grande partie de l'énergie d'une console part en veille
+SIT(k, "meuble_tv", "nuit", cam(k, (560, 700, 1.4), (520, 720, 1.55)),
+    props=[{"icon": "console", "anchor": "console", "s": 0.9, "at": 0, "led": "#4F8FB0", "led_dx": 16, "led_dy": -70, "glow": "#4F8FB0"}])
+P(k, "chiffre", cam(k, Z, PUSH()), at=T(k, 2, -0.2), value="veille", label="de l'énergie d'une console", pie=0.7, fill_at=T(k, 2, 0.4), size=170)
+P(k, "reaction", cam(k, Z, PUSH()), at=T(k, 4, -0.2), mot="pas en jouant", mot_at=T(k, 4, 0.2), paul=PA(at=T(k, 4, -0.2), expr=[(T(k, 4), "surpris")], s=1.6))
+k = "c2p3s7"   # les rubans de LED sous les meubles
+SIT(k, "meuble_tv", "soir", cam(k, (960, 600, 1.0), (960, 640, 1.08)), ruban_at=T(k, 1, 0.1),
+    paul=PP(1720, expr=[(0, "neutre"), (T(k, 1), "malin")], arm=[(0, "repos"), (T(k, 1), "appuie")], flip=True),
+    tags=[{"text": "rubans de LED", "x": 960, "y": 560, "at": T(k, 1, 0.4)}])
 k = "c2p3s8"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("ruban_led", None, 0), ("lampe", "rien d'utile", 1, {"bar_at": T(k, 1, 0.5)}), ("horloge", "consomme quand même", 2, {"spin": 0.5})))
-k = "c2p3s9"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("multiprise", "multiprise à interrupteur", 2, {"s": 2.0})), paul=PA(at=T(k, 0), expr=[(T(k, 2), "content")], x=200, s=1.0))
-k = "c2p3s10"
-P(k, "appart", cam(k, (560, 740, 2.0), (560, 740, 1.8)), night=1, lights=False, leds=True, off_at=T(k, 3, 0.4),
-  focus=[{"id": "tele", "at": T(k, 0), "out": T(k, 1)}, {"id": "console", "at": T(k, 1), "out": T(k, 2)}])
-k = "c2p4s1"
-P(k, "appart", cam(k, (560, 740, 1.8), (610, 750, 3.0), d=END(k) - T(k, 0)), night=1, lights=False, leds=True, off_at=0, focus=[{"id": "box", "at": T(k, 3)}])
+SIT(k, "meuble_tv", "jour", cam(k, (960, 760, 1.5), (960, 780, 1.6)), ruban_at=0,
+    tags=[{"text": "rien d'utile", "x": 960, "y": 650, "at": T(k, 1)}])
+k = "c2p3s9"   # la multiprise à interrupteur
+P(k, "reaction", cam(k, Z, PUSH()), mot="tout simple", mot_at=T(k, 1), mot_color="ink", paul=PA(at=T(k, 0), expr=[(T(k, 0), "malin")], pose=[(T(k, 1), "montre")], s=1.6))
+SIT(k, "meuble_tv", "soir", cam(k, (1180, 860, 1.8), (1180, 870, 1.9)), at=T(k, 2, -0.2),
+    props=[{"icon": "multiprise", "anchor": "multiprise", "s": 1.0, "at": 0, "led": True, "led_dx": 81, "led_dy": 0, "pulse_at": T(k, 2, 0.2)}])
+k = "c2p3s10"  # on branche tout, un clic coupe tout
+SIT(k, "meuble_tv", "soir", cam(k, (1000, 620, 1.0), (1040, 640, 1.05)), tv_on=True, tv_off_at=T(k, 3, 0.4), dark_at=T(k, 3, 0.4),
+    props=[{"icon": "multiprise", "anchor": "multiprise", "s": 0.8, "at": 0, "led": True, "led_dx": 81, "led_dy": 0, "led_off_at": T(k, 3, 0.4)},
+           {"icon": "console", "anchor": "console", "s": 0.001, "at": 0, "led": "#4F8FB0", "led_off_at": T(k, 3, 0.4)},
+           {"icon": "decodeur", "anchor": "decodeur", "s": 0.9, "at": 0, "led": True, "led_dx": 70, "led_off_at": T(k, 3, 0.4)}],
+    paul=PP([(0, 1600, 0.01), (T(k, 0), 1330, 1.0)], expr=[(0, "neutre"), (T(k, 3, 0.5), "content")], arm=[(0, "repos"), (T(k, 3), "appuie")], flip=True))
+k = "c2p4s1"   # la box internet, dans l'entrée, que personne n'éteint
+SIT(k, "entree", "nuit", cam(k, (900, 560, 1.0), (560, 600, 1.35), d=END(k) - T(k, 0)),
+    props=[{"icon": "box", "anchor": "box", "s": 0.7, "at": 0, "led": "#4E8F5A", "led_dx": -14, "led_dy": 6}],
+    paul=PP([(0, 1500, 0.01), (T(k, 0, 0.2), 1100, 2.2)], expr=[(0, "neutre")], arm=[(0, "repos")], flip=True, out=T(k, 2)))
 k = "c2p4s2"
-P(k, "reaction", cam(k, Z, PUSH()), mot="presque rien ?", mot_at=T(k, 1), paul=PA(at=T(k, 0), expr=[(T(k, 1), "malin")], bulle=[(T(k, 0, 0.2), "si petit…", T(k, 1))], s=1.6))
-k = "c2p4s3"
-P(k, "balance", cam(k, Z, PUSH(960, 560, 1.04)), left=[{"icon": "box", "at": T(k, 0)}], right=[{"icon": "pieces", "at": T(k, 2)}],
-  tilt=[{"at": 0, "v": -0.6}, {"at": T(k, 2), "v": 0.1, "dur": 1}], right_label={"text": "≈ 18 € / an", "at": T(k, 2, 0.5)})
+SIT(k, "entree", "jour", cam(k, (620, 560, 1.15), (640, 560, 1.2)),
+    paul=PP(760, expr=[(0, "neutre"), (T(k, 1), "malin")], arm=[(0, "tient")], tient=("box", 0, None, 0.4), flip=True, bulle=[(T(k, 1, 0.3), "presque rien ?", None)]))
+k = "c2p4s3"   # mesurée : 18 € par an
+SIT(k, "entree", "jour", cam(k, (560, 600, 1.2), (560, 600, 1.25)),
+    props=[{"icon": "box", "anchor": "box", "s": 0.7, "at": 0, "led": "#4E8F5A", "led_dx": -14, "led_dy": 6},
+           {"icon": "wattmetre", "anchor": "prise", "s": 0.6, "at": T(k, 1)}],
+    tags=[{"text": "≈ 18 € / an", "x": 520, "y": 380, "at": T(k, 2, 0.6)}],
+    paul=PP(860, expr=[(0, "neutre"), (T(k, 2, 0.6), "surpris")], arm=[(0, "repos"), (T(k, 1), "appuie")], flip=True))
 k = "c2p4s4"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("box", "la box", 2), ("ampoule", "une petite ampoule", 3)), title="Une puissance minuscule", title_at=T(k, 1))
+SIT(k, "entree", "soir", cam(k, (500, 580, 1.6), (480, 580, 1.7)),
+    props=[{"icon": "box", "anchor": "box", "s": 0.8, "at": 0, "led": "#4E8F5A", "led_dx": -14, "led_dy": 6, "glow": True}],
+    tags=[{"text": "minuscule", "x": 480, "y": 420, "at": T(k, 2)}])
+P(k, "pictos", cam(k, Z, PUSH()), at=T(k, 3, -0.2), items=items(k, ("box", "la box", 3), ("ampoule", "une petite ampoule", 3, {"at": T(k, 3, 0.4)})))
 k = "c2p4s5"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("horloge", "toutes les heures", 0, {"spin": 2.0}), ("calendrier", "toute l'année", 1), ("box", "même la nuit", 2)))
+P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("horloge", "toutes les heures", 0, {"spin": 2.0}), ("calendrier", "toute l'année", 1)))
+SIT(k, "entree", "nuit", cam(k, (700, 580, 1.05), (600, 590, 1.15)), at=T(k, 2, -0.2),
+    props=[{"icon": "box", "anchor": "box", "s": 0.7, "at": 0, "led": "#4E8F5A", "led_dx": -14, "led_dy": 6, "glow": "#4E8F5A"}],
+    tags=[{"text": "même la nuit", "x": 520, "y": 400, "at": T(k, 2, 0.3)}])
 k = "c2p4s6"
 P(k, "regle", cam(k, Z, PUSH(960, 560, 1.04)), cards=[{"n": 1, "text": "Ce qui ne s'arrête jamais", "icon": "horloge", "at": T(k, 0)}],
   paul=PA(at=T(k, 2), expr=[(T(k, 2), "surpris")], x=1720, s=0.9, flip=True))
-k = "c2p4s7"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("box", "éteinte la nuit", 1, {"bar_at": T(k, 1, 0.8)}), ("lune", None, 1, {"at": T(k, 1, 0.4)}), ("prise_prog", "prise programmable", 2)))
-k = "c2p4s8"
-P(k, "pictos", cam(k, Z, PUSH()), items=items(k, ("exclamation", "attention", 0), ("telephone_fixe", "fixe par la box", 1), ("lune", "coupé la nuit", 2)))
-k = "c2p4s9"
-P(k, "appart", cam(k, (560, 700, 1.5), (1000, 690, 2.0), d=END(k) - T(k, 0)), night=0, focus=[{"id": "four", "at": T(k, 2)}],
-  paul=PA(at=T(k, 0), pose=[(T(k, 1), "montre")], x=150, s=1.0))
+k = "c2p4s7"   # l'éteindre la nuit, ou une prise programmable
+SIT(k, "entree", "nuit", cam(k, (640, 580, 1.1), (620, 590, 1.15)),
+    props=[{"icon": "box", "anchor": "box", "s": 0.7, "at": 0, "led": "#4E8F5A", "led_dx": -14, "led_dy": 6, "led_off_at": T(k, 1, 0.6)}],
+    paul=PP(780, expr=[(0, "neutre"), (T(k, 1, 0.7), "content")], arm=[(0, "repos"), (T(k, 1), "appuie")], flip=True))
+SIT(k, "entree", "soir", cam(k, (580, 720, 1.5), (580, 730, 1.6)), at=T(k, 2, -0.2),
+    props=[{"icon": "prise_prog", "anchor": "prise", "s": 0.7, "at": T(k, 2), "pulse_at": T(k, 3)}],
+    tags=[{"text": "prise programmable", "x": 580, "y": 560, "at": T(k, 2, 0.4)}])
+k = "c2p4s8"   # le téléphone fixe coupé aussi
+SIT(k, "entree", "jour", cam(k, (700, 560, 1.15), (720, 560, 1.2)),
+    props=[{"icon": "box", "anchor": "box", "s": 0.7, "at": 0}, {"icon": "telephone_fixe", "anchor": "telephone_fixe", "s": 0.55, "at": 0, "pulse_at": T(k, 1)}],
+    paul=PP(1000, expr=[(0, "inquiet")], arm=[(0, "repos"), (T(k, 1), "montre")], flip=True, bulle=[(T(k, 0, 0.2), "attention", T(k, 1, 0.6))]))
+SIT(k, "entree", "nuit", cam(k, (620, 560, 1.7), (620, 560, 1.8)), at=T(k, 2, -0.2),
+    props=[{"icon": "box", "anchor": "box", "s": 0.7, "at": 0}, {"icon": "telephone_fixe", "anchor": "telephone_fixe", "s": 0.55, "at": 0}],
+    tags=[{"text": "coupé aussi", "x": 620, "y": 420, "at": T(k, 2, 0.3)}])
+k = "c2p4s9"   # direction la cuisine
+SIT(k, "cuisine", "jour", cam(k, (700, 560, 1.0), (1000, 580, 1.1), d=END(k) - T(k, 0)),
+    props=[{"icon": "four", "anchor": "four", "s": 0.55, "at": T(k, 2), "glow": True, "glow_at": T(k, 2)}],
+    paul=PP([(0, 250, 0.01), (T(k, 1), 800, 2.2)], expr=[(0, "neutre"), (T(k, 3), "malin")], arm=[(0, "repos"), (T(k, 2, 0.4), "montre")]))
 
 # ================================================================ c3 : le four et les plaques
 k = "c3p1s1"
