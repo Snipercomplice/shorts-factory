@@ -15,7 +15,8 @@ Ce qu'il vérifie (carte des checkpoints) :
       bord ni dans le bas 15 % (sous-titres YouTube) ;
   B4 image vivante et voix (recherche du 19/11, docs/chaine_fr/percer_longue_fr_2026-11-19.md §3) : vignettes 160 × 90
       toutes les 5 s, mesurées comme les 16 vidéos de référence (tools/reference_longue.py) : couleurs distinctes
-      médianes ≥ 500, ATTENTION sous 700 (références : 506 à 2 140, médiane 925 ; notre ép. 1 : 300) ; fond uni
+      médianes : ATTENTION sous 700, ALERTE seulement si `couleurs_min` est renseigné dans seuils.json (null depuis
+      le choix de h du 19/11 de garder le style papier enrichi, qui plafonne plus bas ; références 506-2 140) (références : 506 à 2 140, médiane 925 ; notre ép. 1 : 300) ; fond uni
       (couleur la plus fréquente) ≤ 45 % de l'image, ATTENTION (13 références sur 16, médiane 7 % ; ép. 1 : 67-76 %) ;
       débit ENTENDU (mots du SRT ÷ durée parlée, blancs compris) ≥ 3,0 mots/s (choix de h du 17/11 ; ép. 2 v1 : 2,85 ;
       références : médiane 3,27), ATTENTION sous 3,2 ; fin : 10 à 20 s d'image après le dernier mot (écran de fin
@@ -141,17 +142,17 @@ def controle_vivant(video, srt, R):
     from PIL import Image
     import reference_longue as RL
     se = json.load(open(os.path.join(ROOT, "episodes_fr", "seuils.json"), encoding="utf-8"))
-    cmin, cvise, fmax = se.get("couleurs_min", 500), se.get("couleurs_vise", 700), se.get("fond_dominant_max", 0.45)
+    cmin, cvise, fmax = se.get("couleurs_min"), se.get("couleurs_vise", 700), se.get("fond_dominant_max", 0.45)
     dmin, dvise = se.get("debit_entendu_min", 3.0), se.get("debit_entendu_vise", 3.2)
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", "fps=1/5,scale=160:90", os.path.join(tmp, "f%05d.png")], check=True)
         m = RL.mesures_images([Image.open(f).copy() for f in sorted(glob.glob(os.path.join(tmp, "*.png")))])
     if m:
         c, f = m["couleurs_med"], m["fond_dominant_med"]
-        if c < cmin:
+        if cmin is not None and c < cmin:
             R.alert("image vivante", f"{c} couleurs distinctes en médiane (≥ {cmin} ; les 16 références : 506 à 2 140, médiane 925) : écran de pictogrammes")
         elif c < cvise:
-            R.warn("image vivante", f"{c} couleurs distinctes en médiane (visé ≥ {cvise})")
+            R.warn("image vivante", f"{c} couleurs distinctes en médiane (visé ≥ {cvise} ; références : médiane 925)")
         if f > fmax:
             R.warn("image vivante", f"fond uni sur {100 * f:.0f} % de l'image en médiane (≤ {100 * fmax:.0f} % : 13 références sur 16, médiane 7 %)")
         if c >= cvise and f <= fmax:

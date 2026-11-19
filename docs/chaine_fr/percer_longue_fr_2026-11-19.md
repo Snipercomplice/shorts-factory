@@ -165,7 +165,7 @@ Chaque règle : ce qu'on fait, la preuve, la confiance, le contrôle (§4). « h
 | 2.15 | `check_long.py` (texte) | ≥ 3 moments où le spectateur agit ; ≤ 5 min sans | ALERTE / ATTENTION |
 | 2.16 | `check_long.py` | `"structure": "liste"` : 1er élément (`ouverture.premier_element`) avant 35 s ; repère de rang en tête de module | ALERTE / ATTENTION |
 | B5 | `lint_long.py` (découpage) | visage ≥ 30 % du temps (visé 40) ; pictos ≤ 35 % (visé 25) ; plan moyen ≤ 4 s ; couple scène + décor ≤ 10 % | ALERTE / ATTENTION |
-| B4 | `qa_video_long.py` (vidéo finie) | couleurs ≥ 500 (visé 700) ; fond uni ≤ 45 % ; débit entendu ≥ 3,0 (visé 3,2) ; 10-20 s après le dernier mot | ALERTE / ATTENTION |
+| B4 | `qa_video_long.py` (vidéo finie) | couleurs visé ≥ 700 (ALERTE sous `couleurs_min`, null depuis le choix du papier) ; fond uni ≤ 45 % ; débit entendu ≥ 3,0 (visé 3,2) ; 10-20 s après le dernier mot | ALERTE / ATTENTION |
 | titre | `miniature_fil.py` | pas de « Pourquoi / Comment » en tête ; majuscule aux mots importants | ATTENTION |
 | — | `tools/reference_longue.py` | mesurer toute nouvelle référence ou notre vidéo avec le même calcul | outil |
 
@@ -193,7 +193,17 @@ la plupart des prises, la règle des deux lois (« ce qui chauffe, ce qui ne s'a
    c5 « devine ce qui coûte le plus dans un lavage : le moteur ou la chaleur ? ».
 3. Repère de rang en tête de chaque module (« numéro sept », « on a passé la moitié »).
 
-### 5.2 Image (décision de h : changement de style)
+### 5.2 Image
+
+**Choix de h (19/11) : papier actuel enrichi.** On garde Paul et le style papier ; les scènes 3D restent en réserve
+(essais conservés). Ce que « enrichi » doit tenir, contrôlé par B5 (bloquant) : Paul ou une personne en situation
+≥ 40 % du temps (ép. 2 v1 : 24 % des plans), pictogrammes ≤ 25 % (v1 : 35 %), plan moyen ≤ 4 s, aucun décor sur plus de
+10 % du temps. Pour la richesse : décors pleins au lieu du fond papier nu (pièce, meubles, lumière du moment de la
+journée), ombres et dégradés, Paul qui fait l'action de la phrase (il éteint, il compte, il pose le couvercle) plutôt
+qu'un buste à côté d'une icône. Le seuil de couleurs de B4 passe en ATTENTION seule (`couleurs_min` null) : le style
+papier ne l'atteindra peut-être pas, et c'est un choix assumé ; on mesure quand même où l'ép. 2 arrive (ép. 1 : 300).
+
+Options présentées à h :
 - **Recommandé** : scènes illustrées dans le style des miniatures (3D stylisé, jamais photoréaliste), avec **Paul en 3D**
   (même mèche brune, même pull moutarde) qui vit chaque situation, animées par l'élément `photo` existant
   (`studio/runtime/elements/photo.js` : zoom, glissement, à-coup) et des incrustations du moteur (prix, étiquettes,
