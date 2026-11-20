@@ -48,7 +48,7 @@ C'est la réponse à « tous les ingrédients, et une bouillie » : nos règles 
 | « Jauge, étiquette, question écrite, titre » | Chacune ajoute une couche | Bonnes fonctions, mauvaise exécution |
 | Relectures écartées par Claude à 14:15 (carrousel @iknowig) | Piste 6 ci-dessus | Écartées trop vite |
 
-## 5. Contrôle d'assemblage proposé (4 points, à juger sur l'export)
+## 5. Contrôle d'assemblage (4 points, à juger sur l'export) : adopté par h le 20/11 13:31Z pour les 8 prochains Reels
 
 En fonctions : chaque point dit ce que le film fait au spectateur, la tournure se choisit pour chaque Reel.
 

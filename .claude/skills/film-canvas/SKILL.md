@@ -233,9 +233,10 @@ vérifié** (pourquoi). Pas de note sur 10.
 10. **Six questions sur le film lui-même (h 17/11 13:09)**. Une règle écrite dans la recette ne compte pas : on note ce
    qu'on **voit dans l'export**, avec la seconde, et on compare au même point dans la pince ou le garage (niveau « bien
    fait », pas seulement « présent »). Une réponse « non » se corrige avant l'envoi à h ou s'écrit avec sa raison.
-   1. **Sans le son, à 2 s** : sait-on de quoi on parle, sans que l'image donne la réponse ? Entre 0 et 3 s, tout texte
-      visible dit-il les mots prononcés à cet instant, et rien d'autre (pas de titre fixe au-dessus de sous-titres
-      différents) ? (20/11, remakes @robin_linkerpro et critique Brock Johnson, `recherche/reel_DeUiqn1gO29/`.)
+   1. **À 0,3 s, à sa place, la main dans le geste** (assemblage, h 20/11 13:31Z ; remplace « sans le son à 2 s » et
+      « l'état d'après à 0,3 s ») : vu d'où serait le spectateur, une main (un pied, un outil) agit-elle sur l'objet, le
+      problème déjà en cours, la décision encore ouverte ? Sans le son, sait-on de quoi on parle sans que l'image donne
+      la réponse ? Chez nous : 5 Reels sur 9 au-dessus de 10 k avec, 2 sur 29 sans (`recherche/2026-11-20_assemblage_gateau.md`).
    2. **Destinataire, sans consigne** (h 17/11 16:30) : à 3 s, le spectateur pense-t-il tout seul à une personne
       précise qui fait exactement ça (celle que nomme le pitch) ? Aucune phrase, aucun carton, aucune légende ne dit
       d'envoyer ; s'il en reste une, elle sort.
@@ -245,11 +246,14 @@ vérifié** (pourquoi). Pas de note sur 10.
       5 s, et la nouvelle question doit se voir à l'image, pas seulement s'entendre (`recherche/compte_robertmckeaveney/`).
    4. **Couleur** : l'orange n'est-il que sur l'élément critique (mot clé, pièce en cause) ?
    5. **Changement d'état** (T5, h 17/11 19:15, remplace « Mouvement ») : son coupé, chaque fenêtre de 5 s se décrit-elle par un verbe d'état sur l'objet ou la jauge (« tombe », « monte », « serre », « s'arrête ») ? Le résultat tombe-t-il à 82-88 % et la vidéo finit-elle 1,5 s au plus après ? Noter les fenêtres sans verbe.
-   6. **Ce qui arrête le pouce entre 0 et 1,5 s** : nommer le mécanisme et la seconde où il agit. Rupture (image ou son
-      inattendu), trou de curiosité (question ou affirmation qu'on veut voir résolue) ou enjeu (danger, perte possible,
-      sans prêter de faute au spectateur). Au moins un des trois. Sources : réflexe d'orientation vers la nouveauté
-      (Sokolov 1963), théorie du trou d'information (Loewenstein 1994), aversion à la perte (Kahneman et Tversky 1979).
-      Leur effet sur l'abandon à 3 s des Reels n'est pas mesuré chez nous : on le juge sur l'abandon à 3 s à H+3.
+   6. **Une scène, pas des couches** (assemblage, h 20/11 13:31Z ; remplace « ce qui arrête le pouce ») : compter sur
+      l'export. a) **Lieux** : le film reste à l'endroit du geste, la coupe du mécanisme s'ouvre dans l'objet ; 2 décors
+      au plus. b) **Éléments de texte ou d'interface présents en même temps** : 2 au plus, sous-titre compris (il dit les mots
+      prononcés à cet instant) ; la
+      menace et la source vivent dans la scène (étincelle, fumée, buée, voyant de la voiture, page du manuel), et une
+      jauge incrustée compte parmi les 2. c) **Le moment** : aucun plan qui sort de la situation avant 5 s. Noter les
+      trois chiffres ; un dépassement se corrige avant l'envoi à h. Jugé sur le balayage à H+1 (≤ 24 %) et, pour la
+      série, sur 8 Reels.
 
 11. **Voir et entendre en spectateur (h 18/11 01:20)** : `python3 tools/spectateur.py export.mp4 --voix essais/<film>/voix/voix.mp3
    --script episodes/<id>/script.json --sortie essais/<film>/spectateur` (≈ 1 min, local, sans Gemini). Lire

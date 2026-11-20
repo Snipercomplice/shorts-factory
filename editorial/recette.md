@@ -52,17 +52,7 @@ reste sombre. Pourquoi : `../recherche/2026-11-17_debuts_reels_adultes.md`.
 - Dire au spectateur d'envoyer, de partager, de taguer ou de commenter, dans la vidéo comme dans la légende (h 17/11 16:30).
 - Dépasser 72 mots ou 27 s ; ajouter un carton GUIDE dans la vidéo (la légende peut porter « comment GUIDE »).
 
-**Comment on saura (test d'ouverture, décision de h 17/11 13:11, remplace le verdict « 2 sur 5 > 10 k »).** Forme
-figée (R1-R5, son, look ; T1-T7 entrent au Reel 4 sur choix de h : la paire 2, galette ancienne forme + Reel 4 nouvelle, mélange les formes et sort de la comparaison ; un Reel refait, comme le capot, prend la nouvelle forme et sa paire se lit à part) ; **une seule variable : l'ouverture 0-4 s**, dans R2. Bras **É** = énigme (« There's
-a second brake. You touch it every day. ») ; bras **N** = enjeu sans faute prêtée (« Your brake pedal just hit the floor.
-You have 3 seconds. »). Dix Reels, cinq par bras, attribués par paires (dans chaque paire de Reels successifs, un É et un
-N, l'ordre tiré au sort avant l'écriture ; le bras est noté dans le pitch). Le frein de parking électrique, écrit avant
-la décision, sert de référence hors test. Mesures écrites d'avance : **abandon à 3 s à H+3** (critère principal) et
-**% regardé à H+24** ; en plus, partages à H+1, H+3 et H+24 pour savoir si les partages précoces annoncent la
-distribution de H+3 à H+72. Décision : un écart de moyenne d'**au moins 8 points** d'abandon à 3 s désigne la meilleure
-ouverture (écart-type ≈ 5,5 points entre nos Reels Canvas : 5 contre 5 rend un tel écart peu probable par hasard) ; en
-dessous, égalité, on garde les deux. Le sujet change forcément d'un Reel à l'autre : c'est le bruit du test. Vues : on
-juge à H+24, jamais avant (clé morte 2,3 k à H+3, 15,7 k à H+24) ; un Reel par jour proposé, deux au plus pendant le test.
+**Comment on saura (contrôle d'assemblage, décision de h 20/11 13:31Z, remplace le test d'ouverture du 17/11 et « l'état d'après à 0,3 s » du 20/11 matin).** Les 8 prochains Reels passent, sur l'export, les 4 points d'assemblage (skill `film-canvas`, phase 4, point 10, questions 1 et 6 ; pourquoi : `../recherche/2026-11-20_assemblage_gateau.md`) : à 0,3 s le spectateur est à sa place, la main dans le geste, la décision ouverte ; un seul lieu ; les ingrédients dans la scène, 2 éléments de texte au plus ; 5 s dans le moment. Mesures écrites d'avance : **balayage à H+1 ≤ 24 %** (porte 1 : nos 5 gagnants mesurés y sont, et un Reel sur trois perce ensuite) et lectures par compte touché à H+1 (piste). Verdict sur la série, jamais sur un Reel : **3 sur 8 au-dessus de 10 k à H+24 confirment, 1 ou moins réfute.** Avant de dire « flop », vérifier que l'audition a été normale (≥ 1 000 comptes touchés à H+3).
 
 Gardé tel quel (règles hors écriture) : pitch accepté par h avant tout dessin (§ 5), pronostic de h avant publication,
 sources primaires, droits, feu vert écrit de h, un Reel par jour proposé (trois au plus).

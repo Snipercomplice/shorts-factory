@@ -4,7 +4,7 @@ Sources (fiches dans `recherche/`) : reel_DereZqxtLqM (Robin, remakes ÷ 80), ca
 
 Écrit en fonctions (ce que l'image ou la phrase fait au spectateur). La tournure se choisit pour CE Reel.
 
-1. **0-0,3 s : l'état d'après se voit, sans le son.** Montrer l'objet déjà dans la situation qui coûte : la voiture bloquée, la pièce cassée, ou un chiffre de perte qui monte. Montrer l'issue du problème, mais pas encore le geste qui le règle. C'est ce qui sépare les originaux de Robin (102 k, 359 k) de leurs remakes (1,2 k, 4,5 k). La beauté du dessin, elle, ne sépare pas.
+1. **Remplacé le 20/11 13:31Z (décision de h) par le contrôle d'assemblage** : à 0,3 s, le spectateur est à sa place, la main dans le geste, la décision ouverte (`2026-11-20_assemblage_gateau.md`). « L'état d'après à 0,3 s » venait de 2 Reels d'une autre niche ; chez nous, la main qui agit sépare mieux (5 sur 9 contre 2 sur 29).
 2. **Texte = voix.** Entre 0 et 3 s, le seul texte visible est le mot dit à cet instant. Pas de titre fixe au-dessus de sous-titres différents (défaut de P et de la ceinture v3).
 3. **Questions en chaîne, la solution demandée.** À la fin de chaque phrase, le spectateur a une question en tête, et elle se voit à l'image. Aucun trou de plus de 5 s. Quand le problème se referme, une phrase pose « alors, comment l'éviter ? » avant le geste (défaut commun de P et de la ceinture).
 4. **Un changement de plan par réplique, toutes les 2-3 s environ.** Le débit de voix n'est pas la condition : la prévention jouée parle à 2,2 mots/s et tient parce que l'image change à chaque réplique.
