@@ -1,6 +1,6 @@
 # Contrôle · jauge d'huile lue trop tôt (en_ep86_dipstick) · 20/11/2026
 
-Export contrôlé : `/mnt/project-files/videos/jauge/JaugeHuile_Instagram.mp4` (1080×1920, 30 i/s, 27,8 s).
+Export contrôlé : `/mnt/project-files/videos/jauge/JaugeHuile_Instagram.mp4` (1080×1920, 30 i/s, 28,7 s). **v2** (h 10:52 « Tout le monde sait ce que c'est un dipstick ? », 10:52 « On sait qu'on parle de l'huile direct ? ») : accroche « My oil dipstick said low. » (« oil » dit et écrit à 0,24 s ; v1 : « oil » à 8,5 s), voix narratrice regénérée (Kore, lecture mot pour mot), couverture « OIL LOOKS / LOW? ». Les secondes ci-dessous sont celles de la v1 (décalées d'environ +1 s après 1 s dans la v2).
 Chaîne : `episodes/en_ep86_dipstick/script.json` → voix (2 requêtes Gemini TTS : narratrice Kore, carter Charon) → `voix/montage.py`
 → `reperes.js` → `film.html` (rendu_html.mjs, timeline.json) → `son.py` → `tools/export.sh`. Couverture : `episodes/en_ep86_dipstick/images/couverture.jpg`.
 
@@ -40,7 +40,7 @@ Chaîne : `episodes/en_ep86_dipstick/script.json` → voix (2 requêtes Gemini T
 - Schéma du moteur : retours d'huile et carter = principe exact ; aucun contact vilebrequin/huile montré (non sourcé).
 
 ## Son (`ecoute_mix.py` sur l'export ; `ecoute.json`)
-- −14,4 LUFS, crête vraie −3,2 dBTP, 0 écrêtage : **0 bloquant**. Musique « Vastness » −19,7 dB sous la voix (−17,7 dans les respirations).
+- v2 : −14,4 LUFS, crête vraie −1,2 dBTP, 0 écrêtage, goutte synchro 0 ms, musique −19,9 dB. v1 : −14,4 LUFS, crête vraie −3,2 dBTP, 0 écrêtage : **0 bloquant**. Musique « Vastness » −19,7 dB sous la voix (−17,7 dans les respirations).
 - Sons nets : goutte 0,44 s (synchro −10 ms) ; quart versé ; moteur qui tourne puis se coupe (18,3-19,5 s, synchro +20 ms ; la musique se retire pendant ce temps).
 - 2 points À REVOIR gardés, avec la raison :
   1. goutte « molle » (attaque 120 ms) : c'est une goutte de liquide, pas un choc ; pic de l'enregistrement calé sur l'image.

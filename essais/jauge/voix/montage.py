@@ -6,8 +6,8 @@ Coupes aux silences mesurés (silencedetect −32 dB) ; mots horodatés par fast
 Sortie : voix_montee.wav, reperes.json, ../reperes.js (window.VOIX, window.SEGS). Usage : python3 montage.py"""
 import subprocess, json
 # (source, début, fin, silence avant)
-SEG = [("narr", 0.00, 3.36, 0.0), ("narr", 3.91, 10.40, 0.28), ("pan", 0.33, 2.90, 0.30),
-       ("narr", 11.05, 21.40, 0.30), ("narr", 22.12, 24.72, 0.50)]
+SEG = [("narr", 0.00, 4.06, 0.0), ("narr", 4.55, 11.30, 0.28), ("pan", 0.33, 2.90, 0.30),
+       ("narr", 11.86, 22.20, 0.30), ("narr", 23.00, 25.56, 0.50)]
 SRC = {"narr": 0, "pan": 1}
 W = {k: json.load(open(f"{k}/mots.json")) for k in SRC}
 t = 0.0; filt = []; ins = []; mots = []; segs = []
@@ -23,7 +23,8 @@ for i, (k, a, b, gap) in enumerate(SEG):
 filt.append("".join(ins) + f"concat=n={len(ins)}:v=0:a=1[o]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "narr/voix.mp3", "-i", "pan/voix.mp3", "-filter_complex", ";".join(filt),
                 "-map", "[o]", "-ac", "1", "-ar", "48000", "voix_montee.wav"], check=True)
-mots[[m["w"] for m in mots].index("Warn's")]["w"] = "warns"   # whisper entend « Warn's »
+for m in mots:
+    if m["w"] == "Warn's": m["w"] = "warns"   # whisper entend parfois « Warn's »
 for m in mots:
     if m["who"] == "pan" and m["w"] == "up": m["w"] = "up."
 json.dump({"end": round(t, 3), "segments": segs, "mots": mots}, open("reperes.json", "w"), indent=1)
@@ -36,7 +37,7 @@ def at(word, after=0.0, fin=False):
 V = {}
 V["said"] = at("said"); V["low"] = at("low"); V["now"] = at("now"); V["over"] = at("over"); V["line"] = at("line")
 V["between"] = at("between"); V["poured"] = at("poured"); V["quart"] = at("quart"); V["anyone"] = at("anyone"); V["right"] = at("right")
-V["but"] = at("but"); V["wasnt"] = at("wasn't"); V["oil"] = at("oil"); V["draining"] = at("draining"); V["down"] = at("down", fin=True)
+V["but"] = at("but"); V["wasnt"] = at("wasn't"); V["oil"] = at("oil", V["but"]); V["draining"] = at("draining"); V["down"] = at("down", fin=True)
 V["hold"] = at("hold"); V["still"] = at("still", V["hold"]); V["filling"] = at("filling"); V["panEnd"] = at("up", V["filling"], True)
 V["honda"] = at("honda"); V["overfilling"] = at("overfilling"); V["leaks"] = at("leaks"); V["engine"] = at("engine"); V["damage"] = at("damage", fin=True)
 V["so"] = at("so"); V["when"] = at("when"); V["askEnd"] = at("it", V["when"], True)
@@ -45,7 +46,7 @@ V["wipe"] = at("wipe"); V["dip"] = at("dip"); V["read"] = at("read"); V["readEnd
 V["the2"] = at("the", V["readEnd"]); V["wrong"] = at("wrong"); V["early"] = at("early"); V["fin"] = at("early", fin=True)
 V["end"] = round(t, 3)
 # sous-titres : 1-4 mots, coupés à la ponctuation ; mots clés en orange (*…*)
-KEY = {"low", "over", "line", "quart", "wasn't", "draining", "still", "filling", "damage", "when", "wait", "five", "minutes", "early"}
+KEY = {"oil", "low", "over", "line", "quart", "wasn't", "draining", "still", "filling", "damage", "when", "wait", "five", "minutes", "early"}
 SEGS = []; cur = []
 def flush():
     global cur
