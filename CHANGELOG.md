@@ -1,4 +1,5 @@
 # Historique
+- 20/11 · Analyse du Reel @saveo.house « You just stole $10 million » (recherche/reel_DecvxHktyGJ/) : 8,4 M vues sans utilité ni urgence ; l'envoi vient du retournement de la décision du spectateur et d'une question à poser à un ami. Aucune règle changée.
 - 20/11 · Reel P à H+24 : 3 849 vues IG (ep32 3 109), balayage 28 % (ep32 40 %), 1 partage ; hypothèse « la forme fixe le niveau » réfutée sur ce sujet (editorial/experiences/en_ep81_parkpawl.md).
 - 20/11 : Reel flocon v2 validé par h (« top! à poster mtn »), programmé 20/11 18:36 Bruxelles (3e Reel du jour) ; pronostic de h : moins que la buée.
 - 20/11 : Reel flocon v2 : combiné réaliste et pictogramme réel du flocon à côté de « 4.0 °C » (h : « pas un vrai signal »), Fahrenheit dans un repère « 4 °C = 39 °F » ; attend h.
