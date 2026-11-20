@@ -12,8 +12,12 @@ Le détail des chiffres est en annexe : on peut s'arrêter à la fin du § 3.
 
 ## 1. Le sujet (c'est lui qui décide le plus)
 Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui sépare les trois des quatre autres : **l'enjeu**.
-- **Un geste que le spectateur fait de ses mains**, ou un problème qu'il peut avoir, de préférence **cette saison** (froid,
-  batterie, givre, neige).
+- **Un truc que fait ta voiture et que tu ignores** (h 20/11 11:13Z, remplace « un geste que le spectateur fait de ses
+  mains ») : mécanisme caché, bouton mal compris, mythe ; vraiment utile et documenté (source primaire) ; le spectateur est
+  concerné parce qu'il conduit, sans avoir fait le geste. Le geste reste la réponse. De préférence **cette saison**.
+- **Intérêt à 1 s (h 20/11 11:14Z)** : « le meilleur Reel du monde sans intérêt pour le spectateur ne vaut rien ». Le pitch
+  s'ouvre sur UNE ligne : la question que le spectateur se pose déjà dans sa vie, et pourquoi il s'y arrête dès 1 s. Si
+  elle ne tient pas, le sujet est tué.
 - **R1 (h 17/11 11:19)** : **un adulte qui conduit depuis dix ans se tromperait.** La réponse ne se devine ni par le bon sens
   ni à l'image, et n'est pas un message de prévention connu (texto, alcool, voyant rouge, radiateur chaud, « ça couine =
   plaquettes »). Modèle : la pince et la clé morte, « beaucoup de gens ne savaient pas » (h 11:20). Test du pitch : **si on
@@ -84,8 +88,9 @@ et donné A7-A9.)
   proche (« my dad showed me »). « Dad's trick » + « send this to someone who… » visaient ça ; depuis le 17/11 16:30 (h), l'envoi
   n'est plus demandé : le film doit faire penser à la personne dès 3 s (`../recherche/2026-11-17_pack_content_skills.md`).
 
-## 5. Gabarit du pitch (8 lignes, h l'accepte ou le tue)
+## 5. Gabarit du pitch (9 lignes, h l'accepte ou le tue)
 ```
+Intérêt à 1 s : la question qu'il se pose déjà dans sa vie (ne tient pas = sujet tué) : …
 Sujet : …                  Enjeu (corps / panne sur place / $) : …
 Le spectateur croit : « … » (pourquoi un adulte expérimenté se tromperait : R1) ; la narratrice l'avoue en « je » (R3)
 L'objet qui change d'état, sa jauge de menace et ses 3-4 états visibles (T7) : …
