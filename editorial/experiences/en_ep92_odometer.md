@@ -16,7 +16,8 @@ Créée avant publication (hypothèses), à compléter à H+3, H+24, H+72. Statu
 ## Versions
 | Version | Ce qui change | Qui juge, verdict |
 |---|---|---|
-| v1 (20/11) | première version | h : en attente |
+| v1 (20/11) | première version | h, 20:50 Bruxelles : « le compteur n'est pas assez lisible quand le kilométrage augmente » |
+| v2 (20/11) | le kilométrage monte de 60 214 à 148 214 en 0,44 s, tenu 1,0 s, puis redescend ; 1,45 s sans voix après « It can. » ; chiffres groupés par milliers ; éclair réduit, pas de secousse ; 30,5 s | h : en attente |
 
 ## Hypothèses écrites avant publication
 - Mesure : vues IG à H+24. Claude : P(> 10 k) ≈ 25 %. Partages ≥ 2 ‰ des vues à H+24 si le « regarde ça » joue (buée 0,6 ‰).

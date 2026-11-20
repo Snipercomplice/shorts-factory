@@ -5,7 +5,7 @@
      Contrôle d'assemblage (h 13:31Z) : à 0,3 s, à la place du conducteur, le doigt vient d'appuyer sur la tige du combiné,
      l'afficheur passe de TRIP à ODO ; un lieu (la voiture d'occasion, sur le parc, la nuit) ; 2 éléments de texte au plus.
        A  0 → B      le doigt, l'afficheur « ODO 60214 mi » ; le parc derrière le pare-brise ; gros plan sur les chiffres
-       B  « It can. »   les mêmes chiffres : 148214 (orange) redescend à 60214
+       B  « It can. »   les mêmes chiffres montent à 148214 (orange), restent affichés 0,8 s, puis redescendent à 60214
        C  États-Unis    la caméra recule : un mur d'afficheurs qui redescendent tous ; étiquette « 450,000 CARS A YEAR · U.S. »
        U  Europe        le parc : dix occasions passées par la barrière ; trois puis cinq s'allument en orange ; étiquette
        D  numérique     en haut un compteur à rouleaux (chiffres de travers = l'indice d'autrefois), en bas l'afficheur : rien
@@ -33,7 +33,8 @@ T.push = V.sixty - 0.25;                                   // retour sur l'affic
 T.tap = [V.checked + 0.02, V.odometer + 0.12];             // deux petits coups d'ongle sur la vitre du combiné
 T.zoom = V.digital - 0.16;                                 // très gros plan sur les chiffres
 T.B = V.it - 0.10;                                         // « It can. » : le vrai kilométrage (pic)
-T.roll = [V.can + 0.10, V.us - 0.22];                      // il redescend
+T.up = [T.B + 0.02, T.B + 0.46];                           // les chiffres montent de 60214 à 148214 (h 20/11 19:50Z : lisible)
+T.roll = [V.us - 0.74, V.us - 0.16];                       // 148214 reste affiché, puis redescend
 T.C = V.us - 0.06;                                         // le mur d'afficheurs
 T.U = V.europe - 0.12;                                     // le parc, la barrière
 T.f30 = V.thirty; T.f50 = V.fifty;                         // trois voitures, puis cinq
@@ -43,7 +44,7 @@ T.E = V.so - 0.20;                                         // la portière s'ouv
 T.s1 = V.oil - 0.12; T.s2 = V.service - 0.14; T.s3 = V.pedals - 0.14;
 T.F = V.dash - 0.16; T.f2 = V.sticker2 - 0.14; T.hot = V.one - 0.03;
 T.G = V.bought - 0.30; T.q = V.go - 0.05;
-T.end = V.fin + 0.75;
+T.end = V.fin + 0.6;
 window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.U, T.D, T.E, T.s2, T.s3, T.F, T.G, T.end];
 const bump = (c, t, a = 0.09, b = 0.13) => ss(c - a, c, t) * (1 - ss(c, c + b, t));
 const HI = 148214, LO = 60214, WHT = '#E9F0F7';
@@ -70,8 +71,10 @@ function seg7(x, y, w, h, ch, col, a = 1, off = 0.06) {
   for (const k in S) { g.globalAlpha = a0 * a * (on.includes(k) ? 1 : off); S[k](); }
   g.restore();
 }
-function segNum(xr, y, str, w, h, col, a = 1, gap = 10) { let x = xr; for (let i = str.length - 1; i >= 0; i--) { const ch = str[i];
+function segNum(xr, y, str, w, h, col, a = 1, gap = 10) { let x = xr, n = 0; const grp = !str.includes('.'); for (let i = str.length - 1; i >= 0; i--) { const ch = str[i];
+    if (grp && n === 3) x -= 13; n++;                       // un petit blanc entre les milliers et les centaines : 148 214
     if (ch === '.') { g.save(); g.globalAlpha *= a; g.fillStyle = col; g.fillRect(x - gap * 0.5 - 5, y + h - 11, 11, 11); x -= 8; g.restore(); continue; }
+    if (ch === '1') { seg7(x - w, y, w, h, ch, col, a, 0); x -= w * 0.42 + gap; continue; }   // un « 1 » étroit : pas de trou dans le nombre
     x -= w; seg7(x, y, w, h, ch, col, a); x -= gap; } }
 // l'afficheur du combiné : o = { mode: 'trip' | 'odo', val, k (0 = blanc, 1 = orange), dim, mini }
 const LCD = { x: 330, y: 1250, w: 420, h: 250 };
@@ -88,7 +91,7 @@ function lcdPanel(X, Y, o) {
   }
   g.save(); g.globalAlpha = a;
   g.fillStyle = o.k > 0.5 ? ORANGE : 'rgba(200,212,226,0.8)'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '600 25px Inter, Arial, sans-serif'; g.fillText(o.mode === 'trip' ? 'TRIP A' : 'ODO', X + 28, Y + 76);
-  segNum(X + 332, Y + 94, o.val, 37, 82, col, 1, 9);
+  segNum(X + 336, Y + 94, o.val, 37, 82, col, 1, 8);
   g.fillStyle = col; g.font = '500 34px Inter, Arial, sans-serif'; g.fillText('mi', X + 346, Y + 158);
   g.restore();
   if (o.k > 0.02) glow(X + 200, Y + 135, 300, 'rgba(255,107,26,0.9)', 0.22 * o.k);
@@ -210,14 +213,16 @@ function shotA(t) {   // le doigt, l'afficheur ; le parc ; retour sur les chiffr
   g.restore();
   vignette(0.5);
 }
-const rollVal = t => Math.round(lerp(HI, LO, sm(T.roll[0], T.roll[1], t)));
+const upK = t => 1 - Math.pow(1 - cl((t - T.up[0]) / (T.up[1] - T.up[0])), 3);
+const rollVal = t => t < T.roll[0] ? Math.round(lerp(LO, HI, upK(t))) : Math.round(lerp(HI, LO, sm(T.roll[0], T.roll[1], t)));
 function shotB(t) {   // « It can. » : 148214, puis il redescend
   const kr = sm(T.roll[0], T.roll[1], t), land = bump(T.roll[1] + 0.02, t, 0.03, 0.3);
-  g.save(); camAt(2.72 - 0.16 * kr + 0.05 * land, 558 + jolt(t, T.B, 9, 40, 9), 1386 + jolt(t, T.B, 14, 33, 8));
-  cabin(t, { mode: 'odo', val: String(rollVal(t)), k: 1 - ss(T.roll[1] - 0.25, T.roll[1], t), dim: 1 });
-  if (kr > 0.02 && kr < 0.98) { g.save(); g.globalAlpha = 0.3; g.fillStyle = '#0B1017'; for (let i = 0; i < 5; i++) g.fillRect(LCD.x + 60, LCD.y + 96 + ((i * 19 + t * 260) % 80), 280, 5); g.restore(); }
+  const ku = sm(T.up[0], T.up[1], t), top = bump(T.up[1] + 0.03, t, 0.05, 0.35);
+  g.save(); camAt(2.56 + 0.16 * ku + 0.06 * top - 0.16 * kr + 0.05 * land, 558, 1386 + 5 * top);
+  cabin(t, { mode: 'odo', val: String(rollVal(t)), k: ss(T.up[0], T.up[0] + 0.3, t) * (1 - ss(T.roll[1] - 0.2, T.roll[1], t)), dim: 1 });
+  if (kr > 0.02 && kr < 0.98) { g.save(); g.globalAlpha = 0.2; g.fillStyle = '#0B1017'; for (let i = 0; i < 5; i++) g.fillRect(LCD.x + 60, LCD.y + 96 + ((i * 19 + t * 260) % 80), 280, 5); g.restore(); }
   g.restore();
-  flash(0.85 * (1 - ss(T.B, T.B + 0.2, t)), '255,236,214');
+  flash(0.28 * (1 - ss(T.B, T.B + 0.12, t)), '255,236,214');
   vignette(0.5);
 }
 // le mur d'afficheurs : chacun redescend à son tour, en vague depuis le centre
@@ -432,7 +437,7 @@ function subCap(str, t, a, b, who, nxt) {
   g.restore();
 }
 // ------------------------------------------------------------------ événements pour le son (son.py)
-const EV = [['press', T.press], ['wide', T.wide], ['push', T.push], ['tap0', T.tap[0]], ['tap1', T.tap[1]], ['zoom', T.zoom], ['B', T.B], ['roll0', T.roll[0]], ['roll1', T.roll[1]],
+const EV = [['press', T.press], ['wide', T.wide], ['push', T.push], ['tap0', T.tap[0]], ['tap1', T.tap[1]], ['zoom', T.zoom], ['B', T.B], ['up1', T.up[1]], ['roll0', T.roll[0]], ['roll1', T.roll[1]],
   ['C', T.C], ['U', T.U], ['boom', T.U + 0.9], ['f30', T.f30], ['f50', T.f50], ['D', T.D], ['hard', T.hard], ['noth', T.noth], ['E', T.E], ['s1', T.s1], ['s2', T.s2], ['s3', T.s3],
   ['F', T.F], ['f2', T.f2], ['hot', T.hot], ['G', T.G], ['q', T.q]];
 window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) });

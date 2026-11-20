@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Reel « le compteur qui ment » (en_ep92_odometer, sujet choisi par h le 20/11 19:13Z). Monte la voix de la narratrice
 (narr/voix.mp3, Kore, une requête, lecture propre en 35,7 s) : coupes aux silences (ffmpeg silencedetect −38 dB), respirations
-resserrées, tempo 1,07 ; les deux phrases à chiffres (États-Unis, Europe) à 1,04 de plus.
+resserrées, tempo 1,07 ; les deux phrases à chiffres (États-Unis, Europe) à 1,04 de plus ; 1,25 s de silence après « It can. »
+(h 20/11 19:50Z : le kilométrage qui monte doit se lire : il monte, reste affiché, puis redescend).
 Mots horodatés par faster-whisper small.en (narr/mots.json) ; il écrit les nombres en chiffres (« 60 ,000 », « 450 ,000 »,
 « 30 to 50 », « 148. »), « U .S., » et « Petals. » pour « Pedals. » : raccordés au script ici. La ponctuation des sous-titres
 vient du script.
@@ -10,9 +11,9 @@ import subprocess, json
 TEMPO = 1.07
 # (début, fin, silence avant[, tempo du segment]) dans narr/voix.mp3 ; 0,20 s de silence en tête : le clic du bouton s'entend seul
 SEG = [(0.10, 2.21, 0.20), (2.41, 3.75, 0.12), (4.03, 5.43, 0.20), (5.80, 6.28, 0.18), (6.64, 7.56, 0.12), (8.20, 9.19, 0.42),
-       (10.10, 13.82, 0.42, 1.04), (14.51, 15.20, 0.30, 1.04), (15.32, 19.41, 0.06, 1.04), (19.82, 22.89, 0.28),
-       (23.21, 23.53, 0.30), (23.81, 25.01, 0.06), (25.43, 26.36, 0.22), (26.48, 27.51, 0.16), (27.84, 28.41, 0.16),
-       (28.92, 30.03, 0.36), (30.33, 32.46, 0.20), (33.20, 34.12, 0.45), (34.72, 35.27, 0.28)]
+       (10.10, 13.82, 1.25, 1.04), (14.51, 15.20, 0.24, 1.04), (15.32, 19.41, 0.06, 1.04), (19.82, 22.89, 0.22),
+       (23.21, 23.53, 0.22), (23.81, 25.01, 0.06), (25.43, 26.36, 0.22), (26.48, 27.51, 0.16), (27.84, 28.41, 0.16),
+       (28.92, 30.03, 0.28), (30.33, 32.46, 0.20), (33.20, 34.12, 0.36), (34.72, 35.27, 0.22)]
 W0 = json.load(open("narr/mots.json")); W0 = W0["words"] if isinstance(W0, dict) else W0
 W = []
 def part(x, words):   # un jeton de Whisper (un nombre en chiffres) = plusieurs mots du script, répartis selon leur longueur

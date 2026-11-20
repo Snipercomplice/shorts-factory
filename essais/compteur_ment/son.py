@@ -51,7 +51,9 @@ def main():
     # ---- net 2 : « It can. » : coup sourd, grésillement ; le rembobinage ; le verrou à l'arrivée
     poser(fx, grave, B - 0.01, 0.125, 0.7, -5, fi=0.001, fo=0.35)
     poser(fx, bande(lire(f"{S}/en_ep73_skimmer/glitch_electrique.wav"), 300, 9000), B, 0.0, 0.6, -13, fi=0.001, fo=0.25)
-    r0, r1 = e("roll0"), e("roll1")
+    r0, r1 = e("roll0"), e("roll1"); up1 = e("up1")
+    for j in range(9): u = j / 8; poser(fx, tic, B + 0.03 + (up1 - B - 0.03) * u ** 0.7, 0.0, 0.2, -18 + 3 * u, fi=0.001, fo=0.05, vitesse=0.9 + 0.6 * u)   # les chiffres montent
+    poser(fx, tap, up1 - 0.005, 0.088, 0.3, -9, fi=0.001, fo=0.1); poser(fx, bip, up1 + 0.02, 0.0, 0.5, -15, fi=0.002, fo=0.2, vitesse=0.8)
     poser(fx, bande(lire(f"{S}/en_ep73_skimmer/rembobinage.wav"), 250, 8000), r0 - 0.05, 1.0, 1.0 + (r1 - r0) + 0.1, -12, fi=0.04, fo=0.08)
     n = 14
     for j in range(n): u = j / (n - 1); poser(fx, tic, r0 + (r1 - r0) * (1 - (1 - u) ** 1.6), 0.0, 0.2, -20 + 3 * u, fi=0.001, fo=0.06, vitesse=1.3 - 0.4 * u)
@@ -83,7 +85,7 @@ def main():
     # ---- musique : Vastness en fond ; elle se retire avant « It can. », revient ; se retire sous « Nothing moves »
     nappe = lire(f"{S}/essence/musique/292.mp3"); o = int(20 * SR); m = nappe[o:o + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m)
     MB = VOIX_DB - 19
-    env = courbe([(0, -80), (0.35, -80), (1.4, MB), (e("zoom"), MB), (B - 0.25, MB - 9), (B + 0.05, MB - 9), (e("roll1"), MB + 1), (e("noth") - 0.1, MB + 1), (e("noth") + 0.25, MB - 8),
+    env = courbe([(0, -80), (0.35, -80), (1.4, MB), (e("zoom"), MB), (B - 0.25, MB - 9), (e("roll0") - 0.1, MB - 9), (e("roll1"), MB + 1), (e("noth") - 0.1, MB + 1), (e("noth") + 0.25, MB - 8),
                   (E - 0.1, MB - 8), (E + 0.3, MB), (F, MB), (e("hot") + 0.4, MB + 1), (DUR - 0.3, MB + 1), (DUR, -60)], T)[:, None]
     musq = m * env
     # ---- voix
