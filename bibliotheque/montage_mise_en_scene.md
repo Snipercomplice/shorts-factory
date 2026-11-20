@@ -100,4 +100,5 @@ Contrôles automatiques : `tools/lint_episode.py`, `tools/plans_vus.py`, `tools/
 - Jauge d'huile (ép. 86, 20/11, forme en fonctions, carter qui parle) : [contrôle](../essais/jauge/CONTROLE.md), [spectateur](../essais/jauge/spectateur/compte_rendu.md).
 - Buée malgré le chauffage (ép. 87, 20/11, forme exacte de la jauge, publié) : [contrôle](../essais/defog/CONTROLE.md), [spectateur](../essais/defog/spectateur/compte_rendu.md).
 - Caméra de recul entre deux SUV (ép. 88, 20/11, forme jauge, mis de côté par h) : [contrôle](../essais/recul/CONTROLE.md), [spectateur](../essais/recul/spectateur/compte_rendu.md).
-- Flocon à 4 °C (ép. 89, 20/11, forme exacte de la buée, attend le feu vert de h) : [contrôle](../essais/flocon/CONTROLE.md), [spectateur](../essais/flocon/spectateur/compte_rendu.md).
+- Flocon à 4 °C (ép. 89, 20/11, forme exacte de la buée, v2 au combiné réaliste, en ligne sur Instagram le 20/11 à 18:26 Bruxelles) : [contrôle](../essais/flocon/CONTROLE.md), [spectateur](../essais/flocon/spectateur/compte_rendu.md).
+- Pédale de frein qui grogne, ABS (ép. 90, 20/11, forme de la buée + deux relances + « my little brother » ; h juge le sujet connu, attend sa carte) : [contrôle](../essais/abs/CONTROLE.md), [spectateur](../essais/abs/spectateur/compte_rendu.md).

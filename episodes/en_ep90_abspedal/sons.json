@@ -1,0 +1,45 @@
+{
+ "licence": "Mixkit Sound Effects Free License — https://mixkit.co/license/#sfxFree (usage commercial, sans attribution) ; musique Mixkit Free License",
+ "note": "Fichiers déjà au projet (/mnt/project-files/son/), rôle de chacun dans essais/abs/son.py. Le grognement de l'ABS n'est pas un enregistrement d'ABS : il est reconstruit à partir de vrais enregistrements (choc de bois + verrou répétés 14 fois par seconde sur un fond de roulement).",
+ "sons": {
+  "choc_bois": {
+   "id": 2182,
+   "role": "grave du coup de frein (0,05 s) et du pied qui tient ; grave des à-coups de l'ABS (son net 1 et 3)",
+   "fichier": "/mnt/project-files/son/neige_toit/choc_bois.wav"
+  },
+  "gear_lock_tap": {
+   "id": 2857,
+   "role": "attaque du coup de frein ; cliquet des à-coups de l'ABS à 14 Hz ; pied qui lâche",
+   "fichier": "/mnt/project-files/son/en_ep62_radiatorcap/gear_lock_tap.wav"
+  },
+  "roulement_grave": {
+   "id": 1621,
+   "role": "fond du grognement de l'ABS (filtré 80-900 Hz, haché à 14 Hz)",
+   "fichier": "/mnt/project-files/son/pneus/src/1621.wav"
+  },
+  "camion_autoroute": {
+   "id": 1627,
+   "role": "roulement dans l'habitacle (ambiance, filtré 40-1 400 Hz, tombe avec la vitesse)",
+   "fichier": "/mnt/project-files/son/neige_toit/camion_autoroute.wav"
+  },
+  "vent": {
+   "id": 1175,
+   "role": "vent d'hiver (ambiance, plus présent dans la vue de dessus)",
+   "fichier": "/mnt/project-files/son/demarrage/src/1175.wav"
+  },
+  "neige_pas": {
+   "id": 539,
+   "role": "roues bloquées qui glissent sur la glace (son net 2, bande haute)",
+   "fichier": "/mnt/project-files/son/neige_toit/neige_pas.wav"
+  },
+  "air_whooshes": {
+   "role": "passage vers la vue de dessus et retour",
+   "fichier": "/mnt/project-files/son/en_ep62_radiatorcap/air_whooshes.wav"
+  },
+  "vastness": {
+   "id": 292,
+   "role": "musique de fond ≈ −20 dB sous la voix, se retire pendant la glissade",
+   "fichier": "/mnt/project-files/son/essence/musique/292.mp3"
+  }
+ }
+}
