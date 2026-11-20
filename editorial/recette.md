@@ -41,6 +41,9 @@ courbes, à juger sur chaque Reel.
   ses remakes à image décorative : 1,2 k et 4,5 k), carrousel @personalbrandlaunch (les gagnants montrent l'état d'après
   avant la méthode), Jenny Hoyos (« on mute and still know what it's about »), Galloway (« treat your intro like a
   thumbnail »).
+- **Le texte dit la voix** : entre 0 et 3 s, tout texte visible dit exactement les mots prononcés à cet instant, et rien
+  d'autre (pas de titre fixe au-dessus de sous-titres différents : deux lectures en même temps font décrocher ;
+  remakes @robin_linkerpro, `../recherche/reel_DeUiqn1gO29/`).
 - **Ce qui la casse** : un décor sans l'objet, un visage de mascotte, une image qui donne la réponse (étiquette NEVER
   OPEN sur le bouchon), une image qui n'arrive qu'après la phrase.
 
@@ -61,14 +64,18 @@ courbes, à juger sur chaque Reel.
   T3 : la fausse solution jouée puis le vrai mécanisme).
 - **Tournures possibles** : but, actually, turns out, instead, except… ou aucune, si l'image contredit seule.
 
-### F3. Une attente précise, tenue jusqu'à ~70 % du film
-- **Ce que ça fait** : le spectateur sait qu'une réponse précise arrive et qu'il ne l'a pas encore. C'est notre plus
+### F3. Des questions en chaîne : une attente précise toujours ouverte, jusqu'à ~70 % du film
+- **Ce que ça fait** : à chaque instant, le spectateur a une question précise en tête et sait que la réponse arrive.
+  Une phrase qui ferme une question ouvre la suivante ; la solution arrive **pendant qu'une question est encore
+  ouverte**, jamais après qu'elles sont toutes refermées (défaut trouvé sur P et sur la ceinture le 20/11 : le
+  spectateur part dans le trou avant le geste). C'est notre plus
   grosse perte : **−20 à −34 points entre 3 et 10 s** sur 7 courbes ; la pince, seule à tenir sa question jusqu'à 74 %,
   garde 68 % à 10 s et 55 % à la fin (`../recherche/2026-11-19_fonctions_corps_fin_reel.md`).
 - **Formes possibles** : une question sur un souvenir du spectateur ; une jauge de menace vraie qui doit bouger (T2 :
   distance qui fond, aiguille, chiffre seulement s'il est vrai) ; une liste annoncée en flou (« GM'S ORDER: 3 MOVES ») ;
   un compte à rebours ; l'état d'après montré à 0 s puis retiré.
-- **Ce qui la casse** : la réponse donnée avant 10 s ; une promesse vague (« here's a trick »).
+- **Ce qui la casse** : la réponse donnée avant 10 s ; une promesse vague (« here's a trick ») ; un trou de plus de 5 s
+  sans question ouverte ; une question qui s'entend sans se voir à l'image.
 
 ### F4. Le corps : chaque phrase change la situation
 - **Ce que ça fait** : la phrase suivante est causée par la précédente ou la contredit, jamais « et puis ». Chaque
@@ -123,7 +130,7 @@ Sujet et pourquoi un adulte expérimenté se trompe : …          Ce que ça lu
 F0 Image à 0,3 s, muette (objet + son état, ou état d'après) et son réel : …
 F1 Comment il penche (preuve / douleur / bénéfice / surprise / croyance validée), et la phrase choisie : …
 F2 Le retournement, à l'image : …
-F3 L'attente posée, et où elle se résout (% de la durée) : …
+F3 Les questions en chaîne (une par phrase), et où la dernière se résout (% de la durée) : …
 F4 Les marches du corps (2-4) et le mécanisme montré : …        F5 Relance (si > 20 s) : …
 F6 Le geste (UN) et le résultat qu'on voit : …
 F7 La dernière phrase (écrite en premier) : …                   F8 À qui il pense à 3 s, et pourquoi : …
@@ -150,12 +157,15 @@ et la ceinture sous la médiane (≈ 3,7 k) : A redevient le défaut, et B garde
 (F3, F5, F7). Entre les deux : un 2e sujet refait en B. Dans tous les cas, les fonctions des § 1-3 restent.
 
 ## 6. Comment on vérifie chaque fonction (une règle sans contrôle n'est pas appliquée)
+h, 20/11 : « Il faut le connaître mais surtout que ce soit bien appliqué. » Chaque contrôle se fait **sur l'export**,
+avec la seconde notée, au niveau « bien fait » (comparé au même point dans la pince), pas seulement « présent ». Un
+« non » se corrige avant l'envoi à h ou s'écrit avec sa raison.
 | Fonction | Contrôle |
 |---|---|
 | Sujet (R1, coût, universel) | porte du moteur à sujets (`tools/moteur_sujets.py`) ; note de h sur le pitch |
-| F0 | planche à 0,3 s **son coupé** : un inconnu dit-il l'objet et ce qui lui arrive ? `tools/spectateur.py` ; image avant le mot vérifiée sur la planche à 10 i/s |
+| F0 | planche à 0,3 s **son coupé** : un inconnu dit-il l'objet et ce qui lui arrive ? `tools/spectateur.py` (planche 0-3 s avec les mots entendus sous chaque image : texte = voix, image avant le mot) ; skill `film-canvas` phase 4, point 10.1 |
 | F1-F2 | portes du moteur à scripts (`tools/moteur_scripts.py`, compréhension en 2 s) ; aucune faute prêtée |
-| F3 | le pitch dit où l'attente se résout ; courbe IG à H+24 : perte entre 3 et 10 s (repère pince : −14 points) |
+| F3 | **questions en chaîne** (skill `film-canvas` phase 4, point 10.3) : phrase par phrase, la question ouverte à sa fin ; aucun trou de plus de 5 s, la question se voit à l'image, le geste arrive question ouverte ; courbe IG à H+24 : perte entre 3 et 10 s (repère pince : −14 points) |
 | F4 | fenêtres de 5 s décrites par un verbe d'état, son coupé ; `tools/contraste_pic.py` pour le pic |
 | F7 | dernière seconde de la courbe à H+24 ; durée entre le résultat et la fin |
 | Son | `tools/ecoute_mix.py` ; l'oreille de h tranche |
