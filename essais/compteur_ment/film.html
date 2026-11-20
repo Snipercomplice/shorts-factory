@@ -1,0 +1,448 @@
+<!doctype html>
+<!-- Reel « le compteur qui ment » (en_ep92_odometer). Sujet choisi par h le 20/11 19:13Z (carte du fil « Trouver un sujet qui
+     se partage », pitch /mnt/project-files/pitchs/2026-11-20_sujets_regarde_ca.md § A). Fonction : situation voulue (l'occasion
+     parfaite), coup malin du spectateur (il a vérifié le compteur, numérique), fait fou qui le punit, geste, preuve à l'image.
+     Contrôle d'assemblage (h 13:31Z) : à 0,3 s, à la place du conducteur, le doigt vient d'appuyer sur la tige du combiné,
+     l'afficheur passe de TRIP à ODO ; un lieu (la voiture d'occasion, sur le parc, la nuit) ; 2 éléments de texte au plus.
+       A  0 → B      le doigt, l'afficheur « ODO 60214 mi » ; le parc derrière le pare-brise ; gros plan sur les chiffres
+       B  « It can. »   les mêmes chiffres : 148214 (orange) redescend à 60214
+       C  États-Unis    la caméra recule : un mur d'afficheurs qui redescendent tous ; étiquette « 450,000 CARS A YEAR · U.S. »
+       U  Europe        le parc : dix occasions passées par la barrière ; trois puis cinq s'allument en orange ; étiquette
+       D  numérique     en haut un compteur à rouleaux (chiffres de travers = l'indice d'autrefois), en bas l'afficheur : rien
+       E  le geste      la portière s'ouvre : l'étiquette de vidange ; le carnet d'entretien ; la pédale de frein usée
+       F  la preuve     en haut « 60214 », en bas l'étiquette : « 148,000 »
+       G  fin           retour à l'afficheur ; un anneau en pointillés tourne autour des chiffres
+     Faits : NHTSA (plus de 450 000 véhicules vendus par an avec un compteur faux ; le numérique « even harder to detect », « no
+     visible moving parts » ; gestes : papiers d'entretien, étiquettes de vidange, pédales) ; Parlement européen, résolution du
+     31/05/2018 (30 à 50 % des ventes transfrontalières). L'afficheur, l'étiquette et le carnet sont des dessins maison, sans marque.
+     Rendu : node tools/rendu_html.mjs essais/compteur_ment/film.html sortie.mp4 --fps 30 --timeline essais/compteur_ment/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js" onerror="void 0"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const V = window.VOIX, SEGS = window.SEGS;
+// ------------------------------------------------------------------ temps
+const T = {};
+T.press = 0.10;                                            // le doigt appuie sur la tige : TRIP → ODO (son net 1)
+T.wide = V.found + 0.25;                                   // on découvre le parc
+T.push = V.sixty - 0.25;                                   // retour sur l'afficheur
+T.tap = [V.checked + 0.02, V.odometer + 0.12];             // deux petits coups d'ongle sur la vitre du combiné
+T.zoom = V.digital - 0.16;                                 // très gros plan sur les chiffres
+T.B = V.it - 0.10;                                         // « It can. » : le vrai kilométrage (pic)
+T.roll = [V.can + 0.10, V.us - 0.22];                      // il redescend
+T.C = V.us - 0.06;                                         // le mur d'afficheurs
+T.U = V.europe - 0.12;                                     // le parc, la barrière
+T.f30 = V.thirty; T.f50 = V.fifty;                         // trois voitures, puis cinq
+T.D = V.and2 - 0.16;                                       // rouleaux contre afficheur
+T.hard = V.harder - 0.05; T.noth = V.nothing - 0.04;
+T.E = V.so - 0.20;                                         // la portière s'ouvre
+T.s1 = V.oil - 0.12; T.s2 = V.service - 0.14; T.s3 = V.pedals - 0.14;
+T.F = V.dash - 0.16; T.f2 = V.sticker2 - 0.14; T.hot = V.one - 0.03;
+T.G = V.bought - 0.30; T.q = V.go - 0.05;
+T.end = V.fin + 0.75;
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.U, T.D, T.E, T.s2, T.s3, T.F, T.G, T.end];
+const bump = (c, t, a = 0.09, b = 0.13) => ss(c - a, c, t) * (1 - ss(c, c + b, t));
+const HI = 148214, LO = 60214, WHT = '#E9F0F7';
+// ------------------------------------------------------------------ aides
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.04) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { const x = rnd(seed * 7 + i) * 1080, y = rnd(seed * 13 + i * 3.1) * 1920; g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function camAt(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); }
+function flash(a, col = '214,230,246') { if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(${col},${cl(a)})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function qRing(t, x, y, rx, ry, a, col = '#FFFFFF') { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 7; g.setLineDash([26, 20]); g.lineDashOffset = -t * 90; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.stroke(); g.restore(); }
+// la lampe du téléphone : tout est sombre sauf un rond (coordonnées d'écran)
+function torch(x, y, r, k = 0.9) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(x, y, r * 0.6, r * 1.55, [[0, 'rgba(3,5,8,0)'], [1, `rgba(3,5,8,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); glow(x, y, r * 1.3, 'rgba(255,244,220,0.6)', 0.14); g.restore(); }
+const mixc = (c0, c1, k) => `rgb(${c0.map((v, i) => Math.round(lerp(v, c1[i], k))).join(',')})`;
+const C_W = [233, 240, 247], C_O = [255, 107, 26];
+// ------------------------------------------------------------------ chiffres à sept segments (afficheur à cristaux liquides)
+const SEGMAP = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g', ' ': '' };
+function seg7(x, y, w, h, ch, col, a = 1, off = 0.06) {
+  const th = w * 0.19, q = th / 2, hh = h / 2, on = SEGMAP[ch] ?? '';
+  const hx = yy => { g.beginPath(); g.moveTo(x + q * 0.7, yy); g.lineTo(x + th, yy - q); g.lineTo(x + w - th, yy - q); g.lineTo(x + w - q * 0.7, yy); g.lineTo(x + w - th, yy + q); g.lineTo(x + th, yy + q); g.closePath(); g.fill(); };
+  const vx = (xx, y0, y1) => { g.beginPath(); g.moveTo(xx, y0 + q * 0.7); g.lineTo(xx + q, y0 + th); g.lineTo(xx + q, y1 - th); g.lineTo(xx, y1 - q * 0.7); g.lineTo(xx - q, y1 - th); g.lineTo(xx - q, y0 + th); g.closePath(); g.fill(); };
+  const S = { a: () => hx(y + q), g: () => hx(y + hh), d: () => hx(y + h - q), f: () => vx(x + q, y + q, y + hh), b: () => vx(x + w - q, y + q, y + hh), e: () => vx(x + q, y + hh, y + h - q), c: () => vx(x + w - q, y + hh, y + h - q) };
+  g.save(); g.fillStyle = col; const a0 = g.globalAlpha;
+  for (const k in S) { g.globalAlpha = a0 * a * (on.includes(k) ? 1 : off); S[k](); }
+  g.restore();
+}
+function segNum(xr, y, str, w, h, col, a = 1, gap = 10) { let x = xr; for (let i = str.length - 1; i >= 0; i--) { const ch = str[i];
+    if (ch === '.') { g.save(); g.globalAlpha *= a; g.fillStyle = col; g.fillRect(x - gap * 0.5 - 5, y + h - 11, 11, 11); x -= 8; g.restore(); continue; }
+    x -= w; seg7(x, y, w, h, ch, col, a); x -= gap; } }
+// l'afficheur du combiné : o = { mode: 'trip' | 'odo', val, k (0 = blanc, 1 = orange), dim, mini }
+const LCD = { x: 330, y: 1250, w: 420, h: 250 };
+function lcdPanel(X, Y, o) {
+  const col = mixc(C_W, C_O, o.k || 0), a = o.dim ?? 1;
+  g.fillStyle = '#020304'; g.beginPath(); g.roundRect(X - 9, Y - 9, LCD.w + 18, LCD.h + 18, 14); g.fill();
+  g.fillStyle = lin(0, Y, 0, Y + LCD.h, [[0, '#0C1118'], [1, '#070A0F']]); g.beginPath(); g.roundRect(X, Y, LCD.w, LCD.h, 8); g.fill();
+  if (!o.mini) {
+    g.fillStyle = 'rgba(200,212,226,0.62)'; g.font = '500 27px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('8:52 PM', X + 26, Y + 36);
+    g.strokeStyle = 'rgba(200,212,226,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(X + LCD.w - 62, Y + 17, 38, 38, 6); g.stroke(); g.textAlign = 'center'; g.font = '700 26px Inter, Arial, sans-serif'; g.fillStyle = WHT; g.fillText('P', X + LCD.w - 43, Y + 37);
+    g.strokeStyle = 'rgba(200,212,226,0.22)'; g.lineWidth = 2; g.beginPath(); g.moveTo(X + 22, Y + 198); g.lineTo(X + LCD.w - 22, Y + 198); g.stroke();
+    g.fillStyle = 'rgba(200,212,226,0.62)'; g.textAlign = 'left'; g.font = '600 22px Inter, Arial, sans-serif'; g.fillText('E', X + 26, Y + 224); g.textAlign = 'right'; g.fillText('F', X + LCD.w - 26, Y + 224);
+    for (let i = 0; i < 10; i++) { g.fillStyle = i < 6 ? 'rgba(233,240,247,0.85)' : 'rgba(233,240,247,0.16)'; g.fillRect(X + 58 + i * 30.5, Y + 214, 25, 19); }
+  }
+  g.save(); g.globalAlpha = a;
+  g.fillStyle = o.k > 0.5 ? ORANGE : 'rgba(200,212,226,0.8)'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '600 25px Inter, Arial, sans-serif'; g.fillText(o.mode === 'trip' ? 'TRIP A' : 'ODO', X + 28, Y + 76);
+  segNum(X + 332, Y + 94, o.val, 37, 82, col, 1, 9);
+  g.fillStyle = col; g.font = '500 34px Inter, Arial, sans-serif'; g.fillText('mi', X + 346, Y + 158);
+  g.restore();
+  if (o.k > 0.02) glow(X + 200, Y + 135, 300, 'rgba(255,107,26,0.9)', 0.22 * o.k);
+  g.save(); g.globalAlpha = 0.045; g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(X + 190, Y); g.lineTo(X + 300, Y); g.lineTo(X + 170, Y + LCD.h); g.lineTo(X + 60, Y + LCD.h); g.closePath(); g.fill(); g.restore();
+}
+const A0 = Math.PI * 0.75, SW = Math.PI * 1.5;
+function dial(cx, cy, r, frac, nums) {
+  g.fillStyle = '#030507'; g.beginPath(); g.arc(cx, cy, r + 16, 0, TAU); g.fill();
+  g.strokeStyle = '#333B46'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r + 8, 0, TAU); g.stroke();
+  g.fillStyle = rad(cx, cy - 30, 10, r, [[0, '#141A22'], [1, '#080B10']]); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill();
+  const n = nums.length - 1;
+  for (let i = 0; i <= n * 4; i++) { const a = A0 + i / (n * 4) * SW, big = i % 4 === 0, mid = i % 2 === 0, l = big ? 22 : mid ? 14 : 8;
+    g.strokeStyle = big ? 'rgba(233,240,247,0.95)' : 'rgba(233,240,247,0.45)'; g.lineWidth = big ? 4 : 2.5; g.lineCap = 'butt';
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * (r - 6 - l), cy + Math.sin(a) * (r - 6 - l)); g.lineTo(cx + Math.cos(a) * (r - 6), cy + Math.sin(a) * (r - 6)); g.stroke(); }
+  g.fillStyle = 'rgba(233,240,247,0.9)'; g.font = '600 24px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  nums.forEach((v, i) => { const a = A0 + i / n * SW; g.fillText(String(v), cx + Math.cos(a) * (r - 48), cy + Math.sin(a) * (r - 48)); });
+  const a = A0 + cl(frac) * SW;
+  g.strokeStyle = '#E5392B'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - Math.cos(a) * 20, cy - Math.sin(a) * 20); g.lineTo(cx + Math.cos(a) * (r - 30), cy + Math.sin(a) * (r - 30)); g.stroke();
+  g.fillStyle = '#12161C'; g.beginPath(); g.arc(cx, cy, 24, 0, TAU); g.fill(); g.strokeStyle = '#39424E'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, 24, 0, TAU); g.stroke();
+}
+// la main : l'index tendu, bout du doigt en (tx, ty) ; le bras vient d'en bas à droite
+const SK = '#6B452B', SK2 = '#B98356', SK3 = '#4A2F1D';
+function finger(tx, ty, ang, s) {
+  g.save(); g.translate(tx, ty); g.rotate(ang); g.scale(s, s); g.lineCap = 'round';
+  g.strokeStyle = '#0A0D12'; g.lineWidth = 214; g.beginPath(); g.moveTo(-520, 70); g.lineTo(-1500, 250); g.stroke();
+  g.strokeStyle = '#27313E'; g.lineWidth = 190; g.beginPath(); g.moveTo(-520, 70); g.lineTo(-1500, 250); g.stroke();
+  g.fillStyle = '#3B4656'; g.beginPath(); g.roundRect(-500, -28, 50, 196, 14); g.fill();
+  g.fillStyle = lin(-460, -40, -220, 170, [[0, SK2], [1, SK]]); g.beginPath(); g.roundRect(-470, -44, 262, 216, 76); g.fill();           // dos de la main
+  for (let i = 0; i < 3; i++) { g.fillStyle = lin(-250, 0, -120, 0, [[0, SK], [1, SK3]]); g.beginPath(); g.roundRect(-262 - i * 10, 34 + i * 46, 128 - i * 8, 50, 25); g.fill(); }   // doigts repliés
+  g.strokeStyle = SK; g.lineWidth = 62; g.beginPath(); g.moveTo(-330, -60); g.lineTo(-200, -96); g.stroke();                               // pouce
+  g.strokeStyle = lin(-250, 0, 0, 0, [[0, SK], [1, SK2]]); g.lineWidth = 56; g.beginPath(); g.moveTo(-250, -8); g.lineTo(-28, 0); g.stroke();   // index
+  g.strokeStyle = 'rgba(255,232,205,0.42)'; g.lineWidth = 6; g.beginPath(); g.moveTo(-240, -27); g.lineTo(-40, -21); g.stroke();
+  g.fillStyle = 'rgba(255,226,205,0.6)'; g.beginPath(); g.roundRect(-52, -21, 44, 30, 13); g.fill();                                      // ongle
+  g.restore();
+}
+// ------------------------------------------------------------------ décor 1 : la voiture d'occasion, vue du siège ; le parc derrière le pare-brise
+const HZN = 640, BOT = 1100;
+function bulbs(y0, sag, n, t, ph) { for (let i = 0; i <= n; i++) { const u = i / n, x = -420 + u * 1900, y = y0 + sag * Math.sin(u * Math.PI * 3 + ph) + 10 * Math.sin(u * 40);
+    const fl = 0.8 + 0.2 * Math.sin(t * 3 + i * 1.7); glow(x, y, 46, 'rgba(255,205,130,0.95)', 0.55 * fl); g.fillStyle = '#FFE9BF'; g.beginPath(); g.arc(x, y, 5.5, 0, TAU); g.fill(); } }
+function lotView(t) {
+  g.fillStyle = lin(0, 200, 0, HZN, [[0, '#070B13'], [1, '#14202F']]); g.fillRect(-900, 100, 2900, HZN - 100);
+  for (let i = 0; i < 30; i++) { g.fillStyle = `rgba(220,232,246,${0.2 + 0.4 * rnd(i * 3.1)})`; g.fillRect(-300 + rnd(i * 1.7) * 1700, 260 + rnd(i * 2.3) * 200, 2.5, 2.5); }
+  g.fillStyle = '#0A0F16'; g.fillRect(-900, HZN - 70, 2900, 80);                                       // palissade du fond
+  g.fillStyle = lin(0, HZN, 0, BOT, [[0, '#141C27'], [1, '#2A3442']]); g.fillRect(-900, HZN, 2900, BOT - HZN + 60);
+  // des occasions en face, de trois quarts face : une silhouette, un pare-brise, une affichette blanche derrière la vitre
+  for (let i = 0; i < 5; i++) { const x = -70 + i * 300, y = HZN + 150 + 12 * (i % 2), s = 1;
+    g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.ellipse(x, y + 96, 150, 16, 0, 0, TAU); g.fill();
+    g.fillStyle = ['#2B3442', '#39303A', '#27343A', '#3A3A40', '#2B3442'][i]; g.beginPath(); g.roundRect(x - 128, y - 20, 256, 112, 26); g.fill();
+    g.beginPath(); g.moveTo(x - 100, y - 14); g.lineTo(x - 78, y - 96); g.quadraticCurveTo(x, y - 110, x + 78, y - 96); g.lineTo(x + 100, y - 14); g.closePath(); g.fill();
+    g.fillStyle = '#0B1017'; g.beginPath(); g.moveTo(x - 86, y - 20); g.lineTo(x - 68, y - 86); g.quadraticCurveTo(x, y - 98, x + 68, y - 86); g.lineTo(x + 86, y - 20); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(244,241,234,0.9)'; g.fillRect(x + 22, y - 74, 40, 30); g.fillStyle = 'rgba(255,107,26,0.9)'; g.fillRect(x + 26, y - 68, 32, 6);
+    g.fillStyle = 'rgba(214,226,240,0.5)'; g.beginPath(); g.roundRect(x - 116, y + 6, 46, 20, 8); g.fill(); g.beginPath(); g.roundRect(x + 70, y + 6, 46, 20, 8); g.fill();
+    g.fillStyle = '#12161C'; g.beginPath(); g.roundRect(x - 122, y + 70, 50, 34, 8); g.fill(); g.beginPath(); g.roundRect(x + 72, y + 70, 50, 34, 8); g.fill(); }
+  bulbs(360, 26, 26, t, 0); bulbs(470, 20, 22, t, 1.4);
+  glow(540, 500, 900, 'rgba(255,196,120,0.7)', 0.2);
+  g.fillStyle = lin(0, 900, 0, 1130, [[0, '#33465C'], [0.5, '#1F2F43'], [1, '#0E1722']]); g.beginPath(); g.moveTo(-40, 1160); g.lineTo(40, 1104); g.quadraticCurveTo(540, 1030, 1040, 1104); g.lineTo(1120, 1160); g.closePath(); g.fill();   // notre capot
+  g.strokeStyle = 'rgba(255,214,160,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(60, 1100); g.quadraticCurveTo(540, 1034, 1020, 1100); g.stroke();
+}
+// o = { mode, val, k : afficheur ; tip : [x, y] du bout du doigt (ou null) ; dome : plafonnier 0..1 }
+function cabin(t, o) {
+  g.fillStyle = '#05070A'; g.fillRect(-1200, -300, 3000, 3600);
+  lotView(t);
+  g.fillStyle = lin(-700, 0, -100, 0, [[0, '#0A111B'], [1, '#0F1926']]); g.fillRect(-1200, 250, 1120, 950);
+  g.fillStyle = lin(0, BOT - 10, 0, BOT + 70, [[0, '#1A2029'], [1, '#080A0E']]); g.beginPath(); g.moveTo(-1200, BOT + 60); g.lineTo(-200, BOT + 30); g.quadraticCurveTo(540, BOT - 26, 1280, BOT + 30); g.lineTo(1280, BOT + 90); g.lineTo(-1200, BOT + 120); g.closePath(); g.fill();
+  g.fillStyle = '#07090C';
+  g.beginPath(); g.moveTo(-10, 150); g.lineTo(112, 150); g.lineTo(-20, 1290); g.lineTo(-150, 1290); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(255,214,160,0.16)'; g.lineWidth = 4; g.beginPath(); g.moveTo(104, 250); g.lineTo(-24, 1200); g.stroke();
+  g.beginPath(); g.moveTo(1340, 150); g.lineTo(970, 150); g.lineTo(1100, 1290); g.lineTo(1480, 1290); g.closePath(); g.fill();
+  g.fillStyle = lin(0, 0, 0, 260, [[0, '#0E1217'], [1, '#07090C']]); g.beginPath(); g.moveTo(-1200, -300); g.lineTo(1480, -300); g.lineTo(1480, 250); g.quadraticCurveTo(540, 210, -1200, 262); g.closePath(); g.fill();
+  g.fillStyle = '#080A0E'; g.fillRect(-1200, 1180, 1070, 2400);
+  g.fillStyle = '#0B0E12'; g.fillRect(528, 190, 24, 70);
+  g.fillStyle = lin(400, 0, 680, 0, [[0, '#0B0E12'], [0.5, '#191D24'], [1, '#0B0E12']]); g.beginPath(); g.roundRect(390, 254, 300, 92, 26); g.fill();
+  g.fillStyle = '#04060A'; g.beginPath(); g.roundRect(404, 266, 272, 68, 16); g.fill();
+  // l'étiquette du vendeur pendue au rétroviseur (sans texte : un carton orange et blanc)
+  g.strokeStyle = 'rgba(200,210,220,0.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(540, 346); g.lineTo(540 + 8 * Math.sin(t * 1.3), 420); g.stroke();
+  g.save(); g.translate(540 + 8 * Math.sin(t * 1.3), 420); g.rotate(0.05 * Math.sin(t * 1.3)); g.fillStyle = '#F4F1EA'; g.beginPath(); g.roundRect(-62, 0, 124, 150, 10); g.fill(); g.fillStyle = ORANGE; g.fillRect(-62, 22, 124, 34); g.fillStyle = 'rgba(20,26,34,0.6)'; g.fillRect(-40, 76, 80, 9); g.fillRect(-40, 98, 56, 9); g.fillRect(-40, 120, 68, 9); g.restore();
+  g.fillStyle = lin(0, BOT + 40, 0, 1920, [[0, '#171C24'], [0.15, '#0F1319'], [1, '#06080B']]);
+  g.beginPath(); g.moveTo(-1200, BOT + 100); g.lineTo(-400, BOT + 60); g.quadraticCurveTo(540, BOT + 4, 1480, BOT + 60); g.lineTo(1480, 3400); g.lineTo(-1200, 3400); g.closePath(); g.fill();
+  g.fillStyle = '#090C11'; g.beginPath(); g.moveTo(-10, 1570); g.quadraticCurveTo(10, 1180, 540, 1168); g.quadraticCurveTo(1070, 1180, 1090, 1570); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(159,216,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-10, 1570); g.quadraticCurveTo(10, 1180, 540, 1168); g.quadraticCurveTo(1070, 1180, 1090, 1570); g.stroke();
+  dial(150, 1392, 150, 0, [0, 20, 40, 60, 80, 100, 120, 140]); dial(930, 1392, 150, 0.85 / 8, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  lcdPanel(LCD.x, LCD.y, o);
+  glow(LCD.x + 210, LCD.y + 125, 520, 'rgba(190,215,245,0.8)', 0.16);
+  // la tige de remise à zéro / TRIP-ODO, en bas à droite de l'afficheur
+  const pr = o.pr || 0;
+  g.fillStyle = '#0A0D12'; g.beginPath(); g.arc(772, 1512, 24, 0, TAU); g.fill();
+  g.fillStyle = lin(760, 1500, 786, 1526, [[0, '#59636F'], [1, '#1C2129']]); g.beginPath(); g.arc(772 - 2 * pr, 1512 - 2 * pr, 15 - 2 * pr, 0, TAU); g.fill();
+  // volant
+  g.save(); g.beginPath(); g.arc(540, 2190, 600, 0, TAU); g.clip();
+  g.fillStyle = lin(0, 1560, 0, 2300, [[0, '#0D1118'], [1, '#05070A']]); g.fillRect(-200, 1500, 1500, 1500);
+  g.fillStyle = '#080B10'; g.beginPath(); g.moveTo(440, 1560); g.lineTo(640, 1560); g.lineTo(700, 2200); g.lineTo(380, 2200); g.closePath(); g.fill();
+  g.strokeStyle = '#161B23'; g.lineWidth = 130; g.lineCap = 'butt'; g.beginPath(); g.moveTo(-60, 2130); g.lineTo(540, 2190); g.lineTo(1140, 2130); g.moveTo(540, 2190); g.lineTo(540, 2800); g.stroke();
+  g.fillStyle = '#12161D'; g.beginPath(); g.arc(540, 2190, 230, 0, TAU); g.fill();
+  g.restore();
+  g.strokeStyle = '#05070A'; g.lineWidth = 92; g.beginPath(); g.arc(540, 2190, 640, 0, TAU); g.stroke();
+  g.strokeStyle = '#1C222B'; g.lineWidth = 76; g.beginPath(); g.arc(540, 2190, 640, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(170,200,235,0.30)'; g.lineWidth = 6; g.beginPath(); g.arc(540, 2190, 668, Math.PI * 1.2, Math.PI * 1.8); g.stroke();
+  if (o.tip) finger(o.tip[0], o.tip[1], -2.3, 1);
+  if (o.dome) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.07 * o.dome; g.fillStyle = '#FFD9A0'; g.fillRect(-1200, -300, 3000, 3600); g.restore(); }
+}
+// ------------------------------------------------------------------ plans
+function shotA(t) {   // le doigt, l'afficheur ; le parc ; retour sur les chiffres ; très gros plan
+  const z = curve([[0, 1.62], [T.wide - 0.3, 1.66], [T.wide + 0.6, 1.0], [T.push, 1.02], [T.push + 0.7, 1.85], [T.zoom, 1.95], [T.zoom + 0.45, 2.46], [T.B, 2.56]], t);
+  const cx = curve([[0, 610], [T.wide - 0.3, 610], [T.wide + 0.6, 540], [T.push, 540], [T.push + 0.7, 548], [T.zoom, 552], [T.zoom + 0.45, 556], [T.B, 558]], t);
+  const cy = curve([[0, 1338], [T.wide - 0.3, 1334], [T.wide + 0.6, 1085], [T.push, 1080], [T.push + 0.7, 1372], [T.zoom, 1376], [T.zoom + 0.45, 1384], [T.B, 1386]], t);
+  const odo = t >= T.press + 0.05;
+  const blink = odo ? 0.35 + 0.65 * ss(T.press + 0.05, T.press + 0.2, t) : 1;
+  // le doigt : il appuie sur la tige, se retire, revient donner deux coups d'ongle sur la vitre, s'en va
+  const ST = [786, 1526], GLS = [716, 1470], OUT = [1180, 1900];
+  const kp = ss(0, T.press, t), away = sm(V.perfect - 0.3, V.perfect + 0.35, t), back = sm(V.and - 0.25, V.checked - 0.08, t), gone = sm(T.zoom - 0.2, T.zoom + 0.3, t);
+  let tx = lerp(ST[0] + 22, ST[0], kp), ty = lerp(ST[1] + 20, ST[1], kp);
+  tx += 12 * ss(0.3, 0.55, t); ty += 12 * ss(0.3, 0.55, t);
+  tx = lerp(tx, OUT[0], away); ty = lerp(ty, OUT[1], away);
+  const tp = bump(T.tap[0], t, 0.07, 0.1) + bump(T.tap[1], t, 0.07, 0.1);
+  tx = lerp(tx, GLS[0] + 16 * (1 - tp), back); ty = lerp(ty, GLS[1] + 16 * (1 - tp), back);
+  tx = lerp(tx, OUT[0] + 200, gone); ty = lerp(ty, OUT[1] + 200, gone);
+  g.save(); camAt(z, cx + 2 * Math.sin(t * 1.7), cy + 1.5 * Math.sin(t * 2.2) + 5 * bump(T.press + 0.03, t, 0.03, 0.2));
+  cabin(t, { mode: odo ? 'odo' : 'trip', val: odo ? String(LO) : '212.4', k: 0, dim: blink, tip: [tx, ty], pr: bump(T.press + 0.04, t, 0.05, 0.2) });
+  g.restore();
+  vignette(0.5);
+}
+const rollVal = t => Math.round(lerp(HI, LO, sm(T.roll[0], T.roll[1], t)));
+function shotB(t) {   // « It can. » : 148214, puis il redescend
+  const kr = sm(T.roll[0], T.roll[1], t), land = bump(T.roll[1] + 0.02, t, 0.03, 0.3);
+  g.save(); camAt(2.72 - 0.16 * kr + 0.05 * land, 558 + jolt(t, T.B, 9, 40, 9), 1386 + jolt(t, T.B, 14, 33, 8));
+  cabin(t, { mode: 'odo', val: String(rollVal(t)), k: 1 - ss(T.roll[1] - 0.25, T.roll[1], t), dim: 1 });
+  if (kr > 0.02 && kr < 0.98) { g.save(); g.globalAlpha = 0.3; g.fillStyle = '#0B1017'; for (let i = 0; i < 5; i++) g.fillRect(LCD.x + 60, LCD.y + 96 + ((i * 19 + t * 260) % 80), 280, 5); g.restore(); }
+  g.restore();
+  flash(0.85 * (1 - ss(T.B, T.B + 0.2, t)), '255,236,214');
+  vignette(0.5);
+}
+// le mur d'afficheurs : chacun redescend à son tour, en vague depuis le centre
+function shotC(t) {
+  const k = sm(T.C, T.C + 1.5, t), z = lerp(2.5, 0.78, k) - 0.025 * (t - T.C), DX = 500, DY = 330;
+  const cx = LCD.x + 210, cy = LCD.y + 125 + lerp(0, 60, k);
+  g.save(); camAt(z, cx, cy);
+  g.fillStyle = '#05070A'; g.fillRect(cx - 3000, cy - 3000, 6000, 6000);
+  const nx = Math.ceil(540 / z / DX) + 1, ny = Math.ceil(960 / z / DY) + 1;
+  for (let j = -ny; j <= ny; j++) for (let i = -nx; i <= nx; i++) {
+    const id = i * 31 + j * 57 + 400, d = Math.hypot(i, j * 0.7), t0 = T.C + 0.3 + d * 0.62 + 0.3 * rnd(id);
+    const lo = i || j ? 30000 + Math.floor(rnd(id * 1.3) * 60000) : LO, hi = lo + 50000 + Math.floor(rnd(id * 2.1) * 90000);
+    const kk = i || j ? sm(t0, t0 + 0.4, t) : 1, v = Math.round(lerp(hi, lo, kk));
+    lcdPanel(LCD.x + i * DX, LCD.y + j * DY, { mode: 'odo', val: String(v), k: 1 - ss(0.8, 1, kk), mini: true });
+  }
+  g.restore();
+  { const la = ss(V.over - 0.1, V.four + 0.1, t), band = (y, h, a) => { g.fillStyle = lin(0, y - h, 0, y + h, [[0, 'rgba(5,7,10,0)'], [0.3, `rgba(5,7,10,${a})`], [0.7, `rgba(5,7,10,${a})`], [1, 'rgba(5,7,10,0)']]); g.fillRect(0, y - h, 1080, 2 * h); };
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); if (!MUET) { band(420, 120, 0.9 * la); band(1450, 130, 0.88 * k); label('450,000 CARS A YEAR · U.S.', 420, la); } g.restore(); }
+  if (t < T.C + 0.15) flash(0.5 * (1 - ss(T.C, T.C + 0.15, t)));
+  vignette(0.42);
+}
+// le parc vu de dehors : dix occasions ; la barrière ; trois puis cinq en orange
+function lotCars(t, flag) {
+  const P = []; for (let i = 0; i < 5; i++) P.push([96 + i * 222, 985, 0.285, i]); for (let i = 0; i < 5; i++) P.push([-30 + i * 285, 1262, 0.365, 5 + i]);
+  for (const [x, y, s, i] of P) { const f = flag(i);
+    g.save(); g.translate(x, y); g.scale(s, s); carRear(t, { lit: 0.8 + 0.12 * rnd(i * 3.3), tail: 0, plate: ['KLR 208', 'UH 4820', 'BX 7731', 'TM 5046', 'RN 2290', 'JD 6113', 'VA 3857', 'LC 9402', 'HS 1175', 'PE 8064'][i] });
+    if (f > 0.01) { g.globalAlpha = f; g.fillStyle = 'rgba(255,107,26,0.55)'; g.beginPath(); g.roundRect(-284, -362, 568, 244, 36); g.fill();
+      g.strokeStyle = ORANGE; g.lineWidth = 16; g.beginPath(); g.roundRect(-420, -450, 840, 700, 60); g.stroke(); }
+    g.restore();
+    if (f > 0.01) glow(x, y - 60 * s, 520 * s, 'rgba(255,107,26,0.9)', 0.45 * f); }
+}
+function shotU(t) {
+  const k = t - T.U, boom = sm(T.U + 0.15, T.U + 0.9, t);
+  const order = [6, 1, 8, 3, 5], f = i => { const n = order.indexOf(i); if (n < 0) return 0;
+    if (n < 3) return ss(T.f30 + n * 0.09, T.f30 + n * 0.09 + 0.14, t);
+    const a = ss(T.f50 + (n - 3) * 0.1, T.f50 + (n - 3) * 0.1 + 0.14, t); return a * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin((t - T.f50) * 9))); };
+  g.save(); camAt(1.06 + 0.018 * k, 540 + 14 * k, 985 - 4 * k);
+  g.fillStyle = lin(0, 100, 0, 800, [[0, '#060A11'], [1, '#152131']]); g.fillRect(-400, -200, 1900, 1000);
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(220,232,246,${0.2 + 0.45 * rnd(i * 3.1)})`; g.fillRect(-200 + rnd(i * 1.7) * 1500, 120 + rnd(i * 2.3) * 480, 2.5, 2.5); }
+  g.fillStyle = '#090D14'; g.fillRect(-400, 720, 1900, 90);
+  g.fillStyle = lin(0, 800, 0, 1700, [[0, '#121A25'], [1, '#2B3644']]); g.fillRect(-400, 800, 1900, 1400);
+  for (let i = 0; i < 9; i++) { g.strokeStyle = 'rgba(232,238,246,0.16)'; g.lineWidth = 5; g.beginPath(); g.moveTo(96 + i * 222 - 111, 880); g.lineTo(-30 + i * 285 - 142, 1470); g.stroke(); }
+  // la barrière : un poste, un panneau bleu au cercle d'étoiles, la lisse rouge et blanche qui se baisse derrière les voitures
+  g.fillStyle = '#1B222C'; g.fillRect(52, 590, 30, 230); g.fillStyle = '#2A3340'; g.beginPath(); g.roundRect(30, 780, 74, 50, 8); g.fill();
+  g.save(); g.translate(67, 800); g.rotate(lerp(-1.25, 0, boom) + 0.03 * jolt(t, T.U + 0.9, 1, 22, 6));
+  for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? '#E9E4DA' : '#D9362B'; g.fillRect(i * 104, -13, 104, 26); } g.restore();
+  g.fillStyle = '#1F3F9A'; g.beginPath(); g.roundRect(118, 560, 150, 110, 10); g.fill(); g.strokeStyle = 'rgba(240,244,250,0.7)'; g.lineWidth = 4; g.stroke();
+  g.fillStyle = '#F2C230'; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; g.beginPath(); g.arc(193 + Math.cos(a) * 34, 615 + Math.sin(a) * 34, 5, 0, TAU); g.fill(); }
+  bulbs(470, 24, 24, t, 0.6);
+  for (let i = 0; i < 4; i++) { const x = 40 + i * 340; g.fillStyle = '#05070A'; g.fillRect(x, 380, 9, 430); glow(x + 4, 384, 240, 'rgba(255,200,120,0.9)', 0.42); g.fillStyle = '#FFE2B0'; g.fillRect(x - 12, 376, 34, 9); }
+  lotCars(t, f);
+  g.restore();
+  if (!MUET) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); label('30–50 % · SOLD ACROSS A BORDER · EU', 420, ss(V.studies - 0.05, V.thirty, t)); g.restore(); }
+  if (t < T.U + 0.2) flash(1 - ss(T.U, T.U + 0.2, t), '0,0,0');
+  vignette(0.45);
+}
+// le compteur à rouleaux d'autrefois : un rouleau de travers trahit la retouche
+function drums(cx, cy, str, off, shake) {
+  const w = 118, h = 168, n = str.length, x0 = cx - n * w / 2;
+  g.fillStyle = '#020304'; g.beginPath(); g.roundRect(x0 - 26, cy - h / 2 - 34, n * w + 52, h + 68, 20); g.fill();
+  g.strokeStyle = '#3A434F'; g.lineWidth = 4; g.beginPath(); g.roundRect(x0 - 26, cy - h / 2 - 34, n * w + 52, h + 68, 20); g.stroke();
+  g.save(); g.beginPath(); g.rect(x0 - 6, cy - h / 2, n * w + 12, h); g.clip();
+  for (let i = 0; i < n; i++) { const last = i === n - 1, dy = (off[i] || 0) + shake * 10 * Math.sin(i * 2.1 + shake * 30), x = x0 + i * w;
+    g.fillStyle = last ? lin(0, cy - h, 0, cy + h, [[0, '#8F8A80'], [0.5, '#EDE8DC'], [1, '#8F8A80']]) : lin(0, cy - h, 0, cy + h, [[0, '#05070A'], [0.5, '#232A33'], [1, '#05070A']]);
+    g.fillRect(x + 3, cy - h, w - 6, 2 * h);
+    g.fillStyle = last ? '#14181E' : '#EDE8DC'; g.font = '700 126px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const d = +str[i]; g.fillText(String(d), x + w / 2, cy + dy + 6); g.fillText(String((d + 9) % 10), x + w / 2, cy + dy + 6 - 150); g.fillText(String((d + 1) % 10), x + w / 2, cy + dy + 6 + 150); }
+  g.fillStyle = lin(0, cy - h / 2, 0, cy + h / 2, [[0, 'rgba(0,0,0,0.7)'], [0.3, 'rgba(0,0,0,0)'], [0.7, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.7)']]); g.fillRect(x0 - 6, cy - h / 2, n * w + 12, h);
+  g.restore();
+}
+function shotD(t) {
+  const k = t - T.D, hard = ss(T.hard, T.hard + 0.2, t), sh = bump(T.noth + 0.12, t, 0.1, 0.5);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0A0F16'], [1, '#05070A']]); g.fillRect(0, 0, 1080, 1920);
+  g.translate(540, 0); g.scale(1 + 0.012 * k, 1 + 0.012 * k); g.translate(-540, 0);
+  g.save(); g.translate(540, 470); g.scale(1.22, 1.22); drums(0, 0, '060214', [0, 19, -11, 0, 0, 5], sh); g.restore();
+  qRing(t, 540 - 177 * 1.22, 470, 150, 150, 0.95 * ss(T.D + 0.35, T.D + 0.6, t), ORANGE);
+  glow(540 - 177 * 1.22, 470, 240, 'rgba(255,107,26,0.9)', 0.25 * ss(T.D + 0.35, T.D + 0.6, t));
+  g.strokeStyle = 'rgba(200,212,226,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(90, 716); g.lineTo(990, 716); g.stroke();
+  g.save(); g.translate(540, 1030); g.scale(2.2, 2.2); g.translate(-(LCD.x + 210), -(LCD.y + 125));
+  lcdPanel(LCD.x, LCD.y, { mode: 'odo', val: String(LO), k: 0 });
+  g.restore();
+  const sx = curve([[T.hard, 300], [T.hard + 0.7, 790], [T.noth, 500], [T.noth + 0.9, 610]], t);
+  qRing(t, sx, 1052, 135, 135, 0.9 * hard, '#FFFFFF');
+  g.restore();
+  if (t < T.D + 0.2) flash(1 - ss(T.D, T.D + 0.2, t), '0,0,0');
+  vignette(0.4);
+}
+// l'étiquette de vidange (statique, collée dans le montant de porte) : écrite à la main ; hot = le kilométrage souligné en orange
+function sticker(cx, cy, s, rot, hot, ink = 1) {
+  g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(s, s);
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.roundRect(-196, -128, 400, 272, 22); g.fill();
+  g.fillStyle = '#F2EEE4'; g.beginPath(); g.roundRect(-200, -136, 400, 272, 22); g.fill();
+  g.fillStyle = '#1F4E8C'; g.beginPath(); g.roundRect(-200, -136, 400, 74, [22, 22, 0, 0]); g.fill();
+  g.fillStyle = '#F4F1EA'; g.font = '800 40px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('OIL CHANGE', 0, -98);
+  g.fillStyle = '#5B6672'; g.font = '700 21px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.fillText('NEXT SERVICE DUE', -176, -36);
+  g.font = '600 19px Inter, Arial, sans-serif'; g.fillText('DATE', -176, 8); g.fillText('MILES', -176, 82);
+  g.strokeStyle = 'rgba(40,50,62,0.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-100, 22); g.lineTo(176, 22); g.moveTo(-100, 104); g.lineTo(176, 104); g.stroke();
+  g.fillStyle = '#1B2A6B'; g.font = 'italic 700 40px "Comic Sans MS", "Segoe Print", cursive'; g.save(); g.translate(-84, 2); g.rotate(-0.04); g.fillText('06 / 25', 0, 0); g.restore();
+  g.save(); g.translate(-92, 74); g.rotate(-0.03); g.globalAlpha = ink; g.fillStyle = hot > 0.5 ? '#C2410C' : '#1B2A6B'; g.font = 'italic 700 62px "Comic Sans MS", "Segoe Print", cursive'; g.fillText('148,000', 0, 0);
+  if (hot > 0.01) { g.strokeStyle = ORANGE; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(-4, 40); g.lineTo(-4 + 262 * hot, 34); g.stroke(); }
+  g.restore();
+  g.restore();
+}
+function shotE1(t) {   // la portière s'ouvre, le plafonnier s'allume ; la lampe trouve l'étiquette
+  const op = sm(T.E, T.E + 0.6, t), kz = sm(T.E + 0.35, T.s1 + 0.2, t), k = t - T.E;
+  const z = lerp(1.0, 1.75, kz) + 0.02 * Math.max(0, t - T.s1), cx = 540, cy = lerp(960, 640, kz);
+  g.save(); camAt(z, cx, cy);
+  g.fillStyle = '#05070A'; g.fillRect(-600, -400, 2300, 2800);
+  // le montant : tôle peinte, joint, gâche, étiquette de pression des pneus (sans texte lisible)
+  g.fillStyle = lin(240, 0, 840, 0, [[0, '#3C4857'], [0.25, '#8B98A8'], [0.75, '#7F8C9C'], [1, '#2E3845']]); g.fillRect(240, -400, 600, 2800);
+  g.fillStyle = '#090C10'; g.fillRect(200, -400, 44, 2800); g.fillRect(836, -400, 60, 2800);
+  g.fillStyle = '#12161C'; g.fillRect(896, -400, 900, 2800);                                           // le siège, dans l'ombre
+  g.fillStyle = '#1A1F27'; g.beginPath(); g.roundRect(930, 500, 420, 1500, 80); g.fill();
+  g.fillStyle = '#0E1217'; g.beginPath(); g.roundRect(470, 1270, 140, 190, 20); g.fill(); g.strokeStyle = '#C9D2DC'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(510, 1330); g.lineTo(510, 1400); g.lineTo(570, 1400); g.lineTo(570, 1330); g.stroke();
+  g.fillStyle = '#EDE8DC'; g.beginPath(); g.roundRect(400, 930, 280, 190, 10); g.fill(); g.fillStyle = '#E5B81F'; g.fillRect(400, 930, 280, 40);
+  g.fillStyle = 'rgba(20,26,34,0.55)'; for (let i = 0; i < 4; i++) { g.fillRect(424, 992 + i * 30, 150 - (i % 2) * 40, 9); g.fillRect(596, 992 + i * 30, 60, 9); }
+  sticker(540, 640, 1, -0.045, 0, 0.22);
+  // la portière qui s'écarte vers la gauche
+  g.fillStyle = '#0B0E13'; g.fillRect(lerp(-600, -1500, op), -400, lerp(1500, 1700, op), 2800);
+  g.fillStyle = '#1D232C'; g.fillRect(lerp(880, 180, op), -400, 20, 2800);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.10 * op; g.fillStyle = '#FFD9A0'; g.fillRect(-600, -400, 2300, 2800); g.restore();
+  g.fillStyle = 'rgba(3,5,8,0.42)'; g.fillRect(-600, -400, 2300, 2800);
+  g.restore();
+  const a = sm(T.s1 - 0.25, T.s1 + 0.2, t);
+  if (a > 0.01) torch(lerp(160, 530, a) + 10 * Math.sin(t * 5.1), lerp(1300, 800, a) + 8 * Math.sin(t * 6.3), 230, 0.85 * a);
+  if (t < T.E + 0.18) flash(1 - ss(T.E, T.E + 0.18, t), '0,0,0');
+  vignette(0.45);
+}
+function shotE2(t) {   // le carnet d'entretien : trois cases tamponnées, la lampe descend
+  const k = t - T.s2;
+  g.save(); camAt(1.12 + 0.05 * k, 540, 930 + 60 * k);
+  g.fillStyle = '#0C0F14'; g.fillRect(-400, -400, 1900, 2800);
+  g.save(); g.translate(540, 960); g.rotate(-0.05);
+  g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(-384, -596, 790, 1230);
+  g.fillStyle = '#EDE6D6'; g.fillRect(-400, -620, 800, 1240);
+  g.fillStyle = '#28323E'; g.fillRect(-400, -620, 800, 96); g.fillStyle = '#F4F1EA'; g.font = '800 44px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('SERVICE RECORD', -360, -570);
+  const R = [['09 / 22', '121,430'], ['11 / 23', '134,870'], ['05 / 25', '147,902']];
+  R.forEach(([d, m], i) => { const y = -480 + i * 356;
+    g.strokeStyle = 'rgba(40,50,62,0.55)'; g.lineWidth = 3; g.strokeRect(-360, y, 720, 320);
+    g.fillStyle = '#5B6672'; g.font = '700 24px Inter, Arial, sans-serif'; g.fillText('DATE', -330, y + 50); g.fillText('MILEAGE', -330, y + 150);
+    g.beginPath(); g.moveTo(-190, y + 70); g.lineTo(40, y + 70); g.moveTo(-190, y + 176); g.lineTo(40, y + 176); g.stroke();
+    g.fillStyle = '#1B2A6B'; g.font = 'italic 700 46px "Comic Sans MS", "Segoe Print", cursive'; g.fillText(d, -180, y + 44); g.font = 'italic 700 60px "Comic Sans MS", "Segoe Print", cursive'; g.fillText(m, -184, y + 142);
+    g.save(); g.translate(210, y + 160); g.rotate(-0.25 + 0.2 * i); g.strokeStyle = 'rgba(31,78,140,0.75)'; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 96, 0, TAU); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 76, 0, TAU); g.stroke();
+    g.fillStyle = 'rgba(31,78,140,0.7)'; g.fillRect(-56, -22, 112, 10); g.fillRect(-44, 0, 88, 10); g.fillRect(-56, 22, 112, 10); g.restore(); });
+  g.restore(); g.restore();
+  torch(500 + 10 * Math.sin(t * 5.1), lerp(560, 1120, sm(T.s2, T.s3 - 0.1, t)), 290, 0.86);
+  vignette(0.4);
+}
+function shotE3(t) {   // la pédale de frein : le caoutchouc usé jusqu'au métal d'un côté
+  const k = t - T.s3;
+  g.save(); camAt(1.08 + 0.07 * k, 540 + 10 * k, 940);
+  g.fillStyle = '#07090C'; g.fillRect(-400, -400, 1900, 2800);
+  g.fillStyle = lin(0, 300, 0, 1700, [[0, '#0B0E13'], [1, '#161A20']]); g.fillRect(-400, 300, 1900, 1800);
+  g.strokeStyle = '#2E3640'; g.lineWidth = 56; g.lineCap = 'round'; g.beginPath(); g.moveTo(470, -200); g.quadraticCurveTo(430, 500, 520, 800); g.stroke();
+  g.strokeStyle = '#59636F'; g.lineWidth = 8; g.beginPath(); g.moveTo(452, -200); g.quadraticCurveTo(412, 500, 502, 800); g.stroke();
+  g.fillStyle = '#20262E'; g.beginPath(); g.roundRect(880, 560, 150, 620, 34); g.fill(); g.fillStyle = 'rgba(255,255,255,0.06)'; for (let i = 0; i < 12; i++) g.fillRect(896, 600 + i * 46, 118, 12);   // l'accélérateur
+  g.save(); g.translate(540, 950); g.rotate(-0.06); g.scale(1.32, 1.32);
+  g.fillStyle = 'rgba(0,0,0,0.6)'; g.beginPath(); g.roundRect(-218, -128, 460, 300, 46); g.fill();
+  g.fillStyle = lin(0, -150, 0, 150, [[0, '#B4BEC9'], [1, '#6F7985']]); g.beginPath(); g.roundRect(-230, -150, 460, 300, 46); g.fill();   // la tôle
+  g.save(); g.beginPath(); g.moveTo(-230, -150); g.lineTo(230, -150); g.lineTo(230, -60); g.bezierCurveTo(120, -40, 60, 30, 10, 60); g.bezierCurveTo(-40, 100, -120, 110, -150, 150); g.lineTo(-230, 150); g.closePath(); g.clip();
+  g.fillStyle = '#262C34'; g.beginPath(); g.roundRect(-230, -150, 460, 300, 46); g.fill();                                                 // le caoutchouc qui reste
+  for (let i = 0; i < 7; i++) { g.fillStyle = '#3F4853'; g.fillRect(-206, -122 + i * 40, 412, 16); g.fillStyle = 'rgba(255,255,255,0.16)'; g.fillRect(-206, -122 + i * 40, 412, 4); }
+  g.restore();
+  g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; for (let i = 0; i < 9; i++) { const x = 40 + rnd(i * 3.7) * 160, y = 10 + rnd(i * 5.1) * 110; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30 + 30 * rnd(i), y - 8 + 16 * rnd(i * 2)); g.stroke(); }
+  g.restore(); g.restore();
+  torch(585 + 10 * Math.sin(t * 5.1), 990 + 8 * Math.sin(t * 6.3), 400, 0.8);
+  qRing(t, 690, 1040, 190, 140, 0.9 * ss(T.s3 + 0.18, T.s3 + 0.35, t), ORANGE);
+  vignette(0.4);
+}
+function shotF(t) {   // la preuve : en haut l'afficheur, en bas l'étiquette
+  const k = t - T.F, low = sm(T.f2, T.f2 + 0.3, t), hot = sm(T.hot, T.hot + 0.45, t), pop = bump(T.hot + 0.2, t, 0.15, 0.4);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = '#05070A'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.beginPath(); g.rect(0, 0, 1080, 800); g.clip();
+  g.fillStyle = lin(0, 0, 0, 800, [[0, '#0B1017'], [1, '#070A0F']]); g.fillRect(0, 0, 1080, 800);
+  const z1 = 2.05 + 0.02 * k; g.translate(540, 480); g.scale(z1, z1); g.translate(-(LCD.x + 210), -(LCD.y + 125)); lcdPanel(LCD.x, LCD.y, { mode: 'odo', val: String(LO), k: 0 });
+  g.restore();
+  g.save(); g.beginPath(); g.rect(0, 800, 1080, 1120); g.clip();
+  g.fillStyle = lin(0, 0, 1080, 0, [[0, '#3C4857'], [0.3, '#8B98A8'], [0.7, '#7F8C9C'], [1, '#2E3845']]); g.fillRect(0, 800, 1080, 1120);
+  sticker(540, 1085, 1.85 + 0.02 * k + 0.05 * pop, -0.045, hot);
+  g.fillStyle = `rgba(3,5,8,${0.9 * (1 - low)})`; g.fillRect(0, 800, 1080, 1120);
+  g.restore();
+  if (low > 0.01) { g.save(); g.beginPath(); g.rect(0, 800, 1080, 1120); g.clip(); g.fillStyle = rad(560 + 8 * Math.sin(t * 5.1), 1130, 300, 760, [[0, 'rgba(3,5,8,0)'], [1, `rgba(3,5,8,${0.8 * low})`]]); g.fillRect(0, 800, 1080, 1120); g.restore(); }
+  g.fillStyle = '#05070A'; g.fillRect(0, 792, 1080, 16);
+  glow(600, 1260, 420, 'rgba(255,107,26,0.9)', 0.22 * hot);
+  g.restore();
+  if (t < T.F + 0.16) flash(1 - ss(T.F, T.F + 0.16, t), '0,0,0');
+  vignette(0.3);
+}
+function shotG(t) {   // retour à l'afficheur : et le tien ?
+  const k = sm(T.G, T.G + 1.3, t), q = ss(T.q, T.q + 0.2, t), fl = t > T.q + 0.15 && ((t - T.q) * 7) % 1 < 0.22 ? 0.35 : 1;
+  g.save(); camAt(lerp(1.25, 2.3, k) + 0.02 * (t - T.G), lerp(540, 556, k), lerp(1240, 1384, k) + 1.5 * Math.sin(t * 2.2));
+  cabin(t, { mode: 'odo', val: String(LO), k: 0, dim: fl, dome: 1 - 0.6 * k });
+  qRing(t, LCD.x + 232, LCD.y + 135, 190, 78, 0.95 * q, '#FFFFFF');
+  g.restore();
+  if (t < T.G + 0.2) flash(1 - ss(T.G, T.G + 0.2, t), '0,0,0');
+  vignette(0.5);
+}
+// ------------------------------------------------------------------ sous-titres = mots dits
+function subCap(str, t, a, b, who, nxt) {
+  const e = Math.min(b + 0.12, nxt - 0.01); const al = ss(a - 0.02, a + 0.03, t) * (1 - ss(e - 0.05, e, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 78, y = 1450, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['press', T.press], ['wide', T.wide], ['push', T.push], ['tap0', T.tap[0]], ['tap1', T.tap[1]], ['zoom', T.zoom], ['B', T.B], ['roll0', T.roll[0]], ['roll1', T.roll[1]],
+  ['C', T.C], ['U', T.U], ['boom', T.U + 0.9], ['f30', T.f30], ['f50', T.f50], ['D', T.D], ['hard', T.hard], ['noth', T.noth], ['E', T.E], ['s1', T.s1], ['s2', T.s2], ['s3', T.s3],
+  ['F', T.F], ['f2', T.f2], ['hot', T.hot], ['G', T.G], ['q', T.q]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.U) shotC(t); else if (t < T.D) shotU(t); else if (t < T.E) shotD(t);
+  else if (t < T.s2) shotE1(t); else if (t < T.s3) shotE2(t); else if (t < T.F) shotE3(t); else if (t < T.G) shotF(t); else shotG(t);
+  grain(Math.floor(t * 12), 0.035);
+  if (!MUET) SEGS.forEach(([a, b, s, who], i) => subCap(s, t, a, b, who, i + 1 < SEGS.length ? SEGS[i + 1][0] : 99));
+}
+window.draw = draw; draw(0);
+</script></body></html>
