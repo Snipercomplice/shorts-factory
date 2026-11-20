@@ -1,0 +1,16 @@
+{
+ "id": "jauge_huile",
+ "sujet": "Lire la jauge d'huile juste après avoir coupé le moteur : elle lit bas, on rajoute, 5 min plus tard trop-plein",
+ "objet": ["dipstick", "oil", "engine"],
+ "probleme": ["low", "overfill", "overfilling", "over the line", "too much"],
+ "enjeu_type": "panne",
+ "enjeu": "trop-plein d'huile : fuites et dommages moteur (Honda, Mazda)",
+ "croyance": "la jauge lue tout de suite dit le vrai niveau ; si elle est basse, on rajoute",
+ "mecanisme": "juste après l'arrêt, une partie de l'huile est encore dans le haut du moteur et redescend vers le carter pendant ~5 min",
+ "reponse": ["wait five minutes", "five minutes", "wait"],
+ "geste": "moteur coupé, sol plat, attendre 5 minutes, essuyer, replonger, lire",
+ "source": "Mazda CX-5 2025 Inspecting Engine Oil Level ; Toyota OM04051U Checking the engine oil ; Honda Adding Oil",
+ "scene": "nuit, capot ouvert, baladeuse, la narratrice tient la jauge",
+ "cible": "le parent ou conjoint qui vérifie l'huile à chaque plein, moteur chaud (jamais dit)",
+ "scene_en": "Night, hood open under a work lamp; she's holding the dipstick she just pulled."
+}

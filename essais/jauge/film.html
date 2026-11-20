@@ -1,0 +1,418 @@
+<!doctype html>
+<!-- Reel « jauge d'huile lue trop tôt » (en_ep86_dipstick). Pitch accepté par h le 20/11 (pitchs/2026-11-20_jauge_huile.md),
+     carter qui parle (h 10:24 « Vasy ! ») : une réplique, sans visage, l'objet seul éclairé.
+     Fonctions (recette en fonctions, PR #506 ; synthèse des décortiquages du 20/11) :
+       A  0 → B     F0 l'état d'après : la jauge en gros plan, l'huile AU-DESSUS du trou du haut (orange), une goutte tombe ;
+                    sur « said low » le souvenir du niveau bas passe en fantôme bleu, puis l'huile revient au-dessus (« over the line »)
+       B            l'aveu : la bouteille verse un quart dans le goulot ; la jauge du haut (bande) monte de « bas » vers le milieu
+       C  « But »   coupe dans le mouvement de la plongée : on entre dans le moteur en coupe ; l'huile brille encore en haut
+                    (culasse) et ruisselle dans les retours vers le carter ; la jauge du haut continue de monter seule
+       D  carter    la caméra glisse vers le carter, qui parle (surface qui vibre avec la voix) ; le niveau passe le trou du haut
+       E  Honda     fuite au joint du carter, tache qui grandit ; étiquette fine HONDA OWNER'S MANUAL
+       F  « when? » la jauge tenue au-dessus de son tube ; un chrono vide apparaît (la question se voit)
+       G  geste     moteur qui tourne puis s'arrête (« engine off »), le moteur penché se remet à plat (« flat ground »),
+                    le chrono fait 5 min pendant que l'huile redescend (« wait five minutes ») ; puis chiffon, on replonge, on lit
+       H  fin       la jauge entre les deux trous ; la bouteille reste fermée ; carton « WAIT 5 MIN » ; coupe 1,2 s après la voix
+     Faits : Mazda CX-5 2025 et Toyota OM04051U (attendre ~5 min que l'huile redescende) ; Honda (« Overfilling the engine oil
+     may result in leaks and engine damage »). Le moteur en coupe est un schéma : retours d'huile et carter = principe exact ;
+     aucun contact vilebrequin/huile montré (non sourcé).
+     Rendu : node tools/rendu_html.mjs essais/jauge/film.html sortie.mp4 --fps 30 --timeline essais/jauge/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js" onerror="void 0"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const LINE = 'rgba(220,230,242,0.85)', WARM = '255,214,160', ICE = '#9FC3E8';
+const OIL = '#C98A1E', OIL_L = '#F2B54A', OIL_D = '#7A4A0C';
+const V = window.VOIX;
+const SEGS = window.SEGS;
+// ------------------------------------------------------------------ temps
+const T = {};
+T.drop0 = 0.32; T.ghost = [V.said - 0.05, V.now - 0.05];
+T.B = V.between - 0.30;                      // coupe A→B sur la chute de la goutte
+T.pour = [V.poured - 0.1, V.right - 0.15]; T.lift = V.right;
+T.C = V.but - 0.18;                          // plongée dans le goulot (mouvement commencé dans B)
+T.flow = V.oil - 0.2;
+T.D = V.hold - 0.35;                         // la caméra glisse vers le carter
+T.E = V.honda - 0.25;
+T.leak = V.leaks - 0.1; T.damage = V.engine;
+T.F = V.so - 0.25;
+T.G = V.engOff - 0.25; T.off = V.engOff + 0.25; T.flat = V.flat; T.wait = [V.wait, V.minutes + 0.35];
+T.G2 = V.wipe - 0.35; T.wipe = V.wipe; T.dip = V.dip; T.read = V.read;
+T.H = V.the2 - 0.35; T.carton = V.early - 0.15; T.end = V.fin + 1.2;
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.E, T.F, T.G, T.G2, T.H, T.end];
+
+// niveau lu sur la jauge : 0 = sous le trou du bas, 1 = trou du bas (MIN), 2 = trou du haut (MAX), 2.5 = trop plein
+function level(t) {
+  if (t < T.B) return 2.5;
+  if (t < T.G) return curve([[T.B, 0.35], [T.pour[0], 0.35], [T.pour[1], 1.25], [T.flow, 1.3], [V.filling, 2.0], [V.panEnd + 0.2, 2.5]], t);
+  return curve([[T.G, 0.55], [T.off, 0.55], [T.wait[0], 0.7], [T.wait[1], 1.55]], t);   // le bon jour : lu après 5 min, entre les trous
+}
+// ------------------------------------------------------------------ aides
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.04) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { const x = rnd(seed * 7 + i) * 1080, y = rnd(seed * 13 + i * 3.1) * 1920; g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function smallCaps(s, x, y, size, col, a, align = 'center') { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `600 ${size}px Inter, Arial, sans-serif`; g.letterSpacing = '5px'; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
+function camAt(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); }
+const GL = '#15171C', GL2 = '#282C33', GRIP = '#3B4048';
+function fist(x, y, ang, s, from) {
+  const wx = x - Math.cos(ang) * 120 * s, wy = y - Math.sin(ang) * 120 * s;
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = '#0B0D11'; g.lineWidth = 150 * s; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wx, wy); g.stroke();
+  g.strokeStyle = '#1A1D23'; g.lineWidth = 128 * s; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wx, wy); g.stroke();
+  g.strokeStyle = `rgba(${WARM},0.10)`; g.lineWidth = 16 * s; g.beginPath(); g.moveTo(from[0] - 30 * s, from[1] - 30 * s); g.lineTo(wx - 30 * s, wy - 30 * s); g.stroke();
+  g.restore();
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
+  g.fillStyle = '#2B2F36'; g.beginPath(); g.roundRect(-150, -66, 46, 132, 12); g.fill();
+  g.fillStyle = lin(-100, -60, 60, 60, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-108, -60); g.bezierCurveTo(-40, -76, 30, -72, 56, -58); g.bezierCurveTo(78, -30, 80, 30, 58, 60); g.bezierCurveTo(20, 74, -50, 74, -108, 60); g.closePath(); g.fill();
+  g.strokeStyle = `rgba(${WARM},0.16)`; g.lineWidth = 3; g.beginPath(); g.moveTo(-90, -46); g.bezierCurveTo(-30, -60, 30, -56, 54, -40); g.stroke();
+  for (let i = 0; i < 4; i++) { const yy = -48 + i * 32;
+    g.fillStyle = lin(40, yy, 100, yy, [[0, GL2], [1, GL]]); g.beginPath(); g.roundRect(34, yy - 15, 62 - i * 3, 30, 15); g.fill();
+    g.fillStyle = GRIP; g.beginPath(); g.roundRect(30, yy - 11, 22, 22, 7); g.fill(); }
+  g.fillStyle = lin(-40, 60, 40, 100, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-40, 52); g.bezierCurveTo(-10, 84, 40, 96, 74, 82); g.bezierCurveTo(84, 74, 78, 62, 60, 60); g.bezierCurveTo(30, 60, 0, 50, -30, 40); g.fill();
+  g.restore();
+}
+// ------------------------------------------------------------------ fond : compartiment moteur de nuit, baladeuse en haut à gauche
+function bay(t, blur = 10, shade = 0) {
+  g.save(); g.fillStyle = lin(0, 0, 0, 1920, [[0, '#141A23'], [1, '#07090D']]); g.fillRect(0, 0, 1080, 1920);
+  g.filter = `blur(${blur}px)`;
+  // cache-culbuteurs, durites, réservoirs : masses floues
+  g.fillStyle = '#20262F'; g.beginPath(); g.roundRect(-80, 1180, 760, 420, 60); g.fill();
+  g.fillStyle = '#1A2028'; g.beginPath(); g.roundRect(640, 1300, 560, 520, 50); g.fill();
+  g.strokeStyle = '#11151B'; g.lineWidth = 46; g.beginPath(); g.moveTo(-40, 520); g.bezierCurveTo(300, 600, 500, 380, 1120, 470); g.stroke();
+  g.fillStyle = '#2A2F37'; g.beginPath(); g.ellipse(860, 700, 150, 110, 0, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(244,241,234,0.08)'; g.beginPath(); g.ellipse(840, 670, 70, 40, -0.3, 0, TAU); g.fill();
+  g.filter = 'none';
+  glow(170, 140, 900, `rgba(${WARM},0.30)`, 1);
+  if (shade) { g.fillStyle = `rgba(4,6,10,${shade})`; g.fillRect(0, 0, 1080, 1920); }
+  g.restore();
+}
+// ------------------------------------------------------------------ la jauge (lame d'acier) vue de près ; L = niveau (0..2.5)
+// la lame va du point (0,0) (pointe) vers le haut sur la longueur len ; trous MIN à y=-H1, MAX à y=-H2
+const H1 = 150, H2 = 330, HOLE = 22;
+function lvlY(L) { return L <= 1 ? -lerp(40, H1, L) : L <= 2 ? -lerp(H1, H2, L - 1) : -lerp(H2, H2 + 150, (L - 2) / 0.5); }
+function blade(L, o = {}) {
+  const w = o.w || 96, len = o.len || 1400, clean = o.clean || 0, ghost = o.ghost || 0, hot = o.hot || 0, wipe = o.wipe ?? 1, labels = o.labels || 0;
+  g.save();
+  // ombre portée
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.roundRect(-w / 2 + 18, -len + 22, w, len, [w / 2, w / 2, w / 2, w / 2]); g.fill();
+  // acier
+  g.fillStyle = lin(-w / 2, 0, w / 2, 0, [[0, '#5D6672'], [0.22, '#C9D1DA'], [0.5, '#8E98A4'], [0.78, '#E3E8EE'], [1, '#606976']]);
+  g.beginPath(); g.moveTo(-w / 2, -len); g.lineTo(w / 2, -len); g.lineTo(w / 2, -w * 0.3); g.quadraticCurveTo(w / 2, 0, 0, 0); g.quadraticCurveTo(-w / 2, 0, -w / 2, -w * 0.3); g.closePath(); g.fill();
+  // zone hachurée entre les trous
+  g.save(); g.beginPath(); g.rect(-w / 2 + 10, -H2, w - 20, H2 - H1); g.clip(); g.strokeStyle = 'rgba(40,46,54,0.55)'; g.lineWidth = 3;
+  for (let k = -H2 - w; k < -H1 + w; k += 18) { g.beginPath(); g.moveTo(-w / 2, k); g.lineTo(w / 2, k + w * 0.8); g.stroke(); } g.restore();
+  // trous
+  for (const hy of [-H1, -H2]) { g.fillStyle = '#0B0E13'; g.beginPath(); g.arc(0, hy, HOLE, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 2; g.beginPath(); g.arc(0, hy, HOLE + 2, Math.PI * 0.9, Math.PI * 1.7); g.stroke(); }
+  if (labels > 0.01) { g.save(); g.globalAlpha = labels * 0.8; g.fillStyle = '#3A424D'; g.font = '700 26px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('MAX', 0, -H2 - 46); g.fillText('MIN', 0, -H1 + 46); g.restore(); }
+  // huile : de la pointe jusqu'au niveau, bord irrégulier
+  const drawOil = (Ly, col, hiCol, alpha, edgeSeed) => {
+    g.save(); g.globalAlpha = alpha; g.beginPath(); g.moveTo(-w / 2, -w * 0.3); g.quadraticCurveTo(-w / 2, 0, 0, 0); g.quadraticCurveTo(w / 2, 0, w / 2, -w * 0.3);
+    g.lineTo(w / 2, Ly); for (let i = 10; i >= 0; i--) { const x = -w / 2 + w * i / 10; g.lineTo(x, Ly - 10 * Math.sin(i * 1.7 + edgeSeed) - 6 * rnd(i + edgeSeed)); }
+    g.closePath(); g.fillStyle = col; g.fill(); g.clip();
+    g.fillStyle = hiCol; g.fillRect(-w * 0.18, Ly - 20, w * 0.12, -Ly + 20); g.restore(); };
+  if (wipe > 0.01) {
+    const Ly = lvlY(L);
+    drawOil(Ly, `rgba(201,138,30,0.82)`, 'rgba(255,226,160,0.55)', wipe, 3.1);
+    if (L > 2.02) {   // l'excès au-dessus du trou du haut, en orange (élément critique)
+      g.save(); g.beginPath(); g.rect(-w, Ly - 20, w * 2, -H2 - Ly + 20); g.clip(); drawOil(Ly, 'rgba(255,107,26,0.95)', 'rgba(255,200,150,0.6)', wipe, 3.1); g.restore();
+      glow(0, (Ly - H2) / 2, 160, 'rgba(255,107,26,0.55)', 0.6 * wipe * (0.7 + 0.3 * hot)); }
+  }
+  if (ghost > 0.01) { g.save(); g.globalAlpha = ghost; const Ly = lvlY(0.3);
+    g.strokeStyle = ICE; g.lineWidth = 9; g.setLineDash([22, 14]); g.beginPath(); g.moveTo(-w / 2 - 40, Ly); g.lineTo(w / 2 + 40, Ly); g.stroke(); g.setLineDash([]);
+    g.fillStyle = 'rgba(159,195,232,0.55)'; g.beginPath(); g.roundRect(-w / 2, Ly, w, -Ly, [0, 0, w / 2, w / 2]); g.fill(); g.restore(); }
+  for (const hy of [-H1, -H2]) { g.fillStyle = 'rgba(11,14,19,0.75)'; g.beginPath(); g.arc(0, hy, HOLE, 0, TAU); g.fill(); }
+  // reflet d'arête
+  g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2 - 6, -len); g.lineTo(w / 2 - 6, -w * 0.3); g.stroke();
+  g.restore();
+}
+function drop(x, y, s, a = 1) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s);
+  g.fillStyle = rad(-4, -4, 2, 26, [[0, OIL_L], [0.6, OIL], [1, OIL_D]]); g.beginPath(); g.moveTo(0, -30); g.bezierCurveTo(14, -10, 18, 6, 0, 18); g.bezierCurveTo(-18, 6, -14, -10, 0, -30); g.fill();
+  g.fillStyle = 'rgba(255,240,210,0.8)'; g.beginPath(); g.ellipse(-5, 2, 4, 6, 0.4, 0, TAU); g.fill(); g.restore(); }
+// ------------------------------------------------------------------ la bande du haut : la jauge, toujours lisible (de B à H)
+function stripGauge(t, a) {
+  if (a < 0.01) return; const L = level(t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  g.fillStyle = 'rgba(6,9,13,0.78)'; g.beginPath(); g.roundRect(60, 140, 960, 190, 32); g.fill();
+  g.translate(985, 235); g.rotate(-Math.PI / 2); g.scale(0.85, 0.85); blade(L, { w: 130, len: 1050, labels: 1, hot: L > 2 ? 1 : 0 });
+  g.restore();
+}
+// ------------------------------------------------------------------ le chrono (question « when? » puis 5 min)
+function stopwatch(t, x, y, r, a, k, blink = 0) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y);
+  g.fillStyle = 'rgba(6,9,13,0.8)'; g.beginPath(); g.arc(0, 0, r + 18, 0, TAU); g.fill();
+  g.fillStyle = '#C9D1DA'; g.fillRect(-14, -r - 44, 28, 26); g.beginPath(); g.roundRect(-26, -r - 56, 52, 16, 6); g.fill();
+  g.strokeStyle = 'rgba(220,230,242,0.35)'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke();
+  for (let i = 0; i < 5; i++) { const an = -Math.PI / 2 + i / 5 * TAU; g.strokeStyle = 'rgba(220,230,242,0.7)'; g.lineWidth = 4; g.beginPath(); g.moveTo(Math.cos(an) * (r - 22), Math.sin(an) * (r - 22)); g.lineTo(Math.cos(an) * (r - 8), Math.sin(an) * (r - 8)); g.stroke(); }
+  if (k > 0) { g.strokeStyle = ORANGE; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + k * TAU); g.stroke(); }
+  const an = -Math.PI / 2 + k * TAU + blink * 0.35 * Math.sin(t * 9);
+  g.strokeStyle = '#FFFFFF'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(an) * (r - 26), Math.sin(an) * (r - 26)); g.stroke();
+  g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(0, 0, 9, 0, TAU); g.fill();
+  if (k >= 0.999) { g.fillStyle = '#FFFFFF'; g.font = '800 40px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('5:00', 0, r * 0.5); }
+  g.restore();
+}
+// ------------------------------------------------------------------ le moteur en coupe (coordonnées « moteur », 1080 de large)
+// culasse 600-800, bloc 800-1180, carter-moteur 1180-1320, carter d'huile 1320-1500 ; tube de jauge à droite
+const PAN = { x0: 250, x1: 830, top: 1320, bot: 1500 };
+const MINY = 1462, MAXY = 1412;   // niveau d'huile dans le carter pour L=1 et L=2
+const panLevelY = L => L <= 1 ? lerp(1490, MINY, L) : lerp(MINY, MAXY, Math.min(L, 2.6) - 1);
+const PASS = [[[300, 780], [278, 900], [272, 1060], [268, 1200], [270, 1330]], [[780, 780], [802, 900], [808, 1060], [812, 1200], [810, 1330]]];
+function along(path, u) { const n = path.length - 1, i = Math.min(n - 1, Math.floor(u * n)), f = u * n - i; return [lerp(path[i][0], path[i + 1][0], f), lerp(path[i][1], path[i + 1][1], f)]; }
+function engine(t, o) {
+  const L = o.L, topOil = o.topOil ?? 0, flow = o.flow ?? 0, crank = o.crank ?? 0, leak = o.leak ?? 0, talk = o.talk ?? 0, hot = o.hot ?? 0, tilt = o.tilt ?? 0, labels = o.labels ?? 0;
+  g.save(); g.translate(540, 1500); g.rotate(tilt); g.translate(-540, -1500);
+  const metal = (x0, y0, x1, y1) => lin(x0, y0, x1, y1, [[0, '#3A414B'], [0.5, '#555E6A'], [1, '#2C323A']]);
+  // carter d'huile (dessiné d'abord : l'huile dedans)
+  g.fillStyle = '#1B2027'; g.beginPath(); g.moveTo(PAN.x0, PAN.top); g.lineTo(PAN.x1, PAN.top); g.lineTo(PAN.x1 - 30, PAN.bot); g.lineTo(PAN.x0 + 30, PAN.bot); g.closePath(); g.fill();
+  // huile du carter : surface horizontale dans le monde (compense l'inclinaison), vibre quand le carter parle
+  const ly = panLevelY(L);
+  g.save(); g.beginPath(); g.moveTo(PAN.x0 + 8, PAN.top); g.lineTo(PAN.x1 - 8, PAN.top); g.lineTo(PAN.x1 - 36, PAN.bot - 8); g.lineTo(PAN.x0 + 36, PAN.bot - 8); g.closePath(); g.clip();
+  g.translate(540, ly); g.rotate(-tilt);
+  g.beginPath(); g.moveTo(-500, 400); g.lineTo(-500, 0);
+  for (let x = -500; x <= 500; x += 20) g.lineTo(x, Math.sin(x * 0.03 + t * 7) * (2 + 9 * talk) + Math.sin(x * 0.011 - t * 3) * 3 * talk);
+  g.lineTo(500, 400); g.closePath();
+  g.fillStyle = lin(0, 0, 0, 120, [[0, OIL_L], [0.25, OIL], [1, OIL_D]]); g.fill();
+  if (L > 2.02) { g.save(); g.clip(); g.fillStyle = `rgba(255,107,26,${0.55 + 0.25 * hot})`; g.fillRect(-500, -20, 1000, panLevelY(2) - ly + 20); g.restore(); }
+  g.restore();
+  glow(540, ly + 30, 340, `rgba(242,181,74,${0.25 + 0.35 * talk})`, 0.8);
+  g.strokeStyle = '#59616C'; g.lineWidth = 8; g.beginPath(); g.moveTo(PAN.x0, PAN.top); g.lineTo(PAN.x0 + 30, PAN.bot); g.lineTo(PAN.x1 - 30, PAN.bot); g.lineTo(PAN.x1, PAN.top); g.stroke();
+  // bloc et carter-moteur
+  g.fillStyle = metal(200, 0, 880, 0);
+  g.beginPath(); g.moveTo(240, 800); g.lineTo(840, 800); g.lineTo(860, 1180); g.lineTo(830, 1320); g.lineTo(250, 1320); g.lineTo(220, 1180); g.closePath(); g.fill();
+  // joint carter / bloc
+  g.fillStyle = '#12161B'; g.fillRect(244, 1314, 592, 10);
+  // cylindre, piston, bielle, vilebrequin
+  g.fillStyle = '#11151A'; g.fillRect(400, 800, 280, 360); g.beginPath(); g.ellipse(540, 1240, 170, 110, 0, 0, TAU); g.fill();
+  const ca = crank, cx = 540 + Math.cos(ca) * 70, cy = 1240 + Math.sin(ca) * 70, py = cy - 260 + 0 * Math.abs(Math.sin(ca));
+  g.strokeStyle = '#8A939F'; g.lineWidth = 34; g.lineCap = 'round'; g.beginPath(); g.moveTo(540, py + 40); g.lineTo(cx, cy); g.stroke();
+  g.fillStyle = lin(410, py, 670, py, [[0, '#7D8692'], [0.5, '#C2CAD3'], [1, '#6E7783']]); g.beginPath(); g.roundRect(410, py - 30, 260, 100, 10); g.fill();
+  g.fillStyle = '#2A3038'; for (let i = 0; i < 3; i++) g.fillRect(410, py - 18 + i * 14, 260, 4);
+  g.fillStyle = '#6E7783'; g.beginPath(); g.arc(540, 1240, 56, 0, TAU); g.fill();
+  g.save(); g.translate(540, 1240); g.rotate(ca); g.fillStyle = '#4C545F'; g.beginPath(); g.arc(0, 0, 100, Math.PI * 0.62, Math.PI * 1.38); g.closePath(); g.fill(); g.restore();
+  g.fillStyle = '#9AA3AE'; g.beginPath(); g.arc(cx, cy, 24, 0, TAU); g.fill();
+  // culasse + cache-culbuteurs
+  g.fillStyle = metal(220, 0, 860, 0); g.beginPath(); g.roundRect(220, 600, 640, 210, 18); g.fill();
+  g.fillStyle = '#2B3038'; g.beginPath(); g.roundRect(250, 520, 580, 100, [40, 40, 6, 6]); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 4; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(300 + i * 90, 540); g.lineTo(300 + i * 90, 600); g.stroke(); }
+  g.fillStyle = '#1A1F26'; g.beginPath(); g.roundRect(350, 470, 70, 60, 8); g.fill();   // goulot
+  g.fillStyle = '#11151A'; g.beginPath(); g.roundRect(260, 640, 560, 150, 12); g.fill();
+  for (const x of [420, 660]) { g.fillStyle = '#7D8692'; g.beginPath(); g.arc(x, 690, 34, 0, TAU); g.fill(); g.fillStyle = '#5C6570'; g.beginPath(); g.ellipse(x, 712, 30, 44, 0, 0, TAU); g.fill(); }
+  // l'huile encore en haut : film brillant sur le fond de culasse, flaques dans les cames
+  if (topOil > 0.01) { g.save(); g.globalAlpha = topOil;
+    g.fillStyle = lin(0, 740, 0, 790, [[0, OIL_L], [1, OIL]]); g.beginPath(); g.moveTo(262, 790); g.lineTo(262, 770 - 4 * Math.sin(t * 3)); g.bezierCurveTo(400, 752, 680, 756, 818, 770 + 4 * Math.sin(t * 3 + 1)); g.lineTo(818, 790); g.closePath(); g.fill();
+    for (const x of [420, 660]) { g.fillStyle = 'rgba(242,181,74,0.85)'; g.beginPath(); g.ellipse(x, 752, 44, 10, 0, 0, TAU); g.fill(); }
+    glow(540, 770, 360, 'rgba(242,181,74,0.5)', 0.8); g.restore(); }
+  // retours d'huile (canaux) et gouttes qui descendent
+  for (const p of PASS) { g.strokeStyle = '#0D1014'; g.lineWidth = 26; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+  if (flow > 0.01) for (let s = 0; s < 2; s++) for (let i = 0; i < 9; i++) {
+    const u = ((t * 0.55 + i / 9 + s * 0.37) % 1); const [x, y] = along(PASS[s], u);
+    g.save(); g.globalAlpha = flow; g.strokeStyle = 'rgba(242,181,74,0.55)'; g.lineWidth = 10; g.beginPath(); const [x2, y2] = along(PASS[s], Math.max(0, u - 0.06)); g.moveTo(x2, y2); g.lineTo(x, y); g.stroke(); g.restore();
+    drop(x, y, 0.55, flow); }
+  // tube et lame de jauge dans le carter
+  g.strokeStyle = '#2A3038'; g.lineWidth = 30; g.beginPath(); g.moveTo(900, 470); g.bezierCurveTo(900, 900, 860, 1200, 760, 1490); g.stroke();
+  g.strokeStyle = '#5A636E'; g.lineWidth = 6; g.beginPath(); g.moveTo(760, MAXY - 60); g.lineTo(752, 1494); g.stroke();
+  for (const [yy, lab] of [[MINY, 'MIN'], [MAXY, 'MAX']]) { g.strokeStyle = '#DCE6F2'; g.lineWidth = 4; g.beginPath(); g.moveTo(738, yy); g.lineTo(778, yy); g.stroke();
+    if (labels > 0.01 && !MUET) { g.save(); g.globalAlpha = labels; g.fillStyle = '#DCE6F2'; g.font = '700 26px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, 790, yy); g.restore(); } }
+  g.fillStyle = '#E8A21C'; g.beginPath(); g.roundRect(872, 420, 56, 56, 16); g.fill(); g.strokeStyle = '#E8A21C'; g.lineWidth = 10; g.beginPath(); g.arc(900, 404, 28, 0, TAU); g.stroke();
+  // fuite au joint (droite) + tache au sol
+  if (leak > 0.01) { for (let i = 0; i < 4; i++) { const u = ((t - T.leak) * 0.8 + i / 4) % 1; if (t < T.leak + i * 0.25) continue;
+      drop(836 + 4 * Math.sin(i), 1326 + u * 260, 0.7, leak * (u < 0.85 ? 1 : (1 - u) / 0.15)); }
+    g.fillStyle = 'rgba(201,138,30,0.75)'; g.beginPath(); g.moveTo(838, 1318); g.bezierCurveTo(846, 1340, 836, 1380, 832, 1400); g.lineTo(826, 1380); g.bezierCurveTo(830, 1350, 826, 1334, 834, 1318); g.globalAlpha = leak; g.fill(); g.globalAlpha = 1;
+    const st = cl((t - T.leak) / 2.5) * leak; g.fillStyle = `rgba(122,74,12,${0.8 * st})`; g.beginPath(); g.ellipse(838, 1600, 40 + 90 * st, 12 + 18 * st, 0, 0, TAU); g.fill(); }
+  // reflets de baladeuse
+  g.strokeStyle = `rgba(${WARM},0.18)`; g.lineWidth = 5; g.beginPath(); g.moveTo(230, 610); g.lineTo(230, 1170); g.stroke();
+  g.restore();
+}
+// ------------------------------------------------------------------ plans
+function shotA(t) {   // F0 : la jauge, trop pleine, une goutte tombe ; souvenir du niveau bas en fantôme ; puis « over the line »
+  bay(t, 14, 0.15);
+  const z = 1 + 0.035 * t + 0.07 * Math.sin(Math.PI * ss(T.ghost[1] - 0.05, T.ghost[1] + 0.5, t)) - 0.05 * Math.sin(Math.PI * ss(T.ghost[0], T.ghost[0] + 0.4, t)), sway = 0.02 * Math.sin(t * 1.3);
+  g.save(); camAt(z, 520, 1000);
+  g.save(); g.translate(470, 1270); g.rotate(0.30 + sway);
+  const ghost = ss(T.ghost[0], T.ghost[0] + 0.12, t) * (1 - ss(T.ghost[1] - 0.15, T.ghost[1] + 0.05, t));
+  const back = 1 - 0.85 * ghost;    // pendant le souvenir, l'huile s'efface presque (elle « lisait bas »)
+  blade(2.5, { w: 190, len: 1500, wipe: back, ghost, hot: ss(V.over, V.line, t) });
+  // goutte qui se forme à la pointe et tombe (0,32 s) ; une seconde à la fin du plan (raccord sur la chute)
+  for (const [t0, t1] of [[-0.6, T.drop0], [T.B - 0.75, T.B - 0.05]]) {
+    const grow = ss(t0, t1, t), fall = t - t1;
+    if (fall < 0) drop(0, 14 + 10 * grow, 0.4 + 0.8 * grow, 1);
+    else if (fall < 0.7) drop(0, 30 + 1800 * fall * fall, 1.2, 1 - ss(0.5, 0.7, fall)); }
+  g.restore();
+  // poing ganté qui tient la lame en haut
+  { const a = 0.30 + sway, d = 1180; fist(470 + Math.sin(a) * d, 1270 - Math.cos(a) * d, Math.PI / 2 + a, 1.1, [1350, -350]); }
+  g.restore();
+  vignette(0.5);
+}
+function shotB(t) {   // l'aveu : le quart versé dans le goulot ; finit en plongée vers le goulot
+  bay(t, 12, 0.1);
+  const dive = ss(T.C - 0.45, T.C + 0.02, t), z = 1 + 0.02 * (t - T.B) + 2.6 * dive * dive;
+  g.save(); camAt(z, 520, 1150);
+  // cache-culbuteurs en gros plan
+  g.fillStyle = lin(0, 900, 0, 1700, [[0, '#3B434E'], [1, '#1E232A']]); g.beginPath(); g.roundRect(60, 960, 960, 760, 60); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 10; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(140 + i * 130, 1000); g.lineTo(140 + i * 130, 1680); g.stroke(); }
+  glow(300, 980, 600, `rgba(${WARM},0.22)`, 1);
+  // goulot
+  g.fillStyle = '#14181E'; g.beginPath(); g.ellipse(520, 1150, 120, 52, 0, 0, TAU); g.fill();
+  g.strokeStyle = '#6D7682'; g.lineWidth = 16; g.beginPath(); g.ellipse(520, 1150, 128, 58, 0, 0, TAU); g.stroke();
+  g.fillStyle = '#05070A'; g.beginPath(); g.ellipse(520, 1154, 96, 38, 0, 0, TAU); g.fill();
+  // bouchon posé à côté
+  g.fillStyle = '#E8A21C'; g.beginPath(); g.ellipse(840, 1320, 92, 40, 0, 0, TAU); g.fill(); g.fillStyle = '#B97E12'; g.fillRect(748, 1320, 184, 30); g.beginPath(); g.ellipse(840, 1350, 92, 40, 0, 0, Math.PI); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.25)'; g.beginPath(); g.ellipse(820, 1308, 40, 12, -0.2, 0, TAU); g.fill();
+  // la bouteille : arrive, s'incline, verse, repart vide
+  const inA = ss(T.B, T.pour[0], t), out = ss(T.lift, T.lift + 0.5, t), pour = ss(T.pour[0], T.pour[0] + 0.35, t) * (1 - ss(T.lift - 0.2, T.lift, t));
+  const fill = 1 - ss(T.pour[0] + 0.2, T.pour[1], t);
+  const bx = lerp(980, 760, inA) + 300 * out, by = lerp(700, 860, inA) - 260 * out, ang = -(lerp(0.3, 2.2, pour) - 0.6 * out);
+  // filet d'huile
+  if (pour > 0.3) { g.save(); g.globalAlpha = (pour - 0.3) / 0.7; const sx = bx + Math.cos(ang + 1.57) * 0 - Math.sin(ang) * -250 * 0, sy = by;
+    const tipx = bx + Math.sin(ang) * 300, tipy = by - Math.cos(ang) * 300;
+    g.strokeStyle = lin(tipx, tipy, 520, 1150, [[0, OIL_L], [1, OIL]]); g.lineWidth = 26 - 8 * Math.sin(t * 20) * 0.3; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(tipx, tipy); g.quadraticCurveTo(tipx - 20, (tipy + 1150) / 2, 520, 1150); g.stroke();
+    g.strokeStyle = 'rgba(255,240,200,0.6)'; g.lineWidth = 5; g.beginPath(); g.moveTo(tipx - 6, tipy); g.quadraticCurveTo(tipx - 26, (tipy + 1150) / 2, 514, 1146); g.stroke();
+    for (let i = 0; i < 3; i++) { const u = (t * 2.3 + i / 3) % 1; g.fillStyle = 'rgba(255,230,170,0.7)'; g.beginPath(); g.arc(520 + 60 * Math.sin(i * 2 + t * 5), 1150 - 6 * u, 6 + 10 * u, 0, TAU); g.globalAlpha *= 1 - u; g.fill(); }
+    g.restore(); }
+  // goutte qui tombe du bec en début de plan (raccord dans le mouvement avec la goutte de A)
+  { const fall = t - T.B; if (fall < 0.45) drop(560, 700 + 2200 * fall * fall, 1.1, 1 - ss(0.3, 0.45, fall)); }
+  g.save(); g.translate(bx, by); g.rotate(ang);
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.roundRect(-110 + 20, -230 + 26, 220, 400, 36); g.fill();
+  g.fillStyle = lin(-110, 0, 110, 0, [[0, '#1C2027'], [0.35, '#3A404A'], [1, '#15181D']]); g.beginPath(); g.roundRect(-110, -230, 220, 400, 36); g.fill();
+  g.fillStyle = '#2A2F37'; g.beginPath(); g.roundRect(-34, -300, 68, 80, 10); g.fill();   // bec
+  // fenêtre translucide : niveau d'huile restant
+  g.fillStyle = 'rgba(10,12,16,0.8)'; g.beginPath(); g.roundRect(56, -200, 28, 330, 12); g.fill();
+  g.fillStyle = OIL; const fh = 320 * fill; g.beginPath(); g.roundRect(58, 128 - fh, 24, fh, 10); g.fill();
+  g.fillStyle = 'rgba(244,241,234,0.85)'; g.beginPath(); g.roundRect(-80, -90, 120, 150, 10); g.fill();   // étiquette blanche, sans marque
+  g.fillStyle = '#C9CED6'; for (let i = 0; i < 4; i++) g.fillRect(-64, -64 + i * 30, 88 - (i % 2) * 30, 10);
+  g.restore();
+  // la main gantée sur la bouteille
+  fist(bx - Math.sin(ang) * 120 + 60, by + Math.cos(ang) * 120 - 40, ang - 0.6, 0.9, [bx + 700, by - 500]);
+  g.restore();
+  if (dive > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(0,0,0,${dive * dive})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  vignette(0.5);
+}
+// le moteur en coupe : cadre commun à C, D, E, G (caméra continue, coupes dans le mouvement)
+function engCam(t) {
+  // C : sort du goulot (zoom fort) vers le plan entier ; D : glisse vers le carter ; E : recule un peu ; G : plan entier
+  const s0 = 0.82;
+  const kC = sm(T.C, T.C + 0.9, t), kD = sm(T.D - 0.15, T.D + 0.9, t), kE = sm(T.E, T.E + 0.8, t);
+  let z = lerp(3.2, 1, kC), cx = lerp(385, 540, kC), cy = lerp(500, 1000, kC);
+  z = lerp(z, 1.65, kD); cx = lerp(cx, 560, kD); cy = lerp(cy, 1390, kD);
+  z = lerp(z, 1.0, kE); cx = lerp(cx, 570, kE); cy = lerp(cy, 1130, kE);
+  return [z * s0, cx, cy];
+}
+function shotEngine(t) {
+  bay(t, 18, 0.45);
+  const [z, cx, cy] = engCam(t);
+  g.save(); camAt(z, cx, cy);
+  const L = level(t), talk = (t > V.hold && t < V.panEnd) ? 0.6 + 0.4 * Math.abs(Math.sin(t * 13)) * Math.abs(Math.sin(t * 5.3)) : 0;
+  engine(t, { L, topOil: 1 - ss(V.filling, V.panEnd + 0.6, t), flow: ss(T.flow - 0.4, T.flow + 0.2, t) * (1 - ss(V.panEnd, V.panEnd + 0.8, t)) + 0.35 * (t < T.flow ? ss(T.C, T.C + 0.6, t) : 0),
+    leak: ss(T.leak - 0.2, T.leak + 0.2, t), talk, hot: ss(T.damage, T.damage + 0.3, t) * (0.6 + 0.4 * Math.sin(t * 8)), labels: ss(T.C + 0.6, T.C + 1.2, t) });
+  g.restore();
+  if (t > T.E) smallCaps("HONDA OWNER'S MANUAL", 540, 372, 36, 'rgba(220,230,242,0.9)', ss(T.E + 0.2, T.E + 0.5, t));
+  vignette(0.45);
+}
+function shotF(t) {   // la question : la jauge tenue au-dessus de son tube, un chrono vide qui hésite
+  bay(t, 14, 0.2);
+  const k = t - T.F;
+  g.save(); camAt(1 + 0.02 * k, 540, 960);
+  // tube de jauge + poignée orange qui attend
+  g.strokeStyle = '#2A3038'; g.lineWidth = 60; g.lineCap = 'round'; g.beginPath(); g.moveTo(560, 1750); g.bezierCurveTo(560, 1500, 540, 1300, 540, 1180); g.stroke();
+  g.fillStyle = '#05070A'; g.beginPath(); g.ellipse(540, 1180, 30, 12, 0, 0, TAU); g.fill();
+  g.save(); g.translate(540, 1120 - 30 * Math.sin(k * 3)); g.rotate(0.02 * Math.sin(k * 2)); blade(0, { w: 70, len: 900, wipe: 0 }); g.restore();
+  fist(600, 160 - 30 * Math.sin(k * 3), -2.0, 0.95, [1200, -300]);
+  g.restore();
+  stopwatch(t, 760, 760, 120, ss(T.F + 0.1, T.F + 0.35, t), 0, 1);
+  vignette(0.5);
+}
+function shotG(t) {   // le geste en coupe : moteur qui tourne puis s'arrête, se met à plat, 5 min passent, l'huile redescend
+  bay(t, 18, 0.45);
+  const z = 0.82, running = 1 - ss(T.off - 0.1, T.off + 0.6, t);
+  // le vilebrequin tourne puis ralentit (intégrale de la vitesse)
+  const w0 = 26, tt = Math.max(0, t - T.G), toff = T.off - T.G, crank = tt < toff ? w0 * tt : w0 * toff + w0 * 0.35 * (1 - Math.exp(-(tt - toff) / 0.35));
+  const tilt = lerp(0.11, 0, sm(T.flat - 0.05, T.flat + 0.55, t));
+  g.save(); camAt(z, 540, 1010);
+  g.save(); g.translate(running * 2.5 * Math.sin(t * 90), 0);
+  engine(t, { L: level(t), topOil: ss(T.off - 0.2, T.off + 0.4, t) * (1 - ss(T.wait[0], T.wait[1], t)), flow: ss(T.off, T.off + 0.5, t) * (1 - ss(T.wait[1] - 0.2, T.wait[1] + 0.2, t)), crank, tilt, labels: 1 });
+  g.restore();
+  // sol sous la voiture : penché puis à plat ; niveau à bulle
+  g.save(); g.translate(540, 1640); g.rotate(tilt); g.fillStyle = '#0B0E12'; g.fillRect(-800, 0, 1600, 400); g.strokeStyle = 'rgba(220,230,242,0.25)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-800, 0); g.lineTo(800, 0); g.stroke();
+  g.fillStyle = '#2D343D'; g.beginPath(); g.roundRect(-150, -60, 300, 44, 22); g.fill(); g.fillStyle = 'rgba(160,220,120,0.35)'; g.beginPath(); g.roundRect(-110, -54, 220, 32, 16); g.fill();
+  const bub = lerp(80, 0, sm(T.flat - 0.05, T.flat + 0.55, t)); g.fillStyle = 'rgba(240,255,230,0.95)'; g.beginPath(); g.ellipse(bub, -38, 26, 11, 0, 0, TAU); g.fill();
+  g.strokeStyle = '#11151A'; g.lineWidth = 4; g.beginPath(); g.moveTo(-32, -56); g.lineTo(-32, -20); g.moveTo(32, -56); g.lineTo(32, -20); g.stroke(); g.restore();
+  g.restore();
+  stopwatch(t, 880, 420, 92, ss(T.wait[0] - 0.4, T.wait[0] - 0.1, t), sm(T.wait[0], T.wait[1], t));
+  vignette(0.45);
+}
+function shotG2(t) {  // chiffon, on replonge, on lit
+  bay(t, 14, 0.15);
+  const pull = ss(T.G2, T.wipe, t), dipK = ss(T.dip - 0.1, T.dip + 0.25, t) * (1 - ss(T.dip + 0.3, T.read - 0.05, t));
+  const y = 1240 + 700 * dipK - 60 * (1 - pull);
+  g.save(); camAt(1.02, 540, 960);
+  g.save(); g.translate(560, y); g.rotate(-0.12); const fx2 = 560 + Math.sin(-0.12) * 1180, fy2 = y - Math.cos(-0.12) * 1180;
+  const clean = ss(T.wipe, T.wipe + 0.4, t), readL = t > T.read - 0.05 ? 1.55 : 2.5;
+  blade(readL, { w: 140, len: 1500, wipe: t > T.read - 0.05 ? ss(T.read - 0.05, T.read + 0.1, t) : 1 - clean, labels: ss(T.read, T.read + 0.3, t) });
+  g.restore();
+  // chiffon qui glisse le long de la lame
+  const wk = ss(T.wipe - 0.05, T.wipe + 0.45, t) * (1 - ss(T.wipe + 0.45, T.wipe + 0.6, t));
+  if (wk > 0.01) { const ry = lerp(400, 1250, ss(T.wipe - 0.05, T.wipe + 0.45, t)); g.save(); g.globalAlpha = wk; g.fillStyle = '#B8412E'; g.beginPath(); g.moveTo(420, ry - 70); g.bezierCurveTo(520, ry - 120, 640, ry - 60, 700, ry - 20); g.bezierCurveTo(660, ry + 60, 540, ry + 80, 430, ry + 50); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 4; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(450 + i * 70, ry - 50); g.lineTo(470 + i * 70, ry + 40); g.stroke(); } g.restore(); }
+  fist(560 + Math.sin(-0.12) * 1180, y - Math.cos(-0.12) * 1180, Math.PI / 2 - 0.12, 1.05, [1250, -400 + (y - 1240)]);
+  g.restore();
+  vignette(0.5);
+}
+function shotH(t) {   // la fin : entre les deux trous, la bouteille reste fermée
+  bay(t, 14, 0.2);
+  const k = t - T.H;
+  g.save(); camAt(1.05 + 0.02 * k, 560, 900);
+  // bouteille fermée, debout, à côté
+  g.save(); g.translate(250, 1260); g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(20, 210, 150, 26, 0, 0, TAU); g.fill();
+  g.fillStyle = lin(-110, 0, 110, 0, [[0, '#1C2027'], [0.35, '#3A404A'], [1, '#15181D']]); g.beginPath(); g.roundRect(-110, -200, 220, 400, 36); g.fill();
+  g.fillStyle = '#E8A21C'; g.beginPath(); g.roundRect(-40, -270, 80, 74, 12); g.fill();
+  g.fillStyle = 'rgba(10,12,16,0.8)'; g.beginPath(); g.roundRect(56, -170, 28, 330, 12); g.fill(); g.fillStyle = OIL; g.beginPath(); g.roundRect(58, -160, 24, 316, 10); g.fill();
+  g.fillStyle = 'rgba(244,241,234,0.85)'; g.beginPath(); g.roundRect(-80, -60, 120, 150, 10); g.fill(); g.fillStyle = '#C9CED6'; for (let i = 0; i < 4; i++) g.fillRect(-64, -34 + i * 30, 88 - (i % 2) * 30, 10);
+  g.restore();
+  g.save(); g.translate(620, 1300); g.rotate(-0.16); blade(1.55, { w: 150, len: 1500, labels: 1 }); g.restore();
+  glow(620, 1300 - 240, 260, 'rgba(242,181,74,0.35)', 0.8);
+  fist(620 + Math.sin(-0.16) * 1180, 1300 - Math.cos(-0.16) * 1180, Math.PI / 2 - 0.16, 1.05, [1300, -400]);
+  g.restore();
+  vignette(0.5);
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(3,5,8,${0.55 * a})`; g.fillRect(0, 600, 1080, 300);
+  g.globalAlpha = a; g.translate(540, 750); g.scale(sc, sc);
+  g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-360, -110); g.lineTo(360, -110); g.moveTo(-360, 110); g.lineTo(360, 110); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF'; g.font = '900 120px Inter, Arial, sans-serif'; g.fillText('WAIT 5 MIN', 0, 6);
+  g.restore(); }
+// ------------------------------------------------------------------ sous-titres = mots dits (narratrice blanche, carter crème en italique)
+function subCap(str, t, a, b, who, nxt) {
+  const e = Math.min(b + 0.12, nxt - 0.01); const al = ss(a - 0.02, a + 0.03, t) * (1 - ss(e - 0.05, e, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 78, y = 1450, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `${who === 'pan' ? 'italic 700' : '800'} ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : (who === 'pan' ? '#F2DDB4' : '#FFFFFF'); g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['drop0', T.drop0 + 0.12], ['B', T.B], ['pour', T.pour[0] + 0.25], ['lift', T.lift], ['C', T.C], ['flow', T.flow], ['D', T.D], ['leak', T.leak + 0.3],
+  ['F', T.F], ['G', T.G], ['off', T.off], ['flat', T.flat], ['wait0', T.wait[0]], ['wait1', T.wait[1]], ['wipe', T.wipe], ['dip', T.dip], ['read', T.read], ['H', T.H], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.F) shotEngine(t); else if (t < T.G) shotF(t); else if (t < T.G2) shotG(t); else if (t < T.H) shotG2(t); else shotH(t);
+  stripGauge(t, ss(T.B, T.B + 0.2, t) * (1 - ss(T.F - 0.1, T.F + 0.1, t)) + ss(T.G, T.G + 0.2, t) * (1 - ss(T.G2 - 0.1, T.G2 + 0.1, t)));
+  grain(Math.floor(t * 12), 0.035);
+  carton(t);
+  if (!MUET) SEGS.forEach(([a, b, s, who], i) => subCap(s, t, a, b, who, i + 1 < SEGS.length ? SEGS[i + 1][0] : 99));
+}
+window.draw = draw; draw(0);
+</script></body></html>

@@ -10,6 +10,10 @@ Script du moteur (tools/moteur_scripts.py, 18/11) : "direction" dans script.json
 Dialogue à deux voix (17/11, Reel « ce que papa dit ») : dans script.json, "speakers": {"Narrator": "Kore", "Dad": "Algenib"}
 et "speaker" sur chaque ligne ; "voice_style": "dialogue" ; une seule requête multiSpeakerVoiceConfig (même API, même licence).
 
+Deux voix en deux requêtes (20/11, Reel jauge d'huile) : gemini-3.8-flash-tts refuse désormais le mode multiSpeaker sans
+speech_metadata.speaker par partie (400) ; on génère chaque voix à part (VOIX_NOM=Charon python3 tools/voix_gemini.py dossier)
+et on monte (essais/jauge/voix/montage.py).
+
 La clé n'est jamais dans le code : depuis le cloud, le proxy injecte l'en-tête x-goog-api-key.
 Ailleurs, définir GEMINI_API_KEY. Pas de graine : chaque appel varie un peu, ne relancer que si la prise
 est mauvaise (contrôle : tools/qa_voice.py puis écoute). Quota gratuit capricieux (429/502).
@@ -17,7 +21,7 @@ est mauvaise (contrôle : tools/qa_voice.py puis écoute). Quota gratuit caprici
 import base64, io, json, os, subprocess, sys, tempfile, urllib.request, wave
 
 # VOIX_MODELE=gemini-2.5-flash-preview-tts : repli quand le quota gratuit du jour (10 requêtes/modèle) est épuisé (14/11)
-VOICE, MODEL = "Kore", os.environ.get("VOIX_MODELE", "gemini-3.8-flash-tts")
+VOICE, MODEL = os.environ.get("VOIX_NOM", "Kore"), os.environ.get("VOIX_MODELE", "gemini-3.8-flash-tts")
 PROFILE = """# AUDIO PROFILE
 A warm, confident American narrator for a viral car-explainer YouTube Short.
 ## THE SCENE

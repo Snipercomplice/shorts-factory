@@ -1,4 +1,5 @@
 # Historique
+- 20/11 · Reel « jauge d'huile lue trop tôt » (en_ep86_dipstick, essais/jauge/) : film Canvas 27,8 s en fonctions, carter qui parle (2e voix Charon), couverture ; voix_gemini.py accepte VOIX_NOM (le mode deux voix en une requête est refusé depuis le 20/11).
 - 20/11 · Synthèse des décortiquages du 20/11 (recherche/2026-11-20_synthese_decortiquages.md), brief du prochain Reel demandé par h.
 - 20/11 · film-canvas, contrôle « six questions » : Q1 + texte à l'écran = mots dits (0-3 s) ; Q3 remplacée par « questions en chaîne » (aucun trou de plus de 5 s), sur demande de h « que ce soit bien appliqué ».
 - 20/11 · Analyse du Reel @waitwhatdidyoudo (recherche/reel_DfANRfXqt0C/) : prévention jouée en dialogue ; NVIDIA SkillSpector vérifié, dépôt imitateur repéré. Aucune règle changée.
