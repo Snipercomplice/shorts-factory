@@ -27,7 +27,9 @@ Note d'un sujet (sur 14), PARTAGE D'ABORD (h 17/11 22:38) :
   PE preuve de partage ailleurs 0-3 : médiane partages/vues (‰) des vidéos ≥ 100 000 vues du sujet ; ≥ 5 → 3, ≥ 2 → 2,
      ≥ 1 → 1, sinon 0 ; une seule vidéo = note plafonnée à 2 ; aucune = 1 (inconnu, signalé « ? ») ;
   DE demande 0-3 : plus grand nombre de vues (toutes plateformes) ; ≥ 10 M → 3, ≥ 1 M → 2, ≥ 100 k → 1 ;
-  GE geste que tout le monde fait, souvent, objet sous la main 0-2 ;
+  GE concerné parce qu'il conduit 0-2 (h 20/11, remplace « geste que tout le monde fait, objet sous la main ») : un truc
+     que fait sa voiture sans qu'il le sache (mécanisme caché, bouton mal compris, mythe) ou un geste que tout conducteur
+     fait ; 0 = il faut avoir fait le geste soi-même (ouvrir le capot…). Le pitch s'ouvre sur l'intérêt à 1 s (recette § 1) ;
   DS destinataire immédiat (le spectateur pense à quelqu'un qu'il veut protéger ou dépanner : trait commun de nos 3 Reels
      à 5-13 ‰, clé morte, garage, pince) 0-2 ;
   NS surprise 0-2 (h 18/11 01:40, vitres/spray/ceinture notés B : « trop bah oui, logique ») :
