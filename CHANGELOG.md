@@ -1,4 +1,5 @@
 # Historique
+- 20/11 · Recette réécrite en fonctions (`editorial/recette.md`, ancienne version dans `editorial/archive/recette_2026-11-17.md`) : sujet + F0-F8 avec contrôles, variantes A/B à trancher aux H+24 de P et de la ceinture ; en_vigueur.json, CLAUDE.md, leçons actives.
 - 20/11 · Analyse du carrousel @personalbrandlaunch « old vs new hooks » (recherche/carrousel_DfIUrwDIABZ/) : preuve sans paire, le récit est une tournure de « montrer l'état d'après ». Aucune règle changée.
 - 20/11 · Analyse du Reel @robin_linkerpro « 5 ways » (recherche/reel_DereZqxtLqM/) : remakes du même sujet à ÷ 80, l'image à 0 s qui montre l'objet promis sépare, pas sa beauté. Aucune règle changée.
 - 19/11 · Bilan H+24 du volant bloqué v2 : 73,5 k vues IG à H+22,8, 70 % regardé, 96 enregistrements (ép. 43, même sujet : 2,4 k, 50 %) ; fiche editorial/experiences/en_ep78_wheellock2.md.
