@@ -25,3 +25,4 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
 - 19/11 · Reel « P avant le frein à main » (en_ep81_parkpawl, publié 18:25 Bruxelles) : écrire ton pronostic (< 3 k / 3-10 k / > 10 k) avant de voir les vues.
 - 19/11 · Ceinture : regarder les deux versions côte à côte (`/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`) et dire laquelle sort, ou quoi changer ; pronostic avant publication — fil « Produire la ceinture en mode siège enfant »
+- Reel « buée malgré le chauffage » (en_ep87_defog, `videos/buee/BueeClim_Instagram.mp4`) : regarder, donner ton pronostic et le feu vert pour le 21/11 11:12 Bruxelles (fil « Produire un Reel surboosté en attention »)
