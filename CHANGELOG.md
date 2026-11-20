@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : texte « science du partage » (Gemini) passé au crible : références vérifiées, confrontation à 63 Reels, test de pitch « la phrase sous l'envoi » proposé (attend h) ; recherche/2026-11-21_science_du_partage_crible.md. Aucune règle changée.
 - 20/11 · Analyse du Reel @maxim1111on « psychology of loading » (recherche/reel_De1rnRrD4Qn/) : 1 400 × sa médiane par une illusion vécue par le spectateur ; contenu = rétention. Aucune règle changée.
 - 21/11 : vérification du conseil « 3 Reels faibles d'affilée = public de départ réduit » (Reel @robertmckeaveney) : réfuté sur nos chiffres ; recherche/2026-11-21_reels_consecutifs_reel_essai.md
 - 20/11 · Analyses des Reels @howitactually « air recyclé » (notre sujet à 150 × nos vues : gain à 0 s, coupe, essai chronométré) et @aiwithremy « content principles » (rétention, pas diffusion) : recherche/reel_Df7u0ZnFGun/, recherche/reel_DeeroIoRpnr/. Correction de la règle « sujet connu » proposée, attend h.
