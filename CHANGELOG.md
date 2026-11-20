@@ -1,4 +1,5 @@
 # Historique
+- 20/11 : Reel « ta voiture a une boîte noire » (en_ep91_blackbox), Reel « chef » demandé par h : pitch, script (81 mots), voix, film Canvas (habitacle après le choc, module et enregistrement des 5 s), son, couverture, contrôle ; attend le pronostic et le feu vert de h
 - 20/11 · Analyse du Reel @saveo.house « You just stole $10 million » (recherche/reel_DecvxHktyGJ/) : 8,4 M vues sans utilité ni urgence ; l'envoi vient du retournement de la décision du spectateur et d'une question à poser à un ami. Aucune règle changée.
 - 20/11 : Reel « pédale de frein qui grogne (ABS) » (en_ep90_abspedal) produit dans la forme de la buée avec deux relances et « my little brother » : script, voix, film Canvas (pédalier vu du siège, vue de dessus des roues), son, couverture, contrôle ; h juge le sujet connu, attend sa carte, rien de programmé. Flocon en ligne sur Instagram le 20/11 à 18:26 Bruxelles (durée et nom court ajoutés au tableau des Reels).
 - 20/11 · Reel P à H+24 : 3 849 vues IG (ep32 3 109), balayage 28 % (ep32 40 %), 1 partage ; hypothèse « la forme fixe le niveau » réfutée sur ce sujet (editorial/experiences/en_ep81_parkpawl.md).

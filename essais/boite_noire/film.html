@@ -1,0 +1,437 @@
+<!doctype html>
+<!-- Reel « ta voiture a une boîte noire » (en_ep91_blackbox). Reel « chef » demandé par h le 20/11 18:03Z : sujet choisi par
+     Claude sur le critère de h (« regarde ça, c'est fou », 17:58Z-18:01Z).
+     Contrôle d'assemblage (h 13:31Z) : à 0,3 s, à la place du conducteur, le choc vient d'avoir lieu (sac gonflable dans le
+     volant, mains sur la jante, capot plié, vapeur, feux de la voiture touchée) ; deux décors (habitacle vu du siège ; la boîte
+     entre les sièges et son enregistrement) ; 2 éléments de texte au plus (sous-titre + enregistrement, ou sous-titre + étiquette).
+       A  0 → C      choc à 0,1 s ; gyrophares dans le rétroviseur ; la caméra glisse vers la vitre : la lampe du policier ;
+                     « You say thirty » : la caméra revient sur le compteur, repère en pointillés sur 30 ; creux ; plongée
+       C  la boîte   module de commande des sacs gonflables entre les sièges (schéma de principe) ; l'enregistrement monte :
+                     quatre lignes (noms des données de 49 CFR 563.7), onze mesures de −5,0 à 0 s ; « Forty-seven » ; frein OFF
+                     jusqu'à −0,5 s
+       F  la loi     retour à l'habitacle : la lampe éclaire la prise de diagnostic, une fiche s'approche ; étiquette de la loi ;
+                     la main du conducteur couvre la prise
+       G  l'autre sens  le même enregistrement se retourne : frein ON dès −2,5 s, la vitesse tombe
+       Z  fin        l'enregistrement se vide, le curseur repart de −5,0 vers 0 : le film boucle sur le choc
+     Faits : 49 CFR 563.7 (vitesse, accélérateur, frein de −5,0 à 0 s à 2 mesures par seconde ; ceinture à −1,0 s) ;
+     Driver Privacy Act of 2015 (FAST Act, Sec. 24302). L'emplacement et la forme du module sont un schéma de principe.
+     Rendu : node tools/rendu_html.mjs essais/boite_noire/film.html sortie.mp4 --fps 30 --timeline essais/boite_noire/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js" onerror="void 0"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const V = window.VOIX, SEGS = window.SEGS;
+// ------------------------------------------------------------------ temps
+const T = {};
+T.hit = 0.10;                                              // le choc (son net 1), le sac gonflable part
+T.lights = V.someoneEnd - 0.15;                            // gyrophares dans le rétroviseur
+T.cop = V.cop - 0.3;                                       // la caméra glisse vers la vitre, la lampe arrive
+T.flare = [V.fast - 0.25, V.goingEnd + 0.1];               // la lampe dans les yeux
+T.back = V.say - 0.4;                                      // retour sur le compteur
+T.thirty = V.thirty - 0.03;                                // repère en pointillés sur 30
+T.calm = V.but - 0.35;                                     // creux avant le pic
+T.C = V.answeredEnd + 0.2;                                 // plongée dans la boîte (pic)
+T.panel = V.saved - 0.3;                                   // l'enregistrement monte
+T.play = [V.five - 0.15, V.crashEnd + 0.15];               // le curseur parcourt les cinq secondes
+T.rows = [V.speed - 0.04, V.gas - 0.04, V.brake - 0.04, V.seatbelt - 0.04];
+T.D = V.fortyseven - 0.14;                                 // « Forty-seven »
+T.E = V.no - 0.2; T.on = V.half + 0.05;                    // la ligne du frein ; il passe à ON à −0,5 s
+T.F = V.so - 0.22;                                         // retour à l'habitacle
+T.plug = V.who - 0.05; T.law = V.by - 0.12; T.cover = V.yours - 0.4;
+T.G = V.and - 0.22; T.flip = V.both - 0.12; T.fill = V.it - 0.05;   // l'autre sens
+T.Z = V.five2 - 0.22;                                      // l'enregistrement se vide
+T.end = V.fin + 0.8;
+window.DUR = T.end; window.SHOTS = [0, T.C, T.F, T.G, T.end];
+const bump = (c, t, a = 0.09, b = 0.13) => ss(c - a, c, t) * (1 - ss(c, c + b, t));
+const mph = t => t < T.hit ? 47 - 20 * t : 45 * (1 - ss(T.hit, T.hit + 0.55, t));
+const bagK = t => ss(T.hit, T.hit + 0.045, t) * (1 - sm(T.hit + 0.12, T.hit + 0.95, t));
+const hoodK = t => ss(T.hit, T.hit + 0.07, t);
+const police = t => ss(T.lights, T.lights + 0.5, t);
+const RB = t => ((t * 2.3) % 1) < 0.5;                     // phase rouge (sinon bleue)
+// ------------------------------------------------------------------ aides
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.04) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { const x = rnd(seed * 7 + i) * 1080, y = rnd(seed * 13 + i * 3.1) * 1920; g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function camAt(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); }
+function flash(a, col = '214,230,246') { if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(${col},${cl(a)})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+const GL = '#5B3A22', GL2 = '#A9713F', GRIP = '#3A2616';
+function fist(x, y, ang, s, from) {
+  const wx = x - Math.cos(ang) * 120 * s, wy = y - Math.sin(ang) * 120 * s;
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = '#0A0D12'; g.lineWidth = 150 * s; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wx, wy); g.stroke();
+  g.strokeStyle = '#27313E'; g.lineWidth = 128 * s; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(wx, wy); g.stroke();
+  g.restore();
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
+  g.fillStyle = '#3B4656'; g.beginPath(); g.roundRect(-150, -66, 46, 132, 12); g.fill();
+  g.fillStyle = lin(-100, -60, 60, 60, [[0, GL2], [1, GL]]); g.beginPath(); g.moveTo(-108, -60); g.bezierCurveTo(-40, -76, 30, -72, 56, -58); g.bezierCurveTo(78, -30, 80, 30, 58, 60); g.bezierCurveTo(20, 74, -50, 74, -108, 60); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(255,225,190,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-90, -46); g.bezierCurveTo(-30, -60, 30, -56, 54, -40); g.stroke();
+  for (let i = 0; i < 4; i++) { const yy = -48 + i * 32;
+    g.fillStyle = lin(40, yy, 100, yy, [[0, GL2], [1, GL]]); g.beginPath(); g.roundRect(34, yy - 15, 62 - i * 3, 30, 15); g.fill();
+    g.fillStyle = GRIP; g.beginPath(); g.roundRect(30, yy - 11, 22, 22, 7); g.fill(); }
+  g.restore();
+}
+const A0 = Math.PI * 0.75, SW = Math.PI * 1.5;
+function dial(cx, cy, r, frac, nums) {
+  g.fillStyle = '#030507'; g.beginPath(); g.arc(cx, cy, r + 16, 0, TAU); g.fill();
+  g.strokeStyle = '#333B46'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r + 8, 0, TAU); g.stroke();
+  g.fillStyle = rad(cx, cy - 30, 10, r, [[0, '#141A22'], [1, '#080B10']]); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill();
+  const n = nums.length - 1;
+  for (let i = 0; i <= n * 4; i++) { const a = A0 + i / (n * 4) * SW, big = i % 4 === 0, mid = i % 2 === 0, l = big ? 22 : mid ? 14 : 8;
+    g.strokeStyle = big ? 'rgba(233,240,247,0.95)' : 'rgba(233,240,247,0.45)'; g.lineWidth = big ? 4 : 2.5; g.lineCap = 'butt';
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * (r - 6 - l), cy + Math.sin(a) * (r - 6 - l)); g.lineTo(cx + Math.cos(a) * (r - 6), cy + Math.sin(a) * (r - 6)); g.stroke(); }
+  g.fillStyle = 'rgba(233,240,247,0.9)'; g.font = '600 25px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  nums.forEach((v, i) => { const a = A0 + i / n * SW; g.fillText(String(v), cx + Math.cos(a) * (r - 50), cy + Math.sin(a) * (r - 50)); });
+  const a = A0 + cl(frac) * SW;
+  g.strokeStyle = '#E5392B'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - Math.cos(a) * 20, cy - Math.sin(a) * 20); g.lineTo(cx + Math.cos(a) * (r - 30), cy + Math.sin(a) * (r - 30)); g.stroke();
+  g.fillStyle = '#12161C'; g.beginPath(); g.arc(cx, cy, 24, 0, TAU); g.fill(); g.strokeStyle = '#39424E'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, 24, 0, TAU); g.stroke();
+}
+// repère sur le compteur : une aiguille fantôme (pointillés blancs = ce qu'on a dit ; trait orange = ce qui est enregistré)
+function ghost(cx, cy, r, v, col, a, dash) { if (a < 0.01) return; const an = A0 + v / 140 * SW;
+  g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 8; g.lineCap = 'round'; if (dash) g.setLineDash([16, 13]);
+  g.beginPath(); g.moveTo(cx + Math.cos(an) * 34, cy + Math.sin(an) * 34); g.lineTo(cx + Math.cos(an) * (r - 8), cy + Math.sin(an) * (r - 8)); g.stroke(); g.setLineDash([]);
+  g.fillStyle = col; g.beginPath(); g.arc(cx + Math.cos(an) * (r + 8), cy + Math.sin(an) * (r + 8), 11, 0, TAU); g.fill(); g.restore();
+  glow(cx + Math.cos(an) * (r - 4), cy + Math.sin(an) * (r - 4), 70, col === ORANGE ? 'rgba(255,107,26,0.9)' : 'rgba(255,255,255,0.8)', 0.45 * a); }
+function qRing(t, x, y, r, a) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = '#FFFFFF'; g.lineWidth = 9; g.setLineDash([30, 24]); g.lineDashOffset = -t * 90; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.restore(); }
+// ------------------------------------------------------------------ décor 1 : l'habitacle vu du siège, juste après le choc
+const HZN = 600, BOT = 1100;
+function outside(t) {
+  const hk = hoodK(t), pl = police(t);
+  g.fillStyle = lin(0, 200, 0, HZN, [[0, '#060A11'], [1, '#111C2A']]); g.fillRect(-900, 100, 2200, HZN - 100);
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(220,232,246,${0.25 + 0.5 * rnd(i * 3.1)})`; g.fillRect(-300 + rnd(i * 1.7) * 1500, 250 + rnd(i * 2.3) * 310, 2.5, 2.5); }
+  g.fillStyle = '#0B1119'; g.fillRect(-900, HZN, 2200, BOT - HZN + 60);
+  g.fillStyle = '#070A0E'; for (let i = 0; i < 20; i++) { const x = -360 + i * 86 + 30 * rnd(i), h = 30 + 50 * rnd(i * 5.3); g.beginPath(); g.ellipse(x, HZN + 2, 62, h, 0, Math.PI, 0); g.fill(); }
+  for (let i = 0; i < 5; i++) { const x = -250 + i * 370; g.fillStyle = '#05070A'; g.fillRect(x, 300, 9, 300); glow(x + 4, 304, 150, 'rgba(255,200,120,0.9)', 0.5); g.fillStyle = '#FFE2B0'; g.fillRect(x - 10, 296, 30, 9); }   // lampadaires
+  g.fillStyle = lin(0, HZN, 0, BOT, [[0, '#131C27'], [1, '#27323F']]); g.beginPath(); g.moveTo(480, HZN); g.lineTo(600, HZN); g.lineTo(1500, BOT + 40); g.lineTo(-420, BOT + 40); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(232,238,246,0.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo(486, HZN); g.lineTo(-330, BOT + 30); g.moveTo(594, HZN); g.lineTo(1410, BOT + 30); g.stroke();
+  glow(540, BOT - 40, 620, 'rgba(215,228,246,0.6)', 0.55 + 0.25 * (1 - hk));
+  // la voiture touchée : elle fonce sur nous avant le choc, puis repart d'un mètre ; feux de détresse
+  const sc = t < T.hit ? lerp(0.74, 1.02, Math.pow(t / T.hit, 1.6)) : lerp(1.02, 0.86, sm(T.hit, T.hit + 0.6, t));
+  const cx = 548 + jolt(t, T.hit, 14, 30, 7), y = 1138 - 290 * sc - 26 * hk;
+  const blink = t < T.hit + 0.5 ? 1 : 0.35 + 0.65 * (((t * 1.5) % 1) < 0.5 ? 1 : 0);
+  g.save(); g.translate(cx, y); g.rotate(0.022 * hk); g.scale(sc, sc); carRear(t, { lit: 1, tail: blink, plate: 'KLR 208' });
+  if (hk > 0.01) { g.globalAlpha = hk;                                                     // malle enfoncée, pare-chocs décroché
+    g.fillStyle = 'rgba(20,22,26,0.55)'; g.beginPath(); g.moveTo(-250, -150); g.lineTo(-60, -90); g.lineTo(40, -150); g.lineTo(230, -100); g.lineTo(200, 40); g.lineTo(-20, 0); g.lineTo(-210, 50); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(255,250,240,0.55)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-250, -150); g.lineTo(-60, -90); g.lineTo(40, -150); g.lineTo(230, -100); g.stroke();
+    g.strokeStyle = 'rgba(10,10,12,0.8)'; g.lineWidth = 7; g.beginPath(); g.moveTo(-60, -90); g.lineTo(-20, 0); g.moveTo(40, -150); g.lineTo(90, 20); g.stroke(); }
+  g.restore();
+  glow(cx - 270 * sc, y - 15 * sc, 80 + 480 * sc, 'rgba(255,50,40,0.9)', 0.5 * blink); glow(cx + 270 * sc, y - 15 * sc, 80 + 480 * sc, 'rgba(255,50,40,0.9)', 0.5 * blink);
+  // notre capot : plat avant le choc, plié après ; la lumière de nos phares et de ses feux dessus
+  const P = [[40, 1104, 1104], [190, 1066, 1010], [370, 1052, 912], [505, 1048, 968], [640, 1048, 896], [830, 1058, 990], [1040, 1104, 1104]].map(([x, a, b]) => [x, lerp(a, b, hk)]);
+  g.fillStyle = lin(0, 880, 0, 1130, [[0, '#3A5068'], [0.5, '#22344A'], [1, '#0E1722']]); g.beginPath(); g.moveTo(-40, 1160); P.forEach(([x, yy]) => g.lineTo(x, yy)); g.lineTo(1120, 1160); g.closePath(); g.fill();
+  if (hk > 0.01) { g.save(); g.globalAlpha = hk;
+    g.fillStyle = 'rgba(5,9,14,0.55)'; g.beginPath(); g.moveTo(P[2][0], P[2][1]); g.lineTo(P[3][0], P[3][1]); g.lineTo(470, 1160); g.lineTo(300, 1160); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(P[4][0], P[4][1]); g.lineTo(P[5][0], P[5][1]); g.lineTo(900, 1160); g.lineTo(700, 1160); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(210,228,248,0.75)'; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath(); P.forEach(([x, yy], i) => i ? g.lineTo(x, yy) : g.moveTo(x, yy)); g.stroke();
+    g.strokeStyle = 'rgba(210,228,248,0.3)'; g.lineWidth = 4; g.beginPath(); g.moveTo(P[2][0], P[2][1]); g.lineTo(330, 1150); g.moveTo(P[4][0], P[4][1]); g.lineTo(690, 1150); g.moveTo(P[3][0], P[3][1]); g.lineTo(520, 1150); g.stroke();
+    g.restore(); }
+  glow(540, 960, 380, 'rgba(255,60,45,0.9)', 0.22 * blink * hk);
+  // vapeur du radiateur
+  if (hk > 0.01) { g.save(); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 30; i++) { const k = (t * (0.22 + 0.12 * rnd(i * 1.3)) + rnd(i * 3.3)) % 1, src = i % 2, x0 = src ? 655 : 390;
+      const x = x0 + (rnd(i * 5.1) - 0.5) * 120 + 90 * k * Math.sin(t * 0.9 + i), yy = (src ? 900 : 918) - 560 * k, r = 46 + 210 * k, a = 0.32 * (1 - k) * Math.min(1, k * 8) * hk * ss(T.hit, T.hit + 0.8, t);
+      g.fillStyle = rad(x, yy, 0, r, [[0, `rgba(${blink > 0.6 ? '255,200,195' : '205,218,236'},${a})`], [1, 'rgba(200,215,235,0)']]); g.fillRect(x - r, yy - r, 2 * r, 2 * r); }
+    g.restore(); }
+}
+// le policier à la vitre : une silhouette à chapeau, à contre-jour des gyrophares, et sa lampe
+const FL = { x: -178, y: 868 };
+function officer(t, a) { if (a < 0.01) return; const rb = RB(t), dx = -90 * (1 - a);
+  g.save(); g.globalAlpha = a; g.translate(dx, 0);
+  glow(-340, 720, 560, rb ? 'rgba(255,45,45,0.9)' : 'rgba(60,110,255,0.9)', 0.4);
+  g.fillStyle = '#030508';
+  g.beginPath(); g.roundRect(-560, 800, 390, 520, [120, 120, 0, 0]); g.fill();
+  g.beginPath(); g.arc(-352, 690, 84, 0, TAU); g.fill();
+  g.beginPath(); g.ellipse(-352, 626, 136, 30, 0, 0, TAU); g.fill();
+  g.beginPath(); g.roundRect(-424, 540, 144, 90, [38, 38, 6, 6]); g.fill();
+  g.strokeStyle = rb ? 'rgba(255,80,80,0.6)' : 'rgba(100,150,255,0.6)'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.arc(-352, 690, 84, Math.PI * 0.92, Math.PI * 1.3); g.stroke();
+  g.beginPath(); g.ellipse(-352, 626, 136, 30, 0, Math.PI * 0.95, Math.PI * 1.45); g.stroke();
+  g.beginPath(); g.moveTo(-560, 1010); g.lineTo(-560, 920); g.quadraticCurveTo(-560, 800, -440, 800); g.stroke();
+  g.strokeStyle = '#030508'; g.lineWidth = 78; g.beginPath(); g.moveTo(-420, 1010); g.lineTo(FL.x - 34, FL.y + 14); g.stroke();   // le bras
+  g.fillStyle = '#0B0E13'; g.beginPath(); g.roundRect(FL.x - 70, FL.y - 26, 80, 52, 10); g.fill();
+  g.restore(); }
+function beam(t, a, tx, ty, fl) { if (a < 0.01) return;
+  const ang = Math.atan2(ty - FL.y, tx - FL.x), L = 1700, sp = 0.15;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a;
+  g.fillStyle = rad(FL.x, FL.y, 20, L, [[0, 'rgba(255,244,220,0.42)'], [0.6, 'rgba(255,244,220,0.12)'], [1, 'rgba(255,244,220,0)']]);
+  g.beginPath(); g.moveTo(FL.x, FL.y); g.lineTo(FL.x + Math.cos(ang - sp) * L, FL.y + Math.sin(ang - sp) * L); g.lineTo(FL.x + Math.cos(ang + sp) * L, FL.y + Math.sin(ang + sp) * L); g.closePath(); g.fill();
+  g.restore();
+  glow(tx, ty, 300, 'rgba(255,244,220,0.8)', 0.32 * a);
+  g.save(); g.globalAlpha = a; g.fillStyle = '#FFFBEF'; g.beginPath(); g.arc(FL.x, FL.y, 36, 0, TAU); g.fill(); g.restore();
+  glow(FL.x, FL.y, 170 + 900 * fl, 'rgba(255,247,228,1)', a * (0.75 + 0.25 * fl)); if (fl > 0.01) glow(FL.x, FL.y, 380 + 500 * fl, 'rgba(255,247,228,1)', a * 0.6 * fl); }
+// l'écran du combiné (réaliste, une seule unité)
+const LCD = { x: 365, y: 1255, w: 350, h: 240 };
+function lcd(t) {
+  const W = '#E9F0F7', v = String(Math.round(mph(t)));
+  g.fillStyle = '#020304'; g.beginPath(); g.roundRect(LCD.x - 9, LCD.y - 9, LCD.w + 18, LCD.h + 18, 14); g.fill();
+  g.fillStyle = lin(0, LCD.y, 0, LCD.y + LCD.h, [[0, '#0B1017'], [1, '#070A0F']]); g.beginPath(); g.roundRect(LCD.x, LCD.y, LCD.w, LCD.h, 8); g.fill();
+  g.fillStyle = W; g.textAlign = 'right'; g.textBaseline = 'middle'; g.font = '500 96px Inter, Arial, sans-serif'; g.fillText(v, LCD.x + 208, LCD.y + 74);
+  g.textAlign = 'left'; g.font = '500 38px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(200,212,226,0.8)'; g.fillText('mph', LCD.x + 224, LCD.y + 90);
+  g.strokeStyle = 'rgba(200,212,226,0.22)'; g.lineWidth = 2; g.beginPath(); g.moveTo(LCD.x + 22, LCD.y + 136); g.lineTo(LCD.x + LCD.w - 22, LCD.y + 136); g.stroke();
+  g.fillStyle = 'rgba(200,212,226,0.62)'; g.font = '500 28px Inter, Arial, sans-serif'; g.fillText('11:41 PM', LCD.x + 24, LCD.y + 168); g.textAlign = 'right'; g.fillText('38,214 mi', LCD.x + LCD.w - 24, LCD.y + 168);
+  g.textAlign = 'left'; g.font = '600 24px Inter, Arial, sans-serif'; g.fillText('E', LCD.x + 24, LCD.y + 208); g.textAlign = 'right'; g.fillText('F', LCD.x + LCD.w - 24, LCD.y + 208);
+  for (let i = 0; i < 8; i++) { g.fillStyle = i < 5 ? 'rgba(233,240,247,0.85)' : 'rgba(233,240,247,0.16)'; g.fillRect(LCD.x + 56 + i * 31, LCD.y + 198, 25, 20); }
+  g.save(); g.globalAlpha = 0.05; g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(LCD.x + 150, LCD.y); g.lineTo(LCD.x + 250, LCD.y); g.lineTo(LCD.x + 130, LCD.y + LCD.h); g.lineTo(LCD.x + 30, LCD.y + LCD.h); g.closePath(); g.fill(); g.restore();
+}
+// le sac gonflable : k = gonflage (1 = plein, 0 = vidé, il pend du moyeu)
+function airbag(t, k) {
+  const cx = 540, cy = lerp(2020, 1650, k), rx = lerp(270, 560, k), ry = lerp(170, 500, k), sag = 1 - cl(k * 2.5);
+  g.save(); g.translate(cx, cy);
+  const path = (dx, dy, m) => { g.beginPath(); const n = 72; for (let i = 0; i <= n; i++) { const a = i / n * TAU, w = 1 + sag * (0.07 * Math.sin(a * 5 + 1) + 0.04 * Math.sin(a * 11 + 2)); const x = Math.cos(a) * rx * w * m + dx, y = Math.sin(a) * ry * w * m * (Math.sin(a) > 0 ? 1 + 0.25 * sag : 1 - 0.15 * sag) + dy; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); };
+  g.fillStyle = 'rgba(0,0,0,0.45)'; path(16, 28, 1.02); g.fill();
+  g.fillStyle = lin(0, -ry, 0, ry * 1.2, [[0, '#C9D0D8'], [0.5, '#8E98A4'], [1, '#4A535F']]); path(0, 0, 1); g.fill();
+  g.strokeStyle = `rgba(20,26,34,${0.38 * sag})`; g.lineWidth = 6; g.lineCap = 'round';
+  for (let i = 0; i < 7; i++) { const x0 = -rx * 0.75 + i * rx * 0.25; g.beginPath(); g.moveTo(x0, -ry * 0.4 + 30 * rnd(i)); g.quadraticCurveTo(x0 + 60 * (rnd(i * 3) - 0.5), ry * 0.2, x0 * 0.78, ry * 0.95); g.stroke(); }
+  g.strokeStyle = 'rgba(240,246,252,0.4)'; g.lineWidth = 6; g.beginPath(); g.ellipse(0, 0, rx * 0.84, ry * 0.78, 0, Math.PI * 1.12, Math.PI * 1.7); g.stroke();
+  g.restore();
+}
+// la prise de diagnostic (OBD-II : trapèze, 16 broches), sous la planche de bord à gauche de la colonne
+const OBD = { x: 205, y: 1850 };
+function obdPort() {
+  g.save(); g.translate(OBD.x, OBD.y);
+  g.fillStyle = '#1D232C'; g.beginPath(); g.roundRect(-92, -44, 184, 88, 12); g.fill();
+  g.strokeStyle = 'rgba(190,208,228,0.35)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-92, -44, 184, 88, 12); g.stroke();
+  g.fillStyle = '#05070A'; g.beginPath(); g.moveTo(-76, -30); g.lineTo(76, -30); g.lineTo(64, 30); g.lineTo(-64, 30); g.closePath(); g.fill();
+  g.fillStyle = '#B9C3CE'; for (let r = 0; r < 2; r++) for (let i = 0; i < 8; i++) g.fillRect(-58 + i * 15.5 + (r ? 2 : 0), -17 + r * 22, 8, 12);
+  g.restore(); }
+function obdPlug(px, py) {
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = '#20262E'; g.lineWidth = 34; g.beginPath(); g.moveTo(px - 700, py + 520); g.quadraticCurveTo(px - 420, py + 60, px - 110, py); g.stroke();
+  g.strokeStyle = 'rgba(190,208,228,0.18)'; g.lineWidth = 5; g.beginPath(); g.moveTo(px - 700, py + 508); g.quadraticCurveTo(px - 420, py + 48, px - 110, py - 12); g.stroke();
+  g.fillStyle = lin(0, py - 54, 0, py + 54, [[0, '#4A5563'], [1, '#232A33']]); g.beginPath(); g.moveTo(px - 130, py - 54); g.lineTo(px + 30, py - 46); g.lineTo(px + 30, py + 46); g.lineTo(px - 130, py + 54); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(225,236,250,0.7)'; g.lineWidth = 4; g.stroke();
+  g.fillStyle = '#8E99A6'; g.beginPath(); g.moveTo(px + 30, py - 34); g.lineTo(px + 62, py - 30); g.lineTo(px + 62, py + 26); g.lineTo(px + 30, py + 30); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(200,215,235,0.25)'; for (let i = 0; i < 4; i++) g.fillRect(px - 104 + i * 30, py - 30, 10, 60);
+  g.restore(); }
+// o = { bx, by, ba, fl : cible, force et éblouissement de la lampe ; cop : présence du policier ; g30, g47 : repères du compteur ;
+//       plug : position de la fiche (ou null) ; cover : la main gauche couvre la prise 0..1 ; ring : anneau sur la prise }
+function cabin(t, o) {
+  const pl = police(t), rb = RB(t);
+  g.fillStyle = '#05070A'; g.fillRect(-1200, -300, 3000, 3600);
+  outside(t);
+  // vitre du conducteur, à gauche du montant : la nuit, les gyrophares, le policier
+  g.fillStyle = lin(-700, 0, -100, 0, [[0, '#0A111B'], [1, '#0F1926']]); g.fillRect(-1200, 250, 1120, 950);
+  glow(-520, 620, 640, rb ? 'rgba(255,45,45,0.9)' : 'rgba(60,110,255,0.9)', 0.3 * pl);
+  officer(t, o.cop || 0);
+  // planche de bord, montants, pavillon, rétroviseur
+  g.fillStyle = lin(0, BOT - 10, 0, BOT + 70, [[0, '#1A2029'], [1, '#080A0E']]); g.beginPath(); g.moveTo(-1200, BOT + 60); g.lineTo(-200, BOT + 30); g.quadraticCurveTo(540, BOT - 26, 1280, BOT + 30); g.lineTo(1280, BOT + 90); g.lineTo(-1200, BOT + 120); g.closePath(); g.fill();
+  g.fillStyle = '#07090C';
+  g.beginPath(); g.moveTo(-10, 150); g.lineTo(112, 150); g.lineTo(-20, 1290); g.lineTo(-150, 1290); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(170,200,235,0.14)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-8, 250); g.lineTo(-142, 1200); g.stroke();
+  g.beginPath(); g.moveTo(1340, 150); g.lineTo(970, 150); g.lineTo(1100, 1290); g.lineTo(1480, 1290); g.closePath(); g.fill();
+  g.fillStyle = lin(0, 0, 0, 260, [[0, '#0E1217'], [1, '#07090C']]); g.beginPath(); g.moveTo(-1200, -300); g.lineTo(1480, -300); g.lineTo(1480, 250); g.quadraticCurveTo(540, 210, -1200, 262); g.closePath(); g.fill();
+  g.fillStyle = '#080A0E'; g.fillRect(-1200, 1180, 1070, 2400);                                              // la portière
+  g.strokeStyle = 'rgba(170,200,235,0.12)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-1200, 1184); g.lineTo(-140, 1184); g.stroke();
+  g.fillStyle = '#0B0E12'; g.fillRect(528, 190, 24, 70);
+  g.fillStyle = lin(400, 0, 680, 0, [[0, '#0B0E12'], [0.5, '#191D24'], [1, '#0B0E12']]); g.beginPath(); g.roundRect(390, 254, 300, 92, 26); g.fill();
+  g.fillStyle = '#04060A'; g.beginPath(); g.roundRect(404, 266, 272, 68, 16); g.fill();
+  if (pl > 0.01) { g.save(); g.globalAlpha = pl;                                                            // dans le rétroviseur : la rampe de la voiture de police
+    g.fillStyle = rb ? '#FF3B30' : '#3A1414'; g.beginPath(); g.roundRect(468, 284, 62, 18, 6); g.fill(); g.fillStyle = rb ? '#141E3F' : '#3D7BFF'; g.beginPath(); g.roundRect(550, 284, 62, 18, 6); g.fill();
+    g.fillStyle = 'rgba(240,246,255,0.75)'; g.fillRect(482, 312, 22, 8); g.fillRect(576, 312, 22, 8); g.restore();
+    glow(rb ? 499 : 581, 293, 150, rb ? 'rgba(255,50,45,1)' : 'rgba(70,125,255,1)', 0.8 * pl);
+    glow(rb ? 120 : 960, 330, 760, rb ? 'rgba(255,45,45,0.9)' : 'rgba(60,110,255,0.9)', 0.16 * pl); }
+  g.fillStyle = lin(0, BOT + 40, 0, 1920, [[0, '#171C24'], [0.15, '#0F1319'], [1, '#06080B']]);
+  g.beginPath(); g.moveTo(-1200, BOT + 100); g.lineTo(-400, BOT + 60); g.quadraticCurveTo(540, BOT + 4, 1480, BOT + 60); g.lineTo(1480, 3400); g.lineTo(-1200, 3400); g.closePath(); g.fill();
+  g.fillStyle = '#090C11'; g.beginPath(); g.moveTo(20, 1560); g.quadraticCurveTo(40, 1180, 540, 1170); g.quadraticCurveTo(1040, 1180, 1060, 1560); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(159,216,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.moveTo(20, 1560); g.quadraticCurveTo(40, 1180, 540, 1170); g.quadraticCurveTo(1040, 1180, 1060, 1560); g.stroke();
+  const v = mph(t);
+  dial(180, 1392, 160, v / 140, [0, 20, 40, 60, 80, 100, 120, 140]); dial(900, 1392, 160, (t < T.hit ? 1.9 : 1.9 * (1 - ss(T.hit, T.hit + 0.7, t))) / 8, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  ghost(180, 1392, 160, 30, '#FFFFFF', o.g30 || 0, true); ghost(180, 1392, 160, 47, ORANGE, o.g47 || 0, false);
+  lcd(t);
+  // à travers le volant : bas de planche, colonne, prise de diagnostic ; moyeu ouvert, sac gonflable
+  g.save(); g.beginPath(); g.arc(540, 2190, 600, 0, TAU); g.clip();
+  g.fillStyle = lin(0, 1560, 0, 2300, [[0, '#0D1118'], [1, '#05070A']]); g.fillRect(-200, 1500, 1500, 1500);
+  g.strokeStyle = 'rgba(170,200,235,0.10)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-60, 1742); g.quadraticCurveTo(540, 1700, 1140, 1742); g.stroke();
+  g.fillStyle = '#080B10'; g.beginPath(); g.moveTo(440, 1560); g.lineTo(640, 1560); g.lineTo(700, 2200); g.lineTo(380, 2200); g.closePath(); g.fill();
+  obdPort();
+  if (o.ring) qRing(t, OBD.x, OBD.y, 150, o.ring);
+  g.strokeStyle = '#161B23'; g.lineWidth = 130; g.lineCap = 'butt'; g.beginPath(); g.moveTo(-60, 2130); g.lineTo(540, 2190); g.lineTo(1140, 2130); g.moveTo(540, 2190); g.lineTo(540, 2800); g.stroke();   // branches
+  g.fillStyle = '#12161D'; g.beginPath(); g.arc(540, 2190, 230, 0, TAU); g.fill();
+  g.restore();
+  if (t >= T.hit) airbag(t, bagK(t));
+  // volant (jante, repère de midi)
+  g.strokeStyle = '#05070A'; g.lineWidth = 92; g.beginPath(); g.arc(540, 2190, 640, 0, TAU); g.stroke();
+  g.strokeStyle = '#1C222B'; g.lineWidth = 76; g.beginPath(); g.arc(540, 2190, 640, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(170,200,235,0.30)'; g.lineWidth = 6; g.beginPath(); g.arc(540, 2190, 668, Math.PI * 1.2, Math.PI * 1.8); g.stroke();
+  g.strokeStyle = 'rgba(244,241,234,0.85)'; g.lineWidth = 12; g.lineCap = 'butt'; g.beginPath(); g.moveTo(540, 2190 - 606); g.lineTo(540, 2190 - 674); g.stroke();
+  if (o.plug) obdPlug(o.plug[0], o.plug[1]);
+  // les mains : la droite à 2 h, la gauche à 10 h (elle descend couvrir la prise)
+  const th = -1.045, hx = 540 + Math.cos(th) * 640, hy = 2190 + Math.sin(th) * 640, grip = 5 * bump(T.hit + 0.08, t, 0.05, 0.5), c = o.cover || 0;
+  fist(hx, hy + grip, -2.0, 0.9, [1160, 2250]);
+  g.save(); g.translate(1080, 0); g.scale(-1, 1); fist(lerp(hx, 1080 - OBD.x - 20, c), lerp(hy + grip, OBD.y + 6, c), lerp(-2.0, -2.3, c), lerp(0.9, 1.02, c), [1160 + 80 * c, 2250 + 200 * c]); g.restore();
+  beam(t, o.ba || 0, o.bx || 0, o.by || 0, o.fl || 0);
+}
+// ------------------------------------------------------------------ décor 2 : la boîte entre les sièges et son enregistrement
+const MOD = { x: 540, y: 400 }, PAN = { x: 50, y: 760, w: 980, h: 600 }, CX0 = 86, CW = 50, CP = 58, ROWY = i => PAN.y + 100 + i * 110;
+const LBL = ['SPEED, VEHICLE INDICATED · MPH [km/h]', 'ACCELERATOR PEDAL, % FULL', 'SERVICE BRAKE', 'SAFETY BELT STATUS, DRIVER'];
+const DATA = {
+  A: { sp: [47, 47, 47, 47, 47, 47, 47, 47, 47, 46, 43], gas: [21, 21, 22, 21, 21, 22, 21, 21, 21, 0, 0], br: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1] },
+  B: { sp: [30, 30, 30, 30, 30, 29, 26, 22, 18, 13, 9], gas: [14, 14, 14, 14, 13, 0, 0, 0, 0, 0, 0], br: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1] } };
+const KMH = v => Math.round(v * 1.609);
+function moduleBox(t, o) {
+  g.fillStyle = lin(0, 0, 0, 800, [[0, '#24384C'], [1, '#172636']]); g.fillRect(-2000, -2000, 5000, 6000);                 // plancher
+  for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(200,220,245,${0.03 + 0.04 * rnd(i * 2.3)})`; g.fillRect(-300 + rnd(i * 1.7) * 1700, -200 + rnd(i * 3.9) * 1100, 3, 26 + 40 * rnd(i)); }
+  for (const s of [-1, 1]) { const x = 540 + s * 380;                                                                    // les deux sièges avant, vus de dessus
+    g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.roundRect(x - 190, 96, 400, 640, 70); g.fill();
+    g.fillStyle = lin(x - 200, 0, x + 200, 0, [[0, '#33485E'], [0.5, '#43607C'], [1, '#33485E']]); g.beginPath(); g.roundRect(x - 200, 80, 400, 640, 70); g.fill();
+    g.fillStyle = 'rgba(10,18,28,0.35)'; g.beginPath(); g.roundRect(x - 160, 470, 320, 220, 46); g.fill();
+    g.strokeStyle = 'rgba(210,228,248,0.22)'; g.lineWidth = 4; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(x - 150 + i * 100, 120); g.lineTo(x - 150 + i * 100, 440); g.stroke(); }
+    g.strokeStyle = 'rgba(210,228,248,0.4)'; g.lineWidth = 4; g.beginPath(); g.roundRect(x - 200, 80, 400, 640, 70); g.stroke(); }
+  g.fillStyle = '#0B131C'; g.beginPath(); g.roundRect(378, 120, 324, 560, 34); g.fill();                                  // la console ouverte
+  g.strokeStyle = 'rgba(220,234,250,0.6)'; g.lineWidth = 4; g.setLineDash([16, 12]); g.beginPath(); g.roundRect(378, 120, 324, 560, 34); g.stroke(); g.setLineDash([]);
+  // le faisceau vers l'enregistrement
+  const pk = o.panel ?? 0;
+  g.lineCap = 'round'; for (let i = 0; i < 5; i++) { g.strokeStyle = ['#8E99A6', '#E3B92F', '#8E99A6', '#C9D2DB', '#5E6A78'][i]; g.lineWidth = 7; g.beginPath(); g.moveTo(MOD.x - 44 + i * 22, MOD.y + 130); g.bezierCurveTo(MOD.x - 44 + i * 22, 640, 540 - 20 + i * 10, 640, 540 - 20 + i * 10, lerp(700, PAN.y + 6, pk)); g.stroke(); }
+  // le module : boîtier d'aluminium, trois pattes vissées, étiquette (flèche = avant), connecteur jaune
+  g.save(); g.translate(MOD.x, MOD.y);
+  g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.roundRect(-128, -84, 280, 210, 22); g.fill();
+  for (const [ex, ey] of [[-158, -66], [158, -66], [-158, 70]]) { g.fillStyle = '#8D98A5'; g.beginPath(); g.arc(ex, ey, 34, 0, TAU); g.fill(); g.fillStyle = '#2A323C'; g.beginPath(); g.arc(ex, ey, 17, 0, TAU); g.fill(); g.strokeStyle = 'rgba(235,242,250,0.5)'; g.lineWidth = 3; g.beginPath(); g.arc(ex, ey, 17, 0, TAU); g.stroke(); }
+  g.fillStyle = lin(-140, -100, 140, 100, [[0, '#D7DEE6'], [0.5, '#A7B2BE'], [1, '#77828F']]); g.beginPath(); g.roundRect(-140, -100, 280, 200, 20); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-134, -94, 268, 188, 16); g.stroke();
+  g.fillStyle = 'rgba(40,50,62,0.35)'; for (let i = 0; i < 5; i++) g.fillRect(60, -74 + i * 30, 56, 12);
+  g.fillStyle = '#F2F0E8'; g.beginPath(); g.roundRect(-112, -72, 150, 104, 6); g.fill();
+  g.fillStyle = '#151A21'; g.beginPath(); g.moveTo(-82, -58); g.lineTo(-56, -22); g.lineTo(-72, -22); g.lineTo(-72, 14); g.lineTo(-92, 14); g.lineTo(-92, -22); g.lineTo(-108, -22); g.closePath(); g.fill();
+  for (let i = 0; i < 13; i++) g.fillRect(-40 + i * 5.5, -58, 1.5 + 2.5 * rnd(i * 7), 44); for (let i = 0; i < 3; i++) g.fillRect(-40, -2 + i * 9, 68 - i * 14, 4);
+  g.fillStyle = '#E3B92F'; g.beginPath(); g.roundRect(-78, 96, 156, 44, 8); g.fill(); g.fillStyle = '#8C6F12'; for (let i = 0; i < 6; i++) g.fillRect(-64 + i * 23, 108, 13, 20);
+  g.restore();
+  const p = o.pulse ?? 0; glow(MOD.x, MOD.y, 330, 'rgba(225,238,255,0.9)', 0.25 + 0.4 * p);
+}
+// o = { k : entrée 0..1 ; row[i] : ligne allumée 0..1 ; rec : mesures déjà écrites (0..11) ; ph : curseur (s, −5..0) ou null ;
+//       mode 'A' | 'B' ; hotS, hotB : orange sur la vitesse / le frein ; brN : cases du frein remplies en mode B (0..6) ;
+//       clear : effacement 0..1 ; sq : écrasement vertical pendant le retournement }
+function panel(t, o) {
+  const k = o.k ?? 1; if (k < 0.01) return; const D = DATA[o.mode || 'A'], cl0 = o.clear || 0, B = o.mode === 'B';
+  g.save(); g.translate(0, 700 * (1 - k)); g.globalAlpha = cl(k * 1.4);
+  g.translate(0, PAN.y + PAN.h / 2); g.scale(1, o.sq ?? 1); g.translate(0, -PAN.y - PAN.h / 2);
+  g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.roundRect(PAN.x + 10, PAN.y + 16, PAN.w, PAN.h, 30); g.fill();
+  g.fillStyle = lin(0, PAN.y, 0, PAN.y + PAN.h, [[0, '#0C141D'], [1, '#080D14']]); g.beginPath(); g.roundRect(PAN.x, PAN.y, PAN.w, PAN.h, 30); g.fill();
+  g.strokeStyle = 'rgba(200,218,240,0.55)'; g.lineWidth = 3; g.beginPath(); g.roundRect(PAN.x, PAN.y, PAN.w, PAN.h, 30); g.stroke();
+  g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = 'rgba(210,222,236,0.85)'; g.font = '700 30px Inter, Arial, sans-serif'; g.letterSpacing = '3px';
+  g.fillText('PRE-CRASH DATA', PAN.x + 36, PAN.y + 52); g.textAlign = 'right'; g.fillStyle = 'rgba(210,222,236,0.6)'; g.fillText('−5.0 TO 0 SEC', PAN.x + PAN.w - 36, PAN.y + 52); g.letterSpacing = '0px';
+  g.strokeStyle = 'rgba(200,218,240,0.2)'; g.lineWidth = 2; g.beginPath(); g.moveTo(PAN.x + 30, PAN.y + 84); g.lineTo(PAN.x + PAN.w - 30, PAN.y + 84); g.stroke();
+  const rec = o.rec ?? 11, ph = o.ph, jp = ph == null ? 10 : cl(Math.round((ph + 5) * 2), 0, 10), W = 'rgba(233,240,247,';
+  for (let i = 0; i < 4; i++) { const y = ROWY(i), on = (o.row ? o.row[i] : 1), a = 0.3 + 0.7 * on, hot = (i === 0 && o.hotS) || (i === 2 && o.hotB) ? 1 : 0;
+    if (o.band === i) { g.fillStyle = hot ? 'rgba(255,107,26,0.10)' : 'rgba(233,240,247,0.08)'; g.beginPath(); g.roundRect(PAN.x + 14, y - 8, PAN.w - 28, 108, 16); g.fill(); }
+    g.textAlign = 'left'; g.font = '600 25px Inter, Arial, sans-serif'; g.letterSpacing = '2px'; g.fillStyle = `rgba(200,212,226,${0.8 * a})`; g.fillText(LBL[i], CX0, y + 14); g.letterSpacing = '0px';
+    for (let j = 0; j < 11; j++) { const x = CX0 + j * CP, y0 = y + 40, h = 52, done = j < rec ? 1 - cl0 : 0;
+      g.strokeStyle = `${W}${0.22 * a})`; g.lineWidth = 2;
+      if (i === 3 && j !== 8) { g.fillStyle = `${W}${0.14 * a})`; g.fillRect(x, y0 + h - 3, CW, 3); continue; }
+      g.beginPath(); g.roundRect(x, y0, CW, h, 8); g.stroke();
+      if (done < 0.01) continue;
+      let hgt = h, fill = 1, col = `${W}${0.85 * a * done})`;
+      if (i === 0) hgt = h * D.sp[j] / 52; else if (i === 1) hgt = Math.max(3, h * D.gas[j] / 26);
+      else if (i === 2) { fill = D.br[j] && (!B || j - 5 < (o.brN ?? 6)); if (fill && hot) col = ORANGE; else if (!fill && hot && j <= jp) { g.strokeStyle = ORANGE; g.lineWidth = 4; g.globalAlpha *= done; g.beginPath(); g.roundRect(x, y0, CW, h, 8); g.stroke(); g.globalAlpha /= done; } }
+      if (i === 0 && hot) col = ORANGE;
+      if (fill) { g.fillStyle = col; g.beginPath(); g.roundRect(x + 3, y0 + h - hgt + 3, CW - 6, Math.max(2, hgt - 6), 6); g.fill();
+        if (i === 2 && (hot || B)) glow(x + CW / 2, y0 + h / 2, 60, hot ? 'rgba(255,107,26,0.9)' : 'rgba(255,255,255,0.8)', 0.5 * done); } }
+    // valeur à droite : celle de la mesure sous le curseur
+    let val = '', sub = '';
+    if (i === 0) { val = String(D.sp[jp]); sub = `[${KMH(D.sp[jp])}]`; } else if (i === 1) val = String(D.gas[jp]); else if (i === 2) val = (D.br[jp] && (!B || jp - 5 < (o.brN ?? 6))) ? 'ON' : 'OFF'; else val = 'ON';
+    if (cl0 > 0.5) { val = '?'; sub = ''; }
+    const va = (o.vals ? o.vals[i] : 1) * (rec > 0 ? 1 : 0) * a * (cl0 > 0.5 ? ss(0.5, 1, cl0) : 1 - ss(0, 0.5, cl0)), pop = 1 + 0.25 * (o.pop && o.pop[i] ? o.pop[i] : 0);
+    g.save(); g.translate(PAN.x + PAN.w - 40, y + 62); g.scale(pop, pop); g.textAlign = 'right'; g.globalAlpha *= va;
+    let xr = 0; if (sub) { g.font = '600 34px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(200,212,226,0.7)'; g.fillText(sub, 0, 8); xr = -g.measureText(sub).width - 14; }
+    g.font = '800 72px Inter, Arial, sans-serif'; g.fillStyle = hot ? ORANGE : '#FFFFFF'; g.fillText(val, xr, 0); g.restore(); }
+  // l'axe du temps et le curseur
+  const ya = ROWY(4) + 14; g.textAlign = 'center'; g.font = '600 24px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(200,212,226,0.65)';
+  for (const [j, s] of [[0, '−5.0'], [5, '−2.5'], [10, '0.0']]) g.fillText(s, CX0 + j * CP + CW / 2, ya + 20);
+  g.textAlign = 'left'; g.fillText('SEC', CX0 + 10 * CP + CW + 14, ya + 20);
+  if (ph != null) { const x = CX0 + (ph + 5) * 2 * CP + CW / 2, col = o.hotB || o.hotS ? ORANGE : '#FFFFFF';
+    g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); g.moveTo(x, ROWY(0) + 30); g.lineTo(x, ya); g.stroke();
+    g.fillStyle = col; g.beginPath(); g.moveTo(x, ya - 2); g.lineTo(x - 13, ya + 4 - 22 + 22); g.lineTo(x + 13, ya + 4); g.closePath(); g.fill(); g.beginPath(); g.arc(x, ROWY(0) + 30, 7, 0, TAU); g.fill(); }
+  g.restore();
+}
+// ------------------------------------------------------------------ plans
+function shotA(t) {   // 0 → T.C : le choc ; les gyrophares ; la lampe à la vitre ; « thirty » sur le compteur ; creux ; plongée
+  const dive = ss(T.C - 0.42, T.C + 0.02, t);
+  const z = curve([[0, 1.0], [T.cop, 0.95], [T.cop + 0.7, 0.98], [T.back, 1.0], [T.back + 0.7, 1.34], [T.calm, 1.4], [T.C - 0.4, 1.16]], t) + 2.6 * dive * dive;
+  const cx = curve([[0, 540], [T.cop, 540], [T.cop + 0.7, 215], [T.back, 200], [T.back + 0.7, 330], [T.calm, 320], [T.C - 0.4, 560]], t) + 300 * dive;
+  const cy = curve([[0, 1010], [T.cop, 1020], [T.cop + 0.7, 930], [T.back, 925], [T.back + 0.7, 1370], [T.calm, 1380], [T.C - 0.4, 1560]], t) + 330 * dive;
+  const copK = sm(T.cop + 0.1, T.cop + 0.6, t), fl = ss(T.flare[0], T.flare[0] + 0.3, t) * (1 - ss(T.flare[1], T.flare[1] + 0.3, t));
+  const bx = curve([[T.cop, 80], [T.cop + 0.9, 430], [T.flare[0], 520], [T.flare[1], 520], [T.back + 0.6, 215], [T.calm, 210], [T.C - 0.3, 420]], t) + 14 * Math.sin(t * 5.1);
+  const by = curve([[T.cop, 1650], [T.cop + 0.9, 1420], [T.flare[0], 1300], [T.flare[1], 1300], [T.back + 0.6, 1400], [T.calm, 1410], [T.C - 0.3, 1900]], t) + 10 * Math.sin(t * 6.3);
+  const ba = copK * (1 - 0.55 * sm(T.calm, T.calm + 0.7, t));
+  g.save(); camAt(z, cx + jolt(t, T.hit, 30, 34, 7), cy + jolt(t, T.hit, 46, 27, 6) + 1.2 * Math.sin(t * 2.2));
+  cabin(t, { cop: copK, ba, bx, by, fl, g30: ss(T.thirty, T.thirty + 0.18, t) });
+  g.restore();
+  flash(0.9 * bump(T.hit + 0.035, t, 0.035, 0.22), '255,250,240');
+  flash(dive * dive);
+  vignette(0.5 * (1 - dive));
+}
+function shotC(t) {   // la boîte ; l'enregistrement monte ; les quatre données ; « Forty-seven » ; pas de frein avant −0,5 s
+  const pk = sm(T.panel, T.panel + 0.55, t), kD = sm(T.D, T.D + 0.35, t), kE = sm(T.E, T.E + 0.45, t);
+  let z = lerp(lerp(1.75, 1.55, sm(T.C, T.panel, t)), 1.0, pk), cx = 540, cy = lerp(MOD.y + 10, 950, pk);
+  const kR = sm(T.rows[0] - 0.2, T.rows[0] + 0.2, t);                                   // la caméra descend d'une ligne à chaque donnée dite
+  z = lerp(z, 1.08, kR); cy = lerp(cy, curve([[T.rows[0], ROWY(0) + 150], [T.rows[1] - 0.12, ROWY(0) + 150], [T.rows[1] + 0.14, ROWY(1) + 95], [T.rows[2] - 0.12, ROWY(1) + 95], [T.rows[2] + 0.14, ROWY(2) + 40], [T.rows[3] - 0.1, ROWY(2) + 40], [T.rows[3] + 0.14, ROWY(3) - 20]], t), kR);
+  const band = t >= T.E ? 2 : t >= T.D ? 0 : t >= T.rows[3] ? 3 : t >= T.rows[2] ? 2 : t >= T.rows[1] ? 1 : t >= T.rows[0] ? 0 : -1;
+  z = lerp(lerp(z, 1.4, kD), 1.36, kE); cx = lerp(lerp(cx, 690, kD), 660, kE); cy = lerp(lerp(cy, 1045, kD), ROWY(2) + 40, kE);
+  z += 0.012 * (t - T.C);
+  const row = T.rows.map(r => ss(r, r + 0.12, t)), pop = T.rows.map(r => bump(r + 0.08, t, 0.08, 0.25));
+  const sweep = cl((t - T.play[0]) / (T.play[1] - T.play[0]));
+  let ph = t < T.play[0] ? null : -5 + 5 * sweep, rec = t < T.play[0] ? 0 : Math.floor(sweep * 10.999) + 1;
+  let hotS = 0, hotB = 0;
+  if (t >= T.D && t < T.E) { hotS = 1; ph = -5 + 4 * cl((t - T.D) / (T.E - T.D - 0.1)); pop[0] = bump(T.D + 0.16, t, 0.12, 0.3); }
+  if (t >= T.E) { hotB = 1; ph = t < T.on ? -5 + 4 * cl((t - V.no) / (T.on - 0.08 - V.no)) : lerp(-0.5, 0, ss(V.secondEnd - 0.1, V.secondEnd + 0.25, t)); pop[2] = bump(T.on + 0.1, t, 0.1, 0.35); }
+  g.save(); camAt(z, cx, cy);
+  moduleBox(t, { panel: pk, pulse: bump(V.saved + 0.05, t, 0.1, 0.5) + 0.4 * (0.5 + 0.5 * Math.sin(t * 9)) * ss(T.play[0], T.play[0] + 0.2, t) * (1 - ss(T.play[1], T.play[1] + 0.3, t)) });
+  panel(t, { k: pk, row: t < T.D ? row : [hotS || t < T.E ? 1 : 0.5, 0.5, t >= T.E ? 1 : 0.5, 0.5], pop, rec, ph, mode: 'A', hotS, hotB, band,
+             vals: [ss(T.D, T.D + 0.1, t), 0.7 * ss(T.E, T.E + 0.3, t), ss(T.E, T.E + 0.12, t), 0.7 * ss(T.E, T.E + 0.3, t)] });
+  g.restore();
+  if (t < T.C + 0.45) flash(1 - ss(T.C, T.C + 0.45, t));
+  vignette(0.38);
+}
+function shotF(t) {   // retour à l'habitacle : la lampe sur la prise de diagnostic, la fiche s'approche ; la loi ; la main couvre la prise
+  const k = t - T.F, c = sm(T.cover, T.cover + 0.5, t);
+  const px = lerp(-420, 62, sm(T.plug, T.plug + 0.9, t)) - 70 * sm(T.cover + 0.2, T.cover + 0.85, t);
+  g.save(); camAt(1.12 + 0.012 * k, 425 + 6 * Math.sin(t * 0.9), 1640 + 1.2 * Math.sin(t * 2.2));
+  cabin(t, { cop: 0, ba: 0.95, bx: OBD.x + 20 + 10 * Math.sin(t * 5.1), by: OBD.y + 8 * Math.sin(t * 6.3), fl: 0, g30: 1, g47: 1,
+             plug: [px, OBD.y + 4], cover: c, ring: ss(V.who - 0.05, V.who + 0.15, t) * (1 - ss(T.law, T.law + 0.25, t)) });
+  g.restore();
+  if (t < T.F + 0.22) flash(1 - ss(T.F, T.F + 0.22, t), '0,0,0');
+  if (!MUET) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); label('DRIVER PRIVACY ACT · 2015', 930, ss(T.law + 0.1, T.law + 0.4, t)); g.restore(); }
+  vignette(0.5);
+}
+function shotG(t) {   // l'autre sens : le même enregistrement se retourne (frein ON dès −2,5 s) ; puis il se vide, le curseur repart
+  const fk = cl((t - T.flip) / 0.34), B = fk >= 0.5, sq = Math.abs(1 - 2 * fk) * 0.97 + 0.03, zk = sm(T.flip + 0.3, T.fill + 0.3, t) * (1 - sm(T.Z - 0.1, T.Z + 0.5, t));
+  const brN = cl((t - T.fill) / 0.55) * 6.999, clr = ss(T.Z, T.Z + 0.4, t);
+  const sweep = cl((t - (T.Z + 0.25)) / (T.end - 0.05 - (T.Z + 0.25)));
+  const ph = t < T.Z ? (B ? lerp(-5, 0, cl((t - T.flip - 0.17) / (T.Z - 0.3 - T.flip - 0.17))) : 0) : -5 + 5 * sweep;
+  g.save(); camAt(lerp(1.0, 1.26, zk) + 0.01 * (t - T.G), lerp(540, 630, zk), lerp(950, ROWY(1) + 60, zk));
+  moduleBox(t, { panel: 1, pulse: t > T.Z ? 0.5 + 0.5 * Math.sin((t - T.Z) * 9) : bump(T.flip + 0.17, t, 0.08, 0.4) });
+  panel(t, { k: 1, row: [1, B ? 0.5 : 1, 1, B ? 0.5 : 1], mode: B ? 'B' : 'A', hotS: 0, hotB: 0, brN: B ? Math.floor(brN) : 6, ph, clear: clr, sq: t < T.flip + 0.34 && t >= T.flip ? sq : 1,
+             pop: [0, 0, B ? bump(T.fill + 0.5, t, 0.1, 0.35) : 0, 0] });
+  g.restore();
+  if (t < T.G + 0.25) flash(1 - ss(T.G, T.G + 0.25, t));
+  vignette(0.38);
+}
+// ------------------------------------------------------------------ sous-titres = mots dits
+function subCap(str, t, a, b, who, nxt) {
+  const e = Math.min(b + 0.12, nxt - 0.01); const al = ss(a - 0.02, a + 0.03, t) * (1 - ss(e - 0.05, e, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 78, y = 1450, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['hit', T.hit], ['lights', T.lights], ['cop', T.cop], ['flare', T.flare[0]], ['back', T.back], ['thirty', T.thirty], ['calm', T.calm], ['C', T.C], ['panel', T.panel],
+  ['play0', T.play[0]], ['play1', T.play[1]], ['row0', T.rows[0]], ['row1', T.rows[1]], ['row2', T.rows[2]], ['row3', T.rows[3]], ['D', T.D], ['E', T.E], ['on', T.on],
+  ['F', T.F], ['plug', T.plug], ['law', T.law], ['cover', T.cover], ['G', T.G], ['flip', T.flip], ['fill', T.fill], ['Z', T.Z]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.C) shotA(t); else if (t < T.F) shotC(t); else if (t < T.G) shotF(t); else shotG(t);
+  grain(Math.floor(t * 12), 0.035);
+  if (!MUET) SEGS.forEach(([a, b, s, who], i) => subCap(s, t, a, b, who, i + 1 < SEGS.length ? SEGS[i + 1][0] : 99));
+}
+window.draw = draw; draw(0);
+</script></body></html>
