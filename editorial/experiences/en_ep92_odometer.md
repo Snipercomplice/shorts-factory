@@ -18,7 +18,7 @@ Créée avant publication (hypothèses), à compléter à H+3, H+24, H+72. Statu
 |---|---|---|
 | v1 (20/11) | première version | h, 20:50 Bruxelles : « le compteur n'est pas assez lisible quand le kilométrage augmente » |
 | v2 (20/11) | le kilométrage monte de 60 214 à 148 214 en 0,44 s, tenu 1,0 s, puis redescend ; 1,45 s sans voix après « It can. » ; chiffres groupés par milliers ; éclair réduit, pas de secousse ; 30,5 s | h : en attente |
-| v2 + barre (21/11, variante, `--set BARRE=1`) | idée de h (21/11 00:39) : barre de temps dessinée sous le sous-titre, rapide au début, lente vers les 3/4 (75 % de la barre à la moitié du film, 94 % aux trois quarts) ; rien d'autre ne change | h : en attente (choix entre v2 et v2 + barre) |
+| v2 + barre (21/11, `--set BARRE=1`) | idée de h : barre de temps « qui bouge rapidement au début, puis vers les 3/4 ralentit » ; premier essai (fine, crème) jugé par h « pas encore bien, il faut la barre avec les % la couleur » → barre épaisse jaune, pourcentage affiché, sous le sous-titre ; rien d'autre ne change | h, carte du 21/11 00:50 : « Avec barre, samedi 14:05 » ; parti dormir avant de voir la barre refaite (« continue les et finis les ») |
 
 ## Hypothèses écrites avant publication
 - Mesure : vues IG à H+24. Claude : P(> 10 k) ≈ 25 %. Partages ≥ 2 ‰ des vues à H+24 si le « regarde ça » joue (buée 0,6 ‰).
@@ -30,7 +30,7 @@ Créée avant publication (hypothèses), à compléter à H+3, H+24, H+72. Statu
 - Pronostic de h : à écrire avant publication.
 
 ## Publication
-Feu vert de h : … · FB … / IG … (heure de Paris) · autres Reels du même jour : …
+Feu vert de h : 21/11 00:50 (carte « Avec barre, samedi 14:05 ») · IG et FB programmés samedi 21/11 14:05 (heure de Paris) · pronostic de h : non écrit à la programmation · autres Reels du même jour : à compléter (un Reel du fil « Appliquer la science du partage » est annoncé)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
