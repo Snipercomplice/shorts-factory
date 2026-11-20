@@ -1,4 +1,5 @@
 # Historique
+- 20/11 : Reel « le compteur qui ment » v2 sur remarque de h (« pas assez lisible quand le kilométrage augmente ») : le nombre monte de 60 214 à 148 214, reste affiché une seconde, puis redescend ; chiffres groupés par milliers ; attend le pronostic et le feu vert de h
 - 20/11 : Reel « le compteur qui ment » (en_ep92_odometer), sujet choisi par h sur carte : pitch, script (80 mots), voix, film Canvas (afficheur à sept segments, mur d'afficheurs, parc, étiquette de vidange), son, couverture, contrôle ; attend le pronostic et le feu vert de h
 - 20/11 : Reel « boîte noire » (en_ep91_blackbox) programmé le 20/11 à 21:30 Bruxelles sur le choix de h (carte), 4e Reel du jour ; export sur tmp/export-en_ep91_blackbox
 - 20/11 : Reel « ta voiture a une boîte noire » (en_ep91_blackbox), Reel « chef » demandé par h : pitch, script (81 mots), voix, film Canvas (habitacle après le choc, module et enregistrement des 5 s), son, couverture, contrôle ; attend le pronostic et le feu vert de h

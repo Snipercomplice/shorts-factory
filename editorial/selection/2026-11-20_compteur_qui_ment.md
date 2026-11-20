@@ -34,6 +34,6 @@ compteur contre 151,000 sur l'autocollant) et choisi l'odeur de clim ; dit à h 
   premières années d'un véhicule ; non dit, gardé pour un commentaire).
 
 ## Écarts assumés
-- 30,3 s (recette : 27-29 s) : les deux phrases à chiffres sont longues à dire.
+- 30,5 s en v2 (30,3 s en v1 ; recette : 27-29 s) : les deux phrases à chiffres sont longues à dire.
 - Plus de deux décors (habitacle, mur d'afficheurs, parc, montant de porte, carnet, pédale) : un seul lieu, la voiture
   d'occasion sur le parc, mais cinq cadrages hors de l'habitacle.
