@@ -1,4 +1,5 @@
 # Historique
+- 20/11 · Recette réécrite en fonctions (`editorial/recette.md`, ancienne version dans `editorial/archive/recette_2026-11-17.md`) : sujet + F0-F8 avec contrôles, variantes A/B à trancher aux H+24 de P et de la ceinture ; en_vigueur.json, CLAUDE.md, leçons actives.
 - 20/11 · film-canvas, contrôle « six questions » : Q1 + texte à l'écran = mots dits (0-3 s) ; Q3 remplacée par « questions en chaîne » (aucun trou de plus de 5 s), sur demande de h « que ce soit bien appliqué ».
 - 20/11 · Analyse du Reel @waitwhatdidyoudo (recherche/reel_DfANRfXqt0C/) : prévention jouée en dialogue ; NVIDIA SkillSpector vérifié, dépôt imitateur repéré. Aucune règle changée.
 - 20/11 · Analyses du Reel @brock11johnson (texte à l'écran = mots dits ; P et ceinture v3 ne le respectent pas à 0 s) et du carrousel Kallaway « Story Ladder » (recherche/reel_DeUiqn1gO29/, recherche/carrousel_DfV8UvKjtHz/). Aucune règle changée.

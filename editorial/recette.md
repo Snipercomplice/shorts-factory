@@ -1,152 +1,172 @@
-# La recette des Reels (en vigueur depuis le 17/11/2026 01:32, « ok recette » de h ; R1-R5 « pour adultes » le 17/11 11:19 ; envoi sans consigne le 17/11 16:30 ; croyance en « je » le 17/11 17:29 ; transformation en direct T1-T7 le 17/11 19:15, appliquée à partir du Reel 4 du test d'ouverture, choix de h 17/11 19:14)
+# La recette des Reels, écrite en fonctions (version du 20/11/2026, en attente de l'accord de h)
 
-> **Régimes en vigueur (h 19/11 00:38Z « en parallèle », gabarit levé h 19/11 15:49Z)** : **le gabarit second frein figé sur 10 Reels est levé** (h : « chaque Reel doit avoir son niveau de flexibilité » ; la forme s'adapte à la situation de chaque Reel, fonctions et non formules, `../docs/lecons_actives.md` B). Les Reels déjà validés gardent leur film. **Échantillons pince** (`../recherche/2026-11-18_methode_pince.md` § 1 et § 5 : sujet « réflexe de la semaine », envoi dit, scène faite main, verdict ≥ 1 sur 3 > 10 k à H+24) continue. Cette page reste la règle des autres Reels, lue en fonctions : ses tournures sont des exemples. Deux Reels par jour au plus.
+> **Comment lire cette page** (h 19/11 15:45-15:49Z : « toi tu copies des formules, moi je parle en FONCTIONS » ;
+> « chaque Reel doit avoir son niveau de flexibilité »). Chaque ligne dit **ce qu'un moment du film doit faire au
+> spectateur**. Les tournures citées sont des exemples parmi d'autres. Un Reel prend les fonctions dont sa situation a
+> besoin, avec la tournure qui lui va (la même que le Reel d'avant si elle sert). Ce n'est pas une liste à cocher :
+> une fonction se juge par son effet, et chacune a un moyen de vérification (§ 6).
+>
+> **Un adulte doit être pris pour un adulte** (h 17/11 11:20) : ton, formulation, image.
+>
+> **Ce qui ne bouge pas** (hors écriture) : pitch accepté par h avant tout dessin ; pronostic de h avant publication ;
+> sources primaires ; droits ; feu vert écrit de h ; jugement à H+24, jamais avant ; trois Reels par jour au plus.
+> Ancienne version (cinq temps R1-R5 / T1-T7 du 17/11, avec ses données) : `archive/recette_2026-11-17.md`.
+> Gabarit second frein levé (h 19/11 15:49Z) ; ancienne forme et méthode pince en pause (h 19/11 18:15Z, « focus sur les
+> nouveaux »). Ce qui reste ouvert entre l'ancienne forme et la nouvelle (P, ceinture) est écrit en variantes au § 5 et
+> se tranche aux H+24 du 20/11.
 
-> **Un adulte doit être pris pour un adulte** (h 17/11 11:20) : ton, formulation, visuel. R1-R5 en sont l'application.
-
-Une seule page. Elle **remplace toutes les règles d'écriture** empilées jusqu'au 16/11 (règlement en 14 règles, accents
-A1-A9, structures S1-S10, accroche « trigger », carton GUIDE en fin) : archivées dans
-`archive/reglement_2026-11-16.md`. Tirée image par image de nos trois Reels qui ont percé (pince 154 k vues, garage 85 k,
-clé morte 36 k) et confrontée à nos 20 autres Reels et à des Shorts voiture à plus d'un million de vues (§ 4).
-Le détail des chiffres est en annexe : on peut s'arrêter à la fin du § 3.
-
-## 1. Le sujet (c'est lui qui décide le plus)
-Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui sépare les trois des quatre autres : **l'enjeu**.
-- **Un geste que le spectateur fait de ses mains**, ou un problème qu'il peut avoir, de préférence **cette saison** (froid,
-  batterie, givre, neige).
-- **R1 (h 17/11 11:19)** : **un adulte qui conduit depuis dix ans se tromperait.** La réponse ne se devine ni par le bon sens
-  ni à l'image, et n'est pas un message de prévention connu (texto, alcool, voyant rouge, radiateur chaud, « ça couine =
-  plaquettes »). Modèle : la pince et la clé morte, « beaucoup de gens ne savaient pas » (h 11:20). Test du pitch : **si on
-  connaît la réponse au bout de 2 s, le Reel n'a plus rien à offrir → sujet refusé**, quel que soit le suspense. L'enjeu
-  (corps, panne sur place, centaines de $) vient en plus, jamais à la place.
-- **T1 (17/11 19:15) : un seul geste contre-intuitif fait changer d'état un objet qu'on voit** : la menace avance, le geste la fait reculer jusqu'à l'état sûr. Pas d'objet qui change d'état (quiz, « attendre », « ne rien faire ») = sujet refusé. Ni débat, ni curiosité sans enjeu. Pourquoi : `../recherche/2026-11-17_transformation_en_direct_revue.md`.
-- Une source primaire le dit (manuel du constructeur, CDC, NHTSA). Pas de doublon d'un Reel publié.
-
-## 2. Le film : cinq temps, 24-27 s, 55-72 mots (T1-T7 à partir du Reel 4 du test, choix de h 17/11 19:14 ; Reels 1-3 : six temps, avec l'autorité dite)
-| Temps | Voix (Kore « conteur ») | Image et son |
+## 1. Le sujet : ce qu'il doit faire au spectateur (c'est lui qui décide le plus)
+| Fonction | Ce que ça veut dire | Comment on le vérifie |
 |---|---|---|
-| 0-4 s | **R1-R2 : une énigme ou un gain, jamais une faute.** Ce qu'il ne sait pas (« Ever jump-started a car? Think about where your last clamp went. ») ou ce qu'il va gagner (« Your key fob just died? Don't call a tow truck yet. »). Interdits : lui prêter un geste bête (« your hand goes for the cap »), un ordre (« Fix it now »), un quiz scolaire, le prix ou la réponse avant 10 s. | L'objet du geste en gros plan, **sous une main qui agit, le problème déjà en cours**, **et (T2) une jauge de menace vraie (distance qui fond, aiguille, gaz qui monte, chaleur) qui reste à l'écran, même en incrustation, jusqu'au résultat** ; chiffre seulement s'il est vrai (mph, °F) (pince ouverte au-dessus de la borne, START qui ne répond pas, pot qui fume porte ouverte). **L'ambiance dès 0,0 s, et un son net si 0 s est un moment clé** (claquement + étincelle de la pince). Une question écrite de ≤ 5 mots en haut si elle aide (« WHERE DOES THIS GO? »). **Rien à l'image ne donne la réponse** (pas d'étiquette NEVER OPEN sur le bouchon, pas de seul voyant rouge parmi des jaunes). |
-| 4-10 s | **R3 : la croyance, avouée par la narratrice en « je »** (h 17/11 17:29, touche perso ; remplace « most people… ») : « I slept like that on every road trip for years. » Elle a fait l'erreur, le spectateur se reconnaît sans qu'on la lui prête. **T6 : sa phrase est la réplique citable du Reel** (une phrase de personne, jamais un slogan ni une formule nominale). La narratrice est un personnage ; une vraie anecdote de h passe avant | Même lieu, la caméra recule ; la croyance est jouée à l'image (la pince se pose sur la borne −, « ✓? »). |
-| 10-20 s | **T3 : « But » + deux changements d'état dans l'objet** : la fausse solution jouée, puis le vrai mécanisme, chacun fermé par une image. **L'autorité n'est plus dite** (remplace « une autorité en une ligne ») : étiquette fine dans le plan, source en légende. | On entre dans l'objet (coupe) : la croyance jouée à l'image (tête-à-queue attendu, pince sur la borne), puis ce qui se passe vraiment (l'étrier serre, le gaz monte). Étiquette fine « KIA OWNER'S MANUAL » sur le plan ; la jauge reste visible. |
-| 20-24 s | **R4 : le geste, dit par le narrateur comme un mécanicien** (« Clip it on bare metal. ») | Une main gantée fait le geste et **le résultat se voit tout de suite** (le moteur part, la voiture sort). Papa : apparition ponctuelle, au plus un Reel sur trois, quelques secondes, jamais le sujet ni l'accroche. |
-| fin, ≤ 1,5 s | **Aucune consigne d'envoi** (h 17/11 16:30, remplace « Now send this to someone who… ») : ni dite, ni écrite, ni dans la légende. L'envie d'envoyer naît du film dès 3 s : le spectateur pense tout seul à quelqu'un qui fait exactement ça (ligne « à qui il pense » du pitch, § 5). La voix s'arrête sur le geste ou son résultat. | **T4 : le résultat tombe après 82-88 % de la durée, la vidéo finit 1,5 s au plus après** : carton centré de ≤ 5 mots qui répète le geste (« PEDAL GONE? PULL. HOLD. »), posé sur l'image finale, pas un plan à part. |
+| **Il se trompe sans le savoir** (R1, h 17/11) | Un adulte qui conduit depuis dix ans fait ou croit l'inverse, parce que ça marche tous les jours. La réponse ne se devine ni par le bon sens ni à l'image. | Si on connaît la réponse au bout de 2 s, le sujet est refusé. Pas un message de prévention connu (texto, alcool, voyant rouge). |
+| **Ça lui coûte, tout de suite** | Corps, panne sur place, centaines de $. L'enjeu vient en plus de l'erreur, jamais à la place. | Le pitch nomme le coût en une ligne. |
+| **Ça se joue dans ses mains, dans un objet qu'on voit** (T1) | Un geste fait changer d'état un objet visible : la menace avance, le geste la fait reculer. | Pas d'objet qui change d'état (quiz, « attendre », « ne rien faire ») = refusé. |
+| **Ça le concerne où qu'il conduise** (porte UNIVERSEL, h 18/11) | Ni loi, ni code de la route, ni marque, ni convention d'un seul pays. De saison quand le sujet s'y prête, sans que la météo choisisse le sujet. | Porte du moteur à sujets ; `tools/meteo_public.py` pour la condition de sortie. |
+| **On peut le prouver** | Une source primaire le dit (manuel du constructeur, NHTSA, CDC). | Lien et citation dans le pitch. |
+| Indice fort, pas une porte | Un sujet qui a déjà percé ailleurs (≥ 100 k chez un autre compte) a une demande prouvée. Un ancien sujet raté chez nous peut se refaire dans une autre forme (volant v2 : ×31 sur le même sujet ; P : test en cours). | Récolteur `tools/outliers_ig.py`. |
 
-Fixe d'un Reel à l'autre : univers de la pince (`tools/univers_canvas.js`), un seul lieu, **aucune fenêtre de 5 s sans changement d'état, sauf le creux de 3-5 s qui prépare le pic (T5 ; contrôle son coupé : chaque fenêtre se décrit par un verbe d'état, « tombe », « monte », « serre », « s'arrête », sinon elle se refait). Le pic casse le cadre (h 17/11 21:00-21:11) : seul plan entier qui change et seul éclair du film, contre un creux plus sombre et plus calme ; contrôle `tools/contraste_pic.py` (luminance ≥ ×1,4, mouvement ≥ ×15 sur la médiane, pince ×1,66 / ×36)**, sous-titres en bas,
-Vastness ≈ −20 dB sous la voix. **Son (h 17/11 12:16-12:17, mix des deux) : une ambiance de fond qui sublime (lieu, matière, nuit, musique) + des
-sons nets et forts réservés à 2-3 moments clés** (0 s, la révélation, le résultat), réels (Mixkit), calés à l'image dans
-un trou de voix, au niveau du claquement de la pince ; **jamais un bruitage qui répond à chaque geste**. **R5 (h 17/11 11:19, animation pour adultes ;
-remplace « objets et personnages plus colorés » du 17/11 01:18) : l'objet est le héros** : nuit, matières réelles (métal,
-vapeur, étincelle), la lumière vient de l'objet ; mains = gants de mécanicien, plus de bras turquoise ni de moufles ; le
-raton en clin d'œil seulement. Étiquettes techniques fines (trait de cote, petites capitales) au lieu des pastilles arrondies
-(« WHAT NOW? ») et des « ✓? » ; ni rose ni turquoise bonbon. L'orange ne reste que sur le mot clé des sous-titres ; le fond
-reste sombre. Pourquoi : `../recherche/2026-11-17_debuts_reels_adultes.md`.
+## 2. Le film : les fonctions, dans l'ordre où le spectateur les vit
+Chaque fonction a des exemples **qui ne sont pas des modèles**. Les durées indiquées sont des repères tirés de nos
+courbes, à juger sur chaque Reel.
 
-## 3. Ce qu'on ne fait plus (ajouté le 16/11, présent dans aucun de nos succès)
-- Ouvrir par une question débat « Should you…? », « Do you…? », « Could you…? ».
-- Finir par une métaphore (« It's seasoned », « golden retriever », « pillow ») ou par « Be honest: do you…? ».
-- Empiler les couches : statistique + amende + « that's why » + relances + structure du catalogue.
-- Dire au spectateur d'envoyer, de partager, de taguer ou de commenter, dans la vidéo comme dans la légende (h 17/11 16:30).
-- Dépasser 72 mots ou 27 s ; ajouter un carton GUIDE dans la vidéo (la légende peut porter « comment GUIDE »).
+### F0. L'image dit tout, sans le son, dès 0,3 s
+- **Ce que ça fait** : le spectateur comprend l'objet et ce qui lui arrive avant d'avoir entendu un mot, donc avant de
+  décider de rester.
+- **Ce qu'on montre** : l'objet du geste et **son état** : le problème déjà en cours (pince ouverte au-dessus de la
+  borne, levier bloqué sur P, porte qui monte sur un pot qui fume) **ou l'état d'après** (la voiture sauvée, la barre à
+  zéro), puis retiré pour ouvrir la question. Un vrai son à 0,0 s si 0 s est un moment clé.
+- **L'image avant la voix** : rien n'est dit qui ne soit déjà dessiné, l'image arrive 0,25 à 1,2 s avant le mot qui la
+  nomme (@danishmoosaa ; nos fins de phrase qui décrivent une image encore absente).
+- **D'où ça vient** : pince (0 s), @robin_linkerpro (objet promis étiqueté et lisible muet dès 0,3 s : 102 k et 359 k ;
+  ses remakes à image décorative : 1,2 k et 4,5 k), carrousel @personalbrandlaunch (les gagnants montrent l'état d'après
+  avant la méthode), Jenny Hoyos (« on mute and still know what it's about »), Galloway (« treat your intro like a
+  thumbnail »).
+- **Le texte dit la voix** : entre 0 et 3 s, tout texte visible dit exactement les mots prononcés à cet instant, et rien
+  d'autre (pas de titre fixe au-dessus de sous-titres différents : deux lectures en même temps font décrocher ;
+  remakes @robin_linkerpro, `../recherche/reel_DeUiqn1gO29/`).
+- **Ce qui la casse** : un décor sans l'objet, un visage de mascotte, une image qui donne la réponse (étiquette NEVER
+  OPEN sur le bouchon), une image qui n'arrive qu'après la phrase.
 
-**Comment on saura (test d'ouverture, décision de h 17/11 13:11, remplace le verdict « 2 sur 5 > 10 k »).** Forme
-figée (R1-R5, son, look ; T1-T7 entrent au Reel 4 sur choix de h : la paire 2, galette ancienne forme + Reel 4 nouvelle, mélange les formes et sort de la comparaison ; un Reel refait, comme le capot, prend la nouvelle forme et sa paire se lit à part) ; **une seule variable : l'ouverture 0-4 s**, dans R2. Bras **É** = énigme (« There's
-a second brake. You touch it every day. ») ; bras **N** = enjeu sans faute prêtée (« Your brake pedal just hit the floor.
-You have 3 seconds. »). Dix Reels, cinq par bras, attribués par paires (dans chaque paire de Reels successifs, un É et un
-N, l'ordre tiré au sort avant l'écriture ; le bras est noté dans le pitch). Le frein de parking électrique, écrit avant
-la décision, sert de référence hors test. Mesures écrites d'avance : **abandon à 3 s à H+3** (critère principal) et
-**% regardé à H+24** ; en plus, partages à H+1, H+3 et H+24 pour savoir si les partages précoces annoncent la
-distribution de H+3 à H+72. Décision : un écart de moyenne d'**au moins 8 points** d'abandon à 3 s désigne la meilleure
-ouverture (écart-type ≈ 5,5 points entre nos Reels Canvas : 5 contre 5 rend un tel écart peu probable par hasard) ; en
-dessous, égalité, on garde les deux. Le sujet change forcément d'un Reel à l'autre : c'est le bruit du test. Vues : on
-juge à H+24, jamais avant (clé morte 2,3 k à H+3, 15,7 k à H+24) ; un Reel par jour proposé, deux au plus pendant le test.
+### F1. Le spectateur entre dans la situation et penche d'un côté (0-3 s)
+- **Ce que ça fait** : il se reconnaît et prend position dans sa tête ; le retournement aura quelque chose à renverser.
+- **Façons de faire pencher** (Kallaway, quatre familles, plus la nôtre) : une **preuve** ou un chiffre (« A GM manual
+  warns: your car may need a push, just to get out of Park. ») ; une **douleur reconnue** (le claquement du matin) ;
+  un **bénéfice** (« Your key fob just died? Don't call a tow truck yet. ») ; une **surprise** (« There's a second brake.
+  You touch it every day. ») ; **sa croyance posée puis validée** (« Ever jump-started a car? Think about where your last
+  clamp went. », « …right? ») ; **la narratrice qui avoue l'avoir fait** (R3 : « I slept like that on every road trip
+  for years. »).
+- **R2 reste** : une énigme ou un gain, **jamais une faute prêtée** au spectateur (« your hand goes for the cap »), ni un
+  ordre, ni un quiz scolaire, ni une question débat (« Should you…? »).
 
-Gardé tel quel (règles hors écriture) : pitch accepté par h avant tout dessin (§ 5), pronostic de h avant publication,
-sources primaires, droits, feu vert écrit de h, un Reel par jour proposé (trois au plus).
+### F2. Le retournement, visible (au plus tard vers 4-5 s)
+- **Ce que ça fait** : la position qu'il vient de prendre tombe ; il doit rester pour comprendre pourquoi.
+- **À l'image** : la croyance éclate au moment du mot (@danishmoosaa : les croyances qui se brisent sur « but » ; notre
+  T3 : la fausse solution jouée puis le vrai mécanisme).
+- **Tournures possibles** : but, actually, turns out, instead, except… ou aucune, si l'image contredit seule.
 
----
+### F3. Des questions en chaîne : une attente précise toujours ouverte, jusqu'à ~70 % du film
+- **Ce que ça fait** : à chaque instant, le spectateur a une question précise en tête et sait que la réponse arrive.
+  Une phrase qui ferme une question ouvre la suivante ; la solution arrive **pendant qu'une question est encore
+  ouverte**, jamais après qu'elles sont toutes refermées (défaut trouvé sur P et sur la ceinture le 20/11 : le
+  spectateur part dans le trou avant le geste). C'est notre plus
+  grosse perte : **−20 à −34 points entre 3 et 10 s** sur 7 courbes ; la pince, seule à tenir sa question jusqu'à 74 %,
+  garde 68 % à 10 s et 55 % à la fin (`../recherche/2026-11-19_fonctions_corps_fin_reel.md`).
+- **Formes possibles** : une question sur un souvenir du spectateur ; une jauge de menace vraie qui doit bouger (T2 :
+  distance qui fond, aiguille, chiffre seulement s'il est vrai) ; une liste annoncée en flou (« GM'S ORDER: 3 MOVES ») ;
+  un compte à rebours ; l'état d'après montré à 0 s puis retiré.
+- **Ce qui la casse** : la réponse donnée avant 10 s ; une promesse vague (« here's a trick ») ; un trou de plus de 5 s
+  sans question ouverte ; une question qui s'entend sans se voir à l'image.
 
-## 4. Les débuts qui donnent envie de partager : ce que disent les Shorts voiture à plus d'un million
-Relevé de 28 Shorts YouTube (22 au-dessus d'un million, 6 contre-exemples des mêmes chaînes) :
-`../recherche/ouvertures_shorts_1M_2026-11-17.md`. Règle fixée avant de lire : n'entre ici que ce qui revient chez eux ET
-dans nos trois succès. (Le relevé du 16/11 avait pris chez eux la question débat et la chute drôle, absentes de nos succès,
-et donné A7-A9.)
-- **Ne fait pas la différence** (fait) : la forme de la première phrase (question oui/non 2 sur 22 au-dessus, 1 sur 6
-  dessous), la chute drôle (7 sur 22 au-dessus, 3 sur 6 dessous), le texte écrit à 0 s. Aucun des 420 commentaires lus ne
-  tague quelqu'un ni ne dit « je l'envoie ».
-- **Revient chez eux et chez nous** (observation) : le sujet est **un geste que le spectateur fait de ses mains** (EE : 4 sur 5
-  au-dessus d'un million, 0 sur 3 dessous) et **l'objet de ce geste est à l'image dès 0 s, sous la main** (main sur le levier
-  chez EE ; pince au-dessus de la borne, doigt sur START chez nous). ChrisFix a publié deux fois le même sujet : la version
-  qui montre la roue et les outils à 3 s et attaque la méthode à 7 s a 10 fois plus de vues que celle qui montre des pneus
-  neufs et commence à 35 s (mais elle a 3 ans de plus et dure 60 s contre 178).
-- **Donc, pour le début** : la main (du raton) sur l'objet du geste à 0,0 s, le problème déjà en cours, un vrai son ; la
-  voix met le spectateur dans la situation. C'est ce que faisait la pince ; c'est déjà le temps 0-4 s du § 2.
-- **Ce qui donne envie d'envoyer** (hypothèse) : les commentaires des vidéos utiles disent « je ne savais pas » et citent un
-  proche (« my dad showed me »). « Dad's trick » + « send this to someone who… » visaient ça ; depuis le 17/11 16:30 (h), l'envoi
-  n'est plus demandé : le film doit faire penser à la personne dès 3 s (`../recherche/2026-11-17_pack_content_skills.md`).
+### F4. Le corps : chaque phrase change la situation
+- **Ce que ça fait** : la phrase suivante est causée par la précédente ou la contredit, jamais « et puis ». Chaque
+  marche monte l'enjeu (pince : croyance → hydrogène → étincelle → explosion → geste).
+- **Repères** : deux à quatre marches ; le mécanisme montré **dans l'objet** (coupe) ; deux détails au plus (Hoyos :
+  au-delà, le spectateur oublie le début) ; l'autorité **visible** (étiquette fine « KIA OWNER'S MANUAL » ou dite, voir
+  § 5) ; aucune fenêtre de 5 s sans changement d'état (T5), sauf un creux bref qui prépare le pic.
+- **Le pic se voit** : la révélation change le cadre (lumière, mouvement) contre un creux plus calme
+  (`tools/contraste_pic.py`).
 
-## 5. Gabarit du pitch (8 lignes, h l'accepte ou le tue)
+### F5. Une relance, si le film dépasse ~20 s
+- **Ce que ça fait** : quand l'attention baisse au milieu, une phrase ou une image confirme que ce qui précède valait
+  le coup et promet plus. Kallaway : toutes les 20-30 s en format court.
+- **Exemples** : « And some mornings it won't let go at all » ; « but that's not even the worst part » ; le retour de
+  l'image de 0 s.
+
+### F6. Le geste, et son résultat qu'on voit tout de suite
+- **Ce que ça fait** : la tension se relâche sur une action que le spectateur peut refaire demain.
+- **Repères** : UN geste, dit simplement, comme un mécanicien le dirait (R4) ; une main gantée le fait ; le résultat
+  se voit dans la seconde (le moteur part, la barre tombe à zéro) ; le résultat tombe vers 75-88 % de la durée (T4).
+  Papa : apparition ponctuelle, au plus un Reel sur trois, jamais le sujet ni l'accroche.
+
+### F7. Une fin qui paie la promesse, puis coupe
+- **Ce que ça fait** : on se souvient d'un film par son pic et sa fin ; une seconde morte fait partir les gens avant
+  la boucle (nos fins perdent 8 à 31 points ; Hoyos : une seconde coupée, rétention 83 → 88 %).
+- **Repères** : la dernière phrase s'écrit en premier : celle qu'on répéterait à quelqu'un, qui peut renvoyer au
+  début pour la boucle ; carton court qui redit le geste, posé sur l'image finale ; la vidéo finit vite après (≤ 1,5 s
+  après le résultat, ou après la demande de fin si on en garde une, § 5).
+- **Ce qui la casse** : une métaphore, « Be honest: do you…? », une queue d'explications.
+
+### F8. L'envie d'envoyer
+- **Ce que ça fait** : dès 3 s, le spectateur pense à quelqu'un qui fait exactement ça (rendre service, avoir raison,
+  chambrer). Le pitch nomme cette personne.
+- **La dire ou non** : variante du § 5.
+
+## 3. La voix, le rythme, l'image et le son
+- **Une voix qui parle à un ami** (h 17/11) : pas de slogan ni de phrase nominale ; ton d'adulte.
+- **Un rythme vivant** : des phrases de longueurs variées (les nôtres faisaient 5 à 7 mots, presque toutes pareilles ;
+  Kallaway : 15 en moyenne, avec de gros écarts) ; aucun blanc qui laisse partir le pouce. Le niveau de silence se juge
+  à l'oreille : P avait 4,9 % de silence, nos anciens Reels 19-22 % comme @danishmoosaa, Kallaway 1,6 %.
+- **L'objet est le héros** (R5) : matières réelles, la lumière vient de l'objet, gants de mécanicien, étiquettes
+  fines ; ni pastilles arrondies, ni rose ou turquoise bonbon ; orange seulement sur le mot clé.
+- **Le son** (h 17/11) : une ambiance de fond qui porte le film (Vastness ≈ −20 dB sous la voix) et des sons nets,
+  réels, sur 2-3 moments clés seulement ; jamais un bruitage par geste.
+- **Quelque chose bouge à chaque seconde** : un plan presque immobile laisse partir le pouce (nos films : 41-69 % de
+  secondes presque immobiles, contre 21 % chez Kallaway ; volant v2, le plus calme, a pourtant fait 73 k : à juger, pas
+  à cocher).
+
+## 4. Le pitch : une ligne par fonction (h l'accepte ou le tue)
 ```
-Sujet : …                  Enjeu (corps / panne sur place / $) : …
-Le spectateur croit : « … » (pourquoi un adulte expérimenté se tromperait : R1) ; la narratrice l'avoue en « je » (R3)
-L'objet qui change d'état, sa jauge de menace et ses 3-4 états visibles (T7) : …
-Bras du test d'ouverture : É (énigme) ou N (enjeu sans faute), tiré au sort par paire
-0 s : objet + problème en cours + son réel ; question écrite ≤ 5 mots ou aucune
-Script (6 phrases, 65-80 mots) : …
-Le geste (UN, dit par le narrateur) et ce qu'on voit après : …
-À qui il pense à 3 s, et pourquoi il l'enverrait (rendre service / avoir raison / chambrer), sans qu'on le lui dise : …
-Sources primaires ; doublon vérifié ; condition de sortie (froid / neige / pluie / chaleur / aucune, `tools/meteo_public.py`) : …
+Sujet et pourquoi un adulte expérimenté se trompe : …          Ce que ça lui coûte : …
+F0 Image à 0,3 s, muette (objet + son état, ou état d'après) et son réel : …
+F1 Comment il penche (preuve / douleur / bénéfice / surprise / croyance validée), et la phrase choisie : …
+F2 Le retournement, à l'image : …
+F3 Les questions en chaîne (une par phrase), et où la dernière se résout (% de la durée) : …
+F4 Les marches du corps (2-4) et le mécanisme montré : …        F5 Relance (si > 20 s) : …
+F6 Le geste (UN) et le résultat qu'on voit : …
+F7 La dernière phrase (écrite en premier) : …                   F8 À qui il pense à 3 s, et pourquoi : …
+Durée, fin, autorité, sous-titres : variantes choisies au § 5 : …
+Sources primaires ; doublon vérifié ; condition de sortie : …
 ```
 
-## 6. Annexe : d'où vient chaque ligne
-Données : `mesures/stats_reels.csv` (relevé 16/11 23:32Z), `mesures/accroche_ig.csv`, `mesures/retention/courbes_2026-11-16.json`,
-scripts `essais/*/voix/script*.json`, dossiers `essais/demarrage`, `essais/cle`, `essais/garage/v2`. Analyse des scripts
-reprise de `/mnt/project-files/analyses/2026-11-17_format_reels_perces.md` et de `recherche/motif_reels_percent_2026-11-16.md`.
-Niveaux : **fait** = lu dans les données ; **observation** = régularité sur peu de cas ; **hypothèse** = à tester.
+## 5. Variantes à trancher aux H+24 du 20/11
+P avant le frein à main (nouvelle forme, H+24 à 18:17 Bruxelles) et la ceinture v3 (H+24 à 20:28 Bruxelles) contre
+l'ancienne forme (volant v2 : 73,5 k à H+22,8, 22,5 s). Seuils de P écrits avant : **≥ 15,5 k = la forme fixe le niveau ;
+< 6,2 k = non**. Données à 07:55 : P 2 905 vues à H+11,6 (ouverture faible : ~68 % à 3 s, corps plat ensuite) ;
+ceinture v3 5 544 à H+9,5, 24,3 s regardées sur 39 s.
 
-**Vues Instagram au même âge (fait).**
-| Reel | Script | H+3 | H+12 | H+24 | Dernier relevé | % regardé |
-|---|---|---|---|---|---|---|
-| Pince (ép. 44) | 6 phrases, 68 mots, Dad's trick | 19 528 | 79 227 | 145 675 | 154 115 (H+50) | 78 % |
-| Garage (ép. 46) | 5 phrases, 66 mots, Dad's trick | — | 9 164 | 65 808 | 84 523 (H+34) | 58 % |
-| Clé morte (ép. 41) | 6 phrases, 70 mots, Dad's rule | 2 313 | 4 122 | 15 662 | 36 343 (H+55) | 50 % |
-| Pédale dure (ép. 53) | 6 phrases, 83 mots, geste | — | 6 636 | 13 523 | (H+22) | 62 % |
-| Pare-brise (ép. 49) | 7 phrases, 85 mots, envoi | — | 9 705 | 11 063 | (H+27) | 57 % |
-| Essuie-glaces (ép. 54) | 7 phrases, 63 mots | 7 295 | 9 152 | — | (H+12) | 57 % |
-| Statique pompe (ép. 55) | 8 phrases, 87 mots | 3 500 | 4 345 | — | (H+11) | 53 % |
-| File voisine (ép. 56) | 10 phrases, 112 mots | 2 074 | — | — | 2 210 (H+8) | 48 % |
-| Lavage (ép. 57, A7-A9) | 10 phrases, 86 mots | 2 026 | — | — | 2 454 (H+6) | 42 % |
-| Neige sur le toit (ép. 58, A7-A9) | 11 phrases, 98 mots | (1 761 à H+3,6) | — | — | | 58 % |
-| Clés à la porte (ép. 59, A7-A9) | 9 phrases, 97 mots | (1 819 à H+1,7) | — | — | | 48 % |
+| Point | A, ancienne forme (17/11) | B, nouvelle forme (P, ceinture) | Ce qui tranche |
+|---|---|---|---|
+| Durée | 22-28 s, ~55-75 mots | 36-45 s, ~115-150 mots, mécanisme plus développé | P et ceinture contre leurs seuils ; temps regardé en secondes, pas seulement en % |
+| Fin | rien de demandé : la voix s'arrête sur le geste ou son résultat (h 17/11 16:30) | envoi + abonnement dits et montrés (feuille de partage, bouton Follow) ; GUIDE seulement à tester (sources contraires : Kallaway pour, Scott contre, Galloway sans lien engagement-vues) | partages ‰ et abonnés gagnés à H+24 |
+| Autorité | étiquette fine dans le plan, source en légende | dite dans la voix (« A GM manual warns… ») | abandon à 3 s quand elle ouvre le film (P) |
+| Sous-titres | tiers bas | tiers haut, 2-4 mots | aucun test propre : garder l'un ou l'autre selon l'image |
+| Image | nuit, objet isolé, fond sombre | jour, décor, couleur, médaillon sur le geste | à lire avec prudence : volant v2 (nuit) a battu les deux pour l'instant |
 
-- **Fait** : à H+3, seule la pince se distinguait. La clé morte avait 2,3 k vues, comme les Reels du 16/11 au soir ; elle a
-  décollé entre H+12 et H+24 (2e vague). Les Reels du 16/11 au soir ne sont donc **pas encore jugeables** ; on les relit à H+24.
-- **Fait** : les trois succès ont 5-6 phrases et 66-70 mots, ouvrent sur la situation du spectateur, finissent sur « Dad's
-  trick / rule » + un geste + la phrase d'envoi. Les Reels A7-A9 ont 9-11 phrases et 86-98 mots, ouvrent sur une question
-  débat et finissent sur une métaphore et une question.
-- **Fait** : les quatre autres Reels « Dad's trick » publiés ont fait 1,9-4,2 k (essence, descente, volant, portière). Le
-  format ne suffit pas ; ce qui les sépare des trois succès est l'enjeu (voyant moteur, freins en descente régionale, volant
-  bloqué, joint de portière contre explosion, CO, dépanneuse). **Observation** (n = 7) ; d'où le § 1.
-- **Fait** : la pédale dure (situation rare) a passé 10 k à H+22. La prédiction du 16/11 « pédale < 10 k à H+72 » est
-  démentie : le critère « situation de ce mois-ci » s'affaiblit, l'enjeu (freins) reste. La recette dit « de saison » comme
-  préférence, pas comme filtre.
-- **Ne sépare pas** (fait) : le balayage à 3 s (pince 22 %, garage 28 %, clé morte 34 % ; neige sur le toit 24 %, lavage
-  35 %) ; la perte 3-12 s (pince 15 points, clé morte 20, garage 25 ; essuie-glaces 15) ; le % regardé seul.
-- **Image et son des trois succès** (fait, dossiers de production) : 0 s = l'objet et le problème déjà en cours, avec un son
-  réel à 0,0 s (claquement de pince + étincelle ; clics sur START + « KEY NOT DETECTED » ; porte qui monte, pot qui fume) ;
-  un lieu ; 5-6 plans ; raton inquiet puis papa qui fait le geste ; résultat visible (le moteur part, la voiture sort) ;
-  carton centré qui répète le geste. Vastness en fond, sons Mixkit.
-- **Limite** : trois succès, tous publiés du 14 au 15/11 ; un effet de période (audition de l'algorithme sur un compte neuf)
-  n'est pas exclu. Confiance que la recette remonte le taux de Reels > 10 k : ≈ 55 %. Ce qui la ferait baisser : 0 sur 5
-  au-dessus de 10 k à H+24 sur des sujets à fort enjeu.
+Si P ≥ 15,5 k : B devient le réglage par défaut, A reste possible quand la situation du Reel le demande. Si P < 6,2 k
+et la ceinture sous la médiane (≈ 3,7 k) : A redevient le défaut, et B garde seulement ce qui a tenu dans les courbes
+(F3, F5, F7). Entre les deux : un 2e sujet refait en B. Dans tous les cas, les fonctions des § 1-3 restent.
 
-**Contradictions résolues par cette page.**
-| Contradiction (règles du 16/11) | Résolution |
+## 6. Comment on vérifie chaque fonction (une règle sans contrôle n'est pas appliquée)
+h, 20/11 : « Il faut le connaître mais surtout que ce soit bien appliqué. » Chaque contrôle se fait **sur l'export**,
+avec la seconde notée, au niveau « bien fait » (comparé au même point dans la pince), pas seulement « présent ». Un
+« non » se corrige avant l'envoi à h ou s'écrit avec sa raison.
+| Fonction | Contrôle |
 |---|---|
-| « Gel : 1 variable, rien ne change avant H+72 » contre A1-A6, A7-A9, S1/S2, accroche trigger, carton GUIDE ajoutés le même jour | une seule page ; une règle nouvelle remplace une ligne ou n'entre pas ; une variable : le sujet |
-| « Style pince = base fixe » contre A7-A9 qui changent ouverture et fin de la pince | la base fixe est écrite (§ 2) : ouverture et fin de la pince comprises |
-| « Phrase d'envoi facultative » puis remplacée par A9 « Be honest » | l'envoi revenait (trois succès) ; retiré le 17/11 16:30 par h : l'envie d'envoyer doit venir du film, sans consigne |
-| « Objet en main + fonction cachée démenti » contre la clé morte, succès de ce type | le critère n'est plus le type d'objet mais l'enjeu (§ 1) |
-| « Lisible sans voix » (direction artistique) contre des Reels portés par la voix (appui-tête 5/10 muet) | le temps 0-4 s montre le problème en cours avec un son réel ; la question écrite de ≤ 5 mots est permise |
-| Rythme « 3 Reels/jour au plus » contre 8 publiés le 16/11 | 1 par jour proposé pendant le test (5 Reels), 3 au plus |
-| Bilans lus à H+3 et Reels jugés ratés à H+2-6 | verdict à H+24 au plus tôt |
-| Carton GUIDE en fin contre phrase d'envoi | ni carton GUIDE ni phrase d'envoi ; aucune consigne d'action dans la légende non plus (h 17/11 16:30) |
+| Sujet (R1, coût, universel) | porte du moteur à sujets (`tools/moteur_sujets.py`) ; note de h sur le pitch |
+| F0 | planche à 0,3 s **son coupé** : un inconnu dit-il l'objet et ce qui lui arrive ? `tools/spectateur.py` (planche 0-3 s avec les mots entendus sous chaque image : texte = voix, image avant le mot) ; skill `film-canvas` phase 4, point 10.1 |
+| F1-F2 | portes du moteur à scripts (`tools/moteur_scripts.py`, compréhension en 2 s) ; aucune faute prêtée |
+| F3 | **questions en chaîne** (skill `film-canvas` phase 4, point 10.3) : phrase par phrase, la question ouverte à sa fin ; aucun trou de plus de 5 s, la question se voit à l'image, le geste arrive question ouverte ; courbe IG à H+24 : perte entre 3 et 10 s (repère pince : −14 points) |
+| F4 | fenêtres de 5 s décrites par un verbe d'état, son coupé ; `tools/contraste_pic.py` pour le pic |
+| F7 | dernière seconde de la courbe à H+24 ; durée entre le résultat et la fin |
+| Son | `tools/ecoute_mix.py` ; l'oreille de h tranche |
+| Export | les six questions de la skill `film-canvas` (phase 4, point 10) |
