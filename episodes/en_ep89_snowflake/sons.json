@@ -1,0 +1,45 @@
+{
+ "licence": "Mixkit Sound Effects Free License — https://mixkit.co/license/#sfxFree (usage commercial, sans attribution) ; musique Mixkit Free License",
+ "note": "Fichiers déjà au projet (/mnt/project-files/son/), rôle de chacun dans essais/flocon/son.py.",
+ "sons": {
+  "bip": {
+   "role": "bip unique de l'alerte de température à 0,03 s (son net 1) ; rappel discret sur le plan du manuel",
+   "fichier": "/mnt/project-files/son/cle_relais/bip.wav"
+  },
+  "camion_autoroute": {
+   "id": 1627,
+   "role": "roulement dans l'habitacle (ambiance, filtré 40-1 400 Hz, baisse quand on lève le pied)",
+   "fichier": "/mnt/project-files/son/neige_toit/camion_autoroute.wav"
+  },
+  "vent": {
+   "id": 1175,
+   "role": "vent d'hiver (ambiance, plus présent dans la coupe)",
+   "fichier": "/mnt/project-files/son/demarrage/src/1175.wav"
+  },
+  "neige_pas": {
+   "id": 539,
+   "role": "givre qui prend sur le tablier (son net 2, bande haute)",
+   "fichier": "/mnt/project-files/son/neige_toit/neige_pas.wav"
+  },
+  "choc_bois": {
+   "id": 2182,
+   "role": "grave du passage du joint du pont, deux essieux (son net 3)",
+   "fichier": "/mnt/project-files/son/neige_toit/choc_bois.wav"
+  },
+  "gear_lock_tap": {
+   "id": 2857,
+   "role": "claquement du joint (attaque)",
+   "fichier": "/mnt/project-files/son/en_ep62_radiatorcap/gear_lock_tap.wav"
+  },
+  "air_whooshes": {
+   "role": "passage dans la coupe et retour",
+   "fichier": "/mnt/project-files/son/en_ep62_radiatorcap/air_whooshes.wav"
+  },
+  "vastness": {
+   "id": 292,
+   "type": "musique",
+   "role": "nappe ≈ −20 dB sous la voix, se retire pendant le givre",
+   "fichier": "/mnt/project-files/son/essence/musique/292.mp3"
+  }
+ }
+}
