@@ -233,11 +233,16 @@ vérifié** (pourquoi). Pas de note sur 10.
 10. **Six questions sur le film lui-même (h 17/11 13:09)**. Une règle écrite dans la recette ne compte pas : on note ce
    qu'on **voit dans l'export**, avec la seconde, et on compare au même point dans la pince ou le garage (niveau « bien
    fait », pas seulement « présent »). Une réponse « non » se corrige avant l'envoi à h ou s'écrit avec sa raison.
-   1. **Sans le son, à 2 s** : sait-on de quoi on parle, sans que l'image donne la réponse ?
+   1. **Sans le son, à 2 s** : sait-on de quoi on parle, sans que l'image donne la réponse ? Entre 0 et 3 s, tout texte
+      visible dit-il les mots prononcés à cet instant, et rien d'autre (pas de titre fixe au-dessus de sous-titres
+      différents) ? (20/11, remakes @robin_linkerpro et critique Brock Johnson, `recherche/reel_DeUiqn1gO29/`.)
    2. **Destinataire, sans consigne** (h 17/11 16:30) : à 3 s, le spectateur pense-t-il tout seul à une personne
       précise qui fait exactement ça (celle que nomme le pitch) ? Aucune phrase, aucun carton, aucune légende ne dit
       d'envoyer ; s'il en reste une, elle sort.
-   3. **Avant 8 s** : y a-t-il une deuxième raison de rester (nouvelle question, preuve, enjeu qui monte) ?
+   3. **Questions en chaîne** (h 20/11 « que ce soit bien appliqué », remplace « avant 8 s, une deuxième raison ») :
+      écrire, phrase par phrase, la question que le spectateur a en tête à la fin de cette phrase. Une phrase qui ferme
+      une question sans en ouvrir une autre (hors résultat final) = un trou ; noter sa seconde. Aucun trou de plus de
+      5 s, et la nouvelle question doit se voir à l'image, pas seulement s'entendre (`recherche/compte_robertmckeaveney/`).
    4. **Couleur** : l'orange n'est-il que sur l'élément critique (mot clé, pièce en cause) ?
    5. **Changement d'état** (T5, h 17/11 19:15, remplace « Mouvement ») : son coupé, chaque fenêtre de 5 s se décrit-elle par un verbe d'état sur l'objet ou la jauge (« tombe », « monte », « serre », « s'arrête ») ? Le résultat tombe-t-il à 82-88 % et la vidéo finit-elle 1,5 s au plus après ? Noter les fenêtres sans verbe.
    6. **Ce qui arrête le pouce entre 0 et 1,5 s** : nommer le mécanisme et la seconde où il agit. Rupture (image ou son
