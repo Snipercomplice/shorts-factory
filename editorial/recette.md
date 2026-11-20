@@ -15,9 +15,9 @@ Sept Reels publiés ont le format « Dad's trick » ; trois ont percé. Ce qui s
 - **Un truc que fait ta voiture et que tu ignores** (h 20/11 11:13Z, remplace « un geste que le spectateur fait de ses
   mains ») : mécanisme caché, bouton mal compris, mythe ; vraiment utile et documenté (source primaire) ; le spectateur est
   concerné parce qu'il conduit, sans avoir fait le geste. Le geste reste la réponse. De préférence **cette saison**.
-- **Intérêt à 1 s (h 20/11 11:14Z)** : « le meilleur Reel du monde sans intérêt pour le spectateur ne vaut rien ». Le pitch
-  s'ouvre sur UNE ligne : la question que le spectateur se pose déjà dans sa vie, et pourquoi il s'y arrête dès 1 s. Si
-  elle ne tient pas, le sujet est tué.
+- **Intérêt à 1 s (h 20/11 11:14Z et 13:01Z)** : « le meilleur Reel du monde sans intérêt pour le spectateur ne vaut rien » ;
+  « la personne qui regarde doit se dire "tiens, je dois voir ça" ». Le pitch s'ouvre sur UNE ligne : cette pensée, écrite
+  avec ses mots à lui, et ce qui la déclenche dans sa vie. Si elle ne vient pas, le sujet est tué ; c'est h qui dit oui ou non.
 - **R1 (h 17/11 11:19)** : **un adulte qui conduit depuis dix ans se tromperait.** La réponse ne se devine ni par le bon sens
   ni à l'image, et n'est pas un message de prévention connu (texto, alcool, voyant rouge, radiateur chaud, « ça couine =
   plaquettes »). Modèle : la pince et la clé morte, « beaucoup de gens ne savaient pas » (h 11:20). Test du pitch : **si on
@@ -90,7 +90,7 @@ et donné A7-A9.)
 
 ## 5. Gabarit du pitch (9 lignes, h l'accepte ou le tue)
 ```
-Intérêt à 1 s : la question qu'il se pose déjà dans sa vie (ne tient pas = sujet tué) : …
+Intérêt à 1 s : « tiens, je dois voir ça, parce que… » (sa pensée ; ne vient pas = sujet tué) : …
 Sujet : …                  Enjeu (corps / panne sur place / $) : …
 Le spectateur croit : « … » (pourquoi un adulte expérimenté se tromperait : R1) ; la narratrice l'avoue en « je » (R3)
 L'objet qui change d'état, sa jauge de menace et ses 3-4 états visibles (T7) : …

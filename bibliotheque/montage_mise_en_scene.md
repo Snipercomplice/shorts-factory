@@ -96,3 +96,6 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 - Lave-glace à l'eau (ép. 79, 19/11, échantillon pince n° 1, scène faite main) : [préproduction](../essais/lave_glace/PREPRODUCTION.md), [contrôle](../essais/lave_glace/CONTROLE.md) (son corrigé à la mesure, sous-titres sortis du cinquième bas, écart « forty out » / « below forty »), [fiche d'expérience](../editorial/experiences/en_ep79_washerwater.md).
 
 Contrôles automatiques : `tools/lint_episode.py`, `tools/plans_vus.py`, `tools/planche.sh`, `tools/critique_planche.py`, `tools/qa_video.py` (voir [Automatisation](automatisation.md)). 3D hologramme : [Archives](archives.md).
+- Jauge d'huile (ép. 86, 20/11, forme en fonctions, carter qui parle) : [contrôle](../essais/jauge/CONTROLE.md), [spectateur](../essais/jauge/spectateur/compte_rendu.md).
+- Buée malgré le chauffage (ép. 87, 20/11, forme exacte de la jauge, publié) : [contrôle](../essais/defog/CONTROLE.md), [spectateur](../essais/defog/spectateur/compte_rendu.md).
+- Caméra de recul entre deux SUV (ép. 88, 20/11, forme jauge, mis de côté par h) : [contrôle](../essais/recul/CONTROLE.md), [spectateur](../essais/recul/spectateur/compte_rendu.md).
