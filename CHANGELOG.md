@@ -1,4 +1,5 @@
 # Historique
+- 20/11 : Reel « boîte noire » (en_ep91_blackbox) programmé le 20/11 à 21:30 Bruxelles sur le choix de h (carte), 4e Reel du jour ; export sur tmp/export-en_ep91_blackbox
 - 20/11 : Reel « ta voiture a une boîte noire » (en_ep91_blackbox), Reel « chef » demandé par h : pitch, script (81 mots), voix, film Canvas (habitacle après le choc, module et enregistrement des 5 s), son, couverture, contrôle ; attend le pronostic et le feu vert de h
 - 20/11 · Analyse du Reel @saveo.house « You just stole $10 million » (recherche/reel_DecvxHktyGJ/) : 8,4 M vues sans utilité ni urgence ; l'envoi vient du retournement de la décision du spectateur et d'une question à poser à un ami. Aucune règle changée.
 - 20/11 : Reel « pédale de frein qui grogne (ABS) » (en_ep90_abspedal) produit dans la forme de la buée avec deux relances et « my little brother » : script, voix, film Canvas (pédalier vu du siège, vue de dessus des roues), son, couverture, contrôle ; h juge le sujet connu, attend sa carte, rien de programmé. Flocon en ligne sur Instagram le 20/11 à 18:26 Bruxelles (durée et nom court ajoutés au tableau des Reels).

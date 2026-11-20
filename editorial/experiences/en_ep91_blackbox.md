@@ -25,10 +25,10 @@ Créée avant publication (hypothèses), à compléter à H+3, H+24, H+72. Statu
   enjeu (police, assurance), question finale personnelle.
 - Ce qui peut le faire échouer : « je le savais » (h l'a dit de l'ABS) ; loi américaine (public US ≈ 33 %) ; section de
   l'enregistrement chargée en texte (9-17 s) ; pas de geste à refaire.
-- Pronostic de h : à écrire avant publication.
+- Pronostic de h (20/11 19:11Z, avant la sortie) : « ce reel a un potentiel énorme, je le sens! » ; sans tranche chiffrée, lu comme > 10 k. h 19:11Z : « je ne savais pas moi-même qu'il y avait une boîte noire dans les voitures ».
 
 ## Publication
-Feu vert de h : … · FB … / IG … (heure de Paris) · autres Reels du même jour : …
+Feu vert de h : 20/11 20:11 (carte « Ce soir 21:30 ») · IG et FB programmés 20/11 21:30 (heure de Paris) · autres Reels du même jour : jauge (11:09), buée (14:01), flocon (18:26)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
