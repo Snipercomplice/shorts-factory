@@ -2,8 +2,8 @@
 
 Export contrôlé : `/mnt/project-files/videos/boite_noire/BoiteNoire_Instagram.mp4` (1080×1920, 30 i/s, 29,7 s). Reel « chef »
 demandé par h (20/11 18:03Z : « LE REEL […] avec toi en chef ») : sujet, script, montage et son choisis par Claude ; pitch
-`editorial/selection/2026-11-20_boite_noire.md`. **État au 20/11 19:50 Bruxelles : envoyé à h, rien n'est programmé ; pronostic
-et feu vert écrits de h requis.**
+`editorial/selection/2026-11-20_boite_noire.md`. **État au 20/11 20:15 Bruxelles : programmé pour le 20/11 à 21:30 Bruxelles sur le choix de h
+(carte « Ce soir 21:30 », 19:11Z) ; pronostic de h : « potentiel énorme », sans tranche chiffrée.**
 Chaîne : `episodes/en_ep91_blackbox/script.json` → voix (1 requête Gemini TTS, Kore, lecture propre en 33,0 s) →
 `voix/montage.py` (17 segments, tempo 1,05, 0,28 s de silence en tête pour laisser le choc seul) → `reperes.js` → `film.html`
 (rendu_html.mjs, timeline.json) → `son.py` → `tools/export.sh`.

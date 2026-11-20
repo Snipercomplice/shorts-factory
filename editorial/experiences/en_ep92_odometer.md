@@ -1,0 +1,41 @@
+# en_ep92_odometer · le compteur qui ment
+
+Créée avant publication (hypothèses), à compléter à H+3, H+24, H+72. Statuts : fait / observation / hypothèse.
+
+## Concept
+- **Sujet** : un compteur numérique se trafique, et c'est encore plus dur à voir · **Sélection** : `editorial/selection/2026-11-20_compteur_qui_ment.md`
+- **Spectateur** : croit « numérique = infalsifiable » ; situation voulue : l'occasion parfaite à 60 000 miles ; ce qui le
+  surprend : 450 000 voitures par an aux États-Unis, 30 à 50 % des ventes transfrontalières en Europe.
+- **Angle** : situation voulue + coup malin du spectateur + fait fou qui le punit (fonction relevée sur le Reel de l'hôtel,
+  `recherche/reel_DecvxHktyGJ`, retenue par h le 20/11), puis geste et preuve à l'image.
+- **Hook** : à 0,1 s le doigt appuie sur la tige du combiné, l'afficheur passe à « ODO 60214 mi » ; « You found the perfect used car. »
+- **Progression** : où est le piège ? → il a vérifié → ça se trafique → combien ? → et chez moi ? → pourquoi personne ne le
+  voit ? → comment savoir ? → 60 contre 148 → et la mienne ? ; le retournement est dit à 23 % de la durée (7,0 s).
+- **Fin / envoi** : « Bought yours used? Go look. » ; rien ne dit d'envoyer.
+
+## Versions
+| Version | Ce qui change | Qui juge, verdict |
+|---|---|---|
+| v1 (20/11) | première version | h : en attente |
+
+## Hypothèses écrites avant publication
+- Mesure : vues IG à H+24. Claude : P(> 10 k) ≈ 25 %. Partages ≥ 2 ‰ des vues à H+24 si le « regarde ça » joue (buée 0,6 ‰).
+  Balayage H+1 ≤ 24 % ; audition ≥ 1 000 comptes à H+3 avant tout verdict.
+- Pourquoi ça devrait marcher : presque tout le monde achète d'occasion ; croyance précise retournée ; geste faisable ce soir
+  sur sa propre voiture ; preuve en une image (60214 contre 148,000).
+- Ce qui peut le faire échouer : ouverture sans enjeu avant 7 s (risque de balayage) ; deux statistiques dites à la suite
+  (8-16 s) ; sujet rejeté par h le 13/11 dans une autre forme.
+- Pronostic de h : à écrire avant publication.
+
+## Publication
+Feu vert de h : … · FB … / IG … (heure de Paris) · autres Reels du même jour : …
+
+## Stats
+| Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| H+3 | | | | | | | | | |
+| H+24 | | | | | | | | | |
+| H+72 | | | | | | | | | |
+
+## Ce qu'on en apprend
+- …
