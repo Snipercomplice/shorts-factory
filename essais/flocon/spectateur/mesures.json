@@ -15,33 +15,40 @@
   "son_avant_voix": false,
   "sons_0_2s": null,
   "coupes_0_3s": 0,
-  "mouvement_0_3s": 3.6,
-  "mouvement_film": 1.9,
-  "luminance_0s": 36.3,
-  "luminance_film": 32.5,
+  "mouvement_0_3s": 2.4,
+  "mouvement_film": 1.6,
+  "luminance_0s": 35.1,
+  "luminance_film": 30.7,
   "texte_ecran_0s": [
-   "4°C",
-   "39°F",
-   "A snowflake lit"
+   "100",
+   "4.0℃",
+   "120°",
+   "140_",
+   "ODO",
+   "48213km",
+   "160",
+   "A snowflake lit",
+   "4 °C=39°F",
+   "140"
   ],
   "lisibilite": {
    "0s": {
-    "aire_objet_pct": 16.8,
-    "contraste": 61.7,
+    "aire_objet_pct": 17.4,
+    "contraste": 61.5,
     "elements": 2,
-    "centre_dx": 0.04
+    "centre_dx": 0.03
    },
    "1s": {
-    "aire_objet_pct": 17.2,
-    "contraste": 61.4,
-    "elements": 3,
-    "centre_dx": 0.04
+    "aire_objet_pct": 17.9,
+    "contraste": 61.2,
+    "elements": 2,
+    "centre_dx": 0.03
    },
    "2s": {
-    "aire_objet_pct": 17.6,
-    "contraste": 61.7,
-    "elements": 3,
-    "centre_dx": 0.04
+    "aire_objet_pct": 18.8,
+    "contraste": 61.5,
+    "elements": 2,
+    "centre_dx": 0.03
    }
   }
  },
@@ -751,136 +758,304 @@
  ],
  "texte_ecran": [
   {
-   "texte": "4°C",
-   "haut_pct": 7.8,
+   "texte": "100",
+   "haut_pct": 2.2,
    "bas_interface": false,
    "y_pct": 57,
+   "t0": 0.0,
+   "t1": 8.0
+  },
+  {
+   "texte": "4.0℃",
+   "haut_pct": 6.6,
+   "bas_interface": false,
+   "y_pct": 59,
    "t0": 0.0,
    "t1": 1.5
   },
   {
-   "texte": "39°F",
-   "haut_pct": 4.5,
+   "texte": "120°",
+   "haut_pct": 2.5,
    "bas_interface": false,
-   "y_pct": 64,
+   "y_pct": 61,
    "t0": 0.0,
-   "t1": 7.5
+   "t1": 2.0
+  },
+  {
+   "texte": "140_",
+   "haut_pct": 2.2,
+   "bas_interface": false,
+   "y_pct": 66,
+   "t0": 0.0,
+   "t1": 0.5
+  },
+  {
+   "texte": "ODO",
+   "haut_pct": 2.4,
+   "bas_interface": false,
+   "y_pct": 66,
+   "t0": 0.0,
+   "t1": 8.0
+  },
+  {
+   "texte": "48213km",
+   "haut_pct": 2.3,
+   "bas_interface": false,
+   "y_pct": 66,
+   "t0": 0.0,
+   "t1": 8.0
+  },
+  {
+   "texte": "160",
+   "haut_pct": 2.1,
+   "bas_interface": false,
+   "y_pct": 70,
+   "t0": 0.0,
+   "t1": 3.5
   },
   {
    "texte": "A snowflake lit",
-   "haut_pct": 4.0,
+   "haut_pct": 3.5,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 0.0,
    "t1": 1.0
   },
   {
+   "texte": "4 °C=39°F",
+   "haut_pct": 3.1,
+   "bas_interface": false,
+   "y_pct": 45,
+   "t0": 0.5,
+   "t1": 5.0
+  },
+  {
+   "texte": "140",
+   "haut_pct": 2.4,
+   "bas_interface": false,
+   "y_pct": 66,
+   "t0": 0.5,
+   "t1": 3.5
+  },
+  {
    "texte": "up on my dash.",
-   "haut_pct": 4.4,
+   "haut_pct": 4.3,
    "bas_interface": false,
    "y_pct": 76,
    "t0": 1.0,
    "t1": 1.5
   },
   {
-   "texte": "4°",
-   "haut_pct": 8.3,
+   "texte": "淼4.0℃",
+   "haut_pct": 7.0,
    "bas_interface": false,
-   "y_pct": 57,
+   "y_pct": 59,
+   "t0": 1.5,
+   "t1": 2.0
+  },
+  {
+   "texte": "4.0°℃",
+   "haut_pct": 7.1,
+   "bas_interface": false,
+   "y_pct": 59,
    "t0": 2.0,
    "t1": 2.5
   },
   {
-   "texte": "It was",
-   "haut_pct": 3.3,
+   "texte": "It was four",
+   "haut_pct": 3.8,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 2.0,
    "t1": 2.5
   },
   {
-   "texte": "four",
-   "haut_pct": 3.4,
+   "texte": "淼4.0℃",
+   "haut_pct": 7.2,
    "bas_interface": false,
-   "y_pct": 75,
-   "t0": 2.0,
-   "t1": 2.5
-  },
-  {
-   "texte": "4°C",
-   "haut_pct": 8.2,
-   "bas_interface": false,
-   "y_pct": 58,
+   "y_pct": 60,
    "t0": 2.5,
-   "t1": 4.5
+   "t1": 3.0
   },
   {
-   "texte": "degrees Celsius.",
-   "haut_pct": 4.4,
+   "texte": "120~",
+   "haut_pct": 2.8,
    "bas_interface": false,
-   "y_pct": 76,
+   "y_pct": 61,
    "t0": 2.5,
    "t1": 4.0
   },
   {
-   "texte": "Water freezes at zero,",
+   "texte": "degrees Celsius",
    "haut_pct": 4.6,
    "bas_interface": false,
-   "y_pct": 76,
+   "y_pct": 75,
+   "t0": 2.5,
+   "t1": 4.0
+  },
+  {
+   "texte": "4.0℃",
+   "haut_pct": 7.1,
+   "bas_interface": false,
+   "y_pct": 60,
+   "t0": 3.0,
+   "t1": 4.0
+  },
+  {
+   "texte": "淼4.0℃",
+   "haut_pct": 7.2,
+   "bas_interface": false,
+   "y_pct": 60,
+   "t0": 4.0,
+   "t1": 4.5
+  },
+  {
+   "texte": "140-",
+   "haut_pct": 2.2,
+   "bas_interface": false,
+   "y_pct": 67,
+   "t0": 4.0,
+   "t1": 4.5
+  },
+  {
+   "texte": "160",
+   "haut_pct": 2.2,
+   "bas_interface": false,
+   "y_pct": 71,
+   "t0": 4.0,
+   "t1": 8.0
+  },
+  {
+   "texte": "Water freezes at zero",
+   "haut_pct": 4.4,
+   "bas_interface": false,
+   "y_pct": 75,
    "t0": 4.0,
    "t1": 5.5
   },
   {
-   "texte": "4°C",
-   "haut_pct": 8.4,
+   "texte": "*4.0℃",
+   "haut_pct": 7.1,
    "bas_interface": false,
-   "y_pct": 58,
+   "y_pct": 60,
+   "t0": 4.5,
+   "t1": 5.5
+  },
+  {
+   "texte": "120~",
+   "haut_pct": 2.7,
+   "bas_interface": false,
+   "y_pct": 62,
+   "t0": 4.5,
+   "t1": 5.5
+  },
+  {
+   "texte": "ice:0°C = 32°F",
+   "haut_pct": 3.5,
+   "bas_interface": false,
+   "y_pct": 45,
    "t0": 5.0,
    "t1": 5.5
   },
   {
-   "texte": "0°C/32°F",
+   "texte": "80",
    "haut_pct": 2.1,
    "bas_interface": false,
-   "y_pct": 69,
-   "t0": 5.0,
-   "t1": 5.5
-  },
-  {
-   "texte": "so I kept",
-   "haut_pct": 4.4,
-   "bas_interface": false,
-   "y_pct": 75,
+   "y_pct": 57,
    "t0": 5.5,
    "t1": 6.5
   },
   {
-   "texte": "4°℃",
-   "haut_pct": 5.9,
+   "texte": "粥4.0℃",
+   "haut_pct": 6.2,
+   "bas_interface": false,
+   "y_pct": 60,
+   "t0": 5.5,
+   "t1": 6.0
+  },
+  {
+   "texte": "so Ikept",
+   "haut_pct": 3.9,
+   "bas_interface": false,
+   "y_pct": 76,
+   "t0": 5.5,
+   "t1": 6.5
+  },
+  {
+   "texte": "60",
+   "haut_pct": 1.8,
    "bas_interface": false,
    "y_pct": 59,
+   "t0": 6.0,
+   "t1": 7.5
+  },
+  {
+   "texte": "4.0℃",
+   "haut_pct": 5.3,
+   "bas_interface": false,
+   "y_pct": 61,
+   "t0": 6.0,
+   "t1": 7.0
+  },
+  {
+   "texte": "120",
+   "haut_pct": 1.9,
+   "bas_interface": false,
+   "y_pct": 62,
    "t0": 6.0,
    "t1": 8.0
   },
   {
+   "texte": "140_",
+   "haut_pct": 2.0,
+   "bas_interface": false,
+   "y_pct": 66,
+   "t0": 6.0,
+   "t1": 6.5
+  },
+  {
    "texte": "my speed",
-   "haut_pct": 4.4,
+   "haut_pct": 4.5,
    "bas_interface": false,
    "y_pct": 76,
    "t0": 6.5,
    "t1": 7.0
   },
   {
+   "texte": "80",
+   "haut_pct": 1.8,
+   "bas_interface": false,
+   "y_pct": 58,
+   "t0": 7.0,
+   "t1": 8.0
+  },
+  {
+   "texte": "淼4.0℃",
+   "haut_pct": 5.3,
+   "bas_interface": false,
+   "y_pct": 61,
+   "t0": 7.0,
+   "t1": 7.5
+  },
+  {
    "texte": "Anyone would",
-   "haut_pct": 4.3,
+   "haut_pct": 4.4,
    "bas_interface": false,
    "y_pct": 76,
    "t0": 7.0,
    "t1": 7.5
   },
   {
-   "texte": "right?'F",
-   "haut_pct": 5.0,
+   "texte": "粥4.0℃",
+   "haut_pct": 6.4,
+   "bas_interface": false,
+   "y_pct": 71,
+   "t0": 7.5,
+   "t1": 8.0
+  },
+  {
+   "texte": "right?",
+   "haut_pct": 5.2,
    "bas_interface": false,
    "y_pct": 76,
    "t0": 7.5,
@@ -895,8 +1070,8 @@
    "t1": 9.0
   },
   {
-   "texte": "reads the air",
-   "haut_pct": 3.5,
+   "texte": "reads the air.",
+   "haut_pct": 3.8,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 9.0,
@@ -999,20 +1174,44 @@
    "t1": 18.0
   },
   {
-   "texte": "4°℃",
-   "haut_pct": 9.8,
+   "texte": "4.0",
+   "haut_pct": 7.7,
    "bas_interface": false,
-   "y_pct": 50,
+   "y_pct": 52,
    "t0": 18.0,
-   "t1": 18.5
+   "t1": 19.5
   },
   {
-   "texte": "39°F",
-   "haut_pct": 5.3,
+   "texte": "120°",
+   "haut_pct": 2.5,
    "bas_interface": false,
-   "y_pct": 58,
+   "y_pct": 54,
+   "t0": 18.0,
+   "t1": 19.0
+  },
+  {
+   "texte": "ODO",
+   "haut_pct": 2.7,
+   "bas_interface": false,
+   "y_pct": 61,
    "t0": 18.0,
    "t1": 29.0
+  },
+  {
+   "texte": "48 213 km",
+   "haut_pct": 2.5,
+   "bas_interface": false,
+   "y_pct": 61,
+   "t0": 18.0,
+   "t1": 29.0
+  },
+  {
+   "texte": "160",
+   "haut_pct": 2.2,
+   "bas_interface": false,
+   "y_pct": 65,
+   "t0": 18.0,
+   "t1": 20.5
   },
   {
    "texte": "MAZDAOWNER'SMANUAL",
@@ -1021,6 +1220,14 @@
    "y_pct": 39,
    "t0": 18.5,
    "t1": 21.5
+  },
+  {
+   "texte": "140-",
+   "haut_pct": 2.4,
+   "bas_interface": false,
+   "y_pct": 60,
+   "t0": 18.5,
+   "t1": 19.0
   },
   {
    "texte": "Mazda's manual says",
@@ -1039,60 +1246,188 @@
    "t1": 20.0
   },
   {
+   "texte": "粥4.0℃",
+   "haut_pct": 8.2,
+   "bas_interface": false,
+   "y_pct": 52,
+   "t0": 19.5,
+   "t1": 20.0
+  },
+  {
+   "texte": "120~",
+   "haut_pct": 3.2,
+   "bas_interface": false,
+   "y_pct": 54,
+   "t0": 19.5,
+   "t1": 24.0
+  },
+  {
+   "texte": "140-",
+   "haut_pct": 2.4,
+   "bas_interface": false,
+   "y_pct": 61,
+   "t0": 19.5,
+   "t1": 20.0
+  },
+  {
+   "texte": "4.0℃",
+   "haut_pct": 8.2,
+   "bas_interface": false,
+   "y_pct": 52,
+   "t0": 20.0,
+   "t1": 29.0
+  },
+  {
    "texte": "possible icy roads.",
-   "haut_pct": 4.8,
+   "haut_pct": 5.0,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 20.0,
    "t1": 21.0
   },
   {
-   "texte": "4°C",
-   "haut_pct": 5.6,
+   "texte": "140",
+   "haut_pct": 2.9,
+   "bas_interface": false,
+   "y_pct": 61,
+   "t0": 20.5,
+   "t1": 23.0
+  },
+  {
+   "texte": "60",
+   "haut_pct": 2.4,
+   "bas_interface": false,
+   "y_pct": 66,
+   "t0": 20.5,
+   "t1": 21.0
+  },
+  {
+   "texte": "80",
+   "haut_pct": 1.8,
+   "bas_interface": false,
+   "y_pct": 58,
+   "t0": 21.5,
+   "t1": 24.0
+  },
+  {
+   "texte": "60",
+   "haut_pct": 1.5,
    "bas_interface": false,
    "y_pct": 59,
    "t0": 21.5,
-   "t1": 22.5
+   "t1": 24.0
+  },
+  {
+   "texte": "100",
+   "haut_pct": 1.8,
+   "bas_interface": false,
+   "y_pct": 59,
+   "t0": 21.5,
+   "t1": 29.0
+  },
+  {
+   "texte": "160",
+   "haut_pct": 1.5,
+   "bas_interface": false,
+   "y_pct": 68,
+   "t0": 21.5,
+   "t1": 29.0
   },
   {
    "texte": "Snowflake on.",
-   "haut_pct": 4.1,
+   "haut_pct": 4.2,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 21.5,
    "t1": 22.5
   },
   {
-   "texte": "4°C",
-   "haut_pct": 5.6,
+   "texte": "淼4.0℃",
+   "haut_pct": 5.0,
    "bas_interface": false,
-   "y_pct": 58,
+   "y_pct": 60,
+   "t0": 22.0,
+   "t1": 22.5
+  },
+  {
+   "texte": "20",
+   "haut_pct": 1.4,
+   "bas_interface": false,
+   "y_pct": 65,
+   "t0": 22.0,
+   "t1": 23.0
+  },
+  {
+   "texte": "粥4.0℃",
+   "haut_pct": 5.0,
+   "bas_interface": false,
+   "y_pct": 60,
+   "t0": 22.5,
+   "t1": 23.5
+  },
+  {
+   "texte": "140_",
+   "haut_pct": 2.1,
+   "bas_interface": false,
+   "y_pct": 65,
    "t0": 23.0,
    "t1": 23.5
   },
   {
    "texte": "Slow down before",
-   "haut_pct": 3.8,
+   "haut_pct": 3.6,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 23.0,
    "t1": 24.0
   },
   {
-   "texte": "4°℃",
-   "haut_pct": 5.4,
+   "texte": "20",
+   "haut_pct": 1.5,
    "bas_interface": false,
-   "y_pct": 58,
+   "y_pct": 64,
+   "t0": 23.5,
+   "t1": 24.0
+  },
+  {
+   "texte": "140-",
+   "haut_pct": 1.7,
+   "bas_interface": false,
+   "y_pct": 64,
+   "t0": 23.5,
+   "t1": 28.0
+  },
+  {
+   "texte": "粥4.0℃",
+   "haut_pct": 5.1,
+   "bas_interface": false,
+   "y_pct": 60,
    "t0": 24.0,
-   "t1": 24.5
+   "t1": 25.0
   },
   {
    "texte": "the bridge.",
-   "haut_pct": 4.6,
+   "haut_pct": 4.4,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 24.0,
    "t1": 24.5
+  },
+  {
+   "texte": "80",
+   "haut_pct": 1.9,
+   "bas_interface": false,
+   "y_pct": 57,
+   "t0": 24.5,
+   "t1": 26.5
+  },
+  {
+   "texte": "120",
+   "haut_pct": 1.8,
+   "bas_interface": false,
+   "y_pct": 61,
+   "t0": 24.5,
+   "t1": 26.5
   },
   {
    "texte": "Not on it.",
@@ -1103,12 +1438,12 @@
    "t1": 25.5
   },
   {
-   "texte": "4°C",
-   "haut_pct": 5.6,
+   "texte": "20",
+   "haut_pct": 1.5,
    "bas_interface": false,
-   "y_pct": 59,
-   "t0": 26.0,
-   "t1": 28.5
+   "y_pct": 65,
+   "t0": 25.5,
+   "t1": 27.0
   },
   {
    "texte": "The road looked wet.",
@@ -1119,8 +1454,16 @@
    "t1": 27.0
   },
   {
+   "texte": "80",
+   "haut_pct": 1.9,
+   "bas_interface": false,
+   "y_pct": 58,
+   "t0": 27.0,
+   "t1": 29.0
+  },
+  {
    "texte": "The snowflake knew better.",
-   "haut_pct": 2.9,
+   "haut_pct": 3.2,
    "bas_interface": false,
    "y_pct": 75,
    "t0": 27.0,
@@ -1136,10 +1479,34 @@
   },
   {
    "texte": "THEBRIDGE",
-   "haut_pct": 4.3,
+   "haut_pct": 4.1,
    "bas_interface": false,
    "y_pct": 39,
    "t0": 27.5,
+   "t1": 29.0
+  },
+  {
+   "texte": "120",
+   "haut_pct": 1.8,
+   "bas_interface": false,
+   "y_pct": 62,
+   "t0": 27.5,
+   "t1": 29.0
+  },
+  {
+   "texte": "20",
+   "haut_pct": 1.6,
+   "bas_interface": false,
+   "y_pct": 66,
+   "t0": 27.5,
+   "t1": 28.5
+  },
+  {
+   "texte": "140-",
+   "haut_pct": 1.6,
+   "bas_interface": false,
+   "y_pct": 66,
+   "t0": 28.5,
    "t1": 29.0
   }
  ],
@@ -1178,14 +1545,14 @@
  "sons_par_s": null,
  "image_par_s": {
   "luminance": [
-   45.5,
-   38.5,
-   38.8,
-   39.3,
-   40.0,
-   39.2,
-   32.6,
-   58.9,
+   36.8,
+   35.4,
+   35.6,
+   36.2,
+   36.9,
+   35.7,
+   30.1,
+   56.7,
    63.2,
    22.2,
    22.3,
@@ -1196,30 +1563,30 @@
    24.6,
    24.4,
    26.6,
-   36.3,
-   42.9,
-   44.0,
-   36.0,
-   31.8,
-   32.1,
-   32.1,
-   32.5,
-   33.1,
+   33.2,
+   38.4,
+   39.4,
    33.3,
+   30.1,
+   30.5,
+   30.4,
    30.8,
-   30.7
+   31.4,
+   31.4,
+   29.1,
+   29.0
   ],
   "saturation": [
-   18.5,
+   13.6,
+   13.6,
+   13.8,
+   13.6,
+   13.9,
+   13.8,
+   13.4,
+   15.3,
    15.6,
-   15.8,
-   15.5,
-   15.9,
-   15.7,
-   14.8,
-   16.6,
-   15.6,
-   12.0,
+   11.9,
    12.8,
    15.8,
    12.0,
@@ -1228,28 +1595,28 @@
    16.7,
    17.0,
    16.3,
+   11.9,
+   13.3,
    13.8,
-   15.9,
-   16.5,
-   15.1,
-   14.4,
-   15.1,
-   15.0,
-   15.3,
-   15.4,
+   13.4,
+   13.3,
    13.9,
-   13.1,
-   13.0
+   13.9,
+   14.2,
+   14.2,
+   12.8,
+   11.9,
+   12.0
   ],
   "mouvement": [
+   2.7,
+   2.0,
+   2.3,
+   2.0,
+   2.3,
    6.0,
-   2.1,
-   2.5,
-   2.1,
-   2.4,
-   6.3,
-   3.3,
-   19.7,
+   3.2,
+   19.6,
    20.7,
    1.7,
    4.8,
@@ -1260,18 +1627,18 @@
    1.4,
    1.3,
    6.0,
-   7.8,
-   2.2,
-   2.1,
-   6.5,
-   1.6,
-   2.6,
-   2.2,
-   1.6,
+   7.3,
+   1.8,
    1.5,
+   6.2,
+   1.4,
+   2.4,
    2.1,
-   1.1,
-   0.9
+   1.4,
+   1.3,
+   2.0,
+   0.9,
+   1.0
   ]
  },
  "debit_syll_s": 4.6,

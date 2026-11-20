@@ -44,7 +44,7 @@ T.H = V.road - 0.3; T.carton = V.knew - 0.15; T.end = V.fin + 1.2;
 window.DUR = T.end; window.SHOTS = [0, T.C, T.D, T.E, T.F, T.G, T.H, T.end];
 
 // vitesse (1 = allure du début) et distance parcourue, intégrée à 60 Hz
-const speed = t => 1 - 0.5 * sm(T.slow[0], T.slow[1], t);
+const speed = t => 1 - 0.36 * sm(T.slow[0], T.slow[1], t);
 const V0 = 9, ODO = (() => { const a = [0]; for (let i = 1; i <= 60 * 40; i++) a.push(a[i - 1] + V0 * speed(i / 60) / 60); return a; })();
 const odo = t => { const x = cl(t, 0, 39.9) * 60, i = Math.floor(x); return lerp(ODO[i], ODO[i + 1], x - i); };
 const S0 = odo(T.on), LB = 70;                             // entrée du pont : atteinte à T.on ; longueur du tablier
@@ -116,35 +116,51 @@ function outside(t, o = {}) {
   glow(575, BOT - 30, 560, 'rgba(210,225,245,0.55)', 0.6); glow(575, BOT - 150, 300, 'rgba(235,242,252,0.5)', 0.35);
   g.save(); g.globalAlpha = 0.16; g.fillStyle = lin(0, HZN + 60, 0, BOT, [[0, 'rgba(235,242,252,0)'], [1, 'rgba(235,242,252,1)']]); g.beginPath(); g.moveTo(540, HZN + 60); g.lineTo(760, BOT + 20); g.lineTo(380, BOT + 20); g.closePath(); g.fill(); g.restore();
 }
-function gauge(cx, cy, r, frac) {
-  g.fillStyle = '#07090D'; g.beginPath(); g.arc(cx, cy, r + 14, 0, TAU); g.fill();
-  g.fillStyle = rad(cx, cy - 20, 10, r, [[0, '#1A212B'], [1, '#0B0F15']]); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill();
-  for (let i = 0; i <= 24; i++) { const a = Math.PI * 0.75 + i / 24 * Math.PI * 1.5, big = i % 4 === 0; g.strokeStyle = big ? 'rgba(220,232,246,0.85)' : 'rgba(220,232,246,0.35)'; g.lineWidth = big ? 5 : 3;
-    g.beginPath(); g.moveTo(cx + Math.cos(a) * (r - (big ? 26 : 16)), cy + Math.sin(a) * (r - (big ? 26 : 16))); g.lineTo(cx + Math.cos(a) * (r - 6), cy + Math.sin(a) * (r - 6)); g.stroke(); }
-  const a = Math.PI * 0.75 + frac * Math.PI * 1.5;
-  g.strokeStyle = '#F4F7FB'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - Math.cos(a) * 16, cy - Math.sin(a) * 16); g.lineTo(cx + Math.cos(a) * (r - 22), cy + Math.sin(a) * (r - 22)); g.stroke();
-  g.fillStyle = '#2A323D'; g.beginPath(); g.arc(cx, cy, 18, 0, TAU); g.fill();
-  glow(cx, cy, r * 1.3, 'rgba(120,170,230,0.16)', 1);
+// cadran réaliste : graduations, chiffres, aiguille rouge (comme un vrai combiné, pas un pictogramme)
+function dial(cx, cy, r, frac, nums) {
+  g.fillStyle = '#030507'; g.beginPath(); g.arc(cx, cy, r + 16, 0, TAU); g.fill();
+  g.strokeStyle = '#333B46'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r + 8, 0, TAU); g.stroke();
+  g.fillStyle = rad(cx, cy - 30, 10, r, [[0, '#141A22'], [1, '#080B10']]); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill();
+  const A0 = Math.PI * 0.75, SW = Math.PI * 1.5, n = nums.length - 1;
+  for (let i = 0; i <= n * 4; i++) { const a = A0 + i / (n * 4) * SW, big = i % 4 === 0, mid = i % 2 === 0, l = big ? 22 : mid ? 14 : 8;
+    g.strokeStyle = big ? 'rgba(233,240,247,0.95)' : 'rgba(233,240,247,0.45)'; g.lineWidth = big ? 4 : 2.5; g.lineCap = 'butt';
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * (r - 6 - l), cy + Math.sin(a) * (r - 6 - l)); g.lineTo(cx + Math.cos(a) * (r - 6), cy + Math.sin(a) * (r - 6)); g.stroke(); }
+  g.fillStyle = 'rgba(233,240,247,0.9)'; g.font = '600 25px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  nums.forEach((v, i) => { const a = A0 + i / n * SW; g.fillText(String(v), cx + Math.cos(a) * (r - 50), cy + Math.sin(a) * (r - 50)); });
+  const a = A0 + cl(frac) * SW;
+  g.strokeStyle = '#E5392B'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - Math.cos(a) * 20, cy - Math.sin(a) * 20); g.lineTo(cx + Math.cos(a) * (r - 30), cy + Math.sin(a) * (r - 30)); g.stroke();
+  g.fillStyle = '#12161C'; g.beginPath(); g.arc(cx, cy, 24, 0, TAU); g.fill(); g.strokeStyle = '#39424E'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, 24, 0, TAU); g.stroke();
 }
-const DSP = { x: 320, y: 1235, w: 440, h: 255 };
-// l'afficheur : flocon + « 4 °C » puis « 39 °F » (Celsius d'abord, h 20/11) ; o.on, o.bar (repère 0 °C / 32 °F)
-function display(t, o) {
-  const on = o.on ?? 1, bar = o.bar ?? 0, blink = on * (0.72 + 0.28 * Math.sin(t * TAU * 2.2));
-  g.fillStyle = '#05080C'; g.beginPath(); g.roundRect(DSP.x - 10, DSP.y - 10, DSP.w + 20, DSP.h + 20, 34); g.fill();
-  g.fillStyle = lin(0, DSP.y, 0, DSP.y + DSP.h, [[0, '#0D141D'], [1, '#080C12']]); g.beginPath(); g.roundRect(DSP.x, DSP.y, DSP.w, DSP.h, 26); g.fill();
-  g.strokeStyle = `rgba(${ICE_RGB},${0.18 + 0.4 * blink})`; g.lineWidth = 4; g.beginPath(); g.roundRect(DSP.x, DSP.y, DSP.w, DSP.h, 26); g.stroke();
-  const fx = 404, fy = 1338;
-  if (on > 0.01) { glow(fx, fy, 190, `rgba(${ICE_RGB},0.6)`, blink * 0.9); flake(fx, fy, 70, `rgba(${ICE_RGB},${0.35 + 0.65 * blink})`, 10); }
-  else flake(fx, fy, 70, 'rgba(120,140,160,0.18)', 10);
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#F4F7FB'; g.font = '800 108px Inter, Arial, sans-serif'; g.fillText('4 °C', 618, 1306);
-  g.fillStyle = 'rgba(220,232,246,0.78)'; g.font = '700 58px Inter, Arial, sans-serif'; g.fillText('39 °F', 618, 1392);
-  if (bar > 0.01) { g.save(); g.globalAlpha = bar; const x0 = 350, px = 30, xz = 470, yb = 1464;
-    g.strokeStyle = 'rgba(220,232,246,0.45)'; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, yb); g.lineTo(730, yb); g.stroke();
-    g.strokeStyle = '#F4F7FB'; g.lineWidth = 5; g.beginPath(); g.moveTo(xz, yb - 12); g.lineTo(xz, yb + 12); g.stroke();
-    g.fillStyle = 'rgba(244,247,251,0.95)'; g.font = '700 26px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('0 °C / 32 °F', xz, yb - 28);
-    g.fillStyle = ICE; g.beginPath(); g.arc(xz + 4 * px * sm(0, 1, bar), yb, 11, 0, TAU); g.fill(); glow(xz + 4 * px, yb, 40, `rgba(${ICE_RGB},0.6)`, bar);
-    g.restore(); }
+// le pictogramme réel : flocon plein, blanc, à branches coupées net (celui que les combinés affichent à côté de la température)
+function flakeLCD(x, y, R, col) {
+  g.save(); g.translate(x, y); g.strokeStyle = col; g.lineWidth = R * 0.2; g.lineCap = 'butt'; g.lineJoin = 'miter';
+  for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R); g.stroke();
+    g.beginPath(); g.moveTo(-R * 0.38, -R * 0.92); g.lineTo(0, -R * 0.56); g.lineTo(R * 0.38, -R * 0.92); g.stroke(); }
+  g.restore();
+}
+const LCD = { x: 365, y: 1255, w: 350, h: 240 };
+// l'écran du combiné, comme sur une vraie voiture : flocon + température extérieure (une seule unité), kilométrage, jauge.
+// Le flocon clignote à l'allumage (notice Mazda : l'affichage clignote une dizaine de secondes). o.on, o.steady
+function lcd(t, o) {
+  const on = o.on ?? 1, lit = on > 0.5 && (o.steady || ((t - T.beep) * 1.3 % 1) < 0.68), W = '#E9F0F7';
+  g.fillStyle = '#020304'; g.beginPath(); g.roundRect(LCD.x - 9, LCD.y - 9, LCD.w + 18, LCD.h + 18, 14); g.fill();
+  g.fillStyle = lin(0, LCD.y, 0, LCD.y + LCD.h, [[0, '#0B1017'], [1, '#070A0F']]); g.beginPath(); g.roundRect(LCD.x, LCD.y, LCD.w, LCD.h, 8); g.fill();
+  if (lit) flakeLCD(LCD.x + 60, LCD.y + 72, 36, W);
+  g.fillStyle = W; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '500 84px Inter, Arial, sans-serif'; g.fillText('4.0', LCD.x + 116, LCD.y + 76);
+  const w = g.measureText('4.0').width; g.font = '500 46px Inter, Arial, sans-serif'; g.fillText('°C', LCD.x + 124 + w, LCD.y + 62);
+  g.strokeStyle = 'rgba(200,212,226,0.22)'; g.lineWidth = 2; g.beginPath(); g.moveTo(LCD.x + 22, LCD.y + 132); g.lineTo(LCD.x + LCD.w - 22, LCD.y + 132); g.stroke();
+  g.fillStyle = 'rgba(200,212,226,0.62)'; g.font = '500 28px Inter, Arial, sans-serif'; g.fillText('ODO', LCD.x + 24, LCD.y + 166); g.textAlign = 'right'; g.fillText('48 213 km', LCD.x + LCD.w - 24, LCD.y + 166);
+  g.textAlign = 'left'; g.font = '600 24px Inter, Arial, sans-serif'; g.fillText('E', LCD.x + 24, LCD.y + 208); g.textAlign = 'right'; g.fillText('F', LCD.x + LCD.w - 24, LCD.y + 208);
+  for (let i = 0; i < 8; i++) { g.fillStyle = i < 5 ? 'rgba(233,240,247,0.85)' : 'rgba(233,240,247,0.16)'; g.fillRect(LCD.x + 56 + i * 31, LCD.y + 198, 25, 20); }
+  g.save(); g.globalAlpha = 0.05; g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(LCD.x + 150, LCD.y); g.lineTo(LCD.x + 250, LCD.y); g.lineTo(LCD.x + 130, LCD.y + LCD.h); g.lineTo(LCD.x + 30, LCD.y + LCD.h); g.closePath(); g.fill(); g.restore();
+}
+// repère écrit par nous, hors de l'écran du combiné : Celsius d'abord, Fahrenheit ensuite (h 20/11 16:02Z)
+function tagF(a, zero) {
+  if (a < 0.01 || MUET) return; const s = zero > 0.5 ? 'ice: 0 °C = 32 °F' : '4 °C = 39 °F';
+  g.save(); g.globalAlpha = a; g.font = '800 46px Inter, Arial, sans-serif'; const w = g.measureText(s).width + 56;
+  g.strokeStyle = 'rgba(244,241,234,0.45)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(540, 1178); g.lineTo(540, LCD.y - 12); g.stroke();
+  g.fillStyle = 'rgba(6,9,13,0.9)'; g.beginPath(); g.roundRect(540 - w / 2, 1112, w, 68, 34); g.fill();
+  g.fillStyle = '#F4F1EA'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 540, 1148); g.restore();
 }
 function cabin(t, o = {}) {
   g.fillStyle = '#05070A'; g.fillRect(-300, -300, 1680, 2600);
@@ -163,8 +179,8 @@ function cabin(t, o = {}) {
   g.fillStyle = '#090C11'; g.beginPath(); g.moveTo(20, 1560); g.quadraticCurveTo(40, 1180, 540, 1170); g.quadraticCurveTo(1040, 1180, 1060, 1560); g.closePath(); g.fill();
   g.strokeStyle = `rgba(${ICE_RGB},0.10)`; g.lineWidth = 4; g.beginPath(); g.moveTo(20, 1560); g.quadraticCurveTo(40, 1180, 540, 1170); g.quadraticCurveTo(1040, 1180, 1060, 1560); g.stroke();
   const sp = o.speed ?? speed(t);
-  gauge(185, 1385, 120, 0.15 + 0.6 * sp); gauge(895, 1385, 120, 0.1 + 0.3 * sp);
-  display(t, o);
+  dial(180, 1392, 160, 90 * sp / 160, [0, 20, 40, 60, 80, 100, 120, 140, 160]); dial(900, 1392, 160, 2.2 * sp / 8, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  lcd(t, o); tagF(o.tag ?? 0, o.zero ?? 0);
   // volant (haut de la jante) et main gantée
   g.strokeStyle = '#05070A'; g.lineWidth = 92; g.beginPath(); g.arc(540, 2190, 640, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
   g.strokeStyle = '#1C222B'; g.lineWidth = 76; g.beginPath(); g.arc(540, 2190, 640, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
@@ -234,8 +250,8 @@ function shotCabin(t) {   // A (0 → T.C) : le flocon s'allume, la lecture, le 
   const rd = 1 - sm(T.back[0], T.back[1], t), dive = ss(T.C - 0.45, T.C + 0.02, t);   // on ouvre SUR l'afficheur (objet promis en grand dès 0 s), on recule à « so I kept my speed »
   const z = lerp(1.12 + 0.006 * t, 1.46 + 0.02 * t, rd) + 2.6 * dive * dive, cx = lerp(540, 575, dive), cy = lerp(lerp(1150, 1205, rd), 800, dive);
   g.save(); camAt(z, cx, cy + 1.2 * Math.sin(t * 9));
-  cabin(t, { on: ss(T.beep, T.beep + 0.06, t), bar: ss(T.zero, T.zero + 0.25, t) * (1 - ss(T.back[0], T.back[0] + 0.3, t)) });
-  const fl = ss(T.beep, T.beep + 0.05, t) * (1 - ss(T.beep + 0.05, T.beep + 0.7, t)); if (fl > 0.01) glow(404, 1338, 620, `rgba(${ICE_RGB},0.8)`, 0.75 * fl);   // l'éclat du flocon qui s'allume
+  cabin(t, { on: ss(T.beep, T.beep + 0.06, t), tag: ss(T.beep + 0.25, T.beep + 0.45, t) * (1 - ss(T.back[0], T.back[0] + 0.3, t)), zero: t > T.zero ? 1 : 0 });
+  const fl = ss(T.beep, T.beep + 0.05, t) * (1 - ss(T.beep + 0.05, T.beep + 0.7, t)); if (fl > 0.01) glow(LCD.x + 60, LCD.y + 72, 320, 'rgba(233,240,247,0.7)', 0.4 * fl);   // l'éclat du flocon qui s'allume
   g.restore();
   if (dive > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(214,230,246,${dive * dive})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
   vignette(0.5 * (1 - dive));
@@ -279,14 +295,14 @@ function shotF(t) {   // Mazda : l'afficheur, le flocon clignote ; étiquette
 function shotG(t) {   // le geste : on lève le pied AVANT le pont ; puis on passe le joint sans toucher à rien
   const k = sm(T.G, T.G + 0.5, t);
   g.save(); camAt(lerp(1.12, 1.06, k), 540, 1140 + 12 * sm(T.slow[0], T.slow[0] + 0.5, t) * (1 - sm(T.slow[1], T.slow[1] + 0.7, t)) + jolt(t, T.on, 7, 30, 7) + 1.2 * Math.sin(t * 9));
-  cabin(t, { on: 1 });
+  cabin(t, { on: 1, steady: 1 });
   g.restore();
   vignette(0.5);
 }
 function shotH(t) {   // fin : la chaussée du pont brille comme si elle était mouillée ; carton
   const k = t - T.H;
   g.save(); camAt(1.06 + 0.012 * k, 540, 1140 + 1.2 * Math.sin(t * 9));
-  cabin(t, { on: 1 });
+  cabin(t, { on: 1, steady: 1 });
   g.restore();
   vignette(0.5);
 }
