@@ -50,7 +50,8 @@ courbes, à juger sur chaque Reel.
   warns: your car may need a push, just to get out of Park. ») ; une **douleur reconnue** (le claquement du matin) ;
   un **bénéfice** (« Your key fob just died? Don't call a tow truck yet. ») ; une **surprise** (« There's a second brake.
   You touch it every day. ») ; **sa croyance posée puis validée** (« Ever jump-started a car? Think about where your last
-  clamp went. », « …right? »).
+  clamp went. », « …right? ») ; **la narratrice qui avoue l'avoir fait** (R3 : « I slept like that on every road trip
+  for years. »).
 - **R2 reste** : une énigme ou un gain, **jamais une faute prêtée** au spectateur (« your hand goes for the cap »), ni un
   ordre, ni un quiz scolaire, ni une question débat (« Should you…? »).
 
