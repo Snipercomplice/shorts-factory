@@ -4,6 +4,7 @@ Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une ac
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
 - Reel « le compteur qui ment » (`videos/compteur_ment/CompteurMent_Instagram.mp4`, v2 de 30,5 s, kilométrage lisible, prête le 20/11) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) et choisir l'heure sur la carte (proposé : 21/11 14:05) ; fil « Confectionner le Reel qui perce »
+- Reels d'essai (montrés d'abord à des non-abonnés) : à ta prochaine publication dans l'appli, regarder si l'option « Reel d'essai » apparaît, et dire si un essai compte dans les 3 Reels/jour ; fil « Vérifier le conseil sur Reels consécutifs et couverture »
 - Reel « boîte noire » (en ligne sur Instagram le 20/11 à 21:20 Bruxelles) : écrire ta tranche de pronostic à H+24 (< 3 k, 3-10 k, > 10 k) avant de voir les chiffres ; fil « Confectionner le Reel qui perce »
 - Reel ABS « la pédale qui grogne » (`videos/abs/ABS_Instagram.mp4`, 30,1 s, prêt le 20/11) : répondre à la carte du fil (le garder pour tester les relances, le mettre de côté, ou refaire l'ouverture) ; rien ne sort sans ton pronostic et ton feu vert écrits ; fil « Produire des Reels dans la forme de la buée »
 - Reel 1 du gabarit « second frein » (air recyclé, publié 18/11 vers 22:35 Bruxelles) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Reproduire la recette du second frein »
