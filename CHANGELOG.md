@@ -1,4 +1,5 @@
 # Historique
+- 20/11 · Reel P à H+24 : 3 849 vues IG (ep32 3 109), balayage 28 % (ep32 40 %), 1 partage ; hypothèse « la forme fixe le niveau » réfutée sur ce sujet (editorial/experiences/en_ep81_parkpawl.md).
 - 20/11 : Reel flocon v2 validé par h (« top! à poster mtn »), programmé 20/11 18:36 Bruxelles (3e Reel du jour) ; pronostic de h : moins que la buée.
 - 20/11 : Reel flocon v2 : combiné réaliste et pictogramme réel du flocon à côté de « 4.0 °C » (h : « pas un vrai signal »), Fahrenheit dans un repère « 4 °C = 39 °F » ; attend h.
 - 20/11 : Reel « flocon à 4 °C » (en_ep89_snowflake) produit dans la forme exacte de la buée (pitch choisi par h, degrés dits en Celsius, écrits « °C » puis « °F ») : script, voix, film Canvas, son, couverture, contrôle ; attend le feu vert et le pronostic de h pour le 21/11 14:00 Bruxelles. Pitch ABS en réserve.
