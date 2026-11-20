@@ -19,6 +19,9 @@ Ce que fait chaque étage, et sur quoi il s'appuie :
    - COMPRIS EN 2 S (règle de h) : dans ce que Kore dit avant 2,0 s (débit mesuré sur 14 prises : 4,6 syllabes/s,
      ~0,3 s par virgule, ~0,7 s par point), on entend l'OBJET du pitch ET le PROBLÈME (mot du pitch ou lexique danger).
      L'autre voie de h (« assez accrocheur ») ne se code pas : `--accroche` laisse passer, et h tranche.
+     MOT COURANT (h 20/11 10:52Z « Tout le monde sait ce que c'est un dipstick ?? ») : si le seul mot de l'objet
+     entendu avant 2,0 s est un terme d'atelier (liste JARGON, ouverte : un mot que h signale s'y ajoute), la porte
+     échoue ; il faut aussi le mot que tout conducteur emploie (« oil »), à mettre dans `objet` du pitch.
    - RÉPONSE CACHÉE (R1) : aucun mot de la réponse dans l'ouverture, ni avant ~10 s.
    - INTERDITS de la recette : question débat (Should/Do/Could you…), quiz, faute prêtée (« your hand goes for »),
      ordre en tête (Don't/Never/Stop), « Be honest », toute consigne d'envoi, phrase sans verbe (formule nominale :
@@ -52,6 +55,11 @@ DANGER = re.compile(r"\b(fake|dead|died|dies|won't|wont|can't|cant|broke\w*|crac
                     r"fire|burn\w*|hot|oven|leak\w*|flat|blew|blown|sink\w*|water|stranded|stolen|steal\w*|skim\w*|"
                     r"hurt\w*|kill\w*|crash\w*|neck|blind\w*|late|ruin\w*|wreck\w*|cost\w*|\$\d|hundreds|thousands|"
                     r"wrong|danger\w*|explod\w*|spark\w*|lock(ed)? out|locked|empty|dying|losing|lose)\b", re.I)
+# Termes d'atelier qu'un conducteur non bricoleur n'emploie pas (jauge v1, 20/11 : « dipstick » seul ne dit pas « huile »).
+JARGON = re.compile(r"\b(dipsticks?|pawls?|calipers?|rotors?|solenoids?|retractors?|pretensioners?|canisters?|gaskets?|"
+                    r"manifolds?|crankcase|oil pan|sump|camshaft|crankshaft|tie rods?|cv joints?|struts?|bushings?|"
+                    r"tensioners?|evaporator|condenser|heater core|actuators?|relays?|transponder|immobilizer|"
+                    r"lock pin|detent|differential|torque converter|master cylinder|booster|tpms|obd|egr|pcv)\b", re.I)
 VERBE = re.compile(r"\b(is|are|was|were|be|been|am|do|does|did|has|have|had|can|could|will|would|should|may|might|must|"
                    r"get|gets|got|go|goes|went|make|makes|let|lets|put|puts|keep|keeps|hold|holds|press|pull|push|turn|"
                    r"know|think|see|look|feel|need|want|use|take|takes|try|start|stop|says|said|works|fix|fixes)\b|"
@@ -140,6 +148,11 @@ def noter_ouverture(texte, pitch, accroche=False):
         manque = [n for n, x in (("objet", t_obj), ("problème", t_pb)) if not x or x > FENETRE]
         msg = f"pas compris en 2 s : {' + '.join(manque)} entendu{'s' if len(manque) > 1 else ''} trop tard ou jamais"
         (notes if accroche else echecs).append(msg + (" (voie « accroche » : h tranche)" if accroche else ""))
+    tot = [o for o in pitch["objet"] if (instant([o], texte) or 99) <= FENETRE]
+    if tot and all(JARGON.fullmatch(o.strip()) for o in tot):
+        msg = (f"mot de l'objet = terme d'atelier (« {tot[0]} ») : dire aussi avant 2 s le mot que tout conducteur "
+               "emploie, et l'ajouter à `objet` du pitch")
+        (notes if accroche else echecs).append(msg)
     r = trouve(pitch.get("reponse", []), texte)
     if r:
         echecs.append(f"réponse donnée dans l'ouverture : « {r} » (R1)")
@@ -473,6 +486,10 @@ def test():
         ("Three warning lights just lit up your dash. Only one means: stop the car now.",
          {"objet": ["dash", "warning lights"], "probleme": ["lit up"], "reponse": []}, False),  # quiz
         ("The card reader on this pump is fake, so give it a pull before you pay.", lecteur, False),  # réponse donnée
+        ("My dipstick said low, so I poured in a quart.",                                     # jauge v1 : terme d'atelier seul (h 20/11)
+         {"objet": ["dipstick"], "probleme": ["low"], "reponse": ["wait", "five minutes"]}, False),
+        ("My oil dipstick said low.",                                                         # jauge v2 publiée : « oil » à 0,24 s
+         {"objet": ["oil", "dipstick"], "probleme": ["low"], "reponse": ["wait", "five minutes"]}, True),
     ]
     ko = 0
     for ph, p, attendu in cas:
