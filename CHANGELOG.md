@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : vérification du conseil « 3 Reels faibles d'affilée = public de départ réduit » (Reel @robertmckeaveney) : réfuté sur nos chiffres ; recherche/2026-11-21_reels_consecutifs_reel_essai.md
 - 20/11 · Analyses des Reels @howitactually « air recyclé » (notre sujet à 150 × nos vues : gain à 0 s, coupe, essai chronométré) et @aiwithremy « content principles » (rétention, pas diffusion) : recherche/reel_Df7u0ZnFGun/, recherche/reel_DeeroIoRpnr/. Correction de la règle « sujet connu » proposée, attend h.
 - 20/11 : Reel « boîte noire » (en_ep91_blackbox) en ligne sur Instagram à 21:20 Bruxelles (4e Reel du jour) ; durée ajoutée à mesures/durees_reels.csv
 - 20/11 : Reel « le compteur qui ment » v2 sur remarque de h (« pas assez lisible quand le kilométrage augmente ») : le nombre monte de 60 214 à 148 214, reste affiché une seconde, puis redescend ; chiffres groupés par milliers ; attend le pronostic et le feu vert de h
