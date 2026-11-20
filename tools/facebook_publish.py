@@ -19,7 +19,7 @@ Accès : appli Meta en mode développement, cas d'usage « Gérer tout sur votre
 l'appli et de la Page : pas d'App Review. --jeton échange un jeton utilisateur court (Explorateur de l'API Graph)
 contre un jeton de Page sans expiration, gardé dans ~/.config/shorts-factory/facebook_token.json. L'ID et la clé
 secrète de l'appli ne servent qu'à cet échange et ne sont pas enregistrés."""
-import argparse, getpass, glob, json, os, sys, time
+import argparse, getpass, glob, json, os, sys, time, uuid
 import urllib.error, urllib.parse, urllib.request
 import verrou  # tools/verrou.py : un seul publieur (Mac ou GitHub Actions) par épisode
 from datetime import datetime, timedelta, timezone
@@ -70,6 +70,23 @@ def load(ep, f):
 
 def save_statut(ep, s):
     json.dump(s, open(os.path.join(ep, "statut.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+def poser_couverture(ep, eid, video_id, tok):
+    """Vignette préférée du Reel = episodes/<id>/images/couverture.jpg (tools/couverture.mjs), s'il y en a une.
+    Un échec n'arrête pas la publication : le Reel garde la vignette choisie par Facebook."""
+    f = os.path.join(ep, "images", "couverture.jpg")
+    if not os.path.exists(f):
+        return
+    bord = uuid.uuid4().hex
+    corps = (f"--{bord}\r\nContent-Disposition: form-data; name=\"is_preferred\"\r\n\r\ntrue\r\n"
+             f"--{bord}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"couverture.jpg\"\r\n"
+             f"Content-Type: image/jpeg\r\n\r\n").encode() + open(f, "rb").read() + f"\r\n--{bord}--\r\n".encode()
+    try:
+        appel("POST", f"{video_id}/thumbnails", data=corps, access_token=tok,
+              headers={"Content-Type": f"multipart/form-data; boundary={bord}"})
+        print(f"{eid} : couverture posée sur le Reel Facebook", flush=True)
+    except (SystemExit, Exception) as e:
+        print(f"{eid} : couverture Facebook refusée ({e}), Reel gardé avec la vignette de Facebook", flush=True)
 
 def programmer(t, ep, rattrapage=False):
     s = load(ep, "statut.json")
@@ -134,6 +151,7 @@ def programmer(t, ep, rattrapage=False):
     s.update(facebook_id=v["video_id"])
     save_statut(ep, s)
     verrou.fait(ep, "facebook", {"facebook_id": v["video_id"], "plateformes": {"facebook": s["plateformes"]["facebook"]}})
+    poser_couverture(ep, eid, v["video_id"], tok)   # après l'enregistrement de l'ID : un échec ici ne peut pas doubler le Reel
     print(f"{eid} : Reel Facebook {'programmé pour ' + s['publish_at'] if etat == 'scheduled' else 'publié'}"
           f" → https://www.facebook.com/reel/{v['video_id']}")
 

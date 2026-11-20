@@ -1,4 +1,5 @@
 # Historique
+- 20/11 · Couvertures des Reels : `tools/couverture.mjs` (Canvas sur une image du film, question + mot clé orange, contrôles grille 3:4 et ≥ 96 px) ; `instagram_publish.py` envoie `cover_url`, `facebook_publish.py` pose la vignette ; inerte sans `episodes/<id>/images/couverture.jpg`. Style validé par h (20/11 08:54Z, « Oui, ce style »).
 - 20/11 · Analyse du carrousel @personalbrandlaunch « old vs new hooks » (recherche/carrousel_DfIUrwDIABZ/) : preuve sans paire, le récit est une tournure de « montrer l'état d'après ». Aucune règle changée.
 - 20/11 · Analyse du Reel @robin_linkerpro « 5 ways » (recherche/reel_DereZqxtLqM/) : remakes du même sujet à ÷ 80, l'image à 0 s qui montre l'objet promis sépare, pas sa beauté. Aucune règle changée.
 - 19/11 · Bilan H+24 du volant bloqué v2 : 73,5 k vues IG à H+22,8, 70 % regardé, 96 enregistrements (ép. 43, même sujet : 2,4 k, 50 %) ; fiche editorial/experiences/en_ep78_wheellock2.md.
