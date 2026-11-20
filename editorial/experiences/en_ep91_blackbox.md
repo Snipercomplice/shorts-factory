@@ -33,7 +33,8 @@ Feu vert de h : 20/11 20:11 (carte « Ce soir 21:30 ») · IG en ligne 20/11 21:
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
 |---|---|---|---|---|---|---|---|---|---|
-| H+3 | | | | | | | | | |
+| H+1,2 | 2 388 | 1 454 | 66 % / 19,7 s | 23,4 % (balayage) | 31 | 3 | 0 | | stats_reels.csv 20/11 21:33Z |
+| H+3,1 | 3 646 | 2 360 | 65 % / 19,2 s | 26,3 % (balayage) | 57 | 4 | 0 | 204 (compte) | stats_reels.csv 20/11 23:25Z ; même âge : buée 13 641, flocon 6 330 ; sous le seuil indicatif de 4 500 ; Claude ramène P(> 10 k) de 40 % à ≈ 15 % |
 | H+24 | | | | | | | | | |
 | H+72 | | | | | | | | | |
 
