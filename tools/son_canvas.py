@@ -55,7 +55,9 @@ def poser(piste, x, at, a=0.0, b=None, gain_db=0.0, fi=0.005, fo=0.05, vitesse=1
         idx = np.arange(0, len(seg) - 1, vitesse); seg = np.stack([np.interp(idx, np.arange(len(seg)), seg[:, c]) for c in range(2)], 1)
     n = len(seg); u = np.arange(n) / sr
     seg *= (ss(0, fi, u) * (1 - ss(n / sr - fo, n / sr, u)))[:, None]
-    i = int(at * sr); m = min(n, N - i)
+    i = int(at * sr)
+    if i < 0: seg = seg[-i:]; n = len(seg); i = 0  # départ avant 0 : on coupe la tête au lieu de planter
+    m = min(n, N - i)
     if m > 0: piste[i:i + m] += seg[:m] * db(gain_db)
 
 

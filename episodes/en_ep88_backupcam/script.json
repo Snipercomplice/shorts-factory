@@ -1,0 +1,95 @@
+{
+ "id": "en_ep88_backupcam",
+ "lang": "en",
+ "voice_style": "dialogue",
+ "format": "forme exacte de la jauge (en_ep86, h 20/11 11:07Z) ; règle de sujet du 20/11 (ce que fait ta voiture : la caméra/l'alerte de recul ne voit pas l'allée entre deux SUV) ; le capteur qui parle (Charon, une réplique, sans visage)",
+ "pitch": "/mnt/project-files/pitchs/2026-11-20_meme_forme_buee_marche_arriere.md",
+ "speakers": {
+  "Narrator": "Kore",
+  "Sensor": "Charon"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "speaker": "Narrator",
+   "text": "My backup camera said clear. A car was right behind me.",
+   "question": "How did the camera miss a whole car?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "right behind"
+   }
+  },
+  {
+   "key": "belief",
+   "speaker": "Narrator",
+   "text": "I trusted the screen. Anyone would, right?",
+   "question": "Why shouldn't I trust it?",
+   "ton": {
+    "fin": "montante",
+    "appui": "trusted"
+   }
+  },
+  {
+   "key": "but",
+   "speaker": "Narrator",
+   "text": "But between two SUVs, it can't see the lane until I'm already in it.",
+   "question": "So what does it actually see?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "can't see"
+   }
+  },
+  {
+   "key": "pan",
+   "speaker": "Sensor",
+   "text": "Don't look at me. I can't see past that SUV.",
+   "question": "Is that just this car, or all of them?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "past"
+   }
+  },
+  {
+   "key": "manual",
+   "speaker": "Narrator",
+   "text": "AAA tested these alerts between SUVs. They missed passing cars thirty percent of the time.",
+   "question": "So how do you ever get out safely?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "thirty percent"
+   }
+  },
+  {
+   "key": "ask",
+   "speaker": "Narrator",
+   "text": "So how do you get out?",
+   "question": "(dite à voix haute)",
+   "ton": {
+    "fin": "montante",
+    "appui": "how"
+   }
+  },
+  {
+   "key": "geste",
+   "speaker": "Narrator",
+   "text": "Back in when you arrive, while the spot's empty.",
+   "question": "Does it work?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "Back in"
+   }
+  },
+  {
+   "key": "fin",
+   "speaker": "Narrator",
+   "text": "The camera wasn't lying. It just can't see sideways.",
+   "question": "(résolue)",
+   "ton": {
+    "fin": "descendante",
+    "appui": "sideways"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA short animated car film for adults.\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, telling one close friend about a scare she had in a parking lot. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nNight, a supermarket parking lot, her car squeezed between two tall SUVs; the backup camera screen glows on the dash.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, a little shaken and close: \"My backup camera said clear.\" then a tiny beat, \"A car was right behind me.\" lower, almost disbelieving. \"I trusted the screen\" is an honest little confession; \"Anyone would, right?\" with a small self-aware smile, rising. \"But between two SUVs\" turns plain and serious, no drama. Say \"AAA\" as \"triple A\", plain and factual, a touch serious on \"thirty percent of the time\". \"So how do you get out?\" a real question, rising, quick. \"Back in when you arrive\" calm and sure, like a friend showing you. The last line is relaxed; \"It just can't see sideways.\" with a dry, self-aware smile, falling.\nPace: lively, natural speaking speed, short breaths between sentences, no long silences.\nRead only the transcript, word for word, nothing added, never read these notes aloud.\n#### TRANSCRIPT\n",
+ "sources": "AAA, communiqué du 11/12/2015 « New AAA survey reveals three out of four American drivers park incorrectly » (https://southjersey.aaa.com/news/automotive/majority-american-drivers-naughty-list, lu le 20/11/2026) : 76 % des conducteurs se garent en marche avant, « a riskier practice that driving experts warn leaves pedestrians more vulnerable when a driver later reverses from the spot » ; alertes de trafic arrière testées « when parked between larger vehicles, such as SUVs or minivans » : « The systems failed to detect a passing vehicle 30 percent of the time », piétons 60 %, motos 48 %, vélos 40 %."
+}

@@ -1,0 +1,348 @@
+<!doctype html>
+<!-- Reel « ce que la caméra de recul ne voit pas » (en_ep88_backupcam). Pitch accepté par h le 20/11 11:13Z, recentré le même
+     jour sur ce que fait la voiture (règle de sujet du 20/11) ; forme EXACTE de la jauge (en_ep86), seul le sujet change.
+     Le capteur arrière parle (Charon, une réplique, sans visage) : c'est la pièce à qui l'on a fait confiance.
+       A  0 → B      F0 l'état d'après : l'écran de caméra de recul, seul éclairé dans l'habitacle ; les flancs des deux SUV
+                     mangent l'image, l'allée n'est qu'une fente ; à 0,35 s des phares balaient la fente et l'habitacle (klaxon)
+       B  l'aveu     on recule en suivant l'écran ; la bande du haut = part de l'allée que la caméra voit ; plongée dans l'écran
+       C  « But »    coupe vue de dessus : le cône de la caméra coincé entre les SUV ; la voiture orange roule dans l'allée,
+                     invisible tant que le coffre n'est pas dans l'allée
+       D  capteur    la caméra glisse vers le pare-chocs ; le capteur parle, ses ondes se brisent sur le flanc du SUV
+       E  AAA        10 passages derrière la voiture ; 3 ne sont pas détectés ; étiquette AAA TESTING
+       F  « how? »   la voiture coincée, un anneau en pointillés hésite entre l'avant et l'arrière
+       G  geste      on revient à l'arrivée : la place est vide, on se gare en marche arrière en voyant tout ; à la sortie,
+                     le capot voit l'allée tôt, la voiture orange passe, on sort
+       H  fin        garé en marche arrière, nez vers l'allée ; carton « BACK IN » ; coupe 1,2 s après la voix
+     Faits : AAA, communiqué du 11/12/2015 (76 % se garent en avant ; alertes de trafic arrière entre grands véhicules : véhicule
+     non détecté 30 % du temps). La vue de dessus est un schéma de principe (cônes simplifiés).
+     Rendu : node tools/rendu_html.mjs essais/recul/film.html sortie.mp4 --fps 30 --timeline essais/recul/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js" onerror="void 0"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const WARM = '255,214,160', SCREEN = '120,200,255';
+const V = window.VOIX, SEGS = window.SEGS;
+// ------------------------------------------------------------------ temps
+const T = {};
+T.flash = 0.35;                               // phares + klaxon (son net 1)
+T.B = V.trusted - 0.25; T.rev = [V.trusted, V.right + 0.3];
+T.C = V.but - 0.18; T.enter = [V.cant, V.inIt];  // le coffre arrive dans l'allée sur « until I'm already in it »
+T.D = V.dont - 0.3;
+T.E = V.aaa - 0.25; T.runs = [V.alerts, V.time];
+T.F = V.ask - 0.25;
+T.G = V.back - 0.25; T.backIn = [V.back + 0.1, V.emptyEnd]; T.out = [V.emptyEnd + 0.1, V.the2 + 0.1];
+T.H = V.the2 - 0.35 + 0.0; T.carton = V.sideways - 0.15; T.end = V.fin + 1.2;
+// la sortie du geste chevauche le début de la fin : H commence quand la voiture est sortie
+T.out = [T.H + 0.15, T.carton - 0.15];
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.E, T.F, T.G, T.H, T.end];
+// ------------------------------------------------------------------ aides
+function vignette(k = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function grain(seed, a = 0.04) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { const x = rnd(seed * 7 + i) * 1080, y = rnd(seed * 13 + i * 3.1) * 1920; g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function smallCaps(s, x, y, size, col, a, align = 'center') { if (a < 0.01 || MUET) return; g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `600 ${size}px Inter, Arial, sans-serif`; g.letterSpacing = '5px'; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
+function camAt(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); }
+// ------------------------------------------------------------------ le parking vu de dessus (coordonnées monde, 1080 de large)
+// rangée de places en haut (y 560 → 1080), allée en dessous (1080 → 1500) ; notre place au centre (x 410-670)
+const LANE = 1080, SPOT = { x0: 410, x1: 670, top: 560 };
+const SUV_L = { x: 270, w: 236, len: 540, y: 590 }, SUV_R = { x: 810, w: 236, len: 540, y: 590 };   // les SUV dépassent dans l'allée
+const CAR = { w: 196, len: 430 };
+// voiture vue de dessus ; (x, y) = centre ; ang = cap (0 = nez vers le haut) ; o.col, o.lights (feux de recul), o.head (phares)
+function carTop(x, y, ang, o = {}) {
+  const w = o.w || CAR.w, len = o.len || CAR.len, col = o.col || '#2A313B', hi = o.hi || '#3C4550';
+  g.save(); g.translate(x, y); g.rotate(ang);
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.roundRect(-w / 2 + 10, -len / 2 + 14, w, len, 40); g.fill();
+  g.fillStyle = lin(-w / 2, 0, w / 2, 0, [[0, col], [0.5, hi], [1, col]]); g.beginPath(); g.roundRect(-w / 2, -len / 2, w, len, [60, 60, 40, 40]); g.fill();
+  // pare-brise, toit, lunette
+  g.fillStyle = 'rgba(10,14,20,0.85)'; g.beginPath(); g.moveTo(-w / 2 + 22, -len * 0.18); g.quadraticCurveTo(0, -len * 0.27, w / 2 - 22, -len * 0.18); g.lineTo(w / 2 - 30, -len * 0.06); g.lineTo(-w / 2 + 30, -len * 0.06); g.closePath(); g.fill();
+  g.fillStyle = lin(-w / 2, 0, w / 2, 0, [[0, col], [0.5, '#4A5460'], [1, col]]); g.beginPath(); g.roundRect(-w / 2 + 30, -len * 0.05, w - 60, len * 0.3, 16); g.fill();
+  g.fillStyle = 'rgba(10,14,20,0.85)'; g.beginPath(); g.moveTo(-w / 2 + 30, len * 0.27); g.lineTo(w / 2 - 30, len * 0.27); g.lineTo(w / 2 - 24, len * 0.37); g.quadraticCurveTo(0, len * 0.41, -w / 2 + 24, len * 0.37); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-w / 2 + 6, -len * 0.3); g.lineTo(-w / 2 + 6, len * 0.3); g.stroke();
+  // feux arrière (rouges), feux de recul (blancs), phares
+  g.fillStyle = 'rgba(255,50,40,0.9)'; g.fillRect(-w / 2 + 8, len / 2 - 14, 40, 10); g.fillRect(w / 2 - 48, len / 2 - 14, 40, 10);
+  if (o.lights) { g.fillStyle = '#FFFFFF'; g.fillRect(-w / 2 + 50, len / 2 - 12, 22, 8); g.fillRect(w / 2 - 72, len / 2 - 12, 22, 8); glow(0, len / 2 + 60, 220, 'rgba(255,255,255,0.35)', o.lights); }
+  if (o.head) { g.fillStyle = '#F4F7FF'; g.fillRect(-w / 2 + 12, -len / 2 + 6, 36, 10); g.fillRect(w / 2 - 48, -len / 2 + 6, 36, 10);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.5 * o.head; g.fillStyle = lin(0, -len / 2, 0, -len / 2 - 420, [[0, 'rgba(240,245,255,0.6)'], [1, 'rgba(240,245,255,0)']]);
+    g.beginPath(); g.moveTo(-w / 2 + 10, -len / 2); g.lineTo(-w / 2 - 120, -len / 2 - 420); g.lineTo(w / 2 + 120, -len / 2 - 420); g.lineTo(w / 2 - 10, -len / 2); g.closePath(); g.fill(); g.restore(); }
+  if (o.sensor) { for (const sx of [-w * 0.3, -w * 0.1, w * 0.1, w * 0.3]) { g.fillStyle = '#11151B'; g.beginPath(); g.arc(sx, len / 2 - 3, 7, 0, TAU); g.fill(); }
+    g.fillStyle = '#0A0D12'; g.beginPath(); g.roundRect(-14, len / 2 - 26, 28, 12, 4); g.fill(); }   // caméra
+  g.restore();
+}
+function lot(t) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#10141A'], [1, '#0A0D12']]); g.fillRect(-600, -600, 2400, 3200);
+  // texture d'asphalte
+  for (let i = 0; i < 500; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.12)'; g.fillRect(rnd(i * 1.3) * 1800 - 360, rnd(i * 2.7) * 2400 - 200, 3, 3); }
+  // lignes des places
+  g.strokeStyle = 'rgba(232,236,242,0.75)'; g.lineWidth = 8;
+  for (let x = -110; x <= 1200; x += 260) { g.beginPath(); g.moveTo(x + 20, SPOT.top); g.lineTo(x + 20, LANE - 10); g.stroke(); }
+  // bordure en haut, ligne d'allée
+  g.fillStyle = '#1E242C'; g.fillRect(-600, SPOT.top - 80, 2400, 60);
+  g.setLineDash([40, 40]); g.strokeStyle = 'rgba(232,236,242,0.25)'; g.lineWidth = 6; g.beginPath(); g.moveTo(-600, 1290); g.lineTo(1700, 1290); g.stroke(); g.setLineDash([]);
+  // flaques de lumière des lampadaires
+  glow(80, 1300, 520, `rgba(${WARM},0.16)`, 1); glow(1050, 760, 480, `rgba(${WARM},0.12)`, 1);
+}
+function suvs(t) {
+  carTop(SUV_L.x, SUV_L.y + SUV_L.len / 2, 0, { w: SUV_L.w, len: SUV_L.len, col: '#1D232B', hi: '#2C343E' });
+  carTop(SUV_R.x, SUV_R.y + SUV_R.len / 2, 0, { w: SUV_R.w, len: SUV_R.len, col: '#20262E', hi: '#303842' });
+}
+// cône de la caméra de recul depuis (cx, cy) vers le bas, occulté par les flancs arrière des SUV tant que cy < LANE
+function camCone(cx, cy, a, col = '255,255,255') {
+  if (a < 0.01) return;
+  const R = 900, half = 1.15;   // ~130°
+  let aL = Math.PI / 2 + half, aR = Math.PI / 2 - half;
+  if (cy < LANE + 4) {   // coins arrière des SUV
+    const cL = [SUV_L.x + SUV_L.w / 2, SUV_L.y + SUV_L.len], cR = [SUV_R.x - SUV_R.w / 2, SUV_R.y + SUV_R.len];
+    aL = Math.min(aL, Math.atan2(cL[1] - cy, cL[0] - cx)); aR = Math.max(aR, Math.atan2(cR[1] - cy, cR[0] - cx));
+  }
+  g.save(); g.globalAlpha = a;
+  g.fillStyle = rad(cx, cy, 0, R, [[0, `rgba(${col},0.32)`], [1, `rgba(${col},0)`]]);
+  g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, aR, aL); g.closePath(); g.fill();
+  g.strokeStyle = `rgba(${col},0.55)`; g.lineWidth = 3; g.setLineDash([16, 12]);
+  g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(aL) * R, cy + Math.sin(aL) * R); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(aR) * R, cy + Math.sin(aR) * R); g.stroke();
+  g.restore();
+  return [aR, aL];
+}
+// part de l'allée (largeur à y = 1290) que voit la caméra : 0..1
+function laneSeen(cy) {
+  if (cy >= LANE + 4) return 1;
+  const cL = [SUV_L.x + SUV_L.w / 2, SUV_L.y + SUV_L.len], cR = [SUV_R.x - SUV_R.w / 2, SUV_R.y + SUV_R.len];
+  const y = OY, xl = 540 + (cL[0] - 540) * (y - cy) / (cL[1] - cy), xr = 540 + (cR[0] - 540) * (y - cy) / (cR[1] - cy);
+  return cl((xr - xl) / 1080);
+}
+// position de l'arrière de notre voiture (y) selon le temps (scène C)
+const REAR0 = 980, OY = 1215;   // arrière de notre voiture garée ; voie de la voiture qui passe
+function ourRear(t) { return lerp(REAR0, 1190, sm(T.enter[0] - 0.3, T.enter[1], t)); }
+// voiture orange qui passe dans l'allée (x selon le temps) ; vue = dans le cône
+function orangeCar(x, y, seen, ang = Math.PI / 2, ghost = 1) {
+  g.save(); g.globalAlpha = ghost ? 0.28 + 0.72 * seen : 1; carTop(x, y, ang, { col: '#B8480E', hi: ORANGE, head: 1 }); g.restore();
+  if (ghost && seen < 0.5) { g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = 'rgba(255,107,26,0.8)'; g.lineWidth = 4; g.setLineDash([14, 10]); g.beginPath(); g.roundRect(-CAR.w / 2 - 8, -CAR.len / 2 - 8, CAR.w + 16, CAR.len + 16, 50); g.stroke(); g.restore(); }
+  if (seen > 0.01) glow(x, y, 260, 'rgba(255,107,26,0.45)', seen);
+}
+// ------------------------------------------------------------------ la bande du haut : l'allée vue par la caméra (B → E)
+let SEEN = 0;
+function stripGauge(t, a) {
+  if (a < 0.01) return; const f = SEEN;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  g.fillStyle = 'rgba(6,9,13,0.78)'; g.beginPath(); g.roundRect(60, 140, 960, 190, 32); g.fill();
+  // allée miniature ; partie vue (blanche) au centre
+  g.fillStyle = '#151A21'; g.beginPath(); g.roundRect(110, 200, 860, 80, 18); g.fill();
+  const w = 860 * f; g.fillStyle = 'rgba(232,240,250,0.9)'; g.beginPath(); g.roundRect(540 - w / 2, 200, Math.max(6, w), 80, 18); g.fill();
+  g.strokeStyle = f < 0.35 ? ORANGE : 'rgba(220,230,242,0.7)'; g.lineWidth = 5; g.beginPath(); g.roundRect(110, 200, 860, 80, 18); g.stroke();
+  // petites voitures des deux SUV qui bouchent les côtés
+  g.fillStyle = '#2C343E'; g.beginPath(); g.roundRect(110, 170, 160, 30, 8); g.fill(); g.beginPath(); g.roundRect(810, 170, 160, 30, 8); g.fill();
+  g.restore();
+}
+// ------------------------------------------------------------------ l'écran de la caméra de recul (A, B), vue en perspective
+function backupView(t, o) {
+  // o.back : recul (0..1) ; o.flash : phares dans la fente ; o.slot : largeur de la fente vue
+  const back = o.back ?? 0, flash = o.flash ?? 0;
+  const W = 760, H = 440;
+  g.save(); g.beginPath(); g.roundRect(-W / 2, -H / 2, W, H, 18); g.clip();
+  g.fillStyle = lin(0, -H / 2, 0, H / 2, [[0, '#2A3442'], [0.42, '#3A4654'], [1, '#2E3742']]); g.fillRect(-W / 2, -H / 2, W, H);
+  // l'allée au fond (bande claire), lampadaire
+  g.fillStyle = '#4A5666'; g.fillRect(-W / 2, -H * 0.12, W, H * 0.16);
+  glow(-40, -H * 0.3, 160, `rgba(${WARM},0.5)`, 1);
+  // phares de la voiture qui passe dans la fente
+  if (flash > 0.01) { const fx = lerp(-260, 300, o.flashX ?? 0.5), a = Math.min(1, flash * 1.4);
+    // phare d'abord (halo modéré), puis la voiture lisible par-dessus : carrosserie orange, vitres, roues
+    glow(fx + 120, -H * 0.03, 200, 'rgba(255,240,220,0.7)', flash);
+    g.save(); g.globalAlpha = a; const y0 = -H * 0.17, cw = 330, ch = H * 0.2;
+    g.fillStyle = '#0A0C10'; for (const wx of [fx - 120, fx + 60]) { g.beginPath(); g.arc(wx, y0 + ch, 30, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = lin(0, y0, 0, y0 + ch, [[0, '#FF7A2E'], [1, '#B04A12']]); g.beginPath(); g.roundRect(fx - 200, y0 + ch * 0.38, cw, ch * 0.62, 18); g.fill();
+    g.beginPath(); g.moveTo(fx - 140, y0 + ch * 0.4); g.lineTo(fx - 90, y0); g.lineTo(fx + 40, y0); g.lineTo(fx + 90, y0 + ch * 0.4); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(20,26,34,0.92)'; g.beginPath(); g.moveTo(fx - 118, y0 + ch * 0.36); g.lineTo(fx - 80, y0 + 10); g.lineTo(fx - 30, y0 + 10); g.lineTo(fx - 30, y0 + ch * 0.36); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(fx - 18, y0 + ch * 0.36); g.lineTo(fx - 18, y0 + 10); g.lineTo(fx + 32, y0 + 10); g.lineTo(fx + 70, y0 + ch * 0.36); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,250,235,1)'; g.beginPath(); g.roundRect(fx + 110, y0 + ch * 0.5, 22, 14, 5); g.fill();
+    g.restore(); glow(fx + 128, y0 + ch * 0.55, 90, 'rgba(255,255,255,0.9)', flash); }
+  // flancs des SUV : énormes, de chaque côté ; ils glissent vers l'avant quand on recule
+  const s = 1 - 0.55 * back;
+  for (const side of [-1, 1]) { g.save(); g.scale(side, 1);
+    g.fillStyle = lin(W / 2, 0, W * 0.12, 0, [[0, '#0B0E12'], [1, '#1A2028']]);
+    g.beginPath(); g.moveTo(W / 2 + 10, -H / 2); g.lineTo(lerp(W * 0.06, W * 0.36, back), -H * 0.2); g.lineTo(lerp(W * 0.1, W * 0.42, back), H * 0.08); g.lineTo(lerp(W * 0.18, W * 0.5, back), H / 2 + 10); g.lineTo(W / 2 + 10, H / 2 + 10); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,50,40,0.85)'; g.beginPath(); g.roundRect(lerp(W * 0.1, W * 0.38, back), -H * 0.16, 70 * s, 20, 6); g.fill();
+    glow(lerp(W * 0.12, W * 0.4, back) + 30, -H * 0.15, 80, 'rgba(255,50,40,0.5)', 1);
+    g.restore(); }
+  // lignes de guidage (vert, jaune, rouge)
+  const gl = (y, wv, col) => { g.strokeStyle = col; g.lineWidth = 7; g.beginPath(); g.moveTo(-wv, y - 34); g.lineTo(-wv - 16, y); g.lineTo(-wv + 26, y); g.moveTo(wv, y - 34); g.lineTo(wv + 16, y); g.lineTo(wv - 26, y); g.stroke(); };
+  gl(H * 0.06, 130, 'rgba(90,220,120,0.9)'); gl(H * 0.22, 175, 'rgba(240,210,60,0.9)'); gl(H * 0.42, 230, 'rgba(240,70,60,0.9)');
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.moveTo(-W / 2, -H / 2 + i * 11); g.lineTo(W / 2, -H / 2 + i * 11); g.stroke(); }
+  g.restore();
+  g.strokeStyle = '#05070A'; g.lineWidth = 22; g.beginPath(); g.roundRect(-W / 2 - 6, -H / 2 - 6, W + 12, H + 12, 24); g.stroke();
+}
+function cabin(t, o = {}) {
+  g.fillStyle = '#05070A'; g.fillRect(-300, -300, 1700, 2600);
+  // pare-brise sombre en haut (parking la nuit)
+  g.fillStyle = lin(0, 200, 0, 640, [[0, '#0B1119'], [1, '#121A24']]); g.beginPath(); g.moveTo(60, 160); g.lineTo(1020, 160); g.lineTo(1120, 640); g.lineTo(-40, 640); g.closePath(); g.fill();
+  glow(260, 330, 220, `rgba(${WARM},0.25)`, 1);
+  // tableau de bord
+  g.fillStyle = lin(0, 600, 0, 1500, [[0, '#191E26'], [1, '#07090C']]); g.beginPath(); g.moveTo(-200, 660); g.quadraticCurveTo(540, 580, 1280, 660); g.lineTo(1280, 2000); g.lineTo(-200, 2000); g.closePath(); g.fill();
+  // lueur de l'écran
+  glow(540, 900, 640, `rgba(${SCREEN},0.18)`, 1);
+  // volant (partiel, à gauche)
+  g.strokeStyle = '#0B0E12'; g.lineWidth = 56; g.beginPath(); g.arc(120, 1420, 330, -Math.PI * 0.55, Math.PI * 0.05); g.stroke();
+  g.strokeStyle = 'rgba(120,200,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.arc(120, 1420, 300, -Math.PI * 0.5, -Math.PI * 0.05); g.stroke();
+  // balayage des phares dans l'habitacle
+  if ((o.sweep ?? 0) > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = o.sweep; const x = lerp(1300, -400, o.sweepX ?? 0.5);
+    g.fillStyle = lin(x - 300, 0, x + 300, 0, [[0, 'rgba(255,245,230,0)'], [0.5, 'rgba(255,245,230,0.35)'], [1, 'rgba(255,245,230,0)']]); g.fillRect(-300, -300, 1700, 2600); g.restore(); }
+  g.save(); g.translate(540, 900); backupView(t, o); g.restore();
+}
+// ------------------------------------------------------------------ plans
+function shotA(t) {   // F0 : l'écran dit « rien », la fente de l'allée ; des phares la balaient (0,35 s)
+  const fl = ss(T.flash - 0.05, T.flash + 0.05, t) * (1 - ss(T.flash + 0.25, T.flash + 0.9, t));
+  const reveal = sm(V.car - 0.1, V.behind, t);   // « a car was right behind me » : les phares repassent, plus près
+  const fl2 = ss(V.car, V.car + 0.1, t) * (1 - ss(V.me, V.me + 0.5, t));
+  const z = 1.38 + 0.04 * t + 0.03 * Math.sin(Math.PI * fl);
+  g.save(); camAt(z, 540, 920);
+  cabin(t, { back: 0.0, flash: Math.max(fl, fl2), flashX: fl2 > fl ? 0.25 + 0.5 * reveal : 0.15 + 0.7 * ss(T.flash - 0.05, T.flash + 0.7, t), sweep: Math.max(fl, fl2 * 0.8), sweepX: fl2 > fl ? reveal : ss(T.flash - 0.05, T.flash + 0.8, t) });
+  g.restore();
+  vignette(0.5);
+}
+function shotB(t) {   // l'aveu : on recule en suivant l'écran ; plongée dans l'écran
+  const back = sm(T.rev[0], T.C, t) * 0.5, dive = ss(T.C - 0.45, T.C + 0.02, t);
+  SEEN = laneSeen(REAR0 + 20 * back);
+  g.save(); camAt(1.25 + 0.06 * (t - T.B) + 2.6 * dive * dive, 540, 900);
+  cabin(t, { back });
+  g.restore();
+  if (dive > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(140,200,250,${dive * dive})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  vignette(0.5 * (1 - dive));
+}
+function topScene(t, o) {   // décor commun vue de dessus
+  lot(t); suvs(t);
+}
+function shotC(t) {   // « But » : vue de dessus ; cône coincé ; la voiture orange passe, vue seulement quand le coffre est dans l'allée
+  const k0 = sm(T.C, T.C + 0.8, t), z = lerp(2.2, 0.92, k0);
+  const ry = ourRear(t), cy = ry;
+  SEEN = laneSeen(cy);
+  g.save(); camAt(z, 540, lerp(1000, 1000, k0));
+  topScene(t);
+  const cone = camCone(540, cy, ss(T.C + 0.3, T.C + 0.8, t));
+  carTop(540, ry - CAR.len / 2, 0, { lights: 1, sensor: 1 });
+  // la voiture orange : arrive de la gauche, cachée derrière le SUV, apparaît dans le cône
+  const ox = lerp(-420, 1500, cl((t - (T.C + 0.6)) / ((T.D - 0.1) - (T.C + 0.6))) ** 1.05), oy = OY;
+  let seen = 0; if (cone) { const an = Math.atan2(oy - cy, ox - 540); seen = an > cone[0] && an < cone[1] ? 1 : 0; }
+  orangeCar(ox, oy, seen);
+  g.restore();
+  if (t < T.C + 0.4) { g.save(); g.fillStyle = `rgba(140,200,250,${1 - ss(T.C, T.C + 0.4, t)})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  vignette(0.45);
+}
+function shotD(t) {   // le capteur parle : gros plan sur le pare-chocs ; ses ondes se brisent sur le flanc du SUV
+  const k = sm(T.D, T.D + 0.7, t), ry = ourRear(T.D - 0.01);
+  SEEN = laneSeen(ry);
+  g.save(); camAt(lerp(0.92, 1.9, k), lerp(540, 470, k), lerp(1000, ry - 40, k));
+  topScene(t);
+  carTop(540, ry - CAR.len / 2, 0, { lights: 1, sensor: 1 });
+  const talk = (t > V.dont && t < V.panEnd) ? 0.6 + 0.4 * Math.abs(Math.sin(t * 13)) * Math.abs(Math.sin(t * 5.3)) : 0;
+  // ondes du capteur gauche : arcs qui partent vers la gauche-bas et se cassent sur le SUV
+  const sx = 540 - CAR.w * 0.3, sy = ry - 3;
+  for (let i = 0; i < 6; i++) { const u = ((t * 1.4 + i / 6) % 1), r = 30 + 380 * u;
+    g.save(); g.globalAlpha = (0.25 + 0.6 * talk) * (1 - u); g.strokeStyle = 'rgba(160,215,255,0.95)'; g.lineWidth = 6;
+    g.beginPath(); g.arc(sx, sy, r, Math.PI * 0.45, Math.PI * 1.05); g.stroke(); g.restore(); }
+  // là où les ondes touchent le flanc : éclats
+  const fx = SUV_L.x + SUV_L.w / 2; for (let i = 0; i < 5; i++) { const yy = 880 + i * 40 + 10 * Math.sin(t * 6 + i); glow(fx, yy, 40, 'rgba(160,215,255,0.6)', 0.4 + 0.5 * talk); }
+  glow(sx, sy, 90, `rgba(160,215,255,${0.4 + 0.5 * talk})`, 1);
+  g.restore();
+  vignette(0.45);
+}
+function shotE(t) {   // AAA : 10 passages, 3 non détectés (orange) ; étiquette
+  g.fillStyle = '#07090D'; g.fillRect(0, 0, 1080, 1920);
+  const k = sm(T.E, T.E + 0.6, t);
+  g.save(); camAt(lerp(1.4, 0.62, k), 540, lerp(1000, 1060, k));
+  topScene(t);
+  carTop(540, REAR0 - CAR.len / 2, 0, { lights: 1, sensor: 1 });
+  camCone(540, REAR0, 0.6, '160,215,255');
+  g.restore();
+  // la grille des 10 passages (en bas de l'écran, au-dessus des sous-titres)
+  const n = Math.floor(cl((t - T.runs[0]) / (T.runs[1] - T.runs[0] - 0.3)) * 10 + 0.999);
+  const missed = new Set([2, 5, 8]);
+  for (let i = 0; i < 10; i++) { if (i >= n) continue; const x = 150 + (i % 5) * 195, y = 1080 + Math.floor(i / 5) * 150, a = ss(0, 0.2, t - (T.runs[0] + i * (T.runs[1] - T.runs[0] - 0.3) / 10));
+    g.save(); g.globalAlpha = a; g.translate(x, y);
+    g.fillStyle = 'rgba(6,9,13,0.8)'; g.beginPath(); g.roundRect(-80, -55, 160, 110, 20); g.fill();
+    if (missed.has(i)) { g.save(); g.scale(0.32, 0.32); carTop(0, 0, Math.PI / 2, { col: '#B8480E', hi: ORANGE }); g.restore(); g.strokeStyle = ORANGE; g.lineWidth = 7; g.beginPath(); g.moveTo(-50, -38); g.lineTo(50, 38); g.moveTo(50, -38); g.lineTo(-50, 38); g.stroke(); glow(0, 0, 90, 'rgba(255,107,26,0.5)', 1); }
+    else { g.save(); g.scale(0.32, 0.32); carTop(0, 0, Math.PI / 2, { col: '#3A4552', hi: '#56606C' }); g.restore(); g.strokeStyle = 'rgba(160,215,255,0.95)'; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 50, 0, TAU); g.stroke(); }
+    g.restore(); }
+  if (t > T.E) smallCaps('AAA TESTING', 540, 372, 36, 'rgba(220,230,242,0.9)', ss(T.E + 0.2, T.E + 0.5, t));
+  vignette(0.45);
+}
+function qRing(t, x, y, r, a) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.strokeStyle = '#FFFFFF'; g.lineWidth = 7; g.setLineDash([20, 16]); g.lineDashOffset = -t * 60; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.restore(); }
+function shotF(t) {   // la question : coincée ; l'anneau hésite entre l'arrière et l'avant
+  const k = t - T.F;
+  g.save(); camAt(0.95 + 0.02 * k, 540, 940);
+  topScene(t);
+  carTop(540, REAR0 - CAR.len / 2, 0, { sensor: 1 });
+  const s = Math.floor(k / 0.45) % 2, f = sm(0, 0.25, k % 0.45);
+  const p = s ? [540, REAR0] : [540, REAR0 - CAR.len], q = s ? [540, REAR0 - CAR.len] : [540, REAR0];
+  qRing(t, lerp(p[0], q[0], f), lerp(p[1], q[1], f), 120, ss(T.F + 0.05, T.F + 0.25, t));
+  g.restore();
+  vignette(0.5);
+}
+function shotG(t) {   // le geste : à l'arrivée, place vide, marche arrière en voyant tout ; à la sortie, le nez voit l'allée
+  const k = t - T.G;
+  g.save(); camAt(0.92, 540, 1000);
+  topScene(t);
+  // marche arrière : la voiture arrive par l'allée (de droite), dépasse la place, recule dedans
+  const bi = sm(T.backIn[0], T.backIn[1], t), ou = sm(T.out[0], T.out[1], t);
+  let x, y, ang, lights = 0;
+  if (t < T.out[0]) {
+    if (bi < 0.35) { const u = bi / 0.35; x = lerp(1250, 700, u); y = 1290; ang = -Math.PI / 2; }
+    else { const u = (bi - 0.35) / 0.65; x = lerp(700, 540, sm(0, 0.6, u)); y = lerp(1290, 560 + 40 + CAR.len / 2, sm(0.1, 1, u)); ang = lerp(-Math.PI / 2, -Math.PI, sm(0, 0.7, u)); lights = 1; }
+    // vue grande ouverte vers la place vide (cône clair)
+    if (bi > 0.35) { g.save(); g.translate(x, y); g.rotate(ang + Math.PI); camCone(0, CAR.len / 2, 0.5, '160,215,255'); g.restore(); }
+  } else { x = 540; y = 560 + 40 + CAR.len / 2; ang = Math.PI; }
+  // en marche arrière la voiture a le nez vers le bas en fin de manœuvre
+  carTop(x, y, ang, { lights, sensor: 1, head: t >= T.out[0] ? 1 : 0.4 });
+  g.restore();
+  SEEN = 1;
+  vignette(0.45);
+}
+function shotH(t) {   // fin : sortie nez en avant ; le capot voit l'allée tôt, la voiture orange passe, on sort ; carton
+  const k = t - T.H, ou = sm(T.out[0], T.out[1], t);
+  g.save(); camAt(0.95 + 0.015 * k, 540, 980);
+  topScene(t);
+  const y0 = 560 + 40 + CAR.len / 2; let x = 540, y = lerp(y0, y0 + 150, sm(0, 0.3, ou)), ang = Math.PI;
+  if (ou > 0.62) { const u = (ou - 0.62) / 0.38; x = lerp(540, 330, sm(0, 1, u)); y = lerp(y0 + 150, OY, sm(0, 1, u)); ang = lerp(Math.PI, Math.PI * 1.5, sm(0, 1, u)); }
+  // regard vers l'avant, large dès que le capot dépasse des SUV
+  const nose = y + CAR.len / 2; g.save(); g.globalAlpha = 0.55 * ss(0.1, 0.3, ou) * (1 - ss(0.62, 0.8, ou)); g.fillStyle = rad(x, nose - 40, 0, 760, [[0, 'rgba(160,215,255,0.34)'], [1, 'rgba(160,215,255,0)']]); g.beginPath(); g.moveTo(x, nose - 40); g.arc(x, nose - 40, 760, Math.PI * 0.06, Math.PI * 0.94); g.closePath(); g.fill(); g.restore();
+  const oxk = cl((t - T.out[0] - 0.25) / 1.3); if (oxk > 0 && oxk < 1) orangeCar(lerp(-300, 1400, oxk), OY + 60, 1, Math.PI / 2, 0);
+  carTop(x, y, ang, { sensor: 1, head: 1 });
+  g.restore();
+  vignette(0.5);
+}
+function carton(t) {
+  const a = ss(T.carton, T.carton + 0.3, t); if (a < 0.01 || MUET) return; const sc = 0.94 + 0.06 * sm(T.carton, T.carton + 0.4, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(3,5,8,${0.55 * a})`; g.fillRect(0, 600, 1080, 300);
+  g.globalAlpha = a; g.translate(540, 750); g.scale(sc, sc);
+  g.strokeStyle = 'rgba(220,230,242,0.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-360, -110); g.lineTo(360, -110); g.moveTo(-360, 110); g.lineTo(360, 110); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF'; g.font = '900 120px Inter, Arial, sans-serif'; g.fillText('BACK IN', 0, 6);
+  g.restore(); }
+// ------------------------------------------------------------------ sous-titres = mots dits (narratrice blanche, capteur crème en italique)
+function subCap(str, t, a, b, who, nxt) {
+  const e = Math.min(b + 0.12, nxt - 0.01); const al = ss(a - 0.02, a + 0.03, t) * (1 - ss(e - 0.05, e, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 78, y = 1450, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `${who === 'pan' ? 'italic 700' : '800'} ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : (who === 'pan' ? '#F2DDB4' : '#FFFFFF'); g.fillText(w, x, 0); });
+  g.restore();
+}
+// ------------------------------------------------------------------ événements pour le son (son.py)
+const EV = [['flash', T.flash], ['pass2', V.car], ['B', T.B], ['rev', T.rev[0]], ['C', T.C], ['pass3', T.C + 0.6 + 0.45 * ((T.D - 0.1) - (T.C + 0.6))], ['enter', T.enter[0]],
+  ['D', T.D], ['E', T.E], ['runs0', T.runs[0]], ['runs1', T.runs[1]], ['F', T.F], ['G', T.G], ['backIn0', T.backIn[0]], ['out0', T.out[0]], ['pass4', T.out[0] + 0.25 + 0.6], ['H', T.H], ['carton', T.carton]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) });
+// ------------------------------------------------------------------ rendu
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.D) shotC(t); else if (t < T.E) shotD(t); else if (t < T.F) shotE(t); else if (t < T.G) shotF(t); else if (t < T.H) shotG(t); else shotH(t);
+  stripGauge(t, ss(T.B, T.B + 0.2, t) * (1 - ss(T.E - 0.1, T.E + 0.1, t)));
+  grain(Math.floor(t * 12), 0.035);
+  carton(t);
+  if (!MUET) SEGS.forEach(([a, b, s, who], i) => subCap(s, t, a, b, who, i + 1 < SEGS.length ? SEGS[i + 1][0] : 99));
+}
+window.draw = draw; draw(0);
+</script></body></html>
