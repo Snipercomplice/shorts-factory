@@ -1,0 +1,83 @@
+{
+ "id": "en_ep89_snowflake",
+ "lang": "en",
+ "voice_style": "conteur",
+ "format": "forme exacte de la buée (en_ep87_defog) ; sans pièce qui parle ; degrés dits en Celsius, écrits « °C / °F » (h 20/11 16:02Z)",
+ "pitch": "/mnt/project-files/pitchs/2026-11-20_flocon_abs_forme_buee.md",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "A snowflake lit up on my dash. It was four degrees Celsius.",
+   "question": "Why a warning at four, above freezing?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "snowflake"
+   }
+  },
+  {
+   "key": "belief",
+   "text": "Water freezes at zero, so I kept my speed. Anyone would, right?",
+   "question": "What's wrong with that?",
+   "ton": {
+    "fin": "montante",
+    "appui": "zero"
+   }
+  },
+  {
+   "key": "but",
+   "text": "But my car reads the air. The bridge ahead was already colder.",
+   "question": "Colder than the air? How?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "the air"
+   }
+  },
+  {
+   "key": "ask",
+   "text": "So why warn at four?",
+   "question": "(dite à voix haute)",
+   "ton": {
+    "fin": "montante",
+    "appui": "four"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "Because a bridge has cold air above and below. It freezes first.",
+   "question": "Is that what the light is for?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "above and below"
+   }
+  },
+  {
+   "key": "manual",
+   "text": "Mazda's manual says it warns of possible icy roads.",
+   "question": "So what do I do when it lights?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "icy roads"
+   }
+  },
+  {
+   "key": "geste",
+   "text": "Snowflake on: slow down before the bridge, not on it.",
+   "question": "Does she make it across?",
+   "ton": {
+    "fin": "descendante",
+    "appui": "before"
+   }
+  },
+  {
+   "key": "fin",
+   "text": "The road looked wet. The snowflake knew better.",
+   "question": "(résolue)",
+   "ton": {
+    "fin": "descendante",
+    "appui": "knew better"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA short animated car film for adults.\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, telling one close friend something she got wrong last winter. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nNight, inside her car on a cold wet road, only the dash lights glowing, a bridge coming up.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, curious and close: \"A snowflake lit up on my dash.\" then a tiny beat, \"It was four degrees Celsius.\" a little lower, shrugging it off. \"Water freezes at zero, so I kept my speed\" is an honest little confession; \"Anyone would, right?\" with a small self-aware smile, rising. \"But my car reads the air\" turns plain and serious, no drama; \"The bridge ahead was already colder.\" lower, a hint of dread. \"So why warn at four?\" a real question, rising, quick. \"Because a bridge has cold air above and below.\" explains simply, like to a friend; \"It freezes first.\" short and sure, falling. \"Mazda's manual says\" plain and factual. The method line is calm and sure, with a tiny beat after \"Snowflake on\" and a clear stress on \"before\"; \"not on it.\" falling. The last line is relaxed; \"The snowflake knew better.\" with a dry, self-aware smile, falling.\nPace: lively, natural speaking speed, short breaths between sentences, no long silences.\nRead only the transcript, word for word, nothing added, never read these notes aloud.\n#### TRANSCRIPT\n",
+ "sources": "Mazda CX-5, Outside Temperature Warning Beep (https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8gj1ee18b/contents/08070219.html, lu le 20/11/2026) : « Warns the driver of the possibility of icy roads when the outside temperature is low. If the outside temperature is lower than about 4 °C (39 °F), a beep sound is heard once and the outside temperature display flashes for about ten seconds. » ; Volkswagen UK, Outside temperature colder than +4°C (+39°F) (https://www.volkswagen.co.uk/en/owners-and-services/my-car/warning-light/electric-outside-temperature-colder-than--4c--39f.html) : « a snowflake symbol appears in the upper area of the digital instrument cluster » ; NWS, Winter Driving (https://www.weather.gov/wrn/winter-driving-sm, Bridges Freeze First) : « Having open air underneath the bridge means the cold air surrounds the bridge both above and below. If there's even the chance that a bridge might be frozen, SLOW DOWN! And do it before you cross the bridge — changing speed on ice is dangerous. » ; NWS (https://www.weather.gov/safety/winter-ice-frost) : « Bridges and overpasses are particularly dangerous because they freeze before other surfaces. »"
+}

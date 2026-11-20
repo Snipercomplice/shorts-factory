@@ -1,4 +1,5 @@
 # Historique
+- 20/11 : Reel « flocon à 4 °C » (en_ep89_snowflake) produit dans la forme exacte de la buée (pitch choisi par h, degrés dits en Celsius, écrits « °C » puis « °F ») : script, voix, film Canvas, son, couverture, contrôle ; attend le feu vert et le pronostic de h pour le 21/11 14:00 Bruxelles. Pitch ABS en réserve.
 - 20/11 · Pitchs forme buée : flocon à 39 °F et pédale ABS (pitchs/2026-11-20_flocon_abs_forme_buee.md, gates scripts/moteur/pitchs/), attendent h.
 - 20/11 · Recherche assemblage mise à jour : couverture innocentée (buée avec couverture : 1 086 comptes, 2 679 vues, balayage 13,6 % à H+1), repères H+1 et H+3 ajoutés, thèse de h sur le sujet notée. Aucune règle changée.
 - 20/11 · Contrôle d'assemblage en vigueur (h 13:31Z, 8 prochains Reels) : questions 1 et 6 du point 10 de film-canvas refaites (main dans le geste à 0,3 s ; une scène, pas des couches), verdict de série dans recette.md à la place du test d'ouverture du 17/11, en_vigueur.json, lecons_actives A9-A10.
