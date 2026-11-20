@@ -454,11 +454,18 @@ function draw(t) {
   if (BARRE) barreTemps(t);
 }
 function barreTemps(t) {
-  const x0 = 150, x1 = 930, y = 1508, h = 8, k = barreK(t / T.end);   // sous le sous-titre : là où l'œil se pose
+  // h 21/11 00:50 : « il faut la barre avec les % la couleur » → barre de chargement épaisse, jaune (couleur du temps, distincte de
+  // l'orange du vrai kilométrage), pourcentage affiché ; le nombre s'efface pendant l'étiquette « 30–50 % » (deux pourcentages à l'écran)
+  const x0 = 150, x1 = 760, y = 1514, h = 24, w = x1 - x0, k = barreK(t / T.end), JAUNE = '#FFC83D';
+  const na = 1 - ss(V.studies - 0.3, V.studies - 0.08, t) * (1 - ss(T.D - 0.3, T.D - 0.05, t));
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
-  rr(x0 - 2, y - 2, x1 - x0 + 4, h + 4, 6, 'rgba(0,0,0,0.35)');
-  rr(x0, y, x1 - x0, h, 4, 'rgba(244,241,234,0.22)');
-  rr(x0, y, Math.max(h, (x1 - x0) * k), h, 4, 'rgba(244,241,234,0.92)');
+  rr(x0 - 3, y - 3, w + 6, h + 6, 14, 'rgba(0,0,0,0.45)');
+  rr(x0, y, w, h, 11, 'rgba(244,241,234,0.18)');
+  rr(x0, y, Math.max(h, w * k), h, 11, JAUNE);
+  const pct = Math.floor(k * 100 + 1e-6) + '%';   // plancher : « 100 % » seulement à la dernière image (affiché trop tôt, il dit « c'est fini »)
+  g.globalAlpha = na; g.font = '800 56px Inter, Arial, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineWidth = 8; g.strokeText(pct, 934, y + h / 2 + 2);
+  g.fillStyle = JAUNE; g.fillText(pct, 934, y + h / 2 + 2);
   g.restore();
 }
 window.draw = draw; draw(0);

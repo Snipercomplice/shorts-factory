@@ -2,8 +2,8 @@
 
 Export contrôlé : `/mnt/project-files/videos/compteur_ment/CompteurMent_Instagram.mp4` (1080×1920, 30 i/s, 30,5 s ; **v2 du 20/11 20:55 Bruxelles**). Sujet choisi
 par h le 20/11 19:13Z (carte du fil « Trouver un sujet qui se partage ») ; pitch `editorial/selection/2026-11-20_compteur_qui_ment.md`.
-**État au 21/11 00:50 Bruxelles : v2 et variante « barre de temps » envoyées à h avec une carte (version + heure) ; rien n'est
-programmé ; pronostic et feu vert écrits de h requis.**
+**État au 21/11 01:05 Bruxelles : version avec barre de temps PROGRAMMÉE pour samedi 21/11 à 14:05 Bruxelles sur le choix de h
+(carte « Avec barre, samedi 14:05 », 00:50) ; pronostic de h non écrit.**
 **v2 (remarque de h, 20:50 Bruxelles : « le compteur n'est pas assez lisible quand le kilométrage augmente »)** : en v1 le 148214
 apparaissait d'un coup dans un éclair avec une secousse, puis redescendait aussitôt (≈ 0,4 s de lecture). En v2 les chiffres
 **montent** de 60 214 à 148 214 en 0,44 s (décélération), **restent 1,0 s** en orange sans bouger, puis redescendent en 0,58 s ;
@@ -14,16 +14,25 @@ Chaîne : `episodes/en_ep92_odometer/script.json` → voix (1 requête Gemini TT
 Couverture : `episodes/en_ep92_odometer/images/couverture.jpg` (« THIS ODOMETER / LIES », image muette à 7,25 s : 148214 en orange).
 À ne pas confondre avec `essais/compteur/` (Reel muet du 13/11 sur le même sujet, avec le raton, rejeté par h le 13/11).
 
-## Variante « barre de temps » (essai, idée de h du 21/11 00:39 Bruxelles)
-- `film.html --set BARRE=1` : barre fine (8 px, crème, sous le sous-titre, y = 1508, là où l'œil se pose ; un premier essai en haut de l'image
-  barrait l'afficheur du plan de la preuve) dont le remplissage suit 1 − (1 − t/durée)² : 19 % à 3 s, 45 % à
-  7,9 s, 75 % à 15,2 s, 94 % à 22,8 s. Image, voix, son et durée identiques à la v2 ; la v2 sans barre reste le rendu par défaut.
-- Export : `/mnt/project-files/videos/compteur_ment/CompteurMentBarre_Instagram.mp4`. La couverture reste celle de la v2 (sans barre).
+## Version programmée : v2 + barre de temps (idée de h, 21/11 00:39 et 00:50 Bruxelles)
+- h : « une barre du temps du reel qui bouge rapidement au début, puis vers les 3/4 ralentit », puis sur le premier essai (barre
+  fine crème) : « elle est pas encore bien il faut la barre avec les % la couleur ».
+- `film.html --set BARRE=1` : barre de chargement épaisse (24 px) jaune `#FFC83D` sous le sous-titre (y = 1514), pourcentage en
+  56 px à droite. Remplissage 1 − (1 − t/durée)² : 30 % à 5 s, 45 % à 7,9 s, 75 % à la moitié du film, 94 % aux trois quarts.
+  Image, voix, son et durée identiques à la v2 ; sans l'option, le rendu reste la v2.
+- Choix de réalisation : jaune et pas orange (l'orange reste la couleur du vrai kilométrage) ; le nombre s'efface pendant
+  l'étiquette « 30–50 % » (13,3-16,7 s) pour ne pas afficher deux pourcentages ; « 100 % » seulement à la dernière image (arrondi
+  au plancher : affiché deux secondes trop tôt, il disait « c'est fini » avant « Go look. ») ; un essai en haut de l'image
+  barrait l'afficheur du plan de la preuve.
+- Export : `/mnt/project-files/videos/compteur_ment/CompteurMentBarre_Instagram.mp4` (30,5 s). Couverture : celle de la v2, sans barre.
+- Contrôle sur l'export : planche relue (barre et nombre lisibles sur les dix plans), `ecoute_mix.py` 0 bloquant, 0 point à revoir.
 - **Ce que l'essai peut dire** : une seule sortie, sans jumeau sans barre ; le temps moyen des Reels du 20/11 va de 15,8 à 19,8 s
   selon le sujet, donc un écart inférieur à ≈ 2 s ne se distingue pas du bruit. Mesures : temps moyen regardé, balayage.
 - **Réserve dite à h** : Harrison et al. (UIST 2007, 22 participants, barres de chargement de logiciel) : les barres qui ralentissent
   ou s'arrêtent vers la fin sont perçues comme plus lentes que la linéaire, celles qui accélèrent vers la fin comme plus rapides.
-  La forme de h mise sur l'effet inverse au début (« déjà à moitié ») ; non mesuré sur une vidéo.
+  La forme de h mise sur l'effet du début (« déjà à moitié ») ; non mesuré sur une vidéo.
+- Troisième élément de texte à l'écran pendant l'étiquette des 450 000 (sous-titre, étiquette, pourcentage) : **écart** à
+  « 2 éléments de texte au plus », assumé pour l'essai.
 
 ## Voix
 - 80 mots, voix 30,0 s, film 30,5 s (recette : 27-29 s ; écart dit dans le pitch). Kore a lu le script mot pour mot
