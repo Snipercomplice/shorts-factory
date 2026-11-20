@@ -1,4 +1,5 @@
 # Historique
+- 20/11 · Reel « buée malgré le chauffage » (en_ep87_defog, essais/defog/, forme jauge) validé par h et programmé 13:05Z ; Reel « caméra de recul entre deux SUV » (en_ep88_backupcam, essais/recul/) produit, h pas convaincu, rien de programmé ; son_canvas.poser tolère un départ négatif ; comparaison buée 14/11 contre 20/11 (videos/buee/comparaison/).
 - 20/11 · Règle de sujet (h 11:13-11:14Z) : « un truc que fait ta voiture et que tu ignores » remplace « un geste de tes mains » ; pitch ouvert par l'intérêt à 1 s (recette § 1 et § 5, en_vigueur, lecons_actives A9, critère GE du moteur à sujets).
 - 20/11 · Reel jauge d'huile publié (IG 10:09Z, FB 10:07Z avec couverture) ; durée au tableau, nom court, puce A_FAIRE_H retirée.
 - 20/11 · Reel « jauge d'huile lue trop tôt » (en_ep86_dipstick, essais/jauge/) : film Canvas 27,8 s en fonctions, carter qui parle (2e voix Charon), couverture ; voix_gemini.py accepte VOIX_NOM (le mode deux voix en une requête est refusé depuis le 20/11).
