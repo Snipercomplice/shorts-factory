@@ -8,6 +8,13 @@ Chaîne : `episodes/en_ep93_keygone/script.json` → voix (1 requête Gemini TTS
 `voix/montage.py` (13 phrases, tempo 1,0) → `reperes.js` → `film.html` (rendu_html.mjs, timeline.json) → `son.py` → `tools/export.sh`.
 Couverture : `episodes/en_ep93_keygone/images/couverture.jpg` (« SHE LEFT WITH / MY CAR KEY », image à 3,35 s sans sous-titre).
 
+## Prise 2 de la voix (21/11 11:40 Bruxelles), sur la remarque de h « la réaction est un peu robotique »
+- Cause : la direction de la prise 1 demandait un ton pince-sans-rire et plat au moment où elle découvre que la clé est partie, et le texte n'y mettait aucune réaction.
+- Changé : direction de jeu phrase par phrase (incrédule, insouciante, grimace sur « switched it off », panique) ; quatre mots ajoutés quand la voiture refuse : « No. No, no, no. » (76 mots) ; à l'image elle martèle trois fois le bouton, trois petits clics.
+- Export : 29,0 s (prise 1 : 28,5 s), tempo 1,05, pic à 20,0 s. Son : −14,2 LUFS, crête −3,9 dBTP, 0 bloquant, 0 point à revoir.
+- Mesure : l'étendue de hauteur de la voix passe de 13,2 à 15,5 demi-tons (5e-95e centile). **Cela ne dit pas si elle sonne juste : à l'oreille de h.**
+- Les secondes des tableaux ci-dessous datent de la prise 1 ; à partir de 4 s tout glisse de 0 à +0,6 s. Prise 1 gardée : `videos/cle_partie/ClePartie_v1_Instagram.mp4`.
+
 ## Ce que le film applique (rapport du 21/11, § 5)
 | Manque relevé | Dans l'export |
 |---|---|

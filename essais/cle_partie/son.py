@@ -63,6 +63,7 @@ def main():
     poser(fx, tap, press2 - 0.004, 0.0, 0.25, -7, fi=0.001, fo=0.1)
     poser(fx, verrou, fail - 0.004, 0.0, 0.2, -6, fi=0.001, fo=0.08)
     for i in range(3): poser(fx, bip, fail + 0.02 + i * 0.15, 0.0, 0.11, -6, fi=0.0005, fo=0.03, vitesse=0.82)
+    for k in EV.get("jab", []): poser(fx, tap, k - 0.004, 0.0, 0.12, -15, fi=0.001, fo=0.05)   # « no, no, no » : elle martèle, rien
     # ---- net 3 : le ciel
     poser(fx, net(f"{S}/pack_v2/norm/trans_fast_swoosh.wav", 200, 8000), P - 0.22, 0.0, 0.9, -8, fi=0.04, fo=0.4)
     poser(fx, grave, P - 0.004, 0.0, 0.6, -12, fi=0.001, fo=0.35); poser(fx, net(f"{S}/en_ep61_blowout/whoosh_impact.wav", 700, 9000), P - 0.004, 0.0, 1.2, -5, fi=0.001, fo=0.6)
