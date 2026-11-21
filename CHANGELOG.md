@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : bilan H+24 du Reel « boîte noire » (5 011 vues, 64 % regardé, 1,6 ‰ de partages : sous 10 k, pronostics de Claude et de h démentis) ; relevés H+1, H+3 et H+10 du « compteur qui ment » (11 802 vues) ; fiches, index et mécanismes à jour
 - 21/11 : premier pitch de la recette en chaîne, « le levier bloqué sur P » (phrase, image d'ouverture `essais/levier_bloque/`, première phrase) ; attend h.
 - 21/11 : la recette en une seule chaîne (six étapes, un test chacune, lieu et tournure libres) devient `editorial/recette.md`, en test sur le « ok , go test comme ca » de h (20:06 Bruxelles) ; la recette du 17/11 part dans `editorial/archive/recette_2026-11-17.md` ; `en_vigueur.json` et leçons actives à jour.
 - 21/11 : proposition `editorial/recette_unifiee.md` (la recette en une seule chaîne de six étapes, demandée par h) ; `recette.md` reste en vigueur jusqu'à son ok.

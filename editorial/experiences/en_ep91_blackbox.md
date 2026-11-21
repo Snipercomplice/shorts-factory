@@ -35,8 +35,18 @@ Feu vert de h : 20/11 20:11 (carte « Ce soir 21:30 ») · IG en ligne 20/11 21:
 |---|---|---|---|---|---|---|---|---|---|
 | H+1,2 | 2 388 | 1 454 | 66 % / 19,7 s | 23,4 % (balayage) | 31 | 3 | 0 | | stats_reels.csv 20/11 21:33Z |
 | H+3,1 | 3 646 | 2 360 | 65 % / 19,2 s | 26,3 % (balayage) | 57 | 4 | 0 | 204 (compte) | stats_reels.csv 20/11 23:25Z ; même âge : buée 13 641, flocon 6 330 ; sous le seuil indicatif de 4 500 ; Claude ramène P(> 10 k) de 40 % à ≈ 15 % |
-| H+24 | | | | | | | | | |
+| H+24,2 | 5 011 | 3 376 | 64 % / 19,1 s | 27,7 % (balayage) | 90 | 10 | 8 (1,6 ‰) | 234 (compte) | stats_reels.csv 21/11 20:29Z ; même âge : buée 43 083, flocon ≈ 15 300, jauge 2 635 |
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend
-- …
+- **Verdict H+24 (fait)** : 5 011 vues, tranche 3-10 k. Pronostic de Claude (40 % > 10 k) et lecture de h (« potentiel
+  énorme », lu > 10 k) tous deux démentis. Hypothèse de partage (≥ 2 ‰) non atteinte : 1,6 ‰, sur 8 envois seulement
+  (trop peu pour séparer 1,6 de 2).
+- **Observation** : c'est le Reel le mieux regardé de la série (19,1 s, 64 %) et l'un des moins balayés (27,7 %, contre
+  32 % le flocon et 34 % la buée), avec 2,7 % de J'aime par compte touché (buée 1,5 %). Il a pourtant été montré à
+  3 376 comptes seulement. Chez nous, ni le temps regardé ni le balayage ne prédisent la distribution (2e fois après
+  buée contre jauge).
+- **Hypothèses, non départagées (n = 1)** : 4e Reel du jour, sorti à 21:20 (seul Reel du soir, au-dessus de la limite
+  de 3) ; sujet de droit américain sans geste à refaire ; ouverture sur un choc, sans objet reconnaissable.
+- **Pour la suite** : un Reel « chef » conçu sur la rétention ne suffit pas ; le compteur qui ment (sujet choisi par h
+  sur une carte, situation voulue + fait fou) passe 10 k en 8 h 30 le lendemain.
