@@ -10,19 +10,21 @@ Une recette est un ordre : chaque étape fabrique ce dont la suivante a besoin, 
 l'étape n'a pas réussi son test.
 
 ## La phrase qui tient tout
-**Un conducteur, assis à sa place, vit un problème qu'il croit savoir régler ; l'objet lui montre sous ses yeux qu'il se
+**Quelqu'un est en plein dans un problème de voiture qu'il croit savoir régler ; l'objet lui montre sous ses yeux qu'il se
 trompe ; un geste règle tout ; on coupe.**
 Tout le reste est une conséquence de cette phrase. Un Reel qu'on ne peut pas raconter avec elle n'est pas dans la recette.
+
+**Chaque étape dit ce que le film doit faire au spectateur, jamais comment (h 21/11 20:05 : « le conducteur n'est pas obligé d'être à sa place, faut être flexible »).** Le lieu, le point de vue, la tournure, le nombre de plans se choisissent pour CE Reel. La pince se passe sous le capot, le garage dehors devant la porte, la buée au volant, la clé partie sur un parking d'aéroport : quatre lieux, la même chaîne.
 
 ## Les six étapes, dans l'ordre
 | # | On fabrique | Le test, un seul | Raté = | Ce que l'étape donne à la suivante |
 |---|---|---|---|---|
 | 1 | **Le sujet** : un truc que fait la voiture et que le conducteur ignore, avec un enjeu (corps, panne sur place, argent) et une source primaire | « Est-ce que je montrerais mon téléphone à quelqu'un pour ça ? » La réponse doit étonner même si l'objet est connu | sujet tué, on n'écrit rien | la phrase « regarde, ta voiture fait ça » |
-| 2 | **Le moment** : où est le conducteur, et que fait sa main, à la seconde où le problème arrive | Une image suffit : sa place, l'objet sous sa main, le problème déjà en cours, sans que l'image donne la réponse | on change de moment, pas de sujet | l'image d'ouverture et la question que le spectateur se pose |
+| 2 | **Le moment** : la seconde où le problème arrive, vue de là où on le vit le mieux (au volant, sous le capot, dehors, à la pompe, sur le siège passager) | Une image suffit pour être dedans : un vrai lieu, l'objet en cause, le problème déjà en cours, sans que l'image donne la réponse | on change de moment ou de point de vue, pas de sujet | l'image d'ouverture et la question que le spectateur se pose |
 | 3 | **La croyance** : ce que la narratrice a fait pendant des années, dit en « je » | Le spectateur se dit « moi aussi » ; personne ne lui prête une faute | le sujet était connu : retour à 1 | la fausse solution, à jouer à l'image |
 | 4 | **La preuve** : on entre dans l'objet, il change d'état deux fois (la fausse solution échoue, le vrai mécanisme apparaît) | Son coupé, chaque tranche de 5 s se décrit par un verbe : monte, gèle, serre, lâche | on redessine la preuve, on n'ajoute pas de texte | le geste devient évident |
 | 5 | **Le geste et son résultat** : un seul geste, le résultat se voit tout de suite, puis coupe en moins de 1,5 s | La question de l'étape 2 se ferme ici et pas avant | on raccourcit ce qui précède | la dernière image |
-| 6 | **La peau** : la voix (une amie, 65-80 mots, 27-30 s), le décor (le lieu de l'étape 2, dessiné au niveau de la buée), le son (une ambiance, 2-3 sons nets), l'orange sur le seul objet clé, 2 textes à l'écran au plus | Planche côte à côte avec la buée : même densité, même lisibilité | on redessine avant de montrer | le film |
+| 6 | **La peau** : la voix (une amie ; repère 65-80 mots, 27-30 s, à ajuster au Reel), le décor (le lieu de l'étape 2, dessiné au niveau de la buée), le son (une ambiance, 2-3 sons nets), l'orange sur le seul objet clé, 2 textes à l'écran au plus | Planche côte à côte avec la buée : même densité, même lisibilité | on redessine avant de montrer | le film |
 
 Ce qui ne se dit jamais, à aucune étape : envoyer, partager, commenter. L'envie d'envoyer vient de l'étape 1.
 
@@ -30,7 +32,7 @@ Ce qui ne se dit jamais, à aucune étape : envoyer, partager, commenter. L'envi
 | Ingrédient d'avant | Étape qui le contient |
 |---|---|
 | « c'est fou », « tiens, je dois voir ça », R1 (un adulte se tromperait), source primaire | 1 |
-| règle des 2 secondes, main dans le geste à 0,3 s, un seul lieu, vue du conducteur (assemblage 1-2) | 2 |
+| règle des 2 secondes, une main ou un geste en cours à 0,3 s quand ça sert, un lieu réel plutôt qu'un schéma sur fond vide (assemblage 1-2) | 2 |
 | R3 croyance en « je », réplique citable, narratrice amie | 3 |
 | T1-T3 objet qui change d'état, jauge, coupe ; « chaque phrase change la situation » ; relance | 4 (la relance est le second changement d'état, pas une phrase ajoutée) |
 | R4 geste dit simplement, T4 résultat puis fin courte, « fin qui paie puis coupe », creux puis pic | 5 |
