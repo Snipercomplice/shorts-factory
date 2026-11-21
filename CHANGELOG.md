@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : décorticage du Reel @nategaffney « série signature » (`recherche/reel_DfgEoDshRhQ/analyse.md`) : chez nous 1 abonné pour ~3 100 vues ; repère récurrent à tester.
 - 22/11 : pitch « le siège passager qui décide de l'airbag » (essai seconde révélation : `editorial/selection/2026-11-22_siege_passager.md`, ouverture `essais/siege_passager/`) ; attend h.
 - 21/11 : recette en chaîne, l'étape 1 note le sujet (fort / moyen) au lieu de tuer tout sujet moyen (h : plus le sujet est moyen, plus le récit compte).
 - 21/11 : essai « seconde révélation » sur un Reel (h « ok on peut test ») et sujet élargi au-delà du conseil mécanique (h 23:00) ; `editorial/recette.md` et `en_vigueur.json`.
@@ -422,6 +423,8 @@
 Une ligne par avancée validée, la plus récente en haut. Le détail jour par jour est dans le journal du projet.
 
 - 3/11 · Présélection de procédés (rapport GPT « Viralité et narration ») : fiches-brief et recommandation filet arraché, `recherche/procedes_preselection_2026-11-03.md` ; épreuve visuelle brute hors moteur.
+
+- 22/11 : fiche Reel @nategaffney (série signature, conversion abonnés) dans recherche/reel_DfgEoDshRhQ/.
 
 ## 2026-10-30
 - Chaîne fixe, étapes 1 à 4 : bibliothèque de scènes 2D documentée par verbe (`studio/flat2d/SCENES.md`, `schema.json`), `decoupage.json` écrit par l'IA → `tools/make_episode.py` (l'ép. 10 se régénère à l'identique), `tools/lint_episode.py` (mots, silences, trous > 4 s, indicateur, une chose orange, musique Mixkit, texte ; 10 découpages cassés refusés), `tools/planche.sh` (8 images + texte en une image, 25 s), `tools/qa_video.py` (format, durée, LUFS, noir, figé, zone sûre par pixels), `tools/test_chaine_fixe.py` ; sous-titres 600 px / 16 caractères par défaut et étiquettes des scènes (graphe, pédale, carton) sorties des bandes couvertes par les boutons (défauts trouvés par qa_video sur l'ép. 10) ; `mesures/chaine.csv`.
