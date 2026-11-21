@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : Reel « la clé partie avec elle » (en_ep93_keygone) programmé samedi 21/11 à 18:30 Bruxelles sur le « go 18:30 » de h (11:59).
 - 21/11 : validation par lot (carte de h 11:56 Bruxelles) : h accepte ou tue les sujets d'un lot, Claude produit et programme seul les acceptés, 2 par jour ; lot 01 (dix pitchs) dans `editorial/selection/2026-11-21_lot_01.md` ; leçon active n° 1 et `en_vigueur.json` mis à jour.
 - 21/11 : Reel « le compteur qui ment » (en_ep92_odometer) en ligne sur Instagram à 11:33 Bruxelles, sortie avancée sur demande de h ; durée ajoutée à mesures/durees_reels.csv
 - 21/11 : « la clé partie avec elle », prise 2 de la voix sur la remarque de h (« réaction un peu robotique ») : jeu dirigé phrase par phrase, « No. No, no, no. » ajouté quand la voiture refuse, bouton martelé à l'image ; export 29,0 s, toujours non programmé.
