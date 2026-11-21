@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Pitch « le siège passager qui décide de l'airbag » (essai seconde révélation, h 21/11) : image d'ouverture seule, à faire juger par h avant production.
+     Lieu : de nuit, en ville, vu de la place du conducteur ; quelqu'un vient de s'asseoir à l'avant, et au plafond le voyant PASSENGER AIRBAG OFF s'allume.
+     Rendu : node tools/rendu_html.mjs essais/siege_passager/ouverture.html --frames 1.2 --out essais/siege_passager/img -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+window.DUR = 2;
+const poly = (pts, fill) => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill(); };
+const ell = (x, y, a, b, rot, fill) => { g.beginPath(); g.ellipse(x, y, a, b, rot, 0, TAU); g.fillStyle = fill; g.fill(); };
+function street(t) {
+  // pare-brise : rue de nuit mouillée, lampadaires, feux arrière flous, reflets sur la chaussée
+  g.fillStyle = lin(0, 0, 0, 900, [[0, '#0B1320'], [0.55, '#16233A'], [1, '#1A2433']]); g.fillRect(0, 0, 1080, 900);
+  // immeubles
+  for (let i = 0; i < 9; i++) { const x = i * 130 - 40, h = 200 + rnd(i) * 220; g.fillStyle = i % 2 ? '#101A28' : '#0D1622'; g.fillRect(x, 560 - h, 140, h + 60);
+    for (let k = 0; k < 12; k++) if (rnd(i * 31 + k) > 0.62) { g.fillStyle = `rgba(255,214,150,${0.25 + 0.35 * rnd(k + i)})`; g.fillRect(x + 18 + (k % 3) * 40, 580 - h + 30 + Math.floor(k / 3) * 46, 18, 24); } }
+  g.fillStyle = lin(0, 560, 0, 900, [[0, '#1C2532'], [1, '#0E141C']]); g.fillRect(0, 560, 1080, 340);
+  // lampadaires
+  [[180, 300], [860, 330]].forEach(([x, y]) => { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(x, y, 2, 160, [[0, 'rgba(255,225,170,0.9)'], [0.2, 'rgba(255,200,120,0.25)'], [1, 'rgba(255,200,120,0)']]); g.fillRect(x - 170, y - 170, 340, 340); g.restore(); });
+  // feux arrière flous d'une voiture devant, reflets
+  g.save(); g.globalCompositeOperation = 'lighter';
+  [[470, 640], [610, 640]].forEach(([x, y]) => { g.fillStyle = rad(x, y, 2, 60, [[0, 'rgba(255,60,50,0.9)'], [1, 'rgba(255,60,50,0)']]); g.fillRect(x - 60, y - 60, 120, 120);
+    g.fillStyle = lin(0, y + 20, 0, y + 220, [[0, 'rgba(255,60,50,0.28)'], [1, 'rgba(255,60,50,0)']]); g.fillRect(x - 10, y + 20, 20, 200); });
+  g.restore();
+  // gouttes sur le pare-brise
+  for (let i = 0; i < 70; i++) { const x = rnd(i) * 1080, y = 120 + rnd(i + 99) * 700, r = 3 + rnd(i + 7) * 7; ell(x, y, r, r * 1.2, 0, 'rgba(200,220,255,0.10)'); ell(x - r * 0.3, y - r * 0.4, r * 0.35, r * 0.35, 0, 'rgba(255,255,255,0.18)'); }
+}
+function cabin(on) {
+  // ciel de toit, montants, rétroviseur, console de plafond avec le voyant
+  g.fillStyle = lin(0, 0, 0, 200, [[0, '#07090D'], [1, '#141920']]); poly([[0, 0], [1080, 0], [1080, 150], [540, 190], [0, 150]], g.fillStyle);
+  poly([[0, 0], [120, 0], [40, 980], [0, 980]], '#06080B'); poly([[1080, 0], [960, 0], [1060, 980], [1080, 980]], '#06080B');
+  // console de plafond (comme une vraie : bande sombre, deux spots, voyant ON / OFF avec pictogramme)
+  g.save(); shadow(30, 'rgba(0,0,0,0.6)', 0, 10); rr(210, 60, 660, 200, 46, '#1A1F27'); g.restore(); noShadow();
+  rr(226, 74, 628, 172, 38, '#13171D');
+  [[300, 120], [780, 120]].forEach(([x, y]) => { ell(x, y, 46, 30, 0, '#0B0E12'); ell(x, y - 4, 34, 20, 0, 'rgba(255,255,255,0.06)'); });
+  rr(372, 92, 336, 136, 16, '#05070A');
+  // pictogramme siège + sac barré, en ambre
+  const AMB = on > 0 ? `rgba(255,140,60,${0.25 + 0.75 * on})` : 'rgba(255,255,255,0.07)';
+  if (on > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(540, 160, 10, 330, [[0, `rgba(255,120,30,${0.40 * on})`], [1, 'rgba(255,120,30,0)']]); g.fillRect(160, 0, 760, 420); g.restore(); }
+  g.save(); shadow(22 * on, 'rgba(255,107,26,0.95)'); g.strokeStyle = AMB; g.fillStyle = AMB; g.lineWidth = 6; g.lineCap = 'round';
+  g.beginPath(); g.arc(410, 122, 9, 0, TAU); g.fill(); g.beginPath(); g.moveTo(408, 134); g.lineTo(404, 168); g.lineTo(430, 168); g.lineTo(436, 196); g.stroke();
+  g.beginPath(); g.arc(452, 140, 16, 0, TAU); g.stroke(); g.beginPath(); g.moveTo(436, 168); g.lineTo(470, 112); g.stroke();
+  g.font = '800 28px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.fillText('PASSENGER', 486, 132); g.fillText('AIRBAG', 486, 164);
+  g.font = '900 40px Inter, Arial, sans-serif'; g.fillText('OFF', 486, 210); g.restore(); noShadow();
+  g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillText('ON', 600, 208);
+  // rétroviseur intérieur
+  g.fillStyle = '#0B0E12'; g.fillRect(528, 250, 24, 60);
+  g.save(); shadow(30, 'rgba(0,0,0,0.6)', 0, 12); rr(330, 300, 420, 120, 50, '#14181E'); g.restore(); noShadow();
+  rr(346, 314, 388, 92, 40, lin(0, 314, 0, 406, [[0, '#2A3442'], [1, '#141B25']]));
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,214,150,0.12)'; rr(380, 330, 70, 20, 10, g.fillStyle); g.restore();
+}
+function dash() {
+  // planche de bord : sombre, bouche d'aération, marquage AIRBAG côté passager, bord du volant à gauche
+  g.fillStyle = lin(0, 860, 0, 1180, [[0, '#1B2028'], [1, '#0A0D11']]);
+  g.beginPath(); g.moveTo(0, 940); g.quadraticCurveTo(540, 830, 1080, 900); g.lineTo(1080, 1200); g.lineTo(0, 1200); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 942); g.quadraticCurveTo(540, 832, 1080, 902); g.stroke();
+  rr(470, 960, 150, 70, 14, '#07090C'); for (let k = 0; k < 4; k++) rr(480, 970 + k * 15, 130, 6, 3, '#1E242C');
+  g.font = '700 26px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(244,241,234,0.30)'; g.fillText('AIRBAG', 860, 960);
+  // volant (bord droit) et combiné éteint
+  g.strokeStyle = '#05070A'; g.lineWidth = 70; g.beginPath(); g.arc(-60, 1420, 420, -1.25, 0.35); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 4; g.beginPath(); g.arc(-60, 1420, 452, -1.2, 0.3); g.stroke();
+  // console centrale : écran éteint, commandes, levier, porte-gobelet
+  g.fillStyle = lin(380, 1180, 640, 1920, [[0, '#161B22'], [1, '#07090C']]); poly([[400, 1180], [640, 1180], [700, 1920], [330, 1920]], g.fillStyle);
+  rr(430, 1210, 180, 110, 12, '#05070A'); g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 3; g.beginPath(); g.roundRect(430, 1210, 180, 110, 12); g.stroke();
+  for (let k = 0; k < 4; k++) { ell(450 + k * 46, 1360, 16, 16, 0, '#0C0F13'); ell(450 + k * 46, 1356, 10, 10, 0, 'rgba(255,255,255,0.07)'); }
+  ell(500, 1520, 54, 36, 0, '#05070A'); g.strokeStyle = lin(0, 1440, 0, 1520, [[0, '#4A525D'], [1, '#1E242B']]); g.lineWidth = 22; g.lineCap = 'round'; g.beginPath(); g.moveTo(500, 1520); g.lineTo(492, 1450); g.stroke();
+  g.save(); shadow(20, 'rgba(0,0,0,0.6)', 0, 10); rr(452, 1360 + 30, 80, 70, 30, '#2A313A'); g.restore(); noShadow();
+  ell(470, 1720, 50, 34, 0, '#040507'); ell(570, 1720, 50, 34, 0, '#040507');
+  // main gauche du conducteur sur le volant, gant sombre
+  g.save(); shadow(20, 'rgba(0,0,0,0.6)', 4, 10); ell(300, 1120, 58, 74, 0.5, '#1E242C'); g.restore(); noShadow();
+  for (let k = 0; k < 4; k++) ell(322 + k * 8, 1078 + k * 26, 26, 14, 0.5, '#262D36');
+}
+function passenger() {
+  // le siège passager, et quelqu'un de mince qui vient de s'y asseoir : capuche, épaule, ceinture bouclée
+  g.save(); shadow(40, 'rgba(0,0,0,0.7)', -10, 20);
+  g.fillStyle = lin(560, 1000, 1080, 1900, [[0, '#2B323C'], [1, '#12161C']]);
+  g.beginPath(); g.moveTo(600, 1920); g.lineTo(620, 1180); g.quadraticCurveTo(640, 1020, 800, 1000); g.lineTo(1000, 1000); g.quadraticCurveTo(1080, 1010, 1080, 1100); g.lineTo(1080, 1920); g.closePath(); g.fill();
+  rr(700, 820, 300, 200, 60, '#262C35');   // appui-tête
+  g.restore(); noShadow();
+  g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 5; [[660, 1300], [670, 1600]].forEach(([x, y]) => { g.beginPath(); g.moveTo(x, y); g.lineTo(1080, y - 30); g.stroke(); });
+  // la personne : sweat à capuche, de dos, penchée sur son téléphone ; seul le bord de la joue et le menton, éclairés par l'écran
+  g.save(); shadow(30, 'rgba(0,0,0,0.6)', -8, 16);
+  g.fillStyle = lin(640, 1000, 1000, 1700, [[0, '#4A5668'], [1, '#262E3A']]);
+  g.beginPath(); g.moveTo(640, 1920); g.quadraticCurveTo(620, 1300, 700, 1180); g.quadraticCurveTo(780, 1080, 900, 1090); g.quadraticCurveTo(1030, 1110, 1050, 1260); g.lineTo(1070, 1920); g.closePath(); g.fill();
+  g.fillStyle = lin(720, 900, 960, 1150, [[0, '#5A677B'], [1, '#2C3543']]); g.beginPath(); g.ellipse(850, 1020, 118, 132, 0.25, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 5; g.beginPath(); g.ellipse(850, 1020, 92, 108, 0.25, 2.2, 4.3); g.stroke();   // couture de la capuche
+  g.restore(); noShadow();
+  g.fillStyle = lin(740, 1040, 780, 1130, [[0, '#9AB3CF'], [1, '#5E6F86']]); g.beginPath(); g.ellipse(752, 1082, 20, 40, 0.5, 0, TAU); g.fill();   // joue et menton, lumière froide de l'écran
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(740, 1220, 10, 220, [[0, 'rgba(140,190,255,0.35)'], [1, 'rgba(140,190,255,0)']]); g.fillRect(500, 1000, 480, 480); g.restore();
+  // mains et téléphone, au creux du ventre
+  rr(690, 1190, 70, 120, 12, '#0A0E14'); rr(696, 1196, 58, 108, 9, lin(0, 1196, 0, 1304, [[0, '#BFD7F2'], [1, '#6F8CB0']]));
+  ell(700, 1300, 44, 30, -0.4, '#A07A62'); ell(760, 1296, 40, 28, 0.3, '#8E6A54');
+  // ceinture bouclée, en travers
+  g.strokeStyle = lin(980, 1080, 700, 1700, [[0, '#3A3F47'], [1, '#22262C']]); g.lineWidth = 46; g.lineCap = 'butt'; g.beginPath(); g.moveTo(1010, 1110); g.lineTo(700, 1720); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.moveTo(990, 1105); g.lineTo(680, 1715); g.stroke();
+  // reflet ambré du voyant sur la capuche
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(830, 930, 10, 200, [[0, 'rgba(255,120,40,0.16)'], [1, 'rgba(255,120,40,0)']]); g.fillRect(600, 700, 460, 460); g.restore();
+}
+window.draw = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
+  const on = ss(0.35, 0.6, t);   // il s'assied, le voyant s'allume
+  street(t); cabin(on); dash(); passenger();
+  g.fillStyle = rad(540, 1000, 520, 1300, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.5)']]); g.fillRect(0, 0, 1080, 1920);
+};
+window.timeline = () => [];
+</script></body></html>

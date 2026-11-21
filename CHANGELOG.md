@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : pitch « le siège passager qui décide de l'airbag » (essai seconde révélation : `editorial/selection/2026-11-22_siege_passager.md`, ouverture `essais/siege_passager/`) ; attend h.
 - 21/11 : recette en chaîne, l'étape 1 note le sujet (fort / moyen) au lieu de tuer tout sujet moyen (h : plus le sujet est moyen, plus le récit compte).
 - 21/11 : essai « seconde révélation » sur un Reel (h « ok on peut test ») et sujet élargi au-delà du conseil mécanique (h 23:00) ; `editorial/recette.md` et `en_vigueur.json`.
 - 21/11 : décorticage du Reel @voiture.expliquee « lignes de la vitre arrière » (`recherche/reel_Df9ogvMIPba/analyse.md`) : seconde révélation promise tôt, payée tard ; même forme visuelle que la nôtre.
