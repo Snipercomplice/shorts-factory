@@ -24,7 +24,7 @@ Tout le reste est une conséquence de cette phrase. Un Reel qu'on ne peut pas ra
 | 3 | **La croyance** : ce que la narratrice a fait pendant des années, dit en « je » | Le spectateur se dit « moi aussi » ; personne ne lui prête une faute | le sujet était connu : retour à 1 | la fausse solution, à jouer à l'image |
 | 4 | **La preuve** : on entre dans l'objet, il change d'état deux fois (la fausse solution échoue, le vrai mécanisme apparaît) | Son coupé, chaque tranche de 5 s se décrit par un verbe : monte, gèle, serre, lâche | on redessine la preuve, on n'ajoute pas de texte | le geste devient évident |
 | 5 | **Le geste et son résultat** : un seul geste, le résultat se voit tout de suite, puis coupe en moins de 1,5 s | La question de l'étape 2 se ferme ici et pas avant | on raccourcit ce qui précède | la dernière image |
-| 6 | **La peau** : la voix (une amie ; repère 65-80 mots, 27-30 s, à ajuster au Reel), le décor (le lieu de l'étape 2, dessiné au niveau de la buée), le son (une ambiance, 2-3 sons nets), l'orange sur le seul objet clé, 2 textes à l'écran au plus | Planche côte à côte avec la buée : même densité, même lisibilité | on redessine avant de montrer | le film |
+| 6 | **La peau** : la voix (une amie ; repère 65-80 mots, 27-30 s, à ajuster au Reel), le décor (le lieu de l'étape 2, dessiné au niveau de nos Reels qui ont percé), le son (une ambiance, 2-3 sons nets), l'orange sur le seul objet clé, 2 textes à l'écran au plus | Planche côte à côte avec deux ou trois gagnants de formes différentes (pince, garage, volant v2, clé morte, buée), choisis parce qu'ils ressemblent à CE Reel : il tient à côté d'eux, sans les copier | on redessine avant de montrer | le film |
 
 Ce qui ne se dit jamais, à aucune étape : envoyer, partager, commenter. L'envie d'envoyer vient de l'étape 1.
 
@@ -42,13 +42,17 @@ Les six fonctions Kallaway ne sont plus une liste à part : « attente tenue » 
 « chaque phrase change la situation » est le test de l'étape 4, « fin qui paie » est l'étape 5. Le reste (structure annoncée,
 voix sans silence, mot à commenter) vaut pour ses vidéos de 2 minutes face caméra et sort.
 
-## La buée, relue avec la chaîne (43 k vues, 134 partages)
-1. Sujet : le chauffage ne sèche pas la buée, c'est la clim qui la sèche. On le montre à quelqu'un : « regarde, la clim en hiver ».
-2. Moment : nuit, pare-brise qui se couvre, la main qui l'essuie. La question : pourquoi ça revient ?
-3. Croyance : « So I cranked it and wiped it. Anyone would, right? »
-4. Preuve : l'air chaud passe et reste humide ; la batterie froide de la clim prend l'eau.
-5. Geste : A/C on. Le pare-brise s'éclaircit. Dernière phrase, « The heater was fine. It just can't dry air. », puis coupe.
-6. Peau : l'habitacle de nuit, un manuel Mazda en étiquette, orange sur le bouton.
+## Cinq gagnants, cinq formes, la même chaîne (h 21/11 22:37 : « la buée a percé mais c'est pas une bible »)
+Aucun Reel ne sert d'étalon. On compare à plusieurs gagnants parce qu'ils ne se ressemblent pas : ce qu'ils ont en commun est la chaîne, tout le reste est libre.
+| Reel (vues IG au 21/11) | Lieu et point de vue | Ce que le spectateur vit | Ce qui change d'état |
+|---|---|---|---|
+| Pince (157 k) | sous le capot, de nuit, gros plan sur la batterie | « je l'aurais branchée là aussi » | l'étincelle, puis la pince posée ailleurs |
+| Garage (101 k) | dehors, devant la porte du garage | « je la laisse chauffer, comme tout le monde » | le gaz qui remplit, puis la voiture sortie |
+| Volant bloqué v2 (78 k) | au volant, la clé qui ne tourne pas | « je force » | le verrou qui tient, puis qui lâche |
+| Clé morte (63 k) | portière puis bouton de démarrage | « elle est morte, je suis coincée » | la voiture muette, puis qui démarre |
+| Buée (49 k) | au volant, pare-brise qui se couvre | « je monte le chauffage et j'essuie » | la buée qui revient, puis qui part |
+
+Chaque nouveau Reel se juge sur ce qu'il doit faire au spectateur, pas sur sa ressemblance avec l'un d'eux. Si une forme absente de ce tableau sert mieux le sujet, on la prend.
 
 Le frein à main échoue à l'étape 1 (personne ne montre son téléphone pour ça). La v1 des portes passait 1 à 5 et échouait à 6.
 
