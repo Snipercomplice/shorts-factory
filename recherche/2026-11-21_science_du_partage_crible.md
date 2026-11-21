@@ -58,3 +58,49 @@ Note : 2 = phrase propre à ce sujet et compréhensible à froid ; 1 = phrase g�
 - Pronostic de ‰ écrit avant publication à côté de celui des vues.
 
 Sources : [Berger & Milkman 2012](https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf) · [RadiumOne, 84 %](https://www.slideshare.net/slideshow/radium-one-darksocial/44253266) · [RadiumOne 2016, 77 %](https://www.thedrum.com/news/2016/06/09/77-content-being-shared-dark-social-finds-new-research) · [Mosseri, envois par portée](https://www.socialmediatoday.com/news/instagram-chief-reiterates-that-sends-are-now-a-key-focus/720531/)
+
+---
+
+## 5. Relecture constructive (h 20/11 23:54Z : « lis concrètement sans réfuter »)
+
+Remarque de h : les mécanismes se déclenchent sans qu'on en parle ; la tournure du Reel fait naître la pensée et le spectateur croit l'avoir eue seul. Les § 1-3 jugeaient les citations ; ils classaient trop vite quatre leviers « hors terrain ». La recherche donne raison à h sur le fond :
+
+- **Une conclusion que le spectateur tire lui-même pèse plus qu'une conclusion dite** (Kardes, *Journal of Consumer Research* 1988 : conclusion omise, public impliqué → attitude plus forte et plus disponible).
+- **Une histoire vécue de l'intérieur désarme la contre-argumentation** (Green & Brock 2000, transport narratif ; Escalas 2007).
+- **Faire penser à soi et à quelqu'un fait partager, et c'est causal** (Cosme, Scholz, Falk et al., *JEP: General* 2023, six études : quand on amène les gens à voir en quoi un contenu les concerne ou concerne un proche, l'intention de partager monte).
+- **Envoyer à UNE personne tourne l'attention vers elle** : on choisit ce qui lui est utile (Barasch & Berger, *JMR* 2014) ; **à un proche on envoie surtout ce qui le protège** (Dubois, Bonezzi, De Angelis, *JMR* 2016). C'est le DM, et c'est ce que montrent nos trois meilleurs ‰.
+- Les « devises » ont une base publiée : Berger 2014 (*Journal of Consumer Psychology*) recense cinq fonctions du bouche-à-oreille, dont l'image de soi, le lien et l'aide.
+
+Confiance ≈ 85 % sur ces attributions. Restent écartés : le chiffre « 80 % » et toute consigne dite.
+
+### La pensée qu'il doit avoir seul, et la tournure qui la fait naître
+
+| Mécanisme | Ce qu'il pense « tout seul » | Tournure (rien n'est dit) | Chez nous |
+|---|---|---|---|
+| Mentalisation | « C'est Karim, ça » | Une situation à deux, précise et vécue, dans les 3 premières secondes, vue de sa place ; l'autre est dans la scène, jamais décrit comme « ton ami » | Clé morte : la personne bloquée sur un parking |
+| Envoi protecteur à un proche | « Faut qu'il le sache avant que ça lui arrive » | La perte tombe sur quelqu'un d'ordinaire, dans un moment banal ; le spectateur voit venir la suite avant le personnage | Garage, pince |
+| Conclusion non dite | « Donc si elle repart avec ma clé… » | La voix s'arrête sur le résultat ; la morale n'est pas prononcée, l'image la contient | Fin sèche, T4 |
+| Transport | (aucune objection ne lui vient) | Narratrice en « je », au présent de la scène, 5 s dans le moment | R3 |
+| Face (Brown & Levinson) | « Je peux lui envoyer sans le vexer » | La narratrice avoue SA faute : l'expéditeur envoie un aveu, pas un reproche | R3, déjà là sans le savoir |
+| Savoir d'initié | « Je vais passer pour celui qui sait » | Un fait que chacun peut vérifier en 10 s sur sa propre voiture | Clé morte, flocon |
+| Réalité partagée | « On a tous cru ça » | La croyance est celle de tout le monde et la narratrice la partage | « I thought… » |
+| Activation | « Non, fais pas ça ! » | Le spectateur sait une seconde avant le personnage ; un repère visuel qui se tend (chrono, distance) | Pince : l'étincelle |
+| Déclencheur récurrent | (il y repense trois jours après) | Le Reel est accroché à un geste de la semaine | Buée, dépose-minute |
+| Détail hyperprécis | un prénom lui vient | Le bip qu'on ignore, la portière qui claque, le sac sur l'épaule | 5 s dans le moment |
+| Réactance | (il ne se sent pas poussé) | Tout ce qui précède reste implicite | Règle de h du 17/11 |
+
+### L'essence, et ce qui nous manque (h 20/11 23:55Z)
+**Essence** : on envoie ce qui permet de dire quelque chose à quelqu'un de précis. Le film doit donc fournir, sans les dire, trois choses : **la personne** (une situation à deux), **l'urgence** (le spectateur voit venir avant le personnage) et **la phrase** (une réplique de la narratrice qu'il peut retaper telle quelle).
+
+| | Déjà chez nous | Manque |
+|---|---|---|
+| La personne | Clé morte et garage laissent deviner quelqu'un en difficulté | Depuis la pince, nos ouvertures montrent un objet et une main seule : personne d'autre dans la scène à 0-3 s (jauge, buée, flocon, compteur ; boîte noire : un policier, pas un proche) |
+| L'urgence | Le pic contrasté (`contraste_pic.py`) | Nous expliquons, nous ne laissons presque jamais le spectateur deviner la suite une seconde avant le personnage |
+| La phrase | T6 « réplique citable » est dans la recette | Rarement atteinte ; et le carton final répète la morale, alors qu'une conclusion tirée seul pèse plus |
+| Sans le dire | Aucune consigne, narratrice en « je », 5 s dans le moment | Rien |
+| Vérifiable sur sa voiture | Clé morte, flocon | Pas systématique |
+
+### Conséquence pour le test de pitch (§ 4)
+À la phrase sous l'envoi s'ajoute une ligne : **`pensees`**, les trois pensées que le film doit faire naître sans les dire (à 3 s une personne, au pic « non ! », à la fin « il faut qu'il voie ça »), chacune avec l'image qui la provoque. Au contrôle, le point « questions en chaîne » note aussi, par phrase, si la pensée visée peut venir de l'image seule.
+
+Sources : [Cosme et al. 2023](https://www.asc.upenn.edu/sites/default/files/2022-09/Message%20self%20and%20social%20relevance%20increases%20intentions%20to%20share%20content_2.pdf) · [Barasch & Berger 2014](https://faculty.wharton.upenn.edu/wp-content/uploads/2014/05/Barasch-Berger-2014,-JMR_1.pdf) · [Dubois, Bonezzi, De Angelis 2016](https://stern.nyu.edu/experience-stern/faculty-research/word-mouth-marketing-best-among-friends-or-strangers) · [Kardes 1988](https://ideas.repec.org/a/oup/jconrs/v15y1988i2p225-33.html) · [transport narratif](https://en.wikipedia.org/wiki/Transportation_theory_(psychology))

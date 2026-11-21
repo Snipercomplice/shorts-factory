@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : Reel « la clé partie avec elle » (en_ep93_keygone), conçu pour le partage sur demande de h : pitch, script (72 mots), voix, film Canvas (28,5 s), son, couverture, contrôle ; relecture constructive ajoutée au rapport sur la science du partage (§ 5) ; attend le pronostic et le feu vert de h
 - 21/11 : Reel « le compteur qui ment » (en_ep92_odometer) programmé samedi 21/11 à 14:05 Bruxelles sur le choix de h (carte), avec la barre de temps refaite (épaisse, jaune, pourcentage affiché) ; export sur tmp/export-en_ep92_odometer
 - 21/11 : texte « science du partage » (Gemini) passé au crible : références vérifiées, confrontation à 63 Reels, test de pitch « la phrase sous l'envoi » proposé (attend h) ; recherche/2026-11-21_science_du_partage_crible.md. Aucune règle changée.
 - 21/11 : Reel « le compteur qui ment », variante d'essai `--set BARRE=1` (idée de h) : barre de temps sous le sous-titre, rapide au début, lente vers les 3/4 ; la v2 sans barre reste le rendu par défaut ; attend le choix de h
