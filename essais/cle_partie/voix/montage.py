@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Reel « la clé partie avec elle » (en_ep93_keygone). Monte la voix de la narratrice (narr/voix.mp3, Kore, une requête,
-lecture mot pour mot en 26,9 s) : une coupe par phrase, silences choisis pour l'image (0,30 s en tête : la portière claque
-seule ; 1,5 s avant « My key was at thirty thousand feet » : le bouton, le démarreur muet). Tempo 1,0.
+lecture mot pour mot en 30,0 s). Prise 2 du 21/11 (h : « la réaction est un peu robotique ») : jeu dirigé phrase par phrase
+(incrédule, insouciante, grimace, panique) et quatre « no » ajoutés quand la voiture refuse de redémarrer.
+Une coupe par souffle, silences choisis pour l'image (0,30 s en tête : la portière claque seule ; 1,30 s après « switched it
+off » : le bouton, les trois bips du refus, puis « No. »). Deux pauses internes resserrées (« So… I kept driving », « later, I »).
+Tempo 1,05 pour tenir sous 29 s.
 Mots horodatés par faster-whisper small.en (narr/mots.json) ; il écrit « push -button » et « 30 ,000 » : raccordés au script ici.
 Sortie : voix_montee.wav, reperes.json, ../reperes.js (window.VOIX, window.SEGS). Usage : python3 montage.py"""
 import subprocess, json
-# (début, fin, silence avant) dans narr/voix.mp3
-SEG = [(0.00, 1.72, 0.30), (2.04, 3.94, 0.35), (4.36, 5.26, 0.50), (5.54, 6.10, 0.32), (6.74, 7.66, 0.60), (8.02, 9.06, 0.45),
-       (9.54, 12.70, 0.55), (13.08, 13.66, 0.38), (14.18, 17.64, 0.60), (18.94, 21.28, 1.50), (22.06, 24.58, 0.90),
-       (24.82, 25.66, 0.32), (25.88, 26.62, 0.34)]
+TEMPO = 1.05
+# (début, fin, silence avant) dans narr/voix.mp3, bornes prises sur les silences mesurés (silencedetect −38 dB)
+SEG = [(0.25, 1.74, 0.30), (2.25, 4.18, 0.40), (4.76, 5.45, 0.40), (5.65, 6.42, 0.26), (6.82, 7.62, 0.42), (7.79, 8.21, 0.25),
+       (8.59, 9.52, 0.15), (10.04, 13.98, 0.40), (14.11, 15.26, 0.25), (15.69, 16.32, 0.45), (16.72, 17.56, 0.20),
+       (17.92, 18.83, 0.38), (19.71, 19.96, 1.30), (20.34, 23.26, 0.40), (23.59, 26.02, 0.50), (26.39, 27.58, 0.30),
+       (28.16, 29.63, 0.35)]
 W0 = json.load(open("narr/mots.json")); W = []
 for w in W0:
     x = dict(w); x["w"] = x["w"].strip()
@@ -17,12 +22,17 @@ for w in W0:
     W.append(x)
 SCRIPT = " ".join(l["text"] for l in json.load(open("narr/script.json"))["lines"]).split()
 t = 0.0; filt = []; ins = []; mots = []
+def seg_de(w):   # whisper déborde parfois sur un silence : le mot va au segment le plus proche de son milieu
+    m = (w["s"] + w["e"]) / 2
+    return min(range(len(SEG)), key=lambda i: 0 if SEG[i][0] <= m <= SEG[i][1] else min(abs(m - SEG[i][0]), abs(m - SEG[i][1])))
+for w in W: w["seg"] = seg_de(w)
 for i, (a, b, gap) in enumerate(SEG):
-    t += gap; d = b - a
+    t += gap; d = (b - a) / TEMPO
     for w in W:
-        if w["s"] >= a - 0.02 and w["e"] <= b + 0.02:
-            mots.append({"w": w["w"], "t": round(t + max(0, w["s"] - a), 3), "f": round(t + min(d, w["e"] - a), 3)})
-    filt.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.012,afade=t=out:st={d-0.03:.3f}:d=0.03[s{i}]")
+        if w["seg"] == i:
+            s0 = min(d, max(0, (w["s"] - a) / TEMPO)); e0 = min(d, max(s0 + 0.05, (w["e"] - a) / TEMPO))
+            mots.append({"w": w["w"], "t": round(t + s0, 3), "f": round(t + e0, 3)})
+    filt.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,atempo={TEMPO},aresample=48000,afade=t=in:d=0.012,afade=t=out:st={d-0.03:.3f}:d=0.03[s{i}]")
     filt.append(f"aevalsrc=0:d={gap}:s=48000:c=mono[g{i}]"); ins += [f"[g{i}]", f"[s{i}]"]; t += d
 filt.append("".join(ins) + f"concat=n={len(ins)}:v=0:a=1[o]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "narr/voix.mp3", "-filter_complex", ";".join(filt), "-map", "[o]", "-ac", "1", "-ar", "48000", "voix_montee.wav"], check=True)
@@ -44,7 +54,7 @@ V = {"dropped": at("dropped"), "airportEnd": at("airport", fin=True), "my": at("
      "beeped": at("beeped"), "five": at("five"), "secondsEnd": at("seconds", fin=True), "then": at("then"), "nothing": at("nothing"), "nothingEnd": at("nothing", fin=True),
      "so": at("so"), "drivingEnd": at("driving", fin=True), "because": at("because"), "push": at("push-button"), "needs": at("needs"), "start": at("start"), "startEnd": at("start", fin=True),
      "not": at("not"), "driveEnd": at("drive", fin=True), "hour": at("an"), "stopped": at("stopped"), "gas": at("gas"), "gasEnd": at("gas", fin=True), "switched": at("switched"), "off": at("off"), "offEnd": at("off", fin=True),
-     "mykey": at("my", 3), "thirty": at("thirty"), "feet": at("feet"), "feetEnd": at("feet", fin=True),
+     "no": at("no"), "no2": at("no", 2), "noEnd": at("no", 4, True), "mykey": at("my", 3), "thirty": at("thirty"), "feet": at("feet"), "feetEnd": at("feet", fin=True),
      "if": at("if"), "beep": at("beep"), "door": at("door"), "doorEnd": at("door", fin=True), "dont": at("don't"), "off2End": at("off", 2, True), "drive2": at("drive", 2), "fin": at("spare", fin=True), "end": T}
 KEYI = set()
 for i, m in enumerate(mots):
@@ -59,7 +69,7 @@ def flush():
 for i, m in enumerate(mots):
     m["i"] = i; cur.append(m)
     nxt = mots[i + 1] if i + 1 < len(mots) else None
-    if m["w"][-1] in ".,?!:": flush()
+    if m["w"][-1] in ".?!:" or (m["w"][-1] == "," and len(cur) > 1 and N(m["w"]) != "no"): flush()
     elif len(cur) >= 3 and not (nxt and nxt["w"][-1] in ".,?!:" and len(cur) == 3): flush()
 flush()
 open("../reperes.js", "w").write("// écrit par voix/montage.py\nwindow.VOIX = " + json.dumps(V) + ";\nwindow.SEGS = " + json.dumps(SEGS) + ";\n")
