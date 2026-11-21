@@ -41,6 +41,7 @@ T.D = V.hour - 0.2;                              // une heure plus tard
 T.arrive = V.stopped - 0.5; T.stop = V.gasEnd + 0.05;
 T.finger = V.switched - 0.35; T.press = V.off + 0.04;      // elle coupe (creux)
 T.press2 = T.press + 0.80; T.fail = T.press2 + 0.06;       // elle rappuie : rien (son net 2)
+T.jab = [0, 1, 2].map(i => V.no2 + 0.03 + i * (V.noEnd - V.no2 - 0.1) / 3);   // « no, no, no » : elle martèle le bouton, pour rien
 T.P = V.mykey - 0.14;                            // le pic : le ciel
 T.E = V.if - 0.28; T.shut2 = T.E + 0.20; T.beepE = V.beep - 0.02;
 T.reach = V.door - 0.35; T.halt = V.dont - 0.05;           // le doigt part vers le bouton, s'arrête
@@ -254,7 +255,9 @@ function cockpit(t) {
   const warnA = E ? ss(T.beepE - 0.05, T.beepE + 0.06, t) * (1 - ss(T.home - 0.2, T.home + 0.1, t)) : ss(T.warn, T.warn + 0.07, t) * (1 - ss(T.quiet, T.quiet + 0.18, t));
   const failA = (!E && t >= T.fail) ? (((t - T.fail) * 3.2) % 1 < 0.62 ? 1 : 0.25) : 0;
   const bar = E ? 1 - cl((t - T.beepE) / 5) : 1 - cl((t - T.warn) / (T.quiet - T.warn));
-  const press = E ? 0 : ss(T.press - 0.07, T.press, t) * (1 - ss(T.press + 0.12, T.press + 0.3, t)) + ss(T.press2 - 0.07, T.press2, t) * (1 - ss(T.press2 + 0.12, T.press2 + 0.3, t));
+  const press = E ? 0 : ss(T.press - 0.07, T.press, t) * (1 - ss(T.press + 0.12, T.press + 0.3, t)) + ss(T.press2 - 0.07, T.press2, t) * (1 - ss(T.press2 + 0.12, T.press2 + 0.3, t))
+    + (E ? 0 : T.jab.reduce((a, j) => a + ss(j - 0.05, j, t) * (1 - ss(j + 0.04, j + 0.11, t)), 0));
+  const lift = (!E && t > T.jab[0] - 0.16) ? 22 * ss(T.jab[0] - 0.16, T.jab[0] - 0.06, t) * (1 - cl(press)) : 0;
   const xr = (!E && t > T.C) ? ss(T.C, T.C + 0.5, t) * (1 - ss(T.not + 0.1, T.not + 0.7, t)) : 0;
   const rec = E ? 0 : ss(T.go + 0.4, T.D, t), up = E ? 0 : sm(V.not - 0.4, T.D + 0.5, t);
   cabin({ open, amb: 0.3 + 0.7 * Math.max(air, ap), lcd: { on: Math.max(on, failA > 0 ? 1 : 0), mph: Math.round(38 * Math.min(1, speedAt(t))), warn: warnA, fail: failA, bar },
@@ -271,7 +274,7 @@ function cockpit(t) {
     fob(kx + 260 * away, ky - 150 * away, 1.25, gh * xr * (1 - away), true); }
   // le doigt
   if (!E && t > T.finger - 0.1 && t < T.P) { const k = sm(T.finger, T.press - 0.08, t), p2 = ss(T.press2 - 0.22, T.press2, t), back = ss(T.press + 0.15, T.press + 0.5, t) * (1 - p2);
-    finger(905 + 300 * (1 - k) + 46 * back, 1244 + 380 * (1 - k) + 60 * back - 6 * press, ss(T.finger - 0.1, T.finger + 0.15, t)); }
+    finger(905 + 300 * (1 - k) + 46 * back, 1244 + 380 * (1 - k) + 60 * back - 6 * press + lift, ss(T.finger - 0.1, T.finger + 0.15, t)); }
   if (E && t > T.reach - 0.1) { const k = sm(T.reach, T.halt, t) * 0.86, wd = sm(T.halt + 0.45, T.halt + 1.15, t);
     finger(905 + 300 * (1 - k) + 200 * wd, 1244 + 380 * (1 - k) + 300 * wd, ss(T.reach - 0.1, T.reach + 0.15, t) * (1 - ss(T.home - 0.1, T.home + 0.3, t))); }
   g.restore();
@@ -331,7 +334,7 @@ function subCap(str, t, a, b, nxt) {
   g.restore();
 }
 const EV = [['shut', T.shut], ['zoom', T.zoom], ['B', T.B], ['beep', T.beep1], ['beep', T.beep2], ['beep', T.beep3], ['go', T.go], ['quiet', T.quiet], ['C', T.C], ['link', T.link], ['not', T.not],
-  ['D', T.D], ['arrive', T.arrive], ['stop', T.stop], ['press', T.press], ['press2', T.press2], ['fail', T.fail], ['P', T.P], ['E', T.E], ['shut2', T.shut2], ['beepE', T.beepE], ['halt', T.halt], ['home', T.home]];
+  ['D', T.D], ['arrive', T.arrive], ['stop', T.stop], ['press', T.press], ['press2', T.press2], ['fail', T.fail], ['jab', T.jab[0]], ['jab', T.jab[1]], ['jab', T.jab[2]], ['P', T.P], ['E', T.E], ['shut2', T.shut2], ['beepE', T.beepE], ['halt', T.halt], ['home', T.home]];
 window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) });
 function draw(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
