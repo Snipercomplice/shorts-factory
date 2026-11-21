@@ -1,4 +1,5 @@
 # Historique
+- 21/11 · Recherche : carrousel @alexxmarketing « 100 viral hooks » (DfmnglikSrQ) lu, banque de gabarits à 0,04 % de réaction, rien à prendre. Aucune règle changée.
 - 21/11 : Reel « la sortie cachée des portes électriques » (en_ep95_doorrelease, lot 02 n° 6) produit et programmé dimanche 22/11 à 18:30 Bruxelles sous la validation par lot ; sources Tesla et Lexus dans `essais/porte_secours/CONTROLE.md`.
 - 21/11 : Reel « le bouton du frein à main » (en_ep94_handbrake, lot 02 n° 1) produit et programmé dimanche 22/11 à 13:00 Bruxelles sous la validation par lot ; « la clé partie avec elle » en ligne sur Instagram le 21/11 à 17:47 Bruxelles (durée ajoutée à mesures/durees_reels.csv) ; lot 02 classé dans la bibliothèque.
 - 21/11 · Recherche assemblage : verdict de la buée (40 901 vues à H+23, jauge même forme 2 689 : thèse de h « sujet n°1 » confirmée sur cette paire) ; porte 1 corrigée (le flocon perce avec 29 % de balayage à H+1 : indice, plus condition). Aucune règle changée.
