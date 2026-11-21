@@ -40,3 +40,8 @@ Couverture : `episodes/en_ep94_handbrake/images/couverture.jpg` (« PRESS IT / O
 - « Handbrake » est britannique ; le public est US à 33 % (« parking brake », « e-brake »). Gardé : le mot se comprend à l'image.
 - Beaucoup de voitures récentes ont un frein électrique : le sujet ne les concerne pas.
 - Fluidité en lecture continue : planche-contact et images clés regardées, pas la vidéo en continu.
+
+## v2 du montage (21/11 18:50 Bruxelles), sur la remarque de h « le montage est moins bon pour les derniers reels »
+- Cause relevée sur planche (`/mnt/project-files/videos/frein_bouton/comparaison_montage_2026-11-21.jpg`) : le levier de profil sur un fond gris vide, sans lieu.
+- Changé : l'habitacle est dessiné (voiture à conduite à droite, cohérente avec « handbrake ») : vitre du passager avec la rue en pente, maisons éclairées, gouttes ; contre-porte, poignée, accoudoir ; siège du passager ; planche de bord, écran, levier de vitesses ; porte-gobelets, soufflet ; au premier plan le siège et la cuisse du conducteur. Caméra un peu plus large (1,26 au lieu de 1,42). Voix, texte, mécanisme, son et durée inchangés.
+- Export : `/mnt/project-files/videos/frein_bouton/FreinBouton_v2_Instagram.mp4` (30,4 s, 0 bloquant) ; planche v1/v2 contre la buée : `comparaison_v1_v2.jpg`. **État : en pause, rien de programmé ; attend le verdict de h sur le niveau.**
