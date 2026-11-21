@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : Reel « le compteur qui ment » (en_ep92_odometer) en ligne sur Instagram à 11:33 Bruxelles, sortie avancée sur demande de h ; durée ajoutée à mesures/durees_reels.csv
 - 21/11 : « la clé partie avec elle », prise 2 de la voix sur la remarque de h (« réaction un peu robotique ») : jeu dirigé phrase par phrase, « No. No, no, no. » ajouté quand la voiture refuse, bouton martelé à l'image ; export 29,0 s, toujours non programmé.
 - 21/11 : routine du matin (gel de production) : stats analyste et étiquettes relancées, delta R&D posté dans l'issue #121
 - 21/11 : Reel « la clé partie avec elle » (en_ep93_keygone), conçu pour le partage sur demande de h : pitch, script (72 mots), voix, film Canvas (28,5 s), son, couverture, contrôle ; relecture constructive ajoutée au rapport sur la science du partage (§ 5) ; attend le pronostic et le feu vert de h

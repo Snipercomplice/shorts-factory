@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel « le compteur qui ment » (programmé samedi 21/11 à 14:05 Bruxelles sur ton choix, avec la barre de temps jaune et son pourcentage : `videos/compteur_ment/CompteurMentBarre_Instagram.mp4`) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant 14:05 ; « attends » si la barre refaite ne te va pas ; fil « Confectionner le Reel qui perce »
+- Reel « le compteur qui ment » (en ligne sur Instagram le 21/11 à 11:33 Bruxelles, avec la barre de temps) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Confectionner le Reel qui perce »
 - Reel « la clé partie avec elle » (`videos/cle_partie/ClePartie_Instagram.mp4`, 28,5 s, prêt le 21/11, non programmé) : le regarder avec le son, écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) et répondre à la carte de l'heure ; rien ne sort sans ton feu vert écrit ; fil « Appliquer la science du partage à nos Reels »
 - Reels d'essai (montrés d'abord à des non-abonnés) : à ta prochaine publication dans l'appli, regarder si l'option « Reel d'essai » apparaît, et dire si un essai compte dans les 3 Reels/jour ; fil « Vérifier le conseil sur Reels consécutifs et couverture »
 - Reel « boîte noire » (en ligne sur Instagram le 20/11 à 21:20 Bruxelles) : écrire ta tranche de pronostic à H+24 (< 3 k, 3-10 k, > 10 k) avant de voir les chiffres ; fil « Confectionner le Reel qui perce »
