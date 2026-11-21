@@ -12,9 +12,10 @@ restent dans `/mnt/project-files/lecons_actives.md` (copie : `docs/lecons_active
 
 Fonctionnement visé : **Claude explore → Claude sélectionne → Claude réalise → h évalue → Claude apprend.**
 
-> **Depuis le 17/11 (recette, h) : pour un Reel, la forme est figée par `editorial/recette.md`** (six temps, 27-29 s,
-> 65-80 mots, Dad's trick, envoi). L'exploration ci-dessous porte sur le **sujet** et sur l'image de chaque temps, pas sur
-> la structure, l'accroche ou la fin. Quand une étape ci-dessous contredit la recette, la recette gagne.
+> **Depuis le 21/11 (h : « ok, go test comme ca ») : un Reel s'écrit avec la chaîne de `editorial/recette.md`** (six étapes,
+> un test chacune ; lieu, point de vue et tournure libres). Là où ce skill cite « six temps », « § 1 », « § 5 », « pitch de
+> 8 lignes » ou « verdict des 5 Reels », lire l'étape correspondante de la chaîne : le pitch = étapes 1-2 (phrase, image
+> d'ouverture dessinée, première phrase), jugé par h ; verdict sur 8 Reels. Quand une étape ci-dessous contredit la recette, la recette gagne.
 
 ## La mission
 

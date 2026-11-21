@@ -21,7 +21,7 @@ puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le
 
 | Phase | Livrable | Qui décide |
 |---|---|---|
-| 0. Éditorial | **pitch de 8 lignes** (`editorial/recette.md` § 5 ; `editorial/selection/`) | h l'accepte ou le tue, avant tout dessin |
+| 0. Éditorial | **pitch** = étapes 1-2 de `editorial/recette.md` (phrase, image d'ouverture dessinée, première phrase ; `editorial/selection/`) | h l'accepte ou le tue, avant tout dessin |
 | 1. Préproduction | un **dossier unique** + un **animatic léger** | Claude |
 | 2. Validation | pas de GO intermédiaire : le pitch a été accepté ; h évalue le film terminé | h |
 | 3. Production | scènes séparées, rendu final | Claude, dans le cadre verrouillé |
@@ -228,8 +228,8 @@ vérifié** (pourquoi). Pas de note sur 10.
    10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
    temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
 
-9. **Recette (`editorial/recette.md`, R1-R5)** : durée 24-27 s et 55-72 mots ; à quelle seconde tombe chacun des six
-   temps ; aucun interdit du § 3. Un écart est écrit comme tel, avec la raison.
+9. **Recette (`editorial/recette.md`, chaîne en test depuis le 21/11)** : le test de chacune des six étapes, noté sur
+   l'export avec la seconde ; durée et mots de l'étape 6 servent de repère. Un écart est écrit comme tel, avec la raison.
 10. **Six questions sur le film lui-même (h 17/11 13:09)**. Une règle écrite dans la recette ne compte pas : on note ce
    qu'on **voit dans l'export**, avec la seconde, et on compare au même point dans la pince ou le garage (niveau « bien
    fait », pas seulement « présent »). Une réponse « non » se corrige avant l'envoi à h ou s'écrit avec sa raison.
