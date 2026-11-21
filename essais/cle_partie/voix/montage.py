@@ -4,15 +4,15 @@ lecture mot pour mot en 30,0 s). Prise 2 du 21/11 (h : « la réaction est un pe
 (incrédule, insouciante, grimace, panique) et quatre « no » ajoutés quand la voiture refuse de redémarrer.
 Une coupe par souffle, silences choisis pour l'image (0,30 s en tête : la portière claque seule ; 1,30 s après « switched it
 off » : le bouton, les trois bips du refus, puis « No. »). Deux pauses internes resserrées (« So… I kept driving », « later, I »).
-Tempo 1,08. Prise 3 du 21/11 (h : recette en fonctions) : phrases liées, relance « And here's the trap », silences resserrés.
+Tempo 1,0 (h 21/11 17:18 sur le tempo 1,08 : « elle mange ses mots » ; marges de 40 à 60 ms rendues autour de chaque coupe). Prise 3 du 21/11 (h : recette en fonctions) : phrases liées, relance « And here's the trap », silences resserrés.
 Mots horodatés par faster-whisper small.en (narr/mots.json) ; il écrit « push -button » et « 30 ,000 » : raccordés au script ici.
 Sortie : voix_montee.wav, reperes.json, ../reperes.js (window.VOIX, window.SEGS). Usage : python3 montage.py"""
 import subprocess, json
-TEMPO = 1.08
+TEMPO = 1.0
 # (début, fin, silence avant) dans narr/voix.mp3, bornes prises sur les silences mesurés (silencedetect −38 dB)
-SEG = [(0.00, 3.45, 0.30), (3.86, 6.27, 0.35), (6.73, 8.44, 0.35), (8.69, 12.32, 0.35), (12.46, 13.20, 0.18), (13.66, 14.67, 0.35),
-       (14.99, 15.94, 0.50), (16.16, 17.12, 0.18), (17.40, 18.60, 0.30), (19.76, 20.12, 1.30), (20.33, 22.22, 0.35),
-       (22.36, 23.79, 0.16), (25.14, 27.93, 0.55), (28.12, 29.19, 0.22), (29.36, 30.74, 0.22)]
+SEG = [(0.00, 3.50, 0.30), (3.84, 6.32, 0.30), (6.70, 8.49, 0.28), (8.66, 12.36, 0.28), (12.43, 13.25, 0.10), (13.62, 14.72, 0.28),
+       (14.96, 15.98, 0.40), (16.13, 17.16, 0.12), (17.37, 18.65, 0.22), (19.72, 20.16, 1.20), (20.30, 22.26, 0.28),
+       (22.33, 23.84, 0.10), (25.10, 27.97, 0.45), (28.09, 29.23, 0.14), (29.33, 30.80, 0.14)]
 W0 = json.load(open("narr/mots.json")); W = []
 for w in W0:
     x = dict(w); x["w"] = x["w"].strip()
@@ -31,7 +31,7 @@ for i, (a, b, gap) in enumerate(SEG):
         if w["seg"] == i:
             s0 = min(d, max(0, (w["s"] - a) / TEMPO)); e0 = min(d, max(s0 + 0.05, (w["e"] - a) / TEMPO))
             mots.append({"w": w["w"], "t": round(t + s0, 3), "f": round(t + e0, 3)})
-    filt.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,atempo={TEMPO},aresample=48000,afade=t=in:d=0.012,afade=t=out:st={d-0.03:.3f}:d=0.03[s{i}]")
+    filt.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,atempo={TEMPO},aresample=48000,afade=t=in:d=0.012,afade=t=out:st={d-0.02:.3f}:d=0.02[s{i}]")
     filt.append(f"aevalsrc=0:d={gap}:s=48000:c=mono[g{i}]"); ins += [f"[g{i}]", f"[s{i}]"]; t += d
 filt.append("".join(ins) + f"concat=n={len(ins)}:v=0:a=1[o]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "narr/voix.mp3", "-filter_complex", ";".join(filt), "-map", "[o]", "-ac", "1", "-ar", "48000", "voix_montee.wav"], check=True)
