@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : Reel « le bouton du frein à main » mis de côté (h 18:56 Bruxelles : « le sujet est faible je pense »), rien ne sort.
 - 21/11 · Recherche : carrousel « 100 viral hooks » relu en fonctions à la demande de h (gagnants = moment vécu ; comparaison et étiquette jamais utilisées, proposées pour les prochains pitchs). Aucune règle changée.
 - 21/11 : sorties du frein à main et de la sortie cachée des portes suspendues (`en_pause`) sur la remarque de h « le montage est moins bon pour les derniers reels » ; montage à refaire.
 - 21/11 · Recherche : carrousel @alexxmarketing « 100 viral hooks » (DfmnglikSrQ) lu, banque de gabarits à 0,04 % de réaction, rien à prendre. Aucune règle changée.
