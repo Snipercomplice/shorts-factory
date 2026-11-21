@@ -15,8 +15,8 @@ Mode d'emploi : skill `.claude/skills/cerveau-editorial/SKILL.md` (mandat de h d
 |---|---|---|
 | [audiences.md](audiences.md) | ce que chaque chaîne sait de son spectateur : ce qu'il croit, vit, craint ; faits et suppositions séparés | 1 section par chaîne |
 | [mecanismes.md](mecanismes.md) | bibliothèque créative : mécanismes vus chez des créateurs performants, ce qu'ils font dans la tête du spectateur, exemples, limites, statut chez nous | ≤ 25 mécanismes ; on fusionne plutôt qu'on empile |
-| [recette.md](recette.md) | **la** règle d'écriture : sujet, six temps du film, ce qu'on ne fait plus, test sur 5 Reels, gabarit du pitch (17/11) | change seulement au verdict des 5 Reels, avec h ; une décision de h s'y recopie avec `en_vigueur.json` |
-| [archive/](archive/) | règlement du 16/11 (14 règles, A1-A9, S1/S2, carton GUIDE), remplacé par la recette | ne se relit pas pour produire |
+| [recette.md](recette.md) | **la** règle d'écriture : une chaîne de six étapes (sujet, moment, croyance, preuve, geste, peau), un test chacune ; en test depuis le 21/11 (h) | verdict sur 8 Reels (3 > 10 k confirme, ≤ 1 réfute), avec h ; une décision de h s'y recopie avec `en_vigueur.json` |
+| [archive/](archive/) | règlement du 16/11 et recette du 17/11 (six temps, R1-R5), remplacés par la recette en chaîne | ne se relit pas pour produire |
 | [experiences/INDEX.md](experiences/INDEX.md) | tableau de tous nos essais publiés : angle, mécanismes, hypothèse, résultat | 1 ligne par contenu |
 | [experiences/](experiences/) | une fiche par contenu publié (gabarit `GABARIT.md`) | ≤ 4 Ko par fiche |
 | [selection/](selection/) | une fiche de sélection par contenu à produire (gabarit `GABARIT.md`) | 1 fichier, aucun rendu |
