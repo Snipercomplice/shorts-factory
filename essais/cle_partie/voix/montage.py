@@ -4,20 +4,19 @@ lecture mot pour mot en 30,0 s). Prise 2 du 21/11 (h : « la réaction est un pe
 (incrédule, insouciante, grimace, panique) et quatre « no » ajoutés quand la voiture refuse de redémarrer.
 Une coupe par souffle, silences choisis pour l'image (0,30 s en tête : la portière claque seule ; 1,30 s après « switched it
 off » : le bouton, les trois bips du refus, puis « No. »). Deux pauses internes resserrées (« So… I kept driving », « later, I »).
-Tempo 1,05 pour tenir sous 29 s.
+Tempo 1,08. Prise 3 du 21/11 (h : recette en fonctions) : phrases liées, relance « And here's the trap », silences resserrés.
 Mots horodatés par faster-whisper small.en (narr/mots.json) ; il écrit « push -button » et « 30 ,000 » : raccordés au script ici.
 Sortie : voix_montee.wav, reperes.json, ../reperes.js (window.VOIX, window.SEGS). Usage : python3 montage.py"""
 import subprocess, json
-TEMPO = 1.05
+TEMPO = 1.08
 # (début, fin, silence avant) dans narr/voix.mp3, bornes prises sur les silences mesurés (silencedetect −38 dB)
-SEG = [(0.25, 1.74, 0.30), (2.25, 4.18, 0.40), (4.76, 5.45, 0.40), (5.65, 6.42, 0.26), (6.82, 7.62, 0.42), (7.79, 8.21, 0.25),
-       (8.59, 9.52, 0.15), (10.04, 13.98, 0.40), (14.11, 15.26, 0.25), (15.69, 16.32, 0.45), (16.72, 17.56, 0.20),
-       (17.92, 18.83, 0.38), (19.71, 19.96, 1.30), (20.34, 23.26, 0.40), (23.59, 26.02, 0.50), (26.39, 27.58, 0.30),
-       (28.16, 29.63, 0.35)]
+SEG = [(0.00, 3.45, 0.30), (3.86, 6.27, 0.35), (6.73, 8.44, 0.35), (8.69, 12.32, 0.35), (12.46, 13.20, 0.18), (13.66, 14.67, 0.35),
+       (14.99, 15.94, 0.50), (16.16, 17.12, 0.18), (17.40, 18.60, 0.30), (19.76, 20.12, 1.30), (20.33, 22.22, 0.35),
+       (22.36, 23.79, 0.16), (25.14, 27.93, 0.55), (28.12, 29.19, 0.22), (29.36, 30.74, 0.22)]
 W0 = json.load(open("narr/mots.json")); W = []
 for w in W0:
     x = dict(w); x["w"] = x["w"].strip()
-    if x["w"] == "-button": W[-1]["w"] += x["w"]; W[-1]["e"] = x["e"]; continue
+    if x["w"] in ("-button", "button") and W and W[-1]["w"].startswith("push"): W[-1]["w"] = "push-button"; W[-1]["e"] = x["e"]; continue
     x["w"] = {"30": "thirty", ",000": "thousand"}.get(x["w"], x["w"])
     W.append(x)
 SCRIPT = " ".join(l["text"] for l in json.load(open("narr/script.json"))["lines"]).split()
@@ -55,11 +54,11 @@ V = {"dropped": at("dropped"), "airportEnd": at("airport", fin=True), "my": at("
      "so": at("so"), "drivingEnd": at("driving", fin=True), "because": at("because"), "push": at("push-button"), "needs": at("needs"), "start": at("start"), "startEnd": at("start", fin=True),
      "not": at("not"), "driveEnd": at("drive", fin=True), "hour": at("an"), "stopped": at("stopped"), "gas": at("gas"), "gasEnd": at("gas", fin=True), "switched": at("switched"), "off": at("off"), "offEnd": at("off", fin=True),
      "no": at("no"), "no2": at("no", 2), "noEnd": at("no", 4, True), "mykey": at("my", 3), "thirty": at("thirty"), "feet": at("feet"), "feetEnd": at("feet", fin=True),
-     "if": at("if"), "beep": at("beep"), "door": at("door"), "doorEnd": at("door", fin=True), "dont": at("don't"), "off2End": at("off", 2, True), "drive2": at("drive", 2), "fin": at("spare", fin=True), "end": T}
+     "if": at("if"), "beep": at("beeps"), "door": at("door"), "doorEnd": at("door", fin=True), "dont": at("don't"), "off2End": at("off", 2, True), "drive2": at("drive", 2), "fin": at("spare", fin=True), "end": T}
 KEYI = set()
 for i, m in enumerate(mots):
     n = N(m["w"])
-    if (n == "bag") or n == "nothing" or n == "start" or n in ("thirty", "thousand", "feet") or n == "don't": KEYI.add(i)
+    if (n == "bag") or n == "nothing" or n == "start" or n == "trap" or n in ("thirty", "thousand", "feet") or n == "don't": KEYI.add(i)
 SEGS = []; cur = []
 def flush():
     global cur
