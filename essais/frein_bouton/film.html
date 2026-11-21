@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- Reel « le bouton du frein à main » (en_ep94_handbrake, lot 02 accepté par h le 21/11 17:43 Bruxelles).
+     Recette lue en fonctions (recherche/2026-11-19_fonctions_corps_fin_reel.md) : une attente posée par un geste que chacun fait à
+     sa façon, un retournement, une relance vers 13 s, l'enjeu sur une côte, une dernière phrase à répéter, coupe nette.
+     Un lieu : la console centrale, de nuit, sous le plafonnier ; le levier vu de profil, une main dans le geste dès 0 s.
+       A          la main tire le levier, le pouce sur le bouton : aucun clic
+       X          la coupe : le secteur denté et le cliquet apparaissent ; chaque clic allume un cran de la jauge (repère du film)
+       C          bouton tenu, levier lâché entre deux dents : il retombe d'un cran, la jauge perd son dernier segment
+       D          la voiture garée dans une côte, le cran manquant clignote
+       E, F       la ligne du manuel Honda ; la main tire sans le bouton, les crans se remplissent, dernier clic, coupe
+     Fait : Honda Jazz 2016, Owner's Manual, Parking Brake : « To apply: Pull the lever fully up without pressing the release
+     button. » (hondacarindia.com, lu le 21/11/2026). Le recul d'un cran est la géométrie du cliquet. Mécanisme : schéma de principe.
+     Rendu : node tools/rendu_html.mjs essais/frein_bouton/film.html sortie.mp4 --fps 30 --timeline essais/frein_bouton/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const V = window.VOIX, SEGS = window.SEGS, D2R = Math.PI / 180;
+// ------------------------------------------------------------------ temps
+const T = {};
+T.thumb = V.pressed - 0.05;                         // le pouce enfonce le bouton
+T.pullA = V.pulled - 0.2; T.pullAEnd = V.handbrakeEnd + 0.1;   // elle tire, sans un clic
+T.offA = V.click1End + 0.1;                         // le pouce relâche
+T.X = V.thought - 0.4;                              // la coupe
+T.KB = [V.clicks - 0.05, V.clicks + 0.5, V.outEnd - 0.05, V.each + 0.05, V.tooth + 0.1, V.locking + 0.45];   // six clics
+T.R = V.and - 0.15;                                 // on redescend
+T.hold = V.hold - 0.05; T.pullC = V.hold + 0.45; T.pullCEnd = V.letgo + 0.1; T.offC = V.letgo + 0.5;
+T.release = V.lever - 0.05; T.drop = V.drops + 0.12;            // la main lâche : le levier retombe d'un cran
+T.D = V.hill - 0.3;                                 // la côte
+T.E = V.honda - 0.3;                                // le manuel
+T.KE = [0, 1, 2, 3, 4, 5].map(i => V.pull + 0.1 + i * (V.button3End - V.pull - 0.1) / 5);
+T.last = V.click3 + 0.03;                           // le dernier clic
+T.end = V.fin + 0.45;
+window.DUR = T.end; window.SHOTS = [0, T.X, T.D, T.E, T.end];
+const R0 = 6, PITCH = 6, NMAX = 7, HALF = R0 + PITCH * 5 + 3.5;
+// angle du levier (degrés), bouton (0-1), cran tenu, main lâchée
+function climb(K, t, n0 = 0) { const k0 = K[0] - 0.4; if (t <= k0) return R0 + PITCH * n0; for (let i = 0; i < K.length; i++) { const a = i ? K[i - 1] : k0; if (t <= K[i]) return R0 + PITCH * (n0 + i) + PITCH * Math.pow(cl((t - a) / (K[i] - a)), 1.6) * 0.999; } return R0 + PITCH * (n0 + K.length); }
+function phi(t) {
+  if (t < T.X) return lerp(R0, R0 + PITCH * 6, sm(T.pullA, T.pullAEnd, t));
+  if (t < T.R) return climb(T.KB, t);
+  if (t < T.pullC) return lerp(R0 + PITCH * 6, R0, sm(T.R, T.R + 0.55, t));
+  if (t < T.drop) return lerp(R0, HALF, sm(T.pullC, T.pullCEnd, t));
+  if (t < T.E) return lerp(HALF, R0 + PITCH * 5, cl((t - T.drop) / 0.07)) - 1.2 * jolt(t, T.drop + 0.07, 1, 30, 14);
+  if (t < T.last - 0.3) return climb(T.KE, t);
+  return R0 + PITCH * 6 + PITCH * Math.pow(cl((t - (T.last - 0.3)) / 0.3), 1.6) * 0.999 + (t >= T.last ? 0.001 * PITCH : 0);
+}
+function btn(t) {
+  if (t < T.X) return ss(T.thumb, T.thumb + 0.12, t) * (1 - ss(T.offA, T.offA + 0.15, t));
+  if (t < T.R) return 0;
+  if (t < T.hold - 0.2) return ss(T.R - 0.05, T.R + 0.05, t) * (1 - ss(T.R + 0.6, T.R + 0.75, t));
+  if (t < T.E) return ss(T.hold, T.hold + 0.12, t) * (1 - ss(T.offC, T.offC + 0.12, t));
+  return 0;
+}
+const handOff = t => t < T.E ? ss(T.release, T.drop - 0.02, t) : 0;
+const notch = t => Math.floor((phi(t) - R0) / PITCH + 1e-6);
+const CLICKS = [...T.KB, ...T.KE, T.last];
+const clickGlow = t => CLICKS.reduce((a, k) => Math.max(a, t >= k ? Math.exp(-(t - k) * 9) : 0), 0);
+// ------------------------------------------------------------------ aides
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function vignette(k = 0.5) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 460, 1300, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function grain(seed, a = 0.04) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { const x = rnd(seed * 7 + i) * 1080, y = rnd(seed * 13 + i * 3.1) * 1920; g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function flash(a, col = '255,244,226') { if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(${col},${cl(a)})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+const PV = [250, 1080], RS = 230, TH = 18;
+const pol = (r, a) => [PV[0] + r * Math.cos(a * D2R), PV[1] - r * Math.sin(a * D2R)];
+// ------------------------------------------------------------------ l'habitacle
+function cabin(t) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#101826'], [0.5, '#1C2838'], [1, '#0C121B']]); g.fillRect(-600, -400, 2400, 2800);
+  // planche de bord au loin, lueur du combiné
+  g.fillStyle = '#0F1722'; g.beginPath(); g.moveTo(-600, 520); g.quadraticCurveTo(300, 380, 1700, 470); g.lineTo(1700, 760); g.lineTo(-600, 760); g.closePath(); g.fill();
+  glow(160, 470, 420, 'rgba(90,150,210,0.5)', 0.5); glow(930, 420, 300, 'rgba(70,110,170,0.4)', 0.35);
+  for (let i = 0; i < 9; i++) glow(80 + rnd(i * 3.3) * 1000, 250 + rnd(i * 5.1) * 260, 26 + 50 * rnd(i * 2.2), i % 3 ? 'rgba(120,170,230,0.5)' : 'rgba(255,190,120,0.5)', 0.22);
+  // sièges
+  g.fillStyle = lin(0, 600, 0, 1500, [[0, '#182230'], [1, '#0C121B']]);
+  g.beginPath(); g.roundRect(-520, 640, 560, 1500, 120); g.fill(); g.beginPath(); g.roundRect(1010, 640, 700, 1500, 120); g.fill();
+  // console
+  g.fillStyle = lin(0, 1060, 0, 1700, [[0, '#2C394A'], [1, '#111823']]); g.beginPath(); g.roundRect(-40, 1090, 1100, 900, 60); g.fill();
+  g.strokeStyle = 'rgba(160,190,225,0.22)'; g.lineWidth = 4; g.beginPath(); g.moveTo(20, 1094); g.lineTo(1000, 1094); g.stroke();
+  // soufflet au pied du levier
+  g.fillStyle = '#10161F'; g.beginPath(); g.ellipse(PV[0] + 40, 1104, 190, 44, 0, 0, TAU); g.fill();
+  // plafonnier : la lumière tombe sur le levier
+  glow(560, 940, 700, 'rgba(255,226,186,0.6)', 0.85); glow(620, 900, 330, 'rgba(255,236,206,0.7)', 0.5);
+}
+// voyant rouge du frein de stationnement (pictogramme réel : cercle, parenthèses, P)
+function lamp(a) { if (a < 0.02) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; const x = 150, y = 330; glow(x, y, 120, 'rgba(255,50,40,0.9)', 0.5 * a);
+  g.strokeStyle = '#FF3B30'; g.lineWidth = 7; g.beginPath(); g.arc(x, y, 30, 0, TAU); g.stroke(); g.beginPath(); g.arc(x, y, 46, 0.7 * Math.PI, 1.3 * Math.PI); g.stroke(); g.beginPath(); g.arc(x, y, 46, -0.3 * Math.PI, 0.3 * Math.PI); g.stroke();
+  g.fillStyle = '#FF3B30'; g.font = '800 36px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P', x, y + 2); g.restore(); }
+// ------------------------------------------------------------------ le secteur denté (fixe) et le levier
+function sector(a, n, lockA) { if (a < 0.01) return; g.save(); g.globalAlpha = a;
+  g.fillStyle = lin(PV[0], PV[1] - 260, PV[0] + 260, PV[1], [[0, '#8C97A6'], [1, '#56606E']]);
+  g.beginPath(); g.moveTo(...pol(120, -6)); g.lineTo(...pol(RS, -6));
+  for (let i = 0; i <= NMAX; i++) { const a0 = R0 + PITCH * i, a1 = a0 + PITCH; g.lineTo(...pol(RS, a0)); for (let k = 1; k <= 4; k++) g.lineTo(...pol(RS + TH * k / 4, a0 + PITCH * k / 4)); g.lineTo(...pol(RS, a1)); }
+  g.lineTo(...pol(RS, R0 + PITCH * (NMAX + 1) + 4)); for (let a = R0 + PITCH * (NMAX + 1) + 4; a >= -6; a -= 4) g.lineTo(...pol(120, a)); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(230,238,248,0.55)'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = '#2A323D'; for (const a of [4, 28, 52]) { g.beginPath(); g.arc(...pol(160, a), 9, 0, TAU); g.fill(); }
+  if (n >= 1 && lockA > 0.01) { const a0 = R0 + PITCH * (n - 1), a1 = a0 + PITCH; g.globalAlpha = a * lockA; g.fillStyle = ORANGE; g.beginPath(); g.moveTo(...pol(RS, a0)); g.lineTo(...pol(RS + TH, a1)); g.lineTo(...pol(RS, a1)); g.closePath(); g.fill(); glow(...pol(RS + 8, a1 - 1), 60, 'rgba(255,107,26,1)', 0.7 * lockA * a); }
+  g.restore(); }
+function lever(t, xr) { const p = phi(t), b = btn(t), off = handOff(t);
+  g.save(); g.translate(PV[0], PV[1]); g.rotate(-p * D2R);
+  const solid = 1 - 0.72 * xr;
+  // bras et poignée
+  g.globalAlpha = solid; g.fillStyle = lin(0, -24, 0, 24, [[0, '#566170'], [1, '#2A323D']]); g.beginPath(); g.roundRect(-30, -24, 330, 48, 20); g.fill();
+  g.fillStyle = lin(0, -46, 0, 46, [[0, '#4A5462'], [0.5, '#2C343F'], [1, '#191F27']]); g.beginPath(); g.roundRect(250, -46, 312, 92, 42); g.fill();
+  g.strokeStyle = 'rgba(235,225,205,0.35)'; g.lineWidth = 3; g.setLineDash([12, 9]); g.beginPath(); g.moveTo(286, -30); g.lineTo(530, -30); g.stroke(); g.setLineDash([]);
+  g.globalAlpha = 1;
+  if (xr > 0.01) { g.save(); g.globalAlpha = xr; g.strokeStyle = 'rgba(214,226,240,0.8)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-30, -24, 330, 48, 20); g.stroke(); g.beginPath(); g.roundRect(250, -46, 312, 92, 42); g.stroke();
+    // tringle du bouton au cliquet, puis le cliquet
+    const frac = ((p - R0) % PITCH) / PITCH, tip = b > 0.5 ? RS + TH + 12 : RS + 4 + TH * frac;
+    g.strokeStyle = b > 0.5 ? ORANGE : '#B9C3D0'; g.lineWidth = 6; g.beginPath(); g.moveTo(312, 0); g.lineTo(556, 0); g.stroke();
+    g.fillStyle = lin(tip, -16, 320, 16, [[0, '#E3E9F0'], [1, '#8F9AA8']]); g.beginPath(); g.moveTo(tip, 0); g.lineTo(318, -17); g.lineTo(326, 17); g.closePath(); g.fill(); g.strokeStyle = '#0D131B'; g.lineWidth = 2.5; g.stroke();
+    g.fillStyle = '#0D131B'; g.beginPath(); g.arc(318, 0, 6, 0, TAU); g.fill(); g.restore(); }
+  // le bouton : seul objet orange du levier
+  const bx = 560 - 15 * b; g.fillStyle = lin(bx, -26, bx, 26, [[0, '#FF8A3D'], [1, '#D8500F']]); g.beginPath(); g.roundRect(bx, -26, 48, 52, 14); g.fill(); g.strokeStyle = 'rgba(255,225,195,0.8)'; g.lineWidth = 3; g.stroke();
+  // la main
+  if (off < 0.99) { g.save(); g.translate(40 * off, -150 * off); g.rotate(-0.25 * off); g.globalAlpha = (1 - off) * (1 - 0.45 * xr);
+    const SK = '#D09468', SD = '#A8703F';
+    g.fillStyle = SD; for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(306 + i * 52, 6, 46, 62 - (i === 3 ? 8 : 0), 22); g.fill(); }
+    g.fillStyle = lin(0, -80, 0, -10, [[0, SK], [1, SD]]); g.beginPath(); g.roundRect(292, -78, 236, 62, 30); g.fill();
+    g.beginPath(); g.moveTo(292, -66); g.quadraticCurveTo(200, -110, 120, -168); g.lineTo(196, -236); g.quadraticCurveTo(310, -150, 430, -78); g.closePath(); g.fill();
+    g.fillStyle = '#E9E4D8'; g.beginPath(); g.moveTo(132, -150); g.lineTo(190, -246); g.lineTo(150, -276); g.lineTo(86, -180); g.closePath(); g.fill();
+    g.fillStyle = '#33415A'; g.beginPath(); g.moveTo(96, -168); g.lineTo(158, -268); g.lineTo(-240, -640); g.lineTo(-420, -500); g.closePath(); g.fill();
+    const on = b, tx = lerp(596, 622 - 15 * b, on), ty = lerp(-52, -2, on);
+    g.strokeStyle = SK; g.lineWidth = 42; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(470, -52); g.lineTo(lerp(560, 596, on), lerp(-56, -40, on)); g.lineTo(tx, ty); g.stroke();
+    g.restore(); }
+  g.restore(); }
+// ------------------------------------------------------------------ la jauge des crans (repère du film, sans texte)
+function gauge(t, a) { if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  const n = notch(t), held = btn(t) > 0.5, x = 920, w = 96, h = 62, gap = 16, y0 = 1180, cg = clickGlow(t);
+  const lost = t >= T.offC && t < T.E;           // le cran visé puis perdu
+  g.fillStyle = 'rgba(8,12,18,0.55)'; g.beginPath(); g.roundRect(x - 18, y0 - NMAX * (h + gap) - 6, w + 36, NMAX * (h + gap) + 26, 26); g.fill();
+  for (let i = 0; i < NMAX; i++) { const y = y0 - (i + 1) * (h + gap) + gap, lit = !held && i < n;
+    g.beginPath(); g.roundRect(x, y, w, h, 14);
+    if (lit) { g.fillStyle = ORANGE; g.fill(); if (i === n - 1 && cg > 0.05) glow(x + w / 2, y + h / 2, 150, 'rgba(255,140,60,1)', cg); }
+    else { g.strokeStyle = 'rgba(214,226,240,0.35)'; g.lineWidth = 4; g.stroke();
+      if (held && i < n) { g.fillStyle = 'rgba(214,226,240,0.16)'; g.fill(); }
+      if (lost && i === 5) { const bl = t < T.drop ? 1 : ((t * 2.6) % 1 < 0.55 ? 1 : 0.15); g.strokeStyle = ORANGE; g.globalAlpha = a * bl; g.lineWidth = 6; g.setLineDash([14, 10]); g.stroke(); g.setLineDash([]); g.globalAlpha = a; } } }
+  g.restore(); }
+// ------------------------------------------------------------------ la côte
+function hill(t) { const u = t - T.D;
+  g.fillStyle = lin(0, 0, 0, 1300, [[0, '#070B14'], [1, '#1B2A40']]); g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(220,232,246,${0.2 + 0.5 * rnd(i * 3.1)})`; g.fillRect(rnd(i * 1.7) * 1080, 120 + rnd(i * 2.3) * 620, 2.5, 2.5); }
+  const A = 15 * D2R; g.save(); g.translate(540, 1010); g.rotate(-A);
+  g.fillStyle = lin(0, 0, 0, 900, [[0, '#1E2936'], [1, '#0A0F16']]); g.fillRect(-1400, 0, 2800, 1600);
+  g.strokeStyle = 'rgba(190,205,225,0.3)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-1400, 2); g.lineTo(1400, 2); g.stroke();
+  // lampadaire
+  g.strokeStyle = '#2B3644'; g.lineWidth = 12; g.beginPath(); g.moveTo(330, 0); g.lineTo(330, -560); g.lineTo(240, -580); g.stroke(); g.restore();
+  glow(540 + 240 * Math.cos(A) - 580 * Math.sin(A) + 60, 1010 - 240 * Math.sin(A) - 580 * Math.cos(A) + 40, 520, 'rgba(255,214,160,0.7)', 0.55);
+  // la voiture, garée nez vers le haut de la côte ; elle se tasse d'un rien vers l'arrière
+  g.save(); g.translate(540, 1010); g.rotate(-A); const s = -14 * sm(0.25, 1.5, u); g.translate(-60 + s, 0);
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(0, 4, 330, 20, 0, 0, TAU); g.fill();
+  g.fillStyle = lin(0, -230, 0, -40, [[0, '#3D4A5C'], [1, '#232D3A']]);
+  g.beginPath(); g.moveTo(-310, -60); g.quadraticCurveTo(-320, -130, -250, -140); g.lineTo(-150, -150); g.quadraticCurveTo(-90, -238, 20, -240); g.lineTo(110, -238); g.quadraticCurveTo(190, -230, 230, -150); g.lineTo(300, -132); g.quadraticCurveTo(326, -110, 320, -60); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(150,185,225,0.35)'; g.beginPath(); g.moveTo(-128, -152); g.quadraticCurveTo(-80, -220, 20, -222); g.lineTo(100, -220); g.quadraticCurveTo(170, -214, 200, -152); g.closePath(); g.fill();
+  for (const wx of [-200, 200]) { g.fillStyle = '#0A0D12'; g.beginPath(); g.arc(wx, -50, 58, 0, TAU); g.fill(); g.fillStyle = '#6C7786'; g.beginPath(); g.arc(wx, -50, 30, 0, TAU); g.fill(); }
+  g.fillStyle = '#FF3B30'; g.beginPath(); g.roundRect(-322, -128, 16, 42, 6); g.fill(); g.restore();
+  const bx = 540 - 380 * Math.cos(A) - 110 * Math.sin(A), by = 1010 + 380 * Math.sin(A) - 110 * Math.cos(A); glow(bx, by, 190, 'rgba(255,50,40,1)', 0.55);
+  vignette(0.5);
+}
+// ------------------------------------------------------------------ la ligne du manuel (citation exacte)
+function manual(t) { const a = ss(T.E + 0.05, T.E + 0.4, t); if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  g.translate(540, 400 - 40 * (1 - a)); g.rotate(-0.02);
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 40; g.shadowOffsetY = 14; g.fillStyle = '#F4F1EA'; g.beginPath(); g.roundRect(-450, -150, 900, 300, 18); g.fill(); g.shadowColor = 'transparent';
+  g.fillStyle = '#6A7280'; g.font = '700 30px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText("HONDA OWNER'S MANUAL  ·  PARKING BRAKE", -405, -98);
+  g.fillStyle = '#C9CED6'; g.fillRect(-405, -70, 810, 3);
+  g.fillStyle = '#10161F'; g.font = '700 44px Inter, Arial, sans-serif'; g.fillText('To apply: Pull the lever fully up', -405, -14);
+  const u = ss(V.without - 0.05, V.without + 0.35, t); g.font = '800 44px Inter, Arial, sans-serif'; const s2 = 'without pressing the release button.', w = g.measureText(s2).width;
+  g.fillStyle = 'rgba(255,107,26,0.28)'; g.fillRect(-411, 30, (w + 12) * u, 58); g.fillStyle = '#10161F'; g.fillText(s2, -405, 60);
+  g.restore(); }
+// ------------------------------------------------------------------ la scène du levier
+function scene(t) {
+  const inE = t >= T.E, xr = t < T.X ? 0 : inE ? 1 : ss(T.X, T.X + 0.3, t);
+  const z = t < T.X ? 1.42 + 0.08 * sm(0, T.X, t) : inE ? 1.42 : 1.72 + 0.05 * sm(T.X, T.D, t), cx = t < T.X ? 560 : inE ? 500 : 470, cy = t < T.X ? 985 : inE ? 800 : 955;
+  const sh = 9 * clickGlow(t) * Math.sin(t * 90) + (t >= T.drop && t < T.E ? 14 * jolt(t, T.drop + 0.07, 1, 34, 11) : 0);
+  g.save(); g.translate(540, 900 + sh); g.scale(z, z); g.translate(-cx, -cy);
+  cabin(t);
+  if (xr > 0.01) { g.save(); g.globalAlpha = 0.45 * xr; g.fillStyle = '#05080D'; g.fillRect(-600, -400, 2400, 2800); g.restore(); }
+  const n = notch(t), locked = btn(t) < 0.5 && !(t >= T.pullC && t < T.drop);
+  sector(xr, n, locked ? 0.55 + 0.45 * clickGlow(t) : 0);
+  lever(t, xr);
+  // étincelle au clic
+  const cgl = clickGlow(t); if (xr > 0.5 && cgl > 0.05) { const p = phi(t); glow(...pol(RS + 6, p), 110, 'rgba(255,236,205,1)', cgl); }
+  g.restore();
+  lamp(t < T.X ? ss(T.pullA + 0.5, T.pullA + 0.7, t) * (1 - xr) : 0);
+  gauge(t, t < T.X ? 0 : ss(T.X + 0.1, T.X + 0.4, t));
+  if (inE) manual(t);
+  flash(0.5 * (1 - ss(0, 0.2, t - T.X)) * (t >= T.X ? 1 : 0)); if (inE) flash(0.4 * (1 - ss(0, 0.2, t - T.E)));
+  if (t >= T.last) flash(0.22 * Math.exp(-(t - T.last) * 8), '255,170,110');
+  vignette(0.42);
+}
+// ------------------------------------------------------------------ sous-titres (bas, le mot clé en orange)
+function subCap(str, t, a, b, nxt) {
+  const e = Math.min(b + 0.12, nxt - 0.01); const al = ss(a - 0.02, a + 0.03, t) * (1 - ss(e - 0.05, e, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 78, y = 1450, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+const EV = [['thumb', T.thumb], ['pullA', T.pullA], ['X', T.X], ...T.KB.map(k => ['click', k]), ['reset', T.R], ['thumb', T.hold], ['pullC', T.pullC], ['thumbOff', T.offC], ['drop', T.drop + 0.07],
+  ['D', T.D], ['E', T.E], ...T.KE.map(k => ['click', k]), ['last', T.last]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) });
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t >= T.D && t < T.E) { hill(t); gauge(t, 1); } else scene(t);
+  grain(Math.floor(t * 12), 0.035);
+  if (!MUET) SEGS.forEach(([a, b, s], i) => subCap(s, t, a, b, i + 1 < SEGS.length ? SEGS[i + 1][0] : 99));
+}
+window.draw = draw; draw(0);
+</script></body></html>

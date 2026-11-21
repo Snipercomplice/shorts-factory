@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : Reel « le bouton du frein à main » (en_ep94_handbrake, lot 02 n° 1) produit et programmé dimanche 22/11 à 13:00 Bruxelles sous la validation par lot ; « la clé partie avec elle » en ligne sur Instagram le 21/11 à 17:47 Bruxelles (durée ajoutée à mesures/durees_reels.csv) ; lot 02 classé dans la bibliothèque.
 - 21/11 · Recherche assemblage : verdict de la buée (40 901 vues à H+23, jauge même forme 2 689 : thèse de h « sujet n°1 » confirmée sur cette paire) ; porte 1 corrigée (le flocon perce avec 29 % de balayage à H+1 : indice, plus condition). Aucune règle changée.
 - 21/11 : Reel « la clé partie avec elle » (en_ep93_keygone) programmé samedi 21/11 à 18:30 Bruxelles sur le « go 18:30 » de h (11:59).
 - 21/11 : validation par lot (carte de h 11:56 Bruxelles) : h accepte ou tue les sujets d'un lot, Claude produit et programme seul les acceptés, 2 par jour ; lot 01 (dix pitchs) dans `editorial/selection/2026-11-21_lot_01.md` ; leçon active n° 1 et `en_vigueur.json` mis à jour.
