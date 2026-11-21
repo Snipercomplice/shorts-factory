@@ -45,3 +45,9 @@ pour rien (trois fois), la commande mécanique, la serrure qui lâche (trois foi
 - Dessin schématique : la palette Tesla réelle est plus discrète, non orange ; le cache arrière réel est un petit rectangle de moquette.
 - Sujet centré sur deux marques : le public sans porte électrique peut ne pas se sentir concerné.
 - Fluidité en lecture continue : planche 1 i/s et images clés regardées, pas la vidéo en continu.
+
+## v2 du montage (21/11 19:55 Bruxelles), sur la remarque de h « le montage est moins bon pour les derniers reels »
+- Cause : une garniture sombre et abstraite, un doigt en bâton, de grandes zones vides, pas de lieu.
+- Changé : la rue de nuit derrière la vitre (maisons éclairées, lampadaire, gouttes), rétroviseur extérieur et montant ; le lampadaire éclaire la contre-porte ; baguette, haut-parleur, coutures ; une vraie main (paume, doigts repliés, manche) ; le volant et la cuisse du conducteur au premier plan ; bouteille et parapluie dans le vide-poche ; le plan Lexus est dans le même habitacle. Tout le film est retourné : conduite à gauche, l'avant de la voiture à droite, la palette bien DEVANT les lève-vitres et le câble tiré vers l'avant, comme le dit le manuel (la v1 les montrait du mauvais côté pour une Tesla à conduite à gauche).
+- Voix, texte, son et durée inchangés (28,8 s, 0 bloquant). Export : `/mnt/project-files/videos/porte_secours/SortieCachee_v2_Instagram.mp4` ; planche buée / v1 / v2 : `comparaison_v1_v2.jpg`.
+- Reste faible : le plan de la porte arrière (19-23 s) est le plus sombre et le moins lisible. **État : en pause, rien de programmé ; attend le verdict de h.**
