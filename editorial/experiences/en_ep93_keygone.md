@@ -22,4 +22,4 @@ Créée avant publication (hypothèses), à compléter à H+3, H+24, H+72. Statu
 - Pronostic de h : à écrire avant la sortie.
 
 ## Publication
-Non programmée. Attend le feu vert, l'heure et le pronostic de h.
+En ligne sur Instagram le 21/11 à 17:47 Bruxelles (16:47Z), Facebook 17:45, sur le message de h « vasy publie la clé » (17:44) ; version v2 (prise 2 de la voix, 29,0 s). Pronostic de h non écrit. H+24 : dimanche 22/11 17:47.
