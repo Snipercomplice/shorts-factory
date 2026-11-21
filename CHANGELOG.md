@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : Reel « le compteur qui ment » (en_ep92_odometer) en ligne sur Instagram à 11:33 Bruxelles, sortie avancée sur demande de h ; durée ajoutée à mesures/durees_reels.csv
 - 21/11 : routine du matin (gel de production) : stats analyste et étiquettes relancées, delta R&D posté dans l'issue #121
 - 21/11 : Reel « la clé partie avec elle » (en_ep93_keygone), conçu pour le partage sur demande de h : pitch, script (72 mots), voix, film Canvas (28,5 s), son, couverture, contrôle ; relecture constructive ajoutée au rapport sur la science du partage (§ 5) ; attend le pronostic et le feu vert de h
 - 21/11 : Reel « le compteur qui ment » (en_ep92_odometer) programmé samedi 21/11 à 14:05 Bruxelles sur le choix de h (carte), avec la barre de temps refaite (épaisse, jaune, pourcentage affiché) ; export sur tmp/export-en_ep92_odometer

@@ -2,8 +2,8 @@
 
 Export contrôlé : `/mnt/project-files/videos/compteur_ment/CompteurMent_Instagram.mp4` (1080×1920, 30 i/s, 30,5 s ; **v2 du 20/11 20:55 Bruxelles**). Sujet choisi
 par h le 20/11 19:13Z (carte du fil « Trouver un sujet qui se partage ») ; pitch `editorial/selection/2026-11-20_compteur_qui_ment.md`.
-**État au 21/11 01:05 Bruxelles : version avec barre de temps PROGRAMMÉE pour samedi 21/11 à 14:05 Bruxelles sur le choix de h
-(carte « Avec barre, samedi 14:05 », 00:50) ; pronostic de h non écrit.**
+**État au 21/11 11:40 Bruxelles : EN LIGNE sur Instagram depuis 11:33 (version avec barre de temps), Facebook à 11:42 ; sortie avancée
+sur le message de h de 11:29 (« ok! publie la maintenant stp ») ; créneau d'origine 14:05 (carte) ; pronostic de h non écrit.**
 **v2 (remarque de h, 20:50 Bruxelles : « le compteur n'est pas assez lisible quand le kilométrage augmente »)** : en v1 le 148214
 apparaissait d'un coup dans un éclair avec une secousse, puis redescendait aussitôt (≈ 0,4 s de lecture). En v2 les chiffres
 **montent** de 60 214 à 148 214 en 0,44 s (décélération), **restent 1,0 s** en orange sans bouger, puis redescendent en 0,58 s ;

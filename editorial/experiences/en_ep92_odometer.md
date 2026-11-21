@@ -30,7 +30,7 @@ Créée avant publication (hypothèses), à compléter à H+3, H+24, H+72. Statu
 - Pronostic de h : à écrire avant publication.
 
 ## Publication
-Feu vert de h : 21/11 00:50 (carte « Avec barre, samedi 14:05 ») · IG et FB programmés samedi 21/11 14:05 (heure de Paris) · pronostic de h : non écrit à la programmation · autres Reels du même jour : à compléter (un Reel du fil « Appliquer la science du partage » est annoncé)
+Feu vert de h : 21/11 00:50 (carte « Avec barre, samedi 14:05 »), puis 11:29 « ok! publie la maintenant stp » · IG en ligne samedi 21/11 11:33, FB 11:42 (heure de Paris) · pronostic de h : non écrit · autres Reels du même jour : à compléter
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
