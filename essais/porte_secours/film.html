@@ -1,0 +1,218 @@
+<!doctype html>
+<!-- Reel « la sortie cachée » (en_ep95_doorrelease, lot 02 n° 6 accepté par h le 21/11 17:43 Bruxelles).
+     Recette lue en fonctions (recherche/2026-11-19_fonctions_corps_fin_reel.md) : une situation vécue à 0 s (le plafonnier meurt, le
+     bouton de porte ne répond plus), la cause en coupe, une relance (« a second way out. Hidden. »), le pire gardé pour l'arrière,
+     une fin à faire ce soir. Un lieu : la contre-porte vue du siège, de nuit. Orange : seulement la commande de secours.
+       A   le plafonnier s'éteint, le doigt appuie trois fois sur le bouton : rien
+       X   la coupe : bouton, fil, serrure à moteur, batterie vide ; l'impulsion meurt dans le fil
+       H   la porte dans le noir ; une lueur orange près des lève-vitres
+       F   Tesla, avant : la petite palette devant les lève-vitres, tirée vers le haut, la porte s'entrouvre
+       B   Tesla, arrière : le cache au fond du vide-poche, soulevé, le câble tiré vers l'avant
+       L   Lexus e-Latch : la même commande tirée deux fois
+       G   retour à la palette qui luit ; coupe
+     Faits : Tesla Model 3 et Model Y Owner's Manual, « Opening Doors with No Power » (tesla.com, lus le 21/11/2026) ;
+     Lexus UK Magazine du 6/8/2026 (« pull the door opener switch towards you twice »). Dessins schématiques, pas des plans.
+     Rendu : node tools/rendu_html.mjs essais/porte_secours/film.html sortie.mp4 --fps 30 --timeline essais/porte_secours/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js"></script>
+<script>
+const MUET = !!window.MUET || /muet/.test(location.search);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const V = window.VOIX, SEGS = window.SEGS;
+const OR = '#FF6B1A';
+// ------------------------------------------------------------------ temps
+const T = {};
+T.dead = 0.55;                                       // le plafonnier meurt
+T.P = [V.pressed + 0.12, V.nothing - 0.32, V.nothing + 0.12];   // trois appuis
+T.X = V.electric - 0.12;                             // la coupe
+T.pX = V.just + 0.55;                                // l'appui dans la coupe : l'impulsion part et meurt
+T.batt = V.needs + 0.1;                              // la batterie vide clignote
+T.H = V.but - 0.2;                                   // le noir
+T.glow = V.hidden - 0.05;                            // la lueur
+T.F = V.tesla - 0.2;                                 // Tesla, avant
+T.pull = V.pull + 0.05; T.open1 = V.upEnd + 0.02;    // la palette monte, la porte s'entrouvre
+T.B = V.back - 0.22;                                 // Tesla, arrière
+T.cover = V.bottom + 0.1; T.cable = V.cable - 0.05; T.tug = V.cableEnd + 0.12; T.open2 = T.tug + 0.28;
+T.L = V.lexus - 0.25;                                // Lexus
+T.L1 = V.pull2 + 0.02; T.L2 = V.twice + 0.05; T.open3 = T.L2 + 0.22;
+T.G = V.find - 0.18;                                 // retour
+T.end = V.fin + 0.3;
+window.DUR = T.end; window.SHOTS = [0, T.X, T.H, T.F, T.B, T.L, T.G, T.end];
+// ------------------------------------------------------------------ aides
+function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function vignette(k = 0.5) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 460, 1300, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function grain(seed, a = 0.04) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; for (let i = 0; i < 700; i++) { const x = rnd(seed * 7 + i) * 1080, y = rnd(seed * 13 + i * 3.1) * 1920; g.fillStyle = i % 2 ? '#FFFFFF' : '#000000'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function flash(a, col = '255,244,226') { if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(${col},${cl(a)})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function dark(a) { if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(3,5,9,${a})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function tag(str, a) { if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.font = '800 40px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const w = g.measureText(str).width; rr(70, 300, w + 56, 76, 14, 'rgba(8,12,18,0.82)'); g.fillStyle = CREAM; g.fillText(str, 98, 339); g.restore(); }
+// lumière de l'habitacle : 1 = plafonnier allumé, 0 = nuit
+const cabinLight = t => t < T.dead ? 1 - 0.25 * (Math.sin(t * 70) > 0.3 ? 1 : 0) * ss(0.2, 0.5, t) : 0.0 + 0.9 * Math.exp(-(t - T.dead) * 7);
+const press = t => T.P.reduce((a, k) => Math.max(a, ss(k - 0.09, k, t) * (1 - ss(k + 0.08, k + 0.2, t))), 0) + (t >= T.X && t < T.H ? ss(T.pX - 0.1, T.pX, t) * (1 - ss(T.pX + 0.5, T.pX + 0.7, t)) : 0);
+// ------------------------------------------------------------------ la contre-porte (repère 1080 × 1920)
+const BTN = [720, 812], LEV = [232, 1112], LATCH = [985, 930], COVER = [560, 1716];
+function finger(x, y, ang, a = 1, len = 520) { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(ang);
+  g.fillStyle = lin(0, -44, 0, 44, [[0, '#D9A27C'], [1, '#B37A56']]); g.beginPath(); g.roundRect(-6, -44, len, 88, 44); g.fill();
+  g.fillStyle = 'rgba(255,236,220,0.5)'; g.beginPath(); g.roundRect(4, -30, 62, 54, 24); g.fill();
+  g.strokeStyle = 'rgba(90,50,30,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(150, -30); g.lineTo(150, 30); g.moveTo(166, -26); g.lineTo(166, 26); g.stroke(); g.restore(); }
+function door(t, o = {}) {
+  const L = o.light ?? 0;                           // 0..1
+  // vitre : la nuit dehors
+  g.fillStyle = lin(0, 0, 0, 640, [[0, '#070B14'], [1, '#101A2B']]); g.fillRect(-300, -300, 1700, 940);
+  for (let i = 0; i < 9; i++) { const x = rnd(i * 3.3) * 1080, y = 250 + rnd(i * 9.1) * 300, r = 26 + rnd(i * 5.7) * 40; glow(x, y, r, i % 3 ? 'rgba(160,190,255,0.5)' : 'rgba(255,214,160,0.55)', 0.5 + 0.2 * Math.sin(t * 1.3 + i)); }
+  g.fillStyle = 'rgba(180,200,235,0.05)'; g.beginPath(); g.moveTo(200, -300); g.lineTo(420, -300); g.lineTo(140, 640); g.lineTo(-80, 640); g.fill();
+  // garniture
+  g.fillStyle = lin(0, 620, 0, 1920, [[0, '#222C3A'], [0.5, '#1A2330'], [1, '#121924']]); g.fillRect(-300, 620, 1700, 1500);
+  rr(-300, 606, 1700, 34, 0, '#0C1118'); g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(-300, 640, 1700, 3);
+  g.strokeStyle = 'rgba(244,241,234,0.14)'; g.lineWidth = 3; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(-300, 700); g.lineTo(1400, 700); g.stroke(); g.setLineDash([]);
+  // montant de la poignée et bouton électrique
+  rr(630, 760, 180, 330, 46, '#111822'); g.fillStyle = lin(630, 0, 810, 0, [[0, 'rgba(255,255,255,0.10)'], [0.4, 'rgba(255,255,255,0)']]); g.beginPath(); g.roundRect(630, 760, 180, 330, 46); g.fill();
+  const p = o.press ?? 0, lit = o.btnLit ?? 0;
+  g.save(); g.translate(BTN[0], BTN[1] + 5 * p);
+  g.fillStyle = '#05080D'; g.beginPath(); g.arc(0, 0, 60, 0, TAU); g.fill();
+  g.fillStyle = lin(0, -52, 0, 52, [[0, p > 0.5 ? '#232D3A' : '#313D4D'], [1, '#1A222D']]); g.beginPath(); g.arc(0, 0, 50 - 3 * p, 0, TAU); g.fill();
+  g.strokeStyle = `rgba(244,241,234,${0.30 + 0.6 * lit})`; g.lineWidth = 6; g.lineJoin = 'round';   // pictogramme : une porte qui s'ouvre
+  g.beginPath(); g.roundRect(-20, -22, 26, 44, 4); g.stroke(); g.beginPath(); g.moveTo(10, -6); g.lineTo(26, 0); g.lineTo(10, 6); g.stroke();
+  g.restore();
+  // accoudoir : dessus (clair) et face
+  g.fillStyle = lin(0, 1060, 0, 1175, [[0, '#2E3948'], [1, '#232D3A']]); g.beginPath(); g.moveTo(90, 1060); g.lineTo(1400, 1060); g.lineTo(1400, 1175); g.lineTo(60, 1175); g.closePath(); g.fill();
+  rr(60, 1175, 1400, 96, 0, '#0E141C'); g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(60, 1175, 1400, 3);
+  // lève-vitres
+  rr(318, 1084, 300, 64, 14, '#0B1017');
+  for (let i = 0; i < 4; i++) { const x = 334 + i * 70; rr(x, 1094, 56, 44, 8, '#3A4656'); g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(x + 6, 1099, 44, 5); g.fillStyle = 'rgba(244,241,234,0.5)'; g.fillRect(x + 20, 1112, 16, 14); }
+  // la palette de secours, devant les lève-vitres
+  const up = o.lever ?? 0, hl = o.leverGlow ?? 0;
+  rr(168, 1086, 128, 60, 12, '#0B1017');
+  if (hl > 0.01) glow(LEV[0], LEV[1], 150, 'rgba(255,107,26,0.9)', 0.7 * hl);
+  g.save(); g.translate(178, 1138); g.rotate(-0.95 * up);
+  g.fillStyle = hl > 0.02 ? `rgb(${Math.round(58 + 197 * hl)},${Math.round(70 + 37 * hl)},${Math.round(86 - 60 * hl)})` : '#3A4656'; g.beginPath(); g.roundRect(0, -44, 108, 44, 9); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(8, -39, 92, 5); g.restore();
+  // bas de porte et vide-poche
+  rr(120, 1440, 860, 330, 30, '#0B1018'); g.fillStyle = lin(0, 1440, 0, 1560, [[0, 'rgba(0,0,0,0.6)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(120, 1440, 860, 120);
+  g.fillStyle = '#141B25'; g.beginPath(); g.moveTo(120, 1700); g.lineTo(980, 1700); g.lineTo(980, 1770); g.lineTo(120, 1770); g.closePath(); g.fill();   // fond du vide-poche
+  g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(120, 1700, 860, 3);
+  // cache et câble
+  const cv2 = o.cover ?? 0, ch = o.coverGlow ?? 0, tug = o.tug ?? 0;
+  rr(470, 1706, 190, 52, 8, '#05070B');
+  if (cv2 > 0.05) { const x0 = 620 - 150 * tug; g.strokeStyle = OR; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(660, 1740); g.lineTo(x0 + 40, 1738); g.stroke();
+    g.lineWidth = 11; g.beginPath(); g.ellipse(x0, 1722 - 6 * tug, 34, 26, 0, 0, TAU); g.stroke(); glow(x0, 1722, 130, 'rgba(255,107,26,0.9)', 0.5 * cv2); }
+  if (ch > 0.01) glow(COVER[0], 1730, 170, 'rgba(255,107,26,0.9)', 0.55 * ch * (1 - cv2));
+  g.save(); g.translate(660, 1706); g.rotate(1.25 * cv2); g.fillStyle = ch > 0.02 && cv2 < 0.05 ? '#4A3A30' : '#252E3B'; g.beginPath(); g.roundRect(-190, 0, 190, 50, 8); g.fill(); g.fillStyle = 'rgba(255,255,255,0.16)'; g.fillRect(-184, 4, 178, 4); g.restore();
+  rr(440, 1722, 22, 22, 6, '#020305');                 // la fente devant le cache
+  // la porte s'entrouvre : un trait de lumière au bord
+  const op = o.open ?? 0; if (op > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(1010 - 60 * op, 0, 1100, 0, [[0, 'rgba(255,236,205,0)'], [1, `rgba(255,236,205,${0.9 * op})`]]); g.fillRect(940, -300, 400, 2500); g.restore(); }
+  // nuit ou plafonnier
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(3,5,10,${0.26 * (1 - L)})`; g.fillRect(0, 0, 1080, 1920);
+  if (L > 0.02) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(540, -100, 0, 1500, [[0, `rgba(255,214,160,${0.30 * L})`], [1, 'rgba(0,0,0,0)']]); g.fillRect(0, 0, 1080, 1920); } g.restore();
+}
+const view = (z, cx, cy, f) => { g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-cx, -cy); f(); g.restore(); };
+// ------------------------------------------------------------------ plans
+function shotA(t) {
+  const z = 1.75 + 0.1 * sm(0, T.X, t), p = press(t);
+  view(z, 690, 880, () => { door(t, { light: cabinLight(t), press: p, btnLit: t < T.dead ? 1 : 0 });
+    const a = ss(1.9, 2.6, t), k = T.P.reduce((s, x) => s + (t > x ? 1 : 0), 0);
+    finger(BTN[0] + 14 + 70 * (1 - a) + 26 * (1 - p), BTN[1] + 40 + 90 * (1 - a) + 18 * (1 - p) + (k > 1 ? 3 * Math.sin(t * 50) * p : 0), 0.62, a); });
+}
+function wire(pts, col, w, dashOff) { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; if (dashOff !== undefined) { g.setLineDash([16, 14]); g.lineDashOffset = dashOff; } g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.setLineDash([]); }
+const WIRE = [[720, 872], [720, 990], [880, 990], [880, 930], [940, 930]], BATT = [410, 900];
+function latch(x, y, open, col = 'rgba(244,241,234,0.85)') { g.save(); g.translate(x, y); g.strokeStyle = col; g.lineWidth = 7; g.lineJoin = 'round'; g.beginPath(); g.roundRect(-46, -70, 110, 140, 14); g.stroke();
+  g.save(); g.translate(20, 0); g.rotate(-0.9 * open); g.beginPath(); g.arc(0, 0, 34, 0.5, TAU - 0.5); g.stroke(); g.beginPath(); g.moveTo(0, 0); g.lineTo(44, 0); g.stroke(); g.restore();
+  g.beginPath(); g.arc(-20, -40, 14, 0, TAU); g.stroke(); g.restore(); }
+function shotX(t) {
+  const u = t - T.X, z = 1.3 + 0.05 * sm(T.X, T.H, t);
+  view(z, 665, 900, () => { door(t, { light: 0, press: press(t) }); g.save(); g.fillStyle = 'rgba(3,6,11,0.72)'; g.fillRect(-400, -400, 2000, 2800); g.restore();
+    const a = ss(0.05, 0.4, u);
+    g.save(); g.globalAlpha = a;
+    g.strokeStyle = 'rgba(244,241,234,0.9)'; g.lineWidth = 7; g.beginPath(); g.arc(BTN[0], BTN[1], 58, 0, TAU); g.stroke();
+    wire(WIRE, 'rgba(244,241,234,0.30)', 7, 0); latch(LATCH[0], LATCH[1], 0);
+    wire([[BATT[0] + 80, BATT[1]], [560, BATT[1]], [560, 990], [720, 990]], 'rgba(244,241,234,0.30)', 7, 0);
+    // la batterie 12 V, vide
+    const bl = t >= T.batt ? 0.35 + 0.65 * (Math.sin((t - T.batt) * 12) > 0 ? 1 : 0) : 0.6;
+    g.strokeStyle = `rgba(244,241,234,${bl})`; g.lineWidth = 8; g.beginPath(); g.roundRect(BATT[0] - 80, BATT[1] - 50, 160, 100, 12); g.stroke(); rr(BATT[0] - 52, BATT[1] - 66, 30, 16, 4, `rgba(244,241,234,${bl})`); rr(BATT[0] + 22, BATT[1] - 66, 30, 16, 4, `rgba(244,241,234,${bl})`);
+    g.fillStyle = `rgba(244,241,234,${0.5 * bl})`; g.fillRect(BATT[0] - 64, BATT[1] + 14, 14, 22);     // une seule barre, presque rien
+    if (t >= T.batt) { g.strokeStyle = `rgba(244,241,234,${bl})`; g.lineWidth = 9; g.beginPath(); g.moveTo(BATT[0] - 30, BATT[1] - 30); g.lineTo(BATT[0] + 50, BATT[1] + 30); g.stroke(); }
+    // l'impulsion part du bouton et meurt dans le fil
+    const pu = t - T.pX; if (pu > 0 && pu < 1.1) { const d = 150 * (1 - Math.exp(-pu * 3)), fade = 1 - ss(0.35, 1.0, pu); glow(720, 872 + Math.min(d, 118), 46, 'rgba(244,241,234,1)', 0.9 * fade); }
+    g.restore();
+    finger(BTN[0] + 14 + 26 * (1 - press(t)), BTN[1] + 40 + 18 * (1 - press(t)), 0.62, 0.9); });
+}
+function shotH(t) {
+  const u = sm(T.H, T.F, t), hl = ss(T.glow, T.glow + 0.35, t) * (0.75 + 0.25 * Math.sin((t - T.glow) * 9));
+  view(1.02 + 0.5 * sm(T.glow - 0.2, T.F + 0.2, t), lerp(560, 330, sm(T.glow - 0.2, T.F + 0.2, t)), lerp(1000, 1090, sm(T.glow - 0.2, T.F + 0.2, t)), () => door(t, { light: 0, leverGlow: hl }));
+  dark(0.35 * (1 - ss(T.glow, T.glow + 0.3, t)));
+}
+function shotF(t) {
+  const up = ss(T.pull, T.pull + 0.22, t) + 0.12 * jolt(t, T.pull + 0.22, 1, 30, 10), op = ss(T.open1, T.open1 + 0.25, t);
+  const hl = 0.55 + 0.45 * ss(V.lever - 0.1, V.lever + 0.2, t);
+  view(2.4 + 0.12 * sm(T.F, T.B, t), 345, 1090, () => { door(t, { light: 0.25 * op, lever: cl(up), leverGlow: hl, open: op });
+    if (t > V.front - 0.1) { const a = ss(V.front - 0.1, V.front + 0.3, t) * (1 - ss(T.pull - 0.5, T.pull - 0.2, t)); g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(244,241,234,0.9)'; g.lineWidth = 4; g.setLineDash([10, 8]); g.beginPath(); g.roundRect(310, 1076, 316, 80, 16); g.stroke(); g.setLineDash([]); g.restore(); }
+    const a = ss(T.pull - 0.55, T.pull - 0.1, t), lift = 46 * cl(up);
+    finger(262 + 60 * (1 - a), 1100 - lift - 80 * (1 - a), -0.8, a, 420); });
+  tag('TESLA  ·  front door', ss(T.F + 0.1, T.F + 0.4, t));
+  flash(0.35 * (t >= T.open1 ? Math.exp(-(t - T.open1) * 7) : 0));
+}
+function shotB(t) {
+  const ch = ss(T.B + 0.25, T.B + 0.6, t), cv2 = ss(T.cover, T.cover + 0.45, t), tug = ss(T.tug, T.tug + 0.2, t) + 0.1 * jolt(t, T.tug + 0.2, 1, 30, 10), op = ss(T.open2, T.open2 + 0.25, t);
+  const z = lerp(1.25, 2.9, sm(T.B, V.under + 0.4, t));
+  g.save(); g.translate(1080, 0); g.scale(-1, 1);       // la porte arrière : même garniture, vue en miroir
+  view(z, lerp(560, 545, sm(T.B, V.under + 0.4, t)), lerp(1500, 1690, sm(T.B, V.under + 0.4, t)), () => { door(t, { light: 0.25 * op, coverGlow: ch, cover: cv2, tug: cl(tug), open: op });
+    const a = ss(T.cover - 0.5, T.cover - 0.05, t), fx = 440 + 70 * (1 - a) + (t >= T.cable ? lerp(0, 150, ss(T.cable, T.cable + 0.3, t)) - 150 * cl(tug) : 0);
+    finger(fx, 1760 + 60 * (1 - a) - 14 * cv2, -0.55 + 3.6, a * 0.97, 420); });
+  g.restore();
+  tag('TESLA  ·  rear door', ss(T.B + 0.1, T.B + 0.4, t));
+  flash(0.35 * (t >= T.open2 ? Math.exp(-(t - T.open2) * 7) : 0));
+}
+function shotL(t) {
+  // Lexus e-Latch : une commande dans la poignée, tirée deux fois vers soi
+  const p1 = ss(T.L1 - 0.06, T.L1 + 0.04, t) * (1 - ss(T.L1 + 0.1, T.L1 + 0.22, t)), p2 = ss(T.L2 - 0.06, T.L2 + 0.04, t) * (1 - 0.4 * ss(T.L2 + 0.2, T.L2 + 0.4, t)), p = Math.max(p1, p2), op = ss(T.open3, T.open3 + 0.25, t);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#1C2532'], [0.6, '#151C27'], [1, '#0E131B']]); g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(244,241,234,0.12)'; g.lineWidth = 3; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(0, 520); g.lineTo(1080, 520); g.stroke(); g.setLineDash([]);
+  rr(150, 720, 780, 400, 70, '#070A0F'); g.fillStyle = lin(0, 720, 0, 860, [[0, 'rgba(0,0,0,0.7)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(150, 720, 780, 140);
+  glow(540, 930, 420, 'rgba(255,107,26,0.9)', 0.35 + 0.35 * p);
+  g.save(); g.translate(540, 930); g.scale(1 + 0.07 * p, 1 + 0.07 * p); g.translate(0, 16 * p);
+  g.fillStyle = lin(0, -90, 0, 90, [[0, '#FF8A3D'], [1, '#D9520C']]); g.beginPath(); g.roundRect(-290, -86, 580, 172, 40); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.28)'; g.beginPath(); g.roundRect(-268, -72, 536, 16, 8); g.fill(); g.fillStyle = 'rgba(0,0,0,0.22)'; g.beginPath(); g.roundRect(-290, 46 - 30 * p, 580, 40 + 30 * p, [0, 0, 40, 40]); g.fill(); g.restore();
+  // deux pastilles : un, deux
+  [T.L1, T.L2].forEach((k, i) => { const on = ss(k, k + 0.08, t), x = 480 + i * 120; g.fillStyle = on > 0.5 ? CREAM : 'rgba(244,241,234,0.18)'; g.beginPath(); g.arc(x, 1290, 30 + 10 * (t >= k ? Math.exp(-(t - k) * 8) : 0), 0, TAU); g.fill(); });
+  const a = ss(T.L, T.L + 0.35, t); finger(600 + 80 * (1 - a), 1010 + 16 * p + 120 * (1 - a), 0.75, a, 560);
+  if (op > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(960 - 80 * op, 0, 1080, 0, [[0, 'rgba(255,236,205,0)'], [1, `rgba(255,236,205,${0.9 * op})`]]); g.fillRect(800, 0, 280, 1920); g.restore(); }
+  tag('LEXUS  ·  e-Latch', ss(T.L + 0.05, T.L + 0.3, t));
+  flash(0.3 * (t >= T.open3 ? Math.exp(-(t - T.open3) * 7) : 0));
+}
+function shotG(t) {
+  const hl = 0.75 + 0.25 * Math.sin((t - T.G) * 5);
+  view(1.9 - 0.25 * sm(T.G, T.end, t), 420, 1040, () => door(t, { light: 0, leverGlow: hl }));
+}
+function scene(t) {
+  if (t < T.X) shotA(t); else if (t < T.H) shotX(t); else if (t < T.F) shotH(t); else if (t < T.B) shotF(t); else if (t < T.L) shotB(t); else if (t < T.G) shotL(t); else shotG(t);
+  [T.X, T.F, T.B, T.L, T.G].forEach(k => { if (t >= k) flash(0.4 * (1 - ss(0, 0.18, t - k))); });
+  vignette(0.42);
+}
+// ------------------------------------------------------------------ sous-titres (bas, le mot clé en orange)
+function subCap(str, t, a, b, nxt) {
+  const e = Math.min(b + 0.12, nxt - 0.01); const al = ss(a - 0.02, a + 0.03, t) * (1 - ss(e - 0.05, e, t)); if (al < 0.01) return;
+  const pp = 1 + 0.10 * (1 - sm(a, a + 0.16, t)), size = 78, y = 1450, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 940 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  const each = f => { let x = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, x); x += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, x) => g.strokeText(w, x, 0)); g.shadowColor = 'transparent';
+  each((w, hi, x) => { g.fillStyle = hi ? OR : '#FFFFFF'; g.fillText(w, x, 0); });
+  g.restore();
+}
+const EV = [['dead', T.dead], ...T.P.map(k => ['press', k]), ['X', T.X], ['pressX', T.pX], ['batt', T.batt], ['H', T.H], ['glow', T.glow], ['F', T.F], ['pull', T.pull + 0.2], ['open', T.open1],
+  ['B', T.B], ['cover', T.cover], ['tug', T.tug + 0.18], ['open', T.open2], ['L', T.L], ['lex', T.L1], ['lex', T.L2], ['open', T.open3], ['G', T.G]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) });
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  scene(t);
+  grain(Math.floor(t * 12), 0.035);
+  if (!MUET) SEGS.forEach(([a, b, s], i) => subCap(s, t, a, b, i + 1 < SEGS.length ? SEGS[i + 1][0] : 99));
+}
+window.draw = draw; draw(0);
+</script></body></html>

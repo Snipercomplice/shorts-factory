@@ -4,6 +4,7 @@ Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une ac
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
 - Reel « le bouton du frein à main » (`videos/frein_bouton/FreinBouton_Instagram.mp4`, 30,4 s) : programmé dimanche 22/11 à 13:00 Bruxelles sous la validation par lot ; le regarder si tu veux, « attends » ou « tue le frein » l'arrête ; fil « Appliquer la science du partage à nos Reels »
+- Reel « la sortie cachée des portes électriques » (`videos/porte_secours/SortieCachee_Instagram.mp4`, 28,8 s) : programmé dimanche 22/11 à 18:30 Bruxelles sous la validation par lot ; écouter si « Lexus » est bien dit ; « attends » ou « tue la porte » l'arrête ; fil « Appliquer la science du partage à nos Reels »
 - Reel « le compteur qui ment » (en ligne sur Instagram le 21/11 à 11:33 Bruxelles, avec la barre de temps) : écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant de voir les chiffres ; fil « Confectionner le Reel qui perce »
 - Reels d'essai (montrés d'abord à des non-abonnés) : à ta prochaine publication dans l'appli, regarder si l'option « Reel d'essai » apparaît, et dire si un essai compte dans les 3 Reels/jour ; fil « Vérifier le conseil sur Reels consécutifs et couverture »
 - Reel « boîte noire » (en ligne sur Instagram le 20/11 à 21:20 Bruxelles) : écrire ta tranche de pronostic à H+24 (< 3 k, 3-10 k, > 10 k) avant de voir les chiffres ; fil « Confectionner le Reel qui perce »
