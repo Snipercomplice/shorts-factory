@@ -168,6 +168,8 @@ La règle en vigueur est `recette.md` (chaîne de six étapes, en test depuis le
 - **Bras en bâton, plans en perspective mal dessinés** : « c'est pas beau ». *Préférence de h.*
 - **Erreur glissée exprès pour faire commenter** (« loi de Cunningham », un adage) : refusée, contraire à l'exactitude.
   Version gardée : une vraie question laissée ouverte, réponse sourcée en commentaire.
+- **Rétention prise pour un gage de distribution** : boîte noire (21/11) = 64 % regardé, balayage 27,7 %, 5 011 vues à
+  H+24 ; buée = balayage 34 %, 43 k. *Observation (n = 2 paires), créneaux différents.*
 - **Fin qui s'annonce** (récapitulatif parlé, « règle de papa » après la réponse) : clé morte, 8 s de fin. *Observation.*
 
 ## E. À explorer (rien encore chez nous)

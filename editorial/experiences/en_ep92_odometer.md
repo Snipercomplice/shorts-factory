@@ -30,12 +30,14 @@ Créée avant publication (hypothèses), à compléter à H+3, H+24, H+72. Statu
 - Pronostic de h : à écrire avant publication.
 
 ## Publication
-Feu vert de h : 21/11 00:50 (carte « Avec barre, samedi 14:05 »), puis 11:29 « ok! publie la maintenant stp » · IG en ligne samedi 21/11 11:33, FB 11:42 (heure de Paris) · pronostic de h : non écrit · autres Reels du même jour : à compléter
+Feu vert de h : 21/11 00:50 (carte « Avec barre, samedi 14:05 »), puis 11:29 « ok! publie la maintenant stp » · IG en ligne samedi 21/11 11:33, FB 11:42 (heure de Paris) · pronostic de h : non écrit (chiffres vus par h avant) · autres Reels du même jour : clé partie (17:47)
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Enregistrements | Partages | Abonnés | Source |
 |---|---|---|---|---|---|---|---|---|---|
-| H+3 | | | | | | | | | |
+| H+1,2 | 2 363 | 1 406 | 55 % / 16,7 s | 26,2 % (balayage) | 21 | 1 | 0 | | stats_reels.csv 21/11 11:43Z |
+| H+3,2 | 4 711 | 3 019 | 58 % / 17,7 s | 26,9 % (balayage) | 50 | 4 | 0 | | stats_reels.csv 21/11 13:45Z ; même âge : buée 13 641, flocon 6 330, boîte noire 3 646 |
+| H+9,9 | 11 802 | 8 251 | 58 % / 17,6 s | 28,6 % (balayage) | 134 | 12 | 3 (0,3 ‰) | 234 (compte) | stats_reels.csv 21/11 20:29Z ; 10 k passés vers H+8,4 |
 | H+24 | | | | | | | | | |
 | H+72 | | | | | | | | | |
 
