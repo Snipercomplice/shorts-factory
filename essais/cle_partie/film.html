@@ -46,7 +46,7 @@ T.P = V.mykey - 0.14;                            // le pic : le ciel
 T.E = V.if - 0.28; T.shut2 = T.E + 0.20; T.beepE = V.beep - 0.02;
 T.reach = V.door - 0.35; T.halt = V.dont - 0.05;           // le doigt part vers le bouton, s'arrête
 T.home = V.drive2 - 0.25;
-T.end = V.fin + 0.45;
+T.end = V.fin + 0.85;
 window.DUR = T.end; window.SHOTS = [0, T.P, T.E, T.end];
 // ------------------------------------------------------------------ aides
 function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
