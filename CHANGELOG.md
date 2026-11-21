@@ -1,4 +1,5 @@
 # Historique
+- 21/11 : recette en chaîne, l'étape 1 note le sujet (fort / moyen) au lieu de tuer tout sujet moyen (h : plus le sujet est moyen, plus le récit compte).
 - 21/11 : essai « seconde révélation » sur un Reel (h « ok on peut test ») et sujet élargi au-delà du conseil mécanique (h 23:00) ; `editorial/recette.md` et `en_vigueur.json`.
 - 21/11 : décorticage du Reel @voiture.expliquee « lignes de la vitre arrière » (`recherche/reel_Df9ogvMIPba/analyse.md`) : seconde révélation promise tôt, payée tard ; même forme visuelle que la nôtre.
 - 21/11 : recette en chaîne, la buée n'est plus l'étalon (h : « c'est pas une bible ») ; comparaison à plusieurs gagnants de formes différentes.
