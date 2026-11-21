@@ -44,3 +44,4 @@ Choisir quoi raconter. [← index](INDEX.md)
 | [Ép. 2 FR appareils : plan](/mnt/project-files/episodes/fr_long_02_appareils/plan.md) | format liste (référence « Cheat codes »), 8 modules, deux règles, 30 titres → 5, 3 miniatures « un élément qui tranche », ce que les juges ont changé (15/11) |
 | [Ép. 2 FR appareils : sources](/mnt/project-files/episodes/fr_long_02_appareils/sources.md) | 34 citations (guide ADEME déc. 2024, ministère, grille EDF 1/8/2026) ; euros recalculés à 0,2001 €/kWh (15/11) |
 | [Ép. 2 FR appareils : texte à relire](/mnt/project-files/episodes/fr_long_02_appareils/texte_a_relire.md) | texte dit (≈ 14:40 à 3,0 mots/s), contrôles et juges (15/11) |
+| [Lot 01 de sujets](../editorial/selection/2026-11-21_lot_01.md) ([copie projet](/mnt/project-files/pitchs/2026-11-21_lot_01.md)) | 21/11 : dix pitchs à accepter ou tuer par h (validation par lot), verdict de Claude écrit avant ; 2 sources lues, 8 à lire avant production |
