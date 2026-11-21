@@ -19,12 +19,14 @@ Tout le reste est une conséquence de cette phrase. Un Reel qu'on ne peut pas ra
 ## Les six étapes, dans l'ordre
 | # | On fabrique | Le test, un seul | Raté = | Ce que l'étape donne à la suivante |
 |---|---|---|---|---|
-| 1 | **Le sujet** : un truc que fait la voiture et que le conducteur ignore, avec un enjeu (corps, panne sur place, argent) et une source primaire | « Est-ce que je montrerais mon téléphone à quelqu'un pour ça ? » La réponse doit étonner même si l'objet est connu | sujet tué, on n'écrit rien | la phrase « regarde, ta voiture fait ça » |
+| 1 | **Le sujet** : un truc que fait la voiture et que le conducteur ignore, avec un enjeu (corps, panne sur place, argent) et une source primaire | « Est-ce que je montrerais mon téléphone à quelqu'un pour ça ? » La réponse doit étonner même si l'objet est connu | le sujet se note, il ne meurt pas d'office : **fort** (oui net) ou **moyen** (oui tiède). Faux, sans source ou sans enjeu : tué. Un sujet moyen passe si l'on sait déjà comment le raconter (voir ci-dessous) | la phrase « regarde, ta voiture fait ça » et la note fort / moyen |
 | 2 | **Le moment** : la seconde où le problème arrive, vue de là où on le vit le mieux (au volant, sous le capot, dehors, à la pompe, sur le siège passager) | Une image suffit pour être dedans : un vrai lieu, l'objet en cause, le problème déjà en cours, sans que l'image donne la réponse | on change de moment ou de point de vue, pas de sujet | l'image d'ouverture et la question que le spectateur se pose |
 | 3 | **La croyance** : ce que la narratrice a fait pendant des années, dit en « je » | Le spectateur se dit « moi aussi » ; personne ne lui prête une faute | le sujet était connu : retour à 1 | la fausse solution, à jouer à l'image |
 | 4 | **La preuve** : on entre dans l'objet, il change d'état deux fois (la fausse solution échoue, le vrai mécanisme apparaît) | Son coupé, chaque tranche de 5 s se décrit par un verbe : monte, gèle, serre, lâche | on redessine la preuve, on n'ajoute pas de texte | le geste devient évident |
 | 5 | **Le geste et son résultat** : un seul geste, le résultat se voit tout de suite, puis coupe en moins de 1,5 s | La question de l'étape 2 se ferme ici et pas avant | on raccourcit ce qui précède | la dernière image |
 | 6 | **La peau** : la voix (une amie ; repère 65-80 mots, 27-30 s, à ajuster au Reel), le décor (le lieu de l'étape 2, dessiné au niveau de nos Reels qui ont percé), le son (une ambiance, 2-3 sons nets), l'orange sur le seul objet clé, 2 textes à l'écran au plus | Planche côte à côte avec deux ou trois gagnants de formes différentes (pince, garage, volant v2, clé morte, buée), choisis parce qu'ils ressemblent à CE Reel : il tient à côté d'eux, sans les copier | on redessine avant de montrer | le film |
+
+**Sujet et récit se compensent (h 21/11 23:54) : « tant que c'est bien amené, bien raconté, les gens regardent ; le sujet est important, mais plus le sujet est moyen, plus la manière de le raconter compte ; un bon sujet bien raconté, bien dessiné, perce avec plus de chance que les autres. »** Conséquence : la note de l'étape 1 règle l'exigence des étapes 2 à 6. Sujet fort : la chaîne suffit. Sujet moyen : le pitch doit montrer en plus ce qui le rendra bien raconté (le moment, la croyance, la preuve dessinée), et le film ne sort que si les tests 2 à 6 passent sans réserve. Le pronostic se dit avec la note.
 
 Ce qui ne se dit jamais, à aucune étape : envoyer, partager, commenter. L'envie d'envoyer vient de l'étape 1.
 
@@ -54,7 +56,7 @@ Aucun Reel ne sert d'étalon. On compare à plusieurs gagnants parce qu'ils ne s
 
 Chaque nouveau Reel se juge sur ce qu'il doit faire au spectateur, pas sur sa ressemblance avec l'un d'eux. Si une forme absente de ce tableau sert mieux le sujet, on la prend.
 
-Le frein à main échoue à l'étape 1 (personne ne montre son téléphone pour ça). La v1 des portes passait 1 à 5 et échouait à 6.
+Le frein à main était un sujet moyen raconté sans rien de plus (étape 1 tiède, étapes 2 à 4 plates). La v1 des portes passait 1 à 5 et échouait à 6.
 
 ## Comment on s'en sert
 - **Pitch** = étapes 1 et 2 seulement : la phrase « regarde… », l'image d'ouverture dessinée, la première réplique. h dit oui ou non là.
