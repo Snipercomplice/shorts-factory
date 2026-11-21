@@ -63,5 +63,13 @@ Le frein à main échoue à l'étape 1 (personne ne montre son téléphone pour 
 
 Confiance de Claude que cette forme remonte le niveau : 55 %. Ce qui la ferait baisser : deux Reels qui passent les six tests et restent sous 5 k avec moins de 1 partage pour 1 000 vues.
 
+## Essai en cours : la seconde révélation (h 21/11 22:59 Bruxelles, « ok on peut test », sur un Reel)
+Tirée du Reel @voiture.expliquee « lignes de la vitre arrière » (`../recherche/reel_Df9ogvMIPba/analyse.md`). Elle n'ajoute pas d'étape, elle durcit trois tests :
+- **Étape 1** : l'objet porte deux « c'est fou », et le second, plus rare, se vérifie sur sa propre voiture dans les secondes qui suivent.
+- **Étapes 2 à 5** : le second est promis tôt (avant 5 s) et payé tard, après le geste ou avec lui ; c'est lui qui tient l'attente.
+- **Étape 6** : la durée suit les deux faits (40-55 s attendus) au lieu du repère 27-30 s.
+Sujet élargi (h 21/11 23:00 : « pense large, pas uniquement conseil mécanique, la voiture c'est vaste ») : tout ce que la voiture cache de croustillant (fabrication, loi, physique, histoire d'un objet du quotidien), pas seulement un réflexe faux à corriger.
+Mesure : ce Reel seul, à H+24, partages pour 1 000 vues contre la médiane (~1 ‰) ; il compte dans les 8 de la recette.
+
 ## Règles hors écriture, inchangées
 Source primaire lue avant production ; droits (Mixkit, pas de CC BY) ; rien ne sort sans que h ait vu le film tant qu'il n'a pas dit que le niveau est revenu (21/11) ; 2 Reels par jour au plus ; jamais juger avant H+24 ; pronostic de h avant publication.
