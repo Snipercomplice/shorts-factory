@@ -14,6 +14,8 @@
 //     "lignes": ["SCISSORS", "*FOR A SEATBELT?*"],   // 1 à 3 lignes ; *…* = mot clé encadré orange (un seul)
 //     "zoom": 1.0, "cx": 0.5, "cy": 0.55 }           // facultatif : recadrage du fond (centre en fraction de l'image)
 //
+// Essai série (h 22/11) : si publication.json a un bloc "serie" {nom, n}, « NOM  #n » remplace le nom du compte en bas.
+//
 // Contrôles (ALERTE = corriger avant de montrer à h) :
 //   - tout le texte dans la zone 3:4 que la grille montre (y 240-1680 sur 1920) ;
 //   - corps du titre ≥ 96 px (≈ 9 pt sur une case de grille de 130 pt) : sinon texte trop long, le raccourcir ;
@@ -86,7 +88,13 @@ img.onload = async () => {
   }
   x.font = "700 34px Inter, Arial, sans-serif"; x.fillStyle = "rgba(244,241,234,0.85)";
   x.shadowColor = "rgba(0,0,0,0.7)"; x.shadowBlur = 10;
-  x.fillText("@underthehood1.cars", W / 2, ZONE[1] - 60);
+  if (cfg.serie && cfg.serie.nom) {   // essai série (h 22/11) : la grille du profil montre une série numérotée
+    x.font = "900 46px Inter, Arial, sans-serif"; x.fillStyle = C.creme;
+    const nom = String(cfg.serie.nom).toUpperCase() + "  ", num = "#" + cfg.serie.n;
+    const wn = x.measureText(nom).width, wt = wn + x.measureText(num).width;
+    x.textAlign = "left"; x.fillText(nom, W / 2 - wt / 2, ZONE[1] - 60);
+    x.fillStyle = C.orange; x.fillText(num, W / 2 - wt / 2 + wn, ZONE[1] - 60); x.textAlign = "center";
+  } else x.fillText("@underthehood1.cars", W / 2, ZONE[1] - 60);
   window.MESURE = { px, haut: boites[0][0], bas: boites[boites.length - 1][1], mots: lignes.filter((l) => l.mot).length, n: lignes.length };
 };
 img.src = ${JSON.stringify(fondUrl)};
@@ -96,7 +104,7 @@ img.src = ${JSON.stringify(fondUrl)};
 async function couverture(ep) {
   const eid = path.basename(path.resolve(ep));
   const pub = JSON.parse(fs.readFileSync(path.join(ep, "publication.json"), "utf8"));
-  const cfg = pub.couverture;
+  const cfg = pub.couverture ? { ...pub.couverture, serie: pub.serie } : null;
   if (!cfg || !cfg.lignes) { console.error(`${eid} : pas de bloc "couverture" dans publication.json`); process.exit(2); }
   let video = opt("--video", null);
   if (!video) {

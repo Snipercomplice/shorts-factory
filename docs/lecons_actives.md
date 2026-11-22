@@ -18,7 +18,7 @@ En vigueur au 20/11/2026. Plafond 8 000 octets. Historique : `lecons_archive.md`
 - Heures en heure de Paris pour h ; créneaux de publication comptés en journée de New York (3 Reels/jour au plus).
 - Un fil = un sujet. Envoyer le résultat à h dès qu'il est prêt, ranger le dépôt ensuite. Coût d'un fil = contexte × nombre d'appels : peu d'appels, peu de gros fichiers lus (un rendu coûte 0 token). Au plus 3-4 agents à la fois, aucun balayage quand un index répond.
 - Avant de produire : `list_threads` ; la dernière consigne de h sur le même projet ou la même vidéo s'applique, quel que soit le fil où elle a été écrite ; un seul fil de production à la fois.
-- Juger son propre travail comme h : une réussite technique n'est pas une réussite artistique. Mon autoévaluation est trop haute ; une lecture à l'aveugle trouve le défaut principal (la lancer quand le montage est jugé prêt).
+- Juger son travail comme h, sans attendre sa relance (h 22/11) : avant d'envoyer une analyse, écrire ce que l'auteur VEUT dire, si j'ai toutes ses fonctions ou la plus facile, l'objection de h. Autoévaluation trop haute : lecture à l'aveugle du montage prêt.
 - Laisser h finir d'évaluer (toutes les prises, toute la vidéo) avant de réécrire.
 - Ne pas rejeter une idée de h sur sa forme : chercher sa version honnête et testable (rejet seulement pour CGU ou tromperie).
 - **Fonctions, pas formules** (h 19/11) : consigne, recette, méthode tierce se lisent en fonctions (ce que la phrase ou l'image fait au spectateur) ; la tournure suit ce que ce Reel demande (la même si elle sert), sans règle.

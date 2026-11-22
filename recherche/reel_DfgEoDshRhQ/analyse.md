@@ -39,9 +39,29 @@ raison de revenir), non démontré. Confiance que la série explique ×4 en abon
   Nous convertissons 12 fois moins que son contre-exemple. C'est le chiffre utile de ce Reel.
 - Pourquoi c'est notre problème : l'écart de niveau avec @voiture.expliquee vient surtout du compte (40 k abonnés
   contre 237). Sans abonnés, chaque Reel repart de zéro.
-- Fonction à tester (pas formule) : donner au spectateur une raison visible de revenir, c'est-à-dire un repère
-  récurrent reconnaissable dès 0,3 s (rejoint l'objectif « différenciation / vache rose » de h, 20/11). Forme libre :
-  un nom de série, un numéro, un même objet d'ouverture. Ne touche ni au sujet ni au récit.
+- Fonction à tester : voir la section suivante (première version, un simple badge, corrigée après la relance de h).
+
+## Ce qu'il veut dire, pas seulement ce qu'il dit (ajouté après h 22/11 01:24 « tu es sûr que c'est ça qu'il veut dire ? »)
+1. **Son idée** (légende : « tell people who it's for and what they'll get… give them a reason to want the next
+   episode ») : une série fait trois choses, un contenant fixe, une promesse de ce qu'on y gagne, l'envie du prochain
+   épisode. On s'abonne pour la suite, pas pour un Reel. Son Reel à 58 k abonnés était un « épisode 1 » : le spectateur
+   savait qu'un épisode 2 viendrait. La première lecture de Claude (un badge) ne prenait que le contenant.
+2. **Son intention** : récolter des « series » en commentaire (DM automatique) pour placer son guide ; `#trialreels`
+   indique qu'il teste ce Reel auprès de non-abonnés. Le Reel est une publicité honnête pour sa méthode : la preuve
+   (captures) sert à vendre, et le cas montré est le plus flatteur.
+3. **Ce qu'il ne dit pas** : l'abonnement passe par une visite du profil. Le visiteur voit la grille ; une grille de
+   couvertures numérotées montre qu'une série existe et continue. Donc le numéro doit être sur la couverture, pas
+   seulement dans le film.
+4. **Objection que h ferait** : « nos Reels sont déjà une série de fait (même promesse), et on a 237 abonnés ». Réponse :
+   oui, mais elle est invisible (aucun nom, aucun numéro) et aucun Reel n'annonce le suivant ; l'essai change ces deux
+   choses-là et rien d'autre, ce qui permet de lire l'effet.
+5. **Ce qui pourrait l'annuler** : notre public (18-34 ans, non spécialistes) suit peut-être moins une niche voiture
+   qu'un créateur suit un coach ; si le taux d'abonnement ne bouge pas sur 8 Reels, la conversion chez nous dépend
+   d'autre chose (visage, voix, personnage) et la série n'y peut rien.
+
+Essai retenu (h « Vas-y on peut ! » 01:22, nom choisi 01:24) : « WHAT YOUR CAR HIDES #N » dans le film et sur la
+couverture, dernière phrase qui nomme l'objet du prochain épisode (sujet déjà accepté), aucune consigne.
+
 - Ce qui ne s'applique pas : face caméra, 95 s, aimant « commente X » (zone grise IG, et h refuse les consignes
   d'envoi ; un « commente » est de la même famille).
 - Mesure : abonnés gagnés pour 1 000 vues (`mesures/abonnes.csv` relevé horaire) sur 8 Reels repérés contre les 8

@@ -104,6 +104,32 @@ def instagram_skip(media):
     _skip_nom[:] = [None]
     return None, None
 
+# 22/11 (essai série, h « Vas-y on peut ! ») : abonnés gagnés PAR Reel, si l'API les donne. La doc Meta liste
+# `follows` et `profile_visits` pour les publications du fil ; pour un Reel ce n'est pas sûr : chaque nom est essayé
+# une fois par passage, gardé s'il est accepté, oublié sinon. Résultat : mesures/abonnements_ig.csv (lu par
+# tools/conversion_abonnes.py). Sans réponse, la mesure retombe sur le compte entier, par jour.
+FOLLOW_CANDIDATS = ["follows", "profile_visits"]
+FOLLOW_CSV = os.path.join(ROOT, "mesures", "abonnements_ig.csv")
+_follow_ok = {m: None for m in FOLLOW_CANDIDATS}   # None = pas essayé ; True / False
+suivis = []
+
+def instagram_follows(media):
+    tok = jeton("instagram_token.json")
+    out = {}
+    if not tok:
+        return out
+    url = f"https://graph.instagram.com/v24.0/{media}/insights"
+    for m in FOLLOW_CANDIDATS:
+        if _follow_ok[m] is False:
+            continue
+        r, e = get(url, metric=m, access_token=tok)
+        if r and r.get("data"):
+            _follow_ok[m] = True
+            out[m] = r["data"][0]["values"][0]["value"]
+        else:
+            _follow_ok[m] = False
+    return out
+
 def facebook(video):
     tok = jeton("facebook_token.json")
     if not tok:
@@ -205,6 +231,11 @@ def releve(maintenant):
                 if nom:
                     skips.append({"releve": maintenant.isoformat(timespec="minutes"), "episode": eid,
                                   "heures": f"{h:.1f}", "metrique": nom, "valeur": val})
+                fv = instagram_follows(s["instagram_id"])
+                if fv:
+                    suivis.append({"releve": maintenant.isoformat(timespec="minutes"), "episode": eid,
+                                   "heures": f"{h:.1f}", "follows": fv.get("follows", ""),
+                                   "profile_visits": fv.get("profile_visits", "")})
     return lignes
 
 BILANS_MD = os.path.join(ROOT, "mesures", "bilans_reels.md")
@@ -287,6 +318,7 @@ if a.test:
         print("abonnés", x["plateforme"], x["abonnes"] if not x["erreur"] else f"ERREUR {x['erreur']}")
     print("taux de balayage 3 s (accroche) :", f"{skips[0]['metrique']} = {skips[0]['valeur']}" if skips
           else f"aucun des noms {SKIP_CANDIDATS} accepté par l'API")
+    print("abonnés par Reel :", {m: ok for m, ok in _follow_ok.items()}, suivis[:1])
     sys.exit()
 if os.path.exists(CSV) and not a.force:
     with open(CSV, encoding="utf-8") as f:
@@ -327,4 +359,12 @@ if skips:
             w.writeheader()
         w.writerows(skips)
     print(f"accroche : {len(skips)} lignes ajoutées à mesures/accroche_ig.csv ({skips[0]['metrique']})")
+if suivis:
+    neuf = not os.path.exists(FOLLOW_CSV)
+    with open(FOLLOW_CSV, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["releve", "episode", "heures", "follows", "profile_visits"])
+        if neuf:
+            w.writeheader()
+        w.writerows(suivis)
+    print(f"abonnés par Reel : {len(suivis)} lignes ajoutées à mesures/abonnements_ig.csv")
 sys.exit(CODE_SORTIE)
