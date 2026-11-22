@@ -46,6 +46,8 @@ def main():
     poser(fx, net(f"{S}/pack_v1/norm/maison_ratchet.wav", 200, 9000), e("ratchet"), 0.0, 0.6, -15, fi=0.002, fo=0.15)
     poser(fx, net(f"{S}/en_ep61_blowout/dry_pop.wav", 400, 10000), e("pop") + 0.066, 0.0, 0.25, -12, fi=0.0005, fo=0.08)
     poser(fx, net(f"{S}/en_ep65_dadsays/clic_metal.wav", 400, 12000), e("keyin") - 0.004, 0.0, 0.25, -16, fi=0.0005, fo=0.08, vitesse=0.85)
+    # ---- la goupille recule sous la clé (vue en coupe) : petit déclic sec
+    poser(fx, net(f"{S}/en_ep65_dadsays/clic_metal.wav", 1500, 12000), e("pinout"), 0.0, 0.2, -21, fi=0.0005, fo=0.06, vitesse=1.25)
     # ---- main sur le pommeau, glissement, puis net 3 : le levier tombe en N
     poser(fx, net(f"{S}/en_ep65_dadsays/feutre.wav", 300, 6000), e("grab"), 0.0, 0.3, -28, fi=0.01, fo=0.1)
     poser(fx, net(f"{S}/en_ep64_oilquiz/raclement_metal.wav", 200, 5000), e("slide"), 0.0, 0.5, -30, fi=0.02, fo=0.25, vitesse=1.2)

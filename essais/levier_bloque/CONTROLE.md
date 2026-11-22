@@ -1,4 +1,4 @@
-# Contrôle : le levier bloqué sur P (en_ep99_shiftlock), v1 du 22/11 soir
+# Contrôle : le levier bloqué sur P (en_ep99_shiftlock), v2 du 22/11 soir
 
 Premier film passé par les filtres de h du 22/11 soir : un geste visible, et les 3 images clés comprises à l'aveugle.
 
@@ -13,6 +13,11 @@ Premier film passé par les filtres de h du 22/11 soir : un geste visible, et le
   - main gauche posée sur le pommeau ;
   - clac renforcé dans les aigus.
 
+- **v2 (23:50).** Retour de h à 23:22 : « on a 0 contexte, les gens savent pas pourquoi tu te mets en N, pourquoi ça force ». J'avais écarté la vue en coupe (R20), à tort. Ajouts, sans toucher à la voix :
+  - une vue en coupe en incrustation sur « pulled harder » (6,6-8,3 s) : la tige du levier cogne une goupille d'acier, l'électroaimant n'est pas alimenté, batterie à 0 % ;
+  - la même vue sous la console sur « push the key in » (14,3-15,7 s) : la pointe de la clé chasse la goupille ;
+  - « IN P, THE WHEELS ARE LOCKED » à l'ouverture (3,6-5,4 s) et « IN N, IT ROLLS » quand la voiture roule (19,2-21,7 s).
+
 Durée : 25,4 s.
 
 Ce contrôle est exigé par `tools/verrou_regles.py` (règles `editorial/regles_film.json`).
@@ -25,7 +30,7 @@ Ce contrôle est exigé par `tools/verrou_regles.py` (règles `editorial/regles_
 | R02 | dessin comparé à 2-3 gagnants, jugé par Claude | fait : `comparaison_gagnants.jpg` met 5 images du film à côté de garage, volant v2 et buée. Verdict : au niveau du volant v2, gros plan sombre de même famille ; plus vivant grâce aux mains. Réserve : la console du gros plan est plus nue que la buée et le garage (peu de matière, moitié basse vide) |
 | R03 | lisible à 0,5 s, question ouverte | fait : à 0,5 s, son visage crispé, ses deux mains sur le levier, la dépanneuse et le dépanneur dans le pare-brise, avec le sous-titre « My battery died in a parking garage. ». Question : pourquoi le levier ne bouge pas ? La réponse arrive à 9,6 s |
 | R04 | orange sur l'objet clé seulement | fait : le liseré orange du cache (9,9-13,5 s), puis la fente orange. Mots clés en orange : « wouldn't leave park », « tiny cover », « key », « neutral », « manual way out ». Étiquette finale SHIFT LOCK RELEASE. Fond nuit |
-| R05 | deux textes au plus | fait : un sous-titre au plus, avec un repère : HANDBRAKE ON (12,4-13,3 s) ou, sur le plan final, SHIFT LOCK RELEASE et l'avertissement (3 éléments de 22,7 à 23,3 s, puis 2 après la fin de la voix) |
+| R05 | deux textes au plus | fait : un sous-titre au plus, avec un repère : IN P, THE WHEELS ARE LOCKED (3,6-5,4 s), la vue en coupe et son LOCK PIN (6,6-8,3 s et 14,3-15,7 s), HANDBRAKE ON (12,4-13,3 s), IN N, IT ROLLS (19,2-21,7 s) ou, sur le plan final, SHIFT LOCK RELEASE et l'avertissement (3 éléments de 22,7 à 23,3 s, puis 2 après la fin de la voix) |
 | R06 | chiffre sourcé | fait : aucun chiffre. Les faits sont tirés des manuels : Mazda MX-30 (batterie à plat, levier bloqué en P), Honda (frein de parking, clé dans la fente « shift lock release », passer en N), Toyota et Mazda CX-5 (cache, tournevis). L'écran dit « Spot and tool vary by car · check your manual ». Sources dans publication.json, lues le 22/11 |
 | R07 | aucune consigne d'envoi | fait : aucune phrase d'envoi, de partage ni d'abonnement, ni à l'écran ni dans la légende |
 | R08 | voix | fait : narratrice en « je », Kore, prise C (mot pour mot), 4,6 syllabes/s sans accélération TTS. Les pauses longues sont ramenées à 0,15-0,7 s (`voix/montage.py`) ; aucun mot mangé (spectateur : 0 manquant, « Hand brake » en deux mots) |
@@ -40,12 +45,12 @@ Ce contrôle est exigé par `tools/verrou_regles.py` (règles `editorial/regles_
 | R17 | geste en gros plan | fait : 12,4-17 s, sa main pousse la clé dans la fente, puis l'autre main prend le pommeau et le fait passer de P à N |
 | R18 | repère visuel qui évolue | fait : la lettre allumée de la grille passe de P à R puis à N pendant la preuve (16-17 s), et le cache passe du liseré orange à la fente ouverte |
 | R19 | étiquettes sur les pièces | fait : HANDBRAKE ON (12,4-13,3 s), SHIFT LOCK RELEASE sur la fente (22-25,4 s), grille P R N D toujours lisible |
-| R20 | coupe de l'objet | sans objet : le geste visible prime (R25, h 22/11 soir : « pas de mécanisme invisible à schématiser »). Le verrou électrique à l'intérieur n'est pas montré ; la voix le dit (« No power, no unlock ») |
+| R20 | coupe de l'objet | fait : vue en coupe du verrou, la goupille d'acier (orange) dans le cran de la tige, l'électroaimant et la batterie à 0 % (6,6-8,3 s), puis la pointe de la clé qui chasse la goupille (14,3-15,7 s). En v1, j'avais mis « sans objet » ; h a montré à 23:22 que sans elle il n'y avait aucun contexte. Compris à l'aveugle 2/2 (« jammed lever caused by the lock pin, the low battery ») |
 | R21 | contraste_pic et spectateur | fait : `contraste_pic.py` au clac (16,92 s) mesure une luminance ×2,41, un mouvement ×17,1 et un son +2,5 dB, 0 point à revoir. `spectateur.py`, lancé sans émotion ni événements (torch et transformers absents du conteneur), entend 7 phrases sans mot manquant (4,6 syll/s) et lit le texte à l'écran correctement |
 | R22 | couverture et série | fait : `episodes/en_ep99_shiftlock/images/couverture.jpg` (« STUCK IN PARK? / IT'S RIGHT THERE », image à 3,6 s). Logo de série #1 posé par `tools/repere_serie.mjs` (bloc `serie` de publication.json, sans phrase de suite) |
 | R23 | trois prises, choix de h | fait : prises A, B et C envoyées à h. Le montage suit C, la seule mot pour mot (B ajoute « And then » et répète « right next to the P » ; A lit le texte deux fois). Si h préfère A ou B à l'oreille, le montage est refait sur elle |
 | R24 | images clés jugées avant d'animer | fait : `images_cles.jpg` montre l'ouverture, le cache et le levier en N (images posées au pitch, avant l'animation) à côté de garage et volant v2. Verdict : au niveau sur l'ouverture (scène vivante, personnages, décor reconnu) ; gros plans comparables au volant v2 |
-| R25 | geste visible, 3 images comprises à l'aveugle | fait : le sujet est une main qui pousse une clé dans une fente puis bouge un levier. `aveugle.json` et `aveugle_passe2.json` portent sur les 3 images du film final (3,6, 14,9 et 17,3 s), 3/3 compris à chaque passe. Échecs avant correction : « robotic hands » (doigts segmentés, refaits) et « being towed » (intention reformulée : la dépanneuse est là) |
+| R25 | geste visible, 3 images comprises à l'aveugle | fait : le sujet est une main qui pousse une clé dans une fente puis bouge un levier. Sur les 3 images du film v2 (3,6, 14,9 et 17,3 s), deux passes. Passe 1 (`aveugle_passe1.json`) : 2/3, l'image 3 refusée parce que le juge prend des mains dessinées pour « une illustration ». Passe 2 (`aveugle.json`) : 3/3. Échecs avant correction : « robotic hands » (doigts segmentés, refaits) et « being towed » (intention reformulée : la dépanneuse est là) |
 
 ## Défauts connus
 

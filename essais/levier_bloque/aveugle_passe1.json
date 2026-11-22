@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "/tmp/claude-0/lev/k/k_3.6.png",
+   "attendu": "a woman in her car | cannot get the gear shifter out of Park while a tow truck is there for her car | a parking garage",
+   "vu": {
+    "who": "an upset woman sitting inside a car and a tow truck worker outside",
+    "what": "A woman struggles with her car's gear shifter while a tow truck prepares to tow her vehicle.",
+    "where": "inside a parking garage",
+    "focus": "the woman's hands trying to move the gear shifter",
+    "meaning": "The image conveys a stressful situation where a driver cannot shift her car out of park while being towed.",
+    "unclear": "why the shifter is stuck or what specific car mechanism is failing"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the woman, her struggle with the gear shifter as the tow truck prepares, and the parking garage setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/tmp/claude-0/lev/k/k_14.9.png",
+   "attendu": "a person's hand | pushes a car key into a small slot next to the P of the gear shifter, its little cover flipped open | the car's center console",
+   "vu": {
+    "who": "an illustrated person's hand",
+    "what": "A hand is inserting a car key into a shift lock release slot on a gear shifter console.",
+    "where": "next to a car gear shifter console",
+    "focus": "the car key being inserted into the slot",
+    "meaning": "This image demonstrates how to manually release a car's gear shifter using the physical key.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the hand, the action of inserting the key into the slot, and the gear shifter console."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/tmp/claude-0/lev/k/k_17.3.png",
+   "attendu": "a person's hands | one holds a key pushed into a small slot by the gear shifter, the other has moved the shifter from P to N | the car's center console",
+   "vu": {
+    "who": "an illustrated person",
+    "what": "a hand shifts a car gear selector to neutral while a key fob is held near a slot.",
+    "where": "on a car's center console display or graphic interface",
+    "focus": "the letter 'N' next to the gear shift",
+    "meaning": "the image illustrates how to shift a car into neutral.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": false,
+    "what": true,
+    "where": false,
+    "why": "The viewer mistook real hands for an illustration and a physical console for a graphic interface, but correctly identified the action of shifting into neutral."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}
