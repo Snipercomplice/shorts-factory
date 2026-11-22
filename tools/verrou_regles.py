@@ -8,7 +8,10 @@ Usage :
 Exige dans essais/<nom>/ :
   - CONTROLE.md : pour chaque id de editorial/regles_film.json, une ligne de tableau « | Rxx | … | fait : … | » ou
     « sans objet : … », avec au moins 12 caractères d'observation après les deux-points ;
-  - comparaison_gagnants.jpg plus récente que film.html (règle R02).
+  - comparaison_gagnants.jpg plus récente que film.html (règle R02) ;
+  - R02 jugé par Claude lui-même (h 22/11 18:32) : la ligne R02 contient « verdict : au niveau » et pas « en dessous »,
+    sauf « accord de h » écrit sur la ligne ;
+  - R24 (décor neuf) : si la ligne dit « fait », images_cles.jpg existe et la ligne contient « verdict : au niveau ».
 """
 import json, os, re, sys
 
@@ -27,6 +30,20 @@ def verifier(dossier):
         ok = any(re.search(r"(fait|sans objet)\s*:\s*(.{12,})", l, re.I) for l in lignes)
         if not ok:
             manque.append(f"{r['id']} : {r['regle']}")
+    def ligne(i):
+        return " ".join(l for l in texte.splitlines() if re.match(rf"\|\s*{i}\s*\|", l))
+    r02 = ligne("R02").lower()
+    if r02 and "accord de h" not in r02:
+        if "en dessous" in r02 or "below" in r02:
+            manque.append("R02 : Claude juge le dessin en dessous des gagnants ; refaire les images (ou « accord de h » écrit)")
+        elif not re.search(r"verdict\s*:\s*au niveau", r02):
+            manque.append("R02 : verdict de Claude absent (« verdict : au niveau » après comparaison)")
+    r24 = ligne("R24").lower()
+    if re.search(r"\|\s*fait\s*:", r24) or re.search(r"fait\s*:", r24) and "sans objet" not in r24:
+        if not os.path.exists(os.path.join(dossier, "images_cles.jpg")):
+            manque.append("R24 : images_cles.jpg absente (3 images au niveau final à côté de 2 gagnants, avant d'animer)")
+        if not re.search(r"verdict\s*:\s*au niveau", r24):
+            manque.append("R24 : verdict de Claude sur les images clés absent (« verdict : au niveau »)")
     film, cmp_ = os.path.join(dossier, "film.html"), os.path.join(dossier, "comparaison_gagnants.jpg")
     if not os.path.exists(cmp_):
         manque.append("R02 : comparaison_gagnants.jpg absente")
