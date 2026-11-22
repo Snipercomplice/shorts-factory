@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- Pitch « trouve le plus dangereux dans cette voiture » (essai « le spectateur agit », h 22/11 09:40 « je suis chaud essaie d'en faire un ») :
+     image d'ouverture seule, à faire juger par h avant production.
+     Vue de dessus d'une berline de nuit sur l'autoroute, toit retiré ; quatre personnes et des objets ; le spectateur cherche le danger.
+     La réponse (le passager arrière gauche n'a pas bouclé sa ceinture) est dans l'image mais rien ne la désigne.
+     Rendu : node tools/rendu_html.mjs essais/passager_arriere/ouverture.html x.mp4 --frames 0.5,2.5 --out essais/passager_arriere/img -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+window.DUR = 3;
+const ell = (x, y, a, b, rot, fill) => { g.beginPath(); g.ellipse(x, y, a, b, rot, 0, TAU); g.fillStyle = fill; g.fill(); };
+const poly = (pts, fill) => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill(); };
+
+function asphalt(t) {
+  g.fillStyle = '#0B0F15'; g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 900; i++) { const x = rnd(i) * 1080, y = rnd(i + 5) * 1920; g.fillStyle = `rgba(255,255,255,${0.02 + 0.03 * rnd(i + 9)})`; g.fillRect(x, y, 2, 2); }
+  // lignes de voie qui défilent (la voiture roule vite)
+  const off = (t * 1400) % 260;
+  [60, 1020].forEach(x => { for (let y = -260 + off; y < 1920; y += 260) { g.fillStyle = 'rgba(244,241,234,0.55)'; g.fillRect(x - 7, y, 14, 130); } });
+  // lumière des lampadaires qui passe sur la route
+  const ly = ((t * 900) % 1400) - 300;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  g.fillStyle = rad(1000, ly, 10, 520, [[0, 'rgba(255,205,140,0.16)'], [1, 'rgba(255,205,140,0)']]); g.fillRect(400, ly - 520, 680, 1040);
+  g.restore();
+}
+
+function seat(x, y, w, h, back) {
+  g.save(); shadow(18, 'rgba(0,0,0,0.55)', 0, 8);
+  rr(x, y, w, h, 34, '#232A35'); g.restore(); noShadow();
+  rr(x + 12, y + 10, w - 24, h * 0.62, 26, '#2B3340');          // assise
+  rr(x + 8, y + h * 0.68, w - 16, h * 0.30, 22, '#1D232C');      // dossier
+  if (back) rr(x + w / 2 - 44, y + h - 30, 88, 40, 16, '#1A1F27'); // appui-tête vu de dessus
+}
+
+function person(x, y, o) {
+  // vue de dessus : épaules, bras, tête, cheveux ; o.hair, o.top, o.lean
+  g.save(); g.translate(x, y); g.rotate(o.rot || 0);
+  ell(0, 34, 104, 54, 0, o.top);                                   // épaules
+  ell(-96, -6, 30, 62, 0.25, o.top); ell(96, -6, 30, 62, -0.25, o.top); // bras
+  ell(-86, -64, 24, 22, 0, '#C99A7B'); ell(86, -64, 24, 22, 0, '#C99A7B'); // mains
+  ell(0, 18, 50, 54, 0, '#C99A7B');                                // nuque
+  ell(0, 10, 56, 62, 0, o.hair);                                    // cheveux (dessus de la tête)
+  ell(-14, -10, 22, 18, 0.4, 'rgba(255,255,255,0.06)');
+  g.restore();
+}
+
+function beltOn(x, y, flip) {
+  // ceinture bouclée : sangle en diagonale sur l'épaule et le torse
+  g.save(); g.translate(x, y); if (flip) g.scale(-1, 1);
+  g.strokeStyle = '#4A515B'; g.lineWidth = 22; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-92, 70); g.lineTo(70, -40); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-88, 62); g.lineTo(70, -46); g.stroke();
+  g.restore();
+}
+
+function beltLoose(x, y) {
+  // ceinture non bouclée : sangle pendue contre le montant, boucle posée sur la banquette, pêne libre
+  g.strokeStyle = '#4A515B'; g.lineWidth = 20; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x - 150, y + 120); g.quadraticCurveTo(x - 168, y + 30, x - 150, y - 60); g.stroke();
+  rr(x - 166, y - 74, 34, 46, 8, '#8F959D');                       // pêne métallique
+  rr(x + 70, y + 40, 40, 30, 8, '#14181E'); ell(x + 90, y + 55, 9, 6, 0, '#3B424C'); // boucle vide
+}
+
+function cabin(t) {
+  const X = 170, Y = 300, W = 740, H = 1400;
+  // roues qui dépassent, rétroviseurs
+  [[X - 18, Y + 250], [X + W - 26, Y + 250], [X - 18, Y + H - 420], [X + W - 26, Y + H - 420]].forEach(([x, y]) => rr(x, y, 44, 190, 16, '#05070A'));
+  ell(X - 30, Y + 470, 46, 26, -0.3, '#151B24'); ell(X + W + 30, Y + 470, 46, 26, 0.3, '#151B24');
+  // carrosserie
+  g.save(); shadow(60, 'rgba(0,0,0,0.8)', 0, 30); rr(X, Y, W, H, 210, '#151B24'); g.restore(); noShadow();
+  rr(X + 16, Y + 16, W - 32, H - 32, 196, '#1B222D');
+  // lignes de portes
+  g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 4;
+  [Y + 860, Y + 1250].forEach(y => { g.beginPath(); g.moveTo(X + 16, y); g.lineTo(X + 40, y); g.moveTo(X + W - 40, y); g.lineTo(X + W - 16, y); g.stroke(); });
+  // capot et coffre suggérés
+  rr(X + 70, Y + 30, W - 140, 170, 110, '#18202A'); rr(X + 70, Y + H - 190, W - 140, 160, 100, '#18202A');
+  // pare-brise et lunette (bords)
+  poly([[X + 90, Y + 230], [X + W - 90, Y + 230], [X + W - 60, Y + 330], [X + 60, Y + 330]], 'rgba(120,160,200,0.18)');
+  poly([[X + 70, Y + H - 300], [X + W - 70, Y + H - 300], [X + W - 100, Y + H - 220], [X + 100, Y + H - 220]], 'rgba(120,160,200,0.14)');
+  // planche de bord
+  rr(X + 60, Y + 330, W - 120, 120, 40, '#0F141B');
+  // téléphone sur le tableau de bord, écran allumé
+  g.save(); g.translate(X + 470, Y + 380); g.rotate(-0.12); rr(-42, -26, 84, 52, 10, '#05070A'); rr(-36, -21, 72, 42, 7, '#3E6C9A'); g.restore();
+  // volant (conducteur à gauche)
+  g.strokeStyle = '#06080B'; g.lineWidth = 20; g.beginPath(); g.ellipse(X + 205, Y + 515, 100, 30, 0, 0, TAU); g.stroke();
+  // sièges avant
+  seat(X + 70, Y + 470, 270, 330, true); seat(X + W - 340, Y + 470, 270, 330, true);
+  // console, gobelet de café
+  rr(X + W / 2 - 50, Y + 470, 100, 380, 30, '#11161D');
+  ell(X + W / 2, Y + 560, 30, 30, 0, '#E9E4DA'); ell(X + W / 2, Y + 560, 24, 24, 0, '#D8D2C6'); ell(X + W / 2 + 10, Y + 552, 5, 5, 0, '#8A8378');
+  // banquette arrière
+  g.save(); shadow(18, 'rgba(0,0,0,0.55)', 0, 8); rr(X + 60, Y + 900, W - 120, 330, 40, '#232A35'); g.restore(); noShadow();
+  rr(X + 76, Y + 910, W - 152, 200, 30, '#2B3340'); rr(X + 70, Y + 1120, W - 140, 100, 26, '#1D232C');
+  // plage arrière : sac d'ordinateur
+  g.save(); g.translate(X + W - 230, Y + 1255); g.rotate(0.08); rr(-120, -38, 240, 76, 14, '#4A4F58'); rr(-112, -30, 224, 60, 10, '#3B4049'); g.strokeStyle = '#1E2229'; g.lineWidth = 8; g.beginPath(); g.moveTo(-60, -38); g.quadraticCurveTo(0, -80, 60, -38); g.stroke(); g.restore();
+  // bouteille d'eau au plancher avant passager
+  g.save(); g.translate(X + W - 160, Y + 860); g.rotate(1.2); rr(-46, -14, 92, 28, 12, 'rgba(160,200,230,0.45)'); rr(44, -8, 14, 16, 4, '#4E86B8'); g.restore();
+
+  // occupants
+  person(X + 205, Y + 610, { hair: '#2A1E17', top: '#384556' });            // conducteur
+  beltOn(X + 205, Y + 610, true);
+  g.strokeStyle = '#05070A'; g.lineWidth = 18; g.beginPath(); g.ellipse(X + 205, Y + 540, 104, 26, 0, Math.PI, TAU); g.stroke();
+  person(X + W - 205, Y + 620, { hair: '#6B4A2E', top: '#5A4A63' });        // passagère avant
+  beltOn(X + W - 205, Y + 620, false);
+  person(X + 205, Y + 1010, { hair: '#14110F', top: '#4B5A3E', rot: 0.06 }); // arrière gauche, derrière le conducteur : pas de ceinture
+  beltLoose(X + 205, Y + 1010);
+  person(X + W - 205, Y + 1010, { hair: '#B08A5A', top: '#3D4E5E' });       // arrière droit
+  beltOn(X + W - 205, Y + 1010, false);
+  // lueur du téléphone de l'arrière gauche (il regarde son écran, détendu)
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(X + 205, Y + 930, 4, 90, [[0, 'rgba(110,170,230,0.35)'], [1, 'rgba(110,170,230,0)']]); g.fillRect(X + 115, Y + 840, 180, 180); g.restore();
+  rr(X + 186, Y + 916, 40, 26, 6, '#6FA6DA');
+}
+
+function hud(t) {
+  // repère de série en haut (même place de 0 s à la fin)
+  g.save(); g.font = '800 40px Inter, Arial, sans-serif'; g.textAlign = 'center';
+  rr(270, 70, 540, 70, 35, 'rgba(14,22,33,0.85)'); g.fillStyle = CREAM; g.fillText('WHAT YOUR CAR HIDES #1', 540, 120); g.restore();
+  // la question au spectateur + barre de temps qui se vide (repère focal)
+  txt('Find what kills', 540, 205, 62, CREAM);
+  txt('the driver.', 540, 275, 62, CREAM);
+  const left = cl(1 - t / 3);
+  rr(240, 1755, 600, 22, 11, 'rgba(244,241,234,0.18)');
+  rr(240, 1755, 600 * left, 22, 11, CREAM);
+}
+
+window.draw = function (t) { g.clearRect(0, 0, 1080, 1920); asphalt(t); cabin(t); hud(t); };
+window.draw(0.5);
+</script></body></html>
