@@ -1,0 +1,35 @@
+{
+ "id": "piege-mascotte-decor-jour",
+ "nom": "Mascotte ou décor de jour dans les 3 premières secondes",
+ "type": "piege",
+ "etapes": [
+  2,
+  6
+ ],
+ "fonction": "Le Reel se lit comme un livre pour enfants : l'adulte passe.",
+ "quand": "—",
+ "eviter": "Visage de raton, ciel, arbres, station au soleil avant 3 s ; papa, s'il vient, après 15 s.",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.55,
+  "resume": "0 gagnant sur 7 contre 13 flops sur 20 (7 mascottes, 6 décors de jour).",
+  "sources": [
+   "recherche/2026-11-17_patterns_reels_perces.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep55_pumpstatic",
+   "en_ep22_premiumgas",
+   "en_ep37_mirrortab",
+   "en_ep35_acsmell",
+   "en_ep42_downhill",
+   "en_ep43_wheellock",
+   "en_ep65_dadsays"
+  ],
+  "complet": true
+ },
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

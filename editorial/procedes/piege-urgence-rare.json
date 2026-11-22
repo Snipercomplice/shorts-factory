@@ -1,0 +1,36 @@
+{
+ "id": "piege-urgence-rare",
+ "nom": "Urgence rare dans une vie",
+ "type": "piege",
+ "etapes": [
+  1
+ ],
+ "fonction": "Le spectateur ne se projette pas : il ne vivra peut-être jamais la situation, donc il ne retient ni n'envoie.",
+ "quand": "—",
+ "eviter": "Descente longue, pneu qui éclate, volant bloqué, enlisé, voiture dans l'eau : sauf si l'histoire porte autre chose.",
+ "sujets_pour": [
+  "urgence_rare"
+ ],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.6,
+  "resume": "Période pince : les perdants étaient rares dans la vie (descente, volant, pneu, enlisé) ; frein de secours entre les deux (1,9 ‰).",
+  "sources": [
+   "recherche/2026-11-18_methode_pince.md",
+   "recherche/2026-11-17_patterns_reels_perces.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep42_downhill",
+   "en_ep43_wheellock",
+   "en_ep61_blowout",
+   "en_ep52_stucksnow",
+   "en_ep31_secondstart"
+  ],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

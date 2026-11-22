@@ -13,6 +13,9 @@ Exige dans essais/<nom>/ :
     sauf « accord de h » écrit sur la ligne ;
   - R24 (décor neuf) : si la ligne dit « fait », images_cles.jpg existe et la ligne contient « verdict : au niveau ».
   - R25 (h 22/11 soir) : aveugle.json (tools/lisibilite_aveugle.py) avec "ok": true, sauf « accord de h » sur la ligne R25.
+Avertissement, non bloquant (22/11, base de procédés) : CONTROLE.md sans ligne « Procédés : id1, id2 » (fiches de
+editorial/procedes/ retenues pour ce film, ou « Procédés : aucun ») ; sans elle, tools/procedes.py bilan ne peut pas
+relier le Reel à ses procédés. Devient bloquant seulement si h le décide (entrée dans regles_film.json).
 """
 import json, os, re, sys
 
@@ -63,6 +66,9 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     m = verifier(sys.argv[1].rstrip("/"))
+    ctl = os.path.join(sys.argv[1].rstrip("/"), "CONTROLE.md")
+    if os.path.exists(ctl) and not re.search(r"^\s*[-*|]?\s*Procédés\s*:", open(ctl).read(), re.M | re.I):
+        print("avertissement (non bloquant) : CONTROLE.md sans ligne « Procédés : … » (tools/procedes.py brief)")
     if m:
         print("VERROU : export refusé, règles non tenues :\n  - " + "\n  - ".join(m))
         sys.exit(1)

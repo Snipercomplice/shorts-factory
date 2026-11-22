@@ -1,5 +1,7 @@
 # Bibliothèque créative : mécanismes
 
+**22/11/2026 : ce répertoire passe en fiches dans `procedes/` (base où le moteur pioche par étape, `tools/procedes.py`). Ne plus l'enrichir ici ; un mécanisme migré reçoit sa fiche avec sa source.**
+
 Un **répertoire** d'angles et de procédés, pas un menu obligatoire. Chaque mécanisme dit ce qu'il provoque dans la tête du
 spectateur, où on l'a vu marcher, ce qu'on en a fait, ses limites et son **statut chez nous** :
 *observé ailleurs* → *essayé (n = 1)* → *tendance (n ≥ 2, même sens, comparé au même âge)* → *règle validée (h)*.

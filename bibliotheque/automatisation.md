@@ -5,6 +5,7 @@ La chaîne qui produit sans h : outils, juges, routine, coûts. [← index](INDE
 | Document | Contenu |
 |---|---|
 | [README : la chaîne étape par étape](../README.md#comment-ça-marche) | chaque étape, son outil, où elle tourne |
+| [Base des procédés du moteur (22/11)](../editorial/procedes/README.md) | comment un fil ou un moteur interroge le savoir du projet par étape de la recette, et comment la base apprend des stats H+24 |
 | [Moteur de la vidéo longue 16:9 (chaîne FR)](../docs/chaine_fr/moteur_long.md) | projet « chaîne FR » : ordre des commandes du texte au kit (voix par paragraphe, rendu par chapitre, −14 LUFS, SRT, contrôles), garde-fou « Shorts identiques », ce qui manque (1/11) |
 | [Plan « chaîne fixe »](../docs/chaine_fixe_plan_2026-10-30.md) (copie [projet](/mnt/project-files/plans/chaine_fixe_plan_2026-10-30.md)) | épisode 2D presque automatique, 5 à 10 fois moins de tokens (30/10) |
 | [Consigne de la routine 7 h 40](/mnt/project-files/plans/routine_consigne.md) | la routine qui produit les 3 épisodes du jour |

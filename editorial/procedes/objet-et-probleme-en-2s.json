@@ -1,0 +1,25 @@
+{
+ "id": "objet-et-probleme-en-2s",
+ "nom": "Objet et problème compris en 2 s, réponse cachée",
+ "type": "procede",
+ "etapes": [
+  2,
+  3
+ ],
+ "fonction": "Le spectateur sait de quoi on parle et ce qui ne va pas avant de pouvoir partir, sans connaître la solution.",
+ "quand": "Première phrase : l'objet (le mot que tout conducteur emploie) + ce qui ne va pas, en ≤ 15 mots.",
+ "eviter": "Énigme vague sans objet ni enjeu (« every pump has one part… »), ou terme d'atelier seul (« dipstick »).",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.5,
+  "resume": "Porte codée dans tools/moteur_scripts.py ; calage 18/11 : la forme de la 1re phrase ne sépare pas le balayage (|rho| < 0,2), la compréhension à 2 s est une condition, pas un levier.",
+  "sources": [
+   "tools/moteur_scripts.py",
+   "scripts/moteur/CALAGE.md"
+  ]
+ },
+ "decision_h": "h 18/11 01:16 : « il faut qu'il comprenne en deux secondes ou que ce soit assez accrocheur »",
+ "statut": "actif",
+ "maj": "2026-11-22"
+}
