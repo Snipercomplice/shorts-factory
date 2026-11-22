@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : compte @robertmckeaveney analysé en entier (72 Reels, `recherche/2026-11-22_compte_mckeaveney_complet.md`) : le spectateur qui agit sépare ses gros Reels ; test proposé, recette inchangée.
 - 22/11 : essai série (h « Vas-y on peut ! ») : « WHAT YOUR CAR HIDES #N » sur le film et la couverture (`tools/repere_serie.mjs`), dernière phrase qui annonce le prochain épisode ; mesure `tools/conversion_abonnes.py` (départ : 0,44 abonné pour 1 000 vues) ; abonnés par Reel tentés dans `stats_reels.py` ; leçon « pousser soi-même la réflexion ».
 - 22/11 : décorticage du Reel @nategaffney « série signature » (`recherche/reel_DfgEoDshRhQ/analyse.md`) : chez nous 1 abonné pour ~3 100 vues ; repère récurrent à tester.
 - 22/11 : pitch « le siège passager qui décide de l'airbag » (essai seconde révélation : `editorial/selection/2026-11-22_siege_passager.md`, ouverture `essais/siege_passager/`) ; attend h.
