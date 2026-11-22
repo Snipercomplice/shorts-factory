@@ -1,10 +1,15 @@
 #!/bin/bash
-# usage : export.sh muet.mp4 mix.wav Nom_de_sortie dossier
+# usage : export.sh muet.mp4 mix.wav Nom_de_sortie dossier dossier_du_film
+#   dossier_du_film (essais/<nom>) : tools/verrou_regles.py doit y trouver CONTROLE.md complet et comparaison_gagnants.jpg,
+#   sinon rien n'est encodé (h 22/11 : les règles établies ne se sautent pas). Format hors Reels : SANS_VERROU="raison".
 # Sorties : Nom_YouTube_60fps.mp4 (12 Mbit/s), Nom_Instagram.mp4 = Nom_Snapchat.mp4 (30 i/s, 8 Mbit/s),
 #           Nom_TikTok.mp4 (30 i/s, 2 passes, ≤ 9,8 Mo : l'import web TikTok depuis le Mac bloque au-delà de 10 Mo,
 #           leçon du 23/10 ; TikTok recompresse de toute façon vers ~2 Mbit/s).
 set -e
-V="$1"; A="$2"; N="$3"; OUT="$4"
+V="$1"; A="$2"; N="$3"; OUT="$4"; FILM="$5"
+if [ -n "$SANS_VERROU" ]; then echo "export sans verrou : $SANS_VERROU"
+elif [ -z "$FILM" ]; then echo "VERROU : donner le dossier du film en 5e argument (ou SANS_VERROU=\"raison\")"; exit 1
+else python3 "$(dirname "$0")/verrou_regles.py" "$FILM" || exit 1; fi
 mkdir -p "$OUT"
 ffmpeg -v error -y -i "$A" -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -ac 2 "$OUT/_a.wav"
 # débit visé (recommandations d'envoi YouTube : ~12 Mbit/s en 60 i/s, ~8 en 30 i/s) : à 1,3 Mbit/s

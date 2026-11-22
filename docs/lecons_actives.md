@@ -22,7 +22,7 @@ En vigueur au 20/11/2026. Plafond 8 000 octets. Historique : `lecons_archive.md`
 - Laisser h finir d'évaluer (toutes les prises, toute la vidéo) avant de réécrire.
 - Ne pas rejeter une idée de h sur sa forme : chercher sa version honnête et testable (rejet seulement pour CGU ou tromperie).
 - **Fonctions, pas formules** (h 19/11) : consigne, recette, méthode tierce se lisent en fonctions (ce que la phrase ou l'image fait au spectateur) ; la tournure suit ce que ce Reel demande (la même si elle sert), sans règle.
-- Une règle de h non contrôlée par un outil ou une checklist n'est pas appliquée : la rattacher à un contrôle.
+- Une règle de h sans contrôle n'est pas appliquée : la rattacher à un contrôle (films : `tools/verrou_regles.py`, h 22/11).
 - Vérifier un outil neuf sur un cas connu avant de s'y fier ; vérifier qu'il fait ce que son README promet.
 - Machines : lectures YouTube en volume, Whisper et rendu WebGL lourd = Mac ; voix, son, rendu Canvas, juges = cloud. Un fil Remote Control ne peut pas écrire dans les sous-dossiers de `/mnt/project-files/`.
 - Recopier un réglage depuis `main` à jour, jamais d'une copie locale ou d'un audit externe sans contrôle.

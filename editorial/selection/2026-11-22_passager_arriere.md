@@ -37,3 +37,7 @@ Question que se pose le spectateur : lequel ? (puis : pourquoi lui ?)
 - Le chiffre vient d'une étude japonaise de 2002 : à doubler par une source récente avant production.
 
 Pronostic de Claude : P(> 10 k) 30 % ; partages ≥ 2 ‰ : 40 %.
+
+## Après l'accord de h (22/11 10:26 « oui passager »)
+- Chiffre corrigé : le « presque cinq fois » (Lancet 2002, Japon) est jugé « highly exaggerated » par L. Schneider (UMTRI, HealthDay 03/01/2002). Deux études sur tous les accidents mortels des États-Unis : Mayrose 2005 (odds × 2,27 en choc frontal grave, conducteur attaché devant un passager non attaché) et Bose 2013 (+137 %). Voix : « My odds of dying: more than double. » ; écran : « × 2.3 ».
+- Plans (h 10:30 « adapté à l'histoire ») : rétroviseur → vue de côté → rétroviseur ; raisons dans l'en-tête de `essais/passager_arriere/film.html`. v1 : `essais/passager_arriere/CONTROLE.md`.
