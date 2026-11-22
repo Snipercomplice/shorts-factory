@@ -1,5 +1,16 @@
 # Historique
+<<<<<<< HEAD
 - 22/11 : repère de série refait (h 12:17 « un gros titre au-dessus c'est horrible ») : petite apparition du logo UH + #N à 2,2 s qui repart, retour en fin de film (`tools/repere_serie.mjs`).
+=======
+- 22/11 : analyse du Reel @titouan.ia (connecteur Instagram tiers dans Claude) : rien à installer (recherche/reel_DgCrLeIGSTQ).
+- 22/11 : passager arrière (en_ep96_backseat) programmé à 18:44 Bruxelles sur le feu vert de h (« peut sortir maintenant »).
+- 22/11 : verrou : Claude juge lui-même le dessin (R02 « verdict : au niveau », « en dessous » bloque l'export sauf accord de h) et les trois images clés d'un décor neuf avant d'animer (R24, images_cles.jpg) ; skill film-canvas mis à jour.
+- 22/11 : passager arrière v4 : sangle entière dans le cadre, 3-2-1 affiché sur la dernière phrase de la question, voix prise B (choisie par h parmi 3), carton d'envoi final (exception demandée par h, ce Reel seulement) ; règle R23 (trois prises, choix de h).
+- 22/11 : passager arrière v3 : phrase du pitch remise mot pour mot (voix refaite), gros plan de la boucle, jauge « his weight on your seat », étiquette NO BELT, coupe du dossier ; règles R16-R22 au verrou (pitch tel quel, geste en gros plan, repère, étiquettes, coupe, contrôles spectateur, couverture et série) ; couverture et publication.json de en_ep96_backseat.
+- 22/11 : passager arrière v2 (passe de détail) ; verrou des règles : editorial/regles_film.json + tools/verrou_regles.py, tools/export.sh refuse d'encoder un Reel sans contrôle complet (h « les règles établies ne doivent pas être skip »).
+- 22/11 : film v1 du passager arrière sans ceinture (essais/passager_arriere : film.html, son.py, voix/montage.py, CONTROLE.md), plans tirés de l'histoire, chiffre corrigé en « plus du double » (Mayrose 2005).
+- 22/11 : Reel « le siège passager qui décide de l'airbag » (en_ep97_airbagoff, 46,6 s, essai seconde révélation, série #1) monté et contrôlé (verrou des règles tenu) ; attend le regard de h.
+>>>>>>> origin/main
 - 22/11 : bilan H+24 du Reel « le compteur qui ment » (16 204 vues, 58 % regardé, 32 partages) ; essai de la barre de temps : aucun gain visible sur le temps regardé ; fiche et index à jour
 - 22/11 : décorticage du Reel @abyane_nb « 4 plugins » (`recherche/reel_Df6wx7IzOoU/analyse.md`) : compte jumeau fait par Claude, ne perce pas ; objet qui compte la progression, vraie trace à l'écran.
 - 22/11 : décorticage du Reel @lemondedumarketing « son propre CapCut » (`recherche/reel_DfbrHYTBA8D/analyse.md`) : ne perce pas (1,4 × médiane) ; gagnants du compte = truc caché ; Edits Mac non adopté.

@@ -109,6 +109,11 @@ lumière ; début et fin approximatifs ; raccord vers le suivant ; ce que le spe
 - **Images de qualité finale** (2-3, obligatoires) : le cadre d'ouverture, le temps fort et le cadre final dessinés au
   niveau du film livré, à côté de l'animatic. h juge le dessin sur ce qu'il voit : un animatic seul en aplats fait rejeter
   un bon storyboard pour un dessin laid (compteur, 13/11, deux allers-retours).
+- **Claude juge lui-même ces images** (h 22/11 18:32 : « toi-même doit dire si les images sont abouties, je dois pas à
+  chaque fois te dire ») : `images_cles.jpg` = les trois images à côté de 2 gagnants de formes différentes ; pour chacune,
+  décor détaillé et éclairé, personnages avec visage et geste, un événement dans le plan, rien de vide dans le cadre.
+  Verdict écrit dans CONTROLE.md (R24 : « verdict : au niveau ») ou on refait, sans attendre h. Le même verdict sur
+  l'export (R02) ; « en dessous » bloque `tools/export.sh` (siège passager 22/11 : envoyé en se sachant en dessous).
 - **Planche des images clés** sortie du vrai fichier (`rendu_html.mjs --frames`), dont le cadre d'ouverture, le temps fort
   et le cadre final.
 - **Planche des raccords** : pour chaque coupe, dernière image avant / première après, côte à côte.

@@ -20,5 +20,5 @@ else
   ffmpeg -v error -y -i "$BUILD/musique.wav" -i "$BUILD/sfx.wav" \
     -filter_complex "[0:a]volume=-12dB[m];[1:a]volume=-9dB[s];[m][s]amix=inputs=2:normalize=0" "$BUILD/mix.wav"
 fi
-bash "$ROOT/tools/export.sh" "$BUILD/muet.mp4" "$BUILD/mix.wav" "$ID" "$OUT"
+SANS_VERROU="Shorts EN à voix, format en réserve (studio)" bash "$ROOT/tools/export.sh" "$BUILD/muet.mp4" "$BUILD/mix.wav" "$ID" "$OUT"
 [ -f "$BUILD/credits.txt" ] && { cp "$BUILD/credits.txt" "$OUT/credits.txt"; echo "crédits à mettre en description : $OUT/credits.txt"; } || true

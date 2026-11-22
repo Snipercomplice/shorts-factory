@@ -3,8 +3,11 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Repère de série (logo UH + #N qui apparaît à 2,2 s puis repart ; aperçu `/mnt/project-files/recherche/reel_DfgEoDshRhQ/apparition_logo.gif`) : dire « ok logo » ou quoi changer ; fil « Décortiquer le Reel série signature »
+<<<<<<< HEAD
 - Pitch « le siège passager qui décide de l'airbag » (essai seconde révélation ; image `essais/siege_passager/img/t1_20.png`) : dire « oui siège » ou « tue le siège » ; fil « Tester la seconde révélation dans un Reel »
+=======
+- Reel « le siège passager qui décide de l'airbag » (`videos/siege_passager/SiegePassager_Instagram.mp4`, 46,6 s, série #1) : le regarder, écrire ton pronostic, puis « go + heure » ou ce qui cloche ; fil « Tester la seconde révélation dans un Reel »
+>>>>>>> origin/main
 - Reel « la sortie cachée des portes électriques » v2 (`videos/porte_secours/SortieCachee_v2_Instagram.mp4`, 28,8 s) : dire « go » avec une heure, ou « tue la porte » ; rien n'est programmé ; fil « Unifier la recette des Reels »
 - Reel « la sortie cachée des portes électriques » (`videos/porte_secours/SortieCachee_Instagram.mp4`, 28,8 s) : SUSPENDU le 21/11 18:35 (h : montage moins bon) ; Claude refait le montage, rien à faire pour h ; fil « Appliquer la science du partage à nos Reels »
 - Reels d'essai (montrés d'abord à des non-abonnés) : à ta prochaine publication dans l'appli, regarder si l'option « Reel d'essai » apparaît, et dire si un essai compte dans les 3 Reels/jour ; fil « Vérifier le conseil sur Reels consécutifs et couverture »
@@ -30,4 +33,4 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
 - 19/11 · Ceinture : regarder les deux versions côte à côte (`/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`) et dire laquelle sort, ou quoi changer ; pronostic avant publication — fil « Produire la ceinture en mode siège enfant »
 - Pitch « le levier bloqué sur P » (`editorial/selection/2026-11-21_levier_bloque.md`, image `/mnt/project-files/pitchs/2026-11-21_levier_bloque_ouverture.png`) : dire « oui levier » ou « tue le levier ».
-- Pitch « le passager arrière sans ceinture » (essai « le spectateur agit » ; image `essais/passager_arriere/img/t0_50.png`) : dire « oui passager » ou « tue le passager » ; fil « Décortiquer le compte de Robert McKeaveney »
+- Passager arrière (sortie 22/11 18:44 Bruxelles) : écrire ton pronostic (vues H+24, partages ‰) avant H+3 si tu veux qu'il compte

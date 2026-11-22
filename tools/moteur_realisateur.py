@@ -577,7 +577,7 @@ def main():
         decouper(f); html = film(f); d = f["_dir"]
         subprocess.run(["node", f"{RACINE}/tools/rendu_html.mjs", html, f"{d}/muet.mp4", "--timeline", f"{d}/timeline.json"], check=True)
         mix = son(f); nom = f.get("nom_export", "Moteur")
-        subprocess.run(["bash", f"{RACINE}/tools/export.sh", f"{d}/muet.mp4", mix, nom, f"{d}/export"], check=True)
+        subprocess.run(["bash", f"{RACINE}/tools/export.sh", f"{d}/muet.mp4", mix, nom, f"{d}/export", d], check=True)
         controle(f, f"{d}/export/{nom}_Instagram.mp4")
     else: print(__doc__); sys.exit(2)
 
