@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : décorticage du Reel @lemondedumarketing « son propre CapCut » (`recherche/reel_DfbrHYTBA8D/analyse.md`) : ne perce pas (1,4 × médiane) ; gagnants du compte = truc caché ; Edits Mac non adopté.
 - 22/11 : pitch « le passager arrière sans ceinture » (essai « le spectateur agit » : `editorial/selection/2026-11-22_passager_arriere.md`, ouverture `essais/passager_arriere/`) ; attend h.
 - 22/11 : compte @robertmckeaveney analysé en entier (72 Reels, `recherche/2026-11-22_compte_mckeaveney_complet.md`) : le spectateur qui agit sépare ses gros Reels ; test proposé, recette inchangée.
 - 22/11 : essai série (h « Vas-y on peut ! ») : « WHAT YOUR CAR HIDES #N » sur le film et la couverture (`tools/repere_serie.mjs`), dernière phrase qui annonce le prochain épisode ; mesure `tools/conversion_abonnes.py` (départ : 0,44 abonné pour 1 000 vues) ; abonnés par Reel tentés dans `stats_reels.py` ; leçon « pousser soi-même la réflexion ».
