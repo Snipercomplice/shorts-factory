@@ -38,8 +38,17 @@ Feu vert de h : 21/11 00:50 (carte « Avec barre, samedi 14:05 »), puis 11:29 �
 | H+1,2 | 2 363 | 1 406 | 55 % / 16,7 s | 26,2 % (balayage) | 21 | 1 | 0 | | stats_reels.csv 21/11 11:43Z |
 | H+3,2 | 4 711 | 3 019 | 58 % / 17,7 s | 26,9 % (balayage) | 50 | 4 | 0 | | stats_reels.csv 21/11 13:45Z ; même âge : buée 13 641, flocon 6 330, boîte noire 3 646 |
 | H+9,9 | 11 802 | 8 251 | 58 % / 17,6 s | 28,6 % (balayage) | 134 | 12 | 3 (0,3 ‰) | 234 (compte) | stats_reels.csv 21/11 20:29Z ; 10 k passés vers H+8,4 |
-| H+24 | | | | | | | | | |
+| H+24,1 | 16 204 | 11 356 | 58 % / 17,8 s | 27,4 % (balayage) | 194 | 16 | 32 (2,0 ‰) | 247 (compte) | stats_reels.csv 22/11 10:37Z ; même âge : buée 43 083, flocon ≈ 15 300, boîte noire 5 011, jauge 2 635 |
 | H+72 | | | | | | | | | |
 
 ## Ce qu'on en apprend
-- …
+- **Verdict H+24 (fait)** : 16 204 vues, tranche > 10 k (Claude donnait 25 %). 3e Reel sur 5 de la série à passer 10 k
+  (buée, flocon, compteur ; pas la jauge ni la boîte noire). Sujet choisi par h sur une carte.
+- **Partages (fait, fragile)** : 32, soit 2,0 ‰, au seuil de l'hypothèse. 29 des 32 sont apparus entre deux relevés
+  (22/11 08:13 et 08:45, heure de Paris) sans hausse des vues : une seule personne qui envoie à beaucoup, ou un compteur
+  mis à jour en bloc. Ne pas en tirer une règle.
+- **Essai de la barre de temps (observation, n = 1 sans jumeau)** : 17,8 s regardées sur 30,5 s (58 %), balayage 27,4 %.
+  Sans barre, à H+24 : boîte noire 19,1 s (64 %) et 27,7 % ; flocon 18,6 s (64 %) et 32 % ; buée 17,8 s (60 %) et 34 %.
+  Aucun gain visible ; l'écart (0 à 1,3 s) est sous les 2 s que le sujet seul fait varier. La barre n'a ni aidé ni nui
+  de façon mesurable ; rien ne justifie de la poser par défaut.
+- **Hypothèse** : la distribution vient du sujet (occasion, kilométrage : tout acheteur est concerné), pas de la barre.
