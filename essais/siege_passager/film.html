@@ -25,9 +25,9 @@ function camAt(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-c
 const AMB = a => `rgba(255,140,60,${a})`;
 // ------------------------------------------------------------------ temps
 const T = {};
-T.A = 0; T.B = 6.3; T.B2 = 13.85; T.C = 17.15; T.D = 28.7; T.D2 = V.same - 0.15; T.D3 = V.she - 0.2; T.E = V.so - 0.3;
+T.A = 0; T.B = 7.0; T.C = 15.55; T.D = 27.6; T.D2 = V.same - 0.15; T.D3 = V.she - 0.2; T.E = V.so - 0.3;
 T.end = V.fin + 1.55;   // le ON tient ~1,2 s : le résultat se lit, puis coupe
-window.DUR = T.end; window.SHOTS = [0, T.B, T.B2, T.C, T.D, T.D2, T.D3, T.E, T.end];
+window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.D2, T.D3, T.E, T.end];
 // état du voyant : off = lettres OFF allumées (airbag coupé) ; on = ON allumé
 function lampState(t) {
   const fl = t > V.mom - 0.75 && t < V.mom - 0.35 ? (Math.sin((t - V.mom) * 70) > 0 ? 0.25 : 1) : 1;   // « got it wrong » : le voyant vacille
@@ -103,17 +103,16 @@ function kidFront(t, settle) {
   // l'enfant : sweat à capuche, de dos, penché sur son téléphone ; s'enfonce dans le siège en s'asseyant
   const dy = (1 - settle) * -60;
   g.save(); g.translate(0, dy); shadow(30, 'rgba(0,0,0,0.6)', -8, 16);
-  g.fillStyle = lin(640, 1000, 1000, 1700, [[0, '#356066'], [1, '#1B3236']]);
+  g.fillStyle = lin(640, 1000, 1000, 1700, [[0, '#4A5668'], [1, '#262E3A']]);
   g.beginPath(); g.moveTo(660, 1920); g.quadraticCurveTo(640, 1340, 715, 1230); g.quadraticCurveTo(790, 1130, 895, 1140); g.quadraticCurveTo(1010, 1160, 1030, 1300); g.lineTo(1050, 1920); g.closePath(); g.fill();
-  g.fillStyle = lin(740, 960, 960, 1190, [[0, '#5B3E2A'], [1, '#2E1F15']]); g.beginPath(); g.ellipse(855, 1075, 96, 108, 0.25, 0, TAU); g.fill();   // cheveux, de dos
-  g.strokeStyle = 'rgba(255,220,180,0.10)'; g.lineWidth = 4; for (let k = 0; k < 5; k++) { g.beginPath(); g.ellipse(862, 1060, 70 - k * 10, 86 - k * 10, 0.25, 3.6, 4.6); g.stroke(); }
-  g.fillStyle = lin(0, 1150, 0, 1260, [[0, '#3E6A70'], [1, '#2A4A4F']]); g.beginPath(); g.ellipse(880, 1185, 130, 46, 0.1, 0, TAU); g.fill();   // capuche roulée sur les épaules
+  g.fillStyle = lin(740, 960, 960, 1190, [[0, '#5A677B'], [1, '#2C3543']]); g.beginPath(); g.ellipse(855, 1075, 100, 114, 0.25, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 5; g.beginPath(); g.ellipse(855, 1075, 78, 92, 0.25, 2.2, 4.3); g.stroke();
   g.restore(); noShadow();
   g.save(); g.translate(0, dy);
-  g.fillStyle = lin(760, 1100, 790, 1180, [[0, '#E2B596'], [1, '#B07F62']]); g.beginPath(); g.ellipse(772, 1112, 20, 40, 0.45, 0, TAU); g.fill(); ell(790, 1080, 12, 18, 0.3, '#D9A788');
+  g.fillStyle = lin(760, 1100, 790, 1180, [[0, '#9AB3CF'], [1, '#5E6F86']]); g.beginPath(); g.ellipse(775, 1128, 17, 34, 0.5, 0, TAU); g.fill();
   glow(760, 1260, 200, 'rgba(140,190,255,0.32)', 1);
   rr(712, 1230, 62, 106, 11, '#0A0E14'); rr(717, 1235, 52, 96, 8, lin(0, 1235, 0, 1331, [[0, '#BFD7F2'], [1, '#6F8CB0']]));
-  ell(720, 1330, 40, 27, -0.4, '#D3A688'); ell(774, 1326, 36, 25, 0.3, '#B98C70');
+  ell(720, 1330, 40, 27, -0.4, '#A07A62'); ell(774, 1326, 36, 25, 0.3, '#8E6A54');
   g.strokeStyle = lin(980, 1120, 720, 1720, [[0, '#3A3F47'], [1, '#22262C']]); g.lineWidth = 40; g.lineCap = 'butt'; g.beginPath(); g.moveTo(990, 1150); g.lineTo(720, 1740); g.stroke();
   g.restore();
 }
@@ -128,12 +127,10 @@ function momFront(t, pull) {
   g.restore(); noShadow();
   g.strokeStyle = lin(980, 1110, 720, 1720, [[0, '#3A3F47'], [1, '#22262C']]); g.lineWidth = 42; g.beginPath(); g.moveTo(1000, 1130); g.lineTo(700, 1760); g.stroke();
   // coin du coussin et son câble, près de la console (la main le tire vers la gauche)
-  const px = -pull * 330;
+  const px = -pull * 260;
   g.save(); g.translate(px, 0);
-  g.save(); shadow(24, 'rgba(0,0,0,0.6)', 0, 10); rr(560, 1610, 230, 110, 20, lin(0, 1610, 0, 1720, [[0, '#5A4C42'], [1, '#3A302A']])); g.restore(); noShadow();
-  g.save(); g.strokeStyle = 'rgba(255,120,40,0.95)'; g.lineWidth = 4; g.shadowColor = 'rgba(255,107,26,0.9)'; g.shadowBlur = 12; g.beginPath();
-  for (let k = 0; k <= 6; k++) { const y = 1628 + k * 13; k % 2 ? g.lineTo(770, y) : (k ? g.lineTo(580, y) : g.moveTo(580, y)); } g.stroke(); g.restore();
-  g.strokeStyle = '#111418'; g.lineWidth = 9; g.beginPath(); g.moveTo(562, 1690); g.quadraticCurveTo(500, 1760, 470, 1900); g.stroke();
+  rr(610, 1640, 120, 60, 16, '#3B3430'); g.strokeStyle = 'rgba(255,107,26,0.75)'; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(622, 1656 + k * 14); g.lineTo(718, 1656 + k * 14); g.stroke(); }
+  g.strokeStyle = '#111418'; g.lineWidth = 8; g.beginPath(); g.moveTo(612, 1690); g.quadraticCurveTo(560, 1760, 520, 1900); g.stroke();
   g.restore();
 }
 function driverHand(x, y, s = 1) {
@@ -156,189 +153,155 @@ function driverView(t, who, cam) {
   g.restore();
   g.fillStyle = rad(540, 1000, 520, 1300, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.32)']]); g.fillRect(0, 0, 1080, 1920);
 }
-// ------------------------------------------------------------------ l'assise comme objet (C, D) : vue de face, en plongée
-// Le siège passager remplit le cadre, comme la batterie de la pince : dossier en haut, assise au milieu, bord avant en bas.
-// Une fenêtre en coupe dans l'assise montre la nappe de capteurs ; une jauge EMPTY · CHILD · ADULT donne le verdict.
-const CU = { y0: 780, y1: 1330, tw: 660, bw: 940 };      // assise : haut (étroit), bas (large)
-const cuX = (u, y) => { const k = (y - CU.y0) / (CU.y1 - CU.y0), w = lerp(CU.tw, CU.bw, k); return 540 + (u - 0.5) * w; };   // u 0..1 en largeur
-function fabric(x0, y0, x1, y1, seed, a = 0.05) { g.save(); g.globalAlpha = a; g.strokeStyle = '#FFFFFF'; g.lineWidth = 1; for (let i = 0; i < 140; i++) { const x = x0 + rnd(seed + i) * (x1 - x0), y = y0 + rnd(seed + i * 2.3) * (y1 - y0); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y + 1); g.stroke(); } g.restore(); }
-function seatObject(t, o) {
-  // fond : habitacle sombre, portière à droite, console et boucle de ceinture à gauche, plancher
-  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#141C28'], [1, '#0A0E14']]); g.fillRect(0, 0, 1080, 1920);
-  glow(220, 300, 700, 'rgba(120,160,220,0.10)', 1);                      // lumière froide de la vitre
-  glow(540, 120, 900, AMB(0.16 * (o.lamp || 0)), 1);                   // l'ambre du voyant, au plafond
-  o.key = true;
-  poly([[930, 0], [1080, 0], [1080, 1920], [960, 1920], [990, 900]], lin(930, 0, 1080, 0, [[0, '#1C2430'], [1, '#10151C']]));   // portière
-  rr(985, 980, 60, 220, 20, '#252E3B');                                // accoudoir de portière
-  poly([[0, 1000], [150, 960], [190, 1920], [0, 1920]], lin(0, 1000, 190, 1000, [[0, '#0E1218'], [1, '#1A212B']]));   // console
-  rr(120, 1080, 70, 120, 16, '#11151B'); rr(130, 1092, 50, 34, 8, '#B3261E'); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(136, 1096, 38, 4);   // boucle de ceinture
-  g.fillStyle = lin(0, 1400, 0, 1920, [[0, '#0B0F14'], [1, '#05070A']]); g.fillRect(150, 1420, 820, 500);
-  // dossier
-  g.save(); shadow(50, 'rgba(0,0,0,0.6)', 0, 30);
-  g.fillStyle = lin(240, 300, 840, 820, [[0, '#5E5850'], [0.6, '#46423C'], [1, '#2C2925']]);
-  g.beginPath(); g.moveTo(250, 820); g.bezierCurveTo(220, 600, 240, 380, 300, 330); g.lineTo(780, 330); g.bezierCurveTo(840, 380, 860, 600, 830, 820); g.closePath(); g.fill(); g.restore(); noShadow();
-  g.fillStyle = lin(380, 340, 700, 800, [[0, '#57524A'], [1, '#3A3631']]); g.beginPath(); g.moveTo(370, 810); g.lineTo(380, 370); g.lineTo(700, 370); g.lineTo(710, 810); g.closePath(); g.fill();   // panneau central
-  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 3; for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo(375 + k * 55, 375); g.lineTo(372 + k * 56, 805); g.stroke(); }
-  g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 2; g.beginPath(); g.moveTo(300, 335); g.bezierCurveTo(250, 400, 235, 600, 255, 815); g.stroke();
-  fabric(260, 340, 830, 810, 11);
-  // assise : bourrelets latéraux, panneau central surpiqué
-  g.save(); shadow(40, 'rgba(0,0,0,0.6)', 0, 24);
-  g.fillStyle = lin(0, CU.y0, 0, CU.y1, [[0, '#48433C'], [1, '#5A544B']]);
-  g.beginPath(); g.moveTo(cuX(0, CU.y0) - 30, CU.y0); g.lineTo(cuX(1, CU.y0) + 30, CU.y0); g.quadraticCurveTo(cuX(1, CU.y1) + 60, CU.y1 - 40, cuX(1, CU.y1) + 20, CU.y1 + 40);
-  g.lineTo(cuX(0, CU.y1) - 20, CU.y1 + 40); g.quadraticCurveTo(cuX(0, CU.y1) - 60, CU.y1 - 40, cuX(0, CU.y0) - 30, CU.y0); g.closePath(); g.fill(); g.restore(); noShadow();
-  g.fillStyle = lin(0, CU.y0, 0, CU.y1, [[0, '#423D37'], [1, '#524C44']]);
-  poly([[cuX(0.17, CU.y0 + 20), CU.y0 + 20], [cuX(0.83, CU.y0 + 20), CU.y0 + 20], [cuX(0.83, CU.y1 - 10), CU.y1 - 10], [cuX(0.17, CU.y1 - 10), CU.y1 - 10]], g.fillStyle);
-  g.strokeStyle = 'rgba(0,0,0,0.4)'; g.lineWidth = 3; for (let k = 1; k < 5; k++) { const y = lerp(CU.y0 + 20, CU.y1 - 10, k / 5); g.beginPath(); g.moveTo(cuX(0.17, y), y); g.lineTo(cuX(0.83, y), y); g.stroke(); }
-  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 3; g.beginPath(); g.moveTo(cuX(0, CU.y1) - 18, CU.y1 + 36); g.lineTo(cuX(1, CU.y1) + 18, CU.y1 + 36); g.stroke();   // bord avant éclairé
-  fabric(cuX(0, CU.y0), CU.y0, cuX(1, CU.y1), CU.y1, 37);
-  // bord avant, épaisseur de l'assise
-  g.fillStyle = lin(0, CU.y1 + 40, 0, CU.y1 + 120, [[0, '#2E2A25'], [1, '#141210']]); poly([[cuX(0, CU.y1) - 20, CU.y1 + 40], [cuX(1, CU.y1) + 20, CU.y1 + 40], [cuX(1, CU.y1) - 10, CU.y1 + 120], [cuX(0, CU.y1) + 10, CU.y1 + 120]], g.fillStyle);
-  glow(540, 760, 620, 'rgba(255,200,140,0.22)', 1);   // plafonnier allumé : flaque de lumière chaude sur le siège
+// ------------------------------------------------------------------ vue de côté (C, D) : habitacle en coupe, assise ouverte
+// La voiture roule vers la gauche : pare-brise et tableau à gauche, siège passager au centre, banquette arrière à droite.
+const SEAT = { x: 380, y: 1180, w: 420 };                 // dessus de l'assise
+function sideCabin(t) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#121B28'], [1, '#080B10']]); g.fillRect(0, 0, 1080, 1920);
+  // vitres latérales : la ville défile
+  const off = (t * 220) % 400;
+  g.save(); g.beginPath(); g.moveTo(170, 560); g.lineTo(560, 470); g.lineTo(980, 470); g.lineTo(1030, 840); g.lineTo(130, 840); g.closePath(); g.clip();
+  g.fillStyle = lin(0, 470, 0, 840, [[0, '#142036'], [1, '#1B2638']]); g.fillRect(0, 440, 1080, 420);
+  for (let i = -1; i < 5; i++) { const x = 1080 - ((i * 400 + off) % 1600) ; g.fillStyle = '#0E1724'; g.fillRect(x - 200, 600, 180, 260); g.fillRect(x + 40, 560, 150, 300);
+    for (let k = 0; k < 8; k++) if (rnd(i * 17 + k) > 0.5) { g.fillStyle = 'rgba(255,214,150,0.35)'; g.fillRect(x - 180 + (k % 3) * 50, 620 + Math.floor(k / 3) * 60, 20, 26); } }
+  const lx = 1200 - ((t * 520) % 1700); glow(lx, 560, 220, 'rgba(255,215,160,0.55)', 1);
+  g.restore();
+  // carrosserie intérieure : toit, montants, portière
+  poly([[60, 420], [1080, 380], [1080, 470], [560, 470], [170, 560], [60, 600]], '#11161D');
+  poly([[150, 560], [190, 560], [140, 860], [100, 860]], '#0B0F14');   // montant de pare-brise
+  rr(520, 470, 36, 380, 8, '#0B0F14');                                // montant central
+  // console de plafond, vue de côté, avec son voyant tourné vers l'habitacle
+  rr(250, 430, 200, 46, 18, '#1A1F27');
+  g.fillStyle = '#05070A'; g.fillRect(280, 476, 120, 30);
+  // pare-brise et tableau
+  poly([[100, 860], [190, 560], [40, 540], [0, 600], [0, 900]], 'rgba(30,45,70,0.55)');
+  g.fillStyle = lin(0, 860, 0, 1180, [[0, '#1C222B'], [1, '#0B0E12']]);
+  g.beginPath(); g.moveTo(0, 880); g.lineTo(330, 860); g.quadraticCurveTo(380, 880, 370, 960); g.lineTo(330, 1180); g.lineTo(0, 1220); g.closePath(); g.fill();
+  // portière et plancher
+  g.fillStyle = lin(0, 850, 0, 1920, [[0, '#161C24'], [1, '#090C10']]); g.fillRect(100, 850, 980, 40);
+  // garniture de portière (derrière le siège) : accoudoir, poignée, haut-parleur, bac ; lumière de la rue qui glisse dessus
+  g.fillStyle = lin(0, 880, 0, 1420, [[0, '#222A36'], [1, '#12171E']]); g.fillRect(120, 890, 960, 520);
+  rr(160, 1010, 760, 40, 18, '#232B36'); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(170, 1012, 740, 4);   // accoudoir
+  rr(250, 940, 90, 34, 14, '#2C3542'); rr(262, 948, 66, 18, 8, '#11161D');                                      // poignée
+  ell(260, 1230, 90, 90, 0, '#0E1217'); for (let k = 0; k < 7; k++) for (let j = 0; j < 7; j++) if ((k - 3) ** 2 + (j - 3) ** 2 < 10) ell(206 + k * 18, 1176 + j * 18, 4, 4, 0, '#1C232C');   // haut-parleur
+  rr(150, 1330, 820, 60, 12, '#10151B');                                                                     // bac de portière
+  const sweep = ((t * 0.7) % 1); glow(1080 - sweep * 1300, 1000, 300, 'rgba(255,215,160,0.10)', 1);
+  // plancher, tapis, rails du siège
+  g.fillStyle = lin(0, 1410, 0, 1920, [[0, '#0E1217'], [1, '#05070A']]); g.fillRect(0, 1410, 1080, 510);
+  rr(120, 1440, 860, 220, 20, '#151A20'); for (let k = 0; k < 14; k++) { g.fillStyle = 'rgba(255,255,255,0.025)'; g.fillRect(140 + k * 60, 1450, 30, 200); }
+  // banquette arrière (à droite)
+  g.fillStyle = lin(860, 900, 1080, 1600, [[0, '#262D36'], [1, '#12161B']]); g.beginPath(); g.moveTo(1080, 880); g.quadraticCurveTo(960, 900, 950, 1100); g.lineTo(940, 1380); g.lineTo(1080, 1380); g.closePath(); g.fill();
+  rr(900, 1330, 180, 120, 30, '#20262E');
 }
-// la coupe : une fenêtre dans le panneau central qui montre mousse puis nappe de capteurs ; press(i, j) = pression lue
-function winPath(open) { const yT = CU.y0 + 60, yB = CU.y1 - 50, yb = lerp(yT, yB, open); g.beginPath(); g.moveTo(cuX(0.2, yT), yT); g.lineTo(cuX(0.8, yT), yT); g.lineTo(cuX(0.8, yb), yb); g.lineTo(cuX(0.2, yb), yb); g.closePath(); }
-function xray(open, fn) { if (open < 0.01) return; g.save(); winPath(open); g.clip(); fn(); g.restore(); }
-function sensorWindow(open, press, scan, t) {
-  if (open < 0.01) return;
-  const yT = CU.y0 + 60, yB = CU.y1 - 50, yb = lerp(yT, yB, open);
-  g.save(); winPath(open); g.clip();
-  g.fillStyle = lin(0, yT, 0, yB, [[0, '#D9B062'], [1, '#A87E3C']]); g.fillRect(0, yT, 1080, yB - yT);   // mousse polyuréthane, jaune
-  for (let k = 0; k < 160; k++) ell(cuX(0.2 + 0.6 * rnd(k), yT), yT + rnd(k + 5) * (yB - yT), 3 + 4 * rnd(k + 9), 2 + 2 * rnd(k + 3), 0, 'rgba(90,60,20,0.25)');
-  g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, yT, 1080, 26);   // ombre portée de la housse découpée
-  // nappe : film translucide, 6 colonnes × 5 rangées de pastilles reliées par des pistes
-  const NC = 6, NR = 5;
-  const P = (i, j) => { const y = lerp(yT + 40, yB - 40, j / (NR - 1)); return [cuX(0.26 + 0.48 * i / (NC - 1), y), y]; };
-  g.fillStyle = 'rgba(244,240,230,0.55)'; poly([[cuX(0.23, yT + 15), yT + 15], [cuX(0.77, yT + 15), yT + 15], [cuX(0.77, yB - 15), yB - 15], [cuX(0.23, yB - 15), yB - 15]], g.fillStyle);
-  g.strokeStyle = '#8E96A3'; g.lineWidth = 4;
-  for (let j = 0; j < NR; j++) { g.beginPath(); for (let i = 0; i < NC; i++) { const [x, y] = P(i, j); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
-  for (let i = 0; i < NC; i++) for (let j = 0; j < NR; j++) {
-    const [x, y] = P(i, j), v = cl(press(i / (NC - 1), j / (NR - 1)) + scan(i / (NC - 1)) * 0.5);
-    ell(x, y, 28, 19, 0, lin(x, y - 19, x, y + 19, [[0, '#D8DCE2'], [1, '#7C8490']])); ell(x, y + 1, 19, 12, 0, '#5A616C');
-    g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 27, 18, 0, 3.5, 5.9); g.stroke();
-    if (v > 0.03) { glow(x, y, 80, AMB(0.6 * v), 1); ell(x, y + 1, 19, 12, 0, AMB(0.35 + 0.65 * v)); }
+function airbagModule(enabled, t) {
+  // dans le tableau, devant le siège : le sac plié derrière son couvercle ; prêt = contour orange vivant, coupé = gris et barré
+  const x = 210, y = 930;
+  rr(x - 70, y - 50, 160, 110, 18, '#0C0F14');
+  g.save(); g.strokeStyle = enabled > 0.5 ? AMB(0.8) : 'rgba(170,180,195,0.35)'; g.lineWidth = 4; g.setLineDash([10, 8]);
+  for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(x - 50, y - 30 + k * 20); g.quadraticCurveTo(x + 10, y - 40 + k * 20, x + 70, y - 30 + k * 20); g.stroke(); }
+  g.restore();
+  if (enabled > 0.5) glow(x + 10, y, 140, AMB(0.25 + 0.1 * Math.sin(t * 6)), 1);
+  else { g.strokeStyle = 'rgba(170,180,195,0.6)'; g.lineWidth = 7; g.beginPath(); g.moveTo(x - 60, y + 50); g.lineTo(x + 80, y - 48); g.stroke(); }
+}
+function seatCut(read, pattern, cushion, t) {
+  // l'assise du passager en coupe : housse, mousse, nappe de capteurs (rangée de cellules) ; dossier et appui-tête
+  const { x, y, w } = SEAT;
+  g.save(); shadow(40, 'rgba(0,0,0,0.6)', 0, 20);
+  g.fillStyle = lin(x + w - 80, 700, x + w + 40, 1200, [[0, '#2E3640'], [1, '#161B21']]);
+  g.beginPath(); g.moveTo(x + w - 90, y + 20); g.quadraticCurveTo(x + w - 70, 840, x + w - 30, 760); g.lineTo(x + w + 50, 770); g.quadraticCurveTo(x + w + 60, 1000, x + w + 40, y + 60); g.closePath(); g.fill();   // dossier
+  rr(x + w - 60, 640, 120, 130, 40, '#272E37');   // appui-tête
+  g.restore(); noShadow();
+  // piètement et rails sous l'assise
+  rr(x + 40, y + 150, w - 80, 120, 10, '#0F1318'); rr(x + 20, y + 260, w - 40, 22, 8, '#262D36'); rr(x + 30, y + 282, 30, 150, 6, '#1B2028'); rr(x + w - 60, y + 282, 30, 150, 6, '#1B2028');
+  rr(x - 40, y + 420, w + 80, 18, 6, '#2E3640'); g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(x - 40, y + 420, w + 80, 3);
+  // assise ouverte : on voit l'intérieur
+  rr(x, y, w, 150, 30, '#151A20');
+  rr(x + 10, y + 8, w - 20, 26, 12, '#3A424D');          // housse
+  rr(x + 14, y + 40, w - 28, 60, 10, lin(0, y + 40, 0, y + 100, [[0, '#4D4033'], [1, '#3A3128']]));   // mousse
+  for (let k = 0; k < 18; k++) ell(x + 30 + rnd(k) * (w - 60), y + 50 + rnd(k + 9) * 40, 6, 4, 0, 'rgba(0,0,0,0.25)');
+  // nappe de capteurs : 12 cellules ; « read » balaie, « pattern » (tableau de 12 valeurs) dit ce que chaque cellule sent
+  const n = 12, cw = (w - 60) / n;
+  for (let i = 0; i < n; i++) {
+    const cx = x + 30 + i * cw, v = pattern[i] * read, scan = read > 0 && read < 1 ? Math.exp(-Math.pow((i / (n - 1) - read) * 6, 2)) : 0;
+    rr(cx + 3, y + 108, cw - 6, 16, 4, '#0B0E12');
+    if (v + scan > 0.02) { const a = Math.min(1, v + 0.6 * scan); g.save(); shadow(14 * a, 'rgba(255,107,26,0.9)'); rr(cx + 5, y + 110, cw - 10, 12, 3, AMB(0.25 + 0.75 * a)); g.restore(); noShadow(); }
   }
-  g.restore();
-  // bord de la coupe (la housse découpée, roulée)
-  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 4; g.beginPath(); g.moveTo(cuX(0.2, yT), yT); g.lineTo(cuX(0.8, yT), yT); g.stroke();
-  g.fillStyle = '#5A544B'; poly([[cuX(0.2, yb) - 6, yb], [cuX(0.8, yb) + 6, yb], [cuX(0.8, yb + 18) + 6, yb + 18], [cuX(0.2, yb + 18) - 6, yb + 18]], g.fillStyle);
-  
+  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 26, y + 116); g.lineTo(x - 20, y + 220); g.lineTo(200, 1250); g.stroke();   // fil vers le calculateur (sous le tableau)
+  rr(170, 1236, 60, 36, 6, '#0E1218');
+  if (cushion > 0) {
+    // coussin chauffant posé sur l'assise : fils chauffants orange, prise dans l'allume-cigare
+    g.save(); g.globalAlpha = cushion; rr(x + 30, y - 22, w - 100, 30, 12, '#3B3430');
+    g.strokeStyle = AMB(0.85); g.lineWidth = 3; g.shadowColor = 'rgba(255,107,26,0.9)'; g.shadowBlur = 10;
+    g.beginPath(); for (let k = 0; k < 9; k++) { const xx = x + 44 + k * (w - 128) / 8; g.moveTo(xx, y - 16); g.lineTo(xx, y + 2); } g.stroke(); g.restore(); noShadow();
+    g.save(); g.globalAlpha = cushion; g.strokeStyle = '#101317'; g.lineWidth = 6; g.beginPath(); g.moveTo(x + 32, y - 6); g.quadraticCurveTo(320, 1120, 300, 1040); g.stroke(); g.restore();
+  }
 }
-// le haut du corps, vu de face, contre le dossier (dessiné en rayons X, translucide, comme les jambes)
-function torso(sit, big, alpha = 1) {
-  if (sit < 0.01) return;
-  g.save(); g.globalAlpha = alpha * ss(0, 0.3, sit);
-  const dy = (1 - sit) * -140, sh = lerp(160, 290, big), yS = lerp(610, 470, big) + dy, yW = CU.y0 + 70 + dy, hr = lerp(64, 82, big), yH = yS - hr - 40;
-  const body = big ? ['#9A8670', '#6E5E4C'] : ['#3E6A70', '#24444A'];
-  g.save(); shadow(40, 'rgba(0,0,0,0.5)', 0, 20);
-  g.fillStyle = lin(540 - sh, 0, 540 + sh, 0, [[0, body[1]], [0.5, body[0]], [1, body[1]]]);
-  g.beginPath(); g.moveTo(540 - sh * 0.75, yW); g.quadraticCurveTo(540 - sh * 1.02, yS + 40, 540 - sh * 0.8, yS); g.quadraticCurveTo(540, yS - 50, 540 + sh * 0.8, yS);
-  g.quadraticCurveTo(540 + sh * 1.02, yS + 40, 540 + sh * 0.75, yW); g.closePath(); g.fill(); g.restore(); noShadow();
-  // bras le long du corps jusqu'aux mains sur les cuisses
-  g.strokeStyle = body[1]; g.lineCap = 'round'; g.lineWidth = lerp(56, 70, big);
-  [-1, 1].forEach(k => { g.beginPath(); g.moveTo(540 + k * sh * 0.86, yS + 30); g.quadraticCurveTo(540 + k * sh * 1.02, yW - 60, 540 + k * sh * 0.7, yW + 150); g.stroke(); });
-  g.fillStyle = lin(0, yS - 30, 0, yS + 10, [[0, '#C9967A'], [1, '#9E7258']]); g.fillRect(540 - 26, yS - 50, 52, 40);   // cou
-  g.fillStyle = lin(0, yH - hr, 0, yH + hr, [[0, '#E2B596'], [1, '#B98C70']]); g.beginPath(); g.ellipse(540, yH, hr * 0.86, hr, 0, 0, TAU); g.fill();   // visage
-  g.fillStyle = big ? '#5A3D29' : '#4A3322'; g.beginPath(); g.ellipse(540, yH - hr * 0.35, hr * 0.92, hr * 0.72, 0, Math.PI, TAU); g.fill();   // cheveux
-  if (big) ell(540, yH - hr * 1.05, 26, 22, 0, '#5A3D29');
-  g.restore();
+function sideKid(sit, leave) {
+  // l'enfant de profil, tourné vers l'avant (la gauche) : petit gabarit, capuche ; part vers l'arrière quand « leave » monte
+  const { x, y, w } = SEAT, bx0 = x + w - 150 + leave * 520, by0 = y - 10 - (1 - sit) * 120;
+  g.save(); g.globalAlpha = 1 - ss(0.75, 1, leave); g.translate(bx0, by0); g.scale(0.74, 0.74); g.translate(-bx0, -by0); const bx = bx0, by = by0; shadow(30, 'rgba(0,0,0,0.55)', 0, 14);
+  g.fillStyle = lin(bx - 120, by - 300, bx + 80, by, [[0, '#56637A'], [1, '#2C3544']]);
+  g.beginPath(); g.moveTo(bx + 60, by); g.lineTo(bx - 120, by); g.quadraticCurveTo(bx - 150, by - 20, bx - 130, by - 40); g.lineTo(bx - 30, by - 50); g.quadraticCurveTo(bx - 10, by - 200, bx + 30, by - 230); g.quadraticCurveTo(bx + 80, by - 240, bx + 80, by - 150); g.closePath(); g.fill();   // corps et cuisses
+  g.beginPath(); g.ellipse(bx + 30, by - 290, 54, 62, -0.2, 0, TAU); g.fill();   // capuche
+  g.fillStyle = '#9AB3CF'; g.beginPath(); g.ellipse(bx - 6, by - 282, 16, 26, -0.2, 0, TAU); g.fill();   // visage, lueur du téléphone
+  g.fillStyle = '#20262E'; g.fillRect(bx - 160, by - 40, 40, 120);   // jambes pendantes
+  g.strokeStyle = '#3E4A5E'; g.lineWidth = 34; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx + 20, by - 200); g.quadraticCurveTo(bx - 10, by - 120, bx - 70, by - 110); g.stroke();   // bras vers le téléphone
+  rr(bx - 100, by - 150, 26, 44, 5, '#BFD7F2'); glow(bx - 80, by - 140, 120, 'rgba(140,190,255,0.35)', 1);
+  g.strokeStyle = 'rgba(255,170,90,0.25)'; g.lineWidth = 4; g.beginPath(); g.ellipse(bx + 30, by - 290, 54, 62, -0.2, 3.6, 5.2); g.stroke();   // liseré de lumière ambrée venue du plafond
+  g.restore(); noShadow();
 }
-// les cuisses vues d'en haut, posées sur l'assise ; « big » 0 enfant (jean, baskets), 1 adulte (pantalon sombre, pan de manteau)
-function lap(sit, big, alpha = 1) {
-  if (sit < 0.01) return;
-  g.save(); g.globalAlpha = alpha * ss(0, 0.3, sit);
-  const dy = (1 - sit) * -140, w = lerp(120, 170, big), L = lerp(420, 520, big), gap = lerp(36, 30, big), y0 = CU.y0 + 60 + dy;
-  const col = big ? ['#3A3F4A', '#22262D'] : ['#4A6A96', '#2C4466'];
-  [-1, 1].forEach(sgn => {
-    const x = 540 + sgn * (w / 2 + gap / 2);
-    g.save(); shadow(40, 'rgba(0,0,0,0.6)', 0, 26); g.fillStyle = lin(x - w / 2, 0, x + w / 2, 0, [[0, col[1]], [0.45, col[0]], [1, col[1]]]);
-    g.beginPath(); g.moveTo(x - w / 2, y0); g.lineTo(x + w / 2, y0); g.lineTo(x + w / 2 + sgn * 18, y0 + L); g.quadraticCurveTo(x + sgn * 9, y0 + L + 50, x - w / 2 + sgn * 18, y0 + L); g.closePath(); g.fill(); g.restore(); noShadow();
-    g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - sgn * w * 0.15, y0 + 20); g.lineTo(x - sgn * w * 0.1, y0 + L - 10); g.stroke();   // pli
-    // bas des jambes, sous le bord avant
-    g.fillStyle = col[1]; g.fillRect(x - w * 0.38 + sgn * 18, y0 + L + 20, w * 0.76, big ? 300 : 200);
-    if (!big) { rr(x - 62 + sgn * 18, y0 + L + 210, 124, 70, 30, '#E8E4DA'); rr(x - 62 + sgn * 18, y0 + L + 262, 124, 18, 8, '#9A958C'); }   // baskets
-  });
-  if (big) { g.save(); shadow(30, 'rgba(0,0,0,0.5)', 0, 18); g.fillStyle = lin(0, y0, 0, y0 + 260, [[0, '#9A8670'], [1, '#6E5E4C']]);   // pan de manteau sur les cuisses
-    g.beginPath(); g.moveTo(540 - 260, y0 - 20); g.lineTo(540 + 260, y0 - 20); g.quadraticCurveTo(540 + 250, y0 + 200, 540 + 200, y0 + 250); g.quadraticCurveTo(540, y0 + 200, 540 - 200, y0 + 250); g.quadraticCurveTo(540 - 250, y0 + 200, 540 - 260, y0 - 20); g.fill(); g.restore(); noShadow(); }
-  // mains posées
-  g.fillStyle = big ? '#C99877' : '#D3A688'; ell(540 - w * 0.7, y0 + L * 0.45, big ? 38 : 30, big ? 26 : 21, 0.4, g.fillStyle); ell(540 + w * 0.75, y0 + L * 0.5, big ? 38 : 30, big ? 26 : 21, -0.4, g.fillStyle);
-  g.restore();
+function sideMom(sit) {
+  // la mère de profil : gabarit d'adulte, manteau beige, cheveux attachés
+  const { x, y, w } = SEAT, bx = x + w - 120, by = y - 30 - (1 - sit) * 160;
+  g.save(); g.globalAlpha = ss(0, 0.25, sit + 0.25); shadow(30, 'rgba(0,0,0,0.55)', 0, 14);
+  g.fillStyle = lin(bx - 200, by - 420, bx + 100, by, [[0, '#9A8670'], [1, '#4E4236']]);
+  g.beginPath(); g.moveTo(bx + 70, by); g.lineTo(bx - 230, by); g.quadraticCurveTo(bx - 270, by - 30, bx - 240, by - 60); g.lineTo(bx - 40, by - 70); g.quadraticCurveTo(bx - 10, by - 300, bx + 30, by - 340); g.quadraticCurveTo(bx + 100, by - 350, bx + 100, by - 200); g.closePath(); g.fill();
+  g.fillStyle = '#20262E'; g.beginPath(); g.moveTo(bx - 260, by - 40); g.lineTo(bx - 210, by - 40); g.lineTo(bx - 230, by + 200); g.lineTo(bx - 290, by + 200); g.closePath(); g.fill();   // jambes
+  g.fillStyle = '#C99877'; g.beginPath(); g.ellipse(bx + 10, by - 420, 46, 60, -0.1, 0, TAU); g.fill();   // tête
+  g.fillStyle = '#5A3D29'; g.beginPath(); g.ellipse(bx + 34, by - 440, 44, 56, -0.1, 0, TAU); g.fill(); ell(bx + 76, by - 446, 22, 20, 0, '#4A3121');   // cheveux, chignon
+  g.fillStyle = '#A97E62'; g.beginPath(); g.moveTo(bx - 30, by - 400); g.lineTo(bx - 40, by - 395); g.lineTo(bx - 30, by - 380); g.closePath(); g.fill();   // nez
+  g.strokeStyle = '#7E6B57'; g.lineWidth = 38; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx + 30, by - 300); g.quadraticCurveTo(bx - 20, by - 180, bx - 120, by - 110); g.stroke();   // bras posé sur la cuisse
+  ell(bx - 135, by - 104, 24, 16, 0, '#C99877');
+  g.strokeStyle = 'rgba(255,170,90,0.28)'; g.lineWidth = 4; g.beginPath(); g.ellipse(bx + 34, by - 440, 44, 56, -0.1, 3.6, 5.4); g.stroke();
+  g.strokeStyle = '#2A2F36'; g.lineWidth = 22; g.beginPath(); g.moveTo(bx + 60, by - 330); g.lineTo(bx - 120, by - 60); g.stroke();   // ceinture
+  g.restore(); noShadow();
 }
-function heatPad(a, glowK) {
-  if (a < 0.01) return;
-  g.save(); g.globalAlpha = a;
-  const yT = CU.y0 + 30, yB = CU.y1 - 30;
-  g.fillStyle = lin(0, yT, 0, yB, [[0, '#3E3530'], [1, '#2E2723']]);
-  poly([[cuX(0.15, yT), yT], [cuX(0.85, yT), yT], [cuX(0.86, yB), yB], [cuX(0.14, yB), yB]], g.fillStyle);
-  g.strokeStyle = AMB(0.35 + 0.6 * glowK); g.lineWidth = 4; g.shadowColor = 'rgba(255,107,26,0.9)'; g.shadowBlur = 14 * glowK;
-  g.beginPath(); for (let k = 0; k <= 10; k++) { const y = lerp(yT + 30, yB - 30, k / 10); const xa = cuX(0.2, y), xb = cuX(0.8, y); k % 2 ? (g.lineTo(xb, y)) : (k ? g.lineTo(xa, y) : g.moveTo(xa, y)); } g.stroke();
-  g.shadowBlur = 0; g.strokeStyle = '#0E1115'; g.lineWidth = 10; g.beginPath(); g.moveTo(cuX(0.15, yB - 80), yB - 80); g.bezierCurveTo(cuX(0.15, yB) - 60, yB + 40, 120, 1300, 150, 1230); g.stroke(); rr(132, 1200, 40, 46, 8, '#2A2E34');   // câble vers la prise
-  g.restore();
+function sideLamp(off) {
+  // le voyant du plafond vu de côté : sa lueur ambrée tombe dans l'habitacle
+  if (off > 0.01) { glow(340, 500, 260, AMB(0.5 * off), 1); g.save(); shadow(16, 'rgba(255,107,26,0.9)'); rr(292, 482, 96, 18, 6, AMB(0.3 + 0.7 * off)); g.restore(); noShadow(); }
 }
-// la jauge : EMPTY · CHILD · ADULT, aiguille, verdict de l'airbag au bout
-function gauge(a, v, verdict, t) {
-  if (a < 0.01) return;
-  g.save(); g.globalAlpha = a; const x0 = 150, x1 = 930, y = 1690;
-  rr(x0 - 20, y - 70, x1 - x0 + 40, 150, 34, 'rgba(10,14,22,0.88)');
-  const zones = [['EMPTY', 0, 0.2], ['CHILD', 0.2, 0.55], ['ADULT', 0.55, 1]];
-  zones.forEach(([n, a0, a1]) => { const xa = lerp(x0, x1, a0) + 4, xb = lerp(x0, x1, a1) - 4, on = v >= a0 && v < a1 + (a1 === 1 ? 0.01 : 0);
-    rr(xa, y - 6, xb - xa, 16, 8, on ? (n === 'ADULT' ? 'rgba(244,241,234,0.9)' : AMB(0.95)) : 'rgba(255,255,255,0.12)');
-    g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = on ? '#F4F1EA' : 'rgba(244,241,234,0.4)'; g.fillText(n, (xa + xb) / 2, y - 22); });
-  const px = lerp(x0, x1, cl(v)); poly([[px, y + 22], [px - 14, y + 48], [px + 14, y + 48]], '#F4F1EA');
-  if (verdict) { g.font = '900 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillStyle = verdict === 'OFF' ? AMB(1) : 'rgba(150,240,170,1)'; g.fillText('AIRBAG ' + verdict, lerp(x0, x1, cl(v)), y + 72); }
-  g.restore();
-}
-const pk = (cx, cy, sx, sy) => (u, w) => Math.exp(-(((u - cx) / sx) ** 2 + ((w - cy) / sy) ** 2));
-const P_KID = (u, w) => 0.95 * Math.max(pk(0.4, 0.15, 0.12, 0.3)(u, w), pk(0.6, 0.15, 0.12, 0.3)(u, w));
-const P_MOM = (u, w) => Math.max(pk(0.32, 0.3, 0.2, 0.55)(u, w), pk(0.68, 0.3, 0.2, 0.55)(u, w));
-const P_FOOL = (u, w) => 0.5 * P_MOM(u, w) * (0.5 + 0.5 * Math.sin(u * 23 + w * 17));
-function seatView(t, who, cam) {
+// motifs de pression (12 cellules, de l'avant de l'assise vers le dossier)
+const P_KID = [0, 0, 0, 0, 0, 0.2, 0.55, 0.8, 0.75, 0.4, 0, 0];
+const P_MOM = [0, 0.3, 0.6, 0.8, 0.9, 1, 1, 0.95, 0.9, 0.7, 0.4, 0];
+const P_FOOL = [0, 0, 0.15, 0, 0, 0.25, 0, 0.2, 0, 0, 0.1, 0];
+function sideView(t, who, cam) {
   g.save(); camAt(cam.z, cam.x, cam.y);
-  const st = lampState(t);
-  seatObject(t, { lamp: st.off });
-  let open, press = () => 0, scan = () => 0, v = 0, verdict = null, ga = 0;
+  sideCabin(t);
+  let read = 0, pat = P_KID, en = 1, off = 0, cushion = 0;
   if (who === 'kid') {
-    const sit = ss(V.sits - 0.35, V.sits + 0.35, t), leave = ss(V.kids, V.back + 0.4, t);
-    open = ss(V.sensors - 0.1, V.sensors + 0.7, t);
-    const read = ss(V.decides - 0.1, V.decides + 0.8, t);
-    scan = u => (t > V.decides - 0.1 && t < V.decides + 0.9) ? Math.exp(-(((u - (t - V.decides + 0.1) / 0.9) * 5) ** 2)) : 0;
-    press = (u, w) => P_KID(u, w) * sit * (1 - leave);
-    ga = ss(V.sits, V.sits + 0.4, t); v = 0.36 * read * (1 - leave); verdict = t > V.child + 0.5 && leave < 0.5 ? 'OFF' : null;
-    const k = sit * (1 - leave);
-    sensorWindow(open, press, scan, t);
-    torso(k, 0, 0.55); lap(k, 0, 0.55);
-    if (open > 0.9) pill('SENSOR MAT', 540, CU.y0 + 26, ss(0.9, 1, open), '#F4F1EA');
+    const sit = ss(V.sits - 0.3, V.sits + 0.4, t), leave = ss(V.kids + 0.2, V.back + 0.6, t);
+    read = sit * (t < V.decides ? 0 : ss(V.decides - 0.1, V.decides + 0.9, t)); if (leave > 0) read *= 1 - leave;
+    off = t > V.child + 0.5 && leave < 0.6 ? 1 : 0; en = off ? 0 : 1;
+    airbagModule(en, t); seatCut(read, P_KID, 0, t); sideKid(sit, leave); sideLamp(off);
   } else {
-    const sit = ss(V.mom2 - 0.3, V.mom2 + 0.45, t);
-    open = 1; ga = 1;
-    const read = ss(V.mom2 + 0.4, V.grown + 0.2, t), jit = 0.04 * Math.sin(t * 31) * read;
-    press = (u, w) => P_FOOL(u, w) * sit * (0.6 + 0.4 * Math.sin(t * 13 + u * 9));
-    v = (0.36 + jit) * read; verdict = t > V.grown + 0.3 ? 'OFF' : null;
-    const hk = 0.6 + 0.4 * Math.sin(t * 5);
-    heatPad(1, hk);
-    sensorWindow(open, press, () => 0, t);
-    xray(open, () => heatPad(0.8, hk));
-    torso(sit, 1, 0.5); lap(sit, 1, 0.5);
-    pill(cam.label ? 'HEATED CUSHION' : 'SENSOR MAT', 540, CU.y0 + 26, 1, '#F4F1EA');
+    cushion = 1;
+    const sit = ss(V.mom2 - 0.3, V.mom2 + 0.5, t);
+    read = sit * ss(V.grown - 0.2, V.grown + 0.8, t);
+    off = t > V.grown + 0.9 ? 1 : 0;
+    airbagModule(off ? 0 : 1, t); seatCut(read, P_FOOL, cushion, t); sideMom(sit); sideLamp(off);
   }
   g.restore();
-  gauge(ga, v, verdict, t);
-  g.fillStyle = rad(540, 1000, 560, 1300, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.3)']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = rad(540, 1000, 520, 1300, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.32)']]); g.fillRect(0, 0, 1080, 1920);
 }
 // ------------------------------------------------------------------ sous-titres
-function subs(t) { if (MUET) return; SEGS.forEach(([a, b, s], i) => { const nx = i + 1 < SEGS.length ? SEGS[i + 1][0] : b + 0.6; caption([s], t, a, Math.min(nx - 0.06, b + 0.5), 1450, 56); }); }
+function subs(t) { if (MUET) return; SEGS.forEach(([a, b, s], i) => { const nx = i + 1 < SEGS.length ? SEGS[i + 1][0] : b + 0.6; caption([s], t, a, Math.min(nx, b + 0.5), 1450, 56); }); }
 // ------------------------------------------------------------------ plans
 window.draw = t => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
   const LC = [CON.x + CON.w / 2, CON.y + 85];
   if (t < T.B) {
-    // ouverture déjà serrée : le voyant en haut, l'enfant en bas, dans le même cadre dès 0,3 s
-    const k = sm(V.came - 0.3, T.B, t), z = 1.28 + 0.27 * k;
-    driverView(t, 'kid', { z, x: lerp(640, LC[0], k), y: lerp(820, LC[1] + 260, k) });
-  } else if (t < T.C && t >= T.B2) {
-    // « and one day… my mom » : sa vue, la mère à la place de l'enfant ; lente poussée vers le voyant qui vacille
-    const k = sm(T.B2, T.C, t);
-    driverView(t, 'mom', { z: 1.3 + 0.25 * k, x: lerp(640, LC[0], k), y: lerp(840, LC[1] + 300, k) });
-    const cold = sm(V.mom - 0.9, V.mom + 0.4, t); if (cold > 0) { g.fillStyle = `rgba(10,20,40,${0.3 * cold})`; g.fillRect(0, 0, 1080, 1920); }
+    const z = 1 + 0.55 * sm(V.came - 0.3, T.B, t);
+    driverView(t, 'kid', { z, x: lerp(540, LC[0], sm(V.came - 0.3, T.B, t)), y: lerp(960, LC[1] + 260, sm(V.came - 0.3, T.B, t)) });
   } else if (t < T.C) {
     // gros plan du voyant ; la main tapote (« broken ? ») ; pulsation sur « verdict »
     const tap = Math.max(0, Math.sin((t - V.thought) * 18)) * (t > V.thought && t < V.thought + 1.1 ? 1 : 0);
@@ -349,30 +312,25 @@ window.draw = t => {
     // « wrong about my mom » : une ombre froide tombe sur le voyant
     const cold = sm(V.mom - 0.9, V.mom + 0.4, t); if (cold > 0) { g.fillStyle = `rgba(10,20,40,${0.35 * cold})`; g.fillRect(0, 0, 1080, 1920); }
   } else if (t < T.D) {
-    const inK = sm(V.decides - 0.3, V.child, t) * (1 - sm(V.kids - 0.2, V.back + 0.3, t));
-    seatView(t, 'kid', { z: 1.0 + 0.05 * sm(T.C, V.decides, t) + 0.3 * inK, x: 540, y: 960 + 120 * inK });
+    const z = 1.0 + 0.25 * sm(V.sits, V.decides + 1, t) - 0.25 * sm(V.kids, V.back + 0.5, t);
+    sideView(t, 'kid', { z: z + 0.3, x: 590, y: 1080 + 60 * sm(V.sits, V.decides + 1, t) });
   } else if (t < T.D2) {
-    seatView(t, 'mom', { z: 1.0 + 0.12 * sm(T.D, T.D2, t), x: 540, y: 960 + 60 * sm(T.D, T.D2, t) });
-    const cr = ss(T.D2 - 0.7, T.D2, t); if (cr > 0) { g.fillStyle = `rgba(4,6,10,${0.45 * cr})`; g.fillRect(0, 0, 1080, 1920); }   // creux avant le pic
+    sideView(t, 'mom', { z: 1.3 + 0.2 * sm(V.mom2, V.grown + 1, t), x: 590, y: 1080 });
   } else if (t < T.D3) {
-    // « Same light » : le pic. Le voyant flambe et éclaire tout le cadre, après le creux de la fin de l'assise
-    const fl = Math.exp(-Math.pow((t - V.same - 0.1) / 0.3, 2));
-    driverView(t, 'kid', { z: 2.35, x: LC[0], y: LC[1] + 80, pulse: Math.max(1.2 * fl, Math.exp(-Math.pow((t - V.off2) / 0.3, 2))) });
-    glow(540, 700, 1500, AMB(0.55 * fl), 1); glow(540, 700, 700, `rgba(255,220,180,${0.35 * fl})`, 1);
+    driverView(t, 'kid', { z: 2.35, x: LC[0], y: LC[1] + 80, pulse: Math.exp(-Math.pow((t - V.off2) / 0.3, 2)) });
   } else if (t < T.E) {
-    // retour sur l'assise, rapproché : les fils chauds entre elle et les capteurs
-    const k = sm(V.she, V.heated + 0.6, t);
-    seatView(t, 'mom', { z: 1 + 0.35 * k, x: 540, y: lerp(960, 1080, k), label: ss(V.heated, V.heated + 0.3, t) });
+    // retour dans l'assise, rapproché sur le coussin : les fils chauds entre elle et les capteurs
+    const z = 1.6 + 0.6 * sm(V.she, V.fool + 0.5, t);
+    sideView(t, 'mom', { z, x: lerp(590, SEAT.x + SEAT.w / 2, sm(V.she, V.heated + 0.6, t)), y: lerp(1080, SEAT.y + 60, sm(V.she, V.heated + 0.6, t)) });
   } else {
     // sa vue : elle lève les yeux (OFF), regarde sous sa mère (le coin du coussin), le tire
     const up = sm(V.look - 0.3, V.look + 0.4, t) * (1 - sm(V.if + 0.9, V.under - 0.1, t));
     const down = sm(V.if + 0.9, V.under + 0.1, t);
     const pull = sm(V.move - 0.05, V.move + 0.5, t);
     const after = sm(V.move + 0.5, V.move + 1.0, t);
-    const cx = 540 + (LC[0] - 540) * up + 120 * down, cy = 960 + (LC[1] + 120 - 960) * up + (1270 - 960) * down * (1 - after) + (LC[1] + 300 - 960) * after;
+    const cx = 540 + (LC[0] - 540) * up + 120 * down, cy = 960 + (LC[1] + 120 - 960) * up + (1500 - 960) * down * (1 - after) + (LC[1] + 300 - 960) * after;
     const z = 1 + 0.9 * up + 0.5 * down * (1 - after) + 0.5 * after;
-    driverView(t, 'mom', { z, x: cx, y: cy, pull, hand: down > 0.2 && after < 0.9 ? [640 - pull * 330, 1690] : null });
-    const on = Math.exp(-Math.pow((t - V.move - 0.6) / 0.3, 2)); glow(540, 500, 1500, `rgba(140,240,170,${0.4 * on})`, 1); glow(540, 400, 700, `rgba(220,255,230,${0.3 * on})`, 1);
+    driverView(t, 'mom', { z, x: cx, y: cy, pull, hand: down > 0.2 && after < 0.9 ? [640 - pull * 260, 1690] : null });
   }
   subs(t);
 };

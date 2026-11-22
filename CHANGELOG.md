@@ -1,5 +1,5 @@
 # Historique
-- 22/11 : airbag (en_ep97) version finale : assise en coupe (mousse, nappe de capteurs, passager en rayons X, jauge EMPTY/CHILD/ADULT), texte réécrit avec liaisons (prise 4), verrou R01-R24 passé ; v1 gardée (film_v1.html) ; classement à l'aveugle du dessin (essais/siege_passager/classement_aveugle.py).
+- 22/11 : Reel « le siège passager qui décide de l'airbag » (en_ep97_airbagoff) ANNULÉ par h 19:47 (« rien qui va ») ; rien à publier ; version finale non fusionnée (PR #578 fermée).
 - 22/11 : repère de série refait (h 12:17 « un gros titre au-dessus c'est horrible ») : petite apparition du logo UH + #N à 2,2 s qui repart, retour en fin de film (`tools/repere_serie.mjs`).
 - 22/11 : analyse du Reel @titouan.ia (connecteur Instagram tiers dans Claude) : rien à installer (recherche/reel_DgCrLeIGSTQ).
 - 22/11 : passager arrière (en_ep96_backseat) programmé à 18:44 Bruxelles sur le feu vert de h (« peut sortir maintenant »).
