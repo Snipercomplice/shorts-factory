@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : Reel « le levier bloqué sur P » (en_ep99_shiftlock, série #1) produit, premier film passé aux filtres du 22/11 soir (3 images du film final comprises à l'aveugle, 6/6 sur 2 passes) ; personnages à anatomie (`essais/levier_bloque/perso.js`) ; verrou R01-R25 passé ; attend le regard de h et « go + heure ».
 - 22/11 : filtres du 22/11 soir au verrou (R25 : geste visible + 3 images clés comprises à l'aveugle) ; nouvel outil `tools/lisibilite_aveugle.py` (Gemini décrit l'image sans contexte, un second appel compare à l'intention) ; pitch v2 du levier bloqué sur P avec ses 3 images clés comprises à l'aveugle (attend h).
 - 22/11 : Reel « le siège passager qui décide de l'airbag » (en_ep97_airbagoff) ANNULÉ par h 19:47 (« rien qui va ») ; rien à publier ; version finale non fusionnée (PR #578 fermée).
 - 22/11 : repère de série refait (h 12:17 « un gros titre au-dessus c'est horrible ») : petite apparition du logo UH + #N à 2,2 s qui repart, retour en fin de film (`tools/repere_serie.mjs`).
