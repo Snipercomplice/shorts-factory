@@ -79,9 +79,12 @@ Tiré du Reel @nategaffney « 179k follows from ONE reel » (`../recherche/reel_
 spectateur une raison de revenir. Lecture de sa légende (h 01:24 « tu es sûr que c'est ça qu'il veut dire ? ») : une
 série fait trois choses, un contenant fixe, dire ce qu'on y gagne, donner envie du prochain épisode ; on s'abonne pour
 la suite, pas pour un Reel. Étapes 1 à 5 inchangées, sauf la dernière phrase.
-- **Contenant** : « WHAT YOUR CAR HIDES #N » (nom choisi par h 22/11 01:24), au même endroit de 0 s à la fin, lisible
-  en 0,3 s, hors du cinquième bas, sans cacher l'objet ; même nom et numéro sur la couverture (la grille du profil
-  montre une série). Posé par `tools/repere_serie.mjs` d'après `publication.json` → `"serie"`.
+- **Contenant** (h 22/11 12:17 : « un gros titre au-dessus c'est juste horrible ; une petite apparition avec notre
+  logo qui repart vite ») : le logo UH (le capot s'ouvre) et « #N » apparaissent en haut à gauche après les 2 premières
+  secondes (2,2 s par défaut), 1,6 s, puis repartent ; ils reviennent sur les 2 dernières secondes, avec l'annonce de
+  la suite. Rien de fixe sur le film. Couverture : « WHAT YOUR CAR HIDES #N » en petit en bas (nom choisi par h
+  22/11 01:24), là où la grille du profil montre une série. Posé par `tools/repere_serie.mjs` (`publication.json` →
+  `"serie"`).
 - **La suite** : la dernière phrase nomme concrètement l'objet du prochain épisode (une image, pas un titre : « next:
   the seat that decides if your airbag fires »). Seulement un sujet déjà accepté par h et en production : la promesse
   doit être tenue. Écrit dans `"serie" → "suite"`.
