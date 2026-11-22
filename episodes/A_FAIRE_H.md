@@ -29,4 +29,4 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
 - 19/11 · Ceinture : regarder les deux versions côte à côte (`/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`) et dire laquelle sort, ou quoi changer ; pronostic avant publication — fil « Produire la ceinture en mode siège enfant »
 - Pitch « le levier bloqué sur P » (`editorial/selection/2026-11-21_levier_bloque.md`, image `/mnt/project-files/pitchs/2026-11-21_levier_bloque_ouverture.png`) : dire « oui levier » ou « tue le levier ».
-- Pitch « le passager arrière sans ceinture » (essai « le spectateur agit » ; image `essais/passager_arriere/img/t0_50.png`) : dire « oui passager » ou « tue le passager » ; fil « Décortiquer le compte de Robert McKeaveney »
+- Film v1 « le passager arrière sans ceinture » (`/mnt/project-files/videos/passager_arriere/passager_arriere_v1.mp4`) : juger le montage et les plans ; rien de programmé sans « go + heure » ; fil « Décortiquer le compte de Robert McKeaveney »
