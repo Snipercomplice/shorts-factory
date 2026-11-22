@@ -7,6 +7,7 @@ Mesurer ce qui marche. [← index](INDEX.md)
 | `mesures/stats_reels.csv` | relevé horaire automatique (`tools/stats_reels.py`, 1 h à 8 jours après la sortie) |
 | [Analyse virale ép. 7-16](/mnt/project-files/recherche/analyse_virale_ep07-16_2026-10-31.md) | rétention et partages par sujet, intérêt de Windsor.ai (31/10) |
 | [Reel « retention graph » analysé](/mnt/project-files/recherche/reel_DfrEJGFTZ7J/analyse.md) | 14/11 : grille hook / buildup / payoff d'un créateur (@robertmckeaveney), verbatim des 9 conseils et ce qui s'applique à nos Reels ; appliquée au Reel « la dernière pince » |
+| [Pourquoi une idée simple nous bat (pluie @jeetlo.ai)](../recherche/reel_Dfbh8sBkhAT/analyse.md) | 22/11 : Reel 3 M d'un compte de 3 k ; même médiane que nous, 4× plus de Reels > 100 k ; point mort et moteur à l'arrêt ×60-2 000 chez eux ; cause = rôle du spectateur (pari + mesure), règles de fabrication muettes dessus ; lot test « Devine d'abord » proposé |
 | [Rafale du 30/10](../mesures/rafale_2026-10-30.md) | 1 Reel toutes les 2 h : cannibalisation, plafond YouTube |
 | [Bilan à 2 semaines](/mnt/project-files/strategie/bilan_2_semaines.md) | critères fixés avant de publier ; bilan prévu le 06/11 |
 | [Skill analyse-shorts](../.claude/skills/analyse-shorts/SKILL.md) | bilan, diagnostic d'un short faible |
