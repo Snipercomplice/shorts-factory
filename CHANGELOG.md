@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : passager arrière v3 : phrase du pitch remise mot pour mot (voix refaite), gros plan de la boucle, jauge « his weight on your seat », étiquette NO BELT, coupe du dossier ; règles R16-R22 au verrou (pitch tel quel, geste en gros plan, repère, étiquettes, coupe, contrôles spectateur, couverture et série) ; couverture et publication.json de en_ep96_backseat.
 - 22/11 : passager arrière v2 (passe de détail) ; verrou des règles : editorial/regles_film.json + tools/verrou_regles.py, tools/export.sh refuse d'encoder un Reel sans contrôle complet (h « les règles établies ne doivent pas être skip »).
 - 22/11 : film v1 du passager arrière sans ceinture (essais/passager_arriere : film.html, son.py, voix/montage.py, CONTROLE.md), plans tirés de l'histoire, chiffre corrigé en « plus du double » (Mayrose 2005).
 - 22/11 : décorticage du Reel @abyane_nb « 4 plugins » (`recherche/reel_Df6wx7IzOoU/analyse.md`) : compte jumeau fait par Claude, ne perce pas ; objet qui compte la progression, vraie trace à l'écran.

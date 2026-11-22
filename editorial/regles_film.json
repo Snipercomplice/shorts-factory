@@ -1,20 +1,115 @@
 {
  "_usage": "Règles qu'un film (Reel) doit tenir avant export. tools/verrou_regles.py exige, dans <dossier du film>/CONTROLE.md, une ligne par id : « | Rxx | ... | fait : <observation sur l'export, avec la seconde> | » ou « sans objet : <raison> ». Nouvelle règle de h = une entrée ici dans la même PR (h 22/11 11:12 : « les règles établies qu'on garde doivent pas être skip »).",
  "regles": [
-  {"id": "R01", "regle": "Plans tirés de l'histoire de CE Reel : pour chaque plan, pourquoi cette histoire demande ce cadrage (jamais « ça a marché ailleurs »)", "source": "h 22/11 10:30"},
-  {"id": "R02", "regle": "Niveau de dessin comparé côte à côte à 2-3 gagnants de formes différentes (comparaison_gagnants.jpg dans le dossier, plus récente que film.html) ; un lieu détaillé, pas de schéma sur fond vide", "source": "h 21/11 18:35, h 22/11 11:05, h 21/11 22:37 (pas d'étalon)"},
-  {"id": "R03", "regle": "Sujet lisible dès 0,5 s au téléphone, hors du cinquième bas ; l'ouverture crée une question sans y répondre", "source": "film-canvas, lecons C ; règle 2 secondes h 18/11"},
-  {"id": "R04", "regle": "Orange seulement sur l'objet clé et les mots clés ; fond sombre", "source": "recette (PR #321)"},
-  {"id": "R05", "regle": "Deux éléments de texte incrustés au plus à la fois (sous-titre + un repère)", "source": "h 20/11 13:31"},
-  {"id": "R06", "regle": "Chaque chiffre ou fait dit ou montré revérifié à la source primaire, source notée", "source": "lecons A5"},
-  {"id": "R07", "regle": "Aucune consigne d'envoi, de partage ou d'abonnement, aucun destinataire nommé", "source": "lecons A9, h 17/11"},
-  {"id": "R08", "regle": "Voix : narratrice en « je », parle à un ami, rapide sans accélération TTS ni coupes qui mangent les mots", "source": "h 17/11, h 21/11"},
-  {"id": "R09", "regle": "Voyants, écrans, boutons dessinés comme les vrais ; températures dites en °C, écrites °C puis °F", "source": "h 20/11"},
-  {"id": "R10", "regle": "Animation adulte de qualité : pas de mascotte ni de bruitages enfantins ; objets en gros plan", "source": "h 17/11, DA"},
-  {"id": "R11", "regle": "Regardé en mouvement : planches 10 i/s autour des gestes et des coupes, chaque coupe avant/après", "source": "lecons C"},
-  {"id": "R12", "regle": "Son mesuré (tools/ecoute_mix.py ou mesures du mix) ; musique sous la voix ; aucun média CC BY, licence commerciale lue", "source": "lecons A3, C"},
-  {"id": "R13", "regle": "Récompense finale plus forte que l'ouverture et centrée sur le vrai sujet", "source": "film-canvas"},
-  {"id": "R14", "regle": "Tests des six étapes de editorial/recette.md notés sur l'export avec la seconde", "source": "recette en chaîne h 21/11"},
-  {"id": "R15", "regle": "Film montré à h avant toute programmation ; rien ne sort sans son feu vert écrit avec l'heure", "source": "lecons A1, h 21/11"}
+  {
+   "id": "R01",
+   "regle": "Plans tirés de l'histoire de CE Reel : pour chaque plan, pourquoi cette histoire demande ce cadrage (jamais « ça a marché ailleurs »)",
+   "source": "h 22/11 10:30"
+  },
+  {
+   "id": "R02",
+   "regle": "Niveau de dessin comparé côte à côte à 2-3 gagnants de formes différentes (comparaison_gagnants.jpg dans le dossier, plus récente que film.html) ; un lieu détaillé, pas de schéma sur fond vide",
+   "source": "h 21/11 18:35, h 22/11 11:05, h 21/11 22:37 (pas d'étalon)"
+  },
+  {
+   "id": "R03",
+   "regle": "Sujet lisible dès 0,5 s au téléphone, hors du cinquième bas ; l'ouverture crée une question sans y répondre",
+   "source": "film-canvas, lecons C ; règle 2 secondes h 18/11"
+  },
+  {
+   "id": "R04",
+   "regle": "Orange seulement sur l'objet clé et les mots clés ; fond sombre",
+   "source": "recette (PR #321)"
+  },
+  {
+   "id": "R05",
+   "regle": "Deux éléments de texte incrustés au plus à la fois (sous-titre + un repère)",
+   "source": "h 20/11 13:31"
+  },
+  {
+   "id": "R06",
+   "regle": "Chaque chiffre ou fait dit ou montré revérifié à la source primaire, source notée",
+   "source": "lecons A5"
+  },
+  {
+   "id": "R07",
+   "regle": "Aucune consigne d'envoi, de partage ou d'abonnement, aucun destinataire nommé",
+   "source": "lecons A9, h 17/11"
+  },
+  {
+   "id": "R08",
+   "regle": "Voix : narratrice en « je », parle à un ami, rapide sans accélération TTS ni coupes qui mangent les mots",
+   "source": "h 17/11, h 21/11"
+  },
+  {
+   "id": "R09",
+   "regle": "Voyants, écrans, boutons dessinés comme les vrais ; températures dites en °C, écrites °C puis °F",
+   "source": "h 20/11"
+  },
+  {
+   "id": "R10",
+   "regle": "Animation adulte de qualité : pas de mascotte ni de bruitages enfantins ; objets en gros plan",
+   "source": "h 17/11, DA"
+  },
+  {
+   "id": "R11",
+   "regle": "Regardé en mouvement : planches 10 i/s autour des gestes et des coupes, chaque coupe avant/après",
+   "source": "lecons C"
+  },
+  {
+   "id": "R12",
+   "regle": "Son mesuré (tools/ecoute_mix.py ou mesures du mix) ; musique sous la voix ; aucun média CC BY, licence commerciale lue",
+   "source": "lecons A3, C"
+  },
+  {
+   "id": "R13",
+   "regle": "Récompense finale plus forte que l'ouverture et centrée sur le vrai sujet",
+   "source": "film-canvas"
+  },
+  {
+   "id": "R14",
+   "regle": "Tests des six étapes de editorial/recette.md notés sur l'export avec la seconde",
+   "source": "recette en chaîne h 21/11"
+  },
+  {
+   "id": "R15",
+   "regle": "Film montré à h avant toute programmation ; rien ne sort sans son feu vert écrit avec l'heure",
+   "source": "lecons A1, h 21/11"
+  },
+  {
+   "id": "R16",
+   "regle": "Pitch accepté repris tel quel (phrase, image d'ouverture, première phrase mot pour mot) ; tout écart écrit ici ET signalé à h avant l'envoi",
+   "source": "h 22/11 12:16 (« quand je règle un truc tu en lâches un autre »)"
+  },
+  {
+   "id": "R17",
+   "regle": "Le geste se voit en gros plan : la main agit sur l'objet (pince, clé, buée)",
+   "source": "comparaison aux gagnants, h 22/11 12:15"
+  },
+  {
+   "id": "R18",
+   "regle": "Un repère visuel qui évolue avec l'enjeu (barre, jauge, compteur) donne un point focal pendant la preuve",
+   "source": "h 21/11 00:39"
+  },
+  {
+   "id": "R19",
+   "regle": "Étiquettes sur les pièces quand elles aident à lire l'objet (LOCK/ON/START, pinces numérotées)",
+   "source": "comparaison aux gagnants, h 22/11 12:15"
+  },
+  {
+   "id": "R20",
+   "regle": "Coupe de l'objet : montrer l'intérieur caché qui explique (7/7 gagnants au 17/11)",
+   "source": "recherche/2026-11-17_patterns_reels_perces.md"
+  },
+  {
+   "id": "R21",
+   "regle": "Contrôles du spectateur passés : tools/contraste_pic.py (creux puis pic) et tools/spectateur.py, résultats notés",
+   "source": "film-canvas, lecons C"
+  },
+  {
+   "id": "R22",
+   "regle": "Couverture (tools/couverture.mjs) et repère de série (tools/repere_serie.mjs, publication.json → serie) prêts avant le feu vert",
+   "source": "h 22/11 01:22, PR #499"
+  }
  ]
 }

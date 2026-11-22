@@ -44,9 +44,9 @@ def main():
     poser(fx, net(f"{S}/pack_v2/norm/trans_fast_whoosh.wav", 200, 6000), sw - 0.05, 0.0, 0.8, -19, fi=0.03, fo=0.3)
     poser(fx, net(f"{S}/en_ep65_dadsays/klaxon.wav", 200, 6000), horn, 0.0, 0.6, -26, fi=0.05, fo=0.2)
     # ---- net 2 : le choc frontal ; le coup sourd dans le dossier ; le dossier qui cède
-    poser(fx, net(f"{S}/en_ep91_blackbox/impact_metal.wav", 60, 9000), imp - 0.004, 0.0, 1.4, -12, fi=0.001, fo=0.6)
-    poser(fx, net(f"{S}/en_ep91_blackbox/choc_metal.wav", 40, 4000), imp - 0.004, 0.0, 1.0, -14, fi=0.001, fo=0.5)
-    poser(fx, net(f"{S}/appui_tete/debris_verre.wav", 900, 12000), imp + 0.03, 0.0, 1.2, -17, fi=0.002, fo=0.6)
+    poser(fx, net(f"{S}/en_ep91_blackbox/impact_metal.wav", 60, 9000), imp - 0.004, 0.0, 0.8, -15, fi=0.001, fo=0.5)
+    poser(fx, net(f"{S}/en_ep91_blackbox/choc_metal.wav", 40, 4000), imp - 0.004, 0.0, 0.6, -17, fi=0.001, fo=0.4)
+    poser(fx, net(f"{S}/appui_tete/debris_verre.wav", 900, 12000), imp + 0.03, 0.0, 0.9, -20, fi=0.002, fo=0.5)
     poser(fx, net(f"{S}/en_ep61_blowout/impact_blow.wav", 40, 2500), hit - 0.004, 0.0, 0.6, -6, fi=0.001, fo=0.3)
     poser(fx, net(f"{S}/en_ep64_oilquiz/raclement_metal.wav", 80, 5000), fold - 0.004, 0.0, 0.9, -15, fi=0.01, fo=0.4, vitesse=0.7)
     # ---- le verdict : un souffle grave sous « double »
