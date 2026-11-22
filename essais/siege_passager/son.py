@@ -17,7 +17,7 @@ S = "/mnt/project-files/son"; H = os.path.dirname(os.path.abspath(__file__))
 V = json.loads(re.search(r"window\.VOIX=(\{.*?\});", open(f"{H}/reperes.js").read()).group(1))
 DUR = V["fin"] + 1.55; N = int(SR * DUR); T = np.arange(N) / SR
 VOIX_DB = -15
-TC, TD, TD2, TD3, TE = 15.55, 27.6, V["same"] - 0.15, V["she"] - 0.2, V["so"] - 0.3
+TC, TD, TD2, TD3, TE = 17.15, 28.7, V["same"] - 0.15, V["she"] - 0.2, V["so"] - 0.3
 
 
 def net(f, lo=None, hi=None, avant=0.004):
