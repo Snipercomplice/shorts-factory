@@ -20,7 +20,7 @@ Ce contrôle est exigé par `tools/verrou_regles.py` (règles `editorial/regles_
 | Règle | Ce qu'elle demande | Statut et observation sur l'export |
 |---|---|---|
 | R01 | plans tirés de l'histoire | fait : le danger est derrière elle, donc rétroviseur (0-11,8 s). Pour la preuve, vue de côté serrée sur son dossier, le seul angle qui montre à la fois lui, le dossier et elle (11,8-22,8 s). Pour le geste, retour au même rétroviseur garé (22,8-26,5 s), puis gros plan de la boucle (26,5-30,6 s) |
-| R02 | dessin comparé à 2-3 gagnants | fait : `comparaison_gagnants.jpg` compare pince, garage, volant v2 et buée à la v4 à 2,5, 8, 15,6 et 29,5 s. Ce qui reste en dessous : sous le rétroviseur en gros plan (8 s), le tiers bas est une route sombre sans objet |
+| R02 | dessin comparé à 2-3 gagnants, jugé par Claude | fait : accord de h écrit le 22/11 18:29 (« lui il est bien ») sur la v4. Verdict de Claude avant cette règle : un point reste sous les gagnants. `comparaison_gagnants.jpg` compare pince, garage, volant v2 et buée à la v4 à 2,5, 8, 15,6 et 29,5 s. Ce qui reste en dessous : sous le rétroviseur en gros plan (8 s), le tiers bas est une route sombre sans objet |
 | R03 | lisible à 0,5 s, question ouverte | fait : à 0,5 s, la question « Find what kills the driver. » et l'anneau du compte (plein, « 3 ») occupent le haut ; le rétroviseur prend 87 % de la largeur, avec deux visages. Sa sangle pend en gris clair contre le montant : on peut la trouver, mais rien ne la désigne avant 6,6 s |
 | R04 | orange sur l'objet clé seulement | fait : la sangle pendue est orange de 6,6 s jusqu'au clic (27,4 s), puis redevient grise. Mots clés en orange : « Him », « folds », « double », « click », « without a belt » ; fond nuit |
 | R05 | deux textes au plus | fait : de 0 à 4,4 s, la question et son compte seuls (sous-titres coupés). Ensuite un sous-titre plus au plus un repère : NO BELT (6,8-10 s), jauge (13-18 s), × 2.3 (21,1-22,8 s), carton final seul (28,1-30,6 s) |
@@ -41,6 +41,7 @@ Ce contrôle est exigé par `tools/verrou_regles.py` (règles `editorial/regles_
 | R20 | coupe de l'objet | fait : la housse du dossier devient transparente à partir de 13 s ; l'armature en tube d'acier et les ressorts plient sous son poids (15,7-17,5 s) |
 | R21 | contraste_pic et spectateur | fait : `contraste_pic.py` (pic au coup dans le dossier, 15,4 s) mesure une luminance ×2,26, un mouvement ×26,8 et un son +2,8 dB, 0 point à revoir. `spectateur.py` (complet, avec émotion) : 6 répliques entendues sans mot manquant, éveil 0,44-0,59 |
 | R22 | couverture et série | fait : `episodes/en_ep96_backseat/images/couverture.jpg` (« HIS MISSING BELT / CAN KILL YOU », image à 7 s). Le repère de série est sans objet ici : le #1 est le siège passager (en_ep97), et h a remplacé le bandeau par le logo (PR #572). Bloc `serie` retiré de publication.json |
+| R24 | images clés jugées avant d'animer | sans objet : film antérieur à la règle (22/11 18:32) ; ses trois décors ont été jugés par h sur quatre versions et validés le 22/11 18:29 |
 | R23 | trois prises, choix de h | fait : prises A, B et C comparées avec `spectateur.py prises`, qui ne les départage pas (fins et éveil proches). Les trois ont été envoyées à h, qui a choisi B (13:36) |
 
 ## Défauts connus
