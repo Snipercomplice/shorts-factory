@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "date": "2026-11-22",
+ "note": "ouverture comprise 4/4 passages (21:14-21:26), images 2-3 comprises 4/4 (21:38) ; un passage par image ici",
+ "images": [
+  {
+   "image": "essais/levier_bloque/img/cle1_ouverture.png",
+   "attendu": "a driver (a young woman) | struggles with all her strength to pull the gear shifter, which will not move out of Park, while a tow truck driver waits to tow her car | inside her car, in a parking garage",
+   "vu": {
+    "who": "A woman in the foreground and a man in a safety vest in the background.",
+    "what": "An angry woman is attempting to shift her car's gear while a tow truck blocks her path.",
+    "where": "Inside a car in a parking garage.",
+    "focus": "The woman's angry facial expression.",
+    "meaning": "The woman is frustrated because she is being blocked or her car is being towed in a parking garage.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the woman driver, the action of struggling to shift gears while being towed, and the location inside a car in a parking garage."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3-flash-preview",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/levier_bloque/img/cle2_cache.png",
+   "attendu": "a driver's hand | puts the tip of a car key into a small hidden slot next to the P of the gear shifter (its little cover is flipped open) | the car's center console, by the gear shifter",
+   "vu": {
+    "who": "no one visible, only a hand holding a key",
+    "what": "A car key is being inserted into a release slot near a car gear shifter.",
+    "where": "inside a car near the gear shifter",
+    "focus": "the car key inserted into the unlock slot",
+    "meaning": "The image likely demonstrates how to manually shift a car out of park using the key when the regular mechanism fails.",
+    "unclear": "the exact model of the car or shifter mechanism"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the hand, the key being inserted into the shift release slot, and the location in the center console."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/levier_bloque/img/cle3_neutre.png",
+   "attendu": "a driver (their hands) | one hand holds a car key pushed into a small slot next to the gear shifter, the other hand has moved the shifter out of Park to N | the center console of a car",
+   "vu": {
+    "who": "an unseen driver",
+    "what": "A hand holds a car key near a slot while another hand holds a gear shifter.",
+    "where": "inside a car near the gear console",
+    "focus": "the car key near the slot",
+    "meaning": "The image illustrates the action of starting the car and shifting gears.",
+    "unclear": "the specific purpose of the glowing orange slot next to the key"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver, the actions involving the key and the gear shifter, and the car's center console."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}

@@ -27,5 +27,5 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Verdict sur l'hologramme ép. 6 v3 (remplacer l'ép. 6 partout si ok)
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
 - 19/11 · Ceinture : regarder les deux versions côte à côte (`/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`) et dire laquelle sort, ou quoi changer ; pronostic avant publication — fil « Produire la ceinture en mode siège enfant »
-- Pitch « le levier bloqué sur P » (`editorial/selection/2026-11-21_levier_bloque.md`, image `/mnt/project-files/pitchs/2026-11-21_levier_bloque_ouverture.png`) : dire « oui levier » ou « tue le levier ».
+- Pitch « le levier bloqué sur P » v2, passé aux deux filtres du 22/11 (`editorial/selection/2026-11-22_levier_bloque_v2.md`, images `/mnt/project-files/pitchs/levier_v2/`) : dire « oui levier » ou « tue le levier » ; fil « Produire un Reel avec les nouveaux filtres »
 - Passager arrière (sortie 22/11 18:44 Bruxelles) : écrire ton pronostic (vues H+24, partages ‰) avant H+3 si tu veux qu'il compte

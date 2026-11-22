@@ -12,6 +12,7 @@ Exige dans essais/<nom>/ :
   - R02 jugé par Claude lui-même (h 22/11 18:32) : la ligne R02 contient « verdict : au niveau » et pas « en dessous »,
     sauf « accord de h » écrit sur la ligne ;
   - R24 (décor neuf) : si la ligne dit « fait », images_cles.jpg existe et la ligne contient « verdict : au niveau ».
+  - R25 (h 22/11 soir) : aveugle.json (tools/lisibilite_aveugle.py) avec "ok": true, sauf « accord de h » sur la ligne R25.
 """
 import json, os, re, sys
 
@@ -44,6 +45,12 @@ def verifier(dossier):
             manque.append("R24 : images_cles.jpg absente (3 images au niveau final à côté de 2 gagnants, avant d'animer)")
         if not re.search(r"verdict\s*:\s*au niveau", r24):
             manque.append("R24 : verdict de Claude sur les images clés absent (« verdict : au niveau »)")
+    if "accord de h" not in ligne("R25").lower():
+        av = os.path.join(dossier, "aveugle.json")
+        if not os.path.exists(av):
+            manque.append("R25 : aveugle.json absent (tools/lisibilite_aveugle.py sur les 3 images clés)")
+        elif not json.load(open(av)).get("ok"):
+            manque.append("R25 : une image clé n'est pas comprise à l'aveugle (aveugle.json ok=false) : refaire l'image ou changer de sujet")
     film, cmp_ = os.path.join(dossier, "film.html"), os.path.join(dossier, "comparaison_gagnants.jpg")
     if not os.path.exists(cmp_):
         manque.append("R02 : comparaison_gagnants.jpg absente")
