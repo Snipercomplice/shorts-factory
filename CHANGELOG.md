@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : passager arrière (en_ep96_backseat) programmé à 18:44 Bruxelles sur le feu vert de h (« peut sortir maintenant »).
 - 22/11 : verrou : Claude juge lui-même le dessin (R02 « verdict : au niveau », « en dessous » bloque l'export sauf accord de h) et les trois images clés d'un décor neuf avant d'animer (R24, images_cles.jpg) ; skill film-canvas mis à jour.
 - 22/11 : passager arrière v4 : sangle entière dans le cadre, 3-2-1 affiché sur la dernière phrase de la question, voix prise B (choisie par h parmi 3), carton d'envoi final (exception demandée par h, ce Reel seulement) ; règle R23 (trois prises, choix de h).
 - 22/11 : passager arrière v3 : phrase du pitch remise mot pour mot (voix refaite), gros plan de la boucle, jauge « his weight on your seat », étiquette NO BELT, coupe du dossier ; règles R16-R22 au verrou (pitch tel quel, geste en gros plan, repère, étiquettes, coupe, contrôles spectateur, couverture et série) ; couverture et publication.json de en_ep96_backseat.
