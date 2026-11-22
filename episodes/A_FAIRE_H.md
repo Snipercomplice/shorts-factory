@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Repère de série (logo UH + #N qui apparaît à 2,2 s puis repart ; aperçu `/mnt/project-files/recherche/reel_DfgEoDshRhQ/apparition_logo.gif`) : dire « ok logo » ou quoi changer ; fil « Décortiquer le Reel série signature »
 - Pitch « le siège passager qui décide de l'airbag » (essai seconde révélation ; image `essais/siege_passager/img/t1_20.png`) : dire « oui siège » ou « tue le siège » ; fil « Tester la seconde révélation dans un Reel »
 - Reel « la sortie cachée des portes électriques » v2 (`videos/porte_secours/SortieCachee_v2_Instagram.mp4`, 28,8 s) : dire « go » avec une heure, ou « tue la porte » ; rien n'est programmé ; fil « Unifier la recette des Reels »
 - Reel « la sortie cachée des portes électriques » (`videos/porte_secours/SortieCachee_Instagram.mp4`, 28,8 s) : SUSPENDU le 21/11 18:35 (h : montage moins bon) ; Claude refait le montage, rien à faire pour h ; fil « Appliquer la science du partage à nos Reels »
