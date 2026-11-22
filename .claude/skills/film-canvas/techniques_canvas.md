@@ -39,6 +39,19 @@ Référence technique du skill `film-canvas`. À lire quand on code, pas avant. 
 - Tracer la trajectoire en mode DEBUG : des poses clés toutes alignées sur une droite se voient tout de suite (ajouter
   une flèche d'arc par segment).
 
+## Fluidité (22/11, recherche/reel_De167Hmhesj/analyse.md)
+- Caméra : `spline()` (univers_canvas.js), pas `curve()` : `curve()` remet la vitesse à zéro à chaque clé (saut de 0,25 s
+  puis arrêt = saccade). Mouvements longs, clés 0,2 s après le mot, la caméra part avant ; zoom monotone sur tout le plan.
+- Changer de lieu sans coupe franche : la caméra voyage (vue conductrice → rétroviseur) ou l'objet se transforme (réaliste →
+  plan technique dans le même cadre, scène qui rétrécit dans un écran). Une coupe = l'œil relit l'espace.
+- Une seule chose bouge à la fois : image tenue pendant que le texte arrive ; texte posé pendant que la caméra bouge.
+- Sous-titres mot à mot (pâle → plein en 0,2 s, ease-out, mot clé souligné qui se trace) : `subCapMot` dans
+  `essais/fluidite/passager_apres.html`.
+- Flou de mouvement : moyenne de 6 sous-images sur 1/60 s (`drawFlou`, même fichier) ; garder `const drawBase = draw`
+  avant de remplacer `window.draw` (une fonction déclarée au niveau global EST `window.draw` : récursion infinie sinon).
+  Rendu ×2,5. Seulement sur les mouvements rapides.
+- Mesurer : `tblend=difference` + signalstats par image ; images identiques pendant un mouvement = saccade ; pic isolé = coupe.
+
 ## Rendu et poids
 - Rendu : `node tools/rendu_html.mjs` (Playwright + ffmpeg). Lancer un rendu long en tâche de fond
   (`run_in_background`), jamais avec `&` dans un appel (tué en fin d'appel).
