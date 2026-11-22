@@ -73,5 +73,22 @@ Tirée du Reel @voiture.expliquee « lignes de la vitre arrière » (`../recherc
 Sujet élargi (h 21/11 23:00 : « pense large, pas uniquement conseil mécanique, la voiture c'est vaste ») : tout ce que la voiture cache de croustillant (fabrication, loi, physique, histoire d'un objet du quotidien), pas seulement un réflexe faux à corriger.
 Mesure : ce Reel seul, à H+24, partages pour 1 000 vues contre la médiane (~1 ‰) ; il compte dans les 8 de la recette.
 
+## Essai en cours : la série (h 22/11 01:22 Bruxelles, « Vas-y on peut ! », sur 8 Reels)
+Tiré du Reel @nategaffney « 179k follows from ONE reel » (`../recherche/reel_DfgEoDshRhQ/analyse.md`). Problème visé :
+1 abonné pour ~3 100 vues chez nous, alors que le niveau de départ d'un Reel dépend du compte. Fonction : donner au
+spectateur une raison de revenir. Lecture de sa légende (h 01:24 « tu es sûr que c'est ça qu'il veut dire ? ») : une
+série fait trois choses, un contenant fixe, dire ce qu'on y gagne, donner envie du prochain épisode ; on s'abonne pour
+la suite, pas pour un Reel. Étapes 1 à 5 inchangées, sauf la dernière phrase.
+- **Contenant** : « WHAT YOUR CAR HIDES #N » (nom choisi par h 22/11 01:24), au même endroit de 0 s à la fin, lisible
+  en 0,3 s, hors du cinquième bas, sans cacher l'objet ; même nom et numéro sur la couverture (la grille du profil
+  montre une série). Posé par `tools/repere_serie.mjs` d'après `publication.json` → `"serie"`.
+- **La suite** : la dernière phrase nomme concrètement l'objet du prochain épisode (une image, pas un titre : « next:
+  the seat that decides if your airbag fires »). Seulement un sujet déjà accepté par h et en production : la promesse
+  doit être tenue. Écrit dans `"serie" → "suite"`.
+- **Pas de consigne** : ni « abonne-toi », ni « commente », ni « envoie » ; l'envie vient de la suite promise.
+- **Mesure** : abonnés pour 1 000 vues, `python3 tools/conversion_abonnes.py` : les 8 Reels de la série contre les 8
+  précédents (par jour pour le compte entier ; par Reel si l'API Instagram donne `follows`).
+  Confirme : taux au moins doublé à vues comparables. Réfute : aucune hausse. Confiance de Claude : 35 %.
+
 ## Règles hors écriture, inchangées
 Source primaire lue avant production ; droits (Mixkit, pas de CC BY) ; rien ne sort sans que h ait vu le film tant qu'il n'a pas dit que le niveau est revenu (21/11) ; 2 Reels par jour au plus ; jamais juger avant H+24 ; pronostic de h avant publication.
