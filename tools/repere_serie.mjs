@@ -9,6 +9,7 @@
 //   node tools/repere_serie.mjs episodes/<id> --apercu x.png  # planche de l'apparition (6 images), sans réencoder
 // Réglage dans publication.json → "serie" : { "nom": "WHAT YOUR CAR HIDES", "n": 1, "t": 2.2, "fin": true,
 //   "x": 56, "y": 170, "suite": "en_ep96_x" }
+//   follow = false enlève le bouton « Follow » animé du retour final (présent par défaut, h 22/11 19:11) ;
 //   t = seconde d'apparition (défaut 2,2) ; fin = revient sur les 2 dernières secondes ; x, y = coin haut gauche (px
 //   sur 1080×1920 ; défaut sous l'en-tête « Reels » d'Instagram) ; suite = épisode annoncé par la dernière phrase
 //   (sujet déjà accepté par h), lu par la mesure, pas dessiné. Le nom n'est pas écrit dans le film (couverture seulement).
@@ -67,6 +68,27 @@ window.dessine = (tau, sortie) => {
     const txt = "#" + s.n, w = x.measureText(txt).width + 36;
     x.fillStyle = C.orange; x.beginPath(); x.roundRect(T + 12 - (1 - nu) * 30, T / 2 - 34, w, 68, 34); x.fill();
     x.fillStyle = C.nuit; x.fillText(txt, T + 30 - (1 - nu) * 30, T / 2 + 3);
+    // bouton « Follow » (h 22/11 19:11, « un petit bouton follow comme ceux de YouTube, mais pour Insta ») : seulement
+    // au retour final, bleu Instagram pour être reconnu d'un coup d'œil ; une pression simulée le fait passer à
+    // « Following » (comme les boutons « S'abonner » animés de YouTube). Dessin seulement : il n'est pas cliquable,
+    // le vrai bouton reste celui d'Instagram à côté du nom du compte.
+    const fo = sortie || s.follow === false ? 0 : ease((tau - 0.55) / 0.25);
+    if (fo > 0) {
+      const xf = T + 12 + w + 14, appui = tau > 1.05 && tau < 1.2 ? 0.92 : 1, fait = tau >= 1.12;
+      x.globalAlpha = a * fo;
+      x.save(); x.translate(xf + 105, T / 2); x.scale(appui * (0.8 + 0.2 * fo), appui * (0.8 + 0.2 * fo)); x.translate(-(xf + 105), -T / 2);
+      x.fillStyle = fait ? "rgba(14,22,33,0.85)" : "#0095F6";
+      x.beginPath(); x.roundRect(xf, T / 2 - 34, 210, 68, 16); x.fill();
+      if (fait) { x.strokeStyle = C.creme; x.lineWidth = 3; x.stroke(); }
+      x.font = "700 40px Inter, Arial, sans-serif"; x.fillStyle = "#FFFFFF"; x.textAlign = "center";
+      x.fillText(fait ? "Following" : "Follow", xf + 105, T / 2 + 2); x.textAlign = "left";
+      x.restore();
+      if (tau > 0.95 && tau < 1.45) {   // cercle de la pression
+        const r = (tau - 0.95) / 0.5;
+        x.globalAlpha = a * (1 - r) * 0.8; x.strokeStyle = C.creme; x.lineWidth = 5;
+        x.beginPath(); x.arc(xf + 150, T / 2 + 10, 18 + 40 * r, 0, 7); x.stroke();
+      }
+    }
   }
   x.restore();
 };

@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : bouton « Follow » animé (Follow → Following) au retour final du logo de série, proposé à h (`tools/repere_serie.mjs`, `"follow": false` pour l'enlever).
 - 22/11 : repère de série refait (h 12:17 « un gros titre au-dessus c'est horrible ») : petite apparition du logo UH + #N à 2,2 s qui repart, retour en fin de film (`tools/repere_serie.mjs`).
 - 22/11 : analyse du Reel @titouan.ia (connecteur Instagram tiers dans Claude) : rien à installer (recherche/reel_DgCrLeIGSTQ).
 - 22/11 : passager arrière (en_ep96_backseat) programmé à 18:44 Bruxelles sur le feu vert de h (« peut sortir maintenant »).
