@@ -1,37 +1,49 @@
-# Contrôle : le passager arrière sans ceinture (en_ep96_backseat), v3 du 22/11
+# Contrôle : le passager arrière sans ceinture (en_ep96_backseat), v4 du 22/11
 
-- v1 (10:45) : jugée par h de moins bonne qualité de dessin. Elle avait sauté la planche côte à côte avec les gagnants.
-- v2 (11:35) : passe de détail sur les décors. h lui a reproché d'avoir retiré des éléments des Reels qui ont percé, et d'avoir changé la première phrase du pitch.
-- v3 : voix refaite avec la phrase du pitch mot pour mot, et quatre ajouts d'image (gros plan de la boucle, jauge, étiquette, coupe du dossier).
-- Export : `exports/en_ep96_backseat/PassagerArriere_Instagram.mp4`, 27,4 s.
+## Versions
+
+- **v1 (10:45).** Dessin jugé pauvre par h. La planche côte à côte avec les gagnants avait été sautée.
+- **v2 (11:35).** Passe de détail sur les décors.
+- **v3 (13:15).** Pitch remis mot pour mot. Ajouts : gros plan de la boucle, jauge, étiquette, coupe du dossier.
+- **v4.** Retours de h entre 13:30 et 13:36 :
+  - la sangle était coupée au début (hors cadre dans le gros plan, presque invisible dans le rétroviseur) ;
+  - le 3-2-1 est maintenant affiché en chiffres et couvre la dernière phrase de la question ;
+  - la voix utilise la prise B, choisie par h parmi trois ;
+  - un carton d'envoi est ajouté en fin.
+
+Export : `exports/en_ep96_backseat/PassagerArriere_Instagram.mp4` (30,6 s).
 
 Ce contrôle est exigé par `tools/verrou_regles.py` (règles `editorial/regles_film.json`).
 
+## Tableau des règles
+
 | Règle | Ce qu'elle demande | Statut et observation sur l'export |
 |---|---|---|
-| R01 | plans tirés de l'histoire | fait : le danger est derrière elle, donc rétroviseur (0-11,8 s). La preuve passe par une vue de côté serrée sur son dossier, seul angle qui montre lui, le dossier et elle (11,8-21,8 s). Le geste revient au même rétroviseur garé (21,8-25 s), puis au gros plan de la boucle, où se fait le geste (25-27,4 s) |
-| R02 | dessin comparé à 2-3 gagnants | fait : `comparaison_gagnants.jpg` (pince, garage, volant v2 et buée contre 0,5, 8, 15,5 et 26 s de la v3). Ce qui reste en dessous : à 8 s, le tiers bas sous le rétroviseur est une route sombre sans objet. Les gagnants n'ont pas de zone morte |
-| R03 | lisible à 0,5 s, question ouverte | fait : à 0,5 s, la question « Find what kills the driver. » et une barre de 3 s en haut, le rétroviseur sur 87 % de la largeur, deux visages. La réponse (la ceinture pendue) est visible mais pas désignée avant 6,4 s. Rien d'important dans le cinquième bas |
-| R04 | orange sur l'objet clé seulement | fait : la sangle pendue est orange de 6,4 s jusqu'au clic (25,9 s), puis redevient grise dans le gros plan. Mots clés en orange : « Him », « folds », « double », « click ». Fond de nuit |
-| R05 | deux textes au plus | fait : de 0 à 3,5 s, la question seule (sous-titres coupés). Ensuite, un sous-titre plus au plus un repère : « NO BELT » (6,5-10 s), jauge (13-17,5 s), « × 2.3 » (19,9-21,8 s) |
-| R06 | chiffre sourcé | fait : la voix dit « more than double », l'écran montre « × 2.3 » et « US fatal head-on crashes · Acad Emerg Med 2005 » (Mayrose 2005, PMID 15692133 ; Bose 2013 confirme à +137 %). Le ×5 du Lancet 2002 est écarté (jugé exagéré par l'UMTRI). La jauge ne porte aucun chiffre |
-| R07 | aucune consigne d'envoi | fait : aucune phrase ni texte d'envoi, de partage ou d'abonnement |
-| R08 | voix | fait : narratrice en « je » (Kore), tempo 1,0, coupes aux souffles. Les notes de direction lues par Gemini après « click » ont été retirées. « folds » coupé en v3-brouillon (0,12 s) a été rendu entier : 16,36-17,2 s |
-| R09 | voyants réels, °C | fait : combiné à deux cadrans gradués, aiguille rouge, rapport D/P ; navigation sur téléphone type GPS réel ; boucle réelle avec bouton rouge PRESS. Aucune température dans ce film |
-| R10 | animation adulte, objets en gros plan | fait : pas de mascotte. Gros plans du rétroviseur, du dossier avec son armature, de la boucle. Sons métal et verre réels (Mixkit), pas de bruitage enfantin |
-| R11 | regardé en mouvement | fait : planche de `tools/spectateur.py` à 1 i/s et images autour des coupes. A→B : coupe franche sur « Him » (café, puis visage dans le miroir). B→C : les phares d'en face blanchissent, puis vue de côté. C→D : image figée sans coupe. D→E : retour au rétroviseur garé. E→F : gros plan de la boucle sur « wait ». La fluidité en lecture continue reste à vérifier par h |
-| R12 | son mesuré, licences | fait : `tools/ecoute_mix.py`, bilan 0 bloquant, 0 à revoir. −15,3 LUFS, crête vraie −5,8 dBTP, 0 écrêtage. Fond à −13,3 dB sous la voix. Le choc sous « Head-on crash » a été raccourci (de 1,4 à 0,8 s, −3 dB) parce qu'il masquait les mots à 12 s. Sons Mixkit (licence sans crédit, lue le 12/11), musique Vastness à −24 dB |
-| R13 | récompense finale | fait : 25-26 s, sa main enfonce le pêne dans la boucle. Le clic sonne seul dans le silence, la sangle passe de l'orange au gris, puis le moteur démarre et une lueur chaude monte. Cela répond à la question du début, sur le même objet |
-| R14 | six étapes de la recette | fait : 1. sujet : la ceinture de celui de derrière te protège toi (0-6,5 s). 2. moment : nuit, autoroute, 3 s pour trouver (0-3 s). 3. croyance : « his body, his choice » (7-11,5 s). 4. preuve : choc, il frappe le dossier qui cède (12,3-17,2 s), puis le chiffre (19,9 s). 5. geste : rétroviseur avant de démarrer, clic (22,3-26 s). 6. peau : lampadaires qui balaient l'habitacle, orange sur une seule sangle, 27,4 s |
+| R01 | plans tirés de l'histoire | fait : le danger est derrière elle, donc rétroviseur (0-11,8 s). Pour la preuve, vue de côté serrée sur son dossier, le seul angle qui montre à la fois lui, le dossier et elle (11,8-22,8 s). Pour le geste, retour au même rétroviseur garé (22,8-26,5 s), puis gros plan de la boucle (26,5-30,6 s) |
+| R02 | dessin comparé à 2-3 gagnants | fait : `comparaison_gagnants.jpg` compare pince, garage, volant v2 et buée à la v4 à 2,5, 8, 15,6 et 29,5 s. Ce qui reste en dessous : sous le rétroviseur en gros plan (8 s), le tiers bas est une route sombre sans objet |
+| R03 | lisible à 0,5 s, question ouverte | fait : à 0,5 s, la question « Find what kills the driver. » et l'anneau du compte (plein, « 3 ») occupent le haut ; le rétroviseur prend 87 % de la largeur, avec deux visages. Sa sangle pend en gris clair contre le montant : on peut la trouver, mais rien ne la désigne avant 6,6 s |
+| R04 | orange sur l'objet clé seulement | fait : la sangle pendue est orange de 6,6 s jusqu'au clic (27,4 s), puis redevient grise. Mots clés en orange : « Him », « folds », « double », « click », « without a belt » ; fond nuit |
+| R05 | deux textes au plus | fait : de 0 à 4,4 s, la question et son compte seuls (sous-titres coupés). Ensuite un sous-titre plus au plus un repère : NO BELT (6,8-10 s), jauge (13-18 s), × 2.3 (21,1-22,8 s), carton final seul (28,1-30,6 s) |
+| R06 | chiffre sourcé | fait : la voix dit « more than double » et l'écran affiche × 2.3 avec « US fatal head-on crashes · Acad Emerg Med 2005 » (Mayrose 2005, PMID 15692133 ; Bose 2013 trouve +137 %). Le ×5 du Lancet 2002 est écarté. La jauge ne porte aucun chiffre |
+| R07 | aucune consigne d'envoi | sans objet : h demande le 22/11 à 13:36 une phrase d'envoi en fin (« send this to someone who lets their kids without belt »). Elle est posée en carton écrit à 28,1 s, « Send this to someone whose kids ride without a belt. », comme exception sur ce seul Reel. Mesure : partages pour 1 000 vues à H+24, contre une médiane d'environ 1 ‰. La règle générale reste |
+| R08 | voix | fait : prise B, choisie par h (13:36) parmi trois prises Kore. Tempo 1,0 ; les pauses longues de Gemini sont ramenées à 0,35 s, avec des temps voulus avant « Him » (0,4 s), « Head-on » (0,45 s), « Me » (0,55 s) et « So now » (0,9 s). Un souffle isolé à 24,4 s de la prise a été retiré |
+| R09 | voyants réels, °C | fait : combiné à deux cadrans gradués, aiguille rouge, rapport D/P, GPS type réel, boucle réelle avec bouton PRESS rouge. Aucune température |
+| R10 | animation adulte, objets en gros plan | fait : pas de mascotte. Gros plans du rétroviseur, du dossier avec son armature, de la boucle. Sons réels Mixkit |
+| R11 | regardé en mouvement | fait : planche de `spectateur.py` à 1 i/s et images autour des coupes. A→B sur « Him », B→C par les phares qui blanchissent, C→D image figée, D→E retour au rétroviseur garé, E→F gros plan de la boucle sur « wait ». La fluidité en lecture continue reste à vérifier par h |
+| R12 | son mesuré, licences | fait : `tools/ecoute_mix.py` donne 0 bloquant, 0 écrêtage et un fond à −12,9 dB sous la voix. Le coup dans le dossier (−12 dB) et le raclement (−20 dB) ont été baissés : ils masquaient « seat » à 15 s. La sonie du brouillon (−15,7 LUFS) est remontée par l'export, valeur notée dans le message d'envoi. Sons Mixkit (licence sans crédit), Vastness à −24 dB |
+| R13 | récompense finale | fait : de 26,5 à 27,9 s, sa main enfonce le pêne, le clic sonne seul, la sangle passe de l'orange au gris, le moteur démarre et une lueur chaude monte. C'est la réponse à la question du début, sur le même objet |
+| R14 | six étapes de la recette | fait : 1 sujet, la ceinture de celui de derrière te protège toi (0-6,6 s) ; 2 moment, nuit sur autoroute, 3 s pour trouver (1,4-4,4 s) ; 3 croyance « his body, his choice » (7,2-11,2 s) ; 4 preuve, le choc puis le dossier qui cède (11,9-17,6 s), et le chiffre (21,1 s) ; 5 geste, le rétroviseur puis le clic (23,1-27,4 s) ; 6 peau, orange sur une seule sangle, 30,6 s (au-dessus du repère de 27-30 s à cause du carton demandé) |
 | R15 | montré avant programmation | fait : envoyé à h dans le fil le 22/11 ; aucun statut de publication créé |
-| R16 | pitch tel quel, écarts signalés | fait : première phrase mot pour mot, « Three seconds. Something in this car is about to kill the driver. » (0-3,9 s). Écarts signalés à h dans le message d'envoi : (1) image d'ouverture en vue conductrice avec rétroviseur, au lieu de vue de dessus (décidé avec h à 10:30, plans tirés de l'histoire) ; (2) chiffre « more than double » / × 2,3 au lieu de « presque cinq fois » (le ×5 est jugé exagéré, signalé le 22/11) |
-| R17 | geste en gros plan | fait : de 25 à 27,4 s, gros plan de la boucle. Sa main enfonce le pêne au bout de la sangle orange jusqu'au clic (25,9 s) |
-| R18 | repère visuel qui évolue | fait : la jauge « HIS WEIGHT ON YOUR SEAT » (12 cases, en haut, 12,9-17,5 s) se remplit pendant qu'il vole et passe au rouge quand il frappe le dossier (14,9 s). Elle ne porte aucun chiffre, pour ne rien inventer |
-| R19 | étiquettes sur les pièces | fait : « NO BELT » pointe la sangle pendue dans le rétroviseur (6,5-10 s) ; « PRESS » sur la boucle (25-27,4 s). Il n'y a pas d'autre pièce à nommer |
-| R20 | coupe de l'objet | fait : à partir de 13 s, la housse du dossier devient transparente et montre l'armature en tube d'acier et les ressorts, qui plient sous son poids (15,3-17 s). C'est ce qui explique que le siège cède |
-| R21 | contraste_pic et spectateur | fait : `contraste_pic.py` (pic = coup dans le dossier, 14,9 s) : luminance ×2,55 sur la médiane, mouvement ×28,8, son +5,1 dB, 0 à revoir. `spectateur.py` (sans les modèles d'émotion et de sons, faute de torch dans le cloud) : 6 répliques entendues ; seul « folds » est entendu « fold » (s final doux), débit 5,1 syll/s, texte à l'écran conforme |
-| R22 | couverture et série | fait : `episodes/en_ep96_backseat/images/couverture.jpg` (« HIS MISSING BELT / CAN KILL YOU », image à 7 s) et `publication.json` → `serie` {WHAT YOUR CAR HIDES, n 1}. L'aperçu du repère a été regardé ; le repère reste à poser sur l'export au feu vert de h. Pas de « suite » : aucun sujet suivant n'est accepté et en production |
+| R16 | pitch tel quel, écarts signalés | fait : la première phrase est dite mot pour mot (0-3,8 s). Écarts déjà signalés à h dans l'envoi de la v3 : ouverture en vue conductrice plutôt que vue de dessus (décidé à 10:30), et « more than double » au lieu de « presque cinq fois ». Nouvel écart, demandé par h : le carton d'envoi final |
+| R17 | geste en gros plan | fait : de 26,5 à 30,6 s, gros plan de la boucle ; sa main enfonce le pêne au bout de la sangle orange jusqu'au clic (27,4 s) |
+| R18 | repère visuel qui évolue | fait : deux repères. Le 3-2-1 en chiffres dans un anneau qui se vide (1,4-4,4 s), avec un tic par chiffre et le 1 en rouge. Puis la jauge « HIS WEIGHT ON YOUR SEAT » de 12 cases, qui se remplit pendant qu'il vole et passe au rouge au coup dans le dossier (15,4 s) |
+| R19 | étiquettes sur les pièces | fait : NO BELT pointe la sangle pendue, désormais entière dans le cadre (6,8-10 s) ; PRESS est sur la boucle (26,5-30,6 s) |
+| R20 | coupe de l'objet | fait : la housse du dossier devient transparente à partir de 13 s ; l'armature en tube d'acier et les ressorts plient sous son poids (15,7-17,5 s) |
+| R21 | contraste_pic et spectateur | fait : `contraste_pic.py` (pic au coup dans le dossier, 15,4 s) mesure une luminance ×2,26, un mouvement ×26,8 et un son +2,8 dB, 0 point à revoir. `spectateur.py` (complet, avec émotion) : 6 répliques entendues sans mot manquant, éveil 0,44-0,59 |
+| R22 | couverture et série | fait : `episodes/en_ep96_backseat/images/couverture.jpg` (« HIS MISSING BELT / CAN KILL YOU », image à 7 s). Le repère de série est sans objet ici : le #1 est le siège passager (en_ep97), et h a remplacé le bandeau par le logo (PR #572). Bloc `serie` retiré de publication.json |
+| R23 | trois prises, choix de h | fait : prises A, B et C comparées avec `spectateur.py prises`, qui ne les départage pas (fins et éveil proches). Les trois ont été envoyées à h, qui a choisi B (13:36) |
 
-Défauts connus :
-- Le tiers bas reste vide sous le rétroviseur en gros plan (7-10 s, 24 s).
-- Au pliage du dossier (15-17 s), les deux corps se superposent : c'est lisible mais chargé.
+## Défauts connus
+
+- Le tiers bas reste vide sous le rétroviseur en gros plan (7-10 s).
+- Au pliage du dossier, les deux corps se chevauchent.

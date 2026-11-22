@@ -26,8 +26,9 @@ const WARM = '255,200,140';
 const V = window.VOIX, SEGS = window.SEGS;
 // ------------------------------------------------------------------ temps
 const T = {};
-T.tick = [0.05, 1.05, 2.05];                     // tic de la barre de 3 s
-T.timeUp = 3.0;
+T.count = V.not1 - 3;                            // h 22/11 13:30 : le 3-2-1 couvre la dernière phrase de la question et finit sur « Not the phone »
+T.tick = [T.count, T.count + 1, T.count + 2];     // un tic par chiffre
+T.timeUp = T.count + 3;
 T.phone = V.not1 - 0.1; T.coffee = V.not2 - 0.1; T.push = [V.him - 0.32, V.him + 0.35];
 T.B = V.him - 0.32; T.orange = V.himEnd;
 T.look = V.body - 0.15; T.flood = V.head - 0.55;
@@ -36,7 +37,7 @@ T.fly = [V.flies - 0.25, V.seat1 - 0.02]; T.hit = V.seat1 - 0.02; T.fold = [V.se
 T.D = V.me2 - 0.15; T.belt = V.belted - 0.05; T.num = V.more - 0.25;
 T.E = V.so - 0.25; T.toMirror = [V.check - 0.2, V.mirrorEnd + 0.15]; T.pull = [V.wait - 0.1, V.click - 0.03]; T.click = V.click - 0.03;
 T.F = V.wait - 0.25; T.pull = [T.F + 0.15, V.click - 0.03];
-T.start = V.fin + 0.25; T.end = V.fin + 1.3;
+T.start = V.fin + 0.25; T.send = V.fin + 0.45; T.end = V.fin + 3.0;   // h 22/11 13:36 : phrase d'envoi en fin, essai sur ce Reel
 window.DUR = T.end; window.SHOTS = [0, T.B, T.C, T.D, T.E, T.F, T.end];
 // ------------------------------------------------------------------ aides
 function glow(x, y, r, col, a) { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
@@ -138,15 +139,15 @@ function rearView(t, o) {
   g.fillStyle = SKIN_D; g.beginPath(); g.ellipse(hx - 32, 114, 15, 11, 0.3, 0, TAU); g.ellipse(hx + 32, 114, 15, 11, -0.3, 0, TAU); g.fill();   // mains
   face(hx, hy, 0.95, { hair: '#17110D', down: look, smile: o.smile ?? 0, lit: 0.9 * pl });
   // sa ceinture : pendue contre le montant (pêne libre), ou tirée en travers jusqu'à la boucle
-  const free = o.orange ?? 0, col = free > 0 ? `rgb(${Math.round(lerp(59, 255, free))},${Math.round(lerp(66, 107, free))},${Math.round(lerp(76, 26, free))})` : '#3B424C';
-  const ax = -256, ay = -12, ex = lerp(-250, -84, pull), ey = lerp(66, 128, pull), mx = lerp(-262, -205, pull), my = lerp(26, 56, pull);
+  const free = o.orange ?? 0, col = free > 0 ? `rgb(${Math.round(lerp(59, 255, free))},${Math.round(lerp(66, 107, free))},${Math.round(lerp(76, 26, free))})`  : '#6A727E';
+  const ax = -238, ay = -12, ex = lerp(-232, -84, pull), ey = lerp(70, 128, pull), mx = lerp(-246, -205, pull), my = lerp(26, 56, pull);
   const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12; pts.push([(1 - u) * (1 - u) * ax + 2 * u * (1 - u) * mx + u * u * ex, (1 - u) * (1 - u) * ay + 2 * u * (1 - u) * my + u * u * ey]); }
   webbing(pts, col, 16);
   if (free > 0.05) glow((ax + ex) / 2, (ay + ey) / 2, 90, 'rgba(255,107,26,0.9)', 0.22 * free);
   g.fillStyle = '#8F959D'; g.beginPath(); g.roundRect(ax - 9, ay - 8, 18, 22, 4); g.fill();
   g.save(); g.translate(ex, ey); g.rotate(lerp(0.05 * Math.sin(t * 2.3), -0.9, pull));   // pêne : se balance doucement tant qu'il pend
-  g.fillStyle = lin(-10, 0, 10, 0, [[0, '#6F757D'], [0.5, '#D4D8DD'], [1, '#7A8088']]); g.beginPath(); g.roundRect(-11, -4, 22, 30, 4); g.fill();
-  g.fillStyle = '#2A2F36'; g.beginPath(); g.roundRect(-5, 10, 10, 10, 2); g.fill(); g.restore();
+  g.fillStyle = lin(-10, 0, 10, 0, [[0, '#6F757D'], [0.5, '#D4D8DD'], [1, '#7A8088']]); g.beginPath(); g.roundRect(-13, -4, 26, 36, 4); g.fill();
+  g.fillStyle = '#2A2F36'; g.beginPath(); g.roundRect(-6, 12, 12, 12, 2); g.fill(); g.restore();
   g.fillStyle = '#0D1015'; g.beginPath(); g.roundRect(-104, 120, 34, 22, 5); g.fill(); g.fillStyle = '#B5281E'; g.fillRect(-94, 124, 14, 4);   // boucle (bouton rouge), sur la banquette
 }
 const MIR = { x: 540, y: 640, w: 940, h: 300 }, MS = 940 / 680;
@@ -438,11 +439,16 @@ function side(t, o) {
 function question(t, a) {   // la question au spectateur, et la barre de 3 s qui se vide (repère focal)
   if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
   g.font = '800 70px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.strokeStyle = '#05080C'; g.lineWidth = 12; g.strokeText('Find what kills', 540, 306); g.strokeText('the driver.', 540, 380);
-  g.fillStyle = CREAM; g.fillText('Find what kills', 540, 306); g.fillText('the driver.', 540, 380);
-  const left = cl(1 - t / T.timeUp);
-  g.fillStyle = 'rgba(244,241,234,0.22)'; g.beginPath(); g.roundRect(290, 424, 500, 16, 8); g.fill();
-  g.fillStyle = CREAM; g.beginPath(); g.roundRect(290, 424, Math.max(16, 500 * left), 16, 8); g.fill();
+  g.strokeStyle = '#05080C'; g.lineWidth = 12; g.strokeText('Find what kills', 540, 214); g.strokeText('the driver.', 540, 288);
+  g.fillStyle = CREAM; g.fillText('Find what kills', 540, 214); g.fillText('the driver.', 540, 288);
+  // compte à rebours affiché : 3, 2, 1 dans un anneau qui se vide chaque seconde ; avant le départ, l'anneau attend plein
+  const cx = 540, cy = 405, R = 58, el = t - T.count, k = el < 0 ? 0 : Math.min(2, Math.floor(el)), fr = el < 0 ? 0 : el - k;
+  g.fillStyle = 'rgba(6,9,13,0.85)'; g.beginPath(); g.arc(cx, cy, R + 10, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(244,241,234,0.2)'; g.lineWidth = 10; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
+  const last = k === 2 && el >= 2; g.strokeStyle = last ? '#E5392B' : CREAM; g.lineCap = 'round';
+  g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - (el >= 3 ? 1 : fr))); g.stroke();
+  if (el < 3) { const pop = el < 0 ? 1 : 1 + 0.25 * (1 - ss(0, 0.18, fr)); g.save(); g.translate(cx, cy + 3); g.scale(pop, pop);
+    g.fillStyle = last ? '#E5392B' : CREAM; g.font = '900 72px Inter, Arial, sans-serif'; g.fillText(String(3 - k), 0, 0); g.restore(); }
   g.restore();
 }
 function verdict(a) {   // le chiffre sourcé, une fois
@@ -475,13 +481,13 @@ function shotA(t) {
   const cy = curve([[0, 960], [T.phone, 960], [T.phone + 0.25, PH.y - 60], [T.coffee, PH.y - 60], [T.coffee + 0.25, CF.y - 120], [T.push[0], CF.y - 120], [T.push[1], HIM[1] + 30]], t);
   g.save(); camAt(zP, cx, cy); pov(t, { moving: 1, orange: ss(T.orange, T.orange + 0.3, t) }); g.restore();
   vignette(0.45);
-  question(t, 1 - ss(T.timeUp + 0.3, T.timeUp + 0.6, t));
+  question(t, 1 - ss(T.timeUp - 0.05, T.timeUp + 0.15, t));
 }
 function shotB(t) {
   // gros plan dans le rétroviseur : on reste sur lui ; « his body » il lève les yeux vers le miroir ; des phares en face l'inondent
   const z = lerp(3.0, 3.4, ss(T.B, T.C, t)), look = ss(T.look, T.look + 0.25, t), smile = ss(T.look + 0.3, T.look + 0.7, t);
-  g.save(); camAt(z, HIM[0] + 60, HIM[1] + 30); pov(t, { moving: 1, orange: ss(T.orange, T.orange + 0.3, t), look, smile }); g.restore();
-  { const wx = MIR.x - 262 * MS, wy = MIR.y + 30 * MS, sx = 540 + z * (wx - HIM[0] - 60), sy = 960 + z * (wy - HIM[1] - 30), a = ss(T.orange + 0.15, T.orange + 0.35, t) * (1 - ss(T.look - 0.4, T.look - 0.2, t));
+  g.save(); camAt(z, HIM[0] - 15, HIM[1] + 30); pov(t, { moving: 1, orange: ss(T.orange, T.orange + 0.3, t), look, smile }); g.restore();
+  { const wx = MIR.x - 246 * MS, wy = MIR.y + 30 * MS, sx = 540 + z * (wx - HIM[0] + 15), sy = 960 + z * (wy - HIM[1] - 30), a = ss(T.orange + 0.15, T.orange + 0.35, t) * (1 - ss(T.look - 0.4, T.look - 0.2, t));
     tagAt('NO BELT', sx, sy, a); }
   const fl = ss(T.flood, T.C, t); if (fl > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(240,245,255,${0.8 * fl})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
   vignette(0.5);
@@ -580,17 +586,24 @@ function shotF(t) {
   // le tableau de bord s'allume (on démarre) : une lueur chaude qui monte
   const st = ss(T.start, T.start + 0.4, t); if (st > 0) glow(540, 1920, 900, `rgba(${WARM},0.6)`, 0.35 * st);
   vignette(0.45);
+  // carton d'envoi (h 22/11 13:36, exception à la règle du 17/11 sur ce seul Reel, mesurée en partages pour 1 000 vues)
+  const sa = ss(T.send, T.send + 0.35, t);
+  if (sa > 0 && !MUET) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = sa; g.translate(0, 30 * (1 - sa));
+    g.fillStyle = 'rgba(6,9,13,0.88)'; g.beginPath(); g.roundRect(110, 300, 860, 330, 40); g.fill();
+    g.font = '800 64px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = CREAM; g.fillText('Send this to someone', 540, 385); g.fillText('whose kids ride', 540, 465);
+    g.fillStyle = ORANGE; g.fillText('without a belt.', 540, 545); g.restore(); }
 }
 // ------------------------------------------------------------------ événements pour le son
 const EV = [['tick', T.tick[0]], ['tick', T.tick[1]], ['tick', T.tick[2]], ['timeup', T.timeUp], ['swoosh', T.push[0]], ['look', T.look], ['horn', T.flood],
-  ['impact', T.impact], ['hit', T.hit], ['fold', T.fold[0] + 0.3], ['belt', T.belt], ['num', T.num], ['park', T.E], ['buckle', T.F], ['pull', T.pull[0]], ['click', T.click], ['start', T.start]];
+  ['impact', T.impact], ['hit', T.hit], ['fold', T.fold[0] + 0.3], ['belt', T.belt], ['num', T.num], ['park', T.E], ['buckle', T.F], ['pull', T.pull[0]], ['click', T.click], ['start', T.start], ['send', T.send]];
 window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) });
 function draw(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
   if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.D) shotC(t); else if (t < T.E) shotD(t); else if (t < T.F) shotE(t); else shotF(t);
   grain(Math.floor(t * 12), 0.035);
   // la question tient lieu de sous-titre pendant les 3 s : pas deux textes en même temps
-  if (!MUET) SEGS.forEach(([a, b, s], i) => { if (a < T.timeUp + 0.55) return; subCap(s, t, a, b, i + 1 < SEGS.length ? SEGS[i + 1][0] : 99); });
+  if (!MUET) SEGS.forEach(([a, b, s], i) => { if (a < V.not1 - 0.3) return; subCap(s, t, a, b, i + 1 < SEGS.length ? SEGS[i + 1][0] : 99); });
 }
 window.draw = draw; draw(0);
 </script></body></html>

@@ -47,8 +47,8 @@ def main():
     poser(fx, net(f"{S}/en_ep91_blackbox/impact_metal.wav", 60, 9000), imp - 0.004, 0.0, 0.8, -15, fi=0.001, fo=0.5)
     poser(fx, net(f"{S}/en_ep91_blackbox/choc_metal.wav", 40, 4000), imp - 0.004, 0.0, 0.6, -17, fi=0.001, fo=0.4)
     poser(fx, net(f"{S}/appui_tete/debris_verre.wav", 900, 12000), imp + 0.03, 0.0, 0.9, -20, fi=0.002, fo=0.5)
-    poser(fx, net(f"{S}/en_ep61_blowout/impact_blow.wav", 40, 2500), hit - 0.004, 0.0, 0.6, -6, fi=0.001, fo=0.3)
-    poser(fx, net(f"{S}/en_ep64_oilquiz/raclement_metal.wav", 80, 5000), fold - 0.004, 0.0, 0.9, -15, fi=0.01, fo=0.4, vitesse=0.7)
+    poser(fx, net(f"{S}/en_ep61_blowout/impact_blow.wav", 40, 2500), hit - 0.004, 0.0, 0.6, -12, fi=0.001, fo=0.3)
+    poser(fx, net(f"{S}/en_ep64_oilquiz/raclement_metal.wav", 80, 5000), fold - 0.004, 0.0, 0.9, -20, fi=0.01, fo=0.4, vitesse=0.7)
     # ---- le verdict : un souffle grave sous « double »
     poser(fx, net(f"{S}/pack_v2/norm/trans_small_sweep.wav"), e("num") - 0.05, 0.0, 0.5, -24, fi=0.02, fo=0.2)
     # ---- net 3 : la sangle, le clic, le démarrage
