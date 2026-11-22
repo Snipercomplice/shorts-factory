@@ -4,6 +4,7 @@ Outils, dépôts et guides tiers déjà jugés : ne pas refaire l'évaluation. L
 
 | Document | Verdict |
 |---|---|
+| [Reel @titouan.ia : connecteur Instagram tiers + « méga prompt » dans Claude](../recherche/reel_DgCrLeIGSTQ/analyse.md) | 22/11 : non (85 %) ; même API Graph que notre jeton (stats.yml, tournée), compte tiers + droit de publier, aimant à leads ; [copie projet avec planche](/mnt/project-files/recherche/reel_DgCrLeIGSTQ/analyse.md) |
 | [Vidéo « Claude 2.0 » (Ludo Salenne) comparée à notre usage](/mnt/project-files/recherche/video_claude20_ludo_salenne_2026-11-12.md) | rien à installer ; écarts d'organisation (contexte trop gros, méthode hors skills) → restructuration du 12/11 |
 | [8 outils de motion design pour Claude Code](/mnt/project-files/recherche/outils_motion_design.md) | HyperFrames retenu, Remotion écarté (licence) (19/10) |
 | [OpenMontage, Muse, 5 plugins](/mnt/project-files/recherche/openmontage_muse_plugins.md) | écartés (23/10) |
