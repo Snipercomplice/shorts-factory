@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : analyse du contenu de la vidéo YouTube Pentiminax sur Code Mode (procédés : jauge-héros, comparaison cochée, croyance barrée ; Code Mode absent des sessions cloud) : recherche/watch_xyPnDpf9EJA.
 - 22/11 : Reel « le siège passager qui décide de l'airbag » (en_ep97_airbagoff) ANNULÉ par h 19:47 (« rien qui va ») ; rien à publier ; version finale non fusionnée (PR #578 fermée).
 - 22/11 : repère de série refait (h 12:17 « un gros titre au-dessus c'est horrible ») : petite apparition du logo UH + #N à 2,2 s qui repart, retour en fin de film (`tools/repere_serie.mjs`).
 - 22/11 : analyse du Reel @titouan.ia (connecteur Instagram tiers dans Claude) : rien à installer (recherche/reel_DgCrLeIGSTQ).
