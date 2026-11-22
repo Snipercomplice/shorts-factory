@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : décorticage du Reel @abyane_nb « 4 plugins » (`recherche/reel_Df6wx7IzOoU/analyse.md`) : compte jumeau fait par Claude, ne perce pas ; objet qui compte la progression, vraie trace à l'écran.
 - 22/11 : décorticage du Reel @lemondedumarketing « son propre CapCut » (`recherche/reel_DfbrHYTBA8D/analyse.md`) : ne perce pas (1,4 × médiane) ; gagnants du compte = truc caché ; Edits Mac non adopté.
 - 22/11 : pitch « le passager arrière sans ceinture » (essai « le spectateur agit » : `editorial/selection/2026-11-22_passager_arriere.md`, ouverture `essais/passager_arriere/`) ; attend h.
 - 22/11 : compte @robertmckeaveney analysé en entier (72 Reels, `recherche/2026-11-22_compte_mckeaveney_complet.md`) : le spectateur qui agit sépare ses gros Reels ; test proposé, recette inchangée.
