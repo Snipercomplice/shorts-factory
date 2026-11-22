@@ -23,7 +23,7 @@ PROJET = Path(os.environ.get("PROJET", "/mnt/project-files"))
 GITHUB = "https://github.com/Snipercomplice/shorts-factory/blob/main/"
 
 # Dossiers du projet à ne pas exiger (preuves de licence, sources brutes, copies de la bibliothèque, envois de h).
-IGNORE_PROJET = ("bibliotheque/", "uploads/", "son/pack_v1/preuves/", "son/pack_v1/src/", "son/pack_v2/preuves/")
+IGNORE_PROJET = ("bibliotheque/", "uploads/", "son/pack_v1/preuves/", "son/pack_v1/src/", "son/pack_v2/preuves/", "recherche/compte_robertmckeaveney/fiches/")
 # Dossiers du dépôt à ne pas exiger : la bibliothèque elle-même, épisodes (un dossier par épisode), fiches d'expérience
 # (une par Reel, listées dans editorial/experiences/INDEX.md), dépendances.
 IGNORE_DEPOT = ("bibliotheque/", "episodes/en_", "editorial/experiences/en_", "editorial/experiences/fr_", "episodes_fr/", "node_modules/", ".git/", "third_party/", "production/commentaires/")
