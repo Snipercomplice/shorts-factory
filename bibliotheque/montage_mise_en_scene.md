@@ -65,6 +65,7 @@ Ce qu'on voit à l'écran : scènes, plans, rythme, style. Règles en vigueur : 
 | [Prompt « Explainer Motion Studio »](/mnt/project-files/recherche/motion_prompt_0xcarnagee.md) | principes de motion design pour explicatifs (28/10) |
 | [Tri /motion, 11 outils, vidéo DBQ](/mnt/project-files/recherche/tri_motion_11outils_DBQ_2026-10-29.md) | ce qui sert pour retenir et expliquer, pas pour « montrer qu'on sait faire » (29/10) ; brut : [gemini_brut.md](/mnt/project-files/recherche/watch_DBQqB8eqpFI/gemini_brut.md) |
 | [Vidéo Futurepedia Ge1B-Ok1Pfk](/mnt/project-files/recherche/watch_Ge1B-Ok1Pfk.md) | animation en code « signature riche » (28/10) |
+| [Vidéo Pentiminax « Code Mode » xyPnDpf9EJA](/mnt/project-files/recherche/watch_xyPnDpf9EJA/analyse.md) | motion design en un plan continu : jauge qui se remplit comme héros, comparaison cochée, croyance barrée ; Code Mode inutilisable dans nos fils cloud (22/11) |
 | [Mesures rafale 30/10](../mesures/rafale_2026-10-30.md) | améliorations notées après chaque sortie |
 
 ## Découpages d'épisodes (exemples)
