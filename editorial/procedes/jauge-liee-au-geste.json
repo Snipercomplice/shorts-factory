@@ -1,0 +1,23 @@
+{
+ "id": "jauge-liee-au-geste",
+ "nom": "Une quantité qui se remplit au rythme du geste",
+ "type": "procede",
+ "etapes": [
+  4
+ ],
+ "fonction": "Donne un point focal qui suit l'histoire : chaque geste fait bouger la jauge, l'œil attend son état final.",
+ "quand": "Seulement si la jauge suit un geste visible (main, bouton) : chaleur qui monte, pression qui baisse, batterie qui se vide.",
+ "eviter": "Jauge seule sur fond sombre (redevient le schéma) ; barre qui compte des secondes.",
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.5,
+  "resume": "Vidéo Pentiminax : la jauge suit chaque aller-retour. Chez nous, une barre de temps n'a rien donné (compteur, voir piège).",
+  "sources": [
+   "/mnt/project-files/recherche/watch_xyPnDpf9EJA/analyse.md"
+  ]
+ },
+ "regle": "R18",
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

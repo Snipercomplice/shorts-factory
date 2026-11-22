@@ -1,0 +1,51 @@
+{
+ "id": "geste-de-la-semaine",
+ "nom": "La situation de la semaine où le réflexe est le mauvais geste",
+ "type": "procede",
+ "etapes": [
+  1
+ ],
+ "fonction": "Le spectateur se reconnaît tout de suite : il va vivre cette situation dans les jours qui viennent, et ce qu'il ferait est justement l'erreur.",
+ "quand": "Sujet de tous les jours (brancher des câbles, chauffer la voiture, clé morte, dégivrer) avec une conséquence immédiate, physique ou chère.",
+ "eviter": "Situation rare dans une vie ou sans conséquence immédiate (âge des pneus) : ça retombe à 2-4 k.",
+ "exemples": [
+  "pince : la dernière pince noire, que tout le monde poserait sur la batterie",
+  "garage : on chauffe la voiture porte ouverte, comme tout le monde"
+ ],
+ "sujets_pour": [
+  "geste_quotidien"
+ ],
+ "sujets_contre": [
+  "urgence_rare"
+ ],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.6,
+  "resume": "Période pince (14-16/11) : 6 gagnants sur 12, tous de ce type ; les perdants de la même période étaient rares ou sans conséquence immédiate. Codage après coup, n = 12.",
+  "sources": [
+   "recherche/2026-11-18_methode_pince.md",
+   "recherche/2026-11-17_patterns_reels_perces.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep44_jumpstart",
+   "en_ep46_garagewarmup",
+   "en_ep41_deadfob",
+   "en_ep53_hardpedal",
+   "en_ep54_frozenwipers",
+   "en_ep49_hotwater"
+  ],
+  "sans": [
+   "en_ep42_downhill",
+   "en_ep43_wheellock",
+   "en_ep61_blowout",
+   "en_ep52_stucksnow",
+   "en_ep47_tireage"
+  ],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

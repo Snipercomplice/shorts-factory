@@ -1,0 +1,41 @@
+{
+ "id": "enjeu-corps-panne-argent",
+ "nom": "Un enjeu qu'on sent : corps, panne sur place, argent",
+ "type": "procede",
+ "etapes": [
+  1
+ ],
+ "fonction": "Le spectateur a quelque chose à perdre s'il se trompe, donc une raison de rester jusqu'à la réponse.",
+ "quand": "Tout sujet : nommer ce que l'erreur coûte (intoxication, voiture immobilisée, facture) avant la réponse.",
+ "eviter": "Un « truc de papa » à petit enjeu (balai, vitre) : la forme gagnante sans l'enjeu rate.",
+ "sujets_pour": [
+  "enjeu_corps",
+  "enjeu_panne",
+  "enjeu_argent"
+ ],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.5,
+  "resume": "Pince 154 k, garage 85 k, clé morte 36 k : même forme papa, enjeu fort ; 4 « Dad's trick » à faible enjeu ont raté (< 5 k).",
+  "sources": [
+   "recherche/motif_reels_percent_2026-11-16.md",
+   "recherche/2026-11-17_patterns_reels_perces.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep44_jumpstart",
+   "en_ep46_garagewarmup",
+   "en_ep41_deadfob"
+  ],
+  "sans": [
+   "en_ep65_dadsays",
+   "en_ep37_mirrortab",
+   "en_ep60_headrest"
+  ],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

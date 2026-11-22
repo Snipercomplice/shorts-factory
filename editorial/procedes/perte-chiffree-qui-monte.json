@@ -1,0 +1,31 @@
+{
+ "id": "perte-chiffree-qui-monte",
+ "nom": "La perte se chiffre et monte",
+ "type": "procede",
+ "etapes": [
+  4
+ ],
+ "fonction": "Rend l'enjeu visible : euros, minutes, force ou kilomètres qui grimpent pendant la preuve.",
+ "quand": "Quand l'enjeu est quantifiable et sourcé.",
+ "eviter": "Chiffre inventé ou non sourcé (R06) ; compteur qui défile trop vite pour être lu.",
+ "sujets_pour": [
+  "enjeu_argent"
+ ],
+ "preuve": {
+  "niveau": "idee",
+  "effet": "positif",
+  "confiance": 0.35,
+  "resume": "Décortiquages du 20/11 ; compteur qui ment (60 214 → 148 214, 16,2 k) l'utilise sans jumeau pour comparer.",
+  "sources": [
+   "recherche/2026-11-20_synthese_decortiquages.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep92_odometer"
+  ],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

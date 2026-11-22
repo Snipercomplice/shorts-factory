@@ -1,0 +1,32 @@
+{
+ "id": "creux-puis-pic",
+ "nom": "Un creux de 3-5 s, puis un pic qui casse le cadre",
+ "type": "procede",
+ "etapes": [
+  5
+ ],
+ "fonction": "Le contraste fait sentir le moment de la révélation : c'est lui qu'on a envie de montrer.",
+ "quand": "Au moment du retournement ou du résultat ; seul plein écran, couleur froid → chaud, mouvement fort.",
+ "eviter": "Intensité constante (un changement toutes les 5 s partout) : le pic n'est qu'un changement de plus.",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.5,
+  "resume": "Mesuré à l'image : pince éclair ×1,66 luminance, ×36 mouvement ; radiateur ×1,11 / ×5,3 (2,3 k) ; la sonie ne sépare pas.",
+  "sources": [
+   "tools/contraste_pic.py"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep44_jumpstart"
+  ],
+  "sans": [
+   "en_ep71_heater"
+  ],
+  "complet": true
+ },
+ "regle": "R21",
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

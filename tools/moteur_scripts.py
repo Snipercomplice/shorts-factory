@@ -38,6 +38,8 @@ Ce que fait chaque étage, et sur quoi il s'appuie :
    contre 32,5 % (rho −0,37, n = 36, mesure maison grossière) ; d'où « mélodie large, attaque dès la 1re syllabe ».
    Les prises se mesurent avec l'outil du fil « Voir et entendre nos Reels » (tools/spectateur.py, mode prises) ;
    l'oreille de h tranche.
+Base de procédés : les prompts reçoivent ce que tools/procedes.py propose pour l'étape (fonctions seulement, 2 au plus,
+plus les pièges) ; « types » du pitch = types de sujet de ce vocabulaire (ex. ["geste_quotidien", "enjeu_panne"]).
 Sorties : scripts/moteur/<id>/ouvertures.json, scripts/moteur/<id>/script.json (format episodes/<id>/script.json).
 """
 import argparse, json, os, random, re, sys, urllib.request
@@ -336,6 +338,17 @@ def bloc_exemples(pitch):
             + "\n- ".join(ex) + "\n")
 
 
+def bloc_procedes(pitch, etapes):
+    """Ce que notre base de procédés dit pour ces étapes (tools/procedes.py, h 22/11 « que le moteur pioche ce dont il a
+    besoin ») ; types de sujet lus dans pitch["types"] (vocabulaire : tools/procedes.py SUJETS). Silencieux si absent."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import procedes
+        return procedes.bloc_prompt(etapes, set(pitch.get("types", [])) & set(procedes.SUJETS))
+    except Exception:
+        return ""
+
+
 def pitch_texte(p):
     return "\n".join(f"{k}: {v}" for k, v in p.items() if k not in ("id", "cible", "scene_en"))
 
@@ -343,7 +356,7 @@ def pitch_texte(p):
 def cmd_ouvertures(a):
     p = json.load(open(a.pitch))
     prompt = (f"You write the first spoken sentence of a 25-second animated car Reel.\n{VOIX_H}\n{OUVERTURE_H}\n\nPitch "
-              f"(facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}\nWrite {a.n} different opening sentences (one or two short "
+              f"(facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}{bloc_procedes(p, [2])}\nWrite {a.n} different opening sentences (one or two short "
               "spoken sentences, at most 16 words in total), varying the approach: the problem already happening to "
               "you; what it costs you right now; a true detail you'd never notice; what you're about to do wrong "
               "(without blaming); a true number. Never give away the solution or its words. Return JSON: "
@@ -380,7 +393,7 @@ def cmd_ecrire(a):
         if not ouv:
             sys.exit("aucune ouverture ne passe les portes : relancer `ouvertures` ou en écrire une (--ouverture)")
     prompt = (f"You write the full voice-over of a 24-27 second animated car Reel (55-72 words, exactly 5 sentences).\n"
-              f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}\nStructure, one sentence each:\n"
+              f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}{bloc_procedes(p, [3, 4, 5])}\nStructure, one sentence each:\n"
               "1 hook: use one of the given openings word for word.\n"
               "2 belief: the narrator admits in \"I\" what she used to do (the common wrong move), a sentence a real person says.\n"
               "3 but: starts with \"But\", why that wrong move fails or what's really going on (no solution yet).\n"

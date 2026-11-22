@@ -22,6 +22,7 @@ puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le
 | Phase | Livrable | Qui décide |
 |---|---|---|
 | 0. Éditorial | **pitch** = étapes 1-2 de `editorial/recette.md` (phrase, image d'ouverture dessinée, première phrase ; `editorial/selection/`) | h l'accepte ou le tue, avant tout dessin |
+| 0 bis. Procédés | `python3 tools/procedes.py brief --sujet <types> --sortie essais/<film>/PROCEDES.md` : obligations, pièges et 3 procédés au plus par étape, tirés de `editorial/procedes/` ; en garder 0 à 2 par étape, les noter dans CONTROLE.md (« Procédés : id1, id2 ») | Claude |
 | 1. Préproduction | un **dossier unique** + un **animatic léger** | Claude |
 | 2. Validation | pas de GO intermédiaire : le pitch a été accepté ; h évalue le film terminé | h |
 | 3. Production | scènes séparées, rendu final | Claude, dans le cadre verrouillé |
