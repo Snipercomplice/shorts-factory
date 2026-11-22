@@ -1,0 +1,30 @@
+{
+ "id": "piege-reponse-dans-hook",
+ "nom": "La réponse dans la première phrase",
+ "type": "piege",
+ "etapes": [
+  2
+ ],
+ "fonction": "Le spectateur a ce qu'il voulait à 2 s : il passe.",
+ "quand": "—",
+ "eviter": "« Don't fill to this number » ; garder la réponse pour la fin.",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.4,
+  "resume": "Pression des pneus, essence, rétroviseur : 1 600-2 900 vues ; mais clé morte (solution dite tôt) a passé 60 k : n = 3, observation.",
+  "sources": [
+   "editorial/mecanismes.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep36_tirepressure",
+   "en_ep22_premiumgas",
+   "en_ep37_mirrortab"
+  ],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-11-22"
+}
