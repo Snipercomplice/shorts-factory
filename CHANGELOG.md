@@ -1,4 +1,5 @@
 # Historique
+- 23/11 : recherche « combler nos manques » (voix, humour, récit, dessin, investissement) : `recherche/2026-11-23_manques_voix_humour_recit.md` + notes ; fiches `prompt-voix-minimal`, `contrepoint-image-voix`, enrichies `spectateur-agit`, `orange-objet-cle`.
 - 23/11 : décortiquage du Reel @reedo.io « 16 reasons you're stuck below 10K views » (`recherche/reel_DfqpPBdgwO3/`) : la liste rapide fait l'exception sur un 2e compte ; fiche `liste-autodiagnostic`.
 - 23/11 : relecteur séparé = un fil Claude neuf (h 12:58) : `export.sh` prépare `/mnt/project-files/relectures/<film>/` et le fil fabricant demande au coordinateur un fil « Relire <film> » ; Gemini retiré de la chaîne (aide `--gemini`), plus de blocage automatique de l'export.
 - 22/11 : Reel « le levier bloqué sur P » (en_ep99_shiftlock, série #2) produit, premier film passé aux filtres du 22/11 soir (3 images du film final comprises à l'aveugle, 6/6 sur 2 passes) ; personnages à anatomie (`essais/levier_bloque/perso.js`) ; verrou R01-R25 passé ; feu vert de h le 23/11, publié à 13:15 Paris.
