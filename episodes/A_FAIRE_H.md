@@ -28,4 +28,3 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
 - 19/11 · Ceinture : regarder les deux versions côte à côte (`/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`) et dire laquelle sort, ou quoi changer ; pronostic avant publication — fil « Produire la ceinture en mode siège enfant »
 - Passager arrière (sortie 22/11 18:44 Bruxelles) : écrire ton pronostic (vues H+24, partages ‰) avant H+3 si tu veux qu'il compte
-- Voix : écouter les 5 prises à l'aveugle (/mnt/project-files/voix/test_prompt_2026-11-23/) et dire laquelle sonne le moins robot — fil « Combler nos manques » (23/11)
