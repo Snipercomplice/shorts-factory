@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "images": [
+  {
+   "image": "essais/point_mort/img/t0_30.png",
+   "attendu": "a driver (seen from the driver's seat, hand on the gear shifter) | is about to go down a steep hill and hesitates between N (neutral) and D (drive) | inside a car at night, at the top of a long downhill road",
+   "vu": {
+    "who": "A driver (shown as an illustrated hand gripping a gear stick)",
+    "what": "A driver is deciding whether to shift to Neutral (N) or Drive (D) while going downhill at night.",
+    "where": "Inside a car on a road heading downhill at night",
+    "focus": "The gear shift console with glowing 'N' and 'D' options",
+    "meaning": "It poses a safety/driving question about the correct gear setting to use when driving downhill.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer accurately identified the driver, the core dilemma of choosing between Neutral and Drive on a downhill slope, and the setting inside a car at night."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.6-flash",
+    "gemini-3.5-flash"
+   ]
+  }
+ ]
+}
