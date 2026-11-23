@@ -17,7 +17,7 @@ const V = window.VOIX;
 const at = (w, k = 0) => { const m = V.filter(x => x.w.replace(/[^\w']/g, '').toLowerCase() === w); return m[Math.min(k, m.length - 1)].t; };
 const T = {
   B: 5.4, harder: at('pulled'), C: 8.28, points: at('points'), cover: at('cover'), D: 12.26, brake: at('handbrake'), pop: at('pop'),
-  push: at('push'), E: 15.41, slides: at('slides'), neutral: at('neutral'), F: 18.01, G: 21.75, end: window.VEND + 1.9,
+  push: at('push'), E: 15.41, slides: at('slides'), neutral: at('neutral'), F: 18.01, G: 21.75, end: window.VEND + 1.2,
 };
 window.DUR = T.end;
 const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
@@ -37,7 +37,7 @@ function wide(t, o) {
   g.fillStyle = lin(0, 600, 0, 1920, [[0, '#1C2430'], [1, '#121820']]); g.beginPath(); g.moveTo(-20, 700); g.bezierCurveTo(60, 640, 200, 640, 230, 760); g.lineTo(250, 1920); g.lineTo(-20, 1920); g.closePath(); g.fill();
   g.strokeStyle = '#06080B'; g.lineWidth = 46; g.beginPath(); g.ellipse(70, 860, 80, 220, 0.15, 0, TAU); g.stroke();
   poly([[540, 1150], [1080, 1080], [1080, 1920], [560, 1920]], lin(0, 1100, 0, 1920, [[0, '#161C25'], [1, '#202833']]));
-  const sh = o.pull * 7 * Math.sin(t * 60) + (o.yank || 0) * 10, pos = o.pos || 0, dy = pos * 110;
+  const sh = o.pull * 7 * Math.sin(t * 60) + (o.yank || 0) * 10, pos = o.pos || 0, dy = pos * 150;   // le pommeau descend jusqu'au N (relecteur 23/11 : il restait au niveau du R)
   g.save(); g.translate(790, 1560); g.rotate(-0.08);
   rr(-170, -260, 340, 560, 34, '#0A0D12'); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 4; g.beginPath(); g.roundRect(-170, -260, 340, 560, 34); g.stroke();
   rr(-24, -210, 48, 420, 24, '#020304');
@@ -46,6 +46,7 @@ function wide(t, o) {
   if (o.capOpen) { rr(-120, -190, 24, 34, 6, '#1A1F26'); }
   line([[0, -190 + dy], [sh, -300 + dy]], '#4A525C', 30);
   g.save(); shadow(30, 'rgba(0,0,0,0.6)', 0, 14); g.fillStyle = lin(-80, -500, 80, -280, [[0, '#46505C'], [1, '#161B22']]); g.beginPath(); g.roundRect(-80 + sh, -500 + dy, 160, 220, 64); g.fill(); g.restore(); noShadow();
+  g.strokeStyle = 'rgba(244,241,234,0.28)'; g.lineWidth = 4; g.beginPath(); g.roundRect(-80 + sh, -500 + dy, 160, 220, 64); g.stroke();   // liseré : le pommeau se lit aussi en N, devant la console sombre (relecteur 23/11)
   rr(-104 + sh, -440 + dy, 26, 80, 10, '#5E6875');
   g.restore();
   const lean = (o.pull * 5 * Math.sin(t * 40)) - 14 * (o.yank || 0) + 10 * (o.relief || 0);
@@ -108,7 +109,7 @@ function mech(x, y, s, o) {
     g.save(); g.translate(0, jy); g.fillStyle = lin(120, 0, 180, 0, [[0, '#9AA4B0'], [1, '#5A636E']]); g.beginPath(); g.roundRect(130, -H / 2 - 70, 40, 74, 8); g.fill();
     g.fillStyle = lin(90, -H / 2 - 190, 210, -H / 2 - 60, [[0, '#46505C'], [1, '#161B22']]); g.beginPath(); g.roundRect(92, -H / 2 - 190, 116, 130, 44); g.fill(); g.restore();
   }
-  if (o.bat) { g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#E5484D'; g.fillText('0%', -W / 2 - 40, 10); }
+  if (o.bat) { g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#E5484D'; g.fillText('DEAD', -W / 2 - 40, 10); }
   // étiquette
   g.font = '800 34px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = ORANGE; g.fillText('LOCK PIN', -W / 2 + 26, H / 2 - 34);
   g.restore();
@@ -187,7 +188,7 @@ function shotB(t) {
   const z = lerp(1.45, 1.55, sm(T.B, T.C, t)) + 0.04 * jolt(t, T.harder + 0.08, 1, 30, 7);
   g.save(); camAt(z, 470 + 6 * jolt(t, T.harder + 0.08, 1, 40, 8), 1060); wide(t, { pull: 0.5, yank: y }); g.restore();
   // en incrustation : la goupille que la tige vient cogner ; batterie vide, rien ne la retire
-  const ia = sm(6.55, 6.8, t), j = ss(T.harder + 0.06, T.harder + 0.12, t) * (1 - ss(T.harder + 0.2, T.harder + 0.45, t));
+  const ia = sm(5.95, 6.2, t), j = ss(T.harder + 0.06, T.harder + 0.12, t) * (1 - ss(T.harder + 0.2, T.harder + 0.45, t));
   if (ia > 0.01) { g.save(); g.globalAlpha = ia; mech(580, 400, 1.2 * (0.9 + 0.1 * ia), { pin: 0, jolt: j, bat: true, knob: true }); g.restore(); }
 }
 function shotC(t) {
@@ -214,8 +215,8 @@ function shotE(t) {
 function shotF(t) {
   // retour au large : levier en N, elle souffle et sourit, le dépanneur lève le pouce, la voiture roule vers la dépanneuse
   const roll = sm(T.F + 1.2, T.G, t);
-  g.save(); camAt(lerp(1.0, 1.04, sm(T.F, T.G, t)), 560, 980); wide(t, { pull: 0, pos: 2, relief: 1, op: 'thumb', roll, capOpen: 1 }); g.restore();
-  tagAt('IN N, IT ROLLS', 540, 640, ss(T.F + 1.2, T.F + 1.4, t) * (1 - ss(T.G - 0.15, T.G, t)), ORANGE);
+  g.save(); camAt(lerp(1.0, 1.04, sm(T.F, T.G, t)), 560, 1180); wide(t, { pull: 0, pos: 2, relief: 1, op: 'thumb', roll, capOpen: 1 }); g.restore();
+  tagAt('IN N, IT CAN BE TOWED', 540, 470, ss(T.F + 1.2, T.F + 1.4, t) * (1 - ss(T.G - 0.15, T.G, t)), ORANGE);
 }
 function shotG(t) {
   // gros plan final sur la fente ouverte, clé retirée : ce qu'il faut chercher dans sa voiture
