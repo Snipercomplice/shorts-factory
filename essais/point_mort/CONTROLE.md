@@ -10,7 +10,7 @@ Procédés : devine-dabord-mesure, gros-plan-objet-0s, jauge-liee-au-geste
 | R03 | fait : levier N/D allumés lisibles à 0,3 s, question « Going downhill: N or D? » en haut, rien dans le cinquième bas |
 | R04 | fait : orange sur N/D, l'étiquette du couloir actif, le carburant brûlé et « Stay in D » |
 | R05 | fait : au plus la question + un repère (étiquette ou ligne du pourquoi) ; le verdict remplace la question |
-| R06 | fait : coupure d'injection en décélération = notice Opel/GM « fuel supply is automatically shut off during overrun » (episodes/en_ep14_coasting/script.json) ; ralenti 0,2-0,5 gal/h Argonne (afdc.energy.gov which_is_greener.pdf) ; 1 mile à 40 mph = 90 s × 0,35 gal/h = 33 mL ; 500 descentes/an = 16,5 L ≈ 4,4 gal |
+| R06 | fait : coupure d'injection en décélération = notice Opel/GM « fuel supply is automatically shut off during overrun » (episodes/en_ep14_coasting/script.json) ; ralenti 0,2-0,5 gal/h Argonne (afdc.energy.gov which_is_greener.pdf) ; 1 mile à 40 mph = 90 s × 0,35 gal/h = 33 mL ; 365 descentes/an = 12 L ≈ 3,2 gal (« once a day = ~3 gallons a year », relecture 23/11) |
 | R07 | fait : aucune consigne d'envoi, de partage ni d'abonnement |
 | R08 | sans objet : film sans voix (format testé, h 23/11) |
 | R09 | fait : levier P R N D, compteur en mph, panneau de pente jaune 7 % dessinés comme les vrais |
@@ -26,7 +26,7 @@ Procédés : devine-dabord-mesure, gros-plan-objet-0s, jauge-liee-au-geste
 | R19 | fait : étiquettes N Neutral / D Drive, valeurs en mL |
 | R20 | sans objet : la raison est dite par deux lignes posées sous chaque voiture (15,2-18,4 s) ; pas de coupe moteur, film de 22 s |
 | R21 | fait : contraste_pic à 14,7 s : luminance ×1,67, mouvement ×55, 0 à revoir (après ajout du tampon ; avant : ×1,03, point refait) |
-| R22 | sans objet : couverture faite après l'accord de h ; format hors série « What your car hides » |
+| R22 | fait : couverture episodes/en_ep100_coastneutral/images/couverture.jpg (image à 1 s, « DOWNHILL: N OR D? », ne donne pas la réponse) ; pas de repère de série : format hors série « What your car hides » |
 | R23 | sans objet : film sans voix |
 | R24 | fait : images_cles.jpg (ouverture 0,3 s, temps fort 14,9 s, fin 20,8 s) ; verdict : au niveau, avec la réserve de R02 |
 | R25 | sans objet : écart voulu du format (mécanisme invisible montré par deux compteurs) ; aveugle : sens compris à chaque passage (« N or D », « fuel 33 vs 0 mL », « stay in D »), verdict strict 1 passage complet sur l'ouverture, les autres refusés sur « simulateur », « écran », « une seule voiture » ; à confirmer par l'accord de h |

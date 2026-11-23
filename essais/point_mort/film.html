@@ -170,21 +170,20 @@ function sedan(x, y0, o) {
   return y;
 }
 function gauge(y0, ml, hidden, al, zero) {
-  // éprouvette d'essence à droite du panneau, graduée en mL ; orange = carburant brûlé
-  const x = 935, top = y0 + 90, h = 250, w = 80;
+  // barre d'essence BRÛLÉE, couchée sous la route (hors de la colonne d'icônes Instagram, relecture 23/11) ; orange = carburant brûlé
+  const x = 360, y = y0 + 470, w = 360, h = 44;
   g.save(); g.globalAlpha = al;
-  rr(x - w / 2 - 8, top - 8, w + 16, h + 16, 22, 'rgba(6,9,13,0.85)');
-  g.strokeStyle = 'rgba(244,241,234,0.35)'; g.lineWidth = 4; g.beginPath(); g.roundRect(x - w / 2, top, w, h, 16); g.stroke();
-  for (let k = 1; k < 5; k++) { const yy = top + h - k * h / 5; g.strokeStyle = 'rgba(244,241,234,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - w / 2, yy); g.lineTo(x - w / 2 + 22, yy); g.stroke(); }
-  if (!hidden) { const f = cl(ml / 40) * (h - 10);
-    if (f > 0.5) { g.save(); shadow(24, 'rgba(255,107,26,0.8)'); rr(x - w / 2 + 6, top + h - 5 - f, w - 12, f, 10, ORANGE); g.restore(); noShadow();
-      g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(x - w / 2 + 14, top + h - 5 - f + 6, 8, Math.max(0, f - 12)); } }
-  // ce que mesure l'éprouvette, dit dès qu'elle apparaît : l'essence BRÛLÉE (relecture 23/11 : une pompe se lisait « réservoir »)
-  g.save(); g.translate(x, top - 52); shadow(14, 'rgba(255,107,26,0.8)'); g.fillStyle = ORANGE;
-  g.beginPath(); g.moveTo(0, -24); g.bezierCurveTo(16, -6, 18, 10, 0, 18); g.bezierCurveTo(-18, 10, -16, -6, 0, -24); g.fill(); g.restore(); noShadow();
-  g.font = '800 26px Inter, Arial, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(244,241,234,0.85)'; g.fillText('GAS BURNED', x - 34, top - 52);
+  g.save(); g.translate(x + 14, y - 34); shadow(14, 'rgba(255,107,26,0.8)'); g.fillStyle = ORANGE;
+  g.beginPath(); g.moveTo(0, -16); g.bezierCurveTo(11, -4, 12, 7, 0, 12); g.bezierCurveTo(-12, 7, -11, -4, 0, -16); g.fill(); g.restore(); noShadow();
+  g.font = '800 26px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(244,241,234,0.85)'; g.fillText('GAS BURNED', x + 36, y - 34);
+  rr(x - 6, y - 6, w + 12, h + 12, 16, 'rgba(6,9,13,0.85)');
+  g.strokeStyle = 'rgba(244,241,234,0.35)'; g.lineWidth = 4; g.beginPath(); g.roundRect(x, y, w, h, 12); g.stroke();
+  for (let k = 1; k < 5; k++) { const xx = x + k * w / 5; g.strokeStyle = 'rgba(244,241,234,0.22)'; g.lineWidth = 3; g.beginPath(); g.moveTo(xx, y + h - 14); g.lineTo(xx, y + h); g.stroke(); }
+  if (!hidden) { const f = cl(ml / 40) * (w - 10);
+    if (f > 0.5) { g.save(); shadow(24, 'rgba(255,107,26,0.8)'); rr(x + 5, y + 5, f, h - 10, 8, ORANGE); g.restore(); noShadow(); } }
   const s = hidden ? '?? mL' : `${Math.round(ml)} mL`;
-  txt(s, x, top + h + 50, 50, hidden ? 'rgba(244,241,234,0.75)' : (zero ? CREAM : ORANGE), 1, 900);
+  g.font = '900 50px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = NAVY; g.lineJoin = 'round';
+  g.strokeText(s, x + w + 22, y + h / 2 + 2); g.fillStyle = hidden ? 'rgba(244,241,234,0.75)' : (zero ? CREAM : ORANGE); g.fillText(s, x + w + 22, y + h / 2 + 2);
   g.restore();
 }
 function tag(letter, y0, on, al) {
@@ -199,12 +198,12 @@ function tag(letter, y0, on, al) {
 // 0-2 ouverture (pari) ; 2-3 raccord continu : les lettres N et D quittent le levier et deviennent les étiquettes des couloirs ;
 // 3-10 N descend, son éprouvette se remplit ; 10-14,6 D descend, la sienne reste vide ; 15-18,5 pourquoi ; 18,5-22 verdict.
 const X0 = 210, X1 = 640;
-const nX = t => X0 + (X1 - X0) * spline([[3.2, 0], [4.2, 0.08], [9.6, 0.96], [10, 1]], t);
-const dX = t => X0 + (X1 - X0) * spline([[10.4, 0], [11.2, 0.08], [14.2, 0.96], [14.6, 1]], t);
+const nX = t => X0 + (X1 - X0) * spline([[3.2, 0], [4.0, 0.08], [8.0, 0.96], [8.4, 1]], t);
+const dX = t => X0 + (X1 - X0) * spline([[8.8, 0], [9.6, 0.08], [14.0, 0.96], [14.4, 1]], t);
 const EV = [];
 const ev = (name, t) => EV.push({ name, t });
-ev('clic', 2.0); ev('moteur_n', 3.2); ev('fin_n', 10.0); ev('roule_d', 10.4); ev('zero', 14.6); ev('pourquoi', 15.2); ev('verdict', 18.6);
-for (let k = 1, t = 3.2; t < 10.05; t += 0.01) { if (ML * cl((nX(t) - X0) / (X1 - X0)) >= 3 * k) { ev('goutte', t); k++; } }
+ev('clic', 2.0); ev('moteur_n', 3.2); ev('fin_n', 8.4); ev('roule_d', 8.8); ev('zero', 14.6); ev('pourquoi', 15.2); ev('verdict', 18.6);
+for (let k = 1, t = 3.2; t < 8.45; t += 0.01) { if (ML * cl((nX(t) - X0) / (X1 - X0)) >= 3 * k) { ev('goutte', t); k++; } }
 for (let t = 0.25; t < 2.0; t += 0.5) ev('hesite', t);
 window.timeline = () => ({ events: EV });
 function fly(letter, from, to, u, al) {
@@ -213,22 +212,22 @@ function fly(letter, from, to, u, al) {
 }
 function course(t, al) {
   const fN = cl((nX(t) - X0) / (X1 - X0)), fD = cl((dX(t) - X0) / (X1 - X0));
-  const focusN = t < 10.2 ? 1 : 0.35, focusD = t >= 10.2 ? 1 : 0.55;
+  const focusN = t < 8.6 ? 1 : 0.35, focusD = t >= 8.6 ? 1 : 0.55;
   g.save(); g.globalAlpha = al;
   // panneau N
-  g.save(); g.globalAlpha = al * (t > 18.4 ? 1 - 0.6 * ss(18.4, 19, t) : lerp(1, 0.75, ss(10, 10.6, t)));
-  panelBg(PANEL.N, 3, t < 10.2 && t > 3 ? 0.6 : 0);
-  const brakeN = t > 4.5 && t < 10 ? (Math.sin(t * 2.3) > 0.1 ? 1 : 0.15) : 0;        // sans frein moteur, il faut freiner
-  g.save(); g.beginPath(); g.roundRect(40, PANEL.N, 1000, PH, 34); g.clip(); sedan(nX(t), PANEL.N, { t, puff: t > 2.6 && t < 10 ? 1 : (t >= 10 && t < 10.6 ? 1 - ss(10, 10.6, t) : 0), brake: brakeN }); g.restore();
+  g.save(); g.globalAlpha = al * (t > 18.4 ? 1 - 0.6 * ss(18.4, 19, t) : lerp(1, 0.75, ss(8.4, 9.0, t)));
+  panelBg(PANEL.N, 3, t < 8.6 && t > 3 ? 0.6 : 0);
+  const brakeN = t > 4.5 && t < 8.4 ? (Math.sin(t * 2.3) > 0.1 ? 1 : 0.15) : 0;        // sans frein moteur, il faut freiner
+  g.save(); g.beginPath(); g.roundRect(40, PANEL.N, 1000, PH, 34); g.clip(); sedan(nX(t), PANEL.N, { t, puff: t > 2.6 && t < 8.4 ? 1 : (t >= 8.4 && t < 9.0 ? 1 - ss(8.4, 9.0, t) : 0), brake: brakeN }); g.restore();
   gauge(PANEL.N, ML * fN, false, 1, false);
   g.restore();
   // panneau D
-  g.save(); g.globalAlpha = al * (t > 18.4 ? 1 - 0.6 * ss(18.4, 19, t) : lerp(0.75, 1, ss(10, 10.6, t)));
-  panelBg(PANEL.D, 8, t >= 10.2 && t < 18.4 ? 0.6 : 0);
+  g.save(); g.globalAlpha = al * (t > 18.4 ? 1 - 0.6 * ss(18.4, 19, t) : lerp(0.75, 1, ss(8.4, 9.0, t)));
+  panelBg(PANEL.D, 8, t >= 8.6 && t < 18.4 ? 0.6 : 0);
   g.save(); g.beginPath(); g.roundRect(40, PANEL.D, 1000, PH, 34); g.clip(); sedan(dX(t), PANEL.D, { t, puff: 0, brake: 0 }); g.restore();
   const zeroPop = ss(14.6, 14.9, t) - ss(18.4, 19, t);
-  gauge(PANEL.D, 0, t < 10.4, 1, true);
-  if (zeroPop > 0) { g.save(); g.globalAlpha = zeroPop; shadow(40, 'rgba(255,107,26,0.9)'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(935 - 85, PANEL.D + 352, 170, 76, 20); g.stroke(); g.restore(); noShadow(); }
+  gauge(PANEL.D, 0, t < 8.8, 1, true);
+  if (zeroPop > 0) { g.save(); g.globalAlpha = zeroPop; shadow(40, 'rgba(255,107,26,0.9)'); g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(726, PANEL.D + 455, 180, 76, 20); g.stroke(); g.restore(); noShadow(); }
   g.restore();
   g.restore();
 }
@@ -246,7 +245,7 @@ function verdict(t) {
   g.save(); g.translate(540, 820); g.scale(s, s); txt('Downhill?', 0, -80, 96, CREAM, a, 900); txt('Stay in D.', 0, 50, 132, ORANGE, a, 900); g.restore();
   const b = ss(19.6, 20.1, t);
   txt('In D: 0 mL.   In N: 33 mL.', 540, 1060, 52, CREAM, b, 800);
-  txt('Same hill, twice a day = ~4 gallons a year', 540, 1150, 40, 'rgba(244,241,234,0.75)', ss(20.2, 20.7, t), 700);
+  txt('Same hill once a day = ~3 gallons a year', 540, 1150, 40, 'rgba(244,241,234,0.75)', ss(20.2, 20.7, t), 700);
 }
 window.draw = t => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
@@ -254,16 +253,16 @@ window.draw = t => {
   const tr = ss(2.0, 2.7, t);                       // raccord : l'habitacle recule et s'efface, les couloirs arrivent
   if (tr < 1) { g.save(); g.globalAlpha = 1 - ss(2.0, 2.4, t); g.translate(540, 1300); g.scale(1 - 0.25 * tr, 1 - 0.25 * tr); g.translate(-540, -1300); ouvertureSans(t, tr); g.restore(); }
   const punch = ss(14.6, 14.75, t) - ss(15.3, 15.9, t), creux = ss(13.6, 14.4, t) - ss(14.55, 14.65, t);
-  if (tr > 0) { g.save(); const z = 1 + 0.05 * punch; g.translate(935, PANEL.D + 390); g.scale(z, z); g.translate(-935, -(PANEL.D + 390)); course(t, tr); g.restore(); }
+  if (tr > 0) { g.save(); const z = 1 + 0.05 * punch; g.translate(700, PANEL.D + 490); g.scale(z, z); g.translate(-700, -(PANEL.D + 490)); course(t, tr); g.restore(); }
   if (creux > 0) { g.fillStyle = `rgba(0,0,0,${0.35 * creux})`; g.fillRect(0, 0, 1080, 1920); }
   if (punch > 0) {   // le temps fort : le panneau D s'éclaire, « 0 mL » tamponné en grand
-    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(935, PANEL.D + 390, 20, 900, [[0, `rgba(255,140,60,${0.55 * punch})`], [1, 'rgba(255,140,60,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(700, PANEL.D + 490, 20, 900, [[0, `rgba(255,140,60,${0.55 * punch})`], [1, 'rgba(255,140,60,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
     const sc = 1.4 - 0.4 * ss(14.6, 14.8, t); g.save(); g.translate(540, PANEL.D + 250); g.scale(sc, sc); txt('0 mL', 0, 0, 190, CREAM, punch, 900); txt('burned', 0, 120, 64, ORANGE, punch, 900); g.restore();
   }
   // les lettres volent du levier aux étiquettes (2,0-3,0), puis restent en étiquettes
   if (t >= 2.0 && t < 3.0) { const u = ss(2.0, 3.0, t); fly('N', [GATE.x, GATE.y0 + 2 * GATE.dy], [129, PANEL.N + 502], u, 1); fly('D', [GATE.x, GATE.y0 + 3 * GATE.dy], [129, PANEL.D + 502], u, 1); }
   pourquoi(t);
-  if (t >= 3.0) { const dim = 1 - 0.6 * ss(18.4, 19, t); tag('N', PANEL.N, t < 10.2, dim); tag('D', PANEL.D, t >= 10.2, dim); }
+  if (t >= 3.0) { const dim = 1 - 0.6 * ss(18.4, 19, t); tag('N', PANEL.N, t < 8.6, dim); tag('D', PANEL.D, t >= 8.6, dim); }
   verdict(t);
   // la question reste en haut tant que la réponse n'est pas donnée
   const q = t < 18.6 ? 1 : 1 - ss(18.6, 18.9, t);
