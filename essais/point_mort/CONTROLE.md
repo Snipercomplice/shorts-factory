@@ -16,7 +16,7 @@ Procédés : devine-dabord-mesure, gros-plan-objet-0s, jauge-liee-au-geste
 | R09 | fait : levier P R N D, compteur en mph, panneau de pente jaune 7 % dessinés comme les vrais |
 | R10 | fait : pas de mascotte ; voiture de la série ; sons nets (clic, ralenti, gouttes) |
 | R11 | fait : planches 8 i/s du raccord 1,8-3,3 s (img/raccord.jpg) et 1 i/s du film entier (img/tout.jpg) |
-| R12 | fait : ecoute_mix -14,5 LUFS, crête -1,4 dBTP, 0 bloquant ; clic du levier +7 dB au téléphone (repère 8) ; Mixkit 1561, 1131, 1267, musique 292, licence lue le 12/11 |
+| R12 | fait : ecoute_mix -14,4 LUFS, crête -1,7 dBTP, 0 bloquant ; clic du levier +6 dB au téléphone (repère 8) ; ralenti 1535 à régime constant (v2, h 23/11 : 1561 montait en régime) ; Mixkit 1535, 1131, 1267, musique 292, licence lue le 12/11 |
 | R13 | fait : 0 mL tamponné à 14,6 s puis « Stay in D » : la réponse au pari de 0 s |
 | R14 | sans objet : format test hors recette (h 23/11 « Essaie 1 reel » sur le lot « Devine d'abord ») |
 | R15 | fait : film montré à h avant toute programmation ; rien n'est programmé |

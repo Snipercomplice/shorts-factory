@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bande-son du Reel test « En descente : N ou D ? » (22 s, sans voix). Instants lus dans timeline.json (window.timeline() de film.html).
-Mixkit (licence lue le 12/11, ../jasmin/preuves/) : moteur au ralenti 1561 (boucle 7,6-11,6 s, comme la descente du 14/11), clic mécanique 1131
+Mixkit (licence lue le 12/11, ../jasmin/preuves/) : moteur au ralenti 1535 (boucle 6,0-9,0 s : niveau et régime constants, ~90 Hz ; 1561 montait en régime, relevé par h 23/11), clic mécanique 1131
 (le levier), vent de montagne 1267 très bas, musique « Vastness » 292. Synthèse (tools/son_canvas.py) : tic d'hésitation, goutte tous les 3 mL,
 pings du 0 mL, tocks du pourquoi et du verdict.
 Moment conçu : côté N on ENTEND le moteur brûler (ralenti + une goutte qui tombe tous les 3 mL) ; côté D le moteur se tait, seules la route
@@ -31,10 +31,10 @@ def main():
     clk = norm(lire(f"{S}/essence/src/1131.wav"))
     for t in EV["clic"]: poser(fx, clk, t - 0.10, 0.0, 0.35, -7, fi=0.001)
     # côté N : le moteur tourne au ralenti pendant toute la descente
-    eng = lire(f"{S}/descente/src/1561.wav"); eng = bande(eng, 50, 6000)
+    eng = lire(f"{S}/pack_v2/src/mixkit/1535_car_ignition.wav"); eng = bande(eng, 40, 6000)
     t0, t1 = EV["moteur_n"][0] - 0.4, EV["fin_n"][0] + 0.2
-    loop = boucle(eng, 7.6, 11.6, int((t1 - t0 + 0.6) * SR), 0.3); loop /= rms(loop)
-    env = courbe([(0, -60), (0.4, -19), (t1 - t0 - 0.3, -19), (t1 - t0 + 0.4, -60)], np.arange(len(loop)) / SR)
+    loop = boucle(eng, 6.0, 9.0, int((t1 - t0 + 0.6) * SR), 0.4); loop /= rms(loop)
+    env = courbe([(0, -60), (0.4, -21), (t1 - t0 - 0.3, -21), (t1 - t0 + 0.4, -60)], np.arange(len(loop)) / SR)
     poser(fx, loop * env[:, None], t0, 0, None, 0, fi=0.01, fo=0.2)
     # une goutte tous les 3 mL
     for i, t in enumerate(EV.get("goutte", [])): poser(fx, ping(880 + 20 * i, 0.18, 22, 0.1), t, 0, None, -21)
