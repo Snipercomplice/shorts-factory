@@ -240,8 +240,8 @@ vérifié** (pourquoi). Pas de note sur 10.
    10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
    temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
 
-9. **Recette (`editorial/recette.md`, chaîne en test depuis le 21/11)** : le test de chacune des six étapes, noté sur
-   l'export avec la seconde ; durée et mots de l'étape 6 servent de repère. Un écart est écrit comme tel, avec la raison.
+9. **Recette (`editorial/recette.md`, dix règles du 23/11)** : les règles 4 à 9, chacune notée sur
+   l'export avec la seconde ; la durée suit l'histoire. Un écart est écrit comme tel, avec la raison.
 10. **Six questions sur le film lui-même (h 17/11 13:09)**. Une règle écrite dans la recette ne compte pas : on note ce
    qu'on **voit dans l'export**, avec la seconde, et on compare au même point dans la pince ou le garage (niveau « bien
    fait », pas seulement « présent »). Une réponse « non » se corrige avant l'envoi à h ou s'écrit avec sa raison.

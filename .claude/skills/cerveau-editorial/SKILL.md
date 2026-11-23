@@ -12,9 +12,9 @@ restent dans `/mnt/project-files/lecons_actives.md` (copie : `docs/lecons_active
 
 Fonctionnement visé : **Claude explore → Claude sélectionne → Claude réalise → h évalue → Claude apprend.**
 
-> **Depuis le 21/11 (h : « ok, go test comme ca ») : un Reel s'écrit avec la chaîne de `editorial/recette.md`** (six étapes,
-> un test chacune ; lieu, point de vue et tournure libres). Là où ce skill cite « six temps », « § 1 », « § 5 », « pitch de
-> 8 lignes » ou « verdict des 5 Reels », lire l'étape correspondante de la chaîne : le pitch = étapes 1-2 (phrase, image
+> **Depuis le 23/11 : un Reel s'écrit avec les dix règles de `editorial/recette.md`** (sujet à trois oui, pari, l'objet
+> corrige, geste, coupe ; lieu, point de vue et tournure libres ; la chaîne du 21/11 est archivée). Là où ce skill cite « six temps », « § 1 », « § 5 », « pitch de
+> 8 lignes » ou « verdict des 5 Reels », lire l'étape correspondante de la chaîne : le pitch = règles 1 à 5 (phrase, image
 > d'ouverture dessinée, première phrase), jugé par h ; verdict sur 8 Reels. Quand une étape ci-dessous contredit la recette, la recette gagne.
 
 ## La mission
