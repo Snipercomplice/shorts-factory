@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- Reel « le bouton qui dégivre aussi tes rétroviseurs » (en_ep101_mirrordefrost). Pitch accepté par h 23/11 10:58.
+     Plans (raccords : C = continu, X = coupe, avec la raison) :
+       A  0-V.find      rétro gelé, elle gratte à la carte ; poussée lente vers le miroir (C : on reste sur le geste)
+       B  V.find-18.1   tableau de clim : 3-2-1 « trouve le bouton » (X : la rupture EST le défi), croix sur la commande des
+                        rétros, le doigt appuie sur la lunette arrière, la caméra s'approche du voyant (C : le trajet vers le bouton est l'info)
+       R  V.thought     lunette arrière vue de l'intérieur, les fils chauffent (X : la croyance se montre ailleurs, là où elle croit)
+       H  V.but         retour au rétro gelé, le verre devient transparent : la résistance derrière, le fil vers le bouton (X : retour au lieu du geste ; puis C dans l'objet)
+       P  V.one         insert du doigt qui appuie (X : insert, ponctuation)
+       M  après         le givre fond depuis le centre, elle apparaît surprise ; la carte repart (X : retour au rétro, puis plan tenu = le résultat)
+     Rendu : node tools/rendu_html.mjs essais/retro_degivrage/film.html muet.mp4 [--frames …] -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js"></script>
+<script src="decor.js"></script>
+<script>
+const V = window.VOIX;
+window.DUR = V.end + 0.6;
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const T = {
+  count: V.find + 0.15,                 // 3-2-1 : de « Find » à « Not »
+  cross: V.not + 0.35, fingerIn: [V.this - 0.2, V.this + 0.45], press: V.this + 0.47,   // le clic tombe dans le blanc après « This one. »
+  rear: V.thought - 0.12, back: V.but - 0.1, xray: [V.behind, V.behind + 0.9], wire: [V.heater + 0.1, V.button + 0.3],
+  insert: [V.one - 0.1, V.press + 0.45], melt: [V.ice - 0.35, V.middle + 0.6], away: [V.myCard - 0.2, V.wallet + 0.4],
+};
+window.SHOTS = { A: [0, V.find], B: [V.find, T.rear], R: [T.rear, T.back], H: [T.back, T.insert[0]], P: T.insert, M: [T.insert[1], window.DUR] };
+const shotOf = t => Object.keys(SHOTS).find(k => t >= SHOTS[k][0] && t < SHOTS[k][1]) || 'M';
+function camera(z, fx, fy) { g.setTransform(z, 0, 0, z, 540 - fx * z, 960 - fy * z); }
+const blinkAt = t => (Math.floor(t * 1.6) % 2 === 0 ? 1 : 0);
+
+// ------------------------------------------------------------------ plans
+function shotA(t) {
+  const z = spline([[0, 1.0], [V.find, 1.12]], t), fy = spline([[0, 960], [V.find, 930]], t);
+  camera(z, 540, fy);
+  street(); door();
+  // la bande grattée s'allonge par allers-retours ; elle s'arrête sur « My car had a button »
+  const scrub = Math.min(t, V.my - 0.2), p = 0.2 + 0.8 * ss(0, V.my - 0.4, scrub);
+  const wob = t < V.my - 0.2 ? Math.sin(t * 9.5) * 0.5 + 0.5 : 0.5;
+  mirror(0, blinkAt(t), p, 'cold', 0);
+  const e = p * (0.55 + 0.45 * wob);
+  const cx = MX - 300 + 450 * e + 120, cy = MY + 10 - 80 * e - 60;
+  const lift = ss(V.my - 0.2, V.my + 0.6, t);
+  cardHand(cx + 180 + lift * 160, cy + 90 - lift * 260, -0.55 + 0.06 * Math.sin(t * 9.5) * (t < V.my - 0.2 ? 1 : 0), t < V.my - 0.2);
+  breath(120 + (t % 2.7) * 20, 520 - (t % 2.7) * 30, 0.45 * (1 - (t % 2.7) / 2.7));
+}
+function countdown(t) {
+  const el = t - T.count; if (el < -0.3 || el > 3.25) return;
+  const a = ss(-0.3, 0, el) * (1 - ss(3.0, 3.25, el));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  g.font = '800 70px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.strokeStyle = '#05080C'; g.lineWidth = 12; g.strokeText('Find the button.', 540, 230); g.fillStyle = CREAM; g.fillText('Find the button.', 540, 230);
+  const cx = 540, cy = 400, R = 88, k = el < 0 ? 0 : Math.min(2, Math.floor(el)), fr = el < 0 ? 0 : el - k;
+  g.fillStyle = 'rgba(6,9,13,0.85)'; g.beginPath(); g.arc(cx, cy, R + 10, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(244,241,234,0.2)'; g.lineWidth = 14; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
+  const last = k === 2 && el >= 2; g.strokeStyle = last ? '#E5392B' : CREAM; g.lineCap = 'round';
+  g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - (el >= 3 ? 1 : fr))); g.stroke();
+  if (el < 3) { const pop = el < 0 ? 1 : 1 + 0.25 * (1 - ss(0, 0.18, fr)); g.save(); g.translate(cx, cy + 3); g.scale(pop, pop);
+    g.fillStyle = last ? '#E5392B' : CREAM; g.font = '900 112px Inter, Arial, sans-serif'; g.fillText(String(3 - k), 0, 0); g.restore(); }
+  g.restore();
+}
+const BTN = [210 + 3 * 165, 1230];
+function shotB(t) {
+  const t0 = SHOTS.B[0];
+  // plan large du panneau pendant la recherche, puis la caméra file vers le bouton choisi
+  const z = spline([[t0, 1.22], [T.press, 1.26], [T.press + 1.4, 1.8], [SHOTS.B[1], 1.88]], t);
+  const fx = spline([[t0, 540], [T.press, 545], [T.press + 1.4, BTN[0]], [SHOTS.B[1], BTN[0]]], t);
+  const fy = spline([[t0, 1050], [T.press, 1060], [T.press + 1.4, BTN[1] - 40], [SHOTS.B[1], BTN[1] - 40]], t);
+  camera(z, fx, fy);
+  const fin = sm(T.fingerIn[0], T.fingerIn[1], t);
+  dash(t >= T.press, { finger: fin, cross: ss(T.cross, T.cross + 0.2, t) * (1 - ss(T.press, T.press + 0.4, t)) });
+  // nom du bouton, en crème, une fois pressé
+  const la = ss(V.rear - 0.1, V.rear + 0.15, t);
+  if (la > 0.01) { g.save(); g.globalAlpha = la; g.font = '800 30px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    rr(BTN[0] - 120, BTN[1] - 150, 240, 50, 25, 'rgba(6,9,13,0.85)'); g.fillStyle = CREAM; g.fillText('REAR DEFROST', BTN[0], BTN[1] - 125); g.restore(); }
+  countdown(t);
+}
+function rearWindow(t) {
+  // l'habitacle vu vers l'arrière : la lunette remplit le cadre ; le givre recule autour de chaque fil chauffant
+  const k = sm(T.rear + 0.25, T.back - 0.1, t);
+  camera(spline([[T.rear, 1.12], [T.back, 1.18]], t), 540, 830);
+  g.fillStyle = '#07090D'; g.fillRect(-200, -200, 1480, 2320);
+  const win = () => { g.beginPath(); g.moveTo(90, 420); g.quadraticCurveTo(540, 330, 990, 420); g.lineTo(1040, 1180); g.quadraticCurveTo(540, 1230, 40, 1180); g.closePath(); };
+  g.save(); win(); g.clip(); g.save(); g.translate(0, 120); street(); g.restore();
+  // givre sur un calque à part, percé autour des fils
+  if (!window._fc) { window._fc = document.createElement('canvas'); window._fc.width = 1080; window._fc.height = 1920; }
+  const fc = window._fc, f = fc.getContext('2d'), gg = g; f.setTransform(1, 0, 0, 1, 0, 0); f.clearRect(0, 0, 1080, 1920);
+  g = f; g.fillStyle = 'rgba(200,216,232,0.94)'; g.fillRect(0, 300, 1080, 1000); frostPatch([[0, 300], [1080, 300], [1080, 1300], [0, 1300]], 0.35, 61);
+  const L = []; for (let i = 0; i < 13; i++) L.push(470 + i * 56);
+  g.globalCompositeOperation = 'destination-out';
+  L.forEach((y, i) => { const h = 40 * k * (0.85 + 0.3 * Math.sin(i * 1.7)); const gr = g.createLinearGradient(0, y - h, 0, y + h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.3, 'rgba(0,0,0,1)'); gr.addColorStop(0.7, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, y - 24 - h, 1080, 2 * h + 4); });
+  g.globalCompositeOperation = 'source-over'; g = gg;
+  g.globalAlpha = 1 - 0.85 * ss(0.7, 1, k); g.drawImage(fc, 0, 0); g.globalAlpha = 1;
+  // les fils chauffants : fins, orange, qui s'allument
+  const on = ss(T.rear, T.rear + 0.4, t);
+  g.globalCompositeOperation = 'lighter';
+  L.forEach(y => { g.strokeStyle = `rgba(255,120,30,${0.2 + 0.7 * on})`; g.lineWidth = 3.5; g.beginPath(); g.moveTo(60, y + 4); g.quadraticCurveTo(540, y - 22, 1020, y + 4); g.stroke(); });
+  [[60, 'L'], [1020, 'R']].forEach(([x]) => { g.strokeStyle = `rgba(255,120,30,${0.2 + 0.6 * on})`; g.lineWidth = 10; g.beginPath(); g.moveTo(x, L[0] - 10); g.lineTo(x + (x < 540 ? -6 : 6), L[L.length - 1] + 10); g.stroke(); });
+  g.globalCompositeOperation = 'source-over'; g.restore();
+  // cadre, plage arrière, appuie-têtes
+  g.strokeStyle = '#11151B'; g.lineWidth = 44; win(); g.stroke();
+  g.fillStyle = lin(0, 1190, 0, 1400, [[0, '#1A1F26'], [1, '#0B0E12']]); g.fillRect(-200, 1200, 1480, 900);
+  [[290, 1330], [790, 1330]].forEach(([x, y]) => { rr(x - 120, y - 130, 240, 180, 54, '#1D232B'); rr(x - 18, y + 46, 12, 70, 4, '#3A414B'); rr(x + 8, y + 46, 12, 70, 4, '#3A414B'); });
+  g.fillStyle = lin(0, 1440, 0, 1920, [[0, '#14181E'], [1, '#090B0E']]); g.fillRect(-200, 1440, 1480, 700);
+  g.fillStyle = '#05070A'; g.beginPath(); g.moveTo(-200, -200); g.lineTo(1280, -200); g.lineTo(1280, 380); g.quadraticCurveTo(540, 290, -200, 380); g.fill();
+}
+function wireToButton(p) {   // le courant orange qui part du bouton et court jusqu'à la résistance, par le bras du rétro
+  const P = [[1080, 1500], [860, 1180], [820, 1080], [MX + 330, MY + 120], [MX + 300, MY + 40]];
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  g.strokeStyle = 'rgba(30,20,10,0.8)'; g.lineWidth = 16; g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
+  // longueur partielle
+  let tot = 0; const seg = []; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); seg.push(d); tot += d; }
+  let rest = tot * p; g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,130,40,0.95)'; g.lineWidth = 9; g.beginPath(); g.moveTo(P[0][0], P[0][1]);
+  let hx = P[0][0], hy = P[0][1];
+  for (let i = 1; i < P.length && rest > 0; i++) { const f = Math.min(1, rest / seg[i - 1]); hx = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f; hy = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f; g.lineTo(hx, hy); rest -= seg[i - 1]; }
+  g.stroke(); g.restore();
+  if (p > 0 && p < 1) glow(hx, hy, 90, 'rgba(255,170,80,0.9)');
+}
+function shotH(t) {
+  // retour au rétro gelé ; la caméra s'approche, le verre devient transparent : la résistance chauffante apparaît derrière
+  const z = spline([[T.back, 1.05], [T.xray[1], 1.22], [SHOTS.H[1], 1.0]], t), fy = spline([[T.back, 940], [T.xray[1], 920], [SHOTS.H[1], 1000]], t);
+  camera(z, 560, fy);
+  street(); door();
+  const x = sm(T.xray[0], T.xray[1], t);
+  mirror(0, blinkAt(t), 1, 'cold', 0);
+  // vue « rayons X » : on soulève le givre et le verre, la plaque chauffante noire et son serpentin
+  if (x > 0.01) {
+    g.save(); mirrorPath(0); g.clip(); g.globalAlpha = x;
+    g.fillStyle = '#121418'; g.fillRect(MX - 420, MY - 300, 840, 600);
+    g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 2; for (let i = 0; i < 30; i++) { g.beginPath(); g.moveTo(MX - 420 + i * 30, MY - 300); g.lineTo(MX - 420 + i * 30, MY + 300); g.stroke(); }
+    const hp = ss(T.xray[1] - 0.2, T.wire[0], t) * 0.3 + 0.7 * ss(T.wire[0], T.wire[1], t);
+    g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(255,120,30,${0.25 + 0.75 * hp})`; g.lineWidth = 12; g.lineJoin = 'round';
+    g.beginPath(); const x0 = MX - 330, x1 = MX + 330; for (let k = 0; k < 9; k++) { const y = MY - 180 + k * 46; if (k % 2 === 0) { g.moveTo(x0, y); g.lineTo(x1, y); g.lineTo(x1, y + 46); } else { g.moveTo(x1, y); g.lineTo(x0, y); g.lineTo(x0, y + 46); } } g.stroke();
+    g.restore();
+    glow(MX, MY, 420, `rgba(255,110,30,${0.35 * hp * x})`);
+    // étiquette « heater »
+    const la = ss(V.heater - 0.05, V.heater + 0.2, t);
+    if (la > 0.01) { g.save(); g.globalAlpha = la; g.font = '800 34px Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      rr(MX - 110, MY - 330, 220, 56, 28, 'rgba(6,9,13,0.85)'); g.fillStyle = ORANGE; g.fillText('HEATER', MX, MY - 302); g.restore(); }
+  }
+  wireToButton(ss(T.wire[0], T.wire[1], t));
+}
+function shotP(t) {   // insert : le doigt appuie, le voyant s'allume
+  camera(1.85, BTN[0], BTN[1] - 40);
+  const press = t >= V.press - 0.05;
+  dash(press, { finger: sm(SHOTS.P[0], SHOTS.P[0] + 0.25, t) });
+}
+function shotM(t) {
+  const melt = sm(T.melt[0], T.melt[1], t);
+  const z = spline([[SHOTS.M[0], 1.04], [T.melt[0], 1.06], [T.melt[1], 1.14], [window.DUR, 1.16]], t);
+  camera(z, 540, 940);
+  street(); door();
+  const face = melt > 0.45 ? 'surprised' : 'cold';   // la bande grattée reste visible jusqu'à la fonte (raccord avec A et H)
+  const heat = 0.45 * ss(SHOTS.M[0], SHOTS.M[0] + 0.3, t) * (1 - melt);
+  mirror(melt, blinkAt(t), 1, face, heat);
+  if (melt > 0.05 && melt < 0.98) steam();
+  // la carte, qu'on ne sort plus : la moufle la glisse vers le bas, hors du cadre
+  const aw = sm(T.away[0], T.away[1], t);
+  if (t > V.if - 0.4) cardHand(860, 1500 + aw * 700, 0.3, false);
+}
+function subs(t) {
+  if (window.MUET) return;   // --set MUET=1 : images sans texte pour le test à l'aveugle
+  if (t >= T.count - 0.05 && t <= T.count + 3.0) return;    // le décompte seul pendant la recherche
+  const S = window.SUBS;
+  for (let i = 0; i < S.length; i++) {
+    const [a, b, str] = S[i], nxt = i + 1 < S.length ? S[i + 1][0] : b + 0.6;
+    const e = Math.min(b + 0.25, nxt - 0.01); const al = ss(a - 0.02, a + 0.03, t) * (1 - ss(e - 0.05, e, t)); if (al < 0.01) continue;
+    const hi = /defroster|heater|button\.|middle/i;
+    const size = 72, y = 1480, gap = size * 0.3, words = str.split(' ');
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+    const ws = words.map(w => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(1 + 0.08 * (1 - sm(a, a + 0.16, t)), 940 / W);
+    g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+    let x = -W / 2; g.strokeStyle = '#05080C'; g.lineWidth = 12; words.forEach((w, k) => { g.strokeText(w, x, 0); x += ws[k] + gap; });
+    x = -W / 2; words.forEach((w, k) => { g.fillStyle = hi.test(w) ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); x += ws[k] + gap; });
+    g.restore();
+  }
+}
+window.timeline = () => {
+  const EV = [];
+  for (let n = 0; ; n++) { const t = (Math.PI / 2 + n * Math.PI) / 9.5; if (t > V.my - 0.25) break; EV.push(['scrape', t]); }
+  [0, 1, 2].forEach(k => EV.push(['tick', T.count + k])); EV.push(['timeup', T.count + 3]);
+  EV.push(['cross', T.cross], ['press', T.press], ['rear', T.rear], ['back', T.back], ['xray', T.xray[0]], ['wire', T.wire[0]],
+    ['press2', V.press - 0.05], ['melt', T.melt[0]], ['clear', T.melt[1]], ['away', T.away[0]], ['end', window.DUR]);
+  return { dur: window.DUR, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) };
+};
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  const s = shotOf(t);
+  ({ A: shotA, B: shotB, R: rearWindow, H: shotH, P: shotP, M: shotM })[s](t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  subs(t);
+};
+</script></body></html>

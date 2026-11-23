@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Pitch « le bouton qui dégivre aussi tes rétroviseurs » (`editorial/selection/2026-11-23_retro_degivrage.md`, images `/mnt/project-files/pitchs/retro_degivrage/`) : dire « oui rétro » ou « tue le rétro » ; fil « Coder tous nos Reels à l'aveugle »
+- Film « le bouton qui dégivre aussi tes rétroviseurs » v1 (`/mnt/project-files/videos/retro_degivrage/retro_degivrage_v1_brouillon.mp4`) : le regarder, choisir la prise de voix A, B ou C, dire si la fonte finale se comprend ; fil « Coder tous nos Reels à l'aveugle »
 - Reel « la sortie cachée des portes électriques » v2 (`videos/porte_secours/SortieCachee_v2_Instagram.mp4`, 28,8 s) : dire « go » avec une heure, ou « tue la porte » ; rien n'est programmé ; fil « Unifier la recette des Reels »
 - Reel « la sortie cachée des portes électriques » (`videos/porte_secours/SortieCachee_Instagram.mp4`, 28,8 s) : SUSPENDU le 21/11 18:35 (h : montage moins bon) ; Claude refait le montage, rien à faire pour h ; fil « Appliquer la science du partage à nos Reels »
 - Reels d'essai (montrés d'abord à des non-abonnés) : à ta prochaine publication dans l'appli, regarder si l'option « Reel d'essai » apparaît, et dire si un essai compte dans les 3 Reels/jour ; fil « Vérifier le conseil sur Reels consécutifs et couverture »
