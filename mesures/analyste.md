@@ -1,8 +1,8 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (22/11 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (23/11 06:42Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
-Médianes : % regardé 55 %, partages 0.9 ‰ (n = 69).
-Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas encore à l'âge (ep93_keygone, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
+Médianes : % regardé 55 %, partages 1.0 ‰ (n = 70).
+Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas encore à l'âge (ep96_backseat, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
 
 | Épisode | H+ | vues | % regardé | partages ‰ | enreg. ‰ | notes des juges |
 |---|---|---|---|---|---|---|
@@ -72,7 +72,8 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 | ep87_defog | 24 | 43,083 | 62 % | 3.1 | 5.2 | sta 6.2 |
 | ep89_snowflake | 24 | 15,150 | 66 % | 1.8 | 1.5 | sta 6.6 |
 | ep91_blackbox | 24 | 5,011 | 58 % | 1.6 | 2.0 | sta 5.8 |
-| ep92_odometer | 19 | 14,939 | 50 % | 0.2 | 1.0 |  |
+| ep92_odometer | 24 | 16,204 | 50 % | 2.0 | 1.0 |  |
+| ep93_keygone | 24 | 3,459 | 53 % | 1.2 | 0.3 |  |
 | hn01_mosquito | 24 | 2,032 |  | 0.5 | 0.0 |  |
 | hn02_jasmine_explainer | 24 | 1,780 |  | 0.0 | 1.1 |  |
 
@@ -102,11 +103,11 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 |---|---|---|---|---|
 | accroche = ? | 15 | | | |
 | accroche = A | 10 | 61 % | 2.1 | 2,836 |
-| accroche = S | 44 | 53 % | 1.4 | 2,552 |
+| accroche = S | 45 | 53 % | 1.5 | 2,623 |
 | mascotte = ? | 14 | | | |
-| mascotte = non | 47 | 55 % | 1.5 | 2,672 |
+| mascotte = non | 48 | 55 % | 1.6 | 2,742 |
 | mascotte = oui | 8 | 53 % | 1.3 | 2,464 |
-| type = ? | 46 | 58 % | 2.1 | 3,423 |
+| type = ? | 47 | 58 % | 2.1 | 3,459 |
 | type = conseil_saison | 2 | 39 % | 0.8 | 1,884 |
 | type = curiosite | 2 | 45 % | 0.0 | 2,123 |
 | type = danger_corps | 10 | 54 % | 0.4 | 2,144 |
@@ -115,14 +116,14 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 | fin = ? | 15 | | | |
 | fin = ancienne | 9 | 46 % | 1.0 | 2,207 |
 | fin = explicite | 18 | 51 % | 1.9 | 2,960 |
-| fin = implicite | 27 | 58 % | 1.4 | 2,817 |
+| fin = implicite | 28 | 58 % | 1.5 | 3,047 |
 | creneau = ? | 14 | | | |
-| creneau = A | 8 | 56 % | 1.8 | 3,728 |
-| creneau = B | 8 | 46 % | 1.2 | 2,290 |
+| creneau = A | 8 | 56 % | 2.1 | 3,728 |
+| creneau = B | 9 | 48 % | 1.2 | 2,292 |
 | creneau = C | 11 | 50 % | 1.3 | 2,244 |
 | creneau = H | 28 | 58 % | 1.5 | 2,710 |
 
-**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 247 le 2026-11-22.
+**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 258 le 2026-11-23.
 - 2026-11-03 : +1 (total 14)
 - 2026-11-04 : +0 (total 14)
 - 2026-11-05 : +1 (total 15)
@@ -142,6 +143,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 - 2026-11-19 : +22 (total 188)
 - 2026-11-20 : +16 (total 204)
 - 2026-11-21 : +33 (total 237)
-- 2026-11-22 : +10 (total 247)
+- 2026-11-22 : +15 (total 252)
+- 2026-11-23 : +6 (total 258)
 
 <!-- analyste:fin -->
