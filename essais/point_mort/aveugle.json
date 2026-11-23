@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "essais/point_mort/img/t0_30.png",
+   "attendu": "a driver (hand on the gear shifter) | hesitates between N (neutral) and D (drive) before going down a steep hill | inside a car at night, top of a long downhill road",
+   "vu": {
+    "who": "no person visible",
+    "what": "A mobile game interface asks whether to use gear N or D when going downhill.",
+    "where": "on a smartphone screen",
+    "focus": "the text 'Going downhill: N or D?'",
+    "meaning": "The image is likely a quiz or educational prompt about proper car gear usage on a downhill slope.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": false,
+    "what": true,
+    "where": false,
+    "why": "The viewer correctly identified the gear dilemma but mistook a real-life car interior for a mobile game interface and failed to see the driver's hand."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview"
+   ]
+  },
+  {
+   "image": "essais/point_mort/img/t14_90.png",
+   "attendu": "two identical cars, one in N (neutral) and one in D (drive) | both went down the same hill: the N car burned 33 mL of fuel, the D car burned 0 mL | side by side comparison on the same night mountain road",
+   "vu": {
+    "who": "a white car",
+    "what": "A graphic compares fuel consumption when coasting downhill in neutral versus drive.",
+    "where": "on a steep downhill road at night",
+    "focus": "the fuel gauge readings",
+    "meaning": "Coasting downhill in drive consumes less fuel than coasting in neutral.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": false,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly understood the action and location, but missed that there were two identical cars compared side-by-side."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3-flash-preview",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/point_mort/img/t16_80.png",
+   "attendu": "the same two cars at the bottom of the hill | the reason: in N the engine idles on its own and burns gas, in D the wheels turn the engine and the fuel is cut off | side by side comparison on a night mountain road",
+   "vu": {
+    "who": "none",
+    "what": "An infographic compares fuel consumption when driving a car downhill in neutral versus drive.",
+    "where": "on a smartphone screen",
+    "focus": "the two car illustrations showing fuel use",
+    "meaning": "Leaving the car in drive while going downhill saves fuel compared to putting it in neutral.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": false,
+    "why": "The viewer correctly identified the cars and the fuel consumption comparison but failed to recognize the mountain road setting."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview"
+   ]
+  }
+ ]
+}
