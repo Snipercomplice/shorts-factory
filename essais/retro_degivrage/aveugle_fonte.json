@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "images": [
+  {
+   "image": "/tmp/rda/fonte_seq.png",
+   "attendu": "une femme (son reflet) | la glace sur le rétroviseur fond depuis le centre grâce à la chaleur, elle apparaît surprise | rétroviseur extérieur d'une voiture, la nuit en hiver",
+   "vu": {
+    "who": "An animated person wearing a red beanie, seen reflected in a car mirror",
+    "what": "Frost on a car side mirror is cleared away across four panels to reveal the reflection of a person.",
+    "where": "At a car side mirror outdoors at night",
+    "focus": "The car side mirror clearing from frosty to clean",
+    "meaning": "Clearing ice or frost from a car mirror improves visibility of what is behind you.",
+    "unclear": "Whether the frost is melting from built-in mirror heaters or being scraped off with a card"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer successfully identified the woman in the reflection, the melting frost on the car mirror, and the winter nighttime setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}

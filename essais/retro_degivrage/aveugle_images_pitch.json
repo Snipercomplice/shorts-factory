@@ -1,0 +1,208 @@
+{
+ "passes": [
+  {
+   "ok": false,
+   "images": [
+    {
+     "image": "essais/retro_degivrage/img/cle1.png",
+     "attendu": "a person in winter clothes | scrapes ice off the car's frozen side mirror with a bank card | outside the car, at night, freezing cold",
+     "vu": {
+      "who": "A person scraping ice from a car mirror",
+      "what": "Someone is using a card to scrape ice off a car side mirror.",
+      "where": "Outside next to a car at night",
+      "focus": "The hand in a mitten scraping the icy mirror with a card",
+      "meaning": "The image illustrates the everyday struggle of removing ice from a car in cold weather.",
+      "unclear": ""
+     },
+     "verdict": {
+      "who": true,
+      "what": true,
+      "where": true,
+      "why": "The viewer accurately identified the person, the action of scraping ice with a card, and the outdoor nighttime setting."
+     },
+     "ok": true,
+     "modeles": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+     ]
+    },
+    {
+     "image": "essais/retro_degivrage/img/cle2.png",
+     "attendu": "a gloved hand / the driver | presses a button on the car's climate panel, its light turns on | inside the car, dashboard, at night",
+     "vu": {
+      "who": "no one visible",
+      "what": "a hand is pressing a button on a car's dashboard control panel",
+      "where": "inside a vehicle, near the climate control panel",
+      "focus": "the glowing button being pressed",
+      "meaning": "the image illustrates how to operate a specific button for vehicle defrosting or heating",
+      "unclear": "the exact car model or make"
+     },
+     "verdict": {
+      "who": true,
+      "what": true,
+      "where": true,
+      "why": "The viewer correctly identified the driver's hand pressing the climate panel button inside the car at night."
+     },
+     "ok": true,
+     "modeles": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+     ]
+    },
+    {
+     "image": "essais/retro_degivrage/img/cle3.png",
+     "attendu": "a woman seen in the car's side mirror | the ice on the side mirror is melting away by itself from the center and she is surprised | outside the car, at night, winter",
+     "vu": {
+      "who": "an illustrated person",
+      "what": "A person is reflected in a car's side mirror.",
+      "where": "outdoors at night",
+      "focus": "the car's side mirror",
+      "meaning": "The image shows a reflection of someone in a frosted car mirror on a cold night.",
+      "unclear": ""
+     },
+     "verdict": {
+      "who": true,
+      "what": false,
+      "where": true,
+      "why": "The viewer missed the key action of the ice melting and the woman's surprise."
+     },
+     "ok": false,
+     "modeles": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+     ]
+    }
+   ]
+  },
+  {
+   "ok": false,
+   "images": [
+    {
+     "image": "essais/retro_degivrage/img/cle1.png",
+     "attendu": "a person in winter clothes | scrapes ice off the car's frozen side mirror with a bank card | outside the car, at night, freezing cold",
+     "vu": {
+      "who": "A person scraping ice off a car mirror",
+      "what": "A person is using a card to scrape ice from a car side mirror.",
+      "where": "Outside in the winter",
+      "focus": "The hand in the gray mitten scraping ice off the car mirror with a blue card",
+      "meaning": "The image shows a quick way to scrape ice off a frozen car mirror using a card.",
+      "unclear": "Why a credit card is being used instead of a proper ice scraper."
+     },
+     "verdict": {
+      "who": true,
+      "what": true,
+      "where": true,
+      "why": "The viewer correctly identified the person, the action of scraping ice with a card, and the winter outdoor setting."
+     },
+     "ok": true,
+     "modeles": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+     ]
+    },
+    {
+     "image": "essais/retro_degivrage/img/cle2.png",
+     "attendu": "a gloved hand / the driver | presses a button on the car's climate panel, its light turns on | inside the car, dashboard, at night",
+     "vu": {
+      "who": "no person, only a hand",
+      "what": "a hand presses a car dashboard button",
+      "where": "inside a car",
+      "focus": "the glowing button being pressed",
+      "meaning": "pressing this button activates the car's defrost or heated window function",
+      "unclear": ""
+     },
+     "verdict": {
+      "who": true,
+      "what": true,
+      "where": true,
+      "why": "The viewer correctly identified the hand, the action of pressing the button, and the car interior setting."
+     },
+     "ok": true,
+     "modeles": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+     ]
+    },
+    {
+     "image": "essais/retro_degivrage/img/cle3.png",
+     "attendu": "a woman seen in the car's side mirror | the ice on the side mirror is melting away by itself from the center and she is surprised | outside the car, at night, winter",
+     "vu": {
+      "who": "an illustrated person",
+      "what": "A person is reflected in a car's side mirror.",
+      "where": "outdoors at night",
+      "focus": "the car side mirror",
+      "meaning": "The image highlights a person viewed through a frosted car mirror at night.",
+      "unclear": "what the glowing objects in the background are"
+     },
+     "verdict": {
+      "who": true,
+      "what": false,
+      "where": true,
+      "why": "The viewer identified the person and the location, but missed the key action that the ice was melting and she was surprised."
+     },
+     "ok": false,
+     "modeles": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+     ]
+    }
+   ]
+  },
+  {
+   "ok": false,
+   "images": [
+    {
+     "image": "essais/retro_degivrage/img/cle3.png",
+     "attendu": "a woman seen in the car's side mirror | the side mirror heats up (orange heating lines) and its ice melts away from the center; she is surprised | outside the car, at night, winter",
+     "vu": {
+      "who": "A person wearing a red beanie and brown coat",
+      "what": "A surprised person's reflection is visible in a frosted car mirror.",
+      "where": "Outside next to a car at night",
+      "focus": "The person's face in the car mirror",
+      "meaning": "The image wants you to see a shocked person appearing in the car's side mirror during nighttime.",
+      "unclear": "The light source or object behind the person is slightly ambiguous."
+     },
+     "verdict": {
+      "who": true,
+      "what": false,
+      "where": true,
+      "why": "The viewer missed the key action of the mirror heating up and the ice melting."
+     },
+     "ok": false,
+     "modeles": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+     ]
+    }
+   ]
+  },
+  {
+   "ok": true,
+   "images": [
+    {
+     "image": "essais/retro_degivrage/img/cle3.png",
+     "attendu": "a woman seen in the car's side mirror | the side mirror heats up (orange heating lines) and its ice melts away from the center; she is surprised | outside the car, at night, winter",
+     "vu": {
+      "who": "A person wearing a red winter hat with a white pom-pom.",
+      "what": "A surprised person's face is reflected in a frosted car side mirror.",
+      "where": "Outside in the dark near a car, suggested by the car door and side mirror.",
+      "focus": "The surprised face reflected inside the frosted car mirror.",
+      "meaning": "The image highlights an unexpected or startling sight caught in a car's side mirror on a cold night.",
+      "unclear": "The light source and the object or person behind the surprised individual in the reflection are unclear."
+     },
+     "verdict": {
+      "who": true,
+      "what": true,
+      "where": true,
+      "why": "The viewer successfully identified the woman, her surprised reaction to the melting ice in the mirror, and the winter nighttime setting near a car."
+     },
+     "ok": true,
+     "modeles": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+     ]
+    }
+   ]
+  }
+ ]
+}
