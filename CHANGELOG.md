@@ -1,4 +1,5 @@
 # Historique
+- 22/11 : diagnostic « pourquoi une idée simple nous bat » (`recherche/reel_Dfbh8sBkhAT/analyse.md`) : l'écart avec les petits comptes qui percent est dans la queue (> 100 k), pas la médiane ; fiche `devine-dabord-mesure`, `spectateur-agit` et `piege-schema-fond-sombre` recalibrées. Lot test proposé à h, recette inchangée.
 - 23/11 : analyse du Reel @jamiesmasteryofficial « One million subs from one video » (recherche/reel_DgCsMkXoy4A) : Reel-tunnel sans méthode, rien à adopter ; 1 fiche procédé en test (inconnu-qui-est-moi ; 81 fiches).
 - 23/11 : 72 Reels publiés recodés à l'aveugle (`tools/codage_aveugle.py`, `recherche/2026-11-23_codage_aveugle_reels.md`) : gros plan d'objet à 0 s seul trait qui passe la correction (confondu avec l'époque) ; coupe pas nécessaire ; main à 0,3 s, fausse solution jouée, « 0 flop sur 20 » réfutés ; 10 fiches mises à jour, 2 nouvelles (69 fiches).
 - 23/11 : routine : stats relancées (`analyste.py`, médianes IG 55 % regardé, 1,0 ‰ partages, n = 70 ; 258 abonnés) ; bilans H+24 compteur et clé partie consignés dans `bord.jsonl`.
