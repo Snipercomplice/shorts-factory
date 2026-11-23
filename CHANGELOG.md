@@ -1,4 +1,5 @@
 # Historique
+- 23/11 : routine : stats relancées (`analyste.py`, médianes IG 55 % regardé, 1,0 ‰ partages, n = 70 ; 258 abonnés) ; bilans H+24 compteur et clé partie consignés dans `bord.jsonl`.
 - 22/11 : analyse du Reel @albert.olgaard « 8 Claude systems instead of playing GTA 6 » (recherche/reel_DgDcInpMByI) : 2 fiches procédés (événement de la semaine, liste trop dense à revoir) ; `decortiquer_compte_ig.py` lit « 191k » et une case vide.
 - 22/11 : base des procédés remplie à 67 fiches : les mécanismes du 15/11 (`editorial/mecanismes.md`) et les Reels décortiqués (`recherche/reel_*`) passés en fiches.
 - 22/11 : base des procédés (demande de h 22:40 « une giga base de données où le moteur pioche ») : `editorial/procedes/` (38 fiches : fonction pour le spectateur, étape de la recette, preuve et Reels), `tools/procedes.py` (brief par étape, bilan contre les stats H+24), branchée sur `moteur_scripts.py`, `verrou_regles.py` (avertissement) et la skill `film-canvas` ; `editorial/mecanismes.md` passe en fiches.
