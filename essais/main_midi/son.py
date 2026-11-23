@@ -22,7 +22,7 @@ VOIX_DB = -15
 
 def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else "mix.wav"
-    seam, bang, frz, rew, gl, gr, end, rep, defl = e("seam"), e("bang"), e("freeze"), e("rew"), e("grip_l"), e("grip_r"), e("end"), e("rep"), e("defl")
+    seam, bang, frz, rew, gl, gr, end, rep, defl, hit = e("seam"), e("bang"), e("freeze"), e("rew"), e("grip_l"), e("grip_r"), e("end"), e("rep"), e("defl"), e("hit")
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
     # ---- route de nuit dans l'habitacle : grondement grave, s'efface pendant l'attente, s'arrête au gel
     rng = np.random.default_rng(7); br = np.cumsum(rng.standard_normal((N, 2)), 0); br -= moyenne(br[:, 0], int(0.5 * SR))[:, None]
@@ -49,9 +49,11 @@ def main():
     poser(fx, sub, bang, 0, 0.8, -6, fi=0.002, fo=0.45)
     poser(fx, wsh, bang + 0.02, 0, 0.7, -15, fi=0.01, fo=0.25, vitesse=0.8)
     # ---- le gel : sifflement tenu, très doux (le temps s'arrête), relâché au rembobinage
-    u = np.arange(int((rew - frz + 0.3) * SR)) / SR
+    u = np.arange(int((hit - frz) * SR)) / SR
     ring = (np.sin(2 * np.pi * 2960 * u) + 0.3 * np.sin(2 * np.pi * 4440 * u)) * (1 - np.exp(-u * 30)) * 0.4
-    poser(fx, np.stack([ring, ring], 1), frz, 0, None, -40, fi=0.02, fo=0.3)
+    poser(fx, np.stack([ring, ring], 1), frz, 0, None, -40, fi=0.02, fo=0.03)
+    # la main atteint l'objectif : choc sourd et mat (on ne montre pas, on entend), puis le silence jusqu'au rembobinage
+    poser(fx, sub, hit, 0, 0.6, -13, fi=0.002, fo=0.3); poser(fx, tock(150, 0.18), hit, 0, None, -15)
     # le trajet orange qui se trace : petit glissé
     poser(fx, norm(lire(f"{S}/pack_v2/norm/trans_tech_slide.wav")), e("trace"), 0, 1.0, -30, fi=0.05, fo=0.3)
     # ---- rembobinage, puis les deux mains qui prennent la jante
@@ -71,7 +73,11 @@ def main():
     voixm = np.stack([vx, vx], 1) / 2 ** 0.5 / rms(vx[np.abs(vx) > 0.01]) * db(VOIX_DB)
     mix = musq + amb + fx + voixm
     mix[-int(0.02 * SR):] *= np.linspace(1, 0, int(0.02 * SR))[:, None]
-    ecrire(mix, sortie); print(sortie)
+    ecrire(mix, sortie)
+    # crête vraie sous −1 dBTP même après encodage AAC (limiteur suréchantillonné, comme le rétro)
+    import subprocess, shutil
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sortie, "-af", "aresample=192000,alimiter=limit=0.5:attack=0.5:release=40:level=disabled,aresample=48000", sortie + ".lim.wav"], check=True)
+    shutil.move(sortie + ".lim.wav", sortie); print(sortie)
 
 
 if __name__ == "__main__":

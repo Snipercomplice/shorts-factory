@@ -21,7 +21,10 @@ const T = {
   right0: 16.25, right1: 17.1,     // la main droite monte du genou à 3 h
   end0: 17.0,                      // « 9 & 3 »
   rep0: 17.8, rep1: 18.45,         // même airbag, mains à 9 et 3
-  defl0: 19.4, defl1: 20.6, DUR: 21.0
+  defl0: 19.4, defl1: 20.6, DUR: 21.5,
+  brake0: 6.9,                     // la voiture de devant freine : la vraie cause du choc
+  hit: 14.8,                       // la main atteint l'objectif sur « face »
+  brake1: 17.0
 };
 window.DUR = T.DUR;
 const sm = (a, b, x) => ss(a, b, x);
@@ -46,8 +49,9 @@ const SEAM = (() => { const p = [], x0 = PAD.x + 34, x1 = PAD.x + PAD.w - 34, y0
 // A : déploiement « main à midi » (0 → 1 au gel), tenu, puis rembobiné
 function stateA(t) {
   if (t < T.bang) return 0;
-  if (t < T.freeze) { const u = (t - T.bang) / (T.freeze - T.bang); return 0.95 * (1 - Math.pow(1 - u, 1.7)); }   // part vite, ralentit vers le gel
-  if (t < T.rew0) return 0.95 + 0.05 * ss(T.freeze, T.rew0, t);   // le gel n'est pas mort : la main avance encore, à peine (temps ralenti à l'extrême)
+  if (t < T.freeze) { const u = (t - T.bang) / (T.freeze - T.bang); return 0.7 * (1 - Math.pow(1 - u, 1.7)); }   // le sac se gonfle, la main part, puis le temps ralentit
+  if (t < T.hit) return 0.7 + 0.3 * Math.pow((t - T.freeze) / (T.hit - T.freeze), 2.2);   // ralenti extrême : la main continue vers l'objectif et l'atteint sur « face »
+  if (t < T.rew0) return 1;
   return 1 - eio(cl((t - T.rew0) / (T.rew1 - T.rew0)));
 }
 // B : même airbag, mains à 9 et 3
@@ -58,6 +62,12 @@ function stateB(t) {
   return up * (1 - 0.72 * down);
 }
 // monde : le temps des lumières de rue, arrêté pendant le gel
+// la voiture de devant : freine (feux qui s'allument), se rapproche jusqu'au choc ; rembobinée avec le reste ; même chose avant le second airbag
+function approach(t) {
+  const a1 = t < T.rew0 ? sm(T.brake0, T.bang, t) : 1 - eio(cl((t - T.rew0) / (T.rew1 - T.rew0)));
+  const a2 = sm(T.brake1, T.rep0, t);
+  return Math.max(t < T.rew1 ? a1 : 0, a2);
+}
 const W = t => t < T.freeze ? t : t < T.rew0 ? T.freeze : t - (T.rew0 - T.freeze);
 
 // ---------- décor ----------
@@ -68,12 +78,22 @@ function windshield(t, w) {
   g.fillStyle = '#070b12'; g.beginPath(); g.moveTo(-200, 900); g.lineTo(470, hz); g.lineTo(610, hz); g.lineTo(1280, 900); g.fill();
   for (let i = 0; i < 6; i++) { const u = ((w * 0.9 + i / 6) % 1), k = u * u, y = hz + k * 420, h = 6 + k * 70;
     g.fillStyle = `rgba(220,226,240,${0.10 + 0.25 * k})`; g.beginPath(); g.moveTo(540 - 3 - k * 14, y); g.lineTo(540 + 3 + k * 14, y); g.lineTo(540 + 4 + k * 16, y + h); g.lineTo(540 - 4 - k * 16, y + h); g.fill(); }
-  glow(505, hz + 8, 34, 'rgba(255,40,40,0.55)'); glow(560, hz + 8, 34, 'rgba(255,40,40,0.55)');
-  g.fillStyle = '#ff5050'; g.fillRect(500, hz + 5, 9, 5); g.fillRect(555, hz + 5, 9, 5);
+  leadCar(t, hz);
   // lampadaires lointains
   for (let i = 0; i < 5; i++) { const u = ((w * 0.45 + i / 5) % 1), x = 600 + u * u * 700, y = hz - 40 - u * u * 380; glow(x, y, 30 + u * 70, `rgba(200,215,255,${0.15 + 0.35 * u})`); }
   // reflet du tableau de bord dans le pare-brise
   g.fillStyle = 'rgba(160,190,230,0.04)'; g.fillRect(-200, 720, 1480, 60);
+}
+function leadCar(t, hz) {
+  // voiture de devant vue de dos : petite au loin, elle freine (feux plus vifs) et grandit jusqu'au choc
+  const P = approach(t), k = 1 + 4.5 * Math.pow(P, 2.6), brake = cl(sm(T.brake0, T.brake0 + 0.25, t) * (t < T.rew1 ? 1 : 0) + sm(T.brake1, T.brake1 + 0.25, t)) * (P > 0.001 ? 1 : 0);
+  const cx = 532, cy = hz + 8 + 40 * Math.pow(P, 2.6), w = 70 * k, h = 34 * k;
+  if (k > 1.3) { g.fillStyle = '#05070b'; g.beginPath(); g.moveTo(cx - w / 2, cy + h * 0.5); g.lineTo(cx - w / 2 + 4 * k, cy - h * 0.45); g.lineTo(cx - w * 0.3, cy - h); g.lineTo(cx + w * 0.3, cy - h); g.lineTo(cx + w / 2 - 4 * k, cy - h * 0.45); g.lineTo(cx + w / 2, cy + h * 0.5); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(150,170,210,0.25)'; g.lineWidth = Math.max(1, k * 0.8); g.stroke(); }
+  const lr = 34 * Math.sqrt(k) * (1 + 1.2 * brake), la = 0.55 + 0.4 * brake;
+  for (const sx of [-1, 1]) { const x = cx + sx * w * 0.38, y = cy - h * 0.1; glow(x, y, lr, `rgba(255,40,40,${la})`);
+    g.fillStyle = brake > 0.5 ? '#ff7a6a' : '#ff5050'; g.fillRect(x - 4.5 * Math.sqrt(k) * 1.4, y - 2.5 * Math.sqrt(k), 9 * Math.sqrt(k) * 1.4, 5 * Math.sqrt(k)); }
+  if (brake > 0 && k > 1.3) { g.fillStyle = `rgba(255,60,50,${0.8 * brake})`; g.fillRect(cx - w * 0.12, cy - h * 0.92, w * 0.24, Math.max(2, h * 0.06)); }
 }
 function dashboard(t) {
   // dessus de planche, puis casquette du combiné
@@ -279,15 +299,17 @@ function words(list, y, t0, size, step = 0.16) {
 let TT = 0;
 
 // ---------- image ----------
-const FLY = [215, 270, 4.3];
+const FLY = [215, 270, 4.3], FLY2 = [470, 620, 12.0];
+let HANDNOW = [0, 0];
 const HAND12 = { th: -Math.PI / 2 - 0.10, phi: -Math.PI / 2 - 0.30, s: 1.12, sh: [40, 2000] };
 window.draw = function (t) {
   TT = t; g.setTransform(1, 0, 0, 1, 0, 0);
   const A = stateA(t), B = stateB(t), w = W(t), frozen = t >= T.freeze && t < T.rew0;
   // caméra : approche lente vers le coussin pendant l'attente, recule au retour, recule encore pour les deux mains
-  const s = spline([[0, 1.32], [5.0, 1.38], [8.45, 1.46], [9.35, 1.02], [12.0, 1.05], [15.15, 1.2], [16.4, 1.02], [17.6, 0.92], [21, 0.94]], t);
-  const fy = spline([[0, 1000], [8.45, 1040], [9.35, 1060], [12.0, 1040], [15.15, 900], [16.4, 1120], [17.6, 1170], [21, 1170]], t);
-  g.setTransform(s, 0, 0, s, 540 - 540 * s, 960 - fy * s);
+  const s = spline([[0, 1.32], [5.0, 1.38], [8.45, 1.46], [9.35, 1.02], [14.8, 1.08], [15.25, 1.08], [16.4, 1.02], [17.6, 0.92], [21.5, 0.94]], t);
+  const fy = spline([[0, 1000], [8.45, 1040], [9.35, 1060], [14.8, 1040], [15.25, 1040], [16.4, 1120], [17.6, 1170], [21.5, 1170]], t);
+  const jy = 34 * jolt(t, T.bang, 1, 32, 7) + 20 * jolt(t, T.rep0, 1, 32, 8), jx = 12 * jolt(t, T.bang + 0.02, 1, 27, 7);   // le choc secoue l'habitacle
+  g.setTransform(s, 0, 0, s, 540 - 540 * s + jx, 960 - fy * s + jy);
   // le volant vit : il corrige la trajectoire, un peu ; figé pendant le gel
   const rot = 0.022 * Math.sin(w * 0.9) + 0.01 * Math.sin(w * 2.1 + 1);
   windshield(t, w); dashboard(w);
@@ -304,11 +326,14 @@ window.draw = function (t) {
   let [hx, hy] = rimPt(th, R + 2);
   let sh = [lerp(HAND12.sh[0], 230, slide), lerp(HAND12.sh[1], 2300, slide)];
   // vol de la main (A) : le sac la soulève par le poignet et la renvoie vers l'objectif
-  const fly = cl((A - 0.22) / 0.78), fe = fly * fly * (3 - 2 * fly);
+  // étape 1 (A 0,22 → 0,7) : le sac soulève l'avant-bras ; étape 2 (0,7 → 1) : la main vient jusqu'à l'objectif et le couvre
+  const fly = cl((A - 0.22) / 0.48), fe = fly * fly * (3 - 2 * fly), f2 = cl((A - 0.7) / 0.3), fe2 = f2 * f2;
   if (A > 0) {
     hx = lerp(hx, FLY[0], fe); hy = lerp(hy, FLY[1], fe); hs = lerp(hs, FLY[2], Math.pow(fe, 1.35)); phi = lerp(phi, -Math.PI / 2 - 0.45, fe);
     sh = [lerp(sh[0], 20, fe), lerp(sh[1], 1180, fe)];
+    if (f2 > 0) { hx = lerp(hx, FLY2[0], fe2); hy = lerp(hy, FLY2[1], fe2); hs = lerp(hs, FLY2[2], fe2); phi = lerp(phi, -Math.PI / 2 - 0.2, fe2); sh = [lerp(sh[0], -200, fe2), lerp(sh[1], 1500, fe2)]; }
   }
+  HANDNOW = [hx, hy];
   // bras écarté par le sac B (les mains restent sur la jante)
   const push = B * 14;
   // main droite : du genou (hors champ, bas droite) à 3 h
@@ -336,15 +361,15 @@ window.draw = function (t) {
   sweeps(w, 1);
   // relecture : où était la main, en contour orange, pendant le gel (elle naît du point de départ du trajet)
   if (t >= T.trace0 && t < T.rew0 + 0.5) {
-    const a = sm(T.trace0, T.trace0 + 0.5, t) * (1 - sm(T.rew0, T.rew0 + 0.45, t)), [gx, gy] = rimPt(HAND12.th, R + 2);
+    const a = sm(T.trace0, T.trace0 + 0.5, t) * (1 - sm(T.hit - 1.2, T.hit - 0.4, t)), [gx, gy] = rimPt(HAND12.th, R + 2);
     handGhost(gx, gy, HAND12.phi, HAND12.s, a);
   }
   // ---- relecture : le trajet de la main, en orange, pendant le gel ----
   g.setTransform(1, 0, 0, 1, 0, 0);
   if (t >= T.trace0 - 0.01 && t < T.rew0 + 0.5) {
-    const k = sm(T.trace0, T.trace1, t), fade = 1 - sm(T.rew0, T.rew0 + 0.45, t);
+    const k = sm(T.trace0, T.trace1, t), fade = 1 - sm(T.hit - 1.2, T.hit - 0.4, t);
     const [ax, ay] = rimPt(HAND12.th, R + 2), toS = (x, y) => [540 + (x - 540) * s, 960 + (y - fy) * s];
-    const P0 = toS(ax, ay), P1 = toS(FLY[0] + 20, FLY[1] + 60), C = toS(560, 520);
+    const P0 = toS(ax, ay), P1 = toS(Math.min(HANDNOW[0] + 20, 600), Math.min(HANDNOW[1] + 60, 700)), C = toS(560, 520);
     const pt = u => [ (1 - u) * (1 - u) * P0[0] + 2 * (1 - u) * u * C[0] + u * u * P1[0], (1 - u) * (1 - u) * P0[1] + 2 * (1 - u) * u * C[1] + u * u * P1[1] ];
     g.save(); g.globalAlpha = fade; g.setLineDash([2, 26]); g.lineCap = 'round'; g.strokeStyle = '#FF6B1A'; g.lineWidth = 14;
     g.beginPath(); for (let i = 0; i <= 40; i++) { const p = pt(i / 40 * k); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); g.setLineDash([]);
@@ -357,18 +382,21 @@ window.draw = function (t) {
   // vignette ; pendant le gel, tout sauf la main s'assombrit un peu
   const dim = frozen ? sm(T.freeze, T.freeze + 0.5, t) * (1 - sm(T.rew0 - 0.2, T.rew0, t)) : 0;
   g.fillStyle = rad(540, 900, 380, 1250, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${0.62 + 0.15 * dim})`]]); g.fillRect(0, 0, 1080, 1920);
+  // la main couvre l'objectif : noir chaud un instant, puis le rembobinage le retire
+  const cover = sm(T.hit - 0.12, T.hit, t) * (1 - sm(T.hit + 0.15, T.rew0 + 0.2, t));
+  if (cover > 0) { g.fillStyle = `rgba(28,16,12,${0.96 * cover})`; g.fillRect(0, 0, 1080, 1920); }
   // ---- textes : au plus deux, aucun avant la réponse ----
   if (window.SANS_TEXTE) return;   // images clés du test aveugle (R25 : sans texte)
-  if (t >= T.txt && t < T.rew0 + 0.4) {
-    const a = sm(T.txt, T.txt + 0.4, t) * (1 - sm(T.rew0, T.rew0 + 0.4, t));
+  if (t >= T.txt && t < T.hit) {
+    const a = sm(T.txt, T.txt + 0.4, t) * (1 - sm(T.hit - 0.6, T.hit - 0.1, t));
     g.save(); g.globalAlpha = a; g.font = '800 104px Inter, Helvetica, Arial, sans-serif'; g.textAlign = 'center';
     g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 30; g.fillStyle = '#F4F1EA'; g.textAlign = 'right'; g.fillText('< 1/20 s', 1025, 200 + (1 - a) * 20);
     g.restore();
   }
-  if (t >= T.end0) words([['9', 'rgba(255,107,26,A)'], ['&', 'rgba(244,241,234,A)'], ['3', 'rgba(255,107,26,A)']], 470, T.end0, 150, 0.22);
+  if (t >= T.end0) words([['9', 'rgba(255,107,26,A)'], ['&', 'rgba(244,241,234,A)'], ['3', 'rgba(255,107,26,A)']], 250, T.end0, 150, 0.22);
 };
 window.timeline = () => ({ events: [
   { name: 'seam', t: T.seam0 }, { name: 'bang', t: T.bang }, { name: 'freeze', t: T.freeze }, { name: 'trace', t: T.trace0 },
   { name: 'txt', t: T.txt }, { name: 'rew', t: T.rew0 }, { name: 'grip_l', t: T.slide1 - 0.05 }, { name: 'grip_r', t: T.right1 - 0.05 },
-  { name: 'end', t: T.end0 }, { name: 'rep', t: T.rep0 }, { name: 'defl', t: T.defl0 }, { name: 'cut', t: T.DUR } ] });
+  { name: 'end', t: T.end0 }, { name: 'hit', t: T.hit }, { name: 'brake', t: T.brake0 }, { name: 'brake2', t: T.brake1 }, { name: 'rep', t: T.rep0 }, { name: 'defl', t: T.defl0 }, { name: 'cut', t: T.DUR } ] });
 </script></body></html>

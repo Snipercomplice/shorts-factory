@@ -16,7 +16,7 @@ def planche(ims, noms, sortie, w=360):
     for i, (im, n) in enumerate(zip(ims, noms)): P.paste(im.convert("RGB").resize((w, h)), (i * w, 40)); d.text((i * w + 10, 12), n, fill="#F4F1EA")
     P.save(sortie, quality=88); print(sortie)
 c = [Image.open(f) for f in cles]
-planche(c, ["film 0,3 s", "film 10,9 s (gel)", "film 18,6 s"], f"{H}/images_cles.jpg")
+planche(c, ["film 0,3 s", "film 13,5 s (ralenti)", "film 18,6 s"], f"{H}/images_cles.jpg")
 gag = [(frame(f"{V}/garage/Garage_Instagram.mp4", 1.0), "garage 103 k"), (frame(f"{V}/buee/BueeClim_Instagram.mp4", 1.0), "buee 55 k"),
        (frame(f"{V}/volant_v2/VolantV2_Instagram.mp4", 6.0), "volant v2 79 k")]
-planche([g for g, _ in gag] + c, [n for _, n in gag] + ["main 0,3 s", "main gel", "main 9 & 3"], f"{H}/comparaison_gagnants.jpg", w=300)
+planche([g for g, _ in gag] + c, [n for _, n in gag] + ["main 0,3 s", "main ralenti", "main 9 & 3"], f"{H}/comparaison_gagnants.jpg", w=300)
