@@ -1,0 +1,30 @@
+{
+ "id": "prompt-voix-minimal",
+ "nom": "Voix TTS : style vide ou d'une ligne, l'émotion écrite dans les mots",
+ "type": "procede",
+ "etapes": [
+  6
+ ],
+ "fonction": "La voix sonne comme quelqu'un qui parle, parce que le texte est déjà oral et que le modèle n'imite pas une fiche de casting.",
+ "quand": "Toute voix Gemini TTS : comparer à l'aveugle prompt actuel (bloc PROFILE) contre style vide puis une ligne dans speech_metadata.style ; voix Kore (« Firm ») contre Zubenelgenubi (« Casual »), Achird (« Friendly »), Sulafat (« Warm ») ; au plus 2 balises en chevrons (<breath>, <short pause>, <chuckle>), mot appuyé en MAJUSCULES, contractions.",
+ "eviter": "Méta-consignes (« never robotic ») ; plus d'une hésitation par Reel, jamais dans la phrase du chiffre (compétence perçue en baisse, Kirkland 2023) ; atempo hors 0,95-1,05.",
+ "exemples": [],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.35,
+  "resume": "Doc officielle Gemini TTS relue 23/11 : chevrons, speech_metadata.style, texte traité comme transcription verbatim, 30 voix qualifiées (Kore = Firm). Mise en garde relue mot à mot (14:50) : les longs blocs « Audio Profile » / « Director's Notes » sont « the most common cause of voice drift ». Mode branché dans tools/voix_gemini.py (\"style\" dans script.json) ; test à l'aveugle 5 prises : /mnt/project-files/voix/test_prompt_2026-11-23/. Effet plateforme inconnu ; voix IA moins engageante que voix humaine dans des pubs TikTok (Bai 2025), écart réduit par une voix plus grave.",
+  "sources": [
+   "recherche/2026-11-23_manques_voix_humour_recit.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "sans": [],
+  "complet": true
+ },
+ "statut": "en_test",
+ "maj": "2026-11-23"
+}

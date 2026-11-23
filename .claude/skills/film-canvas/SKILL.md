@@ -209,6 +209,12 @@ idée nouvelle ; elle se dit à h avec ce défaut.
    ou décalé sans que Claude l'ait vu dans la mesure.
 7. Habillage (carton, texte) seulement s'il apporte, dans la zone sûre, une phrase vraie. Export :
    `bash tools/export.sh muet.mp4 mix.wav Nom dossier`.
+8. **Relecteur séparé : un fil Claude neuf** (h 23/11 12:58). L'export prépare `/mnt/project-files/relectures/<nom>/`
+   (film, planches 2 i/s, son mesuré, `BRIEF.md`). Demander alors au coordinateur (`message_coordinator`) un fil
+   « Relire <nom> » avec le chemin de `BRIEF.md` et l'id de ce fil. Le film part chez h seulement avec son
+   `RELECTURE.md`, et pour chaque défaut grave : corrigé, ou la réponse écrite (« Relecture : réponse : … » dans
+   CONTROLE.md). Jamais relire son propre film. Ce relecteur attrape les incohérences (son contre état du moteur,
+   objet qui disparaît, jauge qui contredit la phrase) ; il ne remplace pas le goût de h.
 
 Techniques Canvas éprouvées (fbm, flou d'arrière-plan, bloom, pièges de `soft()`, sprites, silhouettes) :
 `techniques_canvas.md`.

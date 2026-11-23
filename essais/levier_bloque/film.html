@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- Reel « le levier bloqué sur P » (en_ep99_shiftlock, WHAT YOUR CAR HIDES #1). Pitch accepté par h 22/11 22:41.
+     Plans tirés de l'histoire : A vue du siège passager (on voit son effort ET la dépanneuse qui attend) ; B la même, serrée sur elle
+     (« I pulled harder ») ; C-E gros plan de la platine vu d'en haut (le geste tient dans 10 cm : le cache, la clé, le levier) ;
+     F retour au large (la voiture libérée, son visage, le pouce du dépanneur) ; G gros plan de la fente ouverte (ce qu'il faut retenir).
+     Voix : voix/voix_montee.wav (prise C), mots dans reperes.js.
+     Rendu : node tools/rendu_html.mjs essais/levier_bloque/film.html muet.mp4 --fps 30 --timeline essais/levier_bloque/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js"></script>
+<script src="scene.js"></script>
+<script src="perso.js"></script>
+<script>
+const V = window.VOIX;
+const at = (w, k = 0) => { const m = V.filter(x => x.w.replace(/[^\w']/g, '').toLowerCase() === w); return m[Math.min(k, m.length - 1)].t; };
+const T = {
+  B: 5.4, harder: at('pulled'), C: 8.28, points: at('points'), cover: at('cover'), D: 12.26, brake: at('handbrake'), pop: at('pop'),
+  push: at('push'), E: 15.41, slides: at('slides'), neutral: at('neutral'), F: 18.01, G: 21.75, end: window.VEND + 1.2,
+};
+window.DUR = T.end;
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+function camAt(z, cx, cy) { g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); }
+
+// ---------------------------------------------------------------- plan large (vue du siège passager)
+// o.pull : 0..1 intensité de l'effort (tremblement), o.pos : levier 0 (P) → 2 (N), o.relief, o.op 'hook' | 'thumb', o.roll : la voiture avance
+function wide(t, o) {
+  const beat = 0.5 + 0.5 * Math.sin(t * 9), roll = o.roll || 0;
+  g.save(); g.translate(170 - 30 * roll, 20 - 40 * roll); g.scale(0.84 + 0.12 * roll, 0.84 + 0.12 * roll);
+  garage(beat); towTruck(beat); operatorBody(850, 350, 0.95, { pose: o.op || 'hook' }); g.restore();
+  poly([[0, 0], [1080, 0], [1080, 40], [0, 70]], '#0A0E14'); poly([[0, 0], [300, 0], [160, 560], [0, 620]], '#0A0E14'); poly([[1030, 0], [1080, 0], [1080, 480], [1060, 480]], '#0A0E14');
+  rr(560, 28, 190, 60, 16, '#0C1017');
+  g.fillStyle = lin(0, 480, 0, 900, [[0, '#1E252F'], [1, '#0D1118']]); g.beginPath(); g.moveTo(0, 640); g.bezierCurveTo(300, 520, 700, 470, 1080, 470); g.lineTo(1080, 900); g.lineTo(0, 900); g.closePath(); g.fill();
+  g.strokeStyle = `rgba(255,180,70,${0.2 + 0.3 * beat})`; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 640); g.bezierCurveTo(300, 520, 700, 470, 1080, 470); g.stroke();
+  rr(640, 560, 300, 170, 18, '#05070A');
+  g.fillStyle = lin(0, 600, 0, 1920, [[0, '#1C2430'], [1, '#121820']]); g.beginPath(); g.moveTo(-20, 700); g.bezierCurveTo(60, 640, 200, 640, 230, 760); g.lineTo(250, 1920); g.lineTo(-20, 1920); g.closePath(); g.fill();
+  g.strokeStyle = '#06080B'; g.lineWidth = 46; g.beginPath(); g.ellipse(70, 860, 80, 220, 0.15, 0, TAU); g.stroke();
+  poly([[540, 1150], [1080, 1080], [1080, 1920], [560, 1920]], lin(0, 1100, 0, 1920, [[0, '#161C25'], [1, '#202833']]));
+  const sh = o.pull * 7 * Math.sin(t * 60) + (o.yank || 0) * 10, pos = o.pos || 0, dy = pos * 150;   // le pommeau descend jusqu'au N (relecteur 23/11 : il restait au niveau du R)
+  g.save(); g.translate(790, 1560); g.rotate(-0.08);
+  rr(-170, -260, 340, 560, 34, '#0A0D12'); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 4; g.beginPath(); g.roundRect(-170, -260, 340, 560, 34); g.stroke();
+  rr(-24, -210, 48, 420, 24, '#020304');
+  ['P', 'R', 'N', 'D'].forEach((c, i) => { g.font = '800 64px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = Math.round(pos) === i ? '#F4F1EA' : 'rgba(244,241,234,0.32)'; g.fillText(c, 110, -150 + i * 110); });
+  rr(-140, -200, 64, 64, 10, o.capOpen ? '#020304' : '#141A22'); g.strokeStyle = o.capOpen ? ORANGE : 'rgba(255,255,255,0.22)'; g.lineWidth = 3; g.beginPath(); g.roundRect(-140, -200, 64, 64, 10); g.stroke();
+  if (o.capOpen) { rr(-120, -190, 24, 34, 6, '#1A1F26'); }
+  line([[0, -190 + dy], [sh, -300 + dy]], '#4A525C', 30);
+  g.save(); shadow(30, 'rgba(0,0,0,0.6)', 0, 14); g.fillStyle = lin(-80, -500, 80, -280, [[0, '#46505C'], [1, '#161B22']]); g.beginPath(); g.roundRect(-80 + sh, -500 + dy, 160, 220, 64); g.fill(); g.restore(); noShadow();
+  g.strokeStyle = 'rgba(244,241,234,0.28)'; g.lineWidth = 4; g.beginPath(); g.roundRect(-80 + sh, -500 + dy, 160, 220, 64); g.stroke();   // liseré : le pommeau se lit aussi en N, devant la console sombre (relecteur 23/11)
+  rr(-104 + sh, -440 + dy, 26, 80, 10, '#5E6875');
+  g.restore();
+  const lean = (o.pull * 5 * Math.sin(t * 40)) - 14 * (o.yank || 0) + 10 * (o.relief || 0);
+  const S = womanTorso(250 + lean, 1180, 1.0);
+  driverFace(245 + lean, 960 - 6 * (o.yank || 0), 3.0, t, o.relief || 0);
+  const KX = 770 + sh, KY = 1130 + dy * 0.9;
+  if (o.relief) {
+    // une main reste sur le levier passé en N, l'autre retombe sur sa cuisse
+    arm(S.right, [560, 1150 + dy * 0.4], [KX - 70, KY + 10], '#55456A', 94, 70);
+    hand(KX - 74, KY + 6, 0.0, 1.0, { curl: 0.75, side: 1, thumb: 0.5, cuff: '#45375A' });
+  } else {
+    arm([300, 1330], [500, 1390], [KX - 70, KY + 150], '#433452', 84, 64);
+    hand(KX - 74, KY + 146, 0.05, 0.92, { curl: 0.85, side: 1, thumb: 0.5, tense: 1, cuff: '#3A2D48' });
+    arm(S.right, [560, 1150], [KX - 70, KY + 10], '#55456A', 94, 70);
+    hand(KX - 74, KY + 6, 0.0, 1.0, { curl: 0.85, side: 1, thumb: 0.5, tense: 1, cuff: '#45375A' });
+    const a = cl(o.pull + (o.yank || 0));
+    if (a > 0.05) { g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(244,241,234,0.85)'; g.lineWidth = 7; g.lineCap = 'round';
+      for (let k = 0; k < 3; k++) { const x = KX + 140 + k * 26; g.beginPath(); g.moveTo(x, KY - 70); g.quadraticCurveTo(x + 12, KY, x, KY + 70); g.stroke(); }
+      g.restore(); }
+  }
+  glow(700, 300, 1200, `rgba(255,170,60,${0.08 * beat})`, 1);
+}
+
+// ---------------------------------------------------------------- gros plan de la platine
+// o.pos levier, o.open volet, o.key {k: 0 (loin) → 1 (pointe dans la fente), blade 0.8 → 0.45 (enfoncée)}, o.glove 0..1 (le gant du dépanneur montre), o.left 0..1 (sa main gauche sur le pommeau)
+
+// ---------------------------------------------------------------- vue en coupe du verrou (h 22/11 23:22 : « on a 0 contexte, les gens savent pas pourquoi ça force »)
+// Repère local : tige du levier à x = +150 avec son cran à y = 0 ; goupille d'acier (orange) poussée dans le cran par un électroaimant ;
+// o.pin : 0 goupille dans le cran → 1 retirée ; o.jolt : la tige cogne la goupille ; o.bat : batterie vide dessinée ; o.key : 0..1 la pointe de la clé descend et chasse la goupille
+function mech(x, y, s, o) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  const W = 560, H = 270;
+  g.save(); shadow(30, 'rgba(0,0,0,0.6)', 0, 12); rr(-W / 2, -H / 2, W, H, 28, 'rgba(8,20,32,0.96)'); g.restore(); noShadow();
+  g.save(); g.beginPath(); g.roundRect(-W / 2, -H / 2, W, H, 28); g.clip();
+  g.strokeStyle = 'rgba(120,200,255,0.07)'; g.lineWidth = 2; for (let k = -W / 2; k < W / 2; k += 28) { g.beginPath(); g.moveTo(k, -H / 2); g.lineTo(k, H / 2); g.stroke(); } for (let k = -H / 2; k < H / 2; k += 28) { g.beginPath(); g.moveTo(-W / 2, k); g.lineTo(W / 2, k); g.stroke(); }
+  const pin = o.pin || 0, jy = -(o.jolt || 0) * 30;
+  // tige du levier, avec son cran
+  g.save(); g.translate(0, jy);
+  g.fillStyle = lin(120, 0, 180, 0, [[0, '#9AA4B0'], [1, '#5A636E']]); g.beginPath(); g.roundRect(122, -H / 2 - 20, 56, H + 40, 12); g.fill();
+  rr(118, -18, 34, 36, 6, 'rgba(8,20,32,1)');
+  g.restore();
+  // électroaimant (bobine cuivre) et goupille
+  const px = -90 * pin;
+  rr(-200, -36, 110, 72, 10, '#3A2A1C'); for (let k = 0; k < 9; k++) rr(-194 + k * 11.5, -32, 7, 64, 3, k % 2 ? '#B87333' : '#D38B47');
+  g.save(); shadow(14, 'rgba(255,107,26,0.6)', 0, 0); rr(-110 + px, -11, 260, 22, 11, ORANGE); g.restore(); noShadow();
+  // rampe sur la goupille, sous la fente de la clé
+  poly([[-60 + px, -11], [-20 + px, -11], [-20 + px, -40], [-60 + px, -11]], '#E8601A');
+  // contact : étincelle quand la tige cogne
+  if ((o.jolt || 0) > 0.3) { g.strokeStyle = `rgba(255,230,180,${o.jolt})`; g.lineWidth = 4; [[-0.8, 26], [0, 30], [0.8, 26]].forEach(([a, r]) => { g.beginPath(); g.moveTo(118 + Math.cos(Math.PI + a) * 8, Math.sin(Math.PI + a) * 8 - 2); g.lineTo(118 + Math.cos(Math.PI + a) * r, Math.sin(Math.PI + a) * r - 2); g.stroke(); }); }
+  // la pointe de la clé descend sur la rampe
+  if ((o.key || 0) > 0.01) { const ky = -H / 2 - 40 + o.key * 132; poly([[-34, ky - 120], [-6, ky - 120], [-6, ky - 10], [-20, ky + 6], [-34, ky - 10]], '#D7DCE2', 'rgba(0,0,0,0.4)', 2); }
+  g.restore();
+  // batterie vide reliée à la bobine
+  if (o.bat) {
+    line([[-200, 0], [-232, 0], [-232, -70], [-250, -70]], '#6B7480', 5);
+    g.save(); g.translate(-W / 2 - 40, -70); rr(-34, -54, 68, 108, 10, '#0E1218'); g.strokeStyle = '#E5484D'; g.lineWidth = 6; g.beginPath(); g.roundRect(-34, -54, 68, 108, 10); g.stroke(); rr(-14, -66, 28, 12, 4, '#E5484D');
+    rr(-22, 30, 44, 14, 4, `rgba(229,72,77,${0.4 + 0.6 * (0.5 + 0.5 * Math.sin(performance.now ? 0 : 0))})`); g.restore();
+  }
+  if (o.knob) {   // la tige sort du cadre et finit en pommeau : c'est le levier
+    g.save(); g.translate(0, jy); g.fillStyle = lin(120, 0, 180, 0, [[0, '#9AA4B0'], [1, '#5A636E']]); g.beginPath(); g.roundRect(130, -H / 2 - 70, 40, 74, 8); g.fill();
+    g.fillStyle = lin(90, -H / 2 - 190, 210, -H / 2 - 60, [[0, '#46505C'], [1, '#161B22']]); g.beginPath(); g.roundRect(92, -H / 2 - 190, 116, 130, 44); g.fill(); g.restore();
+  }
+  if (o.bat) { g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#E5484D'; g.fillText('DEAD', -W / 2 - 40, 10); }
+  // étiquette
+  g.font = '800 34px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = ORANGE; g.fillText('LOCK PIN', -W / 2 + 26, H / 2 - 34);
+  g.restore();
+}
+function gloveHand(x, y, rot, s) {
+  // gant de travail gris, index tendu (le dépanneur penché à la portière montre le cache)
+  const GL = '#7D8794', GLD = '#59626D', GLL = '#9AA4B0';
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  g.save(); shadow(30, 'rgba(0,0,0,0.6)', 6, 14);
+  poly([[-420, -70], [-60, -54], [-60, 54], [-420, 70]], '#2C3542');                    // manche du sweat
+  rr(-90, -60, 50, 120, 12, '#C6E03A'); rr(-84, -60, 10, 120, 3, '#E6EAEE');             // bord du gilet fluo
+  g.beginPath(); g.moveTo(-50, -48); g.bezierCurveTo(0, -60, 70, -56, 100, -36); g.bezierCurveTo(116, -10, 112, 30, 90, 46); g.bezierCurveTo(40, 58, -10, 54, -50, 48); g.closePath();
+  g.fillStyle = lin(0, -60, 0, 60, [[0, GLL], [0.5, GL], [1, GLD]]); g.fill(); g.restore(); noShadow();
+  limb([96, -20], [230, -26], 34, 28, lin(0, -40, 0, 0, [[0, GLL], [1, GL]]), 'rgba(40,46,54,0.8)');   // index tendu
+  [[8, 0.9], [26, 1.1], [42, 1.2]].forEach(([yy, c]) => { limb([100, yy], [130, yy + 4], 30, 28, GL, 'rgba(40,46,54,0.8)'); limb([130, yy + 4], [118, yy + 26], 28, 24, GLD, 'rgba(40,46,54,0.8)'); });
+  limb([40, -46], [96, -54], 30, 26, GL, 'rgba(40,46,54,0.8)');
+  line([[150, -38], [200, -40]], 'rgba(255,255,255,0.18)', 4);
+  g.restore();
+}
+function close(t, o) {
+  const pos = o.pos || 0, { x, y, s } = Z.cap;
+  zPlate(pos, o.open || 0);
+  // liseré orange sur le cache fermé quand le dépanneur le montre
+  if ((o.ring || 0) > 0.01 && !(o.open > 0)) { g.save(); g.globalAlpha = o.ring; g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.roundRect(x - 8, y - 8, s + 16, s + 16, 30); g.stroke(); glow(x + s / 2, y + s / 2, 200, 'rgba(255,107,26,0.35)', 1); g.restore(); }
+  if ((o.xray || 0) > 0.01) { g.save(); g.globalAlpha = o.xray; mech(570, 1050, 0.95 + 0.05 * o.xray, { pin: o.xpin || 0, key: o.xkey || 0 }); g.restore(); }
+  if (o.key) { const k = o.key.k, R = 0.55, d = (1 - k) * 520; keyInHand(x + s / 2 - Math.sin(R) * d, y + s / 2 - 10 + Math.cos(R) * d, R, o.key.blade); }
+  zKnob(pos);
+  if ((o.left || 0) > 0.01) {
+    const cy = zY(pos) - 120, k = o.left, off = (1 - k) * 600;
+    g.save(); shadow(30, 'rgba(0,0,0,0.55)', 8, 14);
+    arm([150 - off * 0.2, 1990 + off], [260 - off * 0.2, 1500 + off], [Z.slot - 150 - off * 0.2, cy + 120 + off], '#433452', 170, 130); g.restore(); noShadow();
+    hand(Z.slot - 160 - off * 0.2, cy + 120 + off, -0.5, 1.6, { curl: 0.6, side: 1, thumb: 0.4, tense: 0.5, cuff: '#3A2D48' });
+  }
+  if ((o.glove || 0) > 0.01) { const k = o.glove, off = (1 - k) * 700; gloveHand(x + s / 2 + 220 + off * 0.8, y - 113 - off * 0.6, 2.45, 1.25); }
+}
+function tagAt(str, x, y, a, col = CREAM) {
+  if (a < 0.01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.font = '800 44px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const w = g.measureText(str).width + 54; rr(x - w / 2, y - 36, w, 72, 36, 'rgba(10,14,20,0.9)'); g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.roundRect(x - w / 2, y - 36, w, 72, 36); g.stroke();
+  g.fillStyle = col; g.fillText(str, x, y + 2); g.restore();
+}
+
+// ---------------------------------------------------------------- sous-titres (mots de la prise C, minutés)
+const CAPS = [
+  [0.2, 'My battery died in a parking garage.'], [2.34, 'The tow truck came.'], [3.5, "And my shifter *wouldn't leave park.*"],
+  [5.5, 'I thought it was jammed.'], [6.64, 'So I pulled harder.'], [8.38, 'Then the tow guy points at this'], [9.62, '*tiny cover,* right next to the P.'],
+  [12.36, 'Handbrake on.'], [13.3, 'I pop it with my *key,*'], [14.4, 'push the key in,'], [15.49, 'and the shifter slides'], [16.39, 'right into *neutral.*'],
+  [18.13, 'No power, no unlock.'], [19.73, "That little slot's the *manual way out.*"], [21.81, 'And it was right there, the whole time.'],
+];
+function subCap(str, t, a, b) {
+  const al = ss(a - 0.02, a + 0.04, t) * (1 - ss(b - 0.06, b, t)); if (al < 0.01) return;
+  const pp = 1 + 0.08 * (1 - sm(a, a + 0.16, t)), size = 66, y = 1470, gap = size * 0.3;
+  const words = []; str.split('*').forEach((p, i) => p.split(' ').forEach(w => { if (w) words.push([w, i % 2 === 1]); }));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const ws = words.map(([w]) => g.measureText(w).width), W = ws.reduce((q, v) => q + v, 0) + gap * (words.length - 1), sc = Math.min(pp, 960 / W);
+  g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+  g.fillStyle = 'rgba(5,8,12,0.62)'; g.beginPath(); g.roundRect(-W / 2 - 34, -size * 0.78, W + 68, size * 1.56, size * 0.5); g.fill();   // fond : le texte ne se lit plus sur les lettres P R N D
+  const each = f => { let xx = -W / 2; words.forEach(([w, hi], k) => { f(w, hi, xx); xx += ws[k] + gap; }); };
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#05080C'; g.lineWidth = 12;
+  each((w, hi, xx) => g.strokeText(w, xx, 0)); g.shadowColor = 'transparent';
+  each((w, hi, xx) => { g.fillStyle = hi ? ORANGE : '#FFFFFF'; g.fillText(w, xx, 0); });
+  g.restore();
+}
+function vignette(k = 0.5) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(4,6,10,0)'], [1, `rgba(4,6,10,${k})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+
+// ---------------------------------------------------------------- plans
+const pulls = [0.0, 2.75, 4.2];   // elle tire par à-coups pendant la phrase d'accroche
+const pullAt = t => pulls.reduce((m, p) => Math.max(m, ss(p - 0.05, p + 0.08, t) * (1 - ss(p + 0.7, p + 1.0, t))), 0);
+function shotA(t) {
+  const z = lerp(1.0, 1.06, sm(0, T.B, t));
+  g.save(); camAt(z, 560, 980); wide(t, { pull: Math.max(0.35, pullAt(t)) }); g.restore();
+  tagAt('IN P, THE WHEELS ARE LOCKED', 540, 640, ss(3.55, 3.75, t) * (1 - ss(T.B - 0.1, T.B, t)), ORANGE);
+}
+function shotB(t) {
+  // serré sur elle et ses mains ; « pulled harder » : un grand coup en arrière, le levier bute
+  const y = ss(T.harder - 0.05, T.harder + 0.1, t) * (1 - ss(T.harder + 0.35, T.harder + 0.8, t));
+  const z = lerp(1.45, 1.55, sm(T.B, T.C, t)) + 0.04 * jolt(t, T.harder + 0.08, 1, 30, 7);
+  g.save(); camAt(z, 470 + 6 * jolt(t, T.harder + 0.08, 1, 40, 8), 1060); wide(t, { pull: 0.5, yank: y }); g.restore();
+  // en incrustation : la goupille que la tige vient cogner ; batterie vide, rien ne la retire
+  const ia = sm(5.95, 6.2, t), j = ss(T.harder + 0.06, T.harder + 0.12, t) * (1 - ss(T.harder + 0.2, T.harder + 0.45, t));
+  if (ia > 0.01) { g.save(); g.globalAlpha = ia; mech(580, 400, 1.2 * (0.9 + 0.1 * ia), { pin: 0, jolt: j, bat: true, knob: true }); g.restore(); }
+}
+function shotC(t) {
+  // gros plan : le gant du dépanneur entre et montre le cache ; liseré orange sur « tiny cover »
+  const gl = sm(T.points - 0.25, T.points + 0.35, t) * (1 - sm(T.D - 0.4, T.D, t));
+  const ring = ss(T.cover - 0.1, T.cover + 0.15, t);
+  const z = lerp(1.0, 1.08, sm(T.C, T.D, t));
+  g.save(); camAt(z, 540, 860); close(t, { pos: 0, glove: gl, ring }); g.restore();
+}
+function shotD(t) {
+  // « Handbrake on » (étiquette + cliquet), la clé arrive, la pointe fait sauter le volet (« pop »), puis s'enfonce (« push »)
+  const k = sm(T.brake + 0.4, T.pop, t), open = ss(T.pop + 0.05, T.pop + 0.2, t), blade = lerp(0.8, 0.45, sm(T.push + 0.1, T.push + 0.5, t));
+  const z = lerp(1.08, 1.12, sm(T.D, T.E, t));
+  g.save(); camAt(z, 520, 860); close(t, { pos: 0, open, key: { k, blade }, ring: 1 - open, xray: sm(T.push - 0.15, T.push + 0.1, t), xkey: sm(T.push + 0.1, T.push + 0.5, t), xpin: sm(T.push + 0.3, T.push + 0.6, t) }); g.restore();
+}
+function shotE(t) {
+  // sa main gauche prend le pommeau ; « slides » : P → R → N, clac sur « neutral »
+  const lf = sm(T.E, T.E + 0.45, t), pos = 2 * sm(T.slides, T.neutral + 0.05, t) + 0.06 * jolt(t, T.neutral + 0.05, 1, 40, 9);
+  const z = lerp(1.0, 0.94, sm(T.E, T.F, t)), cy = lerp(860, 960, sm(T.slides, T.neutral, t));
+  g.save(); camAt(z, 560, cy); close(t, { pos, open: 1, key: { k: 1, blade: 0.45 }, left: lf, xray: 1 - sm(T.E, T.E + 0.3, t), xkey: 1, xpin: 1 }); g.restore();
+  const f = ss(T.neutral, T.neutral + 0.04, t) * (1 - ss(T.neutral + 0.06, T.neutral + 0.4, t));   // éclair du pic
+  if (f > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,190,120,${0.35 * f})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+}
+function shotF(t) {
+  // retour au large : levier en N, elle souffle et sourit, le dépanneur lève le pouce, la voiture roule vers la dépanneuse
+  const roll = sm(T.F + 1.2, T.G, t);
+  g.save(); camAt(lerp(1.0, 1.04, sm(T.F, T.G, t)), 560, 1180); wide(t, { pull: 0, pos: 2, relief: 1, op: 'thumb', roll, capOpen: 1 }); g.restore();
+  tagAt('IN N, IT CAN BE TOWED', 540, 470, ss(T.F + 1.2, T.F + 1.4, t) * (1 - ss(T.G - 0.15, T.G, t)), ORANGE);
+}
+function shotG(t) {
+  // gros plan final sur la fente ouverte, clé retirée : ce qu'il faut chercher dans sa voiture
+  const z = lerp(1.25, 1.35, sm(T.G, T.end, t));
+  g.save(); camAt(z, 420, 700); close(t, { pos: 2, open: 1 }); g.restore();
+  const { x, y, s } = Z.cap, sx = 540 + z * (x + s / 2 - 420), sy = 960 + z * (y + s + 40 - 700);
+  tagAt('SHIFT LOCK RELEASE', 400, sy + 90, ss(T.G + 0.2, T.G + 0.5, t), ORANGE);
+}
+window.draw = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
+  if (t < T.B) shotA(t); else if (t < T.C) shotB(t); else if (t < T.D) shotC(t); else if (t < T.E) shotD(t); else if (t < T.F) shotE(t); else if (t < T.G) shotF(t); else shotG(t);
+  vignette(0.4);
+  tagAt('HANDBRAKE ON', 540, 300, ss(T.brake, T.brake + 0.12, t) * (1 - ss(T.pop - 0.2, T.pop, t)));
+  CAPS.forEach(([a, s], i) => { const b = i + 1 < CAPS.length ? CAPS[i + 1][0] - 0.02 : window.VEND + 0.3; subCap(s, t, a, b); });
+};
+const EV = [['pull', pulls[1]], ['pull', pulls[2]], ['pull', 0.05], ['yank', T.harder + 0.08], ['glove', T.points], ['ratchet', T.brake + 0.05], ['pop', T.pop + 0.08], ['keyin', T.push + 0.3], ['pinout', T.push + 0.45],
+  ['grab', T.E + 0.4], ['slide', T.slides + 0.1], ['clunk', T.neutral + 0.05], ['roll', T.F + 1.2], ['cut', T.B], ['cut', T.C], ['cut', T.F], ['cut', T.G]];
+window.timeline = () => ({ dur: T.end, events: EV.map(([n, t]) => ({ name: n, t: +t.toFixed(3) })).sort((a, b) => a.t - b.t) });
+</script></body></html>

@@ -14,6 +14,11 @@ Deux voix en deux requêtes (20/11, Reel jauge d'huile) : gemini-3.8-flash-tts r
 speech_metadata.speaker par partie (400) ; on génère chaque voix à part (VOIX_NOM=Charon python3 tools/voix_gemini.py dossier)
 et on monte (essais/jauge/voix/montage.py).
 
+Style court (23/11, doc Gemini 3.8 TTS « Prompting guide ») : si script.json porte "style" (chaîne, même vide ""),
+le script passe par l'API Interactions : texte = transcription mot pour mot (balises en chevrons <short pause>, <breath>,
+<chuckle> et MAJUSCULES d'accent permises), style d'une ligne dans speech_metadata.style, plus aucun bloc PROFILE ni
+"direction" (la doc les donne comme première cause de dérive de voix). Comparatif : recherche/2026-11-23_manques_voix_humour_recit.md.
+
 La clé n'est jamais dans le code : depuis le cloud, le proxy injecte l'en-tête x-goog-api-key.
 Ailleurs, définir GEMINI_API_KEY. Pas de graine : chaque appel varie un peu, ne relancer que si la prise
 est mauvaise (contrôle : tools/qa_voice.py puis écoute). Quota gratuit capricieux (429/502).
@@ -168,6 +173,17 @@ def main():
             f'The ONE sentence the listener must remember is: "{script["ligne_cle"]}". Take a clear half-second breath '
             "right before it, then say it a little slower and lower, every word distinct, like a verdict. Do not stress "
             "the end of every other sentence: keep them light, so this one stands out.\n#### TRANSCRIPT"))
+    if "style" in script and not script.get("speakers"):   # style court par l'API Interactions (23/11)
+        item = {"type": "text", "text": "\n".join(lignes(script, tiktok))}
+        if script["style"]:
+            item["annotations"] = [{"type": "speech_metadata", "style": script["style"]}]
+        body = {"model": MODEL, "input": [{"type": "user_input", "content": [item]}], "response_format": {"type": "audio"},
+                "generation_config": {"speech_config": [{"voice": VOICE}]}}
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
+        r = json.load(urllib.request.urlopen(req, timeout=180))
+        aud = [c for st in r.get("steps", []) if st.get("type") == "model_output" for c in st.get("content", []) if c.get("type") == "audio"]
+        return ecrire(ep, tiktok, base64.b64decode(aud[-1]["data"]))
     speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}
     if script.get("speakers"):
         speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
@@ -179,7 +195,10 @@ def main():
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
     r = json.load(urllib.request.urlopen(req, timeout=180))
-    pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    return ecrire(ep, tiktok, base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]))
+
+
+def ecrire(ep, tiktok, pcm):
     if pcm[:4] == b"RIFF":   # gemini-3.8-flash-tts renvoie un WAV + bloc C2PA : lu brut = clic en tête, bruit en fin (2/11/2026)
         w = wave.open(io.BytesIO(pcm))
         pcm = w.readframes(w.getnframes())

@@ -2,6 +2,8 @@
 # usage : export.sh muet.mp4 mix.wav Nom_de_sortie dossier dossier_du_film
 #   dossier_du_film (essais/<nom>) : tools/verrou_regles.py doit y trouver CONTROLE.md complet et comparaison_gagnants.jpg,
 #   sinon rien n'est encodé (h 22/11 : les règles établies ne se sautent pas). Format hors Reels : SANS_VERROU="raison".
+#   Après l'encodage, tools/relecteur.py (h 23/11) prépare /mnt/project-files/relectures/<nom>/ (film, planches, son,
+#   BRIEF.md) pour un fil Claude neuf demandé au coordinateur ; pas de feu vert demandé à h sans son RELECTURE.md.
 # Sorties : Nom_YouTube_60fps.mp4 (12 Mbit/s), Nom_Instagram.mp4 = Nom_Snapchat.mp4 (30 i/s, 8 Mbit/s),
 #           Nom_TikTok.mp4 (30 i/s, 2 passes, ≤ 9,8 Mo : l'import web TikTok depuis le Mac bloque au-delà de 10 Mo,
 #           leçon du 23/10 ; TikTok recompresse de toute façon vers ~2 Mbit/s).
@@ -45,3 +47,8 @@ for essai in 1 2 3; do
 done
 rm -f "$OUT/_a.wav" "$OUT"/_tk*
 ls -la "$OUT"
+
+# Relecteur séparé (h 23/11) : matière pour un fil Claude neuf, qui n'a vu ni le pitch ni CONTROLE.md.
+if [ -z "$SANS_VERROU" ]; then
+  python3 "$(dirname "$0")/relecteur.py" "$OUT/${N}_Instagram.mp4" "$FILM" || echo "AVERTISSEMENT : matière de relecture non préparée"
+fi

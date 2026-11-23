@@ -1,0 +1,27 @@
+{
+ "id": "piege-objet-qui-contredit",
+ "nom": "Un son ou un objet qui contredit ce que dit le film",
+ "type": "piege",
+ "etapes": [
+  4,
+  6
+ ],
+ "fonction": "Le spectateur croit ce qu'il voit et entend plus que ce qu'on lui dit : une contradiction le perd ou le fait douter de la chaîne.",
+ "quand": "—",
+ "eviter": "Moteur qui monte en régime quand il doit tourner au ralenti, jauge qui affiche l'inverse de la phrase, airbag qui se gonfle sous « OFF », objet qui disparaît d'un plan, personnage qui change d'un plan à l'autre. Le fabricant ne les voit plus : relecteur séparé (tools/relecteur.py).",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.6,
+  "resume": "Point mort v1 (son de moteur qui monte au ralenti) et airbag v2 (jauge ON/OFF qui bascule, airbag sous OFF) refusés ou corrigés après le regard de h ; un relecteur neuf les a retrouvés à l'aveugle (23/11).",
+  "sources": [
+   "recherche/2026-11-23_relecteur_separe.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-11-23"
+}

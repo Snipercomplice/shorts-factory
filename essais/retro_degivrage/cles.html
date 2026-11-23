@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Rétroviseur gelé : les 3 images clés au niveau final, à passer à tools/lisibilite_aveugle.py AVANT le pitch.
+     SHOT=1 ouverture (elle gratte le rétro gelé avec une carte, nuit, clignotant orange), SHOT=2 le doigt appuie sur
+     le bouton de dégivrage arrière (voyant orange), SHOT=3 le givre fond depuis le centre du miroir, la carte s'arrête.
+     Rendu : node tools/rendu_html.mjs essais/retro_degivrage/cles.html x --frames 0.4 --out essais/retro_degivrage/img --set SHOT=1 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+window.DUR = 2;
+const SHOT = window.SHOT || 1;
+</script>
+<script src="decor.js"></script>
+<script>
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (SHOT === 1) { street(); door(); mirror(0, 1, true); cardHand(820, 960, -0.55, true); breath(120, 520, 0.45); }
+  if (SHOT === 2) { g.setTransform(1.45, 0, 0, 1.45, 540 - 540 * 1.45, 1100 - 1180 * 1.45); dash(true); }
+  if (SHOT === 3) { street(); door(); mirror(0.8, 1, false); steam(); breath(140, 520, 0.4); }
+};
+</script></body></html>
