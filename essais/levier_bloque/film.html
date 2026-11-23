@@ -223,8 +223,6 @@ function shotG(t) {
   g.save(); camAt(z, 420, 700); close(t, { pos: 2, open: 1 }); g.restore();
   const { x, y, s } = Z.cap, sx = 540 + z * (x + s / 2 - 420), sy = 960 + z * (y + s + 40 - 700);
   tagAt('SHIFT LOCK RELEASE', 400, sy + 90, ss(T.G + 0.2, T.G + 0.5, t), ORANGE);
-  const a = ss(T.G + 0.9, T.G + 1.2, t);
-  if (a > 0) { g.save(); g.globalAlpha = a; rr(110, 262, 860, 76, 38, 'rgba(10,14,20,0.85)'); g.font = '600 38px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(244,241,234,0.9)'; g.fillText('Spot and tool vary by car · check your manual', 540, 301); g.restore(); }
 }
 window.draw = t => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
