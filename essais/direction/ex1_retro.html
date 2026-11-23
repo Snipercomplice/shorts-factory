@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- Exemple 1 de la direction « rien ne surgit, tout naît d'autre chose » (h 23/11 18:20).
+     Les rayures que la carte laisse dans le givre deviennent les fils chauffants cachés sous la glace ; un fil sort du rétro
+     et la caméra le suit sans coupe jusqu'au bouton qui s'allume. Une seule prise, caméra en spline, aucune apparition sèche.
+     Rendu : node tools/rendu_html.mjs essais/direction/ex1_retro.html sortie.mp4 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+window.DUR = 7.5;
+const MX = 540, MY = 860, RX = 410, RY = 255;            // le miroir (monde)
+const BX = 770, BY = 1760;                                // le bouton de dégivrage (monde)
+const sm = (a, b, x) => ss(a, b, x);
+function glow(x, y, r, col, a = 1) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+const rrp = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+let S = 11; const R = () => (S = (S * 16807) % 2147483647) / 2147483647;
+// cristaux de givre (fixes), lanes des 3 passages de carte, 6 fils (2 nés de chaque rayure)
+const CR = []; S = 11; for (let i = 0; i < 900; i++) { const a = R() * TAU, d = Math.sqrt(R()); CR.push([MX + Math.cos(a) * d * RX * 0.97, MY + Math.sin(a) * d * RY * 0.95, 6 + R() * 26, R() * TAU, 0.25 + R() * 0.55]); }
+const LANES = [MY - 95, MY, MY + 95];
+const WIRES = [-150, -90, -30, 30, 90, 150].map((dy, i) => ({ y: MY + dy, from: LANES[Math.floor(i / 2)] }));
+const PASS = [[0.15, 1.05], [0.85, 1.75], [1.55, 2.45]];  // début, fin de chaque passage de carte
+const ZIG = []; S = 5; for (let i = 0; i < 60; i++) ZIG.push((R() - 0.5) * 2);
+const inOval = (x, y, k = 1) => ((x - MX) / (RX * k)) ** 2 + ((y - MY) / (RY * k)) ** 2 < 1;
+const halfW = y => RX * Math.sqrt(Math.max(0, 1 - ((y - MY) / RY) ** 2));
+
+function cardX(t, i) { const [a, b] = PASS[i]; return lerp(MX + RX + 60, MX - RX + 40, sm(a, b, t)); }
+function scratchLine(i, t, morph, heat) {
+  // rayure : de l'entrée de la carte jusqu'à sa position ; puis elle se redresse, se dédouble et devient deux fils
+  const y0 = LANES[i], x1 = MX + halfW(y0) - 10, x0 = Math.max(cardX(t, i), MX - halfW(y0) + 10);
+  if (t < PASS[i][0]) return;
+  for (const k of [0, 1]) {
+    const w = WIRES[i * 2 + k], y = lerp(y0, w.y, morph), hw = halfW(y);
+    const xa = lerp(x0, MX - hw + 14, morph), xb = lerp(x1, MX + hw - 14, morph);
+    g.beginPath();
+    for (let j = 0; j <= 40; j++) { const x = lerp(xb, xa, j / 40), z = ZIG[(j + i * 7) % 60] * 5 * (1 - morph); j ? g.lineTo(x, y + z) : g.moveTo(x, y + z); }
+    const col = heat > 0 ? `rgba(${Math.round(lerp(25, 255, heat))},${Math.round(lerp(35, 120, heat))},${Math.round(lerp(50, 40, heat))},0.95)` : 'rgba(25,35,50,0.95)';
+    g.strokeStyle = col; g.lineWidth = lerp(9, 7, morph); g.lineCap = 'round'; g.stroke();
+    if (heat > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(255,110,30,${0.35 * heat})`; g.lineWidth = 26; g.filter = 'blur(8px)'; g.stroke(); g.restore(); }
+  }
+}
+
+function reflection() {
+  // ce que le miroir cache : la rue derrière, chaude et floue
+  g.fillStyle = lin(0, MY - RY, 0, MY + RY, [[0, '#101a2a'], [1, '#1d2636']]); g.fillRect(MX - RX, MY - RY, 2 * RX, 2 * RY);
+  g.save(); g.filter = 'blur(12px)';
+  [[MX - 220, MY - 60, 60, '#f0b860'], [MX - 60, MY - 110, 40, '#ffd28a'], [MX + 180, MY - 40, 70, '#e9a24e'], [MX + 300, MY + 70, 35, '#ffdca0']].forEach(([x, y, r, c]) => { g.fillStyle = c; g.globalAlpha = 0.7; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); });
+  g.globalAlpha = 1; g.fillStyle = '#0b1019'; g.fillRect(MX - RX, MY + 70, 2 * RX, RY); g.restore();
+}
+
+function frost(melt) {
+  // givre : un voile + des cristaux ; il fond depuis les fils (melt = rayon de fonte en px)
+  const near = y => Math.min(...WIRES.map(w => Math.abs(y - w.y)));
+  g.save();
+  for (let yy = MY - RY; yy < MY + RY; yy += 6) {
+    const a = 0.8 * sm(melt * 0.4, melt + 1, near(yy));
+    if (a <= 0.01) continue; g.fillStyle = `rgba(214,228,242,${a})`; g.fillRect(MX - RX, yy, 2 * RX, 6.5);
+  }
+  for (const [x, y, len, ang, al] of CR) {
+    const a = al * sm(melt * 0.4, melt + 1, near(y)); if (a < 0.02) continue;
+    g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 1.6; g.beginPath();
+    for (let b = 0; b < 3; b++) { const an = ang + b * 2.09; g.moveTo(x, y); g.lineTo(x + Math.cos(an) * len * 0.5, y + Math.sin(an) * len * 0.5); }
+    g.stroke();
+  }
+  g.restore();
+}
+
+function housing() {
+  // coque du rétro : noire laquée, reflet de lampadaire sur l'arête, joint de verre biseauté
+  g.save(); g.translate(MX, MY);
+  g.fillStyle = lin(0, -RY - 60, 0, RY + 80, [[0, '#2b3442'], [0.5, '#141a23'], [1, '#07090d']]);
+  g.beginPath(); g.ellipse(0, 10, RX + 52, RY + 58, 0, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,214,160,0.55)'; g.lineWidth = 5; g.beginPath(); g.ellipse(0, 10, RX + 48, RY + 54, 0, Math.PI * 1.08, Math.PI * 1.62); g.stroke();
+  g.strokeStyle = '#05070a'; g.lineWidth = 14; g.beginPath(); g.ellipse(0, 0, RX + 6, RY + 6, 0, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 2; g.beginPath(); g.ellipse(0, 0, RX - 2, RY - 2, 0, Math.PI * 1.1, Math.PI * 1.5); g.stroke();
+  g.restore();
+}
+
+function card(t) {
+  // moufle + carte bancaire ; à la fin du dernier passage, elle recule un peu puis sort du cadre
+  let x = null, y = null, rot = -0.35;
+  for (let i = 0; i < 3; i++) if (t >= PASS[i][0] - 0.25 && t <= PASS[i][1] + 0.2) { x = cardX(t, i); y = LANES[i] - 30; }
+  // entre deux passages : la carte remonte vers la lane suivante
+  if (x === null && t < PASS[2][0]) { const i = PASS.findIndex(p => t < p[0]); const u = sm(PASS[i - 1][1] + 0.2, PASS[i][0] - 0.25, t); x = lerp(MX - RX + 40, MX + RX + 60, u); y = lerp(LANES[i - 1], LANES[i], u) - 30 - Math.sin(u * Math.PI) * 120; }
+  if (t > PASS[2][1] + 0.2) { const u = t - PASS[2][1] - 0.2; x = MX - RX + 40 - 20 * Math.sin(Math.min(u, 0.3) / 0.3 * Math.PI / 2) - sm(0.25, 1.0, u) * 700; y = LANES[2] - 30 - sm(0.25, 1.0, u) * 300; }
+  if (x === null) return;
+  g.save(); g.translate(x, y); g.rotate(rot);
+  g.fillStyle = lin(-70, -10, 90, 80, [[0, '#2f6fe0'], [1, '#173c8f']]); rrp(-80, -10, 170, 105, 12); g.fill();
+  g.fillStyle = '#e8c35a'; rrp(-55, 20, 30, 24, 4); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 2; rrp(-80, -10, 170, 105, 12); g.stroke();
+  // moufle tricotée : volume par dégradé, mailles dessinées
+  g.fillStyle = lin(0, -170, 0, 40, [[0, '#7a808b'], [1, '#4b5059']]);
+  g.beginPath(); g.ellipse(40, -70, 95, 110, 0.2, 0, TAU); g.fill();
+  g.beginPath(); g.ellipse(-55, -20, 34, 58, -0.6, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(255,214,160,0.18)'; g.beginPath(); g.ellipse(0, -120, 40, 60, 0.2, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 3;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) { const px = -20 + c * 30, py = -150 + r * 28; g.beginPath(); g.moveTo(px, py); g.lineTo(px + 8, py + 10); g.lineTo(px + 16, py); g.stroke(); }
+  // poignet tricoté puis manche de doudoune : volume, couture, reflet du lampadaire
+  g.fillStyle = lin(0, -200, 0, -150, [[0, '#5a606a'], [1, '#3e434b']]); g.beginPath(); g.moveTo(-10, -170); g.lineTo(110, -140); g.lineTo(125, -195); g.lineTo(5, -228); g.fill();
+  g.fillStyle = lin(-20, -300, 160, -300, [[0, '#7d1418'], [0.55, '#c62c31'], [1, '#8e1a1f']]);
+  g.beginPath(); g.moveTo(5, -222); g.bezierCurveTo(-10, -320, 20, -420, 60, -520); g.lineTo(230, -470); g.bezierCurveTo(190, -380, 150, -280, 125, -190); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(70, -210); g.bezierCurveTo(70, -300, 100, -400, 140, -495); g.stroke();
+  g.strokeStyle = 'rgba(255,214,160,0.35)'; g.lineWidth = 6; g.beginPath(); g.moveTo(20, -240); g.bezierCurveTo(10, -330, 35, -420, 70, -505); g.stroke();
+  g.restore();
+}
+
+function wireOut(t) {
+  // un fil sort par le bord droit, descend dans la portière jusqu'au bouton ; tracé progressif, sans apparition
+  const u = sm(4.4, 6.0, t); if (u <= 0) return;
+  const w = WIRES[3], x0 = MX + halfW(w.y) - 14;
+  const P = [[x0, w.y], [MX + RX + 120, w.y + 40], [MX + RX + 90, MY + RY + 260], [BX + 40, BY - 240], [BX, BY - 40]];
+  g.save(); g.beginPath(); g.moveTo(P[0][0], P[0][1]); g.bezierCurveTo(P[1][0], P[1][1], P[2][0], P[2][1], P[3][0], P[3][1]); g.lineTo(P[4][0], P[4][1]);
+  const L = 1500; g.setLineDash([L * u, L]); g.strokeStyle = '#ff7a2a'; g.lineWidth = 7; g.lineCap = 'round'; g.stroke();
+  g.globalCompositeOperation = 'lighter'; g.filter = 'blur(10px)'; g.strokeStyle = 'rgba(255,110,30,0.5)'; g.lineWidth = 28; g.stroke();
+  g.restore();
+}
+
+function cabin(t) {
+  // portière sous le miroir, puis la planche de bord où vit le bouton (monde, en bas)
+  g.fillStyle = lin(0, MY + RY, 0, 2400, [[0, '#18222f'], [0.5, '#0c1119'], [1, '#07090d']]); g.fillRect(-600, MY + RY + 40, 2400, 2000);
+  g.strokeStyle = 'rgba(255,214,160,0.18)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-600, MY + RY + 60); g.bezierCurveTo(200, MY + RY + 30, 900, MY + RY + 20, 1700, MY + RY + 40); g.stroke();
+  // bouton : carré arrondi, picto lunette arrière, voyant qui monte quand le fil arrive
+  const on = sm(5.85, 6.25, t);
+  g.save(); g.translate(BX, BY);
+  g.fillStyle = lin(0, -70, 0, 70, [[0, '#2a313c'], [1, '#12161d']]); rrp(-80, -62, 160, 124, 22); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 2; rrp(-80, -62, 160, 124, 22); g.stroke();
+  const ic = `rgb(${Math.round(lerp(150, 255, on))},${Math.round(lerp(158, 140, on))},${Math.round(lerp(170, 60, on))})`;
+  g.strokeStyle = ic; g.lineWidth = 6; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-40, 20); g.lineTo(-30, -24); g.lineTo(30, -24); g.lineTo(40, 20); g.closePath(); g.stroke();
+  for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(-18 + k * 18, 30); g.bezierCurveTo(-24 + k * 18, 40, -12 + k * 18, 46, -18 + k * 18, 56); g.stroke(); }
+  g.fillStyle = `rgba(255,120,40,${0.25 + 0.75 * on})`; rrp(-14, -52, 28, 8, 4); g.fill();
+  if (on > 0) glow(0, -30, 200, `rgba(255,120,40,${0.55 * on})`);
+  g.restore();
+}
+
+function words(t) {
+  const W = ['It', 'was', 'under', 'the', 'ice.'], t0 = 6.1;
+  g.save(); g.font = '700 72px Inter, Helvetica, Arial, sans-serif'; g.textBaseline = 'alphabetic';
+  let x = 540 - g.measureText(W.join(' ')).width / 2;
+  W.forEach((w, i) => { const a = sm(t0 + i * 0.16, t0 + i * 0.16 + 0.3, t); const dy = (1 - a) * 18;
+    g.fillStyle = i === 2 ? `rgba(255,122,42,${a})` : `rgba(244,241,234,${a})`; g.fillText(w, x, 330 + dy); x += g.measureText(w + ' ').width; });
+  g.restore();
+}
+
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#06080c'; g.fillRect(0, 0, 1080, 1920);
+  // caméra : une seule prise ; légère dérive pendant le grattage, puis elle suit le fil jusqu'au bouton
+  const s = spline([[0, 1.32], [2.5, 1.22], [4.3, 1.18], [6.2, 0.78], [7.5, 0.76]], t);
+  const cx = spline([[0, 590], [2.5, 560], [4.3, 560], [6.2, 680], [7.5, 690]], t);
+  const cy = spline([[0, 860], [2.5, 870], [4.3, 880], [6.2, 1330], [7.5, 1340]], t);
+  g.setTransform(s, 0, 0, s, 540 - cx * s, 1000 - cy * s);
+  // halo du lampadaire derrière, dans la rue
+  glow(MX - 300, MY - 560, 520, 'rgba(255,190,120,0.25)');
+  cabin(t); housing();
+  g.save(); g.beginPath(); g.ellipse(MX, MY, RX, RY, 0, 0, TAU); g.clip();
+  reflection();
+  const melt = sm(3.5, 5.4, t) * 70;
+  frost(melt);
+  const morph = sm(2.75, 3.55, t), heat = sm(3.2, 3.9, t);
+  for (let i = 0; i < 3; i++) scratchLine(i, t, morph, heat);
+  g.restore();
+  wireOut(t); card(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // vignette douce
+  g.fillStyle = rad(540, 900, 500, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.65)']]); g.fillRect(0, 0, 1080, 1920);
+  words(t);
+};
+</script></body></html>

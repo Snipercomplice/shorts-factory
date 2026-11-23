@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Exemple 2 de la direction « rien ne surgit, tout naît d'autre chose » (h 23/11 18:20).
+     Une voiture descend une côte de nuit en N : des gouttes d'essence tombent et remplissent le compteur. La lettre N se
+     transforme en D (même tracé qui se courbe), la dernière goutte s'arrête en l'air et remonte, le compteur se fige et
+     devient la phrase. Une seule prise, caméra qui suit la voiture, aucune apparition sèche.
+     Rendu : node tools/rendu_html.mjs essais/direction/ex2_point_mort.html sortie.mp4 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+window.DUR = 8;
+const sm = (a, b, x) => ss(a, b, x);
+function glow(x, y, r, col) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+const SLOPE = 0.42;                                   // pente de la route (monde)
+const roadY = x => 600 + x * SLOPE;
+const SW = 3.3;                                       // instant où N devient D
+const carX = t => 200 + t * 300 + 12 * t * t;         // la voiture accélère dans la descente
+const N = [[0, 100], [0, 0], [30, 33], [60, 66], [90, 100], [90, 66], [90, 33], [90, 0]];
+const D = [[0, 100], [0, 0], [45, 0], [80, 18], [96, 50], [80, 82], [45, 100], [8, 100]];
+const mL = t => { let n = 0; for (let i = 0; i < 24; i++) { const t0 = 0.25 + i * 0.13; if (t0 > SW) break; if (Math.min(t, SW) >= t0 + 0.9) n++; } return n * 33 / 17; };
+
+function sky(cx) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#070b14'], [0.6, '#0e1626'], [1, '#05070b']]); g.fillRect(-2000, -2000, 8000, 8000);
+  // lune et collines lointaines (parallaxe : elles bougent moins que la route)
+  const my = roadY(cx) - 640; glow(cx + 360, my, 260, 'rgba(200,215,255,0.2)'); g.fillStyle = '#dfe6f5'; g.beginPath(); g.arc(cx + 360, my, 44, 0, TAU); g.fill();
+  g.fillStyle = '#0b111c'; g.beginPath(); g.moveTo(cx * 0.6 - 1600, 1400);
+  for (let i = 0; i <= 40; i++) { const x = cx * 0.6 - 1600 + i * 110; g.lineTo(x, 700 + Math.sin(i * 0.9) * 60 + Math.sin(i * 0.37) * 90 + i * 18); }
+  g.lineTo(cx * 0.6 + 3000, 3000); g.lineTo(cx * 0.6 - 1600, 3000); g.fill();
+}
+function road() {
+  g.fillStyle = '#10151d'; g.beginPath(); g.moveTo(-1000, roadY(-1000)); g.lineTo(6000, roadY(6000)); g.lineTo(6000, 6000); g.lineTo(-1000, 6000); g.fill();
+  g.strokeStyle = '#2a3342'; g.lineWidth = 6; g.beginPath(); g.moveTo(-1000, roadY(-1000)); g.lineTo(6000, roadY(6000)); g.stroke();
+  g.setLineDash([60, 70]); g.strokeStyle = 'rgba(230,220,190,0.35)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-1000, roadY(-1000) + 40); g.lineTo(6000, roadY(6000) + 40); g.stroke(); g.setLineDash([]);
+}
+function car(x, t) {
+  const ang = Math.atan(SLOPE), y = roadY(x);
+  g.save(); g.translate(x, y); g.rotate(ang);
+  glow(250, -60, 420, 'rgba(255,235,190,0.10)');
+  // faisceau des phares sur la route
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(150, 0, 700, 0, [[0, 'rgba(255,236,190,0.28)'], [1, 'rgba(255,236,190,0)']]);
+  g.beginPath(); g.moveTo(150, -55); g.lineTo(750, -120); g.lineTo(750, 20); g.lineTo(150, -30); g.fill(); g.restore();
+  // carrosserie crème : volume par dégradé, reflet de lune sur le toit
+  g.fillStyle = lin(0, -170, 0, -20, [[0, '#f4f1ea'], [0.6, '#cfc9bd'], [1, '#8f897e']]);
+  g.beginPath(); g.moveTo(-170, -40); g.lineTo(-175, -95); g.bezierCurveTo(-150, -110, -110, -112, -80, -115); g.lineTo(-30, -175); g.lineTo(80, -175); g.lineTo(130, -115); g.bezierCurveTo(165, -110, 180, -100, 182, -70); g.lineTo(178, -40); g.closePath(); g.fill();
+  g.fillStyle = '#1a2433'; g.beginPath(); g.moveTo(-70, -118); g.lineTo(-24, -165); g.lineTo(22, -165); g.lineTo(22, -118); g.fill();
+  g.beginPath(); g.moveTo(34, -118); g.lineTo(34, -165); g.lineTo(74, -165); g.lineTo(114, -118); g.fill();
+  g.strokeStyle = 'rgba(220,230,255,0.6)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-28, -176); g.lineTo(76, -176); g.stroke();
+  g.fillStyle = '#ffe9b0'; g.beginPath(); g.ellipse(176, -70, 8, 12, 0, 0, TAU); g.fill(); glow(180, -70, 70, 'rgba(255,233,170,0.6)');
+  g.fillStyle = '#c62c31'; g.fillRect(-176, -88, 8, 16);
+  // roues qui tournent (rayons visibles)
+  for (const wx of [-105, 110]) { g.save(); g.translate(wx, -36); g.fillStyle = '#0a0d12'; g.beginPath(); g.arc(0, 0, 38, 0, TAU); g.fill(); g.rotate(x / 38);
+    g.strokeStyle = '#7d8592'; g.lineWidth = 5; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(k * 1.256) * 22, Math.sin(k * 1.256) * 22); g.stroke(); }
+    g.strokeStyle = 'rgba(220,230,255,0.4)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 36, -2.4, -1.2); g.stroke(); g.restore(); }
+  g.restore();
+}
+function letter(x, t) {
+  // la lettre du levier flotte au-dessus de la voiture ; elle frémit, puis le N se courbe en D
+  const y = roadY(x) - 330, k = sm(SW, SW + 0.45, t), pre = Math.sin(sm(SW - 0.35, SW, t) * Math.PI) * 0.06;
+  g.save(); g.translate(x, y); g.scale(1 + pre, 1 - pre);
+  const on = 1 - k;
+  g.fillStyle = `rgba(14,22,33,0.85)`; g.beginPath(); g.roundRect(-85, -85, 170, 170, 34); g.fill();
+  g.strokeStyle = `rgba(${Math.round(lerp(244, 255, on))},${Math.round(lerp(241, 107, on))},${Math.round(lerp(234, 26, on))},1)`; g.lineWidth = 16; g.lineJoin = 'round'; g.lineCap = 'round';
+  g.beginPath(); N.forEach((p, i) => { const q = D[i], px = lerp(p[0], q[0], k) - 47, py = lerp(p[1], q[1], k) - 50; i ? g.lineTo(px, py) : g.moveTo(px, py); }); if (k > 0.98) g.closePath(); g.stroke();
+  g.restore();
+}
+function drops(t, cam) {
+  // gouttes d'essence brûlées : elles partent du moteur et volent jusqu'au compteur (haut de l'écran), qui monte à chaque arrivée ;
+  // au passage en D, celles qui sont en l'air s'arrêtent et sont ravalées par la voiture
+  const [s, cx, cy] = cam, tx = cx, ty = cy + (285 - 1100) / s;
+  const back = sm(SW, SW + 0.55, t), carNow = carX(t), out = [];
+  for (let i = 0; i < 24; i++) {
+    const t0 = 0.25 + i * 0.13, life = 0.9; if (t0 > SW) break;
+    const sx = carX(t0) + 140, sy = roadY(carX(t0)) - 70;
+    let u = (Math.min(t, SW) - t0) / life; if (u < 0) continue;
+    if (u >= 1) continue;                                 // arrivée au compteur
+    let px = lerp(sx, tx, u * u), py = lerp(sy, ty, u * u) - Math.sin(u * Math.PI) * 120;
+    if (t > SW) { const ex = carNow + 140, ey = roadY(carNow) - 70; px = lerp(px, ex, back); py = lerp(py, ey, back); if (back >= 1) continue; }
+    out.push([px, py, 1 - 0.4 * back]);
+  }
+  for (const [x, y, k] of out) { glow(x, y, 46 * k, 'rgba(255,107,26,0.55)'); g.fillStyle = '#ff6b1a'; g.beginPath(); g.moveTo(x, y - 20 * k); g.bezierCurveTo(x + 13 * k, y - 2, x + 11 * k, y + 11 * k, x, y + 11 * k); g.bezierCurveTo(x - 11 * k, y + 11 * k, x - 13 * k, y - 2, x, y - 20 * k); g.fill(); }
+}
+function counter(t) {
+  // écran : le compteur se remplit des gouttes ; figé après le D, il glisse et devient la phrase
+  const v = mL(t), fz = sm(SW + 0.3, SW + 0.8, t), mv = sm(5.2, 6.0, t);
+  g.save(); g.font = '800 120px Inter, Helvetica, Arial, sans-serif'; g.textAlign = 'center';
+  const col = `rgba(${Math.round(lerp(255, 244, fz))},${Math.round(lerp(107, 241, fz))},${Math.round(lerp(26, 234, fz))},${1 - 0.55 * mv})`;
+  g.fillStyle = col; g.fillText(`${v.toFixed(0)} mL`, 540, lerp(300, 250, mv));
+  g.font = '600 40px Inter, Helvetica, Arial, sans-serif'; g.fillStyle = `rgba(244,241,234,${0.6 * (1 - mv)})`; g.fillText('gas burned', 540, 360);
+  const W = ['Downhill,', 'D', 'burns', 'nothing.'];
+  g.font = '700 74px Inter, Helvetica, Arial, sans-serif'; g.textAlign = 'left';
+  let x = 540 - g.measureText(W.join(' ')).width / 2;
+  W.forEach((w, i) => { const a = sm(5.6 + i * 0.18, 5.95 + i * 0.18, t); g.fillStyle = i === 1 ? `rgba(255,107,26,${a})` : `rgba(244,241,234,${a})`; g.fillText(w, x, 380 + (1 - a) * 20); x += g.measureText(w + ' ').width; });
+  g.restore();
+}
+
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const x = carX(t);
+  // caméra : suit la voiture, se rapproche avant le changement, recule après
+  const s = spline([[0, 1.2], [SW - 0.3, 1.38], [SW + 1.2, 1.25], [8, 1.15]], t);
+  const cx = x + 80, cy = roadY(x) - 260;
+  g.setTransform(s, 0, 0, s, 540 - cx * s, 1100 - cy * s);
+  sky(cx); road(); car(x, t); letter(x, t);
+  drops(t, [s, cx, cy]);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = rad(540, 1000, 500, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.6)']]); g.fillRect(0, 0, 1080, 1920);
+  counter(t);
+};
+</script></body></html>
