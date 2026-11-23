@@ -240,7 +240,7 @@ function pourquoi(t) {
 }
 function verdict(t) {
   const a = ss(18.6, 19.1, t); if (a <= 0) return;
-  g.save(); g.globalAlpha = a * 0.93; g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920); g.restore();
+  g.save(); g.globalAlpha = a; g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920); g.restore();
   const s = 1 + 0.06 * (1 - ss(18.6, 19.2, t));
   g.save(); g.translate(540, 820); g.scale(s, s); txt('Downhill?', 0, -80, 96, CREAM, a, 900); txt('Stay in D.', 0, 50, 132, ORANGE, a, 900); g.restore();
   const b = ss(19.6, 20.1, t);
