@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Rétroviseur gelé : les 3 images clés au niveau final, à passer à tools/lisibilite_aveugle.py AVANT le pitch.
+     SHOT=1 ouverture (elle gratte le rétro gelé avec une carte, nuit, clignotant orange), SHOT=2 le doigt appuie sur
+     le bouton de dégivrage arrière (voyant orange), SHOT=3 le givre fond depuis le centre du miroir, la carte s'arrête.
+     Rendu : node tools/rendu_html.mjs essais/retro_degivrage/cles.html x --frames 0.4 --out essais/retro_degivrage/img --set SHOT=1 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="../../tools/style_dirige.js"></script>
+<script>
+window.DUR = 2;
+const SHOT = window.SHOT || 1;
+window.DIRIGE = window.DIRIGE ?? 1;
+</script>
+<script src="../retro_degivrage/decor.js"></script>
+<script>
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (SHOT === 1) { street(); door(); mirror(0, 1, true); cardHand(820, 960, -0.55, true); breath(120, 520, 0.45); }
+  if (SHOT === 2) { g.setTransform(1.45, 0, 0, 1.45, 540 - 540 * 1.45, 1100 - 1180 * 1.45); dash(true); }
+  if (SHOT === 3) { street(); door(); mirror(0.8, 1, false); steam(); breath(140, 520, 0.4); }
+  if (!window.DIRIGE) return;
+  const D = {
+    1: { ambiant: 0.2, lumieres: [[900, 615, 520, 0.95, '#ffa040'], [560, 880, 430, 0.75, '#cfe4ff'], [315, 285, 300, 0.55, '#ffd9a0']], halo: 0.3 },
+    2: { ambiant: 0.12, lumieres: [[780, 1110, 420, 1.0, '#ff8a3a'], [700, 1300, 300, 0.4, '#ff8a3a']], poussiere: 25 },
+    3: { ambiant: 0.24, lumieres: [[560, 900, 470, 0.62, '#ff7a30'], [380, 930, 230, 0.32, '#ffe6cc'], [315, 285, 260, 0.45, '#ffd9a0']], halo: 0.3 },
+  }[SHOT];
+  DIR.finir(t, D);
+};
+</script></body></html>
