@@ -294,12 +294,12 @@ def cmd_croiser(a):
             if os.path.exists(f):
                 js[m] = json.load(open(f))
                 par_juge[m][e] = js[m]
-        if len(js) < 2:
+        if (a.principal and a.principal not in js) or (not a.principal and len(js) < 2):
             continue
         ligne = {"episode": e, "code": c, "juges": len(js)}
         for t in traits:
             v = [vrai(j.get(t)) for j in js.values()]
-            ligne[t] = int(sum(v) * 2 > len(v))
+            ligne[t] = int(vrai(js[a.principal].get(t))) if a.principal else int(sum(v) * 2 > len(v))
             ligne[t + "_unanime"] = int(len(set(v)) == 1)
         st = [j.get("style") for j in js.values()]
         ligne["style"] = max(set(st), key=st.count)
@@ -363,7 +363,8 @@ def cmd_croiser(a):
     t2, r2 = tableau(recents, "Depuis le premier Reel > 10 k (clé morte, ép. 41) : même époque, même compte")
     exclus = [e for e, s in sources.items() if "exclu" in s] + [e for e in st if e not in sources]
     md = ["# Codage à l'aveugle des Reels publiés, croisé avec les stats\n",
-          f"Grille {VERSION}. Juges : {', '.join(modeles)} (vote à la majorité). Seuil : vues Instagram max > 10 000. "
+          f"Grille {VERSION}. Juges : {', '.join(modeles)} " + (f"(codes de {a.principal}, les autres mesurent l'accord sur les Reels qu'ils ont codés)." if a.principal else "(vote à la majorité)."),
+          f" Seuil : vues Instagram max > 10 000. "
           f"Exclus (pas de vidéo) : {', '.join(sorted(set(exclus))) or 'aucun'}.\n",
           "Lecture : avec ~{} traits testés, on attend environ un p < 0,05 par hasard. κ < 0,4 = trait mal défini ou mal vu, "
           "ne pas conclure.\n".format(len(traits)), t1, "", t2, ""]
@@ -377,8 +378,10 @@ def main():
     s = p.add_subparsers(dest="cmd", required=True)
     x = s.add_parser("preparer"); x.add_argument("--seul"); x.add_argument("--planches")
     x = s.add_parser("coder"); x.add_argument("--modeles"); x.add_argument("--lot", type=int, default=4)
-    s.add_parser("croiser")
+    x = s.add_parser("croiser")
+    x.add_argument("--principal", help="un juge complet fait foi ; les autres ne servent qu'à mesurer l'accord (κ)")
     a = p.parse_args()
+    a.principal = getattr(a, "principal", None)
     {"preparer": cmd_preparer, "coder": cmd_coder, "croiser": cmd_croiser}[a.cmd](a)
 
 
