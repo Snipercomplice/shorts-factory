@@ -45,7 +45,11 @@ Côte à côte, voix de la v4 : `/mnt/project-files/recherche/reel_De167Hmhesj/p
 Limite : la poussée dans le rétroviseur (5,9-6,5 s) est rapide et le flou la rend floue sur 0,6 s ; à juger par h.
 
 ## 4. Ce qu'on reproduit en Canvas, par gain attendu
-1. **Plus de coupe franche dans un même monde** : la caméra voyage entre les lieux, ou l'objet se transforme (réaliste → coupe → écran). Gain : clarté et fluidité. Coût : penser le film comme un plan continu dès l'animatic. Confiance 70 % que c'est la plus grosse part de l'écart ressenti.
+1. **Choisir chaque raccord : plan continu ou coupe** (corrigé après h 23/11 10:42 : « il faut savoir quand le faire et quand utiliser des plans »). Une coupe fait relire l'espace au spectateur ; on ne la paie que si elle rapporte.
+   - Continu (la caméra voyage, l'objet se transforme) quand le trajet entre A et B est l'information : un lien spatial (elle devant, lui derrière), une chaîne de mécanisme, une attente qui monte.
+   - Coupe quand la rupture est le sens : un choc (la coupe est l'impact), une ellipse de temps, un insert de détail dans un espace déjà compris, un trajet qui n'apprend rien.
+   - Passager v4 relu : 4,3 s (vue conductrice → rétroviseur) passe en continu ; 11,7 s (choc frontal) reste une coupe ; 22,8 s (voiture garée, plus tard) reste une coupe ; 26,5 s (rétroviseur → boucle) peut aller dans un sens ou dans l'autre. Le Reel de référence n'a aucune coupe parce que tout le film est une seule attente sur un seul objet.
+   Confiance 70 % que les coupes qu'on n'a pas choisies font la plus grosse part de l'écart ressenti.
 2. **`spline()` au lieu de `curve()`** pour toute caméra : mouvements longs, anticipés, vitesse jamais nulle au milieu. Coût faible.
 3. **Une seule chose bouge à la fois** : image fixe pendant que le texte arrive, texte posé pendant que la caméra bouge.
 4. **Texte mot à mot** avec mot clé souligné. Coût faible.

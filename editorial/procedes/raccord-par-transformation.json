@@ -1,16 +1,17 @@
 {
  "id": "raccord-par-transformation",
- "nom": "Changer de plan en transformant l'objet, jamais par coupe franche",
+ "nom": "Plan continu quand le trajet apprend quelque chose, coupe quand la rupture est le sens",
  "type": "procede",
  "etapes": [
   4,
   6
  ],
- "fonction": "Le spectateur ne perd jamais le fil de l'espace : le nouveau plan sort de l'ancien sous ses yeux, donc il le comprend sans le relire.",
- "quand": "Passage au mécanisme ou à la démonstration : l'objet devient son plan technique (fondu dans le même cadre), la scène rétrécit dans un écran, la caméra entre dans le rétroviseur.",
- "eviter": "Coupe franche ou flash entre deux points de vue d'un même lieu (passager v4 : 5 coupes en 30 s, dont une vue de côté jamais vue avant).",
+ "fonction": "Une coupe coûte au spectateur de relire l'espace ; on ne la paie que si elle rapporte. Le plan continu montre le lien entre deux choses ; la coupe marque un choc, un saut de temps ou supprime un trajet vide.",
+ "quand": "CONTINU (caméra qui voyage, objet qui se transforme) : le lien spatial entre A et B est l'information (elle devant, lui derrière dans le rétroviseur) ; une chaîne de mécanisme ; une attente qui monte. COUPE : un choc (la coupe EST l'impact) ; une ellipse de temps (plus tard, voiture garée) ; un insert de détail dans un espace déjà compris ; un trajet qui n'apprend rien ; un contre-champ d'un lieu déjà vu.",
+ "eviter": "Couper entre deux points de vue d'un même lieu quand leur relation est le sujet (passager v4 à 4,3 s) ; plan continu par principe (long travelling sur du vide, transformation gratuite qui retarde l'info) ; un angle jamais vu amené par coupe sans repère.",
  "exemples": [
-  "essai fluidité : la coupe vue conductrice → rétroviseur remplacée par une poussée continue"
+  "passager v4 : 4,3 s vue conductrice → rétroviseur = continu (le lien est le sujet) ; 11,7 s choc frontal = coupe (le choc) ; 22,8 s voiture garée = coupe (ellipse) ; 26,5 s rétroviseur → boucle = continu ou insert, au choix (même instant, espace connu)",
+  "Reel De167Hmhesj : 0 coupe, parce que tout le film est une seule attente sur un seul objet"
  ],
  "sujets_pour": [],
  "sujets_contre": [],
@@ -29,5 +30,6 @@
   "complet": false
  },
  "statut": "en_test",
- "maj": "2026-11-22"
+ "maj": "2026-11-23",
+ "decision_h": "h 23/11 10:42 : « il faut savoir quand le faire et quand utiliser des plans »"
 }

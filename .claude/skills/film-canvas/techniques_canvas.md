@@ -42,8 +42,10 @@ Référence technique du skill `film-canvas`. À lire quand on code, pas avant. 
 ## Fluidité (22/11, recherche/reel_De167Hmhesj/analyse.md)
 - Caméra : `spline()` (univers_canvas.js), pas `curve()` : `curve()` remet la vitesse à zéro à chaque clé (saut de 0,25 s
   puis arrêt = saccade). Mouvements longs, clés 0,2 s après le mot, la caméra part avant ; zoom monotone sur tout le plan.
-- Changer de lieu sans coupe franche : la caméra voyage (vue conductrice → rétroviseur) ou l'objet se transforme (réaliste →
-  plan technique dans le même cadre, scène qui rétrécit dans un écran). Une coupe = l'œil relit l'espace.
+- Coupe ou plan continu (h 23/11 : « savoir quand le faire et quand utiliser des plans ») : une coupe fait relire l'espace,
+  on ne la paie que si elle rapporte. Continu quand le trajet entre A et B EST l'information (lien spatial, chaîne de
+  mécanisme, attente qui monte). Coupe pour un choc, une ellipse de temps, un insert dans un espace connu, un trajet vide.
+  Écrire le choix à chaque raccord de l'animatic (fiche `raccord-par-transformation`).
 - Une seule chose bouge à la fois : image tenue pendant que le texte arrive ; texte posé pendant que la caméra bouge.
 - Sous-titres mot à mot (pâle → plein en 0,2 s, ease-out, mot clé souligné qui se trace) : `subCapMot` dans
   `essais/fluidite/passager_apres.html`.
