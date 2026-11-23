@@ -24,5 +24,4 @@ Outils, dépôts et guides tiers déjà jugés : ne pas refaire l'évaluation. L
 | [Yomi Denzel, Claude de zéro](/mnt/project-files/recherche/watch_kYNwdRnb4ks.md) | astuces d'usage de Claude (22/10) |
 | [Montage auto avec Claude Code (tm_QZ7iIGeg)](/mnt/project-files/recherche/watch_tm_QZ7iIGeg.md) | résumé Gemini non vérifié (22/10) |
 | [Réserve d'astuces](/mnt/project-files/recherche/reserve_astuces.md) | astuces utiles pour d'autres projets |
-| [Reel @albert.olgaard « 8 Claude systems »](/mnt/project-files/recherche/reel_DgDcInpMByI/analyse.md) | 22/11 : décortiqué à la demande de h |
 | [Vidéo Pentiminax « Code Mode » (xyPnDpf9EJA)](/mnt/project-files/recherche/watch_xyPnDpf9EJA/analyse.md) | 22/11 : contenu analysé, procédés à essayer ; Code Mode inutilisable dans nos fils |

@@ -40,8 +40,12 @@ def date_code(sc):
 
 
 def lectures(s):
-    s = s.replace(",", ".").replace(" ", " ").split()
-    return float(s[0]) * {"k": 1e3, "M": 1e6}.get(s[1] if len(s) > 1 else "", 1)
+    """« 2,7 M », « 30,6 k », « 191k », « 6 988 » ou vide (0) -> nombre."""
+    m = re.match(r"\s*([\d\s.,]+?)\s*([kM]?)\s*$", str(s or "0"))
+    if not m:
+        return 0.0
+    n = float(re.sub(r"\s", "", m.group(1)).replace(",", ".") or 0)
+    return n * {"k": 1e3, "M": 1e6}.get(m.group(2), 1)
 
 
 def telecharger(codes, d):
