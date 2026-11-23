@@ -1,0 +1,31 @@
+{
+ "id": "compteur-vers-evenement",
+ "nom": "Un compteur à l'écran mesure la distance à l'événement, pas la durée du Reel",
+ "type": "procede",
+ "etapes": [
+  2,
+  6
+ ],
+ "fonction": "Un repère qui évolue vers un moment précis : le spectateur sait ce qu'il attend et combien il en reste, ce qui justifie le ralenti.",
+ "quand": "Avant un choc, un clic, une panne : « FRAMES TO IMPACT », mètres, degrés ; une couleur qui passe au rouge près de zéro.",
+ "eviter": "Compter le temps du Reel lui-même (piege-barre-de-temps, compteur 16,2 k sans gain).",
+ "exemples": [],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.35,
+  "resume": "Reel De167Hmhesj : « FRAMES TO IMPACT » 182 → 006, rouge sous 25, avec « 100,000 FPS ».",
+  "sources": [
+   "recherche/reel_De167Hmhesj/analyse.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "sans": [],
+  "complet": false
+ },
+ "statut": "en_test",
+ "maj": "2026-11-22"
+}

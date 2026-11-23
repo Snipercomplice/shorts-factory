@@ -4,6 +4,7 @@ Décider quoi faire et pourquoi, avant le moteur et après la publication (manda
 
 | Document | Contenu |
 |---|---|
+| [Base des procédés : plan](/mnt/project-files/procedes/plan_base_procedes.md) · [exemple de brief (levier)](/mnt/project-files/procedes/exemple_brief_levier.md) | 22/11 : copie projet du README de `editorial/procedes/` et sortie de `tools/procedes.py brief` pour le Reel levier |
 | [Skill cerveau-editorial](../.claude/skills/cerveau-editorial/SKILL.md) | le mandat de h presque mot pour mot : principe central, méthode en 6 étapes, autonomie, garde-fous, question permanente |
 | [Transformation en direct : frein noté, recherche revue, recette proposée (17/11)](../recherche/2026-11-17_transformation_en_direct_revue.md) | ([copie projet](/mnt/project-files/recherche/2026-11-17_transformation_en_direct_revue.md)) T1-T7 entrées dans la recette le 17/11 19:14 (dès le Reel 4) ; le frein de secours coche 3,5 critères sur 5 (creux 15-20 s, fin de 4,2 s, menace absente 16 s = rétention 51 %) ; 11 corrections de la recherche ; 7 lignes T1-T7 qui remplacent chacune une ligne de la recette (jauge de menace) ; test après le test d'ouverture |
 | [Le système en une page](../editorial/README.md) | les trois pièces (bibliothèque créative, historique, sélection) et comment elles se nourrissent |

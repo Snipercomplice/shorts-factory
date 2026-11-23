@@ -4,6 +4,7 @@ Documents remplacés, gardés pour l'historique. En cas de conflit, le brief gag
 
 | Document | Remplacé par |
 |---|---|
+| [Archive de la mémoire du projet](/mnt/project-files/memoire_archive.md) | ce qui sort de l'index mémoire (MEMORY.md), daté et en entier ; se lit par grep |
 | [holo3d README](../studio/holo3d/README.md), [STYLE](../studio/holo3d/STYLE.md), [PROCEDURE](../studio/holo3d/PROCEDURE.md) | brief unique (29/10) puis style 2D flat2d |
 | [Style HUD / hologramme](/mnt/project-files/recherche/hud_hologramme_references_2026-10-28.md) | flat2d (29/10) |
 | [Hologramme ép. 6 v1](/mnt/project-files/recherche/hologramme_ep06_v1/LISEZMOI.txt) | source de la v1 3D |

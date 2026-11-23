@@ -1,0 +1,30 @@
+{
+ "id": "flou-de-mouvement",
+ "nom": "Flou de mouvement et traits de vitesse sur les mouvements rapides",
+ "type": "procede",
+ "etapes": [
+  6
+ ],
+ "fonction": "L'œil relie les images entre elles : un mouvement rapide paraît continu au lieu de saccadé.",
+ "quand": "Poussée de caméra rapide, objet lancé, choc : moyenne de 4-6 sous-images sur 1/60 s (essais/fluidite/passager_apres.html, drawFlou) ; traits fins derrière un objet qui file.",
+ "eviter": "Flou permanent ou sur un mouvement lent (l'image devient molle) ; rendu ×2,5 à prévoir.",
+ "exemples": [],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.35,
+  "resume": "Reel De167Hmhesj : traits de vitesse derrière la boule, flou au défilement et à l'impact. Essai fluidité : à juger par h.",
+  "sources": [
+   "recherche/reel_De167Hmhesj/analyse.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "sans": [],
+  "complet": false
+ },
+ "statut": "en_test",
+ "maj": "2026-11-22"
+}
