@@ -1,0 +1,23 @@
+{
+ "id": "voix-melodie-large",
+ "nom": "Une voix à mélodie large dès la première syllabe",
+ "type": "procede",
+ "etapes": [
+  6
+ ],
+ "fonction": "Une voix qui monte et descend tient l'oreille dans les 2 premières secondes.",
+ "quand": "Direction de voix de chaque prise ; l'oreille de h tranche entre trois prises.",
+ "eviter": "Voix plate ou accélérée par le TTS (mange les mots).",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.4,
+  "resume": "Étendue de hauteur ≥ 10 demi-tons dans les 2 premières s : balayage 3 s médian 26,5 % contre 32,5 % (rho −0,37, n = 36, mesure maison grossière).",
+  "sources": [
+   "tools/moteur_scripts.py"
+  ]
+ },
+ "regle": "R23",
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

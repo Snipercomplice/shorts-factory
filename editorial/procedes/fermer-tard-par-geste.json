@@ -1,0 +1,30 @@
+{
+ "id": "fermer-tard-par-geste",
+ "nom": "La question d'ouverture se ferme tard, par un geste",
+ "type": "procede",
+ "etapes": [
+  5
+ ],
+ "fonction": "La réponse attendue arrive après une action, au moment où le geste la montre : on la retient.",
+ "quand": "Retarder par une action, jamais par une attente vide ; 3 s au plus après la dernière fermeture.",
+ "eviter": "Tout fermer tôt sans nouvelle question (rétroviseur : geste à 24 %, rien d'ouvert ensuite, 1,8 k).",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.35,
+  "resume": "Pince solution à 74 %, garage 65 % ; clé morte geste à 23 % mais deux questions ouvertes jusqu'à 70 % : pas de seuil en %, ce qui compte est qu'une question reste ouverte.",
+  "sources": [
+   "editorial/mecanismes.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep44_jumpstart",
+   "en_ep46_garagewarmup",
+   "en_ep41_deadfob"
+  ],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "piege-faute-pretee",
+ "nom": "Une faute prêtée au spectateur",
+ "type": "piege",
+ "etapes": [
+  2,
+  3
+ ],
+ "fonction": "Le spectateur se sent accusé : il se défend au lieu de se reconnaître.",
+ "quand": "—",
+ "eviter": "« your hand goes for the cap », « you're doing it wrong » ; la narratrice avoue l'erreur en « je ».",
+ "preuve": {
+  "niveau": "idee",
+  "effet": "negatif",
+  "confiance": 0.5,
+  "resume": "Règle de h, codée en porte dans le moteur à scripts ; aucun comptage chiffré chez nous.",
+  "sources": [
+   "tools/moteur_scripts.py",
+   "editorial/archive/recette_2026-11-17.md"
+  ]
+ },
+ "decision_h": "h 17/11 : croyance en « je », jamais une faute",
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

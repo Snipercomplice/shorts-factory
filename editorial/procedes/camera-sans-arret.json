@@ -1,0 +1,32 @@
+{
+ "id": "camera-sans-arret",
+ "nom": "La caméra ne s'arrête pas entre deux cibles : un mouvement long, anticipé",
+ "type": "procede",
+ "etapes": [
+  6
+ ],
+ "fonction": "L'œil suit un trajet continu au lieu d'encaisser des sauts : le film paraît fluide et on sait toujours où l'on est.",
+ "quand": "Toute caméra : spline() (tools/univers_canvas.js) au lieu de curve() ; la caméra part 0,3-0,5 s avant le mot, arrive 0,2 s après ; zoom monotone sur tout le plan.",
+ "eviter": "Des mouvements de 0,25 s séparés par des arrêts d'1 s (curve() = vitesse nulle à chaque clé) ; bouger pour bouger (piege-mouvement-decoratif).",
+ "exemples": [
+  "essais/fluidite/passager_apres.html : 0-12 s en un seul mouvement, téléphone → café → rétroviseur"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.45,
+  "resume": "Reel De167Hmhesj (226 k) : un seul travelling avant de 5,5 s (×1,63, courbe en S). Passager v4 : 3 sauts de 0,25 s. Essai essais/fluidite : images identiques 25→2/358, saut max 40,7→18,5.",
+  "sources": [
+   "recherche/reel_De167Hmhesj/analyse.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "sans": [],
+  "complet": false
+ },
+ "statut": "en_test",
+ "maj": "2026-11-22"
+}

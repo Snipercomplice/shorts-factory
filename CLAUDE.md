@@ -5,6 +5,7 @@ Ce dépôt doit pouvoir être repris (ou vendu) tel quel : `main` = état réel 
 - Travailler sur une branche, puis fusionner dans `main` dès qu'une avancée est validée par h (texte, vidéo, outil qui marche). Pas de branche qui traîne plus d'une journée. Chaque fil fusionne ou ferme sa PR avant de se clore : des brouillons empilés = un dépôt qui n'est plus à jour.
 - À chaque fusion : une ligne en haut de `CHANGELOG.md` ; mettre à jour `README.md` si une étape, un outil ou une licence change.
 - Un document nouveau (recherche, plan, mode d'emploi) = une ligne dans sa catégorie de `bibliotheque/` ; `python3 tools/bibliotheque.py` doit sortir 0 non classé, puis `--publier`.
+- Une chose apprise (procédé qui a marché ou raté, chez nous ou ailleurs) = une fiche dans `editorial/procedes/` (schéma : son README), en plus du document d'analyse ; `python3 tools/procedes.py valider` doit sortir 0 erreur. Le fil qui produit un Reel lance `tools/procedes.py brief` au pitch et note ses choix dans CONTROLE.md (« Procédés : … »).
 - Un outil nouveau = un script dans `tools/` avec son usage en tête de fichier, et sa ligne dans le tableau du README. Pas de script qui ne vit que sur le Mac ou dans un fil.
 - Jamais de secret dans le dépôt (jetons, clés, mots de passe) : `~/.config/shorts-factory/` sur le Mac, proxy dans le cloud.
 - Vérifier la licence d'usage commercial avant d'ajouter une brique ; la noter dans le tableau du README.

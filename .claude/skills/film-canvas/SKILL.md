@@ -22,6 +22,7 @@ puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le
 | Phase | Livrable | Qui décide |
 |---|---|---|
 | 0. Éditorial | **pitch** = étapes 1-2 de `editorial/recette.md` (phrase, image d'ouverture dessinée, première phrase ; `editorial/selection/`) | h l'accepte ou le tue, avant tout dessin |
+| 0 bis. Procédés | `python3 tools/procedes.py brief --sujet <types> --sortie essais/<film>/PROCEDES.md` : obligations, pièges et 3 procédés au plus par étape, tirés de `editorial/procedes/` ; en garder 0 à 2 par étape, les noter dans CONTROLE.md (« Procédés : id1, id2 ») | Claude |
 | 1. Préproduction | un **dossier unique** + un **animatic léger** | Claude |
 | 2. Validation | pas de GO intermédiaire : le pitch a été accepté ; h évalue le film terminé | h |
 | 3. Production | scènes séparées, rendu final | Claude, dans le cadre verrouillé |
@@ -208,6 +209,12 @@ idée nouvelle ; elle se dit à h avec ce défaut.
    ou décalé sans que Claude l'ait vu dans la mesure.
 7. Habillage (carton, texte) seulement s'il apporte, dans la zone sûre, une phrase vraie. Export :
    `bash tools/export.sh muet.mp4 mix.wav Nom dossier`.
+8. **Relecteur séparé** (h 23/11) : l'export lance `tools/relecteur.py`, un autre modèle qui regarde et écoute le rendu
+   sans pitch ni CONTROLE.md (avec son, puis muet). `RELECTURE.md` se joint TOUJOURS au film envoyé à h, avec ce qui a
+   été corrigé ou la réponse écrite (« Relecture : réponse : … » dans CONTROLE.md). Ne pas discuter un défaut avec soi-même :
+   le corriger, ou laisser h trancher sur pièce. Gemini hors quota : l'export prépare `essais/<film>/relecture/BRIEF.md` (planches 2 i/s + son
+   mesuré) ; lancer un agent Claude NEUF avec ce seul brief, jamais relire soi-même. Ce relecteur attrape les incohérences
+   (son contre état du moteur, objet qui disparaît, jauge qui contredit la phrase) ; il ne remplace pas le goût de h.
 
 Techniques Canvas éprouvées (fbm, flou d'arrière-plan, bloom, pièges de `soft()`, sprites, silhouettes) :
 `techniques_canvas.md`.

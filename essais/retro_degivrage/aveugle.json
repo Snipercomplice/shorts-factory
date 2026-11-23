@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "/tmp/rdb/t1_20.png",
+   "attendu": "quelqu'un (main gantée) | gratte la glace de son rétroviseur avec une carte bancaire | dehors près de sa voiture, la nuit en hiver",
+   "vu": {
+    "who": "An unknown person wearing a glove",
+    "what": "A gloved hand scrapes frost off a car's side mirror using a card.",
+    "where": "Outside next to a car at night",
+    "focus": "The gloved hand scraping frost with a blue card",
+    "meaning": "The image illustrates scraping ice off a frozen car mirror.",
+    "unclear": "What kind of card is being used"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer successfully identified the person, the action of scraping ice with a card, and the winter nighttime setting near a car."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-flash-lite-latest",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/tmp/rdb/t15_60.png",
+   "attendu": "quelqu'un (un doigt) | appuie sur un bouton du tableau de bord, le voyant s'allume | dans la voiture, panneau de clim",
+   "vu": {
+    "who": "no person visible",
+    "what": "a hand presses a button on a car's climate control panel.",
+    "where": "inside a car",
+    "focus": "the finger pressing the illuminated defrost button",
+    "meaning": "it shows how to turn on the rear window defogger or defrost function.",
+    "unclear": "the icon in the middle with the cross and arrows"
+   },
+   "verdict": {
+    "who": false,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the action and location, but missed that a person (finger) was visible."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/tmp/rda/fonte_seq.png",
+   "attendu": "un personnage dessiné, vu dans le miroir | la glace sur le rétroviseur fond depuis le centre, son visage apparaît | rétroviseur extérieur d'une voiture, la nuit en hiver",
+   "vu": {
+    "who": "an animated person",
+    "what": "Frost is being cleared from a car's side mirror to reveal a woman's face.",
+    "where": "next to a car window at night",
+    "focus": "the frosted side mirror",
+    "meaning": "The image illustrates scraping frost off a car mirror in cold weather.",
+    "unclear": "what the person is using to scrape the mirror"
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer mistook melting frost for physical scraping, missing the intended action of the face appearing as the ice melts from the center."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}

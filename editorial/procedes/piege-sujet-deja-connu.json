@@ -1,0 +1,31 @@
+{
+ "id": "piege-sujet-deja-connu",
+ "nom": "Le spectateur connaît déjà la réponse",
+ "type": "piege",
+ "etapes": [
+  1,
+  3
+ ],
+ "fonction": "S'il sait la réponse à 2 s, le Reel ne lui offre rien : il passe.",
+ "quand": "—",
+ "eviter": "Mythes déjà démentis partout, messages de prévention connus, « lis ta jauge à froid ».",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.55,
+  "resume": "Même forme, deux sujets : buée 43 k contre jauge d'huile 2,6 k (lot d'audition plus petit, mais aussi sujet connu).",
+  "sources": [
+   "editorial/archive/recette_2026-11-17.md",
+   "recherche/2026-11-20_assemblage_gateau.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep86_dipstick"
+  ],
+  "complet": false
+ },
+ "decision_h": "h 17/11 11:20 : « les gens ne savaient pas » ; si on connaît la réponse à 2 s, refusé",
+ "statut": "actif",
+ "maj": "2026-11-22"
+}

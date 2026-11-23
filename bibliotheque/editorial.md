@@ -4,6 +4,7 @@ Décider quoi faire et pourquoi, avant le moteur et après la publication (manda
 
 | Document | Contenu |
 |---|---|
+| [Base des procédés : plan](/mnt/project-files/procedes/plan_base_procedes.md) · [exemple de brief (levier)](/mnt/project-files/procedes/exemple_brief_levier.md) | 22/11 : copie projet du README de `editorial/procedes/` et sortie de `tools/procedes.py brief` pour le Reel levier |
 | [Skill cerveau-editorial](../.claude/skills/cerveau-editorial/SKILL.md) | le mandat de h presque mot pour mot : principe central, méthode en 6 étapes, autonomie, garde-fous, question permanente |
 | [Transformation en direct : frein noté, recherche revue, recette proposée (17/11)](../recherche/2026-11-17_transformation_en_direct_revue.md) | ([copie projet](/mnt/project-files/recherche/2026-11-17_transformation_en_direct_revue.md)) T1-T7 entrées dans la recette le 17/11 19:14 (dès le Reel 4) ; le frein de secours coche 3,5 critères sur 5 (creux 15-20 s, fin de 4,2 s, menace absente 16 s = rétention 51 %) ; 11 corrections de la recherche ; 7 lignes T1-T7 qui remplacent chacune une ligne de la recette (jauge de menace) ; test après le test d'ouverture |
 | [Le système en une page](../editorial/README.md) | les trois pièces (bibliothèque créative, historique, sélection) et comment elles se nourrissent |
@@ -15,6 +16,7 @@ Décider quoi faire et pourquoi, avant le moteur et après la publication (manda
 | [Recette écrite en fonctions, proposition du 20/11](/mnt/project-files/regles/recette_fonctions_proposition.md) | PROPOSITION, pas en vigueur : réécriture de `editorial/recette.md` en fonctions (h 19/11 15:45-15:49Z), en attente de l'accord de h |
 | [Ingénierie de l'attention : le manuel passé au crible](../recherche/ingenierie_attention_2026-11-15.md) | verdict sourcé par affirmation (solide, plausible, douteux), ce que le manuel ajoute et contredit, arbitrages, démonstrations pare-brise et clé morte (15/11) |
 | [Copies lisibles dans le dossier du projet](/mnt/project-files/recherche/ingenierie_attention_2026-11-15.md) | le crible du manuel de rétention et [l’ancienne check-list 10 points](/mnt/project-files/recherche/methode_retention_2026-11-15.md) (historique, remplacée le 16/11 par le règlement) |
+| [Base des procédés : plan, schéma de fiche, mode d'emploi (22/11)](../editorial/procedes/README.md) | **où le moteur pioche** : une fiche JSON par chose apprise (fonction, étape de la recette, preuve, Reels), `tools/procedes.py brief` par étape ; remplace la bibliothèque créative ci-dessous |
 | [Bibliothèque créative](../editorial/mecanismes.md) | 17 mécanismes (ouvrir, tenir, récompenser, faire envoyer) avec exemples, limites et statut chez nous ; ce qui a échoué |
 | [Historique de nos expériences](../editorial/experiences/INDEX.md) | une ligne et une fiche par Reel publié depuis la grille (pince, portière, garage V2, âge des pneus) : hook, angle, versions, hypothèses, stats H+3/H+24/H+72 |
 | [Gabarit de fiche d'expérience](../editorial/experiences/GABARIT.md) | à copier avant chaque publication |

@@ -31,6 +31,7 @@ Choisir quoi raconter. [← index](INDEX.md)
 | [Choisir des sujets qu'on a envie de partager](/mnt/project-files/recherche/sujets_partage_2026-10-29.md) | origine de la grille surprise / enjeu / destinataire / une image (29/10) |
 | [Radar du 9/11](../recherche/radar/2026-11-09.md) | relevé hebdo (`tools/radar.py`) |
 | [Radar du 16/11](../recherche/radar/2026-11-16.md) | relevé hebdo (`tools/radar.py`) |
+| [Radar du 23/11](../recherche/radar/2026-11-23.md) | relevé hebdo (`tools/radar.py`) |
 | [Radar du 2/11](../recherche/radar/2026-11-02.md) | relevé hebdo suivant (`tools/radar.py`) |
 | [Radar des tendances](../recherche/radar/2026-10-29.md) | relevé hebdo des 12 chaînes suivies (`tools/radar.py`, chaque lundi) ; copie [projet](/mnt/project-files/recherche/radar/2026-10-29.md) |
 | [Radar du 1/11](../recherche/radar/2026-11-01.md) | 1er relevé avec la section 0 « recettes » : chaînes virales en permanence (médiane la plus haute) et leurs Shorts les plus vus ; .json lu par `tools/veille.py` |
@@ -49,3 +50,4 @@ Choisir quoi raconter. [← index](INDEX.md)
 | [Pitch : le levier bloqué sur P](../editorial/selection/2026-11-21_levier_bloque.md) ([copie projet](/mnt/project-files/pitchs/2026-11-21_levier_bloque.md)) | premier pitch de la recette en chaîne (étapes 1-2 : phrase, image d'ouverture, première phrase) ; attend le oui ou le non de h |
 | [Pitch : le siège passager qui décide de l'airbag](../editorial/selection/2026-11-22_siege_passager.md) ([copie projet](/mnt/project-files/pitchs/2026-11-22_siege_passager.md)) | essai « seconde révélation » (h 21/11) : le siège classe la personne assise, puis le voyant PASSENGER AIRBAG OFF qui peut mentir (objet sous l'assise) ; attend h |
 | [Pitch : le passager arrière sans ceinture](../editorial/selection/2026-11-22_passager_arriere.md) ([copie projet](/mnt/project-files/pitchs/2026-11-22_passager_arriere.md)) | essai « le spectateur agit » (fonction McKeaveney) : trouver en 3 s ce qui tue la conductrice ; réponse = le passager arrière non attaché (risque ×5 pour l'avant attaché, Lancet 2002) ; image `essais/passager_arriere/img/t0_50.png` ; attend h |
+| [Pitch : en descente, N ou D ? (copie projet)](/mnt/project-files/pitchs/2026-11-23_point_mort_devine.md) | essai de la forme « Devine d'abord » (23/11, fil « Comprendre pourquoi une idée simple nous bat ») : sans voix, éprouvettes 33 mL contre 0 mL |

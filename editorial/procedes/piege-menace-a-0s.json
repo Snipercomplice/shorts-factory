@@ -1,0 +1,31 @@
+{
+ "id": "piege-menace-a-0s",
+ "nom": "Le danger montré dès 0 s",
+ "type": "piege",
+ "etapes": [
+  2
+ ],
+ "fonction": "Flammes, éclatement, vapeur à la première image : le spectateur voit un spectacle, pas une situation à lui.",
+ "quand": "—",
+ "eviter": "Ouvrir sur la catastrophe ; mieux : la situation banale où elle se prépare.",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.3,
+  "resume": "Non soutenu par le codage aveugle (23/11) : les deux passages se contredisent (v1 : 5 Reels, 0 > 10 k ; v2 : 17 Reels, 6 > 10 k, sens inverse, p = 0,03). Trait mal défini ; à recoder avec une définition plus étroite (menace pour le corps, dite ou montrée). Avant le 23/11 : Menace pour le corps à 0-3 s : 1 gagnant sur 7 contre 5 flops sur 20. Statique (flammes), pneu (éclatement), radiateur (vapeur) : tous < 5 k ; pince, garage, clé ne parlent pas de danger avant 3 s.",
+  "sources": [
+   "recherche/2026-11-17_patterns_reels_perces.md",
+   "recherche/2026-11-23_codage_aveugle_reels.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep55_pumpstatic",
+   "en_ep61_blowout",
+   "en_ep62_radiatorcap"
+  ],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-11-23"
+}

@@ -9,7 +9,7 @@
 // RÈGLE : la bibliothèque donne les acteurs et les décors ; chaque film invente ses propres plans (cadrage, lieu, action, lumière).
 // Ne pas reprendre tels quels les plans d'un film précédent (P1 « voiture de face qui pousse », coupe marine + carton…) :
 // au moins un lieu ou un angle jamais vu, et des actions propres au sujet. Pièces :
-//   aides : cl, lerp, ss, curve, rnd, jolt, lin, rad, rr, shadow, noShadow, txt, label, pill, caption, cam, ridgeOn, canopyOn
+//   aides : cl, lerp, ss, curve, spline (caméra sans arrêt), rnd, jolt, lin, rad, rr, shadow, noShadow, txt, label, pill, caption, cam, ridgeOn, canopyOn
 //   raccoon(t, o)        tête + épaules du raton (o.isDad = papa : casquette, lunettes, barbe) ; eyes open|closed|squeeze, mouth smile|flat|grit|puff|o, brow, ears, lookX/Y, tilt, headS
 //   standing(x, hy, o, shirt)  raton en buste debout, de face (sweat bleu ; shirt 'plaid' = chemise à carreaux de papa)
 //   car(t, o)            la berline crème vue de FACE avec raton au volant (o.dad = papa passager), ceinture, rétroviseur
@@ -26,6 +26,13 @@ const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const curve = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], ss(pts[i - 1][0], pts[i][0], x)); return pts[pts.length - 1][1]; };
+// spline(pts, x) : comme curve() mais sans arrêt à chaque clé (Hermite monotone, Fritsch-Carlson) : la vitesse ne tombe à zéro
+// qu'aux extrémités et aux demi-tours ; à préférer pour toute caméra (fil fluidité 22/11, recherche/reel_De167Hmhesj/analyse.md).
+const spline = (pts, x) => { const n = pts.length; if (x <= pts[0][0]) return pts[0][1]; if (x >= pts[n - 1][0]) return pts[n - 1][1];
+  const d = [], m = [0]; for (let i = 0; i < n - 1; i++) d.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]));
+  for (let i = 1; i < n - 1; i++) m.push(d[i - 1] * d[i] <= 0 ? 0 : 3 * (pts[i + 1][0] - pts[i - 1][0]) / ((2 * pts[i + 1][0] - pts[i][0] - pts[i - 1][0]) / d[i - 1] + (pts[i + 1][0] + pts[i][0] - 2 * pts[i - 1][0]) / d[i])); m.push(0);
+  let i = 0; while (x > pts[i + 1][0]) i++; const h = pts[i + 1][0] - pts[i][0], u = (x - pts[i][0]) / h, u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * pts[i][1] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * pts[i + 1][1] + (u3 - u2) * h * m[i + 1]; };
 const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const jolt = (t, t0, amp = 1, f = 38, d = 9) => t < t0 ? 0 : amp * Math.exp(-(t - t0) * d) * Math.sin((t - t0) * f);   // ressort amorti après un choc
 

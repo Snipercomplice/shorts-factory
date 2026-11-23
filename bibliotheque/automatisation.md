@@ -5,6 +5,7 @@ La chaîne qui produit sans h : outils, juges, routine, coûts. [← index](INDE
 | Document | Contenu |
 |---|---|
 | [README : la chaîne étape par étape](../README.md#comment-ça-marche) | chaque étape, son outil, où elle tourne |
+| [Base des procédés du moteur (22/11)](../editorial/procedes/README.md) | comment un fil ou un moteur interroge le savoir du projet par étape de la recette, et comment la base apprend des stats H+24 |
 | [Moteur de la vidéo longue 16:9 (chaîne FR)](../docs/chaine_fr/moteur_long.md) | projet « chaîne FR » : ordre des commandes du texte au kit (voix par paragraphe, rendu par chapitre, −14 LUFS, SRT, contrôles), garde-fou « Shorts identiques », ce qui manque (1/11) |
 | [Plan « chaîne fixe »](../docs/chaine_fixe_plan_2026-10-30.md) (copie [projet](/mnt/project-files/plans/chaine_fixe_plan_2026-10-30.md)) | épisode 2D presque automatique, 5 à 10 fois moins de tokens (30/10) |
 | [Consigne de la routine 7 h 40](/mnt/project-files/plans/routine_consigne.md) | la routine qui produit les 3 épisodes du jour |
@@ -23,3 +24,5 @@ La chaîne qui produit sans h : outils, juges, routine, coûts. [← index](INDE
 | [Récolte des petits comptes Instagram qui percent (19/11)](../recherche/outliers_ig/2026-11-19.md) | `tools/outliers_ig.py` : 12 comptes, 28 outliers (lectures ≥ 2× la médiane et ≥ 3× les abonnés) ; @voiture.expliquee lu en entier : 5 de ses 7 plus gros Reels sont nos anciens sujets, 100-1 000× plus vus ; lecture dans [l'analyse du Reel @shirley.contenu](../recherche/reel_DfsIMU4oofm/analyse.md#suite--le-récolteur-est-construit-h-1911-1159z--oui-maintenant-) |
 
 Outils de la chaîne (usage en tête de chaque fichier) : juges `bord.py`, `juges.py`, `analyste.py`, `veille.py` (brief §6 bis), `make_episode.py`, `lint_episode.py`, `plans_vus.py`, `planche.sh`, `critique_planche.py` (juge Gemini + secours), `qa_video.py`, `test_chaine_fixe.py`, `bibliotheque.py`.
+- [Base des procédés : copie du plan](/mnt/project-files/procedes/plan_base_procedes.md) et [exemple de brief (levier)](/mnt/project-files/procedes/exemple_brief_levier.md) : 22/11 : copies projet du plan et d'un brief produit par `tools/procedes.py`
+- [Relecteur séparé : conception et test à rebours (23/11)](../recherche/2026-11-23_relecteur_separe.md) : `tools/relecteur.py` (Gemini, repli agent Claude neuf) sur levier v2, point mort v1, airbag v2 et le témoin passager v4 ; attrape les contradictions son/image, pas le goût de h ; [relectures complètes](/mnt/project-files/recherche/relecteur_2026-11-23/relectures.md)
