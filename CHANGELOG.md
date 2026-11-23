@@ -1,4 +1,5 @@
 # Historique
+- 23/11 : `tools/oeil.py` (à-coups, sauts de regard, vitesse) ; skill film-canvas : section « Ce que l'œil accepte » (essai) ; fiche `transformation-suit-la-cause` (verdict de h sur les 3 exemples).
 - 23/11 : `tools/style_dirige.js` (essai de direction de lumière sur les 3 images clés du rétro, `essais/style_dirige/`, planche à l'aveugle) après la correction de h « c'est la direction artistique » ; G retiré.
 - 23/11 : décortiquage seconde par seconde du Reel DeTlbu_tH5Y (crayon et aiguille, 485 k) et du tutoriel DgEGvaLtN5g (« animation looks cheap ») : `recherche/reel_DeTlbu_tH5Y/analyse.md`, nos 3 derniers films mesurés pareil, changements A-G proposés pour la recette ; 6 fiches neuves (`revelation-relit-image`, `architecture-sonore-quatre-temps`, `geste-arme`, `zero-texte-avant-reponse`, `partition-a-la-seconde`, `suite-apres-arret`), 4 enrichies.
 - 23/11 : `editorial/prompt_reel_leviers.md` (pari + voix style court + orange qui suit la cause + humour léger, conflits réglés) ; `tools/voix_gemini.py` : mode style court par l'API Interactions (`"style"` dans script.json) ; test voix à l'aveugle (5 prises, même texte).
