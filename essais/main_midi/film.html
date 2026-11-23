@@ -1,0 +1,374 @@
+<!doctype html>
+<!-- Reel test ultime « la main à midi » (en_ep102_handontop, h 23/11 21:28). Vue du conducteur, la nuit, une seule prise.
+     La main posée en haut du volant ; la couture du coussin s'allume sous le poignet ; l'airbag sort de cette couture et renvoie
+     la main vers l'objectif (le visage du spectateur) ; gel une image avant le choc, trajet relu en orange ; retour en arrière ;
+     les mains glissent à 9 h et 3 h ; même airbag, il s'ouvre entre les bras. Direction : rien ne surgit, tout naît d'autre chose.
+     Source : sources/nhtsa_steering_techniques.txt.
+     Rendu : node tools/rendu_html.mjs essais/main_midi/film.html muet.mp4 --timeline essais/main_midi/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+// ---------- partition (secondes du film ; voix = prise A montée par voix/montage.py) ----------
+const T = {
+  seam0: 5.4, seam1: 8.2,          // la couture s'allume, de gauche à droite, et arrive sous le poignet sur « wrist »
+  bang: 8.5, freeze: 9.35,         // l'airbag sort (ralenti), gel une image avant que la main touche l'objectif
+  trace0: 9.55, trace1: 10.45,     // le trajet de la main relu en orange
+  txt: 10.55,                      // « < 1/20 s » naît du bout du trajet
+  rew0: 15.25, rew1: 16.15,        // retour en arrière
+  slide0: 16.05, slide1: 17.0,     // la main gauche glisse de midi à 9 h
+  right0: 16.25, right1: 17.1,     // la main droite monte du genou à 3 h
+  end0: 17.0,                      // « 9 & 3 »
+  rep0: 17.8, rep1: 18.45,         // même airbag, mains à 9 et 3
+  defl0: 19.4, defl1: 20.6, DUR: 21.0
+};
+window.DUR = T.DUR;
+const sm = (a, b, x) => ss(a, b, x);
+const eio = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+function glow(x, y, r, col) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function rrp(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+// ---------- géométrie ----------
+const WC = [540, 1190], R = 420, SQ = 0.9, RW = 52;            // volant : centre, rayon, écrasement, épaisseur de jante
+const rimPt = (th, r = R) => [WC[0] + r * Math.cos(th), WC[1] + SQ * r * Math.sin(th)];
+const PAD = { x: 540 - 175, y: 1190 - 128, w: 350, h: 250, r: 70 };
+// couture en ∩ sur le coussin (du bas gauche, par le haut, au bas droit) : la ligne par où le sac sortira
+const SEAM = (() => { const p = [], x0 = PAD.x + 34, x1 = PAD.x + PAD.w - 34, y0 = PAD.y + 30, y1 = PAD.y + PAD.h - 46, r = 46;
+  for (let i = 0; i <= 20; i++) p.push([x0, y1 - (y1 - y0 - r) * i / 20]);
+  for (let i = 1; i <= 12; i++) { const a = Math.PI + i / 12 * Math.PI / 2; p.push([x0 + r + r * Math.cos(a), y0 + r + r * Math.sin(a)]); }
+  for (let i = 1; i <= 30; i++) p.push([x0 + r + (x1 - x0 - 2 * r) * i / 30, y0]);
+  for (let i = 1; i <= 12; i++) { const a = -Math.PI / 2 + i / 12 * Math.PI / 2; p.push([x1 - r + r * Math.cos(a), y0 + r + r * Math.sin(a)]); }
+  for (let i = 1; i <= 20; i++) p.push([x1, y0 + r + (y1 - y0 - r) * i / 20]);
+  return p; })();
+
+// ---------- états de l'action ----------
+// A : déploiement « main à midi » (0 → 1 au gel), tenu, puis rembobiné
+function stateA(t) {
+  if (t < T.bang) return 0;
+  if (t < T.freeze) { const u = (t - T.bang) / (T.freeze - T.bang); return 0.95 * (1 - Math.pow(1 - u, 1.7)); }   // part vite, ralentit vers le gel
+  if (t < T.rew0) return 0.95 + 0.05 * ss(T.freeze, T.rew0, t);   // le gel n'est pas mort : la main avance encore, à peine (temps ralenti à l'extrême)
+  return 1 - eio(cl((t - T.rew0) / (T.rew1 - T.rew0)));
+}
+// B : même airbag, mains à 9 et 3
+function stateB(t) {
+  if (t < T.rep0) return 0;
+  const up = 1 - Math.pow(1 - cl((t - T.rep0) / (T.rep1 - T.rep0)), 2.2);
+  const down = sm(T.defl0, T.defl1, t);
+  return up * (1 - 0.72 * down);
+}
+// monde : le temps des lumières de rue, arrêté pendant le gel
+const W = t => t < T.freeze ? t : t < T.rew0 ? T.freeze : t - (T.rew0 - T.freeze);
+
+// ---------- décor ----------
+function windshield(t, w) {
+  g.fillStyle = lin(0, 0, 0, 900, [[0, '#04070d'], [0.55, '#0a1220'], [1, '#101a2b']]); g.fillRect(-400, -400, 1880, 1500);
+  // route qui file : lignes et feux arrière lointains, flous
+  const hz = 520;
+  g.fillStyle = '#070b12'; g.beginPath(); g.moveTo(-200, 900); g.lineTo(470, hz); g.lineTo(610, hz); g.lineTo(1280, 900); g.fill();
+  for (let i = 0; i < 6; i++) { const u = ((w * 0.9 + i / 6) % 1), k = u * u, y = hz + k * 420, h = 6 + k * 70;
+    g.fillStyle = `rgba(220,226,240,${0.10 + 0.25 * k})`; g.beginPath(); g.moveTo(540 - 3 - k * 14, y); g.lineTo(540 + 3 + k * 14, y); g.lineTo(540 + 4 + k * 16, y + h); g.lineTo(540 - 4 - k * 16, y + h); g.fill(); }
+  glow(505, hz + 8, 34, 'rgba(255,40,40,0.55)'); glow(560, hz + 8, 34, 'rgba(255,40,40,0.55)');
+  g.fillStyle = '#ff5050'; g.fillRect(500, hz + 5, 9, 5); g.fillRect(555, hz + 5, 9, 5);
+  // lampadaires lointains
+  for (let i = 0; i < 5; i++) { const u = ((w * 0.45 + i / 5) % 1), x = 600 + u * u * 700, y = hz - 40 - u * u * 380; glow(x, y, 30 + u * 70, `rgba(200,215,255,${0.15 + 0.35 * u})`); }
+  // reflet du tableau de bord dans le pare-brise
+  g.fillStyle = 'rgba(160,190,230,0.04)'; g.fillRect(-200, 720, 1480, 60);
+}
+function dashboard(t) {
+  // dessus de planche, puis casquette du combiné
+  g.fillStyle = lin(0, 760, 0, 1100, [[0, '#0d1118'], [1, '#07090d']]);
+  g.beginPath(); g.moveTo(-400, 790); g.bezierCurveTo(200, 760, 880, 760, 1480, 790); g.lineTo(1480, 2700); g.lineTo(-400, 2700); g.fill();
+  g.strokeStyle = 'rgba(150,175,215,0.18)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-200, 791); g.bezierCurveTo(200, 761, 880, 761, 1280, 791); g.stroke();
+  // combiné d'instruments : deux cadrans froids, seule vraie lumière de l'habitacle
+  const cy = 950;
+  g.fillStyle = '#05070a'; rrp(210, 840, 660, 230, 110); g.fill();
+  for (const [cx, val] of [[380, 0.62 + 0.01 * Math.sin(t * 1.3)], [700, 0.34]]) {
+    glow(cx, cy, 210, 'rgba(120,170,255,0.20)');
+    g.fillStyle = rad(cx, cy, 10, 100, [[0, '#0d1626'], [1, '#060a12']]); g.beginPath(); g.arc(cx, cy, 98, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(190,215,255,0.75)'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, 92, Math.PI * 0.75, Math.PI * 2.25); g.stroke();
+    for (let k = 0; k <= 12; k++) { const a = Math.PI * 0.75 + k / 12 * Math.PI * 1.5; g.lineWidth = k % 3 ? 2 : 4;
+      g.beginPath(); g.moveTo(cx + Math.cos(a) * 80, cy + Math.sin(a) * 80); g.lineTo(cx + Math.cos(a) * 90, cy + Math.sin(a) * 90); g.stroke(); }
+    const a = Math.PI * 0.75 + val * Math.PI * 1.5;
+    g.strokeStyle = '#e8f0ff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 78, cy + Math.sin(a) * 78); g.stroke();
+    glow(cx + Math.cos(a) * 60, cy + Math.sin(a) * 60, 40, 'rgba(200,225,255,0.35)');
+  }
+}
+// ---------- volant ----------
+function wheelBack(rot) {
+  g.save(); g.translate(WC[0], WC[1]); g.rotate(rot); g.scale(1, SQ);
+  // branches à 3 h, 9 h et 6 h
+  g.fillStyle = lin(0, -60, 0, 80, [[0, '#2a2f38'], [1, '#111419']]);
+  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 150, -40); g.lineTo(s * (R - 10), -34); g.lineTo(s * (R - 10), 46); g.lineTo(s * 150, 70); g.fill(); }
+  g.beginPath(); g.moveTo(-60, 100); g.lineTo(-48, R - 10); g.lineTo(48, R - 10); g.lineTo(60, 100); g.fill();
+  // jante : cuir sombre, liseré de lumière froide en haut (le combiné l'éclaire par derrière)
+  g.lineWidth = RW; g.strokeStyle = '#14171c'; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke();
+  g.lineWidth = RW * 0.55; g.strokeStyle = 'rgba(40,46,56,0.9)'; g.beginPath(); g.arc(0, 0, R + 6, 0, TAU); g.stroke();
+  g.lineWidth = 4; g.strokeStyle = rad(0, -R * 1.2, 0, R * 2.1, [[0, 'rgba(190,215,255,0.85)'], [0.55, 'rgba(120,150,200,0.25)'], [1, 'rgba(0,0,0,0)']]);
+  g.beginPath(); g.arc(0, 0, R + RW / 2 - 3, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, R - RW / 2 + 2, 0, TAU); g.stroke();
+  g.restore();
+}
+function pad(rot, open, seamK, seamFlash) {
+  // coussin central (couvercle de l'airbag) ; open : le volet s'ouvre (0..1) ; seamK : part allumée de la couture
+  g.save(); g.translate(WC[0], WC[1]); g.rotate(rot); g.translate(-WC[0], -WC[1]);
+  g.fillStyle = '#090b0e'; rrp(PAD.x - 10, PAD.y - 8, PAD.w + 20, PAD.h + 20, PAD.r + 8); g.fill();
+  // fond du logement (visible quand le volet s'ouvre)
+  if (open > 0) { g.fillStyle = '#020203'; rrp(PAD.x + 30, PAD.y + 26, PAD.w - 60, PAD.h - 70, 40); g.fill(); }
+  // le volet : charnière en bas, il bascule vers l'objectif (s'écrase vers le bas puis passe devant)
+  const fy = 1 - open;
+  g.save(); g.translate(0, PAD.y + PAD.h); g.scale(1, Math.max(0.02, fy)); g.translate(0, -(PAD.y + PAD.h));
+  g.fillStyle = lin(0, PAD.y, 0, PAD.y + PAD.h, [[0, '#2b3039'], [0.5, '#1b1f26'], [1, '#101216']]);
+  rrp(PAD.x, PAD.y, PAD.w, PAD.h, PAD.r); g.fill();
+  g.strokeStyle = 'rgba(180,205,245,0.28)'; g.lineWidth = 3; g.beginPath(); g.moveTo(PAD.x + 60, PAD.y + 3); g.lineTo(PAD.x + PAD.w - 60, PAD.y + 3); g.stroke();
+  // emblème neutre
+  const ex = 540, ey = PAD.y + 140;
+  g.strokeStyle = 'rgba(200,210,225,0.55)'; g.lineWidth = 5; g.beginPath(); g.ellipse(ex, ey, 44, 30, 0, 0, TAU); g.stroke();
+  g.fillStyle = 'rgba(200,210,225,0.18)'; g.beginPath(); g.ellipse(ex, ey, 30, 18, 0, 0, TAU); g.fill();
+  // couture : à peine visible au repos (un trait gaufré), puis s'allume de gauche à droite
+  g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 4; g.beginPath(); SEAM.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+  g.strokeStyle = 'rgba(150,170,200,0.13)'; g.lineWidth = 2; g.beginPath(); SEAM.forEach((p, i) => i ? g.lineTo(p[0], p[1] + 2) : g.moveTo(p[0], p[1] + 2)); g.stroke();
+  const n = Math.floor(seamK * (SEAM.length - 1));
+  if (seamK > 0 && open < 0.05) {
+    const a = 1 - open * 20;
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = `rgba(255,107,26,${0.35 * a + 0.4 * seamFlash})`; g.lineWidth = 16; g.beginPath(); for (let i = 0; i <= n; i++) i ? g.lineTo(SEAM[i][0], SEAM[i][1]) : g.moveTo(SEAM[0][0], SEAM[0][1]); g.stroke();
+    g.strokeStyle = `rgba(255,150,80,${a})`; g.lineWidth = 5; g.stroke();
+    const head = SEAM[n]; glow(head[0], head[1], 70 + 50 * seamFlash, `rgba(255,107,26,${0.5 * a})`);
+    g.restore();
+  }
+  g.restore();
+  g.restore();
+}
+// ---------- airbag ----------
+function bag(k, mode) {
+  // k : 0..1 taille ; le sac naît de l'ouverture du volet (haut du coussin) et vient vers l'objectif
+  if (k <= 0) return;
+  const r = mode === 'A' ? lerp(30, 385, Math.pow(k, 0.8)) : lerp(30, 360, k);
+  const cx = 540, cy = lerp(PAD.y + 40, mode === 'A' ? 1130 : 1120, cl(k * 1.6));
+  g.save();
+  // ombre portée sur le volet et la jante
+  g.fillStyle = rad(cx, cy + r * 0.12, r * 0.8, r * 1.12, [[0, `rgba(0,0,0,${0.35 * cl(k * 3)})`], [1, 'rgba(0,0,0,0)']]); g.beginPath(); g.ellipse(cx, cy + r * 0.12, r * 1.12, r * 1.05, 0, 0, TAU); g.fill();
+  // tissu : gris clair, éclairé par le combiné (froid, en haut) et par la rue
+  g.fillStyle = rad(cx - r * 0.25, cy - r * 0.35, r * 0.05, r * 1.15, [[0, '#e9ecef'], [0.45, '#c2c7ce'], [0.85, '#7f8792'], [1, '#4c535d']]);
+  g.beginPath();
+  for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU, wob = 1 + 0.025 * Math.sin(a * 5 + k * 9) * (1 - k * 0.6);
+    const x = cx + Math.cos(a) * r * wob, y = cy + Math.sin(a) * r * 0.94 * wob; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.closePath(); g.fill();
+  // plis qui se défont en grandissant
+  g.strokeStyle = `rgba(70,78,90,${0.45 * (1 - 0.6 * k)})`; g.lineWidth = 3 + r * 0.006;
+  for (let j = 0; j < 7; j++) { const a0 = j / 7 * TAU + 0.4, rr0 = r * (0.25 + 0.08 * (j % 3));
+    g.beginPath(); g.arc(cx, cy, rr0 + r * 0.35, a0, a0 + 0.9 - 0.4 * k); g.stroke(); }
+  // couture centrale du sac et évents
+  g.strokeStyle = 'rgba(90,98,110,0.5)'; g.lineWidth = 3; g.beginPath(); g.ellipse(cx, cy, r * 0.42, r * 0.38, 0, 0, TAU); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(cx - r * 0.3, cy - r * 0.42, r * 0.22, r * 0.09, -0.4, 0, TAU); g.fill();
+  // poudre de l'airbag : elle sort avec le sac, par ses bords (rien n'apparaît ailleurs)
+  if (k > 0.15) for (let i = 0; i < 16; i++) {
+    const a = rnd(i + 3) * TAU, d = r * (0.92 + 0.35 * rnd(i + 40) * k), pr = (30 + 60 * rnd(i + 80)) * (0.5 + k);
+    const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * 0.94, al = 0.22 * cl((k - 0.15) * 3) * (0.5 + 0.5 * rnd(i + 9));
+    g.fillStyle = rad(x, y, 0, pr, [[0, `rgba(235,238,242,${al})`], [1, 'rgba(235,238,242,0)']]); g.beginPath(); g.arc(x, y, pr, 0, TAU); g.fill();
+  }
+  g.restore();
+}
+function flaps(open) {
+  // le volet déchiré pend sous le sac, charnière en bas du coussin
+  if (open < 0.3) return;
+  const k = ss(0.3, 1, open), y0 = PAD.y + PAD.h - 6, w = PAD.w * 0.78, h = 120 * k;
+  g.save(); g.fillStyle = lin(0, y0, 0, y0 + h, [[0, '#262a31'], [1, '#121418']]);
+  g.beginPath(); g.moveTo(540 - w / 2, y0); g.lineTo(540 + w / 2, y0); g.lineTo(540 + w / 2 + 30 * k, y0 + h); g.lineTo(540 - w / 2 - 30 * k, y0 + h); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(200,210,225,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(540 - w / 2 - 30 * k, y0 + h); g.lineTo(540 + w / 2 + 30 * k, y0 + h); g.stroke();
+  g.restore();
+}
+// ---------- mains et bras ----------
+const SKIN = { base: '#b9846a', dark: '#6a4636', lite: '#e6c8b5' };
+function forearm(wx, wy, sx, sy, ww, sw, alpha = 1, watch = false) {
+  // avant-bras du poignet (wx, wy, largeur ww) à l'épaule hors champ (sx, sy, largeur sw) ; manche de veste à partir de 45 %
+  const dx = sx - wx, dy = sy - wy, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+  const P = (u, side) => { const w = lerp(ww, sw, u) / 2 * (1 + 0.16 * Math.sin(Math.min(1, u / 0.47) * Math.PI * 0.85) * (side > 0 ? 1.15 : 0.85)); return [wx + dx * u + nx * w * side, wy + dy * u + ny * w * side]; };
+  g.save(); g.globalAlpha = alpha;
+  const band = (u0, u1, fill) => { g.fillStyle = fill; g.beginPath(); for (let i = 0; i <= 10; i++) { const p = P(lerp(u0, u1, i / 10), 1); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+    for (let i = 10; i >= 0; i--) { const p = P(lerp(u0, u1, i / 10), -1); g.lineTo(p[0], p[1]); } g.closePath(); g.fill(); };
+  band(0, 0.47, lin(P(0.2, 1)[0], P(0.2, 1)[1], P(0.2, -1)[0], P(0.2, -1)[1], [[0, SKIN.dark], [0.35, SKIN.base], [0.75, '#c9957a'], [1, '#7a5040']]));
+  band(0.44, 1.2, lin(P(0.7, 1)[0], P(0.7, 1)[1], P(0.7, -1)[0], P(0.7, -1)[1], [[0, '#0b0f17'], [0.4, '#1c2636'], [0.8, '#273347'], [1, '#0e131c']]));
+  // lumière froide du combiné sur l'arête de l'avant-bras, ombre propre de l'autre côté
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(215,228,250,0.32)'; g.lineWidth = Math.max(3, ww * 0.05); g.beginPath(); for (let i = 0; i <= 10; i++) { const p = P(i / 10 * 0.44, 0.78); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke();
+  g.strokeStyle = 'rgba(40,22,16,0.28)'; g.lineWidth = Math.max(4, ww * 0.10); g.beginPath(); for (let i = 0; i <= 10; i++) { const p = P(i / 10 * 0.44, -0.86); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke();
+  // plis de la manche
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = Math.max(2, ww * 0.03);
+  for (const u of [0.58, 0.74, 0.9]) { const a1 = P(u, 0.9), b1 = P(u + 0.03, -0.2); g.beginPath(); g.moveTo(a1[0], a1[1]); g.lineTo(b1[0], b1[1]); g.stroke(); }
+  // peau vivante : veine du poignet, plis du coude, taches de lumière irrégulières
+  if (watch) {
+    const w0 = P(0.07, 1), w1 = P(0.07, -1), w2 = P(0.13, -1), w3 = P(0.13, 1);
+    g.fillStyle = '#1a1c20'; g.beginPath(); g.moveTo(w0[0], w0[1]); g.lineTo(w1[0], w1[1]); g.lineTo(w2[0], w2[1]); g.lineTo(w3[0], w3[1]); g.closePath(); g.fill();
+    const c = P(0.10, 0.05), cr = ww * 0.24;
+    g.fillStyle = '#2b2f36'; g.beginPath(); g.ellipse(c[0], c[1], cr * 1.05, cr * 0.9, Math.atan2(dy, dx), 0, TAU); g.fill();
+    g.fillStyle = rad(c[0] - cr * 0.3, c[1] - cr * 0.3, 1, cr, [[0, '#6f7f99'], [1, '#1d2430']]); g.beginPath(); g.ellipse(c[0], c[1], cr * 0.82, cr * 0.7, Math.atan2(dy, dx), 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(230,238,255,0.7)'; g.lineWidth = Math.max(1.5, cr * 0.08); g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[0] + cr * 0.5, c[1] - cr * 0.2); g.moveTo(c[0], c[1]); g.lineTo(c[0] - cr * 0.1, c[1] - cr * 0.55); g.stroke();
+  }
+  g.strokeStyle = 'rgba(110,70,90,0.09)'; g.lineWidth = Math.max(2, ww * 0.025);
+  g.beginPath(); for (let i = 0; i <= 8; i++) { const p = P(0.16 + i / 8 * 0.24, 0.2 + 0.1 * Math.sin(i * 1.7)); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke();
+  // revers de manche
+  const a = P(0.45, 1), b = P(0.45, -1);
+  g.strokeStyle = 'rgba(150,175,215,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  g.restore();
+}
+function hand(x, y, phi, s, mirror, alpha = 1) {
+  // dos de la main vu du conducteur ; jointures en (x, y) sur la jante ; les doigts passent par-dessus la jante et disparaissent
+  // derrière (ils s'assombrissent en tournant) ; le pouce longe le bord intérieur de la jante ; le poignet est à l'opposé des doigts
+  g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(phi + Math.PI / 2); g.scale(s * (mirror ? -1 : 1), s);
+  // doigts : quatre phalanges raccourcies qui plongent derrière la jante
+  const F = [[-45, 24, 25], [-16, 30, 27], [14, 29, 27], [42, 22, 23]];
+  for (const [fx, len, w] of F) {
+    g.fillStyle = lin(0, 4, 0, -len, [[0, '#b98468'], [0.55, '#8f604b'], [1, '#3a261e']]);
+    g.beginPath(); g.moveTo(fx - w / 2, 6); g.lineTo(fx - w / 2 + 2, -len + w * 0.4); g.quadraticCurveTo(fx, -len - w * 0.15, fx + w / 2 - 2, -len + w * 0.4); g.lineTo(fx + w / 2, 6); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(40,24,18,0.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(fx + w / 2, 4); g.lineTo(fx + w / 2 - 1, -len + w * 0.5); g.stroke();
+  }
+  // dos de main
+  g.fillStyle = lin(-70, 0, 70, 0, [[0, SKIN.dark], [0.28, SKIN.base], [0.68, '#c9967c'], [1, '#86593f']]);
+  g.beginPath(); g.moveTo(-64, 2); g.bezierCurveTo(-70, 44, -54, 80, -44, 104); g.lineTo(44, 104); g.bezierCurveTo(56, 78, 68, 40, 62, 0);
+  g.bezierCurveTo(48, -8, 30, -6, 14, -9); g.bezierCurveTo(-4, -11, -26, -8, -42, -6); g.bezierCurveTo(-52, -5, -60, -2, -64, 2); g.fill();
+  // ombre du poignet et os du poignet
+  g.fillStyle = lin(0, 70, 0, 104, [[0, 'rgba(60,35,25,0)'], [1, 'rgba(60,35,25,0.35)']]); g.fillRect(-60, 70, 120, 34);
+  g.fillStyle = 'rgba(235,210,195,0.25)'; g.beginPath(); g.ellipse(-36, 92, 9, 6, 0, 0, TAU); g.fill();
+  // tendons
+  g.strokeStyle = 'rgba(95,58,42,0.30)'; g.lineWidth = 3;
+  for (const fx of [-42, -15, 13, 40]) { g.beginPath(); g.moveTo(fx * 0.95, 4); g.quadraticCurveTo(fx * 0.6, 50, fx * 0.25, 98); g.stroke(); }
+  // jointures : quatre bosses éclairées par le combiné (lumière froide qui vient de devant)
+  for (const [fx, , w] of F) { g.fillStyle = rad(fx, -2, 1, w * 0.6, [[0, 'rgba(236,240,252,0.55)'], [1, 'rgba(236,240,252,0)']]); g.beginPath(); g.ellipse(fx, -2, w * 0.55, 9, 0, 0, TAU); g.fill(); }
+  // pouce : replié sous la jante côté intérieur, court, ongle à peine visible
+  g.fillStyle = lin(40, 40, 100, 70, [[0, '#a87459'], [1, '#6f4736']]);
+  g.beginPath(); g.moveTo(54, 34); g.bezierCurveTo(72, 36, 90, 44, 98, 56); g.bezierCurveTo(104, 66, 96, 76, 86, 74); g.bezierCurveTo(74, 72, 62, 70, 48, 72); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(238,215,200,0.45)'; g.beginPath(); g.ellipse(92, 64, 6, 5, 0.6, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(200,215,245,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-60, -2); g.bezierCurveTo(-30, -12, 30, -12, 60, -4); g.stroke();
+  g.restore();
+}
+function handGhost(x, y, phi, s, a) {
+  g.save(); g.translate(x, y); g.rotate(phi + Math.PI / 2); g.scale(s, s); g.globalAlpha = a;
+  g.strokeStyle = '#FF6B1A'; g.lineWidth = 5 / s; g.lineJoin = 'round'; g.setLineDash([10, 9]);
+  g.beginPath(); g.moveTo(-64, 2); g.bezierCurveTo(-70, 44, -54, 80, -44, 104); g.moveTo(44, 104); g.bezierCurveTo(56, 78, 68, 40, 62, 0); g.stroke();
+  g.beginPath(); for (const [fx, len, w] of [[-45, 24, 25], [-16, 30, 27], [14, 29, 27], [42, 22, 23]]) { g.moveTo(fx - w / 2, 2); g.lineTo(fx - w / 2 + 2, -len + w * 0.4); g.quadraticCurveTo(fx, -len - w * 0.15, fx + w / 2 - 2, -len + w * 0.4); g.lineTo(fx + w / 2, 2); }
+  g.stroke(); g.setLineDash([]);
+  g.fillStyle = 'rgba(255,107,26,0.10)'; g.beginPath(); g.moveTo(-64, 2); g.bezierCurveTo(-70, 44, -54, 80, -44, 104); g.lineTo(44, 104); g.bezierCurveTo(56, 78, 68, 40, 62, 0); g.closePath(); g.fill();
+  g.restore();
+}
+// poignet = point local (0, 100) transformé
+function wristPt(x, y, phi, s) { const r = phi + Math.PI / 2; return [x - Math.sin(r) * 100 * s, y + Math.cos(r) * 100 * s]; }
+
+// ---------- lumières de rue qui balaient l'habitacle ----------
+function sweeps(w, amt) {
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 2; i++) {
+    const u = ((w / 2.3 + i * 0.5) % 1), x = lerp(1500, -700, u);
+    g.save(); g.translate(x, 900); g.rotate(-0.5);
+    g.fillStyle = lin(-260, 0, 260, 0, [[0, 'rgba(0,0,0,0)'], [0.5, `rgba(185,205,255,${0.10 * amt})`], [1, 'rgba(0,0,0,0)']]);
+    g.fillRect(-260, -1600, 520, 3200); g.restore();
+  }
+  g.restore();
+}
+
+// ---------- texte ----------
+function words(list, y, t0, size, step = 0.16) {
+  g.save(); g.font = `800 ${size}px Inter, Helvetica, Arial, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  const full = list.map(w => w[0]).join(' '); let x = 540 - g.measureText(full).width / 2;
+  list.forEach(([w, col], i) => { const a = sm(t0 + i * step, t0 + i * step + 0.35, TT);
+    g.fillStyle = col.replace('A)', `${a})`); g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 24;
+    g.fillText(w, x, y + (1 - a) * 18); x += g.measureText(w + ' ').width; });
+  g.restore();
+}
+let TT = 0;
+
+// ---------- image ----------
+const FLY = [215, 270, 4.3];
+const HAND12 = { th: -Math.PI / 2 - 0.10, phi: -Math.PI / 2 - 0.30, s: 1.12, sh: [40, 2000] };
+window.draw = function (t) {
+  TT = t; g.setTransform(1, 0, 0, 1, 0, 0);
+  const A = stateA(t), B = stateB(t), w = W(t), frozen = t >= T.freeze && t < T.rew0;
+  // caméra : approche lente vers le coussin pendant l'attente, recule au retour, recule encore pour les deux mains
+  const s = spline([[0, 1.32], [5.0, 1.38], [8.45, 1.46], [9.35, 1.02], [12.0, 1.05], [15.15, 1.2], [16.4, 1.02], [17.6, 0.92], [21, 0.94]], t);
+  const fy = spline([[0, 1000], [8.45, 1040], [9.35, 1060], [12.0, 1040], [15.15, 900], [16.4, 1120], [17.6, 1170], [21, 1170]], t);
+  g.setTransform(s, 0, 0, s, 540 - 540 * s, 960 - fy * s);
+  // le volant vit : il corrige la trajectoire, un peu ; figé pendant le gel
+  const rot = 0.022 * Math.sin(w * 0.9) + 0.01 * Math.sin(w * 2.1 + 1);
+  windshield(t, w); dashboard(w);
+  wheelBack(rot);
+  const open = Math.max(sm(T.bang, T.bang + 0.09, t) * (t < T.rew0 ? 1 : 1 - sm(T.rew0 + 0.55, T.rew1, t)), sm(T.rep0, T.rep0 + 0.08, t));
+  const seamK = Math.max(sm(T.seam0, T.seam1, t) * (t < T.rew0 + 0.6 ? 1 : 1 - sm(T.rew0 + 0.6, T.rew1, t)), sm(T.rep0 - 0.35, T.rep0, t));
+  const flash = Math.max(sm(T.seam1 - 0.15, T.bang, t) * (1 - sm(T.bang, T.bang + 0.2, t)), 0);
+  pad(rot, open, seamK, flash);
+  // ---- mains ----
+  const slide = eio(cl((t - T.slide0) / (T.slide1 - T.slide0)));
+  const rightIn = eio(cl((t - T.right0) / (T.right1 - T.right0)));
+  // main gauche : de midi (posée sur le dessus) à 9 h (enveloppe la jante par l'extérieur)
+  let th = lerp(HAND12.th, -Math.PI - 0.06, slide) + rot, phi = lerp(HAND12.phi, 0.05, slide), hs = lerp(HAND12.s, 1.0, slide);
+  let [hx, hy] = rimPt(th, R + 2);
+  let sh = [lerp(HAND12.sh[0], 230, slide), lerp(HAND12.sh[1], 2300, slide)];
+  // vol de la main (A) : le sac la soulève par le poignet et la renvoie vers l'objectif
+  const fly = cl((A - 0.22) / 0.78), fe = fly * fly * (3 - 2 * fly);
+  if (A > 0) {
+    hx = lerp(hx, FLY[0], fe); hy = lerp(hy, FLY[1], fe); hs = lerp(hs, FLY[2], Math.pow(fe, 1.35)); phi = lerp(phi, -Math.PI / 2 - 0.45, fe);
+    sh = [lerp(sh[0], 20, fe), lerp(sh[1], 1180, fe)];
+  }
+  // bras écarté par le sac B (les mains restent sur la jante)
+  const push = B * 14;
+  // main droite : du genou (hors champ, bas droite) à 3 h
+  const th3 = -0.06 + rot; let [rx, ry] = rimPt(th3, R + 2);
+  rx = lerp(1180, rx, rightIn) + push; ry = lerp(2050, ry, rightIn); const rphi = lerp(-Math.PI / 2 - 0.6, Math.PI - 0.05, rightIn);
+  if (slide > 0) hx -= push;
+  // sac
+  flaps(open);
+  if (A > 0) bag(Math.pow(A, 0.45), 'A');
+  if (B > 0) bag(B, 'B');
+  // bras et mains (devant le sac)
+  const [wx, wy] = wristPt(hx, hy, phi, hs);
+  forearm(wx, wy, sh[0], sh[1], 96 * hs, lerp(190, 380, fe), 1, true);
+  // traînée de vitesse derrière la main qui part (seulement pendant le vol, figée au gel)
+  if (A > 0.15 && A < 0.999 || frozen) {
+    const [g0x, g0y] = rimPt(HAND12.th, R + 2), k = frozen ? 0.5 - 0.2 * sm(T.trace0, T.trace0 + 0.6, t) : cl((A - 0.15) * 3) * 0.5;
+    g.save(); g.lineCap = 'round';
+    for (let i = 0; i < 5; i++) { const o = (i - 2) * 34 * hs * 0.4; g.strokeStyle = `rgba(230,236,248,${k * (0.5 - Math.abs(i - 2) * 0.12)})`; g.lineWidth = 6;
+      g.beginPath(); g.moveTo(lerp(g0x, hx, 0.35) + o, lerp(g0y, hy, 0.35) + o * 0.3); g.lineTo(lerp(g0x, hx, 0.8) + o, lerp(g0y, hy, 0.8) + o * 0.3); g.stroke(); }
+    g.restore();
+  }
+  hand(hx, hy, phi, hs, false);
+  if (rightIn > 0) { const [rwx, rwy] = wristPt(rx, ry, rphi, 1.0); forearm(rwx, rwy, 850, 2300, 96, 190); hand(rx, ry, rphi, 1.0, true); }
+  // lumière de rue (arrêtée au gel)
+  sweeps(w, 1);
+  // relecture : où était la main, en contour orange, pendant le gel (elle naît du point de départ du trajet)
+  if (t >= T.trace0 && t < T.rew0 + 0.5) {
+    const a = sm(T.trace0, T.trace0 + 0.5, t) * (1 - sm(T.rew0, T.rew0 + 0.45, t)), [gx, gy] = rimPt(HAND12.th, R + 2);
+    handGhost(gx, gy, HAND12.phi, HAND12.s, a);
+  }
+  // ---- relecture : le trajet de la main, en orange, pendant le gel ----
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (t >= T.trace0 - 0.01 && t < T.rew0 + 0.5) {
+    const k = sm(T.trace0, T.trace1, t), fade = 1 - sm(T.rew0, T.rew0 + 0.45, t);
+    const [ax, ay] = rimPt(HAND12.th, R + 2), toS = (x, y) => [540 + (x - 540) * s, 960 + (y - fy) * s];
+    const P0 = toS(ax, ay), P1 = toS(FLY[0] + 20, FLY[1] + 60), C = toS(560, 520);
+    const pt = u => [ (1 - u) * (1 - u) * P0[0] + 2 * (1 - u) * u * C[0] + u * u * P1[0], (1 - u) * (1 - u) * P0[1] + 2 * (1 - u) * u * C[1] + u * u * P1[1] ];
+    g.save(); g.globalAlpha = fade; g.setLineDash([2, 26]); g.lineCap = 'round'; g.strokeStyle = '#FF6B1A'; g.lineWidth = 14;
+    g.beginPath(); for (let i = 0; i <= 40; i++) { const p = pt(i / 40 * k); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); g.setLineDash([]);
+        if (k > 0) { const p = pt(k), q = pt(Math.max(0, k - 0.06)), an = Math.atan2(p[1] - q[1], p[0] - q[0]);
+      glow(p[0], p[1], 90, 'rgba(255,107,26,0.45)');
+      g.fillStyle = '#FF6B1A'; g.beginPath(); g.moveTo(p[0] + Math.cos(an) * 34, p[1] + Math.sin(an) * 34);
+      g.lineTo(p[0] + Math.cos(an + 2.5) * 30, p[1] + Math.sin(an + 2.5) * 30); g.lineTo(p[0] + Math.cos(an - 2.5) * 30, p[1] + Math.sin(an - 2.5) * 30); g.closePath(); g.fill(); }
+    g.restore();
+  }
+  // vignette ; pendant le gel, tout sauf la main s'assombrit un peu
+  const dim = frozen ? sm(T.freeze, T.freeze + 0.5, t) * (1 - sm(T.rew0 - 0.2, T.rew0, t)) : 0;
+  g.fillStyle = rad(540, 900, 380, 1250, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${0.62 + 0.15 * dim})`]]); g.fillRect(0, 0, 1080, 1920);
+  // ---- textes : au plus deux, aucun avant la réponse ----
+  if (window.SANS_TEXTE) return;   // images clés du test aveugle (R25 : sans texte)
+  if (t >= T.txt && t < T.rew0 + 0.4) {
+    const a = sm(T.txt, T.txt + 0.4, t) * (1 - sm(T.rew0, T.rew0 + 0.4, t));
+    g.save(); g.globalAlpha = a; g.font = '800 104px Inter, Helvetica, Arial, sans-serif'; g.textAlign = 'center';
+    g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 30; g.fillStyle = '#F4F1EA'; g.textAlign = 'right'; g.fillText('< 1/20 s', 1025, 200 + (1 - a) * 20);
+    g.restore();
+  }
+  if (t >= T.end0) words([['9', 'rgba(255,107,26,A)'], ['&', 'rgba(244,241,234,A)'], ['3', 'rgba(255,107,26,A)']], 470, T.end0, 150, 0.22);
+};
+window.timeline = () => ({ events: [
+  { name: 'seam', t: T.seam0 }, { name: 'bang', t: T.bang }, { name: 'freeze', t: T.freeze }, { name: 'trace', t: T.trace0 },
+  { name: 'txt', t: T.txt }, { name: 'rew', t: T.rew0 }, { name: 'grip_l', t: T.slide1 - 0.05 }, { name: 'grip_r', t: T.right1 - 0.05 },
+  { name: 'end', t: T.end0 }, { name: 'rep', t: T.rep0 }, { name: 'defl', t: T.defl0 }, { name: 'cut', t: T.DUR } ] });
+</script></body></html>
