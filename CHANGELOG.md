@@ -1,4 +1,5 @@
 # Historique
+- 23/11 : `editorial/prompt_reel_leviers.md` (pari + voix style court + orange qui suit la cause + humour léger, conflits réglés) ; `tools/voix_gemini.py` : mode style court par l'API Interactions (`"style"` dans script.json) ; test voix à l'aveugle (5 prises, même texte).
 - 23/11 : recherche « combler nos manques » (voix, humour, récit, dessin, investissement) : `recherche/2026-11-23_manques_voix_humour_recit.md` + notes ; fiches `prompt-voix-minimal`, `contrepoint-image-voix`, enrichies `spectateur-agit`, `orange-objet-cle`.
 - 23/11 : décortiquage du Reel @reedo.io « 16 reasons you're stuck below 10K views » (`recherche/reel_DfqpPBdgwO3/`) : la liste rapide fait l'exception sur un 2e compte ; fiche `liste-autodiagnostic`.
 - 23/11 : relecteur séparé = un fil Claude neuf (h 12:58) : `export.sh` prépare `/mnt/project-files/relectures/<film>/` et le fil fabricant demande au coordinateur un fil « Relire <film> » ; Gemini retiré de la chaîne (aide `--gemini`), plus de blocage automatique de l'export.
