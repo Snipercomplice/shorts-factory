@@ -42,3 +42,10 @@ Défauts nouveaux, vérifiés sur image : levier v2, 18-21,5 s, le pommeau n'est
   h voit les deux) ; si ça devient du bruit, relever le seuil.
 - Mesure de réussite proposée par le coordinateur : sur les 5 prochains films, h attrape moins de défauts que le
   relecteur.
+
+## Décision de h (23/11 12:58)
+« Je préfère que ce soit Claude qui relise dans un nouveau fil, le but est de sortir des reels de qualité qui percent. »
+Gemini sort de la chaîne (reste en aide `--gemini`). L'export prépare `/mnt/project-files/relectures/<film>/` ; le fil
+fabricant demande au coordinateur un fil « Relire <film> » ; le film part chez h avec son RELECTURE.md. Le blocage
+automatique de l'export disparaît (un script ne peut pas attendre un fil) : le passage par le fil de relecture tient à la
+procédure (skill film-canvas, mémoire du coordinateur).

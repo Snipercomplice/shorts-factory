@@ -1,33 +1,28 @@
 #!/usr/bin/env python3
-"""Relecteur séparé d'un film (h 23/11 11:51 « ok top » à la proposition : un relecteur qui n'a pas fabriqué le film).
+"""Relecteur séparé d'un film : un fil Claude neuf relit chaque film avant la demande de feu vert (h 23/11 11:51 « ok top »,
+puis 12:58 « je préfère que ce soit Claude qui relise dans un nouveau fil, le but est de sortir des reels de qualité qui
+percent »).
 
 Pourquoi : le fil qui fabrique un film est aussi celui qui dit qu'il est bon, et il ne voit pas ses propres trous (airbag v2
 « au niveau » mais incompréhensible, moteur qui monte en régime au point mort, « check your manual » à l'écran : trois
-défauts attrapés par h après coup). Le relecteur est un autre modèle (Gemini, via le proxy) qui REGARDE ET ÉCOUTE le
-rendu final, comme un spectateur sceptique, avec une seule question : qu'est-ce qui sonne faux, se lit mal ou est inexact ?
-Il ne voit ni le pitch, ni CONTROLE.md, ni l'auto-évaluation du fabricant : seulement le film, la légende et les sources
-si on les lui donne, et les contrôles bloquants des leçons (A2). Il n'ajoute aucune règle de fabrication.
+défauts attrapés par h après coup). Le relecteur est un fil Claude qui n'a pas fabriqué le film : il ne voit ni le pitch,
+ni CONTROLE.md, ni l'auto-évaluation, seulement le film (planches horodatées, son mesuré, le MP4 lui-même), la légende et
+les sources si on les donne. Une seule question : qu'est-ce qui sonne faux, se lit mal ou est inexact ? Aucune règle de
+fabrication en plus. Test à rebours : recherche/2026-11-23_relecteur_separe.md.
 
-Deux passages indépendants (un juge IA varie d'un passage à l'autre, leçon du 22/11) ; un défaut vu aux deux passages
-est marqué « 2/2 ». Le compte rendu RELECTURE.md se joint TOUJOURS au film envoyé à h (skill film-canvas).
-
-Usage :
-  python3 tools/relecteur.py film.mp4 [dossier_du_film] [--sources fichier.txt] [--legende fichier.txt]
-                             [--passages 2] [--sortie dossier]
-  → <sortie>/RELECTURE.md et <sortie>/relecture.json (sortie par défaut : dossier_du_film, sinon à côté du film).
-Code de sortie : 0 = aucun défaut grave ; 1 = au moins un défaut grave (ne pas demander de feu vert tel quel) ;
-                 3 = relecture impossible (aucun modèle n'a répondu) : RELECTURE.md dit « PAS RELU ».
-Appelé par tools/export.sh après l'encodage, sur Nom_Instagram.mp4. Un défaut grave bloque l'export tant que
-CONTROLE.md n'a pas de ligne « Relecture : réponse : … » (le fabricant corrige, ou répond par écrit et h voit les deux).
-Repli sans Gemini (quota épuisé, partagé entre les fils) :
-  python3 tools/relecteur.py film.mp4 --pour-claude DOSSIER
-  → DOSSIER/planche_N.jpg (2 images/s, horodatées), DOSSIER/son.txt (niveau et brillance du son par demi-seconde),
-    DOSSIER/BRIEF.md. On lance alors un agent Claude NEUF (qui n'a pas fabriqué le film) avec BRIEF.md pour seule
-    consigne ; il écrit RELECTURE.md au même format. Ne jamais faire la relecture soi-même dans le fil qui fabrique.
-Clé : en-tête x-goog-api-key injecté par le proxy dans le cloud (GEMINI_API_KEY ailleurs). Modèles : JUGE_MODELES.
-Coût Claude ≈ 0 (on lit le verdict) ; Gemini ≈ 2 appels vidéo par film.
+Usage (appelé par tools/export.sh après l'encodage, sur Nom_Instagram.mp4) :
+  python3 tools/relecteur.py film.mp4 essais/<nom> [--sources fichier.txt] [--legende fichier.txt]
+  → /mnt/project-files/relectures/<nom>/ : film.mp4, planche_N.jpg (2 i/s horodatées), son.txt (niveau, brillance,
+    graves par demi-seconde), BRIEF.md. Dossier partagé : le fil de relecture y lit et y écrit RELECTURE.md.
+  Puis le fil fabricant demande au coordinateur un fil « Relire <nom> » (message_coordinator, le chemin de BRIEF.md
+  et l'id du fil fabricant). Le film part chez h seulement avec ce RELECTURE.md, et ce qui a été corrigé ou la réponse
+  du fabricant. Jamais relire son propre film.
+  --dossier-partage DOSSIER : autre emplacement que /mnt/project-files/relectures/<nom>/ (hors projet).
+Aide hors chaîne : --gemini fait relire le film par Gemini via le proxy (son entendu, coût Claude ≈ 0) ; au test du 23/11
+les modèles lite n'ont rien vu (0/3) et les bons modèles étaient hors quota dès 11 h. Code 0 = aucun grave, 1 = grave,
+3 = pas relu. Clé : en-tête x-goog-api-key injecté par le proxy (GEMINI_API_KEY ailleurs). Modèles : JUGE_MODELES.
 """
-import argparse, base64, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import argparse, base64, shutil, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 # Pas de modèle « lite » : au test à rebours du 23/11, ils n'ont vu aucun des défauts (0/3) ; mieux vaut « PAS RELU ».
 MODELS = os.environ.get("JUGE_MODELES", "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash,"
@@ -187,7 +182,7 @@ def markdown(res):
     return "\n".join(l) + "\n"
 
 
-BRIEF = """# Relecture séparée (agent neuf)
+BRIEF = """# Relecture séparée (fil Claude neuf)
 
 Tu n'as pas fabriqué ce film et tu ne dois rien à son auteur. Tu ne vois ni le pitch ni son auto-évaluation.
 Matière : les planches `planche_*.jpg` de ce dossier (2 images par seconde, l'heure est écrite sur chaque image, lis-les
@@ -201,9 +196,11 @@ QU'EST-CE QUI SONNE FAUX, SE LIT MAL OU EST INEXACT ?
 d'après son.txt), puis confronte chaque plan à ces points. Ne signale que ce que tu as vu ou mesuré, avec le temps ; pas
 d'éloge, pas de souhait de style. « grave » = un spectateur ordinaire serait perdu, douterait de la chaîne ou s'en
 moquerait, ou serait mal informé ; ou un défaut technique mesurable. Sinon « mineur ». Rien à signaler = liste vide.
+Tu peux aussi tirer des images plus serrées de `film.mp4` (ffmpeg) pour vérifier un détail ; pour le son, `son.txt` et
+`python3 tools/ecoute_mix.py film.mp4 --carte carte.png` (dépôt shorts-factory) sont tes oreilles.
 Écris `RELECTURE.md` dans ce dossier : verdict (nombre de défauts graves), ce que tu as compris en une phrase, ce que
 tu as compris SANS le son (images et texte seuls), la liste des défauts (gravité · temps · genre · quoi · ce que pense
-le spectateur), puis le relevé.
+le spectateur), puis le relevé. Envoie ensuite le verdict et le chemin de RELECTURE.md au fil qui a fabriqué le film.
 """
 
 POINTS = """
@@ -256,12 +253,25 @@ def pour_claude(film, dossier, sources="", legende=""):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("film"); ap.add_argument("dossier", nargs="?")
-    ap.add_argument("--sources"); ap.add_argument("--legende"); ap.add_argument("--passages", type=int, default=2)
-    ap.add_argument("--sortie"); ap.add_argument("--pour-claude", metavar="DOSSIER")
+    ap.add_argument("--sources"); ap.add_argument("--legende")
+    ap.add_argument("--dossier-partage"); ap.add_argument("--pour-claude", metavar="DOSSIER", help="ancien nom de --dossier-partage")
+    ap.add_argument("--gemini", action="store_true"); ap.add_argument("--passages", type=int, default=2)
+    ap.add_argument("--sortie")
     a = ap.parse_args()
     lire = lambda p: open(p).read() if p and os.path.exists(p) else ""
-    if a.pour_claude:
-        print("brief et matière prêts :", pour_claude(a.film, a.pour_claude, lire(a.sources), lire(a.legende)))
+    if not a.gemini:
+        nom = os.path.basename(os.path.abspath(a.dossier)) if a.dossier else os.path.splitext(os.path.basename(a.film))[0]
+        d = a.dossier_partage or a.pour_claude or os.path.join("/mnt/project-files/relectures", nom)
+        os.makedirs(d, exist_ok=True)
+        for f in os.listdir(d):  # matière d'une version précédente
+            if f.startswith("planche_") or f in ("son.txt", "film.mp4"):
+                os.unlink(os.path.join(d, f))
+        if os.path.exists(os.path.join(d, "RELECTURE.md")):
+            os.replace(os.path.join(d, "RELECTURE.md"), os.path.join(d, "RELECTURE_precedente.md"))
+        shutil.copy(a.film, os.path.join(d, "film.mp4"))
+        pour_claude(a.film, d, lire(a.sources), lire(a.legende))
+        print(f"relecture prête : {d}/BRIEF.md\nÉTAPE SUIVANTE : demander au coordinateur un fil « Relire {nom} » (message_coordinator "
+              f"avec ce chemin et l'id de ce fil). Pas de feu vert demandé à h sans {d}/RELECTURE.md.")
         return 0
     sortie = a.sortie or a.dossier or os.path.dirname(os.path.abspath(a.film))
     os.makedirs(sortie, exist_ok=True)
@@ -269,7 +279,7 @@ def main():
         res = relire(a.film, lire(a.sources), lire(a.legende), a.passages)
     except RuntimeError as e:
         open(os.path.join(sortie, "RELECTURE.md"), "w").write(
-            f"# Relecture séparée — {os.path.basename(a.film)}\n\n**PAS RELU** : {e}. À relancer avant de demander le feu vert.\n")
+            f"# Relecture Gemini — {os.path.basename(a.film)}\n\n**PAS RELU** : {e}.\n")
         print(f"relecteur : PAS RELU ({e})", file=sys.stderr)
         return 3
     json.dump(res, open(os.path.join(sortie, "relecture.json"), "w"), ensure_ascii=False, indent=1)

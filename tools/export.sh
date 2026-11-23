@@ -2,9 +2,8 @@
 # usage : export.sh muet.mp4 mix.wav Nom_de_sortie dossier dossier_du_film
 #   dossier_du_film (essais/<nom>) : tools/verrou_regles.py doit y trouver CONTROLE.md complet et comparaison_gagnants.jpg,
 #   sinon rien n'est encodé (h 22/11 : les règles établies ne se sautent pas). Format hors Reels : SANS_VERROU="raison".
-#   Après l'encodage, tools/relecteur.py (relecteur séparé, h 23/11) regarde et écoute Nom_Instagram.mp4 et écrit
-#   dossier_du_film/RELECTURE.md, à joindre au film envoyé à h. Défaut grave = sortie 1 tant que CONTROLE.md n'a pas
-#   de ligne « Relecture : réponse : … » ; relecteur indisponible (quota) = avertissement, RELECTURE.md dit « PAS RELU ».
+#   Après l'encodage, tools/relecteur.py (h 23/11) prépare /mnt/project-files/relectures/<nom>/ (film, planches, son,
+#   BRIEF.md) pour un fil Claude neuf demandé au coordinateur ; pas de feu vert demandé à h sans son RELECTURE.md.
 # Sorties : Nom_YouTube_60fps.mp4 (12 Mbit/s), Nom_Instagram.mp4 = Nom_Snapchat.mp4 (30 i/s, 8 Mbit/s),
 #           Nom_TikTok.mp4 (30 i/s, 2 passes, ≤ 9,8 Mo : l'import web TikTok depuis le Mac bloque au-delà de 10 Mo,
 #           leçon du 23/10 ; TikTok recompresse de toute façon vers ~2 Mbit/s).
@@ -49,20 +48,7 @@ done
 rm -f "$OUT/_a.wav" "$OUT"/_tk*
 ls -la "$OUT"
 
-# Relecteur séparé (h 23/11) : un autre modèle, qui n'a vu ni le pitch ni CONTROLE.md, regarde et écoute le rendu final.
+# Relecteur séparé (h 23/11) : matière pour un fil Claude neuf, qui n'a vu ni le pitch ni CONTROLE.md.
 if [ -z "$SANS_VERROU" ]; then
-  set +e
-  python3 "$(dirname "$0")/relecteur.py" "$OUT/${N}_Instagram.mp4" "$FILM"; RC=$?
-  set -e
-  if [ "$RC" = 3 ]; then
-    python3 "$(dirname "$0")/relecteur.py" "$OUT/${N}_Instagram.mp4" --pour-claude "$FILM/relecture"
-    echo "AVERTISSEMENT : Gemini indisponible. Lancer un agent Claude NEUF avec $FILM/relecture/BRIEF.md pour seule consigne ; son RELECTURE.md part avec le film chez h"
-  elif [ "$RC" != 0 ]; then
-    if grep -qiE "^[-*|[:space:]]*Relecture[[:space:]]*:[[:space:]]*réponse[[:space:]]*:.{20,}" "$FILM/CONTROLE.md" 2>/dev/null; then
-      echo "relecture : défaut(s) grave(s), réponse écrite dans CONTROLE.md ; joindre RELECTURE.md au film pour h"
-    else
-      echo "RELECTEUR : défaut(s) grave(s) dans $FILM/RELECTURE.md. Corriger et réexporter, ou écrire « Relecture : réponse : … » dans CONTROLE.md. Ne pas envoyer à h tel quel."
-      exit 1
-    fi
-  fi
+  python3 "$(dirname "$0")/relecteur.py" "$OUT/${N}_Instagram.mp4" "$FILM" || echo "AVERTISSEMENT : matière de relecture non préparée"
 fi

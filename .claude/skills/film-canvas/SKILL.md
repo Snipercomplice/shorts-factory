@@ -209,12 +209,12 @@ idée nouvelle ; elle se dit à h avec ce défaut.
    ou décalé sans que Claude l'ait vu dans la mesure.
 7. Habillage (carton, texte) seulement s'il apporte, dans la zone sûre, une phrase vraie. Export :
    `bash tools/export.sh muet.mp4 mix.wav Nom dossier`.
-8. **Relecteur séparé** (h 23/11) : l'export lance `tools/relecteur.py`, un autre modèle qui regarde et écoute le rendu
-   sans pitch ni CONTROLE.md (avec son, puis muet). `RELECTURE.md` se joint TOUJOURS au film envoyé à h, avec ce qui a
-   été corrigé ou la réponse écrite (« Relecture : réponse : … » dans CONTROLE.md). Ne pas discuter un défaut avec soi-même :
-   le corriger, ou laisser h trancher sur pièce. Gemini hors quota : l'export prépare `essais/<film>/relecture/BRIEF.md` (planches 2 i/s + son
-   mesuré) ; lancer un agent Claude NEUF avec ce seul brief, jamais relire soi-même. Ce relecteur attrape les incohérences
-   (son contre état du moteur, objet qui disparaît, jauge qui contredit la phrase) ; il ne remplace pas le goût de h.
+8. **Relecteur séparé : un fil Claude neuf** (h 23/11 12:58). L'export prépare `/mnt/project-files/relectures/<nom>/`
+   (film, planches 2 i/s, son mesuré, `BRIEF.md`). Demander alors au coordinateur (`message_coordinator`) un fil
+   « Relire <nom> » avec le chemin de `BRIEF.md` et l'id de ce fil. Le film part chez h seulement avec son
+   `RELECTURE.md`, et pour chaque défaut grave : corrigé, ou la réponse écrite (« Relecture : réponse : … » dans
+   CONTROLE.md). Jamais relire son propre film. Ce relecteur attrape les incohérences (son contre état du moteur,
+   objet qui disparaît, jauge qui contredit la phrase) ; il ne remplace pas le goût de h.
 
 Techniques Canvas éprouvées (fbm, flou d'arrière-plan, bloom, pièges de `soft()`, sprites, silhouettes) :
 `techniques_canvas.md`.
