@@ -8,7 +8,7 @@ Le savoir du projet est en prose : 15 pages de bibliothèque, ~40 analyses dans 
 Il faut donc trois choses : une **unité** (la fiche), une **adresse** (l'étape de la recette et le type de sujet), et une **boucle** qui dit si la fiche a marché (les stats à H+24).
 
 ## 2. Qui est « le moteur »
-Aujourd'hui, les Reels qui sortent sont faits à la main par un fil Claude (skill `film-canvas`, recette en six étapes), pas par `moteur_scripts.py` ni `moteur_realisateur.py` (peu utilisés depuis le 19/11). La base sert donc d'abord **le fil Claude qui produit**, et ensuite les scripts :
+Aujourd'hui, les Reels qui sortent sont faits à la main par un fil Claude (skill `film-canvas`, recette en dix règles du 23/11), pas par `moteur_scripts.py` ni `moteur_realisateur.py` (peu utilisés depuis le 19/11). La base sert donc d'abord **le fil Claude qui produit**, et ensuite les scripts :
 - **fil Claude** : au pitch et à chaque étape, `python3 tools/procedes.py brief --sujet …` (ou `etape N`) ; il lit 2 à 3 Ko par étape (une quinzaine pour le brief entier) au lieu de relire la bibliothèque et le journal ;
 - **moteur à scripts** : ses prompts reçoivent les fonctions des fiches des étapes 2 à 5 (`bloc_procedes`, d'après `"types"` du pitch) ;
 - **moteur réalisateur** : ses règles sont du code (R-coupe, R-creux…) ; les fiches `coupe-objet` et `creux-puis-pic` en portent la preuve. Rien à brancher tant qu'il ne sert pas.
