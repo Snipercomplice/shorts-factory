@@ -95,7 +95,7 @@ function ouverture(t) {
 
 // ---------- LA COURSE : deux couloirs identiques, même côte, même voiture ; une seule différence (N / D) ----------
 // Géographie : vue de côté, la côte descend de gauche (crête) à droite (vallée). Panneau N en haut, panneau D en bas.
-const PANEL = { N: 300, D: 960 }, PH = 600;              // y du haut de chaque panneau, hauteur
+const PANEL = { N: 250, D: 890 }, PH = 600;              // y du haut de chaque panneau, hauteur
 const SLOPE = [[70, 150], [900, 470]];                   // route, en coordonnées du panneau (crête -> vallée)
 const roadY = x => lerp(SLOPE[0][1], SLOPE[1][1], cl((x - SLOPE[0][0]) / (SLOPE[1][0] - SLOPE[0][0])));
 const ANG = Math.atan2(SLOPE[1][1] - SLOPE[0][1], SLOPE[1][0] - SLOPE[0][0]);
@@ -130,6 +130,7 @@ function panelBg(y0, seed, glow) {
   g.fillStyle = '#2A2F36'; g.fillRect(sx - 3, sy, 6, 70);
   g.save(); g.translate(sx, sy); g.rotate(Math.PI / 4); rr(-28, -28, 56, 56, 6, '#E8B923'); g.restore();
   g.font = '900 20px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1A1A1A'; g.fillText('7%', sx, sy + 1);
+  g.font = '700 24px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.fillStyle = 'rgba(244,241,234,0.65)'; g.fillText('Same hill: 1 mile · 7% · 40 mph', 72, 44);
   if (glow > 0) { g.fillStyle = `rgba(255,107,26,${0.06 * glow})`; g.fillRect(40, 0, 1000, PH); }
   g.restore();
   g.save(); g.strokeStyle = glow > 0 ? `rgba(255,107,26,${0.25 + 0.5 * glow})` : 'rgba(255,255,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.roundRect(40, y0, 1000, PH, 34); g.stroke(); g.restore();
@@ -178,8 +179,10 @@ function gauge(y0, ml, hidden, al, zero) {
   if (!hidden) { const f = cl(ml / 40) * (h - 10);
     if (f > 0.5) { g.save(); shadow(24, 'rgba(255,107,26,0.8)'); rr(x - w / 2 + 6, top + h - 5 - f, w - 12, f, 10, ORANGE); g.restore(); noShadow();
       g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(x - w / 2 + 14, top + h - 5 - f + 6, 8, Math.max(0, f - 12)); } }
-  // icône pompe au-dessus, valeur en dessous
-  g.fillStyle = 'rgba(244,241,234,0.7)'; rr(x - 16, top - 62, 26, 38, 4, 'rgba(244,241,234,0.7)'); g.strokeStyle = 'rgba(244,241,234,0.7)'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + 10, top - 54); g.lineTo(x + 22, top - 46); g.lineTo(x + 22, top - 30); g.stroke();
+  // ce que mesure l'éprouvette, dit dès qu'elle apparaît : l'essence BRÛLÉE (relecture 23/11 : une pompe se lisait « réservoir »)
+  g.save(); g.translate(x, top - 52); shadow(14, 'rgba(255,107,26,0.8)'); g.fillStyle = ORANGE;
+  g.beginPath(); g.moveTo(0, -24); g.bezierCurveTo(16, -6, 18, 10, 0, 18); g.bezierCurveTo(-18, 10, -16, -6, 0, -24); g.fill(); g.restore(); noShadow();
+  g.font = '800 26px Inter, Arial, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(244,241,234,0.85)'; g.fillText('GAS BURNED', x - 34, top - 52);
   const s = hidden ? '?? mL' : `${Math.round(ml)} mL`;
   txt(s, x, top + h + 50, 50, hidden ? 'rgba(244,241,234,0.75)' : (zero ? CREAM : ORANGE), 1, 900);
   g.restore();
@@ -216,7 +219,7 @@ function course(t, al) {
   g.save(); g.globalAlpha = al * (t > 18.4 ? 1 - 0.6 * ss(18.4, 19, t) : lerp(1, 0.75, ss(10, 10.6, t)));
   panelBg(PANEL.N, 3, t < 10.2 && t > 3 ? 0.6 : 0);
   const brakeN = t > 4.5 && t < 10 ? (Math.sin(t * 2.3) > 0.1 ? 1 : 0.15) : 0;        // sans frein moteur, il faut freiner
-  g.save(); g.beginPath(); g.roundRect(40, PANEL.N, 1000, PH, 34); g.clip(); sedan(nX(t), PANEL.N, { t, puff: t > 2.6 ? 1 : 0, brake: brakeN }); g.restore();
+  g.save(); g.beginPath(); g.roundRect(40, PANEL.N, 1000, PH, 34); g.clip(); sedan(nX(t), PANEL.N, { t, puff: t > 2.6 && t < 10 ? 1 : (t >= 10 && t < 10.6 ? 1 - ss(10, 10.6, t) : 0), brake: brakeN }); g.restore();
   gauge(PANEL.N, ML * fN, false, 1, false);
   g.restore();
   // panneau D
@@ -255,7 +258,7 @@ window.draw = t => {
   if (creux > 0) { g.fillStyle = `rgba(0,0,0,${0.35 * creux})`; g.fillRect(0, 0, 1080, 1920); }
   if (punch > 0) {   // le temps fort : le panneau D s'éclaire, « 0 mL » tamponné en grand
     g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(935, PANEL.D + 390, 20, 900, [[0, `rgba(255,140,60,${0.55 * punch})`], [1, 'rgba(255,140,60,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
-    const sc = 1.4 - 0.4 * ss(14.6, 14.8, t); g.save(); g.translate(540, PANEL.D + 250); g.scale(sc, sc); txt('0 mL', 0, 0, 190, CREAM, punch, 900); g.restore();
+    const sc = 1.4 - 0.4 * ss(14.6, 14.8, t); g.save(); g.translate(540, PANEL.D + 250); g.scale(sc, sc); txt('0 mL', 0, 0, 190, CREAM, punch, 900); txt('burned', 0, 120, 64, ORANGE, punch, 900); g.restore();
   }
   // les lettres volent du levier aux étiquettes (2,0-3,0), puis restent en étiquettes
   if (t >= 2.0 && t < 3.0) { const u = ss(2.0, 3.0, t); fly('N', [GATE.x, GATE.y0 + 2 * GATE.dy], [129, PANEL.N + 502], u, 1); fly('D', [GATE.x, GATE.y0 + 3 * GATE.dy], [129, PANEL.D + 502], u, 1); }

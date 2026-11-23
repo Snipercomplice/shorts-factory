@@ -20,7 +20,7 @@ Procédés : devine-dabord-mesure, gros-plan-objet-0s, jauge-liee-au-geste
 | R13 | fait : 0 mL tamponné à 14,6 s puis « Stay in D » : la réponse au pari de 0 s |
 | R14 | sans objet : format test hors recette (h 23/11 « Essaie 1 reel » sur le lot « Devine d'abord ») |
 | R15 | fait : film montré à h avant toute programmation ; rien n'est programmé |
-| R16 | fait : phrase, ouverture et premier texte du pitch repris tels quels ; ajout du tampon 0 mL (temps fort) signalé à h |
+| R16 | fait : phrase, ouverture et premier texte du pitch repris tels quels ; ajouts signalés à h : tampon « 0 mL burned » (temps fort), jauge nommée « GAS BURNED » et distance « Same hill: 1 mile · 7% · 40 mph » (relecture du 23/11), moteur audible aussi côté D (entraîné, sans goutte) |
 | R17 | fait : main du conducteur sur le levier en gros plan à 0 s |
 | R18 | fait : éprouvette d'essence par couloir, qui monte côté N et reste vide côté D |
 | R19 | fait : étiquettes N Neutral / D Drive, valeurs en mL |

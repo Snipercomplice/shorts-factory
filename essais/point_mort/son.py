@@ -38,7 +38,11 @@ def main():
     poser(fx, loop * env[:, None], t0, 0, None, 0, fi=0.01, fo=0.2)
     # une goutte tous les 3 mL
     for i, t in enumerate(EV.get("goutte", [])): poser(fx, ping(880 + 20 * i, 0.18, 22, 0.1), t, 0, None, -21)
-    # côté D : moteur muet ; léger souffle de roulement
+    # côté D : le moteur tourne aussi (entraîné par les roues, régime un peu plus haut) mais AUCUNE goutte : ce qui change, c'est l'essence
+    t0d, t1d = EV["roule_d"][0] - 0.3, EV["zero"][0] + 0.3
+    lpd = boucle(eng, 6.0, 9.0, int((t1d - t0d + 0.6) * SR), 0.4); lpd /= rms(lpd)
+    envd = courbe([(0, -60), (0.4, -23), (t1d - t0d - 0.3, -23), (t1d - t0d + 0.4, -60)], np.arange(len(lpd)) / SR)
+    poser(fx, lpd * envd[:, None], t0d, 0, None, 0, fi=0.01, fo=0.2, vitesse=1.25)
     for t in EV.get("roule_d", []): poser(fx, whoosh(4.0, 150, 1200, seed=3), t, 0, None, -27)
     # le 0 mL
     for t in EV["zero"]: poser(fx, ping(1046.5, 0.6, 7), t, 0, None, -13); poser(fx, ping(1568.0, 0.8, 6), t + 0.12, 0, None, -15)
