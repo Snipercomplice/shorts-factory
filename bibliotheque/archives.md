@@ -14,3 +14,4 @@ Documents remplacés, gardés pour l'historique. En cas de conflit, le brief gag
 | [docs/tiktok_api.md](../docs/tiktok_api.md), [docs/programmation_chrome.md](../docs/programmation_chrome.md) | TikTok abandonné ; publication par GitHub Actions |
 | [docs/routine_quotidienne.md](../docs/routine_quotidienne.md) | consigne de la routine 7 h 40 |
 | [essais/retro_v2/CONTROLE.md](../essais/retro_v2/CONTROLE.md), [essais/retro_v2/spectateur/compte_rendu.md](../essais/retro_v2/spectateur/compte_rendu.md) | rétroviseur v2 (test forme volant v2), archivé en pause par h 19/11 18:15Z |
+| [Archive de la mémoire](/mnt/project-files/memoire_archive.md) | ce qui sort de l'index mémoire, daté et en entier (grep) |

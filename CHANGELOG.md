@@ -1,4 +1,5 @@
 # Historique
+- 23/11 : 72 Reels publiés recodés à l'aveugle (`tools/codage_aveugle.py`, `recherche/2026-11-23_codage_aveugle_reels.md`) : gros plan d'objet à 0 s seul trait qui passe la correction (confondu avec l'époque) ; coupe pas nécessaire ; main à 0,3 s, fausse solution jouée, « 0 flop sur 20 » réfutés ; 10 fiches mises à jour, 2 nouvelles (69 fiches).
 - 23/11 : routine : stats relancées (`analyste.py`, médianes IG 55 % regardé, 1,0 ‰ partages, n = 70 ; 258 abonnés) ; bilans H+24 compteur et clé partie consignés dans `bord.jsonl`.
 - 22/11 : analyse du Reel @albert.olgaard « 8 Claude systems instead of playing GTA 6 » (recherche/reel_DgDcInpMByI) : 2 fiches procédés (événement de la semaine, liste trop dense à revoir) ; `decortiquer_compte_ig.py` lit « 191k » et une case vide.
 - 22/11 : base des procédés remplie à 67 fiches : les mécanismes du 15/11 (`editorial/mecanismes.md`) et les Reels décortiqués (`recherche/reel_*`) passés en fiches.
