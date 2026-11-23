@@ -104,6 +104,7 @@ node tools/rendu_html.mjs scene.html sortie.mp4 --fps 30 --timeline tl.json   # 
 <script src="../../tools/univers_canvas.js">           # univers commun des Reels film-canvas : raton, papa, berline, route, station, pompe (pièces à composer en plans neufs)
 <script src="../../tools/style_dirige.js">           # style dirigé : DIR.finir(t, {lumieres, halo, ...}) pose noir, sources de lumière, halo, poussière, vignette, grain par-dessus un plan (essai 23/11, essais/style_dirige/)
 python3 tools/controle_film.py film.mp4 --coupes 3.9,6.9 --planche raccords.png   # contrôle mesuré d'un film exporté : saut à chaque coupe, sauts hors coupe, images figées, secondes immobiles, zone la plus lumineuse (--lum)
+python3 tools/oeil.py film.mp4   # ce que l'œil accepte : à-coups, sauts de regard, vitesse du regard par 10 s (repères dans l'en-tête)
 python3 tools/montage.py decoupage.json sortie.mp4      # montage de médias réels indexés (photos, vidéos de banques) → MP4 muet ; --planche, --image, --manifeste
 python3 tools/test_chaine_fixe.py [--qa]                # tests de régression des contrôles
 ```

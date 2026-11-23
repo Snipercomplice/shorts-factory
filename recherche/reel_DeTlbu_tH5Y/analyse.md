@@ -121,3 +121,7 @@ Exemples muets, 7,5-8 s chacun, `essais/direction/` (vidéos dans `/mnt/project-
 2. `ex2_point_mort` : en N, les gouttes d'essence passent à travers la lettre et remplissent le compteur ; le N se courbe en D, les gouttes en l'air sont ravalées, le compteur se fige à 33 mL et devient la phrase.
 3. `ex3_levier` : le levier refuse de quitter P ; le choc devient une onde qui descend le câble jusqu'à la pédale ; le pied appuie, l'onde remonte, le verrou se retire, le levier glisse en D ; « It was waiting for your foot. »
 Limites : pas de son ; mains et pied encore simples (dessin à monter au niveau final avant tout film) ; non figé en règle (h).
+
+## 9. Ce que l'œil accepte (h 21:21-21:22)
+Verdict de h sur les exemples : point mort clair (finitions à faire) ; rétro « un peu confus » (la carte semble faire apparaître les lignes) ; levier faible. Leçon : une transformation fluide ne suffit pas, elle doit suggérer la vraie cause (fiche `transformation-suit-la-cause`).
+Mesure du regard (`tools/oeil.py`, centre du mouvement image par image) : sauts de regard par 10 s : crayon 3,0, méduse 4,9, exemples 1,2-4,0, point mort v4 2,3, passager v4 8,2, rétro publié 15,2 ; vitesse p95 : 2,1-3,6 chez eux et dans les exemples, 4,5 passager, 6,2 rétro. Section « Ce que l'œil accepte » ajoutée au skill film-canvas (essai, pas verrou).
