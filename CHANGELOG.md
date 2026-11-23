@@ -1,4 +1,5 @@
 # Historique
+- 23/11 : analyse du Reel @jun_yuh « Storytelling psychology » (recherche/reel_DfeBt8mBhKc) : histoire = sujet + point de vue ; sans effet attendu sur nos vues, pertinent pour nos 258 abonnés sur ≈ 764 k vues ; 1 fiche procédé en test (croyance-recurrente).
 - 23/11 : analyse du Reel @jamiesmasteryofficial « One million subs from one video » (recherche/reel_DgCsMkXoy4A) : Reel-tunnel sans méthode, rien à adopter ; 1 fiche procédé en test (inconnu-qui-est-moi ; 81 fiches).
 - 23/11 : 72 Reels publiés recodés à l'aveugle (`tools/codage_aveugle.py`, `recherche/2026-11-23_codage_aveugle_reels.md`) : gros plan d'objet à 0 s seul trait qui passe la correction (confondu avec l'époque) ; coupe pas nécessaire ; main à 0,3 s, fausse solution jouée, « 0 flop sur 20 » réfutés ; 10 fiches mises à jour, 2 nouvelles (69 fiches).
 - 23/11 : routine : stats relancées (`analyste.py`, médianes IG 55 % regardé, 1,0 ‰ partages, n = 70 ; 258 abonnés) ; bilans H+24 compteur et clé partie consignés dans `bord.jsonl`.
