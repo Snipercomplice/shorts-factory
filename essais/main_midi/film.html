@@ -14,6 +14,7 @@ const cv = document.getElementById('c'), OUT = cv.getContext('2d'), TAU = Math.P
 const mk = () => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; return c; };
 const SCN = mk(), ACC = mk(), LAY = mk(), FR = mk(), P3 = [mk(), mk(), mk()];
 let g = SCN.getContext('2d');
+window.STYLE = window.STYLE || 'neon';   // h 24/11 17:57 « go halo » : corps en silhouette à bords lumineux (--set STYLE=real pour la peau)
 </script>
 <script src="ab/_lib.js"></script>
 <script>

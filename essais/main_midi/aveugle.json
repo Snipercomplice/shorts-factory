@@ -2,21 +2,21 @@
  "ok": true,
  "images": [
   {
-   "image": "essais/main_midi/img4/t1_00.png",
+   "image": "essais/main_midi/img4_halo/t1_00.png",
    "attendu": "a driver's hands on a steering wheel, shown three ways stacked | three different ways to hold the steering wheel are compared | inside a car",
    "vu": {
-    "who": "no person visible besides cartoon-like driver hands",
-    "what": "Hands are shown in different positions on a car steering wheel.",
+    "who": "hands on a steering wheel",
+    "what": "hands are shown in three different steering wheel positions.",
     "where": "inside a car",
-    "focus": "the watch on the wrist",
-    "meaning": "The image demonstrates correct hand placement on a steering wheel.",
+    "focus": "the hands and steering wheel",
+    "meaning": "the image illustrates proper hand placement on a steering wheel.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer successfully identified the driver's hands, the different steering wheel positions, and the car interior."
+    "why": "The viewer successfully identified the hands on the steering wheel, the three different positions being compared, and the location inside the car."
    },
    "ok": true,
    "modeles": [
@@ -25,21 +25,21 @@
    ]
   },
   {
-   "image": "essais/main_midi/img4/t12_84.png",
+   "image": "essais/main_midi/img4_halo/t12_84.png",
    "attendu": "a driver | an airbag bursts out of the steering wheel in a crash, under the driver's hand | inside a car at night",
    "vu": {
-    "who": "A driver or person inside a car",
-    "what": "An airbag has deployed during an accident or sudden stop.",
-    "where": "Inside a car at night",
-    "focus": "The deployed airbag and the hand",
-    "meaning": "Safety features like airbags protect drivers during collisions.",
-    "unclear": ""
+    "who": "A person inside a vehicle",
+    "what": "An airbag has deployed in front of the driver's hand during a collision.",
+    "where": "Inside a car cabin at night",
+    "focus": "The deployed white airbag and the hand hovering over it",
+    "meaning": "The image shows the immediate moment of a car crash where the safety airbag deploys.",
+    "unclear": "The exact speed or model of the cars involved"
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the airbag deployment during a crash, and the car interior at night."
+    "why": "The viewer accurately identified the driver, the airbag deployment during a crash, and the car interior at night."
    },
    "ok": true,
    "modeles": [
@@ -48,25 +48,25 @@
    ]
   },
   {
-   "image": "essais/main_midi/img4/t23_60.png",
+   "image": "essais/main_midi/img4_halo/t23_60.png",
    "attendu": "a driver | an airbag has inflated out of the steering wheel between the driver's two hands | inside a car at night",
    "vu": {
-    "who": "Driver",
-    "what": "An inflated airbag has deployed in front of the driver.",
-    "where": "Inside a car",
-    "focus": "The deployed white airbag",
-    "meaning": "The image demonstrates the safety feature of a car airbag deploying during a sudden stop or collision.",
+    "who": "A person, visible only by their hands and arms.",
+    "what": "An airbag has deployed in front of a driver at night.",
+    "where": "Inside a vehicle on a city road at night.",
+    "focus": "The large, white, inflated airbag.",
+    "meaning": "The image represents a car accident and the activation of safety measures.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the deployed airbag, and the interior of the car."
+    "why": "The viewer successfully identified the driver's presence, the deployed airbag, and the vehicle interior at night."
    },
    "ok": true,
    "modeles": [
-    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview",
     "gemini-3.5-flash-lite"
    ]
   }
