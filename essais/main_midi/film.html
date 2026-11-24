@@ -1,0 +1,295 @@
+<!doctype html>
+<!-- Reel v4 « la main à midi » (en_ep102_handontop, h 24/11 15:45 « fais-moi le Reel complet prêt à livrer »).
+     Plan : trois volants en trois bandes empilées (une main en haut, 10 h 10, 9 h 15) ; « Pick one » tenu ; on entre dans chacun et
+     l'airbag part : la main en haut est renvoyée dans l'objectif, 10-2 projette les deux bras, 9-3 s'ouvre entre les bras.
+     Mouvement corrigé (essais/main_midi/ab, recherche/fluidite_mains_2026-11-24) : temps remappé (ralenti en rampe, jamais à 0),
+     flou d'accumulation autour des coups, poignets qui cassent, doigts décalés, approche en 1/z, tremblement en bruit qui s'éteint,
+     poudre sur l'horloge réelle, passages d'un volant à l'autre par zoom continu (le lien entre les trois est l'info).
+     Voix : voix4/voix_montee.wav (voix4/montage.py). Source : sources/nhtsa_steering_techniques.txt.
+     Rendu : node tools/rendu_html.mjs essais/main_midi/film.html essais/main_midi/muet.mp4 --timeline essais/main_midi/timeline4.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const cv = document.getElementById('c'), OUT = cv.getContext('2d'), TAU = Math.PI * 2;
+const mk = () => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; return c; };
+const SCN = mk(), ACC = mk(), LAY = mk(), FR = mk(), P3 = [mk(), mk(), mk()];
+let g = SCN.getContext('2d');
+window.STYLE = window.STYLE || 'neon';   // h 24/11 17:57 « go halo » : corps en silhouette à bords lumineux (--set STYLE=real pour la peau)
+</script>
+<script src="ab/_lib.js"></script>
+<script>
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+const ease = (a, b, x) => { const u = cl((x - a) / (b - a)); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const decel = (a, b, x) => 1 - Math.pow(1 - cl((x - a) / (b - a)), 3);
+const nz = (x, s) => Math.sin(x * 1.7 + s) * 0.5 + Math.sin(x * 2.9 + s * 2.3) * 0.3 + Math.sin(x * 5.3 + s * 0.7) * 0.2;
+// ---------------- partition (secondes du film ; mots de voix4/mots_A.txt + décalages de voix4/montage.py) ----------------
+const T = {
+  lit: [1.84, 2.96, 3.84],          // chaque volant s'éclaire quand il est nommé
+  pick: 4.94,                        // « Pick one. » : les trois respirent, image tenue jusqu'au zoom
+  mine: 6.88,                        // « I was the first one » : le premier volant prend le contour orange
+  in1: [8.05, 9.15],                 // zoom continu dans le volant 1
+  seam1: 11.0, bang1: 12.78, face1: 17.46,     // la couture converge sous le poignet ; coup sur « wrist » ; main dans l'objectif sur « face »
+  out1: [17.62, 18.15], in2: [18.15, 18.75],   // on ressort, on entre dans le volant 2
+  bang2: 20.12, face2: 21.0,
+  out2: [21.15, 21.6], in3: [21.6, 22.1],
+  bang3: 23.32,
+  out3: [24.9, 25.75],               // on ressort sur les trois ; « 9 & 3 » ; « That's the one it leaves alone »
+  DUR: 27.6
+};
+window.DUR = T.DUR;
+
+// ---------------- scénarios : une prise de volant chacun, avec son horloge d'action ----------------
+const BAGC = [540, 1235], BAGK = 1.38;                 // le vrai sac est plus large que le volant
+const rimPt = (th, r = RX) => [WC[0] + r * Math.cos(th), WC[1] + (RY / RX) * r * Math.sin(th)];
+function makeSpeed(B, slow, slope) { return c => c < B + 0.09 ? 1 : c < B + 0.33 ? lerp(1, slow, 1 - Math.pow(1 - (c - B - 0.09) / 0.24, 3)) : slow + slope * (c - B - 0.33); }
+function integ(sp) { const tab = []; let tau = 0; for (let i = 0; i <= T.DUR * 600 + 60; i++) { tab.push(tau); tau += sp(i / 600) / 600; }
+  return c => { const f = cl(c, 0, T.DUR + 0.09) * 600, i = Math.floor(f); return lerp(tab[i], tab[i + 1], f - i); }; }
+const SC = [
+  { B: T.bang1, seam0: T.seam1, face: T.face1, sp: makeSpeed(T.bang1, 0.09, 0.012) },
+  { B: T.bang2, seam0: T.bang2 - 0.7, face: T.face2, sp: makeSpeed(T.bang2, 0.32, 0.0) },
+  { B: T.bang3, seam0: T.bang3 - 0.7, face: null, sp: makeSpeed(T.bang3, 0.30, 0.25) },
+];
+SC.forEach(s => { s.tau = integ(s.sp); s.D = s.face ? s.tau(s.face) - s.tau(s.B) - 0.012 : 0.4; });
+// fin de chaque scène : l'image figée que garde sa vignette
+const FREEZE = [T.bang1 + 0.55, T.face2 + 0.05, T.out3[0]];   // image gardée dans chaque bande une fois vue
+
+// ---------------- état d'une main ----------------
+// mode 'top' : main gauche posée en haut de la jante (doigts derrière la jante) ; mode 'grip' : main sur le côté de la jante
+function airState(sc, c) {
+  const s = SC[sc].tau(c) - SC[sc].tau(SC[sc].B); let k = 0, osc = 0;
+  if (c > SC[sc].B) { if (s < 0.025) k = Math.pow(s / 0.025, 0.6); else { osc = Math.exp(-(s - 0.025) * 14) * Math.sin((s - 0.025) * 55); k = 1 + 0.08 * osc; } }
+  // le sac se vide un peu ensuite (scène 3 : on a le temps de le voir)
+  if (sc === 2 && c > SC[2].B + 0.8) k *= 1 - 0.1 * sm(SC[2].B + 0.8, SC[2].B + 2.2, c);
+  return { s, k, osc };
+}
+function hands(sc, c) {
+  const A = airState(sc, c), s = A.s, H = [];
+  if (sc === 0) {
+    const x = c > SC[0].B ? cl((s - 0.012) / SC[0].D) : 0, u = 1 - Math.pow(1 - x, 1.5), z = lerp(1, 0.16, u);
+    const P0 = [540, 1105], P1 = [430, 640], P2 = [500, 760];
+    const hx = (1 - u) * (1 - u) * P0[0] + 2 * (1 - u) * u * P1[0] + u * u * P2[0], hy = (1 - u) * (1 - u) * P0[1] + 2 * (1 - u) * u * P1[1] + u * u * P2[1];
+    const bend = -0.85 * (1 - Math.exp(-x * 14)) * Math.exp(-x * 1.3) + 0.08 * Math.sin(x * 9) * Math.exp(-x * 3);   // main molle : le poignet traîne derrière l'avant-bras
+    H.push({ side: 'L', mode: 'top', hx, hy, hs: 0.9 / z, bend, E: [lerp(230, 140, u), lerp(2000, 1760, u)], x, u,
+      spread: kk => { const y = cl((x - 0.02 - (3 - kk) * 0.025) / 0.22); return 0.12 + 0.5 * (1 + 2.2 * Math.pow(y - 1, 3) + 1.2 * Math.pow(y - 1, 2)); },
+      curl: kk => 0.32 + 0.68 * (1 - cl((x - 0.01 - (3 - kk) * 0.02) / 0.16)) });   // doigts relâchés, pas une main qui salue
+  } else {
+    // calcul dans l'espace de la main gauche ; la droite est la même main vue dans un miroir (θ → π − θ)
+    const th = sc === 1 ? [-Math.PI * 5 / 6, -Math.PI / 6] : [Math.PI, 0];
+    ['L', 'R'].forEach((side, i) => {
+      const t0 = side === 'L' ? th[i] : Math.PI - th[i], R0 = rimPt(t0), dir = [Math.cos(t0), (RY / RX) * Math.sin(t0)], dl = Math.hypot(...dir), hs0 = 0.86;
+      // poignet à l'intérieur du volant, jointures au bord intérieur de la jante, doigts qui passent derrière
+      let hx = R0[0] - dir[0] / dl * 112 * hs0, hy = R0[1] - dir[1] / dl * 112 * hs0, hs = hs0, bend = 0, x = 0, u = 0;
+      let E = sc === 1 ? [330, 2060] : [300, 2060];
+      if (sc === 1 && c > SC[1].B) {   // 10-2 : le sac passe sous les avant-bras et les renvoie vers le visage
+        x = cl((s - 0.006 - i * 0.004) / SC[1].D); u = 1 - Math.pow(1 - x, 1.6); const z = lerp(1, 0.42, u);
+        hx = lerp(hx, 360, u); hy = lerp(hy, 640, u) - 60 * Math.sin(u * Math.PI); hs = hs0 / z;
+        bend = -0.25 * (1 - Math.exp(-x * 12)) * Math.exp(-x * 2);
+        E = [lerp(E[0], 250, u), lerp(E[1], 1500, u)];   // le coude monte aussi : l'avant-bras est projeté, il ne s'étire pas
+      }
+      if (sc === 2 && c > SC[2].B) hx -= 18 * Math.exp(-s * 5) * Math.sin(Math.min(s * 14, Math.PI));   // 9-3 : les bras s'écartent à peine
+      const dE = [E[0] - hx, E[1] - hy], armAng = Math.atan2(-dE[0], dE[1]), fingAng = t0 + Math.PI / 2;
+      const dA = Math.atan2(Math.sin(fingAng - armAng), Math.cos(fingAng - armAng)), ang = armAng + 0.6 * dA * (1 - u), op = cl(x / 0.25);
+      H.push({ side, mode: u > 0.04 ? 'free' : 'grip', lx: hx, ly: hy, LE: E, hs, bend, ang, x, u, t0,
+        spread: kk => 0.12 + 0.45 * op * (1 - (3 - kk) * 0.05), curl: kk => u > 0.04 ? 0.3 + 0.2 * (1 - op) : 0.3 });
+    });
+  }
+  return { A, H };
+}
+
+// ---------------- dessin d'une main et de son bras ----------------
+function drawHand(h) {
+  const L = LAY.getContext('2d'); L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, 1080, 1920);
+  const keep = g; g = L; g.setTransform(keep.getTransform());
+  const ww = 108 * h.hs;
+  const mirror = h.side === 'R';
+  if (mirror) { g.translate(1080, 0); g.scale(-1, 1); }
+  const LS = h.lx !== undefined, X = LS ? h.lx : h.hx, Y = LS ? h.ly : h.hy, EX = LS ? h.LE[0] : h.E[0], EY = LS ? h.LE[1] : h.E[1];
+  window.NOWATCH = h.side === 'R'; arm(X, Y, EX, EY, ww, 300); window.NOWATCH = false;
+  const ang = LS ? h.ang + h.bend : Math.atan2(-(EX - X), EY - Y) + h.bend;
+  g.save();
+  if (h.mode === 'grip') {   // les doigts passent derrière la jante : on cache ce qui dépasse le bord extérieur
+    g.beginPath(); g.ellipse(WC[0], WC[1], RX - 4, RY - 4, 0, 0, TAU); g.clip(); window.NONAIL = true;
+  }
+  handBack(X, Y, ang, h.hs, h.spread, h.curl);
+  g.restore(); window.NONAIL = false;
+  g = keep; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  if (h.mode === 'top') { const f = cl(h.u / 0.08);
+    if (f < 1) { g.save(); g.globalAlpha = 1 - f; g.beginPath(); g.rect(0, (WC[1] - RY - 8) * CAMS.s + CAMS.ty, 1080, 1920); g.clip(); g.drawImage(LAY, 0, 0); g.restore(); }
+    if (f > 0) { g.globalAlpha = f; g.drawImage(LAY, 0, 0); } }
+  else g.drawImage(LAY, 0, 0);
+  g.restore();
+}
+let CAMS = { s: 1, ty: 0 };
+
+// ---------------- coussin et sac ----------------
+function cover(seam, flash) {
+  const x = 540 - 175, y = 1205 - 125, w = 350, h = 250;
+  g.save(); g.fillStyle = lin(0, y, 0, y + h, [[0, '#2a2f38'], [1, '#14171d']]); g.beginPath(); g.roundRect(x, y, w, h, 70); g.fill();
+  g.strokeStyle = 'rgba(190,205,230,0.25)'; g.lineWidth = 2; g.beginPath(); g.roundRect(x, y, w, h, 70); g.stroke();
+  // la couture en ∩ s'allume de gauche à droite et converge vers le haut (sous le poignet)
+  const path = []; for (let i = 0; i <= 60; i++) { const v = i / 60; let px, py;
+    if (v < 0.3) { px = x + 40; py = y + h - 40 - (h - 110) * (v / 0.3); } else if (v < 0.7) { const a = Math.PI + Math.PI * (v - 0.3) / 0.4; px = x + w / 2 + Math.cos(a) * (w / 2 - 40); py = y + 70 + Math.sin(a) * 36; } else { px = x + w - 40; py = y + 70 + (h - 110) * ((v - 0.7) / 0.3); } path.push([px, py]); }
+  g.lineCap = 'round'; g.lineWidth = 6; g.strokeStyle = 'rgba(255,107,26,0.22)'; g.beginPath(); path.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();
+  if (seam > 0) { const n = Math.floor(seam * 60); g.strokeStyle = '#FF6B1A'; g.shadowColor = '#FF6B1A'; g.shadowBlur = 22 + 30 * flash; g.lineWidth = 6 + 3 * flash;
+    g.beginPath(); for (let i = 0; i <= n; i++) i ? g.lineTo(...path[i]) : g.moveTo(...path[i]); g.stroke(); }
+  g.restore();
+}
+function bagAt(k, osc, K = BAGK) {
+  const sx = K * k * (1 + 0.07 * osc), sy = K * k * (1 - 0.07 * osc);
+  g.save(); g.translate(BAGC[0], BAGC[1]); g.scale(sx, sy); g.translate(-560, -1170); airbag(); g.restore();
+}
+// plis longs et courbes du tissu (le sac se lit comme un coussin de tissu sur une image fixe, pas comme un disque)
+function creases() {
+  const cx = 560, cy = 1170;
+  g.save(); g.beginPath(); g.ellipse(cx, cy, 322, 292, 0, 0, TAU); g.clip(); g.lineCap = 'round';
+  const P = [[-2.5, 120, 300, 0.5], [-1.6, 160, 290, 0.6], [-0.7, 140, 300, -0.5], [0.3, 170, 300, 0.45], [1.2, 150, 290, -0.55], [2.0, 160, 300, 0.5], [2.8, 130, 290, -0.4]];
+  P.forEach(([a, r0, r1, b]) => {
+    const p0 = [cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 0.9], p1 = [cx + Math.cos(a + b * 0.5) * r1, cy + Math.sin(a + b * 0.5) * r1 * 0.9];
+    const m = [(p0[0] + p1[0]) / 2 - Math.sin(a) * 40 * b, (p0[1] + p1[1]) / 2 + Math.cos(a) * 40 * b];
+    g.filter = 'blur(5px)'; g.strokeStyle = 'rgba(60,68,84,0.30)'; g.lineWidth = 16; g.beginPath(); g.moveTo(...p0); g.quadraticCurveTo(...m, ...p1); g.stroke();
+    g.filter = 'blur(3px)'; g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 6; g.beginPath(); g.moveTo(p0[0] + 7, p0[1] - 6); g.quadraticCurveTo(m[0] + 7, m[1] - 6, p1[0] + 7, p1[1] - 6); g.stroke(); });
+  g.filter = 'none'; g.restore();
+}
+function powder(c, B) {
+  if (c <= B) return; const age = c - B;
+  for (let i = 0; i < 90; i++) { const a = rnd(i + 11) * TAU, r0 = 400 + rnd(i + 3) * 80, v = 40 + rnd(i + 7) * 120, r = r0 + v * Math.min(age, 3) * 0.35;
+    const x = BAGC[0] + Math.cos(a) * r * 1.1, y = BAGC[1] + Math.sin(a) * r * 0.95 - age * 12 * rnd(i), al = (0.10 + rnd(i + 9) * 0.25) * Math.min(1, age * 4) * (1 - cl((age - 2.5) / 2));
+    g.fillStyle = `rgba(240,242,248,${al})`; g.beginPath(); g.arc(x, y, 1.5 + rnd(i + 5) * 3, 0, TAU); g.fill(); }
+  // nuage de poudre (talc) qui s'échappe autour du sac et reste en suspension : le signe le plus connu d'un airbag qui a sauté
+  for (let i = 0; i < 12; i++) { const a = -Math.PI * 0.95 + rnd(i + 70) * Math.PI * 1.9 * 1.05, r = 330 + rnd(i + 71) * 90 + 60 * Math.min(age, 3);
+    const x = BAGC[0] + Math.cos(a) * r * 1.15, y = BAGC[1] + Math.sin(a) * r * 0.9 - age * 18, rr = 110 + rnd(i + 72) * 120 + 40 * Math.min(age, 3);
+    const al = 0.26 * Math.min(1, age * 5) * (1 - cl((age - 1.8) / 3));
+    if (al > 0.005) glow(x, y, rr, `rgba(228,232,240,${al})`, 'source-over'); }
+}
+
+// ---------------- une scène plein écran (scénario sc, temps c) ----------------
+function scene(sc, c, ctx) {
+  const prev = g; g = ctx;
+  const S = hands(sc, c), B = SC[sc].B, s = S.A.s;
+  // la cause : la voiture de devant (feux stop) arrive sur nous dans les 1,6 s avant le choc, puis reste collée
+  window.CARZ = 1 + 0.75 * Math.pow(cl((c - (B - 1.6)) / 1.6), 2.2);
+  const tr = c > B ? Math.exp(-s * (sc === 0 ? 7 : 4)) : 0;
+  const cam = { s: 1 + 0.05 * sm(B - 4.5, B + 4, c), x: 26 * tr * tr * nz(s * 60, 1 + sc), y: 30 * tr * tr * nz(s * 60, 7 + sc), r: 0.02 * tr * tr * nz(s * 60, 3 + sc) };
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  g.translate(540, 960); g.scale(cam.s, cam.s); g.rotate(cam.r); g.translate(-540 + cam.x, -960 + cam.y);
+  CAMS = { s: cam.s, ty: 960 - 960 * cam.s + cam.y * cam.s };
+  outside(); cabin(); cluster(); wheel(false);
+  const seam = sm(SC[sc].seam0, B - 0.05, c), flash = sm(B - 0.25, B, c);
+  // le sac sort du moyeu DEVANT la jante (côté conducteur) : la jante passe derrière lui
+  if (S.A.k <= 0) { cover(seam, flash); wheel(true); } else { wheel(true); bagAt(S.A.k, S.A.osc, sc === 2 ? 1.12 : BAGK); }   // 9-3 : le sac s'arrête avant les mains, la jante reste visible sous elles
+  powder(c, B);
+  S.H.forEach(drawHand);
+  // la main gauche (scène 1) : au repos, la jante repasse devant les doigts
+  if (sc === 0 && S.H[0].u < 0.08 && S.A.k <= 0) { g.save(); g.globalAlpha = 1 - S.H[0].u / 0.08; g.beginPath(); g.rect(380, WC[1] - RY - 60, 320, 95); g.clip(); wheel(true); g.restore(); }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = rad(540, 860, 300, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); g.fillRect(0, 0, 1080, 1920);
+  // la main couvre l'objectif (scène 1, sur « face ») : noir chaud
+  if (sc === 0) { const cv2 = sm(T.face1 - 0.1, T.face1, c) * (1 - sm(T.face1 + 0.12, T.out1[0] + 0.3, c)); if (cv2 > 0) { g.fillStyle = `rgba(28,16,12,${0.95 * cv2})`; g.fillRect(0, 0, 1080, 1920); } }
+  g = prev;
+}
+// flou d'accumulation autour des coups (10 sous-images, obturateur 180°)
+function sceneBlur(sc, c, ctx) {
+  const B = SC[sc].B, fast = c > B - 0.05 && c < B + 0.6;
+  if (!fast) { scene(sc, c, ctx); return; }
+  const A = ACC.getContext('2d'), N = 10; A.setTransform(1, 0, 0, 1, 0, 0); A.globalCompositeOperation = 'source-over';
+  for (let k = 0; k < N; k++) { scene(sc, c + (k / N) * (0.5 / 30), SCN.getContext('2d')); A.globalAlpha = 1 / (k + 1); A.drawImage(SCN, 0, 0); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(ACC, 0, 0);
+}
+
+// ---------------- triptyque et caméra ----------------
+// trois bandes pleine largeur empilées (gros plan sur la jante et les mains, lisible au téléphone dès 0 s)
+const RH = 400, RYS = [200, 620, 1040], S0 = 0.9, RC = [1105, 1135, 1215];   // RC : hauteur de scène placée au centre de chaque bande (là où sont les mains)
+const LABELS = ['ONE HAND ON TOP', '10 & 2', '9 & 3'];
+// zoom : 0 = les trois, 1 = vignette k plein écran
+function camAt(t) {
+  const segs = [[T.in1, 0, 1, 0], [T.out1, 0, 0, 0], [T.in2, 1, 1, 0], [T.out2, 1, 0, 0], [T.in3, 2, 1, 0], [T.out3, 2, 0, 0]];
+  // valeurs entre les segments
+  if (t < T.in1[0]) return { k: 0, z: 0 };
+  if (t < T.in1[1]) return { k: 0, z: ease(...T.in1, t) };
+  if (t < T.out1[0]) return { k: 0, z: 1 };
+  if (t < T.out1[1]) return { k: 0, z: 1 - decel(...T.out1, t), pan: 0 };
+  if (t < T.in2[1]) return { k: 1, z: ease(...T.in2, t) };
+  if (t < T.out2[0]) return { k: 1, z: 1 };
+  if (t < T.out2[1]) return { k: 1, z: 1 - decel(...T.out2, t) };
+  if (t < T.in3[1]) return { k: 2, z: ease(...T.in3, t) };
+  if (t < T.out3[0]) return { k: 2, z: 1 };
+  return { k: 2, z: 1 - ease(...T.out3, t) };
+}
+function sceneTime(k, t) {   // temps propre de chaque vignette : avant sa scène, au repos ; après, figée
+  const start = [T.in1[0], T.in2[0], T.in3[0]][k];
+  if (t < start) return Math.min(t, SC[k].seam0 - 1.0);
+  // l'image gardée dans la bande ne sert qu'une fois ressorti (relecture v4 : la scène 1 restait figée 4 s en plein écran)
+  return t < [T.out1[0], T.out2[0], T.out3[0]][k] ? t : Math.min(t, FREEZE[k]);
+}
+function frame(t) {
+  const C = camAt(t), k = C.k, z = C.z;
+  OUT.setTransform(1, 0, 0, 1, 0, 0); OUT.globalAlpha = 1; OUT.fillStyle = '#0E1621'; OUT.fillRect(0, 0, 1080, 1920);
+  const outs = [T.out1[0], T.out2[0], T.out3[0]];
+  for (let i = 0; i < 3; i++) {
+    const me = i === k, dy = me ? 0 : (i < k ? -1 : 1) * z * 1500, al = me ? 1 : 1 - z;
+    if (al < 0.01) continue;
+    // cadre : la bande k s'ouvre jusqu'au plein écran ; les autres s'écartent
+    const rx = 0, ry = me ? lerp(RYS[i], 0, z) : RYS[i] + dy, rw = 1080, rh = me ? lerp(RH, 1920, z) : RH;
+    const S1 = S0 * (1 + 0.035 * sm(0, 8.2, t)) * (1 + 0.02 * Math.sin(t * 0.7 + i * 2.1) * (1 - sm(7, 8, t)));   // les bandes respirent
+    const sc = me ? lerp(S1, 1, z) : S1, tx = me ? lerp(540 - 540 * S1, 0, z) : 540 - 540 * S1;
+    const ty = me ? lerp(RYS[i] + RH / 2 - RC[i] * S1, 0, z) : RYS[i] + RH / 2 - RC[i] * S1 + dy;
+    const ti = sceneTime(i, t), full = z > 0.999 && me;
+    const ctx = full ? FR.getContext('2d') : P3[i].getContext('2d');
+    (me ? sceneBlur : scene)(i, ti, ctx);
+    const seen = t > outs[i], rad0 = 26 * (1 - z * me);
+    OUT.save(); OUT.globalAlpha = al; OUT.beginPath(); OUT.roundRect(rx + 14 * (1 - z * me), ry, rw - 28 * (1 - z * me), rh, rad0); OUT.clip();
+    OUT.setTransform(sc, 0, 0, sc, tx, ty); OUT.drawImage(full ? FR : P3[i], 0, 0); OUT.setTransform(1, 0, 0, 1, 0, 0);
+    if (seen && i < 2) { OUT.fillStyle = `rgba(150,20,15,${0.38 * (1 - z * me)})`; OUT.fillRect(0, ry, 1080, rh); }
+    OUT.restore();
+    // contour : nommé (éclat), pari (respiration), la mienne (orange), verdict
+    const lit = sm(T.lit[i], T.lit[i] + 0.2, t) * (1 - sm(T.lit[i] + 0.9, T.lit[i] + 1.3, t)), pick = t > T.pick && t < T.in1[0] ? 0.5 + 0.5 * Math.sin((t - T.pick) * 6 + i * 2) : 0;
+    OUT.save(); OUT.globalAlpha = al * (me ? 1 - sm(0.6, 1, z) : 1); OUT.lineWidth = 3 + 5 * lit; let col = `rgba(244,241,234,${0.22 + 0.65 * Math.max(lit, pick * 0.5)})`;
+    if (i === 0 && t > T.mine) { col = '#FF6B1A'; OUT.lineWidth = 6; }
+    if (seen && i < 2) { col = '#E0352B'; OUT.lineWidth = 6; }
+    if (i === 2 && seen) { col = '#FF6B1A'; OUT.shadowColor = '#FF6B1A'; OUT.shadowBlur = 34 * sm(T.out3[0], T.out3[1], t); OUT.lineWidth = 8; }
+    OUT.strokeStyle = col; OUT.beginPath(); OUT.roundRect(rx + 14 * (1 - z * me), ry, rw - 28 * (1 - z * me), rh, rad0); OUT.stroke(); OUT.restore();
+    // étiquette dans le coin haut gauche de la bande (s'efface pendant le zoom)
+    const la = window.NOTXT ? 0 : al * (1 - sm(0, 0.12, z));
+    if (la > 0.01) { OUT.save(); OUT.globalAlpha = la; OUT.font = '900 50px Inter, Arial, sans-serif'; const w = OUT.measureText(LABELS[i]).width;
+      OUT.fillStyle = 'rgba(8,12,20,0.78)'; OUT.beginPath(); OUT.roundRect(34, ry + 20, w + 36, 72, 14); OUT.fill();
+      OUT.fillStyle = (i === 2 && seen) ? '#FF6B1A' : (seen && i < 2 ? '#FF5A4E' : '#F4F1EA'); OUT.textBaseline = 'middle'; OUT.fillText(LABELS[i], 52, ry + 57); OUT.restore(); }
+    // croix / coche, à droite de la bande
+    if (seen) { const cxm = 900, cym = ry + rh / 2, a = sm(outs[i], outs[i] + 0.35, t) * (1 - z * me) * al;
+      OUT.save(); OUT.globalAlpha = a; OUT.lineCap = 'round'; OUT.lineJoin = 'round'; OUT.lineWidth = 20; OUT.strokeStyle = i < 2 ? '#E0352B' : '#FF6B1A'; OUT.shadowColor = 'rgba(0,0,0,0.7)'; OUT.shadowBlur = 18; OUT.beginPath();
+      if (i < 2) { OUT.moveTo(cxm - 75, cym - 75); OUT.lineTo(cxm + 75, cym + 75); OUT.moveTo(cxm + 75, cym - 75); OUT.lineTo(cxm - 75, cym + 75); }
+      else { OUT.moveTo(cxm - 80, cym); OUT.lineTo(cxm - 20, cym + 62); OUT.lineTo(cxm + 90, cym - 70); } OUT.stroke(); OUT.restore(); }
+  }
+  OUT.setTransform(1, 0, 0, 1, 0, 0);
+  subtitles(t);
+}
+
+// ---------------- sous-titres : chaque mot à l'instant dit (voix4/mots_A.txt + décalages du montage) ----------------
+const SUBW = `How 0.00|do 0.48|you 0.60|hold 0.68|the 0.90|wheel? 1.04 o#One 1.84|hand 1.96|on 2.16 o|top? 2.34 o#10 2.96 o|and 2 3.14 o#or 3.48|9 3.84 o|and 4.06 o|3? 4.16 o#Pick 4.94|one. 5.08#I 6.88|was 7.12|the 7.28|first 7.40 o|one, 7.58 o#for 7.86|10 8.26|years. 8.56#One 9.28|hand 9.76|on 10.00|top, 10.14#the 11.02|airbag 11.16 o|opens 11.52#right 11.92|under 12.34|your 12.64|wrist 12.78 o#in 13.14|less 13.64|than 13.90|a 14.08|1/20th 14.20 o#of 14.58|a 14.66|second, 14.78#and 15.04|it 15.64|can 15.76|throw 15.88#your 16.22|own 16.44|hand 16.70#into 17.08|your 17.34|face. 17.46 o#10 18.84 o|and 2, 19.12 o#it 19.76|can 20.00|throw 20.12|both 20.30 o|arms#at 20.74|your 20.90|face. 21.00 o#9 22.14 o|and 3, 22.44 o#it 23.12|opens 23.32|between 23.72 o#your 24.12|arms. 24.40#That's 25.50|the 25.84|one 25.96#it 26.12|leaves 26.28|alone. 26.48 o`;
+const SUBS = []; SUBW.split('#').forEach(line => { const ws = []; line.split('|').filter(Boolean).forEach(x => { const p = x.trim().split(' '); const o = p[p.length - 1] === 'o';
+  if (o) p.pop(); const tm = +p[p.length - 1]; const w = isNaN(tm) ? p.join(' ') : p.slice(0, -1).join(' ');
+  if (isNaN(tm)) { ws[ws.length - 1][0] += ' ' + w; } else ws.push([w, tm - 0.04, o]); }); SUBS.push(ws); });
+SUBS.forEach((ws, i) => { const nx = SUBS[i + 1]; ws.end = nx ? Math.min(nx[0][1], ws[ws.length - 1][1] + 1.2) : T.DUR + 1; });
+function subtitles(t) {
+  if (window.NOTXT) return;   // test de lisibilité à l'aveugle : image seule, sans texte
+  const ws = SUBS.find(l => t >= l[0][1] && t < l.end); if (!ws) return;
+  const g2 = OUT, size = 96, y = 1505, gap = size * 0.3;
+  g2.save(); g2.setTransform(1, 0, 0, 1, 0, 0); g2.font = `900 ${size}px Inter, Arial, sans-serif`; g2.textBaseline = 'middle'; g2.textAlign = 'left'; g2.lineJoin = 'round';
+  const wd = ws.map(([w]) => g2.measureText(w).width), Wt = wd.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), sc = Math.min(1, 960 / Wt);
+  g2.translate(540, y); g2.scale(sc, sc);
+  const lo = 1 - sm(ws.end - 0.12, ws.end, t);   // la ligne s'efface avant la suivante (pas de changement d'un coup : tools/oeil.py)
+  let x = -Wt / 2; ws.forEach(([w, a, hi], k) => { const al = sm(a, a + 0.12, t) * lo, pp = 1 + 0.08 * (1 - sm(a, a + 0.16, t));
+    if (al > 0.01) { g2.save(); g2.globalAlpha = al; g2.translate(x + wd[k] / 2, 0); g2.scale(pp, pp);
+      g2.shadowColor = 'rgba(0,0,0,0.55)'; g2.shadowBlur = 20; g2.shadowOffsetY = 5; g2.strokeStyle = '#0B1220'; g2.lineWidth = 13; g2.strokeText(w, -wd[k] / 2, 0);
+      g2.shadowColor = 'transparent'; g2.fillStyle = hi ? '#FF6B1A' : '#FFFFFF'; g2.fillText(w, -wd[k] / 2, 0); g2.restore(); }
+    x += wd[k] + gap; });
+  g2.restore();
+}
+
+window.draw = function (t) { frame(t); };
+window.timeline = () => ({ events: [
+  { name: 'lit1', t: T.lit[0] }, { name: 'lit2', t: T.lit[1] }, { name: 'lit3', t: T.lit[2] }, { name: 'pick', t: T.pick }, { name: 'mine', t: T.mine },
+  { name: 'in1', t: T.in1[0] }, { name: 'seam1', t: T.seam1 }, { name: 'bang1', t: T.bang1 }, { name: 'face1', t: T.face1 },
+  { name: 'out1', t: T.out1[0] }, { name: 'in2', t: T.in2[0] }, { name: 'seam2', t: SC[1].seam0 }, { name: 'bang2', t: T.bang2 }, { name: 'face2', t: T.face2 },
+  { name: 'out2', t: T.out2[0] }, { name: 'in3', t: T.in3[0] }, { name: 'seam3', t: SC[2].seam0 }, { name: 'bang3', t: T.bang3 },
+  { name: 'out3', t: T.out3[0] }, { name: 'cut', t: T.DUR } ] });
+</script></body></html>

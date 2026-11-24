@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Essai A/B (h 24/11) : les 4 s de l'impact de « la main à midi » avec le mouvement corrigé, en deux grammaires.
+     STYLE absent = main réaliste redessinée ; --set STYLE=neon = contour lumineux (rayons X, comme howitactually).
+     Corrections (recherche/fluidite_mains_2026-11-24/analyse.md) : temps remappé (ralenti en rampe de 8 images, jamais à 0),
+     flou d'accumulation (10 sous-images, obturateur 180°), airbag ouvert en 1 image avec dépassement amorti, bras articulé
+     (le poignet casse, les doigts s'ouvrent l'un après l'autre), approche en 1/z, tremblement en bruit qui s'éteint,
+     poudre sur l'horloge réelle (le ralenti reste vivant), caméra qui pousse en continu.
+     Rendu : node tools/rendu_html.mjs essais/main_midi/ab/impact.html real.mp4 ; idem --set STYLE=neon neon.mp4 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const cv = document.getElementById('c'), OUT = cv.getContext('2d'), TAU = Math.PI * 2;
+const mk = () => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; return c; };
+const SCN = mk(), ACC = mk(), LAY = mk();
+let g = SCN.getContext('2d');
+</script>
+<script src="_lib.js"></script>
+<script>
+// ---------------- temps : vitesse de lecture et temps de l'action ----------------
+const B = 1.0, DUR = 4.0;
+const speed = c => c < B + 0.10 ? 1 : c < B + 0.37 ? lerp(1, 0.09, 1 - Math.pow(1 - (c - B - 0.10) / 0.27, 3)) : 0.09 + 0.05 * (c - B - 0.37) / (DUR - B - 0.37);
+const TAB = []; { let tau = 0; for (let i = 0; i <= DUR * 600 + 60; i++) { TAB.push(tau); tau += speed(i / 600) / 600; } }
+const TAU_ = c => { const f = cl(c, 0, DUR + 0.09) * 600, i = Math.floor(f); return lerp(TAB[i], TAB[i + 1], f - i); };
+// bruit doux (somme de sinus incommensurables) pour le tremblement
+const nz = (x, s) => Math.sin(x * 1.7 + s) * 0.5 + Math.sin(x * 2.9 + s * 2.3) * 0.3 + Math.sin(x * 5.3 + s * 0.7) * 0.2;
+
+// ---------------- état de la scène au temps réel c ----------------
+function state(c) {
+  const tau = TAU_(c), s = tau - B;
+  // airbag : plein en 0,025 s d'action (1 image), dépassement amorti (squash & stretch à volume constant)
+  let k = 0, osc = 0;
+  if (s > 0) { if (s < 0.025) k = Math.pow(s / 0.025, 0.6); else { osc = Math.exp(-(s - 0.025) * 14) * Math.sin((s - 0.025) * 55); k = 1 + 0.08 * osc; } }
+  // main : part quand le sac la touche ; vol de 0,5 s d'action, départ sec puis légère décélération
+  const x = cl((s - 0.012) / 0.5), u = 1 - Math.pow(1 - x, 1.5);
+  const z = lerp(1, 0.17, u);                              // profondeur : l'échelle à l'écran vaut 1/z
+  const P0 = [540, 1105], P1 = [430, 640], P2 = [500, 760];  // trajet en arc (bézier) : monte puis vient vers l'objectif
+  const hx = (1 - u) * (1 - u) * P0[0] + 2 * (1 - u) * u * P1[0] + u * u * P2[0], hy = (1 - u) * (1 - u) * P0[1] + 2 * (1 - u) * u * P1[1] + u * u * P2[1];
+  const hs = 0.9 / z;
+  // le poignet casse vers l'arrière au choc puis revient ; les doigts lâchent la jante et s'ouvrent l'un après l'autre
+  const bend = -0.55 * (1 - Math.exp(-x * 14)) * Math.exp(-x * 2.2) + 0.08 * Math.sin(x * 9) * Math.exp(-x * 3);
+  const spread = kk => { const y = cl((x - 0.02 - (3 - kk) * 0.025) / 0.22); return 0.12 + 0.88 * (1 + 2.2 * Math.pow(y - 1, 3) + 1.2 * Math.pow(y - 1, 2)); };
+  const curl = kk => 1 - cl((x - 0.01 - (3 - kk) * 0.02) / 0.16);
+  // caméra : poussée continue (temps réel) + tremblement en bruit qui s'éteint (temps de l'action)
+  const tr = s > 0 ? Math.exp(-s * 7) : 0;
+  const cam = { s: 1 + 0.035 * c / DUR, x: 26 * tr * tr * nz(s * 60, 1), y: 30 * tr * tr * nz(s * 60, 7), r: 0.02 * tr * tr * nz(s * 60, 3) };
+  return { tau, s, k, osc, x, u, hx, hy, hs, bend, spread, curl, cam };
+}
+
+// ---------------- décor en contour lumineux (version stylisée) ----------------
+const CY = 'rgba(90,190,255,', OR = '#FF6B1A';
+function neonLine(f, w = 3, a = 0.9) { g.save(); g.lineWidth = w; g.strokeStyle = CY + a + ')'; g.shadowColor = CY + '0.9)'; g.shadowBlur = 14; f(); g.stroke(); g.restore(); }
+function decorNeon(c) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#040914'], [0.5, '#071226'], [1, '#03060d']]); g.fillRect(0, 0, 1080, 1920);
+  // grille de route en perspective qui défile doucement (temps réel : le monde reste vivant)
+  g.save(); g.globalAlpha = 0.35; for (let i = 0; i < 9; i++) { const v = ((i + c * 0.6) % 9) / 9, y = 640 + 330 * v * v;
+    g.strokeStyle = CY + (0.10 + 0.25 * v) + ')'; g.lineWidth = 1 + 2 * v; g.beginPath(); g.moveTo(540 - 700 * v, y); g.lineTo(540 + 700 * v, y); g.stroke(); }
+  for (const sx of [-1, 1]) { g.strokeStyle = CY + '0.25)'; g.beginPath(); g.moveTo(540 + sx * 20, 640); g.lineTo(540 + sx * 760, 980); g.stroke(); } g.restore();
+  // voiture de devant : contour, feux stop rouges
+  const X = v => 720 + v * 1.1, Y = v => 700 + v * 1.1;
+  neonLine(() => { smooth([[X(-215), Y(40)], [X(-222), Y(-30)], [X(-200), Y(-62)], [X(-150), Y(-80)], [X(-120), Y(-150)], [X(120), Y(-150)], [X(150), Y(-80)], [X(200), Y(-62)], [X(222), Y(-30)], [X(215), Y(40)], [X(0), Y(48)]]); }, 2.5, 0.6);
+  for (const sx of [-1, 1]) { g.fillStyle = '#ff2b20'; smooth([[X(sx * 205), Y(-52)], [X(sx * 120), Y(-60)], [X(sx * 118), Y(-34)], [X(sx * 210), Y(-26)]]); g.fill(); glow(X(sx * 165), Y(-44), 150, 'rgba(255,40,30,0.5)'); }
+  // habitacle : pavillon, montants, rétroviseur, planche de bord
+  g.fillStyle = '#040810'; g.beginPath(); g.moveTo(0, 0); g.lineTo(1080, 0); g.lineTo(1080, 250); g.quadraticCurveTo(540, 175, 0, 250); g.closePath(); g.fill();
+  neonLine(() => { g.beginPath(); g.moveTo(0, 250); g.quadraticCurveTo(540, 175, 1080, 250); }, 3, 0.7);
+  for (const sd of [-1, 1]) { const x0 = sd < 0 ? 0 : 1080; g.fillStyle = '#040810'; g.beginPath(); g.moveTo(x0, 220); g.lineTo(x0, 1100); g.lineTo(x0 - sd * 120, 1100); g.quadraticCurveTo(x0 - sd * 210, 600, x0 - sd * 175, 230); g.closePath(); g.fill();
+    neonLine(() => { g.beginPath(); g.moveTo(x0 - sd * 175, 232); g.quadraticCurveTo(x0 - sd * 210, 600, x0 - sd * 120, 1100); }, 3, 0.7); }
+  neonLine(() => { g.beginPath(); g.roundRect(374, 262, 332, 72, 22); }, 2.5, 0.6);
+  g.fillStyle = '#050a14'; g.beginPath(); g.moveTo(0, 1010); g.bezierCurveTo(260, 930, 820, 930, 1080, 1010); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.closePath(); g.fill();
+  neonLine(() => { g.beginPath(); g.moveTo(0, 1010); g.bezierCurveTo(260, 930, 820, 930, 1080, 1010); }, 3, 0.8);
+  // combiné : deux cadrans fins
+  for (const [cx, v] of [[400, 0.62], [680, 0.35]]) { neonLine(() => { g.beginPath(); g.arc(cx, 1170, 100, 0, TAU); }, 2, 0.5);
+    const a = Math.PI * 0.75 + v * Math.PI * 1.5; g.save(); g.strokeStyle = OR; g.lineWidth = 5; g.lineCap = 'round'; g.shadowColor = OR; g.shadowBlur = 12;
+    g.beginPath(); g.moveTo(cx, 1170); g.lineTo(cx + Math.cos(a) * 80, 1170 + Math.sin(a) * 80); g.stroke(); g.restore(); }
+}
+function wheelNeon(front) {
+  if (!front) { neonLine(() => { for (const a of [Math.PI, 0, Math.PI / 2]) { g.moveTo(WC[0] + Math.cos(a) * 90, WC[1] + Math.sin(a) * 80); g.lineTo(WC[0] + Math.cos(a) * (RX - 25), WC[1] + Math.sin(a) * (RY - 25)); } g.beginPath(); }, 3, 0.4); return; }
+  g.save(); g.beginPath(); g.ellipse(WC[0], WC[1], RX + RW / 2, RY + RW / 2, 0, 0, TAU); g.ellipse(WC[0], WC[1], RX - RW / 2, RY - RW / 2, 0, 0, TAU, true); g.fillStyle = 'rgba(8,18,36,0.92)'; g.fill('evenodd'); g.restore();
+  neonLine(() => { g.beginPath(); g.ellipse(WC[0], WC[1], RX + RW / 2, RY + RW / 2, 0, 0, TAU); }, 3, 0.9);
+  neonLine(() => { g.beginPath(); g.ellipse(WC[0], WC[1], RX - RW / 2, RY - RW / 2, 0, 0, TAU); }, 2, 0.6);
+}
+
+// ---------------- coussin fermé et airbag ----------------
+function cover(c, seam) {
+  // le coussin central, sa couture en ∩ qui s'allume avant l'ouverture
+  const x = 560 - 175, y = 1170 - 125, w = 350, h = 250;
+  g.save(); g.fillStyle = NEON ? '#081428' : lin(0, y, 0, y + h, [[0, '#2a2f38'], [1, '#14171d']]); g.beginPath(); g.roundRect(x, y, w, h, 70); g.fill();
+  if (NEON) neonLine(() => { g.beginPath(); g.roundRect(x, y, w, h, 70); }, 2, 0.7);
+  g.lineCap = 'round'; g.lineWidth = 6; g.strokeStyle = `rgba(255,107,26,${0.25 + 0.75 * seam})`; g.shadowColor = OR; g.shadowBlur = 24 * seam;
+  g.beginPath(); g.moveTo(x + 40, y + h - 40); g.lineTo(x + 40, y + 70); g.quadraticCurveTo(x + 40, y + 34, x + 80, y + 34); g.lineTo(x + w - 80, y + 34); g.quadraticCurveTo(x + w - 40, y + 34, x + w - 40, y + 70); g.lineTo(x + w - 40, y + h - 40); g.stroke();
+  g.restore();
+}
+function bagAt(k, osc) {
+  const sx = k * (1 + 0.07 * osc), sy = k * (1 - 0.07 * osc);
+  g.save(); g.translate(560, 1170); g.scale(sx, sy); g.translate(-560, -1170);
+  if (!NEON) airbag();
+  else { g.fillStyle = rad(470, 1060, 10, 360, [[0, 'rgba(225,242,255,0.70)'], [0.7, 'rgba(110,170,240,0.35)'], [1, 'rgba(60,120,200,0.25)']]); g.beginPath(); g.ellipse(560, 1170, 330, 300, 0, 0, TAU); g.fill();
+    neonLine(() => { g.beginPath(); g.ellipse(560, 1170, 330, 300, 0, 0, TAU); }, 4, 1);
+    neonLine(() => { g.beginPath(); g.ellipse(554, 1166, 150, 135, -0.1, 0, TAU); }, 2, 0.5); }
+  g.restore();
+}
+// poudre : naît au coup, dérive sur l'horloge RÉELLE (le ralenti reste vivant)
+function powder(c, s) {
+  if (s <= 0) return; const age = c - B;
+  for (let i = 0; i < 90; i++) { const a = rnd(i + 11) * TAU, r0 = 300 + rnd(i + 3) * 60, v = 40 + rnd(i + 7) * 120, r = r0 + v * Math.min(age, 3) * 0.35 + 600 * Math.min(s, 0.05);
+    const x = 560 + Math.cos(a) * r * 1.1, y = 1170 + Math.sin(a) * r * 0.95 - age * 12 * rnd(i), al = (0.10 + rnd(i + 9) * 0.25) * Math.min(1, age * 4);
+    g.fillStyle = NEON ? `rgba(150,215,255,${al})` : `rgba(240,242,248,${al})`; g.beginPath(); g.arc(x, y, 1.5 + rnd(i + 5) * 3, 0, TAU); g.fill(); }
+}
+// bras en contour pour la version stylisée
+function armNeon(wx, wy, ex, ey, ww, ew) {
+  const dx = ex - wx, dy = ey - wy, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, P = (u, sd) => { const w = lerp(ww, ew, u) / 2; return [wx + dx * u + nx * w * sd, wy + dy * u + ny * w * sd]; };
+  const pts = [P(0, 1), P(1.1, 1), P(1.1, -1), P(0, -1)];
+  g.save(); poly(pts); g.fillStyle = SK.base; g.fill(); g.restore();
+  neonLine(() => { g.beginPath(); g.moveTo(...P(0, 1)); g.lineTo(...P(1.1, 1)); g.moveTo(...P(0, -1)); g.lineTo(...P(1.1, -1)); }, 3, 0.9);
+  neonLine(() => { g.beginPath(); g.moveTo(...P(0.18, 1)); g.lineTo(...P(0.18, -1)); }, 2, 0.5);   // revers de manche
+}
+
+// ---------------- une image de la scène ----------------
+function scene(c) {
+  const S = state(c);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  g.translate(540, 960); g.scale(S.cam.s, S.cam.s); g.rotate(S.cam.r - 0.0); g.translate(-540 + S.cam.x, -960 + S.cam.y);
+  if (NEON) decorNeon(c); else { outside(); cabin(); cluster(); }
+  NEON ? wheelNeon(false) : wheel(false);
+  const seam = cl((c - 0.15) / 0.8);
+  if (S.k <= 0) cover(c, seam * seam); else bagAt(S.k, S.osc);
+  NEON ? wheelNeon(true) : wheel(true);
+  powder(c, S.s);
+  // bras et main sur un calque (pour la lueur de la version stylisée)
+  const L = LAY.getContext('2d'); L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, 1080, 1920);
+  const keep = g; g = L; g.setTransform(keep.getTransform());
+  const E = [lerp(230, 140, S.u), lerp(2000, 1760, S.u)];               // coude, hors champ en bas à gauche
+  const d = [E[0] - S.hx, E[1] - S.hy], ang = Math.atan2(-d[0], d[1]);   // la main prolonge l'avant-bras…
+  const ww = 108 * S.hs;
+  NEON ? armNeon(S.hx, S.hy, E[0], E[1], ww, 300) : arm(S.hx, S.hy, E[0], E[1], ww, 300);
+  handBack(S.hx, S.hy, ang + S.bend, S.hs, S.spread, S.curl);           // …et casse au poignet
+  g = keep; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  if (NEON) { g.filter = 'drop-shadow(0 0 10px rgba(90,190,255,0.85))'; }
+  const f = cl(S.u / 0.08);
+  if (f < 1) { g.save(); g.globalAlpha = 1 - f; g.beginPath(); g.rect(0, WC[1] - RY - 8, 1080, 1920); g.clip(); g.drawImage(LAY, 0, 0); g.restore(); }   // doigts cachés derrière la jante
+  if (f > 0) { g.globalAlpha = f; g.drawImage(LAY, 0, 0); }
+  g.restore();
+  // au repos, les doigts passent derrière le haut de la jante (la main tient le volant) ; la jante se libère quand la main part
+  if (S.u < 0.08) { g.save(); g.globalAlpha = 1 - S.u / 0.08; g.beginPath(); g.rect(380, WC[1] - RY - 60, 320, 95); g.clip(); NEON ? wheelNeon(true) : wheel(true); g.restore(); }
+  // vignette
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 860, 300, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); g.fillRect(0, 0, 1080, 1920);
+}
+
+// ---------------- flou de mouvement : moyenne de 10 sous-images sur un demi-intervalle (obturateur 180°) ----------------
+window.DUR = DUR;
+window.draw = function (t) {
+  const A = ACC.getContext('2d'), N = 10; A.setTransform(1, 0, 0, 1, 0, 0); A.globalCompositeOperation = 'source-over';
+  for (let k = 0; k < N; k++) { scene(t + (k / N) * (0.5 / 30)); A.globalAlpha = 1 / (k + 1); A.drawImage(SCN, 0, 0); }
+  OUT.setTransform(1, 0, 0, 1, 0, 0); OUT.globalAlpha = 1; OUT.drawImage(ACC, 0, 0);
+};
+window.timeline = () => ({ events: [{ name: 'bang', t: B }, { name: 'cut', t: DUR }] });
+</script></body></html>

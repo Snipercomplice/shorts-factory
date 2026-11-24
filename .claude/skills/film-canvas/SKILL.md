@@ -176,6 +176,16 @@ poétique, personnage qui sourit).
 nouveau sujet partage la cause qui l'a rendue nécessaire. Si non, la laisser et le dire dans le dossier (« pas de
 personnage : l'erreur se lit sur l'objet »). Un écart assumé et expliqué vaut mieux qu'une règle appliquée à vide.
 
+## Ce que l'œil accepte (essai du 23/11, h : « que chaque mouvement soit accepté par l'œil humain », « sans figer »)
+La direction se décide pendant qu'on dessine, pas après (une passe de lumière posée sur un film fini ne change rien à l'essentiel).
+Exemples : `essais/direction/` (point mort jugé clair par h ; rétro jugé confus ; levier faible). Analyse : `recherche/reel_DeTlbu_tH5Y/analyse.md`.
+1. **Rien ne surgit** : chaque élément naît d'un autre (une goutte qui traverse la lettre et devient le chiffre) ou entre par un mouvement ; une coupe seulement si la rupture est le sens.
+2. **Chaque transformation suit une vraie cause** : l'œil n'accepte un passage que si la cause qu'il suggère est vraie. Rétro (h 21:22, « confus ») : la carte qui gratte semblait fabriquer les fils chauffants, alors qu'ils sont là depuis toujours ; il fallait que la glace fonde et les découvre. Point mort : l'essence va au compteur, le D la ravale, chaque passage dit la vérité.
+3. **Le regard est guidé** : le mouvement suivant commence là où l'œil se trouve, ou une lumière ou un mouvement l'y amène ; pas de saut de plus d'un quart d'écran sans guide.
+4. **Vitesse lisible** : ce que l'œil suit ne dépasse pas environ 3 largeurs d'écran par seconde ; une chose bouge à la fois ; après un changement, 0,3-0,5 s pour que l'œil se pose.
+5. **Le poids** : un objet lourd démarre et s'arrête lentement, un léger vite ; le recul avant un geste et ce qui continue après l'arrêt en découlent (pas une règle à part).
+Mesure sur l'export : `python3 tools/oeil.py film.mp4` (à-coups, sauts de regard, vitesse) ; repère ≤ 1 à-coup et ≤ 4 sauts par 10 s, p95 ≤ 3,5 ; tout dépassement voulu se justifie dans CONTROLE.md. Les points 2 et 5 ne se mesurent pas : relecteur séparé, à l'œil, son coupé.
+
 ## Phase 2 — Validation
 
 Depuis le 16/11, la validation de h se fait **sur le pitch** (phase 0), avant tout dessin. Ensuite pas de GO intermédiaire :
