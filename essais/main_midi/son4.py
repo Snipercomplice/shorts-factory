@@ -38,12 +38,12 @@ def main():
     br = bande(br, 30, 260); br /= rms(br)
     traf = boucle(bande(lire(f"{S}/pack_v2/norm/amb_city_light_traffic.wav"), 60, 3000), 1.0, 12.0, N, 1.0); traf /= rms(traf)
     route = br * 0.7 + traf * 0.3
-    amb += route * courbe([(0, -34), (s1 - 0.3, -34), (b1 - 0.5, -52), (b1 - 0.4, -80), (b1 + 0.05, -42), (b1 + 0.5, -80), (f1 + 0.1, -80), (o1 + 0.3, -36),
+    amb += route * courbe([(0, -34), (s1 - 0.3, -34), (b1 - 0.5, -52), (b1 - 0.4, -80), (b1 + 0.05, -42), (b1 + 0.5, -80), (f1 + 0.1, -80), (o1 + 0.3, -40),
                            (b2 - 0.45, -50), (b2 - 0.35, -80), (b2 + 0.05, -42), (b2 + 0.6, -60), (o2 + 0.3, -38),
                            (b3 - 0.45, -50), (b3 - 0.35, -80), (b3 + 0.05, -44), (o3, -40), (DUR - 0.05, -40), (DUR, -90)], T)[:, None]
     # ---- musique : entrée de rythme à 9,0 s de la piste ; retirée pendant chaque attente ; revient avec « 9 & 3 » ; coupe nette
     mu = lire(f"{S}/fr_long_01_monoxyde/music_mk114_kodama_night_town.mp3"); o = int(9.0 * SR); m = mu[o:o + N].copy(); m = np.pad(m, ((0, N - len(m)), (0, 0))); m /= rms(m)
-    MB = VOIX_DB - 13
+    MB = VOIX_DB - 17   # ecoute_mix 24/11 : à −13 le fond n'était qu'à −11 dB sous la voix (cible ≈ −20)
     musq = m * courbe([(0, MB + 2), (3.0, MB), (s1 - 0.6, MB), (s1 + 0.8, -80), (f1 + 0.1, -80), (o1 + 0.2, MB - 2), (b2 - 0.6, MB - 2), (b2 - 0.3, -80),
                        (f2 + 0.1, -80), (o2 + 0.2, MB - 3), (b3 - 0.6, MB - 3), (b3 - 0.3, -80), (o3 - 0.2, -80), (o3 + 0.4, MB + 2), (DUR - 0.06, MB + 2), (DUR, -90)], T)[:, None]
     # ---- le choix : un clic doux à chaque vignette nommée, un tic quand la narratrice avoue la sienne
@@ -59,12 +59,12 @@ def main():
     # ---- les coups : claquement sec + éclat + sub + souffle ; le troisième plus sourd
     pop = norm(lire(f"{S}/pack_v2/norm/list_hard_pop_click.wav")); sub = norm(lire(f"{S}/pack_v1/norm/impact_2_movie_sub.wav"))
     wsh = norm(lire(f"{S}/pack_v1/norm/whoosh_2.wav"))
-    for b, lv in ((b1, 0), (b2, -2)):
-        poser(fx, pop, b - 0.004, 0, 0.4, -3 + lv, fi=0.0005, fo=0.15)
+    for b, lv in ((b1, 0), (b2, -1)):
+        poser(fx, pop, b - 0.004, 0, 0.4, -1 + lv, fi=0.0005, fo=0.15)
         poser(fx, ping(2300, 0.5, 9, 0.4), b, 0, None, -12 + lv)
         poser(fx, sub, b, 0, 0.8, -6 + lv, fi=0.002, fo=0.45)
         poser(fx, wsh, b + 0.02, 0, 0.7, -15 + lv, fi=0.01, fo=0.25, vitesse=0.8)
-    poser(fx, bande(pop, 100, 5000), b3 - 0.004, 0, 0.4, -5, fi=0.0005, fo=0.15); poser(fx, ping(1760, 0.4, 10, 0.3), b3, 0, None, -16)
+    poser(fx, bande(pop, 100, 7000), b3 - 0.004, 0, 0.4, -2, fi=0.0005, fo=0.15); poser(fx, ping(1760, 0.4, 10, 0.3), b3, 0, None, -16)
     poser(fx, sub, b3, 0, 1.0, -11, fi=0.002, fo=0.4); poser(fx, whoosh(1.3, 200, 1800, seed=9), b3 + 0.9, 0, None, -32)
     # ---- ralenti 1 : sifflement tenu (le temps suspendu), puis la main arrive : choc mat
     u = np.arange(int((f1 - b1 - 0.35) * SR)) / SR

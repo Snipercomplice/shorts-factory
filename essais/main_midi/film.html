@@ -264,7 +264,7 @@ const SUBW = `How 0.00|do 0.48|you 0.60|hold 0.68|the 0.90|wheel? 1.04 o#One 1.8
 const SUBS = []; SUBW.split('#').forEach(line => { const ws = []; line.split('|').filter(Boolean).forEach(x => { const p = x.trim().split(' '); const o = p[p.length - 1] === 'o';
   if (o) p.pop(); const tm = +p[p.length - 1]; const w = isNaN(tm) ? p.join(' ') : p.slice(0, -1).join(' ');
   if (isNaN(tm)) { ws[ws.length - 1][0] += ' ' + w; } else ws.push([w, tm - 0.04, o]); }); SUBS.push(ws); });
-SUBS.forEach((ws, i) => { const nx = SUBS[i + 1]; ws.end = nx ? Math.min(nx[0][1], ws[ws.length - 1][1] + 1.2) : T.DUR; });
+SUBS.forEach((ws, i) => { const nx = SUBS[i + 1]; ws.end = nx ? Math.min(nx[0][1], ws[ws.length - 1][1] + 1.2) : T.DUR + 1; });
 function subtitles(t) {
   if (window.NOTXT) return;   // test de lisibilité à l'aveugle : image seule, sans texte
   const ws = SUBS.find(l => t >= l[0][1] && t < l.end); if (!ws) return;
@@ -272,7 +272,8 @@ function subtitles(t) {
   g2.save(); g2.setTransform(1, 0, 0, 1, 0, 0); g2.font = `900 ${size}px Inter, Arial, sans-serif`; g2.textBaseline = 'middle'; g2.textAlign = 'left'; g2.lineJoin = 'round';
   const wd = ws.map(([w]) => g2.measureText(w).width), Wt = wd.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), sc = Math.min(1, 960 / Wt);
   g2.translate(540, y); g2.scale(sc, sc);
-  let x = -Wt / 2; ws.forEach(([w, a, hi], k) => { const al = sm(a, a + 0.06, t), pp = 1 + 0.14 * (1 - sm(a, a + 0.14, t));
+  const lo = 1 - sm(ws.end - 0.12, ws.end, t);   // la ligne s'efface avant la suivante (pas de changement d'un coup : tools/oeil.py)
+  let x = -Wt / 2; ws.forEach(([w, a, hi], k) => { const al = sm(a, a + 0.12, t) * lo, pp = 1 + 0.08 * (1 - sm(a, a + 0.16, t));
     if (al > 0.01) { g2.save(); g2.globalAlpha = al; g2.translate(x + wd[k] / 2, 0); g2.scale(pp, pp);
       g2.shadowColor = 'rgba(0,0,0,0.55)'; g2.shadowBlur = 20; g2.shadowOffsetY = 5; g2.strokeStyle = '#0B1220'; g2.lineWidth = 13; g2.strokeText(w, -wd[k] / 2, 0);
       g2.shadowColor = 'transparent'; g2.fillStyle = hi ? '#FF6B1A' : '#FFFFFF'; g2.fillText(w, -wd[k] / 2, 0); g2.restore(); }
