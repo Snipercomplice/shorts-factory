@@ -151,8 +151,9 @@ function airbag() {
 
 // ================= la main gauche, dos tourné vers nous, doigts écartés par le choc =================
 // repère local : poignet en (0, 0), doigts vers -y ; unités ≈ px à l'échelle 1 (main de 210 de long)
-const NEON = window.STYLE === 'neon', INK = NEON ? 'rgba(110,200,255,0.95)' : 'rgba(80,38,26,0.45)';
-const SK = NEON ? { hi: '#1d3a63', base: '#132a4a', mid: '#0e2039', low: '#08142a', deep: '#050c1a' } : { hi: '#efc9ae', base: '#c98f6e', mid: '#a86c50', low: '#6d4130', deep: '#3e2219' };
+const NEON = window.STYLE === 'neon', INK = NEON ? 'rgba(150,220,255,1)' : 'rgba(80,38,26,0.45)';
+const haloStroke = () => { if (!NEON) { g.stroke(); return; } g.save(); g.shadowColor = 'rgba(90,190,255,0.95)'; g.shadowBlur = 22; g.stroke(); g.shadowBlur = 8; g.stroke(); g.restore(); };
+const SK = NEON ? { hi: '#1c3560', base: '#152a4c', mid: '#11233f', low: '#0a1730', deep: '#050c1a' } : { hi: '#efc9ae', base: '#c98f6e', mid: '#a86c50', low: '#6d4130', deep: '#3e2219' };
 // chaîne de phalanges : renvoie le contour gauche/droit et les articulations
 function fingerShape(x0, y0, ang, segs) {
   // segs : [[longueur, largeur au départ, flexion], ...] ; la largeur gonfle légèrement aux articulations
@@ -195,7 +196,7 @@ function drawFinger(F, light, nail = !NEON) {
     g.fillStyle = 'rgba(255,248,244,0.5)'; g.beginPath(); g.ellipse(nw * 0.12, -nl * 0.02, nw * 0.08, nl * 0.26, 0, 0, TAU); g.fill();
     g.restore(); }
   g.restore();
-  g.strokeStyle = INK; g.lineWidth = NEON ? 2.6 : 1.6; smooth(outline.slice(1, -1), false); g.stroke();
+  g.strokeStyle = INK; g.lineWidth = NEON ? 3.4 : 1.6; smooth(outline.slice(1, -1), false); haloStroke();
 }
 function handBack(x, y, ang, s, spread = 1, curl = 0, X = 1) {
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
@@ -223,7 +224,7 @@ function handBack(x, y, ang, s, spread = 1, curl = 0, X = 1) {
   K.forEach(([kx, ky]) => { glow(kx, ky + 6, 24, 'rgba(195,90,72,0.16)', 'source-over');
     g.fillStyle = rad(kx + 4, ky + 2, 1, 20, [[0, 'rgba(255,236,220,0.55)'], [1, 'rgba(255,236,220,0)']]); g.beginPath(); g.ellipse(kx + 3, ky + 3, 17, 12, 0, 0, TAU); g.fill(); });
   g.restore();
-  g.strokeStyle = INK; g.lineWidth = NEON ? 2.6 : 1.6; smooth(backPts.slice(10).concat(backPts.slice(0, 4)), false); g.stroke();
+  g.strokeStyle = INK; g.lineWidth = NEON ? 3.4 : 1.6; smooth(backPts.slice(10).concat(backPts.slice(0, 4)), false); haloStroke();
   // doigts par-dessus le bord haut du dos de main, puis palmures sombres entre les bases et jointures éclairées
   fingers.forEach(F => drawFinger(F, 1, !NEON && !window.NONAIL));
   for (let i = 0; i < 3; i++) { const a = K[i], b = K[i + 1]; glow((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 6, 9, 'rgba(90,40,26,0.35)', 'source-over'); }
@@ -235,6 +236,14 @@ function handBack(x, y, ang, s, spread = 1, curl = 0, X = 1) {
 function arm(wx, wy, ex, ey, ww, ew) {
   const dx = ex - wx, dy = ey - wy, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
   const P = (u, sd, k = 1) => { const w = lerp(ww, ew, u) / 2 * k; return [wx + dx * u + nx * w * sd, wy + dy * u + ny * w * sd]; };
+  if (NEON) {   // halo : avant-bras en silhouette sombre, deux bords lumineux qui s'éteignent vers le coude
+    const sh = []; for (let i = 0; i <= 10; i++) sh.push(P(-0.02 + i / 10 * 1.07, 1)); for (let i = 10; i >= 0; i--) sh.push(P(-0.02 + i / 10 * 1.07, -1));
+    g.save(); poly(sh); g.fillStyle = SK.mid; g.fill(); g.restore();
+    [1, -1].forEach(sd => { const a = P(-0.02, sd), b = P(1.05, sd); g.save(); g.lineCap = 'round'; g.lineWidth = 3.4;
+      g.strokeStyle = (() => { const gr = g.createLinearGradient(a[0], a[1], b[0], b[1]); gr.addColorStop(0, INK); gr.addColorStop(0.55, 'rgba(150,220,255,0.35)'); gr.addColorStop(1, 'rgba(150,220,255,0)'); return gr; })();
+      g.beginPath(); g.moveTo(...a); g.lineTo(...b); haloStroke(); g.restore(); });
+    return;
+  }
   // peau du poignet (court, la manche commence vite)
   const skin = [P(-0.02, 1), P(0.16, 1.02), P(0.16, -1.02), P(-0.02, -1)];
   g.save(); poly(skin); g.fillStyle = lin(...P(0.07, 1), ...P(0.07, -1), [[0, SK.low], [0.35, SK.mid], [0.7, SK.base], [1, SK.hi]]); g.fill(); g.restore();
