@@ -298,6 +298,25 @@ function words(list, y, t0, size, step = 0.16) {
 }
 let TT = 0;
 
+// ---------- sous-titres : chaque mot apparaît quand il est dit (temps mesurés sur voix_montee.wav, faster-whisper)
+// [mot affiché, début (s), orange ?] ; '|' sépare les mots, '#' commence une nouvelle ligne de sous-titre
+const SUBW = `I 0.00|drove 0.62|like 0.82|this 1.08|#for 1.32|10 1.50 o|years. 1.72 o|#One 2.52|hand 2.82|on 3.04 o|top, 3.22 o|#total 4.02|control. 4.28|#Then 5.02|I 5.14|learned 5.28|#what's 5.56|sitting 5.96|#right 6.20|under 6.74|#my 7.24|wrist. 7.42 o|#It 8.84|opens 9.46|in 9.88|less 10.20|than 10.44|#a 10.72|1/20th 10.84 o|of 11.50|a 11.80|second 11.96|#and 12.28|it 12.88|throws 13.02|your 13.32|#own 13.56|hand 13.92|#into 14.34|your 14.72|face. 14.90 o|#Nine 16.72 o|and 17.34 o|three. 17.52 o|#Even 18.28|10 18.64 o|and 19.00 o|2 19.12 o|#isn't 19.32|recommended 19.66|#anymore. 20.04`;
+const SUBS = []; SUBW.split('#').forEach(line => { const ws = line.split('|').filter(Boolean).map(x => { const [w, a, o] = x.split(' '); return [w, +a - 0.04, !!o]; }); SUBS.push(ws); });
+SUBS.forEach((ws, i) => { const nx = SUBS[i + 1]; ws.end = nx ? Math.min(nx[0][1], ws[ws.length - 1][1] + 1.3) : T.DUR; });
+function subtitles(t) {      // style de la série : très gras, blanc à contour sombre, mot clé en orange ; centré en bas, au-dessus de l'interface IG
+  const ws = SUBS.find(l => t >= l[0][1] && t < l.end); if (!ws) return;
+  const size = 96, y = 1460, gap = size * 0.3;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const wd = ws.map(([w]) => g.measureText(w).width), Wt = wd.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), sc = Math.min(1, 960 / Wt);
+  g.translate(540, y); g.scale(sc, sc);
+  let x = -Wt / 2; ws.forEach(([w, a, hi], k) => { const al = sm(a, a + 0.06, t), pp = 1 + 0.14 * (1 - sm(a, a + 0.14, t));
+    if (al > 0.01) { g.save(); g.globalAlpha = al; g.translate(x + wd[k] / 2, 0); g.scale(pp, pp);
+      g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 20; g.shadowOffsetY = 5; g.strokeStyle = '#0B1220'; g.lineWidth = 13; g.strokeText(w, -wd[k] / 2, 0);
+      g.shadowColor = 'transparent'; g.fillStyle = hi ? '#FF6B1A' : '#FFFFFF'; g.fillText(w, -wd[k] / 2, 0); g.restore(); }
+    x += wd[k] + gap; });
+  g.restore();
+}
+
 // ---------- image ----------
 const FLY = [215, 270, 4.3], FLY2 = [470, 620, 12.0];
 let HANDNOW = [0, 0];
@@ -385,14 +404,9 @@ window.draw = function (t) {
   // la main couvre l'objectif : noir chaud un instant, puis le rembobinage le retire
   const cover = sm(T.hit - 0.12, T.hit, t) * (1 - sm(T.hit + 0.15, T.rew0 + 0.2, t));
   if (cover > 0) { g.fillStyle = `rgba(28,16,12,${0.96 * cover})`; g.fillRect(0, 0, 1080, 1920); }
-  // ---- textes : au plus deux, aucun avant la réponse ----
+  // ---- textes : sous-titres de la voix (exigés par h 24/11, comme sur nos gagnants) + « 9 & 3 » ----
   if (window.SANS_TEXTE) return;   // images clés du test aveugle (R25 : sans texte)
-  if (t >= T.txt && t < T.hit) {
-    const a = sm(T.txt, T.txt + 0.4, t) * (1 - sm(T.hit - 0.6, T.hit - 0.1, t));
-    g.save(); g.globalAlpha = a; g.font = '800 104px Inter, Helvetica, Arial, sans-serif'; g.textAlign = 'center';
-    g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 30; g.fillStyle = '#F4F1EA'; g.textAlign = 'right'; g.fillText('< 1/20 s', 1025, 200 + (1 - a) * 20);
-    g.restore();
-  }
+  subtitles(t);
   if (t >= T.end0) words([['9', 'rgba(255,107,26,A)'], ['&', 'rgba(244,241,234,A)'], ['3', 'rgba(255,107,26,A)']], 250, T.end0, 150, 0.22);
 };
 window.timeline = () => ({ events: [
