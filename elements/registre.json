@@ -1,0 +1,83 @@
+{
+ "regle": "Un film ne prend comme héros qu'un élément « valide » dont l'empreinte correspond au fichier (tools/elements.py verifier, appelé par tools/export.sh). Valider = h a dit oui sur la planche à côté de 2 gagnants ; figer avec sa citation.",
+ "elements": [
+  {
+   "id": "main",
+   "titre": "main et avant-bras stylisés, articulés (poses prise, ouverte, pointe, appuie, poing ; grammaire pleine ou barre + point)",
+   "fichier": "elements/main.js",
+   "statut": "a_valider",
+   "instants": [
+    0.5,
+    1.6,
+    2.6
+   ],
+   "origine": "neuf (24/11), d'après recherche/fluidite_mains_2026-11-24 : aucun Reel qui marche ne dessine une main réaliste",
+   "planche": "/mnt/project-files/elements/main.jpg"
+  },
+  {
+   "id": "volant",
+   "titre": "volant vu du conducteur, coussin et couture d'airbag qui s'allume",
+   "fichier": "elements/volant.js",
+   "statut": "a_valider",
+   "instants": [
+    0.5,
+    1.8,
+    2.9
+   ],
+   "origine": "Reel main à midi v4 (PR #604)",
+   "planche": "/mnt/project-files/elements/volant.jpg"
+  },
+  {
+   "id": "combine",
+   "titre": "combiné d'instruments : deux cadrans, aiguilles orange",
+   "fichier": "elements/combine.js",
+   "statut": "a_valider",
+   "instants": [
+    0.3,
+    1.5,
+    2.9
+   ],
+   "origine": "Reel main à midi v4 (PR #604)",
+   "planche": "/mnt/project-files/elements/combine.jpg"
+  },
+  {
+   "id": "habitacle",
+   "titre": "vue du conducteur de nuit : ville à travers le pare-brise, montants, rétroviseur, planche de bord",
+   "fichier": "elements/habitacle.js",
+   "statut": "a_valider",
+   "instants": [
+    0.3,
+    1.8,
+    2.9
+   ],
+   "origine": "Reel main à midi v4 (PR #604)",
+   "planche": "/mnt/project-files/elements/habitacle.jpg"
+  },
+  {
+   "id": "voiture_arriere",
+   "titre": "berline vue de l'arrière, feux stop, nuit (la voiture de devant)",
+   "fichier": "elements/voiture_arriere.js",
+   "statut": "a_valider",
+   "instants": [
+    0.3,
+    1.8,
+    2.9
+   ],
+   "origine": "Reel main à midi v4 (PR #604)",
+   "planche": "/mnt/project-files/elements/voiture_arriere.jpg"
+  },
+  {
+   "id": "airbag",
+   "titre": "sac d'airbag : ouverture en une image, dépassement amorti, plis, poudre",
+   "fichier": "elements/airbag.js",
+   "statut": "a_valider",
+   "instants": [
+    0.9,
+    1.1,
+    2.6
+   ],
+   "origine": "Reel main à midi v4 (PR #604)",
+   "planche": "/mnt/project-files/elements/airbag.jpg"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Démo et test du moteur de mouvement commun (tools/mouvement.js) avec l'élément main (elements/main.js) :
+     une main posée qui part vers l'objectif. Ralenti en rampe qui ne s'arrête jamais, doigts qui lâchent l'un après l'autre,
+     poignet qui traîne, approche en 1/z, tremblement qui s'éteint, caméra qui pousse, flou seulement pendant le geste vif.
+     node tools/rendu_html.mjs essais/mouvement/demo.html build/demo.mp4 --timeline essais/mouvement/timeline.json
+     python3 tools/controle_video.py build/demo.mp4 --film essais/mouvement --sans-voix     (doit tout passer)
+     --set FLOU=0 : même film sans flou → le contrôle doit bloquer (test du contrôle). -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../tools/mouvement.js"></script>
+<script src="../../elements/main.js"></script>
+<script>
+const M = Mouvement, OUT = document.getElementById('c').getContext('2d');
+const SCN = document.createElement('canvas'); SCN.width = 1080; SCN.height = 1920; const g = SCN.getContext('2d');
+const DUR = 4.0, B = 1.2;                                   // B : le choc
+const tau = M.horloge(M.vitesse({ B, lent: 0.12, pente: 0.06 }), DUR);
+function scene(c) {
+  const s = tau(c) - B, x = M.cl((s - 0.01) / 0.45), u = 1 - Math.pow(1 - x, 1.5);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none';
+  g.fillStyle = '#0E1621'; g.fillRect(0, 0, 1080, 1920);
+  M.appliquer(g, M.camera(c, DUR, { s, pousse: 0.05 }));
+  // décor : un halo qui respire et des poussières sur l'horloge réelle (le ralenti reste vivant)
+  const gr = g.createRadialGradient(540, 1200, 50, 540, 1200, 900); gr.addColorStop(0, 'rgba(255,107,26,0.16)'); gr.addColorStop(1, 'rgba(255,107,26,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 40; i++) { const a = Math.sin(i * 91.7) * 0.5 + 0.5, b = Math.sin(i * 37.3) * 0.5 + 0.5;
+    g.fillStyle = 'rgba(244,241,234,0.35)'; g.beginPath(); g.arc(a * 1080 + 30 * M.bruit(c * 0.6, i), (b * 1920 - c * 25 * (0.5 + a)) % 1920, 2 + 2 * a, 0, Math.PI * 2); g.fill(); }
+  // avant le choc, la main respire (une image tenue n'est jamais figée : tools/controle_video.py, plages figées)
+  const vie = 1 - M.cl(x * 4), [bx, by] = M.bezier2([540, 1250], [430, 800], [520, 900], u);
+  const hx = bx + 10 * vie * M.bruit(c * 1.1, 2), hy = by + 8 * vie * M.bruit(c * 0.9, 5);
+  const sc = 1.5 * M.approche(u, 1, 0.3);
+  const doigts = [0, 1, 2, 3].map(k => M.lerp(0.8, 0.05, M.doigt(M.retard(x, 3 - k, 0.03, 0.22))));
+  EL.main(g, { x: hx, y: hy, angle: -0.1 + 0.04 * vie * M.bruit(c * 1.3, 9) + M.poignet(x, -0.6), echelle: sc, doigts, pouce: M.lerp(0.5, 0.05, x), ecart: M.lerp(0.35, 1, x),
+               coude: [M.lerp(380, 300, u), 2200], lumiere: -0.7 });
+}
+window.DUR = DUR;
+const FLOU = [[B - 0.1, B + 0.9]];
+window.draw = t => M.flou(OUT, SCN, scene, t, { n: window.FLOU === 0 ? 1 : (M.besoinFlou(t, FLOU) ? 10 : 1) });
+window.timeline = () => ({ events: [{ name: 'choc', t: B }], flou: window.FLOU === 0 ? [] : FLOU });
+</script></body></html>
