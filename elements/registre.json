@@ -5,40 +5,49 @@
    "id": "main",
    "titre": "main et avant-bras stylisés, articulés (poses prise, ouverte, pointe, appuie, poing ; grammaire pleine ou barre + point)",
    "fichier": "elements/main.js",
-   "statut": "a_valider",
+   "statut": "valide",
    "instants": [
     0.5,
     1.6,
     2.6
    ],
    "origine": "neuf (24/11), d'après recherche/fluidite_mains_2026-11-24 : aucun Reel qui marche ne dessine une main réaliste",
-   "planche": "/mnt/project-files/elements/main.jpg"
+   "planche": "/mnt/project-files/elements/main.jpg",
+   "decision_h": "h 24/11 16:52 « Ok » à l'avis : oui main, volant, combiné, voiture arrière",
+   "date": "2026-11-24",
+   "empreinte": "75b833c25a33224c"
   },
   {
    "id": "volant",
    "titre": "volant vu du conducteur, coussin et couture d'airbag qui s'allume",
    "fichier": "elements/volant.js",
-   "statut": "a_valider",
+   "statut": "valide",
    "instants": [
     0.5,
     1.8,
     2.9
    ],
    "origine": "Reel main à midi v4 (PR #604)",
-   "planche": "/mnt/project-files/elements/volant.jpg"
+   "planche": "/mnt/project-files/elements/volant.jpg",
+   "decision_h": "h 24/11 16:52 « Ok » à l'avis : oui main, volant, combiné, voiture arrière",
+   "date": "2026-11-24",
+   "empreinte": "70760bbc67436635"
   },
   {
    "id": "combine",
    "titre": "combiné d'instruments : deux cadrans, aiguilles orange",
    "fichier": "elements/combine.js",
-   "statut": "a_valider",
+   "statut": "valide",
    "instants": [
     0.3,
     1.5,
     2.9
    ],
    "origine": "Reel main à midi v4 (PR #604)",
-   "planche": "/mnt/project-files/elements/combine.jpg"
+   "planche": "/mnt/project-files/elements/combine.jpg",
+   "decision_h": "h 24/11 16:52 « Ok » à l'avis : oui main, volant, combiné, voiture arrière",
+   "date": "2026-11-24",
+   "empreinte": "6f8c1f9c84de417e"
   },
   {
    "id": "habitacle",
@@ -50,21 +59,27 @@
     1.8,
     2.9
    ],
-   "origine": "Reel main à midi v4 (PR #604)",
-   "planche": "/mnt/project-files/elements/habitacle.jpg"
+   "origine": "Reel main à midi v4 (PR #604) ; v2 du 24/11 après refus de h",
+   "planche": "/mnt/project-files/elements/habitacle.jpg",
+   "date": "2026-11-24",
+   "empreinte": null,
+   "refus_precedent": "h 24/11 16:52 « Ok » à l'avis : non habitacle (trop sombre), non airbag (plis en boudins)"
   },
   {
    "id": "voiture_arriere",
    "titre": "berline vue de l'arrière, feux stop, nuit (la voiture de devant)",
    "fichier": "elements/voiture_arriere.js",
-   "statut": "a_valider",
+   "statut": "valide",
    "instants": [
     0.3,
     1.8,
     2.9
    ],
    "origine": "Reel main à midi v4 (PR #604)",
-   "planche": "/mnt/project-files/elements/voiture_arriere.jpg"
+   "planche": "/mnt/project-files/elements/voiture_arriere.jpg",
+   "decision_h": "h 24/11 16:52 « Ok » à l'avis : oui main, volant, combiné, voiture arrière",
+   "date": "2026-11-24",
+   "empreinte": "3f44342836a6362a"
   },
   {
    "id": "airbag",
@@ -76,8 +91,11 @@
     1.1,
     2.6
    ],
-   "origine": "Reel main à midi v4 (PR #604)",
-   "planche": "/mnt/project-files/elements/airbag.jpg"
+   "origine": "Reel main à midi v4 (PR #604) ; v2 du 24/11 après refus de h",
+   "planche": "/mnt/project-files/elements/airbag.jpg",
+   "date": "2026-11-24",
+   "empreinte": null,
+   "refus_precedent": "h 24/11 16:52 « Ok » à l'avis : non habitacle (trop sombre), non airbag (plis en boudins)"
   }
  ]
 }

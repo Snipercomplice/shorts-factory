@@ -6,7 +6,6 @@
   const EL = window.EL = window.EL || {};
   EL.airbag = function (g, o = {}) {
   const { TAU, cl, lerp, rnd, lin, rad, glow, poly, smooth } = EL.aides(g);
-    window.BAG_PLIS = window.BAG_PLIS || 9;
   function airbag() {
     const cx = 560, cy = 1170, rx = 330, ry = 300;
     // ombre portée sur le volant
@@ -16,13 +15,23 @@
       pts.push([cx + Math.cos(a) * rx * w, cy + Math.sin(a) * ry * w]); }
     g.save(); smooth(pts); g.fillStyle = rad(cx - 90, cy - 110, 20, rx * 1.15, [[0, '#f6f7fa'], [0.45, '#dfe2e8'], [0.8, '#a9afbb'], [1, '#6c7381']]); g.fill();
     g.clip();
-    // plis : arcs doux qui rayonnent depuis la couture centrale, ombre + lumière côte à côte
-    const NF = window.BAG_PLIS || 7;   // film v4 : plis plus nombreux et plus marqués (le tissu se lit sur une image fixe)
-    for (let i = 0; i < NF; i++) { const a = i / NF * TAU + rnd(i) * 0.5, r0 = 150 + rnd(i + 2) * 30, r1 = 220 + rnd(i + 5) * 90, bend = (rnd(i + 8) - 0.5) * 0.5;
-      const p0 = [cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 0.9], p1 = [cx + Math.cos(a + bend) * r1, cy + Math.sin(a + bend) * r1 * 0.9], c = [cx + Math.cos(a + bend * 0.5) * (r0 + r1) / 2 * 1.05, cy + Math.sin(a + bend * 0.5) * (r0 + r1) / 2 * 0.95];
-      g.lineCap = 'round';
-      g.strokeStyle = `rgba(70,78,95,${window.BAG_PLIS ? 0.34 : 0.16})`; g.lineWidth = 26; g.filter = window.BAG_PLIS ? 'blur(6px)' : 'blur(12px)'; g.beginPath(); g.moveTo(p0[0], p0[1]); g.quadraticCurveTo(c[0], c[1], p1[0], p1[1]); g.stroke();
-      g.strokeStyle = `rgba(255,255,255,${window.BAG_PLIS ? 0.42 : 0.22})`; g.lineWidth = 12; g.beginPath(); g.moveTo(p0[0] + 9, p0[1] - 7); g.quadraticCurveTo(c[0] + 9, c[1] - 7, p1[0] + 9, p1[1] - 7); g.stroke(); g.filter = 'none'; }
+    // plis v2 (24/11, h : « boudins » refusés) : le tissu tendu se fronce au bord, là où il est cousu ; chaque pli est un coin
+    // d'ombre qui part du bord et s'efface vers le centre, avec sa face éclairée à côté (aucun trait de contour)
+    const NF = 13;
+    for (let i = 0; i < NF; i++) {
+      const a = i / NF * TAU + (rnd(i) - 0.5) * 0.35, L = 0.32 + rnd(i + 2) * 0.22, w = 0.05 + rnd(i + 4) * 0.05;
+      const E = (aa, r) => [cx + Math.cos(aa) * rx * r, cy + Math.sin(aa) * ry * r];
+      const bord1 = E(a - w, 1.04), bord2 = E(a + w, 1.04), pointe = E(a + (rnd(i + 6) - 0.5) * 0.12, 1 - L);
+      const clair = Math.cos(a - (-2.3)) > 0;                                  // face tournée vers la lumière (haut gauche)
+      g.filter = 'blur(7px)';
+      g.fillStyle = lin(...E(a, 1.02), ...pointe, [[0, 'rgba(70,78,98,0.42)'], [1, 'rgba(70,78,98,0)']]);
+      poly([bord1, E(a, 1.04), pointe]); g.fill();
+      g.fillStyle = lin(...E(a, 1.02), ...pointe, [[0, `rgba(255,255,255,${clair ? 0.55 : 0.25})`], [1, 'rgba(255,255,255,0)']]);
+      poly([E(a, 1.04), bord2, pointe]); g.fill();
+      g.filter = 'none';
+    }
+    // volume : dôme clair au centre, haut gauche
+    glow(cx - 70, cy - 80, rx * 0.7, 'rgba(255,255,255,0.35)', 'source-over');
     // couture circulaire du panneau avant + pli de pliage
     g.setLineDash([5, 7]); g.strokeStyle = 'rgba(90,96,110,0.45)'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(cx - 6, cy - 4, 150, 135, -0.1, 0, TAU); g.stroke(); g.setLineDash([]);
     g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 2; g.beginPath(); g.ellipse(cx - 8, cy - 7, 150, 135, -0.1, Math.PI * 1.05, Math.PI * 1.7); g.stroke();
