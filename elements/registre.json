@@ -1,0 +1,180 @@
+{
+ "regle": "Un film ne prend comme héros qu'un élément « valide » dont l'empreinte correspond au fichier (tools/elements.py verifier, appelé par tools/export.sh). Valider = h a dit oui sur la planche à côté de 2 gagnants ; figer avec sa citation.",
+ "elements": [
+  {
+   "id": "main",
+   "titre": "main et avant-bras stylisés, articulés (poses prise, ouverte, pointe, appuie, poing ; grammaire pleine ou barre + point)",
+   "fichier": "elements/main.js",
+   "statut": "valide",
+   "instants": [
+    0.5,
+    1.6,
+    2.6
+   ],
+   "origine": "neuf (24/11), d'après recherche/fluidite_mains_2026-11-24 : aucun Reel qui marche ne dessine une main réaliste",
+   "planche": "/mnt/project-files/elements/main.jpg",
+   "decision_h": "h 24/11 16:52 « Ok » à l'avis : oui main, volant, combiné, voiture arrière",
+   "date": "2026-11-24",
+   "empreinte": "75b833c25a33224c",
+   "references": [
+    [
+     "rétro 41 k : doigt sur le bouton",
+     "retro_degivrage/retro_degivrage_v1.mp4",
+     17.5
+    ],
+    [
+     "rétro 41 k : moufle",
+     "retro_degivrage/retro_degivrage_v1.mp4",
+     1.2
+    ]
+   ],
+   "sous_titre": "This *one.*",
+   "role": true
+  },
+  {
+   "id": "volant",
+   "titre": "volant vu du conducteur, coussin et couture d'airbag qui s'allume",
+   "fichier": "elements/volant.js",
+   "statut": "valide",
+   "instants": [
+    0.5,
+    1.8,
+    2.9
+   ],
+   "origine": "Reel main à midi v4 (PR #604)",
+   "planche": "/mnt/project-files/elements/volant.jpg",
+   "decision_h": "h 24/11 16:52 « Ok » à l'avis : oui main, volant, combiné, voiture arrière",
+   "date": "2026-11-24",
+   "empreinte": "70760bbc67436635",
+   "references": [
+    [
+     "volant v2 77 k : volant en décor",
+     "volant_v2/VolantV2_Instagram.mp4",
+     2.5
+    ],
+    [
+     "passager 13,6 k",
+     "passager_arriere/passager_arriere_v4.mp4",
+     0.5
+    ]
+   ],
+   "sous_titre": "Your wheel *won't budge.*"
+  },
+  {
+   "id": "combine",
+   "titre": "combiné d'instruments : deux cadrans, aiguilles orange",
+   "fichier": "elements/combine.js",
+   "statut": "valide",
+   "instants": [
+    0.3,
+    1.5,
+    2.9
+   ],
+   "origine": "Reel main à midi v4 (PR #604)",
+   "planche": "/mnt/project-files/elements/combine.jpg",
+   "decision_h": "h 24/11 16:52 « Ok » à l'avis : oui main, volant, combiné, voiture arrière",
+   "date": "2026-11-24",
+   "empreinte": "6f8c1f9c84de417e",
+   "references": [
+    [
+     "volant v2 77 k : cadrans allumés",
+     "volant_v2/VolantV2_Instagram.mp4",
+     20.5
+    ],
+    [
+     "passager 13,6 k",
+     "passager_arriere/passager_arriere_v4.mp4",
+     0.5
+    ]
+   ],
+   "sous_titre": "Engine *on.*"
+  },
+  {
+   "id": "habitacle",
+   "titre": "vue du conducteur de nuit : ville à travers le pare-brise, montants, rétroviseur, planche de bord",
+   "fichier": "elements/habitacle.js",
+   "statut": "a_valider",
+   "instants": [
+    0.3,
+    1.8,
+    2.9
+   ],
+   "origine": "Reel main à midi v4 (PR #604) ; v2 du 24/11 après refus de h",
+   "planche": "/mnt/project-files/elements/habitacle.jpg",
+   "date": "2026-11-24",
+   "empreinte": null,
+   "refus_precedent": "h 24/11 16:52 « Ok » à l'avis : non habitacle (trop sombre), non airbag (plis en boudins)",
+   "references": [
+    [
+     "passager 13,6 k : vue conducteur",
+     "passager_arriere/passager_arriere_v4.mp4",
+     0.5
+    ],
+    [
+     "buée 43 k : ville de nuit",
+     "buee/BueeClim_Instagram.mp4",
+     26.5
+    ]
+   ],
+   "sous_titre": "I check the *mirror.*"
+  },
+  {
+   "id": "voiture_arriere",
+   "titre": "berline vue de l'arrière, feux stop, nuit (la voiture de devant)",
+   "fichier": "elements/voiture_arriere.js",
+   "statut": "valide",
+   "instants": [
+    0.3,
+    1.8,
+    2.9
+   ],
+   "origine": "Reel main à midi v4 (PR #604)",
+   "planche": "/mnt/project-files/elements/voiture_arriere.jpg",
+   "decision_h": "h 24/11 16:52 « Ok » à l'avis : oui main, volant, combiné, voiture arrière",
+   "date": "2026-11-24",
+   "empreinte": "3f44342836a6362a",
+   "references": [
+    [
+     "buée 43 k : feux devant",
+     "buee/BueeClim_Instagram.mp4",
+     26.5
+    ],
+    [
+     "garage 103 k",
+     "garage/Garage_Instagram.mp4",
+     1.0
+    ]
+   ],
+   "sous_titre": "The car ahead *brakes.*"
+  },
+  {
+   "id": "airbag",
+   "titre": "sac d'airbag : ouverture en une image, dépassement amorti, plis, poudre",
+   "fichier": "elements/airbag.js",
+   "statut": "a_valider",
+   "instants": [
+    0.9,
+    1.1,
+    2.6
+   ],
+   "origine": "Reel main à midi v4 (PR #604) ; v2 du 24/11 après refus de h",
+   "planche": "/mnt/project-files/elements/airbag.jpg",
+   "date": "2026-11-24",
+   "empreinte": null,
+   "refus_precedent": "h 24/11 16:52 « Ok » à l'avis : non habitacle (trop sombre), non airbag (plis en boudins)",
+   "references": [
+    [
+     "passager 13,6 k : airbag",
+     "passager_arriere/passager_arriere_v4.mp4",
+     13.5
+    ],
+    [
+     "garage 103 k",
+     "garage/Garage_Instagram.mp4",
+     1.0
+    ]
+   ],
+   "sous_titre": "He flies *forward,*"
+  }
+ ]
+}

@@ -40,6 +40,22 @@ puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le
 4. **Une animation techniquement juste mais pauvre** : formes trop parfaites, déplacements mécaniques, panoramiques qui
    remplacent l'action. Chaque mouvement exprime une intention.
 
+## Pièces fixes et contrôle automatique (h 24/11 « pixel perfect tout le temps »)
+
+La finition ne se refait pas à chaque film : elle vient de pièces validées une fois et d'un contrôle qui regarde la vidéo.
+- **Héros = élément de la bibliothèque.** Le pitch déclare « Héros : volant, main » (ids de `elements/registre.json`) et
+  passe `python3 tools/elements.py pitch PITCH.md`. Un héros absent ou non validé se dessine d'abord dans
+  `elements/<id>.js` (avec sa `demo(g, t)`), passe la planche à côté de 2 gagnants (`tools/elements.py planche <id>`), et
+  attend le oui de h (`figer <id> --citation`). Pas de production avant. Charger dans film.html `elements/_commun.js` puis
+  les éléments ; ne jamais les copier dans le film (l'empreinte du fichier fait foi). Recopier la ligne « Héros : » dans CONTROLE.md.
+- **Mouvement = `tools/mouvement.js`.** Ralenti `Mouvement.vitesse` + `horloge` (jamais 0), entrées par `arrive`/`ressort`,
+  articulations par `retard`/`poignet`/`doigt`, approche `approche`/`looming`, caméra `camera` + `appliquer`, flou
+  `flou` sur les plages des gestes vifs, déclarées dans `window.timeline()` → `"flou": [[t0, t1]]`. Démo : `essais/mouvement/demo.html`.
+- **`tools/controle_video.py` (appelé par export.sh) bloque** : sous-titres absents d'un Reel avec voix (OCR comparé au
+  script), à-coup non déclaré (« À-coup voulu : 8,2 s (raison) » ou « Coupe voulue : … » dans CONTROLE.md, au plus un par
+  5 s), mouvement > 36 px/image hors plage de flou, plage figée ≥ 1 s (une image tenue respire). Le lancer dès le premier
+  rendu complet, pas seulement à l'export : `python3 tools/controle_video.py muet.mp4 --film essais/<nom>`.
+
 ## Phase 1 — Préproduction (aucun rendu final)
 
 Un seul dossier, `essais/<nom>/PREPRODUCTION.md` + ses images, présenté d'un bloc. Ses six parties :

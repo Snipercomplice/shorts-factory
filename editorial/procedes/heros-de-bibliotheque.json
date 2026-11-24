@@ -1,0 +1,34 @@
+{
+ "id": "heros-de-bibliotheque",
+ "nom": "Le héros du film (main, volant, voiture…) vient de la bibliothèque d'éléments validés par h, jamais redessiné pour le film",
+ "type": "procede",
+ "etapes": [
+  1,
+  6
+ ],
+ "fonction": "Le spectateur ne voit jamais un dessin d'essai : ce qui porte le sujet en gros plan a déjà passé l'œil de h à côté des gagnants, donc rien ne le sort du film par un « c'est amateur ».",
+ "quand": "Au pitch : ligne « Héros : … » (ids de elements/registre.json) puis tools/elements.py pitch ; un héros absent se dessine d'abord dans elements/<id>.js et passe la planche (tools/elements.py planche) avant toute production. L'animer avec tools/mouvement.js.",
+ "eviter": "Redessiner une main ou un habitacle dans film.html sous la pression du créneau (main à midi v3, 24/11 : main en moufle, mouvement de pantin) ; une main semi-réaliste (peau modelée, ongles) qui promet le réel puis bouge mal ; « Héros : aucun » pour contourner le filtre.",
+ "exemples": [
+  "elements/main.js : main stylisée en aplats, deux tons, aucun contour ni ongle ; démo animée essais/mouvement/demo.html"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.4,
+  "resume": "Recherche du 24/11 (70 Reels) : aucun Reel qui a marché ne dessine une main réaliste ; ceux sur notre sujet font barre + point (64-69 k). Chez nous : les ratés de finition du 21-24/11 viennent tous d'un décor ou d'un corps neuf dessiné vite pour le film. Analyse : /mnt/project-files/recherche/fluidite_mains_2026-11-24/analyse.md.",
+  "sources": [
+   "tools/elements.py",
+   "elements/main.js"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "sans": [],
+  "complet": false
+ },
+ "statut": "en_test",
+ "maj": "2026-11-24"
+}

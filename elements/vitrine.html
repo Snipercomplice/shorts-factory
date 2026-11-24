@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Vitrine d'un élément de la bibliothèque : rend EL.<id>.demo(g, t) pour la planche de validation de h.
+     node tools/rendu_html.mjs elements/vitrine.html x.mp4 --set ID=main --frames 0.5,1.6,2.6 --out build/elements/main
+     (tools/elements.py planche <id> fait tout : images, gagnants à côté, planche dans /mnt/project-files/elements/). -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../tools/mouvement.js"></script>
+<script src="_commun.js"></script>
+<script src="voiture_arriere.js"></script><script src="combine.js"></script><script src="volant.js"></script>
+<script src="airbag.js"></script><script src="habitacle.js"></script><script src="main.js"></script>
+<script>const ID = window.ID || 'main', ROLE = +(window.ROLE || 0), ST = window.ST || '';</script>
+<script>
+const g = document.getElementById('c').getContext('2d');
+window.DUR = 3;
+// ROLE=1 : l'élément dans le rôle où les gagnants montrent ce genre d'objet (calage du 24/11, recherche/2026-11-24_calage_bibliotheque_gagnants.md),
+// pour le comparer à l'image du gagnant qui joue le même rôle, et non à un plan quelconque. ST = sous-titre posé comme dans les films
+// (blanc gras, mot entre *astérisques* en orange), pour juger à armes égales.
+const ROLES = {
+  // main : entre par le bord, grande, coupée par le cadre, un seul geste sur un objet (rétro 41 k : moufle sur le miroir, doigt sur le bouton)
+  main(g, t) {
+    const A = EL.aides(g);
+    g.fillStyle = A.lin(0, 0, 0, 1920, [[0, '#121a28'], [1, '#070a10']]); g.fillRect(0, 0, 1080, 1920);
+    g.fillStyle = '#0c1018'; g.beginPath(); g.roundRect(60, 560, 960, 560, 60); g.fill();
+    g.strokeStyle = 'rgba(190,210,245,0.18)'; g.lineWidth = 3; g.stroke();
+    const k = Mouvement.ease(0.4, 1.3, t), appui = Mouvement.cl((t - 1.3) / 0.25);
+    for (let i = 0; i < 4; i++) { const x = 150 + i * 230, y = 900, on = i === 2 && appui > 0.5;
+      g.fillStyle = on ? '#2a2216' : '#161c28'; g.beginPath(); g.roundRect(x - 90, y - 70, 180, 140, 26); g.fill();
+      g.strokeStyle = on ? 'rgba(255,140,60,0.9)' : 'rgba(190,210,245,0.25)'; g.lineWidth = 3; g.stroke();
+      if (on) A.glow(x, y, 120, 'rgba(255,120,40,0.35)'); }
+    g.fillStyle = '#3a4560'; g.beginPath(); g.arc(380, 720, 70, 0, A.TAU); g.fill(); g.beginPath(); g.arc(700, 720, 70, 0, A.TAU); g.fill();
+    const px = 610 + 380 * (1 - k), py = 960 + 700 * (1 - k) + 14 * appui;
+    EL.main(g, { x: px, y: py + 150, angle: -0.35, echelle: 2.1, pose: 'appuie', cote: 'droite', coude: [px + 520, py + 1150] });
+  },
+};
+function sousTitre(g, s) {
+  if (!s) return; g.font = '800 64px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const parts = s.split('*'); let w = 0; parts.forEach(p => w += g.measureText(p).width); let x = 540 - w / 2;
+  g.textAlign = 'left'; parts.forEach((p, i) => { g.lineWidth = 10; g.strokeStyle = 'rgba(0,0,0,0.55)'; g.strokeText(p, x, 1500);
+    g.fillStyle = i % 2 ? '#FF6B1A' : '#F4F1EA'; g.fillText(p, x, 1500); x += g.measureText(p).width; });
+}
+window.draw = t => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none';
+  (ROLE && ROLES[ID] ? ROLES[ID] : EL[ID].demo)(g, t); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; sousTitre(g, ST); };
+</script></body></html>

@@ -2,6 +2,8 @@
 # usage : export.sh muet.mp4 mix.wav Nom_de_sortie dossier dossier_du_film
 #   dossier_du_film (essais/<nom>) : tools/verrou_regles.py doit y trouver CONTROLE.md complet et comparaison_gagnants.jpg,
 #   sinon rien n'est encodé (h 22/11 : les règles établies ne se sautent pas). Format hors Reels : SANS_VERROU="raison".
+#   Puis (h 24/11) tools/elements.py verifier (héros = éléments validés par h) et tools/controle_video.py sur muet.mp4
+#   (sous-titres, à-coups, flou, plages figées) : un échec bloque l'encodage ; seul « accord de h : <contrôle> » le lève.
 #   Après l'encodage, tools/relecteur.py (h 23/11) prépare /mnt/project-files/relectures/<nom>/ (film, planches, son,
 #   BRIEF.md) pour un fil Claude neuf demandé au coordinateur ; pas de feu vert demandé à h sans son RELECTURE.md.
 # Sorties : Nom_YouTube_60fps.mp4 (12 Mbit/s), Nom_Instagram.mp4 = Nom_Snapchat.mp4 (30 i/s, 8 Mbit/s),
@@ -11,7 +13,11 @@ set -e
 V="$1"; A="$2"; N="$3"; OUT="$4"; FILM="$5"
 if [ -n "$SANS_VERROU" ]; then echo "export sans verrou : $SANS_VERROU"
 elif [ -z "$FILM" ]; then echo "VERROU : donner le dossier du film en 5e argument (ou SANS_VERROU=\"raison\")"; exit 1
-else python3 "$(dirname "$0")/verrou_regles.py" "$FILM" || exit 1; fi
+else python3 "$(dirname "$0")/verrou_regles.py" "$FILM" || exit 1
+  # h 24/11 « pixel perfect tout le temps » : héros validés par h (bibliothèque d'éléments), puis la vidéo elle-même est mesurée
+  # (sous-titres lus et comparés au script, à-coups déclarés, mouvements rapides dans une plage de flou, aucune plage figée)
+  python3 "$(dirname "$0")/elements.py" verifier "$FILM" || exit 1
+  python3 "$(dirname "$0")/controle_video.py" "$V" --film "$FILM" || exit 1; fi
 mkdir -p "$OUT"
 ffmpeg -v error -y -i "$A" -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -ac 2 "$OUT/_a.wav"
 # débit visé (recommandations d'envoi YouTube : ~12 Mbit/s en 60 i/s, ~8 en 30 i/s) : à 1,3 Mbit/s
