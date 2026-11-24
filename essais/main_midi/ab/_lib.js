@@ -41,7 +41,7 @@ function outside() {
     g.fillStyle = '#c9ccd2'; g.fillRect(X(-48), Y(-6), 96 * s, 26 * s); glow(X(0), Y(6), 60 * s, 'rgba(255,240,220,0.15)');
     g.strokeStyle = 'rgba(160,180,215,0.2)'; g.lineWidth = 2 * s; g.beginPath(); g.moveTo(X(-212), Y(26)); g.lineTo(X(212), Y(26)); g.stroke();
   };
-  car(720, 700, 1.15);
+  { const CZ = window.CARZ || 1; car(720 - 120 * (CZ - 1), 700 + 90 * (CZ - 1), 1.15 * CZ); }   // CARZ > 1 : la voiture de devant se rapproche (film v4)
   // bokeh : lampadaires et feux flous
   for (let i = 0; i < 22; i++) { const x = rnd(i + 90) * 1080, y = 380 + rnd(i + 40) * 330, r = 14 + rnd(i + 5) * 34, warm = rnd(i + 12) > 0.35;
     glow(x, y, r * 2.2, warm ? `rgba(255,170,80,${0.10 + rnd(i) * 0.12})` : `rgba(150,190,255,${0.08 + rnd(i) * 0.1})`);
@@ -129,11 +129,12 @@ function airbag() {
   g.save(); smooth(pts); g.fillStyle = rad(cx - 90, cy - 110, 20, rx * 1.15, [[0, '#f6f7fa'], [0.45, '#dfe2e8'], [0.8, '#a9afbb'], [1, '#6c7381']]); g.fill();
   g.clip();
   // plis : arcs doux qui rayonnent depuis la couture centrale, ombre + lumière côte à côte
-  for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + rnd(i) * 0.5, r0 = 150 + rnd(i + 2) * 30, r1 = 220 + rnd(i + 5) * 90, bend = (rnd(i + 8) - 0.5) * 0.5;
+  const NF = window.BAG_PLIS || 7;   // film v4 : plis plus nombreux et plus marqués (le tissu se lit sur une image fixe)
+  for (let i = 0; i < NF; i++) { const a = i / NF * TAU + rnd(i) * 0.5, r0 = 150 + rnd(i + 2) * 30, r1 = 220 + rnd(i + 5) * 90, bend = (rnd(i + 8) - 0.5) * 0.5;
     const p0 = [cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 0.9], p1 = [cx + Math.cos(a + bend) * r1, cy + Math.sin(a + bend) * r1 * 0.9], c = [cx + Math.cos(a + bend * 0.5) * (r0 + r1) / 2 * 1.05, cy + Math.sin(a + bend * 0.5) * (r0 + r1) / 2 * 0.95];
     g.lineCap = 'round';
-    g.strokeStyle = 'rgba(70,78,95,0.16)'; g.lineWidth = 26; g.filter = 'blur(12px)'; g.beginPath(); g.moveTo(p0[0], p0[1]); g.quadraticCurveTo(c[0], c[1], p1[0], p1[1]); g.stroke();
-    g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = 12; g.beginPath(); g.moveTo(p0[0] + 9, p0[1] - 7); g.quadraticCurveTo(c[0] + 9, c[1] - 7, p1[0] + 9, p1[1] - 7); g.stroke(); g.filter = 'none'; }
+    g.strokeStyle = `rgba(70,78,95,${window.BAG_PLIS ? 0.34 : 0.16})`; g.lineWidth = 26; g.filter = window.BAG_PLIS ? 'blur(6px)' : 'blur(12px)'; g.beginPath(); g.moveTo(p0[0], p0[1]); g.quadraticCurveTo(c[0], c[1], p1[0], p1[1]); g.stroke();
+    g.strokeStyle = `rgba(255,255,255,${window.BAG_PLIS ? 0.42 : 0.22})`; g.lineWidth = 12; g.beginPath(); g.moveTo(p0[0] + 9, p0[1] - 7); g.quadraticCurveTo(c[0] + 9, c[1] - 7, p1[0] + 9, p1[1] - 7); g.stroke(); g.filter = 'none'; }
   // couture circulaire du panneau avant + pli de pliage
   g.setLineDash([5, 7]); g.strokeStyle = 'rgba(90,96,110,0.45)'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(cx - 6, cy - 4, 150, 135, -0.1, 0, TAU); g.stroke(); g.setLineDash([]);
   g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 2; g.beginPath(); g.ellipse(cx - 8, cy - 7, 150, 135, -0.1, Math.PI * 1.05, Math.PI * 1.7); g.stroke();
@@ -224,7 +225,7 @@ function handBack(x, y, ang, s, spread = 1, curl = 0, X = 1) {
   g.restore();
   g.strokeStyle = INK; g.lineWidth = NEON ? 2.6 : 1.6; smooth(backPts.slice(10).concat(backPts.slice(0, 4)), false); g.stroke();
   // doigts par-dessus le bord haut du dos de main, puis palmures sombres entre les bases et jointures éclairées
-  fingers.forEach(F => drawFinger(F, 1));
+  fingers.forEach(F => drawFinger(F, 1, !NEON && !window.NONAIL));
   for (let i = 0; i < 3; i++) { const a = K[i], b = K[i + 1]; glow((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 6, 9, 'rgba(90,40,26,0.35)', 'source-over'); }
   if (!NEON) K.forEach(([kx, ky]) => { g.fillStyle = rad(kx + 3, ky + 4, 1, 15, [[0, 'rgba(255,226,205,0.28)'], [1, 'rgba(255,226,205,0)']]); g.beginPath(); g.ellipse(kx + 3, ky + 4, 14, 10, 0, 0, TAU); g.fill(); });
   g.restore();

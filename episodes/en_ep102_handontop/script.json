@@ -2,14 +2,37 @@
  "id": "en_ep102_handontop",
  "lang": "en",
  "style": "",
- "format": "Reel test ultime (h 23/11 21:28 « le test ultime pour voir si on a enfin la recette », dix règles + direction « rien ne surgit ») ; vue du conducteur en une prise, la main part vers l'objectif.",
+ "format": "Reel v4 (h 24/11 : « fais-moi le Reel complet prêt à livrer ») : le spectateur choisit sa prise parmi trois volants, puis l'airbag part sur chacune ; mouvement corrigé (essais/main_midi/ab).",
  "pitch": "essais/main_midi/PITCH.md",
  "sources": "essais/main_midi/sources/nhtsa_steering_techniques.txt",
  "lines": [
-  {"key": "hook", "text": "I drove like this for ten years. One hand on top. Total control."},
-  {"key": "setup", "text": "Then I learned what's sitting right under my wrist."},
-  {"key": "reveal", "text": "It opens in less than a twentieth of a second. And it throws your own hand into your face."},
-  {"key": "geste", "text": "Nine and three."},
-  {"key": "reserve", "text": "Even ten and two isn't recommended anymore."}
+  {
+   "key": "question",
+   "text": "How do you hold the wheel?"
+  },
+  {
+   "key": "choix",
+   "text": "One hand on top? Ten and two? Or nine and three?"
+  },
+  {
+   "key": "pari",
+   "text": "Pick one. I was the first one, for ten years."
+  },
+  {
+   "key": "midi",
+   "text": "One hand on top: the airbag opens right under your wrist, in less than a twentieth of a second, and it can throw your own hand into your face."
+  },
+  {
+   "key": "dix_deux",
+   "text": "Ten and two: it can throw both arms at your face."
+  },
+  {
+   "key": "neuf_trois",
+   "text": "Nine and three: it opens between your arms."
+  },
+  {
+   "key": "fin",
+   "text": "That's the one it leaves alone."
+  }
  ]
 }

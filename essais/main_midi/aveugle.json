@@ -2,71 +2,71 @@
  "ok": true,
  "images": [
   {
-   "image": "essais/main_midi/img/cle1_0s3.png",
-   "attendu": "a driver (seen from the driver's seat) | one hand resting on top of the steering wheel | in a car at night, dashboard lit",
+   "image": "essais/main_midi/img4/t1_00.png",
+   "attendu": "a driver's hands on a steering wheel, shown three ways stacked | three different ways to hold the steering wheel are compared | inside a car",
    "vu": {
-    "who": "an unseen driver",
-    "what": "a person is driving a car at night with one hand on the steering wheel.",
-    "where": "inside a car on a dark road",
-    "focus": "the hand holding the steering wheel",
-    "meaning": "the image illustrates driving at night.",
-    "unclear": "the unusual geometric art style of the hand"
-   },
-   "verdict": {
-    "who": true,
-    "what": true,
-    "where": true,
-    "why": "The viewer successfully identified the driver, the action of driving at night with a hand on the wheel, and being inside the car."
-   },
-   "ok": true,
-   "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
-   ]
-  },
-  {
-   "image": "essais/main_midi/img/cle2_8s65.png",
-   "attendu": "a driver (seen from the driver's seat) | the airbag bursts out of the steering wheel and hits the arm that was across the wheel | in a car at night",
-   "vu": {
-    "who": "A driver wearing a watch",
-    "what": "An airbag has deployed from the steering wheel while driving at night.",
-    "where": "Inside a car on a road",
-    "focus": "The deployed airbag in the center",
-    "meaning": "The image warns about the danger of wearing a smartwatch or holding your arm incorrectly when an airbag deploys.",
-    "unclear": ""
-   },
-   "verdict": {
-    "who": true,
-    "what": true,
-    "where": true,
-    "why": "The viewer correctly identified the driver, the airbag deploying and hitting the arm, and the nighttime car setting."
-   },
-   "ok": true,
-   "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
-   ]
-  },
-  {
-   "image": "essais/main_midi/img/cle3_18s6.png",
-   "attendu": "a driver (seen from the driver's seat) | both hands on the sides of the wheel (9 and 3 o'clock), the airbag deployed between the arms | in the car at night",
-   "vu": {
-    "who": "a driver",
-    "what": "An airbag is deployed while driving on a road at night.",
+    "who": "no person visible besides cartoon-like driver hands",
+    "what": "Hands are shown in different positions on a car steering wheel.",
     "where": "inside a car",
-    "focus": "the deployed airbag",
-    "meaning": "It portrays a car crash scenario with a deployed airbag.",
+    "focus": "the watch on the wrist",
+    "meaning": "The image demonstrates correct hand placement on a steering wheel.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the deployed airbag during a crash, and the location inside the car at night."
+    "why": "The viewer successfully identified the driver's hands, the different steering wheel positions, and the car interior."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/main_midi/img4/t12_84.png",
+   "attendu": "a driver | an airbag bursts out of the steering wheel in a crash, under the driver's hand | inside a car at night",
+   "vu": {
+    "who": "A driver or person inside a car",
+    "what": "An airbag has deployed during an accident or sudden stop.",
+    "where": "Inside a car at night",
+    "focus": "The deployed airbag and the hand",
+    "meaning": "Safety features like airbags protect drivers during collisions.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver, the airbag deployment during a crash, and the car interior at night."
    },
    "ok": true,
    "modeles": [
     "gemini-flash-lite-latest",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/main_midi/img4/t23_60.png",
+   "attendu": "a driver | an airbag has inflated out of the steering wheel between the driver's two hands | inside a car at night",
+   "vu": {
+    "who": "Driver",
+    "what": "An inflated airbag has deployed in front of the driver.",
+    "where": "Inside a car",
+    "focus": "The deployed white airbag",
+    "meaning": "The image demonstrates the safety feature of a car airbag deploying during a sudden stop or collision.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver, the deployed airbag, and the interior of the car."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
     "gemini-3.5-flash-lite"
    ]
   }
