@@ -1,6 +1,7 @@
 // ÉLÉMENT « habitacle » : vue du conducteur à l'heure bleue, en ville : ciel encore clair, immeubles allumés, route mouillée
 // qui reflète les feux, montants et planche de bord éclairés par la ville et par les feux de la voiture de devant.
-// v2 (24/11) : la v1 (reprise du Reel main à midi v4) a été refusée par h, « trop sombre » à côté du garage (mesure : p95 64,
+// v3 (24/11, calage sur les gagnants) : ville floue, fenêtres moins nombreuses, lampadaires en bokeh : le décor ne dispute plus
+// l'œil à la voiture de devant. v2 (24/11) : la v1 (reprise du Reel main à midi v4) a été refusée par h, « trop sombre » à côté du garage (mesure : p95 64,
 // 2,6 % de surface claire, contre 213 et 52 % pour le garage). Ici la nuit garde ses sources : ciel, fenêtres, lampadaires,
 // feux ; chaque surface de l'habitacle prend la lumière de l'une d'elles (bord de montant, arête de planche, reflet rouge).
 // EL.habitacle(g, { rapproche: 1, voiture: true, feux: 1, pluie: 0 }) : plein cadre 1080×1920 ; rapproche > 1 = la voiture de
@@ -16,7 +17,9 @@
     // ---- ciel de l'heure bleue : bleu profond en haut, orange de la ville à l'horizon ----
     g.fillStyle = lin(0, 120, 0, HZ, [[0, '#14244a'], [0.55, '#2c4373'], [0.85, '#5b5f86'], [1, '#c07a5a']]); g.fillRect(0, 0, 1080, HZ + 10);
     glow(540, HZ, 620, 'rgba(255,150,80,0.22)');
-    // ---- immeubles en deux plans, fenêtres allumées chaudes et froides ----
+    // ---- immeubles en deux plans, fenêtres allumées chaudes et froides, FLOUS (v3, calage du 24/11 : dans les gagnants le décor
+    //      est hors mise au point, quelques boules de lumière ; seul le héros est net — buée 43 k, passager 13,6 k, rétro 41 k) ----
+    g.save(); g.filter = 'blur(5px)';
     for (const [plan, n, hmin, hmax, col, alpha] of [[0, 14, 140, 300, [38, 50, 84], 1], [1, 11, 220, 430, [22, 30, 54], 1]]) {
       for (let i = 0; i < n; i++) {
         const w = (plan ? 110 : 80) + rnd(i + plan * 40) * 50, x = -60 + i * (1200 / n) + rnd(i + 7 + plan) * 30, h = hmin + rnd(i + 13 + plan * 9) * (hmax - hmin), y = HZ - h;
@@ -24,17 +27,18 @@
         g.fillStyle = 'rgba(140,170,230,0.10)'; g.fillRect(x, y, 3, h);                      // arête éclairée par le ciel
         const cols = plan ? 5 : 4, rows = Math.floor(h / (plan ? 26 : 22));
         for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-          const k = i * 97 + r * 13 + c + plan * 500; if (rnd(k) < 0.42) continue;
-          const chaud = rnd(k + 3) > 0.3, a = (plan ? 0.75 : 0.45) * (0.5 + rnd(k + 5) * 0.5);
+          const k = i * 97 + r * 13 + c + plan * 500; if (rnd(k) < 0.66) continue;
+          const chaud = rnd(k + 3) > 0.3, a = (plan ? 0.55 : 0.32) * (0.5 + rnd(k + 5) * 0.5);
           g.fillStyle = chaud ? `rgba(255,${200 + rnd(k) * 40 | 0},${130 + rnd(k + 1) * 60 | 0},${a})` : `rgba(170,210,255,${a * 0.8})`;
           g.fillRect(x + 8 + c * (w - 16) / cols, y + 12 + r * (plan ? 26 : 22), (w - 16) / cols - 6, plan ? 12 : 10);
         }
       }
     }
-    // ---- lampadaires : têtes lumineuses et halos ----
+    g.restore();
+    // ---- lampadaires : boules de lumière hors mise au point (bokeh), plus de tête nette ----
     for (const [x, y, s] of [[90, 380, 1], [330, 520, 0.6], [860, 470, 0.75], [1010, 330, 1.1]]) {
-      g.strokeStyle = 'rgba(20,26,40,0.9)'; g.lineWidth = 6 * s; g.beginPath(); g.moveTo(x, y); g.lineTo(x, HZ + 30 * s); g.stroke();
-      glow(x, y, 160 * s, 'rgba(255,190,110,0.30)'); glow(x, y, 26 * s, 'rgba(255,235,200,0.95)');
+      g.strokeStyle = 'rgba(20,26,40,0.55)'; g.lineWidth = 6 * s; g.beginPath(); g.moveTo(x, y); g.lineTo(x, HZ + 30 * s); g.stroke();
+      glow(x, y, 170 * s, 'rgba(255,190,110,0.26)'); glow(x, y, 46 * s, 'rgba(255,225,180,0.55)');
     }
     // ---- route mouillée : asphalte, lignes, reflets verticaux des lumières ----
     g.fillStyle = lin(0, HZ, 0, 1060, [[0, '#2a3046'], [1, '#121624']]); g.fillRect(0, HZ, 1080, 420);

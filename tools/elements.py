@@ -7,7 +7,8 @@ montré en gros plan et porte le sujet) qu'un élément validé : c'est le filtr
 Usage :
   python3 tools/elements.py liste                         # statut de chaque élément
   python3 tools/elements.py planche <id> [<id> …]         # rend la vitrine (elements/vitrine.html) à 3 instants et la colle à
-                                                          # côté de 2 gagnants → /mnt/project-files/elements/<id>.jpg
+                                                          # côté des 2 images de gagnants qui montrent le même genre d'objet
+                                                          # (registre : references, role, sous_titre) → /mnt/project-files/elements/<id>.jpg
   python3 tools/elements.py figer <id> --citation "h 24/11 16:40 « oui »"     # validé par h : statut valide + empreinte
   python3 tools/elements.py refuser <id> --citation "h … « non, la manche »"  # refusé : à redessiner
   python3 tools/elements.py verifier essais/<film>        # 0 = héros tous validés et inchangés ; 1 sinon (appelé par export.sh)
@@ -83,12 +84,17 @@ def planche(ids):
     build = os.path.join(RACINE, "build", "elements")
     for i in ids:
         e = reg[i]; inst = e.get("instants", [0.5, 1.5, 2.9]); d = os.path.join(build, i)
+        sets = ["--set", f"ID={i}"] + (["--set", "ROLE=1"] if e.get("role") else []) + \
+               (["--set", f"ST={e['sous_titre']}"] if e.get("sous_titre") else [])
         subprocess.run(["node", os.path.join(RACINE, "tools/rendu_html.mjs"), os.path.join(RACINE, "elements/vitrine.html"),
-                        os.path.join(build, "x.mp4"), "--set", f"ID={i}", "--frames", ",".join(map(str, inst)), "--out", d], check=True)
+                        os.path.join(build, "x.mp4"), *sets, "--frames", ",".join(map(str, inst)), "--out", d], check=True)
         ims = [Image.open(os.path.join(d, f"t{t:.2f}".replace(".", "_") + ".png")) for t in inst]
         gag = []
-        for nom, mp4, t in GAGNANTS[:2]:
-            out = os.path.join(build, f"_g_{os.path.basename(mp4)}.png")
+        # calage du 24/11 : on compare l'élément à l'image du gagnant qui montre le MÊME genre d'objet dans le même rôle
+        # (registre : references), sous-titre posé pareil ; à défaut, garage et volant v2.
+        refs = [(n, os.path.join(VIDEOS, m), t) for n, m, t in e.get("references", [])] or GAGNANTS[:2]
+        for nom, mp4, t in refs[:2]:
+            out = os.path.join(build, f"_g_{os.path.basename(mp4)}_{t}.png")
             if not os.path.exists(out):
                 subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-ss", str(t), "-i", mp4, "-frames:v", "1", out], check=True)
             gag.append((Image.open(out), nom))

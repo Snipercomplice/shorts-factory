@@ -1,0 +1,35 @@
+{
+ "type": "procede",
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "reels": {
+  "avec": [],
+  "sans": [],
+  "complet": false
+ },
+ "statut": "en_test",
+ "maj": "2026-11-24",
+ "id": "decor-en-retrait-heros-net",
+ "nom": "Le décor reste en retrait (flou ou bas contraste) ; un seul objet est à la fois net, clair et coloré",
+ "etapes": [
+  5,
+  6
+ ],
+ "fonction": "L'œil du spectateur va droit à l'objet dont parle la voix, sans chercher : il comprend l'image en une seconde même sans le son.",
+ "quand": "Tout plan avec un décor riche (habitacle, ville, garage) : flouter ou assombrir le décor, garder le détail, la lumière et la couleur pour le seul héros.",
+ "eviter": "Un décor fignolé partout (habitacle v2 du 24/11 : 400 fenêtres nettes qui disputent l'œil à la voiture de devant) ; juger un décor seul, sur fond plat, au lieu de le juger avec son héros et le sous-titre.",
+ "exemples": [
+  "buée (fin) : ville en boules de lumière floues, seuls les feux rouges sont nets",
+  "passager : route de nuit floue, le rétroviseur et ses visages éclairés",
+  "elements/habitacle.js v3 : ville floue, voiture de devant nette"
+ ],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.35,
+  "resume": "Calage du 24/11 : 6/6 de nos gagnants regardés à 1,5 i/s gardent le décor en retrait (flou franc dans 3/6 : buée, rétro, passager). Pas de groupe témoin de flops regardé de la même façon. Voisin de nuit-eclairee-par-objet (codage aveugle, p = 0,04 non corrigé).",
+  "sources": [
+   "recherche/2026-11-24_calage_bibliotheque_gagnants.md"
+  ]
+ }
+}

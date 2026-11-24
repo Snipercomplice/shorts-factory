@@ -2,7 +2,7 @@
 //   node tools/rendu_html.mjs scene.html sortie.mp4 [--fps 30] [--from 0] [--to DUR] [--crf 16]
 //                             [--timeline timeline.json]   # écrit window.timeline() (événements sonores, trajectoires)
 //                             [--frames t1,t2,...  --out dossier]   # images clés PNG au lieu d'une vidéo
-//                             [--set NOM=valeur]   # pose window.NOM avant le chargement (variante d'une scène, ex. PREPROD=1)
+//                             [--set NOM=valeur]…  # pose window.NOM avant le chargement (variante d'une scène, ex. PREPROD=1) ; répétable
 //                             [--gl]   # scène WebGL (three.js) : rendu logiciel SwiftShader dans le cloud (lent, ~2-4 s/image), Metal sur Mac
 // Chromium = celui de Playwright (préinstallé dans le cloud). Taille lue sur le <canvas> (1080×1920 par défaut).
 // Sert aux essais hors moteur (épreuve muette, comédie sans voix) : essais/moustique/scene.html.
@@ -25,7 +25,9 @@ const gl = args.includes("--gl") ? (process.platform === "darwin" ? ["--use-angl
 const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars", ...gl] });
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 page.on("pageerror", (e) => console.error("page :", e.message));
-{ const set = opt("--set", null); if (set) { const [k, v] = set.split("="); await page.addInitScript(([k, v]) => { window[k] = isNaN(+v) ? v : +v; }, [k, v]); } }
+for (let i = 0; i < args.length - 1; i++) if (args[i] === "--set") {   // --set répétable (plusieurs variables)
+  const set = args[i + 1], j = set.indexOf("="), k = set.slice(0, j), v = set.slice(j + 1);
+  await page.addInitScript(([k, v]) => { window[k] = v !== "" && !isNaN(+v) ? +v : v; }, [k, v]); }
 await page.goto("file://" + path.resolve(scene));
 const DUR = await page.evaluate(() => window.DUR);
 const from = +opt("--from", 0), to = +opt("--to", DUR);
