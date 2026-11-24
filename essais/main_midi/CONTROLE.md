@@ -58,3 +58,10 @@ reste simple (dos de main en bloc, pouce levé).
 | R25 | fait : aveugle.json ok 3/3 (bandes : « different steering wheel positions » ; coup : « airbag deployed during an accident » ; 9 & 3 : « airbag deployed in front of the driver »), sans texte ni voix. Essais ratés notés : « hand held up / gesturing » (main renvoyée sans sac lisible), « circular white object » (sac derrière la jante), puis 1 passage sur 2 pour « hands on the sides » : corrigés par le sac devant la jante, la poudre et le sac 9-3 plus étroit |
 | R26 | fait : voir « Maillon le plus faible » |
 | R27 | fait : « Kodama Night Town » (Mixkit) prise à 9,0 s, rythme dès 0 s ; retirée pendant chaque attente, revient au verdict avec un carillon ; arrêt net avec la coupe |
+
+## Relecture séparée (fil neuf, 24/11 16:11) et corrections
+RELECTURE.md : /mnt/project-files/relectures/main_midi/RELECTURE.md, 3 graves.
+1. Grave, 13,4-17,5 s : image figée 4,1 s. Cause : un bug (l'image gardée dans la bande 1, prévue pour le verdict, s'appliquait déjà en plein écran). Corrigé dans sceneTime : la scène tourne jusqu'à la sortie de la bande ; le ralenti en rampe reprend.
+2. Grave : « into your face » non montré à midi. Conséquence du même bug : la main grossit de nouveau en 1/z jusqu'à couvrir l'objectif sur « face » (17,46 s).
+3. Grave : effet pantin à 10-2 (poignets cassés à 60°, bras qui s'étirent). Corrigé : en vol, le poignet se redresse (la part radiale de l'angle s'éteint avec le vol), le coude monte avec l'avant-bras (projeté, plus étiré). Non corrigé, désaccord écrit : « mains en rendu mannequin ombré au lieu d'aplats » ; le test A/B du 24/11 (ab/impact.html) a donné le réaliste au mouvement corrigé devant le néon plat ; à trancher par h.
+Mineurs corrigés : grille fixe 0-8 s et 1,4 s figée à 9,3 s (les bandes respirent, la caméra avance dès 4,5 s avant le coup) ; une montre à chaque poignet (main gauche seulement) ; coup 1 +2 dB. Gardés : « the one it leaves alone » (voix ; la nuance « out of its path » est dans la légende) ; logo UH #N posé à la publication (tools/repere_serie.mjs) ; récapitulatif bref à 21,5 s (passage de la bande 2 à la 3).

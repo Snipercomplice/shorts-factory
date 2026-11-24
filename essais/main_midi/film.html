@@ -78,15 +78,16 @@ function hands(sc, c) {
       const t0 = side === 'L' ? th[i] : Math.PI - th[i], R0 = rimPt(t0), dir = [Math.cos(t0), (RY / RX) * Math.sin(t0)], dl = Math.hypot(...dir), hs0 = 0.86;
       // poignet à l'intérieur du volant, jointures au bord intérieur de la jante, doigts qui passent derrière
       let hx = R0[0] - dir[0] / dl * 112 * hs0, hy = R0[1] - dir[1] / dl * 112 * hs0, hs = hs0, bend = 0, x = 0, u = 0;
-      const E = sc === 1 ? [330, 2060] : [300, 2060];
+      let E = sc === 1 ? [330, 2060] : [300, 2060];
       if (sc === 1 && c > SC[1].B) {   // 10-2 : le sac passe sous les avant-bras et les renvoie vers le visage
         x = cl((s - 0.006 - i * 0.004) / SC[1].D); u = 1 - Math.pow(1 - x, 1.6); const z = lerp(1, 0.42, u);
         hx = lerp(hx, 360, u); hy = lerp(hy, 640, u) - 60 * Math.sin(u * Math.PI); hs = hs0 / z;
-        bend = -0.5 * (1 - Math.exp(-x * 12)) * Math.exp(-x * 2);
+        bend = -0.25 * (1 - Math.exp(-x * 12)) * Math.exp(-x * 2);
+        E = [lerp(E[0], 250, u), lerp(E[1], 1500, u)];   // le coude monte aussi : l'avant-bras est projeté, il ne s'étire pas
       }
       if (sc === 2 && c > SC[2].B) hx -= 18 * Math.exp(-s * 5) * Math.sin(Math.min(s * 14, Math.PI));   // 9-3 : les bras s'écartent à peine
       const dE = [E[0] - hx, E[1] - hy], armAng = Math.atan2(-dE[0], dE[1]), fingAng = t0 + Math.PI / 2;
-      const dA = Math.atan2(Math.sin(fingAng - armAng), Math.cos(fingAng - armAng)), ang = armAng + 0.6 * dA, op = cl(x / 0.25);
+      const dA = Math.atan2(Math.sin(fingAng - armAng), Math.cos(fingAng - armAng)), ang = armAng + 0.6 * dA * (1 - u), op = cl(x / 0.25);
       H.push({ side, mode: u > 0.04 ? 'free' : 'grip', lx: hx, ly: hy, LE: E, hs, bend, ang, x, u, t0,
         spread: kk => 0.12 + 0.45 * op * (1 - (3 - kk) * 0.05), curl: kk => u > 0.04 ? 0.3 + 0.2 * (1 - op) : 0.3 });
     });
@@ -102,7 +103,7 @@ function drawHand(h) {
   const mirror = h.side === 'R';
   if (mirror) { g.translate(1080, 0); g.scale(-1, 1); }
   const LS = h.lx !== undefined, X = LS ? h.lx : h.hx, Y = LS ? h.ly : h.hy, EX = LS ? h.LE[0] : h.E[0], EY = LS ? h.LE[1] : h.E[1];
-  arm(X, Y, EX, EY, ww, 300);
+  window.NOWATCH = h.side === 'R'; arm(X, Y, EX, EY, ww, 300); window.NOWATCH = false;
   const ang = LS ? h.ang + h.bend : Math.atan2(-(EX - X), EY - Y) + h.bend;
   g.save();
   if (h.mode === 'grip') {   // les doigts passent derrière la jante : on cache ce qui dépasse le bord extérieur
@@ -167,7 +168,7 @@ function scene(sc, c, ctx) {
   // la cause : la voiture de devant (feux stop) arrive sur nous dans les 1,6 s avant le choc, puis reste collée
   window.CARZ = 1 + 0.75 * Math.pow(cl((c - (B - 1.6)) / 1.6), 2.2);
   const tr = c > B ? Math.exp(-s * (sc === 0 ? 7 : 4)) : 0;
-  const cam = { s: 1 + 0.03 * cl((c - B + 2) / 6), x: 26 * tr * tr * nz(s * 60, 1 + sc), y: 30 * tr * tr * nz(s * 60, 7 + sc), r: 0.02 * tr * tr * nz(s * 60, 3 + sc) };
+  const cam = { s: 1 + 0.05 * sm(B - 4.5, B + 4, c), x: 26 * tr * tr * nz(s * 60, 1 + sc), y: 30 * tr * tr * nz(s * 60, 7 + sc), r: 0.02 * tr * tr * nz(s * 60, 3 + sc) };
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
   g.translate(540, 960); g.scale(cam.s, cam.s); g.rotate(cam.r); g.translate(-540 + cam.x, -960 + cam.y);
   CAMS = { s: cam.s, ty: 960 - 960 * cam.s + cam.y * cam.s };
@@ -216,7 +217,8 @@ function camAt(t) {
 function sceneTime(k, t) {   // temps propre de chaque vignette : avant sa scène, au repos ; après, figée
   const start = [T.in1[0], T.in2[0], T.in3[0]][k];
   if (t < start) return Math.min(t, SC[k].seam0 - 1.0);
-  return Math.min(t, FREEZE[k]);
+  // l'image gardée dans la bande ne sert qu'une fois ressorti (relecture v4 : la scène 1 restait figée 4 s en plein écran)
+  return t < [T.out1[0], T.out2[0], T.out3[0]][k] ? t : Math.min(t, FREEZE[k]);
 }
 function frame(t) {
   const C = camAt(t), k = C.k, z = C.z;
@@ -227,8 +229,9 @@ function frame(t) {
     if (al < 0.01) continue;
     // cadre : la bande k s'ouvre jusqu'au plein écran ; les autres s'écartent
     const rx = 0, ry = me ? lerp(RYS[i], 0, z) : RYS[i] + dy, rw = 1080, rh = me ? lerp(RH, 1920, z) : RH;
-    const sc = me ? lerp(S0, 1, z) : S0, tx = me ? lerp(540 - 540 * S0, 0, z) : 540 - 540 * S0;
-    const ty = me ? lerp(RYS[i] + RH / 2 - RC[i] * S0, 0, z) : RYS[i] + RH / 2 - RC[i] * S0 + dy;
+    const S1 = S0 * (1 + 0.035 * sm(0, 8.2, t)) * (1 + 0.02 * Math.sin(t * 0.7 + i * 2.1) * (1 - sm(7, 8, t)));   // les bandes respirent
+    const sc = me ? lerp(S1, 1, z) : S1, tx = me ? lerp(540 - 540 * S1, 0, z) : 540 - 540 * S1;
+    const ty = me ? lerp(RYS[i] + RH / 2 - RC[i] * S1, 0, z) : RYS[i] + RH / 2 - RC[i] * S1 + dy;
     const ti = sceneTime(i, t), full = z > 0.999 && me;
     const ctx = full ? FR.getContext('2d') : P3[i].getContext('2d');
     (me ? sceneBlur : scene)(i, ti, ctx);

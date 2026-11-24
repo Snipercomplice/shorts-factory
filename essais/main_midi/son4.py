@@ -59,7 +59,7 @@ def main():
     # ---- les coups : claquement sec + éclat + sub + souffle ; le troisième plus sourd
     pop = norm(lire(f"{S}/pack_v2/norm/list_hard_pop_click.wav")); sub = norm(lire(f"{S}/pack_v1/norm/impact_2_movie_sub.wav"))
     wsh = norm(lire(f"{S}/pack_v1/norm/whoosh_2.wav"))
-    for b, lv in ((b1, 0), (b2, -1)):
+    for b, lv in ((b1, 2), (b2, -1)):   # coup 1 : +2 dB (relecture : il ne dépassait la voix que de 1,2 dB)
         poser(fx, pop, b - 0.004, 0, 0.4, -1 + lv, fi=0.0005, fo=0.15)
         poser(fx, ping(2300, 0.5, 9, 0.4), b, 0, None, -12 + lv)
         poser(fx, sub, b, 0, 0.8, -6 + lv, fi=0.002, fo=0.45)

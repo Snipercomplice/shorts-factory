@@ -238,7 +238,8 @@ function arm(wx, wy, ex, ey, ww, ew) {
   // peau du poignet (court, la manche commence vite)
   const skin = [P(-0.02, 1), P(0.16, 1.02), P(0.16, -1.02), P(-0.02, -1)];
   g.save(); poly(skin); g.fillStyle = lin(...P(0.07, 1), ...P(0.07, -1), [[0, SK.low], [0.35, SK.mid], [0.7, SK.base], [1, SK.hi]]); g.fill(); g.restore();
-  // montre
+  // montre (window.NOWATCH : pas de montre sur ce poignet)
+  if (!window.NOWATCH) {
   const m0 = P(0.05, 0.98), m1 = P(0.05, -0.98), m2 = P(0.11, -0.98), m3 = P(0.11, 0.98);
   smooth([m0, P(0.045, 0), m1, P(0.08, -1.0), m2, P(0.115, 0), m3, P(0.08, 1.0)]); g.fillStyle = lin(...P(0.08, 1), ...P(0.08, -1), [[0, '#0c0d10'], [0.5, '#2a2d33'], [1, '#0c0d10']]); g.fill();
   const c = P(0.08, 0.15), cr = ww * 0.3, an = Math.atan2(dy, dx);
@@ -246,6 +247,7 @@ function arm(wx, wy, ex, ey, ww, ew) {
   g.fillStyle = rad(c[0] - cr * 0.3, c[1] - cr * 0.3, 2, cr, [[0, '#2c3a52'], [1, '#0c111a']]); g.beginPath(); g.ellipse(c[0], c[1], cr * 0.86, cr * 0.75, an, 0, TAU); g.fill();
   g.strokeStyle = 'rgba(235,240,250,0.85)'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[0] + cr * 0.5, c[1] - cr * 0.25); g.moveTo(c[0], c[1]); g.lineTo(c[0] - cr * 0.12, c[1] - cr * 0.6); g.stroke();
   g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(c[0] - cr * 0.3, c[1] - cr * 0.3, cr * 0.35, cr * 0.15, an - 0.6, 0, TAU); g.fill();
+  }
   // manche : tissu sombre, revers, plis en zigzag (le bras va vers l'avant, la manche se tasse)
   const sl = []; for (let i = 0; i <= 12; i++) sl.push(P(0.15 + i / 12 * 0.9, 1, 1.12 + 0.05 * Math.sin(i * 2.1)));
   for (let i = 12; i >= 0; i--) sl.push(P(0.15 + i / 12 * 0.9, -1, 1.12 + 0.05 * Math.sin(i * 1.7 + 1)));
