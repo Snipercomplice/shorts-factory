@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#05080c}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Pitch « un seul rétro le dit » (25/11) : 4 images clés, une par seconde (t = 0, 1, 2, 3).
+// Source : FMVSS 111 (49 CFR 571.111). S5.2.1 : rétroviseur extérieur côté conducteur « of unit magnification » (plan).
+// S5.3/S5.4 : côté passager, un miroir convexe est permis ; S5.4.2 : il porte, gravé en bas, « Objects in Mirror Are Closer Than
+// They Appear » ; S5.4.3 : rayon de courbure moyen 889 à 1 651 mm. Calcul (optique des miroirs) : voiture à 30 ft derrière,
+// œil à 1-1,5 m du miroir : taille apparente dans le convexe = 0,26 à 0,48 de celle du miroir plan, donc « moins de la moitié ».
+const W = 1080, H = 1920, x = document.getElementById('c').getContext('2d');
+const C = { orange: '#FF6B1A', creme: '#F4F1EA' };
+function texte(t, cx, cy, size, col = C.creme, align = 'center', poids = 900) {
+  x.save(); x.font = `${poids} ${size}px Inter, Arial, sans-serif`; x.textAlign = align; x.textBaseline = 'middle';
+  x.lineWidth = Math.max(6, size * 0.14); x.strokeStyle = 'rgba(5,8,12,0.9)'; x.lineJoin = 'round'; x.strokeText(t, cx, cy);
+  x.fillStyle = col; x.fillText(t, cx, cy); x.restore();
+}
+function crepuscule() {   // fond : portière et route au crépuscule, flou
+  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1b2433'); g.addColorStop(0.45, '#3a3550'); g.addColorStop(0.6, '#6b4a4a'); g.addColorStop(1, '#0c1016');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+}
+function scene(cx, cy, w, h, ech) {   // ce que montre le miroir : route derrière, voiture phares allumés, à l'échelle ech
+  let g = x.createLinearGradient(0, cy - h / 2, 0, cy + h / 2); g.addColorStop(0, '#2b3550'); g.addColorStop(0.42, '#d98a5c'); g.addColorStop(0.5, '#3b3a46'); g.addColorStop(1, '#22252c');
+  x.fillStyle = g; x.fillRect(cx - w / 2, cy - h / 2, w, h);
+  const hz = cy - h * 0.02;
+  x.fillStyle = '#2a2d33'; x.beginPath(); x.moveTo(cx - w * 0.05, hz); x.lineTo(cx + w * 0.05, hz); x.lineTo(cx + w * 0.7, cy + h / 2); x.lineTo(cx - w * 0.7, cy + h / 2); x.fill();
+  x.strokeStyle = 'rgba(240,210,120,0.7)'; x.lineWidth = 4; x.setLineDash([16, 18]); x.beginPath(); x.moveTo(cx, hz); x.lineTo(cx - w * 0.1, cy + h / 2); x.stroke(); x.setLineDash([]);
+  // voiture de face (phares), centrée un peu à gauche
+  const vx = cx - w * 0.12, vy = hz + h * 0.16, s = ech;
+  x.save(); x.translate(vx, vy); x.scale(s, s);
+  x.fillStyle = '#5a6470'; x.beginPath(); x.roundRect(-120, -70, 240, 120, 26); x.fill();
+  x.fillStyle = '#2b3442'; x.beginPath(); x.roundRect(-90, -120, 180, 70, 20); x.fill();
+  x.fillStyle = '#9fb7cc'; x.beginPath(); x.roundRect(-78, -112, 156, 54, 14); x.fill();
+  x.fillStyle = '#111'; x.fillRect(-110, 40, 40, 30); x.fillRect(70, 40, 40, 30);
+  for (const k of [-1, 1]) { const r = x.createRadialGradient(k * 82, -20, 2, k * 82, -20, 70); r.addColorStop(0, 'rgba(255,250,230,1)'); r.addColorStop(0.3, 'rgba(255,240,200,0.6)'); r.addColorStop(1, 'rgba(255,240,200,0)'); x.fillStyle = r; x.fillRect(k * 82 - 70, -90, 140, 140); }
+  x.restore();
+}
+function miroir(cx, cy, w, h, ech, gravure, convexe) {   // rétroviseur extérieur : coque, verre, gravure éventuelle
+  x.save();
+  x.fillStyle = '#0d1014'; x.beginPath(); x.roundRect(cx - w / 2 - 34, cy - h / 2 - 34, w + 68, h + 68, 70); x.fill();
+  x.beginPath(); x.roundRect(cx - w / 2, cy - h / 2, w, h, 50); x.clip();
+  scene(cx, cy, w, h, ech);
+  if (convexe) { const r = x.createRadialGradient(cx - w * 0.2, cy - h * 0.3, 10, cx, cy, w * 0.7); r.addColorStop(0, 'rgba(255,255,255,0.16)'); r.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = r; x.fillRect(cx - w / 2, cy - h / 2, w, h); }
+  if (gravure) { x.font = `600 ${Math.round(w / 33)}px Inter, Arial, sans-serif`; x.textAlign = 'center'; x.fillStyle = 'rgba(244,241,234,0.85)'; x.fillText('OBJECTS IN MIRROR ARE CLOSER THAN THEY APPEAR', cx, cy + h / 2 - 34); }
+  x.restore();
+}
+function coupe() {   // vue de dessus : l'œil du conducteur en bas, chaque miroir et le champ qu'il renvoie (plan étroit, convexe large)
+  x.fillStyle = '#0c1016'; x.fillRect(0, 0, W, H);
+  for (const [cx, conv, lab] of [[280, false, 'DRIVER · FLAT'], [800, true, 'PASSENGER · CURVED']]) {
+    texte(lab, cx, 230, 44);
+    const my = 700, ey = 1180, demi = conv ? 0.62 : 0.2;
+    // champ renvoyé, derrière le miroir (vers le haut de l'image)
+    x.fillStyle = conv ? 'rgba(255,107,26,0.22)' : 'rgba(244,241,234,0.14)';
+    x.beginPath(); x.moveTo(cx - 120, my); x.lineTo(cx - 120 - 420 * Math.tan(demi), my - 420); x.lineTo(cx + 120 + 420 * Math.tan(demi), my - 420); x.lineTo(cx + 120, my); x.fill();
+    // lignes de l'œil au miroir
+    x.strokeStyle = 'rgba(244,241,234,0.45)'; x.lineWidth = 4; x.beginPath(); x.moveTo(cx, ey); x.lineTo(cx - 120, my); x.moveTo(cx, ey); x.lineTo(cx + 120, my); x.stroke();
+    // le miroir
+    x.strokeStyle = '#c7ccd3'; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath();
+    if (conv) x.arc(cx, my + 230, 260, Math.PI * 1.35, Math.PI * 1.65); else { x.moveTo(cx - 130, my); x.lineTo(cx + 130, my); }
+    x.stroke();
+    // l'œil
+    x.fillStyle = C.creme; x.beginPath(); x.ellipse(cx, ey, 34, 20, 0, 0, 7); x.fill(); x.fillStyle = '#0c1016'; x.beginPath(); x.arc(cx, ey, 11, 0, 7); x.fill();
+    texte(conv ? 'sees more, shows smaller' : 'true size', cx, 1290, 40, conv ? C.orange : C.creme, 'center', 700);
+  }
+}
+window.DUR = 4;
+window.draw = function (t) {
+  x.clearRect(0, 0, W, H);
+  if (t < 1) { crepuscule(); miroir(W / 2, 800, 860, 560, 0.55, true, true); texte('Everyone\'s read this', W / 2, 1440, 62); texte('a thousand times.', W / 2, 1515, 62); }
+  else if (t < 2) { crepuscule(); miroir(W / 2, 800, 860, 560, 1.25, false, false); texte('But your other mirror', W / 2, 1440, 62); texte('doesn\'t say it.', W / 2, 1515, 62); }
+  else if (t < 3) { coupe(); texte('The law makes one flat', W / 2, 1440, 62); texte('and lets the other bulge.', W / 2, 1515, 62); }
+  else { crepuscule(); miroir(272, 780, 400, 300, 0.7, false, false); miroir(808, 780, 400, 300, 0.3, true, true);
+    texte('LEFT', 272, 540, 44); texte('RIGHT', 808, 540, 44); texte('same car · 30 ft back', W / 2, 1040, 46);
+    texte('less than half', 808, 1120, 56, C.orange);
+    texte('How big in the right one?', W / 2, 1470, 62); }
+};
+draw(0);
+</script></body></html>
