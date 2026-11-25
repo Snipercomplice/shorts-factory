@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#05080c}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Pitch « tes phares » (25/11) : 4 images clés, une par seconde (t = 0, 1, 2, 3).
+// Source : AAA, 13/05/2015, fiche « AET Headlights » : halogène, feux de croisement : objet non réfléchissant perçu à 300 ft ;
+// éclairage insuffisant au-delà de 39 mph (route sans éclairage) ; feux de route : 400 ft, 48 mph. Calcul AASHTO
+// (2,5 s pour voir et réagir, 11,2 ft/s²) : distance d'arrêt à 60 mph = 566 ft ; objet à 300 ft → 53 mph au contact.
+const W = 1080, H = 1920, x = document.getElementById('c').getContext('2d');
+const C = { nuit: '#0E1621', orange: '#FF6B1A', creme: '#F4F1EA' };
+const FT = 0.3048;
+const PXM = 8, CY = 1720, Y = (m) => CY - m * PXM;   // vue de dessus : 8 px par mètre
+const LUM = 300 * FT, ARRET60 = 566 * FT, REACT60 = 2.5 * 60 * 0.44704, ARRET39 = 300 * FT;
+
+function texte(t, cx, cy, size, col = C.creme, align = 'center', w = 900) {
+  x.save(); x.font = `900 ${size}px Inter, Arial, sans-serif`; x.textAlign = align; x.fillStyle = col;
+  x.shadowColor = 'rgba(0,0,0,0.85)'; x.shadowBlur = 14; x.fillText(t, cx, cy); x.restore();
+}
+function sousTitre(t, mot) {   // sous-titre style série, mot clé orange
+  x.save(); x.font = '900 84px Inter, Arial, sans-serif'; x.textAlign = 'left';
+  const parts = t.split(' '); const ws = parts.map(p => x.measureText(p + ' ').width); const tot = ws.reduce((a, b) => a + b, 0);
+  let px = W / 2 - tot / 2;
+  parts.forEach((p, k) => { x.lineWidth = 12; x.strokeStyle = 'rgba(0,0,0,0.9)'; x.strokeText(p, px, 1480);
+    x.fillStyle = p.replace(/[^\w]/g, '').toLowerCase() === mot ? C.orange : C.creme; x.fillText(p, px, 1480); px += ws[k]; });
+  x.restore();
+}
+
+// ---------- image 1 : au volant, la nuit, route sans éclairage, 60 mph en feux de croisement
+function pov() {
+  const hz = 820;
+  let g = x.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, '#04070b'); g.addColorStop(1, '#0b1320');
+  x.fillStyle = g; x.fillRect(0, 0, W, hz);
+  // étoiles très rares
+  for (let k = 0; k < 40; k++) { const sx = (Math.sin(k * 91.7) * 0.5 + 0.5) * W, sy = (Math.sin(k * 37.3) * 0.5 + 0.5) * hz * 0.7; x.fillStyle = 'rgba(244,241,234,0.35)'; x.fillRect(sx, sy, 2, 2); }
+  // silhouettes d'arbres
+  x.fillStyle = '#05090d';
+  for (let k = 0; k < 18; k++) { const side = k % 2, d = Math.floor(k / 2), sx = side ? W / 2 + 60 + d * d * 9 + d * 30 : W / 2 - 60 - d * d * 9 - d * 30, hh = 60 + d * 26;
+    x.beginPath(); x.moveTo(sx - hh * 0.5, hz + 4 + d * 3); x.lineTo(sx, hz - hh); x.lineTo(sx + hh * 0.5, hz + 4 + d * 3); x.fill(); }
+  // sol noir
+  x.fillStyle = '#04060a'; x.fillRect(0, hz, W, H - hz);
+  // route
+  x.fillStyle = '#10151d'; x.beginPath(); x.moveTo(W / 2 - 30, hz); x.lineTo(W / 2 + 30, hz); x.lineTo(W + 260, H); x.lineTo(-260, H); x.fill();
+  // flaque des feux de croisement : vive près, éteinte à mi-chemin de l'horizon
+  x.save(); x.globalCompositeOperation = 'lighter';
+  g = x.createLinearGradient(0, H, 0, hz + 40);
+  g.addColorStop(0, 'rgba(255,236,200,0.34)'); g.addColorStop(0.55, 'rgba(255,230,190,0.16)'); g.addColorStop(0.78, 'rgba(255,230,190,0.03)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.beginPath(); x.moveTo(W / 2 - 90, hz + 130); x.lineTo(W / 2 + 120, hz + 130); x.lineTo(W + 200, H); x.lineTo(-200, H); x.fill(); x.restore();
+  // pointillés centraux
+  x.fillStyle = 'rgba(240,210,120,0.75)';
+  for (let k = 0; k < 9; k++) { const u0 = Math.pow(k / 9, 2), u1 = Math.pow((k + 0.45) / 9, 2), y0 = hz + (H - hz) * u0, y1 = hz + (H - hz) * u1;
+    const w0 = 3 + 22 * u0, w1 = 3 + 22 * u1, a = Math.min(1, 0.15 + 1.6 * u1); x.globalAlpha = a; x.beginPath(); x.moveTo(W / 2 - w0 / 2, y0); x.lineTo(W / 2 + w0 / 2, y0); x.lineTo(W / 2 + w1 / 2, y1); x.lineTo(W / 2 - w1 / 2, y1); x.fill(); }
+  x.globalAlpha = 1;
+  // deux yeux qui brillent, au bout du noir (au-delà de la lumière)
+  x.save(); x.shadowColor = '#fff2c4'; x.shadowBlur = 18; x.fillStyle = '#fff2c4';
+  x.beginPath(); x.arc(W / 2 + 52, hz + 62, 4.5, 0, 7); x.arc(W / 2 + 68, hz + 63, 4.5, 0, 7); x.fill(); x.restore();
+  // tableau de bord + compteur
+  g = x.createLinearGradient(0, 1500, 0, H); g.addColorStop(0, '#0a0e14'); g.addColorStop(1, '#030507');
+  x.fillStyle = g; x.beginPath(); x.moveTo(0, 1560); x.quadraticCurveTo(W / 2, 1470, W, 1560); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+  const cx = W / 2, cy = 1760;
+  x.strokeStyle = 'rgba(244,241,234,0.25)'; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, 170, Math.PI * 0.8, Math.PI * 2.2); x.stroke();
+  x.strokeStyle = C.creme; x.lineWidth = 8; x.beginPath(); x.arc(cx, cy, 170, Math.PI * 0.8, Math.PI * (0.8 + 1.4 * 60 / 120)); x.stroke();
+  texte('60', cx, cy + 20, 120); texte('mph', cx, cy + 70, 34, 'rgba(244,241,234,0.7)');
+  // voyant feux de croisement (vert, comme le vrai)
+  x.save(); x.translate(cx - 250, 1700); x.strokeStyle = '#3ddc84'; x.fillStyle = '#3ddc84'; x.lineWidth = 5;
+  x.beginPath(); x.arc(0, 0, 22, Math.PI * 0.5, Math.PI * 1.5); x.closePath(); x.fill();
+  for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(8, -16 + k * 11); x.lineTo(40, -8 + k * 11); x.stroke(); } x.restore();
+}
+
+// ---------- vue de dessus : route de campagne, pas de lampadaire
+function routeDessus(x0 = 0, w = W) {
+  x.fillStyle = '#05080b'; x.fillRect(x0, 0, w, H);
+  const r0 = x0 + w / 2 - 170, r1 = x0 + w / 2 + 170;
+  x.fillStyle = '#0d1219'; x.fillRect(r0, 0, r1 - r0, H);
+  x.fillStyle = 'rgba(240,210,120,0.35)'; for (let y = -20; y < H; y += 90) x.fillRect(x0 + w / 2 - 4, y, 8, 46);
+  x.fillStyle = 'rgba(244,241,234,0.12)'; x.fillRect(r0 + 10, 0, 4, H); x.fillRect(r1 - 14, 0, 4, H);
+  // bas-côtés : herbe, arbres sombres
+  for (let k = 0; k < 16; k++) for (const s of [0, 1]) { const yy = k * 130 + (s ? 60 : 0), xx = s ? r1 + 70 + ((k * 37) % 40) : r0 - 70 - ((k * 53) % 40);
+    if (xx < x0 + 20 || xx > x0 + w - 20) continue;
+    x.fillStyle = '#0a1513'; x.beginPath(); x.arc(xx, yy, 48, 0, 7); x.fill(); }
+  return { r0, r1, cx: x0 + w / 2 };
+}
+function lumiere(cx, m0, m1, a = 1) {   // flaque des phares, du pare-chocs (m0) jusqu'à la portée (m1)
+  x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = a;
+  const g = x.createLinearGradient(0, Y(m0), 0, Y(m1)); g.addColorStop(0, 'rgba(255,236,200,0.42)'); g.addColorStop(0.8, 'rgba(255,230,190,0.20)'); g.addColorStop(1, 'rgba(255,230,190,0.0)');
+  x.fillStyle = g; x.beginPath(); x.moveTo(cx - 40, Y(m0)); x.lineTo(cx - 190, Y(m1)); x.lineTo(cx + 190, Y(m1)); x.lineTo(cx + 40, Y(m0)); x.fill(); x.restore();
+}
+function voiture(cx, m, col = C.creme, frein = 0) {   // symbole agrandi ×2,2 (lisible au téléphone)
+  const w = 1.85 * PXM * 2.6, l = 4.4 * PXM * 2.6; x.save(); x.translate(cx, Y(m) + l / 2);
+  x.fillStyle = 'rgba(0,0,0,0.5)'; x.beginPath(); x.roundRect(-w / 2 + 5, -l / 2 + 6, w, l, 14); x.fill();
+  x.fillStyle = col; x.beginPath(); x.roundRect(-w / 2, -l / 2, w, l, 14); x.fill();
+  x.fillStyle = '#18222f'; x.beginPath(); x.roundRect(-w / 2 + 6, -l / 2 + l * 0.2, w - 12, l * 0.22, 6); x.fill(); x.beginPath(); x.roundRect(-w / 2 + 7, -l / 2 + l * 0.7, w - 14, l * 0.13, 6); x.fill();
+  x.fillStyle = '#fff6dc'; for (const s of [-1, 1]) { x.beginPath(); x.roundRect(s * w * 0.3 - 7, -l / 2 + 2, 14, 6, 3); x.fill(); }
+  x.fillStyle = frein ? '#ff3b30' : '#6a1e1e'; if (frein) { x.shadowColor = '#ff3b30'; x.shadowBlur = 20; }
+  for (const s of [-1, 1]) { x.beginPath(); x.roundRect(s * w * 0.3 - 8, l / 2 - 7, 16, 5, 2); x.fill(); }
+  x.restore();
+}
+function cerf(cx, m, sc = 1) {   // cerf debout, de trois quarts, regard vers la voiture
+  x.save(); x.translate(cx, Y(m)); x.scale(2.2 * sc, 2.2 * sc);
+  x.fillStyle = 'rgba(0,0,0,0.45)'; x.beginPath(); x.ellipse(0, 2, 22, 5, 0, 0, 7); x.fill();
+  x.fillStyle = '#6b4a2f'; x.fillRect(-15, -14, 3.5, 16); x.fillRect(-8, -14, 3.5, 16); x.fillRect(8, -14, 3.5, 16); x.fillRect(14, -14, 3.5, 16);
+  x.fillStyle = '#8a6040'; x.beginPath(); x.ellipse(0, -18, 20, 9, 0, 0, 7); x.fill();
+  x.fillStyle = '#e8dccb'; x.beginPath(); x.ellipse(-19, -20, 3, 4, 0, 0, 7); x.fill();
+  x.fillStyle = '#8a6040'; x.beginPath(); x.moveTo(12, -22); x.lineTo(20, -40); x.lineTo(26, -38); x.lineTo(20, -18); x.fill();
+  x.beginPath(); x.ellipse(24, -42, 6, 5, 0.3, 0, 7); x.fill(); x.beginPath(); x.ellipse(30, -40, 4, 3, 0.2, 0, 7); x.fill();
+  x.strokeStyle = '#c9b089'; x.lineWidth = 1.6; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(22, -46); x.lineTo(18, -56); x.moveTo(19, -52); x.lineTo(14, -55); x.moveTo(26, -46); x.lineTo(30, -56); x.moveTo(29, -52); x.lineTo(34, -54); x.stroke();
+  x.fillStyle = '#fff2c4'; x.shadowColor = '#fff2c4'; x.shadowBlur = 6; x.beginPath(); x.arc(25, -43, 1.3, 0, 7); x.fill();
+  x.restore();
+}
+function regle(xx, m0, m1, label, col = C.creme) {
+  x.save(); x.strokeStyle = col; x.lineWidth = 5; x.beginPath(); x.moveTo(xx, Y(m0)); x.lineTo(xx, Y(m1)); x.stroke();
+  for (const m of [m0, m1]) { x.beginPath(); x.moveTo(xx - 16, Y(m)); x.lineTo(xx + 16, Y(m)); x.stroke(); } x.restore();
+  texte(label, xx + 10, Y(m1) - 30, 50, col, 'left');
+}
+function tapis(cx, mr, ma) {   // ma distance d'arrêt : réaction (pointillés crème) puis freinage (rouge)
+  x.save(); x.lineCap = 'round';
+  x.strokeStyle = 'rgba(244,241,234,0.75)'; x.lineWidth = 12; x.setLineDash([2, 20]); x.beginPath(); x.moveTo(cx, Y(0)); x.lineTo(cx, Y(mr)); x.stroke(); x.setLineDash([]);
+  x.strokeStyle = 'rgba(255,59,48,0.75)'; x.lineWidth = 10; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * 26, Y(mr)); x.lineTo(cx + s * 26, Y(ma)); x.stroke(); }
+  x.restore();
+}
+
+function image2() {   // le pari : dans la lumière ou dans le noir ? 3-2-1
+  const r = routeDessus(); lumiere(r.cx + 40, 0, LUM); voiture(r.cx + 85, 0);
+  regle(r.r0 - 50, 0, LUM, 'my lights: 300 ft');
+  texte('2', W / 2 + 330, 760, 260, C.orange);
+  sousTitre('Where do I stop?', 'stop');
+}
+function image3() {   // la réponse : ma distance d'arrêt file dans le noir ; ce qui est au bout de la lumière, je le touche à 53
+  const r = routeDessus(); lumiere(r.cx + 85, 0, LUM); tapis(r.cx + 85, REACT60, ARRET60); voiture(r.cx + 85, 0, C.creme, 1);
+  cerf(r.cx + 95, LUM + 3, 1);
+  x.save(); x.strokeStyle = C.orange; x.lineWidth = 7; x.shadowColor = C.orange; x.shadowBlur = 24; x.beginPath(); x.arc(r.cx + 120, Y(LUM + 3) - 60, 115, 0, 7); x.stroke(); x.restore();
+  texte('53', r.cx - 120, Y(LUM) + 40, 130, C.orange); texte('mph', r.cx - 120, Y(LUM) + 90, 36, C.orange);
+  x.save(); x.strokeStyle = 'rgba(255,59,48,0.9)'; x.lineWidth = 6; x.setLineDash([18, 12]); x.beginPath(); x.moveTo(r.r0 + 20, Y(ARRET60)); x.lineTo(r.r1 - 20, Y(ARRET60)); x.stroke(); x.restore();
+  texte('570 ft · into the dark', W / 2, Y(ARRET60) - 30, 50, '#ff6a5e');
+  sousTitre('Fifty-three.', 'fiftythree');
+}
+function image4() {   // la course : à 39 je m'arrête au bout de la lumière ; à 60, loin dans le noir
+  for (const [i, v, ar, rr, lab, col] of [[0, 39, ARRET39, 2.5 * 39 * 0.44704, 'HER · 39 mph', C.creme], [1, 60, ARRET60, REACT60, 'ME · 60 mph', C.orange]]) {
+    x.save(); x.beginPath(); x.rect(i * 543, 0, 537, H); x.clip();
+    const r = routeDessus(i * 543, 537); lumiere(r.cx + 60, 0, LUM); tapis(r.cx + 60, rr, ar); voiture(r.cx + 60, i ? LUM - 6 : ar - 6, i ? C.creme : '#cfd6e0', 1);
+    cerf(r.cx + 70, LUM + 7, 0.8);
+    texte(lab, r.cx, 1250, 56, col);
+    x.restore();
+  }
+  x.fillStyle = '#000'; x.fillRect(537, 0, 6, H);
+  texte('AAA: low beams = 39 mph', W / 2, 330, 64, C.orange);
+  sousTitre('My lights stop at 39.', '39');
+}
+window.draw = function (t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
+  const k = Math.floor(t + 0.01);
+  if (k <= 0) { pov(); sousTitre('Sixty, on low beams.', 'sixty'); }
+  else if (k === 1) image2(); else if (k === 2) image3(); else image4();
+};
+window.DUR = 4; window.timeline = () => ({ events: [], flou: [] });
+draw(0);
+</script></body></html>

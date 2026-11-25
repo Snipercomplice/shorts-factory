@@ -1,4 +1,5 @@
 # Historique
+- 25/11 : Reel « le voyant bleu » (en_ep104_bluelight) : gros plan des voyants, pari « How many had it on? » rempli par 3-2-1 (R26), 18 % (IIHS/UMTRI), même route deux fois (croisement : cerf touché à 25 mph ; un coup de manette : arrêt 40 ft avant) ; pitch v1 « tes phares » arrêté (histoire de distance d'arrêt sans objet ni geste) ; en attente de relecture séparée et du feu vert de h.
 - 25/11 : règle R26 « toujours quelque chose de pertinent à entendre ou voir » (h) et `tools/attention.py`, branché sur `tools/export.sh` ; piège `pause-sans-rien` (20 ou 30 : −13 points de rétention pendant la pause muette du pari ; les paris remplis d'un 3-2-1 ont percé).
 - 25/11 : Reel « 20 ou 30 » (en_ep103_twentythirty) : deux rues vues du dessus, même enfant, 20 contre 30 mph, mon compteur gèle à 27, puis je m’arrête à 23 m au-delà de l’enfant (Highway Code, Rule 126) ; animé sur la parole ; enfant debout de trois quarts ; trois relectures séparées ; publié sur feu vert de h (prise B).
 - 25/11 : routine (gel de production) : étiquettes et analyste relancés (médianes IG 55 % regardé, 1,0 ‰ partages, n = 72 ; abonnés 293) ; delta R&D posté dans #121.
