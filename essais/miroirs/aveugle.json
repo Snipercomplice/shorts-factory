@@ -1,0 +1,97 @@
+{
+ "ok": true,
+ "images": [
+  {
+   "image": "img/t0_50.png",
+   "attendu": "no people; a car's side mirror (outside rear-view mirror) | the mirror shows a car behind and has the warning 'Objects in mirror are closer than they appear' printed on it | in a car, looking at the side mirror through the window, on the road at dusk",
+   "vu": {
+    "who": "no people",
+    "what": "A car is reflected in a side-view mirror.",
+    "where": "inside a vehicle",
+    "focus": "the car in the mirror",
+    "meaning": "Reflected objects appear farther away than they actually are.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the lack of people, the car reflected in the side mirror, and the location inside the vehicle."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-flash-lite-latest",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "img/t14_80.png",
+   "attendu": "no people; two side mirrors of the same car, left and right | the same following car looks much smaller in the right (curved) mirror than in the left (flat) one: less than half the size | in a car, looking at the side mirrors through the windows, at dusk",
+   "vu": {
+    "who": "none",
+    "what": "A side-by-side comparison illustrates the difference between left and right car mirrors.",
+    "where": "inside a vehicle, shown on a screen or interface",
+    "focus": "the two rearview mirrors labeled 'LEFT' and 'RIGHT'",
+    "meaning": "The graphic demonstrates how convex mirrors on the passenger side make objects appear smaller and farther away than flat mirrors on the driver side.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer accurately understood that there were no people, correctly identified the comparison of the left and right car mirrors showing size differences, and recognized the vehicle setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "img/t21_60.png",
+   "attendu": "the driver, first person (hand on the wheel) | has turned their head to the right and sees a car right next to them through the passenger window, turn signal on | inside a car on the road at dusk",
+   "vu": {
+    "who": "someone driving a car",
+    "what": "A driver sees another car approaching from the side.",
+    "where": "inside a car at dusk",
+    "focus": "the oncoming car's headlight",
+    "meaning": "The image highlights a potential driving hazard or intersection scenario.",
+    "unclear": "the exact type of structure between the roads"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver, the car next to them as a hazard, and being inside the car at dusk."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "img/t9_70.png",
+   "attendu": "no people; a car seen from above with its two side mirrors | each mirror sees a car 30 ft behind; the right mirror covers a much wider area than the left one | a road seen from above",
+   "vu": {
+    "who": "no people",
+    "what": "A diagram shows cars on a road with sensor ranges indicated.",
+    "where": "on a road",
+    "focus": "the white car",
+    "meaning": "The image likely illustrates blind spot detection coverage or sensor ranges for a car.",
+    "unclear": "the purpose of the two side sensors and exact measurement context"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified that there are no people, described cars on a road from above, and understood the core action regarding mirror/sensor coverage areas."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}

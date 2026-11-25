@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#05080c}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Pitch « 22 degrés » (25/11) : 4 images clés, une par seconde (t = 0, 1, 2, 3).
+// Source : McLaren, Null, Quinn, « Heat stress from enclosed vehicles: moderate ambient temperatures cause significant
+// temperature rise in enclosed vehicles », Pediatrics 2005;116(1):e109-12 (Stanford). Berline sombre, 16 jours de grand soleil,
+// 72 à 96 °F dehors : même au plus frais (72 °F = 22 °C), 117 °F (47 °C) dedans en 60 min ; 80 % de la hausse dans les 30 premières
+// minutes ; vitres entrouvertes de 1,5 in (3,8 cm) : ni la vitesse de montée ni le maximum ne baissent.
+const W = 1080, H = 1920, x = document.getElementById('c').getContext('2d');
+const C = { nuit: '#0E1621', orange: '#FF6B1A', creme: '#F4F1EA', ciel: '#9cc8ee', soleil: '#fff1c9' };
+const lerp = (a, b, k) => a + (b - a) * k;
+function texte(t, cx, cy, size, col = C.creme, align = 'center') {
+  x.save(); x.font = `900 ${size}px Inter, Arial, sans-serif`; x.textAlign = align; x.textBaseline = 'middle';
+  x.lineWidth = Math.max(6, size * 0.14); x.strokeStyle = 'rgba(5,8,12,0.9)'; x.lineJoin = 'round'; x.strokeText(t, cx, cy);
+  x.fillStyle = col; x.fillText(t, cx, cy); x.restore();
+}
+function sousTitre(t) { texte(t, W / 2, 1470, 62); }
+
+// ciel et parking au soleil, vus à travers le pare-brise (haut de l'image)
+function dehors(hz) {
+  let g = x.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, '#5f9fd6'); g.addColorStop(1, '#cfe6f7'); x.fillStyle = g; x.fillRect(0, 0, W, hz);
+  x.fillStyle = '#b9c2c9'; x.fillRect(0, hz, W, 700);
+  x.strokeStyle = 'rgba(255,255,255,0.8)'; x.lineWidth = 8; for (let k = -3; k < 6; k++) { x.beginPath(); x.moveTo(W / 2 + k * 260, hz + 260); x.lineTo(W / 2 + k * 90, hz); x.stroke(); }
+  x.fillStyle = '#6f8f5a'; x.fillRect(0, hz - 40, W, 40);
+  // soleil et halo
+  const r = x.createRadialGradient(820, 120, 10, 820, 120, 520); r.addColorStop(0, 'rgba(255,250,225,1)'); r.addColorStop(0.15, 'rgba(255,240,190,0.75)'); r.addColorStop(1, 'rgba(255,240,190,0)');
+  x.fillStyle = r; x.fillRect(0, 0, W, hz + 200);
+}
+function rayons(a) {   // le soleil entre dans l'habitacle
+  x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = a;
+  for (let k = 0; k < 4; k++) { const g = x.createLinearGradient(820, 120, 300 + k * 160, 1500); g.addColorStop(0, 'rgba(255,230,170,0.35)'); g.addColorStop(1, 'rgba(255,230,170,0)');
+    x.fillStyle = g; x.beginPath(); x.moveTo(800, 100); x.lineTo(840, 120); x.lineTo(360 + k * 170, 1600); x.lineTo(250 + k * 170, 1600); x.fill(); }
+  x.restore();
+}
+function afficheur(cx, cy, s, gros, petit, col) {   // afficheur de température extérieure du combiné : chiffres LCD blancs
+  x.save(); x.translate(cx, cy); x.scale(s, s);
+  x.fillStyle = '#050709'; x.beginPath(); x.roundRect(-210, -90, 420, 180, 26); x.fill();
+  x.strokeStyle = 'rgba(244,241,234,0.15)'; x.lineWidth = 4; x.stroke();
+  x.shadowColor = col; x.shadowBlur = 24; texte(gros, -20, -6, 110, col); x.shadowBlur = 0;
+  texte(petit, 150, 46, 36, 'rgba(244,241,234,0.7)');
+  // pictogramme thermomètre extérieur
+  x.strokeStyle = 'rgba(244,241,234,0.6)'; x.lineWidth = 5; x.beginPath(); x.roundRect(-188, -60, 18, 70, 9); x.stroke(); x.beginPath(); x.arc(-179, 22, 16, 0, 7); x.stroke();
+  x.restore();
+}
+function chien(cx, cy, s, langue) {   // silhouette stylisée : tête et oreilles, sans détail de pantin
+  x.save(); x.translate(cx, cy); x.scale(s, s);
+  x.fillStyle = '#c98a4a'; x.beginPath(); x.ellipse(0, 0, 70, 62, 0, 0, 7); x.fill();
+  x.beginPath(); x.ellipse(0, 50, 46, 34, 0, 0, 7); x.fill();
+  x.fillStyle = '#9c6532'; x.beginPath(); x.ellipse(-62, 6, 22, 46, 0.3, 0, 7); x.fill(); x.beginPath(); x.ellipse(62, 6, 22, 46, -0.3, 0, 7); x.fill();
+  x.fillStyle = '#1a1210'; x.beginPath(); x.arc(-24, -8, 8, 0, 7); x.arc(24, -8, 8, 0, 7); x.fill(); x.beginPath(); x.ellipse(0, 40, 16, 11, 0, 0, 7); x.fill();
+  if (langue) { x.fillStyle = '#e8737a'; x.beginPath(); x.ellipse(6, 92, 15, 24, 0, 0, 7); x.fill(); }
+  x.restore();
+}
+function tableau(temp) {   // plan 1 : au volant, voiture garée au soleil ; afficheur extérieur en gros plan ; le chien dans le rétroviseur
+  dehors(520);
+  x.fillStyle = '#121518'; x.beginPath(); x.moveTo(0, 700); x.quadraticCurveTo(W / 2, 600, W, 700); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+  // rétroviseur intérieur avec le chien
+  x.save(); x.fillStyle = '#0b0d10'; x.beginPath(); x.roundRect(330, 70, 420, 170, 40); x.fill();
+  x.beginPath(); x.roundRect(345, 85, 390, 140, 30); x.clip(); x.fillStyle = '#2a3036'; x.fillRect(345, 85, 390, 140); x.fillStyle = '#3c454e'; x.fillRect(345, 85, 390, 50);
+  chien(560, 175, 0.75, true); x.restore();
+  x.fillStyle = '#0b0d10'; x.fillRect(530, 0, 20, 75);
+  // combiné
+  x.fillStyle = '#07090b'; x.beginPath(); x.roundRect(150, 760, 780, 470, 70); x.fill();
+  afficheur(W / 2, 960, 1.35, temp, '72°F', C.creme);
+  texte('OUTSIDE', W / 2, 1120, 34, 'rgba(244,241,234,0.55)');
+  // volant
+  x.strokeStyle = '#1b1f24'; x.lineWidth = 90; x.lineCap = 'round'; x.beginPath(); x.arc(W / 2, 1900, 640, Math.PI * 1.13, Math.PI * 1.87); x.stroke();
+  rayons(0.8);
+}
+function fenetre(k) {   // plan 2 : le doigt sur l'interrupteur de vitre, la vitre descend de 1,5 in
+  x.fillStyle = '#16191d'; x.fillRect(0, 0, W, H);
+  // vitre latérale et dehors
+  x.save(); x.beginPath(); x.moveTo(60, 120); x.lineTo(1020, 120); x.lineTo(1020, 760); x.lineTo(60, 760); x.closePath(); x.clip(); dehors(560);
+  // le verre, descendu de k
+  const yv = 120 + 120 * k; x.fillStyle = 'rgba(30,50,70,0.35)'; x.fillRect(60, yv, 960, 640); x.strokeStyle = 'rgba(255,255,255,0.5)'; x.lineWidth = 6; x.beginPath(); x.moveTo(60, yv); x.lineTo(1020, yv); x.stroke(); x.restore();
+  x.fillStyle = '#0d0f12'; x.fillRect(0, 760, W, 40); x.fillRect(0, 100, W, 24);
+  // repère 1,5 in
+  x.strokeStyle = C.orange; x.lineWidth = 6; x.beginPath(); x.moveTo(900, 124); x.lineTo(900, 120 + 120 * k); x.stroke(); texte('1.5 in', 880, 190, 50, C.orange, 'right');
+  // panneau de porte et interrupteur
+  x.fillStyle = '#22262b'; x.beginPath(); x.roundRect(120, 900, 840, 420, 60); x.fill();
+  x.fillStyle = '#0a0c0e'; x.beginPath(); x.roundRect(300, 1010, 480, 200, 40); x.fill();
+  for (let i = 0; i < 2; i++) { x.fillStyle = i ? '#3a4048' : '#2b3036'; x.beginPath(); x.roundRect(340 + i * 220, 1040, 180, 140, 26); x.fill(); }
+  // la main (index sur l'interrupteur gauche, enfoncé)
+  x.fillStyle = '#b98a6c'; x.beginPath(); x.roundRect(380, 1060 + 18 * k, 70, 150, 34); x.fill();
+  x.fillStyle = '#9d7258'; x.beginPath(); x.ellipse(430, 1260 + 10 * k, 120, 90, -0.2, 0, 7); x.fill();
+  x.strokeStyle = '#1a120c'; x.lineWidth = 4; x.beginPath(); x.roundRect(380, 1060 + 18 * k, 70, 150, 34); x.stroke();
+}
+function interieurChaud(min) {   // plan 3 : la voiture fermée au soleil ; thermomètre posé sur le siège ; minutes qui défilent
+  dehors(600);
+  // voiture de profil, sombre
+  x.fillStyle = '#1d2733'; x.beginPath(); x.moveTo(90, 1120); x.lineTo(160, 900); x.lineTo(330, 780); x.lineTo(760, 780); x.lineTo(900, 900); x.lineTo(1000, 930); x.lineTo(1000, 1120); x.closePath(); x.fill();
+  x.fillStyle = '#7fa8c8'; x.beginPath(); x.moveTo(200, 900); x.lineTo(340, 810); x.lineTo(540, 810); x.lineTo(540, 900); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(560, 810); x.lineTo(740, 810); x.lineTo(850, 900); x.lineTo(560, 900); x.closePath(); x.fill();
+  chien(450, 880, 0.55, true);
+  x.fillStyle = '#0b0d10'; for (const wx of [260, 820]) { x.beginPath(); x.arc(wx, 1120, 90, 0, 7); x.fill(); }
+  // soleil qui tape (vagues de chaleur)
+  x.strokeStyle = 'rgba(255,200,120,0.6)'; x.lineWidth = 6; for (let k = 0; k < 5; k++) { x.beginPath(); for (let i = 0; i <= 20; i++) x.lineTo(260 + k * 130 + 14 * Math.sin(i * 1.2), 760 - i * 12); x.stroke(); }
+  // thermomètre (cadran de l'image) : intérieur
+  x.fillStyle = '#050709'; x.beginPath(); x.roundRect(240, 200, 600, 300, 40); x.fill();
+  texte('INSIDE', 540, 250, 40, 'rgba(244,241,234,0.6)');
+  texte(min, 540, 380, 150, C.orange);
+  texte('+60 min', 540, 1260, 70, C.creme);
+}
+function deuxVoitures() {   // plan 4 : vitre fermée / vitre entrouverte, même chaleur
+  dehors(400);
+  for (const [cx, lab] of [[280, 'CLOSED'], [800, 'CRACKED 1.5 in']]) {
+    x.fillStyle = '#1d2733'; x.beginPath(); x.roundRect(cx - 210, 720, 420, 300, 50); x.fill();
+    x.fillStyle = '#7fa8c8'; x.beginPath(); x.roundRect(cx - 160, 650, 320, 120, 30); x.fill();
+    if (lab !== 'CLOSED') { x.fillStyle = '#0b0d10'; x.fillRect(cx - 160, 650, 320, 22); }
+    texte(lab, cx, 560, 50, C.creme);
+    x.fillStyle = '#050709'; x.beginPath(); x.roundRect(cx - 170, 1080, 340, 180, 30); x.fill();
+    texte('47°C', cx, 1150, 96, C.orange); texte('117°F', cx, 1225, 38, 'rgba(244,241,234,0.7)');
+  }
+}
+window.DUR = 4;
+window.draw = function (t) {
+  x.clearRect(0, 0, W, H);
+  if (t < 1) { tableau('22°C'); sousTitre('Everyone knows you don\'t leave your dog in a hot car.'.slice(0, 0)); texte('Everyone knows:', W / 2, 1440, 60); texte('no dog in a hot car.', W / 2, 1515, 60); }
+  else if (t < 2) { fenetre(1); texte('But it\'s 22 degrees.', W / 2, 1470, 62); }
+  else if (t < 3) { interieurChaud('47°C'); texte('How hot in there?', W / 2, 1470, 62); }
+  else { deuxVoitures(); texte('The cracked window?', W / 2, 1470, 62); }
+};
+draw(0);
+</script></body></html>
