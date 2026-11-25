@@ -29,4 +29,3 @@ Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (
 - Retirer les lignes « 3D car model » et « Road background » des descriptions de l'ép. 9 (YouTube Studio, Instagram) ; garder la ligne musique (licence)
 - 19/11 · Ceinture : regarder les deux versions côte à côte (`/mnt/project-files/videos/ceinture_enfant/Ceinture_cote_a_cote_son_*.mp4`) et dire laquelle sort, ou quoi changer ; pronostic avant publication — fil « Produire la ceinture en mode siège enfant »
 - Passager arrière (sortie 22/11 18:44 Bruxelles) : écrire ton pronostic (vues H+24, partages ‰) avant H+3 si tu veux qu'il compte
-- 25/11 · Un seul rétro le dit (en_ep105_mirror) : regarder `/mnt/project-files/videos/miroirs/final/UnSeulRetro_Instagram.mp4`, choisir la prise (B, C ou D, montage sur C), puis « go + heure » ou ce qu'il faut changer ; relecture séparée en cours — fil « Produire le Reel rétro »
