@@ -1,0 +1,33 @@
+{
+ "id": "voiture-entiere-dehors",
+ "nom": "Vue de dehors : montrer la voiture comme objet (toit, montants, ailes, décor) avant le gros plan",
+ "type": "procede",
+ "etapes": [
+  2,
+  6
+ ],
+ "fonction": "Le spectateur sait en une seconde qu'il est dehors, devant une voiture : le gros plan qui suit (bras, capot, éclat) se lit sur ce lieu au lieu d'être une surface abstraite.",
+ "quand": "Toute scène extérieure sur une partie de carrosserie (pare-brise, capot, rétro, portière) : plan d'ouverture où le bord de l'objet (toit enneigé, montants, aile, rétro) et ce qui l'entoure (maison, rue) sont dans le cadre, puis poussée vers le détail.",
+ "eviter": "Un pare-brise sans cadre (le verre se lit comme un ciel) ; dessiner l'habitacle derrière le verre sans montrer la carrosserie : on se croit à l'intérieur.",
+ "exemples": [
+  "essais/essuie_mode/film.html (plans A et C) : v1 sans cadre jugée 0/4 à l'aveugle (« inside a car ») ; avec toit, montants, ailes et maison : « a person stands outside a car covered in snow »"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.4,
+  "resume": "Reel essuie-glaces (26/11) : lisibilite_aveugle 0/4 sur la v1 (lieu lu « inside a car ») ; après ajout du cadre de la voiture, le lieu est compris sur l'image d'ouverture. Une seule mesure, juge léger.",
+  "sources": [
+   "essais/essuie_mode/CONTROLE.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "sans": [],
+  "complet": false
+ },
+ "statut": "en_test",
+ "maj": "2026-11-26"
+}

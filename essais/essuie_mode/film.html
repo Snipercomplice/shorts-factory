@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Reel « le mode caché des essuie-glaces » (en_ep107_wipermode), fait seul la nuit du 25/11 (h : « comme la pince »).
+     Plans (raccords : C = continu, X = coupe, avec la raison) :
+       A  0-V.my      dehors, nuit de neige : la moufle tient le bout du balai (geste armé), tire ; « mine hide under the hood » :
+                      la caméra file vers le pied du bras, la tôle devient transparente (le pied est sous le bord) ; elle tire
+                      plus fort, la charnière bute, éclat de peinture ; les deux vieux éclats ; elle lâche, le bras retombe.
+                      (C : tout se passe au même endroit, le trajet du regard vers le pied du bras est l'info)
+       B  V.my-V.now  habitacle, vue conducteur : bouton START éteint (« engine off »), les doigts poussent le levier vers le
+                      haut et tiennent (anneau 2 s), les balais montent dans le pare-brise en poussant la neige.
+                      (X : la solution est ailleurs, au volant ; cause et effet dans le même cadre)
+       C  V.now-fin   dehors, même capot, plan un peu plus large : les bras sont debout sur le verre, la moufle soulève le
+                      bras sans rien toucher ; les trois éclats cerclés. (X : retour au lieu du geste raté, résultat)
+     Rendu : node tools/rendu_html.mjs essais/essuie_mode/film.html muet.mp4 [--frames …] [--timeline essais/essuie_mode/timeline.json] -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js"></script>
+<script src="decor.js"></script>
+<script>
+const V = window.VOIX;
+window.DUR = +(V.end + 0.7).toFixed(2);
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const LIM = liftLimit(0, 0);
+const T = {
+  pull: V.pull - 0.05, pullEnd: V.up + 0.1, PH1: 0.17,
+  toRoot: [V.smart + 0.3, V.but + 0.2], xray: [V.but + 0.1, V.under + 0.5], xrayOut: [V.paint + 0.3, V.three + 0.2],
+  pull2: V.pull2 - 0.1, hit: V.chips - 0.14, rings: [V.three, V.three + 0.45], drop: V.so2 - 0.32,
+  cut1: V.my - 0.22, press: V.engine + 0.05, off: V.off + 0.1, fingerIn: [V.off + 0.4, V.push + 0.1], push: V.push + 0.2,
+  hold: [V.push + 0.45, V.push + 2.45], wipe: [V.climb - 0.25, V.outFrom + 0.9],
+  cut2: V.now - 0.32, lift: [V.lift - 0.35, V.clean + 0.05], release: V.clean + 0.45, rings2: V.chips2 - 0.1,
+};
+window.SHOTS = { A: [0, T.cut1], B: [T.cut1, T.cut2], C: [T.cut2, window.DUR] };
+const shotOf = t => t < T.cut1 ? 'A' : t < T.cut2 ? 'B' : 'C';
+const OLD = [330, 470], NEWX = LIM.x;
+
+function shotA(t) {
+  // levée : armée (0-1,8 s), tirée doucement, tenue ; tirée fort jusqu'à la butée ; lâchée
+  let ph = T.PH1 * sm(T.pull, T.pullEnd, t);
+  ph += (LIM.ph - T.PH1) * sm(T.pull2, T.hit, t);
+  if (t > T.hit) ph = LIM.ph - 0.035 * jolt(t, T.hit, 1, 34, 7) - 0.0;
+  const dropK = sm(T.drop, T.drop + 0.22, t); ph = ph * (1 - dropK) - (t > T.drop + 0.22 ? 0.012 * jolt(t, T.drop + 0.22, 1, 40, 9) : 0);
+  // caméra : large au départ (on lit pare-brise et capot), puis vers le pied du bras, puis le long du bord
+  const z = spline([[0, 0.9], [T.pull - 0.1, 0.98], [T.pullEnd + 0.4, 1.45], [T.toRoot[0], 1.95], [T.toRoot[1], 2.3], [T.pull2, 1.55], [T.hit, 1.62], [T.rings[0], 2.15], [T.drop, 2.0], [T.cut1, 1.95]], t);
+  const fx = spline([[0, 720], [T.pull - 0.1, 640], [T.pullEnd + 0.4, 470], [T.toRoot[0], 450], [T.toRoot[1], 600], [T.pull2, 450], [T.hit, 460], [T.rings[0] - 0.2, 560], [T.rings[1] + 0.6, 470], [T.cut1, 470]], t);
+  const fy = spline([[0, 930], [T.pull - 0.1, 950], [T.pullEnd + 0.4, 1030], [T.toRoot[1], 1050], [T.hit, 1055], [T.cut1, 1080]], t);
+  const shake = t > T.hit ? 16 * jolt(t, T.hit, 1, 50, 8) : 0;
+  const xr = sm(T.xray[0], T.xray[1], t) * (1 - sm(T.xrayOut[0], T.xrayOut[1], t));
+  const chips = [
+    { x: OLD[0], a: 1, ring: sm(V.three, V.three + 0.25, t) * (1 - sm(V.so2, V.so2 + 0.4, t)) },
+    { x: OLD[1], a: 1, ring: sm(V.three + 0.35, V.three + 0.6, t) * (1 - sm(V.so2, V.so2 + 0.4, t)) },
+    { x: NEWX, a: t > T.hit ? 1 : 0, ring: ss(T.hit, T.hit + 0.15, t) * (1 - sm(V.three - 0.1, V.three + 0.3, t)) },
+  ];
+  outside(t, { arms: [{ th: 0, ph, frost: 0.35 + 0.4 * ss(V.smart, V.freeze + 0.6, t) }, { th: 0, ph: 1.05, frost: 0.6 }], chips, xray: xr,
+    burst: { x: NEWX, k: (t - T.hit) / 0.55 }, cam: [z, fx + shake, fy] });
+  // la moufle : tient le bout ; lâche et repart en bas à gauche
+  const away = sm(T.drop, T.drop + 0.7, t);
+  if (away < 1) { g.save(); g.translate(-away * 420, away * 520); handTip(0, 0, ph, 0.4 + 0.6 * ss(T.pull2, T.hit, t) - 0.3 * away); g.restore(); }
+  g.setTransform(1, 0, 0, 1, 0, 0); flakes(t);
+  // l'éclair du choc : le plan entier blanchit 0,15 s (contraste_pic : la pince fait ×1,66)
+  const fl = t >= T.hit && t < T.hit + 0.2 ? 1 - (t - T.hit) / 0.2 : 0;
+  if (fl > 0) { g.fillStyle = `rgba(255,246,232,${0.3 * fl})`; g.fillRect(0, 0, 1080, 1920); }
+}
+function shotB(t) {
+  const lit = 1 - ss(T.off - 0.05, T.off + 0.3, t);
+  const pf = sm(T.press - 0.6, T.press - 0.1, t) * (1 - sm(T.off + 0.25, T.off + 0.7, t));
+  const z = spline([[T.cut1, 1.12], [T.press - 0.5, 1.26], [T.off + 0.3, 1.22], [T.wipe[0] - 0.3, 1.16], [T.wipe[0] + 0.5, 1.0], [T.cut2, 1.0]], t);
+  const fy = spline([[T.cut1, 1200], [T.press - 0.5, 1170], [T.off + 0.3, 1230], [T.wipe[0] - 0.3, 1220], [T.wipe[0] + 0.5, 1100], [T.cut2, 1090]], t);
+  const fx = spline([[T.cut1, 600], [T.press - 0.5, 760], [T.off + 0.3, 720], [T.wipe[0] - 0.3, 700], [T.wipe[0] + 0.5, 540]], t);
+  g.setTransform(z, 0, 0, z, 540 - fx * z, 960 - fy * z);
+  const stalkK = sm(T.push - 0.15, T.push + 0.15, t), hold = cl((t - T.hold[0]) / (T.hold[1] - T.hold[0]));
+  const fin = sm(T.fingerIn[0], T.fingerIn[1], t) * (1 - sm(T.wipe[1] - 0.2, T.wipe[1] + 0.5, t));
+  const wipe = sm(T.wipe[0], T.wipe[1], t);
+  cabin(t, { lit, stalk: stalkK * (1 - sm(T.wipe[1], T.wipe[1] + 0.4, t)), hold: t > T.hold[0] ? hold : 0, finger: fin, press: pf, pressDown: t > T.press && t < T.off + 0.25, wipe });
+}
+function shotC(t) {
+  const ph = 0.62 * sm(T.lift[0], T.lift[1], t);
+  const z = spline([[T.cut2, 0.9], [T.rings2 - 0.3, 1.05], [window.DUR, 1.12]], t), fx = spline([[T.cut2, 720], [T.rings2 - 0.3, 660], [window.DUR, 650]], t), fy = spline([[T.cut2, 900], [T.rings2 - 0.3, 960], [window.DUR, 980]], t);
+  const rg = k => sm(T.rings2 + k * 0.28, T.rings2 + k * 0.28 + 0.25, t);
+  outside(t, { arms: [{ th: 1.12, ph, frost: 0.5 }, { th: 1.12, ph: 0 }], chips: [{ x: OLD[0], a: 1, ring: rg(0) }, { x: OLD[1], a: 1, ring: rg(1) }, { x: NEWX, a: 1, ring: rg(2) }], cam: [z, fx, fy] });
+  const hin = sm(T.cut2, T.lift[0], t), hout = sm(T.release, T.release + 0.7, t);
+  if (hout < 1) { g.save(); g.translate(-(1 - hin) * 300 - hout * 420, (1 - hin) * 500 + hout * 520); handTip(0, 1.12, ph, 0.6, 0.88, 0.7); g.restore(); }
+  g.setTransform(1, 0, 0, 1, 0, 0); flakes(t);
+}
+function subs(t) {
+  if (window.MUET) return;
+  const S = window.SUBS;
+  for (let i = 0; i < S.length; i++) {
+    const [a, b, str] = S[i], nxt = i + 1 < S.length ? S[i + 1][0] : b + 0.6;
+    const e = Math.min(b + 0.25, nxt - 0.01); const al = ss(a - 0.02, a + 0.03, t) * (1 - ss(e - 0.05, e, t)); if (al < 0.01) continue;
+    const hi = /^(hood\.|chips|hidden|hold\.)$/i;
+    const size = 72, y = 1470, gap = size * 0.3, words = str.split(' ');
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+    const ws = words.map(w => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(1 + 0.08 * (1 - sm(a, a + 0.16, t)), 940 / W);
+    g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+    let x = -W / 2; g.strokeStyle = '#05080C'; g.lineWidth = 12; words.forEach((w, k) => { g.strokeText(w, x, 0); x += ws[k] + gap; });
+    x = -W / 2; words.forEach((w, k) => { g.fillStyle = (hi.test(w) && !(w === 'hood.' && i > 8)) ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); x += ws[k] + gap; });
+    g.restore();
+  }
+}
+window.timeline = () => {
+  const EV = [['pull', T.pull], ['root', T.toRoot[0] + 0.6], ['xray', T.xray[0]], ['pull2', T.pull2], ['hit', T.hit], ['ring', V.three], ['ring', V.three + 0.35],
+    ['drop', T.drop + 0.22], ['cut1', T.cut1], ['press', T.press], ['off', T.off], ['push', T.push], ['hold', T.hold[0]], ['holdEnd', T.hold[1]],
+    ['wipe', T.wipe[0]], ['wipeEnd', T.wipe[1]], ['cut2', T.cut2], ['lift', T.lift[0]], ['ring', T.rings2], ['ring', T.rings2 + 0.28], ['ring', T.rings2 + 0.56], ['end', window.DUR]];
+  return { dur: window.DUR, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) };
+};
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  ({ A: shotA, B: shotB, C: shotC })[shotOf(t)](t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  subs(t);
+};
+</script></body></html>
