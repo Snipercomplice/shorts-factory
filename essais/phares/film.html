@@ -108,13 +108,14 @@ function cerf(cx, cy, sc, eclaire, rot = 0) {   // debout, de trois quarts ; som
 }
 
 // ---------------- plan 1 et plan 4 : au volant, de nuit, gros plan des voyants et de la manette
-function main(a, cote, dx = 0, dy = 0) {                               // une main stylisée sur la jante (a : angle sur le volant), avant-bras qui sort du bas
-  const R = 640, cx = W / 2 + R * Math.cos(a) + dx, cy = 1900 + R * Math.sin(a) + dy;
+let GESTE = { reach: 0, mv: 0, fleche: 0 }, CAM_DY = 0;   // plan 4 : la main gauche va chercher la manette et la pousse ; caméra remontée
+function main(a, cote) { mainAt(W / 2 + 640 * Math.cos(a), 1900 + 640 * Math.sin(a), a + Math.PI / 2, cote); }
+function mainAt(cx, cy, rot, cote) {                    // une main stylisée (doigts repliés vers -y local), avant-bras qui sort du bas
   x.save(); x.lineCap = 'round';
   let g = x.createLinearGradient(cx, cy, cx + cote * 160, cy + 600); g.addColorStop(0, '#1a212c'); g.addColorStop(1, '#07090d');
   x.strokeStyle = g; x.lineWidth = 150; x.beginPath(); x.moveTo(cx + cote * 30, cy + 70); x.lineTo(cx + cote * 200, cy + 640); x.stroke();
   x.strokeStyle = 'rgba(244,241,234,0.10)'; x.lineWidth = 4; x.beginPath(); x.moveTo(cx - cote * 44, cy + 80); x.lineTo(cx + cote * 120, cy + 640); x.stroke();
-  x.translate(cx, cy); x.rotate(a + Math.PI / 2);          // repère : x le long de la jante, y vers le centre du volant
+  x.translate(cx, cy); x.rotate(rot);                      // repère : x le long de ce qu'elle tient, doigts vers -y
   x.fillStyle = '#2a2018'; x.beginPath(); x.ellipse(0, 18, 96, 66, 0, 0, 7); x.fill();          // paume (ombre)
   for (let k = 0; k < 4; k++) {                          // quatre doigts repliés sur la jante, séparés, éclairés par le combiné
     const fx = -66 + k * 44, fg = x.createLinearGradient(0, -62, 0, 10);
@@ -127,8 +128,21 @@ function main(a, cote, dx = 0, dy = 0) {                               // une ma
   x.fillStyle = tg; x.beginPath(); x.ellipse(-cote * 64, 44, 52, 24, cote * 0.45, 0, 7); x.fill(); x.strokeStyle = '#1a120c'; x.lineWidth = 4; x.stroke();   // pouce
   x.restore();
 }
+function manette(B, Tp) {                               // commodo : sort du capot de colonne derrière le volant, à gauche ; bague striée au bout
+  const dx = Tp[0] - B[0], dy = Tp[1] - B[1], L = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
+  x.fillStyle = '#0a0e14'; x.beginPath(); x.ellipse(B[0] + 50, B[1] + 34, 120, 74, 0, 0, 7); x.fill();
+  x.strokeStyle = 'rgba(244,241,234,0.08)'; x.lineWidth = 3; x.stroke();
+  x.save(); x.translate(B[0], B[1]); x.rotate(ang);
+  let g = x.createLinearGradient(0, -28, 0, 28); g.addColorStop(0, '#39414c'); g.addColorStop(0.32, '#8c95a1'); g.addColorStop(0.6, '#454d58'); g.addColorStop(1, '#14181e');
+  x.fillStyle = g; x.beginPath(); x.moveTo(0, -27); x.lineTo(L - 28, -21); x.quadraticCurveTo(L + 4, -21, L + 4, 0); x.quadraticCurveTo(L + 4, 21, L - 28, 21); x.lineTo(0, 27); x.closePath(); x.fill();
+  x.fillStyle = '#1b2028'; x.beginPath(); x.roundRect(L - 104, -23, 58, 46, 8); x.fill();
+  x.strokeStyle = 'rgba(244,241,234,0.22)'; x.lineWidth = 2; for (let k = 0; k < 6; k++) { x.beginPath(); x.moveTo(L - 98 + k * 9, -19); x.lineTo(L - 98 + k * 9, 19); x.stroke(); }
+  x.fillStyle = 'rgba(255,255,255,0.18)'; x.beginPath(); x.roundRect(24, -17, L - 150, 6, 3); x.fill();
+  x.save(); x.translate(L - 150, 2); x.rotate(-ang); voyant(0, 0, 0.42, 'rgba(244,241,234,0.85)', 0, true); x.restore();
+  x.restore();
+}
 function interieur(t, pousse, zoom) {
-  x.save(); x.translate(W / 2, 1040); x.scale(zoom, zoom); x.translate(-W / 2, -1040);
+  x.save(); x.translate(W / 2, 1040); x.scale(zoom, zoom); x.translate(-W / 2, -1040 + CAM_DY);
   const hz = 430, roule = t * 9;
   let g = x.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, '#03060a'); g.addColorStop(1, '#0b1320'); x.fillStyle = g; x.fillRect(-200, -200, W + 400, hz + 200);
   x.fillStyle = 'rgba(244,241,234,0.3)'; for (let k = 0; k < 30; k++) x.fillRect(rnd(k) * W, rnd(k + 50) * hz * 0.7, 2, 2);
@@ -160,25 +174,29 @@ function interieur(t, pousse, zoom) {
   if (anneau > 0) { x.save(); x.globalAlpha = anneau; x.strokeStyle = C.orange; x.lineWidth = 11; x.shadowColor = C.orange; x.shadowBlur = 30;
     x.beginPath(); x.arc(625, 930, 104 + 6 * Math.sin((t - T.blue) * 9) * Math.exp(-(t - T.blue) * 2), 0, 7); x.stroke(); x.restore(); }
   voyant(600, 930, 2.5, C.bleu, pousse, true);
-  // volant au premier plan : jante, deux branches, moyeu
-  x.save(); x.lineCap = 'round';
+  // la manette (commodo) : derrière le volant, dans l'ouverture entre la jante et la branche gauche ; poussée vers l'avant au clic
+  const B = [455, 1700], Tp = [lerp(215, 240, GESTE.mv), lerp(1545, 1474, GESTE.mv)];
+  manette(B, Tp);
+  // volant au premier plan : jante, deux branches, moyeu ; il vit (petits coups de volant)
+  const sway = 0.012 * Math.sin(t * 0.8) + 0.005 * Math.sin(t * 2.1);
+  x.save(); x.translate(W / 2, 1900); x.rotate(sway); x.translate(-W / 2, -1900); x.lineCap = 'round';
   for (const k of [-1, 1]) { x.strokeStyle = '#0e131b'; x.lineWidth = 120; x.beginPath(); x.moveTo(W / 2, 1980); x.lineTo(W / 2 + k * 470, 1560); x.stroke(); }
   g = x.createLinearGradient(0, 1250, 0, 1500); g.addColorStop(0, '#1d2530'); g.addColorStop(0.3, '#121821'); g.addColorStop(1, '#0a0e14');
   x.strokeStyle = g; x.lineWidth = 92; x.beginPath(); x.arc(W / 2, 1900, 640, Math.PI * 1.13, Math.PI * 1.87); x.stroke();
   x.strokeStyle = 'rgba(244,241,234,0.10)'; x.lineWidth = 3; x.beginPath(); x.arc(W / 2, 1900, 684, Math.PI * 1.2, Math.PI * 1.8); x.stroke();
   x.fillStyle = '#0c1118'; x.beginPath(); x.arc(W / 2, 2020, 260, 0, 7); x.fill();
   x.strokeStyle = 'rgba(244,241,234,0.07)'; x.lineWidth = 4; x.beginPath(); x.arc(W / 2, 2020, 230, Math.PI * 1.15, Math.PI * 1.85); x.stroke();
+  main(Math.PI * 1.73, 1);   // main droite à 2 h
   x.restore();
-  // la manette : poussée vers l'avant (elle s'éloigne et monte un peu)
-  x.save(); x.translate(600 - 26 * pousse, 1250 - 46 * pousse); x.rotate(-0.30 + 0.05 * pousse); x.scale(1.3 - 0.12 * pousse, 1.3 - 0.12 * pousse);
-  g = x.createLinearGradient(0, -40, 0, 40); g.addColorStop(0, '#5d6672'); g.addColorStop(0.35, '#c7ccd3'); g.addColorStop(0.6, '#8d95a0'); g.addColorStop(1, '#2a3038');
-  x.fillStyle = g; x.beginPath(); x.roundRect(-470, -34, 470, 68, 34); x.fill();
-  x.fillStyle = '#1b2028'; x.beginPath(); x.roundRect(-330, -38, 120, 76, 12); x.fill();
-  x.strokeStyle = 'rgba(0,0,0,0.35)'; x.lineWidth = 3; for (let k = 0; k < 7; k++) { x.beginPath(); x.moveTo(-455 + k * 14, -30); x.lineTo(-455 + k * 14, 30); x.stroke(); }
-  x.fillStyle = 'rgba(255,255,255,0.18)'; x.beginPath(); x.roundRect(-200, -26, 190, 9, 4); x.fill();
-  x.save(); x.translate(-270, 0); x.rotate(0.30); voyant(-10, 0, 0.55, 'rgba(244,241,234,0.85)', 0, true); x.restore();
-  x.restore();
-  main(Math.PI * 1.27, -1, 34 * pousse, -52 * pousse); main(Math.PI * 1.73, 1);   // mains à 10 h 10 (on est au volant) ; la gauche pousse la manette
+  // main gauche à 10 h ; au plan 4 elle lâche la jante, va chercher le bout de la manette et la pousse
+  const a0 = Math.PI * 1.27 + sway, P0 = [W / 2 + 640 * Math.cos(a0), 1900 + 640 * Math.sin(a0)], rot0 = a0 + Math.PI / 2 - 2 * Math.PI;
+  const G = [Tp[0] + 0.16 * (B[0] - Tp[0]), Tp[1] + 0.16 * (B[1] - Tp[1]) - 8], rot1 = Math.atan2(B[1] - Tp[1], B[0] - Tp[0]), rr = GESTE.reach;
+  mainAt(lerp(P0[0], G[0], rr), lerp(P0[1], G[1], rr) - 50 * Math.sin(rr * Math.PI), lerp(rot0, rot1, rr), -1);
+  if (GESTE.fleche > 0) {                               // flèche orange : le sens du geste (vers l'avant)
+    x.save(); x.globalAlpha = GESTE.fleche; x.translate(Tp[0] - 120, Tp[1] - 20 - 40 * GESTE.mv); x.rotate(0.33);
+    x.strokeStyle = C.orange; x.fillStyle = C.orange; x.lineWidth = 12; x.lineCap = 'round'; x.shadowColor = C.orange; x.shadowBlur = 16;
+    x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -100); x.stroke(); x.beginPath(); x.moveTo(-30, -90); x.lineTo(0, -140); x.lineTo(30, -90); x.closePath(); x.fill(); x.restore();
+  }
   // lueur du combiné (vert, puis bleu)
   x.save(); x.globalCompositeOperation = 'lighter'; const r = x.createRadialGradient(540, 960, 40, 540, 960, 560);
   r.addColorStop(0, `rgba(${lerp(61, 47, pousse) | 0},${lerp(220, 123, pousse) | 0},${lerp(132, 255, pousse) | 0},${0.10 + 0.06 * pousse})`); r.addColorStop(1, 'rgba(0,0,0,0)');
@@ -201,13 +219,6 @@ function jauge(cx, cy, r, val, max, pas, unite, t) {   // cadran rond, graduatio
   x.beginPath(); x.moveTo(cx - Math.cos(a) * 18, cy - Math.sin(a) * 18); x.lineTo(cx + Math.cos(a) * (r - 30), cy + Math.sin(a) * (r - 30)); x.stroke();
   x.strokeStyle = C.orange; x.beginPath(); x.moveTo(cx + Math.cos(a) * (r - 60), cy + Math.sin(a) * (r - 60)); x.lineTo(cx + Math.cos(a) * (r - 30), cy + Math.sin(a) * (r - 30)); x.stroke(); x.restore();
   x.fillStyle = '#1b2230'; x.beginPath(); x.arc(cx, cy, 14, 0, 7); x.fill();
-}
-function flecheManette(t) {   // « One push » : une flèche orange montre le sens du geste, puis le clic
-  const a = sm(T.one - 0.1, T.one + 0.1, t) * (1 - sm(S_SPLIT - 0.2, S_SPLIT, t)); if (a <= 0) return;
-  const k = sm(T.one, T.push, t);
-  x.save(); x.globalAlpha = a; x.translate(120 + 10 * k, 1300 - 60 * k); x.rotate(0.15); x.strokeStyle = C.orange; x.fillStyle = C.orange; x.lineWidth = 12; x.lineCap = 'round';
-  x.shadowColor = C.orange; x.shadowBlur = 16; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -110); x.stroke();
-  x.beginPath(); x.moveTo(-30, -100); x.lineTo(0, -150); x.lineTo(30, -100); x.closePath(); x.fill(); x.restore();
 }
 
 // ---------------- plan 2 : 100 voitures observées (grille), pari, 18 %
@@ -292,7 +303,7 @@ function regle(xx, ya, yb, label, a, col = C.creme, aLab = 1) {
   texte(label, xx + 8, yb - 34, 50, col, 'left', a * aLab);
 }
 // plan 3 : ma route, feux de croisement, plein écran ; avant de voir le cerf la route défile, ensuite la caméra s'arrête
-const PXF = 11, Y0F = 1700;
+const PXF = 11, Y0F = 1330;   // voiture du héros au-dessus du cinquième bas (légende IG)
 function planRoute(t, cx, larg, figer) {
   const tr = figer ? T_C : tLo(t), e = etat(tr), lx = cx + 70;
   const avant = Math.min(0, e.s), apres = Math.max(0, e.s);
@@ -317,7 +328,7 @@ function planRoute(t, cx, larg, figer) {
 }
 // plan 5, panneau de droite : un coup de manette, feux de route ; même cerf (même hauteur), vu 100 ft plus tôt
 function planRouteHaute(t, cx, larg, yCerfCible) {
-  const tr = tHi(t), e = etat(tr), lx = cx + 70, PX = (yCerfCible > 0 ? 9.6 : PXF);
+  const tr = tHi(t), e = etat(tr), lx = cx + 70, PX = (yCerfCible > 0 ? 7.8 : PXF);
   const y0 = yCerfCible + 4 + HI * PX;
   route(cx, larg, 0);
   const yCar = y0 - e.s * PX;
@@ -335,7 +346,7 @@ function planRouteHaute(t, cx, larg, yCerfCible) {
 }
 // plan 5, panneau de gauche : feux de croisement, figé au contact, même cerf à la même hauteur
 function planRouteBasse(cx, larg, yCerfCible) {
-  const PX = 9.6, y0 = yCerfCible + 4 + LO * PX, e = etat(T_C), lx = cx + 70, yCar = y0 - e.s * PX;
+  const PX = 7.8, y0 = yCerfCible + 4 + LO * PX, e = etat(T_C), lx = cx + 70, yCar = y0 - e.s * PX;
   route(cx, larg, 0);
   lumiere(lx, yCar, LO, PX);
   traces(lx, y0, e.s, PX);
@@ -375,6 +386,7 @@ window.DUR = T.end;
 window.draw = function (t) {
   x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#05080c'; x.fillRect(0, 0, W, H);
   if (t < S_GRILLE) {                                  // plan 1 : gros plan des voyants, lente poussée
+    GESTE = { reach: 0, mv: 0, fleche: 0 }; CAM_DY = 0;
     interieur(t, 0, 1 + 0.06 * sm(0, S_GRILLE, t));
   } else if (t < S_ROUTE + 0.7) {                      // plan 2 : la grille ; plan 3 commence par un zoom sur une des 82
     const z = sm(S_ROUTE, S_ROUTE + 0.7, t);
@@ -388,17 +400,18 @@ window.draw = function (t) {
     planRoute(t, W / 2, W, false);
   } else if (t < S_SPLIT) {                            // plan 4 : la manette ; clic sur « push », le bleu s'allume
     const p = sm(T.push - 0.06, T.push + 0.06, t);
+    GESTE = { reach: sm(S_MANETTE + 0.1, T.one, t), mv: sm(T.push - 0.3, T.push, t), fleche: sm(T.one - 0.15, T.one + 0.05, t) * (1 - sm(T.push + 0.1, T.push + 0.4, t)) };
+    CAM_DY = -250;                                     // caméra remontée : la main et la manette au-dessus des sous-titres
     interieur(t, p, 1.04 + 0.04 * sm(S_MANETTE, S_SPLIT, t));
-    flecheManette(t);
   } else {                                             // plan 5 : écran partagé, même cerf à la même hauteur
-    const yC = 560, fin = sm(T.sworn - 0.2, T.end, t), pz = 1 + 0.07 * sm(T.fortyft + 0.3, T.end, t);   // lente poussée jusqu'à la fin
+    const yC = 430, fin = sm(T.sworn - 0.2, T.end, t), pz = 1 + 0.07 * sm(T.fortyft + 0.3, T.end, t);   // lente poussée jusqu'à la fin
     x.save(); x.translate(W / 2, 700); x.scale(pz, pz); x.translate(-W / 2, -700);
     x.save(); x.beginPath(); x.rect(0, 0, 537, H); x.clip(); planRouteBasse(537 / 2, 537, yC); x.restore();
     x.save(); x.beginPath(); x.rect(543, 0, 537, H); x.clip(); planRouteHaute(t, 543 + 537 / 2, 537, yC); x.restore();
     x.fillStyle = '#000'; x.fillRect(537, 0, 6, H);
-    voyant(537 / 2 - 205, 300, 1.1, C.vert, 1, false); texte('LOW BEAMS', 537 / 2 + 40, 300, 46, C.creme, 'center');
-    voyant(543 + 537 / 2 - 215, 300, 1.1, C.bleu, 1, true); texte('HIGH BEAMS', 543 + 537 / 2 + 35, 300, 46, C.creme, 'center');
-    texte('45 mph · same deer', W / 2, 200, 44, 'rgba(244,241,234,0.85)', 'center', 1);
+    voyant(537 / 2 - 205, 315, 1.1, C.vert, 1, false); texte('LOW BEAMS', 537 / 2 + 40, 315, 46, C.creme, 'center');
+    voyant(543 + 537 / 2 - 215, 315, 1.1, C.bleu, 1, true); texte('HIGH BEAMS', 543 + 537 / 2 + 35, 315, 46, C.creme, 'center');
+    texte('45 mph · same deer', W / 2, 235, 44, 'rgba(244,241,234,0.85)', 'center', 1);
     // l'aveu : « I'd have sworn I was in the eighteen » : le 18 % revient, petit
     const r = sm(T.eighteen2 - 0.1, T.eighteen2 + 0.2, t);
     if (r > 0) texte('18%', W / 2, 1300, 120 + 10 * fin, C.orange, 'center', r);

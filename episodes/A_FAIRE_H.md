@@ -3,7 +3,6 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel « le voyant bleu » (en_ep104_bluelight, `videos/phares/final/VoyantBleu_Instagram.mp4`, 32,5 s, couverture prête) : choisir la prise de voix (B, C ou D ; montage sur D) et dire « go » avec une heure ; rien n'est programmé ; fil « Faire un Reel dans la foulée »
 - Reel « point mort : N ou D ? » (devine d'abord, sans voix, `videos/point_mort/PointMort_Instagram.mp4`, couverture prête, relu sans défaut grave) : dire « go » avec une heure (proposé mar. 24/11 18 h Bruxelles) ; rien n'est programmé ; fil « Essai Devine d'abord »
 - Reel « la sortie cachée des portes électriques » v2 (`videos/porte_secours/SortieCachee_v2_Instagram.mp4`, 28,8 s) : dire « go » avec une heure, ou « tue la porte » ; rien n'est programmé ; fil « Unifier la recette des Reels »
 - Reel « la sortie cachée des portes électriques » (`videos/porte_secours/SortieCachee_Instagram.mp4`, 28,8 s) : SUSPENDU le 21/11 18:35 (h : montage moins bon) ; Claude refait le montage, rien à faire pour h ; fil « Appliquer la science du partage à nos Reels »

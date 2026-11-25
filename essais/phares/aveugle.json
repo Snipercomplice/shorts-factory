@@ -6,21 +6,21 @@
    "attendu": "the driver, seen in first person from the driver's seat (hands on the wheel) | on the dashboard the small green low-beam indicator is lit and the big high-beam indicator next to it is unlit: driving on low beams | inside a car at night on a dark road",
    "vu": {
     "who": "driver",
-    "what": "A person is driving a car at night on an empty road.",
-    "where": "inside a car looking out at a road at night",
-    "focus": "the car dashboard and steering wheel",
-    "meaning": "The image portrays night driving with headlights on.",
-    "unclear": ""
+    "what": "A person is driving a car down a road at night.",
+    "where": "inside a car",
+    "focus": "the speedometer and dashboard",
+    "meaning": "This represents a first-person perspective of night driving with the headlights on.",
+    "unclear": "the gear shift lever position"
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the action of night driving, and being inside the car."
+    "why": "The viewer correctly identified the driver, the action of driving at night with low beams, and being inside the car."
    },
    "ok": true,
    "modeles": [
-    "gemini-flash-lite-latest",
+    "gemini-3.5-flash-lite",
     "gemini-3.5-flash-lite"
    ]
   },
@@ -28,18 +28,18 @@
    "image": "essais/phares/img/t21_30.png",
    "attendu": "a car and a deer on the road | the car hits the deer (impact) while still going 25 mph, after braking | a dark road at night, seen from above",
    "vu": {
-    "who": "no people are visible",
-    "what": "a car traveling at 25 mph has just collided with a deer",
-    "where": "a dark road bordered by trees at night",
-    "focus": "the car colliding with the deer",
-    "meaning": "the image illustrates a nighttime vehicle crash with a deer while traveling at a speed of 25 mph",
-    "unclear": ""
+    "who": "no people, a car and a deer",
+    "what": "a car traveling at 25 mph hits a deer on a dark road",
+    "where": "on a dark road at night",
+    "focus": "the car hitting the deer with an explosion effect",
+    "meaning": "this illustrates a collision between a vehicle and an animal at 25 mph",
+    "unclear": "the purpose of the white dotted line and red lines behind the car"
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer successfully identified the subjects, the collision event, and the nighttime road setting."
+    "why": "The viewer successfully identified the car and deer, the collision impact at 25 mph, and the dark road setting."
    },
    "ok": true,
    "modeles": [
@@ -51,23 +51,43 @@
    "image": "essais/phares/img/t28_60.png",
    "attendu": "the same car and the same deer, twice | on low beams the car hits the deer at 25 mph; on high beams it stops 40 ft before the deer | a dark road at night seen from above, split screen",
    "vu": {
-    "who": "no people are visible, only a car and a deer",
-    "what": "an infographic compares stopping distances when driving with low beams versus high beams",
+    "who": "no people are visible, only cars and an animal",
+    "what": "A diagram compares stopping distances and collision outcomes between low beams and high beams on a dark road.",
     "where": "on a dark road",
-    "focus": "the car crashing with the deer under low beams",
-    "meaning": "the image wants you to understand that high beams give you more stopping distance and time to avoid obstacles like deer compared to low beams",
+    "focus": "the car crashing into the deer under low beams",
+    "meaning": "The image wants you to understand that high beams allow you to see farther and stop safely before hitting an obstacle, whereas low beams result in a crash.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the car and deer, the comparison of stopping distances with low and high beams, and the dark road setting."
+    "why": "The viewer accurately identified the lack of people and presence of cars/animal, the comparison of stopping outcomes between beam types, and the dark road setting."
    },
    "ok": true,
    "modeles": [
     "gemini-3.5-flash-lite",
-    "gemini-flash-lite-latest"
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/phares/img/t24_00.png",
+   "attendu": "the driver's left hand | pushes the headlight stalk forward and the blue high-beam indicator lights up | inside a car at night, at the wheel",
+   "vu": {
+    "who": "driver",
+    "what": "Driving a car at night with high beams on.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver, the action of using high beams at night, and being at the wheel of a car."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
    ]
   }
  ]
