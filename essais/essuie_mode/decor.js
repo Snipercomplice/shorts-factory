@@ -28,7 +28,7 @@ function liftLimit(i, th) {
   // couché sous le bord (th petit), la charnière bute contre la tranche du capot après ~13° : mesuré sur la géométrie
   // (le pied du bras est 2-3 cm sous le bord) ; en position service, le bras est sorti de dessous et se lève librement
   if (th > 0.45) return { ph: 1.2, x: null };
-  const x = ARMS[i].R[0] - 110; return { ph: 0.23, x, y: lipY(x) };
+  const x = ARMS[i].R[0] - 110; return { ph: 0.5, x, y: lipY(x) };
 }
 function sky() {
   g.fillStyle = lin(0, 0, 0, 1920, [[0, '#08101C'], [0.5, '#121C2A'], [1, '#0A0E15']]); g.fillRect(0, 0, 1080, 1920);
@@ -148,12 +148,14 @@ function armDraw(i, th, ph, r0, r1, frost = 0) {
   const e = armAt(i, th, ph, A.L * 0.62); if (r0 < A.L * 0.62 && r1 > A.L * 0.62) { const q = off(e, -12); rr(q[0] - 26 * e[2], q[1] - 16 * e[2], 52 * e[2], 32 * e[2], 8, '#1A1F27'); }
 }
 function chipMark(c) {
-  if (c.a < 0.01) return; const x = c.x, y = lipY(x) + 1;
+  if (c.a < 0.01) return; const x = c.x, y = lipY(x) + 4;
   g.save(); g.globalAlpha = c.a;
-  poly([[x - 26, y + 4], [x - 9, y - 9], [x + 20, y - 6], [x + 25, y + 7], [x + 3, y + 12]], '#9AA3AE');
-  ell(x - 1, y - 1, 9, 4, -0.1, '#C9CFD6');
+  // éclat : la peinture bleue partie, l'apprêt gris clair dessous, bord sombre (lu comme un trou, pas comme un flocon)
+  poly([[x - 40, y + 6], [x - 16, y - 14], [x + 10, y - 10], [x + 34, y - 15], [x + 40, y + 9], [x + 12, y + 20], [x - 18, y + 16]], '#0A111B');
+  poly([[x - 32, y + 5], [x - 13, y - 9], [x + 9, y - 6], [x + 28, y - 10], [x + 32, y + 7], [x + 10, y + 14], [x - 15, y + 11]], '#B9C0C8');
+  poly([[x - 10, y + 2], [x + 6, y - 2], [x + 14, y + 6], [x - 2, y + 8]], '#7E5F49');
   g.restore();
-  if (c.ring > 0.01) { g.save(); g.globalAlpha = c.ring; g.strokeStyle = ORANGE; g.lineWidth = 7; g.beginPath(); g.arc(x, y, 58 + 18 * (1 - c.ring), 0, TAU); g.stroke(); g.restore(); }
+  if (c.ring > 0.01) { g.save(); g.globalAlpha = c.ring; g.strokeStyle = ORANGE; g.lineWidth = 8; g.beginPath(); g.arc(x, y, 66 + 18 * (1 - c.ring), 0, TAU); g.stroke(); g.restore(); }
 }
 function chipBurst(x, k) {
   if (k <= 0 || k >= 1) return; const y = lipY(x);
@@ -161,6 +163,14 @@ function chipBurst(x, k) {
     g.save(); g.translate(x + Math.cos(an) * sp, y + Math.sin(an) * sp + gy); g.rotate(rn() * 6 + k * 9); g.globalAlpha = 1 - k;
     g.fillStyle = i % 3 ? '#2E4566' : '#9AA3AE'; g.fillRect(-7, -4, 14, 8); g.restore(); }
   glow(x, y, 150 * (1 - k), 'rgba(255,240,220,0.95)', 1 - k);
+}
+// la grande écaille qui saute et glisse sur le capot (k de 0 à 1 sur ~1,6 s), puis reste posée
+function bigFlake(x, k) {
+  if (k <= 0) return; const kk = Math.min(1, k), y0 = lipY(x);
+  const px = x + 90 * kk, py = y0 - 120 * Math.sin(Math.PI * Math.min(1, kk * 1.8)) * (kk < 0.55 ? 1 : 0) + 230 * Math.max(0, kk - 0.3) / 0.7;
+  g.save(); g.translate(px, py); g.rotate(kk * 7.5);
+  poly([[-26, -8], [-6, -18], [24, -10], [20, 12], [-12, 16]], '#2F4565'); poly([[-26, -8], [-6, -18], [24, -10], [20, 12], [-12, 16]], null, '#B9C0C8', 4);
+  g.restore();
 }
 function xrayLip(o) {
   // la tôle s'efface sur une bande au-dessus du pied des bras : on voit la racine cachée sous le bord
@@ -191,7 +201,7 @@ function outside(t, o) {
   hoodPanel(t);
   parts.forEach(p => armDraw(p.i, p.a.th, p.a.ph, p.rc, ARMS[p.i].L, p.a.frost));
   (o.chips || []).forEach(chipMark);
-  if (o.burst) chipBurst(o.burst.x, o.burst.k);
+  if (o.burst) { chipBurst(o.burst.x, o.burst.k); bigFlake(o.burst.x, o.burst.k * 0.55 / 1.6); }
   if (o.xray) xrayLip({ xray: o.xray, th: o.arms[0].th, ph: o.arms[0].ph });
 }
 function handTip(i, th, ph, sq, rr0 = 0.97, ks = 1) {
@@ -241,12 +251,12 @@ function cabin(t, o) {
   const sc = window._sn, s = sc.getContext('2d'), gg = g; s.setTransform(1, 0, 0, 1, 0, 0); s.clearRect(0, 0, 1080, 1000);
   g = s; g.fillStyle = lin(0, 0, 0, 1000, [[0, 'rgba(120,138,162,0.92)'], [1, 'rgba(160,176,198,0.95)']]); g.fillRect(0, 0, 1080, 1000); snowTex(41, 0.9, 0, 0, 1080, 1000, 900); glow(260, 300, 420, 'rgba(255,196,120,0.18)');
   g.globalCompositeOperation = 'destination-out';
-  SP.forEach(([px, py], i) => { const a1 = Math.PI + 0.06, a0 = Math.PI + 0.06 + (1.15 * o.wipe), L = i ? 620 : 640;
-    g.lineWidth = L * 0.58; g.lineCap = 'butt'; g.strokeStyle = 'rgba(0,0,0,0.9)'; if (o.wipe > 0.01) { g.beginPath(); g.arc(px, py, L * 0.71, a1, a0); g.stroke(); } });
+  SP.forEach(([px, py], i) => { const a1 = Math.PI + 0.06, a0 = Math.PI + 0.06 + (0.75 * o.wipe), L = i ? 620 : 640;
+    g.lineWidth = L * 0.58; g.lineCap = 'butt'; g.strokeStyle = 'rgba(0,0,0,0.5)'; if (o.wipe > 0.01) { g.beginPath(); g.arc(px, py, L * 0.71, a1, a0); g.stroke(); } });
   g.globalCompositeOperation = 'source-over'; g = gg;
   g.drawImage(sc, 0, 0);
   // balais vus de l'intérieur : silhouettes sombres qui balaient vers le haut
-  SP.forEach(([px, py], i) => { if (o.wipe < 0.005) return; const an = Math.PI + 0.06 + 1.15 * o.wipe, L = i ? 620 : 640;
+  SP.forEach(([px, py], i) => { if (o.wipe < 0.005) return; const an = Math.PI + 0.06 + 0.75 * o.wipe, L = i ? 620 : 640;
     const ex = px + Math.cos(an) * L, ey = py + Math.sin(an) * L;
     g.strokeStyle = '#06080B'; g.lineCap = 'round'; g.lineWidth = 16; g.beginPath(); g.moveTo(px, py); g.lineTo(ex, ey); g.stroke();
     const bx = px + Math.cos(an) * (L * 0.45), by = py + Math.sin(an) * (L * 0.45);

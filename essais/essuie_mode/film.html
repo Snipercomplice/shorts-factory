@@ -23,7 +23,7 @@ window.DUR = +(V.end + 0.7).toFixed(2);
 const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
 const LIM = liftLimit(0, 0);
 const T = {
-  pull: V.pull - 0.05, pullEnd: V.up + 0.1, PH1: 0.11,
+  pull: V.pull - 0.05, pullEnd: V.up + 0.1, PH1: 0.17,
   toRoot: [V.smart + 0.3, V.but + 0.2], xray: [V.but + 0.1, V.under + 0.5], xrayOut: [V.paint + 0.3, V.three + 0.2],
   pull2: V.pull2 - 0.1, hit: V.chips - 0.14, rings: [V.three, V.three + 0.45], drop: V.so2 - 0.32,
   cut1: V.my - 0.22, press: V.engine + 0.05, off: V.off + 0.1, fingerIn: [V.off + 0.4, V.push + 0.1], push: V.push + 0.2,
@@ -41,8 +41,8 @@ function shotA(t) {
   if (t > T.hit) ph = LIM.ph - 0.035 * jolt(t, T.hit, 1, 34, 7) - 0.0;
   const dropK = sm(T.drop, T.drop + 0.22, t); ph = ph * (1 - dropK) - (t > T.drop + 0.22 ? 0.012 * jolt(t, T.drop + 0.22, 1, 40, 9) : 0);
   // caméra : large au départ (on lit pare-brise et capot), puis vers le pied du bras, puis le long du bord
-  const z = spline([[0, 1.0], [T.pull - 0.1, 1.05], [T.pullEnd + 0.4, 1.45], [T.toRoot[0], 1.95], [T.toRoot[1], 2.3], [T.pull2, 2.22], [T.hit, 2.55], [T.rings[0], 2.15], [T.drop, 2.0], [T.cut1, 1.95]], t);
-  const fx = spline([[0, 600], [T.pull - 0.1, 580], [T.pullEnd + 0.4, 470], [T.toRoot[0], 450], [T.toRoot[1], 600], [T.hit, 600], [T.rings[0] - 0.2, 560], [T.rings[1] + 0.6, 470], [T.cut1, 470]], t);
+  const z = spline([[0, 0.9], [T.pull - 0.1, 0.98], [T.pullEnd + 0.4, 1.45], [T.toRoot[0], 1.95], [T.toRoot[1], 2.3], [T.pull2, 1.55], [T.hit, 1.62], [T.rings[0], 2.15], [T.drop, 2.0], [T.cut1, 1.95]], t);
+  const fx = spline([[0, 720], [T.pull - 0.1, 640], [T.pullEnd + 0.4, 470], [T.toRoot[0], 450], [T.toRoot[1], 600], [T.pull2, 450], [T.hit, 460], [T.rings[0] - 0.2, 560], [T.rings[1] + 0.6, 470], [T.cut1, 470]], t);
   const fy = spline([[0, 930], [T.pull - 0.1, 950], [T.pullEnd + 0.4, 1030], [T.toRoot[1], 1050], [T.hit, 1055], [T.cut1, 1080]], t);
   const shake = t > T.hit ? 16 * jolt(t, T.hit, 1, 50, 8) : 0;
   const xr = sm(T.xray[0], T.xray[1], t) * (1 - sm(T.xrayOut[0], T.xrayOut[1], t));
@@ -51,7 +51,7 @@ function shotA(t) {
     { x: OLD[1], a: 1, ring: sm(V.three + 0.35, V.three + 0.6, t) * (1 - sm(V.so2, V.so2 + 0.4, t)) },
     { x: NEWX, a: t > T.hit ? 1 : 0, ring: ss(T.hit, T.hit + 0.15, t) * (1 - sm(V.three - 0.1, V.three + 0.3, t)) },
   ];
-  outside(t, { arms: [{ th: 0, ph, frost: 0.35 + 0.4 * ss(V.smart, V.freeze + 0.6, t) }, { th: 0, ph: 0 }], chips, xray: xr,
+  outside(t, { arms: [{ th: 0, ph, frost: 0.35 + 0.4 * ss(V.smart, V.freeze + 0.6, t) }, { th: 0, ph: 1.05, frost: 0.6 }], chips, xray: xr,
     burst: { x: NEWX, k: (t - T.hit) / 0.55 }, cam: [z, fx + shake, fy] });
   // la moufle : tient le bout ; lâche et repart en bas à gauche
   const away = sm(T.drop, T.drop + 0.7, t);
@@ -59,7 +59,7 @@ function shotA(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); flakes(t);
   // l'éclair du choc : le plan entier blanchit 0,15 s (contraste_pic : la pince fait ×1,66)
   const fl = t >= T.hit && t < T.hit + 0.2 ? 1 - (t - T.hit) / 0.2 : 0;
-  if (fl > 0) { g.fillStyle = `rgba(255,246,232,${0.55 * fl})`; g.fillRect(0, 0, 1080, 1920); }
+  if (fl > 0) { g.fillStyle = `rgba(255,246,232,${0.3 * fl})`; g.fillRect(0, 0, 1080, 1920); }
 }
 function shotB(t) {
   const lit = 1 - ss(T.off - 0.05, T.off + 0.3, t);
@@ -75,7 +75,7 @@ function shotB(t) {
 }
 function shotC(t) {
   const ph = 0.62 * sm(T.lift[0], T.lift[1], t);
-  const z = spline([[T.cut2, 0.9], [T.rings2 - 0.3, 1.05], [window.DUR, 1.12]], t), fx = spline([[T.cut2, 700], [T.rings2 - 0.3, 600], [window.DUR, 590]], t), fy = spline([[T.cut2, 900], [T.rings2 - 0.3, 960], [window.DUR, 980]], t);
+  const z = spline([[T.cut2, 0.9], [T.rings2 - 0.3, 1.05], [window.DUR, 1.12]], t), fx = spline([[T.cut2, 720], [T.rings2 - 0.3, 660], [window.DUR, 650]], t), fy = spline([[T.cut2, 900], [T.rings2 - 0.3, 960], [window.DUR, 980]], t);
   const rg = k => sm(T.rings2 + k * 0.28, T.rings2 + k * 0.28 + 0.25, t);
   outside(t, { arms: [{ th: 1.12, ph, frost: 0.5 }, { th: 1.12, ph: 0 }], chips: [{ x: OLD[0], a: 1, ring: rg(0) }, { x: OLD[1], a: 1, ring: rg(1) }, { x: NEWX, a: 1, ring: rg(2) }], cam: [z, fx, fy] });
   const hin = sm(T.cut2, T.lift[0], t), hout = sm(T.release, T.release + 0.7, t);
