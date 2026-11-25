@@ -41,7 +41,7 @@ def main():
     br = bande(br, 30, 240); br /= rms(br)
     traf = boucle(bande(lire(f"{S}/pack_v2/norm/amb_city_light_traffic.wav"), 80, 4000), 1.0, 12.0, N, 1.0); traf /= rms(traf)
     route = br * 0.6 + traf * 0.4
-    amb += route * courbe([(0, -44), (t_how - 0.3, -44), (t_how + 0.8, -60), (t_rep - 0.05, -60), (t_rep + 0.3, -44), (t_hit - 0.02, -44),
+    amb += route * courbe([(0, -44), (t_how - 0.3, -44), (t_how + 0.8, -50), (t_rep - 0.05, -50), (t_rep + 0.3, -44), (t_hit - 0.02, -44),
                            (t_hit + 0.03, -90), (t_hit + 1.6, -90), (t_there, -56), (DUR - 0.3, -50), (DUR, -90)], T)[:, None]
     # ---- deux moteurs : elle à gauche (plus grave), moi à droite ; ralentis (hauteur plus basse) pendant le replay
     for side, f0, sd, lv in ((-0.75, 31, 1, -40), (0.75, 39, 2, -38)):
@@ -61,7 +61,12 @@ def main():
     tick = norm(lire(f"{S}/pack_v1/norm/alt_tick_cc0_1.wav"))
     k = 0
     for tt in np.arange(e("going") + 0.5, t_rep - 0.2, 0.5):
-        poser(fx, pan(tick, 0.3 if k % 2 else -0.3), tt, 0, 0.2, -56, fi=0.001, fo=0.05); k += 1
+        poser(fx, pan(tick, 0.3 if k % 2 else -0.3), tt, 0, 0.2, -32, fi=0.001, fo=0.05); k += 1
+    # sous le pari : un grave tenu (on entend que le film retient son souffle, pas que le son a sauté ; relecture 25/11)
+    nd = int((t_rep - e("going")) * SR); ud = np.arange(nd) / SR
+    dr = bande(np.random.default_rng(11).standard_normal(nd), 50, 180) + 0.6 * np.sin(2 * np.pi * 55 * ud)
+    dr = np.stack([dr, dr], 1); dr /= rms(dr)
+    poser(fx, dr, e("going"), 0, None, -40, fi=0.6, fo=0.25)
     # ---- replay : éclat sur le ballon vu (pas de rembobinage : le silence du pari tient jusqu'au replay)
     poser(fx, ping(2100, 0.45, 9, 0.3), t_see, 0, None, -26)
     # ---- freinage : crissement des deux côtés (ralenti : grave), le mien coupé au choc
