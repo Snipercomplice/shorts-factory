@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Planches du Reel « un seul rétro le dit » : images_cles.jpg (images clés sans texte, R24) et comparaison_gagnants.jpg (à côté de la
 pince, du garage et du rétro dégivrage, R02).
-  node tools/rendu_html.mjs essais/miroirs/film.html x.mp4 --frames 0.5,4.0,9.7,14.8,21.6,27.0 --out essais/miroirs/img --set NOTXT=1
+  node tools/rendu_html.mjs essais/miroirs/film.html x.mp4 --frames 0.5,8.6,11.2,16.8,19.0,22.3,26.5 --out essais/miroirs/img --set NOTXT=1
   python3 essais/miroirs/planches.py"""
 import os, sys, subprocess, json
 from PIL import Image, ImageDraw
@@ -21,4 +21,4 @@ planche(c, noms, f"{H}/images_cles.jpg")
 retro = sys.argv[1] if len(sys.argv) > 1 else f"{V}/retro_degivrage/retro_degivrage_v1.mp4"
 gag = [(frame(f"{V}/demarrage/Demarrage_voix_v1.mp4", 1.0), "pince 155 k"), (frame(f"{V}/garage/Garage_Instagram.mp4", 1.0), "garage 103 k"),
        (frame(retro, 1.0), "retro 48 k")]
-planche([g for g, _ in gag] + [c[0], c[3], c[4]], [n for _, n in gag] + ["rétro " + noms[i] for i in (0, 3, 4)], f"{H}/comparaison_gagnants.jpg", w=300)
+planche([g for g, _ in gag] + [c[0], c[1], c[2], c[5]], [n for _, n in gag] + ["rétro " + noms[i] for i in (0, 1, 2, 5)], f"{H}/comparaison_gagnants.jpg", w=300)

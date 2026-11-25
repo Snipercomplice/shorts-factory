@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Voix du Reel « un seul rétro le dit » : une prise (défaut C) coupée aux fins de phrase et reposée avec des silences voulus
-(3,0 s après « How big is it in the right one? » pour le 3-2-1 ; un temps après « move over » pour le coup d'œil).
+(v2 : 3,0 s après « Which one is closer? » pour le 3-2-1 ; un temps après « Small looks far » pour le coup d'œil au rétro).
   python3 essais/miroirs/voix/montage.py [B|C|D]  → voix/voix_montee.wav + voix/mots.json (mots à l'instant dit)"""
 import os, sys, subprocess, json, wave
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); SR = 48000
-P = sys.argv[1] if len(sys.argv) > 1 else 'C'
+P = sys.argv[1] if len(sys.argv) > 1 else 'B'
 TEMPO = float(os.environ.get('TEMPO', '1.0'))   # R08 : pas d'accélération TTS (1.0) ; seuls les silences sont resserrés
 mots = [[w[0] / TEMPO, w[1] / TEMPO, w[2]] for w in json.load(open(f'{H}/mots_{P}.json'))]
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{H}/prise_{P}.mp3', '-af', f'atempo={TEMPO}', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
@@ -20,8 +20,8 @@ while i < n:
         if j - i >= 15 and i > 0: runs.append((i / 100, j / 100))
         i = j
     else: i += 1
-GAPS = [('times', 0.30), ('it.', 0.40), ('bulge', 0.45), ('back', 0.18), ('one?', 3.0), ('half', 0.50), ('far', 0.25),
-        ('looks.', 0.45), ('over', 0.70), ('line', 0.30)]
+GAPS = [('times', 0.30), ('it.', 0.40), ('me', 0.22), ('closer?', 3.0), ('distance', 0.22), ('feet.', 0.45), ('flat', 0.22),
+        ('half.', 0.50), ('far', 0.35), ('head.', 0.60), ('line', 0.30)]
 def cible(t):
     w = min(mots, key=lambda m: abs(m[1] - t))[2].lower().strip(',')
     for g, v in GAPS:
@@ -44,7 +44,8 @@ w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes()); w.close
 from faster_whisper import WhisperModel
 a16 = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{H}/voix_montee.wav', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 seg, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(a16, language='en', word_timestamps=True,
-         initial_prompt="Everyone's read this a thousand times. Same car, thirty feet back. Less than half. Twenty years reading that line.")
+         initial_prompt="Everyone's read this a thousand times. Two cars behind me. Same distance. Thirty feet. Twenty years reading that line.")
 W = [[round(x.start, 2), round(x.end, 2), x.word.strip()] for s in seg for x in s.words]
+for w in W: w[2] = {'30': 'Thirty', '30.': 'Thirty.', '20': 'Twenty', 'thirty': 'Thirty'}.get(w[2], w[2])   # sous-titres = le texte du script
 json.dump({'prise': P, 'dur': DUR, 'mots': W}, open(f'{H}/mots.json', 'w'), ensure_ascii=False)
 print(P, DUR, ' '.join(f'{x[2]}@{x[0]}' for x in W))
