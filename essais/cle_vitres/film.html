@@ -5,7 +5,7 @@
        O  0-3,0      penché au-dessus de la portière : par la vitre baissée, la pluie tombe sur le volant et le siège, l'assise se mouille
        A  3,0-5,2    (X : on sort de l'habitacle pour voir d'où elle regarde) la portière de profil, vitres baissées ; recul jusqu'au
                      porche, la main entre avec la clé (C : la distance entre elle et la voiture EST l'info, « from here »)
-       B  5,2-11,6   la caméra va sur la clé ; 3-2-1 « Which button? » ; le pouce va sur le cadenas fermé (C : du monde à l'objet du geste)
+       B  5,2-11,6   la caméra va sur la clé ; 3-2-1 « How? » (écrit, la voix se tait) ; le pouce va sur le cadenas fermé (C : du monde à l'objet du geste)
        C  11,6-17    recul au cadre du porche : la clé devant, la voiture derrière ; un appui bref = clignotants, la vitre reste
                      ouverte (C : cause et effet dans le même cadre, c'est la croyance)
        D  17-20,4    il garde le bouton : l'anneau orange se remplit, les ondes partent, les vitres commencent à monter (C)
@@ -41,7 +41,7 @@ window.SHOTS = { O: [0, T.pull[0] - 0.35], A: [T.pull[0] - 0.35, T.toKey[0]], B:
 // ------------------------------------------------------------------ état du monde en fonction du temps (partagé par tous les plans)
 function windowsAt(t) {
   // [avant, arrière] : la sienne baissée aux deux tiers, l'arrière entrouverte (on lit « baissée » à la tranche brillante de chaque vitre)
-  const r = ss(T.rise[0], T.rise[1], t); let pF = 0.32 + 0.68 * r, pR = 0.7 + 0.3 * r;
+  const r = ss(T.rise[0], T.rise[1], t); let pF = 0.32 + 0.68 * r, pR = 0.45 + 0.55 * r;   // relecture 26/11 : l'arrière aussi visiblement ouverte (« every window »)
   if (t >= T.fall[0]) { const k = sm(T.fall[0], T.fall[1], t); pF = 1 - k; pR = 1 - k; }
   if (t >= T.rise2[0]) { const k = sm(T.rise2[0], T.rise2[1], t); pF = k; pR = k; }
   return [pF, pR];
@@ -85,7 +85,7 @@ function camAt(t) {
     [V.thats - 0.2, 1.0, 540, 1080], [V.itEnd + 0.4, 1.07, 470, 1040], [T.hold - 0.3, 1.05, 500, 1060], [T.toCar[0], 1.0, 540, 1080],
     [T.toCar[1], 2.35, 452, 640], [T.both[0], 2.45, 450, 650], [T.both[1], 1.75, 560, 650], [T.backPorch[0], 1.7, 560, 650],
     [T.backPorch[1], 1.0, 540, 1080], [V.from, 1.0, 540, 1080], [V.porch + 0.6, 0.95, 540, 1060], [T.toUnlock[0], 0.95, 540, 1060],
-    [T.fall[0], 1.0, 520, 1060], [window.DUR, 1.04, 500, 1050],
+    [T.fall[0] - 0.4, 1.0, 540, 1060], [T.fall[1], 1.45, 540, 900], [window.DUR, 1.5, 540, 895],   // relecture 26/11 : les vitres qui redescendent se voient de plus près
   ];
   // interpolation douce morceau par morceau (chaque segment part et arrive à vitesse nulle : le regard se pose)
   if (t <= K[0][0]) return K[0].slice(1);
@@ -113,13 +113,13 @@ function countdown(t) {
   const a = ss(-0.3, 0, el) * (1 - ss(3.0, 3.25, el));
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
   g.font = '800 70px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.strokeStyle = '#05080C'; g.lineWidth = 12; g.strokeText('Which button?', 540, 230); g.fillStyle = CREAM; g.fillText('Which button?', 540, 230);
+  g.strokeStyle = '#05080C'; g.lineWidth = 12; g.font = '900 96px Inter, Arial, sans-serif'; g.strokeText('How?', 540, 230); g.fillStyle = CREAM; g.fillText('How?', 540, 230);
   const cx = 540, cy = 400, R = 88, k = el < 0 ? 0 : Math.min(2, Math.floor(el)), fr = el < 0 ? 0 : el - k;
   g.fillStyle = 'rgba(6,9,13,0.85)'; g.beginPath(); g.arc(cx, cy, R + 10, 0, TAU); g.fill();
   g.strokeStyle = 'rgba(244,241,234,0.2)'; g.lineWidth = 14; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
   const last = k === 2 && el >= 2; g.strokeStyle = last ? '#E5392B' : CREAM; g.lineCap = 'round';
   g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - (el >= 3 ? 1 : fr))); g.stroke();
-  if (el < 3) { const pop = el < 0 ? 1 : 1 + 0.25 * (1 - ss(0, 0.18, fr)); g.save(); g.translate(cx, cy + 3); g.scale(pop, pop);
+  if (el < 3.25) { const pop = el < 0 ? 1 : 1 + 0.25 * (1 - ss(0, 0.18, fr)); g.save(); g.translate(cx, cy + 3); g.scale(pop, pop);
     g.fillStyle = last ? '#E5392B' : CREAM; g.font = '900 112px Inter, Arial, sans-serif'; g.fillText(String(3 - k), 0, 0); g.restore(); }
   g.restore();
 }

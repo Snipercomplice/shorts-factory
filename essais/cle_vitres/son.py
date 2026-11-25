@@ -36,12 +36,13 @@ def main():
     tap, chirp, press, ringfull, motor, thunk, release = (e(k) for k in ("tap", "chirp", "press", "ringfull", "motor", "thunk", "release"))
     pressU, ringU, fall, fallstop, press2, ring2, motor2 = (e(k) for k in ("pressU", "ringU", "fall", "fallstop", "press2", "ring2", "motor2"))
     # ---- ambiance : averse (large) + crépitement sur la tôle et le verre (net, aigu, audible au téléphone)
-    averse = boucle(bande(lire(f"{S}/en_ep61_blowout/driving_rain.wav"), 150, 9000), 5.0, 60.0, N, xf=1.5); averse /= rms(averse)
-    crepit = boucle(bande(lire(f"{S}/en_ep72_sinking/pluie_vitre.wav"), 900, 11000), 2.0, 36.0, N, xf=1.2); crepit /= rms(crepit)
+    averse = boucle(bande(lire(f"{S}/en_ep61_blowout/driving_rain.wav"), 150, 9000), 5.0, 60.0, N + int(1.5 * SR), xf=1.5)[int(1.5 * SR):]   # sans le fondu d'entrée de la boucle : la pluie est là dès 0 s (relecture 26/11); averse /= rms(averse)
+    crepit = boucle(bande(lire(f"{S}/en_ep72_sinking/pluie_vitre.wav"), 900, 11000), 2.0, 36.0, N + int(1.2 * SR), xf=1.2)[int(1.2 * SR):]; crepit /= rms(crepit)
     # les vitres fermées étouffent un peu l'averse vue de près ; elle revient quand elles redescendent
     g_av = courbe([(0, -24), (motor, -24), (thunk, -28), (fall, -28), (fallstop, -23), (motor2, -23), (DUR, -26)], T)
     amb += averse * (g_av * db(VOIX_DB))[:, None]
     amb += crepit * (courbe([(0, -27), (DUR, -27)], T) * db(VOIX_DB))[:, None]
+    amb *= db(3)   # la boucle prise sans fondu sonne 3-5 dB plus bas : on rend à la pluie son niveau du mix relu
     # ---- net 1 : trois tics, le compte fini
     tic = net(lire(f"{S}/en_ep62_radiatorcap/clock_tick.wav"), 300, 9000)
     for k in EV["tick"]: poser(fx, tic, k - 0.004, 0.0, 0.2, -5, fi=0.0005, fo=0.05)

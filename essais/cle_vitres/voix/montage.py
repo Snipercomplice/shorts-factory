@@ -15,6 +15,9 @@ SEG = [(0, 1, 0.1), (2, 6, 0.25), (7, 15, 0.3), (16, 23, 0.2), (24, 25, 0.25), (
        (33, 34, 0.25), (35, 36, 0.1), (37, 38, 0.1), (39, 40, 0.35), (41, 43, 0.08), (44, 46, 1.6), (47, 51, 0.1),
        (52, 54, 0.1), (55, 56, 0.35), (57, 57, 0.12), (58, 60, 0.15), (61, 63, 0.45), (64, 68, 0.1), (69, 70, 0.5)]
 TAIL = 0.9
+# relecture séparée du 26/11 (grave) : « Which button? » posait une devinette dont la réponse (« Lock ») est évidente ;
+# la phrase est retirée à la voix (segment 4, temps gardé) et la question écrite devient « How? » (le maintien ne se devine pas)
+MUETS = {4}
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{PRISE}/voix.mp3", "-f", "s16le", "-ac", "1", "-ar", "48000", "-"],
                      capture_output=True).stdout
 x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768; SR = 48000; DUR = len(x) / SR
@@ -57,7 +60,8 @@ for i, ((a, b, gap), (s, e)) in enumerate(zip(SEG, bords)):
     for k in range(a, b + 1):
         s0 = min(d, max(0, W[k]["s"] - s)); e0 = min(d, max(s0 + 0.05, W[k]["e"] - s))
         mots.append({"w": SCRIPT[k], "t": round(t + s0, 3), "f": round(t + e0, 3)})
-    filt.append(f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.012,afade=t=out:st={d - 0.03:.3f}:d=0.03[s{i}]")
+    if i in MUETS: filt.append(f"aevalsrc=0:d={d:.3f}:s=48000:c=mono[s{i}]")   # phrase retirée, temps gardé (le film ne bouge pas)
+    else: filt.append(f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.012,afade=t=out:st={d - 0.03:.3f}:d=0.03[s{i}]")
     filt.append(f"aevalsrc=0:d={gap}:s=48000:c=mono[g{i}]"); ins += [f"[g{i}]", f"[s{i}]"]; t += d
 filt.append(f"aevalsrc=0:d={TAIL}:s=48000:c=mono[gz]"); ins.append("[gz]")
 filt.append("".join(ins) + f"concat=n={len(ins)}:v=0:a=1[o]")
@@ -83,6 +87,7 @@ V = {"pouring": at(1)["t"], "and": at(2)["t"], "down": at(6)["t"], "run": at(11)
 grp = []; cur = []
 STOP = {"my", "the", "a", "and", "i", "i've", "it", "in", "to", "on", "from", "they", "this"}
 for i, m in enumerate(mots):
+    if any(SEG[j][0] <= i <= SEG[j][1] for j in MUETS): continue
     cur.append(m)
     nxt_end = i + 1 < len(mots) and mots[i + 1]["w"][-1] in ".,?"
     if m["w"][-1] in ".,?" or (len(cur) >= 4 and m["w"].lower() not in STOP and not (nxt_end and len(cur) < 5)) or len(cur) == 5:
