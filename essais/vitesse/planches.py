@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Planches du Reel « 20 ou 30 » : images_cles.jpg (images clés sans texte, R24) et comparaison_gagnants.jpg (à côté de la
 pince, du garage et du rétro dégivrage, R02).
-  node tools/rendu_html.mjs essais/vitesse/film.html x.mp4 --frames 1.0,7.5,14.9,23.8 --out essais/vitesse/img --set NOTXT=1
+  node tools/rendu_html.mjs essais/vitesse/film.html x.mp4 --frames 1.0,7.5,14.9,27.5 --out essais/vitesse/img --set NOTXT=1
   python3 essais/vitesse/planches.py"""
 import os, sys, subprocess, json
 from PIL import Image, ImageDraw

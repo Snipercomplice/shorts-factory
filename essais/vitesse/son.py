@@ -41,7 +41,7 @@ def main():
     br = bande(br, 30, 240); br /= rms(br)
     traf = boucle(bande(lire(f"{S}/pack_v2/norm/amb_city_light_traffic.wav"), 80, 4000), 1.0, 12.0, N, 1.0); traf /= rms(traf)
     route = br * 0.6 + traf * 0.4
-    amb += route * courbe([(0, -44), (t_how - 0.3, -44), (t_how + 0.8, -85), (t_rep - 0.05, -85), (t_rep + 0.3, -44), (t_hit - 0.02, -44),
+    amb += route * courbe([(0, -44), (t_how - 0.3, -44), (t_how + 0.8, -60), (t_rep - 0.05, -60), (t_rep + 0.3, -44), (t_hit - 0.02, -44),
                            (t_hit + 0.03, -90), (t_hit + 1.6, -90), (t_there, -56), (DUR - 0.3, -50), (DUR, -90)], T)[:, None]
     # ---- deux moteurs : elle à gauche (plus grave), moi à droite ; ralentis (hauteur plus basse) pendant le replay
     for side, f0, sd, lv in ((-0.75, 31, 1, -40), (0.75, 39, 2, -38)):

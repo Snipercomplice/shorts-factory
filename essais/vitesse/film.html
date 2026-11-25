@@ -42,7 +42,7 @@ const T = {
 };
 window.DUR = T.end;
 // temps réel de l'événement (s) en fonction du temps du film : interpolation monotone (Fritsch-Carlson) sur les nœuds
-const KN = [[T.ball - 4.4, -4.4 / 5.5], [T.ball, 0], [T.how, 0.06], [T.replay, 0.10], [T.brake, CARS[1].react], [T.hit, TR_LIGNE], [T.there, TR_STOP_A], [T.end, TR_STOP_A + 1.5]];
+const KN = [[T.ball - 4.4, -4.4 / 5.5], [T.ball, 0], [T.how, 0.07], [T.replay, 0.30], [T.brake, CARS[1].react], [T.hit, TR_LIGNE], [T.there, TR_STOP_A], [T.end, TR_STOP_A + 1.5]];
 const MK = (() => {
   const n = KN.length, d = [], m = [];
   for (let i = 0; i < n - 1; i++) d.push((KN[i + 1][1] - KN[i][1]) / (KN[i + 1][0] - KN[i][0]));
@@ -197,21 +197,24 @@ function heros(xx, yy, mine, frein, glow) {
 }
 
 function enfant(xx, yy, pas) {
-  // enfant vu de dessus, stylisé (agrandi ×2,3 pour le téléphone) : ciré jaune à capuche, cheveux, bras tendus vers le ballon, baskets
-  x.save(); x.translate(xx, yy); x.scale(2.7, 2.7);
-  x.fillStyle = 'rgba(0,0,0,0.4)'; x.beginPath(); x.ellipse(6, 8, 20, 15, 0, 0, 7); x.fill();
-  const sw = Math.sin(pas) * 5;   // proportions d'enfant : tête grosse, épaules étroites
-  x.fillStyle = '#2b2f3a';                                                    // baskets (devant/derrière selon le pas)
-  x.beginPath(); x.ellipse(-9 + sw, -6, 5, 3.2, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(-9 - sw, 6, 5, 3.2, 0, 0, 7); x.fill();
-  x.fillStyle = '#e8b93a';                                                    // bras tendus vers la gauche (le ballon)
-  x.beginPath(); x.ellipse(-9, -11, 8, 4, -0.3, 0, 7); x.fill(); x.beginPath(); x.ellipse(-9, 11, 8, 4, 0.3, 0, 7); x.fill();
-  x.fillStyle = '#f0c9a6'; x.beginPath(); x.arc(-17, -13, 3, 0, 7); x.fill(); x.beginPath(); x.arc(-17, 13, 3, 0, 7); x.fill();   // mains
-  const g = x.createRadialGradient(-3, -5, 3, 0, 0, 24); g.addColorStop(0, '#ffe066'); g.addColorStop(1, '#f2b705');
-  x.fillStyle = g; x.beginPath(); x.ellipse(1, 0, 10, 15, 0, 0, 7); x.fill();                 // ciré
-  x.strokeStyle = 'rgba(160,110,0,0.6)'; x.lineWidth = 1.5; x.beginPath(); x.arc(3, 0, 9, -1.3, 1.3); x.stroke();   // bord de capuche
-  x.fillStyle = '#4a3024'; x.beginPath(); x.arc(-2, 0, 9.5, 0, 7); x.fill();
-  x.fillStyle = '#5d3c2c'; x.beginPath(); x.arc(-8, -5, 3.2, 0, 7); x.arc(-8, 5, 3.2, 0, 7); x.fill();   // couettes                    // cheveux
-  x.fillStyle = 'rgba(255,220,180,0.25)'; x.beginPath(); x.arc(-5, -3, 4, 0, 7); x.fill();
+  // enfant debout vu de trois quarts (comme un personnage de jeu vu du dessus) : le test aveugle lisait « une forme jaune »
+  // vu de dessus ; debout, on voit un visage, un ciré à capuche, des jambes : un enfant
+  x.save(); x.translate(xx, yy + 14); x.scale(2.7, 2.7);
+  x.fillStyle = 'rgba(0,0,0,0.45)'; x.beginPath(); x.ellipse(1, 1, 13, 4.5, 0, 0, 7); x.fill();   // ombre au sol
+  const sw = Math.sin(pas) * 2.5;
+  x.fillStyle = '#2f3b5c'; x.fillRect(-5 + sw, -9, 4, 9); x.fillRect(1 - sw, -9, 4, 9);           // jambes (jean)
+  x.fillStyle = '#e9edf2'; x.beginPath(); x.ellipse(-3.5 + sw, 0, 3.2, 1.8, 0, 0, 7); x.ellipse(3 - sw, 0, 3.2, 1.8, 0, 0, 7); x.fill();   // baskets
+  const g = x.createLinearGradient(-9, -26, 9, -8); g.addColorStop(0, '#ffe066'); g.addColorStop(1, '#f2b705');
+  x.fillStyle = g; x.beginPath(); x.moveTo(-6, -25); x.lineTo(6, -25); x.lineTo(9, -8); x.lineTo(-9, -8); x.closePath(); x.fill();   // ciré
+  x.strokeStyle = 'rgba(150,100,0,0.55)'; x.lineWidth = 0.8; x.beginPath(); x.moveTo(0, -24); x.lineTo(0, -9); x.stroke();          // fermeture
+  x.strokeStyle = '#f2b705'; x.lineCap = 'round'; x.lineWidth = 3.6;                                                             // bras tendus vers le ballon (à gauche)
+  x.beginPath(); x.moveTo(-5, -22); x.lineTo(-13, -17); x.stroke(); x.beginPath(); x.moveTo(5, -22); x.lineTo(-2, -15); x.stroke();
+  x.fillStyle = '#f0c9a6'; x.beginPath(); x.arc(-14.5, -16.5, 2, 0, 7); x.arc(-3.5, -14.5, 2, 0, 7); x.fill();                   // mains
+  x.fillStyle = '#f2b705'; x.beginPath(); x.arc(0, -31, 8.6, 0, 7); x.fill();                                                    // capuche
+  x.fillStyle = '#f0c9a6'; x.beginPath(); x.arc(-0.8, -30.5, 6.2, 0, 7); x.fill();                                               // visage
+  x.fillStyle = '#5d3c2c'; x.beginPath(); x.arc(-0.8, -34, 6, Math.PI * 1.05, Math.PI * 1.95); x.fill();                         // frange
+  x.fillStyle = '#1b1f27'; x.beginPath(); x.arc(-3.6, -30, 0.9, 0, 7); x.arc(0.4, -30, 0.9, 0, 7); x.fill();                    // yeux tournés vers le ballon
+  x.fillStyle = 'rgba(230,120,110,0.5)'; x.beginPath(); x.arc(-5, -28, 1.2, 0, 7); x.arc(2.4, -28, 1.2, 0, 7); x.fill();         // joues
   x.restore();
 }
 
@@ -239,7 +242,7 @@ function compteur(cx, cy, mph, etiquette, accent, a, cache = false) {
   x.fillStyle = accent > 0.5 ? C.orange : C.creme; x.fillText(cache ? '?' : Math.round(mph), cx - 24, cy + 40);
   x.font = '800 30px Inter, Arial, sans-serif'; x.fillStyle = 'rgba(244,241,234,0.7)'; x.textAlign = 'left';
   x.fillText('mph', cx + 46 + (Math.round(mph) >= 10 ? 14 : -18), cy + 2);
-  x.font = '700 26px Inter, Arial, sans-serif'; x.fillText((cache ? '?' : Math.round(mph * 1.609)) + ' km/h', cx + 46 + (Math.round(mph) >= 10 ? 14 : -18), cy + 38);
+  x.font = '700 26px Inter, Arial, sans-serif'; x.fillText((cache ? '?' : Math.round(Math.round(mph) * 1.609)) + ' km/h', cx + 46 + (Math.round(mph) >= 10 ? 14 : -18), cy + 38);
   x.restore();
 }
 
@@ -247,9 +250,11 @@ function compteur(cx, cy, mph, etiquette, accent, a, cache = false) {
 // ---------- caméra : glisse d'une image à l'autre, calée sur les mots ----------
 const KX = PW + 6;                 // décalage du panneau de droite
 const CAM = [   // [t, échelle, centre x, centre y] (coordonnées écran du cadre large)
-  [0, 2.3, 300, 660], [0.35, 2.3, 300, 660], [T.kid + 0.1, 1, 540, 960], [T.how - 0.2, 1, 540, 960],   // gros plan du ballon, puis la rue jumelle se révèle sur « same kid » [T.how + 0.5, 1.07, 700, 900], [T.replay - 0.1, 1.07, 700, 900], [T.replay + 0.5, 1, 540, 960],
+  [0, 2.3, 300, 660], [0.35, 2.3, 300, 660], [T.kid + 0.1, 1, 540, 960], [T.how - 0.2, 1, 540, 960],   // gros plan du ballon, puis la rue jumelle se révèle sur « same kid »
+  [T.how + 0.6, 1.08, 700, 900], [T.replay - 0.1, 1.2, 720, 860], [T.replay + 0.6, 1, 540, 960],   // pari : poussée lente et continue, jamais d'image figée
   [T.hit - 0.05, 1, 540, 960], [T.hit + 0.9, 1.25, KX + LANE_X, 820], [T.hasnt - 0.45, 1.25, KX + LANE_X, 820],
-  [T.hasnt + 0.65, 1.25, LANE_X, 820], [T.there + 0.2, 1.25, LANE_X, 820], [T.there + 1.25, 1, 540, 960], [T.end, 1, 540, 960],
+  [T.hasnt + 0.65, 1.25, LANE_X, 820], [T.there + 0.2, 1.32, LANE_X, 790], [T.there + 1.25, 1, 540, 960], [T.before + 0.2, 1, 540, 960], [T.twelve + 0.6, 1.12, KX + LANE_X - 60, 1000],   // l'explication : poussée lente vers ma voie
+  [T.aveu + 0.9, 1, 540, 960], [T.end, 1.04, 540, 940],   // l'aveu : recul pour voir où je m'arrête (23 m), puis dérive lente
 ];
 function camera(t) {
   let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
@@ -301,6 +306,26 @@ function panneau(i, t) {
   }
   arbres(0);
   heros(LANE_X, Y(e.s), i === 1, e.ph >= 2 ? Math.max(0.15, sm(T.brake - 0.02, T.brake + 0.15, t)) * (1 + 0.8 * (1 - sm(T.brake + 0.15, T.brake + 0.7, t))) : 0, i === 1 ? sm(T.hit - 0.1, T.hit + 0.25, t) : 0);
+  // gelée en mouvement : traits de vitesse derrière ma voiture tant que l'image est gelée
+  if (i === 1 && t >= T.hit) {
+    x.save(); x.strokeStyle = C.creme; x.lineCap = 'round'; x.lineWidth = 5; x.globalAlpha = 0.45 * sm(T.hit, T.hit + 0.2, t);
+    for (const [dx, l] of [[-26, 70], [0, 110], [26, 70]]) { x.beginPath(); x.moveTo(LANE_X + dx, Y(e.s) + 95); x.lineTo(LANE_X + dx, Y(e.s) + 95 + l); x.stroke(); }
+    x.restore();
+  }
+  // l'aveu : où je m'arrête vraiment (23 m), au-delà de l'enfant ; ma voiture fantôme y apparaît
+  if (i === 1) {
+    const pj = sm(T.aveu - 0.3, T.aveu + 1.0, t);
+    if (pj > 0) {
+      const s0 = c.v0 * c.react, s1 = lerp(STOP, 23, pj);
+      x.save(); x.strokeStyle = 'rgba(255,59,48,0.55)'; x.lineWidth = 10;   // mêmes traces de freinage que les siennes
+      for (const s of [-1, 1]) { x.beginPath(); x.moveTo(LANE_X + s * 30, Y(STOP)); x.lineTo(LANE_X + s * 30, Y(s1)); x.stroke(); }
+      x.restore();
+      const g = sm(T.aveu + 0.7, T.aveu + 1.2, t);
+      if (g > 0) { x.save(); x.globalAlpha = 0.75 * g; heros(LANE_X, Y(23), true, 1, 0); x.restore();
+        x.save(); x.globalAlpha = g; x.font = '900 56px Inter, Arial, sans-serif'; x.fillStyle = C.orange; x.textAlign = 'right';
+        x.shadowColor = 'rgba(0,0,0,0.85)'; x.shadowBlur = 10; x.fillText('23 m', LANE_X - 70, Y(23) + 20); x.restore(); }
+    }
+  }
   // anneau orange sur l'enfant (moi), dès le gel
   if (i === 1 && t >= T.hit) {
     const u = t - T.hit, r = 72 + 22 * Math.sin(u * 5) * Math.exp(-u * 0.5);
@@ -312,7 +337,7 @@ function panneau(i, t) {
     const rA = sm(T.before, T.touched + 0.3, t), sr = c.v0 * c.react, xa = ROAD.x0 + 40;
     if (rA > 0) { x.save(); x.lineCap = 'round'; x.strokeStyle = C.creme; x.lineWidth = 12; x.setLineDash([2, 18]); x.shadowColor = C.creme; x.shadowBlur = 14;
       x.beginPath(); x.moveTo(xa, Y(0)); x.lineTo(xa, Y(sr * rA)); x.stroke(); x.restore(); }
-    const nA = sm(T.nine - 0.05, T.nine + 0.25, t);
+    const nA = sm(T.nine - 0.05, T.nine + 0.25, t) * (1 - sm(T.aveu - 0.4, T.aveu, t));
     if (nA > 0) { x.save(); x.globalAlpha = nA; x.font = '900 52px Inter, Arial, sans-serif'; x.fillStyle = C.creme; x.textAlign = 'left';
       x.shadowColor = 'rgba(0,0,0,0.8)'; x.shadowBlur = 10; x.fillText('9 m', xa + 22, Y(sr / 2) + 18); x.restore(); }
   }
@@ -329,7 +354,7 @@ function barreDouze(t, toScreen) {   // sa distance d'arrêt (12 m) quitte sa vo
   const xs = lerp(LANE_X - 110, KX + ROAD.x0 + 6, u);
   x.save(); x.lineCap = 'round'; x.strokeStyle = C.orange; x.lineWidth = 12; x.shadowColor = C.orange; x.shadowBlur = 16;
   x.beginPath(); x.moveTo(xs, Y(0)); x.lineTo(xs, Y(STOP)); x.stroke();
-  x.globalAlpha = sm(T.twelve + 0.3, T.twelve + 0.6, t); x.font = '900 52px Inter, Arial, sans-serif'; x.fillStyle = C.orange; x.textAlign = 'right';
+  x.globalAlpha = sm(T.twelve + 0.3, T.twelve + 0.6, t) * (1 - sm(T.aveu - 0.4, T.aveu, t)); x.font = '900 52px Inter, Arial, sans-serif'; x.fillStyle = C.orange; x.textAlign = 'right';
   x.shadowColor = 'rgba(0,0,0,0.85)'; x.shadowBlur = 10; x.fillText('12 m', xs - 20, Y(STOP * 0.78)); x.restore();
 }
 
@@ -340,15 +365,15 @@ function chiffre27(t, toScreen) {   // le 27 quitte mon compteur et se pose sur 
   const [ax, ay] = [KX + PW / 2 - 24, 370];                  // compteur (écran)
   const [bx, by] = toScreen(KX + LANE_X - 150, Y(STOP) + 160); // sur la chaussée, à gauche de ma voiture
   const px = lerp(ax, bx, u), py = lerp(ay, by, u) - Math.sin(u * Math.PI) * 120, sc = lerp(1, 0.9, u) * (1 + 0.12 * land);
-  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.textAlign = 'center';
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.textAlign = 'center'; x.globalAlpha = 1 - sm(T.aveu - 0.4, T.aveu, t);
   x.font = `900 ${Math.round(112 * sc)}px Inter, Arial, sans-serif`; x.fillStyle = C.orange; x.shadowColor = C.orange; x.shadowBlur = 30;
-  x.fillText('27', px, py); x.font = '800 30px Inter, Arial, sans-serif'; x.globalAlpha = sm(0.7, 1, u); x.fillText('mph', px, py + 40); x.restore();
+  x.fillText('27', px, py); x.font = '800 30px Inter, Arial, sans-serif'; x.globalAlpha = sm(0.7, 1, u) * (1 - sm(T.aveu - 0.4, T.aveu, t)); x.fillText('mph', px, py + 40); x.restore();
 }
 
 function compteur2(cx, cy, mph, etiquette, accent, pulse, cache, vide, alpha = 1) {
   x.save(); x.translate(cx, cy); x.scale(1 + 0.12 * pulse, 1 + 0.12 * pulse); x.translate(-cx, -cy);
   compteur(cx, cy, mph, etiquette, accent, alpha, cache);
-  if (vide > 0) { x.fillStyle = `rgba(8,12,18,${0.9 * vide})`; x.fillRect(cx - 120, cy - 50, 190, 110); }
+  if (vide > 0) { x.fillStyle = `rgba(8,12,18,${0.9 * vide * alpha})`; x.fillRect(cx - 120, cy - 50, 190, 110); }
   x.restore();
 }
 
@@ -394,7 +419,7 @@ window.draw = function (t) {
   const cache = t > T.how && t < T.replay;
   const hud = sm(T.kid - 0.2, T.vingt - 0.1, t);
   compteur2(PW / 2, 330, eA.v / MPH, CARS[0].nom, 0, pA, false, 0, hud);
-  compteur2(KX + PW / 2, 330, eB.v / MPH, CARS[1].nom, sm(T.hit - 0.1, T.hit + 0.2, t), pB, cache, sm(T.hit + 0.05, T.hit + 0.3, t) * 0.75, sm(T.kid - 0.2, T.trente - 0.1, t));
+  compteur2(KX + PW / 2, 330, eB.v / MPH, CARS[1].nom, sm(T.hit - 0.1, T.hit + 0.2, t), pB, cache, sm(T.hit + 0.05, T.hit + 0.3, t) * 0.25, sm(T.kid - 0.2, T.trente - 0.1, t));
   chiffre27(t, toScreen);
   sousTitres(t);
 };
