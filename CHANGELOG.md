@@ -1,4 +1,5 @@
 # Historique
+- 25/11 : routine (gel de production) : étiquettes et analyste relancés (médianes IG 55 % regardé, 1,0 ‰ partages, n = 72 ; abonnés 293) ; delta R&D posté dans #121.
 - 24/11 : Reel « la main à midi » v4 (en_ep102_handontop) : trois volants en bandes, le pari, airbag sur chacun, moteur de mouvement corrigé (temps remappé, flou d'accumulation, approche en 1/z), corps en halo (`--set STYLE=neon`, défaut du film) ; relecture séparée (3 graves corrigés) ; série #2 (le levier passe #3) ; publié sur feu vert de h. Recherche fluidité des mains (`/mnt/project-files/recherche/fluidite_mains_2026-11-24/`).
 - 23/11 : `tools/oeil.py` (à-coups, sauts de regard, vitesse) ; skill film-canvas : section « Ce que l'œil accepte » (essai) ; fiche `transformation-suit-la-cause` (verdict de h sur les 3 exemples).
 - 23/11 : `tools/style_dirige.js` (essai de direction de lumière sur les 3 images clés du rétro, `essais/style_dirige/`, planche à l'aveugle) après la correction de h « c'est la direction artistique » ; G retiré.
