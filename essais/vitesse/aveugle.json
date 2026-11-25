@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "images": [
+  {
+   "image": "essais/vitesse/img/t7_50.png",
+   "attendu": "two cars and a child whose ball has rolled into the road | the cars are heading toward the child and the ball; one speedometer shows 20 mph, the other speed is hidden | same street at night seen from above, split screen",
+   "vu": {
+    "who": "A child in a yellow raincoat next to a soccer ball on a street.",
+    "what": "A split-screen comparison of a car approaching a child at night.",
+    "where": "On a dark city street.",
+    "focus": "The child and the soccer ball near the side of the road.",
+    "meaning": "The image demonstrates how a car's speed affects the driver's reaction time and ability to see hazards like a child running into the street.",
+    "unclear": "The exact context of the app or test being shown."
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer successfully identified the child, the cars approaching the child at night, and the street setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/vitesse/img/t14_90.png",
+   "attendu": "two cars and a child in the road | the faster car reaches the child still going 27 mph while the other car is still braking further back | same street at night, from above, split screen",
+   "vu": {
+    "who": "Two car drivers labeled \"HER\" and \"ME\"",
+    "what": "A driving simulation compares stopping distances at 15 mph versus 27 mph when a child appears on the road.",
+    "where": "A dark street viewed from above",
+    "focus": "The two speed indicators and the child pedestrian",
+    "meaning": "The image demonstrates that driving at a higher speed significantly reduces the ability to stop in time to avoid hitting a pedestrian.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer accurately understood the drivers and child, the comparison of stopping speeds and outcomes, and the nighttime aerial street view."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/vitesse/img/t27_50.png",
+   "attendu": "two cars and a child | the slower car (hers) stopped before the child at 12 m; the faster car (mine) only stops far beyond the child, at 23 m, its braking marks running through the child | same street at night, from above, split screen",
+   "vu": {
+    "who": "A child in a yellow raincoat standing by a road.",
+    "what": "A diagram compares the stopping distances of two cars at night.",
+    "where": "On a city street at night.",
+    "focus": "The child holding a soccer ball.",
+    "meaning": "The image demonstrates how stopping distance affects pedestrian safety at night.",
+    "unclear": "The exact speed or model of the cars."
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer successfully identified the child, the comparison of stopping distances (the core action/problem), and the night street setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}

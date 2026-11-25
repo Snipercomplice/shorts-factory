@@ -1,0 +1,439 @@
+<!doctype html>
+<!-- Reel « 20 ou 30 » (en_ep103_twentythirty, pitch validé par h le 25/11 09:55) : même rue, même enfant ; mon amie roule à 20 mph,
+     moi à 30. Là où elle s'arrête, je roule encore à 27 mph. Source : The Highway Code, Rule 126, Typical stopping distances
+     (20 mph : 6 m de réaction + 6 m de freinage = 12 m ; 30 mph : 9 m + 14 m = 23 m), décélération constante tirée de ces chiffres.
+     Partition calée sur la voix montée (voix/mots.json) : chaque phrase a son image, née de la précédente (h 25/11, Reel @ultra.skills).
+     node tools/rendu_html.mjs essais/vitesse/film.html out.mp4  |  --frames 0.5,4,10 --out dir  |  --set NOTXT=1 (sans texte) -->
+<meta charset="utf-8"><body style="margin:0;background:#0b111a">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, x = document.getElementById('c').getContext('2d');
+const C = { nuit: '#0E1621', orange: '#FF6B1A', creme: '#F4F1EA' };
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const sm = (a, b, t) => { const u = cl((t - a) / (b - a)); return u * u * (3 - 2 * u); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const MPH = 0.44704;
+const MOTS = [[0.0, 0.48, "Same"], [0.48, 0.82, "street."], [1.28, 1.62, "Same"], [1.62, 1.92, "kid."], [2.34, 2.54, "She"], [2.54, 2.76, "drives"], [2.76, 3.12, "twenty."], [3.68, 3.78, "I"], [3.78, 3.96, "drive"], [3.96, 4.28, "thirty."], [4.66, 4.7, "When"], [4.7, 4.92, "she"], [4.92, 5.38, "stops,"], [6.02, 6.32, "how"], [6.32, 6.64, "fast"], [6.64, 6.8, "am"], [6.8, 6.92, "I"], [6.92, 7.12, "still"], [7.12, 7.36, "going?"], [9.58, 10.18, "We"], [10.18, 10.42, "see"], [10.42, 10.56, "the"], [10.56, 10.84, "ball"], [10.84, 11.14, "at"], [11.14, 11.24, "the"], [11.24, 11.44, "same"], [11.44, 11.82, "moment."], [12.18, 12.28, "We"], [12.28, 12.6, "brake"], [12.6, 12.88, "at"], [12.88, 13.0, "the"], [13.0, 13.14, "same"], [13.14, 13.5, "moment."], [14.52, 14.74, "Twenty"], [14.74, 15.1, "-seven."], [15.54, 15.68, "She"], [15.68, 15.86, "hasn't"], [15.86, 16.08, "even"], [16.08, 16.44, "stopped"], [16.44, 16.74, "yet."], [16.88, 17.02, "She"], [17.02, 17.4, "stops"], [17.4, 18.04, "right"], [18.04, 18.34, "there."], [19.24, 19.52, "Before"], [19.52, 19.74, "my"], [19.74, 19.98, "foot"], [19.98, 20.26, "even"], [20.26, 20.54, "touched"], [20.54, 20.7, "the"], [20.7, 20.92, "brake,"], [21.24, 21.44, "I'd"], [21.44, 21.84, "already"], [21.84, 22.26, "used"], [22.26, 22.78, "nine"], [22.78, 23.14, "of"], [23.14, 23.3, "her"], [23.3, 23.62, "twelve"], [23.62, 23.96, "meters."], [24.7, 25.3, "I"], [25.3, 25.46, "used"], [25.46, 25.62, "to"], [25.62, 25.74, "think"], [25.74, 26.06, "twenty"], [26.06, 26.5, "was"], [26.5, 26.88, "ridiculous."]];
+const mot = (re, k = 0) => { const m = MOTS.filter(w => re.test(w[2])); return m[k] ? m[k][0] : 0; };
+
+// ---------- physique (Highway Code) ----------
+const CARS = [
+  { v0: 20 * MPH, react: 6 / (20 * MPH), dec: (20 * MPH) ** 2 / (2 * 6), nom: 'HER', mph: 20 },
+  { v0: 30 * MPH, react: 9 / (30 * MPH), dec: (30 * MPH) ** 2 / (2 * 14), nom: 'ME', mph: 30 },
+];
+const STOP = 12, KID = 12.4;
+function etat(c, tr) {
+  if (tr <= 0) return { s: c.v0 * tr, v: c.v0, ph: 0 };
+  if (tr <= c.react) return { s: c.v0 * tr, v: c.v0, ph: 1 };
+  const tb = tr - c.react, tstop = c.v0 / c.dec, sr = c.v0 * c.react;
+  if (tb >= tstop) return { s: sr + c.v0 ** 2 / (2 * c.dec), v: 0, ph: 3 };
+  return { s: sr + c.v0 * tb - c.dec * tb * tb / 2, v: c.v0 - c.dec * tb, ph: 2 };
+}
+const V_LIGNE = (() => { const c = CARS[1], sb = STOP - c.v0 * c.react; return Math.sqrt(c.v0 ** 2 - 2 * c.dec * sb); })();
+const TR_LIGNE = CARS[1].react + (CARS[1].v0 - V_LIGNE) / CARS[1].dec;
+const TR_STOP_A = CARS[0].react + CARS[0].v0 / CARS[0].dec;
+
+// ---------- partition (temps du film, lus sur la voix) ----------
+const T = {
+  kid: mot(/^kid/i), vingt: mot(/^twenty/i), trente: mot(/^thirty/i), ball: 4.3, how: mot(/^how/i), going: mot(/^going/i),
+  see: mot(/^ball/i), brake: mot(/^brake/i), hit: mot(/^Twenty/) - 0.06, hasnt: mot(/^hasn/i), there: mot(/^there/i),
+  before: mot(/^Before/i), touched: mot(/^touched/i), nine: mot(/^nine/i), twelve: mot(/^twelve/i), aveu: mot(/^used/i, 1) - 0.6,
+  replay: 9.65, end: 27.75,
+};
+window.DUR = T.end;
+// temps réel de l'événement (s) en fonction du temps du film : interpolation monotone (Fritsch-Carlson) sur les nœuds
+const KN = [[T.ball - 4.4, -4.4 / 5.5], [T.ball, 0], [T.how, 0.07], [T.replay, 0.30], [T.brake, CARS[1].react], [T.hit, TR_LIGNE], [T.there, TR_STOP_A], [T.end, TR_STOP_A + 1.5]];
+const MK = (() => {
+  const n = KN.length, d = [], m = [];
+  for (let i = 0; i < n - 1; i++) d.push((KN[i + 1][1] - KN[i][1]) / (KN[i + 1][0] - KN[i][0]));
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 3 * (d[i - 1] + d[i]) / (2 / d[i - 1] * 0 + (d[i - 1] + d[i]) / (d[i - 1] * d[i]) * 1 + 1e-12) / 3;
+  for (let i = 1; i < n - 1; i++) m[i] = (d[i - 1] * d[i] <= 0) ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]);   // moyenne harmonique : monotone
+  return m;
+})();
+function treal(t) {
+  if (t <= KN[0][0]) return KN[0][1] + (t - KN[0][0]) * MK[0];
+  for (let i = 0; i < KN.length - 1; i++) {
+    const [t0, y0] = KN[i], [t1, y1] = KN[i + 1];
+    if (t <= t1) { const h = t1 - t0, u = (t - t0) / h, u2 = u * u, u3 = u2 * u;
+      return (2 * u3 - 3 * u2 + 1) * y0 + (u3 - 2 * u2 + u) * h * MK[i] + (-2 * u3 + 3 * u2) * y1 + (u3 - u2) * h * MK[i + 1]; }
+  }
+  return KN[KN.length - 1][1];
+}
+
+// ---------- monde ----------
+const PX = 50, PW = 537, CAR_Y = 1330, ROAD = { x0: 110, x1: 430 }, LANE_X = 345;
+function rnd(i) { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+const Y = (m) => CAR_Y - m * PX;
+function sol(cam, side) {
+  // fond : jardins/toits, trottoirs, chaussée ; cam = position (m) du bas de référence
+  x.fillStyle = '#0d1520'; x.fillRect(0, 0, PW, H);
+  // chaussée
+  const g = x.createLinearGradient(ROAD.x0, 0, ROAD.x1, 0);
+  g.addColorStop(0, '#151e2b'); g.addColorStop(0.5, '#1a2432'); g.addColorStop(1, '#151e2b');
+  x.fillStyle = g; x.fillRect(ROAD.x0, 0, ROAD.x1 - ROAD.x0, H);
+  // grain d'asphalte
+  x.fillStyle = 'rgba(255,255,255,0.025)';
+  for (let i = 0; i < 260; i++) {
+    const wy = Math.floor(cam / 2) * 2 + (i * 0.37) % 40 - 10;
+    const yy = ((((rnd(i) * H) + cam * PX) % H) + H) % H;
+    x.fillRect(ROAD.x0 + rnd(i + 9) * (ROAD.x1 - ROAD.x0), yy, 2, 2);
+  }
+  // trottoirs
+  x.fillStyle = '#273242'; x.fillRect(ROAD.x0 - 46, 0, 46, H); x.fillRect(ROAD.x1, 0, 46, H);
+  x.fillStyle = '#323e50'; x.fillRect(ROAD.x0 - 4, 0, 4, H); x.fillRect(ROAD.x1, 0, 4, H);
+  // dalles
+  x.strokeStyle = 'rgba(0,0,0,0.25)'; x.lineWidth = 2;
+  for (let m = Math.floor(cam - 40); m < cam + 40; m += 1.5) {
+    const yy = CAR_Y - (m - cam) * PX; if (yy < -10 || yy > H + 10) continue;
+    x.beginPath(); x.moveTo(ROAD.x0 - 46, yy); x.lineTo(ROAD.x0 - 4, yy); x.moveTo(ROAD.x1 + 4, yy); x.lineTo(ROAD.x1 + 46, yy); x.stroke();
+  }
+  // ligne médiane
+  x.strokeStyle = 'rgba(214,186,120,0.42)'; x.lineWidth = 6; x.setLineDash([3 * PX, 3 * PX]);
+  x.lineDashOffset = -((cam * PX) % (6 * PX));
+  x.beginPath(); x.moveTo((ROAD.x0 + ROAD.x1) / 2, -20); x.lineTo((ROAD.x0 + ROAD.x1) / 2, H + 20); x.stroke(); x.setLineDash([]);
+  // maisons (toits) et jardins, côté gauche (x<64) et droit (x>476)
+  for (let k = Math.floor((cam - 40) / 11); k < (cam + 40) / 11; k++) {
+    for (const cote of [0, 1]) {
+      const m = k * 11 + (cote ? 5 : 0) + rnd(k * 3 + cote) * 2;
+      const yy = CAR_Y - (m - cam) * PX; if (yy < -500 || yy > H + 400) continue;
+      const xx = cote ? ROAD.x1 + 58 : -40, ww = 96 + 0 * rnd(k);
+      // jardin
+      x.fillStyle = cote ? '#0f1a1c' : '#101b1d'; x.fillRect(xx - 8, yy - 9.5 * PX, ww + 16, 10.6 * PX);
+      // toit
+      const rh = 7.2 * PX, ry = yy - 8.5 * PX;
+      const tg = x.createLinearGradient(xx, 0, xx + ww, 0);
+      tg.addColorStop(0, '#2a2f3a'); tg.addColorStop(0.5, '#1d222c'); tg.addColorStop(0.5, '#323846'); tg.addColorStop(1, '#262b36');
+      x.fillStyle = tg; x.fillRect(xx, ry, ww, rh);
+      x.fillStyle = 'rgba(255,255,255,0.05)'; x.fillRect(xx + ww / 2 - 1, ry, 2, rh);
+      // fenêtre de toit allumée (chaleur)
+      if (rnd(k * 7 + cote) > 0.45) { x.fillStyle = 'rgba(255,196,120,0.55)'; x.fillRect(xx + (cote ? 18 : ww - 34), ry + rh * 0.35, 16, 22); }
+    }
+  }
+}
+
+function arbres(cam) {
+  for (let k = Math.floor((cam - 40) / 7); k < (cam + 40) / 7; k++) {
+    for (const cote of [0, 1]) {
+      if (rnd(k * 5 + cote * 2) < 0.25) continue;
+      const m = k * 7 + (cote ? 3.5 : 0);
+      const yy = CAR_Y - (m - cam) * PX; if (yy < -150 || yy > H + 150) continue;
+      const xx = cote ? ROAD.x1 + 92 + rnd(k) * 16 : ROAD.x0 - 92 - rnd(k + 1) * 16, r = 46 + rnd(k * 11 + cote) * 18;
+      x.fillStyle = 'rgba(0,0,0,0.35)'; x.beginPath(); x.ellipse(xx + 16, yy + 18, r, r * 0.92, 0, 0, 7); x.fill();
+      const g = x.createRadialGradient(xx - r * 0.3, yy - r * 0.35, r * 0.1, xx, yy, r);
+      g.addColorStop(0, '#2c4a44'); g.addColorStop(0.7, '#17302d'); g.addColorStop(1, '#10221f');
+      x.fillStyle = g; x.beginPath();
+      for (let a = 0; a <= 24; a++) { const an = a / 24 * Math.PI * 2, rr = r * (0.9 + 0.1 * Math.sin(an * 5 + k)); x.lineTo(xx + Math.cos(an) * rr, yy + Math.sin(an) * rr); }
+      x.fill();
+    }
+  }
+}
+
+function lampadaires(cam) {
+  x.save(); x.globalCompositeOperation = 'lighter';
+  for (let k = Math.floor((cam - 40) / 9); k < (cam + 40) / 9; k++) {
+    const m = k * 9 + 2, yy = CAR_Y - (m - cam) * PX; if (yy < -300 || yy > H + 300) continue;
+    const xx = (k % 2) ? ROAD.x1 + 22 : ROAD.x0 - 22;
+    const g = x.createRadialGradient(xx, yy, 4, xx, yy, 250);
+    g.addColorStop(0, 'rgba(255,190,110,0.30)'); g.addColorStop(0.4, 'rgba(255,170,90,0.10)'); g.addColorStop(1, 'rgba(255,160,80,0)');
+    x.fillStyle = g; x.fillRect(xx - 260, yy - 260, 520, 520);
+    x.fillStyle = 'rgba(255,225,170,0.9)'; x.beginPath(); x.arc(xx, yy, 5, 0, 7); x.fill();
+  }
+  x.restore();
+}
+
+function voitureGaree(xx, yy, col, ang = 0) {
+  x.save(); x.translate(xx, yy); x.rotate(ang);
+  const w = 1.8 * PX, l = 4.3 * PX;
+  x.fillStyle = 'rgba(0,0,0,0.4)'; x.beginPath(); x.roundRect(-w / 2 + 6, -l / 2 + 8, w, l, 22); x.fill();
+  x.fillStyle = col; x.beginPath(); x.roundRect(-w / 2, -l / 2, w, l, 22); x.fill();
+  x.fillStyle = 'rgba(10,16,24,0.85)'; x.beginPath(); x.roundRect(-w / 2 + 9, -l / 2 + l * 0.22, w - 18, l * 0.2, 8); x.fill();
+  x.beginPath(); x.roundRect(-w / 2 + 11, -l / 2 + l * 0.66, w - 22, l * 0.13, 8); x.fill();
+  x.fillStyle = 'rgba(255,255,255,0.10)'; x.beginPath(); x.roundRect(-w / 2 + 12, -l / 2 + l * 0.44, w - 24, l * 0.2, 6); x.fill();
+  x.restore();
+}
+
+function garees(cam) {
+  const cols = ['#3b4656', '#4a3f44', '#2f4a52', '#55504a', '#39405a'];
+  for (let k = Math.floor((cam - 40) / 5.6); k < (cam + 40) / 5.6; k++) {
+    const m = k * 5.6, yy = CAR_Y - (m - cam) * PX; if (yy < -200 || yy > H + 200) continue;
+    if (Math.abs(m - (KID - 1.2)) < 2.0) continue;      // trou entre deux voitures : l'enfant sort de là
+    x.save(); x.globalAlpha = 0.55; voitureGaree(ROAD.x1 - 0.95 * PX, yy, cols[((k % 5) + 5) % 5]); x.restore();
+  }
+}
+
+function heros(xx, yy, mine, frein, glow) {
+  // voiture vue de dessus, l'avant en haut (yy = pare-chocs avant)
+  const w = 1.85 * PX, l = 4.4 * PX;
+  x.save(); x.translate(xx, yy + l / 2);
+  // faisceaux
+  x.save(); x.globalCompositeOperation = 'lighter';
+  for (const s of [-1, 1]) {
+    const g = x.createRadialGradient(s * w * 0.32, -l / 2, 10, s * w * 0.2, -l / 2 - 420, 520);
+    g.addColorStop(0, 'rgba(255,240,205,0.26)'); g.addColorStop(0.5, 'rgba(255,230,190,0.06)'); g.addColorStop(1, 'rgba(255,230,190,0)');
+    x.fillStyle = g; x.beginPath(); x.moveTo(s * w * 0.32 - 10, -l / 2); x.lineTo(s * w * 0.32 - 150, -l / 2 - 640); x.lineTo(s * w * 0.32 + 150, -l / 2 - 640); x.lineTo(s * w * 0.32 + 10, -l / 2); x.fill();
+  }
+  x.restore();
+  // ombre
+  x.fillStyle = 'rgba(0,0,0,0.5)'; x.beginPath(); x.roundRect(-w / 2 + 8, -l / 2 + 10, w, l, 26); x.fill();
+  // carrosserie
+  const body = mine ? '#F4F1EA' : '#cfd6e0';
+  const g = x.createLinearGradient(-w / 2, 0, w / 2, 0);
+  g.addColorStop(0, '#b9bfc8'); g.addColorStop(0.25, body); g.addColorStop(0.75, body); g.addColorStop(1, '#aab0ba');
+  x.fillStyle = g; x.beginPath(); x.roundRect(-w / 2, -l / 2, w, l, 26); x.fill();
+  if (glow > 0) { x.strokeStyle = `rgba(255,107,26,${glow})`; x.lineWidth = 6; x.shadowColor = C.orange; x.shadowBlur = 24 * glow; x.stroke(); x.shadowBlur = 0; }
+  // vitres
+  x.fillStyle = '#18222f'; x.beginPath(); x.roundRect(-w / 2 + 10, -l / 2 + l * 0.2, w - 20, l * 0.22, 10); x.fill();
+  x.beginPath(); x.roundRect(-w / 2 + 12, -l / 2 + l * 0.7, w - 24, l * 0.13, 10); x.fill();
+  x.fillStyle = 'rgba(255,255,255,0.18)'; x.beginPath(); x.roundRect(-w / 2 + 14, -l / 2 + l * 0.45, w - 28, l * 0.22, 8); x.fill();
+  // phares
+  x.fillStyle = '#fff6dc'; for (const s of [-1, 1]) { x.beginPath(); x.roundRect(s * w * 0.32 - 12, -l / 2 + 3, 24, 9, 4); x.fill(); }
+  // feux stop
+  x.fillStyle = frein ? '#ff3b30' : '#6a1e1e';
+  if (frein) { x.shadowColor = '#ff3b30'; x.shadowBlur = 30 * frein; }
+  for (const s of [-1, 1]) { x.beginPath(); x.roundRect(s * w * 0.33 - 13, l / 2 - 11, 26, 8, 3); x.fill(); }
+  x.shadowBlur = 0;
+  x.restore();
+}
+
+function enfant(xx, yy, pas) {
+  // enfant debout vu de trois quarts (comme un personnage de jeu vu du dessus) : le test aveugle lisait « une forme jaune »
+  // vu de dessus ; debout, on voit un visage, un ciré à capuche, des jambes : un enfant
+  x.save(); x.translate(xx, yy + 14); x.scale(2.7, 2.7);
+  x.fillStyle = 'rgba(0,0,0,0.45)'; x.beginPath(); x.ellipse(1, 1, 13, 4.5, 0, 0, 7); x.fill();   // ombre au sol
+  const sw = Math.sin(pas) * 2.5;
+  x.fillStyle = '#2f3b5c'; x.fillRect(-5 + sw, -9, 4, 9); x.fillRect(1 - sw, -9, 4, 9);           // jambes (jean)
+  x.fillStyle = '#e9edf2'; x.beginPath(); x.ellipse(-3.5 + sw, 0, 3.2, 1.8, 0, 0, 7); x.ellipse(3 - sw, 0, 3.2, 1.8, 0, 0, 7); x.fill();   // baskets
+  const g = x.createLinearGradient(-9, -26, 9, -8); g.addColorStop(0, '#ffe066'); g.addColorStop(1, '#f2b705');
+  x.fillStyle = g; x.beginPath(); x.moveTo(-6, -25); x.lineTo(6, -25); x.lineTo(9, -8); x.lineTo(-9, -8); x.closePath(); x.fill();   // ciré
+  x.strokeStyle = 'rgba(150,100,0,0.55)'; x.lineWidth = 0.8; x.beginPath(); x.moveTo(0, -24); x.lineTo(0, -9); x.stroke();          // fermeture
+  x.strokeStyle = '#f2b705'; x.lineCap = 'round'; x.lineWidth = 3.6;                                                             // bras tendus vers le ballon (à gauche)
+  x.beginPath(); x.moveTo(-5, -22); x.lineTo(-13, -17); x.stroke(); x.beginPath(); x.moveTo(5, -22); x.lineTo(-2, -15); x.stroke();
+  x.fillStyle = '#f0c9a6'; x.beginPath(); x.arc(-14.5, -16.5, 2, 0, 7); x.arc(-3.5, -14.5, 2, 0, 7); x.fill();                   // mains
+  x.fillStyle = '#f2b705'; x.beginPath(); x.arc(0, -31, 8.6, 0, 7); x.fill();                                                    // capuche
+  x.fillStyle = '#f0c9a6'; x.beginPath(); x.arc(-0.8, -30.5, 6.2, 0, 7); x.fill();                                               // visage
+  x.fillStyle = '#5d3c2c'; x.beginPath(); x.arc(-0.8, -34, 6, Math.PI * 1.05, Math.PI * 1.95); x.fill();                         // frange
+  x.fillStyle = '#1b1f27'; x.beginPath(); x.arc(-3.6, -30, 0.9, 0, 7); x.arc(0.4, -30, 0.9, 0, 7); x.fill();                    // yeux tournés vers le ballon
+  x.fillStyle = 'rgba(230,120,110,0.5)'; x.beginPath(); x.arc(-5, -28, 1.2, 0, 7); x.arc(2.4, -28, 1.2, 0, 7); x.fill();         // joues
+  x.restore();
+}
+
+function ballon(xx, yy, rot, sc = 1) {
+  // ballon de foot (blanc, pentagones noirs) : lu comme un ballon, pas comme un parapluie (test aveugle 25/11)
+  x.save(); x.translate(xx, yy); x.scale(1.9 * sc, 1.9 * sc);
+  x.fillStyle = 'rgba(0,0,0,0.45)'; x.beginPath(); x.ellipse(5, 6, 14, 12, 0, 0, 7); x.fill();
+  x.rotate(rot); const r = 12;
+  const g = x.createRadialGradient(-4, -4, 1, 0, 0, r); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#cfd3da');
+  x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+  x.save(); x.beginPath(); x.arc(0, 0, r, 0, 7); x.clip(); x.fillStyle = '#1b1f27';
+  const pent = (cx, cy, rr, a0) => { x.beginPath(); for (let k = 0; k < 5; k++) { const a = a0 + k * 2 * Math.PI / 5; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.fill(); };
+  pent(0, 0, 4.2, -Math.PI / 2);
+  for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 5; pent(Math.cos(a) * 10.5, Math.sin(a) * 10.5, 3.6, a + Math.PI / 2); }
+  x.restore(); x.strokeStyle = 'rgba(0,0,0,0.35)'; x.lineWidth = 1; x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke();
+  x.restore();
+}
+
+function compteur(cx, cy, mph, etiquette, accent, a, cache = false) {
+  x.save(); x.globalAlpha = a; x.textAlign = 'center';
+  x.fillStyle = 'rgba(8,12,18,0.72)'; x.beginPath(); x.roundRect(cx - 170, cy - 110, 340, 196, 28); x.fill();
+  if (accent > 0) { x.strokeStyle = `rgba(255,107,26,${accent})`; x.lineWidth = 5; x.stroke(); }
+  x.font = '800 30px Inter, Arial, sans-serif'; x.fillStyle = 'rgba(244,241,234,0.75)'; x.fillText(etiquette, cx, cy - 66);
+  x.font = '900 112px Inter, Arial, sans-serif';
+  x.fillStyle = accent > 0.5 ? C.orange : C.creme; x.fillText(cache ? '?' : Math.round(mph), cx - 24, cy + 40);
+  x.font = '800 30px Inter, Arial, sans-serif'; x.fillStyle = 'rgba(244,241,234,0.7)'; x.textAlign = 'left';
+  x.fillText('mph', cx + 46 + (Math.round(mph) >= 10 ? 14 : -18), cy + 2);
+  x.font = '700 26px Inter, Arial, sans-serif'; x.fillText((cache ? '?' : Math.round(Math.round(mph) * 1.609)) + ' km/h', cx + 46 + (Math.round(mph) >= 10 ? 14 : -18), cy + 38);
+  x.restore();
+}
+
+
+// ---------- caméra : glisse d'une image à l'autre, calée sur les mots ----------
+const KX = PW + 6;                 // décalage du panneau de droite
+const CAM = [   // [t, échelle, centre x, centre y] (coordonnées écran du cadre large)
+  [0, 2.3, 300, 660], [0.35, 2.3, 300, 660], [T.kid + 0.1, 1, 540, 960], [T.how - 0.2, 1, 540, 960],   // gros plan du ballon, puis la rue jumelle se révèle sur « same kid »
+  [T.how + 0.6, 1.08, 700, 900], [T.replay - 0.1, 1.2, 720, 860], [T.replay + 0.6, 1, 540, 960],   // pari : poussée lente et continue, jamais d'image figée
+  [T.hit - 0.05, 1, 540, 960], [T.hit + 0.9, 1.25, KX + LANE_X, 820], [T.hasnt - 0.45, 1.25, KX + LANE_X, 820],
+  [T.hasnt + 0.65, 1.25, LANE_X, 820], [T.there + 0.2, 1.32, LANE_X, 790], [T.there + 1.25, 1, 540, 960], [T.before + 0.2, 1, 540, 960], [T.twelve + 0.6, 1.12, KX + LANE_X - 60, 1000],   // l'explication : poussée lente vers ma voie
+  [T.aveu + 0.9, 1, 540, 960], [T.end, 1.04, 540, 940],   // l'aveu : recul pour voir où je m'arrête (23 m), puis dérive lente
+];
+function camera(t) {
+  let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
+  const a = CAM[i], b = CAM[i + 1], u = sm(a[0], b[0], t);
+  return { s: lerp(a[1], b[1], u), cx: lerp(a[2], b[2], u), cy: lerp(a[3], b[3], u) };
+}
+function applique(cam) {   // le point (cx, cy) du cadre large vient au centre de l'écran, zoomé ; bornes : jamais de vide
+  const s = cam.s, cx = cl(cam.cx, W / (2 * s), W - W / (2 * s)), cy = cl(cam.cy, H / (2 * s), H - H / (2 * s));
+  x.setTransform(s, 0, 0, s, W / 2 - cx * s, H / 2 - cy * s);
+  return (px, py) => [W / 2 + (px - cx) * s, H / 2 + (py - cy) * s];
+}
+
+function panneau(i, t) {
+  const c = CARS[i]; let tr = treal(t); if (i === 1) tr = Math.min(tr, TR_LIGNE);   // moi : image gelée juste avant le choc
+  const e = etat(c, tr), sx = i * KX;
+  x.save(); x.translate(sx, 0); x.beginPath(); x.rect(0, 0, PW, H); x.clip();
+  sol(0, i); garees(0); lampadaires(0);
+  // traces au sol pendant l'événement : réaction (pointillés crème) puis freinage (rouge)
+  const tA = sm(T.replay - 0.3, T.replay + 0.3, t);
+  if (tA > 0 && tr > 0) {
+    const sr = Math.min(e.s, c.v0 * c.react);
+    x.save(); x.globalAlpha = tA * 0.85; x.lineCap = 'round';
+    x.strokeStyle = 'rgba(244,241,234,0.55)'; x.lineWidth = 14; x.setLineDash([2, 22]);
+    x.beginPath(); x.moveTo(LANE_X, Y(0)); x.lineTo(LANE_X, Y(sr)); x.stroke(); x.setLineDash([]);
+    if (e.s > c.v0 * c.react) { x.strokeStyle = 'rgba(255,59,48,0.55)'; x.lineWidth = 10;
+      for (const s of [-1, 1]) { x.beginPath(); x.moveTo(LANE_X + s * 30, Y(c.v0 * c.react)); x.lineTo(LANE_X + s * 30, Y(e.s)); x.stroke(); } }
+    x.restore();
+  }
+  // « right there » : sa ligne d'arrêt naît de son pare-chocs et file jusque dans ma voie
+  const lg = sm(T.there - 0.1, T.there + 0.7, t);
+  if (lg > 0) {
+    const x0 = i === 0 ? LANE_X - 70 : -10, xe = i === 0 ? lerp(LANE_X - 70, PW + 10, cl(lg * 1.8)) : lerp(-10, ROAD.x1, cl(lg * 1.8 - 0.8));
+    if (xe > x0) { x.save(); x.strokeStyle = C.orange; x.lineWidth = 6; x.setLineDash([20, 12]); x.shadowColor = C.orange; x.shadowBlur = 12;
+      x.beginPath(); x.moveTo(x0, Y(STOP)); x.lineTo(xe, Y(STOP)); x.stroke(); x.restore(); }
+  }
+  // enfant et ballon ; à gauche, à la fin, l'enfant ramasse le ballon et repart vers le trottoir
+  {
+    const rebond = tr < 0 ? Math.abs(Math.sin(t * 5.2)) : 0;
+    const kb = Math.max(cl(tr / 0.7), 0.85 * sm(T.ball, T.ball + 1.0, t));   // le ballon file sur la chaussée avant le gel du pari
+    let bx = lerp(ROAD.x1 - 36, LANE_X - 80, kb), by = Y(KID + 1.25) - (1 - kb) * rebond * 10;
+    const kk = Math.max(cl((tr - 0.12) / 1.1), 0.3 * sm(T.ball + 0.35, T.ball + 1.4, t));   // l'enfant descend du trottoir
+    let ex = lerp(ROAD.x1 + 30, LANE_X + 4, sm(0, 1, kk)), pas = kk * 14;
+    if (i === 0) { const r = sm(T.aveu, T.aveu + 2.2, t);   // retour au trottoir
+      ex = lerp(ex, ROAD.x1 + 30, r); bx = lerp(bx, ROAD.x1 + 8, r); by = lerp(by, Y(KID + 1.7), r); pas += r * 16; }
+    { const g1 = sm(T.kid - 0.05, T.kid + 0.15, t) * (1 - sm(T.kid + 0.5, T.kid + 1.0, t)), g2 = sm(T.see - 0.05, T.see + 0.15, t) * (1 - sm(T.see + 0.6, T.see + 1.1, t));
+      if (g1 > 0) halo(ex, Y(KID + 1.3), 70, g1); if (g2 > 0) halo(bx, by, 52, g2); }
+    ballon(bx, by, kb * 9 + (i === 0 ? sm(T.aveu, T.aveu + 2.2, t) * 6 : 0), 1 + 0.25 * rebond * (1 - kb));
+    enfant(ex, Y(KID + 1.3), pas);
+  }
+  arbres(0);
+  const fant = i === 1 ? sm(T.aveu + 0.2, T.aveu + 1.0, t) : 0;   // l'aveu : ma voiture gelée devient fantôme, la vraie est à 23 m
+  x.save(); x.globalAlpha = 1 - 0.7 * fant;
+  heros(LANE_X, Y(e.s), i === 1, e.ph >= 2 ? Math.max(0.15, sm(T.brake - 0.02, T.brake + 0.15, t)) * (1 + 0.8 * (1 - sm(T.brake + 0.15, T.brake + 0.7, t))) : 0, i === 1 ? sm(T.hit - 0.1, T.hit + 0.25, t) * (1 - fant) : 0);
+  x.restore();
+  // gelée en mouvement : traits de vitesse derrière ma voiture tant que l'image est gelée
+  if (i === 1 && t >= T.hit) {
+    x.save(); x.strokeStyle = C.creme; x.lineCap = 'round'; x.lineWidth = 5; x.globalAlpha = 0.45 * sm(T.hit, T.hit + 0.2, t);
+    for (const [dx, l] of [[-26, 70], [0, 110], [26, 70]]) { x.beginPath(); x.moveTo(LANE_X + dx, Y(e.s) + 95); x.lineTo(LANE_X + dx, Y(e.s) + 95 + l); x.stroke(); }
+    x.restore();
+  }
+  // l'aveu : où je m'arrête vraiment (23 m), au-delà de l'enfant ; ma voiture fantôme y apparaît
+  if (i === 1) {
+    const pj = sm(T.aveu - 0.3, T.aveu + 1.0, t);
+    if (pj > 0) {
+      const s0 = c.v0 * c.react, s1 = lerp(STOP, 23, pj);
+      x.save(); x.strokeStyle = 'rgba(255,59,48,0.55)'; x.lineWidth = 10;   // mêmes traces de freinage que les siennes
+      for (const s of [-1, 1]) { x.beginPath(); x.moveTo(LANE_X + s * 30, Y(STOP)); x.lineTo(LANE_X + s * 30, Y(s1)); x.stroke(); }
+      x.restore();
+      const g = sm(T.aveu + 0.7, T.aveu + 1.2, t);
+      if (g > 0) { x.save(); x.globalAlpha = g; heros(LANE_X, Y(23), true, 1, 0); x.restore();
+        x.save(); x.globalAlpha = g; x.font = '900 56px Inter, Arial, sans-serif'; x.fillStyle = C.orange; x.textAlign = 'right';
+        x.shadowColor = 'rgba(0,0,0,0.85)'; x.shadowBlur = 10; x.fillText('ME · 23 m', LANE_X - 70, Y(23) + 100); x.restore(); }
+    }
+  }
+  if (i === 0) { const g = sm(T.aveu + 0.7, T.aveu + 1.2, t);
+    if (g > 0) { x.save(); x.globalAlpha = g; x.font = '900 48px Inter, Arial, sans-serif'; x.fillStyle = C.creme; x.textAlign = 'left';
+      x.shadowColor = 'rgba(0,0,0,0.85)'; x.shadowBlur = 10; x.fillText('HER · 12 m', ROAD.x0 - 75, Y(STOP) + 200); x.restore(); } }
+  // anneau orange sur l'enfant (moi), dès le gel
+  if (i === 1 && t >= T.hit) {
+    const u = t - T.hit, r = 72 + 22 * Math.sin(u * 5) * Math.exp(-u * 0.5);
+    x.save(); x.strokeStyle = C.orange; x.lineWidth = 7; x.shadowColor = C.orange; x.shadowBlur = 26; x.globalAlpha = 0.9;
+    x.beginPath(); x.arc(LANE_X + 4, Y(KID + 1.3), r, 0, 7); x.stroke(); x.restore();
+  }
+  // « before my foot even touched the brake… nine of her twelve meters » : ma trace de réaction s'allume, sa barre de 12 m glisse à côté
+  if (i === 1) {
+    const rA = sm(T.before, T.touched + 0.3, t), fA = 1 - sm(T.aveu - 0.4, T.aveu + 0.2, t), sr = c.v0 * c.react, xa = ROAD.x0 + 40;
+    if (rA > 0 && fA > 0) { x.save(); x.globalAlpha = fA; x.lineCap = 'round'; x.strokeStyle = C.creme; x.lineWidth = 12; x.setLineDash([2, 18]); x.shadowColor = C.creme; x.shadowBlur = 14;
+      x.beginPath(); x.moveTo(xa, Y(0)); x.lineTo(xa, Y(sr * rA)); x.stroke(); x.restore(); }
+    const nA = sm(T.nine - 0.05, T.nine + 0.25, t) * (1 - sm(T.aveu - 0.4, T.aveu, t));
+    if (nA > 0) { x.save(); x.globalAlpha = nA; x.font = '900 52px Inter, Arial, sans-serif'; x.fillStyle = C.creme; x.textAlign = 'left';
+      x.shadowColor = 'rgba(0,0,0,0.8)'; x.shadowBlur = 10; x.fillText('9 m', xa + 22, Y(sr / 2) + 18); x.restore(); }
+  }
+  x.restore();
+  return e;
+}
+
+function halo(cx, cy, r, a) {
+  x.save(); x.globalAlpha = a; x.strokeStyle = C.creme; x.lineWidth = 5; x.shadowColor = C.creme; x.shadowBlur = 22;
+  x.beginPath(); x.arc(cx, cy, r * (1.15 - 0.15 * a), 0, 7); x.stroke(); x.restore();
+}
+function barreDouze(t, toScreen) {   // sa distance d'arrêt (12 m) quitte sa voie et vient se poser à côté de ma trace
+  const u = sm(T.twelve - 0.25, T.twelve + 0.55, t), fB = 1 - sm(T.aveu - 0.4, T.aveu + 0.2, t); if (u <= 0 || fB <= 0) return;
+  const xs = lerp(LANE_X - 110, KX + ROAD.x0 + 6, u);
+  x.save(); x.globalAlpha = fB; x.lineCap = 'round'; x.strokeStyle = C.orange; x.lineWidth = 12; x.shadowColor = C.orange; x.shadowBlur = 16;
+  x.beginPath(); x.moveTo(xs, Y(0)); x.lineTo(xs, Y(STOP)); x.stroke();
+  x.globalAlpha = fB * sm(T.twelve + 0.3, T.twelve + 0.6, t); x.font = '900 52px Inter, Arial, sans-serif'; x.fillStyle = C.orange; x.textAlign = 'right';
+  x.shadowColor = 'rgba(0,0,0,0.85)'; x.shadowBlur = 10; x.fillText('12 m', xs - 20, Y(STOP * 0.78)); x.restore();
+}
+
+function chiffre27(t, toScreen) {   // le 27 quitte mon compteur et se pose sur la route, là où est l'enfant
+  const s = Math.min(1, Math.max(0, (t - T.hit - 0.05) / 0.9)); if (s <= 0) return;
+  const u = 1 - Math.pow(1 - s, 3);                                // départ vif, arrivée posée (le choc tombe à hit+0.95)
+  const land = t > T.hit + 0.95 ? Math.exp(-(t - T.hit - 0.95) / 0.08) : 0;   // petit tassement à l'atterrissage
+  const [ax, ay] = [KX + PW / 2 - 24, 370];                  // compteur (écran)
+  const [bx, by] = toScreen(KX + LANE_X - 150, Y(STOP) + 160); // sur la chaussée, à gauche de ma voiture
+  const px = lerp(ax, bx, u), py = lerp(ay, by, u) - Math.sin(u * Math.PI) * 120, sc = lerp(1, 0.9, u) * (1 + 0.12 * land);
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.textAlign = 'center'; x.globalAlpha = 1 - sm(T.aveu - 0.4, T.aveu, t);
+  x.font = `900 ${Math.round(112 * sc)}px Inter, Arial, sans-serif`; x.fillStyle = C.orange; x.shadowColor = C.orange; x.shadowBlur = 30;
+  x.fillText('27', px, py); x.font = '800 30px Inter, Arial, sans-serif'; x.globalAlpha = sm(0.7, 1, u) * (1 - sm(T.aveu - 0.4, T.aveu, t)); x.fillText('mph', px, py + 40); x.restore();
+}
+
+function compteur2(cx, cy, mph, etiquette, accent, pulse, cache, vide, alpha = 1) {
+  x.save(); x.translate(cx, cy); x.scale(1 + 0.12 * pulse, 1 + 0.12 * pulse); x.translate(-cx, -cy);
+  compteur(cx, cy, mph, etiquette, accent, alpha, cache);
+  if (vide > 0) { x.fillStyle = `rgba(8,12,18,${0.9 * vide * alpha})`; x.fillRect(cx - 120, cy - 50, 190, 110); }
+  x.restore();
+}
+
+function sousTitres(t) {
+  if (window.NOTXT) return;
+  // lignes de 1 à 4 mots, coupées aux ponctuations ; mot dit en blanc, mots clés en orange
+  const lignes = []; let cur = [];
+  MOTS.forEach((w, k) => { cur.push(w); const fin = /[.,?!]$/.test(w[2]) || cur.length >= 4; if (fin) { lignes.push(cur); cur = []; } });
+  if (cur.length) lignes.push(cur);
+  // fondu sortant de la ligne avant l'entrée de la suivante (jamais d'échange sec : à-coup mesuré par tools/oeil.py)
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 0.8);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]);
+  if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - sm(fin - 0.16, fin, t), li = sm(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.font = '900 84px Inter, Arial, sans-serif'; x.textBaseline = 'middle';
+  const txt = L.map(w => w[2].replace(/^-/, '')), esp = 22, larg = txt.map(s => x.measureText(s).width);
+  let tot = larg.reduce((a, b) => a + b, 0) + esp * (txt.length - 1), sc = Math.min(1, 960 / tot);
+  x.translate(W / 2, 1490); x.scale(sc, sc); let px = -tot / 2;
+  L.forEach((w, k) => {
+    const dit = t >= w[0] - 0.02, a = dit ? 1 : 0.35, cle = /twenty|thirty|27|nine|twelve|seven|ridiculous/i.test(w[2]);
+    const pop = 1 + 0.08 * (1 - sm(w[0], w[0] + 0.12, t)) * (dit ? 1 : 0);
+    x.save(); x.translate(px + larg[k] / 2, 0); x.scale(pop, pop); x.globalAlpha = a * lo * li; x.textAlign = 'center';
+    x.lineWidth = 14; x.strokeStyle = 'rgba(5,8,12,0.9)'; x.lineJoin = 'round'; x.strokeText(txt[k], 0, 0);
+    x.fillStyle = cle && dit ? C.orange : C.creme; x.fillText(txt[k], 0, 0); x.restore();
+    px += larg[k] + esp;
+  });
+  x.restore();
+}
+
+window.draw = function (t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#05080c'; x.fillRect(0, 0, W, H);
+  const cam = camera(t), toScreen = applique(cam);
+  const eA = panneau(0, t), eB = panneau(1, t);
+  barreDouze(t, toScreen);
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  const v = x.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.5, H * 0.75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.5)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  // l'image gèle sur 27 : un éclair bref, comme un flash photo (le pic s'éclaire, puis tout retombe)
+  if (t > T.hit - 0.02 && t < T.hit + 0.6) { const a = 0.3 * Math.exp(-Math.max(0, t - T.hit) / 0.12); x.fillStyle = `rgba(255,238,215,${a})`; x.fillRect(0, 0, W, H); }
+  // compteurs : chacun pulse quand sa vitesse est dite ; « ? » sur « how fast » jusqu'au replay ; le 27 s'envole
+  const pA = sm(T.vingt - 0.05, T.vingt + 0.1, t) * (1 - sm(T.vingt + 0.3, T.vingt + 0.6, t));
+  const pB = sm(T.trente - 0.05, T.trente + 0.1, t) * (1 - sm(T.trente + 0.3, T.trente + 0.6, t)) + sm(T.how - 0.05, T.how + 0.1, t) * (1 - sm(T.how + 0.3, T.how + 0.6, t));
+  const cache = t > T.how && t < T.replay;
+  const hud = sm(T.kid - 0.2, T.vingt - 0.1, t) * (1 - sm(T.aveu - 0.2, T.aveu + 0.4, t));
+  compteur2(PW / 2, 330, eA.v / MPH, CARS[0].nom, 0, pA, false, 0, hud);
+  compteur2(KX + PW / 2, 330, eB.v / MPH, CARS[1].nom, sm(T.hit - 0.1, T.hit + 0.2, t), pB, cache, sm(T.hit + 0.05, T.hit + 0.3, t) * 0.25, sm(T.kid - 0.2, T.trente - 0.1, t) * (1 - sm(T.aveu - 0.2, T.aveu + 0.4, t)));
+  chiffre27(t, toScreen);
+  sousTitres(t);
+};
+window.timeline = () => {
+  const ev = Object.entries(T).map(([name, t]) => ({ name, t }));
+  for (let k = 0; k * Math.PI / 5.2 < T.ball; k++) ev.push({ name: 'rebond', t: k * Math.PI / 5.2 });   // le ballon touche le sol
+  ev.push({ name: "pose27", t: T.hit + 0.95 }, { name: 'stopA', t: T.there });
+  return { T, V_LIGNE_mph: V_LIGNE / MPH, KN, events: ev, flou: [] };
+};
+draw(0);
+</script>
