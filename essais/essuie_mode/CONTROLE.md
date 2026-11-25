@@ -52,14 +52,14 @@ Planche des raccords : `tools/controle_film.py --coupes 16.58,25.3` : sauts ×88
 - `spectateur.py` (brouillon monté, sans émotion ni événements : modèles HF non disponibles dans le cloud) : 30 tranches transcrites, un mot mal entendu, « stalk » lu « stock » (20,9 s) ; deux coupes (16,6 et 25,3 s) ; marquages du levier lus comme texte dans tout le plan B.
 - `oeil.py` : à-coups 1,3/10 s (le choc et les deux coupes), sauts de regard 7,9/10 s, concentrés dans l'habitacle (bouton → levier → pare-brise).
 
-## Relecture séparée (`/mnt/project-files/relectures/essuie_mode/RELECTURE.md`, 26/11 ~0 h) : 3 graves, 7 mineurs
+## Relecture séparée (`/mnt/project-files/relectures/essuie_mode/RELECTURE_precedente.md`, 26/11 ~0 h) : 3 graves, 7 mineurs ; contre-relecture v2 (`RELECTURE.md`) : 0 grave, 6 mineurs
 
 | Défaut relevé | Réponse |
 |---|---|
 | grave · 9,5-12,5 s : le bras ne bouge pas, un flash remplace le geste | corrigé : levée jusqu'à la butée nettement visible (0,5 rad, bras incliné depuis sa racine, main qui tire), caméra élargie (×1,6) pour voir tout le bras et la racine sous le bord ; éclair réduit (0,3) ; l'écaille de peinture saute et glisse sur le capot |
 | grave · 0-7 s : aucun essuie-glace levé, le connu n'est pas montré | corrigé : l'essuie-glace passager est déjà dressé dans la neige au plan large d'ouverture (le geste que tout le monde fait) ; le conducteur est tiré (levée visible dès 2 s) |
-| grave · 23-25,5 s : aplat noir entre les bras à l'intérieur | corrigé : la montée vue de l'intérieur s'arrête plus bas (0,75 au lieu de 1,15), la neige balayée s'amincit au lieu de laisser un trou sombre |
-| mineur · moufle lue comme une tête | non corrigé : la manche rouge et le bras d'essuie-glace la situent dès 0,5 s ; à surveiller au test à l'aveugle |
+| grave · 23-25,5 s : aplat noir entre les bras à l'intérieur | corrigé : la montée s'arrête plus bas (0,75 au lieu de 1,15) ; après contre-relecture (voile gris triangulaire encore illisible), le balai ne dégage plus qu'un mince sillage au bout du bras |
+| mineur · moufle lue comme une tête (contre-relecture : les étoiles font des yeux, le pli une bouche) | corrigé : une seule étoile, pli des doigts retiré, pouce dressé sur le côté |
 | mineur · éclats lus comme des flocons | corrigé : éclats agrandis, apprêt gris clair et rouille au centre, bord sombre ; ils restent présents dès 0 s (trois hivers d'avant, voulu) |
 | mineur · la ligne pointillée ne montre pas le bras caché | en partie : la racine et son pivot sont dessinés sous le bord ; la butée se voit maintenant au choc |
 | mineur · « push the stalk up » vaut pour certaines marques, d'autres poussent vers le bas | corrigé dans la légende (« on some brands the stalk goes down instead, and some cars put it in the settings screen »), sans renvoi au manuel ; la voix garde le geste Kia/Hyundai sourcé |

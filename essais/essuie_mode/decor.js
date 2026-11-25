@@ -225,9 +225,11 @@ function gripHand(x, y, rot, sc = 1, squeeze = 0) {
   g.fillStyle = lin(-120, -150, 140, 90, [[0, M3], [0.5, M1], [1, M2]]);
   g.beginPath(); g.moveTo(-120, 30); g.bezierCurveTo(-150, -70, -90, -150 + squeeze * 10, 10, -150 + squeeze * 10); g.bezierCurveTo(110, -150, 150, -60, 130, 10); g.bezierCurveTo(120, 70, 40, 95, -30, 95); g.bezierCurveTo(-90, 95, -112, 70, -120, 30); g.closePath(); g.fill();
   g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 4; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-100 + i * 40, -130); g.quadraticCurveTo(-92 + i * 40, -20, -100 + i * 38, 80); g.stroke(); }
-  [[-50, -70], [30, -95], [70, -20]].forEach(([fx, fy]) => { g.strokeStyle = 'rgba(240,244,250,0.75)'; g.lineWidth = 4; for (let k = 0; k < 3; k++) { const an = k * Math.PI / 3; g.beginPath(); g.moveTo(fx - Math.cos(an) * 13, fy - Math.sin(an) * 13); g.lineTo(fx + Math.cos(an) * 13, fy + Math.sin(an) * 13); g.stroke(); } });
+  [[60, -40]].forEach(([fx, fy]) => { g.strokeStyle = 'rgba(240,244,250,0.75)'; g.lineWidth = 4; for (let k = 0; k < 3; k++) { const an = k * Math.PI / 3; g.beginPath(); g.moveTo(fx - Math.cos(an) * 13, fy - Math.sin(an) * 13); g.lineTo(fx + Math.cos(an) * 13, fy + Math.sin(an) * 13); g.stroke(); } });
   // pli des doigts qui serrent
-  g.strokeStyle = 'rgba(0,0,0,0.38)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-95, 10); g.quadraticCurveTo(0, 40 - squeeze * 8, 115, 0); g.stroke();
+  // séparation du pouce, dressé sur le côté (sans elle, la moufle ronde se lisait comme un visage)
+  g.fillStyle = lin(-170, -120, -90, 20, [[0, M3], [1, M2]]); g.beginPath(); g.ellipse(-128, -40, 34, 74, -0.35, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-112, -100); g.quadraticCurveTo(-96, -40, -108, 20); g.stroke();
   // pouce sous le balai
   g.fillStyle = lin(-40, 40, 60, 140, [[0, M1], [1, M2]]); g.beginPath(); g.ellipse(-20, 92, 70, 34, 0.25, 0, TAU); g.fill();
   g.restore();
@@ -252,7 +254,7 @@ function cabin(t, o) {
   g = s; g.fillStyle = lin(0, 0, 0, 1000, [[0, 'rgba(120,138,162,0.92)'], [1, 'rgba(160,176,198,0.95)']]); g.fillRect(0, 0, 1080, 1000); snowTex(41, 0.9, 0, 0, 1080, 1000, 900); glow(260, 300, 420, 'rgba(255,196,120,0.18)');
   g.globalCompositeOperation = 'destination-out';
   SP.forEach(([px, py], i) => { const a1 = Math.PI + 0.06, a0 = Math.PI + 0.06 + (0.75 * o.wipe), L = i ? 620 : 640;
-    g.lineWidth = L * 0.58; g.lineCap = 'butt'; g.strokeStyle = 'rgba(0,0,0,0.5)'; if (o.wipe > 0.01) { g.beginPath(); g.arc(px, py, L * 0.71, a1, a0); g.stroke(); } });
+    g.lineWidth = L * 0.58; g.lineCap = 'butt'; g.strokeStyle = 'rgba(0,0,0,0.5)'; if (o.wipe > 0.01) { g.lineWidth = 34; g.beginPath(); g.arc(px, py, L * 0.98, a1, a0); g.stroke(); } });
   g.globalCompositeOperation = 'source-over'; g = gg;
   g.drawImage(sc, 0, 0);
   // balais vus de l'intérieur : silhouettes sombres qui balaient vers le haut
