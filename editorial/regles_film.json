@@ -125,6 +125,11 @@
    "id": "R25",
    "regle": "Sujet porté par un geste visible (main, bouton, objet), pas un mécanisme invisible à schématiser ; les 3 images clés, seules, sans voix ni texte, comprises à l'aveugle (qui, quoi, où) : tools/lisibilite_aveugle.py → aveugle.json avec \"ok\": true dans le dossier du film. Image ratée = refaire l'image ou changer de sujet",
    "source": "h 22/11 20:58-21:00 (airbag v2 « pas compréhensible même pour moi » ; « je te rejoins »)"
+  },
+  {
+   "id": "R26",
+   "regle": "À chaque instant, quelque chose de pertinent à entendre ou à voir : aucun passage de plus de 1,2 s sans voix ni son net au téléphone (une ambiance discrète ou une caméra qui glisse ne suffisent pas), aucun trou de son > 1,0 s, aucune image figée > 1,0 s, hors des 3 dernières secondes. Une pause « devine » se remplit (3-2-1 : un bip et un chiffre chaque seconde). Mesure : tools/attention.py (bloque tools/export.sh ; pause voulue = ATTENTION_OK=\"raison\" et sa défense ici)",
+   "source": "h 25/11 13:07 (« les réels c'est le jeu de l'attention… il faut toujours quelque chose de pertinent à entendre ou voir ») ; 20 ou 30 : −13 points de rétention pendant la pause muette du pari 7,4-10,0 s"
   }
  ]
 }

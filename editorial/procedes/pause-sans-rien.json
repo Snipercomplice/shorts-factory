@@ -1,0 +1,42 @@
+{
+ "id": "pause-sans-rien",
+ "nom": "La pause « devine » sans rien de neuf à entendre ni à voir",
+ "type": "piege",
+ "etapes": [
+  4,
+  6
+ ],
+ "fonction": "Le spectateur à qui on laisse 2 s pour deviner, sans voix ni événement, décroche au lieu de chercher.",
+ "quand": "Toute pause de pari, de suspense ou de respiration au milieu d'un Reel.",
+ "eviter": "Pause de plus de 1,2 s avec seulement une ambiance discrète ou une caméra qui glisse ; la remplir par un compte à rebours (bip + chiffre chaque seconde), un objet qui change, ou la voix qui enchaîne.",
+ "exemples": [
+  "20 ou 30 (en_ep103) : « how fast am I still going? » puis 2,6 s d'ambiance à ≈ 20 dB sous la voix et de voitures qui roulent ; rétention IG 53 % → 40 % pendant la pause, plate ensuite",
+  "passager arrière et rétro dégivrage : même pari, rempli par un 3-2-1 (bip et chiffre chaque seconde) ; 13,6 k et 41,7 k"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.6,
+  "resume": "1 Reel mesuré (courbe de rétention Instagram à H+0,9, 1 828 vues) : −13 points sur les 2,6 s de pause, aucune autre chute comparable avant 21 s ; les deux paris remplis d'un 3-2-1 ont percé. n = 1 pour la pause vide.",
+  "sources": [
+   "/mnt/project-files/relectures/vitesse/RELECTURE.md",
+   "lecons_archive.md (25/11)"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep103_twentythirty"
+  ],
+  "sans": [
+   "en_ep96_backseat",
+   "en_ep101_mirrordefrost"
+  ],
+  "complet": false
+ },
+ "regle": "R26",
+ "decision_h": "h 25/11 13:07 : « il faut toujours quelque chose de pertinent à entendre ou voir »",
+ "statut": "actif",
+ "maj": "2026-11-25"
+}
