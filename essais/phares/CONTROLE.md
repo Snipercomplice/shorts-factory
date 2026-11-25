@@ -32,6 +32,7 @@ Procédés : geste-de-la-semaine, enjeu-corps-panne-argent, gros-plan-objet-0s, 
 - **Durée.** 32,5 s contre ≈ 22 s pour le brouillon. La voix Gemini est posée, et je ne l'accélère pas (R08). Le pari dure 3 s (3-2-1).
 - **Un plan de plus.** La manette en gros plan entre le choc et l'écran partagé : le geste méritait son plan.
 - **Contact.** Une étoile d'impact et le cerf renversé remplacent l'anneau orange du pitch. Au test à l'aveugle, l'anneau se lisait « système de détection ».
+- **Mains.** Deux mains stylisées au volant (doigts éclairés, sans corps) ; la gauche pousse la manette. Sans elles, le test à l'aveugle ne voyait pas qu'on est au volant.
 - **Grille.** 100 voitures représentent les ≈ 3 200 observées ; elles illustrent la proportion et ne sont pas un comptage.
 
 ## Règles du film (editorial/regles_film.json)
