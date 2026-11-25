@@ -73,3 +73,5 @@ Une seule coupe franche (O → A, 2,95 s), le reste en mouvements de caméra con
 - GRAVE, 3-2-1 « Which button? » → « Lock. » évident : corrigé. La phrase est retirée à la voix (le quota Gemini du jour est épuisé, pas de nouvelle prise possible ; segment muet, temps gardé), la question écrite devient « How? ». Le spectateur devine « lock », la voix le confirme puis le dément (« that's it »), le maintien arrive à 18,3 s.
 - GRAVE si la légende ne borne pas les marques : levé. Légende réécrite : « On some cars », Ford et Kia chiffrés, Honda et certaines Hyundai souvent ouverture seulement, « Many cars don't do it at all », rester près de la voiture.
 - Mineurs corrigés : vitres de la coda trop petites (approche de caméra ×1,45), vitre arrière déjà presque fermée (départ 45 % au lieu de 70 %), disque noir à 11,0 s, 0,3 s de silence au début. Non corrigés : porche, « Lock. » sur la clé, logo de série, ouverture en plongée « peu lisible » (comprise à l'aveugle).
+
+- Seconde passe sur la v2 (26/11 ~00:25) : 0 grave, 6 mineurs ; les deux graves levés, aucune régression. Titre YouTube passé à « might close » (mineur corrigé).
