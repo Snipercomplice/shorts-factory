@@ -1,0 +1,28 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "essais/vitesse/img/t0_20.png",
+   "attendu": "a child with a ball | playing at the edge of a road | a residential street at night, seen from above",
+   "vu": {
+    "who": "A top-down stylized character in a yellow shirt",
+    "what": "A character is holding a soccer ball while standing on a sidewalk next to a street with parked cars at night.",
+    "where": "A street sidewalk next to parked cars at night",
+    "focus": "The character holding the soccer ball",
+    "meaning": "It portrays a top-down game or animation scene of someone on a street at night with a soccer ball.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": false,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the setting and the action with the ball near the road, but described the figure as a generic character rather than a child."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.6-flash",
+    "gemini-3.6-flash"
+   ]
+  }
+ ]
+}

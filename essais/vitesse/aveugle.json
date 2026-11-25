@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "images": [
+  {
+   "image": "essais/vitesse/img/t7_50.png",
+   "attendu": "two cars and a child whose ball has rolled into the road | the cars are heading toward the child and the ball; one speedometer shows 20 mph, the other speed is hidden | same street at night seen from above, split screen",
+   "vu": {
+    "who": "An illustrated comparison between two drivers (\"HER\" and \"ME\") approaching a person standing by a soccer ball",
+    "what": "A top-down graphic shows a car driving at 20 mph compared to a car driving at an unknown speed toward a pedestrian and a ball in the street at night.",
+    "where": "A top-down view of a residential road at night",
+    "focus": "The question mark box labeled \"ME\"",
+    "meaning": "It challenges the viewer to think about safe driving speed and reaction time when encountering hazards in the dark.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer accurately identified the key figures (two drivers/cars and a person with a ball), the core situation (cars approaching at 20 mph versus an unknown speed), and the setting (top-down view of a road at night)."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.6-flash",
+    "gemini-3.5-flash"
+   ]
+  },
+  {
+   "image": "essais/vitesse/img/t14_90.png",
+   "attendu": "two cars and a child in the road | the faster car reaches the child still going 27 mph while the other car is still braking further back | same street at night, from above, split screen",
+   "vu": {
+    "who": "Two drivers (represented by 'HER' and 'ME') and a pedestrian with a soccer ball.",
+    "what": "A split-screen comparison shows how driving speed affects the distance from a pedestrian when a car stops.",
+    "where": "A dark city street at night.",
+    "focus": "The orange '27' and the orange circle highlighting the pedestrian on the right.",
+    "meaning": "Driving at a higher speed makes it much harder to stop safely before hitting a pedestrian.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer accurately identified the people/cars involved, the split-screen comparison of stopping distance/speed relative to the pedestrian, and the night street setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3-flash-preview",
+    "gemini-3.5-flash"
+   ]
+  },
+  {
+   "image": "essais/vitesse/img/t23_80.png",
+   "attendu": "two cars, a child, distance markings | the slower car stopped before the child, the faster car reached it at 27 mph; a 12 m line compared with a 9 m reaction line | same street at night, from above, split screen",
+   "vu": {
+    "who": "A stylized representation of two drivers, labeled 'HER' and 'ME'.",
+    "what": "A split-screen graphic compares the stopping distances of two cars traveling at different speeds when a child enters the road.",
+    "where": "A stylized overhead view of a city street at night.",
+    "focus": "The orange '27 mph' text and the car on the right side.",
+    "meaning": "The image illustrates how a small increase in speed significantly increases stopping distance and the risk of a collision.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the cars, the child, the comparison of stopping distances at different speeds, and the overhead split-screen night setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3-flash-preview",
+    "gemini-3-flash-preview"
+   ]
+  }
+ ]
+}
