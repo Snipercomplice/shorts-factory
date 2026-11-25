@@ -61,12 +61,17 @@ def main():
     tick = norm(lire(f"{S}/pack_v1/norm/alt_tick_cc0_1.wav"))
     k = 0
     for tt in np.arange(e("going") + 0.5, t_rep - 0.2, 0.5):
-        poser(fx, pan(tick, 0.3 if k % 2 else -0.3), tt, 0, 0.2, -32, fi=0.001, fo=0.05); k += 1
+        poser(fx, pan(tick, 0.3 if k % 2 else -0.3), tt, 0, 0.2, -24, fi=0.001, fo=0.05); k += 1
     # sous le pari : un grave tenu (on entend que le film retient son souffle, pas que le son a sauté ; relecture 25/11)
     nd = int((t_rep - e("going")) * SR); ud = np.arange(nd) / SR
     dr = bande(np.random.default_rng(11).standard_normal(nd), 50, 180) + 0.6 * np.sin(2 * np.pi * 55 * ud)
     dr = np.stack([dr, dr], 1); dr /= rms(dr)
-    poser(fx, dr, e("going"), 0, None, -40, fi=0.6, fo=0.25)
+    poser(fx, dr, e("going"), 0, None, -42, fi=0.6, fo=0.25)
+    # … et un souffle tenu au-dessus de 300 Hz (le haut-parleur du téléphone ne rend pas le grave : relecture 3)
+    sf = bande(np.random.default_rng(12).standard_normal((nd, 2)), 500, 3500) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * ud))[:, None]
+    sf += 0.25 * np.stack([np.sin(2 * np.pi * 880 * ud), np.sin(2 * np.pi * 1321 * ud)], 1)
+    sf /= rms(sf)
+    poser(fx, sf, e("going"), 0, None, -38, fi=0.8, fo=0.3)
     # ---- replay : éclat sur le ballon vu (pas de rembobinage : le silence du pari tient jusqu'au replay)
     poser(fx, ping(2100, 0.45, 9, 0.3), t_see, 0, None, -26)
     # ---- freinage : crissement des deux côtés (ralenti : grave), le mien coupé au choc
