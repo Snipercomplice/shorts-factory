@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "essais/cle_vitres/img/t0_50.png",
+   "attendu": "une voiture garée | vitre conducteur baissée sous la pluie, la pluie entre et mouille le siège | dehors, la nuit",
+   "vu": {
+    "who": "no one",
+    "what": "Rain falls on a car at night.",
+    "where": "outdoors",
+    "focus": "car window",
+    "meaning": "The image portrays a stormy night scene with a car parked in the rain.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer understood there was no one and that it was outdoors at night, but missed the specific key problem that the driver's window was down and the rain was getting inside to wet the seat."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/cle_vitres/img/t19_90.png",
+   "attendu": "quelqu'un tient sa clé de voiture | garde le bouton de verrouillage enfoncé, la clé envoie un signal à la voiture | sous le porche, la nuit, sous la pluie",
+   "vu": {
+    "who": "An unseen person wearing gloves and a red sleeve",
+    "what": "Someone is holding a car key fob and pressing a button.",
+    "where": "Outside at night in the rain near a parked car",
+    "focus": "The car key fob",
+    "meaning": "The image illustrates the action of locking or unlocking a car with a remote key fob in rainy weather.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the person, the action of pressing the car key button, and the rainy nighttime location."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/cle_vitres/img/t22_60.png",
+   "attendu": "la portière de la voiture | vue en transparence : le moteur de lève-vitre fait monter la vitre | dehors, sous la pluie",
+   "vu": {
+    "who": "no people",
+    "what": "An animated car is shown in the rain with glowing mechanical parts.",
+    "where": "outdoors at night",
+    "focus": "the glowing orange mechanism on the car door",
+    "meaning": "The image likely illustrates the inner workings or mechanism inside a car door.",
+    "unclear": "the purpose of the orange pill-shaped objects and the dotted line"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the car door context, the rain, and understood the inner mechanical workings of the window lift system."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "piege-etat-vu-de-profil",
+ "nom": "L'état d'une pièce montré de loin, de profil, au lieu de là où il se voit",
+ "type": "piege",
+ "etapes": [
+  2,
+  6
+ ],
+ "fonction": "Une image d'ouverture qui doit faire comprendre un état (vitre baissée, porte entrouverte) échoue si l'état ne se lit qu'à un détail fin vu de profil ; le spectateur voit « une voiture sous la pluie » et pas le problème.",
+ "quand": "Image d'ouverture ou image clé dont le sens est l'état d'une pièce plutôt qu'une action.",
+ "eviter": "Montrer l'état par sa conséquence, du point de vue où elle se voit : regarder PAR l'ouverture (la pluie qui tombe sur le volant et le siège) plutôt que l'ouverture elle-même vue de côté. Au test à l'aveugle, écrire l'intention sans mot ambigu pour un juge anglophone (« aucun personnage », jamais « personne »).",
+ "exemples": [
+  "ta clé ferme les vitres (en_ep106, 25/11) : quatre échecs à l'aveugle de l'ouverture de profil (vitre baissée à la tranche brillante, « rain on a car ») ; refaite en vue plongeante dans l'habitacle par la vitre ouverte, comprise du premier coup (« heavy rain falls inside a vehicle interior »)",
+  "même essai : l'intention « personne dans la voiture » lue « person » par le juge, qui cherchait un personnage ; « aucun personnage » a levé l'ambiguïté"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.5,
+  "resume": "Test à l'aveugle (tools/lisibilite_aveugle.py) : 0/4 pour la vue de profil, 1/1 pour la vue par l'ouverture ; n petit, pas encore de chiffre de vues.",
+  "sources": [
+   "essais/cle_vitres/aveugle.json",
+   "essais/cle_vitres/CONTROLE.md (R25)"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "sans": [
+   "en_ep106_keywindows"
+  ],
+  "complet": false
+ },
+ "regle": "R25",
+ "decision_h": "",
+ "statut": "actif",
+ "maj": "2026-11-25"
+}

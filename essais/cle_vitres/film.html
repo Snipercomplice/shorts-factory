@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- Reel « ta clé ferme toutes les vitres » (en_ep106_keywindows). Fait seul la nuit du 25/11 (h : « tout tout seul »).
+     Un lieu : l'allée de la maison, la nuit, sous la pluie ; caméra sous le porche, voiture de profil à 8 m.
+     Plans (raccords : C = continu, X = coupe, avec la raison) :
+       O  0-3,0      penché au-dessus de la portière : par la vitre baissée, la pluie tombe sur le volant et le siège, l'assise se mouille
+       A  3,0-5,2    (X : on sort de l'habitacle pour voir d'où elle regarde) la portière de profil, vitres baissées ; recul jusqu'au
+                     porche, la main entre avec la clé (C : la distance entre elle et la voiture EST l'info, « from here »)
+       B  5,2-11,6   la caméra va sur la clé ; 3-2-1 « Which button? » ; le pouce va sur le cadenas fermé (C : du monde à l'objet du geste)
+       C  11,6-17    recul au cadre du porche : la clé devant, la voiture derrière ; un appui bref = clignotants, la vitre reste
+                     ouverte (C : cause et effet dans le même cadre, c'est la croyance)
+       D  17-20,4    il garde le bouton : l'anneau orange se remplit, les ondes partent, les vitres commencent à monter (C)
+       E  20,4-24,6  la caméra file vers la voiture ; la portière devient transparente : moteur et bras du lève-vitre ;
+                     « on every door » : recul sur les deux portières (C : on suit le signal jusqu'à l'objet)
+       F  24,6-27,6  retour au porche : toutes les vitres fermées, la pluie glisse dessus ; le pouce lâche (C)
+       G  27,6-fin   humour : déverrouiller maintenu, les vitres redescendent sous la pluie ; « Not tonight. » le pouce revient (C)
+     Rendu : node tools/rendu_html.mjs essais/cle_vitres/film.html muet.mp4 [--frames …] -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="reperes.js"></script>
+<script src="decor.js"></script>
+<script>
+const V = window.VOIX;
+window.DUR = V.end + 0.4;
+const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const T = {
+  pull: [V.run - 1.0, V.but - 0.2], handIn: [V.run - 0.2, V.but + 0.1],
+  toKey: [V.but + 0.1, V.here - 0.1], count: V.buttonEnd + 0.12,
+  toLock: [V.lock - 0.45, V.lock - 0.05], back: [V.tapped - 0.3, V.tapped + 0.9],
+  tap: V.doors - 0.12, flash: V.doors + 0.02,
+  hold: V.hold - 0.05, ring: [V.hold, V.hold + 1.6], rise: [V.hold + 1.65, V.every - 0.25],
+  toCar: [V.inside - 0.35, V.inside + 0.5], xray: [V.inside + 0.1, V.inside + 0.7], both: [V.on - 0.2, V.on + 0.5],
+  backPorch: [V.every - 0.9, V.every - 0.05], release: V.shut + 0.05,
+  toUnlock: [V.holdU - 0.4, V.holdU + 0.05], holdU: V.unlock - 0.05, ringU: [V.unlock, V.unlock + 1.0], fall: [V.andThey - 0.15, V.downEnd + 0.1],
+  toLock2: [V.not - 0.35, V.not], hold2: V.not + 0.05, ring2: [V.not + 0.1, V.tonightEnd + 0.25], rise2: [V.tonightEnd + 0.3, V.tonightEnd + 4.4],
+};
+window.SHOTS = { O: [0, T.pull[0] - 0.35], A: [T.pull[0] - 0.35, T.toKey[0]], B: [T.toKey[0], T.back[0]], C: [T.back[0], 17.0], D: [17.0, T.toCar[0]], E: [T.toCar[0], T.backPorch[1]],
+  F: [T.backPorch[1], T.toUnlock[0]], G: [T.toUnlock[0], window.DUR] };
+
+// ------------------------------------------------------------------ état du monde en fonction du temps (partagé par tous les plans)
+function windowsAt(t) {
+  // [avant, arrière] : la sienne baissée aux deux tiers, l'arrière entrouverte (on lit « baissée » à la tranche brillante de chaque vitre)
+  const r = ss(T.rise[0], T.rise[1], t); let pF = 0.32 + 0.68 * r, pR = 0.7 + 0.3 * r;
+  if (t >= T.fall[0]) { const k = sm(T.fall[0], T.fall[1], t); pF = 1 - k; pR = 1 - k; }
+  if (t >= T.rise2[0]) { const k = sm(T.rise2[0], T.rise2[1], t); pF = k; pR = k; }
+  return [pF, pR];
+}
+function wetAt(t) { return cl(0.4 + 0.45 * ss(0, T.rise[1], t) + 0.2 * ss(T.fall[1], window.DUR, t)); }
+function flashAt(t) { const u = t - T.flash; return u < 0 || u > 0.7 ? 0 : Math.sin(Math.PI * u / 0.7) ** 0.6; }
+// la main : pouce, appui, anneau, voyant
+function handState(t) {
+  const P = { hover: [70, 70], lock: [-14, -150], unlock: [-14, -34] };
+  let at = P.hover, depth = 0, ring = 0, press = null, led = 0, hi = null;
+  if (t >= T.toLock[0]) at = mix(P.hover, P.lock, sm(T.toLock[0], T.toLock[1], t));
+  if (t >= T.toUnlock[0]) at = mix(P.lock, P.unlock, sm(T.toUnlock[0], T.toUnlock[1], t));
+  if (t >= T.toLock2[0]) at = mix(P.unlock, P.lock, sm(T.toLock2[0], T.toLock2[1], t));
+  if (t >= V.lock && t < V.lock + 1.2) hi = 'lock';
+  // appui bref (la croyance)
+  const u = t - T.tap; if (u >= 0 && u < 0.35) { depth = Math.sin(Math.PI * u / 0.35); press = 'lock'; led = depth; }
+  // appui maintenu
+  if (t >= T.hold && t < T.release) { press = 'lock'; depth = ss(T.hold, T.hold + 0.12, t); ring = cl((t - T.ring[0]) / (T.ring[1] - T.ring[0])); led = 0.6 + 0.4 * Math.sin(t * 18) ** 2; }
+  if (t >= T.release && t < T.release + 0.25) { press = 'lock'; depth = 1 - ss(T.release, T.release + 0.2, t); ring = 1 - ss(T.release, T.release + 0.25, t); }
+  if (t >= T.holdU && t < T.toLock2[0]) { press = 'unlock'; depth = ss(T.holdU, T.holdU + 0.12, t); ring = cl((t - T.ringU[0]) / (T.ringU[1] - T.ringU[0])); led = 0.6 + 0.4 * Math.sin(t * 18) ** 2; }
+  if (t >= T.hold2) { press = 'lock'; depth = ss(T.hold2, T.hold2 + 0.1, t); ring = cl((t - T.ring2[0]) / (T.ring2[1] - T.ring2[0])); led = 0.6 + 0.4 * Math.sin(t * 18) ** 2; }
+  const thumbAt = press ? [at[0], at[1] + 6 * depth] : at;
+  return { thumbAt, depth, ring, press, led, hi };
+}
+const mix = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+function wavesOn(t) {
+  let a = 0;
+  if (t >= T.ring[0] + 0.3 && t < T.release) a = ss(T.ring[0] + 0.3, T.ring[0] + 0.7, t);
+  if (t >= T.ringU[0] + 0.2 && t < T.toLock2[0]) a = ss(T.ringU[0] + 0.2, T.ringU[0] + 0.5, t);
+  if (t >= T.ring2[0] + 0.2) a = ss(T.ring2[0] + 0.2, T.ring2[0] + 0.5, t);
+  return a;
+}
+
+// ------------------------------------------------------------------ caméra du monde, main au premier plan
+const POV = { z: 1, fx: 540, fy: 1080 };
+function camAt(t) {
+  // [z, fx, fy] du monde
+  const K = [
+    [0, 3.7, 446, 640], [V.down + 0.3, 3.5, 450, 642], [T.pull[0], 3.4, 456, 644], [T.pull[1], 1.0, 540, 1080],
+    [T.toKey[0], 1.0, 540, 1080], [T.toKey[1], 1.18, 600, 1140], [T.back[0], 1.2, 600, 1140], [T.back[1], 1.0, 540, 1080],
+    [V.thats - 0.2, 1.0, 540, 1080], [V.itEnd + 0.4, 1.07, 470, 1040], [T.hold - 0.3, 1.05, 500, 1060], [T.toCar[0], 1.0, 540, 1080],
+    [T.toCar[1], 2.35, 452, 640], [T.both[0], 2.45, 450, 650], [T.both[1], 1.75, 560, 650], [T.backPorch[0], 1.7, 560, 650],
+    [T.backPorch[1], 1.0, 540, 1080], [V.from, 1.0, 540, 1080], [V.porch + 0.6, 0.95, 540, 1060], [T.toUnlock[0], 0.95, 540, 1060],
+    [T.fall[0], 1.0, 520, 1060], [window.DUR, 1.04, 500, 1050],
+  ];
+  // interpolation douce morceau par morceau (chaque segment part et arrive à vitesse nulle : le regard se pose)
+  if (t <= K[0][0]) return K[0].slice(1);
+  for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const k = sm(K[i - 1][0], K[i][0], t); return [1, 2, 3].map(j => lerp(K[i - 1][j], K[i][j], k)); }
+  return K[K.length - 1].slice(1);
+}
+function setCam(z, fx, fy) { g.setTransform(z, 0, 0, z, 540 - fx * z, 960 - fy * z); }
+// la main : en place au porche ; gros plan sur la clé pendant la recherche ; elle sort par le bas quand la caméra file vers la voiture
+function handAt(t, z) {
+  let x = 650, y = 1200, s = 0.95, k = 1;
+  k = ss(T.handIn[0], T.handIn[1], t);
+  const close = sm(T.toKey[0], T.toKey[1], t) * (1 - sm(T.back[0], T.back[1], t));
+  x = lerp(x, 560, close); y = lerp(y, 1110, close); s = lerp(s, 1.5, close);
+  // parallaxe : quand le monde grossit (caméra vers la voiture), la main, plus proche, part plus vite vers le bas
+  const away = cl((z - 1.08) / 0.9);
+  if (t > T.toCar[0] - 0.1 && t < T.backPorch[1] + 0.6) { y += away * 1300; x += away * 200; }
+  y += (1 - k) * 1000;
+  return { x, y, s, k, close };
+}
+function worldScreen(wx, wy, c) { return [540 + (wx - c[1]) * c[0], 960 + (wy - c[2]) * c[0]]; }
+
+// ------------------------------------------------------------------ texte
+function countdown(t) {
+  const el = t - T.count; if (el < -0.3 || el > 3.25) return;
+  const a = ss(-0.3, 0, el) * (1 - ss(3.0, 3.25, el));
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
+  g.font = '800 70px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.strokeStyle = '#05080C'; g.lineWidth = 12; g.strokeText('Which button?', 540, 230); g.fillStyle = CREAM; g.fillText('Which button?', 540, 230);
+  const cx = 540, cy = 400, R = 88, k = el < 0 ? 0 : Math.min(2, Math.floor(el)), fr = el < 0 ? 0 : el - k;
+  g.fillStyle = 'rgba(6,9,13,0.85)'; g.beginPath(); g.arc(cx, cy, R + 10, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(244,241,234,0.2)'; g.lineWidth = 14; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
+  const last = k === 2 && el >= 2; g.strokeStyle = last ? '#E5392B' : CREAM; g.lineCap = 'round';
+  g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - (el >= 3 ? 1 : fr))); g.stroke();
+  if (el < 3) { const pop = el < 0 ? 1 : 1 + 0.25 * (1 - ss(0, 0.18, fr)); g.save(); g.translate(cx, cy + 3); g.scale(pop, pop);
+    g.fillStyle = last ? '#E5392B' : CREAM; g.font = '900 112px Inter, Arial, sans-serif'; g.fillText(String(3 - k), 0, 0); g.restore(); }
+  g.restore();
+}
+function subs(t) {
+  if (window.MUET) return;   // --set MUET=1 : images sans texte (test à l'aveugle)
+  if (t >= T.count - 0.05 && t <= T.count + 3.0) return;   // le décompte seul pendant la recherche
+  const S = window.SUBS, HI = new Set(['Lock.', 'hold', 'motor', 'unlock']);
+  for (let i = 0; i < S.length; i++) {
+    const [a, b, str] = S[i], nxt = i + 1 < S.length ? S[i + 1][0] : b + 0.6;
+    const e = Math.min(b + 0.25, nxt - 0.01); const al = ss(a - 0.02, a + 0.03, t) * (1 - ss(e - 0.05, e, t)); if (al < 0.01) continue;
+    const size = 72, y = 1490, gap = size * 0.3, words = str.split(' ');
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `800 ${size}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
+    const ws = words.map(w => g.measureText(w).width), W = ws.reduce((s, v) => s + v, 0) + gap * (words.length - 1), sc = Math.min(1 + 0.08 * (1 - sm(a, a + 0.16, t)), 940 / W);
+    g.translate(540, y); g.scale(sc, sc); g.globalAlpha = al;
+    let x = -W / 2; g.strokeStyle = '#05080C'; g.lineWidth = 12; words.forEach((w, k) => { g.strokeText(w, x, 0); x += ws[k] + gap; });
+    x = -W / 2; words.forEach((w, k) => { g.fillStyle = HI.has(w) ? ORANGE : '#FFFFFF'; g.fillText(w, x, 0); x += ws[k] + gap; });
+    g.restore();
+  }
+}
+window.timeline = () => {
+  const EV = [];
+  [0, 1, 2].forEach(k => EV.push(['tick', T.count + k])); EV.push(['timeup', T.count + 3]);
+  EV.push(['thumb', T.toLock[1]], ['tap', T.tap + 0.05], ['chirp', T.flash + 0.02], ['press', T.hold + 0.05], ['ringfull', T.ring[1]],
+    ['motor', T.rise[0]], ['xray', T.xray[0]], ['thunk', T.rise[1]], ['release', T.release], ['pressU', T.holdU + 0.05], ['ringU', T.ringU[1]],
+    ['fall', T.fall[0]], ['fallstop', T.fall[1]], ['press2', T.hold2 + 0.05], ['ring2', T.ring2[1]], ['motor2', T.rise2[0]], ['end', window.DUR]);
+  return { dur: window.DUR, events: EV.map(([n, t]) => ({ name: n, t: Math.max(0, +t.toFixed(3)) })).sort((a, b) => a.t - b.t) };
+};
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  if (t < SHOTS.O[1]) { const k = sm(0, SHOTS.O[1], t); g.save(); g.translate(540, 960); g.scale(1.06 - 0.06 * k, 1.06 - 0.06 * k); g.translate(-540, -960); cabinTop(t, 0.35 + 0.3 * k); g.restore(); rain(t, 0.7); g.setTransform(1, 0, 0, 1, 0, 0); subs(t); return; }
+  const c = camAt(t), h = handAt(t, c[0]), p = windowsAt(t), hs = handState(t);
+  const moving = (t > T.rise[0] && t < T.rise[1]) || (t > T.fall[0] && t < T.fall[1]) || (t > T.rise2[0]);
+  // monde (flou de profondeur quand la clé est en gros plan)
+  // flou : le monde est dessiné hors écran puis flouté une seule fois, à quart de résolution (un filtre posé sur chaque tracé coûtait 6 s par image)
+  const flou = h.close > 0.02, gMain = g;
+  if (flou) { if (!window._wC) { window._wC = document.createElement('canvas'); _wC.width = 1080; _wC.height = 1920; window._wS = document.createElement('canvas'); _wS.width = 270; _wS.height = 480; }
+    g = _wC.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920); }
+  g.save();
+  setCam(c[0], c[1], c[2]); sky(); bokeh(c[0]); setCam(c[0], c[1], c[2]); driveway(t);
+  const xr = ss(T.xray[0], T.xray[1], t) * (1 - ss(T.backPorch[0] - 0.2, T.backPorch[0] + 0.4, t));
+  car({ dome: 1 - ss(T.tap, T.tap + 0.6, t), open: 1 - ss(0, 0.6, p[0]), pF: p[0], pR: p[1], flash: flashAt(t), wetF: wetAt(t), wetR: wetAt(t) * 0.45, xray: xr, motor: t, spin: moving ? 1 : 0, t });
+  g.restore();
+  if (flou) { g = gMain; const s = _wS.getContext('2d'); s.setTransform(1, 0, 0, 1, 0, 0); s.filter = `blur(${(h.close * 9 / 4).toFixed(2)}px)`; s.clearRect(0, 0, 270, 480); s.drawImage(_wC, 0, 0, 270, 480); s.filter = 'none';
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(_wS, 0, 0, 1080, 1920); g.restore(); }
+  rain(t, 1);
+  porch(h.k * (1 - h.close) * (1 - cl((c[0] - 1.05) / 0.4)));
+  // ondes de la clé vers la voiture
+  const led = [h.x + (-212 * Math.sin(0.12)) * h.s, h.y - 212 * Math.cos(0.12) * h.s];
+  const tgt = worldScreen(560, 600, c);
+  waves(led[0], led[1], tgt[0], tgt[1], t, wavesOn(t) * h.k * (1 - h.close) * (h.y < 1900 ? 1 : 0));
+  if (h.y < 2400 && h.k > 0.02) { g.setTransform(1, 0, 0, 1, 0, 0); keyHand(h.x, h.y, h.s, hs); }
+  countdown(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  subs(t);
+};
+</script></body></html>

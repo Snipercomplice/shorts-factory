@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "images": [
+  {
+   "image": "essais/cle_vitres/img/t0_50.png",
+   "attendu": "aucun personnage, seulement une voiture vide | il pleut à verse dans l'habitacle par la vitre baissée, sur le volant et le siège | la voiture, vue par sa vitre ouverte, la nuit",
+   "vu": {
+    "who": "no people are visible",
+    "what": "heavy rain falls inside or around a vehicle interior",
+    "where": "inside a dark vehicle, possibly a car or boat",
+    "focus": "the steering wheel and dashboard elements",
+    "meaning": "the scene depicts an abstract, moody interior during a rainstorm",
+    "unclear": "whether the rain is falling inside a cabin or if it's viewed through a windshield"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer accurately identified the empty dark vehicle and the heavy rain falling into the interior onto the steering wheel."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-flash-latest"
+   ]
+  },
+  {
+   "image": "essais/cle_vitres/img/t19_90.png",
+   "attendu": "quelqu'un qui tient sa clé de voiture | garde le bouton de verrouillage enfoncé, la clé envoie un signal à la voiture garée sous la pluie | dehors, la nuit, sous la pluie",
+   "vu": {
+    "who": "An unseen person holding a key fob",
+    "what": "A hand is pressing a button on a car key fob in the rain at night.",
+    "where": "Outside in the rain at night near a parked car",
+    "focus": "The car key fob",
+    "meaning": "The image wants you to understand how a car key fob interacts with a vehicle from a distance in the dark.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer accurately identified the person holding the key, the action of pressing the button in the rain, and the nighttime outdoor setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "essais/cle_vitres/img/t22_60.png",
+   "attendu": "aucun personnage, seulement la portière d'une voiture | vue en transparence, le mécanisme du lève-vitre (moteur orange) fait monter la vitre | une voiture dehors, la nuit, sous la pluie",
+   "vu": {
+    "who": "none",
+    "what": "An animation of a car door mechanism working in the rain.",
+    "where": "outdoors at night",
+    "focus": "the orange motor and gear symbol inside the car door",
+    "meaning": "The image illustrates how the internal mechanism of a car window works.",
+    "unclear": "the purpose of the dotted line extending across the car"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified that there are no characters, understood the window mechanism action, and recognized the outdoor nighttime setting with rain."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}
