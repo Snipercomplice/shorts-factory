@@ -1,0 +1,63 @@
+{
+ "id": "probleme-a-ta-place-0s",
+ "nom": "À 0 s, toi à ta place, au moment où ça va mal (ou en train de faire le geste faux)",
+ "type": "procede",
+ "etapes": [
+  2,
+  5
+ ],
+ "fonction": "Le spectateur se reconnaît avant tout mot : il est au volant ou la main sur l'objet, et quelque chose cloche déjà ; il reste pour savoir comment s'en sortir.",
+ "quand": "Toute image d'ouverture. Test au pitch : l'image seule à un juge aveugle, « où es-tu, qu'est-ce qui ne va pas ? ».",
+ "eviter": "Scène calme où rien ne cloche + question ; vue du ciel ; personnage vu de dos ou de loin ; partir du mécanisme ; quitter la situation dans les 3 premières secondes (volant v1).",
+ "exemples": [
+  "buée : pare-brise embué vu du siège",
+  "rétro dégivrage : le gant gratte le rétro avec une carte",
+  "clé morte : START + « KEY NOT DETECTED »",
+  "second frein : 50 mph, pédale au plancher",
+  "volant v1 vs v2 : même ouverture, v1 sort vers des ratons à 2 s (2,4 k), v2 reste sur la clé (80 k)"
+ ],
+ "sujets_pour": [
+  "geste_quotidien",
+  "bouton"
+ ],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.6,
+  "resume": "25 films revus image par image (26/11, non aveugle) : 9 gagnants sur 10 l'ont à 0 s ; 0 des 4 ratés récents (20 ou 30, voyant bleu, un seul rétro, main à midi) ni clé/vitres. Nécessaire, pas suffisant : 2e radiateur, boîte noire, jauge l'ont et ratent.",
+  "sources": [
+   "recherche/2026-11-26_ce_qui_fait_percer.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep44_jumpstart",
+   "en_ep46_garagewarmup",
+   "en_ep78_wheellock2",
+   "en_ep41_deadfob",
+   "en_ep87_defog",
+   "en_ep101_mirrordefrost",
+   "en_ep67_epbbrake",
+   "en_ep89_snowflake",
+   "en_ep96_backseat",
+   "en_ep53_hardpedal",
+   "en_ep54_frozenwipers",
+   "en_ep71_heater",
+   "en_ep91_blackbox"
+  ],
+  "sans": [
+   "en_ep92_odometer",
+   "en_ep103_twentythirty",
+   "en_ep104_bluelight",
+   "en_ep105_mirror",
+   "en_ep102_handontop",
+   "en_ep81_parkpawl",
+   "en_ep93_keygone",
+   "en_ep43_wheellock"
+  ],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-11-26"
+}
