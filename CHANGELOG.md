@@ -1,5 +1,5 @@
 # Historique
-- 26/11 : Reels « re-hook » (@robin_linkerpro) et « 3 questions » (@its.normss) décortiqués sur clarté et beauté : la beauté commune vient de 2-3 teintes + un accent, d'une lumière qui a une source, d'un objet à matière au centre et du vide ; fiche facture-trois-teintes-objet-matiere.
+- 26/11 : Reels « re-hook » (@robin_linkerpro) et « 3 questions » (@its.normss) et carrousel « 200 hooks » (@socialwithphilip) décortiqués sur le contenant sur clarté et beauté : la beauté commune vient de 2-3 teintes + un accent, d'une lumière qui a une source, d'un objet à matière au centre et du vide ; fiches facture-trois-teintes-objet-matiere et page-objet-familier, exemples ajoutés à trois fiches.
 - 26/11 : essai « Comment GUIDE » en légende sur les 2 prochains Reels validés (h 13:18) : exception à l'interdit du commentaire dans en_vigueur.json, fiche commente-pour-recevoir.
 - 26/11 : Reel @growithfanny (hooks, 117 k = 29 × sa médiane) décortiqué : confirme l'ouverture « problème du spectateur » de PR #619, test de première phrase au pitch, essai « Comment MANUAL » en légende proposé à h ; fiche commente-pour-recevoir.
 - 26/11 : routine (gel de production) : étiquettes et analyste relancés (médianes IG 55 % regardé, 1,0 ‰ partages, n = 74 ; abonnés 306) ; delta R&D posté dans #121.

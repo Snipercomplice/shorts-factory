@@ -47,3 +47,10 @@ Analyse du second : `recherche/reel_DdUXS0Ipk6Y/analyse.md` (@its.normss, 324 k 
 Différence qui compte pour nous : chez @its.normss l'objet **joue le mot** (pot SPICE, loupe pour « zoom in ») ; chez @robin_linkerpro il décore. Le premier a marché, le second non ; notre règle (l'objet porte le sens) va dans le sens du premier.
 Face à #619 : l'ouverture de @its.normss (« I wasted 97 videos ») est le problème du spectateur de sa niche, à 0 s : conforme.
 Pour le Canvas, la transposition la plus directe : nuit bleu marine #0E1621 + lumière orangée qui sort de l'objet (fiche nuit-eclairee-par-objet), crème #F4F1EA pour le texte, grain, vignette ; c'est déjà notre palette de marque, il s'agit de la tenir.
+
+## 3e pièce du lot : le carrousel Dfz4W30jVJk (@socialwithphilip, 13:31)
+Analyse : `recherche/post_Dfz4W30jVJk/analyse.md`. h : « analyse le contenant ». Il partage avec les deux Reels la palette réduite (noir / blanc), le gabarit tenu d'un bout à l'autre et un support à matière (carnet à spirale) ; il s'en écarte par la densité (fait pour être enregistré, pas compris en 2 s). Point commun des trois, hors facture : même niche (écrire des hooks) et même fin « Comment X ».
+
+## Ce qui entre dans la base (fiches réutilisables, aucune règle obligatoire)
+- nouvelle : facture-trois-teintes-objet-matiere (étape 6), page-objet-familier (étape 7) ;
+- exemples ajoutés : chaque-nom-son-image (l'objet joue le mot), nuit-eclairee-par-objet (lampes dans le champ), mots-qui-arrivent (mot clé stylé).
