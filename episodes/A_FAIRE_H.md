@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel « le mode caché des essuie-glaces » (`videos/essuie_mode/brouillon/EssuieMode_brouillon_v1.mp4`, 30,6 s, 3 prises de voix à côté) : dire « go » avec une heure, ou « tue les essuie-glaces » ; rien n'est programmé ; fil « Faire un Reel comme la pince, seul »
+- Reel « le mode caché des essuie-glaces » (`videos/essuie_mode/brouillon/EssuieMode_brouillon_v2.mp4`, 30,6 s, 3 prises de voix à côté) : dire « go » avec une heure, ou « tue les essuie-glaces » ; rien n'est programmé ; fil « Faire un Reel comme la pince, seul »
 - Reel « point mort : N ou D ? » (devine d'abord, sans voix, `videos/point_mort/PointMort_Instagram.mp4`, couverture prête, relu sans défaut grave) : dire « go » avec une heure (proposé mar. 24/11 18 h Bruxelles) ; rien n'est programmé ; fil « Essai Devine d'abord »
 - Reel « la sortie cachée des portes électriques » v2 (`videos/porte_secours/SortieCachee_v2_Instagram.mp4`, 28,8 s) : dire « go » avec une heure, ou « tue la porte » ; rien n'est programmé ; fil « Unifier la recette des Reels »
 - Reel « la sortie cachée des portes électriques » (`videos/porte_secours/SortieCachee_Instagram.mp4`, 28,8 s) : SUSPENDU le 21/11 18:35 (h : montage moins bon) ; Claude refait le montage, rien à faire pour h ; fil « Appliquer la science du partage à nos Reels »
