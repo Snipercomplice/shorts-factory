@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- La vitre qui redescend toute seule quand il gèle : image d'ouverture du pitch (27/11), au niveau final.
+     Vue de la place de la conductrice, de nuit, à la borne d'un parking : la vitre bute sur le joint givré et redescend.
+     Rendu : node tools/rendu_html.mjs essais/vitre_gel/pitch.html x --frames 0.4 --out /mnt/project-files/pitchs/vitre_gel -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+window.DUR = 2;
+let seed = 1; const rn = () => { seed = (seed * 16807) % 2147483647; return (seed & 0xffff) / 0x10000; };
+const poly = (pts, fill) => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill(); };
+const ell = (x, y, a, b, rot, fill) => { g.beginPath(); g.ellipse(x, y, a, b, rot, 0, TAU); g.fillStyle = fill; g.fill(); };
+function glow(x, y, r, col, a = 1) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+
+// Le bord haut de l'ouverture de la portière (joint), et la même forme descendue de dy pour le bord de la vitre.
+function edge(dy) { g.moveTo(96, 470 + dy); g.bezierCurveTo(300, 452 + dy, 520, 440 + dy, 690, 446 + dy); g.bezierCurveTo(820, 452 + dy, 930, 560 + dy, 1090, 800 + dy); }
+const DROP = 330;      // la vitre est redescendue d'une main
+
+function outside() {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#070D18'], [0.5, '#111B2B'], [1, '#0A0F17']]); g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.filter = 'blur(16px)';
+  // fond du parking : niveaux, néons froids, feux d'une voiture qui attend
+  rr(-40, 600, 1200, 26, 0, '#24364D'); rr(-40, 900, 1200, 30, 0, '#1C2A3D');
+  [[120, 560], [470, 560], [820, 560]].forEach(([x, y]) => rr(x, y, 190, 14, 6, '#BFD8F2'));
+  ell(980, 1180, 34, 22, 0, '#FF4433'); ell(880, 1180, 34, 22, 0, '#FF4433');
+  g.restore();
+  glow(930, 1180, 240, 'rgba(255,70,50,0.35)');
+  // sol mouillé gelé
+  g.fillStyle = lin(0, 1180, 0, 1500, [[0, '#18222F'], [1, '#0C1118']]); g.fillRect(0, 1230, 1080, 400);
+  // barrière : coffre et lisse rayée qui part vers l'avant de la voiture
+  g.save(); g.filter = 'blur(3px)';
+  rr(700, 880, 170, 640, 14, lin(700, 0, 870, 0, [[0, '#B9862A'], [1, '#6E4E18']]));
+  rr(716, 900, 138, 60, 8, '#2A2F38'); ell(785, 930, 16, 16, 0, '#FF3B2F'); glow(785, 930, 90, 'rgba(255,60,40,0.7)');
+  g.save(); g.translate(850, 1010); g.rotate(0.2);
+  rr(0, -26, 420, 52, 10, '#E9E6DE'); for (let i = 0; i < 6; i++) { g.fillStyle = '#C8362B'; g.beginPath(); g.moveTo(20 + i * 74, -26); g.lineTo(58 + i * 74, -26); g.lineTo(38 + i * 74, 26); g.lineTo(i * 74, 26); g.fill(); }
+  g.restore(); g.restore();
+  // la borne à tickets : la source de lumière de la scène
+  g.fillStyle = lin(210, 0, 590, 0, [[0, '#3B4658'], [0.5, '#56637A'], [1, '#2A3342']]); g.beginPath(); g.roundRect(210, 560, 380, 1100, 28); g.fill();
+  rr(190, 520, 420, 70, 20, '#1B222D');                                   // casquette
+  g.fillStyle = lin(0, 590, 0, 640, [[0, '#FFE2A8'], [1, '#FFB648']]); g.beginPath(); g.roundRect(240, 590, 320, 26, 10); g.fill();   // rampe de lumière
+  rr(250, 660, 300, 210, 14, '#0B1320'); rr(262, 672, 276, 186, 8, lin(0, 672, 0, 858, [[0, '#CFE9FF'], [1, '#7FB4E6']]));          // écran
+  rr(290, 704, 150, 16, 8, 'rgba(20,50,90,0.55)'); rr(290, 738, 210, 16, 8, 'rgba(20,50,90,0.4)'); rr(290, 772, 110, 16, 8, 'rgba(20,50,90,0.4)');
+  ell(480, 800, 26, 26, 0, 'rgba(20,50,90,0.5)');
+  rr(280, 930, 240, 50, 12, '#0B1320'); rr(296, 947, 208, 14, 7, '#3BE08A');                                                        // fente du ticket
+  ell(400, 1080, 54, 54, 0, '#1B222D'); ell(400, 1080, 40, 40, 0, rad(388, 1066, 4, 44, [[0, '#FFD28A'], [1, '#E07A1C']]));          // bouton
+  glow(400, 610, 520, 'rgba(255,190,110,0.5)'); glow(400, 765, 330, 'rgba(150,200,255,0.35)'); glow(400, 954, 120, 'rgba(60,230,140,0.45)');
+  // neige dehors
+  seed = 7; for (let i = 0; i < 70; i++) { const x = rn() * 1080, y = 380 + rn() * 1000, r = 1.5 + rn() * 3.5; ell(x, y, r, r, 0, `rgba(235,242,255,${0.2 + rn() * 0.45})`); }
+}
+
+function glass() {
+  g.save(); g.beginPath(); edge(DROP); g.lineTo(1090, 1400); g.lineTo(96, 1400); g.closePath(); g.clip();
+  g.fillStyle = lin(0, 780, 0, 1400, [[0, 'rgba(165,200,240,0.34)'], [0.35, 'rgba(120,155,200,0.22)'], [1, 'rgba(80,110,155,0.16)']]); g.fillRect(0, 0, 1080, 1920);
+  // reflets de l'habitacle
+  g.save(); g.globalAlpha = 0.07; g.fillStyle = '#FFFFFF'; poly([[160, 1400], [330, 760], [420, 760], [250, 1400]], '#FFFFFF'); poly([[330, 1400], [480, 760], [510, 760], [360, 1400]], '#FFFFFF'); g.restore();
+  // givre : bande sous le bord (c'est elle qui touche le joint), coins du bas
+  const frost = (cx, cy, rx, ry, n, sd, a) => { seed = sd; g.save(); g.filter = 'blur(10px)'; ell(cx, cy, rx, ry, 0, `rgba(214,230,246,${a})`); g.restore();
+    for (let i = 0; i < n; i++) { const an = rn() * TAU, d = Math.sqrt(rn()); const x = cx + Math.cos(an) * d * rx, y = cy + Math.sin(an) * d * ry; g.strokeStyle = `rgba(255,255,255,${0.25 + rn() * 0.5})`; g.lineWidth = 1 + rn() * 2.4; g.beginPath(); const L = 10 + rn() * 30, a2 = rn() * TAU; g.moveTo(x, y); g.lineTo(x + Math.cos(a2) * L, y + Math.sin(a2) * L); g.stroke(); } };
+  frost(250, 800, 190, 44, 120, 11, 0.5); frost(600, 786, 230, 40, 150, 12, 0.5); frost(920, 930, 190, 70, 120, 13, 0.45);
+  frost(130, 1330, 150, 150, 170, 14, 0.5); frost(1020, 1320, 170, 130, 150, 15, 0.45);
+  g.restore();
+  // échos du bord : la vitre vient de redescendre
+    seed = 17; for (let i = 0; i < 14; i++) { const x = 150 + rn() * 620, y0 = 520 + rn() * 60; g.strokeStyle = `rgba(215,232,250,${0.10 + rn() * 0.14})`; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, 760 - rn() * 40); g.stroke(); }
+  g.save(); g.beginPath(); edge(40); g.lineTo(1090, 1100); g.lineTo(96, 770); edge(DROP); g.clip();
+  g.fillStyle = lin(0, 500, 0, 800, [[0, 'rgba(170,205,240,0)'], [1, 'rgba(170,205,240,0.10)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  // le bord de la vitre : tranche épaisse qui accroche la lumière chaude de la borne
+  g.beginPath(); edge(DROP); g.strokeStyle = 'rgba(8,14,24,0.9)'; g.lineWidth = 28; g.stroke();
+  g.beginPath(); edge(DROP); g.strokeStyle = lin(96, 0, 1080, 0, [[0, 'rgba(175,205,235,0.85)'], [0.22, 'rgba(255,214,150,1)'], [0.5, 'rgba(255,230,190,1)'], [0.7, 'rgba(190,215,240,0.9)'], [1, 'rgba(150,180,215,0.7)']]); g.lineWidth = 16; g.stroke();
+  // bourrelet de glace posé sur la tranche
+  seed = 21; for (let i = 0; i < 40; i++) { const u = rn(); const x = 110 + u * 820; const y = 470 + DROP - 18 * Math.sin(u * 2.2) - 12 + (u > 0.68 ? (u - 0.68) * 330 : 0); ell(x, y - 4, 7 + rn() * 12, 4 + rn() * 7, 0, `rgba(238,246,255,${0.65 + rn() * 0.3})`); }
+}
+
+function seal() {
+  // habitacle au-dessus et autour de l'ouverture
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(1080, 0); g.lineTo(1080, 790); g.lineTo(1090, 800); edge(0);
+  g.beginPath(); g.moveTo(-10, -10); g.lineTo(1090, -10); g.lineTo(1090, 800); g.bezierCurveTo(930, 560, 820, 452, 690, 446); g.bezierCurveTo(520, 440, 300, 452, 96, 470); g.lineTo(96, 1400); g.lineTo(-10, 1400); g.closePath();
+  g.fillStyle = lin(0, 0, 0, 500, [[0, '#05080D'], [1, '#101722']]); g.fill();
+  // garniture : léger liseré éclairé par la borne
+  g.beginPath(); edge(-26); g.strokeStyle = 'rgba(255,200,130,0.10)'; g.lineWidth = 3; g.stroke();
+  g.strokeStyle = lin(0, 300, 0, 380, [[0, '#1C2532'], [1, '#0B1018']]); g.lineWidth = 26; g.lineCap = 'round'; g.beginPath(); g.moveTo(300, 372); g.quadraticCurveTo(300, 318, 350, 316); g.lineTo(590, 306); g.quadraticCurveTo(640, 304, 642, 356); g.stroke();
+  g.strokeStyle = 'rgba(255,205,140,0.16)'; g.lineWidth = 4; g.beginPath(); g.moveTo(350, 328); g.lineTo(590, 318); g.stroke();
+  // joint de caoutchouc
+  g.beginPath(); edge(0); g.strokeStyle = '#04070B'; g.lineWidth = 46; g.lineCap = 'round'; g.stroke();
+  g.beginPath(); g.moveTo(96, 470); g.lineTo(96, 1400); g.strokeStyle = '#04070B'; g.lineWidth = 40; g.stroke();
+  // givre et glace accumulés sur le joint
+  g.save(); g.filter = 'blur(5px)'; g.beginPath(); edge(14); g.strokeStyle = 'rgba(205,224,244,0.8)'; g.lineWidth = 30; g.stroke(); g.restore();
+  seed = 5; for (let i = 0; i < 330; i++) { const u = rn(); let x, y; if (u < 0.66) { x = 110 + (u / 0.66) * 580; y = 470 - 30 * Math.sin((u / 0.66) * 1.4) + 6; } else { const v = (u - 0.66) / 0.34; x = 690 + v * 400; y = 446 + 354 * Math.pow(v, 1.5); }
+    const r = 5 + rn() * 9; ell(x + rn() * 10, y + 4 + rn() * 22, r * 1.5, r * 0.8, rn() * 3, `rgba(${214 + rn() * 30},${230 + rn() * 20},250,${0.55 + rn() * 0.4})`); }
+  seed = 6; for (let i = 0; i < 110; i++) { const u = rn(); const x = 110 + u * 760, y = 462 + (u > 0.76 ? (u - 0.76) * 700 : -24 * Math.sin(u * 1.8)) + rn() * 34; g.strokeStyle = `rgba(255,255,255,${0.35 + rn() * 0.5})`; g.lineWidth = 1.5 + rn() * 2; const L = 8 + rn() * 22, an = rn() * TAU; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(an) * L, y + Math.sin(an) * L); g.stroke(); }
+  // petits glaçons
+  seed = 8; for (let i = 0; i < 9; i++) { const x = 170 + i * 62 + rn() * 20, y = 486 - 22 * Math.sin((x - 110) / 420), h = 22 + rn() * 40; g.fillStyle = 'rgba(225,238,252,0.85)'; g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.lineTo(x + 1, y + h); g.fill(); }
+  // la marque nette laissée par la vitre dans le givre, et les éclats qui tombent
+    seed = 9; for (let i = 0; i < 26; i++) { const x = 330 + rn() * 330, y = 500 + rn() * 250, r = 2.5 + rn() * 6; g.save(); g.translate(x, y); g.rotate(rn() * 3); g.fillStyle = `rgba(240,248,255,${0.5 + rn() * 0.5})`; g.fillRect(-r, -r * 0.6, 2 * r, 1.2 * r); g.restore(); g.strokeStyle = 'rgba(230,242,255,0.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - 8); g.lineTo(x, y - 30 - rn() * 30); g.stroke(); }
+}
+
+function doorPanel() {
+  g.fillStyle = lin(0, 1380, 0, 1920, [[0, '#1B2432'], [0.2, '#121923'], [1, '#080B10']]); g.beginPath(); g.moveTo(-10, 1392); g.bezierCurveTo(300, 1372, 800, 1372, 1090, 1400); g.lineTo(1090, 1930); g.lineTo(-10, 1930); g.fill();
+  g.beginPath(); g.moveTo(-10, 1392); g.bezierCurveTo(300, 1372, 800, 1372, 1090, 1400); g.strokeStyle = 'rgba(255,205,140,0.35)'; g.lineWidth = 5; g.stroke();
+  // lèche-vitre givré
+  seed = 31; for (let i = 0; i < 60; i++) { const x = rn() * 1080, y = 1378 + rn() * 12 + 8 * Math.sin(x / 340); ell(x, y, 8 + rn() * 14, 4 + rn() * 5, 0, `rgba(226,238,250,${0.3 + rn() * 0.4})`); }
+  // platine des lève-vitres
+  rr(120, 1500, 430, 170, 36, lin(0, 1500, 0, 1670, [[0, '#262F3D'], [1, '#141A24']]));
+  rr(165, 1530, 130, 86, 16, '#0A0E14'); rr(335, 1530, 130, 86, 16, '#0A0E14');
+  rr(350, 1546, 100, 52, 10, '#2B3442');
+}
+
+function mitten(x, y, rot, s, flip, ticket) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s * (flip ? -1 : 1), s);
+  const M1 = '#5B6372', M2 = '#3C434F', M3 = '#7D8696';
+  g.fillStyle = lin(-100, 300, 200, 900, [[0, '#B8352B'], [1, '#6E1A15']]); g.beginPath(); g.moveTo(-128, 300); g.lineTo(138, 300); g.lineTo(250, 1000); g.lineTo(-230, 1000); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 6; g.beginPath(); g.moveTo(30, 340); g.quadraticCurveTo(70, 600, 40, 900); g.stroke();
+  rr(-124, 226, 256, 92, 30, '#4A515E'); g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 4; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(-104 + i * 27, 232); g.lineTo(-104 + i * 27, 312); g.stroke(); }
+  if (ticket) { g.save(); g.translate(-96, -40); g.rotate(-0.42);
+    g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 18; rr(-82, -300, 164, 330, 8, lin(-82, 0, 82, 0, [[0, '#FFF3DC'], [1, '#E9E2D2']])); g.shadowBlur = 0; g.shadowColor = 'transparent';
+    rr(-82, -300, 164, 44, 8, '#2C5FB8'); rr(-58, -230, 116, 12, 6, 'rgba(30,40,60,0.55)'); rr(-58, -204, 80, 12, 6, 'rgba(30,40,60,0.4)');
+    for (let i = 0; i < 16; i++) rr(-60 + i * 7.6, -160, i % 3 ? 3 : 5, 70, 0, 'rgba(20,26,40,0.8)');
+    g.restore(); }
+  g.fillStyle = lin(-140, -160, 140, 240, [[0, M3], [0.5, M1], [1, M2]]);
+  g.beginPath(); g.moveTo(-108, 244); g.bezierCurveTo(-156, 120, -146, -60, -74, -132); g.bezierCurveTo(-10, -192, 104, -172, 128, -82); g.bezierCurveTo(152, 20, 142, 150, 118, 244); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 4; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-84 + i * 36, -120); g.quadraticCurveTo(-74 + i * 36, 60, -84 + i * 34, 230); g.stroke(); }
+  [[-30, -40], [50, -70], [70, 60], [-20, 100]].forEach(([fx, fy]) => { g.strokeStyle = 'rgba(240,244,250,0.75)'; g.lineWidth = 4; for (let k = 0; k < 3; k++) { const an = k * Math.PI / 3; g.beginPath(); g.moveTo(fx - Math.cos(an) * 14, fy - Math.sin(an) * 14); g.lineTo(fx + Math.cos(an) * 14, fy + Math.sin(an) * 14); g.stroke(); } });
+  g.fillStyle = lin(-200, 0, -100, 200, [[0, M3], [1, M2]]); g.beginPath(); g.ellipse(-138, 70, 48, 96, 0.5, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-100, 20); g.quadraticCurveTo(-84, 90, -104, 150); g.stroke();
+  g.restore();
+}
+
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#05080D'; g.fillRect(0, 0, 1080, 1920);
+  g.setTransform(1.2, 0, 0, 1.2, -108, -264);
+  outside(); glass(); seal(); doorPanel();
+  // la buée de sa respiration part vers l'ouverture
+  g.save(); g.filter = 'blur(22px)'; [[840, 700, 120], [930, 640, 90], [990, 590, 60]].forEach(([x, y, r]) => ell(x, y, r, r * 0.7, -0.4, 'rgba(225,235,248,0.10)')); g.restore();
+  // flocons qui entrent par l'ouverture
+  seed = 41; for (let i = 0; i < 16; i++) { const x = 150 + rn() * 800, y = 520 + rn() * 420, r = 3 + rn() * 5; ell(x, y, r, r, 0, `rgba(245,250,255,${0.6 + rn() * 0.4})`); }
+  mitten(850, 1200, -0.28, 0.8, false, true);     // main droite : le ticket qu'elle vient de prendre
+  mitten(330, 1650, 0.5, 0.56, true, false);       // main gauche : sur le bouton de la vitre
+};
+</script></body></html>
