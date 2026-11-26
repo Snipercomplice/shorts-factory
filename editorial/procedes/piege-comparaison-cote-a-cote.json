@@ -1,0 +1,54 @@
+{
+ "id": "piege-comparaison-cote-a-cote",
+ "nom": "Comparer côte à côte des petites choses (écran partagé, panneaux empilés, grille)",
+ "type": "piege",
+ "etapes": [
+  5,
+  6
+ ],
+ "fonction": "Le spectateur au téléphone ne sait pas quelle moitié regarder ni ce qui diffère : il ne comprend pas et part.",
+ "quand": "Toute comparaison (deux vitesses, deux rétros, trois positions, une statistique).",
+ "eviter": "Écran coupé en deux, panneaux empilés, grille d'icônes, objet clé plus petit qu'un tiers de l'image ; comparer dans le temps et dans le même cadre (avant, puis après).",
+ "exemples": [
+  "20 ou 30 : deux voies et deux petites voitures côte à côte (5,3 k, 0,3 ‰)",
+  "un seul rétro : deux rétros empilés (2,0 k)",
+  "main à midi : trois volants empilés (3,2 k)",
+  "voyant bleu : grille de 100 voitures puis deux routes côte à côte (2,3 k, 0 partage)",
+  "clé/vitres : les vitres montent sur une voiture minuscule au loin (tué par h)"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.6,
+  "resume": "4 ratés récents sur 4 en ont ; 0 des 10 gagnants (seule une carte de fin récapitulative chez garage et clé morte). Revue non aveugle du 26/11.",
+  "sources": [
+   "recherche/2026-11-26_ce_qui_fait_percer.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep103_twentythirty",
+   "en_ep105_mirror",
+   "en_ep102_handontop",
+   "en_ep104_bluelight"
+  ],
+  "sans": [
+   "en_ep44_jumpstart",
+   "en_ep46_garagewarmup",
+   "en_ep78_wheellock2",
+   "en_ep41_deadfob",
+   "en_ep87_defog",
+   "en_ep101_mirrordefrost",
+   "en_ep67_epbbrake",
+   "en_ep92_odometer",
+   "en_ep89_snowflake",
+   "en_ep96_backseat"
+  ],
+  "complet": false
+ },
+ "decision_h": "h 26/11 08:33 : « brouillon, je comprends rien »",
+ "statut": "actif",
+ "maj": "2026-11-26"
+}
