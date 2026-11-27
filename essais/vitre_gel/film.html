@@ -40,7 +40,9 @@ T.sweep0 = T.knock + 0.05; T.sweep1 = Math.max(T.sweep0 + 0.9, T.glass - 0.05);
 T.pullOn = T.pull + 0.12;                   // la commande est tirée et tenue
 T.push = Math.max(T.held, T.pullOn + 1.6);  // la vitre arrive au joint et pousse
 T.shut = T.closed + 0.04;                   // fermée
-T.gate = T.shut + 0.7;                      // la barrière se lève
+T.green = mot(/ticket/, 0, true) + 0.15;    // ticket pris : la barrière se lève, voyant vert ; elle n'a plus qu'à avancer
+T.flash = T.itself + 0.2;                   // premier appel de phares derrière : on l'attend
+T.gate = T.shut + 0.55;                     // vitre fermée : la voiture repart, le dehors glisse vers l'arrière
 
 // d(t) : de combien la vitre est descendue (0 = fermée). Segments [t0, t1, d0, d1, allure].
 const SEGS = (() => { const S = [[0, HIT0, 150, ICE, 'lin']]; let fin = Math.min(HIT0 + 0.95, T.tap1); S.push([HIT0, fin, ICE, DOWN, 'ease']);
@@ -109,17 +111,33 @@ function outsideStatic() {
   ell(400, 1080, 54, 54, 0, '#1B222D'); ell(400, 1080, 40, 40, 0, rad(388, 1066, 4, 44, [[0, '#D6E6F5'], [1, '#6F8FB0']]));
   glow(400, 610, 520, 'rgba(255,214,150,0.5)'); glow(400, 765, 330, 'rgba(150,200,255,0.35)'); glow(400, 954, 120, 'rgba(60,230,140,0.45)');
 }
+let OUT2 = null;
+function outsideNext() {       // ce qui arrive par la droite quand la voiture avance : le parking, ses néons, deux voitures garées
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#070D18'], [0.5, '#111B2B'], [1, '#0A0F17']]); g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.filter = 'blur(16px)'; rr(-40, 600, 1200, 26, 0, '#24364D'); rr(-40, 900, 1200, 30, 0, '#1C2A3D');
+  [[60, 560], [410, 560], [760, 560]].forEach(([x, y]) => rr(x, y, 190, 14, 6, '#BFD8F2')); g.restore();
+  g.fillStyle = lin(0, 1180, 0, 1500, [[0, '#18222F'], [1, '#0C1118']]); g.fillRect(0, 1230, 1080, 400);
+  g.save(); g.filter = 'blur(5px)';
+  [[150, '#3A4A63'], [640, '#4A3F46']].forEach(([x, c]) => { rr(x, 1090, 380, 150, 40, c); rr(x + 60, 1010, 250, 110, 36, c); rr(x + 82, 1026, 96, 66, 14, '#0E1622'); rr(x + 196, 1026, 96, 66, 14, '#0E1622'); ell(x + 80, 1240, 44, 44, 0, '#0A0E14'); ell(x + 300, 1240, 44, 44, 0, '#0A0E14'); });
+  g.restore(); glow(400, 560, 420, 'rgba(190,216,242,0.22)');
+}
+const drive = t => t < T.gate ? 0 : 520 * Math.pow(t - T.gate, 2) / (1 + 0.35 * (t - T.gate));   // elle accélère doucement
 function outside(t) {
+  const dx = drive(t);
+  if (dx > 0) { if (!OUT2) { OUT2 = document.createElement('canvas'); OUT2.width = 1080; OUT2.height = 1920; const keep = g; g = OUT2.getContext('2d'); outsideNext(); g = keep; }
+    g.drawImage(OUT2, 1078 - dx, 0, 1080, 1920); g.drawImage(OUT2, 2156 - dx, 0, 1080, 1920); }
+  g.save(); g.translate(-dx, 0);
   if (!OUT) { OUT = document.createElement('canvas'); OUT.width = 2160; OUT.height = 3840; const keep = g; g = OUT.getContext('2d'); g.scale(2, 2); outsideStatic(); g = keep; }
   g.drawImage(OUT, 0, 0, 1080, 1920);
   // feux de la voiture qui attend derrière la barrière : ils respirent
   const br = 0.3 + 0.06 * Math.sin(t * 2.1); glow(930, 1180, 240, 'rgba(255,70,50,1)', br); ell(980, 1180, 26, 15, 0, 'rgba(255,90,70,0.8)'); ell(884, 1180, 26, 15, 0, 'rgba(255,90,70,0.8)');
   // voyant du coffre : rouge, puis vert quand la barrière se lève
-  const open = ease(T.gate, T.gate + 1.1, t), vert = t > T.gate - 0.15;
+  const open = ease(T.green, T.green + 1.1, t), vert = t > T.green - 0.15;
   ell(785, 930, 16, 16, 0, vert ? '#39E487' : '#FF3B2F'); glow(785, 930, 90, vert ? 'rgba(60,230,140,1)' : 'rgba(255,60,40,1)', 0.7);
   // la lisse rayée : part vers l'avant de la voiture ; se lève à la fin (ressort amorti à l'arrêt)
-  g.save(); g.translate(850, 1010); g.rotate(0.2 - 1.32 * open - 0.05 * jolt(t, T.gate + 1.1, 1, 16, 5));
+  g.save(); g.translate(850, 1010); g.rotate(0.2 - 1.32 * open - 0.05 * jolt(t, T.green + 1.1, 1, 16, 5));
   rr(0, -26, 420, 52, 10, '#E9E6DE'); for (let i = 0; i < 6; i++) { g.fillStyle = '#C8362B'; g.beginPath(); g.moveTo(20 + i * 74, -26); g.lineTo(58 + i * 74, -26); g.lineTo(38 + i * 74, 26); g.lineTo(i * 74, 26); g.fill(); }
+  g.restore();
   g.restore();
   // neige dehors : tombe en biais, deux profondeurs
   for (let i = 0; i < 80; i++) { const sp = 60 + 110 * rnd(i * 3), x = ((rnd(i) * 1300 + t * (30 + 40 * rnd(i * 7))) % 1300) - 100, y = 380 + ((rnd(i * 5) * 1100 + t * sp) % 1100), r = 1.5 + 3.5 * rnd(i * 11); ell(x, y, r, r, 0, `rgba(235,242,255,${0.2 + 0.45 * rnd(i * 13)})`); }
@@ -228,7 +246,7 @@ function mitten(x, y, rot, s, flip, ticket) {
 }
 // main droite : rentre avec le ticket, sursaute aux rebonds, pose le ticket, balaie la glace du bord, puis s'écarte
 function rightHand(t, d) {
-  const K = [[0, [770, 1040, -0.4]], [1.3, [850, 1200, -0.28]], [T.tap1, [860, 1215, -0.26]], [T.dying, [870, 1230, -0.26]], [T.fine + 0.5, [980, 1700, -0.1]],
+  const K = [[0, [770, 1040, -0.4]], [1.3, [850, 1200, -0.28]], [T.green + 0.1, [905, 1340, -0.2]], [T.tap1, [900, 1330, -0.22]], [T.dying, [905, 1340, -0.22]], [T.fine + 0.5, [980, 1700, -0.1]],
     [T.release, [980, 1700, -0.1]], [T.sweep0, [215, edgeY(215) + DOWN + 118, -0.35]], [T.sweep1, [800, edgeY(800) + DOWN + 118, 0.3]], [T.clear, [930, 1330, 0.12]], [T.pull, [960, 1400, 0.1]], [VOIX.dur, [965, 1420, 0.1]]];
   const v = k => spline(K.map(c => [c[0], c[1][k]]), t);
   let x = v(0), y = v(1), rot = v(2);
@@ -272,8 +290,8 @@ function air(t, d) {
   if (o > 0.01) { [[840, 700, 120], [930, 640, 90], [990, 590, 60]].forEach(([x, y, r], i) => { const ph = (t * 0.35 + i * 0.3) % 1; g.fillStyle = rad(x - 60 * ph, y - 50 * ph, 0, r * (0.8 + 0.5 * ph), [[0, `rgba(225,235,248,${0.13 * o * Math.sin(ph * Math.PI)})`], [1, 'rgba(225,235,248,0)']]); g.fillRect(x - 300, y - 300, 600, 600); });
     for (let i = 0; i < 16; i++) { const ph = (rnd(i * 17) + t * (0.25 + 0.3 * rnd(i))) % 1, x = 150 + 800 * rnd(i * 3) + 60 * ph, y0 = edgeY(500) + 20, y = y0 + ph * Math.max(40, d + 120), r = 3 + 5 * rnd(i * 7); if (y < edgeY(x) + 10) continue; ell(x, y, r, r, 0, `rgba(245,250,255,${(0.6 + 0.4 * rnd(i * 5)) * o * (1 - ph * 0.6)})`); } }
 }
-function honk(t) { const a = [0, 0.24].reduce((m, o) => Math.max(m, ss(T.thought + o - 0.03, T.thought + o + 0.02, t) * (1 - ss(T.thought + o + 0.08, T.thought + o + 0.18, t))), 0); if (a < 0.01) return;
-  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(0, 0, 880, 0, [[0, `rgba(255,244,214,${0.34 * a})`], [1, 'rgba(255,244,214,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function honk(t) { const a = [T.flash, T.thought, T.thought + 0.36].reduce((m, o) => Math.max(m, ss(o - 0.02, o + 0.07, t) * (1 - ss(o + 0.14, o + 0.42, t))), 0); if (a < 0.01) return;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(0, 0, 880, 0, [[0, `rgba(255,244,214,${0.26 * a})`], [1, 'rgba(255,244,214,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
 
 // ---------- sous-titres mot à mot ----------
 const CLES = /itself|again|dying|fine|ice|trapped|fingers|knock|clear|hold|won't|anything|Closed|mechanic/i;
@@ -312,7 +330,7 @@ window.draw = function (t) {
 };
 window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, events: [
   { name: 'rise', t: 0 }, { name: 'hit', t: HIT0 }, { name: 'tap', t: T.tap1 }, { name: 'hit', t: T.hit1 }, { name: 'tap', t: T.tap2 }, { name: 'hit', t: T.hit2 },
-  { name: 'honk', t: T.thought }, { name: 'slow', t: T.fine + 0.3 }, { name: 'contact', t: T.contact }, { name: 'fingers', t: T.fingers }, { name: 'release', t: T.release },
+  { name: 'green', t: T.green }, { name: 'honk', t: T.flash }, { name: 'honk', t: T.thought }, { name: 'honk', t: T.thought + 0.36 }, { name: 'slow', t: T.fine + 0.3 }, { name: 'contact', t: T.contact }, { name: 'fingers', t: T.fingers }, { name: 'release', t: T.release },
   { name: 'sweep', t: T.sweep0 }, { name: 'sweep_end', t: T.sweep1 }, { name: 'pull', t: T.pullOn }, { name: 'push', t: T.push }, { name: 'shut', t: T.shut }, { name: 'gate', t: T.gate }, { name: 'end', t: VOIX.dur }]
   .concat(SEGS.flatMap(([t0, t1, d0, d1]) => { const n = d0 > d1 ? 'up' : d0 < d1 ? 'down' : 'strain'; return [{ name: n, t: t0 }, { name: n + '_end', t: t1 }]; })) });   // moteur de vitre, pour son.py
 </script></body></html>

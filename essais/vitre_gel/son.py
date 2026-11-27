@@ -6,7 +6,7 @@ Partition, lue dans timeline.json (événements du film) : parking de nuit (vent
 le haut-parleur du téléphone) ; moteur de lève-vitre à chaque montée et descente (up/down), qui peine au contact (strain) ;
 craquement de glace à chaque butée (hit) ; clic de commande (tap, pull) ; coup de klaxon derrière (honk) ; deux notes quand la
 voiture « voit » des doigts (fingers) ; moufle qui racle le bord (sweep) ; la vitre écrase le givre (push) ; clac de fermeture
-(shut) et le dehors s'étouffe d'un coup ; bip de la barrière (gate). Nappe de deux notes très basse sous la voix.
+(shut) et le dehors s'étouffe d'un coup ; bip de la barrière dès le ticket pris (green) ; la voiture repart (gate). Nappe de deux notes très basse sous la voix.
   node tools/rendu_html.mjs essais/vitre_gel/film.html /tmp/x.mp4 --timeline essais/vitre_gel/timeline.json --frames 0 --out /tmp/f
   python3 essais/vitre_gel/voix/montage.py <prise> && python3 essais/vitre_gel/son.py essais/vitre_gel/mix.wav"""
 import sys, os, subprocess
@@ -122,7 +122,7 @@ def main():
     for i, tt in enumerate(EV["tap"]): poser(fx, pan(clic(100 + i), -0.4), tt - 0.004, 0, None, -15, fi=0.0005, fo=0.03)
     poser(fx, pan(clic(110, 800), -0.4), e("pull") - 0.004, 0, None, -12, fi=0.0005, fo=0.03)
     # ---- on klaxonne derrière : deux coups brefs
-    poser(fx, pan(klaxon(0.28), -0.55), e("honk"), 0, None, -19); poser(fx, pan(klaxon(0.5), -0.55), e("honk") + 0.36, 0, None, -18)
+    for i, (dur, g) in enumerate([(0.22, -21), (0.28, -19), (0.5, -18)]): poser(fx, pan(klaxon(dur), -0.55), e("honk", i), 0, None, g)
     # ---- la preuve : au contact, un coup sourd ; « fingers » : deux notes ; relâche : le relais
     poser(fx, tock(150, 0.2), t_contact, 0, None, -12); poser(fx, glace(0.2, seed=120, grains=14), t_contact, 0, None, -16, fi=0.0005, fo=0.08)
     poser(fx, ping(880, 0.8, 5, 0.3), e("fingers") - 0.02, 0, None, -20); poser(fx, ping(1318, 0.9, 5, 0.3), e("fingers") + 0.09, 0, None, -22)
@@ -134,8 +134,16 @@ def main():
         poser(fx, pan(glace(0.09, seed=130 + k, grains=6, lo=2500, hi=9000), -0.3 + 0.1 * k), ts + (te - ts) * (0.12 + 0.13 * k), 0, None, -19, fi=0.0005, fo=0.04)
     # ---- fermée : clac, le dehors se tait ; la barrière : deux bips étouffés
     poser(fx, clac(), t_shut - 0.004, 0, None, -4, fi=0.0005, fo=0.2)
-    for k in range(2): poser(fx, pan(ping(1175, 0.16, 16, 0.2), 0.4), t_gate + 0.22 * k, 0, None, -26)
-    poser(fx, pan(moteur(1.3, 180, 190, seed=140), 0.4), t_gate + 0.1, 0, None, -38, fi=0.1, fo=0.3)
+    for k in range(2): poser(fx, pan(ping(1175, 0.16, 16, 0.2), 0.4), e("green") + 0.2 * k, 0, None, -20)       # ticket pris : la barrière bipe et se lève
+    poser(fx, pan(moteur(1.1, 180, 195, seed=140), 0.4), e("green") + 0.05, 0, None, -31, fi=0.1, fo=0.3)
+    # elle repart : le ralenti monte, les pneus roulent sur le sol gelé (étouffé : la vitre est fermée)
+    ng = N - int(t_gate * SR)
+    if ng > 0:
+        ug = np.arange(ng) / SR; ph = 2 * np.pi * np.cumsum(27.5 * (1 + 0.55 * ss(0, 1.6, ug))) / SR
+        rev = bande(sum(np.sin(k * ph + k * k) / k for k in range(1, 22)), 60, 800); rev /= rms(rev)
+        roul = bande(np.random.default_rng(150).standard_normal(ng), 300, 1100); roul /= rms(roul)
+        dep = (rev * db(-33) + roul * db(-36)) * (ss(0, 0.9, ug) * (1 - ss(ng / SR - 0.3, ng / SR, ug)))
+        amb[-ng:] += np.stack([dep, dep], 1)
     # ---- nappe : ré-la sous l'agacement, coupée au contact (on écoute la voiture), accord qui s'ouvre à la fermeture
     MB = VOIX_DB - 24
     musq = nappe([146.83, 220.0, 293.66], DUR, 2) * courbe([(0, MB), (t_contact - 0.4, MB), (t_contact, -80), (t_shut - 0.05, -80), (DUR, -80)], T)[:, None]
