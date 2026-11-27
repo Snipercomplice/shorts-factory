@@ -94,55 +94,57 @@ def main():
     # ---- dehors : vent de nuit (bande qui respire) ; il entre par la vitre ouverte, il s'étouffe d'un coup à la fermeture
     vent = bande(rng.standard_normal((N, 2)), 320, 2400) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.13 * T + 1) * np.sin(2 * np.pi * 0.31 * T))[:, None]; vent /= rms(vent)
     sourd = bande(vent, 300, 700); sourd /= rms(sourd)
-    ouvert = courbe([(0, -37), (t_shut - 0.6, -37), (t_shut - 0.08, -40), (t_shut - 0.03, -90), (DUR, -90)], T)
-    ferme = courbe([(0, -90), (t_shut - 0.02, -90), (t_shut + 0.05, -47), (DUR - 0.3, -47), (DUR, -90)], T)
+    ouvert = courbe([(0, -42), (t_shut - 0.6, -42), (t_shut - 0.08, -45), (t_shut - 0.03, -90), (DUR, -90)], T)
+    ferme = courbe([(0, -90), (t_shut - 0.02, -90), (t_shut + 0.05, -52), (DUR - 0.3, -52), (DUR, -90)], T)
     amb += vent * ouvert[:, None] + sourd * ferme[:, None]
     # ---- ralenti du moteur : battement grave + harmoniques au-dessus de 300 Hz (présent sur téléphone), constant
     ral = sum(np.sin(2 * np.pi * 27.5 * k * T + k * k) / k for k in range(1, 26)) * (1 + 0.1 * np.sin(2 * np.pi * 0.8 * T)); ral = bande(ral, 50, 900); ral /= rms(ral)
-    amb += np.stack([ral, ral], 1) * courbe([(0, -41), (DUR - 0.3, -41), (DUR, -90)], T)[:, None]
+    amb += np.stack([ral, ral], 1) * courbe([(0, -46), (DUR - 0.3, -46), (DUR, -90)], T)[:, None]
     # ---- lève-vitre : descentes (plus aigu, libre), montées (plus grave), effort au contact
     for i, t0 in enumerate(EV.get("up", [])):
-        t1 = EV["up_end"][i]; dernier = i == len(EV["up"]) - 1 and t1 > e("pull")
-        poser(fx, moteur(t1 - t0 - 0.05, 300, 285 if not dernier else 270, seed=20 + i), t0, 0, None, -25, fi=0.03, fo=0.03)   # se tait 50 ms avant la butée (contraste)
+        t1 = EV["up_end"][i]
+        if t1 - t0 < 0.3: continue          # montée trop courte pour s'entendre (elle retape pendant la redescente)
+        dernier = i == len(EV["up"]) - 1 and t1 > e("pull")
+        poser(fx, moteur(t1 - t0 - 0.05, 300, 285 if not dernier else 270, seed=20 + i), t0, 0, None, -36 if dernier else -33, fi=0.03, fo=0.03)   # se tait 50 ms avant la butée (contraste)
     for i, t0 in enumerate(EV.get("down", [])):
         t1 = EV["down_end"][i]
-        if t1 > t0 + 0.05: poser(fx, moteur(t1 - t0, 345, 330, seed=40 + i), t0, 0, None, -27, fi=0.03, fo=0.12)
+        if t1 > t0 + 0.05: poser(fx, moteur(t1 - t0, 345, 330, seed=40 + i), t0, 0, None, -34, fi=0.03, fo=0.12)
     for i, t0 in enumerate(EV.get("strain", [])):
-        poser(fx, moteur(EV["strain_end"][i] - t0, 285, 240, charge=1.0, seed=60 + i), t0, 0, None, -24, fi=0.02, fo=0.06)
+        poser(fx, moteur(EV["strain_end"][i] - t0, 285, 240, charge=1.0, seed=60 + i), t0, 0, None, -34, fi=0.02, fo=0.06)
     # la poussée finale : le moteur force dans le givre, la glace s'écrase en continu
     t_push = e("push")
-    poser(fx, moteur(t_shut - t_push - 0.07, 270, 215, charge=0.7, seed=70), t_push, 0, None, -26, fi=0.05, fo=0.03)
-    poser(fx, glace(t_shut - t_push - 0.07, seed=71, grains=int(60 * (t_shut - t_push)), lo=1200, hi=7000), t_push, 0, None, -21, fi=0.02, fo=0.03)
+    poser(fx, moteur(t_shut - t_push - 0.07, 270, 215, charge=0.7, seed=70), t_push, 0, None, -33, fi=0.05, fo=0.03)
+    poser(fx, glace(t_shut - t_push - 0.07, seed=71, grains=int(60 * (t_shut - t_push)), lo=1200, hi=7000), t_push, 0, None, -30, fi=0.02, fo=0.03)
     # ---- butées sur la glace du joint : craquement + petit choc ; puis le relais qui inverse
     for i, th in enumerate(EV["hit"]):
-        poser(fx, glace(0.26, seed=80 + i), th - 0.004, 0, None, -9 if i == 0 else -12, fi=0.0005, fo=0.08)
-        poser(fx, tock(210, 0.12), th, 0, None, -14)
+        poser(fx, glace(0.26, seed=80 + i), th - 0.004, 0, None, -8 if i == 0 else -14, fi=0.0005, fo=0.08)
+        poser(fx, tock(210, 0.12), th, 0, None, -12 if i == 0 else -17)
         poser(fx, clic(90 + i, 700), th + 0.09, 0, None, -22)
     # ---- commande : deux appuis agacés, puis la commande tirée et tenue
     for i, tt in enumerate(EV["tap"]): poser(fx, pan(clic(100 + i), -0.4), tt - 0.004, 0, None, -15, fi=0.0005, fo=0.03)
     poser(fx, pan(clic(110, 800), -0.4), e("pull") - 0.004, 0, None, -12, fi=0.0005, fo=0.03)
     # ---- on klaxonne derrière : deux coups brefs
-    for i, (dur, g) in enumerate([(0.22, -21), (0.28, -19), (0.5, -18)]): poser(fx, pan(klaxon(dur), -0.55), e("honk", i), 0, None, g)
+    for i, (dur, g) in enumerate([(0.22, -24), (0.28, -22), (0.5, -21)]): poser(fx, pan(klaxon(dur), -0.55), e("honk", i), 0, None, g)
     # ---- la preuve : au contact, un coup sourd ; « fingers » : deux notes ; relâche : le relais
     poser(fx, tock(150, 0.2), t_contact, 0, None, -12); poser(fx, glace(0.2, seed=120, grains=14), t_contact, 0, None, -16, fi=0.0005, fo=0.08)
     poser(fx, ping(880, 0.8, 5, 0.3), e("fingers") - 0.02, 0, None, -20); poser(fx, ping(1318, 0.9, 5, 0.3), e("fingers") + 0.09, 0, None, -22)
     poser(fx, clic(121, 700), t_release, 0, None, -18)
     # ---- la moufle fait tomber la glace : frottement + éclats qui tombent
     ts, te = e("sweep"), e("sweep_end")
-    poser(fx, pan(racle(te - ts), 0.1), ts, 0, None, -24, fi=0.05, fo=0.1)
+    poser(fx, pan(racle(te - ts), 0.1), ts, 0, None, -30, fi=0.05, fo=0.1)
     for k in range(7):
-        poser(fx, pan(glace(0.09, seed=130 + k, grains=6, lo=2500, hi=9000), -0.3 + 0.1 * k), ts + (te - ts) * (0.12 + 0.13 * k), 0, None, -19, fi=0.0005, fo=0.04)
+        poser(fx, pan(glace(0.09, seed=130 + k, grains=6, lo=2500, hi=9000), -0.3 + 0.1 * k), ts + (te - ts) * (0.12 + 0.13 * k), 0, None, -24, fi=0.0005, fo=0.04)
     # ---- fermée : clac, le dehors se tait ; la barrière : deux bips étouffés
     poser(fx, clac(), t_shut - 0.004, 0, None, -4, fi=0.0005, fo=0.2)
-    for k in range(2): poser(fx, pan(ping(1175, 0.16, 16, 0.2), 0.4), e("green") + 0.2 * k, 0, None, -20)       # ticket pris : la barrière bipe et se lève
-    poser(fx, pan(moteur(1.1, 180, 195, seed=140), 0.4), e("green") + 0.05, 0, None, -31, fi=0.1, fo=0.3)
+    for k in range(2): poser(fx, pan(ping(1175, 0.16, 16, 0.2), 0.4), e("green") + 0.2 * k, 0, None, -24)       # ticket pris : la barrière bipe et se lève
+    poser(fx, pan(moteur(1.1, 180, 195, seed=140), 0.4), e("green") + 0.05, 0, None, -36, fi=0.1, fo=0.3)
     # elle repart : le ralenti monte, les pneus roulent sur le sol gelé (étouffé : la vitre est fermée)
     ng = N - int(t_gate * SR)
     if ng > 0:
         ug = np.arange(ng) / SR; ph = 2 * np.pi * np.cumsum(27.5 * (1 + 0.55 * ss(0, 1.6, ug))) / SR
         rev = bande(sum(np.sin(k * ph + k * k) / k for k in range(1, 22)), 60, 800); rev /= rms(rev)
         roul = bande(np.random.default_rng(150).standard_normal(ng), 300, 1100); roul /= rms(roul)
-        dep = (rev * db(-33) + roul * db(-36)) * (ss(0, 0.9, ug) * (1 - ss(ng / SR - 0.3, ng / SR, ug)))
+        dep = (rev * db(-38) + roul * db(-40)) * (ss(0, 0.9, ug) * (1 - ss(ng / SR - 0.3, ng / SR, ug)))
         amb[-ng:] += np.stack([dep, dep], 1)
     # ---- nappe : ré-la sous l'agacement, coupée au contact (on écoute la voiture), accord qui s'ouvre à la fermeture
     MB = VOIX_DB - 24

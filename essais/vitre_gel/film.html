@@ -33,20 +33,27 @@ const T = {
   pull: mot(/pull/), hold: mot(/^hold/), held: mot(/^Now/), stop: mot(/stop/), anything: mot(/anything/, 0, true),
   closed: mot(/^Closed/), mech: mot(/mechanic/, 0, true),
 };
-T.hit1 = T.tap1 + 0.62; T.hit2 = T.tap2 + 0.62;
+const RISE = 560, FALL = 0.85;             // montée en px/s ; durée d'une redescente complète
+T.tap0 = mot(/^and$/);                      // « and my window goes back down » : elle rappuie, on revoit le rebond pendant la phrase
+T.hitB = T.tap0 + 0.07 + (DOWN - ICE) / RISE;
+T.hit1 = T.tap1 + 0.07 + (DOWN - ICE) / RISE;
+const UF = Math.min(1, Math.max(0.1, T.tap2 + 0.07 - T.hit1) / FALL), D1 = ICE + (DOWN - ICE) * UF * UF * (3 - 2 * UF);   // elle retape avant la fin de la redescente : la vitre repart d'où elle est
+T.hit2 = T.tap2 + 0.07 + (D1 - ICE) / RISE;
 T.contact = T.seal + 0.05;                  // gros plan : la glace de la vitre touche celle du joint
 T.release = T.fingersEnd + 0.25;
 T.sweep0 = T.knock + 0.05; T.sweep1 = Math.max(T.sweep0 + 0.9, T.glass - 0.05);
 T.pullOn = T.pull + 0.12;                   // la commande est tirée et tenue
-T.push = Math.max(T.held, T.pullOn + 1.6);  // la vitre arrive au joint et pousse
+T.push = Math.max(T.stop, T.pullOn + 1.6);  // la vitre arrive au joint et pousse
 T.shut = T.closed + 0.04;                   // fermée
-T.green = mot(/ticket/, 0, true) + 0.15;    // ticket pris : la barrière se lève, voyant vert ; elle n'a plus qu'à avancer
-T.flash = T.itself + 0.2;                   // premier appel de phares derrière : on l'attend
+T.green = 1.45;                                 // ticket pris : la barrière se lève, voyant vert ; elle n'a plus qu'à avancer
+T.flash = mot(/down/);                                       // premier appel de phares derrière : on l'attend
 T.gate = T.shut + 0.55;                     // vitre fermée : la voiture repart, le dehors glisse vers l'arrière
 
 // d(t) : de combien la vitre est descendue (0 = fermée). Segments [t0, t1, d0, d1, allure].
-const SEGS = (() => { const S = [[0, HIT0, 150, ICE, 'lin']]; let fin = Math.min(HIT0 + 0.95, T.tap1); S.push([HIT0, fin, ICE, DOWN, 'ease']);
-  [[T.tap1, T.hit1, T.tap2], [T.tap2, T.hit2, T.fine + 0.3]].forEach(([tap, hit, next]) => { S.push([tap + 0.07, hit, DOWN, ICE, 'lin']); S.push([hit, Math.min(hit + 0.85, next), ICE, DOWN, 'ease']); });
+const SEGS = (() => { const S = [[0, HIT0, 150, ICE, 'lin']]; S.push([HIT0, HIT0 + 0.95, ICE, DOWN, 'ease']);
+  S.push([T.tap0 + 0.07, T.hitB, DOWN, ICE, 'lin']); S.push([T.hitB, Math.min(T.hitB + FALL, T.tap1), ICE, DOWN, 'ease']);
+  S.push([T.tap1 + 0.07, T.hit1, DOWN, ICE, 'lin']); S.push([T.hit1, T.tap2 + 0.07, ICE, DOWN, 'ease', UF]);
+  S.push([T.tap2 + 0.07, T.hit2, D1, ICE, 'lin']); S.push([T.hit2, Math.min(T.hit2 + FALL, T.fine + 0.3), ICE, DOWN, 'ease']);
   S.push([T.fine + 0.3, T.contact, DOWN, ICE, 'slow']);                 // gros plan : approche qui ralentit sans s'arrêter
   S.push([T.contact, T.release, ICE - 3, ICE - 3, 'force']);            // le moteur force, la vitre tremble
   S.push([T.release, T.release + 0.8, ICE, DOWN, 'ease']);
@@ -55,9 +62,9 @@ const SEGS = (() => { const S = [[0, HIT0, 150, ICE, 'lin']]; let fin = Math.min
   return S; })();
 function drop(t) {
   let last = 150;
-  for (const [t0, t1, d0, d1, k] of SEGS) {
+  for (const [t0, t1, d0, d1, k, um] of SEGS) {
     if (t < t0) return last;
-    if (t < t1) { const u = (t - t0) / (t1 - t0);
+    if (t < t1) { const u = (t - t0) / (t1 - t0) * (um || 1);
       if (k === 'lin') return lerp(d0, d1, u);
       if (k === 'ease') return lerp(d0, d1, u * u * (3 - 2 * u));
       if (k === 'slow') return lerp(d0, d1, 1 - Math.pow(1 - u, 1.7));
@@ -68,15 +75,15 @@ function drop(t) {
   return last;
 }
 // la caméra : [zoom, point du monde placé en (540, 830)]
-const CAM_A = [1.2, 540, 912], CAM_B = [1.1, 540, 1100], CAM_C = [2.0, 500, 545], CAM_D = [1.75, 505, 560];
+const CAM_A = [1.2, 540, 912], CAM_B = [1.1, 540, 1100], CAM_C = [2.0, 500, 590], CAM_D = [1.75, 505, 605];
 const CAMK = [
   [0, [1.2, 540, 912]], [T.by - 1.2, CAM_A], [T.itself + 0.1, [1.32, 530, 860]],
   [T.tap1 - 0.1, CAM_B], [T.dying, CAM_B],
   [T.fine + 0.75, CAM_C], [T.release + 0.1, CAM_C],
   [T.knock + 0.1, [1.3, 520, 880]], [T.clear - 0.1, [1.25, 530, 900]],
   [T.pull + 0.05, CAM_B], [T.push - 0.5, CAM_B],
-  [T.push + 0.7, CAM_D], [T.shut + 0.25, CAM_D],
-  [T.shut + 1.15, CAM_A], [VOIX.dur, [1.3, 540, 900]],
+  [T.push + 0.7, CAM_D], [T.shut - 0.03, CAM_D],
+  [T.shut + 0.3, CAM_A], [T.shut + 1.2, CAM_A],      // le pic : la vitre claque, le cadre s'ouvre d'un coup [VOIX.dur, [1.3, 540, 900]],
 ];
 function cam(t) { const v = k => spline(CAMK.map(c => [c[0], c[1][k]]), t); return [v(0), v(1), v(2)]; }
 
@@ -132,8 +139,9 @@ function outside(t) {
   // feux de la voiture qui attend derrière la barrière : ils respirent
   const br = 0.3 + 0.06 * Math.sin(t * 2.1); glow(930, 1180, 240, 'rgba(255,70,50,1)', br); ell(980, 1180, 26, 15, 0, 'rgba(255,90,70,0.8)'); ell(884, 1180, 26, 15, 0, 'rgba(255,90,70,0.8)');
   // voyant du coffre : rouge, puis vert quand la barrière se lève
-  const open = ease(T.green, T.green + 1.1, t), vert = t > T.green - 0.15;
-  ell(785, 930, 16, 16, 0, vert ? '#39E487' : '#FF3B2F'); glow(785, 930, 90, vert ? 'rgba(60,230,140,1)' : 'rgba(255,60,40,1)', 0.7);
+  const open = ease(T.green, T.green + 1.1, t), vert = ease(T.green - 0.25, T.green + 0.15, t);
+  ell(785, 930, 16, 16, 0, '#FF3B2F'); glow(785, 930, 90, 'rgba(255,60,40,1)', 0.7 * (1 - vert));
+  if (vert > 0) { g.save(); g.globalAlpha = vert; ell(785, 930, 16, 16, 0, '#39E487'); g.restore(); glow(785, 930, 90, 'rgba(60,230,140,1)', 0.7 * vert); }
   // la lisse rayée : part vers l'avant de la voiture ; se lève à la fin (ressort amorti à l'arrêt)
   g.save(); g.translate(850, 1010); g.rotate(0.2 - 1.32 * open - 0.05 * jolt(t, T.green + 1.1, 1, 16, 5));
   rr(0, -26, 420, 52, 10, '#E9E6DE'); for (let i = 0; i < 6; i++) { g.fillStyle = '#C8362B'; g.beginPath(); g.moveTo(20 + i * 74, -26); g.lineTo(58 + i * 74, -26); g.lineTo(38 + i * 74, 26); g.lineTo(i * 74, 26); g.fill(); }
@@ -222,7 +230,7 @@ function doorPanel(t) {
   if (held > 0.01) { g.save(); g.globalAlpha = held; g.strokeStyle = ORANGE; g.lineWidth = 6; g.beginPath(); g.roundRect(338, 1520, 124, 104, 18); g.stroke(); g.restore(); glow(400, 1570, 120, 'rgba(255,107,26,1)', 0.35 * held); }
 }
 // 1 = commande tirée : deux impulsions brèves, puis tenue
-function pulled(t) { let p = 0; [T.tap1, T.tap2].forEach(a => { p = Math.max(p, ss(a - 0.05, a + 0.03, t) * (1 - ss(a + 0.12, a + 0.22, t))); }); return Math.max(p, ease(T.pullOn - 0.08, T.pullOn + 0.06, t) * (1 - ease(T.shut + 0.35, T.shut + 0.55, t))); }
+function pulled(t) { let p = 0; [T.tap0, T.tap1, T.tap2].forEach(a => { p = Math.max(p, ss(a - 0.05, a + 0.03, t) * (1 - ss(a + 0.12, a + 0.22, t))); }); return Math.max(p, ease(T.pullOn - 0.08, T.pullOn + 0.06, t) * (1 - ease(T.shut + 0.35, T.shut + 0.55, t))); }
 
 // ---------- les moufles (manteau rouge, tricot gris) ----------
 function mitten(x, y, rot, s, flip, ticket) {
@@ -246,11 +254,11 @@ function mitten(x, y, rot, s, flip, ticket) {
 }
 // main droite : rentre avec le ticket, sursaute aux rebonds, pose le ticket, balaie la glace du bord, puis s'écarte
 function rightHand(t, d) {
-  const K = [[0, [770, 1040, -0.4]], [1.3, [850, 1200, -0.28]], [T.green + 0.1, [905, 1340, -0.2]], [T.tap1, [900, 1330, -0.22]], [T.dying, [905, 1340, -0.22]], [T.fine + 0.5, [980, 1700, -0.1]],
+  const K = [[0, [770, 1040, -0.4]], [1.3, [850, 1200, -0.28]], [2.3, [905, 1340, -0.2]], [T.tap1, [900, 1330, -0.22]], [T.dying, [905, 1340, -0.22]], [T.fine + 0.5, [980, 1700, -0.1]],
     [T.release, [980, 1700, -0.1]], [T.sweep0, [215, edgeY(215) + DOWN + 118, -0.35]], [T.sweep1, [800, edgeY(800) + DOWN + 118, 0.3]], [T.clear, [930, 1330, 0.12]], [T.pull, [960, 1400, 0.1]], [VOIX.dur, [965, 1420, 0.1]]];
   const v = k => spline(K.map(c => [c[0], c[1][k]]), t);
   let x = v(0), y = v(1), rot = v(2);
-  [HIT0, T.hit1, T.hit2].forEach(h => { y += 14 * jolt(t, h, 1, 30, 7); });
+  [HIT0, T.hitB, T.hit1, T.hit2].forEach(h => { y += 14 * jolt(t, h, 1, 30, 7); });
   if (t > T.sweep0 && t < T.sweep1) { const xx = sweepX(t); x = xx; y = edgeY(xx) + d + 118 + 8 * Math.sin((t - T.sweep0) * 40); }
   mitten(x, y, rot, 0.8, false, t < T.fine + 0.5);
 }
@@ -290,8 +298,8 @@ function air(t, d) {
   if (o > 0.01) { [[840, 700, 120], [930, 640, 90], [990, 590, 60]].forEach(([x, y, r], i) => { const ph = (t * 0.35 + i * 0.3) % 1; g.fillStyle = rad(x - 60 * ph, y - 50 * ph, 0, r * (0.8 + 0.5 * ph), [[0, `rgba(225,235,248,${0.13 * o * Math.sin(ph * Math.PI)})`], [1, 'rgba(225,235,248,0)']]); g.fillRect(x - 300, y - 300, 600, 600); });
     for (let i = 0; i < 16; i++) { const ph = (rnd(i * 17) + t * (0.25 + 0.3 * rnd(i))) % 1, x = 150 + 800 * rnd(i * 3) + 60 * ph, y0 = edgeY(500) + 20, y = y0 + ph * Math.max(40, d + 120), r = 3 + 5 * rnd(i * 7); if (y < edgeY(x) + 10) continue; ell(x, y, r, r, 0, `rgba(245,250,255,${(0.6 + 0.4 * rnd(i * 5)) * o * (1 - ph * 0.6)})`); } }
 }
-function honk(t) { const a = [T.flash, T.thought, T.thought + 0.36].reduce((m, o) => Math.max(m, ss(o - 0.02, o + 0.07, t) * (1 - ss(o + 0.14, o + 0.42, t))), 0); if (a < 0.01) return;
-  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(0, 0, 880, 0, [[0, `rgba(255,244,214,${0.26 * a})`], [1, 'rgba(255,244,214,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function honk(t) { const a = [T.flash, T.thought, T.thought + 0.36].reduce((m, o) => Math.max(m, ss(o - 0.04, o + 0.14, t) * (1 - ss(o + 0.18, o + 0.5, t))), 0); if (a < 0.01) return;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(0, 0, 880, 0, [[0, `rgba(255,244,214,${0.2 * a})`], [1, 'rgba(255,244,214,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
 
 // ---------- sous-titres mot à mot ----------
 const CLES = /itself|again|dying|fine|ice|trapped|fingers|knock|clear|hold|won't|anything|Closed|mechanic/i;
@@ -317,19 +325,21 @@ function sousTitres(t) {
 // ---------- le film ----------
 window.draw = function (t) {
   const d = drop(t), [s, fx, fy] = cam(t);
-  let shake = 0; [HIT0, T.hit1, T.hit2].forEach(h => { shake += 7 * jolt(t, h, 1, 44, 9); }); shake += 9 * jolt(t, T.shut, 1, 36, 8);
+  let shake = 0; [HIT0, T.hitB, T.hit1, T.hit2].forEach(h => { shake += 7 * jolt(t, h, 1, 44, 9); }); shake += 9 * jolt(t, T.shut, 1, 36, 8);
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#05080D'; g.fillRect(0, 0, 1080, 1920);
   g.setTransform(s, 0, 0, s, 540 - s * fx, 830 - s * fy + shake);
   outside(t); glass(t, d); air(t, d); seal(t);
-  chips(t, HIT0, 26, 100); chips(t, T.hit1, 20, 200); chips(t, T.hit2, 16, 300); chips(t, T.contact, 8, 400, 392, 610, 0.5); chips(t, T.shut - 0.5, 14, 500, 300, 700, 0.7); chips(t, T.shut, 22, 600, 250, 760, 1.2);
+  chips(t, HIT0, 26, 100); chips(t, T.hitB, 20, 150); chips(t, T.hit1, 20, 200); chips(t, T.hit2, 16, 300); chips(t, T.contact, 8, 400, 392, 610, 0.5); chips(t, T.shut - 0.5, 14, 500, 300, 700, 0.7); chips(t, T.shut, 22, 600, 250, 760, 1.2);
   proof(t, d);
+  { const k = t - T.shut; if (k > -0.02 && k < 0.5) { const a = ss(-0.02, 0.03, k) * (1 - ss(0.05, 0.5, k));          // seul éclair du film : le givre éclate le long du joint
+      glow(520, 470, 900, 'rgba(255,236,200,1)', 0.42 * a); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(255,240,214,${0.08 * a})`; g.fillRect(-400, -400, 1900, 2800); g.restore(); } }
   doorPanel(t); honk(t);
   rightHand(t, d); leftHand(t);
   // fermée : le dehors s'assourdit, un voile froid passe sur toute la vitre
   sousTitres(t);
 };
 window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, events: [
-  { name: 'rise', t: 0 }, { name: 'hit', t: HIT0 }, { name: 'tap', t: T.tap1 }, { name: 'hit', t: T.hit1 }, { name: 'tap', t: T.tap2 }, { name: 'hit', t: T.hit2 },
+  { name: 'rise', t: 0 }, { name: 'hit', t: HIT0 }, { name: 'tap', t: T.tap0 }, { name: 'hit', t: T.hitB }, { name: 'tap', t: T.tap1 }, { name: 'hit', t: T.hit1 }, { name: 'tap', t: T.tap2 }, { name: 'hit', t: T.hit2 },
   { name: 'green', t: T.green }, { name: 'honk', t: T.flash }, { name: 'honk', t: T.thought }, { name: 'honk', t: T.thought + 0.36 }, { name: 'slow', t: T.fine + 0.3 }, { name: 'contact', t: T.contact }, { name: 'fingers', t: T.fingers }, { name: 'release', t: T.release },
   { name: 'sweep', t: T.sweep0 }, { name: 'sweep_end', t: T.sweep1 }, { name: 'pull', t: T.pullOn }, { name: 'push', t: T.push }, { name: 'shut', t: T.shut }, { name: 'gate', t: T.gate }, { name: 'end', t: VOIX.dur }]
   .concat(SEGS.flatMap(([t0, t1, d0, d1]) => { const n = d0 > d1 ? 'up' : d0 < d1 ? 'down' : 'strain'; return [{ name: n, t: t0 }, { name: n + '_end', t: t1 }]; })) });   // moteur de vitre, pour son.py
