@@ -1,4 +1,5 @@
 # Historique
+- 27/11 : Reel « vitre qui redescend au gel » (en_ep106_windowbounce, essai au schéma 1/20) publié sur décision de h contre l'avis du relecteur séparé (test des freins) ; sortie 15:00 Bruxelles, pronostic dans #121.
 - 27/11 : routine (gel de production) : étiquettes et analyste relancés (médianes IG 55 % regardé, 1,0 ‰ partages, n = 76 ; abonnés 319) ; delta R&D posté dans #121.
 - 26/11 : Reels « re-hook » (@robin_linkerpro), « 3 questions » (@its.normss) et carrousel « 200 hooks » (@socialwithphilip) décortiqués sur le contenant (clarté, beauté) : la beauté commune vient de 2-3 teintes + un accent, d'une lumière qui a une source, d'un objet à matière au centre et du vide ; fiches facture-trois-teintes-objet-matiere et page-objet-familier, exemples ajoutés à trois fiches.
 - 26/11 : essai « Comment GUIDE » en légende sur les 2 prochains Reels validés (h 13:18) : exception à l'interdit du commentaire dans en_vigueur.json, fiche commente-pour-recevoir.
