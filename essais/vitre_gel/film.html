@@ -143,14 +143,15 @@ const sweepX = t => t < T.sweep0 ? 0 : lerp(215, 800, ease(T.sweep0, T.sweep1, t
 function glass(t, d) {
   if (!FROST) { FROST = document.createElement('canvas'); FROST.width = 2160; FROST.height = 3840; const keep = g; g = FROST.getContext('2d'); g.scale(2, 2); frostLayer(); g = keep; }
   g.save(); g.beginPath(); edge(d); g.lineTo(1090, 1400); g.lineTo(96, 1400); g.closePath(); g.clip();
-  g.fillStyle = lin(0, 470 + d, 0, 1400, [[0, 'rgba(165,200,240,0.34)'], [0.35, 'rgba(120,155,200,0.22)'], [1, 'rgba(80,110,155,0.16)']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = lin(0, 470 + d, 0, 1400, [[0, 'rgba(196,220,246,0.60)'], [0.12, 'rgba(170,200,236,0.44)'], [0.4, 'rgba(140,172,214,0.34)'], [1, 'rgba(110,140,184,0.30)']]); g.fillRect(0, 0, 1080, 1920);
   g.save(); g.globalAlpha = 0.07; poly([[160, 1400], [330, 760], [420, 760], [250, 1400]], '#FFFFFF'); poly([[330, 1400], [480, 760], [510, 760], [360, 1400]], '#FFFFFF'); g.restore();
   g.drawImage(FROST, 0, d, 1080, 1920);
   g.restore();
   // la tranche : épaisse, elle accroche la lumière de la borne (seul orange du décor)
   g.lineCap = 'round';
-  g.beginPath(); edge(d); g.strokeStyle = 'rgba(8,14,24,0.9)'; g.lineWidth = 28; g.stroke();
-  g.beginPath(); edge(d); g.strokeStyle = lin(96, 0, 1080, 0, [[0, 'rgba(175,205,235,0.85)'], [0.2, 'rgba(255,196,120,1)'], [0.5, 'rgba(255,214,150,1)'], [0.7, 'rgba(190,215,240,0.9)'], [1, 'rgba(150,180,215,0.7)']]); g.lineWidth = 16; g.stroke();
+  g.beginPath(); edge(d); g.strokeStyle = 'rgba(8,14,24,0.9)'; g.lineWidth = 32; g.stroke();
+  g.save(); g.filter = 'blur(14px)'; g.globalCompositeOperation = 'lighter'; g.beginPath(); edge(d); g.strokeStyle = 'rgba(255,150,60,0.55)'; g.lineWidth = 30; g.stroke(); g.restore();
+  g.beginPath(); edge(d); g.strokeStyle = lin(96, 0, 1080, 0, [[0, 'rgba(175,205,235,0.85)'], [0.2, 'rgba(255,196,120,1)'], [0.5, 'rgba(255,214,150,1)'], [0.7, 'rgba(190,215,240,0.9)'], [1, 'rgba(150,180,215,0.7)']]); g.lineWidth = 20; g.stroke();
   // bourrelet de glace : chaque grain tient jusqu'au passage de la moufle, puis tombe
   const sx = sweepX(t);
   LUMPS.forEach(L => { let x = L.x, y = edgeY(L.x) + d - 12 - (L.big ? 6 : 0), a = L.a, rot = 0;
@@ -260,7 +261,7 @@ function proof(t, d) {
   if (m > 0.35) { const k = a * (m - 0.35) / 0.65, yP = edgeY(497) + d + 118;                 // la paume et le pouce : une main, pas quatre bâtons
     g.globalAlpha = k; g.fillStyle = 'rgba(255,107,26,0.13)'; g.strokeStyle = 'rgba(255,140,60,0.85)'; g.lineWidth = 3;
     g.beginPath(); g.moveTo(360, yP); g.lineTo(634, yP - 6); g.quadraticCurveTo(650, yP + 150, 600, yP + 262); g.lineTo(400, yP + 262); g.quadraticCurveTo(350, yP + 150, 360, yP); g.fill(); g.stroke();
-    g.beginPath(); g.ellipse(322, yP + 150, 30, 74, 0.5, 0, TAU); g.fill(); g.stroke(); g.globalAlpha = 1; }
+    g.beginPath(); g.ellipse(340, yP + 138, 30, 78, 0.42, 0, TAU); g.fill(); g.stroke(); g.globalAlpha = 1; }
   g.restore();
   glow(497, edgeY(497) + d + 20, 260, 'rgba(255,107,26,1)', 0.16 * a * m);
 }
