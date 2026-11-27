@@ -312,5 +312,6 @@ window.draw = function (t) {
 window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, events: [
   { name: 'rise', t: 0 }, { name: 'hit', t: HIT0 }, { name: 'tap', t: T.tap1 }, { name: 'hit', t: T.hit1 }, { name: 'tap', t: T.tap2 }, { name: 'hit', t: T.hit2 },
   { name: 'honk', t: T.thought }, { name: 'slow', t: T.fine + 0.3 }, { name: 'contact', t: T.contact }, { name: 'fingers', t: T.fingers }, { name: 'release', t: T.release },
-  { name: 'sweep', t: T.sweep0 }, { name: 'sweep_end', t: T.sweep1 }, { name: 'pull', t: T.pullOn }, { name: 'push', t: T.push }, { name: 'shut', t: T.shut }, { name: 'gate', t: T.gate }, { name: 'end', t: VOIX.dur }] });
+  { name: 'sweep', t: T.sweep0 }, { name: 'sweep_end', t: T.sweep1 }, { name: 'pull', t: T.pullOn }, { name: 'push', t: T.push }, { name: 'shut', t: T.shut }, { name: 'gate', t: T.gate }, { name: 'end', t: VOIX.dur }]
+  .concat(SEGS.flatMap(([t0, t1, d0, d1]) => { const n = d0 > d1 ? 'up' : d0 < d1 ? 'down' : 'strain'; return [{ name: n, t: t0 }, { name: n + '_end', t: t1 }]; })) });   // moteur de vitre, pour son.py
 </script></body></html>
