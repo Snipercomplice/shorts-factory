@@ -1,4 +1,6 @@
 # Historique
+- 28/11 : routine (gel de production) : étiquettes et analyste relancés (médianes IG 55 % regardé, 1,0 ‰ partages, n = 76 ; abonnés 328) ; delta R&D posté dans #121.
+- 27/11 : Reel « vitre au gel » en ligne (IG 14:50, FB 15:00 Bruxelles) ; durée ajoutée à mesures/durees_reels.csv, nom court dans en_vigueur.json.
 - 27/11 : recherche « bon sujet, bon récit, bon montage : ce qui est prouvé » (`recherche/2026-11-27_bon_sujet_recit_montage.md`, calculs refaisables à côté) : sept lectures du dépôt contestées sur les chiffres bruts, sept actions soumises à h ; aucune règle changée.
 - 27/11 : Reel « vitre qui redescend au gel » (en_ep106_windowbounce, essai au schéma 1/20) publié sur décision de h contre l'avis du relecteur séparé (test des freins) ; sortie 15:00 Bruxelles, pronostic dans #121.
 - 27/11 : routine (gel de production) : étiquettes et analyste relancés (médianes IG 55 % regardé, 1,0 ‰ partages, n = 76 ; abonnés 319) ; delta R&D posté dans #121.

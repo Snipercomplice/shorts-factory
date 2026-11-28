@@ -1,8 +1,8 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (27/11 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (28/11 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
 Médianes : % regardé 55 %, partages 1.0 ‰ (n = 76).
-Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas encore à l'âge (hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
+Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas encore à l'âge (ep106_windowbounce, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
 
 | Épisode | H+ | vues | % regardé | partages ‰ | enreg. ‰ | notes des juges |
 |---|---|---|---|---|---|---|
@@ -11,9 +11,9 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas enc
 | ep09_warmup | 24 | 2,207 | 51 % | 1.8 | 0.0 | sta 5.1 |
 | ep101_mirrordefrost | 24 | 41,715 |  | 8.2 | 3.9 |  |
 | ep102_handontop | 24 | 3,148 | 51 % | 1.3 | 1.3 | sta 5.1 |
-| ep103_twentythirty | 24 | 5,403 | 63 % | 0.2 | 0.2 |  |
-| ep104_bluelight | 24 | 2,303 | 56 % | 0.0 | 0.4 |  |
-| ep105_mirror | 24 | 2,113 | 49 % | 0.9 | 0.9 |  |
+| ep103_twentythirty | 24 | 5,403 | 63 % | 0.2 | 0.2 | sta 6.3 |
+| ep104_bluelight | 24 | 2,303 | 56 % | 0.0 | 0.4 | sta 5.6 |
+| ep105_mirror | 24 | 2,113 | 49 % | 0.9 | 0.9 | sta 4.9 |
 | ep10_abs | 24 | 2,672 | 61 % | 0.0 | 0.4 | sta 6.1 |
 | ep11_airbag | 24 | 2,854 | 52 % | 1.4 | 0.7 | sta 5.2 pla 9 vid 6 |
 | ep12_startstop | 24 | 2,292 | 46 % | 1.3 | 3.5 | sta 4.6 |
@@ -129,7 +129,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas enc
 | creneau = C | 11 | 50 % | 1.3 | 2,244 |
 | creneau = H | 30 | 56 % | 1.5 | 2,648 |
 
-**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 319 le 2026-11-27.
+**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 328 le 2026-11-28.
 - 2026-11-03 : +1 (total 14)
 - 2026-11-04 : +0 (total 14)
 - 2026-11-05 : +1 (total 15)
@@ -154,6 +154,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas enc
 - 2026-11-24 : +15 (total 289)
 - 2026-11-25 : +14 (total 303)
 - 2026-11-26 : +12 (total 315)
-- 2026-11-27 : +4 (total 319)
+- 2026-11-27 : +12 (total 327)
+- 2026-11-28 : +1 (total 328)
 
 <!-- analyste:fin -->
