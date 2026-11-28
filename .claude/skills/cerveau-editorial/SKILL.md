@@ -16,6 +16,9 @@ Fonctionnement visé : **Claude explore → Claude sélectionne → Claude réal
 > un test chacune ; lieu, point de vue et tournure libres). Là où ce skill cite « six temps », « § 1 », « § 5 », « pitch de
 > 8 lignes » ou « verdict des 5 Reels », lire l'étape correspondante de la chaîne : le pitch = étapes 1-2 (phrase, image
 > d'ouverture dessinée, première phrase), jugé par h ; verdict sur 8 Reels. Quand une étape ci-dessous contredit la recette, la recette gagne.
+> **Révision du 28/11 (h : « Je te fais confiance pour concocter la meilleure recette ») :** le pitch porte aussi les trois réponses du sujet
+> (qui le vit cette semaine, ce qu'il perd, à qui il l'envoie) et la question du pari, posée à h sans la réponse ; l'ouverture tient en trois
+> fonctions (contexte, raison de rester, contre-pied) ; chaque Reel suit les vérifications de la recette (pronostics, H+3, H+6, H+24) ; verdict sur 20 Reels.
 
 ## La mission
 

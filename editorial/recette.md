@@ -1,7 +1,9 @@
-# La recette des Reels, en une seule chaîne (EN TEST depuis le 21/11/2026 20:06 Bruxelles, h : « ok , go test comme ca »)
+# La recette des Reels, en une seule chaîne (EN TEST depuis le 21/11/2026 20:06 Bruxelles, h : « ok , go test comme ca » ; révisée le 28/11/2026)
 
 Demande de h (21/11 20:03 Bruxelles) : « tu peux pas tout allier pour en faire justement une recette et pas des ingrédients séparés ? »
 Elle remplace la recette du 17/11 (`archive/recette_2026-11-17.md` : R1-R5, T1-T7, gabarit du pitch, annexes chiffrées), résumée dans `en_vigueur.json`. Une règle nouvelle entre dans une étape ou n'entre pas.
+
+**Révision du 28/11** (h 13:06 Bruxelles : « Je te fais confiance pour concocter la meilleure recette , et applique tes vvérifications sur le prochain reel , pour vérifier. » ; 13:07 : « il faut aussi le triple hook , les relances , jouer avec le cereau du spectateur »). La chaîne et la phrase qui tient tout restent. Le contenu des étapes suit maintenant le recalcul du 27/11 sur nos chiffres bruts (`../recherche/2026-11-27_bon_sujet_recit_montage.md`) ; le triple hook entre à l'étape 2, le pari du spectateur à l'étape 3, la relance à l'étape 4 ; la ligne « Mesure » devient une suite de vérifications écrites sur chaque Reel. Le niveau de preuve de chaque ajout est donné plus bas : la plupart sont faibles, et c'est le prochain lot de Reels qui tranche.
 
 ## Le défaut qu'elle corrige
 La recette du 17/11 était une pile : R1-R5, T1-T7, envoi sans consigne, assemblage en 4 points, puis les six fonctions Kallaway. Chaque
@@ -19,12 +21,12 @@ Tout le reste est une conséquence de cette phrase. Un Reel qu'on ne peut pas ra
 ## Les six étapes, dans l'ordre
 | # | On fabrique | Le test, un seul | Raté = | Ce que l'étape donne à la suivante |
 |---|---|---|---|---|
-| 1 | **Le sujet** : un truc que fait la voiture et que le conducteur ignore, avec un enjeu (corps, panne sur place, argent) et une source primaire | « Est-ce que je montrerais mon téléphone à quelqu'un pour ça ? » La réponse doit étonner même si l'objet est connu | le sujet se note, il ne meurt pas d'office : **fort** (oui net) ou **moyen** (oui tiède). Faux, sans source ou sans enjeu : tué. Un sujet moyen passe si l'on sait déjà comment le raconter (voir ci-dessous) | la phrase « regarde, ta voiture fait ça » et la note fort / moyen |
-| 2 | **Le moment** : la seconde où le problème arrive, vue de là où on le vit le mieux (au volant, sous le capot, dehors, à la pompe, sur le siège passager) | Une image suffit pour être dedans : un vrai lieu, l'objet en cause, le problème déjà en cours, sans que l'image donne la réponse | on change de moment ou de point de vue, pas de sujet | l'image d'ouverture et la question que le spectateur se pose |
-| 3 | **La croyance** : ce que la narratrice a fait pendant des années, dit en « je » | Le spectateur se dit « moi aussi » ; personne ne lui prête une faute | le spectateur dit « je sais » et rien ne bascule : retour à 1 (sujet connu = tourner, voir ci-dessous) | la fausse solution, à jouer à l'image |
-| 4 | **La preuve** : on entre dans l'objet, il change d'état deux fois (la fausse solution échoue, le vrai mécanisme apparaît) | Son coupé, chaque tranche de 5 s se décrit par un verbe : monte, gèle, serre, lâche | on redessine la preuve, on n'ajoute pas de texte | le geste devient évident |
-| 5 | **Le geste et son résultat** : un seul geste, le résultat se voit tout de suite, puis coupe en moins de 1,5 s | La question de l'étape 2 se ferme ici et pas avant | on raccourcit ce qui précède | la dernière image |
-| 6 | **La peau** : la voix (une amie ; repère 65-80 mots, 27-30 s, à ajuster au Reel), le décor (le lieu de l'étape 2, dessiné au niveau de nos Reels qui ont percé), le son (une ambiance, 2-3 sons nets), l'orange sur le seul objet clé, 2 textes à l'écran au plus | Planche côte à côte avec deux ou trois gagnants de formes différentes (pince, garage, volant v2, clé morte, buée), choisis parce qu'ils ressemblent à CE Reel : il tient à côté d'eux, sans les copier | on redessine avant de montrer | le film |
+| 1 | **Le sujet** : un truc que fait la voiture et que le conducteur ignore, avec une source primaire et trois réponses écrites. **Qui** vit cette situation cette semaine (saison, météo du public, part des conducteurs) ; **ce qu'il perd** s'il l'ignore (corps, panne sur place, argent) ; **à qui** il l'enverrait, avec la phrase qu'il écrirait | « Est-ce que je montrerais mon téléphone à quelqu'un pour ça ? » La réponse doit étonner même si l'objet est connu | le sujet se note, il ne meurt pas d'office : **fort** (oui net) ou **moyen** (oui tiède). Faux, sans source ou sans enjeu : tué. Hors saison : rangé avec la date où il revient. Un sujet moyen passe si l'on sait déjà comment le raconter (voir ci-dessous) | la phrase « regarde, ta voiture fait ça », la note fort / moyen, la phrase d'envoi (elle ne se dit jamais dans le film) |
+| 2 | **Le moment, ouvert en trois fonctions (triple hook)** : la seconde où le problème arrive, vue de là où on le vit le mieux (au volant, sous le capot, dehors, à la pompe, sur le siège passager). **Contexte** : à 0 s, l'objet en cause en gros plan dans un vrai lieu, le problème déjà en cours, compris son coupé. **Raison de rester** : la première phrase en donne une, prise dans la famille qui sert ce Reel (douleur reconnue, preuve ou chiffre, bénéfice, surprise). **Contre-pied** : avant 5 s, l'image ou la phrase contredit ce que le spectateur attend, et la question s'ouvre | L'image d'ouverture et les deux premières phrases, lues seules : on sait de quoi il s'agit, on a une raison de rester, quelque chose vient d'être contredit, et la réponse reste cachée | on change de moment, de point de vue ou de famille, pas de sujet | l'image d'ouverture et la question que le spectateur se pose |
+| 3 | **La croyance, qui est le pari du spectateur** : ce que la narratrice a fait pendant des années, dit en « je ». Le spectateur aurait fait pareil : il parie avec elle avant la preuve, sans qu'on le lui demande | Le spectateur se dit « moi aussi » ; personne ne lui prête une faute. Au pitch, la question est posée à h sans la réponse et h écrit son pari : s'il trouve du premier coup, on tourne l'angle | le spectateur dit « je sais » et rien ne bascule : retour à 1 (sujet connu = tourner, voir ci-dessous) | la supposition que la preuve va démentir (la fausse solution se joue à l'image quand elle se dessine bien) |
+| 4 | **La preuve** : on entre dans l'objet, il change d'état au moins deux fois (la fausse solution échoue, le vrai mécanisme apparaît). Aucune phrase ne donne la réponse avant le geste. **Relance** entre 40 et 55 % de la durée : un événement qui monte l'enjeu ou promet que la suite vaut plus, porté par l'image, ou par une phrase quand l'image ne peut pas le dire | Son coupé, chaque tranche de 5 s se décrit par un verbe (monte, gèle, serre, lâche), et l'enjeu à mi-film est plus haut qu'à 5 s | on redessine la preuve, on n'ajoute pas de texte | le geste devient évident |
+| 5 | **Le geste et son résultat** : un seul geste, le résultat se voit tout de suite, puis coupe en moins de 1,5 s. La dernière phrase s'écrit en premier : affirmative, sans conditionnel inutile, citable telle quelle | La question de l'étape 2 se ferme ici et pas avant | on raccourcit ce qui précède | la dernière image |
+| 6 | **La peau** : la voix (une amie ; repère 65-80 mots, 27-30 s, à ajuster au Reel), le décor (le lieu de l'étape 2, dessiné au niveau de nos Reels qui ont percé), la lumière (la scène est éclairée par l'objet ou par sa source, le reste dans l'ombre), le montage (on change de cadre librement dans le même espace, sur un mouvement ; un changement de lieu au plus), le son (une ambiance, 2-3 sons nets, rien de vide à voir ni à entendre), l'orange sur le seul objet clé, 2 textes à l'écran au plus, aucun titre écrit à 0 s | Planche côte à côte avec deux ou trois gagnants de formes différentes (pince, garage, volant v2, clé morte, buée), choisis parce qu'ils ressemblent à CE Reel : il tient à côté d'eux, sans les copier | on redessine avant de montrer | le film |
 
 **Sujet et récit se compensent (h 21/11 23:54) : « tant que c'est bien amené, bien raconté, les gens regardent ; le sujet est important, mais plus le sujet est moyen, plus la manière de le raconter compte ; un bon sujet bien raconté, bien dessiné, perce avec plus de chance que les autres. »** Conséquence : la note de l'étape 1 règle l'exigence des étapes 2 à 6. Sujet fort : la chaîne suffit. Sujet moyen : le pitch doit montrer en plus ce qui le rendra bien raconté (le moment, la croyance, la preuve dessinée), et le film ne sort que si les tests 2 à 6 passent sans réserve. Le pronostic se dit avec la note.
 
@@ -38,13 +40,15 @@ Ce qui ne se dit jamais, à aucune étape : envoyer, partager, commenter. L'envi
 | « c'est fou », « tiens, je dois voir ça », R1 (un adulte se tromperait), source primaire | 1 |
 | règle des 2 secondes, une main ou un geste en cours à 0,3 s quand ça sert, un lieu réel plutôt qu'un schéma sur fond vide (assemblage 1-2) | 2 |
 | R3 croyance en « je », réplique citable, narratrice amie | 3 |
-| T1-T3 objet qui change d'état, jauge, coupe ; « chaque phrase change la situation » ; relance | 4 (la relance est le second changement d'état, pas une phrase ajoutée) |
+| T1-T3 objet qui change d'état, jauge, coupe ; « chaque phrase change la situation » ; relance | 4 (depuis le 28/11, la relance est un événement de mi-film qui monte l'enjeu, en plus des deux changements d'état) |
 | R4 geste dit simplement, T4 résultat puis fin courte, « fin qui paie puis coupe », creux puis pic | 5 |
 | R5 animation pour adultes, sons nets, orange sur l'objet, 2 textes, voyants dessinés comme les vrais, « attente tenue » | 6 et la question ouverte de 2 à 5 |
 
 Les six fonctions Kallaway ne sont plus une liste à part : « attente tenue » est la question ouverte de l'étape 2 à l'étape 5,
-« chaque phrase change la situation » est le test de l'étape 4, « fin qui paie » est l'étape 5. Le reste (structure annoncée,
-voix sans silence, mot à commenter) vaut pour ses vidéos de 2 minutes face caméra et sort.
+« chaque phrase change la situation » est le test de l'étape 4, « relancer avant que l'attention se vide » est la relance de
+l'étape 4, « fin qui paie » est l'étape 5. Son triple hook (contexte, lean, snapback) est l'ouverture de l'étape 2, lu en trois
+fonctions et jamais en tournures (h 19/11 : « il n'y a pas que cette tournure de phrase, il y en a des milliers »). Le reste
+(structure annoncée, mot à commenter) vaut pour ses vidéos de 2 minutes face caméra et sort.
 
 ## Cinq gagnants, cinq formes, la même chaîne (h 21/11 22:37 : « la buée a percé mais c'est pas une bible »)
 Aucun Reel ne sert d'étalon. On compare à plusieurs gagnants parce qu'ils ne se ressemblent pas : ce qu'ils ont en commun est la chaîne, tout le reste est libre.
@@ -61,11 +65,39 @@ Chaque nouveau Reel se juge sur ce qu'il doit faire au spectateur, pas sur sa re
 Le frein à main était un sujet moyen raconté sans rien de plus (étape 1 tiède, étapes 2 à 4 plates). La v1 des portes passait 1 à 5 et échouait à 6.
 
 ## Comment on s'en sert
-- **Pitch** = étapes 1 et 2 seulement : la phrase « regarde… », l'image d'ouverture dessinée, la première réplique. h dit oui ou non là.
+- **Pitch** = étapes 1 et 2, plus la question du pari : les trois réponses du sujet, la phrase « regarde… », l'image d'ouverture dessinée, la première réplique, la question posée sans sa réponse. h écrit son pari, puis dit oui ou non.
 - **Production** = étapes 3 à 6, sans retour vers h sauf si un test rate deux fois.
-- **Mesure** : à H+24, les vues et les partages pour 1 000 vues. Un sujet se juge sur un Reel, la recette sur 8 : 3 sur 8 au-dessus de 10 k la confirment, 1 ou moins la réfute.
+- **Mesure** : les vérifications ci-dessous, sur chaque Reel.
 
-Confiance de Claude que cette forme remonte le niveau : 55 %. Ce qui la ferait baisser : deux Reels qui passent les six tests et restent sous 5 k avec moins de 1 partage pour 1 000 vues.
+## Les vérifications, sur chaque Reel (h 28/11 : « applique tes vvérifications sur le prochain reel , pour vérifier »)
+| Quand | Ce qui s'écrit | Repère tiré de nos chiffres | Ce que ça vérifie |
+|---|---|---|---|
+| Au pitch | les trois réponses du sujet, la note fort / moyen, le pari de h | hiver : 7 Reels sur 14 au-dessus de 10 k, contre 6 sur 37 hors saison | que le filtre de sujet trie mieux que le hasard |
+| Avant la sortie | le pronostic de h et celui de Claude, une bande chacun (< 3 k, 3-10 k, > 10 k), dans `statut.json` | taux de base : 13 sur 53 au-dessus de 10 k (25 %) | que nos pronostics valent mieux que le taux de base |
+| H+3 | vues, abandon à 3 s | 4 000 vues ou plus à H+3 : 9 sur 9 ont percé ; en dessous : 2 sur 39 | la lecture précoce (notée comme pronostic) |
+| H+6 | vues à H+6 divisées par vues à H+3 | en dessous de 1,10 : 0 percée sur 22 ; au-dessus : 10 sur 25 | la lecture précoce |
+| H+24 | le verdict (au-dessus de 10 k ou non), part regardée, abandon à 3 s, partages pour 1 000 vues | médianes du compte : 55 % regardé, 32 % d'abandon, 1,0 partage ‰ | les étapes 2 à 5 (rétention) et l'étape 1 (partages) |
+
+Les lectures à H+3 et à H+6 sont des pronostics écrits ; le verdict reste à H+24 (règle inchangée). Elles deviennent une règle de décision si elles tombent juste sur 9 des 10 prochains Reels (seuils choisis après coup sur les Reels déjà sortis, calcul refaisable : `../recherche/2026-11-27_bon_sujet_recit_montage/calculs.py`). La première version (2 500 vues à H+3) a raté son premier cas : la vitre au gel, 2 707 vues à H+3, 2 971 à H+20.
+
+**Verdict de la recette révisée** : sur 20 Reels, la vitre au gel comptée (27/11, 0 sur 1). 9 ou plus au-dessus de 10 k la confirment (au taux de base, cela arrive 5 fois sur 100). 5 ou moins : aucun gain montré. Entre les deux : indécis. Arrêt et révision si 1 ou moins sur les 10 premiers. La chaîne du 21/11 en est à 2 sur 7 (passager arrière, rétro dégivrage) ; son repère « 3 sur 8 » reste un point d'étape, sachant qu'au taux de base 3 sur 8 arrive une fois sur trois par hasard.
+
+Confiance de Claude que la recette révisée dépasse 35 % de Reels au-dessus de 10 k sur ces 20 : 30 %. Ce qui la ferait monter : 3 des 5 prochains au-dessus de 10 k. Ce qui la ferait baisser : des Reels qui tiennent les repères de rétention (abandon sous 28 %, plus de 58 % regardé) et restent sous 5 k avec moins de 1 partage pour 1 000 vues, comme la vitre.
+
+## Ce que la révision du 28/11 fait entrer, et sur quoi elle s'appuie
+| Ce qui entre | Étape | Appui | Niveau de preuve |
+|---|---|---|---|
+| Les trois réponses du sujet, la saison | 1 | hiver 7 sur 14 contre 6 sur 37 (codage de Claude, vues connues) ; aucun autre critère de sujet du dépôt ne sépare nos 52 Reels | faible à moyen |
+| Gros plan de l'objet à 0 s, scène éclairée par l'objet | 2, 6 | codage à l'aveugle : gros plan 10 sur 27 contre 1 sur 17 ; hors hiver, scène sombre éclairée 6 sur 18 contre 0 sur 15 | moyen |
+| Triple hook en trois fonctions | 2 | une seule source (Kallaway, sur son plus gros succès) ; chez nous, ni la question à 0-3 s ni le titre écrit à 0 s ne séparent les gagnants | faible |
+| Pari du spectateur, implicite | 3 | Brod 2019 (N = 29) et Kang 2009 : prédire monte la curiosité ; chez nous, 7 Reels à pari explicite (âge des pneus, quiz des voyants, passager arrière, main à midi, 20 ou 30, voyant bleu, un seul rétro), 1 au-dessus de 10 k, part regardée médiane 49 % contre 55 % | faible |
+| Réponse retenue jusqu'au geste, relance à mi-film | 4 | Berger 2023, Knight 2024 (textes et films longs) ; nos courbes perdent 20 à 34 points entre 3 et 10 s ; sur 37 de nos scripts, le nombre de mots de retournement ne suit ni les vues ni la part regardée (comptage grossier, la relance par l'image n'y est pas) | faible |
+| Dernière phrase en certitude | 5 | Berger 2023 : la certitude fait partager, l'incertitude fait rester | faible |
+| Un changement de lieu au plus | 6 | nombre de lieux contre part regardée : rho −0,34 sur 46 Reels | faible à moyen |
+
+**Ce qui sort des obligations** (aucun de ces traits ne sépare nos Reels au codage à l'aveugle) : la main à 0,3 s, la fausse solution jouée à l'image, la question au spectateur à 0-3 s, le danger montré à 0 s, le lieu unique strict, le pari explicite avec compte à rebours. Chacun reste permis quand il sert ce Reel.
+
+**La limite à garder en tête** : le triple hook, le pari et la relance agissent sur la rétention, et la part regardée à H+3 prédit peu les vues finales (rho 0,30, contre 0,86 pour les vues à H+3). La vitre au gel a tenu 60 % regardé et 25 % d'abandon pour 2 971 vues et 1 partage. L'étape 1 pèse plus que les cinq autres.
 
 ## Essai en cours : la seconde révélation (h 21/11 22:59 Bruxelles, « ok on peut test », sur un Reel)
 Tirée du Reel @voiture.expliquee « lignes de la vitre arrière » (`../recherche/reel_Df9ogvMIPba/analyse.md`). Elle n'ajoute pas d'étape, elle durcit trois tests :
