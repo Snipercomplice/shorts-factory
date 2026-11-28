@@ -17,7 +17,7 @@ Les trois réponses :
 - Note de Claude : fort à 60 % (« je montrerais mon téléphone pour ça »). Ce qui ferait baisser : h ou le public savent déjà qu'il faut attendre.
 - Le « je sais » attendu : « on branche, on démarre ». La bascule : les câbles servent d'abord à recharger.
 - Sources lues le 28/11 : Mazda CX-5 2017, « Jump-Starting » : « Start the engine of the booster vehicle and run it a few minutes. Then start the engine of the other vehicle. » Ram 2500/3500 2022, « Jump Starting Procedure » : « Start the engine in the vehicle that has the booster battery, let the engine idle a few minutes, and then start the engine in the vehicle with the discharged battery. » Honda (manuel en ligne) : « start the assisting vehicle's engine and increase its RPM slightly » ; « If it turns over slowly, check that the jumper cables have good metal-to-metal contact. »
-- À relire en production avant la voix : le manuel Toyota (durée annoncée dans les résultats de recherche, page non lue), et une source primaire sur le courant d'un démarreur face à la section des câbles. Sans cette source, la phrase sur les câbles trop fins sort du script et le film s'appuie sur les deux manuels.
+- Relu le 28/11 après l'accord de h : manuels Toyota (RAV4, Tundra, Prius, Highlander 2009) : « Start the engine of the second vehicle. Increase the engine speed slightly and maintain at that level for approximately 5 minutes to recharge the battery of your vehicle. » ; Buick Encore 2013, p. 297 : « run the engine at idle speed for at least four minutes ». Le film cite Toyota à la voix et montre Buick à l'écran. La phrase sur les câbles trop fins sort du script : aucune source primaire lue.
 - Limite à dire à l'image ou dans la légende : la durée varie selon le manuel ; une batterie hors d'usage ne repartira pas.
 - Piège « sujet facile à dessiner » : le monde est celui de la pince, déjà dessiné. Le sujet a été choisi sur les trois réponses, et la reprise du décor est un bénéfice de production.
 
@@ -33,7 +33,10 @@ Verdict de Claude sur l'image : l'objet et le problème se lisent à 0,5 s ; l'�
 ## Première phrase
 « Cables on. I turn the key. Click. »
 
-## Suite prévue si h dit oui (sans retour vers h avant le film)
+## Décision de h
+28/11 13:45 (Bruxelles), sur la carte : « Les deux : levier puis câbles ». Le pitch est accepté, le pari de h reste à écrire. Script écrit : `episodes/en_ep107_jumpwait/script.json` (62 mots, la dernière phrase dit « five minutes », d'après Toyota).
+
+## Suite prévue (écrite avant l'accord, le script fait foi)
 3. Croyance, qui est le pari : « So I tried again. And again. I was sure that battery was done. »
 4. Preuve : on entre dans le câble. À chaque coup de clé, le démarreur vide le peu qui venait d'arriver (la jauge monte d'un cran, retombe). Relance vers 45 % : « Every time I turned the key, I emptied what had just trickled in. » Puis la jauge qui se remplit pendant que l'autre voiture tourne.
 5. Geste : on laisse tourner l'autre voiture quelques minutes, puis la clé. Le moteur part. Coupe en moins de 1,5 s.
