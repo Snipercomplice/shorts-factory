@@ -1,0 +1,403 @@
+<!doctype html>
+<!-- Reel « les câbles, cinq minutes trop tôt » (en_ep107_jumpwait), premier film de la recette révisée du 28/11.
+     Un lieu : la rue de nuit sous la neige du Reel « la dernière pince » (essais/demarrage/film.html), deux berlines nez à nez vues de dessus.
+     Ce que le film ajoute au monde : la jauge de charge sur la batterie à plat, le démarreur sous elle (pignon + couronne), le filet de charge
+     (points orange qui glissent le long du câble rouge) et le coup de démarreur qui reprend toute la charge d'un coup.
+     Tous les instants viennent des mots de la voix (voix.js, écrit par voix/montage.py ; provisoire tant que la prise manque).
+     Rendu : node tools/rendu_html.mjs essais/cables_minutes/film.html muet.mp4 --timeline essais/cables_minutes/timeline.json
+     Images sans texte : --set NOTXT=1 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+// ================================================================== le monde de la pince (repris tel quel de essais/demarrage/film.html)
+const NOSE_D = [540, 880], NOSE_B = [540, 720];           // nez de la voiture à plat (en bas, nez vers le haut) et de la voiture de secours (en haut)
+const BD = [770, 1080], PP = [700, 1010], PM = [840, 1010]; // batterie à plat, borne +, borne −
+const BB = [310, 520], BP = [380, 590], BM = [240, 590];   // batterie de secours (tournée de 180°)
+const MET = [470, 985];                                    // patte d'acier nue du bloc moteur (point de masse)
+const RED = '#C8302A', RED_D = '#8E1F1B', BLK = '#1A1C21';
+
+function ground() {
+  g.fillStyle = '#2E3846'; g.fillRect(-900, -1200, 2900, 4200);
+  for (let i = 0; i < 520; i++) {                        // neige tassée et flaques de gadoue
+    const x = -700 + rnd(i) * 2500, y = -1000 + rnd(i + 900) * 3800, r = 20 + rnd(i + 77) * 70;
+    g.fillStyle = `rgba(${rnd(i + 3) > 0.35 ? '205,214,226' : '20,26,34'},${0.08 + rnd(i + 5) * 0.12})`; g.beginPath(); g.ellipse(x, y, r * 1.6, r, rnd(i + 8) * 3, 0, TAU); g.fill();
+  }
+  g.strokeStyle = 'rgba(18,22,30,0.35)'; g.lineWidth = 46;          // traces de pneus dans la neige
+  for (const x of [250, 830]) { g.beginPath(); g.moveTo(x, -1000); g.bezierCurveTo(x + 40, 400, x - 30, 1300, x + 20, 2600); g.stroke(); }
+}
+
+function battery(x, y, rot, s = 1) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  shadow(30, 'rgba(0,0,0,0.6)', 8, 12); rr(-128, -92, 256, 184, 16, '#16181C'); noShadow();
+  rr(-120, -84, 240, 168, 12, lin(0, -84, 0, 84, [[0, '#2C3036'], [1, '#1E2126']]));
+  rr(-104, 8, 208, 46, 8, '#262A30'); g.fillStyle = '#15171B'; g.fillRect(-104, 16, 208, 18); const nv = (rot === 0 ? NIV : 1); g.fillStyle = ORANGE; g.fillRect(-104, 16, 208 * nv, 18); if (rot === 0 && nv < 0.5) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(-104 + 208 * nv, 25, 2, 60, [[0, 'rgba(255,120,40,0.55)'], [1, 'rgba(255,120,40,0)']]); g.fillRect(-170, -30, 300, 110); g.restore(); }
+  txt('12V', 0, 66, 22, '#9AA2AC', 0.9, 700);
+  for (let i = 0; i < 6; i++) { g.fillStyle = '#121418'; g.beginPath(); g.arc(-75 + i * 30, -18, 9, 0, TAU); g.fill(); g.fillStyle = '#3A3F46'; g.beginPath(); g.arc(-75 + i * 30, -19, 6, 0, TAU); g.fill(); }
+  for (const [px, col, sg] of [[-70, RED, '+'], [70, '#2A2D33', '−']]) {
+    g.fillStyle = col; g.beginPath(); g.arc(px, -62, 27, 0, TAU); g.fill();
+    g.fillStyle = rad(px - 5, -67, 2, 18, [[0, '#E4E6E8'], [1, '#8B9097']]); g.beginPath(); g.arc(px, -62, 16, 0, TAU); g.fill();   // borne en plomb
+    txt(sg, px + (px < 0 ? 44 : -44), -60, 34, sg === '+' ? '#FF8A7A' : '#C9CED4', 0.95);
+  }
+  g.restore();
+}
+
+function carTop(nose, rot, o) {                          // berline crème vue de dessus, capot levé ; local : nez en y = 0, vers le haut
+  g.save(); g.translate(nose[0], nose[1]); g.rotate(rot);
+  shadow(60, 'rgba(0,0,0,0.55)', 0, 20);
+  g.beginPath(); g.roundRect(-420, -6, 840, 1300, [150, 150, 60, 60]); g.fillStyle = lin(-420, 0, 420, 0, [[0, '#BDB6A6'], [0.12, '#EEE8DB'], [0.5, '#F7F3EA'], [0.88, '#EEE8DB'], [1, '#BDB6A6']]); g.fill(); noShadow();
+  g.fillStyle = 'rgba(235,242,250,0.55)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.ellipse(-400 + rnd(i + o.seed) * 800, 10 + rnd(i + 40 + o.seed) * 20, 20 + rnd(i) * 30, 6, 0, 0, TAU); g.fill(); }   // neige sur le pare-chocs
+  for (const sd of [-1, 1]) {                            // phares (bord avant)
+    g.fillStyle = '#C9D2DA'; g.beginPath(); g.ellipse(sd * 300, 34, 70, 22, 0, 0, TAU); g.fill();
+    if (o.lights > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(sd * 300, 30, 10, 140, [[0, `rgba(255,248,220,${0.9 * o.lights})`], [1, 'rgba(255,248,220,0)']]); g.fillRect(sd * 300 - 150, -120, 300, 260); g.restore(); }
+  }
+  g.beginPath(); g.roundRect(-362, 52, 724, 480, 40); g.fillStyle = lin(0, 52, 0, 532, [[0, '#14171C'], [1, '#1C2027']]); g.fill();   // compartiment
+  g.save(); g.clip();
+  rr(-330, 60, 660, 34, 6, '#30353D'); g.strokeStyle = 'rgba(160,168,178,0.35)'; g.lineWidth = 3; for (let x = -320; x < 330; x += 14) { g.beginPath(); g.moveTo(x, 62); g.lineTo(x, 92); g.stroke(); }   // radiateur
+  const vb = o.vib || 0;
+  g.save(); g.translate(vb * Math.sin(o.t * 90), vb * Math.cos(o.t * 77));
+  shadow(24, 'rgba(0,0,0,0.6)', 6, 10); rr(-250, 112, 340, 360, 22, '#555B63'); noShadow();                  // bloc moteur
+  rr(-222, 150, 284, 290, 18, lin(-222, 0, 62, 0, [[0, '#3D424A'], [1, '#30343B']]));                           // couvre-culasse
+  g.strokeStyle = 'rgba(120,128,138,0.5)'; g.lineWidth = 6; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-190 + i * 44, 175); g.lineTo(-190 + i * 44, 415); g.stroke(); }
+  g.fillStyle = '#E2B53A'; g.beginPath(); g.arc(-40, 205, 22, 0, TAU); g.fill(); g.fillStyle = '#B38C22'; g.beginPath(); g.arc(-40, 205, 12, 0, TAU); g.fill();
+  if (o.met) {                                           // patte de levage en acier nu (le point de masse)
+    g.fillStyle = rad(-76, 100, 2, 46, [[0, '#FFFFFF'], [0.5, '#D7DCE1'], [1, '#8E959D']]); g.beginPath(); g.roundRect(-112, 78, 84, 56, 12); g.fill();
+    g.fillStyle = '#1A1D22'; g.beginPath(); g.arc(-70, 104, 11, 0, TAU); g.fill();
+    if (o.metGlow > 0.01) { g.strokeStyle = `rgba(255,170,60,${o.metGlow})`; g.lineWidth = 6; g.beginPath(); g.roundRect(-120, 70, 100, 72, 16); g.stroke(); }
+  }
+  g.restore();
+  rr(120, 340, 210, 120, 20, '#202328'); g.strokeStyle = '#2C3036'; g.lineWidth = 4; g.beginPath(); g.moveTo(120, 400); g.lineTo(-80, 400); g.stroke();   // boîte à air
+  g.fillStyle = 'rgba(150,190,220,0.35)'; g.beginPath(); g.roundRect(-345, 380, 80, 120, 14); g.fill(); g.fillStyle = '#3B7BC4'; g.beginPath(); g.arc(-305, 400, 16, 0, TAU); g.fill();   // lave-glace
+  g.restore();
+  g.beginPath(); g.moveTo(-372, 532); g.lineTo(372, 532); g.lineTo(350, 660); g.lineTo(-350, 660); g.closePath();          // capot levé, vu raccourci
+  g.fillStyle = lin(0, 532, 0, 660, [[0, '#FBF8F1'], [1, '#CFC8B8']]); g.fill();
+  g.fillStyle = 'rgba(235,242,250,0.7)'; for (let i = 0; i < 26; i++) { g.beginPath(); g.ellipse(-340 + rnd(i + 3 + o.seed) * 680, 540 + rnd(i + 9) * 110, 18 + rnd(i + 4) * 26, 7, 0, 0, TAU); g.fill(); }   // neige sur le capot
+  g.strokeStyle = '#8E959D'; g.lineWidth = 7; g.beginPath(); g.moveTo(-300, 470); g.lineTo(-290, 560); g.stroke();      // béquille
+  g.beginPath(); g.moveTo(-330, 660); g.lineTo(330, 660); g.lineTo(300, 860); g.lineTo(-300, 860); g.closePath();
+  g.fillStyle = lin(0, 660, 0, 860, [[0, '#1E2A37'], [1, '#2C3B4C']]); g.fill();                                          // pare-brise
+  g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.moveTo(-200, 664); g.lineTo(-120, 664); g.lineTo(-170, 856); g.lineTo(-250, 856); g.fill();
+  g.restore();
+}
+
+function clampTop(tip, a, col, open, h, s = 1) {          // pince crocodile vue de dessus ; a = direction pointe → poignée ; h = hauteur (ombre, échelle)
+  const k = s * (1 + 0.1 * h);
+  const draw = (sh) => {
+    g.save(); g.translate(tip[0] + (sh ? 26 * h + 6 : 0), tip[1] + (sh ? 34 * h + 8 : 0)); g.rotate(a); g.scale(k, k);
+    const jaw = (sd) => { g.beginPath(); g.moveTo(0, sd * (5 + open)); g.lineTo(58, sd * 9); g.lineTo(58, sd * 20); g.lineTo(6, sd * (16 + open)); g.closePath(); };
+    if (sh) { g.fillStyle = 'rgba(0,0,0,0.38)'; jaw(-1); g.fill(); jaw(1); g.fill(); g.beginPath(); g.roundRect(54, -24, 112, 48, 18); g.fill(); g.restore(); return; }
+    for (const sd of [-1, 1]) { jaw(sd); g.fillStyle = lin(0, -20, 0, 20, [[0, '#E1B27A'], [0.5, '#C98F4E'], [1, '#9A6634']]); g.fill();
+      g.fillStyle = '#7A4E26'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(4 + i * 12, sd * (5 + open * (1 - i / 5))); g.lineTo(10 + i * 12, sd * (10 + open * (1 - i / 5))); g.lineTo(16 + i * 12, sd * (5 + open * (1 - i / 5))); g.fill(); } }
+    g.fillStyle = '#AEB4BB'; g.beginPath(); g.arc(58, 0, 11, 0, TAU); g.fill();
+    g.beginPath(); g.roundRect(54, -24, 112, 48, 18); g.fillStyle = lin(0, -24, 0, 24, [[0, col === RED ? '#E2554B' : '#3C4048'], [0.5, col], [1, col === RED ? RED_D : '#0C0D10']]); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(80 + i * 16, -18); g.lineTo(80 + i * 16, 18); g.stroke(); }
+    g.restore();
+  };
+  draw(true); draw(false);
+  return [tip[0] + Math.cos(a) * 166 * k, tip[1] + Math.sin(a) * 166 * k];
+}
+function cable(p0, a0, p1, a1, col) {
+  const c0 = [p0[0] + Math.cos(a0) * 200, p0[1] + Math.sin(a0) * 200], c1 = [p1[0] + Math.cos(a1) * 200, p1[1] + Math.sin(a1) * 200];
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 26; g.beginPath(); g.moveTo(p0[0] + 10, p0[1] + 14); g.bezierCurveTo(c0[0] + 10, c0[1] + 14, c1[0] + 10, c1[1] + 14, p1[0] + 10, p1[1] + 14); g.stroke();
+  g.strokeStyle = col; g.lineWidth = 22; g.beginPath(); g.moveTo(p0[0], p0[1]); g.bezierCurveTo(c0[0], c0[1], c1[0], c1[1], p1[0], p1[1]); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 5; g.beginPath(); g.moveTo(p0[0] - 5, p0[1] - 5); g.bezierCurveTo(c0[0] - 5, c0[1] - 5, c1[0] - 5, c1[1] - 5, p1[0] - 5, p1[1] - 5); g.stroke();
+}
+function armTop(from, to, col, plaid) {                    // avant-bras vu de dessus (manche) + patte
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 78; g.beginPath(); g.moveTo(from[0] + 20, from[1] + 30); g.lineTo(to[0] + 20, to[1] + 30); g.stroke();
+  g.strokeStyle = col; g.lineWidth = 70; g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(to[0], to[1]); g.stroke();
+  if (plaid) { g.save(); g.strokeStyle = 'rgba(40,20,15,0.45)'; g.lineWidth = 10; g.setLineDash([16, 18]); g.beginPath(); g.moveTo(from[0], from[1] - 22); g.lineTo(to[0], to[1] - 22); g.moveTo(from[0], from[1] + 22); g.lineTo(to[0], to[1] + 22); g.stroke(); g.restore(); }
+  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 16; g.beginPath(); g.moveTo(from[0], from[1] - 24); g.lineTo(to[0], to[1] - 24); g.stroke();
+  const d = Math.atan2(to[1] - from[1], to[0] - from[0]);
+  g.save(); g.translate(to[0], to[1]); g.rotate(d - Math.PI / 2);
+  g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 18, 44, 40, 0, 0, TAU); g.fill();
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(-27 + i * 18, 48); g.rotate(0.25 - i * 0.16); rr(-8, -6, 16, 30, 8, '#3A3E45'); g.restore(); }
+  g.restore();
+}
+function spark(x, y, t, t0, size = 1) {
+  const u = t - t0; if (u < 0 || u > 0.5) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const a = Math.max(0, 1 - u / 0.25);
+  g.fillStyle = rad(x, y, 2, 120 * size, [[0, `rgba(255,255,240,${a})`], [0.3, `rgba(255,210,110,${0.7 * a})`], [1, 'rgba(255,140,40,0)']]); g.fillRect(x - 130 * size, y - 130 * size, 260 * size, 260 * size);
+  for (let i = 0; i < 14; i++) {                          // éclats qui volent
+    const an = rnd(i * 7 + t0 * 13) * TAU, v = (220 + rnd(i + t0) * 380) * size, px = x + Math.cos(an) * v * u, py = y + Math.sin(an) * v * u + 300 * u * u;
+    const al = Math.max(0, 1 - u / (0.25 + rnd(i + 2) * 0.25)); if (al <= 0) continue;
+    g.strokeStyle = `rgba(255,${200 + rnd(i) * 55},120,${al})`; g.lineWidth = 3 * size; g.beginPath(); g.moveTo(px, py); g.lineTo(px - Math.cos(an) * 26 * size, py - Math.sin(an) * 26 * size); g.stroke();
+  }
+  g.restore();
+}
+function gasTop(t, a) {                                    // l'hydrogène, rendu visible après P3 : voiles pâles autour de la batterie
+  if (a < 0.01) return;
+  g.save(); g.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 9; i++) { const an = i * 0.7 + t * 0.4, r = 70 + 30 * Math.sin(t * 0.9 + i); const x = BD[0] + Math.cos(an) * r * 1.1, y = BD[1] - 40 + Math.sin(an) * r * 0.8;
+    g.fillStyle = rad(x, y, 4, 110, [[0, `rgba(200,235,150,${0.22 * a})`], [1, 'rgba(200,235,150,0)']]); g.fillRect(x - 120, y - 120, 240, 240); }
+  g.restore();
+}
+function lampLight() {                                    // lampadaire au sodium en haut à gauche (en coordonnées monde : identique à chaque plan)
+  g.save(); g.globalCompositeOperation = 'multiply';
+  g.fillStyle = rad(260, 760, 80, 1250, [[0, '#FFE2B8'], [0.45, '#C9B49A'], [1, '#2A3550']]); g.fillRect(-900, -1200, 2900, 4200); g.restore();
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(260, 760, 20, 700, [[0, 'rgba(255,170,80,0.16)'], [1, 'rgba(255,170,80,0)']]); g.fillRect(-900, -1200, 2900, 4200); g.restore();
+}
+function snow(t, n = 130, big = 1) {                       // neige en espace écran
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < n; i++) { const sp = 40 + rnd(i + 11) * 70, x = (rnd(i) * 1180 + t * (18 + rnd(i + 4) * 20) + 30 * Math.sin(t * 0.8 + i)) % 1180 - 50, y = (rnd(i + 33) * 2040 + t * sp) % 2040 - 60;
+    const r = (2 + rnd(i + 7) * 4.5) * big; g.fillStyle = `rgba(240,245,255,${0.35 + rnd(i + 9) * 0.45})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  g.restore();
+}
+function vignette() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 500, 1250, [[0, 'rgba(8,12,20,0)'], [1, 'rgba(8,12,20,0.6)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+
+// ================================================================== ce film : la jauge, le démarreur, le filet de charge
+const MOTS = VOIX.mots;
+const mot = (re, k = 0, fin = false) => { const m = MOTS.filter(w => re.test(w[2])); return m[k] ? m[k][fin ? 1 : 0] : 0; };
+window.DUR = VOIX.dur;
+const ST = [790, 1330];                                   // démarreur, sous la batterie à plat (schéma : il est en réalité plus bas sur le bloc)
+const SC = [[642, 1110], [585, 1120], [640, 1225], [772, 1258]];   // câble batterie → borne du solénoïde
+const bez = (P, u) => { const v = 1 - u; return [v * v * v * P[0][0] + 3 * v * v * u * P[1][0] + 3 * v * u * u * P[2][0] + u * u * u * P[3][0], v * v * v * P[0][1] + 3 * v * v * u * P[1][1] + 3 * v * u * u * P[2][1] + u * u * u * P[3][1]]; };
+const glow = (x, y, r, col, a = 1) => { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); };
+
+// ---------- la partition : chaque instant vient d'un mot de la voix ----------
+const T = {
+  key1: mot(/^key\./, 0, true), clickW: mot(/^Click/), figured: mot(/figured/), dead: mot(/^dead/), it: mot(/^It$/), wasnt: mot(/wasn't/, 0, true),
+  again1: mot(/^again/, 0, true), again2: mot(/^again/, 1, true), every: mot(/^Every/), took: mot(/^took/), got: mot(/^got/, 0, true),
+  toyota: mot(/^Toyota/), five: mot(/^five/), first: mot(/^first/), yours: mot(/^yours/, 0, true),
+  so2: mot(/^So$/, 1), waited: mot(/waited/, 0, true), jumper: mot(/^Jumper/), give: mot(/^Give/), then: mot(/^Then/), key2: mot(/^key\./, 1, true),
+};
+T.c1 = (T.key1 + T.clickW) / 2;              // le clic tombe entre « key. » et « Click. »
+T.c2 = T.again1 + 0.12; T.c3 = T.again2 + 0.12;   // elle réessaie, deux fois
+T.c4 = T.took;                               // relance : on revoit un essai, de loin, pendant la phrase
+T.man0 = T.toyota - 0.2; T.hl = T.five - 0.15;
+T.wait0 = T.so2 - 0.15; T.wait1 = T.jumper - 0.1;
+T.start = T.key2 + 0.1;                      // le moteur part ; fin VOIX.dur
+const CLICS = [T.c1, T.c2, T.c3, T.c4];
+
+function niveau(t) {                         // charge de la batterie à plat : un filet qui entre, un essai qui reprend tout
+  const P = [[0, 0.10], [T.c1, 0.10], [T.c1 + 0.16, 0.02], [T.it, 0.02], [T.c2, 0.085], [T.c2 + 0.16, 0.02], [T.c3, 0.075], [T.c3 + 0.16, 0.015],
+    [T.c4, 0.08], [T.c4 + 0.16, 0.015], [T.man0, 0.04], [T.wait0, 0.05], [T.wait1, 0.42], [T.start, 0.46], [T.start + 0.2, 0.37], [VOIX.dur, 0.45]];
+  let i = 1; while (i < P.length - 1 && t > P[i][0]) i++;
+  const [a, b] = [P[i - 1], P[i]], u = cl((t - a[0]) / (b[0] - a[0]));
+  return lerp(a[1], b[1], b[1] < a[1] ? u * u : u) + 0.004 * Math.sin(t * 7);
+}
+let NIV = 0.1, GPOP = 0, VIDE = 0;
+function battery(x, y, rot, s = 1) {         // remplace celle du monde de la pince : la jauge prend la moitié du boîtier
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  shadow(30, 'rgba(0,0,0,0.6)', 8, 12); rr(-128, -92, 256, 184, 16, '#16181C'); noShadow();
+  rr(-120, -84, 240, 168, 12, lin(0, -84, 0, 84, [[0, '#30343B'], [1, '#1E2126']]));
+  for (let i = 0; i < 6; i++) { g.fillStyle = '#121418'; g.beginPath(); g.arc(-20 + i * 22, -62, 7, 0, TAU); g.fill(); g.fillStyle = '#3A3F46'; g.beginPath(); g.arc(-20 + i * 22, -63, 4.5, 0, TAU); g.fill(); }
+  for (const [px, col, sg] of [[-70, RED, '+'], [84, '#2A2D33', '−']]) {
+    g.fillStyle = col; g.beginPath(); g.arc(px, -62, 27, 0, TAU); g.fill();
+    g.fillStyle = rad(px - 5, -67, 2, 18, [[0, '#E4E6E8'], [1, '#8B9097']]); g.beginPath(); g.arc(px, -62, 16, 0, TAU); g.fill();
+  }
+  const dead = rot === 0, nv = dead ? NIV : 1, X0 = -100, Y0 = -16, W = 196, H = 62;
+  rr(X0 - 8, Y0 - 8, W + 16, H + 16, 12, '#0B0D10'); rr(X0 + W + 8, Y0 + 16, 9, H - 32, 3, '#0B0D10');
+  g.save(); g.beginPath(); g.roundRect(X0, Y0, W, H, 7); g.clip();
+  g.fillStyle = '#191C20'; g.fillRect(X0, Y0, W, H);
+  g.fillStyle = lin(X0, 0, X0 + W, 0, [[0, '#FF6B1A'], [1, '#FFAA4A']]); g.fillRect(X0, Y0, W * nv, H);
+  g.fillStyle = 'rgba(255,255,255,0.16)'; g.fillRect(X0, Y0, W * nv, H * 0.3);
+  if (dead && GPOP > 0.01) { g.fillStyle = `rgba(255,244,214,${0.7 * GPOP})`; g.fillRect(X0, Y0, W * nv + 6, H); }
+  g.fillStyle = '#0B0D10'; for (let i = 1; i < 10; i++) g.fillRect(X0 + i * W / 10 - 2, Y0, 4, H);
+  g.restore();
+  if (dead && VIDE > 0.01) { g.strokeStyle = `rgba(255,70,40,${0.9 * VIDE})`; g.lineWidth = 5; g.beginPath(); g.roundRect(X0 - 5, Y0 - 5, W + 10, H + 10, 10); g.stroke(); }
+  txt('12V', 0, 66, 17, '#8D959F', 0.85, 700);
+  g.restore();
+}
+function gaugeGlow() {                       // la jauge éclaire le boîtier (après la lumière du lampadaire)
+  const x = BD[0] - 100 + 196 * NIV, y = BD[1] + 15;
+  glow(x - 20 * NIV, y, 70 + 150 * NIV, 'rgba(255,120,40,1)', 0.35 + 0.5 * NIV + 0.5 * GPOP);
+  if (VIDE > 0.01) glow(BD[0], y, 190, 'rgba(255,60,30,1)', 0.35 * VIDE);
+}
+
+function starter(t, ang, clac, run) {
+  g.save(); g.translate(ST[0], ST[1]);
+  g.save(); g.beginPath(); g.roundRect(-206, -84, 146, 160, 22); g.fillStyle = '#0C0E12'; g.fill(); g.strokeStyle = '#2B3038'; g.lineWidth = 5; g.stroke(); g.clip();   // fenêtre sur la couronne du volant moteur
+  g.save(); g.translate(-296, 0); g.rotate(-ang * 24 / 170);
+  g.strokeStyle = '#4A5059'; g.lineWidth = 30; g.beginPath(); g.arc(0, 0, 162, 0, TAU); g.stroke();
+  g.fillStyle = '#69707A'; for (let k = 0; k < 44; k++) { g.save(); g.rotate(k * TAU / 44); g.fillRect(172, -7, 16, 14); g.restore(); }
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 150, 0, TAU); g.stroke();
+  if (run > 0.01) { g.strokeStyle = `rgba(150,158,168,${0.75 * run})`; g.lineWidth = 18; g.beginPath(); g.arc(0, 0, 180, 0, TAU); g.stroke(); g.strokeStyle = `rgba(255,255,255,${0.25 * run})`; g.lineWidth = 3; for (const r of [156, 168, 186]) { g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); } }   // la couronne tourne : les dents se fondent
+  g.restore(); g.restore();
+  rr(-78, -9, 34, 18, 4, '#8E959D');                                                                        // arbre
+  g.save(); g.translate(-96, 0); g.rotate(ang); shadow(10, 'rgba(0,0,0,0.6)', 3, 5);
+  g.fillStyle = '#C9CED4'; for (let k = 0; k < 9; k++) { g.save(); g.rotate(k * TAU / 9); g.fillRect(16, -6, 13, 12); g.restore(); }
+  g.beginPath(); g.arc(0, 0, 20, 0, TAU); g.fillStyle = rad(-5, -5, 2, 22, [[0, '#F2F4F6'], [1, '#8E959D']]); g.fill(); noShadow();
+  g.fillStyle = '#3A3F46'; g.beginPath(); g.arc(0, 0, 6, 0, TAU); g.fill(); g.fillRect(-2, -18, 4, 10);
+  if (run > 0.01) { g.fillStyle = `rgba(190,196,204,${0.7 * run})`; g.beginPath(); g.arc(0, 0, 28, 0, TAU); g.fill(); g.strokeStyle = `rgba(255,255,255,${0.4 * run})`; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 22, 0.3, 2.2); g.stroke(); }
+  g.restore();
+  shadow(22, 'rgba(0,0,0,0.6)', 6, 10); rr(-52, -38, 152, 76, 22, lin(0, -38, 0, 38, [[0, '#B9BFC6'], [0.45, '#8C939B'], [1, '#4D535B']])); noShadow();   // corps
+  g.fillStyle = 'rgba(20,22,26,0.45)'; for (const x of [-22, 62]) g.fillRect(x, -38, 9, 76);
+  rr(-30, -76, 100, 36, 14, lin(0, -76, 0, -40, [[0, '#9AA1A9'], [1, '#5A6068']]));                       // solénoïde
+  g.fillStyle = '#C98F4E'; g.beginPath(); g.arc(-18, -72, 10, 0, TAU); g.fill(); g.fillStyle = '#7A4E26'; g.beginPath(); g.arc(-18, -72, 4, 0, TAU); g.fill();
+  g.restore();
+  if (clac > 0.01) glow(ST[0] - 96, ST[1], 90, 'rgba(255,240,210,1)', 0.8 * clac);
+  if (run > 0.01) glow(ST[0] - 60, ST[1], 230, 'rgba(255,190,110,1)', 0.35 * run);
+}
+function starterCable(t) {
+  g.lineCap = 'round';
+  const path = (dx, dy) => { g.beginPath(); g.moveTo(SC[0][0] + dx, SC[0][1] + dy); g.bezierCurveTo(SC[1][0] + dx, SC[1][1] + dy, SC[2][0] + dx, SC[2][1] + dy, SC[3][0] + dx, SC[3][1] + dy); };
+  g.strokeStyle = 'rgba(0,0,0,0.4)'; g.lineWidth = 20; path(7, 10); g.stroke();
+  g.strokeStyle = '#7C1F1B'; g.lineWidth = 16; path(0, 0); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.14)'; g.lineWidth = 4; path(-3, -4); g.stroke();
+}
+function pulse(t, t0, size, dur = 0.16) {    // la charge part d'un coup vers le démarreur
+  const u = (t - t0) / dur; if (u < -0.15 || u > 1.6) return;
+  for (let k = 0; k < 7; k++) { const uu = cl(u - k * 0.07); if (u - k * 0.07 < 0 || u - k * 0.07 > 1.05) continue; const p = bez(SC, uu), a = (1 - k / 7) * (u > 1 ? Math.max(0, 1 - (u - 1) / 0.5) : 1);
+    glow(p[0], p[1], (46 - k * 4) * size, 'rgba(255,200,120,1)', 0.9 * a); glow(p[0], p[1], (16 - k) * size, 'rgba(255,250,235,1)', a); }
+}
+
+// filet de charge : points orange qui glissent le long du câble rouge, de la batterie de secours à la batterie à plat
+let CHEMIN = null;
+function chemin(e1, e2) {
+  const c0 = [e1[0] + Math.cos(-1.95) * 200, e1[1] + Math.sin(-1.95) * 200], c1 = [e2[0] + Math.cos(1.35) * 200, e2[1] + Math.sin(1.35) * 200];
+  const pts = [[BP[0], BP[1]]]; for (let i = 0; i <= 40; i++) pts.push(bez([e2, c1, c0, e1], i / 40)); pts.push([PP[0], PP[1] + 8], [692, 1062], [680, 1092]);
+  const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return { pts, L, tot: L[L.length - 1] };
+}
+const PHASE = t => 0.2 * t + 0.75 * (cl((t - T.wait0) / (T.wait1 - T.wait0)) * (T.wait1 - T.wait0)) + 0.5 * Math.max(0, t - T.start);
+function filet(t, a, n) {
+  if (a < 0.01 || !CHEMIN) return; const { pts, L, tot } = CHEMIN;
+  for (let i = 0; i < n; i++) { const ph = ((i / n + PHASE(t)) % 1 + 1) % 1, d = ph * tot; let k = 1; while (L[k] < d) k++;
+    const u = (d - L[k - 1]) / (L[k] - L[k - 1]), x = lerp(pts[k - 1][0], pts[k][0], u), y = lerp(pts[k - 1][1], pts[k][1], u), fin = ss(0, 0.04, ph) * (1 - ss(0.955, 1, ph));
+    glow(x, y, 30, 'rgba(255,130,40,1)', 0.75 * a * fin); glow(x, y, 9, 'rgba(255,236,190,1)', a * fin); }
+}
+
+function worldShot(t, z, cx, cy, o) {
+  g.save(); cam(z, cx, cy);
+  ground();
+  carTop(NOSE_B, Math.PI, { seed: 50, lights: 0.8, t, met: false, vib: 1.1 });
+  carTop(NOSE_D, 0, { seed: 0, lights: o.lightsD || 0, vib: o.vib || 0, t, met: true });
+  rr(ST[0] - 220, ST[1] - 120, 350, 200, 26, '#15181D');                                                   // fond du compartiment sous le démarreur (remplace la boîte à air)
+  battery(BB[0], BB[1], Math.PI); battery(BD[0], BD[1], 0);
+  starter(t, o.ang || 0, o.clac || 0, o.run || 0); starterCable(t);
+  const e1 = clampTop(PP, -1.95, RED, 0, 0), e2 = clampTop(BP, 1.35, RED, 0, 0), e3 = clampTop(BM, 1.75, BLK, 0, 0);
+  cable(e1, -1.95, e2, 1.35, RED);
+  const e4 = clampTop([MET[0], MET[1] + 4], -1.55, BLK, 0, 0);
+  cable(e3, 1.75, e4, -1.55, BLK);
+  if (!CHEMIN) CHEMIN = chemin(e1, e2);
+  main(t);
+  lampLight();
+  if (o.warm > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(540, 900, 60, 1100, [[0, `rgba(255,236,196,${0.4 * o.warm})`], [1, 'rgba(255,236,196,0)']]); g.fillRect(-900, -1200, 2900, 4200); g.restore(); }
+  lampe(t); gaugeGlow(); filet(t, o.filet, o.nfilet || 7);
+  for (const c of CLICS) pulse(t, c, 1); pulse(t, T.start, 1.5, 0.2);
+  if (t > T.start) for (let k = 0; k < 4; k++) pulse(((t - T.start) * 1.4 + k * 0.25) % 1 * 0.3 + 100, 100, 0.8, 0.3);   // le courant passe en continu tant que le démarreur tourne
+  g.restore();
+}
+
+// ---------- la lampe de poche de celle qui raconte : elle regarde la jauge, descend vers le démarreur qui vient de claquer, remonte ----------
+const JG = [772, 1096], DM = [716, 1322];
+function lampePos(t) {
+  const a = (1 - ss(T.every + 0.1, T.every + 0.7, t)) + ss(T.wait1 - 0.2, T.wait1 + 0.4, t) * (1 - ss(T.start + 0.3, T.start + 0.8, t));
+  const k = ss(T.c1 + 0.3, T.c1 + 0.95, t) * (1 - ss(T.dead - 0.45, T.dead + 0.2, t));
+  const sur = CLICS.reduce((s, c) => s + jolt(t, c + 0.08, 9, 26, 7), 0);                      // elle sursaute au clac
+  const x = lerp(JG[0], DM[0], k) + 5 * Math.sin(t * 2.3) + 3 * Math.sin(t * 5.1) + sur, y = lerp(JG[1], DM[1], k) + 4 * Math.sin(t * 3.1 + 1) - 0.6 * sur;
+  const sortie = 300 * (1 - cl(a)), hx = 912 + 0.2 * (x - JG[0]) + sortie, hy = 1236 + 0.3 * (y - JG[1]) + 0.3 * sortie;
+  return { a: cl(a), x, y, hx, hy, sortie };
+}
+function main(t) {                           // sa manche, sa patte, la lampe : elle entre par la droite du cadre
+  const L = lampePos(t); if (L.a < 0.01) return;
+  armTop([1150 + L.sortie, 1470 + 0.3 * L.sortie], [L.hx + 14, L.hy + 20], HOOD);
+  const d = Math.atan2(L.y - L.hy, L.x - L.hx);
+  g.save(); g.translate(L.hx, L.hy); g.rotate(d);
+  shadow(14, 'rgba(0,0,0,0.55)', 5, 8); rr(-46, -17, 78, 34, 9, lin(0, -17, 0, 17, [[0, '#5A616A'], [0.5, '#2E3238'], [1, '#17191D']])); noShadow();
+  rr(26, -23, 22, 46, 6, lin(0, -23, 0, 23, [[0, '#8E959D'], [1, '#3A3F46']])); g.fillStyle = '#FFF2D0'; g.fillRect(46, -18, 5, 36);
+  g.strokeStyle = 'rgba(255,255,255,0.15)'; g.lineWidth = 3; for (const x of [-30, -18, -6]) { g.beginPath(); g.moveTo(x, -15); g.lineTo(x, 15); g.stroke(); }
+  g.restore();
+  for (let i = 0; i < 3; i++) { g.save(); g.translate(L.hx, L.hy); g.rotate(d + Math.PI / 2); g.translate(-14 + i * 14, -6); rr(-7, -22, 14, 40, 7, FUR_D); g.restore(); }   // doigts refermés sur la lampe
+}
+function lampe(t) {
+  const L = lampePos(t); if (L.a < 0.01) return;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = L.a;
+  const d = Math.atan2(L.y - L.hy, L.x - L.hx), nx = -Math.sin(d), ny = Math.cos(d), x0 = L.hx + 50 * Math.cos(d), y0 = L.hy + 50 * Math.sin(d);
+  g.fillStyle = lin(x0, y0, L.x, L.y, [[0, 'rgba(255,238,205,0.10)'], [1, 'rgba(255,238,205,0.02)']]);                       // le faisceau
+  g.beginPath(); g.moveTo(x0 + nx * 16, y0 + ny * 16); g.lineTo(L.x + nx * 150, L.y + ny * 150); g.lineTo(L.x - nx * 150, L.y - ny * 150); g.lineTo(x0 - nx * 16, y0 - ny * 16); g.fill();
+  g.translate(L.x, L.y); g.scale(1.25, 1);
+  g.fillStyle = rad(0, 0, 10, 215, [[0, 'rgba(255,238,205,0.42)'], [0.55, 'rgba(255,230,190,0.22)'], [0.8, 'rgba(255,225,180,0.05)'], [1, 'rgba(255,225,180,0)']]); g.fillRect(-230, -230, 460, 460); g.restore();
+}
+
+// ---------- la page du manuel ----------
+function manual(t) {
+  const u = t - T.man0;
+  g.fillStyle = '#0D141F'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.translate(540, 860); g.rotate(-0.025 + 0.004 * u); const sc = 0.95 + 0.012 * u; g.scale(sc, sc); g.translate(-540, -860);
+  shadow(60, 'rgba(0,0,0,0.7)', 0, 30); rr(80, 330, 920, 1030, 18, '#ECE5D5'); noShadow();
+  g.fillStyle = 'rgba(0,0,0,0.05)'; g.fillRect(80, 330, 46, 1030);
+  // schéma : deux batteries, deux câbles
+  for (const x of [250, 610]) { rr(x, 430, 190, 110, 10, '#2B2E33'); g.fillStyle = '#ECE5D5'; g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('+', x + 40, 475); g.fillText('−', x + 150, 475); }
+  g.lineCap = 'round'; g.strokeStyle = '#C8302A'; g.lineWidth = 9; g.beginPath(); g.moveTo(290, 430); g.quadraticCurveTo(470, 340, 650, 430); g.stroke();
+  g.strokeStyle = '#1C1C1C'; g.beginPath(); g.moveTo(760, 540); g.quadraticCurveTo(600, 640, 400, 540); g.stroke();
+  g.fillStyle = 'rgba(40,40,40,0.22)'; for (let i = 0; i < 3; i++) g.fillRect(150, 640 + i * 38, 760 - (i % 2) * 140, 13);
+  const L = ['Start the engine of the second', 'vehicle. Increase the engine speed', 'slightly and maintain at that level', 'for approximately 5 minutes to', 'recharge the battery of your vehicle.'];
+  g.font = '600 45px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  const hl = cl((t - T.hl) / 0.9), y0 = 830, dy = 72;
+  const x4 = 150 + g.measureText('for ').width, w4 = g.measureText('approximately 5 minutes to').width, w5 = g.measureText('recharge the battery').width;
+  g.fillStyle = 'rgba(255,196,40,0.9)';
+  if (hl > 0) g.fillRect(x4 - 6, y0 + 3 * dy - 44, (w4 + 12) * cl(hl * 1.8), 58); if (hl > 0.55) g.fillRect(144, y0 + 4 * dy - 44, (w5 + 12) * cl((hl - 0.55) / 0.45), 58);
+  g.fillStyle = '#1B1B1B'; L.forEach((s, i) => g.fillText(s, 150, y0 + i * dy));
+  g.fillStyle = 'rgba(40,40,40,0.22)'; for (let i = 0; i < 4; i++) g.fillRect(150, 1190 + i * 38, 760 - (i % 3) * 110, 13);
+  g.restore();
+  g.fillStyle = rad(600, 980, 120, 950, [[0, 'rgba(255,206,130,0.10)'], [1, 'rgba(0,0,0,0.5)']]); g.fillRect(0, 0, 1080, 1920);   // lampe de poche
+  if (!window.NOTXT) pill("TOYOTA OWNER'S MANUAL", 540, 262, ss(T.man0 + 0.15, T.man0 + 0.4, t), '#F4F1EA');
+}
+
+// ---------- le compteur des cinq minutes (accéléré) ----------
+function compteur(t, z, cx, cy) {
+  const a = ss(T.wait0 + 0.1, T.wait0 + 0.35, t) * (1 - ss(T.then - 0.1, T.then + 0.2, t)); if (a < 0.01 || window.NOTXT) return;
+  const k = ss(T.wait0 + 0.25, T.wait1 - 0.35, t), k2 = cl((t - T.wait0 - 0.25) / (T.wait1 - 0.6 - T.wait0)), s = Math.round(300 * (0.35 * k + 0.65 * k2) / 5) * 5, fini = s >= 300;
+  const x = 540 + (805 - cx) * z, y = 1000 + (925 - cy) * z, pop = 1 + (fini ? jolt(t, T.wait1 - 0.35, 0.12, 24, 7) : 0);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(x, y); g.scale(pop, pop); g.globalAlpha = a;
+  shadow(24, 'rgba(0,0,0,0.6)', 0, 8); rr(-150, -62, 300, 124, 30, 'rgba(12,18,28,0.92)'); noShadow();
+  g.strokeStyle = fini ? ORANGE : 'rgba(244,241,234,0.35)'; g.lineWidth = 5; g.beginPath(); g.roundRect(-150, -62, 300, 124, 30); g.stroke();
+  g.font = '900 88px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = fini ? ORANGE : CREAM;
+  g.fillText(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, 0, 6); g.restore();
+}
+
+// ---------- sous-titres mot à mot ----------
+const CLES = /Click|dead|wasn't|again|charge|five|minutes|recharge|waited|refill|key/i;
+function sousTitres(t) {
+  if (window.NOTXT) return;
+  const lignes = []; let cur = [];
+  MOTS.forEach(w => { cur.push(w); if (/[.,?!…:]$/.test(w[2]) || cur.length >= 4) { lignes.push(cur); cur = []; } }); if (cur.length) lignes.push(cur);
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 1.6);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]); if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - ss(fin - 0.16, fin, t), li = ss(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '900 84px Inter, Arial, sans-serif'; g.textBaseline = 'middle';
+  const tx = L.map(w => w[2]), esp = 22, larg = tx.map(s => g.measureText(s).width);
+  const tot = larg.reduce((a, b) => a + b, 0) + esp * (tx.length - 1), sc = Math.min(1, 960 / tot);
+  g.translate(540, 1480); g.scale(sc, sc); let px = -tot / 2;
+  L.forEach((w, k) => { const dit = t >= w[0] - 0.02, a = dit ? 1 : 0.35, cle = CLES.test(w[2]);
+    const pop = 1 + 0.08 * (1 - ss(w[0], w[0] + 0.12, t)) * (dit ? 1 : 0);
+    g.save(); g.translate(px + larg[k] / 2, 0); g.scale(pop, pop); g.globalAlpha = a * lo * li; g.textAlign = 'center';
+    g.lineWidth = 14; g.strokeStyle = 'rgba(5,8,12,0.9)'; g.lineJoin = 'round'; g.strokeText(tx[k], 0, 0);
+    g.fillStyle = cle && dit ? ORANGE : CREAM; g.fillText(tx[k], 0, 0); g.restore(); px += larg[k] + esp; });
+  g.restore();
+}
+
+// ---------- le film ----------
+const A = [2.25, 742, 1200], B = [1.3, 540, 1062], Z = [1.85, 700, 1150];        // A : la batterie à plat et son démarreur ; B : les deux voitures et tout le câble
+const CAM = [[0, A], [T.c3 + 0.3, [2.36, 744, 1202]], [T.every + 0.95, B], [T.man0, [1.33, 542, 1066]], [T.wait0, [1.33, 542, 1066]], [T.wait0 + 0.5, [1.34, 545, 1068]], [T.wait1 + 0.25, A], [T.start, [2.32, 744, 1202]], [T.start + 0.22, [2.3, 742, 1200]], [T.start + 0.95, Z], [VOIX.dur, [1.8, 696, 1146]]];
+const camAt = t => [0, 1, 2].map(k => spline(CAM.map(([x, v]) => [x, v[k]]), t));
+const bosse = (u, d) => u > 0 && u < d ? Math.sin(Math.PI * u / d) : 0;
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  if (t >= T.man0 && t < T.wait0) { manual(t); sousTitres(t); return; }
+  NIV = niveau(t);
+  GPOP = Math.max(bosse(t - T.it, 0.5), 0.8 * bosse(t - (T.wait1 - 0.4), 0.5));
+  VIDE = CLICS.reduce((m, c) => Math.max(m, t > c + 0.1 && t < c + 1.5 ? (0.55 + 0.45 * Math.sin((t - c) * 16)) * (1 - ss(c + 1.0, c + 1.5, t)) : 0), 0);
+  let ang = CLICS.reduce((s, c) => s + jolt(t, c + 0.1, 0.55, 30, 8), 0), clac = CLICS.reduce((m, c) => Math.max(m, bosse(t - c - 0.08, 0.22)), 0);
+  let vib = CLICS.reduce((s, c) => s + (t > c + 0.08 ? 6 * Math.exp(-(t - c - 0.08) * 6) : 0), 0), sag = CLICS.reduce((m, c) => Math.max(m, bosse(t - c - 0.05, 0.8)), 0);
+  let run = 0, lightsD = 0.10 * (1 - sag), warm = 0;
+  if (t > T.start) { const u = t - T.start; ang += 30 * u * u + 6 * u; run = ss(0, 0.2, u); vib = u < 0.5 ? 5 : 2; lightsD = 0.1 + 0.9 * ss(0.3, 0.55, u); warm = ss(0.3, 0.7, u); }
+  let [z, cx, cy] = camAt(t);
+  const choc = CLICS.reduce((s, c) => s + jolt(t, c + 0.08, 1, 42, 9), 0) + (t > T.start ? jolt(t, T.start + 0.05, 2.4, 34, 5) + 1.3 * Math.sin(t * 88) * (1 - 0.6 * ss(T.start + 0.5, T.start + 1.1, t)) : 0);
+  cx += 2.2 * choc; cy += 1.2 * choc; z *= 1 + 0.004 * choc;
+    worldShot(t, z, cx, cy, { ang, clac, run, vib, lightsD, warm, filet: 0.45 + 0.55 * ss(T.it - 0.1, T.it + 0.3, t), nfilet: 7 });
+  if (sag > 0.01) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(4,6,10,${0.42 * sag})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  snow(t + 3.2 * cl(t - T.wait0, 0, T.wait1 - T.wait0), 110, 1.1); vignette();
+  compteur(t, z, cx, cy);
+  sousTitres(t);
+};
+window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, events: [
+  { name: 'key', t: T.c1 - 0.14 }, { name: 'click', t: T.c1 }, { name: 'alive', t: T.it }, { name: 'key', t: T.c2 - 0.14 }, { name: 'click', t: T.c2 }, { name: 'key', t: T.c3 - 0.14 }, { name: 'click', t: T.c3 },
+  { name: 'recul', t: T.every }, { name: 'click', t: T.c4 }, { name: 'page', t: T.man0 }, { name: 'surligne', t: T.hl }, { name: 'attente', t: T.wait0 }, { name: 'attente_fin', t: T.wait1 },
+  { name: 'cinq', t: T.wait1 - 0.35 }, { name: 'key', t: T.start - 0.14 }, { name: 'start', t: T.start }, { name: 'end', t: VOIX.dur }] });
+</script></body></html>
