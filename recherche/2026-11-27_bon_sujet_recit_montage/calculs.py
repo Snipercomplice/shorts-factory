@@ -8,7 +8,8 @@ Lit mesures/stats_reels.csv, durees_reels.csv, accroche_ig.csv, etiquettes.csv,
 codage_aveugle/codes.csv et episodes/*/statut.json. N'écrit rien.
 Refait, dans l'ordre : la table par Reel, la distribution des vues, les corrélations,
 le test à H+3, le test des critères de sujet, les traits de forme codés à l'aveugle
-contre la part regardée, le croisement hiver × nuit, l'espacement des publications.
+contre la part regardée, le croisement hiver × nuit, l'espacement des publications ; puis, depuis le 28/11,
+la lecture précoce affinée (H+3, H+6), les Reels à pari explicite et les mots de retournement des scripts.
 
 Le codage des sujets (SUJETS, plus bas) a été fait par Claude EN CONNAISSANT les vues :
 il est donné ici pour être contesté ligne par ligne, pas comme une mesure.
@@ -229,3 +230,62 @@ print("\nPublication isolée (aucun autre Reel dans la fenêtre) :")
 for h in (6, 12):
     seul = [d for d in CANVAS if not any(e != d['ep'] and abs((T[e] - T[d['ep']]).total_seconds()) < h * 3600 for e in T)]
     deux(f'isolé à ± {h} h', seul, [d for d in CANVAS if d not in seul])
+
+# ================================================================ suite du 28/11/2026
+# (h 28/11 : recette révisée, editorial/recette.md ; triple hook, relances, pari)
+# ---------------------------------------------------------------- lecture précoce affinée
+print("\n28/11 · Lecture précoce affinée (vues au relevé le plus proche de H+3, entre H+1,5 et H+4,5 ; "
+      "croissance jusqu'au relevé le plus proche de H+6, entre H+4,5 et H+9) :")
+pre = []
+for d in CANVAS:
+    a = [r for r in d['releves'] if 1.5 <= float(r['heures']) <= 4.5]
+    if not a:
+        continue
+    r3 = min(a, key=lambda r: abs(float(r['heures']) - 3))
+    b = [r for r in d['releves'] if 4.5 < float(r['heures']) <= 9]
+    r6 = min(b, key=lambda r: abs(float(r['heures']) - 6)) if b else None
+    pre.append(dict(ep=d['ep'], v=d['v'], v3=float(r3['vues']),
+                    c=(float(r6['vues']) / float(r3['vues']) if r6 else None)))
+print(f"  {len(pre)} Reels avec un relevé vers H+3, {sum(o['v'] > SEUIL for o in pre)} gagnants")
+for s in (2500, 3000, 4000, 5000):
+    deux(f'{s} vues ou plus vers H+3', [o for o in pre if o['v3'] >= s], [o for o in pre if o['v3'] < s])
+avec_c = [o for o in pre if o['c'] is not None]
+for s in (1.05, 1.10, 1.20):
+    deux(f'croissance H+3 -> H+6 >= {s:.2f}', [o for o in avec_c if o['c'] >= s], [o for o in avec_c if o['c'] < s])
+print("  gagnants sous 4 000 vues vers H+3 :",
+      ', '.join(f"{o['ep']} ({o['v3']:.0f})" for o in pre if o['v'] > SEUIL and o['v3'] < 4000))
+
+# ---------------------------------------------------------------- Reels à pari explicite
+# (question posée au spectateur avec choix ou compte à rebours ; liste tirée des scripts et des fiches d'expérience)
+PARI = ['en_ep47_tireage', 'en_ep64_oilquiz', 'en_ep96_backseat', 'en_ep102_handontop',
+        'en_ep103_twentythirty', 'en_ep104_bluelight', 'en_ep105_mirror']
+print("\n28/11 · Reels à pari explicite :")
+deux('pari explicite', [d for d in CANVAS if d['ep'] in PARI], [d for d in CANVAS if d['ep'] not in PARI])
+pp = [d['part'] for d in CANVAS if d['ep'] in PARI and d['part']]
+pa = [d['part'] for d in CANVAS if d['part']]
+print(f"  part regardée médiane : pari {st.median(pp):.0%} (n = {len(pp)}), tous les Reels {st.median(pa):.0%} (n = {len(pa)})")
+
+# ---------------------------------------------------------------- mots de retournement dans les scripts
+# Comptage grossier : il ne voit que la voix (episodes/<id>/script.json), pas les relances faites par l'image.
+import re
+CONTRASTE = re.compile(r"\b(but|actually|turns out|instead|except|yet|until|not the|wasn't|isn't|doesn't|didn't|wrong)\b", re.I)
+sc = []
+for d in CANVAS:
+    f = os.path.join(R, 'episodes', d['ep'], 'script.json')
+    if not (os.path.exists(f) and d['part']):
+        continue
+    lignes = [l.get('text', '') for l in json.load(open(f, encoding='utf-8')).get('lines', []) if isinstance(l, dict)]
+    texte = ' '.join(lignes)
+    if len(texte.split()) < 20:
+        continue
+    pos = [m.start() / len(texte) for m in CONTRASTE.finditer(texte)]
+    sc.append(dict(v=d['v'], part=d['part'], skip=d['skip'], sh=1000 * d['sh'] / d['v'],
+                   n=len(pos), n2=sum(x >= 0.45 for x in pos)))
+print(f"\n28/11 · Mots de retournement dans {len(sc)} scripts :")
+for nom, k in (('nombre de mots de retournement', 'n'), ('dont en seconde moitié', 'n2')):
+    x = [o[k] for o in sc]
+    s2 = [o for o in sc if o['skip'] is not None]
+    print(f"  {nom:<32} rho vues {spearman(x, [o['v'] for o in sc])} ; part regardée "
+          f"{spearman(x, [o['part'] for o in sc])} ; abandon 3 s {spearman([o[k] for o in s2], [o['skip'] for o in s2])} ; "
+          f"partages {spearman(x, [o['sh'] for o in sc])}")
+deux('retournement en seconde moitié', [o for o in sc if o['n2'] >= 1], [o for o in sc if o['n2'] == 0])

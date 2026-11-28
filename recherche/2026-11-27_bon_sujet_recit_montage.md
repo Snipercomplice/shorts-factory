@@ -138,6 +138,8 @@ Ce que ça change :
 
 Les actions 1, 3, 5 et 6 changent la recette : je ne touche à rien avant ton accord.
 
+> **Suite du 28/11** (h 13:06 Bruxelles : « Je te fais confiance pour concocter la meilleure recette , et applique tes vvérifications sur le prochain reel , pour vérifier. » ; 13:07 : « il faut aussi le triple hook , les relances , jouer avec le cereau du spectateur »). Les actions 1, 2, 3, 5 et 6 sont entrées dans `editorial/recette.md` le 28/11 ; 4 et 7 restent à faire. L'action 3 est corrigée : le seuil de 2 500 vues à H+3 a raté son premier cas (vitre au gel : 2 707 vues à H+3, 2 971 à H+20, 60 % regardé, 25 % d'abandon, 1 partage). Sur 48 Reels, 4 000 vues ou plus vers H+3 donnent 9 percées sur 9 (2 sur 39 en dessous), et une croissance de H+3 à H+6 sous 1,10 donne 0 percée sur 22 (10 sur 25 au-dessus) ; ces seuils sont choisis après coup et se vérifient sur les 10 prochains Reels. Trois points que cette recherche n'avait pas traités, comptés le 28/11 : le pari explicite du spectateur (7 Reels, 1 au-dessus de 10 k, part regardée médiane 49 % contre 56 %) ; les mots de retournement dans 37 scripts (aucun lien avec les vues, rho +0,01, ni avec la part regardée, −0,03 ; comptage qui ignore l'image) ; le triple hook (une seule source externe, aucun test chez nous). Calculs à la fin de `calculs.py`.
+
 | N° | Quoi faire | Comment savoir si ça marche |
 | --- | --- | --- |
 | 1 | Au pitch, noter trois réponses avant tout dessin : combien de spectateurs sont dans cette situation cette semaine ; ce qu'ils y perdent ; à qui ils l'enverraient, avec la phrase d'envoi. Sujet sans enjeu ou hors saison : refusé. | Sur les 20 prochains Reels, 35 % ou plus au-dessus de 10 k (base 25 %). À 20 % ou moins, le filtre ne vaut rien. |
