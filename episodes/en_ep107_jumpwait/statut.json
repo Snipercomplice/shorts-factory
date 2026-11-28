@@ -7,11 +7,17 @@
  "etape": "video_validee",
  "avis_h": "pitch accepté par la carte du 28/11 13:45 Bruxelles (« Les deux : levier puis câbles ») ; film v1 : h 28/11 14:40 « ok j'aime bien! si on le publie mtn ca aura pas d'incident avec le reel du park? car je préfere celui ci au reel P » ; pari de h sur la question du pitch : non écrit",
  "pronostic_claude": "tranche 3 à 10 k ; P(> 10 k à H+24) = 30 % (taux de base 25 %), écrit le 28/11 au pitch",
- "pronostic_h": "à écrire avant la sortie (moins de 3 k, 3 à 10 k, plus de 10 k)",
+ "pronostic_h": "non écrit à la programmation ; demandé à h le 28/11 15:25, à écrire avant 16:40",
  "mesure": "recette révisée : vues vers H+3 (4 000 = percée probable), vues H+6 / H+3 (sous 1,10 = fini), verdict à H+24 ; abandon à 3 s (repère 28 %), part regardée (repère 58 %), partages pour 1 000 vues",
- "feu_vert_h": "aucun : h a accepté le film (28/11 14:40) mais n'a écrit ni heure ni pronostic ; à inscrire par le projet qui publie",
+ "feu_vert_h": "h 28/11 15:19 Bruxelles, dans le fil « Auditer shorts-factory pour l'Exosquelette » : « cables à 16:40 »",
  "video": "/mnt/project-files/videos/cables_minutes/final/Cables_Instagram.mp4 (export officiel du 28/11 depuis main 321167b, prise B, 25,47 s ; verrou R01-R26 passé, attention.py 0 bloquant, ecoute_mix.py 0 bloquant, -13,9 LUFS)",
  "exports": "branche tmp/export-en_ep107_jumpwait, exports/en_ep107_jumpwait/Cables_Instagram.mp4 (25,5 s, prise B, hors série, sans logo)",
  "couverture": "episodes/en_ep107_jumpwait/images/couverture.jpg : image du film à 1,3 s rendue sans sous-titres (rendu_html --set NOTXT=1), « CABLES ON. / JUST A CLICK? »",
- "relecture": "relecteur séparé non demandé : h a vu et accepté le film lui-même (28/11 14:40 « ok j'aime bien! »), aucune retouche ; dossier préparé par export.sh : /mnt/project-files/relectures/cables_minutes/"
+ "relecture": "relecteur séparé non demandé : h a vu et accepté le film lui-même (28/11 14:40 « ok j'aime bien! »), aucune retouche ; dossier préparé par export.sh : /mnt/project-files/relectures/cables_minutes/",
+ "publish_at": "2026-11-28T15:40:00Z",
+ "plateformes": {
+  "facebook": "abandonné pour ce passage : h a donné l'heure sans nommer Facebook ; question posée à h le 28/11 15:25, retirer cette ligne s'il dit oui"
+ },
+ "youtube": "pas d'export YouTube : non envoyé (le passage GitHub sort en rouge pour cette seule raison)",
+ "programmation": "programmé depuis le fil « Auditer shorts-factory pour l'Exosquelette » (projet EXOSQUELETTE) ; un push de ce fichier vers 16:38 Bruxelles déclenche le passage GitHub, le cron sautant souvent"
 }
