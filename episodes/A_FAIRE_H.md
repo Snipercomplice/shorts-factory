@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Reel « le levier bloqué sur P » (prêt depuis le 23/11) : donner une heure de sortie et ton pronostic (moins de 3 k, 3 à 10 k, plus de 10 k à H+24), puis coller la consigne du fil dans le projet qui publie ; Reel « les câbles » (en production, PR #628) : écrire ton pari sur la question du pitch (`/mnt/project-files/pitchs/cables_minutes/`) ; fil « Auditer shorts-factory pour l'Exosquelette »
+- Reel « les câbles, cinq minutes trop tôt » (premier Reel de la recette révisée, `videos/cables_minutes/Cables_v1_Instagram.mp4`, 25,5 s, PR #628) : le regarder, choisir la prise de voix (B montée, C, D), dire si tu savais déjà qu'il faut attendre, puis oui avec une heure et ton pronostic, ou non ; rien n'est programmé ; fil « Auditer shorts-factory pour l'Exosquelette »
 - Reel « point mort : N ou D ? » (devine d'abord, sans voix, `videos/point_mort/PointMort_Instagram.mp4`, couverture prête, relu sans défaut grave) : dire « go » avec une heure (proposé mar. 24/11 18 h Bruxelles) ; rien n'est programmé ; fil « Essai Devine d'abord »
 - Reel « la sortie cachée des portes électriques » v2 (`videos/porte_secours/SortieCachee_v2_Instagram.mp4`, 28,8 s) : dire « go » avec une heure, ou « tue la porte » ; rien n'est programmé ; fil « Unifier la recette des Reels »
 - Reel « la sortie cachée des portes électriques » (`videos/porte_secours/SortieCachee_Instagram.mp4`, 28,8 s) : SUSPENDU le 21/11 18:35 (h : montage moins bon) ; Claude refait le montage, rien à faire pour h ; fil « Appliquer la science du partage à nos Reels »
