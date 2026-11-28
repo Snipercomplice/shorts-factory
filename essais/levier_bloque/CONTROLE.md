@@ -66,3 +66,13 @@ Procédés : enjeu-corps-panne-argent, croyance-barree, coupe-objet, main-dans-l
 - La moitié basse du gros plan (rainure du levier) est vide, comme sous le rétroviseur du passager arrière.
 - Le gant du dépanneur reste schématique (pouce et doigts en blocs gris).
 - Le frein de parking n'est pas montré : un repère écrit et un cliquet sonore le remplacent.
+
+## Vérifications de la recette révisée (ajout du 28/11, h : « Les deux : levier puis câbles »)
+
+Le film date du 22-23/11 : il n'a pas été écrit avec la recette révisée. Sa sortie teste les lectures à H+3 et H+6, pas l'écriture.
+
+- Trois réponses du sujet, écrites après coup : (1) qui le vit cette semaine : le conducteur d'une automatique dont la batterie lâche au froid et qu'il faut déplacer ou remorquer, soit une part plus étroite que les câbles ; (2) ce qu'il perd : la voiture reste bloquée en P, le dépannage s'allonge ; (3) à qui il l'envoie : à quelqu'un qui roule en automatique.
+- Pronostic de Claude, inchangé depuis le 22/11 : médiane vers 4 000 vues à H+24, P(> 10 k) = 20 %.
+- Pronostic de h : à écrire avant la sortie (moins de 3 k, 3 à 10 k, plus de 10 k).
+- Relevés : vues vers H+3 (4 000 ou plus = percée probable), vues à H+6 divisées par vues à H+3 (sous 1,10 = fini), verdict à H+24 avec abandon à 3 s, part regardée, partages pour 1 000 vues. Les deux lectures précoces se notent comme pronostics avant de lire H+24.
+- Repère de série : `publication.json` dit #3, l'export porte #2 ; à reposer avec `tools/repere_serie.mjs` avant de programmer.

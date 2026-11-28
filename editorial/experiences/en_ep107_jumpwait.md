@@ -1,0 +1,37 @@
+# en_ep107_jumpwait · les câbles, cinq minutes trop tôt (premier Reel de la recette révisée)
+
+Créée avant publication (28/11/2026). Demande de h, 28/11 13:06 Bruxelles : « Je te fais confiance pour concocter la meilleure recette , et applique tes vvérifications sur le prochain reel , pour vérifier. » Carte de 13:45 : « Les deux : levier puis câbles ». Ce Reel est le deuxième des 20 du verdict de la recette révisée (la vitre comptée : 0 sur 1 ; 9 percées ou plus au-dessus de 10 k confirment, 5 ou moins : aucun gain montré).
+Dossier : `essais/cables_minutes/` (film.html, son.py, voix/, CONTROLE.md). Pitch : `editorial/selection/2026-11-28_cables_quelques_minutes.md`.
+
+## Concept
+- **Sujet** : câbles branchés, l'autre voiture tourne, on tourne la clé tout de suite : clic. Les manuels disent de laisser tourner l'autre voiture d'abord (Toyota : environ 5 minutes, pour recharger la batterie).
+- **Spectateur** : tout conducteur dont la batterie lâche aux premiers froids, et celui qui vient l'aider.
+- **Hook** : 0 s, la batterie à plat en gros plan, pince rouge, jauge à un cran, une patte tient la lampe ; clac à 2,0 s, la jauge se vide.
+- **Maillons** : pourquoi ne part-elle pas ? (0-2,5 s) → je la crois morte, elle ne l'est pas (3,1-5 s) → je réessaie deux fois (5,5-7,3 s) → chaque essai reprend la charge qui venait d'arriver (7,5-10,5 s) → le manuel : cinq minutes d'abord (11-16,3 s) → on attend, la jauge se remplit (16,6-19,2 s) → la clé, le moteur part (24 s).
+
+## Vérifications de la recette révisée
+| Étape | Ce Reel |
+|---|---|
+| 1 · trois réponses écrites | oui, au pitch (qui le vit cette semaine, ce qu'il perd, à qui il l'envoie) |
+| 2 · triple hook en trois fonctions | contexte à 0 s (objet), raison de rester (« Click. »), contre-pied à 4,6 s (« It wasn't. ») |
+| 3 · pari de h | non écrit : la question lui a été posée deux fois le 28/11, sans réponse à la validation |
+| 4 · relance à 40-55 % | hors fenêtre : 30-41 % |
+| 5 · geste, coupe < 1,5 s, fin affirmative | oui (clé à 24,0 s, coupe à 25,5 s) |
+| 6 · peau | une coupe aller et retour (page du manuel), aucun titre à 0 s, deux textes |
+
+## Versions
+| Version | Ce qui change | Qui juge, verdict |
+|---|---|---|
+| v1 | 25,5 s, 62 mots, voix Kore (prise B), son entièrement synthétisé | h 28/11 14:40 : « ok j'aime bien! […] je préfere celui ci au reel P » |
+
+## Pronostics
+- Claude (écrit au pitch, 28/11) : tranche 3 à 10 k ; P(> 10 k vues IG à H+24) = 30 % (taux de base 25 %). Pour : même scène que la pince (158 k), saison, geste que tout le monde peut faire. Contre : sujet porté par un schéma (jauge, filet de charge), le bon geste est d'attendre, cinq derniers Reels sous 6 k.
+- h : **à écrire avant publication**.
+
+## Lectures
+- H+3 : 4 000 vues ou plus = percée probable. H+6 : vues H+6 / H+3 sous 1,10 = fini. Verdict à H+24.
+- Repères : abandon à 3 s sous 28 %, plus de 58 % regardé, partages au-dessus de 1 pour 1 000 vues.
+- Ce qui pourrait le faire échouer : « je le savais déjà », le schéma lu comme un exposé, la sortie le même jour que le levier bloqué (14:20).
+
+## Publication
+Pas de feu vert à ce jour : il manque l'heure et le pronostic de h.
