@@ -17,7 +17,8 @@ Procédés : trois-reponses-du-sujet, geste-de-la-semaine, accroche-trois-foncti
 - Trois réponses du sujet : dans le pitch (qui le vit cette semaine, ce qu'il perd, à qui il l'envoie).
 - Pari de h : question posée le 28/11 (« savais-tu qu'il faut laisser tourner l'autre voiture environ cinq minutes ? »), réponse à noter ici. S'il le savait, l'angle change avant la voix.
 - Pronostic de Claude, écrit avant la sortie : tranche 3 à 10 k ; P(> 10 k à H+24) = 30 %.
-- Pronostic de h : à écrire avant la sortie.
+- Pronostic de h : non écrit avant la sortie (demandé deux fois le 28/11, sans réponse à 16:40).
+- Publié le 28/11/2026 sur feu vert de h (15:19 Bruxelles : « cables à 16:40 ») : Instagram à 16:39:48 Bruxelles (https://www.instagram.com/reel/DgSmL3pM3eO/), passage GitHub déclenché par un push de statut.json à 16:38 depuis le fil « Auditer shorts-factory pour l'Exosquelette » ; Facebook programmé pour 16:40 (carte de h, 15:22 : « Oui, Facebook aussi ») ; pas de YouTube (aucun export). Sorti 2 h 21 après le levier bloqué (14:18). Lectures prévues : H+3 à 19:40, H+6 à 22:40, H+24 le 29/11 à 16:40.
 - Lectures : H+3 (4 000 vues ou plus = percée probable), H+6 (vues H+6 / H+3 sous 1,10 = fini), verdict à H+24.
 
 ## Partition (prise B ; chaque instant vient d'un mot)

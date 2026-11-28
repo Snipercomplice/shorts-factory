@@ -26,7 +26,7 @@ Dossier : `essais/cables_minutes/` (film.html, son.py, voix/, CONTROLE.md). Pitc
 
 ## Pronostics
 - Claude (écrit au pitch, 28/11) : tranche 3 à 10 k ; P(> 10 k vues IG à H+24) = 30 % (taux de base 25 %). Pour : même scène que la pince (158 k), saison, geste que tout le monde peut faire. Contre : sujet porté par un schéma (jauge, filet de charge), le bon geste est d'attendre, cinq derniers Reels sous 6 k.
-- h : **à écrire avant publication**.
+- h : non écrit avant la publication (demandé le 28/11 à 15:25 et 15:24, sans réponse à 16:40).
 
 ## Lectures
 - H+3 : 4 000 vues ou plus = percée probable. H+6 : vues H+6 / H+3 sous 1,10 = fini. Verdict à H+24.
@@ -34,4 +34,4 @@ Dossier : `essais/cables_minutes/` (film.html, son.py, voix/, CONTROLE.md). Pitc
 - Ce qui pourrait le faire échouer : « je le savais déjà », le schéma lu comme un exposé, la sortie le même jour que le levier bloqué (14:20).
 
 ## Publication
-Pas de feu vert à ce jour : il manque l'heure et le pronostic de h.
+Publié le 28/11/2026 sur feu vert de h (15:19 Bruxelles : « cables à 16:40 ») : Instagram à 16:39:48 Bruxelles (https://www.instagram.com/reel/DgSmL3pM3eO/), passage GitHub déclenché par un push de statut.json à 16:38 depuis le fil « Auditer shorts-factory pour l'Exosquelette » ; Facebook programmé pour 16:40 (carte de h, 15:22 : « Oui, Facebook aussi ») ; pas de YouTube (aucun export). Sorti 2 h 21 après le levier bloqué (14:18). Lectures prévues : H+3 à 19:40, H+6 à 22:40, H+24 le 29/11 à 16:40.
