@@ -167,7 +167,7 @@ const T = {
 T.c1 = (T.key1 + T.clickW) / 2;              // le clic tombe entre « key. » et « Click. »
 T.c2 = T.again1 + 0.12; T.c3 = T.again2 + 0.12;   // elle réessaie, deux fois
 T.c4 = T.took;                               // relance : on revoit un essai, de loin, pendant la phrase
-T.man0 = T.toyota - 0.2; T.hl = T.five - 0.15;
+T.man0 = T.toyota - 0.2; T.hl = T.five - 0.15; T.rech = mot(/^recharge/) - 0.1;
 T.wait0 = T.so2 - 0.15; T.wait1 = T.jumper - 0.1;
 T.start = T.key2 + 0.1;                      // le moteur part ; fin VOIX.dur
 const CLICS = [T.c1, T.c2, T.c3, T.c4];
@@ -318,7 +318,8 @@ function lampe(t) {
 function manual(t) {
   const u = t - T.man0;
   g.fillStyle = '#0D141F'; g.fillRect(0, 0, 1080, 1920);
-  g.save(); g.translate(540, 860); g.rotate(-0.025 + 0.004 * u); const sc = 0.95 + 0.012 * u; g.scale(sc, sc); g.translate(-540, -860);
+  const zm = ss(T.man0 + 0.7, T.hl + 0.5, t), sc = 0.96 + 0.26 * zm + 0.006 * u;                 // la caméra entre dans la page jusqu'à la phrase
+  g.save(); g.translate(540, 860 + 150 * zm); g.rotate(-0.025 * (1 - zm) + 0.003 * u); g.scale(sc, sc); g.translate(-lerp(540, 545, zm), -lerp(860, 960, zm));
   shadow(60, 'rgba(0,0,0,0.7)', 0, 30); rr(80, 330, 920, 1030, 18, '#ECE5D5'); noShadow();
   g.fillStyle = 'rgba(0,0,0,0.05)'; g.fillRect(80, 330, 46, 1030);
   // schéma : deux batteries, deux câbles
@@ -328,15 +329,16 @@ function manual(t) {
   g.fillStyle = 'rgba(40,40,40,0.22)'; for (let i = 0; i < 3; i++) g.fillRect(150, 640 + i * 38, 760 - (i % 2) * 140, 13);
   const L = ['Start the engine of the second', 'vehicle. Increase the engine speed', 'slightly and maintain at that level', 'for approximately 5 minutes to', 'recharge the battery of your vehicle.'];
   g.font = '600 45px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-  const hl = cl((t - T.hl) / 0.9), y0 = 830, dy = 72;
+  const hl = cl((t - T.hl) / 0.5), hl2 = cl((t - T.rech) / 0.4), y0 = 830, dy = 72;
   const x4 = 150 + g.measureText('for ').width, w4 = g.measureText('approximately 5 minutes to').width, w5 = g.measureText('recharge the battery').width;
   g.fillStyle = 'rgba(255,196,40,0.9)';
-  if (hl > 0) g.fillRect(x4 - 6, y0 + 3 * dy - 44, (w4 + 12) * cl(hl * 1.8), 58); if (hl > 0.55) g.fillRect(144, y0 + 4 * dy - 44, (w5 + 12) * cl((hl - 0.55) / 0.45), 58);
+  if (hl > 0) g.fillRect(x4 - 6, y0 + 3 * dy - 44, (w4 + 12) * hl, 58); if (hl2 > 0) g.fillRect(144, y0 + 4 * dy - 44, (w5 + 12) * hl2, 58);
   g.fillStyle = '#1B1B1B'; L.forEach((s, i) => g.fillText(s, 150, y0 + i * dy));
   g.fillStyle = 'rgba(40,40,40,0.22)'; for (let i = 0; i < 4; i++) g.fillRect(150, 1190 + i * 38, 760 - (i % 3) * 110, 13);
   g.restore();
-  g.fillStyle = rad(600, 980, 120, 950, [[0, 'rgba(255,206,130,0.10)'], [1, 'rgba(0,0,0,0.5)']]); g.fillRect(0, 0, 1080, 1920);   // lampe de poche
-  if (!window.NOTXT) pill("TOYOTA OWNER'S MANUAL", 540, 262, ss(T.man0 + 0.15, T.man0 + 0.4, t), '#F4F1EA');
+  { const lx = lerp(420, 700, ss(T.hl - 0.3, T.rech + 0.5, t)) + 14 * Math.sin(t * 2.3), ly = 900 + 10 * Math.sin(t * 3.1); g.fillStyle = rad(lx, ly, 120, 950, [[0, 'rgba(255,206,130,0.12)'], [1, 'rgba(0,0,0,0.5)']]); g.fillRect(0, 0, 1080, 1920); }   // lampe de poche, qui suit la ligne lue
+  snow(t, 46, 1.0);
+  if (!window.NOTXT) pill("TOYOTA OWNER'S MANUAL", 540, lerp(250, 208, zm), ss(T.man0 + 0.15, T.man0 + 0.4, t), '#F4F1EA');
 }
 
 // ---------- le compteur des cinq minutes (accéléré) ----------
@@ -388,7 +390,7 @@ window.draw = function (t) {
   let run = 0, lightsD = 0.10 * (1 - sag), warm = 0;
   if (t > T.start) { const u = t - T.start; ang += 30 * u * u + 6 * u; run = ss(0, 0.2, u); vib = u < 0.5 ? 5 : 2; lightsD = 0.1 + 0.9 * ss(0.3, 0.55, u); warm = ss(0.3, 0.7, u); }
   let [z, cx, cy] = camAt(t);
-  const choc = CLICS.reduce((s, c) => s + jolt(t, c + 0.08, 1, 42, 9), 0) + (t > T.start ? jolt(t, T.start + 0.05, 2.4, 34, 5) + 1.3 * Math.sin(t * 88) * (1 - 0.6 * ss(T.start + 0.5, T.start + 1.1, t)) : 0);
+  const choc = CLICS.reduce((s, c) => s + jolt(t, c + 0.08, 1, 42, 9), 0) + (t > T.start ? jolt(t, T.start + 0.05, 3.4, 34, 5) + 1.9 * Math.sin(t * 88) * (1 - 0.6 * ss(T.start + 0.5, T.start + 1.1, t)) : 0);
   cx += 2.2 * choc; cy += 1.2 * choc; z *= 1 + 0.004 * choc;
     worldShot(t, z, cx, cy, { ang, clac, run, vib, lightsD, warm, filet: 0.45 + 0.55 * ss(T.it - 0.1, T.it + 0.3, t), nfilet: 7 });
   if (sag > 0.01) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(4,6,10,${0.42 * sag})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }

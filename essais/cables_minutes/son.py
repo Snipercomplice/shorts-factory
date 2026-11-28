@@ -84,7 +84,7 @@ def main():
     amb += vent * (db(-41) * scene * creux)[:, None]
     fr = 27.5 * (1 + 0.22 * ss(t_att, t_att + 0.5, T) * (1 - ss(t_att1 - 0.3, t_att1 + 0.2, T)))
     ph = 2 * np.pi * np.cumsum(fr) / SR; ral = bande(sum(np.sin(k * ph + k * k) / k for k in range(1, 30)), 50, 950); ral /= rms(ral)
-    amb += st(ral) * (courbe([(0, -40), (t_att, -40), (t_att + 0.5, -36), (t_att1, -36), (t_att1 + 0.4, -40), (DUR - 0.2, -40), (DUR, -90)], T) * scene * (0.4 + 0.6 * creux))[:, None]
+    amb += st(ral) * (courbe([(0, -40), (t_att, -40), (t_att + 0.5, -31), (t_att1, -31), (t_att1 + 0.4, -40), (DUR - 0.2, -40), (DUR, -90)], T) * scene * (0.4 + 0.6 * creux))[:, None]
     # ---- la clé, le clac, le creux
     for i, tk in enumerate(EV["key"]): poser(fx, clic(100 + i, 800), tk - 0.004, 0, None, -17, fi=0.0005, fo=0.03)
     for i, c in enumerate(clics): poser(fx, solenoide(20 + i), c + 0.076, 0, None, -5 if i == 0 else -8, fi=0.0005, fo=0.15)
@@ -96,19 +96,19 @@ def main():
     # ---- l'attente : un tic qui s'accélère, puis deux notes à 5:00
     poser(fx, whoosh(0.5, 400, 2400, seed=6), t_att - 0.15, 0, None, -30)
     tk, k = t_att + 0.3, 0
-    while tk < e("cinq") - 0.05: poser(fx, tock(1500, 0.05), tk, 0, None, -27); k += 1; tk += max(0.07, 0.24 * 0.86 ** k)
+    while tk < e("cinq") - 0.05: poser(fx, tock(1500, 0.05), tk, 0, None, -15 + min(k, 8) * 0.6); k += 1; tk += max(0.07, 0.24 * 0.86 ** k)
     poser(fx, ping(784, 0.9, 5, 0.3), e("cinq"), 0, None, -17); poser(fx, ping(1175, 1.0, 5, 0.3), e("cinq") + 0.1, 0, None, -19)
     # ---- le démarreur entraîne, le moteur prend
     dd = 0.5
     poser(fx, solenoide(40), t_start + 0.02, 0, 0.12, -9, fi=0.0005, fo=0.03)
-    poser(fx, demarreur(dd), t_start + 0.06, 0, None, -22, fi=0.01, fo=0.06)
+    poser(fx, demarreur(dd), t_start + 0.06, 0, None, -15, fi=0.01, fo=0.06)
     t_pris = t_start + 0.06 + dd - 0.1; n2 = N - int(t_pris * SR)
     if n2 > 0:
         u2 = np.arange(n2) / SR; f2 = 30 * (1 + 0.9 * ss(0, 0.25, u2) - 0.45 * ss(0.3, 0.9, u2)); ph2 = 2 * np.pi * np.cumsum(f2) / SR
         m2 = bande(sum(np.sin(k * ph2 + k * k) / k for k in range(1, 34)), 55, 1400); m2 /= rms(m2)
         m2 *= ss(0, 0.07, u2) * (1 - ss(n2 / SR - 0.12, n2 / SR, u2))
-        amb[-n2:] += st(m2) * db(-25)
-        poser(fx, tock(110, 0.25), t_pris, 0, None, -12)
+        amb[-n2:] += st(m2) * db(-16)
+        poser(fx, tock(110, 0.25), t_pris, 0, None, -8)
     # ---- nappe : ré-la sous l'échec, tue sous la page (on lit), accord qui s'ouvre quand le moteur prend
     MB = VOIX_DB - 24
     musq = nappe([146.83, 220.0, 293.66], DUR, 2) * courbe([(0, MB), (t_page - 0.3, MB), (t_page + 0.2, MB - 6), (t_start - 0.1, MB - 2), (t_start + 0.05, -80), (DUR, -80)], T)[:, None]
