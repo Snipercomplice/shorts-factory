@@ -1,0 +1,49 @@
+# Voix Kore (tools/voix_gemini.py) générée dans GitHub Actions, pour les fils cloud qui n'ont pas la clé Gemini.
+# Usage par un fil : pousser une branche voix/<nom> qui contient voix_demande.txt à la racine (un dossier par ligne,
+# ex. essais/pot_neige ou episodes/en_ep108_tailpipe, chacun avec son script.json) ; le workflow génère voix.mp3
+# dans chaque dossier, retire voix_demande.txt et repousse sur la même branche. Le fil récupère ensuite la branche
+# (git fetch origin voix/<nom>). À la main : onglet Actions, « Voix Kore », Run workflow, dossier.
+# Secret nécessaire : GEMINI_API_KEY (paramètres du dépôt → Secrets and variables → Actions). Ne publie rien.
+name: Voix Kore
+on:
+  push:
+    branches: ["voix/**"]
+    paths: ["voix_demande.txt"]
+  workflow_dispatch:
+    inputs:
+      dossier:
+        description: "dossier avec script.json, ex. essais/pot_neige"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: voix-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier le secret
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || { echo "::error::secret GEMINI_API_KEY absent du dépôt"; exit 1; }
+      - name: ffmpeg
+        run: command -v ffmpeg || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - name: Générer
+        env:
+          DOSSIER: ${{ inputs.dossier }}
+        run: |
+          if [ -n "$DOSSIER" ]; then printf '%s\n' "$DOSSIER" > /tmp/dossiers; else grep -v '^\s*$' voix_demande.txt > /tmp/dossiers; fi
+          while read -r d; do
+            [ -f "$d/script.json" ] || { echo "::error::$d/script.json introuvable"; exit 1; }
+            python3 tools/voix_gemini.py "$d"
+          done < /tmp/dossiers
+      - name: Pousser la voix
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          while read -r d; do git add -f "$d"/voix*.mp3; done < /tmp/dossiers
+          [ -f voix_demande.txt ] && git rm -q voix_demande.txt
+          git diff --cached --quiet || { git commit -m "Voix Kore générée dans GitHub Actions" && git push -q origin "HEAD:$GITHUB_REF_NAME"; }
