@@ -1,0 +1,75 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u004_aquaplaning/img/t0_50.png",
+   "attendu": "a driver | driving in heavy rain with water covering the road ahead | inside a car, driver's seat, rainy evening",
+   "vu": {
+    "who": "driver",
+    "what": "Driving a car at night in the rain.",
+    "where": "on a dark highway",
+    "focus": "speedometer",
+    "meaning": "The image conveys the experience of driving through rain at night.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer successfully identified the driver, the action of driving in the rain at night, and being on a dark road/highway."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u004_aquaplaning/img/t5_22.png",
+   "attendu": "a driver | the car skids sideways on the flooded road: the view is tilted, the steering wheel is turned and water sprays up | inside a car in heavy rain",
+   "vu": {
+    "who": "driver",
+    "what": "A person is driving a car at night in the rain.",
+    "dashboard view": "inside a car",
+    "where": "inside a car",
+    "focus": "speedometer",
+    "meaning": "The image illustrates driving conditions at night in the rain.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer missed the key action of the car skidding sideways on a flooded road, describing it merely as driving in the rain."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u004_aquaplaning/img/t13_58.png",
+   "attendu": "a driver | a close-up circle shows the foot lifted off the brake pedal while the hands hold the wheel steady | inside a car in heavy rain",
+   "vu": {
+    "who": "driver",
+    "what": "Someone is driving a car at night in the rain.",
+    "where": "inside a car looking out at a wet road",
+    "focus": "the circular inset showing a foot on the gas pedal",
+    "meaning": "The image likely illustrates driving techniques or hazards in rainy conditions.",
+    "unclear": "the purpose of the magnified pedal inset in the top right"
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer mistook the foot lifting off the brake for pressing the gas pedal and missed the specific action of the inset."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}

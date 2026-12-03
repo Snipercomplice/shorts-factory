@@ -1,0 +1,116 @@
+{
+  "_usage": "Menaces du gabarit « vue conducteur » (tools/usine.py). Chaque menace = un dessin dans conducteur.js, une partition dans tools/son_conducteur.py, et ici : ce que dit chaque temps du script, la source officielle (page + ancre du passage) et les mots que le geste doit reprendre. Une menace sans source primaire vérifiée n'entre pas. Source : passage entre « ancre » et « fin » ; la citation doit s'y trouver (pas ailleurs dans la page).",
+  "temps": [
+    "ouverture",
+    "croyance",
+    "contre_pied",
+    "relance",
+    "relance2",
+    "regle",
+    "geste",
+    "detail",
+    "fin"
+  ],
+  "menaces": {
+    "phares_en_face": {
+      "quand": "night driving, an oncoming car keeps its high beams on and blinds you",
+      "heure": "nuit",
+      "temps": {
+        "ouverture": "the oncoming car's high beams are on and not dimming (the threat, present tense)",
+        "croyance": "I keep my eyes right on him (the wrong reflex, first person)",
+        "contre_pied": "my own lane disappears in the white",
+        "relance": "I flash my high beams back at him",
+        "relance2": "now he can't see either (it gets worse for both)",
+        "regle": "don't look into the lights",
+        "geste": "look at the right edge of your lane",
+        "detail": "watch him from the corner of your eye",
+        "fin": "a short certain closing line contrasting his lights and the white line"
+      },
+      "source": {
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+        "nom": "California Driver's Handbook (DMV), Safe Driving, Darkness",
+        "ancre": "If another vehicle",
+        "fin": "When it is raining"
+      },
+      "doit_dire": [
+        "right edge",
+        "lane"
+      ]
+    },
+    "brouillard": {
+      "quand": "driving at night in thick fog; turning the high beams on makes it worse",
+      "heure": "nuit",
+      "temps": {
+        "ouverture": "thick fog, at night, you can barely see the road (present tense)",
+        "croyance": "so I turn my high beams on to see better (wrong reflex, first person)",
+        "contre_pied": "everything turns into a white wall",
+        "relance": "then red taillights appear right in front of me out of the white",
+        "relance2": "I never saw him coming",
+        "regle": "high beams bounce back off the fog (say it plainly)",
+        "geste": "switch to your low beams",
+        "detail": "and slow down so you can stop within what you can see",
+        "fin": "a short certain closing line"
+      },
+      "source": {
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+        "nom": "California Driver's Handbook (DMV), Safe Driving, Fog or Heavy Smoke",
+        "ancre": "Fog or Heavy Smoke",
+        "fin": "Law Enforcement"
+      },
+      "doit_dire": [
+        "low"
+      ]
+    },
+    "aquaplaning": {
+      "quand": "heavy rain, the car rides on standing water and starts to hydroplane",
+      "heure": "crepuscule",
+      "temps": {
+        "ouverture": "heavy rain, there's water all over the road ahead (present tense)",
+        "croyance": "so I hit the brakes (wrong reflex, first person)",
+        "contre_pied": "the car keeps sliding, like it's floating",
+        "relance": "I jerk the wheel",
+        "relance2": "now the back starts to slide too",
+        "regle": "don't use the brakes",
+        "geste": "slow down gradually (no brakes)",
+        "detail": "even a slight turn of the wheel can throw you into a skid, so keep it steady",
+        "fin": "a short certain closing line"
+      },
+      "source": {
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+        "nom": "California Driver's Handbook (DMV), Safe Driving, Hydroplaning",
+        "ancre": "Hydroplaning occurs",
+        "fin": "Stuck in Snow"
+      },
+      "doit_dire": [
+        "brake",
+        "gradually"
+      ]
+    },
+    "freinage_devant": {
+      "quand": "following too close on the highway when the car ahead brakes suddenly",
+      "heure": "jour",
+      "compte_secondes": 4,
+      "temps": {
+        "ouverture": "the car in front just slammed on its brakes (present tense)",
+        "croyance": "I was right behind him, like everyone (wrong habit, first person)",
+        "contre_pied": "there's no room left to stop",
+        "relance": "I stand on the brake",
+        "relance2": "and the gap still shrinks",
+        "regle": "the gap you need is counted in seconds, not car lengths",
+        "geste": "when his bumper passes a pole, start counting",
+        "detail": "if you reach the pole before four, you're too close",
+        "fin": "a short certain closing line"
+      },
+      "source": {
+        "url": "https://dmv.pa.gov/Driver-Services/Driver-Licensing/Driver-Manual/Chapter-3/Everyday-Driving/Pages/Managing-Space.aspx",
+        "nom": "Pennsylvania Driver's Manual (PennDOT), Chapter 3, Managing Space, 4-Second Rule",
+        "ancre": "To determine your following distance",
+        "fin": "Sometimes you will need"
+      },
+      "doit_dire": [
+        "four",
+        "count"
+      ]
+    }
+  }
+}

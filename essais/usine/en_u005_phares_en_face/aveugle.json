@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u005_phares_en_face/img/t0_50.png",
+   "attendu": "a driver at night | blinding oncoming headlights on a dark two-lane road | inside a car, driver's seat, at night",
+   "vu": {
+    "who": "driver",
+    "what": "Driving a car at night on a dark highway while being blinded by oncoming headlights.",
+    "where": "on a highway at night",
+    "focus": "the bright glare from oncoming headlights",
+    "meaning": "The image illustrates the hazard of being blinded by high beams or bright headlights while driving at night.",
+    "unclear": "the specific make and model of the car or the exact game/app name"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer successfully identified the driver, the action of being blinded by headlights at night, and the highway setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u005_phares_en_face/img/t5_02.png",
+   "attendu": "a driver at night | the oncoming headlights glare so bright the road disappears in white | inside a car at night",
+   "vu": {
+    "who": "driver",
+    "what": "A bright glare from oncoming headlights blinds the driver.",
+    "where": "inside a car on a road at night",
+    "focus": "the bright glare in the center of the windshield",
+    "meaning": "The image wants you to understand the danger of being blinded by oncoming headlights while driving at night.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver, the blinding glare hiding the road, and the location inside a car at night."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ]
+  },
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u005_phares_en_face/img/t14_52.png",
+   "attendu": "a driver at night | the driver looks at the white line on the right edge of the lane, the oncoming car is blurred aside | inside a car at night",
+   "vu": {
+    "who": "driver",
+    "what": "A driver's POV of a nighttime road with a circled line.",
+    "where": "inside a car at night",
+    "focus": "the glowing orange circle on the road line",
+    "meaning": "The image wants you to pay attention to the marked line on the road.",
+    "unclear": "the exact purpose of the glowing orange circle"
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer identified the driver and the location, but missed the key action of looking at the lane line while an oncoming car is blurred."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}

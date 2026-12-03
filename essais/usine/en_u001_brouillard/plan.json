@@ -1,0 +1,76 @@
+{
+ "id": "en_u001_brouillard",
+ "sujet": "le brouillard la nuit : allumer ses pleins phares pour mieux voir",
+ "menace": "brouillard",
+ "heure": "nuit",
+ "compte_secondes": null,
+ "mots_cles": [
+  "fog",
+  "high beams",
+  "low-beam headlights",
+  "glare"
+ ],
+ "citation": "High-beam headlights will reflect back and cause glare. Use your low-beam headlights. Make sure you can stop within the space you can see ahead.",
+ "source": {
+  "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+  "nom": "California Driver's Handbook (DMV), Safe Driving, Fog or Heavy Smoke",
+  "ancre": "Fog or Heavy Smoke"
+ },
+ "trois_reponses": {
+  "qui": "A commuter driving late at night through unexpected heavy fog.",
+  "perd": "Visibility, reaction time, and safety.",
+  "envoi": "A friend who frequently drives late at night, with the message: \"Watch out for this in the fog.\""
+ },
+ "ecrit_le": "2026-12-03T18:31",
+ "essais": [
+  {
+   "modele": "gemini-3.5-flash-lite",
+   "defauts": [
+    "74 mots (46-62 attendus, ≈ 20 s)"
+   ]
+  },
+  {
+   "modele": "gemini-3.5-flash-lite",
+   "defauts": []
+  }
+ ],
+ "beats": {
+  "ouverture": [
+   0.0,
+   1.94
+  ],
+  "croyance": [
+   2.58,
+   4.06
+  ],
+  "contre_pied": [
+   4.82,
+   6.72
+  ],
+  "relance": [
+   7.9,
+   9.68
+  ],
+  "relance2": [
+   10.46,
+   11.4
+  ],
+  "regle": [
+   11.4,
+   14.74
+  ],
+  "geste": [
+   15.48,
+   16.9
+  ],
+  "detail": [
+   17.42,
+   19.96
+  ],
+  "fin": [
+   20.48,
+   22.06
+  ]
+ },
+ "duree": 23.66
+}

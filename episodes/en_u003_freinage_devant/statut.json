@@ -1,0 +1,13 @@
+{
+ "etape": "refuse_barre",
+ "special": "usine_conducteur",
+ "menace": "freinage_devant",
+ "sujet": "la voiture de devant pile sur l'autoroute : on la suit de trop près",
+ "controle": "essais/usine/en_u003_freinage_devant/CONTROLE.md",
+ "video": "/mnt/project-files/videos/usine/en_u003_freinage_devant/FreinageDevant_brouillon.mp4",
+ "bloquants": [
+  "aveugle"
+ ],
+ "barre_cables_pince": "en dessous : image de jour plate, voiture de devant pas assez proche au contre-pied, compte lu comme un quiz au test aveugle",
+ "note": "écrit par tools/usine.py : brouillon contrôlé, jamais programmé par l'usine ; publication = décision à part"
+}

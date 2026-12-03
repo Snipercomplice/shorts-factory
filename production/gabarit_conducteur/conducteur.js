@@ -1,0 +1,600 @@
+// Gabarit « vue conducteur » (usine à Reels, 3/12/2026) : moteur Canvas commun à tous les films du gabarit.
+// Un seul plan, à la place du conducteur ; le regard est la caméra. Base : le Reel des phares (en_ep111_glare,
+// essais/phares_en_face/film.html), enrichi (arbres, glissière, panneaux, météo, tableau de bord détaillé) pour
+// tenir la barre câbles-pince sur le décor.
+//
+// Usage (film.html écrit par tools/usine.py) :
+//   <canvas id="c" width="1080" height="1920"></canvas>
+//   <script src="voix.js"></script>       // const VOIX = {dur, mots: [[t0, t1, mot], ...]}
+//   <script src="plan.js"></script>       // const PLAN = {menace, beats: {cle: [t0, t1]}, mots_cles: [...], vitesse_mph}
+//   <script src="../../../production/gabarit_conducteur/conducteur.js"></script>
+// Rendu : node tools/rendu_html.mjs film.html muet.mp4 ; window.NOTXT = 1 : sans sous-titres (planches, test aveugle).
+//
+// Le script suit toujours les mêmes temps (clés de PLAN.beats, une par phrase) :
+//   ouverture  la menace est là dès l'image 0          croyance   le mauvais réflexe, en « je »
+//   contre_pied ce qu'il produit (avant 5-6 s)          relance    on aggrave (40-55 % de la durée)
+//   relance2   la conséquence de la relance             regle      ce qu'il ne faut pas faire
+//   geste      le bon geste, montré                     detail     le détail du geste
+//   fin        la phrase de certitude ; la menace passe
+// Chaque menace (MENACES ci-dessous) traduit ces temps en état (etat), en dessin (monde, voile, tableau) et en
+// événements sonores (evenements, lus par tools/son_conducteur.py). Ajouter une menace = ajouter une entrée ici,
+// sa ligne dans production/gabarit_conducteur/menaces.json (consignes d'écriture) et sa partition dans son_conducteur.py.
+(function () {
+const W = 1080, H = 1920, x = document.getElementById('c').getContext('2d');
+const C = { nuit: '#0E1621', orange: '#FF6B1A', creme: '#F4F1EA', bleu: '#2f7bff', vert: '#3ddc84', rouge: '#ff2a2a' };
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const sm = (a, b, t) => { const u = cl((t - a) / (b - a || 1e-6)); return u * u * (3 - 2 * u); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const rnd = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const mix = (c1, c2, u) => `rgb(${c1.map((v, i) => Math.round(lerp(v, c2[i], u))).join(',')})`;
+const MOTS = VOIX.mots, B = PLAN.beats, END = VOIX.dur;
+const b0 = k => (B[k] || B.fin)[0], b1 = k => (B[k] || B.fin)[1];
+const F = 900, EYE = 1.2, HZ0 = 600, DY = 170, NC = PLAN.compte_secondes || 4;
+
+// ---------------- décors : ciel, sol, couleurs selon l'heure
+const DECORS = {
+  nuit: { ciel: ['#02040a', '#0b1424'], sol: '#04060b', route: '#10141b', bas: '#080a0f', arbre: [5, 8, 14], etoiles: 1, phares: 1, lumCockpit: 0.0 },
+  crepuscule: { ciel: ['#1c2438', '#4c5670'], sol: '#14181f', route: '#23272e', bas: '#191c22', arbre: [16, 20, 28], etoiles: 0, phares: 0.6, lumCockpit: 0.25 },
+  jour: { ciel: ['#6f84a0', '#c3ccd6'], sol: '#3b4436', route: '#4b5058', bas: '#5a5d55', arbre: [34, 46, 40], etoiles: 0, phares: 0, lumCockpit: 0.7 },
+};
+
+// ---------------- géométrie
+const P = (R, X, Y, Z) => { const px = R.vx + X * F / Z, py = R.hz + (EYE - Y) * F / Z; return [px + (py - R.hz) * R.roll, py]; };
+function quad(a, b, c, d, fill) { x.fillStyle = fill; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.lineTo(...c); x.lineTo(...d); x.closePath(); x.fill(); }
+function bande(R, X0, X1, z0, z1, fill) { quad(P(R, X0, 0, z0), P(R, X1, 0, z0), P(R, X1, 0, z1), P(R, X0, 0, z1), fill); }
+function boite(R, X, Y0, Y1, Z, w) { const [a, yb] = P(R, X - w / 2, Y0, Z), [b] = P(R, X + w / 2, Y0, Z), [, yt] = P(R, X, Y1, Z); return { x: a, y: yt, w: b - a, h: yb - yt }; }
+
+// ---------------- MENACES
+// Chaque etat(t, s) reçoit l'état commun s (déjà rempli des valeurs par défaut) et le complète.
+const MENACES = {};
+
+// 1. Phares d'en face qui aveuglent (repris du Reel des phares, 3/12)
+MENACES.phares_en_face = {
+  heure: 'nuit', meteo: 'clair',
+  etat(t, s) {
+    const T = { croy: b0('croyance'), croy1: b1('croyance'), rel1: b1('relance'), rel2: b0('relance2'), reg1: b1('regle'), geste: b0('geste'), geste1: b1('geste'), det: b0('detail') };
+    T.pass = b0('fin') + 0.45 * (b1('fin') - b0('fin'));
+    s.T = T;
+    s.stare = sm(T.croy - 0.1, T.croy1, t) * (1 - sm(b0('regle') + 0.1, T.reg1 + 0.35, t));
+    s.look = sm(T.geste - 0.1, T.geste + 0.8, t);
+    s.ox = 1.35 * sm(T.croy1 - 0.2, T.rel2, t) * (1 - sm(T.geste, T.det + 0.2, t));
+    s.hb = sm(T.rel1 - 0.05, T.rel1 + 0.03, t) * (1 - sm(T.reg1, T.reg1 + 0.08, t));
+    s.his = 1.15 * sm(T.rel2 - 0.2, T.rel2 + 0.9, t) * (1 - sm(T.reg1 + 0.3, T.geste + 1.0, t));
+    const u = cl(t / T.pass);
+    s.zo = t < T.pass ? 2.2 + 258 * Math.pow(1 - u, 1.55) : 2.2 - (t - T.pass) * 30;
+    s.xo = -3.6 + s.ox + s.his + 0.18 * Math.sin(t * 7.3) * sm(T.rel2, T.rel2 + 0.4, t) * (1 - sm(b0('regle'), T.geste, t));
+    s.I = t < T.pass ? 0.22 + 0.78 * Math.pow(cl(1 - s.zo / 260), 1.6) : 0;
+    s.veil = s.I * (0.22 + 0.78 * s.stare) * (1 - 0.55 * s.look);
+    s.after = sm(T.pass - 0.05, T.pass + 0.5, t);
+    s.lum = s.I * (0.4 + 0.6 * s.stare) * (1 - s.after);
+    s.sway = 0.03 * sm(T.croy1, T.rel2, t) * (1 - sm(T.geste, T.geste1, t)) - 0.035 * s.look * (1 - sm(T.det, T.det + 0.8, t)) + 0.02 * Math.sin(t * 6.5) * sm(T.rel2, T.rel2 + 0.3, t) * (1 - sm(b0('regle'), T.geste, t));
+    s.flou = s.look;                       // vu du coin de l'œil
+    s.cible = (R) => { const z = Math.max(s.zo, 2.2); return P({ ...R, vx: 540, hz: HZ0, roll: 0 }, s.xo, 0.7, z); };
+    s.ligne = s.look; s.ligneDebut = T.geste;
+    s.pass = T.pass;
+  },
+  monde(R, s, t) {
+    if (s.zo < 0.6) return;
+    const z = Math.max(s.zo, 1.0), X = s.xo, bx = boite(R, X, 0.25, 1.45, z, 1.9);
+    x.fillStyle = `rgba(20,24,32,${cl(1.6 - z / 60)})`; x.beginPath(); x.roundRect(bx.x, bx.y, bx.w, bx.h, bx.w * 0.12); x.fill();
+    for (const sx of [-0.68, 0.68]) { const [hx, hy] = P(R, X + sx, 0.7, z), r = Math.max(2.5, 0.14 * F / z); x.fillStyle = '#fff'; x.beginPath(); x.ellipse(hx, hy, r * 1.3, r * 0.8, 0, 0, 7); x.fill(); }
+  },
+  voile(R, s, t) {
+    if (s.I > 0.001) eblouir(R, s, t, s.xo, 0.7, Math.max(s.zo, 1.0), 0.68, [230, 240, 255]);
+    const p = sm(s.pass - 0.25, s.pass, t) * (1 - sm(s.pass, s.pass + 0.35, t));
+    if (p > 0) { x.save(); x.globalCompositeOperation = 'lighter'; const g = x.createLinearGradient(0, 0, 700, 0); g.addColorStop(0, `rgba(230,238,255,${0.7 * p})`); g.addColorStop(1, 'rgba(230,238,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 700, 1200); x.restore(); }
+  },
+  evenements: (s) => [['tension_pic', b0('contre_pied') + 0.5], ['clac', b1('relance') - 0.05], ['klaxon', b0('relance2') + 0.45], ['clac', b1('regle')], ['regard', b0('geste') + 0.45], ['passage', s.T ? b0('fin') + 0.45 * (b1('fin') - b0('fin')) : b0('fin')]],
+  aveugle: ["a driver at night | blinding oncoming headlights on a dark two-lane road | inside a car, driver's seat, at night",
+            "a driver at night | the oncoming headlights glare so bright the road disappears in white | inside a car at night",
+            "a driver at night | the driver looks at the white line on the right edge of the lane, the oncoming car is blurred aside | inside a car at night"],
+  instants: (s) => [0.5, b0('contre_pied') + 0.6, b0('geste') + 1.4],
+};
+
+// 2. Brouillard : les pleins phares font un mur blanc
+MENACES.brouillard = {
+  heure: 'nuit', meteo: 'brouillard',
+  etat(t, s) {
+    const T = { croy1: b1('croyance'), cp: b0('contre_pied'), rel: b0('relance'), rel2: b0('relance2'), reg1: b1('regle'), geste: b0('geste'), det: b0('detail'), fin: b0('fin') };
+    s.T = T;
+    s.hb = sm(T.croy1 - 0.25, T.croy1 - 0.17, t) * (1 - sm(T.reg1 - 0.1, T.reg1 - 0.02, t));
+    s.fog = 0.8 + 0.08 * Math.sin(t * 0.7);
+    s.mur = sm(T.croy1 - 0.2, T.cp + 0.6, t) * (1 - sm(T.reg1 - 0.15, T.reg1 + 0.6, t));    // le mur blanc des pleins phares (il retombe en 0,75 s)
+    s.look = sm(T.geste - 0.1, T.geste + 0.8, t);
+    s.V = lerp(26, 17, sm(T.det - 0.2, T.det + 1.2, t));                                   // je ralentis (détail du geste)
+    s.vitesse = lerp(PLAN.vitesse_mph || 55, (PLAN.vitesse_mph || 55) - 20, sm(T.det - 0.2, T.det + 1.2, t));
+    // feux arrière d'un camion qui surgissent du blanc (relance), puis restent loin devant une fois en croisement
+    const zt = t < T.rel ? 45 : lerp(45, 12, sm(T.rel, T.rel2 + 0.6, t)) + lerp(0, 22, sm(T.reg1, T.fin, t));
+    s.zt = zt; s.camion = sm(T.rel - 0.3, T.rel + 0.4, t);
+    s.ox = -0.5 * sm(T.cp, T.rel, t) * (1 - sm(T.geste, T.geste + 1, t));
+    s.sway = 0.025 * Math.sin(t * 5.1) * sm(T.rel2, T.rel2 + 0.3, t) * (1 - sm(T.reg1, T.geste, t)) - 0.03 * s.look * (1 - sm(T.det, T.det + 0.8, t));
+    s.lum = 0.15 + 0.6 * s.mur;
+    s.anneauTemoin = s.look * (1 - sm(T.fin, T.fin + 0.8, t));                                // le geste : feux de croisement (témoin vert cerclé)
+    s.loupe = { a: sm(b0('croyance') + 0.1, b0('croyance') + 0.5, t) * (1 - sm(T.rel - 0.3, T.rel, t)) + sm(b0('regle') - 0.3, b0('regle') + 0.2, t) * (1 - sm(T.fin + 0.4, T.fin + 1.0, t)), type: 'manette', u: s.hb };   // ma main pousse la manette : ce sont MES pleins phares
+    s.cible = (R) => P({ ...R, vx: 540, hz: HZ0, roll: 0 }, 0, 1.0, 30);
+  },
+  monde(R, s, t) {
+    if (s.camion < 0.01) return;
+    const z = s.zt, bx = boite(R, 0.1 + s.ox * 0, 0.4, 3.6, z, 2.5);
+    x.save(); x.globalAlpha = s.camion * cl(1.4 - z / 70);
+    x.fillStyle = '#1a1e25'; x.fillRect(bx.x, bx.y, bx.w, bx.h);
+    x.strokeStyle = 'rgba(120,130,145,0.35)'; x.lineWidth = Math.max(1, bx.w * 0.01); for (let k = 1; k < 6; k++) { x.beginPath(); x.moveTo(bx.x + bx.w * k / 6, bx.y); x.lineTo(bx.x + bx.w * k / 6, bx.y + bx.h); x.stroke(); }
+    x.fillStyle = '#0a0c10'; x.fillRect(bx.x - bx.w * 0.02, bx.y + bx.h * 0.88, bx.w * 1.04, bx.h * 0.08);
+    x.restore();
+  },
+  voile(R, s, t) {
+    // brouillard : voile laiteux qui épaissit vers l'horizon ; les pleins phares le rallument en mur blanc
+    const [cx, cy] = [R.vx, R.hz + 120];
+    x.save();
+    // épaisseur : opaque à l'horizon, encore dense à 25 m, presque transparent à 6 m (on ne voit qu'à quelques poteaux)
+    const [, y25] = P(R, 0, 0, 25), [, y6] = P(R, 0, 0, 6);
+    let g = x.createLinearGradient(0, R.hz - 420, 0, y6);
+    const fz = cl(s.fog * 1.25), u25 = cl((y25 - (R.hz - 420)) / (y6 - (R.hz - 420))), uh = cl(420 / (y6 - (R.hz - 420)));
+    g.addColorStop(0, `rgba(105,113,126,${0.55 * fz})`); g.addColorStop(uh, `rgba(132,140,152,${0.97 * fz})`); g.addColorStop(Math.max(uh + 0.01, u25), `rgba(118,126,138,${0.7 * fz})`); g.addColorStop(1, `rgba(90,98,110,${0.08 * fz})`);
+    x.fillStyle = g; x.fillRect(-300, -300, W + 600, y6 + 300);
+    // nappes qui dérivent
+    x.fillStyle = `rgba(160,166,176,${0.10 * fz})`; for (let k = 0; k < 7; k++) { x.beginPath(); x.ellipse(((rnd(k) * 1600 + t * (30 + 20 * rnd(k + 3))) % 1600) - 260, R.hz - 60 + rnd(k + 5) * 260, 300 + 200 * rnd(k + 1), 50 + 40 * rnd(k + 2), 0, 0, 7); x.fill(); }
+    x.globalCompositeOperation = 'lighter';
+    const L = 0.08 + 0.12 * (1 - s.hb);
+    g = x.createRadialGradient(cx, cy + 200, 30, cx, cy + 200, 520); g.addColorStop(0, `rgba(255,240,215,${L})`); g.addColorStop(1, 'rgba(255,240,215,0)');
+    x.fillStyle = g; x.fillRect(-300, -300, W + 600, 1500);
+    // cônes des feux de croisement dans le brouillard (toujours là)
+    x.fillStyle = `rgba(255,244,220,${0.07 * (1 - s.mur)})`;
+    for (const sx of [-1, 1]) { x.beginPath(); x.moveTo(540 + sx * 330, 1250); x.lineTo(cx + sx * 30, cy + 90); x.lineTo(cx + sx * 260, cy + 160); x.closePath(); x.fill(); }
+    if (s.mur > 0.01) {
+      g = x.createRadialGradient(cx, cy, 40, cx, cy, 1100); g.addColorStop(0, `rgba(250,248,240,${0.9 * s.mur})`); g.addColorStop(0.5, `rgba(225,228,232,${0.75 * s.mur})`); g.addColorStop(1, `rgba(190,196,205,${0.35 * s.mur})`);
+      x.fillStyle = g; x.fillRect(-300, -300, W + 600, 1500);
+      // faisceaux visibles dans le brouillard
+      x.fillStyle = `rgba(255,250,235,${0.18 * s.mur})`;
+      for (const sx of [-1, 1]) { x.beginPath(); x.moveTo(540 + sx * 300, 1250); x.lineTo(cx + sx * 40, cy - 30); x.lineTo(cx + sx * 160, cy + 40); x.closePath(); x.fill(); }
+      // la lumière renvoyée tourbillonne : nappes plus claires qui bougent
+      for (let k = 0; k < 14; k++) { const bx = cx + Math.sin(t * 0.9 + k * 2.1) * 380 * rnd(k), by = cy - 200 + rnd(k + 4) * 600 + Math.cos(t * 0.7 + k) * 40, rr = 120 + 160 * rnd(k + 8);
+        const gg = x.createRadialGradient(bx, by, 0, bx, by, rr); gg.addColorStop(0, `rgba(255,255,252,${0.22 * s.mur})`); gg.addColorStop(1, 'rgba(255,255,252,0)'); x.fillStyle = gg; x.fillRect(bx - rr, by - rr, 2 * rr, 2 * rr); }
+    }
+    x.restore();
+    // ses feux arrière percent le blanc (dessinés après le brouillard)
+    if (s.camion > 0.01) for (const sx of [-1.05, 1.05]) { const [hx, hy] = P(R, 0.1 + sx, 0.75, s.zt), r = Math.max(4, 0.16 * F / s.zt), k = s.camion, rr = r * (6 + 4 * s.fog);
+      const gg = x.createRadialGradient(hx, hy, 0, hx, hy, rr); gg.addColorStop(0, `rgba(230,30,20,${0.85 * k})`); gg.addColorStop(0.3, `rgba(220,30,20,${0.35 * k})`); gg.addColorStop(1, 'rgba(220,30,20,0)');
+      x.fillStyle = gg; x.beginPath(); x.arc(hx, hy, rr, 0, 7); x.fill(); x.fillStyle = `rgba(255,70,50,${k})`; x.fillRect(hx - r, hy - r * 0.6, 2 * r, 1.2 * r); }
+  },
+  evenements: (s) => [['clac', b1('croyance') - 0.21], ['tension_pic', b0('contre_pied') + 0.5], ['camion', b0('relance') + 0.2], ['klaxon', b0('relance2') + 0.3], ['clac', b1('regle') - 0.06], ['regard', b0('geste') + 0.45]],
+  aveugle: ["a driver at night | driving into thick fog on a dark road | inside a car, driver's seat, at night",
+            "a driver at night | high beams on in the fog: a bright white glare fills the windshield and the road disappears | inside a car in fog",
+            "a driver at night | a close-up circle shows a hand on the headlight stalk and the green low-beam symbol; the road ahead is visible again in the fog | inside a car in fog"],
+  instants: (s) => [0.5, b0('contre_pied') + 0.6, b0('geste') + 1.4],
+};
+
+// 3. Pluie et aquaplaning : freiner ou braquer aggrave la glisse
+MENACES.aquaplaning = {
+  heure: 'crepuscule', meteo: 'pluie',
+  etat(t, s) {
+    const T = { croy: b0('croyance'), cp: b0('contre_pied'), rel: b0('relance'), rel2: b0('relance2'), reg: b0('regle'), geste: b0('geste'), geste1: b1('geste'), det: b0('detail'), fin: b0('fin') };
+    s.T = T;
+    s.pluie = 1;
+    s.eau = cl(1 - (t < T.fin ? 0 : (t - T.fin) / 2.5));                                    // la nappe devant
+    s.zEau = lerp(60, 4, sm(0, T.cp, t));                                                   // elle arrive sous les roues
+    s.frein = sm(T.croy + 0.4, T.croy + 0.6, t) * (1 - sm(T.reg, T.reg + 0.2, t));         // je freine (mauvais réflexe)
+    s.braque = sm(T.rel + 0.3, T.rel + 0.6, t) * (1 - sm(T.reg, T.geste, t));             // je donne un coup de volant
+    const glisse = sm(T.cp - 0.2, T.cp + 0.6, t) * (1 - sm(T.geste, T.geste1 + 0.8, t));
+    s.yaw = glisse * (0.07 * Math.sin(t * 1.7) + 0.13) + s.braque * 0.16 * Math.sin((t - T.rel) * 2.3 + 0.3) * (1 - sm(T.reg, T.geste + 0.5, t));
+    s.roll = -0.9 * s.yaw;
+    s.ox = 0.9 * s.braque * Math.sin((t - T.rel) * 1.6) * (1 - sm(T.geste, T.geste1, t));
+    s.sway = s.braque * 0.35 * Math.sin((t - T.rel) * 2.3) * (1 - sm(T.reg, T.geste, t)) + glisse * (0.22 + 0.04 * Math.sin(t * 9)) * (1 - s.braque);   // je contre-braque, en vain
+    s.tenu = sm(T.geste, T.geste + 0.4, t);                                                  // mains fermes, volant droit
+    s.look = s.tenu;
+    s.V = 27 - 3 * s.tenu;
+    s.vitesse = lerp(PLAN.vitesse_mph || 60, (PLAN.vitesse_mph || 60) - 12, sm(T.geste, T.det + 1.5, t)) + 4 * glisse;
+    s.pied = sm(T.geste - 0.1, T.geste + 0.3, t);
+    s.loupe = { a: sm(T.croy - 0.1, T.croy + 0.3, t) * (1 - sm(T.cp + 0.4, T.cp + 0.8, t)) + sm(T.reg - 0.2, T.reg + 0.2, t) * (1 - sm(T.fin + 0.4, T.fin + 1.0, t)), type: 'pedales', frein: s.frein, pied: s.pied };
+    s.abs = s.frein * (Math.sin(t * 40) > 0 ? 1 : 0.3);
+    s.lum = 0.15;
+    s.cible = (R) => P({ ...R, vx: 540, hz: HZ0, roll: 0 }, 0, 0, 80);
+  },
+  monde(R, s, t) {
+    if (s.eau < 0.01) return;
+    // la nappe d'eau : reflet du ciel sur la chaussée, de zEau à zEau + 35 m
+    const z0 = Math.max(1.6, s.zEau), z1 = z0 + 35;
+    x.save(); x.globalAlpha = s.eau;
+    const [, ya] = P(R, 0, 0, z1), [, yb] = P(R, 0, 0, z0);
+    const g = x.createLinearGradient(0, ya, 0, yb); g.addColorStop(0, 'rgba(120,140,170,0.55)'); g.addColorStop(1, 'rgba(70,85,110,0.35)');
+    bande(R, -2.2 + s.ox, 2.2 + s.ox, z0, z1, g);
+    x.strokeStyle = 'rgba(200,215,235,0.35)'; x.lineWidth = 2;
+    for (let k = 0; k < 26; k++) { const z = z0 + rnd(k) * 35, X = -2 + rnd(k + 9) * 4 + s.ox, [px, py] = P(R, X, 0, z), w = 30 * F / z / 30; x.beginPath(); x.ellipse(px, py, w * (1 + 0.4 * Math.sin(t * 6 + k)), w * 0.18, 0, 0, 7); x.stroke(); }
+    x.restore();
+  },
+  voile(R, s, t) {
+    // gerbe d'eau soulevée par mes roues quand je glisse
+    const g = sm(s.T.cp - 0.2, s.T.cp + 0.4, t) * (1 - sm(s.T.geste, s.T.det, t));
+    if (g < 0.01) return;
+    x.save(); x.globalAlpha = 0.7 * g; x.fillStyle = '#d5deea';
+    for (let k = 0; k < 120; k++) { const u = (t * 2.2 + rnd(k)) % 1, sx = rnd(k + 3) > 0.5 ? 1 : -1; x.beginPath(); x.arc(540 + sx * (300 + 420 * u + 60 * rnd(k + 9)), 1150 - 520 * u * (1 - u) * 2, 5 + 16 * (1 - u), 0, 7); x.fill(); }
+    const gg = x.createLinearGradient(0, 900, 0, 1200); gg.addColorStop(0, 'rgba(210,222,236,0)'); gg.addColorStop(1, `rgba(210,222,236,${0.45 * g})`); x.globalAlpha = 1; x.fillStyle = gg; x.fillRect(0, 900, W, 300);
+    x.restore();
+  },
+  evenements: (s) => [['eclaboussure', b0('contre_pied') - 0.1], ['tension_pic', b0('contre_pied') + 0.5], ['abs', b0('croyance') + 0.45], ['klaxon', b0('relance2') + 0.2], ['regard', b0('geste') + 0.3]],
+  aveugle: ["a driver | driving in heavy rain with water covering the road ahead | inside a car, driver's seat, rainy evening",
+            "a driver | the car skids sideways on the flooded road: the view is tilted, the steering wheel is turned and water sprays up | inside a car in heavy rain",
+            "a driver | a close-up circle shows the foot lifted off the brake pedal while the hands hold the wheel steady | inside a car in heavy rain"],
+  instants: (s) => [0.5, b0('contre_pied') + 0.8, b0('geste') + 1.2],
+};
+
+// 4. La voiture de devant pile : la distance qui sauve, comptée en secondes
+MENACES.freinage_devant = {
+  heure: 'jour', meteo: 'clair',
+  etat(t, s) {
+    const T = { cp: b0('contre_pied'), rel: b0('relance'), rel2: b0('relance2'), reg: b0('regle'), geste: b0('geste'), geste1: b1('geste'), det: b0('detail'), det1: b1('detail'), fin: b0('fin') };
+    s.T = T;
+    s.stop = (sm(0.05, 0.25, t) * (1 - sm(T.reg, T.reg + 0.3, t))) + sm(T.fin, T.fin + 0.2, t);                // ses feux stop (il pile jusqu'à la règle)
+    // distance à la voiture de devant (m) : trop près, elle pile, ça se resserre ; au geste, on recule (3 s)
+    const proche = 9 - 5 * sm(0.2, T.cp + 0.4, t) + 3 * sm(T.cp + 0.4, T.rel, t);
+    const loin = 24;
+    s.zd = lerp(proche, loin, sm(T.geste - 0.5, T.geste + 0.6, t));
+    s.zd -= 4 * sm(T.rel2 - 0.2, T.rel2 + 0.4, t) * (1 - sm(T.reg, T.geste, t));                                // la relance : encore plus près
+    s.nez = 0.6 * sm(0.3, 0.7, t) * (1 - sm(T.cp + 0.6, T.rel, t)) + 0.4 * sm(T.rel2, T.rel2 + 0.3, t) * (1 - sm(T.reg, T.reg + 0.5, t)); // la caisse plonge
+    s.V = 30 - 8 * s.nez;
+    s.vitesse = (PLAN.vitesse_mph || 65) - 18 * s.nez;
+    // le geste : un repère (poteau) passe à sa hauteur, je compte jusqu'à trois avant d'y arriver
+    s.compte = sm(T.geste, T.geste + 0.2, t) * (1 - sm(T.det1 + 0.6, T.det1 + 1.0, t));
+    s.tc0 = T.geste + 0.15; s.tc = Math.max(0.5, (T.det1 - T.geste) / NC);
+    s.sway = 0.012 * Math.sin(t * 0.9) + 0.03 * Math.sin(t * 8) * s.nez;
+    s.lum = 0.0;
+    s.look = 0;
+    s.cible = (R) => P({ ...R, vx: 540, hz: HZ0, roll: 0 }, 0, 0.9, Math.max(3, s.zd));
+  },
+  monde(R, s, t) {
+    // voiture de devant, vue de derrière
+    const z = Math.max(2.4, s.zd), X = 0.05, b = boite(R, X, 0.15, 1.45, z, 1.85), lum = s.stop;
+    x.save();
+    x.fillStyle = 'rgba(0,0,0,0.35)'; x.beginPath(); x.ellipse(b.x + b.w / 2, b.y + b.h, b.w * 0.6, b.h * 0.08, 0, 0, 7); x.fill();
+    let g = x.createLinearGradient(0, b.y, 0, b.y + b.h); g.addColorStop(0, '#5d6878'); g.addColorStop(0.45, '#3b4452'); g.addColorStop(1, '#1d222a');
+    x.fillStyle = g; x.beginPath(); x.roundRect(b.x, b.y + b.h * 0.32, b.w, b.h * 0.6, b.w * 0.06); x.fill();
+    x.fillStyle = '#2a313c'; x.beginPath(); x.moveTo(b.x + b.w * 0.14, b.y + b.h * 0.34); x.lineTo(b.x + b.w * 0.24, b.y); x.lineTo(b.x + b.w * 0.76, b.y); x.lineTo(b.x + b.w * 0.86, b.y + b.h * 0.34); x.fill();
+    g = x.createLinearGradient(0, b.y, 0, b.y + b.h * 0.3); g.addColorStop(0, '#8ea2bb'); g.addColorStop(1, '#3c4a5c');
+    x.fillStyle = g; x.beginPath(); x.moveTo(b.x + b.w * 0.2, b.y + b.h * 0.3); x.lineTo(b.x + b.w * 0.27, b.y + b.h * 0.05); x.lineTo(b.x + b.w * 0.73, b.y + b.h * 0.05); x.lineTo(b.x + b.w * 0.8, b.y + b.h * 0.3); x.fill();
+    x.fillStyle = '#e8e4d8'; x.fillRect(b.x + b.w * 0.39, b.y + b.h * 0.62, b.w * 0.22, b.h * 0.1);
+    x.fillStyle = '#14181e'; x.fillRect(b.x, b.y + b.h * 0.82, b.w, b.h * 0.1);
+    for (const sx of [0.09, 0.91]) { const hx = b.x + b.w * sx, hy = b.y + b.h * 0.45, r = b.w * 0.08; x.fillStyle = lum > 0.5 ? '#ff3b2f' : '#7a1d1a'; x.beginPath(); x.roundRect(hx - r, hy - r * 0.55, 2 * r, 1.1 * r, r * 0.3); x.fill(); if (lum > 0.01) halo(hx, hy, r * 6, [255, 40, 30], 0.8 * lum); }
+    if (lum > 0.01) { const hx = b.x + b.w / 2, hy = b.y + b.h * 0.03; x.fillStyle = '#ff3b2f'; x.fillRect(hx - b.w * 0.12, hy, b.w * 0.24, b.h * 0.035); halo(hx, hy, b.w * 0.4, [255, 40, 30], 0.5 * lum); }
+    x.restore();
+  },
+  voile(R, s, t) {
+    if (s.compte < 0.01) return;
+    // repère : le poteau qu'elle vient de passer (orange), et les trois secondes comptées
+    const n = Math.floor(cl((t - s.tc0) / s.tc, 0, NC - 0.001)) + 1, u = ((t - s.tc0) / s.tc) % 1;
+    const zp = lerp(s.zd, 2.6, cl((t - s.tc0) / (NC * s.tc))), [px, py] = P(R, 2.6, 0, zp), [, pt] = P(R, 2.6, 2.4, zp);
+    x.save(); x.globalAlpha = s.compte; x.lineCap = 'round';
+    x.strokeStyle = C.orange; x.shadowColor = C.orange; x.shadowBlur = 24; x.lineWidth = Math.max(9, 0.22 * F / zp); x.beginPath(); x.moveTo(px, py); x.lineTo(px, pt); x.stroke();
+    x.shadowBlur = 0;
+    for (let k = 0; k < NC; k++) { const on = k < n, cx = 540 + (k - (NC - 1) / 2) * 140, cy = 360, r = 42 * (on && k === n - 1 ? 1 + 0.15 * (1 - u) : 1);
+      x.lineWidth = 7; x.strokeStyle = on ? C.orange : 'rgba(244,241,234,0.45)'; x.fillStyle = on ? 'rgba(255,107,26,0.25)' : 'rgba(0,0,0,0.25)'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.stroke();
+      texte(String(k + 1), cx, cy + 2, 54, on ? C.creme : 'rgba(244,241,234,0.5)'); }
+    x.restore();
+  },
+  evenements: (s) => [['stop_pic', 0.25], ['tension_pic', b0('contre_pied') + 0.5], ['klaxon', b0('relance2') + 0.25]].concat([...Array(NC).keys()].map(k => ['tic', b0('geste') + 0.15 + k * Math.max(0.5, (b1('detail') - b0('geste')) / NC)])),
+  aveugle: ["a driver | the car right in front has its brake lights on, very close, on a road in daylight | inside a car, driver's seat, daytime",
+            "a driver | the car in front is braking hard (red brake lights) and is very close, almost touching | inside a car, daytime road",
+            "a driver | the car in front is far ahead; an orange roadside pole and numbered circles count the seconds to the pole | inside a car, daytime road"],
+  instants: (s) => [0.5, b0('contre_pied') + 0.5, b0('detail') + 0.4],
+};
+
+// ---------------- dessin commun
+function halo(hx, hy, r, rgb, a) {
+  x.save(); x.globalCompositeOperation = 'lighter';
+  const g = x.createRadialGradient(hx, hy, 0, hx, hy, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.25, `rgba(${rgb},${a * 0.35})`); g.addColorStop(1, `rgba(${rgb},0)`);
+  x.fillStyle = g; x.beginPath(); x.arc(hx, hy, r, 0, 7); x.fill(); x.restore();
+}
+function eblouir(R, s, t, X, Y, z, ec, rgb) {
+  const [l1x, ly] = P(R, X - ec, Y, z), [l2x] = P(R, X + ec, Y, z), cx = (l1x + l2x) / 2;
+  const I = s.I * (1 - 0.45 * s.look), V_ = s.veil;
+  x.save(); x.globalCompositeOperation = 'lighter'; if (s.flou > 0.02) x.filter = `blur(${(14 * s.flou).toFixed(1)}px)`;
+  for (const hx of [l1x, l2x]) {
+    const r = (40 + 260 * I * (0.5 + 0.8 * s.stare)) * (1 - 0.35 * s.look);
+    let g = x.createRadialGradient(hx, ly, 0, hx, ly, r); g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.2, `rgba(${rgb},${0.45 * I + 0.2})`); g.addColorStop(1, `rgba(${rgb},0)`);
+    x.fillStyle = g; x.beginPath(); x.arc(hx, ly, r, 0, 7); x.fill();
+    x.strokeStyle = `rgba(235,242,255,${0.12 + 0.35 * I * (0.4 + s.stare)})`; x.lineWidth = 3;
+    for (let k = 0; k < 10; k++) { const an = k / 10 * Math.PI * 2 + 0.2 + 0.03 * Math.sin(t * 2), L = r * (1.2 + 1.1 * rnd(k)); x.beginPath(); x.moveTo(hx, ly); x.lineTo(hx + Math.cos(an) * L, ly + Math.sin(an) * L); x.stroke(); }
+  }
+  let g = x.createLinearGradient(cx - 700, 0, cx + 700, 0); g.addColorStop(0, 'rgba(200,215,255,0)'); g.addColorStop(0.5, `rgba(225,235,255,${0.35 * I})`); g.addColorStop(1, 'rgba(200,215,255,0)');
+  x.fillStyle = g; x.fillRect(cx - 700, ly - 10 - 30 * I, 1400, 20 + 60 * I);
+  if (V_ > 0.01) { g = x.createRadialGradient(cx, ly, 20, cx, ly, 500 + 1100 * V_); g.addColorStop(0, `rgba(240,244,255,${cl(V_ * 1.15)})`); g.addColorStop(0.45, `rgba(225,232,250,${cl(V_ * 0.85)})`); g.addColorStop(1, `rgba(200,210,235,${V_ * 0.3})`); x.fillStyle = g; x.fillRect(-300, -300, W + 600, 1500); }
+  x.restore();
+}
+function texte(s, px, py, size, col = C.creme, a = 1) {
+  x.save(); x.globalAlpha *= a; x.font = `900 ${size}px Inter, Arial, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = Math.max(6, size * 0.14); x.strokeStyle = 'rgba(5,8,12,0.9)'; x.lineJoin = 'round'; x.strokeText(s, px, py); x.fillStyle = col; x.fillText(s, px, py); x.restore();
+}
+
+function ciel(R, s, D, t) {
+  let g = x.createLinearGradient(0, R.hz - 600, 0, R.hz); g.addColorStop(0, D.ciel[0]); g.addColorStop(1, D.ciel[1]);
+  x.fillStyle = g; x.fillRect(-400, -400, W + 800, R.hz + 400);
+  if (D.etoiles) { x.fillStyle = 'rgba(244,241,234,0.35)'; for (let k = 0; k < 40; k++) x.fillRect(rnd(k) * (W + 400) - 200 + (R.vx - 540) * 0.9, R.hz - 40 - rnd(k + 50) * 520, 2, 2); }
+  if (!D.etoiles) { x.fillStyle = 'rgba(255,255,255,0.05)'; for (let k = 0; k < 6; k++) { x.beginPath(); x.ellipse(rnd(k + 7) * W + (R.vx - 540) * 0.9 + t * 4, R.hz - 120 - rnd(k + 2) * 380, 260 + 200 * rnd(k), 40 + 30 * rnd(k + 4), 0, 0, 7); x.fill(); } }
+  // collines lointaines, puis lueur d'une ville à l'horizon
+  x.fillStyle = mix(D.arbre, [0, 0, 0], 0.3); x.beginPath(); x.moveTo(-400, R.hz + 2);
+  for (let k = 0; k <= 60; k++) { const px = -400 + k / 60 * (W + 800) + (R.vx - 540); x.lineTo(px, R.hz - 14 - 30 * Math.abs(Math.sin(k * 1.9)) - 18 * rnd(k)); }
+  x.lineTo(W + 400, R.hz + 2); x.fill();
+  if (D.etoiles) halo(R.vx + 380, R.hz - 10, 260, [255, 190, 120], 0.08);
+  x.fillStyle = D.sol; x.fillRect(-400, R.hz, W + 800, 1000);
+}
+function route(R, s, t, D) {
+  const ox = s.ox, V = s.V, scroll = (t * V) % 14;
+  bande(R, -7.5 + ox, 4.2 + ox, 1.5, 400, D.bas);
+  bande(R, -5.5 + ox, 2.0 + ox, 1.5, 400, D.route);
+  // traces d'usure (deux bandes plus sombres)
+  for (const X of [-0.9, 0.9]) bande(R, X - 0.35 + ox, X + 0.35 + ox, 1.5, 400, 'rgba(0,0,0,0.12)');
+  if (D.phares) {
+    const L = lerp(38, 140, s.hb); x.save(); x.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 14; k++) { const z0 = 1.5 + k / 14 * L, z1 = 1.5 + (k + 1) / 14 * L, a = D.phares * (0.075 + 0.03 * s.hb) * Math.pow(1 - k / 14, 1.2); bande(R, -2.3 + 0.9 * s.hb, 2.6, z0, z1, `rgba(255,232,190,${a})`); }
+    x.restore();
+  }
+  const vis = 1 - 0.85 * cl(s.veil * 1.25) - 0.6 * (s.mur || 0);
+  const eclaire = z => D.phares ? cl(1.25 - z / lerp(45, 150, s.hb)) * 0.55 + 0.25 : 0.85;
+  for (let k = 0; k < 30; k++) { const z0 = 2.0 + k * 14 - scroll, z1 = z0 + 4.5; if (z1 < 2.0) continue; bande(R, -1.85 + ox, -1.72 + ox, Math.max(2.0, z0), z1, `rgba(236,200,96,${eclaire(z0) * vis})`); }
+  for (let k = 0; k < 40; k++) { const z0 = 1.5 + k * 10, z1 = z0 + 10; bande(R, 1.75 + ox, 1.9 + ox, z0, z1, `rgba(240,240,236,${eclaire(z0) * 1.05 * vis})`); }
+  // glissière à droite : poteaux tous les 4 m, lisse
+  const gs = (t * V) % 4;
+  for (let k = 40; k >= 0; k--) { const z = 2.5 + k * 4 - gs; if (z < 2.2) continue; const [px, py] = P(R, 4.6 + ox, 0, z), [, pt] = P(R, 4.6 + ox, 0.75, z), w = Math.max(1, 0.1 * F / z); x.fillStyle = `rgba(${D.phares ? 70 : 120},${D.phares ? 76 : 126},${D.phares ? 86 : 132},${vis * cl(1.4 - z / 160)})`; x.fillRect(px - w / 2, pt, w, py - pt); }
+  x.strokeStyle = `rgba(${D.phares ? 120 : 175},${D.phares ? 128 : 180},${D.phares ? 140 : 186},${0.8 * vis})`; x.lineWidth = 1; x.beginPath();
+  for (let k = 0; k <= 40; k++) { const z = 2.3 + k * 4, [px, py] = P(R, 4.6 + ox, 0.7, z); x.lineWidth = Math.max(1, 0.25 * F / z); k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke();
+  // poteaux réfléchissants tous les 25 m
+  const ps = (t * V) % 25;
+  for (let k = 0; k < 12; k++) { const z = 3 + k * 25 - ps; if (z < 2.4) continue; const [px, py] = P(R, 3.4 + ox, 0, z), [, pt] = P(R, 3.4 + ox, 1.0, z), w = Math.max(1.5, 0.12 * F / z); x.fillStyle = `rgba(${D.phares ? 60 : 225},${D.phares ? 66 : 225},${D.phares ? 76 : 220},${vis})`; x.fillRect(px - w / 2, pt, w, py - pt); const lit = D.phares ? cl(1.2 - z / lerp(50, 160, s.hb)) : 0.6; x.fillStyle = `rgba(255,${150 + 60 * lit | 0},60,${(0.25 + 0.75 * lit) * vis})`; x.fillRect(px - w / 2, pt + w * 0.3, w, Math.max(2, w * 1.3)); }
+  // arbres de part et d'autre, du plus loin au plus près
+  const as = (t * V) % 9;
+  for (let k = 26; k >= 0; k--) for (const cote of [-1, 1]) {
+    const z = 3 + k * 9 - as + (cote > 0 ? 4 : 0); if (z < 2.6) continue;
+    const id = k * 2 + (cote > 0 ? 1 : 0) + Math.floor((t * V) / 9) * 2, X = cote * (8.5 + 5 * rnd(id)) + ox, h = 6 + 6 * rnd(id + 3);
+    const [bx, by] = P(R, X, 0, z), [, ty] = P(R, X, h, z), wd = 2.6 * F / z * (0.8 + 0.4 * rnd(id + 5));
+    const near = D.phares ? D.phares * cl(1.2 - z / 45) * (cote > 0 ? 1 : 0.5) : 0;
+    const col = mix(D.arbre, [70, 78, 70], near * 0.6), a = vis * cl(1.6 - z / 220);
+    x.globalAlpha = a; x.fillStyle = col;
+    x.fillRect(bx - wd * 0.05, by - (by - ty) * 0.3, wd * 0.1, (by - ty) * 0.3);
+    for (let j = 0; j < 3; j++) { const yy = by - (by - ty) * (0.25 + j * 0.25), ww = wd * (0.55 - j * 0.14); x.beginPath(); x.moveTo(bx - ww, yy); x.lineTo(bx, yy - (by - ty) * 0.42); x.lineTo(bx + ww, yy); x.closePath(); x.fill(); }
+    x.globalAlpha = 1;
+  }
+  // panneau vert d'autoroute de temps en temps
+  const zs = 160 - ((t * V) % 180); if (zs > 6) { const b = boite(R, 6.2 + ox, 3.2, 5.6, zs, 4.2), [sx, sy] = P(R, 6.2 + ox, 0, zs); x.globalAlpha = vis * cl(1.5 - zs / 160); x.fillStyle = '#3a4048'; x.fillRect(sx - 2, b.y + b.h, 4, sy - b.y - b.h); x.fillStyle = '#1f5a3a'; x.fillRect(b.x, b.y, b.w, b.h); x.strokeStyle = 'rgba(240,240,236,0.8)'; x.lineWidth = Math.max(1, b.w * 0.02); x.strokeRect(b.x + b.w * 0.05, b.y + b.h * 0.08, b.w * 0.9, b.h * 0.84); x.fillStyle = 'rgba(240,240,236,0.75)'; x.fillRect(b.x + b.w * 0.2, b.y + b.h * 0.35, b.w * 0.6, b.h * 0.1); x.fillRect(b.x + b.w * 0.3, b.y + b.h * 0.58, b.w * 0.4, b.h * 0.1); x.globalAlpha = 1; }
+}
+function ligneNette(R, s, t) {                // la ligne blanche du bord droit, nette et soulignée d'orange quand je la regarde
+  const a = s.ligne || 0; if (a < 0.01) return;
+  const ox = s.ox;
+  x.save();
+  { const [fx, fy] = P(R, 1.83 + ox, 0, 11); const g = x.createRadialGradient(fx, fy, 120, fx, fy, 900); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(2,4,8,${0.5 * a * (1 - (s.after || 0))})`); x.fillStyle = g; x.fillRect(-300, -300, W + 600, 1500); }
+  for (let k = 0; k < 24; k++) { const z0 = 2.0 + k * 3.5, z1 = z0 + 3.5, f = cl(1 - z0 / 80); bande(R, 1.75 + ox, 1.9 + ox, z0, z1, `rgba(250,250,246,${a * (0.35 + 0.65 * f)})`); }
+  const run = sm(s.ligneDebut - 0.1, s.ligneDebut + 0.7, t), zf = lerp(2.2, 70, run);
+  x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
+  for (const [lw, al] of [[34, 0.18], [16, 0.45], [6, 0.95]]) { x.strokeStyle = `rgba(255,107,26,${al * a * (1 - 0.6 * (s.after || 0))})`; x.lineWidth = lw; x.beginPath(); for (let k = 0; k <= 30; k++) { const z = lerp(2.2, zf, k / 30), [px, py] = P(R, 1.95 + ox, 0, z); k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); }
+  const ring = a * (1 - sm(b0('detail') + 0.6, b0('detail') + 1.2, t));
+  if (ring > 0.01) { const zr = 11, [rx, ry] = P(R, 1.83 + ox, 0, zr), rw = 1.4 * F / zr, rh = rw * 0.42, pu = 1 + 0.05 * Math.sin(t * 6); x.globalCompositeOperation = 'source-over'; x.strokeStyle = `rgba(255,107,26,${0.95 * ring})`; x.lineWidth = 9; x.shadowColor = C.orange; x.shadowBlur = 24; x.beginPath(); x.ellipse(rx, ry, rw * pu * (0.6 + 0.4 * sm(s.ligneDebut - 0.1, s.ligneDebut + 0.3, t)), rh * pu, -0.42, 0, 7); x.stroke(); }
+  x.restore();
+}
+function regardLoin(R, s, t) {                // aquaplaning : un point orange loin devant, là où vont les yeux
+  const a = s.loin || 0; if (a < 0.01) return;
+  const [px, py] = P(R, 0 + s.ox, 0, 70);
+  x.save(); x.strokeStyle = `rgba(255,107,26,${0.95 * a})`; x.lineWidth = 8; x.shadowColor = C.orange; x.shadowBlur = 24;
+  const pu = 1 + 0.06 * Math.sin(t * 6); x.beginPath(); x.ellipse(px, py, 90 * pu, 34 * pu, 0, 0, 7); x.stroke();
+  x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
+  for (const [lw, al] of [[26, 0.2], [8, 0.8]]) { x.strokeStyle = `rgba(255,107,26,${al * a})`; x.lineWidth = lw; x.beginPath(); x.moveTo(540, 1010); x.lineTo(px, py + 40); x.stroke(); }
+  x.restore();
+}
+function pluie(R, s, t, D) {
+  const p = s.pluie || 0; if (p < 0.01) return;
+  // filets de pluie dans l'air
+  x.save(); x.strokeStyle = 'rgba(200,210,225,0.28)'; x.lineWidth = 2;
+  for (let k = 0; k < 140; k++) { const u = (t * 2.6 + rnd(k)) % 1, px = rnd(k + 11) * (W + 200) - 100, py = -100 + u * 1250; x.beginPath(); x.moveTo(px, py); x.lineTo(px - 10, py + 46); x.stroke(); }
+  x.restore();
+}
+function pareBrise(s, t, D) {
+  // gouttes sur la vitre, effacées par le passage des essuie-glaces
+  const p = s.pluie || 0;
+  const per = 1.15, ph = (t % per) / per, ang = Math.PI * (0.08 + 0.84 * (ph < 0.5 ? sm(0, 0.5, ph) : 1 - sm(0.5, 1, ph)));
+  if (p > 0.01) {
+    x.save();
+    for (let k = 0; k < 120; k++) {
+      const gx = rnd(k + 300) * W, gy = 120 + rnd(k + 500) * (900 + DY), apparu = (t * 1.6 + rnd(k + 700)) % 1;
+      const angG = Math.atan2(1100 - gy, gx - (gx < 540 ? 260 : 820)), r = 4 + 9 * rnd(k + 900);
+      x.globalAlpha = 0.55 * apparu * p; x.fillStyle = 'rgba(210,222,240,0.5)'; x.beginPath(); x.arc(gx, gy + 18 * apparu, r, 0, 7); x.fill();
+      x.fillStyle = 'rgba(255,255,255,0.7)'; x.beginPath(); x.arc(gx - r * 0.3, gy + 18 * apparu - r * 0.3, r * 0.3, 0, 7); x.fill();
+    }
+    x.restore();
+    // les deux balais
+    x.save(); x.lineCap = 'round';
+    for (const [cx, cy, L] of [[260, 1110 + DY, 600], [760, 1110 + DY, 560]]) { x.save(); x.translate(cx, cy); x.rotate(-ang); x.strokeStyle = '#06080b'; x.lineWidth = 14; x.beginPath(); x.moveTo(0, 0); x.lineTo(L, 0); x.stroke(); x.lineWidth = 6; x.strokeStyle = '#1b2028'; x.beginPath(); x.moveTo(L * 0.25, -8); x.lineTo(L, -8); x.stroke(); x.restore(); }
+    x.restore();
+  }
+  // reflet discret du tableau de bord dans le pare-brise
+  const g = x.createLinearGradient(0, 760 + DY, 0, 1090 + DY); g.addColorStop(0, 'rgba(140,160,200,0)'); g.addColorStop(1, `rgba(140,160,200,${0.05 + 0.04 * D.lumCockpit})`);
+  x.fillStyle = g; x.fillRect(0, 760 + DY, W, 330);
+}
+function mainAt(cx, cy, rot, cote, lum, D) {
+  x.save(); x.lineCap = 'round';
+  const manche = D.lumCockpit > 0.5 ? ['#3a4a63', '#1d2533'] : ['#1a212c', '#07090d'];
+  let g = x.createLinearGradient(cx, cy, cx + cote * 160, cy + 600); g.addColorStop(0, manche[0]); g.addColorStop(1, manche[1]);
+  x.strokeStyle = g; x.lineWidth = 150; x.beginPath(); x.moveTo(cx + cote * 30, cy + 70); x.lineTo(cx + cote * 200, cy + 640); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,0.06)'; x.lineWidth = 8; x.beginPath(); x.moveTo(cx + cote * 70, cy + 90); x.lineTo(cx + cote * 230, cy + 600); x.stroke();
+  x.translate(cx, cy); x.rotate(rot);
+  x.fillStyle = '#2a2018'; x.beginPath(); x.ellipse(0, 18, 96, 66, 0, 0, 7); x.fill();
+  const clair = lum > 0.3 || D.lumCockpit > 0.5;
+  for (let k = 0; k < 4; k++) { const fx = -66 + k * 44, fg = x.createLinearGradient(0, -62, 0, 10); fg.addColorStop(0, clair ? '#f1d6c0' : '#d8ae8c'); fg.addColorStop(0.45, '#a07b60'); fg.addColorStop(1, '#4a382c'); x.fillStyle = fg; x.beginPath(); x.roundRect(fx - 20, -60, 40, 74, 20); x.fill(); x.strokeStyle = '#1a120c'; x.lineWidth = 4; x.stroke(); }
+  const tg = x.createLinearGradient(0, 10, 0, 70); tg.addColorStop(0, '#b88d6e'); tg.addColorStop(1, '#4a382c');
+  x.fillStyle = tg; x.beginPath(); x.ellipse(-cote * 64, 44, 52, 24, cote * 0.45, 0, 7); x.fill(); x.strokeStyle = '#1a120c'; x.lineWidth = 4; x.stroke();
+  x.restore();
+}
+function cadran(cx, cy, r, v, max, lab, unit, D, alerte) {
+  x.save(); x.translate(cx, cy);
+  const g = x.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.1); g.addColorStop(0, '#0b0f15'); g.addColorStop(1, '#040609'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r * 1.08, 0, 7); x.fill();
+  x.strokeStyle = 'rgba(244,241,234,0.12)'; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, r * 1.08, 0, 7); x.stroke();
+  const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25;
+  for (let k = 0; k <= 12; k++) { const an = lerp(a0, a1, k / 12), L = k % 2 ? 0.86 : 0.78; x.strokeStyle = k >= 10 && alerte ? 'rgba(255,60,50,0.8)' : 'rgba(244,241,234,0.55)'; x.lineWidth = k % 2 ? 3 : 5; x.beginPath(); x.moveTo(Math.cos(an) * r * L, Math.sin(an) * r * L); x.lineTo(Math.cos(an) * r * 0.95, Math.sin(an) * r * 0.95); x.stroke(); }
+  const an = lerp(a0, a1, cl(v / max)); x.strokeStyle = C.creme; x.lineWidth = 6; x.shadowColor = 'rgba(244,241,234,0.6)'; x.shadowBlur = 10; x.beginPath(); x.moveTo(-Math.cos(an) * r * 0.15, -Math.sin(an) * r * 0.15); x.lineTo(Math.cos(an) * r * 0.88, Math.sin(an) * r * 0.88); x.stroke();
+  x.shadowBlur = 0; x.fillStyle = '#20262f'; x.beginPath(); x.arc(0, 0, r * 0.1, 0, 7); x.fill();
+  x.restore(); texte(lab, cx, cy + r * 0.42, r * 0.3, 'rgba(244,241,234,0.85)'); texte(unit, cx, cy + r * 0.7, r * 0.17, 'rgba(244,241,234,0.5)');
+}
+function interieur(t, s, R, D) {
+  const dx = (R.vx - 540) * 0.25 - (s.yaw || 0) * F * 0.9 * 0.25, dy = (R.hz - HZ0) * 0.2 + (s.nez || 0) * 26;
+  x.save(); x.translate(dx, dy);
+  const cab = D.lumCockpit;
+  // montants, pavillon, pare-soleil
+  const mont = cab > 0.5 ? '#15191f' : '#05070b';
+  x.fillStyle = mont;
+  x.beginPath(); x.moveTo(-300, -300); x.lineTo(W + 300, -300); x.lineTo(W + 300, 70); x.quadraticCurveTo(W / 2, 150, -300, 70); x.fill();
+  x.beginPath(); x.moveTo(-300, 40); x.lineTo(40, 110); x.lineTo(-90, 1200); x.lineTo(-300, 1200); x.fill();
+  x.beginPath(); x.moveTo(W + 300, 40); x.lineTo(W - 40, 110); x.lineTo(W + 90, 1200); x.lineTo(W + 300, 1200); x.fill();
+  x.strokeStyle = `rgba(255,255,255,${0.04 + 0.05 * cab})`; x.lineWidth = 6; x.beginPath(); x.moveTo(36, 120); x.lineTo(-80, 1150); x.stroke(); x.beginPath(); x.moveTo(W - 36, 120); x.lineTo(W + 80, 1150); x.stroke();
+  // rétroviseur intérieur (reflet de la lunette arrière)
+  x.fillStyle = '#0a0d13'; x.beginPath(); x.roundRect(410, 150, 260, 74, 30); x.fill(); x.fillRect(532, 100, 16, 54);
+  let g = x.createLinearGradient(0, 160, 0, 214); g.addColorStop(0, `rgba(${D.ciel[1] === '#0b1424' ? '40,55,80' : '150,165,185'},0.45)`); g.addColorStop(1, 'rgba(20,25,35,0.6)');
+  x.fillStyle = g; x.beginPath(); x.roundRect(422, 160, 236, 54, 24); x.fill();
+  x.translate(0, DY);                      // tout ce qui est sous le pare-brise descend : la route prend plus de place
+  // capot
+  const I = (s.I || 0) * (1 - (s.after || 0)) + 0.6 * (s.mur || 0);
+  const capot = cab > 0.5 ? [70, 80, 96] : [30, 34, 44];
+  g = x.createLinearGradient(0, 1030, 0, 1120); g.addColorStop(0, `rgb(${capot[0] + 70 * I | 0},${capot[1] + 70 * I | 0},${capot[2] + 80 * I | 0})`); g.addColorStop(1, '#080b10');
+  x.fillStyle = g; x.beginPath(); x.moveTo(-300, 1120); x.quadraticCurveTo(W / 2, 900, W + 300, 1120); x.lineTo(W + 300, 1200); x.lineTo(-300, 1200); x.fill();
+  x.strokeStyle = `rgba(170,185,215,${0.18 + 0.5 * I + 0.2 * cab})`; x.lineWidth = 4; x.beginPath(); x.moveTo(-300, 1120); x.quadraticCurveTo(W / 2, 900, W + 300, 1120); x.stroke();
+  // planche de bord : dessus moussé, bouches d'aération, écran central
+  g = x.createLinearGradient(0, 1080, 0, H); g.addColorStop(0, cab > 0.5 ? '#232a34' : '#0c1118'); g.addColorStop(1, '#040609');
+  x.fillStyle = g; x.beginPath(); x.moveTo(-300, 1170); x.quadraticCurveTo(W / 2, 1080, W + 300, 1170); x.lineTo(W + 300, H + 300); x.lineTo(-300, H + 300); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,0.05)'; x.lineWidth = 3; x.beginPath(); x.moveTo(-300, 1182); x.quadraticCurveTo(W / 2, 1094, W + 300, 1182); x.stroke();
+  for (const vx of [70, 1010]) { x.fillStyle = '#05070a'; x.beginPath(); x.roundRect(vx - 60, 1230, 120, 70, 18); x.fill(); x.strokeStyle = 'rgba(255,255,255,0.08)'; x.lineWidth = 3; for (let k = 1; k < 4; k++) { x.beginPath(); x.moveTo(vx - 52, 1230 + k * 17); x.lineTo(vx + 52, 1230 + k * 17); x.stroke(); } }
+  // combiné : deux cadrans et les témoins
+  x.fillStyle = '#05070b'; x.beginPath(); x.roundRect(230, 1185, 620, 270, 70); x.fill();
+  x.strokeStyle = 'rgba(244,241,234,0.08)'; x.lineWidth = 3; x.stroke();
+  const v = s.vitesse != null ? s.vitesse : (PLAN.vitesse_mph || 58);
+  cadran(390, 1330, 108, v + 0.6 * Math.sin(t * 1.3), 140, String(Math.round(v)), 'mph', D);
+  cadran(690, 1330, 92, 2.3 + 0.1 * Math.sin(t * 2.1) - 0.8 * (s.pied || 0), 8, 'x1000', 'rpm', D, true);
+  // témoins : pleins phares (bleu), croisement (vert), ABS (orange ambre ; jamais l'orange de la série)
+  const temoin = (px, py, on, col, dessin) => { x.save(); x.translate(px, py); x.globalAlpha = 0.25 + 0.75 * on; if (on > 0.1) { x.shadowColor = col; x.shadowBlur = 26; } x.fillStyle = on > 0.1 ? col : '#3a4250'; x.strokeStyle = x.fillStyle; dessin(); x.restore(); };
+  temoin(540, 1250, s.hb || 0, C.bleu, () => { x.beginPath(); x.arc(0, 0, 18, Math.PI * 0.5, Math.PI * 1.5); x.closePath(); x.fill(); x.fillRect(-22, -18, 4, 36); for (let k = 0; k < 5; k++) x.fillRect(6, -16 + k * 7.5, 28, 4); });
+  temoin(540, 1310, (D.phares ? 1 : 0) * (1 - (s.hb || 0)), C.vert, () => { x.beginPath(); x.arc(0, 0, 16, Math.PI * 0.5, Math.PI * 1.5); x.closePath(); x.fill(); x.lineWidth = 4; for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(6, -12 + k * 8); x.lineTo(30, -6 + k * 8); x.stroke(); } });
+  if ((s.anneauTemoin || 0) > 0.01) { x.save(); x.strokeStyle = `rgba(255,107,26,${0.95 * s.anneauTemoin})`; x.lineWidth = 7; x.shadowColor = C.orange; x.shadowBlur = 22; x.beginPath(); x.arc(560, 1310, 46 * (1 + 0.06 * Math.sin(t * 6)), 0, 7); x.stroke(); x.restore(); }
+  temoin(540, 1372, s.abs || 0, '#ffb000', () => { x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 18, 0, 7); x.stroke(); x.font = '900 14px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ABS', 0, 1); });
+  // volant et mains
+  const sway = s.sway || 0, lum = (s.lum || 0);
+  x.save(); x.translate(W / 2, 2050); x.rotate(sway); x.translate(-W / 2, -2050); x.lineCap = 'round';
+  for (const k of [-1, 1]) { x.strokeStyle = cab > 0.5 ? '#1c222b' : '#0e131b'; x.lineWidth = 120; x.beginPath(); x.moveTo(W / 2, 2130); x.lineTo(W / 2 + k * 470, 1720); x.stroke(); }
+  const jante = cab > 0.5 ? [52, 60, 72] : [29, 37, 48];
+  g = x.createLinearGradient(0, 1400, 0, 1650); g.addColorStop(0, `rgb(${jante[0] + 120 * lum | 0},${jante[1] + 120 * lum | 0},${jante[2] + 130 * lum | 0})`); g.addColorStop(0.3, cab > 0.5 ? '#232a34' : '#121821'); g.addColorStop(1, '#0a0e14');
+  x.strokeStyle = g; x.lineWidth = 92; x.beginPath(); x.arc(W / 2, 2050, 640, Math.PI * 1.13, Math.PI * 1.87); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,0.07)'; x.lineWidth = 6; x.beginPath(); x.arc(W / 2, 2050, 676, Math.PI * 1.15, Math.PI * 1.85); x.stroke();
+  x.setLineDash([10, 12]); x.strokeStyle = 'rgba(200,190,170,0.22)'; x.lineWidth = 3; x.beginPath(); x.arc(W / 2, 2050, 640, Math.PI * 1.14, Math.PI * 1.86); x.stroke(); x.setLineDash([]);
+  x.fillStyle = cab > 0.5 ? '#161b22' : '#0c1118'; x.beginPath(); x.arc(W / 2, 2170, 260, 0, 7); x.fill();
+  const serre = (s.tenu || 0) * 10;
+  const aR = Math.PI * 1.73, aL = Math.PI * 1.27;
+  mainAt(W / 2 + (640 - serre) * Math.cos(aR), 2050 + (640 - serre) * Math.sin(aR), aR + Math.PI / 2, 1, lum, D);
+  mainAt(W / 2 + (640 - serre) * Math.cos(aL), 2050 + (640 - serre) * Math.sin(aL), aL + Math.PI / 2 - 2 * Math.PI, -1, lum, D);
+  // anneau orange sur les mains : le geste « tenir le volant droit »
+  if ((s.tenu || 0) > 0.01 && (s.T && t < (s.T.det || 0) + 1.2)) { x.strokeStyle = `rgba(255,107,26,${0.9 * s.tenu * (1 - sm(s.T.det + 0.6, s.T.det + 1.2, t))})`; x.lineWidth = 10; x.shadowColor = C.orange; x.shadowBlur = 24; x.beginPath(); x.arc(W / 2, 2050, 640, Math.PI * 1.2, Math.PI * 1.8); x.stroke(); x.shadowBlur = 0; }
+  x.restore();
+  // manette des phares (gauche, derrière le volant)
+  const m = s.hb || 0; x.save(); x.translate(250, 1600); x.rotate(-0.5 - 0.12 * m); x.fillStyle = '#4b535e'; x.beginPath(); x.roundRect(-190, -18, 200, 36, 18); x.fill(); x.fillStyle = '#1b2028'; x.fillRect(-170, -16, 46, 32); x.restore();
+  if (lum > 0.01) { x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = `rgba(150,170,220,${0.10 * lum})`; x.fillRect(-300, 1000, W + 600, 1200); x.restore(); }
+  x.restore();
+}
+function sousTitres(t) {
+  if (window.NOTXT) return;
+  const lignes = []; let cur = [];
+  MOTS.forEach((w) => { cur.push(w); const fin = /[.,?!]$/.test(w[2]) || cur.length >= 4; if (fin) { lignes.push(cur); cur = []; } });
+  if (cur.length) lignes.push(cur);
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 1.2);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]);
+  if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - sm(fin - 0.16, fin, t), li = sm(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  const cles = (PLAN.mots_cles || []).map(s => s.toLowerCase());
+  x.save(); x.font = '900 84px Inter, Arial, sans-serif'; x.textBaseline = 'middle';
+  const txt = L.map(w => w[2]), esp = 22, larg = txt.map(s => x.measureText(s).width);
+  let tot = larg.reduce((a, b) => a + b, 0) + esp * (txt.length - 1), sc = Math.min(1, 960 / tot);
+  x.translate(W / 2, 1290); x.scale(sc, sc); let px = -tot / 2;
+  L.forEach((w, k) => {
+    const dit = t >= w[0] - 0.02, a = dit ? 1 : 0.35, cle = cles.includes(w[2].toLowerCase().replace(/[^a-z0-9']/g, ''));
+    const pop = 1 + 0.08 * (1 - sm(w[0], w[0] + 0.12, t)) * (dit ? 1 : 0);
+    x.save(); x.translate(px + larg[k] / 2, 0); x.scale(pop, pop); x.globalAlpha = a * lo * li; x.textAlign = 'center';
+    x.lineWidth = 14; x.strokeStyle = 'rgba(5,8,12,0.9)'; x.lineJoin = 'round'; x.strokeText(txt[k], 0, 0);
+    x.fillStyle = cle && dit ? C.orange : C.creme; x.fillText(txt[k], 0, 0); x.restore();
+    px += larg[k] + esp;
+  });
+  x.restore();
+}
+
+// ---------------- ambiance : lueur du combiné, vignette, grain (matière du dessin)
+const GRAIN = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), im = g.createImageData(256, 256);
+  for (let i = 0; i < 256 * 256; i++) { const v = 128 + (rnd(i * 0.37) - 0.5) * 255; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); return c; })();
+function ambiance(s, t, D) {
+  x.save(); x.globalCompositeOperation = 'lighter';
+  let g = x.createRadialGradient(540, 1330 + DY, 40, 540, 1330 + DY, 520); g.addColorStop(0, 'rgba(255,214,160,0.10)'); g.addColorStop(1, 'rgba(255,214,160,0)');
+  x.fillStyle = g; x.fillRect(0, 900, W, 1020); x.restore();
+  g = x.createRadialGradient(540, 820, 500, 540, 900, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.save(); x.globalAlpha = 0.07; x.globalCompositeOperation = 'overlay'; const ox = Math.floor(rnd(Math.floor(t * 30)) * 256), oy = Math.floor(rnd(Math.floor(t * 30) + 7) * 256);
+  x.translate(-ox, -oy); x.fillStyle = x.createPattern(GRAIN, 'repeat'); x.fillRect(0, 0, W + 256, H + 256); x.restore();
+}
+// ---------------- loupe : le geste en gros plan (manette des phares, pédales), cerclée d'orange
+function loupe(s, t) {
+  const L = s.loupe, cx = 800, cy = 300, r = 180, a = L.a, pop = 0.85 + 0.15 * sm(0, 1, a);
+  x.save(); x.globalAlpha = a; x.translate(cx, cy); x.scale(pop, pop);
+  x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 40; x.fillStyle = '#0b0f15'; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.shadowBlur = 0;
+  x.save(); x.beginPath(); x.arc(0, 0, r - 4, 0, 7); x.clip();
+  let g = x.createRadialGradient(0, -40, 20, 0, 0, r); g.addColorStop(0, '#2a3240'); g.addColorStop(1, '#0a0d12'); x.fillStyle = g; x.fillRect(-r, -r, 2 * r, 2 * r);
+  if (L.type === 'manette') {
+    // la manette, poussée (pleins phares) puis ramenée (croisement) ; au-dessus, le témoin qui change
+    const u = L.u; x.save(); x.translate(-150, 70); x.rotate(-0.25 - 0.22 * u);
+    g = x.createLinearGradient(0, -30, 0, 30); g.addColorStop(0, '#6b7480'); g.addColorStop(1, '#2b3139'); x.fillStyle = g; x.beginPath(); x.roundRect(0, -30, 300, 60, 30); x.fill();
+    x.fillStyle = '#1b2028'; x.beginPath(); x.roundRect(210, -26, 70, 52, 20); x.fill(); x.strokeStyle = 'rgba(255,255,255,0.2)'; x.lineWidth = 3; x.beginPath(); x.moveTo(230, -10); x.lineTo(262, -10); x.stroke();
+    x.restore();
+    // doigts sur la manette
+    x.fillStyle = '#c99b78'; for (let k = 0; k < 3; k++) { x.beginPath(); x.roundRect(60 + k * 34 - 10 * u, 34 - 8 * u, 30, 70, 15); x.fill(); x.strokeStyle = '#4a382c'; x.lineWidth = 3; x.stroke(); }
+    const col = u > 0.5 ? C.bleu : C.vert; x.save(); x.translate(0, -70); x.shadowColor = col; x.shadowBlur = 40; x.fillStyle = col; x.strokeStyle = col;
+    x.beginPath(); x.arc(-20, 0, 46, Math.PI * 0.5, Math.PI * 1.5); x.closePath(); x.fill();
+    if (u > 0.5) { x.fillRect(-76, -46, 10, 92); for (let k = 0; k < 5; k++) x.fillRect(36, -40 + k * 19, 70, 9); }
+    else { x.lineWidth = 9; for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(36, -34 + k * 22); x.lineTo(104, -16 + k * 22); x.stroke(); } }
+    x.restore();
+  } else if (L.type === 'pedales') {
+    // pédales vues d'en haut : frein large, accélérateur étroit ; la chaussure appuie sur le frein (erreur) puis lève le pied
+    x.fillStyle = '#1a1f27'; x.fillRect(-r, 60, 2 * r, r);
+    const ped = (px, py, w, h, on) => { x.fillStyle = on ? '#8a929e' : '#5a626e'; x.beginPath(); x.roundRect(px - w / 2, py - h / 2, w, h, 10); x.fill(); x.strokeStyle = '#2a3038'; x.lineWidth = 4; for (let k = 1; k < 4; k++) { x.beginPath(); x.moveTo(px - w / 2 + 8, py - h / 2 + k * h / 4); x.lineTo(px + w / 2 - 8, py - h / 2 + k * h / 4); x.stroke(); } };
+    ped(-60, 40, 120, 90, L.frein > 0.5); ped(80, 20, 60, 140, false);
+    const sur = L.frein > 0.5 ? -60 : 80, haut = L.pied, sx = sur, sy = 40 - 40 * haut - 60 * (1 - L.frein) * haut;
+    x.save(); x.translate(sx, sy - 70); x.rotate(-0.15); x.scale(1 + 0.12 * haut, 1 + 0.12 * haut);
+    g = x.createLinearGradient(0, -120, 0, 80); g.addColorStop(0, '#3b4452'); g.addColorStop(1, '#1b1f26'); x.fillStyle = g; x.beginPath(); x.ellipse(0, 0, 54, 120, 0, 0, 7); x.fill();
+    x.fillStyle = '#0f1216'; x.beginPath(); x.ellipse(0, 70, 50, 40, 0, 0, 7); x.fill(); x.restore();
+    if (haut > 0.3) { x.strokeStyle = C.orange; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(sx + 90, sy - 20); x.lineTo(sx + 90, sy - 120); x.moveTo(sx + 70, sy - 95); x.lineTo(sx + 90, sy - 120); x.lineTo(sx + 110, sy - 95); x.stroke(); }
+  }
+  x.restore();
+  x.strokeStyle = C.orange; x.lineWidth = 9; x.shadowColor = C.orange; x.shadowBlur = 26; x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke();
+  x.restore();
+}
+
+// ---------------- boucle
+const M = MENACES[PLAN.menace];
+if (!M) throw new Error('menace inconnue : ' + PLAN.menace);
+const D = DECORS[PLAN.heure || M.heure];
+function etat(t) {
+  const s = { V: 26, ox: 0, yaw: 0, roll: 0, stare: 0, look: 0, hb: 0, I: 0, veil: 0, sway: 0, lum: 0, after: 0, flou: 0 };
+  M.etat(t, s); return s;
+}
+function regard(t, s) {
+  let gx = 0, gy = 0;
+  if (s.cible && (s.stare > 0.001)) { const [lx, ly] = s.cible({ vx: 540, hz: HZ0, roll: 0 }); gx += s.stare * cl(540 - lx, -260, 260) * 0.75; gy += s.stare * cl(700 - ly, -40, 200) * 0.6; }
+  gx -= 170 * (s.ligne || 0); gy -= 70 * (s.ligne || 0);
+  gy += 40 * (s.loin || 0);
+  gx += (s.yaw || 0) * F;
+  const tremble = 2.2 * Math.sin(t * 31) * Math.sin(t * 3.7) + 1.4 * Math.sin(t * 17.3);
+  return { vx: 540 + gx, hz: HZ0 + gy + tremble - 30 * (s.nez || 0), roll: s.roll || 0 };
+}
+window.DUR = END;
+window.draw = function (t) {
+  const s = etat(t), R = regard(t, s);
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+  x.save();
+  ciel(R, s, D, t); route(R, s, t, D); if (M.monde) M.monde(R, s, t); pluie(R, s, t, D); if (M.voile) M.voile(R, s, t); ligneNette(R, s, t); regardLoin(R, s, t);
+  x.restore();
+  pareBrise(s, t, D); interieur(t, s, R, D);
+  ambiance(s, t, D);
+  if (s.loupe && s.loupe.a > 0.01) loupe(s, t);
+  sousTitres(t);
+  const f = sm(END - 0.25, END, t); if (f > 0) { x.fillStyle = `rgba(0,0,0,${f})`; x.fillRect(0, 0, W, H); }
+};
+const s0 = etat(0);
+window.timeline = () => ({ dur: END, menace: PLAN.menace, aveugle: window.AVEUGLE(), events: M.evenements(etat(b0('fin'))).map(([name, t]) => ({ name, t: +t.toFixed(3) })).concat([{ name: 'end', t: END }]) });
+window.AVEUGLE = () => ({ instants: M.instants(s0).map(v => +v.toFixed(2)), attendu: M.aveugle });
+})();

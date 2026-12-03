@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u003_freinage_devant/img/t0_50.png",
+   "attendu": "a driver | the car right in front has its brake lights on, very close, on a road in daylight | inside a car, driver's seat, daytime",
+   "vu": {
+    "who": "driver",
+    "what": "Driving a car on a road behind another vehicle.",
+    "where": "on a road",
+    "focus": "the car ahead",
+    "meaning": "You are driving on a road behind another car.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver, the action of following another car closely on a road, and the location."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u003_freinage_devant/img/t4_46.png",
+   "attendu": "a driver | the car in front is braking hard (red brake lights) and is very close, almost touching | inside a car, daytime road",
+   "vu": {
+    "who": "driver",
+    "what": "Driving behind another car on a road at dusk.",
+    "where": "inside a car",
+    "focus": "the car ahead",
+    "meaning": "You are driving on a road behind another vehicle.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer missed the critical action that the car in front is braking hard and is dangerously close."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u003_freinage_devant/img/t14_50.png",
+   "attendu": "a driver | the car in front is far ahead; an orange roadside pole and numbered circles count the seconds to the pole | inside a car, daytime road",
+   "vu": {
+    "who": "no people are visible",
+    "what": "a driver's perspective inside a car on a road with numbered options at the top",
+    "where": "inside a car driving on a two-lane road flanked by trees",
+    "focus": "the numbered circles 1, 2, 3, 4 at the top of the windshield",
+    "meaning": "the image likely represents a driving quiz, game, or test where the user must select the correct option",
+    "unclear": "the exact purpose of the orange vertical bar on the right side of the road"
+   },
+   "verdict": {
+    "who": false,
+    "what": false,
+    "where": true,
+    "why": "The viewer missed the driver, misinterpreted the countdown timer as a quiz, but correctly identified the location inside a car on a road."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}

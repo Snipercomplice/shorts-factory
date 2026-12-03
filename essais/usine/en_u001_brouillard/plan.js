@@ -1,0 +1,2 @@
+// écrit par tools/usine.py (plan.json) : ne pas modifier à la main
+const PLAN = {"menace": "brouillard", "heure": "nuit", "mots_cles": ["fog", "high beams", "low-beam headlights", "glare"], "beats": {"ouverture": [0.0, 1.94], "croyance": [2.58, 4.06], "contre_pied": [4.82, 6.72], "relance": [7.9, 9.68], "relance2": [10.46, 11.4], "regle": [11.4, 14.74], "geste": [15.48, 16.9], "detail": [17.42, 19.96], "fin": [20.48, 22.06]}};

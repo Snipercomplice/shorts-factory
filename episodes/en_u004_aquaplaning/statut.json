@@ -1,0 +1,13 @@
+{
+ "etape": "refuse_barre",
+ "special": "usine_conducteur",
+ "menace": "aquaplaning",
+ "sujet": "aquaplaning sous la pluie : freiner quand la voiture glisse sur l'eau",
+ "controle": "essais/usine/en_u004_aquaplaning/CONTROLE.md",
+ "video": "/mnt/project-files/videos/usine/en_u004_aquaplaning/Aquaplaning_brouillon.mp4",
+ "bloquants": [
+  "aveugle"
+ ],
+ "barre_cables_pince": "en dessous : la glisse ne se lit pas sur une image fixe, loupe des pédales illisible, test aveugle raté sur 2 images sur 3",
+ "note": "écrit par tools/usine.py : brouillon contrôlé, jamais programmé par l'usine ; publication = décision à part"
+}

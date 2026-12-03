@@ -1,0 +1,72 @@
+{
+ "id": "en_u004_aquaplaning",
+ "sujet": "aquaplaning sous la pluie : freiner quand la voiture glisse sur l'eau",
+ "menace": "aquaplaning",
+ "heure": "crepuscule",
+ "compte_secondes": null,
+ "mots_cles": [
+  "water",
+  "brakes",
+  "sliding",
+  "wheel",
+  "skid"
+ ],
+ "citation": "Slow down gradually. Do not use the brakes.",
+ "source": {
+  "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+  "nom": "California Driver's Handbook (DMV), Safe Driving, Hydroplaning",
+  "ancre": "Hydroplaning occurs",
+  "fin": "Stuck in Snow"
+ },
+ "trois_reponses": {
+  "qui": "A driver caught in heavy rain this week.",
+  "perd": "Tire traction on the road.",
+  "envoi": "A friend who drives in the rain, with the note: Watch this."
+ },
+ "ecrit_le": "2026-12-03T19:04",
+ "essais": [
+  {
+   "modele": "gemini-3.5-flash-lite",
+   "defauts": []
+  }
+ ],
+ "beats": {
+  "ouverture": [
+   0.0,
+   2.22
+  ],
+  "croyance": [
+   2.88,
+   3.66
+  ],
+  "contre_pied": [
+   4.42,
+   6.38
+  ],
+  "relance": [
+   6.98,
+   7.82
+  ],
+  "relance2": [
+   8.46,
+   10.08
+  ],
+  "regle": [
+   10.7,
+   11.68
+  ],
+  "geste": [
+   12.38,
+   13.46
+  ],
+  "detail": [
+   14.16,
+   16.84
+  ],
+  "fin": [
+   17.38,
+   19.5
+  ]
+ },
+ "duree": 21.1
+}

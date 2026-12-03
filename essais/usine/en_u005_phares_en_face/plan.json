@@ -1,0 +1,91 @@
+{
+ "id": "en_u005_phares_en_face",
+ "sujet": "phares d'en face qui aveuglent la nuit",
+ "menace": "phares_en_face",
+ "heure": "nuit",
+ "compte_secondes": null,
+ "mots_cles": [
+  "brights",
+  "lane",
+  "edge",
+  "eye",
+  "lights"
+ ],
+ "citation": "Do not look directly into the oncoming headlights. Look toward the right edge of your lane. Watch the oncoming vehicle out of the corner of your eye.",
+ "source": {
+  "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+  "nom": "California Driver's Handbook (DMV), Safe Driving, Darkness",
+  "ancre": "If another vehicle",
+  "fin": "When it is raining"
+ },
+ "trois_reponses": {
+  "qui": "drivers commuting at night on dark two-lane highways",
+  "perd": "their visibility and night vision temporarily",
+  "envoi": "a friend who always drives late, with the text 'never look straight at them'"
+ },
+ "ecrit_le": "2026-12-03T19:08",
+ "essais": [
+  {
+   "modele": "gemini-flash-lite-latest",
+   "defauts": [
+    "76 mots (46-62 attendus, ≈ 20 s)"
+   ]
+  },
+  {
+   "modele": "gemini-flash-lite-latest",
+   "defauts": [
+    "44 mots (46-62 attendus, ≈ 20 s)",
+    "le geste ne dit pas « right edge » (source)"
+   ]
+  },
+  {
+   "modele": "gemini-flash-lite-latest",
+   "defauts": [
+    "74 mots (46-62 attendus, ≈ 20 s)"
+   ]
+  },
+  {
+   "modele": "gemini-3.5-flash-lite",
+   "defauts": []
+  }
+ ],
+ "beats": {
+  "ouverture": [
+   0.0,
+   1.92
+  ],
+  "croyance": [
+   2.56,
+   3.86
+  ],
+  "contre_pied": [
+   4.42,
+   5.24
+  ],
+  "relance": [
+   6.22,
+   7.48
+  ],
+  "relance2": [
+   8.08,
+   9.36
+  ],
+  "regle": [
+   10.06,
+   12.62
+  ],
+  "geste": [
+   13.12,
+   15.22
+  ],
+  "detail": [
+   15.72,
+   17.62
+  ],
+  "fin": [
+   18.18,
+   21.04
+  ]
+ },
+ "duree": 22.64
+}
