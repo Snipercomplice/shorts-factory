@@ -67,3 +67,6 @@ Planche `barre_cables_pince.jpg` (pince, câbles, phares à 0,5 / 4 / 9 / 15 s),
 | Rythme | mouvement médian 0,59, 2 secondes presque immobiles, 6,9 sauts de regard / 10 s | 0,81, aucune, 7,5 | 0,59, aucune, **21,4** sauts de regard / 10 s | **en dessous** : l'œil fait l'aller-retour entre le halo (haut) et les sous-titres (bas, à 1 000 px) trois fois plus que sur les deux références |
 
 barre câbles-pince : en dessous (image et rythme). Ce qui manque : un objet en gros plan dans un cadre rempli (réduire la planche de bord, entrer dans le pare-brise ou montrer le visage ou les yeux dans le rétroviseur), des sous-titres près de l'action, une matière plus riche (pluie, reflets, intérieur éclairé). Avec cette règle, ce film n'aurait pas dû sortir ; à garder pour la leçon après H+24.
+
+## Relevés
+- H+1,6 (relevé 3/12 19:41Z, `mesures/stats_reels.csv`) : Instagram 567 vues, 187 comptes touchés, 11,2 s regardées sur 20,1 (56 %, médiane du compte 55 %), 0 partage, 7 j'aime ; Facebook 292 vues. Rang 62 sur 70 Reels relevés entre H+1,2 et H+2,3. Sous 1 500 vues à cet âge : percée écartée (aucun des Reels sous ce seuil n'a passé 10 k à H+24). Pronostic de Claude (3 à 10 k, 25 %) trop haut. Lecture : la rétention tient, la distribution non ; cohérent avec la barre câbles-pince ratée sur l'image (couverture et premières images pauvres) et avec un sujet noté moyen.
