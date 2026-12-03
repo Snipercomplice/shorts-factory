@@ -1,0 +1,32 @@
+== Demarreur_brouillon.mp4 · 27.6 s · 30 i/s
+  sonie -14.4 LUFS · crête vraie -2.2 dBTP · LRA 4.3 LU · 0 échantillon(s) écrêté(s)
+  au téléphone, le mix perd -3.3 dB d'énergie (ce qui vit sous ≈ 300 Hz)
+
+== Synchronisation son ↔ image (attaque la plus proche, ± 150 ms ; 1 image = 33 ms)
+   14.33 s 14.33        aucune attaque nette à moins de 150 ms
+  À REVOIR  14.33 (14.33 s) : aucun son ne démarre sur l'image
+   24.06 s 24.06        aucune attaque nette à moins de 150 ms
+  À REVOIR  24.06 (24.06 s) : aucun son ne démarre sur l'image
+
+== Impacts
+  14.33 (14.33 s) · bande téléphone : pic -19.5 dBFS, -3.7 dB sur la voix (90e centile), contraste +2.4 dB sur les 0,4 s d'avant ; le téléphone joue 53% de son énergie ; attaque -260 ms ; crête -6.8 dBFS (plafond du fichier -2.5), facteur de crête 14.3 dB
+  À REVOIR  14.33 : contraste au téléphone +2.4 dB sur les 0,4 s d'avant (provisoire : ≥ 8 dB ; la pince, aimée, fait 10 à 16)
+  À REVOIR  14.33 : au téléphone le choc est -3.7 dB sous la voix
+  À REVOIR  14.33 : choc mou, attaque -260 ms, aucune attaque détectée (provisoire : ≤ 60 ms ; pince 10-40 ms, whump jugé plat 110 ms)
+    mesure_impact.py (point 10 de film-canvas) : hors cible : creux_avant, mouvement — affiché pour information, non compté dans le bilan (ses seuils vivent dans mesure_impact.py)
+  24.06 (24.06 s) · bande téléphone : pic -27.4 dBFS, -11.6 dB sur la voix (90e centile), contraste +5.0 dB sur les 0,4 s d'avant ; le téléphone joue 13% de son énergie ; attaque 50 ms ; crête -4.9 dBFS (plafond du fichier -2.5), facteur de crête 15.7 dB
+  À REVOIR  24.06 : 87% de l'énergie du choc est sous ≈ 300 Hz, presque muette au téléphone (ajouter le claquement, le craquement, l'éclat 1-5 kHz)
+  À REVOIR  24.06 : contraste au téléphone +5.0 dB sur les 0,4 s d'avant (provisoire : ≥ 8 dB ; la pince, aimée, fait 10 à 16)
+  À REVOIR  24.06 : au téléphone le choc est -11.6 dB sous la voix
+  À REVOIR  24.06 : choc mou, attaque 50 ms, aucune attaque détectée (provisoire : ≤ 60 ms ; pince 10-40 ms, whump jugé plat 110 ms)
+    mesure_impact.py (point 10 de film-canvas) : hors cible : impact_sur_voix, creux_avant, retombee — affiché pour information, non compté dans le bilan (ses seuils vivent dans mesure_impact.py)
+
+== Voix contre fond (voix recalée à 0.001 s (gain 1.31) ; corrélation voix/mix 0.97)
+  fond pendant que la voix parle : -16.8 dB par rapport à la voix · dans les respirations : -11.0 dB
+  seconde par seconde (voix / fond, dB par rapport au niveau moyen de la voix) :
+    0s   +1/ -17   1s   -2/ -16   2s   -3/ -16   3s   -4/ -15   4s   +0/ -18   5s   -2/ -16   6s   -1/ -15   7s   -3/ -15
+    8s   -3/ -16   9s   +1/ -16  10s   -2/ -16  11s   +2/ -17  12s   +0/ -19  13s   -5/ -15  14s   +0/ -20  15s   -9/ -31
+   16s  -15/ -20  17s   +1/  -7  18s   -2/ -16  19s   -4/ -18  20s   -1/ -18  21s   -1/ -14  22s  -68/  -7  23s   -5/ -13
+   24s   -2/  -9  25s   -4/ -19  26s  -17/ -17
+
+== Bilan : 0 bloquant(s), 9 point(s) à revoir

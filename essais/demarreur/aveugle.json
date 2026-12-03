@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "/mnt/project-files/videos/demarreur/img/t0_50.png",
+   "attendu": "a stressed raccoon driver | has a problem with his car in the cold: the red battery warning light is on and he is sweating | in his car, on a snowy night",
+   "vu": {
+    "who": "A raccoon",
+    "what": "A raccoon is sitting in the driver's seat of a car.",
+    "where": "Inside a car at night during snow",
+    "focus": "The raccoon driving",
+    "meaning": "Animals might be imitating human behavior like driving.",
+    "unclear": "What the red object on the dashboard is"
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer identified the raccoon and the snowy car setting, but missed the specific car problem of the red battery warning light and sweating."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/mnt/project-files/videos/demarreur/img/t12_50.png",
+   "attendu": "a car battery wired to an engine part | that part glows red hot while the battery is low | under the hood of a car",
+   "vu": {
+    "who": "",
+    "what": "A 12V battery is connected to a glowing orange heating device with a wire.",
+    "where": "A dark, machine-like environment.",
+    "focus": "The 12V battery with a glowing red charge indicator.",
+    "meaning": "The battery is powering or interacting with a heating mechanism connected to a gear system.",
+    "unclear": "The function of the speckled pattern on the bottom of the battery and the exact mechanical purpose of the gear."
+   },
+   "verdict": {
+    "who": false,
+    "what": true,
+    "where": false,
+    "why": "The viewer correctly identified the heating action and the battery, but missed that it was under a car hood and connected to an engine part."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/mnt/project-files/videos/demarreur/img/t26_40.png",
+   "attendu": "a raccoon driver in a car | the car is running: white exhaust steam comes out of the tailpipe, the headlight is on | a snowy street in front of houses, early morning, still dark",
+   "vu": {
+    "who": "an animal resembling a raccoon",
+    "what": "a raccoon is driving a small white car at night in the snow",
+    "where": "outside in a snowy area at night",
+    "focus": "the raccoon driving the car",
+    "meaning": "unexpectedly, animals can be found doing human activities like driving",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer successfully identified the raccoon driver, the car driving in the snow at night, and the snowy outdoor location."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-flash-lite-latest",
+    "gemini-flash-lite-latest"
+   ]
+  }
+ ]
+}
