@@ -1,4 +1,5 @@
 # Historique
+- 3/12 : barre minimale (h 19:12, « le niveau des reels régrese ») : avant chaque sortie, comparaison aux câbles et à la pince sur l'image, le son et le rythme ; en dessous, pas de sortie même si l'heure reste vide (`editorial/en_vigueur.json`, `editorial/recette.md`, `docs/lecons_actives.md`).
 - 3/12 : Reel « phares d'en face qui aveuglent » (en_ep111_glare) publié vers 19:10 Bruxelles sur feu vert de h (« go publie mtn ») : vue du conducteur en un plan, voix Kore, sons Mixkit seulement (`essais/phares_en_face/`).
 - 3/12 : correction : le projet est déjà sur « Default » ; les fils ouverts depuis ont la clé de voix et Mixkit (fil des phares : voix Kore et sons Mixkit), seuls les plus anciens n'en ont pas ; puce retirée de `A_FAIRE_H.md`.
 - 3/12 : pot sous la neige supprimé par h (18:55, « Ya pas de voix ? Les bruitages sont horribles? ») : sorties en pause, aucun film sans voix enregistrée ni sons de synthèse maison (`editorial/en_vigueur.json`, `editorial/recette.md`, `docs/lecons_actives.md`) ; pot hors bilan (`editorial/journal_recette.md`, fiche) ; `A_FAIRE_H.md` : la clé Gemini manque, l'environnement « Default » est déjà en place.
