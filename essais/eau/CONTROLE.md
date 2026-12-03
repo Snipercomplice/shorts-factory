@@ -65,4 +65,40 @@ largeur, coupe-schéma (« trop de schéma », Reel 4), cartes encadrées et dé
   - « Put the window down now » : « electric windows will work for a limited time (probably 15-60 seconds) after impact with water » (estimation de l'auteur, pas une mesure) ; phase de flottaison « about one to two minutes » ;
   - l'article recommande aussi un marteau de secours ou un pointeau à ressort pour casser la vitre AVANT que l'eau ne la plaque : le film ne dit pas que le marteau est inutile, il dit qu'il ne suffit plus une fois l'eau « up here ». À garder tel quel dans la légende.
 - Manque avant toute sortie : la piste son (fichier de l'export v3), le tableau des règles R01-R26 (le film date d'avant le verrou), une couverture (`episodes/en_ep72_sinking/images/` n'existe pas), un `publication.json`, puis le film montré à h avec son pronostic et une heure.
-- **État au 3/12 : en attente de la réponse de h au classement des films prêts ; rien de programmé.**
+- 3/12 10:02 Bruxelles, h, après l'image seule de la v4 : « Oui ok celui la est bien « eau » mais on reste trop académique trop carré trop IA […] les gens veulent pas être instruit […] ils veulent surtout se sentir happé et concerné ». Suite donnée : l'étiquette « GIESBRECHT, 2016 / Annals of Emergency Dispatch & Response » est retirée de l'image (la source passe dans la légende, `publication.json`) ; instants inchangés (`cmp` de la timeline).
+- Ajoutés le 3/12 : `episodes/en_ep72_sinking/publication.json` (légende, source, couverture), `episodes/en_ep72_sinking/images/couverture.jpg` (« CAR IN WATER. / WHAT FIRST? », image du film à 1,0 s), `comparaison_gagnants.jpg`.
+- **État au 3/12 10:30 : sujet et image acceptés par h ; il manque la bande-son (fichier de l'export v3, demandé à h), puis le film complet montré à h, son pronostic et une heure. Rien de programmé.**
+
+## Règles du film (`editorial/regles_film.json`), relues le 3/12 sur la v4
+Le film date du 17/11, avant le verrou du 22/11 : tableau rempli après coup, sur le rendu v4 (image seule). Les lignes qui dépendent du son restent ouvertes tant que la bande-son n'est pas là.
+
+| Règle | Constat |
+|---|---|
+| R01 | fait : trois lieux tirés de cette histoire. Dehors, la berline de face à fleur d'eau : l'accident se comprend de là. Dedans, la portière vue du siège : c'est là que se prend la décision. La surface, plein écran : la sortie. |
+| R02 | fait : `comparaison_gagnants.jpg` met la pince (158 k), le garage (103 k) et le rétro dégivrage (60 k) à côté de 1,0 / 4,3 / 11,35 / 17,0 / 19,9 / 22,9 s. L'ouverture (phares sous l'eau, conducteur à contre-jour) et le marteau tiennent à côté d'eux. Réserve : de 13 à 22 s l'habitacle reste plus sombre que les trois gagnants, malgré l'éclaircissement de la v4 ; h a vu ce passage et a dit « celui la est bien ». verdict : au niveau, avec cette réserve. |
+| R03 | fait : à 0,5 s, une voiture dans l'eau, phares allumés sous la surface, au centre du cadre et hors du cinquième bas. « You've got until it gets up to here » ouvre la question : que se passe-t-il quand l'eau arrive là ? |
+| R04 | fait : orange sur quatre mots clés et sur la lueur de l'interrupteur ; fond de nuit. |
+| R05 | fait : le sous-titre seul ; l'étiquette de source est retirée le 3/12. Carton de fin : deux lignes. |
+| R06 | fait : Giesbrecht 2016 (AEDR 4(1):5-9) relu le 3/12, citations dans la section v4 ci-dessus et dans `publication.json`. |
+| R07 | fait : aucune consigne d'envoi ni d'abonnement. |
+| R08 | fait : narratrice en « je » (« I kept a little hammer on my keys for this »), voix Kore du 17/11. Non réentendue le 3/12 : pas de fichier son complet dans ce fil. |
+| R09 | fait : interrupteur de lève-vitre dessiné avec son pictogramme de vitre ; aucune température. |
+| R10 | fait : ni mascotte ni bruitage enfantin ; marteau, vitre et interrupteur en gros plan. |
+| R11 | fait : planches à 10 i/s regardées le 3/12 autour de la coupe dehors/dedans (4,95 s), du coup de marteau (11,3 s), de l'appui et de la vitre qui descend (19,7 à 20,65 s), de l'eau qui entre et de la surface (22 à 23 s). `tools/oeil.py` sur l'image seule : 3,7 à-coups et 15,2 sauts de regard pour 10 s (repère 1 et 4) : dépassement dû aux sous-titres mot à mot et aux bulles ; non corrigé. Film non vu en continu par Claude. |
+| R12 | en attente du son : mesures du 17/11 sur l'export v3 (−14,1 LUFS, crête −2,9 dBTP, 0 bloquant) à refaire sur l'export v4 ; sons Mixkit (licence commerciale sans crédit). |
+| R13 | fait : la fin crève la surface en plein écran, plus claire que tout le reste du film, sur le geste du film (la vitre baissée). Mesure du pic à refaire avec le son. |
+| R14 | fait : étapes de la recette révisée le 28/11, sur un film écrit avant elle. 1) sujet : situation rare, enjeu maximal (la vie), geste possible dans toute voiture. 2) moment : la voiture touche l'eau à 0 s ; raison de rester à 4,3 s (« until it gets up to here ») ; contre-pied à 9-11 s (le marteau), après le repère des 5 s. 3) croyance : « I kept a little hammer on my keys for this », un pari que le spectateur ferait aussi. 4) preuve : le marteau frappe, le verre tient (11,3 s, 47 % : relance dans la fenêtre). 5) geste : l'interrupteur (19,7 s), vitre baissée à 20,65 s (85 %), surface à 22,75 s, fin 1,5 s après. 6) peau : nuit éclairée par les phares et l'interrupteur, une coupe, aucun schéma. |
+| R15 | en attente : image seule montrée à h le 3/12 (« celui la est bien ») ; le film complet avec le son reste à lui montrer ; aucun feu vert ni heure, rien de programmé. |
+| R16 | fait : pitch `editorial/selection/2026-11-17_voiture_eau.md` (sujet accepté le 17/11 20:23Z, v2 21:06Z) ; écart accepté par h le 17/11 22:29Z (« oui, v3 comme proposé ») : l'ouverture se fait dehors, de face, et plus sur le doigt qui tape la vitre. |
+| R17 | fait : le marteau qui frappe (11,3 s) et le doigt sur l'interrupteur (19,7 s) en gros plan. |
+| R18 | fait : la ligne d'eau sert de jauge : elle monte sur la carrosserie (0 à 4,9 s), puis sur la vitre (9 à 9,95 s), et le film se joue contre elle. |
+| R19 | sans objet : aucune pièce à nommer ; l'interrupteur porte son pictogramme. |
+| R20 | sans objet : la coupe technique de la v1 a été retirée le 17/11 à la demande de h (« trop de schéma ») ; le film reste dans la scène. |
+| R21 | en attente du son : `tools/contraste_pic.py` demande la piste son ; mesure du 17/11 sur la v3 : luminance ×2,38, mouvement ×21,2. `tools/spectateur.py` non relancé (pas de clé Gemini dans ce fil). |
+| R22 | fait : couverture du 3/12 (`episodes/en_ep72_sinking/images/couverture.jpg`). Pas de repère de série : le film précède l'essai de la série. |
+| R23 | sans objet : voix du 17/11, avant la règle des trois prises ; pas de clé Gemini dans ce fil pour d'autres prises. h jugera la voix à l'oreille sur le film complet. |
+| R24 | sans objet : décors du 17/11, antérieurs à la règle ; comparaison aux gagnants faite en R02 sur la v4. |
+| R25 | fait : accord de h le 3/12 à 10:02 Bruxelles, sur l'image seule de la v4 : « Oui ok celui la est bien « eau » ». Juge aveugle (`tools/lisibilite_aveugle.py`) non lancé : pas de clé Gemini dans ce fil. |
+| R26 | en attente du son : `tools/attention.py` demande la piste son. |
+
+Procédés : gros-plan-objet-0s, relance-mi-film.

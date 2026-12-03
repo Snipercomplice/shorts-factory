@@ -360,7 +360,7 @@ function interior(t) {
     g.restore(); }
   g.restore();
   keysFG(t);
-  const aL = ss(T.C + 0.4, T.C + 0.8, t) * (1 - ss(T.rew[0] - 0.2, T.rew[0], t));
+  const aL = 0; /* v4 (3/12) : la source va dans la légende, plus à l'image (h : « trop académique ») */
   if (aL > 0.01) { g.save(); g.globalAlpha = aL; g.font = '700 30px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = 'rgba(232,238,246,0.85)';
     g.fillText('GIESBRECHT, 2016', 70, 250); g.font = '500 24px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(232,238,246,0.6)'; g.fillText('Annals of Emergency Dispatch & Response', 70, 288); g.restore(); }
 }
