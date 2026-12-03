@@ -5,7 +5,7 @@ Lot 04 n° 4 (`editorial/selection/2026-12-03_lot_04.md`), choisi par Claude sur
 - Son : `son.py`, enregistrements Mixkit seulement (1621 roulement, 1538 passage, 718 klaxon, 2582 clac, 786 tension ; provenance `episodes/en_ep111_glare/sons.json`). Aucun son de synthèse, après le retrait du Reel du pot par h (3/12 18:54 : « Ya pas de voix ? Les bruitages sont horribles? »). Une première bande en numpy a été jetée.
 - Rendu de contrôle : `/mnt/project-files/videos/phares_en_face/v1/PharesEnFace_v1.mp4`.
 
-**État : film prêt, non programmé. Sorties en pause (h, 3/12 18:54) ; rien ne sort sans son accord écrit.**
+**État : publié le 3/12 sur feu vert de h (19:03 Bruxelles : « ok essayons », « go publie mtn ») : Facebook 18:07Z, Instagram 18:08Z.**
 
 Procédés : trois-reponses-du-sujet, geste-de-la-semaine, accroche-trois-fonctions, relance-mi-film, connu-puis-chiffre (lu en « connu puis bascule », sans chiffre).
 
@@ -57,3 +57,13 @@ Procédés : trois-reponses-du-sujet, geste-de-la-semaine, accroche-trois-foncti
 | R24 | fait : `images_cles.jpg` (0,5 / 5,8 / 18,5 s à côté de la pince et de la buée). verdict : au niveau, même réserve qu'en R02. |
 | R25 | fait : `aveugle.json` ok, trois images sur trois comprises (0,5 s ouverture ; 5,8 s voie perdue dans le blanc ; 13,5 s regard sur la ligne de droite, après un premier échec corrigé par le flou sur ses phares et l'anneau orange). |
 | R26 | fait : `attention.py` 0 bloquant ; entre les phrases, le roulement, la nappe de tension, les clacs, le klaxon et le passage portent le son. |
+
+## Barre câbles-pince (règle de h du 3/12 19:11-19:12, PR #645), comparaison faite après la sortie
+Planche `barre_cables_pince.jpg` (pince, câbles, phares à 0,5 / 4 / 9 / 15 s), mesures sur les trois exports Instagram.
+| Axe | Pince | Câbles | Phares | Verdict |
+|---|---|---|---|---|
+| Image | gros plan d'objet riche (batterie, pinces, neige, patte), couleurs chaudes, textures | même monde, jauge, démarreur, page du manuel | route vectorielle simple, la moitié basse du cadre est une planche de bord vide ; seuls le halo et la ligne orange portent l'image | **en dessous** : pas d'objet en gros plan, peu de détail, pas de présence vivante au-delà des mains |
+| Son | −13,8 LUFS, LRA 4,1 LU, enregistrements | −14,2 LUFS, LRA 5,0 LU, synthèse | −14,0 LUFS, LRA 3,6 LU, enregistrements Mixkit, voix Kore | au niveau sur les mesures ; plus plat (LRA la plus basse) ; à juger à l'oreille par h |
+| Rythme | mouvement médian 0,59, 2 secondes presque immobiles, 6,9 sauts de regard / 10 s | 0,81, aucune, 7,5 | 0,59, aucune, **21,4** sauts de regard / 10 s | **en dessous** : l'œil fait l'aller-retour entre le halo (haut) et les sous-titres (bas, à 1 000 px) trois fois plus que sur les deux références |
+
+barre câbles-pince : en dessous (image et rythme). Ce qui manque : un objet en gros plan dans un cadre rempli (réduire la planche de bord, entrer dans le pare-brise ou montrer le visage ou les yeux dans le rétroviseur), des sous-titres près de l'action, une matière plus riche (pluie, reflets, intérieur éclairé). Avec cette règle, ce film n'aurait pas dû sortir ; à garder pour la leçon après H+24.
