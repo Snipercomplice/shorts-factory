@@ -55,3 +55,14 @@ largeur, coupe-schéma (« trop de schéma », Reel 4), cartes encadrées et dé
 ## Non vérifié
 - Fluidité en lecture continue (planche 1 i/s et images clés seulement) ; lecture à l'aveugle non faite ; mains gantées encore
   sommaires (cadrées au bord ou à contre-jour). **À juger par h.**
+
+## v4 de l'image (3/12/2026), pendant l'analyse des films prêts demandée par h
+- Cause : de 13 à 22 s, la portière, la vitre et la main gantée se perdaient dans le noir au format téléphone ; seul l'interrupteur se lisait.
+- Changé dans `film.html` : le voile froid est deux fois plus clair (multiplication par 118/150/196 au lieu de 66/92/132), il retombe à 0,25 au lieu de 0,45 quand la main arrive (19,1 s), la lueur du tableau de bord reste à 0,62 au lieu de 0,35, le gant passe du noir au gris (`GL`, `GL2`, `GRIP`). Planche avant/après regardée par Claude : la vitre, la ligne d'eau dehors et la main qui appuie se lisent ; 13 à 15 s reste le moment le plus sombre (creux voulu).
+- Inchangé : texte, voix, tous les instants (`timeline.json` identique après rendu complet, 24,25 s). La piste son de l'export v3 (`videos/eau/v3/Eau_Instagram.mp4`, dans les fichiers de l'autre projet) reste donc valable ; elle n'est pas joignable depuis le projet où cette v4 a été faite, et `son.py` n'y tourne pas (packs de `/mnt/project-files/son/` absents).
+- Faits relus le 3/12 dans Giesbrecht G., « The evidence base for a new "Vehicle in Water" emergency dispatch protocol », Annals of Emergency Dispatch & Response, 2016;4(1):5-9 (copie PDF hébergée par jgllaw.com, lue par un outil de lecture de pages, citations courtes) :
+  - « the glass barely breaks » : « During the Sinking Phase when water is exerting more force on the outside of the window […] it is difficult or impossible to break the window » (section « Breaking of windows », résultats non publiés d'Operation ALIVE) ;
+  - « Put the window down now » : « electric windows will work for a limited time (probably 15-60 seconds) after impact with water » (estimation de l'auteur, pas une mesure) ; phase de flottaison « about one to two minutes » ;
+  - l'article recommande aussi un marteau de secours ou un pointeau à ressort pour casser la vitre AVANT que l'eau ne la plaque : le film ne dit pas que le marteau est inutile, il dit qu'il ne suffit plus une fois l'eau « up here ». À garder tel quel dans la légende.
+- Manque avant toute sortie : la piste son (fichier de l'export v3), le tableau des règles R01-R26 (le film date d'avant le verrou), une couverture (`episodes/en_ep72_sinking/images/` n'existe pas), un `publication.json`, puis le film montré à h avec son pronostic et une heure.
+- **État au 3/12 : en attente de la réponse de h au classement des films prêts ; rien de programmé.**
