@@ -20,7 +20,15 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - Pronostic de h : à demander avant publication.
 
 ## Publication
-(à remplir)
+- **v4 du 3/12/2026** : v3 bloquée par h le 18/11 ; image retenue par h le 3/12 à 10:02 Bruxelles (« Oui ok celui la est bien « eau » »),
+  avec la réserve « trop académique trop carré trop IA ». Retouches : 13 à 22 s deux fois plus claires, gant gris, source
+  retirée de l'image (légende). Bande-son refaite en numpy (`essais/eau/sons_synth.py`) : banque Mixkit injoignable depuis le
+  projet EXOSQUELETTE ; respiration et inspiration non refaites ; h ne l'a pas entendue avant la sortie.
+- **Feu vert** : h 3/12 15:38 « ok publie l'eau en corrigeant quelques trucs », 15:40 « touyt de suite ».
+- **Sortie** : Instagram 3/12 15:55 Bruxelles (https://www.instagram.com/reel/DgfZFRBhiYr/), Facebook 15:53
+  (https://www.facebook.com/reel/1831584794745779). 24,25 s, hors série, couverture « CAR IN WATER. / WHAT FIRST? ».
+- **Pronostic Claude du 3/12** (remplace celui du 17/11) : tranche 5 à 20 k, P(> 10 k à H+24) = 45 %. Pronostic de h : non écrit
+  avant la sortie. Film écrit avant la recette révisée du 28/11 : compté à part dans le compteur de la recette.
 
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |

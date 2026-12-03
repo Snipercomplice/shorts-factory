@@ -128,4 +128,4 @@ la suite, pas pour un Reel. Étapes 1 à 5 inchangées, sauf la dernière phrase
   Confirme : taux au moins doublé à vues comparables. Réfute : aucune hausse. Confiance de Claude : 35 %.
 
 ## Règles hors écriture, inchangées
-Source primaire lue avant production ; droits (Mixkit, pas de CC BY) ; rien ne sort sans que h ait vu le film tant qu'il n'a pas dit que le niveau est revenu (21/11) ; 2 Reels par jour au plus ; jamais juger avant H+24 ; pronostic de h avant publication.
+Source primaire lue avant production ; droits (Mixkit, pas de CC BY) ; rien ne sort sans que h ait vu le film tant qu'il n'a pas dit que le niveau est revenu (21/11) ; 4 Reels par jour au plus, sur des sujets acceptés par h (h 3/12 15:38 : « on reprend le rythme de 4 reels/jour », « mais des BONS SQUJETS » ; `recherche/2026-12-03_rythme_et_taux.md`) ; jamais juger avant H+24 ; pronostic de h avant publication.

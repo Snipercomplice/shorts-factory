@@ -27,7 +27,7 @@
 const MUET = !!window.MUET || /muet/.test(location.search);
 const sm = (a, b, x) => { const u = cl((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
 const AMBER = '#FFB04A', AMBER_L = '#FFD9A0', CAR = '#D9CDB3', CHROME = '#C9CED6';
-const GL = '#1E2025', GL2 = '#2C2F35', GRIP = '#15171B', RED = '#D8322F', RED_D = '#7E1414', WARM = '#FFC774';
+const GL = '#3E444E', GL2 = '#5F6772', GRIP = '#23272E', RED = '#D8322F', RED_D = '#7E1414', WARM = '#FFC774';
 // ------------------------------------------------------------------ temps (voix/reperes.json, décalage 0)
 const T = {};
 T.splash = 0.0; T.here = 4.29;
@@ -332,14 +332,14 @@ function interior(t) {
   const [cx, cy, z] = camAt(t);
   const sh = 12 * jolt(t, T.hit, 1, 40, 8) + 8 * jolt(t, T.spill, 1, 30, 3) + 3 * Math.sin(t * 47) * ss(T.spill, T.spill + 0.3, t);
   const rewB = Math.sin(Math.PI * cl((t - T.rew[0]) / (T.rew[1] - T.rew[0])));
-  const cold = t < T.rew[0] ? 0.25 : t < T.E ? lerp(0.25, 1, ss(T.rew[0], T.rew[1], t)) : lerp(1, 0.45, ss(T.E, T.E + 0.6, t));
-  const o = { air: 1 + 0.8 * glassDown(t), dash: lerp(1, 0.35, cold), green: t < T.rew[0] ? lerp(0.12, 0.45, ss(...T.rise, t)) : 0.12 + 0.25 * ss(T.spill - 0.2, T.spill + 0.3, t) };
+  const cold = t < T.rew[0] ? 0.25 : t < T.E ? lerp(0.25, 1, ss(T.rew[0], T.rew[1], t)) : lerp(1, 0.25, ss(T.E, T.E + 0.6, t));
+  const o = { air: 1 + 0.8 * glassDown(t), dash: lerp(1, 0.62, cold), green: t < T.rew[0] ? lerp(0.12, 0.45, ss(...T.rise, t)) : 0.12 + 0.25 * ss(T.spill - 0.2, T.spill + 0.3, t) };
   g.save(); g.setTransform(z, 0, 0, z, 540 - cx * z + sh, 960 - cy * z);
   if (rewB > 0.01) g.filter = `blur(${(5 * rewB).toFixed(1)}px)`;
   doorWorld(t, o);
   g.filter = 'none';
   g.restore();
-  if (cold > 0.01) { g.save(); g.globalCompositeOperation = 'multiply'; const c = [lerp(255, 66, cold), lerp(255, 92, cold), lerp(255, 132, cold)].map(Math.round); g.fillStyle = `rgb(${c})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  if (cold > 0.01) { g.save(); g.globalCompositeOperation = 'multiply'; const c = [lerp(255, 118, cold), lerp(255, 150, cold), lerp(255, 196, cold)].map(Math.round); /* v4 (3/12) : froid deux fois plus clair, la portière et la vitre se lisent au téléphone */ g.fillStyle = `rgb(${c})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
   if (rewB > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.12 * rewB; for (let i = 0; i < 26; i++) { g.fillStyle = 'rgba(180,220,255,1)'; g.fillRect(0, (i * 77 + t * 2400) % 1920, 1080, 2); } g.restore(); }
   // premier plan (lumières propres, au-dessus du froid) : interrupteur, main, marteau, eau qui entre
   g.save(); g.setTransform(z, 0, 0, z, 540 - cx * z + sh, 960 - cy * z);
@@ -360,7 +360,7 @@ function interior(t) {
     g.restore(); }
   g.restore();
   keysFG(t);
-  const aL = ss(T.C + 0.4, T.C + 0.8, t) * (1 - ss(T.rew[0] - 0.2, T.rew[0], t));
+  const aL = 0; /* v4 (3/12) : la source va dans la légende, plus à l'image (h : « trop académique ») */
   if (aL > 0.01) { g.save(); g.globalAlpha = aL; g.font = '700 30px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = 'rgba(232,238,246,0.85)';
     g.fillText('GIESBRECHT, 2016', 70, 250); g.font = '500 24px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(232,238,246,0.6)'; g.fillText('Annals of Emergency Dispatch & Response', 70, 288); g.restore(); }
 }
