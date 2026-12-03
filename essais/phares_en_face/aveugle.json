@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "images": [
+  {
+   "image": "essais/phares_en_face/img/t0_50.png",
+   "attendu": "the driver, first person from the driver's seat, hands on the wheel | an oncoming car with bright headlights is approaching on a dark two-lane road | inside a car at night",
+   "vu": {
+    "who": "A driver holding a steering wheel",
+    "what": "A person is driving a car down a dark road at night while facing a bright, blinding light ahead.",
+    "where": "Inside a car on a dark highway or road at night",
+    "focus": "The bright starburst glare of light in the center of the windshield",
+    "meaning": "Oncoming high beams or bright headlights create a dangerous glare while driving at night.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver holding the steering wheel, the dangerous glare from bright oncoming lights on a dark road, and being inside the car at night."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.6-flash",
+    "gemini-3.6-flash"
+   ]
+  },
+  {
+   "image": "essais/phares_en_face/img/t5_80.png",
+   "attendu": "the driver, first person | the windshield is washed out white by the oncoming headlights, the road and lane lines can no longer be seen (the driver is blinded) | inside a car at night on a road",
+   "vu": {
+    "who": "A driver (shown from a first-person view with hands on the steering wheel)",
+    "what": "A driver travels down a dark road at 58 mph while blinded by an intense glare of light.",
+    "where": "Inside a car driving on a road at night",
+    "focus": "The bright white glare of light in the center of the windshield",
+    "meaning": "High-beam headlights or bright glares at night create dangerous driving hazards by blinding the driver.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer accurately identified the first-person driver perspective, the night driving location, and the key hazard of being blinded by intense headlight glare."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.6-flash",
+    "gemini-3.6-flash"
+   ]
+  },
+  {
+   "image": "essais/phares_en_face/img/t13_50.png",
+   "attendu": "the driver, first person | the driver looks at the white line on the right edge of the lane (circled in orange) while the oncoming headlights stay blurred at the side; the lane is visible again | inside a car at night on a two-lane road",
+   "vu": {
+    "who": "A driver (hands shown on steering wheel)",
+    "what": "A driver travels along a dark road at night while an oncoming car approaches in the opposite lane.",
+    "where": "Inside a vehicle on a rural road at night",
+    "focus": "The glowing orange circle highlighting the right edge line of the road",
+    "meaning": "It illustrates a night-driving technique of watching the right fog line to avoid being blinded by oncoming headlights.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver, the location inside a car at night, and the key action of looking at the right fog line to avoid oncoming headlight glare."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.6-flash",
+    "gemini-3.6-flash"
+   ]
+  }
+ ]
+}
