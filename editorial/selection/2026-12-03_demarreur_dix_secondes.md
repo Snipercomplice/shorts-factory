@@ -1,4 +1,4 @@
-# Sujet choisi seul : dix secondes de démarreur, pas plus (3/12/2026, en_ep108_crankten)
+# Sujet choisi seul : dix secondes de démarreur, pas plus (3/12/2026, en_ep112_crankten)
 
 Autonomie donnée par h (3/12 17:58 Bruxelles : « fais le nécessaire t'es sensé etre autonome avec toute la data qu'on a ») ; consigne du coordinateur : une suite d'une famille qui a gagné.
 

@@ -1,4 +1,4 @@
-# Contrôle · Reel « dix secondes de démarreur, pas plus » (en_ep108_crankten) · v1, 3/12/2026
+# Contrôle · Reel « dix secondes de démarreur, pas plus » (en_ep112_crankten) · v1, 3/12/2026
 
 Brouillon contrôlé : `/mnt/project-files/videos/demarreur/Demarreur_v1_brouillon.mp4` (27,6 s, 1080×1920, 30 i/s, voix Kore prise C, bruitages Mixkit). Pas d'export officiel : `tools/export.sh` refuse tant que `aveugle.json` n'est pas à `"ok": true` (voir R25).
 
@@ -31,7 +31,7 @@ Ce qui manque pour sortir : refaire l'ouverture en gros plan intérieur (la clé
 | R09 | fait : voyant de batterie dessiné comme le vrai (pictogramme + et −), clé et volant ; aucune température dite. |
 | R10 | fait : raton de la série, pas de bruitage enfantin (tout Mixkit). |
 | R11 | fait : planches à 10 images autour du clic (14,3 s), du retour en arrière (16,3 s) et du démarrage (24,1 s) regardées sur le rendu ; `tools/oeil.py` : 1,1 à-coup et 3,6 sauts par 10 s. |
-| R12 | fait : `ecoute.txt` (0 bloquant, 9 à revoir : choc du démarrage sous 300 Hz, contraste +5 dB) ; aucun média CC BY, licence Mixkit lue (`episodes/en_ep108_crankten/sons.json`) ; pas de musique. |
+| R12 | fait : `ecoute.txt` (0 bloquant, 9 à revoir : choc du démarrage sous 300 Hz, contraste +5 dB) ; aucun média CC BY, licence Mixkit lue (`episodes/en_ep112_crankten/sons.json`) ; pas de musique. |
 | R13 | fait : fin sur le moteur qui prend, vapeur et phares, plus lumineuse que l'ouverture. |
 | R14 | fait : 1 sujet (fort à 55 %), 2 ouverture à 0 s mais contre-pied à 7,1 s (« That's how starters die ») au lieu d'avant 5 s, 3 croyance jouée (je garde la clé), 4 relance au clic à 14,3 s (52 %), 5 geste à 23,6 s puis fin, 6 voix Kore, Mixkit. |
 | R15 | fait : h a levé la règle le 3/12 18:31 (« Oui, publie seul ») ; nouvelle pause du 3/12 18:54 respectée : rien n'est programmé. |

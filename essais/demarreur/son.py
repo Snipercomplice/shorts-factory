@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Bande-son du Reel « dix secondes de démarreur » (essais/demarreur/film.html, en_ep108_crankten).
-Bruitages Mixkit réels (licence sans crédit ; provenance : episodes/en_ep108_crankten/sons.json ; fichiers :
-/mnt/project-files/son/en_ep108_crankten/), depuis l'avis de h du 3/12 sur les sons de synthèse ; aucune musique.
+"""Bande-son du Reel « dix secondes de démarreur » (essais/demarreur/film.html, en_ep112_crankten).
+Bruitages Mixkit réels (licence sans crédit ; provenance : episodes/en_ep112_crankten/sons.json ; fichiers :
+/mnt/project-files/son/en_ep112_crankten/), depuis l'avis de h du 3/12 sur les sons de synthèse ; aucune musique.
 Partition, lue dans timeline.json : vent du petit matin ; le démarreur qui entraîne sans que le moteur parte, ses compressions
 qui ralentissent à mesure que la batterie faiblit (crank_bad) ; le clac du solénoïde et la tension qui s'effondre (click), puis
 le vide (nothing) ; le retour en arrière (rewind : souffle inversé) ; l'essai court (crank_good), la clé coupée (off) ; pendant
@@ -22,7 +22,7 @@ VOIX_DB = -15
 st = lambda y: np.stack([y, y], 1)
 
 
-SONS = "/mnt/project-files/son/en_ep108_crankten"     # Mixkit (provenance : episodes/en_ep108_crankten/sons.json)
+SONS = "/mnt/project-files/son/en_ep112_crankten"     # Mixkit (provenance : episodes/en_ep112_crankten/sons.json)
 
 
 def mk(nom): return lire(f"{SONS}/{nom}.wav")

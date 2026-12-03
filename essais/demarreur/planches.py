@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Planches du Reel « dix secondes de démarreur (en_ep108_crankten) » : images_cles.jpg (ouverture, temps fort, fin, sans texte, R24) et
+"""Planches du Reel « dix secondes de démarreur (en_ep112_crankten) » : images_cles.jpg (ouverture, temps fort, fin, sans texte, R24) et
 comparaison_gagnants.jpg (à côté de la pince, du garage et du rétro dégivrage, R02). Les images des gagnants sont rendues depuis
 leur film.html du dépôt (les vidéos de /mnt/project-files/videos/ n'existent pas dans le projet où ce film a été fait).
   node tools/rendu_html.mjs essais/demarreur/film.html x.mp4 --frames 0.5,5.5,12.5,15.5,19.5,23.0,26.4 --out essais/demarreur/img --set NOTXT=1

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Voix du Reel « dix secondes de démarreur » (en_ep108_crankten), reprise de essais/cables_minutes/voix/montage.py.
+"""Voix du Reel « dix secondes de démarreur » (en_ep112_crankten), reprise de essais/cables_minutes/voix/montage.py.
 Ancien en-tête : Voix du Reel « les câbles, quelques minutes trop tôt » : une prise coupée à ses silences et reposée avec des silences
 voulus (le temps que l'image joue : la lumière qui s'affaisse au clic, la jauge qui retombe, la jauge qui se remplit pendant
 l'attente, le moteur qui part). Aucune accélération (R08). Même méthode que essais/vitre_gel/voix/montage.py : les instants
@@ -11,7 +11,7 @@ import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 P = sys.argv[1] if len(sys.argv) > 1 else 'A'
 RACINE = os.path.join(H, '..', '..', '..')
-SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep108_crankten', 'script.json')))
+SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep112_crankten', 'script.json')))
 # silence voulu APRÈS le mot (secondes) ; les autres pauses de la prise sont ramenées à 0,13 s
 GAPS = {'morning.': 0.25, 'cranks.': 0.40, 'key.': 0.30, 'seconds.': 0.25, 'twenty.': 0.55, 'die.': 0.45, 'weakened.': 0.30,
         'click.': 0.80, 'nothing.': 0.95, 'max.': 0.30, 'off.': 0.25, 'thirty.': 1.30, 'again.': 0.70, 'tries,': 0.25}
