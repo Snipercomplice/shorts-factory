@@ -1,0 +1,275 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Phares d'en face</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="voix.js"></script>
+<script>
+// Reel « les phares d'en face qui aveuglent » (en_ep111_glare), 3/12/2026. Un seul plan : la place du conducteur, la nuit.
+// Les phares d'en face grossissent dès l'image 0 (la menace avance tout le film). Le regard est la caméra :
+// fixer les phares = la vue se centre sur eux et le voile blanc mange la route ; regarder le bord droit = la vue glisse
+// vers la ligne blanche, le voile recule, la ligne reste nette. Tous les instants viennent des mots (voix.js).
+// window.NOTXT = 1 : sans sous-titres (images pour le test à l'aveugle et les planches).
+const W = 1080, H = 1920, x = document.getElementById('c').getContext('2d');
+const C = { nuit: '#0E1621', orange: '#FF6B1A', creme: '#F4F1EA', bleu: '#2f7bff' };
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const sm = (a, b, t) => { const u = cl((t - a) / (b - a)); return u * u * (3 - 2 * u); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const rnd = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const MOTS = VOIX.mots;
+const mot = (re, k = 0, fin = false) => { const m = MOTS.filter(w => re.test(w[2])); return m[k] ? m[k][fin ? 1 : 0] : 0; };
+
+// ---------------- instants (tous lus dans la voix)
+const T = {
+  keep: mot(/^keep$/), him: mot(/^him\.$/), gone: mot(/^gone/), flash: mot(/^flash$/), back: mot(/^back/),
+  now: mot(/^Now$/), dont: mot(/^Don't$/), lights: mot(/^lights/, 0), look: mot(/^Look$/), edge: mot(/^edge$/),
+  watch: mot(/^Watch$/), blind: mot(/^blind$/), you: mot(/^you\.$/, 0, true), white: mot(/^white$/), end: VOIX.dur,
+};
+T.pass = T.you + 0.32;                       // il nous croise entre « you. » et « The white line »
+T.clacOn = T.back - 0.05;                    // la manette : pleins phares (on lui répond)
+T.clacOff = T.lights + 0.25;                 // retour en croisement sur « lights » (on arrête de répondre)
+
+// ---------------- ce qui se passe, en fonction du temps
+const F = 900, EYE = 1.2, V = 26;            // focale (px), hauteur des yeux (m), vitesse (m/s, ≈ 58 mph)
+function etat(t) {
+  const s = {};
+  s.stare = sm(T.keep - 0.1, T.him, t) * (1 - sm(T.dont + 0.1, T.lights + 0.35, t));          // je fixe ses phares
+  s.edge = sm(T.look - 0.1, T.edge + 0.35, t);                                               // je regarde le bord droit
+  s.ox = 1.35 * sm(T.him - 0.2, T.now, t) * (1 - sm(T.look, T.watch + 0.2, t));             // je dérive vers la ligne du milieu
+  s.hb = sm(T.clacOn, T.clacOn + 0.08, t) * (1 - sm(T.clacOff, T.clacOff + 0.08, t));      // mes pleins phares
+  s.his = 1.15 * sm(T.now - 0.2, T.now + 0.9, t) * (1 - sm(T.lights + 0.3, T.edge + 0.6, t)); // aveuglé à son tour, il dérive vers nous
+  const u = cl(t / T.pass);
+  s.zo = t < T.pass ? 2.2 + 258 * Math.pow(1 - u, 1.55) : 2.2 - (t - T.pass) * 30;          // distance de la voiture d'en face (m)
+  s.xo = -3.6 + s.ox + s.his + 0.18 * Math.sin(t * 7.3) * sm(T.now, T.now + 0.4, t) * (1 - sm(T.lights, T.look, t));
+  s.I = t < T.pass ? 0.22 + 0.78 * Math.pow(cl(1 - s.zo / 260), 1.6) : 0;                        // force de l'éblouissement
+  s.veil = s.I * (0.22 + 0.78 * s.stare) * (1 - 0.55 * s.edge);                              // le voile blanc sur la route
+  s.after = sm(T.pass - 0.05, T.pass + 0.5, t);                                              // après le croisement : le noir revient
+  return s;
+}
+
+// ---------------- la vue (le regard) : décalage de tout le monde extérieur
+const HZ0 = 520;
+function regard(t, s) {
+  // phares sans décalage de regard, pour savoir où les centrer
+  const lx = 540 + (s.xo - 0) * F / Math.max(s.zo, 2.2), ly = HZ0 + (EYE - 0.7) * F / Math.max(s.zo, 2.2);
+  const gx = s.stare * cl(540 - lx, -260, 260) * 0.75 - 170 * s.edge;
+  const gy = s.stare * cl(700 - ly, -40, 200) * 0.6 - 70 * s.edge;
+  const tremble = 2.2 * Math.sin(t * 31) * Math.sin(t * 3.7) + 1.4 * Math.sin(t * 17.3);
+  return { vx: 540 + gx, hz: HZ0 + gy + tremble };
+}
+const P = (R, X, Y, Z) => [R.vx + X * F / Z, R.hz + (EYE - Y) * F / Z];
+
+// ---------------- dessin
+function quad(a, b, c, d, fill) { x.fillStyle = fill; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.lineTo(...c); x.lineTo(...d); x.closePath(); x.fill(); }
+function bande(R, X0, X1, z0, z1, fill) { quad(P(R, X0, 0, z0), P(R, X1, 0, z0), P(R, X1, 0, z1), P(R, X0, 0, z1), fill); }
+
+function ciel(R, s) {
+  let g = x.createLinearGradient(0, R.hz - 600, 0, R.hz); g.addColorStop(0, '#02040a'); g.addColorStop(1, '#0b1424');
+  x.fillStyle = g; x.fillRect(-300, -300, W + 600, R.hz + 300);
+  x.fillStyle = 'rgba(244,241,234,0.35)'; for (let k = 0; k < 40; k++) x.fillRect(rnd(k) * (W + 400) - 200 + (R.vx - 540) * 0.9, R.hz - 40 - rnd(k + 50) * 520, 2, 2);
+  // collines et arbres, très loin (bougent avec le regard)
+  x.fillStyle = '#050810'; x.beginPath(); x.moveTo(-400, R.hz + 2);
+  for (let k = 0; k <= 60; k++) { const px = -400 + k / 60 * (W + 800) + (R.vx - 540); x.lineTo(px, R.hz - 14 - 30 * Math.abs(Math.sin(k * 1.9)) - 18 * rnd(k)); }
+  x.lineTo(W + 400, R.hz + 2); x.fill();
+  x.fillStyle = '#04060b'; x.fillRect(-400, R.hz, W + 800, 900);
+}
+function route(R, s, t) {
+  const scroll = (t * V) % 14, ox = s.ox;
+  // chaussée : bas-côté, deux voies ; X relatifs à la voiture (on roule à droite)
+  bande(R, -7.5 + ox, 4.2 + ox, 1.5, 400, '#080a0f');
+  bande(R, -5.5 + ox, 2.0 + ox, 1.5, 400, '#10141b');
+  // flaque de mes phares (croisement court, pleins phares long)
+  const L = lerp(38, 140, s.hb);
+  x.save(); x.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 14; k++) {
+    const z0 = 1.5 + k / 14 * L, z1 = 1.5 + (k + 1) / 14 * L, a = (0.075 + 0.03 * s.hb) * Math.pow(1 - k / 14, 1.2);
+    bande(R, -2.3 + 0.9 * s.hb, 2.6, z0, z1, `rgba(255,232,190,${a})`);
+  }
+  x.restore();
+  // ligne du milieu jaune (tirets qui défilent : on roule), ligne blanche continue du bord droit
+  const vis = 1 - 0.85 * cl(s.veil * 1.25);
+  for (let k = 0; k < 30; k++) {
+    const z0 = 2.0 + k * 14 - scroll, z1 = z0 + 4.5; if (z1 < 2.0) continue;
+    const lit = cl(1.25 - z0 / lerp(45, 150, s.hb)) * 0.55 + 0.25;
+    bande(R, -1.85 + ox, -1.72 + ox, Math.max(2.0, z0), z1, `rgba(236,200,96,${lit * vis})`);
+  }
+  for (let k = 0; k < 40; k++) {
+    const z0 = 1.5 + k * 10, z1 = z0 + 10, lit = cl(1.3 - z0 / lerp(45, 150, s.hb)) * 0.6 + 0.25;
+    bande(R, 1.75 + ox, 1.9 + ox, z0, z1, `rgba(240,240,236,${lit * vis})`);
+  }
+  // poteaux réfléchissants sur la droite, tous les 25 m (ils filent)
+  const ps = (t * V) % 25;
+  for (let k = 0; k < 12; k++) {
+    const z = 3 + k * 25 - ps; if (z < 2.4) continue;
+    const [px, py] = P(R, 3.4 + ox, 0, z), [, pt] = P(R, 3.4 + ox, 1.0, z), w = Math.max(1.5, 0.12 * F / z);
+    x.fillStyle = `rgba(60,66,76,${vis})`; x.fillRect(px - w / 2, pt, w, py - pt);
+    const lit = cl(1.2 - z / lerp(50, 160, s.hb));
+    x.fillStyle = `rgba(255,${150 + 60 * lit | 0},60,${(0.25 + 0.75 * lit) * vis})`; x.fillRect(px - w / 2, pt + w * 0.3, w, Math.max(2, w * 1.3));
+  }
+}
+function voitureEnFace(R, s, t) {
+  if (s.zo < 0.6) return;
+  const z = Math.max(s.zo, 1.0), X = s.xo;
+  // silhouette (à peine visible), puis les deux phares
+  const [a] = P(R, X - 0.95, 0, z), [b] = P(R, X + 0.95, 0, z), [, yb] = P(R, X, 0.25, z), [, yt] = P(R, X, 1.45, z);
+  x.fillStyle = `rgba(20,24,32,${cl(1.6 - z / 60)})`; x.beginPath(); x.roundRect(a, yt, b - a, yb - yt, (b - a) * 0.12); x.fill();
+  for (const sx of [-0.68, 0.68]) {
+    const [hx, hy] = P(R, X + sx, 0.7, z), r = Math.max(2.5, 0.14 * F / z);
+    x.fillStyle = '#fff'; x.beginPath(); x.ellipse(hx, hy, r * 1.3, r * 0.8, 0, 0, 7); x.fill();
+  }
+}
+function eblouissement(R, s, t) {
+  if (s.I <= 0.001) return;
+  const z = Math.max(s.zo, 1.0), [l1x, ly] = P(R, s.xo - 0.68, 0.7, z), [l2x] = P(R, s.xo + 0.68, 0.7, z), cx = (l1x + l2x) / 2;
+  const I = s.I * (1 - 0.45 * s.edge), V_ = s.veil;
+  x.save(); x.globalCompositeOperation = 'lighter'; if (s.edge > 0.02) x.filter = `blur(${(14 * s.edge).toFixed(1)}px)`;   // vu du coin de l'œil : flou
+  // halo de chaque phare + rayons (étoile) : toujours là, plus fort quand je les fixe
+  for (const hx of [l1x, l2x]) {
+    const r = (40 + 260 * I * (0.5 + 0.8 * s.stare)) * (1 - 0.35 * s.edge);
+    let g = x.createRadialGradient(hx, ly, 0, hx, ly, r); g.addColorStop(0, `rgba(255,255,255,${0.9})`); g.addColorStop(0.2, `rgba(230,240,255,${0.45 * I + 0.2})`); g.addColorStop(1, 'rgba(180,200,255,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(hx, ly, r, 0, 7); x.fill();
+    x.strokeStyle = `rgba(235,242,255,${0.12 + 0.35 * I * (0.4 + s.stare)})`; x.lineWidth = 3;
+    for (let k = 0; k < 10; k++) { const an = k / 10 * Math.PI * 2 + 0.2 + 0.03 * Math.sin(t * 2), L = r * (1.2 + 1.1 * rnd(k)); x.beginPath(); x.moveTo(hx, ly); x.lineTo(hx + Math.cos(an) * L, ly + Math.sin(an) * L); x.stroke(); }
+  }
+  // traînée horizontale (le pare-brise diffuse)
+  let g = x.createLinearGradient(cx - 700, 0, cx + 700, 0); g.addColorStop(0, 'rgba(200,215,255,0)'); g.addColorStop(0.5, `rgba(225,235,255,${0.35 * I})`); g.addColorStop(1, 'rgba(200,215,255,0)');
+  x.fillStyle = g; x.fillRect(cx - 700, ly - 10 - 30 * I, 1400, 20 + 60 * I);
+  // le voile : la route disparaît dans le blanc
+  if (V_ > 0.01) {
+    g = x.createRadialGradient(cx, ly, 20, cx, ly, 500 + 1100 * V_); g.addColorStop(0, `rgba(240,244,255,${cl(V_ * 1.15)})`); g.addColorStop(0.45, `rgba(225,232,250,${cl(V_ * 0.85)})`); g.addColorStop(1, `rgba(200,210,235,${V_ * 0.3})`);
+    x.fillStyle = g; x.fillRect(-300, -300, W + 600, 1500);
+  }
+  x.restore();
+}
+function ligneNette(R, s, t) {                // la ligne blanche du bord droit, nette et cerclée d'orange quand je la regarde
+  const a = s.edge; if (a < 0.01) return;
+  const ox = s.ox;
+  x.save();
+  { const [fx, fy] = P(R, 1.83 + ox, 0, 11); const g = x.createRadialGradient(fx, fy, 120, fx, fy, 900); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(2,4,8,${0.55 * a * (1 - s.after)})`); x.fillStyle = g; x.fillRect(-300, -300, W + 600, 1500); }
+  for (let k = 0; k < 24; k++) {
+    const z0 = 2.0 + k * 3.5, z1 = z0 + 3.5, f = cl(1 - z0 / 80);
+    bande(R, 1.75 + ox, 1.9 + ox, z0, z1, `rgba(250,250,246,${a * (0.35 + 0.65 * f)})`);
+  }
+  // trait orange qui court le long de la ligne, du bas vers le loin (là où vont les yeux)
+  const run = sm(T.edge - 0.1, T.edge + 0.7, t), zf = lerp(2.2, 70, run);
+  x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
+  for (const [lw, al] of [[34, 0.18], [16, 0.45], [6, 0.95]]) {
+    x.strokeStyle = `rgba(255,107,26,${al * a * (1 - 0.6 * s.after)})`; x.lineWidth = lw; x.beginPath();
+    for (let k = 0; k <= 30; k++) { const z = lerp(2.2, zf, k / 30), [px, py] = P(R, 1.95 + ox, 0, z); k ? x.lineTo(px, py) : x.moveTo(px, py); }
+    x.stroke();
+  }
+  // anneau de mise au point : là où vont mes yeux, sur la ligne
+  const ring = a * (1 - sm(T.watch + 0.6, T.watch + 1.2, t));
+  if (ring > 0.01) { const zr = 11, [rx, ry] = P(R, 1.83 + ox, 0, zr), rw = 1.4 * F / zr, rh = rw * 0.42, pu = 1 + 0.05 * Math.sin(t * 6);
+    x.globalCompositeOperation = 'source-over'; x.strokeStyle = `rgba(255,107,26,${0.95 * ring})`; x.lineWidth = 9; x.shadowColor = C.orange; x.shadowBlur = 24;
+    x.beginPath(); x.ellipse(rx, ry, rw * pu * (0.6 + 0.4 * sm(T.edge - 0.1, T.edge + 0.3, t)), rh * pu, -0.42, 0, 7); x.stroke(); }
+  x.restore();
+}
+function texte(s, px, py, size, col = C.creme, a = 1) {
+  x.save(); x.globalAlpha = a; x.font = `900 ${size}px Inter, Arial, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = Math.max(6, size * 0.14); x.strokeStyle = 'rgba(5,8,12,0.9)'; x.lineJoin = 'round'; x.strokeText(s, px, py); x.fillStyle = col; x.fillText(s, px, py); x.restore();
+}
+function mainAt(cx, cy, rot, cote, lum) {
+  x.save(); x.lineCap = 'round';
+  let g = x.createLinearGradient(cx, cy, cx + cote * 160, cy + 600); g.addColorStop(0, '#1a212c'); g.addColorStop(1, '#07090d');
+  x.strokeStyle = g; x.lineWidth = 150; x.beginPath(); x.moveTo(cx + cote * 30, cy + 70); x.lineTo(cx + cote * 200, cy + 640); x.stroke();
+  x.translate(cx, cy); x.rotate(rot);
+  x.fillStyle = '#2a2018'; x.beginPath(); x.ellipse(0, 18, 96, 66, 0, 0, 7); x.fill();
+  for (let k = 0; k < 4; k++) {
+    const fx = -66 + k * 44, fg = x.createLinearGradient(0, -62, 0, 10);
+    fg.addColorStop(0, lum > 0.3 ? '#f1d6c0' : '#d8ae8c'); fg.addColorStop(0.45, '#a07b60'); fg.addColorStop(1, '#4a382c');
+    x.fillStyle = fg; x.beginPath(); x.roundRect(fx - 20, -60, 40, 74, 20); x.fill(); x.strokeStyle = '#1a120c'; x.lineWidth = 4; x.stroke();
+  }
+  const tg = x.createLinearGradient(0, 10, 0, 70); tg.addColorStop(0, '#b88d6e'); tg.addColorStop(1, '#4a382c');
+  x.fillStyle = tg; x.beginPath(); x.ellipse(-cote * 64, 44, 52, 24, cote * 0.45, 0, 7); x.fill(); x.strokeStyle = '#1a120c'; x.lineWidth = 4; x.stroke();
+  x.restore();
+}
+function interieur(t, s, R) {
+  // l'habitacle bouge un peu avec le regard (la tête suit les yeux)
+  const dx = (R.vx - 540) * 0.25, dy = (R.hz - HZ0) * 0.2;
+  x.save(); x.translate(dx, dy);
+  // montants du pare-brise et pavillon
+  x.fillStyle = '#05070b';
+  x.beginPath(); x.moveTo(-300, -300); x.lineTo(W + 300, -300); x.lineTo(W + 300, 70); x.quadraticCurveTo(W / 2, 150, -300, 70); x.fill();
+  x.beginPath(); x.moveTo(-300, 40); x.lineTo(40, 110); x.lineTo(-90, 1200); x.lineTo(-300, 1200); x.fill();
+  x.beginPath(); x.moveTo(W + 300, 40); x.lineTo(W - 40, 110); x.lineTo(W + 90, 1200); x.lineTo(W + 300, 1200); x.fill();
+  // rétroviseur intérieur
+  x.fillStyle = '#0a0d13'; x.beginPath(); x.roundRect(410, 150, 260, 74, 30); x.fill(); x.fillRect(532, 100, 16, 54);
+  x.fillStyle = 'rgba(80,100,140,0.18)'; x.beginPath(); x.roundRect(422, 160, 236, 54, 24); x.fill();
+  // capot (bord avant éclairé par la lumière d'en face)
+  let g = x.createLinearGradient(0, 1030, 0, 1120); g.addColorStop(0, `rgb(${30 + 70 * s.I * (1 - s.after) | 0},${34 + 70 * s.I * (1 - s.after) | 0},${44 + 80 * s.I * (1 - s.after) | 0})`); g.addColorStop(1, '#080b10');
+  x.fillStyle = g; x.beginPath(); x.moveTo(-300, 1120); x.quadraticCurveTo(W / 2, 900, W + 300, 1120); x.lineTo(W + 300, 1200); x.lineTo(-300, 1200); x.fill();
+  x.strokeStyle = `rgba(170,185,215,${0.18 + 0.5 * s.I * (1 - s.after)})`; x.lineWidth = 4; x.beginPath(); x.moveTo(-300, 1120); x.quadraticCurveTo(W / 2, 900, W + 300, 1120); x.stroke();
+  // planche de bord
+  g = x.createLinearGradient(0, 1080, 0, H); g.addColorStop(0, '#0c1118'); g.addColorStop(1, '#040609');
+  x.fillStyle = g; x.beginPath(); x.moveTo(-300, 1170); x.quadraticCurveTo(W / 2, 1080, W + 300, 1170); x.lineTo(W + 300, H + 300); x.lineTo(-300, H + 300); x.fill();
+  // combiné : compteur et témoin des pleins phares (bleu)
+  x.fillStyle = '#05070b'; x.beginPath(); x.roundRect(250, 1190, 580, 250, 60); x.fill();
+  x.strokeStyle = 'rgba(244,241,234,0.08)'; x.lineWidth = 3; x.stroke();
+  // compteur : demi-cadran
+  x.save(); x.translate(400, 1360); x.strokeStyle = 'rgba(244,241,234,0.4)'; x.lineWidth = 4;
+  for (let k = 0; k <= 8; k++) { const an = Math.PI + k / 8 * Math.PI; x.beginPath(); x.moveTo(Math.cos(an) * 120, Math.sin(an) * 120); x.lineTo(Math.cos(an) * 100, Math.sin(an) * 100); x.stroke(); }
+  const an = Math.PI + (58 + 0.6 * Math.sin(t * 1.3)) / 120 * Math.PI; x.strokeStyle = C.creme; x.lineWidth = 6; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(an) * 104, Math.sin(an) * 104); x.stroke();
+  x.restore(); texte('58', 400, 1330, 34, 'rgba(244,241,234,0.7)'); texte('mph', 400, 1372, 22, 'rgba(244,241,234,0.5)');
+  // témoin pleins phares
+  x.save(); x.translate(680, 1310); x.globalAlpha = 0.25 + 0.75 * s.hb;
+  if (s.hb > 0.1) { x.shadowColor = C.bleu; x.shadowBlur = 30; }
+  x.fillStyle = s.hb > 0.1 ? C.bleu : '#3a4250'; x.beginPath(); x.arc(0, 0, 30, Math.PI * 0.5, Math.PI * 1.5); x.closePath(); x.fill();
+  x.fillRect(-36, -30, 6, 60);
+  for (let k = 0; k < 5; k++) x.fillRect(10, -26 + k * 12, 48, 6); x.restore();
+  // volant, mains (lumière d'en face sur le haut de la jante)
+  const sway = 0.012 * Math.sin(t * 0.8) + 0.03 * sm(T.him, T.now, t) * (1 - sm(T.look, T.edge, t)) - 0.035 * sm(T.look, T.edge + 0.3, t) * (1 - sm(T.watch, T.watch + 0.8, t)) + 0.02 * Math.sin(t * 6.5) * sm(T.now, T.now + 0.3, t) * (1 - sm(T.lights, T.look, t));
+  const lum = s.I * (0.4 + 0.6 * s.stare) * (1 - s.after);
+  x.save(); x.translate(W / 2, 2050); x.rotate(sway); x.translate(-W / 2, -2050); x.lineCap = 'round';
+  for (const k of [-1, 1]) { x.strokeStyle = '#0e131b'; x.lineWidth = 120; x.beginPath(); x.moveTo(W / 2, 2130); x.lineTo(W / 2 + k * 470, 1720); x.stroke(); }
+  g = x.createLinearGradient(0, 1400, 0, 1650); g.addColorStop(0, `rgb(${29 + 120 * lum | 0},${37 + 120 * lum | 0},${48 + 130 * lum | 0})`); g.addColorStop(0.3, '#121821'); g.addColorStop(1, '#0a0e14');
+  x.strokeStyle = g; x.lineWidth = 92; x.beginPath(); x.arc(W / 2, 2050, 640, Math.PI * 1.13, Math.PI * 1.87); x.stroke();
+  x.fillStyle = '#0c1118'; x.beginPath(); x.arc(W / 2, 2170, 260, 0, 7); x.fill();
+  const aR = Math.PI * 1.73; mainAt(W / 2 + 640 * Math.cos(aR), 2050 + 640 * Math.sin(aR), aR + Math.PI / 2, 1, lum);
+  const aL = Math.PI * 1.27; mainAt(W / 2 + 640 * Math.cos(aL), 2050 + 640 * Math.sin(aL), aL + Math.PI / 2 - 2 * Math.PI, -1, lum);
+  x.restore();
+  // la manette des phares (gauche, derrière le volant) : elle bouge aux deux clacs
+  const m = s.hb; x.save(); x.translate(250, 1600); x.rotate(-0.5 - 0.12 * m); x.fillStyle = '#4b535e'; x.beginPath(); x.roundRect(-190, -18, 200, 36, 18); x.fill(); x.fillStyle = '#1b2028'; x.fillRect(-170, -16, 46, 32); x.restore();
+  // lumière froide d'en face qui baigne l'habitacle
+  if (lum > 0.01) { x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = `rgba(150,170,220,${0.10 * lum})`; x.fillRect(-300, 1000, W + 600, 1200); x.restore(); }
+  x.restore();
+}
+function sousTitres(t) {
+  if (window.NOTXT) return;
+  const lignes = []; let cur = [];
+  MOTS.forEach((w) => { cur.push(w); const fin = /[.,?!]$/.test(w[2]) || cur.length >= 4; if (fin) { lignes.push(cur); cur = []; } });
+  if (cur.length) lignes.push(cur);
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 1.2);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]);
+  if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - sm(fin - 0.16, fin, t), li = sm(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  x.save(); x.font = '900 84px Inter, Arial, sans-serif'; x.textBaseline = 'middle';
+  const txt = L.map(w => w[2]), esp = 22, larg = txt.map(s => x.measureText(s).width);
+  let tot = larg.reduce((a, b) => a + b, 0) + esp * (txt.length - 1), sc = Math.min(1, 960 / tot);
+  x.translate(W / 2, 1500); x.scale(sc, sc); let px = -tot / 2;
+  L.forEach((w, k) => {
+    const dit = t >= w[0] - 0.02, a = dit ? 1 : 0.35, cle = /gone|right|edge|white|line|corner/i.test(w[2]);
+    const pop = 1 + 0.08 * (1 - sm(w[0], w[0] + 0.12, t)) * (dit ? 1 : 0);
+    x.save(); x.translate(px + larg[k] / 2, 0); x.scale(pop, pop); x.globalAlpha = a * lo * li; x.textAlign = 'center';
+    x.lineWidth = 14; x.strokeStyle = 'rgba(5,8,12,0.9)'; x.lineJoin = 'round'; x.strokeText(txt[k], 0, 0);
+    x.fillStyle = cle && dit ? C.orange : C.creme; x.fillText(txt[k], 0, 0); x.restore();
+    px += larg[k] + esp;
+  });
+  x.restore();
+}
+
+window.DUR = T.end;
+window.draw = function (t) {
+  const s = etat(t), R = regard(t, s);
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+  ciel(R, s); route(R, s, t); voitureEnFace(R, s, t); eblouissement(R, s, t); ligneNette(R, s, t);
+  // au croisement : un flash latéral qui passe à gauche, puis le noir
+  const p = sm(T.pass - 0.25, T.pass, t) * (1 - sm(T.pass, T.pass + 0.35, t));
+  if (p > 0) { x.save(); x.globalCompositeOperation = 'lighter'; const g = x.createLinearGradient(0, 0, 700, 0); g.addColorStop(0, `rgba(230,238,255,${0.7 * p})`); g.addColorStop(1, 'rgba(230,238,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 700, 1200); x.restore(); }
+  interieur(t, s, R);
+  sousTitres(t);
+  // fondu au noir sur les 0,25 dernières secondes
+  const f = sm(T.end - 0.25, T.end, t); if (f > 0) { x.fillStyle = `rgba(0,0,0,${f})`; x.fillRect(0, 0, W, H); }
+};
+window.timeline = () => ({ dur: T.end, prise: VOIX.prise, events: [
+  { name: 'stare', t: T.keep }, { name: 'gone', t: T.gone }, { name: 'clac', t: T.clacOn }, { name: 'derive', t: T.now },
+  { name: 'clac', t: T.clacOff }, { name: 'edge', t: T.edge }, { name: 'pass', t: T.pass }, { name: 'end', t: T.end } ] });
+</script></body></html>
