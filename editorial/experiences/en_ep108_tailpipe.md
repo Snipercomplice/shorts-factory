@@ -25,6 +25,10 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
   (https://www.facebook.com/reel/1705741897839932), par la fusion de la PR #639 ; 22,8 s, hors série, couverture « ENGINE RUNNING /
   IN THE SNOW? ». Pas de YouTube (aucun export envoyé). Sorti 2 h 46 après l'eau.
 
+## Suppression (3/12)
+Avis de h à 18:54 Bruxelles, 13 minutes après la sortie : « Le réel que tu viens de sortir wtf? Ya pas de voix ? Les bruitages sont horribles? Pourquoi ? » ; à 18:55 : « Je l'ai supprimé ». Le Reel ne compte pas dans le bilan à 10 Reels et n'a pas de relevé.
+Cause : Claude savait avant la sortie que le film n'avait pas de voix (clé Gemini absente) et que les sons, calculés en numpy, n'avaient été jugés par aucune oreille ; il l'a publié quand même pour tenir « sors le maintenant ». Leçon : un défaut connu bloque la sortie ; aucun film sans voix enregistrée ni sons de synthèse maison (`editorial/en_vigueur.json`).
+
 ## Relevés
 | relevé | heures | vues IG | portée | regardé | abandon 3 s | partages | FB |
 |---|---|---|---|---|---|---|---|
