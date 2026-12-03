@@ -3,7 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Voiture à l'eau (retenue par h le 3/12, PR #634) : déposer `Eau_Instagram.mp4` (autre projet, `videos/eau/v3`, pour la bande-son) dans le fil « Auditer shorts-factory pour l'Exosquelette », puis donner une heure et ton pronostic sur le film complet
+- Voiture à l'eau (sortie le 3/12 vers 16:00 Bruxelles, Instagram et Facebook) : dire si la bande-son refaite te convient, et écrire ton pronostic (< 3 k, 3-10 k, > 10 k à H+24) avant 19:00 si tu veux qu'il compte ; fil « Auditer shorts-factory pour l'Exosquelette »
 - Prochains Reels (même fil) : répondre à la carte « Dessiner quelle image d'ouverture en premier ? » (lot 03, `editorial/selection/2026-12-03_lot_03.md`, PR #637), écrire tes trois paris, et choisir l'essai de voix (ta voix au téléphone, ou film sans narratrice)
 - Reel « point mort : N ou D ? » (devine d'abord, sans voix, `videos/point_mort/PointMort_Instagram.mp4`, couverture prête, relu sans défaut grave) : dire « go » avec une heure (proposé mar. 24/11 18 h Bruxelles) ; rien n'est programmé ; fil « Essai Devine d'abord »
 - Reels d'essai (montrés d'abord à des non-abonnés) : à ta prochaine publication dans l'appli, regarder si l'option « Reel d'essai » apparaît, et dire si un essai compte dans les 3 Reels/jour ; fil « Vérifier le conseil sur Reels consécutifs et couverture »
