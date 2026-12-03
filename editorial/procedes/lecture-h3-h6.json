@@ -9,7 +9,9 @@
  "quand": "Chaque Reel, notée comme pronostic dans sa fiche d'expérience ; le verdict reste à H+24. 4 000 vues ou plus à H+3 : percée probable. Vues H+6 / H+3 sous 1,10 : fini.",
  "eviter": "En faire un verdict avant H+24 ; se fier à la part regardée à H+3 (rho 0,30 avec les vues finales) ; garder le seuil de 2 500 vues à H+3, qui a raté son premier cas.",
  "exemples": [
-  "vitre au gel : 2 707 vues à H+3, 2 807 à H+6 (croissance 1,04), 2 971 à H+20"
+  "vitre au gel : 2 707 vues à H+3, 2 807 à H+6 (croissance 1,04), 2 971 à H+20",
+  "câbles 5 min (28/11) : 8 130 vues à H+2,8, 17 328 à H+5,8 (croissance 2,13), 23 857 à H+24 : lecture juste",
+  "levier bloqué (28/11) : 7 237 vues à H+3,1, 8 238 à H+6,2 (croissance 1,14), 9 273 à H+24 : le seuil annonçait une percée, manquée de 7 %"
  ],
  "sujets_pour": [],
  "sujets_contre": [],
@@ -17,7 +19,7 @@
   "niveau": "nous",
   "effet": "positif",
   "confiance": 0.5,
-  "resume": "48 Reels avec un relevé vers H+3 (28/11) : 4 000 vues ou plus, 9 percées sur 9 ; en dessous, 2 sur 39 (clé morte 2 313, passager arrière 2 760, deux Reels très partagés). Croissance H+3 à H+6 sous 1,10 : 0 percée sur 22 ; au-dessus : 10 sur 25. Vues à H+3 contre vues finales : rho 0,86. Seuils choisis après coup sur ces mêmes Reels : à vérifier sur les 10 prochains (règle de décision si 9 lectures justes sur 10).",
+  "resume": "48 Reels avec un relevé vers H+3 (28/11) : 4 000 vues ou plus, 9 percées sur 9 ; en dessous, 2 sur 39 (clé morte 2 313, passager arrière 2 760, deux Reels très partagés). Croissance H+3 à H+6 sous 1,10 : 0 percée sur 22 ; au-dessus : 10 sur 25. Vues à H+3 contre vues finales : rho 0,86. Seuils choisis après coup sur ces mêmes Reels : à vérifier sur les 10 prochains (règle de décision si 9 lectures justes sur 10). Lectures prospectives au 3/12 : seuil de 4 000 à H+3 juste 1 fois sur 2 (câbles oui, levier non de peu) ; vitre sous le seuil et sous 10 k, juste aussi si on la compte (2 sur 3).",
   "sources": [
    "recherche/2026-11-27_bon_sujet_recit_montage.md",
    "recherche/2026-11-27_bon_sujet_recit_montage/calculs.py"
@@ -28,5 +30,5 @@
   "complet": false
  },
  "statut": "en_test",
- "maj": "2026-11-28"
+ "maj": "2026-12-03"
 }
