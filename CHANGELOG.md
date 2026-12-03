@@ -1,4 +1,5 @@
 # Historique
+- 3/12 : routine : stats (analyste, médianes IG 55 % regardé, 0,9 ‰ partages, n = 79 ; bord.jsonl du levier) et delta R&D #121 sur 28/11-3/12 ; gel de production maintenu.
 - 3/12 : verdicts écrits après cinq jours d'arrêt du fil (relevés automatiques continus) : câbles 23 857 vues IG à H+24 et 76 282 sur Facebook (percée, recette révisée 1 sur 2, record Facebook du compte), levier 9 273 (pronostic de h juste), lecture à H+3 juste 1 fois sur 2 ; abonnés IG 330 à 382, Facebook 461 à 976 du 28/11 au 2/12.
 - 28/11 : Reel « les câbles, cinq minutes trop tôt » (en_ep107_jumpwait) en ligne sur feu vert de h (15:19 « cables à 16:40 ») : IG 16:39 Bruxelles, FB programmé 16:40 (carte de h) ; programmé depuis le projet EXOSQUELETTE par un push de statut.json, la tournée GitHub a publié ; pronostic de h non écrit avant la sortie ; lectures H+3, H+6, H+24 à suivre.
 - 28/11 : câbles (en_ep107_jumpwait) : export officiel depuis main (prise B, 25,47 s, verrou et attention passés), couverture « CABLES ON. / JUST A CLICK? » sans sous-titres incrustés, branche tmp/export poussée ; rien de programmé tant que h n'a pas écrit son heure et son pronostic.
