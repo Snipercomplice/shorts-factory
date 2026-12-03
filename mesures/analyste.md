@@ -1,8 +1,8 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (28/11 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (03/12 06:42Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
-Médianes : % regardé 55 %, partages 1.0 ‰ (n = 76).
-Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas encore à l'âge (ep106_windowbounce, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
+Médianes : % regardé 55 %, partages 0.9 ‰ (n = 79).
+Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas encore à l'âge (hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
 
 | Épisode | H+ | vues | % regardé | partages ‰ | enreg. ‰ | notes des juges |
 |---|---|---|---|---|---|---|
@@ -14,6 +14,8 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 | ep103_twentythirty | 24 | 5,403 | 63 % | 0.2 | 0.2 | sta 6.3 |
 | ep104_bluelight | 24 | 2,303 | 56 % | 0.0 | 0.4 | sta 5.6 |
 | ep105_mirror | 24 | 2,113 | 49 % | 0.9 | 0.9 | sta 4.9 |
+| ep106_windowbounce | 24 | 2,990 |  | 0.3 | 0.3 |  |
+| ep107_jumpwait | 24 | 23,857 |  | 0.1 | 1.0 |  |
 | ep10_abs | 24 | 2,672 | 61 % | 0.0 | 0.4 | sta 6.1 |
 | ep11_airbag | 24 | 2,854 | 52 % | 1.4 | 0.7 | sta 5.2 pla 9 vid 6 |
 | ep12_startstop | 24 | 2,292 | 46 % | 1.3 | 3.5 | sta 4.6 |
@@ -80,6 +82,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 | ep92_odometer | 24 | 16,204 | 50 % | 2.0 | 1.0 | sta 5 |
 | ep93_keygone | 24 | 3,459 | 53 % | 1.2 | 0.3 | sta 5.3 |
 | ep96_backseat | 24 | 13,575 |  | 7.1 | 1.5 |  |
+| ep99_shiftlock | 24 | 9,273 | 71 % | 0.6 | 1.0 |  |
 | hn01_mosquito | 24 | 2,032 |  | 0.5 | 0.0 |  |
 | hn02_jasmine_explainer | 24 | 1,780 |  | 0.0 | 1.1 |  |
 
@@ -107,29 +110,29 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 
 | étiquette | n | % regardé médian | partages ‰ (total) | vues médianes |
 |---|---|---|---|---|
-| accroche = ? | 17 | | | |
+| accroche = ? | 18 | 71 % | 3.5 | 2,928 |
 | accroche = A | 10 | 61 % | 2.1 | 2,836 |
-| accroche = S | 49 | 53 % | 1.4 | 2,623 |
-| mascotte = ? | 16 | | | |
-| mascotte = non | 52 | 55 % | 1.5 | 2,742 |
+| accroche = S | 51 | 53 % | 1.3 | 2,748 |
+| mascotte = ? | 17 | 71 % | 3.5 | 3,533 |
+| mascotte = non | 54 | 55 % | 1.4 | 2,814 |
 | mascotte = oui | 8 | 53 % | 1.3 | 2,464 |
-| type = ? | 53 | 57 % | 2.6 | 3,459 |
+| type = ? | 56 | 58 % | 2.5 | 3,496 |
 | type = conseil_saison | 2 | 39 % | 0.8 | 1,884 |
 | type = curiosite | 2 | 45 % | 0.0 | 2,123 |
 | type = danger_corps | 10 | 54 % | 0.4 | 2,144 |
 | type = mythe_argent | 6 | 49 % | 1.9 | 2,250 |
 | type = usure_voiture | 3 | 51 % | 1.5 | 3,109 |
-| fin = ? | 17 | | | |
+| fin = ? | 18 | 71 % | 3.5 | 2,928 |
 | fin = ancienne | 9 | 46 % | 1.0 | 2,207 |
 | fin = explicite | 18 | 51 % | 1.9 | 2,960 |
-| fin = implicite | 32 | 57 % | 1.4 | 2,982 |
-| creneau = ? | 16 | | | |
+| fin = implicite | 34 | 57 % | 1.3 | 3,069 |
+| creneau = ? | 17 | 71 % | 3.5 | 3,533 |
 | creneau = A | 9 | 60 % | 2.0 | 4,432 |
-| creneau = B | 10 | 50 % | 1.2 | 2,720 |
+| creneau = B | 11 | 50 % | 0.8 | 3,148 |
 | creneau = C | 11 | 50 % | 1.3 | 2,244 |
-| creneau = H | 30 | 56 % | 1.5 | 2,648 |
+| creneau = H | 31 | 56 % | 1.5 | 2,672 |
 
-**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 328 le 2026-11-28.
+**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 382 le 2026-12-03.
 - 2026-11-03 : +1 (total 14)
 - 2026-11-04 : +0 (total 14)
 - 2026-11-05 : +1 (total 15)
@@ -155,6 +158,11 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 - 2026-11-25 : +14 (total 303)
 - 2026-11-26 : +12 (total 315)
 - 2026-11-27 : +12 (total 327)
-- 2026-11-28 : +1 (total 328)
+- 2026-11-28 : +16 (total 343)
+- 2026-11-29 : +16 (total 359)
+- 2026-11-30 : +7 (total 366)
+- 2026-12-01 : +11 (total 377)
+- 2026-12-02 : +5 (total 382)
+- 2026-12-03 : +0 (total 382)
 
 <!-- analyste:fin -->
