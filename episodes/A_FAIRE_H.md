@@ -3,7 +3,6 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
-- Voix des films (sorties en pause depuis le 3/12 18:55) : le projet est déjà sur « Default » mais la clé Gemini n'y est pas ; choisir comment la donner (variable GEMINI_API_KEY de l'environnement cloud, ou secret GitHub GEMINI_API_KEY pour générer la voix dans GitHub Actions) ; fil « Auditer shorts-factory »
 - Reel « point mort : N ou D ? » (devine d'abord, sans voix, `videos/point_mort/PointMort_Instagram.mp4`, couverture prête, relu sans défaut grave) : dire « go » avec une heure (proposé mar. 24/11 18 h Bruxelles) ; rien n'est programmé ; fil « Essai Devine d'abord »
 - Reels d'essai (montrés d'abord à des non-abonnés) : à ta prochaine publication dans l'appli, regarder si l'option « Reel d'essai » apparaît, et dire si un essai compte dans les 3 Reels/jour ; fil « Vérifier le conseil sur Reels consécutifs et couverture »
 - Reel ABS « la pédale qui grogne » (`videos/abs/ABS_Instagram.mp4`, 30,1 s, prêt le 20/11) : répondre à la carte du fil (le garder pour tester les relances, le mettre de côté, ou refaire l'ouverture) ; rien ne sort sans ton pronostic et ton feu vert écrits ; fil « Produire des Reels dans la forme de la buée »
