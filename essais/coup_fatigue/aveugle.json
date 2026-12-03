@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "img/t0_70.png",
+   "attendu": "un raton conducteur fatigué qui bâille, yeux mi-clos | il roule de nuit et lutte contre le sommeil | au volant, sur une route de nuit",
+   "vu": {
+    "who": "an animal resembling a raccoon",
+    "what": "A raccoon is yawning or screaming in the rearview mirror of a car at night.",
+    "where": "inside a car driving on a road at night",
+    "focus": "the raccoon in the rearview mirror",
+    "meaning": "The image likely depicts a funny or relatable driving scenario involving animals.",
+    "unclear": "the green tree-shaped object hanging below the rearview mirror"
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer mistook the raccoon for being viewed in a rearview mirror rather than being the driver fighting sleep."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "img/t16_90.png",
+   "attendu": "un raton conducteur qui s'endort | ses yeux se ferment alors que la radio joue fort | au volant, de nuit, sur la route",
+   "vu": {
+    "who": "a raccoon",
+    "what": "A raccoon is driving a car at night while listening to music.",
+    "where": "inside a car at night on a road",
+    "focus": "the raccoon in the rearview mirror",
+    "meaning": "Animals are driving vehicles like humans.",
+    "unclear": "what the small green tree-shaped object hanging from the mirror is"
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer missed the key action that the raccoon is falling asleep at the wheel."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "img/t26_40.png",
+   "attendu": "un raton conducteur réveillé et souriant | il s'est garé, a bu un café, le minuteur (réveil) sonne | garé sur un parking la nuit",
+   "vu": {
+    "who": "a raccoon",
+    "what": "A raccoon is looking through a car's rearview mirror next to a timer set to zero.",
+    "where": "inside a car",
+    "focus": "the raccoon in the rearview mirror",
+    "meaning": "The image is likely from a driving game or puzzle where the player has to manage time while a raccoon is watching.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": false,
+    "why": "The viewer correctly identified the raccoon, but failed to capture the waking/smiling driving action and mistook an outdoor night parking lot for being inside the car."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}
