@@ -2,7 +2,11 @@
 
 Brouillon contrôlé : `/mnt/project-files/videos/demarreur/Demarreur_v1_brouillon.mp4` (27,6 s, 1080×1920, 30 i/s, voix Kore prise C, bruitages Mixkit). Pas d'export officiel : `tools/export.sh` refuse tant que `aveugle.json` n'est pas à `"ok": true` (voir R25).
 
-**État : NE SORT PAS.** Verdict barre câbles-pince (règle de h du 3/12 19:11, PR #645) : **en dessous** sur l'image (plans extérieurs), voir plus bas. Sorties de toute façon en pause depuis le Reel du pot supprimé par h (3/12 18:54 Bruxelles : « Ya pas de voix ? Les bruitages sont horribles? »).
+**État : ABANDONNÉ (3/12, vers 20:50 Bruxelles).** Reprise v2 demandée par le coordinateur : ouverture et fin refaites dans l'habitacle, à la place du conducteur (pare-brise givré, phares qui pulsent sur la neige à chaque compression, voyant de batterie, la patte qui tient la clé sur START, les yeux du raton dans le rétro ; à la fin la clé revient, le voyant s'éteint, les essuie-glaces balaient le givre). Plus aucun plan extérieur ; montage en coupes franches (habitacle large → serré clé et voyant → moteur → serré démarreur → moteur → habitacle), 4 coupes contre 5 pour la pince et 2 pour les câbles. Brouillon : `/mnt/project-files/videos/demarreur/Demarreur_v2_brouillon.mp4`.
+
+Pourquoi il ne sort pas (barre câbles-pince, image) : test à l'aveugle (`aveugle.json`, juges neufs ; Gemini non lite en quota) : l'ouverture et le gros plan moteur passent ; la fin, qui porte le geste réussi (le moteur part), échoue trois fois sur trois dessins (lue « intrus dans le rétro », puis « panne de batterie »). Une fin qu'on ne comprend pas en image seule est sous la pince et les câbles, qui finissent sur un résultat évident. Règle de h (3/12 19:11) : en dessous sur un axe = ne sort pas.
+
+Leçon : un « ça a marché » se dessine mal depuis l'habitacle (un moteur qui tourne n'a pas de signe propre vu de dedans) ; la fin d'un Reel de geste doit se jouer là où l'effet se voit (le pot qui fume, l'objet qui bouge), pas là où l'on est assis.
 
 ## Sujet et choix (autonomie, h 3/12 17:58)
 - Famille qui a gagné : batterie (pince 158 k vues IG, câbles 25 k ; `mesures/stats_reels.csv`). Geste ordinaire qui tourne mal : un matin de gel, le moteur tourne sans partir et on garde la clé tournée. Pas de niche (toute voiture à démarreur, par temps froid). Pitch : `editorial/selection/2026-12-03_demarreur_dix_secondes.md`.
@@ -44,5 +48,5 @@ Ce qui manque pour sortir : refaire l'ouverture en gros plan intérieur (la clé
 | R22 | fait : couverture non encore rendue ; `publication.json` écrit sans série (hors série). À faire avant toute sortie. |
 | R23 | fait : trois prises Kore (A 30,6 s, B 26,3 s, C 27,8 s) mesurées (débit, étendue de hauteur, mots) ; B coupe la phrase au mauvais endroit (« drains a battery. The cold… »), A trop lente ; C retenue. Pas envoyées à h (autonomie). |
 | R24 | fait : décor neuf (allée au petit matin) : `images_cles.jpg` à côté de la pince et du rétro. verdict : au niveau pour le gros plan, en dessous pour l'extérieur (même réserve que R02). |
-| R25 | `aveugle.json` : passé 3 sur 3 à 18:00 sur l'avant-dernière version ; repassé à 18:28 sur la version finale avec les seuls modèles « lite » disponibles (quota) : 1 sur 3. Bloquant tant qu'il n'est pas repassé. |
+| R25 | v2 : 2 sur 3 avec des juges neufs (fin ratée trois fois), voir l'état en tête. v1 : passé 3 sur 3 à 18:00 sur l'avant-dernière version ; repassé à 18:28 sur la version finale avec les seuls modèles « lite » disponibles (quota) : 1 sur 3. Bloquant tant qu'il n'est pas repassé. |
 | R26 | fait : `attention.py` 0 bloquant (avertissement : 26,2-27,6 s, ralenti seul en fin de film). |

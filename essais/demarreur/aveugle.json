@@ -1,73 +1,105 @@
 {
  "ok": false,
+ "methode": "3/12 20:25-20:45 Bruxelles : Gemini non lite en quota (429 sur tous les modèles flash et pro) ; juge = sous-agent neuf, comme test-aveugle (mémoire du projet). Lite : 1/3 avant.",
  "images": [
   {
-   "image": "/mnt/project-files/videos/demarreur/img/t0_50.png",
-   "attendu": "a stressed raccoon driver | has a problem with his car in the cold: the red battery warning light is on and he is sweating | in his car, on a snowy night",
+   "image": "t0_50 (ouverture, habitacle)",
+   "attendu": "a raccoon driver (paw on the key, eyes in the rear-view mirror) | turns the key in the cold and the car won't start: red battery warning light on, frost on the windshield | inside a car on a snowy morning",
    "vu": {
-    "who": "A raccoon",
-    "what": "A raccoon is sitting in the driver's seat of a car.",
-    "where": "Inside a car at night during snow",
-    "focus": "The raccoon driving",
-    "meaning": "Animals might be imitating human behavior like driving.",
-    "unclear": "What the red object on the dashboard is"
-   },
-   "verdict": {
-    "who": true,
-    "what": false,
-    "where": true,
-    "why": "The viewer identified the raccoon and the snowy car setting, but missed the specific car problem of the red battery warning light and sweating."
-   },
-   "ok": false,
-   "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
-   ]
-  },
-  {
-   "image": "/mnt/project-files/videos/demarreur/img/t12_50.png",
-   "attendu": "a car battery wired to an engine part | that part glows red hot while the battery is low | under the hood of a car",
-   "vu": {
-    "who": "",
-    "what": "A 12V battery is connected to a glowing orange heating device with a wire.",
-    "where": "A dark, machine-like environment.",
-    "focus": "The 12V battery with a glowing red charge indicator.",
-    "meaning": "The battery is powering or interacting with a heating mechanism connected to a gear system.",
-    "unclear": "The function of the speckled pattern on the bottom of the battery and the exact mechanical purpose of the gear."
-   },
-   "verdict": {
-    "who": false,
-    "what": true,
-    "where": false,
-    "why": "The viewer correctly identified the heating action and the battery, but missed that it was under a car hood and connected to an engine part."
-   },
-   "ok": false,
-   "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
-   ]
-  },
-  {
-   "image": "/mnt/project-files/videos/demarreur/img/t26_40.png",
-   "attendu": "a raccoon driver in a car | the car is running: white exhaust steam comes out of the tailpipe, the headlight is on | a snowy street in front of houses, early morning, still dark",
-   "vu": {
-    "who": "an animal resembling a raccoon",
-    "what": "a raccoon is driving a small white car at night in the snow",
-    "where": "outside in a snowy area at night",
-    "focus": "the raccoon driving the car",
-    "meaning": "unexpectedly, animals can be found doing human activities like driving",
-    "unclear": ""
-   },
-   "verdict": {
-    "who": true,
-    "what": true,
-    "where": true,
-    "why": "The viewer successfully identified the raccoon driver, the car driving in the snow at night, and the snowy outdoor location."
+    "who": "No people. A raccoon (or similar masked animal) peeks from the rear-view mirror, and a gloved hand holds a key in the ignition.",
+    "what": "A driver's view from inside a car on a snowy night, with the battery warning light glowing red on the dashboard while the key is turned.",
+    "where": "Inside a parked car, looking out the windshield at a snowy residential street with houses.",
+    "focus": "The glowing red battery warning light on the dashboard.",
+    "meaning": "The car's battery is dead or failing, so it won't start in the cold winter night.",
+    "unclear": "The hand is a grey, stylised glove or robot-like hand, so I can't tell whose it is. The animal in the mirror looks like a raccoon but I'm not sure. I can't tell whether the engine is running."
    },
    "ok": true,
+   "verdict": {
+    "why": "qui, quoi, où compris ; la patte lue « gant » (réserve)"
+   },
    "modeles": [
-    "gemini-flash-lite-latest",
-    "gemini-flash-lite-latest"
+    "sous-agent Claude neuf (sonnet) par image, consigne DECRIRE de tools/lisibilite_aveugle.py",
+    "comparaison : Claude"
+   ]
+  },
+  {
+   "image": "t12_50 (gros plan moteur)",
+   "attendu": "a car battery wired to an engine part | that part glows red hot while the battery is low | under the hood of a car",
+   "vu": {
+    "who": "No people or characters. It's a flat illustration of machine parts.",
+    "what": "A battery with a nearly drained charge bar sits above a glowing orange component that looks like a motor or heater with steam, next to a gear.",
+    "where": "A dark, stylized illustration of a machine interior, perhaps a car engine bay, with a vertical grille panel at left.",
+    "focus": "The glowing orange cylinder with the wavy heat lines above it, and the red low-charge bar on the battery.",
+    "meaning": "The battery is nearly empty and the powered part is overheating or drawing too much, so the system is under strain.",
+    "unclear": "I can't tell exactly what the orange part is (motor, starter or heater). The small text on the battery reads '12', maybe 12 volts."
+   },
+   "ok": true,
+   "verdict": {
+    "why": "batterie vide + pièce qui chauffe, compartiment moteur « perhaps » : passe sur le fond"
+   },
+   "modeles": [
+    "sous-agent Claude neuf (sonnet) par image, consigne DECRIRE de tools/lisibilite_aveugle.py",
+    "comparaison : Claude"
+   ]
+  },
+  {
+   "image": "t27_20 (fin, 1er dessin)",
+   "attendu": "a raccoon driver | the car has started: warning light off, dashboard lit, frost going | inside a car on a snowy morning",
+   "vu": {
+    "who": "A raccoon-like animal with a bandit mask (seen in the rearview mirror); no people visible",
+    "what": "A snowy night street seen through a car windshield, with a masked raccoon reflected in the rearview mirror and car keys hanging from the ignition.",
+    "where": "Inside a parked car at night",
+    "focus": "The masked eyes in the rearview mirror at the top",
+    "meaning": "Someone, or something, sneaky is lurking in the back of the car, and the driver is about to drive off unaware.",
+    "unclear": "what the dashboard battery and warning lights indicate."
+   },
+   "ok": false,
+   "verdict": {
+    "why": "démarrage non vu ; raton du rétro lu comme un intrus"
+   },
+   "modeles": [
+    "sous-agent Claude neuf (sonnet) par image, consigne DECRIRE de tools/lisibilite_aveugle.py",
+    "comparaison : Claude"
+   ]
+  },
+  {
+   "image": "t27_20 (fin, 2e dessin : essuie-glaces, raton qui sourit)",
+   "attendu": "idem",
+   "vu": {
+    "who": "A small masked, raccoon-like face in the rear-view mirror, smiling.",
+    "what": "A view from the driver's seat of a car on a snowy night, looking out through a frosty windshield.",
+    "where": "Inside a parked or stopped car in a snowy residential street.",
+    "focus": "The car keys with an orange tag hanging in the foreground, along with the glowing dashboard gauges.",
+    "meaning": "A winter night drive, with a sly masked character watching from the mirror, suggesting someone is in the car or about to steal it.",
+    "unclear": "The warning light on the dash is unclear."
+   },
+   "ok": false,
+   "verdict": {
+    "why": "démarrage non vu ; intrus"
+   },
+   "modeles": [
+    "sous-agent Claude neuf (sonnet) par image, consigne DECRIRE de tools/lisibilite_aveugle.py",
+    "comparaison : Claude"
+   ]
+  },
+  {
+   "image": "t27_20 (fin, 3e dessin : vapeur dans le rétro, patte sur le volant)",
+   "attendu": "idem",
+   "vu": {
+    "who": "No one fully visible. A gloved or wrapped hand grips the steering wheel. Driver's point of view.",
+    "what": "A driver's view from inside a car looking out at a snowy street at night, with a wiper on the glass and keys hanging from the ignition.",
+    "where": "Inside a car, in a snowy residential street.",
+    "focus": "The two glowing dashboard gauges, with the orange needles and the small red battery warning light between them.",
+    "meaning": "It's a cold winter night and the car may have battery trouble, so it may not start or run properly.",
+    "unclear": "I can't tell whether the engine is running."
+   },
+   "ok": false,
+   "verdict": {
+    "why": "lu comme une panne : le démarrage, sens de la fin, n'est pas compris"
+   },
+   "modeles": [
+    "sous-agent Claude neuf (sonnet) par image, consigne DECRIRE de tools/lisibilite_aveugle.py",
+    "comparaison : Claude"
    ]
   }
  ]

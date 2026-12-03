@@ -326,7 +326,8 @@ function cableC(t) {
 function closeUp(t, a) {
   if (a < 0.01) return;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a;
-  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#12161E'], [0.5, '#191E27'], [1, '#0E1117']]); g.fillRect(0, 0, 1080, 1920);
+  { const [Z, FX, FY] = upCam(t), rs = t > T.rew0 && t < T.rew1 ? 10 * Math.sin(t * 90) : 0; g.translate(540 + rs, 960); g.scale(Z, Z); g.translate(-FX, -FY); }
+  g.fillStyle = lin(0, -400, 0, 2320, [[0, '#12161E'], [0.5, '#191E27'], [1, '#0E1117']]); g.fillRect(-400, -400, 1880, 2720);
   // le compartiment : tôle de l'aile, durites, bloc moteur à gauche, neige sur le rebord
   rr(-60, 260, 300, 1300, 40, lin(0, 0, 300, 0, [[0, '#2A2F37'], [1, '#353B44']])); g.strokeStyle = 'rgba(120,128,138,0.4)'; g.lineWidth = 8; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(20 + i * 30, 320); g.lineTo(20 + i * 30, 1480); g.stroke(); }
   g.strokeStyle = '#23272E'; g.lineWidth = 34; g.lineCap = 'round'; g.beginPath(); g.moveTo(980, 200); g.bezierCurveTo(900, 420, 1000, 600, 900, 900); g.stroke();
@@ -339,7 +340,7 @@ function closeUp(t, a) {
   starterC(t, heat(t), angle(t) * 1.6, run);
   batteryC(charge(t), t);
   // la lumière froide d'une lampe de poche venue du haut ; le reste dans l'ombre
-  g.globalCompositeOperation = 'multiply'; g.fillStyle = rad(560, 820, 200, 1100, [[0, '#FFFFFF'], [0.55, '#B9C2D2'], [1, '#3A4256']]); g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = rad(560, 820, 200, 1100, [[0, '#FFFFFF'], [0.55, '#B9C2D2'], [1, '#3A4256']]); g.fillRect(-400, -400, 1880, 2720);
   g.restore();
 }
 
@@ -411,15 +412,179 @@ function sousTitres(t) {
   g.restore();
 }
 
-// ------------------------------------------------------------------ le plan unique
+// ------------------------------------------------------------------ dans l'habitacle, à la place du conducteur (ouverture et fin, v2)
+// Le spectateur est au volant : pare-brise givré, phares qui pulsent sur la neige à chaque compression, voyant de batterie,
+// la patte qui garde la clé sur START. À la fin : la clé revient, le voyant s'éteint, tout s'allume, le givre fond.
+const KEYC = [850, 1300], WIPERS = [250, 640];
+const FROST = document.createElement('canvas'); FROST.width = 1480; FROST.height = 1100;
+function keyRot(t) {                                   // OFF -1.15, ON 0, START 0.62 (ressort : revient sur ON quand on lâche)
+  if (t < T.thats) return 0.62 + 0.03 * Math.sin(angle(t) * 3);
+  if (t < T.retry) return 0;
+  if (t < T.start) return lerp(0, 0.62, ss(T.retry - 0.05, T.retry + 0.12, t)) + 0.03 * Math.sin(angle(t) * 3);
+  return 0.62 * (1 - ss(T.start + 0.25, T.start + 0.45, t)) + 0.08 * jolt(t, T.start + 0.45, 1, 30, 8);
+}
+function frostCrystal(x, y, s, a, seed) {             // fougère de givre : tige + barbes
+  g.save(); g.translate(x, y); g.rotate(a); g.beginPath();
+  for (let k = 0; k < 7; k++) { const u = k / 6, px = u * s, w = (1 - u) * s * 0.38;
+    g.moveTo(px, 0); g.lineTo(px + w * 0.7, -w); g.moveTo(px, 0); g.lineTo(px + w * 0.7, w); }
+  g.moveTo(0, 0); g.lineTo(s, 0); g.stroke(); g.restore();
+}
+function cabin(t, Z, FX, FY) {
+  const crank = cranking(t), run = running(t), L = lights(t);
+  const sh = 0.9 * shake(t), rot = 0.0025 * sh * Math.sin(t * 40);
+  const clear = run ? 0.35 * ss(T.start + 1.5, T.end, t) : 0;                 // le givre fond par le bas
+  const glowOn = run ? ss(T.start, T.start + 0.2, t) : 0;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.translate(540, 960); g.scale(Z, Z); g.rotate(rot); g.translate(-FX, -FY + sh);
+  // --- dehors, à travers le pare-brise
+  const WY = 830;
+  g.save(); g.beginPath(); g.moveTo(-200, -200); g.lineTo(1280, -200); g.lineTo(1280, WY); g.lineTo(-200, WY); g.clip();
+  g.fillStyle = lin(0, -200, 0, WY, [[0, '#0D1630'], [0.45, '#22335A'], [0.72, '#5A6890'], [0.8, '#A48C98'], [1, '#B6C0D6']]); g.fillRect(-200, -200, 1480, WY + 200);
+  for (let i = 0; i < 5; i++) { const x = -120 + i * 300 + 40 * rnd(i + 2), w = 230 + 60 * rnd(i), h = 120 + 60 * rnd(i + 5), y0 = 610;
+    g.fillStyle = '#1A2442'; g.fillRect(x, y0 - h, w, h); g.beginPath(); g.moveTo(x - 20, y0 - h); g.lineTo(x + w / 2, y0 - h - 80); g.lineTo(x + w + 20, y0 - h); g.fill();
+    g.fillStyle = 'rgba(232,240,255,0.8)'; g.beginPath(); g.moveTo(x - 20, y0 - h); g.lineTo(x + w / 2, y0 - h - 80); g.lineTo(x + w + 20, y0 - h); g.lineTo(x + w / 2, y0 - h - 66); g.fill();
+    if (i % 2) { g.fillStyle = '#FFC978'; g.fillRect(x + 50, y0 - h * 0.7, 46, 50); glow(x + 73, y0 - h * 0.7 + 25, 120, 'rgba(255,180,100,1)', 0.35); } }
+  if (clear > 0.01) { g.fillStyle = lin(0, 100, 0, 620, [[0, 'rgba(255,170,120,0)'], [1, `rgba(255,170,120,${0.55 * clear})`]]); g.fillRect(-200, 100, 1480, 520); }
+  g.fillStyle = lin(0, 600, 0, WY, [[0, '#7A88A8'], [1, '#4C5A7C']]); g.fillRect(-200, 600, 1480, WY - 600);
+  // phares sur la neige : ils baissent à chaque compression, s'éteignent au clic, pleins au démarrage
+  if (L > 0.02) { g.save(); g.globalCompositeOperation = 'lighter';
+    for (const cx of [300, 780]) { g.beginPath(); g.moveTo(cx - 60, WY); g.lineTo(cx - 260, 600); g.lineTo(cx + 260, 600); g.lineTo(cx + 60, WY); g.closePath();
+      g.fillStyle = lin(0, WY, 0, 600, [[0, `rgba(255,236,190,${0.95 * L})`], [1, 'rgba(255,236,190,0)']]); g.fill(); glow(cx, 660, 300, 'rgba(255,240,205,1)', 0.8 * L); }
+    for (let i = 0; i < 40; i++) { const x = 60 + ((rnd(i) * 960 + t * 30) % 960), y = 480 + ((rnd(i + 9) * 360 + t * (120 + 60 * rnd(i + 3))) % 360);
+      g.fillStyle = `rgba(255,248,230,${0.8 * L})`; g.beginPath(); g.arc(x, y, 3 + 3 * rnd(i + 5), 0, TAU); g.fill(); }
+    g.restore(); }
+  for (let i = 0; i < 70; i++) { const d = i % 3, x = -100 + ((rnd(i) * 1300 + t * (14 + 9 * d) + 20 * Math.sin(t + i)) % 1300), y = -150 + ((rnd(i + 33) * 980 + t * [50, 80, 120][d]) % 980);
+    g.fillStyle = `rgba(235,242,255,${0.35 + 0.2 * d})`; g.beginPath(); g.arc(x, y, [3, 4.5, 7][d], 0, TAU); g.fill(); }
+  // le capot enneigé en bas du pare-brise
+  g.fillStyle = lin(0, 740, 0, WY, [[0, '#C9D3E6'], [1, '#7D8CAC']]); g.beginPath(); g.moveTo(-200, WY); g.lineTo(-200, 790); g.quadraticCurveTo(540, 720, 1280, 790); g.lineTo(1280, WY); g.fill();
+  // le givre : voile + fougères, plus dense sur les bords ; il se retire par le bas à la fin
+  const top = lerp(WY + 40, -260, clear);
+  const G0 = g; g = FROST.getContext('2d'); g.setTransform(1, 0, 0, 1, 200, 200); g.clearRect(-200, -200, 1480, 1100);
+  g.save(); g.beginPath(); g.rect(-200, -200, 1480, top + 200); g.clip();
+  g.fillStyle = rad(540, 380, 150, 820, [[0, 'rgba(214,228,244,0.3)'], [0.6, 'rgba(222,234,248,0.58)'], [1, 'rgba(236,244,252,0.9)']]); g.fillRect(-200, -200, 1480, WY + 200);
+  g.strokeStyle = 'rgba(248,252,255,0.75)'; g.lineWidth = 3; g.lineCap = 'round';
+  for (let i = 0; i < 46; i++) { const side = i % 2 ? 1 : -1, u = rnd(i + 11), x = side > 0 ? 1080 - 150 * u : 150 * u, y = -100 + rnd(i + 21) * 900;
+    frostCrystal(x, y, 70 + 90 * rnd(i + 31), (side > 0 ? Math.PI : 0) + (rnd(i + 41) - 0.5) * 1.6, i); }
+  for (let i = 0; i < 18; i++) frostCrystal(150 + rnd(i + 51) * 780, -120 + rnd(i + 61) * 220, 50 + 60 * rnd(i + 71), Math.PI / 2 + (rnd(i + 81) - 0.5) * 1.4, i);
+  g.restore();
+  const wu = t - (T.start + 0.5), wa = wu > 0 ? Math.PI + 2.0 * (0.5 - 0.5 * Math.cos(TAU * wu / 1.2)) : Math.PI, wmax = wu > 0.6 ? Math.PI + 2.0 : wa;
+  if (wu > 0) { g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
+    for (const px of WIPERS) { g.beginPath(); g.moveTo(px, WY + 10); g.arc(px, WY + 10, 470, Math.PI, wmax); g.closePath(); g.fill(); }
+    g.globalCompositeOperation = 'source-over'; }
+  g = G0; g.drawImage(FROST, -200, -200);
+  if (clear > 0.01 && clear < 0.99) { g.fillStyle = lin(0, top - 60, 0, top + 30, [[0, 'rgba(236,244,252,0)'], [0.7, 'rgba(236,244,252,0.55)'], [1, 'rgba(236,244,252,0)']]); g.fillRect(-200, top - 60, 1480, 90); }
+  g.restore();
+  // essuie-glaces : au repos sous la neige, puis ils balaient quand le moteur tourne
+  for (const px of WIPERS) { g.save(); g.translate(px, WY + 10); g.rotate(wa); g.fillStyle = '#0D1015'; g.fillRect(0, -7, 470, 14); g.fillStyle = '#20252D'; g.fillRect(30, -12, 430, 9); g.restore();
+    g.fillStyle = '#0D1015'; g.beginPath(); g.arc(px, WY + 10, 16, 0, TAU); g.fill(); }
+  // montants de pare-brise
+  g.fillStyle = '#0F131A'; g.beginPath(); g.moveTo(-200, -200); g.lineTo(60, -200); g.lineTo(150, WY); g.lineTo(-200, WY + 40); g.fill();
+  g.beginPath(); g.moveTo(1280, -200); g.lineTo(1020, -200); g.lineTo(930, WY); g.lineTo(1280, WY + 40); g.fill();
+  g.fillStyle = '#141820'; g.fillRect(-200, -200, 1480, 40);
+  // rétroviseur : les yeux du raton (inquiets, puis soulagés)
+  g.save(); g.translate(540, 75); shadow(18, 'rgba(0,0,0,0.6)', 0, 8); rr(-185, -48, 370, 108, 30, '#0E1116'); noShadow();
+  g.beginPath(); g.roundRect(-172, -38, 344, 88, 24); g.clip(); g.fillStyle = '#2A3346'; g.fillRect(-180, -40, 360, 100);
+  const worried = !run && t < T.click ? 1 : 0;
+  if (run && t > T.start + 0.2) {                       // dans le rétro, la lunette arrière : la vapeur blanche du pot monte dans le froid
+    g.fillStyle = '#3A4766'; g.fillRect(-180, -40, 360, 100); g.fillStyle = '#C9D3E6'; g.fillRect(-180, 30, 360, 30);
+    for (let i = 0; i < 26; i++) { const age = ((t - T.start - 0.2) * 0.9 + rnd(i + 7) * 2.5) % 2.5, x = -60 + 120 * rnd(i) + age * 30, y = 40 - age * 55, r = 14 + age * 26;
+      g.fillStyle = rad(x, y, 2, r, [[0, `rgba(245,248,255,${0.9 * (1 - age / 2.5)})`], [1, 'rgba(245,248,255,0)']]); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  } else { g.scale(-1, 1); raccoon(t, { baseX: 0, headDy: 175 + 30, headS: 1.35, eyes: run && t > T.start + 0.4 ? 'closed' : 'open', eyeW: 1 + 0.25 * worried, eyeO: 1, worry: worried ? 0.9 : 0, brow: 0, lookX: worried ? 0 : 0, lookY: 4 * worried, mouth: 'flat' }); }
+  g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(-180, -40, 360, 30); g.restore();
+  // --- tableau de bord
+  g.fillStyle = lin(0, 760, 0, 1920, [[0, '#232833'], [0.15, '#171B23'], [1, '#0A0C10']]); g.beginPath(); g.moveTo(-200, 900); g.quadraticCurveTo(540, 740, 1280, 900); g.lineTo(1280, 2200); g.lineTo(-200, 2200); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-200, 905); g.quadraticCurveTo(540, 748, 1280, 905); g.stroke();
+  // reflet du tableau de bord dans le bas du pare-brise
+  g.fillStyle = '#0B0E13'; for (let i = 0; i < 14; i++) rr(230 + i * 44, 800, 26, 8, 3, '#0B0E13');
+  // bloc compteurs
+  const back = Math.max(crank ? 0.35 + 0.45 * L : (t < T.click ? 0 : t < T.rew1 ? 0.04 : 0.6), glowOn);
+  shadow(30, 'rgba(0,0,0,0.7)', 0, 14); rr(170, 900, 740, 330, 150, '#0C0E12'); noShadow();
+  g.fillStyle = '#05070A'; g.beginPath(); g.roundRect(196, 924, 688, 286, 130); g.fill();
+  const dial = (cx, cy, r, v) => {
+    g.fillStyle = rad(cx, cy, 10, r, [[0, `rgba(30,40,58,${0.6 + 0.4 * back})`], [1, '#07090C']]); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill();
+    for (let k = 0; k <= 24; k++) { const a = Math.PI * 0.75 + k / 24 * Math.PI * 1.5, big = k % 3 === 0, red = k >= 20;
+      g.strokeStyle = red ? `rgba(255,70,50,${0.25 + 0.75 * back})` : `rgba(210,232,255,${0.15 + 0.85 * back})`; g.lineWidth = big ? 6 : 3;
+      g.beginPath(); g.moveTo(cx + Math.cos(a) * (r - (big ? 30 : 18)), cy + Math.sin(a) * (r - (big ? 30 : 18))); g.lineTo(cx + Math.cos(a) * (r - 8), cy + Math.sin(a) * (r - 8)); g.stroke(); }
+    if (back > 0.05) glow(cx, cy, r * 1.2, glowOn > 0.5 ? 'rgba(255,170,90,1)' : 'rgba(120,170,255,1)', 0.18 * back);
+    const a = Math.PI * 0.75 + v * Math.PI * 1.5; g.strokeStyle = ORANGE; g.lineWidth = 8; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx - Math.cos(a) * 18, cy - Math.sin(a) * 18); g.lineTo(cx + Math.cos(a) * (r - 26), cy + Math.sin(a) * (r - 26)); g.stroke();
+    glow(cx + Math.cos(a) * (r - 40), cy + Math.sin(a) * (r - 40), 40, 'rgba(255,140,50,1)', 0.5 * (0.3 + back));
+    g.fillStyle = '#20242C'; g.beginPath(); g.arc(cx, cy, 16, 0, TAU); g.fill(); };
+  const rpm = crank ? 0.05 + 0.03 * Math.sin(angle(t) * 3) : run ? 0.13 + 0.16 * Math.max(0, jolt(t, T.start, 1, 9, 2.5)) + 0.01 * Math.sin(t * 30) : 0;
+  dial(350, 1067, 130, rpm); dial(730, 1067, 130, 0);
+  // voyant de batterie (grand, rouge) au centre, et le voyant moteur (ambre)
+  const blA = run ? Math.max(0, 1 - ss(T.start + 0.15, T.start + 0.35, t)) : (t >= T.click && t < T.rew1 ? 0.12 : 1) * (crank ? 0.75 + 0.25 * Math.sin(angle(t) * 3) : 1);
+  g.save(); g.translate(540, 1030); g.scale(1.6, 1.6);
+  const red = `rgba(255,58,32,${0.12 + 0.88 * blA})`;
+  rr(-34, -18, 68, 40, 6, red); g.fillStyle = red; g.fillRect(-26, -26, 12, 9); g.fillRect(14, -26, 12, 9);
+  g.fillStyle = '#05070A'; g.fillRect(-24, -2, 14, 4); g.fillRect(10, -2, 14, 4); g.fillRect(15, -7, 4, 14);
+  g.restore(); glow(540, 1030, 160, 'rgba(255,60,30,1)', 0.75 * blA);
+  const ce = run ? 1 - ss(T.start + 0.2, T.start + 0.4, t) : (t >= T.click && t < T.rew1 ? 0.1 : 0.9);
+  g.fillStyle = `rgba(255,170,40,${0.1 + 0.8 * ce})`; g.beginPath(); g.roundRect(512, 1110, 56, 34, 6); g.fill(); g.fillStyle = '#05070A'; g.fillRect(522, 1120, 36, 14);
+  // --- le volant (premier plan)
+  const wj = crank ? 3 * Math.sin(angle(t) * 3) : 0;
+  g.save(); g.translate(470, 1760 + wj);
+  g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 96; g.beginPath(); g.ellipse(0, 14, 520, 450, 0, Math.PI * 1.02, Math.PI * 1.98); g.stroke();
+  g.strokeStyle = lin(0, -450, 0, -300, [[0, '#2C313A'], [1, '#14171C']]); g.lineWidth = 84; g.beginPath(); g.ellipse(0, 0, 520, 450, 0, Math.PI * 1.02, Math.PI * 1.98); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 8; g.beginPath(); g.ellipse(0, -18, 512, 440, 0, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+  g.fillStyle = '#15181D'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 120, 60); g.lineTo(s * 470, -130); g.lineTo(s * 480, -60); g.lineTo(s * 150, 140); g.fill(); }
+  rr(-160, -40, 320, 260, 70, '#1B1F26');
+  if (run && t > T.start + 0.45) { const u = ss(T.start + 0.45, T.start + 0.8, t); g.save(); g.translate(-330, -380 + 200 * (1 - u));        // la patte du raton revient sur le volant
+    g.fillStyle = lin(0, 0, 0, 300, [[0, FUR], [1, FUR_D]]); g.beginPath(); g.moveTo(-60, 20); g.quadraticCurveTo(-120, 200, -200, 420); g.lineTo(-60, 440); g.quadraticCurveTo(10, 220, 60, 30); g.fill();
+    g.fillStyle = rad(0, 0, 8, 80, [[0, FUR_L], [1, FUR]]); g.beginPath(); g.ellipse(0, 10, 72, 52, -0.4, 0, TAU); g.fill();
+    g.fillStyle = MASK; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(-48 + i * 32, -30 + i * 6, 18, 24, 0.2, 0, TAU); g.fill(); } g.restore(); }
+  g.restore();
+  // --- le neiman : la clé, le trousseau, la patte
+  const kr = keyRot(t), [KX, KY] = KEYC;
+  g.save(); g.translate(KX, KY); g.scale(1.3, 1.3);
+  shadow(16, 'rgba(0,0,0,0.7)', 0, 6); g.fillStyle = rad(-14, -14, 6, 76, [[0, '#B8BEC6'], [1, '#4A5058']]); g.beginPath(); g.arc(0, 0, 70, 0, TAU); g.fill(); noShadow();
+  g.fillStyle = '#1A1D22'; g.beginPath(); g.arc(0, 0, 52, 0, TAU); g.fill();
+  [[-1.15, '#C9CED4'], [-0.55, '#C9CED4'], [0, '#C9CED4'], [0.62, '#FF5A3A']].forEach(([a, c]) => { g.fillStyle = c; g.beginPath(); g.arc(Math.cos(a - Math.PI / 2) * 61, Math.sin(a - Math.PI / 2) * 61, 5, 0, TAU); g.fill(); });
+  if (Math.abs(kr - 0.62) < 0.1 && !run) glow(Math.cos(0.62 - Math.PI / 2) * 61, Math.sin(0.62 - Math.PI / 2) * 61, 30, 'rgba(255,80,50,1)', 0.8);
+  g.rotate(kr);
+  // trousseau (pend sous la clé, se balance avec les secousses)
+  const sw = 0.25 * Math.sin(t * 5.5) * (crank ? 1 : 0.4) + 0.5 * jolt(t, T.click, 1, 12, 3) + 0.5 * jolt(t, T.start, 1, 12, 3) - kr;
+  g.save(); g.translate(0, 34); g.rotate(sw); g.strokeStyle = '#B9BFC7'; g.lineWidth = 6; g.beginPath(); g.arc(0, 40, 26, 0, TAU); g.stroke();
+  g.fillStyle = '#A8AEB6'; g.save(); g.translate(-8, 70); g.rotate(0.3); g.fillRect(-7, 0, 14, 90); g.beginPath(); g.arc(0, 0, 18, 0, TAU); g.fill(); g.restore();
+  g.fillStyle = ORANGE; g.save(); g.translate(14, 64); g.rotate(-0.25); g.beginPath(); g.roundRect(-20, 0, 40, 70, 12); g.fill(); g.restore(); g.restore();
+  g.fillStyle = '#C9CED4'; g.fillRect(-9, -8, 18, 40);
+  shadow(14, 'rgba(0,0,0,0.6)', 4, 6); g.fillStyle = lin(-40, 0, 40, 0, [[0, '#2A2E35'], [0.5, '#3B4048'], [1, '#22262C']]); g.beginPath(); g.roundRect(-44, -150, 88, 150, 34); g.fill(); noShadow();
+  g.fillStyle = '#4A5058'; g.beginPath(); g.arc(0, -112, 10, 0, TAU); g.fill();
+  // la patte (fourrure grise, doigts noirs) qui serre la tête de clé
+  if (t < T.thats || (t >= T.retry - 0.1 && t < T.start + 0.45)) {
+    g.fillStyle = lin(60, -60, 420, 420, [[0, FUR], [1, FUR_D]]); g.beginPath(); g.moveTo(-10, -40); g.quadraticCurveTo(200, 60, 470, 330); g.lineTo(560, 170); g.quadraticCurveTo(300, -60, 70, -150); g.closePath(); g.fill();   // l'avant-bras
+    g.strokeStyle = 'rgba(60,64,72,0.5)'; g.lineWidth = 4; for (let i = 0; i < 7; i++) { const u = 0.2 + i * 0.1; g.beginPath(); g.moveTo(lerp(30, 500, u), lerp(-95, 250, u)); g.lineTo(lerp(30, 500, u) + 18, lerp(-95, 250, u) + 6); g.stroke(); }
+    g.fillStyle = rad(70, -90, 10, 70, [[0, FUR_L], [1, FUR]]); g.beginPath(); g.ellipse(78, -84, 50, 44, 0.5, 0, TAU); g.fill();                 // la paume sur la tête de clé
+    g.fillStyle = MASK; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(46 - 2 * i, -140 + i * 26, 18, 12, -0.35, 0, TAU); g.fill();       // quatre doigts noirs sur le bord de la clé
+      g.fillStyle = '#3E434B'; g.beginPath(); g.ellipse(40 - 2 * i, -143 + i * 26, 7, 4, -0.35, 0, TAU); g.fill(); g.fillStyle = MASK; }
+    g.beginPath(); g.ellipse(-40, -70, 14, 22, 0.3, 0, TAU); g.fill();                                                                             // le pouce
+  }
+  g.restore();
+  if (crank) { const k = 0.5 + 0.5 * Math.sin(angle(t) * 3); g.strokeStyle = `rgba(255,255,255,${0.85 * k})`; g.lineWidth = 6; g.lineCap = 'round';
+    for (const r of [170, 205]) { g.beginPath(); g.arc(KX, KY, r, -2.6, -1.6); g.stroke(); } }
+  // la chaleur qui revient (fin) : lumière orangée qui monte du tableau de bord
+  if (glowOn > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(540, 1060, 50, 760, [[0, `rgba(255,150,70,${0.2 * glowOn})`], [1, 'rgba(255,150,70,0)']]); g.fillRect(-300, 200, 1680, 1800); g.restore(); }
+  g.restore();
+}
+// caméra de l'habitacle (coupes franches) : large → serré clé/voyant → (moteur) → serré au nouvel essai → recul quand ça part
+function cabCam(t) {
+  if (t < T.so) return [lerp(1.1, 1.17, t / T.so), 560, 910];
+  if (t < T.thats) return [lerp(1.6, 1.72, (t - T.so) / (T.thats - T.so)), 700, 1130];
+  return [lerp(1.55, 1.0, ss(T.start + 0.3, T.start + 2.6, t)), lerp(700, 540, ss(T.start + 0.3, T.start + 2.6, t)), lerp(1120, 900, ss(T.start + 0.3, T.start + 2.6, t))];
+}
+// caméra du gros plan moteur : coupe franche sur le démarreur quand il chauffe, retour large quand la batterie se vide
+function upCam(t) {
+  if (t >= T.heats && t < T.drains) return [1.45, STC[0] + 10, STC[1] - 90];
+  return [1 + 0.03 * ss(T.thats, T.end, t), 540, 960];
+}
+const inCab = t => t < T.thats || t >= T.retry;
+
+// ------------------------------------------------------------------ montage (v2 : habitacle → moteur → habitacle, coupes franches)
 window.draw = function (t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
-  const [z, cx, cy] = camAt(t), rs = t > T.rew0 && t < T.rew1 ? 10 * Math.sin(t * 90) : 0;
-  g.save(); g.translate(540 + rs, 1000); g.scale(z, z); g.translate(-cx, -cy);
-  bg(t); snowFall(t); exhaust(t); car(t);
-  g.restore();
-  closeUp(t, inA(t));
-  flakes(t, 0.6 * (1 - inA(t))); vignette(); blackout(t); rewindFx(t);
+  if (inCab(t)) { const [Z, FX, FY] = cabCam(t); cabin(t, Z, FX, FY); }
+  else closeUp(t, 1);
+  vignette(); blackout(t); rewindFx(t);
   timer(t); sousTitres(t);
 };
 window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, T, events: [

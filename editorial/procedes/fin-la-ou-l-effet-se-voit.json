@@ -1,0 +1,33 @@
+{
+ "id": "fin-la-ou-l-effet-se-voit",
+ "nom": "La fin d'un Reel de geste se joue là où l'effet se voit, pas là où l'on est assis",
+ "type": "piege",
+ "etapes": [
+  5,
+  6
+ ],
+ "fonction": "Le geste réussi doit se lire en une image seule : un résultat visible (le pot qui fume, l'objet qui bouge, la pièce qui refroidit), pas un état sans signe propre.",
+ "quand": "Toute fin qui montre « ça a marché » : cadrer l'objet qui change (le démarreur qui refroidit, la vapeur du pot en gros plan), et garder l'habitacle pour le problème vécu.",
+ "eviter": "Finir dans l'habitacle sur un moteur qui tourne : vu de dedans, rien ne le dit (jauges, voyant éteint, essuie-glaces, vapeur dans le rétro ont été lus « intrus » puis « panne »).",
+ "exemples": [
+  "essais/demarreur/CONTROLE.md et aveugle.json : l'ouverture dans l'habitacle passe, la fin échoue trois fois sur trois dessins"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.4,
+  "resume": "Démarreur v2 (3/12) : juges neufs à l'aveugle, ouverture et gros plan moteur compris ; la fin (démarrage vu de dedans) ratée 3 fois sur 3 dessins. Film abandonné avant sortie.",
+  "sources": [
+   "essais/demarreur/aveugle.json"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "sans": [],
+  "complet": false
+ },
+ "statut": "en_test",
+ "maj": "2026-12-03"
+}
