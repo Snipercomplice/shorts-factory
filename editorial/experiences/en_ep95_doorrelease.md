@@ -14,3 +14,9 @@ Créée avant publication (hypothèses), à compléter à H+3, H+24, H+72. Statu
 
 ## Publication
 Programmé dimanche 22/11 à 18:30 Bruxelles (17:30Z), Instagram + Facebook. Contrôle : `essais/porte_secours/CONTROLE.md`.
+
+## Mis de côté par h (3/12/2026)
+- **Fait** : le 21/11 la sortie avait été suspendue (h : « le montage est moins bon pour les derniers reels »), montage refait en v2 le soir même, jamais programmé. Le 3/12, film classé 2e sur six films prêts par Claude (P(> 10 k) 35 à 40 %), ouverture refaite en v3 (la main dès 0 s), envoyé à h.
+- **Fait** : h, 3/12/2026 09:55 Bruxelles, après avoir reçu le film v3 : « Je ne suis pas convaincu par sortie cachée ». Rien n'est sorti.
+- **Observation** : h ne dit pas si c'est le sujet ou le film. Ses jugements de sujet ont été justes sur la vitre (« le sujet n'est pas fort », 2 990 vues) et sur le levier (pronostic 5 k, 9 273 vues).
+- **Hypothèse de Claude** : le sujet ne concerne que les voitures à portes électriques ; il échoue au critère de h « quelque chose dont tout le monde peut se servir » (15/11).

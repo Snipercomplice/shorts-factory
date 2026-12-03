@@ -58,7 +58,7 @@ pour rien (trois fois), la commande mécanique, la serrure qui lâche (trois foi
 - Inchangé : voix, texte, son, durée, tous les instants (`timeline.json` identique, vérifié par `cmp`). La piste son est celle de l'export v1 (branche `tmp/export-en_ep95_doorrelease`), recopiée sans réencodage : les packs de sons de `/mnt/project-files/son/` n'existent pas dans le projet où cette v3 a été faite, `son.py` n'y tourne pas.
 - Export : `/mnt/project-files/videos/porte_secours/SortieCachee_v3_Instagram.mp4` (1080×1920, 30 i/s, 28,8 s, 8 Mbit/s, mêmes réglages que `tools/export.sh`, lancé à la main parce que `son.py` ne tourne pas ici). Pas d'export YouTube ni TikTok.
 - Restent faibles : le plan de la porte arrière (19-23 s), sombre ; un montage haché (voir R11) ; aucun accent de couleur avant 13,4 s.
-- **État au 3/12 01:50 Bruxelles : film envoyé à h dans le fil « Auditer shorts-factory pour l'Exosquelette », carte « portes à 16:40 » en attente ; rien de programmé.**
+- **État au 3/12 09:55 Bruxelles : film mis de côté par h (« Je ne suis pas convaincu par sortie cachée »), après réception de la v3 dans le fil « Auditer shorts-factory pour l'Exosquelette ». Carte retirée, rien n'est sorti, rien n'est programmé. Ne pas reproposer sans demande de h.**
 
 ## Règles du film (`editorial/regles_film.json`), relues le 3/12 sur la v3
 Le film date du 21/11, avant le verrou du 22/11 : tableau rempli après coup, sur l'export v3.
@@ -79,7 +79,7 @@ Le film date du 21/11, avant le verrou du 22/11 : tableau rempli après coup, su
 | R12 | fait : −14,3 LUFS, crête −3,4 dBFS, mesurés le 3/12 sur l'export v3 ; `ecoute_mix.py` du 21/11 : 0 bloquant ; sons Mixkit (licence commerciale sans crédit), musique sous la voix à −19 dB. |
 | R13 | fait : la fin revient sur la palette qui luit en orange, plus lumineuse et plus saturée que l'ouverture, centrée sur l'objet du film ; le pic (17,9 s) sort à ×2,5 en luminance. |
 | R14 | fait : étapes de la recette révisée le 28/11, sur un film écrit avant elle. 1) sujet : enjeu fort (enfermé), vécu rare (voitures à portes électriques), envoi probable à qui a une Tesla. 2) moment : contexte à 0 s, raison de rester à 3,5-5,3 s (trois appuis pour rien), contre-pied à 11,7 s seulement : repère « avant 5 s » manqué. 3) croyance : « une porte s'ouvre toujours de l'intérieur », implicite ; pari non demandé à h au pitch. 4) preuve : coupe 6,1-10,4 s, relance à 11,7 s (41 %, dans la fenêtre). 5) geste : palette tirée à 17,9 s, câble à 23,3 s, commande Lexus à 24,7 et 25,2 s ; dernière phrase affirmative. 6) peau : une scène, de nuit, orange réservé. |
-| R15 | fait : v3 montrée à h le 3/12 à 01:50 Bruxelles dans le fil ; carte « Sortir les portes électriques aujourd'hui jeudi 3/12 à 16:40 ? » en attente ; rien de programmé. |
+| R15 | fait : v3 montrée à h le 3/12 à 01:50 Bruxelles dans le fil ; réponse de h à 09:55 : « Je ne suis pas convaincu par sortie cachée ». Pas de feu vert : le film ne sort pas. |
 | R16 | fait : pitch du lot 02, n° 6 (« la batterie lâche, la porte ne s'ouvre plus »), repris tel quel ; le pitch ne fixait ni image d'ouverture ni première phrase. Écart de la v3 (la main dès 0 s) signalé à h avec le film. |
 | R17 | fait : le doigt sur le bouton (4,0 s), le doigt qui lève la palette (17,9 s), la main qui tire le câble (23,3 s), la commande Lexus tirée deux fois (24,7 et 25,2 s), tous en gros plan. |
 | R18 | sans objet : aucune jauge ni compteur dans ce film ; pendant la preuve, le point focal est l'impulsion qui part dans le fil et meurt, puis l'objet orange. Manque assumé, pas un respect de la règle. |
@@ -89,7 +89,7 @@ Le film date du 21/11, avant le verrou du 22/11 : tableau rempli après coup, su
 | R22 | fait : couverture prête (`episodes/en_ep95_doorrelease/images/couverture.jpg`, « DEAD BATTERY? / PULL THIS »). Pas de repère de série : le film précède l'essai de la série. |
 | R23 | sans objet : voix faite le 21/11 en une seule prise, avant la règle ; pas de clé Gemini dans ce fil pour d'autres prises. h juge la voix à l'oreille sur le film joint. |
 | R24 | sans objet : décor de la v2 du 21/11, antérieur à la règle ; la comparaison aux gagnants est faite en R02 sur la v3. |
-| R25 | en attente de h : juge aveugle (`tools/lisibilite_aveugle.py`) non lancé, pas de clé Gemini dans ce fil ; film envoyé à h le 3/12, sa réponse à la carte vaudra accord ou refus. |
+| R25 | refusé par h le 3/12 09:55 (« Je ne suis pas convaincu par sortie cachée ») ; juge aveugle (`tools/lisibilite_aveugle.py`) non lancé, pas de clé Gemini dans ce fil. Le verrou reste fermé, c'est voulu. |
 | R26 | fait : `tools/attention.py` le 3/12 sur la v3 : un passage calme de 10,5 à 11,7 s (1,2 s, au seuil), le creux voulu avant la relance « But there's a second way out » (musique creusée de 11,5 à 13,4 s) : ATTENTION_OK="creux avant la relance". Deux images figées de 0,53 s en avertissement ; celle de 2,6 à 3,3 s de la v2 a disparu avec la nouvelle ouverture. |
 
 Procédés : accroche-trois-fonctions (partielle), relance-mi-film.
