@@ -21,7 +21,9 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 
 ## Publication
 - **Feu vert** : h 3/12 18:31 « Oui, publie seul » (carte) ; 18:36 « oui mais sors le maintenant ».
-- **Sortie** : (à compléter)
+- **Sortie** : Instagram 3/12 18:41 Bruxelles (https://www.instagram.com/reel/DgfsHWahLyC/), Facebook 18:41
+  (https://www.facebook.com/reel/1705741897839932), par la fusion de la PR #639 ; 22,8 s, hors série, couverture « ENGINE RUNNING /
+  IN THE SNOW? ». Pas de YouTube (aucun export envoyé). Sorti 2 h 46 après l'eau.
 
 ## Relevés
 | relevé | heures | vues IG | portée | regardé | abandon 3 s | partages | FB |
