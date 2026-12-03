@@ -4,7 +4,7 @@ Sujet trié : « la voiture de devant pile sur l'autoroute : on la suit de trop 
 
 Procédés : trois-reponses-du-sujet, accroche-trois-fonctions, relance-mi-film
 
-barre câbles-pince : en dessous : image de jour plate, voiture de devant pas assez proche au contre-pied, compte lu comme un quiz au test aveugle
+barre câbles-pince : en dessous : voiture de devant plein cadre mais milieu de l'image vide, freinage brutal non lu à l'aveugle (2e passe)
 
 ## Partition (temps lus dans la voix)
 | temps | t (s) | phrase |
@@ -23,7 +23,7 @@ barre câbles-pince : en dessous : image de jour plate, voiture de devant pas as
 | Règle | État |
 |---|---|
 | R01 | fait : gabarit vue conducteur, un seul plan à la place du conducteur ; le sujet (freinage_devant) est ce que voit le conducteur et où vont ses yeux, le regard est la caméra. |
-| R02 | fait : comparaison_gagnants.jpg (pince 158 k, câbles 24 k, à côté du film) ; verdict : en dessous : image de jour plate, voiture de devant pas assez proche au contre-pied, compte lu comme un quiz au test aveugle. |
+| R02 | fait : comparaison_gagnants.jpg (pince 158 k, câbles 24 k, à côté du film) ; verdict : en dessous : voiture de devant plein cadre mais milieu de l'image vide, freinage brutal non lu à l'aveugle (2e passe). |
 | R03 | fait : à 0.5 s la menace est à l'image au-dessus du cinquième bas (images_cles.jpg) ; la question reste ouverte jusqu'au geste (11.4 s). |
 | R04 | fait : orange seulement sur le repère du geste et sur les mots clés des sous-titres (bumper, pole, seconds, stop) ; fond sombre. |
 | R05 | fait : sous-titres et au plus un repère dessiné (compte ou anneau) ; aucune source à l'écran. |
@@ -45,6 +45,6 @@ barre câbles-pince : en dessous : image de jour plate, voiture de devant pas as
 | R21 | fait : tools/attention.py 0 bloquant ; tools/contraste_pic.py et spectateur.py non lancés par l'usine. |
 | R22 | fait : couverture dans publication.json (lignes écrites par l'usine, image à choisir à la validation) ; hors série. |
 | R23 | fait : une prise Kore par film (quota gratuit), reprise seulement si sa durée sort de 15-24 s ; Claude n'entend pas l'intonation. |
-| R24 | fait : images_cles.jpg (pince et câbles à côté de l'ouverture, du temps fort et du geste) ; verdict : en dessous : image de jour plate, voiture de devant pas assez proche au contre-pied, compte lu comme un quiz au test aveugle. |
+| R24 | fait : images_cles.jpg (pince et câbles à côté de l'ouverture, du temps fort et du geste) ; verdict : en dessous : voiture de devant plein cadre mais milieu de l'image vide, freinage brutal non lu à l'aveugle (2e passe). |
 | R25 | RATÉ : aveugle.json, tools/lisibilite_aveugle.py sur 3 images sans texte (0.5 s, 4.5 s, 14.5 s) ; au moins une image ratée. |
 | R26 | fait : tools/attention.py 0 bloquant. |

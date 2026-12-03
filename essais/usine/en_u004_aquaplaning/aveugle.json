@@ -6,17 +6,17 @@
    "attendu": "a driver | driving in heavy rain with water covering the road ahead | inside a car, driver's seat, rainy evening",
    "vu": {
     "who": "driver",
-    "what": "Driving a car at night in the rain.",
-    "where": "on a dark highway",
-    "focus": "speedometer",
-    "meaning": "The image conveys the experience of driving through rain at night.",
+    "what": "A person is driving a car at night in the rain.",
+    "where": "inside a car on a road",
+    "focus": "the speedometer and dashboard",
+    "meaning": "The image illustrates driving in rainy nighttime conditions.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer successfully identified the driver, the action of driving in the rain at night, and being on a dark road/highway."
+    "why": "The viewer correctly identified the driver, the action of driving through heavy rain at night, and being inside the car."
    },
    "ok": true,
    "modeles": [
@@ -28,19 +28,18 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u004_aquaplaning/img/t5_22.png",
    "attendu": "a driver | the car skids sideways on the flooded road: the view is tilted, the steering wheel is turned and water sprays up | inside a car in heavy rain",
    "vu": {
-    "who": "driver",
-    "what": "A person is driving a car at night in the rain.",
-    "dashboard view": "inside a car",
-    "where": "inside a car",
-    "focus": "speedometer",
-    "meaning": "The image illustrates driving conditions at night in the rain.",
+    "who": "an unseen driver",
+    "what": "A driver is steering a car on a rainy road at night.",
+    "where": "inside a car at night",
+    "focus": "the steering wheel and hands",
+    "meaning": "The image illustrates driving in difficult weather conditions at night.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": false,
     "where": true,
-    "why": "The viewer missed the key action of the car skidding sideways on a flooded road, describing it merely as driving in the rain."
+    "why": "The viewer missed the key problem of the car skidding sideways on a flooded road."
    },
    "ok": false,
    "modeles": [
@@ -53,17 +52,17 @@
    "attendu": "a driver | a close-up circle shows the foot lifted off the brake pedal while the hands hold the wheel steady | inside a car in heavy rain",
    "vu": {
     "who": "driver",
-    "what": "Someone is driving a car at night in the rain.",
-    "where": "inside a car looking out at a wet road",
-    "focus": "the circular inset showing a foot on the gas pedal",
-    "meaning": "The image likely illustrates driving techniques or hazards in rainy conditions.",
-    "unclear": "the purpose of the magnified pedal inset in the top right"
+    "what": "A driver is experiencing hydroplaning on a rainy road.",
+    "where": "inside a car",
+    "focus": "the pedal lifting up with an orange arrow in the upper right circular graphic",
+    "meaning": "The image wants you to understand that you should lift your foot off the accelerator when hydroplaning.",
+    "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": false,
     "where": true,
-    "why": "The viewer mistook the foot lifting off the brake for pressing the gas pedal and missed the specific action of the inset."
+    "why": "The viewer mistook the brake pedal action for an accelerator action during hydroplaning."
    },
    "ok": false,
    "modeles": [

@@ -6,17 +6,17 @@
    "attendu": "a driver at night | driving into thick fog on a dark road | inside a car, driver's seat, at night",
    "vu": {
     "who": "driver",
-    "what": "Someone is driving a car in heavy fog at night.",
-    "where": "inside a car on a road",
-    "focus": "the speedometer",
-    "meaning": "The image conveys the experience of driving through dense fog with headlights on.",
+    "what": "A driver is looking out over a car's dashboard at a foggy road.",
+    "where": "inside a car",
+    "focus": "the steering wheel and hands",
+    "meaning": "The image illustrates driving in difficult foggy conditions.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the action of driving in heavy fog at night, and being inside a car on a road."
+    "why": "The viewer correctly identified the driver, the action of driving into fog, and the location inside the car."
    },
    "ok": true,
    "modeles": [
@@ -28,22 +28,22 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u001_brouillard/img/t5_42.png",
    "attendu": "a driver at night | high beams on in the fog: a bright white glare fills the windshield and the road disappears | inside a car in fog",
    "vu": {
-    "who": "no one visible",
-    "what": "driving a car with high beams on",
-    "where": "inside a car looking out the windshield",
-    "focus": "the zoomed-in dial showing high beam controls",
-    "meaning": "the image illustrates the use or effect of high beam headlights",
-    "unclear": ""
+    "who": "driver",
+    "what": "A driver's view from inside a car facing intense oncoming light or fog.",
+    "where": "inside a car",
+    "focus": "the highlighted circular inset in the upper right showing car headlight settings",
+    "meaning": "The image demonstrates how adjusting headlight settings affects visibility in difficult driving conditions.",
+    "unclear": "the exact function indicated by the circular graphic with blue icons"
    },
    "verdict": {
-    "who": false,
-    "what": false,
+    "who": true,
+    "what": true,
     "where": true,
-    "why": "The viewer missed the driver, failed to describe the blinding fog and disappearing road, and focused on car controls instead."
+    "why": "The viewer correctly identified the driver, the blinding glare on the windshield due to fog/light, and the location inside the car."
    },
-   "ok": false,
+   "ok": true,
    "modeles": [
-    "gemini-flash-lite-latest",
+    "gemini-3.5-flash-lite",
     "gemini-3.5-flash-lite"
    ]
   },
@@ -51,18 +51,18 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u001_brouillard/img/t16_88.png",
    "attendu": "a driver at night | a close-up circle shows a hand on the headlight stalk and the green low-beam symbol; the road ahead is visible again in the fog | inside a car in fog",
    "vu": {
-    "who": "driver",
-    "what": "A driver is operating a vehicle with high beams on in foggy conditions.",
-    "where": "inside a car on a foggy road at night",
-    "focus": "the illuminated headlight indicator and control stick graphic",
-    "meaning": "The image demonstrates how using high beams in foggy conditions reduces visibility due to glare reflection.",
-    "unclear": "the exact type of driving simulation app or educational program this is from"
+    "who": "no people visible",
+    "what": "A first-person perspective shows driving in foggy conditions with highlighted high beams.",
+    "where": "inside a car on a road",
+    "focus": "the glowing orange inset circle showing high beam controls",
+    "meaning": "The image demonstrates the use of high beam headlights in foggy driving conditions.",
+    "unclear": ""
    },
    "verdict": {
-    "who": true,
+    "who": false,
     "what": false,
     "where": true,
-    "why": "The viewer mistook the low-beam symbol for high beams and inverted the educational message about fog visibility."
+    "why": "The viewer missed the driver, mistook the low-beam for high beams, but correctly identified being inside a car in fog."
    },
    "ok": false,
    "modeles": [

@@ -6,17 +6,17 @@
    "attendu": "a driver at night | blinding oncoming headlights on a dark two-lane road | inside a car, driver's seat, at night",
    "vu": {
     "who": "driver",
-    "what": "Driving a car at night on a dark highway while being blinded by oncoming headlights.",
-    "where": "on a highway at night",
-    "focus": "the bright glare from oncoming headlights",
-    "meaning": "The image illustrates the hazard of being blinded by high beams or bright headlights while driving at night.",
-    "unclear": "the specific make and model of the car or the exact game/app name"
+    "what": "A driver is driving at night with bright oncoming headlights.",
+    "where": "inside a car on a road at night",
+    "focus": "the bright glare on the road ahead",
+    "meaning": "The image wants you to understand the hazard of being blinded by oncoming high beams while driving.",
+    "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer successfully identified the driver, the action of being blinded by headlights at night, and the highway setting."
+    "why": "The viewer successfully identified the driver, the hazard of blinding oncoming headlights, and the location inside a car at night."
    },
    "ok": true,
    "modeles": [
@@ -29,22 +29,22 @@
    "attendu": "a driver at night | the oncoming headlights glare so bright the road disappears in white | inside a car at night",
    "vu": {
     "who": "driver",
-    "what": "A bright glare from oncoming headlights blinds the driver.",
+    "what": "A driver is being blinded by bright oncoming headlights at night.",
     "where": "inside a car on a road at night",
-    "focus": "the bright glare in the center of the windshield",
-    "meaning": "The image wants you to understand the danger of being blinded by oncoming headlights while driving at night.",
+    "focus": "the bright glare of the headlights",
+    "meaning": "High beams from oncoming traffic can impair visibility and create dangerous driving conditions.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the blinding glare hiding the road, and the location inside a car at night."
+    "why": "The viewer correctly identified the driver, the blinding effect of the oncoming headlights causing visibility loss, and the location inside a car at night."
    },
    "ok": true,
    "modeles": [
     "gemini-3.5-flash-lite",
-    "gemini-flash-lite-latest"
+    "gemini-3.5-flash-lite"
    ]
   },
   {
@@ -52,17 +52,17 @@
    "attendu": "a driver at night | the driver looks at the white line on the right edge of the lane, the oncoming car is blurred aside | inside a car at night",
    "vu": {
     "who": "driver",
-    "what": "A driver's POV of a nighttime road with a circled line.",
-    "where": "inside a car at night",
-    "focus": "the glowing orange circle on the road line",
-    "meaning": "The image wants you to pay attention to the marked line on the road.",
-    "unclear": "the exact purpose of the glowing orange circle"
+    "what": "A driver is driving a car at night with high beams on.",
+    "where": "on a dark road",
+    "focus": "the highlighted orange beam path on the right side",
+    "meaning": "The image demonstrates how high beam headlights illuminate the road ahead.",
+    "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": false,
-    "where": true,
-    "why": "The viewer identified the driver and the location, but missed the key action of looking at the lane line while an oncoming car is blurred."
+    "where": false,
+    "why": "The viewer mistook the low-glare headlights for high beams and failed to identify the specific lane guidance or car interior setting."
    },
    "ok": false,
    "modeles": [
