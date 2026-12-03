@@ -42,6 +42,6 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
 | H+1,7 | 935 | 580 | 37 % / 9,0 s | 35,6 % | 2 | 0 | 1 | 0 | | `mesures/stats_reels.csv`, `accroche_ig.csv`, relevé du 3/12 16:36Z ; Facebook 120 vues |
-| H+3 | | | | | | | | | | |
+| H+2,8 | 1 387 | 1 026 | – / 8,5 s | – | 4 | 0 | 1 | 0 | | `mesures/stats_reels.csv`, relevé du 3/12 17:40Z (dernier avant H+3) ; Facebook 130 vues ; sous le seuil de 4 000 à H+3 : percée improbable, verdict à H+24 |
 | H+24 | | | | | | | | | | |
 | H+72 | | | | | | | | | | |
