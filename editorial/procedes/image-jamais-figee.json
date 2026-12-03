@@ -1,0 +1,34 @@
+{
+ "id": "image-jamais-figee",
+ "nom": "Dès l'image 0, quelque chose bouge, et rien ne reste figé ensuite",
+ "type": "procede",
+ "etapes": [
+  2,
+  6
+ ],
+ "fonction": "L'œil n'a jamais de raison de décrocher : l'ouverture est déjà en mouvement et chaque plan fixe garde une vie (particules, vapeur, aiguille, flux).",
+ "quand": "Tout film Canvas : image 0 = la pièce ou le geste en mouvement (caméra qui glisse ou zoome, objet qui bouge), vie de fond sur les plans fixes, trois échelles au moins dans le même lieu. Contrôle sur l'export : python3 tools/mesure_forme_reel.py, mouvement_0_3s >= 1,0 et part_arret < 0,05.",
+ "eviter": "Décor posé à 0 s avec un titre ; carton fixe de fin de 3-5 s ; mouvement sans rapport avec le sujet (piege-mouvement-decoratif) : la vie de fond doit venir de l'objet ou de sa situation.",
+ "exemples": [
+  "mrr_scroller, frein à main (5,3 M) : 0 s, très gros plan de la crémaillère, caméra qui glisse",
+  "mr_engineer1109, chat sous le capot : descente du ciel au capot puis gant qui tape la neige à 1 s"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.45,
+  "resume": "Étude du 3/12 (77 films mesurés au flux optique) : mouvement sur 0-3 s, virales 1,12, ratées des mêmes comptes 0,45, nous 0,43 ; temps où quelque chose bouge 76 % / 47 % / 49 % ; temps figé 5 % / 19 % / 11 % (permutation dans chaque compte, p < 0,01 ; 5 comptes sur 6). Chez nous (21 Reels), le mouvement 0-3 s suit la rétention (rho 0,64) mais pas les vues : pneu éclaté et 20-30, les plus mobiles, ont fait 4,2 k et 5,6 k. Confusion possible avec le sujet (neige, vapeur). Tension avec une-chose-bouge (un seul mouvement dominant) : compatible si la vie de fond reste discrète.",
+  "sources": [
+   "recherche/2026-12-03_cinematique_virales.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "sans": [],
+  "complet": false
+ },
+ "statut": "en_test",
+ "maj": "2026-12-03"
+}
