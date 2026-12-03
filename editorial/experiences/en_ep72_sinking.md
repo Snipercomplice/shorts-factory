@@ -30,10 +30,18 @@ Créée avant publication (hypothèses), complétée à H+3, H+24, H+72. Statuts
 - **Pronostic Claude du 3/12** (remplace celui du 17/11) : tranche 5 à 20 k, P(> 10 k à H+24) = 45 %. Pronostic de h : non écrit
   avant la sortie. Film écrit avant la recette révisée du 28/11 : compté à part dans le compteur de la recette.
 
+## Lecture à H+1,7 (3/12, avant tout verdict)
+- h, 3/12 17:36 Bruxelles : « pas ouf les vues pour l'eau je t'avais dit ».
+- Dans les 10 derniers des 67 Reels relevés entre H+1,2 et H+2,3 ; aucun des 17 Reels sous 1 500 vues à cet âge n'a passé
+  10 k à H+24 (le plus haut : clé morte, 8 946). Pronostic de Claude (45 %) démenti ; l'hypothèse « abandon ≈ 25 % » aussi
+  (35,6 %, au-dessus du seuil de démenti écrit le 17/11).
+- Hypothèse de Claude (confiance 60 %) : sujet d'abord (accident rare, personne ne le vit cette semaine ; les gagnants partent
+  d'un geste ordinaire qui tourne mal), ouverture ensuite (voiture vue de dehors), bande-son refaite en numpy non séparable.
+
 ## Stats
 | Âge | Vues | Comptes touchés | % regardé / durée moy. | Abandon < 3 s | J'aime | Commentaires | Enregistrements | Partages | Abonnés | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| H+1 | | | | | | | | | | |
+| H+1,7 | 935 | 580 | 37 % / 9,0 s | 35,6 % | 2 | 0 | 1 | 0 | | `mesures/stats_reels.csv`, `accroche_ig.csv`, relevé du 3/12 16:36Z ; Facebook 120 vues |
 | H+3 | | | | | | | | | | |
 | H+24 | | | | | | | | | | |
 | H+72 | | | | | | | | | | |
