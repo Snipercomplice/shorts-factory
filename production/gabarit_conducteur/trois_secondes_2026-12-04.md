@@ -6,7 +6,7 @@ avec celles des virales du même créneau, en tirer les écarts, ne sortir aucun
 
 Planche : `/mnt/project-files/usine_2026-12-03/trois_premieres_secondes_2026-12-04.jpg` (0-3 s à 4 images/s : trois
 virales, la pince, les phares publiés, les quatre essais de l'usine). Virales : planches et mesures de l'étude du 3/12
-(`recherche/2026-12-03_cinematique_virales.md`, 26 virales et 30 ratées de six comptes du créneau) ; les vidéos ne sont
+(PR #635, `/mnt/project-files/recherche_virales_auto_2026-11-28/cine_2026-12-03/`, 26 virales et 30 ratées de six comptes du créneau) ; les vidéos ne sont
 plus sur disque, les sauts de regard des virales ne sont donc pas mesurés.
 
 ## Ce que font les virales dans les 3 premières secondes, et pas les phares
