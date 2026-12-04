@@ -5,22 +5,22 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u006_freins_abs/img/t3_63.png",
    "attendu": "a driver's foot | pressing the brake pedal hard (a question asks whether to pump or hold) | inside a car",
    "vu": {
-    "who": "a person's leg and foot",
-    "what": "A foot is shown on a brake pedal next to the question 'PUMP IT OR HOLD IT?' and an ABS indicator.",
-    "where": "inside a car's footwell",
-    "focus": "the text 'PUMP IT OR HOLD IT?'",
-    "meaning": "The image is a quiz or educational prompt about how to use brakes correctly in a car equipped with ABS.",
-    "unclear": ""
+    "who": "no person visible, only a leg wearing a shoe",
+    "what": "a shoe is pressing down on a car pedal",
+    "where": "inside a car",
+    "focus": "the text box saying 'PUMP IT OR HOLD IT?'",
+    "meaning": "the image asks whether to pump or hold the brake pedal",
+    "unclear": "the purpose of the double-sided arrow next to the leg"
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver's foot, the brake pedal action in the context of the question, and the car's interior."
+    "why": "The viewer correctly identified a leg/shoe pressing a car pedal inside a vehicle, though they missed the specific 'brake' label."
    },
    "ok": true,
    "modeles": [
-    "gemini-3-flash-preview",
+    "gemini-3.5-flash-lite",
     "gemini-3.5-flash-lite"
    ]
   },
@@ -29,17 +29,17 @@
    "attendu": "a car's brakes | a wheel's brake disc and red caliper, linked by a line to an ABS unit | a drawing of a car wheel and its brake",
    "vu": {
     "who": "none",
-    "what": "An ABS control unit is connected by a wire to a brake mechanism on a car wheel.",
-    "where": "garage or instructional illustration",
-    "focus": "ABS control box",
-    "meaning": "The image illustrates the connection between the ABS system and the vehicle's brakes.",
-    "unclear": ""
+    "what": "An ABS unit is connected via a wire to a car brake.",
+    "where": "digital illustration on a blue background",
+    "focus": "the red brake component",
+    "meaning": "The image illustrates the connection between the anti-lock braking system (ABS) and the car brake.",
+    "unclear": "the specific purpose of the dotted box around the ABS unit"
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the car's brakes, the connection to the ABS unit, and recognized it as an instructional illustration."
+    "why": "The viewer successfully identified the car brakes, the ABS unit connection, and that it is a digital drawing."
    },
    "ok": true,
    "modeles": [
@@ -51,18 +51,18 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u006_freins_abs/img/t16_72.png",
    "attendu": "a driver's foot | pressing the brake pedal down and holding it, circled in orange | inside a car",
    "vu": {
-    "who": "no person visible, only a leg and foot",
-    "what": "A shoe presses down heavily on a car brake pedal.",
+    "who": "no person visible, only a driver's leg and shoe",
+    "what": "A shoe is pressing down on a car brake pedal.",
     "where": "inside a car",
-    "focus": "the white shoe pressing the pedal inside the orange circle",
-    "meaning": "The image demonstrates correct braking technique or car safety features like ABS.",
-    "unclear": "the exact type of lever behind the pedal"
+    "focus": "the white shoe pressing the pedal circled in orange",
+    "meaning": "The image demonstrates how to properly brake in an emergency situation.",
+    "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified a foot/leg as the who, the pressing of the brake pedal as the what, and inside a car as the where."
+    "why": "The viewer correctly identified the driver's leg and shoe, the action of pressing the brake pedal, and the location inside the car."
    },
    "ok": true,
    "modeles": [

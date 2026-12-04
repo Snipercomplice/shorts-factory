@@ -4,7 +4,7 @@ Sujet trié : « pomper la pédale de frein d'une voiture avec ABS » ; menace f
 
 Procédés : trois-reponses-du-sujet, accroche-trois-fonctions, relance-mi-film
 
-barre câbles-pince : en dessous : image (dessin plat, grands aplats, pas de lumière ni de matière comme câbles et pince) ; rythme et son au niveau mesuré
+barre câbles-pince : en dessous : image encore sous câbles-pince après la passe lumière (moins de détail et de matière, aplats) ; rythme et son au niveau mesuré
 
 ## Partition (temps lus dans la voix)
 | temps | t (s) | phrase |
@@ -23,7 +23,7 @@ barre câbles-pince : en dessous : image (dessin plat, grands aplats, pas de lum
 | Règle | État |
 |---|---|
 | R01 | fait : gabarit vue conducteur, un seul plan à la place du conducteur ; le sujet (freins_abs) est ce que voit le conducteur et où vont ses yeux, le regard est la caméra. |
-| R02 | fait : comparaison_gagnants.jpg (pince 158 k, câbles 24 k, à côté du film) ; verdict : en dessous : image (dessin plat, grands aplats, pas de lumière ni de matière comme câbles et pince) ; rythme et son au niveau mesuré. |
+| R02 | fait : comparaison_gagnants.jpg (pince 158 k, câbles 24 k, à côté du film) ; verdict : en dessous : image encore sous câbles-pince après la passe lumière (moins de détail et de matière, aplats) ; rythme et son au niveau mesuré. |
 | R03 | fait : à 3.6 s la menace est à l'image au-dessus du cinquième bas (images_cles.jpg) ; la question reste ouverte jusqu'au geste (15.5 s). |
 | R04 | fait : orange seulement sur le repère du geste et sur les mots clés des sous-titres (Traffic, brake, ABS, pedal, pressure) ; fond sombre. |
 | R05 | fait : sous-titres et au plus un repère dessiné (compte ou anneau) ; aucune source à l'écran. |
@@ -45,6 +45,6 @@ barre câbles-pince : en dessous : image (dessin plat, grands aplats, pas de lum
 | R21 | fait : tools/attention.py 0 bloquant ; tools/contraste_pic.py et spectateur.py non lancés par l'usine. |
 | R22 | fait : couverture dans publication.json (lignes écrites par l'usine, image à choisir à la validation) ; hors série. |
 | R23 | fait : une prise Kore par film (quota gratuit), reprise seulement si sa durée sort de 15-24 s ; Claude n'entend pas l'intonation. |
-| R24 | fait : images_cles.jpg (pince et câbles à côté de l'ouverture, du temps fort et du geste) ; verdict : en dessous : image (dessin plat, grands aplats, pas de lumière ni de matière comme câbles et pince) ; rythme et son au niveau mesuré. |
+| R24 | fait : images_cles.jpg (pince et câbles à côté de l'ouverture, du temps fort et du geste) ; verdict : en dessous : image encore sous câbles-pince après la passe lumière (moins de détail et de matière, aplats) ; rythme et son au niveau mesuré. |
 | R25 | fait : aveugle.json, tools/lisibilite_aveugle.py sur 3 images sans texte (3.6 s, 5.4 s, 16.7 s) ; toutes comprises. |
 | R26 | fait : tools/attention.py 0 bloquant. |

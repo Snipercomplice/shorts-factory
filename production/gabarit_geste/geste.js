@@ -94,7 +94,7 @@ GESTES.freins_abs = (() => {
   function route(t) {                                                      // par le pare-brise : neige, route, la voiture qui pile
     x.save(); x.beginPath(); x.moveTo(250, -10); x.lineTo(1090, -10); x.lineTo(1090, 470); x.lineTo(380, 690); x.closePath(); x.clip();
     const hz = 330;
-    x.fillStyle = lin(0, 0, 0, hz, [[0, '#b9c8d8'], [1, '#eef2f6']]); x.fillRect(200, -20, 900, hz + 20);
+    x.fillStyle = lin(0, 0, 0, hz, [[0, '#4d5f7e'], [0.7, '#c8a9a0'], [1, '#f0d2bf']]); x.fillRect(200, -20, 900, hz + 20);
     for (let k = 0; k < 9; k++) { const bx = 230 + k * 110 + 20 * rnd(k), bh = 40 + 60 * rnd(k + 3); poly([[bx, hz], [bx + 45, hz - bh], [bx + 90, hz]], '#8fa2b4'); }
     x.fillStyle = '#f6f8fa'; x.fillRect(200, hz, 900, 500);
     const vx = 760; poly([[vx - 40, hz], [vx + 40, hz], [vx + 520, 760], [vx - 520, 760]], lin(0, hz, 0, 760, [[0, '#9aa5b1'], [1, '#6f7a86']]));
@@ -166,6 +166,10 @@ GESTES.freins_abs = (() => {
     x.save(); x.translate(P.px, P.py); x.rotate(-P.a); rr(-26, -95, 40, 190, 14, '#24282e'); x.fillStyle = '#3c424b'; for (let k = 0; k < 6; k++) x.fillRect(-30, -80 + k * 30, 8, 16); x.restore();
     x.fillStyle = '#20242a'; x.beginPath(); x.arc(HX, HY, 30, 0, 7); x.fill();
     jambe(t, P);
+    // lueur rouge des feux stop de devant, qui entre par le pare-brise et baigne l'habitacle
+    x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = rad(760, 380, 40, 800, [[0, 'rgba(255,40,20,0.22)'], [1, 'rgba(255,40,20,0)']]); x.fillRect(-200, -200, W + 400, H + 400); x.restore();
+    // reflets nets sur le métal (bras de pédale, colonne) et l'ourlet de la semelle
+    { const Q = pedale(t); x.save(); x.translate(HX, HY); x.rotate(-Q.a); x.fillStyle = 'rgba(255,255,255,0.55)'; x.fillRect(-10, 30, 5, L - 80); x.restore(); }
     // lumière du jour qui tombe du pare-brise sur la jambe
     x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = lin(700, 600, 400, 1500, [[0, 'rgba(255,250,235,0.09)'], [1, 'rgba(255,250,235,0)']]);
     x.beginPath(); x.moveTo(420, 690); x.lineTo(1000, 520); x.lineTo(820, 1700); x.lineTo(150, 1700); x.closePath(); x.fill(); x.restore();
@@ -347,15 +351,22 @@ GESTES.plein_apres_declic = (() => {
     if (porte < 0.95) { x.save(); x.globalAlpha = 1 - porte; rr(600, 920, 230, 200, 30, lin(0, 920, 0, 1120, [[0, '#cf433b'], [1, '#9a1f22']])); x.restore(); }
   }
   function A(t, Pl) {
-    x.fillStyle = lin(0, 0, 0, H, [[0, '#7db8e6'], [0.45, '#d4e9f7'], [0.46, '#cfcac0'], [1, '#a9a49b']]); x.fillRect(-200, -200, W + 400, H + 400);
-    matiere(-200, 880, W + 400, 1300, 0.6);
+    x.fillStyle = lin(0, 0, 0, H, [[0, '#2c3a6a'], [0.3, '#b9708a'], [0.45, '#f2a46a'], [0.46, '#8d8a86'], [1, '#55524f']]); x.fillRect(-200, -200, W + 400, H + 400);
+    matiere(-200, 880, W + 400, 1300, 0.8);
     rr(-200, -200, W + 400, 380, 0, '#eeeeec'); x.fillStyle = '#fffbe8'; for (let k = 0; k < 4; k++) { x.save(); x.shadowColor = '#fff6c8'; x.shadowBlur = 40; rr(40 + k * 270, 40, 180, 40, 12, '#fffdf2'); x.restore(); }
     rr(-200, 170, W + 400, 80, 0, '#c8372d');
     pompe(t);
+    { x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = rad(220, 755, 30, 420, [[0, 'rgba(80,255,140,0.22)'], [1, 'rgba(80,255,140,0)']]); x.fillRect(-200, 300, 900, 900); x.restore(); }   // lueur verte du compteur
     const porte = IDS.indexOf(Pl.id) >= 4 ? 1 - sm(b0('fin') + 0.2, b0('fin') + 0.7, t) : 1;
     voiture(t, porte);
     const P = pistolet(t), g = gachette(t);
     main(t, P, g);
+    // les néons de l'auvent : cônes de lumière qui tombent sur la pompe et la portière
+    x.save(); x.globalCompositeOperation = 'lighter';
+    for (const cx of [190, 760]) { x.fillStyle = lin(0, 250, 0, 1700, [[0, 'rgba(255,244,214,0.30)'], [1, 'rgba(255,244,214,0)']]); x.beginPath(); x.moveTo(cx - 90, 250); x.lineTo(cx + 90, 250); x.lineTo(cx + 420, 1750); x.lineTo(cx - 420, 1750); x.closePath(); x.fill(); }
+    x.restore();
+    // reflets de l'auvent dans la peinture
+    x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = 'rgba(255,240,210,0.22)'; for (let k = 0; k < 3; k++) rr(560 + k * 190, 790, 120, 16, 8, 'rgba(255,240,210,0.22)'); x.restore();
     // déclic : éclat au bec ; clics en trop : éclats rouges
     const pf = (t0, col) => { const u = (t - t0) / 0.35; if (u > 0 && u < 1) anneau(NZ.x + 40, NZ.y - 30, 60 + 120 * u, 1 - u, col, 10); };
     pf(tDec, C.creme); clics.forEach(c => pf(c + 0.3, C.rouge));
@@ -365,13 +376,13 @@ GESTES.plein_apres_declic = (() => {
   // --- intérieur : réservoir plein, goulot, tube de vapeur ; l'essence en trop remonte au lieu d'entrer
   function B(t, Pl) {
     // la voiture rouge de côté (comme au plan A) ; une fenêtre d'écorché montre le réservoir dedans
-    x.fillStyle = lin(0, 0, 0, H, [[0, '#7db8e6'], [0.12, '#d4e9f7'], [0.13, '#cfcac0'], [1, '#a9a49b']]); x.fillRect(-200, -200, W + 400, H + 400);
+    x.fillStyle = lin(0, 0, 0, H, [[0, '#2c3a6a'], [0.08, '#b9708a'], [0.13, '#f2a46a'], [0.131, '#8d8a86'], [1, '#55524f']]); x.fillRect(-200, -200, W + 400, H + 400);
     x.fillStyle = lin(0, 200, 0, 1780, [[0, '#d8473f'], [0.3, '#b3262b'], [1, '#6d1216']]); x.beginPath(); x.moveTo(-200, 330); x.quadraticCurveTo(300, 170, 1300, 200); x.lineTo(1300, 1780); x.lineTo(-200, 1780); x.closePath(); x.fill();
     rr(-200, 250, 760, 130, 40, lin(0, 250, 0, 380, [[0, '#2a3440'], [1, '#55687c']]));
     x.fillStyle = 'rgba(255,255,255,0.3)'; x.beginPath(); x.moveTo(-200, 420); x.lineTo(1300, 380); x.lineTo(1300, 410); x.lineTo(-200, 450); x.closePath(); x.fill();
     x.fillStyle = '#111317'; x.beginPath(); x.arc(240, 1800, 280, Math.PI, 0); x.fill(); x.fillStyle = '#1b1d22'; x.beginPath(); x.arc(240, 1850, 220, 0, 7); x.fill(); x.fillStyle = '#9aa2ac'; x.beginPath(); x.arc(240, 1850, 120, 0, 7); x.fill();
     rr(860, 420, 150, 110, 24, '#2b2e33');                                   // la trappe, ouverte
-    x.save(); x.beginPath(); x.roundRect(70, 470, 940, 1210, 50); x.fillStyle = '#c9ced5'; x.fill(); x.clip(); matiere(70, 470, 940, 1210, 0.4); x.restore();
+    x.save(); x.beginPath(); x.roundRect(70, 470, 940, 1210, 50); x.fillStyle = lin(0, 470, 0, 1680, [[0, '#59616c'], [1, '#2e333a']]); x.fill(); x.clip(); matiere(70, 470, 940, 1210, 0.6); x.restore();
     x.save(); x.setLineDash([26, 16]); x.strokeStyle = C.orange; x.lineWidth = 9; x.beginPath(); x.roundRect(70, 470, 940, 1210, 50); x.stroke(); x.restore();
     const ve = verse(t) && Pl.id === 'B1', rel = sm(b0('relance') - 0.1, b0('relance') + 0.5, t);
     // réservoir
@@ -384,7 +395,8 @@ GESTES.plein_apres_declic = (() => {
     x.beginPath(); x.moveTo(TX, TY + TH); for (let px = TX; px <= TX + TW; px += 20) x.lineTo(px, lv + 6 * Math.sin(px * 0.03 + t * 5)); x.lineTo(TX + TW, TY + TH); x.closePath(); x.fill();
     x.fillStyle = 'rgba(255,255,255,0.55)'; for (let k = 0; k < 16; k++) { const by = TY + TH - ((t * 120 + rnd(k) * 500) % (TH - 60)), bx = TX + 60 + rnd(k + 4) * (TW - 120); x.beginPath(); x.arc(bx, by, 6 + 8 * rnd(k + 2), 0, 7); x.fill(); }
     x.restore();
-    texte('GAS TANK', TX + TW / 2 - 60, TY + TH / 2 + 30, 78, C.creme, 0.95); texte('FULL', TX + 120, TY + 90, 52, '#2a1a00', 0); { x.save(); x.fillStyle = 'rgba(40,20,0,0.85)'; rr(TX + 40, TY + 60, 170, 70, 18, 'rgba(40,20,0,0.85)'); x.restore(); texte('FULL', TX + 125, TY + 96, 50, C.or); }
+    texte('GAS TANK', TX + TW / 2 - 60, TY + TH - 75, 78, C.creme, 0.95); texte('FULL', TX + 120, TY + 90, 52, '#2a1a00', 0); { x.save(); x.fillStyle = 'rgba(40,20,0,0.85)'; rr(TX + 40, TY + 60, 170, 70, 18, 'rgba(40,20,0,0.85)'); x.restore(); texte('FULL', TX + 125, TY + 96, 50, C.or); }
+    { x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = rad(560, 1150, 60, 700, [[0, 'rgba(255,190,70,0.30)'], [1, 'rgba(255,190,70,0)']]); x.fillRect(0, 400, W, 1400); x.restore(); }   // l'essence luit
     // goulot : du réservoir (haut droite) jusqu'à la trappe, en haut à droite
     const g0 = [780, TY + 20], g1 = [930, 470];
     trait([g0, g1], 150, '#8b949e'); trait([g0, g1], 118, '#3a4048');
@@ -420,6 +432,7 @@ GESTES.plein_apres_declic = (() => {
   }
   return {
     foyer: () => [NZ.x - 120, NZ.y + 20],
+    lumiere: (t, Pl) => Pl.id[0] === 'B' ? [700, 900, 760] : Pl.id === 'A2' ? [380, 1120, 600] : [480, 980, 700],
     focusA: (t, Pl) => Pl.id === 'A2' ? { k: 1 + 0.6 * sm(b0('geste') + 0.2, b0('geste') + 0.9, t), cx: 380, cy: 1120 } : null,
     focusB: (t, Pl) => Pl.id === 'B2' ? { k: 1 + 0.9 * sm(b0('detail'), b0('detail') + 0.8, t), cx: 900, cy: 600 } : null,
     A, B,

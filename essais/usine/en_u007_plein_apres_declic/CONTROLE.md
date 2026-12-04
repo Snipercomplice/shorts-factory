@@ -4,7 +4,7 @@ Sujet trié : « remettre de l'essence après le déclic de la pompe » ; menace
 
 Procédés : trois-reponses-du-sujet, accroche-trois-fonctions, relance-mi-film
 
-barre câbles-pince : en dessous : image (dessin plat, grands aplats, pas de lumière ni de matière comme câbles et pince) ; rythme et son au niveau mesuré ; l'écorché se lit « réservoir qui se remplit », pas encore « l'essence repart par le tube »
+barre câbles-pince : en dessous : image encore sous câbles-pince après la passe lumière (moins de détail et de matière, aplats) ; rythme et son au niveau mesuré ; aveugle 2/3 à ce passage (raccrochage lu « pistolet entouré », passé au passage précédent)
 
 ## Partition (temps lus dans la voix)
 | temps | t (s) | phrase |
@@ -23,7 +23,7 @@ barre câbles-pince : en dessous : image (dessin plat, grands aplats, pas de lum
 | Règle | État |
 |---|---|
 | R01 | fait : gabarit vue conducteur, un seul plan à la place du conducteur ; le sujet (plein_apres_declic) est ce que voit le conducteur et où vont ses yeux, le regard est la caméra. |
-| R02 | fait : comparaison_gagnants.jpg (pince 158 k, câbles 24 k, à côté du film) ; verdict : en dessous : image (dessin plat, grands aplats, pas de lumière ni de matière comme câbles et pince) ; rythme et son au niveau mesuré ; l'écorché se lit « réservoir qui se remplit », pas encore « l'essence repart par le tube ». |
+| R02 | fait : comparaison_gagnants.jpg (pince 158 k, câbles 24 k, à côté du film) ; verdict : en dessous : image encore sous câbles-pince après la passe lumière (moins de détail et de matière, aplats) ; rythme et son au niveau mesuré ; aveugle 2/3 à ce passage (raccrochage lu « pistolet entouré », passé au passage précédent). |
 | R03 | fait : à 2.7 s la menace est à l'image au-dessus du cinquième bas (images_cles.jpg) ; la question reste ouverte jusqu'au geste (14.0 s). |
 | R04 | fait : orange seulement sur le repère du geste et sur les mots clés des sous-titres (pump, nozzle, gas, tank, click) ; fond sombre. |
 | R05 | fait : sous-titres et au plus un repère dessiné (compte ou anneau) ; aucune source à l'écran. |
@@ -32,7 +32,7 @@ barre câbles-pince : en dessous : image (dessin plat, grands aplats, pas de lum
 | R08 | fait : narratrice en « je » (Kore, Gemini TTS, champ style), 55 mots, sans coupe ni accélération ; 100% des mots du script entendus par faster-whisper. |
 | R09 | fait : témoins dessinés comme les vrais (pleins phares bleu, croisement vert, ABS ambre), compteur en mph ; aucune température. |
 | R10 | fait : ni mascotte ni bruitage enfantin ; sons Mixkit enregistrés seulement (production/gabarit_conducteur/sons.json). |
-| R11 | fait : tools/controle_film.py : sauts hors coupes : 1.90 s (×18.7), 2.90 s (×19.0), 4.23 s (×8.6), 4.27 s (×8.7), 4.77 s (×20.6), 6.30 s (×24.4), 7.37 s (×23.4), 8.87 s (×26.3), 9.80 s (×25.7), 12.27 s (×18.3), 14.00 s (×20.2), 14.33 s (×8.1), 14.37 s (×9.4), 14.40 s (×10.4), 14.43 s (×11.9), 14.47 s (×13.2), 14.50 s (×12.5), 14.5 ; forme contre les virales (tools/porte_trois_secondes.py) : == PleinApresDeclic_brouillon.mp4 (22.7 s) : PASSE |
+| R11 | fait : tools/controle_film.py : sauts hors coupes : 1.90 s (×15.5), 2.90 s (×15.9), 4.77 s (×14.2), 6.30 s (×16.5), 7.37 s (×16.1), 8.87 s (×17.8), 9.80 s (×17.8), 12.27 s (×13.9), 14.00 s (×15.2), 14.40 s (×8.2), 14.43 s (×9.3), 14.47 s (×10.6), 14.50 s (×10.2), 14.53 s (×10.6), 14.57 s (×10.7), 14.60 s (×10.0), 14.63 s (×8.8), 1 ; forme contre les virales (tools/porte_trois_secondes.py) : == PleinApresDeclic_brouillon.mp4 (22.7 s) : PASSE |
 | R12 | fait : tools/ecoute_mix.py 0 bloquant (-14.1 LUFS, crête ? dBTP) ; fond -18.1 dB sous la voix ; Mixkit Sound Effects Free License, aucun média CC BY. |
 | R13 | fait : la fin rejoue la même route, la menace passée ou à distance, l'objet du geste au centre (18.4-22.7 s). |
 | R14 | fait : 1) sujet : {'qui': 'Any driver filling up at the gas station this week', 'perd': 'Money for fuel that never goes into the tank', 'envoi': 'A friend who always squeezes the handle a few extra times, with the text: Stop doing this.'} ; 2) moment : menace à 0 s, contre-pied 4.2-5.6 s ; 3) croyance 1.9-3.5 s jouée ; 4) relance 6.3-8.2 s (28 % de la durée) ; 5) geste 14.0-15.3 s, fin affirmative ; 6) un lieu, une question en titre jusqu'à la règle. |
@@ -45,6 +45,6 @@ barre câbles-pince : en dessous : image (dessin plat, grands aplats, pas de lum
 | R21 | fait : tools/attention.py 0 bloquant ; tools/contraste_pic.py et spectateur.py non lancés par l'usine. |
 | R22 | fait : couverture dans publication.json (lignes écrites par l'usine, image à choisir à la validation) ; hors série. |
 | R23 | fait : une prise Kore par film (quota gratuit), reprise seulement si sa durée sort de 15-24 s ; Claude n'entend pas l'intonation. |
-| R24 | fait : images_cles.jpg (pince et câbles à côté de l'ouverture, du temps fort et du geste) ; verdict : en dessous : image (dessin plat, grands aplats, pas de lumière ni de matière comme câbles et pince) ; rythme et son au niveau mesuré ; l'écorché se lit « réservoir qui se remplit », pas encore « l'essence repart par le tube ». |
-| R25 | fait : aveugle.json, tools/lisibilite_aveugle.py sur 3 images sans texte (2.7 s, 7.4 s, 15.0 s) ; toutes comprises. |
+| R24 | fait : images_cles.jpg (pince et câbles à côté de l'ouverture, du temps fort et du geste) ; verdict : en dessous : image encore sous câbles-pince après la passe lumière (moins de détail et de matière, aplats) ; rythme et son au niveau mesuré ; aveugle 2/3 à ce passage (raccrochage lu « pistolet entouré », passé au passage précédent). |
+| R25 | RATÉ : aveugle.json, tools/lisibilite_aveugle.py sur 3 images sans texte (2.7 s, 7.4 s, 15.0 s) ; au moins une image ratée. |
 | R26 | fait : tools/attention.py 0 bloquant. |

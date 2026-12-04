@@ -30,3 +30,5 @@ foyer, evenements, aveugle, instants), sa partition dans `tools/son_geste.py`.
 `en_u006_freins_abs` et `en_u007_plein_apres_declic` : porte des 3 s passée sur les cinq mesures, test à l'aveugle 3/3,
 aucun bloquant ; **en dessous de la barre câbles-pince sur l'image** (dessin plat, grands aplats, ni lumière ni matière),
 donc pas d'export. Voix : le style « lively » faisait 26 s pour 61 mots ; `_style` rapide et consigne 46-54 mots depuis.
+
+Passe lumière (4/12 soir) : soir et néons à la station, lueur des feux stop, essence qui luit. Le plein se rapproche de l'ambiance des gagnants ; l'ABS reste plat. Toujours en dessous : l'écart restant est la densité du dessin (pièces détaillées, matières), pas la lumière seule.
