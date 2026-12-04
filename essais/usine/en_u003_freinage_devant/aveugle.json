@@ -5,18 +5,18 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u003_freinage_devant/img/t0_50.png",
    "attendu": "a driver | the car right in front has its brake lights on, very close, on a road in daylight | inside a car, driver's seat, daytime",
    "vu": {
-    "who": "driver",
-    "what": "Driving behind another car on a road.",
-    "where": "inside a car looking out through the windshield",
-    "focus": "the car ahead",
-    "meaning": "The image illustrates the perspective of driving on a road behind another vehicle.",
+    "who": "no people are visible",
+    "what": "A car is driving closely behind another car on a road at dusk.",
+    "where": "on a rural road lined with trees",
+    "focus": "the car ahead with its taillights on",
+    "meaning": "The image is asking you to evaluate safe following distances between vehicles.",
     "unclear": ""
    },
    "verdict": {
-    "who": true,
-    "what": false,
-    "where": true,
-    "why": "The viewer understood the general action of driving behind a car, but missed the specific key problem that the car directly ahead was very close with its brake lights on."
+    "who": false,
+    "what": true,
+    "where": false,
+    "why": "The viewer correctly identified the action of tailgating, but missed the perspective of being inside the driver's seat and misjudged the time of day."
    },
    "ok": false,
    "modeles": [
@@ -28,46 +28,46 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u003_freinage_devant/img/t4_46.png",
    "attendu": "a driver | the car in front is braking hard (red brake lights) and is very close, almost touching | inside a car, daytime road",
    "vu": {
-    "who": "no people visible",
-    "what": "driving behind another car on a road",
-    "where": "on a road lined with trees",
-    "focus": "the car ahead",
-    "meaning": "you are following another vehicle",
+    "who": "no people are visible",
+    "what": "A car is driving closely behind another vehicle on a road.",
+    "where": "on a road surrounded by trees during twilight",
+    "focus": "the text 'HOW CLOSE IS TOO CLOSE?' at the top",
+    "meaning": "The image is likely a quiz or educational graphic about safe following distances.",
     "unclear": ""
    },
    "verdict": {
     "who": false,
     "what": false,
-    "where": true,
-    "why": "The viewer missed the driver, failed to notice the critical action of hard braking/close proximity, and only correctly identified the road setting."
+    "where": false,
+    "why": "The viewer did not identify the driver viewpoint, missed the critical action of the car in front braking hard, and did not recognize the setting was from inside a car during the daytime."
    },
    "ok": false,
    "modeles": [
     "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-flash-latest"
    ]
   },
   {
-   "image": "/home/user/shorts-factory/essais/usine/en_u003_freinage_devant/img/t14_50.png",
-   "attendu": "a driver | the car in front is far ahead; an orange roadside pole and numbered circles count the seconds to the pole | inside a car, daytime road",
+   "image": "/home/user/shorts-factory/essais/usine/en_u003_freinage_devant/img/t12_74.png",
+   "attendu": "a driver | close-up of a roadside pole as the car ahead passes it; numbered circles count the seconds | on the road in daylight",
    "vu": {
-    "who": "no people visible",
-    "what": "driving a car on a road",
-    "where": "on a road",
-    "focus": "the numbered circles 1, 2, 3, 4",
-    "meaning": "it's a driving game or simulator",
-    "unclear": "the purpose of the numbered circles"
+    "who": "",
+    "what": "A white pole stands near a car on a road next to green fields.",
+    "where": "Outdoor road with trees and grass",
+    "focus": "The number 1 button at the bottom",
+    "meaning": "This is likely a game or app interface where the user needs to interact with the numbered buttons.",
+    "unclear": "The function or purpose of the numbers 1, 2, 3, 4 at the bottom"
    },
    "verdict": {
     "who": false,
     "what": false,
     "where": true,
-    "why": "The viewer missed the driver, failed to understand the safety distance/seconds-counting purpose of the pole and numbers, and correctly identified being on a road."
+    "why": "The viewer missed the driver and misinterpreted the counting circles as interactive game buttons rather than a measurement of time."
    },
    "ok": false,
    "modeles": [
     "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-3-flash-preview"
    ]
   }
  ]

@@ -5,41 +5,41 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u004_aquaplaning/img/t0_50.png",
    "attendu": "a driver | driving in heavy rain with water covering the road ahead | inside a car, driver's seat, rainy evening",
    "vu": {
-    "who": "driver",
-    "what": "A person is driving a car at night in the rain.",
-    "where": "inside a car on a road",
-    "focus": "the speedometer and dashboard",
-    "meaning": "The image illustrates driving in rainy nighttime conditions.",
+    "who": "none",
+    "what": "A car drives down a rainy highway toward a water puddle while a prompt asks whether to brake.",
+    "where": "inside a car driving along a rainy forest highway",
+    "focus": "the text box reading 'BRAKE OR NOT?'",
+    "meaning": "The image presents a driving safety question about how to handle driving through standing water in the rain.",
     "unclear": ""
    },
    "verdict": {
-    "who": true,
+    "who": false,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the action of driving through heavy rain at night, and being inside the car."
+    "why": "The viewer identified the action of driving on a flooded road from inside a car, but missed the presence of the driver."
    },
-   "ok": true,
+   "ok": false,
    "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-flash-latest",
+    "gemini-flash-latest"
    ]
   },
   {
    "image": "/home/user/shorts-factory/essais/usine/en_u004_aquaplaning/img/t5_22.png",
    "attendu": "a driver | the car skids sideways on the flooded road: the view is tilted, the steering wheel is turned and water sprays up | inside a car in heavy rain",
    "vu": {
-    "who": "an unseen driver",
-    "what": "A driver is steering a car on a rainy road at night.",
-    "where": "inside a car at night",
-    "focus": "the steering wheel and hands",
-    "meaning": "The image illustrates driving in difficult weather conditions at night.",
-    "unclear": ""
+    "who": "The driver",
+    "what": "A car is driving down a road during a rainstorm.",
+    "where": "Inside a car on a road",
+    "focus": "The text 'BRAKE OR NOT?' at the top of the windshield",
+    "meaning": "The image presents a driving scenario asking the viewer to decide whether to brake or not.",
+    "unclear": "The circular wave-like patterns on the road surface"
    },
    "verdict": {
     "who": true,
     "what": false,
     "where": true,
-    "why": "The viewer missed the key problem of the car skidding sideways on a flooded road."
+    "why": "The viewer missed the key action of the car skidding sideways on the flooded road, describing it merely as driving down a road."
    },
    "ok": false,
    "modeles": [
@@ -48,21 +48,21 @@
    ]
   },
   {
-   "image": "/home/user/shorts-factory/essais/usine/en_u004_aquaplaning/img/t13_58.png",
-   "attendu": "a driver | a close-up circle shows the foot lifted off the brake pedal while the hands hold the wheel steady | inside a car in heavy rain",
+   "image": "/home/user/shorts-factory/essais/usine/en_u004_aquaplaning/img/t13_03.png",
+   "attendu": "a driver | close-up of the pedals: the foot is off the brake and eases off the gas, the speedometer needle goes down slowly | inside a car",
    "vu": {
-    "who": "driver",
-    "what": "A driver is experiencing hydroplaning on a rainy road.",
-    "where": "inside a car",
-    "focus": "the pedal lifting up with an orange arrow in the upper right circular graphic",
-    "meaning": "The image wants you to understand that you should lift your foot off the accelerator when hydroplaning.",
-    "unclear": ""
+    "who": "none",
+    "what": "A car speedometer shows a speed around 42 next to a brake pedal and an accelerator pedal being pressed.",
+    "where": "in a vehicle dashboard UI or game",
+    "focus": "the speedometer dial with the red needle",
+    "meaning": "The image likely illustrates a driving scenario or a game mechanic involving vehicle speed and pedals.",
+    "unclear": "the tall brown and grey object next to the brake pedal"
    },
    "verdict": {
-    "who": true,
+    "who": false,
     "what": false,
     "where": true,
-    "why": "The viewer mistook the brake pedal action for an accelerator action during hydroplaning."
+    "why": "The viewer mistook the action of the pedals being released for being pressed, and the 'who' was not identified."
    },
    "ok": false,
    "modeles": [

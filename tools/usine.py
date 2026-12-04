@@ -4,6 +4,7 @@ un sujet en une ligne → un film fini sans intervention ; le tri des sujets res
 
   python3 tools/usine.py tout "phares d'en face qui aveuglent la nuit"   # tout, jusqu'au brouillon contrôlé
   python3 tools/usine.py lot sujets.txt                                  # une ligne = un sujet ; enchaîne `tout`
+                                      # s'arrête à la part du quota voix du jour (tools/quota_voix.py) ; reste → sujets.txt.reste
   python3 tools/usine.py ecrire "<sujet>" [--menace M] [--id ID]         # script + source vérifiée + plan
   python3 tools/usine.py voix ID          # voix Kore (Gemini TTS) + minutage mot à mot (faster-whisper) → temps du plan
   python3 tools/usine.py film ID          # film.html (gabarit) → muet.mp4 + timeline.json
@@ -288,8 +289,15 @@ Pace: brisk natural speaking speed, small breaths between sentences. Read only t
 """
 
 
+class QuotaVoix(Exception):
+    """Plus de prise gratuite pour l'usine aujourd'hui : le lot s'arrête et garde ses sujets pour demain."""
+
+
 def enregistrer(ep, sc, modeles):
     """Une prise Kore ; quota gratuit du jour épuisé sur un modèle (429/503) : modèle suivant, même voix."""
+    import quota_voix                                     # part du quota gratuit laissée à l'usine (h 4/12 : pas de voix payante)
+    for m in [m for m in modeles if quota_voix.restant_usine(m) <= 0]:
+        modeles.remove(m)
     for m in list(modeles):
         cible = ep
         if not m.startswith("gemini-3.8"):   # l'API Interactions (champ style) n'existe que pour 3.8 : profil écrit à la place
@@ -305,13 +313,13 @@ def enregistrer(ep, sc, modeles):
         if "429" in (r.stderr or "") or "503" in (r.stderr or ""):
             modeles.remove(m); continue
         raise Bloque(f"voix Kore ({m}) : " + (r.stderr or r.stdout)[-400:])
-    raise Bloque("voix Kore : quota gratuit du jour épuisé sur tous les modèles TTS")
+    raise QuotaVoix("voix Kore : part du quota gratuit laissée à l'usine épuisée pour aujourd'hui (tools/quota_voix.py)")
 
 
 def voix(ident, garder=False):
     ep, fd = episode(ident), dossier(ident)
     sc = lire_json(f"{ep}/script.json"); texte = " ".join(l["text"] for l in sc["lines"])
-    modeles = os.environ.get("USINE_VOIX_MODELES", "gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts").split(",")
+    modeles = os.environ.get("USINE_VOIX_MODELES", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts,gemini-3.8-flash-tts").split(",")
     for prise in range(3):
         if garder and prise == 0 and os.path.exists(f"{ep}/voix.mp3"):   # reprendre la prise déjà enregistrée (quota)
             m = sc.get("voix_modele", "?")
@@ -422,7 +430,10 @@ def controles(ident):
     res = {}
     res["attention"] = mesure([sys.executable, "tools/attention.py", f"{v}/muet.mp4", "--son", f"{fd}/mix.wav"])
     res["ecoute"] = mesure([sys.executable, "tools/ecoute_mix.py", brouillon, "--timeline", f"{fd}/timeline.json", "--voix", f"{fd}/voix/voix_montee.wav", "--json", f"{fd}/ecoute.json"])
-    res["controle_film"] = mesure([sys.executable, "tools/controle_film.py", brouillon])
+    coupes = ",".join(f"{e['t']:.3f}" for e in tl.get("events", []) if e["name"] == "coupe")   # coupes voulues (gros plan) : pas des sauts
+    res["controle_film"] = mesure([sys.executable, "tools/controle_film.py", brouillon] + (["--coupes", coupes] if coupes else []))
+    # forme mesurée contre les virales du créneau (h 4/12) : une porte échouée = pas de sortie
+    res["forme"] = mesure([sys.executable, "tools/porte_trois_secondes.py", brouillon, "--json", f"{fd}/forme.json"])
     # test à l'aveugle : trois images sans sous-titres, chacune avec ce qu'elle doit dire
     av = tl.get("aveugle") or {}
     inst, att = av.get("instants", []), av.get("attendu", [])
@@ -438,6 +449,7 @@ def controles(ident):
     ec = lire_json(f"{fd}/ecoute.json") if os.path.exists(f"{fd}/ecoute.json") else {}
     bloq["son"] = bool(ec.get("bloquants")) or not ec      # ecoute_mix.py sort 1 aussi pour de simples points à revoir
     bloq["aveugle"] = res["aveugle"][0] != 0
+    bloq["forme"] = res["forme"][0] != 0
     sonj = lire_json(f"{fd}/son.json")
     ecrire_controle(ident, plan, tl, res, ec, sonj, inst)
     r = {"id": ident, "brouillon": brouillon, "bloquants": [k for k, b in bloq.items() if b],
@@ -475,10 +487,10 @@ def ecrire_controle(ident, plan, tl, res, ec, sonj, inst):
         ("R08", f"fait : narratrice en « je » (Kore, Gemini TTS, champ style), {mots} mots, sans coupe ni accélération ; {lire_json(f'{fd}/voix/mots.json')['part_retrouvee']:.0%} des mots du script entendus par faster-whisper."),
         ("R09", "fait : témoins dessinés comme les vrais (pleins phares bleu, croisement vert, ABS ambre), compteur en mph ; aucune température."),
         ("R10", "fait : ni mascotte ni bruitage enfantin ; sons Mixkit enregistrés seulement (production/gabarit_conducteur/sons.json)."),
-        ("R11", "fait : tools/controle_film.py : " + " ; ".join(l.strip() for l in cf[-3:])[:300]),
+        ("R11", "fait : tools/controle_film.py : " + " ; ".join(l.strip() for l in cf[-3:])[:300] + " ; forme contre les virales (tools/porte_trois_secondes.py) : " + (res["forme"][1].strip().splitlines() or ["?"])[0][:120]),
         ("R12", f"fait : tools/ecoute_mix.py {ecb} ({lufs} LUFS, crête {tp} dBTP) ; fond {sonj['fond_sous_voix_db']} dB sous la voix ; Mixkit Sound Effects Free License, aucun média CC BY."),
         ("R13", f"fait : la fin rejoue la même route, la menace passée ou à distance, l'objet du geste au centre ({B['fin'][0]:.1f}-{dur:.1f} s)."),
-        ("R14", f"fait : 1) sujet : {plan.get('trois_reponses')} ; 2) moment : menace à 0 s, contre-pied {tab('contre_pied')} s ; 3) croyance {tab('croyance')} s jouée ; 4) relance {tab('relance')} s ({rel:.0f} % de la durée) ; 5) geste {tab('geste')} s, fin affirmative ; 6) un lieu, aucun titre."),
+        ("R14", f"fait : 1) sujet : {plan.get('trois_reponses')} ; 2) moment : menace à 0 s, contre-pied {tab('contre_pied')} s ; 3) croyance {tab('croyance')} s jouée ; 4) relance {tab('relance')} s ({rel:.0f} % de la durée) ; 5) geste {tab('geste')} s, fin affirmative ; 6) un lieu, une question en titre jusqu'à la règle."),
         ("R15", "fait : brouillon de l'usine, jamais programmé par elle ; la publication est une décision à part (statut.json reste hors video_validee)."),
         ("R16", f"sans objet : pas de pitch à part ; le sujet d'une ligne trié par h (« {plan['sujet']} ») tient lieu de pitch, script écrit par l'usine."),
         ("R17", "fait : le geste se voit dans le plan (regard qui se déplace, manette, mains sur le volant ou compte sur un repère), repère orange sur l'objet du geste."),
@@ -512,6 +524,8 @@ def valider(ident, barre):
     c = c.replace("| R02 | à juger :", "| R02 | fait :").replace("| R24 | à juger :", "| R24 | fait :")
     open(f"{fd}/CONTROLE.md", "w").write(c)
     st = lire_json(f"{ep}/statut.json"); st["barre_cables_pince"] = barre
+    if au_niveau and st.get("bloquants"):                 # porte de forme, aveugle, son : un bloquant = pas d'export (h 4/12)
+        raise Bloque("bloquants restants : " + ", ".join(st["bloquants"]) + " ; « au niveau » ne suffit pas")
     if not au_niveau:
         st["etape"] = "refuse_barre"; ecrire_json(f"{ep}/statut.json", st)
         print(f"{ident} : en dessous de la barre, ne sort pas"); return
@@ -530,6 +544,11 @@ def tout(sujet, menace=None):
         ident = ecrire(sujet, menace)
         voix(ident); film(ident); son(ident)
         return controles(ident)
+    except QuotaVoix as e:
+        print(f"EN ATTENTE ({ident or sujet}) : {e}")
+        if ident and os.path.exists(episode(ident)):
+            ecrire_json(f"{episode(ident)}/statut.json", {"etape": "attente_voix", "raison": str(e), "sujet": sujet})
+        raise
     except Bloque as e:
         print(f"BLOQUÉ ({ident or sujet}) : {e}")
         if ident and os.path.exists(episode(ident)):
@@ -576,7 +595,15 @@ def main(a):
         if cmd == "tout":
             r = tout(a[1], opt("--menace")); return 1 if r.get("bloque") or r.get("bloquants") else 0
         if cmd == "lot":
-            out = [tout(l.strip()) for l in open(a[1], encoding="utf-8") if l.strip() and not l.startswith("#")]
+            sujets, out = [l.strip() for l in open(a[1], encoding="utf-8") if l.strip() and not l.startswith("#")], []
+            for k, suj in enumerate(sujets):              # s'arrête quand la part du quota voix du jour est prise
+                try:
+                    out.append(tout(suj))
+                except QuotaVoix as e:
+                    reste = a[1] + ".reste"
+                    open(reste, "w", encoding="utf-8").write("\n".join(sujets[k:]) + "\n")
+                    print(f"quota voix du jour atteint après {k} film(s) ; {len(sujets) - k} sujet(s) gardés dans {reste} (relancer demain)")
+                    break
             ecrire_json(os.path.join(VIDEOS, f"lot_{datetime.datetime.now():%Y%m%d_%H%M}.json"), out)
             for r in out:
                 print(r.get("id"), "BLOQUÉ " + r["bloque"] if r.get("bloque") else ("bloquants : " + ", ".join(r["bloquants"]) if r.get("bloquants") else "prêt à juger"))
@@ -589,6 +616,8 @@ def main(a):
             globals()[cmd](a[1]); return 0
         if cmd == "valider":
             valider(a[1], opt("--barre")); return 0
+    except QuotaVoix as e:
+        print(f"EN ATTENTE : {e}"); return 3
     except Bloque as e:
         print(f"BLOQUÉ : {e}"); return 1
     print(__doc__); return 2

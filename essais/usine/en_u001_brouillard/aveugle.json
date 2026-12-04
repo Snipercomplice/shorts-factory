@@ -5,69 +5,69 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u001_brouillard/img/t0_50.png",
    "attendu": "a driver at night | driving into thick fog on a dark road | inside a car, driver's seat, at night",
    "vu": {
-    "who": "driver",
-    "what": "A driver is looking out over a car's dashboard at a foggy road.",
-    "where": "inside a car",
-    "focus": "the steering wheel and hands",
-    "meaning": "The image illustrates driving in difficult foggy conditions.",
+    "who": "No one is visible; it is a first-person view from a driver's seat.",
+    "what": "A vehicle is driving on a road through thick fog with headlights visible.",
+    "where": "On a road or highway during foggy weather.",
+    "focus": "The text box at the top that reads 'HIGH BEAMS IN FOG?'.",
+    "meaning": "The image is asking a question about the safety or effectiveness of using high beams while driving in fog.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the action of driving into fog, and the location inside the car."
+    "why": "The viewer correctly identified the driver's perspective, the action of driving through thick fog, and the setting on a road."
    },
    "ok": true,
    "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-3-flash-preview",
+    "gemini-3-flash-preview"
    ]
   },
   {
    "image": "/home/user/shorts-factory/essais/usine/en_u001_brouillard/img/t5_42.png",
    "attendu": "a driver at night | high beams on in the fog: a bright white glare fills the windshield and the road disappears | inside a car in fog",
    "vu": {
-    "who": "driver",
-    "what": "A driver's view from inside a car facing intense oncoming light or fog.",
-    "where": "inside a car",
-    "focus": "the highlighted circular inset in the upper right showing car headlight settings",
-    "meaning": "The image demonstrates how adjusting headlight settings affects visibility in difficult driving conditions.",
-    "unclear": "the exact function indicated by the circular graphic with blue icons"
+    "who": "A driver",
+    "what": "A driver is using high beams while driving in fog, resulting in a blinding white glare.",
+    "where": "Inside a vehicle looking out the windshield.",
+    "focus": "The bright white glare filling the windshield.",
+    "meaning": "High beams should not be used in fog because they reflect light back at the driver, reducing visibility.",
+    "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the blinding glare on the windshield due to fog/light, and the location inside the car."
+    "why": "The viewer correctly identified the driver, the use of high beams in fog causing glare, and the location inside the vehicle."
    },
    "ok": true,
    "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-3-flash-preview",
+    "gemini-3-flash-preview"
    ]
   },
   {
-   "image": "/home/user/shorts-factory/essais/usine/en_u001_brouillard/img/t16_88.png",
-   "attendu": "a driver at night | a close-up circle shows a hand on the headlight stalk and the green low-beam symbol; the road ahead is visible again in the fog | inside a car in fog",
+   "image": "/home/user/shorts-factory/essais/usine/en_u001_brouillard/img/t16_33.png",
+   "attendu": "a driver at night | close-up of a hand pulling the headlight stalk, a big green low-beam symbol lit on the dashboard | inside a car in fog",
    "vu": {
-    "who": "no people visible",
-    "what": "A first-person perspective shows driving in foggy conditions with highlighted high beams.",
-    "where": "inside a car on a road",
-    "focus": "the glowing orange inset circle showing high beam controls",
-    "meaning": "The image demonstrates the use of high beam headlights in foggy driving conditions.",
+    "who": "A hand",
+    "what": "A hand is manipulating a control lever while a green light symbol glows on a dashboard.",
+    "where": "Inside a vehicle",
+    "focus": "The green illuminated headlight symbol",
+    "meaning": "The image demonstrates how to activate a specific lighting function in a car using the control stalk.",
     "unclear": ""
    },
    "verdict": {
     "who": false,
-    "what": false,
-    "where": true,
-    "why": "The viewer missed the driver, mistook the low-beam for high beams, but correctly identified being inside a car in fog."
+    "what": true,
+    "where": false,
+    "why": "The viewer identified the action and dashboard light well, but missed that the person is a driver at night and that the car is in fog."
    },
    "ok": false,
    "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-3-flash-preview",
+    "gemini-flash-latest"
    ]
   }
  ]

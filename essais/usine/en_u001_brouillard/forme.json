@@ -1,0 +1,48 @@
+{
+ "/mnt/project-files/videos/usine/en_u001_brouillard/Brouillard_brouillon.mp4": {
+  "duree": 23.7,
+  "mouvement_0_3s": 1.659,
+  "changements_par_s": 0.89,
+  "luminosite": 0.41,
+  "part_arret": 0.047,
+  "sauts_regard_10s": 2.1,
+  "portes": [
+   {
+    "mesure": "mouvement_0_3s",
+    "valeur": 1.659,
+    "seuil": ">= 0.69",
+    "ok": true,
+    "repere": "virales p25 0,69 (médiane 1,12) ; phares publiés 0,66"
+   },
+   {
+    "mesure": "changements_par_s",
+    "valeur": 0.89,
+    "seuil": ">= 0.65",
+    "ok": true,
+    "repere": "virales p25 0,65 (médiane 0,92) ; phares publiés 0,30"
+   },
+   {
+    "mesure": "luminosite",
+    "valeur": 0.41,
+    "seuil": ">= 0.33",
+    "ok": true,
+    "repere": "virales p25 0,33 (médiane 0,39) ; phares publiés 0,23"
+   },
+   {
+    "mesure": "part_arret",
+    "valeur": 0.047,
+    "seuil": "<= 0.11",
+    "ok": true,
+    "repere": "virales p75 0,11 (médiane 0,05)"
+   },
+   {
+    "mesure": "sauts_regard_10s",
+    "valeur": 2.1,
+    "seuil": "<= 8.0",
+    "ok": true,
+    "repere": "câbles 7,5 ; phares publiés 21,4"
+   }
+  ],
+  "ok": true
+ }
+}

@@ -6,7 +6,8 @@ conducteur, plan unique, 20 s). Barre exigée (h 19:12) : chaque film au moins a
 son et rythme.
 
 ## Ce qui est figé
-- **Un plan** : la place du conducteur, le regard est la caméra. Route à deux voies, glissière, poteaux, arbres, panneaux ;
+- **Deux plans** : la place du conducteur (le regard est la caméra), puis un gros plan plein cadre de l'objet du geste
+  pendant la règle et le geste (manette et témoin, pédales et compteur, poteau et compte, ligne de rive). Route à deux voies, glissière, poteaux, arbres, panneaux ;
   tableau de bord à deux cadrans et trois témoins dessinés comme les vrais ; mains sur le volant ; grain et vignette.
 - **Neuf phrases à rôle fixe** (`menaces.json` → `temps`) : ouverture (la menace est là à 0 s), croyance (le mauvais réflexe
   en « je »), contre-pied, relance, conséquence, règle, geste, détail, fin. Les instants du film sont lus dans la voix,
@@ -37,9 +38,12 @@ CONTROLE.md, planches, aveugle.json, ecoute.json, rapport.json), vidéos dans `/
 L'usine ne publie rien : `statut.json` reste en `brouillon_usine`, `pret_publication` après validation, jamais `video_validee`.
 
 ## Limites connues (3/12)
-- **Quota voix** : le modèle TTS habituel (gemini-3.8-flash-tts) a environ 10 requêtes gratuites par jour, partagées avec
-  les autres fils ; l'usine passe ensuite à gemini-3.1-flash-tts-preview puis 2.5 (même voix Kore, profil écrit). Le 3/12,
-  3.8 était épuisé à 18:30 UTC. C'est la limite du volume, avant le rendu (≈ 1 min par film) et l'écriture.
+- **Quota voix (h 4/12 : pas de voix payante)** : environ 10 prises gratuites par jour et par modèle, partagées entre fils,
+  remises à zéro à minuit heure du Pacifique (9 h à Bruxelles). Chaque requête est notée dans
+  `/mnt/project-files/voix_quota.jsonl` par `tools/voix_gemini.py` ; `python3 tools/quota_voix.py` donne le tableau du jour.
+  Partage : gemini-3.8-flash-tts (voix avec consigne de jeu) reste aux Reels faits main ; l'usine prend au plus 7 prises
+  sur 3.1 et 7 sur 2.5, soit 14 prises, environ 8 à 10 films par jour à 1,5 prise par film. `lot` s'arrête seul à cette
+  limite et garde les sujets restants dans `sujets.txt.reste`.
 - **Écriture** : les modèles Gemini « flash » étaient épuisés le 3/12 ; « flash-lite » écrit, avec un exemple de ton et des
   portes par le code. Le texte reste plus plat que celui écrit à la main.
 - **Barre câbles-pince** : jugée à l'œil sur `comparaison_gagnants.jpg` à la validation ; l'usine ne l'écrit pas elle-même.

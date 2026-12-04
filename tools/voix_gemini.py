@@ -22,8 +22,12 @@ le script passe par l'API Interactions : texte = transcription mot pour mot (bal
 La clé n'est jamais dans le code : depuis le cloud, le proxy injecte l'en-tête x-goog-api-key.
 Ailleurs, définir GEMINI_API_KEY. Pas de graine : chaque appel varie un peu, ne relancer que si la prise
 est mauvaise (contrôle : tools/qa_voice.py puis écoute). Quota gratuit capricieux (429/502).
+
+Registre des prises (4/12, h refuse la voix payante : ≈ 10 prises gratuites par jour et par modèle, partagées entre fils) :
+chaque requête est notée dans /mnt/project-files/voix_quota.jsonl (build/voix_quota.jsonl hors projet), jour du quota
+= jour à Los Angeles (remise à zéro à minuit, heure du Pacifique). Lecture : python3 tools/quota_voix.py.
 """
-import base64, io, json, os, subprocess, sys, tempfile, urllib.request, wave
+import base64, datetime, io, json, os, subprocess, sys, tempfile, urllib.error, urllib.request, wave
 
 # VOIX_MODELE=gemini-2.5-flash-preview-tts : repli quand le quota gratuit du jour (10 requêtes/modèle) est épuisé (14/11)
 VOICE, MODEL = os.environ.get("VOIX_NOM", "Kore"), os.environ.get("VOIX_MODELE", "gemini-3.8-flash-tts")
@@ -141,6 +145,28 @@ quietly and smug. Never robotic, never a sales voice. Read only the transcript, 
 """}
 
 
+def registre(ep, issue):
+    """Une ligne par requête TTS dans le registre partagé (lu par tools/quota_voix.py et tools/usine.py)."""
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.datetime.now(datetime.timezone.utc)
+        d = "/mnt/project-files" if os.path.isdir("/mnt/project-files") else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "build")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "voix_quota.jsonl"), "a") as f:
+            f.write(json.dumps({"t": now.isoformat(timespec="seconds"), "jour": now.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat(),
+                                "modele": MODEL, "voix": VOICE, "dossier": ep, "issue": issue}) + "\n")
+    except Exception as e:   # le registre ne doit jamais casser une prise
+        print("registre des prises : " + str(e), file=sys.stderr)
+
+
+def appel(req, ep):
+    try:
+        r = json.load(urllib.request.urlopen(req, timeout=180))
+    except urllib.error.HTTPError as e:
+        registre(ep, str(e.code)); raise
+    registre(ep, "ok"); return r
+
+
 def lignes(script, tiktok):
     # Lignes TikTok : [{"after": key, "text": …}] (ép. 7-10) ou "lines_tiktok_apres_<key>": [texte, …] (ép. 6)
     ajouts = {}
@@ -181,7 +207,7 @@ def main():
                 "generation_config": {"speech_config": [{"voice": VOICE}]}}
         req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
-        r = json.load(urllib.request.urlopen(req, timeout=180))
+        r = appel(req, ep)
         aud = [c for st in r.get("steps", []) if st.get("type") == "model_output" for c in st.get("content", []) if c.get("type") == "audio"]
         return ecrire(ep, tiktok, base64.b64decode(aud[-1]["data"]))
     speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}
@@ -194,7 +220,7 @@ def main():
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "x")})
-    r = json.load(urllib.request.urlopen(req, timeout=180))
+    r = appel(req, ep)
     return ecrire(ep, tiktok, base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]))
 
 

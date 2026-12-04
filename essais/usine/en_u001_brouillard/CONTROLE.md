@@ -1,10 +1,10 @@
-# Contrôle · usine, gabarit vue conducteur · en_u001_brouillard · 03/12/2026
+# Contrôle · usine, gabarit vue conducteur · en_u001_brouillard · 04/12/2026
 
 Sujet trié : « le brouillard la nuit : allumer ses pleins phares pour mieux voir » ; menace brouillard ; film 23.7 s, 30 i/s, 1080×1920, un seul plan. Écrit par tools/usine.py ; rien ici n'est publié par l'usine.
 
 Procédés : trois-reponses-du-sujet, accroche-trois-fonctions, relance-mi-film
 
-barre câbles-pince : en dessous : mur blanc lisible, geste réduit à une loupe trop petite (2e passe)
+barre câbles-pince : à juger (tools/usine.py valider)
 
 ## Partition (temps lus dans la voix)
 | temps | t (s) | phrase |
@@ -23,7 +23,7 @@ barre câbles-pince : en dessous : mur blanc lisible, geste réduit à une loupe
 | Règle | État |
 |---|---|
 | R01 | fait : gabarit vue conducteur, un seul plan à la place du conducteur ; le sujet (brouillard) est ce que voit le conducteur et où vont ses yeux, le regard est la caméra. |
-| R02 | fait : comparaison_gagnants.jpg (pince 158 k, câbles 24 k, à côté du film) ; verdict : en dessous : mur blanc lisible, geste réduit à une loupe trop petite (2e passe). |
+| R02 | à juger : comparaison_gagnants.jpg (pince 158 k, câbles 24 k, à côté du film) ; verdict : à juger (tools/usine.py valider). |
 | R03 | fait : à 0.5 s la menace est à l'image au-dessus du cinquième bas (images_cles.jpg) ; la question reste ouverte jusqu'au geste (15.5 s). |
 | R04 | fait : orange seulement sur le repère du geste et sur les mots clés des sous-titres (fog, high beams, low-beam headlights, glare) ; fond sombre. |
 | R05 | fait : sous-titres et au plus un repère dessiné (compte ou anneau) ; aucune source à l'écran. |
@@ -32,10 +32,10 @@ barre câbles-pince : en dessous : mur blanc lisible, geste réduit à une loupe
 | R08 | fait : narratrice en « je » (Kore, Gemini TTS, champ style), 59 mots, sans coupe ni accélération ; 97% des mots du script entendus par faster-whisper. |
 | R09 | fait : témoins dessinés comme les vrais (pleins phares bleu, croisement vert, ABS ambre), compteur en mph ; aucune température. |
 | R10 | fait : ni mascotte ni bruitage enfantin ; sons Mixkit enregistrés seulement (production/gabarit_conducteur/sons.json). |
-| R11 | fait : tools/controle_film.py : sauts hors coupes : 14.90 s (×8.0), 14.93 s (×9.5), 14.97 s (×11.3), 15.00 s (×12.9), 15.03 s (×13.0), 15.07 s (×12.3), 15.10 s (×12.3), 15.13 s (×11.3), 15.17 s (×10.3), 15.20 s (×9.8), 15.23 s (×8.1), 23.47 s (×11.0), 23.50 s (×17.9), 23.53 s (×20.1), 23.57 s (×20.9), 23.60 s (×18.2) ; images figé |
+| R11 | fait : tools/controle_film.py : sauts hors coupes : 1.47 s (×13.8), 2.60 s (×14.8), 3.50 s (×14.8), 4.83 s (×26.1), 5.97 s (×24.1), 7.90 s (×27.3), 9.27 s (×24.9), 10.47 s (×26.0), 11.13 s (×24.5), 13.57 s (×14.0), 15.50 s (×13.7), 17.43 s (×16.2), 18.13 s (×14.7), 19.20 s (×15.4), 20.50 s (×15.8), 21.57 s (×15.8), 23.50 s (×11.9) ; forme contre les virales (tools/porte_trois_secondes.py) : == Brouillard_brouillon.mp4 (23.7 s) : PASSE |
 | R12 | fait : tools/ecoute_mix.py 0 bloquant (-14.0 LUFS, crête ? dBTP) ; fond -18.5 dB sous la voix ; Mixkit Sound Effects Free License, aucun média CC BY. |
 | R13 | fait : la fin rejoue la même route, la menace passée ou à distance, l'objet du geste au centre (20.5-23.7 s). |
-| R14 | fait : 1) sujet : {'qui': 'A commuter driving late at night through unexpected heavy fog.', 'perd': 'Visibility, reaction time, and safety.', 'envoi': 'A friend who frequently drives late at night, with the message: "Watch out for this in the fog."'} ; 2) moment : menace à 0 s, contre-pied 4.8-6.7 s ; 3) croyance 2.6-4.1 s jouée ; 4) relance 7.9-9.7 s (33 % de la durée) ; 5) geste 15.5-16.9 s, fin affirmative ; 6) un lieu, aucun titre. |
+| R14 | fait : 1) sujet : {'qui': 'A commuter driving late at night through unexpected heavy fog.', 'perd': 'Visibility, reaction time, and safety.', 'envoi': 'A friend who frequently drives late at night, with the message: "Watch out for this in the fog."'} ; 2) moment : menace à 0 s, contre-pied 4.8-6.7 s ; 3) croyance 2.6-4.1 s jouée ; 4) relance 7.9-9.7 s (33 % de la durée) ; 5) geste 15.5-16.9 s, fin affirmative ; 6) un lieu, une question en titre jusqu'à la règle. |
 | R15 | fait : brouillon de l'usine, jamais programmé par elle ; la publication est une décision à part (statut.json reste hors video_validee). |
 | R16 | sans objet : pas de pitch à part ; le sujet d'une ligne trié par h (« le brouillard la nuit : allumer ses pleins phares pour mieux voir ») tient lieu de pitch, script écrit par l'usine. |
 | R17 | fait : le geste se voit dans le plan (regard qui se déplace, manette, mains sur le volant ou compte sur un repère), repère orange sur l'objet du geste. |
@@ -45,6 +45,6 @@ barre câbles-pince : en dessous : mur blanc lisible, geste réduit à une loupe
 | R21 | fait : tools/attention.py 0 bloquant ; tools/contraste_pic.py et spectateur.py non lancés par l'usine. |
 | R22 | fait : couverture dans publication.json (lignes écrites par l'usine, image à choisir à la validation) ; hors série. |
 | R23 | fait : une prise Kore par film (quota gratuit), reprise seulement si sa durée sort de 15-24 s ; Claude n'entend pas l'intonation. |
-| R24 | fait : images_cles.jpg (pince et câbles à côté de l'ouverture, du temps fort et du geste) ; verdict : en dessous : mur blanc lisible, geste réduit à une loupe trop petite (2e passe). |
-| R25 | RATÉ : aveugle.json, tools/lisibilite_aveugle.py sur 3 images sans texte (0.5 s, 5.4 s, 16.9 s) ; au moins une image ratée. |
+| R24 | à juger : images_cles.jpg (pince et câbles à côté de l'ouverture, du temps fort et du geste) ; verdict : à juger (tools/usine.py valider). |
+| R25 | RATÉ : aveugle.json, tools/lisibilite_aveugle.py sur 3 images sans texte (0.5 s, 5.4 s, 16.3 s) ; au moins une image ratée. |
 | R26 | fait : tools/attention.py 0 bloquant. |

@@ -1,5 +1,6 @@
 // Gabarit « vue conducteur » (usine à Reels, 3/12/2026) : moteur Canvas commun à tous les films du gabarit.
-// Un seul plan, à la place du conducteur ; le regard est la caméra. Base : le Reel des phares (en_ep111_glare,
+// Deux plans : la place du conducteur (le regard est la caméra), puis un gros plan plein cadre de l'objet du geste
+// pendant la règle et le geste (grosPlan, ajouté le 3/12 au soir). Base : le Reel des phares (en_ep111_glare,
 // essais/phares_en_face/film.html), enrichi (arbres, glissière, panneaux, météo, tableau de bord détaillé) pour
 // tenir la barre câbles-pince sur le décor.
 //
@@ -33,8 +34,8 @@ const F = 900, EYE = 1.2, HZ0 = 600, DY = 170, NC = PLAN.compte_secondes || 4;
 
 // ---------------- décors : ciel, sol, couleurs selon l'heure
 const DECORS = {
-  nuit: { ciel: ['#02040a', '#0b1424'], sol: '#04060b', route: '#10141b', bas: '#080a0f', arbre: [5, 8, 14], etoiles: 1, phares: 1, lumCockpit: 0.0 },
-  crepuscule: { ciel: ['#1c2438', '#4c5670'], sol: '#14181f', route: '#23272e', bas: '#191c22', arbre: [16, 20, 28], etoiles: 0, phares: 0.6, lumCockpit: 0.25 },
+  nuit: { ciel: ['#0d1a33', '#2c4066'], sol: '#121a26', route: '#262d38', bas: '#1a202a', arbre: [16, 24, 40], etoiles: 1, phares: 1, lumCockpit: 0.3 },
+  crepuscule: { ciel: ['#5a6a8c', '#b4bfd4'], sol: '#424a56', route: '#58606c', bas: '#474d57', arbre: [52, 64, 82], etoiles: 0, phares: 0.6, lumCockpit: 0.25 },
   jour: { ciel: ['#3f7cc4', '#b9d4ee'], sol: '#4a5a3c', route: '#4b5058', bas: '#5a5d55', arbre: [34, 46, 40], etoiles: 0, phares: 0, lumCockpit: 0.7 },
 };
 
@@ -61,7 +62,7 @@ MENACES.phares_en_face = {
     s.hb = sm(T.rel1 - 0.05, T.rel1 + 0.03, t) * (1 - sm(T.reg1, T.reg1 + 0.08, t));
     s.his = 1.15 * sm(T.rel2 - 0.2, T.rel2 + 0.9, t) * (1 - sm(T.reg1 + 0.3, T.geste + 1.0, t));
     const u = cl(t / T.pass);
-    s.zo = t < T.pass ? 2.2 + 258 * Math.pow(1 - u, 1.55) : 2.2 - (t - T.pass) * 30;
+    s.zo = t < T.pass ? 2.2 + 110 * Math.pow(1 - u, 1.3) : 2.2 - (t - T.pass) * 30;
     s.xo = -3.6 + s.ox + s.his + 0.18 * Math.sin(t * 7.3) * sm(T.rel2, T.rel2 + 0.4, t) * (1 - sm(b0('regle'), T.geste, t));
     s.I = t < T.pass ? 0.22 + 0.78 * Math.pow(cl(1 - s.zo / 260), 1.6) : 0;
     s.veil = s.I * (0.22 + 0.78 * s.stare) * (1 - 0.55 * s.look);
@@ -88,8 +89,8 @@ MENACES.phares_en_face = {
   evenements: (s) => [['tension_pic', b0('contre_pied') + 0.5], ['clac', b1('relance') - 0.05], ['klaxon', b0('relance2') + 0.45], ['clac', b1('regle')], ['regard', b0('geste') + 0.45], ['passage', s.T ? b0('fin') + 0.45 * (b1('fin') - b0('fin')) : b0('fin')]],
   aveugle: ["a driver at night | blinding oncoming headlights on a dark two-lane road | inside a car, driver's seat, at night",
             "a driver at night | the oncoming headlights glare so bright the road disappears in white | inside a car at night",
-            "a driver at night | the driver looks at the white line on the right edge of the lane, the oncoming car is blurred aside | inside a car at night"],
-  instants: (s) => [0.5, b0('contre_pied') + 0.6, b0('geste') + 1.4],
+            "a driver at night | close-up of the white line on the right edge of the lane, an orange arrow follows it; the oncoming headlights are blurred in the corner | on the road at night"],
+  instants: (s) => [0.5, b0('contre_pied') + 0.6, b0('geste') + 0.6 * (b1('geste') - b0('geste'))],
 };
 
 // 2. Brouillard : les pleins phares font un mur blanc
@@ -162,8 +163,8 @@ MENACES.brouillard = {
   evenements: (s) => [['clac', b1('croyance') - 0.21], ['tension_pic', b0('contre_pied') + 0.5], ['camion', b0('relance') + 0.2], ['klaxon', b0('relance2') + 0.3], ['clac', b1('regle') - 0.06], ['regard', b0('geste') + 0.45]],
   aveugle: ["a driver at night | driving into thick fog on a dark road | inside a car, driver's seat, at night",
             "a driver at night | high beams on in the fog: a bright white glare fills the windshield and the road disappears | inside a car in fog",
-            "a driver at night | a close-up circle shows a hand on the headlight stalk and the green low-beam symbol; the road ahead is visible again in the fog | inside a car in fog"],
-  instants: (s) => [0.5, b0('contre_pied') + 0.6, b0('geste') + 1.4],
+            "a driver at night | close-up of a hand pulling the headlight stalk, a big green low-beam symbol lit on the dashboard | inside a car in fog"],
+  instants: (s) => [0.5, b0('contre_pied') + 0.6, b0('geste') + 0.6 * (b1('geste') - b0('geste'))],
 };
 
 // 3. Pluie et aquaplaning : freiner ou braquer aggrave la glisse
@@ -193,7 +194,7 @@ MENACES.aquaplaning = {
     s.zoom = { k: 1 + 0.12 * glisse, cx: 540, cy: 760 };
     s.cast = { rgb: '150,175,215', a: 0.18 };
     s.lum = 0.15;
-    s.cible = (R) => P({ ...R, vx: 540, hz: HZ0, roll: 0 }, 0, 0, 80);
+    s.cible = (R) => P({ ...R, vx: 540, hz: HZ0, roll: 0 }, 0, 0, 15);
   },
   monde(R, s, t) {
     if (s.eau < 0.01) return;
@@ -219,8 +220,8 @@ MENACES.aquaplaning = {
   evenements: (s) => [['eclaboussure', b0('contre_pied') - 0.1], ['tension_pic', b0('contre_pied') + 0.5], ['abs', b0('croyance') + 0.45], ['klaxon', b0('relance2') + 0.2], ['regard', b0('geste') + 0.3]],
   aveugle: ["a driver | driving in heavy rain with water covering the road ahead | inside a car, driver's seat, rainy evening",
             "a driver | the car skids sideways on the flooded road: the view is tilted, the steering wheel is turned and water sprays up | inside a car in heavy rain",
-            "a driver | a close-up circle shows the foot lifted off the brake pedal while the hands hold the wheel steady | inside a car in heavy rain"],
-  instants: (s) => [0.5, b0('contre_pied') + 0.8, b0('geste') + 1.2],
+            "a driver | close-up of the pedals: the foot is off the brake and eases off the gas, the speedometer needle goes down slowly | inside a car"],
+  instants: (s) => [0.5, b0('contre_pied') + 0.8, b0('geste') + 0.6 * (b1('geste') - b0('geste'))],
 };
 
 // 4. La voiture de devant pile : la distance qui sauve, comptée en secondes
@@ -281,8 +282,8 @@ MENACES.freinage_devant = {
   evenements: (s) => [['stop_pic', 0.25], ['tension_pic', b0('contre_pied') + 0.5], ['klaxon', b0('relance2') + 0.25]].concat([...Array(NC).keys()].map(k => ['tic', b0('geste') + 0.15 + k * Math.max(0.5, (b1('detail') - b0('geste')) / NC)])),
   aveugle: ["a driver | the car right in front has its brake lights on, very close, on a road in daylight | inside a car, driver's seat, daytime",
             "a driver | the car in front is braking hard (red brake lights) and is very close, almost touching | inside a car, daytime road",
-            "a driver | the car in front is far ahead; an orange roadside pole and numbered circles count the seconds to the pole | inside a car, daytime road"],
-  instants: (s) => [0.5, b0('contre_pied') + 0.5, b0('detail') + 0.4],
+            "a driver | close-up of a roadside pole as the car ahead passes it; numbered circles count the seconds | on the road in daylight"],
+  instants: (s) => [0.5, b0('contre_pied') + 0.5, b0('geste') + 0.6 * (b1('geste') - b0('geste'))],
 };
 
 // ---------------- dessin commun
@@ -557,14 +558,14 @@ function ambiance(s, t, D) {
   x.save(); x.globalCompositeOperation = 'lighter';
   let g = x.createRadialGradient(540, 1330 + DY, 40, 540, 1330 + DY, 520); g.addColorStop(0, 'rgba(255,214,160,0.10)'); g.addColorStop(1, 'rgba(255,214,160,0)');
   x.fillStyle = g; x.fillRect(0, 900, W, 1020); x.restore();
-  g = x.createRadialGradient(540, 820, 500, 540, 900, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+  g = x.createRadialGradient(540, 820, 500, 540, 900, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.35)');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.save(); x.globalAlpha = 0.07; x.globalCompositeOperation = 'overlay'; const ox = Math.floor(rnd(Math.floor(t * 30)) * 256), oy = Math.floor(rnd(Math.floor(t * 30) + 7) * 256);
   x.translate(-ox, -oy); x.fillStyle = x.createPattern(GRAIN, 'repeat'); x.fillRect(0, 0, W + 256, H + 256); x.restore();
 }
 // ---------------- loupe : le geste en gros plan (manette des phares, pédales), cerclée d'orange
 function loupe(s, t) {
-  const L = s.loupe, cx = 800, cy = 300, r = 180, a = L.a, pop = 0.85 + 0.15 * sm(0, 1, a);
+  const L = s.loupe, cx = 800, cy = 560, r = 180, a = L.a, pop = 0.85 + 0.15 * sm(0, 1, a);
   x.save(); x.globalAlpha = a; x.translate(cx, cy); x.scale(pop, pop);
   x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 40; x.fillStyle = '#0b0f15'; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.shadowBlur = 0;
   x.save(); x.beginPath(); x.arc(0, 0, r - 4, 0, 7); x.clip();
@@ -606,6 +607,197 @@ function loupe(s, t) {
   x.restore();
 }
 
+// ---------------- second plan : gros plan plein cadre de l'objet du geste (règle → fin du geste)
+// Décision du 3/12 au soir : la pince et les câbles gagnent avec un objet qui remplit l'écran ; la vue conducteur seule
+// laisse un tiers d'asphalte vide. Pendant la règle et le geste, on coupe sur l'objet ; chaque menace dessine le sien (grosPlan).
+const GP = { a: b0('regle'), b: b1('geste') };
+const enGrosPlan = t => t >= GP.a && t < GP.b;
+function fondGP(c0, c1, lum) {
+  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  if (lum) { g = x.createRadialGradient(lum[0], lum[1], 20, lum[0], lum[1], lum[2]); g.addColorStop(0, `rgba(${lum[3]},0.35)`); g.addColorStop(1, `rgba(${lum[3]},0)`); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+}
+function cuir(y0, y1, base, couture) {
+  let g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, base[0]); g.addColorStop(1, base[1]); x.fillStyle = g; x.fillRect(0, y0, W, y1 - y0);
+  x.fillStyle = 'rgba(0,0,0,0.12)'; for (let k = 0; k < 260; k++) x.fillRect(rnd(k * 3.1) * W, y0 + rnd(k * 1.7) * (y1 - y0), 3, 2);
+  if (couture) { x.setLineDash([16, 12]); x.strokeStyle = couture; x.lineWidth = 4; x.beginPath(); x.moveTo(0, y0 + 26); x.lineTo(W, y0 + 26); x.stroke(); x.setLineDash([]); }
+}
+function fleche(x0, y0, x1, y1, col, w) {
+  const an = Math.atan2(y1 - y0, x1 - x0); x.save(); x.strokeStyle = col; x.fillStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.shadowColor = col; x.shadowBlur = 24;
+  x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1 - Math.cos(an) * w * 1.5, y1 - Math.sin(an) * w * 1.5); x.stroke();
+  x.beginPath(); x.moveTo(x1, y1); x.lineTo(x1 - Math.cos(an - 0.5) * w * 3.2, y1 - Math.sin(an - 0.5) * w * 3.2); x.lineTo(x1 - Math.cos(an + 0.5) * w * 3.2, y1 - Math.sin(an + 0.5) * w * 3.2); x.closePath(); x.fill(); x.restore();
+}
+function croix(cx, cy, r, a) { x.save(); x.globalAlpha *= a; x.strokeStyle = '#ff3b2f'; x.lineWidth = r * 0.16; x.lineCap = 'round'; x.shadowColor = '#ff3b2f'; x.shadowBlur = 30;
+  x.beginPath(); x.moveTo(cx - r, cy - r); x.lineTo(cx + r, cy + r); x.moveTo(cx + r, cy - r); x.lineTo(cx - r, cy + r); x.stroke(); x.restore(); }
+function anneau(cx, cy, r, a) { x.save(); x.globalAlpha *= a; x.strokeStyle = C.orange; x.lineWidth = 12; x.shadowColor = C.orange; x.shadowBlur = 30; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); x.restore(); }
+function semelle(cx, cy, rot, sc) {
+  x.save(); x.translate(cx, cy); x.rotate(rot); x.scale(sc, sc);
+  let g = x.createLinearGradient(-60, -420, 60, 0); g.addColorStop(0, '#3a4150'); g.addColorStop(1, '#232934'); x.fillStyle = g;   // jambe de pantalon
+  x.beginPath(); x.moveTo(-110, -700); x.lineTo(110, -700); x.lineTo(95, -150); x.lineTo(-95, -150); x.closePath(); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,0.08)'; x.lineWidth = 6; x.beginPath(); x.moveTo(-40, -680); x.lineTo(-30, -170); x.stroke();
+  g = x.createLinearGradient(-120, -180, 160, 60); g.addColorStop(0, '#5a3b26'); g.addColorStop(1, '#2e1d12'); x.fillStyle = g;        // chaussure de cuir
+  x.beginPath(); x.moveTo(-105, -190); x.lineTo(100, -190); x.quadraticCurveTo(130, -40, 120, 60); x.quadraticCurveTo(0, 120, -120, 60); x.quadraticCurveTo(-130, -40, -105, -190); x.fill();
+  x.strokeStyle = 'rgba(255,220,180,0.25)'; x.lineWidth = 5; x.beginPath(); x.moveTo(-70, -150); x.quadraticCurveTo(0, -120, 70, -150); x.stroke();
+  x.fillStyle = '#16100b'; x.beginPath(); x.ellipse(0, 70, 122, 34, 0, 0, 7); x.fill();
+  x.restore();
+}
+function pedale(cx, cy, w, h, appui, lum, etiquette) {
+  x.save(); x.translate(cx, cy);
+  x.strokeStyle = '#7d8691'; x.lineWidth = w * 0.16; x.lineCap = 'round'; x.beginPath(); x.moveTo(0, -h * 2.4); x.lineTo(0, -h * 0.4 + appui); x.stroke();
+  x.translate(0, appui);
+  let g = x.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, lum ? '#d9dee5' : '#9aa3ae'); g.addColorStop(1, '#4b535e'); x.fillStyle = g;
+  x.beginPath(); x.roundRect(-w / 2, -h / 2, w, h, h * 0.18); x.fill();
+  x.fillStyle = '#20252c'; for (let k = 0; k < 5; k++) x.fillRect(-w / 2 + w * 0.1, -h / 2 + h * (0.14 + k * 0.16), w * 0.8, h * 0.08);
+  if (etiquette) texte(etiquette, 0, -h / 2 - 60, 56, C.creme);
+  x.restore();
+}
+
+MENACES.brouillard.grosPlan = function (t, s) {
+  // la manette des phares en gros plan, la main dessus ; au-dessus, le témoin géant (bleu pleins phares → vert croisement)
+  const g1 = sm(b0('geste') - 0.1, b0('geste') + 0.35, t);
+  fondGP('#d8dde3', '#2a2018', [540, 260, 900, '255,255,255']);                  // le pare-brise blanc de brouillard en haut
+  cuir(520, H, ['#5a3a26', '#1c120c'], 'rgba(244,226,196,0.5)');
+  // combiné : témoin géant
+  x.save(); x.fillStyle = '#0c0f14'; x.beginPath(); x.roundRect(250, 600, 580, 440, 60); x.fill();
+  x.strokeStyle = '#8c939c'; x.lineWidth = 10; x.stroke();
+  const col = g1 > 0.5 ? C.vert : C.bleu; x.translate(540, 820); x.shadowColor = col; x.shadowBlur = 70; x.fillStyle = col; x.strokeStyle = col;
+  x.beginPath(); x.arc(-40, 0, 120, Math.PI * 0.5, Math.PI * 1.5); x.closePath(); x.fill();
+  if (g1 <= 0.5) { x.fillRect(-190, -120, 24, 240); for (let k = 0; k < 5; k++) x.fillRect(110, -110 + k * 50, 170, 24); }
+  else { x.lineWidth = 24; x.lineCap = 'round'; for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(110, -90 + k * 60); x.lineTo(280, -40 + k * 60); x.stroke(); } }
+  x.restore();
+  // la manette, qui part de la colonne de direction (bas gauche) ; poussée (pleins phares) puis tirée vers moi
+  const an = lerp(-0.42, -0.2, g1);
+  x.save(); x.translate(-60, 1640); x.rotate(an);
+  let g = x.createLinearGradient(0, -80, 0, 80); g.addColorStop(0, '#9aa2ad'); g.addColorStop(0.5, '#4d5560'); g.addColorStop(1, '#1d2229'); x.fillStyle = g;
+  x.beginPath(); x.roundRect(0, -75, 900, 150, 75); x.fill();
+  x.fillStyle = '#15191f'; x.beginPath(); x.roundRect(640, -70, 240, 140, 60); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,0.25)'; x.lineWidth = 6; for (let k = 0; k < 9; k++) { x.beginPath(); x.moveTo(660 + k * 24, -60); x.lineTo(660 + k * 24, 60); x.stroke(); }
+  x.restore();
+  g = x.createLinearGradient(0, 1500, 0, H); g.addColorStop(0, '#2a2f37'); g.addColorStop(1, '#0d1014'); x.fillStyle = g; x.beginPath(); x.ellipse(40, 1800, 340, 260, 0, 0, 7); x.fill();   // colonne
+  // doigts qui tiennent la manette
+  x.save(); x.translate(-60, 1640); x.rotate(an);
+  for (let k = 0; k < 4; k++) { const px = 380 + k * 78; g = x.createLinearGradient(px, 40, px + 60, 200); g.addColorStop(0, '#d8a982'); g.addColorStop(1, '#8a5d40'); x.fillStyle = g;
+    x.beginPath(); x.roundRect(px, 30, 66, 230 - k * 18, 33); x.fill(); x.fillStyle = 'rgba(255,230,210,0.5)'; x.beginPath(); x.ellipse(px + 33, 60, 16, 10, 0, 0, 7); x.fill(); }
+  x.restore();
+  if (g1 > 0.05) fleche(860, 1230, 700, 1420, C.orange, 22 * g1 + 0.1);
+  if (g1 < 0.95) croix(540, 820, 230, 1 - g1);
+};
+
+MENACES.aquaplaning.grosPlan = function (t, s) {
+  // le plancher : pédales en gros plan, la chaussure ; en haut, le compteur qui descend doucement
+  const g1 = sm(b0('geste') - 0.1, b0('geste') + 0.4, t), lent = sm(b0('geste'), b1('geste'), t);
+  fondGP('#3a4a66', '#161c26', [540, 300, 900, '150,180,230']);
+  // compteur
+  x.save(); x.translate(540, 520); const r = 330;
+  let g = x.createRadialGradient(0, -60, 40, 0, 0, r); g.addColorStop(0, '#1d2633'); g.addColorStop(1, '#06080b'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+  x.strokeStyle = '#c7ccd3'; x.lineWidth = 16; x.stroke();
+  for (let k = 0; k <= 12; k++) { const a = Math.PI * (0.75 + 1.5 * k / 12); x.strokeStyle = k > 9 ? '#ff5a3c' : '#f2d7a8'; x.lineWidth = k % 2 ? 6 : 12;
+    x.beginPath(); x.moveTo(Math.cos(a) * (r - 30), Math.sin(a) * (r - 30)); x.lineTo(Math.cos(a) * (r - (k % 2 ? 60 : 85)), Math.sin(a) * (r - (k % 2 ? 60 : 85))); x.stroke();
+    if (k % 2 === 0) texte(String(k * 10), Math.cos(a) * (r - 135), Math.sin(a) * (r - 135), 44, '#f4f1ea'); }
+  const v = lerp(62, 40, lent) + 1.5 * Math.sin(t * 13) * (1 - g1), a = Math.PI * (0.75 + 1.5 * v / 120);
+  x.strokeStyle = '#ff3b2f'; x.lineWidth = 14; x.lineCap = 'round'; x.shadowColor = '#ff3b2f'; x.shadowBlur = 20; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * (r - 60), Math.sin(a) * (r - 60)); x.stroke();
+  x.shadowBlur = 0; x.fillStyle = '#c7ccd3'; x.beginPath(); x.arc(0, 0, 30, 0, 7); x.fill();
+  x.restore();
+  if (g1 > 0.05) { x.save(); x.globalAlpha = g1; x.strokeStyle = C.orange; x.lineWidth = 18; x.lineCap = 'round'; x.shadowColor = C.orange; x.shadowBlur = 24; x.beginPath(); x.arc(540, 520, 370, Math.PI * (0.75 + 1.5 * 62 / 120), Math.PI * (0.75 + 1.5 * lerp(62, 40, lent) / 120), true); x.stroke(); x.restore(); }
+  // plancher et pédales
+  g = x.createLinearGradient(0, 960, 0, H); g.addColorStop(0, '#3a414c'); g.addColorStop(1, '#1a1e25'); x.fillStyle = g; x.fillRect(0, 960, W, H - 960);
+  x.fillStyle = 'rgba(255,255,255,0.03)'; for (let k = 0; k < 400; k++) x.fillRect(rnd(k * 2.3) * W, 960 + rnd(k * 4.1) * 960, 3, 3);
+  const frein = 1 - g1;
+  pedale(380, 1430, 330, 190, 40 * frein, frein > 0.5, 'BRAKE');
+  pedale(800, 1400, 150, 300, 0, false, '');
+  // chaussure : écrase le frein (règle), puis se pose légère sur l'accélérateur et se lève doucement (geste)
+  const sx = lerp(400, 790, g1), sy = lerp(1500, 1440, g1) - 90 * lent * g1, rot = lerp(-0.12, 0.08, g1);
+  semelle(sx, sy, rot, 1.05);
+  if (frein > 0.05) croix(380, 1380, 200, frein);
+  if (g1 > 0.3) fleche(960, 1500, 960, 1240, C.orange, 20);
+};
+
+MENACES.freinage_devant.grosPlan = function (t, s) {
+  // le bas-côté en gros plan : le poteau orange remplit la hauteur, son pare-chocs le passe, je compte
+  const g1 = sm(b0('geste') - 0.1, b0('geste') + 0.3, t), passe = sm(b0('geste'), b0('geste') + 0.9, t);
+  fondGP('#4f8fd6', '#cfe2f3', [880, 200, 700, '255,240,210']);
+  x.fillStyle = '#566b45'; x.fillRect(0, 760, W, 300);                                  // talus
+  for (let k = 0; k < 14; k++) { const px = rnd(k) * W, hh = 140 + 120 * rnd(k + 3); x.fillStyle = mix([40, 64, 44], [20, 34, 26], rnd(k + 5)); x.beginPath(); x.moveTo(px - 60, 780); x.lineTo(px, 780 - hh); x.lineTo(px + 60, 780); x.fill(); }
+  let g = x.createLinearGradient(0, 1000, 0, H); g.addColorStop(0, '#5a5f66'); g.addColorStop(1, '#2d3036'); x.fillStyle = g; x.fillRect(0, 1000, W, H - 1000);   // chaussée
+  x.fillStyle = 'rgba(255,255,255,0.07)'; for (let k = 0; k < 600; k++) x.fillRect(rnd(k * 1.3) * W, 1000 + rnd(k * 2.9) * 920, 4, 3);
+  x.fillStyle = '#f2f0ea'; x.beginPath(); x.moveTo(620, 1000); x.lineTo(700, 1000); x.lineTo(1080, 1500); x.lineTo(1080, 1640); x.closePath(); x.fill();   // ligne de rive
+  // l'arrière de la voiture de devant, qui file et passe derrière le poteau
+  const px = 820;
+  const cx = lerp(300, 1020, passe), cy = 900, w = 520, h = 300;
+  x.save(); x.translate(cx, cy);
+  x.fillStyle = 'rgba(0,0,0,0.35)'; x.beginPath(); x.ellipse(0, h * 0.55, w * 0.55, 30, 0, 0, 7); x.fill();
+  g = x.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#6b7686'); g.addColorStop(1, '#262c35'); x.fillStyle = g; x.beginPath(); x.roundRect(-w / 2, -h * 0.2, w, h * 0.7, 30); x.fill();
+  x.fillStyle = '#323a46'; x.beginPath(); x.moveTo(-w * 0.36, -h * 0.2); x.lineTo(-w * 0.26, -h * 0.6); x.lineTo(w * 0.26, -h * 0.6); x.lineTo(w * 0.36, -h * 0.2); x.fill();
+  g = x.createLinearGradient(0, -h * 0.6, 0, -h * 0.2); g.addColorStop(0, '#a9bdd4'); g.addColorStop(1, '#4b5b6f'); x.fillStyle = g; x.beginPath(); x.moveTo(-w * 0.3, -h * 0.24); x.lineTo(-w * 0.23, -h * 0.55); x.lineTo(w * 0.23, -h * 0.55); x.lineTo(w * 0.3, -h * 0.24); x.fill();
+  for (const sx of [-0.4, 0.4]) { x.fillStyle = '#7a1d1a'; x.beginPath(); x.roundRect(w * sx - 50, -h * 0.08, 100, 44, 12); x.fill(); }
+  x.fillStyle = '#e8e4d8'; x.fillRect(-70, h * 0.12, 140, 40); x.fillStyle = '#14181e'; x.fillRect(-w / 2, h * 0.36, w, 40);
+  x.restore();
+  // le poteau (balise), au premier plan à droite
+  const pt = 260, pb = 1240;
+  g = x.createLinearGradient(px - 60, 0, px + 60, 0); g.addColorStop(0, '#d9d4c8'); g.addColorStop(0.5, '#ffffff'); g.addColorStop(1, '#a9a49a'); x.fillStyle = g; x.fillRect(px - 55, pt, 110, pb - pt);
+  x.fillStyle = '#1c1c1c'; x.fillRect(px - 55, pt + 60, 110, 70);
+  x.fillStyle = C.orange; x.shadowColor = C.orange; x.shadowBlur = 40 * g1; x.fillRect(px - 50, pt + 72, 100, 46); x.shadowBlur = 0;
+  x.fillStyle = 'rgba(0,0,0,0.3)'; x.beginPath(); x.ellipse(px + 30, pb + 8, 130, 22, 0, 0, 7); x.fill();
+  if (g1 > 0.05) fleche(cx + w / 2 + 20, 1080, px - 70, 1080, C.orange, 14 * g1 + 0.1);
+  // compte : cercles 1..NC, cadencés comme dans le plan large
+  if (g1 > 0.05) { const n = Math.floor(cl((t - s.tc0) / s.tc, 0, NC - 0.001)) + 1;
+    x.save(); x.globalAlpha = g1; for (let k = 0; k < NC; k++) { const on = k < n && t >= s.tc0, ccx = 540 + (k - (NC - 1) / 2) * 190, r = 70;
+      x.lineWidth = 10; x.strokeStyle = on ? C.orange : 'rgba(244,241,234,0.6)'; x.fillStyle = on ? 'rgba(255,107,26,0.35)' : 'rgba(10,14,20,0.45)'; x.beginPath(); x.arc(ccx, 1560, r, 0, 7); x.fill(); x.stroke();
+      texte(String(k + 1), ccx, 1563, 84, on ? C.creme : 'rgba(244,241,234,0.6)'); } x.restore(); }
+  else { // règle : les longueurs de voiture barrées, le chronomètre à la place
+    x.save(); for (let k = 0; k < 3; k++) { x.strokeStyle = 'rgba(244,241,234,0.8)'; x.lineWidth = 8; x.strokeRect(150 + k * 180, 1500, 150, 70); }
+    croix(390, 1535, 140, 1); x.restore();
+    x.save(); x.translate(540, 1720); x.strokeStyle = C.orange; x.lineWidth = 12; x.beginPath(); x.arc(0, 0, 80, 0, 7); x.stroke(); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -60); x.stroke(); x.fillStyle = C.orange; x.fillRect(-18, -112, 36, 22); x.restore(); }
+};
+
+MENACES.phares_en_face.grosPlan = function (t, s) {
+  // la ligne blanche de droite, à ras de la route ; ses phares en haut à gauche : nets (règle, barrés) puis flous (geste)
+  const g1 = sm(b0('geste') - 0.1, b0('geste') + 0.5, t);
+  fondGP('#05070c', '#141821', null);
+  // asphalte en perspective, granulats
+  let g = x.createLinearGradient(0, 500, 0, H); g.addColorStop(0, '#15181e'); g.addColorStop(1, '#2b2f36'); x.fillStyle = g; x.fillRect(0, 500, W, H - 500);
+  for (let k = 0; k < 900; k++) { const yy = 500 + Math.pow(rnd(k * 1.9), 0.7) * 1420, sz = 1 + 6 * (yy - 500) / 1420; x.fillStyle = `rgba(${150 + 80 * rnd(k)},${150 + 80 * rnd(k)},${160 + 80 * rnd(k)},${0.12 + 0.12 * rnd(k + 2)})`; x.fillRect(rnd(k * 3.3) * W, yy, sz, sz * 0.7); }
+  // la ligne de rive, épaisse au premier plan, qui file vers l'horizon à droite
+  const lum = 0.6 + 0.4 * g1;
+  x.save(); x.shadowColor = g1 > 0.3 ? C.orange : '#ffffff'; x.shadowBlur = 40 * g1;
+  x.fillStyle = `rgba(242,240,234,${lum})`; x.beginPath(); x.moveTo(260, H); x.lineTo(760, H); x.lineTo(1000, 520); x.lineTo(960, 520); x.closePath(); x.fill(); x.restore();
+  x.fillStyle = 'rgba(0,0,0,0.18)'; for (let k = 0; k < 160; k++) { const u = rnd(k * 5.1), yy = 520 + u * u * 1400; x.fillRect(lerp(975, 510, u * u) + rnd(k) * lerp(30, 400, u * u), yy, 6 * u + 1, 4 * u + 1); }
+  // plots rétroréfléchissants
+  for (let k = 0; k < 5; k++) { const u = Math.pow((k + 1) / 6, 1.6), yy = lerp(520, H, u), xx = lerp(940, 230, u), r = lerp(6, 40, u); halo(xx, yy, r * 4, [255, 200, 120], 0.6); x.fillStyle = '#ffd38a'; x.beginPath(); x.ellipse(xx, yy, r, r * 0.5, 0, 0, 7); x.fill(); }
+  // ses phares, en haut à gauche
+  const I = 1 - 0.6 * g1;
+  x.save(); if (g1 > 0.02) x.filter = `blur(${(26 * g1).toFixed(1)}px)`;
+  for (const hx of [170, 330]) halo(hx, 470, 420 * I, [230, 240, 255], 0.95 * I);
+  x.fillStyle = `rgba(255,255,255,${0.9 * I})`; for (const hx of [170, 330]) { x.beginPath(); x.ellipse(hx, 470, 46, 30, 0, 0, 7); x.fill(); }
+  x.restore();
+  if (g1 < 0.95) croix(250, 470, 200, 1 - g1);
+  if (g1 > 0.05) { x.save(); x.globalAlpha = g1; fleche(600, 1760, 900, 760, C.orange, 22); x.restore(); }
+};
+
+// ---------------- forme des 3 premières secondes (h 4/12 : « pas le level face à la concurrence » sur Instagram)
+// Comparaison image par image des virales du même créneau (planches 0-3 s, essais_2026-12-03.md) : question en titre
+// en haut dès l'image 0 (4 virales sur 6, et la pince), objet plein cadre à l'image 0, un changement net à chaque phrase.
+const QUESTIONS = { phares_en_face: 'LOOK AT HIS LIGHTS OR AWAY?', brouillard: 'HIGH BEAMS IN FOG?', aquaplaning: 'BRAKE OR NOT?', freinage_devant: 'HOW CLOSE IS TOO CLOSE?' };
+const DEBUTS = (() => {                                     // une poussée par ligne de sous-titres (2 à 4 mots), comme les virales
+  const out = []; let cur = [];
+  MOTS.forEach((w) => { cur.push(w); if (/[.,?!]$/.test(w[2]) || cur.length >= 4) { out.push(cur[0][0]); cur = []; } });
+  if (cur.length) out.push(cur[0][0]);
+  return out.filter(v => v > 0.3);
+})();
+function poussee(t) {                                       // poussée de 7 % au début de chaque phrase, relâchée en 0,35 s
+  let d = 99; for (const v of DEBUTS) if (v <= t) d = t - v;
+  return d < 1.2 ? 0.10 * Math.exp(-d / 0.3) : 0;
+}
+function question(t) {
+  const q = PLAN.question || QUESTIONS[PLAN.menace]; if (!q || enGrosPlan(t)) return;
+  const a = 1 - sm(b0('regle') - 0.3, b0('regle'), t); if (a <= 0) return;
+  x.save(); x.globalAlpha = a; x.font = '900 70px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const w = Math.min(1000, x.measureText(q).width + 80), sc = Math.min(1, 1000 / (x.measureText(q).width + 80));
+  x.translate(540, 250); x.scale(sc, sc);
+  x.fillStyle = 'rgba(10,14,20,0.88)'; x.beginPath(); x.roundRect(-w / sc / 2, -62, w / sc, 124, 24); x.fill();
+  x.strokeStyle = C.orange; x.lineWidth = 7; x.stroke();
+  x.fillStyle = C.creme; x.fillText(q, 0, 4); x.restore();
+}
+
 // ---------------- boucle
 const M = MENACES[PLAN.menace];
 if (!M) throw new Error('menace inconnue : ' + PLAN.menace);
@@ -620,14 +812,24 @@ function regard(t, s) {
   gx -= 170 * (s.ligne || 0); gy -= 70 * (s.ligne || 0);
   gy += 40 * (s.loin || 0);
   gx += (s.yaw || 0) * F;
-  const tremble = 2.2 * Math.sin(t * 31) * Math.sin(t * 3.7) + 1.4 * Math.sin(t * 17.3);
+  const tremble = 1.6 * Math.sin(t * 3.7) + 0.8 * Math.sin(t * 6.1);
   return { vx: 540 + gx, hz: HZ0 + gy + tremble - 30 * (s.nez || 0), roll: s.roll || 0 };
 }
 window.DUR = END;
 window.draw = function (t) {
   const s = etat(t), R = regard(t, s);
   x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
-  const Z = s.zoom || { k: 1, cx: 540, cy: 900 };          // la caméra pousse vers l'objet du moment
+  if (enGrosPlan(t) && M.grosPlan) {                       // second plan : l'objet du geste plein cadre, entrée en poussée
+    const k = (1.07 - 0.07 * sm(GP.a, GP.a + 0.35, t)) * (1 + poussee(t));
+    x.save(); x.translate(540, 960); x.scale(k, k); x.translate(-540, -960); M.grosPlan(t, s); x.restore();
+    ambiance(s, t, D); sousTitres(t);
+    const f = sm(END - 0.25, END, t); if (f > 0) { x.fillStyle = `rgba(0,0,0,${f})`; x.fillRect(0, 0, W, H); }
+    return;
+  }
+  let Z = s.zoom || { k: 1, cx: 540, cy: 900 };
+  const o = 1 - sm(0, 1.6, t);                              // image 0 : la menace plein cadre, puis recul (virales : mouvement 0-3 s)
+  if (o > 0 && s.cible) { const [tx, ty] = s.cible(R); Z = { k: Z.k * (1 + 0.9 * o), cx: lerp(Z.cx, cl(tx, 200, 880), o), cy: lerp(Z.cy, cl(ty, 300, 1100), o) }; }
+  Z = { ...Z, k: Z.k * (1 + poussee(t)) };          // la caméra pousse vers l'objet du moment
   x.save(); x.translate(Z.cx, Z.cy); x.scale(Z.k, Z.k); x.translate(-Z.cx, -Z.cy);
   x.save(); x.translate(540, R.hz); x.rotate(s.bascule || 0); x.translate(-540, -R.hz);   // la route bascule quand la voiture glisse
   ciel(R, s, D, t); route(R, s, t, D); if (M.monde) M.monde(R, s, t); pluie(R, s, t, D); if (M.voile) M.voile(R, s, t); ligneNette(R, s, t); regardLoin(R, s, t);
@@ -636,10 +838,10 @@ window.draw = function (t) {
   x.restore();
   ambiance(s, t, D);
   if (s.loupe && s.loupe.a > 0.01) loupe(s, t);
-  sousTitres(t);
+  question(t); sousTitres(t);
   const f = sm(END - 0.25, END, t); if (f > 0) { x.fillStyle = `rgba(0,0,0,${f})`; x.fillRect(0, 0, W, H); }
 };
 const s0 = etat(0);
-window.timeline = () => ({ dur: END, menace: PLAN.menace, aveugle: window.AVEUGLE(), events: M.evenements(etat(b0('fin'))).map(([name, t]) => ({ name, t: +t.toFixed(3) })).concat([{ name: 'end', t: END }]) });
+window.timeline = () => ({ dur: END, menace: PLAN.menace, aveugle: window.AVEUGLE(), events: M.evenements(etat(b0('fin'))).concat(M.grosPlan ? [['coupe', GP.a], ['coupe', GP.b]] : []).map(([name, t]) => ({ name, t: +t.toFixed(3) })).concat([{ name: 'end', t: END }]) });
 window.AVEUGLE = () => ({ instants: M.instants(s0).map(v => +v.toFixed(2)), attendu: M.aveugle });
 })();

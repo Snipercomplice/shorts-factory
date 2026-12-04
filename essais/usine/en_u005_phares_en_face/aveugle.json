@@ -5,23 +5,23 @@
    "image": "/home/user/shorts-factory/essais/usine/en_u005_phares_en_face/img/t0_50.png",
    "attendu": "a driver at night | blinding oncoming headlights on a dark two-lane road | inside a car, driver's seat, at night",
    "vu": {
-    "who": "driver",
-    "what": "A driver is driving at night with bright oncoming headlights.",
-    "where": "inside a car on a road at night",
-    "focus": "the bright glare on the road ahead",
-    "meaning": "The image wants you to understand the hazard of being blinded by oncoming high beams while driving.",
+    "who": "no one visible",
+    "what": "A driver is approaching a vehicle with very bright headlights on a road at night.",
+    "where": "on a road at night",
+    "focus": "the bright white glare of the oncoming headlights",
+    "meaning": "The image is a safety quiz asking whether a driver should look at or away from bright oncoming headlights.",
     "unclear": ""
    },
    "verdict": {
-    "who": true,
+    "who": false,
     "what": true,
-    "where": true,
-    "why": "The viewer successfully identified the driver, the hazard of blinding oncoming headlights, and the location inside a car at night."
+    "where": false,
+    "why": "The viewer identified the blinding oncoming headlights at night, but failed to recognize the driver and the viewpoint from inside the car."
    },
-   "ok": true,
+   "ok": false,
    "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-3-flash-preview",
+    "gemini-flash-latest"
    ]
   },
   {
@@ -29,17 +29,17 @@
    "attendu": "a driver at night | the oncoming headlights glare so bright the road disappears in white | inside a car at night",
    "vu": {
     "who": "driver",
-    "what": "A driver is being blinded by bright oncoming headlights at night.",
-    "where": "inside a car on a road at night",
-    "focus": "the bright glare of the headlights",
-    "meaning": "High beams from oncoming traffic can impair visibility and create dangerous driving conditions.",
+    "what": "A driver is facing blinding headlights from oncoming traffic.",
+    "where": "inside a car",
+    "focus": "the bright white glare",
+    "meaning": "The image asks whether a driver should look at oncoming high-beam lights or look away.",
     "unclear": ""
    },
    "verdict": {
     "who": true,
     "what": true,
     "where": true,
-    "why": "The viewer correctly identified the driver, the blinding effect of the oncoming headlights causing visibility loss, and the location inside a car at night."
+    "why": "The viewer correctly identified the driver, the blinding headlights making the road disappear, and being inside a car at night."
    },
    "ok": true,
    "modeles": [
@@ -48,26 +48,26 @@
    ]
   },
   {
-   "image": "/home/user/shorts-factory/essais/usine/en_u005_phares_en_face/img/t14_52.png",
-   "attendu": "a driver at night | the driver looks at the white line on the right edge of the lane, the oncoming car is blurred aside | inside a car at night",
+   "image": "/home/user/shorts-factory/essais/usine/en_u005_phares_en_face/img/t14_38.png",
+   "attendu": "a driver at night | close-up of the white line on the right edge of the lane, an orange arrow follows it; the oncoming headlights are blurred in the corner | on the road at night",
    "vu": {
-    "who": "driver",
-    "what": "A driver is driving a car at night with high beams on.",
-    "where": "on a dark road",
-    "focus": "the highlighted orange beam path on the right side",
-    "meaning": "The image demonstrates how high beam headlights illuminate the road ahead.",
+    "who": "no one visible",
+    "what": "An orange arrow points forward along a white road line illuminated with reflectors at night while headlights glow in the distance.",
+    "where": "on a dark road at night",
+    "focus": "the glowing orange arrow along the white road line",
+    "meaning": "Keep your eyes on the road line to stay safely in your lane when driving at night against oncoming headlights.",
     "unclear": ""
    },
    "verdict": {
-    "who": true,
-    "what": false,
-    "where": false,
-    "why": "The viewer mistook the low-glare headlights for high beams and failed to identify the specific lane guidance or car interior setting."
+    "who": false,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the road elements and the arrow but did not see a driver."
    },
    "ok": false,
    "modeles": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite"
+    "gemini-flash-latest",
+    "gemini-3-flash-preview"
    ]
   }
  ]
