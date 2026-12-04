@@ -1,4 +1,5 @@
 # Historique
+- 4/12 : audit de toutes les analyses du 19/10 au 4/12 (`recherche/2026-12-04_audit_analyses_debut_fin.md`, Doc) : verdict par analyse, ce qui a tenu ou non face aux stats IG et FB, huit actions soumises à h ; aucune règle changée.
 - 3/12 : barre minimale (h 19:12, « le niveau des reels régrese ») : avant chaque sortie, comparaison aux câbles et à la pince sur l'image, le son et le rythme ; en dessous, pas de sortie même si l'heure reste vide (`editorial/en_vigueur.json`, `editorial/recette.md`, `docs/lecons_actives.md`).
 - 3/12 : Reel « phares d'en face qui aveuglent » (en_ep111_glare) publié vers 19:10 Bruxelles sur feu vert de h (« go publie mtn ») : vue du conducteur en un plan, voix Kore, sons Mixkit seulement (`essais/phares_en_face/`).
 - 3/12 : correction : le projet est déjà sur « Default » ; les fils ouverts depuis ont la clé de voix et Mixkit (fil des phares : voix Kore et sons Mixkit), seuls les plus anciens n'en ont pas ; puce retirée de `A_FAIRE_H.md`.
