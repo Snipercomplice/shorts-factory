@@ -38,8 +38,18 @@ import datetime, difflib, glob, html, json, os, re, shutil, subprocess, sys, uni
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAB = os.path.join(RACINE, "production", "gabarit_conducteur")
-MENACES = json.load(open(os.path.join(GAB, "menaces.json"), encoding="utf-8"))
-TEMPS = MENACES["temps"]
+# Gabarits (4/12 : h choisit « geste + coupe » en plus de la vue conducteur) : production/gabarit_*/menaces.json.
+# Chaque entrée de "menaces" porte "_gabarit" ; "_moteur" (dessin), "_son" (partition), "_cadre" et "_exemple" (écriture)
+# viennent de l'en-tête du fichier du gabarit.
+GABARITS, MENACES = {}, {"menaces": {}}
+for _f in sorted(glob.glob(os.path.join(RACINE, "production", "gabarit_*", "menaces.json"))):
+    _d = json.load(open(_f, encoding="utf-8")); _g = os.path.basename(os.path.dirname(_f))[len("gabarit_"):]
+    GABARITS[_g] = {"dir": os.path.dirname(_f), "moteur": _d.get("_moteur", "conducteur.js"), "son": _d.get("_son", "tools/son_conducteur.py"),
+                    "cadre": _d.get("_cadre"), "exemple": _d.get("_exemple"), "style": _d.get("_style"), "temps": _d["temps"]}
+    for _k, _v in _d["menaces"].items():
+        MENACES["menaces"][_k] = {**_v, "_gabarit": _g}
+TEMPS = GABARITS["conducteur"]["temps"]
+def gab_de(menace): return GABARITS[MENACES["menaces"][menace]["_gabarit"]]
 VIDEOS = "/mnt/project-files/videos/usine" if os.path.isdir("/mnt/project-files") else os.path.join(RACINE, "build/videos/usine")
 MODELES = os.environ.get("USINE_MODELES", "gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-lite-latest").split(",")
 INTERDITS = re.compile(r"\b(share|send this|send it|tag|comment|follow|subscribe|like this|save this|link in bio)\b", re.I)
@@ -114,15 +124,14 @@ def gemini(prompt, temperature=0.9):
     raise Bloque(f"Gemini texte indisponible ({err})")
 
 
-CHOIX = """You sort short-video topics for a channel of 20-second animated Reels shot from the DRIVER'S SEAT (one shot, the
-viewer is the driver). The template can only show these situations:
+CHOIX = """You sort short-video topics for a channel of 20-second animated car Reels. The templates can only show these
+situations or gestures (one key each):
 %s
 Topic (may be in French): "%s"
 If the topic is one of these situations, answer {"menace": "<key>"}; otherwise {"menace": "hors_gabarit", "pourquoi": "<short reason>"}.
 JSON only."""
 
-ECRIRE = """You write the voice-over of a 20-second animated Reel for a car channel (US audience). The picture is ONE shot from the
-driver's seat; the viewer IS the driver. Topic: "%s". Situation: %s.
+ECRIRE = """You write the voice-over of a 20-second animated Reel for a car channel (US audience). %s Topic: "%s". Situation: %s.
 
 The script has exactly nine short spoken sentences, in this order, each with a fixed job:
 %s
@@ -136,10 +145,8 @@ Voice rules (the channel owner's, non-negotiable):
 - The last sentence is a short certain statement that adds NO new fact or claim: it restates the gesture as a contrast with
   the threat (no question, no instruction to share, nothing like "prevents crashes" or "saves lives").
 
-Example of the tone and length wanted (another situation, 62 words, a Reel that worked):
-His brights are on. And he's not dimming them. / So I keep my eyes right on him. / And my lane is gone. / I flash my high
-beams back. / Now he can't see either. / Don't look into the lights. / Look at the right edge of your lane. / Watch him from
-the corner of your eye. / His lights blind you. The white line doesn't.
+Example of the tone and length wanted (another subject):
+%s
 
 Official source (%s), read today; you may ONLY use what is in it:
 <<<
@@ -154,6 +161,12 @@ Return JSON:
  "couverture": ["SHORT COVER LINE 1 (2-3 words)", "LINE 2 (2-3 words)"],
  "trois_reponses": {"qui": "who lives this this week", "perd": "what they lose", "envoi": "who they'd send it to and with what sentence"}}
 %s"""
+
+
+CADRE_CONDUCTEUR = "The picture is ONE shot from the driver's seat; the viewer IS the driver."
+EXEMPLE_CONDUCTEUR = """His brights are on. And he's not dimming them. / So I keep my eyes right on him. / And my lane is gone. / I flash my high
+beams back. / Now he can't see either. / Don't look into the lights. / Look at the right edge of your lane. / Watch him from
+the corner of your eye. / His lights blind you. The white line doesn't."""
 
 
 def portes_script(d, menace):
@@ -203,7 +216,8 @@ def ecrire(sujet, menace=None, ident=None):
     consignes = "\n".join(f'- "{k}": {M["temps"][k]}' for k in TEMPS)
     retour, essais = "", []
     for essai in range(4):
-        d, modele = gemini(ECRIRE % (sujet, M["quand"], consignes, src["nom"], ext, retour))
+        G = gab_de(menace)
+        d, modele = gemini(ECRIRE % (G["cadre"] or CADRE_CONDUCTEUR, sujet, M["quand"], consignes, G["exemple"] or EXEMPLE_CONDUCTEUR, src["nom"], ext, retour))
         err = portes_script(d, menace)
         ok, faux = citation_verifiee(d.get("citation", ""), src["url"], ext)
         if not ok:
@@ -220,15 +234,15 @@ def ecrire(sujet, menace=None, ident=None):
     L = d["lines"]
     ecrire_json(f"{ep}/script.json", {
         "id": ident, "lang": "en",
-        "style": "Tense, low, first person, like telling a friend about a scary drive; quick, natural, no announcer tone.",
-        "format": f"Usine, gabarit vue conducteur, menace « {menace} » (tools/usine.py) ; sujet : {sujet}",
+        "style": gab_de(menace)["style"] or "Tense, low, first person, like telling a friend about a scary drive; quick, natural, no announcer tone.",
+        "format": f"Usine, gabarit {M['_gabarit']}, menace « {menace} » (tools/usine.py) ; sujet : {sujet}",
         "sources": f"Lue mot pour mot le {datetime.date.today():%d/%m/%Y} : {src['nom']} : « {d['citation']} » {src['url']}",
         "lines": [{"key": k, "text": L[k].strip()} for k in TEMPS]})
     ecrire_json(f"{ep}/publication.json", {
         "instagram": {"caption": d.get("caption", "")},
         "couverture": {"t": None, "lignes": [l.upper() for l in d.get("couverture", [])][:2]},
         "serie": None, "sources": f"{src['nom']}, lue mot pour mot le {datetime.date.today():%d/%m/%Y} : {src['url']}"})
-    ecrire_json(f"{fd}/plan.json", {"id": ident, "sujet": sujet, "menace": menace, "heure": M["heure"],
+    ecrire_json(f"{fd}/plan.json", {"id": ident, "sujet": sujet, "menace": menace, "gabarit": M["_gabarit"], "heure": M.get("heure"),
                                     "compte_secondes": M.get("compte_secondes"), "mots_cles": d.get("mots_cles", []),
                                     "citation": d["citation"], "source": src, "trois_reponses": d.get("trois_reponses"),
                                     "ecrit_le": datetime.datetime.now().isoformat(timespec="minutes"), "essais": essais})
@@ -353,10 +367,10 @@ def voix(ident, garder=False):
 FILM = """<!doctype html><html><head><meta charset="utf-8"><title>%s</title>
 <style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
-<!-- écrit par tools/usine.py film : gabarit vue conducteur, menace %s ; ne pas modifier à la main -->
+<!-- écrit par tools/usine.py film : menace %s ; ne pas modifier à la main -->
 <script src="voix.js"></script>
 <script src="plan.js"></script>
-<script src="../../../production/gabarit_conducteur/conducteur.js"></script>
+<script src="../../../%s"></script>
 </body></html>
 """
 
@@ -368,7 +382,8 @@ def film(ident):
     p = {k: plan[k] for k in ("menace", "heure", "mots_cles", "beats", "compte_secondes") if plan.get(k) is not None}
     open(f"{fd}/plan.js", "w").write("// écrit par tools/usine.py (plan.json) : ne pas modifier à la main\n"
                                     f"const PLAN = {json.dumps(p, ensure_ascii=False)};\n")
-    open(f"{fd}/film.html", "w").write(FILM % (ident, plan["menace"]))
+    G = gab_de(plan["menace"])
+    open(f"{fd}/film.html", "w").write(FILM % (ident, plan["menace"], os.path.relpath(os.path.join(G["dir"], G["moteur"]), RACINE)))
     open(f"{fd}/.gitignore", "w").write("*.mp4\nmix.wav\nimg/\nvoix/voix_montee.wav\n")
     v = videos(ident)
     r = run(["node", "tools/rendu_html.mjs", f"{fd}/film.html", f"{v}/muet.mp4", "--timeline", f"{fd}/timeline.json"], capture_output=True, text=True)
@@ -378,7 +393,7 @@ def film(ident):
 
 
 def son(ident):
-    r = run([sys.executable, "tools/son_conducteur.py", dossier(ident)], capture_output=True, text=True)
+    r = run([sys.executable, gab_de(lire_json(f"{dossier(ident)}/plan.json")["menace"])["son"], dossier(ident)], capture_output=True, text=True)
     if r.returncode:
         raise Bloque("son : " + r.stderr[-600:])
     print(r.stdout.strip())
