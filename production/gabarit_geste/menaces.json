@@ -1,0 +1,70 @@
+{
+  "_usage": "Gestes du gabarit « geste + coupe » (tools/usine.py, h 4/12/2026 : « Oui, nouveau gabarit geste + coupe »). Le spectateur fait un geste ordinaire qu'il croit juste ; on coupe dans le mécanisme et on voit ce que son geste y fait ; puis le bon geste, et l'intérieur qui le confirme. Chaque geste = un dessin dans geste.js (scène A : la main ou le pied plein cadre ; scène B : l'intérieur), une partition dans tools/son_geste.py, et ici : ce que dit chaque temps, la source officielle (page + passage entre ancre et fin) et les mots que le geste doit reprendre. Pourquoi ce gabarit : recherche/2026-12-04_pourquoi_elles_explosent.md (c'est moi, j'ai peut-être tort, je vois l'intérieur, je l'envoie pour clore une dispute).",
+  "_moteur": "geste.js",
+  "_son": "tools/son_geste.py",
+  "_cadre": "The picture alternates two shots: my own hand or foot doing an everyday gesture, filling the frame; then a cut INSIDE the machine to show what that gesture really does in there. Sentences 3 to 5 are said over the inside view, so they must describe what happens inside, in plain words a friend would use.",
+  "_exemple": "The car ahead stops dead. On ice. / So I pump the brake, like Dad taught me. / Inside, the ABS is already pumping. / Way faster than my foot ever could. / And every pump of mine cuts it off. / Never pump an ABS pedal. / Press it firmly and hold it down. / If it buzzes under your foot, that's it working. / I pumped. It pumps faster.",
+  "_style": "Fast and brisk, first person, like a quick voice note to a friend about something she just found out was wrong; natural, warm, barely any pause between sentences; no announcer tone.",
+  "temps": [
+    "ouverture",
+    "croyance",
+    "contre_pied",
+    "relance",
+    "relance2",
+    "regle",
+    "geste",
+    "detail",
+    "fin"
+  ],
+  "menaces": {
+    "freins_abs": {
+      "quand": "hard braking in a modern car with ABS (slippery road, sudden stop) and the old reflex of pumping the brake pedal",
+      "question": "PUMP IT OR HOLD IT?",
+      "temps": {
+        "ouverture": "a sudden stop ahead on a slippery road, my foot goes to the brake (present tense, no question)",
+        "croyance": "so I pump the brake, the way I was taught (the wrong reflex, first person)",
+        "contre_pied": "inside the car, the ABS is already pumping the brakes by itself",
+        "relance": "it pumps much faster than my foot can",
+        "relance2": "each time I lift my foot, I interrupt it (consequence of my pumping)",
+        "regle": "never pump the brake pedal",
+        "geste": "keep firm, steady pressure on the pedal",
+        "detail": "the pedal may pulsate slightly: that's the ABS working",
+        "fin": "a short certain line contrasting my pumping and the ABS pumping"
+      },
+      "source": {
+        "url": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3BM2626IOM/enu/details/661635d759afb9-98538268.html",
+        "nom": "Honda owner's manual, Anti-lock Brake System (ABS)",
+        "ancre": "Helps prevent the wheels from locking up",
+        "fin": "On dry pavement"
+      },
+      "doit_dire": [
+        "pump",
+        "firm"
+      ]
+    },
+    "plein_apres_declic": {
+      "quand": "filling up at the gas station: the nozzle clicks off and I keep squeezing to top off the tank",
+      "question": "ONE MORE CLICK?",
+      "temps": {
+        "ouverture": "the pump nozzle just clicked off in my car (present tense, no question)",
+        "croyance": "so I squeeze a few more clicks to round it up (the wrong reflex, first person)",
+        "contre_pied": "inside, the tank is already full and the nozzle tip is under the gas",
+        "relance": "the extra gas gets sucked into the vapor tube",
+        "relance2": "the meter keeps running and I pay for gas I don't get",
+        "regle": "when the pump shuts off, the tank is full: stop",
+        "geste": "don't top off, hang up the nozzle at the first click",
+        "detail": "a sensing hole at the tip of the nozzle stops the pump when gas covers it",
+        "fin": "a short certain line contrasting the first click and the extra clicks"
+      },
+      "source": {
+        "url": "https://www.epa.gov/archive/epapages/newsroom_archive/newsreleases/714cf2672631269e852570d60070fe91.html",
+        "nom": "U.S. EPA news release, June 28, 2004, Don't Top off Your Gas Tank",
+        "ancre": "In this era of high gas prices",
+        "fin": "EPA and our partners"
+      },
+      "doit_dire": [
+        "top off"
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "images": [
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u006_freins_abs/img/t3_63.png",
+   "attendu": "a driver's foot | pressing the brake pedal hard (a question asks whether to pump or hold) | inside a car",
+   "vu": {
+    "who": "a person's leg and foot",
+    "what": "A foot is shown on a brake pedal next to the question 'PUMP IT OR HOLD IT?' and an ABS indicator.",
+    "where": "inside a car's footwell",
+    "focus": "the text 'PUMP IT OR HOLD IT?'",
+    "meaning": "The image is a quiz or educational prompt about how to use brakes correctly in a car equipped with ABS.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the driver's foot, the brake pedal action in the context of the question, and the car's interior."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3-flash-preview",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u006_freins_abs/img/t5_43.png",
+   "attendu": "a car's brakes | a wheel's brake disc and red caliper, linked by a line to an ABS unit | a drawing of a car wheel and its brake",
+   "vu": {
+    "who": "none",
+    "what": "An ABS control unit is connected by a wire to a brake mechanism on a car wheel.",
+    "where": "garage or instructional illustration",
+    "focus": "ABS control box",
+    "meaning": "The image illustrates the connection between the ABS system and the vehicle's brakes.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the car's brakes, the connection to the ABS unit, and recognized it as an instructional illustration."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  },
+  {
+   "image": "/home/user/shorts-factory/essais/usine/en_u006_freins_abs/img/t16_72.png",
+   "attendu": "a driver's foot | pressing the brake pedal down and holding it, circled in orange | inside a car",
+   "vu": {
+    "who": "no person visible, only a leg and foot",
+    "what": "A shoe presses down heavily on a car brake pedal.",
+    "where": "inside a car",
+    "focus": "the white shoe pressing the pedal inside the orange circle",
+    "meaning": "The image demonstrates correct braking technique or car safety features like ABS.",
+    "unclear": "the exact type of lever behind the pedal"
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified a foot/leg as the who, the pressing of the brake pedal as the what, and inside a car as the where."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ]
+  }
+ ]
+}

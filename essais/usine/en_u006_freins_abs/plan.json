@@ -1,0 +1,80 @@
+{
+ "id": "en_u006_freins_abs",
+ "sujet": "pomper la pédale de frein d'une voiture avec ABS",
+ "menace": "freins_abs",
+ "gabarit": "geste",
+ "heure": null,
+ "question": "PUMP IT OR HOLD IT?",
+ "compte_secondes": null,
+ "mots_cles": [
+  "Traffic",
+  "brake",
+  "ABS",
+  "pedal",
+  "pressure"
+ ],
+ "citation": "You should never pump the brake pedal. Let the ABS work for you by always keeping firm, steady pressure on the brake pedal.",
+ "source": {
+  "url": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3BM2626IOM/enu/details/661635d759afb9-98538268.html",
+  "nom": "Honda owner's manual, Anti-lock Brake System (ABS)",
+  "ancre": "Helps prevent the wheels from locking up",
+  "fin": "On dry pavement"
+ },
+ "trois_reponses": {
+  "qui": "A driver braking hard on a slippery road",
+  "perd": "Stopping distance and steering control",
+  "envoi": "A friend who still pumps their brakes, saying: 'Stop doing this.'"
+ },
+ "ecrit_le": "2026-12-04T20:32",
+ "essais": [
+  {
+   "modele": "gemini-3.5-flash-lite",
+   "defauts": [
+    "72 mots (46-62 attendus, ≈ 20 s)"
+   ]
+  },
+  {
+   "modele": "gemini-3.5-flash-lite",
+   "defauts": []
+  }
+ ],
+ "beats": {
+  "ouverture": [
+   0.0,
+   2.62
+  ],
+  "croyance": [
+   3.0,
+   4.4
+  ],
+  "contre_pied": [
+   4.96,
+   7.68
+  ],
+  "relance": [
+   8.0,
+   9.28
+  ],
+  "relance2": [
+   9.86,
+   11.92
+  ],
+  "regle": [
+   12.8,
+   14.96
+  ],
+  "geste": [
+   15.5,
+   17.54
+  ],
+  "detail": [
+   18.02,
+   19.88
+  ],
+  "fin": [
+   20.64,
+   22.68
+  ]
+ },
+ "duree": 24.28
+}

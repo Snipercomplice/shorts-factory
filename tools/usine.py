@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usine à Reels, gabarit « vue conducteur » (h 3/12/2026 19:13 Bruxelles « on verra vasy », sur la proposition :
+"""Usine à Reels, gabarits « vue conducteur » et « geste + coupe » (production/gabarit_*/menaces.json, chargés tous) (h 3/12/2026 19:13 Bruxelles « on verra vasy », sur la proposition :
 un sujet en une ligne → un film fini sans intervention ; le tri des sujets reste le seul filtre humain).
 
   python3 tools/usine.py tout "phares d'en face qui aveuglent la nuit"   # tout, jusqu'au brouillon contrôlé
@@ -138,7 +138,7 @@ The script has exactly nine short spoken sentences, in this order, each with a f
 
 Voice rules (the channel owner's, non-negotiable):
 - A woman tells it as "I", like a voice note to a friend about something that happened to her; plain spoken American English, contractions.
-- Present tense for the scene. Short sentences (3 to 9 words). Total 48 to 58 words (it must be said in 20 seconds).
+- Present tense for the scene. Short sentences (3 to 9 words). Total 46 to 54 words (it must be said in 20 seconds).
 - The first sentence puts the viewer inside the threat at once, in plain talk, as something happening to me now (no question, no "Ever...", no greeting, no title, no literary words like "blankets" or "engulfs").
 - "regle", "geste" and "detail" talk to the viewer as "you" or as a plain instruction; they must say exactly what the official source says, nothing more.
 - No numbers unless they appear in the quote. Never tell the viewer to send, share, tag, comment, like, save or follow. No slogans, no metaphors, no "Be honest".
@@ -242,7 +242,7 @@ def ecrire(sujet, menace=None, ident=None):
         "instagram": {"caption": d.get("caption", "")},
         "couverture": {"t": None, "lignes": [l.upper() for l in d.get("couverture", [])][:2]},
         "serie": None, "sources": f"{src['nom']}, lue mot pour mot le {datetime.date.today():%d/%m/%Y} : {src['url']}"})
-    ecrire_json(f"{fd}/plan.json", {"id": ident, "sujet": sujet, "menace": menace, "gabarit": M["_gabarit"], "heure": M.get("heure"),
+    ecrire_json(f"{fd}/plan.json", {"id": ident, "sujet": sujet, "menace": menace, "gabarit": M["_gabarit"], "heure": M.get("heure"), "question": M.get("question"),
                                     "compte_secondes": M.get("compte_secondes"), "mots_cles": d.get("mots_cles", []),
                                     "citation": d["citation"], "source": src, "trois_reponses": d.get("trois_reponses"),
                                     "ecrit_le": datetime.datetime.now().isoformat(timespec="minutes"), "essais": essais})
@@ -379,7 +379,7 @@ def film(ident):
     fd = dossier(ident); plan = lire_json(f"{fd}/plan.json")
     if "beats" not in plan:
         raise Bloque("film : pas de temps dans plan.json (lancer `voix` d'abord)")
-    p = {k: plan[k] for k in ("menace", "heure", "mots_cles", "beats", "compte_secondes") if plan.get(k) is not None}
+    p = {k: plan[k] for k in ("menace", "heure", "question", "mots_cles", "beats", "compte_secondes") if plan.get(k) is not None}
     open(f"{fd}/plan.js", "w").write("// écrit par tools/usine.py (plan.json) : ne pas modifier à la main\n"
                                     f"const PLAN = {json.dumps(p, ensure_ascii=False)};\n")
     G = gab_de(plan["menace"])

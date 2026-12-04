@@ -6,6 +6,7 @@ La chaîne qui produit sans h : outils, juges, routine, coûts. [← index](INDE
 |---|---|
 | [README : la chaîne étape par étape](../README.md#comment-ça-marche) | chaque étape, son outil, où elle tourne |
 | [Usine à Reels, gabarit vue conducteur (3/12)](../production/gabarit_conducteur/README.md) et [premiers films comparés à la barre](../production/gabarit_conducteur/essais_2026-12-03.md) | un sujet en une ligne → brouillon contrôlé : menaces, sources officielles, neuf temps, voix, son Mixkit, contrôles, barre câbles-pince à la validation ; limites (quota voix, écriture) |
+| [Gabarit « geste + coupe » de l'usine (4/12)](../production/gabarit_geste/README.md) | le geste du spectateur puis l'intérieur de la machine ; deux gestes sourcés, premiers films (porte et aveugle passés, image sous la barre) |
 | [Base des procédés du moteur (22/11)](../editorial/procedes/README.md) | comment un fil ou un moteur interroge le savoir du projet par étape de la recette, et comment la base apprend des stats H+24 |
 | [Moteur de la vidéo longue 16:9 (chaîne FR)](../docs/chaine_fr/moteur_long.md) | projet « chaîne FR » : ordre des commandes du texte au kit (voix par paragraphe, rendu par chapitre, −14 LUFS, SRT, contrôles), garde-fou « Shorts identiques », ce qui manque (1/11) |
 | [Plan « chaîne fixe »](../docs/chaine_fixe_plan_2026-10-30.md) (copie [projet](/mnt/project-files/plans/chaine_fixe_plan_2026-10-30.md)) | épisode 2D presque automatique, 5 à 10 fois moins de tokens (30/10) |

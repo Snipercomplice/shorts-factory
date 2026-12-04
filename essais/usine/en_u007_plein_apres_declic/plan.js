@@ -1,0 +1,2 @@
+// écrit par tools/usine.py (plan.json) : ne pas modifier à la main
+const PLAN = {"menace": "plein_apres_declic", "question": "ONE MORE CLICK?", "mots_cles": ["pump", "nozzle", "gas", "tank", "click"], "beats": {"ouverture": [0.0, 1.26], "croyance": [1.88, 3.5], "contre_pied": [4.16, 5.62], "relance": [6.28, 8.22], "relance2": [8.86, 10.5], "regle": [11.18, 13.34], "geste": [13.98, 15.26], "detail": [16.02, 17.8], "fin": [18.44, 21.12]}};
