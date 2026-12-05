@@ -1,0 +1,450 @@
+<!doctype html>
+<!-- Reel « le bouchon du réservoir » (en_ep115_gascap), fait main le 5/12/2026.
+     Univers propre au sujet (h 5/12 : chaque Reel a le sien, on ne recopie pas les câbles) :
+       le matin gris sous la pluie, vu du siège : le tableau de bord sombre où s'allume le voyant moteur, seule couleur chaude ;
+       la station-service de nuit, auvent blanc froid, pluie au-delà, sol mouillé ; le bouchon en très gros plan ;
+       le réservoir en coupe dans la caisse : l'essence ambre (écho du voyant), la vapeur pâle, le test de fuite qui part du réservoir.
+     Tous les instants viennent des mots de la voix (voix.js, écrit par voix/montage.py).
+     Rendu : node tools/rendu_html.mjs essais/bouchon_reservoir/film.html muet.mp4 --timeline essais/bouchon_reservoir/timeline.json
+     Images sans texte : --set NOTXT=1 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+// ================================================================== la partition : chaque instant vient d'un mot
+const MOTS = VOIX.mots;
+const mot = (re, k = 0, fin = false) => { const m = MOTS.filter(w => re.test(w[2])); return m[k] ? m[k][fin ? 1 : 0] : 0; };
+window.DUR = VOIX.dur;
+const T = {
+  light: mot(/^light/), up: mot(/^up\./, 0, true), figured: mot(/^figured/), engine: mot(/^engine/, 1), big: mot(/^Big/), bill: mot(/^bill/, 0, true),
+  but: mot(/^But/), pump: mot(/^pump/), spun: mot(/^spun/), cap: mot(/^cap/), fast: mot(/^fast/, 0, true), no: mot(/^No/), click: mot(/^click\./, 0, true),
+  the2: mot(/^The$/, 0), checks: mot(/^checks/), tank: mot(/^tank/), leaks: mot(/^leaks/, 0, true), fumes: mot(/^Fumes/), out: mot(/^out/, 0, true),
+  so: mot(/^So/), tightened: mot(/^tightened/), it2: mot(/^it\.$/, 0, true), stayed: mot(/^stayed/), on: mot(/^on\.$/, 0, true),
+  toyota: mot(/^Toyota/), manual: mot(/^manual/), off: mot(/^off/), several: mot(/^several/), times: mot(/^times/, 0, true),
+  turn: mot(/^Turn/), clicks: mot(/^clicks/), then: mot(/^Then/), drives: mot(/^drives/, 0, true),
+};
+T.iconOn = 0.12;                         // le voyant s'allume avant même la voix
+T.face = T.figured - 0.12;               // plan 2 : le raton, éclairé par le voyant
+T.station = T.but - 0.08;                // plan 3 : la station, la nuit du plein
+T.capC = T.spun - 0.25;                  // plan 4 : le bouchon en très gros plan
+T.flap = T.no - 0.42;                  // la trappe claque
+T.section = T.no - 0.1;                  // plan 5 : la coupe du bouchon, puis du réservoir
+T.pull = T.the2 - 0.15;                  // la caméra recule jusqu'au réservoir
+T.pulse = T.checks;                      // le test part du réservoir
+T.leak = T.fumes - 0.05;                 // la vapeur file par le bouchon
+T.tight = T.so - 0.08;                   // plan 6 : on resserre
+T.clic1 = T.tightened + 0.12;            // le clic
+T.dash2 = T.it2 + 0.4;                   // plan 7 : le voyant reste
+T.days = T.toyota - 0.1;                 // plan 8 : le manuel, les trajets qui passent
+T.iconOff = T.times + 0.35;              // il s'éteint
+T.final = T.turn - 0.1;                  // plan 9 : le clic, puis la route
+T.clic2 = T.clicks + 0.02;
+T.road = T.then - 0.1;
+const AMBER = '#FFA42A', AMBER_D = '#C26A12', COLD = '#DCE6EE', STEEL = '#8E9AA6';
+const wordsOn = (t, a, b) => t >= a && t < b;
+
+// ================================================================== aides
+function keyLight(x, y, r, a, col = 'rgba(255,226,180,1)') { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function vignette(a = 0.6) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 460, 1250, [[0, 'rgba(6,9,14,0)'], [1, `rgba(6,9,14,${a})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function rainStreaks(t, x0, y0, w, h, a, n = 160, sp = 2600, ang = 0.12, seed = 0) {   // pluie qui tombe (traits fins)
+  g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.strokeStyle = `rgba(200,215,230,${a})`; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath();
+  for (let i = 0; i < n; i++) { const L = 40 + 50 * rnd(i + seed), x = x0 + rnd(i * 3 + seed) * (w + 200) - 100, y = y0 + ((rnd(i * 7 + seed) * h + t * sp * (0.8 + 0.4 * rnd(i + 9 + seed))) % (h + 120)) - 60;
+    g.moveTo(x, y); g.lineTo(x - L * ang, y + L); }
+  g.stroke(); g.restore();
+}
+function glassDrops(t, x0, y0, w, h, a, n = 70, seed = 5, wiperClear = null) {   // gouttes posées sur la vitre, quelques-unes qui coulent
+  g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip();
+  for (let i = 0; i < n; i++) {
+    let x = x0 + rnd(i * 5 + seed) * w, y = y0 + rnd(i * 11 + seed) * h; const r = 5 + 14 * rnd(i * 13 + seed) ** 2;
+    if (rnd(i + seed * 3) > 0.82) y = y0 + ((y - y0 + t * 60 * (0.5 + rnd(i))) % h);
+    let al = a; if (wiperClear) al *= wiperClear(x, y);
+    if (al < 0.02) continue;
+    g.globalAlpha = al; g.fillStyle = 'rgba(10,14,20,0.35)'; g.beginPath(); g.ellipse(x, y, r, r * 1.1, 0, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(220,230,240,0.55)'; g.beginPath(); g.ellipse(x - r * 0.3, y - r * 0.35, r * 0.35, r * 0.25, -0.5, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(200,215,230,0.35)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, y, r, r * 1.1, 0, 0.3, 2.6); g.stroke();
+  }
+  g.restore(); g.globalAlpha = 1;
+}
+
+// ================================================================== plan « tableau de bord » : le matin gris, vu du siège
+// o = { icon 0..1, sky 0..1 (0 matin gris, ±cycles), move (vitesse du décor), wiper (temps de balayage) , tick nombre de trajets }
+function sky(k) { // k : 0 matin gris, 1 nuit, 2 jour clair
+  const c = [['#5F6B78', '#9AA5AF'], ['#0E141D', '#1D2632'], ['#7FA2C2', '#CBD8E2']];
+  const i = Math.floor(k) % 3, j = (i + 1) % 3, u = k - Math.floor(k);
+  const mix = (a, b) => { const p = h => [1, 3, 5].map(s => parseInt(h.substr(s, 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, n) => Math.round(lerp(v, B[n], u))).join(',')})`; };
+  return [mix(c[i][0], c[j][0]), mix(c[i][1], c[j][1])];
+}
+function dash(t, o) {
+  const [s0, s1] = sky(o.sky || 0), night = o.night || 0;
+  // ---- par le pare-brise : la rue, les voitures devant, sous la pluie
+  g.fillStyle = lin(0, 0, 0, 1060, [[0, s0], [1, s1]]); g.fillRect(0, 0, 1080, 1100);
+  g.fillStyle = `rgba(30,38,48,${0.55 + 0.3 * night})`; for (let i = 0; i < 9; i++) { const x = i * 140 - 60, h = 200 + 260 * rnd(i + 2); g.fillRect(x, 700 - h, 120, h + 40); }   // immeubles flous
+  for (let i = 0; i < 18; i++) if (night > 0.3 || rnd(i) > 0.6) { g.fillStyle = `rgba(255,236,190,${0.15 + 0.3 * night})`; g.fillRect(rnd(i * 3) * 1080, 380 + rnd(i * 5) * 300, 10, 14); }
+  g.fillStyle = lin(0, 700, 0, 1100, [[0, '#3A424C'], [1, '#262C34']]); g.beginPath(); g.moveTo(0, 1100); g.lineTo(0, 760); g.lineTo(420, 700); g.lineTo(660, 700); g.lineTo(1080, 760); g.lineTo(1080, 1100); g.fill();
+  const mv = o.move || 0;
+  for (let i = 0; i < 6; i++) { const z = ((i / 6 + mv * 0.15) % 1), y = lerp(712, 1080, z * z), w = lerp(6, 40, z * z); g.fillStyle = 'rgba(210,214,205,0.5)'; g.fillRect(540 - w / 2, y, w, lerp(10, 60, z * z)); }
+  // les voitures devant : silhouettes et feux arrière flous (le rouge reste froid et sombre, l'orange est au voyant seul)
+  for (const [x, y, s, k] of [[300, 790, 0.9, 0], [640, 760, 0.6, 1], [860, 820, 1.2, 2], [470, 740, 0.4, 3]]) {
+    const bx = x + 8 * Math.sin(t * 0.7 + k), br = o.brake ? 1 : 0.6 + 0.4 * Math.sin(t * 0.9 + k * 2) ** 2;
+    rr(bx - 130 * s, y - 70 * s, 260 * s, 120 * s, 26 * s, `rgba(20,24,30,${0.85})`);
+    for (const sd of [-1, 1]) keyLight(bx + sd * 100 * s, y - 10 * s, 120 * s, 0.55 * br, 'rgba(225,40,50,1)');
+  }
+  // reflets mouillés
+  g.save(); g.globalAlpha = 0.35; for (let i = 0; i < 5; i++) { g.fillStyle = lin(0, 900, 0, 1100, [[0, 'rgba(220,60,60,0.4)'], [1, 'rgba(220,60,60,0)']]); g.fillRect(260 + i * 150 + 10 * Math.sin(t + i), 900, 18, 200); } g.restore();
+  rainStreaks(t, 0, 0, 1080, 1080, 0.18 + 0.1 * night, 90, 2000, 0.05, 3);
+  // essuie-glace : pivot en bas à gauche
+  const wp = o.wiper ?? -1; let wa = -0.12;
+  if (wp >= 0) { const u = cl((t - wp) / 1.1); wa = -0.12 - 1.35 * Math.sin(Math.PI * u); }
+  const wiperClear = (x, y) => { if (wp < 0) return 1; const ang = Math.atan2(y - 1120, x - 150); const u = cl((t - wp) / 1.1); const swept = u < 0.5 ? ang > wa : true; return swept ? Math.min(1, 0.15 + (t - wp) * 0.6) : 1; };
+  glassDrops(t, 0, 0, 1080, 1060, 0.9, 80, 5, wiperClear);
+  g.save(); g.translate(150, 1120); g.rotate(wa); g.fillStyle = '#0B0D10'; rr(0, -10, 860, 20, 8, '#0B0D10'); g.fillStyle = '#1A1D22'; g.fillRect(40, -16, 760, 8); g.restore();
+  // montants et haut du pare-brise
+  g.fillStyle = '#0D1015'; g.beginPath(); g.moveTo(0, 0); g.lineTo(120, 0); g.lineTo(0, 520); g.fill(); g.beginPath(); g.moveTo(1080, 0); g.lineTo(960, 0); g.lineTo(1080, 520); g.fill();
+  rr(400, -40, 280, 110, 20, '#0F1217');                                                        // rétroviseur
+  // ---- le tableau de bord
+  g.fillStyle = lin(0, 1020, 0, 1920, [[0, '#1B2027'], [0.3, '#12161B'], [1, '#08090C']]); g.beginPath(); g.moveTo(0, 1100); g.quadraticCurveTo(540, 1000, 1080, 1100); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.strokeStyle = 'rgba(180,195,210,0.10)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 1102); g.quadraticCurveTo(540, 1002, 1080, 1102); g.stroke();
+  // la casquette du combiné, puis le combiné
+  g.fillStyle = '#0B0D11'; g.beginPath(); g.moveTo(90, 1250); g.quadraticCurveTo(540, 1050, 990, 1250); g.lineTo(990, 1300); g.quadraticCurveTo(540, 1110, 90, 1300); g.fill();
+  rr(110, 1250, 860, 420, 120, '#05070A');
+  for (const [x, lab] of [[330, 0], [750, 1]]) {
+    const R = 175; g.fillStyle = rad(x, 1440, 20, R, [[0, '#141A21'], [1, '#0A0D11']]); g.beginPath(); g.arc(x, 1440, R, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(200,215,230,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(x, 1440, R - 4, 0, TAU); g.stroke();
+    for (let i = 0; i <= 12; i++) { const a = Math.PI * (0.75 + 1.5 * i / 12), r0 = i % 3 ? R - 22 : R - 36; g.strokeStyle = `rgba(220,230,240,${i % 3 ? 0.45 : 0.85})`; g.lineWidth = i % 3 ? 3 : 6; g.beginPath(); g.moveTo(x + Math.cos(a) * r0, 1440 + Math.sin(a) * r0); g.lineTo(x + Math.cos(a) * (R - 10), 1440 + Math.sin(a) * (R - 10)); g.stroke(); }
+    const v = lab ? 0.18 + 0.05 * Math.sin(t * 3) + (o.rpm || 0) : (o.speed ?? 0.25), a = Math.PI * (0.75 + 1.5 * v);
+    g.strokeStyle = '#E8EEF4'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - Math.cos(a) * 20, 1440 - Math.sin(a) * 20); g.lineTo(x + Math.cos(a) * (R - 40), 1440 + Math.sin(a) * (R - 40)); g.stroke();
+    g.fillStyle = '#2A3038'; g.beginPath(); g.arc(x, 1440, 18, 0, TAU); g.fill();
+    keyLight(x, 1440, R, 0.10, 'rgba(170,200,230,1)');
+  }
+  // les trajets (petits traits sous le voyant) : seulement pendant les jours qui passent
+  if (o.ticks) for (let i = 0; i < 3; i++) { const on = cl(o.ticks - i); rr(500 + i * 30 - 9, 1415, 18, 18, 9, on > 0.5 ? 'rgba(220,230,240,0.85)' : 'rgba(220,230,240,0.15)'); }
+  // ---- le voyant moteur, au centre entre les cadrans
+  const ic = o.icon || 0;
+  engineIcon(540, 1330, 0.72, '#1E242B');
+  if (ic > 0.01) {
+    g.save(); g.globalAlpha = ic; g.shadowColor = 'rgba(255,150,40,1)'; g.shadowBlur = 40; engineIcon(540, 1330, 0.72, AMBER); g.restore();
+    keyLight(540, 1330, 360, 0.55 * ic, 'rgba(255,140,30,1)');
+    keyLight(540, 1180, 700, 0.12 * ic, 'rgba(255,140,30,1)');                                // l'orange qui déborde sur la casquette et le pare-brise
+  }
+  // le volant, au premier plan : la jante passe sous le combiné
+  g.strokeStyle = '#0A0B0E'; g.lineWidth = 78; g.beginPath(); g.ellipse(540, 1980, 600, 380, 0, Math.PI * 1.04, Math.PI * 1.96); g.stroke();
+  g.strokeStyle = 'rgba(190,205,220,0.10)'; g.lineWidth = 6; g.beginPath(); g.ellipse(540, 1960, 596, 362, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  if (ic > 0.01) { g.strokeStyle = `rgba(255,150,40,${0.18 * ic})`; g.lineWidth = 8; g.beginPath(); g.ellipse(540, 1955, 590, 356, 0, Math.PI * 1.3, Math.PI * 1.7); g.stroke(); }
+}
+
+// ================================================================== plan « le raton » : de trois quarts, la vitre de côté sous la pluie, l'orange par en dessous
+function faceShot(t, o) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#3B4652'], [1, '#1A2129']]); g.fillRect(0, 0, 1080, 1920);
+  // la vitre latérale derrière lui : la rue grise floue, la pluie
+  g.fillStyle = 'rgba(25,32,40,0.6)'; for (let i = 0; i < 6; i++) g.fillRect(i * 200 - 40, 300 + 160 * rnd(i), 160, 900);
+  for (let i = 0; i < 5; i++) keyLight(150 + i * 220, 900 + 80 * rnd(i + 4), 90, 0.3, 'rgba(220,60,60,1)');
+  rainStreaks(t, 0, 0, 1080, 1300, 0.16, 70, 1700, 0.05, 11);
+  glassDrops(t, 0, 0, 1080, 1300, 0.85, 60, 9);
+  g.fillStyle = '#0E1116'; g.fillRect(0, 1240, 1080, 680);                                            // bas de portière
+  g.fillStyle = '#0B0D11'; g.beginPath(); g.moveTo(860, 0); g.lineTo(1080, 0); g.lineTo(1080, 1920); g.lineTo(980, 1920); g.fill();   // montant
+  // lui
+  const k = o.k || 0;
+  g.save(); g.translate(520, 860); g.scale(3.4, 3.4);
+  g.fillStyle = lin(0, 60, 0, 300, [[0, HOOD], [1, HOOD_D]]); g.beginPath(); g.moveTo(-190, 330); g.quadraticCurveTo(-180, 150, -95, 118); g.quadraticCurveTo(0, 100, 95, 118); g.quadraticCurveTo(180, 150, 190, 330); g.fill();
+  g.fillStyle = HOOD_D; g.beginPath(); g.ellipse(0, 118, 70, 18, 0, 0, TAU); g.fill();
+  g.strokeStyle = '#D9D4C8'; g.lineWidth = 4; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * 26, 128); g.quadraticCurveTo(sd * 30, 180, sd * 24, 220); g.stroke(); }
+  raccoon(t, { baseX: 0, headDy: 175 - 0, tilt: -0.05 + 0.04 * k, worry: 0.4 + 0.6 * k, eyeW: 1 + 0.25 * k, pupil: 1 - 0.3 * k, lookX: 6, lookY: 9, ears: -0.35 * k, mouth: k > 0.6 ? 'o' : 'flat', mouthO: 0.7 });
+  g.restore();
+  // l'orange par en dessous (le voyant), le froid par la vitre
+  keyLight(560, 1750, 900, 0.75 * (o.glow ?? 1), 'rgba(255,125,25,1)'); keyLight(540, 1000, 420, 0.25 * (o.glow ?? 1), 'rgba(255,150,40,1)');
+  keyLight(200, 500, 700, 0.12, 'rgba(170,200,230,1)');
+  // la jante du volant au premier plan, floue
+  g.strokeStyle = '#08090B'; g.lineWidth = 120; g.beginPath(); g.ellipse(560, 2150, 760, 420, 0, Math.PI * 1.1, Math.PI * 1.6); g.stroke();
+}
+
+// ================================================================== plan « la station » : nuit, auvent blanc froid, la pluie au-delà
+function station(t, o) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#05080D'], [1, '#0C1118']]); g.fillRect(0, 0, 1080, 1920);
+  // au-delà de l'auvent : la rue de nuit, un néon d'enseigne, la pluie
+  for (let i = 0; i < 7; i++) keyLight(80 + i * 160, 610 + 40 * rnd(i), 50, 0.45, i % 3 ? 'rgba(170,200,230,1)' : 'rgba(120,220,210,1)');
+  rainStreaks(t, 0, 360, 1080, 600, 0.35, 140, 2400, 0.08, 21);
+  // l'auvent : la dalle, son dessous éclairé, les rampes de lumière
+  g.fillStyle = '#1B232C'; g.fillRect(-20, 0, 1120, 300);
+  g.fillStyle = lin(0, 300, 0, 360, [[0, '#2A3440'], [1, '#141A21']]); g.fillRect(-20, 300, 1120, 60);
+  g.fillStyle = '#5FD3C8'; g.fillRect(-20, 296, 1120, 6);                                        // liseré néon froid (aucune marque)
+  g.fillStyle = lin(0, 0, 0, 300, [[0, '#D9E2EA'], [1, '#AEB9C4']]); g.fillRect(-20, 0, 1120, 290);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { rr(70 + i * 340, 60 + j * 120, 260, 40, 10, '#FFFFFF'); keyLight(200 + i * 340, 80 + j * 120, 380, 0.35, 'rgba(235,245,255,1)'); }
+  // le sol : béton mouillé ; au fond, la pluie fait des ronds dans les flaques
+  g.fillStyle = lin(0, 960, 0, 1920, [[0, '#4B5560'], [0.4, '#3A434D'], [1, '#232A31']]); g.fillRect(0, 960, 1080, 960);
+  for (let i = 0; i < 3; i++) { g.fillStyle = lin(0, 960, 0, 1700, [[0, 'rgba(235,245,255,0.30)'], [1, 'rgba(235,245,255,0)']]); g.fillRect(150 + i * 340, 960, 160, 760); }   // reflets des rampes
+  for (let i = 0; i < 10; i++) { const u = ((t * 1.3 + rnd(i)) % 1), x = rnd(i * 7) * 1080, y = 975 + rnd(i * 3) * 50; g.strokeStyle = `rgba(200,215,230,${0.4 * (1 - u)})`; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 6 + 40 * u, 2 + 8 * u, 0, 0, TAU); g.stroke(); }
+  // l'îlot et la pompe (gris froid, écran vert)
+  rr(-40, 1380, 420, 60, 14, '#6F7983'); rr(-40, 1430, 420, 40, 10, '#4A535C');
+  rr(30, 520, 270, 880, 26, lin(30, 0, 300, 0, [[0, '#9BA6B1'], [0.5, '#C9D2DA'], [1, '#8994A0']]));
+  rr(58, 580, 214, 200, 14, '#0B1014'); g.save(); g.shadowColor = 'rgba(120,255,170,0.9)'; g.shadowBlur = 16; g.font = '700 58px DejaVu Sans Mono, monospace'; g.textAlign = 'right'; g.fillStyle = '#9CF5B8'; g.fillText((o.price ?? 48.37).toFixed(2), 255, 670); g.font = '700 38px DejaVu Sans Mono, monospace'; g.fillText('13.402', 255, 740); g.restore();
+  rr(70, 830, 190, 110, 12, '#7D8893'); for (let i = 0; i < 3; i++) rr(88 + i * 58, 852, 40, 66, 8, '#3B434B');
+  rr(232, 980, 64, 130, 12, '#6B757F'); rr(244, 1000, 40, 34, 8, '#2C3238');
+  g.save(); g.translate(258, 1050); g.rotate(0.15); rr(-26, -70, 52, 150, 16, '#23282E'); rr(-14, 70, 28, 70, 10, '#8C96A0'); g.restore();   // le pistolet raccroché
+  g.strokeStyle = '#121519'; g.lineWidth = 26; g.lineCap = 'round'; g.beginPath(); g.moveTo(258, 1180); g.bezierCurveTo(270, 1360, 330, 1380, 300, 1250); g.stroke();
+  // la berline crème, de côté, éclairée par l'auvent (lumière froide par le haut)
+  carSideNight(t, o);
+  // le raton, debout entre la pompe et la voiture, la patte sur la trappe
+  if (o.raccoon !== false) {
+    g.save(); g.translate(0, 0);
+    standing(500, 620, { s: 1.05, lookX: 12, lookY: 8, mouth: 'flat', worry: 0.1 });
+    keyLight(500, 660, 260, 0.10, 'rgba(235,245,255,1)');
+    sleeve([590, 960], [700, 1030], HOOD); handPaw(712, 1036, 1.3);
+    g.restore();
+  }
+}
+const CAR_FD = [742, 1018];                // trappe dans le plan large
+function carSideNight(t, o) {
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(860, 1500, 460, 46, 0, 0, TAU); g.fill();
+  g.beginPath(); g.moveTo(520, 760); g.lineTo(900, 740); g.quadraticCurveTo(1040, 750, 1120, 880); g.lineTo(1120, 1440); g.lineTo(520, 1440); g.quadraticCurveTo(500, 1100, 520, 760); g.closePath();
+  g.fillStyle = lin(0, 740, 0, 1440, [[0, '#F4F2EC'], [0.35, '#DCD8CE'], [1, '#8E8B84']]); g.fill();
+  g.fillStyle = 'rgba(150,180,210,0.10)'; g.fill();                                                  // la lumière froide de l'auvent
+  g.beginPath(); g.moveTo(560, 790); g.lineTo(880, 776); g.quadraticCurveTo(1000, 786, 1080, 900); g.lineTo(560, 900); g.closePath(); g.fillStyle = lin(0, 780, 0, 900, [[0, '#2A3846'], [1, '#121A23']]); g.fill();
+  g.fillStyle = 'rgba(235,245,255,0.20)'; g.beginPath(); g.moveTo(640, 786); g.lineTo(700, 784); g.lineTo(660, 900); g.lineTo(600, 900); g.fill();
+  g.strokeStyle = 'rgba(80,80,80,0.45)'; g.lineWidth = 4; g.beginPath(); g.moveTo(520, 950); g.lineTo(1120, 955); g.moveTo(540, 905); g.lineTo(540, 1420); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(540, 940, 580, 5);                                // ligne de lumière sur l'épaulement
+  g.fillStyle = '#111418'; g.beginPath(); g.arc(960, 1460, 190, Math.PI, TAU); g.fill();
+  g.fillStyle = lin(0, 1300, 0, 1640, [[0, '#24262A'], [1, '#0C0D0F']]); g.beginPath(); g.arc(960, 1465, 165, 0, TAU); g.fill();
+  g.fillStyle = rad(960, 1465, 10, 96, [[0, '#C8D0D8'], [1, '#6E7880']]); g.beginPath(); g.arc(960, 1465, 94, 0, TAU); g.fill();
+  // la trappe (fermée ou ouverte selon o.flap : 0 ouverte, 1 fermée)
+  const fl = o.flap ?? 1;
+  g.fillStyle = '#1A1D22'; g.beginPath(); g.arc(CAR_FD[0], CAR_FD[1], 50, 0, TAU); g.fill();
+  g.fillStyle = '#26292E'; g.beginPath(); g.arc(CAR_FD[0], CAR_FD[1], 34, 0, TAU); g.fill(); g.strokeStyle = '#444A52'; g.lineWidth = 4; for (let i = 0; i < 8; i++) { const a = i * TAU / 8; g.beginPath(); g.moveTo(CAR_FD[0] + Math.cos(a) * 22, CAR_FD[1] + Math.sin(a) * 22); g.lineTo(CAR_FD[0] + Math.cos(a) * 32, CAR_FD[1] + Math.sin(a) * 32); g.stroke(); }
+  if (fl < 0.95) { g.save(); g.translate(CAR_FD[0] + 52, CAR_FD[1]); g.scale(-Math.max(0.15, 1 - fl), 1); g.fillStyle = '#E6E3DB'; g.beginPath(); g.ellipse(52, 0, 52, 52, 0, 0, TAU); g.fill(); g.restore(); }
+  else { g.fillStyle = '#E6E3DB'; g.beginPath(); g.arc(CAR_FD[0], CAR_FD[1], 52, 0, TAU); g.fill(); }
+}
+
+// ================================================================== plan « le bouchon » : très gros plan, la caisse mouillée sous la lumière froide
+// o = { rot (rad), gap 0..1, flap 0..1 (0 ouverte, 1 fermée), paw [x,y] | null, ring 0..1 (onde du clic), day }
+function capClose(t, o) {
+  const C = [540, 860];
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#EEECE6'], [0.5, '#D3D0C7'], [1, '#9E9B93']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = 'rgba(150,180,210,0.14)'; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = lin(0, 0, 1080, 0, [[0, 'rgba(255,255,255,0)'], [0.62, 'rgba(255,255,255,0.35)'], [0.7, 'rgba(255,255,255,0)']]); g.fillRect(0, 0, 1080, 1920);   // reflet de la rampe
+  // gouttes sur la carrosserie
+  for (let i = 0; i < 46; i++) { const x = rnd(i * 3 + 1) * 1080, y = rnd(i * 5 + 2) * 1920, r = 6 + 16 * rnd(i * 7) ** 2; if (Math.hypot(x - C[0], y - C[1]) < 360) continue;
+    g.fillStyle = 'rgba(90,95,100,0.25)'; g.beginPath(); g.ellipse(x + 2, y + 3, r, r * 1.15, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.ellipse(x - r * 0.3, y - r * 0.4, r * 0.32, r * 0.22, -0.5, 0, TAU); g.fill(); }
+  // le logement de la trappe
+  g.fillStyle = rad(C[0], C[1] - 40, 40, 340, [[0, '#2B3036'], [1, '#121418']]); g.beginPath(); g.arc(C[0], C[1], 330, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 6; g.beginPath(); g.arc(C[0], C[1], 334, Math.PI * 1.05, Math.PI * 1.75); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,0.4)'; g.lineWidth = 8; g.beginPath(); g.arc(C[0], C[1], 336, Math.PI * 0.1, Math.PI * 0.85); g.stroke();
+  // le goulot : anneau de métal
+  g.fillStyle = lin(C[0] - 230, 0, C[0] + 230, 0, [[0, '#6E7880'], [0.4, '#C9D1D8'], [1, '#5C656D']]); g.beginPath(); g.arc(C[0], C[1], 232, 0, TAU); g.fill();
+  g.fillStyle = '#16191D'; g.beginPath(); g.arc(C[0], C[1], 214, 0, TAU); g.fill();
+  // le jour entre le bouchon et le goulot, quand il n'est pas cliqué
+  const gp = o.gap || 0, off = [9 * gp, 13 * gp];
+  if (gp > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(255,240,215,${0.55 * gp})`; g.lineWidth = 7; g.beginPath(); g.arc(C[0] - off[0] * 0.4, C[1] - off[1] * 0.4, 214, Math.PI * 1.05, Math.PI * 1.65); g.stroke(); g.restore(); }
+  // le bouchon : noir, nervures, qui tourne
+  g.save(); g.translate(C[0] + off[0], C[1] + off[1]); g.rotate(-0.06 * gp);
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(8, 14, 212, 206, 0, 0, TAU); g.fill();
+  g.fillStyle = rad(-50, -60, 20, 230, [[0, '#3B4047'], [1, '#141619']]); g.beginPath(); g.arc(0, 0, 205, 0, TAU); g.fill();
+  g.save(); g.rotate(o.rot || 0);
+  for (let i = 0; i < 20; i++) { g.save(); g.rotate(i * TAU / 20); rr(150, -13, 52, 26, 8, '#25292E'); g.fillStyle = 'rgba(255,255,255,0.14)'; g.fillRect(156, -11, 40, 5); g.restore(); }
+  g.fillStyle = rad(-30, -30, 10, 140, [[0, '#4A5059'], [1, '#22262B']]); g.beginPath(); g.arc(0, 0, 135, 0, TAU); g.fill();
+  rr(-110, -24, 220, 48, 22, '#2D3238'); g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(-100, -20, 200, 8);   // la poignée
+  g.strokeStyle = 'rgba(200,210,220,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 100, -2.4, -1.4); g.stroke();   // flèche de serrage moulée
+  g.fillStyle = 'rgba(200,210,220,0.35)'; g.beginPath(); g.moveTo(Math.cos(-1.4) * 100 + 14, Math.sin(-1.4) * 100 + 4); g.lineTo(Math.cos(-1.4) * 100 - 6, Math.sin(-1.4) * 100 - 12); g.lineTo(Math.cos(-1.4) * 100 - 8, Math.sin(-1.4) * 100 + 14); g.fill();
+  g.restore();
+  g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.ellipse(-70, -90, 90, 40, -0.6, 0, TAU); g.fill();
+  g.restore();
+  // l'onde du clic
+  const ring = o.ring || 0;
+  if (ring > 0.01 && ring < 1) { g.save(); g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 2; k++) { const r = 240 + 260 * ring + k * 50; g.strokeStyle = `rgba(240,248,255,${0.7 * (1 - ring)})`; g.lineWidth = 8 - 3 * k;
+    for (let a = 0; a < 6; a++) { const a0 = a * TAU / 6 + 0.2; g.beginPath(); g.arc(C[0], C[1], r, a0, a0 + 0.5); g.stroke(); } } g.restore(); }
+  // la patte qui tourne
+  if (o.paw) { const [px, py] = o.paw;
+    g.lineCap = 'round'; g.strokeStyle = HOOD_D; g.lineWidth = 190; g.beginPath(); g.moveTo(-160, 2050); g.quadraticCurveTo(px - 260, py + 420, px - 40, py + 70); g.stroke();
+    g.strokeStyle = HOOD; g.lineWidth = 150; g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 30; g.beginPath(); g.moveTo(-120, 1990); g.quadraticCurveTo(px - 280, py + 380, px - 70, py + 40); g.stroke();
+    g.fillStyle = '#D9D4C8'; g.beginPath(); g.ellipse(px - 40, py + 70, 80, 50, -0.8, 0, TAU); g.fill();                    // poignet de la manche
+    g.save(); g.translate(px, py); g.rotate(o.pawRot || 0); handPaw(0, 0, 4.4); g.restore(); }
+  // la trappe : elle se rabat de gauche à droite
+  const fl = o.flap || 0;
+  if (fl > 0.01) { g.save(); g.translate(C[0] - 336, C[1]); g.scale(fl, 1);
+    g.fillStyle = lin(0, -340, 0, 340, [[0, '#F2F0EA'], [1, '#B9B6AE']]); g.beginPath(); g.arc(336, 0, 340, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(150,180,210,0.14)'; g.fill(); g.restore();
+    g.strokeStyle = `rgba(60,60,60,${0.5 * fl})`; g.lineWidth = 4; g.beginPath(); g.arc(C[0] - 336 + 336 * fl, C[1], 340 * Math.max(0.05, fl), 0, TAU); g.stroke(); }
+}
+
+// ================================================================== plan « la coupe » : du bouchon au réservoir, dans la caisse
+// monde : bouchon en (760, 470) ; tuyau de remplissage qui descend en courbe jusqu'au réservoir (110..970, 1180..1580)
+const SEC = { cap: [760, 470], tank: [110, 1180, 860, 400] };
+const PIPE = [[760, 560], [760, 800], [640, 1000], [560, 1190]];
+function pipePt(u) { const [a, b, c, d] = PIPE, m = 1 - u; return [m * m * m * a[0] + 3 * m * m * u * b[0] + 3 * m * u * u * c[0] + u * u * u * d[0], m * m * m * a[1] + 3 * m * m * u * b[1] + 3 * m * u * u * c[1] + u * u * u * d[1]]; }
+function section(t, o) {
+  // fond : l'intérieur de la caisse, bleu nuit ; la carrosserie en traits
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0D141D'], [1, '#070B10']]); g.fillRect(-1200, -1200, 3600, 4400);
+  // dehors, en haut à droite : la pluie sur la station (on est encore là-bas)
+  rainStreaks(t, 780, -800, 1600, 1180, 0.22, 120, 2400, 0.08, 31);
+  // la caisse : panneau extérieur coupé, le logement de la trappe, le plancher, la roue arrière
+  g.strokeStyle = 'rgba(200,214,228,0.55)'; g.lineWidth = 6; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-600, 300); g.lineTo(600, 300); g.quadraticCurveTo(820, 300, 860, 420); g.lineTo(880, 1100); g.quadraticCurveTo(900, 1180, 1000, 1180); g.lineTo(1600, 1180); g.stroke();   // flanc arrière
+  g.fillStyle = 'rgba(244,240,232,0.10)'; g.beginPath(); g.moveTo(-600, 300); g.lineTo(600, 300); g.quadraticCurveTo(820, 300, 860, 420); g.lineTo(880, 1100); g.lineTo(-600, 1100); g.fill();
+  g.strokeStyle = 'rgba(200,214,228,0.30)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-600, 1640); g.lineTo(1700, 1640); g.stroke();   // plancher
+  g.beginPath(); g.arc(1180, 1700, 230, Math.PI, TAU); g.stroke();
+  g.fillStyle = 'rgba(30,34,40,0.9)'; g.beginPath(); g.arc(1180, 1720, 200, 0, TAU); g.fill(); g.strokeStyle = 'rgba(200,214,228,0.25)'; g.beginPath(); g.arc(1180, 1720, 110, 0, TAU); g.stroke();
+  // la banquette arrière, en traits
+  g.strokeStyle = 'rgba(200,214,228,0.22)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-500, 1060); g.quadraticCurveTo(-200, 1020, 60, 1060); g.lineTo(80, 1140); g.lineTo(-500, 1140); g.moveTo(-40, 1060); g.quadraticCurveTo(-60, 700, 20, 520); g.stroke();
+  // ---- le réservoir
+  const [tx, ty, tw, th] = SEC.tank, lvl = ty + th * 0.48;
+  g.save(); g.beginPath(); g.roundRect(tx, ty, tw, th, 90); g.clip();
+  g.fillStyle = lin(0, ty, 0, ty + th, [[0, '#18212B'], [1, '#121820']]); g.fillRect(tx, ty, tw, th);
+  // l'essence ambre, sa surface qui bouge
+  g.beginPath(); g.moveTo(tx, lvl); for (let x = tx; x <= tx + tw; x += 20) g.lineTo(x, lvl + 6 * Math.sin(x * 0.02 + t * 2.2) + 3 * Math.sin(x * 0.05 - t * 3)); g.lineTo(tx + tw, ty + th); g.lineTo(tx, ty + th); g.closePath();
+  g.fillStyle = lin(0, lvl, 0, ty + th, [[0, '#E39A35'], [0.4, '#B26A1A'], [1, '#6E3E0E']]); g.fill();
+  g.fillStyle = 'rgba(255,220,150,0.35)'; g.fillRect(tx, lvl - 2, tw, 5);
+  for (let i = 0; i < 14; i++) { const x = tx + 60 + rnd(i) * (tw - 120), y = ty + th - ((t * 40 * (0.5 + rnd(i + 3)) + rnd(i * 5) * 200) % (ty + th - lvl - 20)); g.fillStyle = 'rgba(255,215,150,0.35)'; g.beginPath(); g.arc(x, y, 3 + 3 * rnd(i + 7), 0, TAU); g.fill(); }
+  // la vapeur, au-dessus : une brume pâle qui ondule
+  for (let i = 0; i < 8; i++) { const x = tx + 80 + i * 100 + 30 * Math.sin(t * 0.8 + i), y = lvl - 50 - 40 * Math.sin(t * 0.6 + i * 2); g.fillStyle = rad(x, y, 4, 110, [[0, 'rgba(220,230,240,0.13)'], [1, 'rgba(220,230,240,0)']]); g.beginPath(); g.arc(x, y, 110, 0, TAU); g.fill(); }
+  // le test : une onde qui part du capteur et remplit le réservoir
+  const pk = o.pulse || 0, warn = o.warn || 0;
+  if (pk > 0) for (let k = 0; k < 3; k++) { const u = ((pk * 1.2 - k * 0.33) % 1 + 1) % 1; if (pk < k * 0.33) continue; const col = warn > 0.5 ? '255,160,50' : '170,225,240';
+    g.strokeStyle = `rgba(${col},${0.6 * (1 - u)})`; g.lineWidth = 6; g.beginPath(); g.ellipse(760, ty + 40, 60 + 700 * u, 30 + 300 * u, 0, 0, TAU); g.stroke(); }
+  g.restore();
+  // la coque du réservoir
+  g.strokeStyle = '#6E7C8A'; g.lineWidth = 12; g.beginPath(); g.roundRect(tx, ty, tw, th, 90); g.stroke();
+  g.strokeStyle = 'rgba(220,230,240,0.25)'; g.lineWidth = 4; g.beginPath(); g.roundRect(tx + 10, ty + 10, tw - 20, th - 20, 80); g.stroke();
+  // le capteur sur le dessus, et le fil qui part vers l'avant (vers le tableau de bord, à gauche)
+  rr(720, ty - 40, 80, 50, 10, '#3A4552'); g.fillStyle = warn > 0.5 ? AMBER : '#9FD8E6'; g.beginPath(); g.arc(760, ty - 15, 9, 0, TAU); g.fill();
+  if (warn > 0.5 || pk > 0) keyLight(760, ty - 15, 60, 0.6, warn > 0.5 ? 'rgba(255,150,40,1)' : 'rgba(150,220,240,1)');
+  g.strokeStyle = 'rgba(160,175,190,0.5)'; g.lineWidth = 5; g.beginPath(); g.moveTo(720, ty - 20); g.bezierCurveTo(500, ty - 120, 0, ty - 80, -700, ty - 140); g.stroke();
+  const run = o.run || 0;   // le signal orange qui court vers l'avant
+  if (run > 0 && run < 1) { const u = run, x = lerp(720, -700, u), y = lerp(ty - 20, ty - 140, u) - 80 * Math.sin(Math.PI * u); g.fillStyle = AMBER; g.beginPath(); g.arc(x, y, 12, 0, TAU); g.fill(); keyLight(x, y, 120, 0.9, 'rgba(255,150,40,1)'); }
+  // ---- le tuyau de remplissage
+  g.strokeStyle = '#5E6A76'; g.lineWidth = 92; g.lineCap = 'butt'; g.beginPath(); g.moveTo(...PIPE[0]); g.bezierCurveTo(...PIPE[1], ...PIPE[2], ...PIPE[3]); g.stroke();
+  g.strokeStyle = '#141B23'; g.lineWidth = 70; g.stroke();
+  g.strokeStyle = 'rgba(220,230,240,0.18)'; g.lineWidth = 6; g.beginPath(); g.moveTo(PIPE[0][0] - 30, PIPE[0][1]); g.bezierCurveTo(PIPE[1][0] - 30, PIPE[1][1], PIPE[2][0] - 30, PIPE[2][1], PIPE[3][0] - 30, PIPE[3][1]); g.stroke();
+  // la vapeur qui remonte le tuyau et sort par le bouchon
+  const lk = o.leak || 0;
+  if (lk > 0) for (let i = 0; i < 22; i++) { const u = ((t * 0.55 + rnd(i * 3)) % 1); if (rnd(i + 40) > lk) continue; const p = pipePt(1 - u), w = 10 + 18 * rnd(i);
+    g.fillStyle = `rgba(225,235,245,${0.45 * Math.sin(Math.PI * u)})`; g.beginPath(); g.ellipse(p[0] + 14 * Math.sin(t * 3 + i), p[1], w, w * 0.7, 0, 0, TAU); g.fill(); }
+  // ---- le goulot et le bouchon, en coupe
+  const [cx, cy] = SEC.cap, gp = o.gap ?? 1;
+  g.fillStyle = '#7C8894'; g.fillRect(cx - 60, cy + 10, 16, 120); g.fillRect(cx + 44, cy + 10, 16, 120);                   // goulot
+  g.fillStyle = '#AEB8C2'; g.fillRect(cx - 66, cy + 4, 28, 14); g.fillRect(cx + 38, cy + 4, 28, 14);                      // lèvre
+  g.save(); g.translate(cx, cy - 16 * gp); g.rotate(-0.09 * gp);
+  rr(-110, -70, 220, 90, 22, '#1F2328'); rr(-110, -70, 220, 26, 14, '#2C3137');
+  g.fillStyle = '#121416'; g.fillRect(-48, 10, 96, 70);                                                                  // la jupe filetée
+  g.strokeStyle = '#4A5058'; g.lineWidth = 4; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-48, 20 + i * 12); g.lineTo(48, 26 + i * 12); g.stroke(); }
+  rr(-78, 8, 156, 12, 6, '#30363D');                                                                                    // le joint
+  g.restore();
+  if (gp > 0.05) { // le jour : un trait de lumière entre le joint et la lèvre, et la vapeur qui file par là
+    keyLight(cx + 55, cy - 8, 70, 0.7 * gp, 'rgba(255,240,215,1)'); keyLight(cx - 55, cy - 2, 40, 0.4 * gp, 'rgba(255,240,215,1)');
+    g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(255,240,215,${0.9 * gp})`; g.lineWidth = 5; g.beginPath(); g.moveTo(cx - 66, cy + 2); g.lineTo(cx - 40, cy + 2 - 3 * gp); g.moveTo(cx + 40, cy + 2 - 13 * gp); g.lineTo(cx + 66, cy + 2 - 14 * gp); g.stroke(); g.restore();
+    if (lk > 0) for (let i = 0; i < 16; i++) { const u = ((t * 0.7 + rnd(i * 9)) % 1); if (rnd(i + 70) > lk) continue; const x = cx + 70 + 160 * u + 30 * Math.sin(t * 2 + i), y = cy - 10 - 260 * u - 20 * rnd(i);
+      g.fillStyle = `rgba(225,235,245,${0.5 * (1 - u)})`; g.beginPath(); g.ellipse(x, y, 14 + 30 * u, 10 + 20 * u, 0, 0, TAU); g.fill(); }
+  }
+}
+
+// ================================================================== la carte du manuel (seul texte du film, après la preuve dite)
+function manualCard(t, a, hl) {
+  if (a < 0.01) return;
+  g.save(); g.globalAlpha = a; g.translate(0, 30 * (1 - a));
+  shadow(40, 'rgba(0,0,0,0.5)', 0, 16); rr(90, 250, 900, 420, 18, '#F3EFE6'); noShadow();
+  g.fillStyle = '#E3DDD0'; g.fillRect(90, 250, 900, 70);
+  g.font = '800 34px Inter, Arial, sans-serif'; g.fillStyle = '#5A5F66'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText("TOYOTA OWNER'S MANUAL", 140, 286);
+  g.font = '500 26px Inter, Arial, sans-serif'; g.fillStyle = '#7A7F86'; g.textAlign = 'right'; g.fillText('Camry · Sienna', 950, 286);
+  const L = ['The indicator lamp goes off', 'after driving several times.'];
+  g.font = '600 52px Georgia, "DejaVu Serif", serif'; g.textAlign = 'left';
+  L.forEach((s, i) => { const y = 410 + i * 92, w = g.measureText(s).width, u = cl(hl * 2 - i);
+    if (u > 0) { g.fillStyle = 'rgba(255,164,42,0.45)'; g.fillRect(132, y - 38, (w + 16) * u, 76); }
+    g.fillStyle = '#1A1C20'; g.fillText(s, 140, y); });
+  g.font = '500 30px Inter, Arial, sans-serif'; g.fillStyle = '#7A7F86'; g.fillText('…after the cap is tightened until it clicks.', 140, 610);
+  g.restore();
+}
+
+// ---------- sous-titres mot à mot ----------
+const CLES = /engine|bill|click|leaks|out|stayed|several|times|clicks|drives/i;
+function sousTitres(t) {
+  if (window.NOTXT) return;
+  const lignes = []; let cur = [];
+  MOTS.forEach(w => { cur.push(w); if (/[.,?!…:]$/.test(w[2]) || cur.length >= 4) { lignes.push(cur); cur = []; } }); if (cur.length) lignes.push(cur);
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 1.6);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]); if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - ss(fin - 0.16, fin, t), li = ss(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '900 84px Inter, Arial, sans-serif'; g.textBaseline = 'middle';
+  const tx = L.map(w => w[2]), esp = 22, larg = tx.map(s => g.measureText(s).width);
+  const tot = larg.reduce((a, b) => a + b, 0) + esp * (tx.length - 1), sc = Math.min(1, 960 / tot);
+  g.translate(540, 1480); g.scale(sc, sc); let px = -tot / 2;
+  L.forEach((w, k) => { const dit = t >= w[0] - 0.02, a = dit ? 1 : 0.35, cle = CLES.test(w[2]);
+    const pop = 1 + 0.08 * (1 - ss(w[0], w[0] + 0.12, t)) * (dit ? 1 : 0);
+    g.save(); g.translate(px + larg[k] / 2, 0); g.scale(pop, pop); g.globalAlpha = a * lo * li; g.textAlign = 'center';
+    g.lineWidth = 14; g.strokeStyle = 'rgba(5,8,12,0.9)'; g.lineJoin = 'round'; g.strokeText(tx[k], 0, 0);
+    g.fillStyle = cle && dit ? AMBER : CREAM; g.fillText(tx[k], 0, 0); g.restore(); px += larg[k] + esp; });
+  g.restore();
+}
+
+// ================================================================== le film
+function iconAt(t) {   // le voyant : il s'allume (avec un petit vacillement), reste, puis s'éteint après les trajets
+  if (t < T.iconOn) return 0;
+  const on = ss(T.iconOn, T.iconOn + 0.08, t) * (t < T.iconOn + 0.35 ? 0.6 + 0.4 * Math.sign(Math.sin((t - T.iconOn) * 60)) : 1);
+  const offK = 1 - ss(T.iconOff, T.iconOff + 0.5, t);
+  const fakeOff = t > T.on - 0.35 && t < T.on + 0.1 ? 0.55 : 1;   // « The light stayed on » : un faux espoir, il vacille et reste
+  return on * offK * fakeOff;
+}
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = NAVY; g.fillRect(0, 0, 1080, 1920);
+  let kind;
+  if (t < T.face) {                                            // 1 · le voyant s'allume
+    const z = lerp(1.45, 1.8, ss(0.2, T.up + 0.3, t)) + 0.02 * jolt(t, T.iconOn, 1, 30, 6);
+    g.save(); g.translate(540, 980); g.scale(z, z); g.translate(-540, -1330);
+    dash(t, { icon: iconAt(t), sky: 0, move: t * 0.25, speed: 0.22, wiper: 2.0 });
+    g.restore(); vignette(0.55); kind = 'dash';
+  } else if (t < T.station) {                                  // 2 · lui, éclairé par en dessous
+    const k = ss(T.big - 0.1, T.bill, t), z = lerp(1.0, 1.08, cl((t - T.face) / (T.station - T.face)));
+    g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-540, -900); faceShot(t, { k, glow: iconAt(t) }); g.restore(); vignette(0.5);
+  } else if (t < T.capC) {                                     // 3 · la station, trois jours plus tôt
+    const z = lerp(1.0, 1.35, ss(T.station, T.capC, t));
+    g.save(); g.translate(720, 1010); g.scale(z, z); g.translate(-720, -1010); station(t, { flap: 0 }); g.restore(); vignette(0.5);
+  } else if (t < T.section) {                                  // 4 · le bouchon tourné vite, la trappe claquée
+    const spin = ss(T.spun - 0.05, T.fast - 0.05, t), rot = -spin * 5.2;
+    const pawOn = t < T.flap - 0.12;
+    const flap = ss(T.flap - 0.1, T.flap + 0.02, t);
+    const shake = 10 * jolt(t, T.flap + 0.02, 1, 40, 9);
+    g.save(); g.translate(shake, 0);
+    capClose(t, { rot, gap: 1, flap, paw: pawOn ? [540 + 150 * Math.cos(rot + 2.4), 860 + 150 * Math.sin(rot + 2.4)] : null, pawRot: rot });
+    if (spin > 0.05 && spin < 0.95) { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(240,248,255,0.25)'; g.lineWidth = 10; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(540, 860, 250 + k * 20, rot + 2 + k, rot + 3.2 + k); g.stroke(); } g.restore(); }
+    g.restore(); vignette(0.45);
+  } else if (t < T.tight) {                                    // 5 · en coupe : le bouchon pas cliqué, puis le réservoir et le test
+    const u = ss(T.pull, T.tank + 0.3, t), pre = cl((t - T.section) / (T.pull - T.section));
+    const z = lerp(lerp(2.3, 2.9, pre), 0.92, u), cx = lerp(760 + 30 * Math.sin(pre * 2), 560, u), cy = lerp(lerp(600, 520, pre), 980, u);
+    g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-cx, -cy);
+    const pulse = t > T.pulse ? (t - T.pulse) / 1.4 : 0;
+    section(t, { gap: 1, pulse, leak: Math.max(0.35 * (1 - ss(T.pull, T.pull + 0.4, t)), ss(T.leak, T.leak + 0.5, t)), warn: t > T.out - 0.1 ? 1 : 0, run: cl((t - T.out) / 0.7) });
+    g.restore(); vignette(0.5);
+  } else if (t < T.dash2) {                                    // 6 · on resserre : le clic
+    const turn = ss(T.so, T.clic1, t), rot = -turn * 1.3;
+    const ring = t > T.clic1 ? cl((t - T.clic1) / 0.45) : 0, sh = 8 * jolt(t, T.clic1, 1, 50, 12);
+    g.save(); g.translate(sh, 0); capClose(t, { rot, gap: 1 - ss(T.clic1 - 0.05, T.clic1, t), flap: 0, paw: [540 + 150 * Math.cos(rot + 2.4), 860 + 150 * Math.sin(rot + 2.4)], pawRot: rot, ring }); g.restore(); vignette(0.45);
+  } else if (t < T.final) {                                    // 7 et 8 · le voyant reste ; puis le manuel, et les trajets qui passent
+    const days = cl((t - T.days) / (T.iconOff - T.days));
+    const sk = t < T.days ? 0 : days * 6;                       // trois tours matin → nuit → jour
+    const z = t < T.days ? lerp(1.7, 1.8, cl((t - T.dash2) / (T.days - T.dash2))) : lerp(1.8, 1.4, ss(T.days, T.days + 0.6, t));
+    const Y = t < T.days ? 980 : lerp(980, 1080, ss(T.days, T.days + 0.6, t));
+    g.save(); g.translate(540, Y); g.scale(z, z); g.translate(-540, -1330);
+    dash(t, { icon: iconAt(t), sky: sk, night: Math.max(0, Math.sin(Math.PI * (sk % 2) / 2)) * 0, move: t * (0.25 + 1.5 * (t > T.days ? 1 : 0)), speed: t > T.days ? 0.35 + 0.1 * Math.sin(t * 5) : 0.2, ticks: t > T.days ? days * 3.2 : 0, wiper: t < T.days ? T.dash2 + 0.3 : -1 });
+    g.restore();
+    if (t > T.days) { // les jours qui passent : un voile qui pulse en sombre (les nuits)
+      const nightA = 0.5 * Math.max(0, Math.sin(Math.PI * days * 3)) ** 2; g.fillStyle = `rgba(4,6,12,${nightA})`; g.fillRect(0, 0, 1080, 1920);
+      manualCard(t, ss(T.toyota - 0.05, T.toyota + 0.25, t) * (1 - ss(T.iconOff + 0.3, T.iconOff + 0.7, t)), ss(T.off - 0.1, T.times, t));
+    }
+    if (t > T.iconOff) keyLight(540, 1100, 900, 0.18 * ss(T.iconOff, T.iconOff + 0.4, t) * (1 - ss(T.iconOff + 0.4, T.final, t)), 'rgba(200,225,255,1)');   // le soulagement : la lumière froide revient
+    vignette(0.5);
+  } else if (t < T.road) {                                     // 9a · tourner jusqu'au clic
+    const turn = ss(T.turn, T.clic2, t), rot = -turn * 1.3, ring = t > T.clic2 ? cl((t - T.clic2) / 0.45) : 0, sh = 8 * jolt(t, T.clic2, 1, 50, 12);
+    g.save(); g.translate(sh, 0); capClose(t, { rot, gap: 0.6 * (1 - ss(T.clic2 - 0.05, T.clic2, t)), flap: ss(T.road - 0.45, T.road - 0.15, t), paw: t < T.road - 0.45 ? [540 + 150 * Math.cos(rot + 2.4), 860 + 150 * Math.sin(rot + 2.4)] : null, pawRot: rot, ring }); g.restore(); vignette(0.45);
+  } else {                                                     // 9b · on repart : le voyant éteint, la route sous la pluie
+    const z = lerp(1.4, 1.1, ss(T.road, T.road + 2.2, t));
+    g.save(); g.translate(540, lerp(1000, 1180, ss(T.road, T.road + 2.2, t))); g.scale(z, z); g.translate(-540, -1330);
+    dash(t, { icon: 0, sky: 0, move: t * 0.6, speed: 0.33, wiper: T.road + 0.6, rpm: 0.05 });
+    g.restore(); vignette(0.5);
+  }
+  // les coupes : un noir très bref entre deux lieux
+  for (const c of [T.face, T.station, T.capC, T.section, T.tight, T.dash2, T.final, T.road]) { const a = cl(1 - Math.abs(t - c) / 0.06); if (a > 0.01) { g.fillStyle = `rgba(0,0,0,${0.7 * a})`; g.fillRect(0, 0, 1080, 1920); } }
+  sousTitres(t);
+};
+window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, events: [
+  { name: 'iconOn', t: T.iconOn }, { name: 'face', t: T.face }, { name: 'station', t: T.station }, { name: 'capC', t: T.capC }, { name: 'spun', t: T.spun }, { name: 'flap', t: T.flap },
+  { name: 'section', t: T.section }, { name: 'pulse', t: T.pulse }, { name: 'leak', t: T.leak }, { name: 'warn', t: T.out }, { name: 'tight', t: T.tight }, { name: 'clic1', t: T.clic1 },
+  { name: 'dash2', t: T.dash2 }, { name: 'stayed', t: T.on }, { name: 'days', t: T.days }, { name: 'iconOff', t: T.iconOff }, { name: 'final', t: T.final }, { name: 'clic2', t: T.clic2 }, { name: 'road', t: T.road }, { name: 'end', t: VOIX.dur }] });
+</script></body></html>
