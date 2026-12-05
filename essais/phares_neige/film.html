@@ -1,0 +1,228 @@
+<!doctype html>
+<!-- Reel « pleins phares sous la neige » (en_ep116_highbeamsnow), fait main le 5/12/2026, sujet choisi par h sur la carte.
+     Univers propre au sujet : une route de campagne la nuit, rien que nos phares ; la neige qui fonce sur le pare-brise (particules
+     en 3D, projetées, avec traînée) ; blanc froid des phares, diode bleue des pleins phares ; une seule couleur chaude : l'orange
+     des feux de détresse de la voiture arrêtée, qui était là depuis le début, cachée derrière le mur blanc.
+     Rendu : node tools/rendu_html.mjs essais/phares_neige/film.html muet.mp4 --timeline essais/phares_neige/timeline.json
+     Images sans texte : --set NOTXT=1 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+const MOTS = VOIX.mots;
+const mot = (re, k = 0, fin = false) => { const m = MOTS.filter(w => re.test(w[2])); return m[k] ? m[k][fin ? 1 : 0] : 0; };
+window.DUR = VOIX.dur;
+const T = {
+  snow: mot(/^Snow/), dark: mot(/^dark/), thing: mot(/^thing/, 0, true), hit: mot(/^hit/), high: mot(/^high/), beams1: mot(/^beams/, 0, true),
+  worse: mot(/^Worse/), white: mot(/^white/), wall: mot(/^wall/, 0, true), every: mot(/^Every/), flake: mot(/^flake/), throws: mot(/^throws/), back1: mot(/^back$/), you: mot(/^you/, 0, true),
+  low: mot(/^Low/), beams2: mot(/^beams/, 1, true), less: mot(/^Less/), back2: mot(/^back\./, 0, true),
+  and: mot(/^And/), was: mot(/^was/, 0, true), car: mot(/^car/), stopped: mot(/^stopped/), lane: mot(/^lane/, 0, true),
+  in: mot(/^In$/), go: mot(/^go/), lowEnd: mot(/^low\./, 0, true),
+};
+T.stalk = T.hit - 0.12;                  // insert : la commande des phares poussée
+T.click1 = T.high - 0.02;                // clic : pleins phares
+T.wallOn = T.click1 + 0.04;              // le mur blanc
+T.side = T.every - 0.2;                  // plan de côté : la lumière qui revient
+T.click2 = T.low + 0.02;                 // clic : codes (vu de côté)
+T.pov2 = T.less - 0.1;                   // retour à la vue du conducteur, en codes
+T.hazard = T.and - 0.35;                 // les feux de détresse apparaissent au loin
+T.brake = T.stopped - 0.05;              // il freine
+T.stopAt = T.lane + 0.35;                // arrêt derrière la voiture
+const HZC = 'rgba(255,150,40,1)';
+function keyLight(x, y, r, a, col = 'rgba(255,255,255,1)') { if (a < 0.01) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function vignette(a = 0.6) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 860, 420, 1250, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${a})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+
+// ================================================================== la route et la neige, vues du conducteur
+// monde : x à droite, y vers le bas (0 = yeux ; le sol à y = 1.2), z devant (mètres) ; projection autour du point de fuite VPx, VPy
+const VPx = 540, VPy = 780, F = 620;
+const proj = (x, y, z) => [VPx + x / z * F, VPy + y / z * F];
+// la vitesse et la distance parcourue (m/s) : on roule, on freine, on s'arrête
+function vit(t) { return 16 * (1 - 0.35 * ss(T.wallOn, T.wallOn + 0.4, t)) * (1 - ss(T.brake, T.stopAt, t)); }
+const DIST = (() => { const a = [0]; for (let i = 1; i <= 2400; i++) a.push(a[i - 1] + vit(i / 100) / 100); return t => a[Math.max(0, Math.min(2400, Math.round(t * 100)))]; })();
+const CAR_Z0 = 62;                       // la voiture arrêtée est à 62 m au début du film (la distance qui reste à l'arrêt : 7 m)
+const carZ = t => Math.max(7.5, CAR_Z0 + 7.5 - 7.5 - (DIST(t) - DIST(0)) * (CAR_Z0 - 7.5) / (DIST(T.stopAt) - DIST(0)) );
+// les flocons : un champ fixe dans le monde, qui défile avec la distance parcourue, et tombe
+const NF = 900, FL = Array.from({ length: NF }, (_, i) => [(rnd(i * 3 + 1) - 0.5) * 16, (rnd(i * 7 + 2) - 0.5) * 6 - 0.6, 0.6 + rnd(i * 11 + 3) * 34, 0.6 + 0.8 * rnd(i * 13 + 4)]);
+// beam : 0 codes, 1 pleins phares ; vis : visibilité de la route (0..1)
+function pov(t, beam) {
+  const d = DIST(t), hb = beam;
+  // ciel et lointain : noir bleuté ; en pleins phares, un voile blanc qui bouche tout
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#04070C'], [0.45, '#0A0F17'], [1, '#05070A']]); g.fillRect(0, 0, 1080, 1920);
+  // la route : la neige sur les bas-côtés, éclairée par nos phares jusqu'à une distance qui dépend du faisceau
+  const reach = lerp(26, 9, hb);          // en pleins phares on voit MOINS loin : le voile commence plus près
+  g.save();
+  for (let z = 40; z > 2.2; z -= 0.5) {
+    const k = cl(1 - (z - 3) / reach), lum = k * k;
+    const [xl, y] = proj(-3.2, 1.2, z), [xr] = proj(3.2, 1.2, z), [xL] = proj(-7, 1.2, z), [xR] = proj(7, 1.2, z), [, y2] = proj(0, 1.2, z - 0.5);
+    const [xl2] = proj(-3.2, 1.2, z - 0.5), [xr2] = proj(3.2, 1.2, z - 0.5), [xL2] = proj(-7, 1.2, z - 0.5), [xR2] = proj(7, 1.2, z - 0.5);
+    const quad = (a, b, c, d) => { g.beginPath(); g.moveTo(a, y); g.lineTo(b, y); g.lineTo(d, y2 + 1); g.lineTo(c, y2 + 1); g.closePath(); g.fill(); };
+    g.fillStyle = `rgb(${Math.round(12 + 50 * lum)},${Math.round(15 + 55 * lum)},${Math.round(20 + 62 * lum)})`; quad(xl - 1, xr + 1, xl2 - 1, xr2 + 1);    // chaussée
+    g.fillStyle = `rgb(${Math.round(20 + 150 * lum)},${Math.round(24 + 155 * lum)},${Math.round(32 + 165 * lum)})`; quad(xL, xl, xL2, xl2); quad(xr, xR, xr2, xR2);   // neige
+    if (((z + d) % 6) < 3) { const [xa] = proj(-0.08, 1.2, z), [xb] = proj(0.08, 1.2, z); g.fillStyle = `rgba(220,215,190,${0.15 + 0.6 * lum})`; g.fillRect(xa, y, xb - xa, y2 - y + 1); }   // ligne centrale
+  }
+  // les balises réfléchissantes du bas-côté
+  for (let i = 0; i < 12; i++) { const z = ((i * 8 - d) % 96 + 96) % 96 + 3; for (const sd of [-1, 1]) { const [x, y] = proj(sd * 3.8, 1.2, z), [, yt] = proj(0, 0.2, z), w = 0.12 / z * F, k = cl(1 - (z - 3) / reach);
+    g.fillStyle = `rgba(30,32,36,${0.9})`; g.fillRect(x - w / 2, yt, w, y - yt); g.fillStyle = `rgba(255,255,255,${0.15 + 0.85 * k})`; g.fillRect(x - w / 2, yt + (y - yt) * 0.1, w, (y - yt) * 0.15); } }
+  // la voiture arrêtée (dans notre voie) : silhouette sombre, feux de détresse orange qui clignotent
+  const cz = carZ(t), blink = t > T.hazard - 4 && (Math.floor((t - 0.0) * 1.6) % 2 === 0);
+  { const [x, y] = proj(-0.5, 1.2, cz), s = F / cz, kk = cl(1 - (cz - 3) / reach);
+    g.fillStyle = `rgba(${18 + 40 * kk},${20 + 42 * kk},${26 + 46 * kk},1)`; g.beginPath(); g.roundRect(x - 0.9 * s, y - 1.35 * s, 1.8 * s, 1.15 * s, 0.2 * s); g.fill();
+    g.fillStyle = `rgba(${10 + 20 * kk},${12 + 22 * kk},${16 + 26 * kk},1)`; g.beginPath(); g.roundRect(x - 0.7 * s, y - 1.75 * s, 1.4 * s, 0.5 * s, 0.15 * s); g.fill();
+    g.fillStyle = `rgba(230,235,240,${0.25 + 0.5 * kk})`; g.fillRect(x - 0.3 * s, y - 0.55 * s, 0.6 * s, 0.15 * s);          // plaque
+    for (const sd of [-1, 1]) { const lx = x + sd * 0.72 * s, ly = y - 0.85 * s;
+      g.fillStyle = blink ? '#FFB347' : '#5A2A12'; g.beginPath(); g.ellipse(lx, ly, 0.16 * s, 0.1 * s, 0, 0, TAU); g.fill();
+      if (blink) keyLight(lx, ly, 2.2 * s, 0.75 * (1 - 0.85 * hb), HZC); }
+  }
+  g.restore();
+  // le voile de lumière renvoyée par la neige : en pleins phares, un mur blanc devant le capot
+  if (hb > 0.01) { g.fillStyle = rad(540, 800, 40, 900, [[0, `rgba(230,236,245,${0.92 * hb})`], [0.5, `rgba(210,220,235,${0.7 * hb})`], [1, `rgba(150,165,185,${0.35 * hb})`]]); g.fillRect(0, 0, 1080, 1500); }
+  else { keyLight(540, 1040, 600, 0.12, 'rgba(200,215,235,1)'); }
+  // les flocons : traînées de l'image d'avant à celle-ci ; éclairés par le faisceau
+  const v = vit(t), dt = 1 / 30;
+  g.lineCap = 'round';
+  for (let i = 0; i < NF; i++) {
+    const f = FL[i]; let z = ((f[2] - d) % 34 + 34) % 34 + 0.5; const x = f[0] + 0.4 * Math.sin(t * 0.9 + i), y = ((f[1] + t * 1.1 * f[3] + 3.6) % 6) - 3.6 + 0.6;
+    const z0 = z + v * dt * 1.6, y0 = y - 1.1 * f[3] * dt;
+    const [sx, sy] = proj(x, y, z), [px, py] = proj(x, y0, z0);
+    if (sx < -100 || sx > 1180 || sy < -100 || sy > 2000) continue;
+    // éclairage : codes = sous l'horizon des phares (y > 0.1) et pas trop loin ; pleins phares = tout le cône, très fort de près
+    const inLow = cl((y - 0.05) * 3) * cl(1 - z / 22), inHigh = cl(1 - Math.abs(x) / (z * 0.6 + 1)) * cl(1 - z / 34);
+    const lit = lerp(0.18 + 0.82 * inLow, 0.25 + 1.4 * inHigh, hb), sz = Math.max(1.2, 0.05 / z * F);
+    g.strokeStyle = `rgba(240,245,255,${Math.min(1, lit)})`; g.lineWidth = sz; g.beginPath(); g.moveTo(px, py); g.lineTo(sx, sy); g.stroke();
+    if (hb > 0.3 && z < 7 && inHigh > 0.2 && rnd(i + 7) < 0.35 * (window.FLARE || 0)) { const L = sz * (4 + 6 * rnd(i)), a = 0.9 * hb * inHigh * (window.FLARE || 0);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = Math.max(1.5, sz * 0.35);
+      g.beginPath(); g.moveTo(sx - L, sy); g.lineTo(sx + L, sy); g.moveTo(sx, sy - L); g.lineTo(sx, sy + L); g.stroke(); keyLight(sx, sy, L * 1.4, 0.5 * a, 'rgba(255,255,255,1)'); g.restore(); }
+  }
+  // l'habitacle : montants, tableau de bord, jante du volant, diode des pleins phares
+  g.fillStyle = '#020305'; g.beginPath(); g.moveTo(0, 0); g.lineTo(150, 0); g.lineTo(0, 700); g.fill(); g.beginPath(); g.moveTo(1080, 0); g.lineTo(930, 0); g.lineTo(1080, 700); g.fill();
+  g.fillRect(0, -10, 1080, 60); rr(420, 20, 240, 90, 18, '#020305');
+  g.fillStyle = lin(0, 1380, 0, 1920, [[0, '#07090C'], [1, '#020304']]); g.beginPath(); g.moveTo(0, 1460); g.quadraticCurveTo(540, 1330, 1080, 1460); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.strokeStyle = 'rgba(160,180,200,0.12)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 1462); g.quadraticCurveTo(540, 1332, 1080, 1462); g.stroke();
+  rr(330, 1500, 420, 170, 60, '#010203');
+  for (const x of [440, 640]) { g.strokeStyle = 'rgba(150,180,210,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(x, 1600, 70, Math.PI * 0.8, Math.PI * 2.2); g.stroke(); const a = Math.PI * (0.8 + 1.4 * (x === 440 ? cl(v / 30) : 0.25)); g.strokeStyle = '#DDE6EE'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, 1600); g.lineTo(x + Math.cos(a) * 58, 1600 + Math.sin(a) * 58); g.stroke(); }
+  // diode : bleue en pleins phares, verte en codes
+  { const x = 540, y = 1560; if (hb > 0.5) { g.fillStyle = '#4A8CFF'; keyLight(x, y, 60, 0.8, 'rgba(70,140,255,1)'); } else g.fillStyle = '#3FBF6A';
+    g.beginPath(); g.moveTo(x - 22, y - 12); g.quadraticCurveTo(x - 4, y - 14, x - 4, y); g.quadraticCurveTo(x - 4, y + 14, x - 22, y + 12); g.closePath(); g.fill();
+    g.strokeStyle = g.fillStyle; g.lineWidth = 3; for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(x + 2, y + k * 8); g.lineTo(x + 22, y + k * 8 + (hb > 0.5 ? 0 : 4)); g.stroke(); } }
+  g.strokeStyle = '#010102'; g.lineWidth = 90; g.beginPath(); g.ellipse(540, 2080, 620, 420, 0, Math.PI * 1.06, Math.PI * 1.94); g.stroke();
+  g.strokeStyle = 'rgba(160,180,200,0.08)'; g.lineWidth = 6; g.beginPath(); g.ellipse(540, 2050, 612, 400, 0, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
+  if (hb > 0.01) { g.fillStyle = `rgba(220,230,245,${0.10 * hb})`; g.fillRect(0, 0, 1080, 1920); }        // l'éblouissement remonte dans l'habitacle
+}
+
+// ================================================================== insert : la commande des phares, en gros plan
+function stalkShot(t, k) {             // k : 0 → 1, la commande poussée vers l'avant
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0B0F15'], [1, '#040508']]); g.fillRect(0, 0, 1080, 1920);
+  // la neige devant, floue, au-dessus du tableau de bord
+  for (let i = 0; i < 80; i++) { const x = rnd(i * 3) * 1080, y = ((rnd(i * 5) * 900 + t * 500 * (0.6 + rnd(i))) % 900); g.fillStyle = 'rgba(220,230,245,0.25)'; g.beginPath(); g.arc(x, y, 3 + 6 * rnd(i * 7), 0, TAU); g.fill(); }
+  g.fillStyle = '#06080B'; g.fillRect(0, 880, 1080, 1040);
+  // la colonne de direction et la commande
+  keyLight(700, 1080, 600, 0.18, 'rgba(160,190,230,1)');
+  rr(-40, 960, 640, 320, 70, '#161A20');
+  g.save(); g.translate(500, 1110); g.rotate(-0.32 + 0.22 * k); g.scale(1.35, 1.35);
+  rr(0, -34, 460, 68, 34, lin(0, -34, 0, 34, [[0, '#3A4049'], [1, '#15181D']]));
+  rr(330, -40, 150, 80, 30, '#22262C'); g.strokeStyle = 'rgba(200,215,230,0.6)'; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(370, -12); g.quadraticCurveTo(392, -14, 392, 0); g.quadraticCurveTo(392, 14, 370, 12); g.closePath(); g.stroke(); for (let j = -1; j <= 1; j++) { g.beginPath(); g.moveTo(400, j * 8); g.lineTo(424, j * 8); g.stroke(); }
+  g.restore();
+  // la patte, qui pousse
+  g.save(); g.translate(880 + 40 * k, 1010 - 30 * k); handPaw(0, 0, 3.2); g.restore();
+  g.lineCap = 'round'; g.strokeStyle = HOOD_D; g.lineWidth = 170; g.beginPath(); g.moveTo(1250, 1500); g.quadraticCurveTo(1050, 1150, 900 + 40 * k, 1060 - 30 * k); g.stroke(); g.strokeStyle = HOOD; g.lineWidth = 130; g.stroke();
+  // la diode qui s'allume au tableau de bord, en haut à gauche du cadre
+  const on = t > T.click1; rr(120, 520, 330, 210, 40, '#020304');
+  { const x = 285, y = 625, c = on ? '#4A8CFF' : '#1E2A3A'; g.fillStyle = c; g.beginPath(); g.moveTo(x - 50, y - 28); g.quadraticCurveTo(x - 8, y - 32, x - 8, y); g.quadraticCurveTo(x - 8, y + 32, x - 50, y + 28); g.closePath(); g.fill();
+    g.strokeStyle = c; g.lineWidth = 7; for (let j = -1; j <= 1; j++) { g.beginPath(); g.moveTo(x + 6, y + j * 18); g.lineTo(x + 54, y + j * 18); g.stroke(); }
+    if (on) keyLight(x, y, 220, 0.8, 'rgba(70,140,255,1)'); }
+  if (on) { g.fillStyle = `rgba(230,236,245,${0.5 * ss(T.click1, T.click1 + 0.15, t)})`; g.fillRect(0, 0, 1080, 880); }          // la neige s'allume devant
+}
+
+// ================================================================== plan de côté : le faisceau et la lumière qui revient
+// k : 1 pleins phares, 0 codes
+function sideShot(t, k) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#03050A'], [1, '#080C12']]); g.fillRect(0, 0, 1080, 1920);
+  const GY = 1320, HL = [395, 1215], EYE = [235, 1060];
+  // le sol enneigé
+  g.fillStyle = lin(0, GY, 0, 1920, [[0, '#1C2128'], [1, '#0B0E12']]); g.fillRect(0, GY, 1080, 600);
+  // le faisceau : un cône ; pleins phares = horizontal, large ; codes = vers le sol
+  const ang = lerp(0.22, -0.02, k), spread = lerp(0.12, 0.2, k), L = lerp(800, 1100, k);
+  g.save(); g.globalCompositeOperation = 'lighter';
+  g.fillStyle = lin(HL[0], 0, HL[0] + L, 0, [[0, 'rgba(235,240,250,0.6)'], [1, 'rgba(235,240,250,0)']]);
+  g.beginPath(); g.moveTo(HL[0], HL[1]); g.lineTo(HL[0] + L * Math.cos(ang - spread), HL[1] + L * Math.sin(ang - spread)); g.lineTo(HL[0] + L * Math.cos(ang + spread), HL[1] + L * Math.sin(ang + spread)); g.closePath(); g.fill();
+  g.restore();
+  if (k < 0.5) { g.fillStyle = 'rgba(200,210,225,0.25)'; g.beginPath(); g.ellipse(820, GY + 6, 260, 16, 0, 0, TAU); g.fill(); }   // la route éclairée devant, en codes
+  // les flocons qui tombent ; ceux qui sont dans le faisceau s'allument, et renvoient un trait vers les yeux
+  const inBeam = (x, y) => { if (x < HL[0]) return 0; const a = Math.atan2(y - HL[1], x - HL[0]); return cl(1 - Math.abs(a - ang) / spread) * cl(1 - (x - HL[0]) / L); };
+  const ret = [];
+  for (let i = 0; i < 700; i++) { const x = rnd(i * 3) * 1500 - 50 - ((t * 60) % 60), y = ((rnd(i * 7) * 1500 + t * 140 * (0.6 + rnd(i * 5))) % 1500) + 100, r = 3 + 5 * rnd(i * 9);
+    if (y > GY) continue; const b = inBeam(x, y);
+    g.fillStyle = `rgba(235,242,255,${0.18 + 0.82 * b})`; g.beginPath(); g.arc(x, y, r * (1 + 0.6 * b), 0, TAU); g.fill();
+    if (b > 0.2) { keyLight(x, y, 40, 0.7 * b, 'rgba(235,242,255,1)'); if (rnd(i + 99) < 0.7) ret.push([x, y, b]); } }
+  // la lumière renvoyée : des traits qui reviennent vers les yeux du conducteur
+  g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+  ret.forEach(([x, y, b], j) => { const u = ((t * 1.6 + rnd(j * 3)) % 1), px = lerp(x, EYE[0], u), py = lerp(y, EYE[1], u), qx = lerp(x, EYE[0], Math.max(0, u - 0.18)), qy = lerp(y, EYE[1], Math.max(0, u - 0.18));
+    g.strokeStyle = `rgba(255,255,255,${0.95 * b})`; g.lineWidth = 4; g.beginPath(); g.moveTo(qx, qy); g.lineTo(px, py); g.stroke();
+    g.strokeStyle = `rgba(255,255,255,${0.16 * b})`; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(EYE[0], EYE[1]); g.stroke(); });
+  g.restore();
+  // la voiture, de côté (avant à droite) : caisse sombre éclairée par la neige, le raton derrière la vitre
+  g.fillStyle = 'rgba(0,0,0,0.6)'; g.beginPath(); g.ellipse(160, GY + 10, 330, 24, 0, 0, TAU); g.fill();
+  g.beginPath(); g.moveTo(-200, 1290); g.lineTo(-200, 1140); g.lineTo(60, 1120); g.quadraticCurveTo(140, 1010, 230, 990); g.lineTo(300, 990); g.quadraticCurveTo(350, 1060, 400, 1150); g.quadraticCurveTo(420, 1200, 415, 1290); g.closePath();
+  g.fillStyle = lin(0, 990, 0, 1290, [[0, '#C9C5BC'], [1, '#6E6B65']]); g.fill(); g.fillStyle = 'rgba(40,60,90,0.35)'; g.fill();
+  g.beginPath(); g.moveTo(90, 1120); g.quadraticCurveTo(150, 1030, 230, 1010); g.lineTo(290, 1010); g.quadraticCurveTo(330, 1060, 360, 1120); g.closePath(); g.fillStyle = '#0A1018'; g.fill();
+  g.save(); g.beginPath(); g.moveTo(90, 1120); g.quadraticCurveTo(150, 1030, 230, 1010); g.lineTo(290, 1010); g.quadraticCurveTo(330, 1060, 360, 1120); g.closePath(); g.clip();
+  g.save(); g.translate(225, 1095); g.scale(0.55, 0.55); raccoon(t, { baseX: 0, headDy: 175, eyes: k > 0.5 ? 'squeeze' : 'open', worry: k, lookX: 8, mouth: k > 0.5 ? 'grit' : 'flat' }); g.restore();
+  g.restore();
+  for (const x of [-60, 300]) { g.fillStyle = '#0B0C0E'; g.beginPath(); g.arc(x, 1290, 58, 0, TAU); g.fill(); g.fillStyle = '#545A62'; g.beginPath(); g.arc(x, 1290, 28, 0, TAU); g.fill(); }
+  g.fillStyle = '#EEF3FA'; g.beginPath(); g.ellipse(HL[0] + 6, HL[1], 14, 18, 0, 0, TAU); g.fill(); keyLight(HL[0] + 10, HL[1], 90, 0.8, 'rgba(235,242,255,1)');
+  // les yeux : un petit éclat là où la lumière revient
+  keyLight(EYE[0], EYE[1], lerp(30, 120, k), lerp(0.2, 0.8, k), 'rgba(255,255,255,1)');
+}
+
+// ---------- sous-titres mot à mot ----------
+const CLES = /dark|thing|high|worse|wall|back|low|car|stopped|lane|snow,|go/i;
+function sousTitres(t) {
+  if (window.NOTXT) return;
+  const lignes = []; let cur = [];
+  MOTS.forEach(w => { cur.push(w); if (/[.,?!…:]$/.test(w[2]) || cur.length >= 4) { lignes.push(cur); cur = []; } }); if (cur.length) lignes.push(cur);
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 1.4);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]); if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - ss(fin - 0.16, fin, t), li = ss(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '900 88px Inter, Arial, sans-serif'; g.textBaseline = 'middle';
+  const tx = L.map(w => w[2]), esp = 22, larg = tx.map(s => g.measureText(s).width);
+  const tot = larg.reduce((a, b) => a + b, 0) + esp * (tx.length - 1), sc = Math.min(1, 960 / tot);
+  g.translate(540, 1300); g.scale(sc, sc); let px = -tot / 2;
+  L.forEach((w, k) => { const dit = t >= w[0] - 0.02, a = dit ? 1 : 0.35, cle = CLES.test(w[2]);
+    const pop = 1 + 0.08 * (1 - ss(w[0], w[0] + 0.12, t)) * (dit ? 1 : 0);
+    g.save(); g.translate(px + larg[k] / 2, 0); g.scale(pop, pop); g.globalAlpha = a * lo * li; g.textAlign = 'center';
+    g.lineWidth = 14; g.strokeStyle = 'rgba(3,5,8,0.92)'; g.lineJoin = 'round'; g.strokeText(tx[k], 0, 0);
+    g.fillStyle = cle && dit ? '#FFB347' : CREAM; g.fillText(tx[k], 0, 0); g.restore(); px += larg[k] + esp; });
+  g.restore();
+}
+
+// ================================================================== le film
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  const road = 3 * Math.sin(t * 23) + 2 * Math.sin(t * 37);            // la route qui vibre sous les roues
+  const v = vit(t) / 16;
+  window.FLARE = ss(T.every - 0.1, T.flake + 0.2, t) * (1 - ss(T.click2, T.click2 + 0.2, t));
+  if (window.COTE !== 1) {
+    let beam = ss(T.wallOn, T.wallOn + 0.12, t) * (1 - ss(T.click2, T.click2 + 0.25, t));
+    const z = t < T.wallOn ? lerp(1.0, 1.14, t / T.wallOn) : t < T.click2 ? 1.14 + 0.16 * ss(T.wallOn, T.click2, t) : lerp(1.30, 1.25, ss(T.click2, T.click2 + 0.6, t)) + 0.15 * ss(T.brake, T.stopAt, t);
+    const shake = (t >= T.wallOn && t < T.click2 ? 14 * jolt(t, T.wallOn, 1, 30, 4) : 0) + (t > T.brake ? -20 * ss(T.brake, T.brake + 0.3, t) * (1 - ss(T.stopAt, T.stopAt + 0.4, t)) + 10 * jolt(t, T.stopAt, 1, 20, 6) : 0);
+    g.save(); g.translate(540 + road * v, 860 + road * 0.6 * v + shake); g.scale(z, z); g.translate(-540, -860);
+    pov(t, beam);
+    g.restore();
+    if (t < 0.25) { g.fillStyle = `rgba(0,0,0,${1 - t / 0.25})`; g.fillRect(0, 0, 1080, 1920); }
+    vignette(beam > 0.5 ? 0.25 : 0.6);
+  } else if (t < T.wallOn) {
+    stalkShot(t, ss(T.stalk + 0.05, T.click1, t)); vignette(0.5);
+  } else {
+    const k = 1 - ss(T.click2 - 0.05, T.click2 + 0.15, t), z = lerp(1.0, 1.12, cl((t - T.side) / (T.pov2 - T.side)));
+    g.save(); g.translate(540, 820); g.scale(1.6 * z, 1.6 * z); g.translate(-470, -1140); sideShot(t, k); g.restore(); vignette(0.5);
+  }
+  for (const c of []) { const a = cl(1 - Math.abs(t - c) / 0.05); if (a > 0.01) { g.fillStyle = `rgba(0,0,0,${0.6 * a})`; g.fillRect(0, 0, 1080, 1920); } }
+  sousTitres(t);
+};
+window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, events: [
+  { name: 'stalk', t: T.stalk }, { name: 'click1', t: T.click1 }, { name: 'wallOn', t: T.wallOn }, { name: 'side', t: T.side }, { name: 'click2', t: T.click2 }, { name: 'pov2', t: T.pov2 },
+  { name: 'hazard', t: T.hazard }, { name: 'brake', t: T.brake }, { name: 'stop', t: T.stopAt }, { name: 'end', t: VOIX.dur }] });
+</script></body></html>
