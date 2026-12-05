@@ -40,8 +40,6 @@ const VPx = 540, VPy = 780, F = 620;
 const proj = (x, y, z) => [VPx + x / z * F, VPy + y / z * F];
 // la vitesse et la distance parcourue (m/s) : on roule, on freine, on s'arrête
 function vit(t) { return 16 * (1 - 0.35 * ss(T.wallOn, T.wallOn + 0.4, t)) * (1 - ss(T.brake, T.stopAt, t)); }
-const vneige = t => Math.max(vit(t), 10 + 3 * Math.sin(t * 1.7));   // le vent : la neige fonce toujours sur le pare-brise
-const DISTF = (() => { const a = [0]; for (let i = 1; i <= 2400; i++) a.push(a[i - 1] + vneige(i / 100) / 100); return t => a[Math.max(0, Math.min(2400, Math.round(t * 100)))]; })();
 const DIST = (() => { const a = [0]; for (let i = 1; i <= 2400; i++) a.push(a[i - 1] + vit(i / 100) / 100); return t => a[Math.max(0, Math.min(2400, Math.round(t * 100)))]; })();
 const CAR_Z0 = 62;                       // la voiture arrêtée est à 62 m au début du film (la distance qui reste à l'arrêt : 7 m)
 const carZ = t => Math.max(7.5, CAR_Z0 + 7.5 - 7.5 - (DIST(t) - DIST(0)) * (CAR_Z0 - 7.5) / (DIST(T.stopAt) - DIST(0)) );
@@ -82,19 +80,17 @@ function pov(t, beam) {
   if (hb > 0.01) { g.fillStyle = rad(540, 800, 40, 900, [[0, `rgba(230,236,245,${0.92 * hb})`], [0.5, `rgba(210,220,235,${0.7 * hb})`], [1, `rgba(150,165,185,${0.35 * hb})`]]); g.fillRect(0, 0, 1080, 1500); }
   else { keyLight(540, 1040, 600, 0.12, 'rgba(200,215,235,1)'); }
   // les flocons : traînées de l'image d'avant à celle-ci ; éclairés par le faisceau
-  const v = vneige(t), dt = 1 / 30, dF = DISTF(t);
-  const [hx, hy] = proj(-0.5, 1.2 - 0.85, carZ(t)), hzOn = t > T.hazard - 4 && (Math.floor(t * 1.6) % 2 === 0);
+  const v = vit(t), dt = 1 / 30;
   g.lineCap = 'round';
   for (let i = 0; i < NF; i++) {
-    const f = FL[i]; let z = ((f[2] - dF) % 34 + 34) % 34 + 0.5; const x = f[0] + 0.4 * Math.sin(t * 0.9 + i), y = ((f[1] + t * 1.1 * f[3] + 3.6) % 6) - 3.6 + 0.6;
+    const f = FL[i]; let z = ((f[2] - d) % 34 + 34) % 34 + 0.5; const x = f[0] + 0.4 * Math.sin(t * 0.9 + i), y = ((f[1] + t * 1.1 * f[3] + 3.6) % 6) - 3.6 + 0.6;
     const z0 = z + v * dt * 1.6, y0 = y - 1.1 * f[3] * dt;
     const [sx, sy] = proj(x, y, z), [px, py] = proj(x, y0, z0);
     if (sx < -100 || sx > 1180 || sy < -100 || sy > 2000) continue;
     // éclairage : codes = sous l'horizon des phares (y > 0.1) et pas trop loin ; pleins phares = tout le cône, très fort de près
     const inLow = cl((y - 0.05) * 3) * cl(1 - z / 22), inHigh = cl(1 - Math.abs(x) / (z * 0.6 + 1)) * cl(1 - z / 34);
     const lit = lerp(0.18 + 0.82 * inLow, 0.25 + 1.4 * inHigh, hb), sz = Math.max(1.2, 0.05 / z * F);
-    const near = hzOn && t > T.pov2 ? cl(1 - Math.hypot(sx - hx, sy - hy) / 420) : 0;     // les flocons qui passent devant les feux de détresse s'allument en orange
-    g.strokeStyle = near > 0.02 ? `rgba(255,${Math.round(245 - 95 * near)},${Math.round(255 - 215 * near)},${Math.min(1, lit + 0.6 * near)})` : `rgba(240,245,255,${Math.min(1, lit)})`; g.lineWidth = sz; g.beginPath(); g.moveTo(px, py); g.lineTo(sx, sy); g.stroke();
+    g.strokeStyle = `rgba(240,245,255,${Math.min(1, lit)})`; g.lineWidth = sz; g.beginPath(); g.moveTo(px, py); g.lineTo(sx, sy); g.stroke();
     if (hb > 0.3 && z < 7 && inHigh > 0.2 && rnd(i + 7) < 0.35 * (window.FLARE || 0)) { const L = sz * (4 + 6 * rnd(i)), a = 0.9 * hb * inHigh * (window.FLARE || 0);
       g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = Math.max(1.5, sz * 0.35);
       g.beginPath(); g.moveTo(sx - L, sy); g.lineTo(sx + L, sy); g.moveTo(sx, sy - L); g.lineTo(sx, sy + L); g.stroke(); keyLight(sx, sy, L * 1.4, 0.5 * a, 'rgba(255,255,255,1)'); g.restore(); }
