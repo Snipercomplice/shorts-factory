@@ -91,6 +91,9 @@ function pov(t, beam) {
     const inLow = cl((y - 0.05) * 3) * cl(1 - z / 22), inHigh = cl(1 - Math.abs(x) / (z * 0.6 + 1)) * cl(1 - z / 34);
     const lit = lerp(0.18 + 0.82 * inLow, 0.25 + 1.4 * inHigh, hb), sz = Math.max(1.2, 0.05 / z * F);
     g.strokeStyle = `rgba(240,245,255,${Math.min(1, lit)})`; g.lineWidth = sz; g.beginPath(); g.moveTo(px, py); g.lineTo(sx, sy); g.stroke();
+    if (hb > 0.3 && z < 7 && inHigh > 0.2 && rnd(i + 7) < 0.35 * (window.FLARE || 0)) { const L = sz * (4 + 6 * rnd(i)), a = 0.9 * hb * inHigh * (window.FLARE || 0);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = Math.max(1.5, sz * 0.35);
+      g.beginPath(); g.moveTo(sx - L, sy); g.lineTo(sx + L, sy); g.moveTo(sx, sy - L); g.lineTo(sx, sy + L); g.stroke(); keyLight(sx, sy, L * 1.4, 0.5 * a, 'rgba(255,255,255,1)'); g.restore(); }
   }
   // l'habitacle : montants, tableau de bord, jante du volant, diode des pleins phares
   g.fillStyle = '#020305'; g.beginPath(); g.moveTo(0, 0); g.lineTo(150, 0); g.lineTo(0, 700); g.fill(); g.beginPath(); g.moveTo(1080, 0); g.lineTo(930, 0); g.lineTo(1080, 700); g.fill();
@@ -200,10 +203,11 @@ window.draw = function (t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
   const road = 3 * Math.sin(t * 23) + 2 * Math.sin(t * 37);            // la route qui vibre sous les roues
   const v = vit(t) / 16;
-  if (t < T.wallOn || (t >= T.wallOn && t < T.side) || (t >= T.pov2)) {
-    let beam = t >= T.wallOn && t < T.side ? ss(T.wallOn, T.wallOn + 0.12, t) : 0;
-    const z = t < T.wallOn ? lerp(1.0, 1.14, t / T.wallOn) : t < T.side ? 1.12 + 0.08 * ss(T.wallOn, T.side, t) : lerp(1.0, 1.25, ss(T.pov2, T.stopAt, t));
-    const shake = (t >= T.wallOn && t < T.side ? 14 * jolt(t, T.wallOn, 1, 30, 4) : 0) + (t > T.brake ? -20 * ss(T.brake, T.brake + 0.3, t) * (1 - ss(T.stopAt, T.stopAt + 0.4, t)) + 10 * jolt(t, T.stopAt, 1, 20, 6) : 0);
+  window.FLARE = ss(T.every - 0.1, T.flake + 0.2, t) * (1 - ss(T.click2, T.click2 + 0.2, t));
+  if (window.COTE !== 1) {
+    let beam = ss(T.wallOn, T.wallOn + 0.12, t) * (1 - ss(T.click2, T.click2 + 0.25, t));
+    const z = t < T.wallOn ? lerp(1.0, 1.14, t / T.wallOn) : t < T.click2 ? 1.14 + 0.16 * ss(T.wallOn, T.click2, t) : lerp(1.30, 1.25, ss(T.click2, T.click2 + 0.6, t)) + 0.15 * ss(T.brake, T.stopAt, t);
+    const shake = (t >= T.wallOn && t < T.click2 ? 14 * jolt(t, T.wallOn, 1, 30, 4) : 0) + (t > T.brake ? -20 * ss(T.brake, T.brake + 0.3, t) * (1 - ss(T.stopAt, T.stopAt + 0.4, t)) + 10 * jolt(t, T.stopAt, 1, 20, 6) : 0);
     g.save(); g.translate(540 + road * v, 860 + road * 0.6 * v + shake); g.scale(z, z); g.translate(-540, -860);
     pov(t, beam);
     g.restore();
@@ -215,7 +219,7 @@ window.draw = function (t) {
     const k = 1 - ss(T.click2 - 0.05, T.click2 + 0.15, t), z = lerp(1.0, 1.12, cl((t - T.side) / (T.pov2 - T.side)));
     g.save(); g.translate(540, 820); g.scale(1.6 * z, 1.6 * z); g.translate(-470, -1140); sideShot(t, k); g.restore(); vignette(0.5);
   }
-  for (const c of [T.side, T.pov2]) { const a = cl(1 - Math.abs(t - c) / 0.05); if (a > 0.01) { g.fillStyle = `rgba(0,0,0,${0.6 * a})`; g.fillRect(0, 0, 1080, 1920); } }
+  for (const c of []) { const a = cl(1 - Math.abs(t - c) / 0.05); if (a > 0.01) { g.fillStyle = `rgba(0,0,0,${0.6 * a})`; g.fillRect(0, 0, 1080, 1920); } }
   sousTitres(t);
 };
 window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, events: [

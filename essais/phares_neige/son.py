@@ -4,7 +4,7 @@ Règle de h du 3/12 : aucun son de synthèse. Tout vient d'enregistrements Mixki
 pris par tools/sons_mixkit.py dans /mnt/project-files/son/en_ep116_highbeamsnow/, provenance dans episodes/en_ep116_highbeamsnow/sons.json.
 Ici on ne fait que couper, filtrer, boucler, poser et mixer. Partition lue dans timeline.json :
 le vent et le moteur dans l'habitacle tout le film ; le clic des pleins phares, le vent qui monte et le cœur pendant le mur blanc ;
-le plan de côté (le blizzard dehors) ; le clic des codes ; le clignotant de la voiture arrêtée ; le freinage (le moteur qui retombe).
+le clic des codes ; le clignotant de la voiture arrêtée ; le freinage (le moteur qui retombe).
   python3 essais/phares_neige/voix/montage.py A && python3 essais/phares_neige/son.py essais/phares_neige/mix.wav"""
 import sys, os, subprocess
 import numpy as np
@@ -46,7 +46,7 @@ def fen(a, b, f=0.04): return ss(a - f, a + f, T) * (1 - ss(b - f, b + f, T))
 def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else f"{H}/mix.wav"
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
-    mur = fen(e("wallOn"), e("side")); cote = fen(e("side"), e("pov2")); dedans = 1 - cote
+    mur = fen(e("wallOn"), e("click2")); cote = 0 * T; dedans = 1 - cote   # plus de plan de côté (v2) : toute la durée dans l habitacle
     roule = 1 - ss(e("brake"), e("stop"), T)
     # ---- dans l'habitacle : le moteur (bas), le vent sur la caisse ; dehors (plan de côté) : le blizzard
     amb += nappe("moteur_quad.wav", 3, 35, 240) * (db(-30) * dedans * (0.35 + 0.65 * roule))[:, None]
@@ -57,7 +57,7 @@ def main():
     choc(fx, "clic_commande.wav", e("click1"), -9, 0.25)
     choc(fx, "clic_commande.wav", e("click2"), -9, 0.25)
     # ---- le mur blanc : le cœur
-    for k in range(4): choc(fx, "battement.wav", e("wallOn") + 0.25 + k * 0.55, -12, 0.5)
+    for k in range(6): choc(fx, "battement.wav", e("wallOn") + 0.25 + k * 0.55, -12 - k, 0.5)
     # ---- les feux de détresse de la voiture arrêtée : le tic du clignotant, de plus en plus proche
     t0 = np.ceil((e("hazard") + 0.3) / 0.625) * 0.625; k = 0
     while t0 + k * 0.625 < DUR - 0.2:
