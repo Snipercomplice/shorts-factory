@@ -1,8 +1,8 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (04/12 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (05/12 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
-Médianes : % regardé 55 %, partages 0.9 ‰ (n = 79).
-Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 3 pas encore à l'âge (ep111_glare, ep72_sinking, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
+Médianes : % regardé 55 %, partages 0.9 ‰ (n = 81).
+Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas encore à l'âge (hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
 
 | Épisode | H+ | vues | % regardé | partages ‰ | enreg. ‰ | notes des juges |
 |---|---|---|---|---|---|---|
@@ -17,6 +17,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 3 pas enc
 | ep106_windowbounce | 24 | 2,990 |  | 0.3 | 0.3 |  |
 | ep107_jumpwait | 24 | 23,857 |  | 0.1 | 1.0 |  |
 | ep10_abs | 24 | 2,672 | 61 % | 0.0 | 0.4 | sta 6.1 |
+| ep111_glare | 24 | 2,050 |  | 1.0 | 0.5 |  |
 | ep11_airbag | 24 | 2,854 | 52 % | 1.4 | 0.7 | sta 5.2 pla 9 vid 6 |
 | ep12_startstop | 24 | 2,292 | 46 % | 1.3 | 3.5 | sta 4.6 |
 | ep13_tirelight | 24 | 1,836 | 34 % | 0.5 | 1.1 | sta 3.4 vid 6 |
@@ -68,6 +69,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 3 pas enc
 | ep69_reclined | 24 | 2,288 | 66 % | 0.9 | 1.7 | sta 6.6 |
 | ep70_spare | 24 | 1,981 | 63 % | 0.5 | 1.5 | sta 6.3 |
 | ep71_heater | 24 | 3,313 | 57 % | 0.9 | 0.6 | sta 5.7 |
+| ep72_sinking | 24 | 1,735 | 39 % | 0.0 | 0.6 |  |
 | ep74_floormat | 24 | 3,277 | 61 % | 1.2 | 0.6 | sta 6.1 |
 | ep75_mirrorout | 24 | 2,107 | 59 % | 0.0 | 0.9 | sta 5.9 |
 | ep76_recirc | 24 | 4,976 | 58 % | 2.8 | 1.8 | sta 5.8 |
@@ -112,11 +114,11 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 3 pas enc
 |---|---|---|---|---|
 | accroche = ? | 18 | 71 % | 3.5 | 2,928 |
 | accroche = A | 10 | 61 % | 2.1 | 2,836 |
-| accroche = S | 51 | 53 % | 1.3 | 2,748 |
+| accroche = S | 53 | 52 % | 1.3 | 2,623 |
 | mascotte = ? | 17 | 71 % | 3.5 | 3,533 |
-| mascotte = non | 54 | 55 % | 1.4 | 2,814 |
+| mascotte = non | 56 | 54 % | 1.4 | 2,742 |
 | mascotte = oui | 8 | 53 % | 1.3 | 2,464 |
-| type = ? | 56 | 58 % | 2.5 | 3,496 |
+| type = ? | 58 | 57 % | 2.5 | 3,386 |
 | type = conseil_saison | 2 | 39 % | 0.8 | 1,884 |
 | type = curiosite | 2 | 45 % | 0.0 | 2,123 |
 | type = danger_corps | 10 | 54 % | 0.4 | 2,144 |
@@ -125,14 +127,14 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 3 pas enc
 | fin = ? | 18 | 71 % | 3.5 | 2,928 |
 | fin = ancienne | 9 | 46 % | 1.0 | 2,207 |
 | fin = explicite | 18 | 51 % | 1.9 | 2,960 |
-| fin = implicite | 34 | 57 % | 1.3 | 3,069 |
+| fin = implicite | 36 | 56 % | 1.3 | 2,904 |
 | creneau = ? | 17 | 71 % | 3.5 | 3,533 |
 | creneau = A | 9 | 60 % | 2.0 | 4,432 |
-| creneau = B | 11 | 50 % | 0.8 | 3,148 |
+| creneau = B | 12 | 50 % | 0.8 | 2,720 |
 | creneau = C | 11 | 50 % | 1.3 | 2,244 |
-| creneau = H | 31 | 56 % | 1.5 | 2,672 |
+| creneau = H | 32 | 56 % | 1.5 | 2,648 |
 
-**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 389 le 2026-12-04.
+**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 394 le 2026-12-05.
 - 2026-11-03 : +1 (total 14)
 - 2026-11-04 : +0 (total 14)
 - 2026-11-05 : +1 (total 15)
@@ -164,6 +166,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 3 pas enc
 - 2026-12-01 : +11 (total 377)
 - 2026-12-02 : +5 (total 382)
 - 2026-12-03 : +4 (total 386)
-- 2026-12-04 : +3 (total 389)
+- 2026-12-04 : +8 (total 394)
+- 2026-12-05 : +0 (total 394)
 
 <!-- analyste:fin -->
