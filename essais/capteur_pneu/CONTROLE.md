@@ -7,3 +7,8 @@ Effet qui captive : la plongée infinie et le gaz lumineux qui ralentit avec le 
 - **Voix** : Kore, prise A sur 2, 88 mots en 31,8 s après resserrage.
 - **Sons** : Mixkit seulement (episodes/en_ep122_tpmscold/sons.json). ecoute_mix 0 bloquant ; attention.py 0 bloquant.
 - **Image** : planche_v1.png relue ; aperçu /mnt/project-files/videos/capteur_pneu/Capteur_v1.mp4.
+
+## v2 (6/12, après h 14:10 : « la manière de parler, le "right" tout le temps, il y a tout un art du storytelling »)
+- Script réécrit en récit parlé : plus de listes d'adjectifs (« warm air, fast, pushing hard »), plus de « right » (deux fois en v1), contractions, phrases de longueurs variées, une chute par ligne (« drama queen », « same air. It huddles up », « The air never came back. It just got warm. »), verdict au tribunal (« The court finds the light not guilty. »), question finale qui retourne l'accusation (« Still think it was lying? »).
+- Style de voix : conteur, pince-sans-rire, plus de voix d'explication. Prise A (2 prises), 37,9 s montée.
+- Film recalé sur les nouveaux mots (table T), bulle « Drama queen. ». Écoute et attention : 0 bloquant. Planche : planche_v2.png.

@@ -16,9 +16,9 @@
 const MOTS = VOIX.mots, W = i => MOTS[i][0], E = i => MOTS[i][1];
 window.DUR = VOIX.dur;
 const T = {
-  light: W(3), lying: W(8), goesoff: W(11), trial: W(17), aug: W(22), warm: W(28), fast: W(30), hard: W(31), dec: W(33), same: W(36),
-  colder: W(38), slower: W(39), less: W(40), about: W(42), deg: W(48), drive: W(51), warmup: W(57), off: W(61), but: W(63), missing: W(67),
-  verdict: W(69), right: W(73), check: W(74), cold: W(76), top: W(81), q: W(84),
+  light: W(3), lying: W(11), goesoff: W(17), trial: W(19), aug: W(25), warm: W(30), fast: W(31), hard: W(32), dec: W(36), same: W(40),
+  colder: W(43), slower: W(46), less: W(47), about: W(48), deg: W(50), drive: W(56), warmup: W(61), off: W(66), but: W(67), missing: W(69),
+  verdict: W(76), right: W(82), check: W(83), cold: W(85), top: W(89), q: W(92),
 };
 const NOTXT = !!window.NOTXT;
 const COLD = [120, 200, 255], WARM = [255, 140, 58];
@@ -300,7 +300,7 @@ function captions(t) {
 window.draw = function (t) {
   drawChain(t);
   g.setTransform(1, 0, 0, 1, 0, 0);
-  if (!NOTXT) { const a = ss(T.lying + 0.1, T.lying + 0.3, t) * (1 - ss(T.trial - 0.4, T.trial - 0.2, t)); if (a > 0.01) pill('"It\'s lying."', 540, 760, a, CREAM); }
+  if (!NOTXT) { const a = ss(T.lying + 0.1, T.lying + 0.3, t) * (1 - ss(T.trial - 0.4, T.trial - 0.2, t)); if (a > 0.01) pill('"Drama queen."', 540, 760, a, CREAM); }
   captions(t);
 };
 window.timeline = function () {

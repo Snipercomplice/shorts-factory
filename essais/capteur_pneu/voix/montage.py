@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Voix du Reel « duel : voyant de pression au froid » (en_ep122_tpmscold) : prise Kore coupée à ses silences, pauses resserrées. Repris de essais/bouteille_pedale/voix/montage.py.
+"""Voix du Reel « procès du voyant de pression au froid » (en_ep122_tpmscold) : prise Kore coupée à ses silences, pauses resserrées. Repris de essais/bouteille_pedale/voix/montage.py.
   python3 essais/capteur_pneu/voix/montage.py [A|B]  → voix/voix_montee.wav + voix/mots.json + ../voix.js (lu par film.html)
 Variables : GAPS_JSON='{"bumper.": 1.2}' pour essayer d'autres silences."""
 import os, sys, subprocess, json, wave, re
@@ -9,7 +9,7 @@ P = sys.argv[1] if len(sys.argv) > 1 else 'A'
 RACINE = os.path.join(H, '..', '..', '..')
 SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep122_tpmscold', 'script.json')))
 # silence voulu APRÈS le mot (secondes) ; les autres pauses de la prise sont ramenées à 0,13 s
-GAPS = {'on.': 0.30, 'miles.': 0.30, 'trial.': 0.45, 'hard.': 0.30, 'less.': 0.30, 'Fahrenheit.': 0.35, 'off.': 0.30, 'missing.': 0.40, 'right.': 0.40, 'up.': 0.40}
+GAPS = {'again.': 0.40, 'down.': 0.30, 'trial.': 0.45, 'rubber.': 0.30, 'pushes.': 0.30, 'psi.': 0.35, 'quiet.': 0.30, 'warm.': 0.50, 'guilty.': 0.45, 'up.': 0.40}
 GAPS.update(json.loads(os.environ.get('GAPS_JSON', '{}')))
 FIN = 1.4                      # image tenue après le dernier mot
 mots = json.load(open(f'{H}/mots_{P}.json'))
