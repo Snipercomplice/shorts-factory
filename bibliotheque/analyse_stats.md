@@ -8,6 +8,8 @@ Mesurer ce qui marche. [← index](INDEX.md)
 | [Analyse virale ép. 7-16](/mnt/project-files/recherche/analyse_virale_ep07-16_2026-10-31.md) | rétention et partages par sujet, intérêt de Windsor.ai (31/10) |
 | [Reel « retention graph » analysé](/mnt/project-files/recherche/reel_DfrEJGFTZ7J/analyse.md) | 14/11 : grille hook / buildup / payoff d'un créateur (@robertmckeaveney), verbatim des 9 conseils et ce qui s'applique à nos Reels ; appliquée au Reel « la dernière pince » |
 | [Pourquoi une idée simple nous bat (pluie @jeetlo.ai)](../recherche/reel_Dfbh8sBkhAT/analyse.md) | 22/11 : Reel 3 M d'un compte de 3 k ; même médiane que nous, 4× plus de Reels > 100 k ; point mort et moteur à l'arrêt ×60-2 000 chez eux ; cause = rôle du spectateur (pari + mesure), règles de fabrication muettes dessus ; lot test « Devine d'abord » proposé |
+| [Méta-audit des trouvailles](../recherche/2026-12-06_meta_audit.md) | 6/12 : 24 trouvailles recalculées, 8 tiennent (mesure), 5 contredites, 11 non prouvées (fabrication) ; nuance FB H+12 (phares d'en face) ; actions appliquées |
+| [Plan du test de durée 5 contre 5](../recherche/2026-12-06_test_duree_5_contre_5.md) | 6/12 : 45-55 s contre 20-30 s, mêmes jours, dans le créneau ; non lancé, attend le go de h |
 | [Rythme et taux de percée](../recherche/2026-12-03_rythme_et_taux.md) | 3/12 : 79 Reels à H+24 ; 20 % de percées les jours à 4 ou plus contre 22 % les jours à 1 ; jamais plus de 2 percées par jour ; le rythme suit les sujets acceptés |
 | [Rafale du 30/10](../mesures/rafale_2026-10-30.md) | 1 Reel toutes les 2 h : cannibalisation, plafond YouTube |
 | [Bilan à 2 semaines](/mnt/project-files/strategie/bilan_2_semaines.md) | critères fixés avant de publier ; bilan prévu le 06/11 |

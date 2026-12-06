@@ -8,16 +8,20 @@ Usage :
 Exige dans essais/<nom>/ :
   - CONTROLE.md : pour chaque id de editorial/regles_film.json, une ligne de tableau « | Rxx | … | fait : … | » ou
     « sans objet : … », avec au moins 12 caractères d'observation après les deux-points ;
-  - comparaison_gagnants.jpg plus récente que film.html (règle R02) ;
-  - R02 jugé par Claude lui-même (h 22/11 18:32) : la ligne R02 contient « verdict : au niveau » et pas « en dessous »,
-    sauf « accord de h » écrit sur la ligne ;
-  - R24 (décor neuf) : si la ligne dit « fait », images_cles.jpg existe et la ligne contient « verdict : au niveau ».
-  - R25 (h 22/11 soir) : aveugle.json (tools/lisibilite_aveugle.py) avec "ok": true, sauf « accord de h » sur la ligne R25.
+  - R27 (méta-audit 6/12, action 6) : une ligne pour ce dossier dans mesures/codage_prealable.csv
+    (tools/codage_prealable.py ajouter), écrite avant la sortie.
+Avertissements, non bloquants depuis le méta-audit du 6/12 (action 2 : « ne plus bloquer une sortie sur un avis de
+forme » ; la bouteille, jugée sous le niveau, a fait 65 294 vues FB) : comparaison_gagnants.jpg absente ou plus ancienne
+que film.html, verdict R02 ou R24 absent ou « en dessous », images_cles.jpg absente, aveugle.json absent ou ok=false.
+Ces avis servent à améliorer le film suivant ; ils sont imprimés et notés, ils ne retiennent plus celui-ci.
+Restent bloquants : les lignes de CONTROLE.md (dont R06 source vérifiée, R12 licence Mixkit), le codage R27, la barre
+câbles-pince R29 (seul avis de forme maintenu bloquant, h 6/12 20:20), et
+dans tools/export.sh la mesure R26 (tools/attention.py, défaut technique mesurable, lecons A2).
 Avertissement, non bloquant (22/11, base de procédés) : CONTROLE.md sans ligne « Procédés : id1, id2 » (fiches de
 editorial/procedes/ retenues pour ce film, ou « Procédés : aucun ») ; sans elle, tools/procedes.py bilan ne peut pas
 relier le Reel à ses procédés. Devient bloquant seulement si h le décide (entrée dans regles_film.json).
 """
-import json, os, re, sys
+import csv, json, os, re, sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -36,29 +40,41 @@ def verifier(dossier):
             manque.append(f"{r['id']} : {r['regle']}")
     def ligne(i):
         return " ".join(l for l in texte.splitlines() if re.match(rf"\|\s*{i}\s*\|", l))
+    avis = []
     r02 = ligne("R02").lower()
     if r02 and "accord de h" not in r02:
         if "en dessous" in r02 or "below" in r02:
-            manque.append("R02 : Claude juge le dessin en dessous des gagnants ; refaire les images (ou « accord de h » écrit)")
+            avis.append("R02 : Claude juge le dessin en dessous des gagnants (à améliorer au film suivant)")
         elif not re.search(r"verdict\s*:\s*au niveau", r02):
-            manque.append("R02 : verdict de Claude absent (« verdict : au niveau » après comparaison)")
+            avis.append("R02 : verdict de Claude absent (« verdict : au niveau » ou « en dessous »)")
     r24 = ligne("R24").lower()
-    if re.search(r"\|\s*fait\s*:", r24) or re.search(r"fait\s*:", r24) and "sans objet" not in r24:
+    if re.search(r"fait\s*:", r24) and "sans objet" not in r24:
         if not os.path.exists(os.path.join(dossier, "images_cles.jpg")):
-            manque.append("R24 : images_cles.jpg absente (3 images au niveau final à côté de 2 gagnants, avant d'animer)")
+            avis.append("R24 : images_cles.jpg absente")
         if not re.search(r"verdict\s*:\s*au niveau", r24):
-            manque.append("R24 : verdict de Claude sur les images clés absent (« verdict : au niveau »)")
+            avis.append("R24 : verdict de Claude sur les images clés absent ou en dessous")
     if "accord de h" not in ligne("R25").lower():
         av = os.path.join(dossier, "aveugle.json")
         if not os.path.exists(av):
-            manque.append("R25 : aveugle.json absent (tools/lisibilite_aveugle.py sur les 3 images clés)")
+            avis.append("R25 : aveugle.json absent (tools/lisibilite_aveugle.py)")
         elif not json.load(open(av)).get("ok"):
-            manque.append("R25 : une image clé n'est pas comprise à l'aveugle (aveugle.json ok=false) : refaire l'image ou changer de sujet")
+            avis.append("R25 : une image clé n'est pas comprise à l'aveugle (aveugle.json ok=false)")
     film, cmp_ = os.path.join(dossier, "film.html"), os.path.join(dossier, "comparaison_gagnants.jpg")
     if not os.path.exists(cmp_):
-        manque.append("R02 : comparaison_gagnants.jpg absente")
+        avis.append("R02 : comparaison_gagnants.jpg absente")
     elif os.path.exists(film) and os.path.getmtime(cmp_) < os.path.getmtime(film):
-        manque.append("R02 : comparaison_gagnants.jpg plus ancienne que film.html (refaire la planche sur la version actuelle)")
+        avis.append("R02 : comparaison_gagnants.jpg plus ancienne que film.html")
+    for a in avis:
+        print("avis de forme (non bloquant) : " + a)
+    barre = " ".join(l for l in texte.splitlines() if re.search(r"barre\s+c[âa]bles", l, re.I)).lower()
+    if "en dessous" in barre:
+        manque.append("R29 : barre câbles-pince « en dessous » : le film ne sort pas (h 3/12, maintenu 6/12)")
+    elif not re.search(r"au niveau", barre):
+        manque.append("R29 : ligne « Barre câbles-pince : au niveau » absente de CONTROLE.md (comparaison aux câbles et à la pince)")
+    codes = os.path.join(RACINE, "mesures/codage_prealable.csv")
+    nom = os.path.basename(dossier)
+    if not (os.path.exists(codes) and any(l.get("dossier") == nom for l in csv.DictReader(open(codes)))):
+        manque.append(f"R27 : traits non codés avant sortie (python3 tools/codage_prealable.py ajouter <episode> {dossier} …)")
     return manque
 
 

@@ -1,0 +1,33 @@
+{
+ "id": "double-lecture-ig-fb",
+ "nom": "Juger un Reel sur deux lectures : Instagram à H+1,5, Facebook à H+12 puis H+24",
+ "type": "procede",
+ "etapes": [
+  7
+ ],
+ "fonction": "Évite de jeter un Reel que Facebook diffuse alors qu'Instagram l'a lâché, et de croire à un Reel qu'aucune des deux plateformes ne pousse.",
+ "quand": "Après chaque sortie : python3 tools/double_lecture.py <id> à H+1,5, H+12 et H+24, lectures écrites. Raté seulement si IG < 2 000 à H+1,5 et FB < 3 000 à H+24.",
+ "eviter": "Décider sur FB à H+3 (AUC 0,52) ou à H+12 seul (phares d'en face : 807 à H+12, 87 007 au final) ; juger sur IG seul ; lire « percée possible » comme une annonce de percée (13 sur 30).",
+ "exemples": [
+  "phares d'en face (en_ep111_glare) : IG 2 051 à H+24, FB 25 042 à H+24 puis 87 007",
+  "bouteille sous la pédale (en_ep114_bottlepedal) : IG 2 294 à H+1,5, FB 13 534 à H+12"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.75,
+  "resume": "Méta-audit 6/12 et recalcul du fil : IG H+1,5 sous 2 000 = 1 percée sur 41 (AUC 0,89, 67 Reels) ; FB H+24 AUC 0,98 (4 percées seulement). Rétrospectif sur 42 Reels : 12 classés ratés, 0 a percé. Critère : 0 raté qui perce sur les 10 prochains.",
+  "sources": [
+   "recherche/2026-12-06_meta_audit.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "complet": false
+ },
+ "decision_h": "méta-audit collé par h le 6/12 19:59 Bruxelles (action 1)",
+ "statut": "en_test",
+ "maj": "2026-12-06"
+}

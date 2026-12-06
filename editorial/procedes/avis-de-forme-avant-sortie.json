@@ -1,0 +1,35 @@
+{
+ "id": "avis-de-forme-avant-sortie",
+ "nom": "Bloquer ou valider un film sur un avis de forme avant la sortie",
+ "type": "piege",
+ "etapes": [
+  6,
+  7
+ ],
+ "fonction": "Fait croire qu'on trie les films avant le public, alors que nos jugements (h comme Claude, juges IA) se sont trompés dans les deux sens.",
+ "quand": "Toujours à l'esprit au contrôle final : l'avis de forme (« au niveau », lisibilité à l'aveugle, réaction à chaud) se note pour le film suivant ; seuls le fond (voix Kore, Mixkit, source vérifiée) et les défauts techniques bloquent. Exception décidée par h le 6/12 : la barre câbles-pince (R29) reste bloquante.",
+ "eviter": "Retenir un film « sous le niveau », ou valider une forme sur un seul Reel qui a plu (image envoûtante, montage en 7 plans).",
+ "exemples": [
+  "bouteille sous la pédale jugée « pas au niveau » : 10 692 IG, 65 294 FB",
+  "canette « on tient quelque chose » : 1 993 IG, 879 FB",
+  "pleins phares « envoûté » : 1 707 IG"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.7,
+  "resume": "Méta-audit 6/12 : jugements avant sortie démentis dans les deux sens ; part regardée contre vues rho 0,47 ; juge Gemini notait tout 8-9.",
+  "sources": [
+   "recherche/2026-12-06_meta_audit.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "complet": false
+ },
+ "decision_h": "méta-audit collé par h le 6/12 19:59 Bruxelles (action 2)",
+ "statut": "actif",
+ "maj": "2026-12-06"
+}

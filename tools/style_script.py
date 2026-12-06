@@ -8,7 +8,8 @@ Usage :
 Mesures (repères tirés de 65 Reels d'autres comptes transcrits le 6/12, recherche/2026-12-06_recit_phrases_montage.md) :
   - phrases de 3 mots ou moins : au plus 10 % (eux 11-14 %, nous jusqu'à 30 %) ;
   - écart-type de la longueur des phrases : au moins 4 mots (eux 4,5-4,8, nous 3,0) ;
-  - mots du script : 120 à 180 pour 40-60 s (eux 100-270, nous 70-80) ;
+  - mots du script : 120 à 180 pour 40-60 s (eux 100-270, nous 70-80) ; durée 40-60 s retirée des règles le 6/12
+    (méta-audit : aucun de nos Reels au-delà de 45 s, 32-45 s : 1 percée sur 8), le nombre de mots est affiché seulement ;
   - part de phrases ouvertes par un lien de cause (so, but, because, now, then, and, when, until, if) : affichée, sans seuil ;
   - liste noire de tics (0 occurrence) : « right? », « anyone would », « here's the thing », « it's not X, it's Y »,
     fragments « Same X. », adjectifs en trois séparés par des virgules.
@@ -62,7 +63,7 @@ def main():
     ok = m["ecart"] >= 4; rates += [] if ok else ["ecart"]
     print(f"  écart-type des longueurs : {m['ecart']:.1f} mots (repère ≥ 4) {'ok' if ok else 'en dessous'}")
     ok = 120 <= m["mots"] <= 180; rates += [] if ok else ["mots"]
-    print(f"  longueur : {m['mots']} mots (repère 120-180) {'ok' if ok else 'hors repère'}")
+    print(f"  longueur : {m['mots']} mots (repère 120-180, non prouvé chez nous) {'ok' if ok else 'hors repère'}")
     print(f"  phrases ouvertes par un lien (so, but, because, now…) : {m['liens']:.0%}")
     ok = not m["tics"]; rates += [] if ok else ["tics"]
     print(f"  tics : {', '.join(m['tics']) if m['tics'] else 'aucun'} {'ok' if ok else 'RATÉ'}")
