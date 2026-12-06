@@ -11,3 +11,8 @@ Procédés : duel « toi contre ton voisin, qui a raison ? » ; une mesure qui t
 - **Mouvement** (flux optique, script de /mnt/project-files/analyse_viral_point_mort_2026-12-06/mesure.py) : flux moyen 1,62 (viral 1,26, canette 0,68), 0 image figée, caméra en mouvement 73 % du temps. Les 3 « coupes » comptées sont des panoramiques rapides (vers le voisin, puis aller-retour sur la route), pas des coupes.
 - **Image** : planches à 1,5 i/s relues, sous-titres sur bandeau sombre, au-dessus du cinquième bas.
 - **Reste à faire** : avis de h (première forme de ce type) ; couverture, légende, publication.json, statut.json.
+
+## Sortie (6/12)
+- v3 : vapeur d'échappement plus visible (montée dans la zone sombre, cadrage plus tôt sur le pot).
+- Verrou (tools/verrou_regles.py) passé outre sur **accord de h** 6/12 12:25 Bruxelles « nickel, publie en passant outre », après lui avoir dit ce qui bloque : grille R01-R26 non remplie (CONTROLE en prose), R25 aveugle.json ok=false (vapeur non vue, radio froide lue « en marche », radio chaude lue « pièces visibles »), R02 verdict de Claude : en dessous des câbles (plans plus larges, moins de matière), R08/R23/R17 contraires à la forme validée (voix en « tu », 2 prises, plan large).
+- attention.py : 0 bloquant (1,2 s calme en fin). ecoute_mix.py : 0 bloquant.
