@@ -16,9 +16,9 @@
 const MOTS = VOIX.mots, W = i => MOTS[i][0], E = i => MOTS[i][1];
 window.DUR = VOIX.dur;
 const T = {
-  light: W(3), lying: W(11), goesoff: W(17), trial: W(19), aug: W(25), warm: W(30), fast: W(31), hard: W(32), dec: W(36), same: W(40),
-  colder: W(43), slower: W(46), less: W(47), about: W(48), deg: W(50), drive: W(56), warmup: W(61), off: W(66), but: W(67), missing: W(69),
-  verdict: W(76), right: W(82), check: W(83), cold: W(85), top: W(89), q: W(92),
+  light: W(3), lying: W(11), goesoff: W(13), drive: W(14), warmup: W(20), off: W(25), told: W(26), trial: W(30), aug: W(36), warm: W(43), fast: W(44), hard: W(45),
+  dec: W(49), same: W(53), colder: W(56), slower: W(59), less: W(60), about: W(61), deg: W(63), missing: W(69), back: W(74),
+  verdict: W(78), right: W(84), check: W(85), cold: W(87), top: W(91), q: W(94),
 };
 const NOTXT = !!window.NOTXT;
 const COLD = [120, 200, 255], WARM = [255, 140, 58];
@@ -28,10 +28,9 @@ const AMBER = '#FFB21A';
 // ================================================================== la chaîne de plans et les passages par zoom
 // [début, fin, plan, foyer de sortie (x, y) pour plonger dans le plan suivant, type de passage vers le suivant]
 const SC = [
-  [0, T.trial - 0.15, 'dash', [540, 470], 'in'],
-  [T.trial - 0.15, T.aug - 0.35, 'tire', [742, 1110], 'in'],
-  [T.aug - 0.35, T.drive - 0.25, 'inside', [540, 960], 'out'],
-  [T.drive - 0.25, T.verdict - 0.2, 'road', [540, 960], 'out'],
+  [0, T.drive - 0.15, 'dash', [540, 960], 'out'],
+  [T.drive - 0.15, T.aug - 0.35, 'road', [540, 1190], 'in'],
+  [T.aug - 0.35, T.verdict - 0.2, 'inside', [540, 960], 'out'],
   [T.verdict - 0.2, T.check - 0.25, 'dash', [540, 960], 'pan'],
   [T.check - 0.25, T.q - 0.3, 'gauge', [540, 960], 'pan'],
   [T.q - 0.3, VOIX.dur + 1, 'dash', [540, 960], null],
@@ -118,7 +117,7 @@ function dash(t) {
   for (const cx of [300, 780]) {
     g.strokeStyle = 'rgba(200,214,236,0.35)'; g.lineWidth = 6; g.beginPath(); g.arc(cx, 1300, 170, Math.PI * 0.8, Math.PI * 2.2); g.stroke();
     for (let k = 0; k <= 10; k++) { const a = Math.PI * 0.8 + k * Math.PI * 1.4 / 10; g.beginPath(); g.moveTo(cx + Math.cos(a) * 150, 1300 + Math.sin(a) * 150); g.lineTo(cx + Math.cos(a) * 168, 1300 + Math.sin(a) * 168); g.stroke(); }
-    const na = Math.PI * 0.8 + 0.05 + (cx > 500 && t > T.drive - 0.3 && t < T.verdict ? 0.4 : 0);
+    const na = Math.PI * 0.8 + 0.05 + (cx > 500 && t > T.drive - 0.3 && t < T.trial ? 0.4 : 0);
     g.strokeStyle = '#FF5A3A'; g.lineWidth = 7; g.beginPath(); g.moveTo(cx, 1300); g.lineTo(cx + Math.cos(na) * 140, 1300 + Math.sin(na) * 140); g.stroke();
   }
   g.fillStyle = '#9FB4D6'; g.font = '700 38px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -160,10 +159,10 @@ function tire(t) {
 
 // ================================================================== plan : dans le pneu, le gaz de molécules
 // vitesse des molécules : rapide en août, lente en décembre, reprend en roulant ; position = intégrale de la vitesse (sans état)
-const speed = t => lerp(1.0, 0.32, ss(T.dec, T.slower + 0.4, t)) + 0.5 * ss(T.drive, T.warmup + 0.3, t);
+const speed = t => t < T.trial ? 0.32 + 0.5 * ss(T.drive, T.warmup + 0.3, t) : lerp(1.0, 0.32, ss(T.dec, T.slower + 0.4, t)) + 0.45 * ss(T.missing - 0.2, T.missing + 0.6, t);
 const PHI = (() => { const a = [0]; for (let i = 1; i <= Math.ceil(VOIX.dur * 50) + 100; i++) a.push(a[i - 1] + speed(i / 50) / 50); return a; })();
 const phi = t => { const i = Math.max(0, Math.min(PHI.length - 2, Math.floor(t * 50))); return lerp(PHI[i], PHI[i + 1], t * 50 - i); };
-const coldK = t => ss(T.dec, T.colder + 0.6, t) * (1 - 0.6 * ss(T.drive, T.warmup + 0.3, t));
+const coldK = t => t < T.trial ? 1 - 0.6 * ss(T.drive, T.warmup + 0.3, t) : ss(T.dec, T.colder + 0.6, t) * (1 - 0.6 * ss(T.missing - 0.2, T.missing + 0.6, t));
 const tri = (x, a, b) => { const L = b - a, m = ((x - a) % (2 * L) + 2 * L) % (2 * L); return a + (m < L ? m : 2 * L - m); };
 function molecules(t, x0, x1, y0, y1, n, r, hk, ph, missing = 0) {
   for (let i = 0; i < n; i++) {
@@ -192,7 +191,7 @@ function inside(t) {
   const hot = 1 - c;
   for (let k = 0; k < 10; k++) { const ph2 = (t * (2 + 2 * hot) + rnd(k)) % 1, x = rnd(k + Math.floor(t * (2 + 2 * hot) + rnd(k)) * 7) * 1080; if (hot < 0.2) continue;
     g.strokeStyle = `rgba(255,190,110,${0.6 * hot * (1 - ph2)})`; g.lineWidth = 4; g.beginPath(); g.arc(x, top(x), 20 + 60 * ph2, 0.1, Math.PI - 0.1); g.stroke(); }
-  molecules(t, 20, 1060, 620 + sag * 0.9, 1420, 90, 14, 1 - c, ph);
+  molecules(t, 20, 1060, 620 + sag * 0.9, 1420, 90, 14, 1 - c, ph, Math.round(14 * ss(T.back - 0.3, T.back + 0.2, t)));
   g.restore();
   if (NOTXT) return;
   // calendrier qui tourne : AUG → DEC
@@ -204,7 +203,7 @@ function inside(t) {
   const F = Math.round(lerp(85, 5, ss(T.dec, T.colder + 0.6, t))), Cc = Math.round((F - 32) * 5 / 9);
   pill(`${F} °F · ${Cc < 0 ? '−' : ''}${Math.abs(Cc)} °C`, 230, 470, 1, heat(1 - ss(T.dec, T.colder + 0.6, t)));
   // manomètre : 35 → 27 PSI ; à chaque dizaine de degrés, un PSI s'en va (règle AAA)
-  const psi = lerp(35, 27, ss(T.dec, T.colder + 0.6, t)), gx = 820, gy = 330;
+  const psi = lerp(35, 27, ss(T.dec, T.colder + 0.6, t)) + 2 * ss(T.missing - 0.2, T.missing + 0.6, t), gx = 820, gy = 330;   // rouler réchauffe : la pression remonte un peu (AAA), l'air ne revient pas
   g.save(); shadow(30, 'rgba(0,0,0,0.6)'); g.fillStyle = '#F5F1E6'; g.beginPath(); g.arc(gx, gy, 170, 0, TAU); g.fill(); noShadow();
   g.strokeStyle = '#1E2433'; g.lineWidth = 5; g.beginPath(); g.arc(gx, gy, 150, Math.PI * 0.75, Math.PI * 2.25); g.stroke();
   for (let p = 20; p <= 40; p += 1) { const a = Math.PI * 0.75 + (p - 20) / 20 * Math.PI * 1.5, L = p % 5 ? 14 : 26; g.lineWidth = p % 5 ? 3 : 5; g.beginPath(); g.moveTo(gx + Math.cos(a) * 150, gy + Math.sin(a) * 150); g.lineTo(gx + Math.cos(a) * (150 - L), gy + Math.sin(a) * (150 - L)); g.stroke(); }
@@ -214,7 +213,9 @@ function inside(t) {
   g.font = '900 58px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText(`${Math.round(psi)}`, gx, gy + 72); g.font = '700 26px Inter, Arial, sans-serif'; g.fillText('PSI', gx, gy + 112);
   g.restore();
   // « about one PSI for every ten degrees » : une échelle descend, chaque cran retire un PSI
-  const ra = ss(T.about - 0.2, T.about + 0.1, t) * (1 - ss(T.drive - 0.5, T.drive - 0.25, t));
+  const ra = ss(T.about - 0.2, T.about + 0.1, t) * (1 - ss(T.missing - 0.5, T.missing - 0.25, t));
+  { const a = ss(T.back - 0.2, T.back + 0.1, t); if (a > 0.01) pill('AIR STILL MISSING', 540, 702, a, '#FF7A5A'); }
+  { const a = ss(T.aug - 0.1, T.aug + 0.2, t) * (1 - ss(T.dec - 0.4, T.dec - 0.1, t)); if (a > 0.01) pill('EXHIBIT A · THE AIR INSIDE', 540, 640, a, AMBER); }
   if (ra > 0.01) { g.save(); g.globalAlpha = ra; rr(140, 640, 800, 120, 30, 'rgba(10,14,26,0.85)');
     g.font = '800 54px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = '#8FD6FF'; g.fillText('−10 °F', 380, 702); g.fillStyle = CREAM; g.fillText('=', 540, 702); g.fillStyle = AMBER; g.fillText('−1 PSI', 700, 702); g.restore(); }
@@ -300,11 +301,13 @@ function captions(t) {
 window.draw = function (t) {
   drawChain(t);
   g.setTransform(1, 0, 0, 1, 0, 0);
-  if (!NOTXT) { const a = ss(T.lying + 0.1, T.lying + 0.3, t) * (1 - ss(T.trial - 0.4, T.trial - 0.2, t)); if (a > 0.01) pill('"Drama queen."', 540, 760, a, CREAM); }
+  if (!NOTXT) { const a = ss(T.lying + 0.1, T.lying + 0.3, t) * (1 - ss(T.drive - 0.4, T.drive - 0.2, t)); if (a > 0.01) pill('"Drama queen."', 540, 760, a, CREAM); }
+  if (!NOTXT) { const a = ss(T.told - 0.1, T.told + 0.15, t) * (1 - ss(T.trial - 0.3, T.trial - 0.1, t)); if (a > 0.01) pill('"Total liar."', 540, 560, a, CREAM); }
+  if (!NOTXT) { const a = ss(T.trial + 0.1, T.trial + 0.35, t) * (1 - ss(T.aug - 0.6, T.aug - 0.4, t)); if (a > 0.01) pill('THE COURT IS IN SESSION', 540, 560, a, AMBER); }
   captions(t);
 };
 window.timeline = function () {
-  return { light: [T.light], lying: [T.lying], trial: [T.trial], aug: [T.aug], hard: [T.hard], dec: [T.dec], colder: [T.colder], about: [T.about],
+  return { light: [T.light], lying: [T.lying], told: [T.told], back: [T.back], trial: [T.trial], aug: [T.aug], hard: [T.hard], dec: [T.dec], colder: [T.colder], about: [T.about],
     drive: [T.drive], warmup: [T.warmup], off: [T.off], missing: [T.missing], verdict: [T.verdict], right: [T.right], check: [T.check], top: [T.top], q: [T.q],
     tr: SC.slice(0, -1).map(s => s[1] - TR / 2), end: [VOIX.dur] };
 };

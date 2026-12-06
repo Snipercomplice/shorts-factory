@@ -39,8 +39,8 @@ def plein(x):
 def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else f"{H}/mix.wav"
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
-    dedans = ss(e("aug") - 0.3, e("aug"), T) * (1 - ss(e("drive") - 0.3, e("drive"), T))
-    route = ss(e("drive") - 0.3, e("drive"), T) * (1 - ss(e("verdict") - 0.3, e("verdict"), T))
+    dedans = ss(e("aug") - 0.3, e("aug"), T) * (1 - ss(e("verdict") - 0.3, e("verdict"), T))
+    route = ss(e("drive") - 0.3, e("drive"), T) * (1 - ss(e("aug") - 0.3, e("aug"), T))
     # ---- vent froid dans l'habitacle (hors du pneu), plus sourd dans le pneu
     v = bande(plein(rec("vent_interieur.wav")), 60, 5000); v /= rms(v)
     amb += v * (db(-30) * (1 - 0.6 * dedans - 0.7 * route))[:, None]
@@ -53,7 +53,7 @@ def main():
     # ---- passages : plongées et remontées
     tr = EV["tr"]
     for k, t0 in enumerate(tr):
-        nom, g0 = ("zoom_aspire.wav", -19) if k in (0, 1) else (("souffle_profond.wav", -19) if k in (2, 3) else ("whoosh.wav" if False else "souffle_profond.wav", -24))
+        nom, g0 = ("zoom_aspire.wav", -19) if k == 1 else (("souffle_profond.wav", -19) if k in (0, 2) else ("souffle_profond.wav", -24))
         choc(fx, nom, t0 - 0.25, g0, 1.0)
     # ---- tapotements sur le voyant
     for t0 in (e("lying") + 0.12, e("lying") + 0.67, e("q") + 0.72):
@@ -61,8 +61,8 @@ def main():
     # ---- l'air chaud qui cogne : petites bulles, de moins en moins en décembre
     k = 0
     t0 = e("aug") + 0.2
-    while t0 < e("drive") - 0.4:
-        froid = 1 if t0 > e("colder") else 0
+    while t0 < e("verdict") - 0.4:
+        froid = 1 if e("colder") < t0 < e("missing") else 0
         choc(fx, "bulle.wav", t0, -30 - 6 * froid, 0.2, lo=800)
         t0 += (0.22 if not froid else 0.75) * (0.7 + 0.6 * ((k * 37) % 10) / 10); k += 1
     # ---- le verdict : marteau, puis tampon

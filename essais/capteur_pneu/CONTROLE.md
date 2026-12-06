@@ -12,3 +12,9 @@ Effet qui captive : la plongée infinie et le gaz lumineux qui ralentit avec le 
 - Script réécrit en récit parlé : plus de listes d'adjectifs (« warm air, fast, pushing hard »), plus de « right » (deux fois en v1), contractions, phrases de longueurs variées, une chute par ligne (« drama queen », « same air. It huddles up », « The air never came back. It just got warm. »), verdict au tribunal (« The court finds the light not guilty. »), question finale qui retourne l'accusation (« Still think it was lying? »).
 - Style de voix : conteur, pince-sans-rire, plus de voix d'explication. Prise A (2 prises), 37,9 s montée.
 - Film recalé sur les nouveaux mots (table T), bulle « Drama queen. ». Écoute et attention : 0 bloquant. Planche : planche_v2.png.
+
+## v3 (6/12, h 14:54 : « moins bon que les autres, pas le sujet mais la construction » ; carte « Restructurer en v3 »)
+- Diagnostic : le procès n'était qu'une étiquette sur le squelette d'explication ; la réponse (molécules lentes) tombait à 15 s sur 38 ; aucun enjeu visible.
+- Nouvel ordre, celui d'un procès : la défense d'abord (tu roules, le voyant s'éteint, « Told you. Total liar. »), le spectateur croit avoir gagné ; puis la séance s'ouvre et on plonge dans le pneu : août chaud, même air en décembre, rouler l'a seulement réchauffé (la pression remonte de 2 PSI, AAA), « AIR STILL MISSING » ; verdict, geste, question qui renvoie à « liar ».
+- Chaîne : tableau de bord → (sortie) route → (plongée dans la roue) l'air du pneu → (sortie) verdict → manomètre → tableau de bord. Le doute tient jusqu'à 25 s sur 35,5.
+- Voix prise A seule (prise B refusée par le quota, 429), 35,5 s. Écoute et attention : 0 bloquant. Planche : planche_v3.png.
