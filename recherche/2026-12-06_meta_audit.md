@@ -28,7 +28,7 @@ Gros plan et lumière de l'objet (fondent à période égale), 4 Reels/jour sans
 
 ## Actions et où elles sont appliquées
 1. Deux lectures écrites, raté seulement si les deux ratent : `editorial/recette.md` (« Les vérifications »), `tools/double_lecture.py`.
-2. Plus de blocage sur avis de forme : `tools/verrou_regles.py` (R02, R24, R25, comparaison aux gagnants en avertissements), barre câbles-pince non bloquante (`recette.md`, `en_vigueur.json`). Restent bloquants : voix Kore, Mixkit, source vérifiée, défauts techniques (R26 `tools/attention.py`).
+2. Plus de blocage sur avis de forme : `tools/verrou_regles.py` (R02, R24, R25, comparaison aux gagnants en avertissements), barre câbles-pince maintenue BLOQUANTE par h (carte du 6/12 20:20 « Fusionner, barre câbles-pince bloquante » ; R29 dans le verrou). Restent bloquants : voix Kore, Mixkit, source vérifiée, défauts techniques (R26 `tools/attention.py`).
 3. Créneau 14-20 h Bruxelles par défaut, heure notée : R28 (`editorial/regles_film.json`).
 4. Sortis des obligations : saison comme tri, 4 000 à H+3 comme décision, durée 40-60 s (`recette.md`, `tools/style_script.py`).
 5. Test de durée 5 contre 5 : plan `2026-12-06_test_duree_5_contre_5.md`, non lancé (attend h).

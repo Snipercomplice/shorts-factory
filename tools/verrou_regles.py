@@ -14,7 +14,8 @@ Avertissements, non bloquants depuis le méta-audit du 6/12 (action 2 : « ne pl
 forme » ; la bouteille, jugée sous le niveau, a fait 65 294 vues FB) : comparaison_gagnants.jpg absente ou plus ancienne
 que film.html, verdict R02 ou R24 absent ou « en dessous », images_cles.jpg absente, aveugle.json absent ou ok=false.
 Ces avis servent à améliorer le film suivant ; ils sont imprimés et notés, ils ne retiennent plus celui-ci.
-Restent bloquants (fond) : les lignes de CONTROLE.md (dont R06 source vérifiée, R12 licence Mixkit), le codage R27, et
+Restent bloquants : les lignes de CONTROLE.md (dont R06 source vérifiée, R12 licence Mixkit), le codage R27, la barre
+câbles-pince R29 (seul avis de forme maintenu bloquant, h 6/12 20:20), et
 dans tools/export.sh la mesure R26 (tools/attention.py, défaut technique mesurable, lecons A2).
 Avertissement, non bloquant (22/11, base de procédés) : CONTROLE.md sans ligne « Procédés : id1, id2 » (fiches de
 editorial/procedes/ retenues pour ce film, ou « Procédés : aucun ») ; sans elle, tools/procedes.py bilan ne peut pas
@@ -65,6 +66,11 @@ def verifier(dossier):
         avis.append("R02 : comparaison_gagnants.jpg plus ancienne que film.html")
     for a in avis:
         print("avis de forme (non bloquant) : " + a)
+    barre = " ".join(l for l in texte.splitlines() if re.search(r"barre\s+c[âa]bles", l, re.I)).lower()
+    if "en dessous" in barre:
+        manque.append("R29 : barre câbles-pince « en dessous » : le film ne sort pas (h 3/12, maintenu 6/12)")
+    elif not re.search(r"au niveau", barre):
+        manque.append("R29 : ligne « Barre câbles-pince : au niveau » absente de CONTROLE.md (comparaison aux câbles et à la pince)")
     codes = os.path.join(RACINE, "mesures/codage_prealable.csv")
     nom = os.path.basename(dossier)
     if not (os.path.exists(codes) and any(l.get("dossier") == nom for l in csv.DictReader(open(codes)))):
