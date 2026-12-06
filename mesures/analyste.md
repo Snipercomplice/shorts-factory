@@ -1,8 +1,8 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (05/12 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (06/12 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
 Médianes : % regardé 55 %, partages 0.9 ‰ (n = 81).
-Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas encore à l'âge (hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
+Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas encore à l'âge (ep114_bottlepedal, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
 
 | Épisode | H+ | vues | % regardé | partages ‰ | enreg. ‰ | notes des juges |
 |---|---|---|---|---|---|---|
@@ -69,7 +69,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas enc
 | ep69_reclined | 24 | 2,288 | 66 % | 0.9 | 1.7 | sta 6.6 |
 | ep70_spare | 24 | 1,981 | 63 % | 0.5 | 1.5 | sta 6.3 |
 | ep71_heater | 24 | 3,313 | 57 % | 0.9 | 0.6 | sta 5.7 |
-| ep72_sinking | 24 | 1,735 | 39 % | 0.0 | 0.6 |  |
+| ep72_sinking | 24 | 1,735 | 39 % | 0.0 | 0.6 | sta 3.9 |
 | ep74_floormat | 24 | 3,277 | 61 % | 1.2 | 0.6 | sta 6.1 |
 | ep75_mirrorout | 24 | 2,107 | 59 % | 0.0 | 0.9 | sta 5.9 |
 | ep76_recirc | 24 | 4,976 | 58 % | 2.8 | 1.8 | sta 5.8 |
@@ -134,7 +134,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas enc
 | creneau = C | 11 | 50 % | 1.3 | 2,244 |
 | creneau = H | 32 | 56 % | 1.5 | 2,648 |
 
-**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 394 le 2026-12-05.
+**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 397 le 2026-12-06.
 - 2026-11-03 : +1 (total 14)
 - 2026-11-04 : +0 (total 14)
 - 2026-11-05 : +1 (total 15)
@@ -167,6 +167,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 1 pas enc
 - 2026-12-02 : +5 (total 382)
 - 2026-12-03 : +4 (total 386)
 - 2026-12-04 : +8 (total 394)
-- 2026-12-05 : +0 (total 394)
+- 2026-12-05 : +2 (total 396)
+- 2026-12-06 : +1 (total 397)
 
 <!-- analyste:fin -->
