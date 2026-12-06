@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Bande-son du Reel « le pot d'échappement sous la neige » (essais/pot_pelle/film.html, en_ep123_shovelco).
 Règle de h du 3/12 : aucun son de synthèse ; enregistrements Mixkit seulement (tools/sons_mixkit.py → /mnt/project-files/son/en_ep123_shovelco/,
-provenance episodes/en_ep123_shovelco/sons.json). Nappe : vent d'hiver, musique tendue très basse (Silent Descent). Gestes : la pelle qui pique
-et la neige qui retombe sur le pot, le contact et le ralenti, le ventilateur du chauffage, le feu de cheminée, un cœur lent quand les enfants
+provenance episodes/en_ep123_shovelco/sons.json). Nappe : vent d'hiver, musique tendue très basse (Silent Descent). Gestes : le chasse-neige la nuit, le grattoir sur le pare-brise, les portières, la pelle sur le pot, le contact et le ralenti, le ventilateur du chauffage, le feu de cheminée, un cœur lent quand les enfants
 s'endorment, le papier du rapport, une note par case cochée, un souffle à chaque coupe.
   python3 essais/pot_pelle/voix/montage.py B && node tools/rendu_html.mjs … --timeline essais/pot_pelle/timeline.json && python3 essais/pot_pelle/son.py <sortie.wav>"""
 import sys, os, subprocess
@@ -45,38 +44,46 @@ def nappe(nom, lo, hi, gdb, env, skip=0.0):
 def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else f"{H}/mix.wav"
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
-    cuts = EV["cut"]; S = [0.0] + cuts
     dedans = lambda a, b: ss(a - 0.05, a + 0.1, T) * (1 - ss(b - 0.1, b + 0.05, T))
-    insert = dedans(S[3], S[5]) + dedans(S[8], S[9]) + dedans(S[10], S[11])
-    # ---- vent d'hiver (plus bas dans les inserts)
-    amb += nappe("vent_hiver.wav", 80, 5000, -30, 1 - 0.6 * insert)
+    # ---- vent d'hiver tout le film (plus bas dans les plans rapprochés)
+    proche = dedans(e("cut", 1), e("cut", 2)) + dedans(e("cut", 5), e("cut", 6)) + dedans(e("cut", 6), e("cut", 7)) + dedans(e("cut", 9), e("cut", 10))
+    amb += nappe("vent_hiver.wav", 80, 5000, -29, 1 - 0.5 * proche)
     # ---- musique tendue, très basse, qui monte un peu au chiffre puis s'efface avant la boucle
-    amb += nappe("musique.mp3", 40, 12000, -31, (1 + 0.5 * dedans(S[8], S[10])) * (1 - ss(DUR - 1.5, DUR, T)), skip=2)
-    # ---- moteur au ralenti dès le contact, coupé quand on fait sortir tout le monde ; étouffé dans les inserts
-    choc(fx, "contact.wav", e("engine") - 0.15, -17, 1.2)
-    on = ss(e("engine"), e("engine") + 0.5, T) * (1 - ss(e("never"), e("never") + 0.8, T))
-    amb += nappe("moteur_ralenti.wav", 35, 900, -29, on * (1 - 0.7 * insert), skip=2)
-    # ---- le ventilateur du chauffage, au plan de l'habitacle et pendant que le gaz monte
-    hab = dedans(S[1], S[2]) + dedans(S[5], S[8])
-    amb += nappe("ventilo.wav", 150, 6000, -34, ss(e("heat") - 0.2, e("heat") + 0.4, T) * hab, skip=1)
-    # ---- la pelle : elle pique, puis la neige retombe sur le pot
-    for t in EV["scoop"]:
-        if t - 1.48 > 0: choc(fx, "pelle.wav", t - 1.48, -21, 0.5, lo=200)
-        x = bande(rec("pas_neige.wav"), 100, 5000); a = attaque(x)
-        poser(fx, x, t - 0.02, a, a + 0.35, -22, fi=0.005, fo=0.15)
-    # ---- la cheminée : le feu qui crépite tant qu'elle est à l'écran
-    amb += nappe("feu.wav", 120, 9000, -30, dedans(e("rag") - 0.2, S[4]) )
+    amb += nappe("musique.mp3", 40, 12000, -31, (1 + 0.5 * dedans(e("after"), e("never"))) * (1 - ss(DUR - 1.5, DUR, T)), skip=2)
+    # ---- le chasse-neige qui passe la nuit (début) et revient (fin, boucle)
+    cam = nappe("camion.wav", 40, 7000, -24, ss(0, 0.4, T) * (1 - ss(e("cut") - 1.2, e("cut") + 0.2, T)) + ss(e("plowEnd") + 1.2, DUR - 0.3, T) * 0.8, skip=1)
+    amb += cam
+    for t0 in (0.9, 1.9, 2.8):
+        x = bande(rec("pas_neige.wav"), 100, 6000); a = attaque(x); poser(fx, x, t0, a, a + 0.5, -21, fi=0.01, fo=0.2)
+    # ---- contact et ralenti ; étouffé dans les plans rapprochés ; coupé à la fin
+    choc(fx, "contact.wav", e("start") - 0.15, -17, 1.2)
+    on = ss(e("start"), e("start") + 0.5, T) * (1 - ss(e("plowEnd"), e("plowEnd") + 0.8, T))
+    amb += nappe("moteur_ralenti.wav", 35, 900, -29, on * (1 - 0.6 * proche), skip=2)
+    amb += nappe("ventilo.wav", 150, 6000, -34, ss(e("crank") - 0.2, e("crank") + 0.4, T) * (1 - ss(e("plowEnd"), e("plowEnd") + 0.5, T)) * (0.4 + 0.6 * proche), skip=1)
+    # ---- les portières : les enfants montent, puis ressortent
+    choc(fx, "portiere.wav", e("kids") - 0.25, -19, 0.6)
+    choc(fx, "portiere.wav", e("never") - 0.1, -20, 0.6)
+    # ---- le grattoir sur le pare-brise (fort en gros plan, lointain ensuite)
+    for k, t0 in enumerate(EV["scrape"]):
+        x = bande(rec("grattoir.wav" if k % 2 else "grattoir_plastique.wav"), 900, 9000); a = attaque(x); poser(fx, x, t0, a, a + 0.24, -18, fi=0.01, fo=0.06)
+    for k, t0 in enumerate(EV["scrapeFar"]):
+        x = bande(rec("grattoir.wav" if k % 2 else "grattoir_plastique.wav"), 1200, 6000); a = attaque(x); poser(fx, x, t0, a, a + 0.22, -28, fi=0.01, fo=0.06)
+    # ---- le gaz qui passe par les joints : un souffle sourd
+    choc(fx, "whoosh_leger.wav", e("gaps") - 0.1, -24, lo=150, hi=2500)
     # ---- un cœur lent quand les enfants s'endorment
-    amb += nappe("coeur_lent.wav", 30, 400, -27, ss(e("headache"), e("sleepy"), T) * (1 - ss(S[8] - 0.4, S[8], T)))
-    # ---- le rapport du CDC qui glisse à l'écran
-    choc(fx, "papier.wav", S[8] + 0.02, -19, 0.6)
+    amb += nappe("coeur_lent.wav", 30, 400, -26, ss(e("headache"), e("sleepy"), T) * (1 - ss(e("after") - 0.4, e("after"), T)))
+    # ---- le rapport qui tombe sur l'écran
+    choc(fx, "papier.wav", e("after") + 0.05, -19, 0.6)
+    # ---- le pot dégagé à la main, la bouffée qui ressort
+    for k in range(4):
+        x = bande(rec("pelle.wav"), 300, 8000); a = attaque(x); poser(fx, x, e("clear") - 0.1 + k * 0.28, a, a + 0.3, -23, fi=0.005, fo=0.08)
+    choc(fx, "whoosh.wav", e("freed") - 0.15, -22, lo=200)
     # ---- une note par case cochée
     for k in ("pipe", "engine2", "kids2"):
         choc(fx, "confirmation.wav", e(k) + 0.02, -23)
-    # ---- un souffle à chaque coupe (fort pour les inserts, léger dans le monde)
-    for k, t0 in enumerate(cuts):
-        fort = k + 1 in (3, 5, 8, 9, 10, 11)
-        choc(fx, "whoosh.wav" if fort else "whoosh_leger.wav", t0 - 0.18, -21 if fort else -25)
+    # ---- un souffle à chaque coupe
+    for k, t0 in enumerate(EV["cut"]):
+        choc(fx, "whoosh.wav" if k in (1, 6, 7, 9) else "whoosh_leger.wav", t0 - 0.18, -22 if k in (1, 6, 7, 9) else -26)
     # ---- voix
     vx = lire(f"{H}/voix/voix_montee.wav", mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))
     ducking(amb, fx, vx, amb_db=-5, fx_db=-2)

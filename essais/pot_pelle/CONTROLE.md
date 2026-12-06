@@ -1,4 +1,8 @@
-# Contrôle : « le pot d'échappement sous la neige » (en_ep123_shovelco), v1 du 6/12/2026
+# Contrôle : « le pot d'échappement sous la neige » (en_ep123_shovelco), v2 du 6/12/2026
+
+v2 (h 17:25 sur la v1 : « un peu vide, on dirait inachevé », « les gens sont pas cons au point de boucher le pot » ; carte « Recadrer et enrichir en v2 ») : la nuit le chasse-neige plaque un mur de neige contre l'arrière ; le matin on chauffe la voiture avec les enfants dedans en grattant le pare-brise, le pot est enterré là où on ne regarde pas. Nouveau script (182 mots, 0 % de fragments, 0 tic), voix Kore prise A sur 2 (54,3 s brute, 50,5 s montée). Image enrichie : chasse-neige et gyrophare, réverbère, accéléré nuit → aube, givre gratté qui découvre les enfants, loupe sur le pot enterré, vue de l'intérieur vers la lunette bouchée, rapport sur la scène floutée, bouffée qui ressort, retour à la nuit (boucle). Sons : + chasse-neige (camion), grattoirs, portières. ecoute_mix -14,1 LUFS, 0 bloquant ; attention 0 bloquant. planche_v2.png relue ; aperçu /mnt/project-files/videos/pot_pelle/Pot_v2.mp4.
+
+## v1
 
 Premier Reel écrit avec la section « Écrire et monter pour l'oreille » de editorial/recette.md (h 6/12 : « c'est les phrases, ça fait trop IA », puis 17:02 « top prochain reel on va voir »).
 
