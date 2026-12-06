@@ -39,7 +39,8 @@ ETAPES = {1: "Sujet", 2: "Moment (ouverture)", 3: "Croyance", 4: "Preuve", 5: "G
 REGLES_ETAPES = {"R01": [2, 6], "R02": [6], "R03": [2], "R04": [6], "R05": [6], "R06": [1], "R07": [5, 7], "R08": [3, 6],
                  "R09": [6], "R10": [6], "R11": [6], "R12": [6], "R13": [5], "R14": [1, 2, 3, 4, 5, 6], "R15": [7],
                  "R16": [1, 2], "R17": [5], "R18": [4], "R19": [4], "R20": [4], "R21": [5], "R22": [7], "R23": [6],
-                 "R24": [6], "R25": [1, 2], "R26": [4, 6]}
+                 "R24": [6], "R25": [1, 2], "R26": [4, 6],
+                 "R27": [1, 2], "R28": [7]}
 SUJETS = {  # vocabulaire fermé des types de sujet ; un mot neuf s'ajoute ici avec sa définition
     "geste_quotidien": "le spectateur fait ce geste cette semaine (brancher, chauffer, dégivrer, clé)",
     "urgence_rare": "situation rare dans une vie (descente longue, pneu qui éclate, voiture dans l'eau)",

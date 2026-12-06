@@ -8,8 +8,8 @@
   },
   {
    "id": "R02",
-   "regle": "Dessin comparé côte à côte à 2-3 gagnants de formes différentes (comparaison_gagnants.jpg), et jugé par Claude lui-même : la ligne porte « verdict : au niveau ». Un film que Claude juge en dessous ne part pas (seule exception : « accord de h » écrit)",
-   "source": "h 21/11 18:35, h 22/11 11:05, h 21/11 22:37 (pas d'étalon) ; h 22/11 18:32 (« toi-même doit dire si les images sont abouties, je dois pas à chaque fois te dire »)"
+   "regle": "Dessin comparé côte à côte à 2-3 gagnants de formes différentes (comparaison_gagnants.jpg), et jugé par Claude lui-même : la ligne porte « verdict : au niveau ». Un film que Claude juge en dessous ne part pas (seule exception : « accord de h » écrit) — AVIS NON BLOQUANT depuis le méta-audit du 6/12 (action 2) : le verdict se note, il ne retient plus la sortie ; il sert au film suivant",
+   "source": "h 21/11 18:35, h 22/11 11:05, h 21/11 22:37 (pas d'étalon) ; h 22/11 18:32 (« toi-même doit dire si les images sont abouties, je dois pas à chaque fois te dire ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)"
   },
   {
    "id": "R03",
@@ -118,18 +118,28 @@
   },
   {
    "id": "R24",
-   "regle": "Décor ou type de plan neuf : avant d'animer, trois images au niveau final (ouverture, temps fort, fin) posées à côté de 2 gagnants dans images_cles.jpg ; Claude les juge lui-même et écrit « verdict : au niveau » ou les refait, sans attendre h. Sans objet seulement si le décor vient d'un film déjà jugé au niveau (le nommer)",
-   "source": "h 22/11 18:26-18:32 (siège passager « on a régressé »)"
+   "regle": "Décor ou type de plan neuf : avant d'animer, trois images au niveau final (ouverture, temps fort, fin) posées à côté de 2 gagnants dans images_cles.jpg ; Claude les juge lui-même et écrit « verdict : au niveau » ou les refait, sans attendre h. Sans objet seulement si le décor vient d'un film déjà jugé au niveau (le nommer) — AVIS NON BLOQUANT depuis le méta-audit du 6/12 (action 2) : le verdict se note, il ne retient plus la sortie ; il sert au film suivant",
+   "source": "h 22/11 18:26-18:32 (siège passager « on a régressé ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)"
   },
   {
    "id": "R25",
-   "regle": "Sujet porté par un geste visible (main, bouton, objet), pas un mécanisme invisible à schématiser ; les 3 images clés, seules, sans voix ni texte, comprises à l'aveugle (qui, quoi, où) : tools/lisibilite_aveugle.py → aveugle.json avec \"ok\": true dans le dossier du film. Image ratée = refaire l'image ou changer de sujet",
-   "source": "h 22/11 20:58-21:00 (airbag v2 « pas compréhensible même pour moi » ; « je te rejoins »)"
+   "regle": "Sujet porté par un geste visible (main, bouton, objet), pas un mécanisme invisible à schématiser ; les 3 images clés, seules, sans voix ni texte, comprises à l'aveugle (qui, quoi, où) : tools/lisibilite_aveugle.py → aveugle.json avec \"ok\": true dans le dossier du film. Image ratée = refaire l'image ou changer de sujet — AVIS NON BLOQUANT depuis le méta-audit du 6/12 (action 2) : le verdict se note, il ne retient plus la sortie ; il sert au film suivant",
+   "source": "h 22/11 20:58-21:00 (airbag v2 « pas compréhensible même pour moi » ; « je te rejoins ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)"
   },
   {
    "id": "R26",
    "regle": "À chaque instant, quelque chose de pertinent à entendre ou à voir : aucun passage de plus de 1,2 s sans voix ni son net au téléphone (une ambiance discrète ou une caméra qui glisse ne suffisent pas), aucun trou de son > 1,0 s, aucune image figée > 1,0 s, hors des 3 dernières secondes. Une pause « devine » se remplit (3-2-1 : un bip et un chiffre chaque seconde). Mesure : tools/attention.py (bloque tools/export.sh ; pause voulue = ATTENTION_OK=\"raison\" et sa défense ici)",
    "source": "h 25/11 13:07 (« les réels c'est le jeu de l'attention… il faut toujours quelque chose de pertinent à entendre ou voir ») ; 20 ou 30 : −13 points de rétention pendant la pause muette du pari 7,4-10,0 s"
+  },
+  {
+   "id": "R27",
+   "regle": "Traits codés AVANT la sortie dans mesures/codage_prealable.csv (tools/codage_prealable.py ajouter) : gros plan à 0 s, lumière de l'objet, geste ordinaire, mouvement 0-3 s ; la ligne cite la commande lancée",
+   "source": "méta-audit 6/12, action 6 (seul un codage préalable peut dire si un trait compte ; bilan de Fisher au 20e Reel)"
+  },
+  {
+   "id": "R28",
+   "regle": "Heure de sortie notée : entre 14 h et 20 h Bruxelles par défaut ; hors créneau, la raison (test des 10 hors créneau)",
+   "source": "méta-audit 6/12, action 3 (FB : 5/25 percées dans le créneau, 0/36 hors créneau, créneau choisi après coup)"
   }
  ]
 }

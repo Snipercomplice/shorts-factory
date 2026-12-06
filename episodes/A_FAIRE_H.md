@@ -3,6 +3,7 @@
 Lu par le panneau « vue d'ensemble » (`mods/vue-ensemble`) : une puce = une action de h, la plus urgente en haut, 6 au plus.
 Chaque fil ajoute la sienne quand il attend h et l'enlève dès que c'est fait (sur main, comme `statut.json`).
 
+- Test de durée 5 Reels de 45-55 s contre 5 de 20-30 s (`recherche/2026-12-06_test_duree_5_contre_5.md`) : dire « go test durée » ou non ; rien n'est lancé ; fil « Appliquer le méta-audit du 6/12 »
 - Reel « point mort : N ou D ? » (devine d'abord, sans voix, `videos/point_mort/PointMort_Instagram.mp4`, couverture prête, relu sans défaut grave) : dire « go » avec une heure (proposé mar. 24/11 18 h Bruxelles) ; rien n'est programmé ; fil « Essai Devine d'abord »
 - Reels d'essai (montrés d'abord à des non-abonnés) : à ta prochaine publication dans l'appli, regarder si l'option « Reel d'essai » apparaît, et dire si un essai compte dans les 3 Reels/jour ; fil « Vérifier le conseil sur Reels consécutifs et couverture »
 - Reel ABS « la pédale qui grogne » (`videos/abs/ABS_Instagram.mp4`, 30,1 s, prêt le 20/11) : répondre à la carte du fil (le garder pour tester les relances, le mettre de côté, ou refaire l'ouverture) ; rien ne sort sans ton pronostic et ton feu vert écrits ; fil « Produire des Reels dans la forme de la buée »
