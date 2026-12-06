@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- Reel « le verglas qui fait taire les pneus » (en_ep117_blackicequiet), fait main le 6/12/2026.
+     Effet qui doit tenir l'œil du début à la fin (h 6/12 00:29-00:33) : la route de nuit est un miroir noir ; les lampadaires orange
+     défilent et leurs reflets tremblent en longues traînées d'or sur le mouillé. Au verglas, tout se fige en verre : les reflets
+     deviennent nets comme dans une glace, le givre scintille dans les phares (seule couleur froide du film), la voiture glisse un peu.
+     Univers : lampadaires au sodium (orange), feux arrière rouges de la voiture devant et sa gerbe d'eau, bleu-blanc du givre.
+     Rendu : node tools/rendu_html.mjs essais/verglas_silence/film.html muet.mp4 --timeline essais/verglas_silence/timeline.json
+     Images sans texte : --set NOTXT=1 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+const MOTS = VOIX.mots;
+const mot = (re, k = 0, fin = false) => { const m = MOTS.filter(w => re.test(w[2])); return m[k] ? m[k][fin ? 1 : 0] : 0; };
+window.DUR = VOIX.dur;
+const T = {
+  wet: mot(/^wet/), shiny: mot(/^Shiny/), normal: mot(/^Normal/, 0, true), hissed: mot(/^hissed/), always: mot(/^always/, 0, true),
+  then: mot(/^Then/), nothing: mot(/^nothing/), dead: mot(/^Dead/), silent1: mot(/^silent/, 0, true),
+  that: mot(/^That/), shine: mot(/^shine/), water: mot(/^water/, 0, true), ice1: mot(/^ice\./, 0), onIce: mot(/^On$/), silent2: mot(/^silent/, 1, true),
+  no: mot(/^No$/), off: mot(/^Off/), brake: mot(/^Brake/), gently: mot(/^gently/, 0, true),
+  when: mot(/^When/), quiet: mot(/^quiet/), iceEnd: mot(/^ice\./, 1),
+};
+T.hush = T.nothing - 0.04;                // le chuintement des pneus s'arrête net
+T.glass = T.nothing;                      // les reflets se figent en verre
+T.glassFull = T.silent1;
+T.frost = T.shine - 0.1;                  // le givre s'allume dans les phares
+T.slide = T.dead;                         // l'arrière décroche, l'avant dérive
+T.recover = T.off;                        // pied levé : la voiture se remet droit
+const PASSES = () => [T.normal + 0.25, T.onIce + 0.5, T.when + 0.7];
+const SODIUM = [255, 158, 60], RED = [255, 40, 30], ICE = [200, 240, 255];
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function glow(x, y, r, a, c) { if (a < 0.01 || r < 0.5) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, rgba(c, 1)], [0.25, rgba(c, 0.45)], [1, rgba(c, 0)]]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function vignette(a = 0.6) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 860, 420, 1250, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${a})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+
+// ================================================================== le monde, vu du conducteur
+// x à droite, y vers le bas (0 = yeux, sol à y = 1.2), z devant (m). On roule dans la voie de droite : la route va de -5.4 à 1.8.
+const VPx = 540, VPy = 760, F = 640, GY = 1.2;
+let HEAD = 0, DRIFT = 0;                  // cap de la voiture (rad) et dérive latérale (m) pendant la glissade
+const proj = (x, y, z) => [VPx + (x - HEAD * z - DRIFT) / z * F, VPy + y / z * F];
+function vit(t) { return 19 * (1 - 0.3 * ss(T.off, T.gently + 0.6, t)); }
+const DIST = (() => { const a = [0]; for (let i = 1; i <= 4000; i++) a.push(a[i - 1] + vit(i / 100) / 100); return t => a[Math.max(0, Math.min(4000, Math.round(t * 100)))]; })();
+const ROUGH = t => 1 - ss(T.glass, T.glassFull, t);          // 1 mouillé (reflets qui tremblent), 0 verglas (miroir net)
+const FROST = t => ss(T.frost, T.ice1 + 0.2, t);
+const LAMP_GAP = 20, LAMP_X = [-6.8, 3.0], LAMP_H = 6.5;
+const lampsAt = d => { const L = []; LAMP_X.forEach((lx, s) => { for (let i = 0; i < 6; i++) { const z = ((i * LAMP_GAP + s * LAMP_GAP / 2 - d) % (6 * LAMP_GAP) + 6 * LAMP_GAP) % (6 * LAMP_GAP) + 1.5; L.push([lx, z, s]); } }); return L; };
+const CAR_Z = 15, CAR_X = 0;
+const NG = 1800, GL = Array.from({ length: NG }, (_, i) => [-5.4 + rnd(i * 3 + 1) * 7.2, rnd(i * 7 + 2) * 40]);
+// le givre révélé : des fougères de glace sur la chaussée (tuile de 40 m), qui poussent depuis l'avant de la voiture
+const FR = (() => { const S = []; let k = 0; const R = () => rnd(++k * 1.618 + 0.3);
+  const branche = (x, z, a, L, lev) => { const x2 = x + Math.sin(a) * L, z2 = z + Math.cos(a) * L * 1.6; S.push([x, z, x2, z2, lev]); if (lev < 3) { const n = lev === 0 ? 4 : 2; for (let j = 0; j < n; j++) { const u = (j + 1) / (n + 1), bx = x + (x2 - x) * u, bz = z + (z2 - z) * u; branche(bx, bz, a + (j % 2 ? 1 : -1) * (0.7 + 0.4 * R()), L * (0.45 + 0.2 * R()), lev + 1); } } };
+  for (let i = 0; i < 150; i++) branche(-5.3 + R() * 7.0, R() * 40, R() * TAU, 0.35 + 0.6 * R(), 0); return S; })();
+const PASS = [];                          // passages des voitures d'en face (rempli quand T est connu)
+const NS = 260, SP = Array.from({ length: NS }, (_, i) => [rnd(i * 5 + 1), rnd(i * 11 + 2), rnd(i * 13 + 3)]);
+
+// une traînée de reflet sur la chaussée mouillée : un ruban d'or liquide qui ondule. Au verglas (h = T.hush), il se fige net
+// (le temps de l'ondulation s'arrête), puis s'éteint en mat : la glace noire est mate, pas brillante (Oregon DOT).
+function reflet(x, yObj, z, size, c, a, t, seed) {
+  const [mx, my] = proj(x, GY + (GY - yObj), z), [, by] = proj(x, GY, z);
+  if (my < by) return;
+  const r = Math.max(1.5, size / z * F), live = t < T.hush ? 1 : 0, tw = Math.min(t, T.hush), matte = ss(T.hush + 0.3, T.ice1 + 0.4, t);
+  const A = a * (1 - 0.6 * matte);
+  const y0 = by + (my - by) * 0.2, y1 = Math.min(1900, my + (my - by) * 2.4 + 34 / z * F), H = y1 - y0;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  // le halo du ruban (une ellipse très allongée)
+  g.save(); g.translate(mx, y0 + H * 0.42); g.scale(1, H / (2 * r * 3)); g.fillStyle = rad(0, 0, 0, r * 3, [[0, rgba(c, 0.30 * A)], [1, rgba(c, 0)]]); g.beginPath(); g.arc(0, 0, r * 3, 0, TAU); g.fill(); g.restore();
+  // le ruban : des fils fins qui ondulent
+  const step = Math.max(1.5, H / 160);
+  for (let y = y0; y < y1; y += step) {
+    const u = (y - y0) / H, env = Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.1)), 0.7) * (1 - 0.5 * u);
+    const wob = (Math.sin(y * 0.035 + tw * 6.1 + seed) + 0.55 * Math.sin(y * 0.11 - tw * 9.3 + seed * 2) + 0.25 * Math.sin(y * 0.31 + tw * 15 + seed)) * r * 0.75;
+    const brk = 0.5 + 0.5 * Math.sin(y * 0.17 + tw * 4.2 + seed * 3);
+    const w = r * (0.9 + 1.6 * u) * (0.55 + 0.6 * brk) * (1 + 0.8 * matte);
+    g.fillStyle = rgba(c, Math.min(1, A * env * (0.25 + 0.75 * brk) * 0.55 * (1 - 0.4 * matte)));
+    g.fillRect(mx + wob - w, y, 2 * w, step + 0.6);
+    if (env * brk > 0.45 && matte < 0.9) { g.fillStyle = `rgba(255,245,225,${A * (env * brk - 0.45) * 1.3 * (1 - matte)})`; g.fillRect(mx + wob - w * 0.3, y, w * 0.6, step + 0.6); }
+  }
+  g.restore();
+}
+
+function pov(t) {
+  const d = DIST(t), rough = ROUGH(t), frost = FROST(t);
+  // ciel : nuit bleu-noir, un halo orange au loin (la ville, les lampadaires)
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#03050A'], [0.36, '#0B0F1A'], [0.4, '#141218'], [0.42, '#05070B'], [1, '#020305']]); g.fillRect(0, 0, 1080, 1920);
+  glow(VPx - HEAD * 900, VPy - 10, 420, 0.14, SODIUM);
+  // talus sombres de chaque côté
+  g.fillStyle = '#05060A'; for (const sd of [-1, 1]) { g.beginPath(); const xs = sd < 0 ? -5.4 : 1.8, xf = sd < 0 ? -30 : 26; const [a1, b1] = proj(xs, GY, 2.5), [a2, b2] = proj(xs, GY, 200), [a3] = proj(xf, GY, 200), [a4, b4] = proj(xf, GY, 2.5); g.moveTo(a1, b1); g.lineTo(a2, b2 - 2); g.lineTo(a3, b2 - 2); g.lineTo(a4, b4); g.closePath(); g.fill(); }
+  // la chaussée : noire, un éclat froid sous nos phares ; lignes de rive et ligne centrale
+  for (let z = 120; z > 2.2; z -= (z > 30 ? 2 : 0.5)) {
+    const dz = z > 30 ? 2 : 0.5, k = cl(1 - (z - 3) / 24), lum = k * k;
+    const P = (x, zz) => proj(x, GY, zz), [xl, y] = P(-5.4, z), [xr] = P(1.8, z), [xl2, y2] = P(-5.4, z - dz), [xr2] = P(1.8, z - dz);
+    g.fillStyle = `rgb(${Math.round(6 + 26 * lum)},${Math.round(7 + 29 * lum)},${Math.round(10 + 34 * lum)})`;
+    g.beginPath(); g.moveTo(xl, y); g.lineTo(xr, y); g.lineTo(xr2, y2 + 1); g.lineTo(xl2, y2 + 1); g.closePath(); g.fill();
+    const line = (x, w, on, al) => { if (!on) return; const [a] = P(x - w, z), [b] = P(x + w, z), [a2] = P(x - w, z - dz), [b2] = P(x + w, z - dz); g.fillStyle = `rgba(225,222,205,${al})`; g.beginPath(); g.moveTo(a, y); g.lineTo(b, y); g.lineTo(b2, y2 + 1); g.lineTo(a2, y2 + 1); g.closePath(); g.fill(); };
+    line(-5.2, 0.08, true, 0.12 + 0.55 * lum); line(1.6, 0.08, true, 0.12 + 0.55 * lum); line(-1.8, 0.07, ((z + d) % 9) < 4, 0.1 + 0.6 * lum);
+  }
+  // la glace révélée : au silence, des fougères de givre poussent sur la chaussée depuis l'avant de la voiture et s'étendent au loin
+  { const R = 70 * ss(T.hush, T.ice1 + 1.2, t) * ss(T.hush, T.hush + 0.01, t);
+    if (R > 0.05) { g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+      for (const [x1, z1, x2, z2, lev] of FR) { const za = ((z1 - d) % 40 + 40) % 40 + 2.4, zb = za + (z2 - z1); if (zb < 2.3 || za > 60) continue;
+        const dist = Math.hypot(x1 * 2, za - 4); if (dist > R) continue;
+        const edge = cl((R - dist) / 6), inBeam = cl(1 - za / 32) * cl(1 - Math.abs(x1) / (1.2 + za * 0.35));
+        const tw = 0.75 + 0.25 * Math.sin(t * 9 + x1 * 7 + z1 * 3);
+        const a = edge * (0.10 + 0.75 * inBeam) * tw * (1 - lev * 0.18);
+        if (a < 0.02) continue;
+        const [sx1, sy1] = proj(x1, GY, za), [sx2, sy2] = proj(x2, GY, Math.max(2.3, zb));
+        g.strokeStyle = rgba(ICE, Math.min(1, a)); g.lineWidth = Math.max(0.7, (0.028 - lev * 0.006) / za * F); g.beginPath(); g.moveTo(sx1, sy1); g.lineTo(sx2, sy2); g.stroke();
+        if (edge < 1 && lev === 0) glow(sx1, sy1, 30 / Math.max(1, za / 6), 0.5 * (1 - edge) * inBeam, ICE);
+      } g.restore(); } }
+  // les cataphotes de la ligne centrale et des rives : des points qui foncent vers nous et s'allument dans les phares
+  for (let i = 0; i < 24; i++) { const z = ((i * 9 - d) % 216 + 216) % 216 + 2.6; for (const [x, c] of [[-1.8, [255, 235, 200]], [-5.25, [255, 120, 60]], [1.65, [255, 255, 255]]]) {
+    const [sx, sy] = proj(x, GY - 0.02, z), k = cl(1 - (z - 3) / 60), sz = Math.max(1.2, 0.07 / z * F);
+    g.fillStyle = rgba(c, 0.25 + 0.75 * k); g.fillRect(sx - sz, sy - sz * 0.5, 2 * sz, sz); glow(sx, sy, sz * 6, 0.5 * k, c);
+    if (z > 4) reflet(x, GY - 0.12, z, 0.03, c, 0.45 * k, t, i * 1.3 + x); } }
+  // les lampadaires : poteau, tête, halo ; et leur reflet sur la route
+  const L = lampsAt(d).sort((a, b) => b[1] - a[1]);
+  for (const [lx, z, s] of L) {
+    if (z < 1.6) continue;
+    const [px, py] = proj(lx, GY, z), [hx, hy] = proj(lx, GY - LAMP_H, z), [ax] = proj(lx + (s ? -1.4 : 1.4), GY - LAMP_H, z);
+    const fade = cl((150 - z) / 40);
+    g.strokeStyle = `rgba(30,30,36,${fade})`; g.lineWidth = Math.max(1, 0.18 / z * F); g.beginPath(); g.moveTo(px, py); g.lineTo(hx, hy); g.lineTo(ax, hy); g.stroke();
+    g.fillStyle = `rgba(255,214,160,${fade})`; g.beginPath(); g.ellipse(ax, hy + 0.1 / z * F, Math.max(2, 0.45 / z * F), Math.max(1, 0.14 / z * F), 0, 0, TAU); g.fill();
+    glow(ax, hy, Math.max(14, 2.6 / z * F), 0.8 * fade, SODIUM);
+    // la flaque de lumière au pied
+    { const [cx, cy] = proj(lx + (s ? -1.4 : 1.4), GY, z); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(cx, cy, 0, 5.5 / z * F, [[0, rgba(SODIUM, 0.16 * fade)], [1, rgba(SODIUM, 0)]]); g.beginPath(); g.ellipse(cx, cy, 6 / z * F, 1.6 / z * F, 0, 0, TAU); g.fill(); g.restore(); }
+    reflet(lx + (s ? -1.4 : 1.4), GY - LAMP_H, z, 0.32, SODIUM, 0.9 * fade, t, s * 5 + Math.floor((z + d) / LAMP_GAP) * 1.7);
+  }
+  // les voitures d'en face : deux phares blancs qui grossissent, leur reflet sur la chaussée, puis le souffle du passage
+  for (const tp of PASSES()) { const z = (tp - t) * 38 + 2.0; if (z < 2.2 || z > 170) continue; const x = -3.7, [cx, cy] = proj(x, GY, z), s = F / z, k = cl(1 - z / 120);
+    g.fillStyle = '#06070A'; g.beginPath(); g.roundRect(cx - 0.9 * s, cy - 1.3 * s, 1.8 * s, 1.05 * s, 0.22 * s); g.fill();
+    for (const sd of [-1, 1]) { const [hx, hy] = proj(x + sd * 0.65, GY - 0.65, z); g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(hx, hy, Math.max(2, 0.18 * s), Math.max(1.2, 0.1 * s), 0, 0, TAU); g.fill();
+      glow(hx, hy, Math.max(30, 3.2 * s), 0.85 * (0.35 + 0.65 * k), [235, 240, 255]); reflet(x + sd * 0.65, GY - 0.65, z, 0.16, [235, 240, 255], 0.9 * (0.3 + 0.7 * k), t, sd * 2.3 + tp); }
+    if (z < 25) { g.fillStyle = `rgba(230,236,255,${0.18 * (1 - z / 25)})`; g.fillRect(0, 0, 1080, 1920); } }
+  // la voiture devant : silhouette, feux arrière rouges, leur reflet ; sa gerbe d'eau tant que c'est mouillé
+  { const z = CAR_Z, [x, y] = proj(CAR_X, GY, z), s = F / z;
+    g.fillStyle = '#07080B'; g.beginPath(); g.roundRect(x - 0.9 * s, y - 1.3 * s, 1.8 * s, 1.05 * s, 0.22 * s); g.fill(); g.beginPath(); g.roundRect(x - 0.68 * s, y - 1.72 * s, 1.36 * s, 0.48 * s, 0.16 * s); g.fill();
+    g.fillStyle = '#0D0F14'; g.fillRect(x - 0.95 * s, y - 0.32 * s, 0.3 * s, 0.32 * s); g.fillRect(x + 0.65 * s, y - 0.32 * s, 0.3 * s, 0.32 * s);
+    for (const sd of [-1, 1]) { const lx = x + sd * 0.7 * s, ly = y - 0.85 * s; g.fillStyle = '#FF3A2A'; g.beginPath(); g.roundRect(lx - 0.17 * s, ly - 0.07 * s, 0.34 * s, 0.14 * s, 0.05 * s); g.fill(); glow(lx, ly, 2.6 * s, 0.75, RED);
+      reflet(CAR_X + sd * 0.7, GY - 0.85, z, 0.12, RED, 0.95, t, sd * 3.1); }
+    // gerbe : des gouttes soulevées par les roues arrière, éclairées en rouge
+    const spray = 1 - ss(T.hush, T.hush + 0.25, t);
+    if (spray > 0.01) for (let i = 0; i < NS; i++) { const [a, b, c] = SP[i], u = (a + t * (1.6 + c)) % 1, sd = b < 0.5 ? -1 : 1;
+      const wx = CAR_X + sd * (0.75 + 0.5 * u * (c - 0.3)), wz = z - 0.2 - u * 5.5, wy = GY - 0.05 - 0.9 * Math.sin(Math.PI * Math.min(1, u * 1.4)) * (0.4 + 0.6 * c);
+      const [sx, sy] = proj(wx, wy, wz); const k = (1 - u) * spray, rr2 = Math.max(1.2, (0.04 + 0.08 * u) / wz * F);
+      g.fillStyle = `rgba(${200 + 55 * (1 - u)},${120 - 80 * (1 - u)},${110 - 70 * (1 - u)},${0.45 * k})`; g.beginPath(); g.arc(sx, sy, rr2, 0, TAU); g.fill(); }
+    if (spray > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(x, y - 0.3 * s, 0, 2.6 * s, [[0, `rgba(255,90,70,${0.22 * spray})`], [1, 'rgba(255,90,70,0)']]); g.beginPath(); g.ellipse(x, y - 0.3 * s, 2.6 * s, 0.9 * s, 0, 0, TAU); g.fill(); g.restore(); }
+  }
+  // le givre : des milliers d'éclats sur la chaussée, qui scintillent dans nos phares
+  if (frost > 0.01) {
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < NG; i++) { const gx = GL[i][0], gz = ((GL[i][1] - d) % 40 + 40) % 40 + 2.4;
+      const inBeam = cl(1 - gz / 30) * cl(1 - Math.abs(gx + 0.0) / (0.9 + gz * 0.35));
+      const tw = rnd(i * 1.7 + Math.floor(t * 14 + rnd(i) * 14));
+      const br = frost * (0.08 + 1.3 * inBeam) * (tw > 0.72 ? (tw - 0.72) / 0.28 : 0);
+      if (br < 0.03) continue;
+      const [sx, sy] = proj(gx, GY, gz), sz = Math.max(1, 0.035 / gz * F);
+      g.fillStyle = rgba(ICE, Math.min(1, br)); g.fillRect(sx - sz / 2, sy - sz / 2, sz, sz);
+      if (br > 0.75 && gz < 12) { const Lr = sz * (3 + 5 * tw); g.strokeStyle = rgba(ICE, 0.6 * br); g.lineWidth = Math.max(1, sz * 0.3); g.beginPath(); g.moveTo(sx - Lr, sy); g.lineTo(sx + Lr, sy); g.moveTo(sx, sy - Lr * 0.6); g.lineTo(sx, sy + Lr * 0.6); g.stroke(); }
+    }
+    g.restore();
+    // un voile froid à ras de la chaussée devant nous
+    g.save(); g.globalCompositeOperation = 'lighter'; const [, yb] = proj(0, GY, 4); g.fillStyle = lin(0, VPy + 20, 0, yb, [[0, 'rgba(160,220,255,0)'], [1, `rgba(160,220,255,${0.04 * frost})`]]); g.fillRect(0, VPy + 20, 1080, yb - VPy - 20); g.restore();
+  }
+  // nos phares sur la route : un cône doux
+  g.save(); g.globalCompositeOperation = 'lighter'; { const [, y8] = proj(0, GY, 8); g.fillStyle = rad(540 - HEAD * 300, y8 + 120, 20, 620, [[0, 'rgba(200,215,235,0.08)'], [1, 'rgba(200,215,235,0)']]); g.fillRect(0, VPy, 1080, 1160); } g.restore();
+}
+
+// l'habitacle : montants, tableau de bord, compteur, jante ; la lumière orange des lampadaires qui passe dessus
+function habitacle(t) {
+  const d = DIST(t); let pass = 0, side = 0;
+  for (const [lx, z] of lampsAt(d)) { const k = Math.exp(-Math.pow((z - 3.5) / 3.2, 2)); pass += k; side += k * Math.sign(lx); }
+  g.fillStyle = '#020305'; g.beginPath(); g.moveTo(0, 0); g.lineTo(150, 0); g.lineTo(0, 700); g.fill(); g.beginPath(); g.moveTo(1080, 0); g.lineTo(930, 0); g.lineTo(1080, 700); g.fill();
+  g.fillRect(0, -10, 1080, 60); rr(420, 20, 240, 90, 18, '#020305');
+  g.fillStyle = lin(0, 1380, 0, 1920, [[0, '#07090C'], [1, '#020304']]); g.beginPath(); g.moveTo(0, 1460); g.quadraticCurveTo(540, 1330, 1080, 1460); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.strokeStyle = `rgba(255,170,90,${0.08 + 0.35 * cl(pass)})`; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 1462); g.quadraticCurveTo(540, 1332, 1080, 1462); g.stroke();
+  rr(330, 1500, 420, 170, 60, '#010203');
+  const v = vit(t);
+  for (const x of [440, 640]) { g.strokeStyle = 'rgba(150,180,210,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(x, 1600, 70, Math.PI * 0.8, Math.PI * 2.2); g.stroke(); const a = Math.PI * (0.8 + 1.4 * (x === 440 ? cl(v / 30) : 0.3)); g.strokeStyle = '#DDE6EE'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, 1600); g.lineTo(x + Math.cos(a) * 58, 1600 + Math.sin(a) * 58); g.stroke(); }
+  // le voyant flocon (température extérieure basse) : il s'allume en bleu quand la route devient du verre
+  { const k = ss(T.glass, T.glass + 0.3, t), x = 540, y = 1585, c = k > 0.5 ? '#8FD8FF' : '#1B2633'; g.strokeStyle = c; g.lineWidth = 4; g.lineCap = 'round';
+    for (let j = 0; j < 3; j++) { const a = j * Math.PI / 3; g.beginPath(); g.moveTo(x - Math.cos(a) * 20, y - Math.sin(a) * 20); g.lineTo(x + Math.cos(a) * 20, y + Math.sin(a) * 20); g.stroke(); }
+    if (k > 0.5) glow(x, y, 70, 0.7 * k, ICE); }
+  // la jante : elle tourne un peu pendant la glissade (contre-braquage doux), puis revient
+  g.save(); g.translate(540, 2080); g.rotate(-HEAD * 2.2); g.translate(-540, -2080);
+  g.strokeStyle = '#010102'; g.lineWidth = 90; g.beginPath(); g.ellipse(540, 2080, 620, 420, 0, Math.PI * 1.06, Math.PI * 1.94); g.stroke();
+  g.strokeStyle = `rgba(255,190,120,${0.06 + 0.18 * cl(pass)})`; g.lineWidth = 6; g.beginPath(); g.ellipse(540, 2050, 612, 400, 0, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
+  g.restore();
+  // la lumière du lampadaire qui balaie le haut du pare-brise et l'habitacle
+  g.save(); g.globalCompositeOperation = 'lighter';
+  g.fillStyle = rad(540 + side * 420, 0, 0, 900, [[0, rgba(SODIUM, 0.34 * cl(pass))], [1, rgba(SODIUM, 0)]]); g.fillRect(0, 0, 1080, 1920);
+  g.restore();
+}
+
+// ---------- sous-titres mot à mot ----------
+const CHAUD = /wet|shiny|hissed|normal/i, FROID = /nothing|silent|ice|quiet/i, GESTE = /sudden|gas|gently/i;
+function sousTitres(t) {
+  if (window.NOTXT) return;
+  const lignes = []; let cur = [];
+  MOTS.forEach(w => { cur.push(w); if (/[.,?!…:]$/.test(w[2]) || cur.length >= 4) { lignes.push(cur); cur = []; } }); if (cur.length) lignes.push(cur);
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 1.6);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]); if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - ss(fin - 0.16, fin, t), li = ss(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '900 88px Inter, Arial, sans-serif'; g.textBaseline = 'middle';
+  const tx = L.map(w => w[2]), esp = 22, larg = tx.map(s => g.measureText(s).width);
+  const tot = larg.reduce((a, b) => a + b, 0) + esp * (tx.length - 1), sc = Math.min(1, 960 / tot);
+  g.translate(540, 1290); g.scale(sc, sc); let px = -tot / 2;
+  L.forEach((w, k) => { const dit = t >= w[0] - 0.02, a = dit ? 1 : 0.35;
+    const pop = 1 + 0.08 * (1 - ss(w[0], w[0] + 0.12, t)) * (dit ? 1 : 0);
+    g.save(); g.translate(px + larg[k] / 2, 0); g.scale(pop, pop); g.globalAlpha = a * lo * li; g.textAlign = 'center';
+    g.lineWidth = 14; g.strokeStyle = 'rgba(3,5,8,0.92)'; g.lineJoin = 'round'; g.strokeText(tx[k], 0, 0);
+    g.fillStyle = !dit ? CREAM : FROID.test(w[2]) ? '#9FE3FF' : CHAUD.test(w[2]) ? '#FFB347' : GESTE.test(w[2]) ? '#FFE9B0' : CREAM; g.fillText(tx[k], 0, 0); g.restore(); px += larg[k] + esp; });
+  g.restore();
+}
+
+// ================================================================== le film : un seul plan, qui ne s'arrête jamais
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  // la glissade : le cap tourne doucement vers la gauche, la voiture dérive, puis se remet droit pied levé
+  const sl = ss(T.slide, T.ice1 + 0.6, t) * (1 - ss(T.recover, T.gently + 0.3, t));
+  HEAD = 0.075 * sl + 0.012 * Math.sin((t - T.slide) * 2.1) * sl; DRIFT = -0.55 * sl;
+  const rough = ROUGH(t), v = vit(t) / 17;
+  const road = (2.6 * Math.sin(t * 23) + 1.6 * Math.sin(t * 37)) * (t < T.hush ? 1 : 0.12);   // la route vibre sous les roues ; sur la glace, plus rien
+  const z = lerp(1.0, 1.12, ss(0, T.hush, t)) + 0.08 * ss(T.hush, T.ice1, t) + 0.04 * ss(T.when, VOIX.dur, t);
+  const roll = -0.022 * sl;
+  g.save(); g.translate(540 + road * v, 860 + road * 0.6 * v); g.rotate(roll); g.scale(z, z); g.translate(-540, -860);
+  pov(t);
+  g.restore();
+  g.save(); g.translate(road * v * 0.5, road * 0.4 * v); habitacle(t); g.restore();
+  if (t < 0.2) { g.fillStyle = `rgba(0,0,0,${1 - t / 0.2})`; g.fillRect(0, 0, 1080, 1920); }
+  vignette(0.55);
+  sousTitres(t);
+};
+window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, events: [
+  { name: 'hush', t: T.hush }, { name: 'glass', t: T.glass }, { name: 'slide', t: T.slide }, { name: 'frost', t: T.frost }, { name: 'ice1', t: T.ice1 },
+  { name: 'recover', t: T.recover }, { name: 'brake', t: T.brake }, { name: 'when', t: T.when }, { name: 'iceEnd', t: T.iceEnd }, ...PASSES().map(t => ({ name: 'pass', t })), { name: 'end', t: VOIX.dur }] });
+</script></body></html>
