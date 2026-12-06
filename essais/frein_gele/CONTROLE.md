@@ -1,4 +1,6 @@
-# Contrôle : duel « le frein à main la nuit de gel » (en_ep121_frozenbrake), v2 du 6/12/2026
+# Contrôle : duel « le frein à main la nuit de gel » (en_ep121_frozenbrake), v3 du 6/12/2026
+
+v3 (h 13:07 « why always the neighbour? be creative! ») : le duel se joue contre toi-même. Une voiture, une nuit ; à « Two versions of you » le monde se dédouble, une faille lumineuse sépare deux univers parallèles (gauche : frein serré ; droite : P, cale, frein relâché). Nouveau script (« Which one are you? »), voix Kore prise A sur 2 (35,8 s brut, 33,5 s montée, 96 mots).
 
 v2 (h 12:42 sur la v1 : « faut innover à chaque fois là on dirait une copie de l'autre ») : film refait de zéro dans un univers neuf. Vue du dessus (drone qui tourne lentement au-dessus de deux allées), levier et câble du frein vus en transparence depuis le toit, nuit en accéléré où le givre pousse en cristaux ramifiés sur les voitures et la neige, loupe sur le tambour arrière où la glace pousse en forêt, page de manuel qui coche trois gestes. Voix et sons gardés (mêmes événements).
 
@@ -8,4 +10,4 @@ Procédés : duel, mesure qui tourne (heure, °C · °F), mécanisme caché rend
 - **Faits** : manuel Kia 2024, « Don't let your parking brake freeze » (lu le 6/12) : le frein à main peut geler serré, surtout avec neige, glace ou freins mouillés ; consigne : P (ou 1re/marche arrière en manuelle), caler les roues arrière, relâcher le frein. Le film cale une roue (le manuel dit « block the rear wheels » : la cale est sur la roue arrière). « −15 °C · 5 °F » et l'heure : décor.
 - **Voix** : Kore, prise A sur 2 (A 30,5 s, B 33,7 s brutes), 87 mots en 29,6 s après resserrage (2,94 mots/s).
 - **Sons** : Mixkit seulement (episodes/en_ep121_frozenbrake/sons.json). ecoute_mix : -14,0 LUFS, 0 bloquant, 0 point à revoir. attention.py : 0 bloquant.
-- **Image** : planche_v2.png relue ; aperçu /mnt/project-files/videos/frein_gele/Frein_v2.mp4.
+- **Image** : planche_v3.png relue ; aperçu /mnt/project-files/videos/frein_gele/Frein_v3.mp4.

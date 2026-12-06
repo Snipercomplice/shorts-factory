@@ -9,7 +9,7 @@ P = sys.argv[1] if len(sys.argv) > 1 else 'A'
 RACINE = os.path.join(H, '..', '..', '..')
 SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep121_frozenbrake', 'script.json')))
 # silence voulu APRÈS le mot (secondes) ; les autres pauses de la prise sont ramenées à 0,13 s
-GAPS = {'always.': 0.30, 'go.': 0.25, 'right?': 0.45, 'freezing.': 0.30, 'on.': 0.35, 'off.': 0.25, 'budge.': 0.40, 'handbrake.': 0.45}
+GAPS = {'you.': 0.30, 'always.': 0.30, 'go.': 0.25, 'right?': 0.45, 'freezing.': 0.30, 'on.': 0.35, 'off.': 0.25, 'budge.': 0.40, 'handbrake.': 0.45}
 GAPS.update(json.loads(os.environ.get('GAPS_JSON', '{}')))
 FIN = 1.4                      # image tenue après le dernier mot
 mots = json.load(open(f'{H}/mots_{P}.json'))

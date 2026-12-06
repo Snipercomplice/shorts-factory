@@ -58,7 +58,7 @@ def main():
     x = rec("clic_mecanique.wav"); poser(fx, x, e("lets"), 1.9, 2.5, -22, fi=0.002, fo=0.08)
     poser(fx, rec("pas_neige.wav"), e("lazy"), 3.7, 5.6, -28, fi=0.1, fo=0.4)
     # ---- souffles aux grands mouvements de caméra
-    for t0, nom, gdb in [(e("yank") - 0.4, "whoosh_leger.wav", -23), (e("nb0") - 0.35, "whoosh_leger.wav", -22), (e("right") - 0.2, "whoosh.wav", -21),
+    for t0, nom, gdb in [(e("two") - 0.15, "whoosh.wav", -17), (e("yank") - 0.4, "whoosh_leger.wav", -23), (e("nb0") - 0.35, "whoosh_leger.wav", -22), (e("right") - 0.2, "whoosh.wav", -21),
                          (e("inside") - 0.3, "whoosh.wav", -19), (e("morning") - 0.1, "whoosh.wav", -20), (e("you") - 0.4, "whoosh_leger.wav", -22)]:
         choc(fx, nom, t0, gdb)
     # ---- l'horloge de la nuit qui file

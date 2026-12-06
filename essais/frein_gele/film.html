@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Reel « duel : le frein à main la nuit de gel » (en_ep121_frozenbrake), v2 du 6/12/2026.
+<!-- Reel « duel : le frein à main la nuit de gel » (en_ep121_frozenbrake), v3 du 6/12/2026 : duel contre toi-même (h 13:07 « why always the neighbour? be creative! »), deux univers parallèles séparés par une faille ; v2 : vue du dessus.
      h 12:42 sur la v1 (rue de côté reprise de la chauffe) : « faut innover à chaque fois ». Univers neuf :
      VUE DU DESSUS, comme un drone immobile au-dessus de deux allées enneigées ; la caméra tourne lentement.
      Effet qui captive : la nuit en accéléré, le givre pousse en cristaux ramifiés sur les toits, les vitres et la neige ;
@@ -19,16 +19,18 @@ const MOTS = VOIX.mots;
 const W = i => MOTS[i][0], E = i => MOTS[i][1];
 window.DUR = VOIX.dur;
 const T = {
-  park: W(4), yank: W(6), hb: W(8), nb0: W(11), pk: W(15), block: W(16), lets: W(20), go: E(23), lazy: W(24), right: W(26),
-  night0: W(27), freezing: W(32), inside: W(33), slush: W(38), ice: W(41), locks: W(43), on: E(46),
-  morning: W(47), drive: W(51), you: W(53), engine: W(54), budge: W(59), even: W(61), manual: W(63),
-  P: W(71), blockw: W(74), release: W(78), q: W(81),
+  park: E(4), two: W(5), left: W(9), yank: W(13), hb: W(15), nb0: W(18), pk: W(24), block: W(25), lets: W(29), go: E(32), lazy: W(33), right: W(35),
+  night0: W(36), freezing: W(41), inside: W(42), slush: W(45), ice: W(52), locks: W(54), on: E(56),
+  morning: W(57), drive: W(61), you: W(63), engine: W(65), budge: W(70), even: W(72), manual: W(74),
+  P: W(84), blockw: W(85), release: W(89), q: W(92),
 };
 T.nb = T.morning + 0.05; T.scrape0 = T.morning + 0.3; T.scrape1 = T.drive - 0.4; T.door = T.drive - 0.2;
 const NOTXT = !!window.NOTXT;
 
 // ================================================================== monde vu du dessus (y vers le bas = vers la maison)
-const YX = -270, NXX = 270;                   // axes des deux allées ; voitures nez vers le bas (vers la maison)
+const YX0 = -270, NXX0 = 270;
+const split = t => ss(T.two - 0.1, T.two + 0.7, t);            // « Two versions of you » : le monde se dédouble
+let YX = 0, NXX = 0;                   // axes des deux allées ; voitures nez vers le bas (vers la maison)
 const RWY = -150, WX = 104;                   // roues arrière : y = -150 (repère voiture), demi-voie 104
 function youY(t) { const u = cl(t / T.park); return -1500 * Math.pow(1 - u, 2.3); }
 function nbY(t) {                             // le voisin recule vers la rue au matin
@@ -43,16 +45,18 @@ const frostG = t => ss(T.night0, T.inside + 0.5, t);                           /
 const tempC = t => Math.round(lerp(1, -15, ss(T.night0, T.freezing + 0.5, t)));
 
 // ================================================================== caméra de drone : x, y, zoom, rotation
-const K = [
-  [0, YX, -900, 1.4, 0.0], [T.park, YX, -60, 1.25, 0.02], [T.yank, YX, 10, 2.1, 0.05], [T.hb + 0.35, YX, -90, 2.3, 0.06],
-  [T.nb0 + 0.2, NXX - 40, -40, 1.5, 0.03], [T.pk + 0.1, NXX, 0, 1.7, 0.0], [T.block + 0.25, NXX + 70, -190, 2.3, -0.03], [T.lets + 0.2, NXX, 0, 2.2, -0.05],
-  [T.go + 0.3, NXX - 60, -40, 1.8, -0.05], [T.right + 0.2, 0, 60, 0.95, -0.02], [T.freezing + 0.3, 0, 40, 0.66, 0.30], [T.inside - 0.15, -120, -60, 1.05, 0.34],
-  [T.slush, YX - WX, RWY, 2.8, 0.3], [T.on, YX - WX, RWY, 3.1, 0.26],
-  [T.morning + 0.4, 60, -60, 0.85, 0.12], [T.drive - 0.1, NXX - 30, -120, 1.05, 0.05], [T.drive + 0.8, NXX - 60, -420, 0.95, 0.02],
-  [T.you - 0.1, YX + 60, -60, 1.1, 0.0], [T.engine + 0.2, YX, 40, 1.6, -0.04], [T.budge + 0.4, YX, 80, 1.85, -0.08],
-  [T.even + 0.5, YX + 40, 60, 1.25, -0.10], [T.q, YX + 20, 20, 1.3, -0.16], [VOIX.dur, YX, 0, 1.45, -0.2],
+const K0 = [
+  [0, 0, -900, 1.4, 0.0], [T.park, 0, -60, 1.3, 0.02], [T.two + 0.8, 0, -20, 0.95, 0.0], [T.left + 0.2, YX0 + 40, 0, 1.35, 0.02],
+  [T.yank, YX0, 10, 2.1, 0.05], [T.hb + 0.35, YX0, -90, 2.3, 0.06],
+  [T.nb0 + 0.2, NXX0 - 40, -40, 1.5, 0.03], [T.pk + 0.1, NXX0, 0, 1.7, 0.0], [T.block + 0.25, NXX0 + 70, -190, 2.3, -0.03], [T.lets + 0.2, NXX0, 0, 2.2, -0.05],
+  [T.go + 0.3, NXX0 - 60, -40, 1.8, -0.05], [T.right + 0.2, 0, 60, 0.95, -0.02], [T.freezing + 0.3, 0, 40, 0.66, 0.30], [T.inside - 0.15, -120, -60, 1.05, 0.34],
+  [T.slush, YX0 - WX, RWY, 2.8, 0.3], [T.on, YX0 - WX, RWY, 3.1, 0.26],
+  [T.morning + 0.4, 60, -60, 0.85, 0.12], [T.drive - 0.1, NXX0 - 30, -120, 1.05, 0.05], [T.drive + 0.8, NXX0 - 60, -420, 0.95, 0.02],
+  [T.you - 0.1, YX0 + 60, -60, 1.1, 0.0], [T.engine + 0.2, YX0, 40, 1.6, -0.04], [T.budge + 0.4, YX0, 80, 1.85, -0.08],
+  [T.even + 0.5, YX0 + 40, 60, 1.25, -0.10], [T.q, 0, 0, 0.9, -0.06], [VOIX.dur, 0, 0, 1.0, -0.08],
 ];
 function camAt(t) {
+  const K = K0.map(k => k.map((v, i) => i === 1 ? v : v));
   const col = i => spline(K.map(k => [k[0], k[i]]), t);
   const fol = ss(0, 0.2, t) * (1 - ss(T.park - 0.5, T.park, t));          // à l'arrivée, la caméra roule avec toi
   return { cx: col(1) + Math.sin(t * 0.7) * 6, cy: lerp(col(2), youY(t) + 120, fol) + Math.sin(t * 0.9) * 6, z: col(3), r: col(4) };
@@ -99,8 +103,8 @@ function ground(t) {
   // la rue en haut, les allées
   g.fillStyle = `rgba(30,34,48,${0.55 - 0.15 * dk})`; g.fillRect(-6000, -1900, 12000, 520);
   g.fillStyle = 'rgba(255,255,255,0.18)'; for (let x = -3000; x < 3000; x += 260) g.fillRect(x, -1650, 130, 12);
-  for (const ax of [YX, NXX]) { g.fillStyle = `rgba(70,78,98,${0.32 - 0.1 * frostG(t)})`; g.fillRect(ax - 165, -1380, 330, 1760); }
-  g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(-12, -1380, 24, 1760);               // bordure enneigée entre les allées
+  for (const ax of [YX0 * split(t), NXX0 * split(t)]) { g.fillStyle = `rgba(70,78,98,${0.32 - 0.1 * frostG(t)})`; g.fillRect(ax - 165, -1380, 330, 1760); }
+  g.fillStyle = 'rgba(255,255,255,0.10)';                // bordure enneigée entre les allées
   // maisons : perron et murs en bas ; la lumière des fenêtres s'éteint la nuit
   g.fillStyle = '#2C2F42'; g.fillRect(-1600, 470, 3200, 1400);
   g.fillStyle = '#E9EEF6'; g.fillRect(-1600, 455, 3200, 30);
@@ -116,10 +120,16 @@ function ground(t) {
   if (nk > 0.01) { g.fillStyle = rad(-400, -300, 50, 1600, [[0, `rgba(150,190,255,${0.16 * nk})`], [1, 'rgba(150,190,255,0)']]); g.fillRect(-3000, -3000, 6000, 6000); }
   // traces de ton arrivée dans la neige fondue (recouvertes la nuit)
   const ta = 0.5 * (1 - frostG(t)) ;
-  if (ta > 0.01) for (const s of [-1, 1]) { g.fillStyle = `rgba(40,46,62,${ta})`; g.fillRect(YX + s * WX - 15, -1500, 30, youY(t) + RWY + 1500); }
+  if (ta > 0.01) for (const s of [-1, 1]) { g.fillStyle = `rgba(40,46,62,${ta})`; g.fillRect(YX0 * split(t) + s * WX - 15, -1500, 30, youY(t) + RWY + 1500); }
   // traces nettes du voisin au matin (il recule)
   if (t > T.drive) for (const s of [-1, 1]) for (const wy of [RWY, -RWY]) { g.fillStyle = 'rgba(46,52,70,0.78)'; g.fillRect(NXX + s * WX - 15, nbY(t) + wy, 30, -nbY(t)); }
   drawFrost(FROST.ground, frostG(t), 0.6 + 0.3 * nk, '235,248,255', 3.4);
+  { const sp = split(t); if (sp > 0.01) {                                   // la faille entre les deux univers
+    g.fillStyle = `rgba(120,160,255,${0.08 * sp})`; g.fillRect(-6000, -6000, 6000, 12000); g.fillStyle = `rgba(255,190,130,${0.07 * sp})`; g.fillRect(0, -6000, 6000, 12000);
+    g.fillStyle = lin(-90, 0, 90, 0, [[0, 'rgba(170,120,255,0)'], [0.5, `rgba(170,120,255,${0.35 * sp})`], [1, 'rgba(170,120,255,0)']]); g.fillRect(-90, -2400, 180, 4800);
+    shadow(50 * sp, 'rgba(190,150,255,1)'); g.strokeStyle = `rgba(245,235,255,${sp})`; g.lineWidth = 11 + 4 * Math.sin(t * 7);
+    g.beginPath(); for (let y = -2200; y <= 2200; y += 40) g.lineTo(Math.sin(y * 0.02 + t * 3) * 7 * sp + Math.sin(y * 0.071 - t * 5) * 4, y); g.stroke(); noShadow();
+    for (let k = 0; k < 40; k++) { const y = ((rnd(k) * 4400 + t * 120 * (0.5 + rnd(k + 1))) % 4400) - 2200; g.fillStyle = `rgba(230,215,255,${0.8 * sp * rnd(k + 2)})`; g.beginPath(); g.arc(Math.sin(t * 2 + k) * 16, y, 2 + 3 * rnd(k + 3), 0, TAU); g.fill(); } } }
   // la cale du voisin
   const ca = ss(T.block - 0.1, T.block + 0.15, t) * (1 - ss(T.scrape0, T.scrape0 + 0.3, t));
   if (ca > 0.01) { const yy = RWY + 52 + 80 * (1 - ss(T.block - 0.05, T.block + 0.3, t)); g.save(); g.globalAlpha = ca; rr(NXX + WX - 24, yy, 48, 34, 6, '#F2B705'); g.strokeStyle = 'rgba(60,40,0,0.5)'; g.lineWidth = 3; for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(NXX + WX - 24 + k * 12, yy); g.lineTo(NXX + WX - 24 + k * 12, yy + 34); g.stroke(); } g.restore(); }
@@ -201,7 +211,7 @@ function carTop(t, x, y, o) {
 }
 
 // ================================================================== raton vu du dessus (bonnet, épaules, manteau)
-function walkerTop(t, x, y, ang, a, coat = '#B5452E') {
+function walkerTop(t, x, y, ang, a, coat = '#2E8C86') {
   if (a < 0.01) return;
   world(); g.translate(x, y); g.rotate(ang); g.globalAlpha = a;
   g.fillStyle = 'rgba(10,12,24,0.3)'; g.beginPath(); g.ellipse(6, 8, 56, 40, 0, 0, TAU); g.fill();
@@ -319,7 +329,7 @@ function captions(t) {
 
 // ================================================================== l'image
 window.draw = function (t) {
-  C = camAt(t);
+  C = camAt(t); const sp = split(t); YX = YX0 * sp; NXX = NXX0 * sp;
   ground(t);
   const fr = frostG(t), Y = youY(t), NY = nbY(t);
   // le voisin, le soir : sort de sa voiture, pose la cale, rentre
@@ -334,7 +344,7 @@ window.draw = function (t) {
     exhaust: (t < T.park + 0.6 ? 1 - ss(T.park, T.park + 0.6, t) : 0) + ss(T.engine, T.engine + 0.3, t) * (1 + 0.6 * ss(T.budge - 0.3, T.budge, t)),
     spin: t > T.budge - 0.3 && t < T.even + 0.6 ? 1 : 0 });
   // la voiture du voisin
-  carTop(t, NXX, NY, { col: '#5C7FA8', top: '#8FB0D4', dark: '#344E6E',
+  if (sp > 0.01) carTop(t, NXX, t < T.drive ? Y : NY, { col: '#EFE9DB', top: '#FFFDF6', dark: '#B9B1A0',
     xr: ss(T.lets - 0.35, T.lets - 0.05, t) * (1 - ss(T.lazy, T.lazy + 0.4, t)), lever: 1 - ss(T.lets, T.go, t),
     frost: fr, frostSegs: FROST.nb, scraped: ss(T.scrape0, T.scrape1, t), on: ss(T.door, T.door + 0.3, t), exhaust: ss(T.door, T.door + 0.4, t) });
   // le voisin, au matin : il enlève la cale, gratte, monte
@@ -342,13 +352,14 @@ window.draw = function (t) {
     walkerTop(t, NXX + 175 - 40 * ss(T.scrape0, T.scrape0 + 0.3, t), lerp(RWY + 90, 80, ss(T.nb, T.scrape0, t)), -0.2 + 0.3 * Math.sin((t - T.scrape0) * 13) * (t > T.scrape0 && t < T.scrape1 ? 1 : 0), a); }
   snowfall(t);
   // étiquettes
-  tag('You', YX, Y - 300, ss(T.park - 0.6, T.park, t) * (1 - ss(T.yank - 0.3, T.yank, t)));
+  tag('You', 0, Y - 300, ss(T.park - 0.6, T.park, t) * (1 - ss(T.two, T.two + 0.3, t)));
+  tag('You', YX0, -300, ss(T.two + 0.3, T.two + 0.6, t) * (1 - ss(T.yank - 0.3, T.yank, t))); tag('Also you', NXX0, -300, ss(T.two + 0.5, T.two + 0.8, t) * (1 - ss(T.yank - 0.3, T.yank, t)));
   tag('Handbrake ON', YX, 160, ss(T.hb - 0.1, T.hb + 0.2, t) * (1 - ss(T.nb0 - 0.4, T.nb0 - 0.1, t)), '#FFC21A');
-  tag('Neighbor', NXX, -300, ss(T.nb0, T.nb0 + 0.3, t) * (1 - ss(T.pk - 0.2, T.pk, t)));
+  
   tag('P', NXX, 140, ss(T.pk - 0.05, T.pk + 0.2, t) * (1 - ss(T.block - 0.1, T.block + 0.1, t)), '#FFC21A');
   tag('Wheel blocked', NXX + WX, RWY + 140, ss(T.block + 0.1, T.block + 0.35, t) * (1 - ss(T.lets - 0.3, T.lets - 0.1, t)), '#FFC21A');
   tag('Handbrake OFF', NXX, 160, ss(T.lets + 0.1, T.lets + 0.35, t) * (1 - ss(T.lazy, T.lazy + 0.3, t)), CREAM);
-  tag('?', NXX, -320, ss(T.lazy - 0.05, T.lazy + 0.2, t) * (1 - ss(T.night0, T.night0 + 0.3, t)), '#8FB0D4');
+  tag('?', NXX, -320, ss(T.lazy - 0.05, T.lazy + 0.2, t) * (1 - ss(T.night0, T.night0 + 0.3, t)), '#FFC21A');
   { const a = ss(T.night0 - 0.2, T.night0 + 0.1, t) * (1 - ss(T.inside - 0.1, T.inside + 0.2, t)) + ss(T.morning - 0.1, T.morning + 0.2, t) * (1 - ss(T.drive - 0.3, T.drive, t));
     const hrs = 23 + 7 * ss(T.night0, T.freezing + 0.5, t) + 0.1 * ss(T.morning, T.drive, t), hh = Math.floor(hrs) % 24, mm = Math.floor((hrs % 1) * 60);
     const hs = `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`, c = tempC(t), f = Math.round(c * 9 / 5 + 32);
@@ -357,11 +368,11 @@ window.draw = function (t) {
   tag('FROZEN ON', YX, RWY - 110, ss(T.budge, T.budge + 0.25, t) * (1 - ss(T.even, T.even + 0.3, t)), '#FF7A5A');
   tag('0 mph', YX, 330, ss(T.engine + 0.3, T.engine + 0.6, t) * (1 - ss(T.even - 0.2, T.even + 0.1, t)), CREAM);
   manualPage(t);
-  tag('Handbrake in winter?', YX, -330, ss(T.q - 0.2, T.q + 0.1, t), '#FFC21A');
+  tag('?', YX, -330, ss(T.q - 0.2, T.q + 0.1, t), '#FFC21A'); tag('?', NXX, -330, ss(T.q - 0.1, T.q + 0.2, t), '#FFC21A');
   captions(t);
 };
 window.timeline = function () {
-  return { park: [T.park], yank: [T.yank], hb: [T.hb], nb0: [T.nb0], pk: [T.pk], block: [T.block], lets: [T.lets], lazy: [T.lazy], right: [T.right],
+  return { two: [T.two], park: [T.park], yank: [T.yank], hb: [T.hb], nb0: [T.nb0], pk: [T.pk], block: [T.block], lets: [T.lets], lazy: [T.lazy], right: [T.right],
     night: [T.night0, T.freezing + 0.5], inside: [T.inside], slush: [T.slush], ice: [T.ice], locks: [T.locks], morning: [T.morning],
     scrape: [T.scrape0, T.scrape1], door: [T.door], drive: [T.drive], you: [T.you], engine: [T.engine], budge: [T.budge], even: [T.even],
     P: [T.P], blockw: [T.blockw], release: [T.release], q: [T.q], end: [VOIX.dur] };
