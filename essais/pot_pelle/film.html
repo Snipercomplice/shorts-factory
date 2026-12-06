@@ -1,0 +1,343 @@
+<!doctype html>
+<!-- Reel « le pot d'échappement sous la neige » (en_ep123_shovelco), 6/12/2026. Premier film écrit avec les règles
+     « Écrire et monter pour l'oreille » (h 6/12 : « c'est les phrases, ça fait trop IA »).
+     Univers neuf : l'aube bleue après la tempête, une allée de banlieue, l'habitacle orange qui chauffe ; vue de profil
+     en « maison de poupée » (la carrosserie s'ouvre en coupe quand le gaz entre). UNE PHRASE = UNE IMAGE de ce qu'elle nomme :
+     chaque phrase a son cadrage dans le même monde (caméra qui coupe et pousse), plus trois inserts (le tuyau et la cheminée,
+     le rapport du CDC à l'écran, la liste à cocher). Effet qui captive : neige en profondeur, lumière chaude dans le froid,
+     le gaz violet qui monte du plancher puis devient invisible (contour pointillé).
+     Sources : CDC « Clear Snow from Tailpipes » ; MMWR 45(1), janvier 1996, « Carbon Monoxide Poisonings Associated with
+     Snow-Obstructed Vehicle Exhaust Systems — Philadelphia and New York City » ; communiqué CDC 1996.
+     Rendu : node tools/rendu_html.mjs essais/pot_pelle/film.html muet.mp4 --timeline essais/pot_pelle/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+const MOTS = VOIX.mots, W = i => MOTS[i][0], E = i => MOTS[i][1];
+window.DUR = VOIX.dur;
+const NOTXT = !!window.NOTXT;
+// débuts de phrase (index des mots) et mots-clés
+const S = [0, 14, 31, 49, 68, 73, 91, 105, 124, 144, 169, 175].map(W);
+const K = {
+  engine: W(17), heat: W(20), kids: W(24), shovel: W(33), scoop: W(36), lands: W(39), tailpipe: W(48),
+  rag: W(58), chimney: W(62), burning: W(67), stop: W(72), seeps: W(74), floor: W(81), cabin: W(85), sitting: W(90),
+  smell: W(96), color: W(99), nobody: W(101), headache: W(109), sleepy: W(114), normal: W(123),
+  y96: W(128), n21: W(129), unconscious: W(136), running: W(143), cdc: W(146), clear: W(150), never: W(159), shovel2: W(168),
+  pipe: W(169), engine2: W(172), kids2: W(174), snow: W(178), somewhere: W(184),
+};
+const AMBER = '#FFB21A', GAS = [168, 140, 210];
+const GY = 1250;                                   // sol du monde (vue de profil)
+const CARX = 600;                                  // centre de la voiture ; arrière (pot) à gauche
+const PIPE = [CARX - 372, GY - 52];                // sortie du pot dans le monde
+
+// ================================================================== temps du monde
+const pile = t => t < S[2] ? 0.18 + 0.12 * ss(0, S[2], t) : (t < K.clear ? 0.3 + 0.75 * ss(S[2] + 0.4, K.tailpipe + 0.2, t) : 1.05 * (1 - ss(K.clear, K.clear + 1.6, t)));
+const throwPh = t => (t * 0.62) % 1;              // un coup de pelle toutes les 1,6 s
+const kidsIn = t => (t < K.kids - 0.2 ? 0 : 1) * (t < K.never + 0.3 ? 1 : 0);
+const gasLevel = t => ss(K.seeps, K.sitting, t) * (1 - ss(K.clear, K.never, t));
+const visible = t => 1 - ss(K.smell - 0.2, K.color + 0.3, t);
+
+// ================================================================== décor
+function sky() {
+  g.fillStyle = lin(0, -400, 0, GY, [[0, '#0A1430'], [0.45, '#1E3466'], [0.78, '#6E7FB0'], [0.92, '#D9A0A8'], [1, '#F2C6A6']]);
+  g.fillRect(-1200, -1400, 3600, GY + 1400);
+  g.fillStyle = 'rgba(255,240,220,0.55)'; g.beginPath(); g.arc(880, 1040, 40, 0, TAU); g.fill();   // le soleil sous l'horizon, juste son halo
+  g.fillStyle = rad(880, 1060, 10, 380, [[0, 'rgba(255,214,170,0.45)'], [1, 'rgba(255,214,170,0)']]); g.fillRect(400, 600, 1000, 700);
+}
+function houses() {
+  const H = [[-260, 980, 300, '#24335A'], [70, 1010, 260, '#2A3C66'], [1000, 990, 320, '#24335A']];
+  for (const [x, y, w, c] of H) {
+    g.fillStyle = c; g.fillRect(x, y, w, GY - y); g.beginPath(); g.moveTo(x - 20, y); g.lineTo(x + w / 2, y - w * 0.42); g.lineTo(x + w + 20, y); g.fill();
+    g.fillStyle = '#F3F6FF'; g.beginPath(); g.moveTo(x - 24, y + 4); g.lineTo(x + w / 2, y - w * 0.42 - 8); g.lineTo(x + w + 24, y + 4); g.lineTo(x + w + 6, y + 14); g.lineTo(x + w / 2, y - w * 0.42 + 16); g.lineTo(x - 6, y + 14); g.fill();
+    for (let i = 0; i < 2; i++) { const wx = x + w * (0.22 + i * 0.4), wy = y + 60; g.fillStyle = rad(wx + 30, wy + 30, 4, 90, [[0, 'rgba(255,190,110,0.5)'], [1, 'rgba(255,190,110,0)']]); g.fillRect(wx - 60, wy - 60, 180, 180); rr(wx, wy, 60, 70, 4, '#FFC67A'); }
+  }
+  // arbres nus
+  g.strokeStyle = '#1A2546'; g.lineCap = 'round';
+  for (const [x, h] of [[-60, 330], [880, 380], [1180, 300]]) { g.lineWidth = 16; g.beginPath(); g.moveTo(x, GY); g.lineTo(x, GY - h); g.stroke();
+    g.lineWidth = 6; for (let k = 0; k < 6; k++) { const yy = GY - h * (0.45 + k * 0.09), sd = k % 2 ? 1 : -1; g.beginPath(); g.moveTo(x, yy); g.lineTo(x + sd * (70 - k * 8), yy - 60); g.stroke(); } }
+}
+function ground() {
+  g.fillStyle = lin(0, GY - 40, 0, 2400, [[0, '#DCE6FA'], [0.25, '#B8C7EA'], [1, '#7E8FC4']]);
+  g.beginPath(); g.moveTo(-1200, GY + 10); for (let x = -1200; x <= 2400; x += 40) g.lineTo(x, GY - 6 * Math.sin(x * 0.013) - 4 * Math.sin(x * 0.041)); g.lineTo(2400, 3000); g.lineTo(-1200, 3000); g.fill();
+}
+function frontBank() {                             // le talus de neige devant, qui cache les pieds
+  g.fillStyle = lin(0, GY + 20, 0, GY + 260, [[0, '#F4F8FF'], [1, '#C3D0EE']]);
+  g.beginPath(); g.moveTo(-1200, 3000); g.lineTo(-1200, GY + 120);
+  for (let x = -1200; x <= 2400; x += 30) g.lineTo(x, GY + 70 - 26 * Math.sin(x * 0.009 + 1) - 14 * Math.sin(x * 0.027));
+  g.lineTo(2400, 3000); g.fill();
+}
+function snowPile(t) {                             // le tas où atterrit chaque pelletée, derrière la voiture
+  const h = pile(t); if (h <= 0.01) return;
+  const cx = PIPE[0] - 40, w = 230 + 120 * h, top = GY - 150 * h;
+  g.fillStyle = lin(0, top, 0, GY, [[0, '#FFFFFF'], [1, '#C9D5F1']]);
+  g.beginPath(); g.moveTo(cx - w, GY + 4);
+  for (let k = 0; k <= 24; k++) { const u = k / 24, x = cx - w + 2 * w * u; g.lineTo(x, GY - (GY - top) * Math.pow(Math.sin(Math.PI * u), 0.8) - 8 * Math.sin(u * 19)); }
+  g.lineTo(cx + w, GY + 4); g.fill();
+  g.fillStyle = 'rgba(120,140,200,0.18)'; g.beginPath(); g.ellipse(cx + w * 0.35, GY - 20, w * 0.5, 22, 0, 0, TAU); g.fill();
+}
+
+// ================================================================== la voiture de profil (vert sapin, jamais vue) ; o.xray ouvre le bas de caisse
+const BODY = '#2F5B4E', BODY_D = '#20413A', BODY_L = '#4C7E6E';
+const kidsAt = [[-235, -300], [-130, -304]];
+function kid(x, y, o) {
+  g.save(); g.translate(x, y + 175); raccoon(0, { baseX: 0, headS: 0.42, ...o }); g.restore();
+  g.save(); g.translate(x, y - 24); g.rotate(o.tilt || 0); g.fillStyle = o.hat; g.beginPath(); g.ellipse(0, 0, 40, 32, 0, Math.PI, TAU); g.fill(); g.fillStyle = '#F4F1EA'; g.beginPath(); g.arc(0, -34, 9, 0, TAU); g.fill(); rr(-42, -8, 84, 13, 6, '#F4F1EA'); g.restore();
+}
+function car(t, o = {}) {
+  g.save(); g.translate(CARX, GY);
+  const xr = o.xray || 0;
+  // roues (à demi dans la neige)
+  for (const wx of [-232, 238]) { g.fillStyle = '#16191E'; g.beginPath(); g.arc(wx, -70, 72, 0, TAU); g.fill(); g.fillStyle = '#7B848E'; g.beginPath(); g.arc(wx, -70, 34, 0, TAU); g.fill(); }
+  // tuyau d'échappement sous la caisse (visible en coupe)
+  if (xr > 0) { g.globalAlpha = xr; g.strokeStyle = '#8A8F96'; g.lineWidth = 22; g.lineCap = 'butt'; g.beginPath(); g.moveTo(300, -110); g.lineTo(160, -70); g.lineTo(-372, -52); g.stroke();
+    g.fillStyle = '#6B7077'; rr(-40, -82, 150, 40, 14, '#6B7077'); g.globalAlpha = 1; }
+  // caisse
+  const body = new Path2D(); body.moveTo(-380, -150); body.lineTo(-372, -232); body.quadraticCurveTo(-360, -250, -330, -252); body.lineTo(-300, -372); body.quadraticCurveTo(-292, -392, -262, -394);
+  body.lineTo(90, -394); body.quadraticCurveTo(122, -392, 140, -370); body.lineTo(222, -268); body.lineTo(352, -250); body.quadraticCurveTo(388, -242, 390, -205); body.lineTo(392, -120);
+  body.quadraticCurveTo(390, -96, 360, -94); body.lineTo(320, -94); body.arc(238, -70, 86, -0.29, Math.PI + 0.29, true); body.lineTo(-150, -94); body.arc(-232, -70, 86, -0.29, Math.PI + 0.29, true); body.lineTo(-360, -94); body.quadraticCurveTo(-380, -100, -380, -150); body.closePath();
+  g.fillStyle = lin(0, -394, 0, -94, [[0, BODY_L], [0.45, BODY], [1, BODY_D]]); g.globalAlpha = 1 - 0.75 * xr; g.fill(body); g.globalAlpha = 1;
+  if (xr > 0) { g.strokeStyle = `rgba(190,230,255,${0.8 * xr})`; g.lineWidth = 4; g.setLineDash([16, 10]); g.stroke(body); g.setLineDash([]);
+    // plancher avec ses joints
+    g.strokeStyle = `rgba(200,210,225,${xr})`; g.lineWidth = 8; g.beginPath(); g.moveTo(-330, -110); g.lineTo(300, -110); g.stroke();
+    g.strokeStyle = `rgba(20,24,30,${xr})`; g.lineWidth = 10; for (const sx of [-270, -180, -90]) { g.beginPath(); g.moveTo(sx - 8, -110); g.lineTo(sx + 8, -110); g.stroke(); } }
+  // vitres
+  const win = new Path2D(); win.moveTo(-318, -258); win.lineTo(-284, -366); win.quadraticCurveTo(-278, -378, -258, -378); win.lineTo(84, -378); win.quadraticCurveTo(108, -376, 122, -360); win.lineTo(196, -268); win.closePath();
+  g.save(); g.clip(win);
+  g.fillStyle = lin(-320, 0, 200, 0, [[0, '#3A2A2E'], [1, '#5A3A2A']]); g.fillRect(-340, -400, 560, 160);
+  const glow = o.glow ?? 0;
+  if (glow > 0) { g.fillStyle = rad(150, -280, 10, 420, [[0, `rgba(255,170,80,${0.95 * glow})`], [1, `rgba(255,120,50,${0.25 * glow})`]]); g.fillRect(-340, -400, 560, 160); }
+  // sièges
+  g.fillStyle = 'rgba(30,18,16,0.85)'; rr(-300, -330, 30, 90, 10, g.fillStyle); rr(-30, -340, 30, 100, 10, 'rgba(30,18,16,0.85)');
+  if (o.kids) { const k = o.kids;
+    const sl = o.sleepy || 0, ache = o.ache || 0;
+    g.save(); g.translate(0, 50 * (1 - k));
+    kid(kidsAt[0][0], kidsAt[0][1] + 10 * sl, { eyes: sl > 0.5 ? 'closed' : 'open', mouth: ache > 0.3 && sl < 0.5 ? 'flat' : 'smile', tilt: -0.25 * sl, hat: '#D9483B', brow: ache * 0.6 });
+    kid(kidsAt[1][0], kidsAt[1][1] + 14 * sl, { eyes: sl > 0.35 ? 'closed' : 'open', mouth: 'smile', tilt: 0.3 * sl, hat: '#E8B53A' });
+    if (ache > 0.05 && sl < 0.6) { handPaw(kidsAt[0][0] + 26, kidsAt[0][1] - 26 + 4 * Math.sin(t * 9), 0.55);   // patte sur le front
+      g.strokeStyle = `rgba(255,240,200,${ache * (1 - sl)})`; g.lineWidth = 4; for (let k2 = 0; k2 < 3; k2++) { const a = -1.2 + k2 * 0.5; g.beginPath(); g.moveTo(kidsAt[0][0] - 30 + Math.cos(a) * 60, kidsAt[0][1] - 40 + Math.sin(a) * 60); g.lineTo(kidsAt[0][0] - 30 + Math.cos(a) * 76, kidsAt[0][1] - 40 + Math.sin(a) * 76); g.stroke(); } }
+    g.restore(); }
+  // ondes de chaleur du chauffage
+  if (glow > 0.3 && o.heatWaves) { g.strokeStyle = `rgba(255,220,170,${0.5 * glow})`; g.lineWidth = 4; for (let k = 0; k < 4; k++) { g.beginPath(); for (let y = 0; y < 90; y += 6) g.lineTo(60 + k * 30 - 8 * Math.sin(y * 0.12 - t * 6 + k), -262 - y - 20 * ((t * 1.5 + k * 0.25) % 1)); g.stroke(); } }
+  g.restore();
+  g.fillStyle = BODY; g.globalAlpha = 1 - 0.6 * xr; g.fillRect(-40, -380, 22, 130); g.globalAlpha = 1;      // montant central
+  g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 3; g.stroke(win);
+  // neige sur le toit et le capot
+  g.fillStyle = '#F7FAFF'; g.beginPath(); g.moveTo(-275, -394); g.quadraticCurveTo(-120, -470, 30, -452); g.quadraticCurveTo(100, -446, 118, -394); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(222, -268); g.quadraticCurveTo(300, -300, 380, -252); g.lineTo(352, -250); g.closePath(); g.fill();
+  // feux
+  rr(-384, -232, 16, 46, 6, '#C2342E'); rr(374, -232, 18, 36, 6, '#FFE7A8');
+  // le pot
+  rr(-396, -62, 40, 22, 10, '#5D6168'); g.fillStyle = '#1B1D21'; g.beginPath(); g.ellipse(-394, -51, 6, 10, 0, 0, TAU); g.fill();
+  g.restore();
+}
+function exhaustPuffs(t, a) {                      // la vapeur du pot, tant qu'il respire
+  for (let k = 0; k < 7; k++) { const u = ((t * 0.7 + k / 7) % 1); const x = PIPE[0] - 40 - u * 260, y = PIPE[1] - u * 90 - 30 * Math.sin(u * 4 + k);
+    g.fillStyle = `rgba(240,244,255,${a * 0.5 * (1 - u)})`; g.beginPath(); g.arc(x, y, 18 + 50 * u, 0, TAU); g.fill(); }
+}
+function parent(t, x, y, sc, o = {}) {              // le parent qui pelle, de face, tourné vers la voiture
+  const ph = o.still ? 0.2 : throwPh(t), lift = Math.sin(Math.PI * Math.min(1, ph / 0.55));
+  g.save(); g.translate(x, y); g.scale(sc, sc);
+  standing(0, 0, { s: 1.5, eyes: 'open', mouth: o.mouth || 'smile', lookX: -0.6, tilt: -0.05 + 0.08 * lift });
+  // la pelle : manche en diagonale, lame qui monte puis lance vers la gauche
+  const ang = lerp(0.55, -0.45, lift), hx = 40, hy = 420;
+  g.save(); g.translate(hx, hy); g.rotate(ang);
+  g.strokeStyle = '#8A5A34'; g.lineWidth = 26; g.lineCap = 'round'; g.beginPath(); g.moveTo(140, -40); g.lineTo(-330, 60); g.stroke();
+  g.fillStyle = '#E25A2A'; g.beginPath(); g.moveTo(-320, 20); g.lineTo(-470, 30); g.lineTo(-480, 150); g.lineTo(-320, 120); g.closePath(); g.fill();
+  if (ph < 0.45 && !o.still) { g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(-400, 30, 80, 40, 0, Math.PI, TAU); g.fill(); }
+  handPaw(110, -32, 2.6); handPaw(-120, 18, 2.6);
+  g.restore(); g.restore();
+}
+function clump(t, from, to, a = 1) {               // la pelletée qui vole jusqu'au pot
+  const ph = throwPh(t); if (ph < 0.45 || ph > 0.95) return;
+  const u = (ph - 0.45) / 0.5, x = lerp(from[0], to[0], u), y = lerp(from[1], to[1], u) - 380 * Math.sin(Math.PI * u);
+  g.fillStyle = `rgba(255,255,255,${a})`; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + 22 * Math.cos(k * 1.7), y + 16 * Math.sin(k * 2.3), 26 - k * 3, 0, TAU); g.fill(); }
+  if (u > 0.85) { for (let k = 0; k < 8; k++) { const v = (u - 0.85) / 0.15; g.fillStyle = `rgba(255,255,255,${1 - v})`; g.beginPath(); g.arc(to[0] + Math.cos(k) * 90 * v, to[1] - 40 * Math.sin(k * 0.8 + 0.5) * v - 30 * v, 8, 0, TAU); g.fill(); } }
+}
+function gasWisps(t, lvl, vis, top = -330) {        // le monoxyde qui monte des joints du plancher (coordonnées voiture)
+  if (lvl < 0.01) return;
+  g.save(); g.translate(CARX, GY);
+  for (let k = 0; k < 18; k++) { const sx = [-270, -180, -90][k % 3], u = ((t * 0.35 + k / 18) % 1);
+    if (u > lvl * 1.15) continue;
+    const x = sx + 40 * Math.sin(u * 7 + k) + 30 * (k % 2 ? 1 : -1) * u, y = -110 + (top + 110) * u, r = 18 + 38 * u;
+    const a = (1 - u * 0.6) * lvl;
+    if (vis > 0.02) { g.fillStyle = `rgba(${GAS[0]},${GAS[1]},${GAS[2]},${0.42 * a * vis})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+    if (vis < 0.98) { g.strokeStyle = `rgba(255,255,255,${0.75 * a * (1 - vis)})`; g.lineWidth = 3; g.setLineDash([8, 9]); g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.setLineDash([]); }
+  }
+  g.restore();
+}
+
+// ================================================================== flocons en profondeur (écran)
+const FLAKES = Array.from({ length: 220 }, (_, i) => [rnd(i), rnd(i + 500), 0.25 + rnd(i + 900) * 1.1]);
+function snowfall(t, a = 1, wind = 40) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  for (const [fx, fy, d] of FLAKES) { const y = ((fy * 2100 + t * 120 * d) % 2100) - 90, x = ((fx * 1300 + t * wind * d + 30 * Math.sin(t * 0.9 + fx * 20)) % 1300) - 110;
+    g.fillStyle = `rgba(255,255,255,${a * (0.25 + 0.55 * (d / 1.35))})`; g.beginPath(); g.arc(x, y, 2 + 5 * d, 0, TAU); g.fill(); }
+}
+
+// ================================================================== le monde, filmé par une caméra (cx, cy, zoom)
+function world(t, cam, o = {}) {
+  g.setTransform(cam[2], 0, 0, cam[2], 540 - cam[0] * cam[2], 960 - cam[1] * cam[2]);
+  sky(); houses(); ground();
+  snowPile(t);
+  const lvl = gasLevel(t), breathes = pile(t) < 0.75;
+  if (breathes && !o.noPuff) exhaustPuffs(t, 1);
+  car(t, { glow: ss(K.engine, K.heat + 0.4, t) * (t < K.never + 0.3 ? 1 : 1 - ss(K.never + 0.3, K.never + 1, t)), kids: kidsIn(t) ? (o.kidsSlide ? ss(K.kids - 0.3, K.kids + 0.5, t) : 1) : 0,
+    heatWaves: true, xray: o.xray || 0, ache: o.ache || 0, sleepy: o.sleepy || 0 });
+  if (o.xray) gasWisps(t, lvl, visible(t));
+  if (o.parent !== false) { parent(t, o.px ?? 760, 900, 0.42, o.parentO || {}); clump(t, [(o.px ?? 760) - 200, 1000], [PIPE[0] - 40, GY - 150 * pile(t)]); }
+  frontBank();
+}
+// petit coup de pouce à chaque coupe : le plan arrive 6 % plus serré et se pose
+const punch = (t, t0) => 1 + 0.06 * (1 - ss(t0, t0 + 0.45, t));
+
+// ================================================================== inserts
+function pipeInsert(t) {                           // le tuyau bouché en coupe, puis la cheminée au chiffon
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0B1226'], [1, '#18264A']]); g.fillRect(0, 0, 1080, 1920);
+  const split = ss(K.rag - 0.15, K.rag + 0.35, t) * (1 - ss(S[4] - 0.25, S[4], t));
+  const py = lerp(820, 470, split);
+  // tuyau
+  g.fillStyle = '#3A4048'; rr(-20, py - 90, 1120, 180, 30, '#3A4048'); g.fillStyle = '#12161C'; g.fillRect(-20, py - 64, 1120, 128);
+  // bouchon de neige à gauche
+  g.fillStyle = '#F4F8FF'; g.beginPath(); g.moveTo(-20, py - 160); g.quadraticCurveTo(260, py - 220, 300, py - 40); g.quadraticCurveTo(320, py + 140, 160, py + 200); g.lineTo(-20, py + 220); g.fill();
+  // le gaz arrive de droite, cogne la neige et s'entasse
+  const fill = ss(S[3], S[4] + 1, t), press = ss(K.stop - 0.5, K.stop + 0.2, t);
+  for (let k = 0; k < 70; k++) { const sp = 1 - 0.85 * fill, u = (rnd(k) + t * 0.25 * sp * (0.6 + rnd(k + 9))) % 1;
+    let x = 1080 - u * 820; const back = Math.max(0, 320 - x); if (back > 0) x = 320 + back * 0.6 * (1 - fill) + rnd(k + 3) * 300 * fill;
+    const y = py - 52 + rnd(k + 5) * 104 + 6 * Math.sin(t * 5 + k);
+    g.fillStyle = `rgba(${GAS[0]},${GAS[1]},${GAS[2]},${0.35 + 0.4 * fill})`; g.beginPath(); g.arc(x, y, 11, 0, TAU); g.fill(); }
+  // « elle ne s'arrête pas » : la pression cherche une sortie vers le haut
+  if (press > 0) { g.globalAlpha = press; for (let k = 0; k < 4; k++) { const x = 420 + k * 160, l = 60 + 30 * Math.sin(t * 8 + k);
+    g.fillStyle = '#C6B4F0'; g.beginPath(); g.moveTo(x - 22, py - 100); g.lineTo(x + 22, py - 100); g.lineTo(x + 22, py - 100 - l); g.lineTo(x + 44, py - 100 - l); g.lineTo(x, py - 150 - l); g.lineTo(x - 44, py - 100 - l); g.lineTo(x - 22, py - 100 - l); g.fill(); }
+    g.globalAlpha = 1; }
+  if (!NOTXT) { const a = ss(S[3] + 0.3, S[3] + 0.6, t) * (1 - split); if (a > 0.01) pill('NOWHERE TO GO', 540, py + 280, a, CREAM); }
+  // la cheminée, qui monte du bas
+  if (split > 0.01) { g.save(); g.translate(0, (1 - split) * 900);
+    const by = 1380; g.fillStyle = '#24335A'; g.fillRect(180, by - 340, 720, 440);
+    g.fillStyle = '#F3F6FF'; g.beginPath(); g.moveTo(140, by - 330); g.lineTo(540, by - 560); g.lineTo(940, by - 330); g.lineTo(900, by - 300); g.lineTo(540, by - 520); g.lineTo(180, by - 300); g.fill();
+    rr(660, by - 640, 110, 260, 6, '#9A4A3A'); g.fillStyle = 'rgba(40,20,15,0.4)'; for (let r = 0; r < 8; r++) g.fillRect(660, by - 640 + r * 32, 110, 4);
+    g.fillStyle = '#C93A3A'; g.beginPath(); g.moveTo(650, by - 640); g.quadraticCurveTo(715, by - 700, 780, by - 640); g.lineTo(770, by - 610); g.quadraticCurveTo(715, by - 630, 660, by - 610); g.fill();  // le chiffon
+    // le foyer en coupe et la fumée qui redescend dans la pièce
+    rr(600, by - 40, 230, 130, 10, '#1A1016'); const fl = 0.8 + 0.2 * Math.sin(t * 13);
+    g.fillStyle = rad(715, by + 60, 6, 120 * fl, [[0, 'rgba(255,220,120,1)'], [0.5, 'rgba(255,120,40,0.9)'], [1, 'rgba(255,80,20,0)']]); g.fillRect(590, by - 70, 250, 170);
+    const sm = ss(K.chimney, K.burning + 0.4, t);
+    for (let k = 0; k < 14; k++) { const u = (t * 0.4 + k / 14) % 1, up = u < 0.5, x = up ? 715 + 20 * Math.sin(k + u * 9) : 715 - (u - 0.5) * 900, y = up ? by - 60 - u * 2 * 520 : by - 580 + (u - 0.5) * 2 * 560;
+      g.fillStyle = `rgba(150,150,170,${0.5 * (up ? 1 : sm)})`; g.beginPath(); g.arc(x, y, 26 + 20 * u, 0, TAU); g.fill(); }
+    g.fillStyle = `rgba(110,110,130,${0.35 * sm})`; g.fillRect(180, by - 300, 720, 400);
+    g.restore(); }
+}
+function reportInsert(t) {                         // le rapport du CDC à l'écran, puis les 21 voitures
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0E1730'], [1, '#22335E']]); g.fillRect(0, 0, 1080, 1920);
+  snowfall(t, 0.5, 120);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const z = punch(t, S[8]); g.translate(540, 900); g.scale(z, z); g.translate(-540, -900);
+  shadow(30, 'rgba(0,0,0,0.5)', 0, 10); rr(110, 330, 860, 560, 18, '#F4F1EA'); noShadow();
+  g.fillStyle = '#1E4D8C'; g.fillRect(110, 330, 860, 78);
+  g.font = '800 40px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF'; g.fillText('CDC · MMWR · JANUARY 1996', 150, 370);
+  g.font = '800 44px Georgia, serif'; g.fillStyle = '#1A1E26';
+  ['Carbon Monoxide Poisonings', 'Associated with Snow-Obstructed', 'Vehicle Exhaust Systems'].forEach((l, i) => g.fillText(l, 150, 470 + i * 58));
+  g.font = 'italic 34px Georgia, serif'; g.fillStyle = '#3A3F48'; g.fillText('Philadelphia and New York City', 150, 660);
+  const q = ss(K.unconscious - 0.3, K.unconscious + 0.2, t);
+  g.globalAlpha = q; g.font = '700 33px Georgia, serif'; g.fillStyle = '#8C1E1E';
+  ['“…found unconscious inside automobiles', 'with engines running.”'].forEach((l, i) => g.fillText(l, 150, 760 + i * 46)); g.globalAlpha = 1;
+  // 21 voitures sous la neige
+  const n = Math.floor(21 * ss(K.n21 - 0.1, K.unconscious, t));
+  for (let i = 0; i < 21; i++) { const c = i % 7, r = Math.floor(i / 7), x = 175 + c * 122, y = 1010 + r * 110, on = i < n;
+    g.globalAlpha = on ? 1 : 0.18; rr(x - 46, y - 18, 92, 34, 12, '#2F5B4E'); rr(x - 28, y - 40, 56, 26, 10, '#2F5B4E'); g.fillStyle = '#F7FAFF'; g.beginPath(); g.ellipse(x - 2, y - 42, 34, 10, 0, Math.PI, TAU); g.fill();
+    g.fillStyle = '#16191E'; g.beginPath(); g.arc(x - 26, y + 18, 11, 0, TAU); g.arc(x + 26, y + 18, 11, 0, TAU); g.fill();
+    if (on) { g.fillStyle = 'rgba(200,180,255,0.6)'; g.beginPath(); g.arc(x - 52, y + 8, 9 + 3 * Math.sin(t * 4 + i), 0, TAU); g.fill(); } }
+  g.globalAlpha = 1;
+  if (n > 0) txt(String(n), 540, 1395, 120, AMBER);
+}
+function checkInsert(t) {                          // Pipe · Engine · Kids
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0E1730'], [1, '#2A3F72']]); g.fillRect(0, 0, 1080, 1920);
+  snowfall(t, 0.45);
+  const items = [['PIPE', K.pipe], ['ENGINE', K.engine2], ['KIDS', K.kids2]];
+  items.forEach(([s, tk], i) => { const y = 620 + i * 230, a = ss(tk - 0.25, tk, t), x = 300;
+    g.globalAlpha = 0.25 + 0.75 * a; rr(x - 60, y - 60, 120, 120, 24, 'rgba(244,241,234,0.15)'); g.strokeStyle = CREAM; g.lineWidth = 6; g.beginPath(); g.roundRect(x - 60, y - 60, 120, 120, 24); g.stroke(); g.globalAlpha = 1;
+    if (a > 0) { g.strokeStyle = AMBER; g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); const p = cl(a * 1.4); g.moveTo(x - 34, y); g.lineTo(x - 34 + 26 * cl(p * 2), y + 30 * cl(p * 2)); if (p > 0.5) g.lineTo(x - 8 + 52 * (p - 0.5) * 2, y + 30 - 72 * (p - 0.5) * 2); g.stroke(); }
+    g.save(); g.globalAlpha = 0.3 + 0.7 * a; g.font = '900 100px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = CREAM; g.fillText(`${i + 1}. ${s}`, x + 110, y + 4); g.restore(); });
+}
+
+// ================================================================== les plans, phrase par phrase
+function shot(t) {
+  if (t < S[1]) {                                  // S1 : plan large, la voiture ensevelie, le parent qui pelle
+    const z = lerp(1.22, 1.34, ss(0, S[1], t)); world(t, [580, 1060, z]);
+  } else if (t < S[2]) {                           // S2 : moteur, chauffage, enfants à l'arrière
+    world(t, [470, 1010, 1.75 * punch(t, S[1])], { kidsSlide: true, parent: false });
+  } else if (t < S[3]) {                           // S3 : caméra basse à l'arrière, les pelletées tombent sur le pot
+    world(t, [360, 1110, 1.55 * punch(t, S[2])], { px: 820 });
+    if (!NOTXT && t > K.tailpipe - 0.2) { g.setTransform(1, 0, 0, 1, 0, 0); pill('TAILPIPE', 300, 980, ss(K.tailpipe - 0.2, K.tailpipe + 0.1, t), AMBER); }
+  } else if (t < S[5]) {                           // S4-S5 : le tuyau bouché, la cheminée au chiffon, la pression
+    pipeInsert(t);
+  } else if (t < S[7]) {                           // S6-S7 : la carrosserie s'ouvre, le gaz monte du plancher, puis devient invisible
+    const k = ss(S[5], S[5] + 0.6, t);
+    world(t, [430, 1080, 1.7 * punch(t, S[5])], { xray: k, parent: false, noPuff: true });
+    if (!NOTXT) { g.setTransform(1, 0, 0, 1, 0, 0);
+      const a1 = ss(K.smell - 0.15, K.smell + 0.1, t), a2 = ss(K.color - 0.15, K.color + 0.1, t);
+      if (a1 > 0.01) pill('NO SMELL', 330, 470, a1, CREAM); if (a2 > 0.01) pill('NO COLOR', 750, 470, a2, CREAM);
+      const a3 = ss(S[5] + 0.3, S[5] + 0.6, t) * (1 - ss(S[6] - 0.3, S[6], t)); if (a3 > 0.01) pill('CARBON MONOXIDE', 540, 470, a3, '#D8C8FF'); }
+  } else if (t < S[8]) {                           // S8 : gros plan des enfants, mal de tête puis sommeil ; dehors le parent pelle
+    const ache = ss(K.headache - 0.2, K.headache + 0.3, t), sl = ss(K.sleepy - 0.2, K.sleepy + 0.8, t);
+    world(t, [400, 990, 2.7 * punch(t, S[7])], { ache, sleepy: sl, xray: 0 });
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = `rgba(255,150,70,${0.12 * ss(K.normal - 1.2, K.normal, t)})`; g.fillRect(0, 0, 1080, 1920);
+  } else if (t < S[9]) {                           // S9 : le rapport de 1996 et les 21 voitures
+    reportInsert(t);
+  } else if (t < S[10]) {                          // S10 : la règle du CDC, la patte dégage le pot, puis tout le monde dehors
+    const out = t >= K.never - 0.1;
+    if (!out) { world(t, [300, 1150, 2.2 * punch(t, S[9])], { parent: false, noPuff: true });
+      const v = ss(K.clear - 0.3, K.clear + 1.2, t); g.setTransform(2.2, 0, 0, 2.2, 540 - 300 * 2.2, 960 - 1150 * 2.2);
+      handPaw(PIPE[0] - 60 - 60 * Math.sin(t * 9) * (v < 1 ? 1 : 0), PIPE[1] - 70 + 20 * v, 1.3);
+      if (!NOTXT) { g.setTransform(1, 0, 0, 1, 0, 0); pill('CDC: CLEAR THE TAILPIPE FIRST', 540, 560, ss(K.cdc - 0.1, K.cdc + 0.2, t), AMBER); } }
+    else { world(t, [560, 1040, 1.0 * punch(t, K.never - 0.1)], { parentO: { still: true } });
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      for (const [x, hat] of [[420, '#D9483B'], [540, '#E8B53A']]) { g.save(); g.translate(x, 1040); g.scale(0.26, 0.26); standing(0, 0, { s: 1.5, eyes: 'open', mouth: 'smile', lookX: 0.5 }); g.restore();
+        g.fillStyle = hat; g.beginPath(); g.ellipse(x, 1040 - 22, 30, 24, 0, Math.PI, TAU); g.fill(); }
+      frontBankScreen();
+      if (!NOTXT) pill('NOBODY WAITS IN A RUNNING CAR', 540, 560, ss(K.never + 0.1, K.never + 0.4, t), CREAM); }
+  } else if (t < S[11]) {                          // S11 : la liste
+    checkInsert(t);
+  } else {                                         // S12 : retour au plan large, une pelletée part vers le pot (boucle)
+    world(t, [580, 1060, 1.22 * punch(t, S[11])]);
+  }
+}
+function frontBankScreen() { g.setTransform(1, 0, 0, 1, 0, 0); frontBank(); }
+
+function captions(t) {
+  if (NOTXT) return;
+  const groups = []; let cur = [];
+  MOTS.forEach((m, i) => { cur.push(i); if (/[.,?!:]$/.test(m[2]) || cur.length >= 3) { groups.push(cur); cur = []; } });
+  if (cur.length) groups.push(cur);
+  const gi = groups.findIndex((gr, k) => t >= W(gr[0]) - 0.05 && (k + 1 >= groups.length || t < W(groups[k + 1][0]) - 0.05));
+  if (gi < 0 || t > E(MOTS.length - 1) + 0.6) return;
+  const gr = groups[gi];
+  g.setTransform(1, 0, 0, 1, 0, 0); g.font = '800 66px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const words = gr.map(i => MOTS[i][2]), widths = words.map(s => g.measureText(s).width), sp = 20, tot = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  let x = 540 - tot / 2; const y = 1560;
+  rr(x - 34, y - 62, tot + 68, 124, 30, 'rgba(10,14,26,0.66)');
+  words.forEach((s, k) => { const i = gr[k], on = t >= W(i) - 0.03 && t < E(i) + 0.08;
+    if (on) rr(x - 14, y - 46, widths[k] + 28, 92, 18, '#FFC21A');
+    g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = on ? 0 : 16; g.fillStyle = on ? '#141A28' : '#FFFFFF'; g.fillText(s, x, y); noShadow();
+    x += widths[k] + sp; });
+}
+
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  shot(t);
+  const inside = (t >= S[3] && t < S[5]) || (t >= S[8] && t < S[9]) || (t >= S[10] && t < S[11]);
+  if (!inside) snowfall(t, t >= S[5] && t < S[8] ? 0.35 : 0.9);
+  if (!NOTXT && t < S[1]) { g.setTransform(1, 0, 0, 1, 0, 0); pill('THE KIND THING', 540, 300, ss(0, 0.25, t) * (1 - ss(S[1] - 0.3, S[1], t)), CREAM); }
+  captions(t);
+};
+window.timeline = function () {
+  return { cut: S.slice(1), engine: [K.engine], heat: [K.heat], kids: [K.kids], scoop: Array.from({ length: Math.floor(VOIX.dur * 0.62) }, (_, i) => (i + 0.95) / 0.62).filter(x => x < VOIX.dur && !((x > S[3] && x < S[5]) || (x > S[5] && x < S[10]) || (x > S[10] && x < S[11]))),
+    tailpipe: [K.tailpipe], rag: [K.rag], stop: [K.stop], seeps: [K.seeps], smell: [K.smell], color: [K.color], headache: [K.headache], sleepy: [K.sleepy],
+    n21: [K.n21], unconscious: [K.unconscious], clear: [K.clear], never: [K.never], pipe: [K.pipe], engine2: [K.engine2], kids2: [K.kids2], end: [VOIX.dur] };
+};
+{ const brut = window.timeline; window.timeline = () => ({ events: Object.entries(brut()).flatMap(([name, ts]) => ts.map(t => ({ name, t }))) }); }
+</script></body></html>
