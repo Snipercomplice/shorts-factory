@@ -1,5 +1,7 @@
 # Contrôle : duel « chauffer le moteur à l'arrêt » (en_ep120_idlewarmup), v1 du 6/12/2026
 
+v2 (6/12, h 11:11 « la voiture est mal dessinée ») : berline redessinée (profil, passages de roue, vitres et jonc, ligne d épaule, optiques, jantes), moteur rentré sous le capot, grattage depuis l avant.
+
 Forme : premier Reel en duel et en plan-séquence, tiré de l'analyse du viral DfubOH-megn (howitactually, 3,9 M vues pour 26 k abonnés).
 Procédés : duel « toi contre ton voisin, qui a raison ? » ; une mesure qui tourne (horloge, carburant, distance) ; un verdict contre l'idée reçue ; une question oui/non à la fin ; aucune coupe, la caméra suit l'action d'une voiture à l'autre ; pièces froides en bleu givre, chaudes en orange.
 

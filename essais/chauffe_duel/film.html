@@ -161,27 +161,43 @@ function exhaust(t, x0, t0, moving) {
 }
 
 // ================================================================== la voiture, vue de côté (même modèle pour les deux)
+const ARCH = Math.atan2(32, Math.sqrt(112 * 112 - 32 * 32));
 function bodyPath() {
-  g.beginPath(); g.moveTo(-482, -64); g.lineTo(-492, -175); g.quadraticCurveTo(-488, -232, -440, -240); g.lineTo(-330, -248);
-  g.quadraticCurveTo(-270, -380, -200, -392); g.lineTo(90, -396); g.quadraticCurveTo(150, -390, 255, -255); g.lineTo(445, -222);
-  g.quadraticCurveTo(496, -210, 498, -150); g.lineTo(492, -72); g.lineTo(432, -66); g.arc(310, -92, 122, -0.2, Math.PI + 0.2, true);
-  g.lineTo(-178, -64); g.arc(-300, -92, 122, -0.2, Math.PI + 0.2, true); g.closePath();
+  g.beginPath(); g.moveTo(-490, -62);
+  g.quadraticCurveTo(-506, -62, -504, -110); g.lineTo(-500, -175); g.quadraticCurveTo(-496, -232, -452, -244);   // pare-chocs et coffre
+  g.lineTo(-318, -256);
+  g.bezierCurveTo(-268, -300, -222, -372, -170, -384);                                                            // lunette arrière
+  g.quadraticCurveTo(-60, -398, 62, -390);                                                                         // pavillon
+  g.bezierCurveTo(110, -386, 170, -320, 226, -268);                                                               // pare-brise
+  g.quadraticCurveTo(330, -252, 446, -232);                                                                        // capot
+  g.quadraticCurveTo(500, -222, 506, -168); g.lineTo(502, -104); g.quadraticCurveTo(500, -64, 470, -62);          // nez et bouclier
+  g.lineTo(310 + 107, -60); g.arc(310, -92, 112, ARCH, Math.PI - ARCH, true);
+  g.lineTo(-300 + 107, -60); g.arc(-300, -92, 112, ARCH, Math.PI - ARCH, true);
+  g.closePath();
 }
 function windowPath() {
-  g.beginPath(); g.moveTo(-300, -258); g.quadraticCurveTo(-248, -362, -196, -372); g.lineTo(84, -376); g.quadraticCurveTo(132, -372, 228, -262); g.closePath();
+  g.beginPath(); g.moveTo(-292, -262);
+  g.bezierCurveTo(-248, -304, -210, -358, -166, -369); g.quadraticCurveTo(-60, -382, 54, -376);
+  g.bezierCurveTo(96, -372, 148, -318, 202, -266); g.closePath();
 }
 function wheel(x, ang, xr, heat, frostA, t) {
-  g.save(); g.translate(x, -95);
-  g.fillStyle = '#121418'; g.beginPath(); g.arc(0, 0, 95, 0, TAU); g.fill();
-  g.fillStyle = lin(0, -60, 0, 60, [[0, '#B4BAC2'], [1, '#5A6068']]); g.beginPath(); g.arc(0, 0, 58, 0, TAU); g.fill();
-  g.save(); g.rotate(ang); g.fillStyle = '#30343A'; for (let k = 0; k < 5; k++) { g.save(); g.rotate(k * TAU / 5); g.beginPath(); g.ellipse(0, -32, 10, 19, 0, 0, TAU); g.fill(); g.restore(); } g.restore();
+  g.save(); g.translate(x, -92);
+  g.fillStyle = '#15171B'; g.beginPath(); g.arc(0, 0, 90, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 76, Math.PI * 1.1, Math.PI * 1.7); g.stroke();
+  g.fillStyle = lin(0, -56, 0, 56, [[0, '#D3D8DE'], [0.5, '#9AA1A9'], [1, '#5E646C']]); g.beginPath(); g.arc(0, 0, 56, 0, TAU); g.fill();
+  g.fillStyle = '#3A3F46'; g.beginPath(); g.arc(0, 0, 50, 0, TAU); g.fill();
+  g.save(); g.rotate(ang);
+  g.fillStyle = lin(0, -50, 0, 50, [[0, '#E2E6EA'], [1, '#8C939B']]);
+  for (let k = 0; k < 5; k++) { g.save(); g.rotate(k * TAU / 5); g.beginPath(); g.moveTo(-7, -12); g.lineTo(-13, -48); g.lineTo(13, -48); g.lineTo(7, -12); g.closePath(); g.fill(); g.restore(); }
+  g.restore();
+  g.fillStyle = '#C9CED4'; g.beginPath(); g.arc(0, 0, 14, 0, TAU); g.fill(); g.fillStyle = '#4A5058'; g.beginPath(); g.arc(0, 0, 5, 0, TAU); g.fill();
   if (xr > 0.01) {                          // pneu et roulement en couleur de température
     shadow(30 * xr, heatCol(heat.tire, 0.9));
-    g.strokeStyle = heatCol(heat.tire, 0.9 * xr); g.lineWidth = 22; g.beginPath(); g.arc(0, 0, 82, 0, TAU); g.stroke();
+    g.strokeStyle = heatCol(heat.tire, 0.9 * xr); g.lineWidth = 22; g.beginPath(); g.arc(0, 0, 78, 0, TAU); g.stroke();
     shadow(24 * xr, heatCol(heat.brg, 0.9));
     g.fillStyle = heatCol(heat.brg, 0.95 * xr); g.beginPath(); g.arc(0, 0, 26, 0, TAU); g.fill(); noShadow();
     g.fillStyle = `rgba(20,24,30,${0.8 * xr})`; g.beginPath(); g.arc(0, 0, 10, 0, TAU); g.fill();
-    frost(0, 0, 90, frostA * xr * (1 - heat.tire), t, 7);
+    frost(0, 0, 88, frostA * xr * (1 - heat.tire), t, 7);
   }
   g.restore();
 }
@@ -195,37 +211,58 @@ function frost(x, y, r, a, t, seed) {       // éclats de givre qui scintillent 
   }
 }
 function carSide(t, x, o) {
-  g.save(); g.translate(x, GY + (o.shiver ? Math.sin(t * 47) * 1.6 : 0));
-  // ombre
-  g.fillStyle = 'rgba(10,12,25,0.45)'; g.beginPath(); g.ellipse(0, 2, 560, 26, 0, 0, TAU); g.fill();
+  g.save(); g.translate(x, GY + (o.shiver ? Math.sin(t * 47) * 1.4 : 0));
+  // ombre portée
+  g.fillStyle = rad(0, 0, 40, 600, [[0, 'rgba(8,10,22,0.6)'], [1, 'rgba(8,10,22,0)']]); g.beginPath(); g.ellipse(0, 4, 600, 30, 0, 0, TAU); g.fill();
   const xr = o.xr || 0;
-  // caisse pleine
   g.save(); g.globalAlpha = 1 - 0.82 * xr;
-  bodyPath(); g.fillStyle = lin(0, -400, 0, -60, [[0, o.top], [0.55, o.col], [1, o.dark]]); g.fill();
-  g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(-480, -190, 970, 5);
-  windowPath(); g.fillStyle = lin(0, -376, 0, -258, [[0, '#2C3A52'], [1, '#18202E']]); g.fill();
+  // intérieur sombre des passages de roue
+  for (const wx of [-300, 310]) { g.fillStyle = '#0B0D11'; g.beginPath(); g.arc(wx, -92, 108, Math.PI + 0.25, TAU - 0.25); g.lineTo(wx, -92); g.fill(); }
+  // caisse : dégradé vertical, bas de caisse plus sombre, ligne d'épaule
+  bodyPath(); g.fillStyle = lin(0, -400, 0, -60, [[0, o.top], [0.42, o.col], [0.78, o.col], [1, o.dark]]); g.fill();
+  g.save(); bodyPath(); g.clip();
+  g.fillStyle = lin(0, -112, 0, -58, [[0, 'rgba(0,0,0,0)'], [0.35, 'rgba(0,0,0,0.16)'], [1, 'rgba(0,0,0,0.30)']]); g.fillRect(-520, -112, 1040, 60);
+  g.fillStyle = 'rgba(255,255,255,0.42)'; g.beginPath(); g.moveTo(-470, -236); g.quadraticCurveTo(0, -246, 452, -224); g.lineTo(452, -219); g.quadraticCurveTo(0, -240, -470, -231); g.fill();   // ligne d'épaule
+  g.fillStyle = 'rgba(0,0,0,0.10)'; g.beginPath(); g.moveTo(-470, -229); g.quadraticCurveTo(0, -238, 452, -217); g.lineTo(452, -200); g.quadraticCurveTo(0, -222, -470, -214); g.fill();
+  g.fillStyle = rad(-60, -320, 10, 260, [[0, 'rgba(255,230,190,0.18)'], [1, 'rgba(255,230,190,0)']]); g.fillRect(-330, -400, 560, 170);   // reflet du lampadaire sur le pavillon
+  // portières, poignées
+  g.strokeStyle = 'rgba(30,34,44,0.45)'; g.lineWidth = 3.5;
+  g.beginPath(); g.moveTo(-48, -262); g.lineTo(-50, -66); g.stroke();
+  g.beginPath(); g.moveTo(202, -266); g.quadraticCurveTo(214, -170, 206, -96); g.stroke();
+  g.beginPath(); g.moveTo(-292, -262); g.quadraticCurveTo(-238, -190, -196, -112); g.stroke();
+  g.beginPath(); g.moveTo(-292, -66); g.lineTo(412, -64); g.stroke();
+  rr(-176, -226, 54, 11, 5, 'rgba(25,28,36,0.5)'); rr(70, -230, 54, 11, 5, 'rgba(25,28,36,0.5)');
+  // feux : optique avant, feu arrière, clignotant
+  g.fillStyle = '#E9EEF2'; g.beginPath(); g.moveTo(452, -226); g.quadraticCurveTo(494, -218, 500, -186); g.lineTo(470, -184); g.quadraticCurveTo(452, -200, 452, -226); g.fill();
+  g.fillStyle = '#B5281F'; g.beginPath(); g.moveTo(-502, -178); g.quadraticCurveTo(-498, -230, -456, -240); g.lineTo(-450, -200); g.lineTo(-500, -196); g.fill();
+  g.fillStyle = 'rgba(20,22,28,0.55)'; g.fillRect(-505, -120, 44, 10); g.fillRect(468, -120, 38, 10);                   // jonc des boucliers
+  g.restore();
+  // vitres, avec toi au volant
+  windowPath(); g.fillStyle = lin(0, -376, 0, -262, [[0, '#33425C'], [1, '#161D2B']]); g.fill();
   if (o.driver) {                            // toi, au chaud derrière la vitre, sur ton téléphone
-    g.save(); windowPath(); g.clip(); g.save(); g.translate(-60, -190); g.scale(0.42, 0.42); raccoon(t, { baseX: 0, eyes: 'open', mouth: 'flat', lookX: 0.6, lookY: 0.6 }); g.restore();
-    g.fillStyle = rad(-10, -255, 2, 60, [[0, 'rgba(160,210,255,0.6)'], [1, 'rgba(160,210,255,0)']]); g.beginPath(); g.arc(-10, -255, 60, 0, TAU); g.fill(); g.restore();
+    g.save(); windowPath(); g.clip(); g.save(); g.translate(70, -232); g.scale(0.4, 0.4); raccoon(t, { baseX: 0, eyes: 'open', mouth: 'flat', lookX: 0.5, lookY: 0.7 }); g.restore();
+    g.fillStyle = rad(118, -272, 2, 50, [[0, 'rgba(160,210,255,0.65)'], [1, 'rgba(160,210,255,0)']]); g.beginPath(); g.arc(118, -272, 50, 0, TAU); g.fill(); g.restore();
   }
-  g.fillStyle = '#20242E'; g.fillRect(-48, -376, 18, 120);                                  // montant central
+  g.save(); windowPath(); g.clip(); g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.moveTo(-200, -380); g.lineTo(-140, -380); g.lineTo(-230, -260); g.lineTo(-290, -260); g.fill(); g.restore();   // reflet
+  g.fillStyle = '#1C2029'; g.beginPath(); g.moveTo(-60, -379); g.lineTo(-40, -379); g.lineTo(-38, -262); g.lineTo(-58, -262); g.fill();                     // montant central
+  g.strokeStyle = 'rgba(200,206,214,0.8)'; g.lineWidth = 4; windowPath(); g.stroke();                                                                     // jonc chromé
   if (o.frost > 0.01) {                      // givre sur les vitres
     g.save(); windowPath(); g.clip();
     g.fillStyle = `rgba(225,238,250,${0.55 * o.frost})`; g.fillRect(-320, -400, 560, 160);
     for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(255,255,255,${0.25 * o.frost})`; g.beginPath(); g.arc(-300 + rnd(k) * 520, -380 + rnd(k + 5) * 120, 6 + rnd(k + 2) * 14, 0, TAU); g.fill(); }
-    if (o.scraped) { g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,0.9)'; g.fillRect(-320, -400, 560 * o.scraped, 160); }
+    if (o.scraped) { g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,0.9)'; g.fillRect(240 - 560 * o.scraped, -400, 560 * o.scraped, 160); }
     g.restore();
   }
-  g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(-40, -250, 6, 170); g.fillRect(-250, -250, 6, 170);                 // portières
-  rr(-110, -232, 46, 12, 6, 'rgba(0,0,0,0.35)'); rr(140, -238, 46, 12, 6, 'rgba(0,0,0,0.35)');
-  g.fillStyle = '#F4F8FF'; g.beginPath(); g.moveTo(-205, -390); g.quadraticCurveTo(-30, -430, 92, -394); g.lineTo(-205, -390); g.fill();   // neige sur le toit
+  g.fillStyle = o.dark; g.beginPath(); g.moveTo(192, -268); g.lineTo(232, -272); g.quadraticCurveTo(246, -256, 236, -244); g.lineTo(200, -246); g.closePath(); g.fill();   // rétroviseur
+  g.fillStyle = '#F4F8FF'; g.beginPath(); g.moveTo(-172, -384); g.quadraticCurveTo(-60, -420, 64, -390); g.quadraticCurveTo(-60, -400, -172, -384); g.fill();       // neige sur le toit
+  g.beginPath(); g.moveTo(-440, -246); g.quadraticCurveTo(-380, -262, -322, -257); g.lineTo(-440, -243); g.fill();                                                  // et sur le coffre
   g.restore();
-  // phares et feux arrière (quand le moteur tourne)
+  // phares et feux arrière allumés (moteur qui tourne)
   if (o.on > 0) {
-    g.fillStyle = rad(500, -170, 4, 340, [[0, `rgba(255,236,190,${0.5 * o.on})`], [1, 'rgba(255,236,190,0)']]); g.beginPath(); g.arc(500, -170, 340, 0, TAU); g.fill();
-    g.fillStyle = `rgba(255,246,220,${o.on})`; g.beginPath(); g.ellipse(484, -172, 14, 22, 0, 0, TAU); g.fill();
-    g.fillStyle = rad(-490, -190, 2, 90, [[0, `rgba(255,40,30,${0.7 * o.on})`], [1, 'rgba(255,40,30,0)']]); g.beginPath(); g.arc(-490, -190, 90, 0, TAU); g.fill();
-    g.fillStyle = `rgba(255,60,40,${o.on})`; g.fillRect(-496, -210, 12, 40);
+    g.fillStyle = rad(500, -200, 4, 360, [[0, `rgba(255,236,190,${0.45 * o.on})`], [1, 'rgba(255,236,190,0)']]); g.beginPath(); g.arc(500, -200, 360, 0, TAU); g.fill();
+    g.fillStyle = `rgba(255,248,226,${o.on})`; g.beginPath(); g.moveTo(456, -222); g.quadraticCurveTo(492, -214, 497, -190); g.lineTo(472, -189); g.quadraticCurveTo(458, -202, 456, -222); g.fill();
+    g.fillStyle = rad(-498, -212, 2, 100, [[0, `rgba(255,40,30,${0.7 * o.on})`], [1, 'rgba(255,40,30,0)']]); g.beginPath(); g.arc(-498, -212, 100, 0, TAU); g.fill();
+    g.fillStyle = `rgba(255,70,50,${o.on})`; g.beginPath(); g.moveTo(-500, -182); g.quadraticCurveTo(-496, -226, -460, -236); g.lineTo(-455, -204); g.lineTo(-498, -199); g.fill();
   }
   // radiographie : contour lumineux et pièces en couleur de température
   if (xr > 0.01) {
@@ -243,7 +280,7 @@ function carSide(t, x, o) {
     frost(200, -140, 50, (o.frostBox || 0) * (1 - h.box), t, 3);
     // moteur
     shadow(44, heatCol(h.eng, 0.95)); rr(252, -232, 182, 128, 18, heatCol(h.eng, 0.95)); noShadow();
-    for (let k = 0; k < 3; k++) rr(268 + k * 54, -262, 42, 34, 8, heatCol(h.eng, 0.85));
+    for (let k = 0; k < 3; k++) rr(270 + k * 52, -248, 40, 20, 6, heatCol(h.eng, 0.85));
     g.fillStyle = 'rgba(20,30,45,0.55)'; for (let k = 0; k < 4; k++) g.fillRect(270, -215 + k * 26, 146, 6);
     g.fillStyle = 'rgba(20,30,45,0.7)'; g.beginPath(); g.arc(452, -150, 26, 0, TAU); g.fill();
     if (h.eng > 0.3) for (let k = 0; k < 5; k++) {   // air chaud qui ondule au-dessus d'un moteur chaud
