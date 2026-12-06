@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- Reel « la canette oubliée qui gèle » (en_ep118_frozensoda), fait main le 6/12/2026.
+     Consigne de h (6/12 01:05) : pas toujours la route ; un vrai montage (transitions), de l'amusement, une question ; divertir d'abord.
+     Sept plans, chacun en mouvement, liés par des transitions : plongée du parking enneigé jusqu'au porte-gobelet ; nuit en accéléré
+     (lune et étoiles qui tournent, horloge qui file, givre qui envahit le pare-brise) ; zoom en iris dans la canette (rayons X : la glace
+     pousse depuis les parois) ; gros plan de la canette qui gonfle ; explosion au ralenti, éclaboussures sur l'objectif ; au matin,
+     plafond couvert de soda gelé, le raton lève les yeux et reçoit une goutte ; fin : le raton rentre ses canettes.
+     Univers : nuit bleu-violet et givre (froid), canette bleu nuit, soda caramel, lumière dorée du matin pour la chute.
+     Rendu : node tools/rendu_html.mjs essais/canette_gel/film.html muet.mp4 --timeline essais/canette_gel/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+const MOTS = VOIX.mots;
+const mot = (re, k = 0, fin = false) => { const m = MOTS.filter(w => re.test(w[2])); return m[k] ? m[k][fin ? 1 : 0] : 0; };
+window.DUR = VOIX.dur;
+const T = {
+  car: mot(/^car/, 0, true), its: mot(/^It's/), tonight: mot(/^tonight/, 0, true), what: mot(/^What/), morning: mot(/^morning/, 0, true),
+  the1: mot(/^The$/, 0), freeze: mot(/^freeze/), and1: mot(/^And$/, 0), ice: mot(/^ice/), space: mot(/^space/), water: mot(/^water/, 0, true),
+  the2: mot(/^The$/, 1), swells1: mot(/^swells/, 0), and2: mot(/^And$/, 1), swells2: mot(/^swells/, 1), swells2e: mot(/^swells/, 1, true),
+  pop: mot(/^POP/), frozen: mot(/^Frozen/), ceiling: mot(/^ceiling/), take: mot(/^Take/), tonight2: mot(/^tonight/, 1, true),
+};
+// les plans
+const S = [0, T.car - 0.15, T.what - 0.08, T.the1 - 0.1, T.the2 - 0.05, T.pop - 0.02, T.frozen - 0.25, T.take - 0.2, VOIX.dur];
+const SH = t => { for (let i = S.length - 2; i >= 0; i--) if (t >= S[i]) return i; return 0; };
+const u = (t, i) => cl((t - S[i]) / (S[i + 1] - S[i]));
+const CAN = '#24306B', CAN_L = '#4C63C9', SODA = [168, 92, 38], ICE = [205, 240, 255];
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function glow(x, y, r, a, c) { if (a < 0.01 || r < 0.5) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, rgba(c, 1)], [0.3, rgba(c, 0.4)], [1, rgba(c, 0)]]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function vignette(a = 0.55) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 900, 420, 1250, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${a})`]]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+
+// ---------- la neige qui tombe (plan large) ----------
+function snow(t, n, big, al = 1) { for (let i = 0; i < n; i++) { const z = 0.3 + rnd(i * 3) * 1.7, x = ((rnd(i * 7) * 1300 + Math.sin(t * 0.8 + i) * 30 / z) % 1300) - 110, y = ((rnd(i * 11) * 2100 + t * 160 / z) % 2100) - 90, r = big / z;
+  g.fillStyle = `rgba(235,242,255,${al * (0.35 + 0.5 / z)})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); } }
+
+// ---------- la canette (vue de face, en 3D simple) ----------
+// x, y : centre ; w, h : taille ; dome : bombement du couvercle et du fond (0..1) ; frost : givre sur le métal (0..1)
+function can(x, y, w, h, o = {}) {
+  const dome = o.dome || 0, frost = o.frost || 0, bulge = o.bulge || 0, ry = w * 0.16;
+  g.save(); g.translate(x, y);
+  // ombre
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(0, h / 2 + ry * 0.6, w * 0.62, ry * 0.9, 0, 0, TAU); g.fill();
+  // corps : légèrement bombé
+  const W = w / 2, B = W * (1 + 0.10 * bulge);
+  g.beginPath(); g.moveTo(-W, -h / 2 + ry * 0.5); g.bezierCurveTo(-B * 1.04, -h / 6, -B * 1.04, h / 6, -W, h / 2 - ry * 0.5);
+  g.ellipse(0, h / 2 - ry * 0.5, W, ry + dome * ry * 1.6, 0, Math.PI, 0, true);
+  g.bezierCurveTo(B * 1.04, h / 6, B * 1.04, -h / 6, W, -h / 2 + ry * 0.5); g.closePath();
+  g.fillStyle = lin(-W, 0, W, 0, [[0, '#0E1430'], [0.18, CAN], [0.38, CAN_L], [0.5, '#8FA4FF'], [0.62, CAN_L], [0.85, CAN], [1, '#0B1028']]); g.fill();
+  // bande crème et bulles (marque inventée)
+  g.save(); g.clip();
+  g.fillStyle = 'rgba(245,238,220,0.92)'; g.beginPath(); g.moveTo(-B * 1.1, h * 0.02); g.quadraticCurveTo(0, h * 0.08, B * 1.1, h * 0.02); g.lineTo(B * 1.1, h * 0.12); g.quadraticCurveTo(0, h * 0.18, -B * 1.1, h * 0.12); g.closePath(); g.fill();
+  for (let i = 0; i < 7; i++) { const bx = -W * 0.5 + rnd(i * 5) * W, by = -h * 0.32 + rnd(i * 9) * h * 0.26, br = (0.04 + 0.06 * rnd(i * 3)) * w; g.strokeStyle = 'rgba(245,238,220,0.85)'; g.lineWidth = w * 0.018; g.beginPath(); g.arc(bx, by, br, 0, TAU); g.stroke(); }
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(-W * 1.2, h * 0.3, W * 2.4, h); // bas plus sombre
+  // givre sur le métal
+  if (frost > 0.01) for (let i = 0; i < 160; i++) { const fx = (rnd(i * 13) - 0.5) * 2 * W, fy = (rnd(i * 17) - 0.5) * h, s = (0.006 + 0.016 * rnd(i)) * w; if (rnd(i * 23) > frost) continue; g.fillStyle = `rgba(225,245,255,${0.35 + 0.5 * rnd(i * 29)})`; g.fillRect(fx, fy, s, s); }
+  g.restore();
+  // couvercle : ellipse, qui se bombe
+  const ty = -h / 2 + ry * 0.5;
+  g.fillStyle = lin(0, ty - ry, 0, ty + ry, [[0, '#E6E9EF'], [1, '#8C939E']]); g.beginPath(); g.ellipse(0, ty, W, ry, 0, 0, TAU); g.fill();
+  if (dome > 0.01) { g.fillStyle = lin(0, ty - ry - dome * w * 0.3, 0, ty, [[0, '#F4F6FA'], [1, '#A5ACB7']]); g.beginPath(); g.ellipse(0, ty, W * 0.86, ry * 0.86 + dome * w * 0.3, 0, Math.PI, TAU); g.ellipse(0, ty, W * 0.86, ry * 0.86, 0, 0, Math.PI); g.fill(); }
+  g.strokeStyle = 'rgba(80,86,96,0.8)'; g.lineWidth = w * 0.012; g.beginPath(); g.ellipse(0, ty - dome * w * 0.12, W * 0.7, ry * 0.6, 0, 0, TAU); g.stroke();
+  // l'anneau d'ouverture
+  rr(-W * 0.18, ty - ry * 0.35 - dome * w * 0.22, W * 0.36, ry * 0.5, ry * 0.2, '#C9CED6');
+  // reflet vertical
+  g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(-W * 0.12, -h / 2 + ry, W * 0.08, h - 2 * ry);
+  g.restore();
+}
+
+// ---------- plan 1 : le parking enneigé, la caméra plonge vers la vitre ----------
+function carSideNight(t) {
+  // sol enneigé, lampadaire froid, la voiture de côté avec de la neige sur le toit
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#070A1C'], [0.55, '#151B38'], [0.6, '#C9D3E8'], [1, '#8E9AB8']]); g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + 0.6 * rnd(i * 5)})`; g.fillRect(rnd(i * 3) * 1080, rnd(i * 7) * 900, 2, 2); }
+  glow(860, 380, 380, 0.35, [180, 205, 255]); g.fillStyle = '#20263A'; g.fillRect(852, 380, 16, 900); rr(800, 360, 120, 34, 16, '#2C3350'); g.fillStyle = '#EAF2FF'; g.fillRect(812, 390, 96, 8);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(860, 1180, 0, 520, [[0, 'rgba(180,205,255,0.35)'], [1, 'rgba(180,205,255,0)']]); g.beginPath(); g.ellipse(860, 1180, 520, 120, 0, 0, TAU); g.fill(); g.restore();
+  // la voiture
+  g.save(); g.translate(540, 1050);
+  g.fillStyle = 'rgba(0,0,0,0.3)'; g.beginPath(); g.ellipse(0, 175, 520, 40, 0, 0, TAU); g.fill();
+  g.beginPath(); g.moveTo(-500, 140); g.lineTo(-500, 30); g.quadraticCurveTo(-480, -10, -380, -20); g.lineTo(-250, -30); g.quadraticCurveTo(-170, -150, -60, -160); g.lineTo(150, -160); g.quadraticCurveTo(250, -150, 320, -40); g.lineTo(450, -25); g.quadraticCurveTo(510, -10, 510, 40); g.lineTo(510, 140); g.closePath();
+  g.fillStyle = lin(0, -160, 0, 140, [[0, '#3B4A78'], [1, '#1A2242']]); g.fill();
+  // neige sur le toit et le capot
+  g.fillStyle = '#E8EEFA'; g.beginPath(); g.moveTo(-80, -158); g.quadraticCurveTo(40, -190, 160, -160); g.quadraticCurveTo(40, -168, -80, -158); g.fill();
+  g.beginPath(); g.moveTo(-480, -12); g.quadraticCurveTo(-380, -40, -260, -30); g.lineTo(-380, -18); g.fill(); g.beginPath(); g.moveTo(330, -38); g.quadraticCurveTo(420, -50, 500, -18); g.lineTo(450, -24); g.fill();
+  // vitres
+  g.beginPath(); g.moveTo(-225, -32); g.quadraticCurveTo(-160, -138, -60, -144); g.lineTo(40, -144); g.lineTo(40, -32); g.closePath(); g.fillStyle = '#0A0F22'; g.fill();
+  g.beginPath(); g.moveTo(60, -32); g.lineTo(60, -144); g.lineTo(145, -144); g.quadraticCurveTo(235, -136, 295, -40); g.closePath(); g.fillStyle = '#0A0F22'; g.fill();
+  // dans la vitre avant : le reflet du lampadaire et la canette qui luit
+  g.fillStyle = 'rgba(180,205,255,0.18)'; g.beginPath(); g.moveTo(80, -140); g.lineTo(110, -140); g.lineTo(70, -36); g.lineTo(40 + 30, -36); g.fill();
+  can(-10, -55, 26, 46, {}); glow(-10, -60, 40, 0.25, [140, 160, 255]);
+  for (const x of [-330, 330]) { g.fillStyle = '#0B0C10'; g.beginPath(); g.arc(x, 140, 70, 0, TAU); g.fill(); g.fillStyle = '#5A606B'; g.beginPath(); g.arc(x, 140, 32, 0, TAU); g.fill(); }
+  g.restore();
+}
+
+// ---------- l'habitacle : console, porte-gobelet, canette ; pare-brise derrière ----------
+const FROST = (() => { const S = []; let k = 0; const R = () => rnd(++k * 1.37 + 0.11);
+  const br = (x, y, a, L, lev) => { const x2 = x + Math.cos(a) * L, y2 = y + Math.sin(a) * L; S.push([x, y, x2, y2, lev]); if (lev < 3) for (let j = 0; j < (lev ? 2 : 4); j++) { const f = (j + 1) / (lev ? 3 : 5), bx = x + (x2 - x) * f, by = y + (y2 - y) * f; br(bx, by, a + (j % 2 ? 1 : -1) * (0.6 + 0.5 * R()), L * (0.4 + 0.25 * R()), lev + 1); } };
+  for (let i = 0; i < 46; i++) { const side = i % 4, p = R(); let x, y, a; if (side === 0) { x = p * 1080; y = 0; a = Math.PI / 2; } else if (side === 1) { x = p * 1080; y = 1000; a = -Math.PI / 2; } else if (side === 2) { x = 0; y = p * 1000; a = 0; } else { x = 1080; y = p * 1000; a = Math.PI; }
+    br(x, y, a + (R() - 0.5) * 1.2, 120 + 160 * R(), 0); } return S; })();
+function frostGlass(k, t) { if (k < 0.01) return; g.save(); g.lineCap = 'round';
+  for (const [x1, y1, x2, y2, lev] of FROST) { const d = Math.min(x1, 1080 - x1, y1, 1000 - y1) / 520, reveal = cl((k * 1.25 - d) * 3); if (reveal <= 0) continue;
+    g.strokeStyle = `rgba(215,238,255,${(0.5 - lev * 0.09) * reveal})`; g.lineWidth = 4 - lev * 0.8; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 + (x2 - x1) * reveal, y1 + (y2 - y1) * reveal); g.stroke(); }
+  g.fillStyle = rad(540, 500, 200, 760, [[0, 'rgba(200,225,250,0)'], [1, `rgba(200,225,250,${0.32 * k})`]]); g.fillRect(0, 0, 1080, 1000); g.restore(); }
+function interior(t, o) {
+  const night = o.night ?? 0;              // 0..1 : avancement de la nuit (accéléré au plan 2)
+  // le ciel par le pare-brise : lune et étoiles qui tournent autour d'un point
+  g.fillStyle = lin(0, 0, 0, 1000, [[0, '#0A0C26'], [1, '#1E2350']]); g.fillRect(0, 0, 1080, 1000);
+  g.save(); g.translate(540, 1100); g.rotate(night * 1.4);
+  for (let i = 0; i < 160; i++) { const a = rnd(i * 3) * TAU, r = 300 + rnd(i * 7) * 900; const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    g.strokeStyle = `rgba(255,255,255,${0.25 + 0.5 * rnd(i * 5)})`; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, r, a, a + 0.002 + (o.trail || 0) * 0.25); g.stroke(); }
+  g.restore();
+  { const a = -2.4 + night * 1.9, mx = 540 + Math.cos(a) * 620, my = 1100 + Math.sin(a) * 820; glow(mx, my, 260, 0.35, [210, 220, 255]); g.fillStyle = '#F2F4FF'; g.beginPath(); g.arc(mx, my, 46, 0, TAU); g.fill(); g.fillStyle = 'rgba(160,170,210,0.35)'; g.beginPath(); g.arc(mx + 12, my - 8, 12, 0, TAU); g.arc(mx - 14, my + 12, 8, 0, TAU); g.fill(); }
+  frostGlass(o.frost || 0, t);
+  // le tableau de bord, la console centrale, le porte-gobelet
+  g.fillStyle = lin(0, 900, 0, 1920, [[0, '#141826'], [1, '#07080E']]); g.beginPath(); g.moveTo(0, 1000); g.quadraticCurveTo(540, 880, 1080, 1000); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.strokeStyle = 'rgba(150,170,220,0.15)'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 1002); g.quadraticCurveTo(540, 882, 1080, 1002); g.stroke();
+  // l'écran : horloge et thermomètre
+  rr(330, 1010, 420, 150, 26, '#05060B'); g.strokeStyle = 'rgba(120,150,220,0.25)'; g.lineWidth = 3; g.beginPath(); g.roundRect(330, 1010, 420, 150, 26); g.stroke();
+  { const mins = Math.floor(lerp(23 * 60 + 47, 30 * 60 + 12, night)) % (24 * 60), hh = Math.floor(mins / 60), mm = mins % 60, h12 = ((hh + 11) % 12) + 1, ap = hh >= 12 ? 'PM' : 'AM';
+    g.font = '800 64px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#BFD4FF'; const hs = `${h12}:${String(mm).padStart(2, '0')}`; g.fillText(hs, 360, 1086); const wd = g.measureText(hs).width; g.font = '800 30px Inter, Arial, sans-serif'; g.fillText(ap, 368 + wd, 1100);
+    const temp = Math.round(lerp(o.temp0 ?? 34, o.temp1 ?? 12, night)); g.font = '800 54px Inter, Arial, sans-serif'; g.textAlign = 'right'; g.fillStyle = temp <= 32 ? '#9FE3FF' : '#E8EEF8'; g.fillText(`${temp}°F`, 725, 1086);
+    if (temp <= 32) { g.strokeStyle = '#9FE3FF'; g.lineWidth = 4; for (let j = 0; j < 3; j++) { const a = j * Math.PI / 3; g.beginPath(); g.moveTo(590 - Math.cos(a) * 16, 1086 - Math.sin(a) * 16); g.lineTo(590 + Math.cos(a) * 16, 1086 + Math.sin(a) * 16); g.stroke(); } } }
+  // la console et le porte-gobelet, en perspective
+  g.fillStyle = lin(0, 1250, 0, 1920, [[0, '#1C2132'], [1, '#0B0D15']]); g.beginPath(); g.moveTo(260, 1920); g.lineTo(380, 1260); g.lineTo(700, 1260); g.lineTo(820, 1920); g.fill();
+  g.fillStyle = '#05060A'; g.beginPath(); g.ellipse(540, 1520, 170, 58, 0, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(160,180,230,0.25)'; g.lineWidth = 4; g.beginPath(); g.ellipse(540, 1520, 170, 58, 0, 0, TAU); g.stroke();
+  can(540, 1340, 250, 420, { frost: o.canFrost || 0 });
+  // froid : la lumière bleue de la nuit sur la canette
+  glow(470, 1250, 220, 0.12 + 0.12 * night, [130, 160, 255]);
+}
+
+// ---------- plan 3 : dans la canette (rayons X) ----------
+const CRY = Array.from({ length: 90 }, (_, i) => { const side = i % 2 ? 1 : -1, y = -0.42 + rnd(i * 7) * 0.84; return [side, y, rnd(i * 3), 0.5 + rnd(i * 11)]; });
+function xray(t, k, push) {      // k : avancement du gel (0..1) ; push : la glace pousse sur les parois
+  g.fillStyle = '#04060E'; g.fillRect(0, 0, 1080, 1920);
+  const cx = 540, cy = 960, W = 330 * (1 + 0.06 * push), H = 1250;
+  // les parois de la canette (vues en coupe), bleues translucides
+  g.save(); g.beginPath(); g.roundRect(cx - W, cy - H / 2, 2 * W, H, 60); g.clip();
+  g.fillStyle = lin(0, cy - H / 2, 0, cy + H / 2, [[0, '#7A3E14'], [1, '#3C1A06']]); g.fillRect(cx - W, cy - H / 2 + 110, 2 * W, H);
+  // le soda : bulles qui montent
+  for (let i = 0; i < 140; i++) { const bx = cx - W + rnd(i * 3) * 2 * W, by = cy + H / 2 - ((rnd(i * 5) * H + t * (90 + 120 * rnd(i))) % (H - 120)), br = 3 + 9 * rnd(i * 7);
+    g.strokeStyle = `rgba(255,210,150,${0.35 * (1 - k)})`; g.lineWidth = 2; g.beginPath(); g.arc(bx, by, br, 0, TAU); g.stroke(); }
+  // la glace : un front blanc-bleu qui avance depuis les parois, plein de cristaux en étoile
+  const front = W * 0.95 * k;
+  for (const sd of [-1, 1]) { g.fillStyle = lin(cx + sd * W, 0, cx + sd * (W - front), 0, [[0, 'rgba(210,240,255,0.85)'], [0.8, 'rgba(160,215,245,0.55)'], [1, 'rgba(160,215,245,0)']]);
+    g.beginPath(); g.moveTo(cx + sd * W, cy - H / 2); for (let y = cy - H / 2; y <= cy + H / 2; y += 20) g.lineTo(cx + sd * (W - front * (0.85 + 0.15 * Math.sin(y * 0.03 + sd))), y); g.lineTo(cx + sd * W, cy + H / 2); g.closePath(); g.fill(); }
+  g.save(); g.lineCap = 'round';
+  for (const [sd, yy, p, s] of CRY) { const reach = cl(k * 1.3 - p * 0.3); if (reach <= 0) continue; const x = cx + sd * (W - front * p * 0.9), y = cy + yy * H, r = 46 * s * reach;
+    g.strokeStyle = `rgba(235,250,255,${0.85 * reach})`; g.lineWidth = 4;
+    for (let j = 0; j < 6; j++) { const a = j * Math.PI / 3 + p; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); g.stroke();
+      for (const f of [0.45, 0.7]) { const bx = x + Math.cos(a) * r * f, by = y + Math.sin(a) * r * f; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + Math.cos(a + d * 0.9) * r * 0.25, by + Math.sin(a + d * 0.9) * r * 0.25); g.stroke(); } } }
+    glow(x, y, r * 1.4, 0.3 * reach, ICE); }
+  g.restore(); g.restore();
+  // le métal (contour) qui se tend, et les flèches de poussée
+  g.strokeStyle = '#9FB2FF'; g.lineWidth = 10; g.beginPath(); g.roundRect(cx - W, cy - H / 2, 2 * W, H, 60); g.stroke();
+  glow(cx - W, cy, 300, 0.12 + 0.3 * push, [120, 150, 255]); glow(cx + W, cy, 300, 0.12 + 0.3 * push, [120, 150, 255]);
+  if (push > 0.01) { const pul = 0.5 + 0.5 * Math.sin(t * 14);
+    for (const sd of [-1, 1]) for (let j = 0; j < 3; j++) { const y = cy - 380 + j * 380, x0 = cx + sd * (W + 30), L = (70 + 40 * pul) * push;
+      g.strokeStyle = `rgba(255,240,200,${0.9 * push})`; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + sd * L, y); g.stroke();
+      g.fillStyle = `rgba(255,240,200,${0.9 * push})`; g.beginPath(); g.moveTo(x0 + sd * (L + 34), y); g.lineTo(x0 + sd * L, y - 26); g.lineTo(x0 + sd * L, y + 26); g.closePath(); g.fill(); }
+    for (const sd of [-1, 1]) { const y0 = cy + sd * (H / 2 + 30), L = (60 + 30 * pul) * push; g.strokeStyle = `rgba(255,240,200,${0.9 * push})`; g.lineWidth = 16; g.beginPath(); g.moveTo(cx, y0); g.lineTo(cx, y0 + sd * L); g.stroke(); g.beginPath(); g.moveTo(cx, y0 + sd * (L + 34)); g.lineTo(cx - 26, y0 + sd * L); g.lineTo(cx + 26, y0 + sd * L); g.closePath(); g.fill(); } }
+}
+
+// ---------- plan 4 : la canette qui gonfle ----------
+function swell(t, k, shake) {
+  g.fillStyle = rad(540, 900, 100, 1300, [[0, '#1B2148'], [1, '#04050C']]); g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 26; i++) { const x = rnd(i * 3) * 1080, y = rnd(i * 7) * 1920, r = 30 + 90 * rnd(i * 11); glow(x + Math.sin(t + i) * 20, y, r, 0.06 + 0.06 * rnd(i), [120, 140, 255]); }
+  const sx = shake * (Math.sin(t * 61) * 6 + Math.sin(t * 97) * 4), sy = shake * Math.sin(t * 73) * 5;
+  can(540 + sx, 1000 + sy, 470, 800, { dome: k, bulge: k, frost: 0.8 });
+  // la soudure du couvercle qui se fend : petits éclats
+  if (k > 0.6) for (let i = 0; i < 10; i++) { const a = rnd(i * 5) * Math.PI, x = 540 + sx + Math.cos(a) * 200, y = 1000 + sy - 330 - Math.sin(a) * 40; glow(x, y, 30, (k - 0.6) * 1.5 * rnd(i + Math.floor(t * 20)), [255, 255, 255]); }
+}
+
+// ---------- plan 5 : l'explosion ----------
+const SPL = Array.from({ length: 420 }, (_, i) => [rnd(i * 3) * TAU, 0.3 + rnd(i * 7) * 1.4, rnd(i * 11), rnd(i * 13)]);
+function burst(t, k) {      // k : temps depuis le POP (s)
+  g.fillStyle = rad(540, 900, 100, 1300, [[0, '#2A2048'], [1, '#05040C']]); g.fillRect(0, 0, 1080, 1920);
+  const slow = 1 - Math.exp(-k * 3);
+  // la canette déchirée
+  g.save(); g.translate(540, 1200); g.rotate(0.15 * slow); can(0, 0, 420, 700 * (1 - 0.15 * slow), { dome: 1, bulge: 1, frost: 0.8 }); g.restore();
+  // les éclats de soda gelé : vers le haut et vers l'objectif
+  for (const [a, sp, c, s] of SPL) { const r = slow * sp * 1100, up = -Math.abs(Math.sin(a)) * 0.9 - 0.2, x = 540 + Math.cos(a) * r * 0.8, y = 830 + up * r + 600 * k * k * 0.3 * c, z = 1 + c * slow * 2.5;
+    const sz = (6 + 20 * s) * z; g.fillStyle = rgba(c > 0.6 ? [220, 150, 80] : SODA, 0.95); g.beginPath(); g.ellipse(x, y, sz, sz * 0.7, a, 0, TAU); g.fill(); if (s > 0.6) { g.fillStyle = 'rgba(230,248,255,0.8)'; g.beginPath(); g.arc(x - sz * 0.3, y - sz * 0.3, sz * 0.3, 0, TAU); g.fill(); } }
+  // deux éclaboussures sur l'objectif
+  for (const [x, y, t0, r] of [[300, 640, 0.18, 150], [790, 1180, 0.32, 110]]) { const a = ss(t0, t0 + 0.05, k); if (a <= 0) continue; g.save(); g.globalAlpha = 0.9 * a; g.fillStyle = rgba(SODA, 0.85);
+    g.beginPath(); for (let j = 0; j <= 18; j++) { const an = j / 18 * TAU, rr2 = r * (0.75 + 0.35 * rnd(j * 3 + x)); g.lineTo(x + Math.cos(an) * rr2, y + Math.sin(an) * rr2 + (j > 6 && j < 12 ? 40 * ss(t0, t0 + 1.2, k) : 0)); } g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,230,190,0.45)'; g.beginPath(); g.ellipse(x - r * 0.3, y - r * 0.3, r * 0.25, r * 0.15, -0.6, 0, TAU); g.fill(); g.restore(); }
+  if (k < 0.12) { g.fillStyle = `rgba(255,250,235,${1 - k / 0.12})`; g.fillRect(0, 0, 1080, 1920); }
+}
+
+// ---------- plan 6 : au matin, le plafond ----------
+const BLOBS = Array.from({ length: 34 }, (_, i) => [80 + rnd(i * 3) * 920, 60 + rnd(i * 7) * 820, 30 + 90 * rnd(i * 11), rnd(i * 13)]);
+function morning(t, k) {
+  // le ciel de toit (tissu gris clair), la lumière dorée qui entre par la portière ouverte
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#B9B4AA'], [0.5, '#9B958B'], [1, '#5C574F']]); g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(980, 1500, 0, 1100, [[0, 'rgba(255,200,120,0.45)'], [1, 'rgba(255,200,120,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+  for (let i = 0; i < 40; i++) { g.strokeStyle = 'rgba(0,0,0,0.05)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, i * 50 + 10); g.lineTo(1080, i * 50 + 10); g.stroke(); }
+  // le soda gelé : taches caramel, éclats, stalactites
+  for (const [x, y, r, s] of BLOBS) { g.fillStyle = rgba(SODA, 0.88); g.beginPath(); for (let j = 0; j <= 14; j++) { const an = j / 14 * TAU, rr2 = r * (0.7 + 0.4 * rnd(j * 5 + x)); g.lineTo(x + Math.cos(an) * rr2, y + Math.sin(an) * rr2 * 0.8); } g.closePath(); g.fill();
+    g.fillStyle = 'rgba(240,250,255,0.55)'; g.beginPath(); g.ellipse(x - r * 0.25, y - r * 0.2, r * 0.22, r * 0.1, -0.4, 0, TAU); g.fill();
+    if (s > 0.5) { const L = 60 + 120 * s; g.fillStyle = lin(x, y, x, y + L, [[0, rgba(SODA, 0.9)], [1, 'rgba(220,240,255,0.9)']]); g.beginPath(); g.moveTo(x - 10, y); g.lineTo(x + 10, y); g.lineTo(x, y + L); g.closePath(); g.fill(); } }
+  // la portière s'ouvre, le raton passe la tête et lève les yeux
+  const pk = ss(0, 0.5, k), hx = 760, hy = lerp(2250, 1460, pk);
+  g.save(); g.translate(hx, hy); g.scale(1.9, 1.9);
+  const shock = ss(0.4, 0.6, k), drip = T.ceiling - S[6];
+  raccoon(t, { baseX: 0, headDy: 175, lookY: -10, lookX: -6, eyes: k > drip + 0.1 && k < drip + 0.6 ? 'squeeze' : 'open', eyeO: 1.2, mouth: 'o', mouthO: 1 + 0.6 * shock, worry: 0.6, ears: 0.3 * shock, tilt: -0.12 });
+  g.restore();
+  // la goutte qui tombe sur le nez
+  { const y0 = 640, y1 = hy - 30, a = ss(drip - 0.3, drip, k); if (k > drip - 0.35 && k < drip + 0.35) { g.fillStyle = rgba(SODA, 0.95); g.beginPath(); g.ellipse(735, lerp(y0, y1, a), 14, 20, 0, 0, TAU); g.fill(); }
+    if (k > drip && k < drip + 0.4) for (let j = 0; j < 6; j++) { const an = -Math.PI * (0.15 + 0.7 * j / 5), r = 70 * ss(drip, drip + 0.3, k); g.fillStyle = rgba(SODA, 0.9 * (1 - ss(drip + 0.2, drip + 0.4, k))); g.beginPath(); g.arc(735 + Math.cos(an) * r, y1 + Math.sin(an) * r, 8, 0, TAU); g.fill(); } }
+}
+
+// ---------- plan 7 : le raton rentre ses canettes ----------
+function ending(t, k) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0B0E26'], [0.6, '#20264A'], [0.62, '#C8D0E6'], [1, '#8C97B5']]); g.fillRect(0, 0, 1080, 1920);
+  // la maison : porte éclairée, chaude
+  rr(120, 520, 840, 700, 10, '#1A1C2E'); g.fillStyle = '#2A2238'; g.beginPath(); g.moveTo(80, 540); g.lineTo(540, 300); g.lineTo(1000, 540); g.fill();
+  rr(400, 760, 280, 460, 14, lin(0, 760, 0, 1220, [[0, '#FFD08A'], [1, '#FF9E4A']])); glow(540, 990, 520, 0.45, [255, 180, 90]);
+  rr(160, 640, 180, 160, 10, '#FFC77A'); rr(740, 640, 180, 160, 10, '#FFC77A');
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(540, 1300, 0, 600, [[0, 'rgba(255,180,90,0.35)'], [1, 'rgba(255,180,90,0)']]); g.beginPath(); g.ellipse(540, 1300, 600, 160, 0, 0, TAU); g.fill(); g.restore();
+  // le raton, de dos puis de trois-quarts : il marche vers la porte, les canettes dans les bras
+  const walk = Math.sin(t * 9), x = 540 + 20 * walk, y = lerp(1180, 1020, k), s = lerp(1.25, 1.0, k);
+  g.save(); g.translate(x, y + Math.abs(walk) * 10); g.scale(s, s);
+  standing(0, -300, { s: 1.3, lookX: 0, mouth: 'smile', eyes: 'open' });
+  // le pack de canettes dans les bras
+  for (let i = 0; i < 3; i++) can(-70 + i * 70, 330, 64, 112, { frost: 0.4 });
+  handPaw(-140, 330, 1.8); handPaw(140, 330, 1.8);
+  g.restore();
+  snow(t, 110, 5, 0.9);
+}
+
+// ---------- sous-titres mot à mot ----------
+const CLES = /freezing|morning|freeze|ice|space|swells|POP|ceiling|inside/i;
+function sousTitres(t) {
+  if (window.NOTXT) return;
+  const lignes = []; let cur = [];
+  MOTS.forEach(w => { cur.push(w); if (/[.,?!…:]$/.test(w[2]) || cur.length >= 4) { lignes.push(cur); cur = []; } }); if (cur.length) lignes.push(cur);
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 1.5);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]); if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - ss(fin - 0.16, fin, t), li = ss(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  const big = /POP/.test(L[0][2]);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `900 ${big ? 190 : 88}px Inter, Arial, sans-serif`; g.textBaseline = 'middle';
+  const tx = L.map(w => w[2]), esp = 22, larg = tx.map(s => g.measureText(s).width);
+  const tot = larg.reduce((a, b) => a + b, 0) + esp * (tx.length - 1), sc = Math.min(1, 960 / tot);
+  g.translate(540, big ? 960 : 1300); g.scale(sc, sc); if (big) g.rotate(-0.08); let px = -tot / 2;
+  L.forEach((w, k) => { const dit = t >= w[0] - 0.02, a = dit ? 1 : 0.35, cle = CLES.test(w[2]);
+    const pop = 1 + (big ? 0.5 : 0.08) * (1 - ss(w[0], w[0] + (big ? 0.25 : 0.12), t)) * (dit ? 1 : 0);
+    g.save(); g.translate(px + larg[k] / 2, 0); g.scale(pop, pop); g.globalAlpha = a * lo * li; g.textAlign = 'center';
+    g.lineWidth = big ? 26 : 14; g.strokeStyle = 'rgba(3,5,8,0.92)'; g.lineJoin = 'round'; g.strokeText(tx[k], 0, 0);
+    g.fillStyle = cle && dit ? (/freez|ice|morning/i.test(w[2]) ? '#9FE3FF' : '#FFB347') : CREAM; g.fillText(tx[k], 0, 0); g.restore(); px += larg[k] + esp; });
+  g.restore();
+}
+
+// ================================================================== le film
+function shot(i, t) {
+  const k = u(t, i);
+  if (i === 0) {             // plongée du parking vers la vitre
+    const z = lerp(1, 9, Math.pow(ss(0, 1, k), 2.2)); g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-(540 - 10 * ss(0, 1, k)), -(1000 - 55 * ss(0.2, 1, k))); carSideNight(t); g.restore(); snow(t, 140, 4 + 2 * k, 1 - 0.5 * k);
+  } else if (i === 1) {      // l'habitacle, la canette ; le froid s'installe
+    const z = lerp(1.25, 1.05, ss(0, 1, k)); g.save(); g.translate(540, 1300); g.scale(z, z); g.translate(-540, -1300); interior(t, { night: 0.02 * k, frost: 0.15 * k, temp0: 34, temp1: 31, canFrost: 0 }); g.restore();
+  } else if (i === 2) {      // la nuit en accéléré
+    const z = 1.05 + 0.1 * k; g.save(); g.translate(540, 1340); g.scale(z, z); g.rotate(0.03 * Math.sin(k * 3)); g.translate(-540, -1340); interior(t, { night: k, trail: k, frost: lerp(0.15, 1, k), temp0: 31, temp1: 12, canFrost: k }); g.restore();
+  } else if (i === 3) {      // rayons X
+    const k2 = ss(0, 0.55, k), push = ss(T.ice - S[3], T.space - S[3] + 0.3, t - S[3]); xray(t, k2, push);
+  } else if (i === 4) {      // la canette qui gonfle (deux paliers sur les deux « swells »)
+    const d1 = ss(T.swells1 - 0.1, T.swells1 + 0.5, t) * 0.45 + ss(T.swells2 - 0.1, T.swells2 + 0.6, t) * 0.55, sh = ss(T.swells2, T.pop, t);
+    const z = 1 + 0.25 * k; g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-540, -900); swell(t, d1, 0.4 + 2.5 * sh); g.restore();
+  } else if (i === 5) {      // explosion
+    const sh = 30 * jolt(t, T.pop, 1, 40, 5); g.save(); g.translate(sh, -sh * 0.6); burst(t, t - T.pop); g.restore();
+  } else if (i === 6) {      // le matin
+    const z = 1.08 - 0.06 * k; g.save(); g.translate(540, 960); g.scale(z, z); g.rotate(-0.02 + 0.03 * k); g.translate(-540, -960); morning(t, t - S[6]); g.restore();
+  } else {                   // fin
+    ending(t, k);
+  }
+}
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  const i = SH(t);
+  // transition iris vers les rayons X : le plan 3 apparaît dans un cercle qui grandit depuis la canette
+  if (i === 3 && t < S[3] + 0.35) { shot(2, t); const r = 2200 * ss(S[3], S[3] + 0.35, t); g.save(); g.beginPath(); g.arc(540, 1440, r, 0, TAU); g.clip(); shot(3, t); g.restore(); g.strokeStyle = 'rgba(160,200,255,0.8)'; g.lineWidth = 10; g.beginPath(); g.arc(540, 1440, r, 0, TAU); g.stroke(); }
+  // transition filée vers le gros plan qui gonfle
+  else if (i === 4 && t < S[4] + 0.18) { const a = ss(S[4], S[4] + 0.18, t); g.save(); g.translate(-1080 * (1 - a), 0); shot(4, t); g.restore(); g.save(); g.translate(1080 * a, 0); shot(3, t); g.restore(); g.fillStyle = `rgba(255,255,255,${0.15 * Math.sin(a * Math.PI)})`; g.fillRect(0, 0, 1080, 1920); }
+  // transition glissée vers la fin
+  else if (i === 7 && t < S[7] + 0.25) { const a = ss(S[7], S[7] + 0.25, t); g.save(); g.translate(0, -1920 * a); shot(6, t); g.restore(); g.save(); g.translate(0, 1920 * (1 - a)); shot(7, t); g.restore(); }
+  // fondu blanc entre l'explosion et le matin
+  else { shot(i, t); if (i === 6 && t < S[6] + 0.3) { g.fillStyle = `rgba(255,250,235,${1 - (t - S[6]) / 0.3})`; g.fillRect(0, 0, 1080, 1920); } }
+  // passage dans la vitre (plan 1 → 2) : un voile bleu
+  { const a = cl(1 - Math.abs(t - S[1]) / 0.12); if (a > 0) { g.fillStyle = `rgba(10,15,34,${a})`; g.fillRect(0, 0, 1080, 1920); } }
+  if (t < 0.15) { g.fillStyle = `rgba(0,0,0,${1 - t / 0.15})`; g.fillRect(0, 0, 1080, 1920); }
+  vignette(0.45);
+  sousTitres(t);
+};
+window.timeline = () => ({ dur: VOIX.dur, prise: VOIX.prise, events: [
+  { name: 's1', t: S[1] }, { name: 'timelapse', t: S[2] }, { name: 'xray', t: S[3] }, { name: 'whip', t: S[4] }, { name: 'swells1', t: T.swells1 }, { name: 'swells2', t: T.swells2 },
+  { name: 'pop', t: T.pop }, { name: 'morning', t: S[6] }, { name: 'drip', t: T.ceiling }, { name: 'ending', t: S[7] }, { name: 'end', t: VOIX.dur }] });
+</script></body></html>
