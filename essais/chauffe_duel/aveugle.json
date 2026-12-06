@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "images": [
+  {
+   "image": "/tmp/claude-0/-home-user/3bf0fecb-e9e2-52a7-ad57-327b77d1cfaf/scratchpad/ak/t0_80.png",
+   "attendu": "a parked cream car | idling, steam coming from its exhaust in the cold | a snowy street at night",
+   "vu": {
+    "who": "No visible people; a white car is featured",
+    "what": "A white car is shown on a snowy road at night while snow falls.",
+    "where": "A residential street in front of a house at night",
+    "focus": "The rear wheel and glowing red taillight of the white car",
+    "meaning": "It captures a quiet winter night scene during a snowfall.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer correctly identified the car and the snowy night setting, but failed to notice the key action of the car idling with steam coming from its exhaust."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.6-flash",
+    "gemini-3.6-flash"
+   ]
+  },
+  {
+   "image": "/tmp/claude-0/-home-user/3bf0fecb-e9e2-52a7-ad57-327b77d1cfaf/scratchpad/ak/t14_00.png",
+   "attendu": "a parked car with someone inside, seen in x-ray | its engine and wheels shown icy blue, cold | a snowy street at night",
+   "vu": {
+    "who": "A driver visible as a silhouette inside a car",
+    "what": "A car drives along a snowy street at night while a glowing blue schematic overlay highlights its front engine and wheel.",
+    "where": "A residential street at night during a snowstorm",
+    "focus": "The glowing blue schematic of the car's engine and front wheel",
+    "meaning": "It highlights the internal vehicle components operating in freezing, snowy conditions.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer correctly identified the person inside the car and the snowy night setting, but incorrectly perceived the car as driving rather than parked."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+   ]
+  },
+  {
+   "image": "/tmp/claude-0/-home-user/3bf0fecb-e9e2-52a7-ad57-327b77d1cfaf/scratchpad/ak/t24_50.png",
+   "attendu": "a blue car | seen in x-ray with its engine and wheels glowing warm orange | a snowy street at night",
+   "vu": {
+    "who": "no people; a stylized semi-transparent car with visible engine components",
+    "what": "A stylized car with glowing blue outlines and exposed mechanical parts is shown on a snowy street at night.",
+    "where": "A suburban street at night during a snowfall, lit by a streetlight.",
+    "focus": "The semi-transparent car with visible brown engine components and wheels.",
+    "meaning": "The image showcases the internal mechanics and design of a vehicle within a cozy, snowy animated environment.",
+    "unclear": "Whether the car is parked or actively driving."
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer correctly identified the car and the snowy night setting, but failed to recognize the x-ray effect and the engine/wheels glowing warm orange."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3.6-flash",
+    "gemini-3.6-flash"
+   ]
+  }
+ ]
+}

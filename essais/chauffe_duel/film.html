@@ -39,7 +39,7 @@ const nspeed = t => t < T.drive ? 0 : Math.min(330, 60 * (t - T.drive));
 
 // ================================================================== caméra : une seule prise, jamais immobile
 const KEYS = [
-  [0, -330, 1440, 2.3], [T.start - 0.2, -140, 1380, 1.3], [T.nb - 0.5, 120, 1340, 1.12],
+  [0, -470, 1420, 2.1], [T.start - 0.2, -140, 1380, 1.3], [T.nb - 0.5, 120, 1340, 1.12],
   [T.nb + 0.9, NX0 - 40, 1300, 1.2], [T.scrape1 - 0.2, NX0 + 120, 1250, 1.4], [T.drive, NX0 + 60, 1290, 1.12],
   [T.who + 0.1, 900, 1330, 0.6], [T.first - 0.1, 860, 1340, 0.56],
   [T.clock0, 40, 1300, 1.02], [T.engine, 300, 1330, 1.42], [T.gearbox + 0.1, 190, 1350, 1.62],
@@ -154,10 +154,11 @@ function exhaust(t, x0, t0, moving) {
   for (let k = 0; k < 26; k++) {
     const per = 2.6, age = ((t - t0 - k * per / 26) % per + per) % per;
     if (t - t0 - k * per / 26 < 0) continue;
-    const born = t - age, px = x0 - 470 + (moving ? (nx(born) - nx(t)) : 0) - age * 60, py = GY - 52 - age * 70 - age * age * 8;
-    const r = 18 + age * 55, a = 0.32 * (1 - age / per);
+    const born = t - age, px = x0 - 470 + (moving ? (nx(born) - nx(t)) : 0) - age * 50, py = GY - 52 - age * 150 - age * age * 10;
+    const r = 22 + age * 60, a = 0.55 * (1 - age / per);
     g.fillStyle = rad(px, py, 2, r, [[0, `rgba(235,240,250,${a})`], [1, 'rgba(235,240,250,0)']]); g.beginPath(); g.arc(px, py, r, 0, TAU); g.fill();
   }
+  g.fillStyle = '#5A5F68'; g.fillRect(x0 - 500, GY - 62, 34, 14);   // le pot
 }
 
 // ================================================================== la voiture, vue de côté (même modèle pour les deux)
