@@ -96,7 +96,7 @@ function drawFrost(segs, gr, a, col = '235,248,255', lw = 2.2) {
 function ground(t) {
   world();
   const nk = nightK(t), dk = dawnK(t);
-  const base = [lerp(lerp(150, 34, nk), 236, dk * 0.85), lerp(lerp(160, 44, nk), 214, dk * 0.85), lerp(lerp(196, 80, nk), 226, dk * 0.85)];
+  const base = [lerp(lerp(74, 30, nk), 236, dk * 0.85), lerp(lerp(88, 40, nk), 214, dk * 0.85), lerp(lerp(132, 74, nk), 226, dk * 0.85)];
   g.fillStyle = `rgb(${base.map(Math.round).join(',')})`; g.fillRect(-6000, -6000, 12000, 12000);
   // texture de la neige
   for (let i = 0; i < 260; i++) { const x = (rnd(i) - 0.5) * 2600, y = (rnd(i + 3) - 0.5) * 3000; g.fillStyle = `rgba(255,255,255,${0.07 + 0.06 * rnd(i + 5)})`; g.beginPath(); g.ellipse(x, y, 40 + 60 * rnd(i + 1), 18 + 20 * rnd(i + 2), rnd(i + 4) * 3, 0, TAU); g.fill(); }
@@ -213,15 +213,25 @@ function carTop(t, x, y, o) {
 // ================================================================== raton vu du dessus (bonnet, épaules, manteau)
 function walkerTop(t, x, y, ang, a, coat = '#2E8C86') {
   if (a < 0.01) return;
-  world(); g.translate(x, y); g.rotate(ang); g.globalAlpha = a;
-  g.fillStyle = 'rgba(10,12,24,0.3)'; g.beginPath(); g.ellipse(6, 8, 56, 40, 0, 0, TAU); g.fill();
-  const sw = Math.sin(t * 9) * 10;
-  g.fillStyle = '#2B2F3A'; g.beginPath(); g.ellipse(-18, 30 + sw, 12, 18, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(18, 30 - sw, 12, 18, 0, 0, TAU); g.fill();   // pieds
-  g.fillStyle = coat; g.beginPath(); g.ellipse(0, 0, 50, 32, 0, 0, TAU); g.fill();                                        // épaules
-  g.fillStyle = '#8E939C'; g.beginPath(); g.arc(0, 4, 24, 0, TAU); g.fill();                                              // tête
-  g.fillStyle = '#25282E'; g.fillRect(-20, 10, 40, 9);                                                                     // masque (vu du dessus, devant)
-  g.fillStyle = '#6E737C'; g.beginPath(); g.arc(-17, -12, 8, 0, TAU); g.arc(17, -12, 8, 0, TAU); g.fill();               // oreilles
-  g.fillStyle = '#2F8BD8'; g.beginPath(); g.arc(0, 0, 18, 0, TAU); g.fill(); g.fillStyle = '#F4F8FF'; g.beginPath(); g.arc(0, 0, 7, 0, TAU); g.fill();   // bonnet
+  world(); g.translate(x, y); g.rotate(ang); g.scale(1.45, 1.45); g.globalAlpha = a;      // tête vers +y (le sens de la marche)
+  g.fillStyle = 'rgba(10,12,24,0.3)'; g.beginPath(); g.ellipse(6, 4, 60, 48, 0, 0, TAU); g.fill();
+  // queue annelée, derrière (-y) : la signature du raton vue du dessus
+  const wag = Math.sin(t * 4) * 0.25;
+  g.save(); g.translate(0, -26); g.rotate(wag);
+  for (let k = 0; k < 6; k++) { g.fillStyle = k % 2 ? '#3A3E46' : '#B7BCC4'; g.beginPath(); g.ellipse(0, -10 - k * 11, 12 - k * 0.8, 8, 0, 0, TAU); g.fill(); }
+  g.restore();
+  const sw = Math.sin(t * 9) * 8;
+  g.fillStyle = '#2B2F3A'; g.beginPath(); g.ellipse(-16, 26 + sw, 10, 14, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(16, 26 - sw, 10, 14, 0, 0, TAU); g.fill();   // pieds
+  g.fillStyle = coat; g.beginPath(); g.ellipse(0, -2, 44, 28, 0, 0, TAU); g.fill();                                        // épaules (manteau)
+  g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.ellipse(-8, -10, 26, 10, -0.2, 0, TAU); g.fill();
+  // tête : fourrure grise, oreilles à l'arrière, bande blanche, masque noir et yeux vers l'avant
+  g.fillStyle = '#9AA0A8'; g.beginPath(); g.ellipse(0, 12, 22, 25, 0, 0, TAU); g.fill();
+  g.fillStyle = '#5E636B'; g.beginPath(); g.arc(-15, -6, 8, 0, TAU); g.arc(15, -6, 8, 0, TAU); g.fill();
+  g.fillStyle = '#F2F4F7'; g.beginPath(); g.ellipse(0, 24, 17, 9, 0, 0, TAU); g.fill();
+  g.fillStyle = '#1E2127'; g.beginPath(); g.ellipse(0, 22, 20, 6, 0, 0, TAU); g.fill();
+  g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(-8, 23, 2.6, 0, TAU); g.arc(8, 23, 2.6, 0, TAU); g.fill();
+  g.fillStyle = '#25282E'; g.beginPath(); g.arc(0, 36, 4, 0, TAU); g.fill();                                               // museau
+  g.fillStyle = '#2F8BD8'; g.beginPath(); g.ellipse(0, 4, 15, 11, 0, 0, TAU); g.fill(); g.fillStyle = '#F4F8FF'; g.beginPath(); g.arc(0, -4, 5, 0, TAU); g.fill();   // petit bonnet
   g.globalAlpha = 1;
 }
 
@@ -279,6 +289,12 @@ function snowfall(t) {
 
 // ================================================================== étiquettes, mesures, page du manuel, sous-titres
 function tag(s, wx, wy, a, col = CREAM) { if (NOTXT || a < 0.01) return; const [x, y] = scr(wx, wy); g.setTransform(1, 0, 0, 1, 0, 0); pill(s, x, y, a, col); }
+function badge(s, wx, wy, a, dt) {          // gros macaron rond (la position P du levier de vitesses)
+  if (NOTXT || a < 0.01) return; const [x, y] = scr(wx, wy), k = 1 + 0.25 * Math.exp(-Math.max(0, dt) * 6);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalAlpha = a; shadow(30, 'rgba(0,0,0,0.5)'); g.fillStyle = 'rgba(14,22,33,0.92)'; g.beginPath(); g.arc(x, y, 78 * k, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = '#FFC21A'; g.lineWidth = 8; g.beginPath(); g.arc(x, y, 70 * k, 0, TAU); g.stroke();
+  g.font = `900 ${Math.round(96 * k)}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#FFC21A'; g.fillText(s, x, y + 4); g.restore();
+}
 function gauge(t, x, y, lines, a) {
   if (NOTXT || a < 0.01) return;
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -356,7 +372,7 @@ window.draw = function (t) {
   tag('You', YX0, -300, ss(T.two + 0.3, T.two + 0.6, t) * (1 - ss(T.yank - 0.3, T.yank, t))); tag('Also you', NXX0, -300, ss(T.two + 0.5, T.two + 0.8, t) * (1 - ss(T.yank - 0.3, T.yank, t)));
   tag('Handbrake ON', YX, 160, ss(T.hb - 0.1, T.hb + 0.2, t) * (1 - ss(T.nb0 - 0.4, T.nb0 - 0.1, t)), '#FFC21A');
   
-  tag('P', NXX, 140, ss(T.pk - 0.05, T.pk + 0.2, t) * (1 - ss(T.block - 0.1, T.block + 0.1, t)), '#FFC21A');
+  badge('P', NXX, 40, ss(T.pk - 0.1, T.pk + 0.15, t) * (1 - ss(T.block - 0.1, T.block + 0.1, t)), t - T.pk);
   tag('Wheel blocked', NXX + WX, RWY + 140, ss(T.block + 0.1, T.block + 0.35, t) * (1 - ss(T.lets - 0.3, T.lets - 0.1, t)), '#FFC21A');
   tag('Handbrake OFF', NXX, 160, ss(T.lets + 0.1, T.lets + 0.35, t) * (1 - ss(T.lazy, T.lazy + 0.3, t)), CREAM);
   tag('?', NXX, -320, ss(T.lazy - 0.05, T.lazy + 0.2, t) * (1 - ss(T.night0, T.night0 + 0.3, t)), '#FFC21A');
@@ -368,7 +384,7 @@ window.draw = function (t) {
   tag('FROZEN ON', YX, RWY - 110, ss(T.budge, T.budge + 0.25, t) * (1 - ss(T.even, T.even + 0.3, t)), '#FF7A5A');
   tag('0 mph', YX, 330, ss(T.engine + 0.3, T.engine + 0.6, t) * (1 - ss(T.even - 0.2, T.even + 0.1, t)), CREAM);
   manualPage(t);
-  tag('?', YX, -330, ss(T.q - 0.2, T.q + 0.1, t), '#FFC21A'); tag('?', NXX, -330, ss(T.q - 0.1, T.q + 0.2, t), '#FFC21A');
+  tag('Left?', YX, -320, ss(T.q - 0.2, T.q + 0.1, t), '#FFC21A'); tag('Right?', NXX0, -120, ss(T.q + 0.1, T.q + 0.4, t), '#FFC21A');
   captions(t);
 };
 window.timeline = function () {

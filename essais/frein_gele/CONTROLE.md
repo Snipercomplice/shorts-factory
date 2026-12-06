@@ -11,3 +11,8 @@ Procédés : duel, mesure qui tourne (heure, °C · °F), mécanisme caché rend
 - **Voix** : Kore, prise A sur 2 (A 30,5 s, B 33,7 s brutes), 87 mots en 29,6 s après resserrage (2,94 mots/s).
 - **Sons** : Mixkit seulement (episodes/en_ep121_frozenbrake/sons.json). ecoute_mix : -14,0 LUFS, 0 bloquant, 0 point à revoir. attention.py : 0 bloquant.
 - **Image** : planche_v3.png relue ; aperçu /mnt/project-files/videos/frein_gele/Frein_v3.mp4.
+
+## Sortie (6/12)
+- v4 = v3 + 4 corrections proposées par Claude et validées par h (fin « Left? / Right? » sur la voiture bloquée et l'allée vide, raton vu du dessus avec queue annelée et masque, soir plus nocturne, macaron « P »).
+- Verrou passé outre sur **accord de h** : carte « Oui, publie en passant outre » (13:13 Bruxelles), puis « Corrige les 4 points, puis publie » (13:14). Ce qui bloque, dit à h pour la chauffe et identique ici : grille R01-R26 en prose, test aveugle non lancé, deux prises de voix.
+- ecoute_mix.py 0 bloquant ; attention.py 0 bloquant (v3, même son et même rythme).
