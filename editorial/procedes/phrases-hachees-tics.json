@@ -1,0 +1,25 @@
+{
+ "id": "phrases-hachees-tics",
+ "nom": "Phrases hachées et tics recopiés : le script sonne IA",
+ "type": "piege",
+ "etapes": [
+  3,
+  4,
+  5,
+  6
+ ],
+ "fonction": "Fragments de 1 à 3 mots en rafale, listes d'adjectifs en trois et la même formule d'un Reel à l'autre (« Anyone would, right? ») : l'oreille entend une machine, pas quelqu'un qui raconte.",
+ "quand": "Avant la voix : python3 tools/style_script.py episodes/<id> (--strict bloque sur les tics).",
+ "eviter": "« Same air. Colder, slower, pushing less. » ; « Cables on. I turn the key. Click. » ; « …, right? » à chaque script.",
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.55,
+  "resume": "h 6/12 : « c'est les phrases, ça fait trop IA ». 65 Reels d'autres comptes : 11-14 % de fragments, phrases de 9 mots, écart-type 4,5-4,8 ; nous : jusqu'à 30 %, 5-9 mots, 3,0. Ces mesures ne séparent pas percés et ratés chez les autres, et nos percées étaient les plus hachées : effet sur les vues non démontré, effet sur l'oreille de h certain.",
+  "sources": [
+   "recherche/2026-12-06_recit_phrases_montage.md"
+  ]
+ },
+ "statut": "actif",
+ "maj": "2026-12-06"
+}

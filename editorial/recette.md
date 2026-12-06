@@ -18,6 +18,23 @@ Tout le reste est une conséquence de cette phrase. Un Reel qu'on ne peut pas ra
 
 **Chaque étape dit ce que le film doit faire au spectateur, jamais comment (h 21/11 20:05 : « le conducteur n'est pas obligé d'être à sa place, faut être flexible »).** Le lieu, le point de vue, la tournure, le nombre de plans se choisissent pour CE Reel. La pince se passe sous le capot, le garage dehors devant la porte, la buée au volant, la clé partie sur un parking d'aéroport : quatre lieux, la même chaîne.
 
+## Écrire et monter pour l'oreille (h 6/12/2026, « à intégrer »)
+Demande de h (6/12 16:17-16:19 Bruxelles) : « c'est les phrases, ça fait trop IA », « la manière de tourner l'histoire c'est tout un art », « comment ils ont orienté leur editing face au script ». Appui : `../recherche/2026-12-06_recit_phrases_montage.md` (65 Reels d'autres comptes transcrits, nos 72 scripts, 6 viraux alignés phrase par image). Ces sept règles s'appliquent ensemble à toutes les étapes ; elles remplacent « l'explication tient en une image et une phrase, 20 % de la durée au plus » et « pas de source à l'écran ».
+
+| # | Règle | Test avant la voix |
+|---|---|---|
+| 1 | Écrire comme on parle : phrases complètes, reliées par so, but, because, now | `python3 tools/style_script.py episodes/<id>` : repères ≤ 10 % de phrases de 3 mots ou moins, écart-type des longueurs ≥ 4 mots (repères, pas verrous) |
+| 2 | Une chaîne de causes : chaque phrase est la conséquence ou le contre-coup de la précédente | « donc » ou « mais » se met devant chaque phrase sans changer le sens (relecture) |
+| 3 | Aucun tic recopié d'un Reel à l'autre | `tools/style_script.py --strict` : 0 tic de la liste noire (« …, right? », « anyone would », « Same X. », adjectifs en trois, « here's the thing », « it's not X, it's Y ») |
+| 4 | Du concret : une source nommée (marque, manuel), un chiffre converti en objet de la maison, une analogie du quotidien | les trois sont dans le script |
+| 5 | Le dispositif construit le récit (cascade de réflexes qui échouent ; mythe, on ouvre, la peur, ce qui se passe vraiment ; toi contre ton ami mesuré ; un être vulnérable et une conséquence ; contre-pied sourcé) : virages annoncés à voix haute, mécanisme raconté en événements, une phrase d'évaluation (ce que ça change pour quelqu'un) | le Reel se résume en « d'abord… mais… alors… » et la réponse arrive dans le dernier tiers |
+| 6 | Le montage se découpe sur le script : une phrase, une image de ce qu'elle nomme ; étiquettes de chapitre sur les panneaux parlés ; la source à l'écran quand la voix la cite | tableau phrase → image écrit avant de dessiner ; aucune image ne tient plus de deux phrases |
+| 7 | 40 à 60 s ; fin = récapitulatif en quatre mots, puis une phrase coupée qui reboucle | 120 à 180 mots (`tools/style_script.py`) |
+
+Voix : `"style"` = un créateur sûr de lui qui parle à un ami, environ 3,2 mots par seconde, appuis sur les mots forts, arrêts nets ; plus de « friendly explainer… never dramatic » (la confiance perçue est le levier de voix le mieux établi, Van Zant et Berger 2019). Le choix entre Kore créatrice et Puck attend l'écoute de h (prises dans `/mnt/project-files/voix_test_ton_2026-12-06/`).
+
+Mesure : sur les 3 prochains Reels, h n'entend plus « IA » avant la sortie, et au moins un dépasse 2 800 vues Instagram à H+2 (médiane des 10 derniers : 2 010). Sinon, le style n'était pas le frein principal : retour au choix du sujet.
+
 ## Les six étapes, dans l'ordre
 | # | On fabrique | Le test, un seul | Raté = | Ce que l'étape donne à la suivante |
 |---|---|---|---|---|
