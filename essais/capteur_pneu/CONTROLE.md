@@ -1,0 +1,9 @@
+# Contrôle : « le procès du voyant de pression » (en_ep122_tpmscold), v1 du 6/12/2026
+
+Ressort neuf (h 13:07 « be creative », 13:49 « voir si t'as compris le truc ») : ni duel, ni voisin, ni rue, ni vue du dessus. Un procès : tu accuses le voyant de mentir ; pièce à conviction : l'air du pneu. Un seul zoom continu, sans coupe : tableau de bord givré → plongée par la valve → gaz de molécules (orange et rapides en août, bleues et lentes en décembre, bande de roulement qui s'affaisse) → remontée sur la route (le pneu chauffe, le voyant s'éteint, des molécules manquent toujours) → retour au tableau de bord, tampon « NOT GUILTY » → panoramique sur le geste (manomètre à froid, 27 → 35 PSI) → voyant éteint, « Ever blamed the sensor? ».
+Effet qui captive : la plongée infinie et le gaz lumineux qui ralentit avec le froid.
+
+- **Faits** : AAA Club Alliance, « How Temperature Changes Affect Your Tire Pressure » (lu le 6/12) : l'air se contracte au froid ; environ 1 PSI par 10 °F ; rouler chauffe les pneus et remonte la pression un temps ; mesurer à froid (3 h sans rouler). À l'image : 35 → 27 PSI d'août (85 °F) à décembre (5 °F), soit 80 °F ≈ 8 PSI. Le sujet voisin en_ep36 (étiquette de portière, 13/11) n'est pas repris.
+- **Voix** : Kore, prise A sur 2, 88 mots en 31,8 s après resserrage.
+- **Sons** : Mixkit seulement (episodes/en_ep122_tpmscold/sons.json). ecoute_mix 0 bloquant ; attention.py 0 bloquant.
+- **Image** : planche_v1.png relue ; aperçu /mnt/project-files/videos/capteur_pneu/Capteur_v1.mp4.

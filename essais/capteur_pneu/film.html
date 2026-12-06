@@ -1,0 +1,312 @@
+<!doctype html>
+<!-- Reel « le procès du voyant de pression » (en_ep122_tpmscold), 6/12/2026.
+     Ressort neuf (h 13:07 « be creative », 13:49 « voir si t'as compris le truc ») : un procès, pas un duel. Tu accuses le voyant de mentir ;
+     pièce à conviction : l'air de ton pneu. UN SEUL ZOOM CONTINU, sans coupe : du tableau de bord on traverse le pare-brise givré,
+     on plonge par la valve dans le pneu (molécules orange et rapides en août, bleues et lentes en décembre, la bande de roulement s'affaisse),
+     on ressort sur la route, puis on revient au tableau de bord pour le verdict (tampon « NOT GUILTY »).
+     Effet qui captive : la plongée infinie et le gaz de particules lumineuses qui ralentit avec le froid.
+     Source : AAA Club Alliance, « How Temperature Changes Affect Your Tire Pressure » (1 PSI par 10 °F).
+     Rendu : node tools/rendu_html.mjs essais/capteur_pneu/film.html muet.mp4 --timeline essais/capteur_pneu/timeline.json ; sans texte : --set NOTXT=1 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+const MOTS = VOIX.mots, W = i => MOTS[i][0], E = i => MOTS[i][1];
+window.DUR = VOIX.dur;
+const T = {
+  light: W(3), lying: W(8), goesoff: W(11), trial: W(17), aug: W(22), warm: W(28), fast: W(30), hard: W(31), dec: W(33), same: W(36),
+  colder: W(38), slower: W(39), less: W(40), about: W(42), deg: W(48), drive: W(51), warmup: W(57), off: W(61), but: W(63), missing: W(67),
+  verdict: W(69), right: W(73), check: W(74), cold: W(76), top: W(81), q: W(84),
+};
+const NOTXT = !!window.NOTXT;
+const COLD = [120, 200, 255], WARM = [255, 140, 58];
+const heat = (h, a = 1) => { const c = COLD.map((v, i) => Math.round(lerp(v, WARM[i], h))); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; };
+const AMBER = '#FFB21A';
+
+// ================================================================== la chaîne de plans et les passages par zoom
+// [début, fin, plan, foyer de sortie (x, y) pour plonger dans le plan suivant, type de passage vers le suivant]
+const SC = [
+  [0, T.trial - 0.15, 'dash', [540, 470], 'in'],
+  [T.trial - 0.15, T.aug - 0.35, 'tire', [742, 1110], 'in'],
+  [T.aug - 0.35, T.drive - 0.25, 'inside', [540, 960], 'out'],
+  [T.drive - 0.25, T.verdict - 0.2, 'road', [540, 960], 'out'],
+  [T.verdict - 0.2, T.check - 0.25, 'dash', [540, 960], 'pan'],
+  [T.check - 0.25, T.q - 0.3, 'gauge', [540, 960], 'pan'],
+  [T.q - 0.3, VOIX.dur + 1, 'dash', [540, 960], null],
+];
+const TR = 0.6;                               // durée d'un passage
+function scene(name, t) { ({ dash, tire, inside, road, gauge })[name](t); }
+function drawChain(t) {
+  let k = SC.findIndex(s => t >= s[0] && t < s[1]); if (k < 0) k = SC.length - 1;
+  const [t0, t1, name, foc, kind] = SC[k];
+  const u = kind && k + 1 < SC.length ? cl((t - (t1 - TR / 2)) / TR) : 0;
+  const p = k > 0 ? SC[k - 1] : null, ui = p && p[4] ? cl((t - (t0 - TR / 2)) / TR) : 1;  // entrée depuis le plan précédent
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  const Z = 9;
+  if (u > 0 && kind !== 'pan') {
+    const e = u * u * (3 - 2 * u);
+    if (kind === 'in') {                       // on plonge vers le foyer : le plan grossit, le suivant naît dans le trou
+      const s = Math.pow(Z, e);
+      g.save(); g.translate(540, 960); g.scale(s, s); g.translate(-lerp(540, foc[0], Math.min(1, e * 1.6)) , -lerp(960, foc[1], Math.min(1, e * 1.6))); scene(name, t); g.restore();
+      g.save(); g.globalAlpha = ss(0.35, 0.8, e); const s2 = s / Z; g.translate(540, 960); g.scale(s2, s2); g.translate(-540, -960);
+      g.beginPath(); g.arc(540, 960, 1200, 0, TAU); g.clip(); scene(SC[k + 1][2], t); g.restore();
+    } else {                                   // on ressort : le plan rapetisse dans un trou, le suivant revient de grand à normal
+      const s = Math.pow(Z, 1 - e);
+      g.save(); const s0 = s; g.translate(540, 960); g.scale(s0, s0); g.translate(-540, -960); scene(SC[k + 1][2], t); g.restore();
+      g.save(); g.globalAlpha = 1 - ss(0.3, 0.75, e); const s1 = 1 / Math.pow(Z, e); g.translate(540, 960); g.scale(s1, s1); g.translate(-540, -960); scene(name, t); g.restore();
+    }
+    return;
+  }
+  if (u > 0 && kind === 'pan') {               // panoramique filé : le plan part à gauche, le suivant arrive de droite
+    const e = u * u * (3 - 2 * u), dx = -1080 * e;
+    g.save(); g.translate(dx, 0); scene(name, t); g.restore();
+    g.save(); g.translate(dx + 1080, 0); scene(SC[k + 1][2], t); g.restore();
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(255,255,255,${0.10 * Math.sin(e * Math.PI)})`; g.fillRect(0, 0, 1080, 1920);
+    return;
+  }
+  scene(name, t);
+}
+
+// ================================================================== outils de dessin
+function grow(seed, x, y, ang, len, depth, out, ord) {
+  const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len; out.push([x, y, x2, y2, ord, depth]);
+  if (depth <= 0) return; const n = 2 + (rnd(seed) > 0.6 ? 1 : 0);
+  for (let k = 0; k < n; k++) grow(seed * 3 + k + 1, x2, y2, ang + (k - (n - 1) / 2) * (0.75 + 0.3 * rnd(seed + k)), len * (0.62 + 0.12 * rnd(seed + k * 7)), depth - 1, out, ord + 1);
+}
+const FROSTW = (() => { const o = []; for (let i = 0; i < 46; i++) { const edge = i % 3, x = edge === 0 ? rnd(i) * 1080 : (edge === 1 ? 20 : 1060), y = edge === 0 ? 40 + rnd(i + 3) * 60 : 80 + rnd(i + 5) * 760; grow(30 + i, x, y, edge === 0 ? Math.PI / 2 + (rnd(i + 7) - 0.5) : (edge === 1 ? 0 : Math.PI) + (rnd(i + 8) - 0.5), 40 + 30 * rnd(i + 2), 4, o, rnd(i + 9) * 2); } return o; })();
+function drawFrost(segs, gr, a, lw = 2.4) {
+  const lim = gr * 7; g.lineCap = 'round';
+  for (const s of segs) { if (s[4] > lim) continue; const f = cl(lim - s[4]); g.strokeStyle = `rgba(235,248,255,${a * (0.4 + 0.1 * s[5])})`; g.lineWidth = lw * (0.6 + 0.25 * s[5]);
+    g.beginPath(); g.moveTo(s[0], s[1]); g.lineTo(lerp(s[0], s[2], f), lerp(s[1], s[3], f)); g.stroke(); }
+}
+function tpmsIcon(x, y, s, a, glow) {         // le voyant : coupe de pneu en U, bande crantée, point d'exclamation
+  if (a < 0.01) return;
+  g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha = a;
+  if (glow > 0) { g.fillStyle = rad(0, 0, 10, 260, [[0, `rgba(255,178,26,${0.5 * glow})`], [1, 'rgba(255,178,26,0)']]); g.beginPath(); g.arc(0, 0, 260, 0, TAU); g.fill(); }
+  const col = glow > 0 ? AMBER : 'rgba(120,110,90,0.55)';
+  g.strokeStyle = col; g.lineWidth = 16; g.lineCap = 'round'; shadow(glow > 0 ? 30 : 0, AMBER);
+  g.beginPath(); g.moveTo(-80, -90); g.quadraticCurveTo(-120, 0, -86, 70); g.lineTo(86, 70); g.quadraticCurveTo(120, 0, 80, -90); g.stroke();
+  for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(k * 24, 70); g.lineTo(k * 24, 96); g.stroke(); }
+  g.lineWidth = 18; g.beginPath(); g.moveTo(0, -60); g.lineTo(0, 14); g.stroke(); g.fillStyle = col; g.beginPath(); g.arc(0, 44, 11, 0, TAU); g.fill();
+  noShadow(); g.restore();
+}
+function stamp(x, y, a, k) {                  // tampon de tribunal
+  if (a < 0.01) return;
+  g.save(); g.translate(x, y); g.rotate(-0.16); g.scale(k, k); g.globalAlpha = a;
+  g.strokeStyle = '#E2453A'; g.lineWidth = 12; g.strokeRect(-330, -80, 660, 160); g.lineWidth = 4; g.strokeRect(-312, -62, 624, 124);
+  g.font = '900 104px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#E2453A'; g.fillText('NOT GUILTY', 0, 6);
+  g.restore();
+}
+
+// ================================================================== plan : le tableau de bord à l'aube
+function dash(t) {
+  const lightOn = t < T.verdict - 0.2 ? 1 : (t < T.q - 0.3 ? 1 : 1 - ss(T.q - 0.3, T.q + 0.2, t));
+  const morning = ss(0, VOIX.dur, t), dz = 1 + 0.03 * Math.sin(t * 0.5) + 0.04 * (t / VOIX.dur);
+  g.save(); g.translate(540, 960); g.scale(dz, dz); g.translate(-540, -960);
+  // pare-brise : aube froide, rue floue, givre qui pousse
+  g.fillStyle = lin(0, 0, 0, 900, [[0, `rgb(${30 + 40 * morning},${44 + 40 * morning},${84 + 30 * morning})`], [0.7, `rgb(${170 + 40 * morning},${130 + 30 * morning},${150})`], [1, '#E9C9B4']]); g.fillRect(-200, -200, 1480, 1100);
+  for (let i = 0; i < 6; i++) { const x = 100 + i * 190, h = 120 + rnd(i) * 80; g.fillStyle = 'rgba(40,40,70,0.55)'; g.fillRect(x, 900 - h, 150, h); g.fillStyle = 'rgba(240,244,250,0.5)'; g.fillRect(x - 8, 900 - h - 14, 166, 18); }
+  g.fillStyle = 'rgba(230,240,252,0.32)'; g.fillRect(-200, -200, 1480, 1100);                                                  // voile de givre
+  drawFrost(FROSTW, 0.55 + 0.45 * ss(0, 5, t), 0.9, 3);
+  for (let i = 0; i < 60; i++) { const x = rnd(i) * 1080, y = ((rnd(i + 1) * 900 + t * 40 * (0.5 + rnd(i + 2))) % 900); g.fillStyle = 'rgba(255,255,255,0.6)'; g.beginPath(); g.arc(x, y, 2 + 3 * rnd(i + 3), 0, TAU); g.fill(); }
+  // planche de bord
+  g.fillStyle = lin(0, 860, 0, 1920, [[0, '#23262F'], [0.2, '#15171D'], [1, '#08090C']]); g.beginPath(); g.moveTo(-200, 900); g.quadraticCurveTo(540, 820, 1280, 900); g.lineTo(1280, 2200); g.lineTo(-200, 2200); g.fill();
+  // combiné : deux compteurs, écran central
+  rr(110, 1000, 860, 560, 120, '#0C0E13'); g.strokeStyle = 'rgba(160,170,190,0.25)'; g.lineWidth = 4; g.beginPath(); g.roundRect(110, 1000, 860, 560, 120); g.stroke();
+  for (const cx of [300, 780]) {
+    g.strokeStyle = 'rgba(200,214,236,0.35)'; g.lineWidth = 6; g.beginPath(); g.arc(cx, 1300, 170, Math.PI * 0.8, Math.PI * 2.2); g.stroke();
+    for (let k = 0; k <= 10; k++) { const a = Math.PI * 0.8 + k * Math.PI * 1.4 / 10; g.beginPath(); g.moveTo(cx + Math.cos(a) * 150, 1300 + Math.sin(a) * 150); g.lineTo(cx + Math.cos(a) * 168, 1300 + Math.sin(a) * 168); g.stroke(); }
+    const na = Math.PI * 0.8 + 0.05 + (cx > 500 && t > T.drive - 0.3 && t < T.verdict ? 0.4 : 0);
+    g.strokeStyle = '#FF5A3A'; g.lineWidth = 7; g.beginPath(); g.moveTo(cx, 1300); g.lineTo(cx + Math.cos(na) * 140, 1300 + Math.sin(na) * 140); g.stroke();
+  }
+  g.fillStyle = '#9FB4D6'; g.font = '700 38px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('7:02 AM', 540, 1150); g.fillText('−15 °C · 5 °F', 540, 1450);
+  tpmsIcon(540, 1300, 0.62, 1, lightOn * (0.75 + 0.25 * Math.sin(t * 5)));
+  if (lightOn < 0.99) tpmsIcon(540, 1300, 0.62, 1 - lightOn, 0);
+  // le tampon du verdict
+  if (t > T.verdict - 0.2 && t < T.q) { const a = ss(T.right - 0.25, T.right, t), k = 0.72 + 1.0 * (1 - ss(T.right - 0.25, T.right + 0.05, t)); stamp(540, 1290, a, k); }
+  // ta patte qui tapote le voyant (« il ment ») ; à la fin, plus doucement
+  const tap = (t0) => Math.max(0, Math.sin(cl((t - t0) / 0.5) * Math.PI * 2)) * (t > t0 && t < t0 + 0.5 ? 1 : 0);
+  const pa = ss(T.lying - 0.4, T.lying - 0.1, t) * (1 - ss(T.goesoff + 0.4, T.goesoff + 0.8, t)) + ss(T.q + 0.3, T.q + 0.6, t);
+  if (pa > 0.01) { g.save(); g.globalAlpha = Math.min(1, pa); handPaw(560, 1400 + 260 * (1 - Math.min(1, pa)) - 30 * (tap(T.lying) + tap(T.lying + 0.55) + tap(T.q + 0.6)), 2.2); g.restore(); }
+  // volant flou au premier plan
+  g.strokeStyle = 'rgba(10,10,14,0.92)'; g.lineWidth = 120; g.beginPath(); g.arc(540, 2050, 640, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+  g.restore();
+}
+
+// ================================================================== plan : la roue dehors, pièce à conviction
+function tire(t) {
+  const z = 1 + 0.12 * ss(T.trial - 0.2, T.aug, t);
+  g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#2A3352'], [0.55, '#5B607C'], [0.56, '#E7ECF4'], [1, '#C8D1E0']]); g.fillRect(-100, -100, 1280, 2120);
+  g.fillStyle = '#E9EEF6'; g.fillRect(-100, 1380, 1280, 700);                                 // neige au sol
+  g.fillStyle = 'rgba(30,34,48,0.85)'; g.beginPath(); g.roundRect(-200, 380, 1480, 520, 60); g.fill();   // flanc de la voiture
+  g.fillStyle = '#0B0D11'; g.beginPath(); g.arc(540, 1000, 470, Math.PI, TAU); g.fill();                  // passage de roue
+  g.fillStyle = '#16181D'; g.beginPath(); g.arc(540, 1000, 420, 0, TAU); g.fill();                         // pneu
+  g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 10; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(540, 1000, 340 + k * 25, Math.PI * 1.1, Math.PI * 1.6); g.stroke(); }
+  g.fillStyle = lin(0, 740, 0, 1260, [[0, '#E1E5EA'], [0.5, '#9AA1A9'], [1, '#5E646C']]); g.beginPath(); g.arc(540, 1000, 260, 0, TAU); g.fill();
+  g.fillStyle = '#3A3F46'; g.beginPath(); g.arc(540, 1000, 230, 0, TAU); g.fill();
+  for (let k = 0; k < 5; k++) { g.save(); g.translate(540, 1000); g.rotate(k * TAU / 5); g.fillStyle = lin(0, -230, 0, 0, [[0, '#E2E6EA'], [1, '#8C939B']]); g.beginPath(); g.moveTo(-26, -40); g.lineTo(-50, -225); g.lineTo(50, -225); g.lineTo(26, -40); g.fill(); g.restore(); }
+  g.fillStyle = '#C9CED4'; g.beginPath(); g.arc(540, 1000, 60, 0, TAU); g.fill();
+  // la valve, bouchon noir, givre
+  g.save(); g.translate(742, 1110); g.rotate(0.6); rr(-14, -60, 28, 70, 8, '#1B1D22'); rr(-18, -78, 36, 26, 6, '#2C2F36'); g.restore();
+  g.fillStyle = 'rgba(240,248,255,0.85)'; for (let k = 0; k < 30; k++) { const a = rnd(k) * TAU, r = 380 + rnd(k + 1) * 40; g.fillRect(540 + Math.cos(a) * r, 1000 + Math.sin(a) * r, 5, 5); }
+  g.fillStyle = 'rgba(235,240,250,0.95)'; g.beginPath(); g.ellipse(540, 1420, 520, 40, 0, 0, TAU); g.fill();   // neige contre le pneu
+  g.restore();
+  if (!NOTXT) { const a = ss(T.trial + 0.2, T.trial + 0.45, t); if (a > 0.01) pill('EXHIBIT A · YOUR TIRE', 540, 330, a, AMBER); }
+}
+
+// ================================================================== plan : dans le pneu, le gaz de molécules
+// vitesse des molécules : rapide en août, lente en décembre, reprend en roulant ; position = intégrale de la vitesse (sans état)
+const speed = t => lerp(1.0, 0.32, ss(T.dec, T.slower + 0.4, t)) + 0.5 * ss(T.drive, T.warmup + 0.3, t);
+const PHI = (() => { const a = [0]; for (let i = 1; i <= Math.ceil(VOIX.dur * 50) + 100; i++) a.push(a[i - 1] + speed(i / 50) / 50); return a; })();
+const phi = t => { const i = Math.max(0, Math.min(PHI.length - 2, Math.floor(t * 50))); return lerp(PHI[i], PHI[i + 1], t * 50 - i); };
+const coldK = t => ss(T.dec, T.colder + 0.6, t) * (1 - 0.6 * ss(T.drive, T.warmup + 0.3, t));
+const tri = (x, a, b) => { const L = b - a, m = ((x - a) % (2 * L) + 2 * L) % (2 * L); return a + (m < L ? m : 2 * L - m); };
+function molecules(t, x0, x1, y0, y1, n, r, hk, ph, missing = 0) {
+  for (let i = 0; i < n; i++) {
+    const vx = (rnd(i) - 0.5) * 1400, vy = (rnd(i + 300) - 0.5) * 1400;
+    const x = tri(rnd(i + 600) * (x1 - x0) + x0 + vx * ph, x0, x1), y = tri(rnd(i + 900) * (y1 - y0) + y0 + vy * ph, y0, y1);
+    g.fillStyle = rad(x, y, 1, r * 2.6, [[0, heat(hk, 0.95)], [0.35, heat(hk, 0.5)], [1, heat(hk, 0)]]); g.beginPath(); g.arc(x, y, r * 2.6, 0, TAU); g.fill();
+    g.fillStyle = '#FFFFFF'; g.globalAlpha = 0.85; g.beginPath(); g.arc(x, y, r * 0.45, 0, TAU); g.fill(); g.globalAlpha = 1;
+  }
+  for (let i = 0; i < missing; i++) {          // les molécules qui manquent : cercles en pointillé
+    const x = x0 + 40 + rnd(i + 40) * (x1 - x0 - 80), y = y0 + 40 + rnd(i + 70) * (y1 - y0 - 80);
+    g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 3; g.setLineDash([7, 7]); g.beginPath(); g.arc(x, y, r * 1.2, 0, TAU); g.stroke(); g.setLineDash([]);
+  }
+}
+function inside(t) {
+  const c = coldK(t), ph = phi(t), sag = 150 * c, z = 1 + 0.05 * Math.sin(t * 0.6);
+  g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
+  g.fillStyle = rad(540, 960, 100, 1200, [[0, '#1C1E26'], [1, '#07080B']]); g.fillRect(-100, -100, 1280, 2120);
+  // plafond : intérieur de la bande de roulement (caoutchouc, nervures) ; il s'affaisse au froid
+  const top = x => 520 + sag * Math.sin(Math.PI * cl((x + 100) / 1280)) + 6 * Math.sin(x * 0.05);
+  g.fillStyle = lin(0, 200, 0, 700, [[0, '#0A0B0E'], [1, '#2A2C33']]); g.beginPath(); g.moveTo(-100, -100); for (let x = -100; x <= 1180; x += 20) g.lineTo(x, top(x)); g.lineTo(1180, -100); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 4; for (let k = 0; k < 12; k++) { const x = -60 + k * 110; g.beginPath(); g.moveTo(x, top(x) - 120); g.lineTo(x + 30, top(x + 30) - 4); g.stroke(); }
+  // sol : la jante, métal
+  g.fillStyle = lin(0, 1440, 0, 1700, [[0, '#8C949E'], [0.2, '#5C636D'], [1, '#2A2E35']]); g.fillRect(-100, 1440, 1280, 700);
+  g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(-100, 1440, 1280, 6);
+  // chocs contre le plafond quand l'air est chaud (« pushing hard »)
+  const hot = 1 - c;
+  for (let k = 0; k < 10; k++) { const ph2 = (t * (2 + 2 * hot) + rnd(k)) % 1, x = rnd(k + Math.floor(t * (2 + 2 * hot) + rnd(k)) * 7) * 1080; if (hot < 0.2) continue;
+    g.strokeStyle = `rgba(255,190,110,${0.6 * hot * (1 - ph2)})`; g.lineWidth = 4; g.beginPath(); g.arc(x, top(x), 20 + 60 * ph2, 0.1, Math.PI - 0.1); g.stroke(); }
+  molecules(t, 20, 1060, 620 + sag * 0.9, 1420, 90, 14, 1 - c, ph);
+  g.restore();
+  if (NOTXT) return;
+  // calendrier qui tourne : AUG → DEC
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const flip = ss(T.dec - 0.1, T.dec + 0.35, t), month = flip < 0.5 ? 'AUG' : 'DEC', sq = Math.abs(Math.cos(flip * Math.PI));
+  g.save(); g.translate(230, 300); g.scale(1, sq); rr(-120, -110, 240, 220, 26, '#F5F1E6'); rr(-120, -110, 240, 66, 26, '#D8473A'); g.fillStyle = '#D8473A'; g.fillRect(-120, -60, 240, 16);
+  g.font = '900 96px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1E2433'; g.fillText(month, 0, 40); g.restore();
+  // température
+  const F = Math.round(lerp(85, 5, ss(T.dec, T.colder + 0.6, t))), Cc = Math.round((F - 32) * 5 / 9);
+  pill(`${F} °F · ${Cc < 0 ? '−' : ''}${Math.abs(Cc)} °C`, 230, 470, 1, heat(1 - ss(T.dec, T.colder + 0.6, t)));
+  // manomètre : 35 → 27 PSI ; à chaque dizaine de degrés, un PSI s'en va (règle AAA)
+  const psi = lerp(35, 27, ss(T.dec, T.colder + 0.6, t)), gx = 820, gy = 330;
+  g.save(); shadow(30, 'rgba(0,0,0,0.6)'); g.fillStyle = '#F5F1E6'; g.beginPath(); g.arc(gx, gy, 170, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = '#1E2433'; g.lineWidth = 5; g.beginPath(); g.arc(gx, gy, 150, Math.PI * 0.75, Math.PI * 2.25); g.stroke();
+  for (let p = 20; p <= 40; p += 1) { const a = Math.PI * 0.75 + (p - 20) / 20 * Math.PI * 1.5, L = p % 5 ? 14 : 26; g.lineWidth = p % 5 ? 3 : 5; g.beginPath(); g.moveTo(gx + Math.cos(a) * 150, gy + Math.sin(a) * 150); g.lineTo(gx + Math.cos(a) * (150 - L), gy + Math.sin(a) * (150 - L)); g.stroke(); }
+  g.strokeStyle = '#D8473A'; g.lineWidth = 14; g.beginPath(); g.arc(gx, gy, 132, Math.PI * 0.75, Math.PI * 0.75 + 6.25 / 20 * Math.PI * 1.5); g.stroke();
+  const na = Math.PI * 0.75 + (psi - 20) / 20 * Math.PI * 1.5; g.strokeStyle = '#1E2433'; g.lineWidth = 8; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + Math.cos(na) * 128, gy + Math.sin(na) * 128); g.stroke();
+  g.fillStyle = '#1E2433'; g.beginPath(); g.arc(gx, gy, 14, 0, TAU); g.fill();
+  g.font = '900 58px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText(`${Math.round(psi)}`, gx, gy + 72); g.font = '700 26px Inter, Arial, sans-serif'; g.fillText('PSI', gx, gy + 112);
+  g.restore();
+  // « about one PSI for every ten degrees » : une échelle descend, chaque cran retire un PSI
+  const ra = ss(T.about - 0.2, T.about + 0.1, t) * (1 - ss(T.drive - 0.5, T.drive - 0.25, t));
+  if (ra > 0.01) { g.save(); g.globalAlpha = ra; rr(140, 640, 800, 120, 30, 'rgba(10,14,26,0.85)');
+    g.font = '800 54px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#8FD6FF'; g.fillText('−10 °F', 380, 702); g.fillStyle = CREAM; g.fillText('=', 540, 702); g.fillStyle = AMBER; g.fillText('−1 PSI', 700, 702); g.restore(); }
+}
+
+// ================================================================== plan : on roule, le pneu chauffe, le voyant s'éteint
+function road(t) {
+  const sc = t * 2600;
+  g.fillStyle = lin(0, 0, 0, 1100, [[0, '#7E90B8'], [1, '#E8D2C4']]); g.fillRect(-100, -100, 1280, 1300);
+  for (let i = -1; i < 8; i++) { const x = ((i * 300 - sc * 0.15) % 2400 + 2400) % 2400 - 300; g.fillStyle = 'rgba(70,74,100,0.5)'; g.fillRect(x, 900, 200, 200); g.fillStyle = '#EEF2F8'; g.fillRect(x - 10, 885, 220, 20); }
+  g.fillStyle = '#EDF1F7'; g.fillRect(-100, 1080, 1280, 120);
+  g.fillStyle = '#3A3F4E'; g.fillRect(-100, 1200, 1280, 900);
+  g.fillStyle = 'rgba(255,255,255,0.5)'; for (let k = 0; k < 8; k++) { const x = ((k * 360 - sc) % 2880 + 2880) % 2880 - 400; g.fillRect(x, 1760, 220, 14); }
+  for (let k = 0; k < 30; k++) { const y = 1220 + rnd(k) * 800, x = ((rnd(k + 1) * 1600 - sc * (0.8 + rnd(k + 2))) % 1600 + 1600) % 1600 - 200; g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(x, y, 160 + 200 * rnd(k + 3), 3); }
+  // la roue qui tourne, en transparence : les molécules se réchauffent
+  const R = 330, cx = 540, cy = 1230 - R + 330 * 0;
+  const wy = 1520 - R;
+  g.fillStyle = 'rgba(20,22,30,0.85)'; g.beginPath(); g.roundRect(-200, wy - R - 120, 1480, 300, 50); g.fill();
+  g.fillStyle = '#121419'; g.beginPath(); g.arc(cx, wy, R, 0, TAU); g.fill();
+  const hk = 1 - coldK(t), ph = phi(t);
+  g.save(); g.beginPath(); g.arc(cx, wy, R - 14, 0, TAU); g.arc(cx, wy, R * 0.6, 0, TAU, true); g.clip();
+  g.fillStyle = 'rgba(30,60,110,0.35)'; g.fillRect(cx - R, wy - R, 2 * R, 2 * R);
+  molecules(t, cx - R, cx + R, wy - R, wy + R, 70, 10, hk, ph, Math.round(10 * ss(T.missing - 0.4, T.missing, t)));
+  g.restore();
+  shadow(20, heat(hk, 0.9)); g.strokeStyle = heat(hk, 0.9); g.lineWidth = 6; g.beginPath(); g.arc(cx, wy, R - 8, 0, TAU); g.stroke(); noShadow();
+  g.save(); g.translate(cx, wy); g.rotate(t * 9); g.fillStyle = '#8C939B'; g.beginPath(); g.arc(0, 0, R * 0.58, 0, TAU); g.fill(); g.fillStyle = '#3A3F46'; g.beginPath(); g.arc(0, 0, R * 0.5, 0, TAU); g.fill();
+  for (let k = 0; k < 5; k++) { g.save(); g.rotate(k * TAU / 5); g.fillStyle = '#D5DAE0'; g.beginPath(); g.moveTo(-14, -20); g.lineTo(-26, -R * 0.5); g.lineTo(26, -R * 0.5); g.lineTo(14, -20); g.fill(); g.restore(); }
+  g.restore();
+  for (let k = 0; k < 14; k++) { const ph2 = (t * 3 + rnd(k)) % 1; g.fillStyle = `rgba(250,252,255,${0.8 * (1 - ph2)})`; g.beginPath(); g.arc(cx - R * 0.8 - ph2 * 300, wy + R - 10 - 120 * ph2 * (1 - ph2) * rnd(k + 1) * 3, 5 + 8 * ph2, 0, TAU); g.fill(); }
+  // médaillon du tableau de bord : le voyant s'éteint
+  g.save(); shadow(30, 'rgba(0,0,0,0.6)'); g.fillStyle = '#0C0E13'; g.beginPath(); g.arc(820, 330, 150, 0, TAU); g.fill(); noShadow();
+  g.strokeStyle = 'rgba(160,170,190,0.4)'; g.lineWidth = 4; g.beginPath(); g.arc(820, 330, 150, 0, TAU); g.stroke(); g.restore();
+  const on = 1 - ss(T.off - 0.05, T.off + 0.15, t);
+  tpmsIcon(820, 330, 0.6, 1, on * (0.75 + 0.25 * Math.sin(t * 5))); if (on < 1) tpmsIcon(820, 330, 0.6, 1 - on, 0);
+  if (!NOTXT) { const a = ss(T.missing - 0.2, T.missing + 0.1, t); if (a > 0.01) pill('AIR STILL MISSING', 540, 640, a, '#FF7A5A'); }
+}
+
+// ================================================================== plan : le geste, à froid, avant de rouler
+function gauge(t) {
+  const fill = ss(T.top - 0.1, T.top + 0.7, t), z = 1 + 0.06 * ss(T.check, T.q, t);
+  g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#33405F'], [1, '#141823']]); g.fillRect(-100, -100, 1280, 2120);
+  g.fillStyle = '#16181D'; g.beginPath(); g.arc(220, 1180, 900, 0, TAU); g.fill();                        // flanc du pneu en très gros plan
+  g.fillStyle = lin(0, 900, 0, 1500, [[0, '#B6BCC4'], [1, '#5E646C']]); g.beginPath(); g.arc(220, 1180, 560, 0, TAU); g.fill();
+  g.fillStyle = '#2E3238'; g.beginPath(); g.arc(220, 1180, 500, 0, TAU); g.fill();
+  for (let k = 0; k < 5; k++) { g.save(); g.translate(220, 1180); g.rotate(k * TAU / 5 + 0.3); g.fillStyle = lin(0, -500, 0, 0, [[0, '#E2E6EA'], [1, '#8C939B']]); g.beginPath(); g.moveTo(-50, -80); g.lineTo(-100, -490); g.lineTo(100, -490); g.lineTo(50, -80); g.fill(); g.restore(); }
+  g.save(); g.translate(220, 1180); g.fillStyle = 'rgba(200,206,214,0.55)'; g.font = '800 54px Inter, Arial, sans-serif'; g.textAlign = 'center'; const word = 'MAX PRESS 51 PSI · WINTER'; for (let i = 0; i < word.length; i++) { g.save(); g.rotate(-1.15 + i * 0.045); g.fillText(word[i], 0, -760); g.restore(); } g.restore();
+  g.fillStyle = 'rgba(240,248,255,0.85)'; for (let k = 0; k < 40; k++) { const a = -0.9 + rnd(k) * 1.6, r = 600 + rnd(k + 1) * 280; g.fillRect(220 + Math.cos(a) * r, 1180 + Math.sin(a) * r, 6, 6); }
+  // valve et manomètre crayon / embout de gonflage
+  g.save(); g.translate(700, 900); g.rotate(-0.5); rr(-22, -10, 44, 120, 10, '#1B1D22');
+  if (t < T.top - 0.1) { rr(-34, -330, 68, 320, 18, '#C9CED4'); rr(-20, -330 - 120 * cl((t - T.check) / 0.6), 40, 120, 6, '#F5F1E6'); }
+  else { rr(-40, -260, 80, 250, 20, '#2B2F3A'); g.strokeStyle = '#1B1D22'; g.lineWidth = 26; g.beginPath(); g.moveTo(0, -260); g.quadraticCurveTo(80, -600, 400, -700); g.stroke();
+    for (let k = 0; k < 6; k++) { const ph = (t * 2 + k / 6) % 1; g.strokeStyle = `rgba(200,230,255,${0.6 * (1 - ph)})`; g.lineWidth = 4; g.beginPath(); g.arc(0, -40 + 0 * ph, 30 + 60 * ph, -2.6, -0.5); g.stroke(); } }
+  g.restore();
+  g.restore();
+  if (NOTXT) return;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const psi = Math.round(lerp(27, 35, fill));
+  g.save(); shadow(30, 'rgba(0,0,0,0.5)'); rr(560, 260, 400, 200, 30, 'rgba(10,14,26,0.9)'); noShadow();
+  g.font = '900 96px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = fill > 0.98 ? '#5BD38A' : AMBER; g.fillText(`${psi} PSI`, 760, 340);
+  g.font = '700 34px Inter, Arial, sans-serif'; g.fillStyle = '#8FD6FF'; g.fillText('COLD · BEFORE DRIVING', 760, 415); g.restore();
+}
+
+// ================================================================== sous-titres et question finale
+function captions(t) {
+  if (NOTXT) return;
+  const groups = []; let cur = [];
+  MOTS.forEach((m, i) => { cur.push(i); if (/[.,?!:]$/.test(m[2]) || cur.length >= 3) { groups.push(cur); cur = []; } });
+  if (cur.length) groups.push(cur);
+  const gi = groups.findIndex((gr, k) => t >= W(gr[0]) - 0.05 && (k + 1 >= groups.length || t < W(groups[k + 1][0]) - 0.05));
+  if (gi < 0 || t > E(MOTS.length - 1) + 0.6) return;
+  const gr = groups[gi];
+  g.setTransform(1, 0, 0, 1, 0, 0); g.font = '800 66px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const words = gr.map(i => MOTS[i][2]), widths = words.map(s => g.measureText(s).width), sp = 20, tot = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  let x = 540 - tot / 2; const y = 1560;
+  rr(x - 34, y - 62, tot + 68, 124, 30, 'rgba(10,14,26,0.66)');
+  words.forEach((s, k) => { const i = gr[k], on = t >= W(i) - 0.03 && t < E(i) + 0.08;
+    if (on) rr(x - 14, y - 46, widths[k] + 28, 92, 18, '#FFC21A');
+    g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = on ? 0 : 16; g.fillStyle = on ? '#141A28' : '#FFFFFF'; g.fillText(s, x, y); noShadow();
+    x += widths[k] + sp; });
+}
+
+window.draw = function (t) {
+  drawChain(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!NOTXT) { const a = ss(T.lying + 0.1, T.lying + 0.3, t) * (1 - ss(T.trial - 0.4, T.trial - 0.2, t)); if (a > 0.01) pill('"It\'s lying."', 540, 760, a, CREAM); }
+  captions(t);
+};
+window.timeline = function () {
+  return { light: [T.light], lying: [T.lying], trial: [T.trial], aug: [T.aug], hard: [T.hard], dec: [T.dec], colder: [T.colder], about: [T.about],
+    drive: [T.drive], warmup: [T.warmup], off: [T.off], missing: [T.missing], verdict: [T.verdict], right: [T.right], check: [T.check], top: [T.top], q: [T.q],
+    tr: SC.slice(0, -1).map(s => s[1] - TR / 2), end: [VOIX.dur] };
+};
+{ const brut = window.timeline; window.timeline = () => ({ events: Object.entries(brut()).flatMap(([name, ts]) => ts.map(t => ({ name, t }))) }); }
+</script></body></html>
