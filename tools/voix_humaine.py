@@ -16,6 +16,7 @@ import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from style_script import phrases, recap_trois, SIGNAUX  # noqa: E402
 
+NEG = next(m for m, nom in SIGNAUX if nom.startswith("parallélisme"))
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANTI = {
     "I / my": r"\bI\b|\bI'm\b|\bmy\b",
@@ -45,7 +46,7 @@ def main():
     for c in ("V", "F"):
         T = [t for k, t in corpus if k == c]
         rec = sum(1 for t in T if recap_trois(phrases(t)))
-        neg = sum(1 for t in T if re.search(SIGNAUX[0][0], t, re.I))
+        neg = sum(1 for t in T if re.search(NEG, t, re.I))
         print(f"{c} : {len(T)} Reels, récapitulatif en trois temps {rec}, parallélisme négatif {neg}")
     nous = []
     for d in sorted(glob.glob(f"{RACINE}/episodes/en_ep1[0-2]*/")):
