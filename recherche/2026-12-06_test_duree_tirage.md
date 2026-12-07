@@ -19,6 +19,8 @@ Réserve (remplacement, dans l'ordre) : route inondée (30 cm d'eau qui court) ;
 ## Suivi
 | Jour | Reel | Bras | Durée export | Heure de sortie | IG H+24 | FB H+24 | FB dernier relevé |
 |---|---|---|---|---|---|---|---|
+| 7/12 | en_ep124_coatharness (manteau sous le harnais) | L | 50,7 s | 14:30 | | | |
+| 7/12 | en_ep125_wheeldistance (siège trop près du volant) | C | 27,1 s | 17:30 | | | |
 
 Un jour manqué (film sous la barre, source non confirmée) décale la paire entière au jour suivant : les deux Reels d'une paire sortent toujours le même jour.
 Verdict : `2026-12-06_test_duree_5_contre_5.md`, section « Mesure et verdict », après le H+24 de la 10e sortie.
