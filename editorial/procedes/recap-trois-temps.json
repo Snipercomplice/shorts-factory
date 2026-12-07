@@ -1,0 +1,32 @@
+{
+ "id": "recap-trois-temps",
+ "nom": "Récapitulatif en trois temps pour finir : la fin sonne IA",
+ "type": "piege",
+ "etapes": [
+  5
+ ],
+ "fonction": "Une dernière phrase faite de trois morceaux symétriques (« Pipe first, then engine, then kids. ») : l'oreille reconnaît le gabarit d'une machine, et le spectateur sait que c'est fini.",
+ "quand": "Avant la voix : python3 tools/style_script.py episodes/<id> --strict le bloque dans le dernier tiers du script.",
+ "eviter": "« Coat off, straps snug, coat on top. » ; « Seatbelt, window, out. » ; à la place : une consigne concrète, puis une phrase qui retourne l'ouverture ou une phrase coupée qui reboucle.",
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "negatif",
+  "confiance": 0.4,
+  "resume": "Skill anti-ai-writing (content-skills) : rule of three et parallélisme symétrique = tics d'IA ; h 7/12 : « ça fait IA donc le skill a raison ». Chez les autres comptes (65 Reels du 6/12) : 6 ratées sur 27 contre 3 virales sur 29, petit effectif.",
+  "sources": [
+   "editorial/voix_humaine.md",
+   "recherche/2026-12-06_recit_phrases_montage.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep123_shovelco",
+   "en_ep124_coatharness"
+  ],
+  "sans": [],
+  "complet": false
+ },
+ "decision_h": "h 7/12 : « applique tout ça, et pour le 2, oui, ça fait IA donc le skill a raison »",
+ "statut": "actif",
+ "maj": "2026-12-07"
+}

@@ -12,7 +12,12 @@ Mesures (repères tirés de 65 Reels d'autres comptes transcrits le 6/12, recher
     (méta-audit : aucun de nos Reels au-delà de 45 s, 32-45 s : 1 percée sur 8), le nombre de mots est affiché seulement ;
   - part de phrases ouvertes par un lien de cause (so, but, because, now, then, and, when, until, if) : affichée, sans seuil ;
   - liste noire de tics (0 occurrence) : « right? », « anyone would », « here's the thing », « it's not X, it's Y »,
-    fragments « Same X. », adjectifs en trois séparés par des virgules.
+    fragments « Same X. », adjectifs en trois séparés par des virgules, récapitulatif en trois temps à la fin
+    (« Pipe first, then engine, then kids. » : tic d'IA d'après le skill anti-ai-writing, h 7/12 « ça fait IA donc le
+    skill a raison » ; 6 ratées sur 27 contre 3 virales sur 29 chez les autres, editorial/voix_humaine.md) ;
+  - signaux, sans blocage (h 7/12) : parallélisme négatif sous toutes ses formes (« aren't X, they're Y »,
+    « isn't X. It's Y », « everyone does X… but ») : 12 virales sur 29 l'ont, il passe si Y est concret
+    (un objet, un chiffre, un mécanisme) et sonne creux sinon ; on relit Y à la main.
 Les trois premiers seuils sont des repères, pas des verrous : howitactually perce (×60) avec 24 % de fragments
 (format duel en rafale), et nos câbles (23 857 vues) ratent les trois. Seuls les tics bloquent en --strict.
 Ne mesure ni le sens ni la chaîne de causes : la relecture « donc / mais devant chaque phrase » reste à faire à la main.
@@ -26,8 +31,28 @@ NOIRE = [
     (r"\bhere'?s the thing\b", "« here's the thing »"),
     (r"\b(it|that)'?s not [^.,;!?]{1,40}[,.;] (it|that)'?s\b", "« it's not X, it's Y »"),
     (r"(^|[.!?]\s+)same \w+\.", "fragment « Same X. »"),
+    (r"\b(\w+)\. And \1\b", "répétition « X. And X. »"),
     (r"\b(\w+er|\w+ier), (\w+er|\w+ier),? (and )?(\w+er|\w+ier)\b", "adjectifs en trois"),
 ]
+
+
+SIGNAUX = [
+    (r"\b(isn't|aren't|wasn't|weren't|doesn't|don't|didn't|is not|are not|not)\b[^.!?]{1,60}[,.;]\s*(it's|it is|they're|that's|he's|she's|you're|it|they)\b", "parallélisme négatif"),
+    (r"\b(everyone|everybody|most people|most drivers|you'd think|you think)\b[^.!?]{0,80}[.!?,]\s*(but|actually)\b", "« tout le monde pense X… mais »"),
+]
+
+
+def recap_trois(P):
+    """Phrases du dernier tiers faites d'au moins trois éléments courts (≤ 3 mots) séparés par des virgules."""
+    trouve = []
+    for p in P[int(len(P) * 0.6):]:
+        corps = re.sub(r"(\d)\s*,\s*(\d)", r"\1\2", p.rstrip(".!?…"))
+        if re.search(r"\b(but|because|so|and|until)$", corps, re.I):
+            continue  # phrase coupée qui reboucle, pas un récapitulatif
+        morceaux = [m.strip() for m in corps.split(",") if m.strip()]
+        if len(morceaux) >= 3 and all(len(m.split()) <= 3 for m in morceaux):
+            trouve.append(p)
+    return trouve
 
 
 def phrases(texte):
@@ -40,12 +65,14 @@ def mesurer(texte):
     L = [len(p.split()) for p in P]
     debuts = [re.sub(r"[^a-z']", "", p.split()[0].lower()) for p in P if p.split()]
     tics = [nom for motif, nom in NOIRE for _ in re.finditer(motif, texte, re.I)]
+    tics += [f"récapitulatif en trois temps : « {p} »" for p in recap_trois(P)]
+    signaux = [(nom, m.group(0)) for motif, nom in SIGNAUX for m in re.finditer(motif, texte, re.I)]
     return {
         "mots": sum(L), "phrases": len(P),
         "fragments": sum(1 for x in L if x <= 3) / max(1, len(P)),
         "ecart": st.pstdev(L) if L else 0.0,
         "liens": sum(1 for d in debuts if d in LIENS) / max(1, len(P)),
-        "tics": tics,
+        "tics": tics, "signaux": signaux,
         "courtes": [p for p in P if len(p.split()) <= 3],
     }
 
@@ -67,6 +94,8 @@ def main():
     print(f"  phrases ouvertes par un lien (so, but, because, now…) : {m['liens']:.0%}")
     ok = not m["tics"]; rates += [] if ok else ["tics"]
     print(f"  tics : {', '.join(m['tics']) if m['tics'] else 'aucun'} {'ok' if ok else 'RATÉ'}")
+    for nom, extrait in m["signaux"]:
+        print(f"  signal (relire : Y est-il concret ?) : {nom} : « {extrait} »")
     if "--strict" in sys.argv and "tics" in rates:
         sys.exit(1)
 

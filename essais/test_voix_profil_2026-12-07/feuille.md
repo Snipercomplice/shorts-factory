@@ -1,0 +1,13 @@
+# Test à l'aveugle : quel texte sonne le moins IA ? (7/12/2026)
+
+Même sujet (manteau sous le harnais, mêmes faits, même source), deux textes écrits aux règles du 7/12. L'un suit en plus le profil de voix `editorial/voix_humaine.md`, l'autre non. Lequel est lequel : `cle.json`, à n'ouvrir qu'après avoir répondu.
+
+Question pour h : **lequel des deux sonne le moins IA ?** (X, Y, ou « pareil »). Une phrase sur ce qui gêne dans l'autre aide à corriger le profil.
+
+Pronostic de Claude, écrit avant la réponse : h préfère le texte au profil, sans certitude (confiance 0,6). Si h choisit l'autre ou répond « pareil », le profil n'apporte rien à l'oreille : on le garde comme liste d'anti-voix seulement.
+
+## X
+You zip your daughter into her puffy coat, lift her into the car seat, and pull the harness until it won't give another inch. It feels tight. Here's the catch: most of what you just squeezed is air. That coat is mostly trapped air, so the straps are really pressing on fluff. In a crash, that fluff is crushed flat in a split second, and the strap that felt snug suddenly hangs loose across her chest. A small child can slip right through that gap and out of the seat. The American Academy of Pediatrics warns parents about exactly this, and its rule is short: no bulky coats under the harness. Try it tonight in the driveway. Buckle her in with the coat on, then take the coat off and buckle her again without touching the straps. Pinch the strap at her shoulder. If you can grab a fold, that's the slack the coat was hiding. Dress her in thin layers, pull the harness snug against her, and lay the coat on backwards over the straps like a blanket. The coat that made her look the safest was what kept the straps loose.
+
+## Y
+It's freezing, so you zip your little one into the puffy coat and pull the harness until it feels snug. But that snug feeling comes from the coat, because the straps are pressing on the air trapped in all that padding. In a crash, the padding flattens in an instant, so the straps you tightened suddenly hang loose. Now there's a gap under the harness, and a small child can slide out through it and be thrown from the seat. The American Academy of Pediatrics says it plainly: no bulky coats or snowsuits under a car seat harness. So buckle your kid in, then pinch the strap at the shoulder. If you can grab a fold of webbing, it's too loose. To keep them warm, dress them in thin layers, tighten the harness, then lay the coat over the straps backwards or tuck a blanket on top. Tonight, try the pinch test with the coat on and again with it off, and see how much strap you gain. The coat that makes them look the safest is the one hiding the slack.
