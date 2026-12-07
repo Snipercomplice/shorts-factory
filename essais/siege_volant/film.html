@@ -238,7 +238,8 @@ function tick(x, y, a, ok = true) {
 }
 function timer(t, a) {                             // chronomètre au ralenti : 0 → 0,050 s pendant le gonflage
   if (NOTXT || a < 0.01) return;
-  const ms = 50 * bagAt(t);
+  const inf = t < K.so ? ss(K.fires, K.fires + 1.3, t) : ss(K.there + 0.15, K.bursting + 0.4, t);   // le chrono ne recule pas quand le sac se vide
+  const ms = 50 * inf;
   g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalAlpha = a;
   rr(340, 240, 400, 110, 30, 'rgba(14,22,33,0.86)');
   g.font = '800 66px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ms > 49.5 ? ORANGE : CREAM;
@@ -267,8 +268,7 @@ function shot(t) {
     blinkBars(t, ss(K.faster - 0.1, K.faster + 0.2, t));
   } else if (t < K.that) {                           // C : trop près, il frappe la poitrine en pleine explosion
     world(t, camAt(t, K.so, K.that, [640, 930, 1.6 * punch(t, K.so)], [650, 900, 1.75]), { hit: K.hits, ruler: ss(K.chest - 0.1, K.chest + 0.2, t) * (1 - ss(K.there + 0.1, K.there + 0.3, t)), ok: false });
-    timer(t, ss(K.there, K.there + 0.2, t));
-    P('TOO CLOSE', 540, 420, ss(K.hits - 0.05, K.hits + 0.15, t), ORANGE);
+    P('TOO CLOSE', 540, 300, ss(K.hits - 0.05, K.hits + 0.15, t), ORANGE);
   } else if (t < K.ten - 0.05) {                     // D1 : la carte de la NHTSA
     nhtsaCard(t);
   } else if (t < K.slide) {                          // D2 : la règle de 10 pouces, et ce qu'il manque
