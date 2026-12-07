@@ -1,8 +1,8 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (06/12 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (07/12 06:42Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
-Médianes : % regardé 55 %, partages 0.9 ‰ (n = 81).
-Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas encore à l'âge (ep114_bottlepedal, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
+Médianes : % regardé 55 %, partages 1.0 ‰ (n = 85).
+Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 3 pas encore à l'âge (ep118_frozensoda, ep123_shovelco, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
 
 | Épisode | H+ | vues | % regardé | partages ‰ | enreg. ‰ | notes des juges |
 |---|---|---|---|---|---|---|
@@ -18,7 +18,11 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 | ep107_jumpwait | 24 | 23,857 |  | 0.1 | 1.0 |  |
 | ep10_abs | 24 | 2,672 | 61 % | 0.0 | 0.4 | sta 6.1 |
 | ep111_glare | 24 | 2,050 |  | 1.0 | 0.5 |  |
+| ep114_bottlepedal | 24 | 10,710 |  | 13.1 | 0.3 |  |
+| ep116_highbeamsnow | 24 | 1,767 |  | 0.6 | 2.8 |  |
 | ep11_airbag | 24 | 2,854 | 52 % | 1.4 | 0.7 | sta 5.2 pla 9 vid 6 |
+| ep120_idlewarmup | 18 | 2,130 |  | 2.8 | 1.4 |  |
+| ep121_frozenbrake | 17 | 2,126 |  | 3.3 | 0.5 |  |
 | ep12_startstop | 24 | 2,292 | 46 % | 1.3 | 3.5 | sta 4.6 |
 | ep13_tirelight | 24 | 1,836 | 34 % | 0.5 | 1.1 | sta 3.4 vid 6 |
 | ep14_coasting | 24 | 1,820 | 44 % | 3.3 | 2.2 | sta 4.4 |
@@ -114,11 +118,11 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 |---|---|---|---|---|
 | accroche = ? | 18 | 71 % | 3.5 | 2,928 |
 | accroche = A | 10 | 61 % | 2.1 | 2,836 |
-| accroche = S | 53 | 52 % | 1.3 | 2,623 |
+| accroche = S | 57 | 52 % | 1.7 | 2,482 |
 | mascotte = ? | 17 | 71 % | 3.5 | 3,533 |
-| mascotte = non | 56 | 54 % | 1.4 | 2,742 |
+| mascotte = non | 60 | 54 % | 1.8 | 2,648 |
 | mascotte = oui | 8 | 53 % | 1.3 | 2,464 |
-| type = ? | 58 | 57 % | 2.5 | 3,386 |
+| type = ? | 62 | 57 % | 2.6 | 3,295 |
 | type = conseil_saison | 2 | 39 % | 0.8 | 1,884 |
 | type = curiosite | 2 | 45 % | 0.0 | 2,123 |
 | type = danger_corps | 10 | 54 % | 0.4 | 2,144 |
@@ -127,14 +131,14 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 | fin = ? | 18 | 71 % | 3.5 | 2,928 |
 | fin = ancienne | 9 | 46 % | 1.0 | 2,207 |
 | fin = explicite | 18 | 51 % | 1.9 | 2,960 |
-| fin = implicite | 36 | 56 % | 1.3 | 2,904 |
+| fin = implicite | 40 | 56 % | 1.7 | 2,720 |
 | creneau = ? | 17 | 71 % | 3.5 | 3,533 |
-| creneau = A | 9 | 60 % | 2.0 | 4,432 |
-| creneau = B | 12 | 50 % | 0.8 | 2,720 |
+| creneau = A | 11 | 60 % | 2.1 | 3,024 |
+| creneau = B | 13 | 50 % | 2.5 | 3,148 |
 | creneau = C | 11 | 50 % | 1.3 | 2,244 |
-| creneau = H | 32 | 56 % | 1.5 | 2,648 |
+| creneau = H | 33 | 56 % | 1.4 | 2,623 |
 
-**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 397 le 2026-12-06.
+**Abonnés Instagram** (compte entier, dernier relevé de chaque jour ; gagnés = différence avec la veille, jamais attribués à un Reel) : 405 le 2026-12-07.
 - 2026-11-03 : +1 (total 14)
 - 2026-11-04 : +0 (total 14)
 - 2026-11-05 : +1 (total 15)
@@ -168,6 +172,7 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 2 pas enc
 - 2026-12-03 : +4 (total 386)
 - 2026-12-04 : +8 (total 394)
 - 2026-12-05 : +2 (total 396)
-- 2026-12-06 : +1 (total 397)
+- 2026-12-06 : +7 (total 403)
+- 2026-12-07 : +2 (total 405)
 
 <!-- analyste:fin -->
