@@ -1,0 +1,345 @@
+<!doctype html>
+<!-- Reel « le manteau sous le harnais » (en_ep124_coatharness), test de durée 5 contre 5, bras L (45-55 s), paire 1 du 7/12/2026.
+     Un siège auto de profil, la nuit d'hiver, la portière arrière ouverte, la lampe du plafonnier comme seule lumière. L'enfant dort dans
+     son gros manteau ; une main serre le harnais. Rayons X : le harnais serre l'air du manteau. Choc : le rembourrage s'écrase, l'air s'en va,
+     le harnais reste où il était : un vide orange entre la sangle et l'enfant. Fantôme qui glisse entre les sangles. Carte de l'AAP.
+     Test du pincement à l'épaule (un pli = trop lâche). Solution : couches fines, harnais serré (le pincement glisse), manteau à l'envers
+     par-dessus. Fin : on revient au gros manteau (boucle).
+     Source : American Academy of Pediatrics, HealthyChildren.org, « Winter Car Seat Safety Tips » (lu le 7/12/2026).
+     Rendu : node tools/rendu_html.mjs essais/manteau_harnais/film.html muet.mp4 --timeline essais/manteau_harnais/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+const MOTS = VOIX.mots, W = i => MOTS[i][0], E = i => MOTS[i][1];
+window.DUR = VOIX.dur;
+const NOTXT = !!window.NOTXT;
+const K = {
+  zip: W(4), coat: W(12), buckle: W(14), snug: W(22), but: W(23), kid: W(30), air: W(35), coat2: W(38),
+  because: W(39), crash: W(42), flattens: W(47), snug2: W(55), loose: W(58), now: W(59), gap: W(62), slip: W(71), thrown: W(78), seat: W(81),
+  that: W(82), aap: W(88), no: W(92), bulky: W(93), so: W(100), pinch: W(107), shoulder: W(112), grab: W(117), fold: W(119), too: W(121),
+  and: W(123), thin: W(130), harness: W(133), snug3: W(134), coat3: W(137), backwards: W(139), blanket: W(145), top: W(147),
+  r1: W(148), r2: W(150), r3: W(152), cozy: W(155), looser: W(164),
+};
+const AMBER = '#FFB21A', AIR = [150, 220, 255], GAPC = ORANGE;
+const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const drift = (t, a, b, c0, c1) => { const u = ss(a, b, t); return [lerp(c0[0], c1[0], u), lerp(c0[1], c1[1], u), lerp(c0[2], c1[2], u)]; };
+const punch = (t, t0) => 1 + 0.05 * (1 - ss(t0, t0 + 0.4, t));
+
+// ------------------------------------------------------------------ état du monde, en fonction du temps
+// puff : épaisseur du manteau (1 = doudoune, 0 = rien) ; set : épaisseur sur laquelle le harnais a été serré ; slack : mou du harnais
+function puffAt(t) {
+  if (t < K.flattens) return 1;
+  if (t < K.and) return lerp(1, 0.12, ss(K.flattens, K.flattens + 0.45, t));            // le rembourrage s'écrase, il ne revient pas
+  if (t < K.r1) return 0.12;                                                              // couches fines
+  if (t < K.cozy) return 0.12;
+  return 1;
+}
+function setAt(t) {
+  if (t < K.thin) return 1;                                                               // serré sur le manteau
+  if (t < K.cozy) return lerp(1, 0.12, ss(K.harness - 0.1, K.snug3 + 0.4, t));           // resserré sur les couches fines
+  return 1;
+}
+const coatOver = t => t >= K.coat3 && t < K.cozy ? ss(K.coat3 - 0.1, K.backwards + 0.5, t) : 0;   // manteau à l'envers par-dessus
+const tighten = t => t < K.snug ? ss(K.buckle - 0.2, K.snug + 0.1, t) : 1;              // la main tire la sangle d'ajustement
+const xray = t => {
+  if (t >= K.but && t < K.that) return ss(K.but, K.but + 0.5, t);
+  if (t >= K.looser - 0.2 && t < VOIX.dur) return 0.75 * ss(K.looser - 0.2, K.looser + 0.3, t);
+  return 0;
+};
+const shake = t => { const j = jolt(t, K.crash, 22, 46, 6); return t > K.crash - 0.01 && t < K.crash + 1.2 ? j : 0; };
+
+// ------------------------------------------------------------------ décor : habitacle arrière, portière ouverte, nuit de neige
+const FL = Array.from({ length: 180 }, (_, i) => [rnd(i), rnd(i + 500), 0.3 + rnd(i + 900)]);
+function interior(t) {
+  // nuit dehors dans l'ouverture de la portière (à gauche), habitacle sombre éclairé par le plafonnier
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0A1430'], [0.6, '#132452'], [1, '#1B2C5E']]); g.fillRect(-600, -400, 2300, 2800);
+  // la rue : maisons et neige au sol, vues par la portière
+  g.fillStyle = '#0D1838'; for (const [x, w, h] of [[-420, 260, 240], [-150, 200, 300], [80, 230, 210]]) { g.fillRect(x, 1260 - h, w, h + 40); g.beginPath(); g.moveTo(x - 20, 1260 - h); g.lineTo(x + w / 2, 1260 - h - 110); g.lineTo(x + w + 20, 1260 - h); g.fill(); }
+  for (const [x, y] of [[-370, 1100], [-90, 1020], [130, 1120], [-250, 1100]]) { g.fillStyle = 'rgba(255,190,110,0.85)'; g.fillRect(x, y, 34, 40); }
+  g.fillStyle = '#C9D6EE'; g.fillRect(-600, 1260, 900, 900);
+  for (const [x, y, d] of FL) { const yy = ((y * 1500 + t * 160 * d) % 1500) + 300, xx = ((x * 900 + t * 30 * d + 20 * Math.sin(t + x * 10)) % 900) - 600;
+    g.fillStyle = `rgba(235,242,255,${0.5 + 0.4 * d})`; g.beginPath(); g.arc(xx, yy, 3 + 4 * d, 0, TAU); g.fill(); }
+  // montant de la portière et habitacle
+  g.fillStyle = '#151A24'; g.fillRect(250, -400, 1500, 2800);
+  g.fillStyle = lin(230, 0, 300, 0, [[0, '#262C38'], [1, '#141821']]); g.fillRect(232, -400, 70, 2800);
+  // banquette de la voiture (dossier et assise)
+  g.fillStyle = lin(0, 300, 0, 1500, [[0, '#2A303C'], [1, '#1C212B']]); rr(300, 300, 1400, 1150, 60, g.fillStyle);
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 6; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(300, 520 + k * 230); g.lineTo(1700, 520 + k * 230); g.stroke(); }
+  g.fillStyle = lin(0, 1380, 0, 1700, [[0, '#2E3542'], [1, '#161A22']]); rr(250, 1380, 1500, 400, 50, g.fillStyle);
+  // vitre arrière : neige qui tombe, lueur froide
+  rr(820, -60, 520, 330, 40, lin(0, -60, 0, 270, [[0, '#1A2C5C'], [1, '#2B427A']]));
+  for (const [x, y, d] of FL.slice(0, 60)) { const yy = ((y * 330 + t * 120 * d) % 330) - 60, xx = 820 + x * 520; g.fillStyle = `rgba(230,240,255,${0.6 * d})`; g.fillRect(xx, yy, 4, 4); }
+}
+function domeLight(t) {                               // le plafonnier : la seule source, au-dessus de l'enfant
+  g.save(); g.globalCompositeOperation = 'lighter';
+  g.fillStyle = rad(600, 260, 20, 1100, [[0, 'rgba(255,214,150,0.38)'], [0.35, 'rgba(255,190,120,0.16)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(-600, -400, 2400, 2800);
+  g.restore();
+  rr(520, 180, 160, 50, 25, '#FFE8B8');
+}
+
+// ------------------------------------------------------------------ le siège auto et l'enfant, de profil (tourné vers la droite)
+const BACKX = 392;                                   // le dos de l'enfant contre la coque
+const CHEST = 510;                                   // l'avant du torse, sans manteau
+const COATD = 118;                                   // épaisseur avant de la doudoune
+function shell() {
+  // coque du siège auto : dossier un peu incliné, joues latérales, assise
+  g.save();
+  const p = new Path2D(); p.moveTo(330, 470); p.quadraticCurveTo(330, 420, 380, 410); p.lineTo(470, 410); p.quadraticCurveTo(505, 414, 500, 450);
+  p.lineTo(470, 1170); p.lineTo(760, 1200); p.quadraticCurveTo(800, 1210, 790, 1260); p.lineTo(770, 1330); p.quadraticCurveTo(760, 1360, 720, 1360);
+  p.lineTo(330, 1360); p.quadraticCurveTo(290, 1350, 292, 1300); p.closePath();
+  g.fillStyle = lin(290, 0, 800, 0, [[0, '#3B414D'], [0.5, '#4B5260'], [1, '#353B46']]); g.fill(p);
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 8; g.stroke(p);
+  // rembourrage intérieur
+  rr(352, 450, 70, 760, 30, '#2B303A');
+  g.fillStyle = 'rgba(255,255,255,0.06)'; for (let k = 0; k < 6; k++) rr(360, 480 + k * 120, 54, 80, 20, g.fillStyle);
+  // fentes du harnais
+  for (const y of [770, 830]) rr(395, y - 9, 26, 18, 6, '#111318');
+  g.restore();
+}
+function kid(t, o = {}) {
+  const pf = o.puff ?? puffAt(t), xr = o.xray ?? xray(t), cf = CHEST + COATD * pf;
+  const sh = shake(t), ghost = o.ghost || 0;
+  g.save(); g.translate(sh, 0);
+  // jambes (pantalon de neige) et bottes, posées sur l'assise
+  g.fillStyle = '#2E4A6B'; g.beginPath(); g.moveTo(430, 1150); g.lineTo(700, 1170); g.quadraticCurveTo(735, 1180, 732, 1220); g.lineTo(745, 1400); g.lineTo(670, 1405); g.lineTo(660, 1250); g.lineTo(430, 1250); g.closePath(); g.fill();
+  rr(650, 1380, 120, 64, 28, '#1C2433'); rr(650, 1380, 120, 18, 9, '#3A4458');
+  // corps (sous le manteau) : visible aux rayons X ou quand le manteau est fin
+  const bodyCol = '#7C8DA8';
+  g.fillStyle = bodyCol; g.beginPath(); g.moveTo(BACKX, 800); g.quadraticCurveTo(BACKX + 40, 770, 470, 772); g.quadraticCurveTo(CHEST + 6, 800, CHEST, 880);
+  g.lineTo(CHEST - 6, 1100); g.quadraticCurveTo(CHEST - 10, 1170, 470, 1180); g.lineTo(BACKX, 1180); g.closePath(); g.fill();
+  // le manteau : bandes matelassées, transparentes aux rayons X
+  if (pf > 0.13 || (t >= K.flattens && t < K.and && o.puff === undefined)) {
+    g.save(); g.globalAlpha = 1 - 0.78 * xr;
+    const coat = pf > 0.5 ? '#E8E2D4' : '#E8E2D4';
+    const cp = new Path2D(); cp.moveTo(BACKX - 6, 790); cp.quadraticCurveTo(BACKX + 30, 740 - 30 * pf, 470, 742 - 20 * pf);
+    cp.quadraticCurveTo(cf + 10, 770, cf, 880); cp.quadraticCurveTo(cf + 12, 1000, cf - 4, 1110); cp.quadraticCurveTo(cf - 30, 1200, 470, 1200); cp.lineTo(BACKX - 6, 1200); cp.closePath();
+    g.fillStyle = lin(BACKX, 0, cf, 0, [[0, '#BDB6A6'], [0.6, coat], [1, '#FFFFFF']]); g.fill(cp);
+    g.save(); g.clip(cp); g.strokeStyle = 'rgba(120,110,95,0.45)'; g.lineWidth = 6;
+    for (let k = 0; k < 6; k++) { const y = 820 + k * 66; g.beginPath(); g.moveTo(BACKX, y); g.quadraticCurveTo((BACKX + cf) / 2, y + 18 * pf, cf + 20, y - 6); g.stroke(); }
+    g.restore(); g.restore();
+  }
+  // l'air du manteau, aux rayons X
+  if (xr > 0.02 && pf > 0.14) {
+    for (let k = 0; k < 70; k++) { const u = rnd(k), v = rnd(k + 77), x = CHEST + 8 + u * (cf - CHEST - 12), y = 800 + v * 380 + 6 * Math.sin(t * 3 + k);
+      g.fillStyle = rgb(AIR, 0.7 * xr); g.beginPath(); g.arc(x, y, 5 + 4 * rnd(k + 5), 0, TAU); g.fill(); }
+  }
+  // l'air qui s'échappe quand le manteau s'écrase
+  const esc = ss(K.flattens - 0.1, K.flattens + 0.3, t) * (1 - ss(K.flattens + 0.9, K.flattens + 1.8, t));
+  if (esc > 0.01) for (let k = 0; k < 40; k++) { const u = ((t - K.flattens) * 1.4 + rnd(k)) % 1, y = 800 + rnd(k + 9) * 380;
+    g.fillStyle = rgb(AIR, 0.8 * esc * (1 - u)); g.beginPath(); g.arc(CHEST + 20 + u * 260, y - u * 80 * rnd(k + 2), 6 * (1 - u) + 2, 0, TAU); g.fill(); }
+  // pull fin (couches fines)
+  if (pf <= 0.13 && t >= K.and) { g.fillStyle = '#4A7A9C'; g.beginPath(); g.moveTo(BACKX - 2, 795); g.quadraticCurveTo(BACKX + 40, 762, 470, 764); g.quadraticCurveTo(CHEST + 18, 795, CHEST + 14, 880);
+    g.lineTo(CHEST + 6, 1105); g.quadraticCurveTo(CHEST, 1180, 470, 1188); g.lineTo(BACKX - 2, 1188); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 5; for (let k = 0; k < 8; k++) { g.beginPath(); g.moveTo(BACKX + 10, 820 + k * 45); g.lineTo(CHEST + 4, 820 + k * 45); g.stroke(); } }
+  // bras : manche de doudoune ou de pull, avant-bras sur les genoux
+  const aw = 40 + 34 * pf;
+  const coatArm = pf > 0.13 || (t >= K.flattens && t < K.and && o.puff === undefined);
+  g.strokeStyle = coatArm ? '#D9D2C2' : '#40708F'; g.lineCap = 'round'; g.lineWidth = aw * 2; g.globalAlpha = 1 - 0.7 * xr * (coatArm ? 1 : 0);
+  g.beginPath(); g.moveTo(455, 840); g.quadraticCurveTo(470, 1060, 610, 1120); g.stroke(); g.globalAlpha = 1;
+  rr(600, 1094, 70, 52, 24, '#C41F3A');                 // moufle rouge
+  // tête : bonnet, visage tourné vers la droite, yeux fermés (elle dort)
+  g.fillStyle = '#F2C7A5'; g.beginPath(); g.arc(452, 676, 88, 0, TAU); g.fill();
+  g.fillStyle = '#E8B392'; g.beginPath(); g.arc(533, 690, 14, 0, TAU); g.fill();                         // nez
+  g.fillStyle = 'rgba(232,110,110,0.45)'; g.beginPath(); g.arc(495, 712, 20, 0, TAU); g.fill();           // joue
+  g.strokeStyle = '#3A2A24'; g.lineWidth = 6; g.beginPath(); g.arc(497, 668, 14, 0.2, Math.PI - 0.2); g.stroke();   // œil fermé
+  g.beginPath(); g.arc(505, 728, 9, 0.3, 1.6); g.stroke();
+  g.fillStyle = '#2F5E9E'; g.beginPath(); g.arc(452, 662, 92, Math.PI * 1.02, Math.PI * 2.08); g.closePath(); g.fill();
+  rr(356, 640, 190, 34, 16, '#244C82');
+  g.fillStyle = '#EDE6D6'; g.beginPath(); g.arc(420, 560, 30, 0, TAU); g.fill();
+  if (pf > 0.13) { g.save(); g.globalAlpha = 1 - 0.7 * xr; g.fillStyle = '#E2DBCB'; g.beginPath(); g.ellipse(445, 770, 95, 40, 0, 0, TAU); g.fill(); g.restore(); }   // col de la doudoune
+  // contour du corps aux rayons X (le vrai bord de l'enfant)
+  if (xr > 0.02) { g.strokeStyle = `rgba(255,255,255,${0.9 * xr})`; g.lineWidth = 6; g.setLineDash([16, 12]); g.beginPath(); g.moveTo(470, 772); g.quadraticCurveTo(CHEST + 6, 800, CHEST, 880); g.lineTo(CHEST - 6, 1100); g.stroke(); g.setLineDash([]); }
+  // fantôme : l'enfant qui glisse entre les sangles (ce qui peut arriver)
+  if (ghost > 0.01) {
+    const u = ghost; g.save(); g.globalAlpha = 0.55 * (1 - ss(0.75, 1, u)); g.translate(260 * ss(0, 1, u), -330 * ss(0, 1, u) * ss(0, 1, u)); g.rotate(0.35 * u);
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(452, 676, 88, 0, TAU); g.fill(); rr(400, 760, 130, 420, 60, '#FFFFFF');
+    g.restore();
+    g.strokeStyle = `rgba(255,255,255,${0.5 * (1 - u)})`; g.lineWidth = 6; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(560 + k * 30, 760 + k * 60); g.lineTo(560 + k * 30 + 200 * u, 760 + k * 60 - 260 * u); g.stroke(); }
+  }
+  g.restore();
+}
+function harness(t, o = {}) {
+  const st = o.set ?? setAt(t), pf = o.puff ?? puffAt(t), sh = shake(t);
+  const front = CHEST + COATD * st + 10, body = CHEST + COATD * pf + 4;
+  const loose = Math.max(0, front - body - 14) / COATD;           // vide entre la sangle et l'enfant
+  const sl = (1 - tighten(t)) * 60;                               // mou avant le serrage, au début
+  g.save(); g.translate(sh * 0.6, 0);
+  // le vide, en orange : entre la sangle et ce qu'elle devrait serrer
+  if (loose > 0.05 && (o.showGap ?? true)) {
+    const a = ss(0.05, 0.3, loose) * (o.gapA ?? 1);
+    g.fillStyle = `rgba(255,107,26,${0.42 * a})`; g.beginPath(); g.moveTo(body, 860); g.lineTo(front, 860); g.lineTo(front - 6, 1100); g.lineTo(body - 6, 1100); g.closePath(); g.fill();
+    g.strokeStyle = `rgba(255,107,26,${0.9 * a})`; g.lineWidth = 5; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(body, 860); g.lineTo(body - 6, 1100); g.stroke(); g.setLineDash([]);
+  }
+  // sangle d'épaule : de la fente, par-dessus l'épaule, devant la poitrine, jusqu'à la boucle
+  const sag = sl + (o.sag ?? 0);
+  g.strokeStyle = '#1D2028'; g.lineWidth = 30; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(408, 800); g.quadraticCurveTo(470, 740, front - 20, 820); g.quadraticCurveTo(front + sag * 0.6, 980, front - 6, 1100); g.quadraticCurveTo(front - 40, 1190, 560, 1215); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.13)'; g.lineWidth = 8; g.beginPath(); g.moveTo(420, 790); g.quadraticCurveTo(470, 736, front - 22, 812); g.quadraticCurveTo(front + sag * 0.6 - 6, 980, front - 12, 1096); g.stroke();
+  // pince de poitrine et boucle
+  rr(front - 26, 920, 52, 70, 12, '#C9CED8'); rr(front - 18, 932, 36, 46, 8, '#8E95A3');
+  rr(530, 1196, 70, 54, 12, '#B7BDC8');
+  // sangle d'ajustement, sous l'assise, que la main tire au début
+  g.strokeStyle = '#1D2028'; g.lineWidth = 26; g.beginPath(); g.moveTo(720, 1330); g.lineTo(820 + 80 * tighten(t), 1420 + 60 * tighten(t)); g.stroke();
+  g.restore();
+  return { front, body, loose };
+}
+
+// ------------------------------------------------------------------ les mains (gants de la série)
+const GLOVE = '#3E5A73';
+function pullHand(t) {                                 // la main tire la sangle d'ajustement (serrer le harnais)
+  const k = tighten(t), x = 820 + 80 * k, y = 1420 + 60 * k + 8 * Math.sin(t * 9) * (1 - k);
+  sleeve([1300, 1700], [x + 30, y + 20], GLOVE); handPaw(x, y, 2.4);
+}
+function pinchHand(t, grab, fold, fx, fy) {          // pouce et index (gant) qui pincent la sangle devant la poitrine
+  const open = lerp(64, fold ? 26 : 14, grab), px = fx + 30 + 46 * fold;
+  sleeve([1500, fy + 260], [px + 210, fy + 40], GLOVE);
+  g.save(); g.translate(px, fy);
+  rr(90, -70, 170, 150, 60, '#2B3442');                                 // dos de la main
+  g.fillStyle = 'rgba(255,255,255,0.08)'; rr(110, -60, 120, 40, 20, g.fillStyle);
+  rr(-20, -open - 34, 150, 38, 19, '#33404F');                         // index
+  rr(-10, open - 4, 140, 40, 20, '#33404F');                           // pouce
+  g.restore();
+}
+function strapFold(fx, y0, y1, k) {                     // le pli de sangle tiré hors de la poitrine
+  if (k < 0.01) return;
+  const ym = (y0 + y1) / 2;
+  g.strokeStyle = '#1D2028'; g.lineWidth = 30; g.lineCap = 'round'; g.beginPath(); g.moveTo(fx, y0); g.quadraticCurveTo(fx + 120 * k, y0 + 6, fx + 70 * k, ym); g.quadraticCurveTo(fx + 120 * k, y1 - 6, fx, y1); g.stroke();
+}
+
+// ------------------------------------------------------------------ plans
+function world(t, c, o = {}) {
+  g.save(); cam(c[2], c[0], c[1]);
+  interior(t); domeLight(t); shell();
+  kid(t, o); const h = harness(t, o);
+  if (o.pull) pullHand(t);
+  if (coatOver(t) > 0.01) coatOnTop(t, coatOver(t));
+  g.restore();
+  return h;
+}
+function coatOnTop(t, k) {                             // le manteau retourné posé par-dessus le harnais bouclé
+  g.save(); g.globalAlpha = k; g.translate(0, -60 * (1 - k));
+  const cp = new Path2D(); cp.moveTo(470, 780); cp.quadraticCurveTo(700, 760, 690, 900); cp.quadraticCurveTo(720, 1120, 690, 1260); cp.quadraticCurveTo(560, 1290, 500, 1240); cp.quadraticCurveTo(560, 1000, 470, 780);
+  g.fillStyle = lin(470, 0, 720, 0, [[0, '#CFC7B5'], [1, '#F6F1E6']]); g.fill(cp);
+  g.strokeStyle = 'rgba(120,110,95,0.45)'; g.lineWidth = 6; for (let i = 0; i < 6; i++) { const y = 860 + i * 66; g.beginPath(); g.moveTo(560, y); g.quadraticCurveTo(640, y + 14, 705, y - 4); g.stroke(); }
+  g.restore();
+}
+function blurBack(fn) {                           // fond flou par réduction puis agrandissement (le filtre blur coûtait 12 s par image)
+  fn(); const o = blurBack.c || (blurBack.c = Object.assign(document.createElement('canvas'), { width: 135, height: 240 }));
+  const oc = o.getContext('2d'); oc.imageSmoothingQuality = 'high'; oc.drawImage(cv, 0, 0, 135, 240);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.drawImage(o, 0, 0, 1080, 1920); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, 1080, 1920);
+}
+function aapCard(t) {                                  // la phrase de l'AAP, posée sur la scène floutée
+  blurBack(() => world(t, [560, 980, 1.25]));
+  const k = ss(K.that - 0.05, K.that + 0.35, t), y = 760 + 40 * (1 - k);
+  g.save(); g.globalAlpha = k; g.translate(540, y); g.rotate(-0.02);
+  shadow(40, 'rgba(0,0,0,0.5)', 0, 16); rr(-430, -330, 860, 620, 26, '#F4F1EA'); noShadow();
+  g.fillStyle = '#0E1621'; g.font = '800 40px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillText('American Academy of Pediatrics', -380, -250);
+  g.font = '500 30px Inter, Arial, sans-serif'; g.fillStyle = '#5A6070'; g.fillText('Winter Car Seat Safety Tips', -380, -205);
+  g.fillStyle = '#C9CED8'; g.fillRect(-380, -180, 760, 4);
+  const L = [['“Bulky clothing, including', 0], ['winter coats and snowsuits,', 1], ['should not be worn underneath', 0], ['the harness of a car seat.”', 0]];
+  const hi = ss(K.bulky - 0.1, K.bulky + 0.3, t);
+  L.forEach(([s, h], i) => { const yy = -110 + i * 70; g.font = '700 46px Inter, Arial, sans-serif';
+    if (h && hi > 0.01) { const w = g.measureText(s).width; g.fillStyle = `rgba(255,107,26,${0.85 * hi})`; g.fillRect(-386, yy - 40, w + 12, 54); }
+    g.fillStyle = '#0E1621'; g.fillText(s, -380, yy); });
+  g.font = '500 28px Inter, Arial, sans-serif'; g.fillStyle = '#5A6070'; g.fillText('HealthyChildren.org', -380, 240);
+  g.restore();
+}
+function pinchShot(t, phase) {                         // gros plan sur l'épaule : on pince la sangle
+  const thin = phase === 'ok';
+  const st = thin ? setAt(t) : 1, pf = 0.12;
+  g.save(); cam(2.1 * punch(t, thin ? K.harness : K.so), 640, 900);
+  interior(t); domeLight(t); shell(); kid(t, { puff: pf, xray: 0 }); harness(t, { set: st, puff: pf, gapA: thin ? 0 : 1 });
+  const grab = thin ? ss(K.snug3, K.snug3 + 0.35, t) * (1 - ss(K.snug3 + 0.7, K.snug3 + 1.0, t)) : ss(K.pinch, K.pinch + 0.4, t);
+  const fold = thin ? 0 : ss(K.grab - 0.15, K.fold + 0.15, t);
+  const fx = CHEST + COATD * st + 6;
+  strapFold(fx, 850, 930, fold);
+  pinchHand(t, grab, fold, fx, 890);
+  g.restore();
+  return fold;
+}
+function tick(x, y, a, ok = true) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.fillStyle = ok ? '#2FB36B' : ORANGE; g.beginPath(); g.arc(x, y, 46, 0, TAU); g.fill();
+  g.strokeStyle = '#FFFFFF'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath();
+  if (ok) { g.moveTo(x - 20, y + 2); g.lineTo(x - 4, y + 18); g.lineTo(x + 22, y - 16); } else { g.moveTo(x - 16, y - 16); g.lineTo(x + 16, y + 16); g.moveTo(x + 16, y - 16); g.lineTo(x - 16, y + 16); }
+  g.stroke(); g.restore();
+}
+
+function shot(t) {
+  const P = (s, x, y, a, c = CREAM) => { if (!NOTXT && a > 0.01) { g.setTransform(1, 0, 0, 1, 0, 0); pill(s, x, y, a, c); } };
+  if (t < K.but) {                                   // A : la main serre le harnais sur la doudoune
+    world(t, drift(t, 0, K.but, [600, 1040, 1.22], [560, 1000, 1.38]), { pull: true });
+    P('SNUG?', 540, 300, ss(K.snug - 0.1, K.snug + 0.2, t), CREAM);
+  } else if (t < K.because) {                        // B : rayons X, le harnais serre l'air
+    world(t, drift(t, K.but, K.because, [540, 960, 1.5 * punch(t, K.but)], [560, 960, 1.75]));
+    P('AIR', 540, 300, ss(K.air - 0.1, K.air + 0.2, t), 'rgb(150,220,255)');
+  } else if (t < K.now) {                            // C : le choc, le rembourrage s'écrase, la sangle reste
+    const fl = t > K.crash && t < K.crash + 0.12 ? 1 : 0;
+    world(t, drift(t, K.because, K.now, [540, 980, 1.55 * punch(t, K.crash)], [580, 980, 1.8]), { xray: 0.45 * ss(K.flattens, K.flattens + 0.6, t) });
+    if (fl) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(0, 0, 1080, 1920); }
+    P('CRASH', 540, 300, ss(K.crash - 0.05, K.crash + 0.1, t) * (1 - ss(K.flattens - 0.2, K.flattens, t)), CREAM);
+    P('LOOSE', 540, 300, ss(K.loose - 0.1, K.loose + 0.2, t), ORANGE);
+  } else if (t < K.that) {                           // D : le vide, puis l'enfant qui glisse entre les sangles
+    const gh = ss(K.slip - 0.1, K.seat + 0.5, t);
+    world(t, drift(t, K.now, K.that, [580, 960, 1.6 * punch(t, K.now)], [600, 900, 1.3]), { ghost: gh, xray: 0.45 });
+    P('GAP', 540, 300, ss(K.gap - 0.1, K.gap + 0.2, t) * (1 - ss(K.slip - 0.3, K.slip, t)), ORANGE);
+    P('THROWN FROM THE SEAT', 540, 300, ss(K.thrown - 0.2, K.thrown + 0.1, t), CREAM);
+  } else if (t < K.so) {                             // E : la phrase de l'AAP
+    aapCard(t);
+  } else if (t < K.and) {                            // F : le pincement à l'épaule, un pli = trop lâche
+    const f = pinchShot(t, 'loose');
+    P('TOO LOOSE', 540, 300, ss(K.too - 0.1, K.too + 0.2, t), ORANGE);
+    g.setTransform(1, 0, 0, 1, 0, 0); tick(880, 300, ss(K.too - 0.1, K.too + 0.2, t) * 0, false);
+  } else if (t < K.coat3) {                          // G1 : couches fines, harnais resserré, le pincement glisse
+    if (t < K.harness) world(t, drift(t, K.and, K.harness, [560, 980, 1.45 * punch(t, K.and)], [560, 960, 1.55]));
+    else pinchShot(t, 'ok');
+    P('THIN LAYERS', 540, 300, ss(K.thin - 0.1, K.thin + 0.2, t) * (1 - ss(K.harness - 0.2, K.harness, t)), CREAM);
+    g.setTransform(1, 0, 0, 1, 0, 0); tick(540, 300, ss(K.snug3 + 0.4, K.snug3 + 0.7, t));
+  } else if (t < K.r1) {                             // G2 : le manteau à l'envers, par-dessus les sangles
+    world(t, drift(t, K.coat3, K.r1, [570, 1000, 1.35 * punch(t, K.coat3)], [580, 1010, 1.25]));
+    P('COAT OVER THE STRAPS', 540, 300, ss(K.backwards - 0.1, K.backwards + 0.2, t), CREAM);
+  } else if (t < K.cozy) {                           // H : le récapitulatif, un repère à la fois
+    world(t, [580, 1010, 1.18]);
+    const a1 = ss(K.r1 - 0.05, K.r1 + 0.15, t) * (1 - ss(K.r2 - 0.15, K.r2, t)), a2 = ss(K.r2 - 0.05, K.r2 + 0.15, t) * (1 - ss(K.r3 - 0.15, K.r3, t)), a3 = ss(K.r3 - 0.05, K.r3 + 0.15, t);
+    P('COAT OFF', 540, 300, a1, CREAM); P('STRAPS SNUG', 540, 300, a2, CREAM); P('COAT ON TOP', 540, 300, a3, CREAM);
+    g.setTransform(1, 0, 0, 1, 0, 0); tick(540, 430, Math.max(a1, a2, a3));
+  } else {                                           // I : retour à la doudoune (boucle), le vide qui reparaît aux rayons X
+    world(t, drift(t, K.cozy, VOIX.dur, [580, 1020, 1.2 * punch(t, K.cozy)], [600, 1040, 1.22]), { pull: false });
+  }
+}
+
+function captions(t) {
+  if (NOTXT) return;
+  const groups = []; let cur = [];
+  MOTS.forEach((m, i) => { cur.push(i); if (/[.,?!:]$/.test(m[2]) || cur.length >= 3) { groups.push(cur); cur = []; } });
+  if (cur.length) groups.push(cur);
+  const gi = groups.findIndex((gr, k) => t >= W(gr[0]) - 0.05 && (k + 1 >= groups.length || t < W(groups[k + 1][0]) - 0.05));
+  if (gi < 0 || t > E(MOTS.length - 1) + 0.6) return;
+  const gr = groups[gi];
+  g.setTransform(1, 0, 0, 1, 0, 0); g.font = '800 66px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const words = gr.map(i => MOTS[i][2]), widths = words.map(s => g.measureText(s).width), sp = 20, tot = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  let x = 540 - tot / 2; const y = 1560;
+  rr(x - 34, y - 62, tot + 68, 124, 30, 'rgba(10,14,26,0.66)');
+  words.forEach((s, k) => { const i = gr[k], on = t >= W(i) - 0.03 && t < E(i) + 0.08;
+    if (on) rr(x - 14, y - 46, widths[k] + 28, 92, 18, '#FFC21A');
+    g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = on ? 0 : 16; g.fillStyle = on ? '#141A28' : '#FFFFFF'; g.fillText(s, x, y); noShadow();
+    x += widths[k] + sp; });
+}
+
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  shot(t);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 600, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,10,0.5)']]); g.fillRect(0, 0, 1080, 1920);
+  captions(t);
+};
+window.timeline = function () {
+  return { cut: [K.but, K.because, K.now, K.that, K.so, K.and, K.harness, K.coat3, K.r1, K.cozy], buckle: [K.buckle], snug: [K.snug], air: [K.air],
+    crash: [K.crash], flattens: [K.flattens], loose: [K.loose], gap: [K.gap], slip: [K.slip], thrown: [K.thrown], card: [K.that], bulky: [K.bulky],
+    pinch: [K.pinch], fold: [K.fold], too: [K.too], thin: [K.thin], snug3: [K.snug3], coat3: [K.coat3], r1: [K.r1], r2: [K.r2], r3: [K.r3], looser: [K.looser], end: [VOIX.dur] };
+};
+{ const brut = window.timeline; window.timeline = () => ({ events: Object.entries(brut()).flatMap(([name, ts]) => ts.map(t => ({ name, t }))) }); }
+</script></body></html>
