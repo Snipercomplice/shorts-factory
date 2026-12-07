@@ -26,3 +26,6 @@ Sujet : par grand froid, on laisse la voiture tourner et on rentre chercher son 
 | Rythme | 0,8 à-coups, 2,0 sauts /10 s | 9 plans en 48 s, une coupe par virage du texte | au niveau |
 
 Barre câbles-pince : **en dessous sur l'image** (dessin des voitures et des maisons trop géométrique). Le film est envoyé à h comme essai d'écriture, et pas comme candidat à la sortie. Avant toute sortie, il faudrait redessiner les voitures en volume (reflets, joints, jantes détaillées) et les façades (matière, neige sur les rebords).
+
+## Sortie
+h 7/12 22:02 Bruxelles : « OK!!!! PUBLIE TESTONS », puis 22:03 carte « Oui, publie en passant outre » : verrou R29 levé en son nom (export `SANS_VERROU`). `attention.py` relancé sur le film final : 0 bloquant. Traits codés avant sortie (R27) : gros plan o, lumière o, geste o, mouvement o, hiver o. Heure hors créneau (R28) : demandée tout de suite par h. Couverture : `episodes/en_ep140_warmuptheft/images/couverture.jpg`.
