@@ -1,4 +1,5 @@
 # Historique
+- 7/12 : analyse du carrousel @phanik.ig « Claude sucks at writing content » (`recherche/reel_DgkbdTiI83c/analyse.md`) : le sujet fait l'écart à forme égale ; les 5 skills d'écriture qu'il diffuse ne sont pas adoptées (doublons de nos règles) ; fiche `commente-pour-recevoir` enrichie.
 - 7/12 : test de durée, paire 1, Reel C « siège trop près du volant » (en_ep125_wheeldistance, essais/siege_volant, 27,1 s) programmé 17:30 Bruxelles après reprise du dessin (premier jet sous la barre câbles-pince).
 - 7/12 : test de durée, paire 1 : Reel L « manteau sous le harnais » (en_ep124_coatharness, essais/manteau_harnais, 50,7 s) programmé 14:30 Bruxelles ; Reel C « siège trop près du volant » (en_ep125_wheeldistance, essais/siege_volant) en production pour 17:30.
 - 6/12 : test de durée 5 contre 5 lancé (go de h « faisons un test ») : tirage et calendrier du 7 au 11/12, `recherche/2026-12-06_test_duree_tirage.md`.
