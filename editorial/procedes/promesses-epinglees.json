@@ -1,0 +1,22 @@
+{
+ "id": "promesses-epinglees",
+ "nom": "La voix pose une promesse précise, la barre de temps l'épingle jusqu'à son paiement",
+ "type": "procede",
+ "etapes": [4, 6],
+ "fonction": "Le spectateur voit ce qu'il lui reste à débloquer et à peu près quand : chaque partie paie une promesse et en pose une autre, ce qui tient un Reel long sur un sujet moyen.",
+ "quand": "Reel de 40 s ou plus avec deux paiements tardifs (le chiffre, la preuve) ; drapeau nommé posé au moment où la voix l'annonce, coché quand elle le paie.",
+ "eviter": "Une barre qui compte seulement le temps du Reel (piege-barre-de-temps) ; une promesse vague (« reste jusqu'au bout ») ; annoncer la fin (piege-fin-annoncee).",
+ "exemples": ["@quinn.tests.ai « Illusion of Novelty » : « step four is the one that makes people believe you » à 18 s, drapeau PROOF ? sur la barre, payé à 43-49 s par la page irs.gov ; « one number makes this urgent » à 28 s, payé à 38 s"],
+ "sujets_pour": ["mecanisme_cache", "bouton"],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.3,
+  "resume": "Un Reel, 52 s, 119 k vues (embed, H+42) pour 442 abonnés, sujet volontairement ennuyeux ; pas de jumeau sans drapeaux, donc l'effet propre des drapeaux n'est pas isolé.",
+  "sources": ["recherche/reel_DgkV4--xUDj/analyse.md"]
+ },
+ "reels": {"avec": [], "sans": [], "complet": false},
+ "statut": "en_test",
+ "maj": "2026-12-07"
+}
