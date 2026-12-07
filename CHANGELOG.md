@@ -1,4 +1,5 @@
 # Historique
+- 7/12 : Reel d'essai des règles d'écriture « la vapeur qui dit aux voleurs que la clé est dedans » (en_ep140_warmuptheft, essais/vapeur_vol, 48 s, source NICB) publié IG et FB vers 22:15 Bruxelles sur « PUBLIE TESTONS » et carte « Oui, publie en passant outre » de h (barre câbles-pince en dessous sur le dessin). Les règles d'écriture qu'il teste restent dans la PR #682.
 - 7/12 : test de durée, paire 1, Reel C « siège trop près du volant » (en_ep125_wheeldistance, essais/siege_volant, 27,1 s) programmé 17:30 Bruxelles après reprise du dessin (premier jet sous la barre câbles-pince).
 - 7/12 : test de durée, paire 1 : Reel L « manteau sous le harnais » (en_ep124_coatharness, essais/manteau_harnais, 50,7 s) programmé 14:30 Bruxelles ; Reel C « siège trop près du volant » (en_ep125_wheeldistance, essais/siege_volant) en production pour 17:30.
 - 6/12 : test de durée 5 contre 5 lancé (go de h « faisons un test ») : tirage et calendrier du 7 au 11/12, `recherche/2026-12-06_test_duree_tirage.md`.
