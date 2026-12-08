@@ -9,13 +9,13 @@ P = sys.argv[1] if len(sys.argv) > 1 else 'A'
 RACINE = os.path.join(H, '..', '..', '..')
 SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep141_bottlelens', 'script.json')))
 # silence voulu APRÈS le mot (secondes) ; les autres pauses de la prise sont ramenées à 0,13 s
-GAPS = {'it.': 0.40, 'him.': 0.35, 'spot.': 0.35, 'glass.': 0.30, 'leather.': 0.45, 'paper.': 0.35, 'up.': 0.35, 'too.': 0.45, 'sun.': 0.45}
+GAPS = {'seat.': 0.12, 'break.': 0.15, 'smoke.': 0.35, 'burning.': 0.55, 'bottle.': 0.20, 'glass.': 0.35, 'already.': 0.40, 'paper.': 0.45, 'outside?': 0.20, 'matter.': 0.20, 'air.': 0.50}
 GAPS.update(json.loads(os.environ.get('GAPS_JSON', '{}')))
 FIN = 0.6                      # image tenue après le dernier mot
 mots = json.load(open(f'{H}/mots_{P}.json'))
 # les sous-titres portent le texte du script : on recale l'orthographe quand le compte de mots est le même
 texte = ' '.join(l['text'] if isinstance(l, dict) else l for l in SCRIPT['lines']).split() if 'lines' in SCRIPT else []
-FIX = {'Amuchastegi': 'Amuchastegui'}
+FIX = {}
 mots = [[m[0], m[1], FIX.get(m[2], m[2])] for m in mots]
 if len(texte) == len(mots): mots = [[m[0], m[1], t] for m, t in zip(mots, texte)]
 else: print(f'ATTENTION : {len(mots)} mots entendus pour {len(texte)} écrits, orthographe de la transcription gardée', file=sys.stderr)

@@ -43,27 +43,25 @@ def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else f"{H}/mix.wav"
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
     dedans = lambda a, b: ss(a - 0.05, a + 0.1, T) * (1 - ss(b - 0.1, b + 0.05, T))
-    C = EV["cut"]
-    siege = dedans(0, C[1]) + dedans(C[7], DUR + 1)                  # habitacle au soleil : ville étouffée
-    amb += nappe("ville_jour.wav", 80, 2500, -33, siege + 0.6 * dedans(C[3], C[4]))
-    amb += nappe("oiseaux_matin.wav", 300, 9000, -33, dedans(C[0], C[1]) + 0.7 * dedans(C[4], C[5]), skip=20)
-    amb += nappe("vent_hiver.wav", 60, 8000, -27, dedans(C[6], C[7]))
+    C = EV["cut"]   # v3 : the (optique), like (loupe), two (brûlures), firefighters, freezing (givre), so (main), never (boucle)
+    siege = dedans(0, C[0]) + dedans(C[5], DUR + 1)                  # habitacle au soleil : ville étouffée
+    amb += nappe("ville_jour.wav", 80, 2500, -33, siege + 0.6 * dedans(C[2], C[3]))
+    amb += nappe("oiseaux_matin.wav", 300, 9000, -35, 0.7 * dedans(C[3], C[4]), skip=20)
+    amb += nappe("vent_hiver.wav", 60, 8000, -27, dedans(C[4], C[5]))
     amb += nappe("musique.mp3", 40, 12000, -31, (1 - ss(DUR - 1.2, DUR, T)), skip=1)
-    # le crépitement du point chaud : là où l'on voit le point et la fumée
-    chaud = 0.5 * dedans(0.5, C[0]) + dedans(mot("smoke"), C[1]) + 0.6 * dedans(mot("tiny"), C[3]) + dedans(C[3], C[4]) \
-        + dedans(mot("burned") - 0.8, C[5]) + 0.5 * dedans(mot("cold"), C[7]) + 0.5 * dedans(C[8], DUR + 1)
-    amb += nappe("crepitement.wav", 900, 9000, -31, chaud)
-    choc(fx, "papier.wav", C[4] + 0.1, -24)
-    choc(fx, "papier_froisse.wav", mot("burned") + 0.2, -26, 1.2)
-    choc(fx, "souffle_feu.wav", mot("burned") - 0.1, -30, 1.4, lo=100)
-    # crans du bouton du four (un clic par graduation de 25 °C franchie)
-    t0, t1 = mot("235") - 1.0, mot("235") + 0.2
-    for k in range(9): choc(fx, "clic.wav", t0 + (t1 - t0) * (k / 8) ** 0.8, -26, 0.15)
-    choc(fx, "clic_bouton.wav", mot("oven") + 0.4, -24, 0.3)
-    choc(fx, "souffle_feu.wav", mot("235") - 0.2, -28, 1.6, lo=80, hi=3000)
-    choc(fx, "pas_neige.wav", C[6] + 0.1, -30, 1.0)
-    choc(fx, "plastique.wav", mot("slide") + 0.05, -22, 0.4)
-    choc(fx, "papier.wav", mot("slide") + 0.15, -26, 0.8, lo=200)
+    # le crépitement du point chaud monte de « smoke » à « burning », revient sur la loupe, les brûlures, le papier, le givre
+    chaud = 0.35 * dedans(0.85, C[0]) + 0.9 * dedans(mot("smoke") - 0.3, C[0]) * ss(mot("smoke") - 0.3, mot("burning"), T) \
+        + 0.6 * dedans(mot("tiny"), C[2]) + dedans(C[2], C[3]) + dedans(mot("straight") - 0.8, C[4]) \
+        + 0.5 * dedans(mot("doesn't"), C[5]) + 0.5 * dedans(C[6], DUR + 1)
+    amb += nappe("crepitement.wav", 900, 9000, -29, chaud)
+    choc(fx, "plastique.wav", 0.55, -22, 0.4)                          # la bouteille tombe sur le siège
+    choc(fx, "souffle_feu.wav", mot("burning") - 0.1, -28, 1.4, lo=100)
+    choc(fx, "papier.wav", C[3] + 0.1, -24)
+    choc(fx, "papier_froisse.wav", mot("straight") + 0.2, -26, 1.2)
+    choc(fx, "souffle_feu.wav", mot("straight") - 0.1, -30, 1.4, lo=100)
+    choc(fx, "pas_neige.wav", C[4] + 0.1, -30, 1.0)
+    choc(fx, "plastique.wav", mot("goes", 1) + 0.05, -22, 0.4)
+    choc(fx, "papier.wav", mot("goes", 1) + 0.15, -26, 0.8, lo=200)
     for c in C: choc(fx, "whoosh_leger.wav", c - 0.18, -27)
     vx = lire(f"{H}/voix/voix_montee.wav", mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))
     ducking(amb, fx, vx, amb_db=-5, fx_db=-2)

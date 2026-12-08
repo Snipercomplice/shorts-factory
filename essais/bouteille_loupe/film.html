@@ -1,5 +1,7 @@
 <!doctype html>
-<!-- Reel « la bouteille d'eau qui fait loupe sur le siège » (en_ep141_bottlelens), 7/12/2026, sur « fais en un autre, cette fois avec
+<!-- v3 (8/12, h « creuse toi le cerveau ») : script réécrit sur la forme des 10 hits (geste du quotidien qui rate au « je » avant
+     3,5 s, 68 mots, 27 s) ; plans gardés : siège, coupe optique, loupe, brûlures, pompiers, givre, main, boucle (cabine et four retirés).
+     Reel « la bouteille d'eau qui fait loupe sur le siège » (en_ep141_bottlelens), 7/12/2026, sur « fais en un autre, cette fois avec
      les finitions » de h (22:15 Bruxelles). Règles d'écriture du 7/12 (profil editorial/voix_humaine.md).
      Univers neuf : l'habitacle en plein soleil, en macro. Matière d'abord : cuir caramel grainé, perforé et surpiqué, bouteille PET
      transparente avec reflets et caustiques, poussière dans les rayons, fumée fine. Effet qui captive : la lumière qui se resserre
@@ -21,15 +23,13 @@ const at = (w, n = 0) => { let k = -1; for (let i = 0; i < MOTS.length; i++) if 
 window.DUR = VOIX.dur;
 const NOTXT = !!window.NOTXT;
 const K = {
-  burn: at('burn'), hole: at('hole'), in_: at('in'), boise: at('boise'), dioni: at('dioni'), lunch: at('lunch'), smoke: at('smoke'), rising: at('rising'),
-  the2: at('the', 1), sun: at('sun'), passing: at('passing'), squeezed: at('squeezed'), tiny: at('tiny'), white: at('white'), spot: at('spot'),
-  a_round: at('a', 1), magnifying: at('magnifying'), glass: at('glass'), that2: at('that', 2), two: at('two'), marks: at('marks'), leather: at('leather'),
-  midwest: at('midwest'), tried: at('tried'), small: at('small'), burned: at('burned'), sheet: at('sheet'), paper: at('paper'),
-  vinyl: at('vinyl'), n235: at('235'), celsius: at('celsius'), oven: at('oven'), way: at('way'), and_air: at('and', 2), temperature: at('temperature'),
-  cold: at('cold'), winter: at('winter'), too: at('too'), so_slide: at('so', 1), slide: at('slide'), under: at('under'), out: at('out'),
-  the_one: at('the', 9), cool: at('cool'), up_: at('up'), light: at('light', 1), it_end: E(MOTS.length - 1),
+  smoke: at('smoke'), burning: at('burning'), the2: at('the', 1), sun: at('sun'), squeezed: at('lands'), tiny: at('tiny'), spot: at('spot'),
+  like: at('like'), two: at('two'), leather: at('already'), firefighters: at('firefighters'), tried: at('tried'), burned: at('straight'),
+  sheet: at('sheet'), paper: at('paper'), freezing: at('freezing'), cold: at('doesn\'t'), winter: at('sun', 1), so_: at('so'),
+  slide: at('goes', 1), out: at('never'), never: at('never'), it_end: E(MOTS.length - 1),
 };
-const C = [K.in_, K.the2, K.a_round, K.that2, K.midwest, K.vinyl, K.and_air, K.so_slide, K.the_one];   // les coupes, sur la voix
+// v3 : neuf cases gardées pour les fonctions de plan ; la cabine (C[0]→C[1]) et le four (C[5]→C[6]) ont une durée nulle
+const C = [K.the2, K.the2, K.like, K.two, K.firefighters, K.freezing, K.freezing, K.so_, K.never];   // les coupes, sur la voix
 
 // ------------------------------------------------------------------ palette : cuir caramel au soleil, ombres brun chaud
 const LEA = [172, 98, 50], LEA_D = [92, 52, 26], LEA_L = [226, 170, 112];
@@ -275,13 +275,14 @@ function seatShot(t, o = {}) {
   const cx = bx + slide * 120 + 560 * en, cy = by + slide * 700 - 300 * en;
   if (slide < 0.98) {
     const sp = (o.spot === undefined ? 1 : o.spot) * (1 - ss(0.05, 0.3, slide)) * (o.enter ? ss(0.6, 0.85, t) : 1), fx = bx - 120, fy = by + 165;
-    scorch(fx + 4, fy + 3, 20, o.scorch || 0, 0.5 * (o.scorch || 0), 3);
+    if (!o.scorchTop) scorch(fx + 4, fy + 3, o.scorchR || 20, o.scorch || 0, 0.5 * (o.scorch || 0), 3);
     bottle(cx, cy, ang + slide * 0.5 + 0.5 * en, 560, 88, t, { inner: LEA_PERF });
+    if (o.scorchTop) scorch(fx + 4, fy + 8, o.scorchR || 20, o.scorch || 0, 0.8 * (o.scorch || 0), 3);
     // la lumière qui sort de la bouteille vers le point (dans son ombre)
     g.save(); g.globalCompositeOperation = 'screen';
     g.fillStyle = rad(fx, fy, 0, 120, [[0, `rgba(255,240,200,${0.35 * sp})`], [1, 'rgba(255,240,200,0)']]); g.beginPath(); g.ellipse(fx + 40, fy - 50, 130, 60, ang, 0, TAU); g.fill(); g.restore();
     hotspot(fx, fy, sp, t, { k: 1.05, sx: 1.25, sy: 0.7, rot: ang });
-    smoke(fx, fy - 6, t, { a: sp * (o.smokeA === undefined ? 1 : o.smokeA), from: T + (o.smokeFrom || 0), k: 1.2, dense: 0.4 });
+    smoke(fx, fy - 6, t, { a: sp * (o.smokeA === undefined ? 1 : o.smokeA), from: T + (o.smokeFrom || 0), k: o.smokeK || 1.2, dense: o.smokeDense || 0.4 });
   }
   if (o.hand) o.hand(t);
   g.restore();
@@ -623,7 +624,7 @@ function slideShot(t) {
 }
 
 function shot(t) {
-  if (t < C[0]) return seatShot(t, { t0: 0, z0: 1.18, z1: 1.32, fx: -50, fy: -200, dur: C[0], smokeFrom: 0.7, enter: true, scorch: ss(1.2, 4.4, t) * 0.6 });
+  if (t < C[0]) return seatShot(t, { t0: 0, z0: 1.18, z1: 1.36, fx: -50, fy: -200, dur: C[0], smokeFrom: 1.2, smokeA: 0.6 + 0.9 * ss(K.smoke - 0.4, K.burning + 0.3, t), smokeK: 1.2 + 0.6 * ss(K.smoke - 0.4, K.burning, t), smokeDense: 0.4 + 0.3 * ss(K.smoke - 0.4, K.burning, t), enter: true, scorchTop: true, scorch: ss(1.4, K.burning + 0.3, t), scorchR: 22 + 40 * ss(K.smoke - 0.4, K.burning + 0.3, t) });
   if (t < C[1]) return truckShot(t);
   if (t < C[2]) return opticsShot(t, false);
   if (t < C[3]) return opticsShot(t, true);
@@ -636,20 +637,25 @@ function shot(t) {
 }
 
 function captions(t) {
+  // v3 : le style des hits (câbles, bouteille sous la pédale) : mots blancs qui s'allument à la voix, ceux à venir en gris,
+  // les mots de l'échec en orange ; pas de pastille jaune (gabarit d'auto-sous-titres).
   if (NOTXT) return;
+  const HOT = new Set(['smoke.', 'burning.', 'spot.', 'paper.', 'never']);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.font = '800 72px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
   const groups = []; let cur = [];
-  MOTS.forEach((m, i) => { cur.push(i); if (/[.,?!:]$/.test(m[2]) || cur.length >= 3) { groups.push(cur); cur = []; } });
+  const wid = ids => g.measureText(ids.map(i => MOTS[i][2]).join(' ')).width;
+  MOTS.forEach((m, i) => { if (cur.length && wid([...cur, i]) > 880) { groups.push(cur); cur = []; }
+    cur.push(i); if (/[.,?!:]$/.test(m[2]) || cur.length >= 4) { groups.push(cur); cur = []; } });
   if (cur.length) groups.push(cur);
   const gi = groups.findIndex((gr, k) => t >= W(gr[0]) - 0.05 && (k + 1 >= groups.length || t < W(groups[k + 1][0]) - 0.05));
   if (gi < 0 || t > E(MOTS.length - 1) + 0.6) return;
   const gr = groups[gi];
-  g.setTransform(1, 0, 0, 1, 0, 0); g.font = '800 66px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
-  const words = gr.map(i => MOTS[i][2]), widths = words.map(s => g.measureText(s).width), sp = 20, tot = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
-  let x = 540 - tot / 2; const y = 1560;
-  rr(x - 34, y - 62, tot + 68, 124, 30, 'rgba(10,14,26,0.66)');
-  words.forEach((s, k) => { const i = gr[k], on = t >= W(i) - 0.03 && t < E(i) + 0.08;
-    if (on) rr(x - 14, y - 46, widths[k] + 28, 92, 18, '#FFC21A');
-    g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = on ? 0 : 16; g.fillStyle = on ? '#141A28' : '#FFFFFF'; g.fillText(s, x, y); noShadow();
+  const words = gr.map(i => MOTS[i][2]), widths = words.map(s => g.measureText(s).width), sp = 22, tot = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  let x = 540 - tot / 2; const y = 1540;
+  words.forEach((s, k) => { const i = gr[k], said = t >= W(i) - 0.03, hot = HOT.has(s.toLowerCase());
+    g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 18; g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,0.55)';
+    g.globalAlpha = said ? 1 : 0.38; g.strokeText(s, x, y);
+    g.fillStyle = said && hot ? '#FF7A1A' : '#FFFFFF'; g.fillText(s, x, y); noShadow(); g.globalAlpha = 1;
     x += widths[k] + sp; });
 }
 
@@ -690,6 +696,6 @@ window.draw = function (t) {
   g.fillStyle = rad(540, 900, 650, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(10,4,0,0.45)']]); g.fillRect(0, 0, 1080, 1920);
   captions(t);
 };
-window.timeline = function () { return { cut: C, end: [VOIX.dur] }; };
+window.timeline = function () { return { cut: [...new Set(C)], end: [VOIX.dur] }; };
 { const brut = window.timeline; window.timeline = () => ({ events: Object.entries(brut()).flatMap(([name, ts]) => ts.map(t => ({ name, t }))) }); }
 </script></body></html>

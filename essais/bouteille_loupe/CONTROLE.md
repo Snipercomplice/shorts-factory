@@ -62,3 +62,9 @@ h 8/12 16:17 : « si je vois ça je scroll ». Mesure de la v1 (`mesure_forme_re
 v2 : la bouteille roule dans le cadre dès 0 s, fumée et brûlure dès 0,7 s ; caméra globale (dérive lente + à-coup de cadrage sur chaque mot appuyé et chaque coupe) ; repères dessinés hors caméra.
 Mesure v2 : mouvement 0-3 s 1,48 · part en mouvement 0,95 · figé 0 % · changements 1,21/s · coupes 1,46/10 s. Les trois seuils passent.
 Film : /mnt/project-files/videos/bouteille_loupe/Bouteille_v2.mp4 (47,9 s, même voix et même mix).
+
+## v3 (8/12) : l'ouverture des hits
+h 8/12 17:01 : « juste bouger les images… n'est pas la solution… creuse toi le cerveau ». Les câbles (101 k) ont un mouvement 0-3 s de 0,46 : le mouvement n'explique pas la percée.
+Recalcul sur 77 scripts (`mesures/stats_reels.csv`) : 1re phrase ≤ 5 mots → 29 % des films passent 15 k, contre 7 % ; « je/my » dans les 12 premiers mots → 42 % contre 8 %. Les 10 hits ouvrent sur un geste du quotidien qui rate tout de suite, au « je », en 54-75 mots (21-34 s) ; nos films depuis le 6/12 ouvrent sur une mise en place ou un avertissement de 15-20 mots, en 87-182 mots.
+v3 : script réécrit (68 mots, « Water bottle on the seat. Lunch break. Then I smell smoke. My seat is burning. »), voix Kore prise D (27,1 s, style « raconter à un ami » de la bouteille sous la pédale), plans réduits à 8 (cabine et four retirés), sous-titres au style des hits (mots blancs révélés, mots de l'échec en orange, sans pastille).
+Mesures : mouvement 0-3 s 1,61 · figé 0 % · changements 1,10/s ; ecoute_mix 0 bloquant. Film : /mnt/project-files/videos/bouteille_loupe/Bouteille_v3.mp4.
