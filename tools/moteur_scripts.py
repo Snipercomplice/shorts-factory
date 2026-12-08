@@ -26,7 +26,9 @@ Ce que fait chaque étage, et sur quoi il s'appuie :
    - INTERDITS de la recette : question débat (Should/Do/Could you…), quiz, faute prêtée (« your hand goes for »),
      ordre en tête (Don't/Never/Stop), « Be honest », toute consigne d'envoi, phrase sans verbe (formule nominale :
      h 17/11 « pas de formules nominales/slogans »).
-   - Script entier : 55-72 mots, 5 phrases (hook, belief en « I », « But », reveal, geste), ≤ 18 mots par phrase,
+   - Script entier : nombre de mots du repère en vigueur (editorial/en_vigueur.json → reperes.film, aujourd'hui
+     celui de la recette révisée du 28/11 ; avant le ménage du 8/12 ce script gardait 55-72 mots et 24-27 s, la
+     recette du 17/11), 5 phrases (hook, belief en « I », « But », reveal, geste), ≤ 18 mots par phrase,
      au moins 2 contractions (parlé), aucune phrase sans verbe.
 3. Classement des ouvertures qui passent : l'instant où objet ET problème sont entendus (plus tôt = mieux), puis la
    longueur. Rien d'autre : sur nos 36 Reels avec balayage 3 s (calage du 18/11, scripts/moteur/CALAGE.md), la forme
@@ -51,7 +53,8 @@ MODELES = [m for m in [os.environ.get("MOTEUR_MODELE"), "gemini-3.5-flash-lite",
 SYL_S, PAUSE_VIRG, PAUSE_PT, DEBUT = 4.6, 0.3, 0.7, 0.0      # débit Kore mesuré (mots_bruts.json, 14 prises ; 1er mot à 0,0 s)
 FENETRE = 2.0
 PLAGE_2S_MIN = 10       # demi-tons, calage du 18/11 (CALAGE.md)
-MOTS_MIN, MOTS_MAX, MOTS_PHRASE_MAX = 55, 72, 18
+_REPERE = json.load(open(os.path.join(ROOT, "editorial", "en_vigueur.json"), encoding="utf-8"))["reperes"]["film"]
+(MOTS_MIN, MOTS_MAX), (DUREE_MIN, DUREE_MAX), MOTS_PHRASE_MAX = _REPERE["mots"], _REPERE["duree_s"], 18
 
 DANGER = re.compile(r"\b(fake|dead|died|dies|won't|wont|can't|cant|broke\w*|crack\w*|frozen|froze|stuck|smok\w*|steam\w*|"
                     r"fire|burn\w*|hot|oven|leak\w*|flat|blew|blown|sink\w*|water|stranded|stolen|steal\w*|skim\w*|"
@@ -209,8 +212,8 @@ def noter_script(lignes, pitch):
         if r and m[0][1] < 10 and i < 3:
             echecs.append(f"réponse « {r} » dite avant 10 s (phrase {i + 1}, ~{m[0][1]} s)")
         t = m[-1][2] + PAUSE_PT
-    if t > 27.5:
-        avert.append(f"durée de voix estimée {t:.1f} s (recette : 24-27 s)")
+    if t > DUREE_MAX + 0.5:
+        avert.append(f"durée de voix estimée {t:.1f} s (repère : {DUREE_MIN}-{DUREE_MAX} s)")
     return echecs, avert
 
 

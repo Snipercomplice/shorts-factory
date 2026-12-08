@@ -3,6 +3,8 @@
 #   dossier_du_film (essais/<nom>) : tools/verrou_regles.py doit y trouver CONTROLE.md complet et comparaison_gagnants.jpg,
 #   sinon rien n'est encodé (h 22/11 : les règles établies ne se sautent pas). Format hors Reels : SANS_VERROU="raison".
 #   Puis tools/attention.py (R26, h 25/11) : aucun passage sans voix ni son net > 1,2 s, aucune image figée > 1 s.
+#   SANS_VERROU et ATTENTION_OK sont notés tout seuls dans mesures/passages_outre.csv (tools/passages_outre.py) :
+#   committer cette ligne avec le film, et la compléter des mots de h (--accord) quand le passage outre vient de lui.
 #   Après l'encodage, tools/relecteur.py (h 23/11) prépare /mnt/project-files/relectures/<nom>/ (film, planches, son,
 #   BRIEF.md) pour un fil Claude neuf demandé au coordinateur ; pas de feu vert demandé à h sans son RELECTURE.md.
 # Sorties : Nom_YouTube_60fps.mp4 (12 Mbit/s), Nom_Instagram.mp4 = Nom_Snapchat.mp4 (30 i/s, 8 Mbit/s),
@@ -11,12 +13,16 @@
 set -e
 V="$1"; A="$2"; N="$3"; OUT="$4"; FILM="$5"
 if [ -n "$SANS_VERROU" ]; then echo "export sans verrou : $SANS_VERROU"
+  # tout passage outre est écrit, daté, nommé, compté (mesures/passages_outre.csv, à committer avec le film)
+  python3 "$(dirname "$0")/passages_outre.py" noter verrou "${FILM:-$N}" "$SANS_VERROU" || echo "AVERTISSEMENT : passage outre non noté"
 elif [ -z "$FILM" ]; then echo "VERROU : donner le dossier du film en 5e argument (ou SANS_VERROU=\"raison\")"; exit 1
 else python3 "$(dirname "$0")/verrou_regles.py" "$FILM" || exit 1; fi
 # R26 (h 25/11) : quelque chose à entendre ou à voir à chaque instant ; pause voulue = ATTENTION_OK="raison"
 if [ -z "$SANS_VERROU" ]; then
   if ! python3 "$(dirname "$0")/attention.py" "$V" --son "$A"; then
-    if [ -n "$ATTENTION_OK" ]; then echo "attention : passé outre ($ATTENTION_OK)"; else exit 1; fi
+    if [ -n "$ATTENTION_OK" ]; then echo "attention : passé outre ($ATTENTION_OK)"
+      python3 "$(dirname "$0")/passages_outre.py" noter attention "$FILM" "$ATTENTION_OK" || echo "AVERTISSEMENT : passage outre non noté"
+    else exit 1; fi
   fi
 fi
 mkdir -p "$OUT"

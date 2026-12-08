@@ -21,7 +21,11 @@ Portes (toutes obligatoires, brief §0) :
   P5 scènes présentes dans studio/flat2d/SCENES.md §1 ; une scène manquante = « attend scène » (ligne à mettre dans
      episodes/scenes_a_faire.md) ;
   P6 espacement : aucun des 3 derniers épisodes publiés dans `proche_de` (numéros d'épisode ou id de candidats faits) ;
-     seule P6 en défaut = « à espacer », le sujet revient de lui-même.
+     seule P6 en défaut = « à espacer », le sujet revient de lui-même ;
+  P7 doublon (ménage du 8/12) : un sujet libre qui a déjà son dossier d'épisode (episodes/<langue>_epNN_<id>, quel que
+     soit son état : publié, en attente de h, planche bloquée, refusé) ou que sa ligne déclare fait sous un autre nom
+     (« deja_episodes » : ["en_ep49_hotwater"]) n'est jamais proposé : état « DÉJÀ EN ÉPISODE ». Le rouvrir = une
+     décision de h, puis un nouvel id.
 Score = S+E+D+I + H + bonus mesuré du type (+1 meilleur % regardé, +1 meilleurs partages, −1 pire % regardé ; n ≥ 2).
 Confiance du bonus : faible (1 Reel par sujet, partages comptés à l'unité) ; il se recalcule seul à chaque relevé."""
 import csv, json, os, re, statistics, subprocess, sys
@@ -126,9 +130,23 @@ def derniers_publies(d, n=3):
     return set(nums[:n])
 
 
-def portes(c, scenes, recents, ids_recents=frozenset()):
+def episodes_existants():
+    d = os.path.join(ROOT, "episodes")
+    return sorted(e for e in os.listdir(d) if os.path.isdir(os.path.join(d, e)))
+
+
+def deja_en_episode(c, eps):
+    """Dossiers d'épisode qui portent déjà ce sujet : même id en fin de nom, ou cités dans « deja_episodes »."""
+    fin = lambda e: re.sub(r"^[a-z]{2}_(ep|hn)\d+_", "", e)
+    return sorted({e for e in eps if fin(e) == c["id"]} | {e for e in c.get("deja_episodes", []) if e in eps})
+
+
+def portes(c, scenes, recents, ids_recents=frozenset(), eps=()):
     """Liste des portes échouées (vide = éligible) et une marque « attend scène » à part."""
     rate = []
+    deja = deja_en_episode(c, eps)
+    if deja:
+        rate.append(f"P7 déjà en épisode : {', '.join(deja)}")
     for champ in ("fausse_intuition", "preuve_croyance", "destinataire", "erreur_raton"):
         if not str(c.get(champ, "")).strip():
             rate.append(f"P1 {champ} vide")
@@ -161,21 +179,22 @@ def portes(c, scenes, recents, ids_recents=frozenset()):
 def classer(d):
     b = bilan(d)
     bon = bonus(b)
-    scenes, recents = scenes_dispo(), derniers_publies(d)
+    scenes, recents, eps = scenes_dispo(), derniers_publies(d), episodes_existants()
     ids_recents = {c["id"] for c in d["candidats"] if c.get("statut") == "fait"
                    and int((re.search(r"ep(\d+)", c.get("episode", "")) or [0, 0])[1]) in recents}
     rangs = []
     for c in d["candidats"]:
         if c.get("statut", "libre") != "libre":
             continue
-        rate, attend = portes(c, scenes, recents, ids_recents)
+        rate, attend = portes(c, scenes, recents, ids_recents, eps)
         score = sum(int(c.get(k, 0)) for k in "SEDIH") + bon.get(c.get("type"), 0)
         if not rate:
             etat = "ATTEND SCÈNE" if attend else "ÉLIGIBLE"
         else:
-            etat = "À ESPACER" if all(x.startswith("P6") for x in rate) else "REFUSÉ"
+            etat = ("DÉJÀ EN ÉPISODE" if any(x.startswith("P7") for x in rate)
+                    else "À ESPACER" if all(x.startswith("P6") for x in rate) else "REFUSÉ")
         rangs.append({"c": c, "score": score, "rate": rate, "attend": attend, "etat": etat})
-    ordre = {"ÉLIGIBLE": 0, "À ESPACER": 1, "ATTEND SCÈNE": 2, "REFUSÉ": 3}
+    ordre = {"ÉLIGIBLE": 0, "À ESPACER": 1, "ATTEND SCÈNE": 2, "REFUSÉ": 3, "DÉJÀ EN ÉPISODE": 4}
     rangs.sort(key=lambda r: (ordre[r["etat"]], -r["score"]))
     return rangs, b
 

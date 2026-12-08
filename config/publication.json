@@ -3,6 +3,22 @@
   "langue": "en",
   "fuseau_audience": "America/New_York",
   "fuseau_utilisateur": "Europe/Paris",
+  "rythme": {
+    "max_par_jour": 24,
+    "ecart_minimum_minutes": 60,
+    "source": "h 3/12 18:35 Bruxelles : « publier chaque heure a partir de maintenant jusqu'a ce qu'on ait testé nos alternatives » ; remplace 4 par jour (h 3/12 15:38) et 3 par jour (h 31/10 01:40 Paris)",
+    "lu_par": "tools/vue_reels.py, tools/coherence.py ; seul endroit où le rythme s'écrit"
+  },
+  "creneau_defaut": {
+    "fuseau": "Europe/Brussels",
+    "de": "14:00",
+    "a": "20:00",
+    "depuis": "2026-12-06T19:20:00Z",
+    "raison_hors_creneau": "heure_hors_creneau",
+    "source": "R28, méta-audit du 6/12 action 3 ; maintenu par h le 6/12 20:20 Bruxelles. Hors créneau : statut.json porte « heure_hors_creneau » avec la raison",
+    "lu_par": "tools/creneau.py, tools/planning.py, tools/coherence.py ; seul endroit où le créneau s'écrit"
+  },
+  "calendrier_note": "shorts_par_jour, creneaux et palier : calendrier de tools/planning.py, palier du 31/10 (chaîne fixe). tools/planning.py ne propose plus que les créneaux qui tombent dans creneau_defaut ; le rythme en vigueur est « rythme » ci-dessus.",
   "shorts_par_jour": 3,
   "creneaux": [
     {
@@ -21,13 +37,13 @@
       "pourquoi": "sortie du travail côte Est, 14 h côte Ouest (23 h Paris, 22 h jusqu'au 1/11) ; reste dans la même journée américaine que A et B, la tournée Mac publie encore IG (ép. 15 sortie à 22 h 03)"
     }
   ],
-  "ecart_minimum_heures": 5,
   "debut": "2026-10-31",
   "palier": {
     "actuel": "3 par jour (A, B, C) sur YouTube, Instagram et Facebook depuis le 31/10, décision de h le 31/10 01:40 Paris (« 3 shorts/jour partout »)",
     "pourquoi": "rafale du 30/10 : sur YouTube, seuls les 3 premiers Shorts de la journée américaine ont été poussés (ép. 11-13 ≈ 1 100 vues ; ép. 14-15 ≈ 4 ; ép. 10, 4e du 29/10 NY, 15) ; Instagram sans cannibalisation visible. Donc 3 créneaux dans la même journée de New York, jamais un 4e",
     "redescendre": "si sur 7 jours la médiane des vues par vidéo (IG J+2, YT) baisse de plus de 30 % par rapport aux 7 épisodes précédents, ou la durée moyenne regardée de plus de 15 % (recherche/rythme_publication_2026-10-30.md)",
-    "plafond_sans_revue": 3
+    "plafond_sans_revue": 3,
+    "statut": "palier du 31/10, remplacé pour les Reels par « rythme » (h 3/12) ; gardé comme historique et pour la règle « redescendre », qu'aucun outil n'applique encore"
   },
   "youtube": {
     "categoryId": "2",

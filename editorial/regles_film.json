@@ -1,150 +1,179 @@
 {
- "_usage": "Règles qu'un film (Reel) doit tenir avant export. tools/verrou_regles.py exige, dans <dossier du film>/CONTROLE.md, une ligne par id : « | Rxx | ... | fait : <observation sur l'export, avec la seconde> | » ou « sans objet : <raison> ». Nouvelle règle de h = une entrée ici dans la même PR (h 22/11 11:12 : « les règles établies qu'on garde doivent pas être skip »).",
+ "_usage": "Règles qu'un film (Reel) doit tenir avant export. tools/verrou_regles.py exige, dans <dossier du film>/CONTROLE.md, une ligne par id : « | Rxx | ... | fait : <observation sur l'export, avec la seconde> | » ou « sans objet : <raison> ». Nouvelle règle de h = une entrée ici dans la même PR (h 22/11 11:12 : « les règles établies qu'on garde doivent pas être skip »). Champ « verrou » (ménage du 8/12, état en vigueur écrit règle par règle, lu par tools/verrou_regles.py) : « ligne » = la ligne de CONTROLE.md est exigée, son absence bloque l'export ; « ligne, verdict en avis » = la ligne est exigée, le verdict de forme s'imprime sans retenir la sortie (méta-audit du 6/12) ; « ligne et barre » = la ligne « Barre câbles-pince : au niveau » bloque ; « ligne et codage » = la ligne de mesures/codage_prealable.csv bloque ; « ligne et mesure » = tools/attention.py bloque dans tools/export.sh. Tout export qui passe outre (SANS_VERROU, ATTENTION_OK) est noté par tools/passages_outre.py dans mesures/passages_outre.csv.",
  "regles": [
   {
    "id": "R01",
    "regle": "Plans tirés de l'histoire de CE Reel : pour chaque plan, pourquoi cette histoire demande ce cadrage (jamais « ça a marché ailleurs »)",
-   "source": "h 22/11 10:30"
+   "source": "h 22/11 10:30",
+   "verrou": "ligne"
   },
   {
    "id": "R02",
    "regle": "Dessin comparé côte à côte à 2-3 gagnants de formes différentes (comparaison_gagnants.jpg), et jugé par Claude lui-même : la ligne porte « verdict : au niveau ». Un film que Claude juge en dessous ne part pas (seule exception : « accord de h » écrit) — AVIS NON BLOQUANT depuis le méta-audit du 6/12 (action 2) : le verdict se note, il ne retient plus la sortie ; il sert au film suivant",
-   "source": "h 21/11 18:35, h 22/11 11:05, h 21/11 22:37 (pas d'étalon) ; h 22/11 18:32 (« toi-même doit dire si les images sont abouties, je dois pas à chaque fois te dire ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)"
+   "source": "h 21/11 18:35, h 22/11 11:05, h 21/11 22:37 (pas d'étalon) ; h 22/11 18:32 (« toi-même doit dire si les images sont abouties, je dois pas à chaque fois te dire ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)",
+   "verrou": "ligne, verdict en avis"
   },
   {
    "id": "R03",
    "regle": "Sujet lisible dès 0,5 s au téléphone, hors du cinquième bas ; l'ouverture crée une question sans y répondre",
-   "source": "film-canvas, lecons C ; règle 2 secondes h 18/11"
+   "source": "film-canvas, lecons C ; règle 2 secondes h 18/11",
+   "verrou": "ligne"
   },
   {
    "id": "R04",
    "regle": "Orange seulement sur l'objet clé et les mots clés ; fond sombre",
-   "source": "recette (PR #321)"
+   "source": "recette (PR #321)",
+   "verrou": "ligne"
   },
   {
    "id": "R05",
    "regle": "Deux éléments de texte incrustés au plus à la fois (sous-titre + un repère)",
-   "source": "h 20/11 13:31"
+   "source": "h 20/11 13:31",
+   "verrou": "ligne"
   },
   {
    "id": "R06",
    "regle": "Chaque chiffre ou fait dit ou montré revérifié à la source primaire, source notée",
-   "source": "lecons A5"
+   "source": "lecons A5",
+   "verrou": "ligne"
   },
   {
    "id": "R07",
    "regle": "Aucune consigne d'envoi, de partage ou d'abonnement, aucun destinataire nommé",
-   "source": "lecons A9, h 17/11"
+   "source": "lecons A9, h 17/11",
+   "verrou": "ligne"
   },
   {
    "id": "R08",
    "regle": "Voix : narratrice en « je », parle à un ami, rapide sans accélération TTS ni coupes qui mangent les mots",
-   "source": "h 17/11, h 21/11"
+   "source": "h 17/11, h 21/11",
+   "verrou": "ligne"
   },
   {
    "id": "R09",
    "regle": "Voyants, écrans, boutons dessinés comme les vrais ; températures dites en °C, écrites °C puis °F",
-   "source": "h 20/11"
+   "source": "h 20/11",
+   "verrou": "ligne"
   },
   {
    "id": "R10",
    "regle": "Animation adulte de qualité : pas de mascotte ni de bruitages enfantins ; objets en gros plan",
-   "source": "h 17/11, DA"
+   "source": "h 17/11, DA",
+   "verrou": "ligne"
   },
   {
    "id": "R11",
    "regle": "Regardé en mouvement : planches 10 i/s autour des gestes et des coupes, chaque coupe avant/après",
-   "source": "lecons C"
+   "source": "lecons C",
+   "verrou": "ligne"
   },
   {
    "id": "R12",
    "regle": "Son mesuré (tools/ecoute_mix.py ou mesures du mix) ; musique sous la voix ; aucun média CC BY, licence commerciale lue",
-   "source": "lecons A3, C"
+   "source": "lecons A3, C",
+   "verrou": "ligne"
   },
   {
    "id": "R13",
    "regle": "Récompense finale plus forte que l'ouverture et centrée sur le vrai sujet",
-   "source": "film-canvas"
+   "source": "film-canvas",
+   "verrou": "ligne"
   },
   {
    "id": "R14",
    "regle": "Tests des six étapes de editorial/recette.md notés sur l'export avec la seconde",
-   "source": "recette en chaîne h 21/11"
+   "source": "recette en chaîne h 21/11",
+   "verrou": "ligne"
   },
   {
    "id": "R15",
    "regle": "Film montré à h avant toute programmation ; rien ne sort sans son feu vert écrit avec l'heure",
-   "source": "lecons A1, h 21/11"
+   "source": "lecons A1, h 21/11",
+   "verrou": "ligne"
   },
   {
    "id": "R16",
    "regle": "Pitch accepté repris tel quel (phrase, image d'ouverture, première phrase mot pour mot) ; tout écart écrit ici ET signalé à h avant l'envoi",
-   "source": "h 22/11 12:16 (« quand je règle un truc tu en lâches un autre »)"
+   "source": "h 22/11 12:16 (« quand je règle un truc tu en lâches un autre »)",
+   "verrou": "ligne"
   },
   {
    "id": "R17",
    "regle": "Le geste se voit en gros plan : la main agit sur l'objet (pince, clé, buée)",
-   "source": "comparaison aux gagnants, h 22/11 12:15"
+   "source": "comparaison aux gagnants, h 22/11 12:15",
+   "verrou": "ligne"
   },
   {
    "id": "R18",
    "regle": "Un repère visuel qui évolue avec l'enjeu (barre, jauge, compteur) donne un point focal pendant la preuve",
-   "source": "h 21/11 00:39"
+   "source": "h 21/11 00:39",
+   "verrou": "ligne"
   },
   {
    "id": "R19",
    "regle": "Étiquettes sur les pièces quand elles aident à lire l'objet (LOCK/ON/START, pinces numérotées)",
-   "source": "comparaison aux gagnants, h 22/11 12:15"
+   "source": "comparaison aux gagnants, h 22/11 12:15",
+   "verrou": "ligne"
   },
   {
    "id": "R20",
    "regle": "Coupe de l'objet : montrer l'intérieur caché qui explique (9 gagnants sur 12 au codage aveugle du 23/11 : utile probable, pas nécessaire ; « sans objet » motivé accepté)",
-   "source": "recherche/2026-11-17_patterns_reels_perces.md"
+   "source": "recherche/2026-11-17_patterns_reels_perces.md",
+   "verrou": "ligne"
   },
   {
    "id": "R21",
    "regle": "Contrôles du spectateur passés : tools/contraste_pic.py (creux puis pic) et tools/spectateur.py, résultats notés",
-   "source": "film-canvas, lecons C"
+   "source": "film-canvas, lecons C",
+   "verrou": "ligne"
   },
   {
    "id": "R22",
    "regle": "Couverture (tools/couverture.mjs) et repère de série (tools/repere_serie.mjs, publication.json → serie) prêts avant le feu vert",
-   "source": "h 22/11 01:22, PR #499"
+   "source": "h 22/11 01:22, PR #499",
+   "verrou": "ligne"
   },
   {
    "id": "R23",
    "regle": "Voix : au moins trois prises, comparées (tools/spectateur.py prises) et envoyées à h ; le montage final suit la prise choisie à l'oreille, l'outil ne départage pas l'intonation seul",
-   "source": "h 22/11 13:30 (« l'intonation des voix a été faite ? »)"
+   "source": "h 22/11 13:30 (« l'intonation des voix a été faite ? »)",
+   "verrou": "ligne"
   },
   {
    "id": "R24",
    "regle": "Décor ou type de plan neuf : avant d'animer, trois images au niveau final (ouverture, temps fort, fin) posées à côté de 2 gagnants dans images_cles.jpg ; Claude les juge lui-même et écrit « verdict : au niveau » ou les refait, sans attendre h. Sans objet seulement si le décor vient d'un film déjà jugé au niveau (le nommer) — AVIS NON BLOQUANT depuis le méta-audit du 6/12 (action 2) : le verdict se note, il ne retient plus la sortie ; il sert au film suivant",
-   "source": "h 22/11 18:26-18:32 (siège passager « on a régressé ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)"
+   "source": "h 22/11 18:26-18:32 (siège passager « on a régressé ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)",
+   "verrou": "ligne, verdict en avis"
   },
   {
    "id": "R25",
    "regle": "Sujet porté par un geste visible (main, bouton, objet), pas un mécanisme invisible à schématiser ; les 3 images clés, seules, sans voix ni texte, comprises à l'aveugle (qui, quoi, où) : tools/lisibilite_aveugle.py → aveugle.json avec \"ok\": true dans le dossier du film. Image ratée = refaire l'image ou changer de sujet — AVIS NON BLOQUANT depuis le méta-audit du 6/12 (action 2) : le verdict se note, il ne retient plus la sortie ; il sert au film suivant",
-   "source": "h 22/11 20:58-21:00 (airbag v2 « pas compréhensible même pour moi » ; « je te rejoins ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)"
+   "source": "h 22/11 20:58-21:00 (airbag v2 « pas compréhensible même pour moi » ; « je te rejoins ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)",
+   "verrou": "ligne, verdict en avis"
   },
   {
    "id": "R26",
    "regle": "À chaque instant, quelque chose de pertinent à entendre ou à voir : aucun passage de plus de 1,2 s sans voix ni son net au téléphone (une ambiance discrète ou une caméra qui glisse ne suffisent pas), aucun trou de son > 1,0 s, aucune image figée > 1,0 s, hors des 3 dernières secondes. Une pause « devine » se remplit (3-2-1 : un bip et un chiffre chaque seconde). Mesure : tools/attention.py (bloque tools/export.sh ; pause voulue = ATTENTION_OK=\"raison\" et sa défense ici)",
-   "source": "h 25/11 13:07 (« les réels c'est le jeu de l'attention… il faut toujours quelque chose de pertinent à entendre ou voir ») ; 20 ou 30 : −13 points de rétention pendant la pause muette du pari 7,4-10,0 s"
+   "source": "h 25/11 13:07 (« les réels c'est le jeu de l'attention… il faut toujours quelque chose de pertinent à entendre ou voir ») ; 20 ou 30 : −13 points de rétention pendant la pause muette du pari 7,4-10,0 s",
+   "verrou": "ligne et mesure"
   },
   {
    "id": "R27",
    "regle": "Traits codés AVANT la sortie dans mesures/codage_prealable.csv (tools/codage_prealable.py ajouter) : gros plan à 0 s, lumière de l'objet, geste ordinaire, mouvement 0-3 s ; la ligne cite la commande lancée",
-   "source": "méta-audit 6/12, action 6 (seul un codage préalable peut dire si un trait compte ; bilan de Fisher au 20e Reel)"
+   "source": "méta-audit 6/12, action 6 (seul un codage préalable peut dire si un trait compte ; bilan de Fisher au 20e Reel)",
+   "verrou": "ligne et codage"
   },
   {
    "id": "R28",
    "regle": "Heure de sortie notée : entre 14 h et 20 h Bruxelles par défaut ; hors créneau, la raison (test des 10 hors créneau)",
-   "source": "méta-audit 6/12, action 3 (FB : 5/25 percées dans le créneau, 0/36 hors créneau, créneau choisi après coup)"
+   "source": "méta-audit 6/12, action 3 (FB : 5/25 percées dans le créneau, 0/36 hors créneau, créneau choisi après coup)",
+   "verrou": "ligne"
   },
   {
    "id": "R29",
    "regle": "Barre câbles-pince : film comparé côte à côte aux câbles (en_ep107_jumpwait) et à la pince (en_ep44_jumpstart) sur l'image, le son et le rythme ; CONTROLE.md porte une ligne « Barre câbles-pince : au niveau » ; « en dessous » sur un seul des trois bloque l'export",
-   "source": "h 3/12 19:12 ; maintenue bloquante par h le 6/12 20:20 Bruxelles (carte « Fusionner, barre câbles-pince bloquante »)"
+   "source": "h 3/12 19:12 ; maintenue bloquante par h le 6/12 20:20 Bruxelles (carte « Fusionner, barre câbles-pince bloquante »)",
+   "verrou": "ligne et barre"
   }
  ]
 }
