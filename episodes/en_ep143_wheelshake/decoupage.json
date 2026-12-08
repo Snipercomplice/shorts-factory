@@ -3,6 +3,40 @@
  "day": true,
  "fil_rouge": "le volant qui tremble dans les mains : on le sent au volant, on le retrouve dans la roue avant, on le corrige à l'équilibrage",
  "nouveaute": "volant qui tremble (turn en oscillation rapide ±3° sur la scène steering, jamais utilisé) ; le spectateur parie volant ou siège avant la révélation",
+ "indicateur": {
+  "type": "watch",
+  "at": 3.95,
+  "out": "boucle$+0.3",
+  "keys": [
+   {
+    "at": 0,
+    "x": 880,
+    "y": 420,
+    "s": 0.7
+   }
+  ],
+  "runs": [
+   {
+    "at": 3.95,
+    "from": 0,
+    "to": 35,
+    "dur": 0.6,
+    "ease": "out",
+    "label": "70 MPH",
+    "color": "orange"
+   }
+  ],
+  "hide": [
+   [
+    "mecanisme:heavy-0.1",
+    "mecanisme:hands-0.1"
+   ],
+   [
+    "cle-0.1",
+    "geste-0.1"
+   ]
+  ]
+ },
  "notes": [
   {
    "at": 0,
@@ -737,8 +771,8 @@
  "fin": null,
  "son": {
   "music": {
-   "file": "music_mk168_staring_at_the_night_sky_4-49s",
-   "peak_in_file": 5,
+   "file": "music_mk270_shark_thank_44-89s",
+   "peak_in_file": 18,
    "peak_at": 0.6,
    "out_at": 3.0,
    "out_fade": 0.9

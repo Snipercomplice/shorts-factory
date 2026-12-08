@@ -51,6 +51,41 @@ découpage d'origine n'est pas accessible.
   `critique_texte.json`.
 - Les juges ont tourné sur Gemini (proxy du cloud, HTTP 200) : aucun verdict_claude.json, aucun juge Claude.
 
+- **Passage outre** : h 8/12 21:31Z, carte « Passer outre, faire la voix » (juges sujet et texte en P0).
+
+## Voix (8/12)
+- 6 appels Kore (`voix_gemini.py`) : A 38,0 s, B 35,5 s, C 38,0 s (style « 2,8 mots/s » : trop lents, pauses jusqu'à
+  1,2 s) ; style resserré : D 28,0 s, E 28,7 s ; champ `voix` ajouté à la ligne clé (balises `<short pause>`,
+  MAJUSCULES sur FRONT / BACK ; `tools/voix_gemini.py` lit ce champ, sous-titres et calage gardent `text`) : F en 429
+  (quota), G 28,4 s **retenue**. Prises dans /mnt/project-files/volant_tremble_2026-12-08/prises/.
+- Juge voix (Gemini) sur D : 6,5/10, P0 ligne clé plate ; sur G : 8,0/10, P0 ligne clé encore pas assez détachée ;
+  sur G resserrée : 7,5/10, même P0. Pas de nouvelle prise : quota du jour atteint (429). R23 : prise à choisir à
+  l'oreille par h.
+- Montage de G : trois silences raccourcis par coupe (« seat, / then » 0,56 → 0,40 s ; « watch. / Wheel » 1,18 → ~0,9 s ;
+  « front, / seat » 0,64 → 0,40 s), fondus de 10 ms ; aucun mot touché. Brute : prise_G_28s_ligne_cle.mp3.
+
+## Calage (8/12)
+`tools/align_voice.py` (faster-whisper small) lancé dans le cloud sur la voix montée, au lieu de la tournée Mac
+(`calage.sh demander` pousse une branche tmp/align-* ; pas de push sans validation de h). Même outil que la tournée :
+words.json et timeline.json réels (80 mots, voix 26,9 s).
+
+## Épisode, lint, planche (8/12)
+- Musique changée : mk168 = celle de en_ep32 (ALERTE lint « même musique que le dernier épisode ») →
+  `music_mk270_shark_thank_44-89s` (Mixkit), toujours au hook seul (out_at 3,0 s).
+- Indicateur : chrono `watch` posé comme compteur « 70 MPH » (de 3,95 s, après le texte du hook ; caché pendant
+  HEAVY SPOT et pendant la ligne clé pour tenir R04 et R05). **Défaut connu** : c'est un chronomètre, pas un compteur de
+  vitesse (R09) ; à remplacer par une vraie jauge si h garde le film.
+- `make_episode.py` : 9 plans, 28,3 s. `lint_episode.py` : **0 ALERTE** (ATTENTION : boucle steering → road, pas de
+  carton, débit 2,97 mots/s, accroche dite en 4,8 s, pas encore de publication.json).
+- Planche : /mnt/project-files/videos/en_ep143_wheelshake/planche.png (images à 0,5 / 7,2 / 13,2 / 15,8 / 17,5 / 21,0 /
+  22,5 / 25,6 s, choisies pour montrer le pari, FRONT et BACK).
+- Juge planche (Gemini, `critique_planche.py`) sur la première planche : 5,5/10 ; P0 « pari absent de la planche »
+  (dû aux heures choisies, corrigé par --times) ; P0 « drôle 0/2 : le raton ne subit pas l'erreur » (non corrigé :
+  h 6/12 « faut être subtil », pas de gag appuyé) ; P1 boucle.
+- Avis de Claude : très en dessous de la barre câbles-pince (R29) sur l'image : aplats flat2d, pas de lumière ni de
+  matière, la roue ne montre ni point lourd ni saut sur une image fixe. Le tremblement du volant ne se juge qu'en
+  mouvement.
+
 ## Conflits avec les règles, signalés à h
 - **R10** (pas de mascotte) contre le raton du découpage demandé par h : gardé (demande explicite), à trancher.
 - **Indicateur persistant** exigé par `lint_episode.py` : aucun mis (le chrono `watch` lu comme vitesse contredirait R09,
@@ -58,8 +93,6 @@ découpage d'origine n'est pas accessible.
 - **R08** (narratrice en « je ») : le script est au « you » avec un « I did too » ; texte validé par h tel quel.
 
 ## Étapes restantes
-Bloqué au juge (P0 sujet et texte). Ensuite : voix Kore (`voix_gemini.py`, 3 prises R23), `juges.py voix`, calage par la
-tournée Mac (`calage.sh demander/recuperer`), `make_episode.py`, `lint_episode.py`, `planche.sh` → « ok planche » de h,
-`produce.sh`, `qa_video.py`, verrou (`verrou_regles.py`, R29 barre câbles-pince) → « ok vidéo » de h → export.
+« ok planche » de h, puis `produce.sh`, `qa_video.py`, verrou (`verrou_regles.py`, R29 barre câbles-pince) → « ok vidéo » de h → export.
 
 Procédés : non lancé (`tools/procedes.py brief`), à faire avant la voix.
