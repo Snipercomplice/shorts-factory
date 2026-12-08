@@ -1,0 +1,511 @@
+<!doctype html>
+<!-- Reel « le cerf : freine, ne l'évite pas » (en_ep142_deerswerve), 8/12/2026. h 20:42 « le cerf ! mais la cinématique doit vraiment
+     suivre » ; script en une scène après « le script est à retravailler » ; règles de la recherche du 8/12 (Doc « Récit, sons et image
+     qui captivent ») : une question à la 1re s, un obstacle (le réflexe), une relance (le deuxième cerf), fin sur l'image sans morale ;
+     un événement = un son ; couper sur un mouvement ; la caméra ne bouge que pour révéler.
+     Univers : route de campagne en novembre, de nuit, brume basse, asphalte mouillé, arbres nus ; seule lumière : nos phares.
+     Plans : 1 vue conducteur, le cerf bondit dans le faisceau ; 2 les mains sur le volant qui veulent tourner ; 3 vue du dessus :
+     la trajectoire fantôme part en face (camion) puis dans un arbre ; 4 contrechamp à hauteur du cerf : la voiture freine et s'arrête ;
+     5 vue conducteur, le cerf part, silence, craquement à droite ; 6 vue aérienne, le jour tombe en accéléré (novembre) ;
+     7 vue conducteur, pleins phares : les yeux s'allument dans les arbres.
+     Sources : Consumer Reports / State Farm, HLDI via AARP, NY DOT, Utah DWR (episodes/en_ep142_deerswerve/script.json).
+     Rendu : node tools/rendu_html.mjs essais/cerf/film.html muet.mp4 --timeline essais/cerf/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+const MOTS = VOIX.mots, W = i => MOTS[i][0], E = i => MOTS[i][1];
+const at = (w, n = 0) => { let k = -1; for (let i = 0; i < MOTS.length; i++) if (MOTS[i][2].toLowerCase().replace(/[^a-z0-9']/g, '') === w && ++k === n) return W(i); throw new Error('mot ' + w); };
+window.DUR = VOIX.dur;
+const NOTXT = !!window.NOTXT;
+const K = {
+  jumps: at('jumps'), your: at('your'), swerve: at('swerve'), dont: at("don't"), swerve2: at('swerve', 1), lane: at('lane'), or_: at('or'),
+  tree: at('tree'), so1: at('so'), brake: at('brake'), stay: at('stay'), hit: at('hit'), its: at("it's"), gone: at('gone'), but: at('but'),
+  groups: at('groups'), another: at('another'), close: at('close'), and2: at('and', 2), november: at('november'), twice: at('twice'),
+  dark: at('dark'), so2: at('so', 1), high: at('high'), beams: at('beams'), eyes: at('eyes'), light: at('light'), before: at('before'),
+  end: E(MOTS.length - 1),
+};
+const C = [K.your, K.swerve2, K.so1, K.its, K.and2, K.so2];   // coupes, sur la voix
+const canvasOf = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), c); return c; };
+
+// ------------------------------------------------------------------ monde de la vue conducteur (perspective)
+const HZ_ = 880, F = 1000, CAMH = 1.25;               // horizon, focale, hauteur de l'œil (m)
+const sy = Z => HZ_ + F * CAMH / Z, sx = (X, Z) => 540 + F * X / Z, sc = Z => F / Z;
+// la voie de droite : bords de la route X = -5.3 et +1.8, ligne centrale X = -1.75
+const ROADL = -5.3, ROADR = 1.8, MID = -1.75;
+// arbres nus : un lot de silhouettes ramifiées dessinées une fois
+function branch(x, ctx, x0, y0, ang, len, w, depth, seed) {
+  if (depth === 0 || len < 4) return;
+  const x1 = x0 + Math.cos(ang) * len, y1 = y0 + Math.sin(ang) * len;
+  ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2 + (rnd(seed) - 0.5) * len * 0.25, (y0 + y1) / 2, x1, y1); ctx.stroke();
+  const n = depth > 4 ? 2 : 3;
+  for (let i = 0; i < n; i++) { const s = seed * 7.3 + i * 3.1, da = (rnd(s) - 0.5) * 1.1 + (i - (n - 1) / 2) * 0.42;
+    branch(x, ctx, x1, y1, ang + da, len * (0.66 + rnd(s + 1) * 0.16), w * 0.68, depth - 1, s); }
+}
+const TREES = [0, 1, 2, 3, 4].map(k => canvasOf(400, 900, (x) => { x.strokeStyle = '#fff'; x.lineCap = 'round';
+  branch(0, x, 200, 900, -Math.PI / 2 + (rnd(k) - 0.5) * 0.12, 260 + rnd(k + 9) * 40, 26, 8, k * 11 + 3); }));
+// teinte d'un arbre selon sa lumière : noir bleuté → écorce éclairée
+const TREE_TINT = TREES.map(T => [0, 1].map(lit => canvasOf(400, 900, (x) => { x.drawImage(T, 0, 0); x.globalCompositeOperation = 'source-in';
+  x.fillStyle = lit ? '#B8A68C' : '#0A0E15'; x.fillRect(0, 0, 400, 900); })));
+const TREEPOS = [];                                      // positions fixes le long de la route (X, Z0, type, échelle)
+for (let i = 0; i < 70; i++) { const side = i % 2 ? 1 : -1, Z0 = 4 + i * 3.1 + rnd(i) * 2;
+  TREEPOS.push([side > 0 ? ROADR + 2.2 + rnd(i * 3) * 6 : ROADL - 2.2 - rnd(i * 5) * 6, Z0, i % 5, 0.85 + rnd(i * 7) * 0.4]); }
+// bruine de novembre dans les phares : des gouttes en perspective, visibles seulement dans la lumière
+function drizzle(t, hb, scroll) {
+  g.save(); g.globalCompositeOperation = 'screen'; g.lineCap = 'round';
+  for (let i = 0; i < 240; i++) {
+    const X = -7 + rnd(i * 1.7) * 13, Z = ((2 + rnd(i * 2.3) * 34 - scroll * 0.35) % 34 + 34) % 34 + 1.6;
+    const Y = 3.4 - ((t * 3.2 + rnd(i * 3.1) * 3.4) % 3.4), l = beam(X, Z, hb) * 0.9 + 0.04; if (l < 0.06) continue;
+    const s = sc(Z), x = sx(X, Z), y = HZ_ + s * (CAMH - Y);
+    g.strokeStyle = `rgba(230,225,210,${Math.min(0.55, l * 0.6)})`; g.lineWidth = Math.max(1, s / 260);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x - s * 0.004, y + s * 0.05); g.stroke(); }
+  g.restore();
+}
+const BUSH = [0, 1].map(lit => canvasOf(400, 300, (x) => { x.strokeStyle = lit ? '#8C7A62' : '#07090D'; x.lineCap = 'round';
+  for (let k = 0; k < 7; k++) branch(0, x, 200 + (k - 3) * 14, 300, -Math.PI / 2 + (k - 3) * 0.28, 70 + rnd(k) * 30, 9, 6, k * 5 + 1); }));
+// lumière des phares en un point du monde (0..1) ; hb : 0 croisement, 1 route
+function beam(X, Z, hb) {
+  const reach = lerp(38, 140, hb), spread = lerp(0.42, 0.5, hb);
+  const lat = Math.abs(X + 0.2 + 0.08 * Z * 0) / (1.6 + Z * spread * 0.5);
+  const fall = Z < 3 ? Z / 3 : Math.exp(-Math.max(0, Z - 6) / reach);
+  return cl(fall * (1 - ss(0.6, 1.25, lat)));
+}
+// le cerf de profil, dessiné en silhouette continue (regard vers la gauche ; face = -1 le retourne).
+// p : 0 debout, 1 en plein bond ; lit : lumière des phares 0..1. Rendu sur un canevas hors écran pour éclairer sans déborder.
+const DEER_C = canvasOf(700, 620, () => {}), DG = DEER_C.getContext('2d');
+function limb(gx, pts, widths, col) {          // membre effilé : polyligne + largeur à chaque point
+  const L = [], R = [];
+  for (let i = 0; i < pts.length; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1;
+    const nx = -dy / n * widths[i] / 2, ny = dx / n * widths[i] / 2; L.push([pts[i][0] + nx, pts[i][1] + ny]); R.push([pts[i][0] - nx, pts[i][1] - ny]); }
+  gx.fillStyle = col; gx.beginPath(); gx.moveTo(...L[0]); for (let i = 1; i < L.length; i++) gx.lineTo(...L[i]); for (let i = R.length - 1; i >= 0; i--) gx.lineTo(...R[i]); gx.closePath(); gx.fill();
+  const h = pts[pts.length - 1]; gx.fillStyle = '#16110D'; gx.beginPath(); gx.ellipse(h[0], h[1] - 2, widths[widths.length - 1] * 0.75, 5, 0, 0, TAU); gx.fill();   // sabot
+}
+function chain(x0, y0, segs) { const out = [[x0, y0]]; let x = x0, y = y0; segs.forEach(([a, l]) => { x += Math.sin(a) * l; y += Math.cos(a) * l; out.push([x, y]); }); return out; }
+function drawDeer(gx, p, lit) {
+  const P = cl(p), lift = -46 * Math.sin(Math.PI * P), tilt = lerp(0, -0.10, Math.sin(Math.PI * P)) + lerp(0, 0.08, P > 0.5 ? (P - 0.5) * 2 : 0);
+  const BODY = lit > 0.05 ? `rgb(${lerp(42, 128, lit)},${lerp(34, 98, lit)},${lerp(28, 70, lit)})` : '#221C17';
+  const DARK = `rgb(${lerp(26, 92, lit)},${lerp(21, 70, lit)},${lerp(17, 50, lit)})`, PALE = `rgb(${lerp(60, 226, lit)},${lerp(54, 212, lit)},${lerp(48, 190, lit)})`;
+  gx.save(); gx.translate(0, lift); gx.rotate(tilt);
+  // pattes du fond (plus sombres)
+  const fh = chain(66, -92, [[lerp(0.15, -0.9, P), 34], [lerp(-0.55, 0.35, P), 30], [lerp(0.12, -1.25, P), 40]]);
+  limb(gx, fh, [22, 13, 8, 7], DARK);
+  const ff = chain(-46, -84, [[lerp(0.05, -1.25, P), 36], [lerp(0.0, 1.0, P), 44]]);
+  limb(gx, ff, [16, 8, 7], DARK);
+  // corps : une seule silhouette, cou et tête compris
+  gx.fillStyle = BODY; gx.beginPath();
+  gx.moveTo(-58, -76);
+  gx.bezierCurveTo(-70, -92, -66, -112, -64, -122);         // poitrail
+  gx.bezierCurveTo(-70, -140, -80, -156, -88, -166);        // gorge
+  gx.bezierCurveTo(-98, -170, -110, -170, -120, -172);      // dessous du museau
+  gx.bezierCurveTo(-126, -176, -124, -184, -116, -188);     // nez
+  gx.bezierCurveTo(-106, -194, -94, -200, -84, -200);       // chanfrein
+  gx.bezierCurveTo(-76, -200, -70, -194, -66, -186);        // crâne
+  gx.bezierCurveTo(-60, -170, -50, -148, -36, -132);        // nuque
+  gx.bezierCurveTo(-10, -126, 30, -126, 62, -124);          // dos
+  gx.bezierCurveTo(80, -122, 92, -116, 94, -104);           // croupe
+  gx.bezierCurveTo(96, -92, 90, -80, 80, -74);              // cuisse
+  gx.bezierCurveTo(50, -66, 0, -66, -30, -70);              // ventre
+  gx.closePath(); gx.fill();
+  // ventre et gorge clairs, dos plus sombre
+  gx.fillStyle = PALE; gx.globalAlpha = 0.55; gx.beginPath(); gx.ellipse(10, -72, 52, 7, 0, 0, TAU); gx.fill(); gx.beginPath(); gx.ellipse(-80, -158, 7, 12, -0.6, 0, TAU); gx.fill(); gx.globalAlpha = 1;
+  gx.fillStyle = DARK; gx.globalAlpha = 0.5; gx.beginPath(); gx.ellipse(10, -122, 60, 6, 0, 0, TAU); gx.fill(); gx.globalAlpha = 1;
+  // queue blanche, relevée dans le bond
+  gx.save(); gx.translate(92, -114); gx.rotate(lerp(0.5, -0.4, P)); gx.fillStyle = PALE; gx.beginPath(); gx.ellipse(6, -10, 7, 15, 0.3, 0, TAU); gx.fill(); gx.restore();
+  // oreilles, œil, nez
+  gx.fillStyle = BODY; [[-70, -198, -0.5], [-62, -194, -0.1]].forEach(([x, y, a]) => { gx.save(); gx.translate(x, y); gx.rotate(a); gx.beginPath(); gx.ellipse(10, -12, 7, 17, 0.9, 0, TAU); gx.fill(); gx.restore(); });
+  gx.fillStyle = '#0A0806'; gx.beginPath(); gx.arc(-92, -188, 3.6, 0, TAU); gx.fill(); gx.beginPath(); gx.arc(-121, -181, 3.5, 0, TAU); gx.fill();
+  if (lit > 0.3) { gx.fillStyle = `rgba(255,250,235,${lit})`; gx.beginPath(); gx.arc(-93, -189, 1.4, 0, TAU); gx.fill(); }
+  // bois (andouillers), fins
+  gx.strokeStyle = PALE; gx.lineCap = 'round';
+  [[-72, -198, 1], [-66, -197, 0.8]].forEach(([x0, y0, s]) => { gx.lineWidth = 4 * s;
+    gx.beginPath(); gx.moveTo(x0, y0); gx.bezierCurveTo(x0 + 10, y0 - 26, x0 + 2, y0 - 44, x0 - 18, y0 - 58); gx.stroke();
+    gx.lineWidth = 3 * s; [[0.3, -16], [0.55, -14], [0.8, -12]].forEach(([q, l]) => { const bx = x0 + lerp(4, -12, q), by = y0 - 50 * q; gx.beginPath(); gx.moveTo(bx, by); gx.lineTo(bx + 4, by + l); gx.stroke(); }); });
+  // pattes du premier plan
+  const nh = chain(78, -96, [[lerp(0.25, -1.0, P), 38], [lerp(-0.6, 0.25, P), 32], [lerp(0.1, -1.35, P), 42]]);
+  limb(gx, nh, [26, 15, 9, 7], BODY);
+  const nf = chain(-38, -86, [[lerp(-0.04, -1.35, P), 38], [lerp(0.02, 1.15, P), 46]]);
+  limb(gx, nf, [18, 9, 7], BODY);
+  gx.restore();
+}
+function deerShape(gx, p, lit, face) {
+  DG.setTransform(1, 0, 0, 1, 0, 0); DG.clearRect(0, 0, 700, 620);
+  DG.translate(350, 480); DG.scale(face, 1); drawDeer(DG, p, lit);
+  if (lit > 0.05) { DG.setTransform(1, 0, 0, 1, 0, 0); DG.globalCompositeOperation = 'source-atop';
+    DG.fillStyle = lin(0, 200, 0, 480, [[0, `rgba(255,232,190,${0.10 * lit})`], [1, `rgba(255,232,190,${0.30 * lit})`]]); DG.fillRect(0, 0, 700, 620); DG.globalCompositeOperation = 'source-over'; }
+  gx.drawImage(DEER_C, -350, -480);
+}
+function eyePair(x, y, s, a, t, k) {
+  if (a <= 0.01) return;
+  const blink = (Math.sin(t * 1.3 + k * 2.7) > 0.985) ? 0.15 : 1;
+  g.save(); g.globalCompositeOperation = 'screen';
+  [[-1], [1]].forEach(([d]) => { const ex = x + d * 9 * s, r = 3.2 * s * blink + 0.6;
+    g.fillStyle = rad(ex, y, 0, 26 * s, [[0, `rgba(210,255,225,${0.55 * a})`], [1, 'rgba(120,255,180,0)']]); g.fillRect(ex - 26 * s, y - 26 * s, 52 * s, 52 * s);
+    g.fillStyle = `rgba(235,255,240,${a})`; g.beginPath(); g.ellipse(ex, y, r * 1.4, r, 0, 0, TAU); g.fill(); });
+  g.restore();
+}
+
+// la scène vue du conducteur : o = { hb 0..1, scroll m, deer [X, Z, pose, face] ou null, eyes 0..1, look -1..1, shake }
+function povScene(t, o) {
+  const hb = o.hb || 0;
+  g.save();
+  if (o.shake) g.translate(o.shake * 14 * Math.sin(t * 61), o.shake * 10 * Math.sin(t * 47 + 1));
+  const look = o.look || 0; g.translate(-look * 160, 0);
+  if (o.zoom) { const [zx, zy] = o.zc || [540, HZ_]; g.translate(zx, zy); g.scale(o.zoom, o.zoom); g.translate(-zx, -zy); }
+  // ciel : presque noir, un peu de bleu près de l'horizon
+  g.fillStyle = lin(0, 0, 0, HZ_ + 40, [[0, '#04060B'], [0.7, '#0A1220'], [1, '#162334']]); g.fillRect(-300, 0, 1700, HZ_ + 40);
+  // route
+  const P = (X, Z) => [sx(X, Z), sy(Z)];
+  const quad = (a, b, c, d, f) => { g.fillStyle = f; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineTo(...c); g.lineTo(...d); g.closePath(); g.fill(); };
+  g.fillStyle = '#05070A'; g.fillRect(-300, HZ_, 1700, 1100);                          // bas-côtés dans le noir
+  quad(P(ROADL, 400), P(ROADR, 400), P(ROADR, 1.3), P(ROADL, 1.3), '#0C0F14');           // asphalte
+  // l'herbe éclairée au bord droit
+  g.save(); g.globalCompositeOperation = 'screen';
+  for (let Z = 2; Z < 60; Z *= 1.12) { const l = beam(ROADR + 1.5, Z, hb) * 0.35; if (l < 0.01) continue; const [x0, y0] = P(ROADR, Z), [x1] = P(ROADR + 5, Z), [, y1] = P(ROADR, Z * 1.12);
+    g.fillStyle = `rgba(150,140,100,${l})`; g.fillRect(x0, y1, x1 - x0, y0 - y1 + 1); }
+  // la tache des phares sur la route mouillée : un trapèze qui s'allonge avec les pleins phares, bords flous
+  { const reach = lerp(32, 150, hb), [xa, ya] = P(-2.6, 1.4), [xb] = P(1.9, 1.4), [xc, yc] = P(1.6 + 0.12 * reach * 0.1, reach), [xd] = P(-2.6 - 0.1 * reach * 0.1, reach);
+    g.save(); g.filter = 'blur(26px)';
+    g.fillStyle = lin(0, ya, 0, yc, [[0, `rgba(255,228,180,${0.30})`], [0.35, `rgba(255,228,180,${0.16 + 0.06 * hb})`], [1, 'rgba(255,228,180,0)']]);
+    g.beginPath(); g.moveTo(xa, ya); g.lineTo(xb, ya); g.lineTo(xc, yc); g.lineTo(xd, yc); g.closePath(); g.fill(); g.restore(); }
+  g.restore();
+  // marquages : bords blancs continus, axe jaune en tirets qui défile
+  const mark = (X, w, col, dash) => { for (let Z = 1.4; Z < 200; Z += 0.5) { const Z2 = Z + 0.5; if (dash) { const ph = ((Z + (o.scroll || 0)) % 9 + 9) % 9; if (ph > 3) continue; }
+      const l = 0.12 + 0.88 * beam(X, Z, hb); const [x0, y0] = P(X - w, Z), [x1] = P(X + w, Z), [x2, y2] = P(X + w, Z2), [x3] = P(X - w, Z2);
+      g.fillStyle = col(l); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y0); g.lineTo(x2, y2); g.lineTo(x3, y2); g.fill(); } };
+  mark(ROADR - 0.12, 0.07, l => `rgba(235,235,225,${0.15 + 0.75 * l})`, false);
+  mark(ROADL + 0.12, 0.07, l => `rgba(235,235,225,${0.1 + 0.5 * l})`, false);
+  mark(MID, 0.08, l => `rgba(240,190,60,${0.15 + 0.8 * l})`, true);
+  // arbres, du plus loin au plus proche
+  const scr = o.scroll || 0, items = [];
+  TREEPOS.forEach(([X, Z0, k, s]) => { let Z = ((Z0 - scr) % 220 + 220) % 220; if (Z < 1.6) return; items.push([Z, () => {
+    const h = 9 * s * sc(Z), w = h * 400 / 900, [x, y] = P(X, Z), l = beam(X, Z, hb) * (0.25 + 0.75 * hb);
+    g.globalAlpha = cl(1.4 - Z / 160); g.drawImage(TREE_TINT[k][0], x - w / 2, y - h, w, h);
+    if (l > 0.02) { g.globalAlpha = cl(1.4 - Z / 160) * l; g.drawImage(TREE_TINT[k][1], x - w / 2, y - h, w, h); } g.globalAlpha = 1; }]); });
+  // yeux dans les arbres (plan 7) : paires fixes dans le monde
+  if (o.eyes > 0) [[ROADR + 4.5, 34, 0.15], [ROADL - 3.6, 48, 0.3], [ROADR + 7, 62, 0.5], [ROADL - 6, 80, 0.65], [ROADR + 3.4, 95, 0.8], [ROADR + 9, 120, 0.9]].forEach(([X, Z, d], k) => {
+    Z -= (o.scroll || 30) - 30; if (Z < 3) return; items.push([Z - 0.01, () => { const [x, y] = P(X, Z), s = sc(Z) / 30; eyePair(x, y - 1.25 * sc(Z), Math.max(1.8, s * 3.4), ss(d, d + 0.12, o.eyes), t, k); }]); });
+  if (o.deer) { const [X, Z, p, face] = o.deer; items.push([Z, () => { const [x, y] = P(X, Z), s = sc(Z) / 100, l = beam(X, Z, hb);
+    g.save(); g.translate(x, y); g.scale(s, s); deerShape(g, p, l, face); g.restore();
+    // ombre portée par les phares, vers l'arrière
+    g.fillStyle = `rgba(0,0,0,${0.5 * l})`; g.beginPath(); g.ellipse(x, y + 2, 70 * s, 8 * s, 0, 0, TAU); g.fill(); }]); }
+  if (o.bush !== undefined) { const [X, Z] = [ROADR + 2.4, 9.5]; items.push([Z, () => { const [x, y] = P(X, Z), h = 2.0 * sc(Z), w = h * 400 / 300;
+    const sh = o.bush, a = 0.10 * sh * Math.sin(t * 23) + 0.05 * sh * Math.sin(t * 37 + 1);
+    g.save(); g.translate(x, y); g.rotate(a); g.drawImage(BUSH[0], -w / 2, -h, w, h); g.globalAlpha = 0.35 + 0.3 * sh; g.drawImage(BUSH[1], -w / 2, -h, w, h); g.restore();
+    // brindilles qui tombent quand ça bouge
+    for (let i = 0; i < 10; i++) { const q = ((t - (o.bushT || 0)) * 0.9 + rnd(i * 3)) % 1; if (sh < 0.05 || t < (o.bushT || 0)) break;
+      g.fillStyle = `rgba(150,120,80,${0.7 * (1 - q) * sh})`; g.fillRect(x + (rnd(i) - 0.5) * w * 0.8 + q * 20, y - h * (0.85 - q * 0.85), 4, 9); } }]); }
+  items.sort((a, b) => b[0] - a[0]).forEach(([, f]) => f());
+  drizzle(t, hb, o.scroll || 0);
+  // brume : bande claire au ras de l'horizon, plus forte dans le faisceau
+  g.save(); g.globalCompositeOperation = 'screen';
+  g.fillStyle = lin(0, HZ_ - 220, 0, HZ_ + 160, [[0, 'rgba(120,140,170,0)'], [0.6, `rgba(120,140,170,${0.10 + 0.08 * hb})`], [1, 'rgba(120,140,170,0)']]); g.fillRect(-300, HZ_ - 220, 1700, 380);
+  // les cônes des phares dans la brume, depuis le bas du cadre
+  [[300, -0.18], [780, 0.18]].forEach(([x0, a]) => { g.save(); g.translate(x0, 1700); g.rotate(a * 0.4);
+    g.filter = 'blur(30px)'; g.fillStyle = lin(0, 0, 0, -900, [[0, `rgba(255,236,200,${0.05 + 0.08 * hb})`], [1, 'rgba(255,236,200,0)']]);
+    g.beginPath(); g.moveTo(-60, 0); g.lineTo(60, 0); g.lineTo(lerp(380, 520, hb), lerp(-700, -880, hb)); g.lineTo(lerp(-380, -520, hb), lerp(-700, -880, hb)); g.fill(); g.filter = 'none'; g.restore(); });
+  g.restore();
+  g.restore();
+  cockpit(t, o);
+}
+// habitacle : montants, rétroviseur, haut du tableau de bord, reflet du pare-brise
+function cockpit(t, o) {
+  g.fillStyle = '#030406';
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(150, 0); g.lineTo(40, 1560); g.lineTo(0, 1560); g.fill();
+  g.beginPath(); g.moveTo(930, 0); g.lineTo(1080, 0); g.lineTo(1080, 1560); g.lineTo(1040, 1560); g.fill();
+  g.fillStyle = lin(0, 0, 0, 90, [[0, '#020304'], [1, '#07090C']]); g.fillRect(0, 0, 1080, 70);
+  g.fillStyle = '#05070A'; g.fillRect(528, 60, 24, 70); g.beginPath(); g.roundRect(392, 120, 296, 92, 26); g.fill();
+  g.fillStyle = 'rgba(40,50,64,0.6)'; g.beginPath(); g.roundRect(404, 132, 272, 68, 20); g.fill();
+  // tableau de bord : courbe sombre + lueur des cadrans
+  g.fillStyle = lin(0, 1500, 0, 1920, [[0, '#0B0D11'], [1, '#030405']]);
+  g.beginPath(); g.moveTo(0, 1600); g.quadraticCurveTo(540, 1480, 1080, 1590); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.fillStyle = 'rgba(120,170,220,0.10)'; g.beginPath(); g.moveTo(0, 1602); g.quadraticCurveTo(540, 1482, 1080, 1592); g.lineTo(1080, 1600); g.quadraticCurveTo(540, 1492, 0, 1612); g.fill();
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(300, 1700, 0, 260, [[0, 'rgba(90,150,230,0.16)'], [1, 'rgba(90,150,230,0)']]); g.fillRect(0, 1440, 700, 480); g.restore();
+  // reflet léger sur le verre
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(160,190,230,0.04)'; g.beginPath(); g.moveTo(150, 0); g.lineTo(460, 0); g.lineTo(180, 1560); g.lineTo(40, 1560); g.fill(); g.restore();
+  if (o.stalk !== undefined) stalk(o.stalk);
+}
+// la commande des phares, main gantée, en bas à gauche (plan 7)
+function stalk(p) {
+  g.save(); g.translate(250, 1760);
+  g.fillStyle = '#121418'; g.beginPath(); g.roundRect(-40, -40, 120, 80, 20); g.fill();
+  g.save(); g.rotate(lerp(0, -0.22, p)); g.fillStyle = lin(0, -14, 0, 14, [[0, '#3A3F48'], [1, '#14171C']]); g.beginPath(); g.roundRect(40, -14, 300, 28, 14); g.fill();
+  g.fillStyle = p > 0.5 ? '#4DA3FF' : '#2B3440'; g.beginPath(); g.arc(310, 0, 9, 0, TAU); g.fill();
+  // la main : gant sombre, doigts sur la commande
+  g.fillStyle = lin(0, -70, 0, 60, [[0, '#2A2C31'], [1, '#121316']]); g.beginPath(); g.roundRect(150, -62, 150, 110, 40); g.fill();
+  for (let k = 0; k < 3; k++) { g.beginPath(); g.roundRect(160 + k * 44, -86, 40, 60, 18); g.fill(); }
+  g.fillStyle = 'rgba(255,255,255,0.07)'; g.fillRect(170, -50, 110, 8);
+  g.restore(); g.restore();
+}
+
+// ------------------------------------------------------------------ plan 1 : le cerf bondit dans le faisceau
+function shot1(t) {
+  const T0 = K.jumps - 0.35, p = ss(T0, T0 + 0.75, t), land = t > T0 + 0.75;
+  const Z = 6.6 - t * 1.1, X = lerp(ROADR + 0.7, -0.9, ss(T0, T0 + 0.95, t));
+  const pose = land ? 0.15 * Math.sin((t - T0 - 0.75) * 9) * Math.exp(-(t - T0 - 0.75) * 4) : Math.sin(Math.PI * cl((t - T0) / 0.75));
+  // la voiture roule (bruine qui défile, léger roulis), la caméra pousse vers le cerf ; à l'atterrissage, le conducteur sursaute
+  const zoom = 1 + 0.16 * ss(T0 + 0.3, C[0], t), shake = 0.6 + Math.abs(jolt(t, T0 + 0.75, 1.2, 30, 6));
+  povScene(t, { hb: 0, scroll: t * 22, deer: [X, Z, pose, 1], shake: shake * 0.6, zoom, zc: [sx(X, Z), sy(Z) - 120] });
+}
+// ------------------------------------------------------------------ plan 2 : les mains sur le volant
+function shot2(t) {
+  const T = C[0], u = t - T;
+  const turn = ss(T + 0.02, K.swerve + 0.1, t) * -0.75 * (1 - ss(K.dont - 0.05, K.dont + 0.2, t)) + jolt(t, K.dont + 0.15, 0.06, 30, 7) + 0.012 * Math.sin(t * 9);
+  const push = 1 + 0.16 * cl((t - T) / (K.dont - T)) - 0.06 * ss(K.dont, K.dont + 0.3, t);
+  g.save(); g.translate(540, 1300); g.scale(push, push); g.translate(-540, -1300);
+  g.fillStyle = '#05070A'; g.fillRect(0, 0, 1080, 1920);
+  // à travers le pare-brise, au-dessus du volant : la route et le cerf flous, dans les phares
+  { const M = g; g = BGX; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); povSceneLite(t); g = M;
+    g.save(); g.filter = 'blur(10px)'; g.drawImage(BG, 0, -220); g.restore(); g.filter = 'none'; }
+  g.save(); g.translate(540 + 4 * Math.sin(t * 31), 1500 + 4 * Math.sin(t * 43 + 1)); g.rotate(turn);
+  // jante du volant, cuir, coutures
+  g.lineWidth = 120; g.strokeStyle = lin(-600, -600, 600, 600, [[0, '#1A1C21'], [0.5, '#2A2D33'], [1, '#121418']]); g.beginPath(); g.arc(0, 0, 640, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+  g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.arc(0, 0, 690, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  g.setLineDash([10, 12]); g.lineWidth = 3; g.strokeStyle = 'rgba(200,200,200,0.25)'; g.beginPath(); g.arc(0, 0, 640, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.setLineDash([]);
+  // les deux mains gantées qui serrent (jointures en relief quand ça serre)
+  const grip = ss(T + 0.1, T + 0.5, t);
+  [-1, 1].forEach(s => { g.save(); g.rotate(s * 0.55 - Math.PI / 2); g.translate(640, 0);
+    g.fillStyle = lin(-90, 0, 90, 0, [[0, '#26282D'], [0.5, '#34373D'], [1, '#17181B']]); g.beginPath(); g.roundRect(-80, -110, 170, 220, 60); g.fill();
+    for (let k = 0; k < 4; k++) { const y = -84 + k * 50; g.fillStyle = '#2C2E33'; g.beginPath(); g.roundRect(-150 - grip * 10, y, 110, 44, 22); g.fill();
+      g.fillStyle = `rgba(255,255,255,${0.06 + 0.10 * grip})`; g.beginPath(); g.ellipse(-104, y + 14, 14, 6, 0, 0, TAU); g.fill(); }
+    g.fillStyle = '#1E2024'; g.beginPath(); g.roundRect(60, -60, 260, 120, 50); g.fill();            // poignet / manche
+    g.restore(); });
+  g.restore();
+  g.restore();
+  cockpitDash();
+}
+const BG = canvasOf(1080, 1920, () => {}), BGX = BG.getContext('2d');
+function cockpitDash() { g.fillStyle = lin(0, 1700, 0, 1920, [[0, 'rgba(3,4,5,0)'], [1, 'rgba(3,4,5,0.9)']]); g.fillRect(0, 1700, 1080, 220); }
+function povSceneLite(t) { povSceneNoCockpit(t, { hb: 0, scroll: t * 22, deer: [-0.9 + 0.5 * Math.sin((t - C[0]) * 2.2), 10.5 - (t - C[0]) * 2.4, 0.1 * Math.sin(t * 5), 1], shake: 0.9 }); }
+function povSceneNoCockpit(t, o) { const save = cockpit; cockpit = () => {}; povScene(t, o); cockpit = save; }
+
+// ------------------------------------------------------------------ plan 3 : vue du dessus, les deux issues du coup de volant
+function topCar(x, y, ang, col, lights, a = 1) {
+  g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(ang);
+  if (lights) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(0, -60, 0, -520, [[0, 'rgba(255,236,190,0.55)'], [1, 'rgba(255,236,190,0)']]);
+    g.beginPath(); g.moveTo(-50, -80); g.lineTo(50, -80); g.lineTo(170, -520); g.lineTo(-170, -520); g.fill(); g.restore(); }
+  g.fillStyle = 'rgba(0,0,0,0.5)'; g.filter = 'blur(10px)'; g.beginPath(); g.roundRect(-58, -112, 116, 230, 30); g.fill(); g.filter = 'none';
+  g.fillStyle = col; g.beginPath(); g.roundRect(-52, -108, 104, 216, 28); g.fill();
+  g.fillStyle = '#10161F'; g.beginPath(); g.roundRect(-40, -52, 80, 46, 12); g.fill(); g.beginPath(); g.roundRect(-38, 40, 76, 30, 10); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(-46, -100, 92, 6);
+  g.fillStyle = '#FFF4D8'; g.fillRect(-46, -110, 22, 6); g.fillRect(24, -110, 22, 6);
+  g.fillStyle = '#D0303A'; g.fillRect(-46, 104, 20, 5); g.fillRect(26, 104, 20, 5);
+  g.restore();
+}
+function topTree(x, y, r, seed, lit = 0) {         // houppier vu du dessus : grappes sombres, quelques feuilles de novembre
+  g.save(); g.translate(x, y);
+  g.fillStyle = 'rgba(0,0,0,0.55)'; g.beginPath(); g.ellipse(r * 0.25, r * 0.3, r * 1.05, r * 0.95, 0, 0, TAU); g.fill();
+  for (let i = 0; i < 16; i++) { const a = rnd(seed + i) * TAU, d = rnd(seed * 3 + i) * r * 0.7, rr_ = r * (0.28 + 0.22 * rnd(seed * 5 + i));
+    const v = 18 + 16 * rnd(seed * 7 + i) + 60 * lit; g.fillStyle = `rgb(${v + 10},${v + 4},${v - 4})`; g.beginPath(); g.arc(Math.cos(a) * d, Math.sin(a) * d, rr_, 0, TAU); g.fill(); }
+  for (let i = 0; i < 10; i++) { const a = rnd(seed * 11 + i) * TAU, d = rnd(seed * 13 + i) * r * 0.8; g.fillStyle = `rgba(${120 + 80 * lit},${70 + 50 * lit},30,0.5)`; g.beginPath(); g.arc(Math.cos(a) * d, Math.sin(a) * d, 4, 0, TAU); g.fill(); }
+  g.restore();
+}
+function shot3(t) {
+  const T = C[1], u = t - T;
+  g.fillStyle = '#06080B'; g.fillRect(0, 0, 1080, 1920);
+  // la route vue du dessus, verticale ; nous montons dans la voie de droite
+  const RX0 = 300, RX1 = 780, MX = 540;
+  g.fillStyle = '#0F1217'; g.fillRect(RX0, 0, RX1 - RX0, 1920);
+  g.fillStyle = 'rgba(230,230,220,0.55)'; g.fillRect(RX0 + 10, 0, 8, 1920); g.fillRect(RX1 - 18, 0, 8, 1920);
+  const scroll = u * 260; for (let y = -200; y < 2000; y += 120) { const yy = (y + scroll) % 2040 - 100; g.fillStyle = 'rgba(240,190,60,0.85)'; g.fillRect(MX - 5, yy, 10, 60); }
+  // herbe et arbres
+  for (let i = 0; i < 14; i++) { const side = i % 2, y = ((i * 170 + scroll * 1) % 2200) - 140, x = side ? RX1 + 70 + rnd(i) * 160 : RX0 - 70 - rnd(i + 3) * 160; topTree(x, y, 70 + rnd(i * 5) * 40, i); }
+  const CX = 660, CY = 1300;
+  // le cerf qui traverse, devant nous
+  g.save(); g.translate(MX + 40, 820); g.rotate(-Math.PI / 2); g.scale(0.9, 0.9);
+  g.fillStyle = '#6E543C'; g.beginPath(); g.ellipse(0, 0, 70, 26, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(-74, 0, 18, 13, 0, 0, TAU); g.fill();
+  g.strokeStyle = '#C9B79A'; g.lineWidth = 4; g.beginPath(); g.moveTo(-80, -8); g.lineTo(-104, -26); g.moveTo(-80, 8); g.lineTo(-104, 26); g.stroke(); g.restore();
+  // trajectoire fantôme : à gauche dans la voie d'en face (le camion arrive), retour arrière, puis à droite dans l'arbre
+  const A = ss(K.swerve2, K.lane + 0.3, t) * (1 - ss(K.or_ - 0.35, K.or_, t)), B = ss(K.or_, K.tree + 0.35, t);
+  const pathL = s => [CX - 250 * ss(0, 1, s), CY - 520 * s, -0.55 * Math.sin(Math.PI * Math.min(1, s * 1.2))];
+  const pathR = s => [CX + 240 * ss(0, 1, s), CY - 470 * s, 0.6 * Math.sin(Math.PI * Math.min(1, s * 1.1)) * (s < 0.9 ? 1 : 1)];
+  // le camion d'en face, ses phares au haut du cadre
+  const truckY = lerp(-300, 520, ss(K.swerve2 + 0.2, K.lane + 0.3, t)) * (1 - ss(K.or_ - 0.35, K.or_, t)) + (-300) * ss(K.or_ - 0.35, K.or_, t);
+  g.save(); g.translate(420, truckY); g.rotate(Math.PI);
+  const fl = (Math.abs(t - (K.lane - 0.45)) < 0.12 || Math.abs(t - (K.lane - 0.15)) < 0.12) ? 1 : 0;   // appel de phares avec le klaxon
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(0, -80, 0, -700 - 500 * fl, [[0, `rgba(255,245,220,${0.75 + 0.25 * fl})`], [1, 'rgba(255,245,220,0)']]); g.beginPath(); g.moveTo(-60, -110); g.lineTo(60, -110); g.lineTo(220 + 260 * fl, -700 - 500 * fl); g.lineTo(-220 - 260 * fl, -700 - 500 * fl); g.fill();
+ g.restore();
+  g.fillStyle = '#C9CED6'; g.beginPath(); g.roundRect(-66, -130, 132, 340, 16); g.fill(); g.fillStyle = '#2B3442'; g.fillRect(-56, -110, 112, 60); g.restore();
+  if (fl) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,245,225,0.22)'; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  // traînées : la position fantôme de notre voiture
+  const ghost = (path, s, col) => { for (let k = 0; k <= 10; k++) { const q = s * k / 10, [x, y, a] = path(q); topCar(x, y, a, col, k === 10, k === 10 ? 1 : 0.08 + 0.04 * k); } };
+  if (A > 0.01 && B < 0.01) ghost(pathL, A, '#C24A3A');
+  if (B > 0.01) { ghost(pathR, B, '#C24A3A');
+    if (B > 0.85) { const [x, y] = pathR(1); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(x, y - 120, 0, 220 * (B - 0.85) / 0.15, [[0, 'rgba(255,240,220,0.7)'], [1, 'rgba(255,240,220,0)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); } }
+  if (A < 0.01 && B < 0.01) topCar(CX, CY, 0, '#C24A3A', true);
+  // l'arbre qui attend à droite, éclairé quand on y va
+  topTree(CX + 250, CY - 600, 90, 77);
+  if (!NOTXT) { const aL = ss(K.lane - 0.4, K.lane, t) * (1 - ss(K.or_ - 0.3, K.or_, t)); if (aL > 0.01) label('ONCOMING LANE', 260, aL); }
+}
+
+// la voiture vue de face, à hauteur de capot (unités : cm / 10 ; origine au sol, centre) ; glow 0..1 : éblouissement
+function carFront(glow) {
+  // pneus sous la caisse
+  g.fillStyle = '#050608'; g.beginPath(); g.roundRect(-92, -26, 30, 28, 6); g.roundRect(62, -26, 30, 28, 6); g.fill();
+  // pare-chocs et bas de caisse
+  g.fillStyle = lin(0, -60, 0, 0, [[0, '#1E232B'], [1, '#0B0D11']]); g.beginPath();
+  g.moveTo(-96, -10); g.quadraticCurveTo(-100, -46, -88, -56); g.lineTo(88, -56); g.quadraticCurveTo(100, -46, 96, -10); g.quadraticCurveTo(0, 0, -96, -10); g.fill();
+  // capot : reflète le ciel, filet de lumière sur l'arête
+  g.fillStyle = lin(0, -78, 0, -56, [[0, '#2F3946'], [1, '#161B22']]); g.beginPath();
+  g.moveTo(-88, -56); g.lineTo(-74, -76); g.quadraticCurveTo(0, -82, 74, -76); g.lineTo(88, -56); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(170,190,215,0.35)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(-74, -76); g.quadraticCurveTo(0, -82, 74, -76); g.stroke();
+  // pare-brise sombre, reflet oblique ; montants ; toit
+  g.fillStyle = lin(0, -114, 0, -76, [[0, '#0A0E14'], [1, '#1A2431']]); g.beginPath(); g.moveTo(-70, -77); g.lineTo(-54, -112); g.quadraticCurveTo(0, -116, 54, -112); g.lineTo(70, -77); g.quadraticCurveTo(0, -81, -70, -77); g.fill();
+  g.fillStyle = 'rgba(150,175,205,0.16)'; g.beginPath(); g.moveTo(-30, -112); g.lineTo(-10, -112); g.lineTo(-38, -78); g.lineTo(-58, -78); g.fill();
+  g.fillStyle = '#12161C'; g.beginPath(); g.moveTo(-54, -112); g.quadraticCurveTo(0, -118, 54, -112); g.lineTo(50, -116); g.quadraticCurveTo(0, -121, -50, -116); g.fill();
+  // rétroviseurs
+  g.fillStyle = '#151A21'; g.beginPath(); g.ellipse(-80, -80, 11, 6, -0.2, 0, TAU); g.ellipse(80, -80, 11, 6, 0.2, 0, TAU); g.fill();
+  // calandre : lames horizontales, plaque
+  g.fillStyle = '#07090C'; g.beginPath(); g.roundRect(-40, -50, 80, 20, 6); g.fill();
+  g.strokeStyle = 'rgba(120,135,155,0.45)'; g.lineWidth = 1.2; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(-36, -45 + k * 5.5); g.lineTo(36, -45 + k * 5.5); g.stroke(); }
+  g.fillStyle = `rgba(220,215,195,${0.5 + 0.4 * glow})`; g.fillRect(-17, -24, 34, 9);
+  g.fillStyle = '#05070A'; g.beginPath(); g.roundRect(-60, -16, 120, 8, 4); g.fill();   // prise d'air basse
+  // blocs optiques étirés vers les ailes
+  [[-1], [1]].forEach(([d]) => { g.save(); g.scale(d, 1);
+    g.fillStyle = '#0D1015'; g.beginPath(); g.moveTo(44, -52); g.lineTo(86, -55); g.lineTo(84, -44); g.lineTo(46, -40); g.fill();
+    g.fillStyle = '#FFF8E8'; g.beginPath(); g.ellipse(70, -48, 9, 4.2, -0.05, 0, TAU); g.fill();
+    g.restore(); });
+  // halos et traînée horizontale (éblouissement des phares dans l'objectif)
+  g.save(); g.globalCompositeOperation = 'screen';
+  [[-70, -48], [70, -48]].forEach(([x, y]) => { g.fillStyle = rad(x, y, 0, 40 + 30 * glow, [[0, 'rgba(255,250,235,1)'], [0.18, 'rgba(255,242,215,0.65)'], [1, 'rgba(255,240,210,0)']]); g.fillRect(x - 80, y - 80, 160, 160); });
+  g.fillStyle = lin(-260, 0, 260, 0, [[0, 'rgba(255,236,200,0)'], [0.5, `rgba(255,236,200,${0.25 + 0.35 * glow})`], [1, 'rgba(255,236,200,0)']]); g.fillRect(-260, -50, 520, 2.4);
+  // reflets des phares sur l'asphalte mouillé
+  [-70, 70].forEach(x => { g.fillStyle = lin(0, 2, 0, 90, [[0, 'rgba(255,236,200,0.45)'], [1, 'rgba(255,236,200,0)']]); g.beginPath(); g.moveTo(x - 7, 2); g.lineTo(x + 7, 2); g.lineTo(x + 14, 90); g.lineTo(x - 14, 90); g.fill(); });
+  g.restore();
+}
+// ------------------------------------------------------------------ plan 4 : contrechamp à hauteur du cerf, la voiture freine
+function shot4(t) {
+  const T = C[2], u = t - T;
+  // la voiture approche puis s'arrête : distance au cerf
+  const brake = ss(K.brake - 0.05, K.hit + 0.2, t), d = t < K.brake - 0.05 ? 30 + (K.brake - 0.05 - t) * 26 : lerp(30, 7.2, 1 - Math.pow(1 - brake, 2.2));
+  const dive = Math.sin(Math.PI * ss(K.brake, K.stay + 0.4, t)) * 0.9 + jolt(t, K.hit + 0.15, 0.4, 16, 5);
+  const cz = 1.04 + 0.08 * ss(T, C[3], t); g.translate(560, 1200); g.scale(cz, cz); g.translate(-560 + 6 * Math.sin(t * 2.1), -1200 + jolt(t, K.hit + 0.15, 10, 20, 6));
+  g.fillStyle = lin(0, 0, 0, 1100, [[0, '#04060B'], [1, '#0E1724']]); g.fillRect(0, 0, 1080, 1920);
+  // sol : la route vue depuis le bas-côté, la voiture arrive vers nous
+  const H = 1050; g.fillStyle = '#0B0E13'; g.fillRect(0, H, 1080, 870);
+  // phares qui éclairent et éblouissent
+  const s = 300 / d, cx = 560, cy = H + 90 * s / 10;
+  g.save(); g.globalCompositeOperation = 'screen';
+  g.fillStyle = rad(cx, cy, 0, 900 * Math.min(0.9, s / 14), [[0, 'rgba(255,240,210,0.55)'], [0.3, 'rgba(255,236,200,0.18)'], [1, 'rgba(255,236,200,0)']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = lin(0, H, 0, 1920, [[0, `rgba(255,236,200,${0.06 + 0.2 * cl(s / 40)})`], [1, 'rgba(255,236,200,0)']]); g.fillRect(0, H, 1080, 870);
+  g.restore();
+  // la voiture de face ; plonge au freinage
+  g.save(); g.translate(cx, H - 10 * s / 10 + dive * 6 * s / 10); g.scale(s / 10, s / 10); carFront(cl(s / 40)); g.restore();
+  // la bruine qui traverse le faisceau, entre la voiture et nous
+  g.save(); g.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 160; i++) { const x = rnd(i * 1.3) * 1080, y = ((rnd(i * 2.9) * 1920 + t * (900 + rnd(i) * 500)) % 1920), dd = Math.hypot(x - cx, (y - cy) * 0.8), l = cl(1 - dd / (420 + 30 * s)) * cl(s / 25 + 0.3);
+    if (l < 0.03) continue; g.strokeStyle = `rgba(255,240,215,${0.55 * l})`; g.lineWidth = 1.5 + rnd(i * 4) * 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 3, y + 26 + rnd(i * 5) * 20); g.stroke(); }
+  g.restore();
+  // le cerf de dos-trois-quarts au premier plan, figé, en contre-jour
+  { const flinch = jolt(t, K.hit + 0.15, 1, 22, 6); g.save(); g.translate(420 - flinch * 8, 1720); g.scale(3.0, 3.0 * (1 - 0.02 * flinch)); deerShape(g, 0.05 * Math.abs(flinch), 0.25 + 0.45 * cl(s / 40), -1); g.restore(); }
+  // brume dans le faisceau
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(0, H - 300, 0, H + 200, [[0, 'rgba(140,160,190,0)'], [0.6, 'rgba(140,160,190,0.10)'], [1, 'rgba(140,160,190,0)']]); g.fillRect(0, H - 300, 1080, 500); g.restore();
+}
+
+// ------------------------------------------------------------------ plan 5 : vue conducteur, à l'arrêt ; le cerf part à gauche ; craquement à droite
+function shot5(t) {
+  const T = C[3], go = ss(T - 0.05, K.groups + 0.2, t);
+  // le cerf repart à gauche en trois bonds et sort du faisceau
+  const deer = go < 1 ? [lerp(-0.9, -4.6, go), 5.4, Math.abs(Math.sin(Math.PI * go * 3)) * 0.95, 1] : null;
+  // craquement à droite : le regard part vers le buisson qui bouge, la caméra s'en approche
+  const crack = K.another - 0.2, look = -0.6 * cl((t - T) / (crack - T)) * (1 - ss(crack + 0.02, crack + 0.4, t)) + ss(crack + 0.02, crack + 0.5, t) * 1.25, zoom = 1 + 0.22 * ss(crack + 0.2, C[4], t);
+  const bush = ss(crack - 0.02, crack + 0.08, t) * (1 - 0.6 * ss(crack + 0.6, crack + 1.4, t));
+  povScene(t, { hb: 0, scroll: 30, deer, look, zoom, zc: [sx(ROADR + 2.4, 9.5), sy(9.5) - 90], bush, bushT: crack, shake: 0.05 + 0.4 * Math.abs(jolt(t, crack, 1, 26, 7)) });
+}
+// ------------------------------------------------------------------ plan 6 : vue aérienne, le jour tombe en accéléré
+// forêt de novembre vue d'avion : houppiers nus en perspective, dessinés une fois
+const FOREST = canvasOf(1080, 1240, (x) => {
+  for (let i = 0; i < 1500; i++) { const v = Math.pow(rnd(i * 5.1), 1.25), y = v * 1240, r = 7 + v * 30, cx = rnd(i * 3.3) * 1180 - 50;
+    x.fillStyle = 'rgba(0,0,0,0.35)'; x.beginPath(); x.ellipse(cx + r * 0.4, y + r * 0.35, r, r * 0.8, 0, 0, TAU); x.fill();
+    for (let k = 0; k < 5; k++) { const a = rnd(i + k * 7) * TAU, d = rnd(i * 2 + k) * r * 0.55, c = 52 + 40 * rnd(i * 9 + k) - 22 * (k / 5);
+      x.fillStyle = `rgb(${c + 14},${c + 4},${c - 6})`; x.beginPath(); x.arc(cx + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, r * (0.35 + 0.2 * rnd(i * 4 + k)), 0, TAU); x.fill(); }
+    if (rnd(i * 13) > 0.6) { x.fillStyle = 'rgba(170,96,40,0.55)'; x.beginPath(); x.arc(cx - r * 0.2, y - r * 0.2, r * 0.22, 0, TAU); x.fill(); }   // dernières feuilles rousses
+  } });
+function shot6(t) {
+  const T = C[4], u = t - T, dusk = ss(T, K.dark + 0.3, t);
+  // la caméra descend lentement vers la route (accéléré)
+  const z = 1 + 0.24 * cl((t - T) / (C[5] - T)); g.save(); g.translate(540, 1150); g.scale(z, z); g.translate(-540, -1150 + 30 * ss(T, C[5], t));
+  // ciel du crépuscule à la nuit ; le soleil se couche derrière les collines ; nuages qui filent ; étoiles
+  const top = [lerp(60, 4, dusk), lerp(80, 6, dusk), lerp(130, 12, dusk)], hor = [lerp(240, 18, dusk), lerp(120, 26, dusk), lerp(80, 44, dusk)];
+  g.fillStyle = lin(0, -100, 0, 720, [[0, `rgb(${top})`], [1, `rgb(${hor})`]]); g.fillRect(-100, -100, 1280, 820);
+  const sunY = lerp(560, 760, ss(T, T + 2.2, t)); g.save(); g.globalCompositeOperation = 'screen';
+  g.fillStyle = rad(700, sunY, 0, 260, [[0, `rgba(255,190,120,${0.9 * (1 - dusk)})`], [0.12, `rgba(255,150,80,${0.6 * (1 - dusk)})`], [1, 'rgba(255,120,60,0)']]); g.fillRect(400, sunY - 300, 600, 600);
+  for (let i = 0; i < 90; i++) { const a = ss(0.55, 0.9, dusk) * (0.4 + 0.6 * rnd(i * 7)); if (a < 0.02) break; g.fillStyle = `rgba(230,235,255,${a})`; g.fillRect(rnd(i * 3) * 1080, rnd(i * 5) * 600 - 80, 2.4, 2.4); }
+  g.restore();
+  for (let i = 0; i < 7; i++) { const cx = ((rnd(i) * 1500 + u * (140 + 60 * rnd(i * 2))) % 1700) - 300, cy = 80 + rnd(i * 3) * 420;
+    g.fillStyle = `rgba(${lerp(120, 10, dusk)},${lerp(80, 14, dusk)},${lerp(90, 26, dusk)},${0.55})`; g.beginPath(); g.ellipse(cx, cy, 220 + 120 * rnd(i * 4), 26 + 14 * rnd(i * 5), 0, 0, TAU); g.fill(); }
+  // collines au loin
+  g.fillStyle = `rgb(${lerp(46, 6, dusk)},${lerp(34, 8, dusk)},${lerp(48, 14, dusk)})`; g.beginPath(); g.moveTo(-100, 760);
+  for (let x = -100; x <= 1180; x += 20) g.lineTo(x, 700 - 50 * Math.sin(x / 210 + 1) - 24 * Math.sin(x / 70)); g.lineTo(1180, 2000); g.lineTo(-100, 2000); g.fill();
+  // forêt
+  g.drawImage(FOREST, 0, 690);
+  const roadX = y => 540 + 220 * Math.sin((y - 700) / 380) + 60 * Math.sin((y - 700) / 140);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let pass = 0; pass < 2; pass++) { g.strokeStyle = pass ? `rgb(${lerp(64, 14, dusk)},${lerp(64, 16, dusk)},${lerp(70, 22, dusk)})` : 'rgba(0,0,0,0.5)';
+    g.beginPath(); for (let y = 700; y <= 2000; y += 10) { const w = 8 + (y - 700) / 1220 * 46; if (y === 700) g.moveTo(roadX(y) + (pass ? 0 : 8), y); else g.lineTo(roadX(y) + (pass ? 0 : 8), y); }
+    g.lineWidth = pass ? 34 : 44; g.stroke(); }
+  // la nuit tombe sur la forêt
+  g.fillStyle = `rgba(2,4,10,${0.82 * dusk})`; g.fillRect(-100, 690, 1280, 1400);
+  // voitures sur la route : leurs phares s'allument à la tombée du jour
+  for (let k = 0; k < 6; k++) { const dir = k % 2 ? -1 : 1, y = 760 + (((k * 230 + dir * u * 160) % 1160) + 1160) % 1160, x = roadX(y) + dir * 6, on = ss(0.3, 0.55, dusk), sc_ = 0.4 + (y - 700) / 1220 * 0.8;
+    g.fillStyle = '#20242C'; g.beginPath(); g.roundRect(x - 10 * sc_, y - 18 * sc_, 20 * sc_, 36 * sc_, 6 * sc_); g.fill();
+    if (on > 0.01) { g.save(); g.globalCompositeOperation = 'screen'; const hy = y - dir * 50 * sc_; g.fillStyle = rad(x, hy, 0, 90 * sc_, [[0, `rgba(255,236,190,${0.85 * on})`], [1, 'rgba(255,236,190,0)']]); g.fillRect(x - 100 * sc_, hy - 100 * sc_, 200 * sc_, 200 * sc_);
+      g.fillStyle = `rgba(255,60,50,${0.8 * on})`; g.beginPath(); g.arc(x, y + dir * 18 * sc_, 3 * sc_, 0, TAU); g.fill(); g.restore(); } }
+  // brume basse
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(0, 690, 0, 1100, [[0, `rgba(150,160,190,${0.22 * (1 - dusk) + 0.07})`], [1, 'rgba(150,160,190,0)']]); g.fillRect(-100, 690, 1280, 420); g.restore();
+  g.restore();
+  if (!NOTXT) { label('NOVEMBER', 300, ss(K.november - 0.1, K.november + 0.3, t)); }
+  if (!NOTXT && t > K.twice - 0.1) { const a = ss(K.twice - 0.1, K.twice + 0.25, t), pop = 1 + 0.25 * (1 - ss(K.twice - 0.1, K.twice + 0.3, t)); g.save(); g.globalAlpha = a; g.translate(540, 470); g.scale(pop, pop); txt('2×', 0, 0, 210, ORANGE, a, 900); g.restore(); txt('THE CRASHES', 540, 600, 54, CREAM, a, 800); }
+}
+// ------------------------------------------------------------------ plan 7 : pleins phares, les yeux s'allument
+function shot7(t) {
+  const click = K.high + 0.05, hb = ss(click, click + 0.35, t);
+  // après le déclic, la caméra pousse lentement vers le fond ; à la fin, un cerf sort des arbres et entre dans la lumière
+  const zoom = 1 + 0.36 * cl((t - click) / (VOIX.dur - click)), step = ss(K.before - 0.1, VOIX.dur - 0.2, t);
+  const deer = step > 0 ? [lerp(ROADR + 4.5, ROADR + 0.8, step), 34 - (t - C[5]) * 5, Math.abs(Math.sin(step * Math.PI * 2)) * 0.25, 1] : null;
+  povScene(t, { hb, scroll: 30 + (t - C[5]) * 5, shake: 0.2, eyes: ss(K.eyes - 0.5, K.before + 0.3, t), stalk: ss(click - 0.12, click, t), zoom, zc: [600, HZ_ - 20], deer });
+}
+
+function shot(t) {
+  if (t < C[0]) return shot1(t);
+  if (t < C[1]) return shot2(t);
+  if (t < C[2]) return shot3(t);
+  if (t < C[3]) return shot4(t);
+  if (t < C[4]) return shot5(t);
+  if (t < C[5]) return shot6(t);
+  return shot7(t);
+}
+
+function captions(t) {
+  // style des hits : mots blancs révélés à la voix, mots clés en orange, sans pastille
+  if (NOTXT) return;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.font = '800 72px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const HOT = new Set(["don't.", 'brake', 'groups.', 'eyes']);
+  const groups = []; let cur = [];
+  const wid = ids => g.measureText(ids.map(i => MOTS[i][2]).join(' ')).width;
+  MOTS.forEach((m, i) => { if (cur.length && wid([...cur, i]) > 880) { groups.push(cur); cur = []; }
+    cur.push(i); if (/[.,?!:]$/.test(m[2]) || cur.length >= 4) { groups.push(cur); cur = []; } });
+  if (cur.length) groups.push(cur);
+  const gi = groups.findIndex((gr, k) => t >= W(gr[0]) - 0.05 && (k + 1 >= groups.length || t < W(groups[k + 1][0]) - 0.05));
+  if (gi < 0 || t > E(MOTS.length - 1) + 0.6) return;
+  const gr = groups[gi];
+  const words = gr.map(i => MOTS[i][2]), widths = words.map(s => g.measureText(s).width), sp = 22, tot = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  let x = 540 - tot / 2; const y = 1400;
+  words.forEach((s, k) => { const i = gr[k], said = t >= W(i) - 0.03, hot = HOT.has(s.toLowerCase());
+    g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 18; g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,0.55)';
+    g.globalAlpha = said ? 1 : 0.38; g.strokeText(s, x, y);
+    g.fillStyle = said && hot ? '#FF7A1A' : '#FFFFFF'; g.fillText(s, x, y); noShadow(); g.globalAlpha = 1;
+    x += widths[k] + sp; });
+}
+
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  shot(t);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+  g.fillStyle = rad(540, 960, 600, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.5)']]); g.fillRect(0, 0, 1080, 1920);
+  captions(t);
+};
+window.timeline = function () { return { cut: C, jump: [K.jumps - 0.35], land: [K.jumps + 0.4], brake: [K.brake], stop: [K.hit + 0.15], crack1: [Math.max(0.02, K.jumps - 0.65)], crack2: [K.another - 0.2], click: [K.high + 0.05], end: [VOIX.dur] }; };
+{ const brut = window.timeline; window.timeline = () => ({ events: Object.entries(brut()).flatMap(([name, ts]) => ts.map(t => ({ name, t }))) }); }
+</script></body></html>
