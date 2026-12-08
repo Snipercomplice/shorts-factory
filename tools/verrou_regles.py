@@ -14,6 +14,9 @@ Avertissements, non bloquants depuis le méta-audit du 6/12 (action 2 : « ne pl
 forme » ; la bouteille, jugée sous le niveau, a fait 65 294 vues FB) : comparaison_gagnants.jpg absente ou plus ancienne
 que film.html, verdict R02 ou R24 absent ou « en dessous », images_cles.jpg absente, aveugle.json absent ou ok=false.
 Ces avis servent à améliorer le film suivant ; ils sont imprimés et notés, ils ne retiennent plus celui-ci.
+Quelle règle bloque et laquelle n'est qu'un avis se lit dans editorial/regles_film.json, champ « verrou » (ménage du
+8/12) : ce script ne porte plus la liste en dur. Un export qui passe outre (SANS_VERROU) est noté par
+tools/passages_outre.py dans mesures/passages_outre.csv.
 Restent bloquants : les lignes de CONTROLE.md (dont R06 source vérifiée, R12 licence Mixkit), le codage R27, la barre
 câbles-pince R29 (seul avis de forme maintenu bloquant, h 6/12 20:20), et
 dans tools/export.sh la mesure R26 (tools/attention.py, défaut technique mesurable, lecons A2).
@@ -28,6 +31,9 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def verifier(dossier):
     regles = json.load(open(os.path.join(RACINE, "editorial/regles_film.json")))["regles"]
+    # règles dont le verdict de forme est un avis : champ « verrou » de regles_film.json (« ligne, verdict en avis »).
+    # Rendre un verdict bloquant = changer ce champ, sur décision datée de h ; rien à retoucher ici.
+    en_avis = {r["id"] for r in regles if "avis" in r.get("verrou", "")}
     manque = []
     ctl = os.path.join(dossier, "CONTROLE.md")
     texte = open(ctl).read() if os.path.exists(ctl) else ""
@@ -41,29 +47,35 @@ def verifier(dossier):
     def ligne(i):
         return " ".join(l for l in texte.splitlines() if re.match(rf"\|\s*{i}\s*\|", l))
     avis = []
+    def noter(rid, message, suite=""):
+        """Verdict de forme : avis imprimé si la règle est « en avis », sinon manque qui bloque l'export."""
+        if rid in en_avis:
+            avis.append(f"{rid} : {message}{suite}")
+        else:
+            manque.append(f"{rid} : {message}")
     r02 = ligne("R02").lower()
     if r02 and "accord de h" not in r02:
         if "en dessous" in r02 or "below" in r02:
-            avis.append("R02 : Claude juge le dessin en dessous des gagnants (à améliorer au film suivant)")
+            noter("R02", "Claude juge le dessin en dessous des gagnants", " (à améliorer au film suivant)")
         elif not re.search(r"verdict\s*:\s*au niveau", r02):
-            avis.append("R02 : verdict de Claude absent (« verdict : au niveau » ou « en dessous »)")
+            noter("R02", "verdict de Claude absent (« verdict : au niveau » ou « en dessous »)")
     r24 = ligne("R24").lower()
     if re.search(r"fait\s*:", r24) and "sans objet" not in r24:
         if not os.path.exists(os.path.join(dossier, "images_cles.jpg")):
-            avis.append("R24 : images_cles.jpg absente")
+            noter("R24", "images_cles.jpg absente")
         if not re.search(r"verdict\s*:\s*au niveau", r24):
-            avis.append("R24 : verdict de Claude sur les images clés absent ou en dessous")
+            noter("R24", "verdict de Claude sur les images clés absent ou en dessous")
     if "accord de h" not in ligne("R25").lower():
         av = os.path.join(dossier, "aveugle.json")
         if not os.path.exists(av):
-            avis.append("R25 : aveugle.json absent (tools/lisibilite_aveugle.py)")
+            noter("R25", "aveugle.json absent (tools/lisibilite_aveugle.py)")
         elif not json.load(open(av)).get("ok"):
-            avis.append("R25 : une image clé n'est pas comprise à l'aveugle (aveugle.json ok=false)")
+            noter("R25", "une image clé n'est pas comprise à l'aveugle (aveugle.json ok=false)")
     film, cmp_ = os.path.join(dossier, "film.html"), os.path.join(dossier, "comparaison_gagnants.jpg")
     if not os.path.exists(cmp_):
-        avis.append("R02 : comparaison_gagnants.jpg absente")
+        noter("R02", "comparaison_gagnants.jpg absente")
     elif os.path.exists(film) and os.path.getmtime(cmp_) < os.path.getmtime(film):
-        avis.append("R02 : comparaison_gagnants.jpg plus ancienne que film.html")
+        noter("R02", "comparaison_gagnants.jpg plus ancienne que film.html")
     for a in avis:
         print("avis de forme (non bloquant) : " + a)
     barre = " ".join(l for l in texte.splitlines() if re.search(r"barre\s+c[âa]bles", l, re.I)).lower()

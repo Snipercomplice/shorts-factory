@@ -10,7 +10,8 @@ editorial/recette.md), editorial/experiences/INDEX.md et episodes/CATALOGUE.md (
 % vu = durée moyenne regardée / durée de la vidéo (ffprobe sur le fichier de statut.json, gardé dans
 mesures/durees_reels.csv ; « — » si la vidéo n'est pas sur cette machine). Partages ‰ = partages / comptes touchés.
 Gel n/10 = Reels publiés sur IG après le début du gel, sauf ceux dont statut.json dit « hors gel ».
-Rythme = Reels publiés sur IG dans la journée de New York en cours (règle : 3 au plus).
+Rythme = Reels publiés sur IG dans la journée de New York en cours ; le maximum se lit dans
+config/publication.json → rythme.max_par_jour (seul endroit où il s'écrit, ménage du 8/12).
 
 La page est un Artifact claude.ai épinglé (lien dans editorial/en_vigueur.json → "artifact") : une tâche planifiée
 Claude relance ce script et republie la page ; Instagram n'étant relevé que par GitHub Actions, la page affiche l'heure
@@ -146,7 +147,8 @@ def donnees(maintenant=None):
             "abonnes": abo, "top": top, "recents": recents,
             "gel": {"n": len(gel), "n100k": sum(1 for _, e in gel if num((dernier.get(e) or {}).get("vues")) and num(dernier[e]["vues"]) >= 100000), "taille": cfg["gel"]["taille"], "texte": cfg["gel"]["texte"],
                     "reels": [nm.get(e, e) for _, e in gel]},
-            "rythme": {"n": len(du_jour), "max": cfg["rythme_max_jour"], "jour": jour_ny.isoformat()},
+            "rythme": {"n": len(du_jour), "max": json.load(open(P("config", "publication.json"), encoding="utf-8"))["rythme"]["max_par_jour"],
+                       "jour": jour_ny.isoformat()},
             "regles": cfg["regles"], "hypothese": cfg["hypothese"], "objectif": cfg["objectif"], "regles_maj": cfg["maj"]}
 
 

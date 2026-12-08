@@ -1,5 +1,5 @@
 {
-  "doc": "File des sujets (1/11, h : « il faut que les SUJETS soient vraiment bien »). Lue et classée par tools/sujets.py ; la routine prend `python3 tools/sujets.py --prochain`, puis le juge indépendant `tools/juges.py sujet`. Une ligne = un sujet : grille S/E/D/I (brief §0) + H (le raton laveur peut FAIRE l'erreur et la SUBIR à l'image), preuve que la croyance est répandue, perte chiffrée, action flat2d, scènes de la bibliothèque. Chiffres marqués « à vérifier » : à sourcer avant le texte (lecons.md 19/10).",
+  "doc": "File des sujets (1/11, h : « il faut que les SUJETS soient vraiment bien »). Lue et classée par tools/sujets.py ; la routine prend `python3 tools/sujets.py --prochain`, puis le juge indépendant `tools/juges.py sujet`. Une ligne = un sujet : grille S/E/D/I (brief §0) + H (le raton laveur peut FAIRE l'erreur et la SUBIR à l'image), preuve que la croyance est répandue, perte chiffrée, action flat2d, scènes de la bibliothèque. Chiffres marqués « à vérifier » : à sourcer avant le texte (lecons.md 19/10). Doublons (ménage du 8/12) : tools/sujets.py ne propose jamais un sujet libre qui a déjà son dossier d'épisode ; « deja_episodes » nomme l'épisode quand il porte un autre nom (vérifié sur episodes/CATALOGUE.md et publication.json).",
   "types": {
     "danger_corps": "le corps du spectateur est en jeu (choc, freinage, visibilité)",
     "mythe_argent": "une croyance répandue fait perdre de l'argent, règle un débat",
@@ -214,6 +214,9 @@
       "proche_de": [
         16,
         22
+      ],
+      "deja_episodes": [
+        "en_ep55_pumpstatic"
       ]
     },
     {
@@ -250,7 +253,10 @@
         13,
         15
       ],
-      "saison": "novembre-février"
+      "saison": "novembre-février",
+      "deja_episodes": [
+        "en_ep49_hotwater"
+      ]
     },
     {
       "id": "tailgate",
@@ -454,6 +460,9 @@
       "H": 3,
       "proche_de": [
         16
+      ],
+      "deja_episodes": [
+        "en_ep38_fuelclick"
       ]
     },
     {
