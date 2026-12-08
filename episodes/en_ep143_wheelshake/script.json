@@ -1,0 +1,22 @@
+{
+ "id": "en_ep143_wheelshake",
+ "lang": "en",
+ "style": "A curious friend who made the same mistake yesterday, talking straight to one person: warm, conversational, about 2.8 words per second, real pitch movement. Quick and bright on the first two lines, then slower and clear for the explanation. Never preachy, never a teacher correcting, never an announcer. The last line stays open, as if the video loops back to the first.",
+ "format": "Reel flat2d (chaîne fixe), reconstruit le 8/12/2026 dans le fil « Terminer l'épisode volant qui tremble » à partir du message de h (21:20Z) : l'épisode d'origine (en_ep141_wheelshake, commit 059ba7a) n'a jamais été poussé sur GitHub et son numéro était déjà pris par en_ep141_bottlelens. Texte des lignes 1 à 7 repris mot pour mot ; ligne 8 réécrite (décision 3).",
+ "sources": "Lues le 8/12/2026 (environnement de h). Michelin Canada, « Handling Problems: Symptom Vibration » (michelin.ca/en/auto/learn/tire-damage/handling-problems/symptom-vibration) : « Out-of-balance tires: the most common cause of steering wheel vibration at highway speeds (typically 80-120 km/h). Fix: balancing. » ; 70 mph = 113 km/h, dans la bande. Tire Rack : « if the tire and wheel combination isn't balanced with add-on weights, being off even an ounce or two can cause vibration at highway speeds » (chiffre en onces NON dit dans la voix : un seul chiffre, 70). Règle « wheel means front, seat means back » : HEURISTIQUE DE PREMIER TEST, pas une loi. Guides de diagnostic concordants (Engine Auditor, Auto Artificer, 2026) : volant = avant, siège/plancher = arrière. Michelin formule seulement volant = pneu, siège/plancher = suspension : R06 partiel, à faire valider par le juge texte avant la voix (décision 4, CONTROLE.md).",
+ "ligne_cle": "Wheel means front, seat means back.",
+ "image_choc": "le volant qui tremble dans les mains à 70 mph, gros plan à 0 s ; le raton sursaute",
+ "hooks": [
+  "Your car shakes at seventy miles an hour, so you blame the engine — and pay for it."
+ ],
+ "lines": [
+  {"key": "ouvre", "text": "Your car shakes at seventy miles an hour, so you blame the engine — and pay for it."},
+  {"key": "aveu", "text": "I did too, but the engine is fine."},
+  {"key": "indice", "text": "The clue isn't the noise, it's where you feel it."},
+  {"key": "mecanisme", "text": "A front wheel with a heavy spot hops at speed, and the wheel in your hands hops."},
+  {"key": "pari", "text": "Guess wheel or seat, then watch."},
+  {"key": "cle", "text": "Wheel means front, seat means back."},
+  {"key": "geste", "text": "Balance the front wheels this week."},
+  {"key": "boucle", "text": "Skip it, and next time you're on the highway,"}
+ ]
+}

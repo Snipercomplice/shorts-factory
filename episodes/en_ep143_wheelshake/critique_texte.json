@@ -1,0 +1,49 @@
+{
+ "ok": false,
+ "note_sur_10": 6.5,
+ "retenu": "If the steering wheel shakes it is front, seat is back.",
+ "question_accroche": "What is actually causing the shake if it is not the engine?",
+ "accroche": "Your car shakes at seventy miles an hour, so you blame the engine — and pay for it.",
+ "non_examine": [
+  "mixage audio",
+  "dynamisme du montage visuel"
+ ],
+ "ecart_reference": "Les meilleurs Shorts auto illustrent visuellement et instantanément le transfert de vibration avec un schéma 3D sous le châssis dès la 3e seconde.",
+ "prevision": {
+  "pct_regarde": 42,
+  "partages_pm": 0.5
+ },
+ "idees": [
+  "vibration à 70 mph",
+  "volant qui meut = roues avant",
+  "siège qui meut = roues arrière"
+ ],
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "La fausse intuition 'c'est le moteur' est trop faible car l'équilibrage des pneus est le premier réflexe recommandé par les garages.",
+   "correction": "Axer l'accroche sur le coût inutile des fausses réparations plutôt que sur une fausse intuition peu crédible.",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 5,
+   "probleme": "La phrase d'interpellation 'Guess wheel or seat, then watch' alourdit la narration et casse le rythme avant la révélation.",
+   "correction": "Supprimer la ligne 5 et enchaîner directement de l'indice à la règle.",
+   "cible": "texte"
+  }
+ ],
+ "manques": [],
+ "points_forts": [
+  "Clarté exemplaire de la ligne clé (volant = avant, siège = arrière)",
+  "Boucle narrative fluide avec la première phrase"
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "script.json",
+  "secondes": 10.8,
+  "tokens_gemini": 3738,
+  "date": "2026-12-08T21:29:50Z"
+ }
+}
