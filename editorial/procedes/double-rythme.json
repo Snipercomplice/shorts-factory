@@ -1,0 +1,30 @@
+{
+ "id": "double-rythme",
+ "nom": "Rapide de 0 à 3 s, lent pendant l'explication, le rythme remonte au payoff",
+ "type": "procede",
+ "etapes": [
+  4,
+  6
+ ],
+ "fonction": "L'ouverture retient par la vitesse ; l'explication laisse le temps de comprendre le mécanisme, une idée à la fois ; le payoff réveille.",
+ "quand": "Tout Reel de la V2. De 10 à 20 s : plans tenus 3 à 5 s, schéma qui reste à l'écran, coupe seulement quand l'information visuelle change, aucune musique.",
+ "eviter": "Un plan tenu n'est pas une image figée : quelque chose bouge toujours (R26, tools/attention.py bloque une image figée de plus de 1 s). Ralentir aussi le hook ; garder la vitesse du hook pendant le mécanisme.",
+ "exemples": [],
+ "sujets_pour": [
+  "mecanisme_cache"
+ ],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.2,
+  "resume": "Cahier de h du 8/12 (rapport de recherche absent du dépôt, sources non relues) : conseil d'experts tiré d'un cas raconté, aucune étude contrôlée. Nos mesures : muettes, aucun Reel codé sur ce trait. Test prévu après le lot de 20 : rythme uniforme contre double rythme, 4 films par variante.",
+  "sources": [
+   "docs/refonte_2026-12-08.md",
+   "editorial/recette.md"
+  ]
+ },
+ "decision_h": "h 8/12/2026 22:41 Bruxelles « ménage puis la 2 » (le cahier appliqué tel quel) ; 23:17 « Ok design, V2 sur films Canvas »",
+ "statut": "en_test",
+ "maj": "2026-12-08"
+}

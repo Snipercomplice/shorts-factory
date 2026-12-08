@@ -1,83 +1,92 @@
-# La recette des Reels, en une seule chaîne (EN TEST depuis le 21/11/2026 20:06 Bruxelles, h : « ok , go test comme ca » ; révisée le 28/11/2026)
+# La recette des Reels, V2 (validée par h le 8/12/2026 à 23:17 Bruxelles : « ok design », V2 sur films Canvas)
 
-Demande de h (21/11 20:03 Bruxelles) : « tu peux pas tout allier pour en faire justement une recette et pas des ingrédients séparés ? »
-Elle remplace la recette du 17/11 (`archive/recette_2026-11-17.md` : R1-R5, T1-T7, gabarit du pitch, annexes chiffrées), résumée dans `en_vigueur.json`. Une règle nouvelle entre dans une étape ou n'entre pas.
+Elle remplace la recette en une chaîne du 21/11, révisée le 28/11 (`archive/recette_2026-11-21.md`). Elle vient du cahier de refonte de h du 8/12. Chaque décision, son niveau de preuve, ce que disent nos mesures et le résultat qui la ferait retirer sont dans `../docs/refonte_2026-12-08.md`. La chaîne de six étapes reste. Changent : le personnage, l'ouverture, le son, la fin, la durée et les tests.
 
-**Révision du 28/11** (h 13:06 Bruxelles : « Je te fais confiance pour concocter la meilleure recette , et applique tes vvérifications sur le prochain reel , pour vérifier. » ; 13:07 : « il faut aussi le triple hook , les relances , jouer avec le cereau du spectateur »). La chaîne et la phrase qui tient tout restent. Le contenu des étapes suit maintenant le recalcul du 27/11 sur nos chiffres bruts (`../recherche/2026-11-27_bon_sujet_recit_montage.md`) ; le triple hook entre à l'étape 2, le pari du spectateur à l'étape 3, la relance à l'étape 4 ; la ligne « Mesure » devient une suite de vérifications écrites sur chaque Reel. Le niveau de preuve de chaque ajout est donné plus bas : la plupart sont faibles, et c'est le prochain lot de Reels qui tranche.
+> **Transition.** La recette s'applique aux films dont le pitch est accepté à partir de sa fusion. Le verrou qui la fait tenir (règles R01 à R31, `tools/verrou_regles.py`) arrive au bloc B de la refonte. D'ici là, aucun film V2 ne passe l'export : un fil qui démarre un Reel attend le bloc B. Les films déjà en cours finissent sous l'ancien verrou ou s'arrêtent, au choix de h film par film.
 
-## Méta-audit du 6/12 : ce qui trie et ce qui ne trie pas (h a collé l'audit le 6/12 19:59 Bruxelles)
-Recalcul de 24 trouvailles sur `../mesures/stats_reels.csv` (relevé du 6/12 17:00 UTC) ; repères refaisables par `python3 tools/double_lecture.py --verif`. Ce qui tient décrit la diffusion ; ce qui est contredit ou non prouvé décrit la fabrication. Conséquences dans cette recette :
-- **Juger sur deux lectures écrites** : Instagram à H+1,5 (seuil 2 000 vues : 1 percée sur 41 en dessous, AUC 0,89) et Facebook à H+12 puis H+24. Un Reel n'est raté que s'il rate les deux plateformes. Voir « Les vérifications ».
-- **Les avis de forme ne bloquent plus une sortie** : verdicts « au niveau » (R02, R24), lisibilité à l'aveugle (R25), avis à chaud. Ils se notent et servent au film suivant. **Exception choisie par h (6/12 20:20, carte) : la barre câbles-pince reste bloquante** (R29). Restent bloquants : voix Kore enregistrée, sons Mixkit (licence lue), source primaire vérifiée, défauts techniques mesurables.
-- **Sortie entre 14 h et 20 h Bruxelles par défaut**, heure notée (R28).
-- **Sortent des obligations** : la saison comme argument de tri (« 7 sur 14 en hiver » : depuis le 28/11, sujets d'hiver 1 sur 6), la règle des 4 000 vues à H+3 comme règle de décision (indicateur seulement), la durée 40-60 s. Restent des outils : triple hook, pari, relance, règles de l'oreille.
-- **Traits codés au pitch, avant la sortie** (R27, `tools/codage_prealable.py`) : gros plan, lumière, geste ordinaire, mouvement 0-3 s ; bilan de Fisher au 20e Reel codé.
-- **Test de durée** préparé, lancé seulement sur le go de h : `../recherche/2026-12-06_test_duree_5_contre_5.md`.
+## La phrase directrice
+**Un copain curieux, qui a fait la même erreur hier, te montre en 30 secondes pourquoi ta voiture fait ça, te fait deviner avant de te le prouver, et te donne une raison de revenir demain.**
 
-## Le défaut qu'elle corrige
-La recette du 17/11 était une pile : R1-R5, T1-T7, envoi sans consigne, assemblage en 4 points, puis les six fonctions Kallaway. Chaque
-couche est juste, mais on les coche une par une, et un film qui coche tout peut rester plat (frein à main et portes, 21/11).
-Une recette est un ordre : chaque étape fabrique ce dont la suivante a besoin, et on ne passe pas à la suivante tant que
-l'étape n'a pas réussi son test.
+C'est une série : un personnage, un rendez-vous, une promesse tenue à chaque fois.
 
 ## La phrase qui tient tout
-**Quelqu'un est en plein dans un problème de voiture qu'il croit savoir régler ; l'objet lui montre sous ses yeux qu'il se
-trompe ; un geste règle tout ; on coupe.**
-Tout le reste est une conséquence de cette phrase. Un Reel qu'on ne peut pas raconter avec elle n'est pas dans la recette.
+**Un copain curieux vit un problème de voiture qui lui coûte quelque chose, il parie sur la mauvaise cause comme toi, l'objet lui montre sous ses yeux qu'il se trompe, il te fait deviner avant de te prouver, un geste simple règle le problème, et il te laisse une question pour demain.**
 
-**Chaque étape dit ce que le film doit faire au spectateur, jamais comment (h 21/11 20:05 : « le conducteur n'est pas obligé d'être à sa place, faut être flexible »).** Le lieu, le point de vue, la tournure, le nombre de plans se choisissent pour CE Reel. La pince se passe sous le capot, le garage dehors devant la porte, la buée au volant, la clé partie sur un parking d'aéroport : quatre lieux, la même chaîne.
+Chaque Reel se raconte en « d'abord, mais, alors » et en « il voulait, il a cru, il a découvert, il va ». Un Reel qui ne se raconte pas ainsi a un sujet pas prêt ou un mauvais angle.
 
-## Écrire et monter pour l'oreille (h 6/12/2026, « à intégrer »)
-Demande de h (6/12 16:17-16:19 Bruxelles) : « c'est les phrases, ça fait trop IA », « la manière de tourner l'histoire c'est tout un art », « comment ils ont orienté leur editing face au script ». Appui : `../recherche/2026-12-06_recit_phrases_montage.md` (65 Reels d'autres comptes transcrits, nos 72 scripts, 6 viraux alignés phrase par image). Ces sept règles s'appliquent ensemble à toutes les étapes ; elles remplacent « l'explication tient en une image et une phrase, 20 % de la durée au plus » et « pas de source à l'écran ».
+**Chaque étape dit ce que le film doit faire au spectateur, jamais comment** (h 21/11 20:05 : « le conducteur n'est pas obligé d'être à sa place, faut être flexible »). Le lieu, le point de vue, la tournure et le nombre de plans se choisissent pour CE Reel.
+
+## Le personnage : le raton
+- **Il vit le problème.** Il a fait l'erreur, il en paie le prix à l'image (argent, temps, panne, honte douce), il teste, il se trompe une fois, puis il comprend. Son erreur fait la tension et rend le spectateur complice.
+- **Il regarde le spectateur** quand il pose la question de prédiction et quand il livre le payoff. Il parle en « je » et en « you ».
+- **Chaleureux dans le ton, compétent dans la démonstration.** Une seule blague au plus, liée au mécanisme, ton adulte (h 6/12 02:12 : « faut être subtil »).
+- **Continuité.** Même voix, même apparence, même lieu de départ, même structure d'un Reel à l'autre. Il se dessine avec `tools/univers_canvas.js` (`raccoon()`, regard par `lookX` et `lookY`).
+- **Voix.** Kore, prise enregistrée (`tools/voix_gemini.py`), sauf décision de h après écoute comparative. Kore est une voix de synthèse : elle se dirige phrase par phrase pour ne jamais sonner monocorde. `"style"` : un copain sûr de lui qui parle à un ami, environ 150 à 160 mots par minute hors pauses, appuis sur les mots forts, arrêts nets. Jamais de voix aiguë, jamais de ton de professeur.
+- **Ton.** « I used to think… », « I made this mistake too », « Here's the trick I wish someone told me ». Jamais « You're doing it wrong », « Most people are too lazy to… », « If you don't do this, you'll regret it ».
+
+## Les six étapes, dans l'ordre
+| # | On fabrique | Le test | Raté = | Qui rend le test |
+|---|---|---|---|---|
+| 1 | **Le sujet et l'enjeu** : un truc que fait la voiture et que le conducteur ignore, avec une source primaire et trois réponses écrites. **Qui** vit cette situation cette semaine ; **ce qu'il perd** s'il l'ignore (corps, panne sur place, argent : chiffré et sourcé, ou dit en mots si le chiffre ne se vérifie pas) ; **à qui** il l'enverrait, avec la phrase qu'il écrirait | « Est-ce que je montrerais mon téléphone à quelqu'un pour ça ? » et « Est-ce que le raton en paie le prix à l'image ? » | une info sans histoire : on retourne le sujet ou on le tue. Faux, sans source ou sans enjeu : tué | juge sujet (`tools/juges.py sujet`), puis « ok ép. » de h |
+| 2 | **Le moment, ouvert en trois fonctions.** **Contexte** : à 0 s, l'objet en cause en gros plan dans un vrai lieu, le problème déjà en cours, compris son coupé, texte du hook à l'écran. **Raison de rester** : la première phrase en donne une (douleur reconnue, preuve ou chiffre, bénéfice, surprise). **Contre-pied** : avant 5 s, l'image ou la phrase contredit ce que le spectateur attend, et la question s'ouvre | L'image d'ouverture et les deux premières phrases, lues seules : on sait de quoi il s'agit, on a une raison de rester, quelque chose vient d'être contredit, et la réponse reste cachée | on change de moment, de point de vue ou de famille, pas de sujet | lisibilité à l'aveugle (`tools/lisibilite_aveugle.py`), juge texte |
+| 3 | **La croyance, qui est le pari du spectateur** : ce que le raton a fait pendant des années, dit en « je ». Le spectateur aurait fait pareil : il parie avec lui avant la preuve. Le pari est implicite, sans quiz ni compte à rebours, sauf si l'image le porte | Le spectateur se dit « moi aussi » ; personne ne lui prête une faute. Au pitch, la question est posée à h sans la réponse et h écrit son pari : s'il trouve du premier coup, on tourne l'angle | le spectateur dit « je sais » et rien ne bascule : retour à 1 | h, au pitch |
+| 4 | **La preuve, lente** : on entre dans l'objet, il change d'état au moins deux fois (la fausse solution échoue, le vrai mécanisme apparaît). Aucune phrase ne donne la réponse avant le geste. **Relance 1** entre 9 et 11 s : une information neuve ou un changement de registre visuel. **Relance 2** entre 19 et 21 s : la question de prédiction, une pause de 0,5 à 1 s, le regard du raton vers le spectateur | Son coupé, chaque tranche de 5 s se décrit par un verbe (monte, gèle, serre, lâche), et l'enjeu à mi-film est plus haut qu'à 5 s | explication trop dense : on coupe une idée, on n'ajoute pas de texte | verrou (fenêtres de `timeline.json`), relecteur séparé |
+| 5 | **Le geste et le payoff** : un seul geste, le résultat se voit tout de suite, puis coupe en moins de 1,5 s. La dernière phrase s'écrit en premier : affirmative, sans conditionnel inutile, citable telle quelle | La boucle principale se ferme entre 20 et 26 s, avec une démonstration visible : détail précis, émotion, action | boucle fermée avant 20 s : on retarde le payoff ou on ajoute une micro-boucle | verrou (événement `payoff`), relecteur séparé |
+| 6 | **La peau et la fin** : la voix (repère 65-80 mots, 27-30 s), le décor (le lieu de l'étape 2), la lumière (la scène est éclairée par l'objet ou par sa source, le reste dans l'ombre), le montage (on change de cadre librement dans le même espace, sur un mouvement ; un changement de lieu au plus), le son (une ambiance, 2 ou 3 sons nets, musique de 0 à 3 s seulement), l'orange sur le seul objet clé, deux textes à l'écran au plus, texte du hook dès 0 s et disparu vers 4 s. **Fin** : promesse de série, boucle de phrase, ou question de prédiction pour la vidéo suivante | Planche côte à côte avec trois gagnants de formes différentes, choisis parce qu'ils ressemblent à CE Reel : il tient à côté d'eux, sans les copier. La fin n'annonce pas la fin | on redessine avant de montrer ; fin qui annonce la fin : on la réécrit | fil séparé (barre R29), verrou (liste noire de fin) |
+
+**Sujet et récit se compensent** (h 21/11 23:54 : « plus le sujet est moyen, plus la manière de le raconter compte »). Le sujet se note fort ou moyen à l'étape 1. Sujet moyen : le pitch montre en plus ce qui le rendra bien raconté (le moment, la croyance, la preuve dessinée).
+
+**Du « je sais » au « je savais, mais pas comme ça »** (h 25/11). Un sujet connu n'est pas tué d'office. On reconnaît d'abord ce que le spectateur sait, en une phrase, puis on amène tôt l'angle qu'il ne connaît pas : un chiffre, une conséquence, une mesure. Pitch : écrire le « je sais » attendu et la phrase qui le fait basculer. Fiche `procedes/connu-puis-chiffre.json`.
+
+**Critères de sujet de h, inchangés** : pas de niche, image comprise tout de suite (3/12) ; un geste ordinaire qui tourne mal plutôt qu'un accident rare (3/12) ; un univers, un cadrage et un ressort neufs à chaque Reel (6/12 : « faut innover à chaque fois »).
+
+## La structure type, 27 à 30 s
+| Secondes | Ce qui se passe | Montage et son |
+|---|---|---|
+| 0 à 3 | **Hook** : le bruit ou le problème, la question, la promesse. Texte du hook à l'écran dès 0:00 | rapide ; le plan le plus chargé ; la voix démarre tout de suite ; musique ; ni logo ni salut |
+| 3 à 10 | **Cadre** : ce qu'on va découvrir, la croyance en « je » | rythme moyen ; la musique s'efface à 3 s ; le texte du hook sort vers 4 s ; le repère de série entre à 4,5 s |
+| 9 à 11 | **Relance 1** : information neuve ou changement de registre | changement visuel net |
+| 10 à 20 | **Explication** : le mécanisme en deux étapes au plus, une idée à la fois | lent : plans tenus 3 à 5 s, schéma qui reste à l'écran, voix claire, aucune musique, coupe seulement quand l'information visuelle change |
+| 19 à 21 | **Relance 2** : la question de prédiction | pause de 0,5 à 1 s, regard du raton, l'image continue de bouger |
+| 20 à 26 | **Payoff** : cause, test, solution, avec démonstration visible | le rythme remonte ; un sting d'une seconde au plus ; pause courte après le payoff |
+| 26 à 30 | **Ouverture** : promesse de série, boucle de phrase ou question | fin sur le visage du raton ou sur le schéma ; retour du repère de série sur les 2 dernières secondes |
+
+Budget : 65 à 80 mots, soit 5 ou 6 phrases courtes. Une idée, deux étapes au plus, un seul chiffre. Si l'idée tient en moins de 27 s, une vidéo plus courte bien finie vaut mieux que 8 s de remplissage : elle se justifie par écrit et h la valide (R31).
+
+## Écrire et monter pour l'oreille (h 6/12/2026, gardée)
+Demande de h (6/12 16:17-16:19 Bruxelles) : « c'est les phrases, ça fait trop IA », « la manière de tourner l'histoire c'est tout un art », « comment ils ont orienté leur editing face au script ». Appui : `../recherche/2026-12-06_recit_phrases_montage.md`. Ces sept règles s'appliquent à toutes les étapes.
 
 | # | Règle | Test avant la voix |
 |---|---|---|
-| 1 | Écrire comme on parle : phrases complètes, reliées par so, but, because, now | `python3 tools/style_script.py episodes/<id>` : repères ≤ 10 % de phrases de 3 mots ou moins, écart-type des longueurs ≥ 4 mots (repères, pas verrous) |
+| 1 | Écrire comme on parle : phrases complètes, reliées par so, but, because, now | `python3 tools/style_script.py episodes/<id>` : repères ≤ 10 % de phrases de 3 mots ou moins, écart-type des longueurs ≥ 4 mots |
 | 2 | Une chaîne de causes : chaque phrase est la conséquence ou le contre-coup de la précédente | « donc » ou « mais » se met devant chaque phrase sans changer le sens (relecture) |
-| 3 | Aucun tic recopié d'un Reel à l'autre | `tools/style_script.py --strict` : 0 tic de la liste noire (« …, right? », « anyone would », « Same X. », adjectifs en trois, « here's the thing », « it's not X, it's Y ») |
+| 3 | Aucun tic recopié d'un Reel à l'autre | `tools/style_script.py --strict` : 0 tic de la liste noire |
 | 4 | Du concret : une source nommée (marque, manuel), un chiffre converti en objet de la maison, une analogie du quotidien | les trois sont dans le script |
-| 5 | Le dispositif construit le récit (cascade de réflexes qui échouent ; mythe, on ouvre, la peur, ce qui se passe vraiment ; toi contre ton ami mesuré ; un être vulnérable et une conséquence ; contre-pied sourcé) : virages annoncés à voix haute, mécanisme raconté en événements, une phrase d'évaluation (ce que ça change pour quelqu'un) | le Reel se résume en « d'abord… mais… alors… » et la réponse arrive dans le dernier tiers |
-| 6 | Le montage se découpe sur le script : une phrase, une image de ce qu'elle nomme ; étiquettes de chapitre sur les panneaux parlés ; la source à l'écran quand la voix la cite | tableau phrase → image écrit avant de dessiner ; aucune image ne tient plus de deux phrases |
-| 7 | Durée : celle que l'histoire demande (le « 40 à 60 s » n'est plus une règle, méta-audit 6/12 : aucun de nos Reels au-delà de 45 s, 32-45 s : 1 percée sur 8 ; test 5 contre 5 lancé sur le go de h du 6/12 20:20 Bruxelles, paire 1 sortie le 7/12, `recherche/2026-12-06_test_duree_tirage.md`) ; fin = récapitulatif en quatre mots, puis une phrase coupée qui reboucle | nombre de mots noté (`tools/style_script.py`), repère et non verrou |
+| 5 | Le dispositif construit le récit : virages annoncés à voix haute, mécanisme raconté en événements, une phrase d'évaluation (ce que ça change pour quelqu'un) | le Reel se résume en « d'abord, mais, alors » et la réponse arrive dans le dernier tiers |
+| 6 | Le montage se découpe sur le script : une phrase, une image de ce qu'elle nomme ; la source à l'écran quand la voix la cite | tableau phrase vers image écrit avant de dessiner ; aucune image ne tient plus de deux phrases |
+| 7 | Durée : celle que l'histoire demande, dans la fenêtre 27-30 s, sauf justification écrite validée par h | nombre de mots et durée lus dans `en_vigueur.json` → `reperes.film` |
 
-Voix : `"style"` = un créateur sûr de lui qui parle à un ami, environ 3,2 mots par seconde, appuis sur les mots forts, arrêts nets ; plus de « friendly explainer… never dramatic » (la confiance perçue est le levier de voix le mieux établi, Van Zant et Berger 2019). Le choix entre Kore créatrice et Puck attend l'écoute de h (prises dans `/mnt/project-files/voix_test_ton_2026-12-06/`).
+## L'image, le texte, le son
+**Image.** La nuit et l'orange restent la signature. Chaque Reel a une image d'ouverture qui ne ressemble à aucune autre : le gros plan de l'objet en action, dans un vrai lieu. Un décor, une lumière ou un plan neuf est permis quand le sujet le demande ; il passe alors par trois images au niveau final jugées par un fil séparé (R24).
 
-Mesure : sur les 3 prochains Reels, h n'entend plus « IA » avant la sortie, et au moins un dépasse 2 800 vues Instagram à H+2 (médiane des 10 derniers : 2 010). Sinon, le style n'était pas le frein principal : retour au choix du sujet.
+**Texte.** Hook dès 0:00, en haut ou au centre, sorti entre 3,0 et 4,5 s. Sous-titres courts, un ou deux mots à la fois, calés sur la voix, apparition franche. Mots clés distincts (terme technique, chiffre, « Step 1 », « Step 2 ») qui ancrent la phrase sans la répéter. Jamais un paragraphe avant qu'il soit dit. Jamais en bas ni à droite, où l'interface recouvre. Noms propres, chiffres et jargon relus à la main.
 
-## Les six étapes, dans l'ordre
-| # | On fabrique | Le test, un seul | Raté = | Ce que l'étape donne à la suivante |
-|---|---|---|---|---|
-| 1 | **Le sujet** : un truc que fait la voiture et que le conducteur ignore, avec une source primaire et trois réponses écrites. **Qui** vit cette situation cette semaine (saison, météo du public, part des conducteurs) ; **ce qu'il perd** s'il l'ignore (corps, panne sur place, argent) ; **à qui** il l'enverrait, avec la phrase qu'il écrirait | « Est-ce que je montrerais mon téléphone à quelqu'un pour ça ? » La réponse doit étonner même si l'objet est connu | le sujet se note, il ne meurt pas d'office : **fort** (oui net) ou **moyen** (oui tiède). Faux, sans source ou sans enjeu : tué. Hors saison : rangé avec la date où il revient. Un sujet moyen passe si l'on sait déjà comment le raconter (voir ci-dessous) | la phrase « regarde, ta voiture fait ça », la note fort / moyen, la phrase d'envoi (elle ne se dit jamais dans le film) |
-| 2 | **Le moment, ouvert en trois fonctions (triple hook)** : la seconde où le problème arrive, vue de là où on le vit le mieux (au volant, sous le capot, dehors, à la pompe, sur le siège passager). **Contexte** : à 0 s, l'objet en cause en gros plan dans un vrai lieu, le problème déjà en cours, compris son coupé. **Raison de rester** : la première phrase en donne une, prise dans la famille qui sert ce Reel (douleur reconnue, preuve ou chiffre, bénéfice, surprise). **Contre-pied** : avant 5 s, l'image ou la phrase contredit ce que le spectateur attend, et la question s'ouvre | L'image d'ouverture et les deux premières phrases, lues seules : on sait de quoi il s'agit, on a une raison de rester, quelque chose vient d'être contredit, et la réponse reste cachée | on change de moment, de point de vue ou de famille, pas de sujet | l'image d'ouverture et la question que le spectateur se pose |
-| 3 | **La croyance, qui est le pari du spectateur** : ce que la narratrice a fait pendant des années, dit en « je ». Le spectateur aurait fait pareil : il parie avec elle avant la preuve, sans qu'on le lui demande | Le spectateur se dit « moi aussi » ; personne ne lui prête une faute. Au pitch, la question est posée à h sans la réponse et h écrit son pari : s'il trouve du premier coup, on tourne l'angle | le spectateur dit « je sais » et rien ne bascule : retour à 1 (sujet connu = tourner, voir ci-dessous) | la supposition que la preuve va démentir (la fausse solution se joue à l'image quand elle se dessine bien) |
-| 4 | **La preuve** : on entre dans l'objet, il change d'état au moins deux fois (la fausse solution échoue, le vrai mécanisme apparaît). Aucune phrase ne donne la réponse avant le geste. **Relance** entre 40 et 55 % de la durée : un événement qui monte l'enjeu ou promet que la suite vaut plus, porté par l'image, ou par une phrase quand l'image ne peut pas le dire | Son coupé, chaque tranche de 5 s se décrit par un verbe (monte, gèle, serre, lâche), et l'enjeu à mi-film est plus haut qu'à 5 s | on redessine la preuve, on n'ajoute pas de texte | le geste devient évident |
-| 5 | **Le geste et son résultat** : un seul geste, le résultat se voit tout de suite, puis coupe en moins de 1,5 s. La dernière phrase s'écrit en premier : affirmative, sans conditionnel inutile, citable telle quelle | La question de l'étape 2 se ferme ici et pas avant | on raccourcit ce qui précède | la dernière image |
-| 6 | **La peau** : la voix (une amie ; repère 65-80 mots, 27-30 s, à ajuster au Reel), le décor (le lieu de l'étape 2, dessiné au niveau de nos Reels qui ont percé), la lumière (la scène est éclairée par l'objet ou par sa source, le reste dans l'ombre), le montage (on change de cadre librement dans le même espace, sur un mouvement ; un changement de lieu au plus), le son (une ambiance, 2-3 sons nets, rien de vide à voir ni à entendre), l'orange sur le seul objet clé, 2 textes à l'écran au plus, aucun titre écrit à 0 s | Planche côte à côte avec deux ou trois gagnants de formes différentes (pince, garage, volant v2, clé morte, buée), choisis parce qu'ils ressemblent à CE Reel : il tient à côté d'eux, sans les copier | on redessine avant de montrer | le film |
+**Son.** La voix au-dessus de tout. Musique de 0 à 3 s, puis fondu réel jusqu'au silence. Aucune musique pendant l'explication. Un sting d'une seconde au plus au payoff. Bruitages qui informent seulement : le vrai bruit d'un frein, d'un moteur, d'un cliquetis. Banque Mixkit, licence lue ; aucun son de synthèse maison (h 3/12 18:54).
 
-**Sujet et récit se compensent (h 21/11 23:54) : « tant que c'est bien amené, bien raconté, les gens regardent ; le sujet est important, mais plus le sujet est moyen, plus la manière de le raconter compte ; un bon sujet bien raconté, bien dessiné, perce avec plus de chance que les autres. »** Conséquence : la note de l'étape 1 règle l'exigence des étapes 2 à 6. Sujet fort : la chaîne suffit. Sujet moyen : le pitch doit montrer en plus ce qui le rendra bien raconté (le moment, la croyance, la preuve dessinée), et le film ne sort que si les tests 2 à 6 passent sans réserve. Le pronostic se dit avec la note.
+**Silence.** Pause de 0,5 à 1 s avant la révélation, pause courte après le payoff. Elles se déclarent dans `timeline.json` et dans `CONTROLE.md` avec leur raison, et l'image bouge pendant la pause. Aucun silence avant la première phrase. Aucun « 3-2-1 » bipé par défaut.
 
-Ce qui ne se dit jamais, à aucune étape : envoyer, partager, commenter. L'envie d'envoyer vient de l'étape 1.
+**Éthique.** Aucun chiffre inventé : un coût ou un pourcentage sans source se dit en mots ou ne se dit pas. Une source citée à l'écran ou en description quand l'affirmation est chiffrée ou contre-intuitive ; sinon, une démonstration visible. La perte sert d'accroche, le gain et le « tu peux le faire » servent de moteur ; jamais la peur seule. Une erreur publiée se corrige en public dans le Reel suivant.
 
-**Du « je sais » au « je savais, mais pas comme ça » (h 25/11, sur le voyant bleu) : « Le sujet des phares est connu, il fallait l'amener de cette manière : tout le monde sait que… mais est-ce que tu savais que seulement 18 % » ; « en fait il faut toujours tourner la chose pour qu'un "je sais" passe à un "putain, je savais, mais pas comme ça" » ; « faut tourner le réel à notre avantage ! Si Inception n'avait pas été bien scénarisé, bien filmé, ce serait une histoire que personne n'écouterait ».** Conséquence : un sujet connu n'est pas tué d'office. On reconnaît d'abord ce que le spectateur sait (une phrase, sans faire comme s'il l'ignorait), puis on amène tôt l'angle qu'il ne connaît pas (un chiffre, une conséquence, une mesure). Pitch : écrire le « je sais » attendu et la phrase qui le fait basculer. Fiche editorial/procedes/connu-puis-chiffre.json.
+## La fin et la série « WHAT YOUR CAR HIDES »
+- **Trois fins permises.** La promesse de série (« Tomorrow: … », « Next: … »), la boucle de phrase (la dernière phrase s'arrête et les premiers mots du film la complètent), la question de prédiction que le Reel suivant résout.
+- **La promesse nomme l'objet du prochain épisode** par une image (« next: the seat that decides if your airbag fires »). Seulement un sujet accepté par h et en production, source notée. « Tomorrow: » seulement si le film promis a son « ok vidéo » ; « Next: » s'il a son « ok ép. » ; sinon, boucle de phrase. L'épisode suivant est celui qui a été promis (R30). Écrit dans `publication.json` de l'épisode → `serie` → `suite`.
+- **Interdits de fin** : « follow for more », « in conclusion », « thanks for watching », tout générique.
+- **Aucun appel générique** à s'abonner, commenter, envoyer ou partager, à aucun moment. Après le payoff, un « Save this » est permis s'il porte sa raison dans la même phrase (« Save this — you'll want it the next time your car makes that noise »). La question du public part seule en premier commentaire.
+- **Contenant.** Logo UH (le capot s'ouvre) et « #N » en haut à gauche, entrée à 4,5 s après la sortie du texte du hook, 1,6 s, puis retour sur les 2 dernières secondes avec l'annonce de la suite. Couverture « WHAT YOUR CAR HIDES #N », lisible sur une case de la grille du profil. Posé par `tools/repere_serie.mjs` et `tools/couverture.mjs`.
+- **Mesure.** Abonnés pour 1 000 vues, Instagram et Facebook, les 8 premiers Reels de la V2 contre les 8 d'avant (`tools/conversion_abonnes.py`). Confirme : taux au moins doublé à vues comparables. Réfute : aucune hausse ; l'ancienne règle « aucune consigne » revient alors telle quelle.
 
-## Où sont passés les ingrédients
-| Ingrédient d'avant | Étape qui le contient |
-|---|---|
-| « c'est fou », « tiens, je dois voir ça », R1 (un adulte se tromperait), source primaire | 1 |
-| règle des 2 secondes, une main ou un geste en cours à 0,3 s quand ça sert, un lieu réel plutôt qu'un schéma sur fond vide (assemblage 1-2) | 2 |
-| R3 croyance en « je », réplique citable, narratrice amie | 3 |
-| T1-T3 objet qui change d'état, jauge, coupe ; « chaque phrase change la situation » ; relance | 4 (depuis le 28/11, la relance est un événement de mi-film qui monte l'enjeu, en plus des deux changements d'état) |
-| R4 geste dit simplement, T4 résultat puis fin courte, « fin qui paie puis coupe », creux puis pic | 5 |
-| R5 animation pour adultes, sons nets, orange sur l'objet, 2 textes, voyants dessinés comme les vrais, « attente tenue » | 6 et la question ouverte de 2 à 5 |
-
-Les six fonctions Kallaway ne sont plus une liste à part : « attente tenue » est la question ouverte de l'étape 2 à l'étape 5,
-« chaque phrase change la situation » est le test de l'étape 4, « relancer avant que l'attention se vide » est la relance de
-l'étape 4, « fin qui paie » est l'étape 5. Son triple hook (contexte, lean, snapback) est l'ouverture de l'étape 2, lu en trois
-fonctions et jamais en tournures (h 19/11 : « il n'y a pas que cette tournure de phrase, il y en a des milliers »). Le reste
-(structure annoncée, mot à commenter) vaut pour ses vidéos de 2 minutes face caméra et sort.
-
-## Cinq gagnants, cinq formes, la même chaîne (h 21/11 22:37 : « la buée a percé mais c'est pas une bible »)
-Aucun Reel ne sert d'étalon. On compare à plusieurs gagnants parce qu'ils ne se ressemblent pas : ce qu'ils ont en commun est la chaîne, tout le reste est libre.
+## Trois gagnants pour CE Reel (h 21/11 22:37 : « la buée a percé mais c'est pas une bible »)
+Aucun Reel ne sert d'étalon. La barre compare le film à trois gagnants de formes différentes, choisis parce qu'ils ressemblent à ce Reel, sur l'image, le son et le rythme. Elle remplace la barre câbles-pince.
 | Reel (vues IG au 21/11) | Lieu et point de vue | Ce que le spectateur vit | Ce qui change d'état |
 |---|---|---|---|
 | Pince (157 k) | sous le capot, de nuit, gros plan sur la batterie | « je l'aurais branchée là aussi » | l'étincelle, puis la pince posée ailleurs |
@@ -86,73 +95,69 @@ Aucun Reel ne sert d'étalon. On compare à plusieurs gagnants parce qu'ils ne s
 | Clé morte (63 k) | portière puis bouton de démarrage | « elle est morte, je suis coincée » | la voiture muette, puis qui démarre |
 | Buée (49 k) | au volant, pare-brise qui se couvre | « je monte le chauffage et j'essuie » | la buée qui revient, puis qui part |
 
-Chaque nouveau Reel se juge sur ce qu'il doit faire au spectateur, pas sur sa ressemblance avec l'un d'eux. Si une forme absente de ce tableau sert mieux le sujet, on la prend.
-
-Le frein à main était un sujet moyen raconté sans rien de plus (étape 1 tiède, étapes 2 à 4 plates). La v1 des portes passait 1 à 5 et échouait à 6.
+Chaque Reel se juge sur ce qu'il doit faire au spectateur, pas sur sa ressemblance avec l'un d'eux.
 
 ## Comment on s'en sert
-- **Pitch** = étapes 1 et 2, plus la question du pari : les trois réponses du sujet, la phrase « regarde… », l'image d'ouverture dessinée, la première réplique, la question posée sans sa réponse. h écrit son pari, puis dit oui ou non.
-- **Production** = étapes 3 à 6, sans retour vers h sauf si un test rate deux fois.
-- **Mesure** : les vérifications ci-dessous, sur chaque Reel.
+| Moment | Ce qui se fait | Feu vert |
+|---|---|---|
+| Pitch | étapes 1 et 2, la question du pari posée sans sa réponse, les traits codés (`tools/codage_prealable.py ajouter`), la fin choisie et le sujet promis | juge sujet, puis **« ok ép. »** de h, écrit avec l'heure |
+| Texte | script, `tools/style_script.py --strict`, source de chaque chiffre | juge texte, avant la voix |
+| Images clés | ouverture, temps fort, fin, au niveau final | lisibilité à l'aveugle et verdict d'un fil séparé, puis **« ok planche »** de h |
+| Voix | au moins trois prises, comparées et envoyées à h | juge voix ; h choisit à l'oreille |
+| Film | étapes 3 à 6, verrou d'export | relecteur séparé et barre à trois gagnants, puis **« ok vidéo »** de h |
+| Sortie | créneau, promesse tenue, pronostics écrits | verrou de sortie |
 
-## Les vérifications, sur chaque Reel (h 28/11 : « applique tes vvérifications sur le prochain reel , pour vérifier »)
-| Quand | Ce qui s'écrit | Repère tiré de nos chiffres | Ce que ça vérifie |
+Aucun juge n'est rendu par le fil qui fabrique. Rien ne sort sans les trois feux verts de h (R15 ; « publie seul » du 3/12 est levé par h le 8/12 à 23:17).
+
+## Les vérifications, sur chaque Reel
+| Quand | Ce qui s'écrit | Repère tiré de nos chiffres |
+|---|---|---|
+| Au pitch | trois réponses du sujet, note fort ou moyen, pari de h, traits codés | aucun critère de sujet ou de forme n'est prouvé |
+| Avant la sortie | pronostic de h et de Claude, une bande chacun (< 3 k, 3-10 k, > 10 k), dans `statut.json` | taux de base : 16 percées sur 64 Reels depuis le 14/11 (25 %) |
+| H+1,5 | **lecture 1** : vues Instagram (`python3 tools/double_lecture.py <id>`) | sous 2 000 : 1 percée sur 41 ; à partir de 2 000 : 10 sur 26 |
+| H+12 puis H+24 | **lecture 2** : vues Facebook ; à H+12 le signal, à H+24 la décision | seuil 3 000 à H+24 |
+| H+24 | verdict (10 000 ou non, Instagram ou Facebook), part regardée, abandon à 3 s, partages et enregistrements, abonnés pour 1 000 vues ; capture de la courbe de rétention par h | médianes du compte : 55 % regardé, 32 % d'abandon, 1,0 partage pour 1 000 vues |
+| H+72 | relevé final | |
+
+**Un Reel n'est raté que s'il rate les deux lectures** (Instagram sous 2 000 à H+1,5 et Facebook sous 3 000 à H+24). Verdict officiel toujours à H+24.
+
+**Lire la courbe** (capture de h, `tools/courbe_retention.py`) : falaise à 3 s, le hook ; entre 10 et 15 s, l'explication trop dense ou trop rapide ; dans les 3 dernières secondes, une fin qui annonce la fin ; courbe plate puis chute à une relance, la relance n'apporte rien de neuf. Sans capture, la case porte « non relevée ».
+
+**Rétention tenue sans percée** (abandon sous 28 %, plus de 58 % regardé, moins de 5 000 vues, moins de 1 partage pour 1 000 vues) : le frein est le sujet ou la promesse. Retour à l'étape 1, sans nouveau filtre de montage.
+
+## Verdict de la V2, sur 20 Reels
+- 9 ou plus au-dessus de 10 000 vues à H+24, Instagram ou Facebook : confirmée.
+- 5 ou moins : aucun gain montré.
+- Entre les deux : indécis.
+- Arrêt et révision si 1 ou moins sur les 10 premiers, ou si sur ces 10 aucun ne perce et aucun ne tient les repères de rétention. On ne publie pas plus pour compenser.
+
+Ce que ces seuils valent : au taux de base de 25 %, 9 sur 20 arrive 4 fois sur 100 par hasard ; si le taux vrai monte à 34 %, 21 fois sur 100 ; à 50 %, 75 fois sur 100. Le seuil confirme donc la V2 seulement si elle double à peu près le taux de percée. Pronostic de Claude (8/12) : 10 % d'atteindre 9 ; 30 % si 3 des 5 premiers passent 10 000 ; 3 % si aucun des 5 premiers ne passe 5 000.
+
+**Variables du lot, une à la fois.** Films 1 à 8 : V2 fixe, fin en promesse de série (mesure de la série). Films 9 à 16 : boucle de phrase contre « Save this » intégré, 4 et 4 en alternance. Films 17 à 20 : aucune variable neuve. Le type de hook se code avant la sortie. Trois pilotes sortent avant le lot et n'en font pas partie. Détail : `../docs/refonte_2026-12-08.md`, section 6.
+
+## Ce que la V2 fait entrer, et sur quoi elle s'appuie
+Niveau selon le cahier de h du 8/12 (rapport de recherche absent du dépôt, sources non relues) ; « nos mesures » : recalcul du 8/12.
+
+| Ce qui entre | Étape | Appui selon le cahier | Nos mesures |
 |---|---|---|---|
-| Au pitch | les trois réponses du sujet, la note fort / moyen, le pari de h ; les traits codés (`tools/codage_prealable.py ajouter`) | aucun critère de sujet ou de forme n'est prouvé ; la saison ne trie pas (sujets d'hiver depuis le 28/11 : 1 sur 6) | au 20e Reel codé, `tools/codage_prealable.py bilan` dit si un trait compte |
-| Avant la sortie | le pronostic de h et celui de Claude, une bande chacun (< 3 k, 3-10 k, > 10 k), dans `statut.json` | taux de base : 13 sur 53 au-dessus de 10 k (25 %) | que nos pronostics valent mieux que le taux de base |
-| H+1,5 | **lecture 1** : vues Instagram (`python3 tools/double_lecture.py <id>`) | sous 2 000 : 1 percée sur 41 ; à partir de 2 000 : 10 sur 26 (AUC 0,89) | Instagram |
-| H+3, H+6 | indicateurs seulement : vues IG à H+3, rapport H+6 / H+3 | 4 000 à H+3 : 9 sur 10 au-dessus, mais a manqué la bouteille (2 654 → 10 692) ; rapport sous 1,10 : 0 percée sur 36 | rien ne se décide là-dessus |
-| H+12 puis H+24 | **lecture 2** : vues Facebook ; à H+12 le signal (3 000 ou plus = percée probable), à H+24 la décision | FB H+3 : AUC 0,52 (ne dit rien) ; H+12 : AUC 0,90 ; H+24 : AUC 0,98, seuil 3 000 : 3 percées sur 4 au-dessus, 0 raté sur 31 | Facebook, qui fait 88 % des abonnés depuis le 23/11 |
-| H+24 | le verdict (au-dessus de 10 k ou non), part regardée, abandon à 3 s, partages pour 1 000 vues | médianes du compte : 55 % regardé, 32 % d'abandon, 1,0 partage ‰ | les étapes 2 à 5 (rétention) et l'étape 1 (partages) |
+| Le raton en personnage qui se trompe et regarde le spectateur | 1, 3, 4 | Hartmann 2011 (regard et adresse directe) ; aucune étude sur un raton ni sur ce public | n'appuient pas : raton héros du 1er au 13/11, 8 Reels, médiane 2 564 vues |
+| Gros plan de l'objet à 0 s | 2 | conseil d'experts | appuient, sans prouver : 10 percées sur 27 avec, 1 sur 17 sans, à époque égale |
+| Texte du hook dès 0:00 | 2, 6 | audits Videlyze | contredisent : 3 percées sur 25 avec un texte à 0 s, 8 sur 19 sans |
+| Relances à 9-11 s et 19-21 s, explication lente | 4 | aucune étude contrôlée ; le double rythme vient d'un cas raconté | muettes |
+| Pause de prédiction de 0,5 à 1 s | 4 | aucun test contrôlé | une pause muette de 2,6 s a coûté 13 points de rétention ; la pause courte n'est pas testée |
+| Musique coupée à 3 s | 6 | Moreno et Mayer 2000 pour l'apprentissage ; contredit par un audit de vues | contredisent par un cas : la pince a de la musique tout du long |
+| Promesse de série, « Save this » intégré | 6 | conseil de plateforme et d'experts | faibles : 0,82 abonné pour 1 000 vues sur 3 Reels repérés contre 0,54 sur les 8 d'avant |
+| Durée 27-30 s | 6 | données tierces | 9 des 14 percées chronométrées sont hors de cette bande ; seule la bande au-delà de 35 s échoue |
+| Triple hook, pari implicite, dernière phrase en certitude | 2, 3, 5 | inchangés depuis le 28/11 | faibles, voir l'archive |
 
-**Un Reel n'est raté que s'il rate les deux lectures** (IG < 2 000 à H+1,5 et FB < 3 000 à H+24) ; la percée se compte sur l'une ou l'autre plateforme (IG ≥ 10 000 à H+24, ou FB ≥ 10 000). Le Facebook se décide à H+24 et pas à H+12 : les phares d'en face avaient 807 vues FB à H+12, 25 042 à H+24, 87 007 au final ; un seuil à H+12 aurait jeté la meilleure percée FB du mois. Les deux lectures sont écrites dans CONTROLE.md ou au journal ; elles servent à classer un Reel raté, pas à annoncer une percée : sur les 42 Reels déjà sortis qui ont les deux lectures, 12 classés ratés et aucun n'a percé ; 30 « percée possible », 13 ont percé. Elles deviennent règle de décision si, sur les 10 prochains Reels, aucun Reel classé raté ne perce (`python3 tools/double_lecture.py --suivi`). Le critère de l'audit (« 9 verdicts justes sur 10 ») est révisé : la double lecture n'en fait que 25 sur 42 en rétrospectif, par construction. Limite : à peine 4 percées FB suivies 48 h, et les reprises très tardives (roues droites : FB 1 264 à H+48, 18 362 à H+190) échappent à toute lecture. La règle des 4 000 vues à H+3 (28/11) reste un indicateur : 7 justes sur 9 en prospectif, pas 9 sur 10.
+**La limite à garder en tête** : ces leviers agissent sur la rétention, et la part regardée à H+3 prédit peu les vues finales (rho 0,30). L'étape 1 pèse plus que les cinq autres.
 
-**Verdict de la recette révisée** : sur 20 Reels ; au 3/12 : 1 sur 2 (vitre au gel 2 990 vues à H+24, câbles 23 857). 9 ou plus au-dessus de 10 k la confirment (au taux de base, cela arrive 5 fois sur 100). 5 ou moins : aucun gain montré. Entre les deux : indécis. Arrêt et révision si 1 ou moins sur les 10 premiers. La chaîne du 21/11 en est à 2 sur 7 (passager arrière, rétro dégivrage) ; son repère « 3 sur 8 » reste un point d'étape, sachant qu'au taux de base 3 sur 8 arrive une fois sur trois par hasard.
+## Historique : ce que la V2 remplace
+- **Méta-audit du 6/12** (collé par h le 6/12 à 19:59). Gardé : la double lecture, le créneau par défaut, le codage des traits avant la sortie, la saison sortie des critères de tri, les 4 000 vues à H+3 comme simple indicateur. Remplacé par la V2 : « les avis de forme ne bloquent plus une sortie » (R02, R24 et R25 retiennent de nouveau, sauf accord écrit de h) ; la barre câbles-pince (barre à trois gagnants) ; « la durée que l'histoire demande » sans fenêtre (27-30 s).
+- **Test de durée 5 contre 5** (go de h du 6/12 à 20:20) : arrêté à 1 paire sur 5, illisible (Instagram : 1 834 vues à H+7,7 et 1 918 à H+4,7, derniers relevés avant que l'API ne trouve plus les deux Reels), `../recherche/2026-12-06_test_duree_tirage.md`.
+- **Essai « seconde révélation »** (h 21/11 22:59, durée de 40 à 55 s) : arrêté, la durée est figée.
+- **Essai « série »** (h 22/11 01:22) : devenu la règle de la V2 ; le repère passe de 2,2 s à 4,5 s.
+- **Recette du 21/11** : « aucun titre écrit à 0 s », « ce qui ne se dit jamais : envoyer, partager, commenter » sans exception, relance unique entre 40 et 55 % de la durée, voix à 3,2 mots par seconde. Texte complet : `archive/recette_2026-11-21.md`.
 
-Confiance de Claude que la recette révisée dépasse 35 % de Reels au-dessus de 10 k sur ces 20 : 30 %. Ce qui la ferait monter : 3 des 5 prochains au-dessus de 10 k. Ce qui la ferait baisser : des Reels qui tiennent les repères de rétention (abandon sous 28 %, plus de 58 % regardé) et restent sous 5 k avec moins de 1 partage pour 1 000 vues, comme la vitre.
-
-## Ce que la révision du 28/11 fait entrer, et sur quoi elle s'appuie
-| Ce qui entre | Étape | Appui | Niveau de preuve |
-|---|---|---|---|
-| Les trois réponses du sujet ; la saison | 1 | saison CONTREDITE (méta-audit 6/12) : le « 7 sur 14 » venait d'un codage fait en connaissant les vues ; depuis le 28/11, sujets d'hiver 1 sur 6, autres 1 sur 3. Le froid reste un contexte, pas un filtre | aucun pour la saison |
-| Gros plan de l'objet à 0 s, scène éclairée par l'objet | 2, 6 | codage à l'aveugle : gros plan 10 sur 27 contre 1 sur 17 ; mais à période égale (depuis le 14/11) p = 0,083 et 0,042 avant correction pour 20 traits : non prouvé ; recodé avant sortie (R27) | faible |
-| Triple hook en trois fonctions | 2 | une seule source (Kallaway, sur son plus gros succès) ; chez nous, ni la question à 0-3 s ni le titre écrit à 0 s ne séparent les gagnants | faible |
-| Pari du spectateur, implicite | 3 | Brod 2019 (N = 29) et Kang 2009 : prédire monte la curiosité ; chez nous, 7 Reels à pari explicite (âge des pneus, quiz des voyants, passager arrière, main à midi, 20 ou 30, voyant bleu, un seul rétro), 1 au-dessus de 10 k, part regardée médiane 49 % contre 55 % | faible |
-| Réponse retenue jusqu'au geste, relance à mi-film | 4 | Berger 2023, Knight 2024 (textes et films longs) ; nos courbes perdent 20 à 34 points entre 3 et 10 s ; sur 37 de nos scripts, le nombre de mots de retournement ne suit ni les vues ni la part regardée (comptage grossier, la relance par l'image n'y est pas) | faible |
-| Dernière phrase en certitude | 5 | Berger 2023 : la certitude fait partager, l'incertitude fait rester | faible |
-| Un changement de lieu au plus | 6 | nombre de lieux contre part regardée : rho −0,34 sur 46 Reels | faible à moyen |
-
-**Ce qui sort des obligations** (aucun de ces traits ne sépare nos Reels au codage à l'aveugle) : la main à 0,3 s, la fausse solution jouée à l'image, la question au spectateur à 0-3 s, le danger montré à 0 s, le lieu unique strict, le pari explicite avec compte à rebours. Chacun reste permis quand il sert ce Reel.
-
-**La limite à garder en tête** : le triple hook, le pari et la relance agissent sur la rétention, et la part regardée à H+3 prédit peu les vues finales (rho 0,30, contre 0,86 pour les vues à H+3). La vitre au gel a tenu 60 % regardé et 25 % d'abandon pour 2 971 vues et 1 partage. L'étape 1 pèse plus que les cinq autres.
-
-## Essai en cours : la seconde révélation (h 21/11 22:59 Bruxelles, « ok on peut test », sur un Reel)
-Tirée du Reel @voiture.expliquee « lignes de la vitre arrière » (`../recherche/reel_Df9ogvMIPba/analyse.md`). Elle n'ajoute pas d'étape, elle durcit trois tests :
-- **Étape 1** : l'objet porte deux « c'est fou », et le second, plus rare, se vérifie sur sa propre voiture dans les secondes qui suivent.
-- **Étapes 2 à 5** : le second est promis tôt (avant 5 s) et payé tard, après le geste ou avec lui ; c'est lui qui tient l'attente.
-- **Étape 6** : la durée suit les deux faits (40-55 s attendus) au lieu du repère 27-30 s.
-Sujet élargi (h 21/11 23:00 : « pense large, pas uniquement conseil mécanique, la voiture c'est vaste ») : tout ce que la voiture cache de croustillant (fabrication, loi, physique, histoire d'un objet du quotidien), pas seulement un réflexe faux à corriger.
-Mesure : ce Reel seul, à H+24, partages pour 1 000 vues contre la médiane (~1 ‰) ; il compte dans les 8 de la recette.
-
-## Essai en cours : la série (h 22/11 01:22 Bruxelles, « Vas-y on peut ! », sur 8 Reels)
-Tiré du Reel @nategaffney « 179k follows from ONE reel » (`../recherche/reel_DfgEoDshRhQ/analyse.md`). Problème visé :
-1 abonné pour ~3 100 vues chez nous, alors que le niveau de départ d'un Reel dépend du compte. Fonction : donner au
-spectateur une raison de revenir. Lecture de sa légende (h 01:24 « tu es sûr que c'est ça qu'il veut dire ? ») : une
-série fait trois choses, un contenant fixe, dire ce qu'on y gagne, donner envie du prochain épisode ; on s'abonne pour
-la suite, pas pour un Reel. Étapes 1 à 5 inchangées, sauf la dernière phrase.
-- **Contenant** (h 22/11 12:17 : « un gros titre au-dessus c'est juste horrible ; une petite apparition avec notre
-  logo qui repart vite ») : le logo UH (le capot s'ouvre) et « #N » apparaissent en haut à gauche après les 2 premières
-  secondes (2,2 s par défaut), 1,6 s, puis repartent ; ils reviennent sur les 2 dernières secondes, avec l'annonce de
-  la suite. Rien de fixe sur le film. Couverture : « WHAT YOUR CAR HIDES #N » en petit en bas (nom choisi par h
-  22/11 01:24), là où la grille du profil montre une série. Posé par `tools/repere_serie.mjs` (`publication.json` →
-  `"serie"`).
-- **La suite** : la dernière phrase nomme concrètement l'objet du prochain épisode (une image, pas un titre : « next:
-  the seat that decides if your airbag fires »). Seulement un sujet déjà accepté par h et en production : la promesse
-  doit être tenue. Écrit dans `"serie" → "suite"`.
-- **Pas de consigne** : ni « abonne-toi », ni « commente », ni « envoie » ; l'envie vient de la suite promise.
-- **Mesure** : abonnés pour 1 000 vues, `python3 tools/conversion_abonnes.py` : les 8 Reels de la série contre les 8
-  précédents (par jour pour le compte entier ; par Reel si l'API Instagram donne `follows`).
-  Confirme : taux au moins doublé à vues comparables. Réfute : aucune hausse. Confiance de Claude : 35 %.
-
-## Règles hors écriture, inchangées
-Source primaire lue avant production ; droits (Mixkit, pas de CC BY) ; **depuis le 3/12 18:55 : aucun film sans voix enregistrée (Kore) ni avec des sons de synthèse maison (h 18:54, pot supprimé) ; seul un fil qui a la clé et Mixkit produit** ; **barre minimale (h 3/12 19:12), BLOQUANTE (maintenue par h le 6/12 20:20 malgré le méta-audit, R29)** : avant chaque sortie, comparaison côte à côte aux câbles (en_ep107_jumpwait) et à la pince (en_ep44_jumpstart) sur l'image, le son et le rythme ; CONTROLE.md porte la ligne « Barre câbles-pince : au niveau » (ou « en dessous », qui bloque) ; `tools/verrou_regles.py` refuse l'export sans elle. Rappel de l'audit : la bouteille, jugée sous ce niveau, a fait 65 294 vues FB ; **créneau par défaut 14-20 h Bruxelles, heure notée** (R28 ; Facebook : 5 percées sur 25 dans ce créneau, 0 sur 36 hors créneau, créneau choisi après coup : à vérifier sur 10 sorties dans le créneau et 10 hors créneau) ; à la reprise, un film qui passe le verrou, le contrôle du son et le test d'image à l'aveugle sort sans être montré à h (h 3/12 18:31 : « Oui, publie seul », qui lève la règle du 21/11) ; une sortie par heure au plus pendant la phase de test des formes (h 3/12 18:35), sujets choisis par Claude sur les critères de h (h 3/12 17:58) ; avant : 4 par jour (15:38, `recherche/2026-12-03_rythme_et_taux.md`) ; jamais juger avant H+24 ; pronostic de h avant publication.
+## Règles hors écriture
+Source primaire lue avant production. Droits : Mixkit, pas de CC BY. Aucun film sans voix enregistrée (Kore) ni avec des sons de synthèse maison ; seul un fil qui a la clé de voix et la banque Mixkit produit. Créneau par défaut 14-20 h Bruxelles, heure notée, raison écrite hors créneau (R28). Rythme : `../config/publication.json` → `rythme`. Jamais de verdict avant H+24. Pronostic de h et de Claude avant publication.

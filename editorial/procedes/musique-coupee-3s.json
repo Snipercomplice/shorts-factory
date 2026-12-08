@@ -1,0 +1,27 @@
+{
+ "id": "musique-coupee-3s",
+ "nom": "Musique de 0 à 3 s, puis fondu jusqu'au silence : l'explication se fait sans musique",
+ "type": "procede",
+ "etapes": [
+  6
+ ],
+ "fonction": "La musique porte le hook, puis laisse la voix et les vrais bruits de la voiture seuls : rien ne dispute l'attention au mécanisme.",
+ "quand": "Tout Reel de la V2. Fondu réel de 0,8 s au plus à partir de 3 s ; un sting d'une seconde au plus au payoff ; bruitages qui informent seulement (banque Mixkit). L'outil du fondu (tools/son_canvas.py) arrive au bloc C de la refonte.",
+ "eviter": "Une musique baissée sous la voix au lieu de coupée ; un lit sonore de synthèse pour combler (h 3/12 : aucun son de synthèse maison) ; un silence complet sans ambiance ni bruit net (R26).",
+ "exemples": [],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.2,
+  "resume": "Cahier de h du 8/12 (rapport de recherche absent du dépôt, sources non relues) : Moreno et Mayer 2000 pour l'apprentissage, contredit par un audit de vues cité dans le même cahier. Chez nous : contredit par un cas, la pince (en_ep44_jumpstart, 157 k vues Instagram au 21/11) a de la musique tout du long ; aucun Reel à musique coupée publié. Test prévu après le lot : lit sonore très bas contre silence.",
+  "sources": [
+   "docs/refonte_2026-12-08.md",
+   "editorial/recette.md"
+  ]
+ },
+ "decision_h": "h 8/12/2026 22:41 Bruxelles « ménage puis la 2 » (le cahier appliqué tel quel) ; 23:17 « Ok design, V2 sur films Canvas »",
+ "statut": "en_test",
+ "maj": "2026-12-08"
+}

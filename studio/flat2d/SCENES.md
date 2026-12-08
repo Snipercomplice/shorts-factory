@@ -1,5 +1,7 @@
 # Bibliothèque de scènes flat2d : ce que chaque scène MONTRE, et comment écrire `decoupage.json`
 
+> **État au 8/12/2026 : chaîne en réserve** (V2 sur films Canvas, h 8/12 23:17). **Fin V2** : plus de carton « FOLLOW FOR MORE! » ; `fin` vaut `null` ou une annonce de la suite, selon `editorial/recette.md` (« La fin et la série »). Les exemples plus bas qui montrent ce carton datent d'avant ; le défaut de `tools/make_episode.py` et l'avertissement de `tools/lint_episode.py` changent au bloc C de la refonte.
+
 Chaîne fixe (plan `docs/chaine_fixe_plan_2026-10-30.md`) : l'IA n'écrit que `script.json` et **`decoupage.json`** ;
 `tools/make_episode.py` en fait `episode.json`, `tools/lint_episode.py` le contrôle avant tout rendu.
 Code des scènes : `studio/runtime/elements/flat2d.js`. Schéma lisible par machine (paramètres, types, seuils) :

@@ -7,6 +7,8 @@ description: Écrire ou relire le script d'un short (FR ou EN) pour qu'il accroc
 
 > **Portée (12/11/2026)** : Shorts EN à voix seulement (format en réserve, ép. 34). Les mentions de la voix Chatterbox sont dépassées (voix = Gemini TTS Kore). Pour un film d'animation sans voix : skill `film-canvas`.
 
+> **V2 (h 8/12/2026 23:17).** Le texte d'un Reel suit `editorial/recette.md` (V2, validée par h le 8/12/2026 à 23:17 Bruxelles, `docs/refonte_2026-12-08.md`) : chaîne de six étapes, « Écrire et monter pour l'oreille », repère de mots et de durée lu dans `editorial/en_vigueur.json` → `reperes.film`. Là où ce skill donne une autre durée, un autre nombre de mots ou une autre fin (carton d'abonnement, « follow for more », consigne d'envoi en clôture), la recette gagne. Interdits dans un script : « follow for more », « in conclusion », « thanks for watching ». Le juge du texte est rendu par un fil séparé, jamais par le fil qui a écrit.
+
 **Avant d'écrire (15/11)** : la fiche de sélection du skill `cerveau-editorial` (spectateur, ≥ 3 concepts, critique sceptique) fixe l'angle et l'ouverture ; ce skill écrit et relit le texte du concept retenu.
 
 Lire d'abord `production/chaine.md` (profil de la chaîne, voix, règles, interdits).

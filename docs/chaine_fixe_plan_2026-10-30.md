@@ -1,5 +1,8 @@
 # Plan « chaîne fixe » : un épisode 2D presque automatique, 5 à 10 fois moins de tokens (30/10/2026)
 
+> **État au 8/12/2026 : chaîne en réserve.** Aucun Reel n'est sorti par cette chaîne depuis le 14/11 ; le chemin nominal de la V2 est le film Canvas (`essais/<nom>/film.html`, skill `film-canvas`), validé par h le 8/12 à 23:17 Bruxelles (`docs/refonte_2026-12-08.md`, point P1). Ce plan reste le mode d'emploi de la chaîne fixe, gardée pour le pilote ép. 143 et pour un retour éventuel.
+> **Ce que la V2 annule dans ce plan**, où que ce soit écrit plus bas : le carton « FOLLOW FOR MORE! » et le carton de partage (fin V2 : boucle de phrase ou promesse de série, `editorial/recette.md`) ; « 65-95 mots » et « durée voix ≤ 30 s (YouTube) » (repère unique : `editorial/en_vigueur.json` → `reperes.film`). Les outils de cette chaîne (`tools/lint_episode.py`, `tools/make_episode.py`, `tools/check_script.py`) portent encore les anciennes valeurs : leur mise à jour est au bloc C de la refonte.
+
 Validé par h le 30/10 00:47Z (carte : « Oui, mouvement continu »).
 But (h, 29/10) : une chaîne de production de shorts quasi automatique, peu coûteuse en tokens, au niveau « viral », pas « démo ».
 Recherche qui fonde ce plan : `/mnt/project-files/recherche/chaine_automatique_modeles_2026-10-30.md`.

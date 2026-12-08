@@ -1,4 +1,7 @@
-# Test de durée 5 contre 5 : tirage et calendrier (LANCÉ le 6/12/2026 20:25 Bruxelles)
+# Test de durée 5 contre 5 : tirage et calendrier (lancé le 6/12/2026 20:25 Bruxelles, ARRÊTÉ le 8/12 23:17 à 1 paire sur 5)
+
+> **ARRÊTÉ le 8/12/2026 à 23:17 Bruxelles, à 1 paire sur 5 : illisible.** Décision de h (carte « Ok design, V2 sur films Canvas », point P3 de `../docs/refonte_2026-12-08.md`) : la V2 fige la durée (repère `../editorial/en_vigueur.json` → `reperes.film`), le test ne reprend pas. Les paires 2 à 5 ne sortent pas dans ce test ; leurs 8 sujets restent disponibles pour le lot de sujets de la V2, à proposer à h.
+> Ce que la paire 1 a donné (`../mesures/stats_reels.csv`, relevé du 8/12 23:02 Bruxelles) : Instagram, derniers relevés lisibles le 7/12 à 22:09, soit 1 834 vues à H+7,7 pour le long (en_ep124_coatharness) et 1 918 à H+4,7 pour le court (en_ep125_wheeldistance) ; depuis le relevé de 22:35, l'API Instagram ne trouve plus aucun des deux Reels (même erreur que pour un Reel supprimé ; cause non vérifiée). Facebook : 250 vues à H+32,5 pour le long, 2 276 à H+29,5 pour le court. Une paire ne permet aucune conclusion sur la durée.
 
 Go de h : « faisons un test » (6/12 20:20 Bruxelles, juste après la proposition du test de durée). Protocole : `2026-12-06_test_duree_5_contre_5.md`. Règles du jour : recette en vigueur, voix Kore, sons Mixkit, **barre câbles-pince bloquante** (R29), traits codés avant la sortie (R27), créneau 14-20 h (R28).
 

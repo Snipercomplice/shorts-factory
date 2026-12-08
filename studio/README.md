@@ -1,5 +1,7 @@
 # studio : la bibliothèque de scènes
 
+> **État au 8/12/2026 : chaîne en réserve.** Le chemin nominal de la V2 est le film Canvas (`essais/<nom>/film.html`, skill `film-canvas`, recette `editorial/recette.md`) ; cette bibliothèque sert le pilote ép. 143 et la chaîne FR longue (h 8/12 23:17, `docs/refonte_2026-12-08.md`).
+
 **Chaîne fixe (depuis le 30/10)** : pour un épisode flat2d, on n'écrit plus `episode.json` à la main mais `decoupage.json` (format et scènes : [flat2d/SCENES.md](flat2d/SCENES.md)), que `tools/make_episode.py` traduit ; contrôles `tools/lint_episode.py` avant rendu, `tools/qa_video.py` après. Le reste de ce fichier décrit le format de `episode.json` que ces outils produisent.
 
 Un épisode se décrit dans un seul fichier, `episodes/<id>/episode.json`. Pas de code par épisode : on ne touche ni à `studio/` ni aux outils pour produire un nouvel épisode.
@@ -80,7 +82,7 @@ Si un mot est introuvable, `build.mjs` s'arrête et dit lequel.
 | `curve` | `expr` (en x), `x: [min, max]`, `yrange`, `y`, `height`, `x_label`, `y_label`, `markers: [{ x, label, color, at }]` | Courbe qui se trace, avec des repères. |
 | `car` | `x`, `y`, `scale`, `speed`, `air`, `changes: [{ at, speed, air, duration }]` | Voiture de profil sur l'autoroute, flux d'air sur le toit et pression à l'avant. |
 | `holo` | `y`, `scale`, `cam: { yaw, pitch, dist }`, `spin`, `wheels`, `air`, `swirl`, `cold`, `changes: [{ at, yaw, pitch, dist, air, swirl, cold, duration }]`, `highlight: [{ part, at, out, label, lx, ly }]`, `fade` | Voiture « hologramme » filaire en 3D (sans bibliothèque), aux couleurs de la marque. `part` : `body`, `windows`, `wheels`, `engine`, `ac`. Une pièce allumée efface les autres ; `label` la nomme avec un trait. `air` : air sur la caisse, `swirl` : remous par les vitres, `cold` : souffle de la clim. Règle : un objet par plan, une pièce allumée, un fait. |
-| `endcard` | `button`, `next`, `color` | Bouton « ABONNE-TOI » (y=1000) et annonce de la suite (y=1110). |
+| `endcard` | `button`, `next`, `color` | Annonce de la suite (`next`, y=1110). **Ne plus passer `button`** : le bouton « ABONNE-TOI » (y=1000) est un appel générique, interdit par R07 depuis le 17/11 et par la V2 (h 8/12/2026) ; la fin d'un Reel est une promesse de série, une boucle de phrase ou une question (`editorial/recette.md`). |
 | `hud` | `from`, `to`, `prefix`, `unit`, `label`, `at`, `hit_at`, `out`, `y`, `size` | Compteur qui file puis freine pour tomber sur `to` exactement à `hit_at` (impact, pulsation, barre). Pensé pour la scène 3D. |
 | `callout` | `anchor`, `text`, `at`, `out`, `dx`, `dy`, `color` | Étiquette reliée par un trait à une pièce de la voiture 3D (`engine`, `hood`, `window_r`, `dash`, `seats`, `ac`…), qui suit la caméra. |
 

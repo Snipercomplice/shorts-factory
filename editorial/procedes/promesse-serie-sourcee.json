@@ -1,0 +1,31 @@
+{
+ "id": "promesse-serie-sourcee",
+ "nom": "La dernière phrase nomme, par une image, l'objet du prochain épisode déjà accepté par h",
+ "type": "procede",
+ "etapes": [
+  5,
+  7
+ ],
+ "fonction": "Le spectateur a une raison précise de revenir et de s'abonner : il connaît déjà la question du prochain film, et le film suivant la tient.",
+ "quand": "Films 1 à 8 du lot V2. « Tomorrow: » seulement si le film promis a son « ok vidéo » ; « Next: » s'il a son « ok ép. » ; sinon boucle de phrase. Le sujet promis et sa source s'écrivent dans publication.json → serie → suite.",
+ "eviter": "Promettre un sujet que h n'a pas accepté ou un film qui n'existe pas ; sortir ensuite un autre épisode que celui promis ; « follow for more » ou tout appel générique à s'abonner.",
+ "exemples": [
+  "cahier de h : « next: the seat that decides if your airbag fires » (l'objet dit par une image)"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.3,
+  "resume": "Cahier de h du 8/12 (rapport de recherche absent du dépôt, sources non relues) : conseil de plateforme et d'experts. Chez nous, faible : 0,82 abonné pour 1 000 vues sur les 3 Reels à repère de série contre 0,54 sur les 8 d'avant (recalcul du 8/12, Instagram seul). Mesure de la V2 : abonnés pour 1 000 vues, Instagram et Facebook, 8 Reels contre les 8 d'avant ; confirme si le taux double à vues comparables.",
+  "sources": [
+   "docs/refonte_2026-12-08.md",
+   "editorial/recette.md",
+   "editorial/procedes/signature-serie.json"
+  ]
+ },
+ "decision_h": "h 8/12/2026 22:41 Bruxelles « ménage puis la 2 » (le cahier appliqué tel quel) ; 23:17 « Ok design, V2 sur films Canvas »",
+ "statut": "en_test",
+ "maj": "2026-12-08"
+}

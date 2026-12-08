@@ -6,7 +6,7 @@
   2
  ],
  "fonction": "Le spectateur sait sur quoi poser les yeux dès la première image : un objet qu'il reconnaît, assez gros pour être lu au téléphone.",
- "quand": "Ouverture de tout Reel sur un objet de la voiture.",
+ "quand": "Ouverture de tout Reel sur un objet de la voiture. Exigé par la V2 (h 8/12/2026) : à 0 s, l'objet en cause en gros plan dans un vrai lieu, le problème déjà en cours ; le texte du hook s'y pose sans le cacher.",
  "eviter": "Plan large de voiture ou de rue à 0 s ; objet minuscule au milieu d'un décor.",
  "exemples": [
   "pince : la pince gantée sur la borne, plein cadre",
@@ -18,9 +18,10 @@
   "niveau": "nous",
   "effet": "positif",
   "confiance": 0.5,
-  "resume": "Codage aveugle de 72 Reels (23/11, κ 0,72) : 11 gagnants sur 12 l'ont (p = 0,0004, seul trait qui passe la correction pour 20 traits) ; depuis l'ép. 41 : 37 % > 10 k (10/27) contre 6 % (1/17), p = 0,03. Confondu avec l'époque (5/28 avant l'ép. 41, 27/44 après) et lié à la coupe et à la lumière d'objet : probable, pas prouvé.",
+  "resume": "Codage aveugle de 72 Reels (23/11, κ 0,72) : 11 gagnants sur 12 l'ont (p = 0,0004, seul trait qui passe la correction pour 20 traits) ; depuis l'ép. 41 : 37 % > 10 k (10/27) contre 6 % (1/17), p = 0,03. Confondu avec l'époque (5/28 avant l'ép. 41, 27/44 après) et lié à la coupe et à la lumière d'objet : probable, pas prouvé. Relu le 8/12 (mesures/codage_aveugle/croisement.md) : p = 0,031 depuis l'ép. 41 ; c'est le trait le mieux étayé de la V2, à époque égale.",
   "sources": [
-   "recherche/2026-11-23_codage_aveugle_reels.md"
+   "recherche/2026-11-23_codage_aveugle_reels.md",
+   "docs/refonte_2026-12-08.md"
   ]
  },
  "reels": {
@@ -104,5 +105,6 @@
   "codage": "aveugle 23/11, trait « gros_plan_0s », mesures/codage_aveugle/codes.csv"
  },
  "statut": "actif",
- "maj": "2026-11-23"
+ "maj": "2026-12-08",
+ "decision_h": "h 8/12/2026 22:41 Bruxelles « ménage puis la 2 » (le cahier appliqué tel quel) ; 23:17 « Ok design, V2 sur films Canvas »"
 }
