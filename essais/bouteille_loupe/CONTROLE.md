@@ -56,3 +56,9 @@ Sujet : une bouteille d'eau claire laissée au soleil sur le siège concentre la
 | Rythme | 0,8 à-coups, 2,0 sauts /10 s | 10 plans en 48 s, une coupe par phrase-pivot | au niveau |
 
 Barre câbles-pince : au niveau (image au niveau sur la matière ; réserve : contraste de lumière plus faible, deux plans secondaires moins finis).
+
+## v2 (8/12) : mouvement
+h 8/12 16:17 : « si je vois ça je scroll ». Mesure de la v1 (`mesure_forme_reel.py`) : mouvement 0-3 s 0,31, figé 16 %, changements 0,29/s, loin des virales (1,12 / 5 % / 0,92).
+v2 : la bouteille roule dans le cadre dès 0 s, fumée et brûlure dès 0,7 s ; caméra globale (dérive lente + à-coup de cadrage sur chaque mot appuyé et chaque coupe) ; repères dessinés hors caméra.
+Mesure v2 : mouvement 0-3 s 1,48 · part en mouvement 0,95 · figé 0 % · changements 1,21/s · coupes 1,46/10 s. Les trois seuils passent.
+Film : /mnt/project-files/videos/bouteille_loupe/Bouteille_v2.mp4 (47,9 s, même voix et même mix).

@@ -271,11 +271,12 @@ function seatShot(t, o = {}) {
   seatScene(t, o);
   const bx = o.bx || 590, by = o.by || 1230, ang = o.ang === undefined ? -0.38 : o.ang;
   const slide = o.slide || 0;
-  const cx = bx + slide * 120, cy = by + slide * 700;
+  const en = o.enter ? 1 - ss(0, 0.6, t) : 0;
+  const cx = bx + slide * 120 + 560 * en, cy = by + slide * 700 - 300 * en;
   if (slide < 0.98) {
-    const sp = (o.spot === undefined ? 1 : o.spot) * (1 - ss(0.05, 0.3, slide)), fx = bx - 120, fy = by + 165;
+    const sp = (o.spot === undefined ? 1 : o.spot) * (1 - ss(0.05, 0.3, slide)) * (o.enter ? ss(0.6, 0.85, t) : 1), fx = bx - 120, fy = by + 165;
     scorch(fx + 4, fy + 3, 20, o.scorch || 0, 0.5 * (o.scorch || 0), 3);
-    bottle(cx, cy, ang + slide * 0.5, 560, 88, t, { inner: LEA_PERF });
+    bottle(cx, cy, ang + slide * 0.5 + 0.5 * en, 560, 88, t, { inner: LEA_PERF });
     // la lumière qui sort de la bouteille vers le point (dans son ombre)
     g.save(); g.globalCompositeOperation = 'screen';
     g.fillStyle = rad(fx, fy, 0, 120, [[0, `rgba(255,240,200,${0.35 * sp})`], [1, 'rgba(255,240,200,0)']]); g.beginPath(); g.ellipse(fx + 40, fy - 50, 130, 60, ang, 0, TAU); g.fill(); g.restore();
@@ -352,7 +353,7 @@ const PAPER = canvasOf(560, 720, (x) => {
   x.fillStyle = 'rgba(220,90,90,0.4)'; x.fillRect(70, 0, 2, h);
 });
 function fireDeptShot(t) {
-  const T = C[4], u = t - T, z = lerp(1.42, 1.32, ss(0, 5.5, u)), pan = lerp(-20, 20, ss(0, 5.5, u));
+  const T = C[4], u = t - T, z = lerp(1.2, 1.1, ss(0, 5.5, u)), pan = lerp(-20, 20, ss(0, 5.5, u));
   g.save(); g.filter = 'saturate(0.7)'; g.drawImage(BAY_BLUR, -140, -380, 1360, 2420); g.filter = 'none'; g.restore();
   g.save(); g.translate(540 + pan, 1180); g.scale(z, z); g.translate(-540, -1180);
   // table en bois en perspective (trapèze)
@@ -618,11 +619,11 @@ function fingers(t, x, y, a) {
 }
 function slideShot(t) {
   const T = C[7], sl = ss(K.slide - 0.1, K.out - 0.1, t);
-  seatShot(t, { t0: T, z0: 1.3, z1: 1.36, fx: -60, fy: -300, dur: 2.5, slide: sl, hand: () => fingers(t, 700 + sl * 120 + 120, 1110 + sl * 700, ss(T - 0.1, T + 0.3, t)) });
+  seatShot(t, { t0: T, z0: 1.12, z1: 1.18, fx: -50, fy: -240, dur: 2.5, slide: sl, hand: () => fingers(t, 700 + sl * 120 + 120, 1110 + sl * 700, ss(T - 0.1, T + 0.3, t)) });
 }
 
 function shot(t) {
-  if (t < C[0]) return seatShot(t, { t0: 0, z0: 1.42, z1: 1.58, fx: -75, fy: -250, dur: C[0], smokeFrom: 0.6, scorch: ss(2.2, 4.4, t) * 0.5 });
+  if (t < C[0]) return seatShot(t, { t0: 0, z0: 1.18, z1: 1.32, fx: -50, fy: -200, dur: C[0], smokeFrom: 0.7, enter: true, scorch: ss(1.2, 4.4, t) * 0.6 });
   if (t < C[1]) return truckShot(t);
   if (t < C[2]) return opticsShot(t, false);
   if (t < C[3]) return opticsShot(t, true);
@@ -631,7 +632,7 @@ function shot(t) {
   if (t < C[6]) return ovenShot(t);
   if (t < C[7]) return winterShot(t);
   if (t < C[8]) return slideShot(t);
-  return seatShot(t, { t0: C[8], z0: 1.58, z1: 1.42, fx: -75, fy: -250, dur: VOIX.dur - C[8], smokeFrom: -2, scorch: 0.5 });
+  return seatShot(t, { t0: C[8], z0: 1.32, z1: 1.18, fx: -50, fy: -200, dur: VOIX.dur - C[8], smokeFrom: -2, scorch: 0.5 });
 }
 
 function captions(t) {
@@ -652,9 +653,39 @@ function captions(t) {
     x += widths[k] + sp; });
 }
 
+// ------------------------------------------------------------------ caméra d'ensemble (v2, h 8/12 « si je vois ça je scroll ») :
+// mesure du 8/12 : mouvement 0-3 s 0,31 contre 1,12 chez les virales, 16 % d'image figée. Le plan est dessiné hors écran puis
+// posé avec une caméra qui ne s'arrête jamais (deux sinus par axe) et une impulsion (petit panoramique ou zoom sec) à chaque
+// temps fort de la voix, environ une par seconde, plus une à chaque coupe.
+const BEATS = (() => { const b = [0.0]; const pick = MOTS.map(m => m[0]);
+  const cuts = C.slice(); let last = 0;
+  pick.forEach((w, i) => { const isCut = cuts.some(c => Math.abs(c - w) < 0.05), long = MOTS[i][1] - MOTS[i][0] >= 0.28;
+    if (isCut || (w - last >= 0.95 && long) || w - last >= 1.4) { b.push(Math.max(0, w - 0.06)); last = w; } });
+  return b; })();
+function camAt(t) {
+  let px = 0, py = 0, pz = 0;
+  BEATS.forEach((b, i) => { const p = ss(b, b + 0.26, t); if (p <= 0) return;
+    const sg = i % 2 ? -1 : 1, kind = i % 3;
+    if (kind === 0) pz += sg * 0.06 * p; else if (kind === 1) px += sg * 70 * p; else py += sg * 70 * p; });
+  // les sommes alternées restent bornées : on les ramène autour de zéro
+  const nb = BEATS.filter(b => b <= t).length;
+  return { x: 45 * Math.sin(0.9 * t) + 25 * Math.sin(2.3 * t + 1) + px - (nb % 2 ? 0 : 0),
+           y: 70 * Math.sin(0.7 * t + 2) + 30 * Math.sin(1.9 * t) + py,
+           z: 1.3 + 0.03 * Math.sin(0.5 * t) + pz, r: 0.006 * Math.sin(1.1 * t) };
+}
+const OFF = canvasOf(1080, 1920, () => {}), OFFG = OFF.getContext('2d'), MAIN = g;
+const LABELS = []; const label0 = label;
+label = function (s, y, a) { LABELS.push([s, y, a]); };
 window.draw = function (t) {
+  g = OFFG; LABELS.length = 0;
   g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
   shot(t);
+  g = MAIN;
+  const k = camAt(t);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+  g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.translate(540 + k.x, 960 + k.y); g.rotate(k.r); g.scale(k.z, k.z); g.translate(-540, -960); g.drawImage(OFF, 0, 0); g.restore();
+  LABELS.forEach(([s, y, a]) => label0(s, y, a));
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   g.fillStyle = rad(540, 900, 650, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(10,4,0,0.45)']]); g.fillRect(0, 0, 1080, 1920);
   captions(t);
