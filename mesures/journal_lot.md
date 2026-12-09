@@ -1,6 +1,6 @@
 # Journal du lot de la V2 (généré par tools/lot.py --ecrire, ne pas éditer)
 
-Mis à jour 2026-12-09T02:40+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
+Mis à jour 2026-12-09T08:32+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
 
 **État du verdict.** Le lot n'a pas commencé : aucun film V2 sorti hors pilotes.
 
