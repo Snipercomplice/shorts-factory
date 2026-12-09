@@ -1,0 +1,55 @@
+{
+ "ok": false,
+ "note_sur_10": 4,
+ "resume": "Sujet rejeté : enjeu trop faible (aucun danger direct, coût non chiffré) et total de la grille insuffisant (7/12 avec E < 2).",
+ "non_examine": [
+  "Rendu visuel de l'animation 2D",
+  "Rythme audio et doublage anglophone"
+ ],
+ "ecart_reference": "Les Shorts viraux d'astuces auto (ChrisFix, The Car Care Nut) mettent toujours en avant une perte financière chiffrée majeure (ex: devoir remplacer toute la vitre arrière) ou une astuce de réparation visuelle immédiate.",
+ "prevision": {
+  "pct_regarde": 38,
+  "partages_pm": 0.4
+ },
+ "p0": [
+  {
+   "plan": 0,
+   "probleme": "Enjeu trop faible (E = 1) : il n'y a ni danger de sécurité immédiat, ni risque de panne immobilisante, ni coût financier chiffré et vérifié.",
+   "correction": "Chiffrer précisément le coût de remplacement de la lunette arrière ou orienter le sujet sur une panne à enjeu sécuritaire/financier plus lourd.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "Source primaire incomplète : l'auteur reconnaît lui-même que la notice Kia n'explicite pas qu'une ligne coupée laisse une bande givrée spécifique (déduction non sourcée).",
+   "correction": "Fournir une source technique valide prouvant la rupture du circuit par grattage manuel et ses conséquences exactes.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 7/12, E < 2",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [],
+ "grille": {
+  "S": 2,
+  "E": 1,
+  "D": 2,
+  "I": 2,
+  "H": 2,
+  "total": 7
+ },
+ "tests": {
+  "montrer_telephone": false,
+  "raton_paie": true,
+  "pourquoi": "Une simple bande non dégivrée n'est pas un désastre suffisant pour qu'un spectateur sorte son téléphone et le montre à un ami."
+ },
+ "fausse_intuition": "L'intérieur de la lunette arrière se gratte et s'essuie exactement comme n'importe quelle autre vitre du véhicule.",
+ "destinataire": "Un conducteur qui gratte régulièrement le givre à l'intérieur ou retire des vignettes à la lame.",
+ "meilleur_angle": "Raconter l'histoire sous l'angle du remplacement complet de la vitre arrière à 600$ pour une simple vignette décollée au cutter.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:14:56Z"
+ }
+}

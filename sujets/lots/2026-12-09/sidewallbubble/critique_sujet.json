@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "note_sur_10": 8,
+ "resume": "Sujet pertinent et très visuel sur l'hernie de pneu, validé par Michelin, avec un fort enjeu de sécurité malgré la proximité avec l'épisode 61.",
+ "non_examine": [
+  "Animation exacte de la rupture des câbles internes",
+  "Texte exact de la voix off"
+ ],
+ "ecart_reference": "Les Shorts ultra-viraux de type Zack D. Films montrent la rupture de la structure interne en coupe 3D écorchée dès les 3 premières secondes.",
+ "prevision": {
+  "pct_regarde": 52,
+  "partages_pm": 1.8
+ },
+ "p0": [],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Proximité thématique avec l'épisode 61 (éclatement de pneu).",
+   "correction": "Axer le récit sur la structure interne irréparable et le pouce qui appuie plutôt que sur la perte de contrôle du véhicule.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 3,
+  "D": 2,
+  "I": 3,
+  "H": 3,
+  "total": 10
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "Tout le monde identifie la bosse sur le pneu et le danger d'un éclatement à haute vitesse est immédiat."
+ },
+ "fausse_intuition": "Penser qu'une hernie sur le flanc est une simple bulle de surface qu'on peut réparer comme une crevaison ou surveiller.",
+ "destinataire": "Un conducteur qui a frotté un trottoir et roule avec un pneu déformé sans s'en inquiéter.",
+ "meilleur_angle": "Démarrer sur le geste d'appuyer avec le pouce sur la bosse pour montrer qu'en dessous, les nymphes/câbles de carcasse sont définitivement rompus.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:14:36Z"
+ }
+}

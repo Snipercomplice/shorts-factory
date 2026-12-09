@@ -1,0 +1,62 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "resume": "Sujet utile et très partageable, mais l'image d'ouverture proposée réutilise le cadrage de voyant dans l'habitacle refusé le 3/12 et frôle l'épisode 64.",
+ "non_examine": [
+  "rendu de l'animation 2D",
+  "jeu vocal du raton"
+ ],
+ "ecart_reference": "Les Shorts mécaniques viraux montrent l'impact physique immédiat (catalyseur au rouge / essence imbrûlée qui explose dans le pot) dès la première seconde plutôt qu'un cadre fixe sur le tableau de bord.",
+ "prevision": {
+  "pct_regarde": 42,
+  "partages_pm": 1.8
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "L'image d'ouverture à 0s repose sur un voyant éclairé au tableau de bord, cadrage formellement refusé par h le 3/12 (petit objet éclairé dans un habitacle sombre, pas immédiatement compréhensible sans le son).",
+   "correction": "Ouvrir directement sur la voiture du raton qui secoue violemment et fume à l'échappement sur la voie rapide avec le voyant qui clignote en incrustation géante.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 9/12",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Voisin direct de l'épisode 64 (oilquiz : 'steady, it means...'), ce qui risque une impression de redite sur les voyants.",
+   "correction": "Axer tout le film sur la différence visuelle immédiate fixe vs clignotant et la destruction du catalyseur en 30 secondes, sans re-tester les autres voyants.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 1,
+   "probleme": "La perte financière n'est pas chiffrée dans la fiche ('non chiffré'). Le coût d'un catalyseur détruit (1 000 à 2 500 $) doit être explicité.",
+   "correction": "Chiffrer le remplacement du catalyseur et le remorquage d'urgence dans le script.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 2,
+  "D": 3,
+  "I": 2,
+  "H": 2,
+  "total": 9
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "Tout le monde connaît quelqu'un qui roule avec le voyant moteur allumé depuis un mois, mais l'ouverture en habitacle sombre enfreint la règle de cadrage."
+ },
+ "fausse_intuition": "Un voyant moteur qui clignote est juste une mise en garde un peu plus urgente pour le prochain entretien.",
+ "destinataire": "Le proche ou collègue qui roule avec le voyant moteur allumé depuis des semaines en disant 'ça roule très bien'.",
+ "meilleur_angle": "Partir de l'essence imbrûlée qui s'accumule et détruit le catalyseur à 1 000 °C en quelques kilomètres quand le voyant se met à clignoter.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:15:12Z"
+ }
+}

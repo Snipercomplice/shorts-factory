@@ -1,0 +1,55 @@
+{
+ "ok": false,
+ "note_sur_10": 5,
+ "resume": "Idée intéressante sur un geste hivernal quotidien, mais le sujet est fragilisé par la rareté de l'accident (double verrouillage de sécurité) et des consignes constructeurs contradictoires selon les matériaux du capot.",
+ "non_examine": [
+  "Taux d'échec effectif du cran de sécurité secondaire en conditions réelles"
+ ],
+ "ecart_reference": "Les vidéos virales de mécanique (ChrisFix) montrent le mécanisme du crochet en gros plan sous le capot en coupe plutôt qu'une simple démonstration de surface.",
+ "prevision": {
+  "pct_regarde": 41,
+  "partages_pm": 0.8
+ },
+ "p0": [
+  {
+   "plan": 0,
+   "probleme": "Score total S+E+D+I inférieur à 10 (8/12). L'enjeu repose sur un risque majeur mais extrêmement rare en pratique du fait du second cran mécanique et des témoins de tableau de bord modernes.",
+   "correction": "Pivoter sur un enjeu aux conséquences plus directes et systématiques ou trouver un chiffre/preuve tangible sur l'échec du verrouillage.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 8/12",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 0,
+   "probleme": "La méthode conseillée (lâcher de 30 cm) varie selon les véhicules : sur certains capots récents en aluminium ou fibre de verre, lâcher de haut ou appuyer fort peut déformer la tôle.",
+   "correction": "Centrer l'astuce uniquement sur le geste de vérification universel (tirer vers le haut après fermeture) plutôt que sur la manière de le faire tomber.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 2,
+  "D": 2,
+  "I": 2,
+  "H": 2,
+  "total": 8
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "Le raton vit la situation (lave-glace) et paie la mauvaise fermeture sur la voie rapide, mais le danger reste théorique sur la plupart des voitures à cause du verrou de sécurité."
+ },
+ "fausse_intuition": "Refermer le capot en le posant puis en appuyant dessus pour ne pas abîmer la carrosserie.",
+ "destinataire": "Un conducteur qui vient d'ouvrir son capot pour remettre du lave-glace en hiver.",
+ "meilleur_angle": "Axer le sujet sur la vérification systématique (le test de traction vers le haut) plutôt que sur le lâcher de 30 cm qui dépend du modèle de voiture.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:14:09Z"
+ }
+}
