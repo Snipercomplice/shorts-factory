@@ -11,6 +11,7 @@ Une règle non rattachée à un contrôle n'est pas appliquée : ce script est c
   python3 tools/verrou_regles.py --exports essais/<nom> export.mp4…            # empreintes des exports au reçu (export.sh)
   python3 tools/verrou_regles.py --sans-verrou essais/<nom> "raison" "accord"  # reçu d'un export parti sans verrou (export.sh)
   python3 tools/verrou_regles.py --chaine-fixe <id>           # 0 si l'épisode est nommé dans config → verrou_sortie.chaine_fixe
+  python3 tools/verrou_regles.py --duree <id> <vidéo>         # note la durée du film dans mesures/durees_reels.csv (tools/export.sh le fait)
                                                               # (studio/produce.sh et export.sh CHAINE_FIXE=1 : seul cas où la
                                                               # chaîne fixe, en réserve, encode un Reel ; il repasse « sortie »)
   python3 tools/verrou_regles.py --essai                      # chaque règle sait refuser (tools/essai_verrou.py)
@@ -41,7 +42,11 @@ reperes.film.fenetres ; les mots et la durée dans reperes.film.
 Le reçu : un film qui passe l'export laisse essais/<nom>/verrou_export.json (empreintes de film.html et de
 timeline.json, accords, puis empreintes des exports). La sortie le relit : un film sans reçu, ou changé depuis, ne sort
 pas. La sortie applique aussi le rythme de config/publication.json → rythme (une sortie par jour de Bruxelles) et la
-baisse (config → baisse : une sortie tous les 2 jours quand elle est déclenchée, calculée sur les films V2 seuls).
+baisse (config → baisse : une sortie tous les 2 jours quand elle est déclenchée, calculée sur les films V2 seuls), et
+exige les pronostics écrits avant la sortie : statut.json → pronostic_claude et pronostic_h commencent chacun par une
+bande de editorial/en_vigueur.json → reperes.mesure.bandes_pronostic (« 3-10 k : raison ») ; si h n'en donne pas,
+pronostic_h dit « non donné (demandé le <date> <heure>) ». R27 exige la ligne de codage de la V2 (pause de prédiction,
+type de hook, type de fin, promesse et sa source) et refuse une fin codée qui n'est pas celle de publication.json.
 Les outils de publication appellent refus_sortie() avant d'envoyer : un épisode dont publish_at est postérieur à
 config → verrou_sortie.depuis ne part pas tant que la sortie le refuse ; le motif s'écrit dans statut.json →
 verrou_sortie.
@@ -108,6 +113,17 @@ def date_heure(texte):
 def accord_ecrit(texte):
     """Vrai si le texte est un accord daté de h : date, heure et ses mots entre « »."""
     return date_heure(texte) and bool(re.search(r"«\s*\S[^»]*»", str(texte or "")))
+
+
+def bande_pronostic(texte, bandes):
+    """La bande par laquelle un pronostic commence (« 3-10 k : raison »), parmi celles de reperes.mesure.bandes_pronostic ;
+    None sinon. Une bande citée plus loin dans la phrase (« P(> 10 k) = 30 % ») n'est pas un pronostic en bande."""
+    t = str(texte or "").strip().lstrip("«\"' ").lower().replace("\u202f", " ").replace("\xa0", " ")
+    for b in bandes or []:
+        motif = r"\s*".join(re.escape(x) for x in re.sub(r"\s+", "", b.lower()))
+        if re.match(motif + r"(?![a-z0-9])", t):
+            return b
+    return None
 
 
 def _instant(z):
@@ -536,10 +552,23 @@ def c_r26(film):
 
 
 def c_r27(film):
+    """La dernière ligne codée pour ce dossier porte les colonnes de la V2, et la fin codée est celle de publication.json."""
+    import codage_prealable as CP
     codes, nom = os.path.join(film.racine, "mesures", "codage_prealable.csv"), os.path.basename(film.F or "")
-    if os.path.exists(codes) and any(l.get("dossier") == nom for l in csv.DictReader(open(codes, encoding="utf-8"))):
-        return []
-    return [f"traits non codés avant la sortie (python3 tools/codage_prealable.py ajouter <episode> essais/{nom} …)"]
+    ls = [l for l in csv.DictReader(open(codes, encoding="utf-8")) if l.get("dossier") == nom] if os.path.exists(codes) else []
+    if not ls:
+        return [f"traits non codés avant la sortie (python3 tools/codage_prealable.py ajouter <episode> essais/{nom} …)"]
+    l, out = ls[-1], []
+    vides = [c for c in CP.TRAITS[:4] + CP.V2 if not (l.get(c) or "").strip()]
+    if vides:
+        return [f"codage incomplet pour un film de la V2, colonnes vides : {', '.join(vides)} (python3 tools/codage_prealable.py ajouter …)"]
+    if l["pause_prediction"] not in ("o", "n") or l["type_hook"] not in CP.HOOKS or l["type_fin"] not in CP.FINS:
+        out.append(f"codage : pause_prediction « {l['pause_prediction']} », type_hook « {l['type_hook']} » ou type_fin « {l['type_fin']} » hors des valeurs admises")
+    ecrit = CP.fin_ecrite(film.id(), film.racine) if film.id() else None
+    if ecrit and (ecrit[:2] != (l["type_fin"], l["promesse_serie"]) or (ecrit[2] and ecrit[2] != l["source_promesse"])):   # source absente : R30 le dit
+        out.append(f"fin codée avant la sortie ({l['type_fin']}, {l['promesse_serie']}) différente de publication.json → serie.suite "
+                   f"({ecrit[0]}, {ecrit[1]}) : recoder avant la sortie, la ligne d'avant reste au fichier")
+    return out
 
 
 def c_r28(film):
@@ -718,6 +747,21 @@ def baisse(film):
     return True, "baisse déclenchée : " + detail
 
 
+def c_pronostics(film):
+    """Avant la sortie, une bande chacun dans statut.json : pronostic_claude toujours ; pronostic_h, ou « non donné »
+    avec la date et l'heure de la demande (le pronostic de h ne se devine pas et ne retient pas un film qu'il a validé)."""
+    bandes = (((charger(os.path.join(film.racine, "editorial", "en_vigueur.json"), {}) or {}).get("reperes") or {}).get("mesure") or {}).get("bandes_pronostic")
+    if not bandes:
+        return ["editorial/en_vigueur.json → reperes.mesure.bandes_pronostic absent : refusé par défaut"]
+    out, liste = [], ", ".join(bandes)
+    if not bande_pronostic(film.statut.get("pronostic_claude"), bandes):
+        out.append(f"statut.json → pronostic_claude ne commence pas par une bande ({liste}) : le pronostic s'écrit avant la sortie")
+    h = str(film.statut.get("pronostic_h") or "")
+    if not bande_pronostic(h, bandes) and not (re.match(r"\s*non donné", h, re.I) and date_heure(h)):
+        out.append(f"statut.json → pronostic_h ne commence pas par une bande ({liste}) ; si h n'en donne pas : « non donné (demandé le <date> <heure>) »")
+    return out
+
+
 def c_rythme(film):
     cfg, t = film.config.get("rythme") or {}, _instant(film.statut.get("publish_at"))
     if not t:
@@ -807,7 +851,7 @@ def verifier_sortie(episode, video=None, racine=RACINE):
     if not film.statut:
         return [f"{film.nom()}/statut.json absent ou illisible"], film
     manque = _appliquer(film, "sortie")
-    for nom, c in (("reçu", c_recu), ("rythme", c_rythme)):
+    for nom, c in (("reçu", c_recu), ("rythme", c_rythme), ("pronostics", c_pronostics)):
         try:
             manque += [m if m.startswith(nom) else f"{nom} : {m}" for m in c(film)]
         except Exception as ex:
@@ -832,6 +876,21 @@ def refus_sortie(episode, video=None, racine=RACINE):
         return verifier_sortie(episode, video, racine)[0]
     except Exception as ex:
         return [f"verrou de sortie en panne ({type(ex).__name__} : {ex}) : rien ne part"]
+
+
+def noter_duree(eid, video, racine=RACINE):
+    """Durée du film exporté → mesures/durees_reels.csv, seul endroit où elle s'écrit : la part regardée (durée moyenne
+    regardée / durée) en dépend, et la vidéo n'est plus là quand les relevés arrivent. → durée en secondes."""
+    d = round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).decode().strip()), 1)
+    f = os.path.join(racine, "mesures", "durees_reels.csv")
+    lignes = {l["episode"]: l["duree_s"] for l in csv.DictReader(open(f, encoding="utf-8"))} if os.path.exists(f) else {}
+    lignes[eid] = d
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, "w", newline="", encoding="utf-8") as h:
+        w = csv.writer(h)
+        w.writerow(["episode", "duree_s"])
+        w.writerows((k, lignes[k]) for k in sorted(lignes))
+    return d
 
 
 def noter_refus(episode, motifs):
@@ -901,6 +960,20 @@ def main(argv):
         r["exports"] = {**(r.get("exports") or {}), **{os.path.basename(f): sha256(f) for f in argv[2:]}}
         json.dump(r, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"reçu : {len(argv) - 2} export(s) noté(s) dans {chemin} (à committer avec le film)")
+        eid, video = Film(dossier=argv[1].rstrip("/")).id(), next((f for f in argv[2:] if "Instagram" in os.path.basename(f)), (argv[2:] or [None])[0])
+        if eid and video:
+            try:
+                print(f"durée : {eid} {noter_duree(eid, video)} s dans mesures/durees_reels.csv (à committer avec le film)")
+            except Exception as ex:   # noqa: BLE001 (une durée non notée ne retient pas l'export : la part regardée dira « non relevé »)
+                print(f"AVERTISSEMENT : durée non notée ({type(ex).__name__} : {ex})")
+        else:
+            print("AVERTISSEMENT : durée non notée (épisode du film introuvable : mesures/codage_prealable.csv ou statut.json → controle)")
+        return 0
+    if argv[0] == "--duree":
+        if len(argv) < 3 or not os.path.isfile(argv[2]):
+            print("usage : --duree <id d'épisode> <vidéo exportée>")
+            return 1
+        print(f"durée : {argv[1]} {noter_duree(argv[1], argv[2])} s dans mesures/durees_reels.csv (à committer avec le film)")
         return 0
     if argv[0] == "--sans-verrou":
         dossier, raison, acc = argv[1].rstrip("/"), (argv[2:3] or [""])[0], (argv[3:4] or [""])[0]

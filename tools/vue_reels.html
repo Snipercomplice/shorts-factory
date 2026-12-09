@@ -37,6 +37,7 @@ th { font: 600 10.5px/1 var(--text); letter-spacing: .06em; text-transform: uppe
 th:nth-child(2), td:nth-child(2) { text-align: left; }
 td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: top; }
 td.rang { color: var(--muted); width: 1.2em; padding-right: 0; }
+tr.detail td { border-top: 0; padding-top: 0; text-align: left; white-space: normal; }
 td.nom { white-space: normal; min-width: 0; }
 .nom b { font-weight: 600; }
 .bar { height: 3px; border-radius: 2px; background: var(--accent); margin-top: 4px; opacity: .85; }
@@ -54,19 +55,24 @@ td.nom { white-space: normal; min-width: 0; }
 .pips { display: flex; gap: 3px; flex-wrap: wrap; }
 .pip { width: 9px; height: 9px; border-radius: 2px; background: var(--line); }
 .pip.on { background: var(--accent); }
+.pip.perce { background: var(--ok); }
+.etat { font-size: 13px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 6px; }
+.etat b { font-weight: 600; }
+.etat .l { display: grid; grid-template-columns: 14px 1fr; gap: 6px; color: var(--muted); }
+.etat .l::before { content: ""; width: 6px; height: 6px; margin-top: 6px; border-radius: 1px; background: var(--line); }
 .hyp { font-size: 13px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); }
 .hyp b { color: var(--accent); }
 ul.regles { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 ul.regles li { display: grid; grid-template-columns: 14px 1fr; gap: 6px; font-size: 13px; }
 ul.regles li::before { content: ""; width: 6px; height: 6px; margin-top: 6px; border-radius: 1px; background: var(--accent); }
 footer { font-size: 11.5px; color: var(--muted); }
-@media (max-width: 420px) { td, th { padding-left: 6px; padding-right: 6px; } .tile .v { font-size: 18px; } }
+@media (max-width: 420px) { td, th { padding-left: 5px; padding-right: 5px; } th { letter-spacing: .02em; } .tile .v { font-size: 18px; } }
 </style>
 
 <div class="wrap">
   <header>
     <div>
-      <div class="eyebrow">Under the Hood · Instagram</div>
+      <div class="eyebrow">Under the Hood · Instagram et Facebook</div>
       <h1>Tableau des Reels</h1>
       <div class="fresh" id="fresh"><span class="dot"></span><span id="fresh-t">…</span></div>
     </div>
@@ -84,9 +90,11 @@ footer { font-size: 11.5px; color: var(--muted); }
   </section>
 
   <section>
-    <h2>En vigueur</h2>
+    <h2>Lot de la V2</h2>
     <div class="tiles" id="tiles"></div>
   </section>
+
+  <div class="etat" id="etat"></div>
 
   <div class="hyp" id="hyp"></div>
   <ul class="regles" id="regles"></ul>
@@ -102,18 +110,23 @@ const fmtAge = h => h == null ? "—" : h < 48 ? "H+" + Math.round(h) : "J+" + M
 const heure = iso => new Date(iso.replace(/\+00:00$/, "Z")).toLocaleString("fr-FR", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+const pm = v => v == null ? "—" : v.toFixed(1).replace(".", ",");
+const pc = v => v == null ? '<span class="sub">—</span>' : Math.round(v) + " %";
+
 function table(el, rows, rang) {
-  const max = Math.max(...rows.map(r => r.vues || 0), 1);
-  el.innerHTML = `<thead><tr><th></th><th>Reel</th><th>Vues</th><th>% vu</th><th>Part. ‰</th></tr></thead><tbody>` +
+  const fort = r => Math.max(r.vues || 0, r.vues_fb || 0);
+  const max = Math.max(...rows.map(fort), 1);
+  el.innerHTML = `<thead><tr><th></th><th>Reel</th><th>IG</th><th>FB</th><th>% vu</th><th>Abandon</th></tr></thead><tbody>` +
     rows.map((r, i) => `<tr>
       <td class="rang">${rang ? i + 1 : ""}</td>
-      <td class="nom"><b>${esc(r.nom)}</b>${r.gel ? '<span class="chip">gel</span>' : ""}
-        <div class="sub">${rang ? "à " + fmtAge(r.age_h) : (r.sortie ? "sorti " + heure(r.sortie) : "") + (r.age_h != null ? " · relevé à " + fmtAge(r.age_h) : "")}</div>
-        ${rang ? `<div class="bar" style="width:${Math.max(2, 100 * (r.vues || 0) / max).toFixed(1)}%"></div>` : ""}</td>
-      <td class="vues">${fmtN(r.vues)}</td>
-      <td>${r.pct == null ? '<span class="sub">—</span>' : r.pct + " %"}</td>
-      <td class="${r.part_pm >= 3 ? "hi" : ""}">${r.part_pm == null ? '<span class="sub">—</span>' : r.part_pm.toFixed(1).replace(".", ",")}</td>
-    </tr>`).join("") + "</tbody>";
+      <td class="nom"><b>${esc(r.nom)}</b>
+        <div class="sub">${rang ? "à " + fmtAge(r.age_h) : (r.sortie ? "sorti " + heure(r.sortie) : "") + (r.age_h != null ? " · relevé à " + fmtAge(r.age_h) : "")}</div></td>
+      <td class="vues${r.vues >= D.lot.percee_vues ? " hi" : ""}">${fmtN(r.vues)}</td>
+      <td class="vues${r.vues_fb >= D.lot.percee_vues ? " hi" : ""}">${fmtN(r.vues_fb)}</td>
+      <td class="${r.pct > D.lot.retention.part_regardee_min ? "hi" : ""}">${pc(r.pct)}</td>
+      <td class="${r.abandon != null && r.abandon < D.lot.retention.abandon_3s_max ? "hi" : ""}">${pc(r.abandon)}</td>
+    </tr><tr class="detail"><td></td><td colspan="5"><span class="sub">Pour 1 000 touchés : ${pm(r.part_pm)} partages · ${pm(r.enr_pm)} enreg. · ${pm(r.likes_pm)} likes · ${pm(r.com_pm)} com.</span>
+        ${rang ? `<div class="bar" style="width:${Math.max(2, 100 * fort(r) / max).toFixed(1)}%"></div>` : ""}</td></tr>`).join("") + "</tbody>";
 }
 
 function rendu() {
@@ -123,22 +136,36 @@ function rendu() {
   const f = document.getElementById("fresh");
   f.classList.toggle("stale", min == null || min > 1560);
   document.getElementById("fresh-t").textContent = rel
-    ? `Relevé IG ${heure(D.releve)} · il y a ${min < 90 ? min + " min" : Math.round(min / 60) + " h"}` : "Aucun relevé";
-  document.getElementById("abo").innerHTML = D.abonnes ? `${D.abonnes}<small>abonnés</small>` : "";
+    ? `Relevé ${heure(D.releve)} · il y a ${min < 90 ? min + " min" : Math.round(min / 60) + " h"}` : "Aucun relevé";
+  const A = D.abonnes_par || {}, ig = A.instagram, fb = A.facebook;
+  document.getElementById("abo").innerHTML = (ig || fb)
+    ? `${ig ? ig.n.toLocaleString("fr-FR") : "—"} · ${fb ? fb.n.toLocaleString("fr-FR") : "—"}<small>abonnés Instagram · Facebook</small>` : "";
   table(document.getElementById("top"), D.top, true);
   table(document.getElementById("recents"), D.recents, false);
-  const g = D.gel, r = D.rythme;
+  const L = D.lot, r = D.rythme, S = L.seuils;
+  const pips = Array.from({ length: L.taille }, (_, i) => {
+    const film = L.films[i];
+    return `<span class="pip${film ? (film.percee === true ? " perce" : " on") : ""}"${film ? ` title="${esc(film.nom)}"` : ""}></span>`;
+  }).join("");
   document.getElementById("tiles").innerHTML = `
-    <div class="tile"><span class="k">Gel</span><span class="v">${g.n}/${g.taille}</span>
-      <div class="pips">${Array.from({ length: g.taille }, (_, i) => `<span class="pip${i < g.n ? " on" : ""}"></span>`).join("")}</div></div>
+    <div class="tile"><span class="k">Films sortis</span><span class="v">${L.sortis}/${L.taille}</span>
+      <div class="pips">${pips}</div>${L.pilotes ? `<span class="d">${L.pilotes} pilote(s) à part</span>` : ""}</div>
+    <div class="tile"><span class="k">Percées</span><span class="v">${L.percees}/${L.juges}</span>
+      <span class="d">${fmtN(L.percee_vues)} vues à H+24, IG ou FB. Confirmée à ${S.confirme}, arrêt si ${S.arret_percees} ou moins sur ${S.arret_sur}</span></div>
     <div class="tile"><span class="k">Aujourd'hui</span><span class="v${r.n > r.max ? " over" : ""}">${r.n}/${r.max}</span>
-      <span class="d">Reels publiés, journée de New York (max ${r.max})</span></div>
-    <div class="tile"><span class="k">&gt; 100 k</span><span class="v">${g.n100k}/${g.n}</span><span class="d">${esc(D.objectif)}</span></div>`;
+      <span class="d">Reel publié, jour de ${r.fuseau === "Europe/Brussels" ? "Bruxelles" : esc(r.fuseau)}</span></div>`;
+  const C = L.compte, R = L.retention, taux = x => x && x.pm_vues != null ? x.pm_vues.toFixed(2).replace(".", ",") : "—";
+  document.getElementById("etat").innerHTML = `<div><b>Verdict</b> · ${esc(L.phrase)}.</div>
+    <div class="l"><span>Rétention tenue (abandon sous ${R.abandon_3s_max} %, plus de ${R.part_regardee_min} % vu) : ${L.tiennent} film(s). Médianes du compte à battre : ${C.part_regardee} % vu, ${C.abandon_3s} % d'abandon.</span></div>
+    <div class="l"><span>Abonnés pour 1 000 vues, compte entier : Instagram ${taux(ig)}, Facebook ${taux(fb)}.</span></div>
+    <div class="l"><span>Passages outre du verrou depuis la V2 : ${L.passages_outre}. Rythme : ${esc(L.baisse)}.</span></div>
+    ${L.tardives ? `<div class="l"><span>Percées venues après H+24, hors verdict : ${L.tardives}.</span></div>` : ""}`;
   document.getElementById("hyp").innerHTML = `<b>Hypothèse en test</b> · ${esc(D.hypothese)}`;
   document.getElementById("regles").innerHTML = D.regles.map(x => `<li>${esc(x)}</li>`).join("");
   document.getElementById("pied").textContent =
-    `Vues au dernier relevé de chaque Reel (H+ = heures après la sortie IG, J+ = jours). % vu = durée moyenne / durée de la vidéo. Partages pour mille comptes touchés. ` +
-    `${g.texte[0].toUpperCase() + g.texte.slice(1)}. Règles au ${D.regles_maj.split("-").reverse().join("/")}. Page générée ${heure(D.genere)}.`;
+    `Vues au dernier relevé de chaque Reel, Instagram et Facebook (H+ = heures après la sortie IG, J+ = jours) ; classement sur le plus haut des deux. ` +
+    `% vu = durée moyenne regardée / durée de la vidéo. Abandon = vues quittées dans les 3 premières secondes. ‰ = pour mille comptes touchés sur Instagram. ` +
+    `En vert : au-dessus du seuil de percée ou des repères de rétention. Règles au ${D.regles_maj.split("-").reverse().join("/")}. Page générée ${heure(D.genere)}.`;
 }
 rendu();
 setInterval(rendu, 60000);
