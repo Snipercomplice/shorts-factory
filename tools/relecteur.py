@@ -18,11 +18,17 @@ Usage (appelé par tools/export.sh après l'encodage, sur Nom_Instagram.mp4) :
   et l'id du fil fabricant). Le film part chez h seulement avec ce RELECTURE.md, et ce qui a été corrigé ou la réponse
   du fabricant. Jamais relire son propre film.
   --dossier-partage DOSSIER : autre emplacement que /mnt/project-files/relectures/<nom>/ (hors projet).
+Refonte V2 (8/12/2026) : le même fil séparé rend aussi le verdict du film que le verrou de sortie exige (R02 dessin,
+R29 barre à trois gagnants : tools/verrou_regles.py). Le dossier reçoit verdict_film_gabarit.json, avec l'empreinte
+SHA-256 du film déjà remplie ; le relecteur y écrit son nom de fil, la date et ses verdicts, et l'enregistre sous
+verdict_film.json. Le fil fabricant le recopie tel quel dans essais/<nom>/ : un verdict qu'il aurait écrit lui-même
+(même nom que la ligne « Fil fabricant » de CONTROLE.md) est refusé. Le brief liste aussi les secondes que le film
+déclare dans timeline.json (hook, relances, pauses, payoff, ouverture), pour que le relecteur les confronte à l'image.
 Aide hors chaîne : --gemini fait relire le film par Gemini via le proxy (son entendu, coût Claude ≈ 0) ; au test du 23/11
 les modèles lite n'ont rien vu (0/3) et les bons modèles étaient hors quota dès 11 h. Code 0 = aucun grave, 1 = grave,
 3 = pas relu. Clé : en-tête x-goog-api-key injecté par le proxy (GEMINI_API_KEY ailleurs). Modèles : JUGE_MODELES.
 """
-import argparse, base64, shutil, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import argparse, base64, hashlib, shutil, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 # Pas de modèle « lite » : au test à rebours du 23/11, ils n'ont vu aucun des défauts (0/3) ; mieux vaut « PAS RELU ».
 MODELS = os.environ.get("JUGE_MODELES", "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash,"
@@ -213,8 +219,44 @@ POINTS = """
 """
 
 
-def pour_claude(film, dossier, sources="", legende=""):
-    """Prépare la matière d'un agent Claude neuf : planches horodatées à 2 i/s, relevé du son par demi-seconde, brief."""
+VERDICT = """
+## Verdict du film (verrou de sortie, règles R02 et R29)
+Après RELECTURE.md, rends le verdict que le verrou de sortie exige. Demande au fil fabricant les chemins de trois
+Reels gagnants de formes différentes, choisis parce qu'ils ressemblent à CE Reel, parmi : pince, garage, volant,
+cle_morte, buee. Regarde-les côte à côte avec ce film (mêmes planches à 2 images par seconde, même relevé du son).
+- R02, le dessin : « au niveau » ou « en dessous » des trois gagnants.
+- R29, la barre : pour l'image, pour le son et pour le rythme, « au niveau » ou « en dessous ». Un seul volet en
+  dessous retient la sortie : dis lequel et pourquoi dans RELECTURE.md.
+Ouvre `verdict_film_gabarit.json`, écris ton nom de fil dans « fil », la date et l'heure dans « date », tes verdicts,
+les trois gagnants dans « gagnants », et enregistre-le sous `verdict_film.json` dans ce dossier. Ne change pas
+« fichiers » : c'est l'empreinte du film que tu as vu, le verrou refuse un verdict rendu sur un autre fichier.
+Tu juges ; tu ne corriges pas le film et tu ne ménages pas son auteur.
+"""
+
+
+def declare(film_dossier):
+    """Ce que le film déclare dans son timeline.json (événements du verrou V2), pour le brief du relecteur."""
+    try:
+        tl = json.load(open(os.path.join(film_dossier, "timeline.json"), encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return ""
+    noms = ("texte_hook", "texte", "serie", "relance1", "relance2", "pause_prediction", "raton_regard", "payoff", "sting",
+            "pause_payoff", "ouverture")
+    ev = sorted((e for e in (tl.get("events") if isinstance(tl, dict) else tl) or []
+                 if isinstance(e, dict) and e.get("name") in noms and isinstance(e.get("t"), (int, float))), key=lambda e: e["t"])
+    if not ev:
+        return ""
+    l = ["", "Ce que le film déclare (son timeline.json) : vérifie sur les planches que chaque chose arrive à la seconde dite,",
+         "et signale comme défaut « technical » tout écart de plus d'une demi-seconde.", ""]
+    for e in ev:
+        l.append(f"- {e['name']} : {e['t']:.1f} s" + (f" à {e['fin']:.1f} s" if isinstance(e.get("fin"), (int, float)) else "")
+                 + (f" (zone {e['zone']})" if e.get("zone") else "") + (f" « {e['texte']} »" if e.get("texte") else ""))
+    return "\n".join(l) + "\n"
+
+
+def pour_claude(film, dossier, sources="", legende="", film_dossier=None, nom_film=None):
+    """Prépare la matière d'un agent Claude neuf : planches horodatées à 2 i/s, relevé du son par demi-seconde, brief,
+    gabarit du verdict du film (empreinte de l'export : « nom_film » est le nom du fichier tel qu'il sort)."""
     import numpy as np
     os.makedirs(dossier, exist_ok=True)
     tmp = tempfile.mkdtemp()
@@ -246,7 +288,13 @@ def pour_claude(film, dossier, sources="", legende=""):
         extra += "\nLégende publiée avec la vidéo :\n" + legende.strip() + "\n"
     if sources:
         extra += "\nSources de l'auteur (vérifier les faits contre elles) :\n" + sources.strip() + "\n"
-    open(os.path.join(dossier, "BRIEF.md"), "w").write(BRIEF % extra)
+    if film_dossier:
+        extra += declare(film_dossier)
+    open(os.path.join(dossier, "BRIEF.md"), "w").write(BRIEF % extra + VERDICT)
+    h = hashlib.sha256(open(film, "rb").read()).hexdigest()
+    json.dump({"fil": "", "date": "", "fichiers": {nom_film or os.path.basename(film): h},
+               "verdicts": {"R02": "", "R29": {"gagnants": [], "image": "", "son": "", "rythme": ""}}},
+              open(os.path.join(dossier, "verdict_film_gabarit.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return dossier
 
 
@@ -264,12 +312,12 @@ def main():
         d = a.dossier_partage or a.pour_claude or os.path.join("/mnt/project-files/relectures", nom)
         os.makedirs(d, exist_ok=True)
         for f in os.listdir(d):  # matière d'une version précédente
-            if f.startswith("planche_") or f in ("son.txt", "film.mp4"):
+            if f.startswith("planche_") or f in ("son.txt", "film.mp4", "verdict_film.json", "verdict_film_gabarit.json"):
                 os.unlink(os.path.join(d, f))
         if os.path.exists(os.path.join(d, "RELECTURE.md")):
             os.replace(os.path.join(d, "RELECTURE.md"), os.path.join(d, "RELECTURE_precedente.md"))
         shutil.copy(a.film, os.path.join(d, "film.mp4"))
-        pour_claude(a.film, d, lire(a.sources), lire(a.legende))
+        pour_claude(a.film, d, lire(a.sources), lire(a.legende), film_dossier=a.dossier, nom_film=os.path.basename(a.film))
         print(f"relecture prête : {d}/BRIEF.md\nÉTAPE SUIVANTE : demander au coordinateur un fil « Relire {nom} » (message_coordinator "
               f"avec ce chemin et l'id de ce fil). Pas de feu vert demandé à h sans {d}/RELECTURE.md.")
         return 0

@@ -86,6 +86,10 @@ def envoyer(yt, ep):
     s, pub = load(ep, "statut.json"), load(ep, "publication.json")["youtube"]
     if s["etape"] != "video_validee" or not s.get("publish_at"):
         sys.exit(f"{ep} : étape {s['etape']}, publish_at {s.get('publish_at')} : pas d'envoi sans vidéo validée et créneau")
+    import verrou_regles   # verrou des règles, moment « sortie » : un épisode V2 refusé ne part pas
+    refus = verrou_regles.refus_sortie(ep)
+    if refus:
+        sys.exit(f"{ep} : rien envoyé, verrou de sortie :\n  - " + "\n  - ".join(refus))
     when = datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
     if when <= datetime.now(timezone.utc):
         sys.exit(f"{ep} : créneau {s['publish_at']} déjà passé, relancer tools/planning.py --assigner après l'avoir vidé")

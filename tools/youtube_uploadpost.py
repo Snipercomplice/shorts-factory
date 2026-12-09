@@ -22,6 +22,7 @@ jamais dans git ni dans le chat. Le profil Upload-Post utilisé est celui où la
 import argparse, glob, json, os, sys, time, uuid
 import urllib.error, urllib.request
 import verrou  # tools/verrou.py : un seul publieur (Mac ou GitHub Actions) par épisode
+import verrou_regles  # verrou des règles, moment « sortie » : un épisode V2 refusé ne part pas
 import youtube_api  # notre API YouTube : prend le relais d'Upload-Post une fois l'audit Google validé (éteinte par défaut)
 from datetime import datetime, timedelta, timezone
 
@@ -127,6 +128,15 @@ def publier(ep, rattrapage, video=None):
               "pas de publish_at dans statut.json" if not s.get("publish_at") else None)
     if raison:
         print(f"{eid} : rien envoyé, {raison}.")
+        return
+    # verrou de sortie V2 (tools/verrou_regles.py) : trois feux verts datés, verdict du film par un fil séparé, reçu de
+    # l'export, promesse de série, créneau, une sortie par jour. Un épisode programmé avant la V2 n'est pas concerné.
+    refus = verrou_regles.refus_sortie(ep)
+    verrou_regles.noter_refus(ep, refus)   # le motif s'écrit dans statut.json → verrou_sortie, et s'en va quand il est levé
+    s.pop("verrou_sortie", None)
+    if refus:
+        s["verrou_sortie"] = {"etat": "refusé", "motifs": refus}
+        print(f"{eid} : YouTube, rien envoyé, verrou de sortie :\n  - " + "\n  - ".join(refus), flush=True)
         return
     quand = datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
     maintenant = datetime.now(timezone.utc)

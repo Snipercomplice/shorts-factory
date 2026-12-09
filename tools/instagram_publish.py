@@ -34,6 +34,7 @@ from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import verrou  # tools/verrou.py : un seul publieur (Mac ou GitHub Actions) par épisode
+import verrou_regles  # verrou des règles, moment « sortie » : un épisode V2 refusé ne part pas
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = os.path.expanduser("~/.config/shorts-factory")
@@ -196,6 +197,15 @@ def publier(tok, uid, ep, maintenant=False, attendre_min=0):
     # « abandonné… » dans plateformes.instagram : h a renoncé à cette plateforme pour l'épisode (ex. créneau raté)
     abandon = (s.get("plateformes") or {}).get("instagram", "").startswith("abandonné")
     if s.get("instagram_id") or abandon or s["etape"] not in ETAPES_VALIDEES or not s.get("publish_at"):
+        return
+    # verrou de sortie V2 (tools/verrou_regles.py) : trois feux verts datés, verdict du film par un fil séparé, reçu de
+    # l'export, promesse de série, créneau, une sortie par jour. Un épisode programmé avant la V2 n'est pas concerné.
+    refus = verrou_regles.refus_sortie(ep)
+    verrou_regles.noter_refus(ep, refus)   # le motif s'écrit dans statut.json → verrou_sortie, et s'en va quand il est levé
+    s.pop("verrou_sortie", None)
+    if refus:
+        s["verrou_sortie"] = {"etat": "refusé", "motifs": refus}
+        print(f"{eid} : Instagram, rien envoyé, verrou de sortie :\n  - " + "\n  - ".join(refus), flush=True)
         return
     if not maintenant:
         d, pause = echeance(s["publish_at"], datetime.now(timezone.utc), attendre_min)

@@ -194,7 +194,7 @@ def regles_voix(ep, v):
 
 # ------------------------------------------------------------------ publication (étape 8)
 def controles_publication(ep):
-    """Contrôles sans IA (P0 directs) : longueurs, question, heure, 4e Short de la journée de New York, lint."""
+    """Contrôles sans IA (P0 directs) : longueurs, question, heure, sorties du même jour (config → rythme), lint."""
     p0, pub, st = [], {}, {}
     try:
         pub = json.load(open(os.path.join(ep, "publication.json"), encoding="utf-8"))
@@ -230,7 +230,9 @@ def controles_publication(ep):
     if not pa:
         err("statut.json sans publish_at", "python3 tools/planning.py --assigner")
     else:
-        ny = timezone(timedelta(hours=-5))
+        from zoneinfo import ZoneInfo
+        ryt = json.load(open(os.path.join(ROOT, "config/publication.json"), encoding="utf-8"))["rythme"]   # seul endroit où le rythme s'écrit
+        ny = ZoneInfo(ryt["jour"])
         jour = datetime.fromisoformat(pa.replace("Z", "+00:00")).astimezone(ny).date()
         meme = []
         for f in glob.glob(os.path.join(ROOT, "episodes/*/statut.json")):
@@ -241,9 +243,9 @@ def controles_publication(ep):
             if o.get("publish_at") and o.get("etape") != "abandonne" and \
                     datetime.fromisoformat(o["publish_at"].replace("Z", "+00:00")).astimezone(ny).date() == jour:
                 meme.append(os.path.basename(os.path.dirname(f)))
-        if len(meme) > 3:
-            err(f"{len(meme)} Shorts le même jour à New York ({jour}) : {', '.join(sorted(meme))}",
-                "jamais de 4e Short dans la même journée américaine (planning.py --assigner)")
+        if len(meme) > ryt["max_par_jour"]:
+            err(f"{len(meme)} sorties le même jour de {ryt['jour']} ({jour}) : {', '.join(sorted(meme))}",
+                f"{ryt['max_par_jour']} sortie par jour au plus (config/publication.json → rythme ; planning.py --assigner)")
     r = subprocess.run([sys.executable, os.path.join(ROOT, "tools/lint_episode.py"), "--publication", ep],
                        capture_output=True, text=True)
     for l in r.stdout.splitlines():

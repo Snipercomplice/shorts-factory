@@ -10,9 +10,11 @@ statut.json d'un épisode :
     "valide_texte": "2026-10-23T08:10Z par h", "valide_video": "...",
     "publish_at": "2026-10-23T16:00:00Z", "creneau": "A", "youtube_id": "..." }
 Seule une validation écrite par l'utilisateur fait passer à texte_valide ou video_validee.
-Depuis le ménage du 8/12, un créneau du calendrier qui tombe hors de config/publication.json → creneau_defaut
-(R28 : 14-20 h Bruxelles) n'est plus proposé : la liste dit lesquels sont écartés. Une sortie hors créneau reste
-possible à la main (publish_at dans statut.json), avec sa raison dans « heure_hors_creneau » (tools/creneau.py)."""
+Depuis la refonte V2 (8/12/2026), le calendrier se lit dans config/publication.json → rythme : un créneau par jour
+(max_par_jour) du fuseau « jour », à « heure_defaut ». Un jour qui porte déjà une sortie n'est plus proposé. Les
+créneaux A, B, C du palier du 31/10 ont quitté la config. Une sortie à une autre heure reste possible à la main
+(publish_at dans statut.json) ; hors de creneau_defaut (R28), elle porte sa raison dans « heure_hors_creneau »
+(tools/creneau.py). Ce calendrier propose ; c'est tools/verrou_regles.py --sortie qui refuse la deuxième sortie du jour."""
 import argparse, glob, json, os, sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -28,21 +30,27 @@ def statuts():
     for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*", "statut.json"))):
         yield os.path.basename(os.path.dirname(f)), f, json.load(open(f, encoding="utf-8"))
 
+RYT = cfg["rythme"]
+JOUR = ZoneInfo(RYT["jour"])
+H0, M0 = map(int, RYT["heure_defaut"].split(":"))
+if not dans_creneau(datetime(2026, 1, 15, H0, M0, tzinfo=JOUR), cfg["creneau_defaut"]):
+    sys.exit(f"config/publication.json : rythme.heure_defaut ({RYT['heure_defaut']}) tombe hors de creneau_defaut")
+
 def creneaux(depuis):
-    """Tous les créneaux à partir de `depuis` (UTC), dans l'ordre, en heure de l'audience (heure d'été gérée)."""
-    jour = max(depuis.astimezone(AUD).date(), datetime.fromisoformat(cfg["debut"]).date())
+    """Un créneau par jour du fuseau de la config (rythme.jour), à rythme.heure_defaut, à partir de `depuis` (UTC)."""
+    jour = max(depuis.astimezone(JOUR).date(), datetime.fromisoformat(cfg["debut"]).date())
     while True:
-        for c in cfg["creneaux"][: cfg["shorts_par_jour"]]:
-            h, m = map(int, c["heure"].split(":"))
-            t = datetime(jour.year, jour.month, jour.day, h, m, tzinfo=AUD).astimezone(timezone.utc)
-            if t > depuis and dans_creneau(t, cfg["creneau_defaut"]):
-                yield c["id"], t
+        t = datetime(jour.year, jour.month, jour.day, H0, M0, tzinfo=JOUR).astimezone(timezone.utc)
+        if t > depuis and dans_creneau(t, cfg["creneau_defaut"]):
+            yield "J", t
         jour += timedelta(days=1)
 
 def libres(n, pris, depuis):
+    """Les n prochains jours libres : un jour qui porte déjà max_par_jour sortie(s) n'est pas proposé."""
     out = []
     for cid, t in creneaux(depuis):
-        if t.isoformat() not in pris:
+        jour = t.astimezone(JOUR).date()
+        if sum(1 for p in pris if datetime.fromisoformat(p).astimezone(JOUR).date() == jour) < RYT["max_par_jour"]:
             out.append((cid, t))
         if len(out) == n:
             return out
@@ -74,12 +82,6 @@ for ep, _, s in statuts():
     t = s.get("publish_at")
     quand = fmt(datetime.fromisoformat(t.replace("Z", "+00:00"))) if t else "pas de créneau"
     print(f"{ep:<28} {s['etape']:<14} {str(s.get('creneau') or '-'):<2} {quand}")   # « creneau » vaut null dans deux statuts : plantait depuis le 19/11
-
-_ecartes = [c["id"] for c in cfg["creneaux"][: cfg["shorts_par_jour"]]
-            if not dans_creneau(datetime.now(AUD).replace(hour=int(c["heure"][:2]), minute=int(c["heure"][3:])), cfg["creneau_defaut"])]
-if _ecartes:
-    d = cfg["creneau_defaut"]
-    print(f"\ncréneaux écartés aujourd'hui, hors du créneau par défaut {d['de']}-{d['a']} {d['fuseau']} : {', '.join(_ecartes)}")
 
 if a.libres:
     print("\nprochains créneaux libres :")
