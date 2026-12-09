@@ -34,7 +34,9 @@ Films Canvas de la série (V2, 9/12) : un candidat `"chaine": "canvas"` se dessi
   d'octobre). Sa perte peut être une panne sur place (`"nature": "panne"`, recette V2, étape 1). Il entre avec le statut
   « proposé » et le nom de sa fiche (`lot`, `fiche` dans editorial/selection/) : état « ATTEND H », jamais rendu par
   `--prochain` tant que h n'a pas dit oui. `--accepter` recopie la date, l'heure et les mots de h dans `oui_h` et passe
-  le sujet à « libre ». La note S/E/D/I/H est celle de l'auteur : le juge sujet (fil séparé) ne la voit pas.
+  le sujet à « libre ». La note S/E/D/I/H est celle de l'auteur : le juge sujet (fil séparé) ne la voit pas. Son
+  verdict se rend avant le oui de h : `python3 tools/juges.py sujet sujets/lots/<lot>/<id> "$(python3 tools/sujets.py
+  --proposition <id>)"` ; la table et `--prochain` l'affichent. Il informe h, il ne remplace pas son oui.
 P6 lit les trois derniers épisodes sortis dans les `statut.json` (`publish_at`), plus dans « faits » (arrêté à l'ép. 32).
 Score = S+E+D+I + H + bonus mesuré du type (+1 meilleur % regardé, +1 meilleurs partages, −1 pire % regardé ; n ≥ 2).
 Confiance du bonus : faible (1 Reel par sujet, partages comptés à l'unité) ; il se recalcule seul à chaque relevé."""
@@ -230,6 +232,16 @@ def classer(d):
     return rangs, b
 
 
+def verdict_juge(c):
+    """Verdict du juge sujet rendu sur un sujet de lot (sujets/lots/<lot>/<id>/critique_sujet.json), en une phrase."""
+    f = os.path.join(ROOT, "sujets", "lots", str(c.get("lot", "")), c["id"], "critique_sujet.json")
+    if not c.get("lot") or not os.path.exists(f):
+        return "juge sujet : pas rendu"
+    v = json.load(open(f, encoding="utf-8"))
+    g = v.get("grille") or {}
+    return f"juge sujet ({(v.get('_meta') or {}).get('modele', '?')}) : {'passe' if v.get('ok') else 'recalé'}, {g.get('total', '?')}/12"
+
+
 def proposition(c):
     if canvas(c):
         return (f"Title: {c['titre']}\nMechanism: {c['mecanisme']}\nWhat most people believe: {c['fausse_intuition']}\n"
@@ -252,7 +264,8 @@ def table(rangs):
     for i, r in enumerate(rangs, 1):
         c = r["c"]
         if r["etat"] == "ATTEND H":
-            rem = f"lot {c.get('lot', '?')} soumis à h" + (" ; sous les portes : " + "; ".join(r["rate"]) if r["rate"] else "")
+            rem = (f"lot {c.get('lot', '?')} soumis à h ; {verdict_juge(c)}"
+                   + (" ; sous les portes : " + "; ".join(r["rate"]) if r["rate"] else ""))
         else:
             rem = c["erreur_raton"] if r["etat"] == "ÉLIGIBLE" else ("; ".join(r["rate"]) or f"scène : {r['attend']}")
         l.append(f"| {i} | {c['titre']} (`{c['id']}`) | {c['type']} | {c['S']} | {c['E']} | {c['D']} | {c['I']} | "
@@ -293,7 +306,10 @@ def main():
                 c = r["c"]
                 print(f"PROCHAIN : {c['id']} — {c['titre']} (score {r['score']})\n")
                 print(proposition(c))
-                print(f"\n→ python3 tools/juges.py sujet episodes/<id> \"$(python3 tools/sujets.py --proposition {c['id']})\"")
+                if canvas(c):
+                    print(f"\n{verdict_juge(c)} ; oui de h : {c.get('oui_h')}")
+                else:
+                    print(f"\n→ python3 tools/juges.py sujet episodes/<id> \"$(python3 tools/sujets.py --proposition {c['id']})\"")
                 return 0
         n = sum(r["etat"] == "ATTEND H" for r in rangs)
         print("AUCUN sujet éligible : " + (f"{n} sujet(s) attendent le oui de h (--accepter <id> \"date heure « mots »\")"

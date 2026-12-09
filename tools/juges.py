@@ -4,8 +4,12 @@ Même moteur que tools/critique_planche.py (Gemini, bascule sur 8 modèles, juge
 (tools/bord.py) : chaque juge lit les verdicts d'avant, la vue d'ensemble et la référence externe de son étape, et
 renvoie chaque défaut à l'étape qui l'a causé.
 
-  python3 tools/juges.py sujet episodes/<id> ["proposition : titre, mécanisme, enjeu"]   # étape 0, AVANT le texte
-        (proposition : python3 tools/sujets.py --proposition <id_sujet> ; seuils S+E+D+I ≥ 10, E, D, H ≥ 2 vérifiés par le code)
+  python3 tools/juges.py sujet episodes/<id> ["proposition : titre, mécanisme, enjeu"]   # étape 1, AVANT le texte
+        (proposition : python3 tools/sujets.py --proposition <id_sujet> ; seuils S+E+D+I ≥ 10, E, D, H ≥ 2 vérifiés par le code ;
+         consigne V2 du 9/12 : étape 1 et critères de h lus dans editorial/recette.md, tous les dossiers d'épisodes en
+         liste, le raton qui parle et paie l'erreur à l'image)
+  python3 tools/juges.py sujet sujets/lots/<lot>/<id_sujet> "$(python3 tools/sujets.py --proposition <id_sujet>)"
+        # un sujet d'un lot soumis à h, avant tout dossier d'épisode : le verdict s'écrit dans le dossier du lot
   python3 tools/juges.py voix episodes/<id>             # étape 2, après voix_gemini.py : Gemini ÉCOUTE voix.mp3
   python3 tools/juges.py publication episodes/<id>      # étape 8 : titre, légende, question, exceptions, heure
   python3 tools/juges.py contradicteur episodes/<id> --video export.mp4 [--ref URL_SHORT]
@@ -62,60 +66,90 @@ def _format(cibles):
 
 
 # ------------------------------------------------------------------ sujet (étape 0)
+def _recette_sujet():
+    """Ce que la recette V2 dit du sujet, lu dans editorial/recette.md (une chose s'écrit une seule fois) : la ligne de
+    l'étape 1 et les trois paragraphes qui la suivent (compensation, « je sais », critères de h)."""
+    txt = open(os.path.join(ROOT, "editorial/recette.md"), encoding="utf-8").read()
+    motifs = [r"^\| 1 \| \*\*Le sujet et l'enjeu\*\*.*$", r"^\*\*Sujet et récit se compensent\*\*.*$",
+              r"^\*\*Du « je sais ».*$", r"^\*\*Critères de sujet de h.*$"]
+    trouve = [m.group(0) for m in (re.search(x, txt, re.M) for x in motifs) if m]
+    if len(trouve) != len(motifs):
+        print("juge sujet : étape 1 ou critères de sujet introuvables dans editorial/recette.md (titres changés ?)")
+        sys.exit(2)
+    return "\n".join(trouve)
+
+
+def _episodes_faits(sauf=""):
+    """Une ligne par dossier d'épisode (id, titre ou premiers mots) : ce que le juge doit connaître pour dire « déjà
+    traité ». episodes/CATALOGUE.md s'arrête à l'ép. 32 : le juge ne voyait aucun des films faits depuis."""
+    out, base = [], os.path.join(ROOT, "episodes")
+    for e in sorted(os.listdir(base)):
+        d = os.path.join(base, e)
+        if not os.path.isdir(d) or e == sauf:
+            continue
+        sc = _script(d)
+        t = " ".join((l.get("text") or "") if isinstance(l, dict) else str(l) for l in sc.get("lines") or []).strip()
+        titre = sc.get("title") or ""
+        if not t and os.path.exists(os.path.join(d, "publication.json")):
+            pub = json.load(open(os.path.join(d, "publication.json"), encoding="utf-8"))
+            titre = titre or next((str(v.get(k)) for v in pub.values() if isinstance(v, dict)
+                                   for k in ("title", "caption") if v.get(k)), "")
+        out.append(f"{e}: {titre + ' | ' if titre else ''}{t[:150]}".rstrip(" :|"))
+    return "\n".join(out)
+
+
 def consigne_sujet(ep, proposition):
-    cat = open(os.path.join(ROOT, "episodes/CATALOGUE.md"), encoding="utf-8").read()
-    n = re.search(r"ep(\d+)", os.path.basename(ep))
-    if n:   # l'épisode jugé ne compte pas comme doublon de lui-même (essai sur l'ép. 21 : faux « déjà traité »)
-        cat = "\n".join(l for l in cat.splitlines() if not re.match(rf"\|\s*{int(n.group(1))}\s*\|", l))
-    # la table classée (sujets.py --table) porte les notes de l'auteur : le juge ne la voit pas (indépendance)
-    cat = re.sub(r"<!-- sujets.py:debut -->.*?<!-- sujets.py:fin -->", "", cat, flags=re.S)
-    cat = cat[-6000:]
+    cfg = json.load(open(os.path.join(ROOT, "config/publication.json"), encoding="utf-8"))
+    rep = json.load(open(os.path.join(ROOT, "editorial/en_vigueur.json"), encoding="utf-8"))["reperes"]["film"]
+    serie, (d0, d1) = cfg["serie"]["nom"], rep["duree_s"]
     radar = sorted(glob.glob(os.path.join(ROOT, "recherche/radar/20*.md")))
     tendances = open(radar[-1], encoding="utf-8").read()[:2500] if radar else "(no trend report)"
-    return f"""You are an INDEPENDENT topic editor for "Under the Hood", 30-second animated 2D car explainers (Reels, Shorts),
-English-speaking drivers. You did not write this proposal and you are paid to kill weak topics before money is spent.
+    return f"""You are an INDEPENDENT topic editor for "Under the Hood": a series of {d0}-{d1}-second hand-drawn 2D animated
+Reels called "{serie}" (Instagram and Facebook), for English-speaking drivers. You did not write this proposal and you
+are paid to kill weak topics before any drawing starts.
 
 Proposal:
 {proposition}
 
-House topic rules (French):
-{_brief("0")[:3500]}
+House rules for a topic (recipe V2, French). The owner's criteria in the last paragraph are binding:
+{_recette_sujet()}
 
-Episodes already made (catalogue, end of file; a mechanism already explained or mentioned = P0 "déjà traité"):
-{cat}
+Every episode already made, one line each (id, then title or first words). A mechanism already explained = P0
+"déjà traité". A close neighbour = P1: name it.
+{_episodes_faits(os.path.basename(ep))}
 
 This week's trend report (what rises now):
 {tendances}
 
 {_commun(ep, "sujet")}
 
-Measured by our own stats, per topic type (computed by code, trust these numbers, French):
-{sujets_bilan()}
+Our character: a raccoon who TALKS to the viewer ("I", "you"), a curious friend who made the same mistake yesterday.
+He lives the problem, bets on the wrong cause like the viewer, pays for it on screen (money, time, a breakdown, mild
+embarrassment), then the object shows him the hidden cause and one simple gesture fixes it. Adult tone, one subtle joke
+at most, never slapstick. A topic where he cannot visibly make the viewer's mistake and pay for it is weak for us.
 
-Our hero: a silent raccoon mechanic who DOES the viewer's mistake and then SUFFERS it on screen in a comic way
-(actions available: pride = proud then deflated, slip = slips and falls, splash = gets splashed by water/fuel/oil,
-smoke = blackened by smoke, thrown = thrown against the seat, sweat = panics). A topic where he cannot DO a visible
-gesture-mistake is weak for us.
+Answer the two tests of step 1 yourself: would a viewer show their phone to someone for this? Does the raccoon pay
+for the mistake on screen?
 
 Score the grid YOURSELF, 0-3 each, without trusting any score the author may have given:
-S surprise, E stake for "you", D a precise person to send it to, I one image, H the raccoon can do the mistake and
-suffer a visible consequence (0 = nothing to do, 3 = one clear gesture and a funny, physical payoff).
-P0 if S+E+D+I < 10, if E, D or H < 2, if the topic is already covered, if there is no widespread false belief to
-contradict, if the "evidence the belief is widespread" is missing or not credible, or if the loss is not something the
-viewer can SEE at 0 s (body, car, money with an amount that matters: a few cents is not a stake).
+S surprise (0 = nothing to contradict, 3 = most people believe the opposite), E stake for "you" (0 = pure curiosity,
+3 = body, being stranded or money, with a gesture to change tomorrow), D a precise person to send it to (0 = nobody,
+3 = one person comes to mind at once), I one image (3 = the mechanism is seen in one image with the text hidden),
+H the raccoon can make the mistake himself and pay for it visibly (0 = nothing to do, 3 = one clear gesture and a
+visible price).
+P0 if S+E+D+I < 10, if E, D or H < 2, if the topic is already covered, if there is no false belief a viewer would
+really bet on, if the proposal has no primary source (manufacturer manual, regulator, insurer, automobile-club
+research) or states a number or a mechanism that its source does not support, if the topic is niche (it does not hold
+for almost any car and any driver), or if the opening image would not be understood at once with the sound off (a dark
+cabin with a small lit object fails).
+P1 if it is a rare accident rather than an ordinary gesture that goes wrong, if nothing shows the belief is widespread
+(say what would prove it), if the loss is not visible in the opening image, if it is too close to a previous episode.
 {_format("sujet")},
   "grille": {{"S": n, "E": n, "D": n, "I": n, "H": n, "total": n}},
+  "tests": {{"montrer_telephone": true|false, "raton_paie": true|false, "pourquoi": "one sentence"}},
   "fausse_intuition": "what most people wrongly believe", "destinataire": "who the viewer sends it to",
   "meilleur_angle": "a stronger angle on the same topic if any"}}
 total = S+E+D+I (out of 12). ok = true only if total >= 10, E, D, H >= 2 and no P0."""
-
-
-def sujets_bilan():
-    try:
-        import sujets
-        return sujets.texte_bilan(sujets.charger())
-    except Exception as e:   # la file absente ne doit pas bloquer le juge
-        return f"(stats per type unavailable: {e})"
 
 
 def regles_sujet(v):

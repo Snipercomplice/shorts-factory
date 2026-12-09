@@ -1,0 +1,62 @@
+{
+ "ok": false,
+ "note_sur_10": 3,
+ "resume": "Sujet trop banal et à faible enjeu : le clignotement rapide d'un clignotant en cas d'ampoule grillée est déjà largement connu et la perte subie par le conducteur n'est pas chiffrée.",
+ "non_examine": [
+  "Rendu exact du mouvement du clignotant en animation à 0s",
+  "Effets sonores du relais de clignotant"
+ ],
+ "ecart_reference": "Les Shorts auto viraux (ChrisFix, Engineering Explained) s'appuient sur un fort enjeu financier ou de sécurité dès l'amorce visuelle, ce qu'une simple ampoule grillée ne fournit pas.",
+ "prevision": {
+  "pct_regarde": 38,
+  "partages_pm": 0.4
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Enjeu et surprise insuffisants (S=1, E=1) : la croyance adverse est faible car la majorité des conducteurs sait déjà qu'un clignotant rapide indique une ampoule HS. La perte visée n'est pas chiffrée.",
+   "correction": "Tuer le sujet. L'enjeu est trop modeste pour captiver en 30 secondes sans révélation forte.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 1,
+   "probleme": "Le raton ne paie pas de prix visuel concret à l'image (H=1) : taper sur le tableau de bord n'incarne pas une vraie perte (amende chiffrée, panne lourde ou refus de contrôle technique).",
+   "correction": "Mettre en scène une sanction ou une conséquence directe et mesurable à l'écran.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 6/12, E/H < 2",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Lisibilité à 0s difficile : montrer un clignotant anormalement rapide exige une observation temporelle qui ne se comprend pas instantanément sur une image fixe de nuit.",
+   "correction": "Trouver une amorce visuelle plus directe si le sujet devait être retravaillé.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 1,
+  "E": 1,
+  "D": 2,
+  "I": 2,
+  "H": 1,
+  "total": 6
+ },
+ "tests": {
+  "montrer_telephone": false,
+  "raton_paie": false,
+  "pourquoi": "L'information est trop connue pour qu'un conducteur montre son téléphone et le raton subit une simple gêne sans coût réel à l'image."
+ },
+ "fausse_intuition": "Penser qu'un clignotant rapide est un bug électronique ou un relais à changer",
+ "destinataire": "Un jeune conducteur inquiet par le bruit accéléré de son clignotant",
+ "meilleur_angle": "Aucun angle fort identifiable sur cette simple alarme d'ampoule grillée.",
+ "_meta": {
+  "modele": "gemini-3.5-flash",
+  "date": "2026-12-09T00:59:00Z"
+ }
+}

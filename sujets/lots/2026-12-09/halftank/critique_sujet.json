@@ -1,0 +1,68 @@
+{
+ "ok": false,
+ "note_sur_10": 3,
+ "resume": "Sujet tué : il repose sur un accident rare (route fermée des heures sous la neige) plutôt que sur un geste quotidien qui tourne mal, avec une perte non chiffrée et un décor trop proche des épisodes 108 et 123.",
+ "non_examine": [
+  "Rendu visuel exact des animations 2D",
+  "Rythme sonore et jeu vocale du raton"
+ ],
+ "ecart_reference": "Les Shorts viraux comme Engineering Explained ou Zack D. Films chiffrent exactement la consommation d'un moteur au ralenti par heure pour maintenir la température de l'habitacle au lieu de donner un conseil général de prudence.",
+ "prevision": {
+  "pct_regarde": 38,
+  "partages_pm": 0.4
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Score total de grille (6/12) très inférieur au seuil de 10, combiné à l'absence de surprise réelle et une perte non chiffrée.",
+   "correction": "Killer le sujet.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 6/12, E < 2",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Violation du critère de h du 03/12 : scénario basé sur un accident rare (être bloqué des heures sur route fermée) au lieu d'un geste quotidien qui tourne mal.",
+   "correction": "Centrer sur une conséquence mécanique du quotidien liée au réservoir vide en hiver.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 1,
+   "probleme": "Proximité visuelle et thématique trop forte avec les épisodes 108 et 123 (voiture enneigée, pot d'échappement, froid).",
+   "correction": "Régler le problème en variant totalement l'univers et le cadrage.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 1,
+   "probleme": "Aucune preuve apportée que la fausse croyance ('le demi-plein est un truc de vieux') est réellement répandue.",
+   "correction": "Sourcer la croyance populaire par un sondage ou des verbatims de conducteurs.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 1,
+  "E": 1,
+  "D": 2,
+  "I": 2,
+  "H": 2,
+  "total": 6
+ },
+ "tests": {
+  "montrer_telephone": false,
+  "raton_paie": true,
+  "pourquoi": "Le conseil du demi-plein en hiver est déjà archi-connu et la situation de blocage extrême n'est pas un geste du quotidien."
+ },
+ "fausse_intuition": "La règle du demi-plein en hiver est une vieille habitude inutile des anciens conducteurs.",
+ "destinataire": "Un proche qui prend la route des vacances d'hiver avec la jauge sur la réserve.",
+ "meilleur_angle": "Expliquer l'effet mécanique quotidien de la condensation d'air/eau dans un réservoir presque vide par temps gelé, qui peut bloquer les injecteurs ou griller la pompe à essence.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T00:59:55Z"
+ }
+}

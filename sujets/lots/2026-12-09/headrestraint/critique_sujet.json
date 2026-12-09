@@ -1,0 +1,49 @@
+{
+ "ok": false,
+ "note_sur_10": 7,
+ "resume": "Sujet pertinent sur la sécurité cervicale et le mauvais nom de l'objet, mais le score global d'originalité reste sous la barre de validation (9/12) et la preuve d'une croyance massivement erronée manque.",
+ "non_examine": [
+  "Animation exacte du choc arrière et lisibilité du mouvement de nuque sans exagération cartoon"
+ ],
+ "ecart_reference": "none known",
+ "prevision": {
+  "pct_regarde": 44,
+  "partages_pm": 1.2
+ },
+ "p0": [
+  {
+   "plan": 0,
+   "probleme": "grille 9/12",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 0,
+   "probleme": "Preuve de la croyance incomplète : aucune étude ou observation terrain n'est citée pour prouver que la majorité des conducteurs le règlent volontairement trop bas plutôt que par simple négligence.",
+   "correction": "Citer un chiffre d'observation terrain (ex. étude d'un club automobile ou organisme de sécurité routière mesurant le pourcentage de conducteurs avec un appui-tête mal réglé).",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 2,
+  "D": 2,
+  "I": 3,
+  "H": 3,
+  "total": 9
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "La démonstration visuelle du coup du lapin sur un appui-tête trop bas fonctionne très bien avec le raton, mais la prise de conscience reste modérée car le rôle protecteur de l'appui-tête est déjà partiellement connu."
+ },
+ "fausse_intuition": "C'est un simple coussin de confort qu'on peut laisser au plus bas.",
+ "destinataire": "Un proche qui règle son appui-tête au niveau du cou ou qui l'a baissé pour sa coiffure.",
+ "meilleur_angle": "Partir du piège du nom ('headrest' / 'appui-tête' suggère le repos) pour basculer immédiatement sur sa fonction réelle de retenue ('head restraint') et la règle des 0 cm au-dessus du crâne.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T00:53:25Z"
+ }
+}
