@@ -19,7 +19,10 @@ Ce qu'il refuse (ALERTE) :
     graph/flow/phone ; roulis caméra |r| > 6° ; `tint`/`weather` inconnus ;
   - descriptions (publication.json, dès qu'il existe ; seul avec --publication à l'étape 8) : champ « exceptions »
     absent (liste {texte, source}, ou « exceptions_aucune » : raison), exception sans source, ou une description
-    (YouTube, Instagram, Facebook) sans ligne « Good to know: » (h 31/10 : nommer l'exception, ex. diesel par grand froid).
+    (YouTube, Instagram, Facebook) sans ligne « Good to know: » (h 31/10 : nommer l'exception, ex. diesel par grand froid) ;
+  - publication (avec --publication, refonte V2) : ce que le verrou de sortie exigera, lu par les contrôles de
+    tools/verrou_regles.py : « serie » incomplet (nom, n, suite en objet), « couverture » sans t ni lignes (R22),
+    promesse de série non tenue (R30 : épisode promis sans « ok vidéo » pour « Tomorrow », sans « ok ép. » pour « Next »).
 Ce qu'il signale (ATTENTION) : fil rouge sur < 4 plans, plan statique > 2 s avec une seule clé caméra, boucle absente
 (première et dernière scène différentes), débit > 2,7 mots/s, musique déjà prise dans les 3 derniers épisodes,
 plan < 0,4 s, indicateur visible entre 40 et 50 %, même plan 3 fois ou plus dans l'épisode."""
@@ -306,6 +309,11 @@ def check_publication(ep_dir, R, requis=False):
     for x in exc or []:
         if not (x.get("texte") or "").strip() or not (x.get("source") or "").strip():
             R.alert("descriptions", f"exception sans texte ou sans source : {x}")
+    if requis:   # refonte V2 : ce que le verrou de sortie exigera (R22 série et couverture, R30 promesse), vu dès l'étape 8
+        import verrou_regles as V
+        film = V.Film(episode=ep_dir)
+        for m in V.c_r22(film) + V.c_r30(film):
+            (R.warn if "couverture.jpg" in m else R.alert)("publication", m)
     textes = {"youtube": pub.get("youtube", {}).get("description", ""),
               "instagram": pub.get("instagram", {}).get("caption", ""),
               "facebook": pub.get("facebook", pub.get("instagram", {})).get("caption", "")}

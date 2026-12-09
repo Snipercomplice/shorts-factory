@@ -3,8 +3,9 @@
  "artifact": "https://claude.ai/artifact/1hp9p8Pkc8NrSPxSoeWCWn",
  "maj": "2026-12-08",
  "regles": [
-  "RECETTE V2 (h 8/12/2026 22:41 Bruxelles « ménage puis la 2 » ; 23:17 carte « Ok design, V2 sur films Canvas » ; editorial/recette.md, raisons et preuves dans docs/refonte_2026-12-08.md) : un copain curieux, qui a fait la même erreur hier, te montre en 30 secondes pourquoi ta voiture fait ça, te fait deviner avant de te le prouver, et te donne une raison de revenir demain. La chaîne de six étapes reste (sujet et enjeu, moment en trois fonctions, croyance en « je », preuve lente, geste et payoff, peau et fin). PERSONNAGE : le raton vit le problème, se trompe une fois à l'image, regarde le spectateur à la question de prédiction et au payoff ; voix Kore enregistrée. STRUCTURE (repère 65-80 mots, 27-30 s, lu dans « reperes ») : gros plan de l'objet à 0 s avec le texte du hook, sorti vers 4 s ; relance 1 à 9-11 s ; explication lente, une idée à la fois ; relance 2 à 19-21 s, question de prédiction et pause de 0,5 à 1 s ; payoff à 20-26 s ; ouverture à 26-30 s. SON : musique de 0 à 3 s puis silence, un sting d'une seconde au plus au payoff, sons Mixkit qui informent. FIN : promesse de série, boucle de phrase ou question ; ni « follow for more », ni « in conclusion », ni « thanks for watching », aucun appel générique à s'abonner, envoyer, commenter ou partager ; « Save this » permis après le payoff s'il porte sa raison. SÉRIE « WHAT YOUR CAR HIDES » : logo UH et « #N » à 4,5 s, puis sur les 2 dernières secondes ; « Tomorrow: » seulement si le film promis a « ok vidéo », « Next: » s'il a « ok ép. », sinon boucle de phrase. CHEMIN : le film Canvas (skill film-canvas) ; la chaîne fixe reste en réserve. TRANSITION : le verrou de la V2 (R01 à R31, tools/verrou_regles.py) arrive au bloc B de la refonte ; d'ici là aucun film V2 ne passe l'export.",
+  "RECETTE V2 (h 8/12/2026 22:41 Bruxelles « ménage puis la 2 » ; 23:17 carte « Ok design, V2 sur films Canvas » ; editorial/recette.md, raisons et preuves dans docs/refonte_2026-12-08.md) : un copain curieux, qui a fait la même erreur hier, te montre en 30 secondes pourquoi ta voiture fait ça, te fait deviner avant de te le prouver, et te donne une raison de revenir demain. La chaîne de six étapes reste (sujet et enjeu, moment en trois fonctions, croyance en « je », preuve lente, geste et payoff, peau et fin). PERSONNAGE : le raton vit le problème, se trompe une fois à l'image, regarde le spectateur à la question de prédiction et au payoff ; voix Kore enregistrée. STRUCTURE (repère 65-80 mots, 27-30 s, lu dans « reperes ») : gros plan de l'objet à 0 s avec le texte du hook, sorti vers 4 s ; relance 1 à 9-11 s ; explication lente, une idée à la fois ; relance 2 à 19-21 s, question de prédiction et pause de 0,5 à 1 s ; payoff à 20-26 s ; ouverture à 26-30 s. SON : musique de 0 à 3 s puis silence, un sting d'une seconde au plus au payoff, sons Mixkit qui informent. FIN : promesse de série, boucle de phrase ou question ; ni « follow for more », ni « in conclusion », ni « thanks for watching », aucun appel générique à s'abonner, envoyer, commenter ou partager ; « Save this » permis après le payoff s'il porte sa raison. SÉRIE « WHAT YOUR CAR HIDES » : logo UH et « #N » à 4,5 s, puis sur les 2 dernières secondes ; « Tomorrow: » seulement si le film promis a « ok vidéo », « Next: » s'il a « ok ép. », sinon boucle de phrase. CHEMIN : le film Canvas (skill film-canvas) ; la chaîne fixe reste en réserve. VERROU : R01 à R31 (editorial/regles_film.json) sont appliquées par tools/verrou_regles.py, avant l'encodage et avant la sortie (règle « VERROU V2 » ci-dessous).",
   "TROIS FEUX VERTS ET JUGES SÉPARÉS (h 8/12/2026 23:17 ; remplace « publie seul » du 3/12) : rien ne sort sans trois accords écrits de h, avec l'heure, notés dans statut.json : « ok ép. » sur le pitch, « ok planche » sur les images clés, « ok vidéo » sur le film fini. Aucun juge n'est rendu par le fil qui fabrique : juge sujet, juge texte, images clés à l'aveugle et relecteur du film viennent d'un fil séparé. Un passage outre le verrou porte l'accord de h, daté, dans mesures/passages_outre.csv.",
+  "VERROU V2 (docs/refonte_2026-12-08.md §4.1, validé par h le 8/12/2026 23:17 ; code : tools/verrou_regles.py, preuve : --essai) : un script, deux moments. EXPORT, avant tout encodage (tools/export.sh) : les lignes de CONTROLE.md, qui citent une seconde du film ou un fichier ; les mesures lues sur timeline.json (texte du hook, relances, payoff, ouverture, regards du raton, textes incrustés), sur musique.wav, sur le script et ses sources, sur la vidéo et le mix (tools/attention.py avec les pauses déclarées, durée, mots) ; les verdicts d'un fil séparé pour la voix et les images clés, liés à ce qu'ils jugent par une empreinte. Le film qui passe laisse un reçu, essais/<nom>/verrou_export.json. SORTIE, avant toute publication (les outils de publication l'appellent) : « ok ép. », « ok planche », « ok vidéo » datés dans statut.json ; verdict du film par un fil séparé (dessin, barre à trois gagnants) lié à l'export ; reçu de l'export ; série, couverture et exceptions de publication.json ; promesse de série tenue ; heure dans le créneau ; une sortie par jour de Bruxelles ; baisse calculée sur les films V2. Un épisode refusé ne part pas, le motif s'écrit dans statut.json → verrou_sortie. PASSER OUTRE : seulement avec les mots de h, la date et l'heure, écrits sur la ligne de la règle (R02, R14, R24, R25, R26, R31) ou dans ACCORD_H pour SANS_VERROU ; chaque passage part dans mesures/passages_outre.csv. LIMITES : huit règles restent des déclarations que le code ne juge pas (R01, R04, R09, R13, R17 à R20) ; le code ne vérifie pas que h a écrit les mots recopiés, ni qu'un fil « séparé » l'est (il compare deux noms) ; le seuil mesuré de la barre (R29, point P7) n'est pas appliqué.",
   "MÉTA-AUDIT DU 6/12, CE QUE LA V2 EN GARDE (collé par h 6/12 19:59 Bruxelles) : un Reel se juge sur deux lectures écrites, IG à H+1,5 (seuil 2 000) et FB à H+12 puis H+24 (seuil 3 000), raté seulement s'il rate les deux (tools/double_lecture.py), verdict officiel toujours à H+24 ; sortie 14-20 h Bruxelles par défaut, heure notée (R28) ; traits codés avant la sortie (R27, tools/codage_prealable.py) ; hors des obligations : la saison comme tri, 4 000 à H+3 comme décision ; restent bloquants voix Kore, sons Mixkit, source vérifiée, défauts techniques.",
   "LOT DE 20 (h 8/12/2026 23:17, propositions P2, P5 et P9 du document de conception) : h accepte un lot de 10 sujets avant le film 1 ; trois pilotes sortent avant le lot et n'en font pas partie ; films 1 à 8 en V2 fixe avec promesse de série, films 9 à 16 en test de fin (boucle de phrase contre « Save this » intégré, 4 et 4 en alternance), films 17 à 20 sans variable neuve ; une seule variable à la fois ; le type de hook se code avant la sortie.",
   "AMÉLIORATION CONTINUE (h 3/12 18:31 Bruxelles : « il faut que tu sdois en constante évolution positive ») : après chaque relevé H+24, une seule leçon, appliquée au film suivant et notée dans editorial/journal_recette.md.",
@@ -22,8 +23,6 @@
   "Son (h 17/11 12:17, mix) : ambiance de fond qui sublime + sons nets et forts sur 2-3 moments clés seulement ; jamais un bruitage par geste",
   "Interdits : accroche débat « Should you / Do you », métaphore ou « Be honest » en fin, couches empilées, consigne d'envoi / partage / commentaire (vidéo et légende), carton GUIDE dans la vidéo ; EXCEPTION ESSAI (h 26/11 13:18, carte de décision) : les 2 prochains Reels qui passent tous les filtres finissent leur légende sur « Comment GUIDE for the free Winter Driving Manual » (légende seulement, rien dans la vidéo ; mot de config/guide.json) ; bilan H+24 : commentaires ‰, abonnés gagnés, vues contre la médiane ; puis l'interdit revient sauf décision de h (fiche commente-pour-recevoir)",
   "Pitch de 8 lignes accepté par h avant tout dessin ; pronostic de h avant publication",
-  "Contrôle (h 17/11 13:09, questions 1 et 6 refaites le 20/11) : six questions sur l'export avant envoi à h (film-canvas phase 4 point 10) : à 0,3 s main dans le geste vue de la place du spectateur, il pense tout seul à quelqu'un à 3 s, questions en chaîne sans trou de 5 s, orange sur l'élément critique, changement d'état par fenêtre de 5 s, une scène et pas des couches (2 décors, 2 textes, 5 s dans le moment)",
-  "ASSEMBLAGE (h 20/11 13:31Z, remplace le test d'ouverture du 17/11 et « l'état d'après à 0,3 s ») : sur l'export, à 0,3 s le spectateur est à sa place, la main dans le geste, la décision ouverte ; un seul lieu ; les ingrédients dans la scène, 2 éléments de texte au plus ; 5 s dans le moment (film-canvas point 10, questions 1 et 6 ; recherche/2026-11-20_assemblage_gateau.md)",
   "Moment (h 18/11 02:31, « pas que se baser sur la météo, quand cela s'y prête ») : le pitch note la condition de sortie du sujet (froid, neige, pluie, chaleur ou aucune) ; un sujet à condition sort un jour où elle touche ≥ 40 % du public (tools/meteo_public.py) ; la météo ne choisit jamais un sujet ; un sujet sans condition sort quand il est prêt",
   "Universel (h 18/11 02:53, « pas que dans ces pays, on s'est compris ») : le geste, l'objet et l'erreur existent partout où l'on conduit, sans loi, code de la route, paiement, marque ni convention propres à un pays ; porte bloquante du moteur à sujets (public touché : 67 % hors des États-Unis)"
  ],
@@ -85,12 +84,22 @@
   },
   {
    "regle": "BARRE MINIMALE = CÂBLES ET PINCE, BLOQUANTE (h 3/12 19:11-19:12 ; maintenue par h le 6/12 20:20 sur la carte du méta-audit, R29) : avant chaque sortie, le film est comparé côte à côte aux câbles (en_ep107_jumpwait) et à la pince (en_ep44_jumpstart) sur l'image, le son et le rythme ; CONTROLE.md porte « Barre câbles-pince : au niveau » ; en dessous sur un seul des trois, le film ne sort pas (tools/verrou_regles.py).",
-   "remplacee_par": "RECETTE V2 (h 8/12/2026 23:17 Bruxelles, carte « ok design ») : barre à trois gagnants de formes différentes, jugée par un fil séparé. tools/verrou_regles.py applique encore la barre câbles-pince jusqu'au bloc B de la refonte",
+   "remplacee_par": "RECETTE V2 (h 8/12/2026 23:17 Bruxelles, carte « ok design ») : barre à trois gagnants de formes différentes, jugée par un fil séparé (R29, appliquée par tools/verrou_regles.py --sortie)",
    "le": "2026-12-08"
   },
   {
    "regle": "MÉTA-AUDIT DU 6/12 (collé par h 6/12 19:59 Bruxelles ; editorial/recette.md, section du même nom) : (1) un Reel se juge sur deux lectures écrites, IG à H+1,5 (seuil 2 000) et FB à H+12 puis H+24 (seuil 3 000), raté seulement s'il rate les deux (tools/double_lecture.py), verdict officiel toujours à H+24 ; (2) les avis de forme ne bloquent plus (verdicts R02/R24, aveugle R25, avis à chaud), SAUF la barre câbles-pince que h garde bloquante (6/12 20:20) ; restent bloquants voix Kore, sons Mixkit, source vérifiée, défauts techniques ; (3) sortie 14-20 h Bruxelles par défaut, heure notée (R28) ; (4) hors des obligations : saison comme tri, 4 000 à H+3 comme décision, durée 40-60 s ; (6) traits codés avant la sortie (R27, tools/codage_prealable.py). Test de durée 5 contre 5 préparé (recherche/2026-12-06_test_duree_5_contre_5.md), attend le go de h.",
    "remplacee_par": "RECETTE V2 (h 8/12/2026 23:17 Bruxelles, carte « ok design ») : gardés, la double lecture, le créneau, le codage des traits, la saison hors du tri, 4 000 à H+3 en simple indicateur (règle « MÉTA-AUDIT DU 6/12, CE QUE LA V2 EN GARDE ») ; renversés, les avis de forme non bloquants (R02, R24, R25 retiennent de nouveau, sauf accord écrit de h), la barre câbles-pince, la durée sans fenêtre ; test de durée 5 contre 5 arrêté à 1 paire, illisible",
+   "le": "2026-12-08"
+  },
+  {
+   "regle": "Contrôle (h 17/11 13:09, questions 1 et 6 refaites le 20/11) : six questions sur l'export avant envoi à h (film-canvas phase 4 point 10) : à 0,3 s main dans le geste vue de la place du spectateur, il pense tout seul à quelqu'un à 3 s, questions en chaîne sans trou de 5 s, orange sur l'élément critique, changement d'état par fenêtre de 5 s, une scène et pas des couches (2 décors, 2 textes, 5 s dans le moment)",
+   "remplacee_par": "RECETTE V2 (h 8/12/2026 23:17) : les tests des six étapes se notent sur l'export avec la seconde (R14, fenêtres de reperes.film.fenetres), l'ouverture est le gros plan de l'objet en action avec le texte du hook (R03), le geste se voit en gros plan (R17), l'orange reste sur l'objet clé (R04), deux textes incrustés au plus (R05). « À 0,3 s la main dans le geste » et « 2 décors » ne sont plus des obligations",
+   "le": "2026-12-08"
+  },
+  {
+   "regle": "ASSEMBLAGE (h 20/11 13:31Z, remplace le test d'ouverture du 17/11 et « l'état d'après à 0,3 s ») : sur l'export, à 0,3 s le spectateur est à sa place, la main dans le geste, la décision ouverte ; un seul lieu ; les ingrédients dans la scène, 2 éléments de texte au plus ; 5 s dans le moment (film-canvas point 10, questions 1 et 6 ; recherche/2026-11-20_assemblage_gateau.md)",
+   "remplacee_par": "RECETTE V2 (h 8/12/2026 23:17) : à 0 s l'objet en cause en gros plan dans un vrai lieu, le problème déjà en cours (étape 2, R03) ; on change de cadre librement dans le même espace, un changement de lieu au plus (étape 6) ; deux textes incrustés au plus (R05). « Un seul lieu » et « à 0,3 s la main dans le geste » sortent des obligations ; le geste en gros plan reste (R17)",
    "le": "2026-12-08"
   }
  ],
@@ -104,8 +113,32 @@
     27,
     30
    ],
-   "nature": "fenêtre de la V2 ; hors fenêtre : justification écrite validée par h (R31, contrôlée par le verrou à partir du bloc B de la refonte)",
-   "source": "editorial/recette.md, étape 6 et « La structure type » (recette V2, h 8/12/2026 23:17 Bruxelles ; mêmes valeurs que la recette révisée du 28/11)"
+   "nature": "fenêtre de la V2 ; hors fenêtre : justification écrite validée par h (R31). « fenetres » : secondes où tombent les relances, le payoff et l'ouverture (R14), la sortie du texte du hook (R03), le silence de la musique après son fondu et la durée du sting (R12). tools/verrou_regles.py les lit ici",
+   "source": "editorial/recette.md, étape 6 et « La structure type » (recette V2, h 8/12/2026 23:17 Bruxelles ; mêmes valeurs que la recette révisée du 28/11)",
+   "fenetres": {
+    "relance1": [
+     9,
+     11
+    ],
+    "relance2": [
+     19,
+     21
+    ],
+    "payoff": [
+     20,
+     26
+    ],
+    "ouverture": [
+     26,
+     30
+    ],
+    "texte_hook_fin": [
+     3.0,
+     4.5
+    ],
+    "musique_silence": 3.8,
+    "sting_max": 1.0
+   }
   }
  },
  "gel": {
@@ -113,7 +146,7 @@
   "taille": 0,
   "texte": "aucun gel : gabarit second frein levé par h 19/11 15:49Z"
  },
- "rythme_note": "une sortie par jour de Bruxelles au plus, à 18:00 par défaut (config/publication.json → rythme, h 8/12 23:17 ; remplace une sortie par heure, h 3/12 18:35) ; créneau par défaut 14-20 h Bruxelles, heure notée (config/publication.json → creneau_defaut, R28) ; baisse : si la médiane des vues des 7 derniers films V2 perd 30 % sur les 7 d'avant, ou la durée moyenne regardée 15 %, une sortie tous les deux jours jusqu'à la levée écrite de h (appliquée par le code au bloc B) ; aucun film sans voix enregistrée ni avec des sons de synthèse (h 3/12 18:54) ; du 5 au 7/12 : 9 sorties, 7 sur accord écrit de h film par film et 2 du test de durée sous « publie seul »",
+ "rythme_note": "une sortie par jour de Bruxelles au plus, à 18:00 par défaut (config/publication.json → rythme, h 8/12 23:17 ; remplace une sortie par heure, h 3/12 18:35) ; créneau par défaut 14-20 h Bruxelles, heure notée (config/publication.json → creneau_defaut, R28) ; baisse : si la médiane des vues des 7 derniers films V2 perd 30 % sur les 7 d'avant, ou la durée moyenne regardée 15 %, une sortie tous les deux jours jusqu'à la levée écrite de h (config/publication.json → baisse, appliquée par tools/verrou_regles.py --sortie) ; aucun film sans voix enregistrée ni avec des sons de synthèse (h 3/12 18:54) ; du 5 au 7/12 : 9 sorties, 7 sur accord écrit de h film par film et 2 du test de durée sous « publie seul »",
  "hypothese": "Recette V2, sur 20 Reels (lot à venir, 0 sorti au 8/12) : 9 ou plus au-dessus de 10 000 vues à H+24, Instagram ou Facebook, confirment ; 5 ou moins : aucun gain montré ; entre les deux : indécis ; arrêt et révision si 1 ou moins sur les 10 premiers. Taux de base : 16 percées sur 64 Reels depuis le 14/11 (25 %) ; à ce taux, 9 sur 20 arrive 4 fois sur 100 par hasard. Recette révisée du 28/11, arrêtée au 8/12 avant ses 20 Reels : aucun verdict. À chaque Reel (méta-audit 6/12) : double lecture IG H+1,5 et FB H+12/H+24 notée comme pronostic ; H+3 et H+6 en indicateurs.",
  "hypothese_recette_v2": "Claude 8/12 : 10 % que le lot atteigne 9 sur 20 ; 30 % si 3 des 5 premiers passent 10 000 ; 3 % si aucun des 5 premiers ne passe 5 000. Calcul de puissance : /mnt/project-files/refonte_phase0_2026-12-08/puissance_verdict.py",
  "objectif": "Cible : 1 Reel sur 5",

@@ -22,7 +22,7 @@ directeur artistique et d'animateur ; le moteur est au service du film.
 > - **structure type** de la recette (gros plan de l'objet à 0 s avec le texte du hook, relances, pause de prédiction avant le payoff, fin en boucle de phrase ou promesse de série) ; repère de mots et de durée : `editorial/en_vigueur.json` → `reperes.film` ;
 > - **son** : voix Kore enregistrée et sons Mixkit seulement, musique coupée vers 3 s ; jamais de son de synthèse maison comme son principal ;
 > - **juges rendus par un fil séparé** (sujet, texte, images clés à l'aveugle, relecteur du film), jamais par le fil qui a fait le film.
-> Le verrou qui fait tenir ces points arrive au bloc B de la refonte ; d'ici là, voir le bandeau « Transition » de la recette.
+> **Le verrou** (`tools/verrou_regles.py`, règles R01 à R31 de `editorial/regles_film.json`) fait tenir ces points à deux moments : avant l'encodage (`tools/export.sh` le lance) et avant la publication (les outils de publication le relancent). Ce qu'il attend dans le dossier du film est listé plus bas, section « Le dossier d'un film V2 ». `python3 tools/verrou_regles.py --liste` dit, règle par règle, ce que le code vérifie.
 
 **Entrée attendue** : le pitch accepté par h en phase 0 (skill `cerveau-editorial`, recette `editorial/recette.md`). Sujet, angle et ouverture viennent de là, pas d'un sujet donné
 puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le meilleur angle.
@@ -118,11 +118,16 @@ lumière ; début et fin approximatifs ; raccord vers le suivant ; ce que le spe
 - **Images de qualité finale** (2-3, obligatoires) : le cadre d'ouverture, le temps fort et le cadre final dessinés au
   niveau du film livré, à côté de l'animatic. h juge le dessin sur ce qu'il voit : un animatic seul en aplats fait rejeter
   un bon storyboard pour un dessin laid (compteur, 13/11, deux allers-retours).
-- **Claude juge lui-même ces images** (h 22/11 18:32 : « toi-même doit dire si les images sont abouties, je dois pas à
-  chaque fois te dire ») : `images_cles.jpg` = les trois images à côté de 2 gagnants de formes différentes ; pour chacune,
-  décor détaillé et éclairé, personnages avec visage et geste, un événement dans le plan, rien de vide dans le cadre.
-  Verdict écrit dans CONTROLE.md (R24 : « verdict : au niveau ») ou on refait, sans attendre h. Le même verdict sur
-  l'export (R02) ; « en dessous » bloque `tools/export.sh` (siège passager 22/11 : envoyé en se sachant en dessous).
+- **Ces images se jugent deux fois** : `images_cles.jpg` = les trois images à côté de 2 gagnants de formes différentes
+  (R24 ; liste : `editorial/recette.md`, « Trois gagnants pour CE Reel »). D'abord Claude les critique lui-même (h 22/11 18:32 : « toi-même doit
+  dire si les images sont abouties, je dois pas à chaque fois te dire ») : décor détaillé et éclairé, personnages avec visage et
+  geste, un événement dans le plan, rien de vide dans le cadre ; en dessous, on refait sans attendre personne. Ensuite **un fil
+  séparé** rend le verdict qui compte (V2 : aucun juge n'est rendu par le fil qui fabrique) : `python3 tools/verrou_regles.py
+  --gabarit essais/<nom> images` écrit `verdict_images_gabarit.json` avec l'empreinte de `images_cles.jpg` ; le fil demandé au
+  coordinateur le remplit et le rend en `verdict_images.json` (R24 « au niveau », R25 « compris », son nom, la date et l'heure).
+  Une image retouchée après le verdict change d'empreinte : le verdict tombe et se redemande. `tools/lisibilite_aveugle.py` reste
+  une aide avant de demander le juge, pas la preuve. « ok planche » de h vient après ce verdict (siège passager 22/11 : envoyé en
+  se sachant en dessous).
 - **Planche des images clés** sortie du vrai fichier (`rendu_html.mjs --frames`), dont le cadre d'ouverture, le temps fort
   et le cadre final.
 - **Planche des raccords** : pour chaque coupe, dernière image avant / première après, côte à côte.
@@ -196,11 +201,13 @@ Mesure sur l'export : `python3 tools/oeil.py film.mp4` (à-coups, sauts de regar
 
 ## Phase 2 — Validation
 
-Depuis le 16/11, la validation de h se fait **sur le pitch** (phase 0), avant tout dessin. Ensuite pas de GO intermédiaire :
-Claude passe sa critique sur l'animatic et les images de qualité finale, corrige, rend, puis h **évalue le film terminé**
-et donne, s'il le veut, le feu vert de publication.
+Trois feux verts écrits de h, avec l'heure (V2, 8/12) : « ok ép. » sur le pitch (phase 0, avant tout dessin), « ok planche » sur
+les images clés une fois le verdict du fil séparé rendu (avant tout rendu final), « ok vidéo » sur le film terminé et relu
+(avant toute sortie). Chacun se recopie dans `episodes/<id>/statut.json` (`ok_ep`, `ok_planche`, `ok_video`) avec ses mots, la
+date et l'heure : le verrou de sortie les exige (R15). Entre deux feux verts, Claude passe sa critique sur l'animatic, corrige et
+avance sans autre GO.
 
-Après le GO ou, sans GO, après la critique de l'animatic, les choix structurants sont **verrouillés** : histoire, storyboard, style, personnages, continuité,
+Après « ok planche », les choix structurants sont **verrouillés** : histoire, storyboard, style, personnages, continuité,
 cadrages, rythme de l'animatic. Une modification importante ensuite se justifie par un **défaut observable**, pas par une
 idée nouvelle ; elle se dit à h avec ce défaut.
 
@@ -219,17 +226,23 @@ idée nouvelle ; elle se dit à h avec ce défaut.
    transformation du sujet est mise en scène (plan rapproché, étapes asymétriques), pas un fondu.
 5. Pas d'architecture pour des besoins hypothétiques ; un film maîtrisé plutôt qu'une démonstration.
 6. Son **après** l'animation approuvée : il amplifie les actions et les changements d'émotion, il ne masque pas une
-   histoire illisible. Élégant, **jamais de bruitages enfantins** ; synthèse maison (numpy) ou Mixkit/CC0, aucun crédit.
+   histoire illisible. Élégant, **jamais de bruitages enfantins** ; banque Mixkit, licence lue, aucun crédit ; aucun son de
+   synthèse maison (h 3/12 18:54, R12). La musique s'écrit dans une piste à part, `musique.wav` (musique seule, même durée que le
+   mix) : le verrou y mesure qu'elle joue de 0 à 3 s puis se tait, hors du sting déclaré au payoff (1 s au plus).
    Réglé par la mesure (`ebur128` ≈ −14 LUFS, crête vraie ≤ −1 dB après AAC, deux passes ou gain fixe + limiteur pour
    des transitoires, coupe une image avant l'attaque, haut-parleur de téléphone simulé par deux `highpass=f=400`).
    Claude n'entend pas : il règle à l'aveugle tant qu'il n'a pas passé le **contrôle son** ci-dessous, qui transforme
    le mix en chiffres et en carte lisibles. L'oreille de h reste le juge final, mais un film n'arrive plus chez lui plat
    ou décalé sans que Claude l'ait vu dans la mesure.
 7. Habillage (carton, texte) seulement s'il apporte, dans la zone sûre, une phrase vraie. Export :
-   `bash tools/export.sh muet.mp4 mix.wav Nom dossier`.
+   `bash tools/export.sh muet.mp4 mix.wav Nom exports/<id> essais/<nom>`. Il n'encode que si le verrou passe et lit la
+   liste de ce qui manque sinon ; il écrit le reçu `essais/<nom>/verrou_export.json`, à committer. Le débruitage est coupé par
+   défaut (`DEBRUIT=1` pour une source bruitée, à justifier dans CONTROLE.md).
 8. **Relecteur séparé : un fil Claude neuf** (h 23/11 12:58). L'export prépare `/mnt/project-files/relectures/<nom>/`
    (film, planches 2 i/s, son mesuré, `BRIEF.md`). Demander alors au coordinateur (`message_coordinator`) un fil
-   « Relire <nom> » avec le chemin de `BRIEF.md` et l'id de ce fil. Le film part chez h seulement avec son
+   « Relire <nom> » avec le chemin de `BRIEF.md` et l'id de ce fil. Le relecteur écrit `RELECTURE.md` et remplit
+   `verdict_film.json` à partir de `verdict_film_gabarit.json` (empreinte de l'export déjà posée : R02, et la barre à trois
+   gagnants R29) ; ce fichier se range dans `essais/<nom>/` et le verrou de sortie l'exige. Le film part chez h seulement avec son
    `RELECTURE.md`, et pour chaque défaut grave : corrigé, ou la réponse écrite (« Relecture : réponse : … » dans
    CONTROLE.md). Jamais relire son propre film. Ce relecteur attrape les incohérences (son contre état du moteur,
    objet qui disparaît, jauge qui contredit la phrase) ; il ne remplace pas le goût de h.
@@ -263,10 +276,12 @@ vérifié** (pourquoi). Pas de note sur 10.
 10. **Six questions sur le film lui-même (h 17/11 13:09)**. Une règle écrite dans la recette ne compte pas : on note ce
    qu'on **voit dans l'export**, avec la seconde, et on compare au même point dans la pince ou le garage (niveau « bien
    fait », pas seulement « présent »). Une réponse « non » se corrige avant l'envoi à h ou s'écrit avec sa raison.
-   1. **À 0,3 s, à sa place, la main dans le geste** (assemblage, h 20/11 13:31Z ; remplace « sans le son à 2 s » et
-      « l'état d'après à 0,3 s ») : vu d'où serait le spectateur, une main (un pied, un outil) agit-elle sur l'objet, le
-      problème déjà en cours, la décision encore ouverte ? Sans le son, sait-on de quoi on parle sans que l'image donne
-      la réponse ? Chez nous : 5 Reels sur 9 au-dessus de 10 k avec, 2 sur 29 sans (`recherche/2026-11-20_assemblage_gateau.md`).
+   1. **À 0 s, l'objet en gros plan, le problème déjà en cours** (V2, h 8/12 23:17 ; remplace « à 0,3 s, la main dans le
+      geste » du 20/11) : l'objet en cause tient-il l'image, dans un vrai lieu, le problème visible son coupé, la réponse encore
+      cachée ? Le texte du hook est-il à l'écran dès 0 s, en haut ou au centre, sorti entre 3,0 et 4,5 s (R03 : le verrou le
+      mesure sur l'événement `texte_hook`) ? Le raton fait l'erreur plus tard, à l'image, et regarde le spectateur à la question
+      de prédiction et au payoff (R10, événements `raton_regard`). Nos mesures sur le texte à 0 s vont contre (3 percées sur 25
+      avec, 8 sur 19 sans : `editorial/recette.md`, dernier tableau) : c'est un pari de la V2, jugé sur le lot de 20.
    2. **Destinataire, sans consigne** (h 17/11 16:30) : à 3 s, le spectateur pense-t-il tout seul à une personne
       précise qui fait exactement ça (celle que nomme le pitch) ? Aucune phrase, aucun carton, aucune légende ne dit
       d'envoyer ; s'il en reste une, elle sort.
@@ -275,11 +290,12 @@ vérifié** (pourquoi). Pas de note sur 10.
       une question sans en ouvrir une autre (hors résultat final) = un trou ; noter sa seconde. Aucun trou de plus de
       5 s, et la nouvelle question doit se voir à l'image, pas seulement s'entendre (`recherche/compte_robertmckeaveney/`).
    4. **Couleur** : l'orange n'est-il que sur l'élément critique (mot clé, pièce en cause) ?
-   5. **Changement d'état** (T5, h 17/11 19:15, remplace « Mouvement ») : son coupé, chaque fenêtre de 5 s se décrit-elle par un verbe d'état sur l'objet ou la jauge (« tombe », « monte », « serre », « s'arrête ») ? Le résultat tombe-t-il à 82-88 % et la vidéo finit-elle 1,5 s au plus après ? Noter les fenêtres sans verbe.
+   5. **Changement d'état** (T5, h 17/11 19:15, remplace « Mouvement ») : son coupé, chaque fenêtre de 5 s se décrit-elle par un verbe d'état sur l'objet ou la jauge (« tombe », « monte », « serre », « s'arrête ») ? Relance 1, relance 2, payoff et ouverture tombent-ils dans leurs fenêtres (`editorial/en_vigueur.json` → `reperes.film.fenetres` ; le verrou les mesure, R14 ; remplace « le résultat à 82-88 % » du 17/11), et la coupe suit-elle le résultat en moins de 1,5 s ? Noter les fenêtres sans verbe.
    6. **Une scène, pas des couches** (assemblage, h 20/11 13:31Z ; remplace « ce qui arrête le pouce ») : compter sur
-      l'export. a) **Lieux** : le film reste à l'endroit du geste, la coupe du mécanisme s'ouvre dans l'objet ; 2 décors
-      au plus. b) **Éléments de texte ou d'interface présents en même temps** : 2 au plus, sous-titre compris (il dit les mots
-      prononcés à cet instant) ; la
+      l'export. a) **Lieux** : le film reste à l'endroit du geste, la coupe du mécanisme s'ouvre dans l'objet ; un changement
+      de lieu au plus. b) **Éléments de texte ou d'interface présents en même temps** : 2 au plus, sous-titre compris (il dit
+      les mots prononcés à cet instant ; R05 : le verrou refuse deux textes incrustés en même temps, événements `texte_hook`,
+      `texte`, `serie`) ; la
       menace et la source vivent dans la scène (étincelle, fumée, buée, voyant de la voiture, page du manuel), et une
       jauge incrustée compte parmi les 2. c) **Le moment** : aucun plan qui sort de la situation avant 5 s. Noter les
       trois chiffres ; un dépassement se corrige avant l'envoi à h. Jugé sur le balayage à H+1 (≤ 24 %) et, pour la
@@ -331,13 +347,36 @@ Les seuils À REVOIR sont provisoires (calés le 16/11 sur la pince, aimée, con
 plat) : chaque fois que h juge un son (« plat », « parfait »), relancer l'outil sur ce film et noter dans
 `lecons_archive.md` si la mesure était d'accord avec son oreille ; un seuil qui se trompe deux fois se corrige.
 
+## Le dossier d'un film V2 (ce que le verrou lit)
+
+`python3 tools/verrou_regles.py --liste` donne, règle par règle, le moment, la sorte de preuve et ce que le code vérifie ; les
+limites du verrou sont en tête du script. Un fichier qui manque fait refuser l'export ou la sortie, avec la liste de ce qui manque.
+
+| Où | Fichier | Ce qu'il porte |
+|---|---|---|
+| `essais/<nom>/` | `CONTROLE.md` | une ligne `Fil fabricant : <nom de ce fil>` ; une ligne `Procédés : …` ; un tableau avec une ligne par règle, `\| R01 \| … \| fait : <ce qu'on voit, avec la seconde ou le fichier> \|` ou `sans objet : <raison>` (obligatoire pour R01, R03, R04, R09 à R14, R17 à R21) ; une exception se note sur la ligne de sa règle : `accord de h 9/12 18:02 « ses mots »` (admise pour R02, R14, R24, R25, R26, R31) |
+| `essais/<nom>/` | `timeline.json` | `{"events": […]}` exporté par le film (`window.timeline()`, `rendu_html.mjs --timeline`) : `texte_hook {t, fin, zone, texte}`, `texte {t, fin, texte}`, `serie {t, fin}`, `relance1 {t}`, `relance2 {t}`, `payoff {t}`, `ouverture {t}`, `pause_prediction {t, fin}`, `pause_payoff {t, fin}`, `raton_regard {t}`, `sting {t, fin}`, en plus des événements du son |
+| `essais/<nom>/` | `sources.md` | chaque fait avec son lien ; chaque nombre dit dans le script y figure tel qu'il est dit (R06) |
+| `essais/<nom>/` | `musique.wav` | la piste de musique seule (R12) ; `voix/prise_*` : trois prises au moins (R23) |
+| `essais/<nom>/` | `images_cles.jpg`, planches citées à la ligne R11 | pas plus anciennes que `film.html` |
+| `essais/<nom>/` | `verdict_images.json`, `verdict_voix.json`, `verdict_film.json` | rendus par un fil séparé à partir du gabarit (`--gabarit essais/<nom> images`, `--gabarit essais/<nom> voix voix/prise_B.mp3`, `tools/relecteur.py` pour le film) : `{"fil", "date", "fichiers": {nom: SHA-256}, "verdicts": {…}}` ; refusés si le fil est celui de la ligne `Fil fabricant`, ou si le fichier jugé a changé |
+| `essais/<nom>/` | `verrou_export.json` | le reçu, écrit par le verrou d'export : ne pas l'écrire à la main, le committer |
+| `episodes/<id>/` | `script.json`, `sons.json` | le texte dit (mots, liste noire, première phrase reprise du pitch) ; chaque son avec sa page Mixkit et sa licence |
+| `episodes/<id>/` | `statut.json` | `controle` (chemin de `essais/<nom>/CONTROLE.md`), `pitch` (la fiche de sélection acceptée), `ok_ep`, `ok_planche`, `ok_video` (les mots de h, la date et l'heure), `publish_at` (créneau 14-20 h Bruxelles, sinon `heure_hors_creneau` avec la raison) |
+| `episodes/<id>/` | `publication.json`, `images/couverture.jpg` | `serie {nom, n, suite}` avec `suite` = `{"fin": "boucle"}`, `{"fin": "save"}` ou `{"episode", "mot": "Tomorrow" ou "Next", "source"}` ; `couverture {t, lignes}` ; `exceptions` ou `exceptions_aucune` |
+| `mesures/` | `codage_prealable.csv` | la ligne du film, posée au pitch par `tools/codage_prealable.py ajouter` (R27) |
+
+Avant de pousser `statut.json` : `python3 tools/verrou_regles.py --sortie episodes/<id>` (les outils de publication le relancent
+et retiennent l'épisode s'il est refusé ; une seule sortie par jour de Bruxelles).
+
 ## Conditions de fin
 
 Le film n'est **pas** fini parce que le MP4 est exporté, que toutes les scènes existent, que le script est respecté ou que
 l'animation fonctionne. Il est livrable quand : l'intention de chaque plan est lisible ; le hook et la révélation
 fonctionnent ; les raccords sont cohérents ; l'esthétique est homogène ; l'action est réellement animée ; le rythme n'a
 pas de remplissage injustifié ; le contrôle son est passé sur l'export et chaque point À REVOIR est corrigé ou expliqué ;
-les défauts connus sont corrigés ou clairement signalés ; rien n'est publié sans h.
+les défauts connus sont corrigés ou clairement signalés ; le verrou d'export est passé et le fil séparé a rendu
+`verdict_film.json` ; rien n'est publié sans h.
 
 ## Un univers, pas un copier-coller (h 14/11 15:37)
 
@@ -364,8 +403,9 @@ les défauts connus sont corrigés ou clairement signalés ; rien n'est publié 
 
 - Livrer **une** version : durée, intention, choix faits, fiche de contrôle (fait / non vérifié), limites, fichiers par
   chemin. Pas de lot de variantes à trier.
-- Publication = feu vert écrit de h pour cette vidéo, avec une heure ; puis la tournée publie (`statut.json` sur
-  `main`). Hypothèses et mesures (H+3, H+24, H+72) écrites avant, dans la fiche `editorial/experiences/<id>.md` ; les stats YouTube et Instagram disent où l'on décroche, pas
+- Publication = « ok vidéo » écrit de h pour cette vidéo, avec une heure, recopié dans `statut.json` ; puis la tournée publie
+  (`statut.json` sur `main`) si le verrou de sortie passe (`python3 tools/verrou_regles.py --sortie episodes/<id>`), une sortie
+  par jour. Hypothèses et mesures (H+3, H+24, H+72) écrites avant, dans la fiche `editorial/experiences/<id>.md` ; les stats YouTube et Instagram disent où l'on décroche, pas
   la beauté du rendu.
 - Après publication, deux tableaux séparés : productivité du studio (tokens, temps, retours de h, défauts trouvés avant
   livraison) et performance du contenu (% regardé, durée moyenne, partages ‰, abonnés).

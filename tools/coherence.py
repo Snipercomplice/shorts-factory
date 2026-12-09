@@ -13,7 +13,10 @@ Où chaque chose s'écrit, une seule fois :
   - repère de mots et de durée d'un Reel : editorial/en_vigueur.json → reperes.film (la recette le cite, les outils le lisent) ;
   - rythme de sortie                      : config/publication.json → rythme ;
   - créneau par défaut et raison hors créneau : config/publication.json → creneau_defaut (R28) ;
-  - ce qui bloque l'export ou reste un avis : editorial/regles_film.json → champ « verrou » de chaque règle ;
+  - ce que le verrou exige, à quel moment et sur quelle preuve : editorial/regles_film.json → champ « verrou » de chaque
+    règle (objet : moment, preuve, bloque, controle, verifie) ; les secondes des relances, du payoff, de l'ouverture
+    et de la sortie du hook : editorial/en_vigueur.json → reperes.film.fenetres ;
+  - champ d'application du verrou de sortie et règle de baisse : config/publication.json → verrou_sortie, baisse ;
   - passages outre                        : mesures/passages_outre.csv (tools/passages_outre.py, écrit par tools/export.sh) ;
   - sujets déjà en épisode                : dossiers episodes/ et « deja_episodes » de sujets/file_sujets.json.
 
@@ -22,7 +25,10 @@ Contrôles :
   rythme   aucun autre fichier n'écrit un nombre de Reels par jour différent de la config ;
   créneau  R28, la recette et en_vigueur.json citent le créneau de la config ; le calendrier ne propose rien en dehors ;
   sorties  aucune sortie hors créneau sans raison écrite depuis l'entrée en vigueur (tools/creneau.py) ;
-  règles   chaque règle dit ce que le verrou exige ; « AVIS NON BLOQUANT » dans le texte = « avis » dans le champ ;
+  règles   chaque règle dit son moment et sa preuve ; toute preuve autre qu'une déclaration a son contrôle dans
+           tools/verrou_regles.py ; R03, R14 et la recette citent les secondes de reperes.film.fenetres ;
+  config   plus de calendrier A, B, C ni de palier ; verrou_sortie et baisse présents ; heure par défaut dans le créneau ;
+  promesses  entre deux Reels V2 sortis à la suite, le second est celui que le premier a promis (R30) ;
   sujets   aucun sujet libre de la file n'a déjà son épisode sans être marqué ;
   journal  tout statut.json qui dit « SANS_VERROU » a sa ligne dans mesures/passages_outre.csv.
 Ce script ne juge pas si une règle est bonne : il vérifie qu'elle n'est écrite qu'une fois, ou partout pareil.
@@ -33,7 +39,8 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, "tools"))
 P = lambda *a: os.path.join(RACINE, *a)
 lire = lambda *a: open(P(*a), encoding="utf-8").read()
-VERROUS = ("ligne", "ligne, verdict en avis", "ligne et verdict", "ligne et barre", "ligne et codage", "ligne et mesure")
+MOMENTS = ("export", "sortie", "export et sortie")
+PREUVES = ("mesure", "verdict", "fichier", "declaration")
 
 
 def c_repere(env, recette, moteur):
@@ -94,15 +101,8 @@ def c_creneau(cfg, regles, textes, planning):
         for x, y in re.findall(r"(\d{1,2})\s*-\s*(\d{1,2}) h Bruxelles", t):
             if (int(x), int(y)) != (de, a):
                 out.append(f"{nom} : « {x}-{y} h Bruxelles » (config : {de}-{a} h)")
-    if "dans_creneau(" not in planning:
-        from creneau import dans_creneau
-        from datetime import datetime
-        from zoneinfo import ZoneInfo
-        aud = ZoneInfo(cfg["fuseau_audience"])
-        hors = [s["id"] for s in cfg["creneaux"][: cfg["shorts_par_jour"]]
-                if not dans_creneau(datetime.now(aud).replace(hour=int(s["heure"][:2]), minute=int(s["heure"][3:])), c)]
-        if hors:
-            out.append(f"tools/planning.py propose les créneaux {', '.join(hors)}, hors du créneau par défaut {c['de']}-{c['a']} {c['fuseau']}")
+    if "dans_creneau(" not in planning or 'cfg["rythme"]' not in planning:
+        out.append("tools/planning.py ne lit pas son calendrier dans config → rythme, ou ne le passe pas par creneau_defaut (dans_creneau)")
     return out
 
 
@@ -111,7 +111,9 @@ def c_sorties(lignes):
             for ep, v, d in lignes if v == "hors créneau, sans raison"]
 
 
-def c_regles(regles, verrou):
+def c_regles(regles, code, env, recette):
+    """Chaque règle dit quand et sur quelle preuve le verrou l'applique ; une preuve autre qu'une déclaration a son
+    contrôle dans tools/verrou_regles.py (code = ses CONTROLES) ; les secondes de R03 et R14 sont celles des repères."""
     out = []
     ids = [r["id"] for r in regles]
     attendu = [f"R{i:02d}" for i in range(1, len(ids) + 1)]
@@ -119,14 +121,75 @@ def c_regles(regles, verrou):
         out.append(f"editorial/regles_film.json : ids {ids} (attendu R01 à R{len(ids):02d}, une fois chacun, dans l'ordre)")
     for r in regles:
         v = r.get("verrou")
-        if v not in VERROUS:
-            out.append(f"editorial/regles_film.json {r['id']} : champ « verrou » absent ou inconnu ({v!r})")
+        if not isinstance(v, dict) or v.get("moment") not in MOMENTS or v.get("preuve") not in PREUVES \
+                or v.get("bloque") is not True or not v.get("controle") or not v.get("verifie"):
+            out.append(f"editorial/regles_film.json {r['id']} : champ « verrou » incomplet (moment, preuve, bloque, controle, verifie) : {v!r}"[:230])
             continue
-        texte_avis = "AVIS NON BLOQUANT" in r["regle"]
-        if texte_avis != ("avis" in v):
-            out.append(f"editorial/regles_film.json {r['id']} : le texte dit {'« avis non bloquant »' if texte_avis else 'bloquant'}, le champ « verrou » dit « {v} »")
-    if re.search(r'avis\.append\(\s*"R\d\d', verrou) or "en_avis" not in verrou:
-        out.append("tools/verrou_regles.py : liste des avis écrite en dur au lieu de lire le champ « verrou »")
+        if v["preuve"] != "declaration" and r["id"] not in code:
+            out.append(f"editorial/regles_film.json {r['id']} : preuve « {v['preuve']} » sans contrôle dans tools/verrou_regles.py (CONTROLES) : une règle sans code est une intention")
+        if v["preuve"] == "declaration" and r["id"] in code:
+            out.append(f"editorial/regles_film.json {r['id']} : dite « declaration » alors que tools/verrou_regles.py la contrôle")
+        if "AVIS NON BLOQUANT" in r["regle"]:
+            out.append(f"editorial/regles_film.json {r['id']} : le texte dit « avis non bloquant », la V2 n'a que des règles qui bloquent")
+    for rid in sorted(set(code) - set(ids)):
+        out.append(f"tools/verrou_regles.py contrôle {rid}, qui n'est pas dans editorial/regles_film.json")
+    fen = ((env.get("reperes") or {}).get("film") or {}).get("fenetres")
+    if not fen:
+        return out + ["editorial/en_vigueur.json : « reperes.film.fenetres » absent (relances, payoff, ouverture, sortie du hook, musique)"]
+    textes = {r["id"]: r["regle"] for r in regles}
+    num = lambda x: float(str(x).replace(",", "."))
+    lus = [("R14", nom, re.search(motif, textes.get("R14", ""))) for nom, motif in (
+               ("relance1", r"relance 1 entre (\d+) et (\d+) s"), ("relance2", r"relance 2 entre (\d+) et (\d+) s"),
+               ("payoff", r"payoff entre (\d+) et (\d+) s"), ("ouverture", r"ouverture entre (\d+) et (\d+) s"))]
+    lus.append(("R03", "texte_hook_fin", re.search(r"disparu entre ([\d,]+) et ([\d,]+) s", textes.get("R03", ""))))
+    lus += [("editorial/recette.md", nom, re.search(motif, recette)) for nom, motif in (
+                ("relance1", r"Relance 1\*\* entre (\d+) et (\d+) s"), ("relance2", r"Relance 2\*\* entre (\d+) et (\d+) s"),
+                ("payoff", r"se ferme entre (\d+) et (\d+) s"), ("texte_hook_fin", r"sorti entre ([\d,]+) et ([\d,]+) s"))]
+    for ou, nom, m in lus:
+        if not m:
+            out.append(f"{ou} : fenêtre « {nom} » introuvable dans le texte")
+        elif [num(m[1]), num(m[2])] != [float(x) for x in fen[nom]]:
+            out.append(f"{ou} dit {m[1]} à {m[2]} s pour « {nom} », en_vigueur.json → reperes.film.fenetres dit {fen[nom][0]} à {fen[nom][1]}")
+    return out
+
+
+def c_config(cfg):
+    """Le rythme ne s'écrit que dans « rythme » ; la sortie a son champ d'application et sa règle de baisse."""
+    out = [f"config/publication.json : ancienne clé « {k} » (le rythme et le calendrier ne s'écrivent que dans « rythme »)"
+           for k in ("shorts_par_jour", "creneaux", "palier") if k in cfg]
+    vs, b = cfg.get("verrou_sortie") or {}, cfg.get("baisse") or {}
+    try:
+        from datetime import datetime
+        datetime.fromisoformat(str(vs.get("depuis")).replace("Z", "+00:00"))
+    except ValueError:
+        out.append("config/publication.json → verrou_sortie.depuis absent ou illisible : le verrou de sortie retient alors tout")
+    if not isinstance(vs.get("chaine_fixe"), list):
+        out.append("config/publication.json → verrou_sortie.chaine_fixe absent (liste, vide ou non)")
+    if any(not isinstance(b.get(k), (int, float)) for k in ("fenetre", "vues_mediane", "duree_regardee", "releve_h")):
+        out.append("config/publication.json → baisse incomplet (fenetre, vues_mediane, duree_regardee, releve_h)")
+    from creneau import dans_creneau
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    ryt = cfg.get("rythme") or {}
+    try:
+        h, m = map(int, ryt["heure_defaut"].split(":"))
+        if not dans_creneau(datetime(2026, 1, 15, h, m, tzinfo=ZoneInfo(ryt["jour"])), cfg["creneau_defaut"]):
+            out.append(f"config/publication.json : rythme.heure_defaut ({ryt['heure_defaut']}) hors de creneau_defaut")
+    except (KeyError, ValueError):
+        out.append("config/publication.json → rythme sans heure_defaut ou sans jour")
+    return out
+
+
+def c_promesses(statuts, publications, cfg):
+    """Entre deux Reels V2 sortis à la suite, le second est celui que le premier a promis (R30)."""
+    depuis = str((cfg.get("verrou_sortie") or {}).get("depuis") or "9999")
+    sortis = sorted((s["publish_at"], ep) for ep, s in statuts.items()
+                    if s.get("publish_at") and s["publish_at"] >= depuis and (s.get("instagram_id") or s.get("facebook_id")))
+    out = []
+    for (_, a), (_, b) in zip(sortis, sortis[1:]):
+        suite = ((publications.get(a) or {}).get("serie") or {}).get("suite")
+        if isinstance(suite, dict) and suite.get("episode") and suite["episode"] != b:
+            out.append(f"episodes/{a} a promis {suite['episode']}, et c'est {b} qui est sorti ensuite")
     return out
 
 
@@ -160,10 +223,16 @@ def donnees():
     statuts = {os.path.basename(os.path.dirname(f)): json.load(open(f, encoding="utf-8"))
                for f in glob.glob(P("episodes", "*", "statut.json"))}
     eps = sorted(e for e in os.listdir(P("episodes")) if os.path.isdir(P("episodes", e)))
-    return {"env": env, "cfg": cfg, "regles": regles, "statuts": statuts, "eps": eps,
+    publications = {}
+    for f in glob.glob(P("episodes", "*", "publication.json")):
+        try:
+            publications[os.path.basename(os.path.dirname(f))] = json.load(open(f, encoding="utf-8"))
+        except ValueError:
+            pass
+    return {"env": env, "cfg": cfg, "regles": regles, "statuts": statuts, "eps": eps, "publications": publications,
             "recette": lire("editorial", "recette.md"), "moteur": lire("tools", "moteur_scripts.py"),
             "vue": lire("tools", "vue_reels.py"), "planning": lire("tools", "planning.py"),
-            "verrou": lire("tools", "verrou_regles.py"), "file": json.loads(lire("sujets", "file_sujets.json")),
+            "code": sorted(__import__("verrou_regles").CONTROLES), "file": json.loads(lire("sujets", "file_sujets.json")),
             "sorties": creneau.bilan(), "journal": passages_outre.lire()}
 
 
@@ -173,7 +242,9 @@ def controles(d):
             ("rythme", c_rythme(d["env"], d["cfg"], d["vue"])),
             ("créneau", c_creneau(d["cfg"], d["regles"], textes, d["planning"])),
             ("sorties", c_sorties(d["sorties"])),
-            ("règles", c_regles(d["regles"], d["verrou"])),
+            ("règles", c_regles(d["regles"], d["code"], d["env"], d["recette"])),
+            ("config", c_config(d["cfg"])),
+            ("promesses", c_promesses(d["statuts"], d["publications"], d["cfg"])),
             ("sujets", c_sujets(d["file"], d["eps"])),
             ("journal", c_journal(d["statuts"], d["journal"]))]
 
@@ -193,8 +264,18 @@ def essai(d):
         casse("créneau", lambda x: x["cfg"]["creneau_defaut"].update(de="12:00")),
         casse("créneau", lambda x: x.update(planning="# calendrier sans filtre")),
         casse("sorties", lambda x: x["sorties"].append(("en_epXX", "hors créneau, sans raison", "09/12 23:00"))),
-        casse("règles", lambda x: x["regles"][1].update(verrou="ligne")),
+        casse("règles", lambda x: x["regles"][1].update(verrou="ligne et verdict")),
         casse("règles", lambda x: x["regles"][3].pop("verrou")),
+        casse("règles", lambda x: x["code"].remove("R05")),
+        casse("règles", lambda x: x["regles"][0]["verrou"].update(preuve="mesure")),
+        casse("règles", lambda x: x["env"]["reperes"]["film"]["fenetres"].update(relance1=[8, 10])),
+        casse("règles", lambda x: x.update(recette=x["recette"].replace("entre 19 et 21 s", "entre 17 et 19 s"))),
+        casse("config", lambda x: x["cfg"].update(shorts_par_jour=3)),
+        casse("config", lambda x: x["cfg"]["verrou_sortie"].pop("depuis")),
+        casse("config", lambda x: x["cfg"]["rythme"].update(heure_defaut="23:00")),
+        casse("promesses", lambda x: (x["statuts"].update(en_epX1={"publish_at": "2026-12-20T17:00:00Z", "instagram_id": "1"},
+                                                            en_epX2={"publish_at": "2026-12-21T17:00:00Z", "instagram_id": "2"}),
+                                      x["publications"].update(en_epX1={"serie": {"suite": {"episode": "en_epX9", "mot": "Next"}}}))),
         casse("sujets", lambda x: x["file"]["candidats"].append({"id": "zz", "statut": "libre", "deja_episodes": ["en_ep999_absent"]})),
         casse("journal", lambda x: x["statuts"].update(en_epXX={"video": "export avec SANS_VERROU"})),
     ]
@@ -208,7 +289,7 @@ if __name__ == "__main__":
     d = donnees()
     if "--essai" in sys.argv:
         rates = essai(d)
-        print(f"{len(rates)} contrôle(s) aveugle(s) sur 12 cas" if rates else "12 contradictions injectées, 12 vues")
+        print(f"{len(rates)} contrôle(s) aveugle(s) sur 20 cas" if rates else "20 contradictions injectées, 20 vues")
         sys.exit(1 if rates else 0)
     total = 0
     for nom, res in controles(d):

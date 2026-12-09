@@ -5,13 +5,14 @@
   python3 tools/passages_outre.py noter verrou essais/<nom> "raison" [--episode <id>] [--regles "R29"] [--accord "h 7/12 22:03 « … »"]
   python3 tools/passages_outre.py noter attention essais/<nom> "raison"
 
-tools/export.sh appelle « noter » tout seul quand il part avec SANS_VERROU="raison" (contrôle « verrou ») ou quand
-ATTENTION_OK="raison" laisse passer une alerte de tools/attention.py (contrôle « attention ») : rien à faire à la
-main, sauf compléter --accord (les mots de h avec l'heure) quand le passage outre vient de lui. La ligne s'ajoute à
-mesures/passages_outre.csv, à committer avec le film (fusion sans conflit : .gitattributes, merge=union).
+Depuis le verrou V2 (8/12/2026), personne ne lance « noter » à la main : tools/verrou_regles.py écrit la ligne tout
+seul, avec les mots de h, quand un film passe grâce à « accord de h <date> <heure> « mots » » écrit sur la ligne d'une
+règle de CONTROLE.md (contrôle « exception » ; « attention » pour R26), ou quand tools/export.sh part avec
+SANS_VERROU="raison" ACCORD_H="…" (contrôle « verrou » ; HORS_REEL=1 pour un essai qui ne sort pas). ATTENTION_OK
+n'existe plus. La ligne s'ajoute à mesures/passages_outre.csv, à committer avec le film (fusion sans conflit :
+.gitattributes, merge=union).
 
 Colonnes : date (UTC), film (dossier), episode, controle (verrou | attention | exception), regles, raison, accord_h, source.
-« exception » = verrou tenu grâce à la mention « accord de h » écrite dans CONTROLE.md (R02, R25), relevée à la main.
 Les lignes du 5 au 7/12/2026 sont reprises de episodes/<id>/statut.json (champs video et feu_vert_h) le 8/12 ; les
 dérogations plus anciennes restent dans statut.json → derogations, elles ne sont pas recopiées ici.
 Ce journal compte ; il ne bloque rien.

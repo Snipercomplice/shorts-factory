@@ -1,179 +1,446 @@
 {
- "_usage": "Règles qu'un film (Reel) doit tenir avant export. tools/verrou_regles.py exige, dans <dossier du film>/CONTROLE.md, une ligne par id : « | Rxx | ... | fait : <observation sur l'export, avec la seconde> | » ou « sans objet : <raison> ». Nouvelle règle de h = une entrée ici dans la même PR (h 22/11 11:12 : « les règles établies qu'on garde doivent pas être skip »). Champ « verrou » (ménage du 8/12, état en vigueur écrit règle par règle, lu par tools/verrou_regles.py) : « ligne » = la ligne de CONTROLE.md est exigée, son absence bloque l'export ; « ligne, verdict en avis » = la ligne est exigée, le verdict de forme s'imprime sans retenir la sortie (méta-audit du 6/12) ; « ligne et barre » = la ligne « Barre câbles-pince : au niveau » bloque ; « ligne et codage » = la ligne de mesures/codage_prealable.csv bloque ; « ligne et mesure » = tools/attention.py bloque dans tools/export.sh. Tout export qui passe outre (SANS_VERROU, ATTENTION_OK) est noté par tools/passages_outre.py dans mesures/passages_outre.csv.",
+ "_usage": "Règles qu'un film (Reel) doit tenir, V2 du 8/12/2026 (cahier de h, docs/refonte_2026-12-08.md §4). tools/verrou_regles.py les applique à deux moments : « export » avant l'encodage (python3 tools/verrou_regles.py essais/<nom>, appelé par tools/export.sh) et « sortie » avant la publication (--sortie episodes/<id>, appelé par les outils de publication). Champ « verrou » : moment (export, sortie, ou « export et sortie ») ; preuve (mesure = un nombre lu sur les fichiers du film ; verdict = le fichier de verdict d'un fil séparé, lié au film par son empreinte SHA-256 ; fichier = une pièce présente ; declaration = une ligne de CONTROLE.md « | Rxx | … | fait : … | » qui cite une seconde ou un fichier, que le code ne sait pas vérifier sur le fond) ; bloque (true : le film ne passe pas) ; ligne (true : la ligne de CONTROLE.md est exigée en plus) ; accord_h (true : une ligne « accord de h », avec ses mots, la date et l'heure, lève la règle et s'écrit dans mesures/passages_outre.csv) ; controle (l'outil) ; verifie (ce que le code regarde, et ce qu'il ne regarde pas). Nouvelle règle de h = une entrée ici ET son contrôle dans tools/verrou_regles.py, dans la même PR. Huit règles sont des déclarations : elles ne comptent pas comme règles appliquées par le code. python3 tools/verrou_regles.py --essai prouve que chaque règle sait refuser.",
+ "version": "V2, 2026-12-08",
  "regles": [
   {
    "id": "R01",
+   "action": "KEEP",
    "regle": "Plans tirés de l'histoire de CE Reel : pour chaque plan, pourquoi cette histoire demande ce cadrage (jamais « ça a marché ailleurs »)",
    "source": "h 22/11 10:30",
-   "verrou": "ligne"
+   "verrou": {
+    "moment": "export",
+    "preuve": "declaration",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite une seconde du film ou un fichier qui existe ; le code ne juge pas le fond"
+   }
   },
   {
    "id": "R02",
-   "regle": "Dessin comparé côte à côte à 2-3 gagnants de formes différentes (comparaison_gagnants.jpg), et jugé par Claude lui-même : la ligne porte « verdict : au niveau ». Un film que Claude juge en dessous ne part pas (seule exception : « accord de h » écrit) — AVIS NON BLOQUANT depuis le méta-audit du 6/12 (action 2) : le verdict se note, il ne retient plus la sortie ; il sert au film suivant",
-   "source": "h 21/11 18:35, h 22/11 11:05, h 21/11 22:37 (pas d'étalon) ; h 22/11 18:32 (« toi-même doit dire si les images sont abouties, je dois pas à chaque fois te dire ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)",
-   "verrou": "ligne, verdict en avis"
+   "action": "MODIFY",
+   "regle": "Dessin du film fini comparé côte à côte aux trois gagnants de la barre R29, jugé par un fil séparé qui écrit « verdict : au niveau ». « En dessous » retient la sortie, sauf accord écrit de h avec l'heure",
+   "source": "h 21/11 18:35, h 22/11 11:05, h 21/11 22:37 (pas d'étalon), h 22/11 18:32 ; cahier de h du 8/12 §7 (renverse le méta-audit du 6/12 : le verdict retient de nouveau)",
+   "verrou": {
+    "moment": "sortie",
+    "preuve": "verdict",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "accord_h": true,
+    "verifie": "verdict_film.json : fil séparé nommé, empreinte SHA-256 de l'export égale, verdicts.R02 = « au niveau »"
+   }
   },
   {
    "id": "R03",
-   "regle": "Sujet lisible dès 0,5 s au téléphone, hors du cinquième bas ; l'ouverture crée une question sans y répondre",
-   "source": "film-canvas, lecons C ; règle 2 secondes h 18/11",
-   "verrou": "ligne"
+   "action": "MODIFY",
+   "regle": "Sujet lisible dès 0,5 s au téléphone, hors du cinquième bas ; l'ouverture crée une question sans y répondre ; texte du hook à l'écran dès 0:00, en haut ou au centre, disparu entre 3,0 et 4,5 s",
+   "source": "film-canvas, leçons C ; règle 2 secondes h 18/11 ; cahier de h du 8/12 §4 (texte du hook : conseil d'experts ; nos mesures le contredisent, 3 percées sur 25 avec contre 8 sur 19 sans)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "timeline.json : événement texte_hook entré à 0,1 s au plus, sorti entre 3,0 et 4,5 s, zone « haut » ou « centre ». La lisibilité et la question ouverte restent une déclaration (ligne)"
+   }
   },
   {
    "id": "R04",
+   "action": "KEEP",
    "regle": "Orange seulement sur l'objet clé et les mots clés ; fond sombre",
    "source": "recette (PR #321)",
-   "verrou": "ligne"
+   "verrou": {
+    "moment": "export",
+    "preuve": "declaration",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite une seconde du film ou un fichier qui existe ; le code ne juge pas le fond"
+   }
   },
   {
    "id": "R05",
-   "regle": "Deux éléments de texte incrustés au plus à la fois (sous-titre + un repère)",
-   "source": "h 20/11 13:31",
-   "verrou": "ligne"
+   "action": "KEEP",
+   "regle": "Deux éléments de texte incrustés au plus à la fois (les sous-titres comptent pour un)",
+   "source": "h 20/11 13:31 ; V2 : le repère de série entre à 4,5 s, après la sortie du texte du hook",
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "timeline.json : jamais plus d'un événement texte_hook, texte ou serie à l'écran au même instant, en plus des sous-titres"
+   }
   },
   {
    "id": "R06",
-   "regle": "Chaque chiffre ou fait dit ou montré revérifié à la source primaire, source notée",
-   "source": "lecons A5",
-   "verrou": "ligne"
+   "action": "KEEP, renforcée",
+   "regle": "Chaque chiffre ou fait dit ou montré revérifié à la source primaire, noté avec son lien dans sources.md du film. Un fait chiffré ou contre-intuitif sans source bloque. Une heuristique se dit comme heuristique de premier test, validée par le juge texte avant la voix",
+   "source": "leçons A5 ; cahier de h du 8/12 §6 (éthique)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "sources.md du film : au moins un lien https ; chaque nombre du script (chiffres et nombres en lettres) y figure tel qu'il est dit. Le code ne lit pas la source : le juge texte la relit"
+   }
   },
   {
    "id": "R07",
-   "regle": "Aucune consigne d'envoi, de partage ou d'abonnement, aucun destinataire nommé",
-   "source": "lecons A9, h 17/11",
-   "verrou": "ligne"
+   "action": "REPLACE",
+   "regle": "Aucun appel générique à s'abonner, envoyer, commenter ou partager, aucun destinataire nommé, ni « follow for more », « in conclusion », « thanks for watching ». Après le payoff seulement : la promesse de série (R30) ou un « Save this » avec sa raison dans la même phrase",
+   "source": "leçons A9, h 17/11 ; cahier de h du 8/12 §6 et §14 (nos mesures : la phrase d'envoi allait avec plus de partages, 18 films, non testé en aveugle)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "liste noire cherchée dans le script, les textes à l'écran et la légende ; « save this » permis seulement dans les deux dernières phrases, dans une phrase d'au moins 8 mots"
+   }
   },
   {
    "id": "R08",
-   "regle": "Voix : narratrice en « je », parle à un ami, rapide sans accélération TTS ni coupes qui mangent les mots",
-   "source": "h 17/11, h 21/11",
-   "verrou": "ligne"
+   "action": "KEEP, complétée",
+   "regle": "Voix : narratrice en « je », parle à un ami, rapide sans accélération ni coupes qui mangent les mots ; ton chaleureux, de conversation, jamais monocorde. Voix Kore, prise enregistrée (Kore est une voix de synthèse, dirigée phrase par phrase)",
+   "source": "h 17/11, h 21/11 ; cahier de h du 8/12 §5 ; point P8 du document de conception",
+   "verrou": {
+    "moment": "export",
+    "preuve": "verdict",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "verdict_voix.json : fil séparé nommé, empreinte de la prise retenue égale, verdicts.R08 = « au niveau »"
+   }
   },
   {
    "id": "R09",
+   "action": "KEEP",
    "regle": "Voyants, écrans, boutons dessinés comme les vrais ; températures dites en °C, écrites °C puis °F",
    "source": "h 20/11",
-   "verrou": "ligne"
+   "verrou": {
+    "moment": "export",
+    "preuve": "declaration",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite une seconde du film ou un fichier qui existe ; le code ne juge pas le fond"
+   }
   },
   {
    "id": "R10",
-   "regle": "Animation adulte de qualité : pas de mascotte ni de bruitages enfantins ; objets en gros plan",
-   "source": "h 17/11, DA",
-   "verrou": "ligne"
+   "action": "REPLACE",
+   "regle": "Le raton est le personnage : il agit, il se trompe une fois à l'image, il regarde le spectateur à la question de prédiction et au payoff. Pas de bruitages enfantins, pas de voix aiguë ; objets en gros plan",
+   "source": "cahier de h du 8/12 §5 (Hartmann 2011 pour le regard ; aucune étude sur un raton ; nos mesures n'appuient pas : raton héros du 1er au 13/11, 8 Reels, médiane 2 564 vues). Remplace « pas de mascotte » (h 17/11)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "timeline.json : un événement raton_regard autour de la relance 2 et un pendant le payoff. L'erreur à l'image reste une déclaration (ligne, avec la seconde)"
+   }
   },
   {
    "id": "R11",
-   "regle": "Regardé en mouvement : planches 10 i/s autour des gestes et des coupes, chaque coupe avant/après",
-   "source": "lecons C",
-   "verrou": "ligne"
+   "action": "KEEP",
+   "regle": "Regardé en mouvement : planches à 10 images par seconde autour des gestes et des coupes",
+   "source": "leçons C",
+   "verrou": {
+    "moment": "export",
+    "preuve": "fichier",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite au moins une planche qui existe et n'est pas plus ancienne que film.html"
+   }
   },
   {
    "id": "R12",
-   "regle": "Son mesuré (tools/ecoute_mix.py ou mesures du mix) ; musique sous la voix ; aucun média CC BY, licence commerciale lue",
-   "source": "lecons A3, C",
-   "verrou": "ligne"
+   "action": "MODIFY",
+   "regle": "Son mesuré ; voix au-dessus de tout ; musique de 0 à 3 s puis fondu réel de 0,8 s au plus, jusqu'au silence ; un sting d'une seconde au plus au payoff ; bruitages qui informent seulement ; aucun média CC BY, licence commerciale lue ; aucun son de synthèse maison",
+   "source": "leçons A3, C ; h 3/12 18:54 (sons de synthèse) ; cahier de h du 8/12 §4 (Moreno et Mayer 2000 ; nos mesures contredisent par un cas : la pince a de la musique tout du long)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "musique.wav (piste de musique seule) : présente de 0 à 3 s, silencieuse après 3,8 s hors du sting déclaré (1 s au plus, dans la fenêtre du payoff) ; sons.json de l'épisode : chaque son vient de Mixkit avec sa licence. La voix au-dessus de tout reste une déclaration (ligne, mesure de tools/ecoute_mix.py)"
+   }
   },
   {
    "id": "R13",
+   "action": "KEEP",
    "regle": "Récompense finale plus forte que l'ouverture et centrée sur le vrai sujet",
-   "source": "film-canvas",
-   "verrou": "ligne"
+   "source": "film-canvas ; tools/contraste_pic.py",
+   "verrou": {
+    "moment": "export",
+    "preuve": "declaration",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite une seconde du film ou un fichier qui existe ; le code ne juge pas le fond"
+   }
   },
   {
    "id": "R14",
-   "regle": "Tests des six étapes de editorial/recette.md notés sur l'export avec la seconde",
-   "source": "recette en chaîne h 21/11",
-   "verrou": "ligne"
+   "action": "MODIFY",
+   "regle": "Tests des six étapes de la recette V2 notés sur l'export avec la seconde : relance 1 entre 9 et 11 s, relance 2 entre 19 et 21 s, payoff entre 20 et 26 s, ouverture entre 26 et 30 s",
+   "source": "recette en chaîne h 21/11 ; cahier de h du 8/12 §4 (aucune étude sur ces fenêtres)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "timeline.json : relance1, relance2, payoff et ouverture entrent dans leur fenêtre (editorial/en_vigueur.json → reperes.film.fenetres). Les six tests restent une déclaration (ligne). Un film dont h a validé la durée hors repère (R31) porte le même accord sur sa ligne R14",
+    "accord_h": true
+   }
   },
   {
    "id": "R15",
-   "regle": "Film montré à h avant toute programmation ; rien ne sort sans son feu vert écrit avec l'heure",
-   "source": "lecons A1, h 21/11",
-   "verrou": "ligne"
+   "action": "KEEP",
+   "regle": "Film montré à h avant toute programmation ; rien ne sort sans « ok ép. », « ok planche » et « ok vidéo » écrits avec l'heure dans statut.json",
+   "source": "leçons A1, h 21/11 ; cahier de h du 8/12 (renverse « publie seul » du 3/12)",
+   "verrou": {
+    "moment": "sortie",
+    "preuve": "fichier",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "statut.json de l'épisode : ok_ep, ok_planche et ok_video, chacun avec une date et une heure. Le code ne peut pas vérifier que h a écrit ces mots : le fil recopie son message"
+   }
   },
   {
    "id": "R16",
-   "regle": "Pitch accepté repris tel quel (phrase, image d'ouverture, première phrase mot pour mot) ; tout écart écrit ici ET signalé à h avant l'envoi",
+   "action": "KEEP",
+   "regle": "Pitch accepté repris tel quel (phrase, image d'ouverture, première phrase mot pour mot) ; tout écart écrit dans CONTROLE.md et signalé à h avant l'envoi",
    "source": "h 22/11 12:16 (« quand je règle un truc tu en lâches un autre »)",
-   "verrou": "ligne"
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "statut.json → pitch nomme la fiche de sélection ; la première phrase du script s'y trouve mot pour mot, sinon la ligne R16 porte « écart » avec la date et l'heure du signalement à h"
+   }
   },
   {
    "id": "R17",
-   "regle": "Le geste se voit en gros plan : la main agit sur l'objet (pince, clé, buée)",
+   "action": "KEEP",
+   "regle": "Le geste se voit en gros plan : la main agit sur l'objet",
    "source": "comparaison aux gagnants, h 22/11 12:15",
-   "verrou": "ligne"
+   "verrou": {
+    "moment": "export",
+    "preuve": "declaration",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite une seconde du film ou un fichier qui existe ; le code ne juge pas le fond"
+   }
   },
   {
    "id": "R18",
-   "regle": "Un repère visuel qui évolue avec l'enjeu (barre, jauge, compteur) donne un point focal pendant la preuve",
+   "action": "KEEP",
+   "regle": "Un repère visuel qui évolue avec l'enjeu (barre, jauge, compteur)",
    "source": "h 21/11 00:39",
-   "verrou": "ligne"
+   "verrou": {
+    "moment": "export",
+    "preuve": "declaration",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite une seconde du film ou un fichier qui existe ; le code ne juge pas le fond"
+   }
   },
   {
    "id": "R19",
-   "regle": "Étiquettes sur les pièces quand elles aident à lire l'objet (LOCK/ON/START, pinces numérotées)",
+   "action": "KEEP",
+   "regle": "Étiquettes sur les pièces quand elles aident à lire l'objet",
    "source": "comparaison aux gagnants, h 22/11 12:15",
-   "verrou": "ligne"
+   "verrou": {
+    "moment": "export",
+    "preuve": "declaration",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite une seconde du film ou un fichier qui existe ; le code ne juge pas le fond"
+   }
   },
   {
    "id": "R20",
-   "regle": "Coupe de l'objet : montrer l'intérieur caché qui explique (9 gagnants sur 12 au codage aveugle du 23/11 : utile probable, pas nécessaire ; « sans objet » motivé accepté)",
-   "source": "recherche/2026-11-17_patterns_reels_perces.md",
-   "verrou": "ligne"
+   "action": "KEEP",
+   "regle": "Coupe de l'objet : montrer l'intérieur caché qui explique ; « sans objet » motivé accepté",
+   "source": "recherche/2026-11-17_patterns_reels_perces.md (9 gagnants sur 12 au codage aveugle du 23/11)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "declaration",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite une seconde du film ou un fichier qui existe ; le code ne juge pas le fond"
+   }
   },
   {
    "id": "R21",
-   "regle": "Contrôles du spectateur passés : tools/contraste_pic.py (creux puis pic) et tools/spectateur.py, résultats notés",
-   "source": "film-canvas, lecons C",
-   "verrou": "ligne"
+   "action": "MODIFY",
+   "regle": "Contrôles du spectateur passés (tools/contraste_pic.py, tools/spectateur.py), résultats notés. Après la sortie, courbe de rétention lue à H+24 : falaise à 3 s = hook, entre 10 et 15 s = explication, dans les 3 dernières secondes = fin",
+   "source": "film-canvas, leçons C ; cahier de h du 8/12 §10",
+   "verrou": {
+    "moment": "export",
+    "preuve": "fichier",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py, tools/contraste_pic.py, tools/spectateur.py",
+    "ligne": true,
+    "verifie": "la ligne de CONTROLE.md cite les fichiers de résultat, qui existent. La courbe est un relevé d'après sortie : le verrou ne l'exige pas"
+   }
   },
   {
    "id": "R22",
-   "regle": "Couverture (tools/couverture.mjs) et repère de série (tools/repere_serie.mjs, publication.json → serie) prêts avant le feu vert",
+   "action": "KEEP, renforcée",
+   "regle": "Couverture et repère de série prêts avant le feu vert ; publication.json de l'épisode porte serie (nom, n, suite), couverture (t, lignes) et exceptions, validés par schéma",
    "source": "h 22/11 01:22, PR #499",
-   "verrou": "ligne"
+   "verrou": {
+    "moment": "sortie",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "publication.json : serie.nom, serie.n, serie.suite ; couverture.t, couverture.lignes ; exceptions (liste texte + source) ou exceptions_aucune ; images/couverture.jpg présent"
+   }
   },
   {
    "id": "R23",
-   "regle": "Voix : au moins trois prises, comparées (tools/spectateur.py prises) et envoyées à h ; le montage final suit la prise choisie à l'oreille, l'outil ne départage pas l'intonation seul",
+   "action": "KEEP",
+   "regle": "Voix : au moins trois prises, comparées et envoyées à h ; le montage final suit la prise choisie à l'oreille",
    "source": "h 22/11 13:30 (« l'intonation des voix a été faite ? »)",
-   "verrou": "ligne"
+   "verrou": {
+    "moment": "export",
+    "preuve": "fichier",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "au moins trois fichiers voix/prise_* dans le dossier du film"
+   }
   },
   {
    "id": "R24",
-   "regle": "Décor ou type de plan neuf : avant d'animer, trois images au niveau final (ouverture, temps fort, fin) posées à côté de 2 gagnants dans images_cles.jpg ; Claude les juge lui-même et écrit « verdict : au niveau » ou les refait, sans attendre h. Sans objet seulement si le décor vient d'un film déjà jugé au niveau (le nommer) — AVIS NON BLOQUANT depuis le méta-audit du 6/12 (action 2) : le verdict se note, il ne retient plus la sortie ; il sert au film suivant",
-   "source": "h 22/11 18:26-18:32 (siège passager « on a régressé ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)",
-   "verrou": "ligne, verdict en avis"
+   "action": "MODIFY",
+   "regle": "Décor ou type de plan neuf : avant d'animer, trois images au niveau final (ouverture, temps fort, fin) posées à côté de deux gagnants dans images_cles.jpg, jugées par un fil séparé, « verdict : au niveau » ou refaites, sans attendre h. Sans objet seulement si le décor vient d'un film déjà jugé au niveau, nommé",
+   "source": "h 22/11 18:26-18:32 (siège passager « on a régressé ») ; cahier de h du 8/12 §7 (renverse le méta-audit du 6/12)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "verdict",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "accord_h": true,
+    "verifie": "verdict_images.json : fil séparé nommé, empreinte de images_cles.jpg égale, verdicts.R24 = « au niveau » ou « sans objet : <film déjà jugé> »"
+   }
   },
   {
    "id": "R25",
-   "regle": "Sujet porté par un geste visible (main, bouton, objet), pas un mécanisme invisible à schématiser ; les 3 images clés, seules, sans voix ni texte, comprises à l'aveugle (qui, quoi, où) : tools/lisibilite_aveugle.py → aveugle.json avec \"ok\": true dans le dossier du film. Image ratée = refaire l'image ou changer de sujet — AVIS NON BLOQUANT depuis le méta-audit du 6/12 (action 2) : le verdict se note, il ne retient plus la sortie ; il sert au film suivant",
-   "source": "h 22/11 20:58-21:00 (airbag v2 « pas compréhensible même pour moi » ; « je te rejoins ») ; non bloquant : méta-audit 6/12 collé par h (la bouteille, jugée sous le niveau, 65 294 vues FB)",
-   "verrou": "ligne, verdict en avis"
+   "action": "MODIFY",
+   "regle": "Sujet porté par un geste visible ; les trois images clés, seules, sans voix ni texte, comprises à l'aveugle (qui, quoi, où). Image ratée : la refaire ou changer de sujet",
+   "source": "h 22/11 20:58-21:00 (airbag v2 « pas compréhensible même pour moi ») ; cahier de h du 8/12 §7 (renverse le méta-audit du 6/12)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "verdict",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "accord_h": true,
+    "verifie": "verdict_images.json : même fichier que R24, verdicts.R25 = « compris ». tools/lisibilite_aveugle.py (Gemini) reste une aide avant de demander le juge : son résultat n'est pas la preuve"
+   }
   },
   {
    "id": "R26",
-   "regle": "À chaque instant, quelque chose de pertinent à entendre ou à voir : aucun passage de plus de 1,2 s sans voix ni son net au téléphone (une ambiance discrète ou une caméra qui glisse ne suffisent pas), aucun trou de son > 1,0 s, aucune image figée > 1,0 s, hors des 3 dernières secondes. Une pause « devine » se remplit (3-2-1 : un bip et un chiffre chaque seconde). Mesure : tools/attention.py (bloque tools/export.sh ; pause voulue = ATTENTION_OK=\"raison\" et sa défense ici)",
-   "source": "h 25/11 13:07 (« les réels c'est le jeu de l'attention… il faut toujours quelque chose de pertinent à entendre ou voir ») ; 20 ou 30 : −13 points de rétention pendant la pause muette du pari 7,4-10,0 s",
-   "verrou": "ligne et mesure"
+   "action": "REPLACE",
+   "regle": "À chaque instant, quelque chose de pertinent à entendre ou à voir. Aucun passage de plus de 1,2 s sans voix ni son net, aucun trou de son de plus de 1,0 s, aucune image figée de plus de 1,0 s, hors des 3 dernières secondes. Exceptions : une pause de prédiction de 0,5 à 1 s avant la révélation et une pause après le payoff, remplies par le regard et le geste du personnage, notées dans CONTROLE.md avec leur raison. Aucun « 3-2-1 » bipé par défaut",
+   "source": "h 25/11 13:07 ; 20 ou 30 : 13 points de rétention perdus pendant une pause muette de 2,6 s ; cahier de h du 8/12 §4 (pause de prédiction : aucun test contrôlé)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py, tools/attention.py",
+    "ligne": false,
+    "verifie": "tools/attention.py sur le film et son mix, avec les pauses déclarées dans timeline.json (pause_prediction de 0,5 à 1 s avant le payoff, pause_payoff de 1 s au plus après) : le temps de la pause ne compte pas dans le passage calme, l'image doit bouger pendant la pause. Une autre pause demande l'accord daté de h sur la ligne R26",
+    "accord_h": true
+   }
   },
   {
    "id": "R27",
-   "regle": "Traits codés AVANT la sortie dans mesures/codage_prealable.csv (tools/codage_prealable.py ajouter) : gros plan à 0 s, lumière de l'objet, geste ordinaire, mouvement 0-3 s ; la ligne cite la commande lancée",
-   "source": "méta-audit 6/12, action 6 (seul un codage préalable peut dire si un trait compte ; bilan de Fisher au 20e Reel)",
-   "verrou": "ligne et codage"
+   "action": "KEEP, complétée",
+   "regle": "Traits codés avant la sortie dans mesures/codage_prealable.csv : gros plan à 0 s, lumière de l'objet, geste ordinaire, mouvement de 0 à 3 s, pause de prédiction, promesse de série (épisode promis et source), type de hook, type de fin. Bilan de Fisher au 20e Reel codé",
+   "source": "méta-audit 6/12, action 6 ; cahier de h du 8/12 §10",
+   "verrou": {
+    "moment": "export",
+    "preuve": "fichier",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py, tools/codage_prealable.py",
+    "ligne": false,
+    "verifie": "une ligne pour ce dossier dans mesures/codage_prealable.csv (les colonnes neuves arrivent avec tools/codage_prealable.py au bloc D)"
+   }
   },
   {
    "id": "R28",
-   "regle": "Heure de sortie notée : entre 14 h et 20 h Bruxelles par défaut ; hors créneau, la raison (test des 10 hors créneau)",
-   "source": "méta-audit 6/12, action 3 (FB : 5/25 percées dans le créneau, 0/36 hors créneau, créneau choisi après coup)",
-   "verrou": "ligne"
+   "action": "REPLACE",
+   "regle": "Heure de sortie notée, entre 14 h et 20 h Bruxelles par défaut, fuseau d'audience America/New_York. publish_at contrôlé par le verrou. Hors créneau, raison écrite",
+   "source": "méta-audit 6/12, action 3 (FB : 5 percées sur 25 dans le créneau, 0 sur 36 hors créneau, créneau choisi après coup)",
+   "verrou": {
+    "moment": "sortie",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py, tools/creneau.py",
+    "ligne": false,
+    "verifie": "publish_at de statut.json contre config/publication.json → creneau_defaut ; hors créneau, heure_hors_creneau porte la raison"
+   }
   },
   {
    "id": "R29",
-   "regle": "Barre câbles-pince : film comparé côte à côte aux câbles (en_ep107_jumpwait) et à la pince (en_ep44_jumpstart) sur l'image, le son et le rythme ; CONTROLE.md porte une ligne « Barre câbles-pince : au niveau » ; « en dessous » sur un seul des trois bloque l'export",
-   "source": "h 3/12 19:12 ; maintenue bloquante par h le 6/12 20:20 Bruxelles (carte « Fusionner, barre câbles-pince bloquante »)",
-   "verrou": "ligne et barre"
+   "action": "REPLACE",
+   "regle": "Barre à trois gagnants de formes différentes, choisis parce qu'ils ressemblent à CE Reel, parmi la pince, le garage, le volant bloqué v2, la clé morte et la buée. Comparaison côte à côte sur l'image, le son et le rythme par un fil séparé. « En dessous » sur un seul des trois volets retient la sortie",
+   "source": "h 21/11 22:37 (« la buée a percé mais c'est pas une bible ») ; cahier de h du 8/12 §7. Remplace la barre câbles-pince (h 3/12 19:12)",
+   "verrou": {
+    "moment": "sortie",
+    "preuve": "verdict",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "verdict_film.json : verdicts.R29 nomme trois gagnants de la liste et dit « au niveau » sur image, son et rythme. Le seuil mesuré (point P7) n'est pas appliqué : les exports des gagnants ne sont pas mesurés"
+   }
+  },
+  {
+   "id": "R30",
+   "action": "NOUVELLE",
+   "regle": "Promesse de série : la dernière phrase nomme l'objet du prochain épisode, un sujet accepté par h et en production, source notée. « Tomorrow: » seulement si ce film a son « ok vidéo » ; sinon « Next: » ; sinon boucle de phrase. L'épisode suivant doit être celui qui a été promis",
+   "source": "cahier de h du 8/12 §6 ; point P2 du document de conception",
+   "verrou": {
+    "moment": "export et sortie",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "verifie": "publication.json → serie.suite : soit {fin : boucle} ou {fin : save}, soit {episode, mot, source} ; l'épisode promis existe, avec ok_video pour « Tomorrow » ou ok_ep pour « Next » ; le mot est dans la dernière phrase du script ; à la sortie, ce film est celui que le Reel V2 précédent a promis"
+   }
+  },
+  {
+   "id": "R31",
+   "action": "NOUVELLE",
+   "regle": "Durée et mots : 27 à 30 s, 65 à 80 mots (lus dans editorial/en_vigueur.json → reperes.film), une idée, deux étapes au plus, un seul chiffre, sauf justification écrite validée par h, comptée dans mesures/passages_outre.csv",
+   "source": "cahier de h du 8/12 §2.1 (nos mesures : 9 des 14 percées chronométrées sont hors de cette bande ; seule la bande au-delà de 35 s échoue)",
+   "verrou": {
+    "moment": "export",
+    "preuve": "mesure",
+    "bloque": true,
+    "controle": "tools/verrou_regles.py",
+    "ligne": false,
+    "accord_h": true,
+    "verifie": "nombre de mots du script et durée de la vidéo contre reperes.film ; plus d'un chiffre = avis imprimé, non bloquant"
+   }
   }
  ]
 }

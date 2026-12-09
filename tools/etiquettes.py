@@ -24,11 +24,10 @@ NY = ZoneInfo("America/New_York")
 
 
 def _creneaux():
-    p = os.path.join(ROOT, "config", "publication.json")
-    try:
-        return [(c["id"], c["heure"]) for c in json.load(open(p, encoding="utf-8"))["creneaux"]]
-    except (OSError, ValueError, KeyError):
-        return [("A", "07:00"), ("B", "12:00"), ("C", "17:00")]
+    """Créneaux A, B, C du palier du 31/10 (heure de New York). Ils ont quitté config/publication.json à la refonte V2
+    (8/12/2026, une sortie par jour : config → rythme) ; ils restent ici comme étiquette d'histoire, pour comparer les
+    épisodes sortis sous ce calendrier. Rien ne s'en sert pour programmer."""
+    return [("A", "07:00"), ("B", "12:00"), ("C", "17:00")]
 
 
 def creneau(publish_at):

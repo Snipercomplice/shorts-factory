@@ -22,6 +22,7 @@ secrète de l'appli ne servent qu'à cet échange et ne sont pas enregistrés.""
 import argparse, getpass, glob, json, os, sys, time, uuid
 import urllib.error, urllib.parse, urllib.request
 import verrou  # tools/verrou.py : un seul publieur (Mac ou GitHub Actions) par épisode
+import verrou_regles  # verrou des règles, moment « sortie » : un épisode V2 refusé ne part pas
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -101,6 +102,15 @@ def programmer(t, ep, rattrapage=False):
     if raison:
         if rattrapage:
             print(f"{eid} : rien envoyé, {raison}.")
+        return
+    # verrou de sortie V2 (tools/verrou_regles.py) : trois feux verts datés, verdict du film par un fil séparé, reçu de
+    # l'export, promesse de série, créneau, une sortie par jour. Un épisode programmé avant la V2 n'est pas concerné.
+    refus = verrou_regles.refus_sortie(ep)
+    verrou_regles.noter_refus(ep, refus)   # le motif s'écrit dans statut.json → verrou_sortie, et s'en va quand il est levé
+    s.pop("verrou_sortie", None)
+    if refus:
+        s["verrou_sortie"] = {"etat": "refusé", "motifs": refus}
+        print(f"{eid} : Facebook, rien envoyé, verrou de sortie :\n  - " + "\n  - ".join(refus), flush=True)
         return
     quand = datetime.fromisoformat(s["publish_at"].replace("Z", "+00:00"))
     maintenant = datetime.now(timezone.utc)

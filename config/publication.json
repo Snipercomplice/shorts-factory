@@ -9,8 +9,26 @@
     "heure_defaut": "18:00",
     "ecart_minimum_minutes": 60,
     "source": "h 8/12/2026 23:17 Bruxelles, carte « Ok design, V2 sur films Canvas » (docs/refonte_2026-12-08.md, point P4) : une sortie par jour de Bruxelles au plus, 18:00 par défaut. Remplace une sortie par heure (h 3/12 18:35), 4 par jour (h 3/12 15:38) et 3 par jour (h 31/10 01:40 Paris)",
-    "applique_par": "déclaré ici le 8/12 ; aucun outil ne retient encore la deuxième sortie du jour : tools/verrou_regles.py --sortie l'appliquera au bloc B de la refonte, avec la règle de baisse (P4)",
-    "lu_par": "tools/vue_reels.py, tools/coherence.py ; seul endroit où le rythme s'écrit"
+    "applique_par": "tools/verrou_regles.py --sortie, appelé par les outils de publication (instagram_publish.py, facebook_publish.py, youtube_uploadpost.py, youtube_upload.py) : la deuxième sortie du même jour de Bruxelles est refusée ; tools/planning.py ne propose qu'un créneau par jour, à heure_defaut",
+    "lu_par": "tools/verrou_regles.py, tools/planning.py, tools/juges.py, tools/vue_reels.py, tools/coherence.py ; seul endroit où le rythme s'écrit"
+  },
+  "baisse": {
+    "fenetre": 7,
+    "vues_mediane": 0.3,
+    "duree_regardee": 0.15,
+    "releve_h": 24,
+    "effet": "une sortie tous les 2 jours",
+    "levee_h": null,
+    "source": "docs/refonte_2026-12-08.md, point P4 (h 8/12/2026 23:17) : reprise de la règle « redescendre » du palier du 31/10 (recherche/rythme_publication_2026-10-30.md), qu'aucun outil n'appliquait",
+    "applique_par": "tools/verrou_regles.py --sortie : médiane des vues et de la durée moyenne regardée des 7 derniers Reels V2 contre les 7 d'avant, premier relevé Instagram à 24 h ou plus (mesures/stats_reels.csv). Baisse de plus de 30 % des vues ou de plus de 15 % de la durée : une sortie tous les 2 jours, jusqu'à la levée écrite de h, notée ici dans levee_h {le, mots}. Non calculée avant 14 Reels V2 relevés"
+  },
+  "verrou_sortie": {
+    "depuis": "2026-12-08T22:17:00Z",
+    "chaine_fixe": [
+      "en_ep143_wheelshake"
+    ],
+    "source": "h 8/12/2026 23:17 Bruxelles, carte « Ok design, V2 sur films Canvas » : tout épisode dont publish_at est postérieur passe tools/verrou_regles.py --sortie avant de partir ; les sorties d'avant finissent leur tournée comme avant. chaine_fixe : épisodes de la chaîne fixe (en réserve) admis sans reçu d'export Canvas, le seul prévu est le pilote ép. 143 (point P1)",
+    "lu_par": "tools/verrou_regles.py (refus_sortie, c_recu)"
   },
   "creneau_defaut": {
     "fuseau": "Europe/Brussels",
@@ -21,33 +39,15 @@
     "source": "R28, méta-audit du 6/12 action 3 ; maintenu par h le 6/12 20:20 Bruxelles. Hors créneau : statut.json porte « heure_hors_creneau » avec la raison",
     "lu_par": "tools/creneau.py, tools/planning.py, tools/coherence.py ; seul endroit où le créneau s'écrit"
   },
-  "calendrier_note": "shorts_par_jour, creneaux et palier : calendrier de tools/planning.py, palier du 31/10 (chaîne fixe, en réserve). tools/planning.py ne propose plus que les créneaux qui tombent dans creneau_defaut ; le rythme en vigueur est « rythme » ci-dessus (une sortie par jour depuis le 8/12). Ces trois clés sortent de la config au bloc B de la refonte, avec les outils qui les lisent.",
-  "shorts_par_jour": 3,
-  "creneaux": [
-    {
-      "id": "A",
-      "heure": "07:00",
-      "pourquoi": "trajet du matin côte Est (13 h Paris, 12 h jusqu'au 1/11) ; l'ép. 11 sortie à 7 h 29 NY a fait le meilleur départ IG (2 658 vues en 4 h) et ~1 100 vues YT"
-    },
-    {
-      "id": "B",
-      "heure": "12:00",
-      "pourquoi": "pause de midi côte Est, 9 h côte Ouest (18 h Paris, 17 h jusqu'au 1/11) ; ép. 12 (11 h NY) et 13 (13 h NY) ~1 000-1 100 vues YT"
-    },
-    {
-      "id": "C",
-      "heure": "17:00",
-      "pourquoi": "sortie du travail côte Est, 14 h côte Ouest (23 h Paris, 22 h jusqu'au 1/11) ; reste dans la même journée américaine que A et B, la tournée Mac publie encore IG (ép. 15 sortie à 22 h 03)"
-    }
-  ],
-  "debut": "2026-10-31",
-  "palier": {
-    "actuel": "3 par jour (A, B, C) sur YouTube, Instagram et Facebook depuis le 31/10, décision de h le 31/10 01:40 Paris (« 3 shorts/jour partout »)",
-    "pourquoi": "rafale du 30/10 : sur YouTube, seuls les 3 premiers Shorts de la journée américaine ont été poussés (ép. 11-13 ≈ 1 100 vues ; ép. 14-15 ≈ 4 ; ép. 10, 4e du 29/10 NY, 15) ; Instagram sans cannibalisation visible. Donc 3 créneaux dans la même journée de New York, jamais un 4e",
-    "redescendre": "si sur 7 jours la médiane des vues par vidéo (IG J+2, YT) baisse de plus de 30 % par rapport aux 7 épisodes précédents, ou la durée moyenne regardée de plus de 15 % (recherche/rythme_publication_2026-10-30.md)",
-    "plafond_sans_revue": 3,
-    "statut": "palier du 31/10, remplacé pour les Reels par « rythme » (h 3/12) ; gardé comme historique et pour la règle « redescendre », qu'aucun outil n'applique encore"
+  "serie": {
+    "nom": "WHAT YOUR CAR HIDES",
+    "t": 4.5,
+    "retour_fin_s": 2.0,
+    "suite": "objet : {\"fin\": \"boucle\"} ou {\"fin\": \"save\"}, ou {\"episode\": \"<id>\", \"mot\": \"Tomorrow\" ou \"Next\", \"source\": \"<lien>\"}",
+    "source": "recette V2 (editorial/recette.md, « La fin et la série ») : nom de la série, entrée du repère à 4,5 s, retour sur les 2 dernières secondes. publication.json de chaque épisode porte serie {nom, n, suite} (R22, R30)",
+    "lu_par": "tools/verrou_regles.py (R22 : le nom de série de l'épisode est celui-ci) ; tools/repere_serie.mjs lira t et retour_fin_s au bloc C de la refonte"
   },
+  "debut": "2026-10-31",
   "youtube": {
     "categoryId": "2",
     "privacy_avant_publication": "private",
