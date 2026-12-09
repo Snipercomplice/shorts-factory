@@ -940,12 +940,13 @@
     });
   }
 
-  // ---------------------------------------------------------------- carton final : fond noir + « FOLLOW FOR MORE! » (h, 30/10)
+  // ---------------------------------------------------------------- carton final : fond noir + son texte (h, 30/10). Refonte V2
+  // (9/12/2026) : aucun texte par défaut, le découpage écrit le sien (« fin.text ») ou n'a pas de carton.
   function endcard(g, sh) {
     if (sh.carte) return carte(g, sh);
     S("rect", { x: -400, y: -600, width: 1880, height: 2600, fill: "#000" }, g);
     const tx = S("text", { x: 540, y: 850, "text-anchor": "middle", fill: C.cream, ...font(88, 900), "letter-spacing": 2 }, g);   // y 850 : au-dessus de la bande droite des boutons (y ≥ 900), qa_video 30/10
-    tx.textContent = sh.text || "FOLLOW FOR MORE!";
+    tx.textContent = sh.text || "";
     return (t) => {
       const u = prog(t, sh.at + 0.1, 0.4, ease.back);
       tx.setAttribute("opacity", clamp(u * 1.5));

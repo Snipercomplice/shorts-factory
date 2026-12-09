@@ -10,7 +10,7 @@ calendrier proposait deux créneaux sur trois hors du créneau en vigueur, et se
 verrou levé sans être comptées.
 
 Où chaque chose s'écrit, une seule fois :
-  - repère de mots et de durée d'un Reel : editorial/en_vigueur.json → reperes.film (la recette le cite, les outils le lisent) ;
+  - repère de mots, de phrases et de durée d'un Reel : editorial/en_vigueur.json → reperes.film (la recette le cite, les outils le lisent) ;
   - rythme de sortie                      : config/publication.json → rythme ;
   - créneau par défaut et raison hors créneau : config/publication.json → creneau_defaut (R28) ;
   - ce que le verrou exige, à quel moment et sur quelle preuve : editorial/regles_film.json → champ « verrou » de chaque
@@ -61,6 +61,14 @@ def c_repere(env, recette, moteur):
             out.append(f"editorial/recette.md dit {m[1]}-{m[2]} mots, en_vigueur.json dit {mots[0]}-{mots[1]}")
         if (int(m[3]), int(m[4])) != duree:
             out.append(f"editorial/recette.md dit {m[3]}-{m[4]} s, en_vigueur.json dit {duree[0]}-{duree[1]}")
+    ph = tuple(rep.get("phrases") or ())
+    m = re.search(r"soit (\d) ou (\d) phrases", recette)
+    if not ph:
+        out.append("editorial/en_vigueur.json : « reperes.film.phrases » absent (nombre de phrases d'un Reel)")
+    elif not m:
+        out.append("editorial/recette.md : « La structure type » sans « soit N ou M phrases »")
+    elif (int(m[1]), int(m[2])) != ph:
+        out.append(f"editorial/recette.md dit {m[1]} ou {m[2]} phrases, en_vigueur.json dit {ph[0]} ou {ph[1]}")
     for r in env.get("regles", []):
         for a, b in re.findall(r"(\d+)\s*-\s*(\d+) mots", r):
             if (int(a), int(b)) != mots:
@@ -222,6 +230,7 @@ def c_journal(statuts, journal):
 # Cibles de durée (s) ou de mots écrites en dur : une plage « N-M s », « N to M words », « N <= dur <= M » ou DUR = (N, M)
 CIBLE_S = re.compile(r"(?<![\d.,])(\d{2})\s*(?:-|–| to | à )\s*(\d{2})[\s-]*(?:seconds?\b|secondes?\b|s\b)")
 CIBLE_MOTS = re.compile(r"(?<![\d.,])(\d{2,3})\s*(?:-|–| to | à )\s*(\d{2,3})\s*(?:words|mots)\b")
+CIBLE_PHRASES = re.compile(r"(?<![\d.,])(\d)\s*(?:or|ou)\s*(\d)\s*(?:short |courtes )?(?:sentences|phrases)\b")
 CIBLE_CODE = re.compile(r"(\d{2})\s*<=\s*dur\w*\s*<=\s*(\d{2})|\bDUR\w*\s*=\s*\(\s*(\d{2})(?:\.0)?\s*,\s*(\d{2})(?:\.0)?\s*\)")
 HORS_CHAMP_OUTILS = {"tools/coherence.py": "ses propres cas d'essai", "tools/double_lecture.py": "tranches d'analyse des durées, pas une cible"}
 LISENT_LE_REPERE = ("tools/moteur_scripts.py", "tools/moteur_realisateur.py", "tools/check_script.py", "tools/lint_episode.py")
@@ -229,7 +238,7 @@ LISENT_LE_REPERE = ("tools/moteur_scripts.py", "tools/moteur_realisateur.py", "t
 
 def c_outils(env, outils):
     rep = (env.get("reperes") or {}).get("film") or {}
-    mots, duree = tuple(rep.get("mots") or ()), tuple(rep.get("duree_s") or ())
+    mots, duree, ph = tuple(rep.get("mots") or ()), tuple(rep.get("duree_s") or ()), tuple(rep.get("phrases") or ())
     out = []
     for f, texte in sorted(outils.items()):
         if f in HORS_CHAMP_OUTILS or "_long" in f:
@@ -242,6 +251,9 @@ def c_outils(env, outils):
                     out.append(f"{f}:{n} écrit une durée visée de {a} à {b} s (repère : {duree[0]} à {duree[1]} s, editorial/en_vigueur.json → reperes.film)")
                 if u == "mots" and 40 <= a < b <= 130 and (a, b) != mots:
                     out.append(f"{f}:{n} écrit {a} à {b} mots (repère : {mots[0]} à {mots[1]}, editorial/en_vigueur.json → reperes.film)")
+            for a, b in CIBLE_PHRASES.findall(l):
+                if ph and (int(a), int(b)) != ph:
+                    out.append(f"{f}:{n} écrit {a} ou {b} phrases (repère : {ph[0]} ou {ph[1]}, editorial/en_vigueur.json → reperes.film.phrases)")
     for f in LISENT_LE_REPERE:
         if f in outils and not re.search(r'reperes"\]\["film"\]', outils[f]):
             out.append(f"{f} ne lit plus editorial/en_vigueur.json → reperes.film")
@@ -319,18 +331,20 @@ def essai(d):
         casse("outils", lambda x: x["outils"].update({"tools/check_script.py": x["outils"]["tools/check_script.py"] + "\nDUR = (30.0, 45.0)\n"})),
         casse("outils", lambda x: x["outils"].update({"tools/moteur_realisateur.py": 'ok("Recette durée", 24 <= dur <= 27, "")\n'})),
         casse("outils", lambda x: x["outils"].update({"tools/lint_episode.py": "L = SCHEMA['lint']\n"})),
+        casse("repère", lambda x: x["env"]["reperes"]["film"].update(phrases=[6, 7])),
+        casse("outils", lambda x: x["outils"].update({"tools/moteur_scripts.py": x["outils"]["tools/moteur_scripts.py"] + '\nprompt = "65-80 words, 6 or 7 sentences"\n'})),
     ]
     rates = [(nom, i) for i, (nom, res) in enumerate(cas, 1) if not res]
     for i, (nom, res) in enumerate(cas, 1):
         print(f"  {'ok   ' if res else 'ÉCHEC'} cas {i:>2} ({nom}) : {res[0][:110] if res else 'contradiction injectée non vue'}")
-    return rates
+    return rates, len(cas)
 
 
 if __name__ == "__main__":
     d = donnees()
     if "--essai" in sys.argv:
-        rates = essai(d)
-        print(f"{len(rates)} contrôle(s) aveugle(s) sur 24 cas" if rates else "24 contradictions injectées, 24 vues")
+        rates, n = essai(d)
+        print(f"{len(rates)} contrôle(s) aveugle(s) sur {n} cas" if rates else f"{n} contradictions injectées, {n} vues")
         sys.exit(1 if rates else 0)
     total = 0
     for nom, res in controles(d):

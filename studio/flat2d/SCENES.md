@@ -1,6 +1,6 @@
 # Bibliothèque de scènes flat2d : ce que chaque scène MONTRE, et comment écrire `decoupage.json`
 
-> **État au 8/12/2026 : chaîne en réserve** (V2 sur films Canvas, h 8/12 23:17). **Fin V2** : plus de carton « FOLLOW FOR MORE! » ; `fin` vaut `null` ou une annonce de la suite, selon `editorial/recette.md` (« La fin et la série »). Les exemples plus bas qui montrent ce carton datent d'avant ; le défaut de `tools/make_episode.py` et l'avertissement de `tools/lint_episode.py` changent au bloc C de la refonte.
+> **État au 8/12/2026 : chaîne en réserve** (V2 sur films Canvas, h 8/12 23:17). **Fin V2** : plus de carton « FOLLOW FOR MORE! » ; `fin` vaut `null` ou une annonce de la suite, selon `editorial/recette.md` (« La fin et la série »). Depuis le bloc C de la refonte (9/12/2026), `tools/make_episode.py` ne met aucun carton quand `fin` est absent, refuse un `fin` sans `text`, et `tools/lint_episode.py` refuse un carton qui porte une formule de la liste noire de `tools/verrou_regles.py`.
 
 Chaîne fixe (plan `docs/chaine_fixe_plan_2026-10-30.md`) : l'IA n'écrit que `script.json` et **`decoupage.json`** ;
 `tools/make_episode.py` en fait `episode.json`, `tools/lint_episode.py` le contrôle avant tout rendu.
@@ -36,7 +36,7 @@ On choisit la scène qui montre ce verbe (test « texte caché » : l'image sans
 | caler sur une pente, passer P puis lever le pied, la voiture recule et se pose sur le verrou (CLUNK), P dur à quitter, rembobiner, refaire : frein tenu, frein de stationnement, puis P | `parkpawl` | quatre vues d'un même monde (5/11, ép. 32) : rue en pente avec radio du verrou ; roue dentée de sortie + cliquet (verrou de stationnement) ; console (pare-brise, levier P R N D, frein à main, patte de UH) ; comparaison PARK FIRST / BRAKE FIRST |
 | envoyer à quelqu'un | `phone` | téléphone, bulle qui part, avion en papier orange |
 | faire l'erreur et la subir : glisser et tomber, se faire noircir de fumée, éclabousser, projeter contre le siège, suer de panique, frimer puis se dégonfler ; regarder le spectateur, montrer, douter, envoyer | `personnage` | le héros muet plein cadre : raton laveur mécano « UH » (1/11), poses nommées + `actions` comiques, bulle « ? » / « ! » ; sur tout autre plan : `perso` DANS la scène (`in_scene`, à l'échelle du décor) ou en médaillon (voir §4) |
-| (fin) | `endcard` | carton noir « FOLLOW FOR MORE! » ou carte « REMEMBER » (`fin.type: "carte"`, ép. 12), ajouté par `fin`, jamais écrit à la main |
+| (fin) | `endcard` | facultatif : carton noir qui annonce la suite, ou carte « REMEMBER » (`fin.type: "carte"`, ép. 12), ajouté par `fin` avec son `text`, jamais écrit à la main ; sans `fin`, pas de carton |
 
 Une scène qui manque = **une scène neuve par épisode, pas plus**, codée par Fable dans `flat2d.js`, ajoutée ici et
 dans `schema.json` (nom, verbe, paramètres, repères). C'est la règle anti-uniformité (recherche du 30/10).
@@ -74,7 +74,7 @@ Toute clé `at`, `out`, `from` ou `*_at` (et les listes `lift_at`, `gaps_at`, `h
     { "at": "hook:slam-0.15", "scene": "pedal", "phrase": "hook", "press": [{ "at": 0, "v": 0 }, { "at": "hook:slam", "v": 1, "dur": 0.15 }],
       "cam": [{ "at": 0, "x": 540, "y": 900, "s": 1.0 }, { "at": "hook:slam", "s": 1.1, "dur": 1.2 }] }
   ],
-  "fin": { "text": "FOLLOW FOR MORE!", "after": 0.3, "dur": 1.6 },
+  "fin": null,
   "son": { "music": { "file": "music_2_masking_the_masters_0-45s", "peak_in_file": 27.4 }, "pic": "chiffre:fifteen",
            "ambiance": { "file": "amb_city_light_traffic", "gain": 0.12 } }
 }
@@ -460,8 +460,8 @@ Palette : `theme.fr_palette` = `papier` (défaut), `nuit`, `plan`. Paramètres c
 Mot ou phrase introuvable ; scène ou paramètre inconnu (faute de frappe) ; plans dans le désordre ou premier plan ≠ 0 ;
 voix > 30 s ; silence > 0,5 s dans une phrase ou > 1,0 s entre deux phrases ; plus de 4 s sans changement visuel calé sur
 un mot ; indicateur absent, apparu après 5 s ou visible moins de la moitié du temps ; deux courbes orange dans un graphe ; courbe pointillée muette (sans étiquette, ou tracée > 0,4 s avant elle) ;
-musique hors licence Mixkit ou identique au dernier épisode ; carton final hors 1-2 s ; dernière phrase sans « send … to
-someone » ; texte hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; `check_script.py` en alerte sur le texte ; **moins de 4 plans nouveaux** par rapport aux 5 épisodes précédents (§4 bis),
+musique hors licence Mixkit ou identique au dernier épisode ; carton final hors 1-2 s, sans texte ou portant une formule de la liste noire (`tools/verrou_regles.py`) ; consigne d'envoi « send … to
+someone » dans le script ; texte hors du repère de mots (`editorial/en_vigueur.json` → `reperes.film.mots`), > 3,0 mots/s, plus d'une bascule « but » ; `check_script.py` en alerte sur le texte ; **moins de 4 plans nouveaux** par rapport aux 5 épisodes précédents (§4 bis),
 `flip` sur graph/flow/phone, roulis |r| > 6°.
 Avertissements (ne bloquent pas) : fil rouge sur moins de 4 plans, plan statique > 2 s avec une seule clé caméra,
 première et dernière scène de famille différente (boucle), même plan 3 fois ou plus dans l'épisode, débit > 2,7 mots/s, musique déjà prise dans les 3 derniers.
