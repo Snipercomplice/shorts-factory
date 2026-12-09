@@ -1,11 +1,12 @@
 {
-  "doc": "File des sujets (1/11, h : « il faut que les SUJETS soient vraiment bien »). Lue et classée par tools/sujets.py ; la routine prend `python3 tools/sujets.py --prochain`, puis le juge indépendant `tools/juges.py sujet`. Une ligne = un sujet : grille S/E/D/I (brief §0) + H (le raton laveur peut FAIRE l'erreur et la SUBIR à l'image), preuve que la croyance est répandue, perte chiffrée, action flat2d, scènes de la bibliothèque. Chiffres marqués « à vérifier » : à sourcer avant le texte (lecons.md 19/10). Doublons (ménage du 8/12) : tools/sujets.py ne propose jamais un sujet libre qui a déjà son dossier d'épisode ; « deja_episodes » nomme l'épisode quand il porte un autre nom (vérifié sur episodes/CATALOGUE.md et publication.json).",
+  "doc": "File des sujets (1/11, h : « il faut que les SUJETS soient vraiment bien »). Lue et classée par tools/sujets.py ; la routine prend `python3 tools/sujets.py --prochain`, puis le juge indépendant `tools/juges.py sujet`. Une ligne = un sujet : grille S/E/D/I (brief §0) + H (le raton laveur peut FAIRE l'erreur et la SUBIR à l'image), preuve que la croyance est répandue, perte chiffrée, action flat2d, scènes de la bibliothèque. Chiffres marqués « à vérifier » : à sourcer avant le texte (lecons.md 19/10). Doublons (ménage du 8/12) : tools/sujets.py ne propose jamais un sujet libre qui a déjà son dossier d'épisode ; « deja_episodes » nomme l'épisode quand il porte un autre nom (vérifié sur episodes/CATALOGUE.md et publication.json). Série WHAT YOUR CAR HIDES (V2, 9/12) : les candidats « chaine: canvas » viennent d'un lot soumis à h (`lot`, `fiche`) ; statut « proposé » tant que h n'a dit ni oui ni non, « libre » après `tools/sujets.py --accepter <id> \"date heure « mots »\"`. Leurs notes S/E/D/I/H sont celles de l'auteur du lot, données sans complaisance : un sujet sous les portes le reste après un oui de h, sauf si son angle ou son ouverture change. Sources : pages lues le jour du lot.",
   "types": {
     "danger_corps": "le corps du spectateur est en jeu (choc, freinage, visibilité)",
     "mythe_argent": "une croyance répandue fait perdre de l'argent, règle un débat",
     "usure_voiture": "un geste courant abîme la voiture (facture visible)",
     "conseil_saison": "conseil lié à la saison sans perte visible à 0 s",
-    "curiosite": "mécanisme intéressant sans enjeu pour « you »"
+    "curiosite": "mécanisme intéressant sans enjeu pour « you »",
+    "cause_cachee": "la voiture fait une chose gênante ou inquiétante dont la cause, cachée, se règle d'un geste (série WHAT YOUR CAR HIDES, 9/12)"
   },
   "faits": {
     "en_ep04_braking": "danger_corps",
@@ -532,6 +533,418 @@
       "proche_de": [
         7
       ]
+    },
+    {
+      "id": "childlock",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "cause_cachee",
+      "titre": "Your back door isn't broken. It's locked from its edge.",
+      "mecanisme": "Le verrou « sécurité enfant » est un petit levier sur la tranche de chaque porte arrière, visible porte ouverte : enclenché, la poignée intérieure n'ouvre plus",
+      "fausse_intuition": "La poignée intérieure de la porte arrière est cassée",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : les manuels Hyundai et Kia consacrent une section au verrou et à son effet sur la poignée intérieure",
+      "qui": "quiconque transporte un adulte à l'arrière d'une voiture qui a servi à des enfants, ou d'une voiture d'occasion",
+      "perte": {
+        "nature": "panne",
+        "chiffre": "coincé à l'arrière ; une réparation payée pour rien (non chiffré)",
+        "a_0s": true
+      },
+      "destinataire": "le parent ou l'ami dont « la porte de derrière est cassée »",
+      "erreur_raton": "coincé à l'arrière, il tire la poignée, tape à la vitre, passe par-dessus le siège avant",
+      "ouverture_0s": "la main qui tire la poignée intérieure, la porte qui ne bouge pas",
+      "geste": "ouvrir de l'extérieur, basculer le levier sur la tranche de la porte",
+      "promesse": "Next: the back door that only opens from the outside.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "Hyundai Tucson 2025, Child-protector rear door locks, https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/en_US/id6f0482b68ae.html",
+        "Kia Carnival 2024, https://ownersmanual.kia.com/full_webhelp/KA4/2024/en_US/topics/t00114.html"
+      ],
+      "S": 2,
+      "E": 1,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        95,
+        43,
+        41
+      ],
+      "saison": "toute l'année",
+      "limite": "Enjeu faible : personne n'est en danger. Même famille d'image que la sortie cachée des portes électriques (ép. 95), refusée par h le 3/12 pour image pas claire et niche ; ici toute voiture à portes arrière est concernée"
+    },
+    {
+      "id": "cabinfilter",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "cause_cachee",
+      "titre": "Your windows take longer to defog every winter. Check behind the glovebox.",
+      "mecanisme": "Le filtre d'habitacle, le plus souvent derrière la boîte à gants ou sous la planche de bord, se colmate ; il laisse passer moins d'air et la buée met plus de temps à partir (AAA)",
+      "fausse_intuition": "Le chauffage ou la ventilation est en train de lâcher",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : AAA liste « foggy windows that take longer to clear » parmi les signes d'un filtre à changer",
+      "qui": "tout conducteur, les matins froids et humides",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "la vue à travers le pare-brise, chaque matin humide (non chiffré)",
+        "a_0s": false
+      },
+      "destinataire": "celui qui se plaint que sa voiture « ne désembue plus »",
+      "erreur_raton": "ventilation à fond, il essuie le pare-brise à la manche ; il sort le filtre, noir de feuilles",
+      "ouverture_0s": "la bouche d'aération en gros plan, un ruban qui flotte à peine, la soufflerie au maximum",
+      "geste": "ouvrir la trappe derrière la boîte à gants, changer le filtre",
+      "promesse": "Next: the filter hiding behind your glovebox.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "AAA (The Auto Club Group), Keeping your car cabin air filter clean, https://www.acg.aaa.com/connect/blogs/4c/auto/keeping-car-cabin-air-filter-clean"
+      ],
+      "S": 2,
+      "E": 2,
+      "D": 2,
+      "I": 3,
+      "H": 2,
+      "proche_de": [
+        87,
+        39,
+        76,
+        35
+      ],
+      "saison": "octobre-mars",
+      "limite": "Même famille que la buée (ép. 87) : univers et cadrage à refaire à neuf (h 6/12). L'emplacement du filtre varie selon la voiture. L'image d'ouverture proposée ne montre pas la perte"
+    },
+    {
+      "id": "cloudylights",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "danger_corps",
+      "titre": "New bulbs won't fix your headlights. The plastic is eating the light.",
+      "mecanisme": "L'optique en plastique, jaunie par le soleil, retient la lumière : un phare terni ne donne que 20 % de la lumière d'un phare neuf, 22 % en feux de croisement ; remise en état environ 70 %, remplacement 100 % (AAA, 2018)",
+      "fausse_intuition": "Les ampoules sont usées, il en faut de plus fortes",
+      "preuve_croyance": "AAA, 11/12/2018 : « most drivers are not in the habit of routinely inspecting their headlights » ; signes de dégradation dès trois à cinq ans",
+      "qui": "tout conducteur d'une voiture de quelques années, maintenant qu'il fait nuit à 17 h",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "20 % de la lumière d'un phare neuf (AAA 2018, essai sur les phares de deux berlines d'environ 11 ans)",
+        "a_0s": true
+      },
+      "destinataire": "le parent qui « n'aime plus conduire la nuit »",
+      "erreur_raton": "il change les ampoules, rallume, la route reste aussi sombre",
+      "ouverture_0s": "deux phares de face la nuit, l'un clair, l'autre jaune et voilé, et leurs deux faisceaux sur la route",
+      "geste": "regarder l'optique de jour ; si l'ampoule se voit mal à travers, faire polir ou remplacer l'optique",
+      "promesse": "Next: why new bulbs won't fix your headlights.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "AAA Newsroom, 11/12/2018, The dangers of driving with cloudy headlights, https://newsroom.aaa.com/2018/12/dangers-driving-cloudy-headlights"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 2,
+      "proche_de": [
+        19,
+        116,
+        111
+      ],
+      "saison": "novembre-février",
+      "limite": "Le chiffre vient des phares de deux berlines d'environ 11 ans : à dire avec cette réserve. Le geste coûte de l'argent, il n'est pas immédiat. L'ép. 19 citait une autre recherche AAA sur la portée des feux de croisement"
+    },
+    {
+      "id": "pothole",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "usure_voiture",
+      "titre": "Pothole ahead? Let go of the brake right before you hit it.",
+      "mecanisme": "Frein relâché juste avant le trou, la roue et le pneu roulent à travers, ce qui limite la casse (AAA). Le mécanisme (l'avant qui plonge, la roue freinée qui cogne le bord) n'est pas sourcé",
+      "fausse_intuition": "Freiner le plus fort possible jusqu'au trou limite la casse",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : AAA juge utile d'écrire la consigne",
+      "qui": "tout conducteur, le gel ouvre les routes",
+      "perte": {
+        "nature": "voiture",
+        "chiffre": "un pneu, une jante (non chiffré : aucun montant lu dans la source)",
+        "a_0s": true
+      },
+      "destinataire": "celui qui vient de crever sur un nid-de-poule",
+      "erreur_raton": "il écrase le frein jusqu'au trou, la jante marque, le pneu fait une hernie",
+      "ouverture_0s": "la roue avant en gros plan, le trou plein d'eau qui arrive",
+      "geste": "ralentir avant, regarder le rétroviseur, relâcher le frein juste avant le trou",
+      "promesse": "Next: the pedal to let go of right before the hit.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "AAA, How to avoid pothole damage, https://www.aaa.com/autorepair/articles/how-to-avoid-pothole-damage"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 2,
+      "I": 2,
+      "H": 3,
+      "proche_de": [
+        61,
+        36
+      ],
+      "saison": "décembre-avril",
+      "limite": "La source donne le geste, pas le mécanisme : l'explication reste à sourcer avant le texte, sinon elle ne se dit pas"
+    },
+    {
+      "id": "fastblinker",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "cause_cachee",
+      "titre": "Your blinker isn't glitching. It's telling you a bulb is dead.",
+      "mecanisme": "Un clignotant qui bat anormalement vite ou lentement signale une ampoule grillée ou un mauvais contact dans le circuit (manuel Kia)",
+      "fausse_intuition": "Un bug électrique, un relais à changer",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue",
+      "qui": "tout conducteur, un jour ou l'autre",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "plus de clignotant d'un côté : derrière, personne ne voit qu'il tourne (non chiffré)",
+        "a_0s": true
+      },
+      "destinataire": "celui dont le clignotant « fait tic-tic-tic très vite »",
+      "erreur_raton": "il tape sur le tableau de bord, roule des jours ainsi ; derrière lui, personne ne voit qu'il tourne",
+      "ouverture_0s": "l'arrière de la voiture, de nuit : un côté clignote, l'autre reste noir",
+      "geste": "faire le tour de la voiture, clignotant mis ; changer l'ampoule éteinte",
+      "promesse": "Next: what your blinker is telling you when it speeds up.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "Kia Seltos 2024, Operating turn signals, https://ownersmanual.kia.com/full_webhelp/SK3/2024/en_US/topics/t00146.html"
+      ],
+      "S": 2,
+      "E": 2,
+      "D": 3,
+      "I": 2,
+      "H": 2,
+      "proche_de": [
+        21,
+        48
+      ],
+      "saison": "toute l'année",
+      "limite": "Enjeu modeste. L'ouverture ne peut pas être la flèche du tableau de bord (petit objet éclairé dans un habitacle sombre, refus de h du 3/12)"
+    },
+    {
+      "id": "headrestraint",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "danger_corps",
+      "titre": "Your headrest isn't there for comfort. And yours is set too low.",
+      "mecanisme": "C'est une retenue : dans un choc arrière le buste part avec le siège ; si rien ne soutient la tête, elle reste en arrière et la nuque plie et s'étire (IIHS). Réglage : le haut de l'appui-tête au moins au niveau du haut de la tête, le plus près possible (ICBC)",
+      "fausse_intuition": "C'est un coussin de confort, plus bas c'est mieux",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : l'assureur public ICBC publie une page sur le seul réglage de l'appui-tête",
+      "qui": "tout conducteur ; le réglage se fait une fois et s'oublie",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "la nuque dans un choc arrière (non chiffré : les 11 % de l'IIHS mesurent la conception du siège, pas le réglage)",
+        "a_0s": true
+      },
+      "destinataire": "celle qui l'a baissé pour sa queue-de-cheval, celui qui l'a enlevé",
+      "erreur_raton": "appui-tête baissé au niveau de la nuque, il se fait pousser au feu rouge ; sa tête bascule par-dessus",
+      "ouverture_0s": "la tête du raton de profil, l'appui-tête trois doigts trop bas, les phares d'une voiture qui grossissent dans la lunette arrière",
+      "geste": "monter l'appui-tête jusqu'au sommet du crâne, le rapprocher de la tête",
+      "promesse": "Next: the part of your seat that isn't there for comfort.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "IIHS, 2015, Good head restraints reduce injuries by 11 percent, https://www.iihs.org/news/detail/good-head-restraints-reduce-injuries-by-11-percent",
+        "ICBC, Adjusting head restraints, https://icbc.com/road-safety/safer-drivers/adjusting-head-restraints"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        60,
+        69
+      ],
+      "saison": "toute l'année",
+      "limite": "Les 11 % mesurent la conception du siège, pas le réglage : ce chiffre ne se dit pas comme le gain du geste. L'ép. 60 (appui-tête et vitre) traitait un mythe, l'angle est différent"
+    },
+    {
+      "id": "puddle",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "cause_cachee",
+      "titre": "That puddle under your car is probably just water. Here's how to tell.",
+      "mecanisme": "La climatisation rejette de l'eau de condensation sous la voiture : claire, sans odeur, normale (AAA). Une flaque colorée ou qui sent est une vraie fuite",
+      "fausse_intuition": "Toute flaque sous la voiture est une fuite",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : le guide des fuites d'AAA commence par rassurer sur cette eau",
+      "qui": "tout conducteur qui retrouve une tache sous sa voiture",
+      "perte": {
+        "nature": "argent",
+        "chiffre": "un diagnostic payé pour de l'eau, ou une vraie fuite ignorée (non chiffré)",
+        "a_0s": false
+      },
+      "destinataire": "celui qui envoie une photo de la tache sous sa voiture",
+      "erreur_raton": "il paie un diagnostic pour de l'eau ; ou il ignore une flaque colorée",
+      "ouverture_0s": "la goutte qui tombe sous la voiture dans une flaque, vue au ras du sol",
+      "geste": "un doigt et le nez : claire et sans odeur, rien ; colorée ou qui sent, garage",
+      "promesse": "Next: the puddle you can ignore, and the one you can't.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "AAA (The Auto Club Group), Guide to automotive leaks, https://www.acg.aaa.com/connect/blogs/4c/auto/guide-to-automotive-leaks"
+      ],
+      "S": 2,
+      "E": 2,
+      "D": 3,
+      "I": 2,
+      "H": 2,
+      "proche_de": [
+        35
+      ],
+      "saison": "toute l'année",
+      "limite": "Deux idées (la flaque normale, la flaque grave) quand la recette en veut une. L'essence aussi est claire, c'est l'odeur qui la trahit : le texte doit le dire"
+    },
+    {
+      "id": "beltheight",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "danger_corps",
+      "titre": "The seat belt cutting into your neck has a slider you've never touched.",
+      "mecanisme": "Une glissière sur le montant, là où la ceinture sort, règle la hauteur de la sangle (4 positions sur le Kia Seltos 2023). Passée sous le bras ou derrière le dos, la ceinture ne retient plus le haut du corps (Oregon DOT : « seriously injured or ejected »)",
+      "fausse_intuition": "La ceinture est mal faite : on la passe sous le bras ou derrière le dos",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : l'État de l'Oregon édite une carte « Safety Belt Comfort Tips » dont la première consigne est de ne pas la passer derrière le dos ou sous le bras",
+      "qui": "les conducteurs et passagers de petite taille, tous les jours",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "« seriously injured or ejected in a crash » (Oregon DOT), non chiffré",
+        "a_0s": true
+      },
+      "destinataire": "celle qui porte la ceinture sous le bras",
+      "erreur_raton": "ceinture sous le bras, freinage sec, le haut de son corps part vers le volant",
+      "ouverture_0s": "la sangle en travers du cou, un doigt glissé dessous",
+      "geste": "presser le bouton de la glissière, la descendre d'un cran",
+      "promesse": "Next: the slider that takes the belt off your neck.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "Oregon DOT, Safety Belt Comfort Tips, https://www.oregon.gov/odot/Safety/Documents/Safety_Belt_Comfort_Card.pdf",
+        "Kia Seltos 2023, shoulder belt height, https://ownersmanual.kia.com/full_webhelp/SK3/2023/en_US/topics/chapter3_3_4.html"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        80,
+        84,
+        85,
+        23,
+        124
+      ],
+      "saison": "toute l'année",
+      "limite": "Toutes les voitures n'ont pas la glissière : à dire dans le texte. Les ép. 80, 84 et 85 traitent la ceinture des enfants qui se bloque, un autre mécanisme"
+    },
+    {
+      "id": "halftank",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "conseil_saison",
+      "titre": "Half a tank in winter isn't an old habit. It's your heater.",
+      "mecanisme": "Bloqué sur une route fermée, le moteur est le seul chauffage et il vide le réservoir. NWS : garder le réservoir au-dessus de la moitié ; bloqué, environ 10 minutes de moteur par heure, pot d'échappement dégagé",
+      "fausse_intuition": "La règle du demi-plein est une manie d'ancien",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue",
+      "qui": "tout conducteur d'une région enneigée",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "le chauffage pendant des heures (non chiffré)",
+        "a_0s": false
+      },
+      "destinataire": "celui qui prend la route des fêtes avec le voyant allumé",
+      "erreur_raton": "jauge sur la réserve, file à l'arrêt sous la neige, il coupe le moteur pour économiser et grelotte",
+      "ouverture_0s": "une file de feux arrière immobiles sous la neige, vue par le pare-brise",
+      "geste": "faire le plein à la moitié ; bloqué, dix minutes de moteur par heure, pot dégagé",
+      "promesse": "Next: why half a tank is your heater.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "National Weather Service, Getting traction, https://www.weather.gov/wrn/getting-traction",
+        "National Weather Service, During a winter storm, https://www.weather.gov/safety/winter-during"
+      ],
+      "S": 1,
+      "E": 3,
+      "D": 2,
+      "I": 2,
+      "H": 2,
+      "proche_de": [
+        108,
+        123,
+        52
+      ],
+      "saison": "décembre-février",
+      "limite": "Un accident rare (des heures bloqué sous la neige) plutôt qu'un geste ordinaire qui tourne mal : contre le critère de h du 3/12. Conseil déjà connu. Proche du pot sous la neige (ép. 108 et 123) par le décor"
+    },
+    {
+      "id": "carwashwipers",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "usure_voiture",
+      "titre": "Auto wipers in a car wash: the sensor that breaks them.",
+      "mecanisme": "Un capteur de pluie lance les essuie-glaces quand le pare-brise se mouille : en mode AUTO au lavage, ils peuvent partir et s'abîmer (manuel Kia) ; Honda demande de mettre la commande sur OFF avant d'entrer",
+      "fausse_intuition": "Il n'y a rien à faire avant d'entrer dans le portique",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : deux constructeurs l'écrivent en avertissement dans leurs manuels",
+      "qui": "les conducteurs d'une voiture à essuie-glaces automatiques, au lavage d'hiver",
+      "perte": {
+        "nature": "voiture",
+        "chiffre": "les essuie-glaces et leur mécanisme (« may operate and be damaged », Kia ; non chiffré)",
+        "a_0s": true
+      },
+      "destinataire": "celui qui a une voiture récente et lave au portique",
+      "erreur_raton": "les balais partent au milieu des brosses, un bras se tord",
+      "ouverture_0s": "le pare-brise vu de l'intérieur, la brosse qui arrive, l'essuie-glace qui démarre tout seul",
+      "geste": "commande sur OFF avant d'entrer",
+      "promesse": "Next: the sensor that wrecks your wipers in a car wash.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "Kia Sorento 2026, https://ownersmanual.kia.com/full_webhelp/SG2/2026/en_US/topics/chapter5_22_1.html",
+        "Honda, https://techinfo.honda.com/rjanisis/pubs/QS/AH/BTJB2020GW/enu/GUID-A57D9CC9-603A-4877-AA73-65F05683DBCD.html"
+      ],
+      "S": 2,
+      "E": 2,
+      "D": 2,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        54,
+        57
+      ],
+      "saison": "toute l'année",
+      "limite": "Ne concerne que les voitures à capteur de pluie : le critère « toute voiture » de h n'est tenu qu'à moitié"
     }
   ]
 }
