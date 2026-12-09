@@ -5,7 +5,7 @@ Lit script.json, timeline.json, words.json et episode.json dans le dossier de l'
   python3 tools/check_script.py --long episodes_fr/<id>     # vidéo longue FR : contrôles de tools/check_long.py
 
 Ce qu'il vérifie :
-  - durée totale (30-45 s visés) et débit ;
+  - durée totale (repère d'un Reel : editorial/en_vigueur.json → reperes.film.duree_s) et débit ;
   - accroche : temps jusqu'à la fin de sa première phrase (au plus 3 s) ;
   - accroches candidates (script.json "hooks", sinon la première phrase) notées par
     third_party/instagram-agent-skill/hookscore.py (anglais seulement) ;
@@ -23,7 +23,9 @@ import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VENDOR = os.path.join(ROOT, "third_party", "instagram-agent-skill")
-HOOK_MAX, SENT_MAX, STILL_MAX, FIRST_CHANGE, DUR = 3.0, 4.0, 3.0, 3.0, (30.0, 45.0)  # image figée : 3 s depuis le 28/10 (chute de rétention entre 3 et 5 s)
+HOOK_MAX, SENT_MAX, STILL_MAX, FIRST_CHANGE = 3.0, 4.0, 3.0, 3.0  # image figée : 3 s depuis le 28/10 (chute de rétention entre 3 et 5 s)
+# durée visée : le repère d'un Reel, seul endroit où elle s'écrit (ce script visait encore la durée d'avant le 17/11)
+DUR = tuple(float(x) for x in json.load(open(os.path.join(ROOT, "editorial", "en_vigueur.json"), encoding="utf-8"))["reperes"]["film"]["duree_s"])
 STOP = set("""a an the and or but of to in on at for with from by is are was were be it its it's this that
 these those you your we our they their i my me so if then than as into out up down over about what why how
 where when who which do does did not no yes more less most very just one le la les un une des et ou de du

@@ -31,6 +31,10 @@ Contrôles :
   promesses  entre deux Reels V2 sortis à la suite, le second est celui que le premier a promis (R30) ;
   sujets   aucun sujet libre de la file n'a déjà son épisode sans être marqué ;
   journal  tout statut.json qui dit « SANS_VERROU » a sa ligne dans mesures/passages_outre.csv.
+  outils   aucun outil de tools/ ou de studio/ n'écrit en dur une durée ou un nombre de mots visés pour un Reel qui
+           diffère du repère (« 24-27 s », « 55-72 words », DUR = (30, 45)…) ; moteur_scripts.py, moteur_realisateur.py,
+           check_script.py et lint_episode.py lisent reperes.film. Hors champ, avec la raison : les outils de la
+           chaîne longue FR (*_long*) et les tranches d'analyse de double_lecture.py.
 Ce script ne juge pas si une règle est bonne : il vérifie qu'elle n'est écrite qu'une fois, ou partout pareil.
 """
 import copy, glob, json, os, re, sys
@@ -215,6 +219,35 @@ def c_journal(statuts, journal):
             for ep, s in sorted(statuts.items()) if "SANS_VERROU" in json.dumps(s, ensure_ascii=False) and ep not in notes]
 
 
+# Cibles de durée (s) ou de mots écrites en dur : une plage « N-M s », « N to M words », « N <= dur <= M » ou DUR = (N, M)
+CIBLE_S = re.compile(r"(?<![\d.,])(\d{2})\s*(?:-|–| to | à )\s*(\d{2})[\s-]*(?:seconds?\b|secondes?\b|s\b)")
+CIBLE_MOTS = re.compile(r"(?<![\d.,])(\d{2,3})\s*(?:-|–| to | à )\s*(\d{2,3})\s*(?:words|mots)\b")
+CIBLE_CODE = re.compile(r"(\d{2})\s*<=\s*dur\w*\s*<=\s*(\d{2})|\bDUR\w*\s*=\s*\(\s*(\d{2})(?:\.0)?\s*,\s*(\d{2})(?:\.0)?\s*\)")
+HORS_CHAMP_OUTILS = {"tools/coherence.py": "ses propres cas d'essai", "tools/double_lecture.py": "tranches d'analyse des durées, pas une cible"}
+LISENT_LE_REPERE = ("tools/moteur_scripts.py", "tools/moteur_realisateur.py", "tools/check_script.py", "tools/lint_episode.py")
+
+
+def c_outils(env, outils):
+    rep = (env.get("reperes") or {}).get("film") or {}
+    mots, duree = tuple(rep.get("mots") or ()), tuple(rep.get("duree_s") or ())
+    out = []
+    for f, texte in sorted(outils.items()):
+        if f in HORS_CHAMP_OUTILS or "_long" in f:
+            continue
+        for n, l in enumerate(texte.splitlines(), 1):
+            trouves = [(int(a), int(b), "s") for a, b in CIBLE_S.findall(l)] + [(int(a), int(b), "mots") for a, b in CIBLE_MOTS.findall(l)]
+            trouves += [(int(m[0] or m[2]), int(m[1] or m[3]), "s") for m in CIBLE_CODE.findall(l)]
+            for a, b, u in trouves:
+                if u == "s" and 15 <= a < b <= 60 and (a, b) != duree:
+                    out.append(f"{f}:{n} écrit une durée visée de {a} à {b} s (repère : {duree[0]} à {duree[1]} s, editorial/en_vigueur.json → reperes.film)")
+                if u == "mots" and 40 <= a < b <= 130 and (a, b) != mots:
+                    out.append(f"{f}:{n} écrit {a} à {b} mots (repère : {mots[0]} à {mots[1]}, editorial/en_vigueur.json → reperes.film)")
+    for f in LISENT_LE_REPERE:
+        if f in outils and not re.search(r'reperes"\]\["film"\]', outils[f]):
+            out.append(f"{f} ne lit plus editorial/en_vigueur.json → reperes.film")
+    return out
+
+
 def donnees():
     import creneau, passages_outre
     env = json.loads(lire("editorial", "en_vigueur.json"))
@@ -233,7 +266,10 @@ def donnees():
             "recette": lire("editorial", "recette.md"), "moteur": lire("tools", "moteur_scripts.py"),
             "vue": lire("tools", "vue_reels.py"), "planning": lire("tools", "planning.py"),
             "code": sorted(__import__("verrou_regles").CONTROLES), "file": json.loads(lire("sujets", "file_sujets.json")),
-            "sorties": creneau.bilan(), "journal": passages_outre.lire()}
+            "sorties": creneau.bilan(), "journal": passages_outre.lire(),
+            "outils": {os.path.relpath(f, RACINE): open(f, encoding="utf-8", errors="replace").read()
+                       for motif in ("tools/*.py", "tools/*.js", "tools/*.mjs", "tools/*.sh", "studio/*.py", "studio/*.sh", "studio/*.mjs")
+                       for f in glob.glob(P(*motif.split("/")))}}
 
 
 def controles(d):
@@ -246,7 +282,8 @@ def controles(d):
             ("config", c_config(d["cfg"])),
             ("promesses", c_promesses(d["statuts"], d["publications"], d["cfg"])),
             ("sujets", c_sujets(d["file"], d["eps"])),
-            ("journal", c_journal(d["statuts"], d["journal"]))]
+            ("journal", c_journal(d["statuts"], d["journal"])),
+            ("outils", c_outils(d["env"], d["outils"]))]
 
 
 def essai(d):
@@ -278,6 +315,10 @@ def essai(d):
                                       x["publications"].update(en_epX1={"serie": {"suite": {"episode": "en_epX9", "mot": "Next"}}}))),
         casse("sujets", lambda x: x["file"]["candidats"].append({"id": "zz", "statut": "libre", "deja_episodes": ["en_ep999_absent"]})),
         casse("journal", lambda x: x["statuts"].update(en_epXX={"video": "export avec SANS_VERROU"})),
+        casse("outils", lambda x: x["outils"].update({"tools/moteur_scripts.py": x["outils"]["tools/moteur_scripts.py"] + '\nprompt = "a 24-27 second Reel (55-72 words)"\n'})),
+        casse("outils", lambda x: x["outils"].update({"tools/check_script.py": x["outils"]["tools/check_script.py"] + "\nDUR = (30.0, 45.0)\n"})),
+        casse("outils", lambda x: x["outils"].update({"tools/moteur_realisateur.py": 'ok("Recette durée", 24 <= dur <= 27, "")\n'})),
+        casse("outils", lambda x: x["outils"].update({"tools/lint_episode.py": "L = SCHEMA['lint']\n"})),
     ]
     rates = [(nom, i) for i, (nom, res) in enumerate(cas, 1) if not res]
     for i, (nom, res) in enumerate(cas, 1):
@@ -289,7 +330,7 @@ if __name__ == "__main__":
     d = donnees()
     if "--essai" in sys.argv:
         rates = essai(d)
-        print(f"{len(rates)} contrôle(s) aveugle(s) sur 20 cas" if rates else "20 contradictions injectées, 20 vues")
+        print(f"{len(rates)} contrôle(s) aveugle(s) sur 24 cas" if rates else "24 contradictions injectées, 24 vues")
         sys.exit(1 if rates else 0)
     total = 0
     for nom, res in controles(d):

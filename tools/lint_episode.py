@@ -13,7 +13,7 @@ Ce qu'il refuse (ALERTE) :
   - deux courbes orange dans un graphe ; courbe pointillée sans étiquette ou tracée > 0,4 s avant elle ; deux voies orange dans une vue de dessus (une chose orange par plan) ;
   - musique hors licence Mixkit (h : aucun crédit) ou identique au dernier épisode publié ;
   - carton final hors 1-2 s ; consigne d'envoi « send … to someone » dans le script (interdite depuis le 17/11, h) ;
-  - texte : hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; check_script.py en alerte (hors accroche/durée) ;
+  - texte : hors du repère de mots d'un Reel (editorial/en_vigueur.json → reperes.film.mots), > 3,0 mots/s, plus d'une bascule « but » ; check_script.py en alerte (hors accroche/durée) ;
   - sous-titres : un groupe plus long que max_chars (18) ;
   - variété (h 31/10) : moins de 4 plans pas vus dans les 5 épisodes précédents (tools/plans_vus.py) ; `flip` sur
     graph/flow/phone ; roulis caméra |r| > 6° ; `tint`/`weather` inconnus ;
@@ -32,7 +32,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from decoupage_lib import ROOT, Resolver, caption_groups, convert_times, load_episode_dir, load_schema, time_events
 
 SCHEMA = load_schema()
-L = SCHEMA["lint"]
+L = dict(SCHEMA["lint"])
+# mots d'un Reel : le repère, seul endroit où il s'écrit (schema.json ne les porte plus)
+L["words_min"], L["words_max"] = json.load(open(os.path.join(ROOT, "editorial", "en_vigueur.json"), encoding="utf-8"))["reperes"]["film"]["mots"]
 PACK = os.environ.get("SOUND_PACK") or "/mnt/project-files/son/pack_v1/norm"
 
 
