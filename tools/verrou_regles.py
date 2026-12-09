@@ -879,17 +879,19 @@ def refus_sortie(episode, video=None, racine=RACINE):
 
 
 def noter_duree(eid, video, racine=RACINE):
-    """Durée du film exporté → mesures/durees_reels.csv, seul endroit où elle s'écrit : la part regardée (durée moyenne
-    regardée / durée) en dépend, et la vidéo n'est plus là quand les relevés arrivent. → durée en secondes."""
+    """Durée du film exporté → mesures/durees_reels.csv : la part regardée (durée moyenne regardée / durée) en dépend,
+    et la vidéo n'est plus là quand les relevés arrivent. Seule la ligne de cet épisode change ; les autres restent
+    à l'octet près, fin de ligne du fichier gardée (tools/vue_reels.py complète le même fichier quand la vidéo est
+    sur la machine). → durée en secondes."""
     d = round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).decode().strip()), 1)
     f = os.path.join(racine, "mesures", "durees_reels.csv")
-    lignes = {l["episode"]: l["duree_s"] for l in csv.DictReader(open(f, encoding="utf-8"))} if os.path.exists(f) else {}
-    lignes[eid] = d
+    brut = open(f, encoding="utf-8", newline="").read() if os.path.exists(f) else ""
+    fin = "\r\n" if "\r\n" in brut else "\n"
+    lignes = [l for l in brut.split(fin) if l] or ["episode,duree_s"]
+    corps = [l for l in lignes[1:] if l.split(",")[0] != eid] + [f"{eid},{d}"]
     os.makedirs(os.path.dirname(f), exist_ok=True)
-    with open(f, "w", newline="", encoding="utf-8") as h:
-        w = csv.writer(h)
-        w.writerow(["episode", "duree_s"])
-        w.writerows((k, lignes[k]) for k in sorted(lignes))
+    with open(f, "w", encoding="utf-8", newline="") as h:
+        h.write(fin.join([lignes[0]] + sorted(corps, key=lambda l: l.split(",")[0])) + fin)
     return d
 
 

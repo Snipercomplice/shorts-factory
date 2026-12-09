@@ -380,13 +380,18 @@ def export_chaine_fixe(base, tmp, commun, dire):
     jmod(os.path.join(c.racine, "config/publication.json"), lambda d: d["verrou_sortie"].update(chaine_fixe=[eid]))
     code, msg = lancer({"CHAINE_FIXE": "1"})
     dire(code != 0 and not mp4(), "épisode nommé mais dossier de l'épisode non donné : export refusé", set(), [msg[-300:]])
+    dur = os.path.join(c.racine, "mesures/durees_reels.csv")
+    os.makedirs(os.path.dirname(dur), exist_ok=True)
+    open(dur, "w", encoding="utf-8", newline="").write("episode,duree_s\nen_ep001_avant,27.3\n")
     code, msg = lancer({"CHAINE_FIXE": "1"}, ep)
     attendu = ["Fixe_Instagram.mp4", "Fixe_Snapchat.mp4", "Fixe_TikTok.mp4", "Fixe_YouTube_60fps.mp4"]
     dire(code == 0 and mp4() == attendu and not os.path.exists(os.path.join(ep, V.RECU)),
          "épisode nommé dans la config : quatre exports, pas de reçu d'export", set(), [msg[-300:]])
-    dur = os.path.join(c.racine, "mesures/durees_reels.csv")
     notee = {l["episode"]: float(l["duree_s"]) for l in csv.DictReader(open(dur, encoding="utf-8"))} if os.path.isfile(dur) else {}
     dire(1.5 <= notee.get(eid, 0) <= 2.5, "la durée du film exporté est notée dans mesures/durees_reels.csv (clip de 2 s)", set(), [str(notee)])
+    brut = open(dur, encoding="utf-8", newline="").read()
+    dire(brut.startswith("episode,duree_s\nen_ep001_avant,27.3\n") and "\r" not in brut and len(notee) == 2,
+         "la ligne d'un autre Reel reste à l'octet près, fin de ligne gardée", set(), [repr(brut)])
     gab = os.path.join(relectures, eid, "verdict_film_gabarit.json")
     g = json.load(open(gab, encoding="utf-8")) if os.path.isfile(gab) else {}
     lie = bool(mp4()) and g.get("fichiers") == {"Fixe_Instagram.mp4": V.sha256(os.path.join(out, "Fixe_Instagram.mp4"))}

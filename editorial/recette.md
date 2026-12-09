@@ -100,7 +100,7 @@ Chaque Reel se juge sur ce qu'il doit faire au spectateur, pas sur sa ressemblan
 ## Comment on s'en sert
 | Moment | Ce qui se fait | Feu vert |
 |---|---|---|
-| Pitch | étapes 1 et 2, la question du pari posée sans sa réponse, les traits codés (`tools/codage_prealable.py ajouter`), la fin choisie et le sujet promis | juge sujet, puis **« ok ép. »** de h, écrit avec l'heure |
+| Pitch | étapes 1 et 2, la question du pari posée sans sa réponse, les traits codés (`tools/codage_prealable.py ajouter` : gros plan, lumière, geste, mouvement, pause de prédiction, type de hook, type de fin, promesse et sa source), la fin choisie et le sujet promis | juge sujet, puis **« ok ép. »** de h, écrit avec l'heure |
 | Texte | script, `tools/style_script.py --strict`, source de chaque chiffre | juge texte, avant la voix |
 | Images clés | ouverture, temps fort, fin, au niveau final | lisibilité à l'aveugle et verdict d'un fil séparé, puis **« ok planche »** de h |
 | Voix | au moins trois prises, comparées et envoyées à h | juge voix ; h choisit à l'oreille |
@@ -113,7 +113,7 @@ Aucun juge n'est rendu par le fil qui fabrique. Rien ne sort sans les trois feux
 | Quand | Ce qui s'écrit | Repère tiré de nos chiffres |
 |---|---|---|
 | Au pitch | trois réponses du sujet, note fort ou moyen, pari de h, traits codés | aucun critère de sujet ou de forme n'est prouvé |
-| Avant la sortie | pronostic de h et de Claude, une bande chacun (< 3 k, 3-10 k, > 10 k), dans `statut.json` | taux de base : 16 percées sur 64 Reels depuis le 14/11 (25 %) |
+| Avant la sortie | pronostic de h et de Claude, une bande chacun (< 3 k, 3-10 k, > 10 k), dans `statut.json` → `pronostic_claude` et `pronostic_h`, la bande en tête du champ ; si h n'en donne pas : « non donné (demandé le <date> <heure>) ». Le verrou de sortie refuse un film sans ces deux champs | taux de base : 16 percées sur 64 Reels depuis le 14/11 (25 %) |
 | H+1,5 | **lecture 1** : vues Instagram (`python3 tools/double_lecture.py <id>`) | sous 2 000 : 1 percée sur 41 ; à partir de 2 000 : 10 sur 26 |
 | H+12 puis H+24 | **lecture 2** : vues Facebook ; à H+12 le signal, à H+24 la décision | seuil 3 000 à H+24 |
 | H+24 | verdict (10 000 ou non, Instagram ou Facebook), part regardée, abandon à 3 s, partages et enregistrements, abonnés pour 1 000 vues ; capture de la courbe de rétention par h | médianes du compte : 55 % regardé, 32 % d'abandon, 1,0 partage pour 1 000 vues |
@@ -134,6 +134,8 @@ Aucun juge n'est rendu par le fil qui fabrique. Rien ne sort sans les trois feux
 Ce que ces seuils valent : au taux de base de 25 %, 9 sur 20 arrive 4 fois sur 100 par hasard ; si le taux vrai monte à 34 %, 21 fois sur 100 ; à 50 %, 75 fois sur 100. Le seuil confirme donc la V2 seulement si elle double à peu près le taux de percée. Pronostic de Claude (8/12) : 10 % d'atteindre 9 ; 30 % si 3 des 5 premiers passent 10 000 ; 3 % si aucun des 5 premiers ne passe 5 000.
 
 **Variables du lot, une à la fois.** Films 1 à 8 : V2 fixe, fin en promesse de série (mesure de la série). Films 9 à 16 : boucle de phrase contre « Save this » intégré, 4 et 4 en alternance. Films 17 à 20 : aucune variable neuve. Le type de hook se code avant la sortie. Trois pilotes sortent avant le lot et n'en font pas partie. Détail : `../docs/refonte_2026-12-08.md`, section 6.
+
+**Le journal du lot.** `mesures/journal_lot.md`, réécrit par `python3 tools/lot.py --ecrire` à chaque relevé : pour chaque film sa variable, les deux pronostics, le résultat à H+24, la rétention, et l'état du verdict (les seuils se lisent dans `en_vigueur.json` → `reperes.mesure`). Ce qui ne se calcule pas se note à la main, une fois, à H+24 : `python3 tools/lot.py --noter <ép> lecon="…" commentaires="…"` (la leçon du film, ce que disent les commentaires). La courbe s'y inscrit par `python3 tools/courbe_retention.py <capture> <durée> --episode <ép>`.
 
 ## Ce que la V2 fait entrer, et sur quoi elle s'appuie
 Niveau selon le cahier de h du 8/12 (rapport de recherche absent du dépôt, sources non relues) ; « nos mesures » : recalcul du 8/12.

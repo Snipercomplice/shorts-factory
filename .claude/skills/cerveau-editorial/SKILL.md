@@ -114,8 +114,8 @@ critique, les améliore et **prend les décisions créatives ordinaires** : suje
 structure, mise en scène, son, libellés. Il les dit après coup, en une ligne, avec la raison.
 
 **Le sujet passe par h** (recette, § 5) : un pitch de 8 lignes, accepté ou tué par h, avant tout dessin,
-voix ou son. Ensuite Claude réalise seul, et h évalue le **film terminé**. Avant chaque publication, h écrit son pronostic
-(< 3 k, 3-10 k, > 10 k) dans la fiche d'expérience.
+voix ou son. Ensuite Claude réalise seul, et h évalue le **film terminé**. Avant chaque publication, le pronostic de h
+et celui de Claude (< 3 k, 3-10 k, > 10 k) s'écrivent dans `statut.json` (`pronostic_h`, `pronostic_claude`) : le verrou de sortie les exige.
 Ne pas chercher une perfection théorique qui bloque les publications : deux refus de h sur le même problème = arrêter et
 changer d'approche.
 

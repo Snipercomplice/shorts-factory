@@ -15,6 +15,7 @@ Usage :
   python3 tools/double_lecture.py --suivi          # Reels sortis depuis le 6/12 17:00 UTC : lecture contre verdict
   python3 tools/double_lecture.py --suivi 2026-12-05   # même chose depuis ce jour (UTC)
   python3 tools/double_lecture.py --retro          # même chose sur tous les Reels déjà sortis
+  python3 tools/double_lecture.py --retention      # repères de rétention contre percée à H+24, sur tous les Reels lisibles
   python3 tools/double_lecture.py --essai          # prouve que la lecture de rétention sait rendre chaque cas
 
 Rétention (refonte V2, bloc D, 9/12/2026 ; cahier de h du 8/12, §10) : à chaque lecture s'ajoutent l'abandon à 3 s
@@ -241,6 +242,26 @@ def suivi(ser, pub, debut=DEBUT_SUIVI):
           f" « percée possible » : {possibles_vrais}/{possibles} ont percé")
 
 
+def croisement(ser, rel=None, bal=None, dur=None, mesure=None):
+    """Les repères de rétention disent-ils quelque chose de la percée ? Tous les Reels dont la rétention se lit à H+24
+    (ni provisoire, ni « non relevé ») et qui ont un verdict à H+24. → (tient et perce, tient sans percer, ne tient pas
+    et perce, ne tient pas sans percer, p du test exact de Fisher). Observation sans tirage au sort : la rétention se lit
+    après la sortie, sur un film que la plateforme a déjà plus ou moins montré ; elle ne trie rien avant."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import codage_prealable
+    rel, bal, dur = rel or releves(), bal or balayages(), dur or durees()
+    t = collections.Counter()
+    for ep in sorted({e for e, p in rel if p == "instagram"}):
+        r = retention(ep, rel, bal, dur, mesure)
+        if not r or r.get("tient") is None or r.get("provisoire"):
+            continue
+        perce = lecture(ser, ep)["percee_h24"]
+        if perce is not None:
+            t[bool(r["tient"]), bool(perce)] += 1
+    a, b, c, d = t[True, True], t[True, False], t[False, True], t[False, False]
+    return a, b, c, d, (codage_prealable.fisher(a, b, c, d) if (a + b) and (c + d) and (a + c) and (b + d) else None)
+
+
 def dire_retention(r):
     """Les lignes de rétention d'un Reel, mesure absente écrite « non relevé »."""
     if r["age_h"] is None:
@@ -312,6 +333,14 @@ if __name__ == "__main__":
         if len(sys.argv) > 2:
             debut = dt.datetime.fromisoformat(sys.argv[2]).replace(tzinfo=dt.timezone.utc)
         suivi(ser, pub, debut)
+    elif sys.argv[1] == "--retention":
+        a, b, c, d, p = croisement(ser)
+        R = MESURE["retention"]
+        print(f"repères de rétention (abandon à 3 s sous {R['abandon_3s_max']} %, plus de {R['part_regardee_min']} % regardé) contre percée à H+24, {a + b + c + d} Reels lisibles")
+        print(f"  tiennent les deux repères : {a} percée(s) sur {a + b}")
+        print(f"  ne les tiennent pas       : {c} percée(s) sur {c + d}")
+        print("  test exact de Fisher : " + (f"p = {p:.3f}" if p is not None else "non calculable (une ligne ou une colonne vide)")
+              + " ; observation sans tirage au sort, lue après la sortie")
     elif sys.argv[1] == "--retro":
         suivi(ser, pub, dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc))
     else:

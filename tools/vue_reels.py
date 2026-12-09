@@ -94,8 +94,9 @@ def durees(st):
         except (OSError, ValueError, subprocess.SubprocessError):
             pass
     if neuf:
+        fin = "\r\n" if os.path.exists(f) and b"\r\n" in open(f, "rb").read() else "\n"   # la fin de ligne du fichier reste
         with open(f, "w", newline="", encoding="utf-8") as h:
-            w = csv.writer(h)
+            w = csv.writer(h, lineterminator=fin)
             w.writerow(["episode", "duree_s"])
             for k in sorted(d):
                 w.writerow([k, d[k]])
