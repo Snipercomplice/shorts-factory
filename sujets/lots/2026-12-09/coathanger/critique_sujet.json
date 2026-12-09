@@ -1,0 +1,55 @@
+{
+ "ok": false,
+ "note_sur_10": 4,
+ "resume": "Sujet recalé : la mise en danger dépend d'un choc latéral rare et s'ajoute à une liste déjà saturée d'épisodes sur les risques liés aux airbags.",
+ "non_examine": [
+  "Emplacement exact du point de sortie du rideau gonflable selon les modèles de véhicules"
+ ],
+ "ecart_reference": "Les Shorts viraux de sécurité routière privilégient des désagréments ou doutes mécaniques immédiats du quotidien plutôt que des projections dépendant d'un crash spécifique.",
+ "prevision": {
+  "pct_regarde": 38,
+  "partages_pm": 0.5
+ },
+ "p0": [
+  {
+   "plan": 0,
+   "probleme": "grille 7/12, E/H < 2",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "La mise en danger repose sur un accident rare (choc latéral déclenchant le rideau gonflable), ce qui contredit la règle d'un geste ordinaire qui tourne mal au quotidien sans nécessiter de crash.",
+   "correction": "Pivoter vers un danger direct du quotidien lié aux vêtements suspendus (ex: occlusion de l'angle mort ou de la vitre de custode).",
+   "cible": "sujet"
+  },
+  {
+   "plan": 1,
+   "probleme": "Forte redondance avec les épisodes existants sur les airbags (épisodes 10, 11, 33, 69, 125).",
+   "correction": "Tuer le sujet pour éviter la lassitude sur le ressort d'airbag violent.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 1,
+  "D": 2,
+  "I": 2,
+  "H": 1,
+  "total": 7
+ },
+ "tests": {
+  "montrer_telephone": false,
+  "raton_paie": false,
+  "pourquoi": "Pour payer le prix, le raton doit subir un accident de route violent, ce qui sort de la comédie d'observation du quotidien."
+ },
+ "fausse_intuition": "Le crochet au-dessus de la portière arrière est destiné à accueillir des cintres rigides",
+ "destinataire": "Quelqu'un qui roule régulièrement avec des vêtements sur cintre accrochés aux poignées arrière",
+ "meilleur_angle": "L'angle mort massif créé par les vêtements suspendus qui masquent la vitre latérale arrière en s'insérant dans le trafic.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:48:24Z"
+ }
+}

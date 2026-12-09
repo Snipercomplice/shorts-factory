@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "note_sur_10": 8.5,
+ "resume": "Sujet solide et visuel sur le danger d'incendie du pot catalytique au contact de feuilles sèches ou d'herbe haute, appuyé par les manuels constructeurs.",
+ "non_examine": [
+  "Temps exact de refroidissement du pot catalytique sous le seuil d'inflammation après coupure du moteur"
+ ],
+ "ecart_reference": "Les Shorts viraux de sécurité routière montrent l'embrasement en 3D coupe du dessous du véhicule dès l'arrêt pour un impact visuel maximal en 2 secondes.",
+ "prevision": {
+  "pct_regarde": 52,
+  "partages_pm": 1.8
+ },
+ "p0": [],
+ "p1": [
+  {
+   "plan": 0,
+   "probleme": "Voisin proche de l'épisode 68 (fumée et feu sous le capot).",
+   "correction": "Bien recentrer le visuel sous le châssis et la ligne d'échappement/feuilles pour distinguer nettement l'image de l'épisode 68.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 3,
+  "D": 2,
+  "I": 3,
+  "H": 3,
+  "total": 10
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "Le raton se gare sur un tapis de feuilles 'moelleux' et retrouve sa voiture en feu à son retour : l'enjeu financier et matériel est immédiat."
+ },
+ "fausse_intuition": "Moteur coupé, la voiture ne risque plus de mettre le feu au sol.",
+ "destinataire": "Un ami ou proche qui se gare souvent sur les bas-côtés herbeux ou dans des champs lors d'événements.",
+ "meilleur_angle": "Insister dès le début sur le fait que couper le contact n'éteint pas la chaleur du pot (550 à 1 600 °F).",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:50:43Z"
+ }
+}

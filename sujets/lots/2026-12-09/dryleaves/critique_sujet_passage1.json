@@ -1,0 +1,56 @@
+{
+ "ok": false,
+ "note_sur_10": 4.5,
+ "resume": "Sujet utile mais trop prévisible, sans chiffre percutant apporté dans le pitch et avec une sanction incomplète pour le raton.",
+ "non_examine": [
+  "Animation exacte du départ de feu",
+  "Rythme sonore et répliques exactes du raton"
+ ],
+ "ecart_reference": "Les Shorts viraux de vulgarisation (Zack D. Films / Kurzgesagt) visualisent une mesure exacte ou une donnée physique extrême (ex: monter à 600°C en quelques secondes) pour créer la bascule d'étonnement.",
+ "prevision": {
+  "pct_regarde": 42,
+  "partages_pm": 0.8
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Score total grille inférieur à 10 (9/12) et manque de données chiffrées essentielles (la température de l'échappement/catalyseur n'est pas sourcée dans la proposition).",
+   "correction": "Apporter la donnée précise (ex: un pot catalytique monte entre 400°C et 800°C en fonctionnement normal, suffisant pour enflammer des feuilles sèches dès 200-300°C) pour faire basculer du 'je sais' au 'je ne pensais pas que c'était aussi chaud'.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 9/12, H < 2",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Voisinage thématique proche de l'épisode 68 (fumée sous le capot / incendie).",
+   "correction": "Bien recentrer le visuel sous la voiture (chassis / pot catalytique / herbe) dès les premières secondes pour différencier immédiatement l'univers du Reel.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 2,
+  "D": 2,
+  "I": 3,
+  "H": 1,
+  "total": 9
+ },
+ "tests": {
+  "montrer_telephone": false,
+  "raton_paie": false,
+  "pourquoi": "Le danger de garer une voiture sur de l'herbe sèche est connu, et la proposition ne fournit aucun chiffre pour créer la surprise ; de plus, le raton s'éloigne simplement sans subir la perte de sa voiture à l'écran."
+ },
+ "fausse_intuition": "Moteur coupé, le dessous de la voiture refroidit tout de suite et un tas de feuilles sèches ne risque rien.",
+ "destinataire": "Un ami ou proche qui se gare souvent dans l'herbe lors d'événements, festivals ou pique-niques.",
+ "meilleur_angle": "Partir de la température extrême du pot catalytique (jusqu'à 600°C-800°C) qui reste une plaque chauffante même moteur éteint, capable de brûler un tas de feuilles en moins de 30 secondes.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:47:31Z"
+ }
+}
