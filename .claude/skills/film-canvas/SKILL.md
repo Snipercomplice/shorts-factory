@@ -16,17 +16,25 @@ sa réalisation ; les erreurs de scénario, de cadrage et de style se découvrai
 sa vision complète, en léger, avant de rendre. Claude y tient à la fois le rôle de réalisateur, de storyboarder, de
 directeur artistique et d'animateur ; le moteur est au service du film.
 
+> **V2 (h 8/12/2026 23:17).** Un Reel de la chaîne se fait selon `editorial/recette.md` (V2, validée par h le 8/12/2026 à 23:17 Bruxelles, `docs/refonte_2026-12-08.md`). Là où ce skill la contredit, la recette gagne. Ce que la V2 fixe et que ce skill laissait libre :
+> - **trois feux verts écrits de h, avec l'heure** : « ok ép. » sur le pitch, « ok planche » sur les images clés (ouverture à 0 s, erreur, payoff), « ok vidéo » sur le film fini. Aucun rendu final avant « ok planche », aucune sortie sans « ok vidéo ». L'accord « publie seul » du 3/12 est levé ;
+> - **le raton fait l'erreur** (`tools/univers_canvas.js`, `raccoon`) : il agit, se trompe une fois à l'image, regarde le spectateur à la question de prédiction et au payoff ; l'ouverture reste le gros plan de l'objet ;
+> - **structure type** de la recette (gros plan de l'objet à 0 s avec le texte du hook, relances, pause de prédiction avant le payoff, fin en boucle de phrase ou promesse de série) ; repère de mots et de durée : `editorial/en_vigueur.json` → `reperes.film` ;
+> - **son** : voix Kore enregistrée et sons Mixkit seulement, musique coupée vers 3 s ; jamais de son de synthèse maison comme son principal ;
+> - **juges rendus par un fil séparé** (sujet, texte, images clés à l'aveugle, relecteur du film), jamais par le fil qui a fait le film.
+> Le verrou qui fait tenir ces points arrive au bloc B de la refonte ; d'ici là, voir le bandeau « Transition » de la recette.
+
 **Entrée attendue** : le pitch accepté par h en phase 0 (skill `cerveau-editorial`, recette `editorial/recette.md`). Sujet, angle et ouverture viennent de là, pas d'un sujet donné
 puis habillé d'un hook. Si h impose un sujet, la phase 0 cherche quand même le meilleur angle.
 
 | Phase | Livrable | Qui décide |
 |---|---|---|
-| 0. Éditorial | **pitch** = étapes 1-2 de `editorial/recette.md` (phrase, image d'ouverture dessinée, première phrase ; `editorial/selection/`) | h l'accepte ou le tue, avant tout dessin |
+| 0. Éditorial | **pitch** = étapes 1-2 de `editorial/recette.md` (phrase, image d'ouverture dessinée, première phrase ; `editorial/selection/`) | h l'accepte (« ok ép. », avec l'heure) ou le tue, avant tout dessin |
 | 0 bis. Procédés | `python3 tools/procedes.py brief --sujet <types> --sortie essais/<film>/PROCEDES.md` : obligations, pièges et 3 procédés au plus par étape, tirés de `editorial/procedes/` ; en garder 0 à 2 par étape, les noter dans CONTROLE.md (« Procédés : id1, id2 ») | Claude |
 | 1. Préproduction | un **dossier unique** + un **animatic léger** | Claude |
-| 2. Validation | pas de GO intermédiaire : le pitch a été accepté ; h évalue le film terminé | h |
+| 2. Validation | les **images clés** (ouverture à 0 s, erreur, payoff) passent le juge à l'aveugle d'un fil séparé, puis h : « ok planche », avec l'heure (V2). Pas d'autre GO intermédiaire | h |
 | 3. Production | scènes séparées, rendu final | Claude, dans le cadre verrouillé |
-| 4. Contrôle qualité | fiche de contrôle (fait / non vérifié), une version | Claude, puis feu vert de publication par h |
+| 4. Contrôle qualité | fiche de contrôle (fait / non vérifié), une version | Claude, puis relecteur d'un fil séparé, puis « ok vidéo » de h avec l'heure |
 
 ## Quatre erreurs à empêcher dès la préproduction
 
@@ -250,7 +258,7 @@ vérifié** (pourquoi). Pas de note sur 10.
    10 i/s autour des gestes et des coupes, le détecteur d'image figée (un dormeur immobile peut être voulu), des mesures de
    temps, et écrire que la fluidité reste **à vérifier par h**. Une planche-contact n'est pas un visionnage.
 
-9. **Recette (`editorial/recette.md`, chaîne en test depuis le 21/11)** : le test de chacune des six étapes, noté sur
+9. **Recette (`editorial/recette.md`, V2 depuis le 8/12)** : le test de chacune des six étapes, noté sur
    l'export avec la seconde ; durée et mots de l'étape 6 servent de repère. Un écart est écrit comme tel, avec la raison.
 10. **Six questions sur le film lui-même (h 17/11 13:09)**. Une règle écrite dans la recette ne compte pas : on note ce
    qu'on **voit dans l'export**, avec la seconde, et on compare au même point dans la pince ou le garage (niveau « bien

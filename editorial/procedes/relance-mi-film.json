@@ -1,13 +1,13 @@
 {
  "id": "relance-mi-film",
- "nom": "Relance entre 40 et 55 % de la durée : l'enjeu monte d'un cran",
+ "nom": "Relances : l'enjeu monte d'un cran (V2 : à 9-11 s et à 19-21 s ; avant : une seule entre 40 et 55 % de la durée)",
  "type": "procede",
  "etapes": [
   4
  ],
  "fonction": "Au moment où l'attention se vide, un événement montre que la suite vaut plus que ce qui précède : le spectateur qui allait partir reste pour le geste.",
- "quand": "Film de plus de 20 s. Par l'image d'abord (la fausse solution empire, une seconde conséquence apparaît, un compteur repart) ; par une phrase quand l'image ne peut pas le dire. Test : l'enjeu à mi-film est plus haut qu'à 5 s.",
- "eviter": "Une phrase plaquée (« but that's not even the worst part ») sans événement à l'image ; une relance qui donne la réponse ; plus de deux relances sur 30 s.",
+ "quand": "V2 (h 8/12/2026) : relance 1 entre 9 et 11 s (information neuve ou changement de registre visuel), relance 2 entre 19 et 21 s (la question de prédiction, fiche pause-de-prediction). Film de plus de 20 s. Par l'image d'abord (la fausse solution empire, une seconde conséquence apparaît, un compteur repart) ; par une phrase quand l'image ne peut pas le dire. Test : l'enjeu à mi-film est plus haut qu'à 5 s.",
+ "eviter": "Une phrase plaquée (« but that's not even the worst part ») sans événement à l'image ; une relance qui donne la réponse ; plus de deux relances sur 30 s ; une relance qui n'apporte rien de neuf (la courbe de rétention tombe à cet endroit).",
  "exemples": [
   "buée (68 k) : « So what dries it? » à mi-film, après l'échec du chauffage",
   "volant v2 (80 k) : « Forcing it jams it harder. » : la fausse solution aggrave"
@@ -18,18 +18,19 @@
   "niveau": "ailleurs",
   "effet": "positif",
   "confiance": 0.35,
-  "resume": "Kallaway (relances à 13, 45 et 89 s d'un film de 134 s), Hoyos, Scott : structure observée, effet déduit. Berger 2023 et Knight 2024 (textes et films longs) : l'incertitude retient, les retournements plaisent. Chez nous (28/11, 37 scripts) : le nombre de mots de retournement ne suit ni les vues (rho +0,01) ni la part regardée (−0,03) ; un retournement dans la seconde moitié va avec moins d'abandon (rho −0,27) et moins de partages (−0,31), n trop petit pour conclure, et le comptage ignore les relances par l'image. Le volant bloqué v2 (80 k) n'a aucun mot de retournement.",
+  "resume": "Kallaway (relances à 13, 45 et 89 s d'un film de 134 s), Hoyos, Scott : structure observée, effet déduit. Berger 2023 et Knight 2024 (textes et films longs) : l'incertitude retient, les retournements plaisent. Chez nous (28/11, 37 scripts) : le nombre de mots de retournement ne suit ni les vues (rho +0,01) ni la part regardée (−0,03) ; un retournement dans la seconde moitié va avec moins d'abandon (rho −0,27) et moins de partages (−0,31), n trop petit pour conclure, et le comptage ignore les relances par l'image. Le volant bloqué v2 (80 k) n'a aucun mot de retournement. V2 : aucune étude contrôlée sur les fenêtres 9-11 s et 19-21 s (cahier de h du 8/12).",
   "sources": [
    "recherche/2026-11-19_fonctions_corps_fin_reel.md",
    "recherche/reel_De_5mQ0R8PE/analyse.md",
-   "recherche/2026-11-27_bon_sujet_recit_montage.md"
+   "recherche/2026-11-27_bon_sujet_recit_montage.md",
+   "docs/refonte_2026-12-08.md"
   ]
  },
  "reels": {
   "avec": [],
   "complet": false
  },
- "decision_h": "h 28/11 13:07 Bruxelles : « il faut aussi le triple hook , les relances , jouer avec le cereau du spectateur »",
+ "decision_h": "h 28/11 13:07 Bruxelles : « il faut aussi le triple hook , les relances , jouer avec le cereau du spectateur » ; h 8/12/2026 22:41 Bruxelles « ménage puis la 2 » (le cahier appliqué tel quel) ; 23:17 « Ok design, V2 sur films Canvas »",
  "statut": "en_test",
- "maj": "2026-11-28"
+ "maj": "2026-12-08"
 }

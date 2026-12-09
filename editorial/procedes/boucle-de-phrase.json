@@ -1,0 +1,28 @@
+{
+ "id": "boucle-de-phrase",
+ "nom": "La dernière phrase s'arrête, les premiers mots du film la complètent",
+ "type": "procede",
+ "etapes": [
+  5
+ ],
+ "fonction": "Le film se relance sans annoncer sa fin : le spectateur entend la phrase se fermer sur l'ouverture et regarde une seconde fois.",
+ "quand": "Fin permise de la V2. Fin par défaut quand aucun film promis n'a son « ok ép. » (pas de promesse de série possible). Films 9 à 16 du lot : 4 boucles contre 4 « Save this » intégrés, en alternance.",
+ "eviter": "Une dernière phrase qui n'a aucun sens seule ; un récapitulatif avant la boucle (fiche piege-fin-annoncee) ; forcer la première phrase pour qu'elle serve de chute.",
+ "exemples": [],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "ailleurs",
+  "effet": "positif",
+  "confiance": 0.25,
+  "resume": "Cahier de h du 8/12 (rapport de recherche absent du dépôt, sources non relues) : conseil d'experts, aucune étude. Chez nous : jamais testée ; fiche voisine fin-rappelle-hook (vu chez @whatmakesitrun). À 4 films contre 4, seule une séparation complète des rangs serait lisible (p = 0,029, calcul puissance_verdict.py du 8/12).",
+  "sources": [
+   "docs/refonte_2026-12-08.md",
+   "editorial/recette.md",
+   "editorial/procedes/fin-rappelle-hook.json"
+  ]
+ },
+ "decision_h": "h 8/12/2026 22:41 Bruxelles « ménage puis la 2 » (le cahier appliqué tel quel) ; 23:17 « Ok design, V2 sur films Canvas »",
+ "statut": "en_test",
+ "maj": "2026-12-08"
+}

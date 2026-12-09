@@ -7,7 +7,7 @@ spectateur, où on l'a vu marcher, ce qu'on en a fait, ses limites et son **stat
 *observé ailleurs* → *essayé (n = 1)* → *tendance (n ≥ 2, même sens, comparé au même âge)* → *règle validée (h)*.
 On fusionne deux mécanismes voisins plutôt que d'en ajouter un ; un mécanisme peut redescendre. Sources détaillées en
 bas de page. Mise à jour : 15/11/2026 (chargeur électrique 17:05 ; manuel « rétention universelle » passé au crible 20:30 : 5, 9, 10, 13, 14 recalibrés, 17 ajouté).
-La règle en vigueur est `recette.md` (chaîne de six étapes, en test depuis le 21/11) ; ici, des outils facultatifs, à ne pas ajouter à un Reel de la recette.
+La règle en vigueur est `recette.md` (V2, validée par h le 8/12/2026) ; ici, des outils facultatifs, à ne pas ajouter à un Reel de la recette.
 
 ## A. Ouvrir : créer la question
 

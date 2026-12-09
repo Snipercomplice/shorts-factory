@@ -4,9 +4,12 @@
   "fuseau_audience": "America/New_York",
   "fuseau_utilisateur": "Europe/Paris",
   "rythme": {
-    "max_par_jour": 24,
+    "max_par_jour": 1,
+    "jour": "Europe/Brussels",
+    "heure_defaut": "18:00",
     "ecart_minimum_minutes": 60,
-    "source": "h 3/12 18:35 Bruxelles : « publier chaque heure a partir de maintenant jusqu'a ce qu'on ait testé nos alternatives » ; remplace 4 par jour (h 3/12 15:38) et 3 par jour (h 31/10 01:40 Paris)",
+    "source": "h 8/12/2026 23:17 Bruxelles, carte « Ok design, V2 sur films Canvas » (docs/refonte_2026-12-08.md, point P4) : une sortie par jour de Bruxelles au plus, 18:00 par défaut. Remplace une sortie par heure (h 3/12 18:35), 4 par jour (h 3/12 15:38) et 3 par jour (h 31/10 01:40 Paris)",
+    "applique_par": "déclaré ici le 8/12 ; aucun outil ne retient encore la deuxième sortie du jour : tools/verrou_regles.py --sortie l'appliquera au bloc B de la refonte, avec la règle de baisse (P4)",
     "lu_par": "tools/vue_reels.py, tools/coherence.py ; seul endroit où le rythme s'écrit"
   },
   "creneau_defaut": {
@@ -18,7 +21,7 @@
     "source": "R28, méta-audit du 6/12 action 3 ; maintenu par h le 6/12 20:20 Bruxelles. Hors créneau : statut.json porte « heure_hors_creneau » avec la raison",
     "lu_par": "tools/creneau.py, tools/planning.py, tools/coherence.py ; seul endroit où le créneau s'écrit"
   },
-  "calendrier_note": "shorts_par_jour, creneaux et palier : calendrier de tools/planning.py, palier du 31/10 (chaîne fixe). tools/planning.py ne propose plus que les créneaux qui tombent dans creneau_defaut ; le rythme en vigueur est « rythme » ci-dessus.",
+  "calendrier_note": "shorts_par_jour, creneaux et palier : calendrier de tools/planning.py, palier du 31/10 (chaîne fixe, en réserve). tools/planning.py ne propose plus que les créneaux qui tombent dans creneau_defaut ; le rythme en vigueur est « rythme » ci-dessus (une sortie par jour depuis le 8/12). Ces trois clés sortent de la config au bloc B de la refonte, avec les outils qui les lisent.",
   "shorts_par_jour": 3,
   "creneaux": [
     {

@@ -7,6 +7,8 @@ description: Produire les shorts du jour pour Under the Hood (2 par jour) : choi
 
 > **OBSOLÈTE (12/11/2026), conservé pour référence.** Ce skill décrit la chaîne du 22/10 (2 shorts/jour, voix Chatterbox, « ok ép. N »). Ne pas le lancer : la production est gelée sauf accord écrit de h (bloc en tête de `plans/routine_consigne.md`), la routine suit `routine_consigne.md`, et un film d'animation suit le skill `film-canvas`. Aucun outil ni workflow ne l'appelle (vérifié le 12/11 : seulement cité dans `docs/routine_quotidienne.md` et `bibliotheque/automatisation.md`).
 
+> **Rappel V2 (h 8/12/2026 23:17).** Toujours obsolète. Le rythme en vigueur est dans `config/publication.json` → `rythme` (une sortie par jour de Bruxelles au plus), la recette dans `editorial/recette.md` (V2, validée par h le 8/12/2026 à 23:17 Bruxelles, `docs/refonte_2026-12-08.md`), et rien ne sort sans les trois feux verts écrits de h (« ok ép. », « ok planche », « ok vidéo »).
+
 Une exécution produit **2 épisodes prêts pour la voix**, jamais plus. Ce skill enchaîne les skills `script-short` et `metadonnees-short` : il ne les remplace pas, il les lit et les suit.
 
 Ce qui reste hors de ce skill, parce que le cloud ne peut pas le faire : la voix Chatterbox et l'alignement Whisper (Hugging Face injoignable depuis le cloud), puis l'envoi YouTube. Ces étapes tournent sur le Mac (`tools/mac_quotidien.sh`).

@@ -7,8 +7,8 @@
   6
  ],
  "fonction": "Le spectateur lit au lieu de regarder : la première seconde passe sur un texte, pas sur l'objet.",
- "quand": "—",
- "eviter": "Bandeau-question à 0 s ; laisser l'image poser la question, le texte vient avec la voix.",
+ "quand": "Depuis la V2 (h 8/12/2026), le texte du hook est exigé dès 0 s et sort entre 3,0 et 4,5 s, malgré la mesure ci-dessous : décision de h. Cette fiche garde la mesure contraire ; le type de hook se code avant la sortie (R27) et la fiche se relit au 10e film du lot.",
+ "eviter": "Un texte qui cache l'objet, qui reste après 4,5 s, ou qui donne la réponse ; un paragraphe ; un texte en bas ou à droite, où l'interface recouvre.",
  "exemples": [
   "pince : « WHERE DOES THIS GO? » (exception : gagnant malgré le titre)"
  ],
@@ -20,7 +20,8 @@
   "confiance": 0.4,
   "resume": "Codage aveugle (23/11, κ 0,80) : depuis l'ép. 41, 12 % > 10 k avec titre à 0 s (3/25) contre 42 % sans (8/19), p = 0,035 ; même sens au passage v1 (1/21 contre 10/23). Ces Reels sont groupés sur les ép. 51-64 (période creuse) : l'époque peut tout expliquer. Non significatif après correction.",
   "sources": [
-   "recherche/2026-11-23_codage_aveugle_reels.md"
+   "recherche/2026-11-23_codage_aveugle_reels.md",
+   "docs/refonte_2026-12-08.md"
   ]
  },
  "reels": {
@@ -103,6 +104,7 @@
   "complet": true,
   "codage": "aveugle 23/11, trait « texte_titre_0s », mesures/codage_aveugle/codes.csv"
  },
- "statut": "actif",
- "maj": "2026-11-23"
+ "statut": "en_test",
+ "maj": "2026-12-08",
+ "decision_h": "h 8/12/2026 22:41 Bruxelles « ménage puis la 2 » (le cahier appliqué tel quel) ; 23:17 « Ok design, V2 sur films Canvas »"
 }

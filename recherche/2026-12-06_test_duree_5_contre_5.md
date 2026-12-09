@@ -1,5 +1,7 @@
 # Test de durée : 5 Reels longs contre 5 Reels courts (plan, 6/12/2026) — LANCÉ le 6/12 sur le go de h (tirage : `2026-12-06_test_duree_tirage.md`)
 
+> **ARRÊTÉ le 8/12/2026 à 23:17 Bruxelles, à 1 paire sur 5 (h, « ok design » de la V2).** Aucun verdict : voir `2026-12-06_test_duree_tirage.md`.
+
 Action 5 du méta-audit du 6/12 (collé par h le 6/12 19:59 Bruxelles ; `2026-12-06_meta_audit.md`). Rien ne se lance sans un « go test durée » écrit de h.
 
 ## Pourquoi

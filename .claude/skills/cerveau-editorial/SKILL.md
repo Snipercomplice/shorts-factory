@@ -20,6 +20,8 @@ Fonctionnement visé : **Claude explore → Claude sélectionne → Claude réal
 > (qui le vit cette semaine, ce qu'il perd, à qui il l'envoie) et la question du pari, posée à h sans la réponse ; l'ouverture tient en trois
 > fonctions (contexte, raison de rester, contre-pied) ; chaque Reel suit les vérifications de la recette (pronostics, H+3, H+6, H+24) ; verdict sur 20 Reels.
 
+> **V2 (h 8/12/2026 23:17).** La recette en vigueur est `editorial/recette.md` (V2, validée par h le 8/12/2026 à 23:17 Bruxelles, `docs/refonte_2026-12-08.md`). Elle remplace la recette du 21/11 révisée le 28/11 (archivée : `editorial/archive/recette_2026-11-21.md`). Ce qui change pour ce skill : le raton fait l'erreur dans chaque Reel ; le pitch reçoit « ok ép. » de h avec l'heure, puis les images clés « ok planche », puis le film « ok vidéo » ; h accepte un lot de 10 sujets avant le premier film de la série « WHAT YOUR CAR HIDES » ; le juge du sujet est rendu par un fil séparé ; verdict sur 20 Reels (`editorial/recette.md`, « Verdict de la V2 »). Quand une étape ci-dessous contredit la recette V2, la recette gagne.
+
 ## La mission
 
 Ne plus seulement produire une vidéo correcte à partir d'un sujet : savoir trouver ce qui peut captiver une audience,
