@@ -10,7 +10,10 @@
 // Ne pas reprendre tels quels les plans d'un film précédent (P1 « voiture de face qui pousse », coupe marine + carton…) :
 // au moins un lieu ou un angle jamais vu, et des actions propres au sujet. Pièces :
 //   aides : cl, lerp, ss, curve, spline (caméra sans arrêt), rnd, jolt, lin, rad, rr, shadow, noShadow, txt, label, pill, caption, cam, ridgeOn, canopyOn
-//   raccoon(t, o)        tête + épaules du raton (o.isDad = papa : casquette, lunettes, barbe) ; eyes open|closed|squeeze, mouth smile|flat|grit|puff|o, brow, ears, lookX/Y, tilt, headS
+//   raccoon(t, o)        tête + épaules du raton (o.isDad = papa : casquette, lunettes, barbe) ; eyes open|closed|squeeze, mouth smile|flat|grit|puff|o, brow, browUp (un sourcil levé), ears, lookX/Y, tilt, headS
+//   ratonRegard(u, o), ratonErreur(u, o), ratonPause(u, dur, o)   recette V2, R10 : les trois moments du raton, en poses à
+//                        passer à raccoon() ; ratonMoment(t, o, moments) choisit la pose à l'instant t, ratonEvenements(moments)
+//                        rend les événements à déclarer dans window.timeline(). Planche et essai : tools/planche_raton.mjs
 //   standing(x, hy, o, shirt)  raton en buste debout, de face (sweat bleu ; shirt 'plaid' = chemise à carreaux de papa)
 //   car(t, o)            la berline crème vue de FACE avec raton au volant (o.dad = papa passager), ceinture, rétroviseur
 //   carSide()            flanc arrière de la berline, trappe à carburant ouverte (FD)
@@ -172,7 +175,8 @@ function raccoon(t, o) {
   g.beginPath(); g.moveTo(-92, -4); g.quadraticCurveTo(-60, -40, -12, -18); g.quadraticCurveTo(0, -10, 12, -18); g.quadraticCurveTo(60, -40, 92, -4); g.quadraticCurveTo(60, 20, 20, 8); g.quadraticCurveTo(0, 16, -20, 8); g.quadraticCurveTo(-60, 20, -92, -4);
   g.fillStyle = lin(0, -40, 0, 20, [[0, '#33373E'], [1, MASK]]); g.fill();
   const worry = o.worry || 0, eyes = o.eyes || 'open', brow = o.brow || 0;     // brow > 0 : sourcils froncés (agacement)
-  for (const sd of [-1, 1]) { g.save(); g.translate(sd * 40, -40 + (eyes === 'squeeze' ? 6 : 0) + 6 * brow); g.rotate(sd * (-0.15 + 0.45 * worry - 0.55 * brow + (eyes === 'squeeze' ? 0.35 : 0))); g.fillStyle = FUR_L; g.beginPath(); g.ellipse(0, 0, 26, 7, 0, 0, TAU); g.fill(); g.restore(); }
+  const browUp = o.browUp || 0;                                                // browUp > 0 : un seul sourcil levé (question), celui de droite à l'image
+  for (const sd of [-1, 1]) { g.save(); g.translate(sd * 40, -40 + (eyes === 'squeeze' ? 6 : 0) + 6 * brow - (sd === 1 ? 13 * browUp : -3 * browUp)); g.rotate(sd * (-0.15 + 0.45 * worry - 0.55 * brow + (eyes === 'squeeze' ? 0.35 : 0)) - (sd === 1 ? 0.22 * browUp : 0)); g.fillStyle = FUR_L; g.beginPath(); g.ellipse(0, 0, 26, 7, 0, 0, TAU); g.fill(); g.restore(); }
   g.fillStyle = rad(0, 30, 4, 60, [[0, '#FAF9F6'], [1, '#DCDAD5']]); g.beginPath(); g.ellipse(0, 34, 46, 34, 0, 0, TAU); g.fill();
   if (eyes === 'open') for (const sd of [-1, 1]) {
     const eo = (o.eyeO || 1) * (1 - 0.35 * brow);
@@ -206,6 +210,77 @@ function raccoon(t, o) {
   else if (m === 'puff') { g.moveTo(0, 33); g.lineTo(0, 40); g.stroke(); g.fillStyle = '#3A2226'; g.beginPath(); g.ellipse(0, 50, 6, 5, 0, 0, TAU); g.fill(); }
   else { g.moveTo(0, 33); g.lineTo(0, 40); g.ellipse(0, 52, 9 * (o.mouthO || 1), 11 * (o.mouthO || 1), 0, 0, TAU); g.stroke(); g.fillStyle = '#3A2226'; g.fill(); }
   g.restore();
+}
+
+// =====================================================================================================
+// RATON, recette V2 (R10, h 8/12/2026) : il se trompe une fois à l'image, il regarde le spectateur à la question de
+// prédiction et au payoff, et l'image ne s'arrête pas pendant la pause. Trois poses qui se composent avec la pose du
+// plan `o` (ce que le raton faisait : il regardait l'objet, o.lookX ≠ 0). u = secondes depuis le début du moment.
+// Aucune ne dessine : le résultat se passe à raccoon(), standing() ou car(). Ton adulte (h 6/12 02:12 « faut être
+// subtil ») : ni goutte de sueur, ni bouche béante, ni yeux exorbités.
+// Dans un film, écrire les moments une seule fois et s'en servir pour l'image et pour la déclaration :
+//   const RATON = [{ type: 'erreur', t: 9.4, fin: 11.0 }, { type: 'pause', t: 20.6, fin: 21.3 }, { type: 'regard', t: 22.4, fin: 24.6 }];
+//   raccoon(t, ratonMoment(t, posePlan, RATON));          window.timeline = () => ({ events: [...ratonEvenements(RATON), ...] });
+// =====================================================================================================
+const mixN = (a, b, k) => (a ?? 0) + ((b ?? 0) - (a ?? 0)) * k;
+function ratonRegard(u, o = {}) {
+  // Regard vers le spectateur. Un vrai changement de regard passe par un clignement : paupières fermées de 0,04 à 0,14 s,
+  // puis les yeux rouvrent déjà tournés vers la caméra, un peu plus ouverts, tête redressée, oreilles dressées.
+  if (u < 0) return o;
+  const k = ss(0.04, 0.22, u), cligne = u >= 0.04 && u < 0.14;
+  return { ...o, eyes: cligne ? 'closed' : 'open', lookX: mixN(o.lookX, 0, k), lookY: mixN(o.lookY, 0, k),
+    eyeO: mixN(o.eyeO ?? 1, 1.12, k), pupil: mixN(o.pupil ?? 1, 1.1, k), brow: mixN(o.brow, 0, k), worry: mixN(o.worry, (o.worry || 0) * 0.3, k),
+    tilt: mixN(o.tilt, (o.tilt || 0) * 0.3, k), ears: mixN(o.ears, -0.06, k), headDy: (o.headDy || 0) - 6 * k };
+}
+function ratonErreur(u, o = {}) {
+  // L'erreur (la fausse solution échoue) : sursaut bref (yeux plus ouverts, pupilles serrées, oreilles couchées, tête qui
+  // recule), puis grimace retenue qui tient (sourcils inquiets, bouche droite, tête penchée, regard qui tombe sur l'objet).
+  if (u < 0) return o;
+  const sursaut = ss(0, 0.08, u) * (1 - ss(0.14, 0.4, u)), grimace = ss(0.14, 0.45, u);
+  return { ...o, eyes: 'open', eyeO: (o.eyeO ?? 1) * (1 + 0.28 * sursaut - 0.12 * grimace), pupil: (o.pupil ?? 1) * (1 - 0.25 * sursaut),
+    ears: (o.ears || 0) + 0.32 * Math.max(sursaut, 0.85 * grimace), worry: Math.max(o.worry || 0, grimace), brow: (o.brow || 0) * (1 - grimace),
+    mouth: grimace > 0.5 ? 'flat' : sursaut > 0.3 ? 'o' : (o.mouth || 'smile'), mouthO: 0.55,
+    headDy: (o.headDy || 0) - 9 * sursaut + 5 * grimace, tilt: (o.tilt || 0) + 0.07 * grimace, lookY: (o.lookY || 0) + 3 * grimace };
+}
+function ratonPause(u, dur, o = {}) {
+  // Le geste pendant la pause de prédiction (0,5 à 1 s) : le raton regarde le spectateur, penche la tête de 10°, lève un
+  // sourcil et s'avance vers lui. La pose change à chaque image du début à la fin de la pause : aucun arrêt sur image
+  // (R26 mesure le mouvement pendant les pauses déclarées).
+  // Limite connue (juge à l'aveugle, 9/12, trois passages sur une image seule) : ce geste se lit « il regarde devant
+  // lui », pas « il attend une réponse » ; c'est la voix qui pose la question. Une patte levée à côté de l'épaule a été
+  // essayée puis retirée : fermée elle se lisait « poing levé », ouverte « il dit bonjour ». Si un film veut une patte
+  // pendant la pause, elle montre l'objet de la question, pas le spectateur.
+  if (u < 0) return o;
+  const r = ratonRegard(u, o), p = cl(u / dur), arche = Math.sin(Math.PI * p), avance = ss(0, 1, p), tenue = ss(0, 0.35, p);
+  return { ...r, headS: (o.headS || 1) * (1 + 0.06 * avance), headDy: (r.headDy || 0) + 10 * avance, tilt: (r.tilt || 0) + 0.17 * tenue + 0.03 * arche,
+    ears: (r.ears || 0) - 0.07 * arche, eyeO: (r.eyeO || 1) + 0.05 * arche, browUp: tenue };
+}
+function mixPose(a, b, k) {      // passe de la pose a à la pose b : les nombres glissent, le reste bascule à mi-chemin
+  const out = { ...a, ...b };
+  for (const c of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const x = a[c], y = b[c];
+    if (typeof x === 'number' || typeof y === 'number') out[c] = mixN(typeof x === 'number' ? x : (c === 'headS' || c === 'eyeO' || c === 'pupil' ? 1 : 0), typeof y === 'number' ? y : (c === 'headS' || c === 'eyeO' || c === 'pupil' ? 1 : 0), k);
+    else out[c] = k < 0.5 ? (x ?? y) : (y ?? x);
+  }
+  return out;
+}
+function ratonMoment(t, o, moments, retour = 0.25) {
+  // La pose du plan `o`, modifiée par le moment en cours ; après la fin d'un moment, retour à la pose du plan en `retour` s.
+  for (const m of moments) {
+    const fin = m.fin ?? m.t + 1, f = (u) => m.type === 'pause' ? ratonPause(u, fin - m.t, o) : m.type === 'erreur' ? ratonErreur(u, o) : ratonRegard(u, o);
+    if (t >= m.t && t <= fin) return f(t - m.t);
+    if (t > fin && t < fin + retour) return mixPose(f(fin - m.t), o, ss(0, retour, t - fin));
+  }
+  return o;
+}
+function ratonEvenements(moments) {
+  // Ce que le verrou lit dans timeline.json : un raton_regard par regard et par pause, la pause de prédiction avec sa fin.
+  const ev = [];
+  for (const m of moments) {
+    if (m.type === 'regard' || m.type === 'pause') ev.push({ name: 'raton_regard', t: m.t + (m.type === 'pause' ? 0.1 : 0) });
+    if (m.type === 'pause') ev.push({ name: 'pause_prediction', t: m.t, fin: m.fin });
+  }
+  return ev;
 }
 
 // =====================================================================================================
