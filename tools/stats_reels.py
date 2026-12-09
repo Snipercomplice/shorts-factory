@@ -4,7 +4,7 @@
   python3 tools/stats_reels.py --force    # relève tout de suite, même si le dernier relevé a moins d'une heure
   python3 tools/stats_reels.py --test     # dit, plateforme par plateforme, si l'accès aux stats marche ; n'écrit rien
   python3 tools/stats_reels.py --plateformes instagram,facebook   # GitHub Actions (.github/workflows/stats.yml)
-  python3 tools/stats_reels.py --bilans   # réécrit seulement mesures/bilans_reels.md (tableau H+3 / H+24 / H+72)
+  python3 tools/stats_reels.py --bilans   # réécrit seulement mesures/bilans_reels.md (tableau H+3 / H+24 / H+72) et mesures/journal_lot.md
 
 Depuis le 16/11, lancé surtout par GitHub Actions (.github/workflows/stats.yml : chaque heure, à chaque push sur main et
 après chaque tournée de publication), car le Mac n'a plus rien relevé du 14/11 19:37 au 16/11. La tournée du Mac le lance
@@ -13,6 +13,11 @@ mesures/bilans_reels.md : pour chaque Reel, le relevé Instagram le plus proche 
 H+72 (64-84 h), « — » si aucun relevé dans la fenêtre, avec le taux de balayage à 3 s (reels_skip_rate, relevé dans
 mesures/accroche_ig.csv depuis le 2/11) le plus proche du même âge. L'API ne donne PAS la courbe de rétention seconde par
 seconde : elle reste à lire dans l'appli (Insights du Reel), procédure dans recherche/algorithme_instagram_2026-11-16.md.
+Depuis la refonte V2 (bloc D, 9/12/2026), chaque case porte aussi la part regardée (durée moyenne regardée / durée du
+film, mesures/durees_reels.csv) quand la durée du film est connue. Ce fichier est réécrit en entier à chaque passage :
+rien ne s'y écrit à la main. Le journal du lot de la V2 (variable, pronostics, verdict, leçon) est mesures/journal_lot.md,
+écrit par tools/lot.py. Visites du profil et abonnés par Reel : demandés à l'API à chaque passage (FOLLOW_CANDIDATS) ;
+au 9/12/2026 elle n'a jamais répondu pour un Reel et mesures/abonnements_ig.csv n'existe pas : « non relevé ».
 
 Écrit une ligne par épisode et par plateforme dans mesures/stats_reels.csv (poussé sur main par la tournée) :
 heure du relevé, heures depuis la sortie, vues, portée, durée moyenne regardée, partages, enregistrements, j'aime,
@@ -271,12 +276,21 @@ def ecrire_bilans():
             return float(x)
         except (TypeError, ValueError):
             return None
+    durees = {}   # durée de chaque film : part regardée = durée moyenne regardée / durée (V2, bloc D). Absente : rien n'est écrit.
+    try:
+        with open(os.path.join(ROOT, "mesures", "durees_reels.csv"), encoding="utf-8") as f:
+            durees = {r["episode"]: float(r["duree_s"]) for r in csv.DictReader(f) if r.get("duree_s")}
+    except (OSError, ValueError, KeyError):
+        pass
+    def regarde(r):
+        d, moy = durees.get(r["episode"]), n(r["duree_moy_s"])
+        return f" ({100 * moy / d:.0f} % regardé)" if d and moy else ""
     def cellule(r):
         if not r:
             return "—"
         port, part, enr = n(r["portee"]), n(r["partages"]), n(r["enregistrements"])
         pm = lambda v: f"{1000 * v / port:.1f}" if port and v is not None else "?"
-        return (f"{int(n(r['vues']) or 0):,} v · {int(port or 0):,} t · {r['duree_moy_s'] or '?'} s · "
+        return (f"{int(n(r['vues']) or 0):,} v · {int(port or 0):,} t · {r['duree_moy_s'] or '?'} s{regarde(r)} · "
                 f"{int(part or 0)} part. ({pm(part)} ‰) · {int(enr or 0)} enr. ({pm(enr)} ‰) · "
                 f"{r['likes'] or 0} ♥ · {r['commentaires'] or 0} com.{balayage(r['episode'], r['_h'])} "
                 f"*(H+{r['_h']:.1f})*").replace(",", " ")
@@ -285,7 +299,10 @@ def ecrire_bilans():
               "jalon dans sa fenêtre (H+3 : 2,5-4,5 h ; H+24 : 20-30 h ; H+72 : 64-84 h), « — » = aucun relevé dans la "
               "fenêtre. Âge compté depuis l'heure IG réelle. v = vues, t = touchés (portée), s = durée moyenne regardée, "
               "‰ = pour mille touchés, balayage 3 s = part des vues quittées dans les 3 premières secondes (API reels_skip_rate, "
-              "plus bas = meilleure accroche). Pas de courbe de rétention seconde par seconde dans l'API : à lire dans l'appli. "
+              "plus bas = meilleure accroche), % regardé = durée moyenne regardée / durée du film (absent si la durée du film "
+              "n'est pas relevée ; ce n'est pas la part de spectateurs qui finissent, que l'API ne donne pas). "
+              "Pas de courbe de rétention seconde par seconde dans l'API : à lire dans l'appli. "
+              "Journal et verdict du lot de la V2 : mesures/journal_lot.md (tools/lot.py). "
               "Dernier relevé = valeur cumulée au moment indiqué (rattrapage du 16/11 : un seul relevé, à l'âge réel).", "",
               "| Reel | " + " | ".join(j[0] for j in JALONS) + " | dernier relevé |", "|---|---|---|---|---|"]
     def cle(item):   # heure de sortie estimée = relevé − âge
@@ -299,6 +316,17 @@ def ecrire_bilans():
     os.makedirs(os.path.dirname(BILANS_MD), exist_ok=True)
     open(BILANS_MD, "w", encoding="utf-8").write("\n".join(lignes) + "\n")
 
+def ecrire_journal_lot():
+    """mesures/journal_lot.md (tools/lot.py --ecrire), réécrit au même passage que les bilans. Lancé à part et gardé :
+    un échec ici n'empêche ni le relevé, ni les bilans, ni le compte des abonnés."""
+    try:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "lot.py"), "--ecrire"], capture_output=True, text=True,
+                           timeout=120, stdin=subprocess.DEVNULL)
+        print(("journal du lot : " + (r.stdout.strip().splitlines() or ["écrit"])[-1]) if r.returncode == 0
+              else f"journal du lot : non écrit ({(r.stderr or r.stdout).strip()[-200:]})")
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"journal du lot : non écrit ({str(e)[:120]})")
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--force", action="store_true")
 ap.add_argument("--test", action="store_true")
@@ -310,6 +338,7 @@ CODE_SORTIE = 0
 now = datetime.now(timezone.utc)
 if a.bilans:
     ecrire_bilans()
+    ecrire_journal_lot()
     sys.exit()
 if a.test:
     for l in releve(now):
@@ -335,6 +364,7 @@ if lignes:
         w.writerows({k: ("" if v is None else v) for k, v in l.items()} for l in lignes)
     print(f"stats : {len(lignes)} lignes ajoutées à mesures/stats_reels.csv")
     ecrire_bilans()
+    ecrire_journal_lot()
     ig = [l for l in lignes if l["plateforme"] == "instagram"]
     if ig and all(l["erreur"] for l in ig):   # GitHub Actions passe en rouge et prévient h ; le message Meta est dans le CSV
         print(f"ERREUR Instagram sur tous les Reels : {ig[0]['erreur']}")

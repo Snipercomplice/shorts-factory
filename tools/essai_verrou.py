@@ -19,6 +19,7 @@ L'essai lit les vraies règles, les vrais repères (editorial/en_vigueur.json) e
 sans cas ici fait échouer l'essai (« règle sans cas »). Rien n'est écrit dans le dépôt.
 Dépendances : ffmpeg, numpy (comme tools/attention.py).
 """
+import csv
 import json, os, re, shutil, sys, tempfile, wave
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -91,10 +92,20 @@ def musique(chemin, fin=3.0, fondu=0.6, sting=(22.0, 22.8), duree=24.0):
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 
 
+CODAGE_TETE = "date_codage,episode,dossier,gros_plan,lumiere,geste,mouvement,hiver,pause_prediction,type_hook,type_fin,promesse_serie,source_promesse\n"
+
+
+def _codage(c, ligne):
+    """Une ligne de codage de plus pour le film de référence (la dernière compte)."""
+    f = os.path.join(c.racine, "mesures/codage_prealable.csv")
+    ecrire(f, open(f, encoding="utf-8").read() + ligne + "\n")
+
+
 def statut(**plus):
     return {"etape": "video_validee", "special": "film_canvas", "essai": "ref", "controle": "essais/ref/CONTROLE.md",
             "pitch": "sujets/pitch_ref.md", "ok_ep": "h 9/12 10:02 Bruxelles « ok ép. »",
             "ok_planche": "h 9/12 14:30 Bruxelles « ok planche »", "ok_video": "h 9/12 17:40 Bruxelles « ok vidéo »",
+            "pronostic_claude": "3-10 k : geste ordinaire, sujet large", "pronostic_h": "> 10 k (h 9/12 17:41 Bruxelles « ça va percer »)",
             "publish_at": "2026-12-10T17:00:00Z", **plus}
 
 
@@ -107,7 +118,7 @@ def construire(racine, commun):
          lambda c: c.update(verrou_sortie={"depuis": "2026-12-08T22:17:00Z", "chaine_fixe": []}))
     F, E = os.path.join(racine, "essais", "ref"), os.path.join(racine, "episodes", EP)
     ecrire(os.path.join(racine, "mesures/codage_prealable.csv"),
-           "date_codage,episode,dossier,gros_plan,lumiere,geste,mouvement,hiver\n2026-12-09T09:00Z,%s,ref,o,o,o,o,o\n" % EP)
+           CODAGE_TETE + "2026-12-09T09:00Z,%s,ref,o,o,o,o,o,o,prediction,boucle,-,-\n" % EP)
     ecrire(os.path.join(racine, "mesures/stats_reels.csv"),
            "releve,episode,plateforme,heures,vues,portee,duree_moy_s,partages,enregistrements,likes,commentaires,erreur\n")
     ecrire(os.path.join(racine, "sujets/pitch_ref.md"), "# Pitch accepté\nPremière phrase : « %s »\n" % SCRIPT[0])
@@ -220,6 +231,12 @@ def cas_export():
         ("R26 : 2,5 s sans voix ni son net à 12 s", lambda c: setattr(c, "son", attention._film_essai(c.commun, "trou", 28.0, [(12.0, 14.5)])[1]), {"R26"}),
         ("R26 : pause de prédiction déclarée de 1,4 s", lambda c: c.tl(lambda e: _set(e, "pause_prediction", fin=22.0)), {"R26"}),
         ("R27 : traits non codés", lambda c: ecrire(os.path.join(c.racine, "mesures/codage_prealable.csv"), "date_codage,episode,dossier\n"), {"R27"}),
+        ("R27 : ligne d'avant la V2, sans pause de prédiction, type de hook ni type de fin", lambda c: ecrire(os.path.join(c.racine, "mesures/codage_prealable.csv"),
+            "date_codage,episode,dossier,gros_plan,lumiere,geste,mouvement,hiver\n2026-12-09T09:00Z,%s,ref,o,o,o,o,o\n" % EP), {"R27"}),
+        ("R27 : type de hook hors de la liste", lambda c: _codage(c, "2026-12-09T09:30Z,%s,ref,o,o,o,o,o,o,choc,boucle,-,-" % EP), {"R27"}),
+        ("R27 : fin codée « save », publication.json dit « boucle »", lambda c: _codage(c, "2026-12-09T09:30Z,%s,ref,o,o,o,o,o,o,prediction,save,-,-" % EP), {"R27"}),
+        ("R27 : recodé avant la sortie, la dernière ligne dit « boucle »", lambda c: (_codage(c, "2026-12-09T09:30Z,%s,ref,o,o,o,o,o,o,prediction,save,-,-" % EP),
+                                                                             _codage(c, "2026-12-09T09:40Z,%s,ref,o,o,o,o,o,n,affirmation,boucle,-,-" % EP)), set()),
         ("R30 : « Tomorrow » promet un épisode sans « ok vidéo »", lambda c: _promesse(c, "Tomorrow", {"ok_ep": "h 9/12 10:05 « ok ép. »"}), {"R30"}),
         ("R30 : « Tomorrow » promet un épisode qui a son « ok vidéo »", lambda c: _promesse(c, "Tomorrow", {"ok_ep": "h 9/12 10:05 « ok ép. »", "ok_video": "h 9/12 17:45 « ok vidéo »"}), set()),
         ("R30 : « Next » promet un épisode qui a son « ok ép. »", lambda c: _promesse(c, "Next", {"ok_ep": "h 9/12 10:05 « ok ép. »"}), set()),
@@ -237,6 +254,7 @@ def cas_export():
 def _promesse(c, mot, statut_promis, source="https://www.nhtsa.gov/"):
     c.episode(PROMIS, {"etape": "script", **statut_promis})
     c.j(c.E, "publication.json", lambda d: d["serie"].update(suite={"episode": PROMIS, "mot": mot, "source": source}))
+    _codage(c, "2026-12-09T09:30Z,%s,ref,o,o,o,o,o,o,prediction,serie,%s,%s" % (EP, PROMIS, source or "-"))   # la fin codée suit celle de publication.json (R27)
     c.script(lambda l: l[:-1] + [f"{mot}: the click my key makes when its battery is dying."])
 
 
@@ -286,6 +304,11 @@ def cas_sortie():
         ("rythme : baisse déclenchée (médiane 3 000 puis 1 500), sortie la veille", lambda c: _lot_v2(c, 1500), {"rythme"}),
         ("rythme : même baisse, levée écrite de h", lambda c: _lot_v2(c, 1500, {"le": "2026-12-10T08:00:00Z", "mots": "h 10/12 09:00 « on reprend une par jour »"}), set()),
         ("rythme : pas de baisse (3 000 puis 2 800), sortie la veille", lambda c: _lot_v2(c, 2800), set()),
+        ("pronostics : celui de Claude absent", lambda c: c.j(c.E, "statut.json", lambda d: d.pop("pronostic_claude") and None), {"pronostics"}),
+        ("pronostics : celui de Claude en probabilité, sans bande", lambda c: c.j(c.E, "statut.json", lambda d: d.update(pronostic_claude="P(> 10 k à H+24) = 30 %")), {"pronostics"}),
+        ("pronostics : celui de h absent", lambda c: c.j(c.E, "statut.json", lambda d: d.pop("pronostic_h") and None), {"pronostics"}),
+        ("pronostics : h n'en donne pas, demande datée", lambda c: c.j(c.E, "statut.json", lambda d: d.update(pronostic_h="non donné (demandé le 9/12 17:20 Bruxelles)")), set()),
+        ("pronostics : « non donné » sans date ni heure", lambda c: c.j(c.E, "statut.json", lambda d: d.update(pronostic_h="non donné")), {"pronostics"}),
     ]
 
 
@@ -357,10 +380,18 @@ def export_chaine_fixe(base, tmp, commun, dire):
     jmod(os.path.join(c.racine, "config/publication.json"), lambda d: d["verrou_sortie"].update(chaine_fixe=[eid]))
     code, msg = lancer({"CHAINE_FIXE": "1"})
     dire(code != 0 and not mp4(), "épisode nommé mais dossier de l'épisode non donné : export refusé", set(), [msg[-300:]])
+    dur = os.path.join(c.racine, "mesures/durees_reels.csv")
+    os.makedirs(os.path.dirname(dur), exist_ok=True)
+    open(dur, "w", encoding="utf-8", newline="").write("episode,duree_s\nen_ep001_avant,27.3\n")
     code, msg = lancer({"CHAINE_FIXE": "1"}, ep)
     attendu = ["Fixe_Instagram.mp4", "Fixe_Snapchat.mp4", "Fixe_TikTok.mp4", "Fixe_YouTube_60fps.mp4"]
     dire(code == 0 and mp4() == attendu and not os.path.exists(os.path.join(ep, V.RECU)),
          "épisode nommé dans la config : quatre exports, pas de reçu d'export", set(), [msg[-300:]])
+    notee = {l["episode"]: float(l["duree_s"]) for l in csv.DictReader(open(dur, encoding="utf-8"))} if os.path.isfile(dur) else {}
+    dire(1.5 <= notee.get(eid, 0) <= 2.5, "la durée du film exporté est notée dans mesures/durees_reels.csv (clip de 2 s)", set(), [str(notee)])
+    brut = open(dur, encoding="utf-8", newline="").read()
+    dire(brut.startswith("episode,duree_s\nen_ep001_avant,27.3\n") and "\r" not in brut and len(notee) == 2,
+         "la ligne d'un autre Reel reste à l'octet près, fin de ligne gardée", set(), [repr(brut)])
     gab = os.path.join(relectures, eid, "verdict_film_gabarit.json")
     g = json.load(open(gab, encoding="utf-8")) if os.path.isfile(gab) else {}
     lie = bool(mp4()) and g.get("fichiers") == {"Fixe_Instagram.mp4": V.sha256(os.path.join(out, "Fixe_Instagram.mp4"))}
@@ -378,7 +409,7 @@ def export_chaine_fixe(base, tmp, commun, dire):
 
 
 def _regles_du_refus(manque):
-    return {re.match(r"(R\d\d|reçu|rythme)", m)[1] if re.match(r"(R\d\d|reçu|rythme)", m) else m for m in manque}
+    return {re.match(r"(R\d\d|reçu|rythme|pronostics)", m)[1] if re.match(r"(R\d\d|reçu|rythme|pronostics)", m) else m for m in manque}
 
 
 def main():

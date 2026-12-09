@@ -80,6 +80,9 @@ ls -la "$OUT"
 # relecteur séparé (h 23/11) : matière pour un fil Claude neuf, qui n'a vu ni le pitch ni CONTROLE.md.
 if [ -n "$FILM" ] && [ -f "$FILM/verrou_export.json" ]; then
   python3 "$T/verrou_regles.py" --exports "$FILM" "$OUT/${N}"_*.mp4 || echo "AVERTISSEMENT : empreintes des exports non notées au reçu"
+elif [ "$CHAINE_FIXE" = "1" ]; then
+  # pas de reçu pour la chaîne fixe : la durée du film se note quand même (part regardée, mesures/durees_reels.csv)
+  python3 "$T/verrou_regles.py" --duree "$(basename "$(cd "$FILM" && pwd)")" "$OUT/${N}_Instagram.mp4" || echo "AVERTISSEMENT : durée du film non notée"
 fi
 if [ -z "$SANS_VERROU" ]; then
   python3 "$T/relecteur.py" "$OUT/${N}_Instagram.mp4" "$FILM" || echo "AVERTISSEMENT : matière de relecture non préparée"

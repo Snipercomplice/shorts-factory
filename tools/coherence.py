@@ -18,7 +18,9 @@ Où chaque chose s'écrit, une seule fois :
     et de la sortie du hook : editorial/en_vigueur.json → reperes.film.fenetres ;
   - champ d'application du verrou de sortie et règle de baisse : config/publication.json → verrou_sortie, baisse ;
   - passages outre                        : mesures/passages_outre.csv (tools/passages_outre.py, écrit par tools/export.sh) ;
-  - sujets déjà en épisode                : dossiers episodes/ et « deja_episodes » de sujets/file_sujets.json.
+  - sujets déjà en épisode                : dossiers episodes/ et « deja_episodes » de sujets/file_sujets.json ;
+  - seuils du verdict du lot, repères de rétention, médianes du compte, bandes du pronostic, pilotes hors lot :
+    editorial/en_vigueur.json → reperes.mesure (la recette et l'hypothèse les citent, les outils de mesure les lisent).
 
 Contrôles :
   repère   en_vigueur.json, recette.md (étape 6) et moteur_scripts.py disent le même nombre de mots et la même durée ;
@@ -31,6 +33,9 @@ Contrôles :
   promesses  entre deux Reels V2 sortis à la suite, le second est celui que le premier a promis (R30) ;
   sujets   aucun sujet libre de la file n'a déjà son épisode sans être marqué ;
   journal  tout statut.json qui dit « SANS_VERROU » a sa ligne dans mesures/passages_outre.csv.
+  mesure   la recette (« Verdict de la V2 », « Les vérifications ») et l'hypothèse de en_vigueur.json citent les seuils
+           de reperes.mesure ; tools/double_lecture.py lit le seuil de percée au lieu de l'écrire ; tools/vue_reels.py ne
+           compte plus le rythme en jour de New York ; un épisode de la chaîne fixe est un pilote, hors du lot ;
   outils   aucun outil de tools/ ou de studio/ n'écrit en dur une durée ou un nombre de mots visés pour un Reel qui
            diffère du repère (« 24-27 s », « 55-72 words », DUR = (30, 45)…) ; moteur_scripts.py, moteur_realisateur.py,
            check_script.py et lint_episode.py lisent reperes.film. Hors champ, avec la raison : les outils de la
@@ -233,6 +238,49 @@ CIBLE_MOTS = re.compile(r"(?<![\d.,])(\d{2,3})\s*(?:-|–| to | à )\s*(\d{2,3})
 CIBLE_PHRASES = re.compile(r"(?<![\d.,])(\d)\s*(?:or|ou)\s*(\d)\s*(?:short |courtes )?(?:sentences|phrases)\b")
 CIBLE_CODE = re.compile(r"(\d{2})\s*<=\s*dur\w*\s*<=\s*(\d{2})|\bDUR\w*\s*=\s*\(\s*(\d{2})(?:\.0)?\s*,\s*(\d{2})(?:\.0)?\s*\)")
 HORS_CHAMP_OUTILS = {"tools/coherence.py": "ses propres cas d'essai", "tools/double_lecture.py": "tranches d'analyse des durées, pas une cible"}
+def c_mesure(env, cfg, recette, outils):
+    m = (env.get("reperes") or {}).get("mesure")
+    if not m:
+        return ["editorial/en_vigueur.json : « reperes.mesure » absent (seuils du lot, repères de rétention)"]
+    try:
+        L, R, F, C, S, B, pv = m["lot"], m["retention"], m["frein_sujet"], m["compte"], m["serie"], m["bandes_pronostic"], m["percee_vues"]
+        L["taille"], L["confirme"], L["aucun_gain"], L["arret_sur"], L["arret_percees"], L["pilotes"]
+    except (KeyError, TypeError) as e:
+        return [f"editorial/en_vigueur.json → reperes.mesure incomplet : {e}"]
+    out, n = [], lambda x: int(str(x).replace(" ", "").replace("\u202f", ""))
+    v = recette.split("## Verdict de la V2", 1)[1].split("\n## ", 1)[0] if "## Verdict de la V2" in recette else ""
+    def cite(texte, motif, attendu, ou, quoi):
+        x = re.search(motif, texte)
+        if not x:
+            out.append(f"{ou} : {quoi} introuvable")
+        elif tuple(n(g) if re.fullmatch(r"[\d \u202f]+", g) else float(g.replace(",", ".")) for g in x.groups()) != tuple(attendu):
+            out.append(f"{ou} dit {' / '.join(x.groups())} pour {quoi} (reperes.mesure : {' / '.join(str(a) for a in attendu)})")
+    R1, ou = "editorial/recette.md", "editorial/en_vigueur.json → hypothese"
+    cite(recette, r"## Verdict de la V2, sur (\d+) Reels", [L["taille"]], R1, "la taille du lot")
+    cite(v, r"(\d+) ou plus au-dessus de ([\d \u202f]+) vues", [L["confirme"], pv], R1, "le seuil de confirmation et la percée")
+    cite(v, r"(\d+) ou moins : aucun gain", [L["aucun_gain"]], R1, "le seuil « aucun gain »")
+    cite(v, r"si (\d+) ou moins sur les (\d+) premiers", [L["arret_percees"], L["arret_sur"]], R1, "le critère d'arrêt")
+    cite(recette, r"abandon sous (\d+) %, plus de (\d+) % regardé, moins de ([\d \u202f]+) vues, moins de (\d+) partage", [R["abandon_3s_max"], R["part_regardee_min"], F["vues_max"], F["partages_pm_vues_max"]], R1, "les repères de rétention")
+    cite(recette, r"médianes du compte : (\d+) % regardé, (\d+) % d'abandon, ([\d,]+) partage", [C["part_regardee"], C["abandon_3s"], C["partages_pm_vues"]], R1, "les médianes du compte")
+    cite(recette, r"les (\d+) premiers Reels de la V2 contre les (\d+) d'avant", [S["films"], S["avant"]], R1, "les groupes de la mesure de série")
+    if not all(b in recette for b in B):
+        out.append(f"{R1} ne cite pas les bandes du pronostic ({', '.join(B)})")
+    h = env.get("hypothese", "")
+    cite(h, r"sur (\d+) Reels", [L["taille"]], ou, "la taille du lot")
+    cite(h, r"(\d+) ou plus au-dessus de ([\d \u202f]+) vues", [L["confirme"], pv], ou, "le seuil de confirmation et la percée")
+    cite(h, r"(\d+) ou moins : aucun gain", [L["aucun_gain"]], ou, "le seuil « aucun gain »")
+    cite(h, r"si (\d+) ou moins sur les (\d+) premiers", [L["arret_percees"], L["arret_sur"]], ou, "le critère d'arrêt")
+    dl = outils.get("tools/double_lecture.py", "")
+    if re.search(r"^PERCEE\s*=\s*\d", dl, re.M) or '["reperes"]["mesure"]' not in dl:
+        out.append("tools/double_lecture.py : seuil de percée écrit en dur au lieu de lire en_vigueur.json → reperes.mesure")
+    if "America/New_York" in outils.get("tools/vue_reels.py", ""):
+        out.append("tools/vue_reels.py compte encore le rythme en jour de New York (config/publication.json → rythme.jour)")
+    for eid in (cfg.get("verrou_sortie") or {}).get("chaine_fixe") or []:
+        if eid not in L["pilotes"]:
+            out.append(f"{eid} : épisode de la chaîne fixe (config → verrou_sortie.chaine_fixe) absent de reperes.mesure.lot.pilotes ; le lot se lit sur les films Canvas")
+    return out
+
+
 LISENT_LE_REPERE = ("tools/moteur_scripts.py", "tools/moteur_realisateur.py", "tools/check_script.py", "tools/lint_episode.py")
 
 
@@ -295,6 +343,7 @@ def controles(d):
             ("promesses", c_promesses(d["statuts"], d["publications"], d["cfg"])),
             ("sujets", c_sujets(d["file"], d["eps"])),
             ("journal", c_journal(d["statuts"], d["journal"])),
+            ("mesure", c_mesure(d["env"], d["cfg"], d["recette"], d["outils"])),
             ("outils", c_outils(d["env"], d["outils"]))]
 
 
@@ -333,6 +382,18 @@ def essai(d):
         casse("outils", lambda x: x["outils"].update({"tools/lint_episode.py": "L = SCHEMA['lint']\n"})),
         casse("repère", lambda x: x["env"]["reperes"]["film"].update(phrases=[6, 7])),
         casse("outils", lambda x: x["outils"].update({"tools/moteur_scripts.py": x["outils"]["tools/moteur_scripts.py"] + '\nprompt = "65-80 words, 6 or 7 sentences"\n'})),
+        casse("mesure", lambda x: x["env"]["reperes"].pop("mesure")),
+        casse("mesure", lambda x: x["env"]["reperes"]["mesure"]["lot"].update(confirme=8)),
+        casse("mesure", lambda x: x["env"]["reperes"]["mesure"].update(percee_vues=5000)),
+        casse("mesure", lambda x: x["env"]["reperes"]["mesure"]["retention"].update(abandon_3s_max=30)),
+        casse("mesure", lambda x: x["env"]["reperes"]["mesure"]["compte"].update(part_regardee=60)),
+        casse("mesure", lambda x: x["env"]["reperes"]["mesure"]["serie"].update(films=10)),
+        casse("mesure", lambda x: x.update(recette=x["recette"].replace("si 1 ou moins sur les 10 premiers", "si 2 ou moins sur les 10 premiers"))),
+        casse("mesure", lambda x: x["env"].update(hypothese=x["env"]["hypothese"].replace("5 ou moins : aucun gain", "6 ou moins : aucun gain"))),
+        casse("mesure", lambda x: x["outils"].update({"tools/double_lecture.py": "SEUIL_FB = 3000\nPERCEE = 10000\n"})),
+        casse("mesure", lambda x: x["outils"].update({"tools/vue_reels.py": 'NY = ZoneInfo("America/New_York")\n'})),
+        casse("mesure", lambda x: x["cfg"]["verrou_sortie"].update(chaine_fixe=["en_ep143_wheelshake", "en_ep150_autre"])),
+        casse("mesure", lambda x: x["env"]["reperes"]["mesure"].update(bandes_pronostic=["< 2 k", "2-10 k", "> 10 k"])),
     ]
     rates = [(nom, i) for i, (nom, res) in enumerate(cas, 1) if not res]
     for i, (nom, res) in enumerate(cas, 1):
