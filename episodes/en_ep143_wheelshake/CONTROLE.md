@@ -100,5 +100,5 @@ Procédés : non lancé (`tools/procedes.py brief`), à faire avant la voix.
 ## Avant le rendu (note du 9/12, fil de la refonte, PR 692)
 - `studio/sound.py` : prendre la version de la PR 692 (mêmes champs out_at / out_fade) et abandonner le correctif local.
 - Le pack son `/mnt/project-files/son/pack_v1/norm` est absent des fichiers du projet : sans `SOUND_PACK` qui pointe sur
-  un vrai pack Mixkit, le rendu s'arrête en mode Reel. À trouver avant `produce.sh`.
+  un vrai pack Mixkit, le rendu s'arrête en mode Reel. **Fait le 9/12** : pack partiel `/mnt/project-files/son/pack_reel_wheelshake/norm` (11 fichiers Mixkit téléchargés depuis assets.mixkit.co, mêmes noms que pack_v1 mais pas les fichiers d'origine ; provenance dans `credits.json`) ; rendu avec `SOUND_PACK=/mnt/project-files/son/pack_reel_wheelshake/norm`.
 - Vérifier que riser + impact à la ligne clé tiennent dans le sting d'une seconde (R12).
