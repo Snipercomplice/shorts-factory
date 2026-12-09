@@ -965,10 +965,10 @@
       "vague": 2,
       "fiche": "editorial/selection/2026-12-09_lot_serie.md",
       "type": "danger_corps",
-      "titre": "Driving home with the trunk open? Close your windows.",
-      "mecanisme": "Coffre ou hayon ouvert en roulant, les gaz d'échappement peuvent entrer dans l'habitacle (notices Kia et Hyundai). La marche à suivre des notices : toutes les vitres fermées, aérateurs ouverts, air extérieur, ventilation au maximum",
-      "fausse_intuition": "Coffre ouvert et vitres baissées, on a tout l'air frais qu'il faut",
-      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : les deux notices écrivent la consigne inverse du réflexe (fermer les vitres)",
+      "titre": "Driving home with the trunk open? Your car is pulling its own exhaust inside.",
+      "mecanisme": "Notice Honda (Accord Hybrid 2023, CR-V 2025) : « When you operate a vehicle with the trunk open, airflow can pull exhaust gas into the interior and create a hazardous condition. » Marche à suivre commune aux quatre constructeurs lus (Honda, Kia, Hyundai, General Motors) : air extérieur, ventilation au maximum. Sur les vitres, ils se contredisent : Kia, Hyundai et General Motors écrivent « Close all windows » ; Honda écrit « open all the windows »",
+      "fausse_intuition": "Le pot est dehors, derrière la voiture : la fumée part avec le vent, et coffre ouvert on a tout l'air frais qu'il faut",
+      "preuve_croyance": "Non mesurée : aucune enquête lue. Indice : quatre constructeurs écrivent une marche à suivre pour ce cas précis",
       "qui": "quiconque rapporte un objet trop long pour le coffre : le sapin cette semaine, une planche, un vélo, un meuble",
       "perte": {
         "nature": "corps",
@@ -976,16 +976,19 @@
         "a_0s": true
       },
       "destinataire": "celui qui rentre le sapin coffre ouvert",
-      "erreur_raton": "il rapporte le sapin, hayon ficelé ouvert, vitres baissées « pour l'air » ; il bâille, la tête lourde, les yeux qui piquent",
+      "erreur_raton": "il rapporte le sapin, hayon ficelé ouvert, ventilation coupée « j'ai déjà tout l'air qu'il faut » ; il bâille, la tête lourde, les yeux qui piquent",
       "ouverture_0s": "l'arrière de la voiture qui roule au crépuscule, hayon ouvert ficelé sur un sapin, la vapeur du pot qui s'enroule et rentre dans le coffre",
-      "geste": "fermer toutes les vitres, ouvrir les aérateurs, air extérieur, ventilation à fond",
-      "promesse": "Next: why you close the windows when the trunk is open.",
+      "geste": "air extérieur et ventilation à fond (les quatre notices le disent) ; pour les vitres, suivre la notice de sa voiture",
+      "promesse": "Next: why your fan goes on full blast when the trunk is open.",
       "action": null,
       "scenes": [],
       "scene_manquante": null,
       "sources": [
+        "Honda Accord Hybrid 2023, Carbon Monoxide Gas, https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30B2323IOM/enu/details/131245047-3554.html",
+        "Honda CR-V 2025, Carbon Monoxide Gas, https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02525IOM/enu/details/131240047-3554.html",
         "Kia K4 2026, Before driving, https://ownersmanual.kia.com/full_webhelp/CL4/2026/en_US/topics/t00327.html",
-        "Hyundai Tucson 2025, Driving your vehicle, https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/en_US/driving.html"
+        "Hyundai Tucson 2025, Driving your vehicle, https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/en_US/driving.html",
+        "Chevrolet Spark 2021, Owner's Manual (Engine Exhaust), https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Spark_OM_en_US_U_84732004C_2021FEB01_3P.pdf"
       ],
       "S": 3,
       "E": 3,
@@ -995,11 +998,13 @@
       "proche_de": [
         108,
         123,
-        46
+        46,
+        76
       ],
       "saison": "toute l'année, sapins en décembre",
-      "limite": "Les notices donnent la consigne et le danger, pas l'explication (pourquoi les gaz rentrent, pourquoi fermer les vitres) : elle ne se dit pas sans source. Voisins par le monoxyde : ép. 108 et 123 (pot sous la neige), ép. 46 (garage). Même vapeur de pot à l'image que l'ép. 140 : cadrage et décor à refaire à neuf (h 6/12)",
-      "oui_h": "9/12 09:23 « Oui aux six » (carte « Accepter les six sujets de la série qui passent le juge ? »)"
+      "limite": "CORRIGÉ le 9/12 vers 09:55, après l'accord de h : le titre accepté (« Close your windows ») donnait pour règle la consigne de Kia et de Hyundai, que Honda contredit (« open all the windows »). L'angle devient ce que les quatre notices disent toutes : coffre ouvert, l'air qui s'engouffre ramène les gaz dans l'habitacle ; air extérieur, ventilation à fond. Le contre-pied « fermer les vitres » ne peut plus être dit comme une règle. Aucune source lue n'explique pourquoi les constructeurs divergent sur les vitres. Danger non chiffré. Voisins par le monoxyde : ép. 108 et 123 (pot sous la neige), ép. 46 (garage) ; par le réglage de ventilation : ép. 76 (recyclage). Même vapeur de pot à l'image que l'ép. 140 : cadrage et décor à refaire à neuf (h 6/12)",
+      "oui_h": "9/12 09:23 « Oui aux six » (carte « Accepter les six sujets de la série qui passent le juge ? »)",
+      "titre_accepte_par_h": "Driving home with the trunk open? Close your windows."
     },
     {
       "id": "batterylight",

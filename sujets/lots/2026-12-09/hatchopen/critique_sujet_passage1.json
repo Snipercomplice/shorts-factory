@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "note_sur_10": 8,
+ "resume": "Un sujet de saison très fort avec un réflexe parfaitement contre-intuitif (fermer les vitres pour créer une pression positive contre le monoxyde de carbone).",
+ "non_examine": [
+  "L'animation exacte de l'enroulement de la vapeur d'échappement vers le coffre",
+  "Le doublage et le ton exact du raton"
+ ],
+ "ecart_reference": "Les Shorts viraux de Zack D. Films et Kurzgesagt matérialisent visuellement la différence de pression d'air (flèches de flux d'air chaud/froid ou haute/basse pression) pour faire comprendre le mécanisme en 2 secondes sans discours théorique.",
+ "prevision": {
+  "pct_regarde": 58,
+  "partages_pm": 4.2
+ },
+ "p0": [],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Voisinage visuel avec l'épisode 140 (vapeur du pot d'échappement) et thématique CO déjà abordée dans les épisodes 46 et 108.",
+   "correction": "Insister visuellement sur le coffre entrouvert ficelé sur le sapin de Noël et la différence de pression d'air cabin/extérieur pour différencier immédiatement l'angle.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 3,
+  "E": 3,
+  "D": 2,
+  "I": 2,
+  "H": 2,
+  "total": 10
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "Le geste est ultra-courant au moment du sapin ou de déménagements, et la consigne des constructeurs (fermer les vitres + soufflerie au max) prend le réflexe naturel à contre-pied total."
+ },
+ "fausse_intuition": "Quand on roule coffre ouvert, il faut baisser les vitres pour faire rentrer de l'air frais et évacuer l'air de la voiture.",
+ "destinataire": "La personne qui s'apprête à ramener le sapin de Noël ou un meuble volumineux avec le hayon attaché par une corde.",
+ "meilleur_angle": "Expliquer l'effet d'aspiration aérodynamique (dépression arrière) et la surpression habitacle : fermer les vitres et mettre la ventilation au max crée une bulle de pression positive qui repousse les gaz toxiques hors du coffre.",
+ "_meta": {
+  "modele": "gemini-3.5-flash",
+  "date": "2026-12-09T01:09:58Z"
+ }
+}
