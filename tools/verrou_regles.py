@@ -403,9 +403,11 @@ def c_r12(film):
         out.append("musique.wav absente du dossier du film (la piste de musique seule, écrite par son.py)")
     else:
         db, fin, fen = _niveaux(p), film.fenetres["musique_silence"], film.fenetres
-        debut = db[3:27]
-        if len(debut) < 24 or (debut > -50).mean() < 0.8:
-            out.append("musique absente de 0 à 3 s (musique.wav sous −50 dB)")
+        d0 = fen["musique_fondu_debut"]
+        k = int(round(d0 * 10)) - 3
+        debut = db[3:k]
+        if len(debut) < k - 3 or (debut > -50).mean() < 0.8:
+            out.append(f"musique absente de 0 à {d0:g} s (musique.wav sous −50 dB)")
         stings = [e for e in film.ev("sting") if isinstance(e.get("fin"), (int, float))]
         for e in film.ev("sting"):
             if e not in stings or e["fin"] - e["t"] > fen["sting_max"] + 1e-6:
