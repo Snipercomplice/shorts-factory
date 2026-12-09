@@ -164,7 +164,7 @@ def donnees(maintenant=None):
             abonnes[p] = {"n": int(ab[p][max(ab[p])]), "pm_vues": round(c[0], 2) if c else None,
                           "du": c[3].isoformat() if c else None, "au": c[4].isoformat() if c else None}
     e, m = LOT.etat(), LOT.mesure()
-    lot = {k: e[k] for k in ("taille", "sortis", "juges", "percees", "tardives", "tiennent", "freins_sujet", "passages_outre",
+    lot = {k: e[k] for k in ("taille", "sortis", "juges", "non_jugeables", "percees", "tardives", "tiennent", "freins_sujet", "passages_outre",
                              "pronostics_justes", "verdict", "phrase", "baisse")}
     lot.update(pilotes=len(e["pilotes"]), seuils={k: m["lot"][k] for k in ("confirme", "aucun_gain", "arret_sur", "arret_percees")},
                percee_vues=m["percee_vues"], retention=m["retention"], compte=m["compte"],

@@ -26,8 +26,9 @@ minimum de editorial/en_vigueur.json → reperes.mesure.retention. « Frein = su
 pour 1 000 vues sous reperes.mesure.frein_sujet, à H+24 ou plus. Une mesure absente s'écrit « non relevé » : elle
 n'est ni devinée ni remplacée. La part regardée diffère de la part de spectateurs qui finissent, que l'API ne donne pas.
 Le seuil de percée se lit dans reperes.mesure.percee_vues (seul endroit où il s'écrit). « percee_h24 » est le verdict
-officiel du lot (10 000 à H+24 sur Instagram ou sur Facebook) ; « verdict » garde la lecture du méta-audit, qui compte
-aussi une percée Facebook plus tardive.
+officiel du lot (10 000 à H+24 sur Instagram ou sur Facebook ; le seuil passé avant H+24 sur une plateforme dont les
+relevés cessent ensuite vaut percée, un compteur de vues ne redescend pas ; None tant qu'une plateforme qui a des relevés
+n'a pas le sien à H+24) ; « verdict » garde la lecture du méta-audit, qui compte aussi une percée Facebook plus tardive.
 Valeurs interpolées entre les deux relevés qui encadrent l'heure visée ; pour IG H+1,5 seulement, à défaut, le relevé
 le plus proche entre H+0,9 et H+2,1. Reprises très tardives (roues droites : FB 1 264 à H+48, 18 362 à H+190) : non
 annoncées, à noter quand elles arrivent.
@@ -165,13 +166,16 @@ def lecture(ser, ep):
         verdict = False
     else:
         verdict = None          # trop tôt
-    if (v24 or 0) >= PERCEE or (l_fb or 0) >= PERCEE:
-        h24 = True              # verdict officiel du lot : 10 000 à H+24, sur l'une des deux plateformes
+    fb_max = max((v for h, v in fb if h <= 24), default=0)
+    if max(v24 or 0, l_fb or 0, ig_max, fb_max) >= PERCEE:
+        h24 = True              # verdict officiel du lot : 10 000 à H+24, sur l'une des deux plateformes ; un compteur de
+                                # vues ne redescend pas : le seuil passé avant H+24 vaut à H+24, même si les relevés cessent
     elif (ig or fb) and (not ig or v24 is not None) and (not fb or l_fb is not None):
         h24 = False
     else:
         h24 = None              # une plateforme n'a pas encore son relevé à H+24
-    return dict(ig15=l_ig, fb12=s_fb, fb24=l_fb, ig24=v24, fb_der=fb_der, prono=prono, verdict=verdict, percee_h24=h24)
+    return dict(ig15=l_ig, fb12=s_fb, fb24=l_fb, ig24=v24, fb_der=fb_der, ig_der=ig[-1][1] if ig else None, prono=prono,
+                verdict=verdict, percee_h24=h24)
 
 
 def verif(ser, pub):
@@ -310,6 +314,9 @@ def essai():
         ("FB 807 à H+12 puis 87 000 à H+190, sous 10 000 à H+24 : pas de percée à H+24", {("a", "instagram"): s((1.5, 900.0), (23.0, 1900.0), (25.0, 2100.0)), ("a", "facebook"): s((12.0, 807.0), (23.0, 5000.0), (25.0, 6000.0), (190.0, 87000.0))}, False),
         ("IG relevé jusqu'à H+10 seulement : trop tôt", {("a", "instagram"): s((1.5, 900.0), (10.0, 1500.0))}, None),
         ("IG à H+24 sous le seuil, FB sans relevé après H+12 : trop tôt", {("a", "instagram"): s((1.5, 900.0), (23.0, 1900.0), (25.0, 2100.0)), ("a", "facebook"): s((3.0, 100.0), (12.0, 900.0))}, None),
+        ("IG 12 000 à H+10 puis plus aucun relevé : percée, le seuil est passé avant H+24", {("a", "instagram"): s((1.5, 3000.0), (10.0, 12000.0))}, True),
+        ("FB 11 000 à H+20 puis plus aucun relevé, IG 2 000 à H+24 : percée", {("a", "instagram"): s((1.5, 900.0), (23.0, 1900.0), (25.0, 2100.0)), ("a", "facebook"): s((12.0, 4000.0), (20.0, 11000.0))}, True),
+        ("IG illisible après H+5, FB 1 935 à H+24 puis 24 782 à H+40 : pas de verdict à H+24 (Instagram manque)", {("a", "instagram"): s((1.5, 1300.0), (4.7, 1918.0)), ("a", "facebook"): s((12.0, 1006.0), (23.0, 1900.0), (25.0, 1970.0), (40.0, 24782.0))}, None),
     ]
     for nom, ser, attendu in verdicts:
         ok = lecture(ser, "a")["percee_h24"] is attendu
