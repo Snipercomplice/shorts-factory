@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Critique automatique d'une planche (avant h) ou d'un export vidéo (après qa_video), par Gemini vision.
 
+ÉTAT AU 9/12/2026 (refonte V2). Le mode --texte est le juge texte de la recette V2, pour tout Reel. Les modes
+planche, --video et --sans-script jugent la chaîne fixe (en réserve) sur la grille du brief holo3d §7. Pour un film
+Canvas V2 : images clés = tools/lisibilite_aveugle.py puis verdict_images.json d'un fil séparé (R24, R25), film fini =
+tools/relecteur.py (R02, R29). Un verdict n'est jamais rendu par le fil qui fabrique.
+
 h (30/10) : « le workflow doit pouvoir voir si la planche est ok ou s'il doit y avoir d'autres choses ».
 Le juge reçoit l'image (ou la vidéo), le texte (script.json), le découpage (fil rouge, nouveauté) et la grille
 §7 du brief (studio/holo3d/BRIEF.md), plus le contrôle « monde réel » (où, quand, sol, sons). Il rend un verdict
@@ -14,8 +19,16 @@ Usage :
   python3 tools/critique_planche.py episodes/<id> --video export.mp4    # après le rendu : planche contact 2 i/s (60 vues)
   python3 tools/critique_planche.py episodes/<id> --video export.mp4 --brut   # la vidéo elle-même (≤ 18 Mo, quota)
   python3 tools/critique_planche.py episodes/<id> [--video export.mp4] --verdict v.json   # enregistrer un verdict Claude
-  python3 tools/critique_planche.py episodes/<id> --texte               # AVANT la voix : test du spectateur pressé (1/11),
-                                                                        # texte seul, sans image (≈ 0 token Claude)
+  python3 tools/critique_planche.py episodes/<id> --texte               # AVANT la voix : le juge TEXTE de la recette V2
+        # (9/12/2026). Texte seul, sans image : un spectateur l'entend une fois (les deux premières phrases, son pari
+        # avant le payoff, ce qu'il retient), puis un monteur applique la grille T1-T9, avec les passages de
+        # editorial/recette.md cités dans la consigne (étapes 2 à 6, budget, « écrire pour l'oreille », fins permises,
+        # éthique : un titre changé dans la recette arrête le juge, code 2). Lit aussi episodes/<id>/sources.md (R06 : le
+        # juge relit chaque fait dit à ce qui est écrit de sa source ; il n'ouvre pas les liens) et publication.json →
+        # serie.suite. Le code ajoute ses propres P0, quel que soit le juge : mots hors repère, formule de la liste
+        # noire du verrou, question de prédiction absente, sources.md absent ou sans lien ; P1 : nombre de phrases.
+        # Remplace la grille C0-C6 du brief (1/11, 2/11) ; l'essai d'accroche du 2/11 (bras « S ») n'est plus lu ici.
+  python3 tools/critique_planche.py --essai                             # la grille du juge texte, sans réseau
   python3 tools/critique_planche.py episodes/<id> --sans-script         # APRÈS le juge planche ok (2/11) : juge visuel
         # indépendant : 1) lit les 8 images de build/<id>/planche/ SANS le script (ce qu'un spectateur sans le son croit
         # voir affirmer) ; 2) confronte cette lecture au texte et à la ligne « Good to know ». P0 = contradiction
@@ -54,58 +67,129 @@ def grille():
     return m.group(0) if m else ""
 
 
+def _recette_texte():
+    """Ce que la recette V2 dit du texte, lu dans editorial/recette.md (une chose s'écrit une seule fois) : le ton du
+    raton, les étapes 2 à 6, le budget, « Écrire et monter pour l'oreille », les fins permises et l'éthique. Un titre
+    qui a changé dans la recette arrête le juge (code 2) : il ne juge pas sur une grille incomplète."""
+    txt = open(os.path.join(ROOT, "editorial/recette.md"), encoding="utf-8").read()
+    motifs = [("le ton", r"^- \*\*Ton\.\*\*.*$"), ("les étapes 2 à 6", r"(?:^\| [2-6] \| \*\*.*\n){5}"),
+              ("le budget", r"^Budget : .*$"), ("écrire pour l'oreille", r"^## Écrire et monter pour l'oreille.*?(?=^## )"),
+              ("les fins permises", r"^- \*\*Trois fins permises\.\*\*.*\n- \*\*La promesse nomme.*\n- \*\*Interdits de fin\*\*.*\n- \*\*Aucun appel générique\*\*.*$"),
+              ("l'éthique", r"^\*\*Éthique\.\*\*.*$")]
+    trouve, manque = [], []
+    for nom, rx in motifs:
+        m = re.search(rx, txt, re.M | re.S if nom == "écrire pour l'oreille" else re.M)
+        (trouve if m else manque).append(m.group(0).strip() if m else nom)
+    if manque:
+        print("juge texte : introuvable dans editorial/recette.md (titres changés ?) : " + ", ".join(manque)); sys.exit(2)
+    return "\n\n".join(trouve)
+
+
+def _repere():
+    return json.load(open(os.path.join(ROOT, "editorial/en_vigueur.json"), encoding="utf-8"))["reperes"]["film"]
+
+
+def _lignes(s):
+    return [(l.get("text") or "").strip() if isinstance(l, dict) else str(l).strip() for l in s.get("lines") or []]
+
+
+def faits_texte(ep, s):
+    """Ce que le code mesure sur le texte, et que le juge n'a pas à compter : mots, phrases, formules de la liste noire
+    (la même que le verrou), question de prédiction suivie d'une phrase, sources.md. → (faits, p0, p1)."""
+    from verrou_regles import LISTE_NOIRE   # R07 : la liste s'écrit une seule fois, dans le verrou
+    rep, lignes = _repere(), _lignes(s)
+    tout = " ".join(lignes)
+    n = len(tout.split())   # même compte que le verrou (R31)
+    p0, p1 = [], []
+    if not rep["mots"][0] <= n <= rep["mots"][1]:
+        p0.append({"plan": 0, "cible": "texte", "probleme": f"{n} mots, repère {rep['mots'][0]} à {rep['mots'][1]} (editorial/en_vigueur.json → reperes.film)",
+                   "correction": "couper une idée ou une phrase, pas des mots au hasard ; hors repère : justification écrite validée par h (R31)"})
+    if not rep["phrases"][0] <= len(lignes) <= rep["phrases"][1]:
+        p1.append({"plan": 0, "cible": "texte", "probleme": f"{len(lignes)} phrases, repère {rep['phrases'][0]} ou {rep['phrases'][1]}", "correction": "regrouper ou couper"})
+    noire = [m[0] for m in (re.search(x, tout, re.I) for x in LISTE_NOIRE) if m]
+    for f in noire:
+        p0.append({"plan": 0, "cible": "texte", "probleme": f"formule de la liste noire : « {f} » (R07)",
+                   "correction": "fin permise : promesse de série, boucle de phrase ou question de prédiction"})
+    q = max((i for i, l in enumerate(lignes[:-1]) if i >= 2 and l.rstrip().endswith("?")), default=None)
+    if q is None:
+        p0.append({"plan": 0, "cible": "texte", "probleme": "aucune question de prédiction entre la croyance et le payoff (relance 2)",
+                   "correction": "une phrase qui finit par « ? », suivie de la phrase qui y répond"})
+    src = next((f for f in (os.path.join(ep, "sources.md"),) if os.path.exists(f)), None)
+    sources = open(src, encoding="utf-8").read().strip() if src else ""
+    if not re.search(r"https?://\S+", sources):
+        p0.append({"plan": 0, "cible": "texte", "probleme": "sources.md absent du dossier, ou sans lien : aucun fait du texte ne peut être relu à sa source (R06)",
+                   "correction": "écrire sources.md (chaque chiffre et chaque fait contre-intuitif, tel qu'il est dit, avec son lien) avant le juge texte"})
+    faits = (f"{n} words (house target {rep['mots'][0]}-{rep['mots'][1]}), {len(lignes)} sentences (target {rep['phrases'][0]} or "
+             f"{rep['phrases'][1]}), target length {rep['duree_s'][0]:g}-{rep['duree_s'][1]:g} s; banned formulas found by code: "
+             f"{', '.join(noire) or 'none'}; prediction question: {'sentence ' + str(q + 1) if q is not None else 'NOT FOUND'}")
+    return faits, sources, p0, p1
+
+
 def consigne_texte(ep):
-    """Juge de CLARTÉ (1/11, h : « des fois je suis embrouillé devant le reel, ça doit être concis, clair, et que le gars
-    se rappelle via l'impact »). Texte seul, avant la voix : simule un spectateur qui entend le Reel UNE fois en
-    scrollant. Grille : brief §2 ter (C1-C6) et, depuis le 2/11, C0 accroche (brief §2 quater, règle A)."""
+    """Juge du TEXTE, avant la voix (recette V2, h 8/12/2026 ; « Comment on s'en sert », ligne Texte). Il simule un
+    spectateur qui entend le Reel UNE fois en scrollant, puis relit en monteur avec la recette V2 sous les yeux, citée
+    depuis editorial/recette.md. Remplace la grille C0-C6 du brief (1/11 et 2/11), écrite pour la recette d'avant :
+    accroche « perte ou croyance attaquée », conséquence visible avant 8 s, fin qui dit quoi faire ou à qui le dire."""
     s = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
-    lignes = "\n".join(f"- [{l['key']}] {l['text']}" for l in s["lines"])
-    hooks = "\n".join(f"   - {h}" for h in (s.get("hooks") or [])) or "   (none: propose three, one per form)"
-    if s.get("accroche_variante") == "S":     # essai tiré au sort (2/11) : bras « scène », C0 (a)(b) ne s'appliquent pas
-        c0 = """C0 RANDOMISED TRIAL, arm S ("scene" hook): this episode's first sentence must put "you" inside a lived scene
-   WITHOUT announcing a loss or attacking a belief (that is the other arm). Do NOT report the absence of a loss or of a
-   question as a defect. Report P0 only if (c) it already gives the answer or the mechanism, or (d) it overstates a fact
-   (the hook must be true as worded), or if it is not a scene at all. Copy lines[0] unchanged into "accroche"."""
-    else:
-        c0 = f"""C0 The hook (first sentence; 2/11, our hooks describe the situation instead of opening a gap). P0 if ANY of:
-   (a) no precise question in your head after it (a neutral scene like "You change your oil every 3,000 miles, like the
-   sticker says." or "On freezing mornings, you start the car and wait." = P0); (b) no loss for "you" (money with an
-   amount that matters, body, car) and no belief of the viewer under attack; (c) it already gives the answer or the
-   mechanism, so nothing is left to wait for; (d) it is vague clickbait the video does not pay off within 8 s, or it
-   overstates the fact (the hook must be true as worded: never stronger than the "Good to know" line of the description
-   allows; "That 3,000-mile sticker doesn't know your engine." is fine, "Your 3,000-mile oil change is throwing money
-   away." overstates for severe-use cars). Strong references: "That 3,000-mile sticker is costing you
-   money every year." (loss + hidden why), "Never wear this while driving in winter." (ban + hidden object), "Premium
-   gas is a waste of your money in most cars." (belief attacked + hidden why). No "might", "maybe", "can" hedging.
-   Hook candidates from the author (pick the strongest that stays TRUE, or write a better one, in "accroche"):
-{hooks}"""
+    lignes = "\n".join(f"{i}. {t}" for i, t in enumerate(_lignes(s), 1))
+    faits, sources, _, _ = faits_texte(ep, s)
+    suite = ""
+    if os.path.exists(os.path.join(ep, "publication.json")):
+        serie = (json.load(open(os.path.join(ep, "publication.json"), encoding="utf-8")).get("serie") or {})
+        suite = json.dumps(serie.get("suite"), ensure_ascii=False) if serie.get("suite") else ""
     return f"""You are an ordinary English-speaking driver scrolling Instagram Reels, slightly distracted. You hear this
-30-second car explainer ONCE, at speaking pace, no rewind. Then you are a strict viral-shorts script editor.
+short animated car explainer ONCE, at speaking pace, no rewind. The narrator is a raccoon mechanic who tells, in "I",
+a mistake it made itself. Then you are a strict script editor who applies the house recipe quoted below.
 
 Title: {s.get('title', '')}
-Spoken script:
+Text shown on screen during the first 3 seconds (hook text): {s.get('texte_hook') or s.get('hook_texte') or '(not given)'}
+Opening image, as the author describes it: {s.get('image_ouverture') or s.get('image_choc') or '(not given)'}
+Spoken script, one numbered sentence per line:
 {lines_or(lignes)}
 Line the author wants remembered (ligne_cle): {s.get('ligne_cle', '(none)')}
-Impact image the author wants (image_choc): {s.get('image_choc', '(none)')}
+Next episode promised at the end (series): {suite or '(none declared)'}
+Measured by code, do not recount: {faits}
 
-Step 0, as the viewer, you hear ONLY the first sentence (about 2.5 s) with the title on screen, thumb on the screen:
-do you stop scrolling? Write the precise question it puts in your head (or "none").
-Step 1, as the viewer: after one listen, write what you remember in ONE sentence of 12 words max.
-Step 2, as the editor, apply this grid (P0 = must fix before recording the voice):
-{c0}
-C1 More than ONE key number the viewer must hold in mind, or any arithmetic to follow (P0).
-C2 More than ONE mechanism or more than one claim to understand; any sentence that brings a second topic (a law, a
-   year, an agency, a side case) instead of serving the single idea (P0). Name the sentence to cut.
-C3 A sentence that only makes sense if you heard the previous one perfectly, a pronoun with an unclear referent, a
-   verbless fragment, a riddle-like line, or two words used for the same thing (P0). Quote it.
-C4 Your Step 1 sentence must match the ligne_cle in meaning; if it does not, or if the ligne_cle is missing, P0.
-C5 The impact: before 8 s there is a concrete consequence you can SEE for your body, your car or your money
-   (legs broken, car stopping past the one ahead, money burning). Abstract quantities (percent, degrees, density,
-   efficiency) without that image = P0.
-C6 The ending: the viewer knows exactly what to do or what to tell someone, stated plainly. An ending that asks the
-   viewer to infer the point = P1.
-Use plan = the line number (1-based) and cible = "texte" for every item. If the problem comes from the SUBJECT
-itself (nothing surprising, no stake), use cible = "sujet".
+Sources written by the author for every number and counter-intuitive fact (sources.md):
+{sources or '(no sources.md)'}
+
+Step 0, as the viewer, thumb on the screen: you get the hook text and the FIRST TWO sentences only. Answer four things:
+do you know what this is about; do you have a reason to stay; has something you expected just been contradicted; is
+the answer still hidden. Write the precise question now in your head (or "none").
+Step 1, as the viewer: stop at the prediction question, before the sentence that answers it. Write YOUR bet: what do
+you think happens or what the right move is. Then read on: was your bet right?
+Step 2, as the viewer: after one listen, write what you remember in ONE sentence of 12 words max.
+Step 3, as the editor, apply this grid. P0 = must be fixed before the voice is recorded. Quote the sentence each time.
+T1 Opening (recipe step 2). P0 if, after two sentences, any of your four Step 0 answers is no: subject unknown, no
+   reason to stay (a pain you recognise, a proof or number, a benefit, a surprise), nothing contradicted before about
+   5 s, or the answer already given. P0 if the hook overstates the fact beyond what the sources allow.
+T2 The belief is the viewer's bet (step 3). Sentence 2 says in "I" what the narrator did for years, and you would have
+   done the same. P0 if it blames the viewer ("you're doing it wrong"), or if nobody holds that belief.
+T3 The proof (step 4): ONE idea, two steps at most, one number at most. P0 for a second topic, a second key number,
+   arithmetic to follow, or a sentence that gives the answer before the prediction question.
+T4 The prediction question (relance 2). P0 if it is missing, if it is a quiz or a debate question instead of a
+   question about what happens next, or if your Step 1 bet was right at once AND obvious (the viewer says "I know":
+   cible "sujet" when the subject itself has no surprise, "texte" when the wording gives it away).
+T5 The payoff (step 5): one gesture, its result stated at once, affirmative, no needless conditional, quotable as is.
+   P0 if your Step 2 sentence does not match the ligne_cle in meaning, or if the ligne_cle is missing or not said.
+T6 The ending. Only three endings are allowed: a series promise naming the next object by an image, a looping sentence
+   that the first words of the script complete, or a prediction question the next Reel answers. P0 for an ending that
+   announces the end, any generic call (follow, like, comment, share, send, subscribe), or a "Save this" without its
+   reason in the same sentence. A series promise that does not match "Next episode promised" above = P0.
+T7 Written for the ear. Put "so" or "but" in front of each sentence: where neither fits, the chain of causes breaks
+   (P1, name the sentence). P0 for a sentence that only makes sense if the previous one was heard perfectly, a pronoun
+   with an unclear referent, a verbless slogan, two words for the same thing. P1 for filler ("basically", "actually",
+   "you know") and for a turn of phrase that sounds written rather than said.
+T8 Facts (R06). Every number and every counter-intuitive fact that is SAID must be in the sources above, worded no
+   stronger than the source. P0 for a number absent from the sources, a rule of thumb said as a law instead of a first
+   test, or a claim with a well-known exception left unsaid. You cannot open the links: say so in "non_examine".
+T9 Tone and ethics. Warm and competent, "I made this mistake too". P0 for contempt ("too lazy to"), a threat ("you'll
+   regret it"), or fear alone with no gain and no "you can do it".
+Use plan = the sentence number and cible = "texte" for every item; cible = "sujet" when the problem comes from the
+subject itself (nothing surprising, no stake).
+
+The house recipe these checks come from (French, quoted from editorial/recette.md; it wins over this summary):
+{_recette_texte()}
 
 Earlier verdicts in this episode's log (read them; do not repeat a fixed issue):
 {bord.contexte(ep, "texte")}
@@ -115,8 +199,10 @@ Best current practice outside our channel for this step (weekly watch, compare a
 {bord.reference("texte")}
 
 Answer ONLY with JSON, in French, no markdown:
-{{"ok": true|false, "note_sur_10": n, "retenu": "your Step 1 sentence (English)",
-  "question_accroche": "your Step 0 question, or none", "accroche": "the hook to record (English, true as worded)",
+{{"ok": true|false, "note_sur_10": n, "retenu": "your Step 2 sentence (English)",
+  "deux_phrases": {{"sujet": true|false, "raison_de_rester": true|false, "contre_pied": true|false, "reponse_cachee": true|false}},
+  "question_accroche": "your Step 0 question, or none",
+  "pari": "your Step 1 bet (English)", "pari_juste": true|false,
 {bord.CHAMPS_COMMUNS}
   "idees": ["each distinct idea or number the viewer must hold, one per item"],
   "p0": [{{"plan": n, "probleme": "...", "correction": "rewrite proposal in English", "cible": "texte"}}],
@@ -124,6 +210,20 @@ Answer ONLY with JSON, in French, no markdown:
   "manques": [], "points_forts": ["..."]}}
 {bord.PREVISION_DOC}
 ok = true only if there is no P0 at all."""
+
+
+def regles_texte(ep, v):
+    """Ce que le code vérifie lui-même s'ajoute au verdict, quel que soit le juge (Gemini ou fil séparé) : un texte hors
+    repère, une formule de la liste noire, une question de prédiction absente ou des sources absentes font un P0."""
+    s = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
+    _, _, p0, p1 = faits_texte(ep, s)
+    deja = {x.get("probleme") for x in (v.get("p0") or []) + (v.get("p1") or [])}
+    v["p0"] = (v.get("p0") or []) + [x for x in p0 if x["probleme"] not in deja]
+    v["p1"] = (v.get("p1") or []) + [x for x in p1 if x["probleme"] not in deja]
+    v["verifie_par_le_code"] = [x["probleme"] for x in p0 + p1] or ["mots, phrases, liste noire, question de prédiction, sources.md : rien à signaler"]
+    if v["p0"]:
+        v["ok"] = False
+    return v
 
 
 def consigne(ep, kind):
@@ -164,9 +264,11 @@ Also: is the mechanism SHOWN (hide the subtitle: does the image show the verb of
 where to look? Would the first frame stop a scroller with the sound off? Is anything drawn physically wrong
 (object through a seat, body parts in impossible places, floating car)?
 
-House decisions that are NOT defects (never report them): the final black card "FOLLOW FOR MORE!" (1-2 s, the
-owner's explicit choice; the loop is judged between the last shot BEFORE it and the first shot); burned-in subtitles of
-2-3 words; the bottom dark band below the subtitles (platform UI area).
+House decisions that are NOT defects (never report them): burned-in subtitles of 2-3 words; the bottom dark band
+below the subtitles (platform UI area); no final card at all (the default since 9/12/2026). A final card is optional
+and may only announce the next episode or state the rule to remember: a card that asks to follow, like, comment,
+share or subscribe ("FOLLOW FOR MORE!") is a P0, cible decoupage. The loop is judged between the last shot before
+any card and the first shot.
 
 Earlier verdicts in this episode's log (subject, text, voice…): read them; a defect caused upstream keeps its cible
 (texte, voix), it is not a shot problem.
@@ -309,8 +411,57 @@ def juge_claude(ep, kind, prompt, media):
     sys.exit(3)
 
 
+def essai():
+    """La grille du juge texte, sans réseau : la consigne cite la recette V2 et le repère, et le code refuse seul ce
+    qu'il mesure. Chaque cas cassé doit donner un P0, le cas sain aucun."""
+    import shutil, tempfile
+    rep = _repere()
+    sain = ["My car door bit me again this morning.",
+            "I used to blame my cheap seat covers, so I'd swap them out every winter.",
+            "But the spark isn't hiding in the seat.",
+            "It builds on me every time I slide out, and it's waiting for metal.",
+            "So what happens if my hand's already on the metal when I step out?",
+            "The charge drains away quietly, because I hold the door frame while I stand up."]
+    d = tempfile.mkdtemp(prefix="juge_texte_")
+    ko = 0
+
+    def cas(nom, lignes, attendu, sources="Static shock when leaving a car: https://example.org/source\n"):
+        nonlocal ko
+        ep = os.path.join(d, re.sub(r"\W+", "_", nom)[:40]); os.makedirs(ep)
+        json.dump({"title": "essai", "ligne_cle": lignes[-1], "lines": [{"key": f"l{i}", "text": t} for i, t in enumerate(lignes)]},
+                  open(os.path.join(ep, "script.json"), "w", encoding="utf-8"))
+        if sources:
+            open(os.path.join(ep, "sources.md"), "w", encoding="utf-8").write(sources)
+        v = regles_texte(ep, {"ok": True, "p0": [], "p1": []})
+        vus = " | ".join(x["probleme"] for x in v["p0"])
+        bon = (attendu in vus) if attendu else (v["ok"] and not v["p0"] and not v["p1"])
+        ko += not bon
+        print(("  ok    " if bon else "  ÉCHEC ") + nom + ("" if bon else f"  ({vus or 'aucun P0'} ; p1 {v['p1']})"))
+        return ep
+
+    ep = cas(f"texte au repère ({len(' '.join(sain).split())} mots, {len(sain)} phrases, une question, une source) : le code n'ajoute rien", sain, None)
+    cas("texte trop long : P0", sain + ["And I keep doing this every single winter morning, again and again, until it finally stops."], "mots, repère")
+    cas("« Follow for more » en fin : P0 (liste noire du verrou)", sain[:5] + [sain[5].rstrip(".") + ", follow for more."], "liste noire")
+    cas("sans question de prédiction : P0", sain[:4] + [sain[4].rstrip("?") + "."] + sain[5:], "question de prédiction")
+    cas("sans sources.md : P0 (R06)", sain, "sources.md absent", sources="")
+    cas("sources.md sans lien : P0 (R06)", sain, "sources.md absent", sources="Static shock: seen in a manual.\n")
+    c = consigne_texte(ep)
+    for nom, bon in [
+            ("la consigne cite la recette V2 (étapes 2 à 6, oreille, fins, éthique)", all(x in c for x in ("**Le moment, ouvert en trois fonctions.**", "**La peau et la fin**", "Écrire et monter pour l'oreille", "**Trois fins permises.**", "**Éthique.**"))),
+            ("la consigne donne le repère lu dans en_vigueur.json", f"house target {rep['mots'][0]}-{rep['mots'][1]}" in c and f"target {rep['phrases'][0]} or {rep['phrases'][1]}" in c),
+            ("la consigne porte les sources du film et le pari du spectateur", "https://example.org/source" in c and '"pari"' in c and '"deux_phrases"' in c),
+            ("la grille d'avant n'y est plus (C0 du 2/11, fin « what to tell someone »)", "3,000-mile sticker" not in c and "what to tell someone" not in c and "C0 " not in c)]:
+        ko += not bon
+        print(("  ok    " if bon else "  ÉCHEC ") + nom)
+    shutil.rmtree(d, ignore_errors=True)
+    print(f"{ko} échec(s)" if ko else "juge texte : 10 sur 10 comme attendu")
+    return 1 if ko else 0
+
+
 def main():
     a = sys.argv[1:]
+    if a and a[0] == "--essai":
+        sys.exit(essai())
     if not a or a[0].startswith("-"):
         print(__doc__); sys.exit(2)
     ep = a[0].rstrip("/"); eid = os.path.basename(ep)
@@ -319,13 +470,14 @@ def main():
     if kind == "texte":                         # avant la voix : texte seul, aucune image
         prompt = consigne_texte(ep)
         if opt.get("--verdict"):
-            return rendre(ep, eid, kind, json.load(open(opt["--verdict"], encoding="utf-8")), "claude-session", "script.json", 0, {})
+            v = regles_texte(ep, json.load(open(opt["--verdict"], encoding="utf-8")))
+            return rendre(ep, eid, kind, v, "claude-session", "script.json", 0, {})
         t0 = time.time()
         r = appel([{"text": prompt}])
         if r is None:
             juge_claude(ep, kind, prompt, "script.json (texte seul, aucune image)")
         model, v, usage = r
-        return rendre(ep, eid, kind, v, model, "script.json", time.time() - t0, usage)
+        return rendre(ep, eid, kind, regles_texte(ep, v), model, "script.json", time.time() - t0, usage)
     if "--sans-script" in a:
         return juge_aveugle(ep, eid, "--avis" in a)
     media = opt.get("--video") or opt.get("--image") or f"/mnt/project-files/videos/{eid}/planche.png"
@@ -462,7 +614,14 @@ def rendre(ep, eid, kind, v, model, media, duree, usage):
     print(f"{eid} · critique {kind} ({model}, {v['_meta']['secondes']} s) : {'OK' if v.get('ok') else 'À CORRIGER'}"
           f" · note {v.get('note_sur_10')}/10")
     if v.get("question_accroche"):
-        print(f"  ACCROCHE → question du spectateur : {v['question_accroche']} ; accroche retenue : {v.get('accroche')}")
+        print(f"  OUVERTURE → question du spectateur : {v['question_accroche']}"
+              + (f" ; accroche proposée : {v['accroche']}" if v.get("accroche") else ""))
+    if isinstance(v.get("deux_phrases"), dict):
+        print("  DEUX PREMIÈRES PHRASES : " + ", ".join(f"{k} {'oui' if x else 'NON'}" for k, x in v["deux_phrases"].items()))
+    if v.get("pari"):
+        print(f"  PARI du spectateur avant le payoff : {v['pari']} ({'trouvé du premier coup' if v.get('pari_juste') else 'pas trouvé'})")
+    for x in v.get("verifie_par_le_code", []):
+        print(f"  CODE : {x}")
     if v.get("retenu"):
         print(f"  RETENU après une écoute : {v['retenu']}")
         for x in v.get("idees", []):

@@ -31,8 +31,9 @@ Ce que fait chaque étage, et sur quoi il s'appuie :
      du 17/11). Gabarit de la recette V2 (h 8/12/2026), nombre de phrases du repère (reperes.film.phrases) :
      hook, croyance en « I » (le pari du spectateur), « But » (relance 1 : une information neuve, avec la preuve
      ou suivie d'elle), question de prédiction (relance 2, finit par « ? »), payoff (le geste et son résultat),
-     et s'il reste une phrase, une fin en boucle. Les rôles se lisent sur le texte (la question, puis ce qui la
-     suit), pas sur le rang de la phrase. ≤ 18 mots par phrase, au
+     et la fin en boucle : une dernière phrase s'il en reste une, sinon le payoff lui-même s'arrête pour que les
+     premiers mots du film le complètent. Les rôles se lisent sur le texte (la question, puis ce qui la suit), pas
+     sur le rang de la phrase. ≤ 18 mots par phrase, au
      moins 2 contractions (parlé), aucune phrase sans verbe, aucune formule de la liste noire du verrou
      (tools/verrou_regles.py LISTE_NOIRE : « follow for more », appels à s'abonner, commenter, partager).
      Ce que ce moteur ne fait pas : la promesse de série (« Next: … ») demande un sujet accepté par h, elle
@@ -431,7 +432,8 @@ def consigne_ecrire(p, ouv, n):
               "inside the object, concrete and true to the pitch. No solution yet. A second sentence may carry the proof if the first cannot.\n"
               "- prediction: one short question to the viewer about what happens next. It ends with \"?\" and the next sentence answers it.\n"
               "- payoff: the real mechanism and the one gesture, said plainly, like a mechanic, ending on the visible result.\n"
-              f"- ending (only if the script still has fewer than {PHRASES_MAX} sentences): a last sentence that stops halfway so that the first words of the script complete it. "
+              f"- ending: the script ends as a loop. Either a last short sentence that stops halfway so that the first words of the script complete it "
+              f"(only if the script still has fewer than {PHRASES_MAX} sentences), or the payoff sentence itself ends that way. "
               "Never ask to follow, like, comment, share, send or subscribe; never \"in conclusion\" or \"thanks for watching\".\n"
               f"Each sentence at most {MOTS_PHRASE_MAX} words. {MOTS_MIN} to {MOTS_MAX} words in total: count them. Spoken contractions (it's, don't, you're). "
               "No source names, no numbers that are not in the pitch.\n"
