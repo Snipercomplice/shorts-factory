@@ -1124,6 +1124,259 @@
       ],
       "saison": "novembre-février",
       "limite": "AAA ne chiffre ni la durée d'un « trajet court » ni la charge perdue. Famille des câbles (ép. 44 et 107) et de la batterie au froid (ép. 15)"
+    },
+    {
+      "id": "seatcovers",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "type": "danger_corps",
+      "titre": "The seat covers you just bought are sitting on an airbag.",
+      "mecanisme": "Le coussin latéral est dans le dossier : il sort de l'épaule extérieure du siège (Mazda : « directly out of the outboard shoulder of the seat »). Une housse non prévue recouvre l'endroit d'où il sort. Notice Kia 2024 : « Do not use any accessory seat covers. Use of seat covers could reduce or prevent the effectiveness of the system »",
+      "fausse_intuition": "Une housse protège le siège et ne change rien d'autre",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : l'interdit est écrit dans la notice au chapitre du coussin latéral, que presque personne ne lit avant d'acheter une housse",
+      "qui": "ceux qui ont un chien, des enfants, des sièges clairs, ou qui reçoivent des housses à Noël",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "« could reduce or prevent the effectiveness of the system » (notice Kia), non chiffré",
+        "a_0s": true
+      },
+      "destinataire": "celui qui vient de poser des housses neuves",
+      "erreur_raton": "il enfile ses housses neuves, fier, par-dessus l'étiquette AIRBAG du dossier ; au choc de côté, le coussin gonfle sous la housse et ne sort pas",
+      "ouverture_0s": "une main tire une housse sur le flanc d'un siège et recouvre l'étiquette cousue « AIRBAG »",
+      "geste": "chercher l'étiquette AIRBAG sur le flanc du dossier ; si elle y est, pas de housse qui la recouvre",
+      "promesse": "Next: the airbag hiding in the side of your seat.",
+      "sources": [
+        "Kia (notice 2024, États-Unis, code BDm), Side air bag, https://ownersmanual.kia.com/full_webhelp/BDM/2024/en_US/topics/t00078.html",
+        "Mazda MX-5 2023, SRS precautions, https://www.mazdausa.com/static/manuals/2023/mx-5/contents/03040100.html"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 3,
+      "I": 2,
+      "H": 3,
+      "proche_de": [
+        10,
+        11,
+        97,
+        102
+      ],
+      "saison": "toute l'année, cadeaux de fin d'année",
+      "limite": "Toutes les voitures n'ont pas le coussin dans le siège (il est parfois dans la porte) : l'étiquette sur le dossier le dit. Des housses dites compatibles existent : je n'ai lu aucun essai indépendant, et la notice Kia interdit toute housse accessoire. Nom du modèle Kia non lu sur la page (code BDm)"
+    },
+    {
+      "id": "hoodlatch",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "type": "danger_corps",
+      "titre": "You closed your hood gently. It's only half latched.",
+      "mecanisme": "Posé doucement, le capot peut rester sur son cran de sécurité : il a l'air fermé et se soulève d'un doigt. Les notices demandent de le lâcher d'environ 30 cm, puis de vérifier. Kia K4 2026 : « If it is not latched, the hood could fly open while you drive the vehicle, causing a total loss of visibility »",
+      "fausse_intuition": "On referme le capot en douceur et on appuie dessus, pour ne pas l'abîmer",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : deux notices (Hyundai, Kia) écrivent la marche à suivre et demandent de vérifier deux fois",
+      "qui": "quiconque ouvre son capot en hiver : lave-glace, câbles de démarrage, niveau d'huile",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "« a total loss of visibility, which may result in an accident » (notice Kia), non chiffré",
+        "a_0s": true
+      },
+      "destinataire": "celui qui vient de remettre du lave-glace",
+      "erreur_raton": "il remet du lave-glace, repose le capot du bout des pattes, appuie dessus ; sur la voie rapide, le capot tremble puis se rabat sur le pare-brise",
+      "ouverture_0s": "le bord du capot vu de face, un doigt qui le soulève d'un centimètre alors qu'il a l'air fermé",
+      "geste": "le lâcher d'environ 30 cm, puis tirer le bord vers le haut : il ne doit pas bouger",
+      "promesse": "Next: the hood that looks closed and isn't.",
+      "sources": [
+        "Hyundai (notice 2026, États-Unis, code NX4a), Closing the hood, https://ownersmanual.hyundai.com/full_webhelp/NX4a/2026/en_US/id644a8f1e014.html",
+        "Kia K4 2026, Closing the hood, https://ownersmanual.kia.com/full_webhelp/CL4/2026/en_US/topics/t00091.html"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 2,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        68
+      ],
+      "saison": "hiver (lave-glace, batterie)",
+      "limite": "Le capot qui s'ouvre en roulant est rare : le cran de sécurité est là pour le retenir, et les voitures récentes affichent un message capot ouvert. La façon de fermer varie selon les marques (certaines demandent d'appuyer) : le geste qui vaut partout est de vérifier en tirant le bord. Nom du modèle Hyundai non lu sur la page (code NX4a)"
+    },
+    {
+      "id": "feetondash",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "type": "danger_corps",
+      "titre": "Your feet are resting on an airbag.",
+      "mecanisme": "Le coussin du passager sort de la planche de bord. Mazda MX-5 2023 : « placing hands or feet on them is extremely dangerous. The driver and passenger air bags inflate with great force and speed […] The passenger should keep both feet on the floor »",
+      "fausse_intuition": "En passager, les pieds sur la planche de bord, c'est seulement une position confortable",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : deux constructeurs (Mazda, Kia) écrivent « feet on the floor » dans le chapitre des coussins",
+      "qui": "les passagers des longs trajets, en ce moment ceux des départs de fin d'année",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "« Serious injuries could occur » (notice Mazda), non chiffré",
+        "a_0s": true
+      },
+      "destinataire": "celle qui voyage les pieds sur la planche de bord",
+      "erreur_raton": "passager, il pose ses pattes sur la planche de bord, juste sur les lettres SRS AIRBAG ; freinage, la trappe du coussin s'ouvre sous ses talons (arrêt sur image avant le choc)",
+      "ouverture_0s": "deux pieds en chaussettes croisés sur la planche de bord, les lettres SRS AIRBAG visibles sous les talons",
+      "geste": "les deux pieds au sol, le dos contre le dossier",
+      "promesse": "Next: what's under your feet when they're on the dashboard.",
+      "sources": [
+        "Mazda MX-5 2023, SRS precautions, https://www.mazdausa.com/static/manuals/2023/mx-5/contents/03040100.html",
+        "Kia (notice 2024, code KA4), Additional safety precautions, https://ownersmanual.kia.com/full_webhelp/KA4/2024/en_GB/topics/t00096.html"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 2,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        10,
+        11,
+        69,
+        102,
+        125
+      ],
+      "saison": "toute l'année, longs trajets",
+      "limite": "Le danger est déjà connu d'une partie du public. La vitesse de gonflage n'est pas chiffrée dans les sources lues : elle se dit en mots (« with great force and speed »). Le raton est ici passager, pas conducteur"
+    },
+    {
+      "id": "sidewallbubble",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "type": "danger_corps",
+      "titre": "That bubble on your tire is the inside of the tire, already broken.",
+      "mecanisme": "Michelin : « A bulge or bubble on the sidewall of a tire generally indicates damaged cords caused by a severe impact. If cords have been damaged, air has infiltrated into the plies » ; « A tire with a bulge or bubble cannot be repaired » ; « driving on it risks a sudden blowout »",
+      "fausse_intuition": "Une petite bosse sur le flanc, ça se surveille, ou ça se répare comme une crevaison",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : Michelin publie une question « Why can't it be repaired? » dans son outil d'inspection du flanc",
+      "qui": "après un trottoir monté en se garant ou un nid-de-poule, fréquents en hiver",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "« risks a sudden blowout » (Michelin), non chiffré ; le pneu est à remplacer, prix non vérifié",
+        "a_0s": true
+      },
+      "destinataire": "celui qui roule depuis des semaines avec une bosse sur un pneu",
+      "erreur_raton": "il monte le trottoir en se garant, voit la bosse, appuie dessus du pouce et hausse les épaules ; sur la voie rapide, le flanc lâche",
+      "ouverture_0s": "gros plan sur le flanc d'un pneu, une bosse grosse comme un œuf, un pouce qui appuie dessus",
+      "geste": "monter la roue de secours tout de suite et faire remplacer le pneu",
+      "promesse": "Next: the bubble on your tire that can't be fixed.",
+      "sources": [
+        "Michelin Canada, Symptom: Bulge or Bubble, https://www.michelin.ca/en/auto/learn/tire-damage/sidewall-problems/symptom-bulge-or-bubble",
+        "Michelin, Sidewall problems, https://www.michelinman.com/auto/auto-tips-and-advice/tire-damage/sidewall-problems"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 2,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        61,
+        47,
+        18,
+        25,
+        "pothole"
+      ],
+      "saison": "hiver (nids-de-poule)",
+      "limite": "Voisin du nid-de-poule (recalé par le juge : mécanisme absent de la source) : ici le mécanisme est écrit par Michelin. Voisin de l'ép. 61 (éclatement). Aucun chiffre sur la fréquence des éclatements dus à une hernie"
+    },
+    {
+      "id": "defrosterlines",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "type": "usure_voiture",
+      "titre": "Those lines on your rear window are wires. Your scraper just cut one.",
+      "mecanisme": "Les lignes de la lunette arrière sont des conducteurs collés sur la face intérieure de la vitre. Notice Kia 2024 : « To prevent damage to the conductors bonded to the inside surface of the rear window, never use sharp instruments or window cleaners containing abrasives to clean the window »",
+      "fausse_intuition": "L'intérieur de la lunette se gratte et se nettoie comme n'importe quelle vitre",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue",
+      "qui": "les matins de givre à l'intérieur, et ceux qui décollent un autocollant ou une vignette à la lame",
+      "perte": {
+        "nature": "voiture",
+        "chiffre": "une ligne coupée ne chauffe plus : une bande de la lunette reste givrée ; coût de réparation non vérifié",
+        "a_0s": true
+      },
+      "destinataire": "celui qui gratte l'intérieur de sa lunette arrière",
+      "erreur_raton": "il gratte le givre intérieur avec son grattoir, content du résultat ; le lendemain, tout dégivre sauf une bande blanche, pile à hauteur de ses yeux dans le rétroviseur",
+      "ouverture_0s": "la lunette arrière qui dégivre ligne par ligne, sauf une bande restée blanche en plein milieu",
+      "geste": "à l'intérieur : un chiffon doux, passé dans le sens des lignes, et laisser le dégivrage faire le reste",
+      "promesse": "Next: the wires printed on your rear window.",
+      "sources": [
+        "Kia (notice 2024, États-Unis, code ON), Defroster, https://ownersmanual.kia.com/full_webhelp/ON/2024/en_US/topics/t00236.html"
+      ],
+      "S": 2,
+      "E": 2,
+      "D": 3,
+      "I": 3,
+      "H": 2,
+      "proche_de": [
+        101,
+        54
+      ],
+      "saison": "hiver",
+      "limite": "Enjeu plus faible que les autres : une gêne de visibilité et une réparation, pas un danger immédiat. Une seule source, et elle ne dit pas ce qui arrive à une ligne coupée : la bande qui reste givrée est mon raisonnement, à sourcer avant tout texte. Nom du modèle Kia non lu sur la page (code ON)"
+    },
+    {
+      "id": "checkflash",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "type": "cause_cachee",
+      "titre": "A steady check-engine light can wait. A flashing one can't.",
+      "mecanisme": "Voyant moteur fixe : la voiture roule en général normalement. Voyant qui clignote : notice Ram 2022, « the MIL may flash to alert serious conditions that could lead to immediate loss of power or severe catalytic converter damage » ; notice Honda (Canada) : « If the indicator blinks, a misfire in the engine's cylinders is detected. Stop in a safe place and wait for the engine to cool down »",
+      "fausse_intuition": "Le voyant moteur, ça attend la prochaine révision, qu'il soit fixe ou qu'il clignote",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : AAA publie une page « My check engine light is on, what do I do » qui sépare les deux cas",
+      "qui": "tout conducteur dont le voyant moteur est allumé, souvent depuis des semaines",
+      "perte": {
+        "nature": "panne",
+        "chiffre": "« immediate loss of power or severe catalytic converter damage » (notice Ram), non chiffré",
+        "a_0s": true
+      },
+      "destinataire": "celui qui roule avec le voyant moteur allumé depuis un mois",
+      "erreur_raton": "« il est allumé depuis un mois », il continue alors que le voyant s'est mis à clignoter ; la voiture broute, perd sa puissance sur la voie rapide",
+      "ouverture_0s": "le voyant moteur orange du tableau de bord, en très gros plan, qui passe de fixe à clignotant pendant que l'aiguille du compte-tours tremble",
+      "geste": "lever le pied, s'arrêter dès que c'est sûr, faire lire le code avant de repartir",
+      "promesse": "Next: the one check-engine light that can't wait.",
+      "sources": [
+        "Ram 2500/3500 2022, Engine Check/Malfunction Indicator Warning Light, https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/2500_3500/om_html/GUID-F1C2D92A-05FC-41AF-B9A0-287CE3AC362F.html",
+        "Honda Canada, Malfunction Indicators, https://www.honda.ca/Content/ownermanuals/htmlPublication/a7354496a48d4610286a7a2f261086de020a____/20180926/GUID-F55CE315-6AF3-4A95-93B5-FDDE6A874B89.html",
+        "AAA, My check engine light is on, https://www.acg.aaa.com/connect/blogs/4c/auto/my-check-engine-light-is-on-what-do-i-do"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 2,
+      "H": 2,
+      "proche_de": [
+        64,
+        "batterylight"
+      ],
+      "saison": "toute l'année",
+      "limite": "Voisin de l'ép. 64 (les trois voyants) et du voyant batterie du même lot : deux films de voyant se ressemblent à l'image. L'image d'ouverture est un petit objet éclairé dans un habitacle, le cadrage que h a refusé le 3/12 : elle doit être très serrée, ou partir de la voiture qui broute. Modèle Honda non lu sur la page"
     }
   ]
 }
