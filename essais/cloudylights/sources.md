@@ -1,0 +1,18 @@
+# Sources du film « les phares ternis » (`en_ep144_cloudylights`), lues le 9/12/2026
+
+Chaque fait dit ou montré, avec sa source primaire. Un seul nombre est dit à la voix : « a fifth ».
+
+| Ce que le film dit ou montre | Source, mot pour mot | Lien |
+|---|---|---|
+| Des ampoules neuves ne changent rien derrière une optique ternie (« I just put in brand-new bulbs, and my headlights are still this dim ») | « New bulbs were used for both high beam and low beam operation in each individual headlamp. » (méthode, section 2.3.1) ; optiques d'occasion vérifiées d'origine, Chevrolet Malibu 2007 et Nissan Altima 2007 | AAA, « Headlamp Lens Deterioration », décembre 2018 : https://www.aaa.com/AAA/common/AAR/files/Headlamp-Lens-Deterioration.pdf |
+| « a lab test from AAA: new bulbs, behind older headlights » | « Testing was performed by an ISO 17025 accredited testing laboratory » ; « two automobiles with high sales volumes in 2007 » ; âge moyen du parc cité : 11,6 ans | même rapport, sections 2.2 et 2.3.1 |
+| « Years of sun had turned the plastic yellow, and the light got lost in it » | « Extended exposure to UV light causes the yellowing commonly observed in aged headlamp lenses. » ; « The light output from the used headlamps in the deteriorated state was extremely diffuse and showed almost no cutoff. » | même rapport, sections 1 et 3.3 |
+| « About a fifth » (a fifth = 20 %) | « low beam light output averaged 22.43 percent of the OEM baseline value » ; figure 5 : Altima 26,21 %, Malibu 18,65 % en feux de croisement ; le communiqué : « only 20 percent of the amount of light that new headlights do » | même rapport, section 3.3 ; communiqué : https://newsroom.aaa.com/2018/12/dangers-driving-cloudy-headlights |
+| « if you can't see the bulb through the plastic, replace the headlight » | « if the bulb is difficult to see, it is time to have the lenses replaced or restored as soon as possible. AAA recommends replacement since this method offers the most improvement in the amount of light produced. » ; « Deteriorated headlamps – when the lens is opaque to the extent that the bulb is not clearly visible – are a safety hazard. » | communiqué AAA du 11/12/2018 ; rapport, résumé |
+| Optique neuve : toute la lumière revient (payoff à l'image) | « Replacing headlights with original equipment manufacturer parts is the most effective method to restore light output back to 100 percent. » | communiqué AAA du 11/12/2018 |
+
+## Ce que le film ne dit pas, et qui va en description
+- Deux voitures seulement, de 2007, phares halogènes à réflecteur : le chiffre vaut pour elles.
+- Polissage : 70,40 % en moyenne après remise en état (maison 69,2 %, professionnel 73,4 %), « None of the restored headlamps was fully compliant with FMVSS-108 evaluation criteria » (rapport AAA, section 3.3). En Allemagne : « Die Instandsetzung von Scheinwerfer-Abdeckscheiben durch Schleifen, Polieren und Versiegeln oder ähnliche Verfahren ist unzulässig. » (ministère fédéral des transports, cité par l'ADAC : https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/licht-und-beleuchtung/scheinwerfer-polieren/).
+- Les ampoules faiblissent aussi : « All bulbs dim over time and should be replaced after a few years. » ; un an après le polissage, « many of the tested lenses had begun to haze over again » (Consumer Reports : https://www.consumerreports.org/car-repair-maintenance/old-headlights-can-be-dangerously-dim).
+- Prix relevés par AAA en 2018 pour les deux optiques : pièces d'origine posées par le concessionnaire 427,29 $ (Malibu) et 466,54 $ (Altima) ; pièces adaptables certifiées posées soi-même 131,41 $ et 137,83 $ (rapport, figures 22 et 23). Non dits : prix de 2018, deux modèles.
