@@ -96,3 +96,9 @@ words.json et timeline.json réels (80 mots, voix 26,9 s).
 « ok planche » de h, puis `produce.sh`, `qa_video.py`, verrou (`verrou_regles.py`, R29 barre câbles-pince) → « ok vidéo » de h → export.
 
 Procédés : non lancé (`tools/procedes.py brief`), à faire avant la voix.
+
+## Avant le rendu (note du 9/12, fil de la refonte, PR 692)
+- `studio/sound.py` : prendre la version de la PR 692 (mêmes champs out_at / out_fade) et abandonner le correctif local.
+- Le pack son `/mnt/project-files/son/pack_v1/norm` est absent des fichiers du projet : sans `SOUND_PACK` qui pointe sur
+  un vrai pack Mixkit, le rendu s'arrête en mode Reel. À trouver avant `produce.sh`.
+- Vérifier que riser + impact à la ligne clé tiennent dans le sting d'une seconde (R12).
