@@ -1,0 +1,30 @@
+{
+ "id": "piege-raton-patte-levee",
+ "nom": "À la pause de prédiction, lever une patte du raton pour montrer qu'il attend la réponse",
+ "type": "piege",
+ "etapes": [
+  4
+ ],
+ "fonction": "Sur l'image seule, la patte levée se lit comme un salut ou un poing levé : le spectateur ne comprend pas qu'on attend son pari.",
+ "quand": "Relance 2 (question de prédiction, puis pause de 0,5 à 1 s) : le raton regarde le spectateur. tools/univers_canvas.js → ratonPause pose le regard, la tête penchée, le sourcil levé et le buste qui s'avance, sans patte levée.",
+ "eviter": "Compter sur la pose seule pour dire « à toi de deviner » : même sans patte, le juge à l'aveugle lit « il regarde devant lui ». C'est la question dite par la voix et le silence qui portent la pause ; l'image doit continuer de bouger (fiche pause-sans-rien).",
+ "exemples": [
+  "planche du 9/12 (tools/planche_raton.mjs) : patte fermée lue « one fist raised », patte ouverte lue « waving its hand in a friendly greeting », tête penchée seule lue « looking forward »"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.4,
+  "resume": "Trois passages du juge à l'aveugle le 9/12 (tools/lisibilite_aveugle.py, gemini-3-flash-preview, une image fixe par passage, sans contexte) : aucune des trois poses de pause n'est lue comme une attente. Le regard caméra et l'erreur sont compris au premier passage. Limites : un seul modèle, des images fixes et non le film, aucun spectateur réel.",
+  "sources": [
+   "tools/planche_raton.mjs",
+   "tools/univers_canvas.js",
+   "/mnt/project-files/refonte_v2/raton_juge_aveugle_2026-12-09/"
+  ]
+ },
+ "regle": "R10",
+ "statut": "actif",
+ "maj": "2026-12-09"
+}
