@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "note_sur_10": 10,
+ "resume": "Le voyant batterie ne signale pas une pile usée, mais l'arrêt imminent du moteur car l'alternateur ne recharge plus la voiture qui puise ses dernières forces dans la batterie.",
+ "non_examine": [
+  "La fluidité de la transition visuelle entre les phares brillants et leur extinction totale",
+  "La clarté du son des klaxons des voitures qui contournent le raton"
+ ],
+ "ecart_reference": "Pour maximiser l'impact, ajouter une jauge de batterie de smartphone qui se vide au-dessus de la voiture pour rendre la perte d'énergie invisible concrète, comme chez Zack D. Films.",
+ "prevision": {
+  "pct_regarde": 58,
+  "partages_pm": 14.5
+ },
+ "p0": [],
+ "p1": [],
+ "grille": {
+  "S": 3,
+  "E": 3,
+  "D": 3,
+  "I": 3,
+  "H": 3,
+  "total": 12
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "L'enjeu est critique (panne dangereuse en plein trafic) et l'incompréhension du voyant est un classique universel."
+ },
+ "fausse_intuition": "Le voyant batterie signifie simplement qu'il faudra changer la batterie prochainement, mais qu'on peut continuer à rouler normalement.",
+ "destinataire": "Le conducteur qui ignore ses voyants de tableau de bord en pensant que 'ça peut attendre la révision'.",
+ "meilleur_angle": "Montrer que chaque accessoire (radio, chauffage, recharge téléphone) agit comme un compte à rebours accélérant la panne finale.",
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "date": "2026-12-09T01:11:08Z"
+ }
+}

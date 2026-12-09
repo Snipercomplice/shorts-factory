@@ -291,18 +291,21 @@ def appel(parts):
 
 
 def juge_claude(ep, kind, prompt, media):
-    """Dernier recours (31/10) : aucun modèle n'a répondu. On prépare le dossier pour que la session Claude qui produit
-    l'épisode juge elle-même : elle lit l'image UNE fois (≈ 1,5 k tokens), applique la même consigne, écrit le JSON et
-    l'enregistre par --verdict (même journal garder/jeter). Code de sortie 3."""
+    """Dernier recours (31/10) : aucun modèle n'a répondu. On prépare le dossier pour qu'un fil Claude SÉPARÉ juge à la
+    place de Gemini (V2, 9/12 : jamais le fil qui fabrique ; cahier de refonte, « ne jamais te juger toi-même ») : il lit
+    l'image UNE fois (≈ 1,5 k tokens), applique la même consigne, écrit le JSON et l'enregistre par --verdict (même
+    journal garder/jeter). Code de sortie 3."""
     a_juger = os.path.join(ep, f"critique_{kind}_a_juger.md")
     with open(a_juger, "w", encoding="utf-8") as f:
-        f.write(f"# Juge Claude : Gemini indisponible ({time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())})\n\n"
+        f.write(f"# Juge Claude, fil séparé : Gemini indisponible ({time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())})\n\n"
                 f"Image à lire une seule fois : `{media}`\n\nÉcrire le verdict JSON (format ci-dessous) dans "
                 f"`{ep}/verdict_claude.json` puis lancer :\n`python3 tools/critique_planche.py {ep} "
                 f"{'--video <export> ' if kind == 'video' else ''}--verdict {ep}/verdict_claude.json`\n\n"
-                "Rester aussi sévère que Gemini : juger texte caché, monde réel, physique. Le producteur se relit lui-même, "
-                "donc un doute = P0.\n\n## Consigne (identique à Gemini)\n\n" + prompt + "\n")
-    print(f"JUGE CLAUDE : aucun modèle n'a répondu. Lire {media} une fois, juger selon {a_juger}, puis --verdict.")
+                "Ce verdict se rend dans un fil SÉPARÉ de celui qui fabrique (recette V2 : aucun juge n'est rendu par le fil "
+                "qui fabrique). Rester aussi sévère que Gemini : juger texte caché, monde réel, physique ; un doute = P0."
+                "\n\n## Consigne (identique à Gemini)\n\n" + prompt + "\n")
+    print(f"JUGE CLAUDE : aucun modèle n'a répondu. Un fil séparé lit {media} une fois, juge selon {a_juger}, puis --verdict. "
+          "Le fil qui fabrique ne rend pas ce verdict.")
     sys.exit(3)
 
 

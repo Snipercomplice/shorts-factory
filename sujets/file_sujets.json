@@ -331,36 +331,46 @@
     },
     {
       "id": "lowfuel",
-      "statut": "libre",
+      "statut": "proposé",
       "type": "usure_voiture",
-      "titre": "Driving on empty is cooking your fuel pump",
-      "mecanisme": "La pompe électrique est dans le réservoir et refroidie par l'essence ; sur la réserve elle chauffe et aspire les dépôts du fond",
-      "fausse_intuition": "Tant que le voyant n'est pas allumé longtemps, rouler sur la réserve est sans effet",
-      "preuve_croyance": "Habitude courante quand l'essence est chère (actu radar 1/11 : prix hauts)",
+      "titre": "Driving on the fuel light is cooking a 500-dollar part",
+      "mecanisme": "La pompe à essence électrique est dans le réservoir : l'essence la refroidit et la lubrifie. Réservoir presque vide, elle peut surchauffer et s'user plus vite, et aspirer les dépôts du fond (AAA). AAA conseille de garder au moins un quart du réservoir",
+      "fausse_intuition": "Le voyant veut dire qu'il me reste 50 km : aucun mal à rouler dessus",
+      "preuve_croyance": "AAA, 25/04/2011 : communiqué sur les « drivers pushing gas tanks to their limits » ; aucune enquête chiffrée lue",
       "perte": {
-        "nature": "voiture",
-        "chiffre": "pompe à essence ~500-1 000 $ (à vérifier)",
+        "nature": "argent",
+        "chiffre": "500 $ ou plus, pièces et main-d'œuvre, pour la pompe (AAA, 2011) ; et la panne sur place",
         "a_0s": true
       },
-      "destinataire": "l'ami qui roule toujours avec le voyant allumé",
-      "erreur_raton": "le raton roule voyant allumé, fier de l'économie, la pompe fume sous lui (sweat puis smoke)",
-      "action": "sweat",
-      "scenes": [
-        "station",
-        "personnage"
-      ],
-      "scene_manquante": "tank : réservoir de voiture en coupe, pompe immergée qui chauffe quand le niveau baisse (`level_at`)",
+      "destinataire": "celui qui roule toujours sur la réserve",
+      "erreur_raton": "chaque semaine il attend le voyant ; un matin le moteur tourne sans démarrer, bidon plein à la main ; dépanneuse, facture",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
       "sources": [
-        "AAA ou fabricant de pompes (à sourcer)"
+        "AAA, 25/04/2011, AAA reminds motorists of hazards of running out of gas, https://www.prnewswire.com/news-releases/aaa-reminds-motorists-of-hazards-of-running-out-of-gas-120605074.html",
+        "AAA Club Alliance, Why you should never let your gas tank drop below a quarter, https://cluballiance.aaa.com/the-extra-mile/advice/car/never-let-your-gas-tank-drop-below-a-quarter",
+        "AAA (The Auto Club Group), Risks of driving on empty, https://www.acg.aaa.com/connect/blogs/4c/auto/risks-of-driving-on-empty"
       ],
       "S": 2,
       "E": 3,
       "D": 3,
       "I": 2,
-      "H": 2,
+      "H": 3,
       "proche_de": [
+        38,
         16
-      ]
+      ],
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 2,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "qui": "quiconque attend le voyant pour faire le plein, ou étire le réservoir jusqu'à la paie",
+      "ouverture_0s": "la voiture arrêtée sur le bas-côté, le raton vide un bidon d'essence dans le réservoir, tourne la clé : rien",
+      "geste": "refaire le plein au quart du réservoir",
+      "promesse": "Next: the part your fuel light is slowly cooking.",
+      "saison": "toute l'année",
+      "limite": "AAA écrit « could » et « can » : aucune mesure de la durée de vie de la pompe selon le niveau. Le montant de 500 $ date de 2011. Les voitures électriques ne sont pas concernées"
     },
     {
       "id": "hazards",
@@ -749,7 +759,7 @@
       "titre": "Your headrest isn't there for comfort. And yours is set too low.",
       "mecanisme": "C'est une retenue : dans un choc arrière le buste part avec le siège ; si rien ne soutient la tête, elle reste en arrière et la nuque plie et s'étire (IIHS). Réglage : le haut de l'appui-tête au moins au niveau du haut de la tête, le plus près possible (ICBC)",
       "fausse_intuition": "C'est un coussin de confort, plus bas c'est mieux",
-      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : l'assureur public ICBC publie une page sur le seul réglage de l'appui-tête",
+      "preuve_croyance": "Chiffre de seconde main : l'association de concessionnaires AIADA, citée par Claims Journal le 16/02/2004, écrit « studies show that 90 percent of drivers have their headrests adjusted too low », sans nommer les études (non lues). L'assureur public ICBC publie une page sur le seul réglage de l'appui-tête",
       "qui": "tout conducteur ; le réglage se fait une fois et s'oublie",
       "perte": {
         "nature": "corps",
@@ -766,7 +776,8 @@
       "scene_manquante": null,
       "sources": [
         "IIHS, 2015, Good head restraints reduce injuries by 11 percent, https://www.iihs.org/news/detail/good-head-restraints-reduce-injuries-by-11-percent",
-        "ICBC, Adjusting head restraints, https://icbc.com/road-safety/safer-drivers/adjusting-head-restraints"
+        "ICBC, Adjusting head restraints, https://icbc.com/road-safety/safer-drivers/adjusting-head-restraints",
+        "Claims Journal, 16/02/2004, Safe driving includes proper headrest positioning, https://claimsjournal.com/news/national/2004/02/16/36834.htm"
       ],
       "S": 2,
       "E": 3,
@@ -778,7 +789,7 @@
         69
       ],
       "saison": "toute l'année",
-      "limite": "Les 11 % mesurent la conception du siège, pas le réglage : ce chiffre ne se dit pas comme le gain du geste. L'ép. 60 (appui-tête et vitre) traitait un mythe, l'angle est différent"
+      "limite": "Les 11 % mesurent la conception du siège, pas le réglage : ce chiffre ne se dit pas comme le gain du geste. L'ép. 60 (appui-tête et vitre) traitait un mythe, l'angle est différent. Les 90 % sont de seconde main et datent de 2004 : à dire comme tels ou à ne pas dire"
     },
     {
       "id": "puddle",
@@ -943,6 +954,176 @@
       ],
       "saison": "toute l'année",
       "limite": "Ne concerne que les voitures à capteur de pluie : le critère « toute voiture » de h n'est tenu qu'à moitié"
+    },
+    {
+      "id": "hatchopen",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 2,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "danger_corps",
+      "titre": "Driving home with the trunk open? Close your windows.",
+      "mecanisme": "Coffre ou hayon ouvert en roulant, les gaz d'échappement peuvent entrer dans l'habitacle (notices Kia et Hyundai). La marche à suivre des notices : toutes les vitres fermées, aérateurs ouverts, air extérieur, ventilation au maximum",
+      "fausse_intuition": "Coffre ouvert et vitres baissées, on a tout l'air frais qu'il faut",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : les deux notices écrivent la consigne inverse du réflexe (fermer les vitres)",
+      "qui": "quiconque rapporte un objet trop long pour le coffre : le sapin cette semaine, une planche, un vélo, un meuble",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "monoxyde de carbone : « can cause unconsciousness and death by asphyxiation » (notice Kia), non chiffré",
+        "a_0s": true
+      },
+      "destinataire": "celui qui rentre le sapin coffre ouvert",
+      "erreur_raton": "il rapporte le sapin, hayon ficelé ouvert, vitres baissées « pour l'air » ; il bâille, la tête lourde, les yeux qui piquent",
+      "ouverture_0s": "l'arrière de la voiture qui roule au crépuscule, hayon ouvert ficelé sur un sapin, la vapeur du pot qui s'enroule et rentre dans le coffre",
+      "geste": "fermer toutes les vitres, ouvrir les aérateurs, air extérieur, ventilation à fond",
+      "promesse": "Next: why you close the windows when the trunk is open.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "Kia K4 2026, Before driving, https://ownersmanual.kia.com/full_webhelp/CL4/2026/en_US/topics/t00327.html",
+        "Hyundai Tucson 2025, Driving your vehicle, https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/en_US/driving.html"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 2,
+      "proche_de": [
+        108,
+        123,
+        46
+      ],
+      "saison": "toute l'année, sapins en décembre",
+      "limite": "Les notices donnent la consigne et le danger, pas l'explication (pourquoi les gaz rentrent, pourquoi fermer les vitres) : elle ne se dit pas sans source. Voisins par le monoxyde : ép. 108 et 123 (pot sous la neige), ép. 46 (garage). Même vapeur de pot à l'image que l'ép. 140 : cadrage et décor à refaire à neuf (h 6/12)"
+    },
+    {
+      "id": "batterylight",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 2,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "cause_cachee",
+      "titre": "The battery light doesn't mean your battery is dead. It means your car is about to be.",
+      "mecanisme": "Le voyant surveille la charge : souvent l'alternateur ne recharge plus. La voiture roule alors sur la seule batterie et ne peut parcourir qu'une distance limitée avant de s'éteindre (AAA)",
+      "fausse_intuition": "C'est la batterie : la voiture roule, ça attendra le week-end",
+      "preuve_croyance": "AAA (Mountain West) : « People usually ignore these light indicators, thinking they're no big deal or represent a minor mechanical error »",
+      "qui": "tout conducteur, le jour où le voyant rouge en forme de batterie s'allume en roulant",
+      "perte": {
+        "nature": "panne",
+        "chiffre": "calé au milieu de la circulation (« stopped dangerously in a lane of traffic », AAA) ; distance restante non chiffrée",
+        "a_0s": true
+      },
+      "destinataire": "celui qui roule depuis une semaine avec le voyant batterie allumé",
+      "erreur_raton": "il continue sa tournée, chauffage, radio, téléphone en charge ; les phares faiblissent, la voiture s'éteint au milieu de la voie",
+      "ouverture_0s": "de nuit, vue de dehors : les phares de sa voiture faiblissent puis s'éteignent au milieu de la route, les autres le contournent",
+      "geste": "gagner tout de suite un endroit sûr et faire contrôler la charge, sans attendre",
+      "promesse": "Next: the red battery light that isn't about your battery.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "AAA Mountain West Group, What's wrong if my battery or charging system light comes on?, https://mwg.aaa.com/automotive/articles/what-s-wrong-if-battery-or-charging-system-light-comes-on",
+        "AAA Via, Signs of a bad alternator, https://mwg.aaa.com/via/car/signs-of-a-bad-alternator"
+      ],
+      "S": 3,
+      "E": 3,
+      "D": 2,
+      "I": 2,
+      "H": 3,
+      "proche_de": [
+        15,
+        44,
+        107,
+        64
+      ],
+      "saison": "toute l'année",
+      "limite": "Aucune source lue ne chiffre la distance restante. Pas de geste qui répare : c'est le garage. Le voyant peut signaler autre chose (courroie, câblage) : dire « souvent »"
+    },
+    {
+      "id": "chipwinter",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 2,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "usure_voiture",
+      "titre": "That chip in your windshield waited all summer. Winter is when it cracks.",
+      "mecanisme": "Le verre se contracte au froid : selon une étude de la Motor Industry Research Association citée par AAA Northeast, un éclat a 60 % de chances en plus de se fissurer sous 0 °C (32 °F) et 80 % sous −10 °C (14 °F) ; un changement brutal de température peut fissurer le verre sans prévenir",
+      "fausse_intuition": "L'éclat est là depuis des mois, il ne bougera plus",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue",
+      "qui": "tout conducteur qui roule avec un éclat depuis l'été",
+      "perte": {
+        "nature": "argent",
+        "chiffre": "un pare-brise entier au lieu d'une réparation d'éclat (montants non lus) ; le pare-brise porte jusqu'à 30 % de la rigidité de la voiture (AAA Northeast)",
+        "a_0s": true
+      },
+      "destinataire": "celui qui roule avec un éclat depuis l'été",
+      "erreur_raton": "premier matin de gel, l'éclat devient une fissure qui traverse ; il passe d'une goutte de résine à un pare-brise neuf",
+      "ouverture_0s": "le pare-brise givré au petit matin, l'éclat gros comme une pièce, la fissure qui part et traverse la vitre",
+      "geste": "faire réparer l'éclat avant le premier gel",
+      "promesse": "Next: the windshield chip that waits for the first frost.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "AAA Northeast, magazine, https://magazine.northeast.aaa.com/?p=100244"
+      ],
+      "S": 2,
+      "E": 2,
+      "D": 3,
+      "I": 3,
+      "H": 2,
+      "proche_de": [
+        49
+      ],
+      "saison": "novembre-février",
+      "limite": "Les 60 % et 80 % viennent d'une étude MIRA que cite AAA Northeast ; l'étude elle-même n'a pas été lue. Aucun coût lu. Voisin : l'eau chaude sur le pare-brise gelé (ép. 49)"
+    },
+    {
+      "id": "shorttrips",
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 2,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "type": "cause_cachee",
+      "titre": "You drive every day and your battery is still dying.",
+      "mecanisme": "Des trajets courts répétés vident la batterie sans laisser à l'alternateur le temps de la recharger ; AAA conseille au moins un trajet de 30 minutes d'affilée par semaine. À 0 °C (32 °F) une batterie perd environ 30 % de sa force (AAA)",
+      "fausse_intuition": "Je roule tous les jours, donc ma batterie est chargée",
+      "preuve_croyance": "Non vérifiée : aucune enquête lue",
+      "qui": "ceux qui ne font que des trajets de quelques minutes : école, boulangerie, gare",
+      "perte": {
+        "nature": "panne",
+        "chiffre": "la voiture qui ne démarre pas un matin de gel (non chiffré)",
+        "a_0s": true
+      },
+      "destinataire": "le parent ou la grand-mère qui ne fait que des petits trajets",
+      "erreur_raton": "cinq minutes par-ci, cinq minutes par-là toute la semaine ; vendredi matin, la clé : clic",
+      "ouverture_0s": "la voiture givrée dans l'allée, le raton au volant tourne la clé, le plafonnier faiblit et s'éteint",
+      "geste": "un trajet de 30 minutes d'affilée par semaine",
+      "promesse": "Next: why driving every day can still kill your battery.",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "sources": [
+        "AAA Via, How cold weather impacts your battery, https://mwg.aaa.com/via/car/how-cold-weather-impacts-battery",
+        "AAA (The Auto Club Group), How to protect your car battery this winter, https://www.acg.aaa.com/connect/blogs/5c/auto/how-to-protect-your-car-battery-this-winter"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 2,
+      "H": 2,
+      "proche_de": [
+        15,
+        44,
+        107
+      ],
+      "saison": "novembre-février",
+      "limite": "AAA ne chiffre ni la durée d'un « trajet court » ni la charge perdue. Famille des câbles (ép. 44 et 107) et de la batterie au froid (ép. 15)"
     }
   ]
 }

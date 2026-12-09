@@ -1,0 +1,61 @@
+{
+ "ok": false,
+ "note_sur_10": 4,
+ "resume": "Sujet refusé car le score de la grille est inférieur au seuil de 10/12 et le thème redouble largement l'épisode 15 sur les batteries au froid.",
+ "non_examine": [
+  "Script final, rythme audio et rendu exact de l'animation"
+ ],
+ "ecart_reference": "Les Shorts ultra-viraux mécaniques visualisent la jauge de charge et le flux de courant alternateur/batterie en coupe plutôt qu'un habitacle sombre avec un plafonnier faiblard.",
+ "prevision": {
+  "pct_regarde": 41,
+  "partages_pm": 0.5
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Le total S+E+D+I est de 7/12 (inférieur au minimum requis de 10) et le mécanisme de perte de puissance de la batterie au froid a déjà été traité dans l'épisode 15.",
+   "correction": "Tuer le sujet ou trouver un angle totalement inédit et chiffré centré sur la charge/décharge alternateur sans répéter l'épisode 15.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 7/12",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Croyance populaire non vérifiée dans la proposition et perte pour le spectateur non chiffrée.",
+   "correction": "Sourdre un chiffre précis (ex. nombre de démarrages vs minutes de recharge nécessaires ou coût de remplacement prématuré).",
+   "cible": "sujet"
+  },
+  {
+   "plan": 1,
+   "probleme": "L'image d'ouverture dans une cabine sombre avec le plafonnier qui faiblit est peu lisible à 0 s sans le son.",
+   "correction": "Remplacer par un visuel d'ouverture immédiatement compréhensible à l'écran (jauge ou batterie qui se vide au fil des trajets).",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 2,
+  "D": 2,
+  "I": 1,
+  "H": 2,
+  "total": 7
+ },
+ "tests": {
+  "montrer_telephone": false,
+  "raton_paie": true,
+  "pourquoi": "Le sujet est trop proche de l'épisode 15, manque d'un chiffre fort et d'une image d'accroche instantanément lisible."
+ },
+ "fausse_intuition": "Je roule tous les jours, donc ma batterie se recharge forcément.",
+ "destinataire": "Un proche ou parent âgé qui ne fait que de micro-trajets urbains.",
+ "meilleur_angle": "Combien de kilomètres/minutes exacts coûte un seul démarrage de voiture en énergie par temps froid.",
+ "_meta": {
+  "modele": "gemini-3.5-flash",
+  "date": "2026-12-09T01:12:39Z"
+ }
+}
