@@ -2,17 +2,23 @@
 // (le capot s'ouvre) avec le numéro de l'épisode, qui repart vite ; elle revient sur la fin du film.
 // h 22/11 12:17 : « un gros titre au-dessus c'est juste horrible ; peut-être une petite apparition avec notre logo qui
 // repart vite » → plus de bandeau fixe. Fonction gardée : le spectateur reconnaît une série (même signe, numéro qui
-// monte) sans que rien ne couvre le film. Placée APRÈS les 2 premières secondes (objet + problème + enjeu, h 18/11) :
-// le logo ne doit pas concurrencer l'accroche.
+// monte) sans que rien ne couvre le film.
+// Recette V2 (h 8/12/2026 23:17, editorial/recette.md « La fin et la série ») : le repère entre à 4,5 s, après la sortie
+// du texte du hook, reste 1,6 s, et revient sur les 2 dernières secondes, pendant que la voix annonce la suite. Les
+// deux secondes se lisent dans config/publication.json → serie (t, retour_fin_s), seul endroit où elles s'écrivent.
 //   node tools/repere_serie.mjs episodes/<id>                 # exports/<id>/*Instagram*.mp4 → même fichier, repère posé
 //   node tools/repere_serie.mjs episodes/<id> --video f.mp4 --sortie g.mp4
 //   node tools/repere_serie.mjs episodes/<id> --apercu x.png  # planche de l'apparition (6 images), sans réencoder
-// Réglage dans publication.json → "serie" : { "nom": "WHAT YOUR CAR HIDES", "n": 1, "t": 2.2, "fin": true,
-//   "x": 56, "y": 170, "suite": "en_ep96_x" }
-//   t = seconde d'apparition (défaut 2,2) ; fin = revient sur les 2 dernières secondes ; x, y = coin haut gauche (px
-//   sur 1080×1920 ; défaut sous l'en-tête « Reels » d'Instagram) ; suite = épisode annoncé par la dernière phrase
-//   (sujet déjà accepté par h), lu par la mesure, pas dessiné. Le nom n'est pas écrit dans le film (couverture seulement).
+//   node tools/repere_serie.mjs --essai                       # pose le repère sur un clip uni et mesure où il est
+// Réglage dans publication.json de l'épisode → "serie" : { "nom": "WHAT YOUR CAR HIDES", "n": 1, "fin": true,
+//   "x": 56, "y": 170, "suite": {"fin": "boucle"} }
+//   n = numéro dessiné ; fin = revient sur les dernières secondes (défaut oui) ; x, y = coin haut gauche (px sur
+//   1080×1920 ; défaut sous l'en-tête « Reels » d'Instagram) ; "t" = autre seconde d'apparition, à éviter : plus tôt
+//   que celle de la config, le repère tombe sur le texte du hook et l'outil sort une ALERTE (code 1) ; suite = la fin
+//   du film (objet décrit dans config → serie.suite, vérifié par R22 et R30), lue par le verrou et la mesure, pas
+//   dessinée. Le nom n'est pas écrit dans le film (couverture seulement).
 // L'export d'origine est gardé à côté (*.sans_repere.mp4) ; relancer l'outil repart de lui (pas de double repère).
+// Le repère change le fichier : le poser avant de faire juger le film (l'empreinte du verdict est celle du fichier qui sort).
 // Contrôle : regarder l'aperçu ; le logo ne doit cacher ni l'objet ni un texte du film à ce moment-là.
 // Logo : marque/uh_2_nuit_orange.svg (dessin maison). Police Inter (SIL OFL 1.1).
 import { createRequire } from "node:module";
@@ -27,7 +33,11 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 && i + 1 < args
 const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const W = 1080, H = 1920, FPS = 30;
 const C = { nuit: "#0E1621", orange: "#FF6B1A", creme: "#F4F1EA" };
-const APP = 1.6, FIN = 2.0;   // durée de l'apparition ; durée du retour final (reste jusqu'au bout)
+const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "publication.json"), "utf8")).serie || {};
+if (typeof CFG.t !== "number" || typeof CFG.retour_fin_s !== "number") {
+  console.error("config/publication.json → serie.t et serie.retour_fin_s illisibles : c'est là que ces secondes s'écrivent"); process.exit(2);
+}
+const APP = 1.6, FIN = CFG.retour_fin_s;   // durée de l'apparition ; durée du retour final (reste jusqu'au bout)
 
 function page(s) {
   return `<!doctype html><meta charset="utf-8"><body style="margin:0;background:transparent">
@@ -74,6 +84,42 @@ window.PRET = true;
 </script>`;
 }
 
+// ---- essai : le repère est posé pour de bon sur un clip uni, puis on mesure où l'image a changé
+async function essai() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "serie-essai-"));
+  const moi = new URL(import.meta.url).pathname, D = 12, FOND = [0x20, 0x28, 0x30];
+  const src = path.join(tmp, "src.mp4"), out = path.join(tmp, "out.mp4");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", `color=c=0x202830:s=${W}x${H}:r=${FPS}:d=${D}`, "-pix_fmt", "yuv420p", src]);
+  const episode = (nom, serie) => { const d = path.join(tmp, nom); fs.mkdirSync(d); fs.writeFileSync(path.join(d, "publication.json"), JSON.stringify(serie ? { serie } : {})); return d; };
+  const lancer = (...a) => { try { return { code: 0, txt: execFileSync(process.execPath, [moi, ...a], { stdio: ["ignore", "pipe", "pipe"] }).toString() }; }
+    catch (e) { return { code: e.status, txt: String(e.stdout || "") + String(e.stderr || "") }; } };
+  // écart moyen au fond, dans le coin du repère (x 40-400, y 150-320), à la seconde t du film rendu
+  const ecart = (f, t) => {
+    const px = execFileSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", f, "-frames:v", "1", "-vf", "crop=360:170:40:150", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 1 << 26 });
+    let s = 0; for (let i = 0; i < px.length; i++) s += Math.abs(px[i] - FOND[i % 3]); return s / px.length;
+  };
+  let rate = 0, total = 0;
+  const dire = (ok, nom, detail) => { total++; if (!ok) rate++; console.log(`  ${ok ? "ok " : "RATÉ"} ${nom}${ok ? "" : "\n       " + detail}`); };
+  const r = lancer(episode("en_ep900_essai", { nom: CFG.nom, n: 7, suite: { fin: "boucle" } }), "--video", src, "--sortie", out);
+  dire(r.code === 0 && fs.existsSync(out), "épisode sans « t » : repère posé, code 0", `code ${r.code} : ${r.txt.slice(-300)}`);
+  if (fs.existsSync(out)) {
+    const m = (t) => ecart(out, t), SEUIL = 4, dit = (t) => `écart ${m(t).toFixed(1)} à ${t} s`;
+    dire(m(CFG.t - 0.5) < SEUIL, `rien dans le coin à ${CFG.t - 0.5} s (avant l'entrée, le texte du hook est seul)`, dit(CFG.t - 0.5));
+    dire(m(CFG.t + 0.7) > SEUIL, `logo et numéro présents à ${CFG.t + 0.7} s (entrée à ${CFG.t} s, lue dans la config)`, dit(CFG.t + 0.7));
+    dire(m(CFG.t + APP + 0.5) < SEUIL, `reparti à ${CFG.t + APP + 0.5} s (apparition de ${APP} s)`, dit(CFG.t + APP + 0.5));
+    dire(m(D - FIN - 0.5) < SEUIL, `rien à ${D - FIN - 0.5} s (avant le retour final)`, dit(D - FIN - 0.5));
+    dire(m(D - FIN + 0.8) > SEUIL && m(D - 0.2) > SEUIL, `retour sur les ${FIN} dernières secondes, tenu jusqu'au bout`, `${dit(D - FIN + 0.8)}, ${dit(D - 0.2)}`);
+  }
+  const tot = lancer(episode("en_ep901_tot", { nom: CFG.nom, n: 8, t: 2.2, suite: { fin: "boucle" } }), "--video", src, "--apercu", path.join(tmp, "a.png"));
+  dire(tot.code === 1 && /ALERTE apparition/.test(tot.txt), `« t » plus tôt que la config (2,2 s) : ALERTE et code 1`, `code ${tot.code} : ${tot.txt.slice(-300)}`);
+  const sans = lancer(episode("en_ep902_sans", null), "--video", src, "--sortie", path.join(tmp, "x.mp4"));
+  dire(sans.code === 2 && !fs.existsSync(path.join(tmp, "x.mp4")), "épisode sans bloc « serie » : refusé, rien n'est écrit", `code ${sans.code} : ${sans.txt.slice(-300)}`);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(`== essai du repère de série : ${rate ? "RATÉ, " + rate + " cas sur " + total : total + " sur " + total + " comme attendu"}`);
+  return rate ? 1 : 0;
+}
+if (args[0] === "--essai") process.exit(await essai());
+
 const ep = args[0];
 if (!ep) { console.error("usage : node tools/repere_serie.mjs episodes/<id> [--video f.mp4] [--sortie g.mp4] [--apercu x.png]"); process.exit(2); }
 const eid = path.basename(path.resolve(ep));
@@ -89,9 +135,9 @@ if (!video) {
 const brut = video.replace(/\.mp4$/, ".sans_repere.mp4");
 const source = fs.existsSync(brut) ? brut : video;
 const duree = parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", source]).toString());
-const t0 = s.t ?? 2.2;
+const t0 = s.t ?? CFG.t;
 const alertes = [];
-if (t0 < 2) alertes.push(`apparition à ${t0} s : avant 2 s elle concurrence l'accroche`);
+if (t0 < CFG.t) alertes.push(`apparition à ${t0} s : avant ${CFG.t} s (config/publication.json → serie.t) elle tombe sur le texte du hook`);
 if ((s.y ?? 170) < 150) alertes.push("logo sous l'en-tête Instagram (y < 150)");
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "serie-"));

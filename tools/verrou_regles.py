@@ -10,6 +10,9 @@ Une règle non rattachée à un contrôle n'est pas appliquée : ce script est c
                                                               # remplies, à rendre par un fil séparé (film : tools/relecteur.py)
   python3 tools/verrou_regles.py --exports essais/<nom> export.mp4…            # empreintes des exports au reçu (export.sh)
   python3 tools/verrou_regles.py --sans-verrou essais/<nom> "raison" "accord"  # reçu d'un export parti sans verrou (export.sh)
+  python3 tools/verrou_regles.py --chaine-fixe <id>           # 0 si l'épisode est nommé dans config → verrou_sortie.chaine_fixe
+                                                              # (studio/produce.sh et export.sh CHAINE_FIXE=1 : seul cas où la
+                                                              # chaîne fixe, en réserve, encode un Reel ; il repasse « sortie »)
   python3 tools/verrou_regles.py --essai                      # chaque règle sait refuser (tools/essai_verrou.py)
 Code de sortie : 0 = tenu ; 1 = refusé, avec la liste de ce qui manque.
 
@@ -651,10 +654,17 @@ CONTROLES_SORTIE = {"R30": c_r30_sortie}
 
 # ---------- la sortie : reçu de l'export, rythme, baisse ----------
 
+def chaine_fixe(eid, racine=RACINE):
+    """→ (admis, liste). Un épisode de la chaîne fixe (en réserve) ne s'encode et ne sort comme Reel que s'il est nommé
+    dans config/publication.json → verrou_sortie.chaine_fixe : seul endroit où cette liste s'écrit."""
+    cfg = charger(os.path.join(racine, "config", "publication.json"), {}) or {}
+    liste = [str(x) for x in (cfg.get("verrou_sortie") or {}).get("chaine_fixe") or []]
+    return bool(eid) and eid in liste, liste
+
+
 def c_recu(film):
-    vs = film.config.get("verrou_sortie") or {}
     if not film.F or not os.path.isdir(film.F):
-        if film.id() in (vs.get("chaine_fixe") or []):
+        if chaine_fixe(film.id(), film.racine)[0]:
             return []
         return ["film sans dossier essais/<nom> (statut.json → controle) : seul un épisode nommé dans "
                 "config/publication.json → verrou_sortie.chaine_fixe sort sans reçu d'export"]
@@ -903,6 +913,17 @@ def main(argv):
             ecrire_recu(film, sans_verrou=raison, accord_h=acc)
         print(f"export sans verrou noté : « {raison} », {acc} (mesures/passages_outre.csv et {RECU}, à committer)")
         return 0
+    if argv[0] == "--chaine-fixe":
+        eid = (argv[1:2] or [""])[0].rstrip("/").split("/")[-1]
+        admis, liste = chaine_fixe(eid, opt("--racine") or RACINE)
+        if admis:
+            print(f"chaîne fixe : {eid} est nommé dans config/publication.json → verrou_sortie.chaine_fixe ; il s'encode sans "
+                  "reçu d'export et repasse le verrou de sortie avant de partir")
+            return 0
+        print(f"CHAÎNE FIXE refusée : {eid or '(sans id)'} n'est pas dans config/publication.json → verrou_sortie.chaine_fixe "
+              f"({', '.join(liste) or 'liste vide'}). La chaîne fixe est en réserve (h 8/12 23:17) : y nommer un épisode demande "
+              "l'accord de h. Aperçu qui ne sort pas : HORS_REEL=1 SANS_VERROU=\"raison\"")
+        return 1
     if argv[0] == "--sortie":
         manque, film = verifier_sortie(argv[1].rstrip("/"), opt("--video"))
         return _imprimer(film, manque, "sortie")

@@ -80,10 +80,13 @@ def fenetres():
     return json.load(open(os.path.join(racine, "editorial", "en_vigueur.json"), encoding="utf-8"))["reperes"]["film"]["fenetres"]
 
 
-def enveloppe_hook(n, sr=SR, entree=0.03):
+def enveloppe_hook(n, sr=SR, entree=0.03, t0=None, t1=None):
     """Gain de la musique du hook sur n échantillons : 1 jusqu'au début du fondu, demi-cosinus jusqu'à 0 au moment du
-    silence, puis 0 exactement. `entree` : montée en secondes à 0 s, pour ne pas claquer."""
-    f = fenetres(); t0, t1 = f["musique_fondu_debut"], f["musique_silence"]
+    silence, puis 0 exactement. `entree` : montée en secondes à 0 s, pour ne pas claquer. t0 et t1 (début du fondu,
+    silence) se lisent dans reperes.film.fenetres ; studio/sound.py les donne quand un épisode de la chaîne fixe écrit
+    les siens, après avoir vérifié qu'ils tiennent dans ces mêmes fenêtres."""
+    f = fenetres()
+    t0, t1 = f["musique_fondu_debut"] if t0 is None else t0, f["musique_silence"] if t1 is None else t1
     u = np.arange(n) / sr
     env = np.where(u < t0, 1.0, 0.5 * (1 + np.cos(np.pi * np.clip((u - t0) / (t1 - t0), 0, 1))))
     env[u >= t1] = 0.0

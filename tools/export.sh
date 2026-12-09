@@ -7,6 +7,9 @@
 #   encodé tant qu'une règle manque (h 22/11 : les règles établies ne se sautent pas).
 #   Passer outre, pour un Reel : SANS_VERROU="raison" ACCORD_H="h 9/12 18:02 « ses mots »" (date, heure, mots de h).
 #   Sans ACCORD_H, rien n'est encodé. Le passage outre est écrit dans mesures/passages_outre.csv et dans le reçu.
+#   Chaîne fixe (Shorts à voix, en réserve) : CHAINE_FIXE=1, avec episodes/<id> en 5e argument (studio/produce.sh le
+#   fait). Seul un épisode nommé dans config/publication.json → verrou_sortie.chaine_fixe s'encode ainsi ; pas de reçu
+#   d'export (les règles du moment « export » lisent un film Canvas), le verrou de sortie le reprend avant de partir.
 #   Format hors Reels (épreuve, test technique, vidéo longue) : HORS_REEL=1 SANS_VERROU="raison" ; pas de reçu, donc
 #   pas de sortie comme Reel. ATTENTION_OK n'existe plus : une pause hors des bornes de R26 demande « accord de h »,
 #   daté, sur la ligne R26 de CONTROLE.md.
@@ -27,6 +30,10 @@ fi
 if [ -n "$SANS_VERROU" ] && [ "$HORS_REEL" = "1" ]; then
   echo "export hors Reel, sans verrou : $SANS_VERROU"
   python3 "$T/passages_outre.py" noter verrou "${FILM:-$N}" "hors Reel : $SANS_VERROU" || echo "AVERTISSEMENT : passage outre non noté"
+elif [ "$CHAINE_FIXE" = "1" ]; then
+  # chaîne fixe, en réserve : l'épisode doit être nommé dans la config ; son dossier sert au relecteur séparé
+  if [ ! -d "$FILM" ]; then echo "CHAINE_FIXE=1 : donner episodes/<id> en 5e argument"; exit 1; fi
+  python3 "$T/verrou_regles.py" --chaine-fixe "$(basename "$(cd "$FILM" && pwd)")" || exit 1
 elif [ -z "$FILM" ]; then echo "VERROU : donner le dossier du film en 5e argument (hors Reels : HORS_REEL=1 SANS_VERROU=\"raison\")"; exit 1
 elif [ -n "$SANS_VERROU" ]; then
   # un Reel ne part sans verrou qu'avec l'accord écrit de h ; écrit, daté, nommé, compté, et gardé dans le reçu
