@@ -2,6 +2,14 @@
 """Moteur réalisateur (h 18/11/2026 15:29 : « le montage à lui seul ne fait pas péter un Reel, mais un bon scénario avec un
 bon montage pète plus qu'un bon scénario avec un mauvais montage ; pareil pour les bruitages »).
 
+ÉTAT AU 9/12/2026 (refonte V2) : en réserve. Ce moteur applique le montage de la recette du 17/11 (R-nuit : aucune
+mascotte de 0 à 3 s ; coupe sur « But » ; creux puis pic). Il ne connaît ni le raton de la V2 (R10 : erreur, regard),
+ni la pause de prédiction, ni les événements que le verrou lit dans timeline.json (texte_hook, relance1, relance2,
+payoff, ouverture) : un film sorti d'ici ne passe pas tools/verrou_regles.py tel quel. Le chemin nominal d'un Reel V2
+est le film Canvas fait à la main (skill film-canvas). Seule la durée visée suit le repère (reperes.film.duree_s).
+Le refaire à la structure V2 ou le retirer se décide après les pilotes, avec h. Dépendance : spaCy et son modèle
+(pip install spacy ; python3 -m spacy download en_core_web_sm), sans quoi le test du « chef » échoue.
+
 Il prend le script dit (sortie de tools/moteur_scripts.py + la prise de voix) et décide, par des règles écrites, le montage :
 plans, caméra, coupe de l'objet, nuit éclairée par l'objet, crans de la jauge calés sur les mots appuyés, creux puis pic,
 textes, carton, et la bande-son (ambiance, musique, sons nets, bruitages). Claude ne fournit plus que le DESSIN de l'objet
@@ -397,7 +405,8 @@ def controles(D, f):
     q = D["textes"]["question"]; ok("R-textes", (not q or len(q["texte"].split()) <= 5) and all(len(s[2].replace('*', '')) <= 28 for s in D["textes"]["sous_titres"]),
                                     f"question {len(q['texte'].split()) if q else 0} mots ; sous-titre le plus long {max(len(s[2].replace('*', '')) for s in D['textes']['sous_titres'])} car.")
     ok("Chef", not D.get("exige"), "chaque mot concret a son image" if not D.get("exige") else f"{len(D['exige'])} détail(s) exigé(s) : " + " ; ".join(D["exige"]))
-    ok("Recette durée", 24 <= dur <= 27, f"{dur:.1f} s (24-27 ; écart signalé, pas bloquant)")
+    d0, d1 = json.load(open(os.path.join(RACINE, "editorial", "en_vigueur.json"), encoding="utf-8"))["reperes"]["film"]["duree_s"]
+    ok("Recette durée", d0 <= dur <= d1, f"{dur:.1f} s (repère {d0:g} à {d1:g} s, editorial/en_vigueur.json → reperes.film ; écart signalé, pas bloquant)")
     return c
 
 

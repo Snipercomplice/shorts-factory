@@ -1,0 +1,48 @@
+{
+ "ok": false,
+ "note_sur_10": 4,
+ "resume": "Sujet usé et techniquement approximatif (mythe du fond de réservoir), basé sur un communiqué de 2011 sans mesure chiffrée de la durée de vie.",
+ "non_examine": [
+  "Animation 2D, découpage exact des plans, voix off et effets sonores."
+ ],
+ "ecart_reference": "Les chaînes virales comme Engineering Explained ou ChrisFix montrent le composant réel découpé ou en fonctionnement dans un réservoir transparent pour prouver le phénomène physique.",
+ "prevision": {
+  "pct_regarde": 41,
+  "partages_pm": 0.5
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Score total S+E+D+I (7) inférieur au seuil de 10. Idée ultra-connue du grand public ('ne roule pas sur la réserve') manquant du basculement 'je savais mais pas comme ça'. De plus, l'argument du 'fond de réservoir' est mécaniquement faux (la crépine aspire toujours au fond), et la source AAA de 2011 n'apporte aucune donnée factuelle chiffrée.",
+   "correction": "Tuer le sujet.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 7/12",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [],
+ "grille": {
+  "S": 1,
+  "E": 2,
+  "D": 2,
+  "I": 2,
+  "H": 3,
+  "total": 7
+ },
+ "tests": {
+  "montrer_telephone": false,
+  "raton_paie": true,
+  "pourquoi": "Le conseil est une mise en garde trop classique et sans vraie surprise visuelle ou chiffre percutant pour inciter au partage."
+ },
+ "fausse_intuition": "Le voyant d'essence signale juste qu'il faut ravitailler bientôt, sans danger pour les pièces.",
+ "destinataire": "Le conducteur qui étire systématiquement le réservoir jusqu'à la réserve.",
+ "meilleur_angle": "Focus exclusif sur la surchauffe d'une pompe électrique immergée lorsqu'elle tourne à sec (en éliminant le mythe du 'fond de cuve'), appuyé par une démonstration visuelle de température.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T01:10:39Z"
+ }
+}

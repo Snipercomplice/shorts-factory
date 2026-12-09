@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "note_sur_10": 8,
+ "resume": "Sujet fort et très visuel sur l'extension des éclats de pare-brise au premier gel, avec un voisin proche (ép. 49) à distinguer clairement.",
+ "non_examine": [
+  "Animation exacte du départ de la fissure sous l'effet du gel",
+  "Montant exact en dollars de la différence entre résine et remplacement complet de pare-brise"
+ ],
+ "ecart_reference": "Les Shorts viraux de mécanique (ChrisFix) montrent immédiatement le contraste visuel 'impact résiné à 20 $' vs 'fissure géante à 500 $' pour matérialiser le choc financier.",
+ "prevision": {
+  "pct_regarde": 52,
+  "partages_pm": 1.8
+ },
+ "p0": [],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Voisin proche de l'ép. 49 (eau chaude sur pare-brise gelé) qui traitait déjà du choc thermique sur le verre.",
+   "correction": "Axer le récit explicitement sur la contraction du verre au froid ambiant (gel nocturne) agissant sur un vieil éclat d'été, et non sur une action volontaire du conducteur comme verser de l'eau.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 1,
+   "probleme": "Le préjudice financier n'est pas chiffré précisément dans la proposition.",
+   "correction": "Ajouter le chiffre moyen du coût d'une réparation par résine (ex: 30-50 $) comparé au remplacement complet d'un pare-brise moderne avec capteurs (ex: 400-900 $).",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 2,
+  "D": 3,
+  "I": 3,
+  "H": 3,
+  "total": 10
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "Le raton laisse traîner son éclat d'été, le premier gel matinal transforme l'éclat en fissure traversante et il doit payer un pare-brise complet au lieu d'une simple goutte de résine."
+ },
+ "fausse_intuition": "Un petit éclat de pare-brise qui n'a pas bougé depuis l'été est stabilisé et ne risquera plus rien.",
+ "destinataire": "Un ami ou proche qui roule depuis des mois avec un impact d'impact de gravillon sur son pare-brise sans le faire réparer.",
+ "meilleur_angle": "Insister sur le contraste entre la petite goutte de résine preventive avant le gel et la facture à trois chiffres du pare-brise entier fissuré au premier matin à 0 °C.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T01:12:06Z"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "ok": false,
+ "note_sur_10": 4,
+ "resume": "Le sujet manque d'enjeu chiffré (simple buée lente) et l'image d'ouverture proposée ne montre pas la perte subie.",
+ "non_examine": [
+  "Rendu visuel exact de la buée sur le pare-brise",
+  "Emplacement exact du filtre selon le modèle de voiture du visuel"
+ ],
+ "ecart_reference": "Les Shorts viraux sur l'entretien auto (type ChrisFix ou Car Care Nut) montrent une comparaison visuelle choc avant/après du débit d'air avec mesure d'un anémomètre ou accumulation de saleté extrême dès les 2 premières secondes.",
+ "prevision": {
+  "pct_regarde": 41,
+  "partages_pm": 0.5
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "L'enjeu est trop faible et non chiffré (E=1) : il s'agit seulement d'une buée qui met plus de temps à partir, sans risque de panne, d'amende ou de coût financier immédiat.",
+   "correction": "Chiffrer une perte concrète ou trouver un sujet à enjeu financier/sécurité réel.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 1,
+   "probleme": "L'image d'ouverture (ruban sur la bouche d'aération) ne montre pas la perte et n'est pas explicite sans le son (I=1).",
+   "correction": "Montrer d'emblée la perte visuelle (pare-brise totalement obstrué) ou le geste raté.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 5/12, E < 2",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Sujet voisin de l'épisode 87 (désembuage et clim) et de l'épisode 35 (odeur de clim / filtre d'habitacle).",
+   "correction": "Trouver un univers et un ressort totalement neufs pour renouveler le format.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 1,
+  "E": 1,
+  "D": 2,
+  "I": 1,
+  "H": 2,
+  "total": 5
+ },
+ "tests": {
+  "montrer_telephone": false,
+  "raton_paie": true,
+  "pourquoi": "Le raton essuie son pare-brise à la manche mais l'enjeu reste une petite gêne matinale insignifiante que l'on n'envoie pas à un proche."
+ },
+ "fausse_intuition": "Le moteur de ventilation ou le chauffage est en train de tomber en panne.",
+ "destinataire": "Un conducteur qui se plaint que son désembuage est devenu lent en hiver.",
+ "meilleur_angle": "Traiter un composant ignoré derrière la boîte à gants qui provoque une vraie panne électrique coûteuse ou une infiltration d'eau dans l'habitacle.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T00:57:29Z"
+ }
+}

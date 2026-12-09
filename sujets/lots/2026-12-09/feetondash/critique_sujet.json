@@ -1,0 +1,42 @@
+{
+ "ok": false,
+ "note_sur_10": 2,
+ "resume": "Sujet déjà traité dans l'épisode en_ep11_airbag ('Why you should never ride with your feet on the dash').",
+ "non_examine": [
+  "Rendu visuel exact et animation du raton en passager"
+ ],
+ "ecart_reference": "Ne pas refaire un sujet déjà traité sauf si l'angle ou la démonstration change radicalement.",
+ "prevision": {
+  "pct_regarde": 38,
+  "partages_pm": 0.5
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Sujet déjà traité au catalogue dans l'épisode en_ep11_airbag ('Why you should never ride with your feet on the dash'). Règle V2 : mécanisme déjà expliqué = P0.",
+   "correction": "Tuer le sujet.",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [],
+ "grille": {
+  "S": 1,
+  "E": 3,
+  "D": 3,
+  "I": 3,
+  "H": 2,
+  "total": 10
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "Le sujet est visuel et incarné, mais il s'agit d'un doublon exact de l'épisode 11 déjà produit."
+ },
+ "fausse_intuition": "Poser ses pieds sur le tableau de bord est juste une position confortable et inoffensive.",
+ "destinataire": "Le passager qui met systématiquement ses pieds sur le tableau de bord lors des longs trajets.",
+ "meilleur_angle": "Aucun : le sujet a déjà été traité (en_ep11_airbag).",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:14:20Z"
+ }
+}

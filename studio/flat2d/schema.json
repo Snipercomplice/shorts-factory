@@ -44,12 +44,8 @@
     },
     "fin": {
       "type": "object|null",
-      "default": {
-        "text": "FOLLOW FOR MORE!",
-        "after": 0.3,
-        "dur": 1.6
-      },
-      "doc": "carton noir final ajouté après la dernière phrase ; null = pas de carton (total = fin de la voix) ; type \"carte\" = carte « À retenir » sur papier (kicker, text avec \\n, 2e ligne orange, brand) au lieu du carton noir (ép. 12)"
+      "default": null,
+      "doc": "carton final ajouté après la dernière phrase, facultatif ; absent ou null = pas de carton (total = fin de la voix), le défaut depuis la refonte V2 ; un objet porte son « text », obligatoire : l'annonce de l'épisode suivant ou la règle à retenir, jamais un appel à suivre, aimer, commenter ou partager (liste noire de tools/verrou_regles.py, refusée par tools/lint_episode.py) ; after 0,3 et dur 1,6 par défaut ; type \"carte\" = carte « À retenir » sur papier (kicker, text avec \\n, 2e ligne orange, brand) au lieu du carton noir (ép. 12)"
     },
     "notes": {
       "type": "array",
@@ -1035,7 +1031,8 @@
       "params": {
         "text": {
           "type": "string",
-          "default": "FOLLOW FOR MORE!"
+          "required": true,
+          "doc": "texte du carton, écrit dans « fin » du découpage ; aucun texte par défaut (refonte V2)"
         }
       }
     },
@@ -2115,8 +2112,6 @@
     "indicator_first_s": 5.0,
     "indicator_visible_min": 0.5,
     "fil_rouge_min_plans": 4,
-    "words_min": 65,
-    "words_max": 95,
     "rate_warn": 2.7,
     "rate_max": 3.0,
     "endcard_min_s": 1.0,

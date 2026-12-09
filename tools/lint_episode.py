@@ -12,8 +12,9 @@ Ce qu'il refuse (ALERTE) :
   - indicateur absent, apparu après 5 s ou visible moins de 40 % du temps ;
   - deux courbes orange dans un graphe ; courbe pointillée sans étiquette ou tracée > 0,4 s avant elle ; deux voies orange dans une vue de dessus (une chose orange par plan) ;
   - musique hors licence Mixkit (h : aucun crédit) ou identique au dernier épisode publié ;
-  - carton final hors 1-2 s ; consigne d'envoi « send … to someone » dans le script (interdite depuis le 17/11, h) ;
-  - texte : hors 65-95 mots, > 3,0 mots/s, plus d'une bascule « but » ; check_script.py en alerte (hors accroche/durée) ;
+  - carton final hors 1-2 s, sans texte, ou qui porte une formule de la liste noire de tools/verrou_regles.py
+    (« FOLLOW FOR MORE! » compris, refonte V2) ; consigne d'envoi « send … to someone » dans le script (interdite depuis le 17/11, h) ;
+  - texte : hors du repère de mots d'un Reel (editorial/en_vigueur.json → reperes.film.mots), > 3,0 mots/s, plus d'une bascule « but » ; check_script.py en alerte (hors accroche/durée) ;
   - sous-titres : un groupe plus long que max_chars (18) ;
   - variété (h 31/10) : moins de 4 plans pas vus dans les 5 épisodes précédents (tools/plans_vus.py) ; `flip` sur
     graph/flow/phone ; roulis caméra |r| > 6° ; `tint`/`weather` inconnus ;
@@ -32,7 +33,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from decoupage_lib import ROOT, Resolver, caption_groups, convert_times, load_episode_dir, load_schema, time_events
 
 SCHEMA = load_schema()
-L = SCHEMA["lint"]
+L = dict(SCHEMA["lint"])
+# mots d'un Reel : le repère, seul endroit où il s'écrit (schema.json ne les porte plus)
+L["words_min"], L["words_max"] = json.load(open(os.path.join(ROOT, "editorial", "en_vigueur.json"), encoding="utf-8"))["reperes"]["film"]["mots"]
 PACK = os.environ.get("SOUND_PACK") or "/mnt/project-files/son/pack_v1/norm"
 
 
@@ -183,8 +186,19 @@ def check_plans(rbg, voice_end, total, dec, R):
         d = total - ends_[-1]["at"]
         if not (L["endcard_min_s"] <= d <= L["endcard_max_s"]):
             R.alert("carton", f"carton final de {d:.2f} s (entre {L['endcard_min_s']} et {L['endcard_max_s']} s)")
+        # refonte V2 : le carton ne porte jamais d'appel à suivre, aimer, commenter ou partager (R07, même liste que le texte)
+        from verrou_regles import LISTE_NOIRE
+        texte = " ".join(str(s.get(k) or "") for s in ends_ for k in ("text", "kicker", "brand")).replace("\n", " ")
+        pris = [m for m in LISTE_NOIRE if re.search(m, texte, re.I)]
+        if not texte.strip():
+            R.alert("carton", "carton final sans texte : écrire « text » dans « fin », ou \"fin\": null")
+        elif pris:
+            R.alert("carton", f"carton final « {texte.strip()} » : formule de la liste noire ({pris[0]}), R07 ; "
+                              "la fin V2 est une boucle de phrase, une question ou l'annonce de la suite (editorial/recette.md)")
+        else:
+            R.ok("carton", f"carton final de {d:.2f} s, sans formule de la liste noire")
     else:
-        R.warn("carton", "pas de carton « FOLLOW FOR MORE! »")
+        R.ok("carton", "pas de carton final (défaut V2)")
     # fil rouge
     if dec and dec.get("fil_rouge"):
         n = sum(1 for p in dec.get("plans", []) if p.get("fil"))

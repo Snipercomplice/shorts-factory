@@ -26,10 +26,18 @@ Ce que fait chaque étage, et sur quoi il s'appuie :
    - INTERDITS de la recette : question débat (Should/Do/Could you…), quiz, faute prêtée (« your hand goes for »),
      ordre en tête (Don't/Never/Stop), « Be honest », toute consigne d'envoi, phrase sans verbe (formule nominale :
      h 17/11 « pas de formules nominales/slogans »).
-   - Script entier : nombre de mots du repère en vigueur (editorial/en_vigueur.json → reperes.film, aujourd'hui
-     celui de la recette révisée du 28/11 ; avant le ménage du 8/12 ce script gardait 55-72 mots et 24-27 s, la
-     recette du 17/11), 5 phrases (hook, belief en « I », « But », reveal, geste), ≤ 18 mots par phrase,
-     au moins 2 contractions (parlé), aucune phrase sans verbe.
+   - Script entier : nombre de mots et durée du repère en vigueur (editorial/en_vigueur.json → reperes.film ; la
+     consigne donnée au modèle les lit au même endroit depuis le 9/12/2026, elle demandait encore ceux de la recette
+     du 17/11). Gabarit de la recette V2 (h 8/12/2026), nombre de phrases du repère (reperes.film.phrases) :
+     hook, croyance en « I » (le pari du spectateur), « But » (relance 1 : une information neuve, avec la preuve
+     ou suivie d'elle), question de prédiction (relance 2, finit par « ? »), payoff (le geste et son résultat),
+     et la fin en boucle : une dernière phrase s'il en reste une, sinon le payoff lui-même s'arrête pour que les
+     premiers mots du film le complètent. Les rôles se lisent sur le texte (la question, puis ce qui la suit), pas
+     sur le rang de la phrase. ≤ 18 mots par phrase, au
+     moins 2 contractions (parlé), aucune phrase sans verbe, aucune formule de la liste noire du verrou
+     (tools/verrou_regles.py LISTE_NOIRE : « follow for more », appels à s'abonner, commenter, partager).
+     Ce que ce moteur ne fait pas : la promesse de série (« Next: … ») demande un sujet accepté par h, elle
+     s'écrit à la main ; les secondes des relances se vérifient sur le film (verrou), pas sur le texte.
 3. Classement des ouvertures qui passent : l'instant où objet ET problème sont entendus (plus tôt = mieux), puis la
    longueur. Rien d'autre : sur nos 36 Reels avec balayage 3 s (calage du 18/11, scripts/moteur/CALAGE.md), la forme
    de la 1re phrase (objet, problème, enjeu, question) ne sépare pas le balayage (|rho| < 0,2) ; le moteur ne prétend
@@ -55,6 +63,9 @@ FENETRE = 2.0
 PLAGE_2S_MIN = 10       # demi-tons, calage du 18/11 (CALAGE.md)
 _REPERE = json.load(open(os.path.join(ROOT, "editorial", "en_vigueur.json"), encoding="utf-8"))["reperes"]["film"]
 (MOTS_MIN, MOTS_MAX), (DUREE_MIN, DUREE_MAX), MOTS_PHRASE_MAX = _REPERE["mots"], _REPERE["duree_s"], 18
+PHRASES_MIN, PHRASES_MAX = _REPERE["phrases"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from verrou_regles import LISTE_NOIRE  # noqa: E402  (R07 : la liste s'écrit une seule fois, dans le verrou)
 
 DANGER = re.compile(r"\b(fake|dead|died|dies|won't|wont|can't|cant|broke\w*|crack\w*|frozen|froze|stuck|smok\w*|steam\w*|"
                     r"fire|burn\w*|hot|oven|leak\w*|flat|blew|blown|sink\w*|water|stranded|stolen|steal\w*|skim\w*|"
@@ -175,8 +186,20 @@ def noter_ouverture(texte, pitch, accroche=False):
     return {"texte": texte, "portes": echecs, "notes": notes, "t_compris": round(t, 2) if t < 99 else None, "mots": n}
 
 
+def roles_v2(lignes):
+    """Rôles de la recette V2, lus sur le texte : hook, belief, puis « but » (la phrase qui commence par « But ») et
+    « preuve » jusqu'à la question de prédiction (la dernière phrase en « ? » qui a encore une phrase derrière elle),
+    « payoff » juste après elle, « fin » pour ce qui reste. None si aucune question n'est suivie d'une phrase."""
+    q = max((i for i, l in enumerate(lignes[:-1]) if i >= 2 and l.rstrip().endswith("?")), default=None)
+    if q is None:
+        return None
+    milieu = ["but" if l.lstrip().startswith("But") else "preuve" for l in lignes[2:q]]
+    return ["hook", "belief"] + milieu + ["prediction", "payoff"] + ["fin"] * (len(lignes) - q - 2)
+
+
 def noter_script(lignes, pitch):
-    """lignes = [texte, …] (5 phrases dans l'ordre hook, belief, but, reveal, geste) → (échecs, avertissements)."""
+    """lignes = [texte, …] (recette V2 : hook, croyance, « But » et preuve, question de prédiction, payoff, fin en
+    boucle facultative ; nombre de phrases du repère) → (échecs, avertissements)."""
     echecs, avert = [], []
     o = noter_ouverture(lignes[0], pitch)
     echecs += ["ouverture : " + e for e in o["portes"]]
@@ -184,8 +207,15 @@ def noter_script(lignes, pitch):
     n = len(tout.split())
     if not MOTS_MIN <= n <= MOTS_MAX:
         echecs.append(f"{n} mots (recette : {MOTS_MIN}-{MOTS_MAX})")
-    if len(lignes) != 5:
-        avert.append(f"{len(lignes)} phrases (gabarit : 5)")
+    if not PHRASES_MIN <= len(lignes) <= PHRASES_MAX:
+        avert.append(f"{len(lignes)} phrases (repère de la recette V2 : {PHRASES_MIN} ou {PHRASES_MAX})")
+    if roles_v2(lignes) is None:
+        echecs.append("aucune question de prédiction entre la croyance et le payoff (relance 2 de la recette V2 : une phrase "
+                      "qui finit par « ? », suivie de la phrase qui y répond)")
+    for motif in LISTE_NOIRE:
+        m = re.search(motif, tout, re.I)
+        if m:
+            echecs.append(f"formule de la liste noire : « {m[0]} » (R07, tools/verrou_regles.py)")
     if len(lignes) > 1 and not re.search(r"\b(I|I'm|I'd|I've|my|me)\b", lignes[1]):
         echecs.append("phrase 2 sans « I » : la croyance n'est pas avouée par la narratrice (R3)")
     if not any(l.lstrip().startswith("But") for l in lignes[1:4]):
@@ -225,12 +255,14 @@ def tons(lignes, pitch):
     """Consigne d'intonation et d'émotion par phrase (règles écrites, pas d'IA)."""
     obj = pitch["objet"]
     sortie = []
+    # gabarit V2 lu sur le texte ; un script sans question de prédiction garde les rôles de la recette du 17/11 (scripts déjà écrits)
+    ROLES = roles_v2(lignes) or ["hook", "belief", "but", "reveal", "geste"]
     for i, l in enumerate(lignes):
-        role = ["hook", "belief", "but", "reveal", "geste"][min(i, 4)]
+        role = ROLES[min(i, len(ROLES) - 1)]
         mot_pb = DANGER.search(l)
         appui = (trouve(pitch.get("probleme", []), l) or (mot_pb.group(0) if mot_pb else None) or trouve(obj, l)
                  or max(re.findall(r"[A-Za-z']+", l), key=len))
-        if role == "reveal":
+        if role in ("reveal", "payoff"):
             appui = trouve(pitch.get("reponse", []), l) or appui
         if role == "geste":     # le verbe du geste, en tête de phrase
             mots = [m for m in re.findall(r"[A-Za-z']+", l) if m.lower() not in ("then", "and", "now", "just", "so")]
@@ -240,7 +272,12 @@ def tons(lignes, pitch):
              "belief": {"emotion": "small honest confession, a self-aware smile", "eveil": "moyen", "pause_avant_s": 0.4},
              "but": {"emotion": "plain and serious, no drama", "eveil": "moyen", "pause_avant_s": 0.45},
              "reveal": {"emotion": "closer and quieter, almost confidential, the discovery", "eveil": "bas", "pause_avant_s": 0.3},
-             "geste": {"emotion": "firm and warm, telling a friend exactly what to do", "eveil": "moyen", "pause_avant_s": 0.3}}[role]
+             "geste": {"emotion": "firm and warm, telling a friend exactly what to do", "eveil": "moyen", "pause_avant_s": 0.3},
+             "preuve": {"emotion": "plain and curious, showing a friend how it works", "eveil": "moyen", "pause_avant_s": 0.3},
+             "prediction": {"emotion": "leaning in, a real question to a friend, then let it hang", "eveil": "moyen", "pause_avant_s": 0.4},
+             # la pause de prédiction de la recette V2 (0,5 à 1 s) : le silence tombe avant le payoff
+             "payoff": {"emotion": "firm and warm, the discovery told plainly, then exactly what to do", "eveil": "moyen", "pause_avant_s": 0.7},
+             "fin": {"emotion": "lighter, trailing off, left unfinished", "eveil": "bas", "pause_avant_s": 0.3}}[role]
         t.update({"fin": fin, "appui": appui.strip(".,?!")})
         sortie.append({"key": role, "text": l, "ton": t})
     return sortie
@@ -384,6 +421,26 @@ def cmd_ouvertures(a):
     return 0 if ok else 1
 
 
+def consigne_ecrire(p, ouv, n):
+    """La consigne donnée au modèle : gabarit de la recette V2, durée et mots lus dans le repère en vigueur."""
+    return (f"You write the full voice-over of a {DUREE_MIN:g}-{DUREE_MAX:g} second animated car Reel ({MOTS_MIN}-{MOTS_MAX} words, {PHRASES_MIN} or {PHRASES_MAX} sentences).\n"
+              f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}{bloc_procedes(p, [3, 4, 5])}\nStructure, in this order:\n"
+              "- hook (sentence 1): use one of the given openings word for word.\n"
+              "- belief (sentence 2): the narrator admits in \"I\" what she used to do (the common wrong move), a sentence a real person says. "
+              "The viewer would have done the same: it is their bet.\n"
+              "- but (sentence 3): starts with \"But\", one new piece of information: why that wrong move fails and what is really going on "
+              "inside the object, concrete and true to the pitch. No solution yet. A second sentence may carry the proof if the first cannot.\n"
+              "- prediction: one short question to the viewer about what happens next. It ends with \"?\" and the next sentence answers it.\n"
+              "- payoff: the real mechanism and the one gesture, said plainly, like a mechanic, ending on the visible result.\n"
+              f"- ending: the script ends as a loop. Either a last short sentence that stops halfway so that the first words of the script complete it "
+              f"(only if the script still has fewer than {PHRASES_MAX} sentences), or the payoff sentence itself ends that way. "
+              "Never ask to follow, like, comment, share, send or subscribe; never \"in conclusion\" or \"thanks for watching\".\n"
+              f"Each sentence at most {MOTS_PHRASE_MAX} words. {MOTS_MIN} to {MOTS_MAX} words in total: count them. Spoken contractions (it's, don't, you're). "
+              "No source names, no numbers that are not in the pitch.\n"
+              f"Openings to use: {json.dumps(ouv)}\nWrite {n} different scripts. Return JSON: "
+              '{"scripts": [["s1", "s2", "s3", "s4", "s5"], ...]}')
+
+
 def cmd_ecrire(a):
     p = json.load(open(a.pitch))
     if a.ouverture:
@@ -395,17 +452,7 @@ def cmd_ecrire(a):
         ouv = [c["texte"] for c in json.load(open(f))["retenues"][:3]]
         if not ouv:
             sys.exit("aucune ouverture ne passe les portes : relancer `ouvertures` ou en écrire une (--ouverture)")
-    prompt = (f"You write the full voice-over of a 24-27 second animated car Reel (55-72 words, exactly 5 sentences).\n"
-              f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}{bloc_procedes(p, [3, 4, 5])}\nStructure, one sentence each:\n"
-              "1 hook: use one of the given openings word for word.\n"
-              "2 belief: the narrator admits in \"I\" what she used to do (the common wrong move), a sentence a real person says.\n"
-              "3 but: starts with \"But\", why that wrong move fails or what's really going on (no solution yet).\n"
-              "4 reveal: the real mechanism and the one gesture, concrete and true to the pitch.\n"
-              "5 gesture: the narrator says the gesture plainly, like a mechanic, ending on the visible result.\n"
-              "Each sentence at most 18 words. 55 to 72 words in total: count them. Spoken contractions (it's, don't, you're). "
-              "No source names, no numbers that are not in the pitch.\n"
-              f"Openings to use: {json.dumps(ouv)}\nWrite {a.n} different scripts. Return JSON: "
-              '{"scripts": [["s1", "s2", "s3", "s4", "s5"], ...]}')
+    prompt = consigne_ecrire(p, ouv, a.n)
     res, ok, retour = [], [], ""
     for tour in range(a.tours):      # générer → contrôler → renvoyer les échecs au générateur (au plus a.tours fois)
         j, modele = gemini(prompt + retour, 0.9)
@@ -415,7 +462,7 @@ def cmd_ecrire(a):
             e, w = noter_script(s, p)
             nouveaux.append({"lignes": s, "echecs": e, "avertissements": w, "mots": len(" ".join(s).split()), "tour": tour + 1})
         res += nouveaux
-        ok = sorted([r for r in res if not r["echecs"]], key=lambda r: (len(r["avertissements"]), abs(r["mots"] - 65)))
+        ok = sorted([r for r in res if not r["echecs"]], key=lambda r: (len(r["avertissements"]), abs(r["mots"] - (MOTS_MIN + MOTS_MAX) / 2)))
         if ok:
             break
         retour = ("\n\nYour previous scripts failed these automatic checks; fix every one of them this time "
@@ -513,9 +560,45 @@ def test():
         ok = (not r["portes"]) == attendu
         ko += not ok
         print(("ok  " if ok else "ÉCHEC ") + ph + ("" if ok else f"  {r['portes']}"))
+    # ---- gabarit de la recette V2 (9/12/2026) : question de prédiction, liste noire, rôles, consigne lue dans le repère
+    zap = {"id": "essai_zap", "objet": ["door", "car door"], "probleme": ["bit", "zap"], "reponse": ["frame", "hold"]}
+    v2 = ["My car door bit me again this morning.",
+          "I used to blame my cheap seat covers, so I'd swap them out every winter.",
+          "But the spark isn't hiding in the seat.",
+          "It builds on me every time I slide out, and it's waiting for metal.",
+          "So what happens if my hand's already on the metal when I step out?",
+          "The charge drains away quietly, because I hold the door frame while I stand up."]
+    def verif(nom, cond, detail=""):
+        nonlocal ko
+        ko += not cond
+        print(("ok  " if cond else "ÉCHEC ") + nom + ("" if cond else f"  {detail}"))
+    e, w = noter_script(v2, zap)
+    verif(f"script au gabarit V2 ({len(' '.join(v2).split())} mots, 6 phrases) : passe sans avertissement", not e and not w, f"{e} {w}")
+    e, _ = noter_script(v2[:4] + [v2[4].rstrip("?") + "."] + v2[5:], zap)
+    verif("sans question de prédiction : refusé", any("question de prédiction" in x for x in e), e)
+    e, _ = noter_script(v2 + ["Thanks for watching."], zap)
+    verif("« Thanks for watching » en fin : refusé par la liste noire du verrou", any("liste noire" in x for x in e), e)
+    v2_5 = v2[:2] + ["But the spark isn't hiding in the seat, it builds on me every time I slide out."] + v2[4:]
+    e, w = noter_script(v2_5, zap)
+    verif(f"5 phrases ({len(' '.join(v2_5).split())} mots), le « But » porte la preuve : passe sans avertissement", not e and not w, f"{e} {w}")
+    e, w = noter_script(v2 + ["And every single winter, I forget that."], zap)
+    verif(f"7 phrases : avertissement (repère {PHRASES_MIN} ou {PHRASES_MAX})", any("repère de la recette V2" in x for x in w), w)
+    e, _ = noter_script(v2[:4] + [v2[5], v2[4]], zap)
+    verif("la question en dernière phrase, sans payoff derrière : refusé", any("question de prédiction" in x for x in e), e)
+    t = tons(v2, zap)
+    verif("rôles V2 à 6 phrases : hook, belief, but, preuve, prediction, payoff", [x["key"] for x in t] == ["hook", "belief", "but", "preuve", "prediction", "payoff"], [x["key"] for x in t])
+    verif("la pause tombe avant le payoff (0,5 à 1 s), la question finit en montant", 0.5 <= t[5]["ton"]["pause_avant_s"] <= 1.0 and t[4]["ton"]["fin"] == "montante", t[4:])
+    t5 = [x["key"] for x in tons(v2_5, zap)]
+    verif("rôles V2 à 5 phrases : hook, belief, but, prediction, payoff", t5 == ["hook", "belief", "but", "prediction", "payoff"], t5)
+    t6 = [x["key"] for x in tons(v2_5 + ["And that's how"], zap)]
+    verif("une phrase après le payoff prend le rôle « fin » (boucle)", t6 == ["hook", "belief", "but", "prediction", "payoff", "fin"], t6)
+    c = consigne_ecrire(zap, [v2[0]], 3)
+    verif(f"la consigne au modèle demande le repère ({DUREE_MIN:g}-{DUREE_MAX:g} s, {MOTS_MIN}-{MOTS_MAX} mots) et la question de prédiction",
+          f"{DUREE_MIN:g}-{DUREE_MAX:g} second" in c and f"{MOTS_MIN}-{MOTS_MAX} words, {PHRASES_MIN} or {PHRASES_MAX} sentences" in c
+          and f"{MOTS_MIN} to {MOTS_MAX} words" in c and "prediction" in c, c[:200])
     e, _ = noter_script(json.load(open(os.path.join(ROOT, "scripts/moteur/test_2026-11-18/bras_claude.json")))
                         ["scripts"]["spray_givre"], json.load(open(os.path.join(ROOT, "scripts/moteur/pitchs/spray_givre.json"))))
-    print("script spray (bras Claude) :", "passe" if not e else e)
+    print("script spray (bras Claude, gabarit du 17/11, pour mémoire) :", "passe" if not e else e)
     print(f"{ko} échec(s)")
     return 1 if ko else 0
 

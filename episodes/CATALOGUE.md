@@ -58,25 +58,44 @@ _Généré par `python3 tools/sujets.py --table` depuis `sujets/file_sujets.json
 
 | Rang | Sujet (id) | Type | S | E | D | I | H | Score | État | Raton laveur / remarque |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Put gas in a diesel? Don't turn the key (`wrongfuel`) | usure_voiture | 2 | 3 | 2 | 3 | 3 | 14 | ÉLIGIBLE | le raton se trompe de pistolet, fier, tourne la clé : fumée noire au visage (smoke) |
-| 2 | Your phone won't blow up the gas pump. Your jacket might. (`phonepump`) | danger_corps | 3 | 2 | 2 | 3 | 3 | 13 | ÉLIGIBLE | le raton cache son téléphone, fier, remonte s'asseoir, ressort, touche le pistolet : flamme et suie (smoke) |
-| 3 | Reclining your seat on a road trip is the most dangerous nap (`reclined`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 15 | ATTEND SCÈNE | scène : cabin : siège couché et ceinture qui glisse sur le ventre (sous-marinage) ; aucune scène ne le dessine (routine 3/11) |
-| 4 | Hot water on a frozen windshield: the crack you pay for (`windshield`) | usure_voiture | 2 | 3 | 3 | 3 | 3 | 15 | EN ATTENTE DE H (en_ep49_hotwater, Canvas) | Reel auto Canvas 15/11 : `essais/pare_brise/` (un plan, fissure à 2,5 s, loupe en coupe, voisine dégivrée), fiche `editorial/experiences/en_ep49_hotwater.md` |
-| 4b | Your seatbelt jams on purpose: the weight that decides (`beltlock`) | curiosite | 3 | 1 | 3 | 3 | 3 | 13 | REFUSÉ PAR H 15/11 (en_ep50_beltlock : « nulle et trop connue ») | Reel auto Canvas 15/11, test de la recette « first click » (mécanisme-découverte, 53 s) : `essais/ceinture/` (un plan continu : sangle qui s'arrête net, plongée dans le montant, enrouleur en coupe pièce par pièce, bille, norme 209, remontée), fiche `editorial/experiences/en_ep50_beltlock.md`. Distinct de l'ép. 7 (prétensionneur pyrotechnique) |
-| 4c | Flat tire? Loosen the nuts before you jack it up (`lugnuts`) | geste_utile | 3 | 3 | 3 | 3 | 3 | 15 | VALIDÉ PAR H 15/11 23:26, publication immédiate (en_ep51_lugnuts) | Reel auto Canvas 15/11, sujet choisi par h sur carte après le refus de la ceinture : `essais/ecrous/` (un plan en gros plan sur la roue : le cric lève, la roue tourne avec la clé, la caisse bouge, manuel Kia, retour en arrière, la route tient, ½ tour × 5), fiche `editorial/experiences/en_ep51_lugnuts.md` |
-| 5 | Driving with the tailgate down burns more gas (`tailgate`) | mythe_argent | 3 | 2 | 3 | 3 | 2 | 14 | ATTEND SCÈNE | scène : pickup : pickup de profil, bulle d'air qui tourne dans la benne, filets d'air, hayon qui s'ouvre (`tailgate_at`) |
-| 6 | Driving on empty is cooking your fuel pump (`lowfuel`) | usure_voiture | 2 | 3 | 3 | 2 | 2 | 13 | ATTEND SCÈNE | scène : tank : réservoir de voiture en coupe, pompe immergée qui chauffe quand le niveau baisse (`level_at`) |
-| 7 | Hazard lights in the rain make you harder to read (`hazards`) | danger_corps | 2 | 3 | 3 | 3 | 2 | 13 | ATTEND SCÈNE | scène : rear : feux de détresse orange qui clignotent des deux côtés (`hazard_at`) sous la pluie (`rain: true`) ; aucune scène ne dessine un clignotant (routine 3/11) |
-| 8 | You paid for nitrogen. Air is already 78% nitrogen. (`nitrogen`) | mythe_argent | 3 | 2 | 2 | 2 | 2 | 12 | REFUSÉ | P2 grille 9/12 < 10 |
-| 9 | Topping off after the click pays for gas you never get (`topoff`) | mythe_argent | 2 | 1 | 2 | 3 | 3 | 12 | REFUSÉ | P2 grille 8/12 < 10; P2 E = 1 < 2; P3 perte pas visible à 0 s |
+| 1 | New bulbs won't fix your headlights. The plastic is eating the light. (`cloudylights`) | danger_corps | 3 | 3 | 3 | 3 | 2 | 14 | ÉLIGIBLE | il change les ampoules, rallume, la route reste aussi sombre |
+| 2 | The seat belt cutting into your neck has a slider you've never touched. (`beltheight`) | danger_corps | 2 | 3 | 3 | 3 | 3 | 14 | ÉLIGIBLE | ceinture sous le bras, freinage sec, le haut de son corps part vers le volant |
+| 3 | Driving home with the trunk open? Close your windows. (`hatchopen`) | danger_corps | 3 | 3 | 3 | 3 | 2 | 14 | ÉLIGIBLE | il rapporte le sapin, hayon ficelé ouvert, vitres baissées « pour l'air » ; il bâille, la tête lourde, les yeux qui piquent |
+| 4 | The seat covers you just bought are sitting on an airbag. (`seatcovers`) | danger_corps | 3 | 3 | 3 | 2 | 3 | 14 | ÉLIGIBLE | il enfile ses housses neuves, fier, par-dessus l'étiquette AIRBAG du dossier ; au choc de côté, le coussin gonfle sous la housse et ne sort pas |
+| 5 | That bubble on your tire is the inside of the tire, already broken. (`sidewallbubble`) | danger_corps | 2 | 3 | 2 | 3 | 3 | 13 | ÉLIGIBLE | il monte le trottoir en se garant, voit la bosse, appuie dessus du pouce et hausse les épaules ; sur la voie rapide, le flanc lâche |
+| 6 | That chip in your windshield waited all summer. Winter is when it cracks. (`chipwinter`) | usure_voiture | 2 | 2 | 3 | 3 | 2 | 12 | ÉLIGIBLE | premier matin de gel, l'éclat devient une fissure qui traverse ; il passe d'une goutte de résine à un pare-brise neuf |
+| 7 | Your headrest isn't there for comfort. And yours is set too low. (`headrestraint`) | danger_corps | 2 | 3 | 3 | 3 | 3 | 14 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 9/12 |
+| 8 | Your feet are resting on an airbag. (`feetondash`) | danger_corps | 3 | 3 | 2 | 3 | 3 | 14 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 10/12 ; sous les portes : P6 trop proche des ép. [125] |
+| 9 | Driving on the fuel light is cooking a 500-dollar part (`lowfuel`) | usure_voiture | 2 | 3 | 3 | 2 | 3 | 13 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 7/12 |
+| 10 | Pothole ahead? Let go of the brake right before you hit it. (`pothole`) | usure_voiture | 3 | 3 | 2 | 2 | 3 | 13 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 8/12 |
+| 11 | The battery light doesn't mean your battery is dead. It means your car is about to be. (`batterylight`) | cause_cachee | 3 | 3 | 2 | 2 | 3 | 13 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 8/12 |
+| 12 | You closed your hood gently. It's only half latched. (`hoodlatch`) | danger_corps | 2 | 3 | 2 | 3 | 3 | 13 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 8/12 |
+| 13 | Your back door isn't broken. It's locked from its edge. (`childlock`) | cause_cachee | 2 | 1 | 3 | 3 | 3 | 12 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 6/12 ; sous les portes : P2 grille 9/12 < 10; P2 E = 1 < 2 |
+| 14 | Auto wipers in a car wash: the sensor that breaks them. (`carwashwipers`) | usure_voiture | 2 | 2 | 2 | 3 | 3 | 12 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.5-flash) : recalé, 8/12 ; sous les portes : P2 grille 9/12 < 10 |
+| 15 | You drive every day and your battery is still dying. (`shorttrips`) | cause_cachee | 2 | 3 | 3 | 2 | 2 | 12 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.5-flash) : recalé, 7/12 |
+| 16 | Those lines on your rear window are wires. Your scraper just cut one. (`defrosterlines`) | usure_voiture | 2 | 2 | 3 | 3 | 2 | 12 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 7/12 |
+| 17 | A steady check-engine light can wait. A flashing one can't. (`checkflash`) | cause_cachee | 2 | 3 | 3 | 2 | 2 | 12 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 9/12 |
+| 18 | Your windows take longer to defog every winter. Check behind the glovebox. (`cabinfilter`) | cause_cachee | 2 | 2 | 2 | 3 | 2 | 11 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 5/12 ; sous les portes : P2 grille 9/12 < 10; P3 perte pas visible à 0 s |
+| 19 | Your blinker isn't glitching. It's telling you a bulb is dead. (`fastblinker`) | cause_cachee | 2 | 2 | 3 | 2 | 2 | 11 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.5-flash) : recalé, 6/12 ; sous les portes : P2 grille 9/12 < 10 |
+| 20 | That puddle under your car is probably just water. Here's how to tell. (`puddle`) | cause_cachee | 2 | 2 | 3 | 2 | 2 | 11 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 6/12 ; sous les portes : P2 grille 9/12 < 10; P3 perte pas visible à 0 s |
+| 21 | Half a tank in winter isn't an old habit. It's your heater. (`halftank`) | conseil_saison | 1 | 3 | 2 | 2 | 2 | 10 | ATTEND H | lot 2026-12-09 soumis à h ; juge sujet (gemini-3.6-flash) : recalé, 6/12 ; sous les portes : P2 grille 8/12 < 10; P3 perte pas visible à 0 s |
+| 22 | Hazard lights in the rain make you harder to read (`hazards`) | danger_corps | 2 | 3 | 3 | 3 | 2 | 14 | ATTEND SCÈNE | scène : rear : feux de détresse orange qui clignotent des deux côtés (`hazard_at`) sous la pluie (`rain: true`) ; aucune scène ne dessine un clignotant (routine 3/11) |
+| 23 | Driving with the tailgate down burns more gas (`tailgate`) | mythe_argent | 3 | 2 | 3 | 3 | 2 | 13 | ATTEND SCÈNE | scène : pickup : pickup de profil, bulle d'air qui tourne dans la benne, filets d'air, hayon qui s'ouvre (`tailgate_at`) |
+| 24 | You paid for nitrogen. Air is already 78% nitrogen. (`nitrogen`) | mythe_argent | 3 | 2 | 2 | 2 | 2 | 11 | REFUSÉ | P2 grille 9/12 < 10 |
+| 25 | Reclining your seat on a road trip is the most dangerous nap (`reclined`) | danger_corps | 3 | 3 | 3 | 3 | 3 | 16 | DÉJÀ EN ÉPISODE | P7 déjà en épisode : en_ep69_reclined |
+| 26 | Hot water on a frozen windshield: the crack you pay for (`windshield`) | usure_voiture | 2 | 3 | 3 | 3 | 3 | 15 | DÉJÀ EN ÉPISODE | P7 déjà en épisode : en_ep49_hotwater |
+| 27 | Your phone won't blow up the gas pump. Your jacket might. (`phonepump`) | danger_corps | 3 | 2 | 2 | 3 | 3 | 14 | DÉJÀ EN ÉPISODE | P7 déjà en épisode : en_ep26_phonepump, en_ep55_pumpstatic |
+| 28 | Put gas in a diesel? Don't turn the key (`wrongfuel`) | usure_voiture | 2 | 3 | 2 | 3 | 3 | 14 | DÉJÀ EN ÉPISODE | P7 déjà en épisode : en_ep27_wrongfuel |
+| 29 | Your seatbelt jams on purpose: the weight that decides (`beltlock`) | curiosite | 3 | 1 | 3 | 3 | 3 | 13 | DÉJÀ EN ÉPISODE | P7 déjà en épisode : en_ep50_beltlock; P2 E = 1 < 2; P3 perte pas visible à 0 s; P4 action « None » inconnue |
+| 30 | Topping off after the click pays for gas you never get (`topoff`) | mythe_argent | 2 | 1 | 2 | 3 | 3 | 11 | DÉJÀ EN ÉPISODE | P7 déjà en épisode : en_ep38_fuelclick; P2 grille 8/12 < 10; P2 E = 1 < 2; P3 perte pas visible à 0 s |
 
 Ce que nos stats disent des types de sujets :
 
 | Type | n | % regardé médian | partages ‰ médian | bonus |
 |---|---|---|---|---|
-| usure_voiture | 2 | 59 % | 0.8 | +1 |
-| danger_corps | 11 | 52 % | 0.0 | +0 |
-| mythe_argent | 7 | 46 % | 1.3 | +1 |
+| danger_corps | 11 | 52 % | 0.0 | +1 |
+| usure_voiture | 3 | 51 % | 1.5 | +1 |
+| mythe_argent | 7 | 46 % | 1.4 | +0 |
 | curiosite | 2 | 45 % | 0.0 | +0 |
 | conseil_saison | 2 | 39 % | 0.8 | -1 |
 Instagram, dernier relevé ≥ 20 h, % = durée moyenne ÷ durée de la voix. Confiance faible (n petit, partages à l'unité) : sert à départager, jamais à imposer un sujet.

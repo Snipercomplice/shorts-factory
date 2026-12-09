@@ -18,6 +18,10 @@ Usage (appelé par tools/export.sh après l'encodage, sur Nom_Instagram.mp4) :
   et l'id du fil fabricant). Le film part chez h seulement avec ce RELECTURE.md, et ce qui a été corrigé ou la réponse
   du fabricant. Jamais relire son propre film.
   --dossier-partage DOSSIER : autre emplacement que /mnt/project-files/relectures/<nom>/ (hors projet).
+  RELECTURES=DOSSIER : autre racine que /mnt/project-files/relectures (export.sh n'a pas d'option à passer : c'est
+  ce que lit l'essai de l'export de la chaîne fixe, tools/essai_verrou.py, pour ne rien écrire dans le dossier partagé).
+  Chaîne fixe (export.sh CHAINE_FIXE=1) : le dossier donné est episodes/<id> ; son timeline.json (minutage des mots)
+  ne déclare aucun événement de la V2, le brief n'en liste donc pas. Le verdict rempli se recopie dans episodes/<id>/.
 Refonte V2 (8/12/2026) : le même fil séparé rend aussi le verdict du film que le verrou de sortie exige (R02 dessin,
 R29 barre à trois gagnants : tools/verrou_regles.py). Le dossier reçoit verdict_film_gabarit.json, avec l'empreinte
 SHA-256 du film déjà remplie ; le relecteur y écrit son nom de fil, la date et ses verdicts, et l'enregistre sous
@@ -309,7 +313,7 @@ def main():
     lire = lambda p: open(p).read() if p and os.path.exists(p) else ""
     if not a.gemini:
         nom = os.path.basename(os.path.abspath(a.dossier)) if a.dossier else os.path.splitext(os.path.basename(a.film))[0]
-        d = a.dossier_partage or a.pour_claude or os.path.join("/mnt/project-files/relectures", nom)
+        d = a.dossier_partage or a.pour_claude or os.path.join(os.environ.get("RELECTURES") or "/mnt/project-files/relectures", nom)
         os.makedirs(d, exist_ok=True)
         for f in os.listdir(d):  # matière d'une version précédente
             if f.startswith("planche_") or f in ("son.txt", "film.mp4", "verdict_film.json", "verdict_film_gabarit.json"):

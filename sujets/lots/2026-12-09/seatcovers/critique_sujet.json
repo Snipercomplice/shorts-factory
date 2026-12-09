@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "note_sur_10": 8.5,
+ "resume": "Sujet fort et très visuel : l'airbag latéral est directement intégré au dossier du siège et une housse universelle classique peut empêcher son déploiement en cas de choc.",
+ "non_examine": [
+  "Animation finale et fluidité des mouvements du raton",
+  "Design sonore du gonflage d'airbag sous la housse"
+ ],
+ "ecart_reference": "Sur des sujets de sécurité passive (type Zack D. Films), montrer l'impact mécanique au ralenti avec une coupe transversale du siège renforce drastiquement la rétention.",
+ "prevision": {
+  "pct_regarde": 54,
+  "partages_pm": 2.1
+ },
+ "p0": [],
+ "p1": [
+  {
+   "plan": 1,
+   "probleme": "Pas d'étude chiffrée citée sur le pourcentage de conducteurs utilisant des housses non compatibles.",
+   "correction": "Mentionner la profusion de housses universelles vendues en rayon auto sans fente d'airbag certifiée pour appuyer l'ampleur du problème.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 3,
+  "D": 3,
+  "I": 3,
+  "H": 3,
+  "total": 11
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "Visuellement percutant : on voit immédiatement le danger d'étouffer un airbag latéral sous une housse de siège neuve."
+ },
+ "fausse_intuition": "Une housse de siège protège le tissu sans aucun effet sur la sécurité de la voiture.",
+ "destinataire": "Un proche qui vient d'installer des housses neuves pour protéger ses sièges (enfants, chien, cadeau de Noël).",
+ "meilleur_angle": "Montrer en coupe la couture spécifique 'Airbag' qui doit se déchirer à l'impact, opposée à une housse standard universelle trop solide.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:13:44Z"
+ }
+}

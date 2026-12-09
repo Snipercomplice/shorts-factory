@@ -1,13 +1,38 @@
 #!/usr/bin/env python3
-"""Fond sonore « documentaire » + bruitages, pour n'importe quel épisode (tout est synthétisé, sans droits).
-Même synthèse que les sound_v3.py des épisodes 1 et 2 ; les repères viennent de sound.json,
-écrit par build.mjs à partir de episode.json (transitions, chapitres, mots qui surgissent, « sound.cues »).
-Usage : python3 sound.py build/<épisode>/sound.json musique.wav sfx.wav
-Pack son (fichiers libres de droits, /mnt/project-files/son/pack_v1/norm ou SOUND_PACK=…) : si « sound.music.file »
-est donné, la musique vient du pack, calée pour que son pic (peak_in_file, s) tombe sur peak_at (s, ou mot résolu
-par build.mjs) ; chaque repère peut nommer un « file » du pack, sinon la banque (« sound.bank ») choisit un fichier
-par type de bruitage en alternant ; sans pack, tout reste synthétisé comme avant. Écrit aussi credits.txt (CC BY)."""
-import sys, json, os, numpy as np, soundfile as sf
+"""Musique et bruitages d'un épisode de la chaîne fixe (studio/produce.sh). Les repères viennent de sound.json, écrit
+par build.mjs à partir de episode.json (transitions, chapitres, mots qui surgissent, « sound.cues »).
+Usage : python3 studio/sound.py build/<épisode>/sound.json musique.wav sfx.wav
+        python3 studio/sound.py --essai        # studio/essai_sound.py : les deux modes, les refus, le silence mesuré
+
+Deux modes (refonte V2, 9/12/2026 ; même interrupteur que tools/export.sh et tools/son_canvas.py) :
+  Reel (défaut) : tout son est un enregistrement du pack (Mixkit, /mnt/project-files/son/pack_v1/norm ou SOUND_PACK=…).
+    La musique (« sound.music.file ») est obligatoire et ne joue que sous le hook : pleine jusqu'au début du fondu,
+    demi-cosinus, puis zéro exact (tools/son_canvas.py enveloppe_hook ; secondes lues dans editorial/en_vigueur.json →
+    reperes.film.fenetres, R12). Un épisode peut écrire « out_at » et « out_fade » (s) : ils doivent tenir dans ces
+    fenêtres, sinon refus. Refusés aussi : la nappe synthétisée, un bruitage sans fichier du pack (il serait
+    synthétisé), un fichier « maison_ » (synthèse de tools/sfx_maison.py). h 3/12 : ni film sans musique enregistrée
+    ni son de synthèse.
+  HORS_REEL=1 (aperçu, épreuve, vidéo hors Reels) : comme avant la V2. Sans pack ou sans « sound.music.file », nappe et
+    bruitages synthétisés ; « out_at » et « out_fade » libres ; rien de ce mode ne sort comme Reel (pas de reçu).
+Pack son : la musique est calée pour que son pic (peak_in_file, s) tombe sur peak_at (s, ou mot résolu par build.mjs) ;
+chaque repère peut nommer un « file » du pack, sinon la banque (« sound.bank ») choisit un fichier par type de bruitage
+en alternant. Écrit aussi credits.txt (CC BY). Ce que ce script ne vérifie pas : la durée et la place d'un sting au
+payoff (R12 le mesure sur les films Canvas, pas sur la chaîne fixe, qui est en réserve)."""
+import sys, json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if sys.argv[1:2] == ["--essai"]:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import essai_sound
+    sys.exit(essai_sound.main())
+import numpy as np, soundfile as sf
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import son_canvas   # fenêtres de la musique et enveloppe du hook : écrites une seule fois
+
+HORS_REEL = os.environ.get("HORS_REEL") == "1"
+def refus(quoi):
+    sys.exit(f"studio/sound.py : {quoi}. Un Reel ne sort ni sans musique enregistrée sous le hook ni avec un son de "
+             "synthèse (h 3/12, R12). Aperçu ou vidéo hors Reels : HORS_REEL=1.")
 
 SND = json.load(open(sys.argv[1]))
 DUR = SND["total"]
@@ -87,6 +112,9 @@ def load(name, dur=None, tail=False):
     pour un riser dont l'énergie est à la fin) avec fondu de sortie de 0,25 s."""
     f = os.path.join(PACK, name if name.endswith(".wav") else name + ".wav")
     if not os.path.isfile(f) and PACK2: f = os.path.join(PACK2, os.path.basename(f))
+    if not os.path.isfile(f): sys.exit(f"studio/sound.py : « {name} » introuvable dans le pack son ({PACK})")
+    if not HORS_REEL and os.path.basename(f).startswith("maison_"):
+        refus(f"« {os.path.basename(f)} » est un bruitage de synthèse maison (tools/sfx_maison.py)")
     x, sr = sf.read(f, dtype="float32"); x = x.mean(1) if x.ndim > 1 else x
     if sr != SR: x = np.interp(np.arange(int(len(x) * SR / sr)) / SR, np.arange(len(x)) / sr, x).astype(np.float32)
     if dur:
@@ -112,8 +140,22 @@ if PACK and MUS.get("file"):
             music[d0:d1] = 0.0
             if d0 - r >= 0: music[d0 - r:d0] *= np.linspace(1, 0, r)
             if d1 + r <= N: music[d1:d1 + r] *= np.linspace(0, 1, r)
+    HOOK = None   # (début du fondu, silence) : toujours dans un Reel, sur demande (out_at) hors Reel
+    if not HORS_REEL or MUS.get("out_at") is not None:
+        fen = son_canvas.fenetres(); h0, h1 = fen["musique_fondu_debut"], fen["musique_silence"]
+        o0 = float(MUS.get("out_at", h0)); of = float(MUS.get("out_fade", h1 - o0))
+        if of <= 0: sys.exit(f"studio/sound.py : out_fade {of:g} s, il faut une durée de fondu positive")
+        if not HORS_REEL and (o0 < h0 - 1e-6 or o0 + of > h1 + 1e-6):
+            refus(f"musique : out_at {o0:g} s et out_fade {of:g} s sortent de R12 (pleine jusqu'à {h0:g} s, silence à "
+                  f"{h1:g} s au plus tard : editorial/en_vigueur.json → reperes.film.fenetres)")
+        music *= son_canvas.enveloppe_hook(N, SR, entree=0, t0=o0, t1=o0 + of)
+        HOOK = (o0, o0 + of)
     music /= np.max(np.abs(music)) + 1e-9
 else:
+    if not HORS_REEL:
+        refus("pas de musique enregistrée (« sound.music.file » et pack son : SOUND_PACK ou "
+              "/mnt/project-files/son/pack_v1/norm) ; la nappe synthétisée ne sort pas")
+    HOOK = None
     music = synth_music()
 
 # ---------------- bruitages
@@ -175,6 +217,8 @@ for c in SND["cues"]:
     if name and PACK:
         x = load(name, c.get("dur"), tail=(c["sfx"] in TAIL or c.get("align") == "end"))
     else:
+        if not HORS_REEL:
+            refus(f"bruitage « {c['sfx']} » à {c['at']:.1f} s sans enregistrement du pack (il serait synthétisé)")
         make = SFX[c["sfx"]]
         x = make(c["dur"]) if "dur" in c else make()
     s = int(max(0.0, c["at"]) * SR)
@@ -196,4 +240,5 @@ if creds and USED:
         if e and e.get("credit"): lines.append(e["credit"])
         elif e: lines.append(f"{f} : {e.get('author', '?')}, {e.get('license', '?')} (crédit non requis)")
     with open(os.path.join(os.path.dirname(sys.argv[2]), "credits.txt"), "w") as fh: fh.write("\n".join(dict.fromkeys(lines)) + "\n")
-print("ok", round(DUR, 2), len(SND["cues"]), "bruitages", "pack " + PACK if PACK else "synthèse")
+print("ok", round(DUR, 2), len(SND["cues"]), "bruitages", "pack " + PACK if PACK else "synthèse",
+      "| hors Reel" if HORS_REEL else "| Reel", f"| musique pleine jusqu'à {HOOK[0]:g} s, silence à {HOOK[1]:g} s" if HOOK else "| musique tout du long")

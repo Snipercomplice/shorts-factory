@@ -12,6 +12,9 @@ accords de h, le reçu, le rythme (une sortie par jour de Bruxelles), la baisse 
 tournée à blanc : les trois outils de publication (instagram_publish.py, facebook_publish.py, youtube_uploadpost.py)
 sont lancés pour de bon sur un dépôt de synthèse, sans réseau, sur un épisode hors créneau, un deuxième du jour et
 une promesse non tenue : aucun ne publie, et le motif s'écrit dans statut.json.
+Export de la chaîne fixe (en réserve) : tools/export.sh CHAINE_FIXE=1 est lancé pour de bon sur un clip de 2 s ; un
+épisode non nommé dans config → verrou_sortie.chaine_fixe n'est pas encodé, un épisode nommé l'est sans reçu, sa
+relecture est préparée (RELECTURES pointe sur un dossier temporaire) et il ne sort qu'avec le verdict du film.
 L'essai lit les vraies règles, les vrais repères (editorial/en_vigueur.json) et la vraie config : une règle ajoutée
 sans cas ici fait échouer l'essai (« règle sans cas »). Rien n'est écrit dans le dépôt.
 Dépendances : ffmpeg, numpy (comme tools/attention.py).
@@ -317,6 +320,63 @@ def tournee_a_blanc(base, tmp, commun, dire):
                  [(r.stdout + r.stderr).strip()[-300:]])
 
 
+def export_chaine_fixe(base, tmp, commun, dire):
+    """tools/export.sh CHAINE_FIXE=1, lancé pour de bon sur un dépôt de synthèse : un épisode non nommé dans la config
+    n'est pas encodé ; un épisode nommé l'est, sans reçu d'export, sa relecture est préparée, et le verdict rendu sur
+    cet export le laisse passer la sortie."""
+    import glob, subprocess
+    print("-- export de la chaîne fixe (tools/export.sh CHAINE_FIXE=1, encodage réel d'un clip de 2 s)")
+    c = Copie(base, os.path.join(tmp, "fixe"), commun)
+    t = os.path.join(c.racine, "tools")
+    os.makedirs(t)
+    for f in glob.glob(os.path.join(ICI, "*.py")) + [os.path.join(ICI, "export.sh")]:
+        shutil.copy(f, t)
+    clip, son = os.path.join(tmp, "fixe_muet.mp4"), os.path.join(tmp, "fixe_mix.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=270x480:rate=30:duration=2", "-pix_fmt", "yuv420p", clip], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=330:duration=2", son], check=True)
+    eid = "en_ep143_fixe"
+    c.episode(eid, statut(essai=None, controle=None, publish_at="2026-12-11T17:00:00Z"),
+              json.load(open(os.path.join(c.E, "publication.json"), encoding="utf-8")))
+    ep, out = os.path.join(c.racine, "episodes", eid), os.path.join(c.racine, "exports", eid)
+    ecrire(os.path.join(ep, "images/couverture.jpg"), b"couverture")
+    ecrire(os.path.join(ep, "CONTROLE.md"), "Fil fabricant : fil-fabrication\n")
+    ecrire(os.path.join(ep, "timeline.json"), {"lines": [{"start": 0.0, "end": 1.8}]})   # minutage de la chaîne fixe : aucun événement V2
+    relectures = os.path.join(tmp, "relectures")
+    base_env = {k: v for k, v in os.environ.items() if k not in ("SANS_VERROU", "HORS_REEL", "ACCORD_H", "ATTENTION_OK", "CHAINE_FIXE", "DEBRUIT")}
+
+    def lancer(env, *args):
+        r = subprocess.run(["bash", os.path.join(t, "export.sh"), clip, son, "Fixe", out, *args], capture_output=True, text=True,
+                           env={**base_env, "RELECTURES": relectures, **env}, cwd=c.racine, timeout=300)
+        return r.returncode, (r.stdout + r.stderr).strip()
+
+    mp4 = lambda: sorted(os.path.basename(f) for f in glob.glob(os.path.join(out, "*.mp4")))
+    code, msg = lancer({"SANS_VERROU": "Shorts EN à voix, format en réserve (studio)"})
+    dire(code != 0 and not mp4(), "ancien appel de studio/produce.sh (SANS_VERROU sans dossier ni accord) : rien n'est encodé", set(), [msg[-300:]])
+    code, msg = lancer({"CHAINE_FIXE": "1"}, ep)
+    dire(code != 0 and "CHAÎNE FIXE refusée" in msg and not mp4(), "épisode non nommé dans la config : export refusé, rien n'est encodé", set(), [msg[-300:]])
+    jmod(os.path.join(c.racine, "config/publication.json"), lambda d: d["verrou_sortie"].update(chaine_fixe=[eid]))
+    code, msg = lancer({"CHAINE_FIXE": "1"})
+    dire(code != 0 and not mp4(), "épisode nommé mais dossier de l'épisode non donné : export refusé", set(), [msg[-300:]])
+    code, msg = lancer({"CHAINE_FIXE": "1"}, ep)
+    attendu = ["Fixe_Instagram.mp4", "Fixe_Snapchat.mp4", "Fixe_TikTok.mp4", "Fixe_YouTube_60fps.mp4"]
+    dire(code == 0 and mp4() == attendu and not os.path.exists(os.path.join(ep, V.RECU)),
+         "épisode nommé dans la config : quatre exports, pas de reçu d'export", set(), [msg[-300:]])
+    gab = os.path.join(relectures, eid, "verdict_film_gabarit.json")
+    g = json.load(open(gab, encoding="utf-8")) if os.path.isfile(gab) else {}
+    lie = bool(mp4()) and g.get("fichiers") == {"Fixe_Instagram.mp4": V.sha256(os.path.join(out, "Fixe_Instagram.mp4"))}
+    dire(lie and os.path.isfile(os.path.join(relectures, eid, "BRIEF.md")),
+         "la relecture séparée est préparée, gabarit du verdict lié à l'export par son empreinte", set(), [msg[-300:]])
+    m = V.refus_sortie(ep, None, c.racine)
+    dire(_regles_du_refus(m) == {"R02", "R29"}, "sans verdict du film, l'épisode encodé ne sort pas", {"R02", "R29"}, m)
+    if lie:
+        g.update(fil="fil-relecteur", date="2026-12-10T12:00Z",
+                 verdicts={"R02": "au niveau", "R29": {"gagnants": ["pince", "garage", "buee"], "image": "au niveau", "son": "au niveau", "rythme": "au niveau"}})
+        ecrire(os.path.join(ep, "verdict_film.json"), g)
+        m = V.refus_sortie(ep, None, c.racine)
+        dire(m == [], "verdict rendu par un fil séparé sur cet export : l'épisode passe la sortie", set(), m)
+    dire(not os.path.isdir("/mnt/project-files/relectures/" + eid), "rien n'est écrit dans le dossier partagé des relectures", set(), [])
+
+
 def _regles_du_refus(manque):
     return {re.match(r"(R\d\d|reçu|rythme)", m)[1] if re.match(r"(R\d\d|reçu|rythme)", m) else m for m in manque}
 
@@ -383,6 +443,10 @@ def main():
         m = V.refus_sortie(ep, None, c.racine)
         dire(m == [], "épisode de la chaîne fixe nommé dans la config, verdict du film lié à son export : part", set(), m)
 
+        dire(V.chaine_fixe("en_ep143_fixe", c.racine)[0] and not V.chaine_fixe("en_ep144_autre", c.racine)[0] and not V.chaine_fixe("", c.racine)[0],
+             "chaine_fixe() : vrai pour l'épisode nommé, faux pour un autre et pour un id vide", set(), [])
+
+        export_chaine_fixe(base, tmp, commun, dire)
         tournee_a_blanc(base, tmp, commun, dire)
 
     ids = {r["id"] for r in V.regles()}

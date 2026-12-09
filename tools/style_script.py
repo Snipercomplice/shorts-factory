@@ -10,7 +10,7 @@ Mesures (repères tirés de 65 Reels d'autres comptes transcrits le 6/12, recher
   - phrases de 3 mots ou moins : au plus 10 % (eux 11-14 %, nous jusqu'à 30 %) ;
   - écart-type de la longueur des phrases : au moins 4 mots (eux 4,5-4,8, nous 3,0) ;
   - mots du script : contre le repère de editorial/en_vigueur.json → reperes.film (recette V2 : le seul endroit où ce
-    nombre s'écrit ; l'ancien repère 120-180 mots pour 40-60 s est retiré) ; c'est le verrou qui bloque (R31) ;
+    nombre s'écrit ; l'ancien repère des Shorts longs à voix est retiré) ; c'est le verrou qui bloque (R31) ;
   - part de phrases ouvertes par un lien de cause (so, but, because, now, then, and, when, until, if) : affichée, sans seuil ;
   - liste noire de tics (0 occurrence) : « right? », « anyone would », « here's the thing », « it's not X, it's Y »,
     fragments « Same X. », adjectifs en trois séparés par des virgules ;

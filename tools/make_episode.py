@@ -4,7 +4,8 @@
 
 Lit script.json, timeline.json, words.json et decoupage.json dans le dossier de l'épisode ; écrit episode.json avec
 toute la partie fixe (thème, sous-titres seuls, grain, son sobre, banque de souffles, musique calée sur le pic,
-carton « FOLLOW FOR MORE! », ambiance) et traduit les heures « ligne:mot±s » en renvois aux mots réels.
+ambiance) et traduit les heures « ligne:mot±s » en renvois aux mots réels. Carton final : aucun par défaut depuis
+la refonte V2 (9/12/2026) ; « fin » du découpage en ajoute un, avec son « text » obligatoire.
 Format et règles : studio/flat2d/SCENES.md ; paramètres et défauts : studio/flat2d/schema.json.
 Ne vérifie que la syntaxe : lancer ensuite tools/lint_episode.py (mots, trous, indicateur, musique, texte)."""
 import argparse, copy, json, os, sys
@@ -106,12 +107,15 @@ def make(ep_dir):
 
     # ---- carton final
     last = timeline["lines"][-1]
-    fin = dec.get("fin", schema["top"]["fin"]["default"]) if "fin" in dec else schema["top"]["fin"]["default"]
+    fin = dec.get("fin", schema["top"]["fin"]["default"])   # défaut du schéma : null, pas de carton (refonte V2)
     total = None
     if fin:
+        if not isinstance(fin, dict) or not str(fin.get("text") or "").strip():
+            raise SystemExit("fin : « text » manquant. Un carton final porte son texte (annonce de la suite, règle à "
+                             "retenir) ; sans carton, écrire \"fin\": null ou ne rien écrire (studio/flat2d/SCENES.md).")
         after, dur = fin.get("after", 0.3), fin.get("dur", 1.6)
         card = {"at": {"line": last["key"], "end": True, "offset": after}, "kind": "endcard",
-                "text": fin.get("text", "FOLLOW FOR MORE!"), "cam": [{"at": 0, "x": 540, "y": 960, "s": 1.0}]}
+                "text": fin["text"], "cam": [{"at": 0, "x": 540, "y": 960, "s": 1.0}]}
         if fin.get("type") == "carte":   # carte « À retenir » sur papier (ép. 12) au lieu du carton noir
             card.update({"carte": True, **{k: fin[k] for k in ("kicker", "brand") if k in fin}})
         plans.append(card)

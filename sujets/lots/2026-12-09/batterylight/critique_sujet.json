@@ -1,0 +1,56 @@
+{
+ "ok": false,
+ "note_sur_10": 6.5,
+ "resume": "Sujet pertinent et bien incarné par le raton, mais le score de la grille (8/12) est sous le seuil requis de 10 en raison d'un manque de chiffre choc sur l'autonomie restante.",
+ "non_examine": [
+  "Rendu final de l'animation 2D",
+  "Jeu de voix du raton et bruitages"
+ ],
+ "ecart_reference": "Les Shorts viraux (comme Zack D. Films ou Kurzgesagt) utilisent un élément visuel de compte à rebours très explicite à l'écran pour rendre l'urgence immédiatement mesurable sans parole.",
+ "prevision": {
+  "pct_regarde": 42,
+  "partages_pm": 0.8
+ },
+ "p0": [
+  {
+   "plan": 0,
+   "probleme": "Score total S+E+D+I égal à 8/12, inférieur au seuil exigé de 10.",
+   "correction": "Reformuler l'angle pour dramatiser la fausse croyance et l'urgence visuelle (ex: poser d'emblée la batterie comme une pile de montre qui se vide à vue d'œil).",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 8/12",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 0,
+   "probleme": "Absence de donnée chiffrée sur le temps/distance restant avant la coupure moteur.",
+   "correction": "Mentiorner un ordre de grandeur d'expert (ex: '15 à 30 minutes d'autonomie') pour ancrer l'enjeu dans un chiffre concret.",
+   "cible": "sujet"
+  }
+ ],
+ "grille": {
+  "S": 2,
+  "E": 2,
+  "D": 2,
+  "I": 2,
+  "H": 3,
+  "total": 8
+ },
+ "tests": {
+  "montrer_telephone": true,
+  "raton_paie": true,
+  "pourquoi": "Le raton paie clairement son erreur en se retrouvant bloqué au milieu de la circulation, mais le sujet manque d'un chiffre choc pour déclencher un fort taux de partage."
+ },
+ "fausse_intuition": "Penser que le voyant batterie signifie simplement que la batterie est usée, mais que tant que le moteur tourne, l'alternateur prend le relais et qu'on peut attendre le week-end.",
+ "destinataire": "Un proche qui continue de rouler depuis plusieurs jours avec le voyant batterie rouge allumé sur son tableau de bord.",
+ "meilleur_angle": "Traiter le voyant batterie non pas comme un simple témoin d'avertissement, mais comme le déclenchement d'un compte à rebours d'autonomie ultime (15 minutes avant coupure totale de la voiture).",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:15:32Z"
+ }
+}

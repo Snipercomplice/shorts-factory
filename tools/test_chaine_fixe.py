@@ -5,8 +5,13 @@
 Partie lint (sans rendu, ~10 s) : à partir de episodes/en_ep10_abs, on casse volontairement le découpage ou la voix
 et on vérifie que make_episode/lint_episode refusent avec la bonne catégorie :
   mot absent · trou de 6 s sans changement · deux courbes orange · paramètre inconnu (faute de frappe) · scène inconnue
-  · blanc de 2 s dans la voix (ép. 4) · musique CC BY (crédit interdit) · indicateur absent · carton trop long.
-Et le cas sain : l'ép. 10 passe (0 alerte) et make_episode redonne exactement le même rendu (episode.js identique).
+  · blanc de 2 s dans la voix (ép. 4) · musique CC BY (crédit interdit) · indicateur absent · carton trop long
+  · carton « FOLLOW FOR MORE! » (refonte V2) · « fin » sans texte.
+Un cas ne compte que sur une ligne ALERTE de sa catégorie, ou sur un refus de make_episode : l'ép. 10 a deux alertes à
+lui depuis que la recette interdit sa consigne d'envoi (17/11) et son carton (V2), elles ne valident plus aucun cas.
+Les cas de licence lisent un pack de trois lignes écrit par le test (SOUND_PACK) : ils tournent sans le vrai pack.
+Le cas de référence : l'ép. 10, publié avant la V2, rend ces deux alertes et aucune autre ; un découpage sans « fin »
+ne porte aucun carton ; make_episode redonne exactement le même rendu (episode.js identique).
 Partie qa (--qa) : clips synthétiques tirés de l'export de l'ép. 10 : écran noir de 0,5 s au milieu (écran vide des
 shaders, 24/10), image figée 2,5 s, son à −20 LUFS, vidéo plus courte que la voix, mauvais format ; chacun doit être
 refusé par qa_video.py, et l'export réel de l'ép. 10 accepté."""
@@ -19,8 +24,28 @@ PY = sys.executable
 fails = 0
 
 
+def pack_essai():
+    """Pack de trois lignes pour les cas de licence : credits.json à côté d'un dossier norm vide."""
+    d = tempfile.mkdtemp(prefix="pack_")
+    os.makedirs(os.path.join(d, "norm"))
+    ref = json.load(open(os.path.join(REF, "decoupage.json"), encoding="utf-8"))["son"]["music"]["file"]
+    json.dump({"files": {ref + ".wav": {"license": "Mixkit Stock Music Free License", "author": "Mixkit"},
+                         "music_mk871_fright_night_19-64s.wav": {"license": "Mixkit Stock Music Free License", "author": "Mixkit"},
+                         "music_1_steel_and_seething.wav": {"license": "CC BY 4.0", "author": "Kevin MacLeod"}}},
+              open(os.path.join(d, "credits.json"), "w", encoding="utf-8"))
+    return os.path.join(d, "norm")
+
+
+ENV = dict(os.environ, SOUND_PACK=pack_essai())
+
+
 def run(args, **kw):
-    return subprocess.run(args, capture_output=True, text=True, cwd=ROOT, **kw)
+    return subprocess.run(args, capture_output=True, text=True, cwd=ROOT, env=ENV, **kw)
+
+
+def alertes(out):
+    """Catégories des lignes ALERTE d'une sortie de lint_episode (« ALERTE    carton : … » → carton)."""
+    return [l.split("ALERTE", 1)[1].split(":", 1)[0].strip() for l in out.splitlines() if l.lstrip().startswith("ALERTE")]
 
 
 def expect(name, ok, detail=""):
@@ -38,11 +63,13 @@ def lint_case(name, mutate, category, want_alert=True):
     mutate(ep)
     r = run([PY, os.path.join(TOOLS, "make_episode.py"), ep])
     out = r.stdout + r.stderr
-    if r.returncode == 0:
+    refus_make = r.returncode != 0
+    if not refus_make:
         r = run([PY, os.path.join(TOOLS, "lint_episode.py"), ep, "--no-script"])
         out += r.stdout + r.stderr
-    hit = any(("ALERTE" in l and category in l) for l in out.splitlines()) or (r.returncode != 0 and category in out)
-    expect(name, hit == want_alert, out.strip().splitlines()[-1] if out.strip() else "pas de sortie")
+    hit = category in alertes(out) or (refus_make and category in out)
+    vues = [l.strip() for l in out.splitlines() if category in l]
+    expect(name, hit == want_alert, (vues or out.strip().splitlines() or ["pas de sortie"])[-1][:200])
     shutil.rmtree(d, ignore_errors=True)
 
 
@@ -88,7 +115,27 @@ def test_lint():
     lint_case("blanc de 2 s dans la voix", blank, "silence")
     lint_case("musique CC BY (Kevin MacLeod)", edit_dec(lambda d: d["son"]["music"].__setitem__("file", "music_1_steel_and_seething")), "musique")
     lint_case("indicateur absent", edit_dec(lambda d: d.pop("indicateur")), "indicateur")
-    lint_case("carton final de 3 s", edit_dec(lambda d: d["fin"].__setitem__("dur", 3.0)), "carton")
+    suite = {"text": "NEXT: THE PEDAL THAT KICKS BACK.", "after": 0.3, "dur": 1.6}   # carton permis : l'annonce de la suite
+    lint_case("carton final de 3 s", edit_dec(lambda d: d.__setitem__("fin", dict(suite, dur=3.0))), "carton")
+    lint_case("carton « FOLLOW FOR MORE! » (refonte V2)", lambda ep: None, "carton")
+    lint_case("carton qui annonce la suite, 1,6 s : accepté", edit_dec(lambda d: d.__setitem__("fin", dict(suite))), "carton", want_alert=False)
+    lint_case("« fin » sans texte : make_episode refuse", edit_dec(lambda d: d.__setitem__("fin", {"after": 0.3, "dur": 1.6})), "« text » manquant")
+
+    def sans_fin():
+        d = tempfile.mkdtemp(prefix="fin_"); ep = os.path.join(d, "en_ep10_abs")
+        shutil.copytree(REF, ep, ignore=shutil.ignore_patterns("*.mp3"))
+        edit_dec(lambda x: x.pop("fin"))(ep)
+        r = run([PY, os.path.join(TOOLS, "make_episode.py"), ep])
+        e = json.load(open(os.path.join(ep, "episode.json"), encoding="utf-8")) if r.returncode == 0 else {}
+        cartons = [x for x in (e.get("background") or {}).get("shots", []) if x.get("kind") == "endcard"]
+        tl = json.load(open(os.path.join(ep, "timeline.json"), encoding="utf-8"))
+        expect("sans « fin » : aucun carton, le film finit avec la voix",
+               r.returncode == 0 and not cartons and "total" not in e, (r.stderr.strip() or json.dumps({"cartons": len(cartons), "total": e.get("total")}))[-200:])
+        r = run([PY, os.path.join(TOOLS, "lint_episode.py"), ep, "--no-script"])
+        expect("sans « fin » : lint_episode ne réclame plus de carton", "carton" not in alertes(r.stdout) and "ATTENTION carton" not in r.stdout,
+               next((l.strip() for l in r.stdout.splitlines() if "carton" in l), "aucune ligne carton"))
+        shutil.rmtree(d, ignore_errors=True)
+    sans_fin()
     lint_case("heure illisible (« hook slam »)", edit_dec(lambda d: d["plans"][1].__setitem__("at", "hook slam")), "heure")
 
     # 30/10 : une musique Mixkit ajoutée le 30/10 passe ; silence_before_pic donne duck_at dans episode.json
@@ -108,9 +155,11 @@ def test_lint():
         shutil.rmtree(d, ignore_errors=True)
     duck_case()
 
-    print("lint_episode : cas sain")
+    print("lint_episode : cas de référence")
     r = run([PY, os.path.join(TOOLS, "lint_episode.py"), REF, "--no-script"])
-    expect("ép. 10 : 0 alerte", r.returncode == 0, r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr)
+    # l'ép. 10 a été publié le 30/10 avec ce que la recette interdit depuis : sa consigne d'envoi (17/11) et son carton (V2)
+    expect("ép. 10 (publié avant la V2) : deux alertes, son carton et sa consigne d'envoi, aucune autre",
+           sorted(alertes(r.stdout)) == ["carton", "texte"], ", ".join(alertes(r.stdout)) or r.stderr.strip()[-200:])
     # make_episode redonne le même rendu : on compare le build (episode.js) avant/après
     d = tempfile.mkdtemp(prefix="same_")
     ep = os.path.join(d, "en_ep10_abs"); shutil.copytree(REF, ep, ignore=shutil.ignore_patterns("*.mp3"))
