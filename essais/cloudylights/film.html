@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- Reel « les phares ternis » (en_ep144_cloudylights), deuxième pilote de la V2, premier en Canvas.
+     ÉTAT au 9/12/2026 : image d'ouverture du pitch (étape 2 de editorial/recette.md), pas encore de film. Rien d'autre n'est
+     dessiné avant « ok ép. » de h.
+     Le lieu : une allée devant une maison, la nuit, fin d'automne. La caméra est au ras du sol devant la berline crème, serrée
+     sur un phare. L'optique en plastique est jaunie et voilée : l'ampoule neuve brille derrière, le plastique s'allume comme
+     une lanterne, et presque rien n'en sort. Par terre, dans la lueur, la boîte des ampoules neuves et l'ancienne ampoule.
+     Source : AAA, « Headlamp Lens Deterioration », décembre 2018 (ampoules neuves derrière les optiques de deux berlines de
+     2007 : 22 % de la lumière en feux de croisement ; lumière « extremely diffuse », presque sans coupure).
+     Image clé : node tools/rendu_html.mjs essais/cloudylights/film.html /tmp/x.mp4 --frames 0.8 --out essais/cloudylights/cles
+     Variantes : --set NOTXT=1 (sans le texte du hook, pour la lecture à l'aveugle) ; --set NET=1 (optique neuve, pour comparer). -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+window.DUR = 3;
+const NOTXT = !!window.NOTXT, NET = !!window.NET;
+const LX = 600, LY = 930;                          // centre du phare à l'écran
+const BX = 70, BY = -18;                           // l'ampoule, dans le repère du phare
+const calque = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const sur = (c, f) => { const g0 = g; g = c.getContext('2d'); f(); g = g0; };
+
+// ------------------------------------------------------------------ le fond : la rue, loin, floue (dessiné une fois)
+let FOND = null;
+function fond() {
+  if (FOND) return FOND;
+  const c = calque(1080, 800);
+  sur(c, () => {
+    g.fillStyle = lin(0, 0, 0, 800, [[0, '#04070c'], [0.5, '#09101a'], [1, '#141f2e']]); g.fillRect(0, 0, 1080, 800);
+    for (let i = 0; i < 46; i++) { g.fillStyle = `rgba(205,218,240,${0.08 + 0.26 * rnd(i + 9)})`; g.fillRect(rnd(i) * 1080, rnd(i + 50) * 430, 2, 2); }
+    const nuit = '#070c14';
+    // haie et maisons
+    g.fillStyle = nuit;
+    g.beginPath(); g.moveTo(20, 700); g.lineTo(20, 520); g.lineTo(190, 428); g.lineTo(360, 520); g.lineTo(360, 700); g.fill();        // maison de gauche
+    g.fillRect(250, 452, 30, 60);                                                                                                       // cheminée
+    g.beginPath(); g.moveTo(742, 700); g.lineTo(742, 548); g.lineTo(880, 470); g.lineTo(1030, 548); g.lineTo(1030, 700); g.fill();    // maison de droite
+    for (let x = -20; x < 1100; x += 26) { g.beginPath(); g.arc(x, 668 + 10 * rnd(x), 26 + 12 * rnd(x + 3), 0, TAU); g.fill(); }       // haie
+    // fenêtres : deux allumées, une éteinte
+    const fen = (x, y, w, h, a) => { g.fillStyle = a ? `rgba(236,178,96,${a})` : '#0d1622'; g.fillRect(x, y, w, h); g.fillStyle = nuit; g.fillRect(x + w / 2 - 2, y, 4, h); g.fillRect(x, y + h / 2 - 2, w, 4); };
+    fen(86, 540, 46, 58, 0.78); fen(236, 540, 46, 58, 0); fen(852, 566, 44, 52, 0.6);
+    g.globalCompositeOperation = 'lighter';
+    g.fillStyle = rad(109, 569, 0, 120, [[0, 'rgba(236,178,96,0.22)'], [1, 'rgba(236,178,96,0)']]); g.fillRect(0, 430, 300, 300);
+    g.fillStyle = rad(874, 592, 0, 100, [[0, 'rgba(236,178,96,0.16)'], [1, 'rgba(236,178,96,0)']]); g.fillRect(740, 470, 300, 260);
+    g.globalCompositeOperation = 'source-over';
+    // arbre nu
+    g.strokeStyle = nuit; g.lineCap = 'round';
+    const branche = (x, y, a, l, w, n) => { const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
+      if (n > 0) { branche(x2, y2, a - 0.32 - 0.3 * rnd(n * 7 + x), l * 0.72, w * 0.66, n - 1); branche(x2, y2, a + 0.28 + 0.3 * rnd(n * 3 + y), l * 0.7, w * 0.62, n - 1); } };
+    branche(560, 700, -Math.PI / 2 - 0.04, 120, 16, 6);
+    // réverbère lointain
+    g.lineWidth = 5; g.beginPath(); g.moveTo(452, 700); g.lineTo(452, 446); g.quadraticCurveTo(452, 428, 478, 428); g.stroke();
+    g.globalCompositeOperation = 'lighter';
+    g.fillStyle = rad(482, 432, 0, 70, [[0, 'rgba(200,222,255,0.5)'], [0.2, 'rgba(170,200,255,0.16)'], [1, 'rgba(170,200,255,0)']]); g.fillRect(400, 350, 170, 170);
+    g.globalCompositeOperation = 'source-over';
+  });
+  FOND = calque(1080, 800);
+  sur(FOND, () => { g.filter = 'blur(3.2px)'; g.drawImage(c, 0, 0); g.filter = 'none'; });
+  return FOND;
+}
+
+// ------------------------------------------------------------------ le phare
+function phareTrace() {                             // contour de l'optique, repère du phare
+  g.beginPath(); g.moveTo(-318, 112);
+  g.bezierCurveTo(-334, 40, -328, -50, -296, -92);        // bord intérieur, côté calandre
+  g.bezierCurveTo(-120, -130, 140, -172, 300, -178);      // bord haut, qui remonte vers l'aile
+  g.bezierCurveTo(350, -178, 368, -140, 352, -96);        // pointe extérieure
+  g.bezierCurveTo(338, -20, 318, 70, 284, 120);           // bord extérieur
+  g.bezierCurveTo(120, 160, -160, 154, -318, 112); g.closePath();
+}
+const dansPhare = f => { g.save(); phareTrace(); g.clip(); f(); g.restore(); };
+function reflecteur(cx, cy, rx, ry, lit, n) {      // un bol chromé à facettes
+  g.save(); g.translate(cx, cy); g.scale(1, ry / rx);
+  g.fillStyle = rad(-rx * 0.18, -rx * 0.22, rx * 0.05, rx * 1.05, [[0, '#eef1f4'], [0.22, '#98a2ad'], [0.5, '#434b56'], [0.78, '#a3acb6'], [0.93, '#39414c'], [1, '#12161c']]);
+  g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.fill();
+  for (let i = 0; i < n; i++) { const a = i / n * TAU + 0.07; g.strokeStyle = i % 2 ? 'rgba(255,255,255,0.20)' : 'rgba(8,10,14,0.30)'; g.lineWidth = i % 2 ? 2.2 : 3;
+    g.beginPath(); g.moveTo(Math.cos(a) * rx * 0.24, Math.sin(a) * rx * 0.24); g.lineTo(Math.cos(a) * rx * 0.97, Math.sin(a) * rx * 0.97); g.stroke(); }
+  [0.42, 0.66, 0.86].forEach((k, i) => { g.strokeStyle = i % 2 ? 'rgba(10,12,16,0.34)' : 'rgba(255,255,255,0.20)'; g.lineWidth = 2.4; g.beginPath(); g.arc(0, 0, rx * k, 0, TAU); g.stroke(); });
+  if (lit > 0.01) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(0, 0, 0, rx, [[0, `rgba(255,244,214,${0.95 * lit})`], [0.35, `rgba(255,226,160,${0.6 * lit})`], [1, `rgba(255,200,110,${0.16 * lit})`]]); g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over'; }
+  g.fillStyle = rad(-5, -6, 2, 26, [[0, '#8b939c'], [0.5, '#2a2f37'], [1, '#0c0e12']]); g.beginPath(); g.arc(0, 0, 25, 0, TAU); g.fill();     // le cache de l'ampoule
+  g.restore();
+}
+// o = { lit 0..1 feux allumés, voile 0..1 optique ternie (1) ou neuve (0) }
+function phare(t, o) {
+  const lit = o.lit, v = o.voile;
+  g.save(); g.translate(LX, LY);
+  // le logement dans la carrosserie : joint sombre autour
+  g.save(); g.lineWidth = 16; g.strokeStyle = '#05070a'; g.lineJoin = 'round'; phareTrace(); g.stroke(); g.restore();
+  dansPhare(() => {
+    g.fillStyle = lin(0, -180, 0, 160, [[0, '#0a0d12'], [0.5, '#1a1f27'], [1, '#0c0f14']]); g.fillRect(-360, -200, 760, 380);
+    reflecteur(-198, 16, 86, 92, lit * 0.05, 18);                                         // petite chambre (clignotant), éteinte
+    reflecteur(BX, BY, 200, 138, lit, 30);                                                 // le bol des feux de croisement
+    g.fillStyle = lin(-118, 0, -92, 0, [[0, '#14181e'], [0.5, '#7d8691'], [1, '#1a1e25']]); g.beginPath(); g.moveTo(-124, -130); g.quadraticCurveTo(-96, 0, -112, 150); g.lineTo(-92, 150); g.quadraticCurveTo(-76, 0, -104, -130); g.fill();   // jonc chromé entre les chambres
+    g.fillStyle = lin(0, -180, 0, -60, [[0, 'rgba(0,0,0,0.75)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(-360, -200, 760, 150);                   // ombre de la casquette
+    if (lit > 0.01) {                                                                      // l'ampoule : cœur blanc
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = rad(BX, BY, 0, 250, [[0, `rgba(255,252,240,${lit})`], [0.1, `rgba(255,240,190,${0.95 * lit})`], [0.4, `rgba(255,208,120,${0.42 * lit})`], [1, 'rgba(255,180,60,0)']]);
+      g.fillRect(-360, -200, 760, 380); g.globalCompositeOperation = 'source-over';
+    }
+    if (v > 0.01) {                                                                        // le plastique jauni : un voile laiteux qui s'allume par derrière
+      g.globalAlpha = 0.9 * v;
+      g.fillStyle = lit > 0.01
+        ? rad(BX, BY, 10, 430, [[0, '#fff4d2'], [0.2, '#ecd595'], [0.48, '#bd9c52'], [0.78, '#7f6938'], [1, '#4b4126']])
+        : lin(0, -180, 0, 160, [[0, '#6f6646'], [1, '#8d8566']]);
+      g.fillRect(-360, -200, 760, 380); g.globalAlpha = 1;
+      for (let i = 0; i < 46; i++) {                                                       // taches : le voile n'est pas uniforme
+        const x = -340 + rnd(i * 3 + 1) * 700, y = -180 + rnd(i * 3 + 2) * 330, r = 30 + rnd(i * 3 + 3) * 90, sombre = i % 3 !== 0;
+        g.fillStyle = rad(x, y, 0, r, [[0, sombre ? `rgba(96,64,12,${0.2 * v})` : `rgba(255,243,200,${0.13 * v})`], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r);
+      }
+      g.fillStyle = lin(0, -180, 0, -20, [[0, `rgba(104,72,14,${0.62 * v})`], [1, 'rgba(104,72,14,0)']]); g.fillRect(-360, -200, 760, 200);          // le haut, cuit par le soleil
+      g.lineCap = 'round';
+      for (let i = 0; i < 620; i++) {                                                      // faïençage : microfissures du vernis
+        let x = -340 + rnd(i * 5 + 11) * 700, y = -185 + rnd(i * 5 + 12) * 340, a = rnd(i * 5 + 13) * TAU;
+        g.strokeStyle = i % 4 ? `rgba(255,246,214,${(0.07 + 0.11 * rnd(i)) * v})` : `rgba(58,38,8,${0.2 * v})`; g.lineWidth = 0.7 + rnd(i + 2) * 0.8;
+        g.beginPath(); g.moveTo(x, y);
+        for (let k = 0; k < 3; k++) { a += (rnd(i * 7 + k) - 0.5) * 1.5; x += Math.cos(a) * (4 + 8 * rnd(i + k)); y += Math.sin(a) * (4 + 8 * rnd(i + k + 4)); g.lineTo(x, y); }
+        g.stroke();
+      }
+      [[-250, -104, 60, 20, 0.2], [-30, -144, 96, 20, -0.12], [214, -158, 80, 18, -0.05], [326, -80, 24, 50, 0.3], [-302, 20, 20, 52, 0.1]].forEach(([x, y, w, h, r], i) => {   // plaques où le vernis s'écaille
+        g.save(); g.translate(x, y); g.rotate(r); g.beginPath();
+        for (let k = 0; k < 9; k++) { const a = k / 9 * TAU, q = 0.72 + 0.4 * rnd(i * 11 + k); g.lineTo(Math.cos(a) * w * q, Math.sin(a) * h * q); }
+        g.closePath(); g.fillStyle = `rgba(255,248,222,${0.07 * v})`; g.fill(); g.strokeStyle = `rgba(70,48,12,${0.3 * v})`; g.lineWidth = 1.2; g.stroke(); g.restore();
+      });
+      for (let i = 0; i < 520; i++) { g.fillStyle = i % 2 ? `rgba(60,40,10,${0.16 * v})` : `rgba(255,248,220,${0.14 * v})`; g.fillRect(-340 + rnd(i * 9 + 21) * 700, -185 + rnd(i * 9 + 22) * 340, 1.6, 1.6); }   // piqûres des gravillons
+      g.fillStyle = lin(-300, -180, 120, 60, [[0, `rgba(255,255,255,${0.12 * v})`], [0.5, 'rgba(255,255,255,0)']]); g.fillRect(-360, -200, 760, 380);     // reflet mat
+    } else {                                                                               // optique neuve : un reflet net
+      g.fillStyle = lin(-300, -180, 60, 40, [[0, 'rgba(255,255,255,0.28)'], [0.18, 'rgba(255,255,255,0.05)'], [0.4, 'rgba(255,255,255,0)']]);
+      g.beginPath(); g.moveTo(-300, -92); g.bezierCurveTo(-120, -128, 60, -150, 190, -168); g.lineTo(60, -60); g.bezierCurveTo(-80, -30, -200, -10, -318, 20); g.closePath(); g.fill();
+    }
+    g.fillStyle = lin(0, 60, 0, 160, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.5)']]); g.fillRect(-360, 40, 760, 140);
+  });
+  g.save(); g.lineWidth = 3; g.strokeStyle = `rgba(255,236,190,${0.25 + 0.3 * lit})`; phareTrace(); g.stroke(); g.restore();               // liseré du bord
+  g.restore();
+}
+
+// ------------------------------------------------------------------ la carrosserie : coin avant de la berline crème, la nuit
+function corps() { g.beginPath(); g.moveTo(-20, 744); g.bezierCurveTo(300, 746, 640, 724, 1100, 616); g.lineTo(1100, 1290); g.bezierCurveTo(1000, 1310, 760, 1352, 560, 1352); g.lineTo(-20, 1356); g.closePath(); }
+function calandreTrace() { g.beginPath(); g.moveTo(-20, 800); g.lineTo(196, 806); g.quadraticCurveTo(232, 810, 226, 850); g.lineTo(204, 1040); g.quadraticCurveTo(198, 1072, 160, 1074); g.lineTo(-20, 1078); }
+function carrosserie(t, o) {
+  const lit = o.lit, v = o.voile, chaud = lit * (0.55 + 0.45 * v);                       // un plastique terni arrose tout autour de lui
+  // capot, vu en fuite : dans l'ombre, la lèvre accroche le réverbère
+  g.fillStyle = lin(0, 540, 0, 748, [[0, '#10161e'], [0.6, '#222a34'], [0.9, '#5d6872'], [1, '#aab3b6']]);
+  g.beginPath(); g.moveTo(-20, 744); g.bezierCurveTo(300, 746, 640, 724, 1100, 616); g.lineTo(1100, 512); g.bezierCurveTo(700, 562, 300, 612, -20, 634); g.closePath(); g.fill();
+  g.save(); g.translate(330, 676); g.scale(1, 0.16); g.fillStyle = rad(0, 0, 0, 230, [[0, 'rgba(190,212,245,0.30)'], [1, 'rgba(190,212,245,0)']]); g.fillRect(-240, -240, 480, 480); g.restore();   // reflet du réverbère
+  g.strokeStyle = 'rgba(190,206,226,0.16)'; g.lineWidth = 3; g.beginPath(); g.moveTo(250, 738); g.quadraticCurveTo(330, 660, 470, 590); g.stroke();              // nervure du capot
+  g.strokeStyle = 'rgba(2,4,6,0.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(256, 739); g.quadraticCurveTo(336, 661, 476, 591); g.stroke();
+  // face avant et bouclier : la tôle crème, la nuit
+  corps(); g.fillStyle = lin(0, 620, 0, 1350, [[0, '#5a646e'], [0.17, '#414a55'], [0.45, '#2b333d'], [0.655, '#222931'], [0.7, '#4c5661'], [0.84, '#343c47'], [1, '#12161c']]); g.fill();
+  g.fillStyle = lin(760, 0, 1100, 0, [[0, 'rgba(5,8,12,0)'], [1, 'rgba(5,8,12,0.8)']]); g.fillRect(760, 600, 360, 780);                      // l'aile tourne et part dans l'ombre
+  g.fillStyle = lin(0, 0, 300, 0, [[0, 'rgba(5,8,12,0.45)'], [1, 'rgba(5,8,12,0)']]); g.fillRect(-20, 600, 320, 780);
+  // la lueur du phare sur la tôle : c'est elle qui modèle le coin de la voiture
+  g.save(); corps(); g.clip(); g.globalCompositeOperation = 'lighter';
+  g.fillStyle = rad(LX + BX, LY + 10, 150, 520, [[0, `rgba(255,208,128,${0.62 * chaud})`], [0.45, `rgba(255,186,96,${0.22 * chaud})`], [1, 'rgba(255,170,60,0)']]); g.fillRect(-20, 560, 1140, 820);
+  g.save(); g.translate(LX + 40, 1146); g.scale(1, 0.2); g.fillStyle = rad(0, 0, 0, 470, [[0, `rgba(255,222,160,${0.5 * chaud})`], [1, 'rgba(255,200,120,0)']]); g.fillRect(-480, -480, 960, 960); g.restore();   // le dessus du bouclier la reçoit
+  g.restore();
+  // lignes de la carrosserie : pli du bouclier, lèvre du capot
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(4,6,9,0.9)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-20, 1118); g.bezierCurveTo(300, 1124, 700, 1120, 1100, 1052); g.stroke();
+  g.strokeStyle = 'rgba(214,224,232,0.2)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-20, 1125); g.bezierCurveTo(300, 1131, 700, 1127, 1100, 1059); g.stroke();
+  g.strokeStyle = 'rgba(4,6,9,0.85)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-20, 748); g.bezierCurveTo(300, 750, 640, 728, 1100, 620); g.stroke();
+  g.strokeStyle = 'rgba(206,220,236,0.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-20, 741); g.bezierCurveTo(300, 743, 640, 721, 1100, 613); g.stroke();
+  g.strokeStyle = 'rgba(4,6,9,0.7)'; g.lineWidth = 4; g.beginPath(); g.moveTo(LX + 352, LY - 100); g.bezierCurveTo(1010, 846, 1060, 870, 1100, 900); g.stroke();   // joint aile / bouclier, qui part de la pointe du phare
+  // calandre, à gauche : barres chromées, dans l'ombre sauf leurs bouts côté phare
+  g.save(); calandreTrace(); g.closePath(); g.fillStyle = '#030507'; g.fill(); g.clip();
+  for (let i = 0; i < 5; i++) { const y = 836 + i * 50; g.fillStyle = lin(0, y, 0, y + 20, [[0, '#7f8993'], [0.45, '#3b434c'], [1, '#0e1116']]); g.fillRect(-20, y, 260, 20); }
+  g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(330, 930, 0, 330, [[0, `rgba(255,204,120,${0.5 * chaud})`], [1, 'rgba(255,200,110,0)']]); g.fillRect(-20, 780, 280, 320);
+  g.restore();
+  g.strokeStyle = lin(0, 800, 0, 1078, [[0, '#aab4bd'], [0.5, '#4e5761'], [1, '#161a20']]); g.lineWidth = 8; calandreTrace(); g.stroke();
+  g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(255,214,140,${0.5 * chaud})`; g.lineWidth = 4; g.beginPath(); g.moveTo(226, 850); g.lineTo(204, 1040); g.stroke(); g.restore();
+  // prise d'air basse, jonc, antibrouillard éteint
+  g.fillStyle = '#030507'; g.beginPath(); g.roundRect(-30, 1196, 470, 96, 30); g.fill();
+  for (let i = 0; i < 3; i++) { g.fillStyle = 'rgba(110,120,132,0.26)'; g.fillRect(-20, 1216 + i * 26, 440, 5); }
+  g.strokeStyle = `rgba(255,214,150,${0.10 + 0.25 * chaud})`; g.lineWidth = 3; g.beginPath(); g.moveTo(-20, 1197); g.lineTo(410, 1197); g.stroke();
+  g.fillStyle = '#040608'; g.beginPath(); g.ellipse(800, 1236, 62, 50, -0.08, 0, TAU); g.fill();
+  g.fillStyle = rad(790, 1222, 4, 44, [[0, '#6b747e'], [0.55, '#242930'], [1, '#0a0c10']]); g.beginPath(); g.ellipse(800, 1236, 42, 34, -0.08, 0, TAU); g.fill();
+  g.strokeStyle = `rgba(255,214,150,${0.3 * chaud})`; g.lineWidth = 3; g.beginPath(); g.ellipse(800, 1236, 60, 48, -0.08, Math.PI * 1.1, Math.PI * 1.75); g.stroke();
+  // passage de roue et pneu, à droite
+  g.fillStyle = '#020304'; g.beginPath(); g.moveTo(1100, 1120); g.bezierCurveTo(1010, 1150, 960, 1250, 970, 1420); g.lineTo(1100, 1420); g.closePath(); g.fill();
+  g.fillStyle = lin(980, 0, 1100, 0, [[0, '#08090c'], [1, '#14171c']]); g.beginPath(); g.moveTo(1100, 1180); g.bezierCurveTo(1040, 1200, 1000, 1290, 1004, 1440); g.lineTo(1100, 1440); g.closePath(); g.fill();
+}
+
+// ------------------------------------------------------------------ le sol de l'allée, mouillé, et ce qui traîne dessus
+let REFLET = null;
+function reflet() {                                  // la traînée verticale que laisse une lumière sur un sol mouillé (dessinée une fois)
+  if (REFLET) return REFLET;
+  const c = calque(1080, 590);
+  sur(c, () => {
+    g.fillStyle = lin(0, 20, 0, 520, [[0, 'rgba(255,208,124,0.34)'], [0.5, 'rgba(255,196,104,0.13)'], [1, 'rgba(255,190,96,0)']]);
+    g.beginPath(); g.ellipse(LX + 50, 150, 190, 420, 0, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,224,160,0.30)'; g.beginPath(); g.ellipse(LX + 56, 70, 120, 34, 0, 0, TAU); g.fill();
+  });
+  REFLET = calque(1080, 590);
+  sur(REFLET, () => { g.filter = 'blur(26px)'; g.drawImage(c, 0, 0); g.filter = 'none'; });
+  return REFLET;
+}
+function sol(t, o) {
+  const chaud = o.lit * (0.55 + 0.45 * o.voile), jet = o.lit * (1 - o.voile);
+  g.fillStyle = lin(0, 1330, 0, 1920, [[0, '#080b10'], [0.4, '#0b0f15'], [1, '#040608']]); g.fillRect(0, 1330, 1080, 600);
+  for (let i = 0; i < 700; i++) { const y = 1345 + rnd(i * 2 + 1) ** 1.4 * 575, x = rnd(i * 2) * 1080, k = (y - 1330) / 590; g.fillStyle = `rgba(190,200,215,${0.03 + 0.07 * rnd(i + 5)})`; g.fillRect(x, y, 1.5 + 3 * k, 1 + 1.6 * k); }   // grain du bitume
+  g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-20, 1612); g.lineTo(1100, 1596); g.stroke();                                              // joint de dalle
+  g.fillStyle = rad(520, 1352, 0, 600, [[0, 'rgba(0,0,0,0.9)'], [0.7, 'rgba(0,0,0,0.5)'], [1, 'rgba(0,0,0,0)']]); g.save(); g.translate(0, 1352); g.scale(1, 0.13); g.translate(0, -1352); g.fillRect(-100, 700, 1300, 1300); g.restore();   // ombre sous le bouclier
+  g.globalCompositeOperation = 'lighter';
+  // la flaque de lumière : jaune, molle, courte (optique ternie) ; blanche et longue vers la caméra (optique neuve)
+  g.save(); g.translate(LX + 20, 1500); g.scale(1, 0.34);
+  g.fillStyle = rad(0, 0, 0, 560, [[0, `rgba(255,198,104,${0.30 * chaud})`], [0.5, `rgba(255,180,80,${0.11 * chaud})`], [1, 'rgba(255,170,60,0)']]); g.fillRect(-600, -600, 1200, 1200); g.restore();
+  g.drawImage(reflet(), 0, 1330);                                                                                                           // reflet du phare sur le mouillé, flou
+  for (let i = 0; i < 260; i++) {                                                                                                           // paillettes : les grains mouillés qui renvoient la lueur
+    const x = LX + 40 + (rnd(i * 6) - 0.5) * 900, y = 1360 + rnd(i * 6 + 1) ** 1.3 * 330, d = Math.hypot((x - LX - 40) / 470, (y - 1470) / 190);
+    const a = Math.max(0, 1 - d) * (0.25 + 0.6 * rnd(i + 3)) * chaud; if (a < 0.03) continue;
+    g.fillStyle = `rgba(255,220,150,${a})`; g.fillRect(x, y, 2 + 3 * rnd(i + 8), 1.5);
+  }
+  if (jet > 0.01) { g.fillStyle = lin(0, 1340, 0, 1920, [[0, `rgba(255,244,214,${0.2 * jet})`], [1, `rgba(255,246,226,${0.75 * jet})`]]); g.beginPath(); g.moveTo(LX - 190, 1340); g.lineTo(LX + 330, 1340); g.lineTo(1300, 1920); g.lineTo(-240, 1920); g.closePath(); g.fill(); }
+  g.globalCompositeOperation = 'source-over';
+  // feuilles mortes
+  [[108, 1420, 0.4, 0.5], [910, 1470, -0.7, 0.9], [760, 1690, 1.1, 1.3], [150, 1730, 2.2, 1.4], [520, 1800, -0.2, 1.6], [968, 1540, 0.9, 0.8]].forEach(([x, y, r, s], i) => {
+    g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s * 0.5);
+    g.fillStyle = i % 2 ? '#4a3414' : '#5b3d12'; g.beginPath(); g.moveTo(-28, 0); g.quadraticCurveTo(-6, -22, 28, 0); g.quadraticCurveTo(-6, 20, -28, 0); g.fill();
+    g.strokeStyle = 'rgba(20,12,4,0.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-28, 0); g.lineTo(34, 0); g.stroke(); g.restore();
+  });
+}
+function boite(x, y) {                               // la boîte ouverte des ampoules neuves, posée par terre
+  g.save(); g.translate(x, y);
+  g.fillStyle = 'rgba(0,0,0,0.55)'; g.beginPath(); g.ellipse(-26, 60, 150, 22, 0, 0, TAU); g.fill();
+  g.fillStyle = lin(0, 0, 0, 62, [[0, '#213955'], [1, '#12233a']]); g.beginPath(); g.moveTo(-118, 2); g.lineTo(96, -6); g.lineTo(100, 54); g.lineTo(-114, 64); g.closePath(); g.fill();        // face avant
+  g.fillStyle = lin(-120, -50, 100, 0, [[0, '#2c4c70'], [1, '#48709c']]); g.beginPath(); g.moveTo(-118, 2); g.lineTo(-74, -40); g.lineTo(132, -46); g.lineTo(96, -6); g.closePath(); g.fill();   // dessus
+  g.fillStyle = '#16293f'; g.beginPath(); g.moveTo(96, -6); g.lineTo(132, -46); g.lineTo(136, 10); g.lineTo(100, 54); g.closePath(); g.fill();                                              // flanc
+  g.fillStyle = '#3d618a'; g.beginPath(); g.moveTo(-118, 2); g.lineTo(-74, -40); g.lineTo(-128, -98); g.lineTo(-170, -52); g.closePath(); g.fill();                                          // rabat ouvert
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-118, 2); g.lineTo(96, -6); g.stroke();
+  // sur la face avant : le dessin d'une ampoule et un éclat jaune (pas de marque, pas de chiffre)
+  g.save(); g.translate(-66, 31); g.fillStyle = '#eef2f6'; g.beginPath(); g.ellipse(0, -2, 15, 19, 0, 0, TAU); g.fill(); g.fillRect(-8, 14, 16, 10);
+  g.strokeStyle = '#eef2f6'; g.lineWidth = 3; for (let i = 0; i < 7; i++) { const a = Math.PI + i / 6 * Math.PI; g.beginPath(); g.moveTo(Math.cos(a) * 22, -2 + Math.sin(a) * 26); g.lineTo(Math.cos(a) * 30, -2 + Math.sin(a) * 35); g.stroke(); } g.restore();
+  g.save(); g.translate(40, 26); g.fillStyle = '#f2c230'; g.beginPath(); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU, r = i % 2 ? 24 : 34; g.lineTo(Math.cos(a) * r * 1.5, Math.sin(a) * r * 0.78); } g.closePath(); g.fill();
+  g.font = '900 25px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#12233a'; g.fillText('NEW', 0, 2); g.restore();
+  g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(0, -100, 0, 60, [[0, 'rgba(255,200,110,0.26)'], [1, 'rgba(255,200,110,0.04)']]);                                                // éclairée par le phare, d'en haut
+  g.beginPath(); g.moveTo(-170, -52); g.lineTo(-128, -98); g.lineTo(-74, -40); g.lineTo(132, -46); g.lineTo(96, -6); g.lineTo(-118, 2); g.closePath(); g.fill(); g.globalCompositeOperation = 'source-over';
+  g.restore();
+}
+function vieilleAmpoule(x, y, r) {                   // l'ancienne ampoule halogène, couchée : verre court grisé, large collerette, culot à deux broches
+  g.save(); g.translate(x, y); g.rotate(r);
+  g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.ellipse(4, 34, 80, 13, 0, 0, TAU); g.fill();
+  g.fillStyle = '#b9c1c9'; g.fillRect(-84, -12, 16, 5); g.fillRect(-84, 8, 16, 5);                                                       // broches
+  g.fillStyle = lin(0, -22, 0, 22, [[0, '#2a2f36'], [1, '#0d0f13']]); g.beginPath(); g.roundRect(-70, -22, 36, 44, 7); g.fill();          // culot en plastique
+  g.fillStyle = lin(0, -40, 0, 40, [[0, '#c3cbd3'], [0.45, '#68707a'], [1, '#22262c']]); g.beginPath(); g.ellipse(-30, 0, 10, 40, 0, 0, TAU); g.fill();     // collerette
+  g.fillStyle = lin(0, -18, 0, 18, [[0, '#aab2ba'], [0.5, '#5e666f'], [1, '#2a2f36']]); g.fillRect(-26, -17, 16, 34);                    // bague
+  g.fillStyle = lin(0, -18, 0, 18, [[0, 'rgba(214,224,234,0.9)'], [0.4, 'rgba(126,136,148,0.66)'], [1, 'rgba(50,56,64,0.84)']]);
+  g.beginPath(); g.moveTo(-10, -17); g.lineTo(34, -17); g.quadraticCurveTo(58, -16, 60, 0); g.quadraticCurveTo(58, 16, 34, 17); g.lineTo(-10, 17); g.closePath(); g.fill();   // verre
+  g.strokeStyle = 'rgba(30,26,22,0.8)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-4, 0); for (let i = 0; i < 9; i++) g.lineTo(i * 4.4, i % 2 ? -5 : 5); g.stroke();   // filament
+  g.fillStyle = 'rgba(26,22,18,0.55)'; g.beginPath(); g.ellipse(24, 2, 18, 10, 0, 0, TAU); g.fill();                                     // dépôt noir du filament usé
+  g.fillStyle = '#121418'; g.beginPath(); g.moveTo(44, -15); g.quadraticCurveTo(62, -12, 62, 0); g.quadraticCurveTo(62, 12, 44, 15); g.closePath(); g.fill();   // pointe noire
+  g.strokeStyle = 'rgba(255,236,196,0.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-6, -12); g.lineTo(38, -12); g.stroke();
+  g.restore();
+}
+
+// ------------------------------------------------------------------ l'air : le halo et la bruine qu'il éclaire
+function halo(t, o) {
+  const lit = o.lit, v = o.voile; if (lit < 0.01) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const x = LX + BX, y = LY + BY;
+  g.fillStyle = rad(x, y, 40, 620, [[0, `rgba(255,214,128,${0.36 * lit * v})`], [0.35, `rgba(255,190,90,${0.13 * lit * v})`], [1, 'rgba(255,170,60,0)']]); g.fillRect(0, 250, 1080, 1500);
+  if (v < 0.99) {                                    // optique neuve : étoile nette et pinceau
+    const k = lit * (1 - v);
+    g.fillStyle = rad(x, y, 0, 300, [[0, `rgba(255,252,240,${k})`], [0.25, `rgba(255,244,214,${0.5 * k})`], [1, 'rgba(255,240,200,0)']]); g.fillRect(x - 300, y - 300, 600, 600);
+    g.fillStyle = lin(x - 520, 0, x + 520, 0, [[0, 'rgba(255,246,224,0)'], [0.5, `rgba(255,250,236,${0.85 * k})`], [1, 'rgba(255,246,224,0)']]); g.fillRect(x - 520, y - 5, 1040, 10);
+  }
+  for (let i = 0; i < 190; i++) {                    // bruine : on ne la voit que dans la lumière
+    const px = rnd(i * 4) * 1080, py = (rnd(i * 4 + 1) * 1500 + t * (520 + 260 * rnd(i))) % 1500 + 250, d = Math.hypot(px - x, (py - y) * 0.9);
+    const a = Math.max(0, 1 - d / 560) ** 1.6 * 0.5 * lit; if (a < 0.02) continue;
+    g.strokeStyle = `rgba(255,226,170,${a})`; g.lineWidth = 2; g.beginPath(); g.moveTo(px, py); g.lineTo(px - 5, py + 22); g.stroke();
+  }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ l'image
+function scene(t, o) {
+  g.drawImage(fond(), 0, 0);
+  carrosserie(t, o);
+  sol(t, o);
+  phare(t, o);
+  boite(318, 1452); vieilleAmpoule(566, 1500, -0.2);
+  halo(t, o);
+  g.fillStyle = rad(540, 960, 520, 1180, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.62)']]); g.fillRect(0, 0, 1080, 1920);                 // les coins tombent dans le noir
+}
+function hook(t) {                                   // texte du hook : dès 0 s, en haut, sorti vers 4 s (R03)
+  if (NOTXT) return;
+  const a = 1 - ss(3.6, 4.0, t);
+  g.save(); g.fillStyle = lin(0, 120, 0, 470, [[0, 'rgba(4,7,12,0)'], [0.4, `rgba(4,7,12,${0.5 * a})`], [1, 'rgba(4,7,12,0)']]); g.fillRect(0, 120, 1080, 350); g.restore();
+  txt('NEW BULBS.', 540, 252, 112, CREAM, a, 900);
+  txt('STILL DIM.', 540, 378, 112, ORANGE, a, 900);
+}
+window.draw = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, 1080, 1920);
+  const lit = 0.06 + 0.94 * ss(0.0, 0.22, t);       // le contact : la lanterne s'allume, et c'est tout
+  scene(t, { lit, voile: NET ? 0 : 1 });
+  hook(t);
+};
+window.timeline = () => ({ events: [{ type: 'texte_hook', t: 0, fin: 4.0, zone: 'haut', texte: 'NEW BULBS. STILL DIM.' }] });
+</script></body></html>
