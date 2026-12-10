@@ -564,8 +564,8 @@ def bloc_procedes(pitch, etapes):
         return ""
 
 
-def pitch_texte(p):
-    return "\n".join(f"{k}: {v}" for k, v in p.items() if k not in ("id", "cible", "scene_en"))
+def pitch_texte(p, sans=()):
+    return "\n".join(f"{k}: {v}" for k, v in p.items() if k not in ("id", "cible", "scene_en") + tuple(sans))
 
 
 def cmd_ouvertures(a):
@@ -597,7 +597,9 @@ def cmd_ouvertures(a):
 
 
 def consigne_ecrire(p, ouv, n, forme="prediction"):
-    """La consigne donnée au modèle pour une forme : durée, mots et phrases lus dans le repère en vigueur."""
+    """La consigne donnée au modèle pour une forme : durée, mots et phrases lus dans le repère en vigueur. Le champ
+    « croyance » du pitch n'est donné qu'aux formes mythe et prediction : sur l'essai de la boîte noire (10/12), il
+    tirait les cinq formes vers le même récit « I used to think… »."""
     F = FORMES[forme]
     if forme == "prediction":   # gabarit de la recette V2 (h 8/12), sans le « But » imposé depuis le 10/12
         corps = ("- hook (sentence 1): use one of the given openings word for word.\n"
@@ -615,7 +617,8 @@ def consigne_ecrire(p, ouv, n, forme="prediction"):
                  "- a question to the viewer is welcome if they can really answer it; never a debate question.\n")
     return (f"You write the full voice-over of a {DUREE_MIN:g}-{DUREE_MAX:g} second animated car Reel ({MOTS_MIN}-{MOTS_MAX} words, {PHRASES_MIN} or {PHRASES_MAX} sentences).\n"
             f"Narrative form: {F['nom']} ({forme}). Use it when {F['quand']}.\n"
-            f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}{bloc_procedes(p, [3, 4, 5])}\nStructure, in this order:\n"
+            f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p, () if forme in ('prediction', 'mythe') else ('croyance',))}\n"
+            f"{bloc_exemples(p)}{bloc_procedes(p, [3, 4, 5])}\nStructure, in this order:\n"
             + corps +
             f"- ending: the script ends as a loop. Either a last short sentence that stops halfway so that the first words of the script complete it "
             f"(only if the script still has fewer than {PHRASES_MAX} sentences), or the last sentence itself ends that way. "
@@ -839,6 +842,8 @@ def test():
     ordre = [c["forme"] for c in classer([mk("mythe", 72), mk("mythe", 73), mk("mythe", 74), mk("mythe", 75), mk("prediction", 70, 1)])]
     verif("classer : 4 mythes + 1 prédiction → la prédiction en 2e (tourniquet)", ordre == ["mythe", "prediction", "mythe", "mythe", "mythe"], ordre)
     c = consigne_ecrire(zap, [v2[0]], 3, "mystere")
+    verif("croyance du pitch donnée au mythe, pas au mystère", "croyance:" in consigne_ecrire(dict(zap, croyance="x"), [v2[0]], 3, "mythe")
+          and "croyance:" not in consigne_ecrire(dict(zap, croyance="x"), [v2[0]], 3, "mystere"))
     verif("consigne par forme : nom et structure de la forme, pas de « But » imposé", "phenomenon" in c and 'must start with "But"' not in c, c[:300])
     e, _ = noter_script(json.load(open(os.path.join(ROOT, "scripts/moteur/test_2026-11-18/bras_claude.json")))
                         ["scripts"]["spray_givre"], json.load(open(os.path.join(ROOT, "scripts/moteur/pitchs/spray_givre.json"))))
