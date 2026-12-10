@@ -308,6 +308,32 @@ def roles_v2(lignes):
     return ["hook", "belief"] + milieu + ["prediction", "payoff"] + ["fin"] * (len(lignes) - q - 2)
 
 
+def verifier_suite(pitch, racine=None):
+    """Échecs si la suite promise dans le pitch (« suite » : mot-clé ou liste) existe déjà comme épisode (fonction de
+    Muse, issue 698, 10/12/2026). Elle aurait attrapé le doublon du volant vers en_ep69_reclined (9/12). Recherche par
+    mot-clé dans les noms de dossiers d'episodes/ et leurs script.json, pas sémantique : la relecture humaine, la porte
+    P7 de tools/sujets.py et R30 au verrou restent derrière."""
+    suite = pitch.get("suite")
+    if not suite:
+        return []
+    mots = [suite] if isinstance(suite, str) else list(suite)
+    eps = os.path.join(racine or ROOT, "episodes")
+    paires = []
+    for d in sorted(os.listdir(eps)) if os.path.isdir(eps) else []:
+        m = next((m for m in mots if m.lower() in d.lower()), None)
+        sj = os.path.join(eps, d, "script.json")
+        if m is None and os.path.exists(sj):
+            try:
+                blob = json.dumps(json.load(open(sj, encoding="utf-8")), ensure_ascii=False).lower()
+                m = next((m for m in mots if m.lower() in blob), None)
+            except (OSError, ValueError):
+                pass
+        if m:
+            paires.append((m, d))
+    return [f"suite « {m} » déjà en épisode : {e} ; la promesse de fin doit être tranchée avant publication "
+            "(refaire, changer la fin ou nouveau sujet)" for m, e in paires]
+
+
 def boucle_fermee(lignes):
     """La dernière phrase reprend un mot fort (4 lettres ou plus, hors mots outils) de la première, ou promet la suite (« Tomorrow »,
     « Next ») : avertissement seulement si non, le juge humain tranche (moteur de Muse)."""
@@ -337,6 +363,7 @@ def noter_script(lignes, pitch, forme=None):
                "phrase qui y répond)")
         (echecs if forme == "prediction" else avert).append(msg + ("" if forme == "prediction" else f" ; forme « {forme} » : "
                                                                    "atout de classement, pas une condition"))
+    echecs += verifier_suite(pitch)
     for motif in LISTE_NOIRE:
         m = re.search(motif, tout, re.I)
         if m:
@@ -629,7 +656,8 @@ def cmd_ecrire(a):
             if any(not r["echecs"] for r in nouveaux):
                 reussies.add(forme)
                 break
-            retour = (f"\n\nYour previous scripts failed these automatic checks. Keep the form ({forme}); fix every check this time "
+            retour = (f"\n\nYour previous scripts failed these automatic checks; fix every one of them this time. They are about "
+                      f"truth and verification, not about form: keep the form ({forme}), fix the facts "
                       f"(count the words: {MOTS_MIN} to {MOTS_MAX} in total; use contractions like it's, don't, you're; no number that "
                       "is not in the pitch):\n" +
                       "\n".join(f"- {' / '.join(r['lignes'])}\n  FAILED: {'; '.join(r['echecs'])}" for r in nouveaux))
@@ -782,6 +810,12 @@ def test():
     verif(f"la consigne au modèle demande le repère ({DUREE_MIN:g}-{DUREE_MAX:g} s, {MOTS_MIN}-{MOTS_MAX} mots) et la question de prédiction",
           f"{DUREE_MIN:g}-{DUREE_MAX:g} second" in c and f"{MOTS_MIN}-{MOTS_MAX} words, {PHRASES_MIN} or {PHRASES_MAX} sentences" in c
           and f"{MOTS_MIN} to {MOTS_MAX} words" in c and "prediction" in c, c[:200])
+    # ---- suite déjà en épisode (verifier_suite, Muse 10/12)
+    verif("verifier_suite : « reclined » signale en_ep69_reclined", any("en_ep69_reclined" in x for x in verifier_suite({"suite": ["reclined"]})),
+          verifier_suite({"suite": ["reclined"]}))
+    verif("verifier_suite : rien sans suite ni sur une suite inconnue", not verifier_suite({}) and not verifier_suite({"suite": "zzqx_inconnu"}))
+    e, _ = noter_script(v2, dict(zap, suite="reclined"))
+    verif("noter_script : une suite déjà en épisode est un échec", any("déjà en épisode" in x for x in e), e)
     # ---- cinq formes (10/12/2026)
     verif("formes_pour : la forme suggérée par le pitch passe en tête", formes_pour(dict(zap, forme="demo"))[0] == "demo", formes_pour(dict(zap, forme="demo")))
     verif("formes_pour : sans suggestion ni signal, l'ordre par défaut", formes_pour({"objet": ["x"]}) == ORDRE_FORMES, formes_pour({"objet": ["x"]}))
