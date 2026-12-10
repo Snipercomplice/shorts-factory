@@ -31,8 +31,8 @@ Ce que fait chaque étage, et sur quoi il s'appuie :
      suggère une sans l'imposer), s'arrête dès que deux formes différentes passent, et classe les candidats en
      tourniquet par forme (classer) : le choix final est humain. Ce qui change pour les portes du script entier : la
      question de prédiction n'est exigée que de la forme prediction (avertissement ailleurs) ; plus de « I » imposé
-     en phrase 2 ni de « But » en phrase 3. Ce qui ne change pas : mots, phrases et durée du repère (reperes.film),
-     liste noire R07, réponse cachée, compris en 2 s, chiffres du pitch.
+     en phrase 2 ni de « But » en phrase 3 ; mots, phrases et durée du repère (reperes.film) ne sont plus que des
+     avertissements (h, 10/12 11:40). Ce qui ne change pas : liste noire R07, réponse cachée, compris en 2 s, chiffres du pitch.
    - Script entier : nombre de mots et durée du repère en vigueur (editorial/en_vigueur.json → reperes.film ; la
      consigne donnée au modèle les lit au même endroit depuis le 9/12/2026, elle demandait encore ceux de la recette
      du 17/11). Gabarit de la recette V2 (h 8/12/2026), qui est depuis le 10/12 la forme « prediction » ; nombre de phrases du repère (reperes.film.phrases) :
@@ -350,15 +350,15 @@ def noter_script(lignes, pitch, forme=None):
     """lignes = [texte, …] → (échecs, avertissements). forme : celle demandée au générateur, sinon détectée.
     Depuis le 10/12/2026 (cinq formes, h « suivons-le pour voir ») : la question de prédiction n'est exigée que de la
     forme « prediction » (avertissement pour les autres) ; plus de « I » obligatoire en phrase 2 ni de « But » en
-    phrase 3. Mots, phrases et durée restent ceux du repère (reperes.film)."""
+    phrase 3. Mots, phrases et durée : ceux du repère (reperes.film), en avertissement seulement (h, 10/12 11:40)."""
     echecs, avert = [], []
     forme = forme or detecter_forme(lignes, pitch)[0]
     o = noter_ouverture(lignes[0], pitch)
     echecs += ["ouverture : " + e for e in o["portes"]]
     tout = " ".join(lignes)
     n = len(tout.split())
-    if not MOTS_MIN <= n <= MOTS_MAX:
-        echecs.append(f"{n} mots (recette : {MOTS_MIN}-{MOTS_MAX})")
+    if not MOTS_MIN <= n <= MOTS_MAX:     # avertissement depuis le 10/12/2026 (h, carte « Oui, en avertissement », 11:40)
+        avert.append(f"{n} mots (repère : {MOTS_MIN}-{MOTS_MAX})")
     if not PHRASES_MIN <= len(lignes) <= PHRASES_MAX:
         avert.append(f"{len(lignes)} phrases (repère de la recette V2 : {PHRASES_MIN} ou {PHRASES_MAX})")
     if roles_v2(lignes) is None:
@@ -620,7 +620,7 @@ def consigne_ecrire(p, ouv, n, forme="prediction"):
             f"- ending: the script ends as a loop. Either a last short sentence that stops halfway so that the first words of the script complete it "
             f"(only if the script still has fewer than {PHRASES_MAX} sentences), or the last sentence itself ends that way. "
             "Never ask to follow, like, comment, share, send or subscribe; never \"in conclusion\" or \"thanks for watching\".\n"
-            f"Each sentence at most {MOTS_PHRASE_MAX} words. {MOTS_MIN} to {MOTS_MAX} words in total: count them. Spoken contractions (it's, don't, you're). "
+            f"Each sentence at most {MOTS_PHRASE_MAX} words. Aim for {MOTS_MIN} to {MOTS_MAX} words in total; if the idea fits in fewer, write fewer. Spoken contractions (it's, don't, you're). "
             "No source names, no numbers that are not in the pitch.\n"
             f"Openings to use: {json.dumps(ouv)}\nWrite {n} different scripts. Return JSON: "
             '{"scripts": [["s1", "s2", "s3", "s4", "s5"], ...]}')
@@ -814,6 +814,9 @@ def test():
     verif(f"la consigne au modèle demande le repère ({DUREE_MIN:g}-{DUREE_MAX:g} s, {MOTS_MIN}-{MOTS_MAX} mots) et la question de prédiction",
           f"{DUREE_MIN:g}-{DUREE_MAX:g} second" in c and f"{MOTS_MIN}-{MOTS_MAX} words, {PHRASES_MIN} or {PHRASES_MAX} sentences" in c
           and f"{MOTS_MIN} to {MOTS_MAX} words" in c and "prediction" in c, c[:200])
+    court = v2[:2] + v2[4:]
+    e, w = noter_script(court, zap)
+    verif(f"{len(' '.join(court).split())} mots, sous la fenêtre : avertissement, pas échec (h 10/12)", not any("mots" in x for x in e) and any("repère" in x for x in w), f"{e} {w}")
     # ---- suite déjà en épisode (verifier_suite, Muse 10/12)
     verif("verifier_suite : « reclined » signale en_ep69_reclined", any("en_ep69_reclined" in x for x in verifier_suite({"suite": ["reclined"]})),
           verifier_suite({"suite": ["reclined"]}))
