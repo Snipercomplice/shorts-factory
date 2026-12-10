@@ -234,7 +234,9 @@ const CLES = ['chip', 'rock', 'scraper', '60%', 'water', 'froze.', 'pried', 'res
 function sousTitres(t) {                              // mot à mot : un bloc de 1 à 4 mots ; chaque mot apparaît quand la voix le dit ; mot-clé orange
   if (NOTXT) return;
   const blocs = []; let cur = [];
-  MOTS.forEach((m, i) => { cur.push(m); const fin = /[.,?:!]$/.test(m[0]) || cur.length === 2 || (MOTS[i + 1] && MOTS[i + 1][1] - m[2] > 0.3); if (fin) { blocs.push(cur); cur = []; } });
+  MOTS.forEach((m, i) => { cur.push(m); const nx = MOTS[i + 1], vide = /^(the|a|an|of|my|to|is|it|in|and|so|no|this|your|would've)$/i.test(m[0]);                       // un mot vide ne reste jamais seul
+    const court = nx && /^[a-z']{1,3}[.,?:!]$/i.test(nx[0]);                                                                         // « it. » rejoint le bloc d'avant
+    const fin = /[.,?:!]$/.test(m[0]) || (cur.length >= 2 && !vide && !court) || cur.length === 3 || (nx && nx[1] - m[2] > 0.3); if (fin) { blocs.push(cur); cur = []; } });
   if (cur.length) blocs.push(cur);
   const b = blocs.find((bl, k) => t >= bl[0][1] - 0.02 && t < (blocs[k + 1] ? Math.min(blocs[k + 1][0][1] - 0.02, bl[bl.length - 1][2] + 1.0) : bl[bl.length - 1][2] + 1.2));
   if (!b) return;
@@ -347,7 +349,7 @@ function film(t) {
     goutte(t); fl(T.resin - 0.6, 0.2, '255,230,190', 0.8);
   } else {                                           // 8. la fin qui ouvre : le pare-brise, le raton regarde le spectateur, tenue
     const u = t - T.check;
-    zoomVers(lerp(1.22, 1.32, ss(0, DUR - T.check, u)), 360, 900, () => fin(t));                                 // cadre neuf, poussée lente jusqu'à la dernière image
+    zoomVers(lerp(1.22, 1.32, ss(0, DUR - T.check, u)), 470, 900, () => fin(t));   // cx ≥ 540/z : le décor couvre toujours le bord gauche                                 // cadre neuf, poussée lente jusqu'à la dernière image
     const tIs = atN('is', 1), nod = Math.sin(Math.PI * ss(tIs, tIs + 0.5, t));
     ratonMatin(t, 560, lerp(1400, 1120, ss(0, 0.25, u)) + 14 * nod, ratonRegard(u - 0.1, { tilt: 0.1 * nod - 0.06, headDy: 10 * nod, lookX: -10, browUp: 0.8 * ss(T.check + 0.3, T.check + 0.7, t), mouth: 'smile' }));
   }
