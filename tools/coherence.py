@@ -244,7 +244,7 @@ def c_mesure(env, cfg, recette, outils):
         return ["editorial/en_vigueur.json : « reperes.mesure » absent (seuils du lot, repères de rétention)"]
     try:
         L, R, F, C, S, B, pv = m["lot"], m["retention"], m["frein_sujet"], m["compte"], m["serie"], m["bandes_pronostic"], m["percee_vues"]
-        L["taille"], L["confirme"], L["aucun_gain"], L["arret_sur"], L["arret_percees"], L["pilotes"]
+        L["taille"], L["confirme"], L["aucun_gain"], L["arret_sur"], L["arret_percees"], L["clos_h"], L["pilotes"]
     except (KeyError, TypeError) as e:
         return [f"editorial/en_vigueur.json → reperes.mesure incomplet : {e}"]
     out, n = [], lambda x: int(str(x).replace(" ", "").replace("\u202f", ""))

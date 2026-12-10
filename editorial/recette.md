@@ -130,6 +130,7 @@ Aucun juge n'est rendu par le fil qui fabrique. Rien ne sort sans les trois feux
 - 5 ou moins : aucun gain montré.
 - Entre les deux : indécis.
 - Arrêt et révision si 1 ou moins sur les 10 premiers, ou si sur ces 10 aucun ne perce et aucun ne tient les repères de rétention. On ne publie pas plus pour compenser.
+- Un film dont une plateforme n'a pas de relevé à H+24, 30 h après sa sortie (Reel que l'API ne laisse plus lire, relevés en panne), est **non jugeable** : la mesure manque, il compte comme une percée possible, jamais comme un raté. L'arrêt sur les 10 premiers n'est acquis que s'il tient même en comptant ces films percés ; sinon le journal écrit « arrêt à trancher par h ». Sur 20, le compte s'écrit en fourchette. Une percée venue après H+24, sur Instagram ou sur Facebook, se compte à part (« tardive ») et n'entre pas dans le verdict (9/12 : le siège trop près du volant, 1 935 vues Facebook à H+24, 24 782 à H+40 ; sur 88 Reels suivis au moins 64 h, 16 percées à H+24 et 17 à H+72).
 
 Ce que ces seuils valent : au taux de base de 25 %, 9 sur 20 arrive 4 fois sur 100 par hasard ; si le taux vrai monte à 34 %, 21 fois sur 100 ; à 50 %, 75 fois sur 100. Le seuil confirme donc la V2 seulement si elle double à peu près le taux de percée. Pronostic de Claude (8/12) : 10 % d'atteindre 9 ; 30 % si 3 des 5 premiers passent 10 000 ; 3 % si aucun des 5 premiers ne passe 5 000.
 

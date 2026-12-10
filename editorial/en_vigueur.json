@@ -151,6 +151,7 @@
     "aucun_gain": 5,
     "arret_sur": 10,
     "arret_percees": 1,
+    "clos_h": 30,
     "pilotes": ["en_ep143_wheelshake"]
    },
    "retention": {
@@ -173,7 +174,7 @@
     "facteur": 2
    },
    "bandes_pronostic": ["< 3 k", "3-10 k", "> 10 k"],
-   "nature": "seuils du verdict du lot de la V2 et repères de lecture d'un Reel. « percee_vues » : vues à H+24, sur Instagram ou sur Facebook. « lot » : 20 films, confirmé à 9 percées ou plus, aucun gain montré à 5 ou moins, arrêt et révision si 1 percée ou moins sur les 10 premiers ; « pilotes » : films V2 sortis hors du lot. « retention » : un Reel tient la rétention sous 28 % d'abandon à 3 s et au-dessus de 58 % regardé. « frein_sujet » : rétention tenue, moins de 5 000 vues et moins de 1 partage pour 1 000 vues, le frein est le sujet ou la promesse. « compte » : médianes du compte à battre. « serie » : les 8 premiers films du lot contre les 8 Reels d'avant, confirmé si les abonnés pour 1 000 vues sont au moins doublés. « bandes_pronostic » : les trois bandes du pronostic écrit avant la sortie dans statut.json",
+   "nature": "seuils du verdict du lot de la V2 et repères de lecture d'un Reel. « percee_vues » : vues à H+24, sur Instagram ou sur Facebook. « lot » : 20 films, confirmé à 9 percées ou plus, aucun gain montré à 5 ou moins, arrêt et révision si 1 percée ou moins sur les 10 premiers ; « pilotes » : films V2 sortis hors du lot ; « clos_h » : 30 h après sa sortie (fin de la fenêtre du relevé de H+24), un film dont une plateforme n'a pas de relevé à H+24 est non jugeable, compté comme une percée possible, jamais comme un raté. « retention » : un Reel tient la rétention sous 28 % d'abandon à 3 s et au-dessus de 58 % regardé. « frein_sujet » : rétention tenue, moins de 5 000 vues et moins de 1 partage pour 1 000 vues, le frein est le sujet ou la promesse. « compte » : médianes du compte à battre. « serie » : les 8 premiers films du lot contre les 8 Reels d'avant, confirmé si les abonnés pour 1 000 vues sont au moins doublés. « bandes_pronostic » : les trois bandes du pronostic écrit avant la sortie dans statut.json",
    "source": "cahier de h du 8/12/2026, §10 ; editorial/recette.md, « Les vérifications, sur chaque Reel » et « Verdict de la V2, sur 20 Reels » ; docs/refonte_2026-12-08.md, section 6",
    "lu_par": "tools/lot.py, tools/double_lecture.py, tools/conversion_abonnes.py, tools/vue_reels.py, tools/verrou_regles.py (pronostics à la sortie), tools/coherence.py ; seul endroit où ces seuils s'écrivent en chiffres"
   }

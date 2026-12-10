@@ -636,25 +636,28 @@
       "fiche": "editorial/selection/2026-12-09_lot_serie.md",
       "type": "danger_corps",
       "titre": "New bulbs won't fix your headlights. The plastic is eating the light.",
-      "mecanisme": "L'optique en plastique, jaunie par le soleil, retient la lumière : un phare terni ne donne que 20 % de la lumière d'un phare neuf, 22 % en feux de croisement ; remise en état environ 70 %, remplacement 100 % (AAA, 2018)",
+      "mecanisme": "L'optique en plastique, jaunie par le soleil, disperse et retient la lumière. AAA (rapport de décembre 2018) : avec des ampoules NEUVES derrière les optiques d'occasion de deux berlines de 2007, il sort en feux de croisement 26,21 % (Altima) et 18,65 % (Malibu) de la lumière d'une optique neuve, 22,43 % en moyenne ; le communiqué arrondit à 20 %. Après polissage : 70,40 % en moyenne ; optique d'origine neuve : 100 %",
       "fausse_intuition": "Les ampoules sont usées, il en faut de plus fortes",
       "preuve_croyance": "AAA, 11/12/2018 : « most drivers are not in the habit of routinely inspecting their headlights » ; signes de dégradation dès trois à cinq ans",
       "qui": "tout conducteur d'une voiture de quelques années, maintenant qu'il fait nuit à 17 h",
       "perte": {
         "nature": "corps",
-        "chiffre": "20 % de la lumière d'un phare neuf (AAA 2018, essai sur les phares de deux berlines d'environ 11 ans)",
+        "chiffre": "22 % de la lumière d'une optique neuve en feux de croisement, ampoules neuves (AAA 2018, moyenne de deux berlines de 2007 ; à la voix : « about a fifth »)",
         "a_0s": true
       },
       "destinataire": "le parent qui « n'aime plus conduire la nuit »",
       "erreur_raton": "il change les ampoules, rallume, la route reste aussi sombre",
-      "ouverture_0s": "deux phares de face la nuit, l'un clair, l'autre jaune et voilé, et leurs deux faisceaux sur la route",
-      "geste": "regarder l'optique de jour ; si l'ampoule se voit mal à travers, faire polir ou remplacer l'optique",
+      "ouverture_0s": "un phare en gros plan, la nuit, au ras du sol : le plastique jauni s'allume comme une lanterne, la lueur meurt devant le pare-chocs ; par terre, la boîte des ampoules neuves et l'ancienne ampoule (dessinée : essais/cloudylights/ouverture.jpg)",
+      "geste": "regarder l'optique de jour : si l'ampoule ne se voit plus nettement à travers, c'est l'optique qu'il faut remplacer (AAA recommande le remplacement). Le polissage va en description : environ 70 %, plus d'éblouissement que la norme américaine n'admet, interdit en Allemagne (ADAC)",
       "promesse": "Next: why new bulbs won't fix your headlights.",
       "action": null,
       "scenes": [],
       "scene_manquante": null,
       "sources": [
-        "AAA Newsroom, 11/12/2018, The dangers of driving with cloudy headlights, https://newsroom.aaa.com/2018/12/dangers-driving-cloudy-headlights"
+        "AAA, Headlamp Lens Deterioration, rapport complet, décembre 2018, https://www.aaa.com/AAA/common/AAR/files/Headlamp-Lens-Deterioration.pdf (« New bulbs were used for both high beam and low beam operation in each individual headlamp » ; figure 5 et section 3.3)",
+        "AAA Newsroom, 11/12/2018, The dangers of driving with cloudy headlights, https://newsroom.aaa.com/2018/12/dangers-driving-cloudy-headlights",
+        "Consumer Reports, Old Headlights Can Be Dangerously Dim, https://www.consumerreports.org/car-repair-maintenance/old-headlights-can-be-dangerously-dim (« All bulbs dim over time » ; les optiques polies se revoilent en un an)",
+        "ADAC, Matte Scheinwerfer polieren: Erlaubt oder verboten?, https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/licht-und-beleuchtung/scheinwerfer-polieren/ (ministère fédéral des transports : polir une optique est « unzulässig »)"
       ],
       "S": 3,
       "E": 3,
@@ -667,8 +670,9 @@
         111
       ],
       "saison": "novembre-février",
-      "limite": "Le chiffre vient des phares de deux berlines d'environ 11 ans : à dire avec cette réserve. Le geste coûte de l'argent, il n'est pas immédiat. L'ép. 19 citait une autre recherche AAA sur la portée des feux de croisement",
-      "oui_h": "9/12 09:23 « Oui aux six » (carte « Accepter les six sujets de la série qui passent le juge ? »)"
+      "limite": "Deux voitures seulement (Malibu et Altima 2007, phares halogènes à réflecteur) : le chiffre se dit avec cette réserve, en description. Les ampoules faiblissent aussi avec l'âge (Consumer Reports) : le film parle d'une optique ternie, pas de toutes les voitures. Le polissage n'est pas un geste à dire à tous (éblouissement, interdit en Allemagne). L'ép. 19 citait une autre recherche AAA sur la portée des feux de croisement",
+      "oui_h": "9/12 09:23 « Oui aux six » (carte « Accepter les six sujets de la série qui passent le juge ? »)",
+      "pitch": "editorial/selection/2026-12-09_phares_ternis.md"
     },
     {
       "id": "pothole",
@@ -965,10 +969,10 @@
       "vague": 2,
       "fiche": "editorial/selection/2026-12-09_lot_serie.md",
       "type": "danger_corps",
-      "titre": "Driving home with the trunk open? Close your windows.",
-      "mecanisme": "Coffre ou hayon ouvert en roulant, les gaz d'échappement peuvent entrer dans l'habitacle (notices Kia et Hyundai). La marche à suivre des notices : toutes les vitres fermées, aérateurs ouverts, air extérieur, ventilation au maximum",
-      "fausse_intuition": "Coffre ouvert et vitres baissées, on a tout l'air frais qu'il faut",
-      "preuve_croyance": "Non vérifiée : aucune enquête lue. Indice : les deux notices écrivent la consigne inverse du réflexe (fermer les vitres)",
+      "titre": "Driving home with the trunk open? Your car is pulling its own exhaust inside.",
+      "mecanisme": "Notice Honda (Accord Hybrid 2023, CR-V 2025) : « When you operate a vehicle with the trunk open, airflow can pull exhaust gas into the interior and create a hazardous condition. » Marche à suivre commune aux quatre constructeurs lus (Honda, Kia, Hyundai, General Motors) : air extérieur, ventilation au maximum. Sur les vitres, ils se contredisent : Kia, Hyundai et General Motors écrivent « Close all windows » ; Honda écrit « open all the windows »",
+      "fausse_intuition": "Le pot est dehors, derrière la voiture : la fumée part avec le vent, et coffre ouvert on a tout l'air frais qu'il faut",
+      "preuve_croyance": "Non mesurée : aucune enquête lue. Indice : quatre constructeurs écrivent une marche à suivre pour ce cas précis",
       "qui": "quiconque rapporte un objet trop long pour le coffre : le sapin cette semaine, une planche, un vélo, un meuble",
       "perte": {
         "nature": "corps",
@@ -976,16 +980,19 @@
         "a_0s": true
       },
       "destinataire": "celui qui rentre le sapin coffre ouvert",
-      "erreur_raton": "il rapporte le sapin, hayon ficelé ouvert, vitres baissées « pour l'air » ; il bâille, la tête lourde, les yeux qui piquent",
+      "erreur_raton": "il rapporte le sapin, hayon ficelé ouvert, ventilation coupée « j'ai déjà tout l'air qu'il faut » ; il bâille, la tête lourde, les yeux qui piquent",
       "ouverture_0s": "l'arrière de la voiture qui roule au crépuscule, hayon ouvert ficelé sur un sapin, la vapeur du pot qui s'enroule et rentre dans le coffre",
-      "geste": "fermer toutes les vitres, ouvrir les aérateurs, air extérieur, ventilation à fond",
-      "promesse": "Next: why you close the windows when the trunk is open.",
+      "geste": "air extérieur et ventilation à fond (les quatre notices le disent) ; pour les vitres, suivre la notice de sa voiture",
+      "promesse": "Next: why your fan goes on full blast when the trunk is open.",
       "action": null,
       "scenes": [],
       "scene_manquante": null,
       "sources": [
+        "Honda Accord Hybrid 2023, Carbon Monoxide Gas, https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30B2323IOM/enu/details/131245047-3554.html",
+        "Honda CR-V 2025, Carbon Monoxide Gas, https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02525IOM/enu/details/131240047-3554.html",
         "Kia K4 2026, Before driving, https://ownersmanual.kia.com/full_webhelp/CL4/2026/en_US/topics/t00327.html",
-        "Hyundai Tucson 2025, Driving your vehicle, https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/en_US/driving.html"
+        "Hyundai Tucson 2025, Driving your vehicle, https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/en_US/driving.html",
+        "Chevrolet Spark 2021, Owner's Manual (Engine Exhaust), https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Spark_OM_en_US_U_84732004C_2021FEB01_3P.pdf"
       ],
       "S": 3,
       "E": 3,
@@ -995,11 +1002,13 @@
       "proche_de": [
         108,
         123,
-        46
+        46,
+        76
       ],
       "saison": "toute l'année, sapins en décembre",
-      "limite": "Les notices donnent la consigne et le danger, pas l'explication (pourquoi les gaz rentrent, pourquoi fermer les vitres) : elle ne se dit pas sans source. Voisins par le monoxyde : ép. 108 et 123 (pot sous la neige), ép. 46 (garage). Même vapeur de pot à l'image que l'ép. 140 : cadrage et décor à refaire à neuf (h 6/12)",
-      "oui_h": "9/12 09:23 « Oui aux six » (carte « Accepter les six sujets de la série qui passent le juge ? »)"
+      "limite": "CORRIGÉ le 9/12 vers 09:55, après l'accord de h : le titre accepté (« Close your windows ») donnait pour règle la consigne de Kia et de Hyundai, que Honda contredit (« open all the windows »). L'angle devient ce que les quatre notices disent toutes : coffre ouvert, l'air qui s'engouffre ramène les gaz dans l'habitacle ; air extérieur, ventilation à fond. Le contre-pied « fermer les vitres » ne peut plus être dit comme une règle. Aucune source lue n'explique pourquoi les constructeurs divergent sur les vitres. Danger non chiffré. Voisins par le monoxyde : ép. 108 et 123 (pot sous la neige), ép. 46 (garage) ; par le réglage de ventilation : ép. 76 (recyclage). Même vapeur de pot à l'image que l'ép. 140 : cadrage et décor à refaire à neuf (h 6/12)",
+      "oui_h": "9/12 09:23 « Oui aux six » (carte « Accepter les six sujets de la série qui passent le juge ? »)",
+      "titre_accepte_par_h": "Driving home with the trunk open? Close your windows."
     },
     {
       "id": "batterylight",
@@ -1383,6 +1392,272 @@
       ],
       "saison": "toute l'année",
       "limite": "Voisin de l'ép. 64 (les trois voyants) et du voyant batterie du même lot : deux films de voyant se ressemblent à l'image. L'image d'ouverture est un petit objet éclairé dans un habitacle, le cadrage que h a refusé le 3/12 : elle doit être très serrée, ou partir de la voiture qui broute. Modèle Honda non lu sur la page"
+    },
+    {
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 4,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "id": "loadedtrunk",
+      "type": "danger_corps",
+      "titre": "What you stacked in the trunk weighs like an elephant at 28 mph.",
+      "mecanisme": "ADAC, essai de choc (page du 9/7/2026) : à 45 km/h (28 mph), un chargement de 145 kg mal arrimé pèse un court instant plus de sept tonnes sur les ceintures (« Bei einer Kollision mit Tempo 45 wirkt eine 145 kg schwere Ladung kurzzeitig mit über sieben Tonnen auf die Sicherheitsgurte ») ; meubles et cartons partent vers l'avant, arrachent en partie les sièges avant de leurs ancrages et frappent conducteur et passager à la tête. Consignes ADAC : le lourd en bas ; les ceintures des places arrière vides bouclées en diagonale pour soutenir le dossier ; le filet s'il existe",
+      "fausse_intuition": "Hayon fermé, dossier relevé : ce qui est derrière moi reste derrière moi",
+      "preuve_croyance": "Non mesurée : aucune enquête lue. Indice : l'ADAC écrit que ce danger est « häufig unterschätzt » (souvent sous-estimé)",
+      "qui": "quiconque revient d'un magasin de meubles ou de bricolage, déménage un proche, ou charge la voiture pour les fêtes",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "145 kg de chargement à 45 km/h : plus de sept tonnes un court instant (ADAC, essai de choc) ; coups à la tête « lebensgefährlich » pour le conducteur et le passager",
+        "a_0s": true
+      },
+      "destinataire": "celui qui remplit la voiture jusqu'au plafond pour les fêtes",
+      "erreur_raton": "au parking du magasin de meubles, il empile les cartons jusqu'au plafond, le plus lourd tout en haut, claque le hayon, fier ; au premier freinage sec, la pile part vers les appuie-tête",
+      "ouverture_0s": "parking en plein jour, hayon ouvert : une tour de cartons qui dépasse les dossiers, le raton hisse le plus lourd tout en haut",
+      "geste": "le lourd en bas contre le dossier, rien au-dessus des dossiers, et boucler les ceintures des places arrière vides",
+      "promesse": "Next: why you buckle the empty back seats before a big haul.",
+      "sources": [
+        "ADAC, Crashtest: Darum ist Ladungssicherung so wichtig (9/7/2026), https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/ladungssicherung/ladung-sichern/"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        114,
+        "hatchopen"
+      ],
+      "saison": "toute l'année, pointe aux fêtes et aux déménagements",
+      "limite": "Une seule source, allemande : essai sur un break (Golf Variant), chiffres en km/h et en kg, à convertir à l'antenne (28 mph, 320 lb). Les sept tonnes portent sur un chargement de 145 kg, pas sur un objet seul. L'effet des ceintures bouclées est une consigne de l'ADAC : aucune mesure lue. Voisin du coffre ouvert (n° 11) par le décor : deux films de coffre chargé dans le même lot, cadrages à différencier. Voisin de l'ép. 114 (objet libre dans l'habitacle)"
+    },
+    {
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 4,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "id": "dryleaves",
+      "type": "danger_voiture",
+      "titre": "You parked on dry leaves. The part right above them runs at 550 degrees or more.",
+      "mecanisme": "Texas A&M Forest Service : « Avoid driving, parking, or idling over tall, dry grass. The catalytic converter underneath your vehicle is hot enough to ignite vegetation it contacts. Its temperature is between 550 to –1,600 degrees when operating and can reach 2,000 degrees if not running properly. » (degrés Fahrenheit ; le tiret devant 1,600 est une coquille de la page). Notice Mazda3 2026 : « Parking over or near anything flammable, such as dry grass, is dangerous. Even with the engine is turned off, the exhaust system remains very hot after normal use and could ignite anything flammable. A resulting fire could cause serious injury or death. » Notice Kia 2024 (code ON) : « Do not park or stop the vehicle near flammable items such as leaves, paper, oil, and tire. Such items placed near the exhaust system can become a fire hazard. » US Forest Service (région 5) : « Catalytic converters, hot exhaust pipes, and letting your tow chains drag can spark a wildfire. »",
+      "fausse_intuition": "Moteur coupé, la voiture est froide ; un tas de feuilles, c'est un tapis",
+      "preuve_croyance": "Non mesurée : aucune enquête lue. Indice : deux constructeurs l'écrivent en avertissement, et Mazda précise « even with the engine turned off »",
+      "qui": "quiconque se gare sur un bas-côté, dans un champ (sapinière, marché de Noël, match) ou sur les feuilles amassées contre le trottoir",
+      "perte": {
+        "nature": "voiture",
+        "chiffre": "pot catalytique entre 550 et 1 600 °F en marche, jusqu'à 2 000 °F s'il fonctionne mal (Texas A&M Forest Service) ; « A resulting fire could cause serious injury or death » (Mazda)",
+        "a_0s": true
+      },
+      "destinataire": "celui qui se gare dans l'herbe sèche ou sur les feuilles",
+      "erreur_raton": "il se gare sur un gros tas de feuilles sèches, « c'est moelleux », coupe le moteur et part faire ses courses ; sous la voiture les feuilles brunissent, fument, prennent ; il revient les bras chargés devant sa voiture en feu",
+      "ouverture_0s": "de jour, au ras du sol : le dessous d'une voiture qui s'avance et s'arrête sur un tas de feuilles sèches, le pot encore chaud juste au-dessus",
+      "geste": "se garer sur du dur ou de la terre nue ; jamais sur l'herbe sèche ni sur un tas de feuilles",
+      "promesse": "Next: the one spot you should never park on.",
+      "sources": [
+        "Texas A&M Forest Service, Equipment Use (prévention des feux), https://tfsweb.tamu.edu/?p=12963",
+        "Mazda3 2026, Warnings and Cautions for Using the Emission Control System, https://www.mazdausa.com/static/manuals/2026/mazda3/contents/65280900.html",
+        "Kia 2024 (code ON), Risk of fire or burns when parking or stopping vehicle, https://ownersmanual.kia.com/full_webhelp/ON/2024/en_US/topics/t00006.html",
+        "USDA Forest Service, Pacific Southwest Region, Fire prevention, https://www.fs.usda.gov/r05/fire/prevention"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        68,
+        108,
+        123
+      ],
+      "saison": "automne et été sec ; en décembre, là où il n'a pas neigé",
+      "limite": "Jugé deux fois : au premier passage (9/12, sans chiffre de température) 9 sur 12 ; le chiffre vient d'une source lue ensuite. La température est celle du pot en marche : aucune source lue ne dit combien de temps il reste assez chaud une fois le moteur coupé, ni à quelle température des feuilles sèches prennent (un article SAE de 2017, Morse et al., en traite : seul son résumé a été lu, sans chiffre). Aucun nombre de feux de ce type. Saison : le sujet est le plus fort à l'automne et en été ; en décembre il vaut surtout pour les États sans neige. Mazda parle d'herbe sèche, Kia de feuilles. Voisin de l'ép. 68 (fumée sous le capot)"
+    },
+    {
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 4,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "id": "coathanger",
+      "type": "danger_corps",
+      "titre": "The shirts hanging behind you are hanging in front of an airbag.",
+      "mecanisme": "Notice Mazda CX-50 2025 : « Hanging heavy or sharp-ended objects such as a coat hanger from the assist grips or coat hooks is dangerous as they can fly off and hit an occupant in the cabin if a curtain air bag was to deploy, which could result in serious injury or death. » Notice Kia 2024 (code SK3) : « Do not hang other objects, such as hangers or hard objects except clothes. […] In an accident or when the curtain air bag is inflated, it may cause vehicle damage or bodily injury. »",
+      "fausse_intuition": "Ce crochet est fait pour ça : un cintre, c'est sa place",
+      "preuve_croyance": "Non mesurée : aucune enquête lue. Indice : la pièce s'appelle « coat hook », et les deux notices doivent préciser que seul le vêtement s'y accroche",
+      "qui": "quiconque rapporte des vêtements du pressing ou part à un mariage, à un entretien, à un repas de fête avec sa veste sur cintre",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "« serious injury or death » (Mazda), non chiffré",
+        "a_0s": true
+      },
+      "destinataire": "celui qui roule avec ses chemises sur cintre à la poignée",
+      "erreur_raton": "il accroche trois chemises sur cintres métalliques à la poignée, fier de les garder sans un pli ; au choc de côté, le rideau gonfle et les cintres partent dans l'habitacle",
+      "ouverture_0s": "de jour, vu de dehors à travers la vitre arrière : trois chemises sur cintres pendues à la poignée de maintien, juste devant le marquage AIRBAG du montant",
+      "geste": "le vêtement seul sur le crochet, sans cintre ; les cintres à plat dans le coffre",
+      "promesse": "Next: what you should never hang on that little hook.",
+      "sources": [
+        "Mazda CX-50 2025, Rear Coat Hooks, https://www.mazdausa.com/static/manuals/2025/cx-50/contents/67080100.html",
+        "Kia 2024 (code SK3), Coat hook, https://ownersmanual.kia.com/full_webhelp/SK3/2024/en_US/topics/t00224.html"
+      ],
+      "S": 3,
+      "E": 2,
+      "D": 3,
+      "I": 3,
+      "H": 2,
+      "proche_de": [
+        "seatcovers",
+        10,
+        11,
+        33,
+        97,
+        125
+      ],
+      "saison": "toute l'année, pointe aux fêtes",
+      "limite": "Troisième sujet de coussin gonflable après les housses (n° 16) et l'ép. 125 : parenté forte. La perte dépend d'un choc de côté, un accident rare : c'est le motif qui a recalé le capot (n° 18). Toutes les voitures n'ont pas de rideau gonflable. L'endroit d'où sort le rideau et le marquage AIRBAG du montant ne sont pas dans les deux pages lues : à sourcer avant tout texte ou dessin"
+    },
+    {
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 4,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "id": "cruisesnow",
+      "type": "danger_corps",
+      "titre": "Cruise control on a slick road can spin your tires.",
+      "mecanisme": "Notice Mazda CX-5 2025, régulateur de vitesse, « Do not use the cruise control function in the following locations » : « Slippery roads such as ice or snow-bound roads (Tires could spin causing you to lose vehicle control) ». National Weather Service, conduite d'hiver : « DO NOT use cruise control, brake quickly or make sharp turns. »",
+      "fausse_intuition": "Le régulateur tient une vitesse sage et régulière : par mauvais temps, il conduit plus prudemment que mon pied",
+      "preuve_croyance": "Non mesurée : aucune enquête lue. Indice : le National Weather Service l'écrit en capitales",
+      "qui": "tout conducteur sur voie rapide par neige ou verglas, donc cette semaine dans le nord des États-Unis",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "« lose vehicle control » (Mazda), non chiffré",
+        "a_0s": true
+      },
+      "destinataire": "celui qui met le régulateur quel que soit le temps",
+      "erreur_raton": "voie rapide blanche, il enclenche le régulateur et se cale au fond du siège, détendu ; une plaque, les roues patinent, la voiture part en travers",
+      "ouverture_0s": "de jour, vue de l'extérieur : une voiture sur une voie rapide blanche, une roue avant qui se met à patiner dans une gerbe de neige fondue, l'arrière qui commence à pivoter",
+      "geste": "couper le régulateur dès que la route est blanche ou luisante, et garder le pied sur la pédale",
+      "promesse": "Next: the button to switch off when the road turns white.",
+      "sources": [
+        "Mazda CX-5 2025, Cruise Control Function, https://www.mazdausa.com/static/manuals/2025/cx-5/contents/05282606.html",
+        "National Weather Service, Winter driving: getting traction, https://www.weather.gov/wrn/getting-traction"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 2,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        82,
+        52,
+        10,
+        90
+      ],
+      "saison": "hiver",
+      "limite": "Les sources donnent la conséquence (les roues patinent, perte de contrôle), pas l'enchaînement : pourquoi le régulateur aggrave la glissade ne se dira pas sans une source de plus. Conseil déjà répandu chez les conducteurs du nord : risque de « déjà connu ». Les régulateurs adaptatifs récents ont leurs propres limites, non lues ici. Aucun chiffre"
+    },
+    {
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 4,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "id": "wetbrakes",
+      "type": "danger_corps",
+      "titre": "Right after the car wash, your brakes are wet. Your car won't stop as quickly.",
+      "mecanisme": "Notice Kia 2025 (code MQ4a) : « Driving through water may wet the brakes. They can also get wet when your Kia is washed. Wet brakes can be dangerous! Your vehicle will not stop as quickly if the brakes are wet. Wet brakes may cause your Kia to pull to one side. To dry the brakes, apply the brakes lightly until the braking action returns to normal ». Notice Mazda CX-5 2025 : « Driving with wet brakes is dangerous. Increased stopping distance or the vehicle pulling to one side when braking could result in a serious accident. Light braking will indicate whether the brakes have been affected. »",
+      "fausse_intuition": "Des freins, c'est fait pour rouler sous la pluie : un lavage ne leur fait rien",
+      "preuve_croyance": "Non mesurée : aucune enquête lue. Indice : deux constructeurs l'écrivent en avertissement",
+      "qui": "quiconque sort d'un lavage ou traverse une grande flaque ; en hiver, les lavages contre le sel",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "« Your vehicle will not stop as quickly » (Kia) ; « Increased stopping distance […] could result in a serious accident » (Mazda) ; allongement non chiffré",
+        "a_0s": true
+      },
+      "destinataire": "celui qui sort du lavage et repart comme si de rien n'était",
+      "erreur_raton": "il sort du tunnel de lavage, voiture brillante, file vers le stop au bout de l'allée ; il freine comme d'habitude, la voiture glisse plus loin que la ligne et tire d'un côté",
+      "ouverture_0s": "de jour, la sortie d'un tunnel de lavage : une voiture ruisselante en sort, de l'eau coule de ses disques de frein, un panneau STOP dix mètres plus loin",
+      "geste": "en sortant, rouler doucement et freiner légèrement plusieurs fois, jusqu'à retrouver le freinage normal",
+      "promesse": "Next: what the car wash does to your brakes.",
+      "sources": [
+        "Kia 2025 (code MQ4a), Good braking practices, https://ownersmanual.kia.com/full_webhelp/MQ4A/2025/en_US/topics/t00386.html",
+        "Mazda CX-5 2025, Driving In Flooded Area, https://www.mazdausa.com/static/manuals/2025/cx-5/contents/04090700.html"
+      ],
+      "S": 3,
+      "E": 2,
+      "D": 3,
+      "I": 3,
+      "H": 3,
+      "proche_de": [
+        57,
+        17,
+        53,
+        "carwashwipers"
+      ],
+      "saison": "toute l'année ; en hiver, les lavages contre le sel",
+      "limite": "Aucun chiffre : ni l'allongement de la distance, ni sa durée. L'effet peut être bref, et un spectateur peut ne l'avoir jamais senti. La page Mazda parle de route inondée, celle de Kia nomme le lavage. Voisin de l'ép. 57 (laver en hiver) et des essuie-glaces au lavage (n° 10, recalé)"
+    },
+    {
+      "statut": "proposé",
+      "chaine": "canvas",
+      "lot": "2026-12-09",
+      "vague": 5,
+      "fiche": "editorial/selection/2026-12-09_lot_serie.md",
+      "action": null,
+      "scenes": [],
+      "scene_manquante": null,
+      "id": "apillar",
+      "type": "danger_corps",
+      "titre": "You looked before you turned. A whole person was standing behind your windshield pillar.",
+      "mecanisme": "Le montant qui tient le pare-brise cache une bande de route ; à un carrefour, un piéton ou un cycliste y tient en entier. RACV (Australie, 2011, 183 voitures mesurées au laser tournant, aucune à cinq étoiles) : « In some vehicles tested, a pedestrian or cyclist as close as nine metres away and a vehicle 20 metres away couldn’t be seen by the driver ». IIHS (étude n° 2352, accidents de sept États, 168 combinaisons de modèles mesurées) : pour un piéton heurté en tournant à gauche, une grande zone masquée côté conducteur (plus de 30 %) va avec « a significant 75.3% » de hausse du risque (odds) par rapport à une petite (20 % ou moins) ; 62,4 % pour une moyenne ; rien de significatif en tournant à droite. IIHS, méthode du Volpe Center : la part visible de la route dans les 10 m devant un Honda CR-V passe de 68 % (1997) à 28 % (2022) ; l'IIHS attribue l'essentiel de cette perte au capot plus haut et aux rétroviseurs plus gros (« the biggest changes in the blind zone are due to a higher hood […] and larger side mirrors »), les montants y contribuent. RAC : les montants ont épaissi pour tenir le toit en cas de tonneau",
+      "fausse_intuition": "J'ai regardé avant de tourner : s'il y avait eu quelqu'un, je l'aurais vu",
+      "preuve_croyance": "Non mesurée : aucune enquête lue. Indice : l'examen théorique britannique (DVSA) y consacre une question, avec l'explication « cyclists, motorcyclists and pedestrians who can easily be overlooked »",
+      "qui": "tout conducteur, à chaque carrefour où il tourne en coupant un passage piéton",
+      "perte": {
+        "nature": "corps",
+        "chiffre": "risque (odds) de heurter un piéton en tournant à gauche : + 75,3 % avec une grande zone masquée côté conducteur (IIHS) ; un piéton ou un cycliste à neuf mètres peut ne pas être visible (RACV)",
+        "a_0s": true
+      },
+      "destinataire": "celui qui jure qu'il regarde toujours avant de tourner",
+      "erreur_raton": "au carrefour, il regarde à gauche, voit un passage piéton vide, tourne ; quelqu'un sort de derrière le montant, déjà au milieu du passage ; il pile, le cœur dans la gorge",
+      "ouverture_0s": "de jour, depuis la place du conducteur : le montant gauche du pare-brise en gros plan, un passage piéton derrière, et au bord du montant la pointe d'une chaussure qui dépasse",
+      "geste": "avant de tourner, bouger la tête : se pencher vers l'avant puis revenir, pour regarder autour du montant (« Look and lean », RAC ; « Move your head to see around window frames », Bicycle Network)",
+      "promesse": "Next: the two seconds that show you who was hiding beside your windshield.",
+      "sources": [
+        "IIHS, « Effects of driver direct visibility in passenger vehicles on the risk of turning crashes with pedestrians » (bibliographie n° 2352, résumé lu le 9/12), https://www.iihs.org/topics/bibliography/ref/2352",
+        "IIHS, « New IIHS measurement technique points to growth in vehicle blind zones » (lu le 9/12), https://www.iihs.org/news/detail/new-iihs-measurement-technique-points-to-growth-in-vehicle-blind-zones",
+        "GoAuto, « Many people “driving blind” - RACV » (9/6/2011, cite le rapport Car Blindspot Ratings du RACV et son ingénieur Michael Case), https://www.goauto.com.au/news/general-news/safety/many-people-ldquo-driving-blind-rdquo-racv/2011-06-09/20506.html",
+        "RAC, « What are windscreen pillars? » (lu le 9/12), https://www.rac.co.uk/drive/advice/know-how/what-are-windscreen-pillars",
+        "Bicycle Network, « Turning blind » (lu le 9/12), https://bicyclenetwork.com.au/tips-resources/know-how/turning-blind/",
+        "Question de l'examen théorique britannique, explication DVSA recopiée par drivingtheorytest.uk (seconde main), https://www.drivingtheorytest.uk/car/alertness/when-do-windscreen-pillars-cause-a-serious-obstruction-to-your-view/20"
+      ],
+      "S": 2,
+      "E": 3,
+      "D": 3,
+      "I": 3,
+      "H": 2,
+      "proche_de": [
+        75,
+        105
+      ],
+      "saison": "toute l'année",
+      "limite": "Le chiffre de l'IIHS compare des voitures entre elles (grande zone masquée contre petite) : il ne mesure pas l'effet du geste, qu'aucune source lue ne chiffre. Il porte sur un rapport de cotes (odds), pas sur une probabilité, et sur le virage à gauche des pays où l'on roule à droite. Un article de presse titre « 70 % » pour la même étude : page non lue (403), le résumé de l'IIHS dit 75,3 %. Le rapport du RACV n'a pas été lu lui-même (article de GoAuto qui cite son ingénieur), il date de 2011 et vient d'un pays où l'on roule à gauche. Le rapport TRL PPR159 (2006), qui compte les accidents réels où le montant a joué, n'a pas pu être lu (pages bloquées) : c'est la source la plus à même de dire que le montant est rarement la seule cause, non vérifié. Ouverture vue de l'habitacle : de jour et sur un objet large, mais h a refusé le 3/12 les cadrages d'habitacle sombre. Le raton ne subit rien dans son corps : c'est un autre qui risque. Verdict du juge séparé, 10/12 à 09:11 Bruxelles : recalé, 9 sur 12 (déjà enseigné à l'auto-école, sources de seconde main, ouverture dans l'habitacle, le raton ne paie rien). Sa piste (« l'épaississement mesuré des montants sur 25 ans ») ne tient pas à la source : la perte mesurée par l'IIHS vient surtout du capot et des rétroviseurs. Pas de second passage"
     }
   ]
 }

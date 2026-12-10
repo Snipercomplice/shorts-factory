@@ -35,7 +35,13 @@ Verdict (seuils dans editorial/en_vigueur.json → reperes.mesure, seul endroit 
 à H+24 sur Instagram ou sur Facebook. Sur 20 : 9 ou plus, confirmée ; 5 ou moins, aucun gain montré ; entre les deux,
 indécis. Sur les 10 premiers : 1 percée ou moins, arrêt et révision ; si en plus aucun ne tient la rétention, c'est la
 recette qui se révise ; si certains la tiennent, le frein est le sujet ou la promesse (retour à l'étape 1). Une percée
-Facebook venue après H+24 est comptée à part (« tardive ») : elle n'entre pas dans le verdict.
+venue après H+24, sur Instagram ou sur Facebook (sous le seuil à H+24, au-dessus au dernier relevé), est comptée à part
+(« tardive ») : elle n'entre pas dans le verdict.
+Film non jugeable : reperes.mesure.lot.clos_h heures après sa sortie (30 : la fin de la fenêtre du relevé de H+24), une
+plateforme où il est sorti n'a pas de relevé à H+24 (Reel que l'API ne laisse plus lire, relevés en panne). Il n'est ni
+« trop tôt » ni raté : la mesure manque. Il compte comme une percée possible. Sur les 10 premiers, l'arrêt n'est acquis
+que s'il tient même en les comptant percés ; sinon l'état dit « arrêt à trancher par h ». Sur 20, le compte s'écrit en
+fourchette. Si les relevés reprennent et encadrent H+24, le film redevient jugé au passage suivant.
 Ce que cet outil ne fait pas : il ne décide rien et n'arrête aucune sortie ; il écrit l'état, h décide.
 """
 import csv, json, os, sys, tempfile, types
@@ -128,6 +134,13 @@ def fiche(n, eid, s, t, ctx):
     l = DL.lecture(ctx["ser"], eid)
     if s.get("facebook_id") and not ctx["ser"].get((eid, "facebook")) and l["percee_h24"] is False:
         l["percee_h24"] = None          # sorti sur Facebook, aucun relevé Facebook : le verdict ne se rend pas sur Instagram seul
+    age, seuil = (ctx["maintenant"] - t).total_seconds() / 3600, m["percee_vues"]
+    paires = (("Instagram", "instagram", l["ig24"], l["ig_der"]), ("Facebook", "facebook", l["fb24"], l["fb_der"]))
+    manque = None
+    if l["percee_h24"] is None and age >= m["lot"]["clos_h"]:
+        sans = [nom for nom, cle, a24, _ in paires if a24 is None and (ctx["ser"].get((eid, cle)) or s.get(f"{cle}_id"))] or ["Instagram", "Facebook"]
+        manque = " et ".join(sans) + (" non relevé à H+24" if len(sans) == 1 else " non relevés à H+24")
+    tard = [nom for nom, _, a24, der in paires if a24 is not None and a24 < seuil <= (der or 0)] if l["percee_h24"] is not True else []
     r = DL.retention(eid, ctx["rel"], ctx["bal"], ctx["dur"], m)
     c = ctx["codages"].get(eid) or {}
     no = ctx["notes"].get(eid, {})
@@ -146,45 +159,57 @@ def fiche(n, eid, s, t, ctx):
         abo[p] = round(1000 * a / v, 2) if v else None
     return {"n": n, "id": eid, "sortie": t.isoformat(), "variable": no.get("variable") or codee or None, "codage": bool(c.get("type_fin")),
             "pronostics": pron, "ig15": l["ig15"], "fb12": l["fb12"], "fb24": l["fb24"], "ig24": l["ig24"], "lecture": l["prono"],
-            "percee_h24": l["percee_h24"], "tardive": bool(l["verdict"] and l["percee_h24"] is False), "retention": r,
+            "percee_h24": l["percee_h24"], "non_jugeable": manque, "tardive": bool(tard), "tardive_sur": tard, "retention": r,
             "abonnes_pm_vues": abo,
             "passages_outre": len(outre), "courbe": no.get("courbe"), "commentaires": no.get("commentaires"), "lecon": no.get("lecon")}
 
 
 def verdict(lot, m):
-    """→ (code, phrase). Codes : pas_commence, en_cours, arret, confirmee, aucun_gain, indecis."""
+    """→ (code, phrase). Codes : pas_commence, en_cours, arret, arret_a_trancher, confirmee, aucun_gain, indecis."""
     L = m["lot"]
     if not lot:
         return "pas_commence", "le lot n'a pas commencé : aucun film V2 sorti hors pilotes"
     juges = [f for f in lot if f["percee_h24"] is not None]
+    nj = [f for f in lot if f["non_jugeable"]]
+    dit_nj = lambda fs: f"{len(fs)} film(s) non jugeable(s) à H+24 ({' ; '.join(f['id'] + ' : ' + f['non_jugeable'] for f in fs)})"
     p = sum(f["percee_h24"] is True for f in lot)
     dix = lot[:L["arret_sur"]]
-    if len(dix) == L["arret_sur"] and all(f["percee_h24"] is not None for f in dix):
-        p10 = sum(f["percee_h24"] for f in dix)
-        if p10 <= L["arret_percees"]:
+    if len(dix) == L["arret_sur"] and all(f["percee_h24"] is not None or f["non_jugeable"] for f in dix):
+        p10 = sum(f["percee_h24"] is True for f in dix)
+        nj10 = [f for f in dix if f["non_jugeable"]]
+        if p10 + len(nj10) <= L["arret_percees"]:     # l'arrêt tient même si chaque film non jugeable avait percé
             tiennent = sum(f["retention"]["tient"] is True for f in dix)
             suite = (f"{tiennent} film(s) tiennent la rétention : le frein est le sujet ou la promesse, retour à l'étape 1 et à la série"
                      if tiennent else "aucun ne tient la rétention : c'est la recette qui se révise")
-            return "arret", (f"arrêt et révision : {p10} percée(s) sur les {L['arret_sur']} premiers (seuil : {L['arret_percees']} ou moins) ; "
-                             f"{suite}. On ne publie pas plus pour compenser")
-    complet = len(lot) >= L["taille"] and len(juges) >= L["taille"]
-    reste = L["taille"] - len(juges)
+            return "arret", (f"arrêt et révision : {p10} percée(s) sur les {L['arret_sur']} premiers (seuil : {L['arret_percees']} ou moins)"
+                             + (f", acquis même en comptant percé(s) {dit_nj(nj10)}" if nj10 else "") + f" ; {suite}. On ne publie pas plus pour compenser")
+        if p10 <= L["arret_percees"]:
+            return "arret_a_trancher", (f"arrêt à trancher par h : {p10} percée(s) sur les {L['arret_sur']} premiers et {dit_nj(nj10)} ; "
+                                        f"le seuil d'arrêt ({L['arret_percees']} ou moins) est atteint si aucun d'eux n'a percé, et la mesure ne le dit pas")
+    complet = len(lot) >= L["taille"] and len(juges) + len(nj) >= L["taille"]
+    reste = L["taille"] - len(juges)     # ni jugés ni sortis, ou non jugeables : comptés comme des percées possibles
     if p >= L["confirme"]:
         return "confirmee", f"V2 confirmée : {p} percées (seuil : {L['confirme']} sur {L['taille']})" + ("" if complet else f", acquis avant la fin du lot ({len(juges)} films jugés)")
     if p + reste <= L["aucun_gain"]:
         return "aucun_gain", f"aucun gain montré : {p} percée(s) (seuil : {L['aucun_gain']} ou moins sur {L['taille']})" + ("" if complet else f", acquis avant la fin du lot ({len(juges)} films jugés)")
+    if complet and nj:
+        return "indecis", (f"indécis : {p} percée(s) sur {L['taille']} et {dit_nj(nj)} ; selon eux le compte va de {p} à {p + len(nj)} "
+                           f"(confirmée à {L['confirme']}, aucun gain montré à {L['aucun_gain']} ou moins)")
     if complet:
         return "indecis", f"indécis : {p} percées sur {L['taille']} (entre {L['aucun_gain'] + 1} et {L['confirme'] - 1})"
-    return "en_cours", (f"en cours : {len(lot)} film(s) sorti(s) sur {L['taille']}, {len(juges)} jugé(s) à H+24, {p} percée(s) ; "
+    return "en_cours", (f"en cours : {len(lot)} film(s) sorti(s) sur {L['taille']}, {len(juges)} jugé(s) à H+24, {p} percée(s)"
+                        + (f", {dit_nj(nj)}" if nj else "") + " ; "
                         f"confirmée à {L['confirme']}, aucun gain montré à {L['aucun_gain']} ou moins, arrêt si {L['arret_percees']} ou moins sur les {L['arret_sur']} premiers")
 
 
-def etat(racine=RACINE):
+def etat(racine=RACINE, maintenant=None):
+    """maintenant : l'instant de la lecture (par défaut, l'heure qu'il est) ; il sert à dire qu'un film sans relevé à H+24
+    est non jugeable une fois la fenêtre close. L'essai le fixe, pour ne pas dépendre du jour où il tourne."""
     cfg = V.charger(P(racine, "config", "publication.json"), {}) or {}
     m = mesure(racine)
     rel = DL.releves(racine)
     ab, vues = CA.charger(racine)
-    ctx = {"mesure": m, "rel": rel, "ser": {k: sorted({(r["heures"], r["vues"]) for r in v}) for k, v in rel.items()},
+    ctx = {"mesure": m, "rel": rel, "maintenant": maintenant or datetime.now(timezone.utc), "ser": {k: sorted({(r["heures"], r["vues"]) for r in v}) for k, v in rel.items()},
            "bal": DL.balayages(racine), "dur": DL.durees(racine), "codages": codages(racine), "notes": notes(racine),
            "outre": passages_outre.lire(P(racine, "mesures", "passages_outre.csv")),
            "abonnes": {p: CA.estimer(ab.get(p, {}), vues.get(p, {}))[0] for p in ("instagram", "facebook")}}
@@ -199,8 +224,9 @@ def etat(racine=RACINE):
     except Exception as ex:   # noqa: BLE001 (l'état de la baisse ne doit pas empêcher d'écrire le journal)
         baisse = f"baisse : calcul en panne ({type(ex).__name__} : {ex})"
     pr = {q: [sum(f["pronostics"][q]["juste"] is True for f in fiches), sum(f["pronostics"][q]["juste"] is not None for f in fiches)] for q in ("claude", "h")}
-    return {"genere": datetime.now(timezone.utc).isoformat(timespec="minutes"), "depuis": depuis.isoformat() if depuis else None,
+    return {"genere": ctx["maintenant"].isoformat(timespec="minutes"), "depuis": depuis.isoformat() if depuis else None,
             "taille": m["lot"]["taille"], "sortis": len(fiches), "juges": sum(f["percee_h24"] is not None for f in fiches),
+            "non_jugeables": sum(bool(f["non_jugeable"]) for f in fiches),
             "percees": sum(f["percee_h24"] is True for f in fiches), "tardives": sum(f["tardive"] for f in fiches),
             "tiennent": sum(f["retention"]["tient"] is True for f in fiches), "freins_sujet": sum(bool(f["retention"]["frein_sujet"]) for f in fiches),
             "passages_outre": len(outre_v2), "pronostics_justes": pr, "verdict": code, "phrase": phrase, "baisse": baisse,
@@ -221,7 +247,8 @@ def _pron(p):
 
 def _ligne(f):
     r = f["retention"]
-    perc = {True: "oui", False: "non" + (" (percée tardive, hors verdict)" if f["tardive"] else ""), None: "trop tôt"}[f["percee_h24"]]
+    tard = f" (percée tardive sur {' et '.join(f['tardive_sur'])}, hors verdict)" if f["tardive"] else ""
+    perc = {True: "oui", False: "non" + tard, None: (f"non jugeable : {f['non_jugeable']}" + tard) if f["non_jugeable"] else "trop tôt"}[f["percee_h24"]]
     quand = datetime.fromisoformat(f["sortie"]).astimezone(BXL).strftime("%d/%m %H:%M")
     ab = f["abonnes_pm_vues"]
     return [str(f["n"] or "pilote"), f["id"], quand, f["variable"] or "non notée", _pron(f["pronostics"]["claude"]), _pron(f["pronostics"]["h"]),
@@ -243,6 +270,7 @@ def markdown(e, m):
            "Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.", "",
            f"**État du verdict.** {e['phrase'][0].upper() + e['phrase'][1:]}.", "",
            f"- Films du lot sortis : {e['sortis']} sur {e['taille']} ; jugés à H+24 : {e['juges']} ; percées : {e['percees']}"
+           + (f" ; non jugeables (une plateforme sans relevé à H+24, {m['lot']['clos_h']} h après la sortie) : {e['non_jugeables']}" if e["non_jugeables"] else "")
            + (f" ; percées tardives, hors verdict : {e['tardives']}" if e["tardives"] else "") + ".",
            f"- Rétention tenue (abandon à 3 s sous {ret['abandon_3s_max']} %, plus de {ret['part_regardee_min']} % regardé) : {e['tiennent']} film(s) ; "
            f"rétention tenue sans percée (frein = sujet ou promesse) : {e['freins_sujet']}.",
@@ -265,7 +293,7 @@ def markdown(e, m):
 
 def imprimer(e):
     print(e["phrase"])
-    print(f"sortis {e['sortis']}/{e['taille']} · jugés {e['juges']} · percées {e['percees']} · tardives {e['tardives']} · rétention tenue {e['tiennent']} · "
+    print(f"sortis {e['sortis']}/{e['taille']} · jugés {e['juges']} · non jugeables {e['non_jugeables']} · percées {e['percees']} · tardives {e['tardives']} · rétention tenue {e['tiennent']} · "
           f"passages outre depuis la V2 {e['passages_outre']}")
     print(e["baisse"])
     for titre, fs in (("lot", e["films"]), ("pilotes", e["pilotes"])):
@@ -279,8 +307,10 @@ def imprimer(e):
 
 # ---------- essai : chaque seuil doit savoir tomber ----------
 
-def _bac(m, plan, pilotes=()):
-    """Dépôt de bac à sable. plan : liste de (vues IG à H+24, abandon à 3 s, % regardé) ; None = film pas encore jugé."""
+def _bac(m, plan, pilotes=(), plus=None):
+    """Dépôt de bac à sable. plan : liste de (vues IG à H+24, abandon à 3 s, % regardé) ; None = un seul relevé Instagram, à
+    H+3 (film pas encore jugé, ou Reel que l'API ne lit plus). plus : {rang du film: {plateforme: [(âge h, vues), …]}},
+    des relevés en plus ; un film qui en a sur Facebook porte un facebook_id."""
     d = tempfile.mkdtemp(prefix="lot_essai_")
     for sous in ("config", "editorial", "mesures", "episodes"):
         os.makedirs(P(d, sous))
@@ -293,21 +323,26 @@ def _bac(m, plan, pilotes=()):
     for i, (eid, x) in enumerate(zip(noms, plan)):
         t = t0 + timedelta(days=i)
         os.makedirs(P(d, "episodes", eid))
-        json.dump({"etape": "video_validee", "publish_at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "instagram_id": str(i),
-                   "pronostic_claude": "3-10 k : essai", "pronostic_h": "> 10 k (h 10/12 17:00 « ça va percer »)"},
-                  open(P(d, "episodes", eid, "statut.json"), "w"))
+        enplus = (plus or {}).get(i, {})
+        st = {"etape": "video_validee", "publish_at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "instagram_id": str(i),
+              "pronostic_claude": "3-10 k : essai", "pronostic_h": "> 10 k (h 10/12 17:00 « ça va percer »)"}
+        if enplus.get("facebook"):
+            st["facebook_id"] = "fb" + str(i)
+        json.dump(st, open(P(d, "episodes", eid, "statut.json"), "w"))
         dur.append((eid, 30.0))
+        for plat, pts in enplus.items():
+            stats += [(t + timedelta(hours=h), eid, plat, h, v, None) for h, v in pts]
         if x is None:
-            stats.append((t + timedelta(hours=3), eid, 3.0, 900, 14.0))
+            stats.append((t + timedelta(hours=3), eid, "instagram", 3.0, 900, 14.0))
             continue
         vues, abandon, part = x
         for h, v in ((1.5, vues * 0.2), (23.0, vues * 0.97), (25.0, vues * 1.03)):
-            stats.append((t + timedelta(hours=h), eid, h, v, 30.0 * part / 100))
+            stats.append((t + timedelta(hours=h), eid, "instagram", h, v, 30.0 * part / 100))
         bal.append((eid, 23.0, abandon))
     with open(P(d, "mesures", "stats_reels.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["releve", "episode", "plateforme", "heures", "vues", "portee", "duree_moy_s", "partages", "enregistrements", "likes", "commentaires", "erreur"])
-        for t, eid, h, v, moy in sorted(stats):
-            w.writerow([t.isoformat(timespec="minutes"), eid, "instagram", h, round(v), round(v * 0.7), moy, 1, 1, 10, 0, ""])
+        for t, eid, plat, h, v, moy in sorted(stats, key=lambda x: x[:4]):
+            w.writerow([t.isoformat(timespec="minutes"), eid, plat, h, round(v)] + ([round(v * 0.7), moy, 1, 1] if moy is not None else ["", "", "", ""]) + [10, 0, ""])
     with open(P(d, "mesures", "accroche_ig.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["releve", "episode", "heures", "metrique", "valeur"])
         w.writerows(["2026-12-11T16:00+00:00", eid, h, "reels_skip_rate", a] for eid, h, a in bal)
@@ -316,6 +351,12 @@ def _bac(m, plan, pilotes=()):
     with open(P(d, "mesures", "abonnes.csv"), "w", newline="") as f:
         csv.writer(f).writerow(["releve", "plateforme", "abonnes", "erreur"])
     return d
+
+
+def _lu(plan, heures=26.0):
+    """L'instant de lecture d'un bac à sable : `heures` après la sortie du dernier film du plan (un film par jour). À 26 h,
+    le dernier film a ses relevés de H+23 et H+25, ou n'a que celui de H+3 et il est trop tôt pour le dire non jugeable."""
+    return datetime(2026, 12, 10, 17, 0, tzinfo=timezone.utc) + timedelta(days=max(len(plan) - 1, 0), hours=heures)
 
 
 def essai():
@@ -337,16 +378,27 @@ def essai():
         (f"{L['confirme']} percées dès {L['confirme'] + 2} films : confirmée avant la fin", [oui] * L["confirme"] + [non] * 2, "confirmee", "acquis avant la fin"),
         (f"{T + 2} films sortis, {L['confirme'] - 1} percées dans les {T} premiers et 2 après : indécis, le verdict se lit sur les {T} premiers",
          [oui] * (L["confirme"] - 1) + [non] * (T - L["confirme"] + 1) + [oui, oui], "indecis", None),
+        # films non jugeables : un seul relevé Instagram à H+3, fenêtre de H+24 close (le film n'est pas le dernier du plan)
+        (f"{L['arret_percees'] - 1} percée et 1 film non jugeable sur les {A} premiers : arrêt acquis, même s'il avait percé",
+         [oui] * (L["arret_percees"] - 1) + [None] + [non] * (A - L["arret_percees"]), "arret", "acquis même en comptant percé(s) 1 film(s) non jugeable(s)"),
+        (f"{L['arret_percees']} percée et 1 film non jugeable sur les {A} premiers : arrêt à trancher par h",
+         [oui] * L["arret_percees"] + [None] + [non] * (A - L["arret_percees"] - 1), "arret_a_trancher", "la mesure ne le dit pas"),
+        (f"{L['aucun_gain']} percées et 1 film non jugeable sur {T} : indécis, compte en fourchette",
+         [oui] * L["aucun_gain"] + [None] + [non] * (T - L["aucun_gain"] - 1), "indecis", f"le compte va de {L['aucun_gain']} à {L['aucun_gain'] + 1}"),
+        (f"{L['aucun_gain'] - 1} percées et 1 film non jugeable sur {T} : aucun gain montré, même s'il avait percé",
+         [oui] * (L["aucun_gain"] - 1) + [None] + [non] * (T - L["aucun_gain"]), "aucun_gain", None),
+        (f"{L['confirme']} percées et 1 film non jugeable sur {T} : confirmée", [oui] * L["confirme"] + [None] + [non] * (T - L["confirme"] - 1), "confirmee", None),
     ]
     rates = 0
     for nom, plan, attendu, mots in cas:
-        e = etat(_bac(m, plan))
+        e = etat(_bac(m, plan), _lu(plan))
         ok = e["verdict"] == attendu and (not mots or mots in e["phrase"]) and e["sortis"] == min(len(plan), T)
         rates += not ok
         print(f"  {'ok   ' if ok else 'ÉCHEC'} {nom}" + ("" if ok else f" → {e['verdict']} : {e['phrase']}"))
     # un pilote n'entre pas dans le lot ; les pronostics se comptent ; la rétention tenue se compte
-    d = _bac(m, [oui, oui, non, tient], pilotes=["en_ep799_pilote"])
-    e = etat(d)
+    plan = [oui, oui, non, tient]
+    d = _bac(m, plan, pilotes=["en_ep799_pilote"])
+    e = etat(d, _lu(plan))
     autres = [
         ("le pilote est compté à part : 3 films au lot, 1 pilote", e["sortis"] == 3 and len(e["pilotes"]) == 1 and e["pilotes"][0]["id"] == "en_ep799_pilote"),
         ("percées du lot comptées sans le pilote : 1", e["percees"] == 1),
@@ -357,9 +409,25 @@ def essai():
     ]
     noter(e["films"][0]["id"], {"lecon": "le gros plan tient"}, d, "2026-12-12T08:00Z")
     noter(e["films"][0]["id"], {"lecon": "le gros plan tient, la fin fuit"}, d, "2026-12-13T08:00Z")
-    e2 = etat(d)
+    e2 = etat(d, _lu(plan))
     autres.append(("une leçon corrigée : la dernière ligne compte, la première reste dans le fichier",
                    e2["films"][0]["lecon"] == "le gros plan tient, la fin fuit" and sum(1 for _ in open(P(d, "mesures", "journal_lot.csv"))) == 3))
+    # le cas du 9/12 (siège trop près du volant) : Instagram illisible après H+3, Facebook 1 935 à H+24 puis 24 782 à H+40
+    fb125 = [(12.0, 1006), (23.0, 1900), (25.0, 1970), (40.0, 24782)]
+    plan3 = [non, None, non]
+    e3 = etat(_bac(m, plan3, plus={1: {"facebook": fb125}, 2: {"instagram": [(38.0, pv * 1.1)]}}), _lu(plan3, 39.0))
+    f1, f2 = e3["films"][1], e3["films"][2]
+    md3 = markdown(e3, m)
+    autres += [
+        ("Reel illisible sur Instagram, 63 h après sa sortie : non jugeable, il n'est plus « trop tôt »",
+         f1["percee_h24"] is None and f1["non_jugeable"] == "Instagram non relevé à H+24" and e3["non_jugeables"] == 1 and e3["juges"] == 2),
+        ("le même film perce sur Facebook après H+24 : percée tardive sur Facebook, hors verdict", f1["tardive"] and f1["tardive_sur"] == ["Facebook"]),
+        ("Instagram sous le seuil à H+24 puis au-dessus à H+38 : percée tardive sur Instagram, hors verdict",
+         f2["percee_h24"] is False and f2["tardive_sur"] == ["Instagram"] and e3["tardives"] == 2 and e3["percees"] == 0),
+        ("le journal écrit les deux états", "non jugeable : Instagram non relevé à H+24 (percée tardive sur Facebook, hors verdict)" in md3
+         and "non (percée tardive sur Instagram, hors verdict)" in md3 and "non jugeables (une plateforme sans relevé à H+24" in md3),
+        ("le même film, lu 26 h après sa sortie : encore « trop tôt »", etat(_bac(m, [non, None]), _lu([non, None]))["films"][1]["non_jugeable"] is None),
+    ]
     for champs, quoi in (({"humeur": "bonne"}, "champ inconnu refusé"), ({"lecon": "  "}, "leçon vide refusée")):
         try:
             noter(e["films"][0]["id"], champs, d)

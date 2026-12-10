@@ -159,6 +159,7 @@ function rendu() {
     <div class="l"><span>Rétention tenue (abandon sous ${R.abandon_3s_max} %, plus de ${R.part_regardee_min} % vu) : ${L.tiennent} film(s). Médianes du compte à battre : ${C.part_regardee} % vu, ${C.abandon_3s} % d'abandon.</span></div>
     <div class="l"><span>Abonnés pour 1 000 vues, compte entier : Instagram ${taux(ig)}, Facebook ${taux(fb)}.</span></div>
     <div class="l"><span>Passages outre du verrou depuis la V2 : ${L.passages_outre}. Rythme : ${esc(L.baisse)}.</span></div>
+    ${L.non_jugeables ? `<div class="l"><span>Films non jugeables (une plateforme sans relevé à H+24) : ${L.non_jugeables}. Comptés comme des percées possibles.</span></div>` : ""}
     ${L.tardives ? `<div class="l"><span>Percées venues après H+24, hors verdict : ${L.tardives}.</span></div>` : ""}`;
   document.getElementById("hyp").innerHTML = `<b>Hypothèse en test</b> · ${esc(D.hypothese)}`;
   document.getElementById("regles").innerHTML = D.regles.map(x => `<li>${esc(x)}</li>`).join("");

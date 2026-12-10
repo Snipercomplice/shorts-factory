@@ -1,0 +1,49 @@
+{
+ "ok": false,
+ "note_sur_10": 4.5,
+ "resume": "Le sujet traite d'un conseil d'auto-école connu sans apporter le chiffre ou le mécanisme physique précis permettant d'élever le sujet au niveau 'je savais, mais pas comme ça'.",
+ "non_examine": [
+  "Qualité du jeu audio et du rythme de voix du raton",
+  "Fluidité de l'animation 2D de la glissade"
+ ],
+ "ecart_reference": "Les meilleures vidéos de vulgarisation automobile (ex. Engineering Explained) démontrent précisément la boucle de rétroaction mécanique (ex: le capteur perçoit une décélération et le calculateur réinjecte des gaz en pleine perte d'adhérence) au lieu de répéter l'avertissement du manuel.",
+ "prevision": {
+  "pct_regarde": 42,
+  "partages_pm": 0.6
+ },
+ "p0": [
+  {
+   "plan": 1,
+   "probleme": "Score grille S+E+D+I = 8/12 (inférieur au seuil exigé de 10). Le risque de 'déjà connu' n'est pas compensé car il manque le chiffre ou l'explication mécanique précise imposés par la règle 'du je sais au je savais mais pas comme ça'.",
+   "correction": "Trouver une source technique expliquant la réaction exacte du calculateur (ex: réaction du moteur quand une roue patine sous régulateur classique vs adaptatif) ou un chiffre d'accroissement de la distance d'arrêt/perte de contrôle.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 8/12",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [],
+ "grille": {
+  "S": 2,
+  "E": 2,
+  "D": 2,
+  "I": 2,
+  "H": 3,
+  "total": 8
+ },
+ "tests": {
+  "montrer_telephone": false,
+  "raton_paie": true,
+  "pourquoi": "C'est un conseil de prudence hivernale très généraliste qui manque de révélation technique ou chiffrée pour déclencher le partage spontané."
+ },
+ "fausse_intuition": "Le régulateur maintient une vitesse constante et conduit de façon plus régulière et prudente que mon pied sur route glissante.",
+ "destinataire": "Un proche qui a l'habitude de caler son régulateur sur autoroute même par temps de pluie ou de neige.",
+ "meilleur_angle": "Montrer la boucle d'erreur du régulateur : quand la voiture aborde une plaque d'eau/glace, les roues ralentissent imperceptiblement, le calculateur croit à une côte et accélère tout seul au pire moment possible.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-09T08:49:15Z"
+ }
+}
