@@ -106,3 +106,11 @@ Procédés : non lancé (`tools/procedes.py brief`), à faire avant la voix.
 ## Fin changée — option A (10/12/2026)
 
 Ligne 8 : « Skip it, and next time you're on the highway, » → « Wheel or seat, where do you feel the shake? ». Décision de Muse sous la carte blanche de h (confirmée le 10/12 à 11:40). La question clôt le pari de la ligne 5, sans promesse de série. Le découpage garde la clé `boucle` (même rôle, mêmes plans) ; ses deux notes « la phrase s'arrête » ne valent plus. À refaire avant toute sortie : nouveau « ok ép. » de h, voix de la ligne 8, calage, rendu, verrou.
+
+## Voix de la ligne 8 et rendu v4 (10/12/2026)
+
+- « ok ép. » de h le 10/12 à 11:56 sur la nouvelle ligne 8.
+- Une prise Kore (`voix_gemini.py` sur les lignes 7 et 8, style : dernière ligne « real question back to the viewer, closing the bet ») ; seule la ligne 8 est gardée, collée après « week. » de la prise G avec 0,58 s de blanc comme avant, volume aligné sur la ligne 7 (−14,6 LUFS), fondus de 10 ms ; fin de fichier rognée à 27,44 s (marge de 1 s exigée par qa_video).
+- Calage `align_voice.py` : ligne 8 de 25,18 à 27,40 s. `make_episode.py` : 10 plans, 28,54 s. `lint_episode.py` : 0 ALERTE. `check_script` : 1 alerte déjà là avant (première phrase dite en 4,8 s).
+- Repris du patch du 8-9/12, hors épisode : `studio/flat2d/schema.json` et `studio/runtime/elements/flat2d.js` (paramètres heavy, hop, caliper de la roue, sans eux la masse ne se dessine pas), le champ `voix` de `tools/voix_gemini.py`, la ligne de codage V2.
+- Rendu Reel (`SOUND_PACK=/mnt/project-files/son/pack_reel_wheelshake/norm`) : `qa_video` 0 alerte, −14,2 LUFS. Film : /mnt/project-files/videos/en_ep143_wheelshake/Volant_v4_fin_question_Instagram.mp4.
