@@ -166,6 +166,53 @@ def a_prediction(lignes):
     return False, None
 
 
+# Contrôles de perception (Muse, issue 698, 10/12/2026 13:13 ; h « envoie tout ça » 13:08) : l'état mental du spectateur,
+# pas un gabarit. Un échec (le pari éventé), trois avertissements. Né du film de l'ép. 145 (PR 700), « mou » alors que
+# son script passait toutes les portes de structure.
+RELANCE = re.compile(r"\?|\b(but|yet|guess)\b", re.I)
+PROMESSE_OUVERTURE = re.compile(r"^\s*(tomorrow|next|demain)\b", re.I)
+
+
+def premiere_prediction(lignes):
+    """(index, ligne) de la première question de prédiction (PREDICTION, sans fenêtre de temps), sinon (None, None)."""
+    for i, l in enumerate(lignes):
+        if PREDICTION.search(l):
+            return i, l
+    return None, None
+
+
+def pari_non_evente(lignes, pitch):
+    """PORTE : si le script fait parier, aucun mot de pitch["reponse"] dans une ligne AVANT la question de prédiction
+    (le pari serait déjà résolu quand on le pose). La question elle-même n'est pas contrôlée (« Guess wheel or seat »
+    nomme les options). Sans question ou sans « reponse », ne s'applique pas."""
+    idx, _ = premiere_prediction(lignes)
+    if idx is None or not pitch.get("reponse"):
+        return []
+    for i, l in enumerate(lignes[:idx]):
+        mot = trouve(pitch["reponse"], l)
+        if mot:
+            return [f"pari éventé : « {mot} » dit ligne {i + 1} avant la question de prédiction (ligne {idx + 1}) : "
+                    "le spectateur n'a plus rien à deviner"]
+    return []
+
+
+def a_relance(lignes):
+    """Une question ou un rebondissement (« But », « Yet », « Guess ») après l'ouverture. Approximatif."""
+    return any(RELANCE.search(l) for l in lignes[1:])
+
+
+def a_personnage(lignes):
+    """Un moment vécu à la première personne (« I » sujet). Approximatif, le juge humain tranche."""
+    return any(re.search(r"\bI\b", l) for l in lignes)
+
+
+def fin_ouverte(lignes):
+    """La dernière ligne ouvre : une question, une promesse de suite (« Tomorrow », « Next »), ou une phrase en suspens
+    que les premiers mots du film complètent (la boucle du gabarit V2 de main, ajoutée au contrôle de Muse)."""
+    d = lignes[-1].rstrip()
+    return "?" in d or bool(PROMESSE_OUVERTURE.search(d)) or d.endswith(("...", "…")) or d[-1:] not in ".!"
+
+
 def detecter_forme(lignes, pitch=None):
     """(forme, raison), fonction de Muse : prédiction > mythe > enjeu > mystère > démo > inclassable. Des signaux, pas
     une preuve : le générateur note la forme voulue, ceci vérifie après coup que le script lui ressemble. Ajout : une
@@ -367,6 +414,13 @@ def noter_script(lignes, pitch, forme=None):
         (echecs if forme == "prediction" else avert).append(msg + ("" if forme == "prediction" else f" ; forme « {forme} » : "
                                                                    "atout de classement, pas une condition"))
     echecs += verifier_suite(pitch)
+    echecs += pari_non_evente(lignes, pitch)
+    if not a_relance(lignes):
+        avert.append("relance : aucune question ni rebondissement (« But », « Yet », « Guess », « ? ») après l'ouverture")
+    if not a_personnage(lignes):
+        avert.append("personnage : aucun moment vécu à la première personne (« I … ») : personne à qui s'identifier")
+    if not fin_ouverte(lignes):
+        avert.append("fin : la dernière ligne n'est ni une question, ni une promesse de suite, ni une phrase en suspens : elle ferme")
     for motif in LISTE_NOIRE:
         m = re.search(motif, tout, re.I)
         if m:
@@ -787,7 +841,8 @@ def test():
         ko += not cond
         print(("ok  " if cond else "ÉCHEC ") + nom + ("" if cond else f"  {detail}"))
     e, w = noter_script(v2, zap)
-    verif(f"script au gabarit V2 ({len(' '.join(v2).split())} mots, 6 phrases) : passe sans avertissement", not e and not w, f"{e} {w}")
+    seul_fin = lambda w: all(x.startswith("fin :") for x in w)   # la fin de ce script ferme (contrôle de Muse, 10/12)
+    verif(f"script au gabarit V2 ({len(' '.join(v2).split())} mots, 6 phrases) : passe, seul avertissement la fin qui ferme", not e and seul_fin(w), f"{e} {w}")
     sansq = v2[:4] + [v2[4].rstrip("?") + "."] + v2[5:]
     e, _ = noter_script(sansq, zap, "prediction")
     verif("forme prédiction sans question de prédiction : refusé", any("question de prédiction" in x for x in e), e)
@@ -801,7 +856,7 @@ def test():
     verif("« Thanks for watching » en fin : refusé par la liste noire du verrou", any("liste noire" in x for x in e), e)
     v2_5 = v2[:2] + ["But the spark isn't hiding in the seat, it builds on me every time I slide out."] + v2[4:]
     e, w = noter_script(v2_5, zap)
-    verif(f"5 phrases ({len(' '.join(v2_5).split())} mots), le « But » porte la preuve : passe sans avertissement", not e and not w, f"{e} {w}")
+    verif(f"5 phrases ({len(' '.join(v2_5).split())} mots), le « But » porte la preuve : passe, seul avertissement la fin qui ferme", not e and seul_fin(w), f"{e} {w}")
     e, w = noter_script(v2 + ["And every single winter, I forget that."], zap)
     verif(f"7 phrases : avertissement (repère {PHRASES_MIN} ou {PHRASES_MAX})", any("repère de la recette V2" in x for x in w), w)
     e, _ = noter_script(v2[:4] + [v2[5], v2[4]], zap, "prediction")
@@ -826,6 +881,19 @@ def test():
     verif("verifier_suite : rien sans suite ni sur une suite inconnue", not verifier_suite({}) and not verifier_suite({"suite": "zzqx_inconnu"}))
     e, _ = noter_script(v2, dict(zap, suite="reclined"))
     verif("noter_script : une suite déjà en épisode est un échec", any("déjà en épisode" in x for x in e), e)
+    # ---- contrôles de perception (Muse, 10/12)
+    volant = {"objet": ["car", "steering wheel"], "probleme": ["shakes"], "reponse": ["balance", "heavy spot"], "sujet": "70 mph"}
+    v143 = ["Your car shakes at seventy miles an hour, so you blame the engine, and pay for it.", "I did too, but the engine is fine.",
+            "The clue isn't the noise, it's where you feel it.", "A front wheel with a heavy spot hops at speed, and the wheel in your hands hops.",
+            "Guess wheel or seat, then watch.", "Wheel means front, seat means back.", "Balance the front wheels this week.",
+            "Wheel or seat, where do you feel the shake?"]
+    verif("pari éventé (cas d'école sur le texte du volant, pitch d'essai où « heavy spot » est la réponse) : attrapé", bool(pari_non_evente(v143, volant)), pari_non_evente(v143, volant))
+    v143b = [x.replace("with a heavy spot ", "") for x in v143]
+    verif("pari non éventé, relance, personnage, fin ouverte : le volant sans « heavy spot » avant le pari passe les 4",
+          not pari_non_evente(v143b, volant) and a_relance(v143b) and a_personnage(v143b) and fin_ouverte(v143b))
+    mou = ["Your windshield frosts every night.", "Ice forms when the glass drops below freezing.", "Scraping takes time.",
+           "Alcohol melts it faster.", "Now it's the whole windshield."]
+    verif("script « mou » : ni relance, ni personnage, fin fermée", not a_relance(mou) and not a_personnage(mou) and not fin_ouverte(mou))
     # ---- cinq formes (10/12/2026)
     verif("formes_pour : la forme suggérée par le pitch passe en tête", formes_pour(dict(zap, forme="demo"))[0] == "demo", formes_pour(dict(zap, forme="demo")))
     verif("formes_pour : sans suggestion ni signal, l'ordre par défaut", formes_pour({"objet": ["x"]}) == ORDRE_FORMES, formes_pour({"objet": ["x"]}))
