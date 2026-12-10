@@ -64,8 +64,17 @@ Gros plan à 0 s : oui. Scène éclairée par l'objet : oui. Geste ordinaire : o
 s'allume, la bruine tombe dans la lueur). Hiver : non. Pause de prédiction : oui. Type de hook : connaissance. Fin : boucle.
 
 ## Non vérifié
-- Lecture à l'aveugle de l'image d'ouverture (`tools/lisibilite_aveugle.py`) : non passée, Gemini a refusé (429, quota) le
-  9/12 à 10:10. À repasser avant la planche.
+- Lecture à l'aveugle de l'image d'ouverture (`tools/lisibilite_aveugle.py`) : refusée le 9/12 à 10:10 (429, quota), passée
+  le 10/12 à 09:12 Bruxelles sur `essais/cloudylights/ouverture.jpg` (SHA-256 314c7cef…, résultat dans
+  `essais/cloudylights/aveugle_ouverture.json`). C'est une aide, pas le verdict de R25, qui viendra d'un fil séparé à la
+  planche. Résultat : qui, quoi, où et texte compris. Le lecteur écrit : « A car headlight shines faintly through a foggy,
+  yellowed lens while a new replacement bulb sits on the ground next to its box » et lit « NEW BULBS. STILL DIM. ».
+  Deux choses à en tirer :
+  - il donne la cause dès cette image (« Installing new bulbs won't restore visibility if the car's headlight lens itself
+    is oxidized and cloudy ») : à 0 s la cause n'est pas cachée, ce qui reste ouvert est le chiffre (quelle part de la
+    lumière sort) et le geste. Le film doit donc tenir sur le pari, pas sur le « pourquoi » ;
+  - il prend l'ampoule posée par terre pour une neuve, alors que c'est l'ancienne. À corriger à la planche (ampoule
+    noircie, ou boîte vide).
 - Niveau du dessin : mon avis seulement. Le verdict d'un fil séparé vient à la planche (R24).
 
 ## Sources (lues le 9/12/2026)
