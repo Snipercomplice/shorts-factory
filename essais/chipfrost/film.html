@@ -390,5 +390,10 @@ window.timeline = () => ({ events: [
   { name: 'raclette', t: T.scraper - 0.15 }, { name: 'raclette_tombe', t: V5 ? T.sS + 0.2 : T.scraper + 0.7 }, { name: 'whoosh', t: T.pari }, { name: 'pause_pari', t: V5 ? fin_('scraper?') : T.q, fin: T.chiffre },
   { name: 'nuit', t: T.chiffre }, { name: 'soixante', t: T.soixante }, { name: 'plongee', t: T.why }, { name: 'eau', t: T.water }, { name: 'gel', t: T.froze },
   { name: 'pousse', t: T.pried }, { name: 'fissure2', t: T.open }, { name: 'silence', t: T.silence, fin: T.resin - 0.6 }, { name: 'goutte', t: T.sealed },
-  { name: 'fin', t: T.check }, { name: 'duree', t: DUR }] });
+  { name: 'fin', t: T.check }, { name: 'duree', t: DUR },
+  ...(V5 ? [                                         // repères de structure lus par le verrou (R10, R14, R26) : seconde du mot qui porte chaque moment
+    { name: 'relance1', t: debut_('rock?') }, { name: 'pause_prediction', t: fin_('scraper?'), fin: debut_('Below') },
+    { name: 'relance2', t: debut_('Could') }, { name: 'raton_regard', t: debut_('found') - 0.1 }, { name: 'raton_regard', t: T.silence + 0.55 },
+    { name: 'payoff', t: MOTS.filter(x => x[0] === 'One')[1][1] }, { name: 'raton_regard', t: T.check + 0.1 },
+    { name: 'ouverture', t: debut_('Is') }] : [])] });
 </script></body></html>
