@@ -1,20 +1,30 @@
 <!doctype html>
 <!-- Reel « les phares ternis » (en_ep144_cloudylights), deuxième pilote de la V2, premier en Canvas.
-     ÉTAT au 9/12/2026 : image d'ouverture du pitch (étape 2 de editorial/recette.md), pas encore de film. Rien d'autre n'est
-     dessiné avant « ok ép. » de h.
-     Le lieu : une allée devant une maison, la nuit, fin d'automne. La caméra est au ras du sol devant la berline crème, serrée
-     sur un phare. L'optique en plastique est jaunie et voilée : l'ampoule neuve brille derrière, le plastique s'allume comme
-     une lanterne, et presque rien n'en sort. Par terre, dans la lueur, la boîte des ampoules neuves et l'ancienne ampoule.
+     ÉTAT au 10/12/2026 : « ok ép. » de h le 10/12 à 11:38 ; les trois images clés (ouverture à 0,8 s, erreur à 8,8 s, réponse
+     à 21,8 s), pas encore de film : entre ces instants rien n'est animé. Aucun rendu final avant « ok planche ».
+     Deuxième planche (10/12, après le verdict « en dessous » du fil séparé sur la première) : chaque image clé change d'état.
+     Deux cadres, un seul lieu : une allée devant une maison, la nuit, fin d'automne, sous la bruine.
+     A (0 s) : le phare en gros plan. L'optique en plastique est jaunie et voilée ; l'ampoule neuve brille derrière, floue ;
+       le plastique s'allume comme une lanterne et presque rien n'arrive au sol. Par terre, la boîte des ampoules neuves et
+       l'ancienne ampoule.
+     Face, « avant » (l'erreur) : la voiture de face, ses deux optiques jaunies, deux flaques qui meurent à un mètre ; le
+       raton devant, la boîte des ampoules neuves dans les pattes, le visage qui tombe.
+     Face, « après » (la réponse) : le même cadre, pour que l'œil compare ; à gauche de l'image la même optique, neuve (même
+       réflecteur, même ampoule), et sa nappe vient jusqu'à la caméra ; à droite rien n'a changé. Le raton s'est écarté
+       dans le coin sombre, il regarde le spectateur.
+     Essayés et abandonnés le 10/12 : un plan vu de l'intérieur du phare (illisible) ; le raton penché par-dessus l'aile dans
+     le plan A (même cadre que l'ouverture, donc aucun changement d'état, et un bras mal attaché).
      Source : AAA, « Headlamp Lens Deterioration », décembre 2018 (ampoules neuves derrière les optiques de deux berlines de
      2007 : 22 % de la lumière en feux de croisement ; lumière « extremely diffuse », presque sans coupure).
-     Image clé : node tools/rendu_html.mjs essais/cloudylights/film.html /tmp/x.mp4 --frames 0.8 --out essais/cloudylights/cles
+     Images clés : node tools/rendu_html.mjs essais/cloudylights/film.html /tmp/x.mp4 --frames 0.8,8.8,21.8 --out essais/cloudylights/cles
      Variantes : --set NOTXT=1 (sans le texte du hook, pour la lecture à l'aveugle) ; --set NET=1 (optique neuve, pour comparer). -->
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
 <script src="../../tools/univers_canvas.js"></script>
 <script>
-window.DUR = 3;
+window.DUR = 28;
+const T_FACE = 4.7, T_ERREUR = 8.2, T_QUESTION = 17.6, T_PAUSE = 19.9, T_PAYOFF = 20.9;   // provisoires : recalés sur la voix
 const NOTXT = !!window.NOTXT, NET = !!window.NET;
 const LX = 600, LY = 930;                          // centre du phare à l'écran
 const BX = 70, BY = -18;                           // l'ampoule, dans le repère du phare
@@ -69,7 +79,7 @@ function phareTrace() {                             // contour de l'optique, rep
   g.bezierCurveTo(120, 160, -160, 154, -318, 112); g.closePath();
 }
 const dansPhare = f => { g.save(); phareTrace(); g.clip(); f(); g.restore(); };
-function reflecteur(cx, cy, rx, ry, lit, n) {      // un bol chromé à facettes
+function reflecteur(cx, cy, rx, ry, lit, n, cache = true) {      // un bol chromé à facettes ; cache : le capuchon noir devant l'ampoule
   g.save(); g.translate(cx, cy); g.scale(1, ry / rx);
   g.fillStyle = rad(-rx * 0.18, -rx * 0.22, rx * 0.05, rx * 1.05, [[0, '#eef1f4'], [0.22, '#98a2ad'], [0.5, '#434b56'], [0.78, '#a3acb6'], [0.93, '#39414c'], [1, '#12161c']]);
   g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.fill();
@@ -77,30 +87,40 @@ function reflecteur(cx, cy, rx, ry, lit, n) {      // un bol chromé à facettes
     g.beginPath(); g.moveTo(Math.cos(a) * rx * 0.24, Math.sin(a) * rx * 0.24); g.lineTo(Math.cos(a) * rx * 0.97, Math.sin(a) * rx * 0.97); g.stroke(); }
   [0.42, 0.66, 0.86].forEach((k, i) => { g.strokeStyle = i % 2 ? 'rgba(10,12,16,0.34)' : 'rgba(255,255,255,0.20)'; g.lineWidth = 2.4; g.beginPath(); g.arc(0, 0, rx * k, 0, TAU); g.stroke(); });
   if (lit > 0.01) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(0, 0, 0, rx, [[0, `rgba(255,244,214,${0.95 * lit})`], [0.35, `rgba(255,226,160,${0.6 * lit})`], [1, `rgba(255,200,110,${0.16 * lit})`]]); g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over'; }
-  g.fillStyle = rad(-5, -6, 2, 26, [[0, '#8b939c'], [0.5, '#2a2f37'], [1, '#0c0e12']]); g.beginPath(); g.arc(0, 0, 25, 0, TAU); g.fill();     // le cache de l'ampoule
+  if (cache) { g.fillStyle = rad(-5, -6, 2, 26, [[0, '#8b939c'], [0.5, '#2a2f37'], [1, '#0c0e12']]); g.beginPath(); g.arc(0, 0, 25, 0, TAU); g.fill(); }     // le cache de l'ampoule
+  else { g.fillStyle = rad(-3, -4, 1, 15, [[0, '#f4f6f8'], [0.6, '#b9c1c9'], [1, '#6f7882']]); g.beginPath(); g.arc(0, 0, 14, 0, TAU); g.fill(); }             // une petite ampoule claire, éteinte
   g.restore();
 }
-// o = { lit 0..1 feux allumés, voile 0..1 optique ternie (1) ou neuve (0) }
+function interieur(lit) {                            // ce qu'il y a derrière le plastique, le même des deux côtés de la voiture : deux bols chromés, l'ampoule dans le grand
+  g.fillStyle = lin(0, -180, 0, 160, [[0, '#0a0d12'], [0.5, '#1a1f27'], [1, '#0c0f14']]); g.fillRect(-360, -200, 760, 380);
+  reflecteur(-198, 16, 86, 92, lit * 0.05, 18, false);                                    // petite chambre (clignotant), éteinte
+  reflecteur(BX, BY, 200, 138, lit, 30);                                                   // le bol des feux de croisement
+  g.fillStyle = lin(-118, 0, -92, 0, [[0, '#14181e'], [0.5, '#7d8691'], [1, '#1a1e25']]); g.beginPath(); g.moveTo(-124, -130); g.quadraticCurveTo(-96, 0, -112, 150); g.lineTo(-92, 150); g.quadraticCurveTo(-76, 0, -104, -130); g.fill();   // jonc chromé entre les chambres
+  g.fillStyle = lin(0, -180, 0, -60, [[0, 'rgba(0,0,0,0.75)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(-360, -200, 760, 150);                     // ombre de la casquette
+}
+let FLOU = null;
+// o = { lit 0..1 feux allumés, voile 0..1 optique ternie (1) ou neuve (0), ech : échelle du plan (le flou ne suit pas l'échelle du dessin) }
 function phare(t, o) {
   const lit = o.lit, v = o.voile;
   g.save(); g.translate(LX, LY);
   // le logement dans la carrosserie : joint sombre autour
   g.save(); g.lineWidth = 16; g.strokeStyle = '#05070a'; g.lineJoin = 'round'; phareTrace(); g.stroke(); g.restore();
   dansPhare(() => {
-    g.fillStyle = lin(0, -180, 0, 160, [[0, '#0a0d12'], [0.5, '#1a1f27'], [1, '#0c0f14']]); g.fillRect(-360, -200, 760, 380);
-    reflecteur(-198, 16, 86, 92, lit * 0.05, 18);                                         // petite chambre (clignotant), éteinte
-    reflecteur(BX, BY, 200, 138, lit, 30);                                                 // le bol des feux de croisement
-    g.fillStyle = lin(-118, 0, -92, 0, [[0, '#14181e'], [0.5, '#7d8691'], [1, '#1a1e25']]); g.beginPath(); g.moveTo(-124, -130); g.quadraticCurveTo(-96, 0, -112, 150); g.lineTo(-92, 150); g.quadraticCurveTo(-76, 0, -104, -130); g.fill();   // jonc chromé entre les chambres
-    g.fillStyle = lin(0, -180, 0, -60, [[0, 'rgba(0,0,0,0.75)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(-360, -200, 760, 150);                   // ombre de la casquette
+    if (v > 0.01) {                                                                        // derrière un plastique terni : le même intérieur, flou
+      FLOU = FLOU || calque(760, 380);
+      sur(FLOU, () => { g.setTransform(1, 0, 0, 1, 360, 200); interieur(lit); g.setTransform(1, 0, 0, 1, 0, 0); });
+      g.filter = `blur(${9 * v * (o.ech || 1)}px)`; g.drawImage(FLOU, -360, -200); g.filter = 'none';
+    } else interieur(lit);
     if (lit > 0.01) {                                                                      // l'ampoule : cœur blanc
       g.globalCompositeOperation = 'lighter';
-      g.fillStyle = rad(BX, BY, 0, 250, [[0, `rgba(255,252,240,${lit})`], [0.1, `rgba(255,240,190,${0.95 * lit})`], [0.4, `rgba(255,208,120,${0.42 * lit})`], [1, 'rgba(255,180,60,0)']]);
+      const c = lit * (1 - 0.5 * v);                                                     // derrière un plastique terni, le cœur ne perce pas
+      g.fillStyle = rad(BX, BY, 0, 250, [[0, `rgba(255,252,240,${c})`], [0.1, `rgba(255,240,190,${0.95 * c})`], [0.4, `rgba(255,208,120,${0.42 * c})`], [1, 'rgba(255,180,60,0)']]);
       g.fillRect(-360, -200, 760, 380); g.globalCompositeOperation = 'source-over';
     }
     if (v > 0.01) {                                                                        // le plastique jauni : un voile laiteux qui s'allume par derrière
-      g.globalAlpha = 0.9 * v;
+      g.globalAlpha = 0.6 * v;
       g.fillStyle = lit > 0.01
-        ? rad(BX, BY, 10, 430, [[0, '#fff4d2'], [0.2, '#ecd595'], [0.48, '#bd9c52'], [0.78, '#7f6938'], [1, '#4b4126']])
+        ? rad(BX, BY, 10, 430, [[0, '#f6e2a6'], [0.2, '#dcc07c'], [0.48, '#ae8e48'], [0.78, '#766130'], [1, '#463c22']])
         : lin(0, -180, 0, 160, [[0, '#6f6646'], [1, '#8d8566']]);
       g.fillRect(-360, -200, 760, 380); g.globalAlpha = 1;
       for (let i = 0; i < 46; i++) {                                                       // taches : le voile n'est pas uniforme
@@ -136,18 +156,23 @@ function phare(t, o) {
 // ------------------------------------------------------------------ la carrosserie : coin avant de la berline crème, la nuit
 function corps() { g.beginPath(); g.moveTo(-20, 744); g.bezierCurveTo(300, 746, 640, 724, 1100, 616); g.lineTo(1100, 1290); g.bezierCurveTo(1000, 1310, 760, 1352, 560, 1352); g.lineTo(-20, 1356); g.closePath(); }
 function calandreTrace() { g.beginPath(); g.moveTo(-20, 800); g.lineTo(196, 806); g.quadraticCurveTo(232, 810, 226, 850); g.lineTo(204, 1040); g.quadraticCurveTo(198, 1072, 160, 1074); g.lineTo(-20, 1078); }
-function carrosserie(t, o) {
-  const lit = o.lit, v = o.voile, chaud = lit * (0.55 + 0.45 * v);                       // un plastique terni arrose tout autour de lui
+function carrosserie(t, o, partie) {
+  const lit = o.lit, v = o.voile, chaud = lit * (0.55 + 0.45 * v) * (o.loin ? 1 - 0.3 * v : 1);   // un plastique terni arrose tout autour de lui ; vu de loin (o.loin), cette lueur reste contenue, sinon le phare terni se lit « fort »
+  if (partie !== 'reste') {
   // capot, vu en fuite : dans l'ombre, la lèvre accroche le réverbère
   g.fillStyle = lin(0, 540, 0, 748, [[0, '#10161e'], [0.6, '#222a34'], [0.9, '#5d6872'], [1, '#aab3b6']]);
   g.beginPath(); g.moveTo(-20, 744); g.bezierCurveTo(300, 746, 640, 724, 1100, 616); g.lineTo(1100, 512); g.bezierCurveTo(700, 562, 300, 612, -20, 634); g.closePath(); g.fill();
   g.save(); g.translate(330, 676); g.scale(1, 0.16); g.fillStyle = rad(0, 0, 0, 230, [[0, 'rgba(190,212,245,0.30)'], [1, 'rgba(190,212,245,0)']]); g.fillRect(-240, -240, 480, 480); g.restore();   // reflet du réverbère
   g.strokeStyle = 'rgba(190,206,226,0.16)'; g.lineWidth = 3; g.beginPath(); g.moveTo(250, 738); g.quadraticCurveTo(330, 660, 470, 590); g.stroke();              // nervure du capot
   g.strokeStyle = 'rgba(2,4,6,0.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(256, 739); g.quadraticCurveTo(336, 661, 476, 591); g.stroke();
+  }
+  if (partie === 'capot') return;
   // face avant et bouclier : la tôle crème, la nuit
   corps(); g.fillStyle = lin(0, 620, 0, 1350, [[0, '#5a646e'], [0.17, '#414a55'], [0.45, '#2b333d'], [0.655, '#222931'], [0.7, '#4c5661'], [0.84, '#343c47'], [1, '#12161c']]); g.fill();
+  g.save(); corps(); g.clip();
   g.fillStyle = lin(760, 0, 1100, 0, [[0, 'rgba(5,8,12,0)'], [1, 'rgba(5,8,12,0.8)']]); g.fillRect(760, 600, 360, 780);                      // l'aile tourne et part dans l'ombre
   g.fillStyle = lin(0, 0, 300, 0, [[0, 'rgba(5,8,12,0.45)'], [1, 'rgba(5,8,12,0)']]); g.fillRect(-20, 600, 320, 780);
+  g.restore();
   // la lueur du phare sur la tôle : c'est elle qui modèle le coin de la voiture
   g.save(); corps(); g.clip(); g.globalCompositeOperation = 'lighter';
   g.fillStyle = rad(LX + BX, LY + 10, 150, 520, [[0, `rgba(255,208,128,${0.62 * chaud})`], [0.45, `rgba(255,186,96,${0.22 * chaud})`], [1, 'rgba(255,170,60,0)']]); g.fillRect(-20, 560, 1140, 820);
@@ -200,12 +225,12 @@ function sol(t, o) {
   g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-20, 1612); g.lineTo(1100, 1596); g.stroke();                                              // joint de dalle
   g.fillStyle = rad(520, 1352, 0, 600, [[0, 'rgba(0,0,0,0.9)'], [0.7, 'rgba(0,0,0,0.5)'], [1, 'rgba(0,0,0,0)']]); g.save(); g.translate(0, 1352); g.scale(1, 0.13); g.translate(0, -1352); g.fillRect(-100, 700, 1300, 1300); g.restore();   // ombre sous le bouclier
   g.globalCompositeOperation = 'lighter';
-  // la flaque de lumière : jaune, molle, courte (optique ternie) ; blanche et longue vers la caméra (optique neuve)
-  g.save(); g.translate(LX + 20, 1500); g.scale(1, 0.34);
-  g.fillStyle = rad(0, 0, 0, 560, [[0, `rgba(255,198,104,${0.30 * chaud})`], [0.5, `rgba(255,180,80,${0.11 * chaud})`], [1, 'rgba(255,170,60,0)']]); g.fillRect(-600, -600, 1200, 1200); g.restore();
-  g.drawImage(reflet(), 0, 1330);                                                                                                           // reflet du phare sur le mouillé, flou
+  // la flaque de lumière : jaune, molle, qui meurt avant la boîte (optique ternie) ; blanche et longue vers la caméra (optique neuve)
+  g.save(); g.translate(LX + 30, 1404); g.scale(1, 0.2);
+  g.fillStyle = rad(0, 0, 0, 470, [[0, `rgba(255,198,104,${0.2 * chaud})`], [0.5, `rgba(255,180,80,${0.07 * chaud})`], [1, 'rgba(255,170,60,0)']]); g.fillRect(-500, -500, 1000, 1000); g.restore();
+  g.save(); g.translate(0, 1330); g.scale(1, 0.5); g.globalAlpha = 0.6 * chaud; g.drawImage(reflet(), 0, 0); g.restore();                    // reflet du phare sur le mouillé, flou, court
   for (let i = 0; i < 260; i++) {                                                                                                           // paillettes : les grains mouillés qui renvoient la lueur
-    const x = LX + 40 + (rnd(i * 6) - 0.5) * 900, y = 1360 + rnd(i * 6 + 1) ** 1.3 * 330, d = Math.hypot((x - LX - 40) / 470, (y - 1470) / 190);
+    const x = LX + 40 + (rnd(i * 6) - 0.5) * 900, y = 1352 + rnd(i * 6 + 1) ** 1.3 * 200, d = Math.hypot((x - LX - 40) / 440, (y - 1410) / 100);
     const a = Math.max(0, 1 - d) * (0.25 + 0.6 * rnd(i + 3)) * chaud; if (a < 0.03) continue;
     g.fillStyle = `rgba(255,220,150,${a})`; g.fillRect(x, y, 2 + 3 * rnd(i + 8), 1.5);
   }
@@ -218,9 +243,9 @@ function sol(t, o) {
     g.strokeStyle = 'rgba(20,12,4,0.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-28, 0); g.lineTo(34, 0); g.stroke(); g.restore();
   });
 }
-function boite(x, y) {                               // la boîte ouverte des ampoules neuves, posée par terre
-  g.save(); g.translate(x, y);
-  g.fillStyle = 'rgba(0,0,0,0.55)'; g.beginPath(); g.ellipse(-26, 60, 150, 22, 0, 0, TAU); g.fill();
+function boite(x, y, s = 1, tenue = false) {         // la boîte ouverte des ampoules neuves : posée par terre, ou tenue (sans ombre au sol ni lueur du phare)
+  g.save(); g.translate(x, y); g.scale(s, s);
+  if (!tenue) { g.fillStyle = 'rgba(0,0,0,0.55)'; g.beginPath(); g.ellipse(-26, 60, 150, 22, 0, 0, TAU); g.fill(); }
   g.fillStyle = lin(0, 0, 0, 62, [[0, '#213955'], [1, '#12233a']]); g.beginPath(); g.moveTo(-118, 2); g.lineTo(96, -6); g.lineTo(100, 54); g.lineTo(-114, 64); g.closePath(); g.fill();        // face avant
   g.fillStyle = lin(-120, -50, 100, 0, [[0, '#2c4c70'], [1, '#48709c']]); g.beginPath(); g.moveTo(-118, 2); g.lineTo(-74, -40); g.lineTo(132, -46); g.lineTo(96, -6); g.closePath(); g.fill();   // dessus
   g.fillStyle = '#16293f'; g.beginPath(); g.moveTo(96, -6); g.lineTo(132, -46); g.lineTo(136, 10); g.lineTo(100, 54); g.closePath(); g.fill();                                              // flanc
@@ -231,6 +256,7 @@ function boite(x, y) {                               // la boîte ouverte des am
   g.strokeStyle = '#eef2f6'; g.lineWidth = 3; for (let i = 0; i < 7; i++) { const a = Math.PI + i / 6 * Math.PI; g.beginPath(); g.moveTo(Math.cos(a) * 22, -2 + Math.sin(a) * 26); g.lineTo(Math.cos(a) * 30, -2 + Math.sin(a) * 35); g.stroke(); } g.restore();
   g.save(); g.translate(40, 26); g.fillStyle = '#f2c230'; g.beginPath(); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU, r = i % 2 ? 24 : 34; g.lineTo(Math.cos(a) * r * 1.5, Math.sin(a) * r * 0.78); } g.closePath(); g.fill();
   g.font = '900 25px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#12233a'; g.fillText('NEW', 0, 2); g.restore();
+  if (tenue) { g.restore(); return; }
   g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(0, -100, 0, 60, [[0, 'rgba(255,200,110,0.26)'], [1, 'rgba(255,200,110,0.04)']]);                                                // éclairée par le phare, d'en haut
   g.beginPath(); g.moveTo(-170, -52); g.lineTo(-128, -98); g.lineTo(-74, -40); g.lineTo(132, -46); g.lineTo(96, -6); g.lineTo(-118, 2); g.closePath(); g.fill(); g.globalCompositeOperation = 'source-over';
   g.restore();
@@ -242,12 +268,11 @@ function vieilleAmpoule(x, y, r) {                   // l'ancienne ampoule halog
   g.fillStyle = lin(0, -22, 0, 22, [[0, '#2a2f36'], [1, '#0d0f13']]); g.beginPath(); g.roundRect(-70, -22, 36, 44, 7); g.fill();          // culot en plastique
   g.fillStyle = lin(0, -40, 0, 40, [[0, '#c3cbd3'], [0.45, '#68707a'], [1, '#22262c']]); g.beginPath(); g.ellipse(-30, 0, 10, 40, 0, 0, TAU); g.fill();     // collerette
   g.fillStyle = lin(0, -18, 0, 18, [[0, '#aab2ba'], [0.5, '#5e666f'], [1, '#2a2f36']]); g.fillRect(-26, -17, 16, 34);                    // bague
-  g.fillStyle = lin(0, -18, 0, 18, [[0, 'rgba(214,224,234,0.9)'], [0.4, 'rgba(126,136,148,0.66)'], [1, 'rgba(50,56,64,0.84)']]);
+  g.fillStyle = lin(0, -18, 0, 18, [[0, 'rgba(112,100,84,0.95)'], [0.35, 'rgba(46,40,34,0.95)'], [1, 'rgba(14,12,10,0.97)']]);            // verre fumé : elle a grillé
   g.beginPath(); g.moveTo(-10, -17); g.lineTo(34, -17); g.quadraticCurveTo(58, -16, 60, 0); g.quadraticCurveTo(58, 16, 34, 17); g.lineTo(-10, 17); g.closePath(); g.fill();   // verre
-  g.strokeStyle = 'rgba(30,26,22,0.8)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-4, 0); for (let i = 0; i < 9; i++) g.lineTo(i * 4.4, i % 2 ? -5 : 5); g.stroke();   // filament
-  g.fillStyle = 'rgba(26,22,18,0.55)'; g.beginPath(); g.ellipse(24, 2, 18, 10, 0, 0, TAU); g.fill();                                     // dépôt noir du filament usé
+  g.fillStyle = 'rgba(8,7,6,0.8)'; g.beginPath(); g.ellipse(22, 1, 26, 13, 0, 0, TAU); g.fill();                                         // dépôt noir du filament usé
   g.fillStyle = '#121418'; g.beginPath(); g.moveTo(44, -15); g.quadraticCurveTo(62, -12, 62, 0); g.quadraticCurveTo(62, 12, 44, 15); g.closePath(); g.fill();   // pointe noire
-  g.strokeStyle = 'rgba(255,236,196,0.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-6, -12); g.lineTo(38, -12); g.stroke();
+  g.strokeStyle = 'rgba(255,224,170,0.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-6, -13); g.lineTo(30, -13); g.stroke();
   g.restore();
 }
 
@@ -256,7 +281,7 @@ function halo(t, o) {
   const lit = o.lit, v = o.voile; if (lit < 0.01) return;
   g.save(); g.globalCompositeOperation = 'lighter';
   const x = LX + BX, y = LY + BY;
-  g.fillStyle = rad(x, y, 40, 620, [[0, `rgba(255,214,128,${0.36 * lit * v})`], [0.35, `rgba(255,190,90,${0.13 * lit * v})`], [1, 'rgba(255,170,60,0)']]); g.fillRect(0, 250, 1080, 1500);
+  g.fillStyle = rad(x, y, 40, 620, [[0, `rgba(255,214,128,${0.3 * lit * v})`], [0.3, `rgba(255,190,90,${0.1 * lit * v})`], [1, 'rgba(255,170,60,0)']]); g.fillRect(0, 250, 1080, 1500);
   if (v < 0.99) {                                    // optique neuve : étoile nette et pinceau
     const k = lit * (1 - v);
     g.fillStyle = rad(x, y, 0, 300, [[0, `rgba(255,252,240,${k})`], [0.25, `rgba(255,244,214,${0.5 * k})`], [1, 'rgba(255,240,200,0)']]); g.fillRect(x - 300, y - 300, 600, 600);
@@ -270,8 +295,19 @@ function halo(t, o) {
   g.restore();
 }
 
-// ------------------------------------------------------------------ l'image
-function scene(t, o) {
+
+// ------------------------------------------------------------------ un personnage éclairé par ce qui l'éclaire dans le plan
+// dessin() trace le personnage en couleurs pleines ; carte() peint la lumière qu'il reçoit (multipliée, dans sa silhouette).
+function eclaire(dessin, carte) {
+  const c = calque(1080, 1920), L = calque(1080, 1920);
+  sur(c, dessin);
+  sur(L, () => { carte(); g.globalCompositeOperation = 'destination-in'; g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-over'; });
+  sur(c, () => { g.globalCompositeOperation = 'multiply'; g.drawImage(L, 0, 0); g.globalCompositeOperation = 'source-over'; });
+  return c;
+}
+
+// =================================================================== PLAN A : le phare, en gros plan
+function planA(t, o) {
   g.drawImage(fond(), 0, 0);
   carrosserie(t, o);
   sol(t, o);
@@ -280,18 +316,201 @@ function scene(t, o) {
   halo(t, o);
   g.fillStyle = rad(540, 960, 520, 1180, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.62)']]); g.fillRect(0, 0, 1080, 1920);                 // les coins tombent dans le noir
 }
+
+// =================================================================== PLAN DE FACE : la voiture, ses deux phares, le raton devant
+// Les deux moitiés du plan A, à demi-échelle, jointes par la calandre. Deux états du même cadre, pour que l'œil compare.
+//  « avant » : les deux optiques sont jaunies, les deux flaques meurent à un mètre ; le raton tient la boîte des ampoules
+//    neuves, son visage tombe (l'erreur).
+//  « après » : à gauche de l'image la même optique, neuve (même réflecteur, même ampoule), et sa nappe vient jusqu'à la
+//    caméra ; à droite rien n'a changé. C'est l'essai d'AAA (optiques d'occasion contre optique d'origine neuve, ampoules
+//    neuves partout) : il arrive sur la route environ un cinquième de la lumière. L'image montre l'écart, elle ne le mesure pas.
+// o = { litG, litD : feux de gauche et de droite de l'image ; voileG : optique de gauche jaunie (1) ou neuve (0) }
+const OYC = 235, EC = 0.5, SOLC = OYC + EC * 1330;  // SOLC : où le sol commence, sous le bouclier
+const Z_AVANT = 1.2;                                // « avant » : la caméra est plus près, pour lire le visage ; elle recule pour la comparaison
+let ZF = 1;                                         // le grossissement du plan en cours (le flou du phare ne suit pas l'échelle du dessin)
+function moitie(cote, t, o) {                       // cote −1 : moitié gauche de l'image (en miroir) ; +1 : moitié droite
+  g.save(); g.translate(540, OYC); g.scale(cote * EC, EC);
+  g.beginPath(); g.rect(-22, 0, 1112, 1340); g.clip();
+  carrosserie(t, { ...o, loin: true }, 'reste'); phare(t, { ...o, ech: EC * ZF });
+  g.restore();
+}
+function fondC() {                                  // la rue derrière la voiture, plus loin que dans le plan A
+  g.fillStyle = '#04070c'; g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(205,218,240,${0.08 + 0.22 * rnd(i + 19)})`; g.fillRect(rnd(i + 3) * 1080, rnd(i + 70) * 330, 2, 2); }
+  g.save(); g.translate(-90, 62); g.scale(0.62, 0.62); g.drawImage(fond(), 0, 0); g.restore();
+  g.save(); g.translate(1232, 62); g.scale(-0.62, 0.62); g.drawImage(fond(), 0, 0); g.restore();
+}
+function capotC() {                                 // le capot vu de face : bombé au milieu (les deux demi-capots du plan A feraient un creux)
+  const yl = x => OYC + EC * (744 - 128 * Math.min(1, Math.abs(x - 540) / 560) ** 1.15);     // la lèvre, celle des deux moitiés
+  g.beginPath(); g.moveTo(-10, 500 + OYC - 235); g.quadraticCurveTo(540, 440 + OYC - 235, 1090, 500 + OYC - 235);
+  for (let x = 1090; x >= -10; x -= 22) g.lineTo(x, yl(x) + 40);      // la face avant, dessinée après, recouvre ce qui dépasse
+  g.closePath(); g.fillStyle = lin(0, 470 + OYC - 235, 0, 612 + OYC - 235, [[0, '#0e141c'], [0.55, '#202831'], [0.88, '#55606a'], [1, '#98a2a6']]); g.fill();
+  for (const sd of [-1, 1]) {
+    g.save(); g.translate(540 + sd * 210, 566 + OYC - 235); g.scale(1, 0.14); g.fillStyle = rad(0, 0, 0, 150, [[0, 'rgba(190,212,245,0.26)'], [1, 'rgba(190,212,245,0)']]); g.fillRect(-160, -160, 320, 320); g.restore();   // reflets des réverbères
+    g.strokeStyle = 'rgba(190,206,226,0.16)'; g.lineWidth = 2; g.beginPath(); g.moveTo(540 + sd * 150, 600 + OYC - 235); g.quadraticCurveTo(540 + sd * 190, 540 + OYC - 235, 540 + sd * 250, 482 + OYC - 235); g.stroke();   // nervures
+  }
+}
+let TAPIS = null;
+function tapis() {                                  // optique neuve : la nappe du feu de croisement, un éventail qui s'ouvre jusqu'à la caméra (dessinée une fois)
+  if (TAPIS) return TAPIS;
+  const c = calque(1080, 1920);
+  sur(c, () => {
+    g.fillStyle = lin(0, SOLC, 0, 1920, [[0, 'rgba(255,244,214,0)'], [0.09, 'rgba(255,246,220,0.46)'], [0.32, 'rgba(255,248,226,0.7)'], [1, 'rgba(255,246,222,0.44)']]);
+    g.beginPath(); g.moveTo(124, SOLC + 6); g.lineTo(368, SOLC + 6); g.bezierCurveTo(452, 1230, 610, 1590, 770, 1920); g.lineTo(-430, 1920); g.bezierCurveTo(-210, 1500, 40, 1150, 124, SOLC + 6); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,250,236,0.3)'; g.beginPath(); g.ellipse(232, 1240, 210, 210, 0, 0, TAU); g.fill();                         // le point chaud
+  });
+  TAPIS = calque(1080, 1920);
+  sur(TAPIS, () => { g.filter = 'blur(36px)'; g.drawImage(c, 0, 0); g.filter = 'none'; });
+  return TAPIS;
+}
+function flaque(cx, k) {                             // optique jaunie : une flaque jaune, molle, qui meurt à un mètre du bouclier
+  if (k < 0.01) return;
+  g.save(); g.translate(cx, SOLC + 78); g.scale(1, 0.3); g.fillStyle = rad(0, 0, 0, 320, [[0, `rgba(255,198,104,${0.52 * k})`], [0.5, `rgba(255,180,80,${0.2 * k})`], [1, 'rgba(255,170,60,0)']]); g.fillRect(-330, -330, 660, 660); g.restore();
+  for (let i = 0; i < 90; i++) { const x = cx + (rnd(i * 6) - 0.5) * 440, y = SOLC + 14 + rnd(i * 6 + 1) ** 1.3 * 150, d = Math.hypot((x - cx) / 230, (y - SOLC - 74) / 86), a = Math.max(0, 1 - d) * (0.2 + 0.5 * rnd(i + 3)) * k; if (a < 0.03) continue;
+    g.fillStyle = `rgba(255,220,150,${a})`; g.fillRect(x, y, 2 + 2 * rnd(i + 8), 1.5); }
+}
+function solC(t, o) {
+  const blanc = o.litG * (1 - o.voileG);
+  g.fillStyle = lin(0, SOLC, 0, 1920, [[0, '#080b10'], [0.4, '#0b0f15'], [1, '#040608']]); g.fillRect(0, SOLC, 1080, 1920 - SOLC);
+  for (let i = 0; i < 1100; i++) { const u = rnd(i * 2 + 1) ** 1.4, y = SOLC + 8 + u * (1900 - SOLC); g.fillStyle = `rgba(190,200,215,${0.03 + 0.07 * rnd(i + 5)})`; g.fillRect(rnd(i * 2) * 1080, y, 1.5 + 3.5 * u, 1 + 2 * u); }
+  g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-20, SOLC + 196); g.lineTo(1100, SOLC + 190); g.stroke();
+  g.lineWidth = 7; g.beginPath(); g.moveTo(-20, SOLC + 640); g.lineTo(1100, SOLC + 628); g.stroke();                                    // joints des dalles
+  g.save(); g.translate(540, SOLC + 8); g.scale(1, 0.085); g.fillStyle = rad(0, 0, 0, 640, [[0, 'rgba(0,0,0,0.92)'], [0.75, 'rgba(0,0,0,0.5)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(-700, -700, 1400, 1400); g.restore();   // ombre sous le bouclier
+  g.globalCompositeOperation = 'lighter';
+  flaque(850, o.litD); flaque(230, o.litG * o.voileG);
+  if (blanc > 0.01) {                                // optique neuve : la nappe blanche, longue, et les grains mouillés qui la renvoient
+    g.globalAlpha = blanc; g.drawImage(tapis(), 0, 0); g.globalAlpha = 1;
+    for (let i = 0; i < 460; i++) { const u = rnd(i * 6 + 1), y = SOLC + 12 + u * (1900 - SOLC), cx = 246 - 70 * u, w = 120 + 420 * u, x = cx + (rnd(i * 6) - 0.5) * 2 * w, d = Math.abs(x - cx) / w, a = Math.max(0, 1 - d) * (0.25 + 0.6 * rnd(i + 3)) * blanc; if (a < 0.03) continue;
+      g.fillStyle = `rgba(255,252,240,${a})`; g.fillRect(x, y, 2 + 5 * u * rnd(i + 8), 1.5 + u); }
+  }
+  g.globalCompositeOperation = 'source-over';
+  if (blanc > 0.01) {                                // dans la nappe, le bitume se lit : gravillons sombres, joints des dalles
+    for (let i = 0; i < 900; i++) { const u = rnd(i * 3 + 2), y = SOLC + 20 + u * (1900 - SOLC), cx = 246 - 70 * u, w = 110 + 400 * u, x = cx + (rnd(i * 3) - 0.5) * 2 * w; g.fillStyle = `rgba(52,44,30,${(0.16 + 0.2 * rnd(i + 7)) * blanc})`; g.fillRect(x, y, 2 + 5 * u, 1.5 + 2.5 * u); }
+    g.strokeStyle = `rgba(52,44,30,${0.4 * blanc})`; g.lineWidth = 4; g.beginPath(); g.moveTo(-20, SOLC + 196); g.lineTo(520, SOLC + 193); g.stroke();
+    g.lineWidth = 7; g.beginPath(); g.moveTo(-20, SOLC + 640); g.lineTo(700, SOLC + 632); g.stroke();
+  }
+  [[92, 1010, 0.4, 0.6], [432, 1262, -0.6, 1.1], [150, 1560, 2.1, 1.5], [938, 1108, 0.9, 0.8], [660, 1560, 1.1, 1.3], [1010, 1690, -0.3, 1.5]].forEach(([x, y, r, sc], i) => {   // feuilles mortes
+    const dansLaNappe = x < 540 ? blanc : 0;
+    g.save(); g.translate(x, y); g.rotate(r); g.scale(sc, sc * 0.5);
+    g.fillStyle = dansLaNappe > 0.5 ? (i % 2 ? '#b07a2c' : '#c08a34') : (i % 2 ? '#3a2a12' : '#46300f'); g.beginPath(); g.moveTo(-28, 0); g.quadraticCurveTo(-6, -22, 28, 0); g.quadraticCurveTo(-6, 20, -28, 0); g.fill();
+    g.strokeStyle = 'rgba(20,12,4,0.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-28, 0); g.lineTo(34, 0); g.stroke(); g.restore();
+  });
+}
+function airC(t, o) {                                // la bruine : on ne la voit que là où il y a de la lumière
+  const blanc = o.litG * (1 - o.voileG), jauneG = o.litG * o.voileG;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 260; i++) {
+    const px = rnd(i * 4) * 1080, py = 380 + (rnd(i * 4 + 1) * 1400 + t * (520 + 260 * rnd(i))) % 1400;
+    const aB = Math.max(0, 1 - Math.abs(px - (244 - 0.06 * (py - SOLC))) / (150 + 0.3 * Math.max(0, py - 560))) * (py > 600 ? 0.5 : 0) * blanc;
+    const aJ = Math.max(Math.max(0, 1 - Math.hypot(px - 875, (py - 630) * 0.9) / 300) ** 1.6 * o.litD, Math.max(0, 1 - Math.hypot(px - 205, (py - 630) * 0.9) / 300) ** 1.6 * jauneG) * 0.5;
+    if (aB < 0.02 && aJ < 0.02) continue;
+    g.strokeStyle = aB > aJ ? `rgba(255,250,236,${aB})` : `rgba(255,226,170,${aJ})`; g.lineWidth = 2; g.beginPath(); g.moveTo(px, py); g.lineTo(px - 5, py + 22); g.stroke();
+  }
+  g.restore();
+}
+
+// « avant » : le raton devant sa voiture, entre ses deux phares, la boîte des ampoules neuves dans les pattes
+const RBX = 540, RBY = 1010, RBS = 1.4;
+function poseB(t) {                                  // il regarde la boîte, content de lui ; à T_ERREUR, son visage tombe
+  const base = { lookX: 0, lookY: 4, tilt: 0, mouth: 'smile', s: RBS };
+  if (t < T_ERREUR) return base;
+  const u = t - T_ERREUR, e = ratonErreur(u, base), k = ss(0.14, 0.45, u);
+  return { ...e, mouth: k > 0.5 ? 'frown' : e.mouth, ears: (e.ears || 0) + 0.22 * k, headDy: (e.headDy || 0) + 14 * k, tilt: (e.tilt || 0) + 0.06 * k, eyeO: (e.eyeO || 1) - 0.2 * k };
+}
+function ratonB(t, o) {                              // ses phares sont derrière lui et ne l'éclairent presque pas : un liseré chaud, le reste dans le bleu de la rue
+  return eclaire(() => {
+      standing(RBX, RBY, poseB(t), null); rr(RBX - 170, RBY + 780, 340, 200, 0, HOOD_D);
+      g.lineCap = 'round';
+      for (const sd of [-1, 1]) {                    // les bras : le coude sort un peu, l'avant-bras revient vers la boîte
+        const bras = () => { g.beginPath(); g.moveTo(RBX + sd * 186, RBY + 262); g.quadraticCurveTo(RBX + sd * 236, RBY + 404, RBX + sd * 156, RBY + 378); g.stroke(); };
+        g.strokeStyle = '#1d2e3f'; g.lineWidth = 90; bras(); g.strokeStyle = HOOD; g.lineWidth = 78; bras();
+      }
+      boite(RBX + 12, RBY + 292, 1.5, true);
+      for (const sd of [-1, 1]) { g.save(); g.translate(RBX + sd * 160 + (sd < 0 ? -4 : 10), RBY + 372); g.scale(sd, -1); handPaw(0, 0, 1.5); g.restore(); }   // les pattes, doigts remontés sur la boîte
+    },
+    () => {
+      g.fillStyle = '#434c5e'; g.fillRect(0, 0, 1080, 1920);
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = lin(RBX - 225, 0, RBX - 120, 0, [[0, `rgba(230,170,90,${0.62 * o.litG})`], [1, 'rgba(230,170,90,0)']]); g.fillRect(0, 0, RBX, 1920);
+      g.fillStyle = lin(RBX + 120, 0, RBX + 225, 0, [[0, 'rgba(230,170,90,0)'], [1, `rgba(230,170,90,${0.62 * o.litD})`]]); g.fillRect(RBX, 0, 540, 1920);
+      g.fillStyle = lin(0, RBY - 200, 0, RBY - 70, [[0, `rgba(230,170,90,${0.4 * 0.5 * (o.litG + o.litD)})`], [1, 'rgba(230,170,90,0)']]); g.fillRect(0, RBY - 210, 1080, 150);   // le haut de la tête, les oreilles
+      g.fillStyle = rad(RBX, RBY + 10, 0, 250, [[0, 'rgba(125,140,165,0.42)'], [1, 'rgba(125,140,165,0)']]); g.fillRect(RBX - 260, RBY - 250, 520, 520);              // le visage : la lueur froide de la rue
+      g.fillStyle = rad(RBX, RBY + 304, 0, 290, [[0, 'rgba(150,160,180,0.5)'], [1, 'rgba(150,160,180,0)']]); g.fillRect(RBX - 300, RBY + 40, 600, 600);              // la boîte, qu'il tend vers nous
+      g.globalCompositeOperation = 'source-over';
+    });
+}
+// « après » : il s'est écarté dans le coin sombre, devant l'optique jaunie ; c'est la nappe d'en face qui l'éclaire
+const RCX = 818, RCY = 1250, RCS = 1.2;
+function poseC(t) {                                  // il regarde la nappe ; à la réponse, il regarde le spectateur, un sourcil levé
+  const base = { lookX: -6, lookY: 2, tilt: -0.04, mouth: 'flat', s: RCS };
+  if (t >= T_PAYOFF + 0.3) { const u = t - T_PAYOFF - 0.3; return { ...ratonRegard(u, base), browUp: ss(0.15, 0.45, u), mouth: 'flat' }; }
+  if (t >= T_PAUSE && t < T_PAYOFF) return ratonPause(t - T_PAUSE, T_PAYOFF - 0.3 - T_PAUSE, base);
+  return base;
+}
+function ratonC(t, o) {
+  const blanc = o.litG * (1 - o.voileG);
+  return eclaire(() => {
+      standing(RCX, RCY, poseC(t), null);
+      g.lineCap = 'round';
+      for (const sd of [-1, 1]) {                    // les bras, le long du corps
+        const bras = () => { g.beginPath(); g.moveTo(RCX + sd * 140, RCY + 266); g.quadraticCurveTo(RCX + sd * 170, RCY + 450, RCX + sd * 150, RCY + 720); g.stroke(); };
+        g.strokeStyle = '#1d2e3f'; g.lineWidth = 78; bras(); g.strokeStyle = HOOD; g.lineWidth = 66; bras();
+      }
+      g.strokeStyle = 'rgba(0,0,0,0.28)'; g.lineWidth = 6; g.beginPath(); g.moveTo(RCX - 96, RCY + 440); g.quadraticCurveTo(RCX, RCY + 408, RCX + 96, RCY + 440); g.stroke();   // la poche du sweat
+    },
+    () => {
+      g.fillStyle = '#343c4a'; g.fillRect(0, 0, 1080, 1920);
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = lin(RCX - 200, 0, RCX + 40, 0, [[0, `rgba(255,240,208,${0.95 * blanc})`], [0.45, `rgba(190,180,160,${0.38 * blanc})`], [1, 'rgba(120,120,120,0)']]); g.fillRect(0, 0, RCX + 40, 1920);
+      g.fillStyle = lin(RCX + 110, 0, RCX + 200, 0, [[0, 'rgba(120,90,40,0)'], [1, `rgba(190,140,70,${0.4 * o.litD})`]]); g.fillRect(RCX + 110, 0, 400, 1920);
+      g.fillStyle = rad(RCX - 20, RCY + 6, 0, 220, [[0, 'rgba(130,140,160,0.34)'], [1, 'rgba(130,140,160,0)']]); g.fillRect(RCX - 240, RCY - 220, 460, 460);       // le visage
+      g.globalCompositeOperation = 'source-over';
+    });
+}
+function planFace(t) {
+  const apres = t >= T_QUESTION;                                   // provisoire : l'optique de gauche est changée avant la question (à animer)
+  const k = !apres ? 1 : t >= T_PAYOFF ? ss(0, 0.22, t - T_PAYOFF) : 0;   // la réponse : le contact, les deux phares se rallument
+  const o = { litG: 0.04 + 0.96 * k, litD: 0.04 + 0.96 * k, voileG: apres ? 0 : 1 };
+  ZF = apres ? 1 : Z_AVANT;
+  g.save(); g.translate(540, 1200); g.scale(ZF, ZF); g.translate(-540, -1200);
+  fondC();
+  solC(t, o);
+  capotC();
+  moitie(-1, t, { lit: o.litG, voile: o.voileG });
+  moitie(1, t, { lit: o.litD, voile: 1 });
+  g.save(); g.translate(540, OYC); g.scale(EC, EC); if (apres) { boite(318, 1452); vieilleAmpoule(566, 1500, -0.2); } halo(t, { lit: o.litD, voile: 1 }); g.restore();
+  g.save(); g.translate(540, OYC); g.scale(-EC, EC); halo(t, { lit: o.litG, voile: o.voileG }); g.restore();
+  airC(t, o);
+  g.drawImage(apres ? ratonC(t, o) : ratonB(t, o), 0, 0);
+  g.restore(); ZF = 1;
+  g.fillStyle = rad(540, 960, 560, 1220, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); g.fillRect(0, 0, 1080, 1920);
+}
+
+// ------------------------------------------------------------------ les textes
 function hook(t) {                                   // texte du hook : dès 0 s, en haut, sorti vers 4 s (R03)
   if (NOTXT) return;
-  const a = 1 - ss(3.6, 4.0, t);
+  const a = 1 - ss(3.6, 4.0, t); if (a < 0.01) return;
   g.save(); g.fillStyle = lin(0, 120, 0, 470, [[0, 'rgba(4,7,12,0)'], [0.4, `rgba(4,7,12,${0.5 * a})`], [1, 'rgba(4,7,12,0)']]); g.fillRect(0, 120, 1080, 350); g.restore();
   txt('NEW BULBS.', 540, 252, 112, CREAM, a, 900);
   txt('STILL DIM.', 540, 378, 112, ORANGE, a, 900);
 }
+const CAP_A = 1200, CAP_F = 1500;                    // les sous-titres : sur le bouclier dans le plan A (le sol porte la boîte), en bas dans le plan de face
+const SOUS_TITRES = [                                // provisoires : recalés sur les mots de la voix
+  [0.15, 2.3, ['I just put in brand-new bulbs,'], CAP_A], [2.3, 4.5, ['and my headlights', 'are still this dim.'], CAP_A],
+  [4.7, 7.2, ['I always figured dim headlights', 'meant worn-out bulbs,'], CAP_F], [7.2, 9.3, ['so I bought the good ones.'], CAP_F],
+  [T_PAYOFF, T_PAYOFF + 1.6, ['Only about a fifth.'], CAP_F],
+];
+function sousTitres(t) { if (NOTXT) return; for (const [a, b, l, y] of SOUS_TITRES) caption(l, t, a, b, y - (l.length - 1) * 32); }
+
+// ------------------------------------------------------------------ l'image
 window.draw = t => {
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, 1080, 1920);
-  const lit = 0.06 + 0.94 * ss(0.0, 0.22, t);       // le contact : la lanterne s'allume, et c'est tout
-  scene(t, { lit, voile: NET ? 0 : 1 });
-  hook(t);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, 1080, 1920);
+  if (t < T_FACE) {
+    const lit = 0.06 + 0.94 * ss(0.0, 0.22, t);     // le contact : la lanterne s'allume, et c'est tout
+    planA(t, { lit, voile: NET ? 0 : 1 });
+    hook(t);
+  } else planFace(t);
+  sousTitres(t);
 };
 window.timeline = () => ({ events: [{ type: 'texte_hook', t: 0, fin: 4.0, zone: 'haut', texte: 'NEW BULBS. STILL DIM.' }] });
 </script></body></html>

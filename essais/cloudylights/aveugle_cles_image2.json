@@ -1,0 +1,33 @@
+{
+ "ok": false,
+ "nature": "aide avant le juge (Gemini) : le verdict de R25 est verdict_images.json, rendu par un fil séparé",
+ "date": "2026-12-10T11:33:35Z",
+ "images": [
+  {
+   "image": "essais/cloudylights/cles/2_erreur.jpg",
+   "sha256": "f58e8e178ae4df15a9c347741ef726cfd4ba0851b18f94d3e42cdd1fc6c6c5cb",
+   "attendu": "un raton laveur en sweat à capuche, debout devant une voiture | il tient dans ses pattes une boîte d'ampoules neuves et il a l'air déçu : derrière lui les deux phares de sa voiture sont jaunes et éclairent faiblement, les ampoules neuves n'ont rien changé | dans une rue la nuit, devant la voiture vue de face",
+   "texte_attendu": null,
+   "vu": {
+    "who": "A cartoon raccoon wearing a dark hoodie.",
+    "what": "A raccoon stands in front of a car's headlights holding a box of lightbulbs.",
+    "where": "A street at night.",
+    "focus": "The raccoon's face.",
+    "meaning": "The raccoon has purchased new lightbulbs for the car.",
+    "text": "so I bought the good ones. NEW",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer identified the objects but missed the central conflict of the scene, which is the raccoon's disappointment and the failure of the new bulbs to fix the dim headlights."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3-flash-preview",
+    "gemini-3-flash-preview"
+   ]
+  }
+ ]
+}
