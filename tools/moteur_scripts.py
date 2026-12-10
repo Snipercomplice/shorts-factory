@@ -85,7 +85,8 @@ JARGON = re.compile(r"\b(dipsticks?|pawls?|calipers?|rotors?|solenoids?|retracto
                     r"lock pin|detent|differential|torque converter|master cylinder|booster|tpms|obd|egr|pcv)\b", re.I)
 VERBE = re.compile(r"\b(is|are|was|were|be|been|am|do|does|did|has|have|had|can|could|will|would|should|may|might|must|"
                    r"get|gets|got|go|goes|went|make|makes|let|lets|put|puts|keep|keeps|hold|holds|press|pull|push|turn|"
-                   r"know|think|see|look|feel|need|want|use|take|takes|try|start|stop|says|said|works|fix|fixes)\b|"
+                   r"know|think|see|look|feel|need|want|use|take|takes|try|start|stop|says|said|works|fix|fixes|"
+                   r"spray|balance|check|wipe|wait|open|close|lift|listen|watch)\b|"
                    r"\w+'(s|re|ve|ll|d|m)\b|\b\w{3,}(ed|ing)\b|\b(i|you|we|they|it|he|she)\s+\w+", re.I)
 CONTRACTION = re.compile(r"\b\w+'(s|re|ve|ll|d|m|t)\b|\b\w+n't\b", re.I)
 # Le quiz (« guess », « which one ») n'est plus interdit depuis le 10/12/2026 (h 00:29 « suivons-le pour voir », moteur de
@@ -820,6 +821,10 @@ def test():
          {"objet": ["oil", "dipstick"], "probleme": ["low"], "reponse": ["wait", "five minutes"]}, True),
     ]
     ko = 0
+    # impératif court : pas une formule nominale (Muse 10/12, fin de l'ép. 145)
+    for ph, attendu in [("Check your windshield tonight.", False), ("Wipers on.", True)]:
+        if sans_verbe(ph) != attendu:
+            ko += 1; print(f"ÉCHEC sans_verbe {ph!r} attendu {attendu}")
     for ph, p, attendu in cas:
         r = noter_ouverture(ph, p)
         if attendu is None:      # cas pour mémoire : affiché, pas compté
