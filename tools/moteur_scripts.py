@@ -100,65 +100,99 @@ INTERDITS = [
     (re.compile(r"\b(send|share|tag|comment|follow|subscribe)\b", re.I), "consigne d'envoi ou d'action (h 17/11 16:30)"),
 ]
 
-# Cinq formes narratives (moteur V2 de Muse, note de livraison du 9/12 ; adoptées « pour voir » par h le 10/12 00:29).
-# Le moteur propose plusieurs formes et l'humain choisit ; le pitch peut en suggérer une (pitch["forme"]) sans l'imposer.
+# Cinq formes narratives (moteur V2 de Muse ; adoptées « pour voir » par h le 10/12/2026 00:29). Textes repris du fichier de
+# Muse (issue 698, 10/12 11:25), trois retouches : la phrase 1 de démo et de mystère nomme l'objet et le problème (porte
+# des 2 s, proposée par Muse) ; pas de promesse de série (elle demande un sujet accepté par h, écrite à la main) ; pas de
+# pause d'1 s (friction avec R26, à h). « signaux » : clés du pitch ou types (tools/procedes.py SUJETS).
 FORMES = {
-    "prediction": {"nom": "prédiction / pari", "quand": "the viewer can guess before seeing, and the bet creates suspense",
-                   "structure": "a bet the viewer can really make -> clues -> the verdict -> the gesture",
-                   "signaux": r"\b(guess|bet|which|or|pari|deviner|lequel|laquelle)\b"},
-    "mythe": {"nom": "mythe brisé", "quand": "the viewer believes something false and acts on it",
-              "structure": "the common belief (often the narrator's own, in \"I\") -> the proof that breaks it -> the gesture",
-              "signaux": r"\b(myth|believe|think|used to|wrong|croyance|croit|mythe|faux|idée reçue)\b"},
-    "mystere": {"nom": "mystère / enquête", "quand": "a visible symptom whose cause is hidden",
-                "structure": "the symptom -> false leads -> the reveal of the real cause",
-                "signaux": r"\b(why|cause|symptom|noise|smell|sound|shake\w*|pourquoi|symptôme|bruit|odeur|tremble\w*)\b"},
-    "enjeu": {"nom": "enjeu / coût", "quand": "not knowing costs money or is dangerous",
-              "structure": "the concrete cost or danger -> what avoids it -> the gesture",
-              "signaux": r"(\$\d|\b(cost\w*|danger\w*|fine|ticket|tow\w*|repair|coût\w*|amende|panne|danger|accident)\b)"},
-    "demo": {"nom": "démonstration / test", "quand": "the gesture itself is spectacular or counter-intuitive",
-             "structure": "the gesture -> the visible result -> why it works",
-             "signaux": r"\b(test|trick|watch|demo|try|démo|astuce|geste|essai)\b"},
+    "mythe": {
+        "nom": "Le mythe brisé", "quand": "a widespread belief that is false",
+        "structure": ("1. The belief, stated as obvious fact. 2. The belief put to the test: a fact, a test, a manual that says "
+                      "otherwise; the narrator admits she believed it too. 3. What is true instead, with a visible demonstration. "
+                      "4. A sentence that loops back to the start."),
+        "signaux": ["croyance"]},
+    "prediction": {
+        "nom": "La prédiction / le pari", "quand": "two possible causes, and the viewer can get it wrong",
+        "structure": ("1. Two options, one symptom. 2. The clues, one by one, without giving the answer. 3. The question asked "
+                      "out loud around {r2}: the viewer bets ('Guess...', 'Which one...'). 4. The answer, with the test that "
+                      "lets the viewer check it themselves. 5. A concrete reason to keep it, or a loop back to the start."),
+        "signaux": ["croyance", "decision"]},
+    "mystere": {
+        "nom": "Le mystère / l'enquête", "quand": "a strange phenomenon whose cause nobody knows",
+        "structure": ("1. A strange phenomenon, named with its object in the first sentence ('Your windshield fogs up every "
+                      "morning, and it's not the cold.'). 2. The clues pile up, one false lead ruled out ('it's not the "
+                      "battery'), the mechanism taking shape. 3. The cause revealed, with the image that proves it (the hidden "
+                      "inside, the diagram, the test). 4. A sentence that loops back to the start."),
+        "signaux": ["mecanisme_cache"]},
+    "enjeu": {
+        "nom": "L'enjeu / le coût évité", "quand": "a mistake that costs a lot if ignored",
+        "structure": ("1. The cost, concrete and sourced (or qualitative if unverifiable). 2. The mechanism that wears, breaks, "
+                      "costs, in 2 steps at most. The narrator paid, or nearly paid. 3. The quick check that spots the problem "
+                      "before it costs money. 4. A sentence that loops back to the start."),
+        "signaux": ["enjeu", "enjeu_argent", "enjeu_panne", "enjeu_corps"]},
+    "demo": {
+        "nom": "La démonstration / le test", "quand": "a simple gesture that changes everything, visible on screen",
+        "structure": ("1. The gesture already happening, naming the object and the problem in the first sentence ('Watch this "
+                      "frozen lock turn.'). 2. The test unfolds, the result builds in front of the viewer, one step then the "
+                      "other. 3. The visible result, and what it means: the viewer can redo the test themselves. 4. 'Try it "
+                      "tonight', or a loop back to the start."),
+        "signaux": ["geste"]},
 }
 ORDRE_FORMES = ["prediction", "mythe", "mystere", "enjeu", "demo"]
-MARQUE_FORME = {   # ce qui trahit une forme dans un script écrit (detecter_forme)
-    "mythe": re.compile(r"\b(I used to|I always|I thought|I'd always|everyone thinks|most people think|we all think|you'd think|"
-                        r"turns out|it's a myth)\b", re.I),
-    "enjeu": re.compile(r"(\$\d|\b(costs?|costing|hundreds|thousands|ruin\w*|wreck\w*|tow truck|fine|ticket|repair bill)\b)", re.I),
-    "mystere": re.compile(r"\b(why|what's causing|no idea|the culprit|the real cause|it wasn't the)\b", re.I),
-    "demo": re.compile(r"^\s*(watch|try this|here's a|look at|I tested|let's test|test)\b", re.I),
-}
+PREDICTION_DEBUT, PREDICTION_FIN = 12.0, 24.0     # fenêtre large de Muse ; le gabarit vise reperes.film.fenetres.relance2
+FORMES["prediction"]["structure"] = FORMES["prediction"]["structure"].replace(
+    "{r2}", "{:g}-{:g} s".format(*_REPERE["fenetres"]["relance2"]))
+PREDICTION = re.compile(r"\b(guess|bet|which one|what do you think|you think|before i show you)\b|\?", re.I)
+GESTE_VERBE = re.compile(r"^\s*(spray|look|press|pull|turn|balance|check|wipe|wait|put|take|open|close|lift|feel|listen|watch)\b", re.I)
 
 
 def formes_pour(pitch):
-    """Formes classées par adéquation au pitch : forme suggérée (+10), un point par signal textuel, puis ordre par défaut."""
-    texte = json.dumps(pitch, ensure_ascii=False)
-    score = {f: 10 * (pitch.get("forme") == f) + len(re.findall(FORMES[f]["signaux"], texte, re.I)) for f in FORMES}
+    """Formes ordonnées par adéquation au pitch (fonction de Muse) : la forme suggérée (« forme » ou « formes » du pitch,
+    +10), puis un point par signal (clé présente dans le pitch ou type), puis l'ordre par défaut."""
+    demandees = pitch.get("formes") or ([pitch["forme"]] if pitch.get("forme") in FORMES else [])
+    types = set(pitch.get("types", []))
+    score = {f: 10 * (f in demandees) + sum(1 for c in FORMES[f]["signaux"] if c in pitch or c in types) for f in FORMES}
     return sorted(FORMES, key=lambda f: (-score[f], ORDRE_FORMES.index(f)))
 
 
+def a_prediction(lignes):
+    """(trouvée, index) : une question de prédiction qui commence dans la fenêtre 12-24 s (minutage au débit de Kore)."""
+    t = DEBUT
+    for i, l in enumerate(lignes):
+        m = minutage(l, t)
+        if m and PREDICTION_DEBUT <= m[0][1] <= PREDICTION_FIN and PREDICTION.search(l):
+            return True, i
+        t = (m[-1][2] if m else t) + PAUSE_PT
+    return False, None
+
+
 def detecter_forme(lignes, pitch=None):
-    """(forme, raison) d'un script écrit : prédiction > mythe > enjeu > mystère > démo > inclassable."""
-    if roles_v2(lignes) is not None:
-        return "prediction", "question de prédiction suivie de sa réponse avant la fin"
-    tout = " ".join(lignes)
-    for f, raison in (("mythe", "croyance énoncée puis renversée"), ("enjeu", "coût ou danger concret nommé"),
-                      ("mystere", "symptôme dont la cause est cherchée")):
-        m = MARQUE_FORME[f].search(tout)
-        if m:
-            return f, f"{raison} (« {m[0]} »)"
-    if lignes and MARQUE_FORME["demo"].search(lignes[0]):
-        return "demo", "le script ouvre sur le geste ou le test"
-    return "inclassable", "aucune marque de forme reconnue"
+    """(forme, raison), fonction de Muse : prédiction > mythe > enjeu > mystère > démo > inclassable. Des signaux, pas
+    une preuve : le générateur note la forme voulue, ceci vérifie après coup que le script lui ressemble. Ajout : une
+    question suivie de sa réponse (roles_v2, le gabarit de main) compte aussi comme prédiction."""
+    tout = " ".join(lignes).lower()
+    if a_prediction(lignes)[0] or roles_v2(lignes) is not None:
+        return "prediction", "question de prédiction explicite avant le payoff"
+    if re.search(r"\bi (used to|thought|believed)\b", tout) and re.search(r"\bbut\b|\bactually\b|\bturns out\b", tout):
+        return "mythe", "croyance en « I » démentie par un retournement"
+    if re.search(r"\$|cost|pay|bill|repair|hundreds|thousands", tout):
+        return "enjeu", "coût concret nommé"
+    if re.search(r"\bwhy\b|\bwhat'?s (that|this)\b|\bstrange\b|\bweird\b", tout):
+        return "mystere", "phénomène inexpliqué"
+    if lignes and (GESTE_VERBE.search(lignes[-1]) or GESTE_VERBE.search(lignes[0])):
+        return "demo", "geste ou test visible en ouverture ou en clôture"
+    return "inclassable", "aucun signal de forme net : à relire à la main"
 
 
 def classer(cands):
-    """Tourniquet par forme : meilleur de chaque forme à tour de rôle, les formes rangées par leur meilleur candidat.
-    Dans une forme : moins d'avertissements, ouverture comprise plus tôt, plus près du milieu de la fenêtre de mots."""
+    """Fonction de Muse : dans chaque forme, ouverture comprise plus tôt, puis prédiction explicite, puis écart au milieu
+    de la fenêtre de mots du repère (72 chez Muse) ; puis tourniquet par forme, les formes rangées par leur meilleur."""
     milieu = (MOTS_MIN + MOTS_MAX) / 2
-    cle = lambda c: (len(c.get("avertissements", [])), c.get("t_compris") or 99, abs(c["mots"] - milieu))
+    cle = lambda c: (c.get("t_compris") if c.get("t_compris") is not None else 99, 0 if c.get("prediction") else 1,
+                     abs(c.get("mots", milieu) - milieu))
     par = {}
     for c in sorted(cands, key=cle):
-        par.setdefault(c.get("forme", "inclassable"), []).append(c)
+        par.setdefault(c.get("forme", "?"), []).append(c)
     files = sorted(par.values(), key=lambda l: cle(l[0]))
     out = []
     while any(files):
@@ -330,29 +364,20 @@ EMOTION = {"corps": "quietly concerned, close, never dramatic", "argent": "amuse
 
 
 def roles_contenu(lignes, pitch):
-    """Rôles lus sur ce que fait chaque phrase, jamais sur son rang (formes sans question de prédiction) : hook (1re),
-    belief (croyance avouée), but (renversement), prediction (question suivie de sa réponse), reveal (1re phrase qui
-    dit la réponse du pitch), payoff (dernière), fin (dernière phrase qui promet une suite ou reste en suspens), preuve
-    (le reste)."""
-    roles, revele = [], False
-    for i, l in enumerate(lignes):
-        dernier = i == len(lignes) - 1
+    """Rôles d'après ce que fait chaque phrase, jamais d'après son rang (role_phrase de Muse) : 1re = hook, dernière =
+    ouverture, question de prédiction = prediction, mot de la réponse ou croyance renversée = reveal, verbe de geste en
+    tête = geste, sinon developpement. Sert aux scripts sans question suivie de sa réponse (autres formes)."""
+    def role(i, l):
         if i == 0:
-            r = "hook"
-        elif dernier:
-            r = "fin" if re.match(r"\s*(tomorrow|next)\b", l, re.I) or not l.rstrip()[-1:] in ".!?" else "payoff"
-        elif l.rstrip().endswith("?"):
-            r = "prediction"
-        elif not revele and trouve(pitch.get("reponse", []), l):
-            r, revele = "reveal", True
-        elif re.match(r"\s*but\b", l, re.I) or re.search(r"\bI (did|thought so) too, but\b", l, re.I):
-            r = "but"
-        elif MARQUE_FORME["mythe"].search(l):
-            r = "belief"
-        else:
-            r = "preuve"
-        roles.append(r)
-    return roles
+            return "hook"
+        if i == len(lignes) - 1:
+            return "ouverture"
+        if PREDICTION.search(l):
+            return "prediction"
+        if trouve(pitch.get("reponse", []), l) or re.search(r"\bi (did too|did the same|used to)\b", l, re.I):
+            return "reveal"
+        return "geste" if GESTE_VERBE.search(l) else "developpement"
+    return [role(i, l) for i, l in enumerate(lignes)]
 
 
 def tons(lignes, pitch):
@@ -381,7 +406,9 @@ def tons(lignes, pitch):
              "prediction": {"emotion": "leaning in, a real question to a friend, then let it hang", "eveil": "moyen", "pause_avant_s": 0.4},
              # la pause de prédiction de la recette V2 (0,5 à 1 s) : le silence tombe avant le payoff
              "payoff": {"emotion": "firm and warm, the discovery told plainly, then exactly what to do", "eveil": "moyen", "pause_avant_s": 0.7},
-             "fin": {"emotion": "lighter, trailing off, left unfinished", "eveil": "bas", "pause_avant_s": 0.3}}[role]
+             "fin": {"emotion": "lighter, trailing off, left unfinished", "eveil": "bas", "pause_avant_s": 0.3},
+             "developpement": {"emotion": "plain and curious, showing a friend how it works", "eveil": "moyen", "pause_avant_s": 0.3},
+             "ouverture": {"emotion": "warm, a promise, left open", "eveil": "bas", "pause_avant_s": 0.3}}[role]
         t.update({"fin": fin, "appui": appui.strip(".,?!")})
         sortie.append({"key": role, "text": l, "ton": t})
     return sortie
@@ -585,7 +612,8 @@ def cmd_ecrire(a):
                 e, w = noter_script(s, p, forme)
                 nouveaux.append({"lignes": s, "forme": forme, "forme_detectee": detecter_forme(s, p)[0], "echecs": e,
                                  "avertissements": w, "mots": len(" ".join(s).split()), "tour": tour + 1,
-                                 "t_compris": noter_ouverture(s[0], p)["t_compris"] if s else None})
+                                 "t_compris": noter_ouverture(s[0], p)["t_compris"] if s else None,
+                                 "prediction": a_prediction(s)[0] or roles_v2(s) is not None})
             res += nouveaux
             if any(not r["echecs"] for r in nouveaux):
                 reussies.add(forme)
@@ -752,12 +780,14 @@ def test():
              "The charge drains away quietly, because I hold the door frame while I stand up."]
     verif("detecter_forme : coût nommé, pas de question → enjeu", detecter_forme(enjeu, zap)[0] == "enjeu", detecter_forme(enjeu, zap))
     rc = roles_contenu(enjeu, zap)
-    verif("rôles lus sur le contenu : hook, …, la phrase qui dit la réponse est payoff ou reveal", rc[0] == "hook" and rc[-1] == "payoff", rc)
+    verif("rôles lus sur le contenu : hook, …, la dernière phrase est « ouverture » (Muse)", rc[0] == "hook" and rc[-1] == "ouverture", rc)
+    verif("detecter_forme : démo par la position (geste en tête de la 1re ou de la dernière ligne)",
+          detecter_forme(["Spray this frozen lock and watch.", "The ice lets go in seconds.", "It works on every door."])[0] == "demo")
     mk = lambda f, n, a=0: {"forme": f, "mots": n, "avertissements": ["w"] * a}
     ordre = [c["forme"] for c in classer([mk("mythe", 72), mk("mythe", 73), mk("mythe", 74), mk("mythe", 75), mk("prediction", 70, 1)])]
     verif("classer : 4 mythes + 1 prédiction → la prédiction en 2e (tourniquet)", ordre == ["mythe", "prediction", "mythe", "mythe", "mythe"], ordre)
     c = consigne_ecrire(zap, [v2[0]], 3, "mystere")
-    verif("consigne par forme : nom et structure de la forme, pas de « But » imposé", "symptom" in c and 'must start with "But"' not in c, c[:300])
+    verif("consigne par forme : nom et structure de la forme, pas de « But » imposé", "phenomenon" in c and 'must start with "But"' not in c, c[:300])
     e, _ = noter_script(json.load(open(os.path.join(ROOT, "scripts/moteur/test_2026-11-18/bras_claude.json")))
                         ["scripts"]["spray_givre"], json.load(open(os.path.join(ROOT, "scripts/moteur/pitchs/spray_givre.json"))))
     print("script spray (bras Claude, gabarit du 17/11, pour mémoire) :", "passe" if not e else e)
