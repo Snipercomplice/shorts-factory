@@ -68,8 +68,20 @@ Main a déjà un `moteur_scripts.py` réécrit au bloc C (623 lignes) sur le gab
 | CTA génériques | liste noire R07 | déjà couvert |
 | Suite vérifiée (doublon de sujet) | porte P7 de `tools/sujets.py` et R30 au verrou | déjà couvert |
 | « wait ten seconds » n'est plus un chiffre inventé | le script spray échoue encore sur « ten » | **abandonné** : une durée de geste est une affirmation de fait, elle doit être sourcée comme un chiffre (A5) |
-| Cinq formes narratives, diversité au classement | moule unique du gabarit V2 | **à trancher par h** : contredit le gabarit qu'il a validé le 8/12 |
-| Retirer « But » obligatoire, « I » en phrase 2, interdiction du quiz en ouverture | portes en échec sur main | **à trancher par h** : même raison ; le quiz relève de R2 |
+| Cinq formes narratives, diversité au classement | moule unique du gabarit V2 | **adopté « pour voir » par h le 10/12 à 00:29**, porté sur le moteur de main (voir § 4 bis) |
+| Retirer « But » obligatoire, « I » en phrase 2, interdiction du quiz en ouverture | portes en échec sur main | **retirées du moteur le 10/12** (même décision de h) ; R2 du verrou n'est pas touchée |
+
+## 4 bis. Les cinq formes portées sur le moteur de main (10/12)
+
+Le fichier réécrit de Muse n'ayant pas été transmis, ses idées ont été portées depuis sa note de livraison sur le moteur de main (`tools/moteur_scripts.py`), sans rien changer à ce que main exige déjà :
+
+- `FORMES` (prediction, mythe, mystere, enjeu, demo), `formes_pour` (forme suggérée +10, signaux du pitch, ordre par défaut), `detecter_forme`, `classer` (tourniquet par forme : 4 mythes et 1 prédiction donnent mythe, prédiction, mythe…), `ecrire` par forme avec arrêt à deux formes qui passent, `noter --forme`.
+- Retirées : « I » obligatoire en phrase 2, « But » en phrase 3, quiz en ouverture. La question de prédiction reste exigée de la forme prediction, avertissement pour les autres.
+- Gardées sans changement, parce que ce sont des repères que h n'a pas changés : mots, phrases et durée (`reperes.film`). Muse les passait en avertissement : à décider par h.
+- Repris en plus : « wait ten seconds » n'est plus compté comme un chiffre inventé (le script spray passe désormais) ; deux motifs du ton moralisateur (« you're doing it wrong », « most people are too ») rejoignent la faute prêtée.
+- Non repris : la pause de prédiction à 1,0 s (friction avec R26, à h), la boucle ouverte obligatoire, `verifier_suite` (P7 et R30 couvrent déjà).
+- `python3 tools/moteur_scripts.py --test` : 0 échec. `python3 tools/coherence.py` : 0 contradiction. La génération Gemini par forme n'a pas encore tourné.
+- Non touché : `editorial/recette.md` décrit encore le gabarit unique (croyance en « je », « But »). Le réécrire change la recette : à h, après l'essai.
 
 ## 5. Couche production : sept affirmations dépassées par main
 
@@ -91,6 +103,6 @@ Numéro pris par le cerf (PR 687). Sujet de l'ép. 69 refait : la porte P7 de `t
 
 ## Ce qui reste à h
 
-1. Les cinq formes narratives et le retrait des portes « But », « I » et quiz : oui ou non (§ 4).
+1. Les cinq formes : adoptées « pour voir » le 10/12 (§ 4 bis). Reste à h : passer mots et phrases en avertissement, réécrire la recette si l'essai tient.
 2. Le test ancienne recette contre nouvelle sur l'ép. 69, sous le numéro 145 : oui ou non (§ 6).
 3. S'il veut intégrer des morceaux précis du moteur réécrit : envoyer `moteur_scripts.py` du clone local.
