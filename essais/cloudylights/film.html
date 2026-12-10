@@ -396,7 +396,7 @@ function planLabo(t) {                               // relance 1 : la même opt
   for (let i = 0; i < 3; i++) {
     const a = T_SOLEIL + i * T_JOUR, u = (t - a) / (T_JOUR - 0.06);
     v += ss(a + 0.25, a + T_JOUR - 0.25, t) / 3;
-    if (u > 0 && u < 1) { jour = Math.sin(Math.PI * u) ** 0.6; soleil = u; }
+    if (u > 0 && u < 1) { jour = ss(0, 0.3, u) * (1 - ss(0.7, 1, u)); soleil = u; }      // aube et crépuscule à pente nulle : le dernier soir ne claque plus (oeil.py, à-coup à 17,3 s)
   }
   const lit = 1 - 0.95 * ss(T_NOIR, T_NOIR + 0.12, t);
   const z = 1.06 - 0.06 * ss(T_LABO, T_FACE2, t);
@@ -561,7 +561,7 @@ function ratonC(t, o) {
       g.globalCompositeOperation = 'lighter';
       g.fillStyle = lin(RCX - 200, 0, RCX + 40, 0, [[0, `rgba(255,240,208,${0.95 * blanc})`], [0.45, `rgba(190,180,160,${0.38 * blanc})`], [1, 'rgba(120,120,120,0)']]); g.fillRect(0, 0, RCX + 40, 1920);
       g.fillStyle = lin(RCX + 110, 0, RCX + 200, 0, [[0, 'rgba(120,90,40,0)'], [1, `rgba(190,140,70,${0.4 * o.litD})`]]); g.fillRect(RCX + 110, 0, 400, 1920);
-      g.fillStyle = rad(RCX - 20, RCY + 6, 0, 220, [[0, 'rgba(130,140,160,0.34)'], [1, 'rgba(130,140,160,0)']]); g.fillRect(RCX - 240, RCY - 220, 460, 460);       // le visage
+      g.fillStyle = rad(RCX - 20, RCY + 6, 0, 220, [[0, `rgba(130,140,160,${0.34 + 0.2 * (1 - blanc)})`], [1, 'rgba(130,140,160,0)']]); g.fillRect(RCX - 240, RCY - 220, 460, 460);       // le visage ; phares éteints, la rue l'éclaire un peu plus : son regard se lit pendant la question
       g.globalCompositeOperation = 'source-over';
     });
 }
@@ -591,6 +591,8 @@ function planFace(t) {
   if (!apres) g.drawImage(ratonB(t, o), 0, 0);
   else { const sort = ss(T_ZOOM + 0.9, T_ZOOM + 2.5, t); if (sort < 0.99) g.drawImage(ratonC(t, o), 460 * sort, 7 * Math.abs(Math.sin(sort * 9.4)) * (sort > 0 ? 1 : 0)); }   // il sort par la droite, vers sa portière
   g.restore(); ZF = 1;
+  const ec = apres ? ss(T_PAYOFF, T_PAYOFF + 0.1, t) * (1 - ss(T_PAYOFF + 0.14, T_PAYOFF + 0.9, t)) : 0;      // la réponse : l'œil sort du noir, l'optique neuve éblouit puis la lumière se pose (contraste_pic.py : le pic doit s'éclairer)
+  if (ec > 0.01) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(290, 690, 0, 1500, [[0, `rgba(255,248,230,${0.24 * ec})`], [0.5, `rgba(255,244,220,${0.11 * ec})`], [1, 'rgba(255,240,210,0)']]); g.fillRect(0, 0, 1080, 1920); g.globalCompositeOperation = 'source-over'; }
   g.fillStyle = rad(540, 960, 560, 1220, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); g.fillRect(0, 0, 1080, 1920);
   const f = ss(T_BOUCLE - 0.4, T_BOUCLE, t);                       // fondu vers l'image d'ouverture : seuls le sol et la rue diffèrent
   if (f > 0.01) { FONDU = FONDU || calque(1080, 1920); sur(FONDU, () => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; planFin(t); }); g.globalAlpha = f; g.drawImage(FONDU, 0, 0); g.globalAlpha = 1; }
@@ -614,9 +616,10 @@ const LIGNES = [[0, 5, ['I just put in brand-new bulbs,']], [6, 12, ['and my hea
 function sousTitres(t) {
   if (NOTXT) return;
   LIGNES.forEach(([i, j, l], n) => {
-    const a = M[i][0] - 0.04, b = Math.min(M[j][1] + 0.3, n + 1 < LIGNES.length ? M[LIGNES[n + 1][0]][0] - 0.05 : window.DUR);
+    let a = M[i][0] - 0.04; for (const c of [T_COUPE, T_LABO, T_FACE2]) if (Math.abs(a - c) < 0.15) a = c + 0.1;      // une phrase qui part sur une coupe : son sous-titre n'entre pas avant elle
+    const b = Math.min(M[j][1] + 0.3, n + 1 < LIGNES.length ? M[LIGNES[n + 1][0]][0] - 0.05 : window.DUR);
     if (t < a - 0.1 || t > b) return;
-    const gros = i === 55, m = (a + b) / 2, y = (m < T_COUPE || (m >= T_LABO && m < T_FACE2) || m >= T_BOUCLE ? CAP_A : CAP_F) - (l.length - 1) * 32;
+    const gros = i === 55, m = (a + b) / 2, y = (m < T_COUPE || (m >= T_LABO && m < T_FACE2) || m >= T_ZOOM + 1.5 ? CAP_A : CAP_F) - (l.length - 1) * 32;
     if (!gros) return caption(l, t, a, b, y);
     const al = ss(a - 0.06, a + 0.06, t) * (1 - ss(b - 0.08, b, t)); if (al < 0.01) return;      // la réponse : plus grosse, en orange
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '800 76px Inter, Arial, sans-serif'; const w = g.measureText(l[0]).width + 72;

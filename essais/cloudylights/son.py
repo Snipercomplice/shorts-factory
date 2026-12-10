@@ -35,13 +35,16 @@ def main():
     ville = bande(lire(f"{S}/ville_nuit.wav", ss=20), 60, 2500)[:int(60 * SR)]; ville = boucle(ville, 1.0, 40.0, N, xf=0.8); ville /= rms(ville)
     j0, j1 = e("jour", 0), e("jour", 2) + (e("jour", 1) - e("jour", 0))
     recul = courbe([(0, 0), (j0 - 0.2, 0), (j0 + 0.3, -9), (j1 - 0.2, -9), (j1 + 0.4, 0), (DUR, 0)], T)
-    amb += (pluie * db(VOIX_DB - 22) + ville * db(VOIX_DB - 27)) * (recul * ss(0, 0.03, T) * (1 - ss(DUR - 0.05, DUR, T)))[:, None]
+    pp0, pp1 = e("pause_prediction"), FIN["pause_prediction"]      # la pause avant la réponse : la bruine retient son souffle (silence voulu, 15 dB au moins sous le film)
+    creux = courbe([(0, 0), (pp0 - 0.25, 0), (pp0 + 0.02, -16), (pp1 - 0.07, -16), (pp1, 0), (DUR, 0)], T)
+    amb += (pluie * db(VOIX_DB - 22) + ville * db(VOIX_DB - 27)) * (recul * creux * ss(0, 0.03, T) * (1 - ss(DUR - 0.05, DUR, T)))[:, None]
     # ---- le contact : interrupteur quand ça s'allume, clic court quand ça s'éteint
     inter = lire(f"{S}/interrupteur.wav"); clic = lire(f"{S}/clic_court.wav")
-    for i, g_ in enumerate([-3, -8, 0]): poser(fx, inter, e("contact", i), 0, 0.5, g_, fi=0.0003, fo=0.2)
+    for i, g_ in enumerate([-5, -8, -4.5]): poser(fx, inter, e("contact", i) + (0.033 if i == 0 else 0), 0, 0.5, g_, fi=0.0003, fo=0.2)      # à 0 s : une image de retard, sinon le premier échantillon du film avale l'attaque
     for i, g_ in enumerate([-10, -8, -10]): poser(fx, clic, e("contact_coupe", i), 0, 0.4, g_, fi=0.0003, fo=0.15)
+    poser(fx, clic, e("payoff"), 0, 0.4, -6.5, fi=0.0003, fo=0.15)      # la réponse : le clic par-dessus l'interrupteur, une attaque claire que le téléphone entend
     # ---- la patte tapote le plastique (attaque de l'enregistrement à 0,12 s)
-    toc = lire(f"{S}/toc_plastique.wav")
+    toc = bande(lire(f"{S}/toc_plastique.wav"), 180, None)
     poser(fx, toc, e("toc", 0) - 0.12, 0.0, 0.7, 3, fi=0.002, fo=0.25)
     poser(fx, toc, e("toc", 1) - 0.12 / 1.07, 0.0, 0.7, 1, fi=0.002, fo=0.25, vitesse=1.07)
     # ---- la boîte : il la montre, puis elle retombe (pic de l'enregistrement à 0,42 s)
@@ -50,18 +53,19 @@ def main():
     poser(fx, carton, e("erreur") + 0.3 - 0.42 / 0.8, 0, 0.9, 0, fi=0.01, fo=0.25, vitesse=0.8)
     # ---- l'accéléré : une horloge qui s'emballe, le temps des trois jours
     hor = lire(f"{S}/horloge_rapide.wav"); hor = boucle(hor, 0.3, 2.3, N, xf=0.05); hor /= rms(hor)
-    fx += hor * (db(VOIX_DB - 13) * ss(j0 - 0.1, j0 + 0.35, T) * (1 - ss(j1 - 0.5, j1 + 0.1, T)))[:, None]
+    horl = hor * (db(VOIX_DB - 17) * ss(j0 - 0.1, j0 + 0.35, T) * (1 - ss(j1 - 0.5, j1 + 0.1, T)))[:, None]      # piste à part : elle plonge plus que les autres bruitages sous la voix
     # ---- il s'en va : trois pas dans une flaque (premier pas de l'enregistrement à 0,6 s)
     poser(fx, bande(lire(f"{S}/pas_flaque.wav"), 200, 8000), e("sortie_raton") + 0.15 - 0.6, 0.3, 2.4, -4, fi=0.05, fo=0.5)
     # ---- musique : 0 à 3 s, fondu jusqu'au silence ; le coup grave de la réponse (sting, 1 s au plus)
     mus = lire(f"{S}/musique_ciel_nuit.mp3")
-    musq = musique_hook(mus, N, gain_db=VOIX_DB - 20, a=8.0)          # ≈ 17 dB sous la voix : elle porte les trois premières secondes sans couvrir la phrase
+    musq = musique_hook(mus, N, gain_db=VOIX_DB - 23, a=8.0, lo=140)          # ≈ 20 dB sous la voix, sans son grave : elle porte les trois premières secondes sans couvrir la phrase ni le toc
     t_st = [x["t"] for x in TL["events"] if x["name"] == "sting"][0]; d_st = FIN["sting"] - t_st
-    musq += sting_payoff(lire(f"{S}/coup_grave.wav"), N, t_st, gain_db=-17, a=0.0, dur=d_st)       # grave pur (rien au-dessus de 300 Hz) : le téléphone entend l'interrupteur, le casque ce coup
+    musq += sting_payoff(lire(f"{S}/coup_grave.wav"), N, t_st, gain_db=-24, a=0.0, dur=d_st)       # grave pur (rien au-dessus de 300 Hz) : le téléphone entend l'interrupteur, le casque ce coup
     ecrire_musique(musq, H)
     # ---- voix (voix_montee.wav part à 0 s, mêmes temps que le film)
     vx = lire(f"{H}/voix/voix_montee.wav", mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))
     ducking(amb, fx, vx, amb_db=-5, fx_db=-3)
+    ducking(np.zeros_like(amb), horl, vx, fx_db=-7); fx += horl
     voixm = st(vx) / 2 ** 0.5 / rms(vx[np.abs(vx) > 0.01]) * db(VOIX_DB)
     mix = musq + amb + fx + voixm
     mix[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))[:, None]
@@ -73,6 +77,8 @@ def main():
                         ("pause avant la réponse", FIN["pause_prediction"] - 0.5, FIN["pause_prediction"] - 0.05),
                         ("réponse", e("payoff"), e("payoff") + 0.2), ("pas", e("sortie_raton") + 0.1, e("sortie_raton") + 1.6)]:
         print(f"  {nom:24s} {mes(a0, a1, fx):6.1f} · {mes(a0, a1, amb):6.1f} · {mes(a0, a1, musq):6.1f}")
+    cr = lambda a0, a1: 20 * np.log10(np.abs(mix[int(a0 * SR):int(a1 * SR)]).max() + 1e-9)
+    print(f"  crête avant limiteur (plafond {20 * np.log10(0.6):.1f} dBFS) : film {cr(0, DUR):.1f} dBFS · 0 s {cr(0, 0.2):.1f} · réponse {cr(e('payoff') - 0.05, e('payoff') + 0.4):.1f}")
     ecrire(mix, sortie)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sortie, "-af", "aresample=192000,alimiter=limit=0.6:attack=0.5:release=40:level=disabled,aresample=48000", sortie + ".lim.wav"], check=True)
     shutil.move(sortie + ".lim.wav", sortie); print(sortie)
