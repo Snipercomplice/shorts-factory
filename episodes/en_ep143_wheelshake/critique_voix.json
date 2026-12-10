@@ -1,0 +1,38 @@
+{
+ "ok": false,
+ "note_sur_10": 7.5,
+ "resume": "La voix off est fluide et bien rythmée à 2,91 mots/s, mais la phrase clé manque d'accentuation et de contraste vocal pour marquer l'esprit du spectateur.",
+ "non_examine": [
+  "Synchronisation exacte avec l'animation 2D",
+  "Intégration de la piste musicale Mixkit et des effets sonores (pops, souffles, impacts)"
+ ],
+ "ecart_reference": "Sur les Shorts viraux de référence (ex. Zack D. Films), la révélation/règle mémorisable subit une rupture de ton nette (intonation plus grave, débit ralenti de 30 %) précédée d'un silence d'accroche.",
+ "prevision": {
+  "pct_regarde": 42,
+  "partages_pm": 0.6
+ },
+ "p0": [
+  {
+   "plan": 6,
+   "probleme": "La phrase clé 'Wheel means front, seat means back' est débitée de façon linéaire sans ralentissement ni sur-accentuation tonale suffisante (règle V2 non respectée).",
+   "correction": "Régénérer le segment de la ligne 6 avec une intonation plus posée, appuyée mot à mot et précédée d'une vraie micro-pause d'au moins 0,2 s.",
+   "cible": "voix"
+  },
+  {
+   "plan": 0,
+   "probleme": "la ligne à retenir est dite aussi plat que le reste",
+   "correction": "régénérer cette phrase seule (avec la phrase d'avant) en la ralentissant, pause avant",
+   "cible": "voix"
+  }
+ ],
+ "p1": [],
+ "mesures": {
+  "duree_s": 27.45,
+  "mots_par_seconde": 2.91,
+  "ligne_cle_appuyee": false
+ },
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-08T21:38:27Z"
+ }
+}

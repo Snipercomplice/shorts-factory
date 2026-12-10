@@ -1,0 +1,44 @@
+{
+ "ok": false,
+ "note_sur_10": 6.5,
+ "resume": "L'équilibrage des roues est une notion d'entretien trop classique et déjà connue de la plupart des conducteurs, ce qui limite la surprise et bloque le score total sous la porte des 10/12.",
+ "non_examine": [
+  "Qualité de l'animation 2D et du découpage plan par plan",
+  "Débit exact et synchronisation de la voix off"
+ ],
+ "ecart_reference": "Les meilleurs Shorts viraux sur la mécanique (ChrisFix, Zack D.) traitent des pannes vicieuses ou des astuces visuelles immédiates, là où l'équilibrage de pneu ressemble à un rappel de manuel auto.",
+ "prevision": {
+  "pct_regarde": 42,
+  "partages_pm": 0.5
+ },
+ "p0": [
+  {
+   "plan": 0,
+   "probleme": "Porte 1 non franchie : total S+E+D+I = 8/12 (seuil obligatoire ≥ 10). La fausse intuition 'c'est le moteur' est trop faible car 'faire équilibrer ses pneus' est le premier réflexe recommandé par tout garage lors d'une vibration à 110 km/h.",
+   "correction": "Refuser le sujet et piocher un sujet du catalogue avec un vrai verrou de surprise scientifique ou technique inédit.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 0,
+   "probleme": "grille 8/12",
+   "correction": "autre sujet (tools/sujets.py --prochain)",
+   "cible": "sujet"
+  }
+ ],
+ "p1": [],
+ "grille": {
+  "S": 2,
+  "E": 2,
+  "D": 2,
+  "I": 2,
+  "H": 2,
+  "total": 8
+ },
+ "fausse_intuition": "Penser qu'un volant qui vibre à 110 km/h annonce une casse moteur ou de transmission coûteuse.",
+ "destinataire": "Un ami ou proche qui se plaint que son volant tremble sur l'autoroute et craint une grosse facture d'atelier.",
+ "meilleur_angle": "Différencier la vibration de voile de disque (au freinage uniquement) de celle du plat sur le pneu (méplat plat d'arrêt d'urgence) avec l'impact visuel du pneu déformé au ralenti.",
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "date": "2026-12-08T21:29:34Z"
+ }
+}

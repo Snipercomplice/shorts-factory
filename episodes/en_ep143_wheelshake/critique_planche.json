@@ -1,0 +1,52 @@
+{
+ "ok": false,
+ "note_sur_10": 5.5,
+ "non_examine": [
+  "rendu sonore et voix de Kore",
+  "mouvement d'oscillation réel à 3° du volant",
+  "exactitude des durées à l'export vidéo"
+ ],
+ "ecart_reference": "Les chaînes d'animation virales (type Zack D. Films) mettent en scène une exagération physique comique de la panne subie par le personnage dès le début pour accrocher le spectateur.",
+ "prevision": {
+  "pct_regarde": 41,
+  "partages_pm": 0.5
+ },
+ "p0": [
+  {
+   "plan": 5,
+   "probleme": "Le plan du pari ('Guess wheel or seat', t=16.6s) est absent de la planche de storyboard, sautant directement de 15.8s à 20.4s.",
+   "correction": "Insérer l'image clé du plan 5 'personnage pari' pour matérialiser l'interaction/dilemme visuel du spectateur.",
+   "cible": "decoupage"
+  },
+  {
+   "plan": 2,
+   "probleme": "Règle O (Drôle) : le personnage est présent mais ne subit pas l'erreur (il pose fièrement alors qu'il a payé pour rien).",
+   "correction": "Montrer le personnage comiquement secoué au volant ou dépité devant sa facture de garage.",
+   "cible": "scene"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 8,
+   "probleme": "Règle L (Boucle) : l'image 8 (vue extérieure de la voiture sur la route) ne rime pas avec l'image 1 (vue cockpit volant).",
+   "correction": "Recadrer l'image 8 sur l'habitacle ou le volant pour boucler visuellement avec l'image 1.",
+   "cible": "decoupage"
+  }
+ ],
+ "manques": [
+  "Image clé montrant l'étape du pari (volant ou siège)",
+  "Effet visuel comique montrant le personnage subissant les secousses"
+ ],
+ "points_forts": [
+  "Masse orange sur la roue bien identifiée comme cause du problème",
+  "Cadrage clair du volant et lisibilité des textes"
+ ],
+ "drole": 0,
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "/mnt/project-files/videos/en_ep143_wheelshake/planche.png",
+  "secondes": 14.7,
+  "tokens_gemini": 5847,
+  "date": "2026-12-08T21:39:09Z"
+ }
+}
