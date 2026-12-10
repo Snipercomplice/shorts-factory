@@ -234,11 +234,11 @@ const CLES = ['chip', 'rock', 'scraper', '60%', 'water', 'froze.', 'pried', 'res
 function sousTitres(t) {                              // mot à mot : un bloc de 1 à 4 mots ; chaque mot apparaît quand la voix le dit ; mot-clé orange
   if (NOTXT) return;
   const blocs = []; let cur = [];
-  MOTS.forEach((m, i) => { cur.push(m); const fin = /[.,?:!]$/.test(m[0]) || cur.length === 4 || (MOTS[i + 1] && MOTS[i + 1][1] - m[2] > 0.3); if (fin) { blocs.push(cur); cur = []; } });
+  MOTS.forEach((m, i) => { cur.push(m); const fin = /[.,?:!]$/.test(m[0]) || cur.length === 2 || (MOTS[i + 1] && MOTS[i + 1][1] - m[2] > 0.3); if (fin) { blocs.push(cur); cur = []; } });
   if (cur.length) blocs.push(cur);
   const b = blocs.find((bl, k) => t >= bl[0][1] - 0.02 && t < (blocs[k + 1] ? Math.min(blocs[k + 1][0][1] - 0.02, bl[bl.length - 1][2] + 1.0) : bl[bl.length - 1][2] + 1.2));
   if (!b) return;
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '900 64px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '900 80px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
   const vis = b.filter(m => t >= m[1] - 0.02), txts = b.map(m => m[0]), ws = txts.map(x => g.measureText(x + ' ').width), W0 = ws.reduce((p, c) => p + c, 0);
   let x = 540 - W0 / 2; const y = 1450;
   g.fillStyle = 'rgba(8,12,22,0.55)'; g.beginPath(); g.roundRect(x - 26, y - 52, W0 + 30, 104, 30); g.fill();
@@ -292,18 +292,29 @@ function film(t) {
     const z = lerp(1.0, 1.22, ss(0, T.ran, t)) + 0.03 * jolt(t, T.ran, 1, 30, 5);   // la poussée lente vers l'éclat : rien n'est figé avant la fissure
     zoomVers(z, 470, 1010, () => ouverture(t, { givre: 1, pousse: ss(0, 3.2, t), flocons: true, f1: ss(T.ran, T.ran + 0.9, t) * (1 + 0.04 * Math.sin(ss(T.ran + 0.9, T.ran + 1.2, t) * Math.PI)), f2: ss(T.ran + 0.2, T.ran + 1.1, t), choc: T.ran, hook: false }));
     hook(t);
-  } else if (t < T.pari) {                           // 2. le matin : le raton découvre la fissure, croit au caillou, puis à la raclette
+  } else if (t < T.pari) {                           // 2. le matin : le raton monte dans le cadre, découvre la fissure ; caillou et raclette arrivent, il les écarte d'un revers de patte
     const u = t - T.raton;
     zoomVers(lerp(1.08, 1.0, ss(0, 1.2, u)), 540, 960, () => fin(t));
-    let pose = { lookX: -14, lookY: -4, mouth: 'flat' };
-    pose = ratonErreur(u - 0.15, pose);
-    if (t > T.rock - 0.1 && t < T.scraper - 0.1) pose = { ...pose, lookX: 10, lookY: -10, browUp: ss(T.rock, T.rock + 0.3, t), mouth: 'flat' };
-    if (t >= T.scraper - 0.1) pose = { ...pose, lookX: -12, lookY: 10, browUp: 0, brow: 0.5 * ss(T.scraper, T.scraper + 0.4, t) };
-    ratonMatin(t, 830, 1140 + 30 * (1 - ss(0, 0.5, u)), pose);
-    const rk = pop(t, T.rock - 0.15), rgone = ss(T.rock + 0.5, T.rock + 0.8, t);                                  // le caillou : recule, entre, puis tombe hors cadre
-    if (t > T.rock - 0.3 && rgone < 1) { g.save(); g.translate(lerp(700, 640, rk) , 560 + 900 * rgone * rgone); g.rotate(rgone * 3); g.scale(1.6 * rk, 1.6 * rk); caillou(t, 0, 0, 1); g.restore(); }
-    const sk = pop(t, T.scraper - 0.15), sgone = ss(T.scraper + 0.7, T.scraper + 1.0, t);
-    if (t > T.scraper - 0.3 && sgone < 1) raclette(lerp(-200, 300, sk) - 600 * sgone * sgone, 1000 + 500 * sgone, 1, 0.25 + 1.2 * sgone);
+    const RX = 830, RY = lerp(1560, 1140, ss(0, 0.55, u)) + 8 * jolt(t, T.raton + 0.55, 1, 12, 6);
+    let pose = { lookX: -16, lookY: -8, tilt: -0.12, headDx: -14, mouth: 'o', mouthO: 0.5, ears: 0.1 };          // il cherche des yeux en haut à gauche : la fissure
+    pose = ratonErreur(u - 0.55, pose);
+    const rA = T.rock - 0.55, rL = T.rock - 0.15, rS = T.rock + 0.25, rG = T.rock + 0.45;                         // caillou : tombe, rebondit, revers, s'envole
+    const sA = T.scraper - 0.55, sL = T.scraper - 0.15, sS = T.scraper + 0.45, sG = T.scraper + 0.65;              // raclette : glisse, s'arrête, revers, repart
+    if (t > rL - 0.2 && t < sL - 0.2) pose = { ...pose, lookX: -14, lookY: 8, tilt: 0.08, headDx: -8, browUp: ss(rL, rL + 0.3, t), worry: 0.3, mouth: 'flat' };
+    if (t >= sL - 0.2) pose = { ...pose, lookX: -16, lookY: 10, tilt: 0.12, headDx: -12, browUp: 0, worry: 0, brow: 0.6 * ss(sL, sL + 0.3, t), mouth: 'flat' };
+    if (t > T.pari - 0.35) pose = ratonRegard(t - T.pari + 0.35, pose);
+    ratonMatin(t, RX, RY, pose);
+    if (t > rA && t < rG + 0.6) { const f = ss(rA, rL, t), b = 40 * Math.sin(Math.PI * ss(rL, rL + 0.25, t)) * (t > rL ? 1 : 0), fly = ss(rG - 0.05, rG + 0.5, t);
+      const x = 560 - 900 * fly, y = (t < rL ? lerp(-100, 1190, f * f) : 1190 - b) - 500 * fly + 700 * fly * fly;
+      g.save(); g.translate(x, y); g.rotate(fly * 6 + f * 1.5); g.scale(1.5, 1.5); caillou(t, 0, 0, 1); g.restore(); }
+    if (t > sA && t < sG + 0.6) { const f = ss(sA, sL, t), go = ss(sG - 0.05, sG + 0.45, t);
+      raclette(lerp(-260, 430, f) - 900 * go * go, 1150 + 30 * go, 1, -1.3 + 0.1 * Math.sin(Math.PI * ss(sL, sL + 0.3, t)) - 0.8 * go); }
+    const sh = [RX - 150, RY + 330], rest = [RX - 120, RY + 520];                                                   // le bras : sort de la manche, frappe, revient
+    const sw = (a, b, c) => ss(a, b, t) * (1 - ss(c, c + 0.3, t));
+    const k1 = sw(rS, rG, rG + 0.05), k2 = sw(sS, sG, sG + 0.05);
+    if (k1 > 0.01 || k2 > 0.01) { const tg = k1 > k2 ? [560 + 40, 1190] : [430 + 60, 1170], k = Math.max(k1, k2);
+      const pw = [lerp(rest[0], tg[0], k), lerp(rest[1], tg[1], k)]; sleeve(sh, [pw[0] + 30, pw[1] + 20], '#4d6f8c'); handPaw(pw[0], pw[1], 2.3);
+      if (k > 0.8) { g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 6; g.lineCap = 'round'; for (const d of [-30, 0, 30]) { g.beginPath(); g.moveTo(pw[0] + 70, pw[1] + d); g.lineTo(pw[0] + 130, pw[1] + d * 1.4); g.stroke(); } } }   // traits de vitesse au revers
     fl(T.raton, 0.2, '255,240,225', 0.7);
   } else if (t < T.chiffre) {                        // 3. le pari : gros plan sur l'éclat, « ? », 1 s de silence où seul l'éclat respire
     const u = t - T.pari;
@@ -325,18 +336,20 @@ function film(t) {
     const u = t - T.why;
     const p = { W: ss(T.water - 0.1, T.water + 1.3, t), F: ss(T.froze - 0.2, T.froze + 0.7, t), O: 26 * ss(T.pried, T.pried + 0.9, t),
                 k: ss(T.ice, T.ice + 0.5, t), fk: ss(T.open, T.open + 1.1, t) };
-    const z = lerp(1.6, 1.35, ss(0, 0.8, u)) + 0.02 * jolt(t, T.open, 1, 30, 5);
-    zoomVers(z, 540, lerp(880, 1080, ss(T.ice, T.open + 0.8, t)), () => coupe(t, p));
-    if (u < 0.5) { g.fillStyle = `rgba(230,240,255,${0.9 * (1 - ss(0, 0.5, u))})`; g.fillRect(0, 0, 1080, 1920); }
+    const z = lerp(3.0, 1.85, ss(0, 0.6, u)) + 0.15 * ss(T.water, T.froze, t) - 0.15 * ss(T.ice, T.pried, t) + 0.03 * jolt(t, T.open, 1, 30, 5);   // on plonge dans le verre, plein cadre, puis on suit l'eau, la glace, la fissure
+    zoomVers(z, lerp(560, 540, ss(0, 0.6, u)), lerp(800, 900, ss(0, 0.6, u)) + 110 * ss(T.ice, T.open + 0.8, t), () => coupe(t, p));
   } else if (t < T.resin - 0.6) {                    // 6. silence : le pare-brise fendu, immobile, le raton regarde le spectateur
     const u = t - T.silence;
-    fin(t); ratonMatin(t, 830, 1140, ratonRegard(u, { lookX: -12, lookY: 6, worry: 0.6, mouth: 'flat' }));
+    zoomVers(lerp(1.3, 1.38, ss(0, T.resin - 0.6 - T.silence, u)), 620, 860, () => fin(t));                            // cadre neuf : serré sur la fissure
+    const pg = { lookX: 16, lookY: -10, tilt: 0.14, headDx: 12, worry: 0.8, mouth: 'flat', ears: 0.25 };
+    g.save(); standing(260, lerp(1230, 1180, ss(0, 0.5, u)), ratonRegard(u - 0.55, pg)); g.restore();
   } else if (t < T.check) {                          // 7. ce qui aurait suffi : la goutte de résine, en lumière d'été
     goutte(t); fl(T.resin - 0.6, 0.2, '255,230,190', 0.8);
   } else {                                           // 8. la fin qui ouvre : le pare-brise, le raton regarde le spectateur, tenue
     const u = t - T.check;
-    zoomVers(lerp(1.0, 1.12, ss(0, DUR - T.check, u)), 470, 900, () => fin(t));                                  // poussée lente jusqu'à la dernière image : pas de fin figée
-    ratonMatin(t, 830, 1140, ratonRegard(u + 0.3, { lookX: -10, browUp: 0.8, mouth: 'smile' }));
+    zoomVers(lerp(1.22, 1.32, ss(0, DUR - T.check, u)), 360, 900, () => fin(t));                                 // cadre neuf, poussée lente jusqu'à la dernière image
+    const tIs = atN('is', 1), nod = Math.sin(Math.PI * ss(tIs, tIs + 0.5, t));
+    ratonMatin(t, 560, lerp(1400, 1120, ss(0, 0.25, u)) + 14 * nod, ratonRegard(u - 0.1, { tilt: 0.1 * nod - 0.06, headDy: 10 * nod, lookX: -10, browUp: 0.8 * ss(T.check + 0.3, T.check + 0.7, t), mouth: 'smile' }));
   }
   sousTitres(t);
 }
