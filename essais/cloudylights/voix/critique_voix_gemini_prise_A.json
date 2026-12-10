@@ -1,0 +1,41 @@
+{
+ "ok": false,
+ "note_sur_10": 8,
+ "resume": "Excellente clarté et ton narratif engageant, mais le débit de 3.15 wps est légèrement trop rapide par rapport à la charte.",
+ "non_examine": [
+  "musique",
+  "sound design",
+  "montage visuel",
+  "exactitude des faits"
+ ],
+ "ecart_reference": "Les Shorts les plus viraux en 2026 utilisent un silence total de 0.4s juste avant la réponse à une question (ligne 5) pour forcer l'attention du spectateur.",
+ "prevision": {
+  "pct_regarde": 55,
+  "partages_pm": 1.5
+ },
+ "p0": [
+  {
+   "plan": 0,
+   "probleme": "débit 3.15 mots/s (> 3,1)",
+   "correction": "atempo 0,95 (brief §5, leçon 30/10)",
+   "cible": "voix"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 5,
+   "probleme": "Le débit de 3.15 mots par seconde dépasse la cible maison (2.6-3.0), ce qui rend la révélation du chiffre 'Only about a fifth' moins percutante.",
+   "correction": "Allonger la pause après la question de la ligne 4 pour laisser le spectateur réfléchir avant de donner la réponse.",
+   "cible": "voix"
+  }
+ ],
+ "mesures": {
+  "duree_s": 25.1,
+  "mots_par_seconde": 3.15,
+  "ligne_cle_appuyee": true
+ },
+ "_meta": {
+  "modele": "gemini-3-flash-preview",
+  "date": "2026-12-10T11:49:29Z"
+ }
+}
