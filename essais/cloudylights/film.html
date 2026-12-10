@@ -285,7 +285,7 @@ function halo(t, o) {
   if (v < 0.99) {                                    // optique neuve : étoile nette et pinceau
     const k = lit * (1 - v);
     g.fillStyle = rad(x, y, 0, 300, [[0, `rgba(255,252,240,${k})`], [0.25, `rgba(255,244,214,${0.5 * k})`], [1, 'rgba(255,240,200,0)']]); g.fillRect(x - 300, y - 300, 600, 600);
-    g.fillStyle = lin(x - 520, 0, x + 520, 0, [[0, 'rgba(255,246,224,0)'], [0.5, `rgba(255,250,236,${0.85 * k})`], [1, 'rgba(255,246,224,0)']]); g.fillRect(x - 520, y - 5, 1040, 10);
+    g.fillStyle = lin(x - 300, 0, x + 300, 0, [[0, 'rgba(255,246,224,0)'], [0.5, `rgba(255,250,236,${0.6 * k})`], [1, 'rgba(255,246,224,0)']]); g.fillRect(x - 300, y - 4, 600, 8);
   }
   for (let i = 0; i < 190; i++) {                    // bruine : on ne la voit que dans la lumière
     const px = rnd(i * 4) * 1080, py = (rnd(i * 4 + 1) * 1500 + t * (520 + 260 * rnd(i))) % 1500 + 250, d = Math.hypot(px - x, (py - y) * 0.9);
@@ -412,10 +412,10 @@ function airC(t, o) {                                // la bruine : on ne la voi
 // « avant » : le raton devant sa voiture, entre ses deux phares, la boîte des ampoules neuves dans les pattes
 const RBX = 540, RBY = 1010, RBS = 1.4;
 function poseB(t) {                                  // il regarde la boîte, content de lui ; à T_ERREUR, son visage tombe
-  const base = { lookX: 0, lookY: 4, tilt: 0, mouth: 'smile', s: RBS };
+  const base = { lookX: 0, lookY: 7, tilt: 0, mouth: 'smile', s: RBS };
   if (t < T_ERREUR) return base;
   const u = t - T_ERREUR, e = ratonErreur(u, base), k = ss(0.14, 0.45, u);
-  return { ...e, mouth: k > 0.5 ? 'frown' : e.mouth, ears: (e.ears || 0) + 0.22 * k, headDy: (e.headDy || 0) + 14 * k, tilt: (e.tilt || 0) + 0.06 * k, eyeO: (e.eyeO || 1) - 0.2 * k };
+  return { ...e, mouth: k > 0.5 ? 'frown' : e.mouth, ears: (e.ears || 0) + 0.22 * k, headDy: (e.headDy || 0) + 16 * k, tilt: (e.tilt || 0) + 0.1 * k, eyeO: (e.eyeO || 1) - 0.12 * k };
 }
 function ratonB(t, o) {                              // ses phares sont derrière lui et ne l'éclairent presque pas : un liseré chaud, le reste dans le bleu de la rue
   return eclaire(() => {
@@ -423,7 +423,7 @@ function ratonB(t, o) {                              // ses phares sont derrièr
       g.lineCap = 'round';
       for (const sd of [-1, 1]) {                    // les bras : le coude sort un peu, l'avant-bras revient vers la boîte
         const bras = () => { g.beginPath(); g.moveTo(RBX + sd * 186, RBY + 262); g.quadraticCurveTo(RBX + sd * 236, RBY + 404, RBX + sd * 156, RBY + 378); g.stroke(); };
-        g.strokeStyle = '#1d2e3f'; g.lineWidth = 90; bras(); g.strokeStyle = HOOD; g.lineWidth = 78; bras();
+        g.strokeStyle = '#16232f'; g.lineWidth = 88; bras(); g.strokeStyle = HOOD_D; g.lineWidth = 78; bras();
       }
       boite(RBX + 12, RBY + 292, 1.5, true);
       for (const sd of [-1, 1]) { g.save(); g.translate(RBX + sd * 160 + (sd < 0 ? -4 : 10), RBY + 372); g.scale(sd, -1); handPaw(0, 0, 1.5); g.restore(); }   // les pattes, doigts remontés sur la boîte
@@ -431,11 +431,11 @@ function ratonB(t, o) {                              // ses phares sont derrièr
     () => {
       g.fillStyle = '#434c5e'; g.fillRect(0, 0, 1080, 1920);
       g.globalCompositeOperation = 'lighter';
-      g.fillStyle = lin(RBX - 225, 0, RBX - 120, 0, [[0, `rgba(230,170,90,${0.62 * o.litG})`], [1, 'rgba(230,170,90,0)']]); g.fillRect(0, 0, RBX, 1920);
-      g.fillStyle = lin(RBX + 120, 0, RBX + 225, 0, [[0, 'rgba(230,170,90,0)'], [1, `rgba(230,170,90,${0.62 * o.litD})`]]); g.fillRect(RBX, 0, 540, 1920);
+      g.fillStyle = lin(RBX - 262, 0, RBX - 214, 0, [[0, `rgba(230,170,90,${0.5 * o.litG})`], [1, 'rgba(230,170,90,0)']]); g.fillRect(0, 0, RBX, 1920);
+      g.fillStyle = lin(RBX + 214, 0, RBX + 262, 0, [[0, 'rgba(230,170,90,0)'], [1, `rgba(230,170,90,${0.5 * o.litD})`]]); g.fillRect(RBX, 0, 540, 1920);
       g.fillStyle = lin(0, RBY - 200, 0, RBY - 70, [[0, `rgba(230,170,90,${0.4 * 0.5 * (o.litG + o.litD)})`], [1, 'rgba(230,170,90,0)']]); g.fillRect(0, RBY - 210, 1080, 150);   // le haut de la tête, les oreilles
       g.fillStyle = rad(RBX, RBY + 10, 0, 250, [[0, 'rgba(125,140,165,0.42)'], [1, 'rgba(125,140,165,0)']]); g.fillRect(RBX - 260, RBY - 250, 520, 520);              // le visage : la lueur froide de la rue
-      g.fillStyle = rad(RBX, RBY + 304, 0, 290, [[0, 'rgba(150,160,180,0.5)'], [1, 'rgba(150,160,180,0)']]); g.fillRect(RBX - 300, RBY + 40, 600, 600);              // la boîte, qu'il tend vers nous
+      g.fillStyle = rad(RBX, RBY + 304, 0, 290, [[0, 'rgba(150,160,180,0.34)'], [0.55, 'rgba(150,160,180,0.2)'], [1, 'rgba(150,160,180,0)']]); g.fillRect(RBX - 300, RBY + 40, 600, 600);              // la boîte, qu'il tend vers nous
       g.globalCompositeOperation = 'source-over';
     });
 }
@@ -443,7 +443,7 @@ function ratonB(t, o) {                              // ses phares sont derrièr
 const RCX = 818, RCY = 1250, RCS = 1.2;
 function poseC(t) {                                  // il regarde la nappe ; à la réponse, il regarde le spectateur, un sourcil levé
   const base = { lookX: -6, lookY: 2, tilt: -0.04, mouth: 'flat', s: RCS };
-  if (t >= T_PAYOFF + 0.3) { const u = t - T_PAYOFF - 0.3; return { ...ratonRegard(u, base), browUp: ss(0.15, 0.45, u), mouth: 'flat' }; }
+  if (t >= T_PAYOFF + 0.3) { const u = t - T_PAYOFF - 0.3; const r = ratonRegard(u, base), k = ss(0.15, 0.45, u); return { ...r, browUp: k, tilt: (r.tilt || 0) + 0.1 * k, mouth: 'flat' }; }
   if (t >= T_PAUSE && t < T_PAYOFF) return ratonPause(t - T_PAUSE, T_PAYOFF - 0.3 - T_PAUSE, base);
   return base;
 }

@@ -65,8 +65,13 @@ image retouchée change d'empreinte et le verdict tombe) :
 2. image 2 : le raton regarde la caméra, pas la boîte, et sa tête ne penche pas assez ;
 3. image 3 : la traînée blanche horizontale du phare neuf va jusqu'au bord gauche et se lit comme un défaut de rendu ;
 4. image 3 : le sourcil levé ne se voit pas, le visage est neutre.
-Limites dites par le juge : il connaît le script, sa lecture n'est pas aveugle au sens strict. Les deux fichiers de verdict
-portent une heure en avance sur leur réception (11:32Z reçu à 11:17Z, 11:45Z reçu à 11:36Z) : correction demandée au fil juge.
+Limites dites par le juge : il connaît le script, sa lecture n'est pas aveugle au sens strict. Ses quatre fichiers de verdict
+portaient des heures estimées ; il les a remplacées le 10/12 à 12:39 Bruxelles par l'heure d'écriture de chaque fichier
+(images : 11:17:44Z et 11:36:08Z ; texte : 10:55:24Z et 11:01:20Z), sans rien changer d'autre.
+
+**Après le verdict** : `film.html` a reçu les quatre retouches ci-dessus (liseré des manches, regard sur la boîte et tête
+penchée, traînée raccourcie, tête penchée du côté du sourcil levé). Les images jugées (`cles/`, `images_cles.jpg`) ne sont pas
+refaites : elles restent celles du commit 9310011. La planche du film fini sera recomposée et rejugée avant l'export.
 
 ## Non vérifié
 - Le lecteur à l'aveugle lit « un phare neuf et un vieux » dans l'image 3 : « même ampoule derrière les deux » n'est pas lu.
