@@ -36,3 +36,22 @@ de série (4) est provisoire.
 | R26 | quelque chose à voir et à entendre à chaque instant | fait : `tools/attention.py` sur le rendu et son mixage (relancé par le verrou d'export, reçu verrou_export.json), pauses lues dans timeline.json : 0 bloquant ; pause de prédiction de 20,85 à 21,45 s (0,60 s) et pause après la réponse de 22,35 à 22,80 s (0,45 s), l'image bouge pendant les deux |
 | R31 | durée et mots | fait : 79 mots, 29,63 s, un seul chiffre dit (« a fifth ») ; à ce nombre de mots la voix ralentie tient 2,99 mots par seconde et les silences du montage totalisent 5,50 s avant la question |
 | R02, R29 | film jugé par un fil séparé | à venir : le relecteur séparé rend `verdict_film.json` sur l'export (dossier /mnt/project-files/relectures/cloudylights/, demandé au coordinateur le 10/12 à 13:39 Bruxelles) |
+
+## Relecture du film par un fil séparé
+
+Première relecture, 10/12/2026 à 13:41 Bruxelles, export 069113f6… : 0 défaut grave, 8 mineurs, R02 et R29 « au niveau » (`RELECTURE_v1.md`, `verdict_film_v1.json`).
+Le relecteur est le fil « Juger le texte et la planche des phares ternis », désigné par le coordinateur : il n'a pas fabriqué le film, mais il en avait déjà jugé
+le texte et les planches. Sa lecture « sans le son » n'est donc pas celle d'un spectateur neuf (il le dit lui-même), et le son est jugé sur mesures, sans oreille.
+
+| Défaut relevé | Seconde | Suite donnée |
+|---|---|---|
+| un poing gris entre seul par le bord droit | 1,5 à 3,0 s | corrigé : la patte entre 140 px plus loin, la manche du sweat se voit jusqu'au bord, les doigts touchent le bas de l'optique |
+| « AAA LAB TEST, 2018 » sans laboratoire à l'image ; optique claire pendant « old plastic headlights » | 10,5 à 12,4 s | corrigé pour la seconde moitié : le plastique prend 55 % de son voile dès le premier jour de l'accéléré, il est jaune quand la voix dit « old plastic » (14,5 s). Relecture : réponse : la mention reste, c'est la source nommée à l'écran, et l'essai d'AAA a bien porté sur des phares de voitures (rapport, section 2.3.1) ; aucun décor de laboratoire n'est ajouté |
+| jour et nuit qui alternent, sauts de luminosité | 13 à 17 s | Relecture : réponse : gardé, trois cycles de 1,6 s (0,6 par seconde), aube et crépuscule à pente nulle depuis le rendu 3 ; c'est le seul moyen trouvé de montrer la cause |
+| optique neuve dessinée avec un module rond de projecteur | 10,5 à 17 s ; 21,5 à 24 s | corrigé : le bol principal est un réflecteur à facettes qui remplit le boîtier, cannelures verticales sur trois étages, capuchon d'ampoule au milieu, comme sur un phare halogène à réflecteur |
+| la comparaison est installée avant la question | 18 à 21 s | Relecture : réponse : gardé ; phares éteints, on voit deux optiques différentes, la réponse (la part de lumière) reste cachée jusqu'à 21,45 s, et c'est ce que la question demande de parier |
+| deux sous-titres superposés en fondu | 7,5 s ; 22,5 s | corrigé : un sous-titre est sorti 0,11 s avant le mot suivant, le fondu du suivant commence après |
+| aucun sous-titre pendant la réaction du raton | 9,0 à 10,4 s | Relecture : réponse : gardé, la voix se tait à ce moment-là ; la réaction se lit à l'image (la boîte retombe, les sourcils tombent) |
+| le raton sort en glissant, coupé à mi-corps | 24 à 25 s | corrigé : il part 0,2 s plus tôt et sort en 1,2 s au lieu de 1,6 s |
+
+Seconde relecture, sur le film corrigé : @@RELEC2@@

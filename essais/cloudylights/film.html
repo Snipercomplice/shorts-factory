@@ -91,13 +91,22 @@ function phareTrace() {                             // contour de l'optique, rep
   g.bezierCurveTo(120, 160, -160, 154, -318, 112); g.closePath();
 }
 const dansPhare = f => { g.save(); phareTrace(); g.clip(); f(); g.restore(); };
-function reflecteur(cx, cy, rx, ry, lit, n, cache = true) {      // un bol chromé à facettes ; cache : le capuchon noir devant l'ampoule
+function reflecteur(cx, cy, rx, ry, lit, n, cache = true, grille = false) {      // un bol chromé à facettes ; cache : le capuchon noir devant l'ampoule
   g.save(); g.translate(cx, cy); g.scale(1, ry / rx);
   g.fillStyle = rad(-rx * 0.18, -rx * 0.22, rx * 0.05, rx * 1.05, [[0, '#eef1f4'], [0.22, '#98a2ad'], [0.5, '#434b56'], [0.78, '#a3acb6'], [0.93, '#39414c'], [1, '#12161c']]);
   g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.fill();
+  if (grille) {                                       // réflecteur halogène à facettes : des cannelures verticales qui se courbent vers l'ampoule, trois étages
+    g.save(); g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.clip();
+    for (let i = -n; i <= n; i++) { if (!i) continue; const x = i / n * rx; g.strokeStyle = i % 2 ? 'rgba(255,255,255,0.22)' : 'rgba(8,10,14,0.32)'; g.lineWidth = i % 2 ? 2.2 : 3;
+      g.beginPath(); g.moveTo(x * 1.12, -rx); g.quadraticCurveTo(x * 0.72, 0, x * 1.12, rx); g.stroke(); }
+    [-0.4, 0.4].forEach(k => { g.strokeStyle = 'rgba(8,10,14,0.38)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-rx, k * rx * 1.25); g.quadraticCurveTo(0, k * rx * 0.8, rx, k * rx * 1.25); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-rx, k * rx * 1.25 + 4); g.quadraticCurveTo(0, k * rx * 0.8 + 4, rx, k * rx * 1.25 + 4); g.stroke(); });
+    g.restore();
+  } else {
   for (let i = 0; i < n; i++) { const a = i / n * TAU + 0.07; g.strokeStyle = i % 2 ? 'rgba(255,255,255,0.20)' : 'rgba(8,10,14,0.30)'; g.lineWidth = i % 2 ? 2.2 : 3;
     g.beginPath(); g.moveTo(Math.cos(a) * rx * 0.24, Math.sin(a) * rx * 0.24); g.lineTo(Math.cos(a) * rx * 0.97, Math.sin(a) * rx * 0.97); g.stroke(); }
   [0.42, 0.66, 0.86].forEach((k, i) => { g.strokeStyle = i % 2 ? 'rgba(10,12,16,0.34)' : 'rgba(255,255,255,0.20)'; g.lineWidth = 2.4; g.beginPath(); g.arc(0, 0, rx * k, 0, TAU); g.stroke(); });
+  }
   if (lit > 0.01) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(0, 0, 0, rx, [[0, `rgba(255,244,214,${0.95 * lit})`], [0.35, `rgba(255,226,160,${0.6 * lit})`], [1, `rgba(255,200,110,${0.16 * lit})`]]); g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over'; }
   if (cache) { g.fillStyle = rad(-5, -6, 2, 26, [[0, '#8b939c'], [0.5, '#2a2f37'], [1, '#0c0e12']]); g.beginPath(); g.arc(0, 0, 25, 0, TAU); g.fill(); }     // le cache de l'ampoule
   else { g.fillStyle = rad(-3, -4, 1, 15, [[0, '#f4f6f8'], [0.6, '#b9c1c9'], [1, '#6f7882']]); g.beginPath(); g.arc(0, 0, 14, 0, TAU); g.fill(); }             // une petite ampoule claire, éteinte
@@ -105,8 +114,9 @@ function reflecteur(cx, cy, rx, ry, lit, n, cache = true) {      // un bol chrom
 }
 function interieur(lit) {                            // ce qu'il y a derrière le plastique, le même des deux côtés de la voiture : deux bols chromés, l'ampoule dans le grand
   g.fillStyle = lin(0, -180, 0, 160, [[0, '#0a0d12'], [0.5, '#1a1f27'], [1, '#0c0f14']]); g.fillRect(-360, -200, 760, 380);
+  reflecteur(BX + 26, BY + 4, 268, 176, lit, 9, true, true);                               // le réflecteur des feux de croisement : il remplit le boîtier, l'ampoule et son capuchon au milieu
+  g.fillStyle = lin(0, -180, 0, 160, [[0, '#0a0d12'], [0.5, '#1a1f27'], [1, '#0c0f14']]); g.fillRect(-360, -200, 256, 380);                  // il s'arrête net au jonc : la petite chambre a son fond à elle
   reflecteur(-198, 16, 86, 92, lit * 0.05, 18, false);                                    // petite chambre (clignotant), éteinte
-  reflecteur(BX, BY, 200, 138, lit, 30);                                                   // le bol des feux de croisement
   g.fillStyle = lin(-118, 0, -92, 0, [[0, '#14181e'], [0.5, '#7d8691'], [1, '#1a1e25']]); g.beginPath(); g.moveTo(-124, -130); g.quadraticCurveTo(-96, 0, -112, 150); g.lineTo(-92, 150); g.quadraticCurveTo(-76, 0, -104, -130); g.fill();   // jonc chromé entre les chambres
   g.fillStyle = lin(0, -180, 0, -60, [[0, 'rgba(0,0,0,0.75)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(-360, -200, 760, 150);                     // ombre de la casquette
 }
@@ -373,7 +383,7 @@ const T_TOC = [M[5][1] + 0.14, M[5][1] + 0.42];
 function patte(t) {
   const entre = ss(M[5][0] - 0.25, M[5][1] + 0.05, t) * (1 - ss(T_TOC[1] + 0.35, T_TOC[1] + 0.9, t)); if (entre < 0.01) return;
   const toc = Math.max(...T_TOC.map(c => Math.max(0, 1 - Math.abs(t - c) / 0.09)));               // 1 au contact
-  const px = 1290 - 330 * entre - 24 * toc, py = 1420 - 330 * entre - 24 * toc;                   // la paume ; au contact, les doigts touchent le bas de l'optique
+  const px = 1290 - 470 * entre - 30 * toc, py = 1420 - 390 * entre - 30 * toc;                   // la paume ; elle entre assez pour qu'on voie la manche (relecture : « un poing seul ») ; au contact, les doigts touchent le bas de l'optique
   g.save(); g.lineCap = 'round';
   const bras = () => { g.beginPath(); g.moveTo(px + 420, py + 520); g.quadraticCurveTo(px + 250, py + 210, px + 44, py + 40); g.stroke(); };
   g.strokeStyle = '#0e1721'; g.lineWidth = 132; bras(); g.strokeStyle = '#243547'; g.lineWidth = 118; bras();          // la manche du sweat, dans la nuit
@@ -395,7 +405,7 @@ function planLabo(t) {                               // relance 1 : la même opt
   let v = 0, jour = 0, soleil = 0;
   for (let i = 0; i < 3; i++) {
     const a = T_SOLEIL + i * T_JOUR, u = (t - a) / (T_JOUR - 0.06);
-    v += ss(a + 0.25, a + T_JOUR - 0.25, t) / 3;
+    v += ss(a + 0.2, a + T_JOUR - 0.3, t) * [0.55, 0.3, 0.15][i];      // jaune dès le premier jour : à « old plastic » (14,5 s) l'image dit déjà « vieux »
     if (u > 0 && u < 1) { jour = ss(0, 0.3, u) * (1 - ss(0.7, 1, u)); soleil = u; }      // aube et crépuscule à pente nulle : le dernier soir ne claque plus (oeil.py, à-coup à 17,3 s)
   }
   const lit = 1 - 0.95 * ss(T_NOIR, T_NOIR + 0.12, t);
@@ -589,7 +599,7 @@ function planFace(t) {
   g.save(); g.translate(540, OYC); g.scale(-EC, EC); halo(t, { lit: o.litG, voile: o.voileG }); g.restore();
   airC(t, o);
   if (!apres) g.drawImage(ratonB(t, o), 0, 0);
-  else { const sort = ss(T_ZOOM + 0.9, T_ZOOM + 2.5, t); if (sort < 0.99) g.drawImage(ratonC(t, o), 460 * sort, 7 * Math.abs(Math.sin(sort * 9.4)) * (sort > 0 ? 1 : 0)); }   // il sort par la droite, vers sa portière
+  else { const sort = ss(T_ZOOM + 0.7, T_ZOOM + 1.9, t); if (sort < 0.99) g.drawImage(ratonC(t, o), 500 * sort, 7 * Math.abs(Math.sin(sort * 9.4)) * (sort > 0 ? 1 : 0)); }   // il sort par la droite, vers sa portière
   g.restore(); ZF = 1;
   const ec = apres ? ss(T_PAYOFF, T_PAYOFF + 0.1, t) * (1 - ss(T_PAYOFF + 0.14, T_PAYOFF + 0.9, t)) : 0;      // la réponse : l'œil sort du noir, l'optique neuve éblouit puis la lumière se pose (contraste_pic.py : le pic doit s'éclairer)
   if (ec > 0.01) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(290, 690, 0, 1500, [[0, `rgba(255,248,230,${0.24 * ec})`], [0.5, `rgba(255,244,220,${0.11 * ec})`], [1, 'rgba(255,240,210,0)']]); g.fillRect(0, 0, 1080, 1920); g.globalCompositeOperation = 'source-over'; }
@@ -617,7 +627,7 @@ function sousTitres(t) {
   if (NOTXT) return;
   LIGNES.forEach(([i, j, l], n) => {
     let a = M[i][0] - 0.04; for (const c of [T_COUPE, T_LABO, T_FACE2]) if (Math.abs(a - c) < 0.15) a = c + 0.1;      // une phrase qui part sur une coupe : son sous-titre n'entre pas avant elle
-    const b = Math.min(M[j][1] + 0.3, n + 1 < LIGNES.length ? M[LIGNES[n + 1][0]][0] - 0.05 : window.DUR);
+    const b = Math.min(M[j][1] + 0.3, n + 1 < LIGNES.length ? M[LIGNES[n + 1][0]][0] - 0.11 : window.DUR);      // sorti avant que le suivant n'entre (relecture : deux lignes superposées à 7,5 et 22,5 s)
     if (t < a - 0.1 || t > b) return;
     const gros = i === 55, m = (a + b) / 2, y = (m < T_COUPE || (m >= T_LABO && m < T_FACE2) || m >= T_ZOOM + 1.5 ? CAP_A : CAP_F) - (l.length - 1) * 32;
     if (!gros) return caption(l, t, a, b, y);
@@ -653,7 +663,7 @@ window.timeline = () => ({ dur: window.DUR, events: [
   { name: 'relance2', t: r2(T_QUESTION) },
   ...ratonEvenements(RATON).map(e => ({ ...e, t: r2(e.t), ...(e.fin ? { fin: r2(e.fin) } : {}) })),
   { name: 'payoff', t: r2(T_PAYOFF) }, { name: 'sting', t: r2(T_PAYOFF - 0.07), fin: r2(T_PAYOFF + 0.85) }, { name: 'pause_payoff', t: r2(M[58][1]), fin: r2(GR[7]) },
-  { name: 'zoom', t: r2(T_ZOOM) }, { name: 'sortie_raton', t: r2(T_ZOOM + 0.9) },
+  { name: 'zoom', t: r2(T_ZOOM) }, { name: 'sortie_raton', t: r2(T_ZOOM + 0.7) },
   { name: 'ouverture', t: r2(T_BOUCLE) },
 ].sort((a, b) => a.t - b.t) });
 </script></body></html>
