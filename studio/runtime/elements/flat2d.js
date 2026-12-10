@@ -786,8 +786,11 @@
     for (let k = 0; k < 5; k++) S("path", { d: `M${CX - 26} ${CY - 60} L${CX - 40} ${CY - 250} L${CX + 40} ${CY - 250} L${CX + 26} ${CY - 60} Z`, fill: C.cream2, transform: `rotate(${k * 72} ${CX} ${CY})` }, spokes);
     S("circle", { cx: CX, cy: CY, r: 74, fill: C.cream }, rot);
     for (let k = 0; k < 5; k++) S("circle", { cx: CX + 40 * Math.cos(k * 1.2566), cy: CY + 40 * Math.sin(k * 1.2566), r: 10, fill: C.mist }, rot);
-    // étrier (fixe, en haut à gauche du disque) : les plaquettes serrent puis relâchent
-    const cal = S("g", { transform: `rotate(-38 ${CX} ${CY})` }, g);
+    // point lourd (9/12, ép. 143) : masse orange collée sur la jante, qui tourne avec la roue ; `hop` (px) = la roue
+    // saute une fois par tour quand la masse passe en bas
+    if (sh.heavy) S("rect", { x: CX - 50, y: CY + R - 100, width: 100, height: 42, rx: 10, fill: C.orange }, rot);
+    // étrier (fixe, en haut à gauche du disque) : les plaquettes serrent puis relâchent ; `caliper: false` le retire
+    const cal = S("g", { transform: `rotate(-38 ${CX} ${CY})`, display: sh.caliper === false ? "none" : "inline" }, g);
     const calBody = S("rect", { x: CX - 70, y: CY - 250, width: 140, height: 120, rx: 30, fill: C.orange }, cal);
     const padA = S("rect", { x: CX - 56, y: CY - 214, width: 112, height: 16, rx: 6, fill: C.cream }, cal);
     const rings = S("g", {}, g);
@@ -799,7 +802,8 @@
       // lock_at : la roue se bloque (elle ne tourne plus) pendant que la route continue de défiler dessous (glissade)
       const tl = sh.lock_at != null ? Math.min(t, sh.lock_at) : t;
       const ang = ((tl * 260 * v) % 360);
-      rot.setAttribute("transform", `rotate(${ang} ${CX} ${CY})`);
+      const hop = sh.hop ? -sh.hop * Math.max(0, Math.cos(ang * Math.PI / 180)) ** 4 : 0;
+      rot.setAttribute("transform", `translate(0 ${hop}) rotate(${ang} ${CX} ${CY})`);
       dashes.setAttribute("transform", `translate(${-((t * 900 * (sh.locked ? 0 : 1)) % 220)} 0)`);
       const on = sh.pulse_at != null && t >= sh.pulse_at;
       // 15 serrages par seconde : un cycle = 1/15 s (4 images à 60 i/s)

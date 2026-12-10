@@ -14,6 +14,7 @@ Deux voix en deux requêtes (20/11, Reel jauge d'huile) : gemini-3.8-flash-tts r
 speech_metadata.speaker par partie (400) ; on génère chaque voix à part (VOIX_NOM=Charon python3 tools/voix_gemini.py dossier)
 et on monte (essais/jauge/voix/montage.py).
 
+Champ "voix" d'une ligne (8/12) : texte identique à "text" avec balises et MAJUSCULES d'accent, envoyé au TTS à la place de "text" (sous-titres et calage gardent "text").
 Style court (23/11, doc Gemini 3.8 TTS « Prompting guide ») : si script.json porte "style" (chaîne, même vide ""),
 le script passe par l'API Interactions : texte = transcription mot pour mot (balises en chevrons <short pause>, <breath>,
 <chuckle> et MAJUSCULES d'accent permises), style d'une ligne dans speech_metadata.style, plus aucun bloc PROFILE ni
@@ -152,7 +153,8 @@ def lignes(script, tiktok):
             ajouts.setdefault(k.removeprefix("lines_tiktok_apres_"), []).extend(v)
     out = []
     for l in script["lines"]:
-        out.append(f'{l["speaker"]}: {l["text"]}' if script.get("speakers") else l["text"])
+        txt = l.get("voix", l["text"])   # "voix" (8/12) : même texte, avec balises <short pause> et MAJUSCULES d'accent, lu par le TTS seul
+        out.append(f'{l["speaker"]}: {txt}' if script.get("speakers") else txt)
         if tiktok:
             out += ajouts.get(l["key"], [])
     return out

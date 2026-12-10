@@ -466,6 +466,19 @@
         "count_at": {
           "type": "time",
           "doc": "compteur 0 → 15× PER SECOND en 1 s"
+        },
+        "heavy": {
+          "type": "bool",
+          "doc": "masse orange (point lourd) collée sur la jante, tourne avec la roue (ép. 143)"
+        },
+        "hop": {
+          "type": "number",
+          "doc": "saut de la roue en px, une fois par tour quand la masse passe en bas (ép. 143)"
+        },
+        "caliper": {
+          "type": "bool",
+          "default": true,
+          "doc": "false = pas d'étrier (l'orange reste à la masse)"
         }
       },
       "reperes": "centre (540, 860) r 330, étrier en haut à gauche, compteur y 420 ; cadrer x 470-540 y 760-880 s 0,9-1,6"
