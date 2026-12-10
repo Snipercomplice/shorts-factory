@@ -446,10 +446,11 @@ def tons(lignes, pitch):
              "preuve": {"emotion": "plain and curious, showing a friend how it works", "eveil": "moyen", "pause_avant_s": 0.3},
              "prediction": {"emotion": "leaning in, a real question to a friend, then let it hang", "eveil": "moyen", "pause_avant_s": 0.4},
              # la pause de prédiction de la recette V2 (0,5 à 1 s) : le silence tombe avant le payoff
-             "payoff": {"emotion": "firm and warm, the discovery told plainly, then exactly what to do", "eveil": "moyen", "pause_avant_s": 0.7},
+             "payoff": {"emotion": "firm and warm, the discovery told plainly, then exactly what to do", "eveil": "moyen", "pause_avant_s": 1.0},
+             # 1,0 s depuis le 10/12 (Muse : laisser deviner ; haut de la fourchette 0,5-1 s de la recette, sous les 1,2 s de R26)
              "fin": {"emotion": "lighter, trailing off, left unfinished", "eveil": "bas", "pause_avant_s": 0.3},
              "developpement": {"emotion": "plain and curious, showing a friend how it works", "eveil": "moyen", "pause_avant_s": 0.3},
-             "ouverture": {"emotion": "warm, a promise, left open", "eveil": "bas", "pause_avant_s": 0.3}}[role]
+             "ouverture": {"emotion": "warm, an open ending: a promise or a question", "eveil": "bas", "pause_avant_s": 0.3}}[role]
         t.update({"fin": fin, "appui": appui.strip(".,?!")})
         sortie.append({"key": role, "text": l, "ton": t})
     return sortie
