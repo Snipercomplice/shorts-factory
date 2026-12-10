@@ -208,6 +208,7 @@ function raccoon(t, o) {
   else if (m === 'flat') { g.moveTo(0, 33); g.lineTo(0, 42); g.moveTo(-16, 48); g.quadraticCurveTo(0, 44, 16, 48); g.stroke(); }
   else if (m === 'grit') { g.moveTo(0, 33); g.lineTo(0, 40); g.stroke(); rr(-20, 42, 40, 14, 5, '#F6F4EF'); g.strokeStyle = '#2A2C31'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(-20, 42, 40, 14, 5); g.moveTo(-20, 49); g.lineTo(20, 49); for (const x of [-10, 0, 10]) { g.moveTo(x, 42); g.lineTo(x, 56); } g.stroke(); }
   else if (m === 'puff') { g.moveTo(0, 33); g.lineTo(0, 40); g.stroke(); g.fillStyle = '#3A2226'; g.beginPath(); g.ellipse(0, 50, 6, 5, 0, 0, TAU); g.fill(); }
+  else if (m === 'frown') { g.moveTo(0, 33); g.lineTo(0, 40); g.moveTo(-24, 57); g.quadraticCurveTo(0, 35, 24, 57); g.stroke(); }     // les coins tombent : déçu (phares ternis, 10/12)
   else { g.moveTo(0, 33); g.lineTo(0, 40); g.ellipse(0, 52, 9 * (o.mouthO || 1), 11 * (o.mouthO || 1), 0, 0, TAU); g.stroke(); g.fillStyle = '#3A2226'; g.fill(); }
   g.restore();
 }

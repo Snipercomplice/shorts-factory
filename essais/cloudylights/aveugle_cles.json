@@ -1,0 +1,86 @@
+{
+ "ok": false,
+ "nature": "aide avant le juge (Gemini) : le verdict de R25 est verdict_images.json, rendu par un fil séparé",
+ "date": "2026-12-10T11:32:05Z",
+ "images": [
+  {
+   "image": "essais/cloudylights/cles/1_ouverture.jpg",
+   "sha256": "643c6656225346c0e42d2e7ee21e5d057e3c44a0f1da20ae3390bc5748a51c11",
+   "attendu": "personne, seulement l'avant d'une voiture en gros plan | un phare de voiture allumé mais terne, à l'optique jaunie et voilée ; par terre devant, une boîte d'ampoules neuves ouverte et une vieille ampoule : les ampoules viennent d'être changées et le phare éclaire toujours mal | dans une rue la nuit, chaussée mouillée",
+   "texte_attendu": "NEW BULBS. STILL DIM.",
+   "vu": {
+    "who": "none",
+    "what": "A car's headlight appears dim and yellowed even though new bulbs have been installed.",
+    "where": "outdoors at night",
+    "focus": "the dim headlight",
+    "meaning": "The image implies that replacing bulbs isn't enough to fix dim headlights if the lens itself is cloudy.",
+    "text": "NEW BULBS. STILL DIM. I just put in brand-new bulbs,",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the absence of people, the specific problem with the dim headlight despite new bulbs, and the nighttime setting.",
+    "text": true
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3-flash-preview",
+    "gemini-3-flash-preview"
+   ]
+  },
+  {
+   "image": "essais/cloudylights/cles/2_erreur.jpg",
+   "sha256": "14104fbab65f9d9e6ea23ed1b82d784ca590e7f4737cb5d117ebc5a7d60d6231",
+   "attendu": "un raton laveur en sweat à capuche, debout devant une voiture | il tient dans ses pattes une boîte d'ampoules neuves et il a l'air déçu : derrière lui les deux phares de sa voiture sont jaunes et éclairent faiblement, les ampoules neuves n'ont rien changé | dans une rue la nuit, devant la voiture vue de face",
+   "texte_attendu": null,
+   "vu": {
+    "who": "a cartoon raccoon",
+    "what": "A raccoon stands in front of a car's headlights holding a box of lightbulbs.",
+    "where": "a street at night",
+    "focus": "the raccoon",
+    "meaning": "The raccoon is showing that it bought high-quality lightbulbs for a car.",
+    "text": "NEW so I bought the good ones.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": false,
+    "where": true,
+    "why": "The viewer correctly identified the characters and setting but missed the key narrative element of the raccoon's disappointment and the failure of the new lightbulbs."
+   },
+   "ok": false,
+   "modeles": [
+    "gemini-3-flash-preview",
+    "gemini-3-flash-preview"
+   ]
+  },
+  {
+   "image": "essais/cloudylights/cles/3_reponse.jpg",
+   "sha256": "953d50b30394fe5ec564efe536758b45e83aa2da4a4300cca4b87eb2313d47d7",
+   "attendu": "un raton laveur en sweat à capuche, dans un coin de l'image, qui regarde le spectateur | la voiture de face a un phare clair et très lumineux, qui éclaire largement le sol, et un phare jauni qui n'éclaire presque rien : l'optique jaunie laisse passer beaucoup moins de lumière que l'optique claire | dans une rue la nuit, devant la voiture",
+   "texte_attendu": null,
+   "vu": {
+    "who": "a cartoon raccoon wearing a hoodie",
+    "what": "A car with one bright and one dim headlight shines on a raccoon in the rain.",
+    "where": "a street at night",
+    "focus": "the bright headlight on the left",
+    "meaning": "The image shows the difference in visibility between a new and an old car headlight.",
+    "text": "Only about a fifth.",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly identified the raccoon in a hoodie, the difference in headlight brightness, and the nighttime street setting."
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3-flash-preview",
+    "gemini-3-flash-preview"
+   ]
+  }
+ ]
+}

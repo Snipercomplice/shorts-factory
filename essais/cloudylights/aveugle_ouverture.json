@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "nature": "aide avant le juge (Gemini) : le verdict de R25 est verdict_images.json, rendu par un fil séparé",
+ "date": "2026-12-10T08:12:27Z",
+ "images": [
+  {
+   "image": "essais/cloudylights/ouverture.jpg",
+   "sha256": "314c7cef9d027f1bfbcb5ea9b3385539ec9dc7087484f90d8b4e19572fc6a393",
+   "attendu": "personne, seulement l'avant d'une voiture en gros plan | un phare de voiture allumé mais terne, à l'optique jaunie et voilée ; par terre devant, une boîte d'ampoules neuves ouverte et une vieille ampoule : les ampoules viennent d'être changées et le phare éclaire toujours mal | dans une rue la nuit, chaussée mouillée",
+   "texte_attendu": "NEW BULBS. STILL DIM.",
+   "vu": {
+    "who": "no one",
+    "what": "A car headlight shines faintly through a foggy, yellowed lens while a new replacement bulb sits on the ground next to its box.",
+    "where": "outdoors at night",
+    "focus": "the yellowed, cloudy car headlight",
+    "meaning": "Installing new bulbs won't restore visibility if the car's headlight lens itself is oxidized and cloudy.",
+    "text": "NEW BULBS. STILL DIM. NEW",
+    "unclear": ""
+   },
+   "verdict": {
+    "who": true,
+    "what": true,
+    "where": true,
+    "why": "The viewer correctly noted that no one is present, captured the core issue of a dim headlight despite new bulbs, and identified the outdoor nighttime setting.",
+    "text": true
+   },
+   "ok": true,
+   "modeles": [
+    "gemini-3.6-flash",
+    "gemini-3.6-flash"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "fil": "Claude, fil séparé « Juger le texte et la planche des phares ternis »",
+ "date": "2026-12-10T11:17:44Z",
+ "fichiers": {
+  "images_cles.jpg": "f6679ee0e5a56dba6b973a1cd59a44869c2ee3ef8f968bbdc52a7e6db8f75990"
+ },
+ "verdicts": {
+  "R24": "en dessous",
+  "R25": "compris"
+ },
+ "notes": "verdict_images_notes.md (R25 compris pour les images 1 et 3, réserve sur l'image 2 dont l'émotion ne passe pas ; lecture non aveugle au sens strict, le juge connaît le script)",
+ "sha256_lu": {
+  "images_cles.jpg": "44df0732a2e7a815cf66a1d8a7baa22477234fd8a6e80e19833c913f962ef09d",
+  "1_ouverture.jpg": "2ff61affc1915fcbd5fa213c600a09438992ba1703532ce4ade10e8f58b01a4c",
+  "2_erreur.jpg": "cd5c6c57efefda1f4b5d17f7144850dfbde99a907fc26192b92d2cd534d97013",
+  "3_reponse.jpg": "dd425faaebf2ed6c8a03f008fe08fd9b544632d2f110f24261e97cf63267f93e"
+ },
+ "ecart_sha": "Le SHA-256 du gabarit (f6679ee…) ne correspond pas au fichier images_cles.jpg lu dans le dossier (44df073…) : la planche a été réécrite après le calcul du gabarit, ou le gabarit vise une autre version. Le verdict porte sur les fichiers de sha256_lu."
+}

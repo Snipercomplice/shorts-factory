@@ -1,0 +1,74 @@
+{
+ "juge": "Claude, fil séparé « Juger le texte et la planche des phares ternis » (Gemini en 429), second passage",
+ "heure": "2026-12-10T11:01:20Z",
+ "lu": "critique_texte_a_juger.md et script.json de la branche claude/reel-phares-ternis, commit cd78f12, texte seul, une lecture",
+ "ok": true,
+ "note_sur_10": 8,
+ "retenu": "Blurry plastic blocks most light: replace the headlight, not the bulb.",
+ "deux_phrases": {
+  "sujet": true,
+  "raison_de_rester": true,
+  "contre_pied": true,
+  "reponse_cachee": true
+ },
+ "question_accroche": "If new bulbs didn't fix it, what is stealing the light?",
+ "pari": "About half of the light still reaches the road.",
+ "pari_juste": false,
+ "non_examine": [
+  "les sources (liens AAA, Consumer Reports, ADAC non ouverts) : chiffres pris tels que sources.md les cite, dont la phrase de la section 2.3.1.3 sur l'éclairage de la route",
+  "l'image réelle, le son, la voix et le minutage réel (relance 2 à 19-21 s, payoff à 20-26 s)",
+  "la description de la publication, où doit figurer la réserve sur les phares à lentille ou à LED"
+ ],
+ "ecart_reference": "Les meilleurs explicateurs posent le chiffre sur une comparaison directe à l'image (même mur, optique jaunie contre optique neuve, même ampoule) ; à garantir au tableau phrase vers image pour la phrase 5.",
+ "prevision": {
+  "pct_regarde": 50,
+  "partages_pm": 1.0
+ },
+ "idees": [
+  "des ampoules neuves et des phares toujours faibles",
+  "la croyance : phares faibles = ampoules usées",
+  "un essai Triple-A : ampoules neuves derrière des optiques en plastique jauni",
+  "le chiffre : environ un cinquième de la lumière arrive sur la route",
+  "le plastique garde ou disperse le reste",
+  "le test : ampoule floue à travers le plastique, on change l'optique, pas l'ampoule"
+ ],
+ "p0": [],
+ "p1": [
+  {
+   "plan": 6,
+   "probleme": "Durée : 80 mots au débit demandé dans le style (150 à 160 mots par minute) font 30 à 32 s, plus le silence de 0,5 à 1 s après la question : le film risque de dépasser la fenêtre 27-30 s. Le compte de mots est dans la cible, la durée est à vérifier sur les prises.",
+   "correction": "Si les prises dépassent 30 s, couper deux mots en phrase 3 (voir le point suivant) plutôt que de presser la voix.",
+   "cible": "texte"
+  },
+  {
+   "plan": 3,
+   "probleme": "« their plastic yellowed by the sun » : construction absolue qui sonne écrite, et deux mots de trop.",
+   "correction": "Then I found a Triple-A test: new bulbs behind old plastic headlights, yellowed by the sun.",
+   "cible": "texte"
+  },
+  {
+   "plan": 6,
+   "probleme": "« if the bulb looks blurry through it » reste un repère de phare à réflecteur : un spectateur avec un phare à lentille ou à LED ne voit pas d'ampoule du tout. Le test est maintenant dit au conditionnel et la réserve va en description, ce qui suffit pour la voix ; à vérifier que la description la porte bien.",
+   "correction": "Garder la phrase ; écrire en description : « No bulb visible (projector or LED)? Check whether the inside looks sharp or hazy. »",
+   "cible": "texte"
+  }
+ ],
+ "manques": [],
+ "points_forts": [
+  "Les deux P0 du premier passage sont corrigés : « still reached the road » colle à ce qu'AAA mesure, et le geste est un premier test conditionnel",
+  "« not the bulb » ferme la croyance de la phrase 2 et rend la boucle plus forte : « …not the bulb, because I just put in brand-new bulbs »",
+  "« Triple-A » s'écrit comme il se dit ; « the plastic » a maintenant son antécédent en phrase 3",
+  "Une idée, un chiffre sourcé, une question dont la réponse surprend (mon pari, la moitié, était faux)",
+  "Ton au « je », chaleureux, sans menace ; les deux P1 refusés au premier passage le sont pour des raisons écrites, je ne les reprends pas"
+ ],
+ "verifie_par_le_code": [
+  "mots, phrases, liste noire, question de prédiction, sources.md : rien à signaler"
+ ],
+ "_meta": {
+  "modele": "claude-session",
+  "media": "script.json",
+  "secondes": 0,
+  "tokens_gemini": null,
+  "date": "2026-12-10T11:04:01Z"
+ }
+}
