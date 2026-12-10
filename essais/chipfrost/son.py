@@ -18,8 +18,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "tools"))
 from son_canvas import *
 
 S = "/mnt/project-files/son/en_ep145_chipfrost"; H = os.path.dirname(os.path.abspath(__file__))
-EV = evenements(f"{H}/timeline.json")
-DUR = 30.4; N = int(SR * DUR); T = np.arange(N) / SR
+EV = evenements(os.environ.get("TIMELINE", f"{H}/timeline.json"))   # TIMELINE=… : autre voix (VOIX=charon)
+DUR = EV["duree"][0] if "duree" in EV else 30.4; N = int(SR * DUR); T = np.arange(N) / SR
 e = lambda k: EV[k][0]
 
 
