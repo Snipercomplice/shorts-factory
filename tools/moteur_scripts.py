@@ -23,12 +23,19 @@ Ce que fait chaque étage, et sur quoi il s'appuie :
      entendu avant 2,0 s est un terme d'atelier (liste JARGON, ouverte : un mot que h signale s'y ajoute), la porte
      échoue ; il faut aussi le mot que tout conducteur emploie (« oil »), à mettre dans `objet` du pitch.
    - RÉPONSE CACHÉE (R1) : aucun mot de la réponse dans l'ouverture, ni avant ~10 s.
-   - INTERDITS de la recette : question débat (Should/Do/Could you…), quiz, faute prêtée (« your hand goes for »),
+   - INTERDITS de la recette : question débat (Should/Do/Could you…), faute prêtée (« your hand goes for »),
      ordre en tête (Don't/Never/Stop), « Be honest », toute consigne d'envoi, phrase sans verbe (formule nominale :
-     h 17/11 « pas de formules nominales/slogans »).
+     h 17/11 « pas de formules nominales/slogans »). Le quiz n'en est plus depuis le 10/12/2026 (cinq formes, ci-dessous).
+   - CINQ FORMES (moteur V2 de Muse, 9/12 ; h 10/12/2026 00:29 « suivons-le pour voir ») : prediction, mythe, mystere,
+     enjeu, demo (FORMES). `ecrire` génère par forme (formes_pour classe celles qui vont au pitch ; pitch["forme"] en
+     suggère une sans l'imposer), s'arrête dès que deux formes différentes passent, et classe les candidats en
+     tourniquet par forme (classer) : le choix final est humain. Ce qui change pour les portes du script entier : la
+     question de prédiction n'est exigée que de la forme prediction (avertissement ailleurs) ; plus de « I » imposé
+     en phrase 2 ni de « But » en phrase 3 ; mots, phrases et durée du repère (reperes.film) ne sont plus que des
+     avertissements (h, 10/12 11:40). Ce qui ne change pas : liste noire R07, réponse cachée, compris en 2 s, chiffres du pitch.
    - Script entier : nombre de mots et durée du repère en vigueur (editorial/en_vigueur.json → reperes.film ; la
      consigne donnée au modèle les lit au même endroit depuis le 9/12/2026, elle demandait encore ceux de la recette
-     du 17/11). Gabarit de la recette V2 (h 8/12/2026), nombre de phrases du repère (reperes.film.phrases) :
+     du 17/11). Gabarit de la recette V2 (h 8/12/2026), qui est depuis le 10/12 la forme « prediction » ; nombre de phrases du repère (reperes.film.phrases) :
      hook, croyance en « I » (le pari du spectateur), « But » (relance 1 : une information neuve, avec la preuve
      ou suivie d'elle), question de prédiction (relance 2, finit par « ? »), payoff (le geste et son résultat),
      et la fin en boucle : une dernière phrase s'il en reste une, sinon le payoff lui-même s'arrête pour que les
@@ -78,17 +85,169 @@ JARGON = re.compile(r"\b(dipsticks?|pawls?|calipers?|rotors?|solenoids?|retracto
                     r"lock pin|detent|differential|torque converter|master cylinder|booster|tpms|obd|egr|pcv)\b", re.I)
 VERBE = re.compile(r"\b(is|are|was|were|be|been|am|do|does|did|has|have|had|can|could|will|would|should|may|might|must|"
                    r"get|gets|got|go|goes|went|make|makes|let|lets|put|puts|keep|keeps|hold|holds|press|pull|push|turn|"
-                   r"know|think|see|look|feel|need|want|use|take|takes|try|start|stop|says|said|works|fix|fixes)\b|"
+                   r"know|think|see|look|feel|need|want|use|take|takes|try|start|stop|says|said|works|fix|fixes|"
+                   r"spray|balance|check|wipe|wait|open|close|lift|listen|watch)\b|"
                    r"\w+'(s|re|ve|ll|d|m)\b|\b\w{3,}(ed|ing)\b|\b(i|you|we|they|it|he|she)\s+\w+", re.I)
 CONTRACTION = re.compile(r"\b\w+'(s|re|ve|ll|d|m|t)\b|\b\w+n't\b", re.I)
+# Le quiz (« guess », « which one ») n'est plus interdit depuis le 10/12/2026 (h 00:29 « suivons-le pour voir », moteur de
+# Muse) : une question de prédiction que le spectateur peut vraiment trancher est une force. Les INTERDITS [4:] (« Be
+# honest », consigne d'envoi) s'appliquent aussi au reste du script.
 INTERDITS = [
     (re.compile(r"^\s*(should|do|does|could|would|can|did|is|are)\s+(you|your)\b", re.I), "question débat (recette § 3)"),
-    (re.compile(r"\b(only one|which one|one of these|guess)\b", re.I), "quiz (R2)"),
-    (re.compile(r"\byour (hand|fingers?) (goes|go|reaches|reach)\b|\byou (grab|reach for)\b", re.I), "faute prêtée (R2)"),
+    (re.compile(r"\byour (hand|fingers?) (goes|go|reaches|reach)\b|\byou (grab|reach for)\b|\byou're doing it wrong\b|"
+                r"\bmost people are too\b", re.I), "faute prêtée (R2)"),   # deux motifs de MORALISANT (Muse, 9/12)
     (re.compile(r"^\s*(don't|do not|never|stop|fix|quit)\b", re.I), "ordre en ouverture (R2)"),
     (re.compile(r"\bbe honest\b", re.I), "« Be honest » (recette § 3)"),
     (re.compile(r"\b(send|share|tag|comment|follow|subscribe)\b", re.I), "consigne d'envoi ou d'action (h 17/11 16:30)"),
 ]
+
+# Cinq formes narratives (moteur V2 de Muse ; adoptées « pour voir » par h le 10/12/2026 00:29). Textes repris du fichier de
+# Muse (issue 698, 10/12 11:25), trois retouches : la phrase 1 de démo et de mystère nomme l'objet et le problème (porte
+# des 2 s, proposée par Muse) ; pas de promesse de série (elle demande un sujet accepté par h, écrite à la main) ; pas de
+# pause d'1 s (friction avec R26, à h). « signaux » : clés du pitch ou types (tools/procedes.py SUJETS).
+FORMES = {
+    "mythe": {
+        "nom": "Le mythe brisé", "quand": "a widespread belief that is false",
+        "structure": ("1. The belief, stated as obvious fact. 2. The belief put to the test: a fact, a test, a manual that says "
+                      "otherwise; the narrator admits she believed it too. 3. What is true instead, with a visible demonstration. "
+                      "4. A sentence that loops back to the start."),
+        "signaux": ["croyance"]},
+    "prediction": {
+        "nom": "La prédiction / le pari", "quand": "two possible causes, and the viewer can get it wrong",
+        "structure": ("1. Two options, one symptom. 2. The clues, one by one, without giving the answer. 3. The question asked "
+                      "out loud around {r2}: the viewer bets ('Guess...', 'Which one...'). 4. The answer, with the test that "
+                      "lets the viewer check it themselves. 5. A concrete reason to keep it, or a loop back to the start."),
+        "signaux": ["croyance", "decision"]},
+    "mystere": {
+        "nom": "Le mystère / l'enquête", "quand": "a strange phenomenon whose cause nobody knows",
+        "structure": ("1. A strange phenomenon, named with its object in the first sentence ('Your windshield fogs up every "
+                      "morning, and it's not the cold.'). 2. The clues pile up, one false lead ruled out ('it's not the "
+                      "battery'), the mechanism taking shape. 3. The cause revealed, with the image that proves it (the hidden "
+                      "inside, the diagram, the test). 4. A sentence that loops back to the start."),
+        "signaux": ["mecanisme_cache"]},
+    "enjeu": {
+        "nom": "L'enjeu / le coût évité", "quand": "a mistake that costs a lot if ignored",
+        "structure": ("1. The cost, concrete and sourced (or qualitative if unverifiable). 2. The mechanism that wears, breaks, "
+                      "costs, in 2 steps at most. The narrator paid, or nearly paid. 3. The quick check that spots the problem "
+                      "before it costs money. 4. A sentence that loops back to the start."),
+        "signaux": ["enjeu", "enjeu_argent", "enjeu_panne", "enjeu_corps"]},
+    "demo": {
+        "nom": "La démonstration / le test", "quand": "a simple gesture that changes everything, visible on screen",
+        "structure": ("1. The gesture already happening, naming the object and the problem in the first sentence ('Watch this "
+                      "frozen lock turn.'). 2. The test unfolds, the result builds in front of the viewer, one step then the "
+                      "other. 3. The visible result, and what it means: the viewer can redo the test themselves. 4. 'Try it "
+                      "tonight', or a loop back to the start."),
+        "signaux": ["geste"]},
+}
+ORDRE_FORMES = ["prediction", "mythe", "mystere", "enjeu", "demo"]
+PREDICTION_DEBUT, PREDICTION_FIN = 12.0, 24.0     # fenêtre large de Muse ; le gabarit vise reperes.film.fenetres.relance2
+FORMES["prediction"]["structure"] = FORMES["prediction"]["structure"].replace(
+    "{r2}", "{:g}-{:g} s".format(*_REPERE["fenetres"]["relance2"]))
+PREDICTION = re.compile(r"\b(guess|bet|which one|what do you think|you think|before i show you)\b|\?", re.I)
+GESTE_VERBE = re.compile(r"^\s*(spray|look|press|pull|turn|balance|check|wipe|wait|put|take|open|close|lift|feel|listen|watch)\b", re.I)
+
+
+def formes_pour(pitch):
+    """Formes ordonnées par adéquation au pitch (fonction de Muse) : la forme suggérée (« forme » ou « formes » du pitch,
+    +10), puis un point par signal (clé présente dans le pitch ou type), puis l'ordre par défaut."""
+    demandees = pitch.get("formes") or ([pitch["forme"]] if pitch.get("forme") in FORMES else [])
+    types = set(pitch.get("types", []))
+    score = {f: 10 * (f in demandees) + sum(1 for c in FORMES[f]["signaux"] if c in pitch or c in types) for f in FORMES}
+    return sorted(FORMES, key=lambda f: (-score[f], ORDRE_FORMES.index(f)))
+
+
+def a_prediction(lignes):
+    """(trouvée, index) : une question de prédiction qui commence dans la fenêtre 12-24 s (minutage au débit de Kore)."""
+    t = DEBUT
+    for i, l in enumerate(lignes):
+        m = minutage(l, t)
+        if m and PREDICTION_DEBUT <= m[0][1] <= PREDICTION_FIN and PREDICTION.search(l):
+            return True, i
+        t = (m[-1][2] if m else t) + PAUSE_PT
+    return False, None
+
+
+# Contrôles de perception (Muse, issue 698, 10/12/2026 13:13 ; h « envoie tout ça » 13:08) : l'état mental du spectateur,
+# pas un gabarit. Un échec (le pari éventé), trois avertissements. Né du film de l'ép. 145 (PR 700), « mou » alors que
+# son script passait toutes les portes de structure.
+RELANCE = re.compile(r"\?|\b(but|yet|guess)\b", re.I)
+PROMESSE_OUVERTURE = re.compile(r"^\s*(tomorrow|next|demain)\b", re.I)
+
+
+def premiere_prediction(lignes):
+    """(index, ligne) de la première question de prédiction (PREDICTION, sans fenêtre de temps), sinon (None, None)."""
+    for i, l in enumerate(lignes):
+        if PREDICTION.search(l):
+            return i, l
+    return None, None
+
+
+def pari_non_evente(lignes, pitch):
+    """PORTE : si le script fait parier, aucun mot de pitch["reponse"] dans une ligne AVANT la question de prédiction
+    (le pari serait déjà résolu quand on le pose). La question elle-même n'est pas contrôlée (« Guess wheel or seat »
+    nomme les options). Sans question ou sans « reponse », ne s'applique pas."""
+    idx, _ = premiere_prediction(lignes)
+    if idx is None or not pitch.get("reponse"):
+        return []
+    for i, l in enumerate(lignes[:idx]):
+        mot = trouve(pitch["reponse"], l)
+        if mot:
+            return [f"pari éventé : « {mot} » dit ligne {i + 1} avant la question de prédiction (ligne {idx + 1}) : "
+                    "le spectateur n'a plus rien à deviner"]
+    return []
+
+
+def a_relance(lignes):
+    """Une question ou un rebondissement (« But », « Yet », « Guess ») après l'ouverture. Approximatif."""
+    return any(RELANCE.search(l) for l in lignes[1:])
+
+
+def a_personnage(lignes):
+    """Un moment vécu à la première personne (« I » sujet). Approximatif, le juge humain tranche."""
+    return any(re.search(r"\bI\b", l) for l in lignes)
+
+
+def fin_ouverte(lignes):
+    """La dernière ligne ouvre : une question, une promesse de suite (« Tomorrow », « Next »), ou une phrase en suspens
+    que les premiers mots du film complètent (la boucle du gabarit V2 de main, ajoutée au contrôle de Muse)."""
+    d = lignes[-1].rstrip()
+    return "?" in d or bool(PROMESSE_OUVERTURE.search(d)) or d.endswith(("...", "…")) or d[-1:] not in ".!"
+
+
+def detecter_forme(lignes, pitch=None):
+    """(forme, raison), fonction de Muse : prédiction > mythe > enjeu > mystère > démo > inclassable. Des signaux, pas
+    une preuve : le générateur note la forme voulue, ceci vérifie après coup que le script lui ressemble. Ajout : une
+    question suivie de sa réponse (roles_v2, le gabarit de main) compte aussi comme prédiction."""
+    tout = " ".join(lignes).lower()
+    if a_prediction(lignes)[0] or roles_v2(lignes) is not None:
+        return "prediction", "question de prédiction explicite avant le payoff"
+    if re.search(r"\bi (used to|thought|believed)\b", tout) and re.search(r"\bbut\b|\bactually\b|\bturns out\b", tout):
+        return "mythe", "croyance en « I » démentie par un retournement"
+    if re.search(r"\$|cost|pay|bill|repair|hundreds|thousands", tout):
+        return "enjeu", "coût concret nommé"
+    if re.search(r"\bwhy\b|\bwhat'?s (that|this)\b|\bstrange\b|\bweird\b", tout):
+        return "mystere", "phénomène inexpliqué"
+    if lignes and (GESTE_VERBE.search(lignes[-1]) or GESTE_VERBE.search(lignes[0])):
+        return "demo", "geste ou test visible en ouverture ou en clôture"
+    return "inclassable", "aucun signal de forme net : à relire à la main"
+
+
+def classer(cands):
+    """Fonction de Muse : dans chaque forme, ouverture comprise plus tôt, puis prédiction explicite, puis écart au milieu
+    de la fenêtre de mots du repère (72 chez Muse) ; puis tourniquet par forme, les formes rangées par leur meilleur."""
+    milieu = (MOTS_MIN + MOTS_MAX) / 2
+    cle = lambda c: (c.get("t_compris") if c.get("t_compris") is not None else 99, 0 if c.get("prediction") else 1,
+                     abs(c.get("mots", milieu) - milieu))
+    par = {}
+    for c in sorted(cands, key=cle):
+        par.setdefault(c.get("forme", "?"), []).append(c)
+    files = sorted(par.values(), key=lambda l: cle(l[0]))
+    out = []
+    while any(files):
+        for l in files:
+            if l:
+                out.append(l.pop(0))
+    return out
 
 
 def syllabes(mot):
@@ -197,29 +356,76 @@ def roles_v2(lignes):
     return ["hook", "belief"] + milieu + ["prediction", "payoff"] + ["fin"] * (len(lignes) - q - 2)
 
 
-def noter_script(lignes, pitch):
-    """lignes = [texte, …] (recette V2 : hook, croyance, « But » et preuve, question de prédiction, payoff, fin en
-    boucle facultative ; nombre de phrases du repère) → (échecs, avertissements)."""
+def verifier_suite(pitch, racine=None):
+    """Échecs si la suite promise dans le pitch (« suite » : mot-clé ou liste) existe déjà comme épisode (fonction de
+    Muse, issue 698, 10/12/2026). Elle aurait attrapé le doublon du volant vers en_ep69_reclined (9/12). Recherche par
+    mot-clé dans les noms de dossiers d'episodes/ et leurs script.json, pas sémantique : la relecture humaine, la porte
+    P7 de tools/sujets.py et R30 au verrou restent derrière."""
+    suite = pitch.get("suite")
+    if not suite:
+        return []
+    mots = [suite] if isinstance(suite, str) else list(suite)
+    eps = os.path.join(racine or ROOT, "episodes")
+    paires = []
+    for d in sorted(os.listdir(eps)) if os.path.isdir(eps) else []:
+        m = next((m for m in mots if m.lower() in d.lower()), None)
+        sj = os.path.join(eps, d, "script.json")
+        if m is None and os.path.exists(sj):
+            try:
+                blob = json.dumps(json.load(open(sj, encoding="utf-8")), ensure_ascii=False).lower()
+                m = next((m for m in mots if m.lower() in blob), None)
+            except (OSError, ValueError):
+                pass
+        if m:
+            paires.append((m, d))
+    return [f"suite « {m} » déjà en épisode : {e} ; la promesse de fin doit être tranchée avant publication "
+            "(refaire, changer la fin ou nouveau sujet)" for m, e in paires]
+
+
+def boucle_fermee(lignes):
+    """La dernière phrase reste en suspens (la boucle du gabarit V2), reprend un mot fort (4 lettres ou plus, hors mots
+    outils) de la première, ou promet la suite (« Tomorrow »,
+    « Next ») : avertissement seulement si non, le juge humain tranche (moteur de Muse)."""
+    outils = {"this", "that", "with", "from", "your", "have", "when", "what", "then", "them", "they", "just", "again",
+              "there", "these", "those", "about", "every", "would", "could", "it's", "you're", "into", "over", "here"}
+    mots = lambda l: set(re.findall(r"[a-z']{4,}", l.lower())) - outils
+    fin = lignes[-1].rstrip()
+    suspendue = fin.endswith("...") or fin.endswith("…") or fin[-1:] not in ".!?"   # boucle du gabarit V2 : la phrase s'arrête
+    return bool(suspendue or re.match(r"\s*(tomorrow|next)\b", fin, re.I) or mots(lignes[0]) & mots(fin))
+
+
+def noter_script(lignes, pitch, forme=None):
+    """lignes = [texte, …] → (échecs, avertissements). forme : celle demandée au générateur, sinon détectée.
+    Depuis le 10/12/2026 (cinq formes, h « suivons-le pour voir ») : la question de prédiction n'est exigée que de la
+    forme « prediction » (avertissement pour les autres) ; plus de « I » obligatoire en phrase 2 ni de « But » en
+    phrase 3. Mots, phrases et durée : ceux du repère (reperes.film), en avertissement seulement (h, 10/12 11:40)."""
     echecs, avert = [], []
+    forme = forme or detecter_forme(lignes, pitch)[0]
     o = noter_ouverture(lignes[0], pitch)
     echecs += ["ouverture : " + e for e in o["portes"]]
     tout = " ".join(lignes)
     n = len(tout.split())
-    if not MOTS_MIN <= n <= MOTS_MAX:
-        echecs.append(f"{n} mots (recette : {MOTS_MIN}-{MOTS_MAX})")
+    if not MOTS_MIN <= n <= MOTS_MAX:     # avertissement depuis le 10/12/2026 (h, carte « Oui, en avertissement », 11:40)
+        avert.append(f"{n} mots (repère : {MOTS_MIN}-{MOTS_MAX})")
     if not PHRASES_MIN <= len(lignes) <= PHRASES_MAX:
         avert.append(f"{len(lignes)} phrases (repère de la recette V2 : {PHRASES_MIN} ou {PHRASES_MAX})")
     if roles_v2(lignes) is None:
-        echecs.append("aucune question de prédiction entre la croyance et le payoff (relance 2 de la recette V2 : une phrase "
-                      "qui finit par « ? », suivie de la phrase qui y répond)")
+        msg = ("aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la "
+               "phrase qui y répond)")
+        (echecs if forme == "prediction" else avert).append(msg + ("" if forme == "prediction" else f" ; forme « {forme} » : "
+                                                                   "atout de classement, pas une condition"))
+    echecs += verifier_suite(pitch)
+    echecs += pari_non_evente(lignes, pitch)
+    if not a_relance(lignes):
+        avert.append("relance : aucune question ni rebondissement (« But », « Yet », « Guess », « ? ») après l'ouverture")
+    if not a_personnage(lignes):
+        avert.append("personnage : aucun moment vécu à la première personne (« I … ») : personne à qui s'identifier")
+    if not fin_ouverte(lignes):
+        avert.append("fin : la dernière ligne n'est ni une question, ni une promesse de suite, ni une phrase en suspens : elle ferme")
     for motif in LISTE_NOIRE:
         m = re.search(motif, tout, re.I)
         if m:
             echecs.append(f"formule de la liste noire : « {m[0]} » (R07, tools/verrou_regles.py)")
-    if len(lignes) > 1 and not re.search(r"\b(I|I'm|I'd|I've|my|me)\b", lignes[1]):
-        echecs.append("phrase 2 sans « I » : la croyance n'est pas avouée par la narratrice (R3)")
-    if not any(l.lstrip().startswith("But") for l in lignes[1:4]):
-        echecs.append("aucune phrase ne commence par « But » (T3)")
     for i, l in enumerate(lignes):
         for p in phrases(l):
             if len(p.split()) > MOTS_PHRASE_MAX:
@@ -242,6 +448,8 @@ def noter_script(lignes, pitch):
         if r and m[0][1] < 10 and i < 3:
             echecs.append(f"réponse « {r} » dite avant 10 s (phrase {i + 1}, ~{m[0][1]} s)")
         t = m[-1][2] + PAUSE_PT
+    if len(lignes) > 1 and not boucle_fermee(lignes):
+        avert.append("boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)")
     if t > DUREE_MAX + 0.5:
         avert.append(f"durée de voix estimée {t:.1f} s (repère : {DUREE_MIN}-{DUREE_MAX} s)")
     return echecs, avert
@@ -251,12 +459,29 @@ EMOTION = {"corps": "quietly concerned, close, never dramatic", "argent": "amuse
            "panne": "knowing, a friend who has been there", "confort": "playful, sharing a small secret"}
 
 
+def roles_contenu(lignes, pitch):
+    """Rôles d'après ce que fait chaque phrase, jamais d'après son rang (role_phrase de Muse) : 1re = hook, dernière =
+    ouverture, question de prédiction = prediction, mot de la réponse ou croyance renversée = reveal, verbe de geste en
+    tête = geste, sinon developpement. Sert aux scripts sans question suivie de sa réponse (autres formes)."""
+    def role(i, l):
+        if i == 0:
+            return "hook"
+        if i == len(lignes) - 1:
+            return "ouverture"
+        if PREDICTION.search(l):
+            return "prediction"
+        if trouve(pitch.get("reponse", []), l) or re.search(r"\bi (did too|did the same|used to)\b", l, re.I):
+            return "reveal"
+        return "geste" if GESTE_VERBE.search(l) else "developpement"
+    return [role(i, l) for i, l in enumerate(lignes)]
+
+
 def tons(lignes, pitch):
     """Consigne d'intonation et d'émotion par phrase (règles écrites, pas d'IA)."""
     obj = pitch["objet"]
     sortie = []
-    # gabarit V2 lu sur le texte ; un script sans question de prédiction garde les rôles de la recette du 17/11 (scripts déjà écrits)
-    ROLES = roles_v2(lignes) or ["hook", "belief", "but", "reveal", "geste"]
+    # gabarit V2 lu sur le texte ; sans question de prédiction (autres formes), le rôle vient de ce que fait la phrase
+    ROLES = roles_v2(lignes) or roles_contenu(lignes, pitch)
     for i, l in enumerate(lignes):
         role = ROLES[min(i, len(ROLES) - 1)]
         mot_pb = DANGER.search(l)
@@ -276,8 +501,11 @@ def tons(lignes, pitch):
              "preuve": {"emotion": "plain and curious, showing a friend how it works", "eveil": "moyen", "pause_avant_s": 0.3},
              "prediction": {"emotion": "leaning in, a real question to a friend, then let it hang", "eveil": "moyen", "pause_avant_s": 0.4},
              # la pause de prédiction de la recette V2 (0,5 à 1 s) : le silence tombe avant le payoff
-             "payoff": {"emotion": "firm and warm, the discovery told plainly, then exactly what to do", "eveil": "moyen", "pause_avant_s": 0.7},
-             "fin": {"emotion": "lighter, trailing off, left unfinished", "eveil": "bas", "pause_avant_s": 0.3}}[role]
+             "payoff": {"emotion": "firm and warm, the discovery told plainly, then exactly what to do", "eveil": "moyen", "pause_avant_s": 1.0},
+             # 1,0 s depuis le 10/12 (Muse : laisser deviner ; haut de la fourchette 0,5-1 s de la recette, sous les 1,2 s de R26)
+             "fin": {"emotion": "lighter, trailing off, left unfinished", "eveil": "bas", "pause_avant_s": 0.3},
+             "developpement": {"emotion": "plain and curious, showing a friend how it works", "eveil": "moyen", "pause_avant_s": 0.3},
+             "ouverture": {"emotion": "warm, an open ending: a promise or a question", "eveil": "bas", "pause_avant_s": 0.3}}[role]
         t.update({"fin": fin, "appui": appui.strip(".,?!")})
         sortie.append({"key": role, "text": l, "ton": t})
     return sortie
@@ -325,8 +553,9 @@ VOIX_H = """Voice rules (the channel owner's, non-negotiable):
 - Talk like a real person telling a friend, in plain spoken American English, with contractions. No slogans, no
   verbless fragments ("Cold morning.", "Flat tire."), no ad voice, no metaphors, no "Be honest".
 - Never tell the viewer to send, share, tag, comment or follow. Never name who they should send it to.
-- An adult must be treated as an adult: no quiz, no lecture, no blaming the viewer ("your hand goes for…"), no order.
-- The narrator is a woman speaking as "I" who admits she used to get it wrong."""
+- An adult must be treated as an adult: no trivia quiz, no lecture, no blaming the viewer ("your hand goes for…"), no
+  order. A real prediction question the viewer can answer ("Guess wheel or seat?") is fine.
+- The narrator is a woman. "I" is a tool of the story, not a mold: use it when admitting she used to get it wrong helps."""
 OUVERTURE_H = """The opening sentence is the whole game. The viewer must understand in the first 2 seconds (about the first
 6-8 words) WHAT object this is about and WHAT is wrong, with the stakes for "you" — but the solution stays hidden until
 ~20 s. A vague riddle with no object or no problem fails ("Every gas pump has one part that's never supposed to move").
@@ -334,7 +563,8 @@ Good: "The card reader on this pump is fake, and you'd never know by looking." /
 until it gets up to here." / "Ever jump-started a car? Think about where your last clamp went."
 Bad: "Should you wash your car in winter?" (debate) / "Frosted windshield. First move? Wipers on." (fragments) /
 "Steam's pouring from your hood, and your hand goes for the radiator cap." (blames the viewer) /
-"Three warning lights just lit up your dash. Only one means: stop the car now." (quiz).
+"You're doing it wrong, and your brakes will pay." (blames the viewer).
+Also good when the viewer can really bet: "Your car shakes at seventy. Guess wheel or seat, then watch."
 What our corpus of car Shorts says (550 scripts, each compared with its own channel): a direct question about the
 viewer's own situation works (15 % of winners vs 9 % of flops), a debate question ("Should you...?") does not; busting a
 common belief helps (9 % vs 4 %); start talking on the first frame; a breakdown or body stake beats "no stake"."""
@@ -389,8 +619,8 @@ def bloc_procedes(pitch, etapes):
         return ""
 
 
-def pitch_texte(p):
-    return "\n".join(f"{k}: {v}" for k, v in p.items() if k not in ("id", "cible", "scene_en"))
+def pitch_texte(p, sans=()):
+    return "\n".join(f"{k}: {v}" for k, v in p.items() if k not in ("id", "cible", "scene_en") + tuple(sans))
 
 
 def cmd_ouvertures(a):
@@ -421,27 +651,43 @@ def cmd_ouvertures(a):
     return 0 if ok else 1
 
 
-def consigne_ecrire(p, ouv, n):
-    """La consigne donnée au modèle : gabarit de la recette V2, durée et mots lus dans le repère en vigueur."""
+def consigne_ecrire(p, ouv, n, forme="prediction"):
+    """La consigne donnée au modèle pour une forme : durée, mots et phrases lus dans le repère en vigueur. Le champ
+    « croyance » du pitch n'est donné qu'aux formes mythe et prediction : sur l'essai de la boîte noire (10/12), il
+    tirait les cinq formes vers le même récit « I used to think… »."""
+    F = FORMES[forme]
+    if forme == "prediction":   # gabarit de la recette V2 (h 8/12), sans le « But » imposé depuis le 10/12
+        corps = ("- hook (sentence 1): use one of the given openings word for word.\n"
+                 "- belief: what people (often the narrator, in \"I\") usually do or believe, a sentence a real person says. "
+                 "The viewer would have done the same: it is their bet.\n"
+                 "- turn: one new piece of information: why that move fails and what is really going on inside the object, "
+                 "concrete and true to the pitch. No solution yet. It may start with \"But\"; it does not have to.\n"
+                 "- prediction: one short question the viewer can really answer, about what happens next. It ends with \"?\" "
+                 "and the next sentence answers it.\n"
+                 "- payoff: the real mechanism and the one gesture, said plainly, like a mechanic, ending on the visible result.\n")
+    else:
+        corps = (f"- hook (sentence 1): use one of the given openings word for word.\n"
+                 f"- then follow this shape: {F['structure']}. The turn may sit anywhere; never force a sentence to start "
+                 "with \"But\". The narrator may speak as \"I\" when it helps the story, not by rule.\n"
+                 "- a question to the viewer is welcome if they can really answer it; never a debate question.\n")
     return (f"You write the full voice-over of a {DUREE_MIN:g}-{DUREE_MAX:g} second animated car Reel ({MOTS_MIN}-{MOTS_MAX} words, {PHRASES_MIN} or {PHRASES_MAX} sentences).\n"
-              f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p)}\n{bloc_exemples(p)}{bloc_procedes(p, [3, 4, 5])}\nStructure, in this order:\n"
-              "- hook (sentence 1): use one of the given openings word for word.\n"
-              "- belief (sentence 2): the narrator admits in \"I\" what she used to do (the common wrong move), a sentence a real person says. "
-              "The viewer would have done the same: it is their bet.\n"
-              "- but (sentence 3): starts with \"But\", one new piece of information: why that wrong move fails and what is really going on "
-              "inside the object, concrete and true to the pitch. No solution yet. A second sentence may carry the proof if the first cannot.\n"
-              "- prediction: one short question to the viewer about what happens next. It ends with \"?\" and the next sentence answers it.\n"
-              "- payoff: the real mechanism and the one gesture, said plainly, like a mechanic, ending on the visible result.\n"
-              f"- ending: the script ends as a loop. Either a last short sentence that stops halfway so that the first words of the script complete it "
-              f"(only if the script still has fewer than {PHRASES_MAX} sentences), or the payoff sentence itself ends that way. "
-              "Never ask to follow, like, comment, share, send or subscribe; never \"in conclusion\" or \"thanks for watching\".\n"
-              f"Each sentence at most {MOTS_PHRASE_MAX} words. {MOTS_MIN} to {MOTS_MAX} words in total: count them. Spoken contractions (it's, don't, you're). "
-              "No source names, no numbers that are not in the pitch.\n"
-              f"Openings to use: {json.dumps(ouv)}\nWrite {n} different scripts. Return JSON: "
-              '{"scripts": [["s1", "s2", "s3", "s4", "s5"], ...]}')
+            f"Narrative form: {F['nom']} ({forme}). Use it when {F['quand']}.\n"
+            f"{VOIX_H}\n\nPitch (facts, partly in French):\n{pitch_texte(p, () if forme in ('prediction', 'mythe') else ('croyance',))}\n"
+            f"{bloc_exemples(p)}{bloc_procedes(p, [3, 4, 5])}\nStructure, in this order:\n"
+            + corps +
+            f"- ending: the script ends as a loop. Either a last short sentence that stops halfway so that the first words of the script complete it "
+            f"(only if the script still has fewer than {PHRASES_MAX} sentences), or the last sentence itself ends that way. "
+            "Never ask to follow, like, comment, share, send or subscribe; never \"in conclusion\" or \"thanks for watching\".\n"
+            f"Each sentence at most {MOTS_PHRASE_MAX} words. Aim for {MOTS_MIN} to {MOTS_MAX} words in total; if the idea fits in fewer, write fewer. Spoken contractions (it's, don't, you're). "
+            "No source names, no numbers that are not in the pitch.\n"
+            f"Openings to use: {json.dumps(ouv)}\nWrite {n} different scripts. Return JSON: "
+            '{"scripts": [["s1", "s2", "s3", "s4", "s5"], ...]}')
 
 
 def cmd_ecrire(a):
+    """Génère par forme (au plus --max-formes, dans l'ordre de formes_pour) ; s'arrête dès que deux formes différentes
+    ont livré un script qui passe, sauf --toutes. Les tours de correction ne renvoient que les échecs aux contrôles,
+    jamais la forme (« keep the form, fix the checks »). Le choix final reste humain : tous les candidats sont classés."""
     p = json.load(open(a.pitch))
     if a.ouverture:
         ouv = [a.ouverture]
@@ -452,37 +698,50 @@ def cmd_ecrire(a):
         ouv = [c["texte"] for c in json.load(open(f))["retenues"][:3]]
         if not ouv:
             sys.exit("aucune ouverture ne passe les portes : relancer `ouvertures` ou en écrire une (--ouverture)")
-    prompt = consigne_ecrire(p, ouv, a.n)
-    res, ok, retour = [], [], ""
-    for tour in range(a.tours):      # générer → contrôler → renvoyer les échecs au générateur (au plus a.tours fois)
-        j, modele = gemini(prompt + retour, 0.9)
-        nouveaux = []
-        for s in j.get("scripts", []):
-            s = [x.strip() for x in s if x.strip()]
-            e, w = noter_script(s, p)
-            nouveaux.append({"lignes": s, "echecs": e, "avertissements": w, "mots": len(" ".join(s).split()), "tour": tour + 1})
-        res += nouveaux
-        ok = sorted([r for r in res if not r["echecs"]], key=lambda r: (len(r["avertissements"]), abs(r["mots"] - (MOTS_MIN + MOTS_MAX) / 2)))
-        if ok:
+    formes = [x for x in (a.formes.split(",") if a.formes else formes_pour(p)) if x in FORMES]
+    if not a.toutes and not a.formes:
+        formes = formes[:a.max_formes]
+    res, modele, reussies = [], None, set()
+    for forme in formes:
+        prompt, retour = consigne_ecrire(p, ouv, a.n, forme), ""
+        for tour in range(a.tours):
+            j, modele = gemini(prompt + retour, 0.9)
+            nouveaux = []
+            for s in j.get("scripts", []):
+                s = [x.strip() for x in s if x.strip()]
+                e, w = noter_script(s, p, forme)
+                nouveaux.append({"lignes": s, "forme": forme, "forme_detectee": detecter_forme(s, p)[0], "echecs": e,
+                                 "avertissements": w, "mots": len(" ".join(s).split()), "tour": tour + 1,
+                                 "t_compris": noter_ouverture(s[0], p)["t_compris"] if s else None,
+                                 "prediction": a_prediction(s)[0] or roles_v2(s) is not None})
+            res += nouveaux
+            if any(not r["echecs"] for r in nouveaux):
+                reussies.add(forme)
+                break
+            retour = (f"\n\nYour previous scripts failed these automatic checks; fix every one of them this time. They are about "
+                      f"truth and verification, not about form: keep the form ({forme}), fix the facts "
+                      f"(count the words: {MOTS_MIN} to {MOTS_MAX} in total; use contractions like it's, don't, you're; no number that "
+                      "is not in the pitch):\n" +
+                      "\n".join(f"- {' / '.join(r['lignes'])}\n  FAILED: {'; '.join(r['echecs'])}" for r in nouveaux))
+        if len(reussies) >= 2 and not a.toutes:
             break
-        retour = ("\n\nYour previous scripts failed these automatic checks; fix every one of them this time "
-                  "(count the words: 55 to 72 in total; sentence 3 must start with \"But\"; use contractions like "
-                  "it's, don't, you're; no number that is not in the pitch):\n" +
-                  "\n".join(f"- {' / '.join(r['lignes'])}\n  FAILED: {'; '.join(r['echecs'])}" for r in nouveaux))
-    for r in res:
-        print(("✓ " if not r["echecs"] else "✗ ") + f"{r['mots']} mots  " + " / ".join(r["lignes"]))
+    ok = classer([r for r in res if not r["echecs"]])
+    for r in ok + [r for r in res if r["echecs"]]:
+        print(("✓ " if not r["echecs"] else "✗ ") + f"[{r['forme']}] {r['mots']} mots  " + " / ".join(r["lignes"]))
         for e in r["echecs"] + r["avertissements"]:
             print("     ·", e)
     if not ok:
         sys.exit("aucun script ne passe : relancer (Gemini varie) ou corriger à la main puis `noter --script`")
     lt = tons(ok[0]["lignes"], p)
     sc = {"id": p["id"], "lang": "en", "voice_style": "moteur", "moteur": {"modele": modele, "pitch": os.path.relpath(a.pitch, ROOT)},
+          "forme": ok[0]["forme"], "forme_detectee": ok[0]["forme_detectee"],
           "cibles_voix": {"plage_2s_st_min": PLAGE_2S_MIN, "attaque": "dès la 1re syllabe"},
-          "lines": lt, "direction": direction(lt, p), "variantes_ecartees": [r for r in res if r is not ok[0]]}
+          "lines": lt, "direction": direction(lt, p), "candidats": ok, "ecartes": [r for r in res if r["echecs"]]}
     d = os.path.join(ROOT, "scripts", "moteur", p["id"])
     os.makedirs(d, exist_ok=True)
     json.dump(sc, open(os.path.join(d, "script.json"), "w"), ensure_ascii=False, indent=1)
-    print(f"→ scripts/moteur/{p['id']}/script.json ({ok[0]['mots']} mots, {modele})")
+    print(f"→ scripts/moteur/{p['id']}/script.json ([{ok[0]['forme']}] {ok[0]['mots']} mots, {modele}) ; "
+          f"{len(ok)} candidat(s) classé(s) dans « candidats » : le choix reste à l'humain")
 
 
 def cmd_noter(a):
@@ -491,8 +750,9 @@ def cmd_noter(a):
         s = json.load(open(a.script))
         s = s["lines"] if isinstance(s, dict) else s
         lignes = [l["text"] if isinstance(l, dict) else l for l in s]
-        e, w = noter_script(lignes, p)
-        print("PASSE" if not e else "ÉCHEC")
+        e, w = noter_script(lignes, p, a.forme)
+        fd, raison = detecter_forme(lignes, p)
+        print(("PASSE" if not e else "ÉCHEC") + f"  (forme {a.forme or fd} ; détectée : {fd}, {raison})")
         for x in e:
             print("  ✗", x)
         for x in w:
@@ -547,7 +807,13 @@ def test():
         ("Steam's pouring from your hood, and your hand goes for the radiator cap.",
          {"objet": ["hood"], "probleme": ["steam"], "reponse": []}, False),                   # faute prêtée
         ("Three warning lights just lit up your dash. Only one means: stop the car now.",
-         {"objet": ["dash", "warning lights"], "probleme": ["lit up"], "reponse": []}, False),  # quiz
+         {"objet": ["dash", "warning lights"], "probleme": ["lit up"], "reponse": []}, False),  # « Three » absent du pitch (le quiz n'est plus une porte, 10/12)
+        ("Your key won't turn. Steering lock or ignition, which one is stuck?",              # prédiction en ouverture : passe (10/12)
+         {"objet": ["key"], "probleme": ["won't turn"], "reponse": ["wiggle", "jiggle"]}, True),
+        ("Your car shakes at seventy. Guess wheel or seat, then watch.",                     # « guess » autorisé (10/12)
+         {"objet": ["car"], "probleme": ["shakes"], "reponse": ["balance", "weights"], "sujet": "70 mph"}, True),
+        ("You're doing it wrong, and your brakes will pay.",                                 # faute prêtée, motif de Muse (10/12)
+         {"objet": ["brakes"], "probleme": ["wrong"], "reponse": []}, False),
         ("The card reader on this pump is fake, so give it a pull before you pay.", lecteur, False),  # réponse donnée
         ("My dipstick said low, so I poured in a quart.",                                     # jauge v1 : terme d'atelier seul (h 20/11)
          {"objet": ["dipstick"], "probleme": ["low"], "reponse": ["wait", "five minutes"]}, False),
@@ -555,8 +821,15 @@ def test():
          {"objet": ["oil", "dipstick"], "probleme": ["low"], "reponse": ["wait", "five minutes"]}, True),
     ]
     ko = 0
+    # impératif court : pas une formule nominale (Muse 10/12, fin de l'ép. 145)
+    for ph, attendu in [("Check your windshield tonight.", False), ("Wipers on.", True)]:
+        if sans_verbe(ph) != attendu:
+            ko += 1; print(f"ÉCHEC sans_verbe {ph!r} attendu {attendu}")
     for ph, p, attendu in cas:
         r = noter_ouverture(ph, p)
+        if attendu is None:      # cas pour mémoire : affiché, pas compté
+            print("info " + ph + f"  {r['portes'] or 'passe'}")
+            continue
         ok = (not r["portes"]) == attendu
         ko += not ok
         print(("ok  " if ok else "ÉCHEC ") + ph + ("" if ok else f"  {r['portes']}"))
@@ -573,17 +846,25 @@ def test():
         ko += not cond
         print(("ok  " if cond else "ÉCHEC ") + nom + ("" if cond else f"  {detail}"))
     e, w = noter_script(v2, zap)
-    verif(f"script au gabarit V2 ({len(' '.join(v2).split())} mots, 6 phrases) : passe sans avertissement", not e and not w, f"{e} {w}")
-    e, _ = noter_script(v2[:4] + [v2[4].rstrip("?") + "."] + v2[5:], zap)
-    verif("sans question de prédiction : refusé", any("question de prédiction" in x for x in e), e)
+    seul_fin = lambda w: all(x.startswith("fin :") for x in w)   # la fin de ce script ferme (contrôle de Muse, 10/12)
+    verif(f"script au gabarit V2 ({len(' '.join(v2).split())} mots, 6 phrases) : passe, seul avertissement la fin qui ferme", not e and seul_fin(w), f"{e} {w}")
+    sansq = v2[:4] + [v2[4].rstrip("?") + "."] + v2[5:]
+    e, _ = noter_script(sansq, zap, "prediction")
+    verif("forme prédiction sans question de prédiction : refusé", any("question de prédiction" in x for x in e), e)
+    e, w = noter_script(sansq, zap)
+    verif("même script, forme détectée « mythe » : la question manquante n'est qu'un avertissement",
+          detecter_forme(sansq, zap)[0] == "mythe" and not any("prédiction" in x for x in e) and any("prédiction" in x for x in w), f"{e} {w}")
+    sans_but = [v2[0], "Seat covers get the blame every winter.", "The spark isn't hiding in the seat."] + v2[3:]
+    e, _ = noter_script(sans_but, zap)
+    verif("ni « I » en phrase 2 ni « But » en phrase 3 : plus une porte (10/12)", not any("« I »" in x or "But" in x for x in e), e)
     e, _ = noter_script(v2 + ["Thanks for watching."], zap)
     verif("« Thanks for watching » en fin : refusé par la liste noire du verrou", any("liste noire" in x for x in e), e)
     v2_5 = v2[:2] + ["But the spark isn't hiding in the seat, it builds on me every time I slide out."] + v2[4:]
     e, w = noter_script(v2_5, zap)
-    verif(f"5 phrases ({len(' '.join(v2_5).split())} mots), le « But » porte la preuve : passe sans avertissement", not e and not w, f"{e} {w}")
+    verif(f"5 phrases ({len(' '.join(v2_5).split())} mots), le « But » porte la preuve : passe, seul avertissement la fin qui ferme", not e and seul_fin(w), f"{e} {w}")
     e, w = noter_script(v2 + ["And every single winter, I forget that."], zap)
     verif(f"7 phrases : avertissement (repère {PHRASES_MIN} ou {PHRASES_MAX})", any("repère de la recette V2" in x for x in w), w)
-    e, _ = noter_script(v2[:4] + [v2[5], v2[4]], zap)
+    e, _ = noter_script(v2[:4] + [v2[5], v2[4]], zap, "prediction")
     verif("la question en dernière phrase, sans payoff derrière : refusé", any("question de prédiction" in x for x in e), e)
     t = tons(v2, zap)
     verif("rôles V2 à 6 phrases : hook, belief, but, preuve, prediction, payoff", [x["key"] for x in t] == ["hook", "belief", "but", "preuve", "prediction", "payoff"], [x["key"] for x in t])
@@ -596,6 +877,47 @@ def test():
     verif(f"la consigne au modèle demande le repère ({DUREE_MIN:g}-{DUREE_MAX:g} s, {MOTS_MIN}-{MOTS_MAX} mots) et la question de prédiction",
           f"{DUREE_MIN:g}-{DUREE_MAX:g} second" in c and f"{MOTS_MIN}-{MOTS_MAX} words, {PHRASES_MIN} or {PHRASES_MAX} sentences" in c
           and f"{MOTS_MIN} to {MOTS_MAX} words" in c and "prediction" in c, c[:200])
+    court = v2[:2] + v2[4:]
+    e, w = noter_script(court, zap)
+    verif(f"{len(' '.join(court).split())} mots, sous la fenêtre : avertissement, pas échec (h 10/12)", not any("mots" in x for x in e) and any("repère" in x for x in w), f"{e} {w}")
+    # ---- suite déjà en épisode (verifier_suite, Muse 10/12)
+    verif("verifier_suite : « reclined » signale en_ep69_reclined", any("en_ep69_reclined" in x for x in verifier_suite({"suite": ["reclined"]})),
+          verifier_suite({"suite": ["reclined"]}))
+    verif("verifier_suite : rien sans suite ni sur une suite inconnue", not verifier_suite({}) and not verifier_suite({"suite": "zzqx_inconnu"}))
+    e, _ = noter_script(v2, dict(zap, suite="reclined"))
+    verif("noter_script : une suite déjà en épisode est un échec", any("déjà en épisode" in x for x in e), e)
+    # ---- contrôles de perception (Muse, 10/12)
+    volant = {"objet": ["car", "steering wheel"], "probleme": ["shakes"], "reponse": ["balance", "heavy spot"], "sujet": "70 mph"}
+    v143 = ["Your car shakes at seventy miles an hour, so you blame the engine, and pay for it.", "I did too, but the engine is fine.",
+            "The clue isn't the noise, it's where you feel it.", "A front wheel with a heavy spot hops at speed, and the wheel in your hands hops.",
+            "Guess wheel or seat, then watch.", "Wheel means front, seat means back.", "Balance the front wheels this week.",
+            "Wheel or seat, where do you feel the shake?"]
+    verif("pari éventé (cas d'école sur le texte du volant, pitch d'essai où « heavy spot » est la réponse) : attrapé", bool(pari_non_evente(v143, volant)), pari_non_evente(v143, volant))
+    v143b = [x.replace("with a heavy spot ", "") for x in v143]
+    verif("pari non éventé, relance, personnage, fin ouverte : le volant sans « heavy spot » avant le pari passe les 4",
+          not pari_non_evente(v143b, volant) and a_relance(v143b) and a_personnage(v143b) and fin_ouverte(v143b))
+    mou = ["Your windshield frosts every night.", "Ice forms when the glass drops below freezing.", "Scraping takes time.",
+           "Alcohol melts it faster.", "Now it's the whole windshield."]
+    verif("script « mou » : ni relance, ni personnage, fin fermée", not a_relance(mou) and not a_personnage(mou) and not fin_ouverte(mou))
+    # ---- cinq formes (10/12/2026)
+    verif("formes_pour : la forme suggérée par le pitch passe en tête", formes_pour(dict(zap, forme="demo"))[0] == "demo", formes_pour(dict(zap, forme="demo")))
+    verif("formes_pour : sans suggestion ni signal, l'ordre par défaut", formes_pour({"objet": ["x"]}) == ORDRE_FORMES, formes_pour({"objet": ["x"]}))
+    verif("detecter_forme : le script V2 est une prédiction", detecter_forme(v2, zap)[0] == "prediction", detecter_forme(v2, zap))
+    enjeu = ["My car door bit me again this morning.", "That spark can cost you a fried phone screen if it jumps through it.",
+             "It builds on me every time I slide out, and it's waiting for metal.",
+             "The charge drains away quietly, because I hold the door frame while I stand up."]
+    verif("detecter_forme : coût nommé, pas de question → enjeu", detecter_forme(enjeu, zap)[0] == "enjeu", detecter_forme(enjeu, zap))
+    rc = roles_contenu(enjeu, zap)
+    verif("rôles lus sur le contenu : hook, …, la dernière phrase est « ouverture » (Muse)", rc[0] == "hook" and rc[-1] == "ouverture", rc)
+    verif("detecter_forme : démo par la position (geste en tête de la 1re ou de la dernière ligne)",
+          detecter_forme(["Spray this frozen lock and watch.", "The ice lets go in seconds.", "It works on every door."])[0] == "demo")
+    mk = lambda f, n, a=0: {"forme": f, "mots": n, "avertissements": ["w"] * a}
+    ordre = [c["forme"] for c in classer([mk("mythe", 72), mk("mythe", 73), mk("mythe", 74), mk("mythe", 75), mk("prediction", 70, 1)])]
+    verif("classer : 4 mythes + 1 prédiction → la prédiction en 2e (tourniquet)", ordre == ["mythe", "prediction", "mythe", "mythe", "mythe"], ordre)
+    c = consigne_ecrire(zap, [v2[0]], 3, "mystere")
+    verif("croyance du pitch donnée au mythe, pas au mystère", "croyance:" in consigne_ecrire(dict(zap, croyance="x"), [v2[0]], 3, "mythe")
+          and "croyance:" not in consigne_ecrire(dict(zap, croyance="x"), [v2[0]], 3, "mystere"))
+    verif("consigne par forme : nom et structure de la forme, pas de « But » imposé", "phenomenon" in c and 'must start with "But"' not in c, c[:300])
     e, _ = noter_script(json.load(open(os.path.join(ROOT, "scripts/moteur/test_2026-11-18/bras_claude.json")))
                         ["scripts"]["spray_givre"], json.load(open(os.path.join(ROOT, "scripts/moteur/pitchs/spray_givre.json"))))
     print("script spray (bras Claude, gabarit du 17/11, pour mémoire) :", "passe" if not e else e)
@@ -610,9 +932,12 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     n = sp.add_parser("noter"); n.add_argument("phrase", nargs="?"); n.add_argument("--pitch", required=True)
     n.add_argument("--script"); n.add_argument("--accroche", action="store_true")
+    n.add_argument("--forme", choices=list(FORMES), help="forme visée (sinon détectée sur le script)")
     o = sp.add_parser("ouvertures"); o.add_argument("pitch"); o.add_argument("--n", type=int, default=14)
     e = sp.add_parser("ecrire"); e.add_argument("pitch"); e.add_argument("--ouverture"); e.add_argument("--n", type=int, default=4)
     e.add_argument("--tours", type=int, default=3)
+    e.add_argument("--formes", help="formes à essayer, séparées par des virgules (" + ",".join(ORDRE_FORMES) + ")")
+    e.add_argument("--max-formes", type=int, default=3); e.add_argument("--toutes", action="store_true")
     v = sp.add_parser("aveugle"); v.add_argument("claude"); v.add_argument("moteur")
     v.add_argument("--sortie", default=os.path.join(ROOT, "scripts", "moteur", "aveugle")); v.add_argument("--graine", type=int, default=18)
     a = ap.parse_args()

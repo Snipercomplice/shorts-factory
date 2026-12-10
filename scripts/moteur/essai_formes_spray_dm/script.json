@@ -1,0 +1,286 @@
+{
+ "id": "essai_formes_spray_dm",
+ "lang": "en",
+ "voice_style": "moteur",
+ "moteur": {
+  "modele": "gemini-3.5-flash-lite",
+  "pitch": "scripts/moteur/essai_formes_spray_dm/pitch.json"
+ },
+ "forme": "mystere",
+ "forme_detectee": "inclassable",
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Your windshield's frozen solid again, and you're already running late for work.",
+   "ton": {
+    "emotion": "knowing, a friend who has been there",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "frozen"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "I used to pour hot water until I cracked the glass.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "hot"
+   }
+  },
+  {
+   "key": "developpement",
+   "text": "Scraping takes forever in the freezing dark.",
+   "ton": {
+    "emotion": "plain and curious, showing a friend how it works",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "scraping"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "Just spray two-thirds rubbing alcohol and one-third water, and it melts away.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "two-thirds"
+   }
+  },
+  {
+   "key": "ouverture",
+   "text": "Try it tomorrow morning when",
+   "ton": {
+    "emotion": "warm, an open ending: a promise or a question",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "tomorrow"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, talking to one close friend. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nA winter morning, still dark, porch light on. The windshield is white with ice and she's late.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"Your windshield's frozen solid…\": knowing, a friend who has been there; high energy; stress the word \"frozen\"; falling ending.\n2. \"I used to pour…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"hot\"; falling ending. A short breath (0.3 s) before it.\n3. \"Scraping takes forever in…\": plain and curious, showing a friend how it works; medium energy; stress the word \"scraping\"; falling ending. A short breath (0.3 s) before it.\n4. \"Just spray two-thirds rubbing…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"two-thirds\"; falling ending. A short breath (0.3 s) before it.\n5. \"Try it tomorrow morning…\": warm, an open ending: a promise or a question; low energy; stress the word \"tomorrow\"; falling ending. A short breath (0.3 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added.\n#### TRANSCRIPT\n",
+ "candidats": [
+  {
+   "lignes": [
+    "Your windshield's frozen solid again, and you're already running late for work.",
+    "I used to pour hot water until I cracked the glass.",
+    "Scraping takes forever in the freezing dark.",
+    "Just spray two-thirds rubbing alcohol and one-third water, and it melts away.",
+    "Try it tomorrow morning when"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "inclassable",
+   "echecs": [],
+   "avertissements": [
+    "47 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition",
+    "relance : aucune question ni rebondissement (« But », « Yet », « Guess », « ? ») après l'ouverture"
+   ],
+   "mots": 47,
+   "tour": 2,
+   "t_compris": 1.09,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "Your car's covered in thick frost, and scraping it off in the dark is miserable.",
+    "I always hated standing out there with a scraper until I tried this simple spray.",
+    "Just combine two parts rubbing alcohol with one part water and mist it over the ice.",
+    "Watch the frost vanish instantly without cracking your windshield.",
+    "Give it a go next time your windshield's frozen solid again."
+   ],
+   "forme": "demo",
+   "forme_detectee": "inclassable",
+   "echecs": [],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « demo » : atout de classement, pas une condition",
+    "relance : aucune question ni rebondissement (« But », « Yet », « Guess », « ? ») après l'ouverture",
+    "fin : la dernière ligne n'est ni une question, ni une promesse de suite, ni une phrase en suspens : elle ferme",
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 66,
+   "tour": 1,
+   "t_compris": 1.74,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "Your car's covered in thick frost, and scraping it off in the dark is miserable.",
+    "I thought I just had to wait for the heater.",
+    "Hot water's too risky for the glass, and idling wastes gas.",
+    "When you spray two-thirds rubbing alcohol and one-third water, it's gone.",
+    "Watch how fast"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "demo",
+   "echecs": [],
+   "avertissements": [
+    "50 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition",
+    "relance : aucune question ni rebondissement (« But », « Yet », « Guess », « ? ») après l'ouverture"
+   ],
+   "mots": 50,
+   "tour": 2,
+   "t_compris": 1.74,
+   "prediction": false
+  }
+ ],
+ "ecartes": [
+  {
+   "lignes": [
+    "Your windshield's frozen solid again, and you're already running late for work.",
+    "I used to reach for hot water until I learned about thermal shock.",
+    "Now I just mix two parts rubbing alcohol with one part water in a spray bottle.",
+    "Watch how fast this frost melts right off the glass without any scraping.",
+    "Give it a try tonight when your car's covered in thick frost."
+   ],
+   "forme": "demo",
+   "forme_detectee": "inclassable",
+   "echecs": [
+    "réponse « spray bottle » dite avant 10 s (phrase 3, ~9.96 s)"
+   ],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « demo » : atout de classement, pas une condition",
+    "relance : aucune question ni rebondissement (« But », « Yet », « Guess », « ? ») après l'ouverture",
+    "fin : la dernière ligne n'est ni une question, ni une promesse de suite, ni une phrase en suspens : elle ferme",
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 66,
+   "tour": 1,
+   "t_compris": 1.09,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "That solid sheet of ice on your windshield isn't going anywhere with just your wipers.",
+    "If you've got rubbing alcohol and water at home, you already have the fix.",
+    "Spray two-thirds alcohol and one-third water directly onto the frozen glass.",
+    "See how the ice just dissolves away in seconds instead of making you freeze outside.",
+    "Try it tonight when your car's covered in thick frost."
+   ],
+   "forme": "demo",
+   "forme_detectee": "inclassable",
+   "echecs": [
+    "réponse « alcohol » dite avant 10 s (phrase 2, ~5.05 s)"
+   ],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « demo » : atout de classement, pas une condition",
+    "relance : aucune question ni rebondissement (« But », « Yet », « Guess », « ? ») après l'ouverture",
+    "personnage : aucun moment vécu à la première personne (« I … ») : personne à qui s'identifier",
+    "fin : la dernière ligne n'est ni une question, ni une promesse de suite, ni une phrase en suspens : elle ferme",
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 65,
+   "tour": 1,
+   "t_compris": 1.3,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "Your windshield's frozen solid again, and you're already running late for work.",
+    "I used to pour hot water on it until I cracked the glass.",
+    "Scraping takes forever in the freezing dark, and the defroster barely helps.",
+    "If you mix two-thirds rubbing alcohol with a little water in a spray bottle, the ice just melts away instantly.",
+    "Try it tomorrow morning when"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "inclassable",
+   "echecs": [
+    "phrase 4 : 20 mots (> 18)"
+   ],
+   "avertissements": [
+    "62 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition",
+    "relance : aucune question ni rebondissement (« But », « Yet », « Guess », « ? ») après l'ouverture"
+   ],
+   "mots": 62,
+   "tour": 1,
+   "t_compris": 1.09,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "That solid sheet of ice on your windshield isn't going anywhere with just your wipers.",
+    "You stand there freezing while scraping away at the glass.",
+    "Pouring hot water is a fast way to crack your windshield from thermal shock.",
+    "If you spray a mix of two parts rubbing alcohol and one part water, the frost vanishes in seconds.",
+    "Guess what happens if"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "prediction",
+   "echecs": [
+    "pari éventé : « two parts » dit ligne 4 avant la question de prédiction (ligne 5) : le spectateur n'a plus rien à deviner",
+    "phrase 4 : 19 mots (> 18)",
+    "phrase 5 sans verbe : « Guess what happens if »",
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "62 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition",
+    "personnage : aucun moment vécu à la première personne (« I … ») : personne à qui s'identifier"
+   ],
+   "mots": 62,
+   "tour": 1,
+   "t_compris": 1.3,
+   "prediction": true
+  },
+  {
+   "lignes": [
+    "Your car's covered in thick frost, and scraping it off in the dark is miserable.",
+    "I thought I just had to wait for the heater to do its job.",
+    "Hot water is too risky for the glass, and running the engine wastes gas.",
+    "When you spray two-thirds rubbing alcohol and one-third water on the ice, it melts right off without any damage.",
+    "Watch how fast"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "demo",
+   "echecs": [
+    "phrase 4 : 19 mots (> 18)",
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition",
+    "relance : aucune question ni rebondissement (« But », « Yet », « Guess », « ? ») après l'ouverture"
+   ],
+   "mots": 65,
+   "tour": 1,
+   "t_compris": 1.74,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "That solid sheet of ice on your windshield isn't going anywhere with just your wipers.",
+    "You stand there freezing while scraping away at the glass.",
+    "Hot water's a fast way to crack it from thermal shock.",
+    "Spray a mix of two parts rubbing alcohol and one part water to watch it vanish.",
+    "Guess what happens if"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "prediction",
+   "echecs": [
+    "pari éventé : « two parts » dit ligne 4 avant la question de prédiction (ligne 5) : le spectateur n'a plus rien à deviner",
+    "phrase 5 sans verbe : « Guess what happens if »"
+   ],
+   "avertissements": [
+    "56 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition",
+    "personnage : aucun moment vécu à la première personne (« I … ») : personne à qui s'identifier"
+   ],
+   "mots": 56,
+   "tour": 2,
+   "t_compris": 1.3,
+   "prediction": true
+  }
+ ]
+}

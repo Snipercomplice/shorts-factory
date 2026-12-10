@@ -1,0 +1,267 @@
+{
+ "id": "essai_formes_boite_v1b",
+ "lang": "en",
+ "voice_style": "moteur",
+ "moteur": {
+  "modele": "gemini-3.5-flash-lite",
+  "pitch": "scripts/moteur/essai_formes_boite_v1b/pitch.json"
+ },
+ "forme": "enjeu",
+ "forme_detectee": "inclassable",
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "You got rear-ended, and the officer's shining a flashlight in your car window.",
+   "ton": {
+    "emotion": "amused disbelief, a little outraged for the listener",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "rear-ended"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "I used to think it's just my word against theirs until an insurer tried hiking my rates.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "against"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "That crash triggered the airbag module, saving the last five seconds of my speed and braking.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "five seconds"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "By law that data belongs to you, so nobody accesses it without a court order.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "court order"
+   }
+  },
+  {
+   "key": "ouverture",
+   "text": "Knowing your car records everything before impact stops you from guessing.",
+   "ton": {
+    "emotion": "warm, an open ending: a promise or a question",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "car"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, talking to one close friend. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nNight, inside a car just after a rear-end crash, police lights in the mirror, an officer's flashlight at the window.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"You got rear-ended, and…\": amused disbelief, a little outraged for the listener; high energy; stress the word \"rear-ended\"; falling ending.\n2. \"I used to think…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"against\"; falling ending. A short breath (0.3 s) before it.\n3. \"That crash triggered the…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"five seconds\"; falling ending. A short breath (0.3 s) before it.\n4. \"By law that data…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"court order\"; falling ending. A short breath (0.3 s) before it.\n5. \"Knowing your car records…\": warm, an open ending: a promise or a question; low energy; stress the word \"car\"; falling ending. A short breath (0.3 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added.\n#### TRANSCRIPT\n",
+ "candidats": [
+  {
+   "lignes": [
+    "You got rear-ended, and the officer's shining a flashlight in your car window.",
+    "I used to think it's just my word against theirs until an insurer tried hiking my rates.",
+    "That crash triggered the airbag module, saving the last five seconds of my speed and braking.",
+    "By law that data belongs to you, so nobody accesses it without a court order.",
+    "Knowing your car records everything before impact stops you from guessing."
+   ],
+   "forme": "enjeu",
+   "forme_detectee": "inclassable",
+   "echecs": [],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « enjeu » : atout de classement, pas une condition",
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 72,
+   "tour": 1,
+   "t_compris": 1.09,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "You got rear-ended, and the officer's shining a flashlight in your car window.",
+    "They're asking you how fast you were going when it happened.",
+    "I used to think it's just my word against the other driver.",
+    "Then I learned the airbag module records the exact speed and braking.",
+    "Those five seconds before impact are saved right in your car.",
+    "You got rear-ended,"
+   ],
+   "forme": "demo",
+   "forme_detectee": "inclassable",
+   "echecs": [],
+   "avertissements": [
+    "62 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « demo » : atout de classement, pas une condition"
+   ],
+   "mots": 62,
+   "tour": 1,
+   "t_compris": 1.09,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "You got rear-ended, and the officer's shining a flashlight in your car window.",
+    "It feels like it's totally your word against the other driver.",
+    "I thought the police report was the final word on what happened.",
+    "Then I found out the car's airbag module logs your speed and brakes.",
+    "Those five seconds before the crash live right there in"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "inclassable",
+   "echecs": [],
+   "avertissements": [
+    "59 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition"
+   ],
+   "mots": 59,
+   "tour": 1,
+   "t_compris": 1.09,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "Right after a crash, your car silently decides who pays for the damage.",
+    "You assume it's just a messy argument between two drivers.",
+    "I used to think insurance companies just guessed based on bumper dents.",
+    "Actually your car's black box saved the last five seconds of data.",
+    "It remembers your exact speed and braking right before"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "mythe",
+   "echecs": [],
+   "avertissements": [
+    "56 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition"
+   ],
+   "mots": 56,
+   "tour": 1,
+   "t_compris": 1.09,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "If you get rear-ended at a light, who does insurance actually believe?",
+    "You'd think it's just your word against theirs in the police report.",
+    "I used to think that until I learned about the airbag module.",
+    "It secretly records your exact speed and braking five seconds before impact.",
+    "And the best part is those data files actually belong to"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "mythe",
+   "echecs": [],
+   "avertissements": [
+    "59 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition"
+   ],
+   "mots": 59,
+   "tour": 1,
+   "t_compris": 1.3,
+   "prediction": false
+  }
+ ],
+ "ecartes": [
+  {
+   "lignes": [
+    "Right after a crash, your car silently decides who pays for the damage.",
+    "I nearly lost an insurance claim because the other driver lied about the speed.",
+    "The airbag module locks in the final five seconds of braking and throttle data the moment impact hits.",
+    "Federal law says that black box data is yours, so police can't read it without your consent.",
+    "Checking what the car recorded keeps you from taking the blame for"
+   ],
+   "forme": "enjeu",
+   "forme_detectee": "enjeu",
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « enjeu » : atout de classement, pas une condition"
+   ],
+   "mots": 74,
+   "tour": 1,
+   "t_compris": 1.09,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "If you get rear-ended at a light, who does insurance actually believe?",
+    "I thought it was always he said she said until my adjuster pulled the black box.",
+    "The airbag module saves the exact speed and brake pressure from the five seconds before impact.",
+    "That data belongs strictly to you under federal privacy laws.",
+    "Knowing your car keeps the truth locked inside prevents a false payout when"
+   ],
+   "forme": "enjeu",
+   "forme_detectee": "mythe",
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)",
+    "réponse « black box » dite avant 10 s (phrase 2, ~5.13 s)"
+   ],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « enjeu » : atout de classement, pas une condition"
+   ],
+   "mots": 67,
+   "tour": 1,
+   "t_compris": 1.3,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "Right after a crash, your car silently decides who pays for the damage.",
+    "You're sitting there while the cop asks how fast they hit you.",
+    "Most folks think it's just your word against theirs.",
+    "Actually, your airbag module keeps the last five seconds of data.",
+    "By law, that black box belongs entirely to you.",
+    "Right after a crash,"
+   ],
+   "forme": "demo",
+   "forme_detectee": "enjeu",
+   "echecs": [
+    "phrase 6 sans verbe : « Right after a crash, »"
+   ],
+   "avertissements": [
+    "58 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « demo » : atout de classement, pas une condition"
+   ],
+   "mots": 58,
+   "tour": 1,
+   "t_compris": 1.09,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "If you get rear-ended at a light, who does insurance actually believe?",
+    "You're telling the officer one thing while the other driver lies.",
+    "It feels like it's just your word against theirs.",
+    "Your car's black box has already saved the previous five seconds.",
+    "It logs your speed and brakes twice every single second.",
+    "If you get rear-ended"
+   ],
+   "forme": "demo",
+   "forme_detectee": "inclassable",
+   "echecs": [
+    "chiffre absent du pitch : « twice » (A5, exactitude)"
+   ],
+   "avertissements": [
+    "57 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « demo » : atout de classement, pas une condition"
+   ],
+   "mots": 57,
+   "tour": 1,
+   "t_compris": 1.3,
+   "prediction": false
+  }
+ ]
+}
