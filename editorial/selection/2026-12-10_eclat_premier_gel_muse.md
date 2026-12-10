@@ -1,0 +1,18 @@
+# Pitch ép. 145 : l'éclat du pare-brise au premier gel (`en_ep145_chipfrost`), premier essai 100 % Muse
+
+Statut : pitch envoyé à h le 10/12/2026, attend son « ok ép. ». Rien n'est dessiné.
+Base : branche `claude/recette-v2-confrontation-main` (PR 697, brouillon) : cinq formes de Muse, sans portes « But », « I » en phrase 2 ni quiz ;
+mots, phrases et durée en avertissement (h, 10/12 11:40). Repères et règles bloquantes de main inchangés.
+
+- **Sujet** : `chipwinter`, accepté par h le 9/12 (juge 10 sur 12), jamais filmé. L'éclat qui n'a pas bougé de l'été devient une fissure au premier gel.
+- **Pourquoi ce sujet pour l'essai** : il a passé le même juge que les phares ternis (ép. 144). Seule la forme change, la comparaison isole le moteur.
+- **Forme** : `mystere` (Muse). Phénomène étrange nommé en phrase 1, une fausse piste écartée, la cause montrée, boucle. L'ép. 144 suit la forme « prédiction » : on compare deux formes vraiment différentes.
+- **Première phrase** : « All summer, this chip didn't move. One frosty night, it ran across my windshield. »
+- **Texte à 0 s** : « 6 MONTHS. 1 NIGHT. »
+- **Fausse piste** : « It's not the ice scraper. »
+- **Cause montrée** : le froid contracte le verre, l'effort se concentre sur le bord de l'éclat ; sous 0 °C un éclat a 60 % de risques en plus de se fissurer, 80 % sous -10 °C.
+- **Geste** : faire réparer l'éclat avant le prochain gel (une goutte de résine, au lieu d'un pare-brise).
+- **Fin** : boucle sur la phrase 1 (« …before the first frost does it for you. »).
+- **Image d'ouverture (0 s)** : macro sur un pare-brise à l'aube, lumière bleue ; un éclat en étoile gros comme une pièce ; le givre pousse en fougères sur le verre, puis un fil de fissure part de l'éclat et traverse le cadre d'un coup, avec un petit claquement de verre. Univers : allée de banlieue au petit jour, bleu froid et ambre du lampadaire, aucun habitacle, aucune route de nuit (rien de l'ép. 144).
+- **Source** : AAA Northeast, citant une étude de la Motor Industry Research Association : « windshield chips are 60% more likely to crack in temperatures under 32 degrees and 80% more likely when temperatures drop below 14 degrees » (https://magazine.northeast.aaa.com/?p=100244, relu le 10/12).
+- **Limites** : étude MIRA citée de seconde main, jamais lue ; aucun coût lu (la résine contre le pare-brise reste qualitative, comme la forme « enjeu » le permet) ; voisin de l'ép. 49 (eau chaude), où c'est le conducteur qui casse la vitre ; le mécanisme de contraction est à confirmer dans une source avant le script.
