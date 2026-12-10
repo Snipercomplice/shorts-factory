@@ -1,0 +1,68 @@
+{
+ "ok": false,
+ "note_sur_10": 6,
+ "retenu": "Yellowed plastic headlights block eighty percent of light, so replace cloudy covers.",
+ "deux_phrases": {
+  "sujet": true,
+  "raison_de_rester": true,
+  "contre_pied": true,
+  "reponse_cachee": true
+ },
+ "question_accroche": "Why are brand new headlight bulbs still dim?",
+ "pari": "Yellowed plastic blocks most of the light from getting through.",
+ "pari_juste": true,
+ "non_examine": [
+  "Qualité de l'animation et rendu visuel",
+  "Design sonore et mixage audio",
+  "Contenu exact des liens Web externes"
+ ],
+ "ecart_reference": "none known",
+ "prevision": {
+  "pct_regarde": 51,
+  "partages_pm": 1.6
+ },
+ "idees": [
+  "Les ampoules neuves ne résolvent pas le problème si l'optique est ternie",
+  "Les UV jaunissent le plastique des phares au fil des années",
+  "Des phares opaques ne laissent passer qu'environ 20% de la lumière",
+  "Si l'ampoule n'est pas visible à travers le plastique, il faut remplacer l'optique"
+ ],
+ "p0": [
+  {
+   "plan": 7,
+   "probleme": "La boucle de fin avec 'but' s'enchaîne mal logiquement avec la phrase 1 ('replace the headlight, but I just put in brand-new bulbs...'). De plus, aucune ligne clé n'est formellement définie (ligne_cle: none) et le script dépasse le nombre de phrases cible (7 phrases au lieu de 5 ou 6).",
+   "correction": "If you can't see the bulb through the plastic, it's time for new headlights, not",
+   "cible": "texte"
+  }
+ ],
+ "p1": [
+  {
+   "plan": 3,
+   "probleme": "La phrase 3 crée un découpage haché qui monte le total à 7 phrases. Fusionner avec la phrase 4 fluidifie le récit pour atteindre le format de 5 à 6 phrases.",
+   "correction": "Then an AAA lab test showed what happens behind older plastic yellowed by the sun.",
+   "cible": "texte"
+  },
+  {
+   "plan": 0,
+   "cible": "texte",
+   "probleme": "7 phrases, repère 5 ou 6",
+   "correction": "regrouper ou couper"
+  }
+ ],
+ "manques": [],
+ "points_forts": [
+  "Accroche directe fondée sur une expérience vécue crédible",
+  "Preuve basée sur un organisme reconnu (AAA) et un chiffre parlant ('a fifth')",
+  "Conseil pratique simple et immédiatement vérifiable sur son propre véhicule"
+ ],
+ "verifie_par_le_code": [
+  "7 phrases, repère 5 ou 6"
+ ],
+ "_meta": {
+  "modele": "gemini-3.6-flash",
+  "media": "script.json",
+  "secondes": 68.1,
+  "tokens_gemini": 8356,
+  "date": "2026-12-10T10:44:13Z"
+ }
+}
