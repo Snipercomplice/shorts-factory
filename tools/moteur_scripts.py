@@ -335,12 +335,15 @@ def verifier_suite(pitch, racine=None):
 
 
 def boucle_fermee(lignes):
-    """La dernière phrase reprend un mot fort (4 lettres ou plus, hors mots outils) de la première, ou promet la suite (« Tomorrow »,
+    """La dernière phrase reste en suspens (la boucle du gabarit V2), reprend un mot fort (4 lettres ou plus, hors mots
+    outils) de la première, ou promet la suite (« Tomorrow »,
     « Next ») : avertissement seulement si non, le juge humain tranche (moteur de Muse)."""
     outils = {"this", "that", "with", "from", "your", "have", "when", "what", "then", "them", "they", "just", "again",
               "there", "these", "those", "about", "every", "would", "could", "it's", "you're", "into", "over", "here"}
     mots = lambda l: set(re.findall(r"[a-z']{4,}", l.lower())) - outils
-    return bool(re.match(r"\s*(tomorrow|next)\b", lignes[-1], re.I) or mots(lignes[0]) & mots(lignes[-1]))
+    fin = lignes[-1].rstrip()
+    suspendue = fin.endswith("...") or fin.endswith("…") or fin[-1:] not in ".!?"   # boucle du gabarit V2 : la phrase s'arrête
+    return bool(suspendue or re.match(r"\s*(tomorrow|next)\b", fin, re.I) or mots(lignes[0]) & mots(fin))
 
 
 def noter_script(lignes, pitch, forme=None):

@@ -1,0 +1,356 @@
+{
+ "id": "essai_formes_spray",
+ "lang": "en",
+ "voice_style": "moteur",
+ "moteur": {
+  "modele": "gemini-3.5-flash",
+  "pitch": "../../../tmp/claude-0/-home-user/d811ba5d-998d-5d04-a3d4-b5e6eef14eec/scratchpad/pitch_essai.json"
+ },
+ "forme": "prediction",
+ "forme_detectee": "prediction",
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "That frosted glass isn't going to budge with just your wipers.",
+   "ton": {
+    "emotion": "knowing, a friend who has been there",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "frosted"
+   }
+  },
+  {
+   "key": "belief",
+   "text": "I'd always grab boiling water and dump it right across my iced windshield.",
+   "ton": {
+    "emotion": "small honest confession, a self-aware smile",
+    "eveil": "moyen",
+    "pause_avant_s": 0.4,
+    "fin": "descendante",
+    "appui": "iced"
+   }
+  },
+  {
+   "key": "preuve",
+   "text": "That extreme temperature jump creates a thermal shock that snaps freezing glass in seconds.",
+   "ton": {
+    "emotion": "plain and curious, showing a friend how it works",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "glass"
+   }
+  },
+  {
+   "key": "prediction",
+   "text": "Guess whether hot water cracks your windshield first or turns into a solid sheet?",
+   "ton": {
+    "emotion": "leaning in, a real question to a friend, then let it hang",
+    "eveil": "moyen",
+    "pause_avant_s": 0.4,
+    "fin": "montante",
+    "appui": "solid"
+   }
+  },
+  {
+   "key": "payoff",
+   "text": "Spraying two-thirds rubbing alcohol mixed with one-third water dissolves frost fast since alcohol freezes far below zero.",
+   "ton": {
+    "emotion": "firm and warm, the discovery told plainly, then exactly what to do",
+    "eveil": "moyen",
+    "pause_avant_s": 0.7,
+    "fin": "descendante",
+    "appui": "two-thirds"
+   }
+  },
+  {
+   "key": "fin",
+   "text": "The ice clears right away before...",
+   "ton": {
+    "emotion": "lighter, trailing off, left unfinished",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "ice"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, talking to one close friend. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nA winter morning, still dark, porch light on. The windshield is white with ice and she's late.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"That frosted glass isn't…\": knowing, a friend who has been there; high energy; stress the word \"frosted\"; falling ending.\n2. \"I'd always grab boiling…\": small honest confession, a self-aware smile; medium energy; stress the word \"iced\"; falling ending. A short breath (0.4 s) before it.\n3. \"That extreme temperature jump…\": plain and curious, showing a friend how it works; medium energy; stress the word \"glass\"; falling ending. A short breath (0.3 s) before it.\n4. \"Guess whether hot water…\": leaning in, a real question to a friend, then let it hang; medium energy; stress the word \"solid\"; rising ending. A short breath (0.4 s) before it.\n5. \"Spraying two-thirds rubbing alcohol…\": firm and warm, the discovery told plainly, then exactly what to do; medium energy; stress the word \"two-thirds\"; falling ending. A short breath (0.7 s) before it.\n6. \"The ice clears right…\": lighter, trailing off, left unfinished; low energy; stress the word \"ice\"; falling ending. A short breath (0.3 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added.\n#### TRANSCRIPT\n",
+ "candidats": [
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I'd always grab boiling water and dump it right across my iced windshield.",
+    "That extreme temperature jump creates a thermal shock that snaps freezing glass in seconds.",
+    "Guess whether hot water cracks your windshield first or turns into a solid sheet?",
+    "Spraying two-thirds rubbing alcohol mixed with one-third water dissolves frost fast since alcohol freezes far below zero.",
+    "The ice clears right away before..."
+   ],
+   "forme": "prediction",
+   "forme_detectee": "prediction",
+   "echecs": [],
+   "avertissements": [
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 75,
+   "tour": 2,
+   "t_compris": 0.87,
+   "prediction": true
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "Pouring boiling water seems clever until you crack the windscreen from sudden thermal shock.",
+    "I used to scrape forever, but that didn't get me to work on time.",
+    "You can mix two-thirds rubbing alcohol with one-third water in a spray bottle instead.",
+    "Alcohol freezes way below zero, so it safely dissolves ice in seconds.",
+    "You'll see the frost vanish as soon as"
+   ],
+   "forme": "mythe",
+   "forme_detectee": "mythe",
+   "echecs": [],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mythe » : atout de classement, pas une condition",
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 73,
+   "tour": 2,
+   "t_compris": 0.87,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to spend solid minutes scraping my frosted windshield every single freezing morning.",
+    "That metal scraper scratches the glass while you're rushing to get out of the driveway.",
+    "Guess whether scraping ruins your view first or the ice just doesn't melt fast enough?",
+    "Spraying two-thirds rubbing alcohol and one-third water melts frost instantly because alcohol freezes way below zero.",
+    "It clears off cleanly right before..."
+   ],
+   "forme": "prediction",
+   "forme_detectee": "prediction",
+   "echecs": [],
+   "avertissements": [
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 77,
+   "tour": 2,
+   "t_compris": 0.87,
+   "prediction": true
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "Many people pour hot water, but I cracked my windshield from thermal shock doing that.",
+    "Standing outside scraping isn't fun when you're late on a freezing morning.",
+    "Keep a spray bottle with two-thirds rubbing alcohol and one-third water ready.",
+    "Isopropyl alcohol freezes way below zero, making the ice melt almost instantly.",
+    "Spray the glass, wipe it, and watch it clear when"
+   ],
+   "forme": "mythe",
+   "forme_detectee": "demo",
+   "echecs": [],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mythe » : atout de classement, pas une condition"
+   ],
+   "mots": 72,
+   "tour": 2,
+   "t_compris": 0.87,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to pour hot water on mine, but thermal shock can shatter cold glass.",
+    "Scraping forever just makes you late when you're rushing out early.",
+    "Instead, grab a spray bottle with two-thirds rubbing alcohol and one-third water.",
+    "Alcohol freezes far below zero, so it melts frost without any dangerous shock.",
+    "Spray it on, wait a few seconds, and wipe it away when"
+   ],
+   "forme": "mythe",
+   "forme_detectee": "mythe",
+   "echecs": [],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mythe » : atout de classement, pas une condition",
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 74,
+   "tour": 2,
+   "t_compris": 0.87,
+   "prediction": false
+  }
+ ],
+ "ecartes": [
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to dump hot water over my frozen windshield every single morning.",
+    "Severe thermal shock can easily crack cold glass before you even leave your driveway.",
+    "Guess whether hot water shatters the windshield first or refreezes into a thicker solid sheet?",
+    "Mixing two-thirds rubbing alcohol with one-third water melts ice instantly because alcohol freezes way below zero.",
+    "Just spray it on and wipe it away when..."
+   ],
+   "forme": "prediction",
+   "forme_detectee": "prediction",
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)",
+    "durée de voix estimée 30.9 s (repère : 27-30 s)"
+   ],
+   "mots": 78,
+   "tour": 1,
+   "t_compris": 0.87,
+   "prediction": true
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to sit in my driveway scraping ice for ten minutes every morning.",
+    "Heat shock from hot water actually expands freezing glass so fast that it instantly cracks.",
+    "Guess whether boiling water shatters the pane or refreezes into an even thicker solid layer?",
+    "Spraying two-thirds rubbing alcohol with one-third water dissolves frost fast since alcohol freezes far below zero.",
+    "A quick spray clears everything right before..."
+   ],
+   "forme": "prediction",
+   "forme_detectee": "prediction",
+   "echecs": [
+    "chiffre absent du pitch : « ten » (A5, exactitude)",
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)",
+    "durée de voix estimée 31.1 s (repère : 27-30 s)"
+   ],
+   "mots": 78,
+   "tour": 1,
+   "t_compris": 0.87,
+   "prediction": true
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "When I ran late, I used to pour hot water straight onto my frosted glass.",
+    "A drastic temperature jump creates thermal shock, snapping freezing windshields before ice even melts.",
+    "Guess whether hot water cracks your glass first or refreezes into a solid block?",
+    "Spraying two-thirds rubbing alcohol and one-third water dissolves ice safely since alcohol freezes way below zero.",
+    "The frost disappears in seconds right before..."
+   ],
+   "forme": "prediction",
+   "forme_detectee": "prediction",
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)",
+    "durée de voix estimée 30.9 s (repère : 27-30 s)"
+   ],
+   "mots": 77,
+   "tour": 1,
+   "t_compris": 0.87,
+   "prediction": true
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to pour hot water straight onto my frozen windshield when I was running late.",
+    "That sudden thermal shock can easily crack cold glass before you're even on the road.",
+    "Guess whether boiling water shatters your pane first or refreezes into a thicker solid sheet?",
+    "Spraying two-thirds rubbing alcohol with one-third water melts ice instantly because alcohol freezes way below zero.",
+    "Just mist it on and wipe it away before..."
+   ],
+   "forme": "prediction",
+   "forme_detectee": "prediction",
+   "echecs": [
+    "82 mots (recette : 65-80)"
+   ],
+   "avertissements": [
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)",
+    "durée de voix estimée 30.7 s (repère : 27-30 s)"
+   ],
+   "mots": 82,
+   "tour": 2,
+   "t_compris": 0.87,
+   "prediction": true
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "Most people scrape for ten minutes or pour hot water, but I cracked glass doing that.",
+    "Instead, mix two-thirds rubbing alcohol and one-third water together inside a handy spray bottle.",
+    "Alcohol freezes way below zero, so it instantly dissolves frost without causing a thermal shock.",
+    "Give it a quick spray, wait a few seconds, and wipe it away before"
+   ],
+   "forme": "mythe",
+   "forme_detectee": "inclassable",
+   "echecs": [
+    "chiffre absent du pitch : « ten » (A5, exactitude)",
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)",
+    "réponse « spray bottle » dite avant 10 s (phrase 3, ~9.1 s)"
+   ],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mythe » : atout de classement, pas une condition",
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 70,
+   "tour": 1,
+   "t_compris": 0.87,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to waste ten minutes scraping ice, thinking that was my only option.",
+    "Pouring hot water is worse because sudden thermal shock can easily crack cold glass.",
+    "I now fill a spray bottle with two-thirds rubbing alcohol and one-third water.",
+    "Isopropyl alcohol freezes well below zero, so it melts ice almost instantly.",
+    "Give it a spray and watch it melt away when"
+   ],
+   "forme": "mythe",
+   "forme_detectee": "inclassable",
+   "echecs": [
+    "chiffre absent du pitch : « ten » (A5, exactitude)",
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mythe » : atout de classement, pas une condition",
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 74,
+   "tour": 1,
+   "t_compris": 0.87,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "That frosted glass isn't going to budge with just your wipers.",
+    "I used to pour hot water on mine, but thermal shock can crack frozen glass.",
+    "Scraping for ten minutes gets you late, but there is a much faster trick.",
+    "Mix two-thirds rubbing alcohol and one-third water inside a spray bottle.",
+    "Alcohol freezes far below zero, so it melts frost instantly without damaging anything.",
+    "Spray the mixture, wait five seconds, and wipe it clean when"
+   ],
+   "forme": "mythe",
+   "forme_detectee": "mythe",
+   "echecs": [
+    "chiffre absent du pitch : « ten » (A5, exactitude)",
+    "chiffre absent du pitch : « five » (A5, exactitude)",
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mythe » : atout de classement, pas une condition",
+    "boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)"
+   ],
+   "mots": 75,
+   "tour": 1,
+   "t_compris": 0.87,
+   "prediction": false
+  }
+ ]
+}
