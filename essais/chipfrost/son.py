@@ -6,6 +6,8 @@ qui disparaît, la raclette). Provenance : episodes/en_ep145_chipfrost/sons.json
 
   node tools/rendu_html.mjs essais/chipfrost/film.html x --frames 0 --out /tmp/x --timeline essais/chipfrost/timeline.json
   python3 essais/chipfrost/son.py sortie.wav [voix.mp3]
+  Mixage final (crête vraie sous -1 dBTP, juge film du 10/12) :
+  ffmpeg -i muet.mp4 -i sortie.wav -c:v copy -af "volume=-1.5dB,alimiter=limit=0.85:level=false" -c:a aac -b:a 192k -shortest film.mp4
 """
 import sys, os
 import numpy as np
