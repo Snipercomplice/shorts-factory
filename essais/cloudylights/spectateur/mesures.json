@@ -28,10 +28,10 @@
    ]
   ],
   "coupes_0_3s": 0,
-  "mouvement_0_3s": 1.5,
+  "mouvement_0_3s": 1.6,
   "mouvement_film": 1.1,
-  "luminance_0s": 35.4,
-  "luminance_film": 46.5,
+  "luminance_0s": 35.8,
+  "luminance_film": 46.8,
   "texte_ecran_0s": [
    "NEWBULBS.",
    "STILLDIM",
@@ -43,17 +43,17 @@
     "aire_objet_pct": 18.3,
     "contraste": 58.4,
     "elements": 4,
-    "centre_dx": -0.04
+    "centre_dx": -0.03
    },
    "1s": {
     "aire_objet_pct": 38.0,
-    "contraste": 97.3,
+    "contraste": 99.1,
     "elements": 1,
     "centre_dx": 0.03
    },
    "2s": {
-    "aire_objet_pct": 34.4,
-    "contraste": 100.9,
+    "aire_objet_pct": 34.5,
+    "contraste": 98.6,
     "elements": 2,
     "centre_dx": 0.03
    }
@@ -731,8 +731,10 @@
  ],
  "coupes_s": [
   10.4,
+  13.9,
+  14.3,
   15.5,
-  16.0,
+  15.9,
   17.0,
   21.5
  ],
@@ -751,7 +753,7 @@
    "bas_interface": false,
    "y_pct": 19,
    "t0": 0.0,
-   "t1": 4.5
+   "t1": 4.0
   },
   {
    "texte": "I just put in brand-new bulbs,",
@@ -763,11 +765,27 @@
   },
   {
    "texte": "NEW",
-   "haut_pct": 2.2,
+   "haut_pct": 1.9,
    "bas_interface": false,
    "y_pct": 77,
    "t0": 0.0,
-   "t1": 7.5
+   "t1": 1.5
+  },
+  {
+   "texte": "NEWE",
+   "haut_pct": 2.2,
+   "bas_interface": false,
+   "y_pct": 77,
+   "t0": 1.5,
+   "t1": 2.0
+  },
+  {
+   "texte": "NEW",
+   "haut_pct": 2.1,
+   "bas_interface": false,
+   "y_pct": 78,
+   "t0": 2.0,
+   "t1": 10.5
   },
   {
    "texte": "and myheadlights",
@@ -786,6 +804,14 @@
    "t1": 4.5
   },
   {
+   "texte": "STLLDIM",
+   "haut_pct": 4.3,
+   "bas_interface": false,
+   "y_pct": 19,
+   "t0": 4.0,
+   "t1": 4.5
+  },
+  {
    "texte": "#4",
    "haut_pct": 2.8,
    "bas_interface": false,
@@ -799,35 +825,27 @@
    "bas_interface": false,
    "y_pct": 76,
    "t0": 5.0,
-   "t1": 8.0
+   "t1": 7.5
   },
   {
    "texte": "meant worn-out bulbs,",
-   "haut_pct": 2.6,
+   "haut_pct": 3.0,
    "bas_interface": false,
    "y_pct": 80,
    "t0": 5.0,
-   "t1": 8.0
-  },
-  {
-   "texte": "NEW",
-   "haut_pct": 3.6,
-   "bas_interface": false,
-   "y_pct": 69,
-   "t0": 8.0,
-   "t1": 10.5
+   "t1": 7.5
   },
   {
    "texte": "so I bought the good ones.",
    "haut_pct": 2.7,
    "bas_interface": false,
    "y_pct": 78,
-   "t0": 8.0,
+   "t0": 7.5,
    "t1": 9.0
   },
   {
-   "texte": "AAALABTEST,2018",
-   "haut_pct": 2.1,
+   "texte": "AAALAB TEST,2018",
+   "haut_pct": 2.4,
    "bas_interface": false,
    "y_pct": 16,
    "t0": 10.5,
@@ -898,7 +916,7 @@
    "t1": 22.5
   },
   {
-   "texte": "The plasticatethe rest",
+   "texte": "The plasticate the rest",
    "haut_pct": 3.5,
    "bas_interface": false,
    "y_pct": 78,
@@ -906,7 +924,7 @@
    "t1": 24.5
   },
   {
-   "texte": "so if thebulb",
+   "texte": "soifthebulb",
    "haut_pct": 2.9,
    "bas_interface": false,
    "y_pct": 61,
@@ -985,9 +1003,9 @@
   -10.9,
   -14.1,
   -11.9,
-  -19.5,
-  -12.9,
-  -14.0,
+  -19.4,
+  -13.0,
+  -14.2,
   -11.7,
   -12.9,
   -13.7,
@@ -1149,20 +1167,28 @@
    "sons": [
     [
      "Rain on surface",
-     0.22
+     0.21
     ]
    ]
   },
   {
-   "musique": 0.03,
+   "musique": 0.04,
    "sons": []
   },
   {
-   "musique": 0.03,
+   "musique": 0.02,
    "sons": [
     [
      "Rain on surface",
-     0.12
+     0.37
+    ],
+    [
+     "Rain",
+     0.18
+    ],
+    [
+     "Raindrop",
+     0.16
     ]
    ]
   },
@@ -1171,15 +1197,11 @@
    "sons": [
     [
      "Rain on surface",
-     0.5
+     0.32
     ],
     [
      "Rain",
-     0.34
-    ],
-    [
-     "Raindrop",
-     0.2
+     0.19
     ]
    ]
   },
@@ -1188,15 +1210,15 @@
    "sons": [
     [
      "Rain on surface",
-     0.4
+     0.35
     ],
     [
      "Rain",
-     0.23
+     0.19
     ],
     [
      "Raindrop",
-     0.22
+     0.19
     ]
    ]
   },
@@ -1205,7 +1227,7 @@
    "sons": [
     [
      "Crow",
-     0.59
+     0.57
     ],
     [
      "Caw",
@@ -1218,7 +1240,7 @@
    "sons": [
     [
      "Rain on surface",
-     0.17
+     0.19
     ],
     [
      "Rain",
@@ -1233,113 +1255,113 @@
  ],
  "image_par_s": {
   "luminance": [
-   47.6,
-   50.5,
+   48.3,
+   51.1,
    51.0,
-   51.2,
-   41.5,
-   42.1,
-   42.4,
-   42.3,
-   41.8,
-   41.1,
-   56.7,
-   67.5,
-   83.4,
-   137.2,
-   108.9,
-   97.1,
-   131.2,
-   50.7,
-   23.5,
-   25.9,
-   26.5,
-   51.5,
-   61.9,
-   61.2,
-   51.7,
+   51.9,
+   42.0,
+   42.5,
    42.8,
-   46.2,
-   43.1,
-   43.6,
-   44.3
+   42.7,
+   42.2,
+   41.5,
+   58.0,
+   69.4,
+   85.0,
+   135.6,
+   106.3,
+   94.3,
+   129.8,
+   51.3,
+   23.9,
+   26.4,
+   26.9,
+   52.0,
+   62.5,
+   61.9,
+   50.8,
+   43.3,
+   46.8,
+   43.8,
+   44.4,
+   45.0
   ],
   "saturation": [
-   20.7,
+   20.8,
    21.8,
-   22.0,
-   22.1,
-   19.1,
+   21.8,
+   22.2,
+   19.2,
    20.6,
    19.9,
-   20.0,
+   20.1,
    20.3,
    20.6,
-   15.3,
-   11.7,
-   13.9,
-   22.3,
-   19.4,
-   19.8,
-   25.0,
-   18.7,
+   15.2,
+   11.5,
+   13.7,
+   22.5,
+   20.2,
+   20.9,
+   25.3,
+   18.8,
    12.2,
    12.0,
    12.1,
    13.2,
    14.6,
    13.9,
-   14.9,
+   14.5,
    17.8,
-   19.5,
-   18.5,
-   19.3,
+   19.6,
+   18.6,
+   19.4,
    19.8
   ],
   "mouvement": [
    2.1,
-   0.8,
-   1.5,
+   0.9,
+   1.7,
    0.7,
-   6.2,
+   6.3,
    1.2,
    1.0,
    1.6,
    1.0,
    1.6,
-   6.8,
-   0.4,
-   8.3,
-   9.7,
-   12.2,
-   12.9,
+   7.0,
+   0.3,
+   8.2,
    9.9,
+   12.3,
+   12.9,
+   9.8,
    9.4,
    3.1,
    1.2,
    0.8,
    8.9,
    2.5,
-   4.6,
-   11.5,
+   4.7,
+   11.0,
    8.1,
    3.8,
    0.6,
-   0.3,
-   1.0
+   0.5,
+   0.8
   ]
  },
  "debit_syll_s": 4.3,
  "montage": {
-  "coupes": 5,
-  "coupes_par_10s": 1.7,
-  "plan_median_s": 4.8,
+  "coupes": 7,
+  "coupes_par_10s": 2.4,
+  "plan_median_s": 2.3,
   "plan_max_s": 10.4
  },
  "bande_son": {
   "part_musique": 0.1,
   "sons_hors_parole_par_10s": 5.1,
-  "plage_niveau_db": 7.4
+  "plage_niveau_db": 7.3
  },
  "contre_script": [
   {
