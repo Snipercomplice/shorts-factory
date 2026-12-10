@@ -1,0 +1,33 @@
+{
+ "fichier": "/tmp/claude-0/en_ep145_chipfrost_v5b.mp4",
+ "pic_s": 25.36,
+ "image": {
+  "luminance": {
+   "pic": 104.8,
+   "mediane": 87.2,
+   "ratio_mediane": 1.2,
+   "ratio_5s_avant": 1.16
+  },
+  "saturation": {
+   "pic": 54.1,
+   "mediane": 31.8,
+   "ratio_mediane": 1.7,
+   "ratio_5s_avant": 1.05
+  },
+  "mouvement": {
+   "pic": 3.5,
+   "mediane": 2.1,
+   "ratio_mediane": 1.68,
+   "ratio_5s_avant": 0.88
+  }
+ },
+ "alertes": [
+  "luminance ×1.2 sur la médiane (repère ≥ ×1.4) : le pic ne s'éclaire pas (pince : éclair ×1,66)",
+  "mouvement ×1.68 sur la médiane (repère ≥ ×15) : le plan ne change pas en entier (pince ×36)"
+ ],
+ "son": {
+  "sur_mediane_db": 5.8,
+  "sur_5s_avant_db": 6.2,
+  "lra": 2.6
+ }
+}

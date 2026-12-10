@@ -1,0 +1,399 @@
+<!doctype html>
+<!-- Reel « l'éclat au premier gel » (en_ep145_chipfrost), premier essai 100 % Muse (forme mystère, PR 700).
+     ÉTAT au 10/12/2026 : trois images clés pour la planche (« ok ép. » de h à 12:10), pas encore de film.
+     Le lieu : une allée de banlieue, la nuit du gel (ouverture), puis au petit jour (fin). Pas d'habitacle, pas de route de nuit (rien de l'ép. 144).
+     CLE=0 ouverture : gros plan sur le pare-brise givré, l'éclat en étoile (seul objet orange), le givre pousse en fougères,
+                       la fissure part de l'éclat et traverse (t règle l'avancée : 0 → 1,2 s).
+     CLE=1 temps fort : l'éclat vu en tranche, très gros : l'eau entrée dans l'entaille gèle, la glace prend plus de place,
+                       écarte le verre, et la fissure part du fond (Safelite : « the expansion of the ice forces the glass apart »).
+     CLE=2 fin       : au petit jour, le pare-brise givré vu de biais depuis la portière, fendu d'un bord à l'autre ; sur le
+                       capot givré, la seringue de résine et sa goutte, qui auraient suffi.
+     Sources : AAA Northeast (MIRA, 60 % / 80 %), Safelite, UAF Geophysical Institute (voir editorial/selection/2026-12-10_eclat_premier_gel_muse.md).
+     Images clés : node tools/rendu_html.mjs essais/chipfrost/film.html /tmp/x.mp4 --frames 1.1 --out essais/chipfrost/cles --set CLE=0
+     --set NOTXT=1 : sans le texte du hook (lecture à l'aveugle). -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+const NOTXT = !!window.NOTXT, CLE = +(window.CLE || 0);
+const calque = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const sur = (c, f) => { const g0 = g; g = c.getContext('2d'); f(); g = g0; };
+const ICE = '#dfeaf6';
+
+// ------------------------------------------------------------------ fissure : une ligne brisée déterministe, avec rameaux
+function trace(x0, y0, ang, len, seed, pas = 16) {
+  const pts = [[x0, y0]]; let x = x0, y = y0, a = ang;
+  for (let d = 0; d < len; d += pas) { a += (rnd(seed + d * 0.37) - 0.5) * 0.55; a += (ang - a) * 0.18; x += Math.cos(a) * pas; y += Math.sin(a) * pas; pts.push([x, y]); }
+  return pts;
+}
+function dessineFissure(pts, k, w, col, glint) {     // k : part de la ligne déjà ouverte (0..1)
+  const n = Math.min(pts.length, Math.max(1, Math.floor(pts.length * k))); if (k <= 0) return;
+  g.save(); g.lineJoin = 'miter'; g.lineCap = 'round';
+  g.strokeStyle = 'rgba(10,18,30,0.55)'; g.lineWidth = w + 3; g.beginPath(); g.moveTo(pts[0][0] + 2, pts[0][1] + 2); for (let i = 1; i < n; i++) g.lineTo(pts[i][0] + 2, pts[i][1] + 2); g.stroke();
+  g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < n; i++) g.lineTo(...pts[i]); g.stroke();
+  if (glint) { g.globalCompositeOperation = 'lighter'; g.strokeStyle = glint; g.lineWidth = w * 0.45; g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < n; i++) g.lineTo(pts[i][0] - 1, pts[i][1] - 1); g.stroke(); }
+  const [hx, hy] = pts[n - 1];                       // la pointe qui avance : une étincelle de lumière froide
+  if (k < 1) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(hx, hy, 0, 40, [[0, 'rgba(240,250,255,0.95)'], [1, 'rgba(200,225,255,0)']]); g.fillRect(hx - 40, hy - 40, 80, 80); }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ givre en fougères (dessiné une fois par graine)
+function fougere(x, y, a, l, w, n, s) {
+  const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l;
+  g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
+  if (n <= 0) return;
+  const pas = 5;
+  for (let i = 1; i <= pas; i++) {                  // barbes de chaque côté, comme une plume de givre
+    const u = i / (pas + 1), bx = x + (x2 - x) * u, by = y + (y2 - y) * u, bl = l * 0.42 * (1 - u * 0.6);
+    fougere(bx, by, a - 0.95, bl, w * 0.6, n - 1, s + i * 3);
+    fougere(bx, by, a + 0.95, bl, w * 0.6, n - 1, s + i * 7);
+  }
+  fougere(x2, y2, a + (rnd(s) - 0.5) * 0.5, l * 0.72, w * 0.8, n - 1, s + 11);
+}
+let GIVRE = null;
+function givre() {
+  if (GIVRE) return GIVRE;
+  GIVRE = calque(1080, 1920);
+  sur(GIVRE, () => {
+    g.strokeStyle = 'rgba(232,242,252,0.5)'; g.lineCap = 'round';
+    const graines = [[-20, 300, 0.35], [-30, 900, 0.1], [-10, 1500, -0.3], [1100, 420, Math.PI - 0.3], [1100, 1100, Math.PI + 0.15], [1090, 1700, Math.PI + 0.45], [300, 1960, -1.4], [760, 1960, -1.75], [520, -30, 1.55]];
+    graines.forEach(([x, y, a], i) => fougere(x, y, a, 230 + 60 * rnd(i), 4.2, 3, i * 31));
+    g.fillStyle = 'rgba(236,244,252,0.05)'; for (let i = 0; i < 900; i++) g.fillRect(rnd(i * 2) * 1080, rnd(i * 2 + 1) * 1920, 3, 3);   // poudre de givre
+  });
+  return GIVRE;
+}
+function eclat(x, y, s, braise) {                     // l'éclat en étoile : centre écrasé irrégulier, jambes de longueurs inégales ; braise = lueur orange discrète
+  g.save(); g.translate(x, y); g.scale(s, s);
+  if (braise > 0) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(0, 0, 6, 80, [[0, `rgba(255,107,26,${0.45 * braise})`], [1, 'rgba(255,107,26,0)']]); g.fillRect(-80, -80, 160, 160); g.globalCompositeOperation = 'source-over'; }
+  g.fillStyle = 'rgba(235,242,250,0.85)'; g.beginPath();
+  for (let i = 0; i < 11; i++) { const a = i / 11 * TAU, r = 9 + 9 * rnd(i + 21); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill();   // le verre écrasé, blanc laiteux
+  g.strokeStyle = ORANGE; g.lineWidth = 2; g.stroke();
+  g.strokeStyle = 'rgba(245,250,255,0.95)'; g.lineCap = 'round';
+  for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + 0.7 * rnd(i), l = 20 + 24 * rnd(i + 5); g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(Math.cos(a) * 12, Math.sin(a) * 12); g.lineTo(Math.cos(a + 0.12) * l * 0.55, Math.sin(a + 0.12) * l * 0.55); g.lineTo(Math.cos(a) * l, Math.sin(a) * l); g.stroke(); }
+  g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.arc(-4, -3, 3.5, 0, TAU); g.fill();
+  g.restore();
+}
+
+// ------------------------------------------------------------------ CLE 0 : l'ouverture
+const CX = 470, CY = 1010;
+const F1 = trace(CX + 26, CY - 4, -0.12, 720, 3), F2 = trace(CX - 26, CY + 6, Math.PI + 0.18, 560, 17);
+function ouverture(t, p) {
+  p = p || { givre: 0.55 + 0.45 * ss(0, 1.0, t), f1: ss(0.35, 1.15, t), f2: ss(0.55, 1.2, t), choc: 0.35, hook: true };
+  // ce qu'on voit à travers le verre : le ciel d'aube reflété, le lampadaire ambré, le toit de la maison d'en face
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#050b18'], [0.45, '#0e1d36'], [0.75, '#1c3150'], [1, '#2a3f5e']]); g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'lighter';
+  g.fillStyle = rad(860, 360, 0, 520, [[0, 'rgba(255,170,90,0.42)'], [0.3, 'rgba(255,150,70,0.14)'], [1, 'rgba(255,150,70,0)']]); g.fillRect(300, 0, 780, 900);
+  g.globalCompositeOperation = 'source-over';
+  g.save(); g.filter = 'blur(10px)'; g.fillStyle = '#0a1324';
+  g.beginPath(); g.moveTo(-40, 1260); g.lineTo(260, 1060); g.lineTo(600, 1260); g.lineTo(600, 1920); g.lineTo(-40, 1920); g.fill();
+  g.fillRect(560, 1300, 600, 700); g.restore();
+  // reflet en biais sur le verre
+  g.fillStyle = lin(0, 0, 1080, 1920, [[0, 'rgba(255,255,255,0)'], [0.3, 'rgba(210,228,255,0.10)'], [0.36, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, 0, 1080, 1920);
+  // le givre pousse depuis les bords
+  const k = p.givre;
+  if (p.pousse !== undefined && p.pousse < 1) {        // le givre pousse depuis les bords : masque de disques qui grandissent
+    g.save(); g.beginPath();
+    [[-20, 300], [-30, 900], [-10, 1500], [1100, 420], [1100, 1100], [1090, 1700], [300, 1960], [760, 1960], [520, -30]].forEach(([x, y], i) => { g.moveTo(x, y); g.arc(x, y, 120 + 700 * ss(0.1 * (i % 3), 1, p.pousse), 0, TAU); });
+    g.clip(); g.drawImage(givre(), 0, 0); g.restore();
+  } else { g.save(); g.globalAlpha = k; g.drawImage(givre(), 0, 0); g.restore(); }
+  if (p.flocons) for (let i = 0; i < 60; i++) {         // quelques flocons qui tombent devant le verre
+    const x = (rnd(i * 5) * 1080 + 30 * Math.sin(t * 0.8 + i)) % 1080, y = (rnd(i * 5 + 1) * 1920 + t * (60 + 80 * rnd(i))) % 1920, r = 2 + 4 * rnd(i + 7);
+    g.fillStyle = `rgba(235,244,255,${0.35 + 0.4 * rnd(i + 2)})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  g.fillStyle = rad(CX, CY, 260, 900, [[0, 'rgba(220,234,248,0)'], [1, `rgba(220,234,248,${0.18 * k})`]]); g.fillRect(0, 0, 1080, 1920);
+  // l'éclat, puis la fissure qui part et traverse
+  dessineFissure(F1, p.f1, 6, 'rgba(236,246,255,0.92)', 'rgba(255,255,255,0.5)');
+  dessineFissure(F2, p.f2, 5, 'rgba(236,246,255,0.85)', 'rgba(255,255,255,0.4)');
+  eclat(CX, CY, 2.2 + 0.04 * jolt(t, p.choc, 1, 30, 6), 1);
+  // le bas du pare-brise : joint noir, essuie-glace couché, bord du capot givré
+  g.fillStyle = '#05080e'; g.beginPath(); g.moveTo(0, 1600); g.quadraticCurveTo(540, 1560, 1080, 1600); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.save(); g.translate(120, 1585); g.rotate(-0.07); g.fillStyle = '#0d1118'; g.fillRect(0, -14, 760, 26); g.fillStyle = '#2a313c'; g.fillRect(0, -16, 760, 5);
+  g.fillStyle = 'rgba(230,240,252,0.6)'; for (let x = 0; x < 760; x += 9) g.fillRect(x, -19, 6, 4 + 3 * rnd(x)); g.restore();
+  g.fillStyle = lin(0, 1700, 0, 1920, [[0, '#b9c2cf'], [1, '#6c7584']]); g.beginPath(); g.moveTo(0, 1740); g.quadraticCurveTo(540, 1700, 1080, 1740); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.fillStyle = rad(540, 980, 560, 1220, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); g.fillRect(0, 0, 1080, 1920);
+  if (p.hook) hook(t);
+}
+function hook(t) {
+  if (NOTXT) return;
+  const a = 1 - ss(3.6, 4.0, t);
+  g.save(); g.fillStyle = lin(0, 120, 0, 470, [[0, 'rgba(4,8,16,0)'], [0.4, `rgba(4,8,16,${0.5 * a})`], [1, 'rgba(4,8,16,0)']]); g.fillRect(0, 120, 1080, 350); g.restore();
+  txt('6 MONTHS.', 540, 252, 112, CREAM, a, 900);
+  txt('1 NIGHT.', 540, 378, 112, ORANGE, a, 900);
+}
+
+// ------------------------------------------------------------------ CLE 1 : la coupe du verre
+function coupe(t, p) {
+  p = p || { W: 1, F: ss(0.3, 0.75, t), O: 26 * ss(0.6, 1.1, t), k: ss(0.5, 0.95, t), fk: ss(0.7, 1.2, t) };                                   // le pare-brise coupé net, l'éclat en tranche : l'eau dedans devient glace et écarte le verre
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#040a16'], [1, '#0b1628']]); g.fillRect(0, 0, 1080, 1920);
+  // repère : en haut, la surface du pare-brise givré vue de biais, l'éclat en étoile, l'essuie-glace ; elle plonge dans la coupe
+  const Y = 820, H = 300, M = 26;                      // haut du verre, épaisseur d'une feuille, film plastique entre les deux
+  g.fillStyle = lin(0, 300, 0, Y, [[0, '#0e1d36'], [1, '#2d4a70']]); g.beginPath(); g.moveTo(-60, 380); g.lineTo(1140, 380); g.lineTo(1080, Y); g.lineTo(0, Y); g.fill();
+  g.save(); g.beginPath(); g.moveTo(-60, 380); g.lineTo(1140, 380); g.lineTo(1080, Y); g.lineTo(0, Y); g.clip(); g.globalAlpha = 0.8; g.drawImage(givre(), 0, -300, 1080, 1600); g.restore();
+  g.save(); g.translate(150, 470); g.rotate(-0.03); g.fillStyle = '#05080e'; g.fillRect(0, -10, 820, 20); g.restore();               // essuie-glace
+  g.save(); g.translate(540, Y - 70); g.scale(1, 0.4); eclat(0, 0, 2.2, 0.8); g.restore();
+  // la tranche : verre teinté vert sur la coupe (comme le bord d'un vrai pare-brise), film plastique sombre, verre
+  const O = p.O, F = p.F;
+  const V = [[540 - 130 - O, Y], [540 - O * 0.3, Y + 240], [540 + O * 0.3, Y + 240], [540 + 130 + O, Y]];
+  g.save(); g.beginPath(); g.rect(0, Y, 1080, 2 * H + M); g.moveTo(...V[0]); V.forEach(p => g.lineTo(...p)); g.closePath(); g.clip('evenodd');
+  g.fillStyle = lin(0, Y, 0, Y + H, [[0, '#4f8f7c'], [1, '#2c6656']]); g.fillRect(0, Y, 1080, H);
+  g.fillStyle = '#1a1f26'; g.fillRect(0, Y + H, 1080, M);
+  g.fillStyle = lin(0, Y + H + M, 0, Y + 2 * H + M, [[0, '#3f7f6c'], [1, '#22584a']]); g.fillRect(0, Y + H + M, 1080, H);
+  g.fillStyle = 'rgba(200,255,235,0.25)'; g.fillRect(0, Y, 1080, 6); g.fillRect(0, Y + H + M, 1080, 4);
+  g.restore();
+  g.strokeStyle = 'rgba(210,255,240,0.6)'; g.lineWidth = 3; g.beginPath(); V.forEach(p => g.lineTo(...p)); g.stroke();
+  // dans l'entaille : l'eau bleue, puis la glace blanche à facettes qui gonfle et dépasse
+  g.save(); g.beginPath(); g.moveTo(V[0][0] - 40, Y - 60); V.forEach(p => g.lineTo(...p)); g.lineTo(V[3][0] + 40, Y - 60); g.closePath(); g.clip();
+  const wy = Y + 60 - 100 * F, wl = Y + 240 - 180 * p.W;
+  g.fillStyle = `rgba(40,120,235,${0.95 * (1 - F)})`; g.fillRect(0, wl, 1080, 400);
+  if (F > 0) {
+    g.fillStyle = `rgba(250,253,255,${F})`; g.fillRect(0, wy, 1080, 500);
+    g.strokeStyle = `rgba(120,170,220,${F})`; g.lineWidth = 4;
+    for (let i = 0; i < 16; i++) { const x = 540 + (rnd(i) - 0.5) * 240, y = wy + 30 + rnd(i + 4) * 200, r = 24 + 14 * rnd(i + 8); g.beginPath(); for (let j = 0; j < 6; j++) g.lineTo(x + Math.cos(j / 6 * TAU) * r, y + Math.sin(j / 6 * TAU) * r); g.closePath(); g.stroke(); }
+  }
+  g.restore();
+  // la glace pousse : flèches orange qui écartent les parois
+  const k = p.k;
+  g.fillStyle = `rgba(255,107,26,${k})`;
+  [-1, 1].forEach(d => { const x = 540 + d * (100 + 50 * k), y = Y + 90; g.beginPath(); g.moveTo(x + d * 90, y); g.lineTo(x + d * 30, y - 44); g.lineTo(x + d * 30, y + 44); g.closePath(); g.fill(); g.fillRect(Math.min(x, x + d * 34), y - 16, 34, 32); });
+  // la fissure part du fond du V et court dans la feuille de dehors ; le film plastique l'arrête
+  const fk = p.fk;
+  dessineFissure(trace(540, Y + 240, Math.PI / 2, 40, 41, 8), fk, 6, 'rgba(255,255,255,0.95)', 'rgba(255,255,255,0.5)');
+  dessineFissure(trace(536, Y + 250, Math.PI + 0.08, 300, 43, 10), fk, 5, 'rgba(255,255,255,0.9)');
+  dessineFissure(trace(544, Y + 250, -0.08, 320, 45, 10), fk, 5, 'rgba(255,255,255,0.9)');
+  g.fillStyle = rad(540, 960, 520, 1180, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.5)']]); g.fillRect(0, 0, 1080, 1920);
+}
+
+// ------------------------------------------------------------------ CLE 2 : la fin, la voiture dans l'allée
+function fin(t) {                                     // au petit jour : le pare-brise vu du côté conducteur, givré, fendu d'un bord à l'autre ; la résine sur le capot
+  // le ciel du matin à travers et au-dessus
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0d1a33'], [0.3, '#34507a'], [0.48, '#c79a7a'], [0.52, '#1a2234'], [1, '#141a24']]); g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(760, 900, 0, 620, [[0, 'rgba(255,180,110,0.45)'], [1, 'rgba(255,180,110,0)']]); g.fillRect(140, 300, 940, 1200); g.globalCompositeOperation = 'source-over';
+  g.fillStyle = '#0a1222'; g.beginPath(); g.moveTo(0, 990); g.lineTo(0, 860); g.lineTo(150, 770); g.lineTo(300, 860); g.lineTo(300, 990); g.fill(); g.fillRect(760, 850, 320, 140);
+  g.fillStyle = 'rgba(236,178,96,0.8)'; g.fillRect(80, 890, 40, 48);
+  // montant gauche et cadre : on est debout à côté de la portière, le pare-brise en grand, de biais
+  const vitre = () => { g.beginPath(); g.moveTo(150, 330); g.quadraticCurveTo(70, 330, 64, 420); g.quadraticCurveTo(30, 900, 24, 1200); g.quadraticCurveTo(22, 1290, 110, 1292);
+    g.lineTo(1100, 1336); g.lineTo(1100, 520); g.quadraticCurveTo(600, 380, 150, 330); g.closePath(); };
+  g.fillStyle = lin(0, 330, 0, 1300, [[0, '#2a3c5a'], [0.6, '#6d7d98'], [1, '#9aa5b8']]); vitre(); g.fill();
+  g.save(); vitre(); g.clip();
+  g.fillStyle = '#121822'; g.beginPath(); g.moveTo(0, 1180); g.quadraticCurveTo(500, 1120, 1100, 1190); g.lineTo(1100, 1400); g.lineTo(0, 1400); g.fill();   // le tableau de bord, derrière le verre
+  g.fillStyle = '#05070b'; for (let x = 160; x < 1000; x += 34) g.fillRect(x, 1206 + (x - 160) * 0.02, 20, 8);                   // grille du dégivrage
+  g.beginPath(); g.ellipse(330, 1150, 120, 40, 0, Math.PI, TAU); g.fillStyle = '#0c1018'; g.fill();                          // casquette du compteur
+  g.globalAlpha = 0.85; g.drawImage(givre(), 0, 200, 1080, 1300); g.globalAlpha = 1;                                      // le givre de la nuit
+  g.fillStyle = 'rgba(225,235,248,0.22)'; g.fillRect(0, 300, 1080, 1100);
+  const F = trace(300, 820, -0.05, 900, 3, 14), G = trace(270, 826, Math.PI + 0.25, 360, 17, 12);
+  dessineFissure(F, 1, 6, 'rgba(250,253,255,0.98)', 'rgba(255,255,255,0.5)'); dessineFissure(G, 1, 5, 'rgba(250,253,255,0.95)');
+  g.restore();
+  eclat(285, 822, 1.6, 0.9);
+  g.strokeStyle = '#0a0d12'; g.lineWidth = 34; g.lineJoin = 'round'; vitre(); g.stroke();                                  // joint
+  g.fillStyle = '#d2c9b6'; g.beginPath(); g.moveTo(0, 0); g.lineTo(150, 0); g.quadraticCurveTo(80, 200, 52, 420); g.quadraticCurveTo(18, 900, 10, 1300); g.lineTo(0, 1300); g.fill();   // montant courbe, couleur carrosserie
+  g.fillStyle = 'rgba(244,248,255,0.5)'; g.fillRect(0, 0, 40, 1300);
+  // le rétroviseur, sur son bras, à gauche
+  g.fillStyle = '#d2c9b6'; g.fillRect(0, 1060, 70, 30);
+  g.fillStyle = lin(0, 960, 0, 1160, [[0, '#e0d8c6'], [1, '#9a917f']]); g.beginPath(); g.roundRect(-60, 960, 150, 190, 40); g.fill();
+  g.fillStyle = 'rgba(244,248,255,0.6)'; g.beginPath(); g.roundRect(-50, 966, 130, 30, 14); g.fill();
+  // le capot givré, crème, en bas ; l'essuie-glace couché
+  g.fillStyle = lin(0, 1290, 0, 1920, [[0, '#d8d0be'], [1, '#8f8676']]); g.beginPath(); g.moveTo(0, 1300); g.lineTo(1080, 1340); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.fillStyle = 'rgba(244,248,255,0.55)'; for (let i = 0; i < 500; i++) g.fillRect(rnd(i * 3) * 1080, 1320 + rnd(i * 3 + 1) * 600, 3 + 4 * rnd(i), 2);
+  [[150, 1290, -0.16, 560], [600, 1310, -0.16, 470]].forEach(([x, y, a, l]) => { g.save(); g.translate(x, y); g.rotate(a);           // deux balais d'essuie-glace, couchés, givrés
+    g.fillStyle = '#0d1118'; g.fillRect(0, -10, l, 18); g.fillStyle = '#2a313c'; g.fillRect(0, -12, l, 4); g.fillStyle = 'rgba(232,242,252,0.7)'; for (let i = 0; i < l; i += 10) g.fillRect(i, -16, 7, 4 + 3 * rnd(i + x)); g.restore(); });
+  g.fillStyle = 'rgba(30,26,22,0.35)'; g.beginPath(); g.moveTo(0, 1318); g.quadraticCurveTo(540, 1346, 1080, 1358); g.lineTo(1080, 1370); g.quadraticCurveTo(540, 1360, 0, 1332); g.fill();   // pli du bord du capot
+  // la petite seringue de résine, posée sur le capot, grosse et lisible : piston, corps transparent, résine orange, embout
+  if (!FILM) {                                         // en film, ni seringue ni sachet : ils gêneraient les sous-titres ; la résine a son plan à elle
+  g.save(); g.translate(660, 1395); g.rotate(-0.12); g.scale(0.85, 0.85);
+  g.fillStyle = 'rgba(0,0,0,0.3)'; g.beginPath(); g.ellipse(10, 46, 250, 22, 0, 0, TAU); g.fill();
+  g.fillStyle = '#e9ecef'; g.fillRect(-250, -50, 30, 100); g.fillRect(-220, -10, 70, 20);                                  // poussoir et tige
+  g.fillStyle = 'rgba(240,245,250,0.9)'; g.beginPath(); g.roundRect(-150, -34, 280, 68, 10); g.fill();
+  g.fillStyle = ORANGE; g.beginPath(); g.roundRect(-60, -24, 180, 48, 8); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.6)'; g.fillRect(-140, -26, 260, 8);
+  g.font = '900 34px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#12233a'; g.fillText('RESIN', 30, 2);
+  g.fillStyle = '#cfd4da'; g.beginPath(); g.moveTo(130, -16); g.lineTo(210, -6); g.lineTo(210, 6); g.lineTo(130, 16); g.fill();     // embout
+  g.fillStyle = ORANGE; g.beginPath(); g.arc(222, 0, 9, 0, TAU); g.fill();                                                  // la goutte qui aurait suffi
+  g.restore();
+  g.save(); g.translate(230, 1400); g.rotate(0.12);                                                                           // le sachet du kit de réparation
+  g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-150, 70, 310, 20);
+  g.fillStyle = '#1d2b44'; g.beginPath(); g.roundRect(-150, -90, 300, 170, 14); g.fill();
+  g.fillStyle = ORANGE; g.fillRect(-150, -90, 300, 34);
+  g.save(); g.translate(0, 18); eclat(0, 0, 1.1, 0); g.restore();
+  g.restore();
+  }
+  g.fillStyle = rad(540, 1000, 560, 1220, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.5)']]); g.fillRect(0, 0, 1080, 1920);
+}
+
+// ------------------------------------------------------------------ LE FILM v3 (sans CLE) : plan de reprise de Muse (issue 698), prise 2 v3
+// Minutage mot à mot : essais/chipfrost/mots_v3.json (faster-whisper sur prises_v3/prise2.mp3), recopié ici.
+const FILM = window.CLE === undefined;
+const MOTS_KORE = [["All", 0.0, 0.22], ["summer,", 0.22, 0.5], ["this", 0.82, 1.02], ["chip", 1.02, 1.26], ["didn't", 1.26, 1.54], ["move.", 1.54, 1.78], ["One", 2.22, 2.52], ["frosty", 2.52, 3.14], ["night,", 3.14, 3.32], ["it", 3.68, 3.88], ["ran", 3.88, 4.5], ["across", 4.5, 5.16], ["my", 5.16, 5.48], ["windshield.", 5.48, 5.66], ["No", 6.6, 6.86], ["rock", 6.86, 7.16], ["hit", 7.16, 7.38], ["it,", 7.38, 7.5], ["no", 7.68, 7.78], ["scraper", 7.78, 8.6], ["touched", 8.6, 8.82], ["it.", 8.82, 9.12], ["So", 9.22, 9.32], ["what", 9.32, 9.58], ["broke", 9.58, 9.84], ["it?", 9.84, 10.1], ["Below", 10.96, 11.28], ["freezing,", 11.28, 11.56], ["a", 11.68, 11.9], ["chip", 11.9, 11.98], ["is", 11.98, 12.16], ["60%", 12.16, 12.98], ["more", 12.98, 13.24], ["likely", 13.24, 13.42], ["to", 13.42, 13.66], ["crack,", 13.66, 13.84], ["says", 14.2, 14.26], ["a", 14.26, 14.44], ["study", 14.44, 14.66], ["AAA", 14.66, 15.04], ["quotes.", 15.04, 15.16], ["Here's", 15.88, 15.98], ["why:", 15.98, 16.12], ["water", 16.46, 17.12], ["had", 17.12, 17.54], ["gotten", 17.54, 17.7], ["into", 17.7, 17.96], ["the", 17.96, 18.08], ["chip", 18.08, 18.28], ["and", 18.28, 18.58], ["that", 18.58, 18.74], ["night", 18.74, 18.9], ["it", 18.9, 19.04], ["froze.", 19.04, 19.2], ["Ice", 20.0, 20.0], ["needs", 20.0, 20.4], ["more", 20.4, 20.68], ["room", 20.68, 20.86], ["than", 20.86, 21.04], ["water,", 21.04, 21.22], ["so", 21.42, 21.58], ["it", 21.58, 21.92], ["pried", 21.92, 22.88], ["the", 22.88, 23.04], ["glass", 23.04, 23.22], ["open", 23.22, 23.58], ["from", 23.58, 23.84], ["inside", 23.84, 24.06], ["the", 24.06, 24.32], ["chip.", 24.32, 24.46], ["A", 25.32, 25.34], ["drop", 25.34, 25.46], ["of", 25.46, 25.98], ["resin", 25.98, 25.98], ["would've", 25.98, 26.42], ["sealed", 26.42, 26.58], ["it.", 26.58, 26.82], ["Check", 27.42, 27.62], ["your", 27.62, 27.78], ["windshield", 27.78, 27.92], ["tonight.", 27.92, 28.28], ["Is", 28.72, 28.96], ["there", 28.96, 29.08], ["a", 29.08, 29.16], ["chip?", 29.16, 29.26]];
+// voix d'homme (h 10/12 14:53 « essaie une voix d'homme ») : Charon ralenti à 0,95 et « A drop of resin… » à 0,76 (juge voix 10/12 15:04), pauses allongées (pari 1,04 s, avant la résine 0,80 s) : essais/chipfrost/montage_charon.py ; phrase de la résine reprise à part et recollée (essais/chipfrost/recolle_resine.py) ; minutage faster-whisper
+const MOTS_CHARON = [["All", 0.0, 0.17], ["summer,", 0.17, 0.44], ["this", 0.61, 0.72], ["chip", 0.72, 0.97], ["didn't", 0.97, 1.35], ["move.", 1.35, 1.58], ["One", 2.04, 2.29], ["frosty", 2.29, 2.8], ["night,", 2.8, 2.95], ["it", 3.22, 3.45], ["ran", 3.45, 3.89], ["across", 3.89, 4.44], ["my", 4.44, 4.78], ["windshield.", 4.78, 4.97], ["No", 5.83, 5.98], ["rock", 5.98, 6.27], ["hit", 6.27, 6.51], ["it,", 6.51, 6.61], ["no", 6.69, 6.78], ["scraper", 6.78, 7.18], ["touched", 7.18, 7.41], ["it.", 7.41, 7.68], ["So", 7.79, 7.94], ["what", 7.94, 8.34], ["broke", 8.34, 8.69], ["it?", 8.69, 8.95], ["Below", 10.03, 10.37], ["freezing,", 10.37, 10.58], ["a", 10.64, 10.91], ["chip", 10.91, 11.02], ["is", 11.02, 11.23], ["60%", 11.23, 11.52], ["more", 12.01, 12.24], ["likely", 12.24, 12.43], ["to", 12.43, 12.7], ["crack,", 12.7, 12.91], ["says", 13.19, 13.27], ["a", 13.27, 13.38], ["study", 13.38, 13.57], ["AAA", 13.57, 13.88], ["quotes.", 14.03, 14.11], ["Here's", 15.08, 15.27], ["why:", 15.27, 15.42], ["water", 16.28, 16.28], ["had", 16.28, 16.45], ["gotten", 16.45, 16.62], ["into", 16.62, 16.96], ["the", 16.96, 17.25], ["chip", 17.25, 17.44], ["and", 17.63, 17.69], ["that", 17.69, 17.84], ["night", 17.84, 18.05], ["it", 18.05, 18.2], ["froze.", 18.2, 18.47], ["Ice", 19.27, 19.44], ["needs", 19.44, 19.8], ["more", 19.8, 20.13], ["room", 20.13, 20.34], ["than", 20.34, 20.53], ["water,", 20.53, 20.79], ["so", 20.93, 21.08], ["it", 21.08, 21.19], ["pried", 21.19, 21.84], ["the", 21.84, 21.92], ["glass", 21.92, 22.09], ["open", 22.09, 22.41], ["from", 22.41, 22.66], ["inside", 22.66, 22.91], ["the", 22.91, 23.4], ["chip.", 23.4, 23.57], ["A", 24.66, 24.74], ["drop", 24.74, 25.22], ["of", 25.22, 25.54], ["resin", 25.54, 25.86], ["would've", 25.86, 26.4], ["sealed", 26.4, 26.64], ["it.", 26.64, 26.8], ["Check", 27.57, 27.76], ["your", 27.76, 27.91], ["windshield", 27.91, 28.04], ["tonight.", 28.04, 28.37], ["Is", 28.75, 28.86], ["there", 28.86, 28.92], ["a", 28.92, 28.96], ["chip?", 28.96, 29.11]];
+// voix plus âgée, plus calme, plus « leader » (h 10/12 15:19) : Gacrux et Alnilam (gemini-2.5-flash-preview-tts), montées par essais/chipfrost/monte_voix.py
+const MOTS_GACRUX = [["All", 0.0, 0.4], ["summer,", 0.4, 0.8], ["this", 1.28, 1.42], ["chip", 1.42, 1.76], ["didn't", 1.76, 2.14], ["move.", 2.14, 2.36], ["One", 2.9, 3.06], ["frosty", 3.06, 3.68], ["night,", 3.68, 3.92], ["it", 4.3, 4.4], ["ran", 4.4, 4.64], ["across", 4.64, 5.04], ["my", 5.04, 5.28], ["windshield.", 5.28, 5.54], ["No", 6.26, 6.34], ["rock", 6.34, 6.66], ["hit", 6.66, 6.96], ["it,", 6.96, 7.1], ["no", 7.36, 7.58], ["scraper", 7.58, 8.04], ["touched", 8.04, 8.24], ["it.", 8.24, 8.56], ["So", 8.96, 9.1], ["what", 9.1, 9.28], ["broke", 9.28, 9.46], ["it?", 9.46, 9.7], ["Below", 10.58, 10.84], ["freezing,", 10.84, 11.3], ["a", 11.38, 11.86], ["chip", 11.86, 12.1], ["is", 12.1, 12.44], ["60%", 12.44, 12.7], ["more", 13.24, 13.52], ["likely", 13.52, 13.76], ["to", 13.76, 14.1], ["crack,", 14.1, 14.34], ["says", 14.98, 15.0], ["a", 15.0, 15.16], ["study", 15.16, 15.38], ["AAA", 15.82, 15.86], ["quotes.", 15.86, 16.2], ["Here's", 16.82, 17.08], ["why:", 17.08, 17.26], ["water", 18.14, 18.14], ["had", 18.14, 18.42], ["gotten", 18.42, 18.62], ["into", 18.62, 18.9], ["the", 18.9, 19.06], ["chip", 19.06, 19.28], ["and", 19.72, 19.8], ["that", 19.8, 19.94], ["night", 19.94, 20.24], ["it", 20.5, 20.56], ["froze.", 20.56, 20.74], ["Ice", 21.44, 21.5], ["needs", 21.5, 21.86], ["more", 21.86, 22.22], ["room", 22.22, 22.54], ["than", 22.54, 22.76], ["water,", 22.76, 23.04], ["so", 23.48, 23.68], ["it", 23.68, 23.8], ["pried", 23.8, 24.24], ["the", 24.24, 24.32], ["glass", 24.32, 24.52], ["open", 24.52, 24.86], ["from", 24.86, 25.16], ["inside", 25.16, 25.44], ["the", 25.44, 25.72], ["chip.", 25.72, 25.94], ["A", 26.38, 26.46], ["drop", 26.46, 26.62], ["of", 26.62, 26.86], ["resin", 26.86, 27.06], ["would've", 27.06, 27.44], ["sealed", 27.44, 27.62], ["it.", 27.62, 27.86], ["Check", 28.14, 28.34], ["your", 28.34, 28.5], ["windshield", 28.5, 28.72], ["tonight.", 28.72, 29.16], ["Is", 29.16, 29.64], ["there", 29.64, 29.78], ["a", 29.78, 29.9], ["chip?", 29.9, 30.04]];
+const MOTS_ALNILAM = [["All", 0.0, 0.24], ["summer,", 0.24, 0.58], ["this", 0.96, 1.16], ["chip", 1.16, 1.44], ["didn't", 1.44, 1.8], ["move.", 1.8, 2.02], ["One", 2.72, 2.72], ["frosty", 2.72, 3.38], ["night,", 3.38, 3.6], ["it", 3.94, 4.08], ["ran", 4.08, 4.28], ["across", 4.28, 4.62], ["my", 4.62, 4.88], ["windshield.", 4.88, 5.08], ["No", 5.76, 5.86], ["rock", 5.86, 6.16], ["hit", 6.16, 6.46], ["it,", 6.46, 6.58], ["no", 6.86, 7.08], ["scraper", 7.08, 7.62], ["touched", 7.62, 7.8], ["it.", 7.8, 8.08], ["So", 8.48, 8.56], ["what", 8.56, 8.72], ["broke", 8.72, 8.9], ["it?", 8.9, 9.1], ["Below", 10.06, 10.4], ["freezing,", 10.4, 10.74], ["a", 11.2, 11.32], ["chip", 11.32, 11.5], ["is", 11.5, 11.72], ["60%", 11.72, 12.0], ["more", 12.5, 12.74], ["likely", 12.74, 12.96], ["to", 12.96, 13.26], ["crack,", 13.26, 13.46], ["says", 14.04, 14.06], ["a", 14.06, 14.26], ["study", 14.26, 14.46], ["AAA", 14.82, 14.9], ["quotes.", 15.06, 15.18], ["Here's", 15.88, 16.12], ["why:", 16.12, 16.32], ["water", 17.12, 17.12], ["had", 17.12, 17.34], ["gotten", 17.34, 17.54], ["into", 17.54, 17.82], ["the", 17.82, 18.0], ["chip", 18.0, 18.2], ["and", 18.6, 18.76], ["that", 18.76, 18.92], ["night", 18.92, 19.2], ["it", 19.58, 19.7], ["froze.", 19.7, 19.88], ["Ice", 20.6, 20.64], ["needs", 20.64, 20.98], ["more", 20.98, 21.36], ["room", 21.36, 21.62], ["than", 21.62, 21.94], ["water,", 21.94, 22.2], ["so", 22.56, 22.78], ["it", 22.78, 22.88], ["pried", 22.88, 23.32], ["the", 23.32, 23.4], ["glass", 23.4, 23.6], ["open", 23.6, 23.88], ["from", 23.88, 24.2], ["inside", 24.2, 24.4], ["the", 24.4, 24.84], ["chip.", 24.84, 25.02], ["A", 25.42, 25.54], ["drop", 25.54, 25.74], ["of", 25.74, 26.0], ["resin", 26.0, 26.2], ["would've", 26.2, 26.74], ["sealed", 26.74, 26.92], ["it.", 26.92, 27.18], ["Check", 27.18, 27.64], ["your", 27.64, 27.84], ["windshield", 27.84, 28.0], ["tonight.", 28.0, 28.5], ["Is", 28.98, 29.0], ["there", 29.0, 29.12], ["a", 29.12, 29.24], ["chip?", 29.24, 29.4]];
+// v5, narration en partition (plan de Muse collé par h 10/12 15:31, voix Kore d'origine, h 15:29 « retourne a l'originale ») :
+// 74 mots, prise Kore (gemini-2.5-flash-preview-tts) montée par essais/chipfrost/monte_v5.py puis essais/chipfrost/recolle_v5.py (L6 « One drop of resin », h 15:43) ; sous-titres « tonight. » / « Is » ; c'est le film par défaut
+const MOTS_V5 = [["All", 0.0, 0.32], ["summer,", 0.32, 0.7], ["this", 1.18, 1.42], ["chip", 1.42, 1.82], ["didn't", 1.82, 2.26], ["move.", 2.26, 2.54], ["One", 3.14, 3.34], ["frosty", 3.34, 4.12], ["night,", 4.12, 4.42], ["it", 4.54, 5.02], ["ran", 5.02, 5.32], ["across", 5.32, 5.8], ["my", 5.8, 6.06], ["windshield.", 6.06, 6.22], ["I", 7.0, 7.08], ["found", 7.08, 7.34], ["it", 7.34, 7.64], ["like", 7.64, 7.92], ["this.", 7.92, 8.22], ["Was", 8.92, 9.02], ["it", 9.02, 9.2], ["a", 9.2, 9.26], ["rock?", 9.26, 9.54], ["Was", 10.04, 10.12], ["it", 10.12, 10.3], ["a", 10.3, 10.4], ["scraper?", 10.4, 10.84], ["Below", 11.74, 12.14], ["freezing,", 12.14, 12.54], ["a", 12.96, 13.04], ["chip", 13.04, 13.2], ["is", 13.2, 13.4], ["60%", 13.4, 13.66], ["more", 14.24, 14.48], ["likely", 14.48, 14.7], ["to", 14.7, 14.96], ["crack,", 14.96, 15.16], ["says", 15.84, 15.86], ["a", 15.86, 16.02], ["study", 16.02, 16.24], ["AAA", 16.58, 16.64], ["quotes.", 16.64, 17.16], ["Look", 17.72, 17.76], ["closer.", 17.76, 18.0], ["That", 19.4, 19.42], ["night,", 19.42, 19.76], ["it", 20.02, 20.08], ["froze.", 20.08, 20.3], ["Ice", 21.08, 21.14], ["takes", 21.14, 21.48], ["more", 21.48, 21.78], ["room.", 21.78, 22.08], ["So", 22.48, 22.72], ["it", 22.72, 22.84], ["cracks.", 22.84, 23.0], ["Could", 23.88, 24.02], ["I", 24.02, 24.2], ["have", 24.2, 24.36], ["stopped", 24.36, 24.66], ["it?", 24.66, 25.02], ["One", 25.36, 25.54], ["drop", 25.54, 25.96], ["of", 25.96, 26.26], ["resin", 26.26, 26.5], ["would've", 26.5, 26.96], ["sealed", 26.96, 27.14], ["it.", 27.14, 27.5], ["Check", 27.5, 28.0], ["your", 28.0, 28.16], ["windshield", 28.16, 28.32], ["tonight.", 28.32, 28.82], ["Is", 29.36, 29.46], ["there", 29.46, 29.6], ["a", 29.6, 29.72], ["chip?", 29.72, 29.86]];
+const VOIX = window.VOIX || 'v5', V5 = VOIX === 'v5', MOTS = { v5: MOTS_V5, charon: MOTS_CHARON, gacrux: MOTS_GACRUX, alnilam: MOTS_ALNILAM }[VOIX] || MOTS_KORE;
+const at = w => { const m = MOTS.find(x => x[0].toLowerCase().startsWith(w)); return m ? m[1] : 0; };
+const atN = (w, n) => MOTS.filter(x => x[0].toLowerCase().startsWith(w))[n][1];
+const fin_ = (w, n = 0) => MOTS.filter(x => x[0] === w)[n][2], CH = VOIX !== 'kore';
+const T0 = V5 ? null : { ran: at('ran'), raton: CH ? fin_('windshield.') + 0.38 : 5.1, rock: at('rock'), scraper: at('scraper'), pari: atN('so', 0), q: CH ? fin_('it?') + 0.05 : 10.1, chiffre: at('below'), soixante: at('60%'),
+            why: at("here's"), water: at('water'), froze: at('froze'), ice: at('ice'), pried: at('pried'), open: at('open'), silence: CH ? fin_('chip.') + 0.15 : 24.46, resin: at('resin'),
+            sealed: at('sealed'), check: at('check'), fin: CH ? fin_('chip?') : 29.26 };
+const debut_ = w => MOTS.find(x => x[0] === w)[1];
+const T = !V5 ? T0 : { ran: at('ran'), raton: fin_('windshield.') + 0.3, rock: fin_('rock?') - 0.1, scraper: fin_('scraper?') - 0.1,
+  rS: fin_('scraper?') + 0.1, sS: fin_('scraper?') + 0.5,                                 // les deux revers tombent dans la pause de prédiction : l'image répond, pas la voix
+  chiffre: debut_('Below'), soixante: at('60%'), why: debut_('Look') - 0.25, water: fin_('closer.') - 0.1, froze: debut_('froze.'),
+  ice: debut_('Ice'), pried: debut_('room.') - 0.1, open: debut_('cracks.'), silence: debut_('Could') - 0.1, resin: MOTS.filter(x => x[0] === 'One')[1][1] + 0.3,
+  sealed: debut_('sealed'), check: debut_('Check'), fin: fin_('chip?') };
+T.pari = T.chiffre; T.q = T.chiffre;                                                          // v5 : plus de gros plan « ? » : la pause sert aux revers de patte
+const DUR = FILM ? (CH ? Math.round((T.fin + 1.14) * 30) / 30 : 30.4) : 3; window.DUR = DUR;   // v5 : CH est vrai (voix ≠ kore v3)
+const CLES = ['chip', 'rock?', 'scraper?', 'froze.', 'cracks.', 'drop', 'rock', 'scraper', '60%', 'water', 'froze.', 'pried', 'resin', 'tonight.', 'chip?', 'chip.'];
+function sousTitres(t) {                              // mot à mot : un bloc de 1 à 4 mots ; chaque mot apparaît quand la voix le dit ; mot-clé orange
+  if (NOTXT) return;
+  const blocs = []; let cur = [];
+  MOTS.forEach((m, i) => { cur.push(m); const nx = MOTS[i + 1], vide = /^(the|a|an|of|my|to|is|it|in|and|so|no|this|your|would've)$/i.test(m[0]);                       // un mot vide ne reste jamais seul
+    const court = nx && /^[a-z']{1,3}[.,?:!]$/i.test(nx[0]);                                                                         // « it. » rejoint le bloc d'avant
+    const fin = /[.,?:!]$/.test(m[0]) || (cur.length >= 2 && !vide && !court) || cur.length === 3 || (nx && nx[1] - m[2] > 0.3); if (fin) { blocs.push(cur); cur = []; } });
+  if (cur.length) blocs.push(cur);
+  const b = blocs.find((bl, k) => t >= bl[0][1] - 0.02 && t < (blocs[k + 1] ? Math.min(blocs[k + 1][0][1] - 0.02, bl[bl.length - 1][2] + 1.0) : bl[bl.length - 1][2] + 1.2));
+  if (!b) return;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '900 80px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const vis = b.filter(m => t >= m[1] - 0.02), txts = b.map(m => m[0]), ws = txts.map(x => g.measureText(x + ' ').width), W0 = ws.reduce((p, c) => p + c, 0);
+  let x = 540 - W0 / 2; const y = 1450;
+  g.fillStyle = 'rgba(8,12,22,0.55)'; g.beginPath(); g.roundRect(x - 26, y - 52, W0 + 30, 104, 30); g.fill();
+  g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 14;
+  b.forEach((m, i) => { if (t >= m[1] - 0.02) { const k = ss(m[1] - 0.02, m[1] + 0.1, t); g.fillStyle = CLES.includes(m[0].toLowerCase()) ? ORANGE : '#ffffff';
+      g.save(); g.translate(x, y + 10 * (1 - k)); g.globalAlpha = 0.3 + 0.7 * k; g.fillText(m[0], 0, 0); g.restore(); } x += ws[i]; });
+  g.restore();
+}
+function caillou(t, x, y, a) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y);
+  g.fillStyle = '#7a6650'; g.beginPath(); for (let i = 0; i < 9; i++) { const r = 34 + 10 * rnd(i + 3); g.lineTo(Math.cos(i / 9 * TAU) * r, Math.sin(i / 9 * TAU) * r * 0.8); } g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.3)'; g.beginPath(); g.ellipse(-10, -10, 12, 7, -0.4, 0, TAU); g.fill(); g.restore();
+}
+function raclette(x, y, a, r) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(r);
+  g.fillStyle = '#1f6fd1'; g.beginPath(); g.roundRect(-30, -170, 60, 220, 22); g.fill();
+  g.fillStyle = '#e8eef5'; g.beginPath(); g.roundRect(-110, 40, 220, 34, 6); g.fill(); g.restore();
+}
+function thermometre(x, y, v, a) {
+  if (a < 0.01) return; g.save(); g.globalAlpha = a; g.translate(x, y);
+  g.fillStyle = 'rgba(8,14,26,0.82)'; g.beginPath(); g.roundRect(-70, -330, 140, 520, 60); g.fill();
+  g.fillStyle = '#d8e2ee'; g.beginPath(); g.roundRect(-18, -290, 36, 400, 18); g.fill(); g.beginPath(); g.arc(0, 140, 42, 0, TAU); g.fill();
+  const h = lerp(300, 40, v), col = v > 0.62 ? '#7fc2ff' : '#ff8a4c';
+  g.fillStyle = col; g.beginPath(); g.roundRect(-10, 120 - h, 20, h + 20, 10); g.fill(); g.beginPath(); g.arc(0, 140, 32, 0, TAU); g.fill();
+  g.fillStyle = '#ffffff'; g.fillRect(-46, 120 - 140, 92, 6);
+  g.font = '900 40px Inter, Arial, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText('0°', -54, 120 - 137);
+  for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(18, -260 + i * 40, 14, 3); } g.restore();
+}
+const pop = (t, t0, d = 0.35) => { const u = cl((t - t0) / d); return u <= 0 ? 0 : 1 + 0.15 * Math.sin(u * Math.PI) * (1 - u) * 2 - (u < 1 ? (1 - u) * (1 - u) : 0); };   // entrée avec dépassement
+function zoomVers(z, cx, cy, f) { if (z >= 1) { cx = Math.min(Math.max(cx, 540 / z), 1080 - 540 / z); cy = Math.min(Math.max(cy, 960 / z), 1920 - 960 / z); }   // le décor couvre toujours le cadre : jamais de bord noir
+  g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-cx, -cy); f(); g.restore(); }
+function ratonMatin(t, x, y, pose) { g.save(); standing(x, y, { s: 1.35, ...pose }); g.restore(); }
+function goutte(t) {                                  // ce qui aurait suffi : l'éclat d'avant la nuit, en lumière d'été ; la goutte tombe, l'éclat se scelle
+  const u = t - T.resin + 0.6;
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#3a2c1c'], [0.5, '#7a5a34'], [1, '#2a2016']]); g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = lin(0, 0, 1080, 1920, [[0, 'rgba(255,220,160,0.15)'], [1, 'rgba(255,220,160,0)']]); g.fillRect(0, 0, 1080, 1920);
+  const sc = 1 - 0.7 * ss(T.sealed, T.sealed + 0.6, t);
+  const zg = 1 + 0.12 * ss(T.resin - 0.6, T.check, t); g.save(); g.translate(540, 960); g.scale(4 * zg, 4 * zg); g.rotate(0.03 * Math.sin(t * 1.3)); eclat(0, 0, 1, sc); g.restore();   // poussée lente sur l'éclat : la goutte n'attend jamais sur une image figée
+  if (t > T.sealed) { g.fillStyle = `rgba(255,150,60,${0.55 * ss(T.sealed, T.sealed + 0.4, t)})`; g.beginPath(); g.ellipse(540, 960, 110, 100, 0, 0, TAU); g.fill(); }   // la résine remplit l'éclat
+  const sx = 540, sy = lerp(-200, 560, ss(0, 0.5, u));                                                                                   // la seringue descend
+  g.save(); g.translate(sx + 40, sy - 120); g.rotate(Math.PI / 2 - 0.1);
+  g.fillStyle = 'rgba(240,245,250,0.92)'; g.beginPath(); g.roundRect(-150, -34, 280, 68, 10); g.fill(); g.fillStyle = ORANGE; g.beginPath(); g.roundRect(-60, -24, 180, 48, 8); g.fill();
+  g.font = '900 34px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#12233a'; g.fillText('RESIN', 30, 2);
+  g.fillStyle = '#cfd4da'; g.beginPath(); g.moveTo(130, -16); g.lineTo(210, -6); g.lineTo(210, 6); g.lineTo(130, 16); g.fill(); g.restore();
+  const dt = T.sealed - 0.35, gy = t < dt ? 790 : lerp(790, 950, ss(dt, T.sealed, t));                                                     // la goutte : accélère, s'écrase
+  if (t < T.sealed + 0.05) { const sq = t > T.sealed - 0.05 ? 1.5 : 1; g.fillStyle = ORANGE; g.beginPath(); g.ellipse(sx, gy, 16 * sq, 20 / sq, 0, 0, TAU); g.fill(); }
+  g.fillStyle = 'rgba(255,240,210,0.18)'; g.fillRect(0, 0, 1080, 1920);
+}
+function film(t) {
+  const fl = (t0, d = 0.25, c = '255,255,255', a = 0.85) => { if (t >= t0 && t < t0 + d) { g.fillStyle = `rgba(${c},${a * (1 - (t - t0) / d)})`; g.fillRect(0, 0, 1080, 1920); } };
+  if (t < T.raton) {                                 // 1. la nuit : le givre pousse, l'éclat pulse ; la fissure court sur « ran »
+    const z = lerp(1.0, 1.22, ss(0, T.ran, t)) + 0.03 * jolt(t, T.ran, 1, 30, 5);   // la poussée lente vers l'éclat : rien n'est figé avant la fissure
+    zoomVers(z, 470, 1010, () => ouverture(t, { givre: 1, pousse: ss(0, 3.2, t), flocons: true, f1: ss(T.ran, T.ran + 0.9, t) * (1 + 0.04 * Math.sin(ss(T.ran + 0.9, T.ran + 1.2, t) * Math.PI)), f2: ss(T.ran + 0.2, T.ran + 1.1, t), choc: T.ran, hook: false }));
+    hook(t);
+  } else if (t < T.pari) {                           // 2. le matin : le raton monte dans le cadre, découvre la fissure ; caillou et raclette arrivent, il les écarte d'un revers de patte
+    const u = t - T.raton;
+    zoomVers(lerp(1.08, 1.0, ss(0, 1.2, u)) + 0.07 * ss(1.2, T.pari - T.raton, u), 520, 900, () => fin(t));   // la caméra continue d'avancer : aucun plan figé
+    const RX = 830, RY = lerp(1560, 1140, ss(0, 0.55, u)) + 8 * jolt(t, T.raton + 0.55, 1, 12, 6);
+    let pose = { lookX: -16, lookY: -8, tilt: -0.12, headDx: -14, mouth: 'o', mouthO: 0.5, ears: 0.1 };          // il cherche des yeux en haut à gauche : la fissure
+    pose = ratonErreur(u - 0.55, pose);
+    const rA = T.rock - 0.55, rL = T.rock - 0.15, rS = T.rS ?? T.rock + 0.25, rG = rS + 0.2;                         // caillou : tombe, rebondit, revers, s'envole
+    const sA = T.scraper - 0.55, sL = T.scraper - 0.15, sS = T.sS ?? T.scraper + 0.45, sG = sS + 0.2;              // raclette : glisse, s'arrête, revers, repart
+    if (t > rL - 0.2 && t < sL - 0.2) pose = { ...pose, lookX: -14, lookY: 8, tilt: 0.08, headDx: -8, browUp: ss(rL, rL + 0.3, t), worry: 0.3, mouth: 'flat' };
+    if (t >= sL - 0.2) pose = { ...pose, lookX: -16, lookY: 10, tilt: 0.12, headDx: -12, browUp: 0, worry: 0, brow: 0.6 * ss(sL, sL + 0.3, t), mouth: 'flat' };
+    if (V5) { const tf = debut_('found'), tw = debut_('Was'); if (t > tf - 0.1 && t < tw) pose = ratonRegard(t - tf + 0.1, { ...pose, mouth: 'flat', worry: 0.5 }); }   // « I found it like this » : il te regarde
+    if (t > T.pari - 0.35) pose = ratonRegard(t - T.pari + 0.35, pose);
+    ratonMatin(t, RX, RY, pose);
+    if (t > rA && t < rG + 0.6) { const f = ss(rA, rL, t), b = 40 * Math.sin(Math.PI * ss(rL, rL + 0.25, t)) * (t > rL ? 1 : 0), fly = ss(rG - 0.05, rG + 0.5, t);
+      const x = 560 - 900 * fly, y = (t < rL ? lerp(-100, 1190, f * f) : 1190 - b) - 500 * fly + 700 * fly * fly;
+      g.save(); g.translate(x, y); g.rotate(fly * 6 + f * 1.5); g.scale(1.5, 1.5); caillou(t, 0, 0, 1); g.restore(); }
+    if (t > sA && t < sG + 0.6) { const f = ss(sA, sL, t), go = ss(sG - 0.05, sG + 0.45, t);
+      raclette(lerp(-260, 430, f) - 900 * go * go, 1150 + 30 * go, 1, -1.3 + 0.1 * Math.sin(Math.PI * ss(sL, sL + 0.3, t)) - 0.8 * go); }
+    const sh = [RX - 150, RY + 330], rest = [RX - 120, RY + 520];                                                   // le bras : sort de la manche, frappe, revient
+    const sw = (a, b, c) => ss(a, b, t) * (1 - ss(c, c + 0.3, t));
+    const k1 = sw(rS, rG, rG + 0.05), k2 = sw(sS, sG, sG + 0.05);
+    if (k1 > 0.01 || k2 > 0.01) { const tg = k1 > k2 ? [560 + 40, 1190] : [430 + 60, 1170], k = Math.max(k1, k2);
+      const pw = [lerp(rest[0], tg[0], k), lerp(rest[1], tg[1], k)]; sleeve(sh, [pw[0] + 30, pw[1] + 20], '#4d6f8c'); handPaw(pw[0], pw[1], 2.3);
+      if (k > 0.8) { g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 6; g.lineCap = 'round'; for (const d of [-30, 0, 30]) { g.beginPath(); g.moveTo(pw[0] + 70, pw[1] + d); g.lineTo(pw[0] + 130, pw[1] + d * 1.4); g.stroke(); } } }   // traits de vitesse au revers
+    fl(T.raton, 0.2, '255,240,225', 0.7);
+  } else if (t < T.chiffre) {                        // 3. le pari : gros plan sur l'éclat, « ? », 1 s de silence où seul l'éclat respire
+    const u = t - T.pari;
+    zoomVers(lerp(2.6, 2.9, ss(0, 0.5, u)), 285, 822, () => fin(t));
+    const pk = pop(t, T.q, 0.3);
+    if (!NOTXT && pk > 0) { g.save(); g.translate(540, 640); g.scale(pk, pk); g.font = '900 300px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 30; g.fillStyle = ORANGE; g.fillText('?', 0, 0); g.restore(); }
+    fl(T.pari, 0.15);
+  } else if (t < T.why) {                            // 4. l'indice : retour à la nuit ; le thermomètre plonge sous zéro ; « 60 % » atterrit
+    const u = t - T.chiffre;
+    zoomVers(1.15 + 0.7 * ss(0, 4.5, u), 480, 1010, () => ouverture(t, { givre: 1, pousse: 0.35 + 0.65 * ss(0.2, 4.2, u), flocons: true, f1: 0, f2: 0, choc: -9, hook: false }));
+    g.fillStyle = `rgba(4,8,18,${0.35 * ss(0, 0.4, u)})`; g.fillRect(0, 0, 1080, 1920);
+    thermometre(lerp(1300, 860, ss(0, 0.35, u)), 760, ss(0.1, T.soixante - T.chiffre, u) * 0.8 + 0.2 * ss(2, 4.5, u), 1);
+    const sk = pop(t, T.soixante, 0.35);
+    if (!NOTXT && sk > 0) { g.save(); g.translate(420, 640); g.scale(sk, sk); g.font = '900 170px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 24; g.fillStyle = ORANGE; g.fillText('60%', 0, 0); g.restore(); }
+    fl(T.chiffre, 0.15);
+  } else if (t < T.silence) {                        // 5. la cause, en quatre étapes, cadrée serré et en travelling vers le bas
+    const u = t - T.why;
+    const p = { W: ss(T.water - 0.1, T.water + 1.3, t), F: ss(T.froze - 0.2, T.froze + 0.7, t), O: 26 * ss(T.pried, T.pried + 0.9, t),
+                k: ss(T.ice, T.ice + 0.5, t), fk: ss(T.open, T.open + 1.1, t) };
+    const z = lerp(3.0, 1.85, ss(0, 0.6, u)) + 0.15 * ss(T.water, T.froze, t) - 0.15 * ss(T.ice, T.pried, t) + 0.03 * jolt(t, T.open, 1, 30, 5);   // on plonge dans le verre, plein cadre, puis on suit l'eau, la glace, la fissure
+    zoomVers(z, lerp(560, 540, ss(0, 0.6, u)), lerp(800, 900, ss(0, 0.6, u)) + 110 * ss(T.ice, T.open + 0.8, t), () => coupe(t, p));
+    if (V5 && !NOTXT) {                                                                         // v5 : l'image porte le mécanisme, une étiquette nomme ce qu'on voit (2 textes au plus avec le sous-titre)
+      const lab = (txt, col, a) => { if (a < 0.01) return; g.save(); g.globalAlpha = a; g.font = '900 96px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 20; g.fillStyle = col; g.fillText(txt, 540, 300); g.restore(); };
+      lab('WATER', '#4aa3ff', ss(T.water, T.water + 0.3, t) * (1 - ss(T.froze - 0.2, T.froze + 0.1, t)));
+      lab('ICE', '#ffffff', ss(T.froze - 0.1, T.froze + 0.2, t) * (1 - ss(T.open + 0.6, T.open + 0.9, t)));
+    }
+  } else if (t < T.resin - 0.6) {                    // 6. silence : le pare-brise fendu, immobile, le raton regarde le spectateur
+    const u = t - T.silence;
+    zoomVers(lerp(1.3, 1.38, ss(0, T.resin - 0.6 - T.silence, u)), 620, 860, () => fin(t));                            // cadre neuf : serré sur la fissure
+    const pg = { lookX: 16, lookY: -10, tilt: 0.14, headDx: 12, worry: 0.8, mouth: 'flat', ears: 0.25 };
+    g.save(); standing(260, lerp(1230, 1180, ss(0, 0.5, u)), ratonRegard(u - 0.55, pg)); g.restore();
+  } else if (t < T.check) {                          // 7. ce qui aurait suffi : la goutte de résine, en lumière d'été
+    goutte(t); fl(T.resin - 0.6, 0.2, '255,230,190', 0.8);
+  } else {                                           // 8. la fin qui ouvre : le pare-brise, le raton regarde le spectateur, tenue
+    const u = t - T.check;
+    zoomVers(lerp(1.22, 1.32, ss(0, DUR - T.check, u)), 470, 900, () => fin(t));   // cx ≥ 540/z : le décor couvre toujours le bord gauche                                 // cadre neuf, poussée lente jusqu'à la dernière image
+    const tIs = atN('is', 1), nod = Math.sin(Math.PI * ss(tIs, tIs + 0.5, t));
+    ratonMatin(t, 560, lerp(1400, 1120, ss(0, 0.25, u)) + 14 * nod, ratonRegard(u - 0.1, { tilt: 0.1 * nod - 0.06, headDy: 10 * nod, lookX: -10, browUp: 0.8 * ss(T.check + 0.3, T.check + 0.7, t), mouth: 'smile' }));
+  }
+  sousTitres(t);
+}
+window.draw = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, 1080, 1920);
+  if (FILM) film(t); else [ouverture, coupe, fin][CLE](t);
+};
+window.timeline = () => ({ events: [
+  { name: 'texte_hook', type: 'texte_hook', t: 0, fin: 4.0, zone: 'haut', texte: '6 MONTHS. 1 NIGHT.' },
+  { name: 'fissure', t: T.ran }, { name: 'matin', t: T.raton }, { name: 'caillou', t: T.rock - 0.15 }, { name: 'caillou_tombe', t: V5 ? T.rS + 0.2 : T.rock + 0.5 },
+  { name: 'raclette', t: T.scraper - 0.15 }, { name: 'raclette_tombe', t: V5 ? T.sS + 0.2 : T.scraper + 0.7 }, { name: 'whoosh', t: T.pari }, { name: 'pause_pari', t: V5 ? fin_('scraper?') : T.q, fin: T.chiffre },
+  { name: 'nuit', t: T.chiffre }, { name: 'soixante', t: T.soixante }, { name: 'plongee', t: T.why }, { name: 'eau', t: T.water }, { name: 'gel', t: T.froze },
+  { name: 'pousse', t: T.pried }, { name: 'fissure2', t: T.open }, { name: 'silence', t: T.silence, fin: T.resin - 0.6 }, { name: 'goutte', t: T.sealed },
+  { name: 'fin', t: T.check }, { name: 'duree', t: DUR },
+  ...(V5 ? [                                         // repères de structure lus par le verrou (R10, R14, R26) : seconde du mot qui porte chaque moment
+    { name: 'relance1', t: debut_('rock?') }, { name: 'pause_prediction', t: fin_('scraper?'), fin: debut_('Below') },
+    { name: 'relance2', t: debut_('Could') }, { name: 'raton_regard', t: debut_('found') - 0.1 }, { name: 'raton_regard', t: T.silence + 0.55 },
+    { name: 'payoff', t: MOTS.filter(x => x[0] === 'One')[1][1] }, { name: 'raton_regard', t: T.check + 0.1 },
+    { name: 'ouverture', t: debut_('Is') }] : [])] });
+</script></body></html>

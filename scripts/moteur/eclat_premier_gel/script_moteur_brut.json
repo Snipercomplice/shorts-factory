@@ -1,0 +1,162 @@
+{
+ "id": "eclat_premier_gel",
+ "lang": "en",
+ "voice_style": "moteur",
+ "moteur": {
+  "modele": "gemini-3.5-flash-lite",
+  "pitch": "scripts/moteur/pitchs/eclat_premier_gel.json"
+ },
+ "forme": "mystere",
+ "forme_detectee": "inclassable",
+ "cibles_voix": {
+  "plage_2s_st_min": 10,
+  "attaque": "dès la 1re syllabe"
+ },
+ "lines": [
+  {
+   "key": "hook",
+   "text": "One frosty night, this chip ran across my windshield. All summer, it didn't move.",
+   "ton": {
+    "emotion": "amused disbelief, a little outraged for the listener",
+    "eveil": "haut",
+    "pause_avant_s": 0,
+    "fin": "descendante",
+    "appui": "across"
+   }
+  },
+  {
+   "key": "developpement",
+   "text": "You figure an old crack that survived months of heat won't care about a little ice.",
+   "ton": {
+    "emotion": "plain and curious, showing a friend how it works",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "crack"
+   }
+  },
+  {
+   "key": "reveal",
+   "text": "Outside contracts from the cold, while your defroster bakes the inside glass.",
+   "ton": {
+    "emotion": "closer and quieter, almost confidential, the discovery",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "defroster"
+   }
+  },
+  {
+   "key": "developpement",
+   "text": "The edge takes all the tension until the pane finally snaps.",
+   "ton": {
+    "emotion": "plain and curious, showing a friend how it works",
+    "eveil": "moyen",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "tension"
+   }
+  },
+  {
+   "key": "ouverture",
+   "text": "That sudden split happens every time it ran across",
+   "ton": {
+    "emotion": "warm, an open ending: a promise or a question",
+    "eveil": "bas",
+    "pause_avant_s": 0.3,
+    "fin": "descendante",
+    "appui": "across"
+   }
+  }
+ ],
+ "direction": "# AUDIO PROFILE\nA young American woman, late twenties, with a bright, clear, light female voice and a lively, expressive pitch, talking to one close friend. Keep her voice clearly feminine throughout: never deep, never husky, never a man's voice.\n## THE SCENE\nBlue dawn in a suburban driveway. Frost ferns grow across a windshield with a star-shaped chip; a crack runs out of the chip and across the glass.\n### DIRECTOR'S NOTES\nStyle: a real person talking, never a presenter, never an ad, never a sales voice. The first sentence starts on its very first syllable, no slow lead-in, with a wide, lively melody: a clear rise on the key word, a clear fall at the end. After that, each sentence as follows:\n1. \"One frosty night, this…\": amused disbelief, a little outraged for the listener; high energy; stress the word \"across\"; falling ending.\n2. \"You figure an old…\": plain and curious, showing a friend how it works; medium energy; stress the word \"crack\"; falling ending. A short breath (0.3 s) before it.\n3. \"Outside contracts from the…\": closer and quieter, almost confidential, the discovery; low energy; stress the word \"defroster\"; falling ending. A short breath (0.3 s) before it.\n4. \"The edge takes all…\": plain and curious, showing a friend how it works; medium energy; stress the word \"tension\"; falling ending. A short breath (0.3 s) before it.\n5. \"That sudden split happens…\": warm, an open ending: a promise or a question; low energy; stress the word \"across\"; falling ending. A short breath (0.3 s) before it.\nPace: natural speaking speed, small breaths between sentences. Read only the transcript, word for word, nothing added.\n#### TRANSCRIPT\n",
+ "candidats": [
+  {
+   "lignes": [
+    "One frosty night, this chip ran across my windshield. All summer, it didn't move.",
+    "You figure an old crack that survived months of heat won't care about a little ice.",
+    "Outside contracts from the cold, while your defroster bakes the inside glass.",
+    "The edge takes all the tension until the pane finally snaps.",
+    "That sudden split happens every time it ran across"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "inclassable",
+   "echecs": [],
+   "avertissements": [
+    "62 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition"
+   ],
+   "mots": 62,
+   "tour": 1,
+   "t_compris": 1.6,
+   "prediction": false
+  }
+ ],
+ "ecartes": [
+  {
+   "lignes": [
+    "One frosty night, this chip ran across my windshield. All summer, it didn't move.",
+    "I thought a small star in the glass would just stay put when temperatures dropped.",
+    "Then the heater blasted warm air inside while the outside froze solid.",
+    "That temperature clash puts heavy stress right on the old damage.",
+    "It splits clean across because it ran across"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "inclassable",
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "60 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition"
+   ],
+   "mots": 60,
+   "tour": 1,
+   "t_compris": 1.6,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "One frosty night, this chip ran across my windshield. All summer, it didn't move.",
+    "I used to ignore tiny glass stars until the first freezing morning proved me wrong.",
+    "The outer layer shrinks in the chill while your heater pushes hot air inside.",
+    "That sharp contrast focuses all the pressure right on the weak spot.",
+    "A tiny little repair turns into a brand new pane because it ran across"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "enjeu",
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition"
+   ],
+   "mots": 69,
+   "tour": 1,
+   "t_compris": 1.6,
+   "prediction": false
+  },
+  {
+   "lignes": [
+    "One frosty night, this chip ran across my windshield. All summer, it didn't move.",
+    "Anyone would trust a chip that sat quietly through months of warm weather.",
+    "Freezing air shrinks the outer glass while your cabin heater warms the inside.",
+    "The interface snaps under that stress and sends a fracture shooting across.",
+    "That expensive replacement starts right where it ran across"
+   ],
+   "forme": "mystere",
+   "forme_detectee": "inclassable",
+   "echecs": [
+    "moins de 2 contractions : ça s'écrit, ça ne se dit pas (voix de h)"
+   ],
+   "avertissements": [
+    "61 mots (repère : 65-80)",
+    "aucune question de prédiction entre la croyance et le payoff (une phrase qui finit par « ? », suivie de la phrase qui y répond) ; forme « mystere » : atout de classement, pas une condition"
+   ],
+   "mots": 61,
+   "tour": 1,
+   "t_compris": 1.6,
+   "prediction": false
+  }
+ ]
+}

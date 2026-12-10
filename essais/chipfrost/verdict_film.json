@@ -1,0 +1,28 @@
+{
+ "fil": "Claude, fil séparé « Juger le texte et la planche des phares ternis »",
+ "date": "2026-12-10T16:18:54Z",
+ "fichiers": {
+  "Eclat_premier_gel_Instagram.mp4": "54b14099837960dd98a3b744b0e44cedc41aa7952640ca50d7d8b41cecee5047"
+ },
+ "verdicts": {
+  "R02": "au niveau",
+  "R29": {
+   "gagnants": [
+    "pince",
+    "volant",
+    "buee"
+   ],
+   "image": "au niveau",
+   "son": "au niveau",
+   "rythme": "au niveau"
+  }
+ },
+ "source": "empreinte d'export lue dans essais/chipfrost/verrou_export.json au commit dcca2ce. Fichier vu : copie /mnt/project-files/ep145_muse/Eclat_premier_gel_Instagram.mp4, SHA lu 8bfa4687… (octets changés par le dossier partagé). Les MD5 des flux décodés sont égaux aux valeurs annoncées : vidéo ca795f773d2ba52009cf7fdc79d8a364, audio 62f3f94c3bb02f756e3a109d9f7313f7.",
+ "controle_contre_v5b": "Image comparée image par image à la v5b jugée à 14:54Z (930 images chacune) : différences visibles seulement dans le coin haut gauche (x 45-305, y 160-305 px), où « UH #5 » apparaît de 4,5 à 6,1 s et sur les 2 dernières secondes (29,0-31,0 s). Ailleurs, les écarts restent sous le seuil de l'encodage. Le logo ne cache ni le hook ni l'éclat. Son : même mixage, décalé de 5 ms et 1,4 dB plus fort (corrélation 0,995). Il n'est donc pas identique octet pour octet : -13,9 LUFS et crête vraie -1,9 dBFS, contre -15,3 et -4,8 en v5b. Pas d'écrêtage.",
+ "defauts": {
+  "graves": 0,
+  "mineurs": 5,
+  "detail": "ceux de juge_film_v5b.json, inchangés (patte sur le sous-titre « Below » à 11,3-11,6 s, caillou dans l'habitacle, hook « 6 MONTHS », cadrage de fin repris, raton sur le tableau de bord)"
+ },
+ "limites": "Je n'ai pas d'oreille. Ce fil a jugé toutes les versions de ce film."
+}
