@@ -1,8 +1,11 @@
 <!doctype html>
 <!-- Reel « les phares ternis » (en_ep144_cloudylights), deuxième pilote de la V2, premier en Canvas.
-     ÉTAT au 10/12/2026 : « ok ép. » de h le 10/12 à 11:38 ; les trois images clés (ouverture à 0,8 s, erreur à 8,8 s, réponse
-     à 21,8 s), pas encore de film : entre ces instants rien n'est animé. Aucun rendu final avant « ok planche ».
-     Deuxième planche (10/12, après le verdict « en dessous » du fil séparé sur la première) : chaque image clé change d'état.
+     ÉTAT au 10/12/2026 : « ok ép. » 11:38, « ok planche » 12:40 (h) ; film animé sur la voix (prise A ralentie de 5 %, jugée
+     « au niveau » par un fil séparé), montée par voix/montage.py : les temps du film se lisent dans voix.js.
+     Le film : gros plan du phare (0 s) ; la voiture de face, le raton et sa boîte, puis son visage qui tombe (l'erreur) ;
+     le même gros plan, optique neuve, que les jours jaunissent en accéléré (relance 1, la cause) ; le noir, la question,
+     la pause ; la réponse (une optique neuve à gauche, la jaunie à droite) ; la caméra entre dans l'optique jaunie et
+     retombe sur l'image d'ouverture (boucle).
      Deux cadres, un seul lieu : une allée devant une maison, la nuit, fin d'automne, sous la bruine.
      A (0 s) : le phare en gros plan. L'optique en plastique est jaunie et voilée ; l'ampoule neuve brille derrière, floue ;
        le plastique s'allume comme une lanterne et presque rien n'arrive au sol. Par terre, la boîte des ampoules neuves et
@@ -16,15 +19,24 @@
      le plan A (même cadre que l'ouverture, donc aucun changement d'état, et un bras mal attaché).
      Source : AAA, « Headlamp Lens Deterioration », décembre 2018 (ampoules neuves derrière les optiques de deux berlines de
      2007 : 22 % de la lumière en feux de croisement ; lumière « extremely diffuse », presque sans coupure).
-     Images clés : node tools/rendu_html.mjs essais/cloudylights/film.html /tmp/x.mp4 --frames 0.8,8.8,21.8 --out essais/cloudylights/cles
+     Images clés : node tools/rendu_html.mjs essais/cloudylights/film.html /tmp/x.mp4 --frames 0.8,9.9,22.3 --out essais/cloudylights/cles
      Variantes : --set NOTXT=1 (sans le texte du hook, pour la lecture à l'aveugle) ; --set NET=1 (optique neuve, pour comparer). -->
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
 <script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
 <script>
-window.DUR = 28;
-const T_FACE = 4.7, T_ERREUR = 8.2, T_QUESTION = 17.6, T_PAUSE = 19.9, T_PAYOFF = 20.9;   // provisoires : recalés sur la voix
+// ------------------------------------------------------------------ les temps : ceux de la voix montée (voix.js, écrit par voix/montage.py)
+window.DUR = VOIX.dur;
+const M = VOIX.mots, GR = VOIX.groupes;            // M[i] = [début, fin, mot] ; GR = début de chaque groupe de mots
+const T_COUPE = M[12][1] + 0.28;                   // après « dim. » : le contact se coupe, et la voiture se rallume vue de face
+const T_ERREUR = M[26][1] + 0.12;                  // après « the good ones. » : il regarde ce que ça donne par terre
+const T_LABO = GR[2];                              // « Then I found a Triple-A lab test: » : relance 1
+const T_SOLEIL = M[33][1] + 0.45, T_JOUR = 1.6;    // l'accéléré part dans le silence après « lab test: » : trois jours, jusqu'à « yellowed by the sun. »
+const T_NOIR = M[43][1] + 0.3, T_FACE2 = T_NOIR + 0.2;   // le contact se coupe, on revient devant la voiture
+const T_QUESTION = GR[5], T_PAUSE = M[54][1], T_PAYOFF = GR[6];   // relance 2, pause de prédiction, réponse
+const T_ZOOM = GR[7] + 0.15, T_BOUCLE = M[72][0];  // « The plastic ate the rest, » : la caméra entre dans l'optique jaunie ; « replace the headlight » : l'image d'ouverture
 const NOTXT = !!window.NOTXT, NET = !!window.NET;
 const LX = 600, LY = 930;                          // centre du phare à l'écran
 const BX = 70, BY = -18;                           // l'ampoule, dans le repère du phare
@@ -218,6 +230,16 @@ function reflet() {                                  // la traînée verticale q
   sur(REFLET, () => { g.filter = 'blur(26px)'; g.drawImage(c, 0, 0); g.filter = 'none'; });
   return REFLET;
 }
+let JETA = null;
+function jetA() {                                    // la nappe du feu de croisement vue de près (dessinée une fois)
+  if (JETA) return JETA;
+  const c = calque(1080, 1920);
+  sur(c, () => { g.fillStyle = lin(0, 1340, 0, 1920, [[0, 'rgba(255,244,214,0.16)'], [0.25, 'rgba(255,246,222,0.5)'], [1, 'rgba(255,246,226,0.7)']]);
+    g.beginPath(); g.moveTo(LX - 170, 1350); g.lineTo(LX + 310, 1350); g.bezierCurveTo(LX + 420, 1500, 1160, 1760, 1300, 1920); g.lineTo(-240, 1920); g.bezierCurveTo(-60, 1760, LX - 280, 1500, LX - 170, 1350); g.closePath(); g.fill(); });
+  JETA = calque(1080, 1920);
+  sur(JETA, () => { g.filter = 'blur(30px)'; g.drawImage(c, 0, 0); g.filter = 'none'; });
+  return JETA;
+}
 function sol(t, o) {
   const chaud = o.lit * (0.55 + 0.45 * o.voile), jet = o.lit * (1 - o.voile);
   g.fillStyle = lin(0, 1330, 0, 1920, [[0, '#080b10'], [0.4, '#0b0f15'], [1, '#040608']]); g.fillRect(0, 1330, 1080, 600);
@@ -234,7 +256,11 @@ function sol(t, o) {
     const a = Math.max(0, 1 - d) * (0.25 + 0.6 * rnd(i + 3)) * chaud; if (a < 0.03) continue;
     g.fillStyle = `rgba(255,220,150,${a})`; g.fillRect(x, y, 2 + 3 * rnd(i + 8), 1.5);
   }
-  if (jet > 0.01) { g.fillStyle = lin(0, 1340, 0, 1920, [[0, `rgba(255,244,214,${0.2 * jet})`], [1, `rgba(255,246,226,${0.75 * jet})`]]); g.beginPath(); g.moveTo(LX - 190, 1340); g.lineTo(LX + 330, 1340); g.lineTo(1300, 1920); g.lineTo(-240, 1920); g.closePath(); g.fill(); }
+  if (jet > 0.01) {                                  // optique neuve : la nappe blanche part du bouclier et s'ouvre jusqu'à la caméra
+    g.globalAlpha = jet; g.drawImage(jetA(), 0, 0); g.globalAlpha = 1;
+    for (let i = 0; i < 380; i++) { const u = rnd(i * 6 + 1), y = 1350 + u * 560, cx = LX + 70 - 40 * u, w = 250 + 520 * u, x = cx + (rnd(i * 6) - 0.5) * 2 * w, d = Math.abs(x - cx) / w, a = Math.max(0, 1 - d) * (0.2 + 0.5 * rnd(i + 3)) * jet; if (a < 0.03) continue;
+      g.fillStyle = `rgba(255,252,240,${a})`; g.fillRect(x, y, 2 + 5 * u * rnd(i + 8), 1.5 + u); }
+  }
   g.globalCompositeOperation = 'source-over';
   // feuilles mortes
   [[108, 1420, 0.4, 0.5], [910, 1470, -0.7, 0.9], [760, 1690, 1.1, 1.3], [150, 1730, 2.2, 1.4], [520, 1800, -0.2, 1.6], [968, 1540, 0.9, 0.8]].forEach(([x, y, r, s], i) => {
@@ -298,8 +324,11 @@ function halo(t, o) {
 
 // ------------------------------------------------------------------ un personnage éclairé par ce qui l'éclaire dans le plan
 // dessin() trace le personnage en couleurs pleines ; carte() peint la lumière qu'il reçoit (multipliée, dans sa silhouette).
+let ECL = null;
 function eclaire(dessin, carte) {
-  const c = calque(1080, 1920), L = calque(1080, 1920);
+  ECL = ECL || [calque(1080, 1920), calque(1080, 1920)];
+  const [c, L] = ECL;
+  for (const k of ECL) { const x = k.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.filter = 'none'; x.clearRect(0, 0, 1080, 1920); }
   sur(c, dessin);
   sur(L, () => { carte(); g.globalCompositeOperation = 'destination-in'; g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-over'; });
   sur(c, () => { g.globalCompositeOperation = 'multiply'; g.drawImage(L, 0, 0); g.globalCompositeOperation = 'source-over'; });
@@ -307,14 +336,77 @@ function eclaire(dessin, carte) {
 }
 
 // =================================================================== PLAN A : le phare, en gros plan
+// o = { lit, voile, jour 0..1 et soleil 0..1 (l'accéléré : où en est le jour, où en est le soleil dans sa course), sansBoite }
 function planA(t, o) {
   g.drawImage(fond(), 0, 0);
+  if (o.jour > 0.01) cielJour(o);
   carrosserie(t, o);
   sol(t, o);
   phare(t, o);
-  boite(318, 1452); vieilleAmpoule(566, 1500, -0.2);
+  if (!o.sansBoite) { boite(318, 1452); vieilleAmpoule(566, 1500, -0.2); }
   halo(t, o);
+  if (o.jour > 0.01) lumiereJour(o);
   g.fillStyle = rad(540, 960, 520, 1180, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.62)']]); g.fillRect(0, 0, 1080, 1920);                 // les coins tombent dans le noir
+}
+// l'accéléré : le ciel s'éclaire derrière la voiture, le soleil passe d'un bord à l'autre
+function cielJour(o) {
+  const d = o.jour, p = o.soleil, sx = -140 + 1360 * p, sy = 500 - 350 * Math.sin(Math.PI * p);
+  g.save(); g.globalCompositeOperation = 'screen';
+  g.fillStyle = lin(0, 0, 0, 760, [[0, `rgba(84,140,214,${0.95 * d})`], [0.6, `rgba(150,190,232,${0.9 * d})`], [1, `rgba(246,214,160,${0.85 * d})`]]); g.fillRect(0, 0, 1080, 800);
+  g.globalCompositeOperation = 'lighter';
+  g.fillStyle = rad(sx, sy, 0, 420, [[0, `rgba(255,236,170,${0.75 * d})`], [0.25, `rgba(255,214,130,${0.3 * d})`], [1, 'rgba(255,200,110,0)']]); g.fillRect(sx - 420, sy - 420, 840, 840);
+  g.fillStyle = `rgba(255,250,226,${Math.min(1, 1.3 * d)})`; g.beginPath(); g.arc(sx, sy, 58, 0, TAU); g.fill();
+  g.restore();
+}
+function lumiereJour(o) {                            // le jour sur la tôle et sur l'allée ; le soleil accroche le plastique du phare en passant
+  const d = o.jour, p = o.soleil;
+  g.save(); g.globalCompositeOperation = 'screen';
+  g.fillStyle = lin(0, 520, 0, 1920, [[0, `rgba(226,214,186,${0.62 * d})`], [0.45, `rgba(214,204,180,${0.52 * d})`], [1, `rgba(150,150,150,${0.5 * d})`]]); g.fillRect(0, 512, 1080, 1410);
+  g.restore();
+  g.save(); g.translate(LX, LY); g.save(); phareTrace(); g.clip(); g.globalCompositeOperation = 'lighter';
+  const x = -520 + 1040 * p;                         // un reflet qui traverse l'optique avec le soleil
+  g.fillStyle = lin(x - 150, -180, x + 150, 160, [[0, 'rgba(255,244,200,0)'], [0.5, `rgba(255,240,190,${0.5 * d})`], [1, 'rgba(255,244,200,0)']]); g.fillRect(-360, -200, 760, 380);
+  g.restore(); g.restore();
+}
+// la patte qui tapote le plastique, deux fois, dans le silence après « brand-new bulbs, »
+const T_TOC = [M[5][1] + 0.14, M[5][1] + 0.42];
+function patte(t) {
+  const entre = ss(M[5][0] - 0.25, M[5][1] + 0.05, t) * (1 - ss(T_TOC[1] + 0.35, T_TOC[1] + 0.9, t)); if (entre < 0.01) return;
+  const toc = Math.max(...T_TOC.map(c => Math.max(0, 1 - Math.abs(t - c) / 0.09)));               // 1 au contact
+  const px = 1290 - 330 * entre - 24 * toc, py = 1420 - 330 * entre - 24 * toc;                   // la paume ; au contact, les doigts touchent le bas de l'optique
+  g.save(); g.lineCap = 'round';
+  const bras = () => { g.beginPath(); g.moveTo(px + 420, py + 520); g.quadraticCurveTo(px + 250, py + 210, px + 44, py + 40); g.stroke(); };
+  g.strokeStyle = '#0e1721'; g.lineWidth = 132; bras(); g.strokeStyle = '#243547'; g.lineWidth = 118; bras();          // la manche du sweat, dans la nuit
+  g.strokeStyle = 'rgba(255,196,110,0.22)'; g.lineWidth = 8; g.beginPath(); g.moveTo(px + 330, py + 316); g.quadraticCurveTo(px + 180, py + 130, px - 4, py + 62); g.stroke();   // le phare l'éclaire par la gauche
+  g.translate(px, py); g.rotate(2.36); handPaw(0, 0, 2.7);
+  g.restore();
+}
+function plan1(t) {                                  // 0 s : le contact, la lanterne s'allume, et c'est tout
+  const coupe = ss(T_COUPE - 0.2, T_COUPE - 0.06, t);
+  let lit = (0.06 + 0.94 * ss(0, 0.22, t)) * (1 - 0.95 * coupe);
+  if (t > 0.24 && t < 0.9) lit *= 1 - 0.10 * Math.max(0, Math.sin((t - 0.24) * 34)) * (1 - ss(0.24, 0.9, t));      // le filament finit de chauffer
+  const z = 1 + 0.06 * t / T_COUPE;
+  g.save(); g.translate(LX, LY + 120); g.scale(z, z); g.translate(-LX, -LY - 120);
+  planA(t, { lit, voile: NET ? 0 : 1 });
+  patte(t);
+  g.restore();
+}
+function planLabo(t) {                               // relance 1 : la même optique quand elle était neuve, puis les jours passent et elle jaunit
+  let v = 0, jour = 0, soleil = 0;
+  for (let i = 0; i < 3; i++) {
+    const a = T_SOLEIL + i * T_JOUR, u = (t - a) / (T_JOUR - 0.06);
+    v += ss(a + 0.25, a + T_JOUR - 0.25, t) / 3;
+    if (u > 0 && u < 1) { jour = Math.sin(Math.PI * u) ** 0.6; soleil = u; }
+  }
+  const lit = 1 - 0.95 * ss(T_NOIR, T_NOIR + 0.12, t);
+  const z = 1.06 - 0.06 * ss(T_LABO, T_FACE2, t);
+  g.save(); g.translate(LX, LY + 120); g.scale(z, z); g.translate(-LX, -LY - 120);
+  planA(t, { lit, voile: v, jour, soleil, sansBoite: true });
+  g.restore();
+  if (!NOTXT) pill('AAA LAB TEST, 2018', 540, 300, ss(T_LABO + 0.15, T_LABO + 0.4, t) * (1 - ss(T_SOLEIL - 0.45, T_SOLEIL - 0.15, t)), CREAM);
+}
+function planFin(t) {                                // la boucle : l'image d'ouverture ; à « because », le contact se coupe
+  planA(t, { lit: 1 - 0.94 * ss(window.DUR - 0.13, window.DUR - 0.02, t), voile: 1 });
 }
 
 // =================================================================== PLAN DE FACE : la voiture, ses deux phares, le raton devant
@@ -403,7 +495,7 @@ function airC(t, o) {                                // la bruine : on ne la voi
     const px = rnd(i * 4) * 1080, py = 380 + (rnd(i * 4 + 1) * 1400 + t * (520 + 260 * rnd(i))) % 1400;
     const aB = Math.max(0, 1 - Math.abs(px - (244 - 0.06 * (py - SOLC))) / (150 + 0.3 * Math.max(0, py - 560))) * (py > 600 ? 0.5 : 0) * blanc;
     const aJ = Math.max(Math.max(0, 1 - Math.hypot(px - 875, (py - 630) * 0.9) / 300) ** 1.6 * o.litD, Math.max(0, 1 - Math.hypot(px - 205, (py - 630) * 0.9) / 300) ** 1.6 * jauneG) * 0.5;
-    if (aB < 0.02 && aJ < 0.02) continue;
+    if (aB < 0.02 && aJ < 0.02) { if (i % 3 === 0) { g.strokeStyle = `rgba(170,190,225,${0.10 + 0.10 * rnd(i + 2)})`; g.lineWidth = 2; g.beginPath(); g.moveTo(px, py); g.lineTo(px - 5, py + 22); g.stroke(); } continue; }   // sous le réverbère, sans phare : quelques gouttes bleutées
     g.strokeStyle = aB > aJ ? `rgba(255,250,236,${aB})` : `rgba(255,226,170,${aJ})`; g.lineWidth = 2; g.beginPath(); g.moveTo(px, py); g.lineTo(px - 5, py + 22); g.stroke();
   }
   g.restore();
@@ -411,22 +503,26 @@ function airC(t, o) {                                // la bruine : on ne la voi
 
 // « avant » : le raton devant sa voiture, entre ses deux phares, la boîte des ampoules neuves dans les pattes
 const RBX = 540, RBY = 1010, RBS = 1.4;
-function poseB(t) {                                  // il regarde la boîte, content de lui ; à T_ERREUR, son visage tombe
-  const base = { lookX: 0, lookY: 7, tilt: 0, mouth: 'smile', s: RBS };
+const leveB = t => ss(M[21][0] - 0.1, M[23][0] + 0.15, t) * (1 - ss(T_ERREUR + 0.2, T_ERREUR + 0.75, t));     // 1 : la boîte tendue vers nous
+const chuteB = t => ss(T_ERREUR + 0.2, T_ERREUR + 0.8, t);                                                  // 1 : les bras retombés
+function poseB(t) {                                  // il nous parle, puis regarde la boîte, content de lui ; à T_ERREUR, son visage tombe
+  const kb = ss(M[21][0] - 0.25, M[21][0] + 0.1, t);
+  const base = { lookX: 0, lookY: 7 * kb, tilt: 0.05 * Math.sin((t - T_COUPE) * 1.7) * (1 - kb), mouth: 'smile', s: RBS, headDy: -4 * Math.max(0, Math.sin((t - GR[1]) * 9)) * (t > GR[1] && t < M[20][1] ? 1 : 0) };
   if (t < T_ERREUR) return base;
   const u = t - T_ERREUR, e = ratonErreur(u, base), k = ss(0.14, 0.45, u);
   return { ...e, mouth: k > 0.5 ? 'frown' : e.mouth, ears: (e.ears || 0) + 0.22 * k, headDy: (e.headDy || 0) + 16 * k, tilt: (e.tilt || 0) + 0.1 * k, eyeO: (e.eyeO || 1) - 0.12 * k };
 }
 function ratonB(t, o) {                              // ses phares sont derrière lui et ne l'éclairent presque pas : un liseré chaud, le reste dans le bleu de la rue
   return eclaire(() => {
+      const dy = -44 * leveB(t) + 62 * chuteB(t);   // la boîte monte quand il la montre, descend quand il comprend
       standing(RBX, RBY, poseB(t), null); rr(RBX - 170, RBY + 780, 340, 200, 0, HOOD_D);
       g.lineCap = 'round';
       for (const sd of [-1, 1]) {                    // les bras : le coude sort un peu, l'avant-bras revient vers la boîte
-        const bras = () => { g.beginPath(); g.moveTo(RBX + sd * 186, RBY + 262); g.quadraticCurveTo(RBX + sd * 236, RBY + 404, RBX + sd * 156, RBY + 378); g.stroke(); };
+        const bras = () => { g.beginPath(); g.moveTo(RBX + sd * 186, RBY + 262); g.quadraticCurveTo(RBX + sd * 236, RBY + 404 + 0.6 * dy, RBX + sd * 156, RBY + 378 + dy); g.stroke(); };
         g.strokeStyle = '#16232f'; g.lineWidth = 88; bras(); g.strokeStyle = HOOD_D; g.lineWidth = 78; bras();
       }
-      boite(RBX + 12, RBY + 292, 1.5, true);
-      for (const sd of [-1, 1]) { g.save(); g.translate(RBX + sd * 160 + (sd < 0 ? -4 : 10), RBY + 372); g.scale(sd, -1); handPaw(0, 0, 1.5); g.restore(); }   // les pattes, doigts remontés sur la boîte
+      boite(RBX + 12, RBY + 292 + dy, 1.5 + 0.06 * leveB(t), true);
+      for (const sd of [-1, 1]) { g.save(); g.translate(RBX + sd * 160 + (sd < 0 ? -4 : 10), RBY + 372 + dy); g.scale(sd, -1); handPaw(0, 0, 1.5); g.restore(); }   // les pattes, doigts remontés sur la boîte
     },
     () => {
       g.fillStyle = '#434c5e'; g.fillRect(0, 0, 1080, 1920);
@@ -441,11 +537,13 @@ function ratonB(t, o) {                              // ses phares sont derrièr
 }
 // « après » : il s'est écarté dans le coin sombre, devant l'optique jaunie ; c'est la nappe d'en face qui l'éclaire
 const RCX = 818, RCY = 1250, RCS = 1.2;
-function poseC(t) {                                  // il regarde la nappe ; à la réponse, il regarde le spectateur, un sourcil levé
-  const base = { lookX: -6, lookY: 2, tilt: -0.04, mouth: 'flat', s: RCS };
-  if (t >= T_PAYOFF + 0.3) { const u = t - T_PAYOFF - 0.3; const r = ratonRegard(u, base), k = ss(0.15, 0.45, u); return { ...r, browUp: k, tilt: (r.tilt || 0) + 0.1 * k, mouth: 'flat' }; }
-  if (t >= T_PAUSE && t < T_PAYOFF) return ratonPause(t - T_PAUSE, T_PAYOFF - 0.3 - T_PAUSE, base);
-  return base;
+// ses trois moments (R10) : il nous regarde à la question, penche la tête pendant la pause, nous regarde encore à la réponse
+const RATON = [{ type: 'regard', t: T_QUESTION + 0.2, fin: T_PAUSE }, { type: 'pause', t: T_PAUSE, fin: T_PAYOFF }, { type: 'regard', t: T_PAYOFF + 0.4, fin: T_ZOOM + 0.3 }];
+function poseC(t) {                                  // il regarde sa voiture ; à la réponse, la nappe ; puis l'optique jaunie, et il s'en va
+  const versNappe = ss(T_PAYOFF, T_PAYOFF + 0.12, t), versJaunie = ss(T_ZOOM + 0.3, T_ZOOM + 0.7, t);
+  const base = { lookX: -6 - 2 * versNappe + 3 * versJaunie, lookY: 2 + 4 * versNappe - 8 * versJaunie, tilt: -0.04, mouth: 'flat', s: RCS };
+  const p = ratonMoment(t, base, RATON);
+  return t >= T_PAYOFF + 0.4 && t < T_ZOOM + 0.3 ? { ...p, browUp: ss(0.15, 0.45, t - T_PAYOFF - 0.4), tilt: (p.tilt || 0) + 0.1 * ss(0.15, 0.45, t - T_PAYOFF - 0.4) } : p;
 }
 function ratonC(t, o) {
   const blanc = o.litG * (1 - o.voileG);
@@ -467,12 +565,21 @@ function ratonC(t, o) {
       g.globalCompositeOperation = 'source-over';
     });
 }
+let FONDU = null;
 function planFace(t) {
-  const apres = t >= T_QUESTION;                                   // provisoire : l'optique de gauche est changée avant la question (à animer)
-  const k = !apres ? 1 : t >= T_PAYOFF ? ss(0, 0.22, t - T_PAYOFF) : 0;   // la réponse : le contact, les deux phares se rallument
-  const o = { litG: 0.04 + 0.96 * k, litD: 0.04 + 0.96 * k, voileG: apres ? 0 : 1 };
-  ZF = apres ? 1 : Z_AVANT;
-  g.save(); g.translate(540, 1200); g.scale(ZF, ZF); g.translate(-540, -1200);
+  const apres = t >= T_LABO;
+  let lit, zoom = 0;                                               // zoom 0..1 : de la voiture entière à l'optique jaunie (le cadre du plan A)
+  if (!apres) { lit = 0.04 + 0.96 * ss(T_COUPE + 0.02, T_COUPE + 0.24, t); ZF = Z_AVANT + 0.05 * ss(T_COUPE, T_LABO, t); }
+  else {
+    lit = 0.04 + 0.96 * ss(T_PAYOFF, T_PAYOFF + 0.2, t);           // la réponse : le contact, les deux phares se rallument
+    ZF = 1 + 0.05 * ss(T_FACE2, T_PAYOFF, t) * (1 - ss(T_PAYOFF, T_PAYOFF + 0.3, t));     // on s'approche dans le noir ; la lumière nous fait reculer
+    const u = cl((t - T_ZOOM) / (T_BOUCLE - 0.15 - T_ZOOM)); zoom = u * u * u * (u * (6 * u - 15) + 10);
+  }
+  const o = { litG: lit, litD: lit, voileG: apres ? 0 : 1 };
+  const s2 = 1 + zoom; if (zoom > 0) ZF = s2;
+  g.save();
+  if (zoom > 0) { g.translate(-1080 * zoom, -470 * zoom); g.scale(s2, s2); }      // à zoom = 1, la moitié droite retombe exactement sur le plan A
+  else { g.translate(540, 1200); g.scale(ZF, ZF); g.translate(-540, -1200); }
   fondC();
   solC(t, o);
   capotC();
@@ -481,36 +588,69 @@ function planFace(t) {
   g.save(); g.translate(540, OYC); g.scale(EC, EC); if (apres) { boite(318, 1452); vieilleAmpoule(566, 1500, -0.2); } halo(t, { lit: o.litD, voile: 1 }); g.restore();
   g.save(); g.translate(540, OYC); g.scale(-EC, EC); halo(t, { lit: o.litG, voile: o.voileG }); g.restore();
   airC(t, o);
-  g.drawImage(apres ? ratonC(t, o) : ratonB(t, o), 0, 0);
+  if (!apres) g.drawImage(ratonB(t, o), 0, 0);
+  else { const sort = ss(T_ZOOM + 0.9, T_ZOOM + 2.5, t); if (sort < 0.99) g.drawImage(ratonC(t, o), 460 * sort, 7 * Math.abs(Math.sin(sort * 9.4)) * (sort > 0 ? 1 : 0)); }   // il sort par la droite, vers sa portière
   g.restore(); ZF = 1;
   g.fillStyle = rad(540, 960, 560, 1220, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); g.fillRect(0, 0, 1080, 1920);
+  const f = ss(T_BOUCLE - 0.4, T_BOUCLE, t);                       // fondu vers l'image d'ouverture : seuls le sol et la rue diffèrent
+  if (f > 0.01) { FONDU = FONDU || calque(1080, 1920); sur(FONDU, () => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; planFin(t); }); g.globalAlpha = f; g.drawImage(FONDU, 0, 0); g.globalAlpha = 1; }
 }
 
 // ------------------------------------------------------------------ les textes
-function hook(t) {                                   // texte du hook : dès 0 s, en haut, sorti vers 4 s (R03)
+function hook(t) {                                   // texte du hook : dès 0 s, en haut, sorti à 4,3 s (R03)
   if (NOTXT) return;
-  const a = 1 - ss(3.6, 4.0, t); if (a < 0.01) return;
+  const a = 1 - ss(3.9, 4.3, t); if (a < 0.01) return;
   g.save(); g.fillStyle = lin(0, 120, 0, 470, [[0, 'rgba(4,7,12,0)'], [0.4, `rgba(4,7,12,${0.5 * a})`], [1, 'rgba(4,7,12,0)']]); g.fillRect(0, 120, 1080, 350); g.restore();
   txt('NEW BULBS.', 540, 252, 112, CREAM, a, 900);
   txt('STILL DIM.', 540, 378, 112, ORANGE, a, 900);
 }
-const CAP_A = 1200, CAP_F = 1500;                    // les sous-titres : sur le bouclier dans le plan A (le sol porte la boîte), en bas dans le plan de face
-const SOUS_TITRES = [                                // provisoires : recalés sur les mots de la voix
-  [0.15, 2.3, ['I just put in brand-new bulbs,'], CAP_A], [2.3, 4.5, ['and my headlights', 'are still this dim.'], CAP_A],
-  [4.7, 7.2, ['I always figured dim headlights', 'meant worn-out bulbs,'], CAP_F], [7.2, 9.3, ['so I bought the good ones.'], CAP_F],
-  [T_PAYOFF, T_PAYOFF + 1.6, ['Only about a fifth.'], CAP_F],
-];
-function sousTitres(t) { if (NOTXT) return; for (const [a, b, l, y] of SOUS_TITRES) caption(l, t, a, b, y - (l.length - 1) * 32); }
+// les sous-titres : les mots de la voix, par groupes ; sur le bouclier dans le gros plan (le sol porte la boîte), en bas devant la voiture
+const CAP_A = 1200, CAP_F = 1500;
+const LIGNES = [[0, 5, ['I just put in brand-new bulbs,']], [6, 12, ['and my headlights', 'are still this dim.']],
+  [13, 20, ['I always figured dim headlights', 'meant worn-out bulbs,']], [21, 26, ['so I bought the good ones.']],
+  [27, 33, ['Then I found', 'a Triple-A lab test:']], [34, 39, ['new bulbs behind', 'old plastic headlights,']], [40, 43, ['yellowed by the sun.']],
+  [44, 54, ['So how much light do you think', 'still reached the road?']], [55, 58, ['Only about a fifth.']],
+  [59, 63, ['The plastic ate the rest,']], [64, 71, ['so if the bulb', 'looks blurry through it,']], [72, 77, ['replace the headlight,', 'not the bulb,']], [78, 78, ['because']]];
+function sousTitres(t) {
+  if (NOTXT) return;
+  LIGNES.forEach(([i, j, l], n) => {
+    const a = M[i][0] - 0.04, b = Math.min(M[j][1] + 0.3, n + 1 < LIGNES.length ? M[LIGNES[n + 1][0]][0] - 0.05 : window.DUR);
+    if (t < a - 0.1 || t > b) return;
+    const gros = i === 55, m = (a + b) / 2, y = (m < T_COUPE || (m >= T_LABO && m < T_FACE2) || m >= T_BOUCLE ? CAP_A : CAP_F) - (l.length - 1) * 32;
+    if (!gros) return caption(l, t, a, b, y);
+    const al = ss(a - 0.06, a + 0.06, t) * (1 - ss(b - 0.08, b, t)); if (al < 0.01) return;      // la réponse : plus grosse, en orange
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '800 76px Inter, Arial, sans-serif'; const w = g.measureText(l[0]).width + 72;
+    g.fillStyle = `rgba(10,14,24,${0.66 * al})`; g.beginPath(); g.roundRect(540 - w / 2, y - 58, w, 116, 34); g.fill(); g.restore();
+    txt(l[0], 540, y + 2, 76, ORANGE, al, 800);
+  });
+}
 
 // ------------------------------------------------------------------ l'image
 window.draw = t => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, 1080, 1920);
-  if (t < T_FACE) {
-    const lit = 0.06 + 0.94 * ss(0.0, 0.22, t);     // le contact : la lanterne s'allume, et c'est tout
-    planA(t, { lit, voile: NET ? 0 : 1 });
-    hook(t);
-  } else planFace(t);
+  if (t < T_COUPE) { plan1(t); hook(t); }
+  else if (t < T_LABO) planFace(t);
+  else if (t < T_FACE2) planLabo(t);
+  else if (t < T_BOUCLE) planFace(t);
+  else planFin(t);
   sousTitres(t);
 };
-window.timeline = () => ({ events: [{ type: 'texte_hook', t: 0, fin: 4.0, zone: 'haut', texte: 'NEW BULBS. STILL DIM.' }] });
+// ------------------------------------------------------------------ ce que le verrou lit (timeline.json) : les temps de la structure et les textes
+const r2 = x => Math.round(x * 100) / 100;
+window.timeline = () => ({ dur: window.DUR, events: [
+  { name: 'texte_hook', t: 0, fin: 4.3, zone: 'haut', texte: 'NEW BULBS. STILL DIM.' },
+  { name: 'serie', t: 4.5, fin: 6.1 }, { name: 'serie', t: r2(window.DUR - 2), fin: r2(window.DUR) },      // posé après l'export par tools/repere_serie.mjs
+  { name: 'texte', t: r2(T_LABO + 0.15), fin: r2(T_SOLEIL - 0.15), texte: 'AAA LAB TEST, 2018' },
+  { name: 'coupe_face', t: r2(T_COUPE) }, { name: 'boite_levee', t: r2(M[21][0]) }, { name: 'erreur', t: r2(T_ERREUR) },
+  { name: 'toc', t: r2(T_TOC[0]) }, { name: 'toc', t: r2(T_TOC[1]) },
+  { name: 'relance1', t: r2(T_LABO) },
+  { name: 'jour', t: r2(T_SOLEIL) }, { name: 'jour', t: r2(T_SOLEIL + T_JOUR) }, { name: 'jour', t: r2(T_SOLEIL + 2 * T_JOUR) },
+  { name: 'contact_coupe', t: r2(T_COUPE - 0.2) }, { name: 'contact_coupe', t: r2(T_NOIR) }, { name: 'contact_coupe', t: r2(window.DUR - 0.13) },
+  { name: 'contact', t: 0 }, { name: 'contact', t: r2(T_COUPE + 0.02) }, { name: 'contact', t: r2(T_PAYOFF) },
+  { name: 'relance2', t: r2(T_QUESTION) },
+  ...ratonEvenements(RATON).map(e => ({ ...e, t: r2(e.t), ...(e.fin ? { fin: r2(e.fin) } : {}) })),
+  { name: 'payoff', t: r2(T_PAYOFF) }, { name: 'sting', t: r2(T_PAYOFF - 0.07), fin: r2(T_PAYOFF + 0.85) }, { name: 'pause_payoff', t: r2(M[58][1]), fin: r2(GR[7]) },
+  { name: 'zoom', t: r2(T_ZOOM) }, { name: 'sortie_raton', t: r2(T_ZOOM + 0.9) },
+  { name: 'ouverture', t: r2(T_BOUCLE) },
+].sort((a, b) => a.t - b.t) });
 </script></body></html>
