@@ -229,7 +229,7 @@ const atN = (w, n) => MOTS.filter(x => x[0].toLowerCase().startsWith(w))[n][1];
 const T = { ran: at('ran'), raton: 5.1, rock: at('rock'), scraper: at('scraper'), pari: atN('so', 0), q: 10.1, chiffre: at('below'), soixante: at('60%'),
             why: at("here's"), water: at('water'), froze: at('froze'), ice: at('ice'), pried: at('pried'), open: at('open'), silence: 24.46, resin: at('resin'),
             sealed: at('sealed'), check: at('check'), fin: 29.26 };
-window.DUR = FILM ? 30.4 : 3;
+const DUR = FILM ? 30.4 : 3; window.DUR = DUR;
 const CLES = ['chip', 'rock', 'scraper', '60%', 'water', 'froze.', 'pried', 'resin', 'tonight.', 'chip?', 'chip.'];
 function sousTitres(t) {                              // mot à mot : un bloc de 1 à 4 mots ; chaque mot apparaît quand la voix le dit ; mot-clé orange
   if (NOTXT) return;
@@ -335,7 +335,7 @@ function film(t) {
     goutte(t); fl(T.resin - 0.6, 0.2, '255,230,190', 0.8);
   } else {                                           // 8. la fin qui ouvre : le pare-brise, le raton regarde le spectateur, tenue
     const u = t - T.check;
-    zoomVers(lerp(1.06, 1.0, ss(0, 1.5, u)), 540, 960, () => fin(t));
+    zoomVers(lerp(1.0, 1.12, ss(0, DUR - T.check, u)), 470, 900, () => fin(t));                                  // poussée lente jusqu'à la dernière image : pas de fin figée
     ratonMatin(t, 830, 1140, ratonRegard(u + 0.3, { lookX: -10, browUp: 0.8, mouth: 'smile' }));
   }
   sousTitres(t);

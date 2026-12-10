@@ -31,11 +31,11 @@ def main():
     re = e("goutte") - 1.2                                    # début du plan de la résine
     # 1. ambiances : vent la nuit (début, indice), oiseaux le matin ; le verre en coupe n'a que le vent, bas
     w = lire(f"{S}/vent_hiver.wav"); w = bande(boucle(w, 0.5, 12.5, N, 0.8), 80, 6000); w /= rms(w)
-    amb += w * courbe([(0, -30), (m - 0.2, -30), (m + 0.4, -75), (nu - 0.2, -75), (nu + 0.3, -32), (pl, -32), (pl + 0.6, -44),
+    amb += w * courbe([(0, -30), (m - 0.2, -30), (m + 0.4, -75), (nu + 0.15, -75), (nu + 0.5, -32), (pl, -32), (pl + 0.6, -44),
                        (si, -44), (si + 0.4, -80), (DUR, -80)], T)[:, None]
-    b = lire(f"{S}/oiseaux_matin.wav", ss=20); b = b[:N]; b = np.pad(b, ((0, N - len(b)), (0, 0))); b /= rms(b)
-    amb += b * courbe([(0, -80), (m, -80), (m + 0.6, -30), (q - 0.1, -30), (q + 0.3, -46), (nu, -46), (nu + 0.2, -80),
-                       (si, -80), (si + 0.5, -48), (re, -48), (re + 0.3, -34), (fi, -34), (fi + 0.4, -30), (DUR - 0.4, -30), (DUR, -60)], T)[:, None]
+    b = lire(f"{S}/oiseaux_matin.wav", ss=17); b = b[:N]; b = np.pad(b, ((0, N - len(b)), (0, 0))); b /= rms(b)
+    amb += b * courbe([(0, -80), (m, -80), (m + 0.6, -30), (q - 0.1, -30), (q + 0.15, -64), (nu, -64), (nu + 0.2, -80),
+                       (si, -80), (si + 0.5, -48), (re, -48), (re + 0.3, -34), (fi, -34), (fi + 0.4, -30), (DUR - 0.25, -32), (DUR, -50)], T)[:, None]
     # 2. musique du hook, de 0 s au fondu (R12), sans grave pour ne pas boucher la fissure
     mus = musique_hook(lire(f"{S}/musique_nuit.mp3"), N, gain_db=-24, a=7.0, lo=140)
     ecrire_musique(mus, H); amb += mus
