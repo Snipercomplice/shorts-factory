@@ -1,0 +1,187 @@
+<!doctype html>
+<!-- Reel « l'éclat au premier gel » (en_ep145_chipfrost), premier essai 100 % Muse (forme mystère, PR 700).
+     ÉTAT au 10/12/2026 : trois images clés pour la planche (« ok ép. » de h à 12:10), pas encore de film.
+     Le lieu : une allée de banlieue, la nuit du gel (ouverture), puis au petit jour (fin). Pas d'habitacle, pas de route de nuit (rien de l'ép. 144).
+     CLE=0 ouverture : gros plan sur le pare-brise givré, l'éclat en étoile (seul objet orange), le givre pousse en fougères,
+                       la fissure part de l'éclat et traverse (t règle l'avancée : 0 → 1,2 s).
+     CLE=1 temps fort : l'éclat vu en tranche, très gros : l'eau entrée dans l'entaille gèle, la glace prend plus de place,
+                       écarte le verre, et la fissure part du fond (Safelite : « the expansion of the ice forces the glass apart »).
+     CLE=2 fin       : la voiture dans l'allée au petit jour, la fissure d'un bord à l'autre ; sur le capot, la petite seringue
+                       de résine qui aurait suffi.
+     Sources : AAA Northeast (MIRA, 60 % / 80 %), Safelite, UAF Geophysical Institute (voir editorial/selection/2026-12-10_eclat_premier_gel_muse.md).
+     Images clés : node tools/rendu_html.mjs essais/chipfrost/film.html /tmp/x.mp4 --frames 1.1 --out essais/chipfrost/cles --set CLE=0
+     --set NOTXT=1 : sans le texte du hook (lecture à l'aveugle). -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script>
+window.DUR = 3;
+const NOTXT = !!window.NOTXT, CLE = +(window.CLE || 0);
+const calque = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const sur = (c, f) => { const g0 = g; g = c.getContext('2d'); f(); g = g0; };
+const ICE = '#dfeaf6';
+
+// ------------------------------------------------------------------ fissure : une ligne brisée déterministe, avec rameaux
+function trace(x0, y0, ang, len, seed, pas = 16) {
+  const pts = [[x0, y0]]; let x = x0, y = y0, a = ang;
+  for (let d = 0; d < len; d += pas) { a += (rnd(seed + d * 0.37) - 0.5) * 0.55; a += (ang - a) * 0.18; x += Math.cos(a) * pas; y += Math.sin(a) * pas; pts.push([x, y]); }
+  return pts;
+}
+function dessineFissure(pts, k, w, col, glint) {     // k : part de la ligne déjà ouverte (0..1)
+  const n = Math.max(1, Math.floor(pts.length * k)); if (k <= 0) return;
+  g.save(); g.lineJoin = 'miter'; g.lineCap = 'round';
+  g.strokeStyle = 'rgba(10,18,30,0.55)'; g.lineWidth = w + 3; g.beginPath(); g.moveTo(pts[0][0] + 2, pts[0][1] + 2); for (let i = 1; i < n; i++) g.lineTo(pts[i][0] + 2, pts[i][1] + 2); g.stroke();
+  g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < n; i++) g.lineTo(...pts[i]); g.stroke();
+  if (glint) { g.globalCompositeOperation = 'lighter'; g.strokeStyle = glint; g.lineWidth = w * 0.45; g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < n; i++) g.lineTo(pts[i][0] - 1, pts[i][1] - 1); g.stroke(); }
+  const [hx, hy] = pts[n - 1];                       // la pointe qui avance : une étincelle de lumière froide
+  if (k < 1) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(hx, hy, 0, 40, [[0, 'rgba(240,250,255,0.95)'], [1, 'rgba(200,225,255,0)']]); g.fillRect(hx - 40, hy - 40, 80, 80); }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ givre en fougères (dessiné une fois par graine)
+function fougere(x, y, a, l, w, n, s) {
+  const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l;
+  g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
+  if (n <= 0) return;
+  const pas = 5;
+  for (let i = 1; i <= pas; i++) {                  // barbes de chaque côté, comme une plume de givre
+    const u = i / (pas + 1), bx = x + (x2 - x) * u, by = y + (y2 - y) * u, bl = l * 0.42 * (1 - u * 0.6);
+    fougere(bx, by, a - 0.95, bl, w * 0.6, n - 1, s + i * 3);
+    fougere(bx, by, a + 0.95, bl, w * 0.6, n - 1, s + i * 7);
+  }
+  fougere(x2, y2, a + (rnd(s) - 0.5) * 0.5, l * 0.72, w * 0.8, n - 1, s + 11);
+}
+let GIVRE = null;
+function givre() {
+  if (GIVRE) return GIVRE;
+  GIVRE = calque(1080, 1920);
+  sur(GIVRE, () => {
+    g.strokeStyle = 'rgba(232,242,252,0.5)'; g.lineCap = 'round';
+    const graines = [[-20, 300, 0.35], [-30, 900, 0.1], [-10, 1500, -0.3], [1100, 420, Math.PI - 0.3], [1100, 1100, Math.PI + 0.15], [1090, 1700, Math.PI + 0.45], [300, 1960, -1.4], [760, 1960, -1.75], [520, -30, 1.55]];
+    graines.forEach(([x, y, a], i) => fougere(x, y, a, 230 + 60 * rnd(i), 4.2, 3, i * 31));
+    g.fillStyle = 'rgba(236,244,252,0.05)'; for (let i = 0; i < 900; i++) g.fillRect(rnd(i * 2) * 1080, rnd(i * 2 + 1) * 1920, 3, 3);   // poudre de givre
+  });
+  return GIVRE;
+}
+function eclat(x, y, s, braise) {                     // l'éclat en étoile : centre écrasé irrégulier, jambes de longueurs inégales ; braise = lueur orange discrète
+  g.save(); g.translate(x, y); g.scale(s, s);
+  if (braise > 0) { g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(0, 0, 6, 80, [[0, `rgba(255,107,26,${0.45 * braise})`], [1, 'rgba(255,107,26,0)']]); g.fillRect(-80, -80, 160, 160); g.globalCompositeOperation = 'source-over'; }
+  g.fillStyle = 'rgba(235,242,250,0.85)'; g.beginPath();
+  for (let i = 0; i < 11; i++) { const a = i / 11 * TAU, r = 9 + 9 * rnd(i + 21); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill();   // le verre écrasé, blanc laiteux
+  g.strokeStyle = ORANGE; g.lineWidth = 2; g.stroke();
+  g.strokeStyle = 'rgba(245,250,255,0.95)'; g.lineCap = 'round';
+  for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + 0.7 * rnd(i), l = 20 + 24 * rnd(i + 5); g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(Math.cos(a) * 12, Math.sin(a) * 12); g.lineTo(Math.cos(a + 0.12) * l * 0.55, Math.sin(a + 0.12) * l * 0.55); g.lineTo(Math.cos(a) * l, Math.sin(a) * l); g.stroke(); }
+  g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.arc(-4, -3, 3.5, 0, TAU); g.fill();
+  g.restore();
+}
+
+// ------------------------------------------------------------------ CLE 0 : l'ouverture
+const CX = 470, CY = 1010;
+const F1 = trace(CX + 26, CY - 4, -0.12, 720, 3), F2 = trace(CX - 26, CY + 6, Math.PI + 0.18, 560, 17);
+function ouverture(t) {
+  // ce qu'on voit à travers le verre : le ciel d'aube reflété, le lampadaire ambré, le toit de la maison d'en face
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#050b18'], [0.45, '#0e1d36'], [0.75, '#1c3150'], [1, '#2a3f5e']]); g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'lighter';
+  g.fillStyle = rad(860, 360, 0, 520, [[0, 'rgba(255,170,90,0.42)'], [0.3, 'rgba(255,150,70,0.14)'], [1, 'rgba(255,150,70,0)']]); g.fillRect(300, 0, 780, 900);
+  g.globalCompositeOperation = 'source-over';
+  g.save(); g.filter = 'blur(10px)'; g.fillStyle = '#0a1324';
+  g.beginPath(); g.moveTo(-40, 1260); g.lineTo(260, 1060); g.lineTo(600, 1260); g.lineTo(600, 1920); g.lineTo(-40, 1920); g.fill();
+  g.fillRect(560, 1300, 600, 700); g.restore();
+  // reflet en biais sur le verre
+  g.fillStyle = lin(0, 0, 1080, 1920, [[0, 'rgba(255,255,255,0)'], [0.3, 'rgba(210,228,255,0.10)'], [0.36, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, 0, 1080, 1920);
+  // le givre pousse depuis les bords
+  const k = 0.55 + 0.45 * ss(0, 1.0, t);
+  g.save(); g.globalAlpha = k; g.drawImage(givre(), 0, 0); g.restore();
+  g.fillStyle = rad(CX, CY, 260, 900, [[0, 'rgba(220,234,248,0)'], [1, `rgba(220,234,248,${0.18 * k})`]]); g.fillRect(0, 0, 1080, 1920);
+  // l'éclat, puis la fissure qui part et traverse
+  const tc = ss(0.35, 1.15, t);
+  dessineFissure(F1, tc, 6, 'rgba(236,246,255,0.92)', 'rgba(255,255,255,0.5)');
+  dessineFissure(F2, ss(0.55, 1.2, t), 5, 'rgba(236,246,255,0.85)', 'rgba(255,255,255,0.4)');
+  eclat(CX, CY, 2.2 + 0.04 * jolt(t, 0.35, 1, 30, 6), 1);
+  // le bas du pare-brise : joint noir, essuie-glace couché, bord du capot givré
+  g.fillStyle = '#05080e'; g.beginPath(); g.moveTo(0, 1600); g.quadraticCurveTo(540, 1560, 1080, 1600); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.save(); g.translate(120, 1585); g.rotate(-0.07); g.fillStyle = '#0d1118'; g.fillRect(0, -14, 760, 26); g.fillStyle = '#2a313c'; g.fillRect(0, -16, 760, 5);
+  g.fillStyle = 'rgba(230,240,252,0.6)'; for (let x = 0; x < 760; x += 9) g.fillRect(x, -19, 6, 4 + 3 * rnd(x)); g.restore();
+  g.fillStyle = lin(0, 1700, 0, 1920, [[0, '#b9c2cf'], [1, '#6c7584']]); g.beginPath(); g.moveTo(0, 1740); g.quadraticCurveTo(540, 1700, 1080, 1740); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  g.fillStyle = rad(540, 980, 560, 1220, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); g.fillRect(0, 0, 1080, 1920);
+  hook(t);
+}
+function hook(t) {
+  if (NOTXT) return;
+  const a = 1 - ss(3.6, 4.0, t);
+  g.save(); g.fillStyle = lin(0, 120, 0, 470, [[0, 'rgba(4,8,16,0)'], [0.4, `rgba(4,8,16,${0.5 * a})`], [1, 'rgba(4,8,16,0)']]); g.fillRect(0, 120, 1080, 350); g.restore();
+  txt('6 MONTHS.', 540, 252, 112, CREAM, a, 900);
+  txt('1 NIGHT.', 540, 378, 112, ORANGE, a, 900);
+}
+
+// ------------------------------------------------------------------ CLE 1 : la coupe du verre
+function coupe(t) {                                   // l'éclat vu en tranche, très gros : l'eau entrée dedans gèle et écarte le verre
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#040a16'], [1, '#0d1c34']]); g.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(230,240,255,${0.25 + 0.4 * rnd(i)})`; g.fillRect(rnd(i + 3) * 1080, rnd(i + 9) * 760, 3, 3); }
+  const Y = 760, F = ss(0.35, 0.8, t), O = 22 * ss(0.6, 1.1, t);     // F : l'eau devient glace ; O : le verre s'écarte
+  // la plaque de verre, épaisse, vue de côté ; l'éclat est une entaille en V par le haut
+  const V = [[540 - 150 - O, Y], [540 - O * 0.3, Y + 300], [540 + O * 0.3, Y + 300], [540 + 150 + O, Y]];
+  g.save(); g.beginPath(); g.rect(0, Y, 1080, 760); g.moveTo(...V[0]); V.forEach(p => g.lineTo(...p)); g.closePath(); g.clip('evenodd');
+  g.fillStyle = lin(0, Y, 0, Y + 760, [[0, '#cfe3f5'], [0.5, '#8fb3d6'], [1, '#5e86b0']]); g.fillRect(0, Y, 1080, 760);
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(0, Y, 1080, 10); g.restore();
+  g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 4; g.beginPath(); V.forEach(p => g.lineTo(...p)); g.stroke();
+  // dans l'entaille : l'eau (bleue, lisse) qui devient glace (blanche, à facettes) et déborde
+  const wy = Y + 120 - 40 * F;
+  g.save(); g.beginPath(); V.forEach(p => g.lineTo(...p)); g.closePath(); g.clip();
+  g.fillStyle = `rgba(${Math.round(lerp(60, 235, F))},${Math.round(lerp(130, 245, F))},${Math.round(lerp(220, 255, F))},0.92)`; g.fillRect(0, wy, 1080, 400);
+  if (F > 0.05) { g.strokeStyle = `rgba(150,190,230,${0.8 * F})`; g.lineWidth = 3; for (let i = 0; i < 14; i++) { const x = 540 + (rnd(i) - 0.5) * 220, y = Y + 40 + rnd(i + 4) * 220; g.beginPath(); g.moveTo(x - 30, y); g.lineTo(x, y - 24); g.lineTo(x + 30, y); g.stroke(); } }
+  g.restore();
+  // la glace pousse : deux flèches qui écartent les parois
+  const k = ss(0.45, 0.9, t);
+  g.fillStyle = `rgba(255,107,26,${k})`;
+  [[-1], [1]].forEach(([d]) => { const x = 540 + d * (120 + 40 * k); g.beginPath(); g.moveTo(x, Y + 110); g.lineTo(x + d * 70, Y + 150); g.lineTo(x, Y + 190); g.closePath(); g.fill(); g.fillRect(Math.min(x, x - d * 60), Y + 138, 60, 24); });
+  // au fond du V, la fissure part dans le verre
+  const fk = ss(0.7, 1.2, t);
+  dessineFissure(trace(540, Y + 300, Math.PI / 2, 420, 41, 12), fk, 6, 'rgba(255,255,255,0.95)', 'rgba(255,255,255,0.5)');
+  dessineFissure(trace(530, Y + 320, Math.PI / 2 + 0.6, 260, 43, 12), fk * 0.9, 4, 'rgba(255,255,255,0.85)');
+  g.fillStyle = rad(540, 960, 520, 1180, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.5)']]); g.fillRect(0, 0, 1080, 1920);
+}
+
+// ------------------------------------------------------------------ CLE 2 : la fin, la voiture dans l'allée
+function fin(t) {
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0d1a33'], [0.38, '#30486e'], [0.52, '#7a7f96'], [0.56, '#1a2234'], [1, '#121821']]); g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(820, 1000, 0, 520, [[0, 'rgba(255,170,100,0.35)'], [1, 'rgba(255,170,100,0)']]); g.fillRect(300, 480, 780, 1000); g.globalCompositeOperation = 'source-over';
+  // maisons au loin
+  g.fillStyle = '#0b1324'; g.beginPath(); g.moveTo(0, 1080); g.lineTo(0, 900); g.lineTo(170, 800); g.lineTo(340, 900); g.lineTo(340, 1080); g.fill();
+  g.fillRect(700, 880, 380, 200); g.fillStyle = 'rgba(236,178,96,0.7)'; g.fillRect(90, 930, 44, 52); g.fillRect(860, 930, 40, 46);
+  // l'allée givrée
+  g.fillStyle = lin(0, 1060, 0, 1920, [[0, '#2a3348'], [1, '#56627c']]); g.beginPath(); g.moveTo(330, 1060); g.lineTo(750, 1060); g.lineTo(1180, 1920); g.lineTo(-100, 1920); g.fill();
+  // la voiture de face, plongée légère : capot, pare-brise, toit
+  g.save(); g.translate(540, 1240);
+  g.fillStyle = '#0c1220'; g.beginPath(); g.ellipse(0, 330, 470, 50, 0, 0, TAU); g.fill();
+  g.fillStyle = lin(0, -260, 0, 320, [[0, '#cfc6b3'], [1, '#8f8676']]);
+  g.beginPath(); g.moveTo(-420, 300); g.lineTo(-430, 60); g.quadraticCurveTo(-400, -10, -300, -40); g.lineTo(300, -40); g.quadraticCurveTo(400, -10, 430, 60); g.lineTo(420, 300); g.closePath(); g.fill();   // capot et ailes
+  g.fillStyle = 'rgba(240,246,255,0.55)'; g.fillRect(-380, 0, 760, 24);                                                     // givre sur le capot
+  // pare-brise
+  const P = [[-300, -40], [-235, -330], [235, -330], [300, -40]];
+  g.fillStyle = lin(0, -330, 0, -40, [[0, '#3c5476'], [1, '#93a8c4']]); g.beginPath(); P.forEach(p => g.lineTo(...p)); g.closePath(); g.fill();
+  g.strokeStyle = '#8f8676'; g.lineWidth = 16; g.stroke();
+  g.fillStyle = '#b8af9c'; g.fillRect(-240, -370, 480, 44);                                                                   // toit
+  g.globalCompositeOperation = 'lighter'; g.fillStyle = lin(0, -120, 0, -40, [[0, 'rgba(255,150,70,0)'], [1, 'rgba(255,150,70,0.35)']]); g.fillRect(-300, -120, 600, 80); g.globalCompositeOperation = 'source-over';   // la soufflerie chauffe le bas du pare-brise
+  g.save(); g.beginPath(); P.forEach(p => g.lineTo(...p)); g.closePath(); g.clip();
+  dessineFissure(trace(-40, -170, -0.06, 330, 3, 9), 1, 3.2, 'rgba(240,248,255,0.95)', 'rgba(255,255,255,0.4)');
+  dessineFissure(trace(-58, -168, Math.PI + 0.12, 300, 17, 9), 1, 3, 'rgba(240,248,255,0.9)');
+  g.restore();
+  eclat(-48, -170, 0.9, 0.8);
+  // sur le capot : la petite seringue de résine qui aurait suffi
+  g.save(); g.translate(150, 140); g.rotate(-0.25);
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(6, 20, 90, 12, 0, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(235,240,245,0.85)'; g.fillRect(-70, -14, 110, 28); g.fillStyle = ORANGE; g.fillRect(-60, -10, 70, 20);    // corps transparent, résine orange
+  g.fillStyle = '#d9dde2'; g.fillRect(40, -6, 34, 12); g.fillRect(-92, -20, 22, 40); g.restore();
+  g.restore();
+  g.fillStyle = rad(540, 1100, 520, 1200, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); g.fillRect(0, 0, 1080, 1920);
+}
+
+window.draw = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, 1080, 1920);
+  [ouverture, coupe, fin][CLE](t);
+};
+window.timeline = () => ({ events: [{ type: 'texte_hook', t: 0, fin: 4.0, zone: 'haut', texte: '6 MONTHS. 1 NIGHT.' }] });
+</script></body></html>
