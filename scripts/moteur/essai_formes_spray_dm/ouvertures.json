@@ -1,0 +1,146 @@
+{
+ "pitch": "scripts/moteur/essai_formes_spray_dm/pitch.json",
+ "modele": "gemini-3.5-flash-lite",
+ "retenues": [
+  {
+   "texte": "Your windshield's frozen solid again, and you're already running late for work.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.09,
+   "mots": 12,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "That solid sheet of ice on your windshield isn't going anywhere with just your wipers.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.3,
+   "mots": 15,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "Your car's covered in thick frost, and scraping it off in the dark is miserable.",
+   "portes": [],
+   "notes": [],
+   "t_compris": 1.74,
+   "mots": 15,
+   "approche": "the problem already happening to you"
+  }
+ ],
+ "eliminees": [
+  {
+   "texte": "Standing out in the cold scraping ice off your windshield for ten minutes sucks.",
+   "portes": [
+    "chiffre absent du pitch : « ten » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": 1.96,
+   "mots": 14,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "Pouring hot water on a frozen windshield usually ends with a very expensive crack.",
+   "portes": [
+    "pas compris en 2 s : objet entendu trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 2.39,
+   "mots": 14,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "You've got ten minutes of scraping ahead of you just to see out your windshield.",
+   "portes": [
+    "pas compris en 2 s : objet entendu trop tard ou jamais",
+    "chiffre absent du pitch : « ten » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": 4.35,
+   "mots": 15,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "Reaching for the kettle to melt your windshield ice is a fast way to ruin glass.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 2.61,
+   "mots": 16,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "Most people spend ten freezing minutes every winter morning scraping ice off their glass.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais",
+    "chiffre absent du pitch : « ten » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": 4.35,
+   "mots": 14,
+   "approche": "a true number"
+  },
+  {
+   "texte": "Wasting ten minutes every morning hacking at frozen glass gets old really fast.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais",
+    "chiffre absent du pitch : « ten » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": 3.7,
+   "mots": 13,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "Thinking about pouring boiling water on that iced windshield? Don't do it.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 3.48,
+   "mots": 12,
+   "approche": "what you're about to do wrong"
+  },
+  {
+   "texte": "Eighty percent of drivers still use the scraper method when their windshield ices over.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais",
+    "chiffre absent du pitch : « percent » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": null,
+   "mots": 14,
+   "approche": "a true number"
+  },
+  {
+   "texte": "That frozen windshield is going to cost you twenty minutes before you even leave.",
+   "portes": [
+    "chiffre absent du pitch : « twenty » (A5, exactitude)"
+   ],
+   "notes": [],
+   "t_compris": 1.09,
+   "mots": 14,
+   "approche": "what it costs you right now"
+  },
+  {
+   "texte": "You wake up to a completely iced windshield and zero time to deal with it.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 2.83,
+   "mots": 15,
+   "approche": "the problem already happening to you"
+  },
+  {
+   "texte": "About three minutes into scraping frozen glass, your fingers are totally numb.",
+   "portes": [
+    "pas compris en 2 s : objet + problème entendus trop tard ou jamais"
+   ],
+   "notes": [],
+   "t_compris": 2.83,
+   "mots": 12,
+   "approche": "a true number"
+  }
+ ]
+}
