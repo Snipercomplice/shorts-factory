@@ -228,10 +228,7 @@ def chiffres_inventes(texte, pitch):
     """Nombres dits qui n'apparaissent nulle part dans le pitch (exactitude, lecons_actives A5)."""
     source = json.dumps(pitch, ensure_ascii=False).lower()
     source += " " + " ".join(w for d, w in CHIFFRES.items() if re.search(r"(?<![0-9])" + d + r"(?![0-9])", source))
-    # une durée de geste (« wait ten seconds ») n'est pas une statistique (correction du moteur de Muse, 9/12)
-    geste = {m.group(1).lower() for m in re.finditer(NOMBRE.pattern + r"\s+(seconds?|minutes?)\b", texte, re.I)}
-    return [m for m in NOMBRE.findall(texte) if m.lower() not in geste
-            and not re.search(r"(?<![a-z0-9])" + re.escape(m.lower()) + r"(?![a-z0-9])", source)]
+    return [m for m in NOMBRE.findall(texte) if not re.search(r"(?<![a-z0-9])" + re.escape(m.lower()) + r"(?![a-z0-9])", source)]
 
 
 def noter_ouverture(texte, pitch, accroche=False):

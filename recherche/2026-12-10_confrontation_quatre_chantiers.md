@@ -78,8 +78,8 @@ Le fichier réécrit de Muse n'ayant pas été transmis, ses idées ont été po
 - `FORMES` (prediction, mythe, mystere, enjeu, demo), `formes_pour` (forme suggérée +10, signaux du pitch, ordre par défaut), `detecter_forme`, `classer` (tourniquet par forme : 4 mythes et 1 prédiction donnent mythe, prédiction, mythe…), `ecrire` par forme avec arrêt à deux formes qui passent, `noter --forme`.
 - Retirées : « I » obligatoire en phrase 2, « But » en phrase 3, quiz en ouverture. La question de prédiction reste exigée de la forme prediction, avertissement pour les autres.
 - Gardées sans changement, parce que ce sont des repères que h n'a pas changés : mots, phrases et durée (`reperes.film`). Muse les passait en avertissement : à décider par h.
-- Repris en plus : « wait ten seconds » n'est plus compté comme un chiffre inventé (le script spray passe désormais) ; deux motifs du ton moralisateur (« you're doing it wrong », « most people are too ») rejoignent la faute prêtée.
-- Non repris : la pause de prédiction à 1,0 s (friction avec R26, à h), la boucle ouverte obligatoire, `verifier_suite` (P7 et R30 couvrent déjà).
+- Repris en plus : deux motifs du ton moralisateur (« you're doing it wrong », « most people are too ») rejoignent la faute prêtée.
+- Non repris : l'exception « wait ten seconds » (abandonnée plus haut, A5), la pause de prédiction à 1,0 s (friction avec R26, à h), la boucle ouverte obligatoire, `verifier_suite` (P7 et R30 couvrent déjà).
 - `python3 tools/moteur_scripts.py --test` : 0 échec. `python3 tools/coherence.py` : 0 contradiction. La génération Gemini par forme n'a pas encore tourné.
 - Non touché : `editorial/recette.md` décrit encore le gabarit unique (croyance en « je », « But »). Le réécrire change la recette : à h, après l'essai.
 
