@@ -4,9 +4,9 @@ Fil fabricant : Refondre shorts-factory pour convertir
 
 Procédés : gros-plan-objet-0s, objet-et-probleme-en-2s (ouverture) ; gain-ressenti-mesure, transformation-en-direct (preuve) ; boucle-de-phrase (fin). Piège évité : piege-schema-fond-sombre (la vue de l'intérieur du phare, abandonnée le 10/12).
 
-État au 10/12/2026, 13:34 Bruxelles : script jugé (fil séparé, 12:01, ok, 8 sur 10) ; « ok planche » de h à 12:40 ; voix jugée « au niveau »
+État au 10/12/2026, 14:00 Bruxelles : script jugé (fil séparé, 12:01, ok, 8 sur 10) ; « ok planche » de h à 12:40 ; voix jugée « au niveau »
 (prise A ralentie de 5 %, 12:54) ; film animé sur la voix montée, sons Mixkit, mesures ci-dessous faites sur le sixième rendu (889 images, 29,63 s, corrigé après la première relecture) et sur son export du 10/12 à 13:52 Bruxelles, repère de série posé (`Phares_ternis_Instagram.mp4`, SHA-256 28aa2833…) ;
-planche des images clés refaite sur le film fini, verdict du fil séparé : R24 « au niveau », R25 « compris » le 10/12 à 13:49 Bruxelles (`verdict_images.json`) ; relecture du film par un fil séparé : première rendue à 13:41 (0 grave, 8 mineurs), cinq mineurs corrigés, seconde demandée à 13:57 ; « ok vidéo » : pas donné.
+planche des images clés refaite sur le film fini, verdict du fil séparé : R24 « au niveau », R25 « compris » le 10/12 à 13:49 Bruxelles (`verdict_images.json`) ; relecture du film par un fil séparé : première rendue à 13:41 (0 grave, 8 mineurs), cinq mineurs corrigés, seconde rendue à 13:58 (0 grave, 4 mineurs, R02 et R29 « au niveau », `verdict_film.json`) ; « ok vidéo » : pas donné.
 
 Ce qui n'est pas tenu, dit sans détour : la prise de voix brute dépassait le débit du juge et a été ralentie de 5 % (artefacts non conclus, à l'oreille
 de h) ; à 79 mots, les fenêtres de la V2 ne laissent que 0,60 s de pause avant la réponse ; le pari de h (étape 3) n'a jamais été donné ; le numéro
@@ -35,7 +35,7 @@ de série (4) est provisoire.
 | R21 | contrôles du spectateur passés, résultats notés | fait : mesuré sur l'export, spectateur/compte_rendu.md (`tools/spectateur.py`) : à 2 s on a entendu « I just put in brand new bulbs, » (7 mots), étendue de la voix 10,0 demi-tons, texte lu à l'écran « NEW BULBS. », « STILL DIM. » et le sous-titre ; 5 coupes détectées (trois vraies, plus les jours de l'accéléré), plan le plus long 10,4 s ; phrases toutes entendues, sauf « Triple-A » transcrit « AAA » ; fins de phrase : la question monte (+5,0), la réponse descend (−2,4), la dernière descend (−3,4) alors que le style demandait une phrase laissée en suspens sur « because ». contraste_pic.json : voir R13 |
 | R26 | quelque chose à voir et à entendre à chaque instant | fait : `tools/attention.py` sur le rendu et son mixage (relancé par le verrou d'export, reçu verrou_export.json), pauses lues dans timeline.json : 0 bloquant ; pause de prédiction de 20,85 à 21,45 s (0,60 s) et pause après la réponse de 22,35 à 22,80 s (0,45 s), l'image bouge pendant les deux |
 | R31 | durée et mots | fait : 79 mots, 29,63 s, un seul chiffre dit (« a fifth ») ; à ce nombre de mots la voix ralentie tient 2,99 mots par seconde et les silences du montage totalisent 5,50 s avant la question |
-| R02, R29 | film jugé par un fil séparé | à venir : le relecteur séparé rend `verdict_film.json` sur l'export (dossier /mnt/project-files/relectures/cloudylights/, demandé au coordinateur le 10/12 à 13:39 Bruxelles) |
+| R02, R29 | film jugé par un fil séparé | fait : `verdict_film.json` rendu le 10/12/2026 à 13:58 Bruxelles (12:58:54Z) par le fil « Juger le texte et la planche des phares ternis » sur l'export `Phares_ternis_Instagram.mp4` (SHA-256 28aa2833…) : R02 « au niveau » ; R29 « au niveau » sur l'image, le son et le rythme, contre la pince, le volant et la clé morte. Limites dites par le relecteur : il avait déjà jugé le texte, les planches et le premier film (pas un fil neuf), il juge le son sur mesures, et il a comparé aux gagnants sur planches et mesures sans les revoir image par image |
 
 ## Relecture du film par un fil séparé
 
@@ -54,4 +54,14 @@ le texte et les planches. Sa lecture « sans le son » n'est donc pas celle d'un
 | aucun sous-titre pendant la réaction du raton | 9,0 à 10,4 s | Relecture : réponse : gardé, la voix se tait à ce moment-là ; la réaction se lit à l'image (la boîte retombe, les sourcils tombent) |
 | le raton sort en glissant, coupé à mi-corps | 24 à 25 s | corrigé : il part 0,2 s plus tôt et sort en 1,2 s au lieu de 1,6 s |
 
-Seconde relecture, sur le film corrigé : @@RELEC2@@
+Seconde relecture, 10/12/2026 à 13:58 Bruxelles (12:58:54Z), export 28aa2833… : 0 défaut grave, 4 mineurs, R02 et R29 « au niveau » (`RELECTURE.md`, `verdict_film.json`).
+Des huit mineurs du premier passage, quatre ont disparu (poing, réflecteur, fondus superposés, sortie du raton), un est retiré par le relecteur (pas de parole de 9,0 à 10,4 s, donc pas de sous-titre manquant), trois restent et gardent la réponse écrite ci-dessus. Un défaut neuf.
+
+| Défaut relevé au second passage | Seconde | Suite donnée |
+|---|---|---|
+| le sous-titre « so if the bulb looks blurry through it, » passe sur la boîte « NEW » et l'ampoule au sol pendant le glissement de caméra (défaut neuf) | 24,8 à 25,3 s | Relecture : réponse : pas corrigé dans cet export. Le défaut dure 0,5 s et ne cache ni la preuve ni un mot. Le corriger demande un septième rendu, un troisième export et une troisième relecture ; il part avec les retouches que h demandera au « ok vidéo » (remède prévu : remonter ce sous-titre de 110 px pendant le glissement, ou sortir la boîte du cadre 0,5 s plus tôt) |
+| écriteau « AAA LAB TEST, 2018 » sur une allée de maison, de nuit | 10,5 à 12,0 s | Relecture : réponse : inchangée (source nommée à l'écran, essai fait sur des phares de voitures) ; atténué, l'optique claire n'est plus montrée que sous « Then I found a Triple-A lab test » |
+| jour et nuit en alternance | 13,0 à 17,0 s | Relecture : réponse : inchangée (trois cycles de 1,6 s, pentes nulles) ; le relecteur le dit « pénible, sans contresens », c'est le point que h doit regarder en premier |
+| optique claire et optique jaune côte à côte avant la question | 18,0 à 19,0 s | Relecture : réponse : inchangée ; le relecteur confirme que « le pari reste ouvert » (on devine un écart, pas sa taille) |
+
+Remarque du relecteur, sans défaut compté : à 22,0 s le bas de « Only about a fifth. » descend à 80,2 % de la hauteur, à la limite du cinquième bas ; à vérifier par h sur un téléphone, légende ouverte.
