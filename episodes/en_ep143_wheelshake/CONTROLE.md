@@ -102,3 +102,7 @@ Procédés : non lancé (`tools/procedes.py brief`), à faire avant la voix.
 - Le pack son `/mnt/project-files/son/pack_v1/norm` est absent des fichiers du projet : sans `SOUND_PACK` qui pointe sur
   un vrai pack Mixkit, le rendu s'arrête en mode Reel. **Fait le 9/12** : pack partiel `/mnt/project-files/son/pack_reel_wheelshake/norm` (11 fichiers Mixkit téléchargés depuis assets.mixkit.co, mêmes noms que pack_v1 mais pas les fichiers d'origine ; provenance dans `credits.json`) ; rendu avec `SOUND_PACK=/mnt/project-files/son/pack_reel_wheelshake/norm`.
 - Vérifier que riser + impact à la ligne clé tiennent dans le sting d'une seconde (R12).
+
+## Fin changée — option A (10/12/2026)
+
+Ligne 8 : « Skip it, and next time you're on the highway, » → « Wheel or seat, where do you feel the shake? ». Décision de Muse sous la carte blanche de h (confirmée le 10/12 à 11:40). La question clôt le pari de la ligne 5, sans promesse de série. Le découpage garde la clé `boucle` (même rôle, mêmes plans) ; ses deux notes « la phrase s'arrête » ne valent plus. À refaire avant toute sortie : nouveau « ok ép. » de h, voix de la ligne 8, calage, rendu, verrou.
