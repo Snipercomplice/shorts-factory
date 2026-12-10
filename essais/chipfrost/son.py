@@ -35,7 +35,10 @@ def main():
                        (si, -44), (si + 0.4, -80), (DUR, -80)], T)[:, None]
     b = lire(f"{S}/oiseaux_matin.wav", ss=17); b = b[:N]; b = np.pad(b, ((0, N - len(b)), (0, 0))); b /= rms(b)
     amb += b * courbe([(0, -80), (m, -80), (m + 0.6, -30), (q - 0.1, -30), (q + 0.15, -64), (nu, -64), (nu + 0.2, -80),
-                       (si, -80), (si + 0.5, -48), (re, -48), (re + 0.3, -34), (fi, -34), (fi + 0.4, -30), (DUR - 0.25, -32), (DUR, -50)], T)[:, None]
+                       (si, -80), (si + 0.5, -48), (re, -48), (re + 0.3, -34), (fi, -34), (fi + 0.4, -80), (DUR, -80)], T)[:, None]
+    # oiseaux de la fin : un passage dense de l'enregistrement (45,5 s), pour que la dernière seconde ne soit jamais muette
+    b2 = lire(f"{S}/oiseaux_matin.wav", ss=45.5); b2 = b2[:N]; b2 = np.pad(b2, ((0, N - len(b2)), (0, 0))); b2 = np.roll(b2, int(fi * SR), 0); b2 /= rms(b2)
+    amb += b2 * courbe([(0, -90), (fi, -90), (fi + 0.4, -32), (DUR - 0.3, -32), (DUR, -55)], T)[:, None]
     # 2. musique du hook, de 0 s au fondu (R12), sans grave pour ne pas boucher la fissure
     mus = musique_hook(lire(f"{S}/musique_nuit.mp3"), N, gain_db=-24, a=7.0, lo=140)
     ecrire_musique(mus, H); amb += mus
