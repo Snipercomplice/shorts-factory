@@ -1,52 +1,31 @@
-# Verdict des trois images clés, ép. 144 (phares ternis), deuxième planche
+# Verdict des images clés du film fini, ép. 144 (0,8 s ; 9,7 s ; 22,0 s)
 
-Juge : Claude, fil séparé « Juger le texte et la planche des phares ternis », 2026-12-10 vers 11:40Z.
-Ordre suivi : les trois images seules, puis `intention_images.md`, puis `images_cles.jpg`.
+Juge : Claude, fil séparé « Juger le texte et la planche des phares ternis », 2026-12-10T12:33:43Z (horloge).
+Fichier : `essais/cloudylights/images_cles.jpg`, commit 31008d0, SHA-256 a732924e… (vérifié sur la branche).
+Limite habituelle : je connais le script, ma lecture n'est pas aveugle au sens strict.
 
-**Verdicts : R24 « au niveau », R25 « compris ».**
+**R24 « au niveau », R25 « compris ».**
 
-Limite, la même qu'à la première planche : je connais le script, donc ma lecture n'est pas aveugle au sens strict.
+## Ce que je vois
+- **0,8 s** : la nuit, la bruine, le phare jauni et voilé d'une berline crème qui luit sans éclairer, avec une flaque courte.
+  Au sol, la boîte « NEW » et l'ampoule usée. « NEW BULBS. STILL DIM. », « I just put in brand-new bulbs, ». Compris.
+- **9,7 s** : la voiture de face, deux optiques jaunes, deux flaques courtes. Le raton tient la boîte « NEW » et la regarde,
+  bouche tombante. Pas de sous-titre à cet instant, entre deux phrases. Je lis : il a acheté des ampoules neuves pour rien,
+  et les phares restent jaunes et faibles. Compris.
+- **22,0 s** : le même cadre en plus large. À gauche, une optique claire et un long cône blanc sur le sol mouillé ; à droite,
+  l'optique jaune et une flaque courte avec la boîte et l'ampoule. Le raton est dans le coin, il regarde le spectateur.
+  « Only about a fifth. » en orange. Compris.
 
-## 1. Ce que j'ai vu, avant de lire l'intention
-- **Image 1 (0,8 s)** : nuit, bruine, une allée de banlieue. Gros plan sur le phare jauni et voilé d'une berline crème, qui
-  luit sans éclairer ; la flaque au sol est maintenant courte et faible. Au sol : une boîte « NEW » ouverte et une ampoule
-  sombre. Texte : « NEW BULBS. STILL DIM. » Compris en moins d'une seconde.
-- **Image 2 (8,8 s)** : un autre cadre, la voiture de face et de près, avec deux optiques jaunes et deux flaques courtes.
-  Le raton, au premier plan, tient la boîte « NEW » à deux mains, bouche tombante, sourcils baissés, regard vers la caméra.
-  Sous-titre : « so I bought the good ones. » Je lis : il a acheté des ampoules neuves, il n'est pas content, et les phares
-  restent jaunes et faibles.
-- **Image 3 (21,8 s)** : le même cadre de face, plus large. À gauche, une optique claire, lumière blanche, long cône blanc
-  sur le sol mouillé jusqu'à la caméra ; à droite, l'optique jaune, une flaque courte où sont posées la boîte et la vieille
-  ampoule. Le raton, dans le coin en bas à droite, regarde le spectateur. Sous-titre : « Only about a fifth. » Je lis : même
-  voiture, un phare neuf contre un phare jauni, et le jauni ne donne qu'un cinquième de la lumière. Compris.
+## Changements par rapport à la deuxième planche
+- Image 2 : le raton regarde la boîte, et ses bras sont pleins (ils étaient translucides). Corrigé.
+- Image 3 : la traînée blanche horizontale a disparu. Corrigé.
 
-## 2. Comparaison avec l'intention
-- Image 1 : conforme. La flaque meurt bien avant la boîte.
-- Image 2 : conforme sur le cadre, la boîte et les deux flaques courtes. Écart : le raton regarde la caméra, pas la boîte, et
-  sa tête ne penche pas. La déception se lit quand même à la bouche.
-- Image 3 : conforme. Les deux intérieurs ont la même disposition, en miroir (un grand bol, un petit) ; à droite on la devine
-  sous le jaune. Le raton ne cache plus le sol. Le « sourcil levé » ne se voit pas, le visage est neutre.
+## R24 contre la pince et la clé morte
+Dessin et lumière au niveau, et même au-dessus (scène éclairée par l'objet, pluie dans les faisceaux). Un état neuf à chaque
+image clé : le problème, l'achat raté, la preuve neuf contre jauni dans le même cadre. Lisible sur un téléphone. Au niveau.
 
-## 3. Image 2 : la lecture de Gemini suffit-elle ?
-Oui. La phrase dite à 8,8 s est « so I bought the good ones » : l'image doit montrer l'achat, et elle le montre. La
-déception et les phares faibles sont un plus : je les lis à la bouche du raton et aux deux flaques courtes, Gemini ne les dit
-pas. « Still dim » est porté par l'image 1 et par le texte du hook. Pour rendre la déception plus sûre, faire regarder la
-boîte au raton (comme prévu) ou les phares derrière lui, tête penchée : non bloquant.
-
-## 4. Défauts restants, du plus au moins visible (aucun bloquant)
-1. **Image 2 : bras du raton translucides.** Autour des avant-bras et des mains, un contour clair et un remplissage
-   semi-transparent laissent voir le sweat et le sol à travers, comme des bulles. Sur un téléphone, ça se remarque.
-2. **Image 2 : regard caméra au lieu de la boîte** (voir plus haut).
-3. **Image 3 : traînée horizontale du phare neuf.** Le reflet blanc sort du bouclier et traverse jusqu'au bord gauche du
-   cadre ; ça ressemble à un défaut de rendu plus qu'à un éblouissement.
-4. **Image 3 : expression du raton** neutre au lieu du sourcil levé prévu ; elle reste différente de l'image 2, ce qui suffit.
-
-## 5. R24 contre la pince et la clé morte
-- Dessin et lumière : au niveau, voire au-dessus (scène éclairée par l'objet, pluie dans les faisceaux, sol mouillé).
-- Ce qui change d'état : maintenant au niveau. Gros plan du problème, puis l'erreur (achat, déception), puis la preuve
-  (neuf contre jauni, même cadre). Comme dans les gagnants, chaque image clé dit un état différent.
-- Lisibilité sur un téléphone : bonne ; textes en haut et au centre, rien dans le cinquième bas sauf le corps du raton.
-- Verdict : **au niveau**.
-
-## Empreintes
-Verdict lié au fichier de la branche : `essais/cloudylights/images_cles.jpg` au commit 93100118, SHA-256 44f6bdcd… (vérifié). Les copies du dossier partagé ont d'autres empreintes, mais leurs pixels sont identiques une fois décodés (comparaison image par image, aucune différence) : le dossier change les octets du fichier, pas l'image. Ma description vaut donc pour les fichiers de la branche.
+## Restes, non bloquants
+- 9,7 s tombe entre deux sous-titres. Si l'image clé sert de vignette ou de capture, 9,0 s (sous « so I bought the good ones »)
+  dirait l'erreur en mots aussi.
+- 22,0 s : le sous-titre orange chevauche l'épaule du raton. Il reste lisible.
+- Le visage du raton à 22,0 s reste neutre (le « sourcil levé » prévu ne se voit pas). Il diffère quand même de celui de 9,7 s.
