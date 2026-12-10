@@ -308,6 +308,15 @@ def roles_v2(lignes):
     return ["hook", "belief"] + milieu + ["prediction", "payoff"] + ["fin"] * (len(lignes) - q - 2)
 
 
+def boucle_fermee(lignes):
+    """La dernière phrase reprend un mot fort (4 lettres ou plus, hors mots outils) de la première, ou promet la suite (« Tomorrow »,
+    « Next ») : avertissement seulement si non, le juge humain tranche (moteur de Muse)."""
+    outils = {"this", "that", "with", "from", "your", "have", "when", "what", "then", "them", "they", "just", "again",
+              "there", "these", "those", "about", "every", "would", "could", "it's", "you're", "into", "over", "here"}
+    mots = lambda l: set(re.findall(r"[a-z']{4,}", l.lower())) - outils
+    return bool(re.match(r"\s*(tomorrow|next)\b", lignes[-1], re.I) or mots(lignes[0]) & mots(lignes[-1]))
+
+
 def noter_script(lignes, pitch, forme=None):
     """lignes = [texte, …] → (échecs, avertissements). forme : celle demandée au générateur, sinon détectée.
     Depuis le 10/12/2026 (cinq formes, h « suivons-le pour voir ») : la question de prédiction n'est exigée que de la
@@ -354,6 +363,8 @@ def noter_script(lignes, pitch, forme=None):
         if r and m[0][1] < 10 and i < 3:
             echecs.append(f"réponse « {r} » dite avant 10 s (phrase {i + 1}, ~{m[0][1]} s)")
         t = m[-1][2] + PAUSE_PT
+    if len(lignes) > 1 and not boucle_fermee(lignes):
+        avert.append("boucle ouverte : la dernière phrase ne reprend aucun mot fort de la première (boucle_fermee, Muse)")
     if t > DUREE_MAX + 0.5:
         avert.append(f"durée de voix estimée {t:.1f} s (repère : {DUREE_MIN}-{DUREE_MAX} s)")
     return echecs, avert
