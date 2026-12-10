@@ -1,9 +1,10 @@
 # Planche des images clés : les phares ternis (`en_ep144_cloudylights`), 10/12/2026
 
 « ok ép. » de h : 10/12 à 11:38 Bruxelles. **Deuxième planche** : la première a été jugée par un fil séparé le 10/12 vers 12:17,
-R24 « en dessous », R25 « compris » (`verdict_images_planche1.json`, `verdict_images_planche1_notes.md`). Celle-ci attend un
-nouveau verdict (R24, R25), puis « ok planche » de h. Rien d'autre n'est animé : entre les trois images, le film n'existe pas
-encore. Aucun rendu final avant « ok planche ».
+R24 « en dessous », R25 « compris » (`verdict_images_planche1.json`, `verdict_images_planche1_notes.md`). Celle-ci a été jugée
+par le même fil séparé, verdict reçu le 10/12 à 12:36 Bruxelles : **R24 « au niveau », R25 « compris »** (`verdict_images.json`,
+`verdict_images_notes.md`, liés à `images_cles.jpg` du commit 9310011, SHA-256 44f6bdcd…). Elle attend « ok planche » de h.
+Rien d'autre n'est animé : entre les trois images, le film n'existe pas encore. Aucun rendu final avant « ok planche ».
 
 Fichiers : `images_cles.jpg` (les trois images au-dessus de deux gagnants, la pince et la clé morte), `cles/1_ouverture.jpg`,
 `cles/2_erreur.jpg`, `cles/3_reponse.jpg`, toutes sorties de `film.html` :
@@ -55,6 +56,17 @@ optique neuve) : c'est l'image 3.
 - `aveugle_cles_image2.json` : image 2 actuelle, **refusée une seconde fois**. Le lecteur dit qui et où, et « the raccoon has
   purchased new lightbulbs for the car » ; il ne dit ni la déception ni que les phares restent faibles. Deux essais, même
   cause : arrêt des retouches, la question est posée au fil séparé.
+
+## Verdict de la deuxième planche (fil séparé, reçu le 10/12 à 12:36 Bruxelles)
+R24 « au niveau », R25 « compris ». Sur l'image 2, le juge tranche : la phrase dite à 8,8 s est l'achat, l'image le montre,
+la déception est un plus. Quatre restes, aucun bloquant, à corriger dans le film (les images jugées ne se retouchent pas : une
+image retouchée change d'empreinte et le verdict tombe) :
+1. image 2 : les bras du raton paraissent translucides (contour clair, on voit le fond à travers) ;
+2. image 2 : le raton regarde la caméra, pas la boîte, et sa tête ne penche pas assez ;
+3. image 3 : la traînée blanche horizontale du phare neuf va jusqu'au bord gauche et se lit comme un défaut de rendu ;
+4. image 3 : le sourcil levé ne se voit pas, le visage est neutre.
+Limites dites par le juge : il connaît le script, sa lecture n'est pas aveugle au sens strict. Les deux fichiers de verdict
+portent une heure en avance sur leur réception (11:32Z reçu à 11:17Z, 11:45Z reçu à 11:36Z) : correction demandée au fil juge.
 
 ## Non vérifié
 - Le lecteur à l'aveugle lit « un phare neuf et un vieux » dans l'image 3 : « même ampoule derrière les deux » n'est pas lu.
