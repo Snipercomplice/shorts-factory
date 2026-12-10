@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Bande-son du Reel « l'éclat au premier gel » (ép. 145, 30,6 s). Instants lus dans timeline.json (window.timeline() de film.html).
-Enregistrements Mixkit seulement (h 3/12) : vent d'hiver 1175 (nuit), oiseaux du matin 2472 (fin), verre 759 (attaque seule,
-filtrée : la fissure), glaçons 2834 (la glace qui se forme), whoosh 1490 (plongée dans le verre), souffle 1461 (le gravillon
-qui disparaît, la raclette). Provenance : episodes/en_ep145_chipfrost/sons.json. Pas de musique.
+"""Bande-son du Reel « l'éclat au premier gel » v3 (ép. 145, 30,4 s, plan de reprise de Muse, issue 698). Instants lus dans
+timeline.json (window.timeline() de film.html). Enregistrements Mixkit seulement (h 3/12), provenance dans
+episodes/en_ep145_chipfrost/sons.json : vent d'hiver 1175 (nuit), oiseaux du matin 2472 (matin, été de la résine), verre 759
+(attaque seule, filtrée : les fissures), glaçons 2834 (la glace qui se forme), whoosh 1490 (le pari, la plongée dans le verre),
+souffle 1461 (les fausses pistes qui tombent), pop 2364 (caillou, raclette, « 60 % » qui entrent), goutte 1879 (l'eau qui
+entre, la résine). Musique : Mixkit 168 « Staring at the Night Sky », de 0 s au fondu du hook seulement (R12), grave coupé.
+Pendant les deux silences (pari, avant la résine), l'ambiance baisse de 16 dB pour que le silence s'entende.
 
   node tools/rendu_html.mjs essais/chipfrost/film.html x --frames 0 --out /tmp/x --timeline essais/chipfrost/timeline.json
   python3 essais/chipfrost/son.py sortie.wav [voix.mp3]
@@ -16,33 +19,44 @@ from son_canvas import *
 
 S = "/mnt/project-files/son/en_ep145_chipfrost"; H = os.path.dirname(os.path.abspath(__file__))
 EV = evenements(f"{H}/timeline.json")
-DUR = 30.6; N = int(SR * DUR); T = np.arange(N) / SR
+DUR = 30.4; N = int(SR * DUR); T = np.arange(N) / SR
+e = lambda k: EV[k][0]
 
 
 def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else "son.wav"
     voix = sys.argv[2] if len(sys.argv) > 2 else os.path.join(H, "..", "..", "episodes", "en_ep145_chipfrost", "voix.mp3")
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2))
-    m = EV["matin"][0]
-    # 1. nuit : vent d'hiver bas jusqu'au matin ; matin : oiseaux, doux
+    m, p, q, nu, pl, si, fi = e("matin"), e("whoosh"), e("pause_pari"), e("nuit"), e("plongee"), e("silence"), e("fin")
+    re = e("goutte") - 1.2                                    # début du plan de la résine
+    # 1. ambiances : vent la nuit (début, indice), oiseaux le matin ; le verre en coupe n'a que le vent, bas
     w = lire(f"{S}/vent_hiver.wav"); w = bande(boucle(w, 0.5, 12.5, N, 0.8), 80, 6000); w /= rms(w)
-    amb += w * courbe([(0, -30), (m - 0.3, -30), (m + 0.6, -70), (DUR, -70)], T)[:, None]
-    b = lire(f"{S}/oiseaux_matin.wav", ss=20); b = b[:N]; b = np.pad(b, ((0, N - len(b)), (0, 0))); b = np.roll(b, int(m * SR), 0); b /= rms(b)
-    amb += b * courbe([(0, -80), (m, -80), (m + 0.8, -30), (DUR - 0.5, -30), (DUR, -60)], T)[:, None]
-    # 2. la fissure : l'attaque du verre 759, sans le fracas (0,3 s), filtrée vers l'aigu ; deux fois
+    amb += w * courbe([(0, -30), (m - 0.2, -30), (m + 0.4, -75), (nu - 0.2, -75), (nu + 0.3, -32), (pl, -32), (pl + 0.6, -44),
+                       (si, -44), (si + 0.4, -80), (DUR, -80)], T)[:, None]
+    b = lire(f"{S}/oiseaux_matin.wav", ss=20); b = b[:N]; b = np.pad(b, ((0, N - len(b)), (0, 0))); b /= rms(b)
+    amb += b * courbe([(0, -80), (m, -80), (m + 0.6, -30), (q - 0.1, -30), (q + 0.3, -46), (nu, -46), (nu + 0.2, -80),
+                       (si, -80), (si + 0.5, -48), (re, -48), (re + 0.3, -34), (fi, -34), (fi + 0.4, -30), (DUR - 0.4, -30), (DUR, -60)], T)[:, None]
+    # 2. musique du hook, de 0 s au fondu (R12), sans grave pour ne pas boucher la fissure
+    mus = musique_hook(lire(f"{S}/musique_nuit.mp3"), N, gain_db=-24, a=7.0, lo=140)
+    ecrire_musique(mus, H); amb += mus
+    # 3. les fissures : attaque du verre 759 (0,35 s), filtrée vers l'aigu
     v = norm(bande(lire(f"{S}/verre.wav"), 1800, None))
-    for t in EV["fissure"]: poser(fx, v, t, 0.0, 0.35, -8, fi=0.001, fo=0.15, vitesse=1.3)
-    for t in EV["fissure2"]: poser(fx, v, t, 0.0, 0.35, -6, fi=0.001, fo=0.15, vitesse=1.1)
-    # 3. fausses pistes : souffle court quand le gravillon disparaît et quand la raclette entre
-    sf = norm(lire(f"{S}/souffle.wav"))
-    for t in EV["gravillon"] + EV["raclette"]: poser(fx, sf, t - 0.2, 0.0, None, -18)
-    # 4. plongée dans le verre : whoosh
+    poser(fx, v, e("fissure"), 0.0, 0.35, -8, fi=0.001, fo=0.15, vitesse=1.3)
+    poser(fx, v, e("fissure2"), 0.0, 0.35, -6, fi=0.001, fo=0.15, vitesse=1.1)
+    # 4. fausses pistes : pop à l'entrée, souffle quand elles tombent ; « 60 % » entre sur un pop
+    po = norm(lire(f"{S}/pop.wav")); sf = norm(lire(f"{S}/souffle.wav"))
+    for k in ("caillou", "raclette", "soixante"): poser(fx, po, e(k), 0.0, None, -14)
+    for k in ("caillou_tombe", "raclette_tombe"): poser(fx, sf, e(k) - 0.1, 0.0, None, -20)
+    # 5. whoosh au pari et à la plongée dans le verre
     wh = norm(lire(f"{S}/whoosh.wav"))
-    for t in EV["plongee"]: poser(fx, wh, t - 0.5, 0.0, None, -16)
-    # 5. la glace se forme : cliquetis de glaçons filtrés, ralentis
+    poser(fx, wh, p - 0.35, 0.0, None, -18); poser(fx, wh, pl - 0.45, 0.0, None, -16)
+    # 6. l'eau entre (une goutte, basse), la glace se forme (glaçons filtrés, ralentis), la résine tombe (la même goutte, nette)
+    go = norm(lire(f"{S}/goutte.wav"))
+    poser(fx, go, e("eau") - 0.02, 0.97, 1.12, -18, fi=0.002, fo=0.05, vitesse=0.85)
     gl = norm(bande(lire(f"{S}/glacons.wav"), 900, 9000))
-    for t in EV["gel"]: poser(fx, gl, t - 0.3, 0.0, 1.6, -16, fi=0.05, fo=0.4, vitesse=0.8)
-    # 6. voix à 0 s, ambiance et bruitages baissés sous elle
+    poser(fx, gl, e("gel") - 0.3, 0.0, 1.6, -16, fi=0.05, fo=0.4, vitesse=0.8)
+    poser(fx, go, e("goutte") - 0.02, 0.97, 1.12, -9, fi=0.002, fo=0.05)
+    # 7. voix à 0 s, ambiance et bruitages baissés sous elle
     vx = lire(voix, mono=True)[:N]; vx = np.pad(vx, (0, N - len(vx)))
     ducking(amb, fx, vx)
     voixm = np.stack([vx, vx], 1) / 2 ** 0.5 / rms(vx[np.abs(vx) > 0.01]) * db(-15)
