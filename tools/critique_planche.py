@@ -19,7 +19,7 @@ Usage :
   python3 tools/critique_planche.py episodes/<id> --video export.mp4    # après le rendu : planche contact 2 i/s (60 vues)
   python3 tools/critique_planche.py episodes/<id> --video export.mp4 --brut   # la vidéo elle-même (≤ 18 Mo, quota)
   python3 tools/critique_planche.py episodes/<id> [--video export.mp4] --verdict v.json   # enregistrer un verdict Claude
-  python3 tools/critique_planche.py episodes/<id> --texte               # AVANT la voix : le juge TEXTE de la recette V2
+  python3 tools/critique_planche.py episodes/<id> --texte [--verdict v.json]   # AVANT la voix : le juge TEXTE de la recette V2
         # (9/12/2026). Texte seul, sans image : un spectateur l'entend une fois (les deux premières phrases, son pari
         # avant le payoff, ce qu'il retient), puis un monteur applique la grille T1-T9, avec les passages de
         # editorial/recette.md cités dans la consigne (étapes 2 à 6, budget, « écrire pour l'oreille », fins permises,
@@ -38,7 +38,7 @@ Usage :
 Chaque verdict est aussi ajouté au dossier de bord (tools/bord.py : contexte des étapes d'avant, renvoi à l'étape fautive,
 non_examine, ecart_reference).
 Sortie : episodes/<id>/critique_planche.json (ou critique_video.json, critique_texte.json) ; code 0 = ok, 1 = à corriger, 2 = erreur,
-3 = aucun modèle n'a répondu → juge Claude (lire critique_<kind>_a_juger.md, juger, puis --verdict).
+3 = aucun modèle n'a répondu → juge Claude (lire critique_<kind>_a_juger.md, juger, puis --verdict ; en mode texte : --texte --verdict).
 Bascule (31/10) : liste MODELS (quota du jour épuisé ou 404 = modèle sauté tout de suite ; 503 = 1 reprise à 10 s ;
 2 tours), puis secours OpenAI-compatible si JUGE_SECOURS_URL + JUGE_SECOURS_MODELE sont définis (ex. xAI Grok :
 https://api.x.ai/v1/chat/completions, clé injectée par le proxy), puis juge Claude (code 3).
@@ -402,7 +402,7 @@ def juge_claude(ep, kind, prompt, media):
         f.write(f"# Juge Claude, fil séparé : Gemini indisponible ({time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())})\n\n"
                 f"Image à lire une seule fois : `{media}`\n\nÉcrire le verdict JSON (format ci-dessous) dans "
                 f"`{ep}/verdict_claude.json` puis lancer :\n`python3 tools/critique_planche.py {ep} "
-                f"{'--video <export> ' if kind == 'video' else ''}--verdict {ep}/verdict_claude.json`\n\n"
+                f"{'--video <export> ' if kind == 'video' else '--texte ' if kind == 'texte' else ''}--verdict {ep}/verdict_claude.json`\n\n"
                 "Ce verdict se rend dans un fil SÉPARÉ de celui qui fabrique (recette V2 : aucun juge n'est rendu par le fil "
                 "qui fabrique). Rester aussi sévère que Gemini : juger texte caché, monde réel, physique ; un doute = P0."
                 "\n\n## Consigne (identique à Gemini)\n\n" + prompt + "\n")
@@ -453,8 +453,18 @@ def essai():
             ("la grille d'avant n'y est plus (C0 du 2/11, fin « what to tell someone »)", "3,000-mile sticker" not in c and "what to tell someone" not in c and "C0 " not in c)]:
         ko += not bon
         print(("  ok    " if bon else "  ÉCHEC ") + nom)
+    try:                                        # le dossier remis au fil séparé donne la commande du mode texte (10/12)
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()):
+            juge_claude(ep, "texte", c, "script.json (texte seul, aucune image)")
+    except SystemExit:
+        pass
+    remis = open(os.path.join(ep, "critique_texte_a_juger.md"), encoding="utf-8").read()
+    bon = f"critique_planche.py {ep} --texte --verdict" in remis
+    ko += not bon
+    print(("  ok    " if bon else "  ÉCHEC ") + "sans modèle : le dossier remis au fil séparé enregistre le verdict avec --texte")
     shutil.rmtree(d, ignore_errors=True)
-    print(f"{ko} échec(s)" if ko else "juge texte : 10 sur 10 comme attendu")
+    print(f"{ko} échec(s)" if ko else "juge texte : 11 sur 11 comme attendu")
     return 1 if ko else 0
 
 

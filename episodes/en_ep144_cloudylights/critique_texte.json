@@ -1,68 +1,99 @@
 {
+ "juge": "Claude, fil séparé « Juger le texte et la planche des phares ternis » (Gemini en 429)",
+ "heure": "2026-12-10T10:55:00Z",
+ "lu": "script.json de la branche claude/reel-phares-ternis, commit ef5189b, texte seul, une lecture",
  "ok": false,
  "note_sur_10": 6,
- "retenu": "Yellowed plastic headlights block eighty percent of light, so replace cloudy covers.",
+ "retenu": "Yellowed plastic blocks most light, so replace the headlight, not bulbs.",
  "deux_phrases": {
   "sujet": true,
   "raison_de_rester": true,
   "contre_pied": true,
   "reponse_cachee": true
  },
- "question_accroche": "Why are brand new headlight bulbs still dim?",
- "pari": "Yellowed plastic blocks most of the light from getting through.",
- "pari_juste": true,
+ "question_accroche": "If new bulbs didn't fix it, what is keeping the light in?",
+ "pari": "About half of the light still gets out.",
+ "pari_juste": false,
  "non_examine": [
-  "Qualité de l'animation et rendu visuel",
-  "Design sonore et mixage audio",
-  "Contenu exact des liens Web externes"
+  "les sources (liens AAA, Consumer Reports, ADAC non ouverts) : chiffres pris tels que sources.md les cite",
+  "l'image réelle, le son, la voix et le minutage (relance 1 à 9-11 s, relance 2 à 19-21 s, payoff à 20-26 s)",
+  "la façon dont Kore prononce « a AAA »"
  ],
- "ecart_reference": "none known",
+ "ecart_reference": "Les meilleurs explicateurs montrent la mesure en comparaison directe au moment du chiffre (même mur, optique jaunie contre optique neuve, même ampoule) ; le script ne dit pas que la phrase 5 tombe sur cette image, à fixer au tableau phrase vers image.",
  "prevision": {
-  "pct_regarde": 51,
-  "partages_pm": 1.6
+  "pct_regarde": 50,
+  "partages_pm": 1.0
  },
  "idees": [
-  "Les ampoules neuves ne résolvent pas le problème si l'optique est ternie",
-  "Les UV jaunissent le plastique des phares au fil des années",
-  "Des phares opaques ne laissent passer qu'environ 20% de la lumière",
-  "Si l'ampoule n'est pas visible à travers le plastique, il faut remplacer l'optique"
+  "des ampoules neuves et des phares toujours faibles",
+  "la croyance : phares faibles = ampoules usées",
+  "un essai AAA : ampoules neuves derrière des optiques jaunies",
+  "le chiffre : environ un cinquième",
+  "le plastique garde le reste",
+  "le test : voir l'ampoule à travers le plastique, sinon changer l'optique"
  ],
  "p0": [
   {
-   "plan": 7,
-   "probleme": "La boucle de fin avec 'but' s'enchaîne mal logiquement avec la phrase 1 ('replace the headlight, but I just put in brand-new bulbs...'). De plus, aucune ligne clé n'est formellement définie (ligne_cle: none) et le script dépasse le nombre de phrases cible (7 phrases au lieu de 5 ou 6).",
-   "correction": "If you can't see the bulb through the plastic, it's time for new headlights, not",
+   "plan": 4,
+   "probleme": "« So how much light do you think got out? » puis « The plastic ate the rest » : le chiffre d'AAA (22,43 % de l'optique d'origine) mesure la lumière dans le faisceau, aux points de mesure de la route ; la source citée dans sources.md dit elle-même que la lumière sortait « extremely diffuse and showed almost no cutoff ». Une bonne part sort donc, mais part à côté. Dire « got out » et « ate the rest », c'est affirmer que 80 % de la lumière ne sort pas du phare : plus fort que la source, et faux en physique (diffusion en plus de l'absorption).",
+   "correction": "So how much light do you think still reached the road?",
+   "cible": "texte"
+  },
+  {
+   "plan": 6,
+   "probleme": "« if you can't see the bulb through it, replace the headlight » : un repère dit comme une loi. La source dit « difficult to see » et « replaced or restored » ; l'exception connue n'est pas couverte : sur beaucoup de phares à lentille ou à LED, on ne voit pas l'ampoule même avec une optique neuve, et le spectateur qui a un phare clair conclurait à tort qu'il doit le changer. Le geste doit être un premier test et garder le contraste avec la croyance (l'optique, pas l'ampoule).",
+   "correction": "The plastic ate the rest, so if the bulb looks blurry through it, replace the headlight, not the bulb, because",
    "cible": "texte"
   }
  ],
  "p1": [
   {
    "plan": 3,
-   "probleme": "La phrase 3 crée un découpage haché qui monte le total à 7 phrases. Fusionner avec la phrase 4 fluidifie le récit pour atteindre le format de 5 à 6 phrases.",
-   "correction": "Then an AAA lab test showed what happens behind older plastic yellowed by the sun.",
+   "probleme": "« a AAA lab test » : risque que la voix lise « a A A A » ; à l'oral américain on dit « a Triple-A ».",
+   "correction": "Then I found a Triple-A lab test: new bulbs behind old headlights, yellowed by years of sun.",
    "cible": "texte"
   },
   {
-   "plan": 0,
-   "cible": "texte",
-   "probleme": "7 phrases, repère 5 ou 6",
-   "correction": "regrouper ou couper"
+   "plan": 3,
+   "probleme": "Trois mots pour l'objet en cause : « headlights » (la lumière en phrase 1, l'optique en phrase 3, le bloc en phrase 6) et « the plastic » en phrase 6, qui n'a jamais été nommé avant. À l'oreille, « the plastic » arrive sans antécédent.",
+   "correction": "Then I found a Triple-A lab test: new bulbs behind old headlights whose plastic had yellowed in the sun.",
+   "cible": "texte"
+  },
+  {
+   "plan": 2,
+   "probleme": "Ordre des temps : la croyance vient après la scène de la phrase 1 ; « I always figured » se lit comme un présent d'habitude. Un plus-que-parfait relie mieux à la phrase 1 (devant elle, « because » doit tenir).",
+   "correction": "I'd always figured dim headlights meant worn-out bulbs, so I'd bought the good ones.",
+   "cible": "texte"
+  },
+  {
+   "plan": 1,
+   "probleme": "La cause (optique jaunie) est connue d'une partie des conducteurs (kits de rénovation partout) et l'image d'ouverture la montre dès 0 s : la seule question vraiment cachée est le chiffre, qui n'arrive qu'en phrase 4. Le film tient tant que la phrase 3 avance vite vers la question.",
+   "correction": "Garder la phrase 3 courte (12 mots environ) pour que la question tombe tôt ; ne pas ajouter d'explication avant elle.",
+   "cible": "sujet"
+  },
+  {
+   "plan": 6,
+   "probleme": "Budget : avec les deux corrections P0, le texte passe de 75 à 80 mots, à la limite haute.",
+   "correction": "Si besoin, couper « by years of sun » en « by the sun » en phrase 3.",
+   "cible": "texte"
   }
  ],
  "manques": [],
  "points_forts": [
-  "Accroche directe fondée sur une expérience vécue crédible",
-  "Preuve basée sur un organisme reconnu (AAA) et un chiffre parlant ('a fifth')",
-  "Conseil pratique simple et immédiatement vérifiable sur son propre véhicule"
+  "Phrase 1 : douleur reconnue et contre-pied en une seule phrase, au « je », hook « NEW BULBS. STILL DIM. » fidèle",
+  "Croyance que beaucoup partagent (phares faibles = ampoules usées), sans faute prêtée au spectateur",
+  "Une seule idée, un seul chiffre, sourcé ; mon pari (la moitié) était faux, la réponse surprend",
+  "Boucle de phrase propre : « because » + phrase 1 donne une raison qui se tient",
+  "Ton chaleureux, geste à la portée de tous, aucune menace"
  ],
  "verifie_par_le_code": [
-  "7 phrases, repère 5 ou 6"
+  "mots, phrases, liste noire, question de prédiction, sources.md : rien à signaler"
  ],
  "_meta": {
-  "modele": "gemini-3.6-flash",
+  "modele": "claude-session",
   "media": "script.json",
-  "secondes": 68.1,
-  "tokens_gemini": 8356,
-  "date": "2026-12-10T10:44:13Z"
+  "secondes": 0,
+  "tokens_gemini": null,
+  "date": "2026-12-10T10:59:28Z"
  }
 }
