@@ -76,7 +76,7 @@ def main():
     # ---- le cahot du début (le hayon ficelé qui tape)
     choc(fx, "clac.wav", EV["cahot"], -15, 0.3, hi=1200)
     # ---- le cœur qui cogne
-    for k in range(4): choc(fx, "coeur_lent.wav", TT["pounding"] + 0.55 * k + 0.03, -13 - 2 * k, 0.5, hi=900)
+    for k in range(4): choc(fx, "coeur_lent.wav", TT["pounding"] + 0.55 * k + 0.03, -16 - 2 * k, 0.5, hi=900)
     # ---- la caméra file vers le pot : un souffle ; le pot gronde ; le tourbillon sur « back into »
     poser(fx, bande(vent, 300, 3000) / 3, EV["souffle_camera"], 1.0, 1.0 + (TT["exhaust"] - EV["souffle_camera"]), -27, fi=0.9, fo=0.5)
     poser(fx, bande(mot, 40, 240) / 3, TT["exhaust"] - 0.3, 3.0, 3.0 + (TT["and"] - TT["exhaust"]) + 0.6, -17, fi=0.35, fo=0.9)
