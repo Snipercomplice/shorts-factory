@@ -10,14 +10,14 @@ Historique : v1 (`film.html`, dix plans) jugée par h le 10/12 19:52 « on compr
 - Script : v3, 85 mots, aucune phrase sans verbe (`tools/style_script.py` : 0 % de fragments, hors repère de longueur 65-80, alerte assumée : un récit parlé coûte plus de mots).
 - Voix : Kore, prise A du 11/12 (35,5 s brute), remontée à 32,3 s par `voix/montage.py A`, sans accélération. Un silence doublé après « You know the one. » ramené de 1,28 à 0,65 s.
 - Son : `son.py`, enregistrements Mixkit seulement (`episodes/en_ep146_treetrunk/sons.json`), aucun son de synthèse. La chanson de Noël de l'autoradio (Mixkit musique 93) court sous tout le trajet : alerte R12 (musique hors de l'ouverture) assumée, c'est un son de la scène et le sujet d'une phrase. -14,2 LUFS, crête vraie -2,9 dBTP. `tools/ecoute_mix.py` : 0 bloquant, 0 point à revoir ; fond à -15,7 dB sous la voix quand elle parle.
-- Sources (lues le 10/12) : Mazda MX-5 2023, Honda « Carbon Monoxide Gas », Kia K4 2026 (citations dans `script.json`). Les notices se contredisent sur les vitres (Honda : ouvertes, Kia/Hyundai : fermées) : le film n'en parle pas. Le geste commun (air extérieur, ventilation à fond) ira dans la légende.
+- Sources (lues le 10/12, Mazda3 le 11/12) : Mazda3 2023 (à l'image), Honda « Carbon Monoxide Gas », Kia K4 2026 (citations dans `script.json`). Les notices se contredisent sur les vitres (Honda : ouvertes, Kia/Hyundai : fermées) : le film n'en parle pas. Le geste commun (air extérieur, ventilation à fond) ira dans la légende.
 - Aperçu : `/mnt/project-files/videos/sapin_coffre/Sapin_coffre_v2.mp4` (SHA-256 3665239b76f6…, multiplexage simple, pas `tools/export.sh`).
 
 Procédés : geste du quotidien qui rate au « je » dès la première phrase ; ironie dramatique (l'image montre la fumée entrer pendant que le narrateur accuse la chanson) ; un seul décor, mécanisme montré dans la scène ; source à l'écran ; fin en retour d'image (le même trajet, le sapin sur le toit).
 
 ## Limites connues
 - Aucun juge séparé n'a vu ce film (mode fait main) : le seul avis qui compte ici est celui de h.
-- « Turns out a moving car pulls its own exhaust back into an open trunk » : conforme aux notices (Mazda : « will cause exhaust gas to be drawn into the cabin ») ; la forme exacte de la boucle de fumée à l'image est une illustration.
-- La notice citée est celle d'une MX-5, qui n'a pas de hayon ; la phrase vaut pour tout coffre ouvert.
+- « Turns out a moving car pulls its own exhaust back into an open trunk » : conforme aux notices (Mazda3 : « An open liftgate/trunk lid in a moving vehicle will cause exhaust gas to be drawn into the cabin ») ; la forme exacte de la boucle de fumée à l'image est une illustration.
+- Juge séparé (fil « Juger le texte et la planche des phares ternis », 11/12 13:07) : un défaut grave, la notice à l'image était celle de la MX-5, roadster à deux places, pour une familiale à hayon. Corrigé le 11/12 : notice Mazda3 2023, « Do not drive with the liftgate/trunk lid open », phrase vérifiée sur mazdausa.com. Cinq défauts mineurs laissés (fiche presque figée 3 s, « My dad » sans père annoncé, 1 s de silence après « never quiet », « Next year, » peu visible, l'intoxication racontée comme issue normale).
 - Dans le film l'enfant se réveille à l'air froid, vitre baissée, voiture arrêtée : c'est le récit, pas une consigne (les notices divergent sur les vitres en roulant).
 - Claude n'entend pas le mix ni la chanson choisie : l'oreille de h juge la voix et les sons.
