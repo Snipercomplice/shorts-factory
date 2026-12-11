@@ -54,6 +54,7 @@ def main():
     roule = (1 - ss(s8 - 0.5, s8 + 0.15, T)) + ss(s9 - 0.05, s9 + 0.25, T)            # la voiture roule (tout sauf l'arrêt)
     notice = ss(s7 - 0.05, s7 + 0.15, T) * (1 - ss(s8 - 0.3, s8, T))
     efface = 1 - 0.8 * ss(TT["and"], TT["monoxide"] + 0.1, T) * (1 - ss(s7 - 0.1, s7 + 0.1, T))   # « you can't smell » : tout s'efface
+    efface = efface * (1 - 0.5 * ss(TT["then"], TT["then"] + 0.3, T) * (1 - ss(TT["turns"] - 0.3, TT["turns"] + 0.2, T)))   # « my kid went quiet » : le fond se retire aussi
     # ---- la route, le moteur, le vent d'hiver
     route = lit(rec("route.wav"), N)
     amb += bande(route, 60, 4000) * (db(-33) * roule * efface * (1 - 0.6 * notice))[:, None]
@@ -71,7 +72,7 @@ def main():
     lvl = (db(-36) + (db(-31) - db(-36)) * pres + (db(-25) - db(-31)) * blame) * tait + db(-45) * (1 - tait) * (1 - ss(TT["turns"] - 0.3, TT["turns"], T))
     mus += bande(ch, 280, 2600) * lvl[:, None]
     fin = ss(s9 - 0.02, s9 + 0.5, T)
-    mus += bande(ch, 120, 9000) * (db(-23) * fin)[:, None]
+    mus += bande(ch, 120, 9000) * (db(-25) * fin)[:, None]
     # ---- le cahot du début (le hayon ficelé qui tape)
     choc(fx, "clac.wav", EV["cahot"], -15, 0.3, hi=1200)
     # ---- le cœur qui cogne

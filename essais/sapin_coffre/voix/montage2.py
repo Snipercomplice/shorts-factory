@@ -62,8 +62,6 @@ for r0, r1, k in runs:
 pose(t, len(a) / SR)
 fin_voix = max(i for i in range(len(out)) if abs(out[i]) > 0.003) / SR if np.abs(out).max() > 0.003 else pos
 DUR = round(fin_voix + FIN, 2); out = out[:int(DUR * SR)]
-w = wave.open(f'{H}/voix2_montee.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 def vers(tm):
     c = min(carte, key=lambda c: 0 if c[0] <= tm <= c[1] else min(abs(tm - c[0]), abs(tm - c[1])))
     return round(c[2] + min(max(tm, c[0]), c[1]) - c[0], 2)
@@ -72,6 +70,56 @@ W = [[vers(m[0]), vers(m[1]), m[2]] for m in mots]
 for r0, r1, i in runs:
     W[i][1] = vers(r0); W[i + 1][0] = vers(r1)
     W[i][0] = min(W[i][0], W[i][1] - 0.05); W[i + 1][1] = max(W[i + 1][1], W[i + 1][0] + 0.05)
+# ---- recalage sur le son monté : whisper range mal les mots autour des silences (« I pulled » posé sur la fin de « don't. »)
+def silences(x, seuil=-42, mini=0.2):
+    f = SR // 50; n = len(x) // f; e = 20 * np.log10(np.sqrt((x[:n * f].reshape(n, f) ** 2).mean(1)) + 1e-9); S = []; i = 0
+    while i < n:
+        if e[i] < seuil:
+            j = i
+            while j < n and e[j] < seuil: j += 1
+            if (j - i) / 50 >= mini: S.append([i / 50, j / 50])
+            i = j
+        else: i += 1
+    return S
+def fusion(S, blip=0.08):                      # deux silences séparés par un souffle très court n'en font qu'un
+    M = []
+    for s in S:
+        if M and s[0] - M[-1][1] < blip: M[-1][1] = s[1]
+        else: M.append(list(s))
+    return M
+def recale():
+    """Les bords des mots suivent les silences réels du montage ; un mot sans ponctuation resté seul avant un vrai silence
+    (≥ 0,3 s) appartient au groupe qui suit (« I » de « I pulled over »)."""
+    S = fusion(silences(out))
+    for m in W:
+        for s0, s1 in S:
+            if s0 <= m[0] < s1: m[0] = round(s1, 2)
+            elif m[0] < s0 and m[1] > s1:
+                if s0 - m[0] < m[1] - s1: m[0] = round(s1, 2)
+                else: m[1] = round(s0, 2)
+            elif s0 < m[1] <= s1 and m[0] < s0: m[1] = round(s0, 2)
+        m[1] = max(m[1], round(m[0] + 0.05, 2))
+    for i in range(len(W) - 2, -1, -1):
+        if W[i][2][-1:] not in '.,:;?!' and any(s1 - s0 >= 0.3 and W[i][1] <= s0 + 0.05 and s1 <= W[i + 1][0] + 0.02 for s0, s1 in S):
+            d0 = min(0.12, (W[i + 1][1] - W[i + 1][0]) / 2); W[i][0] = W[i + 1][0]; W[i][1] = round(W[i][0] + d0, 2); W[i + 1][0] = W[i][1]
+    for i in range(1, len(W)): W[i][0] = max(W[i][0], round(W[i - 1][0] + 0.04, 2)); W[i][1] = max(W[i][1], round(W[i][0] + 0.04, 2))
+recale()
+# un silence trop long (deux coupes posées au même endroit) est ramené à sa cible + 0,1 s
+for s0, s1 in reversed(fusion(silences(out))):
+    if s1 >= fin_voix: continue
+    avant = max((m for m in W if m[0] <= s0), key=lambda m: m[0], default=None)
+    if not avant: continue
+    c = cible(avant[2].lower()) + 0.1
+    if s1 - s0 > c + 0.3:
+        a0, a1 = int((s0 + c / 2) * SR), int((s1 - c / 2) * SR); retire = (a1 - a0) / SR
+        out = np.concatenate([out[:a0], out[a1:]]); DUR = round(DUR - retire, 2)
+        for m in W:
+            if m[0] > s0: m[0] = round(m[0] - retire, 2); m[1] = round(m[1] - retire, 2)
+        print(f'silence après « {avant[2]} » ramené de {s1 - s0:.2f} à {c:.2f} s', file=sys.stderr)
+recale()
+out = out[:int(DUR * SR)]
+w = wave.open(f'{H}/voix2_montee.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 d = {'prise': P, 'dur': DUR, 'mots': W}
 json.dump(d, open(f'{H}/mots2.json', 'w'), ensure_ascii=False)
 open(os.path.join(H, '..', 'voix2.js'), 'w').write('// écrit par voix/montage2.py : ne pas modifier à la main\nconst VOIX2 = ' + json.dumps(d, ensure_ascii=False) + ';\n')
