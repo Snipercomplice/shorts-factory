@@ -1,0 +1,29 @@
+{
+ "fil": "Claude, fil séparé « Juger le texte et la planche des phares ternis »",
+ "date": "2026-12-11T14:31:23Z",
+ "fichiers": {
+  "Sapin_coffre_ouvert_Instagram.mp4": "55563f51b7ebf15701abce76b37ef470aa7c12600a2765706bbdd61f1960f0f7"
+ },
+ "verdicts": {
+  "R02": "au niveau",
+  "R29": {
+   "gagnants": [
+    "pince",
+    "garage",
+    "volant"
+   ],
+   "image": "au niveau",
+   "son": "au niveau",
+   "rythme": "au niveau"
+  }
+ },
+ "source": "Empreinte du reçu : essais/sapin_coffre/verrou_export.json au commit b8d94f9, reprise telle quelle. Fichier vu : copie /mnt/project-files/relectures/en_ep146/Sapin_coffre_ouvert_Instagram.mp4 (SHA lu 49a7f86a…, octets changés). MD5 des flux décodés égaux aux tiens : vidéo bdde7a3b35642b2910384cc7c67df029, audio cc46f269d77f8c772cd83923cf5276ee.",
+ "controle_contre_v3": "969 images de part et d'autre. PSNR image par image contre la v3 : minimum 51,3 dB, médiane 53,9 dB, aucune image dont l'écart moyen dépasse 2 niveaux. C'est le même rendu réencodé, sans artefact visible. Son : même mix, sans décalage (corrélation 0,999), -0,2 dB ; -14,4 LUFS, crête -2,7 dBFS, sans écrêtage.",
+ "defauts": {
+  "graves": 0,
+  "mineurs": 5,
+  "detail": "ceux de juge_film_v3.json, inchangés"
+ },
+ "remarque": "Aucun repère de série (« UH #N ») dans l'export, ni à 4,5-6,1 s ni à la fin, alors que l'ép. 145 en portait un. Ce n'est pas un défaut du film : à vérifier contre config/publication.json (série) et tools/repere_serie.mjs avant la sortie.",
+ "limites": "Je n'ai pas d'oreille."
+}
