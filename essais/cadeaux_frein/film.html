@@ -209,10 +209,10 @@ const OBJ = [
   { k: 'boite', p: [18, -3, -14], q: [0, -7, -10], c: [-30, 19, -54], dim: [26, 18, 22], col: '#c2262c', col2: '#9a1c22', motif: 'raies', ruban: '#f0c860', noeud: 1, r0: [-0.55, 0.22, -0.2], w: [0.05, 0.03, -0.03], v: 5 },
   { k: 'boite', p: [-25, 3, -21], q: [-24, -28.5, -10], c: [-44, 17.5, -26], dim: [15, 21, 13], col: '#e9dfce', col2: '#c2262c', motif: 'raies', ruban: '#1f6b4a', noeud: 1, r0: [0.5, -0.18, 0.22], w: [-0.04, 0.05, 0.04], v: 4 },
   { k: 'boite', p: [-35, -36, 22], q: [-24, -8, -10], c: [40, 18, -54], et: ['5 lb', '100 lb'], dim: [20, 20, 20], col: '#1f6b4a', col2: '#f4efe2', motif: 'pois', ruban: '#f4efe2', noeud: 1, r0: [0.7, -0.3, 0.5], w: [-0.06, 0.05, 0.05], v: 7 },
-  { k: 'boite', p: [32, -37, 48], q: [6, -2.5, -32], c: [-17, 5.5, -52], et: ['6 lb', '120 lb'], dim: [30, 9, 19], col: '#b98a55', col2: '#a57a48', motif: 'raies', ruban: '#c2262c', r0: [-0.3, 0.5, 0.2], w: [0.05, -0.06, 0.03], v: 8 },
+  { k: 'boite', p: [32, -37, 48], q: [6, -2.5, -32], c: [-17, 5.5, -52], et: ['8 lb', '160 lb'], dim: [30, 9, 19], col: '#b98a55', col2: '#a57a48', motif: 'raies', ruban: '#c2262c', r0: [-0.3, 0.5, 0.2], w: [0.05, -0.06, 0.03], v: 8 },
   { k: 'boite', p: [15, -44, 112], q: [0, -38, -10], c: [-24, -5, -50], et: ['1 lb', '20 lb'], dim: [12, 12, 12], col: '#234a8c', col2: '#dfe8f5', motif: 'pois', ruban: '#dfe8f5', noeud: 1, r0: [0.9, 0.4, -0.6], w: [0.09, 0.07, -0.05], v: 8 },
   { k: 'boite', p: [47, -9, 56], q: [0, -24, -10], c: [30, 0, -52], et: ['4 lb', '80 lb'], dim: [16, 16, 16], col: '#7a2a6a', col2: '#f0c860', motif: 'pois', ruban: '#f0c860', noeud: 1, r0: [0.2, 0.6, 0.3], w: [0.05, 0.04, 0.06], v: 8 },
-  { k: 'boite', p: [12, 16, 66], q: [25, -5, -10], c: [-4, 21, -54], et: ['8 lb', '160 lb'], dim: [22, 14, 18], col: '#1d6f78', col2: '#f0c860', motif: 'raies', ruban: '#f0c860', noeud: 1, r0: [0.6, 0.35, -0.3], w: [0.06, -0.04, 0.05], v: 7 },
+  { k: 'boite', p: [12, 16, 66], q: [25, -5, -10], c: [-4, 21, -54], et: ['6 lb', '120 lb'], dim: [22, 14, 18], col: '#1d6f78', col2: '#f0c860', motif: 'raies', ruban: '#f0c860', noeud: 1, r0: [0.6, 0.35, -0.3], w: [0.06, -0.04, 0.05], v: 7 },
   { k: 'boite', p: [-33, 22, 44], q: [-22, -7, -32], c: [18, 19, -54], dim: [18, 18, 18], col: '#c2262c', col2: '#f4efe2', motif: 'pois', ruban: '#f4efe2', noeud: 1, r0: [-0.4, 0.5, 0.6], w: [-0.05, 0.05, 0.04], v: 6 },
   { k: 'boite', p: [38, 26, 96], q: [25, -22, -10], c: [-20, 18, -26], et: ['3 lb', '60 lb'], dim: [14, 20, 14], col: '#e9dfce', col2: '#1f6b4a', motif: 'raies', ruban: '#c2262c', noeud: 1, r0: [0.3, -0.4, 0.2], w: [0.04, 0.06, -0.05], v: 7 },
   { k: 'sphere', p: [-10, 12, 100], r: 3.3, v: 7, bonk: 2 }, { k: 'sphere', p: [24, 6, 36], r: 3.3, v: 6 }, { k: 'sphere', p: [-22, 30, 86], r: 3.3, v: 7 }, { k: 'sphere', p: [2, 34, 118], r: 3.3, v: 6 },
@@ -238,7 +238,7 @@ const pop = x => x <= 0 ? 0 : 1 - Math.exp(-x * 9) * Math.cos(x * 17);
 const choc = (t, t0, f = 34, d = 7) => t < t0 ? 0 : Math.exp(-(t - t0) * d) * Math.sin((t - t0) * f);
 const Wd = (re, n = 0) => V.mots.filter(w => re.test(w[2]))[n] || V.mots[V.mots.length - 1];
 const T = { seat: Wd(/^seat/)[1], scarf: Wd(/^scarf/)[0] - 0.13, fine1: Wd(/^fine/)[1], clem: Wd(/^clementines/)[0] - 0.15, fine2: Wd(/^fine/, 1)[1], aunt: Wd(/^My$/)[0], kind: Wd(/^kind/)[1], missed: Wd(/^missed/)[0], ear: Wd(/^ear/)[0], inch: Wd(/^inch/)[0], inchF: Wd(/^inch/)[1],
-  only: Wd(/^that$/)[0] - 0.12, brakF: Wd(/^braking/)[1], one: Wd(/^One/)[0], math: Wd(/^math/)[1], thirty: Wd(/^thirty/)[0], crash: Wd(/^crash/)[0], hits: Wd(/^hits/)[0], twenty: Wd(/^twenty/)[0], weight: Wd(/^weight/)[1],
+  only: Wd(/^that$/)[0] - 0.12, brakF: Wd(/^braking/)[1], one: Wd(/^One/)[0], math: Wd(/^math/)[1], thirty: Wd(/^thirty/)[0], crash: Wd(/^crash/)[0], hits: Wd(/^hits/)[0], twenty: Wd(/^twenty/)[0], times: Wd(/^times/)[0], its: Wd(/^its/)[0], does: Wd(/^does/)[0], weight: Wd(/^weight/)[1],
   so: Wd(/^So$/)[0], twop: Wd(/^two-pound/)[0], forty: Wd(/^forty/)[0], fortyF: Wd(/^forty/)[1], pres: Wd(/^presents/)[0] - 0.06, now: Wd(/^now/)[1], cats: Wd(/^cat's/)[0] - 0.08, way: Wd(/^way/)[1] };
 const TA = T.seat + 0.09,          // fin du premier tableau : retour arrière
   TP = T.scarf,                    // tout est revenu sur la pile ; le pied touche le frein
@@ -259,8 +259,9 @@ const TIN = OBJ.find(o => o.k === 'ronde'), ECH = OBJ.find(o => o.k === 'echarpe
     if (!o.l && o.p) o.l = [o.p[0] * 0.9 + 8 * (rnd2(i, 73) - 0.5), 22 + 8 * rnd2(i, 74), cl(o.p[2] + 30, 6, 138)];
     if (!o.la) o.la = o.r0 ? [o.r0[0] + 1.2 * (rnd2(i, 75) - 0.5), 0.5 * (rnd2(i, 76) - 0.5), 0.4 * (rnd2(i, 77) - 0.5)] : [0, 0, 0]; }); }
 // les étiquettes de poids : elles sortent une à une, puis se retournent du fond vers nous pendant « hits at twenty times its weight »
-const PES = OBJ.filter(o => o.et && o !== TIN).sort((a, b) => b.p[2] - a.p[2]);
-PES.forEach((o, n) => { o.tA = TM + 1.0 + 0.09 * n; o.tF = lerp(T.hits, T.weight - 0.3, n / (PES.length - 1)); }); TIN.tA = TM + 1.3; TIN.tF = T.forty - 0.04;
+const HEROS = { '¼ lb': [196, 505], '6 lb': [540, 425], '8 lb': [884, 505] };      // trois étiquettes seulement, du plus léger au plus lourd : on a le temps de les lire
+const PES = Object.keys(HEROS).map(k => OBJ.find(o => o.et && o.et[0] === k));
+PES.forEach((o, n) => { o.slot = HEROS[o.et[0]]; o.tA = [T.does, T.does + 0.34, T.math - 0.1][n]; o.tF = [T.twenty - 0.06, T.times - 0.04, T.its + 0.02][n]; }); TIN.tg = [-1, -1, -40, -150]; TIN.tA = T.twop - 0.2; TIN.tF = T.forty - 0.04;
 
 // le temps du tableau arrêté : il coule à peine
 const TDv = t => kf(t, [[0, 0], [TA, TA, 'lin'], [TP, 4.3, 'lin'], [TGEL, 4.65, 'lin'], [TREP, 5.1, 'lin'], [TM, 5.1], [TG, 6.6, 'lin']]);
@@ -315,26 +316,32 @@ function echarpe3(pts) {     // l'écharpe : verte, deux bandes crème et des fr
   [[0, 1], [22, 21]].forEach(([a, b]) => { const dx = q[a].x - q[b].x, dy = q[a].y - q[b].y, n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n; g.strokeStyle = '#f1e6d6'; g.lineCap = 'round'; g.lineWidth = Math.max(1.5, w * 0.08);
     for (let k = -3; k <= 3; k++) { const ox = -uy * k * w * 0.14, oy = ux * k * w * 0.14; g.beginPath(); g.moveTo(q[a].x + ox, q[a].y + oy); g.lineTo(q[a].x + ox + ux * w * 0.4, q[a].y + oy + uy * w * 0.4); g.stroke(); } });
   g.restore(); }
-function poids(o, s, t) {      // l'étiquette-cadeau : son poids, puis son poids dans le choc
-  if (!o.et || t >= TG) return; const a = pop((t - o.tA) * 0.8); if (a <= 0.01) return; const q = P(...s.pos); if (q.d < NEAR + 6) return;
-  const k = cl((t - o.tF) / 0.3, 0, 1), apres = k > 0.5, sx = Math.max(0.04, Math.abs(Math.cos(Math.PI * k))), ray = (o.dim ? Math.max(...o.dim) * 0.5 : o.r) * (s.sc || 1);
-  const tw = (o === TIN ? 14.5 : 15) * (apres ? 1.18 : 1) * (1 + 0.25 * Math.max(0, 1 - Math.abs(t - o.tF - 0.3) / 0.25) * (apres ? 1 : 0)), th = tw * 0.52;
-  const ax = q.x + ray * 0.25 * q.s, ay = q.y - ray * 0.55 * q.s, es = cl(q.s, 7.5, 12.5), cx = o === TIN ? q.x - 7 * q.s : q.x + ray * 0.5 * q.s + tw * 0.55 * es, cy = q.y - ray * (o === TIN ? 1.02 : 0.95) * q.s - th * (o === TIN ? 0.8 : 0.6) * es;
-  g.save(); g.strokeStyle = 'rgba(244,230,204,0.85)'; g.lineWidth = Math.max(1.2, 0.22 * q.s); g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(ax, cy + th * 0.5 * es, cx - tw * 0.5 * es * a, cy); g.stroke();
-  g.translate(cx, cy); g.rotate(-0.07 + 0.04 * Math.sin(t * 1.3 + o.i)); g.scale(es * a * sx, es * a);
-  g.beginPath(); g.moveTo(-tw / 2, 0); g.lineTo(-tw / 2 + th * 0.42, -th / 2); g.lineTo(tw / 2, -th / 2); g.lineTo(tw / 2, th / 2); g.lineTo(-tw / 2 + th * 0.42, th / 2); g.closePath();
-  g.fillStyle = apres ? '#d2362c' : '#f3e6c8'; g.fill(); g.strokeStyle = apres ? 'rgba(255,220,200,0.9)' : 'rgba(120,70,40,0.6)'; g.lineWidth = 0.22; g.stroke();
-  g.fillStyle = apres ? '#f3e6c8' : '#b3222a'; g.beginPath(); g.arc(-tw / 2 + th * 0.36, 0, th * 0.09, 0, TAU); g.fill();
-  g.fillStyle = apres ? '#fff6e6' : '#7a1a1e'; g.font = `900 ${th * 0.64}px Inter, Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const txt = o.et[apres ? 1 : 0], mw = g.measureText(txt).width, fit = Math.min(1, (tw - th * 0.72) / mw); g.translate(th * 0.22, th * 0.04); g.scale(fit, fit); g.fillText(txt, 0, 0);
-  g.restore(); if (apres) glow(cx, cy, tw * es * 0.9, 'rgba(255,70,50,1)', 0.3 * Math.max(0, 1 - (t - o.tF - 0.15) / 0.6));
+function poids(o, s, t) {      // l'étiquette-cadeau : grande, entière dans l'image ; son poids, puis au dos « son poids × 20 » et le résultat
+  if (!o.et || o.tA == null || t >= TG) return; const a = pop((t - o.tA) * 0.8) * (o.slot ? 1 - ss(T.so - 0.3, T.so, t) : 1); if (a <= 0.01) return; const q = P(...s.pos); if (q.d < NEAR + 6) return;
+  const k = cl((t - o.tF) / 0.3, 0, 1), apres = k > 0.5, sx = Math.max(0.04, Math.abs(Math.cos(Math.PI * k))), ray = (o.dim ? Math.max(...o.dim) * 0.5 : o.r) * (s.sc || 1) * q.s;
+  const coup = apres ? 1 + (o.slot ? 0.12 : 0.22) * Math.max(0, 1 - Math.abs(t - o.tF - 0.3) / 0.25) : 1, W = (apres ? (o.slot ? 300 : 318) : 236) * coup, H = (apres ? (o.slot ? 186 : 196) : 128) * coup, tg = o.tg || [1, -1, 0, 0];
+  let cx = cl(q.x + tg[0] * (ray * 0.75 + W * 0.5) + tg[2], W / 2 + 26, 1054 - W / 2), cy = cl(q.y + tg[1] * (ray * 0.8 + H * 0.5) + tg[3], 300, 1280 - H / 2);
+  if (o.slot) { const m = EZ.out(cl((t - o.tA) / 0.55, 0, 1)); cx = lerp(q.x, o.slot[0] + 7 * Math.sin(t * 0.9 + o.i), m); cy = lerp(q.y - ray, o.slot[1] + 9 * Math.sin(t * 1.1 + 2 * o.i), m); }      // elle monte de son cadeau et flotte au-dessus, tenue par son fil
+  const hx = cx - (W / 2 - H * 0.2) * a * sx, ax = q.x + Math.sign(hx - q.x) * Math.min(ray * 0.5, Math.abs(hx - q.x)), ay = q.y - ray * 0.45 * Math.sign(q.y - cy || 1);
+  g.save(); g.strokeStyle = 'rgba(250,238,214,0.95)'; g.lineWidth = 4; g.lineCap = 'round'; g.shadowColor = 'rgba(4,6,16,0.6)'; g.shadowBlur = 6; g.globalAlpha = cl(a * a); g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(lerp(ax, hx, 0.25), lerp(ay, cy, 0.9), hx, cy); g.stroke(); g.globalAlpha = 1;
+  g.translate(cx, cy); g.rotate(-0.05 + 0.03 * Math.sin(t * 1.3 + o.i)); g.scale(a * sx, a);
+  g.shadowColor = 'rgba(4,6,16,0.55)'; g.shadowBlur = 22; g.shadowOffsetY = 8;
+  g.beginPath(); g.moveTo(-W / 2, 0); g.lineTo(-W / 2 + H * 0.38, -H / 2); g.lineTo(W / 2 - 10, -H / 2); g.quadraticCurveTo(W / 2, -H / 2, W / 2, -H / 2 + 10); g.lineTo(W / 2, H / 2 - 10); g.quadraticCurveTo(W / 2, H / 2, W / 2 - 10, H / 2); g.lineTo(-W / 2 + H * 0.38, H / 2); g.closePath();
+  g.fillStyle = apres ? '#d2362c' : '#f3e6c8'; g.fill(); noShadow(); g.strokeStyle = apres ? 'rgba(255,220,200,0.9)' : 'rgba(120,70,40,0.6)'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = apres ? '#f3e6c8' : '#b3222a'; g.beginPath(); g.arc(-W / 2 + H * 0.2, 0, H * 0.07, 0, TAU); g.fill();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; const tx = H * 0.17, lar = W - H * 0.62;
+  const ecrit = (txt, y, px, col, gras = 900) => { g.font = `${gras} ${px}px Inter, Arial, sans-serif`; const mw = g.measureText(txt).width, f = Math.min(1, lar / mw); g.save(); g.translate(tx, y); g.scale(f, f); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); };
+  if (apres) { ecrit(o.et[0] + ' × 20', -H * 0.27, H * 0.24, 'rgba(255,236,214,0.95)', 800); g.fillStyle = 'rgba(255,236,214,0.55)'; g.fillRect(tx - lar * 0.42, -H * 0.115, lar * 0.84, 2.5); ecrit(o.et[1], H * 0.17, H * 0.47, '#fff6e6'); }
+  else ecrit(o.et[0], H * 0.04, H * 0.6, '#7a1a1e');
+  g.restore(); if (apres) glow(cx, cy, W * 0.9, 'rgba(255,70,50,1)', 0.3 * Math.max(0, 1 - (t - o.tF - 0.15) / 0.6));
 }
 function dessine(o, t, s) {
   if (o.k === 'echarpe') { echarpe3(s.pts); return; }
   const pos = s.pos, R = rot(s.ang[0], s.ang[1], s.ang[2]), sc = s.sc || 1;
   if (o.k === 'boite') boite(sc === 1 ? o : { ...o, dim: o.dim.map(d => d * sc) }, pos, R); else if (o.k === 'ronde') boiteRonde(sc === 1 ? o : { ...o, r: o.r * sc, h: o.h * sc }, pos, R); else if (o.k === 'sphere') sphere(o, pos); else if (o.k === 'tag') etiquette(o, pos, R);
   else if (o.k === 'canne') { const a = []; for (let i = 0; i <= 16; i++) { const u = i / 16, l = u < 0.62 ? [0, 9 - u * 24, 0] : [3.2 - 3.2 * Math.cos((u - 0.62) / 0.38 * Math.PI), -5.9 - 3.2 * Math.sin((u - 0.62) / 0.38 * Math.PI), 0]; a.push(add(add(add(pos, R[0], l[0]), R[1], l[1]), R[2], l[2])); } ruban3(a, 1.7, '#f6f0e4', '#c2262c', 1.3); }
-  poids(o, s, t);
 }
+function etiquettes(t) { ETAT.forEach(e => poids(e.o, e.s, t)); }      // par-dessus tout, nettes : rien ne les cache
 let ETAT = [], KD = 450, SOUSY = 1480;
 const NET = { d: 62 }, BLUR = { pb: 5, toit: 6, cab: 4 };
 const flouDe = (d, K = KD) => K <= 0 ? 0 : Math.min(15, Math.abs(1 / d - 1 / NET.d) * K);
@@ -522,6 +529,7 @@ window.draw = function (t) {
   rais(t);
   objets(t);
   paillettes(t);
+  etiquettes(t);
   pouce(t); eclairs(t);
   vignette(0.55); grain(t);
   source(t); sousTitres(t);
@@ -530,6 +538,6 @@ window.timeline = () => ({ dur: window.DUR, prise: V.prise, fin1: FIN1, events: 
   { t: 0, name: 'ralenti' }, { t: 0.4, name: 'avance' }, { t: Wd(/^Christmas/)[0], name: 'christmas' }, { t: Wd(/^cat,/)[1] + 0.02, name: 'chat' },
   { t: TA, name: 'rembobine' }, { t: TP, name: 'frein' }, { t: TP + 0.12, name: 'echarpe' }, { t: hT(0), name: 'bonk1' }, { t: hT(1), name: 'bonk2' }, { t: hT(2), name: 'bonk3' },
   { t: T.aunt, name: 'boite' }, { t: T.missed, name: 'file' }, { t: TGEL, name: 'gel' }, { t: T.inch - 0.6, name: 'pouce' }, { t: TREP, name: 'repart' }, { t: TREP + 0.14, name: 'cogne' }, { t: TREP + 0.5, name: 'tombe' },
-  { t: TM, name: 'remonte' }, { t: Wd(/^manual/)[0], name: 'page' }, { t: TJ, name: 'choc' }, ...PES.map((o, n) => ({ t: o.tF + 0.12, name: 'poids' + n })), { t: TIN.tF + 0.12, name: 'quarante' }, { t: TCH, name: 'lache' },
+  { t: TM, name: 'remonte' }, { t: Wd(/^manual/)[0], name: 'page' }, { t: TJ, name: 'choc' }, ...PES.map((o, n) => ({ t: o.tA, name: 'etiq' + n })), { t: TIN.tA, name: 'etiq3' }, ...PES.map((o, n) => ({ t: o.tF + 0.12, name: 'poids' + n })), { t: TIN.tF + 0.12, name: 'quarante' }, { t: TCH, name: 'lache' },
   { t: TG, name: 'dehors' }, { t: T.now - 0.42, name: 'hayon' }, { t: TH, name: 'claque' }, { t: TS, name: 'depart' }, { t: T.way + 0.15, name: 'chatfin' }] });
 </script></body></html>

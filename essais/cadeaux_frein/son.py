@@ -9,7 +9,7 @@ Partition, calée sur les événements du film (window.timeline) :
   Sur ce lit : le disque qui freine, le cristal sur « Christmas », le chat, la bande qu'on rembobine, le coup du frein,
   l'écharpe (un souffle), trois clémentines sur le bonnet (coups doux), la cloche lente sur « fruitcake », le fouet quand
   elle file, le mètre ruban sur « an inch », la tôle sur la planche, la pile qui retombe, une page sur « manual », le choc,
-  une carte par étiquette, le coup sourd des quarante livres, la chute, la portière, la voiture qui s'éloigne, le chat.
+  une carte par étiquette qui sort puis qui se retourne, le coup sourd des quarante livres, la chute, la portière, la voiture qui s'éloigne, le chat.
   node tools/rendu_html.mjs essais/cadeaux_frein/film.html muet.mp4 --timeline tl.json
   python3 essais/cadeaux_frein/son.py tl.json mix.wav"""
 import sys, os, json, subprocess
@@ -78,6 +78,9 @@ def main():
     if "page" in EV: coup(fx, "page", EV["page"], -17)
     poser(fx, crete(rec("carillon_cristal")), mat + 0.3, 0.0, 2.4, -22, fo=0.9, vitesse=0.75)
     if "choc" in EV: coup(fx, "coeur_impact", EV["choc"], -7, hi=1400, fo=0.8); coup(fx, "chute", EV["choc"], -13, hi=2500, fo=0.3)
+    k = 0
+    while f"etiq{k}" in EV:      # chaque étiquette qui sort : une carte, tout bas
+        coup(fx, "carte", EV[f"etiq{k}"], -20); k += 1
     k = 0
     while f"poids{k}" in EV:
         coup(fx, "carte", EV[f"poids{k}"] - 0.1, -15); coup(fx, "coup_doux", EV[f"poids{k}"], -19, hi=600, vitesse=0.7 - 0.02 * k); k += 1
