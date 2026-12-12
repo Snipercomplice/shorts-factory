@@ -1,0 +1,31 @@
+{
+ "id": "piege-flou-forme-par-forme",
+ "nom": "Un flou Canvas posé forme par forme : le rendu du film ne finit pas",
+ "type": "piege",
+ "etapes": [
+  6
+ ],
+ "fonction": "Le flou donne la profondeur (fumée en volume, premier plan flou, halos) ; posé sur chaque forme il coûte un rendu si long qu'on ne voit plus le film entier avant de le montrer.",
+ "quand": "Tout film Canvas qui floute plus de quelques formes par image : dessiner la couche entière sur un calque hors écran, puis poser le calque flouté une seule fois (fonction flou(px, fn) de essais/sapin_coffre/film.html, calque de 1128 × 1968 avec 24 px de marge).",
+ "eviter": "g.filter = 'blur(…)' dans une boucle de particules ou de formes ; lancer le rendu complet sans avoir mesuré le temps d'une image.",
+ "exemples": [
+  "sapin (ép. 146) : 300 particules de fumée floutées une à une, 2 s par image, rendu coupé après 40 min ; avec un calque par couche, 0,25 s par image, film de 32 s rendu en 8 min"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.9,
+  "resume": "Mesuré une fois, sur un film (sapin, 10/12/2026) : 2 s par image avant, 0,25 s après, image identique à l'œil. Temps de production seulement : rien sur les vues.",
+  "sources": [
+   "essais/sapin_coffre/CONTROLE.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-12-11"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "piege-mots-whisper-silences",
+ "nom": "Les mots de whisper tombent mal autour des silences : le montage coupe dans une phrase",
+ "type": "piege",
+ "etapes": [
+  6
+ ],
+ "fonction": "Les coupes du film et le resserrage des silences suivent les instants des mots ; un mot posé du mauvais côté d'un silence décale l'image et fait couper la voix au milieu d'une phrase.",
+ "quand": "Tout montage de voix par instants de mots : mesurer les silences réels du son (ffmpeg silencedetect), recaler les bords des mots dessus, et ramener un silence doublé à sa cible avant de couper (fonctions silences(), recale() de essais/sapin_coffre/voix/montage.py). Écouter chaque raccord.",
+ "eviter": "Couper sur les seuls instants de whisper ; déplacer un mot sans un vrai silence d'au moins 0,3 s devant lui (le décalage se propage au groupe suivant).",
+ "exemples": [
+  "sapin (ép. 146) : « I pulled » posé sur la fin de « don't. », « Turns » et « And » collés au groupe d'avant, un silence de 1,28 s après « one. » ; après recalage, 32,3 s, aucune coupe dans un mot"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.7,
+  "resume": "Vu sur une prise (Kore, 11/12/2026, faster_whisper). Une seule voix, un seul film : la fréquence du défaut n'est pas mesurée.",
+  "sources": [
+   "essais/sapin_coffre/CONTROLE.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-12-11"
+}
