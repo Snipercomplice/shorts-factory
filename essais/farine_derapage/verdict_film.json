@@ -1,0 +1,42 @@
+{
+  "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+  "date": "2026-12-13T13:04:02Z",
+  "fichiers": {
+    "Farine_derapage_Instagram.mp4": "64e78a42e5b35bba2bb39e2bceddfe3e2ce56f4dd38d73310c520c683d4c5cc8"
+  },
+  "verdicts": {
+    "R02": "au niveau",
+    "R29": {
+      "gagnants": [
+        "pince",
+        "garage",
+        "volant"
+      ],
+      "image": "au niveau",
+      "son": "au niveau",
+      "rythme": "au niveau"
+    }
+  },
+  "defauts": {
+    "graves": [],
+    "mineurs": [
+      "19,0-20,5 s : la paume couvre encore le flanc droit et une partie de l'avant pendant « slides the back left » ; l'avant ne se lit nettement qu'à partir de 20,6 s (phares et calandre).",
+      "13,5-16,5 s : la main soulève et retourne la voiture sans information neuve (le va-et-vient gauche-droite de 16,6-17,4 s aide « Into what? » mais arrive tard).",
+      "Raton coupé par le bord haut de 7 à 19 s.",
+      "Aucune ligne Source à l'écran (sources en description)."
+    ]
+  },
+  "leve_depuis_v2": [
+    "cercle sur la route dès « road's » (21,0 s)",
+    "avant reconnaissable du dessus (phares clairs, calandre sombre)",
+    "braquage des roues avant visible à taille téléphone (22,8 s)",
+    "second écart lisible (26,5-27,2 s, nez à gauche, arrière à droite), sur les mots « it swings back »"
+  ],
+  "geste_contre_sources": "conforme (sources.md, commit 6f4f620 lu pour la v2) : arrière à gauche, nez à droite, regard et braquage à gauche, second écart de l'autre côté puis retour à l'axe",
+  "controle": {
+    "lien": "empreinte du reçu essais/farine_derapage/verrou_export.json (branche claude/reel-farine-derapage), non recalculée sur la copie partagée",
+    "copie_jugee": "/mnt/project-files/relectures/en_ep148/Farine_derapage_Instagram.mp4 (octets dfc1ef12…, flux MD5 vidéo 1970990df2cb52bec45b3ec21b8b54c2, audio 0472899db855675e5acdec1d8e5029d9 : égaux aux valeurs annoncées)",
+    "mesures": "32,17 s, 965 images, 1080x1920, -14,1 LUFS, crête -2,3 dBFS, 0 bord noir sur toutes les images",
+    "limite": "son jugé sur mesures, écoute Gemini faite sur la v2 (son de la v3 non réécouté) ; gagnants comparés de mémoire de leurs planches"
+  }
+}
