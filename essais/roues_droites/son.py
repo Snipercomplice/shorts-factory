@@ -63,7 +63,7 @@ def main():
     if "choc_b" in EV:
         cb = EV["choc_b"]
         poser(fx, cp, max(coin, cb - 1.35), 5.6, 7.62, -14, fi=0.5, fo=0.03, vitesse=1.5)
-        coup(fx, "choc_metal", cb, -5, hi=7000, fo=0.3); coup(fx, "verre", cb + 0.02, -10, lo=700, fo=0.2); coup(fx, "basse", cb, -6, hi=160, fo=0.2)
+        coup(fx, "choc_metal", cb, -9, hi=7000, fo=0.25); coup(fx, "verre", cb + 0.02, -14, lo=700, fo=0.2); coup(fx, "basse", cb, -8, hi=160, fo=0.2)
         coup(fx, "debris", cb + 0.5, -22, lo=900, dur=1.2, fo=0.5)
     # --- le camion : le klaxon tenu (plus aigu en approche, plus grave une fois passé), le passage, les freins
     if "klaxon" in EV and "passe" in EV:
