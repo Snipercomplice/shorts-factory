@@ -94,7 +94,7 @@ const PISTE_A = (() => { const L = [[], [], [], []]; for (let i = 0; i <= 240; i
 (function pisteNuit() { const c = FARINE0.getContext('2d'); PISTE_A.forEach(l => creuse(c, l, 0.72)); })();
 // la course B (le père rejoue, puis montre) : même départ, l'arrière part à gauche, on regarde la route, on y braque, ça revient, second écart, tout droit
 const B_Z = [[0, -36], [0.30, -17], [0.40, -11], [0.55, -3], [0.70, 8], [0.85, 20], [1, 34]], B_X = [[0, 0], [0.30, 0], [0.40, 0.4], [0.55, 1.5], [0.70, 1.2], [0.85, 0.2], [1, 0]],
-  B_P = [[0, 0], [0.30, 0], [0.40, 24], [0.55, 26], [0.66, 6], [0.76, -13], [0.86, -3], [0.93, 0], [1, 0]], B_D = [[0, 0], [0.445, 0], [0.475, -32], [0.58, -30], [0.68, -6], [0.76, 13], [0.86, 3], [0.93, 0], [1, 0]];
+  B_P = [[0, 0], [0.30, 0], [0.40, 24], [0.55, 26], [0.66, 5], [0.76, -19], [0.86, -4], [0.93, 0], [1, 0]], B_D = [[0, 0], [0.445, 0], [0.475, -38], [0.58, -34], [0.68, -6], [0.76, 19], [0.86, 4], [0.93, 0], [1, 0]];
 const poseB = u => ({ x: spl(B_X, u), z: spl(B_Z, u), psi: spl(B_P, u), del: spl(B_D, u), y: 0 });
 // où en est la voiture à l'instant t
 const UA0 = 0.74;      // à la première image, elle finit sa glissade (la fin de la course A)
@@ -104,7 +104,8 @@ function poseAuto(t) {
   if (t < TPRIS) return FINA;
   if (t < TPOSE) { const k = ss(TPRIS + 0.15, TPOSE - 0.1, t), up = Math.sin(Math.PI * cl((t - TPRIS - 0.1) / (TPOSE - TPRIS - 0.1))); return { x: lerp(FINA.x, 0, k), z: lerp(FINA.z, -36, k), psi: lerp(FINA.psi, 360, k), del: 4 * (1 - k), y: 7.5 * Math.pow(up, 0.6) }; }
   if (t < T.dad - 0.1) { const u = kf(t, [[TPOSE + 0.1, 0], [T.left1 + 0.1, 0.5, 'in'], [T.braked + 0.1, 0.60, 'lin'], [T.stared + 0.9, 0.93, 'lin'], [T.which + 0.2, 1, 'out']]); const po = poseA(u);
-    if (t > T.steer - 0.3) { const k = ss(T.steer - 0.3, T.what + 0.2, t), up = Math.sin(Math.PI * cl((t - T.steer + 0.3) / (T.what + 0.5 - T.steer))); return { x: lerp(po.x, 0, k), z: lerp(po.z, -36, k), psi: lerp(po.psi, 360, k), del: 0, y: 7.5 * Math.pow(Math.max(0, up), 0.6) }; }
+    if (t > T.steer - 0.3) { const k = ss(T.steer - 0.3, T.what + 0.2, t), up = Math.sin(Math.PI * cl((t - T.steer + 0.3) / (T.what + 0.5 - T.steer))); const hes = 30 * Math.sin(TAU * (t - (T.what - 0.75)) / 0.44) * ss(T.what - 0.8, T.what - 0.62, t) * (1 - ss(T.what + 0.02, T.what + 0.2, t));      // de quel côté ? à gauche, à droite
+      return { x: lerp(po.x, 0, k), z: lerp(po.z, -36, k), psi: lerp(po.psi, 360, k) + hes, del: 0, y: 7.5 * Math.pow(Math.max(0, up), 0.6) }; }
     return po; }
   return poseB(UB(t));
 }
@@ -182,6 +183,9 @@ function voiture(po) {
       const idx = f.i; if (idx === 0 || idx === 2) { poly3(f.pts, ton(JAUNE, e)); const m = f.pts.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / 4); poly3(f.pts.map(p => mix3(m, p, 0.82)), ton(VITRE, 0.75 + 0.6 * e)); const q = f.pts.map(p => mix3(m, p, 0.82)); poly3([q[0], mix3(q[0], q[1], 0.3), mix3(q[3], q[2], 0.12), q[3]], 'rgba(255,255,255,0.13)'); }
       else poly3(f.pts, ton(JAUNE, e));
     } else poly3(f.pts, ton(JAUNE, e * (f.k === 'bande' && f.n[1] < -0.5 ? 0.5 : 1)));
+    if (f.k === 'bande' && f.nom === 'bas' && f.i === 3) {       // le capot vu du dessus : phares et calandre, pour savoir où est l'avant
+      const yc = z => 1.78 + (z - 1.6) * (1.52 - 1.78) / (3.45 - 1.6) + 0.03; [-1, 1].forEach(sd => poly3([[sd * 0.7, 2.55], [sd * 1.5, 2.55], [sd * 1.5, 3.4], [sd * 0.7, 3.4]].map(p => versMonde(po, p[0], yc(p[1]), p[1])), NUIT > 0.5 ? '#fff6d8' : '#f6f1e2'));
+      poly3([[-0.5, 2.7], [0.5, 2.7], [0.5, 3.4], [-0.5, 3.4]].map(p => versMonde(po, p[0], yc(p[1]), p[1])), '#3a2c12'); }
     if (f.k === 'flanc' && f.nom === 'bas') {       // le flanc bas : passages de roue, poignée, liseré
       [[2.35], [-2.35]].forEach(([z]) => { const a = []; for (let i = 0; i <= 12; i++) { const an = Math.PI * i / 12; a.push(versMonde(po, f.sd * 1.66, 0.55 + 0.98 * Math.sin(an), z + 0.98 * Math.cos(an))); } poly3(a, ton(JAUNE, e * 0.55)); });
       poly3([[-3.6, 1.42], [3.4, 1.38], [3.4, 1.3], [-3.6, 1.34]].map(p => versMonde(po, f.sd * 1.66, p[1], p[0])), ton(JAUNE, e * 0.78)); }
@@ -253,12 +257,13 @@ function patte(pos, vers, s = 1, pince = 0, mode = 'main') {      // la main du 
   g.restore(); }
 const PULL = '#a5402c', PULL2 = '#e9dcc0', PYJ = '#2f7f86', PYJ2 = '#25666c';
 // la patte droite du père : où elle est, ce qu'elle fait
-const TTAP = T.look + 0.12;                                // le doigt tape la route, devant à gauche : « Look at it »
+T.roads = Wd(/^road/)[0];
+const TTAP = T.roads + 0.06;                                // le doigt tape la route, devant à gauche : « Look at it »
 function mainDroite(t) {
   const po = POSE, repos = [36, 10, po.z - 26], toit = versMonde(po, 0.25, 2.95, -0.5), cul = versMonde(po, 1.2, 2.2, -3.4);
   const prise = kf(t, [[TPRIS - 0.55, 0], [TPRIS, 1, 'io'], [T.left1 + 0.2, 1], [T.left1 + 0.7, 0, 'io'], [T.steer - 0.75, 0], [T.steer - 0.3, 1, 'io'], [T.left2 - 0.75, 1], [T.left2 - 0.5, 0, 'lin']]);      // elle tient la voiture par le toit
   const index = kf(t, [[T.left2 - 0.75, 0], [T.left2 - 0.5, 1, 'lin'], [T.you + 0.3, 1], [T.you + 0.9, 0, 'io']]);                                                         // un seul doigt posé dessus
-  if (index > 0.5) { const tap = [-0.6, 0.5, B_Z[0][1] + 0 * t]; const cible = [0.2, 0.45, poseB(0.44).z + 13.5], k = kf(t, [[T.see + 0.25, 0], [TTAP - 0.08, 1, 'io'], [99, 1]]), saut = Math.sin(Math.PI * k) * 3;
+  if (index > 0.5) { const tap = [-0.6, 0.5, B_Z[0][1] + 0 * t]; const cible = [0.2, 0.45, poseB(0.44).z + 13.5], k = kf(t, [[T.see + 0.2, 0], [TTAP - 0.06, 1, 'io'], [99, 1]]), saut = Math.sin(Math.PI * k) * 3;
     const lib = kf(t, [[T.feet + 0.15, 0], [T.feet + 0.5, 1, 'io'], [T.you + 0.3, 1]]);       // « feet off the pedals » : le doigt se lève, la voiture file seule
     const p = add(mix3(mix3(cul, cible, k), add(cible, [14, 8, -10]), lib), [0, saut, 0]); return { p, mode: 'doigt', a: index * (1 - 0.0 * lib), vers: add(p, [-3.2, -1.6, 2.4]), k, lib }; }
   if (prise <= 0.001) return null; const p = mix3(repos, add(toit, [1.0, 0.5, -0.4]), prise); return { p, mode: 'main', a: 1, pince: prise, vers: add(p, [-3, -1.2, 1.2]) }; }
