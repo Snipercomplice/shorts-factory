@@ -203,11 +203,12 @@ function phares(po) {      // la nuit seulement : deux faisceaux qui éclairent 
 }
 
 // ================= le tas de farine (la congère), les projections, ce qui tombe du tamis =================
-function tas() { const b = Pv([TAS.x, 0, TAS.z]), h = Pv([TAS.x, TAS.h, TAS.z]), dz = norm([CB.f[0], 0, CB.f[2]]), cz = [dz[2], 0, -dz[0]], l = Pv(add([TAS.x, 0, TAS.z], cz, -TAS.r)), r = Pv(add([TAS.x, 0, TAS.z], cz, TAS.r)), av = Pv(add([TAS.x, 0, TAS.z], dz, -TAS.r)), ar = Pv(add([TAS.x, 0, TAS.z], dz, TAS.r));
-  if (b.d < NEAR + TAS.r) return; const rx = Math.hypot(r.x - l.x, r.y - l.y) / 2, yb = Math.max(av.y, ar.y), top = Math.min(h.y, ar.y) - 0.15 * (yb - h.y);
-  g.save(); g.fillStyle = lin(b.x - rx, top, b.x + rx * 0.8, yb, [[0, '#fffdf6'], [0.45, '#f3ecde'], [1, '#cdbfa6']]); g.beginPath(); g.moveTo(l.x - rx * 0.12, (l.y + yb) / 2 + 2);
-  g.bezierCurveTo(l.x + rx * 0.1, top + (yb - top) * 0.25, b.x - rx * 0.55, top, b.x - rx * 0.05, top); g.bezierCurveTo(b.x + rx * 0.5, top, r.x - rx * 0.1, top + (yb - top) * 0.3, r.x + rx * 0.12, (r.y + yb) / 2 + 2); g.bezierCurveTo(r.x - rx * 0.2, yb + (yb - top) * 0.10, l.x + rx * 0.2, yb + (yb - top) * 0.10, l.x - rx * 0.12, (l.y + yb) / 2 + 2); g.fill();
-  for (let i = 0; i < 70; i++) { const u = rnd2(i, 51), v = rnd2(i, 52); const x = b.x + (u - 0.5) * 1.7 * rx * (0.4 + 0.6 * v), y = top + (yb - top) * (0.12 + 0.86 * v); g.fillStyle = rnd2(i, 53) < 0.5 ? 'rgba(255,255,255,0.55)' : 'rgba(170,150,120,0.16)'; g.beginPath(); g.arc(x, y, (0.07 + 0.16 * rnd2(i, 54)) * b.s, 0, TAU); g.fill(); }
+function tas() {      // un dôme de farine : son contour vu de n'importe où (l'enveloppe de ses points), la lumière de la fenêtre dessus
+  const c0 = Pv([TAS.x, 0, TAS.z]); if (c0.d < NEAR + TAS.r) return; const pts = [];
+  for (let i = 0; i <= 5; i++) { const la = i / 5 * Math.PI / 2; for (let j = 0; j < 22; j++) { const lo = j / 22 * TAU, q = P3(TAS.x + TAS.r * Math.cos(la) * Math.cos(lo), TAS.h * Math.sin(la), TAS.z + TAS.r * Math.cos(la) * Math.sin(lo)); pts.push([q.x, q.y]); } }
+  const h = enveloppe(pts), xs = h.map(p => p[0]), ys = h.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), som = Pv([TAS.x - 1.6, TAS.h * 0.9, TAS.z + 1.2]);
+  g.save(); g.beginPath(); h.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = rad(som.x, som.y, 0, Math.max(x1 - x0, y1 - y0) * 0.85, [[0, '#fffdf6'], [0.45, '#f4eddf'], [1, '#cfc1a8']]); g.fill(); g.clip();
+  for (let i = 0; i < 80; i++) { const la = Math.asin(rnd2(i, 51)) , lo = rnd2(i, 52) * TAU, q = P3(TAS.x + TAS.r * Math.cos(la) * Math.cos(lo), TAS.h * Math.sin(la), TAS.z + TAS.r * Math.cos(la) * Math.sin(lo)); g.fillStyle = rnd2(i, 53) < 0.5 ? 'rgba(255,255,255,0.6)' : 'rgba(170,150,120,0.16)'; g.beginPath(); g.arc(q.x, q.y, (0.07 + 0.15 * rnd2(i, 54)) * c0.s, 0, TAU); g.fill(); }
   g.restore(); }
 const PEP = []; [-1, 1].forEach(sx => { for (let z = -50; z <= 62; z += 4.3) { const k = PEP.length; if (sx > 0 && z > -3 && z < 17) continue; PEP.push([sx * (ROUTE + 1.1) + 0.5 * (rnd2(k, 91) - 0.5), z + 0.8 * (rnd2(k, 92) - 0.5), 0.5 + 0.12 * rnd2(k, 93)]); } }); [[15.5, -1.8], [17.6, 2.6], [4.6, 15.6], [8.2, 18.4]].forEach((p, k) => PEP.push([p[0], p[1], 0.52, 1]));
 function pepites() { PEP.map(p => ({ p, q: P3(p[0], 0, p[1]) })).filter(o => o.q.d > NEAR + 1 && o.q.x > -80 && o.q.x < 1160 && o.q.y > -80 && o.q.y < 2000).sort((a, b) => b.q.d - a.q.d).forEach(({ p, q }) => { const r = p[2], b = flouDe(q.d); const des = () => { const pts = []; for (let i = 0; i < 12; i++) { const an = i / 12 * TAU; pts.push(P3(p[0] + r * Math.cos(an), 0.02, p[1] + r * Math.sin(an))); } const tip = P3(p[0] + (p[3] ? 0.4 : 0), p[3] ? 0.25 : 0.72, p[1]); const sh = P3(p[0] + 0.5, 0, p[1] + 0.35);
@@ -257,14 +258,14 @@ function mainDroite(t) {
   const po = POSE, repos = [36, 10, po.z - 26], toit = versMonde(po, 0.25, 2.95, -0.5), cul = versMonde(po, 1.2, 2.2, -3.4);
   const prise = kf(t, [[TPRIS - 0.55, 0], [TPRIS, 1, 'io'], [T.left1 + 0.2, 1], [T.left1 + 0.7, 0, 'io'], [T.steer - 0.75, 0], [T.steer - 0.3, 1, 'io'], [T.dad + 0.6, 1], [T.dad + 0.85, 0, 'lin']]);      // elle tient la voiture par le toit
   const index = kf(t, [[T.dad + 0.6, 0], [T.dad + 0.85, 1, 'lin'], [T.you + 0.3, 1], [T.you + 0.9, 0, 'io']]);                                                         // un seul doigt posé dessus
-  if (index > 0.5) { const tap = [-0.6, 0.5, B_Z[0][1] + 0 * t]; const cible = [0.2, 0.45, poseB(0.44).z + 13.5], k = kf(t, [[T.see + 0.25, 0], [TTAP - 0.08, 1, 'io'], [TTAP + 0.3, 1], [T.steer2 - 0.05, 0, 'io']]), saut = Math.sin(Math.PI * k) * 3;
+  if (index > 0.5) { const tap = [-0.6, 0.5, B_Z[0][1] + 0 * t]; const cible = [0.2, 0.45, poseB(0.44).z + 13.5], k = kf(t, [[T.see + 0.25, 0], [TTAP - 0.08, 1, 'io'], [99, 1]]), saut = Math.sin(Math.PI * k) * 3;
     const lib = kf(t, [[T.feet + 0.15, 0], [T.feet + 0.5, 1, 'io'], [T.you + 0.3, 1]]);       // « feet off the pedals » : le doigt se lève, la voiture file seule
-    const p = add(mix3(mix3(toit, cible, k), add(toit, [9, 7, -9]), lib), [0, saut, 0]); return { p, mode: 'doigt', a: index * (1 - 0.0 * lib), vers: add(p, [-3.2, -1.6, 2.4]), k, lib }; }
+    const p = add(mix3(mix3(toit, cible, k), add(cible, [14, 8, -10]), lib), [0, saut, 0]); return { p, mode: 'doigt', a: index * (1 - 0.0 * lib), vers: add(p, [-3.2, -1.6, 2.4]), k, lib }; }
   if (prise <= 0.001) return null; const p = mix3(repos, add(toit, [1.0, 0.5, -0.4]), prise); return { p, mode: 'main', a: 1, pince: prise, vers: add(p, [-3, -1.2, 1.2]) }; }
-function pereDroite(t) { const m = mainDroite(t); if (!m) return; const ep = [60, 9, m.p[2] - 30], coude = add(mix3(ep, m.p, 0.45), [1, 2.5, -2]), poig = add(m.p, m.mode === 'doigt' ? [3.9, 1.5, -2.7] : [3.4, 0.9, -1.5]);
+function pereDroite(t) { const m = mainDroite(t); if (!m) return; const ep = [60, 9, m.p[2] - 30], coude = add(mix3(ep, m.p, 0.45), [1, 2.5, -2]), poig = add(m.p, m.mode === 'doigt' ? [6.6, 2.2, -4.6] : [3.4, 0.9, -1.5]);
   // l'ombre de la main sur la farine
   const sh = P3(m.p[0] + 1.5 + 0.3 * m.p[1], 0, m.p[2] - 0.8 + 0.1 * m.p[1]); if (sh.d > NEAR) { g.save(); g.globalAlpha = 0.2; flou(10, () => { g.fillStyle = '#2a1508'; g.beginPath(); g.ellipse(sh.x, sh.y, 3.4 * sh.s, 2.6 * sh.s * (0.35 + 0.65 * Math.abs(CB.f[1])), -0.5, 0, TAU); g.fill(); }); g.restore(); }
-  bras([ep, coude, poig], 3.5, PULL, PULL2); patte(add(m.p, m.mode === 'doigt' ? [2.2, 1.0, -1.6] : [1.2, 0.3, -0.3]), m.vers, 1.3, (m.pince || 0) * 0.6, m.mode); }
+  bras([ep, coude, poig], 3.5, PULL, PULL2); patte(add(m.p, m.mode === 'doigt' ? [4.3, 1.5, -3.0] : [1.2, 0.3, -0.3]), m.mode === 'doigt' ? m.p : m.vers, 1.3, (m.pince || 0) * 0.6, m.mode); }
 function pereGauche(t) {      // la patte gauche du père : elle tient le tamis, puis elle l'emporte
   const tp = tamisPos(t); if (tp.x > 50) return; const c = [tp.x, tp.y, tp.z], dz = norm([CB.f[0], 0, CB.f[2]]);
   const cer = (r, y) => { const a = []; for (let i = 0; i < 28; i++) { const an = i / 28 * TAU; a.push([c[0] + r * Math.cos(an), c[1] + y, c[2] + r * Math.sin(an)]); } return a; };
@@ -346,7 +347,8 @@ const CAMK = [   // t, position, cible, focale, force du flou de profondeur
   [T.which + 0.3, [3, 26, -24], [6, 0, 3], 1400, 10],
   [T.what + 0.4, [0, 40, -56], [0, 0, -18], 1250, 10],
   [T.left2 + 0.3, [0, 30, -40], [0.6, 0, -9], 1400, 8],
-  [T.it2 + 0.3, [0.8, 27, -28], [1.3, 0, -1], 1500, 8],
+  [T.look, [0.6, 34, -22], [1.0, 0, -2], 1450, 6],
+  [T.it2 + 0.3, [0.9, 40, -9], [1.1, 0, 0.5], 1500, 0],
   [T.swings + 0.4, [0.5, 32, -16], [0.6, 0, 10], 1400, 8],
   [T.you + 0.2, [0, 62, -14], [0, 0, 8], 1250, 0],
   [T.end + 1.2, [0, 66, -16], [0, 0, 8], 1250, 0]];
@@ -385,5 +387,8 @@ window.draw = function (t) {
   sousTitres(t);
 };
 window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
-  { t: 0, name: 'glisse' }, { t: 0.76, name: 'congere' }, { t: 1.05, name: 'warning' }, { t: TL, name: 'lumiere' }, { t: TUP, name: 'cuisine' }, { t: T.dumped, name: 'tamis' }, { t: TPRIS, name: 'prend' }, { t: TPOSE, name: 'pose' }] });
+  { t: 0, name: 'glisse' }, { t: 0.76, name: 'congere' }, ...Array.from({ length: 6 }, (_, k) => 1.05 + 0.74 * k).filter(x => x < TL - 0.1).flatMap((x, k) => [{ t: x, name: 'warn' + k }, { t: x + 0.37, name: 'warnoff' + k }]),
+  { t: TL, name: 'lumiere' }, { t: TUP, name: 'cuisine' }, { t: T.table + 0.2, name: 'tamisfin' }, { t: TPRIS, name: 'prend' }, { t: TPOSE, name: 'pose' }, { t: TPOSE + 0.15, name: 'pousseA' }, { t: T.left1, name: 'glisseA' }, { t: T.which + 0.15, name: 'chocA' },
+  { t: T.steer - 0.3, name: 'prend2' }, { t: T.steer + 0.25, name: 'saupoudre' }, { t: T.what + 0.3, name: 'saupoudrefin' }, { t: T.dad - 0.12, name: 'pose2' }, { t: T.dad, name: 'pousseB' }, { t: T.left2 - 0.2, name: 'glisseB' }, { t: TTAP, name: 'tape' }, { t: T.steer2, name: 'braque' },
+  { t: T.feet + 0.3, name: 'leve' }, { t: T.swings, name: 'retour' }, { t: T.second, name: 'droit' }, { t: T.kid, name: 'gamin' }] });
 </script></body></html>
