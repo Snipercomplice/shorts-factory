@@ -71,6 +71,8 @@ def main():
     if "braque" in EV: coup(fx, "tic", EV["braque"], -19, hi=3000, vitesse=0.8, dur=0.08); coup(fx, "sable_glisse", EV["braque"] + 0.1, -20, lo=300, hi=6000, vitesse=0.8, fi=0.1, fo=0.4)
     if "retour" in EV: coup(fx, "sable_glisse", EV["retour"], -15, lo=200, hi=6000, vitesse=0.7, fo=0.4)
     if "droit" in EV: coup(fx, "sable_glisse", EV["droit"] + 0.4, -22, lo=300, hi=6000, vitesse=0.6, fi=0.2, fo=0.6)
+    # --- 6. le gamin : sa manche glisse sur la table, sa patte se pose
+    if "gamin" in EV: coup(fx, "papier_glisse", EV["gamin"] + 0.4, -23, hi=4000, dur=0.35); coup(fx, "jouet_pose", EV["gamin"] + 0.85, -22, hi=1500, vitesse=0.85, dur=0.15)
 
     vx = lire(VOIX, mono=True); vx = np.pad(vx[:N], (0, max(0, N - len(vx))))
     ducking(amb, fx, vx, amb_db=-6, fx_db=-5)
