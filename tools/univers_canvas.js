@@ -10,7 +10,7 @@
 // Ne pas reprendre tels quels les plans d'un film précédent (P1 « voiture de face qui pousse », coupe marine + carton…) :
 // au moins un lieu ou un angle jamais vu, et des actions propres au sujet. Pièces :
 //   aides : cl, lerp, ss, curve, spline (caméra sans arrêt), rnd, jolt, lin, rad, rr, shadow, noShadow, txt, label, pill, caption, cam, ridgeOn, canopyOn
-//   raccoon(t, o)        tête + épaules du raton (o.isDad = papa : casquette, lunettes, barbe) ; eyes open|closed|squeeze, mouth smile|flat|grit|puff|o, brow, browUp (un sourcil levé), ears, lookX/Y, tilt, headS
+//   raccoon(t, o)        tête + épaules du raton (o.isDad = papa : casquette, lunettes, barbe) ; eyes open|closed|squeeze, wink (-1 ou 1 : cet œil-là fermé en clin d'œil, l'autre ouvert), mouth smile|flat|grit|puff|o, brow, browUp (un sourcil levé), ears, lookX/Y, tilt, headS
 //   ratonRegard(u, o), ratonErreur(u, o), ratonPause(u, dur, o)   recette V2, R10 : les trois moments du raton, en poses à
 //                        passer à raccoon() ; ratonMoment(t, o, moments) choisit la pose à l'instant t, ratonEvenements(moments)
 //                        rend les événements à déclarer dans window.timeline(). Planche et essai : tools/planche_raton.mjs
@@ -179,6 +179,7 @@ function raccoon(t, o) {
   for (const sd of [-1, 1]) { g.save(); g.translate(sd * 40, -40 + (eyes === 'squeeze' ? 6 : 0) + 6 * brow - (sd === 1 ? 13 * browUp : -3 * browUp)); g.rotate(sd * (-0.15 + 0.45 * worry - 0.55 * brow + (eyes === 'squeeze' ? 0.35 : 0)) - (sd === 1 ? 0.22 * browUp : 0)); g.fillStyle = FUR_L; g.beginPath(); g.ellipse(0, 0, 26, 7, 0, 0, TAU); g.fill(); g.restore(); }
   g.fillStyle = rad(0, 30, 4, 60, [[0, '#FAF9F6'], [1, '#DCDAD5']]); g.beginPath(); g.ellipse(0, 34, 46, 34, 0, 0, TAU); g.fill();
   if (eyes === 'open') for (const sd of [-1, 1]) {
+    if (o.wink === sd) { g.strokeStyle = '#F4F2EE'; g.lineWidth = 5.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(sd * 53, -3); g.quadraticCurveTo(sd * 38, -17, sd * 23, -3); g.stroke(); continue; }      // clin d'œil : cet œil est fermé, en arc
     const eo = (o.eyeO || 1) * (1 - 0.35 * brow);
     g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(sd * 38, -6, 15 * (o.eyeW || 1), 15 * eo * (o.eyeW || 1), 0, 0, TAU); g.fill();
     g.fillStyle = '#1A1C20'; g.beginPath(); g.arc(sd * 38 + (o.lookX || 0), -6 + (o.lookY || 0), 9 * (o.pupil || 1), 0, TAU); g.fill();

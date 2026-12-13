@@ -10,7 +10,7 @@ Partition, calée sur les événements du film (window.timeline) :
   passage (plus grave une fois passé), ses freins ;
   vu du dessus : une bande qu'on rembobine, un interrupteur quand les pneus s'allument, le clignotant qui pose chaque tiret,
   un verrou quand les roues se redressent ; le choc rejoué (plus sourd, sans verre), le camion qui passe sans klaxonner ;
-  à la fin, une voiture qui arrive derrière et s'arrête ; sur le carton de fin, le clignotant s'éloigne et un battement revient quand le « + » se pose.
+  à la fin, une voiture qui arrive derrière et s'arrête ; sur le carton de fin (fond noir, logo du raton), la pluie recule, le clignotant bat encore doucement et la voix dit la phrase à envoyer.
   node tools/rendu_html.mjs essais/roues_droites/film.html muet.mp4 --timeline tl.json
   python3 essais/roues_droites/son.py tl.json mix.wav"""
 import sys, os, json, subprocess
@@ -43,12 +43,12 @@ def main():
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2)); e = EV.get
     choc, coin, plan3, passage, raton = e("choc", 1.5), e("plan_coin", 4.2), e("plan_camion", 7.5), e("plan_passage", 10.9), e("plan_raton", 13.1)
     dessus, rejoue, retro = e("plan_dessus", DUR + 9), e("plan_rejoue", DUR + 9), e("plan_retro", DUR + 9)
+    carton = e("carton", DUR + 9)      # le carton de fin : l'image passe au noir, la pluie recule, le clignotant bat encore doucement (l'anneau du logo bat avec lui)
     # --- la pluie : d'un bout à l'autre, un peu plus près dans les gros plans
     p = crete(bande(rec("pluie"), 150, 9000))
-    amb += boucle(p, 2.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -21), (coin - 0.02, -21), (coin + 0.05, -18), (plan3 - 0.02, -18), (plan3 + 0.05, -21), (raton - 0.02, -21), (raton + 0.05, -24), (dessus - 0.02, -24), (dessus + 0.05, -22), (rejoue - 0.02, -22), (rejoue + 0.05, -20), (DUR, -20)], T)[:, None]
+    amb += boucle(p, 2.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -21), (coin - 0.02, -21), (coin + 0.05, -18), (plan3 - 0.02, -18), (plan3 + 0.05, -21), (raton - 0.02, -21), (raton + 0.05, -24), (dessus - 0.02, -24), (dessus + 0.05, -22), (rejoue - 0.02, -22), (rejoue + 0.05, -20), (min(carton, DUR - 0.2), -20), (min(carton + 0.6, DUR - 0.1), -28), (DUR, -28)], T)[:, None]
     # --- le clignotant : tic (allumé), tac (éteint, plus grave) ; au premier plan dans le gros plan du coin avant et dans l'habitacle
-    carton, plus = e("carton", DUR + 9), e("plus", DUR + 9)      # le carton de fin : la voiture est partie, le clignotant s'éloigne ; un seul battement revient, quand le « + » se pose
-    pres = lambda t: (-10 if abs(t - plus) < 0.02 else -24) if t >= carton + 0.4 else -12 if coin <= t < plan3 else -17 if rejoue <= t < retro else -11 if t >= raton else -17
+    pres = lambda t: -20 if t >= carton + 0.3 else -12 if coin <= t < plan3 else -17 if rejoue <= t < retro else -11 if t >= raton else -17
     for k in range(80):
         if f"tic{k}" not in EV: break
         t1, t2 = EV[f"tic{k}"], EV[f"tac{k}"]
