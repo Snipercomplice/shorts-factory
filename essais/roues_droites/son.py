@@ -78,9 +78,9 @@ def main():
     # --- dès le choc (h 14/12 : « plus de peur au début ») : le camion d'en face klaxonne, son moteur grossit, ses freins ; la coupe du plan 2 tranche tout
     if "klaxon1" in EV:
         k1 = EV["klaxon1"]
-        klaxon(k1, coin, [(k1, -70), (k1 + 0.04, -6), (k1 + 0.5, -12), (coin - 0.7, -11), (coin - 0.36, -8), (coin - 0.03, -2), (coin, -70)])
-        poser(fx, cp, k1, 7.7 - (coin - k1), 7.7, -9, fi=1.0, fo=0.02)
-        coup(fx, "camion_freine", k1 + 0.5, -19, lo=400, dur=coin - k1 - 0.52, fi=0.3, fo=0.02)
+        klaxon(k1, coin, [(k1, -70), (k1 + 0.04, -6), (k1 + 0.4, -17), (coin - 0.5, -16), (coin - 0.33, -8), (coin - 0.03, -2), (coin, -70)])
+        moteur = np.zeros((N, 2)); poser(moteur, cp, k1, 7.7 - (coin - k1), 7.7, -9, fi=1.0, fo=0.02); fx += moteur * courbe([(0, -6), (coin - 0.5, -6), (coin - 0.3, 0), (DUR, 0)], T)[:, None]      # sous la voix d'abord, plein dans le silence avant la coupe
+        coup(fx, "camion_freine", k1 + 0.5, -23, lo=400, dur=coin - k1 - 0.52, fi=0.3, fo=0.02)
     if "klaxon" in EV and "passe" in EV:
         k0, tp = EV["klaxon"], EV["passe"]; fin = tp + 1.5
         klaxon(k0, fin, [(k0, -70), (k0 + 0.05, -24), (tp - 1.6, -20), (tp - 0.6, -17), (tp, -12), (tp + 0.5, -18), (fin - 0.05, -30), (fin, -70)], tp)
