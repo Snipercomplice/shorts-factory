@@ -88,13 +88,13 @@ const A_X = [[0, 0], [0.42, 0], [0.52, 0.3], [0.62, 1.3], [0.75, 3.3], [0.88, 5.
   A_P = [[0, 0], [0.42, 0], [0.52, 20], [0.62, 62], [0.75, 132], [0.88, 202], [1, 236]], A_D = [[0, 0], [0.44, 0], [0.56, 6], [0.7, 10], [1, 4]];
 const poseA = u => ({ x: spl(A_X, u), z: spl(A_Z, u), psi: spl(A_P, u), del: spl(A_D, u), y: 0 });       // la nuit dernière : l'arrière part à gauche, frein, tête-à-queue, congère
 const FINA = poseA(1);
-const ROUES = [[-1.88, 2.35], [1.88, 2.35], [-1.88, -2.35], [1.88, -2.35]];          // avant gauche, avant droite, arrière gauche, arrière droite (x de côté, z le long)
+const ROUES = [[-2.06, 2.35], [2.06, 2.35], [-2.06, -2.35], [2.06, -2.35]];          // avant gauche, avant droite, arrière gauche, arrière droite (x de côté, z le long)
 const versMonde = (po, lx, ly, lz) => { const a = po.psi * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [po.x + lx * c + lz * s, (po.y || 0) + ly, po.z - lx * s + lz * c]; };
 const PISTE_A = (() => { const L = [[], [], [], []]; for (let i = 0; i <= 240; i++) { const po = poseA(i / 240); ROUES.forEach((r, k) => { const w = versMonde(po, r[0], 0, r[1]); L[k].push([w[0], w[2]]); }); } return L; })();
 (function pisteNuit() { const c = FARINE0.getContext('2d'); PISTE_A.forEach(l => creuse(c, l, 0.72)); })();
 // la course B (le père rejoue, puis montre) : même départ, l'arrière part à gauche, on regarde la route, on y braque, ça revient, second écart, tout droit
 const B_Z = [[0, -36], [0.30, -17], [0.40, -11], [0.55, -3], [0.70, 8], [0.85, 20], [1, 34]], B_X = [[0, 0], [0.30, 0], [0.40, 0.4], [0.55, 1.5], [0.70, 1.2], [0.85, 0.2], [1, 0]],
-  B_P = [[0, 0], [0.30, 0], [0.40, 24], [0.55, 26], [0.66, 6], [0.76, -13], [0.86, -3], [0.93, 0], [1, 0]], B_D = [[0, 0], [0.445, 0], [0.475, -27], [0.58, -26], [0.68, -6], [0.76, 13], [0.86, 3], [0.93, 0], [1, 0]];
+  B_P = [[0, 0], [0.30, 0], [0.40, 24], [0.55, 26], [0.66, 6], [0.76, -13], [0.86, -3], [0.93, 0], [1, 0]], B_D = [[0, 0], [0.445, 0], [0.475, -32], [0.58, -30], [0.68, -6], [0.76, 13], [0.86, 3], [0.93, 0], [1, 0]];
 const poseB = u => ({ x: spl(B_X, u), z: spl(B_Z, u), psi: spl(B_P, u), del: spl(B_D, u), y: 0 });
 // où en est la voiture à l'instant t
 const UA0 = 0.74;      // à la première image, elle finit sa glissade (la fin de la course A)
@@ -155,7 +155,7 @@ function extrude(po, prof, w, nom) {      // rend les faces visibles, triées, p
   return F.map(f => { const c = f.pts.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / f.pts.length); return { ...f, c, nom, vis: dot(f.n, sub(CB.p, c)) > 0, dist: Math.hypot(...sub(CB.p, c)) }; }).filter(f => f.vis);
 }
 function roue(po, r, av) {      // un cylindre couché : la bande de roulement, puis le flanc tourné vers nous
-  const R = 0.68, E = 0.62, del = av ? po.del * Math.PI / 180 : 0, cd = Math.cos(del), sd = Math.sin(del), ctr = [r[0], R, r[1]];
+  const R = 0.70, E = 0.84, del = av ? po.del * Math.PI / 180 : 0, cd = Math.cos(del), sd = Math.sin(del), ctr = [r[0], R, r[1]];
   const pt = (sx, a) => { const lx = sx * E / 2, ly = R * Math.sin(a), lz = R * Math.cos(a); return versMonde(po, ctr[0] + lx * cd + lz * sd, ctr[1] + ly, ctr[2] - lx * sd + lz * cd); };
   const N = 18, ext = [], int = []; for (let i = 0; i < N; i++) { ext.push(pt(Math.sign(r[0]), i / N * TAU)); int.push(pt(-Math.sign(r[0]), i / N * TAU)); }
   const pr = [...ext, ...int].map(Pv); if (pr.some(q => q.d < NEAR)) return; const h = enveloppe(pr.map(q => [q.x, q.y]));
@@ -225,7 +225,7 @@ const TAM = { x: 5, y: 34, z: 3, r: 9 };
 const FL = []; for (let i = 0; i < 560; i++) { const a = rnd2(i, 31) * TAU, m = Math.sqrt(rnd2(i, 32)); FL.push([m * Math.cos(a), m * Math.sin(a), rnd2(i, 33), 0.6 + 0.8 * rnd2(i, 34), rnd2(i, 35) * TAU, rnd2(i, 36)]); }
 const DEBIT = t => kf(t, [[-9, 1], [T.table + 0.2, 1], [T.borrowed + 0.5, 0, 'lin'], [T.steer + 0.15, 0], [T.steer + 0.4, 1, 'lin'], [T.what + 0.15, 1], [T.what + 0.5, 0, 'lin']]);
 function tamisPos(t) { const sec = kf(t, [[0, 1], [T.table, 1], [T.borrowed + 0.3, 0, 'io'], [T.steer + 0.1, 0], [T.steer + 0.3, 1], [T.what + 0.1, 1], [T.what + 0.4, 0]]);
-  const x = kf(t, [[0, TAM.x], [TPRIS + 0.2, TAM.x], [TPOSE, 54], [T.steer - 0.45, 54], [T.steer + 0.15, 2.5], [T.what + 0.25, 1.5], [T.dad + 0.35, 56]]), z = kf(t, [[0, TAM.z], [T.steer - 0.45, TAM.z], [T.steer + 0.15, -24], [T.what + 0.25, 6, 'lin'], [T.dad + 0.35, 10]]), y = kf(t, [[0, TAM.y], [T.steer - 0.45, TAM.y + 4], [T.steer + 0.15, 27], [T.what + 0.25, 27], [T.dad + 0.35, 34]]);
+  const x = kf(t, [[0, TAM.x], [TPRIS + 0.2, TAM.x], [TPOSE, 54], [T.steer - 0.45, 54], [T.steer + 0.15, 2.5], [T.what + 0.25, 1.5], [T.dad + 0.35, 56]]), z = kf(t, [[0, TAM.z], [T.steer - 0.45, TAM.z], [T.steer + 0.15, -24], [T.what + 0.25, 6, 'lin'], [T.dad + 0.35, 10]]), y = kf(t, [[0, TAM.y], [T.steer - 0.45, TAM.y + 4], [T.steer + 0.15, 58], [T.what + 0.25, 58], [T.dad + 0.35, 58]]);
   return { x: x + 0.9 * sec * Math.sin(t * 19), y: y + 0.5 * sec * Math.abs(Math.sin(t * 19)), z: z + 0.3 * sec * Math.sin(t * 13), sec }; }
 function flocons(t) {
   if (t > T.car1 + 1.4 && (t < T.steer || t > T.dad + 1.6)) return;
@@ -256,18 +256,18 @@ const PULL = '#a5402c', PULL2 = '#e9dcc0', PYJ = '#2f7f86', PYJ2 = '#25666c';
 const TTAP = T.look + 0.12;                                // le doigt tape la route, devant à gauche : « Look at it »
 function mainDroite(t) {
   const po = POSE, repos = [36, 10, po.z - 26], toit = versMonde(po, 0.25, 2.95, -0.5), cul = versMonde(po, 1.2, 2.2, -3.4);
-  const prise = kf(t, [[TPRIS - 0.55, 0], [TPRIS, 1, 'io'], [T.left1 + 0.2, 1], [T.left1 + 0.7, 0, 'io'], [T.steer - 0.75, 0], [T.steer - 0.3, 1, 'io'], [T.dad + 0.6, 1], [T.dad + 0.85, 0, 'lin']]);      // elle tient la voiture par le toit
-  const index = kf(t, [[T.dad + 0.6, 0], [T.dad + 0.85, 1, 'lin'], [T.you + 0.3, 1], [T.you + 0.9, 0, 'io']]);                                                         // un seul doigt posé dessus
+  const prise = kf(t, [[TPRIS - 0.55, 0], [TPRIS, 1, 'io'], [T.left1 + 0.2, 1], [T.left1 + 0.7, 0, 'io'], [T.steer - 0.75, 0], [T.steer - 0.3, 1, 'io'], [T.left2 - 0.75, 1], [T.left2 - 0.5, 0, 'lin']]);      // elle tient la voiture par le toit
+  const index = kf(t, [[T.left2 - 0.75, 0], [T.left2 - 0.5, 1, 'lin'], [T.you + 0.3, 1], [T.you + 0.9, 0, 'io']]);                                                         // un seul doigt posé dessus
   if (index > 0.5) { const tap = [-0.6, 0.5, B_Z[0][1] + 0 * t]; const cible = [0.2, 0.45, poseB(0.44).z + 13.5], k = kf(t, [[T.see + 0.25, 0], [TTAP - 0.08, 1, 'io'], [99, 1]]), saut = Math.sin(Math.PI * k) * 3;
     const lib = kf(t, [[T.feet + 0.15, 0], [T.feet + 0.5, 1, 'io'], [T.you + 0.3, 1]]);       // « feet off the pedals » : le doigt se lève, la voiture file seule
-    const p = add(mix3(mix3(toit, cible, k), add(cible, [14, 8, -10]), lib), [0, saut, 0]); return { p, mode: 'doigt', a: index * (1 - 0.0 * lib), vers: add(p, [-3.2, -1.6, 2.4]), k, lib }; }
+    const p = add(mix3(mix3(cul, cible, k), add(cible, [14, 8, -10]), lib), [0, saut, 0]); return { p, mode: 'doigt', a: index * (1 - 0.0 * lib), vers: add(p, [-3.2, -1.6, 2.4]), k, lib }; }
   if (prise <= 0.001) return null; const p = mix3(repos, add(toit, [1.0, 0.5, -0.4]), prise); return { p, mode: 'main', a: 1, pince: prise, vers: add(p, [-3, -1.2, 1.2]) }; }
 function pereDroite(t) { const m = mainDroite(t); if (!m) return; const ep = [60, 9, m.p[2] - 30], coude = add(mix3(ep, m.p, 0.45), [1, 2.5, -2]), poig = add(m.p, m.mode === 'doigt' ? [6.6, 2.2, -4.6] : [3.4, 0.9, -1.5]);
   // l'ombre de la main sur la farine
   const sh = P3(m.p[0] + 1.5 + 0.3 * m.p[1], 0, m.p[2] - 0.8 + 0.1 * m.p[1]); if (sh.d > NEAR) { g.save(); g.globalAlpha = 0.2; flou(10, () => { g.fillStyle = '#2a1508'; g.beginPath(); g.ellipse(sh.x, sh.y, 3.4 * sh.s, 2.6 * sh.s * (0.35 + 0.65 * Math.abs(CB.f[1])), -0.5, 0, TAU); g.fill(); }); g.restore(); }
   bras([ep, coude, poig], 3.5, PULL, PULL2); patte(add(m.p, m.mode === 'doigt' ? [4.3, 1.5, -3.0] : [1.2, 0.3, -0.3]), m.mode === 'doigt' ? m.p : m.vers, 1.3, (m.pince || 0) * 0.6, m.mode); }
 function pereGauche(t) {      // la patte gauche du père : elle tient le tamis, puis elle l'emporte
-  const tp = tamisPos(t); if (tp.x > 50) return; const c = [tp.x, tp.y, tp.z], dz = norm([CB.f[0], 0, CB.f[2]]);
+  const tp = tamisPos(t); if (tp.x > 50 || t > T.steer - 0.5) return; const c = [tp.x, tp.y, tp.z], dz = norm([CB.f[0], 0, CB.f[2]]);
   const cer = (r, y) => { const a = []; for (let i = 0; i < 28; i++) { const an = i / 28 * TAU; a.push([c[0] + r * Math.cos(an), c[1] + y, c[2] + r * Math.sin(an)]); } return a; };
   const dessus = CB.p[1] > c[1] + 1;
   const fond = () => { poly3(cer(TAM.r, 0), 'rgba(196,202,208,0.55)'); const q = Pv(c); if (q.d > NEAR) { g.save(); path3(cer(TAM.r, 0)); g.clip(); g.strokeStyle = 'rgba(70,76,84,0.5)'; g.lineWidth = Math.max(0.8, 0.05 * q.s); for (let i = -14; i <= 14; i++) { const a = Pv([c[0] + i * 0.8, c[1], c[2] - TAM.r]), b = Pv([c[0] + i * 0.8, c[1], c[2] + TAM.r]), a2 = Pv([c[0] - TAM.r, c[1], c[2] + i * 0.8]), b2 = Pv([c[0] + TAM.r, c[1], c[2] + i * 0.8]); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.moveTo(a2.x, a2.y); g.lineTo(b2.x, b2.y); g.stroke(); } if (dessus) { g.fillStyle = 'rgba(250,246,236,0.8)'; path3(cer(TAM.r * 0.8, 0.1).map((p, i) => add(p, [1.2 * Math.sin(i), 0, 0.8 * Math.cos(i * 2)]))); g.fill(); } g.restore(); } };
@@ -286,7 +286,8 @@ function gamin(t) {      // au bout de la table : deux oreilles, des yeux qui su
   g.fillStyle = MASK; g.beginPath(); g.ellipse(-3.3 * s, 0.6 * s, 3.4 * s, 2.3 * s, -0.25, 0, TAU); g.ellipse(3.3 * s, 0.6 * s, 3.4 * s, 2.3 * s, 0.25, 0, TAU); g.fill();
   [-1, 1].forEach(sd => { g.fillStyle = '#fbf8ef'; g.beginPath(); g.ellipse(sd * 3.1 * s, 0.5 * s, 1.55 * s, 1.65 * s, 0, 0, TAU); g.fill(); g.fillStyle = '#14161a'; g.beginPath(); g.arc(sd * 3.1 * s + dx * 0.6 * s, 0.5 * s + dy * 0.7 * s, 0.82 * s, 0, TAU); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(sd * 3.1 * s + dx * 0.6 * s - 0.25 * s, 0.25 * s + dy * 0.7 * s, 0.24 * s, 0, TAU); g.fill(); });
   g.restore(); }
-function gaminPattes(t) { const monte = kf(t, [[T.dumped + 0.1, 0], [T.table, 1, 'out'], [99, 1]]); if (monte < 0.02) return; [-16.5, -5.5].forEach((X, i) => { const p = [X, 0.5, TZ - 1.6 + (1 - monte) * 6]; bras([[X, -6, TZ + 5], [X, 0.6, TZ + 1.5], p], 3.0, PYJ, PYJ2); patte(add(p, [0, 0.2, -0.6]), add(p, [0.2 * (i ? -1 : 1), 0, -5]), 0.62, 0.3); }); }
+function gaminPattes(t) { const monte = kf(t, [[T.dumped + 0.1, 0], [T.table, 1, 'out'], [99, 1]]); if (monte < 0.02) return; const rend = kf(t, [[T.kid + 0.35, 0], [T.kid + 0.85, 1, 'io'], [99, 1]]);      // « rends-la-moi » : la patte s'avance, les doigts appellent
+  [-16.5, -5.5].forEach((X, i) => { const k = i ? rend : 0, p = [X + 3.5 * k, 0.5 + 1.6 * k, TZ - 1.6 + (1 - monte) * 6 - 12 * k]; bras([[X, 0.9, TZ + 2.2], [X + 1.2 * k, 1.0 + 1.2 * k, TZ + 0.6 - 4 * k], p], 3.0, PYJ, PYJ2); patte(add(p, [0, 0.2, -0.6]), add(p, [0.2 * (i ? -1 : 1), 0, -5]), 0.62 + 0.16 * k, 0.3 + k * (0.25 + 0.35 * Math.sin((t - T.kid) * 11))); }); }
 
 // ================= le fond : la nuit (des lumières lointaines), puis la cuisine (fenêtre du matin, étagère, floue) =================
 const BOK = []; for (let i = 0; i < 26; i++) BOK.push([(rnd2(i, 81) - 0.5) * 420, 4 + rnd2(i, 82) * 70, 150 + rnd2(i, 83) * 160, rnd2(i, 84), 5 + 12 * rnd2(i, 85)]);
@@ -350,8 +351,10 @@ const CAMK = [   // t, position, cible, focale, force du flou de profondeur
   [T.look, [0.6, 34, -22], [1.0, 0, -2], 1450, 6],
   [T.it2 + 0.3, [0.9, 40, -9], [1.1, 0, 0.5], 1500, 0],
   [T.swings + 0.4, [0.5, 32, -16], [0.6, 0, 10], 1400, 8],
-  [T.you + 0.2, [0, 62, -14], [0, 0, 8], 1250, 0],
-  [T.end + 1.2, [0, 66, -16], [0, 0, 8], 1250, 0]];
+  [T.second + 0.6, [0, 52, 0], [0.3, 0, 16], 1300, 0],
+  [T.you + 0.15, [0, 54, 2], [0.2, 0, 20], 1300, 0],
+  [T.kid + 0.6, [2.2, 9.6, 12], [-5, 5.5, 78], 1500, 0],        // la fin, à hauteur de jouet comme au début : la voiture devant, le gamin au bout de la table
+  [T.end + 1.6, [1.8, 9.4, 14.5], [-5.5, 5.5, 78], 1500, 0]];
 const camK = (j, i) => CAMK.map(k => [k[0], typeof k[j] === 'number' ? k[j] : k[j][i]]);
 function camera(t) { const p = [0, 1, 2].map(i => spline(camK(1, i), t)), c = [0, 1, 2].map(i => spline(camK(2, i), t)); setCam(p, c, spline(camK(3, 0), t)); DOF.K = Math.max(0, spline(camK(4, 0), t)); DOF.d = Math.hypot(...sub(versMonde(POSE, 0, 1.4, 0), p)); }
 
