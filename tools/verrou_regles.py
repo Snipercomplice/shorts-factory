@@ -41,7 +41,8 @@ reperes.film.fenetres ; les mots et la durée dans reperes.film.
 
 Le reçu : un film qui passe l'export laisse essais/<nom>/verrou_export.json (empreintes de film.html et de
 timeline.json, accords, puis empreintes des exports). La sortie le relit : un film sans reçu, ou changé depuis, ne sort
-pas. La sortie applique aussi le rythme de config/publication.json → rythme (une sortie par jour de Bruxelles) et la
+pas. La sortie applique aussi le rythme de config/publication.json → rythme (une sortie par jour de Bruxelles ; une de
+plus le même jour ne passe que si statut.json → rythme_hors_regle porte l'accord daté de h avec ses mots) et la
 baisse (config → baisse : une sortie tous les 2 jours quand elle est déclenchée, calculée sur les films V2 seuls), et
 exige les pronostics écrits avant la sortie : statut.json → pronostic_claude et pronostic_h commencent chacun par une
 bande de editorial/en_vigueur.json → reperes.mesure.bandes_pronostic (« 3-10 k : raison ») ; si h n'en donne pas,
@@ -780,7 +781,14 @@ def c_rythme(film):
     out = []
     meme = [(u, eid) for u, eid, sorti in autres if u.astimezone(tz).date() == jour and (sorti or (u, eid) < moi)]
     if len(meme) >= int(cfg.get("max_par_jour", 1)):
-        out.append(f"rythme : {min(meme)[1]} sort déjà le {jour:%d/%m} (jour de {tz.key}) ; {cfg.get('max_par_jour', 1)} sortie par jour au plus")
+        # Une sortie de plus le même jour ne passe que sur l'accord daté de h, écrit avec ses mots dans statut.json
+        # (h 13/12/2026 13:58, carte « Modifier le verrou, sortir ce soir »). Sans cet accord, refus comme avant.
+        cle = cfg.get("accord_hors_rythme", "rythme_hors_regle")
+        mot = f"rythme : {min(meme)[1]} sort déjà le {jour:%d/%m} (jour de {tz.key}) ; {cfg.get('max_par_jour', 1)} sortie par jour au plus"
+        if accord_ecrit(film.statut.get(cle)):
+            film.avis.append(f"{mot} ; passé sur l'accord daté de h (statut.json → {cle})")
+        else:
+            out.append(f"{mot} ; pour passer : statut.json → {cle}, l'accord daté de h avec ses mots entre « »")
     declenchee, detail = baisse(film)
     film.avis.append(detail)
     if declenchee and any(u.astimezone(tz).date() == jour - timedelta(days=1) for u, _, _ in autres):
