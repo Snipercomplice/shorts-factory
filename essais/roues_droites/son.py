@@ -10,7 +10,7 @@ Partition, calée sur les événements du film (window.timeline) :
   passage (plus grave une fois passé), ses freins ;
   vu du dessus : une bande qu'on rembobine, un interrupteur quand les pneus s'allument, le clignotant qui pose chaque tiret,
   un verrou quand les roues se redressent ; le choc rejoué (plus sourd, sans verre), le camion qui passe sans klaxonner ;
-  à la fin, une voiture qui arrive derrière et s'arrête.
+  à la fin, une voiture qui arrive derrière et s'arrête ; sur le carton de fin, le clignotant s'éloigne et un battement revient quand le « + » se pose.
   node tools/rendu_html.mjs essais/roues_droites/film.html muet.mp4 --timeline tl.json
   python3 essais/roues_droites/son.py tl.json mix.wav"""
 import sys, os, json, subprocess
@@ -47,7 +47,8 @@ def main():
     p = crete(bande(rec("pluie"), 150, 9000))
     amb += boucle(p, 2.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -21), (coin - 0.02, -21), (coin + 0.05, -18), (plan3 - 0.02, -18), (plan3 + 0.05, -21), (raton - 0.02, -21), (raton + 0.05, -24), (dessus - 0.02, -24), (dessus + 0.05, -22), (rejoue - 0.02, -22), (rejoue + 0.05, -20), (DUR, -20)], T)[:, None]
     # --- le clignotant : tic (allumé), tac (éteint, plus grave) ; au premier plan dans le gros plan du coin avant et dans l'habitacle
-    pres = lambda t: -12 if coin <= t < plan3 else -17 if rejoue <= t < retro else -11 if t >= raton else -17
+    carton, plus = e("carton", DUR + 9), e("plus", DUR + 9)      # le carton de fin : la voiture est partie, le clignotant s'éloigne ; un seul battement revient, quand le « + » se pose
+    pres = lambda t: (-10 if abs(t - plus) < 0.02 else -24) if t >= carton + 0.4 else -12 if coin <= t < plan3 else -17 if rejoue <= t < retro else -11 if t >= raton else -17
     for k in range(80):
         if f"tic{k}" not in EV: break
         t1, t2 = EV[f"tic{k}"], EV[f"tac{k}"]

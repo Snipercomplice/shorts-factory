@@ -17,7 +17,7 @@
 const LIGNES = ["A guy rear-ended me last night while I was waiting to turn left.", "Blinker on, wheel already turned, like everybody does.", "He shoved me into the oncoming lane, in front of a truck.", "The truck missed, and I have never loved a horn that much.", "But why left? Because a car that gets hit goes where its front wheels point.", "So tonight, same light, I kept my wheels straight until it was time to go.", "If somebody hits me now, I just roll ahead in my own lane.", "Nobody hit me tonight. I watched the mirror anyway."];
 function estimer() { const mots = []; let t = 0.1; LIGNES.forEach(l => { l.split(' ').forEach(w => { const d = 0.16 + 0.045 * w.length; mots.push([+t.toFixed(2), +(t + d).toFixed(2), w]); t += d + (/[.?!]$/.test(w) ? 0.4 : /,$/.test(w) ? 0.15 : 0.03); }); t += 0.3; }); return { prise: 'estimée', dur: +(t + 0.8).toFixed(2), mots }; }
 const V = (typeof VOIX !== 'undefined') ? VOIX : estimer();
-const MOTS = V.mots; window.DUR = V.dur;
+const MOTS = V.mots; const FINV = V.dur; window.DUR = +(V.dur + 2.2).toFixed(2);      // 2,2 s de plus après la voix : le carton de fin (h 14/12 00:34-00:35)
 const Wd = (re, n = 0) => V.mots.filter(w => re.test(w[2]))[n] || V.mots[V.mots.length - 1];
 const rnd2 = (i, k = 1) => { let h = (Math.imul(i | 0, 374761393) + Math.imul(k | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 const glow = (x, y, r, col, a = 1) => { if (a < 0.01 || r < 0.5) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); };
@@ -335,7 +335,7 @@ function camera(t) {
   } else if (t < C9) {     // 7. le plan du début, de l'autre côté : le choc rejoué, la voiture suit ses tirets, le camion passe
     const k = ss(TI2, TI2 + 1.5, t), p = mix3([7.6, 5.8, -14.0], [8.0, 6.4, -12.5], k), c = mix3([1.6, 0.3, -2.6], [1.2, 0.3, 1.6], k); setCam(p, c, 2500, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
   } else {                 // 8. le long du flanc gauche, vers l'arrière : la roue droite, le raton qui regarde son rétroviseur, des phares qui s'arrêtent
-    const k = ss(C9, window.DUR, t); setCam([X0 - 2.23 + 0.10 * k, 1.30, Z0 + 1.88 - 0.10 * k], [X0 - 0.645, 1.15, Z0 - 0.667], 1350 + 60 * k, 1000); CIBLE = [X0 - 0.75, 1.2, Z0]; FIN_SOL = [X0 - 1, Z0 - 1, 8];
+    const k = ss(C9, FINV, t); setCam([X0 - 2.23 + 0.10 * k, 1.30, Z0 + 1.88 - 0.10 * k], [X0 - 0.645, 1.15, Z0 - 0.667], 1350 + 60 * k, 1000); CIBLE = [X0 - 0.75, 1.2, Z0]; FIN_SOL = [X0 - 1, Z0 - 1, 8];
   }
 }
 // ================= le ciel au ras du sol : des façades sombres, quelques fenêtres =================
@@ -381,6 +381,29 @@ function sousTitres(t) {
   g.restore();
 }
 
+// ================= le carton de fin (h 14/12/2026 00:34 : « send this to someone who make his wheels not right » ou un truc du genre ; 00:35 : « aec un logo "slogan" de notre page et un follow for more sans le dire ») =================
+// La voiture finit son virage, l'image s'assombrit : la phrase à envoyer, le logo UH (marque/uh_2_nuit_orange.svg, dessin maison), le nom de la page, la série et son numéro, et un « + » qui se pose sur le logo au battement du clignotant.
+const TCART = T.end + 0.58, TPLUS = GRILLE(Math.ceil((TCART + 1.45 - 0.06) / (PER / 2)));
+const UH = [['M227,400 V605 A135,135 0 0 0 497,605 V400 H392 V605 A30,30 0 0 1 332,605 V400 Z', '#FF6B1A'], ['M527,400 H632 V522 H692 V400 H797 V740 H692 V612 H632 V740 H527 Z', '#FF6B1A'], ['M219,368 L792,246 Q806,243 809,257 L816,290 Q819,304 805,307 L232,429 Q218,432 215,418 L212,395 Q210,370 219,368 Z', '#F4F1EA']].map(([d, c]) => [new Path2D(d), c]);
+const rebond = u => { u = cl(u, 0, 1); const k = 1.9; return 1 + (k + 1) * Math.pow(u - 1, 3) + k * Math.pow(u - 1, 2); };
+function carton(t) {
+  if (window.NOTXT || t < TCART) return; const a = ss(TCART, TCART + 0.40, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(4,7,16,${0.66 * a})`; g.fillRect(0, 0, 1080, 1920);
+  // la phrase à envoyer, avec l'avion en papier du bouton d'envoi
+  const dy = 26 * (1 - a), ligne = (mots, y, px) => { g.font = `900 ${px}px Inter, Arial, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'left'; const larg = mots.map(m => g.measureText(m[0]).width), esp = px * 0.28, tot = larg.reduce((x, w) => x + w, 0) + esp * (mots.length - 1); let x = 540 - tot / 2;
+    mots.forEach((m, k) => { g.lineWidth = px * 0.17; g.strokeStyle = 'rgba(3,5,10,0.9)'; g.lineJoin = 'round'; g.strokeText(m[0], x, y); g.fillStyle = m[1] ? '#ffa62b' : '#f4efe2'; g.fillText(m[0], x, y); x += larg[k] + esp; }); };
+  g.globalAlpha = a;
+  { const cx = 540, cy = 520 + dy, u = 46; g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = 9; g.strokeStyle = '#f4efe2'; g.beginPath(); g.moveTo(cx - 1.25 * u, cy - 0.75 * u); g.lineTo(cx + 1.25 * u, cy - 0.95 * u); g.lineTo(cx + 0.15 * u, cy + 1.05 * u); g.lineTo(cx - 0.25 * u, cy - 0.02 * u); g.closePath(); g.stroke(); g.beginPath(); g.moveTo(cx - 0.25 * u, cy - 0.02 * u); g.lineTo(cx + 1.25 * u, cy - 0.95 * u); g.stroke(); }
+  ligne([['Send', 0], ['this', 0], ['to', 0], ['someone', 0], ['who', 0]], 668 + dy, 74); ligne([['waits', 0], ['with', 0], ['their', 0]], 762 + dy, 74); ligne([['wheels', 1], ['turned.', 1]], 856 + dy, 74);
+  // le logo de la page, son nom, la série ; puis le « + »
+  const b = ss(TCART + 0.55, TCART + 0.90, t), sc = rebond((t - TCART - 0.55) / 0.45), L = 250, cx = 540, cy = 1130;
+  if (b > 0.01) { g.globalAlpha = b; g.save(); g.translate(cx, cy); g.scale(sc, sc); g.fillStyle = '#0E1621'; g.strokeStyle = 'rgba(244,241,234,0.22)'; g.lineWidth = 4; g.beginPath(); g.roundRect(-L / 2, -L / 2, L, L, 56); g.fill(); g.stroke(); g.save(); g.beginPath(); g.roundRect(-L / 2, -L / 2, L, L, 56); g.clip(); g.translate(-L / 2, -L / 2); g.scale(L / 1024, L / 1024); g.translate(0, 30); UH.forEach(([p, c]) => { g.fillStyle = c; g.fill(p); }); g.fillStyle = '#0E1621'; g.beginPath(); g.arc(236, 398, 20, 0, TAU); g.fill(); g.restore();
+    const pp = t >= TPLUS ? rebond((t - TPLUS) / 0.32) : 0; if (pp > 0.01) { const px = L / 2 - 14, py = L / 2 - 14, r = 44 * pp; g.fillStyle = '#0a0f1e'; g.beginPath(); g.arc(px, py, r + 9, 0, TAU); g.fill(); g.fillStyle = '#ffa62b'; g.beginPath(); g.arc(px, py, r, 0, TAU); g.fill(); g.strokeStyle = '#0a0f1e'; g.lineWidth = 11 * pp; g.lineCap = 'round'; g.beginPath(); g.moveTo(px - 20 * pp, py); g.lineTo(px + 20 * pp, py); g.moveTo(px, py - 20 * pp); g.lineTo(px, py + 20 * pp); g.stroke(); }
+    g.restore();
+    const c2 = ss(TCART + 0.75, TCART + 1.05, t); g.globalAlpha = c2; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 62px Inter, Arial, sans-serif'; g.fillStyle = '#f4efe2'; g.fillText('UNDER THE HOOD', 540, 1338); g.font = '700 40px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(244,239,226,0.72)'; g.fillText('What your car hides  ·  #9', 540, 1410); }
+  g.restore();
+}
+
 window.draw = function (t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; noShadow();
   scene(t); eclairerSol(t); HALOS = [];
@@ -396,12 +419,12 @@ window.draw = function (t) {
   vignette(); grain(t);
   if (t > C1 - 0.30 && t < C1) { const a = ss(C1 - 0.30, C1, t); g.fillStyle = `rgba(255,244,226,${0.5 * a * a})`; g.fillRect(0, 0, 1080, 1920); }      // les phares mangent l'image, et on coupe
   if (t >= TI && t < TI + 0.10) { g.fillStyle = `rgba(255,244,226,${0.62 * (1 - (t - TI) / 0.10)})`; g.fillRect(0, 0, 1080, 1920); }      // le choc : un éclair, trois images
-  sousTitres(t);
+  sousTitres(t); carton(t);
 };
 window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
   ...TICS.flatMap((x, k) => [{ t: x, name: 'tic' + k }, { t: x + PER / 2, name: 'tac' + k }]),
   { t: TI, name: 'choc' }, { t: Math.max(0, TI - 1.0), name: 'freine' }, { t: TI + 0.05, name: 'glisse' }, { t: TI + 0.38, name: 'klaxon1' }, { t: C1, name: 'plan_coin' }, { t: C3 - TAU3, name: 'choc_b' }, { t: C3, name: 'plan_camion' },
   { t: C3 + 0.35, name: 'klaxon' }, { t: C4, name: 'plan_passage' }, { t: TP, name: 'passe' }, { t: TP + 1.35, name: 'parti' }, { t: C5, name: 'plan_raton' }, { t: C6, name: 'plan_dessus' },
   { t: TRW0, name: 'retour' }, { t: TRW1, name: 'retour_fin' }, { t: TTIR, name: 'pneus' }, ...Array.from({ length: NT }, (_, k) => ({ t: GRILLE(K0 + k), name: 'tiret' + k })), { t: T.goes - 0.12, name: 'fantome' }, { t: TDR, name: 'redresse' },
-  { t: C8, name: 'plan_rejoue' }, { t: TI2, name: 'choc2' }, { t: TP2, name: 'passe2' }, { t: C9, name: 'plan_retro' }, { t: C9 + 2.2, name: 'arrive' }, { t: TGO, name: 'depart' }] });
+  { t: C8, name: 'plan_rejoue' }, { t: TI2, name: 'choc2' }, { t: TP2, name: 'passe2' }, { t: C9, name: 'plan_retro' }, { t: C9 + 2.2, name: 'arrive' }, { t: TGO, name: 'depart' }, { t: TCART, name: 'carton' }, { t: TPLUS, name: 'plus' }] });
 </script></body></html>
