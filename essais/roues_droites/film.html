@@ -319,7 +319,7 @@ const FINALE = poseMoi(SMAX), ATTENTE = poseMoi(0);
 function camera(t) {
   FIN_SOL = null;
   if (t < C1) {            // 1. de derrière, à gauche, en hauteur : l'attente, le choc, la voiture part à gauche
-    const k = ss(TI, TI + 2.6, t), p = mix3([-6.0, 5.6, -14.5], [-6.6, 6.4, -13.5], k), c = mix3([1.5, 0.3, -2.9], [-0.3, 0.2, 0.0], k); setCam(p, c, 2600, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
+    const k = ss(TI, TI + 2.6, t) * (1 - ss(TR1, C1 - 0.04, t)), p = mix3([-6.0, 5.6, -14.5], [-6.6, 6.4, -13.5], k), c = mix3([1.5, 0.3, -2.9], [-0.3, 0.2, 0.0], k); setCam(p, c, 2600, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
   } else if (t < C3) {     // 2. retour avant le choc : le coin avant gauche, au ras du sol, le clignotant, la roue braquée, des phares qui grossissent derrière
     const W = versMonde(ATTENTE, -0.80, 0.31, 1.28), N = versMonde(ATTENTE, -0.86, 0.68, 2.0), k = (t - C1) / (C3 - C1), c = add(mix3(N, W, 0.55 + 0.25 * k), [0, 0.12, 0]), an = (ATTENTE.psi - 36 + 6 * k) * Math.PI / 180, d = 3.0 - 0.4 * k; setCam([c[0] + Math.sin(an) * d, 0.58 - 0.06 * k, c[2] + Math.cos(an) * d], c, 1450); CIBLE = c; FIN_SOL = [c[0], c[2], 8];
   } else if (t < C4) {     // 3. dans l'axe de la voie d'en face : la voiture en travers, le camion arrive
