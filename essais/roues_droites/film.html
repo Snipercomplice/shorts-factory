@@ -37,9 +37,9 @@ const BL = t => { const p = ((t - 0.06) / PER) % 1; return t < 0.06 ? 0 : p < 0.
 const TICS = (() => { const a = []; for (let k = 0; 0.06 + k * PER < window.DUR; k++) a.push(0.06 + k * PER); return a; })();
 // les plans
 const C1 = T.blinker - 0.14, C3 = T.he - 0.18, C4 = T.the - 0.42, C5 = T.horn - 0.30, C6 = T.but - 0.20;
-// la suite : vue du dessus (C6), le choc rejoué roues droites (C8), le rétroviseur (C9)
+// la suite : vue du dessus (C6), « si on me percute » en pointillé (C8), la vitre et les phares derrière (C9)
 const C8 = T.if_ - 0.22, C9 = T.nobody - 0.25;
-const TRW0 = C6 + 0.50, TRW1 = T.why - 0.25, TTIR = T.because - 0.06, TDR = T.straight - 0.24, TI2 = T.hits - 0.02, SMAX2 = 4.2, TP2 = T.roll + 0.55, TGO = T.end + 0.30;
+const TRW0 = C6 + 0.50, TRW1 = T.why - 0.25, TTIR = T.because - 0.06, TDR = T.straight - 0.24, TI2 = T.hits - 0.02, SMAX2 = 4.2, TP2 = T.roll - 0.10, TGO = T.end + 0.30;
 const GRILLE = k => 0.06 + k * PER / 2, K0 = Math.ceil((TTIR - 0.06) / (PER / 2)), NT = 6, PAS = 0.95, LT = 0.62, U0T = 0.95;
 const nTirets = t => t < C6 ? 0 : cl(Math.floor((t - GRILLE(K0)) / (PER / 2)) + 1, 0, NT);
 const adou = r => r > 150 ? 150 + (r - 150) * 0.3 : r;      // de près, un halo ne grossit plus autant que la voiture
@@ -142,11 +142,11 @@ function roue(po, r, av, R, E, tour = 0) {      // un cylindre couché : le pneu
   const pt = (sx, a, k = 1) => { const lx = sx * E / 2, ly = R * k * Math.sin(a), lz = R * k * Math.cos(a); return versMonde(po, ctr[0] + lx * cd + lz * sd, ctr[1] + ly, ctr[2] - lx * sd + lz * cd); };
   const N = 20, ext = [], int = []; for (let i = 0; i < N; i++) { ext.push(pt(Math.sign(r[0]), i / N * TAU)); int.push(pt(-Math.sign(r[0]), i / N * TAU)); }
   const pr = [...ext, ...int].map(Pv); if (pr.some(q => q.d < NEAR)) return; const h = enveloppe(pr.map(q => [q.x, q.y]));
-  g.fillStyle = '#171a21'; g.beginPath(); h.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
+  g.fillStyle = '#252a35'; g.beginPath(); h.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
   const cW = versMonde(po, ctr[0], ctr[1], ctr[2]), axe = norm(sub(pt(1, 0), pt(-1, 0))), versCam = dot(axe, sub(CB.p, cW)) > 0, sgn = versCam ? 1 : -1;
   const fa = []; for (let i = 0; i < N; i++) fa.push(pt(sgn, i / N * TAU)); const cf = fa.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / N);
   const tracer = (k, col) => { g.fillStyle = col; g.beginPath(); fa.map(p => Pv(mix3(cf, p, k))).forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.closePath(); g.fill(); };
-  tracer(1, '#1b1f27'); tracer(0.64, '#3d4350'); tracer(0.56, '#59606e');
+  tracer(1, '#2e3440'); tracer(0.66, '#4a5160'); tracer(0.58, '#6d7586');
   for (let k = 0; k < 5; k++) { const a = tour + k * TAU / 5, p0 = Pv(mix3(cf, pt(sgn, a - 0.16), 0.2)), p1 = Pv(mix3(cf, pt(sgn, a - 0.10), 0.56)), p2 = Pv(mix3(cf, pt(sgn, a + 0.10), 0.56)), p3 = Pv(mix3(cf, pt(sgn, a + 0.16), 0.2)); g.fillStyle = '#8a92a2'; g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(p1.x, p1.y); g.lineTo(p2.x, p2.y); g.lineTo(p3.x, p3.y); g.closePath(); g.fill(); }
   tracer(0.2, '#727a8a'); tracer(0.08, '#20242c');
 }
@@ -252,8 +252,9 @@ const X0 = 1.75, Z0 = -1.6, EMP = 2.56, DEL0 = -30, RAY = EMP / Math.tan(-DEL0 *
 // Le temps du film n'est pas celui de la rue. tau = secondes depuis le choc. Plan 1 : le choc en vrai, puis au ralenti ; plan 2 : retour avant le choc
 // (l'attente, roues braquées), le choc tombe sur la coupe ; plans 3 et 4 : la poussée au ralenti, le camion déjà là (h 13/12 23:38 : « le camion arrive trop tard »).
 const RAL = 0.5, TAU3 = 0.10, TP = T.missed + 0.17, TAUC4 = TAU3 + (C4 - C3) * RAL, TAUP = TAUC4 + (TP - C4) * 0.9;
-const tauDe = t => t < TI ? t - TI : t < C1 ? (t - TI) * RAL : t < C3 ? t - C3 + TAU3 : t < C4 ? TAU3 + (t - C3) * RAL : TAUC4 + (t - C4) * 0.9;
-const horloge = t => t < TI ? t : t < C1 ? TI + (t - TI) * RAL : t < C3 ? t : t < C4 ? C3 + (t - C3) * RAL : t;      // la pluie ralentit avec la rue
+const TR1 = C1 - 0.55, TAUR1 = (TR1 - TI) * RAL;      // fin du plan 1 : la rue repart en arrière jusqu'avant le choc, puis le plan 2 reprend de là
+const tauDe = t => t < TI ? t - TI : t < TR1 ? (t - TI) * RAL : t < C1 ? TAUR1 + (-0.6 - TAUR1) * ss(TR1, C1 - 0.04, t) : t < C3 ? t - C3 + TAU3 : t < C4 ? TAU3 + (t - C3) * RAL : TAUC4 + (t - C4) * 0.9;
+const horloge = t => t < TI ? t : t < TR1 ? TI + (t - TI) * RAL : t < C1 ? TI + (TR1 - TI) * RAL - (t - TR1) * 2.2 : t < C3 ? t : t < C4 ? C3 + (t - C3) * RAL : t;      // la pluie ralentit avec la rue
 const sMoi = u => u < 0 ? 0 : SMAX * (1 - Math.exp(-u / 0.34)) * (1 - 0.02 * Math.exp(-u * 3) * Math.sin(u * 16));
 function poseMoi(s, del = DEL0) { const th = s / RAY, xr = X0 - RAY * (1 - Math.cos(th)), zr = Z0 - 1.28 + RAY * Math.sin(th), psi = -th * 180 / Math.PI; const a = -th; return { x: xr + 1.28 * Math.sin(a), z: zr + 1.28 * Math.cos(a), psi, del, y: 0 }; }
 const zLui = u => { const zi = Z0 - 2.05 - 2.06; if (u < 0) return zi - (4.6 * -u + 0.5 * 4.2 * u * u); return zi + 1.0 * (1 - Math.exp(-u / 0.25)); };
@@ -262,15 +263,15 @@ function poseCamion(t) { const z = spline(CAM_Z, t), x = spline(CAM_X, t), e = 0
 // les roues avant : braquées, puis redressées d'un coup (un petit rebond), puis tournées seulement quand la voiture part
 const delMoi = t => t < TDR ? DEL0 : t < C9 ? DEL0 * Math.exp(-(t - TDR) / 0.10) * Math.cos((t - TDR) * 15) : t < TGO ? 0 : -28 * ss(TGO, TGO + 0.7, t);
 function etatMoi(t) {
-  if (t < C6) { const s = sMoi(tauDe(t)); return { po: poseMoi(s), s }; }
+  if (t < C6) { const s = sMoi(tauDe(t)); return { po: poseMoi(s, t >= C1 && t < C3 ? DEL0 * ss(T.wheel - 0.10, T.wheel + 0.55, t) : DEL0), s }; }      // plan 2 : on le voit braquer en attendant
   if (t < C8) { const s = SMAX * (1 - ss(TRW0, TRW1, t)); return { po: poseMoi(s, delMoi(t)), s }; }                    // retour en arrière le long de l'arc
-  if (t < C9) { const u = t - TI2, s = u < 0 ? 0 : SMAX2 * (1 - Math.exp(-u / 0.42)); return { po: { x: X0, z: Z0 + s, psi: 0, del: 0, y: 0 }, s }; }      // le choc rejoué : tout droit
+  if (t < C9) return { po: poseMoi(0, 0), s: 0 };      // « si on me percute » : la vraie voiture ne bouge pas, c'est son contour qui roule
   const u = Math.max(0, t - TGO), s = 0.8 * u * u; return { po: poseMoi(s, delMoi(t)), s };
 }
 function etatLui(t) { const zi = Z0 - 2.05 - 2.06;
   if (t < C6) { const u = tauDe(t); return { z: zLui(u), psi: 1.5 + (u > 0 ? 2.5 * (1 - Math.exp(-u * 5)) : 0), vis: true, clign: u > 0 ? 2 : 0, ph: 1 }; }
   if (t < C8) return { z: -40, psi: 0, vis: false, clign: 0, ph: 1 };
-  if (t < C9) { const u = TI2 - t; return { z: u > 0 ? zi - (4.6 * u + 2.1 * u * u) : zi + 0.9 * (1 - Math.exp(u / 0.25)), psi: 1.5, vis: true, clign: 0, ph: 1 }; }
+  if (t < C9) return { z: -40, psi: 0, vis: false, clign: 0, ph: 1 };
   return { z: zi - 1.7 - 24 * Math.exp(-(t - C9) / 0.62), psi: 0.5, vis: true, clign: 0, ph: 0.7 }; }
 // le point du sol où passe une roue avant (cote -1 gauche, 1 droite) après u mètres, pour un braquage donné
 function roueAv(u, del, cote) { const d = del * Math.PI / 180; if (Math.abs(d) < 0.004) return [X0 + cote * 0.8, 0.02, Z0 + 1.28 + u];
@@ -278,14 +279,14 @@ function roueAv(u, del, cote) { const d = del * Math.PI / 180; if (Math.abs(d) <
 let MOI = poseMoi(0), VEH = [], RAT = { worry: 0.7, lookX: null };
 function scene(t) {
   const em = etatMoi(t), el = etatLui(t);
-  const tau = tauDe(t); MOI = em.po; MOI.y = (t < C6 ? 0.03 * jolt(tau, 0, 1, 30, 7) : 0) + (t >= C8 && t < C9 ? 0.025 * jolt(t, TI2, 1, 30, 7) : 0);
+  const tau = tauDe(t); MOI = em.po; MOI.y = t < C6 ? 0.03 * jolt(tau, 0, 1, 30, 7) : 0;
   const moi = { po: MOI, spec: SPEC_MOI, ph: 1, stop: t < TGO ? 1 : 0, vis: true, s: em.s, dessin: voiture };
   const lui = { po: { x: X0 + 0.12, z: el.z, psi: el.psi, y: 0, del: 0 }, spec: SPEC_LUI, ph: el.ph, stop: 1, vis: el.vis, clign: el.clign, s: el.z, dessin: voiture };
   const rejoue = t >= C8 && t < C9, dessus = t >= T.goes - 0.3 && t < T.so + 1.0, zc = rejoue ? 1.0 - 15.5 * (t - TP2) : 13.5 + 60 * (1 - ss(T.goes - 0.3, T.point - 0.2, t)) + 60 * ss(T.so + 0.1, T.so + 1.0, t);      // vu du dessus, le camion reste hors champ : on ne voit que ses phares sur la voie d'en face
   const cam = { po: rejoue || dessus ? { x: -1.75, z: zc, psi: 180, y: 0 } : poseCamion(tau), spec: SPEC_CAM, ph: 1, stop: 0, vis: (t < C6 && tau > -3.5) || rejoue || dessus, s: rejoue || dessus ? -zc : -spline(CAM_Z, tau), dessin: camion };
   VEH = [moi, lui, cam];
   RAT = t < C9 ? { worry: 0.7, lookX: null } : { worry: 0.75 - 0.6 * ss(T.end + 0.05, T.end + 0.5, t), lookX: -8 * (ss(C9 + 0.25, C9 + 0.4, t) - ss(C9 + 0.95, C9 + 1.1, t) + ss(T.mirror - 0.45, T.mirror - 0.3, t) - ss(T.end + 0.15, T.end + 0.35, t)) };
-  SHK.x = 9 * jolt(t, TI, 1, 46, 7) + (t < C4 ? 9 * jolt(t, C3 - TAU3, 1, 46, 7) : 0) + (rejoue ? 6 * jolt(t, TI2, 1, 46, 7) : 0); SHK.y = 12 * jolt(t, TI, 1, 38, 7) + (t < C4 ? 12 * jolt(t, C3 - TAU3, 1, 38, 7) : 0) + (rejoue ? 8 * jolt(t, TI2, 1, 38, 7) : 0);
+  SHK.x = 9 * jolt(t, TI, 1, 46, 7) + (t < C4 ? 9 * jolt(t, C3 - TAU3, 1, 46, 7) : 0); SHK.y = 12 * jolt(t, TI, 1, 38, 7) + (t < C4 ? 12 * jolt(t, C3 - TAU3, 1, 38, 7) : 0);
   camera(t);
 }
 // ================= ce que le clignotant dessine : deux files de tirets orange, là où pointent les roues avant =================
@@ -300,15 +301,19 @@ function tirets3D(t) {
 TIRETS = (c, p, t) => { if (t < C6 || t >= C9) return; const n = nTirets(t), del = delMoi(t), s = t >= C8 ? etatMoi(t).s : 0, b = 0.78 + 0.22 * BL(t);
   for (let k = 0; k < n; k++) { const u0 = U0T + k * PAS; if (u0 < s + 0.9) continue; [-1, 1].forEach(cote => { const m = roueAv(u0 + LT / 2, del, cote); p.flaque(m[0], m[2], 1.1, 'rgba(255,150,30,0.6)', b); }); } };
 // les pneus avant, vus à travers la caisse
-function pneusRX(t) { if (t < C6 || t >= C8) return; const a = ss(TTIR, TTIR + 0.15, t); if (a < 0.01) return; const del = (MOI.del || 0) * Math.PI / 180, cd = Math.cos(del), sd = Math.sin(del), pop = 1 + 0.3 * (1 - ss(TTIR, TTIR + 0.25, t)) + 0.2 * (t > TDR ? 1 - ss(TDR, TDR + 0.3, t) : 0);
+function pneusRX(t) { if (t < C6 || t >= C9) return; const a = ss(TTIR, TTIR + 0.15, t); if (a < 0.01) return; const del = (MOI.del || 0) * Math.PI / 180, cd = Math.cos(del), sd = Math.sin(del), pop = 1 + 0.3 * (1 - ss(TTIR, TTIR + 0.25, t)) + 0.2 * (t > TDR ? 1 - ss(TDR, TDR + 0.3, t) : 0);
   [-0.80, 0.80].forEach(cx => { const pts = [[-0.13, -0.35], [0.13, -0.35], [0.13, 0.35], [-0.13, 0.35]].map(([lx, lz]) => versMonde(MOI, cx + (lx * cd + lz * sd) * pop, 0.66, 1.28 + (-lx * sd + lz * cd) * pop)), q = Pv(versMonde(MOI, cx, 0.66, 1.28)); glow(q.x, q.y, 0.9 * q.s, 'rgba(255,140,20,1)', 0.5 * a * (0.7 + 0.3 * BL(t))); g.save(); g.globalAlpha = a; poly3(pts, '#ffa62b', '#fff0cc', Math.max(2, 0.03 * q.s)); g.restore(); }); }
 // là où la voiture irait : un contour en pointillé qui glisse le long des tirets
-function fantome(t) { let po = null, a = 0;
-  if (t >= C6 && t < TDR) { a = ss(T.goes - 0.12, T.goes + 0.1, t) * (1 - ss(T.so + 0.75, T.so + 1.0, t)); po = poseMoi(SMAX * ss(T.goes - 0.12, T.point - 0.25, t) * (1 - ss(T.so + 0.15, T.so + 1.0, t))); }
-  else if (t >= TDR && t < C9) { a = ss(TDR + 0.45, TDR + 0.65, t) * (1 - ss(TI2 + 1.0, TI2 + 1.6, t)); po = { x: X0, z: Z0 + SMAX2 * ss(TDR + 0.45, T.go + 0.2, t), psi: 0 }; }
-  if (!po || a < 0.01) return; const L = []; [[0.87, 2.05, 0], [-0.87, 2.05, 1], [-0.87, -2.05, 2], [0.87, -2.05, 3]].forEach(([x, z, q]) => { for (let i = 0; i <= 5; i++) { const an = (q + i / 5) * Math.PI / 2, r = 0.42; L.push([x - Math.sign(x) * r + r * Math.cos(an), z - Math.sign(z) * r + r * Math.sin(an)]); } });
+function contour(po, a, col, t, plein = 0.10) { if (a < 0.01) return; const L = []; [[0.87, 2.05, 0], [-0.87, 2.05, 1], [-0.87, -2.05, 2], [0.87, -2.05, 3]].forEach(([x, z, q]) => { for (let i = 0; i <= 5; i++) { const an = (q + i / 5) * Math.PI / 2, r = 0.42; L.push([x - Math.sign(x) * r + r * Math.cos(an), z - Math.sign(z) * r + r * Math.sin(an)]); } });
   const pr = L.map(p => Pv(versMonde(po, p[0], 0.03, p[1]))); if (pr.some(q => q.d < NEAR)) return; const w = pr[0].s;
-  g.save(); g.globalCompositeOperation = 'lighter'; g.beginPath(); pr.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.closePath(); g.globalAlpha = 0.10 * a; g.fillStyle = '#ffa62b'; g.fill(); g.globalAlpha = 0.9 * a; g.setLineDash([0.26 * w, 0.18 * w]); g.lineDashOffset = -t * 0.5 * w; g.lineWidth = Math.max(3, 0.07 * w); g.strokeStyle = '#ffb648'; g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); g.restore(); }
+  g.save(); g.globalCompositeOperation = 'lighter'; g.beginPath(); pr.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.closePath(); g.globalAlpha = plein * a; g.fillStyle = col; g.fill(); g.globalAlpha = 0.9 * a; g.setLineDash([0.26 * w, 0.18 * w]); g.lineDashOffset = -t * 0.5 * w; g.lineWidth = Math.max(3, 0.07 * w); g.strokeStyle = col; g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); g.restore(); }
+function fantome(t) {
+  if (t >= C6 && t < TDR) contour(poseMoi(SMAX * ss(T.goes - 0.12, T.point - 0.25, t) * (1 - ss(T.so + 0.15, T.so + 1.0, t))), ss(T.goes - 0.12, T.goes + 0.1, t) * (1 - ss(T.so + 0.75, T.so + 1.0, t)), '#ffb648', t);
+  else if (t >= C8 && t < C9) {      // « si on me percute » : un contour bleu pâle arrive par derrière, le contour orange de ma voiture part tout droit, le long de ses tirets
+    const zi = Z0 - 2.05 - 2.06, u = TI2 - t, fin = 1 - ss(C9 - 0.45, C9 - 0.1, t), zl = u > 0 ? zi - (5.5 * u + 3 * u * u) : zi + 0.5 * (1 - Math.exp(u / 0.2));
+    contour({ x: X0 + 0.1, z: zl, psi: 0 }, fin, '#bcd4ff', t, 0.16);
+    if (u <= 0) { contour({ x: X0, z: Z0 + SMAX2 * (1 - Math.exp(u / 0.42)), psi: 0 }, fin, '#ffb648', t, 0.30);
+      const a = 1 - ss(0, 0.35, -u); if (a > 0.01) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.strokeStyle = '#eaf2ff'; g.lineCap = 'round'; for (let i = 0; i < 7; i++) { const an = Math.PI * (1.08 + 0.84 * i / 6), r0 = 0.35 + 1.6 * -u, r1 = r0 + 0.55, c0 = [X0 + 0.05, Z0 - 2.05], p0 = P3(c0[0] + Math.cos(an) * r0, 0.03, c0[1] + Math.sin(an) * r0 * 0.6), p1 = P3(c0[0] + Math.cos(an) * r1, 0.03, c0[1] + Math.sin(an) * r1 * 0.6); g.lineWidth = Math.max(3, 0.06 * p0.s); g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(p1.x, p1.y); g.stroke(); } g.restore(); } } } }
 // ================= la caméra, plan par plan =================
 const FINALE = poseMoi(SMAX), ATTENTE = poseMoi(0);
 function camera(t) {
@@ -316,17 +321,15 @@ function camera(t) {
   if (t < C1) {            // 1. de derrière, à gauche, en hauteur : l'attente, le choc, la voiture part à gauche
     const k = ss(TI, TI + 2.6, t), p = mix3([-6.0, 5.6, -14.5], [-6.6, 6.4, -13.5], k), c = mix3([1.5, 0.3, -2.9], [-0.3, 0.2, 0.0], k); setCam(p, c, 2600, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
   } else if (t < C3) {     // 2. retour avant le choc : le coin avant gauche, au ras du sol, le clignotant, la roue braquée, des phares qui grossissent derrière
-    const W = versMonde(ATTENTE, -0.80, 0.31, 1.28), N = versMonde(ATTENTE, -0.86, 0.68, 2.0), k = (t - C1) / (C3 - C1), c = add(mix3(N, W, 0.35 + 0.35 * k), [0, 0.1, 0]), an = (ATTENTE.psi - 34 + 6 * k) * Math.PI / 180, d = 3.5 - 0.5 * k; setCam([c[0] + Math.sin(an) * d, 0.58 - 0.06 * k, c[2] + Math.cos(an) * d], c, 1450); CIBLE = c; FIN_SOL = [c[0], c[2], 8];
+    const W = versMonde(ATTENTE, -0.80, 0.31, 1.28), N = versMonde(ATTENTE, -0.86, 0.68, 2.0), k = (t - C1) / (C3 - C1), c = add(mix3(N, W, 0.55 + 0.25 * k), [0, 0.12, 0]), an = (ATTENTE.psi - 36 + 6 * k) * Math.PI / 180, d = 3.0 - 0.4 * k; setCam([c[0] + Math.sin(an) * d, 0.58 - 0.06 * k, c[2] + Math.cos(an) * d], c, 1450); CIBLE = c; FIN_SOL = [c[0], c[2], 8];
   } else if (t < C4) {     // 3. dans l'axe de la voie d'en face : la voiture en travers, le camion arrive
     const k = (t - C3) / (C4 - C3); setCam([-1.2 - 0.5 * k, 3.6 - 0.3 * k, -23 + 2.0 * k], [-0.9 - 0.9 * k, 1.9, 12], 3000 + 300 * k, 1000); CIBLE = [-2, 0.8, 3]; FIN_SOL = [-1.5, 2, 9];
   } else if (t < C5) {     // 4. derrière la voiture, à droite : le camion passe devant le capot
     const k = ss(C4, C5, t); setCam([5.2 - 0.5 * k, 1.75, -1.4 + 0.3 * k], [-2.0, 1.25, 3.6], 1250); CIBLE = [-1, 0.9, 2.5]; FIN_SOL = [0, 1, 8];
   } else if (t < C6) {     // 5. la vitre du conducteur : le raton, le clignotant sur sa figure
     const F0 = versMonde(FINALE, -0.75, 1.22, 0.12), k = ss(C5, C6, t), an = (FINALE.psi - 118 + 5 * k) * Math.PI / 180, d = 1.9 - 0.15 * k; setCam([F0[0] + Math.sin(an) * d, 1.30, F0[2] + Math.cos(an) * d], add(F0, [0, -0.06, 0]), 1650); CIBLE = F0; FIN_SOL = [F0[0], F0[2], 6];
-  } else if (t < C8) {     // 6. du dessus : la voiture revient à sa place, les tirets partent là où pointent les roues
-    const k = (t - C6) / (C8 - C6); setCam([-0.5 + 0.2 * k, 19 - 1.0 * k, -2.2], [-0.5 + 0.2 * k, 0, -0.4], 2000, 960); CIBLE = [-0.5, 0, 0]; FIN_SOL = [-0.5, 0.5, 10];
-  } else if (t < C9) {     // 7. le plan du début, de l'autre côté : le choc rejoué, la voiture suit ses tirets, le camion passe
-    const k = ss(TI2, TI2 + 1.5, t), p = mix3([7.6, 5.8, -14.0], [8.0, 6.4, -12.5], k), c = mix3([1.6, 0.3, -2.6], [1.2, 0.3, 1.6], k); setCam(p, c, 2500, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
+  } else if (t < C9) {     // 6. du dessus : la voiture revient à sa place, les tirets partent là où pointent les roues ; puis « si on me percute », en pointillé
+    const k = (t - C6) / (C9 - C6), dz = -0.3 * k - 2.6 * ss(T.go - 0.2, C8 + 0.35, t); setCam([-0.5 + 0.3 * k, 19 - 1.0 * k, -2.2 + dz], [-0.5 + 0.3 * k, 0, -0.4 + dz], 2000, 960);      // sur « If », la vue descend : la place derrière la voiture se dégage CIBLE = [-0.5, 0, 0]; FIN_SOL = [-0.5, 0.5, 10];
   } else {                 // 8. le long du flanc gauche, vers l'arrière : la roue droite, le raton qui regarde son rétroviseur, des phares qui s'arrêtent
     const k = ss(C9, window.DUR, t); setCam([X0 - 2.23 + 0.10 * k, 1.30, Z0 + 1.88 - 0.10 * k], [X0 - 0.645, 1.15, Z0 - 0.667], 1350 + 60 * k, 1000); CIBLE = [X0 - 0.75, 1.2, Z0]; FIN_SOL = [X0 - 1, Z0 - 1, 8];
   }
@@ -381,7 +384,6 @@ window.draw = function (t) {
   const ordre = VEH.filter(v => v.vis).map(v => ({ v, d: Math.hypot(...sub(CB.p, [v.po.x, 1, v.po.z - (v.spec.camion ? 6 : 0)])) })).sort((a, b) => b.d - a.d);
   ordre.forEach(({ v }) => { v.dessin(v, t); lumieres(v, t); });
   pneusRX(t);
-  if (t >= C8 && t < C9) { eclats(t, TI2, [X0, 0.7, Z0 - 2.1], 22, 0.7, i => i % 3 ? 'rgba(255,90,60,1)' : 'rgba(255,240,220,1)'); if (t > TI2 && t < TI2 + 1.2) { const a = t - TI2; for (let i = 0; i < 6; i++) brume([X0 + (rnd2(i, 71) - 0.5) * 1.8, 0.3 + 0.9 * a * rnd2(i, 72), Z0 - 2.1 + (rnd2(i, 73) - 0.5) * 1.2], 0.8 + 1.4 * a, 0.14 * (1 - a / 1.2)); } }
   // le choc : des éclats de feu arrière, de l'eau
   const tau = tauDe(t); if (t < C6) eclats(tau, 0, [X0 - 0.1, 0.7, Z0 - 2.1], 46, 1, i => i % 3 ? 'rgba(255,90,60,1)' : 'rgba(255,240,220,1)');
   if (t < C6 && tau > 0 && tau < 1.2) { const a = tau; for (let i = 0; i < 8; i++) brume([X0 + (rnd2(i, 71) - 0.5) * 1.8, 0.3 + 0.9 * a * rnd2(i, 72), Z0 - 2.1 + (rnd2(i, 73) - 0.5) * 1.2], 0.8 + 1.6 * a, 0.16 * (1 - a / 1.2)); }
@@ -391,7 +393,7 @@ window.draw = function (t) {
 };
 window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
   ...TICS.flatMap((x, k) => [{ t: x, name: 'tic' + k }, { t: x + PER / 2, name: 'tac' + k }]),
-  { t: TI, name: 'choc' }, { t: Math.max(0, TI - 1.0), name: 'freine' }, { t: TI + 0.05, name: 'glisse' }, { t: C1, name: 'plan_coin' }, { t: C3 - TAU3, name: 'choc_b' }, { t: C3, name: 'plan_camion' },
+  { t: TI, name: 'choc' }, { t: Math.max(0, TI - 1.0), name: 'freine' }, { t: TI + 0.05, name: 'glisse' }, { t: TR1, name: 'retour1' }, { t: C1, name: 'plan_coin' }, { t: T.wheel - 0.10, name: 'braque' }, { t: C3 - TAU3, name: 'choc_b' }, { t: C3, name: 'plan_camion' },
   { t: C3 + 0.35, name: 'klaxon' }, { t: C4, name: 'plan_passage' }, { t: TP, name: 'passe' }, { t: TP + 1.35, name: 'parti' }, { t: C5, name: 'plan_raton' }, { t: C6, name: 'plan_dessus' },
   { t: TRW0, name: 'retour' }, { t: TRW1, name: 'retour_fin' }, { t: TTIR, name: 'pneus' }, ...Array.from({ length: NT }, (_, k) => ({ t: GRILLE(K0 + k), name: 'tiret' + k })), { t: T.goes - 0.12, name: 'fantome' }, { t: TDR, name: 'redresse' },
   { t: C8, name: 'plan_rejoue' }, { t: TI2, name: 'choc2' }, { t: TP2, name: 'passe2' }, { t: C9, name: 'plan_retro' }, { t: C9 + 2.2, name: 'arrive' }, { t: TGO, name: 'depart' }] });

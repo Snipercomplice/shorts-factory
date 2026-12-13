@@ -8,7 +8,7 @@ Partition, calée sur les événements du film (window.timeline) :
   le même choc revu de près sur la coupe du plan 2 ; le klaxon du camion dès que la voiture est poussée, tenu jusqu'à son
   passage (plus grave une fois passé), ses freins ;
   vu du dessus : une bande qu'on rembobine, un interrupteur quand les pneus s'allument, le clignotant qui pose chaque tiret,
-  un verrou quand les roues se redressent ; le choc rejoué (plus sourd, sans verre), le camion qui passe sans klaxonner ;
+  un verrou quand les roues se redressent ; « si on me percute » en pointillé (un coup sourd), le camion qui passe sans klaxonner ;
   à la fin, une voiture qui arrive derrière et s'arrête.
   node tools/rendu_html.mjs essais/roues_droites/film.html muet.mp4 --timeline tl.json
   python3 essais/roues_droites/son.py tl.json mix.wav"""
@@ -44,9 +44,9 @@ def main():
     dessus, rejoue, retro = e("plan_dessus", DUR + 9), e("plan_rejoue", DUR + 9), e("plan_retro", DUR + 9)
     # --- la pluie : d'un bout à l'autre, un peu plus près dans les gros plans
     p = crete(bande(rec("pluie"), 150, 9000))
-    amb += boucle(p, 2.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -21), (coin - 0.02, -21), (coin + 0.05, -18), (plan3 - 0.02, -18), (plan3 + 0.05, -21), (raton - 0.02, -21), (raton + 0.05, -24), (dessus - 0.02, -24), (dessus + 0.05, -22), (rejoue - 0.02, -22), (rejoue + 0.05, -20), (DUR, -20)], T)[:, None]
+    amb += boucle(p, 2.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -21), (coin - 0.02, -21), (coin + 0.05, -18), (plan3 - 0.02, -18), (plan3 + 0.05, -21), (raton - 0.02, -21), (raton + 0.05, -24), (dessus - 0.02, -24), (dessus + 0.05, -22), (retro - 0.02, -22), (retro + 0.05, -20), (DUR, -20)], T)[:, None]
     # --- le clignotant : tic (allumé), tac (éteint, plus grave) ; au premier plan dans le gros plan du coin avant et dans l'habitacle
-    pres = lambda t: -12 if coin <= t < plan3 else -17 if rejoue <= t < retro else -11 if t >= raton else -17
+    pres = lambda t: -12 if coin <= t < plan3 else -11 if t >= raton else -17
     for k in range(80):
         if f"tic{k}" not in EV: break
         t1, t2 = EV[f"tic{k}"], EV[f"tac{k}"]
@@ -59,6 +59,7 @@ def main():
     coup(fx, "verre", choc + 0.02, -9, lo=700, fo=0.2)
     coup(fx, "basse", choc, -5, hi=160, fo=0.2)
     coup(fx, "debris", choc + 0.35, -20, lo=900, dur=1.5, fo=0.5)
+    if "retour1" in EV: coup(fx, "retour", EV["retour1"], -15, dur=coin - EV["retour1"], fo=0.08)      # la rue repart en arrière
     # --- le même choc, revu de près à la fin du plan de l'attente : il tombe sur la coupe, juste avant « He shoved me »
     if "choc_b" in EV:
         cb = EV["choc_b"]
@@ -84,12 +85,11 @@ def main():
             if f"tiret{k}" in EV: coup(fx, "tic", EV[f"tiret{k}"], -13, lo=1500, vitesse=1.25, dur=0.08)
         poser(fx, cp, EV["fantome"], 4.4, 7.6, -21, fi=1.2, fo=1.5)                 # au loin, celui qui arrive en face
         coup(fx, "verrou", EV["redresse"], -7, dur=0.6)
-    # --- le choc rejoué, roues droites : plus sourd, sans verre ; le camion passe à côté, sans klaxon
+    # --- « si on me percute » : en pointillé à l'image, donc un coup sourd seulement ; le camion, lui, passe pour de vrai, sans klaxon
     if "choc2" in EV:
         c2, tp2 = EV["choc2"], EV["passe2"]
-        poser(fx, cp, max(rejoue, c2 - 1.0), 5.9, 7.62, -15, fi=0.3, fo=0.03, vitesse=1.5)
-        coup(fx, "choc_metal", c2, -12, hi=4500, fo=0.3); coup(fx, "basse", c2, -9, hi=160, fo=0.2)
-        d0 = tp2 + 0.45 - 3.6; poser(fx, cp, d0, 4.4, 4.4 + (retro - d0), -15, fi=1.2, fo=0.25)
+        coup(fx, "basse", c2, -11, hi=140, fo=0.2); coup(fx, "verrou", c2, -17, hi=900, dur=0.4)
+        d0 = tp2 + 0.45 - 3.6; poser(fx, cp, d0, 4.4, 4.4 + (retro - d0), -14, fi=1.2, fo=0.25)
     # --- à la fin : une voiture arrive derrière et s'arrête
     if "arrive" in EV:
         poser(fx, crete(bande(rec("voiture_arrive"), 120, 6000)), retro, 6.8, 9.7, -19, fi=0.15, fo=0.6)
