@@ -351,8 +351,8 @@ const CAMK = [   // t, position, cible, focale, force du flou de profondeur
   [T.look, [0.6, 34, -22], [1.0, 0, -2], 1450, 6],
   [T.it2 + 0.3, [0.9, 40, -9], [1.1, 0, 0.5], 1500, 0],
   [T.swings + 0.4, [0.5, 32, -16], [0.6, 0, 10], 1400, 8],
-  [T.second + 0.6, [0, 52, 0], [0.3, 0, 16], 1300, 0],
-  [T.you + 0.15, [0, 54, 2], [0.2, 0, 20], 1300, 0],
+  [T.second + 0.6, [0, 39, 6], [0.3, 0, 21], 1300, 0],
+  [T.you + 0.15, [0, 40, 12], [0.2, 0, 28], 1300, 0],
   [T.kid + 0.6, [2.2, 9.6, 12], [-5, 5.5, 78], 1500, 0],        // la fin, à hauteur de jouet comme au début : la voiture devant, le gamin au bout de la table
   [T.end + 1.6, [1.8, 9.4, 14.5], [-5.5, 5.5, 78], 1500, 0]];
 const camK = (j, i) => CAMK.map(k => [k[0], typeof k[j] === 'number' ? k[j] : k[j][i]]);
@@ -376,7 +376,7 @@ function sur(c, fn) { const main = g; g = c.getContext('2d'); g.setTransform(1, 
 function nuit(t) {       // la même table, vue la nuit : tout ce qui est posé passe au bleu, le ciel et les phares s'ajoutent
   sur(NL, () => { g.clearRect(0, 0, 1080, 1920); monde(t); });
   sur(NL2, () => { g.clearRect(0, 0, 1080, 1920); g.drawImage(NL, 0, 0); });
-  sur(NL, () => { g.globalCompositeOperation = 'multiply'; g.fillStyle = '#2f4285'; g.fillRect(0, 0, 1080, 1920); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.18; g.fillStyle = '#050916'; g.fillRect(0, 0, 1080, 1920); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(NL2, 0, 0); });
+  sur(NL, () => { g.globalCompositeOperation = 'multiply'; g.fillStyle = '#4560b4'; g.fillRect(0, 0, 1080, 1920); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.08; g.fillStyle = '#050916'; g.fillRect(0, 0, 1080, 1920); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(NL2, 0, 0); });
   sur(NB, () => { fondNuit(1); g.drawImage(NL, 0, 0); phares(POSE); });
 }
 window.draw = function (t) {
