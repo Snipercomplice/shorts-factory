@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Bande-son du Reel « attendre de tourner à gauche, roues droites » (essais/roues_droites, en_ep149_leftwait).
+Règle de h du 3/12 : aucun son de synthèse. Tout vient d'enregistrements Mixkit (tools/sons_mixkit.py, provenance dans
+episodes/en_ep149_leftwait/sons.json, fichiers dans /mnt/project-files/son/en_ep149_leftwait/). Ici on coupe, filtre, pose, mixe.
+Partition, calée sur les événements du film (window.timeline) :
+  la pluie d'un bout à l'autre ; le clignotant bat la mesure (tic, tac), plus près de l'oreille dans les gros plans ;
+  la voiture qui arrive derrière (un moteur qui monte), le choc (tôle, verre, un coup grave), les débris sur l'asphalte ;
+  le klaxon du camion qui approche puis s'éloigne (plus grave une fois passé), son passage, ses freins.
+  node tools/rendu_html.mjs essais/roues_droites/film.html muet.mp4 --timeline tl.json
+  python3 essais/roues_droites/son.py tl.json mix.wav"""
+import sys, os, json, subprocess
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "tools"))
+from son_canvas import SR, lire, bande, ss, rms, db, boucle, poser, ducking, courbe
+
+H = os.path.dirname(os.path.abspath(__file__))
+TL = json.load(open(sys.argv[1])); DUR = TL["dur"]; N = int(SR * DUR); T = np.arange(N) / SR
+EV = {e["name"]: e["t"] for e in TL["events"]}
+SON = "/mnt/project-files/son/en_ep149_leftwait"
+VOIX = f"{H}/voix/voix_montee.wav"; VOIX_DB = -15
+st = lambda y: np.stack([y, y], 1) if y.ndim == 1 else y
+rec = lambda nom: st(lire(f"{SON}/{nom}.wav"))
+crete = lambda x: x / (np.abs(x).max() or 1)
+
+
+def debut(x, seuil=0.12):
+    """seconde où le son commence vraiment (pour poser l'attaque sur l'image)"""
+    m = np.abs(x).max(1); return int(np.argmax(m > seuil * m.max())) / SR
+
+
+def coup(piste, nom, t, gain, lo=None, hi=None, vitesse=1.0, fi=0.004, fo=0.08, dur=None):
+    x = crete(bande(rec(nom), lo, hi) if (lo or hi) else rec(nom)); d = debut(x)
+    poser(piste, x, max(0, t - 0.01), max(0, d - 0.01), None if dur is None else d + dur, gain, fi=fi, fo=fo, vitesse=vitesse)
+
+
+def main():
+    sortie = sys.argv[2] if len(sys.argv) > 2 else f"{H}/mix.wav"
+    amb = np.zeros((N, 2)); fx = np.zeros((N, 2)); e = EV.get
+    choc, coin, plan3, passage, raton = e("choc", 1.5), e("plan_coin", 4.2), e("plan_camion", 7.5), e("plan_passage", 10.9), e("plan_raton", 13.1)
+    # --- la pluie : d'un bout à l'autre, un peu plus près dans les gros plans
+    p = crete(bande(rec("pluie"), 150, 9000))
+    amb += boucle(p, 2.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -21), (coin - 0.02, -21), (coin + 0.05, -18), (plan3 - 0.02, -18), (plan3 + 0.05, -21), (raton - 0.02, -21), (raton + 0.05, -24), (DUR, -24)], T)[:, None]
+    # --- le clignotant : tic (allumé), tac (éteint, plus grave) ; au premier plan dans le gros plan du coin avant et dans l'habitacle
+    pres = lambda t: -12 if coin <= t < plan3 else -11 if t >= raton else -17
+    for k in range(80):
+        if f"tic{k}" not in EV: break
+        t1, t2 = EV[f"tic{k}"], EV[f"tac{k}"]
+        coup(fx, "tic", t1, pres(t1), hi=4200, dur=0.08); coup(fx, "tic", t2, pres(t2) - 4, hi=2800, vitesse=0.88, dur=0.08)
+    # --- celui qui arrive derrière : un moteur qui monte, coupé net par le choc
+    cp = crete(bande(rec("camion_passe"), 180, 5000))
+    poser(fx, cp, max(0, choc - 1.35), 5.6, 7.62, -13, fi=0.5, fo=0.03, vitesse=1.5)
+    # --- le choc : la tôle, le verre du feu, un coup grave ; puis les débris
+    coup(fx, "choc_metal", choc, -4, hi=7000, fo=0.3)
+    coup(fx, "verre", choc + 0.02, -9, lo=700, fo=0.2)
+    coup(fx, "basse", choc, -5, hi=160, fo=0.2)
+    coup(fx, "debris", choc + 0.35, -20, lo=900, dur=1.5, fo=0.5)
+    # --- le camion : le klaxon tenu (plus aigu en approche, plus grave une fois passé), le passage, les freins
+    if "klaxon" in EV and "passe" in EV:
+        k0, tp = EV["klaxon"], EV["passe"]; fin = tp + 1.5
+        kx = crete(rec("klaxon_camion")); tenu = boucle(kx, 0.12, 0.84, int((fin - k0 + 1) * SR * 1.1), xf=0.08)
+        n = int((fin - k0) * SR); u = k0 + np.arange(n) / SR; vit = 1.05 - 0.15 * ss(tp - 0.05, tp + 0.30, u); idx = np.cumsum(vit)
+        seg = np.stack([np.interp(idx, np.arange(len(tenu)), tenu[:, c]) for c in range(2)], 1)
+        seg *= courbe([(k0, -70), (k0 + 0.05, -17), (tp - 0.6, -11), (tp, -6), (tp + 0.5, -12), (fin - 0.05, -30), (fin, -70)], u)[:, None]
+        i = int(k0 * SR); m = min(n, N - i); fx[i:i + m] += seg[:m]
+        poser(fx, cp, tp + 0.45 - 3.6, 4.4, 13.0, -7, fi=1.2, fo=2.5)
+        coup(fx, "camion_freine", tp + 1.0, -19, lo=400, dur=2.2, fi=0.3, fo=1.0)
+
+    vx = lire(VOIX, mono=True); vx = np.pad(vx[:N], (0, max(0, N - len(vx))))
+    ducking(amb, fx, vx, amb_db=-6, fx_db=-5)
+    mix = amb + fx + np.stack([vx, vx], 1) / 2 ** 0.5 / rms(vx[np.abs(vx) > 0.01]) * db(VOIX_DB)
+    mix[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]
+    mix = mix / np.abs(mix).max() * db(-1.5)
+    tmp = sortie + ".brut.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(SR), "-ac", "2", "-i", "-", tmp], input=mix.astype(np.float64).tobytes(), check=True)
+    lufs = float(subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("I:", 1)[1].split("LUFS")[0])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={-14 - lufs}dB,aresample=192000,alimiter=limit=0.70:attack=0.5:release=40:level=disabled,aresample=48000", sortie], check=True)
+    os.remove(tmp); print(sortie, f"(gain {-14 - lufs:+.1f} dB)")
+
+
+if __name__ == "__main__":
+    main()
