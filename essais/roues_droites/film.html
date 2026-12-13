@@ -249,22 +249,26 @@ function eclats(t, t0, c, n, f, col) { const a = t - t0; if (a < 0 || a > 1.4) r
 
 // ================= la chorégraphie =================
 const X0 = 1.75, Z0 = -1.6, EMP = 2.56, DEL0 = -30, RAY = EMP / Math.tan(-DEL0 * Math.PI / 180), SMAX = 4.6;      // la voiture attend ici, roues braquées à gauche
-const sMoi = t => t < TI ? 0 : SMAX * (1 - Math.exp(-(t - TI) / 0.34)) * (1 - 0.02 * Math.exp(-(t - TI) * 3) * Math.sin((t - TI) * 16));
+// Le temps du film n'est pas celui de la rue. tau = secondes depuis le choc. Plan 1 : le choc en vrai, puis au ralenti ; plan 2 : retour avant le choc
+// (l'attente, roues braquées), le choc tombe sur la coupe ; plans 3 et 4 : la poussée au ralenti, le camion déjà là (h 13/12 23:38 : « le camion arrive trop tard »).
+const RAL = 0.5, TAU3 = 0.10, TP = T.missed + 0.17, TAUC4 = TAU3 + (C4 - C3) * RAL, TAUP = TAUC4 + (TP - C4) * 0.9;
+const tauDe = t => t < TI ? t - TI : t < C1 ? (t - TI) * RAL : t < C3 ? t - C3 + TAU3 : t < C4 ? TAU3 + (t - C3) * RAL : TAUC4 + (t - C4) * 0.9;
+const horloge = t => t < TI ? t : t < C1 ? TI + (t - TI) * RAL : t < C3 ? t : t < C4 ? C3 + (t - C3) * RAL : t;      // la pluie ralentit avec la rue
+const sMoi = u => u < 0 ? 0 : SMAX * (1 - Math.exp(-u / 0.34)) * (1 - 0.02 * Math.exp(-u * 3) * Math.sin(u * 16));
 function poseMoi(s, del = DEL0) { const th = s / RAY, xr = X0 - RAY * (1 - Math.cos(th)), zr = Z0 - 1.28 + RAY * Math.sin(th), psi = -th * 180 / Math.PI; const a = -th; return { x: xr + 1.28 * Math.sin(a), z: zr + 1.28 * Math.cos(a), psi, del, y: 0 }; }
-const zLui = t => { const zi = Z0 - 2.05 - 2.06; if (t < TI) { const u = TI - t; return zi - (4.6 * u + 0.5 * 4.2 * u * u); } return zi + 1.0 * (1 - Math.exp(-(t - TI) / 0.25)); };
-const TP = T.missed + 0.17;      // l'avant du camion passe devant le capot sur « missed »
-const CAM_Z = [[2.5, 160], [C3, 5.4 + 15.9 * (TP - C3) + 1.2], [T.truck1, 5.4 + 15.6 * (TP - T.truck1)], [TP - 0.5, 13], [TP, 5.4], [TP + 1, -9], [TP + 2, -22.5], [TP + 3.7, -44], [TP + 8, -90]], CAM_X = [[0, -1.75], [TP - 2.35, -1.75], [TP - 0.9, -5.9], [TP + 0.8, -6.0], [TP + 2.2, -4.5], [TP + 4.2, -1.75]];
+const zLui = u => { const zi = Z0 - 2.05 - 2.06; if (u < 0) return zi - (4.6 * -u + 0.5 * 4.2 * u * u); return zi + 1.0 * (1 - Math.exp(-u / 0.25)); };
+const CAM_Z = [[-3.6, 104], [0, 5.4 + 16 * TAUP + 1.5], [TAUP - 0.5, 13], [TAUP, 5.4], [TAUP + 1, -9], [TAUP + 2, -22.5], [TAUP + 3.7, -44], [TAUP + 8, -90]], CAM_X = [[-5, -1.75], [TAUP - 1.7, -1.75], [TAUP - 0.6, -5.9], [TAUP + 0.8, -6.0], [TAUP + 2.2, -4.5], [TAUP + 4.2, -1.75]];      // en secondes depuis le choc : l'avant du camion passe devant le capot à TAUP (« missed »)
 function poseCamion(t) { const z = spline(CAM_Z, t), x = spline(CAM_X, t), e = 0.05, dz = spline(CAM_Z, t + e) - z, dx = spline(CAM_X, t + e) - x; return { x, z, psi: Math.atan2(dx, dz) * 180 / Math.PI, y: 0 }; }
 // les roues avant : braquées, puis redressées d'un coup (un petit rebond), puis tournées seulement quand la voiture part
 const delMoi = t => t < TDR ? DEL0 : t < C9 ? DEL0 * Math.exp(-(t - TDR) / 0.10) * Math.cos((t - TDR) * 15) : t < TGO ? 0 : -28 * ss(TGO, TGO + 0.7, t);
 function etatMoi(t) {
-  if (t < C6) return { po: poseMoi(sMoi(t)), s: sMoi(t) };
+  if (t < C6) { const s = sMoi(tauDe(t)); return { po: poseMoi(s), s }; }
   if (t < C8) { const s = SMAX * (1 - ss(TRW0, TRW1, t)); return { po: poseMoi(s, delMoi(t)), s }; }                    // retour en arrière le long de l'arc
   if (t < C9) { const u = t - TI2, s = u < 0 ? 0 : SMAX2 * (1 - Math.exp(-u / 0.42)); return { po: { x: X0, z: Z0 + s, psi: 0, del: 0, y: 0 }, s }; }      // le choc rejoué : tout droit
   const u = Math.max(0, t - TGO), s = 0.8 * u * u; return { po: poseMoi(s, delMoi(t)), s };
 }
 function etatLui(t) { const zi = Z0 - 2.05 - 2.06;
-  if (t < C6) return { z: zLui(t), psi: 1.5 + (t > TI ? 2.5 * (1 - Math.exp(-(t - TI) * 5)) : 0), vis: true, clign: t > TI ? 2 : 0, ph: 1 };
+  if (t < C6) { const u = tauDe(t); return { z: zLui(u), psi: 1.5 + (u > 0 ? 2.5 * (1 - Math.exp(-u * 5)) : 0), vis: true, clign: u > 0 ? 2 : 0, ph: 1 }; }
   if (t < C8) return { z: -40, psi: 0, vis: false, clign: 0, ph: 1 };
   if (t < C9) { const u = TI2 - t; return { z: u > 0 ? zi - (4.6 * u + 2.1 * u * u) : zi + 0.9 * (1 - Math.exp(u / 0.25)), psi: 1.5, vis: true, clign: 0, ph: 1 }; }
   return { z: zi - 1.7 - 24 * Math.exp(-(t - C9) / 0.62), psi: 0.5, vis: true, clign: 0, ph: 0.7 }; }
@@ -274,14 +278,14 @@ function roueAv(u, del, cote) { const d = del * Math.PI / 180; if (Math.abs(d) <
 let MOI = poseMoi(0), VEH = [], RAT = { worry: 0.7, lookX: null };
 function scene(t) {
   const em = etatMoi(t), el = etatLui(t);
-  MOI = em.po; MOI.y = 0.03 * jolt(t, TI, 1, 30, 7) + (t >= C8 && t < C9 ? 0.025 * jolt(t, TI2, 1, 30, 7) : 0);
+  const tau = tauDe(t); MOI = em.po; MOI.y = (t < C6 ? 0.03 * jolt(tau, 0, 1, 30, 7) : 0) + (t >= C8 && t < C9 ? 0.025 * jolt(t, TI2, 1, 30, 7) : 0);
   const moi = { po: MOI, spec: SPEC_MOI, ph: 1, stop: t < TGO ? 1 : 0, vis: true, s: em.s, dessin: voiture };
   const lui = { po: { x: X0 + 0.12, z: el.z, psi: el.psi, y: 0, del: 0 }, spec: SPEC_LUI, ph: el.ph, stop: 1, vis: el.vis, clign: el.clign, s: el.z, dessin: voiture };
   const rejoue = t >= C8 && t < C9, dessus = t >= T.goes - 0.3 && t < T.so + 1.0, zc = rejoue ? 1.0 - 15.5 * (t - TP2) : 13.5 + 60 * (1 - ss(T.goes - 0.3, T.point - 0.2, t)) + 60 * ss(T.so + 0.1, T.so + 1.0, t);      // vu du dessus, le camion reste hors champ : on ne voit que ses phares sur la voie d'en face
-  const cam = { po: rejoue || dessus ? { x: -1.75, z: zc, psi: 180, y: 0 } : poseCamion(t), spec: SPEC_CAM, ph: 1, stop: 0, vis: (t > 2.4 && t < C6) || rejoue || dessus, s: rejoue || dessus ? -zc : -spline(CAM_Z, t), dessin: camion };
+  const cam = { po: rejoue || dessus ? { x: -1.75, z: zc, psi: 180, y: 0 } : poseCamion(tau), spec: SPEC_CAM, ph: 1, stop: 0, vis: (t < C6 && tau > -3.5) || rejoue || dessus, s: rejoue || dessus ? -zc : -spline(CAM_Z, tau), dessin: camion };
   VEH = [moi, lui, cam];
   RAT = t < C9 ? { worry: 0.7, lookX: null } : { worry: 0.75 - 0.6 * ss(T.end + 0.05, T.end + 0.5, t), lookX: -8 * (ss(C9 + 0.25, C9 + 0.4, t) - ss(C9 + 0.95, C9 + 1.1, t) + ss(T.mirror - 0.45, T.mirror - 0.3, t) - ss(T.end + 0.15, T.end + 0.35, t)) };
-  SHK.x = 9 * jolt(t, TI, 1, 46, 7) + (rejoue ? 6 * jolt(t, TI2, 1, 46, 7) : 0); SHK.y = 12 * jolt(t, TI, 1, 38, 7) + (rejoue ? 8 * jolt(t, TI2, 1, 38, 7) : 0);
+  SHK.x = 9 * jolt(t, TI, 1, 46, 7) + (t < C4 ? 9 * jolt(t, C3 - TAU3, 1, 46, 7) : 0) + (rejoue ? 6 * jolt(t, TI2, 1, 46, 7) : 0); SHK.y = 12 * jolt(t, TI, 1, 38, 7) + (t < C4 ? 12 * jolt(t, C3 - TAU3, 1, 38, 7) : 0) + (rejoue ? 8 * jolt(t, TI2, 1, 38, 7) : 0);
   camera(t);
 }
 // ================= ce que le clignotant dessine : deux files de tirets orange, là où pointent les roues avant =================
@@ -306,15 +310,15 @@ function fantome(t) { let po = null, a = 0;
   const pr = L.map(p => Pv(versMonde(po, p[0], 0.03, p[1]))); if (pr.some(q => q.d < NEAR)) return; const w = pr[0].s;
   g.save(); g.globalCompositeOperation = 'lighter'; g.beginPath(); pr.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.closePath(); g.globalAlpha = 0.10 * a; g.fillStyle = '#ffa62b'; g.fill(); g.globalAlpha = 0.9 * a; g.setLineDash([0.26 * w, 0.18 * w]); g.lineDashOffset = -t * 0.5 * w; g.lineWidth = Math.max(3, 0.07 * w); g.strokeStyle = '#ffb648'; g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); g.restore(); }
 // ================= la caméra, plan par plan =================
-const FINALE = poseMoi(SMAX);
+const FINALE = poseMoi(SMAX), ATTENTE = poseMoi(0);
 function camera(t) {
   FIN_SOL = null;
   if (t < C1) {            // 1. de derrière, à gauche, en hauteur : l'attente, le choc, la voiture part à gauche
-    const k = ss(TI, TI + 1.5, t), p = mix3([-6.0, 5.6, -14.5], [-6.6, 6.4, -13.5], k), c = mix3([1.5, 0.3, -2.9], [-0.3, 0.2, 0.0], k); setCam(p, c, 2600, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
-  } else if (t < C3) {     // 2. le coin avant gauche, au ras du sol : le clignotant, la roue braquée
-    const W = versMonde(FINALE, -0.80, 0.31, 1.28), N = versMonde(FINALE, -0.86, 0.68, 2.0), k = (t - C1) / (C3 - C1), c = add(mix3(N, W, 0.35 + 0.35 * k), [0, 0.1, 0]), an = (FINALE.psi - 40 + 6 * k) * Math.PI / 180, d = 3.5 - 0.5 * k; setCam([c[0] + Math.sin(an) * d, 0.58 - 0.06 * k, c[2] + Math.cos(an) * d], c, 1450); CIBLE = c; FIN_SOL = [c[0], c[2], 8];
+    const k = ss(TI, TI + 2.6, t), p = mix3([-6.0, 5.6, -14.5], [-6.6, 6.4, -13.5], k), c = mix3([1.5, 0.3, -2.9], [-0.3, 0.2, 0.0], k); setCam(p, c, 2600, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
+  } else if (t < C3) {     // 2. retour avant le choc : le coin avant gauche, au ras du sol, le clignotant, la roue braquée, des phares qui grossissent derrière
+    const W = versMonde(ATTENTE, -0.80, 0.31, 1.28), N = versMonde(ATTENTE, -0.86, 0.68, 2.0), k = (t - C1) / (C3 - C1), c = add(mix3(N, W, 0.35 + 0.35 * k), [0, 0.1, 0]), an = (ATTENTE.psi - 34 + 6 * k) * Math.PI / 180, d = 3.5 - 0.5 * k; setCam([c[0] + Math.sin(an) * d, 0.58 - 0.06 * k, c[2] + Math.cos(an) * d], c, 1450); CIBLE = c; FIN_SOL = [c[0], c[2], 8];
   } else if (t < C4) {     // 3. dans l'axe de la voie d'en face : la voiture en travers, le camion arrive
-    const k = (t - C3) / (C4 - C3); setCam([-2.5 - 0.2 * k, 3.6 - 0.3 * k, -23 + 2.0 * k], [-2.1, 1.9, 12], 3300, 1000); CIBLE = [-2, 0.8, 3]; FIN_SOL = [-1.5, 2, 9];
+    const k = (t - C3) / (C4 - C3); setCam([-1.2 - 0.5 * k, 3.6 - 0.3 * k, -23 + 2.0 * k], [-0.9 - 0.9 * k, 1.9, 12], 3000 + 300 * k, 1000); CIBLE = [-2, 0.8, 3]; FIN_SOL = [-1.5, 2, 9];
   } else if (t < C5) {     // 4. derrière la voiture, à droite : le camion passe devant le capot
     const k = ss(C4, C5, t); setCam([5.2 - 0.5 * k, 1.75, -1.4 + 0.3 * k], [-2.0, 1.25, 3.6], 1250); CIBLE = [-1, 0.9, 2.5]; FIN_SOL = [0, 1, 8];
   } else if (t < C6) {     // 5. la vitre du conducteur : le raton, le clignotant sur sa figure
@@ -379,16 +383,16 @@ window.draw = function (t) {
   pneusRX(t);
   if (t >= C8 && t < C9) { eclats(t, TI2, [X0, 0.7, Z0 - 2.1], 22, 0.7, i => i % 3 ? 'rgba(255,90,60,1)' : 'rgba(255,240,220,1)'); if (t > TI2 && t < TI2 + 1.2) { const a = t - TI2; for (let i = 0; i < 6; i++) brume([X0 + (rnd2(i, 71) - 0.5) * 1.8, 0.3 + 0.9 * a * rnd2(i, 72), Z0 - 2.1 + (rnd2(i, 73) - 0.5) * 1.2], 0.8 + 1.4 * a, 0.14 * (1 - a / 1.2)); } }
   // le choc : des éclats de feu arrière, de l'eau
-  eclats(t, TI, [X0 - 0.1, 0.7, Z0 - 2.1], 46, 1, i => i % 3 ? 'rgba(255,90,60,1)' : 'rgba(255,240,220,1)');
-  if (t > TI && t < TI + 1.2) { const a = t - TI; for (let i = 0; i < 8; i++) brume([X0 + (rnd2(i, 71) - 0.5) * 1.8, 0.3 + 0.9 * a * rnd2(i, 72), Z0 - 2.1 + (rnd2(i, 73) - 0.5) * 1.2], 0.8 + 1.6 * a, 0.16 * (1 - a / 1.2)); }
-  pluie(t);
+  const tau = tauDe(t); if (t < C6) eclats(tau, 0, [X0 - 0.1, 0.7, Z0 - 2.1], 46, 1, i => i % 3 ? 'rgba(255,90,60,1)' : 'rgba(255,240,220,1)');
+  if (t < C6 && tau > 0 && tau < 1.2) { const a = tau; for (let i = 0; i < 8; i++) brume([X0 + (rnd2(i, 71) - 0.5) * 1.8, 0.3 + 0.9 * a * rnd2(i, 72), Z0 - 2.1 + (rnd2(i, 73) - 0.5) * 1.2], 0.8 + 1.6 * a, 0.16 * (1 - a / 1.2)); }
+  pluie(horloge(t));
   vignette(); grain(t);
   sousTitres(t);
 };
 window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
   ...TICS.flatMap((x, k) => [{ t: x, name: 'tic' + k }, { t: x + PER / 2, name: 'tac' + k }]),
-  { t: TI, name: 'choc' }, { t: Math.max(0, TI - 1.0), name: 'freine' }, { t: TI + 0.05, name: 'glisse' }, { t: C1, name: 'plan_coin' }, { t: C3, name: 'plan_camion' },
-  { t: TP - 2.2, name: 'klaxon' }, { t: C4, name: 'plan_passage' }, { t: TP, name: 'passe' }, { t: TP + 1.35, name: 'parti' }, { t: C5, name: 'plan_raton' }, { t: C6, name: 'plan_dessus' },
+  { t: TI, name: 'choc' }, { t: Math.max(0, TI - 1.0), name: 'freine' }, { t: TI + 0.05, name: 'glisse' }, { t: C1, name: 'plan_coin' }, { t: C3 - TAU3, name: 'choc_b' }, { t: C3, name: 'plan_camion' },
+  { t: C3 + 0.35, name: 'klaxon' }, { t: C4, name: 'plan_passage' }, { t: TP, name: 'passe' }, { t: TP + 1.35, name: 'parti' }, { t: C5, name: 'plan_raton' }, { t: C6, name: 'plan_dessus' },
   { t: TRW0, name: 'retour' }, { t: TRW1, name: 'retour_fin' }, { t: TTIR, name: 'pneus' }, ...Array.from({ length: NT }, (_, k) => ({ t: GRILLE(K0 + k), name: 'tiret' + k })), { t: T.goes - 0.12, name: 'fantome' }, { t: TDR, name: 'redresse' },
   { t: C8, name: 'plan_rejoue' }, { t: TI2, name: 'choc2' }, { t: TP2, name: 'passe2' }, { t: C9, name: 'plan_retro' }, { t: C9 + 2.2, name: 'arrive' }, { t: TGO, name: 'depart' }] });
 </script></body></html>

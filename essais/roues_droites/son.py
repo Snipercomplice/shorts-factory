@@ -5,7 +5,8 @@ episodes/en_ep149_leftwait/sons.json, fichiers dans /mnt/project-files/son/en_ep
 Partition, calée sur les événements du film (window.timeline) :
   la pluie d'un bout à l'autre ; le clignotant bat la mesure (tic, tac), plus près de l'oreille dans les gros plans ;
   la voiture qui arrive derrière (un moteur qui monte), le choc (tôle, verre, un coup grave), les débris sur l'asphalte ;
-  le klaxon du camion qui approche puis s'éloigne (plus grave une fois passé), son passage, ses freins ;
+  le même choc revu de près sur la coupe du plan 2 ; le klaxon du camion dès que la voiture est poussée, tenu jusqu'à son
+  passage (plus grave une fois passé), ses freins ;
   vu du dessus : une bande qu'on rembobine, un interrupteur quand les pneus s'allument, le clignotant qui pose chaque tiret,
   un verrou quand les roues se redressent ; le choc rejoué (plus sourd, sans verre), le camion qui passe sans klaxonner ;
   à la fin, une voiture qui arrive derrière et s'arrête.
@@ -58,13 +59,19 @@ def main():
     coup(fx, "verre", choc + 0.02, -9, lo=700, fo=0.2)
     coup(fx, "basse", choc, -5, hi=160, fo=0.2)
     coup(fx, "debris", choc + 0.35, -20, lo=900, dur=1.5, fo=0.5)
+    # --- le même choc, revu de près à la fin du plan de l'attente : il tombe sur la coupe, juste avant « He shoved me »
+    if "choc_b" in EV:
+        cb = EV["choc_b"]
+        poser(fx, cp, max(coin, cb - 1.35), 5.6, 7.62, -14, fi=0.5, fo=0.03, vitesse=1.5)
+        coup(fx, "choc_metal", cb, -5, hi=7000, fo=0.3); coup(fx, "verre", cb + 0.02, -10, lo=700, fo=0.2); coup(fx, "basse", cb, -6, hi=160, fo=0.2)
+        coup(fx, "debris", cb + 0.5, -22, lo=900, dur=1.2, fo=0.5)
     # --- le camion : le klaxon tenu (plus aigu en approche, plus grave une fois passé), le passage, les freins
     if "klaxon" in EV and "passe" in EV:
         k0, tp = EV["klaxon"], EV["passe"]; fin = tp + 1.5
         kx = crete(rec("klaxon_camion")); tenu = boucle(kx, 0.12, 0.84, int((fin - k0 + 1) * SR * 1.1), xf=0.08)
         n = int((fin - k0) * SR); u = k0 + np.arange(n) / SR; vit = 1.05 - 0.15 * ss(tp - 0.05, tp + 0.30, u); idx = np.cumsum(vit)
         seg = np.stack([np.interp(idx, np.arange(len(tenu)), tenu[:, c]) for c in range(2)], 1)
-        seg *= courbe([(k0, -70), (k0 + 0.05, -22), (tp - 0.6, -17), (tp, -12), (tp + 0.5, -18), (fin - 0.05, -30), (fin, -70)], u)[:, None]
+        seg *= courbe([(k0, -70), (k0 + 0.05, -24), (tp - 1.6, -20), (tp - 0.6, -17), (tp, -12), (tp + 0.5, -18), (fin - 0.05, -30), (fin, -70)], u)[:, None]
         i = int(k0 * SR); m = min(n, N - i); fx[i:i + m] += seg[:m]
         poser(fx, cp, tp + 0.45 - 3.6, 4.4, 13.0, -13, fi=1.2, fo=2.5)
         coup(fx, "camion_freine", tp + 1.0, -23, lo=400, dur=2.2, fi=0.3, fo=1.0)
