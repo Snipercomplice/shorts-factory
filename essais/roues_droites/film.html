@@ -30,13 +30,18 @@ function flou(px, fn) {      // une couche dessinée à part puis posée floue, 
 // ================= les temps du film, calés sur les mots =================
 const T = { night: Wd(/^night/)[0], left1: Wd(/^left\./)[1], blinker: Wd(/^Blinker/)[0], wheel: Wd(/^wheel$/)[0], does: Wd(/^does/)[1], he: Wd(/^He$/)[0], oncoming: Wd(/^oncoming/)[0], truck1: Wd(/^truck\./)[0],
   the: Wd(/^The$/)[0], missed: Wd(/^missed/)[0], horn: Wd(/^horn/)[0], much: Wd(/^much/)[1], but: Wd(/^But/)[0], why: Wd(/^left\?/)[1], because: Wd(/^Because/)[0], point: Wd(/^point/)[1],
-  so: Wd(/^So$/)[0], straight: Wd(/^straight/)[0], go: Wd(/^go\./)[1], if_: Wd(/^If$/)[0], roll: Wd(/^roll/)[0], lane2: Wd(/^lane\./)[1], nobody: Wd(/^Nobody/)[0], mirror: Wd(/^mirror/)[0], end: Wd(/^anyway/)[1] };
+  so: Wd(/^So$/)[0], straight: Wd(/^straight/)[0], go: Wd(/^go\./)[1], if_: Wd(/^If$/)[0], roll: Wd(/^roll/)[0], lane2: Wd(/^lane\./)[1], goes: Wd(/^goes/)[0], hits: Wd(/^hits/)[0], nobody: Wd(/^Nobody/)[0], mirror: Wd(/^mirror/)[0], end: Wd(/^anyway/)[1] };
 const TI = T.night - 0.02;            // le choc, sur « last night »
 const PER = 0.72;                     // le clignotant : 83 battements par minute
 const BL = t => { const p = ((t - 0.06) / PER) % 1; return t < 0.06 ? 0 : p < 0.5 ? Math.min(1, p / 0.06) : Math.max(0, 1 - (p - 0.5) / 0.10); };
 const TICS = (() => { const a = []; for (let k = 0; 0.06 + k * PER < window.DUR; k++) a.push(0.06 + k * PER); return a; })();
 // les plans
 const C1 = T.blinker - 0.14, C3 = T.he - 0.18, C4 = T.the - 0.42, C5 = T.horn - 0.30, C6 = T.but - 0.20;
+// la suite : vue du dessus (C6), le choc rejoué roues droites (C8), le rétroviseur (C9)
+const C8 = T.if_ - 0.22, C9 = T.nobody - 0.25;
+const TRW0 = C6 + 0.50, TRW1 = T.why - 0.25, TTIR = T.because - 0.06, TDR = T.straight - 0.24, TI2 = T.hits - 0.02, SMAX2 = 4.2, TP2 = T.roll + 0.55, TGO = T.end + 0.30;
+const GRILLE = k => 0.06 + k * PER / 2, K0 = Math.ceil((TTIR - 0.06) / (PER / 2)), NT = 6, PAS = 0.95, LT = 0.62, U0T = 0.95;
+const nTirets = t => t < C6 ? 0 : cl(Math.floor((t - GRILLE(K0)) / (PER / 2)) + 1, 0, NT);
 const adou = r => r > 150 ? 150 + (r - 150) * 0.3 : r;      // de près, un halo ne grossit plus autant que la voiture
 
 // ================= vecteurs, caméra =================
@@ -88,7 +93,7 @@ const FEU = [8.2, 5.2, 9.2];                                                    
   // l'usure : les marquages ne sont pas neufs
   for (let i = 0; i < 9000; i++) { c.fillStyle = 'rgba(74,79,88,0.5)'; c.fillRect(rnd2(i, 21) * TW, rnd2(i, 22) * TH, 2 + 3 * rnd2(i, 23), 2 + 3 * rnd2(i, 24)); }
   // la lumière qui ne bouge pas : le ciel de la ville, les lampadaires, le feu vert
-  const l = LFIX.getContext('2d'); l.fillStyle = 'rgb(30,38,66)'; l.fillRect(0, 0, TW, TH); l.globalCompositeOperation = 'lighter';
+  const l = LFIX.getContext('2d'); l.fillStyle = 'rgb(44,54,90)'; l.fillRect(0, 0, TW, TH); l.globalCompositeOperation = 'lighter';
   const flaque = (X, Z, r, col) => { const gr = l.createRadialGradient(tu(X), tv(Z), 0, tu(X), tv(Z), r * PXM); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); l.fillStyle = gr; l.fillRect(tu(X) - r * PXM, tv(Z) - r * PXM, 2 * r * PXM, 2 * r * PXM); };
   LAMPES.forEach(p => flaque(p[0] - Math.sign(p[0]) * 3.2, p[2], 15, 'rgba(255,170,90,0.50)'));
   flaque(FEU[0] - 2.5, FEU[2] - 3, 9, 'rgba(40,255,150,0.16)');
@@ -185,7 +190,7 @@ function voiture(v, t) {
 function RATON(po, f, t) {      // derrière la vitre du conducteur : la tête du raton, bleuie par la nuit, orangée à chaque battement
   const vit = [[-0.40, 1.04], [-0.40, 1.42], [0.08, 1.43], [0.70, 1.05]].map(p => versMonde(po, -0.753, p[1], p[0])); if (!path3(vit)) return; const q = Pv(versMonde(po, -0.40, 1.16, 0.02)); if (q.d < NEAR) return;
   g.save(); g.clip(); const k = q.s * 0.36 / 208, cam = VEH[2], qc = cam && cam.vis ? Pv(versMonde(cam.po, 0, 2, 0)) : { x: q.x - 400, y: q.y, d: 9 }, dx = cl((qc.x - q.x) / 300, -1, 1);
-  g.translate(q.x, q.y); g.scale(k, k); raccoon(t, { baseX: 0, headDy: 175, mouth: 'flat', worry: 0.7, eyeO: 1.12, pupil: 0.82, lookX: 7 * dx, lookY: -1, ears: -0.12 });
+  g.translate(q.x, q.y); g.scale(k, k); raccoon(t, { baseX: 0, headDy: 175, mouth: 'flat', worry: RAT.worry, eyeO: 1.12, pupil: 0.82, lookX: RAT.lookX === null ? 7 * dx : RAT.lookX, lookY: -1, ears: -0.12 });
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(8,14,44,0.50)'; g.fillRect(0, 0, 1080, 1920); const b = BL(t); if (b > 0.01) { g.globalCompositeOperation = 'soft-light'; g.globalAlpha = 0.85 * b; g.fillStyle = '#ff9a20'; g.fillRect(0, 0, 1080, 1920); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.10 * b; g.fillRect(0, 0, 1080, 1920); }
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; const a = Pv(vit[1]), c = Pv(vit[3]); g.fillStyle = lin(a.x, a.y, c.x, c.y, [[0, 'rgba(170,200,255,0.16)'], [0.3, 'rgba(170,200,255,0.03)'], [1, 'rgba(170,200,255,0.10)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
 // le camion : une cabine à capot, une remorque claire, des feux de gabarit orange
@@ -250,35 +255,96 @@ const zLui = t => { const zi = Z0 - 2.05 - 2.06; if (t < TI) { const u = TI - t;
 const TP = T.missed + 0.17;      // l'avant du camion passe devant le capot sur « missed »
 const CAM_Z = [[2.5, 160], [C3, 5.4 + 15.9 * (TP - C3) + 1.2], [T.truck1, 5.4 + 15.6 * (TP - T.truck1)], [TP - 0.5, 13], [TP, 5.4], [TP + 1, -9], [TP + 2, -22.5], [TP + 3.7, -44], [TP + 8, -90]], CAM_X = [[0, -1.75], [TP - 2.35, -1.75], [TP - 0.9, -5.9], [TP + 0.8, -6.0], [TP + 2.2, -4.5], [TP + 4.2, -1.75]];
 function poseCamion(t) { const z = spline(CAM_Z, t), x = spline(CAM_X, t), e = 0.05, dz = spline(CAM_Z, t + e) - z, dx = spline(CAM_X, t + e) - x; return { x, z, psi: Math.atan2(dx, dz) * 180 / Math.PI, y: 0 }; }
-let MOI = poseMoi(0), VEH = [];
+// les roues avant : braquées, puis redressées d'un coup (un petit rebond), puis tournées seulement quand la voiture part
+const delMoi = t => t < TDR ? DEL0 : t < C9 ? DEL0 * Math.exp(-(t - TDR) / 0.10) * Math.cos((t - TDR) * 15) : t < TGO ? 0 : -28 * ss(TGO, TGO + 0.7, t);
+function etatMoi(t) {
+  if (t < C6) return { po: poseMoi(sMoi(t)), s: sMoi(t) };
+  if (t < C8) { const s = SMAX * (1 - ss(TRW0, TRW1, t)); return { po: poseMoi(s, delMoi(t)), s }; }                    // retour en arrière le long de l'arc
+  if (t < C9) { const u = t - TI2, s = u < 0 ? 0 : SMAX2 * (1 - Math.exp(-u / 0.42)); return { po: { x: X0, z: Z0 + s, psi: 0, del: 0, y: 0 }, s }; }      // le choc rejoué : tout droit
+  const u = Math.max(0, t - TGO), s = 0.8 * u * u; return { po: poseMoi(s, delMoi(t)), s };
+}
+function etatLui(t) { const zi = Z0 - 2.05 - 2.06;
+  if (t < C6) return { z: zLui(t), psi: 1.5 + (t > TI ? 2.5 * (1 - Math.exp(-(t - TI) * 5)) : 0), vis: true, clign: t > TI ? 2 : 0, ph: 1 };
+  if (t < C8) return { z: -40, psi: 0, vis: false, clign: 0, ph: 1 };
+  if (t < C9) { const u = TI2 - t; return { z: u > 0 ? zi - (4.6 * u + 2.1 * u * u) : zi + 0.9 * (1 - Math.exp(u / 0.25)), psi: 1.5, vis: true, clign: 0, ph: 1 }; }
+  return { z: zi - 1.7 - 24 * Math.exp(-(t - C9) / 0.62), psi: 0.5, vis: true, clign: 0, ph: 0.7 }; }
+// le point du sol où passe une roue avant (cote -1 gauche, 1 droite) après u mètres, pour un braquage donné
+function roueAv(u, del, cote) { const d = del * Math.PI / 180; if (Math.abs(d) < 0.004) return [X0 + cote * 0.8, 0.02, Z0 + 1.28 + u];
+  const R = EMP / Math.tan(-d), th = u / R, xr = X0 - R * (1 - Math.cos(th)), zr = Z0 - 1.28 + R * Math.sin(th); return [xr + cote * 0.8 * Math.cos(th) - EMP * Math.sin(th), 0.02, zr + cote * 0.8 * Math.sin(th) + EMP * Math.cos(th)]; }
+let MOI = poseMoi(0), VEH = [], RAT = { worry: 0.7, lookX: null };
 function scene(t) {
-  MOI = poseMoi(sMoi(t)); MOI.y = 0.03 * jolt(t, TI, 1, 30, 7);
-  const moi = { po: MOI, spec: SPEC_MOI, ph: 1, stop: 1, vis: true, s: sMoi(t), dessin: voiture };
-  const lui = { po: { x: X0 + 0.12, z: zLui(t), psi: 1.5 + (t > TI ? 2.5 * (1 - Math.exp(-(t - TI) * 5)) : 0), y: 0, del: 0 }, spec: SPEC_LUI, ph: 1, stop: 1, vis: true, clign: t > TI ? 2 : 0, s: zLui(t), dessin: voiture };
-  const cam = { po: poseCamion(t), spec: SPEC_CAM, ph: 1, stop: 0, vis: t > 2.4, s: -spline(CAM_Z, t), dessin: camion };
+  const em = etatMoi(t), el = etatLui(t);
+  MOI = em.po; MOI.y = 0.03 * jolt(t, TI, 1, 30, 7) + (t >= C8 && t < C9 ? 0.025 * jolt(t, TI2, 1, 30, 7) : 0);
+  const moi = { po: MOI, spec: SPEC_MOI, ph: 1, stop: t < TGO ? 1 : 0, vis: true, s: em.s, dessin: voiture };
+  const lui = { po: { x: X0 + 0.12, z: el.z, psi: el.psi, y: 0, del: 0 }, spec: SPEC_LUI, ph: el.ph, stop: 1, vis: el.vis, clign: el.clign, s: el.z, dessin: voiture };
+  const rejoue = t >= C8 && t < C9, dessus = t >= T.goes - 0.3 && t < T.so + 1.0, zc = rejoue ? 1.0 - 15.5 * (t - TP2) : 13.5 + 60 * (1 - ss(T.goes - 0.3, T.point - 0.2, t)) + 60 * ss(T.so + 0.1, T.so + 1.0, t);      // vu du dessus, le camion reste hors champ : on ne voit que ses phares sur la voie d'en face
+  const cam = { po: rejoue || dessus ? { x: -1.75, z: zc, psi: 180, y: 0 } : poseCamion(t), spec: SPEC_CAM, ph: 1, stop: 0, vis: (t > 2.4 && t < C6) || rejoue || dessus, s: rejoue || dessus ? -zc : -spline(CAM_Z, t), dessin: camion };
   VEH = [moi, lui, cam];
-  SHK.x = 9 * jolt(t, TI, 1, 46, 7); SHK.y = 12 * jolt(t, TI, 1, 38, 7);
+  RAT = t < C9 ? { worry: 0.7, lookX: null } : { worry: 0.75 - 0.6 * ss(T.end + 0.05, T.end + 0.5, t), lookX: -8 * (ss(C9 + 0.25, C9 + 0.4, t) - ss(C9 + 0.95, C9 + 1.1, t) + ss(T.mirror - 0.45, T.mirror - 0.3, t) - ss(T.end + 0.15, T.end + 0.35, t)) };
+  SHK.x = 9 * jolt(t, TI, 1, 46, 7) + (rejoue ? 6 * jolt(t, TI2, 1, 46, 7) : 0); SHK.y = 12 * jolt(t, TI, 1, 38, 7) + (rejoue ? 8 * jolt(t, TI2, 1, 38, 7) : 0);
   camera(t);
 }
+// ================= ce que le clignotant dessine : deux files de tirets orange, là où pointent les roues avant =================
+function tirets3D(t) {
+  if (t < C6 || t >= C9) return; const n = nTirets(t), del = delMoi(t), s = t >= C8 ? etatMoi(t).s : 0, b = 0.78 + 0.22 * BL(t);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let k = 0; k < n; k++) { const u0 = U0T + k * PAS; if (u0 < s + 0.9) continue; const age = t - GRILLE(K0 + k), fl = 1 + 1.2 * Math.max(0, 1 - age / 0.22);
+    [-1, 1].forEach(cote => { const pts = []; for (let i = 0; i <= 4; i++) pts.push(Pv(roueAv(u0 + LT * i / 4, del, cote))); if (pts.some(q => q.d < NEAR)) return; const w = pts[2].s;
+      const tr = (lw, col, a) => { g.globalAlpha = Math.min(1, a); g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke(); };
+      tr(0.62 * w, 'rgba(255,140,20,1)', 0.16 * b * fl); tr(0.30 * w, 'rgba(255,150,30,1)', 0.55 * b * fl); tr(0.13 * w, 'rgba(255,226,170,1)', 0.95 * b); }); }
+  g.restore(); }
+TIRETS = (c, p, t) => { if (t < C6 || t >= C9) return; const n = nTirets(t), del = delMoi(t), s = t >= C8 ? etatMoi(t).s : 0, b = 0.78 + 0.22 * BL(t);
+  for (let k = 0; k < n; k++) { const u0 = U0T + k * PAS; if (u0 < s + 0.9) continue; [-1, 1].forEach(cote => { const m = roueAv(u0 + LT / 2, del, cote); p.flaque(m[0], m[2], 1.1, 'rgba(255,150,30,0.6)', b); }); } };
+// les pneus avant, vus à travers la caisse
+function pneusRX(t) { if (t < C6 || t >= C8) return; const a = ss(TTIR, TTIR + 0.15, t); if (a < 0.01) return; const del = (MOI.del || 0) * Math.PI / 180, cd = Math.cos(del), sd = Math.sin(del), pop = 1 + 0.3 * (1 - ss(TTIR, TTIR + 0.25, t)) + 0.2 * (t > TDR ? 1 - ss(TDR, TDR + 0.3, t) : 0);
+  [-0.80, 0.80].forEach(cx => { const pts = [[-0.13, -0.35], [0.13, -0.35], [0.13, 0.35], [-0.13, 0.35]].map(([lx, lz]) => versMonde(MOI, cx + (lx * cd + lz * sd) * pop, 0.66, 1.28 + (-lx * sd + lz * cd) * pop)), q = Pv(versMonde(MOI, cx, 0.66, 1.28)); glow(q.x, q.y, 0.9 * q.s, 'rgba(255,140,20,1)', 0.5 * a * (0.7 + 0.3 * BL(t))); g.save(); g.globalAlpha = a; poly3(pts, '#ffa62b', '#fff0cc', Math.max(2, 0.03 * q.s)); g.restore(); }); }
+// là où la voiture irait : un contour en pointillé qui glisse le long des tirets
+function fantome(t) { let po = null, a = 0;
+  if (t >= C6 && t < TDR) { a = ss(T.goes - 0.12, T.goes + 0.1, t) * (1 - ss(T.so + 0.75, T.so + 1.0, t)); po = poseMoi(SMAX * ss(T.goes - 0.12, T.point - 0.25, t) * (1 - ss(T.so + 0.15, T.so + 1.0, t))); }
+  else if (t >= TDR && t < C9) { a = ss(TDR + 0.45, TDR + 0.65, t) * (1 - ss(TI2 + 1.0, TI2 + 1.6, t)); po = { x: X0, z: Z0 + SMAX2 * ss(TDR + 0.45, T.go + 0.2, t), psi: 0 }; }
+  if (!po || a < 0.01) return; const L = []; [[0.87, 2.05, 0], [-0.87, 2.05, 1], [-0.87, -2.05, 2], [0.87, -2.05, 3]].forEach(([x, z, q]) => { for (let i = 0; i <= 5; i++) { const an = (q + i / 5) * Math.PI / 2, r = 0.42; L.push([x - Math.sign(x) * r + r * Math.cos(an), z - Math.sign(z) * r + r * Math.sin(an)]); } });
+  const pr = L.map(p => Pv(versMonde(po, p[0], 0.03, p[1]))); if (pr.some(q => q.d < NEAR)) return; const w = pr[0].s;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.beginPath(); pr.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.closePath(); g.globalAlpha = 0.10 * a; g.fillStyle = '#ffa62b'; g.fill(); g.globalAlpha = 0.9 * a; g.setLineDash([0.26 * w, 0.18 * w]); g.lineDashOffset = -t * 0.5 * w; g.lineWidth = Math.max(3, 0.07 * w); g.strokeStyle = '#ffb648'; g.lineJoin = 'round'; g.stroke(); g.setLineDash([]); g.restore(); }
 // ================= la caméra, plan par plan =================
 const FINALE = poseMoi(SMAX);
 function camera(t) {
   FIN_SOL = null;
   if (t < C1) {            // 1. de derrière, à gauche, en hauteur : l'attente, le choc, la voiture part à gauche
-    const k = ss(TI, TI + 1.5, t), p = mix3([-6.0, 5.6, -14.5], [-6.6, 6.4, -13.5], k), c = mix3([1.2, 0.2, -3.6], [-0.4, 0.2, 0.2], k); setCam(p, c, 2050); CIBLE = c;
+    const k = ss(TI, TI + 1.5, t), p = mix3([-6.0, 5.6, -14.5], [-6.6, 6.4, -13.5], k), c = mix3([1.5, 0.3, -2.9], [-0.3, 0.2, 0.0], k); setCam(p, c, 2600, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
   } else if (t < C3) {     // 2. le coin avant gauche, au ras du sol : le clignotant, la roue braquée
     const W = versMonde(FINALE, -0.80, 0.31, 1.28), N = versMonde(FINALE, -0.86, 0.68, 2.0), k = (t - C1) / (C3 - C1), c = add(mix3(N, W, 0.35 + 0.35 * k), [0, 0.1, 0]), an = (FINALE.psi - 40 + 6 * k) * Math.PI / 180, d = 3.5 - 0.5 * k; setCam([c[0] + Math.sin(an) * d, 0.58 - 0.06 * k, c[2] + Math.cos(an) * d], c, 1450); CIBLE = c; FIN_SOL = [c[0], c[2], 8];
   } else if (t < C4) {     // 3. dans l'axe de la voie d'en face : la voiture en travers, le camion arrive
-    const k = (t - C3) / (C4 - C3); setCam([-0.5 - 0.3 * k, 2.5 - 0.3 * k, -8.2 + 1.0 * k], [-2.2, 1.4, 16], 1250); CIBLE = [-2, 0.8, 3]; FIN_SOL = [-1.5, 0, 8];
+    const k = (t - C3) / (C4 - C3); setCam([-2.5 - 0.2 * k, 3.6 - 0.3 * k, -23 + 2.0 * k], [-2.1, 1.9, 12], 3300, 1000); CIBLE = [-2, 0.8, 3]; FIN_SOL = [-1.5, 2, 9];
   } else if (t < C5) {     // 4. derrière la voiture, à droite : le camion passe devant le capot
     const k = ss(C4, C5, t); setCam([5.2 - 0.5 * k, 1.75, -1.4 + 0.3 * k], [-2.0, 1.25, 3.6], 1250); CIBLE = [-1, 0.9, 2.5]; FIN_SOL = [0, 1, 8];
-  } else {                 // 5. la vitre du conducteur : le raton, le clignotant sur sa figure
+  } else if (t < C6) {     // 5. la vitre du conducteur : le raton, le clignotant sur sa figure
     const F0 = versMonde(FINALE, -0.75, 1.22, 0.12), k = ss(C5, C6, t), an = (FINALE.psi - 118 + 5 * k) * Math.PI / 180, d = 1.9 - 0.15 * k; setCam([F0[0] + Math.sin(an) * d, 1.30, F0[2] + Math.cos(an) * d], add(F0, [0, -0.06, 0]), 1650); CIBLE = F0; FIN_SOL = [F0[0], F0[2], 6];
+  } else if (t < C8) {     // 6. du dessus : la voiture revient à sa place, les tirets partent là où pointent les roues
+    const k = (t - C6) / (C8 - C6); setCam([-0.5 + 0.2 * k, 19 - 1.0 * k, -2.2], [-0.5 + 0.2 * k, 0, -0.4], 2000, 960); CIBLE = [-0.5, 0, 0]; FIN_SOL = [-0.5, 0.5, 10];
+  } else if (t < C9) {     // 7. le plan du début, de l'autre côté : le choc rejoué, la voiture suit ses tirets, le camion passe
+    const k = ss(TI2, TI2 + 1.5, t), p = mix3([7.6, 5.8, -14.0], [8.0, 6.4, -12.5], k), c = mix3([1.6, 0.3, -2.6], [1.2, 0.3, 1.6], k); setCam(p, c, 2500, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
+  } else {                 // 8. le long du flanc gauche, vers l'arrière : la roue droite, le raton qui regarde son rétroviseur, des phares qui s'arrêtent
+    const k = ss(C9, window.DUR, t); setCam([X0 - 2.23 + 0.10 * k, 1.30, Z0 + 1.88 - 0.10 * k], [X0 - 0.80, 1.15, Z0 - 0.76], 1500 + 60 * k, 1000); CIBLE = [X0 - 0.75, 1.2, Z0]; FIN_SOL = [X0 - 1, Z0 - 1, 8];
   }
 }
 // ================= le ciel au ras du sol : des façades sombres, quelques fenêtres =================
 function fond() { const h = P3(CB.p[0] + CB.f[0] * 300, 0, CB.p[2] + CB.f[2] * 300).y; if (h < 30) return; g.fillStyle = lin(0, 0, 0, h, [[0, '#060914'], [1, '#101a34']]); g.fillRect(0, 0, 1080, h + 2); }
-function decor() {      // les poteaux : lampadaires et feu vert
+// les immeubles au bord des trottoirs : des boîtes sombres, quelques fenêtres allumées (pâles : l'orange reste au clignotant)
+const IMM = []; (function () { let k = 0; const B = RW + 3.8; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+  let z = B, p0 = 0; while (z < (sz > 0 ? 64 : 46)) { const L = 9 + 8 * rnd2(k, 81), h = 9 + 10 * rnd2(k, 82), p = 10 + 5 * rnd2(k, 83); if (!p0) p0 = p; IMM.push({ x0: sx > 0 ? B : -B - p, x1: sx > 0 ? B + p : -B, z0: sz > 0 ? z : -(z + L), z1: sz > 0 ? z + L : -z, h, k }); z += L; k++; }
+  let x = B + p0; while (x < 30) { const L = 9 + 8 * rnd2(k, 81), h = 9 + 10 * rnd2(k, 82), p = 10; IMM.push({ x0: sx > 0 ? x : -(x + L), x1: sx > 0 ? x + L : -x, z0: sz > 0 ? B : -B - p, z1: sz > 0 ? B + p : -B, h, k }); x += L; k++; } }); })();
+function immeubles() {
+  IMM.map(b => ({ b, d: Math.hypot(CB.p[0] - (b.x0 + b.x1) / 2, CB.p[2] - (b.z0 + b.z1) / 2) })).sort((a, c) => c.d - a.d).forEach(({ b }) => {
+    const murs = [[[b.x0, b.z0], [b.x1, b.z0], [0, 0, -1]], [[b.x1, b.z0], [b.x1, b.z1], [1, 0, 0]], [[b.x1, b.z1], [b.x0, b.z1], [0, 0, 1]], [[b.x0, b.z1], [b.x0, b.z0], [-1, 0, 0]]];
+    murs.forEach(([A, C, n], m) => { const mid = [(A[0] + C[0]) / 2, b.h / 2, (A[1] + C[1]) / 2]; if (dot(n, sub(CB.p, mid)) <= 0) return; if (dot(sub(mid, CB.p), CB.f) < -30) return;
+      const e = 0.75 + 0.25 * Math.abs(n[0]), L = Math.hypot(C[0] - A[0], C[1] - A[1]), P = (u, y) => [A[0] + (C[0] - A[0]) * u, y, A[1] + (C[1] - A[1]) * u];
+      poly3([P(0, 0), P(1, 0), P(1, b.h), P(0, b.h)], nuitC(['#6c7180', '#75706c', '#5f6878'][b.k % 3], e));
+      poly3([P(0.03, 0.3), P(0.97, 0.3), P(0.97, 3.0), P(0.03, 3.0)], rnd2(b.k, 90 + m) < 0.35 ? 'rgb(52,66,96)' : 'rgb(12,15,26)');
+      const nc = Math.max(2, Math.round(L / 2.4)), nf = Math.floor((b.h - 4.2) / 3);
+      for (let j = 0; j < nf; j++) for (let i = 0; i < nc; i++) { const r = rnd2(b.k * 131 + m * 17 + j * 7 + i, 91), u0 = (i + 0.24) / nc, u1 = (i + 0.76) / nc, y0 = 4.4 + 3 * j; poly3([P(u0, y0), P(u1, y0), P(u1, y0 + 1.7), P(u0, y0 + 1.7)], r < 0.10 ? 'rgb(150,132,92)' : r < 0.17 ? 'rgb(84,110,150)' : 'rgb(11,14,25)'); } }); });
+}
+function decor() {      // les immeubles, puis les poteaux : lampadaires et feu vert
+  immeubles();
   LAMPES.forEach(p => { const a = Pv([p[0], 0, p[2]]), b = Pv(p), c = Pv([p[0] - Math.sign(p[0]) * 2.6, p[1] + 0.2, p[2]]); if (a.d < 2 || b.d < 2 || c.d < 2) return; g.strokeStyle = '#1a1f2b'; g.lineWidth = Math.max(2, 0.16 * a.s); g.lineCap = 'round'; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.lineTo(c.x, c.y); g.stroke(); glow(c.x, c.y, 2.4 * c.s, 'rgba(255,170,90,1)', 0.55); glow(c.x, c.y, 0.5 * c.s, 'rgba(255,236,200,1)', 0.9); reflet([p[0] - Math.sign(p[0]) * 2.6, p[1], p[2]], 'rgba(255,170,90,0.35)', 0.5, 0.9, 1.2); });
   { const a = Pv([FEU[0], 0, FEU[2]]), b = Pv(FEU), c = Pv([FEU[0] - 4.6, FEU[1] + 0.3, FEU[2]]); if (a.d > 2 && b.d > 2 && c.d > 2) { g.strokeStyle = '#1a1f2b'; g.lineWidth = Math.max(2, 0.18 * a.s); g.lineCap = 'round'; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.lineTo(c.x, c.y); g.stroke();
       [[-4.2], [-1.2]].forEach(([dx]) => { const q = Pv([FEU[0] + dx, FEU[1] - 0.25, FEU[2] - 0.1]), u = q.s; g.fillStyle = '#0c0f15'; g.fillRect(q.x - 0.2 * u, q.y - 0.62 * u, 0.4 * u, 1.24 * u); glow(q.x, q.y + 0.38 * u, 1.5 * u, 'rgba(40,255,150,1)', 0.6); glow(q.x, q.y + 0.38 * u, 0.2 * u, 'rgba(210,255,230,1)', 1); reflet([FEU[0] + dx, FEU[1], FEU[2]], 'rgba(40,255,150,0.22)', 0.35, 0.4, 0.8); }); } }
@@ -307,9 +373,11 @@ function sousTitres(t) {
 window.draw = function (t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; noShadow();
   scene(t); eclairerSol(t); HALOS = [];
-  sol(); fond(); decor();
+  sol(); fond(); decor(); tirets3D(t); fantome(t);
   const ordre = VEH.filter(v => v.vis).map(v => ({ v, d: Math.hypot(...sub(CB.p, [v.po.x, 1, v.po.z - (v.spec.camion ? 6 : 0)])) })).sort((a, b) => b.d - a.d);
   ordre.forEach(({ v }) => { v.dessin(v, t); lumieres(v, t); });
+  pneusRX(t);
+  if (t >= C8 && t < C9) { eclats(t, TI2, [X0, 0.7, Z0 - 2.1], 22, 0.7, i => i % 3 ? 'rgba(255,90,60,1)' : 'rgba(255,240,220,1)'); if (t > TI2 && t < TI2 + 1.2) { const a = t - TI2; for (let i = 0; i < 6; i++) brume([X0 + (rnd2(i, 71) - 0.5) * 1.8, 0.3 + 0.9 * a * rnd2(i, 72), Z0 - 2.1 + (rnd2(i, 73) - 0.5) * 1.2], 0.8 + 1.4 * a, 0.14 * (1 - a / 1.2)); } }
   // le choc : des éclats de feu arrière, de l'eau
   eclats(t, TI, [X0 - 0.1, 0.7, Z0 - 2.1], 46, 1, i => i % 3 ? 'rgba(255,90,60,1)' : 'rgba(255,240,220,1)');
   if (t > TI && t < TI + 1.2) { const a = t - TI; for (let i = 0; i < 8; i++) brume([X0 + (rnd2(i, 71) - 0.5) * 1.8, 0.3 + 0.9 * a * rnd2(i, 72), Z0 - 2.1 + (rnd2(i, 73) - 0.5) * 1.2], 0.8 + 1.6 * a, 0.16 * (1 - a / 1.2)); }
@@ -320,5 +388,7 @@ window.draw = function (t) {
 window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
   ...TICS.flatMap((x, k) => [{ t: x, name: 'tic' + k }, { t: x + PER / 2, name: 'tac' + k }]),
   { t: TI, name: 'choc' }, { t: Math.max(0, TI - 1.0), name: 'freine' }, { t: TI + 0.05, name: 'glisse' }, { t: C1, name: 'plan_coin' }, { t: C3, name: 'plan_camion' },
-  { t: TP - 2.2, name: 'klaxon' }, { t: C4, name: 'plan_passage' }, { t: TP, name: 'passe' }, { t: TP + 1.35, name: 'parti' }, { t: C5, name: 'plan_raton' }, { t: C6, name: 'fin_ouverture' }] });
+  { t: TP - 2.2, name: 'klaxon' }, { t: C4, name: 'plan_passage' }, { t: TP, name: 'passe' }, { t: TP + 1.35, name: 'parti' }, { t: C5, name: 'plan_raton' }, { t: C6, name: 'plan_dessus' },
+  { t: TRW0, name: 'retour' }, { t: TRW1, name: 'retour_fin' }, { t: TTIR, name: 'pneus' }, ...Array.from({ length: NT }, (_, k) => ({ t: GRILLE(K0 + k), name: 'tiret' + k })), { t: T.goes - 0.12, name: 'fantome' }, { t: TDR, name: 'redresse' },
+  { t: C8, name: 'plan_rejoue' }, { t: TI2, name: 'choc2' }, { t: TP2, name: 'passe2' }, { t: C9, name: 'plan_retro' }, { t: C9 + 2.2, name: 'arrive' }, { t: TGO, name: 'depart' }] });
 </script></body></html>

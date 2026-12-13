@@ -5,7 +5,10 @@ episodes/en_ep149_leftwait/sons.json, fichiers dans /mnt/project-files/son/en_ep
 Partition, calée sur les événements du film (window.timeline) :
   la pluie d'un bout à l'autre ; le clignotant bat la mesure (tic, tac), plus près de l'oreille dans les gros plans ;
   la voiture qui arrive derrière (un moteur qui monte), le choc (tôle, verre, un coup grave), les débris sur l'asphalte ;
-  le klaxon du camion qui approche puis s'éloigne (plus grave une fois passé), son passage, ses freins.
+  le klaxon du camion qui approche puis s'éloigne (plus grave une fois passé), son passage, ses freins ;
+  vu du dessus : une bande qu'on rembobine, un interrupteur quand les pneus s'allument, le clignotant qui pose chaque tiret,
+  un verrou quand les roues se redressent ; le choc rejoué (plus sourd, sans verre), le camion qui passe sans klaxonner ;
+  à la fin, une voiture qui arrive derrière et s'arrête.
   node tools/rendu_html.mjs essais/roues_droites/film.html muet.mp4 --timeline tl.json
   python3 essais/roues_droites/son.py tl.json mix.wav"""
 import sys, os, json, subprocess
@@ -37,11 +40,12 @@ def main():
     sortie = sys.argv[2] if len(sys.argv) > 2 else f"{H}/mix.wav"
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2)); e = EV.get
     choc, coin, plan3, passage, raton = e("choc", 1.5), e("plan_coin", 4.2), e("plan_camion", 7.5), e("plan_passage", 10.9), e("plan_raton", 13.1)
+    dessus, rejoue, retro = e("plan_dessus", DUR + 9), e("plan_rejoue", DUR + 9), e("plan_retro", DUR + 9)
     # --- la pluie : d'un bout à l'autre, un peu plus près dans les gros plans
     p = crete(bande(rec("pluie"), 150, 9000))
-    amb += boucle(p, 2.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -21), (coin - 0.02, -21), (coin + 0.05, -18), (plan3 - 0.02, -18), (plan3 + 0.05, -21), (raton - 0.02, -21), (raton + 0.05, -24), (DUR, -24)], T)[:, None]
+    amb += boucle(p, 2.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -21), (coin - 0.02, -21), (coin + 0.05, -18), (plan3 - 0.02, -18), (plan3 + 0.05, -21), (raton - 0.02, -21), (raton + 0.05, -24), (dessus - 0.02, -24), (dessus + 0.05, -22), (rejoue - 0.02, -22), (rejoue + 0.05, -20), (DUR, -20)], T)[:, None]
     # --- le clignotant : tic (allumé), tac (éteint, plus grave) ; au premier plan dans le gros plan du coin avant et dans l'habitacle
-    pres = lambda t: -12 if coin <= t < plan3 else -11 if t >= raton else -17
+    pres = lambda t: -12 if coin <= t < plan3 else -17 if rejoue <= t < retro else -11 if t >= raton else -17
     for k in range(80):
         if f"tic{k}" not in EV: break
         t1, t2 = EV[f"tic{k}"], EV[f"tac{k}"]
@@ -64,6 +68,24 @@ def main():
         i = int(k0 * SR); m = min(n, N - i); fx[i:i + m] += seg[:m]
         poser(fx, cp, tp + 0.45 - 3.6, 4.4, 13.0, -7, fi=1.2, fo=2.5)
         coup(fx, "camion_freine", tp + 1.0, -19, lo=400, dur=2.2, fi=0.3, fo=1.0)
+
+    # --- vu du dessus : on rembobine, les pneus s'allument, chaque tiret tombe sur un battement, les roues se redressent
+    if "retour" in EV:
+        coup(fx, "retour", EV["retour"], -13, dur=EV["retour_fin"] - EV["retour"] + 0.1, fo=0.12)
+        coup(fx, "interrupteur", EV["pneus"], -9, dur=0.5)
+        for k in range(12):
+            if f"tiret{k}" in EV: coup(fx, "tic", EV[f"tiret{k}"], -13, lo=1500, vitesse=1.25, dur=0.08)
+        poser(fx, cp, EV["fantome"], 4.4, 7.6, -21, fi=1.2, fo=1.5)                 # au loin, celui qui arrive en face
+        coup(fx, "verrou", EV["redresse"], -7, dur=0.6)
+    # --- le choc rejoué, roues droites : plus sourd, sans verre ; le camion passe à côté, sans klaxon
+    if "choc2" in EV:
+        c2, tp2 = EV["choc2"], EV["passe2"]
+        poser(fx, cp, max(rejoue, c2 - 1.0), 5.9, 7.62, -15, fi=0.3, fo=0.03, vitesse=1.5)
+        coup(fx, "choc_metal", c2, -8, hi=4500, fo=0.3); coup(fx, "basse", c2, -7, hi=160, fo=0.2)
+        d0 = tp2 + 0.45 - 3.6; poser(fx, cp, d0, 4.4, 4.4 + (retro - d0), -9, fi=1.2, fo=0.25)
+    # --- à la fin : une voiture arrive derrière et s'arrête
+    if "arrive" in EV:
+        poser(fx, crete(bande(rec("voiture_arrive"), 120, 6000)), retro, 6.8, 9.7, -15, fi=0.15, fo=0.6)
 
     vx = lire(VOIX, mono=True); vx = np.pad(vx[:N], (0, max(0, N - len(vx))))
     ducking(amb, fx, vx, amb_db=-6, fx_db=-5)
