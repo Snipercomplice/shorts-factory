@@ -1,0 +1,38 @@
+{
+  "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+  "date": "2026-12-13T10:05:53Z",
+  "fichiers": {
+    "Cadeaux_banquette_Instagram.mp4": "d824a64efc676c53d92ed73c236bb6d51a7c788f9f255069a3dcf41f98e76762"
+  },
+  "verdicts": {
+    "R02": "au niveau",
+    "R29": {
+      "gagnants": [
+        "pince",
+        "garage",
+        "volant"
+      ],
+      "image": "au niveau",
+      "son": "au niveau",
+      "rythme": "au niveau"
+    }
+  },
+  "defauts": {
+    "graves": [],
+    "mineurs": [
+      "Ligne Source plus grande et lisible (capitales ~36 px), mais toujours dans le cinquième bas (y ≈ 1550-1600 sur 1920, 81-83 %) : zone couverte par l'interface Instagram sur certains téléphones.",
+      "Coffre : le haut des nœuds des paquets affleure le haut du dossier (au niveau, pas au-dessus) ; descendre la pile de quelques pixels lèverait tout doute.",
+      "Étiquettes de poids loin de leurs objets (inchangé depuis v2).",
+      "Ouverture chargée (inchangé depuis v2).",
+      "« braked for a… » rattrapé seulement à la fin ; plan « an inch » presque figé (inchangés depuis v2)."
+    ]
+  },
+  "grave_v2_leve": "Oui. Plan du coffre 28-30,3 s : chargement sous le haut du dossier, filet de retenue tendu sur quatre points d'ancrage visibles, clémentines dans la poche du filet. Conforme à la notice SEAT Alhambra p. 147 (« always use appropriate retaining cords »).",
+  "controle": {
+    "lien": "empreinte du reçu essais/cadeaux_frein/verrou_export.json (commit 18eb7ee, branche claude/reel-cadeaux-frein), non recalculée sur la copie partagée",
+    "copie_jugee": "/mnt/project-files/relectures/en_ep147/Cadeaux_banquette_Instagram.mp4 (octets 12a2c54b…, flux décodés MD5 vidéo 3b28ac0b3db67bf0bc958e00522f1ec6, audio 4e9fb1bb6dac879186598be4a9372a18, égaux aux valeurs annoncées)",
+    "mesures": "32,69 s, 980 images, -14,1 LUFS, crête -2,6 dBFS, 0 bord noir sur toutes les images ; changements contre v2 limités à 18,97-27,6 s (ligne Source) et 28,0-30,27 s (coffre)",
+    "autres": "« 1 in » présent à 12,3 s ; sous-titre « the trunk now. » sous la plaque, sans chevauchement",
+    "limite": "son jugé sur mesures (pas d'oreille) ; gagnants comparés de mémoire de leurs planches"
+  }
+}
