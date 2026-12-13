@@ -8,8 +8,9 @@
     "jour": "Europe/Brussels",
     "heure_defaut": "18:00",
     "ecart_minimum_minutes": 60,
+    "accord_hors_rythme": "rythme_hors_regle",
     "source": "h 8/12/2026 23:17 Bruxelles, carte « Ok design, V2 sur films Canvas » (docs/refonte_2026-12-08.md, point P4) : une sortie par jour de Bruxelles au plus, 18:00 par défaut. Remplace une sortie par heure (h 3/12 18:35), 4 par jour (h 3/12 15:38) et 3 par jour (h 31/10 01:40 Paris)",
-    "applique_par": "tools/verrou_regles.py --sortie, appelé par les outils de publication (instagram_publish.py, facebook_publish.py, youtube_uploadpost.py, youtube_upload.py) : la deuxième sortie du même jour de Bruxelles est refusée ; tools/planning.py ne propose qu'un créneau par jour, à heure_defaut",
+    "applique_par": "tools/verrou_regles.py --sortie, appelé par les outils de publication (instagram_publish.py, facebook_publish.py, youtube_uploadpost.py, youtube_upload.py) : la deuxième sortie du même jour de Bruxelles est refusée, sauf si statut.json porte « rythme_hors_regle » : l'accord daté de h pour cette sortie, avec ses mots entre « » (h 13/12/2026 13:58 Bruxelles, carte « Modifier le verrou, sortir ce soir ») ; tools/planning.py ne propose qu'un créneau par jour, à heure_defaut",
     "lu_par": "tools/verrou_regles.py, tools/planning.py, tools/juges.py, tools/vue_reels.py, tools/coherence.py ; seul endroit où le rythme s'écrit"
   },
   "baisse": {

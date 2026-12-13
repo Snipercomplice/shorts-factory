@@ -300,6 +300,8 @@ def cas_sortie():
         ("reçu : export parti sans verrou, accord daté de h", lambda c: _recu(c, lambda d: d.update(sans_verrou="test", accord_h="h 9/12 18:02 « vas-y sans le verrou »")), set()),
         ("rythme : un autre épisode validé sort le même jour, plus tôt", lambda c: c.episode("en_ep898_matin", {"etape": "video_validee", "publish_at": "2026-12-10T13:30:00Z"}), {"rythme"}),
         ("rythme : un autre épisode déjà sorti le même jour, plus tard", lambda c: c.episode("en_ep898_soir", {"etape": "video_validee", "publish_at": "2026-12-10T18:30:00Z", "facebook_id": "1"}), {"rythme"}),
+        ("rythme : deuxième sortie du jour, accord daté de h dans statut.json", lambda c: (c.episode("en_ep898_matin", {"etape": "video_validee", "publish_at": "2026-12-10T13:30:00Z"}), c.j(c.E, "statut.json", lambda d: d.update(rythme_hors_regle="h 10/12 12:00 « go, publie maintenant »"))), set()),
+        ("rythme : deuxième sortie du jour, accord sans date ni mots de h", lambda c: (c.episode("en_ep898_matin", {"etape": "video_validee", "publish_at": "2026-12-10T13:30:00Z"}), c.j(c.E, "statut.json", lambda d: d.update(rythme_hors_regle="h est d'accord"))), {"rythme"}),
         ("rythme : l'autre épisode du jour est abandonné partout", lambda c: c.episode("en_ep898_matin", {"etape": "video_validee", "publish_at": "2026-12-10T13:30:00Z", "plateformes": {"instagram": "abandonné par h"}}), set()),
         ("rythme : baisse déclenchée (médiane 3 000 puis 1 500), sortie la veille", lambda c: _lot_v2(c, 1500), {"rythme"}),
         ("rythme : même baisse, levée écrite de h", lambda c: _lot_v2(c, 1500, {"le": "2026-12-10T08:00:00Z", "mots": "h 10/12 09:00 « on reprend une par jour »"}), set()),
