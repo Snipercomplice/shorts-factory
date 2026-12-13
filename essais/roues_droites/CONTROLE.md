@@ -10,7 +10,8 @@ Sujet refait : ép. 77 (19/11, gabarit « second frein »), archivé par h sur I
 - Idée d'image : le clignotant bat la mesure du film et dessine, tiret après tiret, l'endroit où la voiture ira si on la pousse.
 - Script : 97 mots, 8 répliques (`episodes/en_ep149_leftwait/script.json`). Hors repère de longueur (65 à 80 mots) et de durée (27 à 30 s) : alertes assumées, comme la farine (95 mots, 32,2 s).
 - Voix : Kore, prise B du 13/12 (32,5 s brute), remontée à 31,05 s par `voix/montage.py`, sans accélération. Deux prises (A trop lente, 40,7 s).
-- Son : `son.py`, enregistrements Mixkit seulement (`episodes/en_ep149_leftwait/sons.json`), aucun son de synthèse, pas de musique.
+- Son : `son.py`, enregistrements Mixkit seulement (`episodes/en_ep149_leftwait/sons.json`), aucun son de synthèse, pas de musique. −14,2 LUFS, crête vraie −2,8 dBTP ; `tools/ecoute_mix.py` : 0 bloquant, 3 points à revoir (le choc à 1 s, le klaxon à 11 s, un silence de voix à 14 s : le fond y passe à moins de 6 dB de la voix).
+- Aperçu : `/mnt/project-files/videos/roues_droites/Roues_droites_v1.mp4` (SHA-256 25c81e9429e6…), envoyé à h le 13/12 à 23:40. Le plan final y est rendu à part puis raccordé (même `film.html`).
 - Sources : `sources.md` (New York DMV, California Driver Handbook, critères d'examen DL 955, relus le 13/12).
 
 Procédés : geste du quotidien qui rate, au « je », dès la première phrase ; un seul lieu, caméra qui voyage dedans ; un seul sujet éclairé par image ; l'erreur rejouée puis le bon geste, dans le même décor ; un élément du récit (le clignotant) qui devient l'outil du schéma ; fin en retour (la vitre, le raton).

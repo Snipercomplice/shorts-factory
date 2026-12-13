@@ -54,7 +54,7 @@ def main():
     cp = crete(bande(rec("camion_passe"), 180, 5000))
     poser(fx, cp, max(0, choc - 1.35), 5.6, 7.62, -13, fi=0.5, fo=0.03, vitesse=1.5)
     # --- le choc : la tôle, le verre du feu, un coup grave ; puis les débris
-    coup(fx, "choc_metal", choc, -4, hi=7000, fo=0.3)
+    coup(fx, "choc_metal", choc, -6, hi=7000, fo=0.3)
     coup(fx, "verre", choc + 0.02, -9, lo=700, fo=0.2)
     coup(fx, "basse", choc, -5, hi=160, fo=0.2)
     coup(fx, "debris", choc + 0.35, -20, lo=900, dur=1.5, fo=0.5)
@@ -64,10 +64,10 @@ def main():
         kx = crete(rec("klaxon_camion")); tenu = boucle(kx, 0.12, 0.84, int((fin - k0 + 1) * SR * 1.1), xf=0.08)
         n = int((fin - k0) * SR); u = k0 + np.arange(n) / SR; vit = 1.05 - 0.15 * ss(tp - 0.05, tp + 0.30, u); idx = np.cumsum(vit)
         seg = np.stack([np.interp(idx, np.arange(len(tenu)), tenu[:, c]) for c in range(2)], 1)
-        seg *= courbe([(k0, -70), (k0 + 0.05, -17), (tp - 0.6, -11), (tp, -6), (tp + 0.5, -12), (fin - 0.05, -30), (fin, -70)], u)[:, None]
+        seg *= courbe([(k0, -70), (k0 + 0.05, -22), (tp - 0.6, -17), (tp, -12), (tp + 0.5, -18), (fin - 0.05, -30), (fin, -70)], u)[:, None]
         i = int(k0 * SR); m = min(n, N - i); fx[i:i + m] += seg[:m]
-        poser(fx, cp, tp + 0.45 - 3.6, 4.4, 13.0, -7, fi=1.2, fo=2.5)
-        coup(fx, "camion_freine", tp + 1.0, -19, lo=400, dur=2.2, fi=0.3, fo=1.0)
+        poser(fx, cp, tp + 0.45 - 3.6, 4.4, 13.0, -13, fi=1.2, fo=2.5)
+        coup(fx, "camion_freine", tp + 1.0, -23, lo=400, dur=2.2, fi=0.3, fo=1.0)
 
     # --- vu du dessus : on rembobine, les pneus s'allument, chaque tiret tombe sur un battement, les roues se redressent
     if "retour" in EV:
@@ -81,11 +81,11 @@ def main():
     if "choc2" in EV:
         c2, tp2 = EV["choc2"], EV["passe2"]
         poser(fx, cp, max(rejoue, c2 - 1.0), 5.9, 7.62, -15, fi=0.3, fo=0.03, vitesse=1.5)
-        coup(fx, "choc_metal", c2, -8, hi=4500, fo=0.3); coup(fx, "basse", c2, -7, hi=160, fo=0.2)
-        d0 = tp2 + 0.45 - 3.6; poser(fx, cp, d0, 4.4, 4.4 + (retro - d0), -9, fi=1.2, fo=0.25)
+        coup(fx, "choc_metal", c2, -12, hi=4500, fo=0.3); coup(fx, "basse", c2, -9, hi=160, fo=0.2)
+        d0 = tp2 + 0.45 - 3.6; poser(fx, cp, d0, 4.4, 4.4 + (retro - d0), -15, fi=1.2, fo=0.25)
     # --- à la fin : une voiture arrive derrière et s'arrête
     if "arrive" in EV:
-        poser(fx, crete(bande(rec("voiture_arrive"), 120, 6000)), retro, 6.8, 9.7, -15, fi=0.15, fo=0.6)
+        poser(fx, crete(bande(rec("voiture_arrive"), 120, 6000)), retro, 6.8, 9.7, -19, fi=0.15, fo=0.6)
 
     vx = lire(VOIX, mono=True); vx = np.pad(vx[:N], (0, max(0, N - len(vx))))
     ducking(amb, fx, vx, amb_db=-6, fx_db=-5)

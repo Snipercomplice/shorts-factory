@@ -324,7 +324,7 @@ function camera(t) {
   } else if (t < C9) {     // 7. le plan du début, de l'autre côté : le choc rejoué, la voiture suit ses tirets, le camion passe
     const k = ss(TI2, TI2 + 1.5, t), p = mix3([7.6, 5.8, -14.0], [8.0, 6.4, -12.5], k), c = mix3([1.6, 0.3, -2.6], [1.2, 0.3, 1.6], k); setCam(p, c, 2500, 1040); CIBLE = c; FIN_SOL = [c[0], c[2], 9];
   } else {                 // 8. le long du flanc gauche, vers l'arrière : la roue droite, le raton qui regarde son rétroviseur, des phares qui s'arrêtent
-    const k = ss(C9, window.DUR, t); setCam([X0 - 2.23 + 0.10 * k, 1.30, Z0 + 1.88 - 0.10 * k], [X0 - 0.80, 1.15, Z0 - 0.76], 1500 + 60 * k, 1000); CIBLE = [X0 - 0.75, 1.2, Z0]; FIN_SOL = [X0 - 1, Z0 - 1, 8];
+    const k = ss(C9, window.DUR, t); setCam([X0 - 2.23 + 0.10 * k, 1.30, Z0 + 1.88 - 0.10 * k], [X0 - 0.645, 1.15, Z0 - 0.667], 1350 + 60 * k, 1000); CIBLE = [X0 - 0.75, 1.2, Z0]; FIN_SOL = [X0 - 1, Z0 - 1, 8];
   }
 }
 // ================= le ciel au ras du sol : des façades sombres, quelques fenêtres =================
