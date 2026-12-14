@@ -137,16 +137,17 @@ function extrude(po, prof, w, nom) {      // rend les faces visibles, prêtes à
 }
 function enveloppe(pts) { pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
   for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of pts.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return lo.slice(0, -1).concat(up.slice(0, -1)); }
+let PNEU_CLAIR = false;      // gros plan du plan 2 : pneu et jante plus clairs, pour que la roue qui braque se lise (juge séparé de l'export, 14/12)
 function roue(po, r, av, R, E, tour = 0) {      // un cylindre couché : le pneu, la jante tournée vers nous
   const del = av ? (po.del || 0) * Math.PI / 180 : 0, cd = Math.cos(del), sd = Math.sin(del), ctr = [r[0], R, r[1]];
   const pt = (sx, a, k = 1) => { const lx = sx * E / 2, ly = R * k * Math.sin(a), lz = R * k * Math.cos(a); return versMonde(po, ctr[0] + lx * cd + lz * sd, ctr[1] + ly, ctr[2] - lx * sd + lz * cd); };
   const N = 20, ext = [], int = []; for (let i = 0; i < N; i++) { ext.push(pt(Math.sign(r[0]), i / N * TAU)); int.push(pt(-Math.sign(r[0]), i / N * TAU)); }
   const pr = [...ext, ...int].map(Pv); if (pr.some(q => q.d < NEAR)) return; const h = enveloppe(pr.map(q => [q.x, q.y]));
-  g.fillStyle = '#171a21'; g.beginPath(); h.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
+  g.fillStyle = PNEU_CLAIR ? '#252a35' : '#171a21'; g.beginPath(); h.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
   const cW = versMonde(po, ctr[0], ctr[1], ctr[2]), axe = norm(sub(pt(1, 0), pt(-1, 0))), versCam = dot(axe, sub(CB.p, cW)) > 0, sgn = versCam ? 1 : -1;
   const fa = []; for (let i = 0; i < N; i++) fa.push(pt(sgn, i / N * TAU)); const cf = fa.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / N);
   const tracer = (k, col) => { g.fillStyle = col; g.beginPath(); fa.map(p => Pv(mix3(cf, p, k))).forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.closePath(); g.fill(); };
-  tracer(1, '#1b1f27'); tracer(0.64, '#3d4350'); tracer(0.56, '#59606e');
+  if (PNEU_CLAIR) { tracer(1, '#2e3440'); tracer(0.66, '#4a5160'); tracer(0.58, '#6d7586'); } else { tracer(1, '#1b1f27'); tracer(0.64, '#3d4350'); tracer(0.56, '#59606e'); }
   for (let k = 0; k < 5; k++) { const a = tour + k * TAU / 5, p0 = Pv(mix3(cf, pt(sgn, a - 0.16), 0.2)), p1 = Pv(mix3(cf, pt(sgn, a - 0.10), 0.56)), p2 = Pv(mix3(cf, pt(sgn, a + 0.10), 0.56)), p3 = Pv(mix3(cf, pt(sgn, a + 0.16), 0.2)); g.fillStyle = '#8a92a2'; g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(p1.x, p1.y); g.lineTo(p2.x, p2.y); g.lineTo(p3.x, p3.y); g.closePath(); g.fill(); }
   tracer(0.2, '#727a8a'); tracer(0.08, '#20242c');
 }
@@ -265,7 +266,7 @@ function poseCamion(t) { const z = spline(CAM_Z, t), x = spline(CAM_X, t), e = 0
 // les roues avant : braquées, puis redressées d'un coup (un petit rebond), puis tournées seulement quand la voiture part
 const delMoi = t => t < TDR ? DEL0 : t < C9 ? DEL0 * Math.exp(-(t - TDR) / 0.10) * Math.cos((t - TDR) * 15) : t < TGO ? 0 : -28 * ss(TGO, TGO + 0.7, t);
 function etatMoi(t) {
-  if (t < C6) { const s = sMoi(tauDe(t)); return { po: poseMoi(s), s }; }
+  if (t < C6) { const s = sMoi(tauDe(t)); return { po: poseMoi(s, t >= C1 && t < C3 ? DEL0 * ss(T.wheel - 0.10, T.wheel + 0.55, t) : DEL0), s }; }      // plan 2 : on le voit braquer en attendant, sur « wheel already turned »
   if (t < C8) { const s = SMAX * (1 - ss(TRW0, TRW1, t)); return { po: poseMoi(s, delMoi(t)), s }; }                    // retour en arrière le long de l'arc
   if (t < C9) { const u = t - TI2, s = u < 0 ? 0 : SMAX2 * (1 - Math.exp(-u / 0.42)); return { po: { x: X0, z: Z0 + s, psi: 0, del: 0, y: 0 }, s }; }      // le choc rejoué : tout droit
   const u = Math.max(0, t - TGO), s = 0.8 * u * u; return { po: poseMoi(s, delMoi(t)), s };
@@ -280,7 +281,7 @@ function roueAv(u, del, cote) { const d = del * Math.PI / 180; if (Math.abs(d) <
   const R = EMP / Math.tan(-d), th = u / R, xr = X0 - R * (1 - Math.cos(th)), zr = Z0 - 1.28 + R * Math.sin(th); return [xr + cote * 0.8 * Math.cos(th) - EMP * Math.sin(th), 0.02, zr + cote * 0.8 * Math.sin(th) + EMP * Math.cos(th)]; }
 let MOI = poseMoi(0), VEH = [], RAT = { worry: 0.7, lookX: null };
 function scene(t) {
-  const em = etatMoi(t), el = etatLui(t);
+  const em = etatMoi(t), el = etatLui(t); PNEU_CLAIR = t >= C1 && t < C3;
   const tau = tauDe(t); MOI = em.po; MOI.y = (t < C6 ? 0.03 * jolt(tau, 0, 1, 30, 7) : 0) + (t >= C8 && t < C9 ? 0.025 * jolt(t, TI2, 1, 30, 7) : 0);
   const moi = { po: MOI, spec: SPEC_MOI, ph: 1, stop: t < TGO ? 1 : 0, vis: true, s: em.s, dessin: voiture };
   const lui = { po: { x: X0 + 0.12, z: el.z, psi: el.psi, y: 0, del: 0 }, spec: SPEC_LUI, ph: el.ph, stop: 1, vis: el.vis, clign: el.clign, s: el.z, dessin: voiture };
@@ -323,7 +324,7 @@ function camera(t) {
     const p = mix3(mix3(CAM1[0], CAM1[1], k), CAM1[2], kk), c = mix3(mix3([1.5, 0.3, -2.9], CAM1[3], k), CAM1[4], kk), D = Math.hypot(p[0] - FINALE.x, p[2] - FINALE.z);
     setCam(p, c, 2600 + (CAM1[5] * D / 17 - 2600) * k, 1040); CIBLE = mix3(c, [FINALE.x, 0.5, FINALE.z], 0.6 * k); FIN_SOL = [FINALE.x * k + 1.5 * (1 - k), FINALE.z * k - 2.9 * (1 - k), 9];
   } else if (t < C3) {     // 2. retour avant le choc : le coin avant gauche, au ras du sol, le clignotant, la roue braquée, des phares qui grossissent derrière
-    const W = versMonde(ATTENTE, -0.80, 0.31, 1.28), N = versMonde(ATTENTE, -0.86, 0.68, 2.0), k = (t - C1) / (C3 - C1), c = add(mix3(N, W, 0.35 + 0.35 * k), [0, 0.1, 0]), an = (ATTENTE.psi - 34 + 6 * k) * Math.PI / 180, d = 3.5 - 0.5 * k; setCam([c[0] + Math.sin(an) * d, 0.58 - 0.06 * k, c[2] + Math.cos(an) * d], c, 1450); CIBLE = c; FIN_SOL = [c[0], c[2], 8];
+    const W = versMonde(ATTENTE, -0.80, 0.31, 1.28), N = versMonde(ATTENTE, -0.86, 0.68, 2.0), k = (t - C1) / (C3 - C1), c = add(mix3(N, W, 0.55 + 0.25 * k), [0, 0.12, 0]), an = (ATTENTE.psi - 36 + 6 * k) * Math.PI / 180, d = 3.0 - 0.4 * k; setCam([c[0] + Math.sin(an) * d, 0.58 - 0.06 * k, c[2] + Math.cos(an) * d], c, 1450); CIBLE = c; FIN_SOL = [c[0], c[2], 8];
   } else if (t < C4) {     // 3. dans l'axe de la voie d'en face : la voiture en travers, le camion arrive
     const k = (t - C3) / (C4 - C3); setCam([-1.2 - 0.5 * k, 3.6 - 0.3 * k, -23 + 2.0 * k], [-0.9 - 0.9 * k, 1.9, 12], 3000 + 300 * k, 1000); CIBLE = [-2, 0.8, 3]; FIN_SOL = [-1.5, 2, 9];
   } else if (t < C5) {     // 4. derrière la voiture, à droite : le camion passe devant le capot

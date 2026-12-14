@@ -1,0 +1,50 @@
+{
+  "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+  "date": "2026-12-13T23:58:40Z",
+  "fichiers": {
+    "Roues_droites_Instagram.mp4": "ab9012da864374fdd7bd812fef27e2f5331fb869f1495695ce38b8e870de4f55"
+  },
+  "verdicts": {
+    "R02": "au niveau",
+    "R29": {
+      "gagnants": [
+        "pince",
+        "garage",
+        "volant"
+      ],
+      "image": "en dessous",
+      "son": "au niveau",
+      "rythme": "au niveau"
+    },
+    "R29_raison_image": "second choc filmé en vrai sur l'hypothèse (grave de la v2, gardé par choix de h) et roue braquée illisible à 4,5-6 s (version v2 de la roue)"
+  },
+  "defauts": {
+    "graves": [
+      {
+        "instant": "≈24-27,5 s",
+        "defaut": "l'hypothèse « If somebody hits me now » est rendue comme un vrai second choc, dans le même rendu que le premier, puis « Nobody hit me tonight » : l'image contredit la phrase.",
+        "statut": "maintenu par choix de h, rapporté par le fil fabricant (« non la version d'avant etait meilleure, juste plus de peur au début », 00:14 Bruxelles) ; non levé à mes yeux, la sortie le passe outre sur décision de h"
+      }
+    ],
+    "mineurs": [
+      "4,5-6,0 s : roue braquée illisible : la roue avant proche est une tache sombre avant et après « wheel already turned » (roue de la v2). La roue de la v3 (jante puis bande de roulement, 5,1-5,7 s) se lisait ; la reprendre ne touche ni au second choc ni à l'ouverture voulus par h.",
+      "30,3-34,2 s : carte de fin noire presque fixe pendant ≈4 s (clin d'œil à 32 s seulement) ; la phrase « Send this to someone who waits with their wheels turned » n'a pas de sous-titre : perdue pour qui regarde sans le son.",
+      "4,0-4,5 s : passage du camion (blanc) au gros plan sans marque de retour en arrière (choix de la v2).",
+      "14,5-15,5 s (environ, décalé par la nouvelle ouverture) : rotation de la vue du dessus, une seconde de flottement.",
+      "« I watched the mirror anyway » sans rétroviseur net.",
+      "Deux formules plus fortes que « could be pushed » (« goes where its front wheels point », « roll ahead in my own lane ») : à nuancer en description."
+    ]
+  },
+  "points_forts": [
+    "0-4 s : la nouvelle ouverture fait peur d'un coup d'œil (choc, caméra jetée vers la voie d'en face, camion plein phares, coupe au blanc).",
+    "Vue du dessus (tirets, contour pointillé) : la raison du geste se comprend.",
+    "Humour adulte discret (« never loved a horn that much »)."
+  ],
+  "controle": {
+    "lien": "empreinte du reçu essais/roues_droites/verrou_export.json (branche claude/reel-roues-droites), non recalculée sur la copie partagée",
+    "copie_jugee": "/mnt/project-files/relectures/en_ep149/Roues_droites_Instagram.mp4 (octets 64066368…, flux décodés MD5 vidéo c6d3ae15320a923009b5ac9643da868b, audio a7ef8b34cf4f9b0a5bf50075573c21af : égaux aux valeurs annoncées ; en -c copy les MD5 diffèrent, méthode non comparable)",
+    "mesures": "34,22 s, 1026 images, -14,6 LUFS, crête -2,8 dBFS, 0 bord noir sur toutes les images",
+    "sources": "sources.md lu pour la v2 (commit efe0b10) : geste conforme aux trois manuels",
+    "limite": "son non jugé à l'oreille ; planche à 2 i/s sur tout le film, gros plans sur 4,6 et 5,8 s ; gagnants comparés de mémoire ; heure lue à l'horloge"
+  }
+}
