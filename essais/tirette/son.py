@@ -58,11 +58,11 @@ def main():
     coup(fx, "swoosh", 0.02, -13, lo=300, dur=1.3, fo=0.5)
     # --- la queue de poisson : celui de devant klaxonne
     poser(fx, pa, max(tete, e("frein") - sommet(pa) + 0.25), sommet(pa) - 0.9, sommet(pa) + 0.5, -12, fi=0.3, fo=0.3, vitesse=0.9)
-    coup(fx, "klaxon", e("klaxon_tete"), -6, dur=0.55, fo=0.1); coup(fx, "klaxon", e("klaxon_tete") + 0.62, -9, dur=0.3, fo=0.1)
+    coup(fx, "klaxon", e("klaxon_tete"), -11, dur=0.5, fo=0.1); coup(fx, "klaxon", e("klaxon_tete") + 0.75, -12, dur=0.3, fo=0.1)
     # --- la nuit passe ; le lendemain, le déboîtement, puis ceux qui restent bloqués derrière
     coup(fx, "transition", nuit - 0.05, -10, fo=0.4)
     coup(fx, "accent", e("deboite"), -17, dur=0.7, fo=0.3)
-    coup(fx, "klaxon_camion", e("klaxon0"), -8, fo=0.15); coup(fx, "klaxon_double", e("klaxon1"), -12, fo=0.15); coup(fx, "klaxon_petit", e("klaxon2"), -13, fo=0.12)
+    coup(fx, "klaxon_camion", e("klaxon0"), -12, fo=0.15); coup(fx, "klaxon_double", e("klaxon1"), -14, fo=0.15); coup(fx, "klaxon_petit", e("klaxon2"), -15, fo=0.12)
     for dt, nom, g in [(0.45, "klaxon_camion", -17), (1.25, "klaxon_double", -20), (1.85, "klaxon_petit", -21)]:      # dans la voiture, vitres fermées : les mêmes, étouffés
         if content + dt < pan1 - 0.3: coup(fx, nom, content + dt, g, hi=1300, fo=0.15)
     coup(fx, "glisse", pan1 - 0.04, -17, fo=0.2); coup(fx, "glisse", pan2 - 0.04, -17, fo=0.2)

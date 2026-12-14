@@ -101,7 +101,7 @@ function arbres() {      // des deux côtés, pour que la vitesse se sente
   const cz = CB.p[2], L = [], k0 = Math.floor((cz - 80) / 19), k1 = Math.ceil((cz + 480) / 19);
   for (let k = k0; k <= k1; k++) for (const cote of [-1, 1]) { const x = cote > 0 ? 19 + 34 * rnd2(k, 3) : -24 - 34 * rnd2(k, 4), z = k * 19 + 12 * rnd2(k, 5 + cote), h = 5 + 4 * rnd2(k, 7 + cote), r = 2.4 + 2 * rnd2(k, 9 + cote); L.push({ x, z, h, r, k }); }
   return L; }
-function arbre(a) { const b = P3(a.x, 0, a.z), h = P3(a.x, a.h, a.z); if (b.d < 2 || b.d > 520) return; const R = a.r * b.s, fa = cl((520 - b.d) / 120, 0, 1);
+function arbre(a) { const b = P3(a.x, 0, a.z), h = P3(a.x, a.h, a.z); if (b.d < 2 || b.d > 520 || (CB.F > 2000 && b.d < 70)) return; const R = a.r * b.s, fa = cl((520 - b.d) / 120, 0, 1);
   g.save(); g.globalAlpha = fa; g.strokeStyle = ton('#5a4633', [0, 0, -1]); g.lineWidth = Math.max(1, 0.35 * b.s); g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(h.x, h.y + R * 0.4); g.stroke();
   const sx = LUM.sol[0] > 0 ? 1 : -1; g.fillStyle = ton('#3f6a34', [0, 0.2, -1], 0.8); g.beginPath(); g.arc(h.x, h.y, R, 0, TAU); g.arc(h.x - R * 0.7, h.y + R * 0.5, R * 0.75, 0, TAU); g.arc(h.x + R * 0.7, h.y + R * 0.45, R * 0.8, 0, TAU); g.fill();
   g.fillStyle = ton('#6f9a48', [sx * 0.7, 0.7, 0]); g.beginPath(); g.arc(h.x + sx * R * 0.25, h.y - R * 0.22, R * 0.72, 0, TAU); g.arc(h.x + sx * R * 0.75, h.y + R * 0.3, R * 0.5, 0, TAU); g.fill(); g.restore(); }
@@ -174,7 +174,7 @@ function ratonDans(vit, po, t, interieur = '#1b222d') {      // la tête du rato
   if (!path3(vit)) return; const q = Pv(versMonde(po, -0.40, 1.16, 0.02)); if (q.d < NEAR) return;
   g.save(); g.clip(); g.fillStyle = interieur; g.fillRect(0, 0, 1080, 1920); const k = q.s * 0.45 / 208; g.translate(q.x, q.y); g.scale(k, k);
   g.fillStyle = '#3a4250'; g.beginPath(); g.roundRect(-92, -128, 184, 470, 56); g.fill();      // le dossier du siège
-  raccoon(t, { baseX: 0, headDy: 175, lookY: 0, ...RAT });
+  raccoon(t, { baseX: 0, headDy: 175, lookY: 0, ...RAT });      // RAT peut porter son propre headDy
   if (PATTE > 0.01) { g.save(); g.translate(150, 120 - 150 * PATTE); g.rotate(0.35 * Math.sin(t * 11) * PATTE); paw(0, -60, [-10, 160]); g.restore(); }
   g.setTransform(1, 0, 0, 1, 0, 0); const a = Pv(vit[1]), c = Pv(vit[3] || vit[2]); g.fillStyle = lin(a.x, a.y, c.x, c.y, [[0, 'rgba(200,225,255,0.26)'], [0.35, 'rgba(200,225,255,0.04)'], [1, 'rgba(200,225,255,0.14)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
 function ombreVoiture(v) { const Ty = TYPES[v.spec.type], po = v.po, zs = Ty.bas.map(p => p[0]), z0 = Math.min(...zs), z1 = Math.max(...zs), hz = Ty.haut.map(p => p[0]), d1 = decale(1.0), d2 = decale(Ty.h), pts = [];
@@ -226,13 +226,13 @@ const ZC0 = ZMOI1 - 7.5, zCam1 = t => ZC0 + 6 * t + 12 * t * t, zLui1 = t => zCa
 const ZM0 = -248, VM = 1.6, zMoi = t => ZM0 + VM * (t - C3);      // le matin : la file avance au pas
 const xMoi = t => VD - VD * ss(T.took - 0.45, T.took + 0.80, t);
 const ARR = [T.nobody - 0.62, T.nobody + 0.22, T.nobody + 0.95, T.nobody + 1.9], SPEC_ARR = [{ type: 'pickup', col: '#3f6fae' }, { type: 'suv', col: '#8d949e' }, { type: 'van', col: '#e9eaec' }, { type: 'berline', col: '#465064' }];
-const ZS1 = zMoi(T.use) + 8.2, ZS2 = zMoi(T.take + 0.4) + 7.6, XS = -5.25;
+const ZS1 = zMoi(T.use) + 8.7, ZS2 = ZS1 + 42, XS = -5.25;
 // la fermeture éclair (plan 7) : la voiture i passe le bout du rétrécissement (Z = 0) quand PHI = i ; pairs à gauche, impairs à droite
-const TZIP0 = T.makes - 0.10, TZIP1 = T.shorter + 0.05, NT0 = 15, PZ = 3.0, PHIZ = 8, PHIF = PHIZ + 0.4 * NT0;
+const TZIP0 = T.makes - 0.10, TZIP1 = T.shorter + 0.05, NT0 = 12, PZ = 3.0, PHIZ = 8, PHIF = PHIZ + 0.4 * NT0;
 const phi7 = t => kf(t, [[C7, 0, 'lin'], [TZIP0, PHIZ, 'lin'], [TZIP1, PHIF, 'io'], [C8, PHIF + 0.6, 'lin']].map((k, i, K) => i === 1 ? [k[0], k[1], 'lin'] : k));
 const MORPH = t => ss(T.like - 0.10, T.zipper + 0.30, t);
-const xFile = (i, z) => (i & 1) ? VD : VG + (VD - VG) * ss(-15.5, -2, z);
-function flux(i, PHI, m = 0) { const p = PHI - i, zc = p >= -3 ? p * 7.6 : -22.8 + (p + 3) * 3.8, z = zc + (p * PZ - zc) * m, x = xFile(i, z), x2 = xFile(i, z + 0.6); return { x, z, psi: Math.atan2(x2 - x, 0.6) * 180 / Math.PI }; }
+const xFile = (i, z) => (i & 1) ? VD : VG + (VD - VG) * ss(-22, -1.5, z);
+function flux(i, PHI, m = 0) { const p = PHI - i, zc = p >= -3 ? p * 7.6 : -22.8 + (p + 3) * 3.8, z = zc + (p * PZ - zc) * m, x = xFile(i, zc), x2 = xFile(i, zc + 0.6); return { x, z, psi: Math.atan2(x2 - x, 0.6) * 180 / Math.PI }; }
 // plan 8 : chacun son tour
 const T8A = T.he - 0.30, zLui8 = t => -12.8 + kf(t, [[C8, -2.0, 'lin'], [C8 + 0.8, 0, 'out'], [T8A, 0, 'lin'], [T8A + 0.9, 4.5, 'in'], [T8A + 3.2, 27, 'lin']]), zMoi8 = t => -12.6 + kf(t, [[C8, -1.9, 'lin'], [C8 + 0.7, 0, 'out'], [T8A + 1.3, 0, 'lin'], [T8A + 3.6, 9, 'io']]);
 const xLui8 = z => VG + (VD - VG) * ss(-10.5, 0.5, z), T8B = T8A + 0.12;
@@ -251,7 +251,7 @@ function scene(t) {
       if (Math.abs(z - CB.p[2]) > 440) continue; V_({ x: VD, z, psi: 0 }, k === KMOI ? SPEC_MOI : specDe(k, 11), { stop: PLAN === '1b' && k === 0 ? (t > C1 + 0.5 ? 1 : 0) : 1, ph: PLAN === '1b' && k === 0 && t > C1 + 0.72 && (t - C1 - 0.72) % 0.3 < 0.17 ? 1 : 0 }); }
     if (PLAN === '1b') for (let k = 0; k < 9; k++) V_({ x: VD, z: -1 + 11 * k + 8 * (t - C1), psi: 0 }, specDe(k, 23), { s: 8 * t });
     if (zl < 9000) { const x = PLAN === '1b' ? VG + (VD - VG) * ss(-21.5, -12.5, zl) : VG, x2 = PLAN === '1b' ? VG + (VD - VG) * ss(-21.5, -12.5, zl + 0.6) : VG; V_({ x, z: zl, psi: Math.atan2(x2 - x, 0.6) * 180 / Math.PI }, SPEC_LUI, { s: zl, stop: PLAN === '1b' && t > C1 + 0.42 ? 1 : 0 }); }
-    RAT = PLAN === '2' ? { mouth: 'flat', brow: 0.85, eyeO: kf(t, [[C2, 1.0], [C2 + 0.5, 0.78]]), pupil: 0.9, lookX: kf(t, [[C2, -10], [C2 + 0.9, -10], [C2 + 1.3, -2]]), ears: -0.34, tilt: -0.04 } : { mouth: 'flat', brow: 0.4, lookX: -6, ears: -0.1 };
+    RAT = PLAN === '2' ? { mouth: 'flat', brow: kf(t, [[C2, 0.3], [C2 + 0.35, 0.9]]), eyes: t > C2 + 1.12 && t < C2 + 1.42 ? 'closed' : 'open', eyeO: kf(t, [[C2, 1.15], [C2 + 0.45, 0.8]]), pupil: 0.9, lookX: kf(t, [[C2, 2], [C2 + 0.3, -11], [C2 + 1.05, -11], [C2 + 1.5, 0]]), ears: kf(t, [[C2, 0.05], [C2 + 0.4, -0.38]]), tilt: kf(t, [[C2, 0.0], [C2 + 0.4, -0.06], [C2 + 1.1, -0.06], [C2 + 1.5, 0.03]]), headDx: kf(t, [[C2, 0], [C2 + 0.35, -14], [C2 + 1.1, -14], [C2 + 1.5, 0]]) } : { mouth: 'flat', brow: 0.4, lookX: -6, ears: -0.1 };
     return; }
   // ---- le lendemain matin
   PLAN = t < C4 ? '3' : t < C5 ? '4' : t < C5B ? '5a' : t < C6 ? '5b' : t < C7 ? '6' : t < C8 ? '7' : '8';
@@ -274,12 +274,13 @@ function scene(t) {
     for (let k = -12; k < 80; k++) { if (k === 0) continue; const z = zm + PAS * k; if (z > -6) continue; V_({ x: VD, z, psi: 0 }, specDe(k + 200, 13), { s: z, stop: (Math.floor(t * 0.7 + k * 0.37) % 3 === 0) ? 1 : 0, a: jour }); }
     for (let k = 0; k < 8; k++) V_({ x: VD, z: 4 + 10 * k + ((7 * t) % 10), psi: 0 }, specDe(k, 23), { s: 7 * t, a: jour });
     if (PLAN !== '5a' && PLAN !== '5b') V_({ x: xm, z: zm, psi: cl((xm2 - xm) * 80, -13, 13) }, SPEC_MOI, { s: zm, a: jour, raye: PLAN === '6' ? ss(T.closing - 0.05, T.closing + 0.35, t) : 0 });
-    ARR.forEach((ta, j) => { const z = zm - 6.9 - PAS * j - 9 * Math.pow(Math.max(0, ta - t), 1.6); if (zm - z > 400) return; V_({ x: VG, z, psi: 0 }, SPEC_ARR[j], { s: z, stop: t > ta - 1.1 ? 1 : 0, ph: j === 0 && t > ta + 0.12 && t < ta + 0.9 && (t - ta) % 0.26 < 0.14 ? 1 : 0, a: jour }); });
-    for (let j = 4; j < 16; j++) { const ta = ARR[3] + 0.8 * (j - 3), z = zm - 6.9 - PAS * j - 9 * Math.pow(Math.max(0, ta - t), 1.6); if (zm - z < 400) V_({ x: VG, z, psi: 0 }, specDe(j, 71), { s: z, stop: 1, a: jour }); }
+    const POV5 = PLAN === '5a' || PLAN === '5b';
+    if (!POV5) ARR.forEach((ta, j) => { const z = zm - 6.9 - PAS * j - 9 * Math.pow(Math.max(0, ta - t), 1.6); if (zm - z > 400) return; V_({ x: VG, z, psi: 0 }, SPEC_ARR[j], { s: z, stop: t > ta - 1.1 ? 1 : 0, ph: j === 0 && ((t > ta + 0.12 && t < ta + 0.9 && (t - ta) % 0.26 < 0.14) || (PLAN === '4' && t < T.For + 0.3 && (t - C4) % 0.62 < 0.2)) ? 1 : 0, a: jour }); });
+    if (!POV5) for (let j = 4; j < 16; j++) { const ta = ARR[3] + 0.8 * (j - 3), z = zm - 6.9 - PAS * j - 9 * Math.pow(Math.max(0, ta - t), 1.6); if (zm - z < 400) V_({ x: VG, z, psi: 0 }, specDe(j, 71), { s: z, stop: 1, a: jour }); }
   }
   if (PLAN !== '5b' && PLAN !== '6') OBJ.push({ k: 'panneau', x: XS, z: ZS1, w: 2.8, h: 1.5, y0: 1.55, lignes: ['USE BOTH LANES', 'DURING BACKUPS'], taille: 30 });
-  if (PLAN !== '5a' && PLAN !== '6') OBJ.push({ k: 'panneau', x: XS, z: PLAN === '5b' ? ZS2 : ZS1 + 42, w: 2.8, h: 1.5, y0: 1.55, lignes: ['TAKE TURNS', 'AT MERGE'], taille: 46 });
-  if (PLAN === '4') RAT = { mouth: t < T.For + 0.75 ? 'smile' : 'flat', eyeO: kf(t, [[C4, 0.66], [T.For + 0.5, 0.66], [T.For + 0.95, 1.08]]), pupil: 1.0, brow: 0.15, lookX: kf(t, [[C4, -2], [C4 + 0.7, -7], [T.For + 0.35, -7], [T.For + 0.85, 9]]), lookY: kf(t, [[T.For + 0.35, 0], [T.For + 0.85, -3]]), ears: 0.12, tilt: kf(t, [[C4, -0.07], [T.For + 0.5, -0.07], [T.For + 0.9, 0.03]]), browUp: kf(t, [[T.For + 0.5, 0], [T.For + 1.0, 0.9]]) };
+  if (PLAN !== '5a' && PLAN !== '6') OBJ.push({ k: 'panneau', x: XS, z: ZS2, w: 2.8, h: 1.5, y0: 1.55, lignes: ['TAKE TURNS', 'AT MERGE'], taille: 46 });
+  if (PLAN === '4') RAT = { mouth: t < T.For + 0.75 ? 'smile' : 'flat', eyes: t > C4 + 0.35 && t < T.For + 0.45 ? 'closed' : 'open', headDx: t < T.For + 0.45 ? 9 * Math.sin((t - C4) * 7.5) : 0, headDy: 175 + (t < T.For + 0.45 ? 5 * Math.abs(Math.sin((t - C4) * 7.5)) : 0), eyeO: kf(t, [[C4, 0.66], [T.For + 0.5, 0.66], [T.For + 0.95, 1.08]]), pupil: 1.0, brow: 0.15, lookX: kf(t, [[C4, -2], [C4 + 0.7, -7], [T.For + 0.35, -7], [T.For + 0.85, 9]]), lookY: kf(t, [[T.For + 0.35, 0], [T.For + 0.85, -3]]), ears: 0.12, tilt: kf(t, [[C4, -0.07], [T.For + 0.5, -0.07], [T.For + 0.9, 0.03]]), browUp: kf(t, [[T.For + 0.5, 0], [T.For + 1.0, 0.9]]) };
   if (PLAN === '6') { RAT = { mouth: 'o', mouthO: 0.7, eyeO: 1.28, pupil: 0.74, lookX: -9, ears: -0.42, worry: 0.8 };
     BALAI = { z0: zm + 3.5, z1: zm + 3.5 + (-46 - zm - 3.5) * ss(T.half - 0.35, T.road + 0.25, t), a: ss(T.half - 0.35, T.half - 0.05, t) }; HACH = ss(T.closing - 0.05, T.closing + 0.4, t);
     for (let k = 0; k < 5; k++) { const u = (t - (T.closing + 0.02 + 0.11 * k)) / 0.3; if (u > 0) FANT.push({ x: -3.5 + 2.3 * k / 4, z: zm - 6.5 + 8.6 * k / 4, k: rebond(u) }); } }
@@ -292,14 +293,14 @@ function camera(t) {
   else if (PLAN === '1b') { const u = (t - C1) / (C2 - C1); setCam([4.9 - 0.3 * u, 5.4 - 0.2 * u, -8.2 - 0.8 * u], [1.1, 0.6, -19.5], 1750 + 120 * u, 1000); const j = jolt(t, C1 + 0.72, 9, 34, 7); SHK.x = j; SHK.y = j * 0.6; }
   else if (PLAN === '2') { const u = (t - C2) / (C3 - C2), e = 1 - Math.pow(1 - u, 2); setCam([VD - 4.3 + 0.3 * e, 1.42, ZMOI1 + 1.9 - 0.15 * e], [VD - 0.55, 1.20, ZMOI1 + 0.06], 3300 + 380 * e, 900); }
   else if (PLAN === '3') { const zm = zMoi(t), k = ss(T.nobody - 0.9, C4, t); setCam([0.6 - 0.4 * k, 7.4 + 6.2 * k, zm - 15.5 - 12.5 * k], [0.1, 0.6, zm + 13 - 7 * k], 1260, 560); }
-  else if (PLAN === '4') { const zm = zMoi(t), u = (t - C4) / (C5 - C4); setCam([0.5 - 0.25 * u, 1.74, zm + 6.0 - 0.4 * u], [-0.36, 1.24, zm + 0.3], 2900 + 380 * u, 1040); }
+  else if (PLAN === '4') { const zm = zMoi(t), u = (t - C4) / (C5 - C4); setCam([0.5 - 0.3 * u, 1.74, zm + 6.0 - 0.5 * u], [-0.36, 1.24, zm + 0.3], 2800 + 1000 * u * u, 1040); }
   else if (PLAN === '5a' || PLAN === '5b') { const zm = zMoi(t), zs = PLAN === '5a' ? ZS1 : ZS2, t0 = PLAN === '5a' ? C5 : C5B, t1 = PLAN === '5a' ? C5B : C6, u = (t - t0) / (t1 - t0), e = 1 - Math.pow(1 - u, 2);
-    setCam([-0.42, 1.24, zm + 0.3], [XS + 0.75 - 0.6 * e, 2.0 + 0.2 * e, zs], (PLAN === '5a' ? 2050 : 2300) + 520 * e, 800); }
+    setCam([-0.42, 1.24, zs - 8.4 - (PLAN === '5a' ? 26 : 13) * Math.pow(1 - u, 2.6)], [XS + 0.75 - 0.6 * e, 2.0 + 0.2 * e, zs], (PLAN === '5a' ? 2050 : 2300) + 520 * e, 800); }
   else if (PLAN === '6') { const zm = zMoi(t), K0 = [C6, C6 + 0.50, C6 + 1.05, T.half - 0.05, T.closing - 0.30, C7 - 0.30];
-    const p = kf3(t, [[K0[0], [-3.3, 1.44, zm + 1.7]], [K0[1], [-3.5, 1.5, zm + 1.6]], [K0[2], [-5.2, 6.5, zm - 6]], [K0[3], [-1.7, 12.5, zm - 17]], [K0[4], [-1.7, 13, zm - 17.5]], [K0[5], [-1.0, 10.5, zm - 13]]]);
-    const tg = kf3(t, [[K0[0], [-0.45, 1.2, zm + 0.05]], [K0[1], [-0.45, 1.2, zm + 0.05]], [K0[2], [-0.5, 0.8, zm + 6]], [K0[3], [-1.3, 0, zm + 40]], [K0[4], [-1.3, 0, zm + 40]], [K0[5], [-0.9, 0.4, zm + 6]]]);
+    const p = kf3(t, [[K0[0], [-3.3, 1.44, zm + 1.7]], [K0[1], [-3.5, 1.5, zm + 1.6]], [K0[2], [-5.2, 6.5, zm - 6]], [K0[3], [-1.7, 12.5, zm - 17]], [K0[4], [-1.7, 11.5, zm - 12]], [K0[5], [-1.0, 10.5, zm - 13]]]);
+    const tg = kf3(t, [[K0[0], [-0.45, 1.2, zm + 0.05]], [K0[1], [-0.45, 1.2, zm + 0.05]], [K0[2], [-0.5, 0.8, zm + 6]], [K0[3], [-1.3, 0, zm + 40]], [K0[4], [-1.3, 0, zm + 44]], [K0[5], [-0.9, 0.4, zm + 6]]]);
     setCam(p, tg, kf(t, [[K0[0], 3300], [K0[1], 3300], [K0[2], 1500], [K0[3], 1350], [K0[4], 1350], [K0[5], 1320]]), kf(t, [[K0[0], 900], [K0[2], 900], [K0[3], 640], [K0[4], 640], [K0[5], 720]])); }
-  else if (PLAN === '7') { const m = MORPH(t), k = ss(TZIP0 - 0.5, TZIP0 + 0.5, t), H = 14.5 + 7.5 * m + 20 * k, cz = -5 - 3 * m - 9 * k, cx = 0.5 * (1 - m); setCam([cx, H, cz - 0.02 * H], [cx, 0, cz], 1200); }
+  else if (PLAN === '7') { const m = MORPH(t), k = ss(TZIP0 - 0.5, TZIP0 + 0.5, t), H = 15.5 + 4.5 * m + 10 * k, cz = -6 - 2 * m - 6 * k, cx = 0.5 * (1 - m); setCam([cx, H, cz - 0.02 * H], [cx, 0, cz], 1200); }
   else if (t < T8B) { const u = (t - C8) / (T8B - C8), zm = zMoi8(t); setCam([VD - 3.75, 1.36, zm + 1.25], [VD - 0.55, 1.20, zm + 0.06], 2500 + 220 * u, 860); }
   else { const u = (t - T8B) / (TCART + 0.4 - T8B), zm = zMoi8(t); setCam([3.6 - 0.5 * u, 5.0 + 0.4 * u, zm - 9.5], [0.7, 0.7, zm + 11], 1500, 600); }
 }
@@ -339,10 +340,10 @@ function curseur(m, zs, t) {      // le curseur de la fermeture, à l'endroit o�
   g.fillStyle = '#2c4873'; g.beginPath(); g.roundRect(-0.55 * s, 5.6 * s, 1.1 * s, 2.7 * s, 0.5 * s); g.fill(); g.restore(); }
 function jauge(t, zs, zq0) {      // « up to forty percent shorter » : la longueur d'avant en pointillé, celle d'après en plein, le chiffre qui monte
   const a = ss(TZIP0 - 0.3, TZIP0 + 0.1, t); if (a < 0.01 || window.NOTXT) return; const PHI = phi7(t), pc = cl((PHI - PHIZ) / (PHIF - PHIZ), 0, 1) * 40, zA = -PZ * NT0 - 2, zB = -PZ * (NT0 - (PHI - PHIZ)) - 2;
-  const x = -8.6, p0 = P3(x, 0, 0), pA = P3(x, 0, zA), pB = P3(x, 0, Math.min(-1, zB)), s = p0.s; g.save(); g.globalAlpha = a; g.lineCap = 'round';
+  const x = -7.6, p0 = P3(x, 0, 0), pA = P3(x, 0, zA), pB = P3(x, 0, Math.min(-1, zB)), s = p0.s; g.save(); g.globalAlpha = a; g.lineCap = 'round';
   g.strokeStyle = 'rgba(244,239,226,0.55)'; g.lineWidth = 0.28 * s; g.setLineDash([0.9 * s, 0.9 * s]); g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(pA.x, pA.y); g.stroke(); g.setLineDash([]);
   g.strokeStyle = '#ff8a1f'; g.lineWidth = 0.62 * s; g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(pB.x, pB.y); g.stroke(); for (const p of [p0, pB]) { g.beginPath(); g.moveTo(p.x - 1.1 * s, p.y); g.lineTo(p.x + 1.1 * s, p.y); g.stroke(); }
-  g.font = '900 150px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const tx = '−' + Math.round(pc) + '%', X = 830, Y = 640; if (pc < 0.5) { g.restore(); return; } g.lineWidth = 18; g.strokeStyle = 'rgba(10,18,40,0.9)'; g.lineJoin = 'round'; g.strokeText(tx, X, Y); g.fillStyle = '#ffa62b'; g.fillText(tx, X, Y);
+  g.font = '900 150px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const tx = '−' + Math.round(pc) + '%', X = 850, Y = 560; if (pc < 0.5) { g.restore(); return; } g.lineWidth = 18; g.strokeStyle = 'rgba(10,18,40,0.9)'; g.lineJoin = 'round'; g.strokeText(tx, X, Y); g.fillStyle = '#ffa62b'; g.fillText(tx, X, Y);
   g.font = '800 40px Inter, Arial, sans-serif'; g.lineWidth = 9; g.strokeText('Minnesota DOT', X, Y + 108); g.fillStyle = '#f4efe2'; g.fillText('Minnesota DOT', X, Y + 108); g.restore(); }
 
 // ================= vu du siège : le capot, le tableau de bord, les pattes sur le volant =================

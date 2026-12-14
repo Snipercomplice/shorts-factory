@@ -1,4 +1,4 @@
-# Contrôle · « la tirette » (en_ep150_zippermerge) · v1 du 15/12/2026
+# Contrôle · « la tirette » (en_ep150_zippermerge) · v2 du 15/12/2026
 
 Fil fabricant : Produire trois Reels faits main captivants
 
@@ -23,3 +23,5 @@ Procédés : geste du quotidien qui rate, au « je », dès la première phrase 
 - Aucun juge séparé des images ni de la voix (mode fait main). Le film est jugé par un fil séparé avant la sortie.
 - Le film ne porte pas le repère de série dessiné.
 - Claude n'entend pas le mix : l'oreille de h juge la voix et les sons.
+- v2 (15/12 00:21 Bruxelles), montrée à h : `/mnt/project-files/videos/tirette/Tirette_v2.mp4`, 34,09 s, SHA-256 0f4fb15c1dec6c8a…. Mesure du mix (`tools/ecoute_mix.py`) : −14,1 LUFS, crête vraie −2,8 dBTP, fond à −15,8 dB sous la voix, 0 bloquant, 1 point à revoir (le klaxon de la voiture de tête à 2 s, posé dans la respiration entre « front. » et « And »).
+- Défauts connus de la v2 : dans la vue du dessus (21 à 23 s) les voitures qui se rabattent tournent encore un peu trop ; la ligne « Minnesota's highway department says » s'affiche en petit.
