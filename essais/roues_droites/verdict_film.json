@@ -1,0 +1,43 @@
+{
+  "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+  "date": "2026-12-14T17:49:40Z",
+  "fichiers": {
+    "Roues_droites_Instagram_v7.mp4": "7a146961f062ec9fdd9b5e32eb2c1991422fd8750c9749ab0b6b6394d2f8a281"
+  },
+  "verdicts": {
+    "R02": "au niveau",
+    "R29": {
+      "gagnants": [
+        "pince",
+        "garage",
+        "volant"
+      ],
+      "image": "au niveau",
+      "son": "au niveau",
+      "rythme": "au niveau"
+    }
+  },
+  "defauts": {
+    "graves": [],
+    "leve_depuis_v6": [
+      "23,75-27,39 s : le choc rejoué est en image froide et délavée (bleu, vignette), net contraste avec le reste chaud ; il se lit comme un « et si » pendant « If somebody hits me now », et le retour aux couleurs chaudes à 27,6 s porte « Nobody hit me tonight » sans contradiction.",
+      "4,25-7,5 s : la roue avant proche montre sa jante à « Blinker on » (4,6-5,3 s) puis sa bande de roulement claire, de biais, à « wheel already turned » (5,8 s) : le geste fautif se lit à taille téléphone."
+    ],
+    "mineurs": [
+      "30,3-34,2 s : carte de fin noire presque fixe pendant ≈4 s (clin d'œil vers 32 s) ; « Send this to someone who waits with their wheels turned » sans sous-titre, perdu pour qui regarde sans le son.",
+      "4,0-4,5 s : passage du camion (blanc) au gros plan sans marque de retour en arrière.",
+      "Vue du dessus : rotation d'environ une seconde de flottement à l'entrée.",
+      "« I watched the mirror anyway » sans rétroviseur net.",
+      "Deux formules plus fortes que « could be pushed » (« goes where its front wheels point », « roll ahead in my own lane ») : à nuancer en description."
+    ]
+  },
+  "controle": {
+    "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+    "copie_jugee": "/mnt/project-files/relectures/en_ep149/Roues_droites_Instagram_v7.mp4 (octets d3603b79…, flux décodés MD5 vidéo 30a68d325cc62c35b0bc5f532ad38127, audio a7ef8b34cf4f9b0a5bf50075573c21af : égaux aux valeurs annoncées ; son identique à l'export v6)",
+    "mesures": "34,22 s, 1026 images, -14,6 LUFS, crête -2,8 dBFS, 0 bord noir sur toutes les images",
+    "revu": "images à 4,6 / 5,3 / 5,8 / 6,6 / 23,0 / 23,9 / 24,6 / 25,3 / 26,0 / 26,7 / 27,3 / 27,6 s et gros plan de la roue à 5,8 s ; le reste annoncé identique à l'export v6 jugé (non recomparé image par image)",
+    "sources": "sources.md lu pour la v2 (commit efe0b10) : geste conforme aux trois manuels",
+    "remplace": "verdict de l'export v6 (23:58:40Z le 13/12), archivé dans verdict_film_v6.json",
+    "limite": "son non jugé à l'oreille ; gagnants comparés de mémoire ; heure lue à l'horloge"
+  }
+}
