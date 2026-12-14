@@ -405,6 +405,14 @@ function carton(t) {
   g.restore();
 }
 
+// « If somebody hits me now » : le choc rejoué est une hypothèse. Il reste filmé (choix de h, 14/12 00:14), mais dans une image froide et délavée, bordée d'ombre, comme un « et si » (juge séparé de l'export, 14/12) ; l'orange des tirets et du clignotant garde un peu de sa couleur.
+function etSi(t) {
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'saturation'; g.globalAlpha = 0.80; g.fillStyle = '#7f7f7f'; g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'soft-light'; g.globalAlpha = 0.62; g.fillStyle = '#4f86ff'; g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.07; g.fillStyle = '#9fc0ff'; g.fillRect(0, 0, 1080, 1920);
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = rad(540, 900, 430, 1150, [[0, 'rgba(6,12,30,0)'], [1, 'rgba(6,12,30,0.62)']]); g.fillRect(0, 0, 1080, 1920); g.restore();
+}
+
 window.draw = function (t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; noShadow();
   scene(t); eclairerSol(t); HALOS = [];
@@ -417,6 +425,7 @@ window.draw = function (t) {
   const tau = tauDe(t); if (t < C6) eclats(tau, 0, [X0 - 0.1, 0.7, Z0 - 2.1], t < C1 ? 90 : 46, t < C1 ? 1.35 : 1, i => i % 3 ? 'rgba(255,90,60,1)' : 'rgba(255,240,220,1)');
   if (t < C6 && tau > 0 && tau < 1.2) { const a = tau; for (let i = 0; i < 8; i++) brume([X0 + (rnd2(i, 71) - 0.5) * 1.8, 0.3 + 0.9 * a * rnd2(i, 72), Z0 - 2.1 + (rnd2(i, 73) - 0.5) * 1.2], 0.8 + 1.6 * a, 0.16 * (1 - a / 1.2)); }
   pluie(horloge(t));
+  if (t >= C8 && t < C9) etSi(t);
   vignette(); grain(t);
   if (t > C1 - 0.30 && t < C1) { const a = ss(C1 - 0.30, C1, t); g.fillStyle = `rgba(255,244,226,${0.5 * a * a})`; g.fillRect(0, 0, 1080, 1920); }      // les phares mangent l'image, et on coupe
   if (t >= TI && t < TI + 0.10) { g.fillStyle = `rgba(255,244,226,${0.62 * (1 - (t - TI) / 0.10)})`; g.fillRect(0, 0, 1080, 1920); }      // le choc : un éclair, trois images
