@@ -143,6 +143,7 @@ L'image doit d'abord se comprendre tout de suite, puis capter l'œil et le guide
 | IM-35 | L'image à 0 s est déjà le contenu promis qui se remplit | @robin\_linkerpro (102-359 k contre 1,2-4,5 k) | Métier |
 | IM-36 | Du mouvement décoratif pris pour du rythme : l'œil s'occupe, la tête décroche | garage v2 (15/11) | Métier (piège) |
 | IM-37 | Un kit de dessin qui s'améliore de film en film, contre un univers neuf à chaque film | 10/12 contre h 6/12 | À trancher par h |
+| IM-38 | Un seul sujet éclairé par image, compris en une seconde ; les autres objets n'entrent qu'après, un par un | h 13/12 13:16 sur les cadeaux (« tout est un peu confus ») ; farine contre cadeaux, sortis le même jour | Tendance chez nous (3 films, 14/12) : abandon à 3 s 23 % (farine 23,5 k, sapin 4,9 k) contre 45 % (cadeaux 1,6 k) ; le sujet change avec l'image, effet non séparé |
 
 ## 4. Son et voix
 
@@ -272,6 +273,7 @@ Pour vérifier une ligne, cherche son code ci-dessous : il renvoie au fichier du
 | `recherche/2026-12-06_recit_phrases_montage.md`, « Résultats à ne pas redécouvrir » | RE-24, RE-27, RE-37, SO-13 |
 | `editorial/recette.md` (V2) et `editorial/mecanismes.md` | SO-04, SO-21, MO-16, MO-20, ME-07, ME-08 |
 | `editorial/procedes/<id>.json` (118 fiches, `python3 tools/procedes.py`) | RE-26 (dads-trick) et les procédés cités par nom |
+| `mesures/journal_lot.md` (leçons H+24 des ép. 147 et 148, 14/12) et `editorial/procedes/un-sujet-eclaire-par-image.json` | IM-38 |
 | `mesures/stats_reels.csv` et `mesures/codage_prealable.csv` | tous les recalculs du 13/12 (percée = plus de 10 000 vues sur IG ou FB) |
 
 ### Docs du projet
