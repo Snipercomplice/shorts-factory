@@ -1,0 +1,43 @@
+{
+ "id": "un-sujet-eclaire-par-image",
+ "nom": "Un seul sujet éclairé par image, compris en une seconde",
+ "type": "procede",
+ "etapes": [
+  2,
+  6
+ ],
+ "fonction": "Le spectateur sait où regarder et ce qu'il voit avant la fin de la première phrase : il reste pour savoir ce qui arrive à cette chose-là.",
+ "quand": "Chaque plan, et d'abord l'image d'ouverture : une chose claire sur un fond calme, les autres objets absents ou dans l'ombre. Si la scène demande beaucoup d'objets, les faire entrer un par un après que la situation est comprise.",
+ "eviter": "Une ouverture où dix objets ont la même lumière et le même poids, même belle : l'œil ne choisit pas et le spectateur part pendant la première phrase. Un effet (temps arrêté, ralenti) posé avant qu'on sache quelle situation s'arrête.",
+ "exemples": [
+  "farine (ép. 148) : la petite voiture seule sur la table farinée, sous une lampe ; le doigt qui tape la route quand la voix dit « road »",
+  "sapin (ép. 146) : un seul décor, le sapin qui dépasse du coffre",
+  "cadeaux (ép. 147), contre-exemple : habitacle sombre, une quinzaine de paquets arrêtés en l'air dès la première image"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.35,
+  "resume": "Deux films sortis le 13/12 avec la même fabrication (fait main, Canvas, voix Kore, environ 32 s). À H+24 : farine 23 536 vues Instagram, abandon à 3 s 23 %, 23,3 s regardées ; cadeaux 1 606 vues, abandon 45 % (66 % à H+4,6), 11,0 s regardées. Le sapin (un seul décor) tient aussi 23 % d'abandon (4 893 vues). Avis de h sur les cadeaux le 13/12 à 13:16, avant tout relevé long : « tout est un peu confus » ; le juge séparé avait noté « ouverture chargée ». Limite : trois films, et le sujet change en même temps que l'image (dérapage contre cadeaux) ; l'écart d'abandon à 3 s est la mesure la plus proche de l'image seule.",
+  "sources": [
+   "mesures/journal_lot.md",
+   "mesures/stats_reels.csv",
+   "mesures/accroche_ig.csv"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep146_treetrunk",
+   "en_ep148_flourskid"
+  ],
+  "sans": [
+   "en_ep147_giftsbrake"
+  ],
+  "complet": false
+ },
+ "decision_h": "h 13/12/2026 13:16 Bruxelles, sur les cadeaux : « je pense que c'est parce que tout est un peu confus »",
+ "statut": "en_test",
+ "maj": "2026-12-14"
+}
