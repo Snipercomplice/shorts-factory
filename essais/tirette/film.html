@@ -1,0 +1,436 @@
+<!doctype html>
+<!-- Reel « la tirette » (en_ep150_zippermerge), le film, 14/12/2026.
+     Sujet : la fusion tardive (« zipper merge »). Le narrateur voit un type remonter la voie vide et se rabattre devant tout le monde ;
+     le lendemain il bloque les deux voies ; puis il lit le panneau orange. La voie vide était la moitié de la route.
+     Idée d'image : une autoroute en plein jour, en chantier, vue de haut ; à la fin les deux files deviennent les deux rangées de dents
+     d'une fermeture éclair, et la fermeture qui descend raccourcit le bouchon.
+     Un seul décor, en mètres : X vers la droite (est), Y vers le haut, Z vers le fond (nord). On roule vers le nord ; la voie de gauche
+     ferme en Z = 0. Le soir (plans 1 et 2) le soleil vient de l'arrière gauche ; le lendemain matin, de la droite.
+     Rendu : node tools/rendu_html.mjs essais/tirette/film.html muet.mp4 [--frames 0,1.5 --out dossier] [--timeline tl.json]
+     Son : python3 essais/tirette/son.py tl.json mix.wav -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>   <!-- écrit par voix/montage.py ; sans lui le minutage est estimé -->
+<script>
+const LIGNES = ["This guy just passed two hundred cars and cut in at the front.", "And I was one of the two hundred.", "So the next morning, I took up both lanes. Nobody got past me.", "It felt great. For about a mile.", "Then I finally read the orange sign. Use both lanes. Take turns at the merge.", "That empty lane was half the road. And I'd been closing it a mile early.", "Minnesota's highway department says taking turns at the end, like a zipper, makes the backup up to forty percent shorter.", "So that guy I hated? He was the only one doing it right."];
+function estimer() { const mots = []; let t = 0.1; LIGNES.forEach(l => { l.split(' ').forEach(w => { const d = 0.14 + 0.04 * w.length; mots.push([+t.toFixed(2), +(t + d).toFixed(2), w]); t += d + (/[.?!]$/.test(w) ? 0.4 : /,$/.test(w) ? 0.15 : 0.03); }); t += 0.3; }); return { prise: 'estimée', dur: +(t + 3.6).toFixed(2), mots, fin_recit: +(t + 0.2).toFixed(2), envoi: [+(t + 0.6).toFixed(2), +(t + 2.4).toFixed(2)] }; }
+const V = (typeof VOIX !== 'undefined') ? VOIX : estimer();
+const MOTS = V.mots; const FINV = V.fin_recit || V.dur; window.DUR = V.dur;
+const Wd = (re, n = 0) => V.mots.filter(w => re.test(w[2]))[n] || V.mots[V.mots.length - 1];
+const rnd2 = (i, k = 1) => { let h = (Math.imul(i | 0, 374761393) + Math.imul(k | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+const glow = (x, y, r, col, a = 1) => { if (a < 0.01 || r < 0.5) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); };
+const mkc = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const OFF = mkc(1080 + 96, 1920 + 96), og = OFF.getContext('2d');
+function flou(px, fn) {      // une couche dessinée à part puis posée d'un coup (floue ou non) : sert aux ombres, qui ne doivent pas s'additionner
+  const m = g.getTransform(), main = g; og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, OFF.width, OFF.height); og.setTransform(m.a, m.b, m.c, m.d, m.e + 48, m.f + 48);
+  g = og; try { fn(); } finally { g = main; } main.save(); main.setTransform(1, 0, 0, 1, 0, 0); if (px > 0.4) main.filter = `blur(${px}px)`; main.drawImage(OFF, -48, -48); main.restore(); }
+
+// ================= les temps du film, calés sur les mots =================
+const T = { and1: Wd(/^and$/)[0], front: Wd(/^front/)[1], And: Wd(/^And$/)[0], So: Wd(/^So$/)[0], morning: Wd(/^morning/)[1], took: Wd(/^took/)[0], nobody: Wd(/^Nobody/)[0], me: Wd(/^me\./)[1],
+  it: Wd(/^It$/)[0], great: Wd(/^great/)[1], For: Wd(/^For$/)[0], mile1: Wd(/^mile\./)[1], then: Wd(/^Then/)[0], sign: Wd(/^sign/)[0], use: Wd(/^Use/)[0], take: Wd(/^Take/)[0], merge: Wd(/^merge/)[1],
+  that: Wd(/^That$/)[0], half: Wd(/^half/)[0], road: Wd(/^road/)[1], and3: Wd(/^And$/, 1)[0], closing: Wd(/^closing/)[0], early: Wd(/^early/)[1], minn: Wd(/^Minnesota/)[0], taking: Wd(/^taking/)[0], like: Wd(/^like/)[0],
+  zipper: Wd(/^zipper/)[0], makes: Wd(/^makes/)[0], forty: Wd(/^forty/)[0], shorter: Wd(/^shorter/)[1], so2: Wd(/^So$/, 1)[0], hated: Wd(/^hated/)[1], he: Wd(/^He$/)[0], right: Wd(/^right/)[1] };
+// les plans : 1a la remontée, 1b la queue de poisson, 2 le raton, 3 le lendemain vu de derrière, 4 le raton content, 5 les panneaux, 6 la grue, 7 la fermeture éclair, 8 chacun son tour
+const C1 = T.and1 - 0.10, C2 = T.And - 0.14, C3 = T.So - 0.16, C4 = T.it - 0.22, C5 = T.then - 0.22, C5B = T.take - 0.16, C6 = T.that - 0.20, C7 = T.minn - 0.20, C8 = T.so2 - 0.22;
+const ENVOI = V.envoi || [FINV + 0.4, FINV + 2.2], TCART = ENVOI[0] - 0.42, TCLIN = ENVOI[1] - 0.75;
+const TL0 = C3, TL1 = C3 + 1.05;      // la nuit passe en une seconde : les ombres tournent, la file s'en va, une autre revient
+
+// ================= vecteurs, caméra =================
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const n = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / n, a[1] / n, a[2] / n]; }, mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const CB = { p: [0, 10, -10], f: [0, 0, 1], r: [1, 0, 0], u: [0, 1, 0], F: 1200, vy: 960 }; const SHK = { x: 0, y: 0 };
+function setCam(p, tg, F, vy = 960) { const f = norm(sub(tg, p)); let r = cross([0, 1, 0], f); if (Math.hypot(...r) < 1e-4) r = [1, 0, 0]; r = norm(r); CB.p = p; CB.f = f; CB.r = r; CB.u = cross(f, r); CB.F = F; CB.vy = vy; }
+const P3 = (X, Y, Z) => { const v = [X - CB.p[0], Y - CB.p[1], Z - CB.p[2]], d = dot(v, CB.f), s = CB.F / Math.max(d, 0.02); return { x: 540 + SHK.x + dot(v, CB.r) * s, y: CB.vy + SHK.y - dot(v, CB.u) * s, s, d }; };
+const Pv = p => P3(p[0], p[1], p[2]);
+const NEAR = 0.25;
+function clipNear(pts) { const out = [], dd = p => dot(sub(p, CB.p), CB.f); for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], da = dd(a), db = dd(b); if (da >= NEAR) out.push(a); if ((da >= NEAR) !== (db >= NEAR)) out.push(mix3(a, b, (NEAR - da) / (db - da))); } return out; }
+function path3(pts) { const c = clipNear(pts); g.beginPath(); if (c.length < 3) return false; c.forEach((p, i) => { const q = Pv(p); i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }); g.closePath(); return true; }
+function poly3(pts, fill, stroke, lw = 2) { if (!path3(pts)) return; if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); } }
+const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const kf = (t, K) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { let k = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); const e = K[i][2] || 'io'; k = e === 'lin' ? k : e === 'in' ? k * k : e === 'out' ? 1 - (1 - k) * (1 - k) : k * k * (3 - 2 * k); return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * k; } return K[K.length - 1][1]; };
+const kf3 = (t, K) => [0, 1, 2].map(j => kf(t, K.map(k => [k[0], k[1][j], k[2]])));
+const versMonde = (po, lx, ly, lz) => { const a = po.psi * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [po.x + lx * c + lz * s, (po.y || 0) + ly, po.z - lx * s + lz * c]; };
+const rebond = u => { u = cl(u, 0, 1); const k = 1.9; return 1 + (k + 1) * Math.pow(u - 1, 3) + k * Math.pow(u - 1, 2); };
+
+// ================= la lumière : le soir, la nuit, le matin =================
+const SOIR = { sol: norm([-0.62, 0.40, -0.50]), amb: [0.60, 0.64, 0.84], chaud: [1.16, 0.90, 0.62], haut: [86, 128, 196], bas: [255, 214, 160], omb: 0.40 };
+const NUIT = { sol: norm([-0.1, 0.9, -0.2]), amb: [0.16, 0.20, 0.36], chaud: [0.10, 0.12, 0.2], haut: [8, 12, 30], bas: [22, 30, 58], omb: 0 };
+const MATIN = { sol: norm([0.62, 0.48, -0.25]), amb: [0.66, 0.70, 0.84], chaud: [1.06, 0.96, 0.84], haut: [104, 160, 226], bas: [255, 226, 214], omb: 0.36 };
+let LUM = SOIR;
+const melL = (A, B, k) => ({ sol: norm(mix3(A.sol, B.sol, k)), amb: mix3(A.amb, B.amb, k), chaud: mix3(A.chaud, B.chaud, k), haut: mix3(A.haut, B.haut, k), bas: mix3(A.bas, B.bas, k), omb: A.omb + (B.omb - A.omb) * k });
+function lumiere(t) { if (t < TL0) return SOIR; if (t >= TL1) return MATIN; const u = (t - TL0) / (TL1 - TL0); return u < 0.45 ? melL(SOIR, NUIT, ss(0, 0.45, u)) : melL(NUIT, MATIN, ss(0.45, 1, u)); }
+const rgb = a => `rgb(${Math.round(cl(a[0], 0, 255))},${Math.round(cl(a[1], 0, 255))},${Math.round(cl(a[2], 0, 255))})`;
+function ton(c, n, k = 1) {      // la couleur d'une face : le ciel (froid) partout, le soleil (chaud) selon l'angle
+  const q = typeof c === 'string' ? hex(c) : c, d = Math.max(0, dot(n, LUM.sol)), up = 0.5 + 0.5 * n[1], A = LUM.amb, C = LUM.chaud;
+  return rgb([0, 1, 2].map(j => q[j] * k * (A[j] * (0.50 + 0.30 * up) + C[j] * d * 0.80))); }
+const SOLN = [0, 1, 0];
+
+// ================= le décor =================
+const VG = -1.85, VD = 1.85;      // le milieu des deux voies
+function fond() {      // le ciel et l'herbe jusqu'à l'horizon
+  const hor = CB.f[1] > -0.92 ? P3(CB.p[0] + CB.f[0] * 6000, 0, CB.p[2] + CB.f[2] * 6000).y : -50;
+  const herbe = ton('#86a04e', SOLN);
+  if (hor > 0) { g.fillStyle = lin(0, Math.max(0, hor - 900), 0, hor, [[0, rgb(LUM.haut)], [1, rgb(LUM.bas)]]); g.fillRect(0, 0, 1080, hor + 1); }
+  g.fillStyle = herbe; g.fillRect(0, Math.max(0, hor), 1080, 1920);
+  return hor; }
+function brumeHorizon(hor) { if (hor < -20) return; const c = LUM.bas; g.fillStyle = lin(0, hor, 0, hor + 150, [[0, `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},0.85)`], [1, `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},0)`]]); g.fillRect(0, hor - 2, 1080, 154); }
+function bande(x0, x1, z0, z1, col, y = 0) { poly3([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], col); }
+function route(t) {
+  const cz = CB.p[2], z0 = cz - 700, z1 = cz + 900;
+  bande(-17, -6.6, z0, z1, ton('#7c7d83', SOLN));                      // la chaussée d'en face
+  bande(-6.6, -5.7, z0, z1, ton('#b9b6ad', SOLN));
+  bande(-5.7, 6.3, z0, z1, ton('#8b8c92', SOLN));                      // notre chaussée et ses accotements
+  bande(-3.7, 3.7, z0, z1, ton('#7f8087', SOLN));
+  for (const c of [VG, VD]) for (const s of [-0.82, 0.82]) bande(c + s - 0.3, c + s + 0.3, z0, z1, 'rgba(40,42,52,0.10)');      // les traces de roulement
+  bande(-3.84, -3.69, z0, z1, ton('#e9b52c', SOLN)); bande(3.69, 3.84, z0, z1, ton('#f2f0e8', SOLN));      // rive jaune à gauche, blanche à droite
+  bande(-16.4, -16.25, z0, z1, ton('#f2f0e8', SOLN)); bande(-7.5, -7.35, z0, z1, ton('#e9b52c', SOLN));
+  const blanc = ton('#f4f2ea', SOLN), k0 = Math.floor((cz - 260) / 12.2), k1 = Math.ceil((cz + 520) / 12.2);
+  for (let k = k0; k <= k1; k++) { const z = k * 12.2; bande(-0.08, 0.08, z, z + 3.05, blanc); bande(-12.0, -11.85, z + 5, z + 8.05, blanc); }
+}
+function glissieres() {      // le muret du milieu, la glissière de droite
+  const cz = CB.p[2], z0 = cz - 500, z1 = cz + 700;
+  poly3([[-5.9, 0, z0], [-5.9, 0, z1], [-6.0, 0.82, z1], [-6.0, 0.82, z0]], ton('#c9c6bd', [1, 0.1, 0])); poly3([[-6.4, 0, z0], [-6.4, 0, z1], [-6.3, 0.82, z1], [-6.3, 0.82, z0]], ton('#c9c6bd', [-1, 0.1, 0]));
+  poly3([[-6.3, 0.82, z0], [-6.0, 0.82, z0], [-6.0, 0.82, z1], [-6.3, 0.82, z1]], ton('#d6d3ca', SOLN));
+  poly3([[6.7, 0.42, z0], [6.7, 0.42, z1], [6.7, 0.74, z1], [6.7, 0.74, z0]], ton('#b9bec6', [-1, 0, 0]));
+  const k0 = Math.floor((cz - 60) / 4), k1 = Math.ceil((cz + 220) / 4); for (let k = k0; k <= k1; k++) { const z = k * 4; poly3([[6.72, 0, z - 0.06], [6.72, 0, z + 0.06], [6.72, 0.7, z + 0.06], [6.72, 0.7, z - 0.06]], ton('#8d939c', [-1, 0, 0])); }
+}
+function arbres() {      // des deux côtés, pour que la vitesse se sente
+  const cz = CB.p[2], L = [], k0 = Math.floor((cz - 80) / 19), k1 = Math.ceil((cz + 480) / 19);
+  for (let k = k0; k <= k1; k++) for (const cote of [-1, 1]) { const x = cote > 0 ? 19 + 34 * rnd2(k, 3) : -24 - 34 * rnd2(k, 4), z = k * 19 + 12 * rnd2(k, 5 + cote), h = 5 + 4 * rnd2(k, 7 + cote), r = 2.4 + 2 * rnd2(k, 9 + cote); L.push({ x, z, h, r, k }); }
+  return L; }
+function arbre(a) { const b = P3(a.x, 0, a.z), h = P3(a.x, a.h, a.z); if (b.d < 2 || b.d > 520 || (CB.F > 2000 && b.d < 70)) return; const R = a.r * b.s, fa = cl((520 - b.d) / 120, 0, 1);
+  g.save(); g.globalAlpha = fa; g.strokeStyle = ton('#5a4633', [0, 0, -1]); g.lineWidth = Math.max(1, 0.35 * b.s); g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(h.x, h.y + R * 0.4); g.stroke();
+  const sx = LUM.sol[0] > 0 ? 1 : -1; g.fillStyle = ton('#3f6a34', [0, 0.2, -1], 0.8); g.beginPath(); g.arc(h.x, h.y, R, 0, TAU); g.arc(h.x - R * 0.7, h.y + R * 0.5, R * 0.75, 0, TAU); g.arc(h.x + R * 0.7, h.y + R * 0.45, R * 0.8, 0, TAU); g.fill();
+  g.fillStyle = ton('#6f9a48', [sx * 0.7, 0.7, 0]); g.beginPath(); g.arc(h.x + sx * R * 0.25, h.y - R * 0.22, R * 0.72, 0, TAU); g.arc(h.x + sx * R * 0.75, h.y + R * 0.3, R * 0.5, 0, TAU); g.fill(); g.restore(); }
+const decale = h => [-LUM.sol[0] / LUM.sol[1] * h, -LUM.sol[2] / LUM.sol[1] * h];      // où tombe l'ombre d'un point à la hauteur h
+function enveloppe(pts) { pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+  for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of pts.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return lo.slice(0, -1).concat(up.slice(0, -1)); }
+function plan(tl, tr, bl, W, H, fn) {      // dessiner à plat (un panneau) sur un rectangle du monde
+  const a = Pv(tl), b = Pv(tr), c = Pv(bl); if (a.d < NEAR || b.d < NEAR || c.d < NEAR) return; g.save(); g.setTransform((b.x - a.x) / W, (b.y - a.y) / W, (c.x - a.x) / H, (c.y - a.y) / H, a.x, a.y); fn(W, H); g.restore(); }
+
+// les balises (des fûts orange à bandes blanches), les panneaux orange, la flèche lumineuse
+function fut(b, a = 1, k = 1) { const q0 = P3(b.x, 0, b.z), q1 = P3(b.x, 1.05 * k, b.z); if (q0.d < 0.6 || q0.d > 430 || a < 0.01) return; const w = 0.28 * q0.s * k, hgt = q0.y - q1.y, vue = cl(-CB.f[1], 0, 1);
+  g.save(); g.globalAlpha = a * cl((430 - q0.d) / 80, 0, 1); const ell = w * (0.25 + 0.75 * vue);
+  g.fillStyle = ton('#ee6a12', [-LUM.sol[0] > 0 ? 0.4 : -0.4, 0.2, -0.8]); g.beginPath(); g.ellipse(q0.x, q0.y, w, ell, 0, 0, Math.PI); g.lineTo(q1.x - w * 0.86, q1.y); g.ellipse(q1.x, q1.y, w * 0.86, ell * 0.86, 0, Math.PI, TAU); g.lineTo(q0.x + w, q0.y); g.closePath(); g.fill();
+  const sx = LUM.sol[0] > 0 ? 1 : -1; g.fillStyle = 'rgba(255,190,120,0.35)'; g.fillRect(q0.x + sx * w * 0.2 - w * 0.2, q1.y, w * 0.5, hgt);
+  g.fillStyle = ton('#f4f2ea', [0, 0.3, -1]); for (const u of [0.30, 0.62]) g.fillRect(q0.x - w * 0.95, q0.y - hgt * (u + 0.16), w * 1.9, hgt * 0.16);
+  g.fillStyle = ton('#ff8a2a', SOLN); g.beginPath(); g.ellipse(q1.x, q1.y, w * 0.86, ell * 0.86, 0, 0, TAU); g.fill(); g.restore(); }
+function texteCentre(lignes, W, H, taille, col = '#17140f') { g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${taille}px Arial, sans-serif`; const n = lignes.length, pas = taille * 1.12; lignes.forEach((s, i) => { g.save(); g.translate(W / 2, H / 2 + (i - (n - 1) / 2) * pas); g.scale(0.86, 1); g.fillText(s, 0, 4); g.restore(); }); }
+function panneau(P) {      // tourné vers le sud, vers ceux qui arrivent
+  const { x, z, w, h, y0 } = P, gris = ton('#8a9099', [0, 0, -1]);
+  for (const k of [-0.3, 0.3]) poly3([[x + k * w - 0.05, 0, z + 0.04], [x + k * w + 0.05, 0, z + 0.04], [x + k * w + 0.05, y0 + h * 0.6, z + 0.04], [x + k * w - 0.05, y0 + h * 0.6, z + 0.04]], gris);
+  const e = 0.78 + 0.30 * Math.max(0, -LUM.sol[2]) + 0.1;
+  plan([x - w / 2, y0 + h, z], [x + w / 2, y0 + h, z], [x - w / 2, y0, z], w * 100, h * 100, (W, H) => {
+    if (P.losange) { g.translate(W / 2, H / 2); g.rotate(Math.PI / 4); const c = W * 0.70; g.fillStyle = '#17140f'; g.beginPath(); g.roundRect(-c / 2, -c / 2, c, c, 10); g.fill(); g.fillStyle = rgb(hex('#f5851a').map(v => v * e)); g.beginPath(); g.roundRect(-c / 2 + 5, -c / 2 + 5, c - 10, c - 10, 8); g.fill(); g.rotate(-Math.PI / 4); g.translate(-W / 2, -H / 2); texteCentre(P.lignes, W, H, P.taille || 24); }
+    else { g.fillStyle = '#17140f'; g.beginPath(); g.roundRect(0, 0, W, H, 12); g.fill(); g.fillStyle = rgb(hex('#f5851a').map(v => v * e)); g.beginPath(); g.roundRect(6, 6, W - 12, H - 12, 9); g.fill(); g.strokeStyle = '#17140f'; g.lineWidth = 4; g.beginPath(); g.roundRect(14, 14, W - 28, H - 28, 6); g.stroke(); texteCentre(P.lignes, W, H, P.taille || 40); } }); }
+function fleche(P, t) {      // la remorque à flèche lumineuse : des points ambre qui s'allument vers la droite
+  const { x, z } = P, w = 2.4, h = 1.2, y0 = 1.9; poly3([[x - 0.08, 0, z + 0.05], [x + 0.08, 0, z + 0.05], [x + 0.08, y0, z + 0.05], [x - 0.08, y0, z + 0.05]], ton('#6d737c', [0, 0, -1]));
+  poly3([[x - 1.0, 0.25, z + 0.3], [x + 1.0, 0.25, z + 0.3], [x + 1.0, 0.6, z + 0.3], [x - 1.0, 0.6, z + 0.3]], ton('#e07a1c', [0, 0, -1]));
+  const ph = (t * 1.25) % 1, n = Math.floor(ph * 4);
+  plan([x - w / 2, y0 + h, z], [x + w / 2, y0 + h, z], [x - w / 2, y0, z], 240, 120, () => { g.fillStyle = '#15171b'; g.beginPath(); g.roundRect(0, 0, 240, 120, 8); g.fill();
+    for (let c = 0; c < 3; c++) { const on = n > c, cx = 52 + c * 62; for (const [dx, dy] of [[-18, -34], [0, -17], [18, 0], [0, 17], [-18, 34]]) { g.fillStyle = on ? '#ffc23a' : '#3a2f18'; g.beginPath(); g.arc(cx + dx, 60 + dy, 8, 0, TAU); g.fill(); } } });
+  const q = P3(x, y0 + h / 2, z); if (n > 0 && q.d > 1) glow(q.x, q.y, 2.2 * q.s, 'rgba(255,170,40,1)', 0.10 + 0.06 * n); }
+function barriere(P) { const { x, z } = P, w = 3.0; for (const k of [-1, 1]) poly3([[x + k * 1.3 - 0.05, 0, z], [x + k * 1.3 + 0.05, 0, z], [x + k * 1.3 + 0.05, 1.25, z], [x + k * 1.3 - 0.05, 1.25, z]], ton('#d8d8d8', [0, 0, -1]));
+  for (const y0 of [0.45, 0.95]) plan([x - w / 2, y0 + 0.28, z - 0.02], [x + w / 2, y0 + 0.28, z - 0.02], [x - w / 2, y0, z - 0.02], 300, 28, () => { g.fillStyle = '#f3f1ea'; g.fillRect(0, 0, 300, 28); g.fillStyle = '#ee6a12'; for (let i = -1; i < 12; i++) { g.beginPath(); g.moveTo(i * 30, 28); g.lineTo(i * 30 + 15, 28); g.lineTo(i * 30 + 43, 0); g.lineTo(i * 30 + 28, 0); g.fill(); } }); }
+const FUTS = (() => { const a = []; for (let k = 0; k < 9; k++) a.push({ x: -3.5 + 3.3 * k / 8, z: -46 + 46 * k / 8 }); for (let k = 1; k < 30; k++) a.push({ x: -0.2, z: k * 9 }); return a; })();
+
+// ================= les voitures =================
+const BAS = [[-2.0, 0.26], [-2.05, 0.62], [-1.97, 0.94], [0.86, 1.0], [1.86, 0.86], [2.05, 0.62], [2.0, 0.26]];      // (z le long, y) : de l'arrière vers l'avant
+const HAUT = [[-1.92, 0.94], [-1.48, 1.46], [0.12, 1.5], [0.9, 1.0]];
+const TYPES = {
+  berline: { bas: BAS, haut: HAUT, w: 1.74, wh: 1.50, R: 0.31, rz: [1.28, -1.28], rx: 0.80, h: 1.5, vitres: [[[-1.66, 1.03], [-1.36, 1.38], [-0.52, 1.41], [-0.52, 1.04]], [[-0.40, 1.04], [-0.40, 1.42], [0.08, 1.43], [0.70, 1.05]]] },
+  suv: { bas: [[-2.15, 0.32], [-2.2, 0.7], [-2.12, 1.12], [0.95, 1.16], [1.98, 1.0], [2.2, 0.72], [2.15, 0.32]], haut: [[-2.08, 1.12], [-1.92, 1.74], [0.15, 1.78], [0.98, 1.16]], w: 1.88, wh: 1.64, R: 0.37, rz: [1.36, -1.36], rx: 0.86, h: 1.78, vitres: [[[-1.85, 1.2], [-1.74, 1.63], [-0.55, 1.67], [-0.55, 1.2]], [[-0.42, 1.2], [-0.42, 1.67], [0.12, 1.68], [0.78, 1.22]]] },
+  pickup: { bas: [[-2.7, 0.36], [-2.75, 0.8], [-2.7, 1.2], [1.35, 1.22], [2.35, 1.06], [2.55, 0.78], [2.5, 0.36]], haut: [[-0.3, 1.2], [-0.24, 1.8], [0.85, 1.82], [1.42, 1.22]], w: 1.92, wh: 1.70, R: 0.39, rz: [1.6, -1.7], rx: 0.88, h: 1.82, vitres: [[[-0.12, 1.26], [-0.08, 1.69], [0.78, 1.71], [1.25, 1.28]]], benne: true },
+  van: { bas: [[-2.7, 0.34], [-2.72, 0.9], [-2.7, 1.3], [1.55, 1.3], [2.4, 1.12], [2.58, 0.8], [2.52, 0.34]], haut: [[-2.68, 1.3], [-2.66, 2.34], [0.85, 2.36], [1.72, 1.32]], w: 1.96, wh: 1.90, R: 0.37, rz: [1.7, -1.6], rx: 0.90, h: 2.36, vitres: [[[0.72, 1.4], [0.72, 2.14], [0.95, 2.16], [1.56, 1.42]]] } };
+const SPEC_MOI = { type: 'berline', col: '#efe8d6', moi: true }, SPEC_LUI = { type: 'berline', col: '#d7281c', lui: true };
+const PAL = ['#d9dcdf', '#b9bec6', '#8d949e', '#5b6470', '#353b45', '#e3e0d6', '#7c8794', '#9aa7b5', '#c8c2b4', '#465064', '#7a8fa6', '#84776a', '#eceef0', '#2b3038'];
+const SPECS = new Map();
+function specDe(k, gr) { const cle = k * 131 + gr; if (!SPECS.has(cle)) { const r = rnd2(k, gr); SPECS.set(cle, { type: r < 0.50 ? 'berline' : r < 0.78 ? 'suv' : r < 0.89 ? 'pickup' : 'van', col: r >= 0.89 ? (rnd2(k, gr + 1) < 0.7 ? '#e9eaec' : '#cfd4da') : PAL[Math.floor(rnd2(k, gr + 2) * PAL.length)] }); } return SPECS.get(cle); }
+function extrude(po, prof, w, nom) {      // rend les faces visibles, prêtes à dessiner
+  const F = [], c2 = [prof.reduce((a, p) => a + p[0], 0) / prof.length, prof.reduce((a, p) => a + p[1], 0) / prof.length], M = (lx, p) => versMonde(po, lx, p[1], p[0]);
+  [-1, 1].forEach(sd => { const pts = prof.map(p => M(sd * w / 2, p)), n = norm(sub(versMonde(po, sd, 0, 0), versMonde(po, 0, 0, 0))); F.push({ pts, n, k: 'flanc', sd }); });
+  for (let i = 0; i < prof.length; i++) { const a = prof[i], b = prof[(i + 1) % prof.length]; let nz = -(b[1] - a[1]), ny = (b[0] - a[0]); const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (nz * (mid[0] - c2[0]) + ny * (mid[1] - c2[1]) < 0) { nz = -nz; ny = -ny; }
+    const n = norm(sub(versMonde(po, 0, ny, nz), versMonde(po, 0, 0, 0))); F.push({ pts: [M(-w / 2, a), M(w / 2, a), M(w / 2, b), M(-w / 2, b)], n, k: 'bande', i, a, b }); }
+  return F.map(f => { const c = f.pts.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / f.pts.length); return { ...f, c, nom, vis: dot(f.n, sub(CB.p, c)) > 0, dist: Math.hypot(...sub(CB.p, c)) }; }).filter(f => f.vis);
+}
+function roue(po, r, R, E, tour = 0) {      // un cylindre couché : le pneu, la jante tournée vers nous
+  const ctr = [r[0], R, r[1]], pt = (sx, a, k = 1) => versMonde(po, ctr[0] + sx * E / 2, ctr[1] + R * k * Math.sin(a), ctr[2] + R * k * Math.cos(a));
+  const N = 18, ext = [], int = []; for (let i = 0; i < N; i++) { ext.push(pt(Math.sign(r[0]), i / N * TAU)); int.push(pt(-Math.sign(r[0]), i / N * TAU)); }
+  const pr = [...ext, ...int].map(Pv); if (pr.some(q => q.d < NEAR)) return; const h = enveloppe(pr.map(q => [q.x, q.y]));
+  g.fillStyle = '#1d2026'; g.beginPath(); h.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
+  const cW = versMonde(po, ctr[0], ctr[1], ctr[2]), axe = norm(sub(pt(1, 0), pt(-1, 0))), sgn = dot(axe, sub(CB.p, cW)) > 0 ? 1 : -1;
+  const fa = []; for (let i = 0; i < N; i++) fa.push(pt(sgn, i / N * TAU)); const cf = fa.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / N);
+  const tracer = (k, col) => { g.fillStyle = col; g.beginPath(); fa.map(p => Pv(mix3(cf, p, k))).forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.closePath(); g.fill(); };
+  tracer(1, '#23262d'); tracer(0.64, '#59606c'); tracer(0.56, '#8a919d');
+  for (let k = 0; k < 5; k++) { const a = tour + k * TAU / 5, p0 = Pv(mix3(cf, pt(sgn, a - 0.16), 0.2)), p1 = Pv(mix3(cf, pt(sgn, a - 0.10), 0.56)), p2 = Pv(mix3(cf, pt(sgn, a + 0.10), 0.56)), p3 = Pv(mix3(cf, pt(sgn, a + 0.16), 0.2)); g.fillStyle = '#b3bac6'; g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(p1.x, p1.y); g.lineTo(p2.x, p2.y); g.lineTo(p3.x, p3.y); g.closePath(); g.fill(); }
+  tracer(0.2, '#9aa1ad'); tracer(0.08, '#2a2e36');
+}
+const vitreC = (n, k = 1) => ton('#31445a', n, k * (0.8 + 1.1 * Math.max(0, n[1])));
+let RAT = { mouth: 'flat', lookX: 0 }, PATTE = 0;
+function ratonDans(vit, po, t, interieur = '#1b222d') {      // la tête du raton derrière une vitre de la voiture crème
+  if (!path3(vit)) return; const q = Pv(versMonde(po, -0.40, 1.16, 0.02)); if (q.d < NEAR) return;
+  g.save(); g.clip(); g.fillStyle = interieur; g.fillRect(0, 0, 1080, 1920); const k = q.s * 0.45 / 208; g.translate(q.x, q.y); g.scale(k, k);
+  g.fillStyle = '#3a4250'; g.beginPath(); g.roundRect(-92, -128, 184, 470, 56); g.fill();      // le dossier du siège
+  raccoon(t, { baseX: 0, headDy: 175, lookY: 0, ...RAT });      // RAT peut porter son propre headDy
+  if (PATTE > 0.01) { g.save(); g.translate(150, 120 - 150 * PATTE); g.rotate(0.35 * Math.sin(t * 11) * PATTE); paw(0, -60, [-10, 160]); g.restore(); }
+  g.setTransform(1, 0, 0, 1, 0, 0); const a = Pv(vit[1]), c = Pv(vit[3] || vit[2]); g.fillStyle = lin(a.x, a.y, c.x, c.y, [[0, 'rgba(200,225,255,0.26)'], [0.35, 'rgba(200,225,255,0.04)'], [1, 'rgba(200,225,255,0.14)']]); g.fillRect(0, 0, 1080, 1920); g.restore(); }
+function ombreVoiture(v) { const Ty = TYPES[v.spec.type], po = v.po, zs = Ty.bas.map(p => p[0]), z0 = Math.min(...zs), z1 = Math.max(...zs), hz = Ty.haut.map(p => p[0]), d1 = decale(1.0), d2 = decale(Ty.h), pts = [];
+  for (const [lx, lz] of [[-Ty.w / 2, z0], [Ty.w / 2, z0], [Ty.w / 2, z1], [-Ty.w / 2, z1]]) { const p = versMonde(po, lx, 0, lz); pts.push([p[0], p[2]], [p[0] + d1[0], p[2] + d1[1]]); }
+  for (const [lx, lz] of [[-Ty.wh / 2, Math.min(...hz)], [Ty.wh / 2, Math.min(...hz)], [Ty.wh / 2, Math.max(...hz) - 0.6], [-Ty.wh / 2, Math.max(...hz) - 0.6]]) { const p = versMonde(po, lx, 0, lz); pts.push([p[0] + d2[0], p[2] + d2[1]]); }
+  poly3(enveloppe(pts).map(p => [p[0], 0.015, p[1]]), '#141a30'); }
+function voiture(v, t) {
+  const po = v.po, S = v.spec, Ty = TYPES[S.type], col = S.col, w = Ty.w, ctr = versMonde(po, 0, 0.7, 0), dC = Math.hypot(...sub(CB.p, ctr)), pres = dC < 42, haut = CB.f[1] < -0.8;
+  const R4 = [[-Ty.rx, Ty.rz[0]], [Ty.rx, Ty.rz[0]], [-Ty.rx, Ty.rz[1]], [Ty.rx, Ty.rz[1]]].map(r => ({ r, d: Math.hypot(...sub(CB.p, versMonde(po, r[0], Ty.R, r[1]))) })), tour = (v.s || 0) / Ty.R;
+  if (pres && !haut) R4.filter(q => q.d >= dC).sort((a, b) => b.d - a.d).forEach(q => roue(po, q.r, Ty.R, 0.22, tour));
+  const faces = [...extrude(po, Ty.bas, w, 'bas'), ...extrude(po, Ty.haut, Ty.wh, 'haut')].sort((a, b) => b.dist - a.dist);
+  const cli = v.warn ? ((t * 2.6) % 1 < 0.5) : false;
+  faces.forEach(f => {
+    const sur = (x0, x1, u0, u1) => [[x0, u0], [x1, u0], [x1, u1], [x0, u1]].map(([x, u]) => add(versMonde(po, x, f.a[1] + (f.b[1] - f.a[1]) * u, f.a[0] + (f.b[0] - f.a[0]) * u), f.n, 0.012));
+    if (f.k === 'flanc' && f.nom === 'haut') {       // le flanc de l'habitacle : les vitres
+      poly3(f.pts, ton(col, f.n, 0.97)); Ty.vitres.forEach(q => poly3(q.map(p => versMonde(po, f.sd * (Ty.wh / 2 + 0.003), p[1], p[0])), vitreC(f.n, 1.25)));
+      if (S.moi && f.sd < 0 && dC < 60) ratonDans(Ty.vitres[1].map(p => versMonde(po, -(Ty.wh / 2 + 0.004), p[1], p[0])), po, t);
+    } else if (f.k === 'bande' && f.nom === 'haut') {       // lunette, toit, pare-brise
+      poly3(f.pts, ton(col, f.n)); if (f.i === 0 || f.i === 2) { const m = f.pts.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / 4), q = f.pts.map(p => add(mix3(m, p, 0.86), f.n, 0.008)); poly3(q, vitreC(f.n)); poly3([q[0], mix3(q[0], q[1], 0.34), mix3(q[3], q[2], 0.14), q[3]], 'rgba(220,235,255,0.13)');
+        if (S.moi && f.i === 2 && dC < 60 && !haut) ratonDans(q, po, t); }
+    } else poly3(f.pts, ton(col, f.n, f.k === 'bande' && f.n[1] < -0.5 ? 0.4 : 1));
+    if (f.k === 'flanc' && f.nom === 'bas') {       // passages de roue, bas de caisse, poignées
+      Ty.rz.forEach(z => { const a = []; for (let i = 0; i <= 10; i++) { const an = Math.PI * i / 10; a.push(versMonde(po, f.sd * (w / 2 + 0.003), Ty.bas[0][1] + (Ty.R + 0.11) * Math.sin(an), z + (Ty.R + 0.11) * Math.cos(an))); } poly3(a, '#101318'); });
+      if (pres) { const yb = Ty.bas[2][1] - 0.2; poly3([[yb, Ty.bas[0][0] + 0.12], [yb, Ty.bas[4][0]], [yb - 0.03, Ty.bas[4][0]], [yb - 0.03, Ty.bas[0][0] + 0.12]].map(p => versMonde(po, f.sd * (w / 2 + 0.004), p[0], p[1])), ton(col, f.n, 0.74)); }
+    }
+    if (f.k === 'bande' && f.nom === 'bas') {       // les feux, la calandre, la plaque, la benne
+      if (f.i === 1) { for (const sd of [-1, 1]) poly3(sur(sd * (w / 2 - 0.44), sd * (w / 2 - 0.05), 0.12, 0.78), v.stop > 0.5 ? '#ff3b24' : ton('#9a2015', f.n, 1.1)); if (v.warn) for (const sd of [-1, 1]) { poly3(sur(sd * (w / 2 - 0.3), sd * (w / 2 - 0.02), 0.05, 0.9), cli ? '#ffc04a' : '#8a5a1c'); if (cli) { const q = Pv(versMonde(po, sd * (w / 2 - 0.15), (f.a[1] + f.b[1]) / 2, f.a[0] - 0.03)); if (q.d > 0.5) glow(q.x, q.y, 1.3 * q.s, 'rgba(255,170,40,1)', 0.8); } }
+        if (v.stop > 0.5) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.25), (f.a[1] + f.b[1]) / 2, f.a[0] - 0.03)); if (q.d > 0.5) glow(q.x, q.y, 0.55 * q.s, 'rgba(255,60,30,1)', 0.38); } }
+      if (f.i === 0) poly3(sur(-0.28, 0.28, 0.55, 0.9), ton('#e2e3e6', f.n));
+      if (f.i === 4) { for (const sd of [-1, 1]) poly3(sur(sd * (w / 2 - 0.46), sd * (w / 2 - 0.06), 0.25, 0.85), v.ph > 0.5 ? '#fffbe6' : ton('#dfe6ee', f.n, 1.25)); if (v.warn) for (const sd of [-1, 1]) poly3(sur(sd * (w / 2 - 0.16), sd * (w / 2 - 0.04), 0.25, 0.85), cli ? '#ffb53a' : '#8a5a1c');
+        if (v.ph > 0.5) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.26), (f.a[1] + f.b[1]) / 2, f.b[0] + 0.03)); if (q.d > 0.5) glow(q.x, q.y, 1.5 * q.s, 'rgba(255,248,220,1)', 0.75); } }
+      if (f.i === 5) poly3(sur(-(w / 2 - 0.5), w / 2 - 0.5, 0.18, 0.62), '#14171c');
+      if (f.i === 2 && Ty.benne) poly3(sur(-(w / 2 - 0.13), w / 2 - 0.13, 0.03, 0.56), ton(col, [0, 1, 0], 0.45));
+    } });
+  if (v.raye > 0.01) rayures(v, t);
+  if (pres && !haut) R4.filter(q => q.d < dC).sort((a, b) => b.d - a.d).forEach(q => roue(po, q.r, Ty.R, 0.22, tour));
+}
+function rayures(v, t) {      // « I'd been closing it » : la voiture crème prend les rayures d'une barrière de chantier, et un gyrophare
+  const po = v.po, pts = []; for (const p of BAS) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * 0.87, p[1], p[0])); if (q.d < NEAR) return; pts.push([q.x, q.y]); }
+  for (const p of HAUT) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * 0.75, p[1], p[0])); pts.push([q.x, q.y]); }
+  const h = enveloppe(pts), xs = h.map(p => p[0]), ys = h.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), pas = (x1 - x0) / 3.2;
+  g.save(); g.beginPath(); h.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.clip(); g.globalAlpha = 0.86 * v.raye; g.fillStyle = '#f3f1ea'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  g.fillStyle = '#ee6a12'; for (let i = -6; i < 10; i++) { const x = x0 + i * pas; g.beginPath(); g.moveTo(x, y1); g.lineTo(x + pas * 0.5, y1); g.lineTo(x + pas * 0.5 + (y1 - y0), y0); g.lineTo(x + (y1 - y0), y0); g.fill(); }
+  g.restore(); const q = Pv(versMonde(po, 0, 1.56, -0.5)), on = (t * 3) % 1 < 0.5; g.save(); g.globalAlpha = v.raye; g.fillStyle = on ? '#ffc23a' : '#b07a1c'; g.beginPath(); g.arc(q.x, q.y, 0.16 * q.s, 0, TAU); g.fill(); g.restore(); if (on) glow(q.x, q.y, 1.6 * q.s, 'rgba(255,180,50,1)', 0.5 * v.raye); }
+
+// ================= la scène : qui est où =================
+const PAS = 7.6, KMOI = 38, ZT = -22, ZMOI1 = ZT - PAS * KMOI;      // le soir : le raton est la 39e voiture de la file
+const ZC0 = ZMOI1 - 7.5, zCam1 = t => ZC0 + 6 * t + 12 * t * t, zLui1 = t => zCam1(t) - 0.6 + 18 * t - 3 * t * t;
+const ZM0 = -248, VM = 1.6, zMoi = t => ZM0 + VM * (t - C3);      // le matin : la file avance au pas
+const xMoi = t => VD - VD * ss(T.took - 0.45, T.took + 0.80, t);
+const ARR = [T.nobody - 0.62, T.nobody + 0.22, T.nobody + 0.95, T.nobody + 1.9], SPEC_ARR = [{ type: 'pickup', col: '#3f6fae' }, { type: 'suv', col: '#8d949e' }, { type: 'van', col: '#e9eaec' }, { type: 'berline', col: '#465064' }];
+const ZS1 = zMoi(T.use) + 8.7, ZS2 = ZS1 + 42, XS = -5.25;
+// la fermeture éclair (plan 7) : la voiture i passe le bout du rétrécissement (Z = 0) quand PHI = i ; pairs à gauche, impairs à droite
+const TZIP0 = T.makes - 0.10, TZIP1 = T.shorter + 0.05, NT0 = 12, PZ = 3.0, PHIZ = 8, PHIF = PHIZ + 0.4 * NT0;
+const phi7 = t => kf(t, [[C7, 0, 'lin'], [TZIP0, PHIZ, 'lin'], [TZIP1, PHIF, 'io'], [C8, PHIF + 0.6, 'lin']].map((k, i, K) => i === 1 ? [k[0], k[1], 'lin'] : k));
+const MORPH = t => ss(T.like - 0.10, T.zipper + 0.30, t);
+const xFile = (i, z) => (i & 1) ? VD : VG + (VD - VG) * ss(-22, -1.5, z);
+function flux(i, PHI, m = 0) { const p = PHI - i, zc = p >= -3 ? p * 7.6 : -22.8 + (p + 3) * 3.8, z = zc + (p * PZ - zc) * m, x = xFile(i, zc), x2 = xFile(i, zc + 0.6); return { x, z, psi: Math.atan2(x2 - x, 0.6) * 180 / Math.PI }; }
+// plan 8 : chacun son tour
+const T8A = T.he - 0.30, zLui8 = t => -12.8 + kf(t, [[C8, -2.0, 'lin'], [C8 + 0.8, 0, 'out'], [T8A, 0, 'lin'], [T8A + 0.9, 4.5, 'in'], [T8A + 3.2, 27, 'lin']]), zMoi8 = t => -12.6 + kf(t, [[C8, -1.9, 'lin'], [C8 + 0.7, 0, 'out'], [T8A + 1.3, 0, 'lin'], [T8A + 3.6, 9, 'io']]);
+const xLui8 = z => VG + (VD - VG) * ss(-10.5, 0.5, z), T8B = T8A + 0.12;
+
+let VEH = [], OBJ = [], PLAN = '1a', HACH = 0, BALAI = null, FANT = [];
+function scene(t) {
+  VEH = []; OBJ = []; HACH = 0; BALAI = null; FANT = []; PATTE = 0; const V_ = (po, spec, o = {}) => VEH.push({ po, spec, ...o });
+  // la chaussée d'en face : des voitures qui filent vers le sud
+  for (let k = 0; k < 9; k++) { const z = CB.p[2] + 420 - ((k * 97.3 + 29 * t + 40 * rnd2(k, 77)) % 760); V_({ x: k % 2 ? -9.7 : -14.0, z, psi: 180 }, specDe(k, 51), { s: -29 * t, a: t >= C7 && t < C8 ? 1 - MORPH(t) : 1 }); }
+  FUTS.forEach(b => OBJ.push({ k: 'fut', ...b })); OBJ.push({ k: 'fleche', x: VG, z: 5 }, { k: 'barriere', x: VG - 0.1, z: 16 }, { k: 'barriere', x: VG - 0.1, z: 60 });
+  if (t < C3) {      // ---- le soir
+    PLAN = t < C1 ? '1a' : t < C2 ? '1b' : '2';
+    OBJ.push({ k: 'panneau', x: XS, z: ZMOI1 + 26, w: 1.9, h: 1.9, y0: 1.5, losange: true, lignes: ['LEFT LANE', 'CLOSED', 'AHEAD'], taille: 25 });
+    const zl = PLAN === '1a' ? zLui1(t) : PLAN === '1b' ? -62 + 51 * (1 - Math.pow(1 - cl((t - C1) / (C2 - C1 + 0.1)), 2.2)) : 9999;
+    for (let k = 0; k < 150; k++) { let z = ZT - PAS * k; if (PLAN === '1b') z += k === 0 ? kf(t, [[C1, -2.6, 'lin'], [C1 + 0.62, -0.7, 'lin'], [C1 + 0.8, -0.4, 'out']]) : -2.6 + kf(t, [[C1, 0, 'lin'], [C1 + 0.9, 1.6, 'out']]) * (k < 6 ? 1 : 0.6);
+      if (Math.abs(z - CB.p[2]) > 440) continue; V_({ x: VD, z, psi: 0 }, k === KMOI ? SPEC_MOI : specDe(k, 11), { stop: PLAN === '1b' && k === 0 ? (t > C1 + 0.5 ? 1 : 0) : 1, ph: PLAN === '1b' && k === 0 && t > C1 + 0.72 && (t - C1 - 0.72) % 0.3 < 0.17 ? 1 : 0 }); }
+    if (PLAN === '1b') for (let k = 0; k < 9; k++) V_({ x: VD, z: -1 + 11 * k + 8 * (t - C1), psi: 0 }, specDe(k, 23), { s: 8 * t });
+    if (zl < 9000) { const x = PLAN === '1b' ? VG + (VD - VG) * ss(-21.5, -12.5, zl) : VG, x2 = PLAN === '1b' ? VG + (VD - VG) * ss(-21.5, -12.5, zl + 0.6) : VG; V_({ x, z: zl, psi: Math.atan2(x2 - x, 0.6) * 180 / Math.PI }, SPEC_LUI, { s: zl, stop: PLAN === '1b' && t > C1 + 0.42 ? 1 : 0 }); }
+    RAT = PLAN === '2' ? { mouth: 'flat', brow: kf(t, [[C2, 0.3], [C2 + 0.35, 0.9]]), eyes: t > C2 + 1.12 && t < C2 + 1.42 ? 'closed' : 'open', eyeO: kf(t, [[C2, 1.15], [C2 + 0.45, 0.8]]), pupil: 0.9, lookX: kf(t, [[C2, 2], [C2 + 0.3, -11], [C2 + 1.05, -11], [C2 + 1.5, 0]]), ears: kf(t, [[C2, 0.05], [C2 + 0.4, -0.38]]), tilt: kf(t, [[C2, 0.0], [C2 + 0.4, -0.06], [C2 + 1.1, -0.06], [C2 + 1.5, 0.03]]), headDx: kf(t, [[C2, 0], [C2 + 0.35, -14], [C2 + 1.1, -14], [C2 + 1.5, 0]]) } : { mouth: 'flat', brow: 0.4, lookX: -6, ears: -0.1 };
+    return; }
+  // ---- le lendemain matin
+  PLAN = t < C4 ? '3' : t < C5 ? '4' : t < C5B ? '5a' : t < C6 ? '5b' : t < C7 ? '6' : t < C8 ? '7' : '8';
+  if (PLAN === '7') {
+    const PHI = phi7(t), m = MORPH(t), iq = PHIZ + NT0;
+    for (let i = Math.floor(PHI) - 14; i <= Math.floor(PHI) + 34; i++) { const po = flux(i, PHI, m); if (m > 0.02 && i > iq) { if (m > 0.98) continue; } V_(po, i === 22 ? SPEC_LUI : i === 23 ? SPEC_MOI : specDe(i + 400, 31), { s: po.z, i, a: (1 - m) * (i > iq ? 1 - ss(0, 0.5, m) : 1), dent: m, stop: 0 }); }
+    return; }
+  if (PLAN === '8') {
+    const zl = zLui8(t), zm = zMoi8(t), xl = xLui8(zl), xl2 = xLui8(zl + 0.6);
+    if (t >= T8B) V_({ x: xl, z: zl, psi: Math.atan2(xl2 - xl, 0.6) * 180 / Math.PI }, SPEC_LUI, { s: zl, warn: t > T8A + 1.55 && t < T8A + 2.72 });
+    V_({ x: VD, z: zm, psi: 0 }, SPEC_MOI, { s: zm });
+    for (let k = 1; k < 10; k++) { V_({ x: VG, z: Math.min(zl - PAS * k, -12.8 - PAS * k + 1.2 * ss(T8A + 0.4, T8A + 3, t) * PAS), psi: 0 }, specDe(k, 61), { s: 0 }); if (k > 1 || t < T8B) V_({ x: VD, z: zm - PAS * k, psi: 0 }, specDe(k, 62), { s: zm }); }
+    for (let k = 0; k < 8; k++) V_({ x: VD, z: 2 + 9.5 * k + 6.5 * (t - C8), psi: 0 }, specDe(k, 63), { s: 6.5 * t });
+    PATTE = ss(C8 + 0.45, C8 + 0.75, t) * (1 - ss(T8A + 0.5, T8A + 0.9, t));
+    RAT = { mouth: 'smile', eyeO: 1.05, pupil: 1.0, lookX: kf(t, [[C8, -8], [C8 + 0.45, 0]]), lookY: 0, ears: 0.02, tilt: 0.06 * PATTE, browUp: 0.5 * PATTE };
+    return; }
+  const zm = zMoi(t), xm = xMoi(t), xm2 = xMoi(t + 0.1), jour = ss(0.52, 0.80, (t - TL0) / (TL1 - TL0)), soir = 1 - ss(0.22, 0.46, (t - TL0) / (TL1 - TL0));
+  if (soir > 0.01) for (let k = -12; k < 60; k++) if (PAS * k + 2.4 < 9) V_({ x: VD, z: zm + PAS * k + 2.4, psi: 0 }, specDe(k + 60, 11), { stop: 1, a: soir });
+  if (jour > 0.01) {
+    for (let k = -12; k < 80; k++) { if (k === 0) continue; const z = zm + PAS * k; if (z > -6 || (PLAN === '3' && k > 0)) continue; V_({ x: VD, z, psi: 0 }, specDe(k + 200, 13), { s: z, stop: (Math.floor(t * 0.7 + k * 0.37) % 3 === 0) ? 1 : 0, a: jour }); }
+    for (let k = 0; k < 8; k++) V_({ x: VD, z: 4 + 10 * k + ((7 * t) % 10), psi: 0 }, specDe(k, 23), { s: 7 * t, a: jour });
+    if (PLAN !== '5a' && PLAN !== '5b') V_({ x: xm, z: zm, psi: cl((xm2 - xm) * 80, -13, 13) }, SPEC_MOI, { s: zm, a: jour, raye: PLAN === '6' ? ss(T.closing - 0.05, T.closing + 0.35, t) : 0 });
+    const POV5 = PLAN === '5a' || PLAN === '5b';
+    if (!POV5) ARR.forEach((ta, j) => { const z = zm - 6.9 - PAS * j - 24 * Math.pow(Math.max(0, ta - t), 1.5); if (zm - z > 400) return; V_({ x: VG, z, psi: 0 }, SPEC_ARR[j], { s: z, stop: t > ta - 1.1 ? 1 : 0, ph: j === 0 && ((t > ta + 0.12 && t < ta + 0.9 && (t - ta) % 0.26 < 0.14) || (PLAN === '4' && t < T.For + 0.3 && (t - C4) % 0.62 < 0.2)) ? 1 : 0, a: jour }); });
+    if (!POV5) for (let j = 4; j < 16; j++) { const ta = ARR[3] + 0.8 * (j - 3), z = zm - 6.9 - PAS * j - 9 * Math.pow(Math.max(0, ta - t), 1.6); if (zm - z < 400) V_({ x: VG, z, psi: 0 }, specDe(j, 71), { s: z, stop: 1, a: jour }); }
+  }
+  if (PLAN !== '5b' && PLAN !== '6') OBJ.push({ k: 'panneau', x: XS, z: ZS1, w: 2.8, h: 1.5, y0: 1.55, lignes: ['USE BOTH LANES', 'DURING BACKUPS'], taille: 30 });
+  if (PLAN !== '5a' && PLAN !== '6') OBJ.push({ k: 'panneau', x: XS, z: ZS2, w: 2.8, h: 1.5, y0: 1.55, lignes: ['TAKE TURNS', 'AT MERGE'], taille: 46 });
+  if (PLAN === '4') RAT = { mouth: t < T.For + 0.75 ? 'smile' : 'flat', eyes: t > C4 + 0.35 && t < T.For + 0.45 ? 'closed' : 'open', headDx: t < T.For + 0.45 ? 9 * Math.sin((t - C4) * 7.5) : 0, headDy: 175 + (t < T.For + 0.45 ? 5 * Math.abs(Math.sin((t - C4) * 7.5)) : 0), eyeO: kf(t, [[C4, 0.66], [T.For + 0.5, 0.66], [T.For + 0.95, 1.08]]), pupil: 1.0, brow: 0.15, lookX: kf(t, [[C4, -2], [C4 + 0.7, -7], [T.For + 0.35, -7], [T.For + 0.85, 9]]), lookY: kf(t, [[T.For + 0.35, 0], [T.For + 0.85, -3]]), ears: 0.12, tilt: kf(t, [[C4, -0.07], [T.For + 0.5, -0.07], [T.For + 0.9, 0.03]]), browUp: kf(t, [[T.For + 0.5, 0], [T.For + 1.0, 0.9]]) };
+  if (PLAN === '6') { RAT = { mouth: 'o', mouthO: 0.7, eyeO: 1.28, pupil: 0.74, lookX: -9, ears: -0.42, worry: 0.8 };
+    BALAI = { z0: zm + 3.5, z1: zm + 3.5 + (-46 - zm - 3.5) * ss(T.half - 0.35, T.road + 0.25, t), a: ss(T.half - 0.35, T.half - 0.05, t) }; HACH = ss(T.closing - 0.05, T.closing + 0.4, t);
+    for (let k = 0; k < 5; k++) { const u = (t - (T.closing + 0.02 + 0.11 * k)) / 0.3; if (u > 0) FANT.push({ x: -3.5 + 2.3 * k / 4, z: zm - 6.5 + 8.6 * k / 4, k: rebond(u) }); } }
+}
+
+// ================= la caméra =================
+function camera(t) {
+  SHK.x = SHK.y = 0;
+  if (PLAN === '1a') { const zc = zCam1(t), u = t / C1; setCam([-0.25 + 0.2 * u, 2.25 + 1.7 * u * u, zc], [0.5 - 1.0 * ss(0.1, 0.9, u), 1.0 + 0.3 * u, zc + 30], 1120, 600); SHK.x = 5 * Math.sin(t * 41) * (0.3 + u); SHK.y = 4 * Math.sin(t * 53 + 1) * (0.3 + u); }
+  else if (PLAN === '1b') { const u = (t - C1) / (C2 - C1); setCam([4.9 - 0.3 * u, 5.4 - 0.2 * u, -8.2 - 0.8 * u], [1.1, 0.6, -19.5], 1750 + 120 * u, 1000); const j = jolt(t, C1 + 0.72, 9, 34, 7); SHK.x = j; SHK.y = j * 0.6; }
+  else if (PLAN === '2') { const u = (t - C2) / (C3 - C2), e = 1 - Math.pow(1 - u, 2); setCam([VD - 4.3 + 0.3 * e, 1.42, ZMOI1 + 1.9 - 0.15 * e], [VD - 0.55, 1.20, ZMOI1 + 0.06], 3300 + 380 * e, 900); }
+  else if (PLAN === '3') { const zm = zMoi(t), e = ss(T.took - 0.5, T.took + 0.9, t), k = ss(T.nobody - 0.75, T.nobody + 0.9, t);      // vu de devant, d'en haut : la voie vide au premier plan, lui à cheval sur les tirets, ceux qu'il bloque derrière
+    setCam([-2.3 + 2.05 * e, 7.6 - 1.2 * e + 1.2 * k, zm + 15.5 - 2.5 * e + 1.0 * k], [0.25 - 0.25 * e, 0.6, zm - 2.5 - 4 * k], 1280 + 560 * e - 120 * k, 1000 - 60 * e + 50 * k); }
+  else if (PLAN === '4') { const zm = zMoi(t), u = (t - C4) / (C5 - C4); setCam([-0.12, 2.15 - 0.2 * u, zm + 6.6 - 0.7 * u], [-0.2, 1.22, zm + 0.3], 2700 + 900 * u * u, 1060); }
+  else if (PLAN === '5a' || PLAN === '5b') { const zm = zMoi(t), zs = PLAN === '5a' ? ZS1 : ZS2, t0 = PLAN === '5a' ? C5 : C5B, t1 = PLAN === '5a' ? C5B : C6, u = (t - t0) / (t1 - t0), e = 1 - Math.pow(1 - u, 2);
+    setCam([-0.42, 1.24, zs - 8.4 - (PLAN === '5a' ? 26 : 13) * Math.pow(1 - u, 2.6)], [XS + 0.75 - 0.6 * e, 2.0 + 0.2 * e, zs], (PLAN === '5a' ? 2050 : 2300) + 520 * e, 800); }
+  else if (PLAN === '6') { const zm = zMoi(t), K0 = [C6, C6 + 0.52, C6 + 0.53, T.half - 0.05, T.closing - 0.30, C7 - 0.30];      // le visage, puis coupe franche vers la vue haute (plus de grue qui frôle la carrosserie)
+    const p = kf3(t, [[K0[0], [-3.3, 1.44, zm + 1.7]], [K0[1], [-3.5, 1.5, zm + 1.6]], [K0[2], [-2.4, 10.5, zm - 13.5]], [K0[3], [-1.7, 12.5, zm - 17]], [K0[4], [-1.7, 11.5, zm - 12]], [K0[5], [-1.0, 10.5, zm - 13]]]);
+    const tg = kf3(t, [[K0[0], [-0.45, 1.2, zm + 0.05]], [K0[1], [-0.45, 1.2, zm + 0.05]], [K0[2], [-1.3, 0, zm + 30]], [K0[3], [-1.3, 0, zm + 40]], [K0[4], [-1.3, 0, zm + 44]], [K0[5], [-0.9, 0.4, zm + 6]]]);
+    setCam(p, tg, kf(t, [[K0[0], 3300], [K0[1], 3300], [K0[2], 1350], [K0[3], 1350], [K0[4], 1350], [K0[5], 1320]]), kf(t, [[K0[0], 900], [K0[1], 900], [K0[2], 640], [K0[3], 640], [K0[4], 640], [K0[5], 720]])); }
+  else if (PLAN === '7') { const m = MORPH(t), k = ss(TZIP0 - 0.5, TZIP0 + 0.5, t), H = 15.5 + 4.5 * m + 10 * k, cz = -6 - 2 * m - 6 * k, cx = 0.5 * (1 - m); setCam([cx, H, cz - 0.02 * H], [cx, 0, cz], 1200); }
+  else if (t < T8B) { const u = (t - C8) / (T8B - C8), zm = zMoi8(t); setCam([VD - 3.75, 1.36, zm + 1.25], [VD - 0.55, 1.20, zm + 0.06], 2500 + 220 * u, 860); }
+  else { const u = (t - T8B) / (TCART + 0.4 - T8B), zm = zMoi8(t); setCam([3.6 - 0.5 * u, 5.0 + 0.4 * u, zm - 9.5], [0.7, 0.7, zm + 11], 1500, 600); }
+}
+
+// ================= le sol : ombres, voie éclairée, hachures =================
+function ombres() { if (LUM.omb < 0.01) return; g.save(); g.globalAlpha = LUM.omb;
+  flou(1.2, () => { VEH.forEach(v => { if ((v.a ?? 1) > 0.5 && Math.abs(v.po.z - CB.p[2]) < 300 && !v.dent) ombreVoiture(v); });
+    OBJ.forEach(o => { if (o.k === 'fut' && Math.abs(o.z - CB.p[2]) < 200) { const d = decale(1.0); poly3([[o.x - 0.25, 0.015, o.z], [o.x + 0.25, 0.015, o.z], [o.x + 0.25 + d[0], 0.015, o.z + d[1]], [o.x - 0.25 + d[0], 0.015, o.z + d[1]]], '#141a30'); }
+      if (o.k === 'panneau') { const d0 = decale(o.y0), d1 = decale(o.y0 + o.h); poly3([[o.x - o.w / 2 + d0[0], 0.015, o.z + d0[1]], [o.x + o.w / 2 + d0[0], 0.015, o.z + d0[1]], [o.x + o.w / 2 + d1[0], 0.015, o.z + d1[1]], [o.x - o.w / 2 + d1[0], 0.015, o.z + d1[1]]], '#141a30'); } });
+    ARBRES.forEach(a => { if (Math.abs(a.z - CB.p[2]) > 260) return; const d = decale(a.h), n = 10, pts = []; for (let i = 0; i < n; i++) pts.push([a.x + d[0] + a.r * 1.3 * Math.cos(i / n * TAU), 0.012, a.z + d[1] + a.r * 1.3 * Math.sin(i / n * TAU)]); poly3(pts, '#141a30'); }); }); g.restore(); }
+function voieVide(t) {      // « half the road » : la voie vide s'éclaire jusqu'au chantier ; « closing it » : elle se couvre de hachures orange
+  if (!BALAI || BALAI.a < 0.01) return; const { z0, z1, a } = BALAI; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.46 * a * (1 - 0.8 * HACH); bande(-3.62, -0.16, z0, z1, '#ffdf9a'); g.globalAlpha = 0.7 * a * (1 - HACH) * (1 - ss(T.road, T.road + 0.5, t)); bande(-3.62, -0.16, z1 - 9, z1, '#fff6d8'); g.restore();
+  if (HACH > 0.01) { g.save(); g.globalAlpha = 0.82 * HACH; const n = Math.floor((z1 - z0) / 7); for (let k = 0; k < n * HACH; k++) { const z = z0 + 1 + k * 7; poly3([[-3.6, 0.01, z], [-0.2, 0.01, z + 3.4], [-0.2, 0.01, z + 5.2], [-3.6, 0.01, z + 1.8]], '#f5851a'); } g.restore(); } }
+
+// ================= la fermeture éclair =================
+const TWILL = (() => { const c = mkc(24, 24), x = c.getContext('2d'); x.fillStyle = '#2c4873'; x.fillRect(0, 0, 24, 24); x.strokeStyle = 'rgba(150,185,235,0.20)'; x.lineWidth = 3; for (let i = -24; i < 48; i += 8) { x.beginPath(); x.moveTo(i, 24); x.lineTo(i + 24, 0); x.stroke(); } x.strokeStyle = 'rgba(10,20,45,0.25)'; x.lineWidth = 1.5; for (let i = -20; i < 48; i += 8) { x.beginPath(); x.moveTo(i, 24); x.lineTo(i + 24, 0); x.stroke(); } return c; })();
+function dentX(i, z, zs) { const gg = 1.55 * ss(zs - 1.5, zs - 13, z); return (i & 1 ? 1 : -1) * (0.55 + gg); }
+function dent(i, z, zs, a) { const cote = i & 1 ? 1 : -1, xc = dentX(i, z, zs), q0 = P3(xc, 0, z), s = q0.s, L = 3.3 * s, Hh = 2.5 * s; if (q0.y < -200 || q0.y > 2100) return;
+  g.save(); g.globalAlpha = a; g.translate(q0.x, q0.y); g.fillStyle = 'rgba(12,20,44,0.42)'; g.beginPath(); g.roundRect(-L / 2 - 0.22 * s, -Hh / 2 + 0.3 * s, L, Hh, Hh * 0.3); g.fill();
+  g.fillStyle = lin(0, -Hh / 2, 0, Hh / 2, [[0, '#f0d08a'], [0.45, '#d5a84f'], [1, '#a87a2c']]); g.beginPath(); g.roundRect(-L / 2, -Hh / 2, L, Hh, Hh * 0.3); g.fill();
+  g.fillStyle = 'rgba(255,244,205,0.55)'; g.beginPath(); g.roundRect(-L / 2 + 0.2 * s, -Hh / 2 + 0.16 * s, L - 0.4 * s, Hh * 0.22, Hh * 0.1); g.fill();
+  g.fillStyle = 'rgba(120,84,26,0.55)'; g.beginPath(); g.arc(-cote * (L / 2 - 0.42 * s), 0, 0.22 * s, 0, TAU); g.fill(); g.restore(); }
+function tissu(m, zs, zq) {      // la route devient une toile de jean : deux rubans, deux coutures
+  if (m < 0.01) return; g.save(); g.globalAlpha = m; g.fillStyle = g.createPattern(TWILL, 'repeat'); g.fillRect(0, 0, 1080, 1920);
+  const z0 = CB.p[2] - 140, z1 = CB.p[2] + 140; for (const sd of [-1, 1]) { bande(sd * 0.25, sd * 4.3, z0, z1, 'rgba(20,34,62,0.55)'); const o = ton('#e9a53a', SOLN), k0 = Math.floor(z0 / 2.4), k1 = Math.ceil(z1 / 2.4); for (let k = k0; k < k1; k++) { bande(sd * 5.0 - 0.09, sd * 5.0 + 0.09, k * 2.4, k * 2.4 + 1.5, '#e9a53a'); bande(sd * 5.5 - 0.09, sd * 5.5 + 0.09, k * 2.4 + 1.2, k * 2.4 + 2.7, '#e9a53a'); } }
+  g.restore(); }
+function curseur(m, zs, t) {      // le curseur de la fermeture, à l'endroit où les deux files n'en font plus qu'une
+  if (m < 0.01) return; const q = P3(0, 0, zs + 1.5), s = q.s * 0.74, e = rebond(m); g.save(); g.globalAlpha = Math.min(1, m * 1.6); g.translate(q.x, q.y); g.scale(e, e);
+  const corps = () => { g.beginPath(); g.moveTo(-2.5 * s, -4.6 * s); g.lineTo(2.5 * s, -4.6 * s); g.quadraticCurveTo(3.1 * s, -4.4 * s, 3.2 * s, -3.6 * s); g.lineTo(4.6 * s, 5.2 * s); g.quadraticCurveTo(4.6 * s, 6.2 * s, 3.6 * s, 6.2 * s); g.lineTo(1.3 * s, 6.2 * s); g.lineTo(0, 3.4 * s); g.lineTo(-1.3 * s, 6.2 * s); g.lineTo(-3.6 * s, 6.2 * s); g.quadraticCurveTo(-4.6 * s, 6.2 * s, -4.6 * s, 5.2 * s); g.lineTo(-3.2 * s, -3.6 * s); g.quadraticCurveTo(-3.1 * s, -4.4 * s, -2.5 * s, -4.6 * s); g.closePath(); };
+  g.save(); g.translate(-0.5 * s, 0.7 * s); g.fillStyle = 'rgba(10,18,40,0.45)'; corps(); g.fill(); g.restore();
+  g.fillStyle = lin(-4.6 * s, 0, 4.6 * s, 0, [[0, '#b98b36'], [0.3, '#f2d792'], [0.55, '#d9ae55'], [1, '#9c7228']]); corps(); g.fill(); g.strokeStyle = 'rgba(90,60,14,0.7)'; g.lineWidth = 0.18 * s; g.stroke();
+  g.fillStyle = 'rgba(255,246,214,0.5)'; g.beginPath(); g.roundRect(-2.2 * s, -4.0 * s, 4.4 * s, 0.7 * s, 0.3 * s); g.fill();
+  g.fillStyle = lin(0, -1.5 * s, 0, 1.5 * s, [[0, '#f5dfa4'], [1, '#b98b36']]); g.beginPath(); g.roundRect(-1.1 * s, -2.6 * s, 2.2 * s, 3.4 * s, 0.7 * s); g.fill(); g.strokeStyle = 'rgba(90,60,14,0.6)'; g.lineWidth = 0.14 * s; g.stroke();
+  const bal = 0.10 * Math.sin(t * 7); g.translate(0, -0.6 * s); g.rotate(bal);      // la tirette pend vers le bas
+  g.save(); g.translate(-0.4 * s, 0.5 * s); g.fillStyle = 'rgba(10,18,40,0.4)'; g.beginPath(); g.roundRect(-1.25 * s, 0, 2.5 * s, 9.4 * s, 1.2 * s); g.fill(); g.restore();
+  g.fillStyle = lin(-1.25 * s, 0, 1.25 * s, 0, [[0, '#c4963f'], [0.4, '#f4dc9c'], [1, '#a87a2c']]); g.beginPath(); g.roundRect(-1.25 * s, 0, 2.5 * s, 9.4 * s, 1.2 * s); g.fill(); g.strokeStyle = 'rgba(90,60,14,0.7)'; g.lineWidth = 0.16 * s; g.stroke();
+  g.fillStyle = '#2c4873'; g.beginPath(); g.roundRect(-0.55 * s, 5.6 * s, 1.1 * s, 2.7 * s, 0.5 * s); g.fill(); g.restore(); }
+function jauge(t, zs, zq0) {      // « up to forty percent shorter » : la longueur d'avant en pointillé, celle d'après en plein, le chiffre qui monte
+  const a = ss(TZIP0 - 0.3, TZIP0 + 0.1, t); if (a < 0.01 || window.NOTXT) return; const PHI = phi7(t), pc = cl((PHI - PHIZ) / (PHIF - PHIZ), 0, 1) * 40, zA = -PZ * NT0 - 2, zB = -PZ * (NT0 - (PHI - PHIZ)) - 2;
+  const x = -7.6, p0 = P3(x, 0, 0), pA = P3(x, 0, zA), pB = P3(x, 0, Math.min(-1, zB)), s = p0.s; g.save(); g.globalAlpha = a; g.lineCap = 'round';
+  g.strokeStyle = 'rgba(244,239,226,0.55)'; g.lineWidth = 0.28 * s; g.setLineDash([0.9 * s, 0.9 * s]); g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(pA.x, pA.y); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#ff8a1f'; g.lineWidth = 0.62 * s; g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(pB.x, pB.y); g.stroke(); for (const p of [p0, pB]) { g.beginPath(); g.moveTo(p.x - 1.1 * s, p.y); g.lineTo(p.x + 1.1 * s, p.y); g.stroke(); }
+  g.font = '900 150px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const tx = '−' + Math.round(pc) + '%', X = 850, Y = 560; if (pc < 0.5) { g.restore(); return; } g.lineWidth = 18; g.strokeStyle = 'rgba(10,18,40,0.9)'; g.lineJoin = 'round'; g.strokeText(tx, X, Y); g.fillStyle = '#ffa62b'; g.fillText(tx, X, Y);
+  g.font = '800 40px Inter, Arial, sans-serif'; g.lineWidth = 9; g.strokeText('Minnesota DOT', X, Y + 108); g.fillStyle = '#f4efe2'; g.fillText('Minnesota DOT', X, Y + 108); g.restore(); }
+
+// ================= vu du siège : le capot, le tableau de bord, les pattes sur le volant =================
+function habitacle(t) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const r = 2.5 * Math.sin(t * 1.7);
+  g.fillStyle = lin(0, 1500, 0, 1700, [[0, ton('#efe8d6', [0, 1, 0], 1.05)], [1, ton('#efe8d6', [0, 0.6, -0.6])]]); g.beginPath(); g.moveTo(-40, 1680); g.quadraticCurveTo(540, 1470 + r, 1120, 1640); g.lineTo(1120, 1920); g.lineTo(-40, 1920); g.fill();
+  g.fillStyle = '#161a22'; g.beginPath(); g.moveTo(-40, 1760); g.quadraticCurveTo(540, 1610 + r, 1120, 1730); g.lineTo(1120, 1920); g.lineTo(-40, 1920); g.fill();
+  g.fillStyle = '#0f1218'; g.beginPath(); g.moveTo(-40, 0); g.lineTo(70, 0); g.lineTo(-10, 900); g.lineTo(-40, 1100); g.fill();      // le montant gauche
+  g.strokeStyle = '#262b36'; g.lineWidth = 62; g.lineCap = 'round'; g.beginPath(); g.arc(560, 2330 + r, 560, Math.PI * 1.18, Math.PI * 1.82); g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 8; g.beginPath(); g.arc(560, 2322 + r, 560, Math.PI * 1.2, Math.PI * 1.8); g.stroke();
+  for (const sd of [-1, 1]) { g.save(); g.translate(560 + sd * 250, 1836 + r); g.scale(2.0 * sd, 2.0); paw(0, 0, [sd > 0 ? 60 : 60, 120]); g.restore(); }
+  g.restore(); }
+
+function vitreRouge(t) {      // plan 8, début : on est dans la voiture rouge, le raton nous fait signe de passer
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const r = 3 * Math.sin(t * 1.9), rouge = ton('#d7281c', [0, 1, 0], 1.0), sombre = ton('#d7281c', [1, 0, 0], 0.7);
+  g.fillStyle = '#12151b'; g.beginPath(); g.moveTo(-40, -20); g.lineTo(1120, -20); g.lineTo(1120, 250 + r); g.quadraticCurveTo(540, 150 + r, -40, 215 + r); g.fill();      // le pavillon
+  g.fillStyle = '#12151b'; g.beginPath(); g.moveTo(1120, 0); g.lineTo(930, 0); g.lineTo(1010, 1750); g.lineTo(1120, 1750); g.fill();      // le montant
+  g.fillStyle = sombre; g.beginPath(); g.moveTo(-40, 1560 + r); g.quadraticCurveTo(540, 1500 + r, 1120, 1580 + r); g.lineTo(1120, 1920); g.lineTo(-40, 1920); g.fill();      // le haut de la portière
+  g.fillStyle = rouge; g.beginPath(); g.moveTo(-40, 1560 + r); g.quadraticCurveTo(540, 1500 + r, 1120, 1580 + r); g.lineTo(1120, 1622 + r); g.quadraticCurveTo(540, 1545 + r, -40, 1604 + r); g.fill();
+  g.fillStyle = 'rgba(200,225,255,0.07)'; g.beginPath(); g.moveTo(0, 240); g.lineTo(330, 200); g.lineTo(120, 1540); g.lineTo(0, 1550); g.fill(); g.restore(); }
+
+// ================= grain, vignette =================
+function grain(t) { g.save(); const f = Math.floor(t * 30); for (let i = 0; i < 1100; i++) { const x = rnd2(i, f * 3 + 1) * 1080, y = rnd2(i, f * 3 + 2) * 1920; g.fillStyle = rnd2(i, f * 3 + 3) < 0.5 ? 'rgba(255,255,255,0.028)' : 'rgba(0,0,0,0.04)'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function vignette(a = 0.30, col = '20,24,44') { g.fillStyle = rad(540, 960, 620, 1380, [[0, `rgba(${col},0)`], [1, `rgba(${col},${a})`]]); g.fillRect(0, 0, 1080, 1920); }
+
+// ================= les sous-titres =================
+let SOUSY = 1470;
+function sousTitres(t) {
+  if (window.NOTXT || t > FINV) return;
+  const lignes = []; let cur = [];
+  MOTS.forEach(w => { cur.push(w); if (/[.,?!…:]$/.test(w[2]) || cur.length >= 4) { lignes.push(cur); cur = []; } }); if (cur.length) lignes.push(cur);
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 0.5);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]); if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - ss(fin - 0.16, fin, t), li = ss(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  g.save(); g.font = '900 84px Inter, Arial, sans-serif'; g.textBaseline = 'middle';
+  const tx = L.map(w => w[2]), esp = 24, larg = tx.map(s => g.measureText(s).width), tot = larg.reduce((a, b) => a + b, 0) + esp * (tx.length - 1), sc = Math.min(1, 960 / tot);
+  g.translate(540, SOUSY); g.scale(sc, sc); let px = -tot / 2;
+  L.forEach((w, k) => { const dit = t >= w[0] - 0.02, cle = /hundred|front|both|lanes|great|mile|orange|turns|merge|half|early|zipper|forty|percent|shorter|hated|right/i.test(w[2]), pop = 1 + 0.08 * (1 - ss(w[0], w[0] + 0.12, t)) * (dit ? 1 : 0);
+    g.save(); g.translate(px + larg[k] / 2, 0); g.scale(pop, pop); g.globalAlpha = (dit ? 1 : 0.35) * lo * li; g.textAlign = 'center';
+    g.lineWidth = 14; g.strokeStyle = 'rgba(10,14,26,0.92)'; g.lineJoin = 'round'; g.strokeText(tx[k], 0, 0); g.fillStyle = cle && dit ? '#ffa62b' : '#f8f4e8'; g.fillText(tx[k], 0, 0); g.restore(); px += larg[k] + esp; });
+  g.restore();
+}
+
+// ================= le carton de fin (h 14/12/2026 00:50 : la voix dit le « send this… » sans l'écrire ; sous fond noir, la tête du raton qui fait un clin d'œil dans un rond, « Follow for more! » dessous) =================
+function carton(t) {
+  if (t < TCART) return; const a = ss(TCART, TCART + 0.36, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.fillStyle = `rgba(3,4,8,${a})`; g.fillRect(0, 0, 1080, 1920);
+  if (window.NOTXT) { g.restore(); return; }
+  const b = ss(TCART + 0.26, TCART + 0.5, t), sc = rebond((t - TCART - 0.26) / 0.50), cx = 540, cy = 850, R = 250, bat = 0.5 + 0.5 * Math.sin((t - TCART) * 5.2);
+  if (b > 0.01) {
+    const u = t - TCLIN, clin = u >= 0 && u < 0.42, kc = ss(0, 0.10, u) * (1 - ss(0.34, 0.50, u));
+    g.globalAlpha = b; g.save(); g.translate(cx, cy); g.scale(sc, sc);
+    glow(0, 0, R * 1.9, 'rgba(255,107,26,1)', 0.10 + 0.12 * bat);
+    g.fillStyle = rad(0, -60, 20, R * 1.1, [[0, '#1c2a40'], [1, '#0E1621']]); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+    g.save(); g.beginPath(); g.arc(0, 0, R - 6, 0, TAU); g.clip(); g.translate(0, 28 + 5 * Math.sin(t * 2.2)); g.scale(2.05, 2.05);
+    raccoon(t, { baseX: 0, headDy: 175, mouth: 'smile', eyes: 'open', wink: clin ? 1 : 0, eyeO: 1.08, pupil: 1.05, lookX: 0, lookY: 0, ears: -0.08 - 0.10 * kc, tilt: 0.09 * kc, browUp: 0.6 * kc });
+    g.restore();
+    g.lineWidth = 16; g.strokeStyle = '#FF6B1A'; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke(); g.lineWidth = 5; g.strokeStyle = `rgba(255,214,170,${0.25 + 0.5 * bat})`; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke();
+    g.restore(); }
+  const c2 = ss(TCART + 0.62, TCART + 0.9, t); if (c2 > 0.01) { g.globalAlpha = c2; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 92px Inter, Arial, sans-serif'; g.fillStyle = '#f4efe2'; g.fillText('Follow for more!', 540, 1238 + 22 * (1 - c2)); }
+  g.restore();
+}
+
+let ARBRES = [];
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; noShadow();
+  LUM = lumiere(t); scene(t); camera(t); scene(t);      // la scène place la caméra, qui place le trafic d'en face : deux passes
+  const hor = fond(); ARBRES = arbres(); route(t); voieVide(t); brumeHorizon(hor);
+  const m = PLAN === '7' ? MORPH(t) : 0, zs = 0;
+  if (m < 0.99) { ombres(); glissieres(); }
+  const L = [];
+  if (m < 0.99) { ARBRES.forEach(a => L.push({ d: Math.hypot(a.x - CB.p[0], a.z - CB.p[2]), f: () => arbre(a) }));
+    OBJ.forEach(o => L.push({ d: Math.hypot(o.x - CB.p[0], o.z - CB.p[2]), f: () => { g.save(); g.globalAlpha = 1 - m; if (o.k === 'fut') fut(o, 1 - m); else if (o.k === 'panneau') panneau(o); else if (o.k === 'fleche') fleche(o, t); else barriere(o); g.restore(); } })); }
+  VEH.forEach(v => { const a = v.a ?? 1; if (a < 0.02) return; const d = Math.hypot(v.po.x - CB.p[0], v.po.z - CB.p[2]); if (d > 460) return; L.push({ d, f: () => { g.save(); g.globalAlpha = a * cl((460 - d) / 90, 0, 1); voiture(v, t); g.restore(); } }); });
+  if (m > 0.01) tissu(m, zs);
+  L.sort((a, b) => b.d - a.d).forEach(o => o.f());
+  FANT.forEach(b => fut(b, 0.92, b.k));
+  if (m > 0.01) { VEH.filter(v => v.dent && v.i <= PHIZ + NT0).sort((a, b) => a.po.z - b.po.z).forEach(v => dent(v.i, v.po.z, zs, m)); curseur(m, zs, t); jauge(t, zs); }
+  if (PLAN === '5a' || PLAN === '5b') habitacle(t);
+  if (PLAN === '8' && t < T8B) vitreRouge(t);
+  if (t >= TL0 && t < TL1) { const u = (t - TL0) / (TL1 - TL0), n = Math.sin(Math.PI * cl(u / 0.9, 0, 1)); g.fillStyle = `rgba(6,10,30,${0.5 * n})`; g.fillRect(0, 0, 1080, 1920); }
+  vignette(PLAN === '7' ? 0.22 : 0.30); grain(t);
+  SOUSY = PLAN === '5a' || PLAN === '5b' ? 1380 : PLAN === '7' ? 1500 : 1470;
+  sousTitres(t); carton(t);
+};
+window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
+  { t: 0, name: 'debut' }, { t: 0.18, name: 'passe' }, { t: C1, name: 'plan_tete' }, { t: C1 + 0.45, name: 'frein' }, { t: C1 + 0.72, name: 'klaxon_tete' }, { t: C2, name: 'plan_raton' }, { t: C3, name: 'nuit' }, { t: TL1, name: 'matin' },
+  { t: T.took - 0.3, name: 'deboite' }, ...ARR.slice(0, 3).map((x, k) => ({ t: x + 0.12, name: 'klaxon' + k })), { t: C4, name: 'plan_content' }, { t: C5, name: 'plan_panneau1' }, { t: T.use, name: 'panneau1' }, { t: C5B, name: 'plan_panneau2' },
+  { t: C6, name: 'plan_grue' }, { t: T.half - 0.35, name: 'balai' }, { t: T.closing, name: 'hachures' }, ...[0, 1, 2, 3, 4].map(k => ({ t: T.closing + 0.02 + 0.11 * k, name: 'fut' + k })), { t: C7, name: 'plan_dessus' }, { t: T.like - 0.10, name: 'morph' }, { t: TZIP0, name: 'zip' }, { t: TZIP1, name: 'zip_fin' },
+  { t: C8, name: 'plan_tour' }, { t: C8 + 0.55, name: 'patte' }, { t: T8A, name: 'part' }, { t: T8B, name: 'plan_derriere' }, { t: T8A + 1.35, name: 'merci' }, { t: TCART, name: 'carton' }, { t: ENVOI[0], name: 'envoi' }, { t: TCLIN, name: 'clin' }] });
+</script></body></html>
