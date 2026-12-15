@@ -7,7 +7,7 @@ Partition, calée sur les événements du film (window.timeline) :
   on la retourne, la lentille passe (un souffle), le poussoir, la lame qui sort (du métal qui glisse) ;
   le doigt tapote la poignée lisse ; la capuche (du tissu) ; le cache : la lame entre, il saute (un pop), il retombe (du plastique) ;
   la clé entre et tourne dans la serrure ; la portière ; l'alarme : le klaxon à chaque éclat des clignotants, les oiseaux s'envolent ;
-  dans la voiture le klaxon est étouffé ; le bouton enfoncé pour rien ; la clé contre le bouton, un bourdonnement électrique qui monte ;
+  sur « a thief » et dans la voiture le klaxon est étouffé et ne tombe qu'entre les mots ; le bouton enfoncé pour rien ; la clé contre le bouton, un bourdonnement électrique qui monte ;
   le moteur démarre, l'alarme se tait ; le « ding » du message ; le ralenti ; sur le carton de fin la voix dit la phrase à envoyer.
   node tools/rendu_html.mjs essais/cle_sans_serrure/film.html muet.mp4 --timeline tl.json
   python3 essais/cle_sans_serrure/son.py tl.json mix.wav"""
@@ -21,6 +21,7 @@ TL = json.load(open(sys.argv[1])); DUR = TL["dur"]; N = int(SR * DUR); T = np.ar
 EV = {e["name"]: e["t"] for e in TL["events"]}
 SON = "/mnt/project-files/son/en_ep151_nokeyhole"
 VOIX = f"{H}/voix/voix_montee.wav"; VOIX_DB = -15
+MOTS = json.load(open(f"{H}/voix/mots.json"))["mots"]
 st = lambda y: np.stack([y, y], 1) if y.ndim == 1 else y
 rec = lambda nom: st(lire(f"{SON}/{nom}.wav"))
 crete = lambda x: x / (np.abs(x).max() or 1)
@@ -80,8 +81,10 @@ def main():
     k = 0
     while e(f"klaxon{k}") is not None:
         t = e(f"klaxon{k}")
-        if t < bouton: coup(fx, "klaxon", t, -11 if t < voleur else -16, dur=0.26, fo=0.05)
-        else: coup(fx, "klaxon", t, float(np.interp(t, [bouton, cle, demarre], [-18, -20, -22])), hi=1300, dur=0.26, fo=0.05)      # dans la voiture, portière refermée
+        dit = any(a < t + 0.24 and b > t - 0.04 for a, b, _ in MOTS)      # un mot est dit pendant ce coup de klaxon
+        if t < voleur: coup(fx, "klaxon", t, -11, dur=0.26, fo=0.05)      # les premiers coups, francs : c'est eux qui disent « alarme »
+        elif t < bouton: coup(fx, "klaxon", t, -25 if dit else -15, hi=2200 if dit else None, dur=0.24, fo=0.05)      # « a thief » : le mot passe devant
+        elif not dit: coup(fx, "klaxon", t, -25, hi=1000, dur=0.24, fo=0.05)      # dans la voiture, portière refermée : étouffé, et seulement entre les mots (l'image garde les clignotants)
         k += 1
     coup(fx, "swoosh", e("pattes") - 0.05, -21, lo=600, dur=0.5, fo=0.3, a=0.25, vitesse=1.2)
     # --- le bouton de démarrage : enfoncé pour rien
@@ -93,7 +96,8 @@ def main():
     al = crete(bande(rec("allume"), 120, 6000)); g = courbe([(0, -80), (e("lentille2"), -80), (e("lentille2") + 0.4, -26), (e("charge") + 1.2, -19), (demarre - 0.1, -18), (demarre + 0.15, -80), (DUR, -80)], T)
     pa = np.zeros((N, 2)); poser(pa, al, e("lentille2"), 0.4, 0.4 + demarre - e("lentille2") + 0.3, 0, fi=0.2, fo=0.2); fx += pa * g[:, None]
     ch = crete(rec("charge")); poser(fx, ch, max(0, e("charge") + 0.9 - sommet(ch)), 0, None, -15, fi=0.05, fo=0.3)
-    dm = crete(bande(rec("demarre"), 60, 8000)); poser(fx, dm, demarre - 0.05, max(0, debut(dm) - 0.02), None, -7, fi=0.01, fo=0.5)
+    dm = crete(bande(rec("demarre"), 60, 8000)); pd = np.zeros((N, 2)); poser(pd, dm, demarre - 0.05, max(0, debut(dm) - 0.02), None, -7, fi=0.01, fo=0.5)
+    its = next(a for a, b, w in MOTS if w == "It"); fx += pd * courbe([(0, 0), (its - 0.16, 0), (its - 0.02, -11), (its + 0.9, -11), (its + 1.3, -6), (DUR, -6)], T)[:, None]      # le démarreur passe sous « It started »
     # --- le ralenti, le « ding » du message
     ra = crete(bande(rec("ralenti"), 50, 900))
     amb += boucle(ra, 0.5, min(6.0, len(ra) / SR - 0.5), N, xf=0.5)[:N] * courbe([(0, -80), (demarre + 0.8, -80), (demarre + 1.8, -27), (carton, -27), (carton + 0.6, -40), (DUR, -46)], T)[:, None]
@@ -111,6 +115,20 @@ def main():
     lufs = float(subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("I:", 1)[1].split("LUFS")[0])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={-14 - lufs}dB,aresample=192000,alimiter=limit=0.61:attack=0.5:release=40:level=disabled,aresample=48000", sortie], check=True)
     os.remove(tmp); print(sortie, f"(gain {-14 - lufs:+.1f} dB)")
+    # le codage AAC peut faire dépasser une crête que le limiteur avait tenue (0,9 s, un mot de la voix) : on code, on écoute, et on baisse le WAV à cet endroit seulement
+    dec = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, dtype=np.float32).reshape(-1, 2).astype(np.float64)
+    m4a = sortie + ".essai.m4a"
+    for tour in range(6):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sortie, "-c:a", "aac", "-b:a", "200k", m4a], check=True)
+        w, c = dec(sortie), np.abs(dec(m4a)).max(1); haut = np.where(c > 0.72)[0]
+        if not len(haut): break
+        gain = np.ones(len(w)); debuts = [haut[0]] + [haut[i] for i in range(1, len(haut)) if haut[i] - haut[i - 1] > SR // 10]
+        for d in debuts:
+            f = haut[haut < d + SR // 10].max(); pic = c[d:f + 1].max(); a0, a1 = max(0, d - int(0.045 * SR)), min(len(w), f + int(0.045 * SR)); r = int(0.02 * SR)
+            env = np.ones(a1 - a0); env[:r] = 0.5 + 0.5 * np.cos(np.linspace(np.pi, 0, r)); env[-r:] = 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, r)); gain[a0:a1] = np.minimum(gain[a0:a1], 1 - (1 - 0.66 / pic) * env)
+            print(f"  crête AAC {pic:.2f} à {d / SR:.2f} s : le WAV baisse de {20 * np.log10(0.66 / pic):.1f} dB sur {(a1 - a0) / SR * 1000:.0f} ms")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(SR), "-ac", "2", "-i", "-", sortie], input=(w * gain[:, None]).tobytes(), check=True)
+    if os.path.exists(m4a): os.remove(m4a)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Contrôle · « la clé morte et la poignée sans serrure » (en_ep151_nokeyhole) · v2 du 15/12/2026
+# Contrôle · « la clé morte et la poignée sans serrure » (en_ep151_nokeyhole) · v3 du 15/12/2026
 
 Fil fabricant : Produire trois Reels faits main captivants
 
@@ -24,3 +24,6 @@ Procédés : geste du quotidien qui rate, au « je », dès la première phrase 
 - Le film ne porte pas le repère de série dessiné.
 - Claude n'entend pas le mix : l'oreille de h juge la voix et les sons.
 - v2 (15/12 17:00 Bruxelles) : `/mnt/project-files/videos/cle_sans_serrure/Cle_v2.mp4`, 37,02 s, SHA-256 d6b47e219e5fe084…. Mesure du mix (`tools/ecoute_mix.py`) : −14,3 LUFS, crête vraie −4,0 dBTP, fond à −16,5 dB sous la voix, 0 bloquant, 0 point à revoir. Le limiteur est réglé plus bas que pour la tirette (0,61 au lieu de 0,70) : à 0,70 le codage AAC faisait dépasser une crête de la voix à 0,9 s (−0,6 dBTP).
+- Pré-lecture de la v2 par le fil du juge (15/12 17:01 Bruxelles, `/mnt/project-files/relectures/en_ep151/juge_film_v2.json`) : exact selon les sources, R02 au niveau, image et rythme au niveau, son en dessous. Un défaut grave : le klaxon de l'alarme couvrait en partie « thief », « nothing » et « dead ». Mineurs : la panne de la clé ne se voyait pas sans la voix ; la lentille du plan 8 tenait 4,3 s sans nouvel état ; l'alarme se lisait surtout par les oiseaux ; l'encadré du message touchait le bord ; le démarreur couvrait « It started » ; « Then I read the dashboard » plat ; carton de fin fixe (choix de h).
+- v3 (15/12 17:35 Bruxelles), ce qui change : le klaxon sonne franc deux fois quand l'alarme part, puis il est étouffé et ne tombe plus qu'entre les mots (l'image garde les clignotants jusqu'au démarrage, comme le manuel) ; le voyant de la clé reste éteint et, à chaque appui, un signal en pointillés part, faiblit et s'éteint avant la voiture ; deux feux de détresse francs sur la voiture (avant, rétroviseur) et la voiture recadrée ; dans la lentille, après la puce verte, la clé répond et un anneau vert se remplit autour du bouton jusqu'au démarrage ; le message reste dans le cadre ; le démarreur passe sous « It started ». Non corrigé : « Then I read the dashboard » (il faudrait une nouvelle prise de voix), le carton de fin.
+- v3 : `/mnt/project-files/videos/cle_sans_serrure/Cle_v3.mp4`, 37,02 s. Mix : −14,3 LUFS, crête vraie −4,1 dBTP, fond à −17,9 dB sous la voix, 0 bloquant, 0 point à revoir. `son.py` code maintenant le mix en AAC, cherche les crêtes que le codage fait remonter et baisse le WAV à cet endroit seulement (0,9 s : −3 dB sur 0,1 s).
