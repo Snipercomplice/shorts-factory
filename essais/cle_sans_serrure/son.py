@@ -56,7 +56,7 @@ def main():
     k = 0
     while e(f"clic{k}") is not None:
         dernier = e(f"clic{k + 1}") is None
-        coup(fx, "clic", e(f"clic{k}"), -7 if dernier else -9 - (k % 2), dur=0.18, vitesse=0.82 if dernier else 1.0 + 0.03 * (k % 3)); k += 1
+        coup(fx, "clic", e(f"clic{k}"), -11 if dernier else -13 - (k % 2), hi=9000, dur=0.18, vitesse=0.82 if dernier else 1.0 + 0.03 * (k % 3)); k += 1      # plus fort, le codage AAC fait dépasser la crête
     coup(fx, "trousseau", e("secoue"), -13, dur=0.9, fo=0.2)
     coup(fx, "trousseau", e("retourne") - 0.05, -16, dur=0.6, fo=0.2, vitesse=1.12); coup(fx, "swoosh", e("retourne") - 0.1, -19, lo=500, dur=0.6, fo=0.3, a=0.25)
     coup(fx, "swoosh", e("lentille1") - 0.08, -18, lo=900, dur=0.7, fo=0.4, a=0.25, vitesse=1.25)
@@ -80,8 +80,8 @@ def main():
     k = 0
     while e(f"klaxon{k}") is not None:
         t = e(f"klaxon{k}")
-        if t < bouton: coup(fx, "klaxon", t, -8 if t < voleur else -11, dur=0.26, fo=0.05)
-        else: coup(fx, "klaxon", t, float(np.interp(t, [bouton, cle, demarre], [-15, -18, -20])), hi=1300, dur=0.26, fo=0.05)      # dans la voiture, portière refermée
+        if t < bouton: coup(fx, "klaxon", t, -11 if t < voleur else -16, dur=0.26, fo=0.05)
+        else: coup(fx, "klaxon", t, float(np.interp(t, [bouton, cle, demarre], [-18, -20, -22])), hi=1300, dur=0.26, fo=0.05)      # dans la voiture, portière refermée
         k += 1
     coup(fx, "swoosh", e("pattes") - 0.05, -21, lo=600, dur=0.5, fo=0.3, a=0.25, vitesse=1.2)
     # --- le bouton de démarrage : enfoncé pour rien
@@ -109,7 +109,7 @@ def main():
     tmp = sortie + ".brut.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(SR), "-ac", "2", "-i", "-", tmp], input=mix.astype(np.float64).tobytes(), check=True)
     lufs = float(subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("I:", 1)[1].split("LUFS")[0])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={-14 - lufs}dB,aresample=192000,alimiter=limit=0.70:attack=0.5:release=40:level=disabled,aresample=48000", sortie], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={-14 - lufs}dB,aresample=192000,alimiter=limit=0.61:attack=0.5:release=40:level=disabled,aresample=48000", sortie], check=True)
     os.remove(tmp); print(sortie, f"(gain {-14 - lufs:+.1f} dB)")
 
 
