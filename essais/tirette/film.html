@@ -275,7 +275,7 @@ function scene(t) {
     for (let k = 0; k < 8; k++) V_({ x: VD, z: 4 + 10 * k + ((7 * t) % 10), psi: 0 }, specDe(k, 23), { s: 7 * t, a: jour });
     if (PLAN !== '5a' && PLAN !== '5b') V_({ x: xm, z: zm, psi: cl((xm2 - xm) * 80, -13, 13) }, SPEC_MOI, { s: zm, a: jour, raye: PLAN === '6' ? ss(T.closing - 0.05, T.closing + 0.35, t) : 0 });
     const POV5 = PLAN === '5a' || PLAN === '5b';
-    if (!POV5) ARR.forEach((ta, j) => { const z = zm - 6.9 - PAS * j - 9 * Math.pow(Math.max(0, ta - t), 1.6); if (zm - z > 400) return; V_({ x: VG, z, psi: 0 }, SPEC_ARR[j], { s: z, stop: t > ta - 1.1 ? 1 : 0, ph: j === 0 && ((t > ta + 0.12 && t < ta + 0.9 && (t - ta) % 0.26 < 0.14) || (PLAN === '4' && t < T.For + 0.3 && (t - C4) % 0.62 < 0.2)) ? 1 : 0, a: jour }); });
+    if (!POV5) ARR.forEach((ta, j) => { const z = zm - 6.9 - PAS * j - 24 * Math.pow(Math.max(0, ta - t), 1.5); if (zm - z > 400) return; V_({ x: VG, z, psi: 0 }, SPEC_ARR[j], { s: z, stop: t > ta - 1.1 ? 1 : 0, ph: j === 0 && ((t > ta + 0.12 && t < ta + 0.9 && (t - ta) % 0.26 < 0.14) || (PLAN === '4' && t < T.For + 0.3 && (t - C4) % 0.62 < 0.2)) ? 1 : 0, a: jour }); });
     if (!POV5) for (let j = 4; j < 16; j++) { const ta = ARR[3] + 0.8 * (j - 3), z = zm - 6.9 - PAS * j - 9 * Math.pow(Math.max(0, ta - t), 1.6); if (zm - z < 400) V_({ x: VG, z, psi: 0 }, specDe(j, 71), { s: z, stop: 1, a: jour }); }
   }
   if (PLAN !== '5b' && PLAN !== '6') OBJ.push({ k: 'panneau', x: XS, z: ZS1, w: 2.8, h: 1.5, y0: 1.55, lignes: ['USE BOTH LANES', 'DURING BACKUPS'], taille: 30 });
@@ -292,14 +292,15 @@ function camera(t) {
   if (PLAN === '1a') { const zc = zCam1(t), u = t / C1; setCam([-0.25 + 0.2 * u, 2.25 + 1.7 * u * u, zc], [0.5 - 1.0 * ss(0.1, 0.9, u), 1.0 + 0.3 * u, zc + 30], 1120, 600); SHK.x = 5 * Math.sin(t * 41) * (0.3 + u); SHK.y = 4 * Math.sin(t * 53 + 1) * (0.3 + u); }
   else if (PLAN === '1b') { const u = (t - C1) / (C2 - C1); setCam([4.9 - 0.3 * u, 5.4 - 0.2 * u, -8.2 - 0.8 * u], [1.1, 0.6, -19.5], 1750 + 120 * u, 1000); const j = jolt(t, C1 + 0.72, 9, 34, 7); SHK.x = j; SHK.y = j * 0.6; }
   else if (PLAN === '2') { const u = (t - C2) / (C3 - C2), e = 1 - Math.pow(1 - u, 2); setCam([VD - 4.3 + 0.3 * e, 1.42, ZMOI1 + 1.9 - 0.15 * e], [VD - 0.55, 1.20, ZMOI1 + 0.06], 3300 + 380 * e, 900); }
-  else if (PLAN === '3') { const zm = zMoi(t), k = ss(T.nobody - 0.9, C4, t); setCam([0.6 - 0.4 * k, 7.4 + 6.2 * k, zm - 15.5 - 12.5 * k], [0.1, 0.6, zm + 13 - 7 * k], 1260, 560); }
-  else if (PLAN === '4') { const zm = zMoi(t), u = (t - C4) / (C5 - C4); setCam([0.5 - 0.3 * u, 1.74, zm + 6.0 - 0.5 * u], [-0.36, 1.24, zm + 0.3], 2800 + 1000 * u * u, 1040); }
+  else if (PLAN === '3') { const zm = zMoi(t), e = ss(T.took - 0.5, T.took + 0.9, t), k = ss(T.nobody - 0.75, T.nobody + 0.9, t);      // vu de devant, d'en haut : la voie vide au premier plan, lui à cheval sur les tirets, ceux qu'il bloque derrière
+    setCam([-2.3 + 0.6 * e - 0.3 * k, 7.6 - 1.3 * e + 1.5 * k, zm + 15.5 - 3.0 * e + 1.5 * k], [0.25 - 0.25 * e, 0.6, zm - 2.5 - 5 * k], 1280 + 520 * e - 120 * k, 1000 - 60 * e + 200 * k); }
+  else if (PLAN === '4') { const zm = zMoi(t), u = (t - C4) / (C5 - C4); setCam([-0.12, 2.15 - 0.2 * u, zm + 6.6 - 0.7 * u], [-0.2, 1.22, zm + 0.3], 2700 + 900 * u * u, 1060); }
   else if (PLAN === '5a' || PLAN === '5b') { const zm = zMoi(t), zs = PLAN === '5a' ? ZS1 : ZS2, t0 = PLAN === '5a' ? C5 : C5B, t1 = PLAN === '5a' ? C5B : C6, u = (t - t0) / (t1 - t0), e = 1 - Math.pow(1 - u, 2);
     setCam([-0.42, 1.24, zs - 8.4 - (PLAN === '5a' ? 26 : 13) * Math.pow(1 - u, 2.6)], [XS + 0.75 - 0.6 * e, 2.0 + 0.2 * e, zs], (PLAN === '5a' ? 2050 : 2300) + 520 * e, 800); }
-  else if (PLAN === '6') { const zm = zMoi(t), K0 = [C6, C6 + 0.50, C6 + 1.05, T.half - 0.05, T.closing - 0.30, C7 - 0.30];
-    const p = kf3(t, [[K0[0], [-3.3, 1.44, zm + 1.7]], [K0[1], [-3.5, 1.5, zm + 1.6]], [K0[2], [-5.2, 6.5, zm - 6]], [K0[3], [-1.7, 12.5, zm - 17]], [K0[4], [-1.7, 11.5, zm - 12]], [K0[5], [-1.0, 10.5, zm - 13]]]);
-    const tg = kf3(t, [[K0[0], [-0.45, 1.2, zm + 0.05]], [K0[1], [-0.45, 1.2, zm + 0.05]], [K0[2], [-0.5, 0.8, zm + 6]], [K0[3], [-1.3, 0, zm + 40]], [K0[4], [-1.3, 0, zm + 44]], [K0[5], [-0.9, 0.4, zm + 6]]]);
-    setCam(p, tg, kf(t, [[K0[0], 3300], [K0[1], 3300], [K0[2], 1500], [K0[3], 1350], [K0[4], 1350], [K0[5], 1320]]), kf(t, [[K0[0], 900], [K0[2], 900], [K0[3], 640], [K0[4], 640], [K0[5], 720]])); }
+  else if (PLAN === '6') { const zm = zMoi(t), K0 = [C6, C6 + 0.52, C6 + 0.53, T.half - 0.05, T.closing - 0.30, C7 - 0.30];      // le visage, puis coupe franche vers la vue haute (plus de grue qui frôle la carrosserie)
+    const p = kf3(t, [[K0[0], [-3.3, 1.44, zm + 1.7]], [K0[1], [-3.5, 1.5, zm + 1.6]], [K0[2], [-2.4, 10.5, zm - 13.5]], [K0[3], [-1.7, 12.5, zm - 17]], [K0[4], [-1.7, 11.5, zm - 12]], [K0[5], [-1.0, 10.5, zm - 13]]]);
+    const tg = kf3(t, [[K0[0], [-0.45, 1.2, zm + 0.05]], [K0[1], [-0.45, 1.2, zm + 0.05]], [K0[2], [-1.3, 0, zm + 30]], [K0[3], [-1.3, 0, zm + 40]], [K0[4], [-1.3, 0, zm + 44]], [K0[5], [-0.9, 0.4, zm + 6]]]);
+    setCam(p, tg, kf(t, [[K0[0], 3300], [K0[1], 3300], [K0[2], 1350], [K0[3], 1350], [K0[4], 1350], [K0[5], 1320]]), kf(t, [[K0[0], 900], [K0[1], 900], [K0[2], 640], [K0[3], 640], [K0[4], 640], [K0[5], 720]])); }
   else if (PLAN === '7') { const m = MORPH(t), k = ss(TZIP0 - 0.5, TZIP0 + 0.5, t), H = 15.5 + 4.5 * m + 10 * k, cz = -6 - 2 * m - 6 * k, cx = 0.5 * (1 - m); setCam([cx, H, cz - 0.02 * H], [cx, 0, cz], 1200); }
   else if (t < T8B) { const u = (t - C8) / (T8B - C8), zm = zMoi8(t); setCam([VD - 3.75, 1.36, zm + 1.25], [VD - 0.55, 1.20, zm + 0.06], 2500 + 220 * u, 860); }
   else { const u = (t - T8B) / (TCART + 0.4 - T8B), zm = zMoi8(t); setCam([3.6 - 0.5 * u, 5.0 + 0.4 * u, zm - 9.5], [0.7, 0.7, zm + 11], 1500, 600); }
