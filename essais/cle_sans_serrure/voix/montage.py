@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Voix du Reel « la tirette » (ép. 150, fusion tardive) : une prise Kore coupée à ses silences et reposée avec des silences voulus
-(le blanc après « It felt great. », après « For about a mile. », avant la phrase de fin). Même code que essais/roues_droites/voix/montage.py,
+"""Voix du Reel « la clé morte et la poignée sans serrure » (ép. 151) : une prise Kore coupée à ses silences et reposée avec des silences voulus
+(le blanc après « the dashboard. », le temps de lire le message, et avant la phrase de fin). Même code que essais/tirette/voix/montage.py,
 sauf la fin : la phrase d'envoi (« Send this to… », script.json → envoi) est dite dans la même prise, posée après le récit et laissée
 sans sous-titre (h 14/12/2026 00:50 : « tu dois dire avec la vois le "send this..." sans l'écrire »).
   python3 essais/cle_sans_serrure/voix/montage.py [A]  → voix/voix_montee.wav + voix/mots.json + ../voix.js (lu par le film)
@@ -11,9 +11,9 @@ import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 P = sys.argv[1] if len(sys.argv) > 1 else 'A'
 RACINE = os.path.join(H, '..', '..', '..')
-SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep150_zippermerge', 'script.json')))
+SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep151_nokeyhole', 'script.json')))
 # silence voulu APRÈS le mot (secondes) ; les autres pauses de la prise sont ramenées à 0,13 s
-GAPS = {'front.': 0.32, 'hundred.': 0.42, 'lanes.': 0.26, 'me.': 0.45, 'great.': 0.55, 'mile.': 0.60, 'sign.': 0.32, 'merge.': 0.50, 'road.': 0.28, 'early.': 0.50, 'shorter.': 0.50, 'hated?': 0.38, 'right.': 0.85}
+GAPS = {'morning.': 0.22, 'times.': 0.20, 'nothing.': 0.36, 'deal.': 0.20, 'inside.': 0.30, 'keyhole.': 0.40, 'car.': 0.40, 'cap?': 0.22, 'off.': 0.26, 'it.': 0.38, 'thief.': 0.42, 'key.': 0.22, 'charger.': 0.40, 'started.': 0.32, 'dashboard.': 0.70, 'month.': 0.80}
 GAPS.update(json.loads(os.environ.get('GAPS_JSON', '{}')))
 FIN = 1.1                      # image tenue après le dernier mot
 mots = json.load(open(f'{H}/mots_{P}.json'))
