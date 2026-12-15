@@ -1,0 +1,33 @@
+{
+ "id": "juge-du-film-avant-h",
+ "nom": "Faire lire le film par le juge séparé avant de le montrer à h, et poser la carte du verrou avec le film",
+ "type": "procede",
+ "etapes": [
+  6
+ ],
+ "fonction": "Le verrou de sortie refuse un film dont le verdict porte un défaut grave ; si le juge ne lit le film qu'après l'ordre de h, la sortie attend une correction, puis une seconde réponse de h.",
+ "quand": "Dès qu'un film entier est rendu : demander une lecture au fil du juge (copie dans /mnt/project-files/relectures/<ép>/), corriger les défauts graves, puis envoyer le film à h avec, dans le même envoi, la carte « passer outre le verrou d'export » si le film est fait main. Donner au juge le SHA-256 de l'export du dépôt et les MD5 des flux décodés : le dossier partagé réécrit les MP4, l'empreinte de la copie diffère.",
+ "eviter": "Montrer à h un film que personne d'autre n'a lu ; prendre un « publie » de h pour un accord sur le verrou d'export quand aucune carte ne le lui a demandé.",
+ "exemples": [
+  "tirette (ép. 150) : v2 montrée à h à 00:23, « Publie merxi » à 10:58, défaut grave trouvé par le juge à 11:03 (on ne voyait pas que le narrateur bloquait les deux voies), v3 et v4, carte du verrou sans réponse pendant 5 h, sortie à 16:08",
+  "roues droites (ép. 149) : export v6 refusé par le verrou de sortie sur le verdict du juge après le « parfais publie » de h, sortie 18 h plus tard"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.6,
+  "resume": "Deux sorties retardées de 5 h et de 18 h (ép. 150 et 149) parce que le juge a lu le film après l'ordre de h. L'ordre inverse n'a pas encore été essayé : le gain attendu n'est pas mesuré.",
+  "sources": [
+   "essais/tirette/CONTROLE.md",
+   "essais/roues_droites/CONTROLE.md"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-12-15"
+}

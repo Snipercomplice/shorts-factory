@@ -1,0 +1,32 @@
+{
+ "id": "piege-relance-tournee-mode-test",
+ "nom": "Relancer la tournée de publication à la main part en mode test : rien n'est publié",
+ "type": "piege",
+ "etapes": [
+  6
+ ],
+ "fonction": "Quand Instagram refuse la vidéo parce que le tunnel Cloudflare n'a pas répondu, il faut relancer la tournée ; la relance à la main de publier.yml vérifie seulement les jetons par défaut et finit en « success » sans rien publier.",
+ "quand": "Après un échec d'une plateforme dans la tournée (journal : « Le tunnel Cloudflare n'a pas donné d'adresse ») : gh api -X POST …/actions/workflows/publier.yml/dispatches -f ref=main -F 'inputs[test]=false', puis lire statut.json sur main (plateformes.instagram) et la ligne « Reel publié → » du journal. La plateforme déjà publiée n'est pas renvoyée.",
+ "eviter": "Lancer le dispatch sans l'entrée test=false et croire la sortie faite parce que la tournée est verte ; attendre la tournée planifiée (toutes les 30 min) quand h attend les liens.",
+ "exemples": [
+  "tirette (ép. 150, 15/12/2026) : Facebook publié à 16:08, Instagram refusé (tunnel), première relance en mode test sans effet, seconde avec test=false : Instagram en ligne à 16:17"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.9,
+  "resume": "Vu une fois le 15/12/2026 (tournées 49572914970 en mode test, 49573176191 avec test=false) ; le défaut par défaut est écrit dans .github/workflows/publier.yml (inputs.test, default true).",
+  "sources": [
+   ".github/workflows/publier.yml",
+   "episodes/en_ep150_zippermerge/statut.json"
+  ]
+ },
+ "reels": {
+  "avec": [],
+  "complet": false
+ },
+ "statut": "actif",
+ "maj": "2026-12-15"
+}
