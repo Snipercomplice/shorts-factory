@@ -269,9 +269,9 @@ function scene(t) {
     RAT = { mouth: 'smile', eyeO: 1.05, pupil: 1.0, lookX: kf(t, [[C8, -8], [C8 + 0.45, 0]]), lookY: 0, ears: 0.02, tilt: 0.06 * PATTE, browUp: 0.5 * PATTE };
     return; }
   const zm = zMoi(t), xm = xMoi(t), xm2 = xMoi(t + 0.1), jour = ss(0.52, 0.80, (t - TL0) / (TL1 - TL0)), soir = 1 - ss(0.22, 0.46, (t - TL0) / (TL1 - TL0));
-  if (soir > 0.01) for (let k = -12; k < 60; k++) V_({ x: VD, z: zm + PAS * k + 2.4, psi: 0 }, specDe(k + 60, 11), { stop: 1, a: soir });
+  if (soir > 0.01) for (let k = -12; k < 60; k++) if (PAS * k + 2.4 < 9) V_({ x: VD, z: zm + PAS * k + 2.4, psi: 0 }, specDe(k + 60, 11), { stop: 1, a: soir });
   if (jour > 0.01) {
-    for (let k = -12; k < 80; k++) { if (k === 0) continue; const z = zm + PAS * k; if (z > -6) continue; V_({ x: VD, z, psi: 0 }, specDe(k + 200, 13), { s: z, stop: (Math.floor(t * 0.7 + k * 0.37) % 3 === 0) ? 1 : 0, a: jour }); }
+    for (let k = -12; k < 80; k++) { if (k === 0) continue; const z = zm + PAS * k; if (z > -6 || (PLAN === '3' && k > 0)) continue; V_({ x: VD, z, psi: 0 }, specDe(k + 200, 13), { s: z, stop: (Math.floor(t * 0.7 + k * 0.37) % 3 === 0) ? 1 : 0, a: jour }); }
     for (let k = 0; k < 8; k++) V_({ x: VD, z: 4 + 10 * k + ((7 * t) % 10), psi: 0 }, specDe(k, 23), { s: 7 * t, a: jour });
     if (PLAN !== '5a' && PLAN !== '5b') V_({ x: xm, z: zm, psi: cl((xm2 - xm) * 80, -13, 13) }, SPEC_MOI, { s: zm, a: jour, raye: PLAN === '6' ? ss(T.closing - 0.05, T.closing + 0.35, t) : 0 });
     const POV5 = PLAN === '5a' || PLAN === '5b';
@@ -293,7 +293,7 @@ function camera(t) {
   else if (PLAN === '1b') { const u = (t - C1) / (C2 - C1); setCam([4.9 - 0.3 * u, 5.4 - 0.2 * u, -8.2 - 0.8 * u], [1.1, 0.6, -19.5], 1750 + 120 * u, 1000); const j = jolt(t, C1 + 0.72, 9, 34, 7); SHK.x = j; SHK.y = j * 0.6; }
   else if (PLAN === '2') { const u = (t - C2) / (C3 - C2), e = 1 - Math.pow(1 - u, 2); setCam([VD - 4.3 + 0.3 * e, 1.42, ZMOI1 + 1.9 - 0.15 * e], [VD - 0.55, 1.20, ZMOI1 + 0.06], 3300 + 380 * e, 900); }
   else if (PLAN === '3') { const zm = zMoi(t), e = ss(T.took - 0.5, T.took + 0.9, t), k = ss(T.nobody - 0.75, T.nobody + 0.9, t);      // vu de devant, d'en haut : la voie vide au premier plan, lui à cheval sur les tirets, ceux qu'il bloque derrière
-    setCam([-2.3 + 0.6 * e - 0.3 * k, 7.6 - 1.3 * e + 1.5 * k, zm + 15.5 - 3.0 * e + 1.5 * k], [0.25 - 0.25 * e, 0.6, zm - 2.5 - 5 * k], 1280 + 520 * e - 120 * k, 1000 - 60 * e + 200 * k); }
+    setCam([-2.3 + 2.05 * e, 7.6 - 1.2 * e + 1.2 * k, zm + 15.5 - 2.5 * e + 1.0 * k], [0.25 - 0.25 * e, 0.6, zm - 2.5 - 4 * k], 1280 + 560 * e - 120 * k, 1000 - 60 * e + 50 * k); }
   else if (PLAN === '4') { const zm = zMoi(t), u = (t - C4) / (C5 - C4); setCam([-0.12, 2.15 - 0.2 * u, zm + 6.6 - 0.7 * u], [-0.2, 1.22, zm + 0.3], 2700 + 900 * u * u, 1060); }
   else if (PLAN === '5a' || PLAN === '5b') { const zm = zMoi(t), zs = PLAN === '5a' ? ZS1 : ZS2, t0 = PLAN === '5a' ? C5 : C5B, t1 = PLAN === '5a' ? C5B : C6, u = (t - t0) / (t1 - t0), e = 1 - Math.pow(1 - u, 2);
     setCam([-0.42, 1.24, zs - 8.4 - (PLAN === '5a' ? 26 : 13) * Math.pow(1 - u, 2.6)], [XS + 0.75 - 0.6 * e, 2.0 + 0.2 * e, zs], (PLAN === '5a' ? 2050 : 2300) + 520 * e, 800); }
