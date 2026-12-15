@@ -1,0 +1,44 @@
+{
+ "id": "piege-suite-devinee",
+ "nom": "La suite se devine dès les premières secondes : on part au milieu",
+ "type": "piege",
+ "etapes": [
+  1,
+  2,
+  3
+ ],
+ "fonction": "Le spectateur qui a compris où va le film n'a plus rien à attendre : il reste le temps de vérifier son idée, puis il passe au suivant.",
+ "quand": "—",
+ "eviter": "Un récit dont l'ouverture montre déjà la cause et la conséquence (la voiture qui attend roues tournées, le camion qui arrive derrière). Avant de dessiner, faire lire les dix premières secondes du script à un lecteur neuf et lui demander la suite : au-delà d'une chance sur deux de deviner, réécrire pour que la réponse arrive dans les dernières secondes, ou donner tôt ce qui se devine et déplacer le blocage sur ce qui ne se devine pas (ép. 151 : la lame cachée dite en phrase 2, la poignée sans serrure devient le blocage).",
+ "exemples": [
+  "roues droites (ép. 149) : 29,6 % d'abandon à 3 s mais 14,5 s regardées sur 34,2 ; h le soir même : « je pense que les gens devinent juste », « et qu'ils skippent »",
+  "farine (ép. 148) : la raison du tête-à-queue n'arrive qu'à la fin, 72 % regardés",
+  "tirette (ép. 150), script réécrit après un lecteur qui devinait à 70 % : 21,5 s regardées sur 34,1 à H+2,7"
+ ],
+ "sujets_pour": [],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "negatif",
+  "confiance": 0.4,
+  "resume": "Un film (ép. 149 : 42 % regardés, 1 886 vues à H+24) contre deux dont la réponse arrive tard (ép. 148 : 72 %, 23 536 vues ; ép. 150 : 63 % à H+2,7). Trois films, des sujets différents : la cause n'est pas isolée. Le test du lecteur n'a qu'un lecteur qui connaît déjà les sujets.",
+  "sources": [
+   "mesures/journal_lot.md",
+   "essais/roues_droites/CONTROLE.md",
+   "essais/tirette/CONTROLE.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep149_leftwait"
+  ],
+  "sans": [
+   "en_ep148_flourskid",
+   "en_ep150_zippermerge"
+  ],
+  "complet": false
+ },
+ "decision_h": "h 14/12 22:31 « je pense que les gens devinent juste » ; « et qu'ils skippent »",
+ "statut": "actif",
+ "maj": "2026-12-15"
+}
