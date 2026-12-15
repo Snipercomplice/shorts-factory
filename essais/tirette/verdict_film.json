@@ -1,0 +1,42 @@
+{
+  "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+  "date": "2026-12-15T15:06:50Z",
+  "fichiers": {
+    "Tirette_Instagram_v4.mp4": "336163ff2acf122a0919a3eab5b1986c0a4ab96eb9a65f7a9648b6b298bb7d8e"
+  },
+  "verdicts": {
+    "R02": "au niveau",
+    "R29": {
+      "gagnants": [
+        "pince",
+        "garage",
+        "volant"
+      ],
+      "image": "au niveau",
+      "son": "au niveau",
+      "rythme": "au niveau"
+    }
+  },
+  "defauts": {
+    "graves": [],
+    "leve": [
+      "5,5-9,2 s : la voiture crème du raton reste à cheval sur les tirets jusqu'à la coupe, une file coincée derrière elle dans chaque voie : « I took up both lanes. Nobody got past me » se voit (grave de la v2 levé en v3, mineurs de la v3 levés en v4).",
+      "Plus de pick-up coupé au premier plan."
+    ],
+    "mineurs": [
+      "20,5-23,2 s : rabattements trop tournés en vue du dessus.",
+      "21-22 s : « Minnesota's highway department says » en tout petit ; « Minnesota DOT » petit aussi dans le graphique (24-26 s).",
+      "30,8-34,1 s : carton de fin presque fixe et phrase finale sans sous-titre (choix de h).",
+      "« He was the only one doing it right » : « only » est une formule de narrateur (INDOT : « they're doing it right! ») ; fusion tardive valable dans les bouchons seulement, à redire en description."
+    ]
+  },
+  "controle": {
+    "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+    "copie_jugee": "/mnt/project-files/relectures/en_ep150/Tirette_Instagram_v4.mp4 (octets c3648d48…, flux décodés MD5 vidéo b56cf7a2c8370f12faec8e5ef7cad1e9, audio 53a27fc340708c5131e676dcf4cc4020 : égaux aux valeurs annoncées)",
+    "mesures": "34,09 s, 1022 images, 1080x1920, -14,2 LUFS, crête -2,7 dBFS, 0 bord noir sur toutes les images",
+    "comparaison_v3": "images différentes de la v3 (écart moyen > 1 niveau de gris) seulement entre 4,57 et 9,17 s ; images pleine taille revues à 6,6 / 7,4 / 8,2 / 9,0 / 9,6 s",
+    "jugements_appuyes": "juge_film_v2.json (film entier) et juge_film_v3.json (4,5-17,5 s)",
+    "sources": "essais/tirette/sources.md au commit 0950c09 : panneaux MnDOT, « as much as 40 percent », INDOT",
+    "limite": "son non jugé à l'oreille (le flux audio de l'export diffère de celui des copies v2-v3 par son MD5 : -14,2 LUFS et crête -2,7 dBFS contre -14,1 et -2,8, écart de remastérisation non écouté) ; gagnants comparés de mémoire ; heure lue à l'horloge"
+  }
+}
