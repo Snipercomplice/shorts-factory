@@ -10,6 +10,8 @@
    - Mesure sur une VW GTI 2009 : « The remote seems to work better when held to the head though the improvement isn't as marked as one might have expected » ; « The best possible orientation seems to be to hold the remote flat against your temple » ; contre la poitrine, c'est pire.
 
 ## Ce que le film dit, et sa limite
-- « your whole head becomes the antenna » : formulation de Snopes et Siemens (couplage capacitif, fluides conducteurs). « salty water » : les liquides du corps conduisent parce qu'ils sont salés (le film ne donne pas de pourcentage).
+- « Your head is mostly water » : Snopes (« how much water they contain (around 73%, according to Healthline) »). « your whole head becomes the antenna » : formulation de Snopes (« turns it into a temporary antenna ») et Siemens (couplage capacitif, fluides conducteurs).
+- « Against my chest first. Nothing. » : Mueller (« holding the remote to your chest is worse than just holding it at arm's length »). « flat on my temple » : Mueller (meilleure orientation).
+- « Engineers even simulated it » : Siemens Simcenter (simulation Feko).
 - « It only adds a few car lengths » : Siemens ; Mueller confirme un gain modeste. Le film ne promet pas un doublement.
 - Description : le gain dépend de la clé et de l'orientation ; à plat contre la tempe marche le mieux (Mueller).

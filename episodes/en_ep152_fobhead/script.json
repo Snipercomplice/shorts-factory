@@ -1,19 +1,47 @@
 {
  "id": "en_ep152_fobhead",
  "lang": "en",
- "style": "Low, warm storytelling voice telling a friend what happened to her at the mall yesterday, still amused. Fast, lively, natural conversational pace, words run together the way people really talk, short pauses only at full stops. Dry, subtle humour, never dramatic, never announcer-like. 'Nothing.' flat. 'Like she was thinking really hard.' a little aside, lower, amused. 'my lights blinked back' quietly delighted. The explanation light and quick, like a fun fact between friends. The last narrative line deadpan, with a beat before 'thinking really hard'. The very last line (Send this...) light, an afterthought with a smile.",
+ "style": "Low, warm storytelling voice telling a friend what happened to her at the mall yesterday, still amused. Fast, lively, natural conversational pace, words run together the way people really talk, short pauses only at full stops. Dry, subtle humour, never dramatic, never announcer-like. 'Nothing.' flat. 'Like she was thinking really hard.' a little aside, lower, amused. 'Nothing.' (both times) flat. 'my lights blinked back' quietly delighted. The explanation light and quick, like a fun fact between friends. The last narrative line deadpan, with a beat before 'thinking really hard'. The very last line (Send this...) light, an afterthought with a smile.",
  "format": "Reel fait main 7 (17/12/2026, ordre de h 13:33 « fais un beau reel viral grace a ce que tu as appris »). Famille de nos Reels les plus envoyés (clé morte ép. 41 : 1 092 partages ; rétro dégivrage ép. 101 : 867) : coincé, et un geste caché qui sauve. Geste du quotidien qui rate au « je » dès la première phrase (on ne retrouve pas sa voiture sur le parking du centre commercial avant Noël), puis une chaîne de boucles ouvertes : une inconnue met sa clé contre sa tête, sa voiture répond, j'essaie, la mienne répond, pourquoi, et la chute qui rappelle l'aparté du début. Idée d'image : le parking enneigé la nuit vu de très haut, le signal de la clé dessiné comme une onde de lumière qui s'étale sur les toits ; une tête qui s'allume comme une lanterne ; à la fin, tout le parking couvert d'ondes qui se croisent comme des gouttes sur un étang.",
  "sources": "Lues le 17/12/2026 (détail dans essais/cle_tete/sources.md) : Snopes, « Holding a Key Fob to Head Boosts How Far Away You Can Remotely Lock/Open a Car? » (2/1/2024, note True) ; Siemens Simcenter, « Digital debunking: Using your head to extend your RKE range » (simulation Feko, 315 MHz : gain réel, « a few car lengths ») ; C. Mueller, Physics Stack Exchange, réponse 103759 (mesure : gain réel mais modeste, meilleur à plat contre la tempe).",
  "lines": [
-  {"id": "hook", "text": "I lost my car. Mall parking lot, two days before Christmas."},
-  {"id": "press", "text": "I pressed the key. Nothing. Too far."},
-  {"id": "lady", "text": "Then the lady next to me held her key against her head. Like she was thinking really hard."},
-  {"id": "blink", "text": "And way down the row, her car blinked."},
-  {"id": "try", "text": "So I tried it. Key to my head."},
-  {"id": "mine", "text": "Three rows away, my lights blinked back."},
-  {"id": "why", "text": "Your head is full of salty water. Hold the key against it, and your whole head becomes the antenna."},
-  {"id": "proof", "text": "It only adds a few car lengths. But a physicist measured it, and engineers simulated it. It's real."},
-  {"id": "end", "text": "Then I looked around. Half the parking lot was thinking really hard."}
+  {
+   "id": "hook",
+   "text": "I lost my car. Mall parking lot, two days before Christmas."
+  },
+  {
+   "id": "press",
+   "text": "I pressed the key. Nothing. Too far."
+  },
+  {
+   "id": "lady",
+   "text": "Then the lady next to me held her key against her head. Like she was thinking really hard."
+  },
+  {
+   "id": "blink",
+   "text": "And way down the row, her car blinked."
+  },
+  {
+   "id": "chest",
+   "text": "So I tried it. Against my chest first. Nothing."
+  },
+  {
+   "id": "temple",
+   "text": "Then flat on my temple. Three rows away, my lights blinked back."
+  },
+  {
+   "id": "why",
+   "text": "Your head is mostly water. Hold the key against it, and your whole head becomes the antenna."
+  },
+  {
+   "id": "proof",
+   "text": "It only buys you a few car lengths. Engineers even simulated it."
+  },
+  {
+   "id": "end",
+   "text": "Then I looked around. Half the parking lot was thinking really hard."
+  }
  ],
- "envoi": "Send this to someone who always forgets where they parked."
+ "envoi": "Send this to someone who always forgets where they parked.",
+ "lecteur": "Script v2 après le test du lecteur (fil du juge, 17/12, /mnt/project-files/relectures/en_ep152/lecteur_neuf_v1.json, lecteur non neuf, 80 % deviné) : un premier essai raté contre la poitrine (Mueller : pire qu'à bout de bras) relance avant la tempe ; « a physicist measured it » retiré (Mueller n'est pas présenté comme physicien) ; « salty water » devient « mostly water » (Snopes : environ 73 %) ; « It's real » retiré (ton de pub)."
 }
