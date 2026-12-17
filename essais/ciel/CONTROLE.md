@@ -84,3 +84,4 @@ Procédés : image qui porte le sens (chaque étoile = un jour), lumière et par
 - Fin : le moteur monte et s'arrête ; l'enregistrement est coupé juste après l'arrêt (sa suite contenait le bip et une portière tardive) ; une portière qui se ferme quand elle descend (Mixkit 1564), puis quelques pas sur le gravier (Mixkit 1274) jusqu'à eux ; plus rien ne roule ensuite ; piano, puis l'interrupteur de la chambre.
 - Mix −14,9 LUFS, 0 bloquant, 1 point à revoir (29 s).
 - Montrée à h le 17/12 ; tampon du juge demandé (`juge_film_v9.json`).
+- Tampon du juge sur la v9 (17/12 19:04Z, `juge_film_v9.json`) : 0 grave, rien de cassé, image identique à la v8 ; avec l'image le retour est sans ambiguïté ; au son seul l'arrivée n'est pas encore sûre (le moteur s'éteignait en fondu de 0,75 s). Corrigé dans `son.py` pour le prochain montage (moteur coupé net à l'arrêt, 0,8 s de silence avant la portière) ; le fichier montré à h n'a pas été remplacé.

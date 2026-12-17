@@ -83,8 +83,9 @@ def main():
     arret = 9.0      # seconde de l'enregistrement où la voiture s'arrête ; avant, le moteur monte (4 à 8,6 s) ; après, le frein à main (9,75 s) et la portière (10,25 s)
     poser(fx, vient, e("auto_visite") - 1.7, arret - 1.7, arret + 0.4, -25, fi=1.2, fo=0.3)
     # la fin : dans le silence, après la main arrêtée, un moteur qui MONTE et s'arrête (le juge v7 entendait une voiture qui s'éloigne : on jouait la décrue), puis la portière
-    monte = vient * courbe([(0, -9), (arret - 2.9, -9), (arret - 0.5, 0), (20, 0)], np.arange(len(vient)) / SR)[:, None]
-    poser(fx, monte, auto_r - 2.9, arret - 2.9, arret + 0.35, -15, fi=1.2, fo=0.3)      # coupé juste après l'arrêt : la suite de l'enregistrement (un bip, une portière tardive) se lisait comme un départ (juge v8)
+    plein = arret - 0.4      # dernière seconde où le moteur est encore à plein régime dans l'enregistrement (ensuite il ralentit : en fondu, ça s'entend comme un moteur qui s'éloigne, tampon du juge sur la v9)
+    monte = vient * courbe([(0, -9), (plein - 2.9, -9), (plein - 0.4, 0), (20, 0)], np.arange(len(vient)) / SR)[:, None]
+    poser(fx, monte, auto_r - 2.9, plein - 2.9, plein, -15, fi=1.2, fo=0.07)      # coupé net quand la voiture s'arrête : le contact, pas un fondu ; 0,8 s de silence avant la portière      # coupé juste après l'arrêt : la suite de l'enregistrement (un bip, une portière tardive) se lisait comme un départ (juge v8)
     # puis, dans l'ordre : la portière qui se ferme quand je descends, quelques pas sur le gravier jusqu'à eux ; rien ne roule après
     coup(fx, dedans("portiere_claque", 2500), e("descend") + 0.05, -20, fo=0.2)
     pas = crete(bande(rec("pas_gravier"), 120, 3200)); poser(fx, pas, e("descend") + 0.3, 0.45, 0.45 + (e("bras") - e("descend") - 0.35), -27, fi=0.15, fo=0.5)
