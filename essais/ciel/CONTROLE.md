@@ -35,3 +35,11 @@ Procédés : image qui porte le sens (chaque étoile = un jour), lumière et par
 - Sous-titres : Charter gras 60 px, liseré sombre, ombre nette.
 - Sons : grillons de l'étang baissés à l'ouverture (−41 puis −37 dB), le reste inchangé. Mix −14,4 LUFS, 0 bloquant.
 - Mesures : mouvement 1,4 à 2,2 de 18 à 28 s (v3 : 0,5 à 0,9) ; luminance 30 à 38.
+- Juge (17/12 17:29Z, `/mnt/project-files/relectures/en_ep154/juge_film_v4.json`) : aucun grave, R02 et R29 au niveau, barre de h « oui, à montrer » (confiance moyenne ; risque dit : ton trop doux pour un public qui scrolle). 3 mineurs : aigu cristallin de 0 à 3 s, clics secs, fenêtre reflétée sous la deuxième ligne en cadre serré.
+
+## v5 (17/12, soir) : les 3 mineurs du juge
+- Film : `/mnt/project-files/videos/ciel/Ciel_v5.mp4`, 32,16 s, SHA-256 68b6417a4c28c070…
+- L'aigu cristallin venait de l'introduction du piano (8 s dans le registre d'une boîte à musique, sans main gauche) : le morceau entre maintenant à sa 8e seconde, mesures inchangées. Grillons passés sous 2,6 kHz tant que la maison vit.
+- Clics des visites et du retour : passe-bas à 3 kHz. Grave sous la perte baissé de 2 dB et posé après « already ».
+- Voile plus dense sous le texte en cadre serré.
+- Mix −14,4 LUFS, 0 bloquant, 1 point à revoir (11 s).

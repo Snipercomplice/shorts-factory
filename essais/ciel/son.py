@@ -22,7 +22,7 @@ TL = json.load(open(sys.argv[1])); DUR = TL["dur"]; N = int(SR * DUR); T = np.ar
 EV = {e["name"]: e["t"] for e in TL["events"]}
 SON = "/mnt/project-files/son/en_ep154_emptysky"
 VOIX = f"{H}/voix/voix_montee.wav"; VOIX_DB = -15
-MUSIQUE_A = float(os.environ.get("MUSIQUE_A", "0"))      # seconde du morceau où l'on entre
+MUSIQUE_A = float(os.environ.get("MUSIQUE_A", "8"))      # seconde du morceau où l'on entre : après l'introduction dans l'aigu (boîte à musique), quand la main gauche arrive ; un multiple de 4 s garde les mesures
 MUSIQUE_T = float(os.environ.get("MUSIQUE_T", "-1"))    # -1 : calé sur l'interrupteur    # seconde du film où le morceau commence
 rec = lambda nom: lire(f"{SON}/{nom}.wav")
 crete = lambda x: x / (np.abs(x).max() or 1)
@@ -46,12 +46,14 @@ def main():
 
     noir, creux = e("noir"), e("seule_part") - 0.75      # creux : le silence avant la dernière phrase
     # --- la nuit au bord de l'étang : à peine là tant que la maison vit (le juge entendait un scintillement de banque de sons à l'ouverture), présente quand elle s'est tue
-    et = crete(bande(rec("etang"), 150, 9000))
-    amb += boucle(et, 4.0, 60.0, N, xf=1.5)[:N] * courbe([(0, -41), (3.0, -37), (eteint - 0.3, -37), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (creux, -30), (creux + 0.5, -44), (seule + 0.3, -44), (seule + 1.2, -32), (DUR, -32)], T)[:, None]
+    brut = rec("etang"); et = crete(bande(brut, 150, 9000)); sourd = bande(brut, 150, 2600); sourd = sourd / (np.abs(bande(brut, 150, 9000)).max() or 1)
+    niveau = courbe([(0, -41), (3.0, -37), (eteint - 0.3, -37), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (creux, -30), (creux + 0.5, -44), (seule + 0.3, -44), (seule + 1.2, -32), (DUR, -32)], T)
+    ouvert = ss(eteint - 0.3, eteint + 0.4, T)      # tant que la maison vit, les grillons restent sourds (plus d'aigu cristallin à l'ouverture)
+    amb += (boucle(sourd, 4.0, 60.0, N, xf=1.5)[:N] * (1 - ouvert)[:, None] + boucle(et, 4.0, 60.0, N, xf=1.5)[:N] * ouvert[:, None]) * niveau[:, None]
 
     # --- le piano (mi mineur, 60 à la noire, mesures de 4 s : posé pour qu'une mesure tombe sur l'interrupteur, la suivante sur la nuit)
     p = lire(f"{SON}/m_reflections.mp3", ss=MUSIQUE_A or None); d0 = int(MUSIQUE_T * SR); p = np.pad(p, ((d0, 0), (0, 0)))[:N]; p = np.pad(p, ((0, max(0, N - len(p))), (0, 0)))
-    p = p / rms(p[np.abs(p).max(1) > 0.005])
+    p = p / rms(p[np.abs(p).max(1) > 0.005]); p *= ss(MUSIQUE_T, MUSIQUE_T + 0.35, T)[:, None]
     mus += p * courbe([(0, -28), (eteint - 0.4, -28), (eteint + 0.1, -34), (noir - 0.3, -34), (noir + 0.4, -29), (creux, -29), (creux + 0.45, -52), (seule + 0.25, -52), (seule + 1.0, -30), (retour - 0.2, -29), (retour + 0.5, -23), (DUR, -23)], T)[:, None]
 
     # --- la pluie d'étoiles : un souffle d'air qui monte avec le débit, coupé net à l'interrupteur
@@ -61,19 +63,19 @@ def main():
     fx += air * (db(-29) * debit ** 0.7 * (1 - ss(eteint - 0.12, eteint + 0.02, T)))[:, None]
 
     # --- « Then you move out. » : l'interrupteur
-    clic = crete(rec("interrupteur"))
+    clic = crete(rec("interrupteur")); doux = crete(bande(rec("interrupteur"), None, 3000))      # de loin, un interrupteur est mat
     coup(fx, clic, eteint, -15, fo=0.05)
 
     # --- « are already gone » : le grave sous la perte (tenu au-dessus de 55 Hz : un téléphone ne rend rien en dessous)
-    coup(fx, crete(bande(rec("grave"), 55, 240)), noir - 0.25, -17, fi=0.45, fo=2.2, dur=4.2)
+    coup(fx, crete(bande(rec("grave"), 55, 240)), noir - 0.1, -19, fi=0.5, fo=2.2, dur=4.2)
 
     # --- les visites : la chambre se rallume, on entend l'interrupteur de loin
     n = 0
     while e(f"visite_{n}") is not None:
-        coup(fx, clic, e(f"visite_{n}"), -24, fo=0.05); n += 1
+        coup(fx, doux, e(f"visite_{n}"), -22, fo=0.05); n += 1
 
     # --- la dernière : la chambre se rallume pour de bon
-    coup(fx, clic, retour, -18, fo=0.05)
+    coup(fx, doux, retour, -16, fo=0.05)
 
     vx = lire(VOIX, mono=True); vx = np.pad(vx[:N], (0, max(0, N - len(vx))))
     ducking(amb, fx, vx, amb_db=-4, fx_db=-6); ducking(mus, np.zeros((N, 2)), vx, amb_db=-5)

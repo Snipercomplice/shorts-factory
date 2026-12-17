@@ -364,7 +364,7 @@ const CARTES = (function () {
     return { rangs: k >= 0 ? [mots.slice(0, k + 1), mots.slice(k + 1)] : [mots], a: mots[0][0] - 0.12, b: 0, fin: mots[mots.length - 1][1] };
   }).map((c, i, L) => { c.b = Math.min(L[i + 1] ? L[i + 1].a - 0.1 : 1e9, c.fin + (i === L.length - 1 ? 1.2 : 1.7)); return c; });
 })();
-function texte(t) {
+function texte(t, cam) {
   const g = X; g.save(); g.textBaseline = "middle"; g.textAlign = "left";
   g.font = "bold 60px 'Bitstream Charter', Charter, Georgia, serif"; g.lineJoin = "round";
   const esp = g.measureText(" ").width;
@@ -372,7 +372,7 @@ function texte(t) {
   CARTES.forEach((c) => {
     if (t < c.a || t > c.b) return;
     const sortie = 1 - rampe(t, c.b - 0.45, c.b), entree = rampe(t, c.a, c.a + 0.4), yc = c.rangs.length === 1 ? 1482 : 1482;
-    g.save(); g.globalAlpha = 0.5 * sortie * entree; g.translate(CX, yc); g.scale(3.4, 1); const gr = g.createRadialGradient(0, 0, 0, 0, 0, 150); gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(-150, -150, 300, 300); g.restore();
+    g.save(); g.globalAlpha = (0.5 + 0.34 * rampe(cam.z, 1.45, 2.05)) * sortie * entree;      // en cadre serré, le reflet de la fenêtre passe sous le texte : voile plus dense g.translate(CX, yc); g.scale(3.4, 1); const gr = g.createRadialGradient(0, 0, 0, 0, 0, 150); gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(-150, -150, 300, 300); g.restore();
     c.rangs.forEach((rang, i) => {
       const larg = rang.reduce((s, m) => s + g.measureText(m[2]).width, 0) + esp * (rang.length - 1);
       let x = CX - larg / 2; const y = (c.rangs.length === 1 ? 1482 : 1444 + i * 78);
@@ -403,7 +403,7 @@ window.draw = function (t) {
   }
   rive(t, cam);
   const v = g.createRadialGradient(CX, cam.hy - 120, 420, CX, cam.hy - 120, 1300); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.5)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
-  texte(t);
+  texte(t, cam);
   g.save(); g.globalCompositeOperation = "overlay"; g.globalAlpha = 0.07; const ox = (Math.floor(t * 30) * 97) % 360, oy = (Math.floor(t * 30) * 53) % 360;
   for (let y = -oy; y < H; y += 360) for (let x = -ox; x < W; x += 360) g.drawImage(GRAIN, x, y); g.restore();
   return etat;      // pas de fondu final : la dernière image a le cadre de la première, le film boucle
