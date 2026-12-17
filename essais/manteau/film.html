@@ -422,7 +422,7 @@ function profilTete(t, x, y, sc, o = {}) {      // une tête de raton de profil,
   g.fillStyle = MASK; g.beginPath(); g.moveTo(-10, -30); g.quadraticCurveTo(40, -46, 92, -10); g.quadraticCurveTo(60, 14, 10, 4); g.closePath(); g.fill();      // le masque
   g.fillStyle = '#fff'; g.beginPath(); g.ellipse(52, -14, 13, o.oeil ?? 13, 0, 0, TAU); g.fill(); g.fillStyle = '#1A1C20'; g.beginPath(); g.arc(57, -14, 7, 0, TAU); g.fill();
   g.fillStyle = FUR_D; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(-60 + i * 8, 40 + i * 4, 14, 22, 0.4, 0, TAU); g.fill(); }
-  if (o.bonnet) { g.fillStyle = lin(0, -120, 0, -20, [[0, '#4a7fc0'], [1, '#2f5f9a']]); g.beginPath(); g.moveTo(-92, -10); g.quadraticCurveTo(-90, -118, 0, -122); g.quadraticCurveTo(80, -118, 86, -34); g.closePath(); g.fill(); g.fillStyle = '#e9e3d6'; g.beginPath(); g.moveTo(-96, -12); g.lineTo(88, -40); g.lineTo(90, -14); g.lineTo(-94, 14); g.closePath(); g.fill(); g.fillStyle = '#f4efe4'; g.beginPath(); g.arc(-40, -126, 24, 0, TAU); g.fill(); }
+  if (o.bonnet) { g.translate(-6, -22); g.fillStyle = lin(0, -120, 0, -20, [[0, '#4a7fc0'], [1, '#2f5f9a']]); g.beginPath(); g.moveTo(-92, -10); g.quadraticCurveTo(-90, -118, 0, -122); g.quadraticCurveTo(80, -118, 86, -34); g.closePath(); g.fill(); g.fillStyle = '#e9e3d6'; g.beginPath(); g.moveTo(-96, -12); g.lineTo(88, -40); g.lineTo(90, -14); g.lineTo(-94, 14); g.closePath(); g.fill(); g.fillStyle = '#f4efe4'; g.beginPath(); g.arc(-40, -126, 24, 0, TAU); g.fill(); }
   g.restore();
 }
 function decorProfil(t, fige, vit) {      // l'habitacle de côté : la vitre d'en face, la neige qui défile (ou figée), la banquette
