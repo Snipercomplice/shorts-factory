@@ -1,0 +1,326 @@
+<!doctype html>
+<!-- Le ciel qui se vide (carte blanche de h, 17/12/2026). Chaque étoile = un jour passé avec ses parents.
+     Rendu : node tools/rendu_html.mjs essais/ciel/film.html sortie.mp4 [--to 8]
+     Chiffres : essais/ciel/sources.md (5 913 jours avant 18 ans, 350 après). -->
+<html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+const W = 1080, H = 1920, CX = 540;
+const cv = document.getElementById("c"), X = cv.getContext("2d");
+window.DUR = 28;
+
+// ---------- outils ----------
+function graine(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = graine(20261217);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const li = (a, b, u) => a + (b - a) * u;
+const sm = (u) => { u = cl(u); return u * u * (3 - 2 * u); };
+const rampe = (t, a, b) => sm((t - a) / (b - a));
+const gauss = () => { let s = 0; for (let i = 0; i < 4; i++) s += R(); return (s - 2) / 0.58; };
+function toile(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+
+// ---------- temps du film ----------
+const T_DEPART = 9.6;      // « Then one day you move out. » : la pluie s'arrête
+const T_SEULE = 21.5;      // la dernière étoile se détache
+const JOURS_ENFANCE = 5913, JOURS_RESTE = 350;
+
+// ---------- caméra : l'horizon reste à hy, on recule autour de la maison ----------
+function camera(t) {
+  const z = li(li(1.42, 1.16, rampe(t, -1, T_DEPART)), 0.70, rampe(t, T_DEPART - 0.4, T_DEPART + 5.5)) - 0.02 * rampe(t, 15, 28);
+  const hy = li(1215, 1330, rampe(t, T_DEPART - 0.4, T_DEPART + 5.5));
+  return { z, hy };
+}
+
+// ---------- le ciel : une bande de Voie lactée qui passe au-dessus de la maison ----------
+const CIEL = { x0: -800, x1: 800, y0: -1960, y1: -6 };
+const BANDE = { ax: -620, ay: -60, bx: 520, by: -1960 };           // axe de la bande
+function distBande(x, y) { const dx = BANDE.bx - BANDE.ax, dy = BANDE.by - BANDE.ay, L = Math.hypot(dx, dy); return ((x - BANDE.ax) * dy - (y - BANDE.ay) * dx) / L; }
+function densite(x, y) { const d = distBande(x, y); return 0.16 + 0.84 * Math.exp(-d * d / (2 * 190 * 190)); }
+
+const CIBLE = { x: 0, y: -127 };                                  // la fenêtre de la chambre, sous le pignon
+const TEINTES = [[196, 214, 255], [232, 238, 255], [255, 246, 226], [255, 214, 170]];
+const etoiles = [];
+(function semer() {
+  const N = JOURS_ENFANCE + JOURS_RESTE;
+  while (etoiles.length < N) {
+    const x = li(CIEL.x0, CIEL.x1, R()), y = li(CIEL.y0, CIEL.y1, R());
+    if (R() > densite(x, y)) continue;
+    if (Math.abs(x) < 120 && y > -200) continue;                    // pas derrière la maison
+    const m = Math.pow(R(), 3.2);                                   // éclat : beaucoup de faibles, peu de fortes
+    etoiles.push({ x, y, m, c: R() < 0.34 ? 0 : R() < 0.6 ? 1 : R() < 0.85 ? 2 : 3, ph: R() * 6.283, w: 1.2 + R() * 2.6, td: 1e9, du: 0, k1: 0, k2: 0 });
+  }
+  // celles qui restent : plutôt visibles, éparpillées
+  const ordre = etoiles.map((e, i) => i).sort(() => R() - 0.5);
+  const reste = new Set(); let i = 0;
+  while (reste.size < JOURS_RESTE) { const e = etoiles[ordre[i++ % N]]; if (e.m > 0.08 || R() < 0.25) reste.add(e); }
+  reste.forEach((e) => { e.reste = true; e.m = Math.max(e.m, 0.22 + 0.5 * R() * R()); });
+  // l'horaire de la pluie : déjà en vol à 0 s, dense de 1,5 à 8,5 s, les dernières au compte-gouttes
+  const T0 = -4.6, T1 = T_DEPART - 1.2;
+  const debit = (t) => t < 1.2 ? li(0.55, 1, cl((t - T0) / (1.2 - T0))) : t < 6.6 ? 1 : li(1, 0.04, Math.pow(cl((t - 6.6) / (T1 - 6.6)), 0.7));
+  const pas = 0.01, cum = []; let s = 0;
+  for (let t = T0; t < T1; t += pas) { s += debit(t); cum.push(s); }
+  const quand = (u) => { const v = u * s; let a = 0, b = cum.length - 1; while (a < b) { const m = (a + b) >> 1; if (cum[m] < v) a = m + 1; else b = m; } return T0 + a * pas; };
+  const partent = etoiles.filter((e) => !e.reste).sort(() => R() - 0.5);
+  partent.forEach((e, k) => {
+    const d = Math.hypot(e.x - CIBLE.x, e.y - CIBLE.y);
+    e.du = 1.5 + d / 800 + R() * 0.8;                               // durée de la chute
+    e.td = Math.min(quand((k + R()) / partent.length), T_DEPART + 0.45 - e.du);
+    e.k1 = 0.22 * R() * R(); e.k2 = 0.04 + 0.34 * R();             // point de contrôle : d'abord vers l'axe, puis tout droit
+  });
+  // la dernière : une de celles qui restent, haute, à gauche
+  let seule = null; reste.forEach((e) => { if (e.x < -90 && e.x > -330 && e.y < -640 && e.y > -1100 && (!seule || e.m > seule.m)) seule = e; });
+  seule.m = 0.95; seule.c = 2; seule.seule = true; seule.td = T_SEULE; seule.du = 4.6; seule.k1 = 0.5; seule.k2 = 0.5;
+  window.SEULE = seule;
+})();
+const tombent = etoiles.filter((e) => e.td < 1e8).sort((a, b) => a.td - b.td);
+const arrivees = tombent.map((e) => e.td + e.du).sort((a, b) => a - b);
+function arrive(t) { let a = 0, b = arrivees.length; while (a < b) { const m = (a + b) >> 1; if (arrivees[m] <= t) a = m + 1; else b = m; } return a; }
+
+// ---------- sprites ----------
+function halo(r, rgb, coeur) {
+  const c = toile(r * 2, r * 2), g = c.getContext("2d"), gr = g.createRadialGradient(r, r, 0, r, r, r);
+  gr.addColorStop(0, `rgba(255,255,255,1)`); gr.addColorStop(coeur, `rgba(${rgb},0.85)`); gr.addColorStop(coeur * 3.2, `rgba(${rgb},0.16)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); return c;
+}
+const HALOS = TEINTES.map((c) => halo(32, c.join(","), 0.09));
+const HALO_OR = halo(48, "255,196,120", 0.08);
+
+// Voie lactée : la lueur de tous les jours qu'on ne distingue pas un par un
+const VOIE = (function () {
+  const e = 4, w = (CIEL.x1 - CIEL.x0) / e, h = (CIEL.y1 - CIEL.y0) / e, c = toile(w, h), g = c.getContext("2d");
+  const dx = BANDE.bx - BANDE.ax, dy = BANDE.by - BANDE.ay, L = Math.hypot(dx, dy), nx = dy / L, ny = -dx / L;
+  const tache = (x, y, r, col, a) => { const px = (x - CIEL.x0) / e, py = (y - CIEL.y0) / e, gr = g.createRadialGradient(px, py, 0, px, py, r / e); gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(px - r / e, py - r / e, 2 * r / e, 2 * r / e); };
+  g.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 520; i++) {
+    const u = R() * 1.2 - 0.1, d = gauss() * 150, x = BANDE.ax + dx * u + nx * d, y = BANDE.ay + dy * u + ny * d;
+    const k = Math.exp(-d * d / (2 * 170 * 170));
+    const col = R() < 0.45 ? "120,150,235" : R() < 0.5 ? "170,130,220" : R() < 0.6 ? "235,200,170" : "200,215,255";
+    tache(x, y, 70 + R() * 190, col, 0.035 + 0.075 * k * R());
+  }
+  for (let i = 0; i < 90; i++) { const u = R(), d = gauss() * 55, x = BANDE.ax + dx * u + nx * d, y = BANDE.ay + dy * u + ny * d; tache(x, y, 40 + R() * 80, "255,236,214", 0.05 + 0.06 * R()); }
+  // poussières sombres au cœur de la bande
+  g.globalCompositeOperation = "destination-out";
+  for (let i = 0; i < 110; i++) { const u = R(), d = gauss() * 34 + 18, x = BANDE.ax + dx * u + nx * d, y = BANDE.ay + dy * u + ny * d; tache(x, y, 26 + R() * 70, "0,0,0", 0.10 + 0.22 * R()); }
+  // grain d'étoiles trop faibles pour être comptées
+  g.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 26000; i++) { const x = li(CIEL.x0, CIEL.x1, R()), y = li(CIEL.y0, CIEL.y1, R()); if (R() > densite(x, y) * 1.1) continue; g.fillStyle = `rgba(215,225,255,${0.10 + 0.30 * R() * R()})`; g.fillRect((x - CIEL.x0) / e, (y - CIEL.y0) / e, 0.6, 0.6); }
+  return c;
+})();
+
+// grain de pellicule
+const GRAIN = (function () { const c = toile(360, 360), g = c.getContext("2d"), d = g.createImageData(360, 360); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (R() - 0.5) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; })();
+
+// ---------- paysage (unités du monde, sol à y = 0, maison en x = 0) ----------
+const collines = (function () {
+  const f = (amp, per, ph, base) => { const p = []; for (let x = -1700; x <= 1700; x += 20) p.push([x, -(base + amp * (0.5 + 0.5 * Math.sin(x / per + ph)) + amp * 0.35 * Math.sin(x / (per * 0.37) + ph * 2.1))]); return p; };
+  return [f(120, 420, 0.6, 46), f(64, 260, 2.4, 20)];
+})();
+const sapins = (function () {
+  const l = [];
+  for (let i = 0; i < 150; i++) { const x = li(-1650, 1650, R()); if (Math.abs(x) < 215) continue; l.push({ x, h: 46 + R() * 74 + (Math.abs(x) < 380 ? 0 : 20 * R()), w: 0.26 + 0.1 * R() }); }
+  return l.sort((a, b) => a.h - b.h);
+})();
+function sapin(g, x, h, w) { g.beginPath(); g.moveTo(x, -h); const n = 5; for (let i = 1; i <= n; i++) { const y = -h + h * i / n, e = h * w * (i / n); g.lineTo(x + e, y); g.lineTo(x + e * 0.45, y); } for (let i = n; i >= 1; i--) { const y = -h + h * i / n, e = h * w * (i / n); g.lineTo(x - e * 0.45, y); g.lineTo(x - e, y); } g.closePath(); g.fill(); }
+
+// le grand arbre et sa balançoire
+const FEUILLES = [];
+const ARBRE = (function () {
+  const b = []; const pousse = (x, y, a, l, e, n) => { const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; b.push([x, y, x2, y2, e]); if (n <= 3) FEUILLES.push([x2 + (R() - 0.5) * 8, y2 + (R() - 0.5) * 8, 5 + R() * 8 + n * 1.5]); if (n > 0) { const k = n > 3 ? 2 : 2 + (R() < 0.5 ? 1 : 0); for (let i = 0; i < k; i++) pousse(x2, y2, a + (i - (k - 1) / 2) * 0.62 + (R() - 0.5) * 0.3, l * (0.66 + 0.14 * R()), e * 0.66, n - 1); } };
+  pousse(186, 0, -Math.PI / 2 - 0.05, 58, 10, 6); return b;
+})();
+
+function maison(g, t, lumiere) {
+  const NUIT = "#070c16", TOIT = "#04070d";
+  // corps, pignon face à nous
+  g.fillStyle = NUIT; g.fillRect(-76, -92, 152, 92);
+  g.beginPath(); g.moveTo(-76, -92); g.lineTo(0, -172); g.lineTo(76, -92); g.closePath(); g.fill();
+  g.fillStyle = TOIT; g.beginPath(); g.moveTo(-90, -86); g.lineTo(0, -181); g.lineTo(90, -86); g.lineTo(80, -84); g.lineTo(0, -168); g.lineTo(-80, -84); g.closePath(); g.fill();
+  g.fillRect(40, -166, 17, 44); g.fillRect(37, -170, 23, 6);                            // cheminée
+  g.fillStyle = NUIT; g.fillRect(-92, -6, 184, 8);                                        // seuil
+  g.fillStyle = "#03050a"; g.fillRect(22, -52, 26, 52);                                    // porte
+  const fen = (x, y, w, h, a, col) => {
+    if (a > 0.01) {
+      const gr = g.createRadialGradient(x, y, 2, x, y, 120 + 90 * a); gr.addColorStop(0, `rgba(255,190,110,${0.50 * a})`); gr.addColorStop(0.25, `rgba(255,170,90,${0.16 * a})`); gr.addColorStop(1, "rgba(255,160,80,0)");
+      g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = gr; g.fillRect(x - 220, y - 220, 440, 440); g.restore();
+    }
+    g.fillStyle = a > 0.01 ? col : "#0b1120"; g.globalAlpha = a > 0.01 ? li(0.35, 1, a) : 1; g.fillRect(x - w / 2, y - h / 2, w, h); g.globalAlpha = 1;
+    if (a <= 0.01) { g.fillStyle = "rgba(120,150,210,0.10)"; g.fillRect(x - w / 2, y - h / 2, w, h); }
+    g.fillStyle = NUIT; g.fillRect(x - 1.1, y - h / 2, 2.2, h); g.fillRect(x - w / 2, y - 1.1, w, 2.2);
+  };
+  fen(-36, -46, 34, 36, lumiere.bas, "#ffd591");       // la pièce des parents, en bas
+  fen(0, -127, 26, 30, lumiere.haut, "#ffe6b0");       // la chambre, sous le toit
+}
+
+function paysage(g, t, lumiere) {
+  // collines
+  g.fillStyle = "#0b1a2c"; g.beginPath(); g.moveTo(-1700, 4); collines[0].forEach((p) => g.lineTo(p[0], p[1])); g.lineTo(1700, 4); g.fill();
+  g.fillStyle = "#07111e"; g.beginPath(); g.moveTo(-1700, 4); collines[1].forEach((p) => g.lineTo(p[0], p[1])); g.lineTo(1700, 4); g.fill();
+  g.fillStyle = "#040a13"; sapins.forEach((s) => sapin(g, s.x, s.h, s.w));
+  // la butte de la maison
+  g.fillStyle = "#040911"; g.beginPath(); g.moveTo(-330, 4); g.bezierCurveTo(-180, -16, 180, -16, 330, 4); g.fill();
+  // l'arbre
+  g.strokeStyle = "#03070d"; g.lineCap = "round";
+  ARBRE.forEach((b) => { g.lineWidth = b[4]; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[2], b[3]); g.stroke(); });
+  g.fillStyle = "#03070d"; FEUILLES.forEach((f) => { g.beginPath(); g.arc(f[0], f[1], f[2], 0, 6.283); g.fill(); });
+  // la balançoire, qui bouge à peine
+  const a = 0.05 * Math.sin(t * 1.1) * (1 - 0.6 * rampe(t, T_DEPART, T_DEPART + 6)), bx = 246, by = -112, l = 80;
+  g.strokeStyle = "#02050a"; g.lineWidth = 1.6;
+  [-9, 9].forEach((d) => { g.beginPath(); g.moveTo(bx + d, by); g.lineTo(bx + d + Math.sin(a) * l, by + Math.cos(a) * l); g.stroke(); });
+  g.fillStyle = "#02050a"; g.fillRect(bx - 12 + Math.sin(a) * l, by + Math.cos(a) * l - 1, 24, 4);
+  maison(g, t, lumiere);
+}
+
+// ---------- la chute d'une étoile ----------
+function trajet(e, u, o) {
+  const c1x = e.x + (CIBLE.x - e.x) * (1 - e.k1), c1y = e.y + (CIBLE.y - e.y) * e.k2;
+  const v = 1 - u; o.x = v * v * e.x + 2 * v * u * c1x + u * u * CIBLE.x; o.y = v * v * e.y + 2 * v * u * c1y + u * u * CIBLE.y; return o;
+}
+const P = { x: 0, y: 0 }, Q = { x: 0, y: 0 };
+
+// ---------- le haut de l'image (tout ce qui est au-dessus de l'eau), rendu à part pour être reflété ----------
+const HAUT = toile(W, 1400), GH = HAUT.getContext("2d");
+function haut(t, cam) {
+  const g = GH, z = cam.z, hy = cam.hy;
+  const nArr = arrive(t), part = nArr / JOURS_ENFANCE;                    // part de l'enfance déjà tombée dans la maison
+  let vides = 0; { let a = 0, b = tombent.length; while (a < b) { const m = (a + b) >> 1; if (tombent[m].td <= t) a = m + 1; else b = m; } vides = a / tombent.length; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+  // fond du ciel
+  const gr = g.createLinearGradient(0, 0, 0, hy);
+  gr.addColorStop(0, "#02040c"); gr.addColorStop(0.45, "#061126"); gr.addColorStop(0.8, "#0d2440"); gr.addColorStop(1, "#1a3c58");
+  g.fillStyle = gr; g.fillRect(0, 0, W, hy + 4);
+  // Voie lactée, qui pâlit à mesure que le ciel se vide
+  g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.95 * Math.pow(1 - vides, 1.25) + 0.035;
+  g.imageSmoothingQuality = "high"; g.drawImage(VOIE, CX + CIEL.x0 * z, hy + CIEL.y0 * z, (CIEL.x1 - CIEL.x0) * z, (CIEL.y1 - CIEL.y0) * z); g.restore();
+
+  // les étoiles encore en place
+  g.globalCompositeOperation = "lighter";
+  const ze = Math.pow(z, 0.45);
+  for (let i = 0; i < etoiles.length; i++) {
+    const e = etoiles[i]; if (t >= e.td) continue;
+    const sx = CX + e.x * z, sy = hy + e.y * z; if (sx < -20 || sx > W + 20 || sy < -20) continue;
+    const sc = 0.72 + 0.28 * Math.sin(t * e.w + e.ph);
+    let a = (0.34 + 0.66 * e.m) * sc * cl((hy - sy) / 60 + 0.25), r = (2.2 + 15 * e.m) * ze;
+    const av = e.td - t; if (av < 0.35) { const k = 1 - av / 0.35; a = Math.min(1, a * (1 + 1.6 * k)); r *= 1 + 0.9 * k; }   // elle s'allume avant de se détacher
+    g.globalAlpha = a; g.drawImage(HALOS[e.c], sx - r, sy - r, 2 * r, 2 * r);
+    if (e.m > 0.86) { g.globalAlpha = a * 0.32; const b = r * 1.5; g.fillStyle = `rgb(${TEINTES[e.c]})`; g.fillRect(sx - b, sy - 0.6, 2 * b, 1.2); g.fillRect(sx - 0.6, sy - b, 1.2, 2 * b); }
+  }
+
+  // celles qui tombent
+  g.lineCap = "round";
+  let flux = 0;
+  for (let i = 0; i < tombent.length; i++) {
+    const e = tombent[i]; if (e.td > t) break;
+    const u0 = (t - e.td) / e.du; if (u0 >= 1) continue;
+    const lente = e.seule;
+    const u = lente ? sm(u0) : Math.pow(u0, 2.3);
+    const lon = lente ? 0.035 : (0.012 + 0.15 * u0 * u0) * (0.7 + 0.5 * e.m);
+    trajet(e, u, P);
+    const c = TEINTES[e.c], k = Math.pow(u, 1.3), cr = li(c[0], 255, k) | 0, cg = li(c[1], 206, k) | 0, cb = li(c[2], 138, k) | 0;
+    const al = (lente ? 1 : 0.42 + 0.58 * e.m) * cl(u0 * 9) * cl((1 - u0) * 14);
+    let px = CX + P.x * z, py = hy + P.y * z;
+    const hx = px, hyy = py, N = lente ? 9 : 5;
+    for (let s = 1; s <= N; s++) {
+      trajet(e, Math.max(0, u - lon * s / N), Q); const qx = CX + Q.x * z, qy = hy + Q.y * z;
+      g.globalAlpha = al * Math.pow(1 - (s - 0.5) / N, 1.6); g.strokeStyle = `rgb(${cr},${cg},${cb})`; g.lineWidth = (lente ? 3.4 : 1.0 + 1.9 * e.m) * ze * (1 - 0.55 * s / N);
+      g.beginPath(); g.moveTo(px, py); g.lineTo(qx, qy); g.stroke(); px = qx; py = qy;
+    }
+    const r = (lente ? 26 : 4 + 9 * e.m) * ze; g.globalAlpha = al; g.drawImage(u > 0.45 ? HALO_OR : HALOS[e.c], hx - r, hyy - r, 2 * r, 2 * r);
+    if (u0 > 0.7) flux++;
+  }
+  FLUX = li(FLUX_PREC(t), flux, 1);
+
+  // lueur là où tous les jours se rejoignent, au-dessus du toit
+  const f = cl(flux / 520);
+  if (f > 0.01) {
+    const x = CX + CIBLE.x * z, y = hy + (CIBLE.y - 20) * z, r = (170 + 90 * f) * z;
+    const gl = g.createRadialGradient(x, y, 0, x, y, r); gl.addColorStop(0, `rgba(255,214,150,${0.42 * f})`); gl.addColorStop(0.3, `rgba(255,190,120,${0.15 * f})`); gl.addColorStop(1, "rgba(255,180,110,0)");
+    g.globalAlpha = 1; g.fillStyle = gl; g.save(); g.translate(x, y); g.scale(0.7, 1.9); g.translate(-x, -y); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore();
+  }
+
+  // brume claire sur l'horizon
+  g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+  const br = g.createLinearGradient(0, hy - 150 * z, 0, hy); br.addColorStop(0, "rgba(40,84,116,0)"); br.addColorStop(1, "rgba(52,100,130,0.34)"); g.fillStyle = br; g.fillRect(0, hy - 150 * z, W, 150 * z);
+
+  // le paysage
+  const lum = lumieres(t, part, f);
+  g.save(); g.translate(CX, hy); g.scale(z, z); paysage(g, t, lum); g.restore();
+  return { part, vides, f, lum };
+}
+let FLUX = 0; const FLUX_PREC = () => FLUX;
+
+// la chambre s'éteint quand on part ; elle se rallume quand la dernière étoile arrive
+function lumieres(t, part, f) {
+  const retour = rampe(t, T_SEULE + 4.3, T_SEULE + 5.1);
+  const haut = (0.62 + 0.38 * cl(f * 1.6)) * (1 - rampe(t, T_DEPART + 0.5, T_DEPART + 0.62)) + retour;
+  return { haut: cl(haut), bas: 0.72 + 0.03 * Math.sin(t * 2.3) };
+}
+
+// ---------- le lac ----------
+function lac(t, cam) {
+  const hy = Math.round(cam.hy), g = X, pas = 3;
+  g.save(); g.beginPath(); g.rect(0, hy, W, H - hy); g.clip();
+  g.fillStyle = "#02060d"; g.fillRect(0, hy, W, H - hy);
+  for (let y = 0; y < H - hy; y += pas) {
+    const d = y / 700, amp = 1.2 + 15 * d * d + 5 * d;
+    const dx = Math.sin(y * 0.21 + t * 1.7) * amp * 0.55 + Math.sin(y * 0.083 - t * 1.15 + 1.7) * amp;
+    const src = hy - y * (1 + 0.10 * d) - pas; if (src < 0) break;
+    g.globalAlpha = cl(0.92 - 0.5 * d);
+    g.drawImage(HAUT, 0, Math.round(src), W, pas, Math.round(dx), hy + y, W, pas);
+  }
+  g.globalAlpha = 1;
+  const v = g.createLinearGradient(0, hy, 0, H); v.addColorStop(0, "rgba(6,18,34,0.10)"); v.addColorStop(0.5, "rgba(3,9,20,0.42)"); v.addColorStop(1, "rgba(1,3,8,0.86)"); g.fillStyle = v; g.fillRect(0, hy, W, H - hy);
+  // un filet de clarté sur la rive d'en face
+  g.fillStyle = "rgba(120,170,200,0.10)"; g.fillRect(0, hy, W, 1.5);
+  g.restore();
+}
+
+// ---------- premier plan : la rive où l'on se tient ----------
+const ROSEAUX = (function () { const l = []; for (let i = 0; i < 170; i++) { const cote = R() < 0.5 ? -1 : 1, x = cote < 0 ? R() * R() * 430 : W - R() * R() * 430; l.push({ x, h: 70 + R() * 210, c: (R() - 0.5) * 70, ph: R() * 6.28, e: 1.5 + R() * 2.4, epi: R() < 0.3 }); } return l; })();
+function rive(t) {
+  const g = X; g.save();
+  g.fillStyle = "#010307"; g.beginPath(); g.moveTo(0, H); g.lineTo(0, 1800); g.bezierCurveTo(200, 1770, 330, 1850, 540, 1872); g.bezierCurveTo(760, 1850, 900, 1775, W, 1790); g.lineTo(W, H); g.fill();
+  g.strokeStyle = "#010307"; g.lineCap = "round";
+  ROSEAUX.forEach((r) => { const base = 1830 + 40 * Math.abs(r.x - 540) / 540 * 0 + 30, v = Math.sin(t * 0.9 + r.ph) * 9; g.lineWidth = r.e; g.beginPath(); g.moveTo(r.x, base); g.quadraticCurveTo(r.x + r.c * 0.4, base - r.h * 0.6, r.x + r.c + v, base - r.h); g.stroke(); if (r.epi) { g.lineWidth = r.e + 3.5; g.beginPath(); g.moveTo(r.x + r.c + v, base - r.h); g.lineTo(r.x + r.c * 0.86 + v * 0.8, base - r.h * 0.86); g.stroke(); } });
+  g.restore();
+}
+
+// ---------- le texte ----------
+const LIGNES = [
+  { a: 0.5, b: 4.6, l: ["Every star up there", "is one day with your parents."] },
+];
+function texte(t) {
+  const g = X; g.save(); g.textAlign = "center"; g.textBaseline = "middle";
+  LIGNES.forEach((L) => {
+    const a = rampe(t, L.a, L.a + 0.5) * (1 - rampe(t, L.b - 0.5, L.b)); if (a <= 0) return;
+    g.font = "italic 54px 'Bitstream Charter', Charter, Georgia, serif";
+    L.l.forEach((s, i) => { const y = 1492 + i * 72 + (1 - rampe(t, L.a, L.a + 0.8)) * 10; g.globalAlpha = a * 0.5; g.fillStyle = "#000"; g.fillText(s, CX, y + 3); g.globalAlpha = a; g.fillStyle = "#f4ead8"; g.fillText(s, CX, y); });
+  });
+  g.restore();
+}
+
+// ---------- une image ----------
+const FLOU = toile(270, 480), GF = FLOU.getContext("2d");
+window.draw = function (t) {
+  const cam = camera(t), g = X;
+  const etat = haut(t, cam);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+  g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+  g.drawImage(HAUT, 0, 0, W, cam.hy, 0, 0, W, cam.hy);
+  lac(t, cam);
+  // halo doux sur toute l'image
+  GF.globalCompositeOperation = "source-over"; GF.filter = "blur(5px)"; GF.drawImage(cv, 0, 0, 270, 480); GF.filter = "none";
+  g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.34; g.imageSmoothingQuality = "high"; g.drawImage(FLOU, 0, 0, W, H); g.restore();
+  rive(t);
+  // vignette
+  const v = g.createRadialGradient(CX, cam.hy - 120, 420, CX, cam.hy - 120, 1300); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.62)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  texte(t);
+  // grain
+  g.save(); g.globalCompositeOperation = "overlay"; g.globalAlpha = 0.07; const ox = (Math.floor(t * 30) * 97) % 360, oy = (Math.floor(t * 30) * 53) % 360;
+  for (let y = -oy; y < H; y += 360) for (let x = -ox; x < W; x += 360) g.drawImage(GRAIN, x, y); g.restore();
+  // fondu final
+  const fin = rampe(t, window.DUR - 1.0, window.DUR - 0.1); if (fin > 0) { g.fillStyle = `rgba(0,0,0,${fin})`; g.fillRect(0, 0, W, H); }
+  return etat;
+};
+window.timeline = () => ({ dur: window.DUR, depart: T_DEPART, seule: T_SEULE, arrivee_seule: T_SEULE + 4.6 });
+draw(0);
+</script></body></html>
