@@ -1,0 +1,40 @@
+{
+  "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+  "date": "2026-12-17T23:00:13Z",
+  "fichiers": {
+    "Cle_Instagram.mp4": "d003fe894deb21b56387d13c22970f2a8794c7eddfb2bb64d00c82f35e15bac5"
+  },
+  "verdicts": {
+    "R02": "au niveau",
+    "R29": {
+      "gagnants": [
+        "pince",
+        "garage",
+        "volant"
+      ],
+      "image": "au niveau",
+      "son": "au niveau",
+      "rythme": "au niveau"
+    }
+  },
+  "defauts": {
+    "graves": [],
+    "leve": [
+      "Son de la v2 : l'alarme masquait « dead ». Levé en v3 : « thief », « nothing », « dead » et « It started » sont nets."
+    ],
+    "mineurs": [
+      "0-4 s : la panne se lit comme un signal faible, et on ne voit pas la voiture qui ne réagit pas.",
+      "16-18 s : l'alarme se lit surtout aux oiseaux et à un éclair ; les feux de détresse sont peu visibles à 18,2 s.",
+      "« Then I read the dashboard » : phrase plate.",
+      "33,1-37 s : carton de fin fixe (choix de h)."
+    ]
+  },
+  "controle": {
+    "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+    "copie_jugee": "/mnt/project-files/relectures/en_ep151/Cle_Instagram.mp4 (octets 3af4d49c…). Flux décodés : MD5 vidéo 617f842016c2cdd579119d8ed0484888, audio 8750be06425b5744109707e44c03b463, égaux aux valeurs annoncées.",
+    "mesures": "37,02 s, 1110 images, 1080x1920, 30 i/s, 8,0 Mbit/s, -13,9 LUFS, crête -3,5 dBFS, 0 bord noir sur toutes les images",
+    "comparaison_v3": "Même nombre d'images que Cle_v3.mp4 (1110). Écart moyen de 0,11 niveau de gris, au plus 0,3 (à 28,3 s) : ce n'est que du réencodage, l'image est la même. Le son passe de -14,3 à -13,9 LUFS (loudnorm).",
+    "jugements_appuyes": "juge_film_v2.json (film entier) et juge_film_v3.json (0 grave, 15/12 16:13:04Z)",
+    "limite": "Le son de l'export n'a pas été réécouté : seul le niveau change (loudnorm, +0,4 LU). Gagnants comparés de mémoire. Heure lue à l'horloge."
+  }
+}
