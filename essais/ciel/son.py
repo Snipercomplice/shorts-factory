@@ -45,9 +45,9 @@ def main():
     if MUSIQUE_T < 0: MUSIQUE_T = (eteint - 0.39) % 4.0      # les mesures du morceau tombent à 0,39 s + 4 k
 
     noir, creux = e("noir"), e("seule_part") - 0.75      # creux : le silence avant la dernière phrase
-    # --- la nuit au bord de l'étang : plus présente quand la maison s'est tue
+    # --- la nuit au bord de l'étang : à peine là tant que la maison vit (le juge entendait un scintillement de banque de sons à l'ouverture), présente quand elle s'est tue
     et = crete(bande(rec("etang"), 150, 9000))
-    amb += boucle(et, 4.0, 60.0, N, xf=1.5)[:N] * courbe([(0, -34), (eteint - 0.3, -34), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (creux, -30), (creux + 0.5, -44), (seule + 0.3, -44), (seule + 1.2, -32), (DUR, -32)], T)[:, None]
+    amb += boucle(et, 4.0, 60.0, N, xf=1.5)[:N] * courbe([(0, -41), (3.0, -37), (eteint - 0.3, -37), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (creux, -30), (creux + 0.5, -44), (seule + 0.3, -44), (seule + 1.2, -32), (DUR, -32)], T)[:, None]
 
     # --- le piano (mi mineur, 60 à la noire, mesures de 4 s : posé pour qu'une mesure tombe sur l'interrupteur, la suivante sur la nuit)
     p = lire(f"{SON}/m_reflections.mp3", ss=MUSIQUE_A or None); d0 = int(MUSIQUE_T * SR); p = np.pad(p, ((d0, 0), (0, 0)))[:N]; p = np.pad(p, ((0, max(0, N - len(p))), (0, 0)))

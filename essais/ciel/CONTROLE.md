@@ -26,3 +26,12 @@ Procédés : image qui porte le sens (chaque étoile = un jour), lumière et par
 - Texte : 70 mots (style_script : longueur ok, 0 formule interdite). Voix : Kore, prise C (prise A + dernière phrase de la prise B, niveaux égalisés).
 - Sons (`son.py`, tous Mixkit) : étang, piano « Piano Reflections » (une mesure sur l'interrupteur, la suivante sur la nuit), souffle de vent qui suit le débit de la pluie et se coupe à l'interrupteur, grave sous la perte, interrupteur à chaque visite, une seconde de retrait avant la dernière phrase. Mix −14,4 LUFS, 0 bloquant, 2 points à revoir (3 s et 11 s, queues de mots sur une note de piano).
 - Mesures image : luminance moyenne 42 à 50 avant la perte, 27 à 31 après (v2 : 20) ; mouvement 0,8 à 1,5 après 19 s (v2 : 0,2 à 0,5).
+- Juge (17/12 17:15Z, `/mnt/project-files/relectures/en_ep154/juge_film_v3.json`) : 0 grave, les deux graves de la v2 levés (plus de feu d'artifice, la perte se voit sur le texte, la boucle marche). Mineur fort : 18 à 28 s, plan large et lent, maison à 1/6 de la largeur, visites petites. Autres : scintillement d'ouverture (les grillons de l'étang), piano convenu, sous-titres encore fins, « So » un peu prêcheur (gardé : c'est la phrase qu'on envoie).
+
+## v4 (17/12, soir)
+- Film : `/mnt/project-files/videos/ciel/Ciel_v4.mp4`, 32,16 s, SHA-256 0329b7d4cd6ce88b…
+- 18 à 28 s : la caméra ne reste plus large. Elle revient au cadre du début pour « this is all that's left » (même cadre qu'au ciel plein, vide cette fois), puis avance jusqu'à la maison sur « You're a lot closer to the last one than it feels » (maison au tiers de la largeur, fenêtre lisible). Les 3 dernières visites tombent dans ce cadre serré, plus grosses.
+- La dernière étoile est choisie juste au-dessus de la maison : on la voit s'allumer, se détacher sur « So », et la caméra recule avec elle jusqu'au cadre du début. La chambre se rallume d'un coup.
+- Sous-titres : Charter gras 60 px, liseré sombre, ombre nette.
+- Sons : grillons de l'étang baissés à l'ouverture (−41 puis −37 dB), le reste inchangé. Mix −14,4 LUFS, 0 bloquant.
+- Mesures : mouvement 1,4 à 2,2 de 18 à 28 s (v3 : 0,5 à 0,9) ; luminance 30 à 38.
