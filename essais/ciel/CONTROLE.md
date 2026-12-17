@@ -77,3 +77,10 @@ Procédés : image qui porte le sens (chaque étoile = un jour), lumière et par
 - Souvenirs : la caméra vient sur la fenêtre de la cuisine (zoom 15, la fenêtre fait la moitié de la largeur), la fumée sort par le haut de la fenêtre et monte le long du mur ; pour la porte, on recule sur les deux fenêtres : l'ado traverse la chambre poings serrés et sort, la porte claque derrière elle (panneau sombre), toute l'image tremble, la mère en bas lève la tête ; retour sur la cuisine pour les blagues.
 - Mix −14,9 LUFS, 0 bloquant, 1 point à revoir (29 s, respiration de la voix). Mouvement par seconde de 27 à 40 s : 1,8 1,6 1,3 0,8 0,6 0,8 0,7 1,0 4,5 7,0 1,2 2,1 4,4 0,6.
 - Juge : demandé le 17/12 (`juge_film_v8.json`).
+- Juge sur la v8 (17/12 19:01Z, `juge_film_v8.json`) : 0 grave, barre de h « OUI, à montrer ». À l'image la fin se lit comme un retour sans ambiguïté ; retrouvailles « justes, pas sucrées » ; souvenirs sans le texte 2,5 sur 3. Mineur fort : au son seul Gemini raconte encore un départ (un bip, une portière après les pas, quelque chose qui roule à la fin).
+
+## v9 (17/12, soir) : la v8 avec l'ordre des sons de la fin corrigé
+- Film : `/mnt/project-files/videos/ciel/Ciel_v9.mp4`, 40,67 s, SHA-256 8d9ae2437181bfcdb44523a62ebe0f624ed00145ad16cbda91d8b7d1ba9277cc. Image identique à la v8 (flux vidéo recopié), seul le son change.
+- Fin : le moteur monte et s'arrête ; l'enregistrement est coupé juste après l'arrêt (sa suite contenait le bip et une portière tardive) ; une portière qui se ferme quand elle descend (Mixkit 1564), puis quelques pas sur le gravier (Mixkit 1274) jusqu'à eux ; plus rien ne roule ensuite ; piano, puis l'interrupteur de la chambre.
+- Mix −14,9 LUFS, 0 bloquant, 1 point à revoir (29 s).
+- Montrée à h le 17/12 ; tampon du juge demandé (`juge_film_v9.json`).
